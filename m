@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798262915;
-	b=xFN9zj33WZGYwEgdmxzvJZPlCyHQHEHXyEecyxzStbNZiwB+KKWRtOGMWv14bDpO7CTH
-	 rDTbJudSmFJt6b2Wnqf2Lq27WGgxGWj5904kN4jKoUiJYzg13YYTf5NyIYxfBtISVwHVT
-	 Y+t2VzAP9zEN4WJPbnY1YCJYzoHKN7AfoG3onMapJKXx7lYCX0ZKF36AkeyByQkPkEhDY
-	 JHae8QQlHjW031poBkKBRXGxYdZEFVEQHmy9shCIzArIffHN1VOxaHAf+8Ayn9e24NmzQ
-	 DNgX2uF8aT084lllMzfP97BhqUEzOyGRuJbBzWGT9h1vky2vMA6/3/CVEwxyBF2KxOQ==
+	t=1798262992;
+	b=xj4LcZnduoeqLNmGbu70PmVPDIPhb7syHlR9eZ0V1FGUQPK5tHNfXn5hMcfwCJvJ4pqw
+	 +UOynlSdmCPAKF0iFN2tr7/c+Sh8oo21Z+d/gLQayg1E12jAXl15pmZc6tbonnrZOt2Au
+	 gnu7nhH4kTwrRs14Pz5HeCS6l3sMiag0L5SjddD5ox3u3GSQcmHjtfnuWA9Dw2E26IL/a
+	 ZRTmL3fCysu8MUoDUJ9qgan8vYDH/MhOD2ly5J9PQzeoMiLmWP2FBi58aEgqiAlK0yNkj
+	 iqEtKtd/4iR3xJz/tzBEzNvR7fWi9a8KJM0eV1DpxJgPawCTX+0sg406X9EgzAWQjNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798262915;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=nEK6MO1CcZoQBaf9dTW6dNGT/7W69THQ/76ajEq2ofo=;
-	b=g12lqnAXbvLKbhOr5BhGzjJtpQcFY53UJYyVTur9E+357soO8yMCjJ5iqQ+LN2aONAoV
-	 idFbiiRGtZ2uqGyoJ+g4p+u2SKjaCP2b0w4+ZLgxkUZiRKEVQUrr+s1rKVUoWhf/k3qD3
-	 +6k2NxpOh5H8pozdAohv5ENnHlmo7X+I3wsxC6i7eD4kUnB/VHNrIyCiYg1gHfAAfUVO8
-	 Nj6d1j0mJAnxNYZdHJvrzQWsG6f0EQ8g1XeNenCKUoL58Q8z278UcHGTOunoPHClhEcmc
-	 dG0gOXl2JC7eGrEdWuzFhy/lfPz9zZ2Q5kt4+QFdjWAa+5mhXRtLPOk1E47C2jsu+xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798262992;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
+	bh=gBT2VyYqoEz0Bp6i5FnP9gQc0oHLjkzXbWsKhnCV/M4=;
+	b=pz9CVNgOc520WQoXjyuhqhc4KTnBuYU2ga/I/jFupVtgBhA7Xp67J17wVVMvBcH4oQPH
+	 C4zcp8gr9gXfkkaHXDZdlqJ2zLK2hb4z/jXvzn+sulY3zuJy0PWoEgFHe+EQul42SiFsg
+	 CeY6GyTC9QY2bkQeO23Y7NagBEhi/LN7BI76FU+K0FnIwqlu2EtwSOCnTgu748TUG4cB7
+	 SXoXxYsKFbBhNB7e/kGDR2sC6ATbzgZtcIR6F5qU/BukSae2c2VB7VAWOlUrcFOf3nvGF
+	 2D6sc6Rp8cQ8dSVhgscgVy71meYxArxa8GeKYWOKqMC0GbwodTg8cTUODQVL1br6QaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=pDyyppKY;
+	arc=none smtp.remote-ip=79.135.106.121
+Received: from mail-106121.protonmail.ch (mail-106121.protonmail.ch [79.135.106.121])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9E5606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC9E5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4dc57e2a3f2so4839549b6e.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:28:34 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798262914; x=1798867714;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nEK6MO1CcZoQBaf9dTW6dNGT/7W69THQ/76ajEq2ofo=;
-        b=fymhIMAS3t42OhZ/DUvh7B9BQkMDkNMK0S4DHO7fp48moLJvLTeBPJpEbB9urPpGci
-         4qsFnEOUI+Oncz//iKUFeT+uSNu0CLVbbOi8D0/xSCmEAg9p/cXF8KhXx1Y9z/5gij9X
-         PFqN4SEugLFkcuMbwGhmwHAUicTaPloBSVo3OpOlqwORIjENokfJFxEdGet4qraVyLF6
-         rFQgFjwG+HgRmpVlZP7fTk8d2pbMo4P8VHAZjWiroADL60eg5cCGuBCUamPjYxl/SIMa
-         TGB0vq0u1eIH5OPK4YS7upZv/f0+lIrX50eVdVpLCNspRxOW0mB/eBSf0BWqskNjGvEm
-         ucbg==
-X-Forwarded-Encrypted: i=1; AL+hErEbPMgHq+XOlFquMkaHKR9gFIae6ZIjulTHpvMQrXOPua1hFNge/oV3g1pvtS+RRP8PHumCtfe2NxfJF+U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHHc+7gOQI4VYWWVuL9JYVpfA1F3s/y8InFdcTOBcS0Qp07GEJO
-	oG+Nm3uS3GhxD+ji6s8g+pAQQ3jrC6yGyvNEtPFJxmYvwcnDXpUeYcM56mDfS+NGNYns29Ba3ku
-	5X0fqKBbGP1Z5p9xvX1LrvSaQvG4dMeKqdv3afBSXpu70JakfE+JiZ2iGdRs=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441AD606A31A;
+	Sat, 26 Dec 2026 05:29:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 441AD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=pDyyppKY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798262989; x=1798522189;
+	bh=gBT2VyYqoEz0Bp6i5FnP9gQc0oHLjkzXbWsKhnCV/M4=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=pDyyppKY5AKaEafd2CvPFXx+Qiq6t8BTzgVFhAaXUOZmMPWPvaKK389HWBYLXhiql
+	 VhWEtrAFXne3WpuvWoQiX7RL05LPC0Ba/rSEfix1WmDzF2Gk34BbkcUanjdf+FASTl
+	 hqOSy/uWXUCvGgFw+6nILl+SkK2okqbqQlBr8rtTVtVhsX4/5lAkK+X8W4e6HCTIJT
+	 Svf02s/QR0J6tO22HSKSl7SyxuriDiOtTGMH3Lhqcpz9a+ncTZ9HtHq8Dcvzstpzo2
+	 boydPIuqXTssughodCw86FP3Qybb6h6/ghB2YvB+BmpPO+r+bk+20BS6MkrwR2ToLD
+	 JwsjZWEQtk4lA==
+Date: Sat, 26 Dec 2026 05:29:45 +0000
+To: broonie@kernel.org, lgirdwood@gmail.com
+From: jasonfastner@protonmail.com
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] ASoC: dwc-i2s: restore stream config on prepare and trigger resume
+Message-ID: <179826298169.7097.14256682018475045622@homeserver>
+Feedback-ID: 38137374:user:proton
+X-Pm-Message-ID: 28eb85070d25fecfa0d10be5eb057c62d612537c
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,320 +60,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:19a9:b0:573:b33c:1e6a with SMTP id
- 5614622812f47-5899d7b201dmr11617671b6e.12.1798262913944; Fri, 25 Dec 2026
- 21:28:33 -0800 (PST)
-Date: Fri, 25 Dec 2026 21:28:33 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2f5081.cb0b2b3a.6cf20.005f.GAE@google.com>
-Subject: [syzbot] [bluetooth?] possible deadlock in l2cap_sock_release
-From: syzbot <syzbot+9e95d1dea5e9b90e04ab@syzkaller.appspotmail.com>
-To: elver@google.com, linux-bluetooth@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, luiz.dentz@gmail.com, luiz.von.dentz@intel.com, 
-	marcel@holtmann.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha256; boundary="------d8255b39ef1ce390a4e1f5d3e6790421ac253658ae4977f695f354035c09a3be"; charset=utf-8
 
-Hello,
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------d8255b39ef1ce390a4e1f5d3e6790421ac253658ae4977f695f354035c09a3be
+Content-Type: multipart/mixed;
+ boundary=b600a46ce684b2106de2e0e4d4a998c68987840f96a52bf8ec980d893c64
+From: jasonfastner@protonmail.com
+To: broonie@kernel.org, lgirdwood@gmail.com
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] ASoC: dwc-i2s: restore stream config on prepare and trigger resume
+Date: Sat, 26 Dec 2026 06:29:41 +0100
+Message-ID: <179826298169.7097.14256682018475045622@homeserver>
+MIME-Version: 1.0
 
-syzbot found the following issue on:
+--b600a46ce684b2106de2e0e4d4a998c68987840f96a52bf8ec980d893c64
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=17a5b753580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=39b9a3d735fff91e
-dashboard link: https://syzkaller.appspot.com/bug?extid=9e95d1dea5e9b90e04ab
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1065b753580000
+On platforms such as AMD Stoney Ridge (acp_audio_dma + designware_i2s +
+cz-da7219-max98357a), S3 suspend/resume triggers acp_pcm_resume() ->
+acp_init(), which soft-resets the ACP block and reverts DesignWare I2S
+registers (such as TCR0 from 16-bit WLEN=3D2 back to its 32-bit reset
+default WLEN=3D5, and CCR).
 
-The issue was bisected by AI to:
+In dw_i2s_resume(), dw_i2s_config() is gated on
+snd_soc_dai_stream_active(dai, stream). Because snd_soc_suspend() already
+issued SNDRV_PCM_TRIGGER_SUSPEND prior to suspending components,
+dai->stream[stream].active has been decremented to 0, so dw_i2s_resume()
+skips restoring TCR/TFCR/TER and never restores CCR.
 
-commit b66774b48dd98f07254951f74ea6f513efe7ff8b
-Author: Marco Elver <elver@google.com>
-Date:   Fri Jun 5 14:23:35 2026 +0000
+When userspace (e.g. PipeWire) recovers an open PCM stream after resume
+via SNDRV_PCM_TRIGGER_RESUME or snd_pcm_prepare() without re-invoking
+hw_params(), the hardware keeps 32-bit word length on an S16_LE stream
+(with BCLK locked to 64 * LRCLK), consuming two 16-bit samples per channel
+per frame (2x playback speed / +1 octave pitch and continuous XRUNs).
 
-    Bluetooth: L2CAP: Fix UAF in channel timeout by holding conn ref
+Measured on a Lenovo 14e Chromebook (Google Liara rev6, AMD Stoney Ridge,
+Coreboot UEFI) with an S16_LE/2ch/48000 Hz PipeWire stream held open over
+S3: after resume hw_ptr advanced at ~96,077 frames/s with XRUNs every
+~21.3 ms, while hw_params still reported 48000 Hz. Restarting PipeWire
+(re-running hw_params) restored 48,001.4 frames/s with 0 XRUNs without a
+reboot.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=692ec402-ee2c-40a7-a8e3-d9bbd4a6734c
+Re-apply CCR (when idle) and dw_i2s_config() in both dw_i2s_prepare()
+and SNDRV_PCM_TRIGGER_RESUME so the configured stream parameters are
+always programmed back into hardware before starting transfers.
 
-AI-generated root cause summary:
-Lockdep reports a theoretical circular locking dependency between the L2CAP
-parent socket lock (`sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2`) and the HCI
-workqueue completion map (`(wq_completion)hci5#2`). In `l2cap_sock_release()` ->
-`l2cap_sock_cleanup_listen()`, calling `l2cap_chan_put()` while holding the
-parent socket lock can drop the final reference chain (`l2cap_chan` ->
-`l2cap_conn` -> `hci_conn` -> `hci_dev`) and synchronously invoke
-`hci_release_dev()` -> `destroy_workqueue(hdev->workqueue)`.
-`destroy_workqueue()` calls `drain_workqueue()` -> `__flush_workqueue()` ->
-`touch_wq_lockdep_map()`, which unconditionally records a lock acquisition on
-the workqueue completion map, closing the cycle with the established
-`hdev->workqueue` -> `hdev->cmd_work` -> `hdev->lock` -> `conn->lock` ->
-`chan->lock` -> `sk_lock` order. Because `hci_unregister_dev()` holds a
-reference to `hdev` until after it has permanently disabled and flushed
-`hdev->cmd_work` (and other device works) and closed the device,
-`hci_release_dev()` cannot actually wait on `hdev->cmd_work` at runtime, making
-this a lockdep false positive caused by destroying `hdev->workqueue` during
-final `hdev` teardown while an upper-layer lock is held.
+Tested on the Lenovo 14e Chromebook above: with this patch, playback
+resumes at normal speed after S3 with no XRUNs.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=9e95d1dea5e9b90e04ab
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+9e95d1dea5e9b90e04ab@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: b66774b48dd9 ("Bluetooth: L2CAP: Fix UAF in channel timeout by holding conn ref")
-
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz-executor305/6033 is trying to acquire lock:
-ffff88807db11948 ((wq_completion)hci0#2){+.+.}-{0:0}, at: touch_wq_lockdep_map+0x9c/0x1c0 kernel/workqueue.c:4300
-
-but task is already holding lock:
-ffff888032ea1260 (sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2){+.+.}-{0:0}, at: l2cap_sock_release+0x61/0x280 net/bluetooth/l2cap_sock.c:1614
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #5 (sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2){+.+.}-{0:0}:
-       lock_acquire kernel/locking/lockdep.c:5941 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
-       lock_sock_nested+0x41/0xf0 net/core/sock.c:3927
-       l2cap_sock_teardown_cb+0xa4/0x550 net/bluetooth/l2cap_sock.c:1826
-       __l2cap_chan_close+0x4d4/0xae0 net/bluetooth/l2cap_core.c:949
-       l2cap_chan_close_unlocked+0x28/0x140 net/bluetooth/l2cap_core.c:996
-       l2cap_sock_shutdown+0x2fb/0x1040 net/bluetooth/l2cap_sock.c:1579
-       l2cap_sock_release+0x8d/0x280 net/bluetooth/l2cap_sock.c:1620
-       __sock_release+0xb3/0x260 net/socket.c:733
-       sock_close+0x1c/0x30 net/socket.c:1527
-       __fput+0x3fb/0xb50 fs/file_table.c:512
-       fput_close_sync+0x118/0x250 fs/file_table.c:618
-       filp_close_sync+0x75/0xa0 fs/open.c:1632
-       __do_sys_close fs/open.c:1655 [inline]
-       __se_sys_close fs/open.c:1642 [inline]
-       __x64_sys_close+0x81/0x110 fs/open.c:1642
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #4 (&chan->lock#2/2){+.+.}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5941 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       l2cap_chan_lock include/net/bluetooth/l2cap.h:866 [inline]
-       l2cap_connect_cfm+0x4b3/0xf60 net/bluetooth/l2cap_core.c:8249
-       hci_connect_cfm include/net/bluetooth/hci_core.h:2319 [inline]
-       le_conn_complete_evt+0x1f68/0x2660 net/bluetooth/hci_event.c:6601
-       hci_le_conn_complete_evt+0x23c/0x3a0 net/bluetooth/hci_event.c:6660
-       hci_le_meta_evt+0x34a/0x5f0 net/bluetooth/hci_event.c:8585
-       hci_event_func net/bluetooth/hci_event.c:8863 [inline]
-       hci_event_packet+0x51c/0xcd0 net/bluetooth/hci_event.c:8917
-       hci_rx_work+0x6ea/0x10c0 net/bluetooth/hci_core.c:4327
-       process_one_work+0xaeb/0x1b20 kernel/workqueue.c:3522
-       process_scheduled_works kernel/workqueue.c:3606 [inline]
-       worker_thread+0x5ef/0xe50 kernel/workqueue.c:3687
-       kthread+0x373/0x450 kernel/kthread.c:436
-       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #3 (_T->lock#5){+.+.}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5941 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       l2cap_chan_connect+0x86d/0x2430 net/bluetooth/l2cap_core.c:8036
-       l2cap_sock_connect+0x37a/0x770 net/bluetooth/l2cap_sock.c:266
-       connect_socket net/socket.c:2141 [inline]
-       connect_socket net/socket.c:2131 [inline]
-       __sys_connect_file+0x14d/0x1b0 net/socket.c:2166
-       __sys_connect+0x141/0x170 net/socket.c:2183
-       __do_sys_connect net/socket.c:2189 [inline]
-       __se_sys_connect net/socket.c:2186 [inline]
-       __x64_sys_connect+0x72/0xb0 net/socket.c:2186
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #2 (&hdev->lock){+.+.}-{4:4}:
-       lock_acquire kernel/locking/lockdep.c:5941 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
-       hci_send_cmd_sync net/bluetooth/hci_core.c:4366 [inline]
-       hci_cmd_work+0x1be/0x990 net/bluetooth/hci_core.c:4415
-       process_one_work+0xaeb/0x1b20 kernel/workqueue.c:3522
-       process_scheduled_works kernel/workqueue.c:3606 [inline]
-       worker_thread+0x5ef/0xe50 kernel/workqueue.c:3687
-       kthread+0x373/0x450 kernel/kthread.c:436
-       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #1 ((work_completion)(&hdev->cmd_work)){+.+.}-{0:0}:
-       lock_acquire kernel/locking/lockdep.c:5941 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
-       process_one_work+0xa56/0x1b20 kernel/workqueue.c:3498
-       process_scheduled_works kernel/workqueue.c:3606 [inline]
-       worker_thread+0x5ef/0xe50 kernel/workqueue.c:3687
-       kthread+0x373/0x450 kernel/kthread.c:436
-       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #0 ((wq_completion)hci0#2){+.+.}-{0:0}:
-       check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x1518/0x1f30 kernel/locking/lockdep.c:5284
-       lock_acquire kernel/locking/lockdep.c:5941 [inline]
-       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
-       touch_wq_lockdep_map+0xad/0x1c0 kernel/workqueue.c:4300
-       __flush_workqueue+0x131/0x1200 kernel/workqueue.c:4342
-       drain_workqueue+0x133/0x240 kernel/workqueue.c:4533
-       destroy_workqueue+0xc1/0xa00 kernel/workqueue.c:6457
-       hci_release_dev+0x116/0x630 net/bluetooth/hci_core.c:2912
-       bt_host_release+0x6b/0xb0 net/bluetooth/hci_sysfs.c:100
-       device_release+0xd2/0x270 drivers/base/core.c:2658
-       kobject_cleanup lib/kobject.c:689 [inline]
-       kobject_release lib/kobject.c:720 [inline]
-       kref_put include/linux/kref.h:65 [inline]
-       kobject_put+0x1f7/0x640 lib/kobject.c:737
-       put_device+0x1f/0x30 drivers/base/core.c:3908
-       device_release+0xd2/0x270 drivers/base/core.c:2658
-       kobject_cleanup lib/kobject.c:689 [inline]
-       kobject_release lib/kobject.c:720 [inline]
-       kref_put include/linux/kref.h:65 [inline]
-       kobject_put+0x1f7/0x640 lib/kobject.c:737
-       put_device+0x1f/0x30 drivers/base/core.c:3908
-       hci_conn_put include/net/bluetooth/hci_core.h:1763 [inline]
-       l2cap_conn_free net/bluetooth/l2cap_core.c:2058 [inline]
-       kref_put include/linux/kref.h:65 [inline]
-       l2cap_conn_put net/bluetooth/l2cap_core.c:2071 [inline]
-       l2cap_chan_destroy net/bluetooth/l2cap_core.c:510 [inline]
-       kref_put include/linux/kref.h:65 [inline]
-       l2cap_chan_put+0x352/0x3f0 net/bluetooth/l2cap_core.c:537
-       l2cap_sock_cleanup_listen+0x176/0x4d0 net/bluetooth/l2cap_sock.c:1688
-       l2cap_sock_release+0x69/0x280 net/bluetooth/l2cap_sock.c:1615
-       __sock_release+0xb3/0x260 net/socket.c:733
-       sock_close+0x1c/0x30 net/socket.c:1527
-       __fput+0x3fb/0xb50 fs/file_table.c:512
-       fput_close_sync+0x118/0x250 fs/file_table.c:618
-       filp_close_sync+0x75/0xa0 fs/open.c:1632
-       __range_close+0x4a6/0x8b0 fs/file.c:919
-       __do_sys_close_range fs/file.c:1003 [inline]
-       __se_sys_close_range fs/file.c:954 [inline]
-       __x64_sys_close_range+0x1f8/0x430 fs/file.c:954
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
-Chain exists of:
-  (wq_completion)hci0#2 --> &chan->lock#2/2 --> sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2);
-                               lock(&chan->lock#2/2);
-                               lock(sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2);
-  lock((wq_completion)hci0#2);
-
- *** DEADLOCK ***
-
-locks held by syz-executor305/6033: 2, on CPU#1:
- #0: ffff8880736852c0 (&sb->s_type->i_mutex_key#12){+.+.}-{4:4}, at: inode_lock include/linux/fs.h:1031 [inline]
- #0: ffff8880736852c0 (&sb->s_type->i_mutex_key#12){+.+.}-{4:4}, at: __sock_release+0x86/0x260 net/socket.c:732
- #1: ffff888032ea1260 (sk_lock-AF_BLUETOOTH-BTPROTO_L2CAP/2){+.+.}-{0:0}, at: l2cap_sock_release+0x61/0x280 net/bluetooth/l2cap_sock.c:1614
-
-stack backtrace:
-CPU: 1 UID: 0 PID: 6033 Comm: syz-executor305 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- __dump_stack lib/dump_stack.c:94 [inline]
- dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
- print_circular_bug.cold+0x178/0x1be kernel/locking/lockdep.c:2087
- check_noncircular+0x146/0x160 kernel/locking/lockdep.c:2219
- check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x1518/0x1f30 kernel/locking/lockdep.c:5284
- lock_acquire kernel/locking/lockdep.c:5941 [inline]
- lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5898
- touch_wq_lockdep_map+0xad/0x1c0 kernel/workqueue.c:4300
- __flush_workqueue+0x131/0x1200 kernel/workqueue.c:4342
- drain_workqueue+0x133/0x240 kernel/workqueue.c:4533
- destroy_workqueue+0xc1/0xa00 kernel/workqueue.c:6457
- hci_release_dev+0x116/0x630 net/bluetooth/hci_core.c:2912
- bt_host_release+0x6b/0xb0 net/bluetooth/hci_sysfs.c:100
- device_release+0xd2/0x270 drivers/base/core.c:2658
- kobject_cleanup lib/kobject.c:689 [inline]
- kobject_release lib/kobject.c:720 [inline]
- kref_put include/linux/kref.h:65 [inline]
- kobject_put+0x1f7/0x640 lib/kobject.c:737
- put_device+0x1f/0x30 drivers/base/core.c:3908
- device_release+0xd2/0x270 drivers/base/core.c:2658
- kobject_cleanup lib/kobject.c:689 [inline]
- kobject_release lib/kobject.c:720 [inline]
- kref_put include/linux/kref.h:65 [inline]
- kobject_put+0x1f7/0x640 lib/kobject.c:737
- put_device+0x1f/0x30 drivers/base/core.c:3908
- hci_conn_put include/net/bluetooth/hci_core.h:1763 [inline]
- l2cap_conn_free net/bluetooth/l2cap_core.c:2058 [inline]
- kref_put include/linux/kref.h:65 [inline]
- l2cap_conn_put net/bluetooth/l2cap_core.c:2071 [inline]
- l2cap_chan_destroy net/bluetooth/l2cap_core.c:510 [inline]
- kref_put include/linux/kref.h:65 [inline]
- l2cap_chan_put+0x352/0x3f0 net/bluetooth/l2cap_core.c:537
- l2cap_sock_cleanup_listen+0x176/0x4d0 net/bluetooth/l2cap_sock.c:1688
- l2cap_sock_release+0x69/0x280 net/bluetooth/l2cap_sock.c:1615
- __sock_release+0xb3/0x260 net/socket.c:733
- sock_close+0x1c/0x30 net/socket.c:1527
- __fput+0x3fb/0xb50 fs/file_table.c:512
- fput_close_sync+0x118/0x250 fs/file_table.c:618
- filp_close_sync+0x75/0xa0 fs/open.c:1632
- __range_close+0x4a6/0x8b0 fs/file.c:919
- __do_sys_close_range fs/file.c:1003 [inline]
- __se_sys_close_range fs/file.c:954 [inline]
- __x64_sys_close_range+0x1f8/0x430 fs/file.c:954
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7faf65cfced9
-Code: c0 79 93 eb d5 48 8d 7c 1d 00 eb 99 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d0 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007faf65cc6168 EFLAGS: 00000246 ORIG_RAX: 00000000000001b4
-RAX: ffffffffffffffda RBX: 00007ffe09cd4b40 RCX: 00007faf65cfced9
-RDX: 0000000000000000 RSI: 0000000000000007 RDI: 0000000000000007
-RBP: 0000000000000021 R08: 00007faf65cc7000 R09: 0000000000000068
-R10: 00093e62c624c23e R11: 0000000000000246 R12: 00007faf65cc6180
-R13: 0000000000000072 R14: 00007ffe09cd47b0 R15: 00007ffe09cd4898
- </TASK>
-
-
+Signed-off-by: Jason-Marshall Fastner <jasonfastner@protonmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ sound/soc/dwc/dwc-i2s.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
+index 96d9b99..40a433c 100644
+--- a/sound/soc/dwc/dwc-i2s.c
++++ b/sound/soc/dwc/dwc-i2s.c
+@@ -349,6 +349,10 @@ static int dw_i2s_prepare(struct snd_pcm_substream *su=
+bstream,
+ {
+ 	struct dw_i2s_dev *dev =3D snd_soc_dai_get_drvdata(dai);
+=20
++	if (!dev->active)
++		i2s_write_reg(dev->i2s_base, CCR, dev->ccr);
++	dw_i2s_config(dev, substream->stream);
++
+ 	if (substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK)
+ 		i2s_write_reg(dev->i2s_base, TXFFR, 1);
+ 	else
+@@ -364,8 +368,12 @@ static int dw_i2s_trigger(struct snd_pcm_substream *su=
+bstream,
+ 	int ret =3D 0;
+=20
+ 	switch (cmd) {
+-	case SNDRV_PCM_TRIGGER_START:
+ 	case SNDRV_PCM_TRIGGER_RESUME:
++		if (!dev->active)
++			i2s_write_reg(dev->i2s_base, CCR, dev->ccr);
++		dw_i2s_config(dev, substream->stream);
++		fallthrough;
++	case SNDRV_PCM_TRIGGER_START:
+ 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
+ 		dev->active++;
+ 		i2s_start(dev, substream);
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+--b600a46ce684b2106de2e0e4d4a998c68987840f96a52bf8ec980d893c64
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="publickey -
+ jasonfastner@protonmail.com - 0x41E6995E.asc"; name="publickey -
+ jasonfastner@protonmail.com - 0x41E6995E.asc"
+Content-Type: application/pgp-keys; filename="publickey -
+ jasonfastner@protonmail.com - 0x41E6995E.asc"; name="publickey -
+ jasonfastner@protonmail.com - 0x41E6995E.asc"
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCkNvbW1lbnQ6IGh0dHBzOi8vZ29w
+ZW5wZ3Aub3JnClZlcnNpb246IEdvcGVuUEdQIDIuMTAuMAoKeGpNRVl3b2JpUllKS3dZQkJBSGFS
+dzhCQVFkQXk3OW1FdmtUQUtnYTFYMDc5aXRqVis1M0FTSGF6dElmYlZnVApLcE91bExYTk9XcGhj
+Mjl1Wm1GemRHNWxja0J3Y205MGIyNXRZV2xzTG1OdmJTQThhbUZ6YjI1bVlYTjBibVZ5ClFIQnli
+M1J2Ym0xaGFXd3VZMjl0UHNLUEJCQVdDZ0FnQlFKakNodUpCZ3NKQndnREFnUVZDQW9DQkJZQ0FR
+QUMKR1FFQ0d3TUNIZ0VBSVFrUTJlc2pjZzFoTDFzV0lRUkI1cGxlS3ByblhNb3NDei9aNnlOeURX
+RXZXOVpUQVFEMwpjdW5MYmRtalZFV0d3VS9CZVhFL1JRYkZ2Y0ZqcUR4aTFHRUpmYkJvUXdEK09N
+dW1lT1Vmc3JJSGNDM0dmclIrCmROSGJobTFLQUpEaFNKSXFxdllMSVFUT09BUmpDaHVKRWdvckJn
+RUVBWmRWQVFVQkFRZEFJeEFkMFVSMzRzbFcKdWpxNzIvSFlVcTdrWWNWSzVsWFltaVhvUEtuTkFU
+VURBUWdId25nRUdCWUlBQWtGQW1NS0c0a0NHd3dBSVFrUQoyZXNqY2cxaEwxc1dJUVJCNXBsZUtw
+cm5YTW9zQ3ovWjZ5TnlEV0V2VzQ3SEFQMGZWNnVCQU0xWU4rNkYvM1BlCjlDallBcVBCUlp0M1V0
+MDlJelp6TmxDZDhnRC9ZSmVLcEQrRDJkdzFqL3d1UXdIaWpjbSt4Nk51Mm1JR3pYNjIKcG9kUjRB
+ST0KPXJTY0oKLS0tLS1FTkQgUEdQIFBVQkxJQyBLRVkgQkxPQ0stLS0tLQ==
+--b600a46ce684b2106de2e0e4d4a998c68987840f96a52bf8ec980d893c64--
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+--------d8255b39ef1ce390a4e1f5d3e6790421ac253658ae4977f695f354035c09a3be
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
-If you want to undo deduplication, reply with:
-#syz undup
+-----BEGIN PGP SIGNATURE-----
+
+wqsEARYIAF0FgmsvUMgJENnrI3INYS9bNRQAAAAAABwAEHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmf5iVoUZVe1KOBOkJrr+NlXFiEEQeaZXiqa51zK
+LAs/2esjcg1hL1sAADaHAQCzddo/0wM42T+zuag7d9qiRfuOmBnUhkqRE2s5
+2JKmAwEAgxR3N2+jbeAFYynZ51eQ+78jElQszP4cFAlwHlQYAwE=
+=sQGk
+-----END PGP SIGNATURE-----
+
+
+--------d8255b39ef1ce390a4e1f5d3e6790421ac253658ae4977f695f354035c09a3be--
+
