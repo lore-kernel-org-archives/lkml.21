@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798291730;
-	b=Bm9Ty1WIaRJLznMuZ8xGwRCNQXUmMaYzdEeT0FbuwNP6xw/pg2TwY4C+6YxPmcg/YWrW
-	 Avmobo5UrRfScOZO65QL1KdYNkvJTXajyPJrPsnxwKDP6Aw5a/HtlDz8cHwMxGSDZFz1n
-	 Kxsy2lj731v1s/rtHD7Fv4Gu2JLTqOp0l19GugBTysS0J8JXUabmh0PuDH+maZMK8Vacg
-	 kY9jIwja4HNn2pv8l6d0wbYLRJ955GRiNKrR8t1Ffgid7zwgySNZDSsBuyCtKGBj1S5Kp
-	 /VKQr/IlRVmcUcM2UfKUfqkmDaECm3sbEY4M6jHfbE45PvClnW3MQ+lMiENdd850Lww==
+	t=1798291753;
+	b=Ord4AqzlEV1mayF4rb3J3G7tBg9rhTNRU40yKMfOshzcqc4cLhhAjqnp40uBnYqYmguQ
+	 Y9yFRKUnHKS8IDPh6S2DSfXWy0NFll/3B+1qZzqNfxsWJXoiyAtob9TGuJz3k6+3lgI3F
+	 esJ9x368DiiWwtbXj3aA6vONDqSN/DnSC5DTPX8J/iLoXQ5tDctiwq+hI6qPTvK5KqX/e
+	 aih5TMuvXfNZXQBIBCEvkWAxBVb6Us70D6KAA9635OnvlkrFsq13ub4a4H25KTH617Ujf
+	 unJBWGYqT2yG6II4qwrrraeHu+2P8v/P6eFpHXr+cD4AMHPqbFwQahBz7mJko326vtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798291730;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9l5Vq/+42GZX0yFDQFFS655EkgZZaErmJmwhgNnb9No=;
-	b=M+7ns34euoDd2uY718ZeYE+shh8niHJOuPnq27BufKJXdY9OrqZ/SL+HTeOJ8Wzy726C
-	 8LyEjW+eErtju5RcGflpTWhZlIzF0y6ZRsYMWXkoLJuX5tpedSPvWrWbK8nxbKZUfzwrV
-	 NdwXTlhG7nWkALQITmRdVEZB3zcbL9be2e2IVz24uzESEpj0eCdXQWvL2nG1s+XlMvOqL
-	 ekft/msnTBlTgSwyD5EM4EppONn3VtgmAf+ADv9VhfxbVgcHDiO7+/+RIteIK7zNhagF1
-	 KePaCNxCaBVD7h3S1eOAECaTOjAaZ8hT4Cf9nqry8xrfaDrEl5o5u+RaAQIAx6iyvlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798291753;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=B6Fj5ovf2WTUzWnqM2ZoAnbJV2H/ci7smo9XmV88vm0=;
+	b=Knw/Cs34mJ91E4SbTOPLD+w+QPeyY88SMDc+c4fcmJ6bb0VyQRWnEJXT5sbVwwKgLHmM
+	 QG09HdJ/bzx77vwv7zlHtwiXg+TQyJT2sdTa6yvVKfAhlJgdokNpVnHEpzHeLFbrQjpke
+	 tHd2ZKEHrQH0RSIwPxrpje5QTvlpHbPBheV/66MTkGKh/CufyS+WsflCZsHtcvIZxL5ST
+	 QPyl5fp3d/t2E10ybhycDbETrcIERnx5/qFKuBkc5kGRLPgQbpWY+AO6otued9HbfLuVL
+	 KFrLThCJXt3O9OZlaZvwPMmX9PS1lo6t7BHRKrCSfou2mfj+EIj17A9UBLUfV0m4Uzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oj2Rkf2W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=YDuA7YHe;
+	arc=none smtp.remote-ip=185.70.43.22
+Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F3F2606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBE1E606A31A;
+	Sat, 26 Dec 2026 13:29:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBE1E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oj2Rkf2W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B8F81F000DA
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:28:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798291730;
-	bh=9l5Vq/+42GZX0yFDQFFS655EkgZZaErmJmwhgNnb9No=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Oj2Rkf2WGflhnT1G0w3AVhKMVid/Danak07p83kMfL9MZvWz/pwKmZrxjcHt7GUo8
-	 KjQ/6HnCxMeATMmRNpJKr8JXcWh0o6MXs2yYpA1pQnBPW6HTsIrmVJwjbCEerLMLcq
-	 Iq3dfm0mWK5Mxr09U+gwGLuEyvmbsOatv+YbMzUmGLcvo9qz0mO/BaUljAbX7yJpZl
-	 qU/fEm7sv//PrbHSWqVE8nnM4DVnEs/dGE8pzs7nzVsM5/EMG2A/vwgScOnlDauzqS
-	 KrA/gME15zBSQDTOeT6H2rwAB5Ze1uKv90Q89+gKJ65V3pjy66aCNQ0MqxEFLuD907
-	 0Fg3clM9ZTY8Q==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c5c37147b6so2343209e87.2
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:28:50 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGvcLaPqPdUYQRXKkuI9wZK9LgoeuLT78Y3o4c4GN378Irs9j7sFMG4vJTBPuTuMKvJlD5T7jWriC0PuXc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLsYMTh01QmkGAZQrWQYRPP9ojF2npltfPG2p8VB8Lll9an0Z1
-	FV7IYZmlx/8cn8p7SDVsRiKHCxBDlwBSs+cOwUmDtMDvqcJj74GssKqZ2pXT//V384cW9r5W254
-	sSjQQPQ18YFR/O9+Hid4eRGYM18zcy8U=
-X-Received: by 2002:a05:6512:3c9d:b0:5c4:fead:5f44 with SMTP id
- 2adb3069b0e04-5c5a4013623mr3362815e87.57.1798291728995; Sat, 26 Dec 2026
- 05:28:48 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=YDuA7YHe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798291750; x=1798550950;
+	bh=B6Fj5ovf2WTUzWnqM2ZoAnbJV2H/ci7smo9XmV88vm0=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=YDuA7YHeaMvmsk0Lal1tso9bmk8fVDc4mP3izPAM71jaZbdu4I6BLiPH4DIEcq//W
+	 Xrxwt/Kkr4l5H6dM74mzVjyBTM2Rv4Q0jp6MN8DXJvlsFlxkpiBmSVhmx4FcprlmDb
+	 KBlrDOP2YyEUQBLhyFlnnpvt5QyNvw7yB+v8+DZHxqMKmGz1lUxi4P1xbWLKPWtUV1
+	 VlFjmfYDKJdLTf7vmh7Rh5yi/mJ0Uke2yoaov8rLyd1n/QR6PMJAtihkMrV3r9S/3C
+	 Cj1ACPN0F7QbD0hid75juGImz9WN0+JXfRBCs1UR4+p43G71kQ5uJb/9jZ2Lz8nSVg
+	 ae1LTrDVHL45g==
+Date: Sat, 26 Dec 2026 13:28:55 +0000
+To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, Ignat Korchagin <ignat@linux.win>
+From: Ryan Prinz <rc4d5a@protonmail.com>
+Cc: Ryan Prinz <rc4d5a@protonmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v4 1/2] pkcs7: Fix digest export for ML-DSA signatures
+Message-ID: <20261226132834.3387637-1-rc4d5a@protonmail.com>
+Feedback-ID: 190731814:user:proton
+X-Pm-Message-ID: ff7da95bdbfd36e73d1bbb64ce54e54a56ee1ee9
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,49 +61,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224-arm-lazy-preempt-v1-1-979aa0a0a7e3@kernel.org>
-In-Reply-To: <20261224-arm-lazy-preempt-v1-1-979aa0a0a7e3@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 26 Dec 2026 14:28:36 +0100
-X-Gmail-Original-Message-ID: <CAD++jLm0nWCBT898LJe45mZj212ereC8Aq42CxcoKAgsnbthhw@mail.gmail.com>
-X-Gm-Features: Aa3M54qerit4A-9cMcrBzOlQrdeV4jSGdi_IXA7XTN4Io7j7Go4qJw8hgXQBKg4
-Message-ID: <CAD++jLm0nWCBT898LJe45mZj212ereC8Aq42CxcoKAgsnbthhw@mail.gmail.com>
-Subject: Re: [PATCH] clocksource/drivers/sh_cmt: Start CMT1 early on R-Mobile A1
-To: Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	Linus Walleij <linusw@kernel.org>, Russell King <rmk+kernel@armlinux.org.uk>, soc@lists.linux.dev
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-renesas-soc@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 24, 2026 at 6:20=E2=80=AFAM Linus Walleij <linusw@kernel.org> w=
-rote:
+pkcs7_get_digest() hands callers the digest of a message's content.
+Its only in-tree caller, ima_collect_modsig(), checks module hashes
+against the binary blacklist with it.
 
-> On R-Mobile A1 both the CMT and TMU drivers register at subsys_initcall()
-> time. With PROVE_LOCKING enabled, boot hangs in the RCU Tasks self-test
-> at core_initcall() time. The first grace period can sleep for HZ / 10
-> ticks to recheck runnable tasks, but no timer interrupt can wake it up.
->
-> Enabling lazy preemption on ARM exposes this with the default preemption
-> model. Full preemption already triggered the same hang.
->
-> Set up CMT1 in the always-on C5 domain from timer_probe(). Register
-> the clock event at early_initcall() time so that the delays between
-> register writes use the calibrated delay loop. Reuse the running timer
-> when the platform driver probes and attaches to the power domain.
->
-> Fixes: f5b2b08e7157 ("ARM: 9529/1: enable PREEMPT_LAZY")
-> Reported-by: Geert Uytterhoeven <geert@linux-m68k.org>
-> Closes: https://lore.kernel.org/CAMuHMdV0dGTFA08beu16LNS28RHYY6yDjjmuC42r=
-P4izMTwddA@mail.gmail.com/
+Since f3eccecd782d ("pkcs7: Allow the signing algo to do whatever
+digestion it wants itself"), ->m holds the data to be verified for
+signature algorithms that digest the data themselves, such as ML-DSA,
+rather than a content digest: the raw content when the message has no
+authenticatedAttrs, or the re-tagged signedAttrs blob when it does.
+pkcs7_get_digest() consequently returns -EINVAL in the former case
+("No digest available") and the signedAttrs blob in the latter, which
+is not a digest of the content.
 
-Forget about this one, I sent a v2 in a series with other Renesas
-fixes.
+With authenticatedAttrs, pkcs7_digest() has already verified the
+messageDigest attribute against the digest it computed over the
+content, so return the attribute value in that case: it is the content
+digest under the signer's digest algorithm.  Without authenticatedAttrs
+there is no content digest, and -EINVAL is still returned as before.
 
-The idea to initialize timers at subsystem init time seems to be
-confined to three Renesas timers and frankly I consider this
-a bug.
+For algorithms that don't take the data directly, the exported digest
+is unchanged.
 
-Yours,
-Linus Walleij
+Fixes: f3eccecd782d ("pkcs7: Allow the signing algo to do whatever digestio=
+n it wants itself")
+Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
+---
+v4:
+ - Resending unchanged together with a reworked patch 2/2.
+
+v3:
+ - Resending unchanged together with a reworked patch 2/2.
+
+v2:
+ - Resending unchanged together with a reworked patch 2/2.
+
+Verified dynamically in QEMU against the current tree with a
+detached ML-DSA-65 message signed by OpenSSL 3.6.5 with signedAttrs:
+pkcs7_get_digest() returned the 107-byte re-tagged signedAttrs blob
+under the signer's sha256 instead of the content's sha256.  With this
+change applied, it returns the 32-byte sha256 content digest instead.
+The certificate in the message verifies.
+
+AI Disclosure: An AI assistant was used to assist with the analysis
+and testing. I have verified the issue, the fix, and the test results
+myself and take responsibility for this contribution, per
+Documentation/process/coding-assistants.rst.
+
+ crypto/asymmetric_keys/pkcs7_verify.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git i/crypto/asymmetric_keys/pkcs7_verify.c w/crypto/asymmetric_keys=
+/pkcs7_verify.c
+index dc9b69478a52..1a44b70ed9d3 100644
+--- i/crypto/asymmetric_keys/pkcs7_verify.c
++++ w/crypto/asymmetric_keys/pkcs7_verify.c
+@@ -156,8 +156,20 @@ int pkcs7_get_digest(struct pkcs7_message *pkcs7, cons=
+t u8 **buf, u32 *len,
+ =09=09=09=09 * intermediate digest. */
+ =09}
+=20
+-=09*buf =3D sinfo->sig->m;
+-=09*len =3D sinfo->sig->m_size;
++=09/*
++=09 * For a signature algorithm that digests the data itself (e.g.
++=09 * ML-DSA), ->m holds the signed data rather than a digest of the
++=09 * content.  With authenticatedAttrs, the content digest has already
++=09 * been checked against the messageDigest attribute, so return that
++=09 * instead of the signed data.
++=09 */
++=09if (sinfo->sig->algo_takes_data && sinfo->msgdigest) {
++=09=09*buf =3D sinfo->msgdigest;
++=09=09*len =3D sinfo->msgdigest_len;
++=09} else {
++=09=09*buf =3D sinfo->sig->m;
++=09=09*len =3D sinfo->sig->m_size;
++=09}
+=20
+ =09i =3D match_string(hash_algo_name, HASH_ALGO__LAST,
+ =09=09=09 sinfo->sig->hash_algo);
+--=20
+2.51.2
+
