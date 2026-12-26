@@ -1,67 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=149.28.215.223
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798300146;
-	b=zLfbSq6OZYlqufLqiXj28pZCpSZj/H1nRcF1VIeEb7yiTVCRm7xr/SBPiMyj0mwy5D6f
-	 cJNRe0XNpbcep8w3eCtJiQQXVkXEr97p2Vg+gEGkekBaTzEj9F+VvUqH/pwWRZ3wAIzXu
-	 mOCvpZ3TTb6tTdWq/GzOFdAtbt4k0FSobio8lXg5Q800R7guC90Oyqejy+3VeVttJzlRS
-	 9VSk+AtRH/5Y58f68BuqLoBi/cV2q77vd/CEHdlxoHk3ybaj5jNtci5OBJBfM4OcXeG0Y
-	 jb0kDDNzQ73ofn6dL4vnbjVuv/NXUdA5q9MFD9FUeN52e5nPtJ7oRJ1Wsmrw9n9AQNw==
+	t=1798300535;
+	b=EkvCw0QCcN0gjYXWfjdCpd8McL/YP/xxYdPRJH0ks0ADOEJjIvr7rZU2e1IyNA0akARN
+	 N0rNIcxYGn0D1ThNmVeVxAtgyoBbiqgmsPKL3D2flsgKmZXKM0PLEfeiprFJSSu9ZV1EZ
+	 5HfxpOt7WAGsJOYCHMCRe+Z/iLSFeA1MfuphfwlbxR4DfLgT0FxWzZSmO/wSwyXXnCxtc
+	 CQWLNhPL6TIZMylXiYQBzjeSq98czUjz/k35HJr/wtpDKj37uFsnvVWMr2CG+nfQVzaZt
+	 sMNlk8ztwInkL/dKuLRK+4aRBXcMnsUoKGSA5UWNW6mYhXwZTDUcyme2npdbAqPjLtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798300146;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3xUV9X5prOI/DQsh2DvlBhIWVLAToVqAEwPtNTpvFnE=;
-	b=E4LofSHy6bf7yXnfEIBmmE3PPPEPgmjmktSPBEx/UqwHzt4jHYzzarQMthZooEWPNpQS
-	 i4B/a83a4OqHYStWuFzXcCkSa8npk+q5rRDHa2BkdxQlEnGTE5/Lxi2Vfb1EL73q9u9jq
-	 TQNrH4ieJeZdsDTpFSHsvzwD+I6CyWpn3+HS19SA9cpBPsADKl8fH0cKt56Zc9vf3Gi5I
-	 r3b5KncH0nk5J+dWg3SFBoTbWg3fUmUvHjpOtrItvnDHFDtBwh28YshtIObytD6d1cEZD
-	 OTHCk4n8FPiinX6Tra8s5gmUQMSrvniF+TWJlEtSJOd+1q0Ohs3qzCGFXT8jiaWZr+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798300535;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=u1lfcfkUdevVRNFuwkgV9yTXhzi/kB3oh1bgSiyGVig=;
+	b=Tfk+VLMNg++eiIl14ymXU9SLMgNojGoAgViCSNCKTKGhS21GbKgZDX7XncC9OAIgXsoJ
+	 B5s32ZMSVC6ECaby6R5yhBWys2ogq+b3bAVA/9L4HBBPPtp2yvc7y87qbpQRSLAGZ0+GR
+	 1rDDuRr3V4gaxVGu4LA+BeY2t2sb+skBs6Kr29t2KM1WW7MMGMmwoExS9Lk2Z1IVIiMnO
+	 Zg+78R7v6734lqTTv0OyuaQfG6R/MEVj1i03XsL9jvJ2CY693L3vK+cHWOkcLZgB6IXy0
+	 9m7ek8x9B5DuCSe5Qpipyx8uqFxTHdrWo5nbSMisPXGxkaAJ6wIfQy2wf/YHPEF0AMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Hq8H7bLQ;
-	arc=none smtp.remote-ip=95.215.58.40
-Received: from out-40.mta1.migadu.com (out-40.mta1.migadu.com [95.215.58.40])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lineageos.org;
+	spf=pass smtp.mailfrom=fe-bounces.lineageos.org;
+	dkim=pass header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=jYiX19GB;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=Cxz369h0;
+	arc=none smtp.remote-ip=149.28.215.223
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [149.28.215.223])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441A6606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:49:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 441A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B627606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:55:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B627606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lineageos.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.lineageos.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Hq8H7bLQ
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Ub/HKWWOl5ZOYVvYPr9389e+FtdN6eBoh7YcOZrxw3I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798300143; v=1; x=1798904943;
- b=Hq8H7bLQ7k+87vv7n0Ugs9rhStokjx+zzfMSfIk9t+4cmJntJhWaLEH86ZhAXaltVH5PfqfK
- KudEblq5L2lwtaSpuWTIxM7fMBtr/un6a8rVZX2ROoeSQp5nbjGr1uJU2B4Ko+OkwP/jf93YaYt
- zcqT8dgHY/aHilitFlQo7xR4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8a57638262eaa005;
-	Sat, 26 Dec 2026 15:49:03 +0000
-X-Mizu-Trace-ID: 8a57638262eaa005
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 26 Dec 2026 15:48:59 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: Li Ruijian <li.richking@gmail.com>, Jason Wessel <jason.wessel@windriver.com>,
- Daniel Thompson <danielt@kernel.org>,
- Douglas Anderson <dianders@chromium.org>
-CC: kgdb-bugreport@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Naveen Kumar Chaudhary <naveen.osdev@gmail.com>,
- Tim Bird <tim.bird@sony.com>, Jens Axboe <axboe@kernel.dk>,
- Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v3=5D_kdb=3A_fix_NULL_dereference_?=
- =?US-ASCII?Q?in_kdb=5Fsummary=28=29_before_bdev=5Fcache=5Finit=28=29?=
-In-Reply-To: <20261226051836.194855-1-li.richking@gmail.com>
-References: <20261226051836.194855-1-li.richking@gmail.com>
-Message-ID: <04BE6097-56A3-4B5F-8C24-20277E2D9267@linux.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=jYiX19GB;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=Cxz369h0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lineageos.org;
+ h=Cc: To: Content-Transfer-Encoding: Content-Type: MIME-Version:
+ Message-Id: Date: Subject: From: CFBL-Address: CFBL-Feedback-ID;
+ q=dns/txt; s=fe-2eefaa527c; t=1798300528;
+ bh=u1lfcfkUdevVRNFuwkgV9yTXhzi/kB3oh1bgSiyGVig=;
+ b=jYiX19GBKFoidPeq+/pcZejecP3Q+felDE/WtrLhq4mFhmvYTAJvjifXhEv9crxiNE8Ztt4pz
+ 7uoCmIywERfCtxXeOPQ9AlLx1P3Ub49U66NOivzactwOqDuzX/LlmetHlqruDwY5dTIzYab9BUf
+ pqPBm4auxmkHieBeE+o37Ko=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Cc: To: Content-Transfer-Encoding: Content-Type: MIME-Version:
+ Message-Id: Date: Subject: From: CFBL-Address: CFBL-Feedback-ID;
+ q=dns/txt; s=default; t=1798300528;
+ bh=u1lfcfkUdevVRNFuwkgV9yTXhzi/kB3oh1bgSiyGVig=;
+ b=Cxz369h06j0b8tENopzGJeaYGsikHgjVdNACAJpQ1vXkOgZTiZrWJ2DTZ82ei5d4i6l7V8yd7
+ bb5CAgk0f00vjoeup3SJDCCXhOviUItGzPtC7/9VLZWBne2WYj+Ik7CF8p4WalscInQP/iiApD1
+ tclCADkjw1Zm8ZHQjiAKdQA=
+CFBL-Feedback-ID: 6b2fe36e65b735d5819236b6:2e4e5e714b6ca9e5bac77a91f27f73f6
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b2fe36e65b735d5819236b6
+X-Forward-Email-Sender: rfc822; niclimcy@lineageos.org,
+ smtp.forwardemail.net, 149.28.215.223
+X-Forward-Email-Version: 2.19.56
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+From: Nicholas Lim <niclimcy@lineageos.org>
+Subject: [PATCH 0/3] ARM: EXYNOS: Fix Exynos4210 suspend and turn off more
+ supplies
+Date: Sat, 26 Dec 2026 23:55:09 +0800
+Message-Id: <20261226-i9100-suspend-v1-0-47d9e9d9a361@lineageos.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,87 +78,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf21gMqWW5CqlCzGjziaVDJVC8
+ O6C7wCvw7WZOjJ1ND3M7VuRKQ6EeZvqqsEKMkFYxigyBkuROfjPd60l6GPR18wlPYUxEPami/3
+ v7/05zwv41e8VXwAAAA==
+X-Change-ID: 20261226-i9100-suspend-e3fe7c0d9520
+To: Russell King <linux@armlinux.org.uk>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, 
+ Nicholas Lim <niclimcy@lineageos.org>
+X-Mailer: b4 0.14.3
 
-On 26 December 2026 05:18:36 GMT, Li Ruijian <li.richking@gmail.com> wrote:
->Running the kdb "summary" command at an early kgdbwait prompt crashes
->with a NULL pointer dereference in nr_blockdev_pages(), because
->kdb_summary() calls si_meminfo() before bdev_cache_init() has allocated
->blockdev_superblock.
->
->Calling nr_blockdev_pages() from kdb is also unsafe later on since a
->stopped CPU may hold blockdev_superblock->s_inode_list_lock. Read
->totalram_pages() and global_zone_page_state(NR_FREE_PAGES) directly in
->kdb_sysinfo(), and report "Buffers:" as "unavailable" unconditionally.
->
->Fixes: 1008fe6dc36d ("block: remove the all_bdevs list")
->Cc: stable@vger.kernel.org
+Hi everyone,
 
-Looks sane now,
+LineageOS 17.0 on the Galaxy S II (GT-I9100) uses Samsung's 3.0 kernel,
+which turns off VDD_ARM and VDD_INT in sleep. When I did the same on 6.18,
+the device never woke up. Leaving them on works, but it didn't make sense to
+me that the old kernel could do this and the new one can't.
 
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+The reason I found is that the L2 cache is not invalidated on resume.
+The 3.0 kernel does that. Mainline did too, but it got lost in 2012.
+Patch 1 adds it back.
 
+Patch 2 is a separate bug in the same file. After one suspend,
+CPU1 resumes from coupled AFTR into a corrupt context.
 
-See how small it is now? Saves backporters time :)
+Patch 3 turns off VDD_ARM, VDD_INT and the GPU supply in sleep on the
+Galaxy S II. It needs patch 1, or the device won't wake up.
 
+I tested all three on my device, with a kernel based on the Android Common
+Kernel (android17-6.18, 6.18.70). On mainline they are only build-tested.
+I have not tested Exynos4412, so it would help if someone can.
 
->Signed-off-by: Li Ruijian <li.richking@gmail.com>
->---
->v3:
->- Print "Buffers: unavailable" unconditionally and drop <linux/fs.h> and
->  the blockdev_superblock check (Bradley Morgan).
->- v2: https://lore.kernel.org/r/20261224104633.3159354-1-li.richking@gmail.com
->
->v2:
->- Rewrite the commit message concisely (Greg Kroah-Hartman, Bradley Morgan).
->- v1: https://lore.kernel.org/r/20261223070203.461205-1-li.richking@gmail.com
->
-> kernel/debug/kdb/kdb_main.c | 15 ++++++++++-----
-> 1 file changed, 10 insertions(+), 5 deletions(-)
->
->diff --git a/kernel/debug/kdb/kdb_main.c b/kernel/debug/kdb/kdb_main.c
->index 40c332d2179d..4ea0e835cc63 100644
->--- a/kernel/debug/kdb/kdb_main.c
->+++ b/kernel/debug/kdb/kdb_main.c
->@@ -24,6 +24,7 @@
-> #include <linux/vmalloc.h>
-> #include <linux/moduleparam.h>
-> #include <linux/mm.h>
->+#include <linux/vmstat.h>
-> #include <linux/init.h>
-> #include <linux/kallsyms.h>
-> #include <linux/kgdb.h>
->@@ -2371,9 +2372,13 @@ static void kdb_sysinfo(struct sysinfo *val)
-> 	val->loads[1] = avenrun[1];
-> 	val->loads[2] = avenrun[2];
-> 	val->procs = nr_threads-1;
->-	si_meminfo(val);
->-
->-	return;
->+	/*
->+	 * si_meminfo() calls nr_blockdev_pages(), which dereferences
->+	 * blockdev_superblock before bdev_cache_init() and takes
->+	 * s_inode_list_lock, which a stopped CPU may already hold.
->+	 */
->+	val->totalram = totalram_pages();
->+	val->freeram = global_zone_page_state(NR_FREE_PAGES);
-> }
-> 
-> /*
->@@ -2413,8 +2418,8 @@ static int kdb_summary(int argc, const char **argv)
-> 	/* Display in kilobytes */
-> #define K(x) ((x) << (PAGE_SHIFT - 10))
-> 	kdb_printf("\nMemTotal:       %8lu kB\nMemFree:        %8lu kB\n"
->-		   "Buffers:        %8lu kB\n",
->-		   K(val.totalram), K(val.freeram), K(val.bufferram));
->+		   "Buffers:        unavailable\n",
->+		   K(val.totalram), K(val.freeram));
-> 	return 0;
-> }
-> 
->
+I used an AI assistant (Claude Code) to help debug the hang,
+to write the patches, and to script some of the tests.
 
+Signed-off-by: Nicholas Lim <niclimcy@lineageos.org>
+---
+Nicholas Lim (3):
+      ARM: EXYNOS: Invalidate the L2 cache when resuming from sleep
+      ARM: EXYNOS: Restore S5P_CENTRAL_SEQ_OPTION after suspend
+      ARM: dts: samsung: exynos4210-i9100: Turn off VARM, VINT and G3D in sleep
 
---- Thanks!
+ arch/arm/boot/dts/samsung/exynos4210-i9100.dts | 12 ++++++++++++
+ arch/arm/mach-exynos/common.h                  |  1 +
+ arch/arm/mach-exynos/sleep.S                   |  7 +++++++
+ arch/arm/mach-exynos/suspend.c                 | 12 ++++++++++--
+ 4 files changed, 30 insertions(+), 2 deletions(-)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261226-i9100-suspend-e3fe7c0d9520
+
+Best regards,
+-- 
+Nicholas Lim <niclimcy@lineageos.org>
+
