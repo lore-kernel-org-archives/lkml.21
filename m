@@ -1,64 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.189.189.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798323400;
-	b=cieP2bbJrMCJSadY3Gzg1HMInSqBQtPiBBA5G5JtJPyUJ2ec1KaN9lp7kUrUFEbUOfQb
-	 N2n9mcc9pvBeq3a2XNdrziM/dbmMM8OYNCFJsWg6EKXW98sAC/Oy2C2Fgi0ugViEeUtJK
-	 80n+d3SQMOAVasiLTTLxo4rlfMgteQWrc+wnXuTuhcVHvqsyQqQpvSy/6igW1THJ1uJgq
-	 1ULAEo7xs3AaY5M+e4QkmpEtXC3bU7Y8UTWOIb+llGL4BwFErm5IMKIgVmXnKjh75KblD
-	 vetxa3f3hAtV9VCnkE6wq8jfJzPwmSzKrGm1/68M1V2oIO3SyIxRLicM+NOdokRtclg==
+	t=1798323751;
+	b=bvjt4h4ga7jdI3IpA+Vi6To9humFy8OeWLH60Yd3u/ZCIrmSjINIVbpcvF7+SKL+MYab
+	 qgl5dFoTZ4XjhCL5bd0bFFFcWrB6rDYptfMXY7e+kcXsE5pD9vAdObYRgoulyWEPj45zy
+	 U74iAlxwqwFXDGwBCHcZrd+/uxJuSJDj+azt0FXMpd3YWM6JagOhQLxJHqyydvuK25QBr
+	 a7mNserShBqTdyRjKLPOkoZY6uQKL7+LH1wcG2rEFID6q3cltXYP+LXcrT6OXcEJX9Au/
+	 SDb45fGEtDFKHqpmNAXTB0do4SgLzzaT2Tfb1iOocWeWQJqMGdFxZQRPE4lYo2EJBkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798323400;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798323751;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mOXeu9p/zfli33tVIR6XoOOTPTZiJ1DVAzIffUaQ/M4=;
-	b=TqM+G5LTucjo7tkDNHxzcHsZTYX8fti9x9/T0FusvcILXbLqVonfbQh02w2K0JjftuhK
-	 49jw0YZqSBwNDs59T8wyL/CO/9nIdijRlebIONEMXVOVOqb5pJRh5r3nHREU9VvX+IRN7
-	 aYPfjR4xr+I+GLOKIhbEfIfirEjR2y9hJOgG59SBmilBFjkK16uPT2PeiDC7Qzr6IuRfN
-	 20ENphX/e6TP4WL/uuprZZ/r8oM0myqv/b3NcSKqDla4BW5CEHz2fZ4mfp93tJJihviAj
-	 ubc7ljlOlO8YomeklqkvSyWvbp9FaNy5KIQwyIhzOgRUZC57UpLeXesOU9yzMVkYysw==
+	bh=Ei5rLXFaClUwzi2u5cm3w229zv5JsknJwUQHilHTHbw=;
+	b=uwuxzCS3rdB6unUBg1z8+h0/tYn3giuA713Q8LQD078fGFq/qjc8xGrDbI2pzSJeOqT5
+	 cvU3vuNszzUJeizqF4kxdOtWr4bD7yomU1zoKjQ++g+pq7zRqBdpo/Cvcyto+bkNYJ9pp
+	 NhZACCEl22G76d52CzDqv6cYuiYsLd59qP/NC2OaD3rciBAM1Prr035E04sXi7IH7d+Vp
+	 1wWe1jIh/QzJLV9OiToOJMhWj/2K20sC0MtoGTk5IZd76wgnEu7A/ZZ5JjjDV2Fm8sJk5
+	 dAT2WZmiYy9LPFEqiLNN9mjzquChMOZkZfgf0D+hsbjYYU7khZ8XmLCdUvzbPOF7DGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ten.jp;
-	spf=pass smtp.mailfrom=ten.jp;
-	dkim=pass header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=ZQ7Vqgni;
-	arc=none smtp.remote-ip=103.189.189.57
-Received: from b.same.jp (b.same.jp [103.189.189.57])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=me1aWiff;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 032AA606A31A;
-	Sat, 26 Dec 2026 22:16:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 032AA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ten.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ten.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA491606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:22:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA491606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=ZQ7Vqgni
-Received: from b.same.jp (localhost [127.0.0.1])
-	by b.same.jp (HAKO) with ESMTP id 43DD5164C20;
-	Sun, 27 Dec 2026 07:16:26 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ten.jp; h=cc:cc
-	:content-transfer-encoding:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=hina;
-	 bh=mOXeu9p/zfli33tVIR6XoOOTPTZiJ1DVAzIffUaQ/M4=; b=ZQ7VqgniUlZe
-	vPCIKilCD9A+uP8n03pu97gMKjIKjuNVmw0OjgUzYWw2Ih5tIn1d8TqBvSPZRkPn
-	AS6dow/k6Ai/S2y81426jpdK0nTrcOgnLImMShfV3nKevzfdATuIdBQXLonUUbsH
-	UgDWKG4gjjTCKd0nssq30z+3Ljg65dmL3ZBHU92aSe7PwAc5yVNoO1VT7vpzxQlc
-	YFTii++VMOznmKBapLvNyVqAciT89Y10JHv1xOesr9y9/KXsjkjKNMuoelZhWMCm
-	hEJyzXLdwteF8q04OVz+0onU2h4VwICApf7Qx6xjmY0dTp1dEkPEEOaMQo6e71zD
-	8PrQr2ntPg==
-From: haru@ten.jp
-To: Sasha Levin <sashal@kernel.org>
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
-	patches@lists.linux.dev,
-	stable@vger.kernel.org,
-	ntfs3@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=me1aWiff
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b92245c36dso30806247b3.3
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 14:22:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798323750; x=1798928550; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ei5rLXFaClUwzi2u5cm3w229zv5JsknJwUQHilHTHbw=;
+        b=me1aWiffS+v2F7SKeI8ZT52FI2NVzdhHVnCTkLLVOVKDfgL9NGkUCdoRSWJgvrsorc
+         Fbbz4SJJzb/amN6QYRCKra6nrGq+KsMh8UPvtXMIMS1vyw/HYDjlelhc3GYOQQD1w30M
+         tnHj7Juhlg6ANAServ17gczCi1YRE/NhPk+MaX9fHT1Hnz7zMktZJErKJPPcKMS9yO0y
+         UBHrq3Y8stM+PXn+ybZtDnDZbpH996jaC1rzSI8/ZYfCzSMc2LToUFdnmt7lmxm4iejQ
+         6y99wNPdA8IahPgRi9hHtZhbe54DsPlP99ARJRWvzVgTinLz0uubgGHDuw44eQprCq53
+         QDKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798323750; x=1798928550;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ei5rLXFaClUwzi2u5cm3w229zv5JsknJwUQHilHTHbw=;
+        b=1XnsV5P4ncn7AyAleK1LBPXg+yJMqC18hHjvhbUdJdmdyrAe/zrh24kZuqB47mfsO1
+         XoCuPxIPSAXrnkXA0RYwFJB7Jrat0+5mAwyZlpXFV7sLXDhU8VqxBEVy/VCTvjZdaZAr
+         w+jZE8CuJb4jv28DYShvX8PBBtft8/77pPlhW61c0wZApEXJLjv1LfOSVtdhXTPg1lxH
+         p5dkEc87S/+/+7m/SEBmJrwzn+C0WtnzeRGiM1blVNopL0Xxdy2pBUetiQ09oeHD0OYb
+         6ruMGtqXD1Gm5r+jiN4pYDuWdtCzAjXGzlHeMoWjdr5l+LXIbj5OczeO5SX0QULxKU0m
+         x0gg==
+X-Forwarded-Encrypted: i=1; AL+hErGzVZbF09ELxWh7BB2v03GubXqB11WO3kqUj/XZnUqCB39yYWexmiPTLn8/8iH+36NELmpDgdB0CUg8vmU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXNC++OQ4gQoROtYN1p+SU0F9gVgn9+cUyyCoSJeSJWbMap1/A
+	QebiK9C4A9C1FYNYV72tYYnl8U7PAa7kqwXOa0VwwExm+q8RHdXhAdaT
+X-Gm-Gg: AZFdTZe6Uq6g8tQh1edp0CrN7UcG3IwYppVs0kYgP1g5U5bQlluYCcIw4qzER1XYsVI
+	oSRV5sa9RWfQmpOWA2QRC04fAdpdZ/O/zTDxUX6dhO1b1ZByPAdNTFd5UrnPy0pIk5VDAL8s9wn
+	EEiVhaSHXWuPHRMwEHK+rtfknrHWFEA95eEmDbjjiFPaA/eWDWhZrh9MfLAQ2rsDErMkdv9yRIR
+	CvDvjRbqvMsDhbscVQZzt0z3HyV+iASkNhndrE1Aw5FhQRCzLFn6dPjTWGt2/segiSbbwRm4VRs
+	T5gtG6PkkiR5hvjuqTEQdlb1P0sCUxiFd8zzqAvuZ7mZTXNwYlGryXp57UHM9K29Ujg4JZOMLp4
+	AypXZlrcP2R22rTC47J1CN62IKz+4WfFvFg50UwjwtiWxTec8khybbeL8GjwTC/6RIi6rCxtI5E
+	37FqBG/V6VFYK23DvNLctmSRXjF1d3A5k+ep23tDMlFjgJgbeRvWSdCAnH9bVZ58FIxGX16TFw6
+	yQoQRj7yyRWNpKuzGF6mjkEECfJ0MY3dwif4ACfupQVpR4X83aI9ff4EhbSZ2LB4lyTozrRZUg+
+	hX4L5wQkYeIIXKojQ5Dzjc/LjGoVUAxd97u73eYXetRO
+X-Received: by 2002:a05:690c:998d:b0:8b9:141a:c4c4 with SMTP id 00721157ae682-8b919155cbcmr52677947b3.3.1798323749784;
+        Sat, 26 Dec 2026 14:22:29 -0800 (PST)
+Received: from beelink ([187.13.210.239])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2ef411csm105043337b3.35.2026.12.26.14.22.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 14:22:29 -0800 (PST)
+From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+To: Justin Sanders <justin@coraid.com>,
+	Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH AUTOSEL 7.3] fs/ntfs3: zero newly allocated clusters when the request is smaller than the frame
-Date: Sun, 27 Dec 2026 07:16:06 +0900
-Message-ID: <20261226221609.24269-1-haru@ten.jp>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261221171316.1184659-831-sashal@kernel.org>
-References: <20261221171316.1184659-831-sashal@kernel.org>
+Subject: [PATCH v2 0/2] aoe: two fixes for memory corruption
+Date: Sat, 26 Dec 2026 19:22:21 -0300
+Message-ID: <20261226222223.1613814-1-qwe.aldo@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,33 +97,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Sasha,
+Two independent fixes for the aoe driver, both found by testing against
+a user space AoE target in QEMU on top of a79543c10b20.
 
-please don't take this one for 7.3. With it, an O_DIRECT write can
-overwrite clusters that belong to another file.
+Patch 1 restores the locking of the frame list teardown in
+aoedev_downdev(), which races with the receive path since the function
+was moved to a work item. It is unchanged from v1.
 
-I tested it on 7.3.11 in QEMU, with only this change to ntfs3. The volume
-has 4 KiB clusters, its free space is all in runs of 3 clusters, and
-ntfs-3g made the sparse file. An O_DIRECT write of 5 clusters at offset 0
-returns the full length. After a remount, clusters 3 and 4 of the file
-read as zeros, and the first two clusters of an unrelated file hold the
-data. Without the change the other files stay intact.
+Patch 2 bounds the number of page fragments that a write frame can
+need, which overflows the skb fragment array when the MTU is 9252
+bytes or more.
 
-The reason is in attr_data_get_block_locked(). When zero is set,
-attr_allocate_clusters() gets ALLOCATE_ZERO, so it allocates more than one
-fragment. It then returns the LCN of the first fragment, but the length of
-all of them. The run_lookup_entry() that corrects this is only called when
-vcn != vcn0. With this change zero is also set when vcn == vcn0, and then
-the direct write runs past the end of the first fragment.
+Changes in v2:
+ - patch 2: limit only the write frames, by counting bio segments in
+   aoecmd_ata_rw(), instead of capping the frame size of the device.
+   v1 made read frames and page-aligned write frames smaller on
+   interfaces with an MTU above 9251.
 
-v7.4 and mainline already have the commit (4ef75fe99826), and the code
-there reads the same to me. I haven't tested those.
+v1: https://lore.kernel.org/linux-block/20261226204609.1336984-1-qwe.aldo@gmail.com/
 
-"fs/ntfs3: zero new clusters that a write only partly covers" from Zhan
-Xusheng [1] sets zero in more cases. With that series on 7.3.11, a direct
-write that ended in the middle of a cluster damaged three other files.
+The reproducers are not included; I can send them to the maintainers
+on request. Test details and what was not tested are below the --- line
+of each patch.
 
-I found this with Claude.
+Aldo Ariel Panzardo (2):
+  aoe: hold d->lock while aoedev_downdev() tears down the frame lists
+  aoe: limit write frames to MAX_SKB_FRAGS bio segments
 
-[1] https://lore.kernel.org/ntfs3/20261120133604.427285-2-zhanxusheng1024@gmail.com/
+ drivers/block/aoe/aoecmd.c | 24 ++++++++++++++++++++++++
+ drivers/block/aoe/aoedev.c |  2 +-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+
+-- 
+2.53.0
 
