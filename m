@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798326243;
-	b=nmFjuhmLsPw0pqFBSgxwlFLpyKEWRwqRgs3WpdmtKzliYL9TW2kw9Xf60WLpjsSq6QNe
-	 uLxSvk9Njb8GGgPc1kwK9SFaO5TzjOQFtSs+j9RoqKZKr2t5hEf7BNjU1gLCKuLtFy/Ms
-	 cpo/GhhYv4uaM/aQQG3uPW3uMkalUVrLNp7LNHmyIT2wd6DrqIZfrHDbztDCyikdU/LpD
-	 5dAkrSsdP15AJnb+yl5LMh+ltNHEc5WkBQS/S69eKkJ0Xoryd0opykSWoPKmwHYnw4lyX
-	 EEVTZ+svEF5YE7j0IOLKSX1ksTnUwYyh3R9fm76sGHL+kVZUpRs/qdBGJ5KiTipkVHg==
+	t=1798326388;
+	b=lou0Fkl9SMEG5ocdw2PsX4BiipjAPCikIH1Wyyuvp9IbBJ0e6TfvU/yZhEM/xiGuxAPD
+	 8+RWiCK5pFL9DFNQZ3o7koU3UPQMS/bRWWBRVLxf6AIUJENVq/IRflesoOP0p+amHWfxO
+	 nLDLG2UFfwcdF3k3RlIwF7FVV0IYf+WDcZcZA+rDgEeO+dUVAiCu4z1kFUQ1YiYrvIZpK
+	 Ki7Yv3oRUM1iKqKhKiX+SqgNuUFAxQyxats81z9JsfsSdLViFiZCyLR7V2Sbcb0T2Q6nA
+	 nLTUvYK/ofG5aeCE9JaFqkIzQ+UgX/PNtFkRy7B65xXAP8WCXQ7oeMxURJMykliMHbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798326243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798326388;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=vaTPuT/v5P45zoHdF30pO/NOPcNamdnndcMIFTsyM/4=;
-	b=fYswiG0cYE+UQp00EIavrfaSb+qevBQZeAKmYd4hoa9cCsEKIydE9N7RYOqoqm6Dd4RY
-	 CbNwUE8bFXpr3cVB5SlIIBStuJIE+aNIN14B4b14nJzeHWYEpu4y+HPvzUE8D+kFeCm4/
-	 tKDz/TS3rVGVYwrNFHz5UMm3siZcvKvWcomGWi+FnjbW7v2jj9H1rVvhllUBoHux32/OG
-	 FJ/+ld5tbSBH7avHz2dlKKYre/pM1Q6L+ezh014U3HmLFpLvfl/RdA6yUiptXioWEm8t8
-	 ZQEA8Bljm2SQ5XBQliiPA09vOHeV0tbbB6PX0KJ9+H725x/LA9r4x/JrgbRGRYcg3qQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=AEF5V3gpbL09rfM/uF494/hckBN0iuQtsstB3MnHTlA=;
+	b=Ir2Oq2dcuMgdjd745zb+FbJZRW4S1OWRdCTD5ycz+gf4Dli7aBWcD6m6UDtrjPIfXh/g
+	 KTrs/PlYpH3ojQ2IVsLCxdhvt3zGR/0k98tTjf8qeq6StTmOAbbPhpb5Ognbf8FNFqMdF
+	 uft31YWEERZ85asYPmDYZOkTeDKQTkeozFSbo2dpolR2ze/+E5bl8bWlZ7EpunDVumPI6
+	 sMCq6HfFiTirEuonGCrnhWPkxt4coWlS0naJKRDLeWnfTm/C5/PjNKGKztAcmdDjm1qFM
+	 7Qk03PcepRX+Fys8jaKD+GojinDHV0C/J1p7B9iNU+daKR354APUOcZ9bo+YcqstAZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eoAXw9xF;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ans8YEh7;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04ED3606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 23:04:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04ED3606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F21B606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 23:06:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F21B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eoAXw9xF
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38ab8092b33so6712039eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:04:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ans8YEh7
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ffcf1681so5619057c88.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:06:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798326242; x=1798931042; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vaTPuT/v5P45zoHdF30pO/NOPcNamdnndcMIFTsyM/4=;
-        b=eoAXw9xFkXvEYWej9i0iqiGfNf7vcgvZF+D9vwizHGgp0TDKbAC+/NE/kVrnhZtUoT
-         FbGUarS4uIHTg+0aOj+lGoGW5eM04dqbIgZakDr2Ba7A68OnfYPXM4Z2bSRlsRfxkTny
-         r2W3q5kK0cN1TYOxH+mGyA3Nqz9TdYJL2bNhVX0YuyvQpmo3rjFGwWvpxGFw5rsgtjYX
-         Udc8u6NRvCYb57XwnspNT2Nbsc6sZ5plOZ7j0q6V6fATSlKRY0tYo5dDG4aV/tCshOxJ
-         IDEZoYbwIaPhO7sprYzHUG0T2Cdxw9Yi9j8zAPN/107Xusrn7Ma+jL3F+uGecLqam79d
-         iwYA==
+        d=gmail.com; s=20260707; t=1798326386; x=1798931186; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AEF5V3gpbL09rfM/uF494/hckBN0iuQtsstB3MnHTlA=;
+        b=ans8YEh7IXOxxx4uoecj4CbB3g0BdvQuxj3VJeSyc1BJHuZ2OUNMXa4BhMwBrwKLhN
+         azjFsqHej55PzshTaztQ6mSlI7DJlp0wikO51LTsnc4WZwKjjhLFUWgyysi1kWMekgnZ
+         fTTnnwVPkxQG4/rOlEtlUGHulNQczBPZo+vpbw6hSjTOHYvBnqFgL/VZ0Rxu6pcXe6nc
+         FJzjTtQwjdH3C+8LsUBDp3i2HoYFQuysbsl9rRSucvyCVX3ZnJmtj9iT3E0gNqUX3srI
+         rPMolI7DSJDzbD6W5S64354eh9gZPsGlhAidcNxvdd3VZjj/Ar5b741pChlRmSA/yEUs
+         90KA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798326242; x=1798931042;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vaTPuT/v5P45zoHdF30pO/NOPcNamdnndcMIFTsyM/4=;
-        b=i+VUkR3kB85E6NYRRv03Z565pQUrmetA3NXFqeuel/fws6B5c1cD1RyUK4OxL6RzlD
-         WRHGxrzxd0dsaXthhQw4Ae9ZVx4Ddb4fL3lUpqtX3Wabj1zpH4US1292p437V64ixjHm
-         5B1+KgZcLejo6QaBHUViRXK2mGBbxWdlZAE5vucS55aQYSTlAPiAIbQJiXMY8VuIdglp
-         mJrEaaOibdwXS8ziuqmgRmUGoZqERzD9gHg9WlerIUlcugUDUX96LVnw1FIAEOCR1uYT
-         uqHD9BYcsUxITeKXMwsDpclffkRLDVFdf6OQ0mjF4OUqjyorLu08CCZdrBsGevqK9bbZ
-         XhQg==
-X-Forwarded-Encrypted: i=1; AL+hErEIzOdhFwNVbpdWY6XDhkJo9IZ4XVWjl5izaWtlK0xwgdka6r5zmhJh0RCcsMdZW+X0/QuxnmDBSK45+Ps=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7P7KnnN0txwaLiuFZhd0QBzOGYJHD3qOTi2858+5rWsQXPCRA
-	J2w89/2N8DTnfn3uVCjajr53Lmq7ie4HcBfRl30LezGDNk8buLfEm9t1
-X-Gm-Gg: AZFdTZfk8ZmJQCZ04OxGVQOFSZNQuyh/tyvtBa9VGM9FRvGzjEKM2YJBC5OiT5jOQkz
-	X/vqRv0SvviCXYYwSWCwwbSkkp0JScrlr/0YG98H0UrVGsRm3v6Vm9jwJa8+qpTH0xz/bAsM+g8
-	ooWG9PQjVa5876liHQOeJMWMZJ+8HgjroHu3jsqu9nTNzcff/zjbUG0LTj6E3nW0qvBn+9y1jAZ
-	Hiwf1/AVWwiSEZp6xzyW9DCiAg8uVIod+AK/vJ/IaL8Xngl9mW/VfPTnzAbHQICUqTYLSDTt8uo
-	gicpDnyZzANgJutSHXHNkbcGY59X8umcBmrS/mZDy+i+XjmN3o2vXD6i1zEzgnAu2aaoXVEWPMW
-	2lip8gQBKKOMNMlo8vI6DsiLwvlvoX3FgItL1RXZX97m+HXosfO/moD7i7jpIrm9zpIv+gCxaO0
-	+01jnZcMAO+VFjuYdUZUMzmQp6am2qDKOX2FMs2TeZJ+2q8DvU+oc2lf5xGX3y4xDTCno6eJiN0
-	YMFnPMsALLrlj1HLM/A4nOdxBOABObMJoS0qWCZtZcproPr/lns29/esjNsP1XYLHKi//J26eyK
-	cbLw9nKNj9aVu1h6EZqiyjHsFEXytp/FwmZrmdD45VcjLJ7QGckE9b9lBPYahpTyGKTwzNiIseP
-	MpqMW3K/4UiR/gl0=
-X-Received: by 2002:a05:7300:4349:b0:38a:ae80:a496 with SMTP id 5a478bee46e88-38b278aff55mr21436057eec.12.1798326242042;
-        Sat, 26 Dec 2026 15:04:02 -0800 (PST)
-Received: from google.com ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm37656473eec.28.2026.12.26.15.04.00
+        d=1e100.net; s=20260707; t=1798326386; x=1798931186;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AEF5V3gpbL09rfM/uF494/hckBN0iuQtsstB3MnHTlA=;
+        b=Pe8/w2nOx8oqOiTZbHCto+6Mr1jKX5vatpgahHPuzIs8Z/aqg5LOOP1zsLJnaiwked
+         TMMc3aN6+3HHu5d1/UbU7jJnWfMAZrho8148tJg5dbt+sG1mfKeIcRclOdvvIcuQ0QUi
+         TykPucJbToIVjKrgmYEejIhcXZBqe/heMhpxUK/zEeCBcVxhMLVI7iIoq3fpoIkUj1R0
+         +b7UNW2xlrkctDBXwLkIYO9pyTfq7jEeaIVHMfpM+zayj4cbJ2x3hLeyrYpgMjzbNphr
+         tcZHYoAtTffjibZF51wVG42vHT+JxUof4s9lFCdd9AX9FziCZcTMFK/xO34fCA08qiq4
+         RrDg==
+X-Forwarded-Encrypted: i=1; AL+hErF4RRKkpFo5/6WpRHcfrZPCk7wPaWd3DetaqtR2OoSSUovDi2p1FomyE50iNynugSSlVco5QMrpGAHERR4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHW69682RplZzUkZLa9ebE9Nkh3yBKFgb9k/idXRQPSlZdC8EVX
+	lSNySVhe/dFCTTU+XzPWDoE2iRN2oflV8hSJeoYpxtNI/r4Fq9Z3cnoeSeolgw==
+X-Gm-Gg: AZFdTZeA9yT81Pt//SZAHMavwOlGPlCn+zT4OPXlUrUDuZaRXIoDXoNDY6XKYEN6xR6
+	a7ABsy7h0/oSZe+PBTh4K1eU29s2Tj87iWC+3O6MQ5IgIavyOabypiHxVguLnw7emN2WdPWbdpe
+	HWESE88MDqfhH4Otx2P2UGp2Q2Msr+tEuTxeSpE6duI1jyMjy47qQ/1X9j+xdda9l0FrTSMcQfq
+	tp/DSx53utNdTP7zzrFEOmz+PpZsX3DPFoKXJqTyR1prgx8f3n020Ezsriy+vHhIHr8yZQ4vmkN
+	/iPVAfrtUtOxcw3DZz8zGFkhC69vt2W1RXHQFPTqR8RWvoc/vXKYjI5h4TiR9mPw86zBYMQEkmi
+	8zsANeggz5YaS2YRhEebDIROfCZUqC2Qzbzhv9xaucYaXz6csWWLe2DQiv9/o5ccv5WwIKGVdX4
+	rOXrjGvna5Nl8mspxOCbCdRXIFEEgI0fhDtc6L0Cowq6d2sac3m2KI1d8sAKs9mSKtaJwrnIRI+
+	wXM/GHV8xx084DrLfjMiFlk8mu4tLatB6Osu7H2Ejm4PwsIs8Za/kVFSP3EaLmk6YBw02go0oQE
+	F+d9Q/zpm8dClHWH236lBP0vlVaCWgAxsKyNVEGwEf6Hbin8QZ1WJ/NrgKL+ej3s1X7QzO+Hf9W
+	wuSyW5LR2IiA47PbV7UbAY2qYVt7hAlrYMVqZSw==
+X-Received: by 2002:a05:701a:cbc5:20b0:1b5:1005:682b with SMTP id a92af1059eb24-1c9b8375e1bmr13582788c88.7.1798326386152;
+        Sat, 26 Dec 2026 15:06:26 -0800 (PST)
+Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm69495004c88.14.2026.12.26.15.06.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 15:04:01 -0800 (PST)
-Date: Sat, 26 Dec 2026 15:03:58 -0800
+        Sat, 26 Dec 2026 15:06:25 -0800 (PST)
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: iasnezhkov@gmail.com
-Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
-	linux-input@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] Input: mtk-pmic-keys - fix TOP_RST_MISC layout on
- MT6357/MT6358
-Message-ID: <azBHx9rgWDGZQsYu@google.com>
-References: <20261126000706.15649-1-iasnezhkov@gmail.com>
+To: linux-input@vger.kernel.org
+Cc: Naor Livne <naorlivne@gmail.com>,
+	lovekeshsolanki00@gmail.com,
+	=?UTF-8?q?Istv=C3=A1n=20Bosznai?= <istvan@bosznai.hu>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Andrew Duggan <aduggan@synaptics.com>,
+	Vincent Huang <vincent.huang@tw.synaptics.com>,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/4] Input: synaptics-rmi4 - F01 doze and suspend fixes
+Date: Sat, 26 Dec 2026 15:06:17 -0800
+Message-ID: <20261226230621.1562985-1-dmitry.torokhov@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,47 +101,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126000706.15649-1-iasnezhkov@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 12:07:06AM +0000, Ilia Snezhkov via B4 Relay wrote:
-> The long-press reset setup of mtk-pmic-keys programs TOP_RST_MISC of
-> MT6357 and MT6358/MT6366 with the MT6397 bit layout. On these PMICs the
-> reset enable is bit 9, the home key mode bit 8 and the time bits 13:12,
-> while bits 0, 1 and 5 hold the PMIC watchdog reset setup done by the
-> boot firmware. MT6357 additionally passes the array index
-> MTK_PMIC_HOMEKEY_INDEX as its home key mask.
-> 
-> Patch 1 fixes MT6358 (also used by MT6366), with a register read from an
-> MT6366 board as evidence. Patch 2 fixes MT6357 from public sources only.
-> 
-> Sources (all public):
->  - coreboot: src/soc/mediatek/mt8183/mt6358.c, src/soc/mediatek/mt8186/mt6366.c
->    and src/soc/mediatek/common/mt6359p.c, pmic_wdt_set()
->  - MediaTek LK2 as published by Gigaset (github.com/Gigaset-dev/lk2):
->    platform/mediatek/common/pmic/mt6358/mt6358_psc.c
->  - MediaTek's downstream drivers/input/keyboard/mtk-pmic-keys.c as
->    published in vendor GPL releases (e.g. OnePlusOSS
->    android_kernel_oneplus_mt6789, MotorolaMobilityLLC
->    kernel-kernel_device_modules-6.6)
-> 
-> Not addressed here: MT6359. MediaTek's downstream driver uses the same
-> layout for it, but MediaTek's MT6359P header and coreboot place
-> TOP_RST_MISC at 0x14a with 0x14c being its _SET alias, while
-> include/linux/mfd/mt6359/registers.h has 0x14c. Someone with MT6359
-> hardware should check mt6359_regs separately.
-> 
-> Found and drafted with an AI coding assistant by comparing the driver
-> against the sources above. Not compile-tested in this form
-> (both patches only change constants); not run on MT6357 or MT6358
-> hardware with the mainline driver.
-> 
-> Ilia Snezhkov (2):
->   Input: mtk-pmic-keys - fix MT6358 long-press reset bits
->   Input: mtk-pmic-keys - fix MT6357 long-press reset bits
+This series fixes a missed-tap regression on ThinkPad T490 (LEN205b,
+TM3471-010) over RMI4/SMBus where writing 0 back to the F01 doze
+holdoff register overwrites firmware-internal holdoff state, along with
+related F01 suspend, DT property parsing, and doze configuration issues
+spotted while looking into it.
 
-Applied the lot, thank you.
+Patch 1 is the minimal fix intended for stable and for-linus. The
+follow-up patches are intended for next: keeping cached ctrl0 unchanged
+across suspend so SMBus/HID resume does not write sleep mode during
+reset, fixing syna,doze-holdoff-ms scaling and u8 clamping in OF probe,
+and leaving unmodified F01 doze defaults untouched instead of reading
+and rewriting them.
+
+Naor, if you have time, I would appreciate it if you could give the
+full series a spin on your T490 as well.
+
+Thanks.
+
+Dmitry Torokhov (4):
+  Input: synaptics-rmi4 - do not write zero doze_holdoff in F01 config
+  Input: synaptics-rmi4 - keep F01 ctrl0 unchanged across suspend
+  Input: synaptics-rmi4 - fix F01 DT doze_holdoff scaling and clamping
+  Input: synaptics-rmi4 - only write configured F01 doze parameters
+
+ drivers/input/rmi4/rmi_f01.c | 152 ++++++++++++-------------------------------
+ 1 file changed, 43 insertions(+), 109 deletions(-)
 
 -- 
-Dmitry
+2.98.0.rc2.307.g244b56dba8-goog
+
