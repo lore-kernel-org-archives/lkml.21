@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798326890;
-	b=txxQJd3aJ3ISq1iS4DmXyagqLlhggZSzdJgEy2RnoUWtN1WJL4yIeHnBZTUqpGQilpzO
-	 T4kn5S93x7kPbopUhishtN3H0y/MRXhKVmz3Oitdt0BiEdoig1P9pYK+gFZdxF3Oxs+2Z
-	 1n7ThROjI8AjxnHCoyuEgTpMtER6BDpcCUcUeON5scUwdIOA5PYpwaNWx40BVZeSpqyfS
-	 aY0k0Qve1GZ+cQinYB21Vn7/fv+sLwTr8KaSCGz56g9Rt7dnFXkA2iDLYlmCOZasSRlsh
-	 fvW1jxMSrPJkOo8b3InA7R7FsopIXe1YW8tSoKoYYpniI/I29rbwGEvXeVkwkzMH3pQ==
+	t=1798326887;
+	b=4R2m2u+PNpdC78XPGY2aZp78Yyo/iPvWs2gw143ss0YeiF+B+mUEZvo+mRpkoVs0D43y
+	 slWJxZ/eYaqmRLIoMuxflsz6hNFJZidn49TsmoHEOZn2SH/18FOuKIleu/cW9V5u8nkiw
+	 7+TvcRgJv0oVwC8bd1FqzgpIkwVh9qAryDCryhQbYfloYk2OcaWshrf44k3CwKZq3RHmR
+	 gf8Nk2q8dsSM2TXqVAw6E7HWZUfQAPj+N8Bj50hpwmO+ZktaV7JGEJI8ImZzFNqWXSWpp
+	 AF/FWmEp5Tk8ti4gi+EMIdw54N3lr3AVV6OdxBut0FhqAVh5EyUb7sPF+yOX3pwn7ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798326890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798326887;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FOTHuErgyv7GZRY6cRSnijGrvLyqG9SBcpcWVsxBN/s=;
-	b=5fxvwdZe1TTyjJKUTBu3FZhNc9mOHXRqP3wqsPdaen5djsAyMNLXne9i+qh9s+ROz7+B
-	 zjXrkUTX4iDEv+1gtL/ZgEpWVidhcrOvPUW2TiUg3rF2kIYAnSDdxaI3Dc5D25EMF8djQ
-	 AsrRIoQi5Tohu9mHANpQWQQBiAFsu9+nnkqNGf0Z8DRYMCSjPQTpIjyca2jVRIB0p7WLR
-	 SBDp1ksq43s760BzY28FEoCExkkvowKezy0HS2E/M6WqKZMzDJvRq1upw9EvMeBE03OtJ
-	 hz3jS741kDg8o8/1D38vvh+b7eR3hlMgbJlNXxu8yi4HVBR7/0uITeAUEer754QMteA==
+	bh=ESfew9tsPb7WL8V2y1N62OWkIbzIjMjpcWq8Fhj6Xss=;
+	b=HRyXU2mx6LrjS+YyME5D3eQaRHtQDkkA7KxRIItVmQAvHGtNyJqThrzf9u2105xLXQnb
+	 cagzLJ5N/SZAAGUrarqDIl+usVa9zRXmJKnBEsK5t0HqTIXXnSn4kAFZJ2OAUZ2lybsAD
+	 CzWrJ3nMkV1JxF9gbYdkxpcls0KXlJei9BxalK1Sd9ohSomZ8F/w1q/icQc33yXBXFZ2K
+	 P4yEju9TR0FvCuzKr9D33Usr+yBKDQyntrXZIld5CrQxmAVGNxAhzab57cj9HBJZqFF6i
+	 iyU/SBuxZqDDuJsQ/WOvC2+B7hBy4TMWtgU2axdPdcH6JkT2cYvA3hsNdq3wXrP8/JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tKdIq9JZ;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UWMJDLlh;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FCD3606A692
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 23:14:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FCD3606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ADA1606A323
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 23:14:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ADA1606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tKdIq9JZ
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386bd881d39so6379124eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:14:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UWMJDLlh
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-387486ad5abso7854079eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:14:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798326889; x=1798931689; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798326887; x=1798931687; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FOTHuErgyv7GZRY6cRSnijGrvLyqG9SBcpcWVsxBN/s=;
-        b=tKdIq9JZApOUHqYN5JJDsfh1hRl2DSLKWgXpUiZCaBiR7ld6Qy+Ihp1Q6ZgANbzb0Q
-         Z+n//GHkvWG7zvOMTMPnL/UStSopYwtEQFSj+LzRn41m3tao2ZPV/Iof/xgdBnZ0002p
-         SzQ5KEMyAAQFXZfasCsk2rRkbp1u0R42OW177TUIzkTPBsbXVPKbGKz7g7ioDRwxAJ8u
-         JKzU2GFgNgwQsBeXuLyqwjY/11qJQCOM8UrQi0XKpAlX+LTLqQknyeupyO1vMyMI2ikQ
-         TDGHakUqqZSKG48Nkxg1u14i2aKlP47SCzkBV/P+AIpAyT+ncbeaq+tYvbTEU5kLUVvv
-         tDvA==
+        bh=ESfew9tsPb7WL8V2y1N62OWkIbzIjMjpcWq8Fhj6Xss=;
+        b=UWMJDLlhLnuiAY2LG7N1GWbwQBAowU9tHM7mOytkVggzEGK40ANdWoZcwza/Byu+Wc
+         mtq0NSFH92KOgwJJgXfh8hZgjOeDy6cIYvqYolWeyGGcDUsYHK/lL48ttd+EX9Qkvre0
+         Gzr65+eUAdlhnO55lEaWWGSSxgBIcGIS0etDRktlD3jJhF5FQnR+kFjy+Hfo+t5VqLtZ
+         a0MpCRZPPJZYVzmI/58rqsZcPzFMHNPRRSAab6/EJxbNhZwOR7rg1cqVt7GfPn0W9bXf
+         mh0bhMw+5rvef8fRy6MjyBxd7rugi8G4DJfwKZAeliyZ3uEB2BIQV8AYhkpUXOPW3wls
+         hc+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798326889; x=1798931689;
+        d=1e100.net; s=20260707; t=1798326887; x=1798931687;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FOTHuErgyv7GZRY6cRSnijGrvLyqG9SBcpcWVsxBN/s=;
-        b=JDPlPjxsP0VXIFuuTHe76mi6rdchXCSF38TLn0BmyJxs14l/9lG1Jgvmi3eyLOwGDB
-         rx7osGEowAtEkWYUOQ8dYmR1dRKZNMW9qDe0ie1YeBdr1rUJ12ShEGFkYoX731BFDU2A
-         BPUtnvrJmieCUfTUrPUmVm7AoM5Gb2aE7RckweZMtf7Zy1VVRMCQp9hD8GQL/fI8XO/a
-         PYFSmOUr8fQACwQ14ZoAfj81AjvQldbRxcicCnyz/9TxdPWazNIV1shFfXgG7FutUmdj
-         JDDBN8veFWD0HP8zJQI4HaUwof3GZX3V1ji6Zcwtk9ExPhYkYAABOIcfuvl6wT5ZFmPX
-         ALCg==
-X-Forwarded-Encrypted: i=1; AL+hErGIJXlmhAvBEW9O5QAKDhpoOmc5Odj1eOY9cjRS2O1GI/2Q1FydgTv/IwCQVhUIBUA88KX3PhvwBuN46lw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5yvZEStqFZrtrKapAJTA2SZLD/VVBXamIepRS90Jdsq3PEIat
-	4QSy3gELosA1GY0tKF9Ufhdmu10g2A83wXcnYhF1Q70+lWZJpvkT1IVQ
-X-Gm-Gg: AZFdTZcgQXLx01mmRhEpOVNumgdT2bbQWfCNhUhvhROsYIXbjYs8KZUs39Lj2ijDufS
-	hW41lQ1wZtLWMRihIPZ6IrxS/VAZqYTz85qo/JHM+SYyOT4uLi5VS/1tfGe4Glf9yv+K8onb8pe
-	92zehBx/6PZZ3h9dti8X1G8SO5iXGjzoi9k3+2LhXNGa7u2xdmagcKCsDj3trD2xh6ctZuKUaFJ
-	IGkrlGLIkuCRXrUr+vsZ1klEKUCAd0e16bEh0uIEtV74kK6xTjOthDpF2WYgSkLg1XVVCyau7T+
-	4FzuajWZtLDXV2AsDgKgp1neWYUfhUgc+eFwP2Tpq8QmpInPSF5uH/d8cY6nw/Y3c54oHHYXtz8
-	u2GL55iVIYDA5ampAc5cHEaBftadwcpwYNhYwL6rAXFiiCOGK4EkMmwXmcSVXdu93MOltGLbGmR
-	IU3btsfXrcC8D7pErM1BsCtvtcZ3u6BAAW6t12kZnYfPOsA1tNFtCzFhyHs69Rk/4zjkJ29xWAS
-	jsWlsSjNx9KXz1GuflDYhYqqpgFjytzDnIe5vS8O2LmY0OwxJFUGk0vl+/I04Zt3MkHp+S/caT5
-	HLVXMZBTkqGcq2gVpLMsDRSfYOfSfyk96ecShKbsJUoZgyHUgHb7M1MCKDnqLnGcmbimKCaU6f1
-	GW0CTnZwTLxJgmYKkaGw8kuBx4ifjNUIYK2h5X1/EkDGm77i6pGCNzNTYW/jmYfcue+9mYUOvf3
-	/7Xg==
-X-Received: by 2002:a05:7300:8c2c:b0:38a:44df:5d21 with SMTP id 5a478bee46e88-38b27905219mr22496633eec.25.1798326889363;
-        Sat, 26 Dec 2026 15:14:49 -0800 (PST)
+        bh=ESfew9tsPb7WL8V2y1N62OWkIbzIjMjpcWq8Fhj6Xss=;
+        b=pzc8js7wbSSANnO06hJD5euBdEv6mhkZ1fFA+gwFth61nRxVWbIQdunhaq/G552akD
+         LCS9VnJZQ7b6ST/JpQ9r0h+oPRY+WxUcviQChEjWiNKrH4kRaXtkJRlLCz01ZcuIy57v
+         OG4PYNZCnfcCZ/CXiFXHeqeGdp1IJr3uEhMmwzAFL8Z9po39CVw6iRij86TT0xCmxJ2H
+         0CzQZnzsKeFdBN6yMT/mGWyVmzIhtP2PTD8k4XVza4rYvXZsh65FpHbHaBeOpbt5vDas
+         UzUnOIoaGCLIr9Ev6iIBja9ib287Gfn87kX/8DlEZyaqlz8OV+ovIOpZALHGjikND8TX
+         rgzA==
+X-Forwarded-Encrypted: i=1; AL+hErE+r0d9rCsYw9a0p1TZQ6/iRqQu3j3AkO87JPT2EjJkyxjdpbbqHvZJfQK61/1PX2054WzwAQfBvs30VAg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCNBKWSSeMnJ04lXuIYCj3j9OwilMjwWvvlMqRt4NW9T0trzFe
+	rmlDpzZSbJss9TIfPGw7D0Pp9qK+VBAq587FA97tRv7LM5SdxAEYVAW0
+X-Gm-Gg: AZFdTZfYeWwQhdglAL4jYiPuLVWDN0YZwMfh7tu3SF9e7DFSp95+YQS+m9CtyDTA11H
+	1+mHU/1/ZK/NkQS6qjE5DORBNRcezkHqHM79MtaL0m2kDI1TZxRmChPe3DEq52Mr/B9S1O4LX2h
+	yF88haEzpMZAQzl7rOdSXKJxmcuC4DEKpjfQbHkGR7yYFeT3zyzeGo/KY4Vf84jK5Hri8+UhVzU
+	FqsGHKajycFasNMWrhPuX7eKrp/3M/0D9UHdDtGbwVACThO/SRYTjHkDfGd2PbN2NORg8bIG9Ru
+	8x2ngJpG5pB9apNs4deErkPdywXo6VzFckIxKW1u33/q8vVoVnS17/CUZqyqvklRNezuN5F2PHs
+	mqrHjSg/COwVJ+o5XdvGq6wlTS4UneRbcB5v45RQtNcSfIENlsczYP6GrwY/qe9Z3Rj1iywh3SZ
+	h1g25AflkUntOUws1UCRcOlzoOtas5qPI5Pfl8BhsySXYRHphoP7pDkjVUnvd0ULFKumPcwcXS2
+	HpkGFC9hiO2RTF5lczGB+WTwLJCOsX5uX4ididRPaPqDwz0hCetwalPMhgXllSlKqt+XpOQdD+R
+	S0D43ONAzVWXi+Ov4+OeE8CzZqwYP11fjJWK8pMrRb8Odbcq8HuSMOy1NhaAsjMxRd0zDKKqkLw
+	LM+VbPJdz2eNHD8oLTN7T1LNPOLvKXCUb3uUDSuvNsWwvKCrvCLt/PynWQPDJ5+DxWyyoft6sT2
+	GQshedFIIedyktiaE3Z2gpt34=
+X-Received: by 2002:a05:7300:434b:b0:386:b494:864e with SMTP id 5a478bee46e88-38b277e6304mr22199188eec.15.1798326886765;
+        Sat, 26 Dec 2026 15:14:46 -0800 (PST)
 Received: from server1868-4.tail96fc24.ts.net ([199.188.91.198])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm10252859eec.19.2026.12.26.15.14.48
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm10252859eec.19.2026.12.26.15.14.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 15:14:48 -0800 (PST)
+        Sat, 26 Dec 2026 15:14:46 -0800 (PST)
 From: Austin Schuh <austin.linux@gmail.com>
 To: Xin Long <lucien.xin@gmail.com>,
 	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
@@ -96,9 +96,9 @@ Cc: linux-sctp@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Minghui Zhang <zhangminghui01@kylinos.cn>,
 	Austin Schuh <austin.linux@gmail.com>
-Subject: [PATCH net v3 09/10] selftests: net: sctp: test RTT measurement after the timed chunk is abandoned
-Date: Sat, 26 Dec 2026 15:14:36 -0800
-Message-ID: <20261226231437.304988-10-austin.linux@gmail.com>
+Subject: [PATCH net v3 06/10] sctp: end partial delivery when the association restarts
+Date: Sat, 26 Dec 2026 15:14:33 -0800
+Message-ID: <20261226231437.304988-7-austin.linux@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261226231437.304988-1-austin.linux@gmail.com>
 References: <20261226231437.304988-1-austin.linux@gmail.com>
@@ -113,263 +113,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add cases to sctp_ifwdtsn in which PR-SCTP abandons the chunk the
-client is timing for RTT: a short message whose lifetime runs out
-while all of it is in flight, acked by the server's delayed SACK only
-afterwards.  The link delay then goes from 50 ms to 150 ms each way,
-and after eight more round trips the client's smoothed RTT has to have
-risen to at least 1.5 times its old value.  If the abandoned chunk is
-still taken to be timed, no later chunk is, and the RTT and RTO stay
-where they were.  SCTP_GET_PEER_ADDR_INFO reports the smoothed RTT in
-jiffies, not in milliseconds, so the test only compares it with itself.
+If the peer restarts the association while a message is in partial
+delivery, the kernel stops delivering data to the application, unless
+I-DATA is in use.  The association stays up and the kernel keeps
+acknowledging new data, but recvmsg() never returns it.
 
-rtt_abandon runs this with I-DATA and rtt_abandon_data with DATA.
+In partial delivery, the kernel gives the application the first part of
+a message before the rest has arrived.  Without I-DATA, it holds back
+everything else the association receives until that message ends.  A
+restart frees the rest of the message, but sctp_assoc_update() leaves
+partial delivery on.  The message can then never end, so:
+ - Whole messages and notifications, including the one for the restart,
+   stay in the partial delivery lobby.  Fragmented messages stay in the
+   reassembly queue.
+ - With fragment interleave off, the default, messages from every other
+   association on the socket are held in the lobby too.
+ - The held data uses up the receive window, so in the end the peer
+   can't send either.
+ - Only a FORWARD TSN ends it, and a peer only sends one if it uses
+   PR-SCTP and abandons a message.
 
-rtt_abandon_t3 has nft drop the message instead, so that T3-rtx finds
-it expired, and rtt_abandon_prio drops it and sends a message of higher
-priority that doesn't fit in the send buffer with it, so that it is
-pruned.
+With I-DATA, the kernel still delivers new messages.  But it never tells
+the application that the rest of the partly delivered message won't
+come.
 
-All four run with an RTO.Min of 1 s, above the new round trip, so that
-no ping is retransmitted and each gives an RTT sample.  All but
-rtt_abandon_prio skip if the message expires before any of it is sent,
-as then no chunk of it was timed.  The message rtt_abandon_prio prunes
-has no lifetime.
+Fix it by ending partial delivery when the restart flushes the queues.
+The abort_pd operation does that, and sends the application
+SCTP_PARTIAL_DELIVERY_ABORTED.  For I-DATA the event names the message,
+so call it before sctp_stream_clear() resets the streams.
 
-Tested-by: Minghui Zhang <zhangminghui01@kylinos.cn>
+Sashiko's review of v2 of this series led to this.  It noticed that
+"sctp: only abort the partial delivery a FORWARD TSN skips", later in
+this series, stops a FORWARD TSN from ending this state.
+
+The restart_ends_pd and restart_ends_pd_idata cases of sctp_inject.sh,
+added later in this series, reproduce this on net/main.  Without this
+patch, the kernel delivers nothing after the restart in restart_ends_pd,
+and doesn't send SCTP_PARTIAL_DELIVERY_ABORTED in either case.  With it,
+both pass.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
 Signed-off-by: Austin Schuh <austin.linux@gmail.com>
 ---
- tools/testing/selftests/net/sctp_ifwdtsn.c  | 106 +++++++++++++++++++-
- tools/testing/selftests/net/sctp_ifwdtsn.sh |  36 +++++++
- 2 files changed, 139 insertions(+), 3 deletions(-)
+ net/sctp/associola.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/tools/testing/selftests/net/sctp_ifwdtsn.c b/tools/testing/selftests/net/sctp_ifwdtsn.c
-index bb9a01d8fc1f..a14ae13ea699 100644
---- a/tools/testing/selftests/net/sctp_ifwdtsn.c
-+++ b/tools/testing/selftests/net/sctp_ifwdtsn.c
-@@ -25,6 +25,9 @@
-  * the RTO, so T3-rtx fires while the first fragments are on their way, and
-  * the message expires when T3-rtx finds it or on the retransmit queue.
-  *
-+ * The rtt_abandon tests abandon the chunk the client is timing for RTT,
-+ * raise the link delay, and check that the client measures the new RTT.
-+ *
-  * The reset_skip tests abandon an unordered message on stream 1, reset the
-  * streams or the association, and send a new unordered message on stream
-  * 1, which takes the abandoned message's MID again.
-@@ -68,6 +71,10 @@
- #define MARKER		"marker"
- #define UO_MARKER	"uo-marker"
- #define WARMUP		"warmup"
-+#define RTT_PINGS	8	/* RTT samples taken after the delay change */
-+#define RTT_DELAY	"150ms"	/* each way, up from 50ms */
-+#define RTT_RTO		1000	/* ms, above the new RTT, so no ping is resent */
-+#define RTT_PRIO_LEN	20000	/* half the send buffer in rtt_abandon_prio */
- #define PD_LEN		20000	/* message in partial delivery on stream 1 */
- #define UNSENT_LEN	20000	/* unsent_tail message: 20 fragments */
- /* unsent_tail_long message: more fragments than the 4096 TSN map */
-@@ -108,6 +115,7 @@ struct test {
- 	int rto;		/* RTO.Initial and RTO.Min, and twice that
- 				 * RTO.Max, if not the defaults
- 				 */
-+	int rtt_abandon;	/* abandon the chunk timed for RTT, see below */
- };
+diff --git a/net/sctp/associola.c b/net/sctp/associola.c
+index c5d520c8d799..0c9e0740bdbc 100644
+--- a/net/sctp/associola.c
++++ b/net/sctp/associola.c
+@@ -1135,17 +1135,22 @@ int sctp_assoc_update(struct sctp_association *asoc,
+ 		asoc->ctsn_ack_point = new->ctsn_ack_point;
+ 		asoc->adv_peer_ack_point = new->adv_peer_ack_point;
  
- /* How the unsent_tail message is abandoned. */
-@@ -125,6 +133,13 @@ enum {
- 	SKIP_ASSOC_SRV,		/* the server resets the association */
- };
- 
-+/* Where the chunk timed for RTT is abandoned. */
-+enum {
-+	RTT_SACK = 1,	/* the SACK acking it finds it expired */
-+	RTT_T3,		/* T3-rtx finds it expired */
-+	RTT_PRIO,	/* pruned for a message of higher priority */
-+};
-+
- static const struct test tests[] = {
- 	{ .name = "ordered", .small_len = 3000 },
- 	{ .name = "unordered", .big_uo = true, .small_len = 3000 },
-@@ -172,6 +187,11 @@ static const struct test tests[] = {
- 	{ .name = "unsent_tail_rtxq_data", .small_len = UNSENT_LEN,
- 	  .uo_marker = true, .unsent_tail = TAIL_RTXQ, .no_intl = true,
- 	  .ttl = UNSENT_RTXQ_TTL, .rto = UNSENT_RTX_RTO },
-+	{ .name = "rtt_abandon", .rtt_abandon = RTT_SACK, .rto = RTT_RTO },
-+	{ .name = "rtt_abandon_data", .rtt_abandon = RTT_SACK, .no_intl = true,
-+	  .rto = RTT_RTO },
-+	{ .name = "rtt_abandon_t3", .rtt_abandon = RTT_T3, .rto = RTT_RTO },
-+	{ .name = "rtt_abandon_prio", .rtt_abandon = RTT_PRIO, .rto = RTT_RTO },
- };
- 
- static const struct test *t;
-@@ -748,6 +768,79 @@ static bool set_delay(const char *netns, const char *delay)
- 	return false;
- }
- 
-+/* The client's smoothed RTT to the server, in jiffies. */
-+static int client_srtt(int fd)
-+{
-+	struct sctp_paddrinfo pi = {};
-+	socklen_t len = sizeof(pi);
-+	struct sockaddr_in *sin = (struct sockaddr_in *)&pi.spinfo_address;
-+
-+	sin->sin_family = AF_INET;
-+	sin->sin_port = htons(SRV_PORT);
-+	inet_pton(AF_INET, SRV_ADDR, &sin->sin_addr);
-+	if (getsockopt(fd, SOL_SCTP, SCTP_GET_PEER_ADDR_INFO, &pi, &len) < 0)
-+		die("SCTP_GET_PEER_ADDR_INFO");
-+	return pi.spinfo_srtt;
-+}
-+
-+/* After the chunk being timed is abandoned, the client has to time later
-+ * chunks and pick up the higher RTT.
-+ */
-+static int test_rtt_abandon(int cfd, const char *netns,
-+			    const unsigned char *small)
-+{
-+	int i, srtt, new_srtt, policy = SCTP_PR_SCTP_TTL;
-+
-+	switch (t->rtt_abandon) {
-+	case RTT_SACK:	/* acked only after the lifetime runs out */
-+	case RTT_T3:	/* nft drops it, so no SACK comes before T3-rtx */
-+		send_msg(cfd, 1, false, small, 3 * MAXSEG, SCTP_PR_SCTP_TTL);
-+		break;
-+	case RTT_PRIO:
-+		/* nft drops the first, and the second doesn't fit in the
-+		 * send buffer with it.
-+		 */
-+		policy = SCTP_PR_SCTP_PRIO;
-+		send_msg(cfd, 1, false, small, RTT_PRIO_LEN, policy);
-+		send_msg(cfd, 0, false, small, RTT_PRIO_LEN, policy);
-+		break;
-+	}
-+	if (!wait_abandoned_policy(cfd, 1, policy, true) ||
-+	    !wait_acked(cfd)) {
-+		printf("client: message was not abandoned\n");
-+		return KSFT_FAIL;
-+	}
-+	/* Only a chunk that was sent can have been timed.  A message with
-+	 * a lifetime can expire first; the prioritized one can't.
-+	 */
-+	if (!wait_abandoned_policy(cfd, 1, policy, false)) {
-+		printf("client: message was abandoned before it was sent\n");
-+		return t->rtt_abandon == RTT_PRIO ? KSFT_FAIL : KSFT_SKIP;
-+	}
-+	srtt = client_srtt(cfd);
-+	if (!set_delay(netns, RTT_DELAY))
-+		return KSFT_FAIL;
-+	for (i = 0; i < RTT_PINGS; i++) {
-+		send_msg(cfd, 0, false, MARKER, sizeof(MARKER), 0);
-+		if (!wait_acked(cfd)) {
-+			printf("client: data not acked\n");
-+			return KSFT_FAIL;
-+		}
-+	}
-+	/* spinfo_srtt is in jiffies, so compare it with itself: the new
-+	 * round trip is three times the old, and the pings take the SRTT
-+	 * to about twice its old value, as little as exactly twice at
-+	 * HZ=100 after rounding, so check for 1.5 times.
-+	 */
-+	new_srtt = client_srtt(cfd);
-+	printf("srtt %d before the delay change, %d after\n", srtt, new_srtt);
-+	if (new_srtt <= srtt || 2 * new_srtt < 3 * srtt) {
-+		printf("client did not measure the new RTT\n");
-+		return KSFT_FAIL;
-+	}
-+	return KSFT_PASS;
-+}
-+
- static int client_socket(const char *netns)
- {
- 	int self, other, fd;
-@@ -801,7 +894,7 @@ int main(int argc, char **argv)
- 		       sizeof(t->pd_point), "SCTP_PARTIAL_DELIVERY_POINT");
- 		subscribe(lfd, SCTP_PARTIAL_DELIVERY_EVENT);
- 	}
--	if (t->unsent_tail) {
-+	if (t->unsent_tail || t->rtt_abandon) {
- 		/* One SACK for the first flight, so that none of it is still
- 		 * in flight when the message is abandoned.
+-		/* Reinitialize SSN for both local streams
+-		 * and peer's streams.
+-		 */
+-		sctp_stream_clear(&asoc->stream);
+-
+ 		/* Flush the ULP reassembly and ordered queue.
+ 		 * Any data there will now be stale and will
+ 		 * cause problems.
  		 */
-@@ -820,8 +913,8 @@ int main(int argc, char **argv)
- 	cfd = client_socket(argv[1]);
- 	if (t->unsent_tail)
- 		subscribe(cfd, SCTP_SEND_FAILED_EVENT);
--	if (t->unsent_tail == TAIL_PRIO) {
--		i = UNSENT_PRIO_BUF;
-+	if (t->rtt_abandon == RTT_PRIO || t->unsent_tail == TAIL_PRIO) {
-+		i = t->unsent_tail ? UNSENT_PRIO_BUF : RTT_PRIO_LEN;
- 		if (setsockopt(cfd, SOL_SOCKET, SO_SNDBUFFORCE, &i, sizeof(i)))
- 			die("SO_SNDBUFFORCE");
- 	}
-@@ -929,6 +1022,13 @@ int main(int argc, char **argv)
- 			printf("client: messages were not abandoned\n");
- 			return KSFT_FAIL;
- 		}
-+	} else if (t->rtt_abandon) {
-+		send_msg(cfd, 0, false, WARMUP, sizeof(WARMUP), 0);
-+		if (!wait_acked(cfd)) {
-+			printf("client: warmup not acked\n");
-+			return KSFT_FAIL;
-+		}
-+		return test_rtt_abandon(cfd, argv[1], small);
- 	} else if (t->unsent_tail) {
- 		int policy = SCTP_PR_SCTP_TTL;
+ 		sctp_ulpq_flush(&asoc->ulpq);
  
-diff --git a/tools/testing/selftests/net/sctp_ifwdtsn.sh b/tools/testing/selftests/net/sctp_ifwdtsn.sh
-index bffe3d1abf74..51f42660a3ca 100755
---- a/tools/testing/selftests/net/sctp_ifwdtsn.sh
-+++ b/tools/testing/selftests/net/sctp_ifwdtsn.sh
-@@ -39,6 +39,10 @@ ALL_TESTS="
- 	test_unsent_tail_t3_data
- 	test_unsent_tail_rtxq
- 	test_unsent_tail_rtxq_data
-+	test_rtt_abandon
-+	test_rtt_abandon_data
-+	test_rtt_abandon_t3
-+	test_rtt_abandon_prio
- "
- 
- # nft matches on the first chunk of a packet: chunk type at byte 12 of the
-@@ -339,6 +343,38 @@ test_unsent_tail_rtxq_data()
- 		"message expired on the retransmit queue is skipped (DATA)"
- }
- 
-+# A PR-SCTP message is abandoned while the client is timing one of its
-+# chunks for RTT. The client must time later chunks, and pick up the
-+# higher RTT after the link delay goes up.
-+test_rtt_abandon()
-+{
-+	NETEM_DELAY=50ms run_helper rtt_abandon \
-+		"RTT is measured after the timed chunk is abandoned"
-+}
++		/* That frees the rest of a message in partial delivery.
++		 * End it, before the streams forget which message it was.
++		 */
++		asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);
 +
-+test_rtt_abandon_data()
-+{
-+	NETEM_DELAY=50ms run_helper rtt_abandon_data \
-+		"RTT is measured after the timed chunk is abandoned (DATA)"
-+}
++		/* Reinitialize SSN for both local streams
++		 * and peer's streams.
++		 */
++		sctp_stream_clear(&asoc->stream);
 +
-+# The same, with nft dropping the message so that T3-rtx abandons it.
-+test_rtt_abandon_t3()
-+{
-+	NETEM_DELAY=50ms run_helper rtt_abandon_t3 \
-+		"RTT is measured after T3-rtx abandons the timed chunk" \
-+		"$NFT_SCTP $NFT_CHUNK_IDATA $NFT_SID1 drop"
-+}
-+
-+# The same, with the message pruned for one of higher priority when the
-+# send buffer is full.
-+test_rtt_abandon_prio()
-+{
-+	NETEM_DELAY=50ms run_helper rtt_abandon_prio \
-+		"RTT is measured after the timed chunk is pruned" \
-+		"$NFT_SCTP $NFT_CHUNK_IDATA $NFT_SID1 drop"
-+}
-+
- require_command nft
- require_command tc
- modprobe -q sctp
+ 		/* reset the overall association error count so
+ 		 * that the restarted association doesn't get torn
+ 		 * down on the next retransmission timer.
 -- 
 2.47.3
 
