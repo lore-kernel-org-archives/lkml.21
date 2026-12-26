@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798278800;
-	b=Nv/CvwG71lFA+a5qd3ZBxIaaTvv4zE/as6PU4Wet3m2xM6oWHcGCRA+n4XdJ98QECnC+
-	 kApQz9XWszm/5vIRHzbSw3fVzLa58ATTaNHwAps3vqjlZ1l+wQuwibYXNEsCC0q7pmkGG
-	 7184MY2aZs6odNJzg3tbys6FF26ZkRkzV088m+O/X86U6ObqhebUZdNkermZNF0RcYQeE
-	 hCLeWrwcFN0B74b/ESFAVwrt8srJk+Sb/N5olTsQSvxJ900fGtFH6gEGmZEy+5HjrJKsL
-	 CODg8QTQZjsw0r7Z0lcaDFqbOY9yC8iJOwjbGEbdDFU45l5ME46wKKT9qnKsiFKUDHw==
+	t=1798278832;
+	b=MeS/Yh/3VPfAfDSc4GJLTuUgprUJizioqEXHTwtL7yiI5XstfGM3jdfCbI6R32SzMLJE
+	 Um7JAxzHTIp20oPofIDAiNoHK8gfqjZJz21Gr2IJ3xTLCwBGjIHBREgubPsLzxHJzh4bD
+	 D3MWXoGElcAnC/BGaGpeyaQStpOVpSjdIIFEVMDCGy/ze85dgiM02KpT2953b2xylaTl3
+	 6I62Cq9SF7eWhNwgEzDNUbYERdJrZhVQ8sa7aU7Sz4igM8k/nYue0oJcc6CZqSSrVs46i
+	 RTHmP4VRQ0DJMNciBOFe6i5IHzjykGxAOGy7mvnGl3WpEm4at53KlYYEUmo+HZHBQfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798278800;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=u3ShWZAz5hsj+6RZBu01Gj2Q/KWENwAxSh/RfnCfVbo=;
-	b=Nc+/eMsTWP7Xp+/5YsM0QhjTwj3tWIFte3tclpeVihM6JDOtNmwhZT09KozLrb3qwRSp
-	 TA1Pe3qRBvUf+IWTXuu6Euhk2ZVxWVOxAgC7quHuvi8Pi0s2wQjvIcJVQxBxEuxBfsNo9
-	 0NGmFbDayJmBZlVz+3W/QfuP8IeBsZlzWqcVCvImvOuuNhp5wgGubHbKtj0/rsuvy+Z0b
-	 LXznodREZfiHeBB70KVJ6nZZler+I1YKP3Y3p6puPk/MI9Jmv18qAbDstisa0FiEb7eaL
-	 DrGQLxNSd246ZXpkU9gxUTH853zKETB74+UYXpRMOyq+g7nI7rF4ckbYgUqhSA9POFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798278832;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=74iUsFFB/xVV7y0i5NHG3SuZMyeusj471StOOl8RtQk=;
+	b=nOWTL0cP8iarbSWpGoAOnl4AT6PiTFPbt6iJCLa6M4HPpWlj9IL2deBl6M1rleDuQSGJ
+	 oAWj6Ed3rFpItDXliUVdIsPY6YY5v2LhJ6ZKarFOXQFEm0gB8l2ua3k0Unfcuq38OrOT9
+	 zyNzDfOF2U2NbzIV6vSYLG7N149hXmFosNw0883P04bCsmZtuefocQmynf3O0Btus5SGa
+	 6eEklnKCAHwkC2sMssrdFZ7lYIM0KAtxLT20+dAaAOeFmsRZEiOYrgNoTKw3kg+l15l95
+	 6fqDa/lrMZ/thI2CAaYilkfH7g71sfcBXeiZb+UaSpolRs2x86S/AInTyTulF46A2ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjXgeotg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gmx.net;
+	spf=pass smtp.mailfrom=gmx.net;
+	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=HWVWqOpM;
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 787D9606A32C;
-	Sat, 26 Dec 2026 09:53:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1CF8606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:53:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1CF8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjXgeotg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F59A1F000DB;
-	Sat, 26 Dec 2026 09:53:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798278800;
-	bh=u3ShWZAz5hsj+6RZBu01Gj2Q/KWENwAxSh/RfnCfVbo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TjXgeotgAwtFKSw/ISwvhq3BxaNlkYEbDR2vJDMu3eIa2742YWVxqTvvsAin8VqDP
-	 T6C6MbMpEvOCNID58iqETnGDzT3Ll0Ex9xxr+dIzK2CoZgkfIXiPG0AuqycKkn3Snh
-	 OZZYhqjRdWrGuZlGrRoAwJ4fLXsxaaFGhiFu+STGt6zkRbTLxNiVKNOb54PTJr+Mct
-	 LDQ4e+W9eSHmLKUCbHvUITlkqSgo8Vifm/+8pkUyWtGXt+AriCjcdwlFYgrOuG6BwB
-	 WQzpFlzRN7XdGpMGY1ko6Pv1daMrKWTLOGmdjdw8IHwk9q0lrkD8b0XvWn1/xYmb0m
-	 2rOnj5r0aUVyQ==
-Subject:
- Re: [PATCH can v2 2/2] selftests: can: add a test for vxcan with can-gw
-From: netdev-bot+sashiko@kernel.org
-To: benjamin.aregger@kognetwork.ch
-Cc: mkl@pengutronix.de, mailhol@kernel.org, socketcan@hartkopp.net,
- shuah@kernel.org, luca.niederhauser@joluna.ch, linux-kernel@vger.kernel.org,
- linux-can@vger.kernel.org, linux-kselftest@vger.kernel.org,
- stable@vger.kernel.org, kuba@kernel.org
-Date: Sat, 26 Dec 2026 09:53:19 +0000
-Message-ID: <179827879919.3130.5584712871376578748@kernel.org>
-In-Reply-To: <20261224205231.1118914-3-benjamin.aregger@kognetwork.ch>
-References: <20261224205231.1118914-3-benjamin.aregger@kognetwork.ch>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=HWVWqOpM
+DKIM2-Signature:  i=1; m=1; t=1798278829;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:ooScG0hKYaQGZk9MiftntOHW6ZCe
+   Q/xv5CsE5cHaOra5RgSPV4NKsSSPbfzgPKtbpfu/hcHSojToqVahoZuy45Neo216QPDoUTu7kdf
+   LTqri8v/Uo/GGMgCWUCTpFkRZLca7ZhMqqoT9AO5YIuhFJg8JKJhESdR+QUF0s86HVv4lCzPv+3
+   TPCO7yT7qyz6a+dAk0iTwEaTrTJ2W7tg2Ok1zMmf06OZ216bGFjHVKE4UrB7bVj6kyBgqOxLub3
+   RxYf9aqEOCgpydE2ZtTNdtAJamGozIYBnIXo5pi0ouEpEGf2kF3WrCpUWKmX12RaDVRL9T7olUf
+   4G0CbtgOchwarw==;
+Message-Instance:  m=1;
+ h=sha256:
+   4RX1c3yPJOo+4f1fBBtMaVVT1g9bYGlXc2nGTiO64OI=:
+   74iUsFFB/xVV7y0i5NHG3SuZMyeusj471StOOl8RtQk=,
+  sha512:
+   gMEiW09eyPNKocbNSikUe4qBh9J0ot8YYHVjxOJ2UF8Tn/+d0YRSLH3ThZnuTbDswGxPvffolO3OXOe1MyVFYQ==:
+   6Ol0AlUUbjZ7dEdg2FaMov4gxqQp3ouYTyqsx8luJ0oUzRxksy+bRZmL0O4tjVBbFhIYMZS6hsWVHwu3b4rPYA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1798278786; x=1798883586; i=wahrenst@gmx.net;
+	bh=74iUsFFB/xVV7y0i5NHG3SuZMyeusj471StOOl8RtQk=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:From:To:
+	 Cc:References:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=HWVWqOpMtdogKoYRQwX6Y54Qkaj6jqLf5SOfprWQaKpTs1OfmHB56farMYfB4YDe
+	 Uk8kuuJmyEYaedhrZxB3BmRKDL8lHG+HsdoXUr3t9tMAca02f9uICq86rVS8b2n4N
+	 JZKD5FlgZ3sV+YrAaFfPcCBkxdI1QYOhpbyg8SKL9PGWViOI9aWgdgpfPQ1U5MKqT
+	 p/ec84vzN4FtFVcHgiP208JWAWanuLbLqK3xb6J/st3YOaczD2epPw5dGc8gHYEtq
+	 SQ5vfMelBuBAEMQKgANt+U3vNyRxEN7opvdlqBAkTdUZH7syWfNSYmOA5wv4WNjyM
+	 3Znsgrb/cbfLmeoH8A==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MRCKC-1y2NG93sZQ-00Ve5A; Sat, 26
+ Dec 2026 10:53:06 +0100
+Message-ID: <96c9ac49-0c8e-468a-a72e-974e6a79332b@gmx.net>
+Date: Sat, 26 Dec 2026 10:53:04 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,695 +80,169 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 11 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 3 · Low: 8
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Running test_vxcan_gw.sh can permanently delete can-gw jobs
-  that have nothing to do with the test.
-- [Medium] no_jobs_anywhere() in test_vxcan_gw.sh succeeds when 'ip netns
-  list' fails.
-- [Medium] test_vxcan_gw.sh checks for can-gw jobs and then removes the
-  global can-gw module, with nothing serializing the two steps.
-- [Low] cleanup() in test_vxcan_gw.sh does not reliably put can-gw back
-  as it was, although the commit message says the test 'leaves the…
-- [Low] The header of test_vxcan_gw.sh says that when both ends of a
-  vxcan pair are in one namespace, the interface index and the hop…
-- [Low] test_fresh_hops_in_other_netns() does not verify what its comment
-  says.
-- [Low] no_jobs_anywhere() in test_vxcan_gw.sh treats a namespace that
-  disappears during the loop as one that has jobs.
-- [Low] test_vxcan_gw.sh can take ownership of a can-gw module that
-  another process loaded.
-- [Low] test_no_return_to_sender() in test_vxcan_gw.sh can pass although
-  frames return to their sender, if packet processing is delayed.
-- [Low] selftests: can: count_received() ignores negative poll() return
-- [Low] selftests: can: add_job() ignores recv() length and reads
-  err->error
-
---
-
-selftests: can: add a test for vxcan with can-gw
-
-This commit adds test_vxcan_gw.sh and a C helper that send CAN frames over a
-vxcan pair and let can-gw jobs route them. The test checks forwarding, that no
-frame returns to its sender, the hop counter reset across namespaces, and the
-hop limit within one namespace. It reloads can-gw with max_hops=2 when it
-finds no jobs in the namespaces it can see.
-
-Link: https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
-
-> diff --git a/tools/testing/selftests/net/can/test_vxcan_gw.sh b/tools/testing/selftests/net/can/test_vxcan_gw.sh
-> new file mode 100755
-> index 0000000000000..87809e988cbfa
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/test_vxcan_gw.sh
-> @@ -0,0 +1,326 @@
-
-[ ... ]
-
-> +# namespace, and each namespace has its own jobs. When a frame enters another
-> +# namespace over a vxcan pair, the index has to become the one of the peer and
-> +# the hops have to start from zero. When both ends of the pair are in one
-> +# namespace, both have to stay as they are:
-
-[Severity: Low]
-Is the interface index half of this same-namespace rule covered by any of the
-tests?
-
-The only single-namespace test is test_hop_limit_in_one_netns(), which sends
-on bus0 and uses these jobs:
-
-	gw add-job bus0 enda && gw add-job endb enda
-
-can_can_gw_rcv() compares can_iif with the destination device, enda. If
-vxcan_xmit() preserves can_iif, it is the index of bus0. If vxcan_xmit()
-overwrote it with the peer's index, it would be the index of endb.
-
-Neither equals enda, so the handled and deleted counters come out the same.
-If this assignment in vxcan_xmit() moved out of the !net_eq() block, wouldn't
-all five tests still pass?
-
-	csx->can_iif = READ_ONCE(peer->ifindex);
-
-Would it make sense to add a case that sends on enda with only an endb to enda
-job, and expects both handled and deleted to be 0?
-
-[ ... ]
-
-> +test_no_return_to_sender()
-> +{
-
-[ ... ]
-
-> +	returned=$(box send-count-rx can0 "$FRAMES" "$QUIET_MS")
-> +	all_handled gw pair0 bus0
-> +	check_err $? "$(gw handled pair0 bus0) of $FRAMES frames forwarded"
-> +	[ "$returned" = 0 ]
-> +	check_err $? "$returned of $FRAMES frames returned to their sender"
-
-[Severity: Low]
-Can a failing poll() make test_no_return_to_sender() pass by mistake?
-
-The loop in count_received() ends on any poll() result that is not
-positive, so an error (-1) is treated like the timeout (0). The function
-then returns the count so far, usually 0, and send-count-rx prints it
-and exits with status 0.
-
-test_no_return_to_sender() takes that 0 as proof that no frame came back
-during QUIET_MS, although the quiet period was cut short. If the gateway
-has handled all frames by the time all_handled runs, both checks pass
-and any returned frames are never counted.
-
-The helper installs no signal handlers, so this is unlikely in a normal
-run. But the other socket calls in this file, including the recvmsg() in
-this loop, report an error with perror() and exit(1).
-
-Could a negative return from poll() be handled the same way? The script
-would then see an empty $returned, and the check against 0 would fail
-as it should.
-
-[Severity: Low]
-Can test_no_return_to_sender() pass although frames do return, if packet
-processing is delayed?
-
-count_received() in test_vxcan_gw.c starts its quiet timeout right after the
-frames are sent, without waiting for the gateway to handle them:
-
-	while (poll(&pfd, 1, timeout_ms) > 0) {
-
-If the netif_rx() backlog only runs after QUIET_MS on a stalled system, the
-helper prints 0 and closes its receive socket. If forwarding then completes
-before all_handled reads the counter, both checks pass and the returned frames
-are never seen.
-
-If the frames are still unhandled at that point, the test fails instead, since
-all_handled is called once here and not through busywait.
-
-Could the helper keep the receive socket open until the handled counter
-reaches the expected value, and only then observe the quiet period?
-
-[ ... ]
-
-> +# As many jobs in a row as a frame has hops, so that it enters the pair with
-> +# all of them used: the job in the other namespace only routes it when the hops
-> +# start from zero there.
-> +test_fresh_hops_in_other_netns()
-> +{
-
-[ ... ]
-
-> +	gw add-job "$src" pair0 && box add-job can0 bus1
-> +	check_err $? "cannot add the gateway jobs"
-
-[Severity: Low]
-Does test_fresh_hops_in_other_netns() verify that the hops start from zero, as
-the comment above it says?
-
-can_can_gw_rcv() only rejects frames that have reached the limit:
-
-	if (csx->can_gw_hops >= max_hops) {
-
-There is a single job, can0 to bus1, in the receiving namespace. With
-max_hops=2, the value this script loads, a frame arriving with a counter of 1
-would be routed as well and the test would pass.
-
-A missing reset is still caught, but a partial one is not. Could the receiving
-namespace use a chain of max_hops jobs, with the check on the last one? If
-not, could the comment be relaxed to match what is tested?
-
-[ ... ]
-
-> +# Removing can-gw removes the jobs of every namespace. From here only the
-> +# current namespace and the named ones can be looked at.
-> +no_jobs_anywhere()
-> +{
-> +	local ns
-> +
-> +	"$test_dir/test_vxcan_gw" no-jobs || return 1
-> +	while IFS= read -r ns; do
-> +		ns=${ns% (id: *)}
-> +		ip netns exec "$ns" "$test_dir/test_vxcan_gw" no-jobs \
-> +			</dev/null || return 1
-
-[Severity: Low]
-What happens in no_jobs_anywhere() when a namespace is deleted after
-ip netns list has printed it?
-
-In that case ip netns exec fails and the function returns 1, the same result
-as for a namespace that has jobs. With run_kselftest.sh -n this can occur when
-run_in_netns() in kselftest/runner.sh runs ip netns del for a parallel test
-that has finished.
-
-In cleanup() the restore is then skipped without a message. can-gw stays
-loaded with max_hops=2, or stays loaded although it was not loaded before the
-test. At startup the reload is skipped, and with it the no-return check.
-
-Could the function check whether the namespace still exists after a failed
-exec?
-
-> +	done < <(ip netns list)
-
-[Severity: Medium]
-Can this lead to the test deleting can-gw jobs that are unrelated to it?
-
-no_jobs_anywhere() looks at the current namespace and at those printed by
-ip netns list. Jobs in an unnamed namespace, such as a container's, are not
-seen, so the function succeeds. If can_gw was already loaded with max_hops=1,
-the setup code then removes it:
-
-modprobe -q -r can-gw
-  cgw_module_exit()
-    unregister_pernet_subsys()
-      cangw_pernet_exit_batch()
-        cgw_remove_all_jobs(net), for every namespace
-
-Jobs hold no module reference, so the removal is not refused. Neither the
-reload nor cleanup() restores the jobs. No race is needed for this, a static
-configuration is enough.
-
-The commit message says:
-
-    Jobs in a namespace without a name are not seen.
-
-but it does not say that they are destroyed. Should the test leave a module it
-did not load alone, and skip the check that needs two hops?
-
-[Severity: Medium]
-Does no_jobs_anywhere() also succeed when ip netns list itself fails?
-
-The exit status of a process substitution is discarded. If the command fails
-without output, read hits end of file at once and the loop returns 0. After
-partial output, the function succeeds based on only the namespaces it read.
-
-Both the startup reload and cleanup() treat that as permission to run
-modprobe -q -r can-gw, which deletes the jobs in the unchecked namespaces. The
-other failures in this function return 1.
-
-Could the list be read into a variable first, with return 1 if the command
-fails?
-
-> +}
-> +
-> +# Leave can-gw as it was found. A job holds no reference to the module: jobs
-> +# that another process adds between the check and the removal are lost.
-> +cleanup()
-> +{
-> +	cleanup_all_ns
-> +	case "$GW_MODULE" in
-> +	loaded)
-> +		no_jobs_anywhere && modprobe -q -r can-gw
-> +		;;
-> +	reloaded)
-> +		if [ ! -d /sys/module/can_gw ] ||
-> +		   { no_jobs_anywhere && modprobe -q -r can-gw; }; then
-> +			modprobe -q can-gw
-> +		fi
-> +		;;
-> +	esac
-> +}
-
-[Severity: Low]
-Does cleanup() reliably restore the original module state? The commit message
-says the test:
-
-    leaves the module as it found it: not loaded, or loaded
-    with the default.
-
-In the reloaded case, modprobe -q can-gw is run without a value, so a max_hops
-option in modprobe.d is applied instead of the value that was in use.
-
-The reload branch is only taken when max_hops is below 2, and
-cgw_module_init() clamps the minimum to 1. The original value is therefore
-always 1. Could max_hops=1 be passed explicitly here?
-
-Also, if no_jobs_anywhere or modprobe -q -r fails, the module stays loaded
-with max_hops=2. If the final modprobe fails, can-gw is left unloaded. Nothing
-is printed in either case, and the exit status was already chosen by
-exit "$EXIT_STATUS" before the trap runs.
-
-Could cleanup() at least print a warning when the restore fails?
-
-[ ... ]
-
-> +GW_MODULE=kept
-> +trap cleanup EXIT
-> +
-> +if [ ! -d /sys/module/can_gw ]; then
-> +	GW_MODULE=loaded
-> +	modprobe -q can-gw max_hops=2 2>/dev/null || GW_MODULE=kept
-
-[Severity: Low]
-Can GW_MODULE end up as loaded for a module that another process inserted?
-
-If can-gw is loaded by someone else between the /sys/module/can_gw test and
-this modprobe, modprobe still returns success because the module is already
-present, and max_hops=2 is not applied. With run_kselftest.sh -n, the
-modprobe -q can-gw in setup() of j1939_lib.sh could do that.
-
-The no-return check is then skipped because max_hops stays at 1. At exit,
-cleanup() removes the other process's module if no jobs are visible at that
-moment, for example when a J1939 test has loaded can-gw but has not added its
-jobs yet.
-
-Would modprobe --first-time help here, so that success means this script
-inserted the module?
-
-> +elif [ "$(cat "$MAX_HOPS")" -lt 2 ] && no_jobs_anywhere; then
-> +	GW_MODULE=reloaded
-> +	if modprobe -q -r can-gw 2>/dev/null; then
-
-[Severity: Medium]
-Can jobs that are added between no_jobs_anywhere and this modprobe -r be
-silently deleted?
-
-Nothing serializes the two steps, and the in-tree runner can start the tests
-of this directory in parallel: with run_kselftest.sh -n, run_many() in
-kselftest/runner.sh runs each test as run_in_netns &.
-
-test_vxcan_gw.sh                 J1939 test
-                                 modprobe -q can-gw
-no_jobs_anywhere succeeds
-                                 j1939_gw adds its jobs
-modprobe -q -r can-gw
-  cangw_pernet_exit_batch()
-    cgw_remove_all_jobs(net)
-
-The J1939 test then loses its jobs in the middle of a run. If the removal
-lands between its modprobe and its j1939_gw call, that call fails and the test
-is skipped.
-
-The same window exists in both branches of cleanup(). The comment above
-cleanup() mentions that such jobs are lost, but nothing prevents it.
-
-Could the test avoid removing a shared module, or could the can-gw users in
-this directory be serialized, for example with a common lock file?
-
-> +		modprobe -q can-gw max_hops=2
-> +	else
-> +		GW_MODULE=kept
-> +	fi
-> +fi
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/net/can/test_vxcan_gw.c b/tools/testing/selftests/net/can/test_vxcan_gw.c
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/test_vxcan_gw.c
-> @@ -0,0 +1,322 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Helper of test_vxcan_gw.sh: the CAN gateway's netlink interface and raw CAN
-> + * sockets, so that the test needs nothing but ip(8).
-> + *
-> + *   test_vxcan_gw check-raw
-> + *	exit with 0 when raw CAN sockets are available and with the skip
-> + *	status of the selftests when the kernel has none
-> + *   test_vxcan_gw add-job SRC DST [echo]
-> + *	add a can-gw job that routes frames from SRC to DST
-> + *   test_vxcan_gw handled SRC DST
-> + *	print the number of frames that job has handled
-> + *   test_vxcan_gw deleted SRC DST
-> + *	print the number of frames that job has deleted at the hop limit
-> + *   test_vxcan_gw no-jobs
-> + *	exit with 0 when this namespace has no can-gw jobs
-> + *   test_vxcan_gw send IF COUNT
-> + *	send COUNT frames on IF
-> + *   test_vxcan_gw send-count-rx IF COUNT TIMEOUT_MS
-> + *	send COUNT frames on IF and print how many frames come in over IF
-> + *	until it has been quiet for TIMEOUT_MS milliseconds
-> + */
-> +
-> +#include <errno.h>
-> +#include <poll.h>
-> +#include <stdio.h>
-> +#include <stdlib.h>
-> +#include <string.h>
-> +#include <unistd.h>
-> +
-> +#include <sys/socket.h>
-> +#include <sys/uio.h>
-> +#include <net/if.h>
-> +
-> +#include <linux/can.h>
-> +#include <linux/can/gw.h>
-> +#include <linux/can/raw.h>
-> +#include <linux/netlink.h>
-> +#include <linux/rtnetlink.h>
-> +
-> +#include "kselftest.h"
-> +
-> +#define TEST_CAN_ID 0x123
-> +
-> +struct gw_request {
-> +	struct nlmsghdr nh;
-> +	struct rtcanmsg rtcan;
-> +	char attributes[64];
-> +};
-> +
-> +/* A receive buffer with the alignment of the netlink headers read from it. */
-> +union gw_reply {
-> +	struct nlmsghdr nh;
-> +	char bytes[8192];
-> +};
-> +
-> +static unsigned int ifindex_of(const char *ifname)
-> +{
-> +	unsigned int ifindex = if_nametoindex(ifname);
-> +
-> +	if (!ifindex) {
-> +		fprintf(stderr, "%s: no such interface\n", ifname);
-> +		exit(1);
-> +	}
-> +
-> +	return ifindex;
-> +}
-> +
-> +static int check_raw(void)
-> +{
-> +	int sock = socket(PF_CAN, SOCK_RAW, CAN_RAW);
-> +
-> +	if (sock >= 0) {
-> +		close(sock);
-> +		return 0;
-> +	}
-> +	if (errno == EAFNOSUPPORT || errno == EPROTONOSUPPORT) {
-> +		printf("SKIP: no raw CAN sockets (CONFIG_CAN_RAW)\n");
-> +		return KSFT_SKIP;
-> +	}
-> +	perror("CAN socket");
-> +
-> +	return 1;
-> +}
-> +
-> +static int open_can_socket(const char *ifname)
-> +{
-> +	struct sockaddr_can addr = {
-> +		.can_family = AF_CAN,
-> +		.can_ifindex = ifindex_of(ifname),
-> +	};
-> +	int sock;
-> +
-> +	sock = socket(PF_CAN, SOCK_RAW, CAN_RAW);
-> +	if (sock < 0 ||
-> +	    bind(sock, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
-> +		perror("CAN socket");
-> +		exit(1);
-> +	}
-> +
-> +	return sock;
-> +}
-> +
-> +static int open_netlink_socket(void)
-> +{
-> +	int sock;
-> +
-> +	sock = socket(AF_NETLINK, SOCK_RAW, NETLINK_ROUTE);
-> +	if (sock < 0) {
-> +		perror("netlink socket");
-> +		exit(1);
-> +	}
-> +
-> +	return sock;
-> +}
-> +
-> +static void send_frames(int sock, int count)
-> +{
-> +	struct can_frame frame = {
-> +		.can_id = TEST_CAN_ID,
-> +		.len = 1,
-> +	};
-> +	int i;
-> +
-> +	for (i = 0; i < count; i++) {
-> +		frame.data[0] = i;
-> +		if (write(sock, &frame, sizeof(frame)) != sizeof(frame)) {
-> +			perror("write");
-> +			exit(1);
-> +		}
-> +	}
-> +}
-> +
-> +/*
-> + * Count the frames that come in over the interface. A frame that another
-> + * local socket sent on it is delivered as well and carries MSG_DONTROUTE.
-> + */
-> +static int count_received(int sock, int timeout_ms)
-> +{
-> +	struct pollfd pfd = {
-> +		.fd = sock,
-> +		.events = POLLIN,
-> +	};
-> +	struct can_frame frame;
-> +	int received = 0;
-> +
-> +	while (poll(&pfd, 1, timeout_ms) > 0) {
-> +		struct iovec iov = {
-> +			.iov_base = &frame,
-> +			.iov_len = sizeof(frame),
-> +		};
-> +		struct msghdr msg = {
-> +			.msg_iov = &iov,
-> +			.msg_iovlen = 1,
-> +		};
-> +
-> +		if (recvmsg(sock, &msg, 0) < 0) {
-> +			perror("recvmsg");
-> +			exit(1);
-> +		}
-> +		if (!(msg.msg_flags & MSG_DONTROUTE))
-> +			received++;
-> +	}
-> +
-> +	return received;
-> +}
-> +
-> +static void add_attribute(struct nlmsghdr *nh, unsigned short type, __u32 value)
-> +{
-> +	struct rtattr *rta;
-> +
-> +	rta = (struct rtattr *)((char *)nh + NLMSG_ALIGN(nh->nlmsg_len));
-> +	rta->rta_type = type;
-> +	rta->rta_len = RTA_LENGTH(sizeof(value));
-> +	memcpy(RTA_DATA(rta), &value, sizeof(value));
-> +	nh->nlmsg_len = NLMSG_ALIGN(nh->nlmsg_len) + RTA_ALIGN(rta->rta_len);
-> +}
-> +
-> +static void add_job(const char *src, const char *dst, int echo)
-> +{
-> +	struct gw_request req = {
-> +		.nh.nlmsg_len = NLMSG_LENGTH(sizeof(struct rtcanmsg)),
-> +		.nh.nlmsg_type = RTM_NEWROUTE,
-> +		.nh.nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK,
-> +		.rtcan.can_family = AF_CAN,
-> +		.rtcan.gwtype = CGW_TYPE_CAN_CAN,
-> +		.rtcan.flags = echo ? CGW_FLAGS_CAN_ECHO : 0,
-> +	};
-> +	int sock = open_netlink_socket();
-> +	struct nlmsgerr *err;
-> +	union gw_reply reply;
-> +
-> +	add_attribute(&req.nh, CGW_SRC_IF, ifindex_of(src));
-> +	add_attribute(&req.nh, CGW_DST_IF, ifindex_of(dst));
-> +
-> +	if (send(sock, &req, req.nh.nlmsg_len, 0) < 0 ||
-> +	    recv(sock, &reply, sizeof(reply), 0) < 0) {
-> +		perror("netlink");
-> +		exit(1);
-> +	}
-> +	err = NLMSG_DATA(&reply.nh);
-> +	if (reply.nh.nlmsg_type != NLMSG_ERROR || err->error) {
-> +		fprintf(stderr, "adding the job from %s to %s failed: %s\n",
-> +			src, dst, strerror(-err->error));
-> +		exit(1);
-> +	}
-> +
-> +	close(sock);
-> +}
-> +
-> +/*
-> + * Go through a dump of all jobs of this namespace. Return the number of jobs
-> + * and put one counter of the job from src to dst into *value, which is left
-> + * alone when there is no such job. The counter is CGW_HANDLED or CGW_DELETED.
-> + */
-> +static int dump_jobs(__u32 src, __u32 dst, unsigned short counter, long *value)
-> +{
-> +	struct gw_request req = {
-> +		.nh.nlmsg_len = NLMSG_LENGTH(sizeof(struct rtcanmsg)),
-> +		.nh.nlmsg_type = RTM_GETROUTE,
-> +		.nh.nlmsg_flags = NLM_F_REQUEST | NLM_F_DUMP,
-> +		.rtcan.can_family = AF_CAN,
-> +	};
-> +	int sock = open_netlink_socket();
-> +	union gw_reply reply;
-> +	int jobs = 0;
-> +
-> +	if (send(sock, &req, req.nh.nlmsg_len, 0) < 0) {
-> +		perror("netlink");
-> +		exit(1);
-> +	}
-> +
-> +	for (;;) {
-> +		int len = recv(sock, &reply, sizeof(reply), 0);
-> +		struct nlmsghdr *nh = &reply.nh;
-> +
-> +		if (len <= 0) {
-> +			perror("netlink");
-> +			exit(1);
-> +		}
-> +
-> +		for (; NLMSG_OK(nh, len); nh = NLMSG_NEXT(nh, len)) {
-> +			__u32 job_src = 0, job_dst = 0, job_counter = 0;
-> +			struct rtattr *rta;
-> +			int rta_len;
-> +
-> +			if (nh->nlmsg_type == NLMSG_DONE) {
-> +				close(sock);
-> +				return jobs;
-> +			}
-> +			if (nh->nlmsg_type != RTM_NEWROUTE) {
-> +				fprintf(stderr, "cannot dump the jobs\n");
-> +				exit(1);
-> +			}
-> +
-> +			rta = (struct rtattr *)((char *)NLMSG_DATA(nh) +
-> +				NLMSG_ALIGN(sizeof(struct rtcanmsg)));
-> +			rta_len = NLMSG_PAYLOAD(nh, sizeof(struct rtcanmsg));
-> +			for (; RTA_OK(rta, rta_len);
-> +			     rta = RTA_NEXT(rta, rta_len)) {
-> +				__u32 data;
-> +
-> +				if (RTA_PAYLOAD(rta) != sizeof(data))
-> +					continue;
-> +				memcpy(&data, RTA_DATA(rta), sizeof(data));
-> +				if (rta->rta_type == CGW_SRC_IF)
-> +					job_src = data;
-> +				else if (rta->rta_type == CGW_DST_IF)
-> +					job_dst = data;
-> +				else if (rta->rta_type == counter)
-> +					job_counter = data;
-> +			}
-> +
-> +			jobs++;
-> +			if (job_src == src && job_dst == dst)
-> +				*value = job_counter;
-> +		}
-> +	}
-> +}
-> +
-> +static void print_counter(const char *src, const char *dst,
-> +			  unsigned short counter)
-> +{
-> +	long value = -1;
-> +
-> +	dump_jobs(ifindex_of(src), ifindex_of(dst), counter, &value);
-> +	if (value < 0) {
-> +		fprintf(stderr, "no job from %s to %s\n", src, dst);
-> +		exit(1);
-> +	}
-> +	printf("%ld\n", value);
-> +}
-> +
-> +int main(int argc, char **argv)
-> +{
-> +	if (argc == 2 && !strcmp(argv[1], "check-raw")) {
-> +		return check_raw();
-> +	} else if (argc >= 4 && !strcmp(argv[1], "add-job")) {
-> +		add_job(argv[2], argv[3], argc > 4 && !strcmp(argv[4], "echo"));
-> +	} else if (argc == 4 && !strcmp(argv[1], "handled")) {
-> +		print_counter(argv[2], argv[3], CGW_HANDLED);
-> +	} else if (argc == 4 && !strcmp(argv[1], "deleted")) {
-> +		print_counter(argv[2], argv[3], CGW_DELETED);
-> +	} else if (argc == 2 && !strcmp(argv[1], "no-jobs")) {
-> +		long unused;
-> +
-> +		return dump_jobs(0, 0, CGW_HANDLED, &unused) ? 1 : 0;
-> +	} else if (argc == 4 && !strcmp(argv[1], "send")) {
-> +		send_frames(open_can_socket(argv[2]), atoi(argv[3]));
-> +	} else if (argc == 5 && !strcmp(argv[1], "send-count-rx")) {
-> +		int rx_sock = open_can_socket(argv[2]);
-> +
-> +		send_frames(open_can_socket(argv[2]), atoi(argv[3]));
-> +		printf("%d\n", count_received(rx_sock, atoi(argv[4])));
-> +	} else {
-> +		fprintf(stderr, "usage: see the comment at the top of %s.c\n",
-> +			argv[0]);
-> +		return 1;
-> +	}
-> +
-> +	return 0;
-> +}
-
-[Severity: Low]
-Is err->error always valid when add_job() reads it here?
-
-If nlmsg_type is not NLMSG_ERROR, the condition is true without looking
-at err->error, but the fprintf() below still passes -err->error to
-strerror(). The payload is not a struct nlmsgerr in that case, so the
-message shows an unrelated errno text, or one made from uninitialized
-stack bytes if the reply was only a header.
-
-The length of the reply is not checked either. add_job() only tests
-recv() for a negative value and drops the byte count, and reply is not
-initialized. After an empty or short read, even nlmsg_type and
-err->error can be stack contents. dump_jobs() in the same file checks
-len <= 0 and uses NLMSG_OK().
-
-The kernel normally answers this request with a complete NLMSG_ERROR
-message, so this mostly matters when something unexpected happens, which
-is when the error text should be reliable.
-
-Could add_job() keep the length, check that it covers a full struct
-nlmsgerr, and report an unexpected message type separately without
-reading err->error?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224205231.1118914-1-benjamin.aregger%40kognetwork.ch
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 05/28] dmaengine: bcm2835: Support dma flags for
+ multi-beat burst
+From: Stefan Wahren <wahrenst@gmx.net>
+To: Andrea della Porta <andrea.porta@suse.com>, Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui
+ <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Saenz Julienne <nsaenz@kernel.org>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Phil Elwell <phil@raspberrypi.com>, Dom Cobley <popcornmix@gmail.com>,
+ Maxime Ripard <mripard@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+ linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-6-andrea.porta@suse.com>
+ <a2d72262-88c4-4bf7-a8cc-ac3a2054b060@gmx.net>
+Content-Language: en-US
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <a2d72262-88c4-4bf7-a8cc-ac3a2054b060@gmx.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:Oxm6qgiKaeKi9AxUDJNwwFXY8GxTFvxchIEmizSO5MA9KJb1A8s
+ dHGLVFJ6Z9etwmsgyrFuRzXqUQd3Iky3b3VFUg4TYevKnbeDxAyyso6bv2Pb/Ixucp5upOb
+ 8N0wM04Ob9Jvy2uB9JSYNT9P65mBjTEu8p1aipIqv/qfZokRTka+1BvXGe5jNX+UohHhtje
+ hilGHtwLhPNe96Sc3BFog==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:3ERYk+Yg8aA=;U24K2ZDDpKffTxubFfPPH1N/KUa
+ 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
+
+Am 26.12.26 um 10:41 schrieb Stefan Wahren:
+> Hi Andrea,
+>
+> Am 27.11.26 um 13:21 schrieb Andrea della Porta:
+>> From: Dom Cobley <popcornmix@gmail.com>
+>>
+>> Use bit 30 of the dreq value to enable multi-beat bursts on a channel.
+>> This improves DMA performance and is required for HDMI audio.
+>>
+>> Signed-off-by: Dom Cobley <popcornmix@gmail.com>
+>> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> in order to provide more context for "required for HDMI audio" this=20
+> applies to the vc4 part [1] ?
+> Maybe we should provide at least a link to this pull request.
+>
+> After this:
+>
+> Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
+>
+> [1] - https://github.com/raspberrypi/linux/pull/5458
+
+Sorry, I missed the conversation with Frank, so please go for his=20
+suggestions. So please ignore just my RB.
