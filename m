@@ -1,96 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.53.114.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798243689;
-	b=xVVkNs+twRvbpT5vHbjpK6B1VBrWnKMZiqL28wjOO2MrBq0qQyy/c2/sVQR3AtGyrjzu
-	 NCjzzB+vDam7+VpCnvqly9T0r522DsXKrBpesbhBtaJfNJSNiRh0zaiJjSsfmjbTHViKC
-	 7xzqzjE876w4ouJXFDGL6cs6McR8RlTIrkM6WiygpxAibdYqulRZ9DL7hoyo519eQne6s
-	 9u71ZdLpIyq/Vn5O/+g7ZNbR/9zdgvbv2wMNt9gITj6BBGRSfYJWOuUsGdTntNE/gJ6lH
-	 9V1jnBqKgPs2ylMbZCD0crWR3Fb2kBHpGcrECujgJW2GtOdDFUd8UXQ03HxwEr308Iw==
+	t=1798245137;
+	b=11oM2BRFmUj0K3Sapr2hIjun7UbF8z06nSPxE7ijOJznIbxqRE5jYnx8OtQD25eNSO3f
+	 LtdIOl8rVrnTMxJo77nMfg/1ldAc/O99Bb8DLQViA8ZpbWGJjYivKYqZ3HY4MnG8coSmb
+	 +H9hlU2Lki7R9vYsHMNO+jHhp+rjdyVDToBkczGGbU8xMcrkdHIK0IL4i8yPMPYCvF7Ou
+	 SeFIaYul4nrSudrzTy/b+QeCX6IDn8+PSkX8MLz8/7stiEaSutN6OPNCkYgMvh0shERl8
+	 osrsUx2MWhG/XdaVuCzsrT1H1uoStaxuHoM/Fiu/n6/0N4em78MtDAx9O5yGC345krg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798243689;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=M3gwZq5KHtokE9i4dQmHFY3V7LwX79n1aE9umiuzmLo=;
-	b=Q1FQDnx2Y/d4jwvZfHUfNyI+ldyiFgZJKvZDRmXUJyfm8CBWYwymT2vFBc3WwoQjsnDC
-	 xmDq6A643J0lhELp8RPtyNKM0SV8BhIFNZ80xnuib+iUTJgqS4ne431uZhcwIMirhcuAP
-	 r5PFKEQFQVAr/qjyorT4ka9a4tKAFTRP//Ai5JsBgr0l6iGtbo2mowjHDkKq/3IlOICxK
-	 Rt6Khv7RXH9xgrt9AEHuxlnJO+ydAbgJPXmoKhKCt5jF3fS90/Siy3mfVnu9/0Jm9xzLq
-	 rcCF0zL5J8/bXkyLTdLzii6bVoxtzuSe9eTMlAcA+dpOA6tIwgBTQz1p3zUqEjo5Ddg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798245137;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 X-TERRACE-DUMMYSUBJECT:Date:Message-Id:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TERRACE-SPAMMARK:
+	 X-TERRACE-PEERIP:X-TERRACE-SID:X-TERRACE-CLASSID;
+	bh=r8j4zTPQb9ADef2ERBzhaqSus9dg5nShAxMgmxKtwMc=;
+	b=wl5n1JapVq5hqMfjn3h1mvel+2FCTu/p8Eec0J60cw2JXAbattj6N6IwtzaYLvlvWrH3
+	 b3Spx4R756Gdsbgn1SxAzC8UkK8TI4mibQhoVPfMfpHEQ8dDm3XSIfYFvQPrOeTwEFKs2
+	 /J0QLRzVCsc19XitoRhR6nPZe3a1Mt4V8QY6iSK2fOqyg0V+R7kxMrpjJhoj9utlWcrD+
+	 lmPMXN5+hMjeqCDUsFckMbrnF0szUYHalYuhJEXsWHBAA8v57nFV00x7GgQFWdJ2WI92J
+	 x9FR1xkIWqP9mnEf46P3ZSzAmb6GY8QLBAU04gWM9aTlxHF5isP0g5JYCz9IL9xRF8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sbERgMbK;
-	arc=none smtp.remote-ip=74.125.229.138
-Received: from mail-dl2-f10.google.com (mail-dl2-f10.google.com [74.125.229.138])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=nate.com;
+	spf=pass smtp.mailfrom=nate.com;
+	dkim=pass header.d=nate.com header.i=@nate.com header.a=rsa-sha256 header.s=s20231130tx header.b=dUHT6gok;
+	arc=none smtp.remote-ip=117.53.114.173
+Received: from mailmtx3.nate.com (mailmtx3.nate.com [117.53.114.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BDA3606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:08:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BDA3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A2D606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:32:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8A2D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nate.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nate.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sbERgMbK
-Received: by mail-dl2-f10.google.com with SMTP id a92af1059eb24-1b56273f6d0so963273c88.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 16:08:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798243687; x=1798848487; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M3gwZq5KHtokE9i4dQmHFY3V7LwX79n1aE9umiuzmLo=;
-        b=sbERgMbKETW428qR0EcVlPnWPtY0IUkET3BEE5J8ITqeHFMNUUXqTfn9lHMX8WYkwj
-         oYBPczbd1NQlyrCiQPgqbNpMotnLGSxOLHX+sZTHBEJCL9NoB60lt0VnMsH7POLamaZB
-         5F42LLEoLgKAfdjlUY4m7O6yaZcvNOB4afXL9N5McG/Z5SHHhO7vtSRIBoOK0EBsr0ft
-         G96K9atvPNp0x7EF3Y6xF6D/286toM9+b24gI3bsOH+CankiQufUCxQq2D1tdQsUbUTS
-         O3eD59kLQbBNpA54z8PspXIJU75OhIZoXQs9c2ZVmG6tSIz1Nyt9YlmOL6B5qsWGUQlP
-         uhfA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798243687; x=1798848487;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M3gwZq5KHtokE9i4dQmHFY3V7LwX79n1aE9umiuzmLo=;
-        b=XBxnJIyzm8pRzDRQQyb/ZLr8tTh2XzyzbR2L93+yBUu1UylAjZGAf2Tcw03iJJ6KFj
-         t7ekEYECbW1NN+F7t2lsqPaywk5xgq//ZB2yTy0SnMqaTEdFvNtxfsy7hRrhI+sGp76z
-         Zpby4As6AzpjsFgFVD/XORz2BkI5vGoN26kQibKhb+Sc18n7JkQf1M187j9PgzRqXafo
-         2iI211aj4R1F5UmIE1q7g7IR2pvV/HiIHswh189uRnJt3x9/ePZsh/DsomSWjPqIcK34
-         Okk5jr2pOLbVFu5A1K96qHo2Srv901Yy775hEvw5uIWHzzv+k8rYQkYIWcRCYYH2mUYi
-         1cSQ==
-X-Forwarded-Encrypted: i=1; AL+hErEmCNxhYMOsnxs/Y+/J0CPJNmhkEYDi0U7F8PqrXU6C5hNF6NPI5z+IpDyuuSPcKsXq2ZYyXK7lWQ6rijs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELCBkowjjXULo9TIs4LDgHikvyK3PhjB+ynETC74ejt25WC0QP
-	rcQGVXPlSGokXDuJ8NRD++r//3LHxf/3xAn6XlCAdxyNzh/GO24OfntM
-X-Gm-Gg: AZFdTZeH4/8eNn31ZV30RLNCux+l9WboDBxRSTYQ+t6ScKvGjT7tKOf9BjDEr25T84x
-	HxOrlj8ahmy7migVs011gntBqBzvpxMUHVeTEFkgh7gDJU+VQoiSLtdK1CPIq/Up01o6KxJjtbN
-	NhmtKfaNjyk8pDD1lYQVS4rxRc1dWe6mtU5kDiYfLMWSlO7XSo18NT20nh7Tv4txUNEY1voX0RK
-	CgaPSTl74+apv8JvzXSqwimz9p/n6gQyEuQ0GJ2AhJy6ikWg+G+tbUA/2eY8nofebljEA+MA9U9
-	yVEVRmJgwLhUVPdLtu6li5/P2Ile6tjmuUFsoWkg8TWeK91jVKO4S3fnkN922AmyV55rojzM+lc
-	9OvSJTfzofdrLqrsqXmwuValz7M4CGbkUi6xVrnBi+ZtrZesimnmPT55wa1fNkCrPFlGHDiLXdE
-	089eEfduzs4Cjq6RPefDClMhf2jqJbYDJaayTVsYAe8wcOn0DKYkRn2U+6e6SCC0poQ77g8bRGI
-	qF1KrsfhTk7UORzmkf/CZ5MgNjLvRL/sEv2XZ0fUCQQd3RZNFDeeqei/vCVwXHXimL1ee4DEGPG
-	3h3J4Zm4pG/1xnAwOSPPRtQ6psS0Bp5g7q5oG4Es/s3LGxjI3RlTxuBbcXy5Ak1/qooelhHODjP
-	oUCZdX2t86f6TNj5bKSyXJJbmTtsUUF2s+gisDPiNHmBSXy89pk/dr4pYm7MZtCYfBuAV40jAcU
-	+foEB87fwwaE+oqW1g5ZQ=
-X-Received: by 2002:a05:7300:2d07:b0:38d:1577:6877 with SMTP id 5a478bee46e88-38d15778dfamr11847833eec.12.1798243687437;
-        Fri, 25 Dec 2026 16:08:07 -0800 (PST)
-Received: from localhost.localdomain ([76.91.113.9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm28231361eec.28.2026.12.25.16.08.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 16:08:07 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
-	Jens Wiklander <jenswi@kernel.org>
-Cc: Sumit Garg <sumit.garg@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	op-tee@lists.trustedfirmware.org,
+	dkim=pass (1024-bit key, unprotected) header.d=nate.com header.i=@nate.com header.a=rsa-sha256 header.s=s20231130tx header.b=dUHT6gok
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=nate.com;
+	s=s20231130tx; t=1798245127;
+	bh=VNgg7qFjmsCAL25xx7bkvuBRKUidpvApPcYBT2OIocQ=;
+	h=Date:From:To:Subject;
+	b=dUHT6gokq8G4QTotxWoY+pSKpav/1XH337m0KiXkOU3YQktxH/R3WeExC+P04/Pac
+	 uS3obfO2KlXARCzrmYbQJk6+8j09am5mYyI/3F2T1ozwdnPtZmT/SjRn8SnYC0rJoy
+	 /VQg8oF583+llHZ9TpeEtLEn3QTDxHhhP6qGLr/4=
+Received: from [121.143.20.106] ([121.143.20.106]) 
+          by mailmtx3.nate.com ([117.53.114.18]) 
+          with ESMTP id 1798245114.138966.140446335031040.mailmtx3
+          for <>; 
+          Sat, 26 Dec 2026 09:31:54 +0900 (KST) 
+From: Hwangyu Choi <asdsxc@nate.com>
+To: Thomas Zimmermann <tzimmermann@suse.de>,
+	Maxime Ripard <mripard@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Hwangyu Choi <asdsxc@nate.com>,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	dennylin0707@gmail.com
-Subject: [PATCH] tee: qcomtee: user: reject a response to a release request
-Date: Sat, 26 Dec 2026 00:07:50 +0000
-Message-ID: <20261226000750.58504-1-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Simona Vetter <simona@ffwll.ch>,
+	Sam Ravnborg <sam@ravnborg.org>,
+	shechenglong <shechenglong@xfusion.com>,
+	stone.xulei@xfusion.com,
+	chenjialong@xfusion.com
+Subject: Re: [PATCH v2] drm: Fix NULL pointer dereference in drm_minor_alloc() on error path
+X-TERRACE-DUMMYSUBJECT: Terrace Spam system                                  *
+Date: Sat, 26 Dec 2026 09:31:44 +0900
+Message-Id: <20261226003144.1003-1-asdsxc@nate.com>
+X-Mailer: git-send-email 2.40.0.windows.1
+In-Reply-To: <20260929094322.1874-1-shechenglong@xfusion.com>
+References: <85292368-03d6-49ce-b6df-3bf659347c0f@suse.de> <20260929094322.1874-1-shechenglong@xfusion.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,41 +76,88 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-TERRACE-SPAMMARK: NOT spam-marked.                              
+  (by Terrace)                                            
+X-TERRACE-PEERIP: 121.143.20.106
+X-TERRACE-SID: 1798245114.138966.140446335031040.mailmtx3
+X-TERRACE-CLASSID: Terrace Spam system                                      
 
-qcomtee_user_object_release() queues a request to tell the supplicant that
-an object has been released. No one waits for the response, so the
-completion in this request is never initialized. However,
-qcomtee_user_object_submit() only looks up the request by its ID and then
-calls complete() on it. A supplicant that answers a release request with
-TEE_IOC_SUPPL_SEND while it is still queued makes complete() use the
-uninitialized completion, which crashes the kernel.
+On Tue, Sep 29, 2026 at 05:43:22PM +0800, shechenglong wrote:
+> Fix this by using a temporary variable to hold the result of
+> drm_sysfs_minor_alloc().  If the allocation fails, we return the error
+> immediately, leaving minor->kdev as NULL (the whole minor structure is
+> zero-allocated).  put_device(NULL) is explicitly allowed and safe.
 
-To fix this, return -EINVAL for a release request and leave it in the
-queue, so that the supplicant can still receive it.
+Hello,
 
-Fixes: d6e290837e50 ("tee: add Qualcomm TEE driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
----
- drivers/tee/qcomtee/user_obj.c | 5 +++++
- 1 file changed, 5 insertions(+)
+I also hit this oops when I was testing the error paths of my
+out-of-tree accel driver with fault injection. I could reproduce it on
+drm-misc-next (5eb3613c6c87) with in-tree code only.
 
-diff --git a/drivers/tee/qcomtee/user_obj.c b/drivers/tee/qcomtee/user_obj.c
-index ff424fc364b5..e5efd8a6afb6 100644
---- a/drivers/tee/qcomtee/user_obj.c
-+++ b/drivers/tee/qcomtee/user_obj.c
-@@ -671,6 +671,11 @@ int qcomtee_user_object_submit(struct tee_context *ctx,
- 	/* See comments for reqs_lock in qcomtee_user_object_select(). */
- 	guard(mutex)(&ctxdata->reqs_lock);
- 
-+	/* RELEASE does not require any response. */
-+	ureq = idr_find(&ctxdata->reqs_idr, req_id);
-+	if (ureq && ureq->op == QCOMTEE_MSG_OBJECT_OP_RELEASE)
-+		return -EINVAL;
-+
- 	ureq = ureq_dequeue(ctxdata, req_id);
- 	if (!ureq)
- 		return -EINVAL;
--- 
-2.43.0
+I used vgem and failslab. To make only the allocations inside
+drm_sysfs_minor_alloc() fail, I set the failslab stack filter
+(require-start/require-end) to the address range of
+drm_sysfs_minor_alloc(). Then I wrote k to /proc/self/fail-nth and
+called finit_module() for vgem.ko in the same task. With the filter,
+fail-nth counts only the allocations made under drm_sysfs_minor_alloc().
+(With plain fail-nth, the n of this allocation was not stable. It
+changed between 380 and 385 from run to run, so I used the filter.)
+
+For vgem, there are 4 real allocations in this function: the struct
+device kzalloc and the name in dev_set_name(), for the primary and the
+render minor. Without this patch, all 4 of them give the same oops.
+I tested 15 times, each after a fresh boot, and got the oops below all
+15 times (11 times with the kzalloc failure, 4 times with the
+dev_set_name() failure):
+
+  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000006: 0000 [#1] SMP KASAN NOPTI
+  KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
+  RIP: 0010:kobject_put+0x2e/0x4d0
+  RDI: fffffffffffffff4
+  Call Trace:
+   put_device+0x13/0x30
+   drm_minor_alloc_release+0x67/0x130
+   drm_managed_release+0x167/0x4f0
+   drm_dev_init+0x69d/0x8c0
+   __devm_drm_dev_alloc+0x4c/0x1a0
+   vgem_init+0x9d/0xff0 [vgem]
+   do_one_initcall+0xc6/0x560
+   do_init_module+0x30b/0x940
+   load_module+0x5e9f/0x7f90
+   ...
+
+RDI is ERR_PTR(-ENOMEM). This matches the explanation in the commit
+message.
+
+Then I applied this patch on the same tree and tested again. Now the
+same 4 allocation failures just make the module load fail with -ENOMEM
+(3 boots, same result every time). I also made each of the 582 slab
+allocations in finit_module(vgem.ko) fail, one by one, without the
+filter. I did not see any oops, KASAN/lockdep report or WARN, and
+kmemleak did not report anything. After that, loading and unloading
+vgem 100 times also worked fine.
+
+Test environment: x86_64, QEMU q35 guest, with KASAN, PROVE_LOCKING,
+kmemleak, failslab and FAULT_INJECTION_STACKTRACE_FILTER enabled.
+
+I used an AI coding assistant (Claude Code, with the Claude Opus 5.5
+model) for this testing. It wrote the test scripts, ran them in the VM
+and summarized the logs. I checked the oops logs and the results
+myself.
+
+Tested-by: Hwangyu Choi <asdsxc@nate.com>
+
+This patch already has Reviewed-by from Thomas, and the bug exists since
+commit f96306f9892b ("drm: manage drm_minor cleanup with drmm_").
+Could you please consider applying it to drm-misc-fixes? Similar fixes
+were sent in 2021 [1] and 2022 [2], but they were not applied.
+
+[1] https://lore.kernel.org/all/20211018135428.3971329-1-wanghai38@huawei.com/
+[2] https://lists.freedesktop.org/archives/dri-devel/2022-November/379079.html
+
+Thank you.
+
+Best regards,
+Hwangyu Choi
+
 
