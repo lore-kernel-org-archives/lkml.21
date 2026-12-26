@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798261994;
-	b=10BnOVlvWcASq1mGpnJcgEp57ustHmbr7D+wnpHB1VNazMpwFUj4yeeJuiHtFdJmso4C
-	 Sqxhvs3DfGlntPf3XMXPPvQTxhB4Xn6HVcJACq2cDGM4o1TwndtDuE4wMXjgkxYn98qD3
-	 RskTTL1lyZqX3omYQV9GIuxCmC1H+IZiPk8dQ0n4aWgVQJt6o0RFcZco64XmR9TUZZTde
-	 vrLaCqbL3nodj/InxtsUPbLbbyIsXVknmxueZLfj/qw0PH48ZTOVtL6qwlPRc0a+ujeWa
-	 bIHNILFAchadpcrv1wSxEv6gK88Bjoe8OUHw35QNwmF05pzmGTr0Yfd3VssBbfTLwbg==
+	t=1798262329;
+	b=xSbBX/hxQdFUJxIOTRP3LzP/hrxh2oSgRyK6QSCXbcB7/1uRllf1LuyLA4x5bgfoJmm5
+	 SQgPCi77zcKuj84csethI3J0Zp6BPO3sMbmHEIhnzLR0ng2gYiovVFD4Kcebutz0ECKl9
+	 f5ZGYdL7BQ7dbcz1lIUrBDv5GPXVbFWXE6kWzR7F+YjAYu6j7X8ApzM/lRB2let/GcpC1
+	 pCMlDa29p2XGAsmrjEAJgpgOrkYToz1P9lbuWNdvrT8TumxV1WEZWf1roXQIdt+ltCzUC
+	 Eraps+yOe7wllkFSTAxbo325cmQyt5RBiANDovMQG2uReKc1txblAnxNXYVcH2oKVSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798261994;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=oWI2rWoDUAk5IzIcos20yZBDM93KDM0m1FEyZkn31k0=;
-	b=GMXpsOqeBJjK97ZAljkTSXwhd68xXmIesVWnGu1aOlczQmRly8kyOxNtVdmYLBG9jgSi
-	 GspZHz1YrUk7ytjgzgD5KXpICTNc88Umr/sDxCAMN1WXJya+B02b6+sH4GJG5zGNHm9Ee
-	 qTBZ0BNeBALVHV/ZqlRQV7ce9UkDkjWGiAcC2yI/W1RGeEY90b88W+4713Tw+G4Y2/bbb
-	 9eO7UJvYLLwWiOhj4dlLCUPp7FNfN+/8GWL81uggpYR0czIsEW4K1Mph6ieaBKjLzCUT3
-	 3iS5WH+HcRmLAy9RpFxsSXz5+5YhJGwN4lzOQHJu3hfOEJMQZvHTQP1QpTw9ufk0q3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798262329;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=b+1l3x8rprkMijSoGM6O8Orl3TEe6+/KOsyX8xICjVs=;
+	b=rqJmQmXKOfFwN67VU+/fl0CmjYKCky9z20EcE1CGdHEJMy6Rvld6/HEoYVz/JfIYAqEc
+	 QbrU1aOCXVUM1Rs8M0GIJoXoOP+NhMRenDI89lD/CYiMZzeNGG1iKb9oxWjsZtdWKo9vc
+	 DGRgYl/VT8xqo3Brb3R46IHqxCbmdKvCsC5CCCjo9YifM0wt5+VOpGe3rjwfuSgVTJjsZ
+	 RuP0t26YttMv3y9NeNvgMpr9EU5aa6XqC9Bvh9al0uthMjWNv89nT9u1dUGgznMZcIcAa
+	 srpYENNFlz3es7IbkC4fGkL1nVA0qw1N/A9j3Vj+ZnCSkaiRSu2lzkLSXfePYk5+MUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ArVV+aIU;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VeRJuVTR;
+	arc=none smtp.remote-ip=74.125.229.2
+Received: from mail-dy2-f2.google.com (mail-dy2-f2.google.com [74.125.229.2])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F0E606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:13:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3F0E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE7C606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:18:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE7C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ArVV+aIU
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VeRJuVTR
+Received: by mail-dy2-f2.google.com with SMTP id 5a478bee46e88-327b1d5824fso3075728eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:18:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798261993; x=1829797993;
-  h=date:from:to:cc:subject:message-id;
-  bh=oWI2rWoDUAk5IzIcos20yZBDM93KDM0m1FEyZkn31k0=;
-  b=ArVV+aIUehnKcNFwnPyGIw7dA5st5+7UuTbk538fO61mOzTPe4Zea1cP
-   3zQHwFUcRJqwL4y3F1cEsNacgjDrC5XOlwE5asYByKV2wKTwNNhcPqFuk
-   97ZkfRTe/ROB0YGWjtd1d8olYXk9HyESmq/1cfL8hC5d7hGSOx1wjbTAh
-   mMQv70ZuCBTehVHmCxFS/i25B/tT3X4Bhh/M9GtHCifKOhgrsXrC95+Xm
-   Ya7POa+eXvVMeo3FFI8Xz4bCVCpF4/MUdcA2dgq6hkhNa3phx/BvKMaTe
-   KHIhd7qpdbEqYqfKF8xBOZWzAk9/NKCZa6oiwe43vZIpqGUoWMkocVlcv
-   g==;
-X-CSE-ConnectionGUID: C1xzuSC7T/yYtm93sd9jzg==
-X-CSE-MsgGUID: TB6gW1wSTke0w2qyWpUm6A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7213171"
-X-IronPort-AV: E=Sophos;i="6.29,127,1794902400"; 
-   d="scan'208";a="7213171"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 21:13:12 -0800
-X-CSE-ConnectionGUID: 5wi3U5DIR2SLu+bWsdMADQ==
-X-CSE-MsgGUID: CsUwE3QmTsS6otUWbrNpyQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,127,1794902400"; 
-   d="scan'208";a="20359624"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 25 Dec 2026 21:13:10 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xhK5b-000000002oR-3Efr;
-	Sat, 26 Dec 2026 05:13:07 +0000
-Date: Sat, 26 Dec 2026 06:12:23 +0100
-From: kernel test robot <lkp@intel.com>
-To: Lijo Lazar <lijo.lazar@amd.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Alex Deucher <alexander.deucher@amd.com>,
- Hawking Zhang <Hawking.Zhang@amd.com>
-Subject: include/linux/fortify-string.h:562:4: error: call to
- '__write_overflow' declared with attribute error: detected write beyond size
- of object (1st parameter)
-Message-ID: <20261226061107.OBE3tqFY-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1798262328; x=1798867128; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b+1l3x8rprkMijSoGM6O8Orl3TEe6+/KOsyX8xICjVs=;
+        b=VeRJuVTRTt2O8p/t2372AqTwTofrwwE4HSvPKfjI3NrwTzsD4ywv6k3LN7MdF9yO3Z
+         26dTUWIbo0KeXJI1vMutttrQdnDRoU2NPEeEuBF33gC2KthLWkt5cbS8QmY4mEP/TyCk
+         Y7C6ix5JGWaCCFBfLu78ihi9px5tP05CYj42z2U8cpIEbvHUWLmQRTH/mGMCkGl1OOWQ
+         kyaV6oikyVepzUZ0nMRZgTAu1nQYHfNh9eB8bOfsz3sEwr8YHCqZNLrRFwC3z+g3zzeJ
+         xI+XmMejQNNcnoGMqCXJFhZ6Igp7F7/G52uNe4Y9yZebVEiut3G1pD6Y/JFzQ9DzNxnq
+         LSkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798262328; x=1798867128;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=b+1l3x8rprkMijSoGM6O8Orl3TEe6+/KOsyX8xICjVs=;
+        b=P+RvK+FVkww4Jl2f67dyXvrdIbB73j05Iy7YemZ7f+HqpBhRKbJKOvHcjTjEvV7aEH
+         puNy61Iuq4r5xIgWyT6DtVA46Bv4di5/fufw+S1CU1lG3PboeXx7nSU4UHM72M8z6SES
+         ZKeva8bKj/88uP+AbqSqHFwVRbV1z2LBOAYGQrggbWxvSfF7ktLYOYXYNIceVzBiI1Gd
+         0tjEnyT/FadGoB7hNbsL7ppQOooIpyeMatvzEsp+aRWvrSLXqgMyYbJhqlpn1tj4tbcz
+         BE5VJxciFkyv0sQxX47/x4B/N1RicsEJm9C2Ue2navpRXZVEt6O4c9oU91sin23qGdSj
+         VsCg==
+X-Forwarded-Encrypted: i=1; AL+hErEgawlkDemzjz8yc6PYjkhBUpwE73xlFZMLTGoqJiB7gqm5y5PB7Oica3Zq7u5ODeJI6xAUHmCGLDieYNs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvSAMl532ontoqamt8IS5ANFY4Qy0p5r8tjW+N5jH8eRd+2tGP
+	xeQSkLSC9k8duGgsszd5aCPnJ00ZKYw67JkhRJqukTMJu4I5BYKiLw2I
+X-Gm-Gg: AZFdTZePGsF89Bo1xtOyg37SkLV34aHU9sDpNiby1rwkW2TZDD672tgBvQ9Rnub69WR
+	eml9GD6qCevXyFrpLT0ejDa+XiygawJSMbYCwIBlKPLYpFYRgm/Lr4lP2NcapgRw8D1HBYohOzw
+	TBZS6qoiFEz5AuByCYoPiefITzLkjpTBFdPiopFrknvhMuyzJEIZlygX5xA+COfKl33BlRUIGxT
+	ZPx0BkdORB/jgpfGW/OaGXJbA1ek6i42k5q2+8kucHoYjxiIAol91z5jcbneg1dRd2Eo6iEJJAH
+	Zd1KFoidn5gOTJoZXxB5SCFvGbc8wbU2wDsAtCfbGZbQvBFRan6dy7wzG6YoBAkvQOqfZsEv1xG
+	Jm+SpUcsc6T+VSm9uv6fb1HXjkwfEwRDepwZ7P86j6AmLlZsG7C8DpUpeZFzzExSRvr8y1dUgqz
+	76N65INvseqJu93tXPlNraKLopOZk0I/fnFX4HgOkI/FDiDgRZ8uOvXPJjhlRSGCNx/id7Aq6b3
+	T0t2misEXSMQm8oy8jjzuqPR1auoBE9pcD3Vp8t8l0DgCIWINDe2hPoArvD44qrivntNeJNYkaB
+	1SygML/ZU2lyQ+2FdkkGT20dq/3ZgYkden2GauSp8worWg==
+X-Received: by 2002:a05:7300:dc05:b0:38a:37a4:c403 with SMTP id 5a478bee46e88-38b18206227mr20071547eec.8.1798262328005;
+        Fri, 25 Dec 2026 21:18:48 -0800 (PST)
+Received: from MS-A2.. ([38.71.27.225])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm1793774eec.17.2026.12.25.21.18.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 21:18:47 -0800 (PST)
+From: Li Ruijian <li.richking@gmail.com>
+To: Jason Wessel <jason.wessel@windriver.com>,
+	Daniel Thompson <danielt@kernel.org>,
+	Douglas Anderson <dianders@chromium.org>
+Cc: kgdb-bugreport@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	Naveen Kumar Chaudhary <naveen.osdev@gmail.com>,
+	Tim Bird <tim.bird@sony.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Subject: [PATCH v3] kdb: fix NULL dereference in kdb_summary() before bdev_cache_init()
+Date: Sat, 26 Dec 2026 13:18:36 +0800
+Message-ID: <20261226051836.194855-1-li.richking@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,163 +101,75 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Lijo,
+Running the kdb "summary" command at an early kgdbwait prompt crashes
+with a NULL pointer dereference in nr_blockdev_pages(), because
+kdb_summary() calls si_meminfo() before bdev_cache_init() has allocated
+blockdev_superblock.
 
-FYI, the error/warning still remains.
+Calling nr_blockdev_pages() from kdb is also unsafe later on since a
+stopped CPU may hold blockdev_superblock->s_inode_list_lock. Read
+totalram_pages() and global_zone_page_state(NR_FREE_PAGES) directly in
+kdb_sysinfo(), and report "Buffers:" as "unavailable" unconditionally.
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: 294403fde5ba8e972d1bab88ea56be0fa2ff1f3e drm/amdgpu: bounds check VBIOS name extraction
-date:   6 months ago
-config: powerpc-randconfig-2001-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226061107.OBE3tqFY-lkp@intel.com/config)
-compiler: powerpc-linux-gcc (GCC) 9.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226061107.OBE3tqFY-lkp@intel.com/reproduce)
+Fixes: 1008fe6dc36d ("block: remove the all_bdevs list")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Ruijian <li.richking@gmail.com>
+---
+v3:
+- Print "Buffers: unavailable" unconditionally and drop <linux/fs.h> and
+  the blockdev_superblock check (Bradley Morgan).
+- v2: https://lore.kernel.org/r/20261224104633.3159354-1-li.richking@gmail.com
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 294403fde5ba ("drm/amdgpu: bounds check VBIOS name extraction")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261226061107.OBE3tqFY-lkp@intel.com/
+v2:
+- Rewrite the commit message concisely (Greg Kroah-Hartman, Bradley Morgan).
+- v1: https://lore.kernel.org/r/20261223070203.461205-1-li.richking@gmail.com
 
-All errors (new ones prefixed by >>):
+ kernel/debug/kdb/kdb_main.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-   In file included from include/linux/string.h:386,
-                    from include/linux/bitmap.h:13,
-                    from include/linux/cpumask.h:11,
-                    from include/linux/smp.h:13,
-                    from include/linux/lockdep.h:14,
-                    from include/linux/spinlock.h:63,
-                    from include/linux/mmzone.h:8,
-                    from include/linux/gfp.h:7,
-                    from include/linux/umh.h:4,
-                    from include/linux/kmod.h:9,
-                    from include/linux/module.h:18,
-                    from drivers/gpu/drm/amd/amdgpu/atom.c:25:
-   In function 'fortify_memcpy_chk',
-       inlined from 'atom_get_vbios_name' at drivers/gpu/drm/amd/amdgpu/atom.c:1404:2,
-       inlined from 'amdgpu_atom_parse' at drivers/gpu/drm/amd/amdgpu/atom.c:1642:2:
->> include/linux/fortify-string.h:562:4: error: call to '__write_overflow' declared with attribute error: detected write beyond size of object (1st parameter)
-     562 |    __write_overflow();
-         |    ^~~~~~~~~~~~~~~~~~
-   include/linux/fortify-string.h:569:4: warning: call to '__write_overflow_field' declared with attribute warning: detected write beyond size of field (1st parameter); maybe use struct_group()? [-Wattribute-warning]
-     569 |    __write_overflow_field(p_size_field, size);
-         |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
-vim +/__write_overflow +562 include/linux/fortify-string.h
-
-a28a6e860c6cf23 Francis Laniel 2021-02-25  513  
-f68f2ff91512c19 Kees Cook      2021-04-20  514  /*
-f68f2ff91512c19 Kees Cook      2021-04-20  515   * To make sure the compiler can enforce protection against buffer overflows,
-f68f2ff91512c19 Kees Cook      2021-04-20  516   * memcpy(), memmove(), and memset() must not be used beyond individual
-f68f2ff91512c19 Kees Cook      2021-04-20  517   * struct members. If you need to copy across multiple members, please use
-f68f2ff91512c19 Kees Cook      2021-04-20  518   * struct_group() to create a named mirror of an anonymous struct union.
-f68f2ff91512c19 Kees Cook      2021-04-20  519   * (e.g. see struct sk_buff.) Read overflow checking is currently only
-f68f2ff91512c19 Kees Cook      2021-04-20  520   * done when a write overflow is also present, or when building with W=1.
-f68f2ff91512c19 Kees Cook      2021-04-20  521   *
-f68f2ff91512c19 Kees Cook      2021-04-20  522   * Mitigation coverage matrix
-f68f2ff91512c19 Kees Cook      2021-04-20  523   *					Bounds checking at:
-f68f2ff91512c19 Kees Cook      2021-04-20  524   *					+-------+-------+-------+-------+
-f68f2ff91512c19 Kees Cook      2021-04-20  525   *					| Compile time  |   Run time    |
-f68f2ff91512c19 Kees Cook      2021-04-20  526   * memcpy() argument sizes:		| write | read  | write | read  |
-f68f2ff91512c19 Kees Cook      2021-04-20  527   *        dest     source   length      +-------+-------+-------+-------+
-f68f2ff91512c19 Kees Cook      2021-04-20  528   * memcpy(known,   known,   constant)	|   y   |   y   |  n/a  |  n/a  |
-f68f2ff91512c19 Kees Cook      2021-04-20  529   * memcpy(known,   unknown, constant)	|   y   |   n   |  n/a  |   V   |
-f68f2ff91512c19 Kees Cook      2021-04-20  530   * memcpy(known,   known,   dynamic)	|   n   |   n   |   B   |   B   |
-f68f2ff91512c19 Kees Cook      2021-04-20  531   * memcpy(known,   unknown, dynamic)	|   n   |   n   |   B   |   V   |
-f68f2ff91512c19 Kees Cook      2021-04-20  532   * memcpy(unknown, known,   constant)	|   n   |   y   |   V   |  n/a  |
-f68f2ff91512c19 Kees Cook      2021-04-20  533   * memcpy(unknown, unknown, constant)	|   n   |   n   |   V   |   V   |
-f68f2ff91512c19 Kees Cook      2021-04-20  534   * memcpy(unknown, known,   dynamic)	|   n   |   n   |   V   |   B   |
-f68f2ff91512c19 Kees Cook      2021-04-20  535   * memcpy(unknown, unknown, dynamic)	|   n   |   n   |   V   |   V   |
-f68f2ff91512c19 Kees Cook      2021-04-20  536   *					+-------+-------+-------+-------+
-f68f2ff91512c19 Kees Cook      2021-04-20  537   *
-f68f2ff91512c19 Kees Cook      2021-04-20  538   * y = perform deterministic compile-time bounds checking
-f68f2ff91512c19 Kees Cook      2021-04-20  539   * n = cannot perform deterministic compile-time bounds checking
-f68f2ff91512c19 Kees Cook      2021-04-20  540   * n/a = no run-time bounds checking needed since compile-time deterministic
-f68f2ff91512c19 Kees Cook      2021-04-20  541   * B = can perform run-time bounds checking (currently unimplemented)
-f68f2ff91512c19 Kees Cook      2021-04-20  542   * V = vulnerable to run-time overflow (will need refactoring to solve)
-f68f2ff91512c19 Kees Cook      2021-04-20  543   *
-f68f2ff91512c19 Kees Cook      2021-04-20  544   */
-54d9469bc515dc5 Kees Cook      2021-06-24  545  __FORTIFY_INLINE bool fortify_memcpy_chk(__kernel_size_t size,
-f68f2ff91512c19 Kees Cook      2021-04-20  546  					 const size_t p_size,
-f68f2ff91512c19 Kees Cook      2021-04-20  547  					 const size_t q_size,
-f68f2ff91512c19 Kees Cook      2021-04-20  548  					 const size_t p_size_field,
-f68f2ff91512c19 Kees Cook      2021-04-20  549  					 const size_t q_size_field,
-475ddf1fce1ec48 Kees Cook      2023-04-07  550  					 const u8 func)
-a28a6e860c6cf23 Francis Laniel 2021-02-25  551  {
-a28a6e860c6cf23 Francis Laniel 2021-02-25  552  	if (__builtin_constant_p(size)) {
-f68f2ff91512c19 Kees Cook      2021-04-20  553  		/*
-f68f2ff91512c19 Kees Cook      2021-04-20  554  		 * Length argument is a constant expression, so we
-f68f2ff91512c19 Kees Cook      2021-04-20  555  		 * can perform compile-time bounds checking where
-fa35198f39571bb Kees Cook      2022-09-19  556  		 * buffer sizes are also known at compile time.
-f68f2ff91512c19 Kees Cook      2021-04-20  557  		 */
-f68f2ff91512c19 Kees Cook      2021-04-20  558  
-f68f2ff91512c19 Kees Cook      2021-04-20  559  		/* Error when size is larger than enclosing struct. */
-fa35198f39571bb Kees Cook      2022-09-19  560  		if (__compiletime_lessthan(p_size_field, p_size) &&
-fa35198f39571bb Kees Cook      2022-09-19  561  		    __compiletime_lessthan(p_size, size))
-a28a6e860c6cf23 Francis Laniel 2021-02-25 @562  			__write_overflow();
-fa35198f39571bb Kees Cook      2022-09-19  563  		if (__compiletime_lessthan(q_size_field, q_size) &&
-fa35198f39571bb Kees Cook      2022-09-19  564  		    __compiletime_lessthan(q_size, size))
-a28a6e860c6cf23 Francis Laniel 2021-02-25  565  			__read_overflow2();
-f68f2ff91512c19 Kees Cook      2021-04-20  566  
-f68f2ff91512c19 Kees Cook      2021-04-20  567  		/* Warn when write size argument larger than dest field. */
-fa35198f39571bb Kees Cook      2022-09-19  568  		if (__compiletime_lessthan(p_size_field, size))
-f68f2ff91512c19 Kees Cook      2021-04-20  569  			__write_overflow_field(p_size_field, size);
-f68f2ff91512c19 Kees Cook      2021-04-20  570  		/*
-f68f2ff91512c19 Kees Cook      2021-04-20  571  		 * Warn for source field over-read when building with W=1
-f68f2ff91512c19 Kees Cook      2021-04-20  572  		 * or when an over-write happened, so both can be fixed at
-f68f2ff91512c19 Kees Cook      2021-04-20  573  		 * the same time.
-f68f2ff91512c19 Kees Cook      2021-04-20  574  		 */
-fa35198f39571bb Kees Cook      2022-09-19  575  		if ((IS_ENABLED(KBUILD_EXTRA_WARN1) ||
-fa35198f39571bb Kees Cook      2022-09-19  576  		     __compiletime_lessthan(p_size_field, size)) &&
-fa35198f39571bb Kees Cook      2022-09-19  577  		    __compiletime_lessthan(q_size_field, size))
-f68f2ff91512c19 Kees Cook      2021-04-20  578  			__read_overflow2_field(q_size_field, size);
-a28a6e860c6cf23 Francis Laniel 2021-02-25  579  	}
-f68f2ff91512c19 Kees Cook      2021-04-20  580  	/*
-f68f2ff91512c19 Kees Cook      2021-04-20  581  	 * At this point, length argument may not be a constant expression,
-f68f2ff91512c19 Kees Cook      2021-04-20  582  	 * so run-time bounds checking can be done where buffer sizes are
-f68f2ff91512c19 Kees Cook      2021-04-20  583  	 * known. (This is not an "else" because the above checks may only
-f68f2ff91512c19 Kees Cook      2021-04-20  584  	 * be compile-time warnings, and we want to still warn for run-time
-f68f2ff91512c19 Kees Cook      2021-04-20  585  	 * overflows.)
-f68f2ff91512c19 Kees Cook      2021-04-20  586  	 */
-f68f2ff91512c19 Kees Cook      2021-04-20  587  
-f68f2ff91512c19 Kees Cook      2021-04-20  588  	/*
-f68f2ff91512c19 Kees Cook      2021-04-20  589  	 * Always stop accesses beyond the struct that contains the
-f68f2ff91512c19 Kees Cook      2021-04-20  590  	 * field, when the buffer's remaining size is known.
-311fb40aa0569ab Kees Cook      2022-09-02  591  	 * (The SIZE_MAX test is to optimize away checks where the buffer
-f68f2ff91512c19 Kees Cook      2021-04-20  592  	 * lengths are unknown.)
-f68f2ff91512c19 Kees Cook      2021-04-20  593  	 */
-475ddf1fce1ec48 Kees Cook      2023-04-07  594  	if (p_size != SIZE_MAX && p_size < size)
-3d965b33e40d973 Kees Cook      2023-04-07  595  		fortify_panic(func, FORTIFY_WRITE, p_size, size, true);
-475ddf1fce1ec48 Kees Cook      2023-04-07  596  	else if (q_size != SIZE_MAX && q_size < size)
-94fd44648dae2a5 Kees Cook      2025-07-29  597  		fortify_panic(func, FORTIFY_READ, q_size, size, true);
-54d9469bc515dc5 Kees Cook      2021-06-24  598  
-54d9469bc515dc5 Kees Cook      2021-06-24  599  	/*
-54d9469bc515dc5 Kees Cook      2021-06-24  600  	 * Warn when writing beyond destination field size.
-54d9469bc515dc5 Kees Cook      2021-06-24  601  	 *
-2003e483a81cc23 Kees Cook      2024-06-19  602  	 * Note the implementation of __builtin_*object_size() behaves
-54d9469bc515dc5 Kees Cook      2021-06-24  603  	 * like sizeof() when not directly referencing a flexible
-54d9469bc515dc5 Kees Cook      2021-06-24  604  	 * array member, which means there will be many bounds checks
-54d9469bc515dc5 Kees Cook      2021-06-24  605  	 * that will appear at run-time, without a way for them to be
-54d9469bc515dc5 Kees Cook      2021-06-24  606  	 * detected at compile-time (as can be done when the destination
-54d9469bc515dc5 Kees Cook      2021-06-24  607  	 * is specifically the flexible array member).
-54d9469bc515dc5 Kees Cook      2021-06-24  608  	 * https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101832
-54d9469bc515dc5 Kees Cook      2021-06-24  609  	 */
-2003e483a81cc23 Kees Cook      2024-06-19  610  	if (p_size_field != SIZE_MAX &&
-54d9469bc515dc5 Kees Cook      2021-06-24  611  	    p_size != p_size_field && p_size_field < size)
-54d9469bc515dc5 Kees Cook      2021-06-24  612  		return true;
-54d9469bc515dc5 Kees Cook      2021-06-24  613  
-54d9469bc515dc5 Kees Cook      2021-06-24  614  	return false;
-a28a6e860c6cf23 Francis Laniel 2021-02-25  615  }
-a28a6e860c6cf23 Francis Laniel 2021-02-25  616  
-
-:::::: The code at line 562 was first introduced by commit
-:::::: a28a6e860c6cf231cf3c5171c75c342adcd00406 string.h: move fortified functions definitions in a dedicated header.
-
-:::::: TO: Francis Laniel <laniel_francis@privacyrequired.com>
-:::::: CC: Linus Torvalds <torvalds@linux-foundation.org>
-
+diff --git a/kernel/debug/kdb/kdb_main.c b/kernel/debug/kdb/kdb_main.c
+index 40c332d2179d..4ea0e835cc63 100644
+--- a/kernel/debug/kdb/kdb_main.c
++++ b/kernel/debug/kdb/kdb_main.c
+@@ -24,6 +24,7 @@
+ #include <linux/vmalloc.h>
+ #include <linux/moduleparam.h>
+ #include <linux/mm.h>
++#include <linux/vmstat.h>
+ #include <linux/init.h>
+ #include <linux/kallsyms.h>
+ #include <linux/kgdb.h>
+@@ -2371,9 +2372,13 @@ static void kdb_sysinfo(struct sysinfo *val)
+ 	val->loads[1] = avenrun[1];
+ 	val->loads[2] = avenrun[2];
+ 	val->procs = nr_threads-1;
+-	si_meminfo(val);
+-
+-	return;
++	/*
++	 * si_meminfo() calls nr_blockdev_pages(), which dereferences
++	 * blockdev_superblock before bdev_cache_init() and takes
++	 * s_inode_list_lock, which a stopped CPU may already hold.
++	 */
++	val->totalram = totalram_pages();
++	val->freeram = global_zone_page_state(NR_FREE_PAGES);
+ }
+ 
+ /*
+@@ -2413,8 +2418,8 @@ static int kdb_summary(int argc, const char **argv)
+ 	/* Display in kilobytes */
+ #define K(x) ((x) << (PAGE_SHIFT - 10))
+ 	kdb_printf("\nMemTotal:       %8lu kB\nMemFree:        %8lu kB\n"
+-		   "Buffers:        %8lu kB\n",
+-		   K(val.totalram), K(val.freeram), K(val.bufferram));
++		   "Buffers:        unavailable\n",
++		   K(val.totalram), K(val.freeram));
+ 	return 0;
+ }
+ 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
