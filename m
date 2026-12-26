@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798310156;
-	b=FEMGaQrp8CglvC2/TpZBTeEya+qy5fBSY6JyjZEivePwI/MYSchMRlvJW/QvulH2uiWK
-	 8rQSspi69OC8PzOAgMKsyPUrW7pqYb0bzRrHx5g0mPjTzxt6i7rGwxYKsPVCJaW1Gz516
-	 rSWo3AE7TSPUnVB6hlyppFoTElcQ6oTe1J8jvNnczdyLX6PeVDyszDFHMaQozvFvS1+6N
-	 07yv8gPdF3Morw2oc2bkSMesSShqqLK1qS3VkKHRlC1wtpovdTzDe/GQANcZUvxDISzRO
-	 z7MT0gFR46LV9VLKhb6zcJMZrJ4Qzj9CIsudpyLJdnIqq1A4bUJGNuokXS1HBUnNSLA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798310156;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=iRSK1NJm5K0mmvu4s6Ka6ZNUtvh+FmYpmuwCv/ZRcx8=;
-	b=425hgnHeG5WlILE/PdgTxUdW3sa97e/bPP4Or+4IQkzdmpE5+lPJV5KCxJaD4rjfKrjY
-	 zWJkyBHxDCEjOQqhmPkBKs92JMApJiaTO4KhXfS7lbaZFzV2ElcpTtngxN4cu7DIXfE1b
-	 7fu+2wQRCkWN4pTt6T2THyiAGJ6bw+n5GKVN3wai4dQ3piU1JCKjSxpYTB56G5S07xUrS
-	 wOYs9Zavtq1Modyd03ZRsMv92/E/9MXYpdwlG18bM/YQ9hAEHBV0XTrfAOd6hPD6fD4ne
-	 FF3jcgfXLLFTdHdP27OxBC5lGdlH3/tJ7vkdFP3GPqmXJb0/oK3Ytga2P4LHyN4wTdA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nnQ6Dprp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F15606A31A;
-	Sat, 26 Dec 2026 18:35:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nnQ6Dprp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798310155;
-	b=NCQeG0E0l91ZSAZ1ncYUVloTgRAA5lpyGpGugNLFo68Zpk3sGOl/NNcJW3Mz0VfiFPN6
-	 k+AUkZ1IA9eHxmHo4rKsFSZ4TwN56k7YKODYydcfvJoALnXMDj8OXkmbKt7kVS2bFJryh
-	 0iw6falj5uF6wDg2kxg3D78tmiZvl/SlxhIToUUQrVsiJczlJaLI3bpb1NVJSsOf35Qba
-	 heDikVht2UcO9GRorPOXFhn63S+Wh5X3rk3NZR9hOur2vBJFT+6urbyCLRKd4CWlvtoSg
-	 1Kph0d9MauPqAklTBfd29nTXYVcNVr4nMPNms+rfTSBbpa7NCKpptNE6MCWHD9gqO5Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798310155;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=iRSK1NJm5K0mmvu4s6Ka6ZNUtvh+FmYpmuwCv/ZRcx8=;
-	b=dETfFAS67wEHALRhDkmLwtSwVduWWONIXmNdpjoZPG0ByGZiJ/bgL5HOAN8DxPIteWrp
-	 7G/bC54tzs+iVgftXSUKCZN64AXHVmqpaFvh2LJNrk/UoiSwdg7vLg+mk8OmBAeO+Ayr9
-	 DDwPbWVQOl/IK7wB0NdL0M9q4fng8uX3lDayiF/CXwMzi7M5vufgqy16al3xN9J3O2bdw
-	 cH88qRvR2u5HlZn34CCcrrQdHG9wG5xeYDFFKQjdBffgVj8jTnmmw9vPogjq8NMNGf10O
-	 BfncjyU1v0jSPzPDKBfReeMs8+QHqIIe5D4o3ESkRL92jNQbrk6kygyTXR44GlBV3Jw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798310291;
+	b=3sAUFmVqwIIs24v2ujx233Y/wVE3WbJ+yPIEDA44VqJr2ztLduNkMwgIeK0u8Bg2+Wiw
+	 ZHnFN/HcxKG1BSKSQT5QPT7QuWjtRo3xUd3ijocQJnaj0H8GMEeeQ5fZ2RyXqGlR2L3aX
+	 eYCEqcuaoeaI5rE3Ms9RDomQJ+bFvFbBpuevoMLnjClznEaa5DrIIs0lXOb8tPcNVVX6k
+	 J7nbXDcyeS0v3neZ4tmE5bteuNHO99xpHUFkGvovGVcfZJ/2ZTS+J1usC/lSNB4a2zLWf
+	 9r4nQ6H08zsmUSPvzPvl51lJaCUZOmafaBbRcycpkBqzVbBjofTID+SiP3QWe1eSFOA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798310291;
+	h=DMARC-Filter:Received:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:X-HE-Tag:
+	 X-HE-Meta;
+	bh=MbYfPg4UJ6Eq93sfN2apjxV7DKftZsvj/h6wkAIm4u8=;
+	b=N5MTx2vCWarxGSXFLZ8VHGJfMxPgv68NEsS49YMpEbxeUH3Zx+UzdsYtBlQ3pderzkh5
+	 5mfWYWYLJR4eBwTf4Js7tylwUgflV4XqKxuvwVzsyM7xbyyzB54qtwZITt/KetyWL9UTc
+	 FWaC9KMuOj/1fubIzTNheKBPz5iDP/kagaZtX9azt62/DyHtR0Lf1rLXNRsA0sRiqEYFo
+	 GiZexx3YvVH4kdgNG4+waXcCK4lQXL3IdE+1wGdz1l2Z3Bbif67HCdvRmCzjGop4bhEd7
+	 Szpg8fqNg3jWGfuN4OMJ3MdpQyn4gyCShgX96lP/KlU7qxvzjn/OgMcdPq9KsFUr/aQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=perches.com;
+	spf=pass smtp.mailfrom=perches.com;
+	arc=none smtp.remote-ip=216.40.44.12
+Received: from relay.hostedemail.com (smtprelay0012.hostedemail.com [216.40.44.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4596A1F000D9;
-	Sat, 26 Dec 2026 18:35:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798310155;
-	bh=iRSK1NJm5K0mmvu4s6Ka6ZNUtvh+FmYpmuwCv/ZRcx8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nnQ6Dprpd+mUDSwrQhmJzgz3DDYJnYXQYD+4wm9q4T5Ws4k/+eRyrdg7DBvI9ta8v
-	 W95Gg+TXFzAJ8fpp0XHvyBGrznxDi+vCFbHBSxnyU3Xaoll1eWeAyaVqGUHSQHU1js
-	 ZcszB/JePsRwQoKkU2B4cgwiX9bdeygXENJmHpAP0RErtrKi0GaRWyW/CKSMrowZjN
-	 7ZECic+r+iSlI5XEwljgl+NPsOugiIAEHVO9X91sXlgmD6SDYAxyCNTNyqOldWK2sO
-	 A6R67nNruXjCtf3sMirK/gxPVKrgNAwI/Ru67P91BdIAZXil70n1Cy5evL+E8B4Hy6
-	 RnGrP7VFC1uCA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CBD2757DF1;
-	Sat, 26 Dec 2026 18:35:54 +0000 (UTC)
-From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 02:35:53 +0800
-Subject: [PATCH RESEND v2] drm/msm: Reset per-ring cur_ctx_seqno on
- msm_gpu_hw_init()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2D8606A31A;
+	Sat, 26 Dec 2026 18:38:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E2D8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=perches.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=perches.com
+Received: from omf11.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay03.hostedemail.com (Postfix) with ESMTP id 24C7AA0344;
+	Sat, 26 Dec 2026 18:38:04 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: joe@perches.com) by omf11.hostedemail.com (Postfix) with ESMTPA id 0F23020029;
+	Sat, 26 Dec 2026 18:38:01 +0000 (UTC)
+Message-ID: <912d16c4dcfd95961d9547c716f1ebb4f21c07bd.camel@perches.com>
+Subject: Re: [PATCH] .get_maintainer.ignore: Add Wey-Yi Guy
+From: Joe Perches <joe@perches.com>
+To: Johannes Berg <johannes@sipsolutions.net>, Paul Menzel
+	 <pmenzel@molgen.mpg.de>, akpm@linux-foundation.org
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sat, 26 Dec 2026 10:38:01 -0800
+In-Reply-To: <931b5ce521a66cba16663962e7d1f33e43642fbb.camel@sipsolutions.net>
+References: <20261225225238.344769-2-pmenzel@molgen.mpg.de>
+	 <931b5ce521a66cba16663962e7d1f33e43642fbb.camel@sipsolutions.net>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,97 +59,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lumia-10-msm-gpu-ctx-seqno-v2-1-433c36e47c6a@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Simona Vetter <simona@ffwll.ch>, Dmitry Baryshkov <lumag@kernel.org>, 
- David Airlie <airlied@gmail.com>
-Cc: Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org, 
- Akhil P Oommen <akhilpo@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, linux-arm-msm@vger.kernel.org, 
- Konrad Dybcio <konradybcio@kernel.org>, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798310153; l=2326;
- i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=UJkPLdmt34ipp6oyGLImzcMHYEdMfly4L3G8u0enKuA=;
- b=kEV6y7vswcs2tTXoUewYFOgz7+S4CxIljQpp0Z2RfZ+/Y2dLoz0LhxlNkkUg7YEdDEVOyI+8M
- fNvg29UxuvoD3zLy31TiyPyySujjpWmV8E4XZl8JUcw8klnwEUyNjbL
-X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
- pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
-X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
- auth_id=1779
-X-Original-From: Bin Kong <0x200kb@gmail.com>
-Reply-To: 0x200kb@gmail.com
-Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: 0F23020029
+X-Stat-Signature: 4ihs7ameh4rqfo9ikg7grh39ssuhgo49
+X-Session-Marker: 6A6F6540706572636865732E636F6D
+X-Session-ID: U2FsdGVkX1/Xy5h/66xxTvYiMics50iaUNP9VIREjdA=
+X-HE-Tag: 1798310281-519531
+X-HE-Meta: U2FsdGVkX1/pquR1W9/mLOfsyAqKGStK6O3I+cGWvXm/a7/Bkm1rNBjAaBUBN/ADZ/hidC0KluBx3//TQYR8qmo68qdh0k/lJrxdECyc6go/uBNAPZVjHg/cuEFCybJhFYNKEEi12q117KIVMajxm8uKWTHE6uU9AsB7Lzc86A2DQYgCVW3v6jBu6LcksXhzQPjUB7+ZXP5ENeq6izCZQasrtmF+g3DiItKITmtml5cZmrub4dBH3OIxTScqDoj57OL1Bx7sCF0UBzVjab3Yq5YkEZ8EpbkLNHBV4IBDP2qlBHwCp5cWWm8jE6D3s4Gc
 
-From: Bin Kong <0x200kb@gmail.com>
+On Sat, 2026-12-26 at 12:46 +0100, Johannes Berg wrote:
+> On Fri, 2026-12-25 at 23:52 +0100, Paul Menzel wrote:
+> > Wey-Yi was removed as iwlwifi maintainer in commit 6161b02b934b
+> > ("iwlwifi: list Emmanuel in maintainers file") in 2013, having moved on=
+,
+> > and the Intel address no longer works. But Wey-Yi signed off almost 150=
+0
+> > wireless commits, so get_maintainer.pl still suggests the address, for
+> > example, for patches with a Fixes: tag referencing one of them.
+> >=20
+> > No replacement address is known, so an entry in .mailmap is not possibl=
+e.
+>=20
+> Yeah, haven't talked to her in a while, but she hasn't been at Intel for
+> a while and not involved with wireless for much longer.
+>=20
+> Arguably, get_maintainer.pl should just stop suggesting people after a
+> decade or so ...
 
-a2xx, a3xx, a4xx, and a5xx submit paths skip
-MSM_SUBMIT_CMD_CTX_RESTORE_BUF when ring->cur_ctx_seqno matches
-submit->queue->ctx->seqno. While a6xx_gpu resets
-gpu->rb[i]->cur_ctx_seqno = 0 inside its hw_init(), a2xx through a5xx
-do not. After runtime suspend/resume or GPU recovery triggers
-msm_gpu_hw_init(), hardware state is reset, yet the first submit from
-the previously active context skips its context restore buffer.
+Or maybe read the CREDITS file and ignore the E: entries.
+But she's not in that file.
 
-Reset cur_ctx_seqno to 0 for all rings in msm_gpu_hw_init() once
-gpu->funcs->hw_init() succeeds so every Adreno generation restores
-context state on the next submit.
+Maybe some equivalent file or both.
 
-Tested on Nokia Lumia 1020 (MSM8960v3 / Adreno 225) with runtime
-autosuspend enabled.
+The .get_maintainer.ignore was intended for people that
+were active but didn't want to get random emails but it
+could of course be repurposed to include the no longer
+active.
 
-Fixes: eeb754746b14 ("drm/msm/gpu: use pm-runtime")
-Fixes: bd6f82d82894 ("drm/msm: add basic hangcheck/recovery mechanism")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Kong <0x200kb@gmail.com>
----
-Base: linux-next (next-20261221)
-
-Tool disclosure: an AI coding assistant assisted with auditing
-MSM_SUBMIT_CMD_CTX_RESTORE_BUF skipping across runtime suspend/resume
-on Adreno 225 and drafting this patch; verified on real MSM8960 /
-Adreno 225 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and
-rebased onto linux-next (next-20261221).
----
-Changes in v2:
-- Update Fixes tags to point to the commits that introduced runtime PM
-  re-initialization and GPU recovery instead of later context-tracking
-  refactorings.
-- No code changes.
-- Link to v1: https://patch.msgid.link/20261227-lumia-10-msm-gpu-ctx-seqno-v1-1-660c6d08d9be@gmail.com
----
- drivers/gpu/drm/msm/msm_gpu.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/gpu/drm/msm/msm_gpu.c b/drivers/gpu/drm/msm/msm_gpu.c
-index 1fa22d3d1..7a0690201 100644
---- a/drivers/gpu/drm/msm/msm_gpu.c
-+++ b/drivers/gpu/drm/msm/msm_gpu.c
-@@ -169,6 +169,10 @@ int msm_gpu_hw_init(struct msm_gpu *gpu)
- 	disable_irq(gpu->irq);
- 	ret = gpu->funcs->hw_init(gpu);
- 	if (!ret) {
-+		int i;
-+
-+		for (i = 0; i < gpu->nr_rings; i++)
-+			gpu->rb[i]->cur_ctx_seqno = 0;
- 		msm_perfcntr_resume(gpu);
- 		gpu->needs_hw_init = false;
- 	}
-
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261227-lumia-10-msm-gpu-ctx-seqno-37f0c132adae
-
-Best regards,
---
-Bin Kong <0x200kb@gmail.com>
--- 
-Bin Kong <0x200kb@gmail.com>
-
-
+Though the CREDITS file seems more appropriate to me.
