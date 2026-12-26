@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798271803;
-	b=W1TWsYGsYwUjndrgjgpB2DZ8NSLSRsQNHkN9WKOBYzSNnmh1DJhSpuzJbU7iju744TeT
-	 wnlhV3fQB31VJitpS2/381xbgHIhCiTAqq8ONfUXLyb247Q5H2+WZDFkdfus7lk6dVCsA
-	 SvQyvBVWfluxkv0XJZVp4wrVy3WZbOHQSyYSUTaJGpqrMoxXl+M5XdKsLNKPATKimgC2q
-	 Cdr07lHfrTCfbLltlL0yBOuoT6zZqEGmvNs4S//KgYzgVSL/HqlJ9u/Oj2WLryOF4HJk8
-	 cwA3i3HSWzE3scACaxwvYACqWYWtn55WT02gd/O0/AEEkISKA/0QH+/oN8W1lVA5DuA==
+	t=1798271807;
+	b=amICQHt8Cg6658ActFETJULCDpkBaN0u9gP4cLjgEvAjoBIRQBoRrPgD6LARGSTr75LD
+	 ojkrx8KOGuG5W6+F4TRrKetA5CgoCkRHqH//cU9MSjsbR2X/k2VCzfaoll3G8fB4K7aRA
+	 kxdspA0VYmY+j4Ka/oZwEFuW4n1p+kD7jy5Zo9sqh/volN6zsxegUN84F370A7v0A6/Vs
+	 Ef+k+enNbnu2eOc/f7N+rW5Mz7YYvXq2/yOpTgSVgbU3xRIO0yIDavd1a4XeDzRztBITN
+	 OrtxdBsv0livFRjfYp5yS1lID5SBCxeC6+P9e2Zn21rMTB28BONfr2Rqqqw62+DNWHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798271803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798271807;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=2IXKHlG0vxvN3IfmiL9pl89VhPV4baoehvg3yjOwaKU=;
-	b=nE78Mdz9QN99RVBfeeGnzdE4lKWhqYyHPM++4UZ17z0o42uq4PvaEzE98EQXpscs8sJI
-	 Z8aYz7mOG96uJilEj6jLt339ejlKcj0O9pq1lRMJqwy+IOx4OrAtH5BuvqSCMgiVFA2k9
-	 4KV4CDe3pcAHdw99GKt5mJJz4tUeGJlsbdFHhg+cqeh+KUXcx02UbInA6sjlXINaeSHBo
-	 0TNaVjdB6HYO1hacUhWy9hyDlI6oLU3M8TgfsoRodXFIpJXJZrGr/H+hWaP6RxsNhsB+E
-	 iMtio8s8UamRdu3YC+Y7GN3magJtuqA3wpYZIz9P8nvTu6iP6y9+YUqoB563fCyQTEg==
+	bh=Kvm+2L5w9FnkQ85vVzfUIuMPypWCRbPXXdXNZ3s+SX4=;
+	b=1qSHmn5iRgeGf7xgAbp1QRgT3EWFVAiUNkS755Hig3Ib7DEsjWTWoilrb53+yl0MpAYk
+	 wJ2F0n1kzVZAHsQk55zETI1w2hvkpaxTV3E9tKIFoyK+N/AwtuQGhnm14yQlwBQV0ORN4
+	 K4Ru9Dozdj2bqa7gNqeKto+VOP/FjaZ8mGLT9NpqKSXRYvCpGT3L2By7LzXKAcgRckn6h
+	 LtI7vTOSkX6yhIywxLrY6I4Stl9cnN5Gm4znV/k0bpvMeQKtEoMEnISbq7UziWDGPZSZt
+	 999fl2qfivmFEDAyBhxO/zqrFsVROK9LzoLPPBG1qYdgy2+r7TJZrafXC/czFX7lY2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5Dm60hT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfziLerV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 906BF606A31A;
-	Sat, 26 Dec 2026 07:56:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E290606A322;
+	Sat, 26 Dec 2026 07:56:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5Dm60hT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2AC61F000DA;
-	Sat, 26 Dec 2026 07:56:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfziLerV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D1771F000DA;
+	Sat, 26 Dec 2026 07:56:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798271803;
-	bh=2IXKHlG0vxvN3IfmiL9pl89VhPV4baoehvg3yjOwaKU=;
+	s=k20260515; t=1798271807;
+	bh=Kvm+2L5w9FnkQ85vVzfUIuMPypWCRbPXXdXNZ3s+SX4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=k5Dm60hTTN72NF/4oc3p23KZAcM/pKV2FGUQXMBylmErIuOQVfU05bycBWGTJYKRp
-	 9W5qjU8O9iuciwKyNrp4KJcWqpLpsNXoanyyK9oxNjRY4jrxAcPn1NZmiR09IxM1vr
-	 Wutt7bBRsa9KbDZSW1en7AIBR2FqLzFzYD8MJE+vmS3EmnZbPOCfB/1uGoYr8qBTOi
-	 aHcvw04V2GyH7BqUhtTNGs26yN8AwjfmFCRf1bEQiAhip6b2oCuf8GW05xUoizXa8N
-	 86E5BETaqh8v0kYTbUQRLHx/4/sxMZWKN+ulI2DqR+zraV09tNB+fQG6x6nodOAZS4
-	 UgGhiqk+q5RYw==
-Subject: Re: [PATCH v20 net-next 1/5] net: dsa: motorcomm: initialize
- dsa_switch based on chipid
+	b=LfziLerVrdIe2Rw+Ax9JDQc7JUsGxSNTn/3mm/iscJubLUsgNhw4Ac7MV4v84r9WH
+	 koy6ZWDZQbLZKy9MRLwvKdf4J6MeD6MAcsLKjedEuYJMFQpQN4S7k3riCbNSuGuG7w
+	 ZHKnt6yBNsoKAfljmgauw3160/hittSgY3q+AE09ZBcCpE1Pds5szhwTFGZ9LAasje
+	 pm/rFHLHncoMlnAWpbtLt3xaaDRGGqbOS8FVI1QmRHqCBNR+iw5C4Qp8Fuv1lIy5fU
+	 qiTDR1jTamzgfYfUeCh2hkMiCBVC0uqDQEWeEoRyBOrcsJ8sXA3SLzYfo/uOwlOIew
+	 VsavCq49+7NCw==
+Subject: Re: [PATCH v20 net-next 4/5] net: dsa: tag_yt922x: add support for
+ Motorcomm YT922x tags
 From: netdev-bot+sashiko@kernel.org
 To: kyle.switch@motor-comm.com
 Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
@@ -51,11 +51,11 @@ Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
  conor+dt@kernel.org, david.laight.linux@gmail.com, ming.xu@motor-comm.com,
  xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com,
  sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
-Date: Sat, 26 Dec 2026 07:56:41 +0000
-Message-ID: <179827180143.179043.15423311685460653295@kernel.org>
-In-Reply-To: <20261222071251.3430711-2-kyle.switch@motor-comm.com>
-References: <20261222071251.3430711-2-kyle.switch@motor-comm.com>
-X-sashiko-severity: Medium
+Date: Sat, 26 Dec 2026 07:56:45 +0000
+Message-ID: <179827180515.179043.10119186866490592819@kernel.org>
+In-Reply-To: <20261222071251.3430711-5-kyle.switch@motor-comm.com>
+References: <20261222071251.3430711-5-kyle.switch@motor-comm.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -68,191 +68,250 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message gives the wrong reason for moving the SMI
-  realignment and chip detection out of yt921x_chip_reset().
-- [Medium] The patch takes the SMI state-machine realignment
-  (yt921x_reg_mdio_reset()) out of the hardware-reset path.
-- [Low] The commit message describes changes against a prior state that
-  does not exist in the tree.
-- [Low] struct yt92xx_series (drivers/net/dsa/motorcomm/chip.h:520-521)
-  declares the boolean capability flags dscp_prio_mapping_is_global and…
+- [Low] The tag-format header comment in net/dsa/tag_yt922x.c contradicts
+  itself and is incomplete.
+- [Low] net: dsa: tag_yt922x: yt922x_tag_xmit() wraps skb->priority >= 8
+  modulo 8
 
 --
 
-net: dsa: motorcomm: initialize dsa_switch based on chipid
+net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
 
-This commit adds struct yt92xx_series to describe per-family
-capabilities, plus a series table indexed by enum yt92xx_mode. A new
-yt92xx_register_switch(), called from probe, fills the dsa_switch fields
-from that table. The commit also moves SMI realignment and chip detection
-out of yt921x_chip_reset() and into probe, and replaces the hardcoded
-5000 with YT921X_AGEING_TIME_UNIT.
+This adds a new DSA tag driver for Motorcomm YT922x switches. They use
+the same ETH_P_YT921X EtherType and 8-byte tag length as YT921x, but
+with a different tag layout. It also adds a co-maintainer to the
+Motorcomm switch MAINTAINERS entry.
 
-> yt921x_chip_detect() now resolves priv->series directly from the
-> matched chip info instead of recomputing it from the major ID, and
-> yt92xx_register_switch() derives the dsa_switch configuration from
-> priv->series. This removes the need for a separate lookup path keyed
-> on the chip major.
+> diff --git a/net/dsa/tag_yt922x.c b/net/dsa/tag_yt922x.c
+> new file mode 100644
+> index 0000000000000..f4dd736cb7f54
+> --- /dev/null
+> +++ b/net/dsa/tag_yt922x.c
+> @@ -0,0 +1,128 @@
+> +// SPDX-License-Identifier: GPL-2.0-or-later
+> +/*
+> + * Motorcomm YT922x Switch Extended CPU Port Tagging
+> + *
+> + * Copyright (c) 2026 Kyle switch <kyle.switch@motor-comm.com>
+> + *
+> + */
+> +
+> +/*
+> + * To define the from cpu tag format 8 bytes.
+> + *
+> + * To-CPU (RX) tag format, 8 bytes:
+> + *
+> + *   tag[0]: TPID (default: 0x9988)
+> + *   tag[1]: VID lookup
+> + *   tag[2]: bit 5:2  - RX source port
+> + *   tag[3]: reserved (set to 0)
 
 [Severity: Low]
-Does this paragraph describe an earlier version of the patch? Before this
-commit, drivers/net/dsa/motorcomm/ has no priv->series, no series table
-and no lookup keyed on the chip major. Nothing was being recomputed, and
-no lookup path is removed.
+This isn't a bug, but the header comment seems to contradict itself and
+leaves out part of the RX layout.
 
-If this is a changelog between revisions, should it go below the ---
-line instead?
+The commit message says:
 
-Also, the new yt92xx_series_table[] has only a YT92XX_MODE_YT921X entry,
-and every yt921x_infos[] entry uses it. So all chips still get the same
-dsa_switch configuration. The subject says initialization is based on
-chipid. Could the message say that this is preparation for a later
-series?
+  "The new driver documents both the to-CPU and from-CPU tag layouts."
 
-> While at it, move the SMI state machine realignment and chip
-> detection from yt921x_chip_reset() into yt92xx_register_switch()
-> so detection happens before the hardware reset, and replace the
-> hardcoded 5000 with YT921X_AGEING_TIME_UNIT.
+The block opens with "To define the from cpu tag format 8 bytes.", but
+the next section is the To-CPU (RX) format. Should that first sentence be
+dropped or reworded?
 
-[Severity: Medium]
-Is "so detection happens before the hardware reset" accurate? Before this
-patch, yt921x_chip_reset() already ran in this order:
+For the RX layout, only bits 5:2 of tag[2] are documented. The sibling
+tag_yt921x.c documents its other fields in the same word:
 
-    yt921x_reg_mdio_reset(priv->reg_ctx);
-    yt921x_chip_detect(priv);
-    yt921x_reg_write(priv, YT921X_RST, YT921X_RST_HW);
+ *     15b: Rx Port Valid
+ *     14b-11b: Rx Port
+ *     10b-8b: Tx/Rx Priority
+ *     7b: Tx/Rx Code Valid
+ *     6b-1b: Tx/Rx Code
 
-What changes is when this runs. The realignment and the CHIP_ID,
-CHIP_MODE, EXTMODE and SYS_CLK reads move out of the .setup callback.
-They now run in yt921x_mdio_probe()->yt92xx_register_switch(), before
-dsa_register_switch().
+Does YT922x have any equivalent valid, priority or reason-code bits in
+the RX tag[2]? If so, could they be documented? Without that, it is hard
+to check whether yt922x_tag_rcv() is right to skip any validity check
+before using the port number:
 
-The message doesn't mention these side effects:
+    rx = ntohs(tag[2]);
+    port = FIELD_GET(YT922X_TAG_RX_PORT_M, rx);
+    skb->dev = dsa_conduit_find_user(netdev, 0, port);
 
-- An undetectable or unsupported chip now fails probe with -ENODEV,
-  where before it failed in .setup.
+Also, for the RX direction, tag[3] is described as "reserved (set to 0)".
+That describes what a sender puts there rather than what the receiver
+gets. Would "reserved" alone be more accurate here?
 
-- Each time dsa_register_switch() returns -EPROBE_DEFER (for example
-  when the tagger isn't loaded yet), the next probe repeats the
-  realignment, the detection and the "Motorcomm ... ethernet switch"
-  dev_info.
-
-- The SMI realignment no longer runs before every RST_HW issued from
-  .setup.
-
-Could the message give the actual reason for the move? As far as I can
-tell, it is that ds->ops, ds->num_ports and the other fields must be set
-before dsa_register_switch(). Could it also describe the changes above?
-
-> diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-> index 82f364986aebd..057459660183d 100644
-> --- a/drivers/net/dsa/motorcomm/chip.c
-> +++ b/drivers/net/dsa/motorcomm/chip.c
+> + *
+> + * From-CPU (TX) tag format, 8 bytes:
+> + *
+> + *   tag[0]: TPID (default: 0x9988)
 
 [ ... ]
 
-> @@ -2328,17 +2337,6 @@ static int yt921x_chip_reset(struct yt921x_priv *priv)
->  	u32 val;
->  	int res;
->  
-> -	res = yt921x_reg_mdio_reset(priv->reg_ctx);
-> -	if (res) {
-> -		dev_err(dev, "Failed to realign SMI state machine: %i\n",
-> -			res);
-> -		return res;
-> -	}
-> -
-> -	res = yt921x_chip_detect(priv);
-> -	if (res)
-> -		return res;
-> -
->  	/* Reset */
->  	res = yt921x_reg_write(priv, YT921X_RST, YT921X_RST_HW);
->  	if (res)
-
-[Severity: Medium]
-With the realignment removed here, yt921x_chip_reset() goes straight to
-the RST_HW write on every yt921x_dsa_setup(). Can that write reach an SMI
-state machine that is out of alignment?
-
-The comment above yt921x_reg_mdio_reset() says:
-
- * An SMI register access is 4 MDIO frames. An interrupted access leaves the
- * machine in an unknown state, and every following access fails or acts on a
- * stale address.
- *
- * The driver used to assume every access succeeds, and relied on manual
- * resetting when the state machine wedged. However, without a dedicated reset
- * line, the reset itself goes through the same SMI interface, causing a
- * chicken-and-egg problem.
-
-The realignment now runs once per probe, in yt92xx_register_switch(). But
-.setup can run more than once per probe.
-
-In a multi-switch tree, unbinding any other member calls
-dsa_switch_remove()->dsa_tree_teardown() for the whole tree. When that
-member is bound again, dsa_tree_setup() calls .setup on this switch
-without probing it again. A failed dsa_tree_setup() that is retried has
-the same effect on members that are already bound.
-
-Suppose an earlier SMI access, at runtime or during teardown, was
-interrupted by an MDIO error. Wouldn't the next .setup then send RST_HW
-into the misaligned state machine?
-
-Should yt921x_chip_reset() keep calling yt921x_reg_mdio_reset() before
-the reset?
-
-This still seems to be the case at the end of the series. In "net: dsa:
-motorcomm: Add support for Motorcomm YT922x", yt921x_chip_reset() still
-starts directly with the RST_HW write.
-
-[ ... ]
-
-> @@ -2699,6 +2697,61 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
-
-[ ... ]
-
-> +static int yt92xx_register_switch(struct dsa_switch *ds)
+> @@ -0,0 +1,128 @@
+> +// SPDX-License-Identifier: GPL-2.0-or-later
+> +/*
+> + * Motorcomm YT922x Switch Extended CPU Port Tagging
+> + *
+> + * Copyright (c) 2026 Kyle switch <kyle.switch@motor-comm.com>
+> + *
+> + */
+> +
+> +/*
+> + * To define the from cpu tag format 8 bytes.
+> + *
+> + * To-CPU (RX) tag format, 8 bytes:
+> + *
+> + *   tag[0]: TPID (default: 0x9988)
+> + *   tag[1]: VID lookup
+> + *   tag[2]: bit 5:2  - RX source port
+> + *   tag[3]: reserved (set to 0)
+> + *
+> + * From-CPU (TX) tag format, 8 bytes:
+> + *
+> + *   tag[0]: TPID (default: 0x9988)
+> + *   tag[1]:
+> + *	bit 8:0 - Dst port mask (bit n maps to port n+1)
+> + *	bit 9 - Force Dst Port mask
+> + *	bit 12:10 - Inter priority
+> + *	bit 13 - Inter priority valid
+> + *   tag[2]: bit 15  - Dst port 0
+> + *   tag[3]: reserved (set to 0)
+> + *
+> + */
+> +
+> +#include <linux/etherdevice.h>
+> +
+> +#include "tag.h"
+> +
+> +#define YT922X_TAG_LEN 8
+> +#define YT922X_TAG_NAME		"yt922x"
+> +#define YT922X_TAG_PORTMASK_0	BIT(15)
+> +#define YT922X_TAG_PORTMASK_M	GENMASK(8, 0)
+> +#define  YT922X_TAG_PORTS(x)		FIELD_PREP(YT922X_TAG_PORTMASK_M, (x))
+> +#define YT922X_TAG_FORCE_DST	BIT(9)
+> +#define YT922X_TAG_PRIO_M	GENMASK(12, 10)
+> +#define YT922X_TAG_PRIO_EN	BIT(13)
+> +#define  YT922X_TAG_PRIO(x)	(FIELD_PREP(YT922X_TAG_PRIO_M, (x)) | YT922X_TAG_PRIO_EN)
+> +#define YT922X_TAG_RX_PORT_M	GENMASK(5, 2)
+> +
+> +static struct sk_buff *
+> +yt922x_tag_xmit(struct sk_buff *skb, struct net_device *netdev)
 > +{
-
-[ ... ]
-
-> +	ds->assisted_learning_on_cpu_port =
-> +		priv->series->assisted_learning_on_cpu_port;
-> +	ds->dscp_prio_mapping_is_global =
-> +		priv->series->dscp_prio_mapping_is_global;
+> +	unsigned long ports;
+> +	__be16 *tag;
+> +	u16 ctrl;
+> +
+> +	skb_push(skb, YT922X_TAG_LEN);
+> +	dsa_alloc_etype_header(skb, YT922X_TAG_LEN);
+> +	tag = dsa_etype_header_pos_tx(skb);
+> +
+> +	tag[0] = htons(ETH_P_YT921X);
+> +	ports = dsa_xmit_port_mask(skb, netdev);
+> +	/*To fill in the case where the port index is not 0 */
+> +	ctrl = YT922X_TAG_PRIO(skb->priority) | YT922X_TAG_FORCE_DST |
+> +	       YT922X_TAG_PORTS(ports >> 1);
+> +	tag[1] = htons(ctrl);
+> +	if (ports & BIT(0)) {
+> +		/* To fill in the case where the port index is 0 */
+> +		ctrl = YT922X_TAG_PORTMASK_0;
+> +		tag[2] = htons(ctrl);
+> +	} else {
+> +		tag[2] = 0;
+> +	}
+> +	tag[3] = 0;
+> +
+> +	return skb;
+> +}
+> +
+> +static struct sk_buff *
+> +yt922x_tag_rcv(struct sk_buff *skb, struct net_device *netdev)
+> +{
+> +	unsigned int port;
+> +	__be16 *tag;
+> +	u16 rx;
+> +
+> +	if (unlikely(!pskb_may_pull(skb, YT922X_TAG_LEN))) {
+> +		kfree_skb(skb);
+> +		return NULL;
+> +	}
+> +
+> +	tag = dsa_etype_header_pos_rx(skb);
+> +
+> +	if (unlikely(tag[0] != htons(ETH_P_YT921X))) {
+> +		dev_warn_ratelimited(&netdev->dev,
+> +				     "Unexpected EtherType 0x%04x\n",
+> +				     ntohs(tag[0]));
+> +		kfree_skb(skb);
+> +		return NULL;
+> +	}
+> +
+> +	/* Locate which port this is coming from */
+> +	rx = ntohs(tag[2]);
+> +	port = FIELD_GET(YT922X_TAG_RX_PORT_M, rx);
+> +	skb->dev = dsa_conduit_find_user(netdev, 0, port);
+> +	if (unlikely(!skb->dev)) {
+> +		dev_warn_ratelimited(&netdev->dev,
+> +				     "Couldn't decode source port %u\n", port);
+> +		kfree_skb(skb);
+> +		return NULL;
+> +	}
+> +
+> +	/* Remove tag and update checksum */
+> +	skb_pull_rcsum(skb, YT922X_TAG_LEN);
+> +	dsa_strip_etype_header(skb, YT922X_TAG_LEN);
+> +
+> +	return skb;
+> +}
+> +
+> +static const struct dsa_device_ops yt922x_netdev_ops = {
+> +	.name = YT922X_TAG_NAME,
+> +	.proto = DSA_TAG_PROTO_YT922X,
+> +	.xmit = yt922x_tag_xmit,
+> +	.rcv = yt922x_tag_rcv,
+> +	.needed_headroom = YT922X_TAG_LEN,
+> +};
+> +
+> +MODULE_DESCRIPTION("DSA tag driver for Motorcomm YT922x switches");
+> +MODULE_LICENSE("GPL");
+> +MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_YT922X, YT922X_TAG_NAME);
+> +
+> +module_dsa_tag_driver(yt922x_netdev_ops);
 
 [Severity: Low]
-This isn't a bug with the current initializers, but struct yt92xx_series
-in chip.h declares these flags as u32:
+Can this send high-priority traffic with the wrong hardware priority?
 
-	u32 dscp_prio_mapping_is_global;
-	u32 assisted_learning_on_cpu_port;
+skb->priority is a full 32-bit value, but yt922x_tag_xmit() passes it
+straight to YT922X_TAG_PRIO(), and YT922X_TAG_PRIO_M is only 3 bits
+wide. FIELD_PREP() masks a non-constant value rather than clamping it,
+so anything above 7 is silently reduced modulo 8. The neighbouring
+control bits are not affected.
 
-The struct dsa_switch fields they are copied into are 1-bit bitfields:
+For example, skb->priority == 8, or a TC classid such as 1:0
+(0x00010000) set by skbedit or CLASSIFY, ends up as internal priority 0.
+Since YT922X_TAG_PRIO_EN is always set, the switch is told that this
+priority is valid, and the frame is treated as priority 0 instead of as
+high-priority traffic.
 
-	u32			assisted_learning_on_cpu_port:1;
-	u32			dscp_prio_mapping_is_global:1;
+Unprivileged SO_PRIORITY is limited to 0..6, so this needs a privileged
+socket or a TC/netfilter configuration to trigger.
 
-Only bit 0 survives the assignment. A future series entry that sets
-either flag to a non-zero value other than 1 would silently turn the
-feature off.
+lan9645x_xmit() in net/dsa/tag_lan9645x.c handles the same case by using
+the prio to TC map when TCs are configured, and then clamping to the
+field width:
 
-Could these fields be bool in struct yt92xx_series, or be assigned
-with !!?
+    qos_class = netdev_get_num_tc(ndev) ?
+                netdev_get_prio_tc_map(ndev, skb->priority) :
+                skb->priority;
+    qos_class = min_t(u32, qos_class, GENMASK(IFH_QOS_CLASS_SZ - 1, 0));
 
-[ ... ]
+Would something similar work here, or is a plain clamp to 7 enough for
+this hardware?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222071251.3430711-1-kyle.switch%40motor-comm.com
