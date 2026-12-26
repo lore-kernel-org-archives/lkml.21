@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798275110;
-	b=1XU/BSb+GBOP5H7yQZD4DA0gZNbvqE/j4VdQ6HrmDtgbt4vVPrk0i2jTPTuwTkm3x53b
-	 QniP63hrv2MUNJm2AzKQmvtp7NFJN/ILn3ZBWj6N4TtLg3WdmL6xofmewhTPlKna8JmUq
-	 8HegmkwIUBer2Vp1vyY9lV192iGb6H9lLZaX2yQofDoYXq3xHLwuShgWF2CrH2PC4+U9I
-	 fFK+IosCvmtSIeMrRYxhSkmBk4KcM4hZz/lJF9ne5Gt7JU/LJgwRqbevkD8cgcoTETb8m
-	 z8KWAvlvnaKyiXHn5+3n8kEsDdeWUOUoCYWyeZHys1+wchBePLh/ZD/sI8goBvrvPuQ==
+	t=1798275122;
+	b=jwcQZZGRl1E49i6XWLDQAdXYZaFa4WfWHVb2e6G/kEewZTyXGsZT2oNGyyTPy/DxXOOs
+	 LB/iNYZPLn5C3NcCgmW4ljSAX5t0nnU43lP/hQtglYHTEiPud9+hoii+hxbZgEeFozmKQ
+	 UZlXhTOeXzcI0/SRwqhFseqbEEwj6vhnxeV7gRgBPIACiTeRullIjrLuiyssdRI2k9kzf
+	 i6zITR1MTW5cx0CSyHWevD1gDXUTkvm/r5xJK8PpWQDd5vZ+FHvbxazx02cZGWN6s9Lvq
+	 CNeYymYXAv5D6KX5VbWN/6hhlFJBswb+ITczbhLVoxmiN5j/rL7vNDrxhW0DWd8EwWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798275110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798275122;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tpfbsFx5WuR/+BvYGciNET7/Rc02SLN6kZbdE60wpR0=;
-	b=iYq5CnnfqPq+gJp0Y82TiUB/v+Pize6eXVC4NheMp3BLfGjlYZ1QXR5d1DRyNO3U1Y2S
-	 qhr/kGlJokj+5Rr0l5RyeV2bJObAlHggc4Ef+Lacro8yxhpFVX6Dp1OX6+ZNONAY857K9
-	 pyy29r9CYXO1q/o6+Wgzsru769e0zuxN31uiideS9Vr//3LCY4GEPBRiCwZHb3PbNX7B+
-	 m3gsrvO8KLTpehhCVQ0ceCokV6HpXAH7awR4nfdAq5UREmrykd/28FqDsQdSPczqVECtS
-	 4um/og3vCWUl5JQkN32RMdblrGzbyk8DDuAAe7SQPsHYkFCZn/RziAwL2teZKCOzfAA==
+	bh=XurKa17qvqOWUmDEQ3novjWf4u35zWu3cFSiZxDLILM=;
+	b=zsgvUFMb8fojo3DFupfFR3LW0py/XXRMDwMo/JrK8yh+PXmqmkKqDsu7JmnEBZDlrLLI
+	 rp61xbMPCL1UCSaP5R/ImI6CYYMVL0Kim81DaCzkyqFDs/aTVHa/k95vpA8jL3dKxPBMF
+	 hTVeRUaWPeB+9ZgVOPH1m3uWvSoxYO1K/IAYFIEBnUNk2AhwCnLZ+GeW8gAKky9SHisiz
+	 gieBPD3+Na+fMhUrBUjN7kS0UeLeyO1Fl93LTILDVlj+J5cNQC4SKCQOyCsILcefYwyo5
+	 XBDzpjWPSQObVH6O2j2z+Ujrcot066VbU2aDlV3qeUJvgpz7yFOANCeNhWzaTvez9TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	arc=none smtp.remote-ip=74.125.229.2
+Received: from mail-dy2-f2.google.com (mail-dy2-f2.google.com [74.125.229.2])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B56606A6A7
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B56606A6A7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5797606A683
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5797606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38a757dabf8so1496958eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:51:46 -0800 (PST)
+Received: by mail-dy2-f2.google.com with SMTP id 5a478bee46e88-327b1d5824fso3201979eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:52:01 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798275106; x=1798879906;
+        d=1e100.net; s=20260707; t=1798275121; x=1798879921;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=tpfbsFx5WuR/+BvYGciNET7/Rc02SLN6kZbdE60wpR0=;
-        b=rftdLIDM9yWS/A/xt3z52qE/OshyRQHFjBulGPDfU+Gi/EFTvmc6PCPTVHbFsnpnFl
-         S9GEMgOz1iAtvqfqxwWB4B74OVZnIhK7SDHLjy9hH51k9Ns4vUTh40YRuns7KBb7/EOi
-         gKrXO4+AUNRkkUnOnBNHuLmItHIXlosrdUWrXgkhl2GreQlNNhuqI938qnRHdyEU6Tvw
-         2D8EyrVOyTv557NEiv9ThCvbAJKX0XGvLw9sDwSFgMYULCix7SW4QE7ob/9/SWUuGtTv
-         +aRDVmIaZIJ7/XrvrhPKAkGBaMQnKpytlqEXIRElRocTmm88fixdb9BXSSeTMZY1/4SJ
-         dP+Q==
-X-Forwarded-Encrypted: i=1; AL+hErF3SVLLVbKVTcEiTonXrpYy+F11bhKA805kDEIqnwnOMRofhkAoQF7f9vZ9XllaralL5hHchiygJ2ZcqgQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3PtItT3scpBxPFlLoudxkP6euooqaTpHspCXYakPFHKV7tCmP
-	zf0YC2b5Ov6o0xsOLKF9nKVQbOW+mq139/d04Xk4OW4ClsEdlRBM43Pz
-X-Gm-Gg: AZFdTZcXRk2j+YoHyQHzSXbYQ3PiYfll85dXX77fpnN+kjauJfP6HupsmUrXvIVHmkJ
-	nA0MZR8J00a6IoB4F2BJxNjCUApPPokJYPNFEkoD59O8CoQ/gMoLY3vgR8Hf8yVoGZYvIPoBmpc
-	JlKdvx+WZO70iT3gA0xvL7y4BaYQTHpCrY0o7a4qTpT9NaJh/+8tI57+oMwGJ9Ce1/uNmrNhzIA
-	0/+NkkW6cdJxSsQNm2d2dBxt4aeQ2qRAlGrZggV+WYdSLlWmj0yD2UyQxhZ/jSFFQ9VxFtn6I6E
-	aJxHgyg5aDNZOpVuGF5tNk6Yqi2aCXsTcGiswZxtXt37v/suRfaJTSWkz6ZsugW2duYeczXq+M/
-	G+dryj8EsBqx1V0Wdf76qHSFgG30hRpepyTSjoi8z30/y8wlfUWOktShRkFSaqXu2sK7lF1FCa8
-	wHHQ5ZJjp5+7CvwdThK7VcgSqtvggZ3lTLAttJR0gcES++v1Tx/DGCy5tqYdCiCkdRVOxajQ7ox
-	IaHrWyj2F1iECXOzj/wt676Z0NbjCVRDRcojZt2BXG2e+Wvv1PHagWmPrPW8rf2CXPEgxcRZzTl
-	X33dfI7xxePAT2Wr/jBqxfe7FRMA5kToffedJJ72a3r0vSpCmjI=
-X-Received: by 2002:a05:7301:9f04:b0:385:4c54:3c8c with SMTP id 5a478bee46e88-38b180cde9amr20332540eec.1.1798275105781;
-        Sat, 26 Dec 2026 00:51:45 -0800 (PST)
+        bh=XurKa17qvqOWUmDEQ3novjWf4u35zWu3cFSiZxDLILM=;
+        b=rUQJt+asmyJn3cjD1L7mHU61K+r0hzmQZbhI5VqCu83n/wY7eKhPv8e32AqQqPxBzI
+         UdfLBYvUz53ZP0MAbLNXRvFGrBD4nWXj4ONBCLyOYMJ7tFrDWqtkeCdw1pQdE0qzu0vc
+         7B3eH6ztjVe1nSbft3Cp80s943Jf+XmDOcnLgl23HFSYTCxvLPUXJtjuQlUhhiFjSzUj
+         7/+lAes9uyfueDJa5V5z29PP8bLDUaD4GuwwylkbGHBl5ly0pgGrkmwG16OwjIAXR5bK
+         wiEk2pi09aWIK0J8ElrVOTPa+pxHXmtjnZBLrNnVKUPi5wSTSoOv1OyZ46mF08aQ9JLu
+         5Dcw==
+X-Forwarded-Encrypted: i=1; AL+hErFavhLIIWbyU0gdD9//y6RK1pxXFVRk9gmsd+UYeC6ML7w7a3vRSmlucgae+QYkMeHUIXKG2+rd5Jo/MXc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIcbtX7xGtEH8be1yzGSHiK+i36cIVhVdiL2hA3RDw7bps7dbM
+	e+Tx5vAd49eHqTrWQ2ZG8Ts8mTNnVqQuprZ0f6y3Fub6tT0ztXhQXvvfOC4Jp1hH6z9wWA==
+X-Gm-Gg: AZFdTZfn3F0MpSXYoT3OVYo7D1beaMOPMMfGjSnJRZLCAARjadq3b2rJ+8XfOnCk2kE
+	pfZSc1e3rjWm4cadwK2jLncTCsEszo/lv82hA93iLQfHHkfGz7H+60CootXXgqYts+6ZcE6E3/4
+	VxAbYt0w+X9F14mjqjBJ2bTPV0W7gkALvcsqpgybuGAHpzhowMXOheZEZQji6Wa/CRnUoxtRn5y
+	pXU7grUa8sETZ68gsOrWMwhKX3jO2qHpjuTLimEoNwDUtQQUi5O5qNfPGsIGeJU1VFff7eNz2OG
+	OKzBtx5NZNI04yxCtW45gN++5+1FCBaEWpM7m3/YtWxDojddwRiZHviXjFviKEV6/ySyKHTPW2/
+	iN8hH9Pr+Jc9biAi3XoXeJA+ieY0aIOq2cIqQ/sL6nIZhTZNymCwzBK+7EnVgcHH4R7XOa/5M+F
+	RJJJzjROQgLrbMwSpgeFu7ZzHNJGqSEZh0a7sJftESQ/7f5Lar8DNMr9hRQlWNykDcJA7t39igG
+	Y1a9Ll/f6/QKNBDXuBUF2SUwTOaNq2fWjggJKY0cUBn5GPnCHgKJLkZgDsygk/p4Kj0DyPiRG6f
+	PqFdO9EcVkKjyY/WoNxEK4kG5MTBcXpoCC5XWd9OPIB+eTylVVg=
+X-Received: by 2002:a05:7300:d0c:b0:38a:59bd:592d with SMTP id 5a478bee46e88-38b1429a18emr21372377eec.0.1798275120595;
+        Sat, 26 Dec 2026 00:52:00 -0800 (PST)
 Received: from [127.0.1.1] ([103.142.140.133])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm27653237eec.12.2026.12.26.00.51.42
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm7202543eec.10.2026.12.26.00.51.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:51:45 -0800 (PST)
+        Sat, 26 Dec 2026 00:52:00 -0800 (PST)
 From: Y.f Chu <yifeichu24@gmail.com>
-To: tytso@mit.edu, adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, ritesh.list@gmail.com, yi.zhang@huawei.com, harshadshirwadkar@gmail.com
-Cc: linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ext4: fix fast-commit range tracking for hole punches
-Date: Sat, 26 Dec 2026 16:51:40 +0800
-Message-ID: <20261226085140.2926933-1-yifeichu24@gmail.com>
+To: jaegeuk@kernel.org, chao@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
+Subject: [PATCH] f2fs: fix casefolding of long filenames
+Date: Sat, 26 Dec 2026 16:51:56 +0800
+Message-ID: <20261226085156.2926933-1-yifeichu24@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,46 +80,88 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ext4_fc_track_range() records an inclusive logical-block range.  In
-ext4_punch_hole(), end_lblk is the exclusive end of the full-block range
-removed from the extent tree.  Passing that boundary directly to the
-fast-commit tracker makes it track one block beyond the punched byte range.
+f2fs_init_casefolded_name() allocates a F2FS_NAME_LEN-byte buffer and
+passes that size to utf8_casefold().  The Unicode helper needs room for
+a trailing NUL as well as the folded name, so it rejects names whose
+folded representation is at least F2FS_NAME_LEN bytes.  This includes
+valid 255-byte ASCII names and shorter UTF-8 names that expand during
+normalization.
 
-For a punch from byte zero through s_maxbytes, end_lblk is
-EXT_MAX_BLOCKS.  The tracker calculates the range length as
-end - start + 1 using ext4_lblk_t, so this inclusive range wraps its
-32-bit length to zero.  Fast-commit snapshotting treats a zero length as
-an empty range and emits no DEL_RANGE record.  After a crash and replay,
-the original inode can retain references to punched blocks that have
-since been allocated to another file, causing cross-file block aliasing
-and data corruption.
+In strict-encoding mode, this makes otherwise valid names unusable.  In
+non-strict mode, F2FS falls back to hashing the unfolded name, and
+f2fs_match_name() performs a case-sensitive comparison.  The VFS
+casefolded dentry operations still consider equivalent names identical,
+so the filesystem and dcache can disagree about which file a name
+references.
 
-Track the logical block containing the final byte of the punch instead.
-Using end - 1 converts the byte-exclusive endpoint to an inclusive block
-endpoint and also covers a partially zeroed last block.  The exclusive
-end_lblk used for extent removal remains unchanged, so this only corrects
-fast-commit range bookkeeping.
+Use a PATH_MAX-sized cache object for the temporary folded name, as
+ext4 does when hashing casefolded names.  This leaves the on-disk
+F2FS_NAME_LEN limit unchanged while allowing the normalized form and its
+terminator to fit.  Also use generic_ci_match() for casefolded
+directories when the encryption key is available, even if no folded
+name was cached.
 
-Fixes: aa75f4d3daae ("ext4: main fast-commit commit path")
+For names that previously failed to fold, the on-disk directory hash
+was computed from the original spelling.  Since the corrected code uses
+the folded spelling, a hash-only search would miss those existing
+entries.  Retry such lookups linearly when the folded name is at least
+F2FS_NAME_LEN bytes, including in LOOKUP_PERF mode.  This is limited to
+the names affected by the old buffer limit and preserves access across
+upgrades without changing directory entries or the on-disk format.
+
+Fixes: 950d47f23352 ("f2fs: optimize case-insensitive lookups")
 Cc: stable@vger.kernel.org
 Signed-off-by: Y.f Chu <yifeichu24@gmail.com>
 ---
- fs/ext4/inode.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/f2fs/dir.c   | 10 ++++++----
+ fs/f2fs/super.c | 2 +-
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d3115d83610122f7ae8af61949708c..f2b7e2e15c95 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -5451,7 +5451,8 @@ int ext4_punch_hole(struct file *file, loff_t offset, loff_t length)
- 				      EXTENT_STATUS_HOLE, 0);
- 		up_write(&EXT4_I(inode)->i_data_sem);
- 	}
--	ext4_fc_track_range(handle, inode, start_lblk, end_lblk);
-+	ext4_fc_track_range(handle, inode, start_lblk,
-+			    (end - 1) >> inode->i_blkbits);
+diff --git a/fs/f2fs/dir.c b/fs/f2fs/dir.c
+--- a/fs/f2fs/dir.c
++++ b/fs/f2fs/dir.c
+@@ -76,7 +76,7 @@
+ 			return -ENOMEM;
  
- 	ret = ext4_mark_inode_dirty(handle, inode);
- 	if (unlikely(ret))
+ 		len = utf8_casefold(sb->s_encoding, fname->usr_fname,
+-				    buf, F2FS_NAME_LEN);
++				    buf, PATH_MAX);
+ 		if (len <= 0) {
+ 			kmem_cache_free(f2fs_cf_name_slab, buf);
+ 			if (sb_has_strict_encoding(sb))
+@@ -211,7 +211,8 @@
+ 	struct fscrypt_name f;
+ 
+ #if IS_ENABLED(CONFIG_UNICODE)
+-	if (fname->cf_name.name)
++	if (IS_CASEFOLDED(dir) &&
++	    (!IS_ENCRYPTED(dir) || fscrypt_has_encryption_key(dir)))
+ 		return generic_ci_match(dir, fname->usr_fname,
+ 					&fname->cf_name,
+ 					de_name, de_name_len);
+@@ -389,8 +390,9 @@
+ 
+ out:
+ #if IS_ENABLED(CONFIG_UNICODE)
+-	if (f2fs_should_fallback_to_linear(dir) &&
+-		IS_CASEFOLDED(dir) && !de && use_hash) {
++	if ((f2fs_should_fallback_to_linear(dir) ||
++	     fname->cf_name.len >= F2FS_NAME_LEN) &&
++	    IS_CASEFOLDED(dir) && !de && use_hash) {
+ 		use_hash = false;
+ 		goto start_find_entry;
+ 	}
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -505,7 +505,7 @@
+ static int __init f2fs_create_casefold_cache(void)
+ {
+ 	f2fs_cf_name_slab = f2fs_kmem_cache_create("f2fs_casefolded_name",
+-						   F2FS_NAME_LEN);
++						   PATH_MAX);
+ 	return f2fs_cf_name_slab ? 0 : -ENOMEM;
+ }
+ 
 -- 
-2.43.0
+2.47.0
