@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798303201;
-	b=CxwLvK5Adk4HieHV4GOTgv6zI7Ev0aJU9FdkOgszGT1Po+AoWNAE2Du75Fl6zjorybuM
-	 77NNkNOVdQJkGTmYZDT68EayXiysi4opUjBfG4Ezr3X9mOyAo3/Wd2pbZKA7M2/sOTW0x
-	 B6qWoDmbsIrOKlMujh+59ohob60wzcggnKPZpkRs/RcFHznxKQDERxYBZoaOW5UoRsYr9
-	 hIotthW/OL5Saq30EPpSg2F/2JT3kcI82Ko1LWLp/y0QpxSfssmTz4M62RFbxhUduZcFE
-	 Jkpte20cS12MTXNrGhRXFqQt+suVhGhkyx5gg2FSXx6oAgJ7h6xL/+QNkZS81FD3/KQ==
+	t=1798303205;
+	b=kaVnplCGuSyHAobv5w5kTzA7cup2Upex3kEKsUB0UGUumTrmN0WvJJoqoxlYpTfFxPFR
+	 zG2kwO+Om/od393eFBZeDbThxqEu1DcA41UkF/sXDN4P0zID4cl4uvEmEFqMzJsJ4e7fK
+	 D8S0x364kP2Yk149GAqa6Q8ywATa2sA4moEvV4nyD0caWJ7Ld/5EN67fasyn8r0veBsH7
+	 4cDzsv/ZWDtjZ12TOL9cvw2TGdkA50j+oHR5FElalaHE3IGItwmJoIqx5QXEjVuBPFvyn
+	 hcOUSOCUQZZ0QalhntCWNJfWPV/s8N5PVbnVs1eI9xWrfrgMwQSQ8SfT+Sclmr9+FMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798303201;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=4I5YzWG8PWIhsabzq7ASRtYXpYC5tC2X2WrNdADYnjE=;
-	b=fC8MAAEhEv6reUMD6YQiZpXBBp6ROFtBekg87QEEVWMEL/pRS5ZZQmXOPxJX9jHBHKLf
-	 7ogKXc18RvDhvO5pnE/s2pnfXpMKOlggnTsQCtLeTnkyIZBxM2iuBJ9qtsSk4fzZt9LsJ
-	 MjQrQnJ1Q8b34g+Ww7PAn4iZteFynhlJd8oocB5ptSDFCEHE1bWdsV+T5vH6Ev1Ah1i/b
-	 HlH0IeWr1//sUD2gXDhixiDBUVhE3FpulQ89hHBjwEfbhooGPqSLMrV8Lfz2uCdBYgT0W
-	 ZUTCgtegqP1um3LctJukaI/9nt+VNtd5S/m1ET5ZNF8q57t5OhsVYb3x+AzX5Fb/3fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798303205;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4ittladFDOQkX222f1sjHtJt981/5C79hXsSabZtWlg=;
+	b=w1/K9YnA4Zzpx3azbh0nYYpXJ7g/pAE9+FHyLfxV6G/Du/SKiT2f3CwlfIdGCXQT2GTI
+	 ZrXqwwMnHnoGV3GMiaeljHZShjlYPpYwlCQ/EszTujJascMkaE8H0K13yZ3QmxJ3LlNNR
+	 DZE69qnqY04inhkoaGFCAer8xElf3KozWluV74YaoP5jH3UzQLbdpY+JRoIZ9OBFEMlrL
+	 o3eg4TPOzHrsF4Wuc1tI3VynCVmcW+S56nhoQbcBL2lvLv3UnrhRwucARTi3EfFVupKcy
+	 HpmRBhgbSrbeCbTzCmmoZAeo0rrgyXUUBoMgP+d7zOx1is3vyobuy/k3MZyeobsbl+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brD40IbC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ARj+VRhO;
+	arc=none smtp.remote-ip=74.125.227.136
+Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E6A606A31A;
-	Sat, 26 Dec 2026 16:40:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F6E606A321
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:40:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14F6E606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brD40IbC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3FB61F000D9;
-	Sat, 26 Dec 2026 16:40:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798303200;
-	bh=4I5YzWG8PWIhsabzq7ASRtYXpYC5tC2X2WrNdADYnjE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=brD40IbCl7QtJpjFKWaW1MKHz3Td/AemfyjWHYojdTHcwvHNnRwS1tGyV9i/dxnWF
-	 9yuhbJC/Bqj9G8EWU1Tdx+N7CXGVga5nxI6/KRcVaYcEpDG/U6eGfuZBLWFYbx0vBm
-	 MsApZuJuLk7pKy5cb3m12XJbKiKLZWQTxlBueAKfRLLBdx7kK2DZ0ftKZVo3dPEItf
-	 /juZd7pZlhEhC4q6OBuTYv8BISO9qf/skP+SQmOQqtIE9xK/mheF1L9wsBuvaC2S+4
-	 Re93LFtSgQ4cG3y9tqaFVYhUyFt5xSXlXp4IeLF5apDqst8R2BPx5O3ieJrxXUS6dV
-	 RPU3Fa0PbqF2Q==
-Message-ID: <sashiko-outbox-289095@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] MIPS: Cobalt: Use level IRQ handling for directly
- connected devices
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Florian Fainelli" <f.fainelli@gmail.com>
-Cc: =?utf-8?b?b3BlbiBsaXN0OlJlYWwtdGltZSBMaW51eCAoUFJFRU1QVF9SVCk6S2V5?=
- =?utf-8?b?d29yZDpQUkVFTVBUX1JU?= <linux-rt-devel@lists.linux.dev>, linux-kernel@vger.kernel.org
-In-Reply-To: <20261226162747.2673267-1-f.fainelli@gmail.com>
-References: <20261226162747.2673267-1-f.fainelli@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ARj+VRhO
+Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f14dd53363so23167055ad.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:40:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798303204; x=1798908004; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4ittladFDOQkX222f1sjHtJt981/5C79hXsSabZtWlg=;
+        b=ARj+VRhORqxnx6QVubrkeDtl37GjgRCr0G5MM8RHwJSjxfww/oH/IN4f9nINQshfBG
+         QeIGUq/zZ3kxFEa/JbSUT8k95tpIcqLhNafk4K0XPYDs0dwWWBSj8UIUHxm2HS6wf/3g
+         wd2+P4ooHippiE3K5pwnunJdxlE98EvMDOLxCT8thyGWZZz+4oA4XpjUakqmsXSKaklv
+         F49KHCG2kQWcNgCV4wGCS0rcku0p9LIgXyOmu8brAGCWSObUMr83eGPE75ht77tlcXd5
+         pni1rdWMMQfC/KfudHfkDdq32GPgYjFLlZ+5bval7FTsRbwn5TId1PQcgMqF/P+IZdZw
+         uqfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798303204; x=1798908004;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4ittladFDOQkX222f1sjHtJt981/5C79hXsSabZtWlg=;
+        b=wcO0obsM2kSnVw7ygz9BW3ggX2ftKdMZHLAQabb6Emkf7DSqrhjAppVJzxKe8BkJNk
+         vSf7azgonZSB/UGpfZbqEYq/q9/GPw4H3VkYIn0/cd8RNKPz9f4G4WEVG9uNhrqTmA/P
+         3BYK8RWd1grapo8UqLyF20/fVoM79+H113w82Q4J0Ly7kuFV52uRx9eCutcH3pqylkb1
+         LKo4kwYzpWkfSJdRupX7duptI12OrGVtOZjVzrQuszYI+uPW0YbL2IpcqWgYikhIHTVx
+         VyzJFCPex77x+vsGPXnR8zjQaW1qeGWhrVgSFmq7RyU/ZbxgZm1yBHTgQ4ZGNPeCU2eK
+         mFbg==
+X-Forwarded-Encrypted: i=1; AL+hErHFcTV1v+p4XO0aRtvjvM2SNMV1EaWdjzKUoLwmZivNyUhjmF1XVpoMoJ2CGJAjNcwBkskxn91BSbIBCpw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDAPfE5EBq+HVq89yGn3vXjmKOjR6TuIg/CgXQ6CLg0osqAAgp
+	0Oa5LT8wFrrq41iCoOH1lW3K/Jsez9YOnta3d7QF+v5TKAAo+bJTYadKonvHtUzZ
+X-Gm-Gg: AZFdTZcZKKpigi8VDrMsyui4ttDZUXZbjhBugBNbzIljMznCFVCqWsD/IW0L1xOp9w/
+	kABsutAOKP4okT/U56GHz8+88G6lTd96dfzwrTbPNiJhNEU10meYMpU/5GB/wrgsT4uvYHM+Mqw
+	8LUHIMROxDeKeGYpljqWiFOoJjuCaK8D5bqJDOt1QBTqq3FQRT7+sV4r/aE3xovbMtLb301URqZ
+	2Q9HxENbDX3Zi0zo3yDH/UeUuUmp0FRWhwsnyxweaaiXdRd07XvMzEOF27+JHasM97ijV2ybUEI
+	+GfDFsBMak0k3mg1IrCUQXw0zaiHpyQZEKNruqZV7lsM3XObPuNly3OhfEdllDhPdc4TqH6QcrC
+	gKz2iU/TotvBsZz4sEkOPJj093L7ru/1QA/NMcnv0nA2Nb7LyzGNRIDV8ApckyknNYp3JCp2FuL
+	js5yYmUIamBb0PALFl75jyx8fMSYXFib4xooSE0+BvRW3JWYPTiU8m4UAPahhkLc8l8bliai++D
+	URwoltdzwaY87eSvm/CtVOWHM7dGqgFYeDAetJ8ORqCx89XBZeY0ebdjus9WGX6nBCeOgmmlb8J
+	O5RQkA6GsveDKZ8qyhXrazs1BGl0pttaZKGu4Nie8QbyM//+J6eCcHGwhHW+0UpDh2BkhieKdc4
+	tMYMnhPcj1SbWUG4d9eQezxxtXQeO
+X-Received: by 2002:a17:903:228e:b0:2f7:6f9a:34e9 with SMTP id d9443c01a7336-2f77210b951mr127926425ad.2.1798303204178;
+        Sat, 26 Dec 2026 08:40:04 -0800 (PST)
+Received: from zihui.lxd ([137.132.212.135])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fbafsm16719448b3a.53.2026.12.26.08.40.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 08:40:03 -0800 (PST)
+From: Zihui Guo <youzih27@gmail.com>
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>
+Cc: Chao Gao <chao.gao@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/5] KVM: nVMX: Add missing guest-state checks on nested VM-Enter
+Date: Sat, 26 Dec 2026 16:39:54 +0000
+Message-ID: <20261226164000.766825-1-youzih27@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,73 +98,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 16:39:59 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mips: cobalt handle_level_irq() races with non-atomic
-  CP0_STATUS RMWs
---
+Three guest-state checks from SDM Vol. 3C (rev. 093) 29.3.1 are missing
+from nested_vmx_check_guest_state().
 
-commit ab66eb5d4216f00e9ba667312cffae0556556d7f
-Author: Florian Fainelli <f.fainelli@gmail.com>
+Patch 1 adds the canonical check of IA32_S_CET. It does so in
+kvm_is_valid_u_s_cet(), so KVM_SET_MSRS now also rejects a
+non-canonical IA32_U_CET or IA32_S_CET, which the SDM (Vol. 4, Table
+2-2) says these MSRs cannot hold. For the nested check, the hardware
+still checks the value on VM-Enter of vmcs02, since KVM loads it
+unchanged, so this only moves the failure to the consistency checks.
+Patch 2 drops the 16KB alignment check of the legacy bitmap base from
+the same helper, since the CPU has no such requirement. Patch 3 adds
+msrs_test cases for the non-canonical values and tests from the host
+that KVM rejects reserved values.
 
-MIPS: Cobalt: Use level IRQ handling for directly connected devices
+Patches 4 and 5 add the HLT checks: SS.DPL must be 0, and only some
+events may be injected. Here the hardware cannot help, because KVM
+emulates the HLT state of L2 and never loads vmcs12's activity state
+into vmcs02, so L1 currently gets a successful VM-Enter where the
+architecture requires a VM-Entry failure. The injected-event check is
+the TODO suggested in [1]. The v3 series [2] adds other activity-state
+checks to the same function, so these patches may need a trivial rebase
+on top of it. A 2019 patch [3] had similar HLT checks and was not
+merged.
 
-This commit switches the Cobalt CPU interrupt controller handlers for
-ETH0_IRQ, ETH1_IRQ, and SERIAL_IRQ from handle_percpu_irq() to
-handle_level_irq() so level-triggered lines stay masked across threaded
-handlers.
+Changes in v4:
+- Rebase on kvm-x86/next (692aec42b449).
+- Patch 1: add Chao's Tested-by, no code change.
+- Patch 2: new, drop the alignment check of the legacy bitmap base,
+  which Chao tested on hardware (Chao).
+- Patch 3: use a non-canonical value with bits 11:0 clear, and replace
+  the CET special case in host_test_msr() by host_test_reserved_val(),
+  which covers all MSRs in the table (Chao).
+- Patches 4 and 5: unchanged.
 
-> diff --git a/arch/mips/cobalt/irq.c b/arch/mips/cobalt/irq.c
-> index ead5ae41378dc..d1aae343f2da7 100644
-> --- a/arch/mips/cobalt/irq.c
-> +++ b/arch/mips/cobalt/irq.c
-> @@ -48,6 +48,15 @@ asmlinkage void plat_irq_dispatch(void)
->  void __init arch_init_irq(void)
->  {
->  	mips_cpu_irq_init();
-> +
-> +	/*
-> +	 * IP3 through IP5 are wired directly to level-triggered devices.
-> +	 * Keep them masked until a threaded handler has cleared the source.
-> +	 */
-> +	irq_set_handler(ETH0_IRQ, handle_level_irq);
-> +	irq_set_handler(ETH1_IRQ, handle_level_irq);
-> +	irq_set_handler(SERIAL_IRQ, handle_level_irq);
+Each patch builds on its own without warnings (x86_64 defconfig with
+KVM_INTEL and KVM_AMD, W=1 on the changed KVM files). No machine with
+KVM access and CET was available, so I ran msrs_test only on an AMD CPU
+model emulated by QEMU (TCG), with the series applied. The checks in
+host_test_reserved_val() pass there, including the one for TSC_AUX.
+TCG does not truncate SYSENTER_{ESP,EIP} and does not raise #GP for a
+non-canonical FS_BASE, so msrs_test fails there without this series,
+too. For the run I removed the two SYSENTER entries and the guest's
+writes of reserved values. The cases with CET enumerated and the nested
+VMX checks were not run, and there are no kvm-unit-tests for the nested
+checks yet.
 
-[Severity: Medium]
-Can leaving IP3 through IP5 masked in CP0_STATUS across eret race with
-non-atomic CP0_STATUS updates on Cobalt?
+v3: https://lore.kernel.org/all/20261212061303.3478504-1-youzih27@gmail.com/
+v2: https://lore.kernel.org/all/20261207063522.3605425-1-youzih27@gmail.com/
+v1: https://lore.kernel.org/all/20261203053449.25917-1-youzih27@gmail.com/
 
-mask_mips_irq() stores per-IRQ mask state directly in CP0_STATUS.ST0_IM.
-Because Cobalt uses RM52xx without CONFIG_CPU_HAS_DIEI,
-arch_local_irq_save(), arch_local_irq_disable(), and the assembly
-local_irq_disable macro read-modify-write CP0_STATUS with ST0_IE set.
+[1] https://lore.kernel.org/all/atqDVkHjdJ2iF9Uv@google.com/
+[2] https://lore.kernel.org/all/20261022215146.233479-1-amirmohammad.eftekhar@cispa.de/
+[3] https://lore.kernel.org/all/20190819214650.41991-3-nikita.leshchenko@oracle.com/
 
-own_fpu() and lose_fpu() have the same window because they only disable
-preemption across change_c0_status() and clear_c0_status().
+Zihui Guo (5):
+  KVM: x86: Reject non-canonical values of IA32_U_CET and IA32_S_CET
+  KVM: x86: Don't require a 16KB-aligned legacy bitmap base in {U,S}_CET
+  KVM: selftests: Test reserved and non-canonical MSR values from the
+    host
+  KVM: nVMX: Reject nested VM-Enter to HLT with a non-zero SS.DPL
+  KVM: nVMX: Check the event injected into the HLT state on nested
+    VM-Enter
 
-arch_local_irq_save()
-  mfc0 flags, CP0_STATUS     (ST0_IE=3D1, IP3=3D1)
-  <hardirq: IP3>
-    handle_level_irq()
-      mask_mips_irq()        (clears IP3, sets IRQD_IRQ_MASKED)
-      ...
-      eret                   (keeps IP3=3D0 in CP0_STATUS, restores flags)
-  ori/xori flags, 0x1f
-  mtc0 flags, CP0_STATUS     <-- overwrites IP3 back to 1
+ arch/x86/kvm/msrs.c                         | 21 +++++++++
+ arch/x86/kvm/msrs.h                         | 20 +--------
+ arch/x86/kvm/vmx/nested.c                   | 49 ++++++++++++++++++---
+ tools/testing/selftests/kvm/x86/msrs_test.c | 46 +++++++++++++++++++
+ 4 files changed, 110 insertions(+), 26 deletions(-)
 
-Once interrupts are re-enabled (or immediately in own_fpu()/lose_fpu()),
-the still-asserted level line re-fires before the threaded handler clears
-the device.  This breaks the IRQF_ONESHOT masking contract, double-counts
-the interrupt, and re-runs primary handlers on the line.
 
-In the reverse direction on non-PREEMPT_RT kernels, a softirq or timer
-calling enable_irq() on IP3 through IP5 inside the same mfc0/mtc0 window
-can have its ST0_IM bit overwritten back to 0 while IRQD_IRQ_MASKED is
-clear, permanently stranding that interrupt line masked.
+base-commit: 692aec42b44998269c8c70b6160b127308bc9114
+-- 
+2.43.0
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226162747.2673=
-267-1-f.fainelli@gmail.com?part=3D1
