@@ -1,53 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798301057;
-	b=1Ps6S4sZ+HKpfumxDVz3c2v7O9QkCdV6BtfNrqssR308XzLdw3uWtkpr8go22UqxKmJb
-	 Wu99c/vIGgOZhWCgf5EndgKxYf9H6P8+kKphdeZrecaW5L2RO6tu5ZMFz4T08M4os2yhI
-	 /NSWBFM2oLzerPOg+Z2/0UQNQl9UVHMt2uLxsUSwIuu++gMd5ibGgVv44iFfNjl8jcfQC
-	 ahhUSMoRrpAp1o86OD4zKyM+6MMVkNf52K+t3UbvW/ZPM1Az4bYZBaZQl4C9h/CfgcDav
-	 Q9BfHYHb1sUKxyBJ6jLlE9LpQi6g5BK4rPUE8xnIFWwiOSsk5nLxMuqmjyiccuFpu0w==
+	t=1798301088;
+	b=OBQFwfapKYyf0L6cczJQHpnTD39umiS7PuZ1g8FghaJtEBL0NCxn3kR72J+0Qo1TuZFq
+	 r23K2BiudZ3maPBOZRz9CyCONTIpzJwkeQEcKHnyFxEk+Ki3fM6u3N75M/kd1u+fPzYmW
+	 QDPOQfKXC07qanRIaFV7MAb72vKm0StbJ7ixaEho0NyeHYoLFyIDMonc7nx/CuqkY/EDR
+	 eNj9ScWOEnjeOZhOjNMVBSBEolcUVoIHZ2dotdh80XljgaUT+c0S7ZrpCqvPhTCo8N6qa
+	 zldQEC5u5LERhNV8bC14BRgjtDrcAwyAVgpMyJgTJ4+dc4QK+2YL/HS9guEIuZboULQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798301057;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Xg8dVou79OhqSKpyifQK1tSuH5Ts371T0dTZybvsKdI=;
-	b=xGyHNPAskGkY+iOIvnnKubCGbmb7cEKNY5p08urkhxGIK8qZ/ElpJRBbQKfvmMEUo2SZ
-	 CnHMLcEqW/1r/ElYKQ3YIfaw2KWcS7oSNEhK38W29VgglSLvstFWx6a/Js8jHz71lQibj
-	 7l6qwRJklnyiODq47M0548qVGDC2BCI67XHS09eB9S8e96W3Y1yobrQ/Qxsme4rYjJu4D
-	 J6oqEyQI/l66LUsUFPMFmCAw7+l4gfANe8cUtnQaCrplW4yA740euNZSxNNzDC/d2mPld
-	 jwRP/alf+H/R4NNjPKcqWmOIy7gD8C7/JSO06sadxMnTELVxLNlaLgrugGOUrz03TPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798301088;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JFqYPBb9AfE7LxovIbF89gEkFOO6XVe75PCilWdZ6/Q=;
+	b=E4ux7yXfKlGb6HZL1hvzNR0zsiOcaXndWO2q64ZiA1lFabEGzSdqsGJh5TNucJtqBvq2
+	 dTyeOXquRwx+axLzaC4exGx5dG8w5Jaqul/9siL5/Ha3uDG1PF7QxoOp2Idkwjnpzfd0j
+	 ZYa3aoDoHk4fy813dKxSTDDiOYl473Liy6cWQFXZFvrl86B7GPkBZW032iIqSqXaw21rg
+	 KgpPSeOf/6tl9wIzKcvRnbRhT/WzM2RQEU7uIg2u+8BZAr2Kgia2D/rxSASbDN8BXHp1I
+	 +hUsCZ2G7Ma6B004ZszMMZopyPe2j7DRzBj+x/STAHJUTfAHLLeEKosATxuoZUesxNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 213E2606A31A;
-	Sat, 26 Dec 2026 16:04:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 213E2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C12RJ8wu;
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84D74606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:04:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84D74606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C12RJ8wu
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6d02bc3dc44so5273358a12.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:04:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Xg8dVou79O
-	hqSKpyifQK1tSuH5Ts371T0dTZybvsKdI=; b=ec3zSdQy9M/ZM9qchR8mOrMxtH
-	Lq7bSxUiLxyex+YmmWc/lQI7rB2GH3ssPLXZ+qNuqL+FLxoPFqpwk+mU44aewg4p
-	Lw9DhcLhsy+p+ev5XrvlREJKQDpZ5E0gvQXn5AwSAjIK6y3Gz7t0n5MfYdUst+eb
-	hO1Yu2ytbErrbavk0=
-Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:454:8311:2379:c859:1c33:82b7:984c])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkC2VuNm5S9rVLxHAA--.4560S2;
-	Sun, 27 Dec 2026 00:03:51 +0800 (CST)
-From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-To: hverkuil@kernel.org,
-	mchehab@kernel.org
-Cc: linux-media@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1798301086; x=1798905886; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JFqYPBb9AfE7LxovIbF89gEkFOO6XVe75PCilWdZ6/Q=;
+        b=C12RJ8wuN6B/9MOgB5gDt5WB+E5mnUK6CCY6+SPjBGqbSKDxK/HRPJ1JQr3btSAYiV
+         1fxIwtUNf42DjbHREvPdfoywHMiJh5AZ0ywqIoRSfNHl16byecDNb+dnQ0hXs3+1Xo2U
+         br4OkbU9mLqIvd7rhARbfLIfwLlzT82gPQ7IHczSNmycyq3zGUdgdzKVihHRpGy4pzUN
+         a0S0733D5G+/EDIfF3c3gwkq5xZxdm2HvgMgatRflLFqmOtfOhQd2EQ5s1ZKPi62VtiI
+         IPcGeiwQPhEGwndVy9/zCKr5Diy4J07x6zWaRwiab/3+5wtLEAgEUm28i3h+oORgQ3Aw
+         KXIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798301086; x=1798905886;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JFqYPBb9AfE7LxovIbF89gEkFOO6XVe75PCilWdZ6/Q=;
+        b=EOu/f5NvQAWLohIYpWR80T/T32Xewbz/NYUAYNM8FwYiwdLnkBlQko4BI78Yt9gypb
+         12uazrbMj4NGg0tFFk5WYA/CMxfgmD1GoVJvuvm2F749m5unmtZ7W+UsH2JXxNbeVXtB
+         9g1mOtU+jEmjEi8mlLcjbj/7gYpJjFakOuX1n1c71lEmVL6zgl0NgvfiARdQVGNfWWsb
+         sEevXF6NJdi5mrU8sq8qfK/VQmaPYlYJUnN2Fj7oKLCBYCDKDvOJ9mM1JbjE3VGs+Hfd
+         Ukm4GZ7o/XL0mIALJZ1OMLOlxQhkZvjh5X90bXSdAKVUKX6m0Q8Ez5UpNBgQ3E411aJH
+         L6ww==
+X-Forwarded-Encrypted: i=1; AL+hErHq7pheStjdEhZSoVxOojGSDTIMA1+c5C9X1y1EER54p+NuNTqGutNeYqPVV146ZLBpzevBWl4JPLquFhQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNSGzQHjhjiD6sP/URF3dqu21HHDgYHhiXFYCd1r66TZ/D/m4r
+	lbrYPMZh3JWWtu4sfxzh+cn3ATtZR1rPG3/VsA71fQRx5etnr2FtAZhS
+X-Gm-Gg: AZFdTZeKdijrpzglIj+OZShazHO2dQWckWXyRLwF9F0wlxNsv0rS6EMMZ3eWjR1jTYg
+	1oOA2MqSwpqxtI88MquDLoUQwE8ozU/j8ov6tp07srVWhEiDGNbqdInKu3wUABLIj7bAN4OFQtp
+	oxTa9qPLdwgo/dZ8uXmKBcuGLxJEptnqGDK4waP0MWDL6UWb36Gbrk5zWHoLMDeDlb0q/HNrgVd
+	GgX/DBAwioDbJn70fBwvYZ/zIrEDxP7Ghl7T63tLu4i6kF9rJPB+/CqE3PYhRVjSOywbPPRQeuO
+	xl92iqdkPKaEA5PQ6z7kI6ba0MpkWcRIq3JB8cEIEZufi0u9C5lpv18CVsg0nQOu1rVFP3aIcxt
+	XlFYCBRJ0ble5xu/i3TnU4GoZaFnsCtyixNCcfOXJsJkD5ZwbveoUrOd505kq4qTRLSo0Et0ufX
+	IX8WiLPxBL+mSzgW6gc/ExAfOqNM8OR5Ej/1wsx6TI38K+5RMWxikFUz70BRQFScIkEXD0c91ZI
+	djI8emGjWUP7pov8YH94+yNnR2xZBZyn3/ft01rsICHFGtJnmQcBr/R+lC3g83q6mG75mZZNFF5
+	jWbXYmFhyexD1S4cblqXTllzKFD2SRpgQ5pbxE42uU4CpeC4/Uv6DuCZwu0pjrnM68VaS/srW2y
+	JMqUQzYGxtzqEGZEA9LJlEkiGfrHVc7uV9gHxs1amv4Blge2X/Pv/lQ5geoIuSj9uQsSWa69ADH
+	I0ox9BoX3aCWAko5uiy8uyuK3jJaSTjBFPubn2bK/xBq6s8ktH/g9mtaUKms415cKrLFvLFSD9t
+	zw=
+X-Received: by 2002:aa7:cd6f:0:b0:6cf:c421:42a with SMTP id 4fb4d7f45d1cf-6d26403f242mr6752224a12.5.1798301086265;
+        Sat, 26 Dec 2026 08:04:46 -0800 (PST)
+Received: from Ubuntu.lan (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d01122a70dsm5499008a12.5.2026.12.26.08.04.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 08:04:45 -0800 (PST)
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+To: Alan Stern <stern@rowland.harvard.edu>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>,
+	linux-usb@vger.kernel.org,
+	Christian Brauner <brauner@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	syzbot+22410cdef2f649f80393@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com
-Subject: [PATCH] media: vivid: update bytesperline on capture crop selection
-Date: Sun, 27 Dec 2026 00:03:47 +0800
-Message-Id: <20261226160347.21266-1-26031212468@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	syzkaller-bugs@googlegroups.com,
+	syzbot+da381387152f0dd8bedf@syzkaller.appspotmail.com,
+	syzbot@lists.linux.dev,
+	syzbot@syzkaller.appspotmail.com
+Subject: Re: [PATCH v3] usb: gadget: f_mass_storage: use kern_path() and file_open_root()
+Date: Sat, 26 Dec 2026 17:04:41 +0100
+Message-ID: <20261226160443.3376818-2-krystianmkaniewski@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2cef82d3-5aa4-4d63-aa59-7ac668aa8537@rowland.harvard.edu>
+References: <20261223150726.2436905-2-krystianmkaniewski@gmail.com> <2cef82d3-5aa4-4d63-aa59-7ac668aa8537@rowland.harvard.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,97 +109,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkC2VuNm5S9rVLxHAA--.4560S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxWry8JFykCw4fCF1rtr4rGrg_yoW5uw4fpa
-	s7ta4aka4xJr4jvrsFya1UZF15Wr95tFWxGayfCa4rur98A3y7AFWYkF90yrWUCF1j934U
-	Zw1DArsrC3W8uFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU90b7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Jr0_Gr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28I
-	cVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx
-	0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY
-	1x0262kKe7AKxVWUAVWUtwCY02Avz4vE824l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2
-	zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF
-	4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWU
-	CwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIda
-	VFxhVjvjDU0xZFpf9x07jIwZ7UUUUU=
-X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgUTEWsv1WMcXgAAs1
 
-In vivid_vid_cap_s_selection(), handling V4L2_SEL_TGT_CROP when the
-capture queue is not busy can enlarge dev->fmt_cap_rect.width and
-dev->compose_cap.width without calling tpg_s_bytesperline(). The
-subsequent tpg_s_crop_compose() propagates the wider compose rectangle
-to tpg, while vid_cap_queue_setup() and vid_cap_buf_prepare() still
-compute plane sizes using the stale tpg->bytesperline[]. During
-streaming, tpg_fill_plane_buffer() writes the wider rows with the stale
-stride, triggering a vmalloc-out-of-bounds write in
-tpg_fill_plane_pattern().
+> By the way, do you know why the slow lookup path of filp_open() calls
+> mnt_want_write()?  It can't be specifically because of the O_RDWR
+> setting, since file_open_root() doesn't call mnt_want_write() even
+> though it gets the same O_RDWR flag.
+>
+> And if you don't know the answer, can you suggest someone else to ask?
 
-Raise each buffer plane's bytesperline via tpg_s_bytesperline() after
-updating dev->fmt_cap_rect in V4L2_SEL_TGT_CROP when it is smaller than
-the minimum required for the new width, while preserving larger custom
-bytesperline values.
+From what I understand, O_RDWR does trigger mnt_want_write(), but only
+after the open path enters lookup_open().
 
-Fixes: ef834f7836ec ("[media] vivid: add the video capture and output parts")
-Reported-by: syzbot+22410cdef2f649f80393@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=22410cdef2f649f80393
-Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
----
- drivers/media/test-drivers/vivid/vivid-vid-cap.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+filp_open() has to look up the last part of the path. If that lookup
+uses the slow path, it enters lookup_open(), which calls
+mnt_want_write() before checking whether the filesystem's
+->atomic_open() will be used.
 
-diff --git a/drivers/media/test-drivers/vivid/vivid-vid-cap.c b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-index 147af0f9b077..f4d1e8556c6d 100644
---- a/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-+++ b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
-@@ -932,6 +932,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 	struct v4l2_rect *crop = &dev->crop_cap;
- 	struct v4l2_rect *compose = &dev->compose_cap;
- 	unsigned factor = V4L2_FIELD_HAS_T_OR_B(dev->field_cap) ? 2 : 1;
-+	unsigned int p;
- 	int ret;
- 
- 	if (!dev->has_crop_cap && !dev->has_compose_cap)
-@@ -978,7 +979,6 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 			}
- 			v4l2_rect_map_inside(compose, &fmt);
- 			dev->fmt_cap_rect = fmt;
--			tpg_s_buf_height(&dev->tpg, fmt.height);
- 		} else if (dev->has_compose_cap) {
- 			struct v4l2_rect fmt = dev->fmt_cap_rect;
- 
-@@ -987,8 +987,7 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 			if (!v4l2_rect_same_size(&dev->fmt_cap_rect, &fmt) &&
- 			    vb2_is_busy(&dev->vb_vid_cap_q))
- 				return -EBUSY;
- 			dev->fmt_cap_rect = fmt;
--			tpg_s_buf_height(&dev->tpg, fmt.height);
- 			v4l2_rect_set_size_to(compose, &s->r);
- 			v4l2_rect_map_inside(compose, &dev->fmt_cap_rect);
- 		} else {
-@@ -997,9 +996,17 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
- 			v4l2_rect_set_size_to(&dev->fmt_cap_rect, &s->r);
- 			v4l2_rect_set_size_to(compose, &s->r);
- 			v4l2_rect_map_inside(compose, &dev->fmt_cap_rect);
--			tpg_s_buf_height(&dev->tpg, dev->fmt_cap_rect.height);
-+		}
-+		tpg_s_buf_height(&dev->tpg, dev->fmt_cap_rect.height);
-+		for (p = 0; p < tpg_g_buffers(&dev->tpg); p++) {
-+			unsigned int min_bpl =
-+				(dev->fmt_cap_rect.width *
-+				 dev->fmt_cap->bit_depth[p]) >> 3;
-+
-+			if (tpg_g_bytesperline(&dev->tpg, p) < min_bpl)
-+				tpg_s_bytesperline(&dev->tpg, p, min_bpl);
- 		}
- 		s->r.top *= factor;
- 		s->r.height *= factor;
- 		*crop = s->r;
- 		break;
--- 
-2.34.1
+In this patch, kern_path() resolves the full path first.
+file_open_root() is then called with that path and an empty name. There
+is no last part left to look up, so lookup_open() and its
+mnt_want_write() call are skipped.
 
+It seems to me that the temporary writer is needed for creating or
+truncating a file, or for ->atomic_open(). For a plain O_RDWR lookup on
+a filesystem without ->atomic_open(), this may be more locking than
+needed.
+
+I am still quite new to contributing to the Linux kernel upstream, so I
+am not sure who would be the best person to ask. Al Viro authored commit
+64894cf84327 ("simplify lookup_open()/atomic_open() - do the temporary
+mnt_want_write() early"), which moved this call earlier in the slow
+lookup path. He may be the right person to ask.
