@@ -1,106 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798315059;
-	b=m4P/wJrCOnvm6+Olqg1c27e31r80cVlUSHaymaaXqdnhVymK5EIkXRYz8j6nIWfOjHb/
-	 m5jIvT3nkVYp4Q6yuhB4PxyW52E0cQBTr5BfIISKmKeNNRLSkOkN+5K0bbHtyKNRz1ZSa
-	 big6CKYG0R4ZlERTB/RYwlN8xv9XpYqAm3y6fkoPjeIqFHebBx0qa9Wk17VXE9d/jn3eX
-	 0/OIsDMONEABDFmH4sjx2PIVa9EAnbJus/huIauKqmgc8NTfkF+Dt62KNbmOuvMTyUUtV
-	 s7R+NM+o2fI6B4NLf2wE0vuFPodJGxNsjkyHNDO4eizK49ta6j6i3vqqDulH6ZDVRhg==
+	t=1798315595;
+	b=x/RhnCOXeCYSh9EhS6gAMtYVGZKgLtNDe3qCbthSOE+0n4XT6IXf4Ye8vCBEJ9TBM+G8
+	 2SBaBn6nF5/YhLVWmkqmquQd25FzhGuvpKUcAJ2om4BhXUUJDNjFCJs55cSV25JtNRIax
+	 5nZu6s6biy4wsCCFwh1Efju7lbPloEuLQmhI87vpWbBsXwmGe4amX1ektlsP+f63hnaI4
+	 +1BtsSSUr/AY88VPf3tFBw44JepV2NoKHfKplooy05yI+M4w5Y/IkhbTeosBCz+f1mOdS
+	 UuQOwV4b4VGFWqfW7DeNCSBWrBYyDJO7m+rCdJXY6inkRSeNY1RMy8HLSzIUoWES4Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798315059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798315595;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZwlfIYFVdzhjhAPUp2HUU7QkuUX+izWG1FaVdNy/0sQ=;
-	b=18fkA9cr39f5yBTlRHRjbJHed+nVgtFo/ZVRSstAmkEVh2QZaBW5ux7Q0ehk+ZoBuGNj
-	 Q4LA+NEyeVKrTvK2QyPENw0NYqswsZoDg03P5yw0jPF2jF6QdSojgA/6EFBcxyWgehrm7
-	 1P/t2qXSVI+hcWwDl8WDisL4vnNiirzIm/72PQ89NO20Nt1XJl4QTDmIU53InfM3gBjyl
-	 VSuRbDtru3/9+n/pRwygx7Y+bf4Fv4fq0bSP7Rye48vi8wdNeNNYp5a+KblpCbTvofZwQ
-	 F42XyX3Q7vB7+y/FTemtga2e6W2IOzX8ELMolfXnkmTt/D4BcPMTQ63puwdfnydl8PQ==
+	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=pDBc0GVQ1mLS/Hb4JlCX6A0/qpT5R/TO6hgo3SS1+IY=;
+	b=0mFhsRoDYr5f9L/W+q3qETwetfs1GKjTNV/yPQlJrFUEa42PWr/dDetgqm+jiyXNw/3q
+	 FROz0wQJQ1WO71Irq97eVPMLnskMDclOdD/u3K/6iD+aheZNLwt9VGVjcU+r6Io+oXniL
+	 VtNEYzjPczvSByFOD7t3sQ3Q1Q/IDiDqWBYw7cpgJKZTaXlCn8dUROWdrYYW2RKJvyIvM
+	 JMmJrDrCa5Mwl34wXFd65vv5e5MVun/Z/WTMcbRC5xi2u4cUgorg/G2FnVn0ANxXCPyxp
+	 nN4fs71NsS07S7kYNc5IiefvzWHeqPsNvmcc7YEIAFs40QiD4uz3qkE8RbIclQ4CELA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qu4xNEA1;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OZOgfL6u;
+	arc=none smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F5E606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 19:57:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21F5E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79799606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:06:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79799606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qu4xNEA1
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c59a3761303so650103266b.3
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:57:38 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OZOgfL6u
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6d9f4089debso1118401a12.3
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:06:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798315057; x=1798919857; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1798315593; x=1798920393; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:content-type
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZwlfIYFVdzhjhAPUp2HUU7QkuUX+izWG1FaVdNy/0sQ=;
-        b=Qu4xNEA16+NiBzFLkNMnltwGJggCdczgIlaN4ehYAhKDShEB0c8ZXFdd16LZtPOHPp
-         PiyRD+rJ5qsVw3xzm8UTFfUrBh8KRenFfO9Ks/bOi4WYluXcY8cL7f1BrwYXWYWcf198
-         MyBX8AhTgKSkMyD7JEorDoHR7qQAeR5KFw8IXajeicDZZjOu0KXy0axDTvRshHRzm5Oi
-         u2YbmLisUI0hIQX9FmsmrNjcOfmxuQi6lQ4qG2ujF2gyPM+wuFWObFdt5VlpHHlX/sHA
-         lYl99flR5rNW2UzeIM2N5Xb8JcXGjS4X0Rm5lM7EnE/eQczT8GoHAUuuiN1kHCLFyuc8
-         unbQ==
+        bh=pDBc0GVQ1mLS/Hb4JlCX6A0/qpT5R/TO6hgo3SS1+IY=;
+        b=OZOgfL6u3ctvtr30X5huggW8ZpWWtV/rNKxDy2RhOCfAZ3Yuk+jdgngd59GXJagMnT
+         4683x+pu4qP7XTQNJJh2W6VzvYGfHavJ28L4fv8jAz3BvMSLXdr5lFaJBYC89dAUQABF
+         NDvEAT0y9pFnfCrZu9R32pXKFElbnr4VsozAD0yxwRDNRcrsMKuDjkzxvPc5kbye0Kjg
+         jALiDggBSL1ebk2PIJbc+WZWs+DQCCnPnDIZsB2QdIYOYUOSI9K23V40BeM16B+zwRZF
+         d8/fvYeUfHH92ehPgQjjZMgUS9kNfVRCTc3ojqHKcs9YQwKeDdD3/mquf99YlCZyH127
+         Gu1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798315057; x=1798919857;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZwlfIYFVdzhjhAPUp2HUU7QkuUX+izWG1FaVdNy/0sQ=;
-        b=inBLpdm3DHjelqsWeCmenNNQjGEFi7DkKyiQk/k1n2zOsvQ2eVPc0+mZL6Oc5eFbed
-         had15EC42Csywqf2E30OPN0lsd21eZkCKqptv/YsSKq7lBX7jAhrhIgyZDT5Omeb87l4
-         lVmdeu6kpUSrI/3eD/kgPJShnNRVWaSMNH62sAh9fVJVh1lHapopJZyPsKu50sGlAkOV
-         LfRY4gSei5hGbj8bXKd+/eiJklborVssH/7EcczW1XpBrt+04Ew5FrEC5GsdLojgdnNw
-         BOwHCv8Fr7ZjVoUe3ul5IaVBz2qcYJUwPkasauO/nnSsJFbPRZqkt3fTRgO6YIpBwYOy
-         u6hQ==
-X-Forwarded-Encrypted: i=1; AL+hErESgq0TxmwHb2sZsm5jdXzPt4MoT9+EVOzDzV+45ohSrKcz8mFm5Iple9ie7X5YRs7iw2fYnSDPy3g/9QI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG98JsA2Aax4Ts8xHT7guZOBKP+JpygFU38Z5UgYW9mTI2rqhYc
-	+71d1eEmIMSM7EwQLbEgiwPgE/FemdzukwSm2l7FC+tUMr4rHxwru9lK
-X-Gm-Gg: AZFdTZd0V16MUaN/nBk75GTCGt6ULHU+VmUsQbtP3iHEqd1Ql7AHqdZ3BosFYWz7flx
-	ely0ubZM07adlxF+a8D0LLNixvs/97SWQJjxsME9qqAI0KufyKx63eJzVqdue3hu/Bsl2KhwCmA
-	ZjQeXKtjThOtUDfaE5TTf9jcA8vREjpACco0R4IV/XEsQG7hWyVUD16XMCeXxb6+ewEG+Rdtqzq
-	ED1nmaUMV5E36esfvDyuc+D3IIGzum0kB8moBZ0qeSjPLKSDKDOw0F9lPf9DiOK8+Z0GAWmzPKZ
-	Fk8iScn9reZIaPOnBEIPH3kIDgL5vx4eOBdFjSJBYQElFbpBPTw8xN3qjkbkTcNU5BE20sJ3Alu
-	7N5HvJ2CL3FS4FMonhVKJthBKA1KgxWFioUDCLXRTlT1epiyr6JH++NCGhsMlHDV50A0xs0q7/x
-	D3RVKFTWxTu5RBCWYqZC7uIxcbnqu0gK+0Plso+c6Foh8fUqVGMOpdgA1faNmj36jCeBQ71zeN1
-	utK+zNvnaAQKgiaPqpT2ZJRoL3WRFpjFrHJG9XaRGrI98irdLlbsMTPmm0riajdi6qe1naeyuEB
-	jPq10GgFw+HygASttjcpuT6pgFtETCnjgmQ2rOQYwQ8QvEaRvvOO2p6h+BIAEgNqKCyb7GPbGfz
-	Y9z8jSIgeo/biJw==
-X-Received: by 2002:a17:907:9605:b0:c52:701c:eab3 with SMTP id a640c23a62f3a-c59ea82da53mr849390966b.43.1798315057211;
-        Sat, 26 Dec 2026 11:57:37 -0800 (PST)
-Received: from localhost.localdomain ([195.155.170.199])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a438e2fsm627920866b.5.2026.12.26.11.57.32
+        d=1e100.net; s=20260707; t=1798315593; x=1798920393;
+        h=content-transfer-encoding:mime-version:message-id:date:content-type
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pDBc0GVQ1mLS/Hb4JlCX6A0/qpT5R/TO6hgo3SS1+IY=;
+        b=rjTqwOUrOlVvn7n4XVjLLgWObUdCv+zkXTspA3F7T3Lbn6p/CjlGbL9rsOk6Gqisyw
+         NDePMPVr0rxopwvGuPxjZB1KM9nbAnHBw/UNSzP4djeXBFFSeLbeSd3XTzJWwg3/6sPN
+         zm7mae+LFYcm1mM0104RVNRTA0f5G0TtTw2mqHJP03Vja7ASKPVf9/zTgp6kcTcm2z46
+         ah59DY/yFPDc37OjCTKlfxbIGruOEdnk8CPLPVnEaZQ3AbIGBEyu26TUmPPKl7Wqxsq0
+         Ssse19xR2F5GWXRSET2CS9PZ/HCM7TDflyYU51zJhESi7YU/4NfgmXVuaO7dDZ4NEHcE
+         DBEw==
+X-Forwarded-Encrypted: i=1; AL+hErFa4xkRyHMK0usdfgucggbuTLRwmAtNfmGrCsRZmmxZKsguoSomabIvahklSSo/fmw7a0tJygwvrzsIuEk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uENtX3sZYr38aSEREhxCVpOVfhRrfacvH2Q49Xv4g6F6l4S+7RD
+	AUmDyxd3vtF49lWup1quD3u0TKvOo5n+tmUg/s1xH4DLJw9fPUg74bJFmqwvEjI0Rw==
+X-Gm-Gg: AZFdTZf7M+IlHILSs9RqfMkFm9p16A+8I0wG42qbQ8vjHCx8JAbspuydwEtB+SOL4Gz
+	zeanEaEXWIfNmwqgeZBFGUV7KBIjaqubKsEN6f0gwCVaxOjJFtdGLpOhmpgbszMYjzSGiAHFMqq
+	Lg8pbRs1KdFOly61jfXTd/vTywpdsS7JAbnzkLYCl+xktjptYSfXJPq6kxhOzgLRecfj37RSp9f
+	EnlLmZdhLRYevAPaty6TwPTD9hUvo12Y3GHaVMW0VyqLI7CLnWhyh9um/FlKeKSsKZOa4KI2CXa
+	0MDPa1gXbRwwlpKuA9A7CCfpag2wEwrnmwOIml8rE6tyg5XTTBXb8k1VhzWXK9pXbfnRxKetxU/
+	eFedoNMtYZgf5uVxPULPpKOEHVdWe6f/3bk8I/vtzOF5+KRpNB3h5fXPkb5Y0Y5+OP6w2GFEAuV
+	GAQIr71LlVJdGb7Tk2vs2Tyy9wYahIJh1XZ7RUpEFTduVRM+A6oO8hFgnTXsqbBAkJOew1k2oE2
+	6JcK2GDMuMPX+vVL/4GPRXYjl1WcwKhEZqcAL+eUWd7u+9mougLSa+bA7vzIAJiw/oNXJaTE8+J
+	sarpSHBkgyb8Vz+4u6g1DpB/7lEB4UOjqkQ/UdVMIuyEUfI1TwqQNBjsxUs/r0zIHK3yVU5lpk2
+	zmG193IqyQVCy0iNQsINhSMf29bPV2/Y2o16+f5fEOsnqaalmb1BZel9b20EI53rwD1VYE2lqCY
+	pLOhedOBLyh9cxdGCcg/S30TbAQZoB2pmbhjYPWd7cNcGlCvTgWF8xlFfMh8vGVm1dHFvAnfy62
+	tW5aqTDPOUouJ4NmSGvsZorrfXEyJhuC5/MVDLBrHssdB7amfbBaWMj36pxRoJO+sSSLHsSJ7EJ
+	cYJBo2vrrJ1paz+YlMEZl5b6LCeNlq0Ll3b0jFlZ/VcjMmfahQVIDNXsu4eEBsrDnsR2tqkxy06
+	M
+X-Received: by 2002:a05:6402:1ece:b0:6d0:b84e:2dd2 with SMTP id 4fb4d7f45d1cf-6d2fff908a4mr8571381a12.33.1798315592732;
+        Sat, 26 Dec 2026 12:06:32 -0800 (PST)
+Received: from [127.0.1.1] (p200300f247324800dea632fffe500eda.dip0.t-ipconnect.de. [2003:f2:4732:4800:dea6:32ff:fe50:eda])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2f20eaff2sm4584347a12.31.2026.12.26.12.06.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 11:57:35 -0800 (PST)
-From: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>,
-	Sam Protsenko <joe.skb7@gmail.com>,
-	Alexey Klimov <alexey.klimov@linaro.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] clk: samsung: exynos850: keep APM RTC PCLK always on
-Date: Sat, 26 Dec 2026 22:57:31 +0300
-Message-ID: <20261226195731.2164182-2-tadilhusrev@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <ed714090-fec9-48f2-9e17-545ffd33d962@kernel.org>
-References: <20261224-clk-exynos850-rtc-pclk-v3-1-3100b968f26c@gmail.com> <ed714090-fec9-48f2-9e17-545ffd33d962@kernel.org>
+        Sat, 26 Dec 2026 12:06:31 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Lachlan Hodges <lachlan.hodges@morsemicro.com>
+Cc: jjohnson@kernel.org, linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, ath12k@lists.infradead.org, linux-kernel@vger.kernel.org, quic_msinada@quicinc.com, sven@narfation.org, quic_murugana@quicinc.com, slakkavalli@datto.com, karthikeyan.periyasamy@oss.qualcomm.com, quic_rgnanase@quicinc.com, kvalo@kernel.org, quic_mpubbise@quicinc.com, quic_pradeepc@quicinc.com, quic_jouni@quicinc.com, quic_vnaralas@quicinc.com, quic_rdevanat@quicinc.com, quic_sidhanta@quicinc.com, vasanthakumar.thiagarajan@oss.qualcomm.com, sriram.ramachandran@oss.qualcomm.com, baochen.qiang@oss.qualcomm.com, gsustek@gmail.com, john@phrozen.org
+Subject: Re: [PATCH ath-next RESEND 00/12] wifi: ath11k, ath12k: HTT statistics fixes
+In-Reply-To: <p3szpysmmd2cwvlwzbb5s7tocpfvhsbotofcwddweou36qvq2e@rgymlhjewe5t>
+References: <cover.1798028779.git.julius@bairaktaris.de> <p3szpysmmd2cwvlwzbb5s7tocpfvhsbotofcwddweou36qvq2e@rgymlhjewe5t>
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 26 Dec 2026 21:06:23 +0100
+Message-ID: <20261224-00-lachlan-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,40 +102,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 25/12/2026 08:39, Krzysztof Kozlowski wrote:
-> So maybe clock should be taken by APM/ACPM device? Does the firmware
-> operate/needs the clock regardless of kernel driver?
+Hi Lachlan,
 
-Yes -- the firmware needs it regardless of any kernel driver. The APM is
-a separate always-on microcontroller; it reads RTC CURTICCNT over APB
-from its own power-sequencing handler, which runs on coprocessor
-(WLBT/GNSS/CP/CHUB) power-up independently of the AP -- before any Linux
-driver has probed, and while the AP is suspended. The consumer is not a
-Linux device.
+> You currently have 264 pending patches on patchwork, and 150 have been
+> sent in the last ~2 days. [...] I would suggest slowing down, nobody can
+> review at the rate you are posting and you are spamming the list
+> daily at this point.
 
-There is already a Linux node wired to this exact gate: the RTC
-(rtc@11a30000, clocks = <&cmu_apm CLK_GOUT_RTC_PCLK>). But it is
-status = "disabled" in exynos850.dtsi, so in a default config nothing
-claims the clock and clk_disable_unused() turns it off -- at which point
-the firmware's APB read stalls and the SoC warm-resets. Leaning on a
-board happening to enable the RTC to keep a firmware-critical gate alive
-is fragile: the firmware needs it whether or not Linux uses the RTC.
+Some background on where they come from: I maintain an OpenWrt fork,
+ppe-nss [1], for Qualcomm IPQ807x routers. The fixes and improvements
+that come out of that work I send upstream instead of keeping them in
+the fork.
 
-Modelling it on the ACPM driver instead does not really fit either. The
-Linux ACPM support (drivers/firmware/samsung/exynos-acpm.c and its pmic/
-tmu/dvfs clients) is the message transport to the firmware; it does not
-own CMU_APM gates, and tying this gate to its probe would reintroduce
-the same probe-order and AP-suspend gaps -- the firmware's RTC read is
-internal to the APM and is not driven by any ACPM message from Linux.
+The new series of the last two days came out of adding AP_VLAN support
+to ath11k:
 
-So this is the case CLK_IS_CRITICAL is meant for: an essential clock
-with no manageable Linux consumer. It is also how the two neighbouring
-APM gates in the same table are already handled -- gout_i3c_pclk and
-gout_pmu_alive_pclk are both CLK_IS_CRITICAL for the same
-firmware-owns-it reason. This patch just brings gout_rtc_pclk in line
-with them.
+- the feature itself: "wifi: ath11k: support AP_VLAN, and encapsulation
+offload beyond it" and "wifi: mac80211: hardware group keys for AP_VLAN
+interfaces"
+- bugs I found while working on it: "RX fixes, part 2", "HTT statistics
+fixes", "monitor mode fixes and filter flags", "capability fixes",
+"channel switch, radar and cooling device fixes", "keep settings over a
+firmware restart" and "wifi: cfg80211: fix the per-TID rate and a
+background CAC race"
 
-Thanks,
-Adil
+Most of the others are new versions of series that were already on the
+list. Answering Sashiko accounts for a lot of that traffic.
+
+To shorten the queue I am withdrawing about 80 of the pending patches
+today.
+
+I know that this is a lot to review, and nobody needs to look at it over
+the holidays.
+
+[1] https://github.com/JuliusBairaktaris/openwrt-ppe-nss
+
+Julius
