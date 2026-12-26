@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798286170;
-	b=eCMaYGL7ca9bl/Ou5637/Gfu3fia+HlQAmdEyzqm/Rv8abjWz8A6f8R9bIDD9b0hIhC3
-	 8I4uIzG1OS3lHbiakNV4WWtT7vmbcujhgo8qWXQLoMJWPBJTTnAgroL2YBICueO6kAYsp
-	 wte72lDwUTvmxFFvrrjAPxm+0uQBGv0VZSTSR3D1TYeGgRwUas6TDbX2w5BaAI3KDkhf0
-	 kgzXmUyW3I5lvswuulXFWOohC2nsktTIIdPmKpykxCki9N24vkbRDDDx5qoXYBKf5bHqg
-	 eqkv9cAFDcWF0onRff5GrtJN3gLpitlurDbCkkJbjRcuD7TKjhnGSxgRoJGGbq8h8qQ==
+	t=1798286175;
+	b=VfBmBneJxY0lmT4z57kkFfb8OES6ZLbpnq1KpKT+aojtBongTjhJrlWR88MIc+L/5sSm
+	 K1UXNksz63glWwt3R42Rpa0RCrMy66CMHoxZ2sGlsyUJpxxFNJq42bwafGb/dxxpsYeq7
+	 qK1Yy5MRh4B70WUkmUxtGyteKiZHJjA4gl5TObc7jv6+nDzfmL2fb/dsFrN59bfePVIcF
+	 Z9F0BvJWFZSdggx/E+HxmYa0nGTzxepeCboOlAOPJ1V0KrS06MEjsNGPlHH6lmwYWKfNU
+	 VaM88j7NNt/1jw5NjqyJ+o4mDTxF/fZp/92uZKITAuflhBjepGMD/aH16+WXA81iEQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798286170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798286175;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=UFo4dvrw1q5ekhMDddqG8yn48wiZ7HygDpiWEIQSvQc=;
-	b=hrJjk3homMi6Ud7Eva3AXTPo6G23H1VpwexQAoq9O0In1VtyYDhVRdrBDWv/R4+v7/lq
-	 EU5OlyX+yhO1i457ybQE2oAFyrVNYcQ82px5/qbSHFELYQJ7KrKnT/1l/1p603ODgpbVD
-	 a4AdJgTFxdQXxtPfBhtS0qd4CuvxntY5BuWi/YaHO7hUHksAkNbyhLiAyrmTkTCwtfXiL
-	 Ug4UtJsCHepOGWvGiCvYonkq9RRXBILVmbhrEL2g/29IkvDjJ8/saWbXOdLukZkEZ1tY8
-	 EkK9BfKTbAy7J/pJTP3uWy21Y3EPaNRJ2CioUBugtJVccNXjDmdrfW00c0MoJryIoOQ==
+	bh=t79tR03IPKjyJEjFAt+KOFYmpGkdXVMNuTadqYSSp0w=;
+	b=dtWk+ii2/2RbtQpjv4Q80ahDGAoi6Y9i9GZlfcvv03f9ztPA1uquDfIlyG4d+dNTFWm2
+	 WVZRBzbBYcUZwz7otOXGwkBjlQ5HxSirOxCEp7FiIH8nxerzNzjqrICIdjR/QIZx1VXTW
+	 NIRuzL1Ph5+WiBHfAT9B+YY5c3GHZ/S4qdzp9P/9qw2vKxvikbe6BL8g0cnl2jNCIduHm
+	 3fGXp9YCuyHm7hiXdNxLW19SlvTJPD9kwThsvBYt2O3SkOs96BVaLNqKhD38KEgfEYJUk
+	 XqQmNFNp3XUShpwcA9CJ6LyqaQXDKLgmjFK1Jc2kKhBOZd+KD2gSjLcOrX1a56/ue8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MPocbKYN;
-	arc=none smtp.remote-ip=95.215.58.36
-Received: from out-36.mta1.migadu.com (out-36.mta1.migadu.com [95.215.58.36])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AEN9pTYG;
+	arc=none smtp.remote-ip=95.215.58.43
+Received: from out-43.mta1.migadu.com (out-43.mta1.migadu.com [95.215.58.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F6B606A322
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:56:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16F6B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890C7606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:56:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 890C7606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MPocbKYN
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AEN9pTYG
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=LpD3cW5pNv9tvBuIkCDhA9DmH2LREiCX4mhF0iTNPkA=;
+DKIM-Signature: a=rsa-sha256; bh=DwiOAF0VjnbClZFzovYW4JYcbQk1MMAQPewLlNqPW+I=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798286167; v=1; x=1798890967;
- b=MPocbKYNm+QP3IooZtVBt/OcKm2y6V0bQa9yd1/WiBD1DfNs3Zn/EwGDZX8o5oOXOBfelo+s
- sKzoremFj/k8V5LvwhIC9GjkktLFGvuPcSlqKQ42JgCm9HDl74VSljDYb6VUtThuCq8TYEiYJBo
- FINeC//+DdCKgc9891buCxRg=
+ t=1798286172; v=1; x=1798890972;
+ b=AEN9pTYGhcegDVyK6EsYO48l+0uDUur6gBCXzuNERYhR9bLbtDL2l9+q3z1fKxr/kKf1SR56
+ I7x1ueiLTMtPwaBvzI2mn3RmI5zjCxwDp24nJ2loOonUwYeZTJUDjXc0acO3A8NA3D44pA6MSia
+ /8+H8EYieR0o5F2daHwRs/uE=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9a1aac45410dc0eb;
-	Sat, 26 Dec 2026 11:56:07 +0000
-X-Mizu-Trace-ID: 9a1aac45410dc0eb
+Received: by smtp.migadu.com with ESMTPS id da8d598eb7dd8bce;
+	Sat, 26 Dec 2026 11:56:12 +0000
+X-Mizu-Trace-ID: da8d598eb7dd8bce
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: jpoimboe@kernel.org,
@@ -57,9 +57,9 @@ Cc: peterz@infradead.org,
 	guodongtai@kylinos.cn,
 	live-patching@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 4/6] objtool/klp: Add test for mixed arm64 BTI offsets
-Date: Sat, 26 Dec 2026 03:55:21 -0800
-Message-ID: <20261226115523.224712-5-dongtai.guo@linux.dev>
+Subject: [PATCH v3 5/6] objtool/klp: Add test for a function made notrace on arm64
+Date: Sat, 26 Dec 2026 03:55:22 -0800
+Message-ID: <20261226115523.224712-6-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261226115523.224712-1-dongtai.guo@linux.dev>
 References: <20261226115523.224712-1-dongtai.guo@linux.dev>
@@ -76,50 +76,40 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-With BTI and without CALL_OPS, PFE offsets can differ within an arm64
-object: +4 in a global caller which starts with BTI C, and 0 in a static
-helper without it.
+With CALL_OPS, the PFE entry is 8 bytes before the function.  Making the
+only function in an object notrace leaves the patched object without any
+PFE entries, so the offset has to come from the original object.
 
-Either entry can come first, depending on the compiler.  Change both
-functions, and check that klp diff accepts them and keeps the PFE
-relocations at caller + 4 and helper + 0.
+Check that klp diff still finds the original function's call site and
+accepts the change.
 
-Verified that restoring the old convert_pfe_reloc() makes the test fail,
-as only one of the two PFE relocations is kept.
+Verified that skipping read_pfe_offset() on the original object makes the
+test fail with "no ftrace call site, can't patch".
 
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- .../tests/arm64/fixtures/pfe_mixed_bti.c      | 26 +++++++++++++
- .../objtool/tests/arm64/test-pfe-mixed-bti.sh | 37 +++++++++++++++++++
- 2 files changed, 63 insertions(+)
- create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_mixed_bti.c
- create mode 100755 tools/objtool/tests/arm64/test-pfe-mixed-bti.sh
+ .../tests/arm64/fixtures/pfe_notrace.c        | 17 +++++++++++
+ tools/objtool/tests/arm64/test-pfe-notrace.sh | 29 +++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_notrace.c
+ create mode 100755 tools/objtool/tests/arm64/test-pfe-notrace.sh
 
-diff --git a/tools/objtool/tests/arm64/fixtures/pfe_mixed_bti.c b/tools/objtool/tests/arm64/fixtures/pfe_mixed_bti.c
+diff --git a/tools/objtool/tests/arm64/fixtures/pfe_notrace.c b/tools/objtool/tests/arm64/fixtures/pfe_notrace.c
 new file mode 100644
-index 000000000000..e0277fcd259c
+index 000000000000..318cf9ac58b2
 --- /dev/null
-+++ b/tools/objtool/tests/arm64/fixtures/pfe_mixed_bti.c
-@@ -0,0 +1,26 @@
++++ b/tools/objtool/tests/arm64/fixtures/pfe_notrace.c
+@@ -0,0 +1,17 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
 +static const char __modinfo[]
 +	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=vmlinux";
 +
-+static int helper(int x);
-+
-+/* The externally visible caller gets BTI C. */
-+int caller(int x)
-+{
++/* Match notrace with CC_USING_PATCHABLE_FUNCTION_ENTRY. */
 +#ifdef PATCHED
-+	return helper(x) + 2;
-+#else
-+	return helper(x) + 1;
++__attribute__((patchable_function_entry(0, 0)))
 +#endif
-+}
-+
-+/* Keep a direct call so the compiler can omit BTI C on the local function. */
-+static __attribute__((noinline)) int helper(int x)
++int target(int x)
 +{
 +#ifdef PATCHED
 +	return x + 2;
@@ -127,49 +117,41 @@ index 000000000000..e0277fcd259c
 +	return x + 1;
 +#endif
 +}
-diff --git a/tools/objtool/tests/arm64/test-pfe-mixed-bti.sh b/tools/objtool/tests/arm64/test-pfe-mixed-bti.sh
+diff --git a/tools/objtool/tests/arm64/test-pfe-notrace.sh b/tools/objtool/tests/arm64/test-pfe-notrace.sh
 new file mode 100755
-index 000000000000..53f3cff12991
+index 000000000000..156a898bb2cb
 --- /dev/null
-+++ b/tools/objtool/tests/arm64/test-pfe-mixed-bti.sh
-@@ -0,0 +1,37 @@
++++ b/tools/objtool/tests/arm64/test-pfe-notrace.sh
+@@ -0,0 +1,29 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +#
-+# CONFIG_ARM64_BTI_KERNEL without CALL_OPS: PFE offsets can differ within
-+# an object.  The caller starts with BTI C, so its entry is at +4; the
-+# static helper has no BTI C, so its entry is at 0.  Change both, as the
-+# compiler decides which entry comes first: each must be accepted as
-+# traceable and keep its own PFE offset in the output.
++# CONFIG_DYNAMIC_FTRACE_WITH_CALL_OPS puts the original PFE entry eight
++# bytes before target.  Making the only function notrace leaves no PFE
++# entry in patched.o from which to infer that offset.  The original
++# function still has a call site for livepatch to redirect.
 +
 +. "$(dirname "$0")/../lib.sh"
 +
 +setup
-+cc_supports -mbranch-protection=bti || probe_skip "compiler lacks BTI support"
-+build_pair pfe_mixed_bti.c -mbranch-protection=bti -fpatchable-function-entry=2
++build_pair pfe_notrace.c -fpatchable-function-entry=4,2
 +
-+assert_input_section __patchable_function_entries
-+for obj in "$orig_obj" "$patched_obj"; do
-+	entries="$(in_relocs "$obj" | awk '/\.rela__patchable_function_entries/,/^$/ {
-+		if ($3 == "R_AARCH64_ABS64") print $5, $6, $7
-+	}' | sort)"
-+	[ "$entries" = $'.text.caller + 4\n.text.helper + 0' ] ||
-+		probe_skip "$obj lacks the required +4 and +0 PFE layout"
-+done
++assert_input_symbol target
++in_symbols "$orig_obj" |
++	awk '$4 == "FUNC" && $8 == "target" && $2 ~ /^0*8$/' | grep -q . ||
++	fail "original target does not start at offset 8"
++in_relocs "$orig_obj" | awk '/\.rela__patchable_function_entries/,/^$/ {
++	if ($3 == "R_AARCH64_ABS64" && $5 == ".text.target" && $7 == "0") print
++}' | grep -q . || fail "missing PFE entry at .text.target + 0"
++has_input_section "$patched_obj" __patchable_function_entries &&
++	fail "patched object still has a PFE section"
 +
-+assert_checksum_differs caller
-+assert_checksum_differs helper
++assert_checksum_differs target
 +run_diff
-+assert_patched caller
-+assert_patched helper
-+assert_reloc_count __patchable_function_entries 2
-+for entry in "caller + 4" "helper + 0"; do
-+	section_relocs __patchable_function_entries |
-+		awk -v e="$entry" '$5 " " $6 " " $7 == e' | grep -q . ||
-+		fail "expected a PFE relocation to $entry"
-+done
++assert_patched target
++assert_no_section __patchable_function_entries
 +
-+pass "functions with and without BTI C keep their own PFE offsets"
++pass "original CALL_OPS function can be replaced by a notrace function"
 -- 
 2.53.0
 
