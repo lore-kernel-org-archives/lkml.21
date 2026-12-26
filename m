@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285653;
-	b=h065b+FS6JKgwPr5iJISwvr8NqVqxNvCPaGBiZQfo1BiAwku/z8P4mvRqka5m5cMxRHT
-	 4KCP4+QBchgyBqCi8rvRb4+Gm1kXTkaJSGeJ8ss8021o3PSpVCKAzIi+KGmpEd2iONIci
-	 wFaqvq6mpTSTYHmWSW5tIAWuef7QMKSjJe7ddCCPigsQ71yzsyjr1h20esBSdBJC0LRaJ
-	 yjIN+aducbahNNeIR6t6UYljxAbtfHLv+857AZ6B16UamCv9/sPCFA2Hxlu10oSbbNi+n
-	 9XFAmIsR0Ow6BnVUEYmKjJZNg3zW+ni6GZUNLdGaCSO4j/log6U0+cTSqzRLH1U7eUA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285653;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/s0t40xkNNFH1v3z/ehUTukI/WzshFSL54lZLo2WiCI=;
-	b=KLvr5Lepu5GfzC1Uj5dKFOZoUjPJJL+DyYWsQ0abo6qb/T+7WzKbSZfBvB8hCD3AnxDM
-	 eDiw7ck1FqCaRE6OUx6LD87orgM+2iCPTcVOLPuWSWStyEdTDf92E+NFh2C+65yrJ7fD4
-	 RyywOEMKUjVLC6dReTRu9PoXSQVLWSz9rxz8zZBbHOglH5WjynOoFqppRVN9jDCu10W2a
-	 cFquEM61RJXiFA6gPuoSqLHMl8hCP4yWX1+649wLbPDLv3JMdA+rUM9MGZNSW3ZlCbWzX
-	 aEnECajT46N8Dd6A6IKW+mcai88X5DwQaBCnN7mzIdXkMm1DnxkXmm9nsjf1Wmitzow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF+g9vD2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 681E5606A322;
-	Sat, 26 Dec 2026 11:47:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF+g9vD2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285653;
-	b=lbLlQRf5qWOSzzLYf6jd35u5cE2sDt/TR4W0VJ2BSiIgP+6VNe2yn1TjsAkk/ZeJXHR6
-	 5zImXzGtZszcDhYQY0iwcrNsiEsaHFZCN5hUqfxk+ftejoE0Oj73G+8V7XEp9N9iLD8n9
-	 AxgPMq5my7lWXPqMi7HkDRn/3059bZtadw3acT6ZezUHpZBIXQtmMBi7KSRgYyiIv8F7U
-	 La24SlZQiFMd1RnQeD/cCHyp4f0o0IrAmqoAPGFoCKPmVzTOZWCUdfzvbgEF24Hbe9JPF
-	 bNXOn/5qqIeX71o8v4cVVKRibUcM6Aa534ytiruOIGsD30QD3WRM6WGyUODZPfw+f8A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285653;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/s0t40xkNNFH1v3z/ehUTukI/WzshFSL54lZLo2WiCI=;
-	b=NnK7SZGlYo39+hOF5OipNddGqu7vGati9XFLHo2Ts/BoF3vcD9rtL48fgbmfjgkpHQeP
-	 s5PnEl+hMHVzYk8VhNecCELZ1qQp71F9bCK4dgq4DiaScmyT0Lb3B7pISzLShdOy9PBar
-	 CI8HV3cWvmsgeUg1uh/3NFSEaijwnVJJ3GENjDLcxUwQ+hQMc+n52IeyuOXLFIKgHcaLK
-	 ML17T4PTs1aZh7piX+c5EAOhJ1FpxttV9yZkIDdv2RPUT7zMm2Pe6qvIbeBmUCIB19m1u
-	 Oae8hyNhfKkK6QsiInQRBKijgNvUwknVw/PeOR5A22NPBTSsePEMAaxuTGvZdVgp06A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798285649;
+	b=xVjqhfNWJb34q08EI7eezGkgSXW1/X1uM2+kRxQZnCgfLsOqN6XJmNWem5Rf54T0HuSg
+	 egljztst8XchHKf7kJL4QXkp7L/zI6pEGFEqHKyr8TgANnmXtN/LpX9AglQ5SEPxZZV4+
+	 Tam7h+0DykXYxnWKPUaIVR0h+h3m86p/jXoAWrvfKn74gSNGI84CahLE8fzI//fXuZNwg
+	 L+1BbX68gZgVRHmPASy8Jg1lSdhktr0zRmUkLZFNJVAbXR3VNk7BM1ija6X2YWpil8Eps
+	 KU+hHA9T/7sXsrFTB0iMQM2wS9dix2rla5717ulPBfDsIpXNgzlX4TpCRhiRExTUQcQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285649;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=d3HiMmenTLdLMC9WLN2b3pUj8f3VTR2h6a097nKElX4=;
+	b=2xjLYT6nVKaZ/lB0hg9RYf/QbgnQd1iWsyjK90FQlvb536mOOUkJrDf5KOVm6VOek2ry
+	 kWUCDTagN2YyJdTS23cP0ph2pTZPk/GYiJ5+9abcz6tiSRIwcjlV223e06ch+qmIMN44A
+	 pSqlNDhwVvVHJDDmhY+9SwriyUgQfI28BsWzsWj6tWZ30EoC2jiZ2aR1BOTBDN4WR6EbF
+	 NS4Cy9CLKLhctffniBbnUinOdS4xWTxYiUiY/Vp6OvebDJ7AQwgdwAQE8z+PSi/gsVyvd
+	 H7uR3qbGicSN4mNKmy4mJYLHt5shNkSrWe6vioGKUC6FiLMgqVD6kM31pptgyIrkweQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pKjiG2OE;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9F9DB1F008B4;
-	Sat, 26 Dec 2026 11:47:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285653;
-	bh=/s0t40xkNNFH1v3z/ehUTukI/WzshFSL54lZLo2WiCI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oF+g9vD2UuFCtuqp5l5n5A7FYn15/C1+2iKF6FKFPmrizP+ovJ8xV4vxVMFAmyKvm
-	 D2CJpPRyZHrvWGS9oZCSs+Q1/sV8XaPKlFcmYTrDSyJjQUtzmiVy4nkWk/6lZcNPZx
-	 dWpZHdteBa+1SXSMmeuQkewoVDStNZeYwEtKNNencDBu6WgH3sNOvPxAq6n+mLYEHw
-	 cwKzoDV+Jh1l23Crx7leeHSo47CT/F6S8OfEOxo0G9TYyn6Ay7PgtcCoRVfutFVQ4L
-	 8FblEUWB9oO87pgvbxINH70yj1VroM+DYCSqJdr1NDeIUtw2P6qX20R9akYCU+Y/pX
-	 lpfvQBEpaZaMw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2681457C11;
-	Sat, 26 Dec 2026 11:47:32 +0000 (UTC)
-From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:47:33 +0000
-Subject: [PATCH 3/3] bus: mhi: pci_generic: Validate CHDBOFF before writing
- EDL doorbell
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9822606A337;
+	Sat, 26 Dec 2026 11:47:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9822606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pKjiG2OE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=d3HiMmenTLdLMC9WLN2b3pUj8f3VTR2h6a097nKElX4=;
+	b=pKjiG2OEW2IvplnqSL6uxUMf4hV6JE5GSKINl7dEw77gG2NOvvh0+VcYPppt3m
+	9Zk4oukRmdWtZBFBED5QyY+oCiiN9v8yLHoP5cx0a2w4Co0eCJ6lEtI7HGrGmxPK
+	Xj3Kt5T2xZI8PK6d3IXTaDTa38QYTqKakLfIoQU8wx/9w=
+From: Yong Zhang <zy349931@163.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] ASoC: codecs: wcd938x: handle impedance failures
+In-Reply-To: <179812875071.962067.17897191410188131118.b4-review@b4>
+References: <20261213171755.27030-1-zy349931@163.com>
+ <179812875071.962067.17897191410188131118.b4-review@b4>
+Date: Sat, 26 Dec 2026 19:46:40 +0800
+Message-ID: <179828560062.28985.16646671811629810957@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,79 +62,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-bus-mhi-host-bounds-v1-3-d08d61eb9237@gmail.com>
-References: <20261226-bus-mhi-host-bounds-v1-0-d08d61eb9237@gmail.com>
-In-Reply-To: <20261226-bus-mhi-host-bounds-v1-0-d08d61eb9237@gmail.com>
-To: mani@kernel.org
-Cc: linux-kernel@vger.kernel.org, jeff.hugo@oss.qualcomm.com, 
- linux-arm-msm@vger.kernel.org, mhi@lists.linux.dev
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285650; l=1977;
- i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=HW44sfBiZZ1QvhPF9r/3gdX/JlbETzFh6DaFVuH//H8=;
- b=vkLSmnm/9jkO+djubTu6KfOS2ZqfWnPTsMsMQCHRsgN5nOaeFNudP3PMQVSsPWVoQD+FX7VrR
- oADjPqkssaqDnLL1sEpFxQVKqXbDN6hNXBVyWjEZFfZhtFcJnGCvNdm
-X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
- pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
-X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
- auth_id=1914
-X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Reply-To: jiangtianyou189@gmail.com
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:QCgvCgDHiaEhqS9rjn0WOA--.7324S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7JFyrKr4fAw4fKr48Cw4DJwb_yoW3JFX_ua
+	yjy3ykXw1kXF1qvw13tF1IyFs2gasYvr1rG3yjqFyIkr98JF43ur93twnY9wn3u3yvgFnI
+	kwn8K34jqr15ujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xRiq2MUUUUUU==
+X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gEZHmsvqSEKuQAA3T
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Hi Mark,
 
-mhi_pci_generic_edl_trigger() is reachable from userspace via the
-trigger_edl sysfs attribute on devices setting .edl_trigger = true. It
-reads CHDBOFF via mhi_get_channel_doorbell_offset() (which performs no
-bounds checking; mhi_pci_read_reg() unconditionally returns 0) and then
-writes two 32-bit values at base + val + (8 * MHI_EDL_DB) (+4 and +0).
+Thanks for the pointer. The Sashiko findings look valid. I already sent a v3 =
+after that report which reworks the failure path:
 
-If the device is inaccessible (e.g. link-down, D3cold, Unsupported
-Request returning 0xffffffff) or reports a bogus CHDBOFF, edl_db points
-outside the mapped MMIO region and the writes fault or corrupt adjacent
-mappings.
+https://lore.kernel.org/r/20261213191504.29210-1-zy349931@163.com
 
-Validate that 8 * (MHI_EDL_DB + 1) bytes starting at val fit within
-mhi_cntrl->reg_len using an overflow/underflow-safe check, returning
--ERANGE via the existing err_get_chdb cleanup path otherwise.
+v3 makes the measurement and ramp helpers report whether a valid impedance wa=
+s obtained and checks every ramp in the classification path. On failure it se=
+ts *zl and *zr to 0 instead of WCD938X_ZDET_FLOATING_IMPEDANCE, leaves the pl=
+ug type unchanged, so the callers treat it as "not measured". The surge prote=
+ction re-enable now runs on every exit path, the failure is logged once, and =
+the Fixes tag is added.
 
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
- drivers/bus/mhi/host/pci_generic.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Sashiko re-reviewed v3 and reported no issues. I'll send a rebased v4 after t=
+he merge window.
 
-diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
-index ca9ef4a..3f09315 100644
---- a/drivers/bus/mhi/host/pci_generic.c
-+++ b/drivers/bus/mhi/host/pci_generic.c
-@@ -1348,6 +1348,7 @@ static void health_check(struct timer_list *t)
- 
- static int mhi_pci_generic_edl_trigger(struct mhi_controller *mhi_cntrl)
- {
-+	const size_t db_size = 8UL * (MHI_EDL_DB + 1);
- 	void __iomem *base = mhi_cntrl->regs;
- 	void __iomem *edl_db;
- 	int ret;
-@@ -1366,6 +1367,15 @@ static int mhi_pci_generic_edl_trigger(struct mhi_controller *mhi_cntrl)
- 	if (ret)
- 		goto err_get_chdb;
- 
-+	if (db_size > mhi_cntrl->reg_len ||
-+	    val > mhi_cntrl->reg_len - db_size) {
-+		dev_err(mhi_cntrl->cntrl_dev,
-+			"CHDB offset: 0x%x out of range (size: 0x%zx, reg_len: 0x%zx)\n",
-+			val, db_size, mhi_cntrl->reg_len);
-+		ret = -ERANGE;
-+		goto err_get_chdb;
-+	}
-+
- 	edl_db = base + val + (8 * MHI_EDL_DB);
- 
- 	mhi_cntrl->write_reg(mhi_cntrl, edl_db + 4, upper_32_bits(MHI_EDL_COOKIE));
-
--- 
-2.98.0
-
+Thanks,
+Yong
 
