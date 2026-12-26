@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798308353;
-	b=mBBSAwwYQ2nYKByULlfQ+Iltq505z9ge+YVTzF7lLIuA81asJ/Y0iFTXJnjXUI/QeoZB
-	 xHKZhD7L9KQif/9v8GK+MwTR9pbVvgqkI09HBeGSZiZarAbx9peI+dfsxgAzoHAp0pvcz
-	 DiDIwjEKK5qql25YUgE+H/0MTIFZHkqlwT4WjgpnDJj+/1fBhOq/uwr5xjX2b1Q4RNQRT
-	 zII/scYz2l3TZEe86KxKg5ws/CVk/AcdIYKotZMly8jo/vWQAhUQCxDEvc3fsbqCpjTjy
-	 6OSfTNX1enkjtM1Qq6IREkG5IQR+yYw5o3pYXVNikJ0VDJakq6k2HIcUwRb4cSSl69g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798308353;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9jtbyVUfaEx2hqRQW8V8N/XL5llbreD1Je0t9GrhBog=;
-	b=nVWSBVtcA9D/eYQ6PGSMpVTcSodYqIzu+/w9s4+rY4fXEaf6KBRmbzIoavDWQFms9Qrj
-	 bQPqi6TpbZXZFHFOufpt8xM3OakXulXsmtbs9Rme8E4iul8pVLFzJFWG5FPJWX/x/2hrW
-	 cdoqq0pxH1sVOQnJp87JQGYmCCKEFXZSwITO9R2tNdOEiKw9PRbydF6V3ZsJCtnUPTdCr
-	 WH09M8XjMg+ItCOikKO7wFzhJwQJZSLYs5V8Yu3KqOSStf7D48oTUar9dOMnW1LpZSCqK
-	 4CGYsENkUYw1X7umrnG3igbl4APE0CFmtAi5toLmQQGRniSm78myBNXOsv/5tOcnqSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPVbtxbA;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798308438;
+	b=BrcU9wFhcXnGyZ0f3Bq3Ry0n/uHHVKDoj9AytXRyXG8YQ8IWn+rfCk2JcV5DoNaFrnup
+	 TZkj70RA9Enm0mBPbNbUVQgF+rjr0edanI4eH6h3LbMTRVpAjMfjdKvExCTiHl9rSfl/e
+	 6wMfzaJW5A7uChOK6N/Wq+5wBKC2SA0/q2X2O2/SGT2uaAkUVk/FVYpccWzPmV5ZTXpQj
+	 AbRraCZWtjtGmef6MTHrqh0dMmSHG1qcg3drmxXZEH1/vRHWyKF7yp3x8+CebBb/GPTl2
+	 BBvVjUGhFio3XGovAjOEK7kFWNf3W7RDJj9KKJKN9pYD4b8A0wi3i7DcWXq3Y6X4bgg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308438;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=p32nx9fJ1chQm3JcIedqsTk5ARbhJvjA2PIiE0Cf0qM=;
+	b=ilN1NhiuoBz5Y/glTZqd42YAWDtcMl1HyemAYVkBTBDkSS7xU5GvcmA2mrcrU1wf5CZ1
+	 ny1IPWsm7FRpIXi6Mwd6trenflapJCLTwXEA0davHZEPjz5ldLlA5VHVRN/GAFa690KkW
+	 jFFs7meGgkvq+T6HBDRpzbV2VYbnv8GcuAextsFHdobutN0qX4LetH3aJjX5ZzZVExAoZ
+	 K7+SOCbVTx3cy1V+Aw4S3b+SFQWPQD9CnzZuJzfTbah3ewGY+aBifrhNV8oaJrIG+mi0k
+	 kDWBY8tSuFAKggoOh3pbjEKaoWyybwXUY5K92hrC4Vc4OB1FkgoexdjhTWAdC/dGXYg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmHUZlfa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A89F6606A32A;
+	Sat, 26 Dec 2026 18:07:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmHUZlfa
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798308438;
+	b=fKrxQxuWa3HSmg1fWlJa/DXGO3ydjKHE2BFePRzYuMbZIT+dr14SYJeSBIeEWOhS11v/
+	 MDth53NzJiKf55/Uzg66oWJ3ux9dlOreICWf1PHg5kHdOp2jU1pZt9CG1k28wugnnKKsq
+	 PY6OzRuTrWrbih/oBYsBF1p9S1kO6C9+oOmuUr3JUuzGliyRX7o28lqn4ADRmJjUcc6wl
+	 GZzaRF6FBNpn9tt6SWjxXhPPhUZJtVgVPJe4t9kXAdkdIEBye75M2CkgiYZClEHmUeGVQ
+	 T2q3Ze/XoHT5iVfzqMQ+hBqZszaF0S4cW+spq2p6ekrf7KdOXLL+qOxc4hD0wXACrzg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798308438;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=p32nx9fJ1chQm3JcIedqsTk5ARbhJvjA2PIiE0Cf0qM=;
+	b=ghW5TurSVXZ+NcOuqcZB+5okb0nobOVA+StUw0NzvLFayzha5JvvD2XxXCuocCZHwFT9
+	 MkotNl5WsB9R5QCp46VojQ1NVTK5zHDVLEw/eX8KGUMZGQQFnD2YcizycFBfR9KBmOt0K
+	 GLQHVrtqjGLeza9+3Nxh16HGIhU0bwE5EnSpBeMb7YwnWbnD7WIA9EMvuB878W2VStnDO
+	 xTvVeA/XvABOuDGhULkCFpb4Ce59fGNj2zvAlTiDE7n41bFTEenzurkvVmlbEgi1JkwSQ
+	 cp8ervqckm1CDJ7Qzglw23gNJejpChQbss8jc5hzwjdt7DQ5sKrR1IEQkZKG+msOUAw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9C12606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 18:05:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9C12606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPVbtxbA
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38aa699ce1cso6995043eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 10:05:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798308352; x=1798913152; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9jtbyVUfaEx2hqRQW8V8N/XL5llbreD1Je0t9GrhBog=;
-        b=iPVbtxbAmM8QXG99X73RkjzPhd8F54fG5I7iSQ4S/TyxNJT3eL/PVtawUdw35MBZ2W
-         a4c6Ij83ybR0ZxAKpqvwZENfeK+bBq465glprd/NgXXNzSbANjGkHPkNxhhIe04A/7XS
-         nRWU+6G5teSxt+xjG0JaNRpxarJhc3eHrdLafV2fN6/rHY+/8ZzHE6JoROCr/SM47G9G
-         dc+1Cyz6Naou9HsSzQwqxBGRgLH1BJvSezPzxsasEXPnKnPOag53dEQ21obMipyjQMRp
-         nkAIRfDE9Qufsi0rm5Kaere83+JfwJuiIaksTo8ex56ofTEkeVWvQJRmj8A3xnsL+6pK
-         KMeQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798308352; x=1798913152;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9jtbyVUfaEx2hqRQW8V8N/XL5llbreD1Je0t9GrhBog=;
-        b=nVsfohOWZ+057+9/sMpTfbZz6YORDPs5MWjUeZOmCgUz8hjgE03Tb/BDYVNNr9Sxd1
-         H7Hwr41t02eVqRfk/wtDoTv0BF7PbCK0vCO67MCkMM3KYKpJGGJ1UxXHYwzcveS9dlWO
-         cFevQOcKPMelLqZ2V9VxnJl+gGsPG3zgoe5TL+PyjyD69LE/xUJ3XoFPEz2EZcYiZkac
-         9l0SKUlbtYc/+51BXpvlYaN/eNIGbN4CmBRMM6upQI5+YPiUPhdNzcQhxlWB9Q9p8T5/
-         2hEL12P8d1dhRsq6lrH2ni3Sk4J7fUlOe8XCZrl5f7nrqDbBFBZKS4S8/t3xXBp3/g9d
-         Q2Gw==
-X-Forwarded-Encrypted: i=1; AL+hErGAU9nJneFDDtVPRPR3GaksD0TI8ohKypv9tXl4Gw1lFQ5m2c1iZ6vo+kKxDjKLCHChpDZmM4vq4vy9Ek0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCwkBN8QC5nd0l35GYd4NsG/oWYCkU7DC7lRNgVQ0EKLYjYBCN
-	+/hA6ewDjIO9ySnCNeGdQWEm2CGkYg2q9p35xWS5wMRyARlYk/4xF/b2
-X-Gm-Gg: AZFdTZeWy9qgVVhqbOZe9xVgBvSyED467cqbBTkqzZk0W/cZFi1PJ5LWrcVpSi/oqiP
-	9JhhZKrfnbQKeNZb+gTXaEII0xQ4glnwTKLsrsUI6kt/+kOQucolghRprNc0yfJA4fxQ0izW0Sl
-	Er1xHI/HuTj1q65pqsAbqGZU94blWfaYdbt4xgi7E8QsAW6EJMoH2iyYjIm/15w9N4vUnsP/Jvr
-	cUjK1jlW/PcYtmiMotE8D2p+5iWdul0dg8L5K/ugU9NkL9qdo2YlhbxTsscjan/2HwRgqLuNdcU
-	PddOX3fou0W5u++Aq7//UqffX1uNorNAsTsaLgPGo0nhV0K15Q2tn3msCKWhXt6iur7RDvIT4/6
-	GqBLcppnFs2FtLxPy9KdlATPY6uwG/jpTmmNa9Un63TPoSyWFkQaGp16V2cjHq2unx2JcD5vg7D
-	H/T0MogCbp7dO3+5UepLI5La2vBgtO1BfDzQvrNypSwDpNeOyaXYYCvIEo50muEg/v2QWB4H+bR
-	u4aq4LhhcZoBE0v/qIYKzpbPdcEz4UCPwd3y9n8u91dUZhkkOAfcjrEFZcOD7wPDmEvnzjfJBMm
-	ANfgSAZv/EQY86ggfXQnGB9cgZ06pscAQq5BwRcz6LUoaSxM038imyO6GzbwmCChKSQ8xgFrJP+
-	OR4ADn4qRwdbBeqS7H/kqwzF3T2DK/GQiece7yQkhV8EtEvrFYApw51sebsu3JUuOxIlgmuthsN
-	xhExr2Xd3c9ITOdIJZ/+T4I0v+iwlVNwQeamFaZ3p8+t/O9JtPcDhdfn4ANYjGugPQTF8SoIwJT
-	ZusELAbYkesFv1xAnt+lgOkJF1PpKBCP7vwfPZ9BZXh9oy+tSeJ0rlFFohUWvqq2aM=
-X-Received: by 2002:a05:7300:7312:b0:38a:bdf8:e70b with SMTP id 5a478bee46e88-38b278c53e8mr19524891eec.24.1798308351590;
-        Sat, 26 Dec 2026 10:05:51 -0800 (PST)
-Received: from desktop-murilo ([177.34.164.82])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm36695907eec.25.2026.12.26.10.05.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 10:05:51 -0800 (PST)
-From: Murilo Scolari <murilo.v.scolari@gmail.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4] Input: xpad - add GameSir Tegenaria Lite support
-Date: Sat, 26 Dec 2026 15:05:40 -0300
-Message-ID: <20261226180540.67453-1-murilo.v.scolari@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	by smtp.kernel.org (Postfix) with ESMTPS id E88311F000D9;
+	Sat, 26 Dec 2026 18:07:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798308438;
+	bh=p32nx9fJ1chQm3JcIedqsTk5ARbhJvjA2PIiE0Cf0qM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=JmHUZlfa/rT7VTEfYT1+kHflI7DKDf2faG7wpoTLb+x1biDJ89X21r3cHk/ESfc5Z
+	 XyQsaaZOW2VwK/sZtRlSh9fxlPKfNT4Ij7//j2FgPXN+OD4qwXDyG9u3eO/AI8Gz1L
+	 W/84GVQuBaVcaes7RWmhHt7BpPS/YZxVy4LARsFHYSxDuJAxxhspToTLLY8mI+w2mY
+	 EigQuEnwIxR4spAHTtGGX3BiN7bXYVmjyHzFowhAxpyuLIVv7eR/Uj9jVjjRyVU9Fe
+	 rfD8Mh3wS2bwg8ryVIWippZJ/cWii4AjUbDJkdCnoyu9wFlKSsO88BbRJQSVNDl5+Z
+	 /u5QR7JR0iqdg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 759BE57DC8;
+	Sat, 26 Dec 2026 18:07:17 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 02:07:10 +0800
+Subject: [PATCH 2/2] soc: qcom: spm: Mask STS1 VLVL and propagate v1.1
+ voltage errors
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,177 +83,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-lumia-07-qcom-spm-fixes-v1-2-1c5895d62f9c@gmail.com>
+References: <20261227-lumia-07-qcom-spm-fixes-v1-0-1c5895d62f9c@gmail.com>
+In-Reply-To: <20261227-lumia-07-qcom-spm-fixes-v1-0-1c5895d62f9c@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308433; l=3787;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=BuumA6wvsdKOUB89DD/YS5izj1G/wr77s39m3uKkKRw=;
+ b=5m0rxrpxJEa/PR/jD20tlwzkOnEUBZQpivxn4v13T8/O4tVA8BzDtzLf8KM/N17fpbpo3e0J1
+ lwhUJquxddiA+Yxlhcr5sFjlqPwM5PcCnGMrqYEQT9K6unXLvG/TKUT
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Add the GameSir Tegenaria Lite wired controller (0x3537:0x1093) to
-xpad_device[] and introduce FLAG_ALWAYS_POLL for devices whose firmware
-requires continuous polling of the interrupt IN endpoint.
+From: Bin Kong <0x200kb@gmail.com>
 
-Unlike standard Xbox 360 controllers, the GameSir Tegenaria Lite firmware
-resets its USB stack and enters a disconnect/reconnect loop every ~2-3
-seconds whenever the host stops polling the interrupt IN endpoint
-(EP 2 IN). Testing with usbmon confirmed that:
-- Sending the Xbox 360 vendor init control message (bRequest 0x01,
-  wValue 0x0100) and LED output packet alone does not prevent the reset.
-- Keeping xpad->irq_in submitted continuously prevents resets even without
-  any userspace process holding the input device open.
-- Killing xpad->irq_in (as happens in xpad_close()) triggers a USB
-  disconnect ~2 seconds later.
+smp_set_vdd_v1_1() compares the entire SPM_REG_STS1 register against
+vlevel instead of masking the SPM_VCTL_VLVL field (bits 7:0), which
+causes false timeouts if any upper status bits are set. When a timeout
+occurs, smp_set_vdd_v1_1() only logs a message and never reports the
+error back to spm_set_voltage_sel() or spm_register_regulator(), leaving
+drv->volt_sel updated to the failed selector.
 
-Store xpad_device[].flags directly in struct usb_xpad (converting
-delay_init to use FLAG_DELAY_INIT). When FLAG_ALWAYS_POLL is set, omit
-input_dev->open/close callbacks, start polling in xpad_init_input()
-after input_register_device() and in xpad_resume(), and stop polling in
-xpad_deinit_input() and xpad_suspend().
+Mask STS1 with SPM_VCTL_VLVL, record -ETIMEDOUT in drv->voltage_error,
+introduce a shared spm_set_voltage() helper that rolls back drv->volt_sel
+on failure, and check its return value during regulator registration.
 
-Signed-off-by: Murilo Scolari <murilo.v.scolari@gmail.com>
+Tested on Nokia Lumia 1020 (MSM8960 SAW2 v1.1 Krait CPUFreq).
+
+Fixes: 6496dba142f4 ("soc: qcom: spm: add support for voltage regulator")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
 ---
-Changes in v4:
-- Call xpad_start_input() in xpad_init_input() after
-  input_register_device() succeeds (and unregister on failure) instead of
-  before it, avoiding a potential NULL dev->absinfo dereference if
-  input_alloc_absinfo() failed and an unlocked dev->evbit/keybit data race
-  during input_register_device() (Sashiko).
+ drivers/soc/qcom/spm.c | 31 ++++++++++++++++++++++++-------
+ 1 file changed, 24 insertions(+), 7 deletions(-)
 
-Changes in v3:
-- Store u8 flags directly in struct usb_xpad and convert delay_init to
-  check FLAG_DELAY_INIT instead of adding per-flag booleans.
-- Move xpad_start_input() into xpad_init_input() and xpad_stop_input()
-  into xpad_deinit_input() before input_unregister_device(), leaving
-  xpad_probe() and xpad_disconnect() untouched.
-- Fold FLAG_ALWAYS_POLL checks into the existing wired branches of
-  xpad_suspend() and xpad_resume().
-
-Changes in v2:
-- Dropped FLAG_RESET_RESUME / udev->quirks mutation from xpad_probe() per
-  Sashiko AI review; USB_QUIRK_RESET_RESUME for 0x3537:0x1093 is submitted
-  separately to drivers/usb/core/quirks.c.
-
- drivers/input/joystick/xpad.c | 38 +++++++++++++++++++++++++++--------
- 1 file changed, 30 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
-index 969f6b5..c446b7d 100644
---- a/drivers/input/joystick/xpad.c
-+++ b/drivers/input/joystick/xpad.c
-@@ -72,6 +72,7 @@
- #define PKT_XBE2_FW_5_11    4
- 
- #define FLAG_DELAY_INIT BIT(0)
-+#define FLAG_ALWAYS_POLL BIT(1)
- 
- static bool dpad_to_buttons;
- module_param(dpad_to_buttons, bool, S_IRUGO);
-@@ -414,6 +415,7 @@ static const struct xpad_device {
- 	{ 0x3537, 0x100f, "GameSir Nova 2 Lite", 0, XTYPE_XBOX360 },
- 	{ 0x3537, 0x1010, "GameSir G7 SE", 0, XTYPE_XBOXONE },
- 	{ 0x3537, 0x1040, "GameSir Nova Lite", 0, XTYPE_XBOX360 },
-+	{ 0x3537, 0x1093, "GameSir Tegenaria Lite", 0, XTYPE_XBOX360, FLAG_ALWAYS_POLL },
- 	{ 0x3537, 0x109c, "GameSir G7 Pro", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
- 	{ 0x3651, 0x1000, "CRKD SG", 0, XTYPE_XBOX360 },
- 	{ 0x366c, 0x0005, "ByoWave Proteus Controller", MAP_SHARE_BUTTON, XTYPE_XBOXONE, FLAG_DELAY_INIT },
-@@ -797,7 +799,7 @@ struct usb_xpad {
- 	const char *name;		/* name of the device */
- 	struct work_struct work;	/* init/remove device from callback */
- 	time64_t mode_btn_down_ts;
--	bool delay_init;		/* init packets should be delayed */
-+	u8 flags;			/* device quirk flags */
- 	bool delayed_init_done;
+diff --git a/drivers/soc/qcom/spm.c b/drivers/soc/qcom/spm.c
+index 8247ccc33..77e8158c8 100644
+--- a/drivers/soc/qcom/spm.c
++++ b/drivers/soc/qcom/spm.c
+@@ -84,6 +84,7 @@ struct spm_driver_data {
+ 	const struct spm_reg_data *reg_data;
+ 	struct device *dev;
+ 	unsigned int volt_sel;
++	int voltage_error;
+ 	int reg_cpu;
  };
  
-@@ -1091,7 +1093,7 @@ static void xpadone_process_packet(struct usb_xpad *xpad, u16 cmd, unsigned char
- 	} else if (data[0] == GIP_CMD_ANNOUNCE) {
- 		int error;
- 
--		if (xpad->delay_init && !xpad->delayed_init_done) {
-+		if ((xpad->flags & FLAG_DELAY_INIT) && !xpad->delayed_init_done) {
- 			xpad->delayed_init_done = true;
- 			error = xpad_start_input(xpad);
- 			if (error)
-@@ -1282,7 +1284,7 @@ static bool xpad_prepare_next_init_packet(struct usb_xpad *xpad)
- 	 * controller connects. In these cases, we need to wait until we get
- 	 * an announce packet from them to send the init packet sequence.
- 	 */
--	if (xpad->delay_init && !xpad->delayed_init_done)
-+	if ((xpad->flags & FLAG_DELAY_INIT) && !xpad->delayed_init_done)
- 		return false;
- 
- 	/* Perform initialization sequence for Xbox One pads that require it */
-@@ -1945,6 +1947,9 @@ static void xpad_deinit_input(struct usb_xpad *xpad)
- 	if (xpad->input_created) {
- 		xpad->input_created = false;
- 		xpad_led_disconnect(xpad);
-+		if (xpad->xtype != XTYPE_XBOX360W &&
-+		    (xpad->flags & FLAG_ALWAYS_POLL))
-+			xpad_stop_input(xpad);
- 		input_unregister_device(xpad->dev);
- 	}
+@@ -302,14 +303,27 @@ void spm_set_low_power_mode(struct spm_driver_data *drv,
+ 	spm_register_write_sync(drv, SPM_REG_SPM_CTL, ctl_val);
  }
-@@ -1972,7 +1977,8 @@ static int xpad_init_input(struct usb_xpad *xpad)
  
- 	input_set_drvdata(input_dev, xpad);
+-static int spm_set_voltage_sel(struct regulator_dev *rdev, unsigned int selector)
++static int spm_set_voltage(struct spm_driver_data *drv, unsigned int selector)
+ {
+-	struct spm_driver_data *drv = rdev_get_drvdata(rdev);
++	unsigned int previous = drv->volt_sel;
++	int ret;
  
--	if (xpad->xtype != XTYPE_XBOX360W) {
-+	if (xpad->xtype != XTYPE_XBOX360W &&
-+	    !(xpad->flags & FLAG_ALWAYS_POLL)) {
- 		input_dev->open = xpad_open;
- 		input_dev->close = xpad_close;
- 	}
-@@ -2048,9 +2054,25 @@ static int xpad_init_input(struct usb_xpad *xpad)
- 	if (error)
- 		goto err_disconnect_led;
+ 	drv->volt_sel = selector;
++	drv->voltage_error = 0;
  
-+	if (xpad->xtype != XTYPE_XBOX360W &&
-+	    (xpad->flags & FLAG_ALWAYS_POLL)) {
-+		/*
-+		 * Some controllers reset their USB stack if the host
-+		 * stops polling the interrupt IN endpoint.
-+		 */
-+		error = xpad_start_input(xpad);
-+		if (error)
-+			goto err_unregister_input;
-+	}
+ 	/* Always do the SAW register writes on the corresponding CPU */
+-	return smp_call_function_single(drv->reg_cpu, drv->reg_data->set_vdd, drv, true);
++	ret = smp_call_function_single(drv->reg_cpu, drv->reg_data->set_vdd,
++				       drv, true);
++	ret = ret ?: drv->voltage_error;
++	if (ret)
++		drv->volt_sel = previous;
 +
- 	xpad->input_created = true;
- 	return 0;
- 
-+err_unregister_input:
-+	xpad_led_disconnect(xpad);
-+	input_unregister_device(input_dev);
-+	return error;
++	return ret;
++}
 +
- err_disconnect_led:
- 	xpad_led_disconnect(xpad);
- err_destroy_ff:
-@@ -2101,8 +2123,7 @@ static int xpad_probe(struct usb_interface *intf, const struct usb_device_id *id
- 	xpad->mapping = xpad_device[i].mapping;
- 	xpad->xtype = xpad_device[i].xtype;
- 	xpad->name = xpad_device[i].name;
--	if (xpad_device[i].flags & FLAG_DELAY_INIT)
--		xpad->delay_init = true;
-+	xpad->flags = xpad_device[i].flags;
++static int spm_set_voltage_sel(struct regulator_dev *rdev, unsigned int selector)
++{
++	return spm_set_voltage(rdev_get_drvdata(rdev), selector);
+ }
  
- 	xpad->packet_type = PKT_XB;
- 	INIT_WORK(&xpad->work, xpad_presence_work);
-@@ -2289,7 +2310,8 @@ static int xpad_suspend(struct usb_interface *intf, pm_message_t message)
- 	} else {
- 		guard(mutex)(&input->mutex);
+ static int spm_get_voltage_sel(struct regulator_dev *rdev)
+@@ -362,9 +376,10 @@ static void smp_set_vdd_v1_1(void *data)
+ 	spm_register_write(drv, SPM_REG_PMIC_DATA_1, data1);
  
--		if (input_device_enabled(input))
-+		if ((xpad->flags & FLAG_ALWAYS_POLL) ||
-+		    input_device_enabled(input))
- 			xpad_stop_input(xpad);
+ 	if (read_poll_timeout_atomic(spm_register_read,
+-				     sts, sts == vlevel,
++				     sts, (sts & SPM_VCTL_VLVL) == vlevel,
+ 				     1, 200, false,
+ 				     drv, SPM_REG_STS1)) {
++		drv->voltage_error = -ETIMEDOUT;
+ 		dev_err_ratelimited(drv->dev, "timeout setting the voltage (%x %x)!\n", sts, vlevel);
+ 		goto enable_avs;
+ 	}
+@@ -419,6 +434,7 @@ static int spm_register_regulator(struct device *dev, struct spm_driver_data *dr
+ 	};
+ 	struct regulator_desc *rdesc;
+ 	struct regulator_dev *rdev;
++	unsigned int init_sel;
+ 	int ret;
+ 	bool found;
+ 
+@@ -453,15 +469,16 @@ static int spm_register_regulator(struct device *dev, struct spm_driver_data *dr
+ 	 */
+ 	ret = linear_range_get_selector_high(drv->reg_data->range,
+ 					     drv->reg_data->init_uV,
+-					     &drv->volt_sel,
++					     &init_sel,
+ 					     &found);
+ 	if (ret) {
+ 		dev_err(dev, "Initial uV value out of bounds\n");
+ 		return ret;
  	}
  
-@@ -2309,7 +2331,7 @@ static int xpad_resume(struct usb_interface *intf)
+-	/* Always do the SAW register writes on the corresponding CPU */
+-	smp_call_function_single(drv->reg_cpu, drv->reg_data->set_vdd, drv, true);
++	ret = spm_set_voltage(drv, init_sel);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to initialize SAW voltage\n");
  
- 	guard(mutex)(&input->mutex);
- 
--	if (input_device_enabled(input))
-+	if ((xpad->flags & FLAG_ALWAYS_POLL) || input_device_enabled(input))
- 		return xpad_start_input(xpad);
- 
- 	if (xpad->xtype == XTYPE_XBOXONE) {
+ 	rdev = devm_regulator_register(dev, rdesc, &config);
+ 	if (IS_ERR(rdev)) {
+
 -- 
-2.98.0
+2.52.1
+
 
