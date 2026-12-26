@@ -1,62 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798317648;
-	b=GDEhBCo0s9Ky7Qbi0An3JH62F7lvwRiogidKF8QPjoSuJTH5PBWNtguy3J+/8AJpq9oX
-	 BmFp9gTTeRMRfma3NBV2+YRli8JDgctu0sBEJbdhcjiQyDKAJ2KsRg9qXltW3MqNWABQH
-	 Qio4ARWepMqqrGK/8ZyhWj7nOXhTnmsU1nBMBk4m6MY5j/0fs956mkDZYaXGv7kLNrEXN
-	 w8erf+/eiaTZcHqVTNVcpJzTs/8y8fwJVeYVkza/d/lS8MREdTnKPBsVII7dybbd2Rp9n
-	 /hTy6NirVp3kmfs+ssPXm091OeztYlM4EdpKJGu5UMj+dA97WtD6waCIH734sE9x5OQ==
+	t=1798317721;
+	b=1spJk4G7QhIRBh23itFrchWtHUlYj8crc69bsbLZ0SsC+wZoHhj0wcqJfJIKEC0fqp61
+	 tJDOS29tbWnso0Glaiu7z+hAj2oBoqRefIUVmC7KqEKZRve9G6vhGqd+F0pWzKtEk70oC
+	 tEEaRvA3Z6zMJcitd54VgeK8Fioh2MwpQzv8XnDajQr0iVXfIa/lJtKCiW37R6TYVKlcE
+	 +jlyYvj+QVye+4hEyMqQTXC3mWyACrmzhLq4KzCxcbnWg2wDl3zhU03W+TrbNkYf4TshG
+	 K7s2gZHqImqNSxyQxkxU7iljBVN29f3usMyb3ZikE9fdcV3hBW5LiZGz1uyum49fcQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798317648;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=GCsOq/NP6USrlvnL3Cae8twHR/a/RPmJKcH1QU4qFhY=;
-	b=uLB4fUNsYbbLp+B3h4pG/JRtoZHk4vOZ2F5MjzyTRxGK5S4P0/V7HXf6Gq/G0YdU0t7/
-	 YaHmxHFuWOYrEOd+u+kursaWHSt1BKv7N3U+W1Sao1AmOUW5souHNop9/7DvkFaTB98m9
-	 q6ZnwroPR/OjrxOTfRsfQucmJ2Tu1XnKcKJwpm8TMrdIZM6Nk0mwLhS5RmwE6BAqG0f3J
-	 MHWg5NkH2+lomGFPXbKxSdM7rr6afgKH+YqtRu2Tb5cQK177WQkXbNK0halPQ5Z79vsHS
-	 dGAOaJTC2JiTuyHToq5lABRVACNnSAzFxjSCNRHzs302u5QgpkLUGN4HnPPPyKN1sAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798317721;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=op3gyXcoxXdRmYUqNz7Y94Q1W+xgqF5zzW5A1nqih/A=;
+	b=xX7NKtBWRx6bBZ9WRC0MoBr8NfFWZ5++PZMSq3/NwLQjccmJ/ukl4PNpiUQTtWZmSMAr
+	 cLY5IBl80aMveDY8zLP8cQFrbobimwq8O7Z98iqt56rnI1vYlK85J6+yEkZWIcEQPPef9
+	 XGHYFLGLmYR1gGzpupM5KzjJAJ1y7A18NIQFeBk8hX2ZlwMq66tx9/jIPioxxxVry9DUd
+	 QxyUUNGPkHdZx8mnt9cCZG3sboVgl5pvsDu7VbeA8wM5Ng8rdzxZ35AfHLRXChqx3CiQ1
+	 58MaaNFqWKAszoBcAi75BJfTJFIOd910GS3ctcvUqY7C9D5T5LnLQR8jpIAI7AjirwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=tN0QKan+;
-	arc=none smtp.remote-ip=185.70.43.172
-Received: from mail-43172.protonmail.ch (unknown [185.70.43.172])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=lEQtNmNy;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3CD606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:40:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E3CD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2A1606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:42:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D2A1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=tN0QKan+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798317644; x=1798576844;
-	bh=GCsOq/NP6USrlvnL3Cae8twHR/a/RPmJKcH1QU4qFhY=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=tN0QKan+3DDIkdVeof9oJmKsRTzxowI3driH6AVjpMyVWX9aLAbDjzw2zcEe8Ad2e
-	 cbJ3TKqggQ0PSPrfiijZzry/HEqPnCuuaXPrx5dWv3Z/NpLbKNlYUf/csVprK4wc3U
-	 7n9DZZywpDEaqY5pZwWqk5mupCqPXSQQVAOpw+6RnIMfQmU/LLG3jsSitGXIkAmowW
-	 /XE9ILO1Eo2ZZ6uBMv0uYS/yBPcoWNE9jcfZAEUi3Unbd+Ev3huoalbFroMRn+oihh
-	 EIY5MTkM37coaBL4EtGXR2x4+WdVJkNZoS2mPo3iAg0wG5T4Skke1tCgkq+JhsFmjn
-	 /xDjxJjml9j5Q==
-X-Pm-Submission-Id: 4jxZHY2DKJz2SdPP
-From: Miroslav Cimerman <mc@raidlab.org>
-To: Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>
-Cc: Josef Bacik <josef@toxicpanda.com>,
-	Zach Brown <zab@zabbo.net>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] dm-log-writes: keep the order of the log when the target is removed
-Date: Sat, 26 Dec 2026 20:40:36 +0000
-Message-ID: <20261226204036.2050534-1-mc@raidlab.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=lEQtNmNy
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c56ac34384bso631418766b.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:42:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1798317719; x=1798922519; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:content-type
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=op3gyXcoxXdRmYUqNz7Y94Q1W+xgqF5zzW5A1nqih/A=;
+        b=lEQtNmNyZaGDRIw1ZN+4l6Qykbx75duWy/rMPTCY1cZmy0FWBpd8j5kusCAuTA3PBj
+         lY/GQsAAzlMD7bBTonO4wU8EIMDneyQhzACq88fvjxYjXiFmjXFrkmjhqvo7S84+Wqnh
+         ZidQArzN+0/VlVnLoGzykG48LQbDFTQDlLFZfNOOYvqWfnkhtuAST1gWcFnKiovtWQkS
+         qzik4liTQ9sPVrmpGP3eMOMccj7WKodWobghTzUFPSh7zllW9Woza98J9phoXjhe5HHP
+         hoZRH8/KDWhfap+eLDPHhwlfrYkPWNO+Jj8/svDnHQnTc7kwgsLagKbJorgG/R4YX+f/
+         71hQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798317719; x=1798922519;
+        h=content-transfer-encoding:mime-version:message-id:date:content-type
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=op3gyXcoxXdRmYUqNz7Y94Q1W+xgqF5zzW5A1nqih/A=;
+        b=nmRp6b+M/yliBZVKYIczfI49zpKNkUC2qjk3Y+FFnHbFdSDv6am5x97IvUtJPJ0K+i
+         Sdfl4n2kTVWTN6d7GRS3ZJnx2OIzQIXtiCxd+r4fbkXGXLOXSJc1em0sPsaw0jdfyCaz
+         26kzfDBIV6K+LOvN+0CCD/UkUERit9gsfIcF29+lLHoOLQM3Ucx5TwpZ+YGu7copQsjt
+         K7Lo2Tsdh+/Z6Vu57jRD3mvOm1DyzP1sTUae8Gn1h+So4Bm600rEbi56xfXOBlH5IVr2
+         BYhQInXzKzg3yTkclBN7s5/N3o/maOM8XZ5DxnY0LBAzQoR0yxLfvd1Tc5JQAanepbrV
+         aCKQ==
+X-Forwarded-Encrypted: i=1; AL+hErFBRfRfuAs57duKezkgaXsDd3ZyvQLeFic1muZKwjvwfsBGm6k0cXTESIos/bcn5WEXBqNj+N6qvumrDoU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7Sy1nSIUrbGlFtUDx+7jihvDg4ELYoT/WlFhkOOvhVJbO0+nA
+	1jKykwUcF+wy4WEjrN2r/6vOUFjwQtvjFUf44eAEmeZK6Vzfc55AO/+onAMogQ7fvQ==
+X-Gm-Gg: AZFdTZcTcgOCEeR2CguqIVvOSWYfzzWm0SBz7iIOI27Nfr85FK+uBl6C7LfY4pIfTuY
+	rcCCYMdNfnGV3MVKMux2Ey1/XGXzlXmu/oVbzvay2R78KLmxSeCgaujcwdtIiLiB+/gVsVngUXp
+	w/tjMjeFN+InKCLA4yso+SG60ZTDVmiKEjk06Ckt8dkFtp92Sk8UjPNHOv5m26GV+WKK1oAVcmS
+	/vbQtAXePzcH8VHAUNOSixtg91kCfNHmA5Yh6L26USG5ZmY9FJR2mPxU+DnU7Hy5O0a1B+RyxXs
+	OCWd/nvoVxyfFF6UL0RoONVVBAQ41fnMMsV3OecRz+tgCgEXA0DPiWYkMMK06qDLYH+ZbXQiyRR
+	ghMbKTOHgayDVsydj/BS5KG9x8QsUD8crzrowN0e3ag4LMXZmiwWkDrUI/Fkhm6g8KSmadd46f/
+	gfO6pFAl+FKnQlJao1TNjC6ZrQ+0LBnJ1c8XRPlj/5Per0bZg1EEmwTsg+q/+qAnUdoxkWsReYS
+	v6p+POXU4/NSjf+UhJYjAQXGwMf7Oc+rldtfFUjpQJJpo2oPOrpYbqiIe1BsIDu7hgtpaFFt0vG
+	OKcJam+WZqc88oVlsjZ/sGKxStqZeQYliUEKRsHvZrAF5RJnF1EcTRng9rs2vDgELGsLENhI+jz
+	/RRE5dtyZO7pcpPzxHjMZQtkzGSlQQBk8X/Mll9tqqR7v6Y4D7ikKhj81icZIb8WRk0ejhYmBDq
+	t60KC0nR29DkfkIxtU+O6jXSJuLq8wCjyP0QDbx5Jqj8h/j3/W2Y2BNOzNUqAw/r46bC8osM1Nl
+	9Fgg8fX2XhdadAp5+WC81TUaC1eWmwyJF4RUq/WQktKxAz0RL1hzS0Ceo0byHfF0Ks7jngsAdEy
+	MifLsfPoTNB8Zex/s7vpBvugFy7ZD4J8TRZAhrmEd4/2KqdphZcp0+1FKurB+neC48dRdyg3tak
+	=
+X-Received: by 2002:a17:907:1991:b0:c56:7a27:5989 with SMTP id a640c23a62f3a-c59ea80cd6cmr922467066b.18.1798317719458;
+        Sat, 26 Dec 2026 12:41:59 -0800 (PST)
+Received: from [127.0.1.1] (p200300f247324800dea632fffe500eda.dip0.t-ipconnect.de. [2003:f2:4732:4800:dea6:32ff:fe50:eda])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a632746sm620386466b.49.2026.12.26.12.41.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 12:41:58 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ath-next v2 0/3] wifi: ath11k: select the hardware mode
+In-Reply-To: <20261222203328.2715260-1-julius@bairaktaris.de>
+References: <20261222203328.2715260-1-julius@bairaktaris.de>
+Content-Type: text/plain; charset=UTF-8
+Date: Sat, 26 Dec 2026 21:41:57 +0100
+Message-ID: <20261224-09-1251609-julius@bairaktaris.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,55 +102,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-log_writes_dtr() puts the writes that no flush has covered yet in front
-of the blocks that the log thread still has to write. If the thread is
-behind, newer writes end up in the log before older ones. A replay to a
-mark can then contain writes that were issued after the mark.
+On Tue, 22 Dec 2026 21:33:24 +0100, Julius Bairaktaris wrote:
+> ath11k always takes the highest priority hardware mode the firmware [...]
 
-Put them at the end of the list, like normal_end_io() does.
+I withdraw this series. Too many of my patches are pending, and this one
+can wait.
 
-Fixes: 0e9cebe72459 ("dm: add log writes target")
-Signed-off-by: Miroslav Cimerman <mc@raidlab.org>
----
-fstests generic/455 failed this way on btrfs with a slow log device.
-
-Reproducer, with a log device that takes 200 ms per write. Without the
-patch, "second" comes before "first" in the log:
-
-  modprobe null_blk nr_devices=0
-  cd /sys/kernel/config/nullb
-  for d in n0 n1; do
-    mkdir $d; echo 1 > $d/memory_backed; echo 64 > $d/size
-    echo 1 > $d/power
-  done
-  dmsetup create slow --table "0 131072 delay /dev/n1 0 0 /dev/n1 0 200"
-  dmsetup create log --table "0 131072 log-writes /dev/n0 /dev/mapper/slow"
-  for i in $(seq 10); do dmsetup message log 0 mark mark$i; done
-  echo first | dd of=/dev/mapper/log oflag=direct conv=sync,fsync
-  echo second | dd of=/dev/mapper/log oflag=direct conv=sync
-  dmsetup remove log
-  grep -abo -e first -e second /dev/n1
-
- drivers/md/dm-log-writes.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/md/dm-log-writes.c b/drivers/md/dm-log-writes.c
-index 982a240f031c..ecafc561b1fb 100644
---- a/drivers/md/dm-log-writes.c
-+++ b/drivers/md/dm-log-writes.c
-@@ -617,7 +617,7 @@ static void log_writes_dtr(struct dm_target *ti)
- 	struct log_writes_c *lc = ti->private;
- 
- 	spin_lock_irq(&lc->blocks_lock);
--	list_splice_init(&lc->unflushed_blocks, &lc->logging_blocks);
-+	list_splice_tail_init(&lc->unflushed_blocks, &lc->logging_blocks);
- 	spin_unlock_irq(&lc->blocks_lock);
- 
- 	/*
-
-base-commit: ddbc383fddf8bd27e9e49401ce775f5ec80b8fbe
--- 
-2.53.0
-
+Julius
