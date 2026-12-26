@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798285773;
-	b=WPqKfxSlrjrJgByBMV9Z51aLSzsO2KGDR9+H8hlPF/0ssXlXqKS53hSwR6m4tQKtmipZ
-	 VkcRZimfnoxl3SI0+ZJaWYS4bQBXUu5tMSMcI8cYYE1nx4nflTRxmqja54RwruAxkCsTK
-	 +cNQ5VYHSdx7biEuf2uj5hcqDYT7FvyCwv1ux53nxQwdOeXZe5DVgyyZVMc6R9Bb+NiQP
-	 I1tQQfjxlnGLotNVlkoZUcu/p2d3ALri2fzcvXocNAmiitMLso5tMtHesZNyUQsWvmNOE
-	 IkTizpvAlKwF7inN8pqtZenYewKQ+EG63nOvfEGOYyxq7rbF1/UOf87SLQrtApk0qVg==
+	t=1798285761;
+	b=TILnZ1NEKh6t5pszj/ZCjxtv5uRSGa6cNPlMpXWEywrwwz9imlTleo5fVTgwwMmD0xBL
+	 A8i+w421HEx8++O9YQAQRFIu0r7MQRoYq73/NyBDfNylu6ETaN52Ly81AKiFzcyMDiI17
+	 YmL5cl6BvuQfvMy9Zy+ltbp8shPfEZ+/P7MmQJp/WkTAfbYov8lz/ZeVXF41rHzszSvTk
+	 JBir7/VOm3mT5vBm/fX02qiJNwkMKmjXGT+kwmTEwAeY/+EyA8OubVFEFTEikAObMShW/
+	 WQ690Z8/6feqgazVtxATO62gE5WOQUoDrGDOJs47uCGenSCWtjXiq+HtRs2ecBDN2Iw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285761;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CFtpW/MDQiZmbHZJ94C5O3nErmWcdqtrpoNJzUrzgFc=;
-	b=nanpZyTK3aPsKPHYS0F8LPMJcA98zInGtvgOqlN73y+AxiRXtziJoTufkMuMwojJA0MU
-	 78AfhpXGEI4IVEQlajnpSJef9sWy4XiKU+HS/EPin4fyYDmXii4diMogm1CGCVqkhGbNz
-	 /pdEbfoZ6sxI1I02nrqNVu+5ueewD3Ly2sttPQuT75fd6NSJna2xGdJUlBuV5dk6J2awQ
-	 2wmepiLH0ZATjFw84gqgZQzIudo0eprE1DX307wKQ4mOh1PVX6jtISL0CFQQjMq8Kzzfd
-	 RjLul7Xzq5k/mOUe7I/2XEM+f87z4x/Vj8ZqT9LVnUdBZbYtsCj4VbbrJj+t35sxpLw==
+	bh=aMDO2TL81RuE2ElMZO6jMF+Lb8/POZHMiy1XYdEB0Is=;
+	b=PK5eIo9JWaiSOc/D7k9lc7IFtEUQwowUWPa8XvOYvzzCOiaLjnJzjEYtIy2Fckzn/f/7
+	 mAvAGLa5jRwQkxCuvuiQyN5ikMDQ7O7VkrgCc/XsaOX0U0RW02sGLIGqyDWgaMKfdmdAk
+	 EW88xh8LA2rgb+pDE6btsd8MPelwHpMPymCy/S3/x/rzvTxMlbrAHEFz2qj7rGb3GoFJ/
+	 VGL3pD5Ah3D4pgArOAd6TGe9V5fdLr6e/YbVIM5R7Oz+mK9+tzxCFs8DO3Qx49kgK5h9y
+	 7/9qFU3BpXYEVneSjQsZ+mPIvL/Bm+wfoYDFUXhZYSUXTD7T2Cy849nQF9Z5GMOUG4g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VopmE+Fm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gr7cqfP+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 509FF606A6A4;
-	Sat, 26 Dec 2026 11:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64678606A32C;
+	Sat, 26 Dec 2026 11:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VopmE+Fm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gr7cqfP+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285772;
-	b=YXTty1n5yUqFIB/UHlfCyjrB3Xpk6o+qlovDt4+7IvG+ZVEsUWAACHE9slyvr7XUkQGD
-	 kxVf6WQgRnY64yHTF1kd20p8Ib2z46QoI3+F4Lpemjy28Frv6zbIpQl3UBmnBabdW3sm1
-	 CCbYr+cuqzziJ44RWKPFJs3N9FQFIaCOvP2lEhvSIpglFiuObvm+wEfwxCkRF4rlgK04P
-	 CDmYjW5qzZoMxA37UDkgfH3+7iy1U4i3+1vz/JsLfIQY13YVxsEZVaqb9TToS8Fmsyc4r
-	 sY1/b3AXVxinYBPzL/W8eL153ayKla9mo59JmbqXm5p0BiiiPY8QqMNle630Ulz2IpA==
+	t=1798285761;
+	b=GFdu7sfS4ximQ1BiScVrcAlCsNKwK7qjIdihta1UkwBEvBeLyUoQ9J3tRrMbU5Wkq3t1
+	 ty5dOITaAHgnhj8P55r56z5G8Puj8jbHCom8MnfT8yTXc+29anZAUM9GMhspbPYmsTol5
+	 a011IgyJLLaVNv+3Ik4vR1TrRh00xA6Ny4Q8TH50W41BEHbvsmpwkvQozFS/Z8LbVzeh4
+	 NR8N7jwmOU9Z6lYpJK7iQSpgZri3UZCZtzKpbGsXc++zdC+pNHJ+Q2rrWfGPR14xAGx3O
+	 1NGHvkbLRU3DN9z4c8LAqscipvRkP0cRmNd3H9CKlAhQPK9i4GjKaTCfbQDOg+7YUvw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285772;
+	c=relaxed/relaxed; t=1798285761;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CFtpW/MDQiZmbHZJ94C5O3nErmWcdqtrpoNJzUrzgFc=;
-	b=eMO0P4HPZDRzYFpDQEbaY9AjkikWlEI15h2vhRVCrTYZEqV5D9O3UoQ78Cxy5liA/MLF
-	 sLhmUy/IatVuI+CbpK0h+/AXP6DiCCwv973h6L8eDWttvR3fDSFsD8LpCtwMa1JnA4baT
-	 TLPZbmPfkxv9OTVLQtj386zcrdKYYbTWIhrV3+VebimNPUJVtlC58UFxB6lDhtTLkxckn
-	 xByIxDe04Tddi9KEEvC5hSntEAj6p1n0v95vOrpiYkGDk7Ttxf4acNfrcjx09qA3aKIlF
-	 yc8AJeMAMN5+7/Ovj+dxptv2Us25PGgGkkXdksldjzfZvZJh1GVEmF4csLfNY5O4/UA==
+	bh=aMDO2TL81RuE2ElMZO6jMF+Lb8/POZHMiy1XYdEB0Is=;
+	b=Y3a2ms2okN5SkHv+yLgFy3wlg133w7sTT/3uLfo7VEpc54bVhMTDf5Q+x51lQezTmiPA
+	 LTZx5M5Frnun5AGdjUB1MXrIr8tVvec6x3yqXwu9rzkUnVdRrEJYcWBJjBJTPvzJCd0YJ
+	 kJliacwWQUvWNFBfK0teJrjhqzGdm7fZTPC17rNwjGQofPc3DPR+//A1UKRWS9bL+4slY
+	 1YhokDtN4fGffk+MmakI5yZab7Y2jHL0NnF5yupcH9fayUqv4SICLkGrjir63NshmHnxv
+	 3WDvTEPrbdgo7ZMZnNimxsvd+2m1L/hmxiPsk5+f3Ps91QSx5LxvJ6+wTrBM7x1Qhag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8C61E1F000DA;
-	Sat, 26 Dec 2026 11:49:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 569021F000DE;
+	Sat, 26 Dec 2026 11:49:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285772;
-	bh=CFtpW/MDQiZmbHZJ94C5O3nErmWcdqtrpoNJzUrzgFc=;
+	s=k20260515; t=1798285761;
+	bh=aMDO2TL81RuE2ElMZO6jMF+Lb8/POZHMiy1XYdEB0Is=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VopmE+FmR4oIpJ8s9VLQVPupUj+5gy83/+zI1X/xRifLl+YBkNp95UC0JrUAJPh12
-	 48Atfo7MyIgMTLq9zgBlWvB+LkCtgm2AFORJbf2PMWeUKAOjzJAv9HHsccLd4OVpku
-	 IRpMZjOymaeOdV9UzlPvWumb4iZQ5ck6KB1CaqRncAMJvHzo/jQz7jDWZBFKgeFcsV
-	 yH21RGRdN3YZ9aicWQuY7dWeItMoW+P8zrJCulbloGd64HxWxBc513lA1kjst+Gz+W
-	 UiMwx0obHn957DYJL/NK7syIolp1b/wofEz3F1HKkPRTodwwpnnP6JjIkxH4amVL7M
-	 LwksLGycbfBgA==
+	b=Gr7cqfP+3We3kDFywtcKa5YtRr0tAGPnXIEYmwv5q6euhRInbyWfGcdjGpVV1Gutz
+	 MLdYF6FdpgXA9kTc5PM7suWHOFi6aGD0aCG97mbP2YhboZyzxYQ2ejN1R4KOTdzE3O
+	 2g32zfmQ1NpumrDc/y/EBizA9Lut5zejknBe62UN0OLa7qILLgXMOAuJVQEt9KC2si
+	 weKpVugnU56k09VOCVhtwAoimgr05BPFe7mDNdltlDFbv/ICWuTMtRWUVTifdbU9TI
+	 5oPMxoyiU8dmiek/LJTsokpTtxXJspYTnfSqmqaxSKwiONMHHBdE3g+BPhEPu4brDV
+	 nQwPHk9LOA4eA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 18EBD57C77;
-	Sat, 26 Dec 2026 11:49:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D7DF157C61;
+	Sat, 26 Dec 2026 11:49:19 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:49:32 +0000
-Subject: [PATCH v4 4/5] mfd: max77843: Match the charger and fuel gauge by
- platform name
+Date: Sat, 26 Dec 2026 11:49:19 +0000
+Subject: [PATCH v5 2/4] dt-bindings: mfd: Describe Samsung S2MPB02
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,18 +83,21 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-power-supply-max77843-charger-v4-4-3ed918e7fe64@gmail.com>
-References: <20261226-power-supply-max77843-charger-v4-0-3ed918e7fe64@gmail.com>
-In-Reply-To: <20261226-power-supply-max77843-charger-v4-0-3ed918e7fe64@gmail.com>
-To: lee@kernel.org, sre@kernel.org, krzk@kernel.org, cw00.choi@samsung.com
-Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-pm@vger.kernel.org, mfd@lists.linux.dev
+Message-Id: <20261226-regulator-s2mpb02-v5-2-85b0775f4213@gmail.com>
+References: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
+In-Reply-To: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
+To: broonie@kernel.org, krzk+dt@kernel.org, lgirdwood@gmail.com, 
+ conor+dt@kernel.org, robh@kernel.org, andre.draszik@linaro.org, 
+ lee@kernel.org
+Cc: dsankouski@gmail.com, linux-kernel@vger.kernel.org, 
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
+ linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285768; l=1159;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285757; l=4003;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=S3pFWA6bHJtUg/+gdRvNN58KEjWvEJtS4u9J/HsafMo=;
- b=jszS4DPKL/JJF2rcKu1IPpYHGYgAF57vH4ZiiQZPywiUHvigx6g5gKCTLqhj2U9icAw/cAeoG
- pcAvavrKZLUDcqcI4XJs7jTy2NvyTeMWAsM1lY8DvyZPSwEIsuvo6rm
+ bh=2MBennjRDYBNsYSlQmDk46RIkRZEt1t5Q6rJE7knGoI=;
+ b=5HSzlVAi/BeUmK38el/HAT7hXTsDpcDZw3OI72weC7bw3tKO9z+mRF4vXa8vJWH97qdGgdDGZ
+ O9gJXFyhEKoBt1xxPpi/UvjJXbUA1twjvjKF7qYLJsO8qkABIXAOzJx
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -106,35 +108,150 @@ Content-Transfer-Encoding: 7bit
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-The MAX77843 binding describes neither a charger nor a fuel gauge
-child. With of_compatible strings the MFD core warns when it cannot
-find such nodes, but still registers the platform devices.
+Describe the PMIC at its shared I2C address, including its interrupt,
+two buck regulators, the BB1 buck-boost regulator, eighteen LDOs and
+flash LED outputs.
 
-Drop both lookups. Keep the cell names for platform matching. No
-in-tree DT uses either proposed compatible. The charger driver uses
-the parent's shared regmap and needs no separate firmware resources.
-
-Fixes: c7f585fe46d8 ("mfd: max77843: Add max77843 MFD driver core driver")
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- drivers/mfd/max77843.c | 2 --
- 1 file changed, 2 deletions(-)
+ .../devicetree/bindings/mfd/samsung,s2mpb02.yaml   | 128 +++++++++++++++++++++
+ 1 file changed, 128 insertions(+)
 
-diff --git a/drivers/mfd/max77843.c b/drivers/mfd/max77843.c
-index 21fcdfd..2cf3512 100644
---- a/drivers/mfd/max77843.c
-+++ b/drivers/mfd/max77843.c
-@@ -26,10 +26,8 @@ static const struct mfd_cell max77843_devs[] = {
- 		.of_compatible = "maxim,max77843-regulator",
- 	}, {
- 		.name = "max77843-charger",
--		.of_compatible = "maxim,max77843-charger"
- 	}, {
- 		.name = "max77843-fuelgauge",
--		.of_compatible = "maxim,max77843-fuelgauge",
- 	}, {
- 		.name = "max77843-haptic",
- 		.of_compatible = "maxim,max77843-haptic",
+diff --git a/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml b/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml
+new file mode 100644
+index 0000000..aabfcb0
+--- /dev/null
++++ b/Documentation/devicetree/bindings/mfd/samsung,s2mpb02.yaml
+@@ -0,0 +1,128 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/mfd/samsung,s2mpb02.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Samsung S2MPB02 Power Management IC
++
++maintainers:
++  - Jiang Tianyou <jiangtianyou189@gmail.com>
++
++description:
++  The S2MPB02 is an I2C-controlled companion PMIC with two buck
++  converters, a buck-boost converter (BB1), eighteen LDOs and a flash
++  LED controller. All functions share one I2C address.
++
++properties:
++  compatible:
++    const: samsung,s2mpb02
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  leds:
++    type: object
++    additionalProperties: false
++
++    properties:
++      "#address-cells":
++        const: 1
++      "#size-cells":
++        const: 0
++
++    patternProperties:
++      "^led@[01]$":
++        type: object
++        $ref: /schemas/leds/common.yaml#
++        unevaluatedProperties: false
++        properties:
++          reg:
++            description: Flash LED output index, starting at zero.
++            enum: [0, 1]
++        required:
++          - reg
++
++    required:
++      - "#address-cells"
++      - "#size-cells"
++
++  regulators:
++    type: object
++    additionalProperties: false
++
++    properties:
++      bb1:
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description: Buck-boost regulator.
++
++    patternProperties:
++      "^buck[12]$":
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          Properties for a single buck regulator.
++
++      "^ldo([1-9]|1[0-8])$":
++        type: object
++        $ref: /schemas/regulator/regulator.yaml#
++        unevaluatedProperties: false
++        description:
++          Properties for a single LDO regulator.
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/leds/common.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        pmic@59 {
++            compatible = "samsung,s2mpb02";
++            reg = <0x59>;
++            interrupts = <5 IRQ_TYPE_LEVEL_LOW>;
++
++            leds {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                led@0 {
++                    reg = <0>;
++                    function = LED_FUNCTION_FLASH;
++                    color = <LED_COLOR_ID_WHITE>;
++                };
++            };
++
++            regulators {
++                bb1 {
++                    regulator-name = "s2mpb02-bb1";
++                };
++
++                buck2 {
++                    regulator-name = "s2mpb02-buck2";
++                    regulator-min-microvolt = <1000000>;
++                    regulator-max-microvolt = <1200000>;
++                };
++
++                ldo1 {
++                    regulator-name = "s2mpb02-ldo1";
++                    regulator-min-microvolt = <1800000>;
++                    regulator-max-microvolt = <1800000>;
++                };
++            };
++        };
++    };
 
 -- 
 2.98.0
