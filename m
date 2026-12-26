@@ -1,76 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798287898;
-	b=kTUm/S6Rm7v56hA16GmIB/MI5HZUGT4m5RXi5Q3Eyj0iUFsid8U8sdcQFDyI7Euxcwjb
-	 7qVyos5cRp3IDy93SCCdnqNcbvZMBrMz8hSFnZ5dpyCqf/1BOXwmm6ACFd0DILQFF90ax
-	 vKiQfPXvyRgDcsZ41a0XctQnpTre2TSeyCKL7yWm2+e33Wp/CMu+9VuEXEnYjjRKICK1N
-	 j76kdMaNB2YpGrfLHx93MYNtDRMe9VyUByOUrzbMc3n+AZ+Jz+FrP5MidMS8aysezBwfY
-	 p7ByiF9q6bMfnGcPXuRmX7S3AtMZ995W2eT+0KGkN4n+r7kG12MMAdzzUo5pbjKlNKA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798287898;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=H9LlTr+hlpoqhNyvAP20XAgSieoyJik1icCy6Puzi8E=;
-	b=1+dQ3K9c0PTmGjL5RNsxQDab281vdqUTBQUi90sy7w1CzTIiWuwNdnlEJJPSIZCsWb1N
-	 q4DK1g8aYnU8EZKRBhgNoTuHpeszPbFAI+lqGTYqso5tNqaAfJ61/g77lcdslbSSbjLx2
-	 xM0CLqfyQYtJx1m9zucdEH8YjWSxzncNH2J/BZZzJzYBWb+Bb7NqKLHfV3ZOv+1mNHevc
-	 sOn7MzDsbOgTyTXmBFi1rg3Bebi2ZehuLy7nPVFREo/EThJsmw91KstMDaluNtIiuw7RE
-	 8zNZp6Isqe4DGgH8zb3spR2H1eVWo1RX6Ju1OLcQFhOapC74TPgW+N5Uqk5Q7xu2igA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szelinsky.de;
-	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=jVqTmAKl;
-	arc=none smtp.remote-ip=85.214.127.56
-Received: from szelinsky.de (szelinsky.de [85.214.127.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798288516;
+	b=coVR4G1XMWqWVeOMhpYObSLtwtD/gEnxuYiTRaNcExv+hzlx/kU7/JzaSENOe8VjdIvc
+	 0Iu8aipvracS4nxQgaRsq4RfGkGWx+tkCDe5t0awdbZyvsn4m0EsFpBUhfITF3g2A60hV
+	 bnB+Xe11X7b+Uc/HdgznHwePe0vdnBmVi1eRGFW+U5wXAoD+sA4VyqmohzTO1jkKqZIG9
+	 iqDmsSObLcWjRmGAt8MbiyfO5CcRhbK5hqnP4ir7Stl+aa6saqmyeaKIu+3qHRSfcgh70
+	 qEAMxenH4WZlnEr6FQtq1CBnwR6XsQHWryQqVSPvM/zR4gQ+9zuMBm/kzrLiEelk1KA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798288516;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=kIdQLSW6JbFoVHce7g2DOrCDXMIosYyLqqhxf+G4Sas=;
+	b=RAjAWH9LeJ5Fae5GYbcQjeVCIp3uzxl5V0fVMBuJxZ57aCT6Vjeavvgm0VOOHxHNkwBM
+	 6Fx1+g6/Qk8ddjDu5gX8bleaWh8cHsAmajwuDHAqen9l3PkiuplCZvW6xnv1EI5gU4cL1
+	 Ggb0pPFSHDFhGHTj2ufOahIZLCbRFSzxGQs478jZbwQor1tGg4NZ2gmvNbhr4Lnil/YPO
+	 de22Kachq953z8uKSdW5v7q5x+YFPvFl4yj+qjA3Ce6qgCfpWrvTzBUIgdEsUHshMEsqR
+	 +XslPiMns1ubnIvdpYKOWLN0DomUwBd1VVr1mMyCxZNro7ZKoSt8v9+SjCb/SfMi/eA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lucianonery.dev;
+	spf=pass smtp.mailfrom=lucianonery.dev;
+	dkim=pass header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=L8biggPi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.18
+Received: from sender-op-o18.zoho.eu (sender-op-o18.zoho.eu [136.143.169.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E743606A333;
-	Sat, 26 Dec 2026 12:24:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E743606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4476D606A31A;
+	Sat, 26 Dec 2026 12:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4476D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucianonery.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucianonery.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=jVqTmAKl
-Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id A3DFAE83A7C;
-	Sat, 26 Dec 2026 13:24:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1798287896;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=H9LlTr+hlpoqhNyvAP20XAgSieoyJik1icCy6Puzi8E=;
-	b=jVqTmAKlEIhd7ztEugtp6RfR/qzD7WW+P0dsEzxz692FZ9ew2olxmg0N3PHrwgG/3Ymeh5
-	VAmcdQBN4/j7tnmjVITrw9kQGwNONnCQ3ix9iPrOemAssNIQIeBnnL0iYe/Yx5QSC6xgdb
-	Sh/Gtbw4v5T5lzqvBmmsW6o1AUmdmPd8DfmyjCkTgyUl640+eHwTAx5S/bpJhSRkos0ja7
-	LAmdB3PBQYUjXnUadRtXPGjMiTl5JG5RJFKtIafZuKh5EKDrGxXu37yZGq3Av72xexH371
-	LeSR11GFCvCVmMyCgK7lLC31ZYSpMysi1+XZ9Z2K/Bl3LZYRYValWY48gZO6+Q==
-X-Virus-Scanned: Debian amavis at szelinsky.de
-Received: from szelinsky.de ([127.0.0.1])
- by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id 61woSSQs3oZv; Sat, 26 Dec 2026 13:24:56 +0100 (CET)
-Received: from p14sgen5.. (tmo-102-70.customers.d1-online.com [80.187.102.70])
-	by szelinsky.de (Postfix) with ESMTPSA;
-	Sat, 26 Dec 2026 13:24:56 +0100 (CET)
-From: Carlo Szelinsky <github@szelinsky.de>
-To: Kory Maincent <kory.maincent@bootlin.com>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=lucianonery.dev header.i=@lucianonery.dev header.a=rsa-sha256 header.s=zmail header.b=L8biggPi
+ARC-Seal: i=1; a=rsa-sha256; t=1798288507; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=NIe8i7ka9Ml7zg4xIcRiTGDKDlRx1bSUk86XXctkXJ4UUtTX+pO2Tq4icDU2JcZQ82NKzpCLlayX8MgnNlnfQCH98MHArlzke03OSazNvzc+dtcABXAsxCG6faShbFgK6AhGNQif1DpECYOTMr56f4FdxyTY/HtI0yv2MOzdgJM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1798288507; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=kIdQLSW6JbFoVHce7g2DOrCDXMIosYyLqqhxf+G4Sas=; 
+	b=fHxMIKMTRlLqYRiQTPeDumq4Oe1mBCxEaL8ZRPV8x7CIKp7rZlc+8bYf/MdnA0DUSmnXqkc9YTyM/dgfuyKJ2kCvqdExHFmrfTvTPahZ9GiakQhO29cnJUBAFe6yU7lKacEw8ktgoQbxhHEBrlFPXFlbJz9pMzcJs4cXMyXC6Ko=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=lucianonery.dev;
+	spf=pass  smtp.mailfrom=luciano@lucianonery.dev;
+	dmarc=pass header.from=<luciano@lucianonery.dev>
+DKIM-Signature: a=rsa-sha256; b=L8biggPiKdbvstcvx9y9xp/6faQ6lOAtuMKZUD8vy0h4F7FoxLFRQan150l6ImWyon45DyxfV3tmF+pDmyrQBQMqoSlTx+ouKeD88tjtDW+nrv3tI6CqZjMKEeJHoxeFoxeoAoetpuBXrkqolR4z6hXJEaKh5cPX4uXdSYdLf60=; c=relaxed/relaxed; s=zmail; d=lucianonery.dev; v=1; bh=kIdQLSW6JbFoVHce7g2DOrCDXMIosYyLqqhxf+G4Sas=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1798288507563164.15378046782325;
+	Sat, 26 Dec 2026 13:35:07 +0100 (CET)
+From: Luciano Nery <luciano@lucianonery.dev>
+To: dmitry.torokhov@gmail.com
+Cc: linusw@kernel.org,
+	clamor95@gmail.com,
+	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 2/4] net: pse-pd: hold the PSE lock when a PHY gets a PI
-Date: Sat, 26 Dec 2026 13:24:40 +0100
-Message-ID: <20261226122442.3990221-3-github@szelinsky.de>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261226122442.3990221-1-github@szelinsky.de>
-References: <20261226122442.3990221-1-github@szelinsky.de>
+Subject: [PATCH v3] Input: isa1200 - only look up the PWM when there is no clock
+Date: Sat, 26 Dec 2026 12:35:06 +0000
+Message-ID: <20261226123506.111265-1-luciano@lucianonery.dev>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,52 +67,87 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-When the first PHY gets a PI, pse_control_get_internal() reads the PI's
-admin state from the controller without pcdev->lock. Every other driver
-call on a registered controller holds that lock, so this read can run
-in the middle of another operation on the same controller.
+The binding describes a chip that runs from either a clock and
+"imagis,period-ns" or a PWM. ste-ux500-samsung-janice.dts and
+ste-ux500-samsung-gavini.dts use a clock. The driver handles this case
+by treating -ENODEV and -EINVAL from devm_pwm_get() as "no PWM", but on
+a device tree node without "pwms" the PWM core returns -ENOENT, so probe
+fails whenever CONFIG_PWM is enabled:
 
-On pd692x0 a command is a message and its reply, and the driver has no
-lock of its own. So the read can mix with another command and fail or
-get the wrong reply. It can also send a command while a firmware update
-starts and break the update. The patch "net: pse-pd: pd692x0: set the
-firmware state under the PSE lock" is needed as well to stop that.
+  isa1200 0-0049: error -2: getting PWM
 
-Take pcdev->lock around the read and the update of admin_state_enabled,
-as pse_pi_is_enabled() does. Before the commit in the Fixes tag, this
-read went through regulator_is_enabled() and pse_pi_is_enabled(), which
-took the lock.
+With CONFIG_PWM disabled the stub returns -ENODEV and probe succeeds.
+u8500_defconfig leaves CONFIG_PWM off, but multi_v7_defconfig turns it
+on. Neither enables this driver.
 
-Found by code inspection. Not reproduced on hardware.
+Look up the PWM only when there is no clock, and treat every error from
+the lookup as fatal then. A clock board no longer depends on which error
+the PWM core returns and no longer logs a message about the missing
+property, and a real lookup error is reported as it is.
 
-Fixes: ffef61d6d273 ("net: pse-pd: Add support for budget evaluation strategies")
-Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+If a node has a clock, "imagis,period-ns" and also a PWM, which the
+binding does not allow, the chip now runs from the clock and the PWM is
+not touched. Before, it was put in PWM input mode.
+
+The bug was found with the help of an AI coding assistant, which also
+helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
+Sonnet 5.6 subagents.
+
+Tested in QEMU with i2c-stub, a fake PWM chip and five device tree
+nodes. The node with a clock fails to probe without this change, and
+binds and plays an effect with it. The node with a PWM works before and
+after. A node with both runs from the clock with this change, and from the
+PWM without it. A node with neither, and a node whose PWM has no driver,
+do not bind before or after. Not tested on real hardware.
+
+Fixes: 8fc62e1d7429 ("Input: isa1200 - new driver for Imagis ISA1200")
+Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
 ---
- drivers/net/pse-pd/pse_core.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+v3: Look up the PWM only when there is no clock, instead of accepting
+    -ENOENT, and drop the "clock or PWM are required" check (Dmitry
+    Torokhov, also reported by the Sashiko bot). The subject changed
+    with it. I did not carry over the Reviewed-by tags from Linus
+    Walleij and Svyatoslav Ryhel, because the code is different now.
+v2: https://lore.kernel.org/r/20261225173501.3334027-1-luciano@lucianonery.dev/
+v1: https://lore.kernel.org/r/20261224102310.1983759-1-luciano@lucianonery.dev/
 
-diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-index ae31175921a0..81295eac57db 100644
---- a/drivers/net/pse-pd/pse_core.c
-+++ b/drivers/net/pse-pd/pse_core.c
-@@ -1523,11 +1523,14 @@ pse_control_get_internal(struct pse_controller_dev *pcdev, unsigned int index,
- 	 * aims to have the right value reported in the first is_enabled
- 	 * call in case of control managed by software.
- 	 */
-+	mutex_lock(&pcdev->lock);
- 	ret = pse_pi_is_hw_enabled(pcdev, index);
-+	if (ret >= 0)
-+		pcdev->pi[index].admin_state_enabled = ret;
-+	mutex_unlock(&pcdev->lock);
- 	if (ret < 0)
- 		goto put_module;
+ drivers/input/misc/isa1200.c | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/input/misc/isa1200.c b/drivers/input/misc/isa1200.c
+index 8885c13c57d5..c2042edc87f9 100644
+--- a/drivers/input/misc/isa1200.c
++++ b/drivers/input/misc/isa1200.c
+@@ -311,19 +311,13 @@ static int isa1200_of_probe(struct i2c_client *client)
+ 		return dev_err_probe(dev, PTR_ERR(isa->clk),
+ 				     "failed to get clock\n");
  
--	pcdev->pi[index].admin_state_enabled = ret;
- 	psec->ps = regulator_get_exclusive(pcdev->dev,
- 					   rdev_get_name(pcdev->pi[index].rdev));
- 	if (IS_ERR(psec->ps)) {
+-	isa->pwm = devm_pwm_get(dev, NULL);
+-	if (IS_ERR(isa->pwm)) {
+-		err = PTR_ERR(isa->pwm);
+-		if (err == -ENODEV || err == -EINVAL)
+-			isa->pwm = NULL;
+-		else
+-			return dev_err_probe(dev, err, "getting PWM\n");
++	if (!isa->clk) {
++		isa->pwm = devm_pwm_get(dev, NULL);
++		if (IS_ERR(isa->pwm))
++			return dev_err_probe(dev, PTR_ERR(isa->pwm),
++					     "failed to get PWM\n");
+ 	}
+ 
+-	if (!isa->clk && !isa->pwm)
+-		return dev_err_probe(dev, -EINVAL,
+-				     "clock or PWM are required, none were provided\n");
+-
+ 	err = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(isa1200_supplies),
+ 					    isa1200_supplies, &isa->supplies);
+ 	if (err)
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.43.0
+2.47.3
 
