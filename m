@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798292653;
-	b=HrD8MBXK3mu2IXvtvvmsHKEK6UqfH5dGLifvl1MBOTIG5w7hAtBZBmhVpq9UBDwC4YKg
-	 E+kCyFmQrzmI8CB7BJuSYTzL398hcQMLAzlVXGzvDVPUHdqkbWx6maC1nJ2L3bAPYLQS6
-	 5v0iUKbFeosCNnhjsRXzInIFIk0Ly92W33hTx7NaOXa3TW+grKsN/eSBNMYz7CNfGA6mP
-	 91mLrJ7pj6lv1ZZYuKivjL10bOdUzrG2KjzMM5G0g+ttWopH13yxeyxZzdCUcsuSu64Vl
-	 qds2uHTte4ZZ7rEcRtBqmGbc7gnZsT3MjmNPIlh0YLIBYCniv2RQ8zNaWyI0VkiIrxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292653;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=5vMpYEfMnbuMLj9P/rsGpGNGLvomn2Z6S5PPBZnXDWI=;
-	b=Y2Em6ZWjEeJB20E0WumyvEn3Om7hL7ISPbFHKYHnGafxUmrPN4RRLkhV/J+r22ePcr7B
-	 gX8k1aegQtx+0XVFDaWhnjwHinOMxIS7vVI4i3yhFOn/ahp7VECd/IA1RYqHH/wZfcK1X
-	 omSs+pIuQWWyXD9J786Oc/jnjqZdtTcCP7vJdz1vPN5JNX3OdmAFuW1SOthVwfQNV71Db
-	 uQNLmDhRKPr4Y2kmqgCLBtoivOuz5VtqSOXJr2NwshisDnMxU05+mWtG2OH+8gP2rwBm3
-	 /z1kx5NP68F2lfdvlzNYssO42q1+L8SwlAmxhkRVvGW2LzpajNBYMJp0epuYbXHNx5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QnK5qOl2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C43860A2602;
-	Sat, 26 Dec 2026 13:44:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QnK5qOl2
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798292653;
-	b=bVjHlVcFyOL7aJnGz11KHrOJKSsFb/YxZjf5mLy4H2s1aG+VLn0XKpl6FasCQM0jraD5
-	 BEMSc5ExrPgA1UdE0PcXLxDkWRXtnfH+nBX30dDnB1lRkgfVY0ZhijwH9ud4qsr8vpv4n
-	 IIwFUtYmyqRNfsHhgd5rnOH3trtbqAATIg3igWz3iI3crqOFp8FuAlREbSA6vmV6QHgAx
-	 0tSahLLYrFOl0QeYOcAfmrUkCjZfbvQw17pIVQd4LPXy2qYoQ5RB/Wc9QNDp3E3Sco4m7
-	 lSlRMaLsT4HaBPWlCh9hNqXIaM2Kh6IKofsYb5Oh0QDFg5yCxeOIq7HpDScUnKp00CA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798292653;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=5vMpYEfMnbuMLj9P/rsGpGNGLvomn2Z6S5PPBZnXDWI=;
-	b=KsgcEYAbm19vfilYnE+nq+Hl+ZJmPO+bbnsJ9PmH9GAfqSpNg8zAHWTB2Dfx1FjUlJEB
-	 xcllx44lwc00ImXtlgAWT2TO5eP0VpyBUlutOprrg/Bq3zuJ1UfRZqcLx+Iv1n3gsfegi
-	 NsdnXu4K5AfdCPlBZ7DOULBCRO0eZ9+n3TChbhMmJvfE/G3HOliVWj7EAYqaelpn8pH8k
-	 HPzYVV2reshG8Z3T8W4IHcOgyo1fjYdr+ayvdRmXYXUBMSZGT2367/94wT0dHqvAyWkfV
-	 b8ohA/edWwVSQy4278S0AGt59acW7TsdJUpVFJivcQ7AK+n6iuvt52W/Iq2pzggChCw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798292868;
+	b=QCDvO2iVMLS8nQZRb98Rkq5t5yg65CKYukV6p+EBfH2PI40oSePMZ0hWvNePGa6PgXEn
+	 K6mt7+c+MECObmPCoZORBylGCv+3IYv/DMC/2Z7tKLl/ToK7FSs+56L1Ah66nhm0aQEsk
+	 X/zKY9isSDDJ1W3n3koA2VXU9gAtneicD+KK4kp3cHbeVTXGah620SOmHhlI30oV9hyMd
+	 1OzxmxlWdHIVUtc9OU6r1jK/Ii8pE0NZqI17XUIdiGYkTHK9b+B5CPkc+/hDf3/hjG2eB
+	 JUmp5Lv+Pl19cSpQ7FB27PKKg9rur29RcygH/mHEg7QTcnGCya20B9mSAMrbkPE6cIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798292868;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=vaSFF3H4PPd3duScVD5roQG7hRfEv0WpXCN9HtA4SEU=;
+	b=NuLcUBSpS5Ni7jtVg/xwy9Hl/zdCQ9Ew+orDV/Tq7wdhGRbxxrulEUAYucithNr8nwCU
+	 0WYJJdWSDbHPvs3IYUWEWio+ok3hlBSS8qd0L/XjN9rwhs2z45P77lGAo+jUhyVv6FlvG
+	 OThU7X17LcGP3adBlNecloYAA/nuRVLMMKfKDylAvg8U6IZUyY2HTpVtIfRV9ehmE5VfB
+	 3W90UX22A8HHK+6R71RVg7HflSfaZ7QRn5uxcIRcP7sEz2v3gfCVluHLHnjPsV7XQolhs
+	 kW3KrmjNLS08vI4XZYAR0BjSv6IONV6vlcMwz0JcYYvtJYINo70a1NENzBG2vKhJSog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tkBJvFRg;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4B1271F000DC;
-	Sat, 26 Dec 2026 13:44:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798292653;
-	bh=5vMpYEfMnbuMLj9P/rsGpGNGLvomn2Z6S5PPBZnXDWI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QnK5qOl2iL6xymgaLPNSy3LsA7nX4wJ4/xQVbIY75EYPv7G3R4NWj6YnxtIs5jmnw
-	 iu79w7ToBIpDIQlLC/QNTjkQFCLh5P0e6E4pE/T4CVjcixHP1Mq22/OA33jsdq30MT
-	 MwY/DCNnUnuc4szDdscvDfZZ0McVtz1g+bbHptTtH0WN57rFAe9ZktX5x0GjlIYr3h
-	 1/Y5eQnqGAMPrn6T/3oAtYFQ+bZBBq8nCTGDnD1QqrKOzluBSsOWTvm0+IB3JmUYqE
-	 5kRcmAb4rirB86aD/TqJcQy4lgGq3d3r/ucxGsBtDf+wfqdVjSuxOkpUpTE9LvXN1o
-	 t7Jhd84Mkt9rw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AC38D57D03;
-	Sat, 26 Dec 2026 13:44:11 +0000 (UTC)
-From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 26 Dec 2026 15:43:45 +0200
-Subject: [PATCH v2 13/35] usb: typec: Handle retimers in typec_set_mode()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 926B4606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:47:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 926B4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tkBJvFRg
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3bb70a29d57so3264894a91.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:47:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798292867; x=1798897667; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vaSFF3H4PPd3duScVD5roQG7hRfEv0WpXCN9HtA4SEU=;
+        b=tkBJvFRg9YZXnBggr1GK19QVBKNXxXuhkoGc8lgCZP/uKUa7FHbL32BatDExttCCp6
+         iR+lFCa5aPH8O9ZSe62Fs6Yqk36NLcrn2jDoAru3+zaAvVv+OZNikOiM58GoVSJOdWew
+         5dQhidHDQgfaqmw0vv+o10CkQesTb1ozsGB99sZcfR4nWQYfhOrvc2vUyss6Gye+Ly5N
+         9LV4bNeXIcIyvOav/87eHn+jLSPYHUGhFS1w4c1vQbNm4/HLmQQV8Yfocw0sQ7NrNGvy
+         H+HX0FLXEoG3fuO2icAxn6p7IbGw2LLQA/v5cEF5UK3rBUROPCn/OJQl/k0uROlSlMu/
+         M6qQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798292867; x=1798897667;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vaSFF3H4PPd3duScVD5roQG7hRfEv0WpXCN9HtA4SEU=;
+        b=YzoBaiKU8amFLf++sJ8MHfOm1Lbprs8dSF62BoyAT4uXSCe6RzLZN9G0DROBhruRwX
+         X8kqXauMYUyWFTrTJ1x+fjhuv6WMGQbD7Z4sbB0LdwaC6YRVqWzAgA2eei//XX9Vc6QN
+         kJgrECLdYkQ4NrYUr8bQSpUnkpspZXokojuPQW3Vpa/3e/Fg8riX4iOHV/jtuHBwradE
+         ZKVBpYQ/gG5aPOMEPKK2rxuCks3WFX5hG2Gy38UTpY1/gobWV3v4SGx6rZ7/OeJEtsqg
+         9xEIrXp6Rn8DZy2qgz95l/a9gtzzYRoajD/OzN8NtwmOamYCUNPAHBH3z2NeoKcCxVYt
+         u0Cg==
+X-Forwarded-Encrypted: i=1; AL+hErHKh4HC+7ERESiKKGQjbiQ4qf3bgRIDqeZLCwjzukVBFL8th3bFvNhKVvQpmrCaA1XKOZlytuoWL83vcfw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHs/MRol9ka/a5PDep3oxZTUl+L5JtxFE4enHptdGlkJpGKmJyq
+	c1cM+/wMEMoi/p7TpV3gmU9HcN9iBHEq6trBa6aPrQ37d4qQtBzrC7x9
+X-Gm-Gg: AZFdTZcUSWNO2QJSPeUtlMN42Fh/W2Pg03oozANDEzX4O9q3A2wO+0TRv9bIf09M8Nq
+	4RKGKMrz1vIjs3b36Uic6+s28X7eIKYmA28XuK2ZmbOMoY6iQ/kWlU8dfLllF/f3f+6JQepaBFg
+	ZTqyKMa6HOlWe/JVX5vaEM6+gl9RlmJTMsoczRBAW1AVo7cOmwjKrcNNEK0dZZ2+N13v92gJyV4
+	/ZhBgxQSPuNDdVIb0FZq8Z9MZJP0IQWNLTPjXxMZdWY3PJdFTklXzb5fjN2+AqKWWQfvD6z03oI
+	4IMKAceXKPWJ6741PSEvSOUPo+PxOqIayuxu6l+1+oeBxfydwD0P3CWF0YVSND8mA0paVMkbYq3
+	ZJF9v9IriWxdPvbBqYCMh7dNi6oo50/XO34B0fK7/UHQAbE0ugsFpx/vF7sEqunwSKr/EXSJyAD
+	0ZRkSZ3xPyxTe7VNtuK2qb8x6Uj+/f+Pdc7eVHNxO27xL156YmaVAcFnza4E5pqOG/1KkpGBqw2
+	xRtqd32II5g1yTRjLfYLchD83Ao1XAZ2rKi7pJqQwG2NrDeSI9njO4UxAsEWaa3tr8AtFG2iHoz
+	6z81L70BjLm87zwxsksLKih4Vxwze+o4I4BPKfdW6leEu4bfWi63owo1oaU8JCJK/okoBaOPoOc
+	eQQtqMJSQVdm8
+X-Received: by 2002:a17:90b:4c10:b0:3b5:9a2:c8ab with SMTP id 98e67ed59e1d1-3bbbb9d8657mr11439520a91.67.1798292866815;
+        Sat, 26 Dec 2026 05:47:46 -0800 (PST)
+Received: from nzzhao-ThinkCentre-M760t.mioffice.cn ([43.224.245.179])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4ed87bsm23349168a91.2.2026.12.26.05.47.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 05:47:46 -0800 (PST)
+From: Nanzhe Zhao <nzzhao.sigma@gmail.com>
+To: luojiahao.fs@bytedance.com
+Cc: jaegeuk@kernel.org,
+	chao@kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] f2fs: compress: fix FI_COMPRESS_RELEASED checks
+Date: Sat, 26 Dec 2026 21:47:42 +0800
+Message-ID: <179829279027.3470626.2167195048731958519@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261221130827.1005815-1-luojiahao.fs@bytedance.com>
+References: <20261221062230.3151139-1-nzzhao.sigma@gmail.com> <20261221130827.1005815-1-luojiahao.fs@bytedance.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,87 +103,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261226-ucsi-glink-altmode-v2-13-1f61ceb72f8f@oss.qualcomm.com>
-References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
-In-Reply-To: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- RD Babiera <rdbabiera@google.com>, Benson Leung <bleung@chromium.org>, 
- Abhishek Pandit-Subedi <abhishekpandit@chromium.org>, 
- Pengyu Luo <mitltlatltl@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Bjorn Andersson <andersson@kernel.org>, Jameson Thies <jthies@google.com>, 
- Andrei Kuchynski <akuchynski@chromium.org>, 
- Tzung-Bi Shih <tzungbi@kernel.org>, Sven Peter <sven@kernel.org>, 
- Guenter Roeck <groeck@chromium.org>, Konrad Dybcio <konradybcio@kernel.org>, 
- Abel Vesa <abelvesa@kernel.org>
-Cc: linux-usb@vger.kernel.org, chrome-platform@lists.linux.dev, 
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- Dmitry Baryshkov <lumag@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1455;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=9e400buSQcyycc1NLXnpWiVXm+FoMPDrNAZZclbrxXY=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8SXmz/Nlk3cXRST/Dii2H58a8jG/nVxpFEZk
- SQc9La/oxKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/ElwAKCRCLPIo+Aiko
- 1ZQMB/9yVZqTR5h+Fpw57jCE3ND8UhiPGkBE+3Eg2TL6jiLFkdZ1RuMKILoLkrklGGAzJTPQQnq
- A6wMZGIzKjzS5mq2Pj8/PpVA5T9oJ7YQv8XaqgG//DQvfJM2r8tZM4fiKi5AHOYXeobChxQWF0H
- /2o6B5uTtJ0yCaopJdD7oLyDIzQvVx+aq4Z2ZeOLlGtHwqD8TSbKo9+YABhFOBXEaKHBcS1K/p8
- onMG6+4c+KOK4Wirs/U+/lpT7oAAgijhacnvds20LI5bJfHMie/lS1NV4yNKvu99oItlRSkSAXc
- yzFORWON0uiDAJN9b6U6LnomdC8/5ilmZEf4e7wP3sWPwyFq
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Endpoint-Received: by B4 Relay for
- dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
-X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 8bit
 
-From: Dmitry Baryshkov <dmitry.baryshkov@linaro.org>
+Hi Jiahao,
 
-Make typec_set_mode() also handle retimers in addition to muxes. Setting
-the USB mode requires retimers to be configured in addition to just
-switching the mux configuration.
+I note you put patch v2 in the same thread as v1.  Could you please start
+a new thread when you send the next version?  It helps patchwork/b4 and
+reviewers track each revision separately.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@linaro.org>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@linaro.org>
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- drivers/usb/typec/class.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/usb/typec/class.c b/drivers/usb/typec/class.c
-index f95418d020b5..ee7eca8a1a5a 100644
---- a/drivers/usb/typec/class.c
-+++ b/drivers/usb/typec/class.c
-@@ -2500,14 +2500,21 @@ EXPORT_SYMBOL_GPL(typec_get_orientation);
-  * @mode: Accessory Mode, USB Operation or Safe State
-  *
-  * Configure @port for Accessory Mode @mode. This function will configure the
-- * muxes needed for @mode.
-+ * muxes and retimers needed for @mode.
-  */
- int typec_set_mode(struct typec_port *port, int mode)
- {
-+	struct typec_retimer_state retimer_state = { };
- 	struct typec_mux_state state = { };
-+	int ret;
- 
-+	retimer_state.mode = mode;
- 	state.mode = mode;
- 
-+	ret = typec_retimer_set(port->retimer, &retimer_state);
-+	if (ret)
-+		return ret;
-+
- 	return typec_mux_set(port->mux, &state);
- }
- EXPORT_SYMBOL_GPL(typec_set_mode);
-
--- 
-2.47.3
-
-
+Thanks,
+Nanzhe
