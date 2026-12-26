@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798269105;
-	b=2qVFVQvHjZ6ymRGpf/8JWmDL1fdNf/aLSVJPXaMZmjyFkfAOiR5FZpr4dWKMgD9NWvhL
-	 ycfeCAPHDBo/YLBJRBbrmwymfFih6Adt7O2EAh5fw2SWUA5R2LRjQmMggCiM0W/qf6JTJ
-	 ylLlRUHpSRnyozJ+h/2QeoZ4DcOW5PNz0r3YPS0h131KzeVTfMBaIe/PO52yea8zimXjx
-	 4NhufAl7dhPXt7a06EEYFN5WDS4xI4vnfLA+xoUvNvJCBZGre6qcAiuoqmP5KQBOV5hBh
-	 FRLREIsrS9vAaX4GhqhRehcNl7NvL3k3PSUrg14mOOyY3vH0y97CczMmK/r3Bsv5+eQ==
+	t=1798269307;
+	b=f2wu8jVk8x6MR+HDAwalCiEd254eqLuKCdu5k0PB4ZQyi1rLhXtY2KDYJmQ0CnVZYH3V
+	 7z//S8ER9ZNO7iNM0N2WtTyRZClnQiwX1V378MjB/pdSo5wmrc8yVi/x8w1VraJBboYNq
+	 BFY2wt60D+ReubVsEiMUCv/YmsZ9PohrV64QgVghwiFwFDSRnjusZRFJsEl3Pxvgr6QLG
+	 PhIK6kUvqwLRWec6zZLzmG5kp6VzkJnvb0kFjQ813+ZwYNVYi9XbsL4iwRAebcVO8eTjP
+	 p4x4ncd8Ds9YQ78zGa1Cr6H7GH+O+k10+9ixsOB3f12DquoYG3hwvBQDqZrezCUHA1A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798269105;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=VtvmWDc4Fu5Zph6qYy9eL2P92vHI/rmNMvXrXrB1oZ4=;
-	b=ie6zsI9yjPuRLYlcV11yBzlOylSAzJFoyUiMDwOspQXNyf+bioxa2LFnkfSE8/Dfa8Z8
-	 YxhFRS9fQQJt1hkT/+m0rRsxdnIV4piMSw8MJiU4DxN+0KZkXk50dYsKH3X3cwNoggYFo
-	 F77Qz0sMIrljBjsID7fGjBgbzBVGsLBerD943m//PGIgYn+KcSVohJbz6WYXR9hhtpKbO
-	 Abd9RhR0G7jxaOoxOz9LZfOq7+qmTM+MY/H1Xpip6ywAWiVY1k0QSc6rXLW99XGhoumTa
-	 RCygeP1lpHp+3vpALbpGJOymrzpi5MknGVZo+3jfKcJp6qy4o8hc8lxJWY/k13vUynw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798269307;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=lZt7pueFaTExq5LajI/m90wIsrg7EbfsrnGvSB5fgew=;
+	b=YvmlHP9xwQ6F01JoZeldi1kVgx5kiFpYQep9BVlC2llumQkq6DFjAs3zypGu/C7tkQIL
+	 WBPYyNxNsgHYVp/hEYfh8e+JJdv/LpP8yhVkWtly4ayQbKL69peExuGYPB0UwTUr7+fCX
+	 iyllXp7efjGE3miyrTrbdAjbWFP2xCKXhXpYuE6MAym0tPfgsaaP7auXYCiVmttdtf9tA
+	 OnM+BOZbE0DB5T1Wo85Vati+xZP2P+XTnuYjizM7Zer2guZefO0nRZkMJ8PHdcQ+lNOPr
+	 HSryOarQNiLkvuN4vlOWtGpuywvS/+90jk0h/BnBD0x+CKtvIx03X+XQ3PWlS+w1Utg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ikR7Yzc/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC7E9606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 07:11:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikR7Yzc/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798269105;
-	b=f7P4ns53V/nkWIkztQqv8sYvXENTWxxPb8JgZLuiS9b2izLgKW9U1vIJl9+uHYMsn8Vt
-	 uuwx4a6ALw94Aer/VAmU8ZxB2Ta6PJebthnLDhSWjCrenGcQUcCXyWf0lBkGuZvTdEM/R
-	 5c2QaibPirUg+YnM6Yk48n+KKSguDGnrGvXhScgDCk1fzHZz+QOEqboP/GRiBw+KQrqz9
-	 z+wqEOWBa6yd6ADLffpwfn1APGO6/tL1wB+j7/BVY40P1AXQdAAfAW6u0kPCs2fnQh5uc
-	 h9nLDZkhyWpNUzNxR687wnLEyBLX5vF/k8/6NdBhx/cmFNC1s58p/v3kQlVmOvcRxHw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798269105;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=VtvmWDc4Fu5Zph6qYy9eL2P92vHI/rmNMvXrXrB1oZ4=;
-	b=Fl2U0Taia83zIatlZAnpwRuUGi2PI7tJ92XOC9B99C0Np+EZkvOSjm/+rr6tAftRSWQL
-	 LkiQQe2TmcXMY0bKgfyoGuaGccpgR/2B9UzXfiG0wyoZJY3l9KJzvnsnOS9TGDu82/yR0
-	 55ev/q7i9efgDFWcCey429+GY0vsyywlAma/Fq4FCgqt35CDilOQCF7hHRDHkM1pE2nH5
-	 pWg8jrZuo1LjhTaEeZHYe9maZvIPfJzLjJRVplu6hKu47soLhs1XOlgRa2fwhpFRsmyrq
-	 rnXG0l3z6/kOyIbonTVoxFIi1VTx1IL4sJdvLlHGK2lad+oZ1j/0XB4xtNy+m11mNvw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zrlu0pnO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D94DD1F000D9;
-	Sat, 26 Dec 2026 07:11:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798269105;
-	bh=VtvmWDc4Fu5Zph6qYy9eL2P92vHI/rmNMvXrXrB1oZ4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ikR7Yzc/vQOATxhtCUeiXPt3OWeW75oW5a4hzdDrAqa9hqCD0futFYN/UYp2xQ1uH
-	 jCgBd14O300f0FLke5C70rlcY/zYboNwt7gcahLPWaPqX2Cs1K+pRBDBb7psHdWjCm
-	 orJoTDyYY8Zt/B+VCgCqEAEUUDVxaaxA3fGdVl+AptasckUeymMvUA54JGes5js92N
-	 B6yuwhytvmnusiAlX7ynTJ5N2OcjM2IvaaRguGm73gfnvgdJvKlw8IO4ts2nI070Iv
-	 kI3j4j/g1MmCWaWOfWWcBxFfzdeeTXL6EnJJPISsjORpD53fOWSWqa+zvBOmPDhbVa
-	 DvTXx3ZTbHGbA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3764A57B7B;
-	Sat, 26 Dec 2026 07:11:44 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 07:11:43 +0000
-Subject: [PATCH] drm/etnaviv: Reject copy-on-write mappings of native GEM
- objects
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74AB4606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 07:15:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74AB4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zrlu0pnO
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-731aea7597eso3223588eaf.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 23:15:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798269306; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f6Gdt8/1knyVDFVkL4L5+oJ6xDJFDPqhP3Buj+T+i6m46fb4WMO7i931z91DijjvrW
+         TQJHNghk14rmTU3cmB4h6DAIhLQ0/iCJocNMCTKivHhzwMFBKIfmacOrl2cso2cuu92G
+         goERTVaTv6/Eo/PeszAjCNAmMj0Vin3nWnI2MB8bvk200SjR06WoXNZJ2aP6siy/31GJ
+         G40kLytxJTONSNV0T2Kcm8rBvWO4KFUr9jcgIoLsvna5lt8ZHdD3M1moV/oL+cPfRcrH
+         ycv2uNB6moQvFiwc8WIsaJAkm32iS7qHmFka8KD3nVAlwmLIUHlrIYFbTpgjnjEhjVyT
+         851A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=lZt7pueFaTExq5LajI/m90wIsrg7EbfsrnGvSB5fgew=;
+        fh=elx5r+en1z3OWA2NUkW5PqAwjFeB4WK2GPvv4Q4Bw8w=;
+        b=B5+o8427jYGxTTtLgQ0ZzAdp7cSpNjZE2rg9WGR8eJgyLW0qmfrSCMFX4aR8p/uk7d
+         EpfHhbq8IjmNBMy2gFz0o4Rx4WnIAYIeBifhJIlbWMVV9HWvrcFMirpB8W9s6ES6n4hO
+         ZRf8u3mWM3/ibu+K4toHyAVBlT72g9QpVA75fDM5uUb5IT8xAGmTfZsv3ayJnFeHQ8IM
+         O1r0teOVdGDnvtbYCYksALCibnrdejk1YSXzD6TlM2yLfl6maPW9ALgxk9F3hY07R7VF
+         fUGS7GFaKWs4dqDz36j4kRWb/8rbBkG7L+a74VegJqlY3FEkGbX/NwwLCIoBdrBNYgYu
+         ge9w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798269306; x=1798874106; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lZt7pueFaTExq5LajI/m90wIsrg7EbfsrnGvSB5fgew=;
+        b=zrlu0pnO3gjKD6gCcTLsDtFEJiVXgWpguXsKGAZZLJpV3dlZHUowefEZL27KySIvFi
+         M/cC4m6gNmLaoYMrX3VyEKu0qGivpx1I3sq5LikRGih8zt/5S7r7QDXCsQtLZep5XQ7Q
+         XVZ5yFb2qrHHpveNtieFVFSKNfKTzV3xyundTQgFZ4I4eaNUhHbtJQvcIyxPFqPcK1TT
+         WoZKrPOYwKFy/xenTTQzZrMEnqbN82K+egXWQ/+xNONHZkX+0TeWPb2fVYbmFyuYQryh
+         7g28ZZGONMQg5SM+VD6O4aicgh9A/FUYpQHs2DeTTSron/BGV8X92hN1uouf/x70rNlI
+         aV+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798269306; x=1798874106;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=lZt7pueFaTExq5LajI/m90wIsrg7EbfsrnGvSB5fgew=;
+        b=0y3Wxow8qJ/xoYE7OPPKiX7C0/MlO7u/q2cL1d/xNJyqr441kq6E8ddZ+Qk9y2xMmu
+         DKDE4lLaye0irUBmqPhsm/anMym/T878htD06hnpniewRMWw1mGKChX5LvLuhHkj3Wl0
+         jeL8f/OZfW6YsUVghfjcwx4DxDljF3lHaYygNRY1AyL5iWncxnfIuUxfwzAHtNgtKYyI
+         YQNDR1Q103axTycm1UcxF1Fo9b1CDiSw4LloYfXs7kMwkyWk6VPUUoaqp0pLr3AscADy
+         XVwayUK8zZUPyyc7YkPnLT5au1ngh+6BOoIHnZ00IWb+XXwGTRwHGi0DHb9AgvCCCXoP
+         BI/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFOOZwkx90iNoYZXRyhExE5VNbtd0HGuZMQ4T2rCVvPHfbNeII96uOJJKlHx0M1CYajkH1PcxDS9xkKcXU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGb/GvEHPXWlh0xZrq3VQeqQyEXGKgqsOGZOxKHHglXbbh4ROnV
+	TUG5mJYRmcB3DhwVFBbVTqla9XEhnYv0HLEeYajY5Tv6HMYUh8z1BniZekqW9kFXfXXGbPfbw+z
+	UlSbV0ZdeznCFleuTrsziNyauH8aFOjw=
+X-Gm-Gg: AZFdTZdPheoXVv+l7D+jUvXP4lEcaQiYL3Elq5D6jlMRH1Uex1JKzNmvqRM1tS29ej2
+	K/ET7r+ZrDNXtRFS7ijWyFFOKRuktATL+BwQFcOCb6oAjWqjg9SeadVG73EZ+Z9eHQxaJZHjUwA
+	bfVb7HNdrB2gxkhiLRg8LWOc30OSk11595hh2HPrWBlrmrqpIJkTJc+y2I9cJSDAbw6WxWcsY5t
+	kFq/phVS4OgcA2+FRm4dEHqcNn3RFb2XblnqN8LAnvFoWnEzRS0guO/MN7wAL2+hOzMkoOffb+v
+	7lLcNTaAE9hfXx1IHJU6oTIRLMl90LjLJ3A3jafExDM4CnXjh+fHG4Wopicklg5SvhOwlaVgNmt
+	OeHzYAtqKiWSoo7kiEY//Ov/FLiM1S9QKIdROt/WRj2WYvHOZHj9XI6Srcz4=
+X-Received: by 2002:a05:6820:6ae5:b0:71a:d8d7:91aa with SMTP id
+ 006d021491bc7-73ac40fa2b6mr7784926eaf.17.1798269306475; Fri, 25 Dec 2026
+ 23:15:06 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,76 +101,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261226-etnaviv-cow-v1-1-0d4474ddeeb0@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAK5oL2sC/yXMQQ5AMBBA0avIrDVhSBeuIhZag7FopaUkTe+uW
- L7F/xE8OSYPXRHBUWDP1mTUZQF6Hc1CgqdswApljSgFHWYMHIS2l1BSYaOpbecGIRe7o5nv79Y
- Pv/2pNtLHu4CUHkn7E5hvAAAA
-X-Change-ID: 20261226-etnaviv-cow-b6b23ce44f32
-To: l.stach@pengutronix.de
-Cc: linux+etnaviv@armlinux.org.uk, etnaviv@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, christian.gmeiner@gmail.com, simona@ffwll.ch, 
- airlied@gmail.com, dri-devel@lists.freedesktop.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798269103; l=1636;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=/qCkXrohkU8dGHBRiynuIlDCe8giygQB+QjSz4lpDXg=;
- b=zA3DGf4eocsBYEnDvlCYQxdazrDDPlTnHlST8TqqQFI77+ZVAsng82Vga/bEYATnNuB//TuUX
- B8Y8VuNGcCnDJq/bDumzFPMAwN9W9UNrRgY0tJc3w67Bgyn+lGBCSPK
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+From: Carlos Caiza <ccelc7@gmail.com>
+Date: Sat, 26 Dec 2026 02:14:55 -0500
+X-Gm-Features: Aa3M54pcCDB6EaJq3t-maCXFg128x8vm9ApLYXi9cBkiBShcMPHZSPOBYoiO9Pw
+Message-ID: <CAKBaGX3-KW1T0xXXewziRBKPEKuZv3Vb2Jxs=CMfs-M-x9ZvDw@mail.gmail.com>
+Subject: [REGRESSION] mtd: spi-nor: 5 s stall on every s2idle resume since v7.2
+To: Miquel Raynal <miquel.raynal@bootlin.com>, Michael Walle <mwalle@kernel.org>
+Cc: Pratyush Yadav <pratyush@kernel.org>, Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
+	Mika Westerberg <westeri@kernel.org>, linux-mtd@lists.infradead.org, 
+	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+Hi,
 
-etnaviv_gem_mmap_obj() sets VM_PFNMAP, and etnaviv_gem_fault()
-inserts PFNs with vmf_insert_pfn(). However, the mmap callback does
-not reject copy-on-write mappings, which vmf_insert_pfn_prot() does
-not support with VM_PFNMAP:
+Since v7.2, my laptop freezes for 5 seconds on every resume from s2idle.
 
-	BUG_ON((vma->vm_flags & VM_PFNMAP) && vma_is_cow_mapping(vma));
+The cause is b7b63475903c ("mtd: spi-nor: Create a local SR cache"). It
+reads the status register in spi_nor_init(), which also runs on resume.
+By then the driver can't reach the Intel SPI controller: soon after boot,
+the firmware moves BAR 0 back to its own address (0xfe010000), while the
+driver keeps using the one the kernel assigned (0x4f800000). The driver
+reads all ones, takes that for a cycle in progress, and waits for the 5 s
+INTEL_SPI_TIMEOUT.
 
-So a page fault on a private mapping of a native GEM object can hit
-this BUG_ON().
+BAR 0 moves on v7.1 too, but v7.1 didn't read the flash on resume. The
+move itself looks like a firmware bug, so that would be a separate report
+for the firmware provider. Also, I could only test this laptop, so I
+don't know how many other machines are affected.
 
-Reject copy-on-write mappings with -EINVAL before setting VM_PFNMAP,
-as drm_gem_shmem_mmap() does since commit 39bc27bd6880
-("drm/shmem-helper: Fix BUG_ON() on mmap(PROT_WRITE, MAP_PRIVATE)").
-Userptr objects can't be mapped, and imported dma-bufs are mapped by
-the exporter, so they are not affected.
+#regzbot introduced: b7b63475903c
 
-Found with a static analysis tool and checked by hand.
+Tested on mainline kernels.
 
-Fixes: a3b4c2f9b039 ("drm/etnaviv: switch to PFN mappings")
-Cc: stable@vger.kernel.org
-Reported-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Compile tested only (arm64, W=1). I don't have the hardware, so I have
-not run it.
----
- drivers/gpu/drm/etnaviv/etnaviv_gem.c | 3 +++
- 1 file changed, 3 insertions(+)
+    Stalls:
+      7.4
+      7.2-rc7
+      7.1 with spi-nor as of b7b63475903c
 
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gem.c b/drivers/gpu/drm/etnaviv/etnaviv_gem.c
-index f9c8b7b2bfc7..3744487b2be0 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_gem.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_gem.c
-@@ -131,6 +131,9 @@ static int etnaviv_gem_mmap_obj(struct etnaviv_gem_object *etnaviv_obj,
- {
- 	pgprot_t vm_page_prot;
- 
-+	if (vma_is_cow_mapping(vma))
-+		return -EINVAL;
-+
- 	vm_flags_set(vma, VM_PFNMAP | VM_DONTEXPAND | VM_DONTDUMP);
- 
- 	vm_page_prot = vma_get_page_prot(vma);
+    Doesn't stall:
+      7.1
+      7.1 with spi-nor as of the commit just before b7b63475903c
+      7.4 with the read moved to spi_nor_scan()
 
+A plain revert isn't possible on v7.4, because later code uses the cache.
 
+The read move could be a fix, if the cache doesn't need a refresh on
+resume.
 
+Hardware: HP 250 G8 (board 881D, BIOS F.71), Core i5-1135G7, SPI
+controller 8086:a0a4, XM25QH128A flash. Running Arch Linux.
 
+As a disclaimer, claude helped with the diagnosis and report.
+
+I can send dmesg, .config, traces or the change I tested, and I'm happy
+to test patches.
+
+Best Regards,
+Carlos
