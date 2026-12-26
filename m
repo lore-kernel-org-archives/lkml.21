@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798261515;
-	b=bQIE7HLvdB6ISS04PD3+mZcjTBfBGjJa7S3Sf7jW+7ronOthVSBiGARdETYzv552R2XS
-	 vf2pIxKoOdPnMu+OeLH6wxmmK3fbX1ekg7BJ+S9+Dff34K5gpSOq1IlAjCEO77hvKvcD5
-	 EbsO3+Pk7E6vSy7WR9JqH6XEEmjyNSw0q+th/Inu1ikW8v/JYd9scL5OMvk5QWwF2eg9V
-	 JVQkgTy32HVsXlZ3Dx0P3pXfCfjwvyIgBCCgH7EbqqQjIQBmyOTfE6Eh8CF/nO+SoxltC
-	 EMX/wv/SAV81ajjuUeCqDnuB7bVRBkR7m8owazm39laHeyW/KiT1rsIK756xaXw02ow==
+	t=1798261994;
+	b=10BnOVlvWcASq1mGpnJcgEp57ustHmbr7D+wnpHB1VNazMpwFUj4yeeJuiHtFdJmso4C
+	 Sqxhvs3DfGlntPf3XMXPPvQTxhB4Xn6HVcJACq2cDGM4o1TwndtDuE4wMXjgkxYn98qD3
+	 RskTTL1lyZqX3omYQV9GIuxCmC1H+IZiPk8dQ0n4aWgVQJt6o0RFcZco64XmR9TUZZTde
+	 vrLaCqbL3nodj/InxtsUPbLbbyIsXVknmxueZLfj/qw0PH48ZTOVtL6qwlPRc0a+ujeWa
+	 bIHNILFAchadpcrv1wSxEv6gK88Bjoe8OUHw35QNwmF05pzmGTr0Yfd3VssBbfTLwbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798261515;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0Zz9sNf9Dr4osunePiXLOlw2VT61MiwRmUW6px9FUt0=;
-	b=gwUTDl+WRV9o+R2wJOzB73mAayzOzoNzvNwv4K4v7G7mfvpz/GPnrDTwBUnoUu/aPlzM
-	 n5UJqmQKFyfH/mHUNhpes+VANHf5zWmJlYWPYsMpZFqz6zHUrhfIRFEuJW2r6bDTMfVEU
-	 bkgAdvtB8jiggRrfPsD9GK92O0c9I7DZkMnBb63TMPSH6TjKw+1Dgt07B5TmfpNCQ/3ZO
-	 FlWhyROhdbfqhCsWvYga0vyx+dsD73kLbn9z4hyqi5b7NSuJCTQVEYUO7ddfDKzONIryc
-	 pPy88WzEDwSMyGPh2AIaWSJrU7THjPykCuDImLVmRwvkudG3WUiNpxg7stE9E5sqQZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798261994;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=oWI2rWoDUAk5IzIcos20yZBDM93KDM0m1FEyZkn31k0=;
+	b=GMXpsOqeBJjK97ZAljkTSXwhd68xXmIesVWnGu1aOlczQmRly8kyOxNtVdmYLBG9jgSi
+	 GspZHz1YrUk7ytjgzgD5KXpICTNc88Umr/sDxCAMN1WXJya+B02b6+sH4GJG5zGNHm9Ee
+	 qTBZ0BNeBALVHV/ZqlRQV7ce9UkDkjWGiAcC2yI/W1RGeEY90b88W+4713Tw+G4Y2/bbb
+	 9eO7UJvYLLwWiOhj4dlLCUPp7FNfN+/8GWL81uggpYR0czIsEW4K1Mph6ieaBKjLzCUT3
+	 3iS5WH+HcRmLAy9RpFxsSXz5+5YhJGwN4lzOQHJu3hfOEJMQZvHTQP1QpTw9ufk0q3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=har.mn;
-	spf=pass smtp.mailfrom=har.mn;
-	dkim=pass header.d=har.mn header.i=@har.mn header.a=rsa-sha256 header.s=google header.b=lCgmQk9U;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ArVV+aIU;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B439606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:05:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B439606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=har.mn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=har.mn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F0E606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:13:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3F0E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=har.mn header.i=@har.mn header.a=rsa-sha256 header.s=google header.b=lCgmQk9U
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38ab58f2d41so8965735eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:05:14 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ArVV+aIU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=har.mn; s=google; t=1798261513; x=1798866313; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0Zz9sNf9Dr4osunePiXLOlw2VT61MiwRmUW6px9FUt0=;
-        b=lCgmQk9UZmMknf91UHB9g+R8Rf3g/JW2P3YbaNQT7tn+kPV+GUnIHyjdx6TWFOWyjg
-         jtyaRXcgK6G0ZyN2K9dO/kvWFEV/cTzLAV3MDsu6bZafsQrAx5b9UIe9IF1cx4NjHefS
-         3ugjXhNJtKiYfSqyiAxRQ2UwJjTYm8hL+utXjnWAVGApvR2HiGIzQVtheK6HtSCjPa8i
-         EXchU7nYwdWawA3a00R4B8yzyq83Pu4qXNH7SXfIu8kpd2EitN28sEmEGjby/S2M6yTf
-         hJBzeFrwuB9pS9Ky9x/0edKUGC0/wTNmf34O3Ba+cnR5O+NZIP1PIPaxopH7A9nW3fWU
-         brpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798261513; x=1798866313;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0Zz9sNf9Dr4osunePiXLOlw2VT61MiwRmUW6px9FUt0=;
-        b=sKueB+v2AzkSXtaEJF5+2swyThD1G7VWLW3gQW9ltHUlcmT/i/EW7OwEiMFB0kIwqV
-         GpEg8BkVAVZx7v0rY6DP1vRjaz/1lIM5+NF+N1+E1TJpvUSiUSFA2oz6Kb/MPDkDWZ54
-         /5xqtZBkHCSNaCqNN9mfNMKfCnbMIfij2RU3rCYSodYC7+j6KTsGCyqBEM0Lh6yRuV1t
-         /CwcDK6eu6miqGQiJK1VCteOF9f4EUZ1YM1NgC6QKru3e6st09/mGwLm5BwJkbtOiT4B
-         cv/LbEZUUqBrTf8Y+ErOYwpXnqlkYRqYaAzubitaqLzeHvyqrK8Hfp5+KquLtGwa4vVv
-         /CtQ==
-X-Forwarded-Encrypted: i=1; AL+hErHvVmS9ttpgKPTytKZc7vRMWTY+KpaH4yOltT4mVqColszcFk9cRc9jPXQe537jVj95t3be8MBGUkRgw/E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXs7DOZ1C6orrFxzbp0bFywvjfbPbkoe3zbBfVX8txncLL6H83
-	/t7um4uIqw8aGsp9jsXFwNCuDtb+VGkp8hxfuDNpmxK0OW2DcOVn0CJ5jt5rB9Nl8Q==
-X-Gm-Gg: AZFdTZe9tUTm1YkTpLWOAJZ4vSRAVvmqva0RRjYaff5H5wQSUWSqrlcJL2klb/DD43m
-	4u624QLfx5H2gUFlfGiNDRWT/FFd4XHEupguBfzd/t6MXDAPm2w+KAlp5uEX6dup0dhuTQyyeSW
-	r14vrnmwMwsh5/R0keSt9YNhqOhCER1f3Z4z0bcbEoeMc1Q4P2zzVBDq17fXOvBxBm9MEC9k0NN
-	CApg067KAilD92RJvlB0bvVN6PK9I2DQ8K9PTXUdU682sENo8amIiERR/tJmUUq4lY1OtXXlhHX
-	XOofygSp3/brx4Jw8X53nPgIN1F8T4E0GKSesc53tq0loWeB1hoiTopZUPDzY1fOPUJU0oC8XTj
-	0yKP6UUZcp1JC2G+o6IUGZESPG3Vjl6x3huq4FeesW4vVTdxh2zMpegka0+m0yAYMQ1jCc2NKwX
-	Wm2sRQrYesZ0d5HXwEGkPdE+ASEeTFX2k9MaDWhYZ3j13B3EyYOcLJj4+j/z8/LE9q80nWi9uxI
-	fU32Aw/7L7WSlielXNG2QsqmDM94Crq7eK18nG7kXDs0ZFh8HGVFjpED+xc+/oCn1SgQpiEnFgD
-	1erbwqxBl/s5TX/cIhkRjcGH6FiW5iaEhh1PsEsx5LtXziu8f4RBgb5bUVwPWnGoM2SN6Bal5QL
-	8/w==
-X-Received: by 2002:a05:7300:df02:b0:387:58bf:9f57 with SMTP id 5a478bee46e88-38b278d1e50mr17889170eec.17.1798261513401;
-        Fri, 25 Dec 2026 21:05:13 -0800 (PST)
-Received: from zeniba.local (c-76-132-108-20.hsd1.ca.comcast.net. [76.132.108.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm36141580eec.16.2026.12.25.21.05.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 21:05:13 -0800 (PST)
-From: Russell Harmon <russ@har.mn>
-To: George Vernon <george.vernon@canonical.com>
-Cc: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] NFSv4: Apply attributes before installing a directory delegation
-Date: Fri, 25 Dec 2026 21:05:11 -0800
-Message-ID: <20261226050511.4147757-1-russ@har.mn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208174649.207365-1-george.vernon@canonical.com>
-References: <20261208174649.207365-1-george.vernon@canonical.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798261993; x=1829797993;
+  h=date:from:to:cc:subject:message-id;
+  bh=oWI2rWoDUAk5IzIcos20yZBDM93KDM0m1FEyZkn31k0=;
+  b=ArVV+aIUehnKcNFwnPyGIw7dA5st5+7UuTbk538fO61mOzTPe4Zea1cP
+   3zQHwFUcRJqwL4y3F1cEsNacgjDrC5XOlwE5asYByKV2wKTwNNhcPqFuk
+   97ZkfRTe/ROB0YGWjtd1d8olYXk9HyESmq/1cfL8hC5d7hGSOx1wjbTAh
+   mMQv70ZuCBTehVHmCxFS/i25B/tT3X4Bhh/M9GtHCifKOhgrsXrC95+Xm
+   Ya7POa+eXvVMeo3FFI8Xz4bCVCpF4/MUdcA2dgq6hkhNa3phx/BvKMaTe
+   KHIhd7qpdbEqYqfKF8xBOZWzAk9/NKCZa6oiwe43vZIpqGUoWMkocVlcv
+   g==;
+X-CSE-ConnectionGUID: C1xzuSC7T/yYtm93sd9jzg==
+X-CSE-MsgGUID: TB6gW1wSTke0w2qyWpUm6A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="7213171"
+X-IronPort-AV: E=Sophos;i="6.29,127,1794902400"; 
+   d="scan'208";a="7213171"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 25 Dec 2026 21:13:12 -0800
+X-CSE-ConnectionGUID: 5wi3U5DIR2SLu+bWsdMADQ==
+X-CSE-MsgGUID: CsUwE3QmTsS6otUWbrNpyQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,127,1794902400"; 
+   d="scan'208";a="20359624"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa006.fm.intel.com with ESMTP; 25 Dec 2026 21:13:10 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xhK5b-000000002oR-3Efr;
+	Sat, 26 Dec 2026 05:13:07 +0000
+Date: Sat, 26 Dec 2026 06:12:23 +0100
+From: kernel test robot <lkp@intel.com>
+To: Lijo Lazar <lijo.lazar@amd.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Alex Deucher <alexander.deucher@amd.com>,
+ Hawking Zhang <Hawking.Zhang@amd.com>
+Subject: include/linux/fortify-string.h:562:4: error: call to
+ '__write_overflow' declared with attribute error: detected write beyond size
+ of object (1st parameter)
+Message-ID: <20261226061107.OBE3tqFY-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,117 +82,163 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-I hit the same bug on v7.3.9, and your patch fixes it there. Mainline and
-v7.3.11 still have the old order.
+Hi Lijo,
 
-The script below needs one machine: knfsd and a loopback NFSv4.2 mount. The
-client lists a directory and looks up three names. The server then gives one
-name to another file, removes one and creates one. The client does a statx
-with AT_STATX_FORCE_SYNC on the directory and looks the names up again.
+FYI, the error/warning still remains.
 
-v7.3.9:
-  a: server 7535, client 7528  <- not the server's
-  gone: server none, client 7529  <- not the server's
-  new: server 7537, client none  <- not the server's
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+commit: 294403fde5ba8e972d1bab88ea56be0fa2ff1f3e drm/amdgpu: bounds check VBIOS name extraction
+date:   6 months ago
+config: powerpc-randconfig-2001-20261226 (https://download.01.org/0day-ci/archive/20261226/20261226061107.OBE3tqFY-lkp@intel.com/config)
+compiler: powerpc-linux-gcc (GCC) 9.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226061107.OBE3tqFY-lkp@intel.com/reproduce)
 
-v7.3.9 with the patch:
-  a: server 7535, client 7535
-  gone: server none, client none
-  new: server 7537, client 7537
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 294403fde5ba ("drm/amdgpu: bounds check VBIOS name extraction")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261226061107.OBE3tqFY-lkp@intel.com/
 
-So it isn't only negative dentries: a removed name still resolves, and a
-replaced name resolves to the old file. After a change to a directory of 600
-files, a listing left 273 names with the old file; with the patch, none.
+All errors (new ones prefixed by >>):
 
-While the client holds the delegation and nothing changes, repeated statx,
-listings and lookups still send no request with the patch.
+   In file included from include/linux/string.h:386,
+                    from include/linux/bitmap.h:13,
+                    from include/linux/cpumask.h:11,
+                    from include/linux/smp.h:13,
+                    from include/linux/lockdep.h:14,
+                    from include/linux/spinlock.h:63,
+                    from include/linux/mmzone.h:8,
+                    from include/linux/gfp.h:7,
+                    from include/linux/umh.h:4,
+                    from include/linux/kmod.h:9,
+                    from include/linux/module.h:18,
+                    from drivers/gpu/drm/amd/amdgpu/atom.c:25:
+   In function 'fortify_memcpy_chk',
+       inlined from 'atom_get_vbios_name' at drivers/gpu/drm/amd/amdgpu/atom.c:1404:2,
+       inlined from 'amdgpu_atom_parse' at drivers/gpu/drm/amd/amdgpu/atom.c:1642:2:
+>> include/linux/fortify-string.h:562:4: error: call to '__write_overflow' declared with attribute error: detected write beyond size of object (1st parameter)
+     562 |    __write_overflow();
+         |    ^~~~~~~~~~~~~~~~~~
+   include/linux/fortify-string.h:569:4: warning: call to '__write_overflow_field' declared with attribute warning: detected write beyond size of field (1st parameter); maybe use struct_group()? [-Wattribute-warning]
+     569 |    __write_overflow_field(p_size_field, size);
+         |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-It also seems there is a possible delegation leak, but unrelated to this bug:
-if nfs_refresh_inode() fails (-ESTALE, when the fileid or the type changed),
-the delegation that the server granted is neither recorded nor returned, so
-the server keeps it for a client that doesn't know it has it.
-nfs_inode_set_delegation() returns it with nfs4_proc_delegreturn() when its
-own allocation fails. I only read this path, I did not test it.
 
-Tested-by: Russell Harmon <russ@har.mn>
+vim +/__write_overflow +562 include/linux/fortify-string.h
 
-The tests were written with the help of an AI assistant (Claude).
+a28a6e860c6cf23 Francis Laniel 2021-02-25  513  
+f68f2ff91512c19 Kees Cook      2021-04-20  514  /*
+f68f2ff91512c19 Kees Cook      2021-04-20  515   * To make sure the compiler can enforce protection against buffer overflows,
+f68f2ff91512c19 Kees Cook      2021-04-20  516   * memcpy(), memmove(), and memset() must not be used beyond individual
+f68f2ff91512c19 Kees Cook      2021-04-20  517   * struct members. If you need to copy across multiple members, please use
+f68f2ff91512c19 Kees Cook      2021-04-20  518   * struct_group() to create a named mirror of an anonymous struct union.
+f68f2ff91512c19 Kees Cook      2021-04-20  519   * (e.g. see struct sk_buff.) Read overflow checking is currently only
+f68f2ff91512c19 Kees Cook      2021-04-20  520   * done when a write overflow is also present, or when building with W=1.
+f68f2ff91512c19 Kees Cook      2021-04-20  521   *
+f68f2ff91512c19 Kees Cook      2021-04-20  522   * Mitigation coverage matrix
+f68f2ff91512c19 Kees Cook      2021-04-20  523   *					Bounds checking at:
+f68f2ff91512c19 Kees Cook      2021-04-20  524   *					+-------+-------+-------+-------+
+f68f2ff91512c19 Kees Cook      2021-04-20  525   *					| Compile time  |   Run time    |
+f68f2ff91512c19 Kees Cook      2021-04-20  526   * memcpy() argument sizes:		| write | read  | write | read  |
+f68f2ff91512c19 Kees Cook      2021-04-20  527   *        dest     source   length      +-------+-------+-------+-------+
+f68f2ff91512c19 Kees Cook      2021-04-20  528   * memcpy(known,   known,   constant)	|   y   |   y   |  n/a  |  n/a  |
+f68f2ff91512c19 Kees Cook      2021-04-20  529   * memcpy(known,   unknown, constant)	|   y   |   n   |  n/a  |   V   |
+f68f2ff91512c19 Kees Cook      2021-04-20  530   * memcpy(known,   known,   dynamic)	|   n   |   n   |   B   |   B   |
+f68f2ff91512c19 Kees Cook      2021-04-20  531   * memcpy(known,   unknown, dynamic)	|   n   |   n   |   B   |   V   |
+f68f2ff91512c19 Kees Cook      2021-04-20  532   * memcpy(unknown, known,   constant)	|   n   |   y   |   V   |  n/a  |
+f68f2ff91512c19 Kees Cook      2021-04-20  533   * memcpy(unknown, unknown, constant)	|   n   |   n   |   V   |   V   |
+f68f2ff91512c19 Kees Cook      2021-04-20  534   * memcpy(unknown, known,   dynamic)	|   n   |   n   |   V   |   B   |
+f68f2ff91512c19 Kees Cook      2021-04-20  535   * memcpy(unknown, unknown, dynamic)	|   n   |   n   |   V   |   V   |
+f68f2ff91512c19 Kees Cook      2021-04-20  536   *					+-------+-------+-------+-------+
+f68f2ff91512c19 Kees Cook      2021-04-20  537   *
+f68f2ff91512c19 Kees Cook      2021-04-20  538   * y = perform deterministic compile-time bounds checking
+f68f2ff91512c19 Kees Cook      2021-04-20  539   * n = cannot perform deterministic compile-time bounds checking
+f68f2ff91512c19 Kees Cook      2021-04-20  540   * n/a = no run-time bounds checking needed since compile-time deterministic
+f68f2ff91512c19 Kees Cook      2021-04-20  541   * B = can perform run-time bounds checking (currently unimplemented)
+f68f2ff91512c19 Kees Cook      2021-04-20  542   * V = vulnerable to run-time overflow (will need refactoring to solve)
+f68f2ff91512c19 Kees Cook      2021-04-20  543   *
+f68f2ff91512c19 Kees Cook      2021-04-20  544   */
+54d9469bc515dc5 Kees Cook      2021-06-24  545  __FORTIFY_INLINE bool fortify_memcpy_chk(__kernel_size_t size,
+f68f2ff91512c19 Kees Cook      2021-04-20  546  					 const size_t p_size,
+f68f2ff91512c19 Kees Cook      2021-04-20  547  					 const size_t q_size,
+f68f2ff91512c19 Kees Cook      2021-04-20  548  					 const size_t p_size_field,
+f68f2ff91512c19 Kees Cook      2021-04-20  549  					 const size_t q_size_field,
+475ddf1fce1ec48 Kees Cook      2023-04-07  550  					 const u8 func)
+a28a6e860c6cf23 Francis Laniel 2021-02-25  551  {
+a28a6e860c6cf23 Francis Laniel 2021-02-25  552  	if (__builtin_constant_p(size)) {
+f68f2ff91512c19 Kees Cook      2021-04-20  553  		/*
+f68f2ff91512c19 Kees Cook      2021-04-20  554  		 * Length argument is a constant expression, so we
+f68f2ff91512c19 Kees Cook      2021-04-20  555  		 * can perform compile-time bounds checking where
+fa35198f39571bb Kees Cook      2022-09-19  556  		 * buffer sizes are also known at compile time.
+f68f2ff91512c19 Kees Cook      2021-04-20  557  		 */
+f68f2ff91512c19 Kees Cook      2021-04-20  558  
+f68f2ff91512c19 Kees Cook      2021-04-20  559  		/* Error when size is larger than enclosing struct. */
+fa35198f39571bb Kees Cook      2022-09-19  560  		if (__compiletime_lessthan(p_size_field, p_size) &&
+fa35198f39571bb Kees Cook      2022-09-19  561  		    __compiletime_lessthan(p_size, size))
+a28a6e860c6cf23 Francis Laniel 2021-02-25 @562  			__write_overflow();
+fa35198f39571bb Kees Cook      2022-09-19  563  		if (__compiletime_lessthan(q_size_field, q_size) &&
+fa35198f39571bb Kees Cook      2022-09-19  564  		    __compiletime_lessthan(q_size, size))
+a28a6e860c6cf23 Francis Laniel 2021-02-25  565  			__read_overflow2();
+f68f2ff91512c19 Kees Cook      2021-04-20  566  
+f68f2ff91512c19 Kees Cook      2021-04-20  567  		/* Warn when write size argument larger than dest field. */
+fa35198f39571bb Kees Cook      2022-09-19  568  		if (__compiletime_lessthan(p_size_field, size))
+f68f2ff91512c19 Kees Cook      2021-04-20  569  			__write_overflow_field(p_size_field, size);
+f68f2ff91512c19 Kees Cook      2021-04-20  570  		/*
+f68f2ff91512c19 Kees Cook      2021-04-20  571  		 * Warn for source field over-read when building with W=1
+f68f2ff91512c19 Kees Cook      2021-04-20  572  		 * or when an over-write happened, so both can be fixed at
+f68f2ff91512c19 Kees Cook      2021-04-20  573  		 * the same time.
+f68f2ff91512c19 Kees Cook      2021-04-20  574  		 */
+fa35198f39571bb Kees Cook      2022-09-19  575  		if ((IS_ENABLED(KBUILD_EXTRA_WARN1) ||
+fa35198f39571bb Kees Cook      2022-09-19  576  		     __compiletime_lessthan(p_size_field, size)) &&
+fa35198f39571bb Kees Cook      2022-09-19  577  		    __compiletime_lessthan(q_size_field, size))
+f68f2ff91512c19 Kees Cook      2021-04-20  578  			__read_overflow2_field(q_size_field, size);
+a28a6e860c6cf23 Francis Laniel 2021-02-25  579  	}
+f68f2ff91512c19 Kees Cook      2021-04-20  580  	/*
+f68f2ff91512c19 Kees Cook      2021-04-20  581  	 * At this point, length argument may not be a constant expression,
+f68f2ff91512c19 Kees Cook      2021-04-20  582  	 * so run-time bounds checking can be done where buffer sizes are
+f68f2ff91512c19 Kees Cook      2021-04-20  583  	 * known. (This is not an "else" because the above checks may only
+f68f2ff91512c19 Kees Cook      2021-04-20  584  	 * be compile-time warnings, and we want to still warn for run-time
+f68f2ff91512c19 Kees Cook      2021-04-20  585  	 * overflows.)
+f68f2ff91512c19 Kees Cook      2021-04-20  586  	 */
+f68f2ff91512c19 Kees Cook      2021-04-20  587  
+f68f2ff91512c19 Kees Cook      2021-04-20  588  	/*
+f68f2ff91512c19 Kees Cook      2021-04-20  589  	 * Always stop accesses beyond the struct that contains the
+f68f2ff91512c19 Kees Cook      2021-04-20  590  	 * field, when the buffer's remaining size is known.
+311fb40aa0569ab Kees Cook      2022-09-02  591  	 * (The SIZE_MAX test is to optimize away checks where the buffer
+f68f2ff91512c19 Kees Cook      2021-04-20  592  	 * lengths are unknown.)
+f68f2ff91512c19 Kees Cook      2021-04-20  593  	 */
+475ddf1fce1ec48 Kees Cook      2023-04-07  594  	if (p_size != SIZE_MAX && p_size < size)
+3d965b33e40d973 Kees Cook      2023-04-07  595  		fortify_panic(func, FORTIFY_WRITE, p_size, size, true);
+475ddf1fce1ec48 Kees Cook      2023-04-07  596  	else if (q_size != SIZE_MAX && q_size < size)
+94fd44648dae2a5 Kees Cook      2025-07-29  597  		fortify_panic(func, FORTIFY_READ, q_size, size, true);
+54d9469bc515dc5 Kees Cook      2021-06-24  598  
+54d9469bc515dc5 Kees Cook      2021-06-24  599  	/*
+54d9469bc515dc5 Kees Cook      2021-06-24  600  	 * Warn when writing beyond destination field size.
+54d9469bc515dc5 Kees Cook      2021-06-24  601  	 *
+2003e483a81cc23 Kees Cook      2024-06-19  602  	 * Note the implementation of __builtin_*object_size() behaves
+54d9469bc515dc5 Kees Cook      2021-06-24  603  	 * like sizeof() when not directly referencing a flexible
+54d9469bc515dc5 Kees Cook      2021-06-24  604  	 * array member, which means there will be many bounds checks
+54d9469bc515dc5 Kees Cook      2021-06-24  605  	 * that will appear at run-time, without a way for them to be
+54d9469bc515dc5 Kees Cook      2021-06-24  606  	 * detected at compile-time (as can be done when the destination
+54d9469bc515dc5 Kees Cook      2021-06-24  607  	 * is specifically the flexible array member).
+54d9469bc515dc5 Kees Cook      2021-06-24  608  	 * https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101832
+54d9469bc515dc5 Kees Cook      2021-06-24  609  	 */
+2003e483a81cc23 Kees Cook      2024-06-19  610  	if (p_size_field != SIZE_MAX &&
+54d9469bc515dc5 Kees Cook      2021-06-24  611  	    p_size != p_size_field && p_size_field < size)
+54d9469bc515dc5 Kees Cook      2021-06-24  612  		return true;
+54d9469bc515dc5 Kees Cook      2021-06-24  613  
+54d9469bc515dc5 Kees Cook      2021-06-24  614  	return false;
+a28a6e860c6cf23 Francis Laniel 2021-02-25  615  }
+a28a6e860c6cf23 Francis Laniel 2021-02-25  616  
 
-#!/bin/sh
-# Does the Linux NFS client keep the old names of a directory after the server
-# changed it? Run as root with an NFS server running and a client of Linux 6.19
-# or later (directory delegations). Prints "right" (exit 0) if the client has
-# the server's names, "wrong" (exit 1) if it has the old ones; exit 2: no setup.
-set -eu
+:::::: The code at line 562 was first introduced by commit
+:::::: a28a6e860c6cf231cf3c5171c75c342adcd00406 string.h: move fortified functions definitions in a dedicated header.
 
-parent=${TMPDIR:-/var/tmp}
-server=$(mktemp -d "$parent/names-server.XXXXXX")
-client=$(mktemp -d "$parent/names-client.XXXXXX")
-chmod 755 "$server"
+:::::: TO: Francis Laniel <laniel_francis@privacyrequired.com>
+:::::: CC: Linus Torvalds <torvalds@linux-foundation.org>
 
-cleanup() {
-	umount "$client" 2>/dev/null || true
-	exportfs -u "127.0.0.1:$server" 2>/dev/null || true
-	rmdir "$client" 2>/dev/null || true
-	rm -rf "$server"
-}
-trap cleanup EXIT
-
-die() {
-	echo "$*" >&2
-	exit 2
-}
-
-# The inode number of $1, or "none".
-inode() {
-	stat -c %i "$1" 2>/dev/null || echo none
-}
-
-mkdir "$server/d"
-touch "$server/d/a" "$server/d/gone"
-exportfs -o rw,sync,no_subtree_check,no_root_squash,fsid=4242 \
-	"127.0.0.1:$server" || die "exportfs failed"
-mount -t nfs4 -o vers=4.2 "127.0.0.1:$server" "$client" || die "mount failed"
-dir="$client/d"
-
-# The client lists the directory (its names, and its permission, which makes
-# it ask for a directory delegation with its next GETATTR) and looks up "a",
-# "gone" and "new", of which "new" is not there.
-ls "$dir" >/dev/null
-inode "$dir/a" >/dev/null
-inode "$dir/gone" >/dev/null
-inode "$dir/new" >/dev/null
-
-# The server gives "a" to another file, removes "gone" and makes "new".
-mv "$server/d/a" "$server/d/first"
-touch "$server/d/a" "$server/d/new"
-rm "$server/d/gone"
-
-# The client asks the server about the directory (stat --cached=never is
-# statx with AT_STATX_FORCE_SYNC, so it does not depend on a timeout). The
-# GETATTR is the one that can bring the delegation.
-stat --cached=never "$dir" >/dev/null || die "stat --cached=never failed"
-
-echo "kernel $(uname -r), directory_delegations=$(
-	cat /sys/module/nfsv4/parameters/directory_delegations 2>/dev/null ||
-		echo absent)"
-status=0
-for name in a gone new; do
-	there=$(inode "$server/d/$name")
-	here=$(inode "$dir/$name")
-	if [ "$here" = "$there" ]; then
-		echo "$name: server $there, client $here"
-	else
-		echo "$name: server $there, client $here  <- not the server's"
-		status=1
-	fi
-done
-if [ "$status" = 0 ]; then
-	echo right
-else
-	echo wrong
-fi
-exit "$status"
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
