@@ -1,68 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.240.209.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798319621;
-	b=ElFxcdkh16VRJDMlBz/XJs+3MQI2eZBjs1Td3mauvz2PTXSGt+mZJDFL9VpjUvV0WJtB
-	 QFPf8+I+tHP7OJHbCnk/3WOXZMUHN1+SVsbjBvksyRI2B1xSNmDxm7aHEoVU/Bre4PkMX
-	 bBYn9B6/QGnlA+vR2uosYmFC86yIEW8jyyNRDWx6X42Tjz5BV/mHBF/i7ytIbNcfffACi
-	 0ApB17aH/Ek09FtwJRbzWWao+6TkmGhpAMO87EdhaG+408jMkvLeJ52SX2wP3RYycNU9R
-	 CbL0KTelbreaecEcsTgGSbpdl1JWOLWrOAH9pG+CRQP2dDcK/SmJ/ToeXjD+Q+QAbug==
+	t=1798319935;
+	b=ku4s59jw4T+OHp2tiYXzTT7ouwO1nh85XX+HWpmU21MQ1VgCXhwyrno+GuZuyEknn4FP
+	 FKsIJJ/ngnluFWXMNQ4VakZtBPSUNMIS/PIgN9QCWaRRp20ZWahECepkJeCqYKPK7YtYz
+	 gK32ac/FxwODAt3GuHAtPGQvdmsa8jPvXbAB+qO8DH14TQiwljBX8rcvoW4EZUXeRGw5D
+	 SrLx+R1xI9a3fvPOdi8hAyc7e8cMHKtx5qAAgeCVSTAkpj6Pnr/cM+ednm/CFHW73Wzf1
+	 ptE3MQ6oN6M+4gO344tGHsOSGfd5Pwj6dPntEwGArjZFvJV4vYWJQODmCQYQcuSMyVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798319621;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=hV+qbs3QOE8os0HwVg7ZMvHVj6P2Tk8ghr4d9h5ewEA=;
-	b=QBIR82Wixz6G+1v/rJlsYBQwP5PMQBc0LDJ1QTzRgZJJHFQdILrLgD4BoaMudoKmfI4Z
-	 U0rqzhY2MaF995q6s6Lrr7taZX+GKbWZhJNx6+jYzno0hz6QBxKIYgtR6Rx4mWBepM6a9
-	 4rz9toZRfZ7Slww9HrQ1Of1HYm1rGWzJRnvC2OHA+WpPYo+xTr2VOf7gUH5/PlmgKgqYS
-	 yHG6emAjaBjruz3dCUhRTwKyLfIlOoMHwFPlU9LKt9YcxPfTEhjMjMw2o7VrvQ9sGq8+9
-	 dumMBcy+IAKE+NP0krOxUxr2cS8IUiMilNJfqeOEDrpeCno17569OuDkH21mN39q/xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798319935;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=47EW3i+vGhWcr5R2QKmhOqezZHFXd9aYtoV0rZPkGCo=;
+	b=a2IxCHyDNEgd6dC4UYTPQwTL+SFWzV/ExGT4R4Fe2HonUEMpgdESS0g7CYXw7etNOIOe
+	 sbFGNes32xGbm1/aXZ2cwEd71sMTVrLarTzqCVkDmfj7Tz5OprbLvH9mGzQAruQy+f5c5
+	 8aooPR3zBz2VTVdi41Az4fCqhi6+ZVe8HawpfkHjmi54BRXdv0H4UKAaRGtHM1lIIkKUs
+	 CcxED+ZBOzWUT5WglQo5JLLQXKjl33Ii/lufJ00mT4ciAL8GhDEBZ1QJKmN9WGhnEkenH
+	 xwgEZ2157E/YV83RqS+tdrh05FZUH3hTL+8fcpEGYHsMKMnvMjcoy+vX7duz//1yaSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=interstice.com;
-	spf=pass smtp.mailfrom=interstice.com;
-	dkim=pass header.d=interstice.com header.i=@interstice.com header.a=rsa-sha256 header.s=default header.b=TffpM3qI;
-	arc=none smtp.remote-ip=66.240.209.103
-Received: from interstice.com (inter2.interstice.com [66.240.209.103])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoNzQONu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0C34606A31A;
-	Sat, 26 Dec 2026 21:13:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0C34606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=interstice.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=interstice.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A41F606A31A;
+	Sat, 26 Dec 2026 21:18:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=interstice.com header.i=@interstice.com header.a=rsa-sha256 header.s=default header.b=TffpM3qI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=interstice.com;
-	s=default; t=1798319614;
-	bh=rbXEXPfs5klILbY+b3a7CzID5HcoJuG2SQZl3l/Avw0=;
-	h=From:To:Cc:Subject:Date:From;
-	b=TffpM3qIHOcRkGRR3Uwok3rKDl9EwFfBWJ5MDaoNNSM/D/cV/kKOrhLC0rg/kaKWN
-	 s+PfxM1pHO0mfqDOxyHWeMl87ACKTV5ZjEaUBy1y2HbpSdNdHSZ4WFoDEYs+kLWoHU
-	 /GhuPclk3UKk8laL7FWG42iJbgVWuJr4WjY60u0fsroMiJVQZZlYitgU/X2jMrKcZ9
-	 5zI5P4sAps4+grEPthlCZQaFRpH+YfYF5LBiTFGPIoV9dwO0WiLQWZ3dty/vv5hvDz
-	 pYRRHJ4IdpBn1kKyOmtrZtRz1IE6jIQxT5Dnp3PoRId8le7x9S8qtRDcVkCEV+ES6H
-	 uMS3xOdobGTQw==
-Received: from anon.interstice.com (unknown [47.224.230.83])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by interstice.com (Postfix) with ESMTPSA id D5511642277;
-	Sat, 26 Dec 2026 13:13:33 -0800 (PST)
-From: Rich Drewes <drewes@interstice.com>
-To: broonie@kernel.org
-Cc: lgirdwood@gmail.com,
-	Vijendar.Mukunda@amd.com,
-	venkataprasad.potturu@amd.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Rich Drewes <drewes@interstice.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ASoC: amd: yc: Add DMI quirk for Acer Swift SFE16-42
-Date: Sat, 26 Dec 2026 13:12:14 -0800
-Message-ID: <20261226211214.35257-1-drewes@interstice.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoNzQONu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42DBA1F000D9;
+	Sat, 26 Dec 2026 21:18:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798319934;
+	bh=47EW3i+vGhWcr5R2QKmhOqezZHFXd9aYtoV0rZPkGCo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=aoNzQONuJ5KdJV7ZfktNCnpTSQ7+RgoVqKj4WZOw4OxG35qIvQNahtKcaluKjoQYo
+	 D4tQ4KOYjgCNZT4i2oy8NboOlB8PECozmpqWUtz3kpoIuPRxo3F23rBD8rgeJ+7ibb
+	 EUsL+2YpxmXQkkJYitIasIXzOlJsZXqJOVdRKbBXczXPMkZbdazyoUWj19XDc/oew2
+	 rmHha2j3nAV5BdGqB4fSQf/Oec/KJmT80stBiexvkDRpAEsODDhgVTaVT7Z+gk3h59
+	 VNxE4oLCci28fkOY2QfXo2tKlU5C2iIppkNNf+3rmXHwNhD8yWbGzakmrMypJZdrgF
+	 v57JjsWEKFDCA==
+Date: Sat, 26 Dec 2026 13:18:53 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: pikaball <pikaball@foxmail.com>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+ <willemb@google.com>, Simon Horman <horms@kernel.org>, Victor Nogueira
+ <victor@mojatatu.com>, Shuah Khan <shuah@kernel.org>,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Subject: Re: [PATCH net v2 1/2] net/sched: sch_qfq: handle reentrant
+ qlen_notify in qfq_dequeue()
+Message-ID: <20261226131853.24cb5a4e@kernel.org>
+In-Reply-To: <tencent_C7DE5AEC3BAA62AC7268FD4E1B5854891F0A@qq.com>
+References: <tencent_DFF54D075A84892BDDBEEF67AA16AD4E680A@qq.com>
+	<tencent_C7DE5AEC3BAA62AC7268FD4E1B5854891F0A@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,41 +65,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The internal digital microphone on the Acer Swift SFE16-42 is not
-detected, and no ACP6x capture device is created. Add a DMI quirk
-to enable it.
+On Thu, 24 Dec 2026 21:33:44 +0800 pikaball wrote:
+> From: pikaball <pikaball@foxmail.com>
 
-Tested on a Swift SFE16-42 (board Globefish_RBU, BIOS V1.06) by
-rebuilding the module for Ubuntu kernel 7.0.0-48.
-
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-sonnet-5-6
-
-Signed-off-by: Rich Drewes <drewes@interstice.com>
----
- sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
-index 3715f871f..defc5f33e 100644
---- a/sound/soc/amd/yc/acp6x-mach.c
-+++ b/sound/soc/amd/yc/acp6x-mach.c
-@@ -1041,6 +1041,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "GIGABYTE EAGLE 9MJ"),
- 		}
- 	},
-+	{
-+		.driver_data = &acp6x_card,
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "RB"),
-+			DMI_MATCH(DMI_BOARD_NAME, "Globefish_RBU"),
-+		}
-+	},
- 	{}
- };
- 
+You need to use your real name for the Author and Sign-off.
 -- 
-2.53.0
-
+pw-bot: cr
