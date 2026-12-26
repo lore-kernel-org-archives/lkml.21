@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798292658;
-	b=5AZzgbJlaB0FXAsAvjKs7mlDox8LOMnPr8f1rOTiE0Zb+RzgQBvZMe+NzhwqbXLR4VuL
-	 G1HQPzScycKgy/ZynK0ncXd5AiB7VGnZr+hBK7oxElsK2Evo18ngnjbQMRlLRYInA/MJE
-	 +VrMeV9QUTrg1xKdsJ2UJ9ElFJKac0TAXDNt+MgkasSFcgluGCbr09bGb4qdPd/v9fYzP
-	 AkrQfC5h4DHzKmUUJTFy+y8bMp6+5m1tjot3pxfQu9DQOq++yDMJl9rJ14hh97BqfFKP1
-	 ytxp+sCnScCguAK1J/Kl30kuTvx2PJhM4FqTxpGFEEvyo1J1GxvQb8/0JoPYHPq0GEA==
+	t=1798292655;
+	b=i449zRVANBibASapIlc2uV5FhBkrhIXFGKe5X4mK2Ho4beCq4vvEac/qTYzjO+qAxQ2G
+	 LjG7pQrw/xoq1FSuBybMXV1jRq3vwCKo8Est4imVUt5e16L5Bzfg0PHzh4P/aNJYdxdwU
+	 aUCIxsX9BJzUL7gUSmurBnElFhxmW44Wl5CNOCzPjKo+v0DPoRbFELvDVqTrvHOyl5b+v
+	 muuL1R2SdXfCZTYSMl+1n6MyH+XYhkElpU5ryykKNbwAGSxw1g6Y8wY70rusIGCJDULuQ
+	 c4ntT1feNXPSpY5LsSnWiDTRMmraz8sHSI5dc58fbCGrDhZjxCZu/ZwgW2I8++ND2/Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798292658;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798292655;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uvLY8FZgttQr5VCJRJtosq0na2y7U+Ti6G7xw2WLG/M=;
-	b=1tj/ZemQImYk6DecTWhayKMmDULq3/5m8n/xCtoCVQ4R/hGPM4yuqHG/GOwI4baFPgGq
-	 9g9LtF6IFKgux9bWYiuG/UZQukejFcw7PR+5G1PCM0nF0QUdNs6bDrRmMBD7UvsfrvbLD
-	 gmvDT5FLhimVWY5h6HOyIUXdSAz+Vkjqu8D8RyjZyo+x4r2YT4wLziYGODK3EgAwjG7Q1
-	 l5DzU8K8VZgm0AHJ6z2+S8vwcO78ExeGhx1mmxbFo/Jt+CvL3UVKJ435piSPaco/w5SIE
-	 eQ0hU0Q5vjnTamD83JCOMlLuoCoq4ksnjRloTICnQ2CATP/yZV/UaVR0kVUiPgEdg+A==
+	bh=GQHmT7pZ2dCaWBTQWE7+Q5bEIf72qpfZmh12GqAMkek=;
+	b=f4VpTqBgazkMZuPClgSfSXOvbJfEG6tBbWUeZd8872u7i/bLHbZGKKxmL1n4KGYR++i1
+	 AQmbwNcZ6qsngqgpGNERw8bmSbUHyZtBIXWT5mN8qF+iLnpFKNjM+NxXDjVUbQEdu35JY
+	 ZGlA4Wi3ghPPhOmb1iZXrN2UqJ8qDwQHnLYeEdbAk6w0DkiOUIWZb/EoZCYt/eNkJWr2W
+	 xN5l8oZmPs2T+1mAolzJ/sF3O6gifzogiSI07OxWwCZZ8RfAomczhky5FHoBA+R2WQ1Sd
+	 sLljuwBhHVxAcGnAQnXGOQENnOezgLCVeZrS2sNQ1KBICUyhFiknDUabWhe2sLKTIFg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqBPqjj+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8PE6zQW;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9589E60A3831;
-	Sat, 26 Dec 2026 13:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C216606A6A5;
+	Sat, 26 Dec 2026 13:44:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FqBPqjj+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z8PE6zQW
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798292658;
-	b=lvfi4JskyyBScHiMcE7MqMAKdvB8ZfjvzcA9NYycG+StzUce2JCGiLkqzWRMBjLUX48e
-	 k8/jtY6zrLF2i2gDi7RyQNM6Jg24B+TU5gv+dg3QHgjDUgCM3G6iqQUL55diMfF8n6ZWZ
-	 w2jg5K2tX4NZULN9fVxI4PDMJjxHERq2sL0iaWd9/8iUOMsezOKEdThatAYEshYvyf/Lf
-	 L1YLPYQ8vK7wWinUoCBMsd1SI/a5WjDJrDB/VDQphSPvlsyF4VQBI/IITRt01vSANIV3r
-	 Och9Gk50psKvtsFcEmY7m/pTvgS8CpKLhvR8KJx/W8oAvNX/NrHx872EasQSOlcxqfw==
+	t=1798292655;
+	b=zLWQqaLBAZxiEOZyeN+70GimdkDzFMtJcBi5rcOJabfBoDeBRnl686HioIQMbXbQ/D1/
+	 slAV3KUDvmGvgf5hqiBN9wPGcac4ZucpQ5z4caRJgmWlKfrD5DNi7TlI3YLoYOF+61TEP
+	 S1+ftjUzMNSKYI0fXINyxKeoT5kwY9T3wKF55tLMyd5cBIopxmUkpwJ74EgKekyhlUx9c
+	 ZM3D9HL7H8LTd+vccF9uwjbsYApIX2sdiSiKDsAwWXqxlr46qkXYjdyfOExQC1xj0g/dm
+	 rbYiPnZPBOe7OSN8IUkeKVWtUEe5pEusa/51cLiM8SDznwP+FL0y+CgbxzLuc/7Lc7Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798292658;
+	c=relaxed/relaxed; t=1798292655;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uvLY8FZgttQr5VCJRJtosq0na2y7U+Ti6G7xw2WLG/M=;
-	b=O00VOG/b3wlypIDBkPISpdSs+/8WowsXp8IX+jp8PpdNh/l9zY7GIiUmmnn75zykGuOO
-	 dM5Q+9ynuIODsRG87LurRfXavmpKv/2LdGc1I7WR35i6J9gdnaZQzCjnaBfetKK+mWIM1
-	 MpJBMyvGNBd7APZLDiyfeZ7RPleRw8LtnBrZdy6+xeTTLYKI3iVX/EbO2Jp0tjx3oP714
-	 rjC+fDROr9p5nZttChrFl58dJpDiPyA37WgKBI8Sf8CpgJbyJz+RXoDrOhK5t18MXJCUf
-	 cQ9Psl9g3XTY3zrid0hGiJZ4kaA1/KorlkbLdWwnxB81+p0pvPgqhWxptNQ+oDRbbPg==
+	bh=GQHmT7pZ2dCaWBTQWE7+Q5bEIf72qpfZmh12GqAMkek=;
+	b=skrIoTL59plZWd71v4CxL4WJGKNkYYqFuLT5EsADw35Gp9LrpwaYCF3A8izsH509k7HM
+	 GPHSEGs/OAbeUwtnPY8JLpXL7a4ZGiXZaLYMfWFkyyqtbgjyT+5yI1pxb/G7rDk9r9zXU
+	 Af7NnmUtDAXBRnTUBqfISOJbtxqZz3BHeVAybwxuYRxkCOsxlQQlfQqmKt5tEHHE9a4Rk
+	 5CGxOQUd9G+buJyW60sRO2yDwmfv4zUoIJQjD8z9BhoYpfKL8PZlPRnOHfyZH2QFOeCkj
+	 glfIRp2plIdQb67P6bxr6RE0QEBiXzjsx1UHNN6D4htAjpg2N7S24MWCqnPoiHipm4Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D8B0B1F00AEA;
-	Sat, 26 Dec 2026 13:44:15 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 78A3B1F000DB;
+	Sat, 26 Dec 2026 13:44:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798292658;
-	bh=uvLY8FZgttQr5VCJRJtosq0na2y7U+Ti6G7xw2WLG/M=;
+	s=k20260515; t=1798292655;
+	bh=GQHmT7pZ2dCaWBTQWE7+Q5bEIf72qpfZmh12GqAMkek=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FqBPqjj+j6GbIhyLbtyUi7DMs0RmFmyGumfGv8khkI47efLpOC6wdH5iKu7KZBUTK
-	 Q/L1zu26F4yvs9aL1kgt5Ez/wUd/OIv7D+bWMbZ2aYKLbTvpjeeM3VHdLfqP9r84on
-	 B9iktTrXs1yUcDWcLr+b9zRkICwbt+CdCt0RKVo1PSaC71FXeZnNyREiTqFLqcKRKs
-	 GAqeRsBuFFoH+c7Rwmb/qMYcTa7ompMn1Z23euLc2wYncUPrrCzA2Y+zA//+0k/u1R
-	 cx6F3PFK8owr0JrfFDNoRo5yfC7Y1ol4m/ZSiHWolRFMv0jWWG6vx3g9RjXwhl2tgo
-	 5TbWVqOvIXaMw==
+	b=Z8PE6zQWh7aSTIFDGgV4enAFIp7ctbYplNP7wj0VQ90u88oAJfUfeFIDBeWfNsZQc
+	 OBrvjZZ5vdUGho1saoyn5n42NWbhlpgUt2hqBc53tYWixXqVkGrFAxSZLmqx+etf1o
+	 BqZUxPdFUzHqu1va4vGTblTcTW68qKd51eHo1aKc4d7FtN9+9nZ0hKcynVTWHpumbR
+	 AivVBmrx/Tcvj6x1JFMOY3uSaEiO/woIScpucGE3t+fpKR768++hAYgVSrRrD08wtr
+	 Qzvfrc5RmiFo2/a5+panA7BTdxXiap//ph+ZpKeBJO1wQ5siWq4svRJaHgJzkG0U+U
+	 F/OfnmiOrsOiQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6386057D32;
-	Sat, 26 Dec 2026 13:44:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 029BA57D15;
+	Sat, 26 Dec 2026 13:44:13 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sat, 26 Dec 2026 15:43:59 +0200
-Subject: [PATCH v2 27/35] usb: typec: add the Active Cable VDO 2 field
- accessors
+Date: Sat, 26 Dec 2026 15:43:50 +0200
+Subject: [PATCH v2 18/35] usb: typec: ucsi: register partner alternate
+ modes reported later
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-ucsi-glink-altmode-v2-27-1f61ceb72f8f@oss.qualcomm.com>
+Message-Id: <20261226-ucsi-glink-altmode-v2-18-1f61ceb72f8f@oss.qualcomm.com>
 References: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 In-Reply-To: <20261226-ucsi-glink-altmode-v2-0-1f61ceb72f8f@oss.qualcomm.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
@@ -101,16 +101,16 @@ To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
 Cc: linux-usb@vger.kernel.org, chrome-platform@lists.linux.dev, 
  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=886;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2327;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=atWAF5xA3ih3/2R94Y1UJ3wiazoNr7YFVruwOCugIKc=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8SgROttRn4oKpHzWiWcdyOm7HVLd1AVEsM95
- SzDse7cx4GJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/EoAAKCRCLPIo+Aiko
- 1eucCACTb486mAFkL2RJVLbLR2wmFpSMzOhI32OMYjzKQVxnGtvroTkgLHyz5jllb0zm5m60TEA
- YmiOHscKRMZ4bPwW/OpFrmuXk9a/PNLqbnFZWv7fyoltHcGeEAgpDPMjFxarN6NoCSnjw+WbVNk
- nO/1iMeL5RFnl7S3HFUIe9jCBIIlX3LXB0TvbI7/ADyt4ty7nYrxDTJYz0qh01G7D5C05cS5xgq
- 6Wmw4gZGJBjUvpocvb+Jk7nxWl4X88O7aot2h4UkavUPL5UFnO2NvMUBfuWOFgttL4/FOHaJC+u
- ByVzBf94saxWVSYH53/GlSvl5DUq3VH+uC92UCxNMUkundcX
+ bh=g5x1JBwViWpzS7g5UaAFbiH7qbLQLeSGHRt+/e3JzIk=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrL8SaNEWtV1dufDEqWndKSG4Sjnm6gV3iWS0IG
+ SAQxI8i2hyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay/EmgAKCRCLPIo+Aiko
+ 1TAMB/9srZEaOuy77T0dQF9EBJCdqBN5PRZUqfxGttuWXseDOc2+0GSTo0PNMwEaMd/MGhbyeIE
+ BFQfTot9/t3IsimPK3WC0W5jXxQugK1/YLXa+Hm/aFcTJ3/DEKwdfr9Bfi36vOr6pNwUmIBP81Z
+ /RSdWOHcALnmqpKvrxav7VaD6viOy+nVT015BgykCMGDS41JkWjSzqZn/VFeop2gRqoPFm8sGq+
+ ItLfNS9y3XoN1sSbyeaFRgeWBt30ezsDKa8TzL7Y6bYchh7hefN0Yn5PoXF4bS7v6im6Khekvbu
+ GRcv70t5FTrHlWhz5QTwy39L7HgR4H9uRbYL44jLOirUZ+Qf
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -121,31 +121,72 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-There are macros to build the Active Cable VDO 2, but none to read its
-fields back, so a port manager describing the cable from its identity
-has to open-code the bit positions.
+The partner alternate modes are read only until the first one is
+registered. A Supported CAM Change means that the list of the
+alternate modes supported by the partner has changed, but the modes
+the PPM adds to the list afterwards never get registered.
 
-Add accessors for the physical connection and the active element fields.
+Read the list again on each change and register the modes that are not
+there yet.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- include/linux/usb/pd_vdo.h | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/usb/typec/ucsi/ucsi.c | 26 +++++++++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/usb/pd_vdo.h b/include/linux/usb/pd_vdo.h
-index 5c48e8a81403..b0c2f65407ff 100644
---- a/include/linux/usb/pd_vdo.h
-+++ b/include/linux/usb/pd_vdo.h
-@@ -440,6 +440,9 @@
- 	 | ((hops) & 0x3) << 6 | (u2) << 5 | (u32) << 4 | (lane) << 3		\
- 	 | (iso) << 2 | (gen))
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 565dc3886ac2..2ec6aa207830 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -756,6 +756,19 @@ ucsi_register_altmodes_nvidia(struct ucsi_connector *con, u8 recipient)
+ 	return 0;
+ }
  
-+#define VDO_ACABLE2_PHY(vdo)		FIELD_GET(BIT(10), vdo)
-+#define VDO_ACABLE2_ACTIVE_ELEMENT(vdo)	FIELD_GET(BIT(9), vdo)
++static bool ucsi_altmode_registered(struct typec_altmode **altmodes,
++				    u16 svid, u32 vdo)
++{
++	int i;
 +
- /*
-  * AMA VDO (PD Rev2.0)
-  * ---------
++	for (i = 0; i < UCSI_MAX_ALTMODES && altmodes[i]; i++) {
++		if (altmodes[i]->svid == svid && altmodes[i]->vdo == vdo)
++			return true;
++	}
++
++	return false;
++}
++
+ static int ucsi_register_altmodes(struct ucsi_connector *con, u8 recipient)
+ {
+ 	int max_altmodes = UCSI_MAX_ALTMODES;
+@@ -771,11 +784,12 @@ static int ucsi_register_altmodes(struct ucsi_connector *con, u8 recipient)
+ 	if (!(con->ucsi->cap.features & UCSI_CAP_ALT_MODE_DETAILS))
+ 		return 0;
+ 
+-	if (recipient == UCSI_RECIPIENT_SOP && con->partner_altmode[0])
+-		return 0;
++	if (con->ucsi->ops->update_altmodes) {
++		if (recipient == UCSI_RECIPIENT_SOP && con->partner_altmode[0])
++			return 0;
+ 
+-	if (con->ucsi->ops->update_altmodes)
+ 		return ucsi_register_altmodes_nvidia(con, recipient);
++	}
+ 
+ 	if (recipient == UCSI_RECIPIENT_CON)
+ 		max_altmodes = con->ucsi->cap.num_alt_modes;
+@@ -805,6 +819,12 @@ static int ucsi_register_altmodes(struct ucsi_connector *con, u8 recipient)
+ 			if (!alt[j].svid)
+ 				return 0;
+ 
++			/* The list is read again on a Supported CAM change */
++			if (recipient == UCSI_RECIPIENT_SOP &&
++			    ucsi_altmode_registered(con->partner_altmode,
++						    alt[j].svid, alt[j].mid))
++				continue;
++
+ 			/*
+ 			 * Check for duplicates in current batch and already
+ 			 * registered altmodes. Skip if duplicate found.
 
 -- 
 2.47.3
