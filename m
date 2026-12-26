@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798326393;
-	b=3bQQbgsamlPypFtWX88gs0fJ8sSQ6etd0ZzOwF8vC/kkhMYYLaafBv0SOimaDhvrnxM8
-	 ujz1ld78yQf2o4iy3vV6D7Dck9fBU4XZ/ahJlKT9QG4bLgfSGhovIFpPKLqWauGWtc4Gt
-	 5qv/cubgPzAPalwgkUurmn9UetCSl6a9nwvVdg50F+C1TSD7w47u1mKuaKozByDEM0LLt
-	 qmb9HPT+aicKOV/mWiZ8K6pF9YXB+qwN0DtXwmp+6aonb4MkKXxui3VuBBox9pCR84lPx
-	 of1Nlv4NjPYyp7dwHFobsnoeJTeq05/sPNGDQvvFBjAaw84RbswLwuj+aYTH/uH/tWg==
+	t=1798326395;
+	b=KWra4s8/m2vTpAODXX5XtQn3PCAYQGUIYenqRAnwQSNjLpgWoYb1Q+onbEe9PF1xOa/0
+	 AcCQbQeqNEtF/6ohWCOB3EuncQ+/pDFIXP2uUEGBcdCcJ+VWEXC1BEBXeZOzU882G7bLY
+	 0LDMH4/ZqyRpbc1I+sNUDQyhyg7VfYT/IxLXCxo4Ql7SB7f5CaTO/ibFbvAXRzT3ltREK
+	 t+9e8QwONDzwJxqVBxGcvoyo3KeHrTwaK7SbGIggLOWPWUuZLrt9fxp9t/muWk0OsYQ2P
+	 yFkyK+F3zNHQcm9r2Q702HyQzZD2k+nRLmmeLsg72aHFqEWT8EiSrZbUUOWESt7Njdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798326393;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798326395;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qmEVaE25Y8qFiYytuTxIhRj3N4e7SqaFEtj9o5Sh7r0=;
-	b=bsWwp6EuPmDM1/c9OZdOHliDvj6CGdWjh7Q7mIYuGEtAz+HXCmfPjGdNfrq+qvB2bycF
-	 aIM8iyncRBfLdgcGse8z8S4fCDRC+M+QxzmpadcNP0+LRH6wylPcdOe76HtaEVhG+7jM5
-	 XsgEz61oYDNip7DzAMcp88oux2dyYIXtNI2YrU5PPqajLmplhRBWccOUTpZztfBUeaEG/
-	 g1g5mMu2Is8uakZWflWuHb9I3LI7DnQw8DIsesf263dQbFhPks6GMHXoS8AwdNMYa5TtK
-	 dYSzIYJ4t0p3vxdSBRWolivvW1oQ+qmOFbveat1r+CtBJbARcrQvjov5CPEyHXk+xNA==
+	bh=Yp1kFUS9DGtdUEe8LHqDTmaLWun+ASXZX8libQyy690=;
+	b=EYjXNZQVLrwyAUQWe8eigOFnZN+x/g5I/cb9KAy0pCin094hyFLCMi2PEjWuAAsU7qwD
+	 KjiQMuzoTfEJ4xwpityawLiubs7DazcKf2CS26K5f0rd1BYcradcTbpBv7kKnrfJsiSxD
+	 jA+7DoTKXliQpWTgcnbZUYXERlQDfssgUs3c0O7bLN1Nk/iU9idpqEra+VkJR3E6AGlgH
+	 EsoTjr4A0CF9O3eTKuwublo6VDiwDB80djHgIlZ0/b8xrmY0RyloDArCIWw6Ro2yh9LAM
+	 3Ii6jgSav2LzfWBFsPyQ9vmhMeoc6A9D3idvKYREv8np2/me+cQmd2X2JbIOlGuYArg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JgIPl5fh;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=054oUkdJ;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EDDD606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 23:06:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EDDD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52DDE606A33C
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 23:06:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52DDE606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JgIPl5fh
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38ab8092b33so6712964eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:06:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=054oUkdJ
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38d387cb0a3so776339eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:06:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798326392; x=1798931192; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798326393; x=1798931193; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qmEVaE25Y8qFiYytuTxIhRj3N4e7SqaFEtj9o5Sh7r0=;
-        b=JgIPl5fhIgEPqV33eduvbZGeDY0EJiJ7v1nBUoHO5K96d4D7vTmGHjTbBYgsQaflZB
-         EpP8qLaFCN0LKVCcfkCz6TnqXFWKokHDNVHOeVcDfqlA46wVAXxUek5DQZz2WVwvYF+S
-         s9bTuRkFa7s7b+BD5apGEXv8b0bpBphsjQ0EIbVk0u1e9jHug3yYZk0l1Gq/5uFvdSYS
-         yEZTjxmzxWb8LHNKYnXBi8NTlPz4jZ2/F1FJU0V3cbfowKBlppHnUskr/1l91hBGzwLq
-         mY4FLxKgNoeq7rUVUmluMEY8NFDTDore5RXPJB8psqpdz5WHAmY6qG3G6WFXaz0/z21V
-         JtCg==
+        bh=Yp1kFUS9DGtdUEe8LHqDTmaLWun+ASXZX8libQyy690=;
+        b=054oUkdJtjbiQU1s7Re0FrSbuQQE5RPDoh5Livlwj8xzUgzhTSzE5l4NADCtOlNJrB
+         MM4HJeQjxKXFROfwIE9fZ+ef3rSLb7OccYxJxS5IkWZivwwT+vCoSJXRAODFACMsQJNp
+         YRZDHlXYtIQmEL4JLOjweRFRGBuHDS7S4sMk8bj4f3wiDQjOEGsqqzeRDlVjNz0wGxfm
+         vtn64uEHYsoPA7q2TwmBCTMu4eQNikcVy242MnCG0z1GH755SswfMTKsJ8q28pJUcJ1q
+         RdoCgQ3l7ju9OTunk2QvJDdGbOQVHKQ2ebBZ3yIskb1Qlx/v6Em43bFraSgVXbQOWUzY
+         mHkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798326392; x=1798931192;
+        d=1e100.net; s=20260707; t=1798326393; x=1798931193;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qmEVaE25Y8qFiYytuTxIhRj3N4e7SqaFEtj9o5Sh7r0=;
-        b=Kr3B6Dd4J4RUCd5d2mbbxrYFj93g3IxPEdmUMGu3dWALxpTVE0SGrjbAJkVxN5XEr5
-         Hfv56sS2K4j/4ZQOI3kjL9iTx8GWFjyGqIQUdJ2kbobZ+MNXOgMKiawuuyBHD/AKOqa5
-         NHUu3H1AYYJS87uNdQeoNRwgFr1XlYbdfMWcv4fSAlOVo0rJmwaHB9cWCV4lQQEu/z5Z
-         o2T6Cr5GUqpGLbZNDhQEtJZfLYtIebPmOGcf+y0INU6xmau2zVBRv/poky6Bq/tPq3he
-         Rlz+rEkuFFcm4xvJsksjipkyWo6NQJv2/aAvEMR/Rv0XAGfHnUSqhqqKafGkemBhH2Vx
-         XGwA==
-X-Forwarded-Encrypted: i=1; AL+hErFxph0/xY7wgFm/FKeNF0SGF/daPQETuzYKCCBDAzrvVFnRiolbRkuQDVfzPpHO/V/du4MXCFl17wlFIBI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHzr2hxPTm0VIx2PTWZSSyLrsJQJqA/sELTfumqrCpc5SF/dmjh
-	18G1mQFFx4o9lxkjBDjIV+7fttQru2Qtfo7OGN74S4oG+c/MffSN24G6
-X-Gm-Gg: AZFdTZfTpbMZjKm+42o3zSRfJJs4C6FluowZMr6oSXRsOMhTxt5tYp6KzRfdxRZdkSZ
-	ACSDz56zOvX+jdzPPC7BXOy9S7nW3+xJiMoPnMweqS6JebKCh7w/e5J+Q0J/0qsPVvaKCoZHGeg
-	uSqyZ9sK03vDxSBiw59QQpHr8/mWjxZnmmyhFCyz9w0FrYa4Mc0NHl+cFBIWl/AZjiD5RY2LzEx
-	wC7MD98y/Rjdzc/XEmbm9aUaDdCjyzy4FG6VJvQZMRJz7bTO7OKnYGwc0cevP7+vGYQWfULRXmS
-	/fdT/TbwIhvHvRv6zOXoeaJf5iHnUBF498JQcclk78JUhM3jZqWvg5pR8WrgcK3BV5/8X7AZHz9
-	imUsDWCbDJkmj+7wzy11KumKEoTjerTigRDGWNX8tzGdpI1uLZnJVKYmVZK0QMmtgIym7LkHjQ1
-	1uEyH1utwmhqfLL/7OrJqa1SOJGW+A3RR9kbp9LUEhX0JmpcO52B8uqJI5tCywpOR6wCox/S865
-	3Efb1LtrnfbAxQXztYiu+7HjPOM3XWyayvgApA3jTqfu8jD0douyyxoW86u2pCLx1Q4AsCwzotn
-	RmErTC/Iyp5rjzVTJaHMLd9Zvmw42Xm7KIAlWVJ/mLqD1BBcHmw1TOFcDc2m6WIuPuCXwRTn7Zr
-	pWMzhckIBg+cGwl+aWL5xOLVnnK8M9MBGWf2Ncl0=
-X-Received: by 2002:a05:7300:434b:b0:389:f0ff:7dab with SMTP id 5a478bee46e88-38b181e9f53mr22689220eec.1.1798326391305;
-        Sat, 26 Dec 2026 15:06:31 -0800 (PST)
+        bh=Yp1kFUS9DGtdUEe8LHqDTmaLWun+ASXZX8libQyy690=;
+        b=QkydWbSAWL1M2scPQVr3mjIztIA6mkVhfuB0XPTPARxAaZXnhviYSdXt2UUXMoinRO
+         MTWOhlPwbAGtLslLnnYpey8BLC9pXdXjw8zOhq7nSkeJt1+5p/Az1TyzBLl8wfOdOXkq
+         FMEZMX4FtkLdXcR4jphaDFqDjKswAYfURDZbc6JwJaxC/Tfg//DCu8n3bMrH8XXj0YNX
+         OdNPCWXclcXMwGUHuGi2bUHJWFkS3vIUaIR1Igoh5SOA2KP+AZRZ4kJU5t6CSrZPRjX6
+         v33LzPI6CnnsmBCqQfsO+NVKHnByfAerhjtTe5JD3ohenYMr6cwAU20qeZyvT27Cr5wi
+         dZ9g==
+X-Forwarded-Encrypted: i=1; AL+hErHNCeTsnQGkUAqRXhhDTUG20RokwhG5jpheAvEuRmFVcFOYsEt1H8ZH27qX+2N3HgN7nJtIKGtWSpiOCvo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+K77cVuxFF847p34YCd20U2fu/2e8KskBAM8i9YgZNpdlPQqT
+	hi+wZ4K7ke0OTYyePMCYspj7+0Ep5nML6R3fpceqxqphZibF3ZLh/uf2
+X-Gm-Gg: AZFdTZfW8MP3sQONHF7Pr4qM3ajCSx3VLf9EgCiFtKEhOcEjaHtco7kfzeDkz8HwAun
+	YmR0zmN4JDm7frBp2bnGDKSRaYGjYqPyL8FpSo4SjnLOrvi9GiDefSDvzhVafzzcMDQOnp+I0H2
+	HdX0mNpVff47Ib/kY+3LIWK1CtpBy4hsPYDQghhxypJJcQXrLq5HbfS3EPrE749lllVGZvSBDXh
+	25CCTR8zNGNtxCTA/otj5sghuaPd0VjmyA1LylinKoTJvqwpopZh7uUncvnsTnCIdg7GMyVC1So
+	uroJJlgsxVBIOM9aaCCblvWyPznUdhMNecAJoK5EQD8NKm1U+fZIAYxUWxhfvcVJUXpTDWSRWg2
+	MCo+LWr73whdspShm09NtqFGu99bHGCkJ1lzpvYN9DehDvj2uxooB6Vl2v1OJLdoIDggWstfbRE
+	XvGHOth/TPCEaaZq3bU5x1cHouj3xLkvBXCx5T7PPiBt0WIw2gGmgRGAIrpkWaMQ22k1ylpBdnY
+	pL6v4We6CAE4uiA3zBWbxNdm4P/0tQtIKBrseXAyN9iYu3Fio/mXM3mfc/G7UYOLN31uPtFgVOd
+	pXd/h9HSzigcwHodlHOVBlU0e51tfPqvMVPclNilg4/C098Cj1Sm0X9qhlITPs6gwdR18wBD2U+
+	TSMXCbfTRVzevzI4ENEKCsLZVhXblVcRAAbgMWw==
+X-Received: by 2002:a05:693c:a78d:10b0:386:6685:1492 with SMTP id 5a478bee46e88-38ad4b009d1mr17303559eec.12.1798326393450;
+        Sat, 26 Dec 2026 15:06:33 -0800 (PST)
 Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm69495004c88.14.2026.12.26.15.06.29
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm69495004c88.14.2026.12.26.15.06.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 15:06:30 -0800 (PST)
+        Sat, 26 Dec 2026 15:06:32 -0800 (PST)
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 To: linux-input@vger.kernel.org
 Cc: Naor Livne <naorlivne@gmail.com>,
@@ -89,9 +89,9 @@ Cc: Naor Livne <naorlivne@gmail.com>,
 	Vincent Huang <vincent.huang@tw.synaptics.com>,
 	regressions@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/4] Input: synaptics-rmi4 - fix F01 DT doze_holdoff scaling and clamping
-Date: Sat, 26 Dec 2026 15:06:20 -0800
-Message-ID: <20261226230621.1562985-4-dmitry.torokhov@gmail.com>
+Subject: [PATCH 4/4] Input: synaptics-rmi4 - only write configured F01 doze parameters
+Date: Sat, 26 Dec 2026 15:06:21 -0800
+Message-ID: <20261226230621.1562985-5-dmitry.torokhov@gmail.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261226230621.1562985-1-dmitry.torokhov@gmail.com>
 References: <20261226230621.1562985-1-dmitry.torokhov@gmail.com>
@@ -106,78 +106,157 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rmi_f01_of_probe() multiplies syna,doze-holdoff-ms by 100 instead of
-dividing by 100 even though the F01 doze_holdoff register is in 100 ms
-units, causing overflow and truncation when storing into a u8. It also
-stores syna,wakeup-threshold and syna,doze-interval-ms into u8 fields
-without clamping and unsafely casts the nosleep enum field pointer to
-u32 *.
+rmi_f01_probe() reads doze_interval, wakeup_threshold, and doze_holdoff
+from the sensor when platform data leaves them unset, and
+rmi_f01_config() writes them back. None of those parameters are used
+outside probe and config, so leave unmodified firmware defaults alone
+and only write non-zero platform overrides in rmi_f01_config().
 
-Fix the scaling and enum pointer cast, clamp the register values to u8
-range, and round up non-zero millisecond timeouts so small values do not
-truncate to 0.
-
-Fixes: d8a8b3edfd92 ("Input: synaptics-rmi4 - add device tree support for RMI4 I2C devices")
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 ---
- drivers/input/rmi4/rmi_f01.c | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ drivers/input/rmi4/rmi_f01.c | 107 ++++++++---------------------------
+ 1 file changed, 25 insertions(+), 82 deletions(-)
 
 diff --git a/drivers/input/rmi4/rmi_f01.c b/drivers/input/rmi4/rmi_f01.c
-index 7d8d3a91b6ae..dd8bf4574810 100644
+index dd8bf4574810..a1a0cd910eba 100644
 --- a/drivers/input/rmi4/rmi_f01.c
 +++ b/drivers/input/rmi4/rmi_f01.c
-@@ -5,6 +5,9 @@
-  */
+@@ -473,57 +473,16 @@ static int rmi_f01_probe(struct rmi_function *fn)
+ 	ctrl_base_addr++;
+ 	ctrl_base_addr += f01->num_of_irq_regs;
  
- #include <linux/kernel.h>
-+#include <linux/limits.h>
-+#include <linux/math.h>
-+#include <linux/minmax.h>
- #include <linux/rmi.h>
- #include <linux/slab.h>
- #include <linux/uaccess.h>
-@@ -342,32 +345,34 @@ static int rmi_f01_of_probe(struct device *dev,
- 	int retval;
- 	u32 val;
+-	/* read control register */
+ 	if (f01->properties.has_adjustable_doze) {
+ 		f01->doze_interval_addr = ctrl_base_addr;
+ 		ctrl_base_addr++;
+-
+-		if (pdata->power_management.doze_interval) {
+-			f01->device_control.doze_interval =
+-				pdata->power_management.doze_interval;
+-			error = rmi_write(rmi_dev, f01->doze_interval_addr,
+-					  f01->device_control.doze_interval);
+-			if (error) {
+-				dev_err(&fn->dev,
+-					"Failed to configure F01 doze interval register: %d\n",
+-					error);
+-				return error;
+-			}
+-		} else {
+-			error = rmi_read(rmi_dev, f01->doze_interval_addr,
+-					 &f01->device_control.doze_interval);
+-			if (error) {
+-				dev_err(&fn->dev,
+-					"Failed to read F01 doze interval register: %d\n",
+-					error);
+-				return error;
+-			}
+-		}
++		f01->device_control.doze_interval =
++			pdata->power_management.doze_interval;
  
--	retval = rmi_of_property_read_u32(dev,
--			(u32 *)&pdata->power_management.nosleep,
--			"syna,nosleep-mode", 1);
-+	retval = rmi_of_property_read_u32(dev, &val, "syna,nosleep-mode", 1);
- 	if (retval)
- 		return retval;
+ 		f01->wakeup_threshold_addr = ctrl_base_addr;
+ 		ctrl_base_addr++;
+-
+-		if (pdata->power_management.wakeup_threshold) {
+-			f01->device_control.wakeup_threshold =
+-				pdata->power_management.wakeup_threshold;
+-			error = rmi_write(rmi_dev, f01->wakeup_threshold_addr,
+-					  f01->device_control.wakeup_threshold);
+-			if (error) {
+-				dev_err(&fn->dev,
+-					"Failed to configure F01 wakeup threshold register: %d\n",
+-					error);
+-				return error;
+-			}
+-		} else {
+-			error = rmi_read(rmi_dev, f01->wakeup_threshold_addr,
+-					 &f01->device_control.wakeup_threshold);
+-			if (error < 0) {
+-				dev_err(&fn->dev,
+-					"Failed to read F01 wakeup threshold register: %d\n",
+-					error);
+-				return error;
+-			}
+-		}
++		f01->device_control.wakeup_threshold =
++			pdata->power_management.wakeup_threshold;
+ 	}
  
-+	pdata->power_management.nosleep = val;
-+
- 	retval = rmi_of_property_read_u32(dev, &val,
- 			"syna,wakeup-threshold", 1);
- 	if (retval)
- 		return retval;
+ 	if (f01->properties.has_lts)
+@@ -532,28 +491,8 @@ static int rmi_f01_probe(struct rmi_function *fn)
+ 	if (f01->properties.has_adjustable_doze_holdoff) {
+ 		f01->doze_holdoff_addr = ctrl_base_addr;
+ 		ctrl_base_addr++;
+-
+-		if (pdata->power_management.doze_holdoff) {
+-			f01->device_control.doze_holdoff =
+-				pdata->power_management.doze_holdoff;
+-			error = rmi_write(rmi_dev, f01->doze_holdoff_addr,
+-					  f01->device_control.doze_holdoff);
+-			if (error) {
+-				dev_err(&fn->dev,
+-					"Failed to configure F01 doze holdoff register: %d\n",
+-					error);
+-				return error;
+-			}
+-		} else {
+-			error = rmi_read(rmi_dev, f01->doze_holdoff_addr,
+-					 &f01->device_control.doze_holdoff);
+-			if (error) {
+-				dev_err(&fn->dev,
+-					"Failed to read F01 doze holdoff register: %d\n",
+-					error);
+-				return error;
+-			}
+-		}
++		f01->device_control.doze_holdoff =
++			pdata->power_management.doze_holdoff;
+ 	}
  
--	pdata->power_management.wakeup_threshold = val;
-+	pdata->power_management.wakeup_threshold = min(val, U8_MAX);
+ 	error = rmi_read(rmi_dev, fn->fd.data_base_addr, &device_status);
+@@ -599,23 +538,27 @@ static int rmi_f01_config(struct rmi_function *fn)
+ 	}
  
- 	retval = rmi_of_property_read_u32(dev, &val,
- 			"syna,doze-holdoff-ms", 1);
- 	if (retval)
- 		return retval;
+ 	if (f01->properties.has_adjustable_doze) {
+-		error = rmi_write(fn->rmi_dev, f01->doze_interval_addr,
+-				  f01->device_control.doze_interval);
+-		if (error) {
+-			dev_err(&fn->dev,
+-				"Failed to write doze interval: %d\n", error);
+-			return error;
++		if (f01->device_control.doze_interval) {
++			error = rmi_write(fn->rmi_dev, f01->doze_interval_addr,
++					  f01->device_control.doze_interval);
++			if (error) {
++				dev_err(&fn->dev,
++					"Failed to write doze interval: %d\n",
++					error);
++				return error;
++			}
+ 		}
  
--	pdata->power_management.doze_holdoff = val * 100;
-+	val = min(val, U8_MAX * 100U);
-+	pdata->power_management.doze_holdoff = DIV_ROUND_UP(val, 100);
+-		error = rmi_write_block(fn->rmi_dev,
+-					 f01->wakeup_threshold_addr,
+-					 &f01->device_control.wakeup_threshold,
+-					 sizeof(u8));
+-		if (error) {
+-			dev_err(&fn->dev,
+-				"Failed to write wakeup threshold: %d\n",
+-				error);
+-			return error;
++		if (f01->device_control.wakeup_threshold) {
++			error = rmi_write(fn->rmi_dev,
++					  f01->wakeup_threshold_addr,
++					  f01->device_control.wakeup_threshold);
++			if (error) {
++				dev_err(&fn->dev,
++					"Failed to write wakeup threshold: %d\n",
++					error);
++				return error;
++			}
+ 		}
+ 	}
  
- 	retval = rmi_of_property_read_u32(dev, &val,
- 			"syna,doze-interval-ms", 1);
- 	if (retval)
- 		return retval;
- 
--	pdata->power_management.doze_interval = val / 10;
-+	val = min(val, U8_MAX * 10U);
-+	pdata->power_management.doze_interval = DIV_ROUND_UP(val, 10);
- 
- 	return 0;
- }
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
