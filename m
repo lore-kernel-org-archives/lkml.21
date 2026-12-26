@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798318494;
-	b=bpaZGx0g3RsQfBmFSE+3sn0vPYj1qVVRlWTrRbA1fcdKpwLXsnObN8egqfVcxKZAcEiv
-	 USq+prl+3FqWMSH6HTE+gFJMlftIskne2N+uXLSXCwQeb/3CuDXNK2Qv5tRx/La5tM3Ay
-	 o2yq8XviXbZ4o8DjBXq2j6TtO8QMmkDcN/OjUHoNSw+xRPPXHXknv4u/vwKVlK84EWzSw
-	 XaWEcfezSCP8hogsPyKN1N0Um5qhRoWrGIpu/B9lnyUOc53lyP/f8hR0V9KEvn2kPs9qn
-	 faLQDdYa8yIV1GfAIn+spgCbbLTjMDqQFHTZNBd1fNEd5hBoq7fspEFbnKAulsmVynQ==
+	t=1798318806;
+	b=F/P5iT9lrZ9M0K0cq9Qxh1QzxKY2MORmMZcWnanne7uxRaXpNIvFXK4GhIogr28bmBpt
+	 muP70qu0ajUnN6AH4Oo+7AsbmjD0gPvqnOowgei6SxqfVjQ4Up3YEtM8nnXwo83Jbsvln
+	 c7naeegeot5izHn5P2NVd6GoA3hvIiKURY8u/KJDYxTwuPYjxVAqCgPcSizYSdsg2sddT
+	 jWyu+LUoDN16znyPgf0pnxy3Fq0n1IR7iL+ZvJ+d+w35udQoX0E+ip9pI3T2lY2X+dCb8
+	 1gQVO1EZfhZFutWgQ/Ir87GdDCEic7yy6BhXvzk20K4nqR6v6E1SI/pa8PKL+ske2eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798318494;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=IYX64NwdIonJ4cYttKvtyKMk/GkcXLgtCYZWWLZaHAg=;
-	b=l5ve71ts27az7tTXL7hy/3fSzLcPDd0OQMRAnDEIvGx7/qwaBb0GqnVxROWCTGft+AnL
-	 pdsD7VVBw0y2Of9Io7CCuW8oRd3O1sDePa+vaQIoczRg6KmZq7lWEZcvFTq4LL9nUvfqu
-	 L9AQTMkw0m8tIsy1uuhd2pw2zbh3lQt/8Q87nygUjw7nfNpd5deNMJiryRcCApp0pAO4X
-	 YuvwvGhgkLcX7M6tPoqZIQCyLVmru4OKQ3w1/L0ONzUc5ZUCMMinAnX2n24JGVGG07Ln4
-	 QmgXDEeVi8aAz5m9q1NEEMPes6030clVz+uZjUlkji3De9ulfrPcLfyuTIK+T82MNgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798318806;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=RN0qWJs5RSx8sPFV5wQV/D2ghOqMcdiwfH3S2VMZsnw=;
+	b=zJzi+/bnYUZcHPf80nEmuzhdb6W3cHxAcGgk1hicqa5BjjeHds6WYh8sHxsHr7a41Me+
+	 xtTsnMrLGG344oJnSvJuETp3RStrlvIUW2lWPyN7qpNJI/qlb/onbQERn4//ZgIsqFFKw
+	 p3Qd4UgxmNZQMDbNXccaFwPxG0yaGLc++eoZFnDqZNcvncP1fJDNCQIcZ4mn2l+7ArGQv
+	 Cuq7lcvEufT8YRvAqahS+boTXk3rUGdRP/hpgqXB8BCGTkAeYDRonlm/6qIKZxOJEBfD9
+	 9d5h9xAWBmu7NOEO0DXC+ELaPaupPXix/n+oKa3b4vXu/c4VJLeJH3L+dHDbAa0oozg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=wAJoZwZc;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzN5ZfL1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B6F2606A321
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:54:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B6F2606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD801606A31A;
+	Sat, 26 Dec 2026 21:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=wAJoZwZc
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c567aacc198so617986366b.3
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:54:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798318493; x=1798923293; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:content-type
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IYX64NwdIonJ4cYttKvtyKMk/GkcXLgtCYZWWLZaHAg=;
-        b=wAJoZwZciBK1hOleZoCtX4cXJY+3rPjiVTO/lV4x3Gq2yTX5gQoSPagReWytEZO4z1
-         msz96/qqnrJrOF22qwJxeqcMDztw6IcWzE8oTVz7zdoHyn8P0KpQZiPDpoacPG1RpU21
-         a0gQIt3S6+lwGXmQh/dBqbmcVLgwoQd0sSJkCRUzb8l4/FR6Oic6SQ2aMygyut4vhJmf
-         F4q4kqDxEhuj91HAsiBF5oJzoLAw79Uk3XukHoMIloSQlpAqAmxZxYjq4bfsTDs+qCSp
-         c3jysp8arVPDcTFnDo11ZqokNktf6AOS0mNm2oAnHPFlNN/qNoAI84Iv+Xn/N1OwV0qo
-         V00g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798318493; x=1798923293;
-        h=content-transfer-encoding:mime-version:message-id:date:content-type
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IYX64NwdIonJ4cYttKvtyKMk/GkcXLgtCYZWWLZaHAg=;
-        b=O4YnxT8yD5vCRWVNPQiYutH2LR5JZLksN1TSg/4LCQaBvG3XBAB+QnSIKvOwgC8Nfw
-         DMdMWAW0KGryzrVFJtRkmbfZeFAc8VjaavV2hrfJIgmKsUHw4/uP2deyeTsg2asz2OBs
-         UTuNAE770c+afJCuQG38++WkxQibZxIh88tTKAagC57DqNUhE0JdkncLNXe7GVut4NHD
-         aCZz8ZbDBFjow/gPirViLAWPBlTaNSr+T0h1+kwSinL0RgCsL01l8F3niBvPDJJBlaX8
-         AXgZ+wrrBAEJ6yUS9iApwdF/fCYZvQSkZFm77ewl23rsYcHggUzRzGBrtfOMrIfUQoLX
-         AtPg==
-X-Forwarded-Encrypted: i=1; AL+hErHVJ1+Ag9wDVUWGYwf9vPAJVeYYurimSyIKiJPURoB6/BbNY5vYDSC5Iu+CcAmOMZDlzI10fxlB5ym2xbA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuSrQuEPxcoBLvYQZCdU2nSYifLC7gXOxMqixBVnkfkPjbjKo6
-	MX/f/DLl8cGrtpsvgNOOqe3Tse6FQTosNxlQcLXku5+pkOjf9z8Eh2gfY2W+m/qX68/RQawghgd
-	Z9DY=
-X-Gm-Gg: AZFdTZeIQPOOl+nU3fCjA2VFdwTeTNIoV8PE3NRrBqn0Cf9GoXqWzDwz3ebE31OaAPm
-	pDkiTBNdTZWMY63qv/j+3kGUlZ48CZ8kMotTaflG3GBPrx7vRWBVNqQGPP1LoYDJNEEwhJX0syW
-	GbclT8PSTdMBVPpKGVoNBiK3++Pu8OIpETezkrd08eH1qhoevvKhKVg8L181plIRYgvbNTPqrgT
-	Wt9nOpT7uEPgcuDc0uBDizkAoC2MX7V2rkQC9NwO2axyVfZoaUtNSUCoDrgJCCnCf1iA3cuVjD+
-	YYkNdgSDrvJtDvEfSBGuKp72PAtL6jN5BGcpbG8QjYJbewKIZc0HoTq9FTDrWyvIHmR3hxHB/dT
-	J+hd9R1yglE82MAddxAgU6G9V01moLMnaBtpOt5hFcG455HsKTim3HqAYvVaC6pd6yNpNgTRDp9
-	G0JmkfX7uvDEAxaWC3BfXqIoWGd/jGl5GQ4n1Tt3TciUiNcT5ieRJdJ2bC83AqKQnooeSCE/PNz
-	y+bUBIQdqsYFSseJjq7JE+jDshqnWDlm8HZado8DeX/nwunJXUPGjZ63+C9Hk0zqp8ynuFGbeeV
-	6czzFhgJHCWiYgJ4xTOkz0Q0wNrRZ8Z8rAYhdpLctCXu/IY+VghtJgaoNJzvH9OkFLDVIm4CUip
-	WZE5P8SWJyzy763H7bcGazp9xWPjkPhbujtdUay8+0JBBb7WAMjrrcSLsV9PQn3vjBXq1p9JbgI
-	19JTJEVDyvNTsV5ixs0L+lQv0kYa7pHCUnqrYsg+0AuZWhUnJFh/bt23JkICPPlW6JtLNvdps7E
-	mr5g3msPGsHstdLF2SoTN8KKc4wTmYwIU36RG/CoC0m/fZxiG6GelARWkwp4y0IEQOQLxK93nia
-	287Uriy+n21pjCA4rlTmizvSPVIFHNF6YZNMV+OVm+CjM3chqK7786t/ORqLKOrqv9BGnmiVNgI
-	=
-X-Received: by 2002:a17:907:3e9d:b0:c52:1b7a:5e57 with SMTP id a640c23a62f3a-c59ea5d8257mr996216466b.4.1798318492800;
-        Sat, 26 Dec 2026 12:54:52 -0800 (PST)
-Received: from [127.0.1.1] (p200300f247324800dea632fffe500eda.dip0.t-ipconnect.de. [2003:f2:4732:4800:dea6:32ff:fe50:eda])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f797sm644434266b.7.2026.12.26.12.54.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 12:54:52 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: baochen.qiang@oss.qualcomm.com, ath11k@lists.infradead.org, linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH ath-next 1/2] wifi: ath11k: guard copy engine access against a cleared srng
-In-Reply-To: <20260805192129.61113-1-julius@bairaktaris.de>
-References: <20260805192129.61113-1-julius@bairaktaris.de>
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 26 Dec 2026 21:54:51 +0100
-Message-ID: <20261224-14-1140997-julius@bairaktaris.de>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzN5ZfL1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D8081F000D9;
+	Sat, 26 Dec 2026 21:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798318806;
+	bh=RN0qWJs5RSx8sPFV5wQV/D2ghOqMcdiwfH3S2VMZsnw=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=NzN5ZfL1MAdNFIkEEmhkKY/F7mYmlC+Pc9ftP0/AR5/BJKPBuXnuo+5LtjT2wpYTz
+	 6ZDlQtLFLKFo/3fepEFfanbfWJpKBLBguNIhU0tutxktTce8SF1Xct2NoVg7Rq95Pj
+	 sgXp6hZyUk2J0iNwEL8W6A2wVsiB7tmXCXhWsG4CPY3rc9rgjTAeIJSz3tdp6+3wOV
+	 cQbLiqhnaGcN6iZnC/qO4bXif+m/oERQLSShcT3LkAWUzPiJSqDNyNCayJZ7FptrOW
+	 FGUlZ3PD3xJIfU0yRRxnA+zzAWGawwj7TEmsZDzfrQxrLV9Pk44B1ClTpKeQyxY3SC
+	 n0wAQbyssICrg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D16A392653C;
+	Sat, 26 Dec 2026 21:00:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,12 +53,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] dt-bindings: net: qcom,qca807x: fix the
+ tx-drive-strength
+ type
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179831880489.1033266.17562465436240695138.git-patchwork-notify@kernel.org>
+Date: Sat, 26 Dec 2026 21:00:04 +0000
+References: <20261222190355.3200152-1-julius@bairaktaris.de>
+In-Reply-To: <20261222190355.3200152-1-julius@bairaktaris.de>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, ansuelsmth@gmail.com, robert.marko@sartura.hr,
+ linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 
-On Wed, 05 Aug 2026 21:21:28 +0200, Julius Bairaktaris wrote:
-> ath11k_core_reconfigure_on_crash() zeroes the ring list with [...]
+Hello:
 
-I withdraw this patch. Baochen is right that the copy engine code should
-not check the fields of a HAL ring.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-Julius
+On Tue, 22 Dec 2026 20:03:55 +0100 you wrote:
+> dt-schema defines every property with the -milliwatt suffix as a
+> uint32-array. The uint32 reference in this binding contradicts that, and
+> dtbs_check rejects every PHY package that sets the property, for example
+> on the 8devices Jalapeno and the other IPQ4019 boards:
+> 
+>   ethernet-phy-package@0 (qcom,qca8075-package):
+>   qcom,tx-drive-strength-milliwatt: 300 is not of type 'array'
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] dt-bindings: net: qcom,qca807x: fix the tx-drive-strength type
+    https://git.kernel.org/netdev/net/c/9a886f7feb76
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
