@@ -1,69 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798302884;
-	b=pOyExsNHeZoFbh3b2oVbg3I1dCo/GQ4IQNcA2Xm1nreqigWRWxPbpAQYhFuTA0NfiUcG
-	 9fozdqWqxVxHE8a7q0wm2fSKDkjxTgvjAvWEnfEZZr3jXvdzN54o/QaEC25HesdieZtDD
-	 BFtWNLRNn8bF4gkI7nHfwozktZWmeKVIQQdwZF0dgek9mA4jPpH/Km3Tp3d2cFzyzyI0W
-	 hrgF4nlN+sZJa4dBHzAb0/CHTFTQY2x6wCwaPmu6YSfv64hbrFLwR9NxTSuhUZhIPQAH6
-	 GzPyXk9rW38wSn+BfdKsSXHQaRk2HFrOvppg8x08CUMn7BwHRdKifrYbvvcxvh6tUoQ==
+	t=1798303018;
+	b=bXtH6hOPUu9SKLgylS5s7ywP3RUhAHovXJ3nqWau9MZh1W2IcC5/Pv+u5wvLAhKu2SME
+	 tVQOxfMnSsA513P+J7kkvYQ7S1/++kTAicKZEPd5DI7Rwn+515rI6LW9lZPN0PdNMN81S
+	 1iyXkMzPBdV4DA9wxMSE3eLeF2SUXfhy/o2yt/kaAQOF7ANWxoqp/PNdJLsvmAfh+xPCJ
+	 7fWIV/tbZP/kjp2IWeXdhvRGl4NoGGA9xH8SUhtT4lD2N8vfbc5aqrT1K7G5Tn5QQJ+gH
+	 pa6sjkhDs1Yo+mVfB7Ec0mjLdnv0xDN5Uon4lxM7TCZcKIW2nqCAp8BTV0Bviuz5A6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798302884;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798303018;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sBl2OZgIk30NJPpcuwSe6fpqFBk+WHxyyPM3gC4sfrw=;
-	b=oJPo8NJa7bNLG6LdGtiDRgYpoVRGS0/Tw4nVivVJfJMpvQPTSmWF7x6hKWq6YXbOxw0W
-	 aya+y8PWM+MTtLccqUSlFYGindRz2mBlDcYzmEdlxvzpU+seTkEqkeyATEr2jCnKqd/Al
-	 4+KGciE5HdyxximmqkkgxymEeVOucl9BUnIFcZe8+22QUvucmHBGz4RLvmTRzdBxV5W6j
-	 O0CpVRroNkOcl0oZ+nul/8aqhL+Qtoax1qJe8KLRbItj71TBCHD8CKIcUsf/M7MQpYPR/
-	 eDz9VzCgoQO8lSYbkv12pl/Ce9g6LTcTQlID+ftOsI3Tq3lrCQ3TPo6YNVC+EgHz1xw==
+	bh=aYQO7yKyIfc7j9bs8qtqz25Iz40YBo8GYKvE5r3zccM=;
+	b=Rjp3d0mhV+Pz0sqWYcUHYOQ09ew4cq08YOJ1kngvZbfwrxky7dWv4l0MJ7KM0/f8fS/6
+	 jM75iRSdg9Ps3qzqkqARNG9ECKoRfGuYFdroxwhTZ6jC/xhuDIkOB6rLitBE3C4RD52ku
+	 8J+FTkw4cjPjAwatRkbpymApSE37+TYuf0sof/0JOD1LGC5scHpkGIgI8Tk/L1exGr8wF
+	 dy2+5RIx1l2hSizmgihsAc6x0xgkanWAq/TBIHB2yw55kA7+SoKkTL/zTTSG4LXEsDPmg
+	 O+v7LsP/j3HJA/M5MmaNkzBToxy8Q52apSyFPEXUnG5RY4dFht3Kwfl/4NjR091RtVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jag3xJHO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VCPrPOyS;
+	arc=none smtp.remote-ip=162.62.58.69
+Received: from out162-62-58-69.mail.qq.com (out162-62-58-69.mail.qq.com [162.62.58.69])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34ADC606A31A;
-	Sat, 26 Dec 2026 16:34:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77CDC606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:36:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77CDC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jag3xJHO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FEFA1F000DA;
-	Sat, 26 Dec 2026 16:34:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798302884;
-	bh=sBl2OZgIk30NJPpcuwSe6fpqFBk+WHxyyPM3gC4sfrw=;
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VCPrPOyS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798303011;
+	bh=aYQO7yKyIfc7j9bs8qtqz25Iz40YBo8GYKvE5r3zccM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jag3xJHOwGWc1jWn2h0Ifm6REDMaDhkzj7ZPDHsuyt7ZCaKKlT/DtXfPOEYZBb9yC
-	 1kEycItKUvwpc7PMOGDkXRyksIakU2FeoKxmARdFcurMGsjq35nIjN939DUieqN8lG
-	 RUkd4d/J4ZiaYW+7L5LQinupZx3rECgITyaLy6K70NHpz3evW1D5wK5+v0Egd6EKRO
-	 k7sYxQkjsQ3C/N7zI/alfl6j6Owpt0mYi/bdjLBg3jRCYAeWWPwIj/VhAPx5PPwO/T
-	 cCfuEPblzjA3PgHZcKI5d85oAbuNS2ZQBgLqbUA8CeyVU3l8ylSKWfWVHFdAvrzwXG
-	 COnSFNWW9HV4Q==
-From: Chuck Lever <cel@kernel.org>
-To: Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	James Sawyer <james@jamessawyer.co.uk>
-Cc: linux-nfs@vger.kernel.org,
-	netdev@vger.kernel.org,
+	b=VCPrPOyS8r4ZGm3qzKTZ09bdQxF/g+VbW0Fc0BCDGyVmzxLFaGOHZkl7luA1zZztU
+	 d2hDdotVrp9cPMUz/yPSU9TAQD33oXH3kC19lU3+xrMixZsCnHl8j5Bk55uzPquw5L
+	 vIY3xlXPPPUmHzIeiQt4eiXUHucHctGsL0GSzk1Q=
+Received: from BROOKSLI-MC5.tencent.com ([2409:8a55:4e3a:fa20:b1d7:5f93:3cf3:418c])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 8E406E3B; Sun, 27 Dec 2026 00:35:36 +0800
+X-QQ-mid: xmsmtpt1798302936tcodsrz97
+Message-ID: <tencent_5D0314F494C66D99360D1554B1F97AC4BE0A@qq.com>
+X-QQ-XMAILINFO: MhK4DKsBP06iMZnzDHcTuFrc8WeVo6Q8ZhF3wWspbJgG10/gnd7Ca8X0R44pdZ
+	 RnB1C41WwazrvpxRAUcI0pUXyrlgnlD+ClYhfluNLDCpHCMt2i79fDwx1AI3epzdEtMo5Gy7Hv0g
+	 epfTWqP0r+2F5PZi7iw8P8oPjXe/oeH0dVX7ABx0+1QnQQrlYXVGUyevqrRkfGxvw+s/gxAIssxj
+	 Gu2Y/6a1VdI0SMrvQvcZf4qGBLZSorfTjvYQu9lD5Jo8A8mx70Z4kHaXRMqVdSIO3U/yjhkLLT8b
+	 EzOksRU0L7EsPPnvs55jhH80VN1r8DkuiYOikODF3d7S89W4LmeRFbwpDzG8dljvFDnTevaEESSc
+	 FO9hRuA8/FmsU6eplUuVM8XRtuVLe259VJCqvVWDUmibBT/ueiliQ60/fKgFFO1fqoxr3jNYKPvG
+	 hCehmrFahclIF7EE2+WV0/vcMNf1svHmFzXa7ptLiZTG7w6B/FtHedmqKnONuH7TEm7gwRFMMOMi
+	 8yfI0NftIzwXsyJ1VMIfzMRD4zBO+2AkDLzVjU1UBr58oqdaMsjgxAWNqL+IieHXDJJVCm3CwrTu
+	 Bm7h8JGQDffDCc7MNGvehvnAk7NNPpl2zBC6zb0I4OrpKO2CGzBvhRW/J7CDuygzBoctQbfxktd7
+	 CV9HsGVdWWBes+5M6WbfW/1r6UPNQYnXSgNKT4f39U7yiDKtIh3zZynez0qy0Ry0kQiGPYdhWjBz
+	 bSavw0eoo298DKVRJRvNrwHwRAN0KsGqmpEByciKYanTvDeAX1Mf08rEWqCPtBKJuh9xvgoCTmq2
+	 mnHSa1qcTieLNN6xkPUJqr9h8gMzSL2l4weV/ml6t1ofDMM3f994duX325bk3SGDjgix1oZZDndV
+	 bArocM1aRyLLHW4a0idQ+kyh8pF5kGQTjY0skPiP5kV58UOzZj6e4Hl66Ljw9Tm+JMAHCq5triMU
+	 n8rWJn/uxqU3u+TdTCzg2QJEmzFRs9VZjbMa8bUImEkya4k9V1r6qu9Y8Jz0bvcezVUQQsRyH6My
+	 zEJEj30ZGUZq2eoD6U+5XQB0uu5iTW52Jz40co+9dFueTaVwwUxDaqiFh8OVw6R4OKQTRoslLhKo
+	 tA8exhklVXhwZXntRbksmNAJvW5w==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-USESPAMBG: true
+From: conleylee@foxmail.com
+To: linux-mtd@lists.infradead.org,
+	miquel.raynal@bootlin.com,
+	vigneshr@ti.com
+Cc: richard@nod.at,
+	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Eric Biggers <ebiggers@kernel.org>
-Subject: Re: [PATCH v3] SUNRPC: hash auth.unix.ip entries with a keyed hash of the whole address
-Date: Sat, 26 Dec 2026 11:34:39 -0500
-Message-ID: <179830287455.1917432.1999335371739369882.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261225-sunrpc-ipmap-siphash-v3-1-f3fc9794ef16@jamessawyer.co.uk>
-References: <20261225-sunrpc-ipmap-siphash-v3-1-f3fc9794ef16@jamessawyer.co.uk>
+	Conley Lee <conleylee@foxmail.com>
+Subject: Re: [PATCH v2] mtd: rawnand: micron: Enable scrambling for MT29F64G08CBABA
+Date: Sun, 27 Dec 2026 00:35:35 +0800
+X-OQ-MSGID: <20261226163535.17289-1-conleylee@foxmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261226152142.90562-1-conleylee@foxmail.com>
+References: <20261226152142.90562-1-conleylee@foxmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,27 +86,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Fri, 25 Dec 2026 17:35:03 +0000, James Sawyer wrote:
-> hash_ip6() is hash_32(ipv6_addr_hash(ip), IP_HASHBITS). ipv6_addr_hash()
-> XOR-folds the four words of the address and hash_32() has no key, so a
-> client that owns a /64 can pick source addresses with the same fold and
-> put every one of them in the same one of the 256 buckets.
-> 
-> Entries are created for any client address that sends an RPC with a
-> non-zero procedure, before export permission is known: rpc.mountd
-> answers "no domain" and the negative entry stays for its ttl, 30
-> minutes by default. Every lookup of a new address walks the bucket,
-> and insertion walks it again under the cache-wide hash_lock.
-> 
-> [...]
+From: Conley Lee <conleylee@foxmail.com>
 
-Applied to nfsd-testing, thanks!
+Please ignore v1 and v2 of this patch. The test results reported there were
+misleading: the "0xFF programming fails without scrambling" observation came
+from a contaminated NAND state (residual scrambling/LFSR data and an
+incomplete erase), not from a genuine program-disturb failure.
 
-[1/1] SUNRPC: hash auth.unix.ip entries with a keyed hash of the whole address
-      commit: 2c3a1a8ee630a7bde7587b05a84ce955324b1406
+I re-ran the experiments on a clean, freshly erased NAND region
+(0xC0000000..0xC1000000, 16MiB, 8 eraseblocks) using mtd_debug write/read
+(which does not skip all-0xFF pages), comparing scrambling disabled vs enabled
+with identical kernels except the NAND_NEED_SCRAMBLING flag:
 
---
-Chuck Lever <cel@kernel.org>
+  Pattern / test                   scrambling OFF        scrambling ON
+  ---------------------------------------------------------------------
+  alternating 0x00/0xFF pages,     MATCH, ~4000 bit      MATCH, ~4000 bit
+  read x3 (per 8KB page)           corrected per read    corrected per read
+                                   0 ECC failures        0 ECC failures
+  all-0xFF pages, read x3          MATCH, ~658 bit       MATCH, ~3900 bit
+                                   corrected per block   corrected per read
+                                   0 ECC failures        0 ECC failures
+
+With controlled conditions, scrambling OFF does not cause uncorrectable ECC
+failures on uniform 0xFF or alternating 0x00/0xFF pages. The Micron datasheet
+does not specify a scrambling requirement, and ONFI does not advertise one.
+
+Therefore there is currently no evidence that MT29F64G08CBABA needs
+NAND_NEED_SCRAMBLING on the Allwinner sunxi NFC, and this patch should not be
+applied. I am re-evaluating whether any scrambling-related quirk is needed at
+all.
+
+Sorry for the noise.
+
