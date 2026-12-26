@@ -1,94 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798296009;
-	b=EDIahBjBj67zMyJUz1Bn5qJJ4IHVsTEm/eyKqrHaxLXI0ZmKoLAp5tnID7pj1PehH0hn
-	 esMoSnMr4PXV4UfGjiojC+fHVPNKJxKk95WvIlW7PkfVOs/e+br2vlA9C73GRhRkRteED
-	 pdHWzPmo3eIBSvv+/IIzG2l0iWysIMAg4lpMPBVIRwJI4yeaS6gZHJTDGq4KtoW2Z1W4C
-	 rAPyIzwBfsF6pfDyTWmXjzy/NBMKgZlTWWC40O7SkQ2sV88iK2xl1kyhWYSQJlkerUF2i
-	 nR7VHF3YHaYpzX8u/sRIIfGEOt+3nFpffclEyP91l1rDsRYRURJ5TPOyX3XDqPXBADQ==
+	t=1798296359;
+	b=bIjogHB0dCqgmDIpFKPqJ3jwh3sQONaZZWYJjeCsLzKThQwMFBmPsct2acVsLoE2CfG3
+	 4Pyt0SY+y/2pf6SFygyGT1p/5ozeYplBFIYOF6f2OysBLdO5luZyX0p24GzP6k4dqvczj
+	 Ak/gnHQUJ26EqKKTqjw+CV/l8muPD851GKdDrHMKSKZQlvfwWAsXFMdmWni4iiHlLIZut
+	 9vKust7XzsOQK0c9BiBaMjeScnayqLAMGoXC2uimdnj8Vy2iIJ1IrPWiY30SWKuDDI8FU
+	 gaTtiz32PvqbP0X78asznuOGyP3wdWYKynvRE7HF5nFbxg0uuoQDq4qXFbglkjsnA1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798296009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798296359;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=V3kynhZfE6R4un+6QD6FGA+bEkptGxpOGZ3RcDVyd88=;
-	b=lAzQbjYYRPsz/TQgS3haiiIV1ctFtR4I7SRgAX3umOkFUIca6BeM6+OtfMUZ8H3AwfFp
-	 /zB1CWyOTrNsoV8J3QkU5HmVbXucXrgbPatJgSuwYpV6o51qmBmCRB4rB64Eo8SQ/fNmD
-	 +axVrTARC8DsdP3mZ7F9K6WEarsSQCSR+e5/t0R0EScFSvmz6oE+0kJPd/n6oMkP6Z1gW
-	 0ljobwRhPJOoRU3th47xA1QPUIQsY6wz79Vxguc/DpCZhiVvr6Dgib89c4IF+EbRWWPBU
-	 LxNTVjWUhZgI5uij9MPSPk9Q+VDnlJtwJvvM+DwxtrdICoNmKcAMfOV+0cLSOQ0Gpvw==
+	bh=FQa5t4cEdIxiP2ct26XBDV7TV8Au7vdkZcdRKs0fTVM=;
+	b=B89omKQ1ydu4qHf572Dxix/hIq1WvaqrOjFDdZHbRCXzNuTNUoQw4RpPwyiwePV/rw4L
+	 HKqY3LpE7hfzRFY33VteMbV6gTdH/mv4jhwWsZtJSUNL6KsGBPyURVCArr4cSfrAAeU0E
+	 qW4FA+Ao5SjHR6NasgAzjBchBvnyZTyesBesJgO4xqGJUvCyRA05rN5sA+s86Brtvb+vo
+	 tmuwPBDr1jjkLET8bP1FE04zLE3ik9bLMtC7TyZw4oOiz4fmzPBAxrg0sEUMdc6QEWWnD
+	 O3XubFaxyN36qh8FArUz8omzWnyACgmAkytuLtIEm+PnIOvBwd2ytZ7DYbUsMHSKIjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uS2qiWht;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JSp6S7Jz;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1775B606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 14:40:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1775B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7697606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 14:45:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7697606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uS2qiWht
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so2575895f8f.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 06:40:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JSp6S7Jz
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4eff4ed9feaso498509f8f.2
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 06:45:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798296007; x=1798900807; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V3kynhZfE6R4un+6QD6FGA+bEkptGxpOGZ3RcDVyd88=;
-        b=uS2qiWhtiLOfVPBWgtRJTjLv6mjHrd2fT2AmlAM1rTYGxm8xDSgrfiLWzqqW7+xFm8
-         8Iv9eQ7/PIPjasc78Nyiva+ojux9tvD+y1keP/yn5jw8iqBd51Me2u8eJVgrDZJHCOWY
-         QMtIaafOKWvo0Gwvs6gLeR5iDG+rlGtkRQb/GIMIjV/WA9OVgNbmfiRBmawLShTuc5HE
-         I3zY8BFJlr5pT6vO0G3nNYIBU/zIkflR7kvA5lQV8lNffT+omWIaUh/bddCRDvoblXUG
-         uVV4sqBdZUkEZjLnIUBOPCj0zqDBU5DGLr4V546xrW/IKKIqkrarZcI2fQv9Vad0omw3
-         k5Mw==
+        d=gmail.com; s=20260707; t=1798296357; x=1798901157; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FQa5t4cEdIxiP2ct26XBDV7TV8Au7vdkZcdRKs0fTVM=;
+        b=JSp6S7JzFClhSRdSoUL7SUb9hGLg0gAJCBRdsVWEu/QBc+vcG/i7To6Wrt4Jfv36xv
+         2xrebLLvQ06rvCchdhq4ze8hNj1RjVUpz9AkO1Gr9xHXhC3rjr4bshZUzdvO+g0kUVM+
+         dYstCq9yQFMhM2ruew3+YNI805xdGyAjP7wQyriOQaeH6zVLHV4VkRdaH6cQZP/5N7dz
+         FdyR6lLVIt6yI2LJEgGGtYdtsPB7raNWjSgNY9KZstUsBkzlv5HAcIjQLDXh6YWLoh96
+         XflxJP2LWmRwqjEW4nusPqvupWdKBwhLu9/oEVQGc8ODB9+iiBvbqvN7+VDmg0B7LMJa
+         G6tQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798296007; x=1798900807;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798296357; x=1798901157;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V3kynhZfE6R4un+6QD6FGA+bEkptGxpOGZ3RcDVyd88=;
-        b=vyQFX2Sy6D4ory3Gou7dJ3Y/xykE79HFar0z8MLZSha8Q7YCd/S1DiBwf5tCjEUb4U
-         R1wyTGStPokZ+cstj01kfI1sr7PwhzN+9MUExK4B1Z7MTOsaRGFx7dONOWHrI17KBPVJ
-         AEVG912FN8mcDksiik1eG2cqYhFp+aV8rMo/xvlMVUD7oASi4trL9/Vtu39vT95rOVwq
-         96fUnHsIehC9gWA/8HNB4Xer2aNdf1/8hUb8vnpLmm2Gh8FUrokQiBQDoNerS+AqgmCQ
-         CvkcC8q8cdOzHxjdR9F/M3DAJlRLtt4LKP/BKHINSynAe2fdduxhoL05mRarbTKiW1Jf
-         oUzw==
-X-Forwarded-Encrypted: i=1; AL+hErEERmW5lgg1KE0P3sLRDXDvKKbGbADHgEoCfgQRe0dGaEb8fX1xG2kp23Vt6JakbiiIrUEGmujkFIukEDA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEc+MdJ6xjR466eEPnbwuzB6JqvUm1Mb47K8Lw6aOcibASK6Bp
-	t9wDWptqJioXSvb4OxgYpW7ptuV9A7jOc9eBfRO50dKpA3HzVfRM+NWq
-X-Gm-Gg: AZFdTZfcv68IkfUk0DZ1V8+U7f8VSuKg6eU63PP6iGXxX1Lgd5UdivoifnaesTwsLKb
-	waU8s1bLNoLpHbSdkU0dtFyAChBbLkjIEa5EHtAI3mczP0A8eRp8ln8rL3s4vOfcO93ucn1/k/V
-	IeJa4Ii1zKMf2junmpaJuaBwusjxHcDuifoXDZJAhRloKXwB31ypLw+oShXQbszEPyauPxWoqac
-	l/y6IvfSeUcw/+85M8hWRn1PhKb1mUFT5N7jHVhkiJTGyckQ8IrEmX+TbmE3fEP1uxNhfZp/MRq
-	mdi1jZv+HuNZO9B3vclz+ZIt2FEw4zDmo0sD+DwI7+mQLSBWBYANmbaceXAU3NFiIjLg+0y806n
-	iEiZEqUg5G9Bp6NFd6D+KXdpN+Q7pRYNK1cI20pO4Pc9SYyPJmvtHZCk9l02aj73/7uUWVLJqwC
-	vmpiG3oAUpk8UvjqEJo8l1Qz/t0xQkk9eYaheGNuzeLGE3qTnk2Yd2Ija2egKu8HuLvJxaWPDkt
-	cNaAzTnD/ozBniGGzJIYHEneJEpdd28G4M2zhaDnZpkYw4iBplbb5XQ3qU9lT3ooFIlRg16Qy+a
-	ByECvMI/x2eUPeVHqFVHar5NlQ5PeulwdCARyb+lb9mCK6iFafwzMZMzbkA04zMFfRc=
-X-Received: by 2002:a05:600c:83c4:b0:4bb:b6a5:3747 with SMTP id 5b1f17b1804b1-4bdcf8a0addmr220487525e9.18.1798296007400;
-        Sat, 26 Dec 2026 06:40:07 -0800 (PST)
-Received: from DESKTOP-7KDDCQ4 ([46.2.218.70])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm425132125e9.1.2026.12.26.06.40.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 06:40:06 -0800 (PST)
-From: Kerem KIRMACI <kerem300yt@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+96134c41d697333989c7@syzkaller.appspotmail.com
-Subject: [PATCH] ring-buffer: Reset per-CPU counters in ring_buffer_subbuf_order_set()
-Date: Sat, 26 Dec 2026 17:40:04 +0300
-Message-ID: <20261226144004.580-1-kerem300yt@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.1
+        bh=FQa5t4cEdIxiP2ct26XBDV7TV8Au7vdkZcdRKs0fTVM=;
+        b=JeolCvgVbweES1RmId+GOav29asw3nW/So3S2ldCY79hFWgmv2ofxRT4+6l9rKz0Sj
+         Es6ie2517YiC7NXVRWZDe7ltjCSI2Ohhekglz01dUpqMP9EKFUtReAheQX1vhMSFdLud
+         fGpcNTUP/efLJRgC0fF8LsTFl4DXGiIt9dCezrKbed1SPfSvYrpd5fJlJOROoflOC9Rf
+         GBXumPyFZZ2KmGxHbtHLkErTyAtVNgRAUNoc08IYCl4jjU9ITjV5ihBax97PM2wX7Vfz
+         QwI/z4GVrCVjYE5hA+nTdTSqQxply6Ud1JxvJtC2r25zd/X+hFoUN7RTOQUqYrJZ+BLh
+         qoig==
+X-Forwarded-Encrypted: i=1; AL+hErFgMDraM+5/jvD8PeW1E7VCK5PoxiuGG/2TqSZU4qtdill78Y/BZHWSXUvTaR/4rwS8MQYySA+iyHa2u1g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH22EqqhKYRq1T2HEy02xr50F3pd1r+/7hCLs0qrVGMSCpX5DVv
+	qJ2XGwIwCp9YOVqp/YSRv8bJYT0wmhkQjkcTWqWhW1aAhrm1LN5NUv4+
+X-Gm-Gg: AZFdTZf1VTPAO6++ncbsTobq42j93rj6oCIPZPFfze769bpYfm9T2lRbJGCPrkpOFrY
+	Ci5u62t1zQd/vTbySbCUlMGHzqP4Z075SBBEu7hSQZfyEoj4Gop1rpJ1F7oJiIA+dYA4K1Sa/LU
+	UobnDQYhDsJI/RvDnWkDYuskduNwmEMPxaEi5HMM6umZ6HKgkKi6Brw7zkuEy8KPj1GhbndY+WF
+	/96SQzu2btEsfoytuGPuYh1N5MV7vBcMVg5AQaNBNzd5COAwayWgQTmKkdEdnPC145ift+ArDSR
+	xMCQLonrdIJ81hfCxAPxfm2SyStscbCi7TN58mL541taIxkzmlV4LzEgEDTk3tuhpdGM9BzxKhN
+	dZn0INUYM9AsG9HsuN6HqMpQydqQJfrQJLBi3W0P5zVSaBulby9A5abpoCMspD0Df4gj3UXB/QS
+	w5fxYmPnw3WHtgAI3GVzXHfm2MZqPFoZh8tO3qwJqAiwLe1K3mHLvEFMbduQRLSw4yxbIHCrwfJ
+	wHH8Yr1xKcqy58EzP1XLSPNDFTNI6fwz0OgEgfvmhR21bEsLGBc6WOzKKek9xIDWZmOEvAAgf8u
+	zxoFry7pVUYDhotbfqwNfFkMPToVptOlVOlQ5U6VvhKvUfvUOaoaarhPpx9xQqFThuFoz2Dnesx
+	22n4Qc8g1TqyEMdmczUHn9RpFWxHRQzVuIHk=
+X-Received: by 2002:a05:6000:4559:b0:4f1:4a84:2964 with SMTP id ffacd0b85a97d-4f14a8431d2mr11960461f8f.2.1798296356973;
+        Sat, 26 Dec 2026 06:45:56 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef405b942dsm51276410f8f.20.2026.12.26.06.45.55
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 26 Dec 2026 06:45:56 -0800 (PST)
+Message-ID: <22194e12-6ba8-4330-b73e-81ebcbf4b6ba@gmail.com>
+Date: Sat, 26 Dec 2026 16:45:55 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,117 +93,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC] tee: qcomtee: Allow shared memory above
+ MAX_PAGE_ORDER
+To: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
+ Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, op-tee@lists.trustedfirmware.org,
+ linux-kernel@vger.kernel.org
+References: <20261222-fix-qcomtee-contig-v1-1-9714b986324d@gmail.com>
+ <09f650ef-31de-4e02-abeb-67216f6cfcae@oss.qualcomm.com>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <09f650ef-31de-4e02-abeb-67216f6cfcae@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Changing the sub-buffer order via ring_buffer_subbuf_order_set() allocates
-fresh sub-buffers and resets reader_page, head_page, tail_page, and
-commit_page, discarding all previously recorded pages. However, it leaves
-per-CPU statistics such as overrun, last_overrun, lost_events, and
-entries untouched.
+Hi Amir,
 
-When overruns occurred before resizing the sub-buffer order, a subsequent
-TRACE_MMAP_IOCTL_GET_READER call computes missed_events = overwrite -
-last_overrun using the stale overrun count on an empty commit page,
-triggering:
+Thanks for the detailed review.
 
-  Reader on commit with 38 missed events
-  WARNING: kernel/trace/ring_buffer.c:8116 at ring_buffer_map_get_reader+0x1fb/0x230
+> Since the allocation size is controlled by userspace through
+> TEE_IOC_SHM_ALLOC, we would be exposing potentially expensive memory
+> isolation and migration operations to any client with access to the TEE
+> device.
 
-Extract rb_reset_cpu_stats() from rb_reset_cpu() and call it from
-ring_buffer_subbuf_order_set() under cpu_buffer->lock so all per-CPU
-event and overrun counters stay consistent with the newly allocated
-sub-buffers.
+I understand. I'll drop alloc_contig_pages().
 
-Reproduced on linux-next in KVM/QEMU with the syzbot C reproducer, and
-verified that the warning no longer triggers after applying this change.
+> I would be inclined to use a CMA-backed allocation for large buffers.
 
-Fixes: 8e7b58c27b3c ("ring-buffer: Just update the subbuffers when changing their allocation order")
-Reported-by: syzbot+96134c41d697333989c7@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=96134c41d697333989c7
-Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
----
- kernel/trace/ring_buffer.c | 52 +++++++++++++++++++++-----------------
- 1 file changed, 29 insertions(+), 23 deletions(-)
+Here is what I have in mind for v2:
 
-diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index 65dddfac5..375c91bb6 100644
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -6673,6 +6673,33 @@ static void rb_update_meta_page(struct ring_buffer_per_cpu *cpu_buffer)
- 	flush_kernel_vmap_range(cpu_buffer->meta_page, PAGE_SIZE);
- }
- 
-+static void rb_reset_cpu_stats(struct ring_buffer_per_cpu *cpu_buffer)
-+{
-+	local_set(&cpu_buffer->entries_bytes, 0);
-+	local_set(&cpu_buffer->overrun, 0);
-+	local_set(&cpu_buffer->commit_overrun, 0);
-+	local_set(&cpu_buffer->dropped_events, 0);
-+	local_set(&cpu_buffer->entries, 0);
-+	local_set(&cpu_buffer->committing, 0);
-+	local_set(&cpu_buffer->commits, 0);
-+	local_set(&cpu_buffer->pages_touched, 0);
-+	local_set(&cpu_buffer->pages_lost, 0);
-+	local_set(&cpu_buffer->pages_read, 0);
-+	cpu_buffer->last_pages_touch = 0;
-+	cpu_buffer->shortest_full = 0;
-+	cpu_buffer->read = 0;
-+	cpu_buffer->read_bytes = 0;
-+
-+	rb_time_set(&cpu_buffer->write_stamp, 0);
-+	rb_time_set(&cpu_buffer->before_stamp, 0);
-+
-+	memset(cpu_buffer->event_stamp, 0, sizeof(cpu_buffer->event_stamp));
-+
-+	cpu_buffer->lost_events = 0;
-+	cpu_buffer->last_overrun = 0;
-+	cpu_buffer->pages_removed = 0;
-+}
-+
- static void
- rb_reset_cpu(struct ring_buffer_per_cpu *cpu_buffer)
- {
-@@ -6711,31 +6738,9 @@ rb_reset_cpu(struct ring_buffer_per_cpu *cpu_buffer)
- 	INIT_LIST_HEAD(&cpu_buffer->new_pages);
- 	rb_clear_buffer_page(cpu_buffer->reader_page);
- 
--	local_set(&cpu_buffer->entries_bytes, 0);
--	local_set(&cpu_buffer->overrun, 0);
--	local_set(&cpu_buffer->commit_overrun, 0);
--	local_set(&cpu_buffer->dropped_events, 0);
--	local_set(&cpu_buffer->entries, 0);
--	local_set(&cpu_buffer->committing, 0);
--	local_set(&cpu_buffer->commits, 0);
--	local_set(&cpu_buffer->pages_touched, 0);
--	local_set(&cpu_buffer->pages_lost, 0);
--	local_set(&cpu_buffer->pages_read, 0);
--	cpu_buffer->last_pages_touch = 0;
--	cpu_buffer->shortest_full = 0;
--	cpu_buffer->read = 0;
--	cpu_buffer->read_bytes = 0;
--
--	rb_time_set(&cpu_buffer->write_stamp, 0);
--	rb_time_set(&cpu_buffer->before_stamp, 0);
--
--	memset(cpu_buffer->event_stamp, 0, sizeof(cpu_buffer->event_stamp));
--
--	cpu_buffer->lost_events = 0;
--	cpu_buffer->last_overrun = 0;
-+	rb_reset_cpu_stats(cpu_buffer);
- 
- 	rb_head_page_activate(cpu_buffer);
--	cpu_buffer->pages_removed = 0;
- 
- 	rb_update_meta_page(cpu_buffer);
- 	if (cpu_buffer->ring_meta) {
-@@ -7586,6 +7591,7 @@ int ring_buffer_subbuf_order_set(struct trace_buffer *buffer, int order)
- 		arch_spin_lock(&cpu_buffer->lock);
- 		old_free_data_page = cpu_buffer->free_page;
- 		cpu_buffer->free_page.data = NULL;
-+		rb_reset_cpu_stats(cpu_buffer);
- 		arch_spin_unlock(&cpu_buffer->lock);
- 
- 		rb_head_page_activate(cpu_buffer);
--- 
-2.53.0.windows.1
+- Buffers up to MAX_PAGE_ORDER stay on tee_dyn_shm_alloc_helper().
+- Larger ones come from a dedicated CMA region. There is no fallback, not
+  even to the default CMA area: without a region, or when it is full,
+  the allocation fails with -ENOMEM.
+- The region is a reusable reserved-memory node, so each board picks the
+  size and the memory stays usable for movable pages when idle.
 
+As you noted, CMA already resets the KASAN tags, so qcomtee wouldn't have
+to.
+
+What I haven't settled is where to describe the region. The qcomtee
+device has no DT node, so the scm node looks like the natural place, but
+it is not a drop-in: the binding only allows memory-region there on
+sa8255p and sa8775p, and qcom_scm takes the first entry for its own pool.
+So I would add a named entry for qcomtee, allow it on the other
+platforms, and make sure qcom_scm doesn't pick it up.
+
+The default CMA area would avoid all that, but it is shared with other
+drivers and wouldn't give the upper bound you mentioned.
+
+> I think this is worth exploring further, although it would require
+> additional changes to the TEE subsystem.
+
+I'd leave the dma-buf support for later, as a separate change. The CMA
+pool would already fix TEE_IOC_SHM_ALLOC for existing user space.
+
+Does this look reasonable to you, especially the region on the scm node?
+If so, I'll prepare v2.
+
+Thanks,
+Andrei
