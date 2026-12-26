@@ -1,81 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.195.17.230
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798276793;
-	b=j4A6UE9Ozs4whV97AhrXZPxBk+cfc0ERQoqwhDf/PsRFM/WY6wskQHQKhKjYjQXrewm4
-	 U9tXb7HLTlsDAZl8CgoT14jptOps6Kv/ecoXmiyTmdDY2mKJah7u5npdhYRktzSNp+xDd
-	 7LjUu0IRBorzgpOTV9cKuF/QkgIPvTCYnsJ5nulAKaLTJICeBsFRX7lPtBJjn57GabLVr
-	 ObA8Li9/15MrcCl4hG5eGJExkZICaLa7eldxPzdL8QzKux++ygcH1GEu5euVMDhlmtCBZ
-	 OiMsApYZJVs6Orq73zReEbIb0cFBHRQOdp7mYlQHTwwG3Wn7BabddeKdY4ZUR/TDmQQ==
+	t=1798277106;
+	b=dDZk+1srVPjcWb+r7VBUZSMyq4r4xf44+i8zxlSZrjuUqP3slatfaQFYNvMgdsoCiMfC
+	 QL28W0Tyz2Zn+fQIt0U/S9JrFvnMMwcUSd4MtYhld+WBgWwDzSxatvFNkk3V/uWJlR1TA
+	 nMMyrB9aElnR+zC2P3QeG3dA/jAJB4X/eWdlvl2zUuM7zXEe3xAoUbxnmhkfXJ1Drkgbi
+	 XgdMH+Dl/HVJtRkIoZdhHhb9i5MVjI55wkMs7woMNuuLO36/IwkaIuWFFfKgvF2RbYDnL
+	 ZXUBA9KR3+awo5tU/P68utPbb9Gx7OhFnh0I0e0QrmmbpLYpRMzUq+7B80SDz9HYT4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798276793;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ukkh7F86kDXLdORcRYsQ+32VAc5hGl22MgjJ4UJMuUc=;
-	b=3AYJjNz7I1IkEj/z8yF6Qwwk6O8cJBUb+/YYEq4Nk5PuNoInnnFc4tJIdbDiYeOS6/DP
-	 CjYrgiZY1WjZtus06tkXL1MLxnm97XNpo8XVHZvHA4Cc762sP96qQgJZik6nPe+HKsb6H
-	 7gFbBRPSZy9ok7tm8eeflBzV0tPe4EHc4jIj6Jxich1ewTrkA5Gh2CtRPrhbk3PBqQDq7
-	 oHp7fhMgQePQCQrazSlRD/6I2ocLn7A8JPI9ueTYgHwlZBJhbAEIrGQSCkyPPWXuv7pjW
-	 bXLSqsHbchw8srJrBVi9l7mGiF+fYs3z93Wo488Cdu2gqGiPAulRzBvEXyY6jG1sTOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798277106;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=Rk3bT89XWa/KEK0MY7w/YW8HLCnvyv+A9A5nE3vyuQo=;
+	b=K44IDHOV7m8IZY/V4iJypIT4Q5qe4O8dDaQ0EGW3w/AHpzjX4yMboFsE0Irv0OnPbtSc
+	 Zn6PB0oNBNePzYAxumcQpwRCZi/xLnlkO0RUjO4VGFeWQKgCXn+7qL7mvpW2dKUYsx99I
+	 qukJHyBp+eJCQHNQrFQ3dghi1Z31UNSarXpJ/BmFTQaw38lE3nhUyi5B0qBvsQRWT/p7G
+	 2QHatW+mFiSWZLsUDuSsrwyYthKgw3VLHfYeQT4+ulr91/WfFXQdAbHa3Px3M5H7T7Lau
+	 gN3RhTXw6TuF9rQVy6/ENbWD8xRF+62WxUrw3XXuz/00/8kF+Tea9iwqbhXPR1cHLQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jFUIATHJ;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CSEEapbp;
+	arc=none smtp.remote-ip=45.195.17.230
+Received: from mail-m17230.xmail.ntesmail.com (mail-m17230.xmail.ntesmail.com [45.195.17.230])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 535A9606A323
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:19:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 535A9606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B24606A31A;
+	Sat, 26 Dec 2026 09:25:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8B24606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jFUIATHJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798276791; x=1829812791;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=FcKGg4Yo/MSBD0THkN0dTRJ3LVMYg02pNrj/xJUaFrI=;
-  b=jFUIATHJa9PbLgWmOSh1PNi7oTKdK1lvjmczeaafoBOk7LaV0PCm5oOS
-   4K7KyZnWVJ2lSDT0UxaIsLYgUJD5QxQNB+o7uSA1X1V0te5vRTeoTcZ2j
-   SgUadZGSgdsPrBIBp+a2K5cBV/RSbVw6FsnW/TZEmUEQ81RK4bo2CNWwC
-   RJzKNhmu88t5NdtBTa3QgsHnKlcymoxMI4nPQplPsgSKlLTVvGHNYXi3U
-   enZGcpEa7Zgsg9SINTmkt3ERP+89G2QGwmqsBxhuDe4L0lPN5ACgRiJSh
-   g0/np1R1kbOyjZiGChBfzyCv/+w93jD6h02XfiHAdKUGe1lH2Rec9B265
-   Q==;
-X-CSE-ConnectionGUID: 61tq1jZuSR26XNm0sgfyzA==
-X-CSE-MsgGUID: gmCIlDnaSOGENtOXB1ca+g==
-X-IronPort-AV: E=McAfee;i="6800,10657,12006"; a="2057450"
-X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
-   d="scan'208";a="2057450"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 26 Dec 2026 01:19:51 -0800
-X-CSE-ConnectionGUID: LHWkYWyRRxKSKZmtzY9Tkw==
-X-CSE-MsgGUID: sBJSHN7zRXiusTQWa296ww==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,128,1794902400"; 
-   d="scan'208";a="19718892"
-Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
-  by orviesa003.jf.intel.com with ESMTP; 26 Dec 2026 01:19:48 -0800
-Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xhNwI-00000000Buh-0wR8;
-	Sat, 26 Dec 2026 09:19:46 +0000
-Date: Sat, 26 Dec 2026 17:18:57 +0800
-From: kernel test robot <lkp@intel.com>
-To: Andrey Zakharov <dedemorow@gmail.com>, linkinjeon@kernel.org,
-	sj1557.seo@samsung.com
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	yuezhang.mo@sony.com, exfat@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] exfat: add KUnit tests for checksums, timestamps and
- names
-Message-ID: <20261226171209.SphGBNEV-lkp@intel.com>
-References: <20261225130613.391157-1-dedemorow@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=CSEEapbp
+Received: from [172.16.12.48] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7250306e3;
+	Sat, 26 Dec 2026 17:24:51 +0800 (GMT+08:00)
+Message-ID: <550b3022-894d-443d-8fc3-1f6dbf15e5bf@rock-chips.com>
+Date: Sat, 26 Dec 2026 17:24:49 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,67 +48,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225130613.391157-1-dedemorow@gmail.com>
+User-Agent: Mozilla Thunderbird
+Cc: shawn.lin@rock-chips.com, Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Rob Herring <robh@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ linux-pci@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] PCI: dw-rockchip: Don't fail suspend if L23 ready times
+ out
+To: niu xiaolong <n482525715@163.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ Manivannan Sadhasivam <mani@kernel.org>
+References: <20261226050249.3565-1-n482525715@163.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261226050249.3565-1-n482525715@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2b1aad19103a4kunmc3b5392221ca0d
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGkkYVhhDGBlMS0JKS0xMQlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	tNT01VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=CSEEapbps+oK95kdt0bXh2MymOVLqDDdsj3Xppax3q003VxEcO6Kt9WESCMAMMSd57zukx8Jt3YEvRfRFwjiP10v4j2Sk/efkaLfuA20bl0fqLAr6niEbFfHtELVsvhdqdPdkhLqNVZ29Zsm4ci8NMahapzLwnpzmjpu/pBBqrE=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=Rk3bT89XWa/KEK0MY7w/YW8HLCnvyv+A9A5nE3vyuQo=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Andrey,
+在 2026/12/26 星期六 13:02, niu xiaolong 写道:
+> Commit 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Off
+> fails") made .pme_turn_off() return an error that aborts system suspend.
+> Its commit log says that Rockchip only returns an error when PME_Turn_Off
+> could not be sent, and that the PME_TO_Ack and L23 ready timeouts remain
+> non-fatal.
+> 
+> The code doesn't do that. rockchip_pcie_pme_turn_off() ends with "return
+> ret", where ret is the result of polling for L23 ready. If an endpoint does
+> not get there in time, -ETIMEDOUT is returned and the whole system suspend
+> is aborted.
+> 
+> Return 0 once PME_Turn_Off has been sent, as documented. This also matches
+> dw_pcie_suspend_noirq(), which only warns if the link doesn't enter L2.
+> 
 
-kernel test robot noticed the following build warnings:
+LGTM,
 
-[auto build test WARNING on next-20261221]
-[also build test WARNING on linus/master v7.4]
-[cannot apply to brauner-vfs/vfs.all v7.4 v7.4-rc7 v7.4-rc6]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Andrey-Zakharov/exfat-add-KUnit-tests-for-checksums-timestamps-and-names/20261225-160613
-base:   next-20261221
-patch link:    https://lore.kernel.org/r/20261225130613.391157-1-dedemorow%40gmail.com
-patch subject: [PATCH v2] exfat: add KUnit tests for checksums, timestamps and names
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261226/20261226171209.SphGBNEV-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261226/20261226171209.SphGBNEV-lkp@intel.com/reproduce)
+> Fixes: 659ec6aafb18 ("PCI: dwc: Fail system suspend if driver PME_Turn_Off fails")
+> Signed-off-by: niu xiaolong <n482525715@163.com>
+> ---
+> Tested on an RK3568 board with an NVMe SSD (Gen3 x2), using pm_test=platform
+> and a test-only hack that forces the L23 ready poll result to -ETIMEDOUT:
+> without this patch suspend is aborted with -110, with it suspend and resume
+> complete and the SSD is still readable. The timeout was injected; it was not
+> seen naturally on this board.
+> 
+> An AI coding assistant was used to find this bug, write the fix and commit
+> message, and run the tests.
+> 
+>   drivers/pci/controller/dwc/pcie-dw-rockchip.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/controller/dwc/pcie-dw-rockchip.c b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> index fbcd89864..246e9ae81 100644
+> --- a/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> +++ b/drivers/pci/controller/dwc/pcie-dw-rockchip.c
+> @@ -500,7 +500,7 @@ static int rockchip_pcie_pme_turn_off(struct dw_pcie_rp *pp)
+>   	if (ret)
+>   		dev_err(dev, "Failed to get ready to enter L23 message\n");
+>   
+> -	return ret;
+> +	return 0;
+>   }
+>   
+>   static const struct dw_pcie_host_ops rockchip_pcie_host_ops = {
+> 
+> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261226171209.SphGBNEV-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> fs/exfat/exfat_test.c:287:13: warning: stack frame size (1608) exceeds limit (1280) in 'exfat_nls_roundtrip_test' [-Wframe-larger-than]
-     287 | static void exfat_nls_roundtrip_test(struct kunit *test)
-         |             ^
-   1 warning generated.
-
-
-vim +/exfat_nls_roundtrip_test +287 fs/exfat/exfat_test.c
-
-   286	
- > 287	static void exfat_nls_roundtrip_test(struct kunit *test)
-   288	{
-   289		struct exfat_test_ctx *ctx = test->priv;
-   290		static const char * const names[] = {
-   291			"plain.txt", "Mixed Case",
-   292			"\xc3\xa9t\xc3\xa9", "\xf0\x9f\x98\x80 smile",
-   293			"\xe4\xb8\xad\xe6\x96\x87",
-   294		};
-   295		struct exfat_uni_name uni;
-   296		unsigned char out[4 * MAX_NAME_LENGTH + 4];
-   297		int i, lossy, ret;
-   298	
-   299		for (i = 0; i < ARRAY_SIZE(names); i++) {
-   300			ret = exfat_test_to_utf16(ctx, names[i], strlen(names[i]), &uni, &lossy);
-   301			KUNIT_ASSERT_GT(test, ret, 0);
-   302			KUNIT_EXPECT_EQ_MSG(test, exfat_utf16_to_nls(ctx->sb, &uni, out, sizeof(out)),
-   303					    (int)strlen(names[i]), "name %s", names[i]);
-   304			KUNIT_EXPECT_STREQ(test, (char *)out, names[i]);
-   305		}
-   306	}
-   307	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
