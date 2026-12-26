@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.83.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798245727;
-	b=aLvec2b9u8bzMyrbr5MSBJAJQM06oxHmX+mNoqnrlr76yk+tMTmnbIM6ZBbr77SfcByc
-	 cR9J52A/0yztDQgXfRjz1d1383cFhxsmjdcRIBnt6bhROCcZC+FX7XP8YbfwgQcT9JYpw
-	 ZvqyCAmZgX5hm8XES+9L4HwLxRWlGNR8iLuO97dLg6Pbn/rCYwUAlcsfFAPD+y7yrEliO
-	 613hogNqOhXW4E5gba72jD4m+ApB3LnCf01xT9HO1YDBTsnAln7pSDdvfYK5PBlYpuaSq
-	 lo0VZuAxuPtWxguyI/tCMnUuTtmOY4dFn7Bx0enM79M3dPolkzrjLJEY95H4UzyRbCw==
+	t=1798246599;
+	b=E8i10nePkbvJeILMfOa81BBy2ugSH0ZGRt/SnQVk3tMcYp6X5PKctxEJO7lYAom9aY5B
+	 4IamvCWqMgAp0IJXsinG7IC6cD3qSVzPctCJgjx6x4jbMGvPWF0gJ1BsCzZ8MS+OmZ7Cg
+	 6/poouBMzi5Lgfy/31OrH5pDYKn4Da6pvrHhBIMI4MSv5kNPunOXHZy+RGjnED84rsYks
+	 a4RTLrznZUpeb3aSfBfopGDZAxNFsHcVmB/1vIBYbHKDgrdRuArzPavPfaFLLTyiMYcOS
+	 GMqZ9/WgGLfo3/rVDqRfUFR0K9l7lPcdNhpAnN3eAJCBrmDUnXblLYEKJpitdCv65Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798245727;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CMAE-Envelope;
-	bh=s8L5fW/boTtaTbZb1Qwg2SklG7WMbtc2Rk4VABELQC4=;
-	b=sKyihDHJRSUkc2gyNnypU1R9dAypMq4v1++0nC2oKP+4gGeesvv7EiRLYdKMVwcDF2lQ
-	 Mnu5zzFXYJN7o1uSGJbkGswhxMxe2haQ+ZzI/+ss6UtCV3HqU9QavxytSKSVd6VscJ91O
-	 dW2DS45UVmX70zjwzm8LxHK1FERdZejUTQXdLxg+5aMlYRR2HhDJNJnxY/NKzNDu+I3/2
-	 7pF/iBrjtx+oIk+evLDUC88+kq7GCQgQ8x9sMr4g3NQsRTUGb7eJwbjK+e4UiHqxCFWEW
-	 ntYRtJ+5n6kossNeMAECCiu+aKaFaIcfzB6UBgD0C4cBy89STka/PSOW5Ku9PlHCefg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798246599;
+	h=DMARC-Filter:DKIM-Signature:Received:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-Report-Abuse:Feedback-ID:
+	 X-smtpcorp-track;
+	bh=kwYSN+2kRSdSFWs5/sHiG2aRd5p9n8IVwm70KfoUPZs=;
+	b=UA91UF2HPyf3pLLaEnR4LZQetar4QLvBMrn7nNWKw8kwXaDY1X+r3DwEkzOoS8nO2ASc
+	 KIEujdv6FXxS7+hd8+QvWsAnihZUEG/PbdkI10ng6haNbzLK5M5UfLImcpyxSWGJ3CLad
+	 hfZL4QtV874/xVfBPfaMYVuwDcrbdVqqsw41zEcREXThuI9Y3whuKILn3KQTtAslZb3dI
+	 RnHC1veSfcN1JQ13Us3wv8wYw9cYk7ttV7xnFwh5upbBw7P9uUEHFoeGWZtAh35qAxP6r
+	 0roRrxU1UgFrLi5zAk9yAJsaZF97yofjZXrMVGU0ZKyZ7ipBrXZlc88byiv+d4uYLGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	spf=pass smtp.mailfrom=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=A6d5R6q8;
-	arc=none smtp.remote-ip=62.149.156.102
-Received: from smtpcmd10102.aruba.it (smtpcmd10102.aruba.it [62.149.156.102])
+	dmarc=pass header.from=schn.dev;
+	spf=pass smtp.mailfrom=em1293540.schn.dev;
+	dkim=pass header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b="W6JWK/9c";
+	arc=none smtp.remote-ip=158.120.83.102
+Received: from a4i870.smtp2go.com (a4i870.smtp2go.com [158.120.83.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3B33606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:42:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3B33606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5FA606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:56:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A5FA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schn.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1293540.schn.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=A6d5R6q8
-Received: from localhost.localdomain ([87.2.175.133])
-	by Aruba SMTP with ESMTPSA
-	id hFrBxwRoBW41bhFrBxdrvb; Sat, 26 Dec 2026 01:41:57 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798245717; bh=e4vwTxuSFzwns5PUSyA+iaN3lJDXJeAPdK3BrNgRduc=;
-	h=From:To:Subject:Date:MIME-Version;
-	b=A6d5R6q8gnZXjKpEhObmUyGq6QzwOhdf83nUCmGQmepzyUbDhEJrfb8Ocq9fM/9bG
-	 UbOVAU/ST7dhYaMiDrq/nb7+jD/rHFPjObRRxMMEB6ZVLPiSbLoCC3RXoeyu32sCvJ
-	 dDcuLjDUa98ExTQfnQuP4rx7CA5gCZClAEjIn9M5Jr+uR5gUcTNkaKrEvjR1K1PcUp
-	 umXAavWYAtpaHY7WwZDaT9MvxCplNqy8vhq5lLVQTkKlJSyG6WVFAAIT5ZBGFlDgvJ
-	 /WTnkkcj08FaflgxBg4ZhHnwrjcvEYCkHY3HPDscHDsJFMUTLMTfZwAUYHRJxFK83g
-	 9rDZ/g9xHh5Tw==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-	linux-rockchip@lists.infradead.org
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Quentin Schulz <quentin.schulz@cherry.de>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Giulio Benetti <giulio.benetti@benettiengineering.com>
-Subject: [PATCH] arm64: dts: rockchip: fix Ethernet PHY not found on PX30 EVB
-Date: Sat, 26 Dec 2026 01:41:56 +0100
-Message-ID: <20261226004156.160282-1-giulio.benetti@benettiengineering.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=schn.dev header.i=@schn.dev header.a=rsa-sha256 header.s=s1293540 header.b=W6JWK/9c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schn.dev;
+ i=@schn.dev; q=dns/txt; s=s1293540; t=1798246596; h=from : subject :
+ to : message-id : date : list-unsubscribe : list-unsubscribe-post;
+ bh=kwYSN+2kRSdSFWs5/sHiG2aRd5p9n8IVwm70KfoUPZs=;
+ b=W6JWK/9cB+QVHJXxCvc3vjeyLVL6kl/p1wrdqpytyD9LdJTe2ZDtxiGnHw/mctDemKOG6
+ X32Ix9o9SY68m7iM/BumeCvF7VUnLDBAaRUEARII9KgrCBoTFeZl5FWGC2fKss+aUdVUeo3
+ r8l6z+yri+dvQL6zprtxrKd2Z0GCiQhRufr023WMeo92oUgOE5u++xtjJQOdFapg999JndJ
+ lkGZtfE7ENgWGwGbEZ49ChVwbnlW7ddxZVkawhINFah8X7Qa+DIZQbbUz6/Pmgx9d8zvQMr
+ 8di119fsTXmb5IiCLPlSPdGG+FzXYswW7VU/WAqermfbd3Ojyih01dzKzc+g==
+Received: from [10.47.251.38] (helo=localhost)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128:X25519)
+	(Exim 4.100.3)
+	(envelope-from <sofia@schn.dev>)
+	id 1xhG5I-AIkwcC8pU4M-JgVg;
+	Sat, 26 Dec 2026 00:56:32 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,65 +57,64 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfJVw9lzDRa3dJ/rhIADIEoodWpMeTDXUraDtKY6UQUqDqpxrJW3oFjhBGmos68PngnW+VasSlgAPfedagfRfi15LTXsjrnNGbvLSHZXPEIlKuNoYqMio
- Kbjts4SF6JLckGopS7h4Z4QyJc8bH87NuvYFF/VxGIuS6KO9eFykkxvoAKG/3LZw3gjXB3CJDQEDYblSKLf0TlzP+sNNDloCefvgpdm462RMiv4JgQdshcZV
- 1soxFZbT4fUsVHBqko3etKON+pO0hDWq1y8xindCsp5LcLpQt4iMH83A2ehwQbm7CyJvuQK6DDgX1QEqfPBr/lLipaodmi1zWw3+Rv48ltR0BrpfZO/7pEDm
- 0sdXtPQOUrccfOpGRVHp/A49yaCgTLKxhTRy4ofMkXqNrYhU7hBuVkmWSub2g+u/aN0MLMi47A7Z0PAprcBAUt5FkqfEvELXsV20OSDlKWesHrKVe78Dxn69
- bTrOOBR2N7GkT6+vwiG0FcSQAjmFQstdUnZBStM0M/apLzHqvZs9vn1eGUCFbUmZHsn0KBH5s9plb2Wsd0J+FNYAbI2Sh/fQGbKYttVTSZKkKeBwGuXBYdET
- Efs=
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Fri, 25 Dec 2026 21:56:28 -0300
+Message-Id: <DNU97QCOW09C.3BNNTY7A6SD21@schn.dev>
+Cc: <jikos@kernel.org>, <bentiss@kernel.org>, <linux-input@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] HID: hp: Report mic mute button on HyperX Cloud III
+ Wireless
+From: "Sofia Schneider" <sofia@schn.dev>
+To: "Brian Mak" <brian@bmak.me>, "Ahmet Eray Karadag" <eraykrdg1@gmail.com>
+X-Mailer: aerc 0.22.0
+References: <20261225023726.105514-2-eraykrdg1@gmail.com>
+ <DNTRTNI4VCVK.WZ6O03KDBTRK@schn.dev>
+ <CAHxJ8O9=Aiap7tGk_+iowNPwRYZzxD4v0Jxtvegk1Q1JaSTkow@mail.gmail.com>
+ <9c507c75-a912-4028-9aaa-0731e833b0aa@bmak.me>
+In-Reply-To: <9c507c75-a912-4028-9aaa-0731e833b0aa@bmak.me>
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 1293540m:1293540aeMqBQq:1293540skc-_IIGZ4
+X-smtpcorp-track: sWaha5T0fQyX.mdT0Y7nQK3tH.-Lu2EAIDbZX
 
-Since the px30 gmac got an mdio subnode, the MDIO bus is registered
-with of_mdiobus_register(), which only probes the PHYs described in
-the device tree instead of scanning the whole bus. The PX30 EVB does
-not describe its RTL8201F PHY, so no PHY is found and Ethernet no
-longer works:
+On Fri Dec 25, 2026 at 8:17 PM -03, Brian Mak wrote:
+> On Fri, Dec 25, 2026 at 05:02:28PM +0300, Ahmet Eray Karadag wrote:
+>> Maybe the button should update the ALSA switch instead of sending a key.
+>> hid-hp could report SW_MUTE_DEVICE, and a snd-usb-audio quirk could list=
+en
+>> for it, update "Mic Capture Switch" and notify userspace. mixer_quirks.c
+>> already has both parts: snd_dualsense_ih_event() listens for switch even=
+ts
+>> from a HID driver, and snd_usb_soundblaster_remote_complete() notifies t=
+he
+>> mute control when the button on the remote is pressed.
 
-  rk_gmac-dwmac ff360000.ethernet eth0: no phy found
+SW_MUTE_DEVICE is currently only used by the Wacom driver for disabling
+touch input from the device, so using it in this context could confuse
+userspace tools into treating the input device as disabled. Continuing
+with this approach will require sign-off from the input/HID and ALSA
+maintainers, since it's a non-trivial cross-subsystem change.
 
-Describe the PHY, at address 0 on the MDIO bus, and point the gmac
-to it.
+> I don't have access to my main setup currently, as I'm away from home,
+> but from what I remember about KDE, if one of the mics get unmuted,
+> while the global mute is active, it will turn off global mute too, which
+> will impact other mics.
+>
+> Your commit message also states "The headset unmutes when it is powered
+> off and the dongle reports that as well". This would mean that turning
+> off the headset can have the unintended side effect of turning off
+> global mute in KDE. Imagine a scenario where you're globally muted while
+> you're sitting in a call, using another headset, and you left your
+> Hyper-X headset turned on from earlier. After the auto-shutoff kicks in,
+> you will end up unintentionally unmuted, which can lead to some pretty
+> embarrassing events...
 
-Fixes: ede4837a504c ("arm64: dts: rockchip: add basic mdio node to px30")
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
-Tested on a PX30 Mini EVB with Linux 7.3.9: the RTL8201F is found,
-the link comes up at 100Mbps/Full and DHCP and ping work.
+Brian's claim is accurate: checking the plasma-pa source code confirms
+that `AudioShortcutsService::handleSourceDataChanged()` disables global
+mute (unmuting every microphone) when global mute is active and one of
+them is unmuted. The scenario described involving auto-unmute on
+poweroff is also accurate.
 
-AI assistance: Claude Code (Anthropic) was used to find the cause from the
-driver code, to write the change and this commit message, and to run
-checkpatch and dtbs_check. I reviewed and tested it on the board.
-
- arch/arm64/boot/dts/rockchip/px30-evb.dts | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/rockchip/px30-evb.dts b/arch/arm64/boot/dts/rockchip/px30-evb.dts
-index 85d1642eb9be..5e161250aea5 100644
---- a/arch/arm64/boot/dts/rockchip/px30-evb.dts
-+++ b/arch/arm64/boot/dts/rockchip/px30-evb.dts
-@@ -169,6 +169,7 @@ &emmc {
- 
- &gmac {
- 	clock_in_out = "output";
-+	phy-handle = <&rtl8201f>;
- 	phy-supply = <&vcc_rmii>;
- 	snps,reset-gpio = <&gpio2 13 GPIO_ACTIVE_LOW>;
- 	snps,reset-active-low;
-@@ -497,6 +498,13 @@ &isp_mmu {
- 	status = "okay";
- };
- 
-+&mdio {
-+	rtl8201f: ethernet-phy@0 {
-+		compatible = "ethernet-phy-ieee802.3-c22";
-+		reg = <0>;
-+	};
-+};
-+
- &pinctrl {
- 	headphone {
- 		hp_det: hp-det {
--- 
-2.47.3
-
+Best regards,
+Sofia
