@@ -1,96 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.240.209.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798319430;
-	b=dlLqdijhL0wPaVXsXRiT6/1Pdw5qTlHHMTUZe9i4SBM3PKoQQ1kzXsd5iRpwmCwHY0by
-	 3Zo6xuB9dNsvdhmsN0/pFiBHrx4DRs571DDgXulx2KQ5ztjkqhenFaRZ8tKdUxj8Nw68o
-	 odPnSeqhdF+DJAG18S759VPPapgXm3xuE9Cni0qO1trvcpAIq4sdWzcgyJdtOGjfSPCXz
-	 PMMbqZOp8Ph+PmguyxjOoiATi3b2vAUZO2HrXH90w9JLy6umsT4TumnKXsoFkG8p+f7oT
-	 zuhRcWdDN9/gc8xiiztcGjnhYIzcDVEpvqlcJVZWa43rCxionnw0T0yuG8kd8a3kxag==
+	t=1798319621;
+	b=ElFxcdkh16VRJDMlBz/XJs+3MQI2eZBjs1Td3mauvz2PTXSGt+mZJDFL9VpjUvV0WJtB
+	 QFPf8+I+tHP7OJHbCnk/3WOXZMUHN1+SVsbjBvksyRI2B1xSNmDxm7aHEoVU/Bre4PkMX
+	 bBYn9B6/QGnlA+vR2uosYmFC86yIEW8jyyNRDWx6X42Tjz5BV/mHBF/i7ytIbNcfffACi
+	 0ApB17aH/Ek09FtwJRbzWWao+6TkmGhpAMO87EdhaG+408jMkvLeJ52SX2wP3RYycNU9R
+	 CbL0KTelbreaecEcsTgGSbpdl1JWOLWrOAH9pG+CRQP2dDcK/SmJ/ToeXjD+Q+QAbug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798319430;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=t+JpY+BvksQiN4okaYh3svqnTbiHEF8a6LDKbc+q0Fg=;
-	b=VoNDlgsNCz364Mt37LZmUEyflgo8ES5rAxXWvOfGUVfQYaonZ7vfs3rYAJsplI0Gppj5
-	 dI4B5SGpYuRcdivx7sUH1tTN/MHSCmTFTc8k0nmbfD0tYfOqbB3BGYkoE8ZvLNoNDoWGb
-	 C15b1uvnkOvDgyJlDHq9FitTbczxWLchFAfDR1BBi4+nYXPE65K+FnXKk2/iX7jeuVgIq
-	 HwHYBoF7cwzn9Kdj2M9Jd+yabYbekzZCTxzGgZuR7mtAmpLpXyeerdkOk/crhds5UXKOm
-	 gclNhpFrdvsG86pqKwti6ie2/zSAASwxjFBCRl+0AURKyICG1cqRcDtvN24tS+t5y+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798319621;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=hV+qbs3QOE8os0HwVg7ZMvHVj6P2Tk8ghr4d9h5ewEA=;
+	b=QBIR82Wixz6G+1v/rJlsYBQwP5PMQBc0LDJ1QTzRgZJJHFQdILrLgD4BoaMudoKmfI4Z
+	 U0rqzhY2MaF995q6s6Lrr7taZX+GKbWZhJNx6+jYzno0hz6QBxKIYgtR6Rx4mWBepM6a9
+	 4rz9toZRfZ7Slww9HrQ1Of1HYm1rGWzJRnvC2OHA+WpPYo+xTr2VOf7gUH5/PlmgKgqYS
+	 yHG6emAjaBjruz3dCUhRTwKyLfIlOoMHwFPlU9LKt9YcxPfTEhjMjMw2o7VrvQ9sGq8+9
+	 dumMBcy+IAKE+NP0krOxUxr2cS8IUiMilNJfqeOEDrpeCno17569OuDkH21mN39q/xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGKF8oBL;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=interstice.com;
+	spf=pass smtp.mailfrom=interstice.com;
+	dkim=pass header.d=interstice.com header.i=@interstice.com header.a=rsa-sha256 header.s=default header.b=TffpM3qI;
+	arc=none smtp.remote-ip=66.240.209.103
+Received: from interstice.com (inter2.interstice.com [66.240.209.103])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44B9F606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:10:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44B9F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0C34606A31A;
+	Sat, 26 Dec 2026 21:13:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0C34606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=interstice.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=interstice.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGKF8oBL
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso3105907f8f.3
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 13:10:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798319428; x=1798924228; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t+JpY+BvksQiN4okaYh3svqnTbiHEF8a6LDKbc+q0Fg=;
-        b=CGKF8oBL5DLhGrmAYMDvkovkFJbzBx79UToHamFgMcxEGs+RG7HhA5zA7ictjBOdPP
-         AbhCoPbpPn+5ibhtdT6KnOuw9VDclRgebURb80V/gSUmXe1tPh4EVCOgxOGGpmI4he7t
-         DfXikTmh1ua1zMUa7wAQzHPhiTW0unfpFJz9rA7OYqjbFpdNmRdt/djevXTYigju6kt7
-         BPZt82cUFm72CTyTrpXRVDCsyXUWnhnWK474teU31DOy0rMT4Dx6Hmypj1+ykV9m0s+c
-         r3+024KzFg7FFugDITDYgYNKgxmCpTMzSgo948un5xceYf9UzIshIZQDRUZYE1R/oIB0
-         qUDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798319428; x=1798924228;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=t+JpY+BvksQiN4okaYh3svqnTbiHEF8a6LDKbc+q0Fg=;
-        b=voPGTZ/pCsoAjjmW/3iVg9mxd6AGDaZxpmt8gGTDnKtsyEuzHR0Ng7e0q7IjeKxW4H
-         ew76CyuYymlsddGw4UtPc50LlzSzATv2C++j8Xz0HDBcCIcaO7Ro5vcPxnQHTLTJdSaQ
-         1C9R3KmTW6OoZq+QznrAbwlyQmz9e4yq/H9idBCYz2L2HFJZ+CXnIGtelKGOD0SBHUlG
-         zY0HbG+Am7Txf8UraUQei6PZRZtvjn1ZQQXHPaEmH8gErfDaArevhxozsU3yTY/A+bP5
-         WaHpQGHw4Gkl47dED/oy5jWi7PQhznIOQBq8UTnsf14Ib0dhMrDt/igAu/qDE2a5AxO6
-         Fk8w==
-X-Forwarded-Encrypted: i=1; AL+hErF05PG6ggmSTrZYMj65vzmxG4Nlw+PhuMzmWuGOISIaLFQ+1wEi7LNZ+idsDBOZyVr0WYiEe4YlGC49pqU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsMnD6skTemEgzc3zy4DNqyijJ7mAMVuN7xDQ1rMkI7+J6PZ3x
-	Np/uXatrLSIvDqu4PopU4C7f9vsfPu9pwKt7HxNrdD9zyF692yHjYCTN
-X-Gm-Gg: AZFdTZdazZPIRaVtWuP9K58B+xSdoen7qh3bTn0Sb3o1NWzxpgJ2y2F7TFsC9SXRbXg
-	n5JLQvIKXletAYRq+79VQjD1xYA9hFoYatgAb/XcLeklnBd4gg+LaN/aSbOuspCRWj75hlUXVmt
-	QknqZtEYQ6BELhxt8AI1DEHjDlARCWuI6Hqi4MogzD3AhLqZ0c9Sh3USdocJJfl6IgiGM6H00AH
-	Qcmm8Vr2ahNZttNHVoF995uhi0AJ/UKivgUE+xTCymZotqrxI05v3+T7BOano+1uFQLB1DErLBw
-	eR0o9n/Vq0Lzb7iSRj4PJ3SQoWURgRqlqnCWYn4lhZ9ttez6jq+q3LhOGsYQ8XSSz3wPnfzRRD7
-	iKliZxFardUIWqJbz7B0Oda0tQiPtd0uQlzm1/TKyDN+pKSwXh0tKYg49CJzgy7kaU+Rf+cFCYc
-	TrnPgoHjKy0l2TUrDZp0Hl2lUQI1DIuFqNz1/A0XJr1wt6o6sxUnZ32KFQJmY25jyIp4VS0GwVS
-	t220fAsjIeQDS2TR+1OrSB31+Q9JCQAxs7s+ENl3haH8sToofF57jSJfF+QbV564lEMpncQieHe
-	Do13mIhnMrZub4pM24I8Ara9JG6cPOECypaTCITnh9yg8IO+9w==
-X-Received: by 2002:a05:6000:184b:b0:4e4:65d0:8e3 with SMTP id ffacd0b85a97d-4f00e1d8546mr26225124f8f.49.1798319427451;
-        Sat, 26 Dec 2026 13:10:27 -0800 (PST)
-Received: from TPE16G3.. ([37.142.158.214])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm51158093f8f.40.2026.12.26.13.10.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 13:10:27 -0800 (PST)
-From: Vladislav Perepelichnyi <9884070144v@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Karol Gugala <kgugala@antmicro.com>,
-	Mateusz Holenko <mholenko@antmicro.com>,
-	Joel Stanley <joel@jms.id.au>,
-	Gabriel Somlo <gsomlo@gmail.com>,
-	linux-serial@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=interstice.com header.i=@interstice.com header.a=rsa-sha256 header.s=default header.b=TffpM3qI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=interstice.com;
+	s=default; t=1798319614;
+	bh=rbXEXPfs5klILbY+b3a7CzID5HcoJuG2SQZl3l/Avw0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=TffpM3qIHOcRkGRR3Uwok3rKDl9EwFfBWJ5MDaoNNSM/D/cV/kKOrhLC0rg/kaKWN
+	 s+PfxM1pHO0mfqDOxyHWeMl87ACKTV5ZjEaUBy1y2HbpSdNdHSZ4WFoDEYs+kLWoHU
+	 /GhuPclk3UKk8laL7FWG42iJbgVWuJr4WjY60u0fsroMiJVQZZlYitgU/X2jMrKcZ9
+	 5zI5P4sAps4+grEPthlCZQaFRpH+YfYF5LBiTFGPIoV9dwO0WiLQWZ3dty/vv5hvDz
+	 pYRRHJ4IdpBn1kKyOmtrZtRz1IE6jIQxT5Dnp3PoRId8le7x9S8qtRDcVkCEV+ES6H
+	 uMS3xOdobGTQw==
+Received: from anon.interstice.com (unknown [47.224.230.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by interstice.com (Postfix) with ESMTPSA id D5511642277;
+	Sat, 26 Dec 2026 13:13:33 -0800 (PST)
+From: Rich Drewes <drewes@interstice.com>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	Vijendar.Mukunda@amd.com,
+	venkataprasad.potturu@amd.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Vladislav Perepelichnyi <9884070144v@gmail.com>
-Subject: [PATCH] serial: liteuart: Disable UART interrupts before request_irq()
-Date: Sat, 26 Dec 2026 23:10:22 +0200
-Message-ID: <20261226211022.302303-1-9884070144v@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Rich Drewes <drewes@interstice.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ASoC: amd: yc: Add DMI quirk for Acer Swift SFE16-42
+Date: Sat, 26 Dec 2026 13:12:14 -0800
+Message-ID: <20261226211214.35257-1-drewes@interstice.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,46 +74,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The kernel fails to boot when the UART receives a character before
-liteuart_startup() runs, if the boot loader left the RX interrupt
-enabled, as the LiteX BIOS does.
+The internal digital microphone on the Acer Swift SFE16-42 is not
+detected, and no ACP6x capture device is created. Add a DMI quirk
+to enable it.
 
-The interrupt fires as soon as request_irq() is called. At that point
-irq_reg is still 0, so liteuart_interrupt() ignores the event and
-returns IRQ_NONE. The interrupt stays active and causes an interrupt
-storm:
+Tested on a Swift SFE16-42 (board Globefish_RBU, BIOS V1.06) by
+rebuilding the module for Ubuntu kernel 7.0.0-48.
 
-irq 1: nobody cared (try booting with the "irqpoll" option)
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-sonnet-5-6
 
-Write 0 to the EV_ENABLE register before calling request_irq(), as the
-driver did before IRQ support was added. Characters received in the
-meantime stay pending and are handled once the RX interrupt is enabled.
-
-This bug was discovered while using the LiteX framework on a Sipeed
-Tang Mega 138K Pro board with a mor1kx CPU. The fix has also been
-tested on this hardware.
-
-Signed-off-by: Vladislav Perepelichnyi <9884070144v@gmail.com>
+Signed-off-by: Rich Drewes <drewes@interstice.com>
 ---
- drivers/tty/serial/liteuart.c | 3 +++
- 1 file changed, 3 insertions(+)
+ sound/soc/amd/yc/acp6x-mach.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/tty/serial/liteuart.c b/drivers/tty/serial/liteuart.c
-index 021c69f473b3..22efb0213804 100644
---- a/drivers/tty/serial/liteuart.c
-+++ b/drivers/tty/serial/liteuart.c
-@@ -185,6 +185,9 @@ static int liteuart_startup(struct uart_port *port)
- 	int ret;
+diff --git a/sound/soc/amd/yc/acp6x-mach.c b/sound/soc/amd/yc/acp6x-mach.c
+index 3715f871f..defc5f33e 100644
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -1041,6 +1041,13 @@ static const struct dmi_system_id yc_acp_quirk_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "GIGABYTE EAGLE 9MJ"),
+ 		}
+ 	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "RB"),
++			DMI_MATCH(DMI_BOARD_NAME, "Globefish_RBU"),
++		}
++	},
+ 	{}
+ };
  
- 	if (port->irq) {
-+		/* The boot loader may have left interrupts enabled */
-+		litex_write8(port->membase + OFF_EV_ENABLE, 0);
-+
- 		ret = request_irq(port->irq, liteuart_interrupt, 0,
- 				  KBUILD_MODNAME, uart);
- 		if (ret) {
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.43.0
+2.53.0
 
