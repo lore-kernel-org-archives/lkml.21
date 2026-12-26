@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798307957;
-	b=Oyq/w59NdVp7DgneWW5uRlzSaq/gV7Ihp8WRM/OaN9lYu9RellMKT+Ni1epAA667kIQU
-	 puNd0DZv1CVGpmwdAcNH5WiN/jcKp30LtgUzhDyipNOpihBJAnVRc5eRJpcgqaBvtBOHx
-	 OzCLmwo2pkG0Xqp5B6di5mOM8KkfnEo3pVD0QS3oLvXBbz/HujqaWZJCFj8f/r1W6XpNo
-	 iArTF1JbB5L/ZPh2ObOX4cw3WNwxmCxMszIzq5yIRJO0JqJGwyRUeZX5dFVwHE/MlhInt
-	 HaBSElyj7ywnDscpjchMJvh2eIe9DhUeu36L/vZADp2dC40E3OeQRHY8MfqrUnZT7ZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798307957;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tIHv5Nkyb6G0/Sl+VuPDuC0+yA/DvP6WbTWWRvS0FjE=;
-	b=rHJUeKaH6mqzAZj8yOkZFsiFgqLGiK6xU7b7vpAXAkcD3y0lFfB/zXfAW+UYIwqrWLnv
-	 tTR3h4qb9BkP2dcA5bOy/RnFIGPMw2nYBvDCh0/zvBocIoZKdnnZUa80SEIcJRnCO7Pzm
-	 vcYF4CZLJn/PRULttlSpS1N899GghxnSUjJZr61muslFXV48QJeIdYS+QfYqBXmWHGmG5
-	 qq4thjwrgCt2FsJJCix/HuLjH6vMbXKDOFm7rfl48G1VER1TJrtmTaJriJ/OULshxgRHD
-	 t7U1h7Y3ESri1zrG/FglPvLNByoQ/JBL0ZI3U+RaTRozjnrm+IkYBvHXKFAS8dHvnFw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSH9n7ws;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A330606A31A;
-	Sat, 26 Dec 2026 17:59:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSH9n7ws
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798307957;
-	b=xok55yWO0SMZgX6VDxCsWujZq3yCSfToq1cBUVjTQUHoIM2oFuCMdVSaw2hLGVhDwgmK
-	 G3dK3qI1epaxjxKqUFagvPl1EOtQRSlpCL/yzRp1wT3ocaMRt62KR03Yakdfsdj3YOOZi
-	 AxvHsSGavahQ7nnySynsA4JyETUFtwks7J33TIvz83t3v4EPcXPomWqTihSWY8YJIGboQ
-	 Ri72ex06kGAooAcvVNpYIe5+bHvWXWs3Y7okbWNde+x4oe6pp6YH9HALKFvGCwqp+Ijwe
-	 U04nWb3HvOM6Igxo5IDk7qYGyClkbiJkGdXYpkTlENVdpe6TWymFfxOtqEigMZjCTNw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798307957;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tIHv5Nkyb6G0/Sl+VuPDuC0+yA/DvP6WbTWWRvS0FjE=;
-	b=JOsxictLZI9vCgr724TqxDqYhyJ9yBydj3GS5yC+o5z8Tq5bA1sfvSaKEb3bGOyiIyd9
-	 BktJ1CC4sCO8mBvCRsPJOumVcE/E1FGUIPx6X04tss9SgWYXnStkRbfIoF8R9vPE0fH1U
-	 3zOoWge/R+hDFwXzFv8gyxfgjcJfdk8GUqYmUDxxIdih3joyJDWCht5Rw8iwJVQMB+xN+
-	 b5AiajXs9PZ5Sy8iegaIQvqkgsnf7y7j+fCKc75cgUHSYDDjo4Qrv0i2yIWjqZ5IK6rMI
-	 zQyO9jJwn/dYxo1yx4Jo2FCtNWW37bBRZ5HOh8ULC9nbYVwMa3lbHMwBib5tibZJlSg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798308041;
+	b=dxlAI6bFA4DBHTpJvbvr1JIQ4O6yNaFIhYJNQx77LSls8i8A8TnHky8k4y9DrjwSXn9Q
+	 c4XUoq966/5c2dxb+z9hNEPR2ab1JjqKvVsLytsgVYUsmNZ63BoEL8LWQWcmFomPmEoQT
+	 io7YfN6QNgbjdfu6MBqk8gwROxMZ1s3Sa0vtYGWq2sewsNNkurlUy8o+sgxr6zmW/ak1x
+	 vR6qXsKTRZ8e46Wbn7QbGGL94c0RGuaJX7s2/s6uVCL30V8icLvY1XwdrKdr4+7k2sESN
+	 eDMvBZYfsuKPMFd8bdEfJzywLE0jLyV4ZtkJvO9XzRAzSw2ibDtmcQ5TtrJAUGKCVIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308041;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tY10HYTgcrMHbN9Z5FgqebJ51kjtRkfhDrSwa+fEwic=;
+	b=V5ffMBoSSB3O0BpPqH22efg/Lto9DXRCG3bhS1a9D02KMuRdCzUGJjQGJVKM79Je8oh3
+	 mkxIvhVBsFCSq04fE/euH7HoGlv9TOtFBhh/lAMy2gQaagMBQiukrwg0EJPLiDvs84QrY
+	 wWY2LhONNcPg6R0/aAIcJ+9JFKXqk61UD5KuocJuli0FS1ly/JDqQt7eb2sPZizE6/Iaq
+	 y2gdwNkLsVb+6AnvQlDZBTFLvzg+EvRtNubwPFiFLpiZuebxWMaz5mMbjXgkRzpLGGkNr
+	 BGRh4rslkabSbwZW75ehZZtkmiVWSKhnX4G00xF77NMX+s/qbR0LTbNcpuDVLdFRAWA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UNcJCFkk;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EAB931F000DA;
-	Sat, 26 Dec 2026 17:59:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798307957;
-	bh=tIHv5Nkyb6G0/Sl+VuPDuC0+yA/DvP6WbTWWRvS0FjE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=VSH9n7wsL6ruOioUagRIp2tLroE8/36W5YRPOv851fe0K7fvUPiC5JuNw76EDsxtS
-	 Xe8FKat/dmGe62rml8YQkBpYQBvy3/QZ56lmHn2MhPZRaWvbdBUCzcL7oTXr1elO2P
-	 WDno7J7JQVv5zBw+MtKbWxAYZMjPj0A90OhqEjjVfEdub5M+R2cg2AgNq+yLxlzOM8
-	 AEiJpPzpg8PTipQOJOmthkYDITYEL1Zds1PSBFD7kUpOsXUrVa9f+pbNASrvw+OmIU
-	 jLRFgcPTv1aaoxlodHoSqr5slbhTlTgBiUHOtpEG16e+0giYepUa3bQoG/kuqA9gmi
-	 PzvUA0Oz2WefQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4B5A857DAF;
-	Sat, 26 Dec 2026 17:59:16 +0000 (UTC)
-From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 01:58:17 +0800
-Subject: [PATCH] clk: qcom: clk-hfpll: Fix inverted lock-bit poll in
- __clk_hfpll_enable()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1491D606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 18:00:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1491D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UNcJCFkk
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so29091655e9.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 10:00:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798308038; x=1798912838; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tY10HYTgcrMHbN9Z5FgqebJ51kjtRkfhDrSwa+fEwic=;
+        b=UNcJCFkkSi1nF+cd8LOwZzGpgMnY+INWTYj7igyCfYS2Mwx/aiKiR8aCncPIC75uqg
+         GyA158RuNcgdOCSooMpUgrXXKo//BxiZZB6NaK9UdkTezzuZb8WW1yWfCyNawLX8W/Ky
+         sxu5vkXEtNtby9Qso90OVdyyV/tqP6bqLLAA5xyNMMxIXVKa7KPOpouYbTsCW2nnR/aL
+         3ieDt0lARiXz1vESgqrk7GFosSCQfqR/Zdm+X4qvvZFSZCMbL4p0SCxLVDRSfpM35xNx
+         wVxaHiAh/qv6boke7RDloiGZKIramjgQ6Q9nT7Amkf2o30F5niwMaabCeadzSt+P4lLV
+         W4dg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798308038; x=1798912838;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tY10HYTgcrMHbN9Z5FgqebJ51kjtRkfhDrSwa+fEwic=;
+        b=03eyHgg/r4Bi6eGxERBWjzqSDmRai8cmknYwWPdS1qqT+FX1ccl8PhAYd4w4g1prwl
+         r0c8bB3o0FZco/+NlNPnzB8/wCu0HHf741dfojOI/2P9kUJpox90sz006vqhV4KrxWZL
+         pkSrqU8pspQ2yCx7ygrDwQ637Ups+YDfIG6mp4DDmOpxMW9K5lC177bcF8KQDsmkhVzH
+         sdnh9MLiW0mttbkleOSNyRjq1CAATYnbskjJoawr6PlQEEqon0Ni0N5w2ZnLgkid34VD
+         9ejNArwsTB8zB6V0wnBz40b4XH+p0OuCJdWZj0YfLxmXljSX8tSL8sTBReN7WK/J/Hgc
+         90lg==
+X-Forwarded-Encrypted: i=1; AL+hErESuAZVFB0S9wG7zME+7hMDeHEFgy1yGRcwMm7YiXmzQwkA+7h1NKW346C1rC1S1RNeFHP6WMZz2jrpxsw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEWRgwwxO3xP9LuUTYVSdyRWaGfvCrA7c1jkcOaFBiL4qWJLj2
+	yaUk+B7eFQFcC8yDZnSxcRQLxEMLLLQodog8iBCz3fMoqdYsZf07TSjZNfPf9Mg6
+X-Gm-Gg: AZFdTZd0ozjzPDV0HVmDdjZA6N/2/kLpDhQhteRK55CPEjj1rAClYJqDdVlqW++J7+D
+	BCz4VKdz7/azMsbh7MOtLwcvXRXydkXeej1KndaCesgB6KEGQzRoDR9PphI0Z568VbZsimcGmke
+	aA0GFvGmEY9HtPz7ODLoKkIH8mk3RaKcK7I04seo25txfHP7EXjeb3NHQ9FCh9J3cChfpkJZcf+
+	yVKx8cUfefnLpEFpyEobT9/7QOEa+7Gfmd4ymrhW+9sGyYr2q5ARFGEPT9P7oq/kpxpEZBHm167
+	BhMLEaBf0Rdc1QWMJEhi9d4lQ9D1i1/PzzSJf/NcI2Ew5GaR0srD2IuezWqoWmKhMl+5/Tap5UP
+	rTy3JHt6h7eYKQj14PBZy0nVWLaAHQDhRb1ucPASPC43LGVVnIQ6xYLDjbnb3P/M7JNiwa4X8hM
+	BrMJ3j8lQfcsANhUJhTdRIVRdn/y4B1Gk0ncucajteTeuPAQXeJTtt7M9RkgrspZCw6CVfp8Xuv
+	Feb0SsMrhwZwXv9PratNwyQCYqAbwuUrqOSxDpBKvKgNcztQJFx0y+VrkAT7HAjXEMCdgIOvvqK
+	MechmyPrPCR1KArTj9lMB03SNKI6/dXwljHDrBiNw4MByrAU+jrGXwGVtxqaPIiACGiC7pUUKBC
+	6153lfytiohgi+hQ=
+X-Received: by 2002:a05:600c:138b:b0:4bd:e32d:2d82 with SMTP id 5b1f17b1804b1-4bde32d2e4bmr144457905e9.32.1798308038369;
+        Sat, 26 Dec 2026 10:00:38 -0800 (PST)
+Received: from mbp16.tendawifi.com (cm-93-156-217-70.telecable.es. [93.156.217.70])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635dbsm24521028f8f.22.2026.12.26.10.00.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 10:00:38 -0800 (PST)
+From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
+To: jic23@kernel.org
+Cc: srinivas.pandruvada@linux.intel.com,
+	jikos@kernel.org,
+	dlechner@baylibre.com,
+	nuno.sa@analog.com,
+	andy@kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] iio: hid-sensors: Fix divisions by zero with invalid unit exponents
+Date: Sat, 26 Dec 2026 19:00:16 +0100
+Message-ID: <20261226180019.184316-1-igallaecus@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,99 +102,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lumia-06-clk-hfpll-lock-v1-1-9672f899cea8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIADgAMGsC/yXMQQ6CMBBA0auQWTNJaaQGrmJYlGGQkRFIS40J4
- e5WXb7F/wdEDsIR2uKAwC+Jsi4ZVVkATX65M8qQDdZYV1l7RU1P8Wgcks44jZsq6koz1n4wTDU
- 701wg11vgUd6/8637O6b+wbR/d3CeH+93zlZ7AAAA
-X-Change-ID: 20261227-lumia-06-clk-hfpll-lock-5ad0ec5e6094
-To: Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Bjorn Andersson <andersson@kernel.org>, Stephen Boyd <sboyd@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
- linux-clk@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798307949; l=2659;
- i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=UQF8oIySRNQtgXlxv6qaU30eIFRdGfWaRcSbKhcRb4c=;
- b=hzxymurqCGRKKitXer4RJpXZQhWuT5R1AtXQEGENSesdQsDQV0A03r4JrCss8sHEAhTJdtQ5u
- UCvft4zX6KLBJqQfen2lq21VnBYdghdo/AFpWEQ5bGNHyGDZmhOHTuF
-X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
- pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
-X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
- auth_id=1779
-X-Original-From: Bin Kong <0x200kb@gmail.com>
-Reply-To: 0x200kb@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Bin Kong <0x200kb@gmail.com>
+The Unit Exponent of a HID field goes from -8 to 7, but a report
+descriptor can declare any 32-bit value and hid-core keeps it.
+hid_sensor_convert_exponent() returns 0 for the ones above 15, but lets
+those below -8 through.
 
-Commit fcfbfe373d41 ("clk: qcom: clk-hfpll: use poll_timeout macro")
-converted the do-while lock wait loop in __clk_hfpll_enable() to
-regmap_read_poll_timeout(), but kept the loop continuation condition
-!(val & BIT(hd->lock_bit)) as the exit condition.
+split_micro_fraction() then divides by 10^(-exp) stored in an int, which
+is 0 from an exponent of -32 down, so reading a hysteresis attribute
+causes a divide error on x86. hid_sensor_format_scale() rejects exponents
+that are too large, but not INT_MIN, because abs() can't represent it.
+That is also a division by zero, in this case when the sensor is probed.
 
-On HFPLL hardware the lock status bit reads 1 once locked (as checked by
-clk_hfpll_init()), so the inverted condition exits immediately while the
-PLL is still unlocked and enables PLL_OUTCTRL prematurely. Conversely,
-if the status bit already reads 1, it busy-waits for the full 100 ms
-timeout with interrupts disabled under spin_lock_irqsave(&h->lock).
+Return 0 for exponents below -8 too, which leaves the value unscaled as
+for those above 15.
 
-Furthermore, __clk_hfpll_enable() is called under spin_lock_irqsave()
-from both clk_hfpll_enable() and clk_hfpll_set_rate(), so it must use
-the atomic polling helper.
-
-Switch to regmap_read_poll_timeout_atomic() with the non-inverted
-condition (val & BIT(hd->lock_bit)) and a 1 us poll interval.
-
-Tested on Nokia Lumia 1020 (MSM8960 Krait CPUFreq with schedutil):
-eliminated 100 ms IRQ-off stalls during HFPLL frequency transitions and
-prevented enabling PLL_OUTCTRL before lock.
-
-Fixes: fcfbfe373d41 ("clk: qcom: clk-hfpll: use poll_timeout macro")
+Fixes: 73c6768b710a ("iio: hid-sensors: Common attribute and trigger")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bin Kong <0x200kb@gmail.com>
+Signed-off-by: Ignacio Gallegos Sánchez <igallaecus@gmail.com>
 ---
-Base: linux-next (next-20261221)
+Commit fd4c92bbd3a6 ("iio: hid-sensors: fix a division by zero") handled
+the exponents -7 and -8. This one is for those out of the valid range.
 
-Tool disclosure: an AI coding assistant assisted with analyzing live
-ftrace/register captures on MSM8960 and drafting this patch; the fix was
-verified on real MSM8960 silicon (Nokia Lumia 1020 RM-875) running Linux
-6.12 and rebased onto linux-next (next-20261221).
----
- drivers/clk/qcom/clk-hfpll.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+It's independent of my series for the unit constants and the report
+interval, and applies with or without it.
 
-diff --git a/drivers/clk/qcom/clk-hfpll.c b/drivers/clk/qcom/clk-hfpll.c
-index 9e9118d24..359fdf7ba 100644
---- a/drivers/clk/qcom/clk-hfpll.c
-+++ b/drivers/clk/qcom/clk-hfpll.c
-@@ -78,12 +78,12 @@ static void __clk_hfpll_enable(struct clk_hw *hw)
- 	/* Wait for PLL to lock. */
- 	if (hd->status_reg)
- 		/*
--		 * Busy wait. Should never timeout, we add a timeout to
--		 * prevent any sort of stall.
-+		 * Busy wait inside spin_lock_irqsave(). Lock status bit reads
-+		 * 1 once locked (matching clk_hfpll_init()).
- 		 */
--		regmap_read_poll_timeout(regmap, hd->status_reg, val,
--					 !(val & BIT(hd->lock_bit)), 0,
--					 100 * USEC_PER_MSEC);
-+		regmap_read_poll_timeout_atomic(regmap, hd->status_reg, val,
-+						val & BIT(hd->lock_bit), 1,
-+						100 * USEC_PER_MSEC);
- 	else
- 		udelay(60);
- 
+Tested on 7.4 in a VM with an emulated accelerometer (uhid), once with
+each of those exponents. Both hit the divide error without the patch and
+work with it. I also ran the conversion for every 32-bit exponent in
+userspace.
 
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261227-lumia-06-clk-hfpll-lock-5ad0ec5e6094
+ include/linux/hid-sensor-hub.h | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Best regards,
---  
-Bin Kong <0x200kb@gmail.com>
-
+diff --git a/include/linux/hid-sensor-hub.h b/include/linux/hid-sensor-hub.h
+index ab5cc8d..e0d8007 100644
+--- a/include/linux/hid-sensor-hub.h
++++ b/include/linux/hid-sensor-hub.h
+@@ -265,7 +265,9 @@ struct hid_sensor_common {
+ /* Convert from hid unit expo to regular exponent */
+ static inline int hid_sensor_convert_exponent(int unit_expo)
+ {
+-	if (unit_expo < 0x08)
++	if (unit_expo < -0x08)
++		return 0;
++	else if (unit_expo < 0x08)
+ 		return unit_expo;
+ 	else if (unit_expo <= 0x0f)
+ 		return -(0x0f-unit_expo+1);
+-- 
+2.56.1
 
