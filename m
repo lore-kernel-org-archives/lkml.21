@@ -1,98 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798317534;
-	b=SVERma/WRUECz2Xs0Q0zQqCEwgbigXTfF7JZLwkxsgeWBHqb+oWqCEucENWCRADDW0on
-	 hnatxSFxnih7v1wuilAM4knvyCvajeJ55SfboBeY8x9/x2lRfV9cJO9rRgOuuoxfIuGc+
-	 vJK51wZvt0D39ms9lgCxLvQL8+9txkWPo89zjbAi2omh5IMyJvtTPrO1vt9t0J9iyAF0W
-	 8/jZmVdV3D9Hv7ZfEYGWweCY9mytEv7Ug81HE4n7rSje3smsJiTvoY0R/O8dOtjCRTa9S
-	 krUywyoMZLqyDgd7aSNi3KQSM+EI598kUaVkAlUroZMZpj7dnsrm4qZYm2b9KEVL0sA==
+	t=1798317555;
+	b=Kt+TjNZO5N2prxFn227Pumazn01qJCwpXUM7BX8VnmotHa03mk5qKsbGgf4oKL7k6ILG
+	 SyLOZYy8G8EyaYU/gOF8aDWHpwaB5U4BdEBkeyHLch36P7tgurL61TIHQ+3L5aD8dZS08
+	 vVPErLMhG2swV0OxbJ9ESNXokfeGSWhfZvXsNCtqrk/cWR5a5JWRILynlqQswZHKCcTjE
+	 UbPishrWeYYkvxR0VuwQ1lzBwnh+chlmmGjBxRZMcI4Qe6uu60kips6JDv9L0lOCVlFsC
+	 13fgSDHjExc1Q6D86zEnpnzWnuPCnkk4HVDQrjQXhrWjbiC0FRdiEBLkNGWAikJ8TEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798317534;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Content-Type:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=RLFRor9qy070TaAr5/tBfX+mrfumpBDiOo9/qGO9YBA=;
-	b=gbkGSFvO5GCYrtgiDosIuqmtIbhjFeyUJ0MRv3pOqkngmwe+qbOqLhOOpcCMwitovCIX
-	 oKa4XoBrr4W8LP2l+xni2CaQJ7yblZtNVBNveQaCgZDqBC9pwoXxNKIRXhq1ZIC+sKJAm
-	 0APicobH8Tcax/ZXDBVbvEdhRBjkEiBpwRWo0qRZZ2M9E6Zqm1Vn5L7lKN7BV3y56Ze/+
-	 7FbEHW/s/mojp/wzkixNGpOQLNgSv9E2HO0ZcRiNeRxcTM8E7BIDvkCifGJHHA+2K0mDH
-	 xw39cVWKTz1RVfdc3TW/G3fZowfGIXsDg7WF8piCL52ctgLdDBR9/wJzslN3vR/qmbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798317555;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
+	bh=u0JbvAjhE7G8nWCXfj5X/SDcVEmEdMNtBJ3Dt08vxk0=;
+	b=yiEpzgByD91ygpqUxcP3BokhjvDbzd5usK6em+VRTkHPkZJ49rt0+uHC+TR9X3wOGAil
+	 VWmW64h8YU5rZeYoEaGyLB0QWWeGtlXhR0aIVNVRFAGFdhLXrGrCUEU8akwQiQdVAQ79J
+	 tIgw5lQgYvBJjRlkGHmK7G1Z1sSAA01BmBHVuwBtIK3NO/atk/m9uEcsr6G1OUpbF+Fh0
+	 SwH+zNosRQCqdmTvuLsakQUZxFK7d4yIkOi/cjbIdOj3nY9nYcqiqh5Ow0p38Q6D6eqGG
+	 4isoVDCTsNx+8bEGkvSS7qchg1DoP4tOe8qYCDkzgA85Zp/fvl5n6R7tb4CY8rE/mkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=mGGrCxvW;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=wgtttw8r;
+	arc=none smtp.remote-ip=185.70.43.16
+Received: from mail-4316.protonmail.ch (mail-4316.protonmail.ch [185.70.43.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63103606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:38:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63103606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D55F606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:39:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D55F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=mGGrCxvW
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c55ca0025c1so667893266b.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:38:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798317533; x=1798922333; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:content-type
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RLFRor9qy070TaAr5/tBfX+mrfumpBDiOo9/qGO9YBA=;
-        b=mGGrCxvWBnU/YXn8X8rLmubCE9W0QzCKtDSZTgB2/vw26ZfWd+TPgmsnbtUTa1m1nj
-         pZ/yWyA7LOrcA43TvUxsPJtTqIsQygtH3ybyMmKgqKQ/Zv5jGu6dJzO5h/R3P3rGCE/V
-         zPiNDNWrTbJhHhCosFlSs2vVdhkmqA+DwKveeNxu97wCgbLHm7/A9fG9E/ziwUchhD02
-         yqebDwCHqM7//RbgRpL30SKMyMwWjQkEWmGnw6fY/mQnp0J2ddtTnZPL1lwk1G/Im16u
-         phblbE2kq8sbqN7StBciUMy1s0FBMSILaOyhbMI9qMY6mzK+Go2BQOvEQYiWEVJ32nFO
-         p0Aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798317533; x=1798922333;
-        h=content-transfer-encoding:mime-version:message-id:date:content-type
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RLFRor9qy070TaAr5/tBfX+mrfumpBDiOo9/qGO9YBA=;
-        b=fqgxMrlJLIzd7Q8wRKMSxzCI/npEAnPoRUir7qzrR4Yt1rYv3XeVIpw/1QZ/g+HfOL
-         4HjJThFY5jxMgiH3zHHhApxIScWpILDZkGd30QjyJET/lUAxunQBwUxRyrdNo6qmm0t3
-         bzXr6h1o7HD0t7Ak6xawxeBAj+2FFtSvVfEbu6EJa+F0kgcxNFcTOphPOa/JfAU04+Wc
-         DXLFywteyxTYS9ogVDNeuGYsWEryuLoCwyvba1vuxLKwsUxQyMvFSEPZkzEn1thq7Ekh
-         ZWdIpF8AAiAfYFKZNH9mDuOMm8MzFidF/YUiWvLUcllts/E3vTUw7Wx1j+9KGZGfw0c2
-         2OSw==
-X-Forwarded-Encrypted: i=1; AL+hErG3ekbkcFYu/V5m2gmItSesriKeu4mxGilbVYSsUol+Z5Auqd3frctcplZ55GHTBJ7ZqL+H9JZf6S5Gipo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHANIOimZjCTiq76BFRcbPLsqb0kMj9SP/XF+sW6X1ztTkEAeia
-	tgUkFvjNH7oEerMvuM0s5kxs3GvAeMwFkXyXGUJ/vHkQrJaTyq9HkmEj7lPJI7LZwA==
-X-Gm-Gg: AZFdTZek3R0HYXi34b7FRvjeYCXAwE3ag54eXvAYOJxihzUTUljvqX4l+Z22L8hlIe7
-	c0XinFLevQ10aWu9NDm6efRHr6bAJ/Hpft+tw0f67mZQ0biO9umHbx7cch1yMVxGkw9oTaGRh3g
-	XX6Lrnx4k6zDLr6zwRp28u5mXws+nVXeIC4KHeo2j75sz6mhZLKAWBLs2qzRrrszPMdA9S4MoUu
-	sw03fwTKQIr/0CDis+J0XgHRkvfveDIqvf/YpjjeDLKY2Mcm8qsWYGU8rMw/h+Ew7a5dqpWRbxS
-	b8kHJzBw5e2OCnjSyfQuPRxpX3eIKbWabFemrUzV+zrE2l2tjHHdLuRX2ZSf4ROCVhOHKHrFq0E
-	/zmDzfx0Pav/7hLYmBKqCw09J4JKanS87czWqO+Qn0uwpyU+SsE6uOOFspdD8AtBw82EQwLsOF9
-	bfaSxciERemDHHGPvKRdsZW2g4egOeFqHgKpJ9dlKc0dQIqQmqAdb581LGTwSvAIwotVNDW6kkI
-	3bFAIcBDFyYyd4dLkWNK3FiQlBMWjMXxK6bUh8URjmTItZAit2Sm/YKbrGCTVBSiKz/MXDIlnwa
-	vJxmzlkegXXMvugHtgBp5Rup2SU8yxADY1JwcYDsOTEcuGZfu0vF2mUFHVdD51kMAKyemVIs0oj
-	2kiOgnFq4RwUjDPGa72Zlxd1/ekrFYVMNwXkcHnSeDCVi0yu8F3D7wh9osTNaTpt/vOotbe/q73
-	ARlpKf1Q8IKqPLMBnLk/FfBcDJxq5Iury0Of9JxS3tp3fKBZbbmKC4vGVobedAUr31/hSJlZ9dF
-	8lDzKxpkUy39MA+uThIfKb+Q7KK8dS1hqvhJbJYVGX1mSQi6A7YS/AOsOJ5mf6wHsp4sw1RmOXf
-	pwTPxNowXMaHt/b36suYOJVxyqQYUQL4OgK4uXmhxNE+S+YcKXm/E6ehb4raJzjncPhiU082Dzw
-	=
-X-Received: by 2002:a17:906:9fc7:b0:c52:5860:b90a with SMTP id a640c23a62f3a-c59ea94ba16mr1004362466b.49.1798317532775;
-        Sat, 26 Dec 2026 12:38:52 -0800 (PST)
-Received: from [127.0.1.1] (p200300f247324800dea632fffe500eda.dip0.t-ipconnect.de. [2003:f2:4732:4800:dea6:32ff:fe50:eda])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5ca777sm632708966b.17.2026.12.26.12.38.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 12:38:52 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, ath12k@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH ath-next 00/11] wifi: ath11k, ath12k: monitor mode fixes and filter flags
-In-Reply-To: <cover.1798009677.git.julius@bairaktaris.de>
-References: <cover.1798009677.git.julius@bairaktaris.de>
-Content-Type: text/plain; charset=UTF-8
-Date: Sat, 26 Dec 2026 21:38:51 +0100
-Message-ID: <20261224-08-1252275-julius@bairaktaris.de>
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=wgtttw8r
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798317552; x=1798576752;
+	bh=u0JbvAjhE7G8nWCXfj5X/SDcVEmEdMNtBJ3Dt08vxk0=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=wgtttw8r3XJMZUKY2QvmBpczNpNIP6RkNylYgFwRPOEWHf2ujQ25gN99BDYK+D013
+	 GcZpBQoc/JB9mUiaU4LHmWcaqhxDhl6DQ99ehvWJnh9oYcREoA2ZU4K7ND1rLeeNZi
+	 YLTy/65o0dXf+h/dwr7Wjq21FnjUpn4F79sKYCG24mIxXqvbn3Jgoo9vv1zWFH1ps/
+	 i4wUei7aCccB8AD/xS3bbSkUk3Q9JZeDTIJLN+m65HOhJoketdhKDz/5AT+lRcG0QB
+	 Q1lQxdMEAMXdFb6lqoe5vqtDNXtaHIbuTo8NX4PV74fd95pSUzAvKrzAGh+AR8cXBV
+	 zkgOO+vZmeNmA==
+Date: Sat, 26 Dec 2026 20:39:07 +0000
+To: broonie@kernel.org, lgirdwood@gmail.com
+From: jasonfastner@protonmail.com
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ASoC: dwc-i2s: restore stream config on prepare and trigger
+Message-ID: <179831754431.7097.2036083530882618694@homeserver>
+Feedback-ID: 38137374:user:proton
+X-Pm-Message-ID: 82a29c012de8b2b1361adcf89d9e37fd701a3fae
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,12 +60,183 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha256; boundary="------dd92ba1f6e130a259a215b1fad9337af53a0902e22df8d9557d433336d8d5cea"; charset=utf-8
+
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------dd92ba1f6e130a259a215b1fad9337af53a0902e22df8d9557d433336d8d5cea
+Content-Type: multipart/mixed;
+ boundary=fcf169115821b59c224a45feabd4089109fe72fd332824869d531cfb60b2
+From: jasonfastner@protonmail.com
+To: broonie@kernel.org, lgirdwood@gmail.com
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ [PATCH v2] ASoC: dwc-i2s: restore stream config on prepare and trigger
+Date: Sat, 26 Dec 2026 21:39:04 +0100
+Message-ID: <179831754431.7097.2036083530882618694@homeserver>
+MIME-Version: 1.0
+
+--fcf169115821b59c224a45feabd4089109fe72fd332824869d531cfb60b2
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Wed, 23 Dec 2026 13:21:15 +0100, Julius Bairaktaris wrote:
-> 1/11 to 8/11 are fixes.
+On platforms such as AMD Stoney Ridge (acp_audio_dma + designware_i2s +
+cz-da7219-max98357a), S3 suspend/resume triggers acp_pcm_resume() ->
+acp_init(), which soft-resets the ACP block and reverts DesignWare I2S
+registers (such as TCR0 from 16-bit WLEN=2 back to its 32-bit reset
+default WLEN=5, and CCR) to their reset defaults.
 
-I withdraw this series. Too many of my patches are pending, and this one
-can wait.
+dw_i2s_resume() does not reliably restore this state: it never writes
+CCR, and as a deferred resume work item it is not ordered against
+acp_pcm_resume(), so the ACP soft reset can wipe the registers again
+after dw_i2s_config() has run.
 
-Julius
+When userspace (e.g. PipeWire) then recovers an open PCM stream via
+snd_pcm_prepare() or a trigger (START/RESUME/PAUSE_RELEASE) without
+re-invoking hw_params(), the hardware keeps 32-bit word length on an
+S16_LE stream (with BCLK locked to 64 * LRCLK), consuming two 16-bit
+samples per channel per frame (2x playback speed / +1 octave pitch and
+continuous XRUNs).
+
+Measured on a Lenovo 14e Chromebook (Google Liara
+ rev6, AMD Stoney Ridge,
+Coreboot UEFI) with an S16_LE/2ch/48000 Hz PipeWire stream held open over
+S3: after resume hw_ptr advanced at ~96,077 frames/s with XRUNs every
+~21.3 ms, while hw_params still reported 48000 Hz. Restarting PipeWire
+(re-running hw_params) restored 48,001.4 frames/s with 0 XRUNs without a
+reboot.
+
+Add dw_i2s_restore_config(), which re-applies CCR (when no stream is
+active) and the channel configuration registers (TCR/TFCR or RCR/RFCR)
+programmed by hw_params(), and call it from dw_i2s_prepare() and from
+the START/RESUME/PAUSE_RELEASE trigger paths.  Covering START and
+PAUSE_RELEASE also handles streams suspended in PREPARED or PAUSED
+state, which never receive TRIGGER_RESUME.
+
+The channel enable registers (TER/RER) are deliberately left alone so
+that platform code which selected a specific channel, such as AMD ACP
+CAP_CHANNEL1 using RER1 for headset capture, is not clobbered.
+
+Tested on the Lenovo 14e Chromebook above: playback resumes at normal
+
+speed after S3 with no XRUNs.
+
+Fixes: 0032e9dbc5d8 ("ASoC: dwc: reconfigure dwc in 'resume' from 'suspend'")
+Signed-off-by: Jason-Marshall Fastner <jasonfastner@protonmail.com>
+---
+Changes in v2:
+- Resending as a new thread instead of a reply to v1.
+- Restore only CCR and the channel configuration registers instead of
+  calling dw_i2s_config(), so TER/RER channel selection (e.g. AMD ACP
+  CAP_CHANNEL1/RER1 headset capture) is preserved.
+- Also restore on TRIGGER_START and TRIGGER_PAUSE_RELEASE to cover
+  streams suspended in PREPARED/PAUSED state.
+- Correct the commit message explanation of the resume ordering and
+  add the Fixes: trailer.
+
+ sound/soc/dwc/dwc-i2s.c | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+diff --git a/sound/soc/dwc/dwc-i2s.c b/sound/soc/dwc/dwc-i2s.c
+--- a/sound/soc/dwc/dwc-i2s.c
++++ b/sound/soc/dwc/dwc-i2s.c
+@@ -344,10 +344,48 @@
+ 	return 0;
+ }
+ 
++/*
++ * Re-apply the stream configuration programmed by
+ hw_params().
++ *
++ * Some platforms (e.g. AMD Stoney Ridge) soft-reset the I2S block
++ * during S3 resume, reverting CCR and the channel configuration
++ * registers to their reset defaults.  Userspace may then recover an
++ * open stream via prepare/trigger without re-invoking hw_params().
++ *
++ * Only the configuration registers are restored here.  The channel
++ * enable registers (TER/RER) are left alone so that platform code
++ * which selected a specific channel (e.g. AMD ACP CAP_CHANNEL1
++ * using RER1) is not clobbered.
++ */
++static void dw_i2s_restore_config(struct dw_i2s_dev *dev, int stream)
++{
++	struct i2s_clk_config_data *config = &dev->config;
++	u32 ch_reg;
++
++	if (!dev->active)
++		i2s_write_reg(dev->i2s_base, CCR, dev->ccr);
++
++	for (ch_reg = 0; ch_reg < (config->chan_nr / 2); ch_reg++) {
++		if (stream == SNDRV_PCM_STREAM_PLAYBACK) {
++			i2s_write_reg(dev->i2s_base, TCR(ch_reg),
++				      dev->xfer_resolution);
++			i2s_write_reg(dev->i2s_base, TFCR(
+ch_reg),
++				      dev->fifo_th - 1);
++		} else {
++			i2s_write_reg(dev->i2s_base, RCR(ch_reg),
++				      dev->xfer_resolution);
++			i2s_write_reg(dev->i2s_base, RFCR(ch_reg),
++				      dev->fifo_th - 1);
++		}
++	}
++}
++
+ static int dw_i2s_prepare(struct snd_pcm_substream *substream,
+ 			  struct snd_soc_dai *dai)
+ {
+ 	struct dw_i2s_dev *dev = snd_soc_dai_get_drvdata(dai);
+ 
++	dw_i2s_restore_config(dev, substream->stream);
++
+ 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
+ 		i2s_write_reg(dev->i2s_base, TXFFR, 1);
+@@ -367,6 +405,7 @@
+ 	case SNDRV_PCM_TRIGGER_START:
+ 	case SNDRV_PCM_TRIGGER_RESUME:
+ 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
++		dw_i2s_restore_config(dev, substream->stream);
+ 		dev->active++;
+ 		i2s_start(dev, substream);
+ 		break;
+
+--fcf169115821b59c224a45feabd4089109fe72fd332824869d531cfb60b2
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="publickey -
+ jasonfastner@protonmail.com - 0x41E6995E.asc"; name="publickey -
+ jasonfastner@protonmail.com - 0x41E6995E.asc"
+Content-Type: application/pgp-keys; filename="publickey -
+ jasonfastner@protonmail.com - 0x41E6995E.asc"; name="publickey -
+ jasonfastner@protonmail.com - 0x41E6995E.asc"
+
+LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCkNvbW1lbnQ6IGh0dHBzOi8vZ29w
+ZW5wZ3Aub3JnClZlcnNpb246IEdvcGVuUEdQIDIuMTAuMAoKeGpNRVl3b2JpUllKS3dZQkJBSGFS
+dzhCQVFkQXk3OW1FdmtUQUtnYTFYMDc5aXRqVis1M0FTSGF6dElmYlZnVApLcE91bExYTk9XcGhj
+Mjl1Wm1GemRHNWxja0J3Y205MGIyNXRZV2xzTG1OdmJTQThhbUZ6YjI1bVlYTjBibVZ5ClFIQnli
+M1J2Ym0xaGFXd3VZMjl0UHNLUEJCQVdDZ0FnQlFKakNodUpCZ3NKQndnREFnUVZDQW9DQkJZQ0FR
+QUMKR1FFQ0d3TUNIZ0VBSVFrUTJlc2pjZzFoTDFzV0lRUkI1cGxlS3ByblhNb3NDei9aNnlOeURX
+RXZXOVpUQVFEMwpjdW5MYmRtalZFV0d3VS9CZVhFL1JRYkZ2Y0ZqcUR4aTFHRUpmYkJvUXdEK09N
+dW1lT1Vmc3JJSGNDM0dmclIrCmROSGJobTFLQUpEaFNKSXFxdllMSVFUT09BUmpDaHVKRWdvckJn
+RUVBWmRWQVFVQkFRZEFJeEFkMFVSMzRzbFcKdWpxNzIvSFlVcTdrWWNWSzVsWFltaVhvUEtuTkFU
+VURBUWdId25nRUdCWUlBQWtGQW1NS0c0a0NHd3dBSVFrUQoyZXNqY2cxaEwxc1dJUVJCNXBsZUtw
+cm5YTW9zQ3ovWjZ5TnlEV0V2VzQ3SEFQMGZWNnVCQU0xWU4rNkYvM1BlCjlDallBcVBCUlp0M1V0
+MDlJelp6TmxDZDhnRC9ZSmVLcEQrRDJkdzFqL3d1UXdIaWpjbSt4Nk51Mm1JR3pYNjIKcG9kUjRB
+ST0KPXJTY0oKLS0tLS1FTkQgUEdQIFBVQkxJQyBLRVkgQkxPQ0stLS0tLQ==
+--fcf169115821b59c224a45feabd4089109fe72fd332824869d531cfb60b2--
+
+--------dd92ba1f6e130a259a215b1fad9337af53a0902e22df8d9557d433336d8d5cea
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wqsEARYIAF0FgmswJesJENnrI3INYS9bNRQAAAAAABwAEHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmenB/UPoYfCtnxdV+aiGZenFiEEQeaZXiqa51zK
+LAs/2esjcg1hL1sAAHvjAQDFNTVOOTwhy+jV8EF+Fc0FaUL3U8L978LE4BU0
+mpxiPwD+K3y0zW6x5aeL5RVfTyJoW9iqNA6eqhNZIZ8CY5GHjgw=
+=r4CT
+-----END PGP SIGNATURE-----
+
+
+--------dd92ba1f6e130a259a215b1fad9337af53a0902e22df8d9557d433336d8d5cea--
+
