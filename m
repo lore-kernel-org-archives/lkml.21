@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.92
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798310533;
-	b=sX5lXUT3tNuPHu10Fi6bnzFFew43wwgWygIeMn0Yao5BGIEGtFYgpa9y2luSMI3O0H4l
-	 bxJdaR+xBoE4PRW76hBxQn7JnEi6k8YXEFe2ClJmKVyr5JcuUOTjDE9ms2Shbq+xXFBAd
-	 vr5iAdn+TUWbvg3Mc2A7qWfGFcvKy4F9EeqzRtz3AGq/JYREVlSzAFmTJCtZBA8NHdHRi
-	 TwN/H/Pmfd2TPFvZuTYS4QIloqLXTYzY219jh2lc+z55c0Y58f+dobVCWGZHGcTt+NgHk
-	 1k/x80DJStiuhWbo8sIMWbQLvHE2LBGfhUbUuSpYnaSOdCjsLmXQQmQB+EDjranO66w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798310533;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:Feedback-ID:
-	 X-Zoho-CM-AccountID:X-ZohoMailClient;
-	bh=XMfxfo/jY5T8bYus8A2Nr1LI9nm7u7aCpuZBh2AJh9A=;
-	b=P5GzBWcFb3oFOxSR3o1KD0DrEl5W6KXDPSLStAmO7fis/4LK5HpWQnWjMT0HRH6HfXhd
-	 gLDvfQaZ5GTrnmYkoOZRGUTf8QnkSJBliy4fpxXTc0MklsmkfidEFIc+RwA34RrMTXuE3
-	 Qqz3ts9jUx1Fj65VzSTzNo0oYTO4oUtOu9Z8Tcf7PXXDWotjrLvAXC9rrvPeDWVake0UF
-	 4xQGJw7BWinpPRrKBOMbWWzFSmeIQUrgkbAxNdgs9C7d1KAmgqqNGI0OP2rLhZYaivraa
-	 Uyffi4TyKoyXXqBXQlBMZhbek323GHvKoF4zK5Oyf+uye4csJ9lTRXxL5tuHFH8+3UQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zohomail.com;
-	spf=pass smtp.mailfrom=zohomail.com;
-	dkim=pass header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b="E2APEpW/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.92
-Received: from sender5-pp-o92.zoho.com (sender5-pp-o92.zoho.com [165.173.182.92])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798310605;
+	b=MFMypdp5VUWnItglV4eCyqg2nY84cMxYwA+ilAlQomuayCUl0G2uBb2eL6934l4UcW5n
+	 aAoltgxj3agi5z8sbyZlvVxbhuFl/nEUBdwPeeKZUM2B7Y2MX6A7dC/yFcc1ENaFdK3XK
+	 qPXy+EQjh7Jdw//k+8qhg2kuyalE11LKNYEmhpWBSEpmqusbQcUBJ++3cciul9UBSyY08
+	 r+P+/daWB55YAaCd1+DhY5o+6CUq2v36MsBTwuSyf8aLNhp7MNCd1vuh2hOUZfsHuwHP3
+	 Oz5DlBt2lE0CmbYgMn8hc1ac+2gkLcvnZJXq0kWY74cvxmxbzao5vETvK1xNpfx26RQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798310605;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=ymoUUTyeZ9aImEmkVSYkJC1MiCRVi+qD80ILAUhB7Go=;
+	b=1dmOOoAN3KvATVP/mDk6qU/yij6/ICJsr1zGGtsX/WodIFDu/nO2D35mSaIrOIuCM2Nt
+	 jEDvKInj2/OGY2re7Vid2bOkdOoSdDNN9Q7cYegGH2n6Wm65GfvPhvXQuGEMLoQ7EqEa8
+	 Rc3vcmkR5pN/4knZrkCfekHpf5nwV8O9WnUTIjsExWWkgUKaN6SVaEJnAoc5DZpm7DKyf
+	 0YZiuqhU2X4WpqQFsuDj4u13x9SkbeGg2M7SqzNptXAsSruOQ+srVPnZgv12H/BynLKI/
+	 PtsPxkHTUj/GnUT+bTvisuvcjJFptfQB0eZuUJuMMTUWdvrm960xVwXM371L5cCkbvg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xYToWjgh;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZO8cfKqm;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CCE5606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 18:42:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CCE5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=zohomail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zohomail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDEF5606A31A;
+	Sat, 26 Dec 2026 18:43:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDEF5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=E2APEpW/
-ARC-Seal: i=1; a=rsa-sha256; t=1798310495; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=NL+l4kIQSePt1g7sD8NRjUcY0lMnmwalqywKuLnEYQOHq0yxoJLNyXnrhsGAnrHFUUYFc+7vy5RIXYA73PegM1VxNN776DITfNpTMphGASXUEhnPl5FbQCifM4FRKPC3vJNRM3iCRyD058ShsOQK66GllwOGSu0yYpovat/9Igs=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798310495; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=XMfxfo/jY5T8bYus8A2Nr1LI9nm7u7aCpuZBh2AJh9A=; 
-	b=cLPm4BnFBIjKEPAss7zXJo2G1cH63onyrBICsnjK7Qmg/ONfvtypjW6WONTaJna4b7urYDSnKu1t0eczlcv/8IycQy+4cZCuBIMcuTLbtCF0gu+KYShAeiPF+7/warX6yUjK6hVyHeNqfrQj6MbnhhyGNJIxfoslZfhquKdevEI=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=zohomail.com;
-	spf=pass  smtp.mailfrom=kingxukai@zohomail.com;
-	dmarc=pass header.from=<kingxukai@zohomail.com>
-DKIM-Signature: a=rsa-sha256; b=E2APEpW/WpdT+q2xXQbeLGAiPae2xg0MSTvMwo3wJGeBUg/VUa8k6y6+A8VKvEKxfR2sJF16mRYXFBHRKnOpP32IVMFZoBH+H2FZ2R30x+R7ruOPhpyWiLV44c231H0j3s+6STmP3uXlh5S09s1kZt23r8P1ti/jMgyr7/EV5Bs=; c=relaxed/relaxed; s=zm2022; d=zohomail.com; v=1; bh=XMfxfo/jY5T8bYus8A2Nr1LI9nm7u7aCpuZBh2AJh9A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798310493077270.2504183436913;
-	Sat, 26 Dec 2026 10:41:33 -0800 (PST)
-Message-ID: <7922dbbc-f328-42c9-9cd4-ee36c18ef63e@zohomail.com>
-Date: Sun, 27 Dec 2026 02:41:26 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xYToWjgh;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZO8cfKqm
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1798310596;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ymoUUTyeZ9aImEmkVSYkJC1MiCRVi+qD80ILAUhB7Go=;
+	b=xYToWjghNeP9+J9+XfIt/aq6Ke2944DGsbEnfx5wwfu/fPyiYtAHboDRLcAMQjsVcipoRp
+	nQu8Rm3+lVv6cHoTO6QpAFAGq40oT/fA6f2eC9xFufDgA9TdWa/1diCPrI9kCDxa13SGKg
+	GggWaerGg5dblj5EFuJCJ/drKv/tMPH1igPHFgMioV9akMCA7HBWICijBAdf357xG7VsK4
+	NVbT0TWGli28atooprCH6+LZnrtX6ZMSPRA3Y9g89D8AFVkNPjebjPVyd8l2Y1deefvoHV
+	gOwNDVhq1Tz4+2Q5GfY1fR+Ll76iCSv40tZp7J0hUjJco9PeZSc1C9DD2FUjsw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1798310596;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ymoUUTyeZ9aImEmkVSYkJC1MiCRVi+qD80ILAUhB7Go=;
+	b=ZO8cfKqm11JaEYoHWUwPCKIDf258Qmdc2/IaLHZbI5MmTVc739yu5ILQsAStx00twv0F3B
+	LWmM7xs8u0kEn6Cw==
+To: Bramuel Barack <bramwelbarack89@gmail.com>, Petr Mladek
+ <pmladek@suse.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri
+ Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, Bramuel
+ Barack <bramwelbarack89@gmail.com>, Russell King <linux@armlinux.org.uk>,
+ Steven Rostedt <rostedt@goodmis.org>, Sergey Senozhatsky
+ <senozhatsky@chromium.org>
+Subject: Re: [PATCH v2] printk/nbcon: Touch watchdogs in atomic flush
+In-Reply-To: <20261226114655.53118-1-bramwelbarack89@gmail.com>
+References: <20261220182422.29287-1-bramwelbarack89@gmail.com>
+ <20261226114655.53118-1-bramwelbarack89@gmail.com>
+Date: Sat, 26 Dec 2026 19:49:16 +0106
+Message-ID: <87pkun7uij.fsf@jogness.linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,43 +76,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v4] sched/core: Separate task selection from donor
- commit
-To: Ingo Molnar <mingo@redhat.com>, John Stultz <jstultz@google.com>,
- Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: linux-kernel@vger.kernel.org, Tejun Heo <tj@kernel.org>,
- David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
- Changwoo Min <changwoo@igalia.com>, sched-ext@lists.linux.dev
-References: <20261227-sched-proxy-v4-1-0c32caf2e939@zohomail.com>
-From: Xukai Wang <kingxukai@zohomail.com>
-Content-Language: en-US
-In-Reply-To: <20261227-sched-proxy-v4-1-0c32caf2e939@zohomail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-Feedback-ID: zu08011227c98f0794d4db86cc5ee24446000007ad508a6d44da443a4d52b834acca41a680e99743c185fbe5:ZohoMail
-X-Zoho-CM-AccountID: 2ee5dd3c83366259b2ba1e9826250ffebed1ef2dd213857d649ad25aba73b429
-X-ZohoMailClient: External
+Content-Type: text/plain
 
-Hi all,
+On 2026-12-26, Bramuel Barack <bramwelbarack89@gmail.com> wrote:
+> In emergency context, such as WARN(), nbcon flushes pending records
+> synchronously via ->write_atomic() with preemption disabled and IRQs
+> potentially masked for the entire backlog. On slow serial consoles,
+> busy-waiting for each character while flushing a large backlog can
+> outlast the hard lockup threshold and trigger a false lockup report
+> or panic.
+>
+> Commit 687b9af7fc3f ("serial: amba-pl011: touch the watchdogs in
+> write_atomic()") addressed this for pl011 by calling
+> touch_nmi_watchdog() at the end of write_atomic(). Move the
+> touch_nmi_watchdog() call into generic nbcon_emit_next_record() right
+> after ->write_atomic() so all current and future nbcon atomic consoles
+> are covered automatically, and drop the now-redundant call from
+> amba-pl011.
+>
+> Suggested-by: John Ogness <john.ogness@linutronix.de>
+> Signed-off-by: Bramuel Barack <bramwelbarack89@gmail.com>
 
-Sorry for the long gap since v3 was posted in August.
+Thanks!
 
-With the addition of sched_ext support for proxy execution, I ended up
-substantially reworking the patch, particularly around the separation of
-task selection from donor commitment and its interaction with sched_ext.
-The rework and testing took longer than I had initially expected.
-
-There is no rush to review this over the holidays.
-
-Merry Christmas and Happy New Year!
-
--- 
-Best regards,
-Xukai
-
+Reviewed-by: John Ogness <john.ogness@linutronix.de>
