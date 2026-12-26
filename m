@@ -1,94 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798263433;
-	b=lREMWhz6b89uB/91KMC3MnXHA26KoRfmwWQvWMjK7Ex868WKZfz10mOLE1Tl7jub1a5u
-	 aLFS88gAIW5NxYg/JS5cNIjYwC3DmfuA9eU83rkWOX8ZNGr/GyEDK+ftJUWepdJrwwJMN
-	 LgeTagYDkRkneIt/NEmwrz/GJt/6kuQucxJXUuB40C2laRmlYWWWmSkpwAngKnA/sCwFp
-	 SVK4AWu+sP+aeTUTUpGIX58NpyyKkppcrCPrjSB0JI9qC/oxF7OUt5rAQdtmEkaVGmeFE
-	 TBfYH5r5BjoY8HwkutDd8IBUt/eCkbX57NlkLDi7mnOsOEu2MKjwxxTxeZJ0MaGrkHg==
+	t=1798263824;
+	b=ncnzSFGqrK8WpD8qMDEktkfNzR5FjPp4PsNAhtORmsNzO9D1XeE/FN74rFBrENQmI3dc
+	 07jUyiL+W9wtNYzV2NDafrIDz02CxxFOTb63Xeys0w9hfaz+TXdux6NlnlK/4YQJ1Fw+a
+	 JzNVWaQ/0tSSgZJh6JuyaPw6kTTHnTTIoZ2jvYsjLSq8w50caCqoLEAYkYWeodXTeSWCL
+	 isnG+OtgYnwJOwd5XQRwX+uXYB9qGzQYFxW0gz0Cm1t2FXurWF+crnHP8HBHguT18d35A
+	 surXcGoDDyEBNiFvI8zHXwJYsoTKx1O+MRtGVT3sYFy0Ckrc//Vjn0p7nRe3o1fdwnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798263433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798263824;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=64BDTHWnjlmv3jonImIfkO0ALdlW/4t6xIDuoXcH7bU=;
-	b=D420nwAAyCkxH60meFbLYbBKnX9dsLFFDiLrAfzEoFOMOkoy7xzrqIsKNdzp0PNJwDxI
-	 wuAgMdngyIawGfEeo8CmTKW5yr0VkdIAKM2AMf2Km6CQuBuVxT2fWqjYrRMMqUTgnsLxx
-	 ba1CcTQXftVP7jT/O3VO0G+5xtDgDr+TauB8AQgI2wyPe1sr82sUh8vZPbpeV0qaUlo+f
-	 pRXweNtOvggiUdfTCbXDZtueF87OZ39C8YlT62cx5LmRAqojpuFr1TaIRkTvG6d3GRzsu
-	 h/d/CR+09fBuP5yA3dnOeyzaKk7EnaNlDEe0PptJrGAQQA3KuNXqyxZfvPsHvj1/u0A==
+	bh=n2TG2E8rqLW3tSmvtMA/+YVhzdIGdCk05StdA2fFtnc=;
+	b=ry2U8rVw6/uII+6xipe9TGG1+w/QSpRQyIuATG1Te+TwcZO1pdnYJT/a80n8uc4DiVrX
+	 jel4UATikLlTZfEUBsL2RYE6AjD557Ue60g9SJXGNQekch/N6XWrAot83D6PddLgQDNYj
+	 KZ/7bc3uWbeq4Gopji/rtQad8sHGiFuZGzkNf7iP6hLdIcnCdNqQXL2IiofiK2CEJbqnF
+	 CqkD4CMzwwLPbxU3okGUyCKewODV0UrwsObABMqz5qvqPjhYXsv1ugzTdbChSQ9Y0hzzg
+	 SUpmqE6AxJ7Y7k0N0IYHVzqQxBQhw/RCL6oS/p0lZtoGDDmqR/s+78bQhgkhJ5QHgww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4M4jDbo;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vwgg9Bml;
+	arc=none smtp.remote-ip=209.85.222.181
+Received: from mail-qk1-f181.google.com (mail-qk1-f181.google.com [209.85.222.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87376606A31F
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:37:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87376606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD07606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:43:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BD07606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g4M4jDbo
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a3a7cb097so7498978eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:37:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vwgg9Bml
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-9545d18b1bdso425289185a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:43:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798263431; x=1798868231; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798263822; x=1798868622; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=64BDTHWnjlmv3jonImIfkO0ALdlW/4t6xIDuoXcH7bU=;
-        b=g4M4jDbobHugrpYMb++AE/Ooj6fMxv+RjGuiZ+v3bWkN2A7w3Sisguwu0wNlW6rydt
-         C4ScQ4ztT4BbGXfvgnTt+pP1jD2J/kgZwkE0d+n4GYJ613nNSuP7S7xVDJC9nQbk8+A9
-         iCLuxnVwu10Lt7lSC+I+M0czSp9Peze36Ibe/Qdqx8So9WPX1eoTfS9sHrPQzKvLmJAf
-         IXjqq6+0i+x80U9m/i214R8vtEciP4+BMfjp4sDP+xqi9dG5r6CaRRtmA6wUd7lD8wQw
-         aKkdUaBt7IFUO3+JeGAc0r8E3ke/Af4JmuXVnMbv9Zk6AdWHXqqVc48w28WxzXrd5buF
-         9sfg==
+        bh=n2TG2E8rqLW3tSmvtMA/+YVhzdIGdCk05StdA2fFtnc=;
+        b=vwgg9Bmlo60rtQeiAoRO2MbwPqESnnbJ8Wa9tehzT4qV7MqFplc4N0djJYGtw5v2UT
+         pR8JRPjEnzHBC7ow7zuPvQsAxUqylcDa2FylviiFyHPdcyhTb9TmQlxyQyNOLjW+tzDC
+         of374Jg2i416w70VEZSlCO5LYlUYrFblL6IV81yi9ZDv67QJ1lwJ6CGl7w4f4I8uZmn0
+         u0X6Vf72KqeWjB0jKfe0QpkubjbuEs8vZVxl7M1VvBBoE5ir9pxJrQWvMyRPBL+RO/S/
+         wASxbKlL7OZk4p2LyWLDEBb7RG1dEWSwU9PGPi1V7QKFhBcZimj12CeRxbaap/Up2KEQ
+         Tm2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798263431; x=1798868231;
+        d=1e100.net; s=20260707; t=1798263822; x=1798868622;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=64BDTHWnjlmv3jonImIfkO0ALdlW/4t6xIDuoXcH7bU=;
-        b=PHLsfDy7z7VkIpyQdKYdNoBFnjHZCDFlehmge79HjmmxOezwzMJG4XESVEAH5DDKUc
-         yNkAKfnclzH+tcWy5IyimrXcgumNHyP0X4SFQcfowsz/tIq5OH/OZ9Om9DTFQmHKa5LY
-         4cEy0EiqUn+5UgsXkTnJj9blRDoM4K92niCxyfIcODJact8OUKuYeR5+x39Ro0FkAT8Q
-         eZN5SJ6AUQHNCHS8dz2qBzqImQXO4vCVCq1KDIKJQ54+NYkJ31O9/WN/WAJ33AoIY5fC
-         n1d/3z+aI7WQGtERp9yjLqchFoIIB9/vKl5b36FfyPtJkxax2ulV/+QzmfOzKFd6rn0M
-         vLdA==
-X-Forwarded-Encrypted: i=1; AL+hErExEHBJd9UWoSd91ie+oCr2rr1UCBSshtTAOIiRTSRcBKlJIfvBvnSOff9vSMO2SXKBhZjkpijpNV28CYc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmntCIS08WRL3jC0YMx5UVb0yB2RiwGr+Em5P94/93+6GNI7R5
-	sUK2ftFeuiqLGhorzID7TVKbSddSA9TXTWGxM1dUgcOZ1LLek5voHg8b5l0fJscT
-X-Gm-Gg: AZFdTZdUJ5q7I3fSaeHqMHLaMz7TRRiMcDKcFTDkJE0SphtOpPN2VMsHnhNuPRJ1s4Z
-	lIRPfniZAQISxzl4Y2bC8Rwhx2KEoHi+QhSuYYquHzSzzbKiisW5n1gFQJZxn80ZwYYAPJqJcjj
-	Y+yjDHgkngHsBgNELwXtbWoWIqYySdeR2qUlPFZfTtka9FDgaXUvsIGui8mWBrh9Dz2kYVwQ0Q+
-	YydVibPVPI171EI81olYa8oFaPTlDsuhWUzBHuiTvYcB4GiDbQYhgiTlvU4lzMC0lY/ZFzrYue6
-	OX1f8bQdjTH1/43coIA+OiZtWRVmnhfdO13Kble+LbXO08swJ2/+UNViA4VGK4P0TODV8K8p7+T
-	wj7+Y7r7Trv8tETqLZjs9nNN3+GgwBTUd9wQiHJXCuYXJGMCeGfg7j3FEL91Dca4eJWv0jTpu8e
-	j846fizIPHT4g94E5iCWbD+3IwJ+o3w1UYCcwe1lv6ugNLK6gxYY+a72R3MHi5vqajxC5OIBi6h
-	Cxz5OkfIKKcGz0PovDuVj39z9leCPVxEuXu5Ksq7eJOTpI6bbyWagbEgFiE2P1GTfrutDzNGYR8
-	sPocCTpaIpYJW+RIZb0s+Di/ldrMAPT9FoIe/xd4ZnW9Zw==
-X-Received: by 2002:a05:7300:7313:b0:38d:19f9:e110 with SMTP id 5a478bee46e88-38d19f9e322mr11071656eec.23.1798263431340;
-        Fri, 25 Dec 2026 21:37:11 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d15cbd6dcsm25948702eec.5.2026.12.25.21.37.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 21:37:10 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Vladimir Zapolskiy <vz@mleia.com>,
-	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>,
-	linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+        bh=n2TG2E8rqLW3tSmvtMA/+YVhzdIGdCk05StdA2fFtnc=;
+        b=gGsq5YQdt7afo3BnQRNyzLEXW9kouCDTnI5zh8Z2A8ZMd2JjiPEzQtk4ItKrGEL666
+         9UPHK6RF832OgFujTegKnzeu/T3reSx+g3Xl8KyjoAymbuH1fbVIxPF8RO4PRcw7fr6y
+         s3QGMD94PWsiPwB/hubYa3ZBoeNq+EDXpjwTlEnr9RWJYxFUB3EI4KLDSMgMQ36gDAMD
+         J/se0pz/1fCYdJhfPSihnvwNB7j6XR1bHrweYd5ucd9l8L+2R6M1hVT8gar4lxP8Q572
+         p44XahURPFLMd6TMUr50DNVLLQOAdD8bB8MZbHhZwjSgTvkZNkb4Aa+NI3FZ63a9d8id
+         pSCA==
+X-Forwarded-Encrypted: i=1; AL+hErFlaKCJR5SDndOzYybh5sj0WD837AtQNSJdtijAOLteP7e+28aHWNyu34GmHibKsnDrJYf5nxVVNDzT+IE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1seR+5mjY53BtJAUSTxl2kE0MLJ2ZLTfkBur/CybGJCNugzFq
+	0KLXMLnqIYMKtXJmJF8CEJNb6UvkuAm6R918HcsmoLZYdTmSRE02jHsS
+X-Gm-Gg: AZFdTZcNeaSXtzEkUq/G6kEw5/nktE7xQY0SvgNjNZtcQj9NTqtY7hpgA9VTA3Onf7s
+	rrzvf2nP9PwtAyUyioa77gVVeb/I/en/w+WjkE0th6uQX99ma++Ylz+QuS6JPq1cLu2HhNSzq0G
+	V0J9EOQjKXoPxnwO1I1XpYcguNukxNC6dQYlzHGhl0HtZLj1Z9xFoKNW8aKCHUxVDAXYUQV9E6K
+	anK2FFP0hdM/lrYreUjE2y7JBybhg6tj6ipvfQgNJCcW0jTsl0YG1lIfLNeAGAm/NVh3v/JgSzi
+	R0Q0mP9F/Cin5tHzGeyyFfX5bFfwZ4HlNRheGj91sygHapY5kSZkIR8qHeRiMmFINCh8XOwAFjT
+	STG1qummNk0iUby9FEo9aa8jc/DWilQ7ZhI4Zu+31YLeCYu9t1D9l93zXU1255hbl0ai+e31wGb
+	q1MiPzySDqsBRTxB0ANEumsX6bLoGaOf3kGf5ix+hq+3oXXeXvLxTtmjL1BFM143Ed5Q9YUr+Ie
+	TBTNenEXLgHgZXlw3PloEST72BXxgMEne5mrtsNDjH0cYcM3JGPbXD3Vcpx38tuSHVtNzR1r5C/
+	X/Rj+6skHuNE6yDO9OLqySA2MJU6qhh8aaBKE+eTTh/1LMpbzmMmdy/eHwvKDlgkSRcjA18MtrE
+	HhP+mEH+qurgWyHU/l9SY1H16xu5+vcsTo5dMxQoFRT0iGkYm
+X-Received: by 2002:a05:620a:410b:b0:95c:5f1f:88b2 with SMTP id af79cd13be357-95c5f1f8988mr774175085a.27.1798263822385;
+        Fri, 25 Dec 2026 21:43:42 -0800 (PST)
+Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9529c19192dsm1573126185a.33.2026.12.25.21.43.38
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 25 Dec 2026 21:43:41 -0800 (PST)
+From: Jingbo Fan <fanjingbo1@gmail.com>
+To: "Theodore Ts'o" <tytso@mit.edu>
+Cc: Andreas Dilger <adilger.kernel@dilger.ca>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Jan Kara <jack@suse.cz>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	linux-ext4@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] usb: gadget: lpc32xx_udc: free IRQs and flush pullup_job on teardown
-Date: Sat, 26 Dec 2026 12:37:05 +0700
-Message-Id: <20261226053705.3919638-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+Subject: [PATCH] ext4: sync pending zeroed EOF block before WRITE_ZEROES extent conversion
+Date: Sat, 26 Dec 2026 13:43:28 +0800
+Message-Id: <20261226054328.55281-1-fanjingbo1@gmail.com>
+X-Mailer: git-send-email 2.40.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,128 +103,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-lpc32xx_udc_probe() registers four IRQs with devm_request_irq() and
-devm_request_threaded_irq(), while lpc32xx_usb_vbus_irq(),
-lpc32xx_usb_lp_irq(), and pullup() schedule udc->pullup_job. Neither
-lpc32xx_udc_remove() nor the probe error paths free these IRQs or drain
-pullup_job before destroying DMA pools, disabling the clock, and
-dropping the ISP1301 I2C client reference.
+In the iomap buffered I/O path, zeroing an unaligned EOF partial block
+(e.g., via ext4_block_zero_eof() during truncate, fallocate, or zero
+range) can set EXT4_STATE_DISKSIZE_GROW_PENDING so that
+ext4_update_inode_size() defers advancing i_disksize until the zeroed
+EOF block is written back.  Operations that place written extents beyond
+i_disksize must therefore sync the pending zeroed EOF block first via
+ext4_iomap_sync_zeroed_eof().
 
-Switch to non-devm request_irq()/request_threaded_irq() so all four IRQs
-are freed before teardown on probe error and remove, and call
-pullup(udc, 0) + flush_work(&udc->pullup_job) after freeing all IRQs.
+ext4_alloc_file_blocks() misses this synchronization when called with
+EXT4_GET_BLOCKS_CREATE_ZERO (FALLOC_FL_WRITE_ZEROES) and a non-zero
+new_size.  In that path, ext4_alloc_file_blocks() zeroes newly allocated
+(or existing unwritten) blocks beyond i_disksize via
+ext4_issue_zeroout(), adds the inode to the orphan list, converts those
+blocks to written extents, calls ext4_update_inode_size(), and then
+removes a linked inode from the orphan list.  If
+EXT4_STATE_DISKSIZE_GROW_PENDING is set (either by ext4_block_zero_eof()
+in the same call, by a prior extending truncate/fallocate, or by the
+unaligned preallocation pass in ext4_zero_range()),
+ext4_update_inode_size() leaves i_disksize unchanged (whether or not
+i_size already covers the range), and ext4_orphan_del() still drops the
+orphan entry.
 
-Fixes: 408b56ca5c8e ("usb: gadget: udc: lpc32xx: simplify probe")
-Fixes: 24a28e428351 ("USB: gadget driver for LPC32xx")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+If the journal commits before the pending EOF folio writes back and the
+system crashes, recovery leaves written extents beyond on-disk i_size
+with no orphan entry, causing e2fsck to report an i_size mismatch.
+
+Sync any pending zeroed EOF block via ext4_iomap_sync_zeroed_eof() in
+ext4_alloc_file_blocks() when alloc_zero && new_size before entering
+the allocation and extent-conversion loop.  At that point inode_lock()
+is held and no journal handle is active.  Writeback-failure recovery of
+the pending EOF block is outside the scope of this fix.
+
+Discovered and verified with a KVM NVMe Write Zeroes power-cut harness
+on mainline (e2fsck -fn exit 4 -> exit 0 across 3 trials
+after kernel journal replay) and GCC/Clang W=1 (=y and =m) builds.
+
+Fixes: ee6539fc9eb0 ("ext4: defer i_disksize update while DISKSIZE_GROW_PENDING is set")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
 ---
-Changes in v2:
-- Switch to non-devm request_irq()/request_threaded_irq() and free_irq()
-  instead of devm_request_*irq() + manual devm_free_irq().
-- Drain pullup_job with pullup(udc, 0) + flush_work() after freeing all
-  four IRQs (including IRQ_USB_LP) on probe error.
-- Update Fixes tags and mention lpc32xx_usb_lp_irq() in commit message.
+ fs/ext4/extents.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
- drivers/usb/gadget/udc/lpc32xx_udc.c | 42 +++++++++++++++++++---------
- 1 file changed, 29 insertions(+), 13 deletions(-)
-
-diff --git a/drivers/usb/gadget/udc/lpc32xx_udc.c b/drivers/usb/gadget/udc/lpc32xx_udc.c
-index f692ee46f828..cb8e19bb2c4c 100644
---- a/drivers/usb/gadget/udc/lpc32xx_udc.c
-+++ b/drivers/usb/gadget/udc/lpc32xx_udc.c
-@@ -3105,38 +3105,38 @@ static int lpc32xx_udc_probe(struct platform_device *pdev)
- 
- 	/* Request IRQs - low and high priority USB device IRQs are routed to
- 	 * the same handler, while the DMA interrupt is routed elsewhere */
--	retval = devm_request_irq(dev, udc->udp_irq[IRQ_USB_LP],
--				  lpc32xx_usb_lp_irq, 0, "udc_lp", udc);
-+	retval = request_irq(udc->udp_irq[IRQ_USB_LP],
-+			     lpc32xx_usb_lp_irq, 0, "udc_lp", udc);
- 	if (retval < 0) {
- 		dev_err(udc->dev, "LP request irq %d failed\n",
- 			udc->udp_irq[IRQ_USB_LP]);
- 		goto err_destroy_pool;
- 	}
--	retval = devm_request_irq(dev, udc->udp_irq[IRQ_USB_HP],
--				  lpc32xx_usb_hp_irq, 0, "udc_hp", udc);
-+	retval = request_irq(udc->udp_irq[IRQ_USB_HP],
-+			     lpc32xx_usb_hp_irq, 0, "udc_hp", udc);
- 	if (retval < 0) {
- 		dev_err(udc->dev, "HP request irq %d failed\n",
- 			udc->udp_irq[IRQ_USB_HP]);
--		goto err_destroy_pool;
-+		goto err_free_lp_irq;
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index b65b0261e..ccc92fa71 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -4685,6 +4685,19 @@ static int ext4_alloc_file_blocks(struct file *file, loff_t offset, loff_t len,
+ 			return ret;
  	}
  
--	retval = devm_request_irq(dev, udc->udp_irq[IRQ_USB_DEVDMA],
--				  lpc32xx_usb_devdma_irq, 0, "udc_dma", udc);
-+	retval = request_irq(udc->udp_irq[IRQ_USB_DEVDMA],
-+			     lpc32xx_usb_devdma_irq, 0, "udc_dma", udc);
- 	if (retval < 0) {
- 		dev_err(udc->dev, "DEV request irq %d failed\n",
- 			udc->udp_irq[IRQ_USB_DEVDMA]);
--		goto err_destroy_pool;
-+		goto err_free_hp_irq;
- 	}
- 
- 	/* The transceiver interrupt is used for VBUS detection and will
- 	   kick off the VBUS handler function */
--	retval = devm_request_threaded_irq(dev, udc->udp_irq[IRQ_USB_ATX], NULL,
--					   lpc32xx_usb_vbus_irq, IRQF_ONESHOT,
--					   "udc_otg", udc);
-+	retval = request_threaded_irq(udc->udp_irq[IRQ_USB_ATX], NULL,
-+				      lpc32xx_usb_vbus_irq, IRQF_ONESHOT,
-+				      "udc_otg", udc);
- 	if (retval < 0) {
- 		dev_err(udc->dev, "VBUS request irq %d failed\n",
- 			udc->udp_irq[IRQ_USB_ATX]);
--		goto err_destroy_pool;
-+		goto err_free_dma_irq;
- 	}
- 
- 	/* Initialize wait queue */
-@@ -3145,7 +3145,7 @@ static int lpc32xx_udc_probe(struct platform_device *pdev)
- 
- 	retval = usb_add_gadget_udc(dev, &udc->gadget);
- 	if (retval < 0)
--		goto err_destroy_pool;
-+		goto err_free_atx_irq;
- 
- 	dev_set_drvdata(dev, udc);
- 	device_init_wakeup(dev, 1);
-@@ -3157,6 +3157,16 @@ static int lpc32xx_udc_probe(struct platform_device *pdev)
- 	dev_info(udc->dev, "%s version %s\n", driver_name, DRIVER_VERSION);
- 	return 0;
- 
-+err_free_atx_irq:
-+	free_irq(udc->udp_irq[IRQ_USB_ATX], udc);
-+err_free_dma_irq:
-+	free_irq(udc->udp_irq[IRQ_USB_DEVDMA], udc);
-+err_free_hp_irq:
-+	free_irq(udc->udp_irq[IRQ_USB_HP], udc);
-+err_free_lp_irq:
-+	free_irq(udc->udp_irq[IRQ_USB_LP], udc);
-+	pullup(udc, 0);
-+	flush_work(&udc->pullup_job);
- err_destroy_pool:
- 	dma_pool_destroy(udc->dd_cache);
- err_free_dma:
-@@ -3183,9 +3193,15 @@ static void lpc32xx_udc_remove(struct platform_device *pdev)
- 		return;
- 	}
- 
-+	free_irq(udc->udp_irq[IRQ_USB_ATX], udc);
-+	free_irq(udc->udp_irq[IRQ_USB_DEVDMA], udc);
-+	free_irq(udc->udp_irq[IRQ_USB_HP], udc);
-+	free_irq(udc->udp_irq[IRQ_USB_LP], udc);
++	/*
++	 * When zeroing and converting blocks to written extents beyond
++	 * i_disksize, ext4_update_inode_size() must be able to advance
++	 * i_disksize before removing the inode from the orphan list.
++	 * Sync any pending zeroed EOF block first so that
++	 * EXT4_STATE_DISKSIZE_GROW_PENDING does not defer the update.
++	 */
++	if (alloc_zero && new_size) {
++		ret = ext4_iomap_sync_zeroed_eof(inode, 0, LLONG_MAX);
++		if (ret)
++			return ret;
++	}
 +
- 	udc_clk_set(udc, 1);
- 	udc_disable(udc);
- 	pullup(udc, 0);
-+	flush_work(&udc->pullup_job);
- 
- 	device_init_wakeup(&pdev->dev, 0);
- 	remove_debug_file(udc);
+ retry:
+ 	while (len_lblk) {
+ 		/*
 -- 
-2.25.1
+2.53.0
 
