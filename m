@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798308438;
-	b=xNF6Qk19N17qpFUPXmCSxWkI+B+6cWI8mjgvOP4jZ5L7jHHyThbm91aRgMBNX1u0yLb/
-	 8sp3gujgGbzqj+vnGVyqIJwgaUwEN+IzcyyvfbbGFWYMY0eZD575r4Ce3CZxuTovgAB2h
-	 fLD/0X577f0p0VtJoLBfrm3GDheq/4xE6iI1vrGX7q8rzLfAE7uQhrZo435J98WmuqB0h
-	 bSLxFnhiIfpve8N3YK9yMx4deQvWwxBVAJq2m/B8fPIqn1gFx6w0PvJAkx+yABjPw0gBw
-	 VR3s0aiOlrdUFhqM1kzRy1Ph3DROo/bn8FVuEtKl4lA2pWw/tKnVFXBDn1AFfRR0yog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798308438;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DN4MetjqjhLS8KyQ32V30b7pdfokgYC9vrKki4rJ64g=;
-	b=4aIe5Z0nfZWkrnTWIFCEbIA0mVqdLcnLy+bIFyrKNJD80ywba4xmKzGLR35cF/OaIjh8
-	 kn4GCUUK2jGLvwM527TdcxzrV4hReSQ/n5PgyVlWIYTnow2OhKeyxgdQc8hlnpEeFpPkB
-	 EKf0hXGaGD0OSt2frFie8m7lO2l1SyPD4tpQWG/b8Uoy6lZjCntcloRof1F4z0rSMW5tO
-	 QMfWKKJ1emg/ERHftN8xoVJULbfZAhVH8STp3c8hMLtK9kP+V/6TDwaV4q/4kUoYg0pgM
-	 Q1035PCzjloiF/g+KbEE2RTz0OXAqUpm6qXtM0pKfUE0JcoQwR0ipZGQEhQCKqfsxOw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcmBKk0J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 539BD606A31A;
-	Sat, 26 Dec 2026 18:07:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcmBKk0J
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798308438;
-	b=OnUpP0807ZGtEBD8prdVfOtbNUf8/tm+ZU04oz4VPfzKSRxv2jKjlA3FNf4a82W0CyX9
-	 059oXSGXVOMC9q5//hYdQUQNB5vmiwsuocvPZJPRfSr7MZjeRMcNT7+1LwskjnZ+MiRYR
-	 +c8U36ZNPP6HD119MHN3lCQ2OA4mlaP/O8HPewff36NjNvFC6rlF98zVvQwgqBz6OKGTZ
-	 tj/4Zjor53t3BCbNaenlbHlDE3pkt32/uLUEWQV+HQCnnFWeXD5XIasovy3cVJX9B1mqG
-	 CKdoGaR/CZgFL8Glm0M7Heyb/kJecW7IxsbdgtVqeVIxqMntM6HNqPpozyICW6GfstA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798308438;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DN4MetjqjhLS8KyQ32V30b7pdfokgYC9vrKki4rJ64g=;
-	b=io3Jc6NVbSb4iwEA4ZKSJGQiPW6/nQvKfsAa3i2eV+6aW0Vg+XaqFizweqWmHExTrVEi
-	 wkdq5eSyjsy0ISeE7v3d/yQC0MduIU8SQBU1O4l2CgqdlTH/98ikyekBWZlOENuxIt968
-	 XQYI7UXl3PdExx14nQ0EGV/4hQOj5Ep2SD/uV1Fepi6Lh+tBgTQIIWb94pebjMCqE05zU
-	 XGfRH+iVHaiBTOeJcmENXy7h6w4aFW+2+MDuppIiZdfSnKhAVRTTHrTUiez3RboWUAdDr
-	 bDjsy5Oi+MYgie6guI6FWGGuso/8bnNy8lMDlCf5+yrmHZgcftjFy0QGUuZ9rKV2lrw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.228.133
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798308484;
+	b=cV4GJkAoWBSomv7hNYSgn8f14RCL9/VRZOD8pjn2fCP4ooU1aZf10ijiBPlbL8dzXilC
+	 kW4Pbyb6CovYg9Q6brXhM++m7zqLTOuMhDCsbI9QnjoVITI9VCgZNhzvMmAQFFr8MvHi3
+	 Zra9V71vZz2lhIy8kyNAhcnBPBtCHQUMCAfXF0minXtE98aiuVjG87FvS0UOVCaf/4x9X
+	 fTXBO8dpWjw9dMBpq71H88zJhx61KfkNsi/rar0TfBkKVfWnTaKenO99q81Z4XabvkUNW
+	 GsAu6949aDCVGo/UCbTNVWVp8h39Su7ZPOOV3gMpyObVAgl8cJuQLsdJrBQ4Rjqv0PA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308484;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=H3XwddJubRloNzQZQXEbX1SLuImXurK+xt5wTerZuG4=;
+	b=F++bbMRYdNEKWocPhkjW/bO1TQ7x2H7ncM+OFSSX8Lu+J9dVwWMzFYp2rrM0EgIGgqzi
+	 exR0nWZ/DYSu5zMaigFB9VWhWedQZZ/YkRlg4dRT5hRuG1qDxbtVJFL3whM5dMgnDxs13
+	 ornHayAZ5/GOZZWupEhMNI8MXfLBBSYuCF7gEI4HdTJlHAvi8ronJ6mRMiEv2iLsd4RS7
+	 pHcrxVsbqTJdK7mi3oiVQDDQMdwTiLi1K29JmMewU3GpIyRRTYe3qpjCNaJZ95JXWuER0
+	 YnnyatmcT80/lYoWCqWkTDKre8pxNf43qhC96QxABTtZjey+T9j3Sc+g3ObjYCeexxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B9RQuXyG;
+	arc=none smtp.remote-ip=74.125.228.133
+Received: from mail-ej2-f5.google.com (mail-ej2-f5.google.com [74.125.228.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AA22C1F000DB;
-	Sat, 26 Dec 2026 18:07:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798308438;
-	bh=DN4MetjqjhLS8KyQ32V30b7pdfokgYC9vrKki4rJ64g=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HcmBKk0JxBf4TbqTLLXEg92Ajo5xwleNeuupbJ5xrILC8ewBMUEvk5kmVp+oxE1Af
-	 psioPhCadPNXc6JZAHnL7W0Qz97GnaYmmEvpOm2hekAfSDO9tNHXVnLPcadWyN7v1l
-	 5XDKQh+y/HHG3503f7e+/FrUNJ4TI0lgR/rHXr/ShPh9r6X5GafXRz8TmYA1qOup02
-	 5HqMz3nPKFgT9HH3L7GNrNR4EdEUBTQU2yqiVuqeuVIoTQCR9WZWcYdaCPvt/bdCGu
-	 QyPFV8RZLhiaB7aof2Jplr1ro7i3Nzhl1xSLJcbawaBC78W1SYcDFDNsTywfKLEL7a
-	 /i38sWERj3oeQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 37DC857DC5;
-	Sat, 26 Dec 2026 18:07:17 +0000 (UTC)
-From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 02:07:09 +0800
-Subject: [PATCH 1/2] soc: qcom: spm: Remove bogus DIV_ROUND_UP() with zero
- uV_step
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0170606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 18:08:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0170606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B9RQuXyG
+Received: by mail-ej2-f5.google.com with SMTP id a640c23a62f3a-c5582d80c51so286331466b.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 10:08:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798308482; x=1798913282; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H3XwddJubRloNzQZQXEbX1SLuImXurK+xt5wTerZuG4=;
+        b=B9RQuXyGwDO1+biZWu6tQ9g0md9l2k8d4aa3ghbGcMvlUXG9R76lspQcrw5qkk0UHx
+         8r2EFayR5nx8eLcLx+pwlXgPpN0Qr539JVYxy9fiGqmXQmy8oQmsK8o5bZtW3yfe1q9K
+         ZOdczC7h2h924iXRs5Cp4sTw+Gw2kvTsuRo3YSOwMWolRNj1YULM8zvSXKNdLL2GZV3K
+         DulttYbhf+C//3yTr8d+/M6R11DUsV23IKH4ejV93u1fka5lpfYR+a+kg3AfXJjf29H0
+         ydwB4vdiP7gPb24xuW0qGr3tscVS10jGt6L/CrfTnTr5vKXsv2hocZguadE3Xd8sFJ+E
+         153Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798308482; x=1798913282;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H3XwddJubRloNzQZQXEbX1SLuImXurK+xt5wTerZuG4=;
+        b=RdQPj93u6BWJZlNUZ3gpjMRblT+iz/zvBPYA0tfRI0byYlGS41Drsm12AYJ+IxOmWq
+         2cJdI1BEU4jGqXKulLTEd66SMY9ful4vdweSUkG3LHVlYYBf6BIwbpDhTdkIgjHHbFb5
+         jemUFoDcOqkag0q9KXuR/hKg4PNayHKFT14jNFt4KrIYLECLnkJZTiCbldlp6TlpStiR
+         OwKfrO4PnFm1oQmv1hXLUct+dDUnZKIV39Z2+7o4znCUVjDMjP4audX41wl8UfunjdbT
+         7v0rCjNhc5rq2l9NMGeonSdBQda1vjUUkpg+98qxuGYd1gUpyma3OC4dCtEA8q9Yy0tc
+         4ovw==
+X-Forwarded-Encrypted: i=1; AL+hErEiul422x8L72Lq34rv4UDDz6JYzRFlWdNzkjnRdEV2vIuOKv74EpUCQUBrqhWSN1SPugvic0A8fvws1Zs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEM6iY5YmP5r8KJ9Xwn3rlpMs3xzOCiY2LyplQXo7fYS0Vq2Fgm
+	9SAO/KkCBqHbm05eRBMKlPvEPssUA7gaSVBPaJTvXz2D1Ff084+D0sAE
+X-Gm-Gg: AZFdTZdQ4xCiV2jStqtcUaDpbEyuxk2aNszINbDItNDo85G23pTjyOMRrETI2M+y9WX
+	wq7pNSSZ5iQ1Of9DD2DQlxmZxv9IRYR4pWNRcI5U2VHtuOKBxfRXMCfrz4+AVQ0KYxQ+GuVX/z7
+	Sf2VFaa6gRD3Q/t8ScFnGmFKmeLZWhfgnQ6WoFxYMI3BOVb2siIt/9k38JIxsx0nkyGDbdUQZDK
+	iwUmNYZSaH9lYzr2/ApQshD9IavFAWWFaR0oZfIoS6p2+v2lw1R4UmItqvnJ9vPi7sxfy5W+xkj
+	IVSd/xmf4c798ZgXxc9dKkZZS+aL5IzoK7df3a+IdGW4FXeCPfe/a401DnIc3AT4kOe96FuGYuU
+	jE7hTobL0Vmzrt3N5UwKW8137FPlSkH0aYPJf1PDqPQfwX63a5MS4q5ahB1VNuhD5gCHkd4k8z9
+	uUdxL3tTEFPCtR/Rv4p4IUhQTqfjntVrgqFVdQf5FDZUnAmKi4yYk6/qB5u1fthYpVpFMtegNyU
+	G2b6lQcJ0vWCmBj3nIljcFTJmTfUqC89W1EZEL5OoUhl19Ki8nRC7w2XSktJCnvnNhVSgas5srU
+	EHoixXQ5ZAQr4YbZsjzg5OotkVBQSKU7Dkki+LWCMexhizyGInlStNT0xLY=
+X-Received: by 2002:a17:907:60ce:b0:c55:8ac5:91d with SMTP id a640c23a62f3a-c59ea80397emr894599466b.15.1798308481794;
+        Sat, 26 Dec 2026 10:08:01 -0800 (PST)
+Received: from shuleo ([2001:1b81:c54:5f00:bce2:67eb:73b0:9925])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43eb7dsm622245166b.9.2026.12.26.10.07.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 10:08:01 -0800 (PST)
+From: Leonid Shutov <leonid.shutov.main@gmail.com>
+To: Marco Ziliani <rylos78@gmail.com>
+Cc: Leonid Shutov <leonid.shutov.main@gmail.com>,
+	Daniel Scally <dan.scally@ideasonboard.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	Chris Simpson <chris@nilk.net>,
+	Tony Garcia <tony@loafecho.com>,
+	Simon Kruse <simon0x+git@proton.me>,
+	"D. Manresa" <dmanresa@gmail.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 0/5] media: i2c: ov5693: Fix mode changes, flips and autosuspend
+Date: Sat, 26 Dec 2026 19:05:06 +0100
+Message-ID: <20261226180506.28338-1-leonid.shutov.main@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261226161653.1428017-1-rylos78@gmail.com>
+References: <20261219-ov5693-fixes-v4-0-3cca570bb90b@gmail.com> <20261222121426.47554-1-leonid.shutov.main@gmail.com> <20261226161653.1428017-1-rylos78@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,64 +106,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-lumia-07-qcom-spm-fixes-v1-1-1c5895d62f9c@gmail.com>
-References: <20261227-lumia-07-qcom-spm-fixes-v1-0-1c5895d62f9c@gmail.com>
-In-Reply-To: <20261227-lumia-07-qcom-spm-fixes-v1-0-1c5895d62f9c@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Bin Kong <0x200kb@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308433; l=1332;
- i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
- bh=21jm3NZAno1rTUZtA1kSj8tT6uLYCAuh6yMnog9YqOc=;
- b=72OvVt70XIeAA780CxwbDdiIXIiW944W+ab4E1EvUJ1mqDNcRizdfDVfxybDHdDFvQhkkQs6T
- K6ms6x6Y8l+Cn5WRwntu6QK1DBkvPN5plyG6U4eDiILoQSBjj4Wb0aO
-X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
- pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
-X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
- auth_id=1779
-X-Original-From: Bin Kong <0x200kb@gmail.com>
-Reply-To: 0x200kb@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Bin Kong <0x200kb@gmail.com>
+Hi Marco,
 
-spm_register_regulator() describes its voltage table via
-rdesc->linear_ranges and leaves rdesc->min_uV and rdesc->uV_step at 0.
-Executing DIV_ROUND_UP(drv->reg_data->init_uV - rdesc->min_uV,
-rdesc->uV_step) immediately triggers a division-by-zero before the next
-statement overwrites drv->volt_sel using
-linear_range_get_selector_high().
+On Sat, 26 Dec 2026, Marco Ziliani wrote:
+> From reading the code, I'd expect the same result without the series: in
+> the binned modes the window isn't shifted, and the registers end up with
+> the same values either way (0x3820 = 0x43 and 0x3821 = 0x1f with both
+> flips). I haven't measured it, though. Could you run that one case
+> without the series, when you have time? If it does stream there, it's a
+> regression and I'll look into it before the next version.
 
-Drop the stale DIV_ROUND_UP() calculation.
+Not a regression: the behaviour is the same with and without the series.
 
-Tested on Nokia Lumia 1020 (MSM8960 SAW2 v1.1 CPU regulator bring-up).
+Same builds as before (v7.3.10 ov5693.c with the linux-surface camera
+patches and the MIPI_CTRL00 write, with and without the series),
+1296x972, each capture started from a suspended sensor, 0x3820/0x3821
+read over I2C while streaming:
 
-Fixes: 6496dba142f4 ("soc: qcom: spm: add support for voltage regulator")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Kong <0x200kb@gmail.com>
----
- drivers/soc/qcom/spm.c | 2 --
- 1 file changed, 2 deletions(-)
+  flips          0x3820/0x3821   without the series  with the series
+  none           0x01 0x19       89/90 with data     89/90 with data
+  hflip + vflip  0x43 0x1f       0 buffers           0 buffers
+  hflip          0x01 0x1f       0 buffers           0 buffers
+  vflip          0x43 0x19       0 buffers           0 buffers
 
-diff --git a/drivers/soc/qcom/spm.c b/drivers/soc/qcom/spm.c
-index 9da52c255..8247ccc33 100644
---- a/drivers/soc/qcom/spm.c
-+++ b/drivers/soc/qcom/spm.c
-@@ -451,8 +451,6 @@ static int spm_register_regulator(struct device *dev, struct spm_driver_data *dr
- 	 * Program initial voltage, otherwise registration will also try
- 	 * setting the voltage, which might result in undervolting the CPU.
- 	 */
--	drv->volt_sel = DIV_ROUND_UP(drv->reg_data->init_uV - rdesc->min_uV,
--				     rdesc->uV_step);
- 	ret = linear_range_get_selector_high(drv->reg_data->range,
- 					     drv->reg_data->init_uV,
- 					     &drv->volt_sel,
+The register values were identical in both builds and match your
+reading. Note that any flip fails at 1296x972 here, not only both: each
+failing capture logs csi2-4 "Frame sync error" and dequeues nothing. I
+ran the both-flips case twice per build, with the same result.
 
--- 
-2.52.1
+As before, the test script was written with help from an AI coding
+assistant; I ran it and checked the results.
 
-
+Regards,
+Leonid
