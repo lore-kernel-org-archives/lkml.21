@@ -1,59 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798287131;
-	b=zH55thKkW2QZGQJc8KQHsJ8Gdsl8yqsYHNArUvi0tknR2odIW640JN6zc3bZE3qjmj2x
-	 jYfbY8tK8gSeRTqpjUSq9u6pT3+sHppmgPkb7nUoLQLT23X/dL1Ln9akc9LByMEbUvxq2
-	 t0tFUojw4e0SXR122id7j67/gd5EowBA/cYGgZtyaVjddyrjxz4pNhBC/wLdFqIES5gMz
-	 X/0vJXCkn3Og6CPsE0k8cKN9lZJ1wnAjW+mzGkdhM6VKGg2x67SSM2FyR21zR7tVk/ywi
-	 kxTcUD1w8MyG+v1T/AJRgVmSJnUWG3+S8/xtDBBUItKsRSL9fiylRq4M2nuamoE8NKQ==
+	t=1798287527;
+	b=mYRHXNaMtXe/cFyVc1V+Q5b2HN+mx6FenqkJhIfMzBq35KhHQkSgQIsfhF1wI4lcjB/6
+	 nuOhDELPKo0npQ6FYugK+nSdBH+P5oVcPFElszXCMcX0CZrQ32d1gn8dyB6i7y//klYJx
+	 dviMgqRH1sonFg5u8IixGCop3DvlVt5Mc0xaRYk1GQ6js7dpS5NooonL9lI70i2jKfLY1
+	 +/nLwsov5zpbscBbu6mWFNO1Ra3jsOY9vlLciSL+fgqqv3/sSAT3ikcYEDRCW4g0dHbp+
+	 FI7o3IoXOh9rbd/WkhNLCKBq1aU1dkLEdGj2yUAbPJMUYSQU71zWWI4UXEHc8wa+gkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798287131;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NPRUeTTxmKBX5n4twqCknZWwsuW9g57d4ZI/fmj2Qjs=;
-	b=H+zkI36glSBLXFJ/CSwPhxJMWzO6UfuG9ixwEsCIII4j4so8eybjACwB2MKmu7WAwm8V
-	 y0bIKP7ie1qqu5vhXoKG1suCmPKGD33T782AaOc8z4ex6E0KzPYv0zzxJCMf/SXHvzKo6
-	 A9rkoj19lFnQbPvvz6lSYtC80LXN6sI2NZFdq5bfUme3voS22AtN6bGfNDa55zGLDq2Fu
-	 1X4VcmYnub8SAtOh7C1XuoZKYeUbyK8EqWp0QaszGetgM/H8YBcExSGHrX0QchSIajKxM
-	 mlvgyxq2yu91IMbZGSHGFLJLgx7A1Fbs4KIGL5kIBqtLbRv4H1ePpAaLGODWHACX81g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798287527;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
+	 Content-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
+	 References;
+	bh=HYA/brmzV3tz6UcDDxMyt1tKc9dnncrrnHVhBV2djlU=;
+	b=x34uQ9UXj3lhMZf+RPUI/92Gm+KtgmHccvFVCOxrCzeUNcf5xJIc3sJxT4OT9LqEfFkz
+	 FuGDN2u0T7S/1frZyHuUQC22rT+u1kjs9THhfJcsmpGMRbSpoS7Lre9ABFul+Ia5Kaiiy
+	 SACKaooirEcGoGcmhGrp0HCs26t2Bcr5Ukvj9tQDuPdvoNU4i6Rkli5fNIqotOBAB8sOH
+	 wMJ7dNcjIVHCqYFpDuuAqBhRXA6uj/HdGEprhU+qCI8ujhPqZj1vE27oCQ7bVe2kkazLb
+	 LnJ6JSBudFlR124BtX2FZ0wxz+O+wv7zgHLelS2JOOz/IJIuwUb9aGR7HBIejBxj6Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hORvacwy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=sn8PSFkr;
+	arc=none smtp.remote-ip=203.254.224.25
+Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B98606A31A;
-	Sat, 26 Dec 2026 12:12:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE06606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EE06606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hORvacwy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C09FC1F000D9;
-	Sat, 26 Dec 2026 12:12:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798287131;
-	bh=NPRUeTTxmKBX5n4twqCknZWwsuW9g57d4ZI/fmj2Qjs=;
-	h=From:To:Cc:Subject:Date;
-	b=hORvacwyuS39lnC74NupgCF1SV2WAgV3+BewTOZPLRDeLMhOYbePOHGUb4TqJNde2
-	 agPwF/tL4kiTHPOKjDUuyq1M1xHcNI8gvJqkYQkBCgK8nyxQf+oo58HK0pWhMki4fu
-	 MeexpA/XGYeZPuLOoO9sDbmZHBQGAeQjcHVS8lfDzAHtEGKfpj2cFGAgeZkbIb7+1k
-	 6a/z65zWqqDqs0EA6Iv7OtT+/AqCc10JmsvDGQ+z4gUiOFNpoQG1ZimXv5a70fAVKI
-	 dU89bZpJ6k6W8UDHXA5mEINwdD4S7NPE/dWtPuyM+3sRUZU+D3pqK8/JA7f+EDphWx
-	 lzSEkVZ/Zbv7g==
-From: Hamza Mahfooz <hamza@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Wei Liu <wei.liu@kernel.org>,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Allen Pais <apais@linux.microsoft.com>,
-	Dexuan Cui <decui@microsoft.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>
-Subject: [GIT PULL] Hyper-V next for 7.5
-Date: Sat, 26 Dec 2026 07:11:30 -0500
-Message-ID: <20261226121130.1869931-1-hamza@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=sn8PSFkr
+Received: from epcas1p4.samsung.com (unknown [182.195.41.48])
+	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261226121836epoutp020c087d388fe97ca2a737b0e732b0dcf6~0zPf7lJi41289212892epoutp029
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 12:18:36 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261226121836epoutp020c087d388fe97ca2a737b0e732b0dcf6~0zPf7lJi41289212892epoutp029
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798287516;
+	bh=HYA/brmzV3tz6UcDDxMyt1tKc9dnncrrnHVhBV2djlU=;
+	h=From:To:Cc:Subject:Date:References:From;
+	b=sn8PSFkrMCpMgG/kdvmWbsY/ujJhb+Rv1/vywd28pbh76lT6of3IFJsHIBpxm+P8c
+	 jdQfwNcBZ8C05qgLYT77Ej66zSmpWyh+Sx07Cuz8n5fkvEOR3xHxPjPJYvj5MHZLVl
+	 prThrIx/AVJLOOkLalFq6bq3keRS0k9FsJTa4gxY=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas1p4.samsung.com (KnoxPortal) with ESMTPS id
+	20261226121835epcas1p412a0c10d20693a310289fc7e98fefede~0zPemTCgZ1381913819epcas1p4f;
+	Sat, 26 Dec 2026 12:18:35 +0000 (GMT)
+Received: from epcas1p3.samsung.com (unknown [182.195.38.190]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jxM8C0JN2z6B9m5; Sat, 26 Dec
+	2026 12:18:35 +0000 (GMT)
+Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
+	epcas1p3.samsung.com (KnoxPortal) with ESMTPA id
+	20261226121834epcas1p3bb7745d5479972c65b1485b63f7f3e60~0zPd-L62D3274132741epcas1p3u;
+	Sat, 26 Dec 2026 12:18:34 +0000 (GMT)
+Received: from sangmoon-ubuntu-400 (unknown [10.253.105.252]) by
+	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261226121834epsmtip1742a399fdb1d034659e69830eccdc5df~0zPd7bkq31967019670epsmtip1Z;
+	Sat, 26 Dec 2026 12:18:34 +0000 (GMT)
+From: Sangmoon Kim <sangmoon.kim@samsung.com>
+To: gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+	johan@kernel.org
+Cc: rostedt@goodmis.org, mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com, hk416.an@samsung.com,
+	soohyung75.lee@samsung.com, sashiko-bot@kernel.org,
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, Sangmoon Kim <sangmoon.kim@samsung.com>
+Subject: [PATCH v3] driver core: add device_shutdown tracepoints
+Date: Sat, 26 Dec 2026 21:18:02 +0900
+Message-ID: <20261226121806.2713670-1-sangmoon.kim@samsung.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,84 +82,139 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261226121834epcas1p3bb7745d5479972c65b1485b63f7f3e60
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+CMS-TYPE: 101P
+cpgsPolicy: CPGSC10-712,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261226121834epcas1p3bb7745d5479972c65b1485b63f7f3e60
+References: <CGME20261226121834epcas1p3bb7745d5479972c65b1485b63f7f3e60@epcas1p3.samsung.com>
 
-Hi Linus,
+Add device_shutdown_start/end tracepoints so that a hang during
+device_shutdown() can be attributed to the device whose shutdown did
+not complete: the last start event without a matching end event
+identifies the device, its driver and its parent.
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+The shutdown phase currently has no ftrace coverage: pm_print_times
+and the existing device_pm_callback_start/end events only cover the
+suspend/resume callbacks. These events mirror device_pm_callback_start/end
+and are consumed the same way: live tracing, or post-mortem analysis
+of a persistent ring buffer (reserve_mem / trace_instance) after a
+soft reset.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+For example, attributing a shutdown hang from a persistent buffer
+after a watchdog reset:
 
-are available in the Git repository at:
+  device_shutdown_start: gpio-keys gpio-14, parent: 10500000.pinctrl
+  device_shutdown_end:   gpio-keys gpio-14
+  device_shutdown_start: foo-driver foo-dev, parent: 10600000.i2c
 
-  ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/hyperv/linux.git tags/hyperv-next-signed-20261226
+Here foo-dev has a start event but no matching end, so the shutdown
+hung there.
 
-for you to fetch changes up to b5bef1bd5ef1193537ad32ed14ed35229e07aa94:
+Signed-off-by: Sangmoon Kim <sangmoon.kim@samsung.com>
+---
+Changes in v3:
+- Mark the parent argument of device_shutdown_start as nullable for
+  BPF, as device_shutdown() passes NULL for root devices.
 
-  MAINTAINERS: Add more Hyper-V maintainers (2026-12-26 06:29:48 -0500)
+Changes in v2:
+- Move the tracepoints inside the device_lock(dev) critical section.
+- Pass the pinned parent pointer to device_shutdown_start instead
+  of re-reading dev->parent.
 
-----------------------------------------------------------------
-hyperv-next for v7.5-rc1
- - Add Arm CCA Realm support for Hyper-V guests (Kameron Carr)
- - Add an MSHV ioctl to scrub partition state (John Starks)
- - Add an MSHV ioctl to get hypervisor system properties (Hamza Mahfooz)
- - Add per-CPU VTL transition statistics to mshv_vtl (Naman Jain)
- - Fix L1VH panics by removing deposited pages from the direct map (Magnus
-   Kulke)
- - Miscellaneous cleanups (Josef Bacik, Mukesh Rathor)
- - Update MAINTAINERS and mailmap (Wei Liu, Roman Kisel)
-----------------------------------------------------------------
-Hamza Mahfooz (1):
-      mshv: add ioctl to get hypervisor system properties
+v2: https://lore.kernel.org/all/20261225112601.1718045-1-sangmoon.kim@samsung.com/
+v1: https://lore.kernel.org/all/20261222105026.10340-1-sangmoon.kim@samsung.com/
 
-John Starks (1):
-      mshv: Add an ioctl to scrub partition state
+ drivers/base/core.c          |  6 ++++++
+ include/trace/events/power.h | 42 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 48 insertions(+)
 
-Josef Bacik (1):
-      mshv_vtl: don't print the raw value of a kuid_t
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index cbe05197d..2cfbfd354 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -33,6 +33,8 @@
+ #include <linux/swiotlb.h>
+ #include <linux/sysfs.h>
+ 
++#include <trace/events/power.h>
++
+ #include "base.h"
+ #include "physical_location.h"
+ #include "power/power.h"
+@@ -4912,6 +4914,8 @@ void device_shutdown(void)
+ 			device_lock(parent);
+ 		device_lock(dev);
+ 
++		trace_device_shutdown_start(dev, parent);
++
+ 		/* Don't allow any more runtime suspends */
+ 		pm_runtime_get_noresume(dev);
+ 		pm_runtime_barrier(dev);
+@@ -4931,6 +4935,8 @@ void device_shutdown(void)
+ 			dev->driver->shutdown(dev);
+ 		}
+ 
++		trace_device_shutdown_end(dev);
++
+ 		device_unlock(dev);
+ 		if (parent)
+ 			device_unlock(parent);
+diff --git a/include/trace/events/power.h b/include/trace/events/power.h
+index 4d17eb307..0d7191281 100644
+--- a/include/trace/events/power.h
++++ b/include/trace/events/power.h
+@@ -264,6 +264,48 @@ TRACE_EVENT(device_pm_callback_end,
+ );
+ #endif
+ 
++TRACE_EVENT(device_shutdown_start,
++
++	TP_PROTO(struct device *dev, struct device *parent__nullable),
++
++	TP_ARGS(dev, parent__nullable),
++
++	TP_STRUCT__entry(
++		__string(device, dev_name(dev))
++		__string(driver, dev_driver_string(dev))
++		__string(parent, parent__nullable ? dev_name(parent__nullable) : "none")
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__assign_str(driver);
++		__assign_str(parent);
++	),
++
++	TP_printk("%s %s, parent: %s",
++		__get_str(driver), __get_str(device), __get_str(parent))
++);
++
++TRACE_EVENT(device_shutdown_end,
++
++	TP_PROTO(struct device *dev),
++
++	TP_ARGS(dev),
++
++	TP_STRUCT__entry(
++		__string(device, dev_name(dev))
++		__string(driver, dev_driver_string(dev))
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__assign_str(driver);
++	),
++
++	TP_printk("%s %s",
++		__get_str(driver), __get_str(device))
++);
++
+ TRACE_EVENT(suspend_resume,
+ 
+ 	TP_PROTO(const char *action, int val, bool start),
+-- 
+2.55.0
 
-Kameron Carr (6):
-      arm64: rsi: Add RSI host call structure and helper function
-      arm64: hyperv: Detect Hyper-V via RSI host call in CCA Realms
-      arm64: hyperv: Add per-CPU RSI host call infrastructure for CCA Realms
-      Drivers: hv: Mark shared memory as decrypted for CCA Realms
-      arm64: hyperv: Route hypercalls through RSI host call in CCA Realms
-      arm64: hyperv: Implement hv_is_isolation_supported() for CCA Realms
-
-Magnus Kulke (1):
-      mshv: remove deposited pages from direct map
-
-Mukesh R (1):
-      mshv: Change parameter passing to hv_call_create_partition()
-
-Naman Jain (1):
-      mshv_vtl: Add a per-CPU transition statistics ioctl
-
-Roman Kisel (1):
-      mailmap: add entry for Roman Kisel
-
-Wei Liu (1):
-      MAINTAINERS: Add more Hyper-V maintainers
-
- .mailmap                               |   1 +
- Documentation/virt/hyperv/index.rst    |   1 +
- Documentation/virt/hyperv/mshv-vtl.rst | 106 ++++++++++++++++++++++
- MAINTAINERS                            |   6 +-
- arch/arm64/hyperv/hv_core.c            | 155 +++++++++++++++++++++++++--------
- arch/arm64/hyperv/mshyperv.c           |  62 ++++++++++++-
- arch/arm64/include/asm/mshyperv.h      |   4 +
- drivers/hv/hv_common.c                 |  17 +++-
- drivers/hv/hv_proc.c                   | 112 ++++++++++++++++++++++--
- drivers/hv/mshv_root.h                 |   6 +-
- drivers/hv/mshv_root_hv_call.c         |  56 ++++++++++--
- drivers/hv/mshv_root_main.c            | 105 +++++++++++++++++++++-
- drivers/hv/mshv_trace.h                |  17 ++++
- drivers/hv/mshv_vtl_main.c             |  79 ++++++++++++++++-
- include/asm-generic/mshyperv.h         |   5 ++
- include/hyperv/hvgdk_mini.h            |   1 +
- include/hyperv/hvhdk.h                 |   4 +
- include/hyperv/hvhdk_mini.h            |   1 +
- include/linux/arm-rsi-cmds.h           |  22 +++++
- include/linux/arm-smccc-rsi.h          |   7 ++
- include/uapi/linux/mshv.h              |  76 ++++++++++++++++
- 21 files changed, 780 insertions(+), 63 deletions(-)
- create mode 100644 Documentation/virt/hyperv/mshv-vtl.rst
