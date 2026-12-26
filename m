@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798285660;
-	b=tWZylVsoHl40spq0PIb14Uir+Dw9Jtp2Lj1eeqEX/1LD5Y+0Z3UZQKcSeajBdVJjJKyA
-	 VP1r5RgCcRjEDA5tQ8u7lxVL/DtqEZc9e1N0CgVzs0VNbBx3vA/h9+wVJyYaDjSHoL3S+
-	 9lFXVhQHp3ovMF2ReoBMG268Cjvsc6IB/IALavOJeqD5rNgc+om+cgDGEPIdSRcSbKVkT
-	 tKn2fgBEnQW7BtL5XkRNQ9qGPc3YBVujFHZCZrAhdL7zqsS+17SFyYWLMF+o68Ot1FBUs
-	 I8sQa4XfTIqaGM/g2mZKqKFMLjkwfH2rVEbX5TP8wioST3x3iyKj7lUghKLIZic01aQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798285660;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=X8Y4h1RbooDYo9WPlA7eiW0Dhonz5nLyHfkjNoC4GOg=;
-	b=AKQ+VZDtHUl2rEnF4n92jKf7Yu4aIxri05Nro1drgOQteXOw8toa3FcXGXnnNwDdyKtX
-	 8AQVMZNTqnTTWZa8Zk8G14C6DdcwF4FeVYDAxlO1if2WNAyAhXdFQHnY9AD7iUAyk01w0
-	 AehUKXTqURj3iG+aJEOWb+aZahwUOvkZacSNhJKz1CVRwWE3dDpbRVqD9NKIR9QJ+y1Ye
-	 WvsGhuBv2eWmTx3JSzzhh2n+O/bZTenzLXqpWAT7odRXqYoGM/OXn0JVhMnrI+gdrq6C3
-	 S5DbXb+Ifl4CEYzLo+drgPbzykljH+9p1K915TuvdWjTEWe4NB0CXeYxw0Bcg6FjpfA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wiVT77x+;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798285661;
+	b=BnUxHP5NXR8p2uuQJ7Fw4iqoJgt2L30gtzTyOFt0451BDYujGXuNFwYvHmc9/RdsaXL4
+	 5ps4gUcQbxOa0vV9FkFDTPNQOsSEKP/2gxeejtbuE2rrwu6kwqjeTMrka8FaKJeSp/QXy
+	 HFd/Z6kVK8LaWsXiNpBT0b6ppxOMOpIWD13oFf4Nd3Q6c1LySak4q+XGcOYJ28y0Ds/jg
+	 2E0/SMOQUw7zSTHvLiXGRrfiQb2mUPQzsuCOqneYGRb119WPTKTOGsxXtMxg8GdECECr0
+	 S7NLbQ6lIDxpXRurMJeaUTmDtYzLW87fH1NWOFCGhRJvsc9gkjt1Divj8YiCqMU8GSw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798285661;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sGM3euscoIzgug8Q4fcAQyMWTZFKQyAZ37X6CJtcsN0=;
+	b=gaepRIq4dFYYD+BNU4XF2YXUOBgzymPz06u5Y35B2T3j+mwEI/ol/MpKRt3c8U13q29Q
+	 rantdISyjnB2HEUlCIg/xCRMgPYnqJzTp25mLowumV6nLFs6VjJgqu9R/kBES4FRYBkBJ
+	 aV74au+R14jmGF93sOx1xiehfHT33RayJbCjx4fDkE8mU3Vss7vYeMMj6e3B9FfVuQL1d
+	 HFYlRc2fel9+kXeUQdq4vcGja+GaXhL+qLTGYHRt9IWmggC4IZE1a0RioGxV/4bqkQgBh
+	 FSTDIOl2GSJcdOqWVhPb9ud/hV2J0+1nwccUa6IyYg4Y9IJ49uVba/+ysMQTUwPnMrw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTYkUWn0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D05D6606A32A;
+	Sat, 26 Dec 2026 11:47:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WTYkUWn0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798285661;
+	b=anBR7430xTAbIjVqCdg7IDrr1eupMX5tCX7Cbt2/EAPJ3cnqf4w/WSwyXc1DVR//m7Fd
+	 o8jnm43S5EMoVq/raVux5C5taIjPahK8fVhBspVNudBrfEXHSb4sWgKKwbZ6LeoT9vwFe
+	 eGLZb+RT1nQtbk4fxVZm9DRO7Ga0L7/vJvg0c0S4JELFV4x7FtBuu5/Zl14527oQBz3YL
+	 YXGFxtUXGmz5wNSkx4hg5M27eC5q8PBbRpcHn87IwrdqxjwVcqq/bbnjVBbOqkJ6+jJ6V
+	 4rCMWYAF6RxcBnG57hwEnWZ6+o/cRW98OuhfEpqP+nXxq4ny/O2G18INw9Uy4kKSQKw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798285661;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sGM3euscoIzgug8Q4fcAQyMWTZFKQyAZ37X6CJtcsN0=;
+	b=rNGfixijDAaCAliKXsLjziOMi8UYs9aRMmwJmBSAhEKAiE8/iomuo2oyWGpnyS28VoPI
+	 Rv+6iDEucKd5BL/LcI7ysVNXu8eYJC/t73ATbGjQ8ubmLprCKTKZi5TaKPUHLtcH72hDw
+	 rzGQeA+3bWziudcaQ2n74dK13LPx5yX9j34xiXwtHNr+wGROwqkgMxPGz4SXCt9mMOzB/
+	 FLtO5M7v+DLvLbJbt7NEagmaHmIrMAo5xpWFiDUccnFfYKNFfAzy192zPjn22ptZ7Ocyw
+	 ioxEwNqifL3tpBOLi3XCup7qr4nLcOYPXobjQShZc4xrI1pkQAYWS36BFk77oUWn0/g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3635606A326
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:47:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3635606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wiVT77x+
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso3603413f8f.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 03:47:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798285658; x=1798890458; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=X8Y4h1RbooDYo9WPlA7eiW0Dhonz5nLyHfkjNoC4GOg=;
-        b=wiVT77x+LXXCbmhZ/SRlJH674DB4vRGDPhzGDMLsQVOWR0Xw/MfghXQFDDEygVud2t
-         FolZaelUN+0HMbOjcUIzj/DEc3WPJk6+VPkDfPmy+T2ns9fN3PsytF0uaq7KYDBijHH7
-         xwrfSDsZigZ9WUULCHMeWihSwK4zDziQ60aivOq/m5vFBwSOtR/gJyu2i0xfdWbbS9NN
-         8CSZ2m5+U/WZiChOF6eyRrpj6lFMZd5Ov6N0DC9vFUJ7P+03ZB9MINWfR6p10o03Lxet
-         FHnVWCbL5Ul6APx73VUwLg5rp/WupQYfgHfHhbALkBJFKtmsBqOTF2soHIGCVnrTNpKT
-         0Jwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798285658; x=1798890458;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X8Y4h1RbooDYo9WPlA7eiW0Dhonz5nLyHfkjNoC4GOg=;
-        b=tspHjZteI1/ZFKoBhOXxjsdZYVemKT8j7A7rcyGoC3MW8iQaJN4/Q/RkrJWts3Hwqm
-         5HfzUmsNN//1lEcnkpV+HiOdsA1skYu2QLQoIi5yfvt9fGzhJTyyg/iPxAEmHZca+Y8L
-         5KdH1EXut1bSUZqtJPOENYhUHht25juIA02GEYcqxltj/WhsBt5jUMh/88AmP87hnAkG
-         aDjUKK6aGluTeENzJxUIFl/pkflMbxY4ZF4QAPDJHibr+eqzyfc0G9B4fGUwZh8FLG3L
-         TNucyDD/14qN9bz/4OheT5QmmyNBPHySSo16skmGb1nNotfvdD0+AGWgkQkE1op7GABw
-         UKgA==
-X-Forwarded-Encrypted: i=1; AL+hErF2CAAo1dDxSd4VIEk+iYhIn5XAGWCptVggPWJRaee3k+rwrnRVS9OyXiEE61/hDXwUUjG+gzRG1wRL+4A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFWNe0iuv0YvsP9ru42YXtGSyjpO+QytLlae9r4Ng/G0bTydDbG
-	Ry+SlvD7xZsrSfV2ix1Of/j7o2+9OebbiNEnhTT0UyBPVQu5NyUhjBDr
-X-Gm-Gg: AZFdTZcEqgsvQDX8IFES8RHQxiV97y0Kp2Z4LgyI0GOI1kCHL7WXWYS0CS5chyI1rGI
-	pQw/YAVC5XrIihFbq1ZW7+LuaVe/ROHrGsxoHkEpOIPmdTl4bh0ZhwP51sH3uwp9mB3qlqJwpmA
-	8eYvJdO3r3r6y3V8UoG0bW06dI++eqjHP+bqMopePfklN3nkUlzCYnaa1sTDZPiHAU55/pduJlg
-	W0YTuSlfVZ1stkeviHWr/FZ1SMtMBHmhI+saa10B6xoxhTsEqaQ5+0RJQ65MpFleV/CwXs2PXEZ
-	TxNQpXJsRd18uy8wsFyGiB3V3ADnK8JmIE9sg0Uf3L/VZmYG8ZybpynEjQ4cdRL56A29Dxin8n5
-	8CETSMyVI28wypJsD4sBTx8od1hsBvO/jPP6HSB1ipvxjaOH9QC8jGMv3gueQvFKtACFSrx6xGc
-	NukGW84pLaAFuFyzWbM2CgJnBXiCBcBJVPkCs8cETlNTFOmFgrsQ70hMmyhPfc6dBIP+mgHUwak
-	9Rg6Fx4b3hqc3bvTJpBqg0HbYyOfUpeKbK+ijgzpORknO8iYQnIW0Hz8yROxQEULEu4wG3vhwfq
-	q9ZYR53ebjxX+0a60Q4XpWVVtTJc7a6q3Lb9b8LNp3d6YAh41lUZ
-X-Received: by 2002:a05:6000:18a5:b0:4f1:5df5:4fa2 with SMTP id ffacd0b85a97d-4f15df55228mr5297137f8f.5.1798285657951;
-        Sat, 26 Dec 2026 03:47:37 -0800 (PST)
-Received: from fedora ([105.164.155.177])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm21317702f8f.29.2026.12.26.03.47.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 03:47:37 -0800 (PST)
-From: Bramuel Barack <bramwelbarack89@gmail.com>
-To: Petr Mladek <pmladek@suse.com>,
-	John Ogness <john.ogness@linutronix.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bramuel Barack <bramwelbarack89@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: [PATCH v2] printk/nbcon: Touch watchdogs in atomic flush
-Date: Sat, 26 Dec 2026 14:46:54 +0300
-Message-ID: <20261226114655.53118-1-bramwelbarack89@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261220182422.29287-1-bramwelbarack89@gmail.com>
-References: <20261220182422.29287-1-bramwelbarack89@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1315B1F000DC;
+	Sat, 26 Dec 2026 11:47:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798285661;
+	bh=sGM3euscoIzgug8Q4fcAQyMWTZFKQyAZ37X6CJtcsN0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=WTYkUWn0eYCZPxzy/IQa9T2Wxb/q7bBicizY7n2ZmTvkoTG4bB+NMaoKpqP20GfNK
+	 6WD+UDduO+NGpHixkAKAwibL3fXRM02dLRUkQyJLz1+jLRKTMVTM5qP34EbJmQWXuv
+	 SB6tp/0W/Ke/SUs8xh6altaGpu/JZog75i6Mtokszs5mX8JFD0UpJnm4DWPDS2i/54
+	 0fKMNREiIaFTzzl+zxsgNtfhtwcQhnxUijFWiD0yhedXfZGf8r/hJre0gClYtJCzlx
+	 aEvENgzg/KNzveyq9czHtgqifoX/yHT/7g/oIeZKBZfAAD3tkJbfgRdlMO8G7U63Oo
+	 dvnBG+d9AXl7g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 93B8C57BE6;
+	Sat, 26 Dec 2026 11:47:40 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Sat, 26 Dec 2026 11:47:40 +0000
+Subject: [PATCH] scsi: ufs: exynos: Access HCI registers only while
+ core_clk is enabled
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,87 +83,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-scsi-ufs-exynos-clk-order-v1-1-9bb8213f1551@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NWw6CMBQFt0L67U1oqbRhK4aPPm61KlR7wWAIe
+ 7eKn5PMmbMywhyRWFetLOMrUkxjAX6omLuY8YwQfWEmatFyIVogRxHmQIDLe0wE7n6DlD1mQC6
+ VboLRXnFW9o+MIS6/9qnfmWZ7RTd9g38j43Mup9OuMWsIwaVhiFNX1U5Yp1CpoI0s70ffetMoU
+ 0tdKKDyXloUkvXb9gF7A8FNyQAAAA==
+X-Change-ID: 20261226-scsi-ufs-exynos-clk-order-e14783fa8d71
+To: alim.akhtar@samsung.com, James.Bottomley@HansenPartnership.com, 
+ peter.griffin@linaro.org, mkp@kernel.org
+Cc: linux-kernel@vger.kernel.org, bvanassche@acm.org, 
+ linux-scsi@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+ stanleyjhu@google.com, beanhuo@micron.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285659; l=3342;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=8fEqYdyB7wChchyjrICxrgHmpWzcxG0tWPe84G9ZVR8=;
+ b=vo6jv6dDbPUzCvCzKI8VBVG7rzVOlxtrMXXuTgL38rTO22OzXhJLUCqPfYhOhB3VE7o6ZCe4j
+ /NLR9pB1POJAT1zTJEeU8UevdniwKEYAPyl8daOigbRYIeCPaj14aBg
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Reply-To: jiangtianyou189@gmail.com
+Content-Transfer-Encoding: 7bit
 
-In emergency context, such as WARN(), nbcon flushes pending records
-synchronously via ->write_atomic() with preemption disabled and IRQs
-potentially masked for the entire backlog. On slow serial consoles,
-busy-waiting for each character while flushing a large backlog can
-outlast the hard lockup threshold and trigger a false lockup report
-or panic.
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Commit 687b9af7fc3f ("serial: amba-pl011: touch the watchdogs in
-write_atomic()") addressed this for pl011 by calling
-touch_nmi_watchdog() at the end of write_atomic(). Move the
-touch_nmi_watchdog() call into generic nbcon_emit_next_record() right
-after ->write_atomic() so all current and future nbcon atomic consoles
-are covered automatically, and drop the now-redundant call from
-amba-pl011.
+ufshcd_setup_clocks() invokes ufshcd_vops_setup_clocks(..., PRE_CHANGE)
+before enabling clocks on power-up and POST_CHANGE after disabling
+clocks on power-down. exynos_ufs_setup_clocks() currently touches
+vs_hci MMIO registers (HCI_CLKSTOP_CTRL 0xb0 and HCI_MISC 0xb4) during
+on/PRE_CHANGE and !on/POST_CHANGE, i.e., while core_clk is gated off.
 
-Suggested-by: John Ogness <john.ogness@linutronix.de>
-Signed-off-by: Bramuel Barack <bramwelbarack89@gmail.com>
+On platforms such as gs101 where the UFS clocks are marked
+CLK_IS_CRITICAL, the unclocked accesses are masked. On Exynos7,
+ACLK_UFS20_LINK and SCLK_UFSUNIPRO20_USER are real hardware gates, so
+unclocked HCI MMIO can hang or fault. Peer drivers (ufs-mediatek and
+ufs-qcom) and Samsung's universal7420 vendor driver all run HCI
+register updates while the core clock is enabled.
+
+Switch exynos_ufs_setup_clocks() to on/POST_CHANGE and !on/PRE_CHANGE,
+update the direct call in exynos_ufs_pre_link() to POST_CHANGE, and
+guard the callback with exynos_ufs_core_clk_enabled() so remove/error
+cleanup after a failed resume from runtime suspend does not touch
+unclocked HCI registers.
+
+Fixes: 55f4b1f73631 ("scsi: ufs: ufs-exynos: Add UFS host support for Exynos SoCs")
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
-Changes in v2:
-- Move touch_nmi_watchdog() into generic nbcon_emit_next_record() instead
-  of patching individual serial drivers (suggested by John Ogness).
-- Drop the now-redundant touch_nmi_watchdog() call from amba-pl011.c.
-- Link to v1: https://lore.kernel.org/all/20261220182422.29287-1-bramwelbarack89@gmail.com/
+scsi: ufs: exynos: Access HCI registers only while core_clk is enabled
+---
+ drivers/ufs/host/ufs-exynos.c | 25 +++++++++++++++++++++----
+ 1 file changed, 21 insertions(+), 4 deletions(-)
 
- drivers/tty/serial/amba-pl011.c | 4 ----
- kernel/printk/nbcon.c           | 7 +++++--
- 2 files changed, 5 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/tty/serial/amba-pl011.c b/drivers/tty/serial/amba-pl011.c
-index cb39186179d8..9e597a836207 100644
---- a/drivers/tty/serial/amba-pl011.c
-+++ b/drivers/tty/serial/amba-pl011.c
-@@ -41,7 +41,6 @@
- #include <linux/sizes.h>
- #include <linux/io.h>
- #include <linux/acpi.h>
--#include <linux/nmi.h>
- 
- #define UART_NR			14
- 
-@@ -2826,9 +2825,6 @@ pl011_console_write_atomic(struct console *co, struct nbcon_write_context *wctxt
- 		pl011_write(old_cr, uap, REG_CR);
- 
- 	nbcon_exit_unsafe(wctxt);
--
--	/* An atomic flush may print a long backlog with IRQs disabled. */
--	touch_nmi_watchdog();
+diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
+index 265e014..56e81ae 100644
+--- a/drivers/ufs/host/ufs-exynos.c
++++ b/drivers/ufs/host/ufs-exynos.c
+@@ -1108,19 +1108,36 @@ static void exynos_ufs_config_intr(struct exynos_ufs *ufs, u32 errs, u8 index)
+ 	}
  }
  
- static void
-diff --git a/kernel/printk/nbcon.c b/kernel/printk/nbcon.c
-index 5f8afaca8866..a6a4e6ca738d 100644
---- a/kernel/printk/nbcon.c
-+++ b/kernel/printk/nbcon.c
-@@ -13,6 +13,7 @@
- #include <linux/kdb.h>
- #include <linux/kthread.h>
- #include <linux/minmax.h>
-+#include <linux/nmi.h>
- #include <linux/panic.h>
- #include <linux/percpu.h>
- #include <linux/preempt.h>
-@@ -1064,10 +1065,12 @@ static bool nbcon_emit_next_record(struct nbcon_write_context *wctxt, bool use_a
- 
- 	wctxt_load_execution_ctx(wctxt, &pmsg);
- 
--	if (use_atomic)
-+	if (use_atomic) {
- 		con->write_atomic(con, wctxt);
--	else
-+		touch_nmi_watchdog();
-+	} else {
- 		con->write_thread(con, wctxt);
++static bool exynos_ufs_core_clk_enabled(struct ufs_hba *hba)
++{
++	struct ufs_clk_info *clki;
++
++	list_for_each_entry(clki, &hba->clk_list_head, list) {
++		if (!strcmp(clki->name, "core_clk"))
++			return clki->enabled;
 +	}
++
++	return false;
++}
++
+ static int exynos_ufs_setup_clocks(struct ufs_hba *hba, bool on,
+ 				   enum ufs_notify_change_status status)
+ {
+ 	struct exynos_ufs *ufs = ufshcd_get_variant(hba);
  
- 	if (!wctxt->outbuf) {
- 		/*
+-	if (!ufs)
++	/*
++	 * Remove/error cleanup can call setup_clocks(false) after runtime
++	 * suspend already disabled core_clk.
++	 */
++	if (!ufs || !exynos_ufs_core_clk_enabled(hba))
+ 		return 0;
+ 
+-	if (on && status == PRE_CHANGE) {
++	/* HCI registers are accessible only while core_clk is enabled. */
++	if (on && status == POST_CHANGE) {
+ 		if (ufs->opts & EXYNOS_UFS_OPT_BROKEN_AUTO_CLK_CTRL)
+ 			exynos_ufs_disable_auto_ctrl_hcc(ufs);
+ 		exynos_ufs_ungate_clks(ufs);
+-	} else if (!on && status == POST_CHANGE) {
++	} else if (!on && status == PRE_CHANGE) {
+ 		exynos_ufs_gate_clks(ufs);
+ 		if (ufs->opts & EXYNOS_UFS_OPT_BROKEN_AUTO_CLK_CTRL)
+ 			exynos_ufs_enable_auto_ctrl_hcc(ufs);
+@@ -1139,7 +1156,7 @@ static int exynos_ufs_pre_link(struct ufs_hba *hba)
+ 	exynos_ufs_config_intr(ufs, DFES_DEF_L4_ERRS, UNIPRO_L4);
+ 	exynos_ufs_set_unipro_pclk_div(ufs);
+ 
+-	exynos_ufs_setup_clocks(hba, true, PRE_CHANGE);
++	exynos_ufs_setup_clocks(hba, true, POST_CHANGE);
+ 
+ 	/* unipro */
+ 	exynos_ufs_config_unipro(ufs);
 
-base-commit: 872dff658024d3f51937dc9936755a66aac1237d
--- 
-2.56.1
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261226-scsi-ufs-exynos-clk-order-e14783fa8d71
+
+Best regards,
+--  
+Jiang Tianyou <jiangtianyou189@gmail.com>
+
 
