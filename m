@@ -1,58 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798314278;
-	b=nGfsn/jqeN0N5C+PKLqGq2aSG5cgOJSgGwILN9cNLYTuW25/svliMUHA2drZ3IozJPxu
-	 wkKmvirr4npqf7X7s0cqbeaAvaNFXP4zYEReJ4/Po+aag6dpBlwc21WFDGCvcGgE5js7o
-	 VUKjSu97nboJBouQBGa1uvfi9t54ZZLT0qsCcWngKsOGf1C8WByc3UXzbepOIAGV66Fn9
-	 ApbkLA0wteovUVZjMaia3oHI1/D0Gy+ahiS+6qv+8YGDa+e4tT1Pl/PvU3t3oIIdFFNwU
-	 dvmO9L2WC03nsmGYSNK4Qo6BdGR8ED7hM/f0piDNtWye7fjUpHFw40iShxeEODSWdjQ==
+	t=1798314609;
+	b=QpN9PST1KC1yMOSsvQTz6ppokdK50qTU7Wn+kmqX+g/vGd5RZWyVIUyPZtdaSuUQEYC/
+	 305Qfk/BbGR28Nv0fsjmZFLxP32XwcLn1cAwQLZn4ax/LZzUpWYapRNfmsjAHLSJ0jqbW
+	 Tt9FRo4+OBZu+iNHGVow450qyUfMxxB45b8Piytgj92W4GDQyuiAzQsNv9gRUR7C0vKQg
+	 cdixPeQjpQ3vW9fn7+vQxgh8ElqxSzOc6QM9pCcufzpYL7gnCgkIzAWzTf9XfDxmdDWXm
+	 SBzrTnTcdkv4ezLTIZ6ULQ5xxVQPXcoKAhNwvjeUWsvSSUE6tMrkBhzBz3TWaxCfMPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798314278;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cGG295pA1+sozGXfdd1uvtgTN8LWIg9zOI9RNCUHJXE=;
-	b=epPiPYNZJ5jawX+RPF8PvMEX8M/jouMuG+mfdAGt4tlsnJkT4h+pCbif3yBh5n/QfXvV
-	 OBJT/QHPims/bLySRhVg2iTOiAZFH32aPqHiPKLGtUAUSXkNfFFXu1YIEaBosNjr9zDPB
-	 rNfhaj4AC8r2uwC4nyVK0EzUcSd8gPIrgpPub8OaLV+LzagAI3TusYLckq+/EpBZ+VHQ+
-	 XkrmE92SaomR9MHRF/ajDtG/PZq+zTQ83dadiueSBT2RURem5gjmSsVlYhB8PKHFZafLj
-	 /byGl7e7axgPueYZDyFpzBU2bw9RKIzdo3v8FQSPnqopHhCx07a/MD4VDL7wtMfNyTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798314609;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=Bz37bnPReA4szoi/SDmQPXqLPRwzIFjpLI0sMSzJIFs=;
+	b=sgBcy0ciVNloHJzNsl+B99rN9xZuyfpqp5HaqMkd83FEx8DKE/AYN1EjDFRG80G/0DDj
+	 iCvf6ZqhEud0s/eyOfqyBE7Iq0o+KH1O4UyDSpkMLKc+DCyT38kWvrygQgqtyayw2szo9
+	 uhsOpChpcRJ2D6xiHZgs6uq0FKvhmcabLo4v6Wryb77oqHI0cwBLgmfJwESNJI7SqJ9rw
+	 jOpVBQdSDF93fU1KXrOCdgkcCf7HEv9Zin76R8I3WZ9G+G43IDJYT07JnuumIsCSnpBkg
+	 7Cp/rrU/6kfNBvltVwDpxx9VAWI2/DB1h5QKGceg9dR8kKXcl1EHXah+1Lc5S2T80nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b="npZjIT/L";
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 41F54606A31A;
-	Sat, 26 Dec 2026 19:44:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41F54606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBSglFt6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 050F8606A31A;
+	Sat, 26 Dec 2026 19:50:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=npZjIT/L
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 1566BC8FFF; Sun, 27 Dec 2026 04:44:35 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798314276;
-	bh=NAYPwkz5LveVgCZvvZnvIlj1PovvpfvaST+hkZZPsDI=;
-	h=From:To:Cc:Subject:Date:From;
-	b=npZjIT/LvRJToPmwKByb3QpCpaBamFdH3PKnhD+GRw8E46ixvjW4erY+vcJKmkV/7
-	 +LneU574NEPWznTQ06FU8wQy2URwmVvdb+2mviVFNOOfrC3kEaVuRgiLaOJsF36zPp
-	 g8sefJFTXoYUAJ8sPIEUXVVHFwJFnP+7Eiz6gmb1Ye/UmUHZ++8+Hpt8k41k6N8fGW
-	 BEpCD4MIedvKQteh66QuXrNNy0Rdesl3WiHWcvXnlxJR5/AFIT8GhzCJh5s1P1rZHc
-	 3biE9zDUzBUqIkJaDFaZJhKCqLytF3fWEJFY5EgvoqFhiFbPdHPBlzz0/UoDWWTiKV
-	 iyQK86G8Wk+yQ==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Ni Xiao <nixiao@fygo.io>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH] md/raid5: don't skip the recovery of blocks that were
- reshaped
-Message-ID: <20261227-md-raid5-expanded-1@snowrabbit.org>
-Date: Sun, 27 Dec 2026 04:44:34 +0900
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kBSglFt6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17551F000D9;
+	Sat, 26 Dec 2026 19:50:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798314608;
+	bh=Bz37bnPReA4szoi/SDmQPXqLPRwzIFjpLI0sMSzJIFs=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=kBSglFt6LiCeQR3ca8+9X6tSQk/to1s+bRjG0dUK8e0NsPbSQCh8YB7jUVxouhNVY
+	 s0GZDHWgGXh59U6GFQP4DUkmBHWffvxuUayyTMxGLYkoR3JSgCeR2K7IHdQKzecqfq
+	 dQqTcr4oCZfwv7u5rB4hz2jxLL3Qh0764OHmeqaYy/eT/ziX9qV4C7buvBLzN84jvI
+	 JvlRCTsK0Oj7N0VSbuBjDAtMh78HCu8dZaRYJHXKBqUgt92a4c47+aANm0Eg11ojx/
+	 Bn9XRiKc2z86grHfcRYzwHhsgdV1RSGvs5voX5qvGxbEZk61U2idd3Sd0l3j6uRGbJ
+	 aGmYyroaXpqIQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C7139253DF;
+	Sat, 26 Dec 2026 19:50:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,52 +53,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] MAINTAINERS: xen-netback: update maintainers
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179831460754.1012555.16917491831878854372.git-patchwork-notify@kernel.org>
+Date: Sat, 26 Dec 2026 19:50:07 +0000
+References: <20261224072918.146125-1-chunjie.zhu@citrix.com>
+In-Reply-To: <20261224072918.146125-1-chunjie.zhu@citrix.com>
+To: Chunjie Zhu <chunjie.zhu@citrix.com>
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ xen-devel@lists.xenproject.org, jgross@suse.com, jbeulich@aol.com,
+ sstabellini@kernel.org, wei.liu@kernel.org, paul@xen.org,
+ linux-kernel@vger.kernel.org
 
-R5_Expanded is set on the blocks of a destination stripe, and stays set
-as long as the stripe is in the cache.  analyse_stripe() takes a block
-with R5_Expanded and R5_UPTODATE as in sync, whatever recovery_offset of
-the device says.
+Hello:
 
-That is right while the reshape runs.  When a member fails after it and
-a spare takes its place, the recovery finds the same stripes in the
-cache, believes that the spare has the data already, and does not write
-it.  The spare is then in sync, but has old data in these blocks.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-Reducing a RAID5 from 5 to 4 devices leaves the removed device as a
-spare, and failing a member after that gave wrong data every time.
+On Thu, 24 Dec 2026 15:29:18 +0800 you wrote:
+> From: Chunjie Zhu <chunjie.zhu@citrix.com>
+> 
+> Wei Liu and Paul Durrant are listed as maintainers of the Xen network
+> backend driver, but neither of them is active on it any more:
+> 
+> - Wei Liu confirmed by private email that he no longer works on
+>   xen-netback and agreed to be removed.
+> 
+> [...]
 
-A recovery never runs together with a reshape, so ignore the flag when
-the stripe is syncing.
+Here is the summary with links:
+  - [net,v2] MAINTAINERS: xen-netback: update maintainers
+    https://git.kernel.org/netdev/net/c/4fce9bc1ad26
 
-Fixes: 30d7a4836847 ("md/raid5: ensure correct assessment of drives during degraded reshape.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
- drivers/md/raid5.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 29d4f57e..f988e2c9 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -4838,11 +4838,13 @@ static void analyse_stripe(struct stripe_head *sh, struct stripe_head_state *s)
- 			    !test_bit(MD_RECOVERY_LAZY_RECOVER,
- 				      &conf->mddev->recovery))
- 				set_bit(R5_Insync, &dev->flags);
--		} else if (test_bit(R5_UPTODATE, &dev->flags) &&
--			 test_bit(R5_Expanded, &dev->flags))
-+		} else if (!test_bit(STRIPE_SYNCING, &sh->state) &&
-+			   test_bit(R5_UPTODATE, &dev->flags) &&
-+			   test_bit(R5_Expanded, &dev->flags))
- 			/* If we've reshaped into here, we assume it is Insync.
- 			 * We will shortly update recovery_offset to make
--			 * it official.
-+			 * it official.  When syncing, the flag is left over
-+			 * from an earlier reshape and says nothing.
- 			 */
- 			set_bit(R5_Insync, &dev->flags);
- 
+You are awesome, thank you!
 -- 
-2.54.0 (Apple Git-157)
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
