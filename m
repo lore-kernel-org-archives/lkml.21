@@ -1,103 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798307498;
-	b=MbZcPbhAECBnjlr7nInhSKEAYbPKFRSJfqIw4gl7nPKzUDF7ZtunYrq5xUe9b2/1qVqP
-	 aEoTJFVWIHKp90gd8/lCVDkGBN3sdj26ta/vqTa04jAuBxdgIY/DMSSAVGHHV3LJjlewS
-	 +p1AIXp+5l1wNHEIBTA+twpLJnX4CWdoBjE5r/qoA7cEtRzw8uijj/VNTfP/pcirCIZUE
-	 zNv1N/N0WUFAbnA0d6maP06WAa3wzzyrDOM2kRNd0bBHwV3DbOOtANML3fW+sXE+GwNAu
-	 NYxq6gviiwFQU+xnt36auEeBYe2b9E+ybeFFcAc2vovMQipxNQNn8Yi3ex8fp+X+zwg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798307498;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798307502;
+	b=Vz+7IMIXnD0r9PR52S576dH6sRt6qJ0HM89jfsoGsakEz/JkJ+W2K9u+nsVEgKH6vvlo
+	 hefLDIFKrs5YVGp8jrC3hvJ5JrgQAfRHSNNO60UHE2waPFtjH+QYMkORvLpkco7BHhNST
+	 s8sTI/cpUDFtcLCZGxTA4SwPKHfQ69te22uExuy4Zg+MV0T6eX/DnOQdVXzkWbB9vTQyJ
+	 yCuI6Zm2QqlFTfnWYvJjEFTsZlsDMk9cbJ6PMirB5xIZq5vqzDNJCREQCmC1ivnJmI/sQ
+	 O2qagOLHj7jgXxIR92b6X13TK9cCzpJEDe73kv/s6ZEQtecwVsA64NV0lJNSIdHf/vg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798307502;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pAAw1PdUtox01b5BDqQ430wJhdiPWosFnDmgsIF+CrA=;
-	b=MHfmJN1AGAHYDF0ZKfGDJQITCtpCClwteKVKPnCrs3qUUY8Uka++hJfkIRB45dpRj5pl
-	 1g5JXmtINs2u5m06QaAvsp/c/n62WnjpIOCV/5wgHtNpfTZxHPkTpwX2bEadi4HI9iPo/
-	 fyQkZy81S3PZfwVyiiuRfcBBMxIFFN7qkkJaI21gC6JYOqGBpN+GfqTtVeH6tRr+cKDRM
-	 GhSkMl8HW+C50LAKuHdrgisnI9s2V121snvoERWKcopIn64FqjJg8xlaREse0pEmbqJ8W
-	 ibofm3U471+tyvOKOIKU3Sqki+K02XdtaRQaNhA2aF7F0mzL167g8TxDI4Hc4oBUYZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEBNlSUm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.170
-Received: from mail-vk1-f170.google.com (mail-vk1-f170.google.com [209.85.221.170])
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=69zzne6pdhKQBw9UmcBl2RkB7ga//QdakzhKjSWwt30=;
+	b=N6ZiE5RmZwDfzGPcDAzQLJx1gb2ei6naFQNmmjtcolTqVaZxBBSsFmSHpPcOUoZQgrDr
+	 KbVqRw5eVgiYnPkcB3S7gAMVCPbATa1KaoBf8UpX53SaD/Cw28+LW0BhYM0bftZGd7Rhf
+	 w2jcFB5+3XqWVlarOAJOOubvIrnm595wMcCsWlC5uT79DTZsV2VVZ/EIuKfmBI9O0/Chz
+	 J9I5+8i62DiEd+4uZSg+1hDt/XXrMNchQuA0gH1bFWbB1wxVxI7A68/+/8jkOe5ewRwx0
+	 7/YjSnH5RUTtfoWHMFR+c/wuClBGmH1gWPZccgW3U13Zis0snoRDkyu0AXy0XJjkylg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linbit.com;
+	spf=pass smtp.mailfrom=linbit.com;
+	dkim=pass header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=XUT1Jgq1;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA008606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 17:51:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA008606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D207E606A327
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 17:51:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D207E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEBNlSUm
-Received: by mail-vk1-f170.google.com with SMTP id 71dfb90a1353d-5f1c5dd24fcso1384277e0c.3
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:51:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798307497; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lmNZX+xj9wm2CycTjiFlrsR4PPILEzXXTYyHJ/MI9OHuAXM/cifq6mijdp4vkH0gIX
-         1wpxDs/+VpjHpsczvr8UsQbpyR6qfdxAiFOz7Z3WZiM3e55s4FlLgtspxlVRwWQ+7mk/
-         3jBPHKRMI4nhK5t1O/+Vx1iGf0s33Q4xS7/RVpITl+OLD8j1VgxJwmUhP6OBi8R/jvTj
-         dl3tbhaZDSfe7eS7nOZA4EADZOjFLcE0rcWXKFF6dOkMhi5WueBRO1wPViTJ3m3rRmtb
-         9l5v2jb/UFobNdb14rZhFMWEnNYG3tEyV2j7wzhEkLxZi9z63NpfV0cjCtF8SolwkjeL
-         qwQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:references
-         :in-reply-to:from:mime-version:dkim-signature;
-        bh=pAAw1PdUtox01b5BDqQ430wJhdiPWosFnDmgsIF+CrA=;
-        fh=L2UpAS+E8UVBZqB1Kc0tCRYmnldeDNEoFWiDHPpZqGc=;
-        b=VKYyvuAWcr2sdas69HGC4RnVLJRPq7VMr3P8hOOoY0Ni/4Pg4ZQZ2ljpvjJXQKkCqk
-         rf9QoVygESalgg9Xo+xCSaIxvsvDxtRBuC8QgBvlYLqSsHrCMw5+LZ2TlR/JzmKXr/6T
-         mjoWqVBc6SOoKVlaXXCsnUM1kHIGAzw+AmLuSLZ8S6fldTdKbo6BTjh0qw6OKM5ePPap
-         NbV7Y/vRtNZpG/GKrfmmuu1WLn7IRB3mk4gMKICiVRJoXnCcErru74TrNts/0R4OK5/C
-         MaAzMWsBasD+FhlK2vOUXcEXDsv1jqxNJbRxsYfZAQloq8SBC4qsgJ05h2aCayrIRtL1
-         FAsg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=linbit.com header.i=@linbit.com header.a=rsa-sha256 header.s=google header.b=XUT1Jgq1
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso37780835e9.3
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 09:51:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798307497; x=1798912297; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:from:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pAAw1PdUtox01b5BDqQ430wJhdiPWosFnDmgsIF+CrA=;
-        b=lEBNlSUmEBTWHKe4mgPpTpb2H6Q0X+7tYpy4pqYPrigfE2gYvQ7iv7b8vF8afUGIgQ
-         D/xnJkU287crkTE8SmkPa/1F/aNDpiRa9YmY2v5RrXkVFu3baVqeUBlNeixGzVngk+2M
-         Tfqpg/SMtfRuDpiVswG2idKDEmRXg+q4zlNumCwF0cQSvEqCTm23AaSftW4CeFNhGZ4J
-         drWFWwuMHDdPTX+FyOnxlH45nHuQsBrfuQD3ahNd4DkZVpfQtKR7IrCjGIJVLRVwHGwe
-         NCekimW99P0yyOzeh5L8labWmBJVcIA7Soq3k8Zr7F1KFOT1EvOWopPnPu94hbuTzlxH
-         +lGw==
+        d=linbit.com; s=google; t=1798307500; x=1798912300; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=69zzne6pdhKQBw9UmcBl2RkB7ga//QdakzhKjSWwt30=;
+        b=XUT1Jgq1osv1RJpGDNHdLxQmLem4cZ5xmc9+cNPbzO33u0LIWgvQVRf9YurpUiq1kt
+         PpaQMmo3t+m/FE8Cd/3V2NnO+LaDnCK3gaRPSOy2lFPLt8qaOjZQVdlAGu9403ByVVfy
+         JycqOst1DohBhZI0phplHboOB6drif7ipyDu9SsSqrMybidVCQGvYcupudYoywcqGsmH
+         +AWgKf7mNYsQk2K+1KiZLuoQZJzhBVsb+y6o0YFPpGt1L2Q/sKHTC8WDM4s6hTYHH3Kg
+         5sNzpqb70OtTsh8voEcqmyREc/l1fT3nRdLpyuGq7vCQs2CYIE5TtAQvej95+RBDuh33
+         4mwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798307497; x=1798912297;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:references:in-reply-to:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pAAw1PdUtox01b5BDqQ430wJhdiPWosFnDmgsIF+CrA=;
-        b=1gqTbnavaul5cuwddR3IrYJlMcc1J+S7MKEHMM9QBSybTvrM61HsOdqV2E5trG8GEN
-         mzHz3oTxIoGym3OaIZeeBNhAi2qNe9zCf1rHpFsuyYLQxOs6KCxVa8scvJtteqfFpfQu
-         pojrrl+TQJcnXZR/Tlu/KNKl+Frqk8DOArSU8iJcKbjTqcdY8q9kHPsEwLd2H1li1e0i
-         mFcUhzLS7eApAiXpleixt4hFEalSwqWiE2f9EgVsmvtDs5x98hS09fdQd0ynqC3uQQQI
-         ir27Klhz/OPdKJ4QVyPOi+nA3kn/I5Irfo2rKPPBce/Hik9Qk3gjGY9gZA+ahal8KRIl
-         u6kQ==
-X-Forwarded-Encrypted: i=1; AL+hErG2tAo73QfabC9tz3MqdRSZQb7C1UNfqJq5jeZHKKDYcE7Tj1nPX77QDy+ASDsMqLnPFhv7YGrbz1m63R8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjh8kymqecacakQGR23CdLgq3vswDf72nEWVDqkD8yVIvkXsVl
-	E8bTcuwRcBenbdUR31qqp7V1fXPObBnVtQMTqYDi2jIppjJFaKDHiSP3WRyu6rS+u2IAN20oPdq
-	ZZ2o6VRE7prMCq3XetTTlaUZBjetCe5w=
-X-Gm-Gg: AZFdTZe+jV1bU5OUuwdR1k3iG4WwADU0jlGh/Bm1PZvQnvXBiNY92SsP7C1OYyQpJB5
-	QGXY1FMRrQ7h0mieRd6EZj2JO1zzCntjWW3lf0f5EajNlmvLrkmhosc0Cb7/7CiNz6Vhpb/8a++
-	mjaa5nGxorB45ZhlaUOpg58QlSQVNx5Rc275YukeontMhaRjO6cefJI0Gayk1GZTp9CFeOgVxOX
-	8Hky3VX+egi500jU7+QgjuZi06n3nPOSqeQ45T9RN6JPomA4r5Paq4gpVYJi55ykVfdALQpM5do
-	fPuDU0uGibmywZ5VC9gLuiAP7FeowGkxGJ+RDi/4+hE5wQCjLgFRvIOjRo8f6uN8thQGIHXFahE
-	M9RlS/5VSQCAztjxR8eJboW/8L/C0ypzVi88jWPbP0KFZkOHSEF3bVw/N3fAbkq3pTJ8HDVzc47
-	WkvLvAbEGBDb+/HG069PF7zi7x9TK8OGyVz4cQ
-X-Received: by 2002:a05:6122:e225:b0:5f0:42e1:d0b3 with SMTP id
- 71dfb90a1353d-5f1f4b88ad3mr4057414e0c.11.1798307496571; Sat, 26 Dec 2026
- 09:51:36 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 26 Dec 2026 17:51:36 +0000
+        d=1e100.net; s=20260707; t=1798307500; x=1798912300;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=69zzne6pdhKQBw9UmcBl2RkB7ga//QdakzhKjSWwt30=;
+        b=hUUy9mQGAGDK3s7eMpfi6yNRC150MzGeZDvjsQ1HKmUErMXj5NgzZM/kz1uVmpvVz5
+         RHMqmd3r8I/HAT4vxct6vBLxUay6/pCdyARYj4X7gdqyVEh/O3Ba/Obdv5d7sHJ3D2D/
+         0MIBwOluASFpD56XTQo+NdDv0GKQ1ZOMQ30LU6S4YeW3Fh7NsPa7vJX0hr2VXupGXzIK
+         7GMKDY/u/EwcmGOFYSjad/7o9BS6lG3dYfFKqILyDEELyrbmQxfgR/V14g/vykDijLq8
+         842X4fZ/B09Su4DXgFCInlRf5pHuSpmjRCR4jcvfgiINtBIsrDTlbT+0ktp4EvwdyffD
+         uamQ==
+X-Forwarded-Encrypted: i=1; AL+hErF4o6hzaMxGwLUWQsMGvr+xS8naAOh/5d9awVvujnDTs9U3HwpwGW/PhMUeb8/Fw2DWc8aStV1vVIOo+dw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKqOVY6oexZxshZoCYJ+Xfnrm92BR66QWrGLulfu8IqEgL9dGL
+	OlER7yzB1Ez3WNwLTbDrn1AtZ/KlEQ00a75UL2Lncg0jo1mUs8eq5lnnknULtWeC7Ow=
+X-Gm-Gg: AZFdTZeWYxLuGslzRT3rLGOiyG/rvzY8/ILylXoLIy+afzoKYrvTbHpkoQxsTG621P8
+	wCL1YaL24RB5hgK3ZBqKq7IGGicCyylCVKzhgO7gyUYndLLcxZQnqWoAsiFb3VyYp1aI7sHXllI
+	aDu5JLFzscQqgx7b31iaHd214/m/ejHEGA2r9a6KNoToNdR2/aF+anAh3FjBHyQBe8o5RLs16Qq
+	7M3oa/qkHcjAZ7fsdx0mYcuSOc8OSiDv9hzEDYf5tHU9LGmbw3lt2Vjb+HL5SJJnDe7ZiDSquBa
+	iDn3bNP6iAhIfttN9R09KVGYo2PTDYlPkwC8MWqsGtKUCz6xD5YbugEurnS4WIWn13gGda+t5IQ
+	YWqc+oC4PzCp9XF8Q00jkFXtZXT5HINrpvKJLulWaflE+gYRtAHrqL7IX0yd7rkCZ304W7jXPq/
+	7yUeWLe5OZDR15bZN3RJFYnw9Qsl21M6Bpf0ndbtLpBUJusM0E+ahvRSceiNWJBYFFgIixywOwa
+	2q/QisCDpmRaW7DHQdhLfcD23hExj5PCncV3uCOELuDoLh4s2HzYw5y+dAxyZpHID8T3U7QTJJf
+	3JXAfyEv+3TJPHjCi3onnHpMBfT0Ry1LhKIHGm1w2TPIr8I3GHH+wAae40DU39xnEL2viUDn62p
+	H0kP/jyQgOVKSpG+/m2/9fx+pa66bLXefnlwiJTFTVWQG
+X-Received: by 2002:a05:600c:3b05:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bdcf8bd559mr261598665e9.6.1798307500141;
+        Sat, 26 Dec 2026 09:51:40 -0800 (PST)
+Received: from grappa.linbit (62-99-137-214.static.upcbusiness.at. [62.99.137.214])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm735602805e9.8.2026.12.26.09.51.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 09:51:39 -0800 (PST)
+Date: Sat, 26 Dec 2026 18:51:37 +0100
+From: Lars Ellenberg <lars.ellenberg@linbit.com>
+To: Jens Axboe <axboe@kernel.dk>, Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>
+Cc: linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Eric Blake <eblake@redhat.com>, Christoph Hellwig <hch@lst.de>,
+	Ming Lei <tom.leiming@gmail.com>,
+	Ville Baillie <ville@vmb-tech.com>, sashiko-reviews@lists.linux.dev
+Subject: Re: [RFC PATCH 0/9] block: support SEEK_DATA and SEEK_HOLE on block
+ devices
+Message-ID: <ay_-qR3vwI8JQih3@grappa.linbit>
+Mail-Followup-To: Jens Axboe <axboe@kernel.dk>,
+	Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	linux-block@vger.kernel.org, dm-devel@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Eric Blake <eblake@redhat.com>, Christoph Hellwig <hch@lst.de>,
+	Ming Lei <tom.leiming@gmail.com>,
+	Ville Baillie <ville@vmb-tech.com>, sashiko-reviews@lists.linux.dev
+References: <cover.1798220518.git.lars.ellenberg@linbit.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,58 +115,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-In-Reply-To: <1664d06f-f20b-4c36-a05c-cb4162163be7@web.de>
-References: <20261226120410.773986-1-mauriziocasciano7@gmail.com>
- <20261226120410.773986-8-mauriziocasciano7@gmail.com> <1664d06f-f20b-4c36-a05c-cb4162163be7@web.de>
-Date: Sat, 26 Dec 2026 17:51:36 +0000
-X-Gm-Features: Aa3M54ol-cRQuH3sNnTNwJk0e_htsUYhao4sBr4mPKfF8v8jckpCuoFZ_h3TSaU
-Message-ID: <CAO7O_xi+73T=1uVwhvQrt7TARAqL10sfFWXdBx11cmE0aU0dbw@mail.gmail.com>
-Subject: Re: [PATCH v14 07/11] ASoC: rt5677: Provide a bias path for headset buttons
-To: Markus Elfring <Markus.Elfring@web.de>
-Cc: linux-sound@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	broonie@kernel.org, linux-kernel@vger.kernel.org, 
-	kernel-janitors@vger.kernel.org, yung-chuan.liao@linux.intel.com, 
-	brgl@kernel.org, cezary.rojewski@intel.com, dmitry.torokhov@gmail.com, 
-	perex@perex.cz, kai.vehmanen@linux.intel.com, lgirdwood@gmail.com, 
-	linusw@kernel.org, oder_chiou@realtek.com, peter.ujfalusi@linux.intel.com, 
-	pierre-louis.bossart@linux.dev, tiwai@suse.com, jekhor@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1798220518.git.lars.ellenberg@linbit.com>
 
-Hi Markus,
+This is one answer to all the Sashiko reviews of this series, because
+many points come up for more than one patch.
 
-Yes, I think a shared DAPM guard would be useful beyond RT5677.
-For example, adau17x1_setup_firmware() takes the DAPM mutex and
-uses a common unlock label for several error paths. A scoped guard
-would let those paths return directly.
+I will fix the points below with v2, but I will wait some more days
+before I post it, to see if there is additional feedback on v1.
+Comments on the interface are the most useful now.
 
-Both RT5677 users pass a struct snd_soc_dapm_context * and use the
-runtime locking subclass. A shared guard for that case could wrap
-snd_soc_dapm_mutex_lock() and snd_soc_dapm_mutex_unlock() to
-preserve the existing lockdep annotation. It would not cover callers
-that need the root subclass.
+Will fix in v2
+==============
 
-I'd keep the guard local in this series and propose the shared
-helper separately with a second codec user, so the common API and
-its callers can be reviewed together. Would that approach make
-sense to you?
+block:
+- Add an end argument to ->seek_hole_data() and bdev_seek_hole_data(),
+  so that a query on a partition or on a dm segment stops there.
+- Fail the lseek() if the writeback before the query failed.
+- Handle a partition that extends past the end of a disk that shrank.
+- Use the device size, not MAX_LFS_FILESIZE, as limit for the position.
 
-With Best Regards,
-Maurizio Casciano
+dm:
+- Return -EAGAIN while the device is suspended. This also covers the
+  table swap, and the dm-thin origin_size before preresume.
+- dm btree: release the spine before the leaf walk, and stop at "end".
+- dm-thin: use a smaller window under the root lock, and ask the origin
+  only about unmapped ranges.
 
-On Sat, 26 Dec 2026 18:20:12 +0100, Markus Elfring
-<Markus.Elfring@web.de> wrote:
-> =E2=80=A6
-> > +++ b/sound/soc/codecs/rt5677.c
-> =E2=80=A6
-> > +DEFINE_GUARD(rt5677_dapm_mutex, struct snd_soc_dapm_context *,
-> > +	     snd_soc_dapm_mutex_lock(_T), snd_soc_dapm_mutex_unlock(_T))
->
-> =E2=80=A6
->
-> Can a similar macro call become helpful for further software components?
-> https://elixir.bootlin.com/linux/v7.4/A/ident/snd_soc_dapm_mutex_lock
->
-> Regards,
-> Markus
+loop:
+- Read lo_offset after the Lo_bound check and the barrier, and guard
+  against the overflow.
+- Handle -ESPIPE as "no hole support".
+- Report the block with a partial last sector as data.
+- Patch 9: do not depend on a stale cached i_size.
+
+null_blk:
+- Report the whole logical block as data if one of its sectors is bad.
+- Take the lock in the error path of null_init(). This is older than
+  this series, but simple, so I will add it as a separate patch.
+
+What I do not plan to change
+============================
+
+- -EOPNOTSUPP instead of -EINVAL if the driver has no support:
+  This is intentional, so that userspace can tell "not supported" from
+  an invalid whence. QEMU handles every error except ENXIO as "no
+  information, assume data".
+  File focused tools usually do not copy the content of block devices.
+  GNU cp tries SEEK_DATA only on regular files, so would need to change
+  before it even sees this errno.
+  The users I have in mind are qemu-img, block level backup tools, and
+  in-kernel users.  If you know a program that breaks, please tell me.
+  
+  If you feel that this is non-negitiable, sure, we drop EOPNOTSUPP.
+
+- dm-linear on a device without hole support should be -EOPNOTSUPP:
+  "All data" is a correct answer, and a table can mix targets with and
+  without support. I will mention it in the commit message.
+
+- Look at the page cache instead of writing it back:
+  mapping_seek_hole_data() reports every cached uptodate block as data,
+  also clean zeroes that were only read. A device that was read once
+  would lose its holes. The page cache would also have to be checked
+  before the driver is asked, or a writeback in between leads to a wrong
+  hole. The cost of the writeback is real, but I prefer the simple and
+  correct version first.
+
+- dm-zero reports a hole while the page cache still has written data:
+  The target drops all writes. These bytes are not stored anywhere, and
+  are gone when the page cache is dropped.
+
+- Second open of the backing file in loop (leases, fanotify, cost):
+  llseek() on the user's file would move its f_pos, which userspace can
+  see. The race on the f_pos of the second file is harmless, nothing
+  uses that position.
+
+- No limit for the recursion through stacked devices:
+  ->report_zones() recurses in the same way: dm-linear calls
+  blkdev_report_zones() for its lower device, without a depth check.
+  If that does not need a limit, ->seek_hole_data() does not need one
+  either. One level needs about 185 bytes of stack for dm-linear, and
+  about 235 for loop (x86_64 without KASAN, calculated from the output
+  of -fstack-usage), so real stacks fit easily.
+  Only a cycle of dm tables recurses without end. Building one needs
+  CAP_SYS_ADMIN, and I can not stop root from sabotaging themselves. 
+
+  If you want a limit anyway, it could look like below.
+  The counter is in task_struct, because loop recurses through vfs_llseek(), 
+  which cannot pass a depth. It could be generalized to be a recursion
+  limit through stacked block devices for other call (report_zones).
+  I don't like it.
+
+    --- a/include/linux/sched.h
+    +++ b/include/linux/sched.h
+    @@ struct task_struct {
+     	unsigned			in_nf_duplicate:1;
+    +#ifdef CONFIG_BLOCK
+    +	/* Nested calls of bdev_seek_hole_data() */
+    +	unsigned			bdev_seek_depth:5;
+    +#endif
+    --- a/block/bdev.c
+    +++ b/block/bdev.c
+    @@ loff_t bdev_seek_hole_data(...)
+    +	if (current->bdev_seek_depth >= 16)
+    +		return -ELOOP;
+    +	current->bdev_seek_depth++;
+     	ret = disk->fops->seek_hole_data(disk, start + pos, start + limit,
+     					 whence);
+    +	current->bdev_seek_depth--;
+
+- Recursion in find_next_absent_single() on corrupted metadata:
+  dm_btree_lookup_next() recurses in the same way. If this needs a
+  limit, it should be a separate change for both.
+
+- dm-thin reads past the end of the external origin when the pool is
+  read-only or out of space:
+  Such a read goes to the origin, while a pool in write mode returns
+  zeroes. That difference exists without this series, and I think it
+  should be fixed there, not in SEEK_HOLE.
+
+Thanks,
+
+    Lars
