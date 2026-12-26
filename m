@@ -1,95 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798274753;
-	b=RjtZ1aj3s4g8In7K6dwMCoJyaKvqgCHDNoenUs2FXYmkP7owmeXqy8jRN5MlqCInZFFi
-	 AmuLOWXgeKRN/BnUneZSK8qRpcV3NlJXDNxLkqwA7Rr2+xCal7xmQd5IC7wNKUh+kDz63
-	 o1fF6zcKJRtpTBTFibDTH88v6i4uKIvp0wKOWx8SEURvyd4g7ZDGtoNiE8RtOrsdfMHrY
-	 exqt81KHJk5aCLx+z2VQ9mi65VxmD2hlEH+VuIBABB5tO5d8cy9C1FWTzCbvZRIRp1NW5
-	 o7x2bOJjEXp3qTbkPbHM49yPL185pjQcxmjofToPx1ZTN/Oti7XAyQLNYXiJvt39HDw==
+	t=1798274805;
+	b=jchLa5CcXWrPpk4stDn6LloC7Ve3hle3fmKobIXhuHqC7YP7FAkcXOMNFhPkOqPA0Dsu
+	 C3erT3vYAzNR7NI049m4BYuCqLJWPuRXstC8MvXqQUydOatU1LD56v3dzOmQK8LxeP3Gl
+	 56gVe6TbLjX8WkuwUrX9w4kqcK08DkoPg3QacywxFWrG668JSZrnDclvvvQnaErNBRYGY
+	 r3krSUtZ2ve5FZ8bsIRXynkvOzdBweWyzJc0LxMFs0n5qmguvGAUA1sUcm6W5ls+UzZet
+	 q4wvo8dEKaNcaOEoi1PAd/uDtPtNU0nuRmllnKKACOeP/A9lUdfdh6unTGB/rDM8cgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798274753;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Zmail-LocalSMTP:X-ZMAIL-USEORIGINALEMLTOOUTBOUND:
-	 X-Zmail-RealSender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:Content-Type:
-	 Content-Transfer-Encoding:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=w2IMa1LKsNIM9BBGH8DAvHqhvr2pARYnHsH6ISdMGe0=;
-	b=VkyoV5+VHHa04w/GBqAMr/XRicLZ6IWFxanGfoxxSWpsRL+QtYFFfgkm8KmsZhPTSGIX
-	 TGimLx+z4K0zvBqgxvVW4EogDv5RBeolLsKHTy+SYYvwkbQHHG7Se2MJv8y9pfOoJHhXo
-	 17tWGDh2noN7uCmr9WRavSPZOH8Xa/21NgLj63KqbPQ2ixlvBJ7+ZTTBQexbO0hgpdx/L
-	 uEDTv20qNj5OnIEmqOW1xzwBFbHl3qFB5gRc4vnLnr5EinCdu7yaZaALMynm2/5Xlnyz0
-	 YG3AuHGL9v9b3H+9aN2yYqHMlkY2+4IAmlk+xoVEkriCzDxBb7CWsL7L7Nze8bpDjYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798274805;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Vlh0FxonJ9NC1KxVBdm0r3FtTYlJgYJSsvSEmzgIcfM=;
+	b=GoUAYpyMy30lRWRmYz6LlA1RVQyKxjwFn8UotsJKc+6gh3ELePEkDHEKN+Rbb+lMKwLV
+	 G5PipuI+tXQORPxB7ZZ0x5dsgxieXcbiPyHRnNRnWPo3nTU6BL2JY6G3cdzCBbDrgOuOE
+	 EkqOT+Sum0ba76/B4aiUrJE9st93J1ZeXIQUhbDFhO+yjoS+3G8pg/ebdmCS9bZXPM+Uf
+	 /bu+xm/awyTNtLmF5UBxDelW2JstCNYSbqd5Y6kALvauJWAalHDAa6K28cgpsYEsZRYYF
+	 IBtoZXXSoqVKIV5qEiig7hnKYnFRUi/8iIkAwVQEgKAIjXLwBt3fNogsK52WHJOkhPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=bzvJAPa4;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZCH+OHy;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A4D0606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:45:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A4D0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4848606A321
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 08:46:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4848606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=bzvJAPa4
-Received: from mxct.zte.com.cn (unknown [192.168.251.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jxGQc5CMRz5B0qh
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:45:44 +0800 (CST)
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jxGQK5x7qz5B1J6;
-	Sat, 26 Dec 2026 16:45:29 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1798274729;
-	bh=fJy8bsKS9VM0Xrx+N0ijRcS+C84wpgShHC3sbxhBiFo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bzvJAPa4hKZCr/qenzdWRtpnxyokQx7QI6r/EaMcVcQKn6/fBjhT4eEbpmVy5D3gM
-	 OYiDHwxJbBbDmOQp7GNYZiz3jJF3YepNf/x0xdhP3YjjljKq8sjlT6F33Y7g50t9fR
-	 2+DH4sNVRmrRkc1fzFh793AoM0KH1vRIcBoYTh7DVe+oKZEhWvYLnz7XwEuew0UTWf
-	 WYzLTghcVlxfoRhjwvwqCLqjx75GAgvIrDoL3ucXr5jst/PMw/+icaRGz0lYyGAfbH
-	 psFXgVIuc4bfxBnQJRAYlnvw0ID73l2BzN/0in+W97KQGt30++wHrnsopRRM+Krqjz
-	 a0XC1MdnWMcuQ==
-Received: from szxlzmapp02.zte.com.cn ([10.5.231.79])
-	by mse-fl2.zte.com.cn with SMTP id 6BQ8jQme096674;
-	Sat, 26 Dec 2026 16:45:26 +0800 (+08)
-	(envelope-from tan.hu@zte.com.cn)
-Received: from localhost.localdomain (unknown [10.234.74.162])
-	by smtp (Zmail) with SMTP;
-	Sat, 26 Dec 2026 16:45:28 +0800
-X-Zmail-TransId: 3e816b2f7ea603c-73b28
-X-Zmail-LocalSMTP: 1
-X-ZMAIL-USEORIGINALEMLTOOUTBOUND: 1
-X-Zmail-RealSender: tan.hu@zte.com.cn
-From: tan.hu@zte.com.cn
-To: guoren@kernel.org
-Cc: alex@ghiti.fr, aou@eecs.berkeley.edu, cuiyunhui@bytedance.com,
-        dai.hualiang@zte.com.cn, david.laight.linux@gmail.com,
-        he.yilin@zte.com.cn, iommu@lists.linux.dev, jia.yunxiang@zte.com.cn,
-        jin.qi@zte.com.cn, joro@8bytes.org, li.hao305@sanechips.com.cn,
-        linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-        liu.qingtao2@zte.com.cn, liu.wenhong35@zte.com.cn,
-        lv.yating@zte.com.cn, palmer@dabbelt.com, pjw@kernel.org,
-        robin.murphy@arm.com, song.yuna@zte.com.cn, tan.hu@zte.com.cn,
-        tomasz.jeznach@linux.dev, wangruikang@iscas.ac.cn, will@kernel.org,
-        wu.yong11@sanechips.com.cn, xue.lei1@zte.com.cn, ye.zhihao1@zte.com.cn,
-        yuanzhu@bytedance.com, zhang.cheng35@zte.com.cn,
-        zhangzhanpeng.jasper@bytedance.com, zhu.chaomin@sanechips.com.cn,
-        zong.li@sifive.com
-Subject: Re: [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit registers
-Date: Sat, 26 Dec 2026 16:37:21 +0800
-Message-ID: <20261226083806.1182153-1-tan.hu@zte.com.cn>
-X-Mailer: git-send-email 2.41.0
-In-Reply-To: <CAJF2gTQmcdFODc2Z+6ehR7TEYeKSUX2f37aSqBN1TzPooy38RA@mail.gmail.com>
-References: <CAJF2gTQmcdFODc2Z+6ehR7TEYeKSUX2f37aSqBN1TzPooy38RA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZCH+OHy
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f15e363f36so518050f8f.2
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 00:46:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798274803; x=1798879603; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Vlh0FxonJ9NC1KxVBdm0r3FtTYlJgYJSsvSEmzgIcfM=;
+        b=fZCH+OHyWIjlia1N0KhXRTqDPoNYgOFZqW7QyfTcD7EPsRyl3JMRpSC7B4ILnNri0G
+         ohRsCQje8aSO1ioaoXq9R+PKz73RnP43+yKZ0lTil0pviB7eW5zyFBjUBR81RYqCDHwa
+         Nnu10W+JE+S9p6hYgczNGeZP5JWsdsybMQHejyAXNOyAC8kXSo9bWcABp1mfFVbIZxo5
+         JZCG2RoedHvIXyC2gKN7Tx0VcF6CDgIhh6o8HUwJM3bvoRtmzsJR9dTZ6GhMWq4TtHyV
+         EouBTWS1Hcf4/tW2jOHUrRu9d3fwFD677EgF98nC04HtnCsUFYdWj36fsFJg/Tmhbo8N
+         RVGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798274803; x=1798879603;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Vlh0FxonJ9NC1KxVBdm0r3FtTYlJgYJSsvSEmzgIcfM=;
+        b=kMzhgXddzgoRQUyluW9kD3UIGWg3DTYmzv85+C+sI8fuB0a3ZJAaXoyoWAET7kNktP
+         L8lSkkIpud3iEb3L7Q5OdMEBYNUWCZyvE+LAS+B5mVoSzgEezZFAa+7ZSKCrvJ2FePdK
+         eoIf77+jFQM78k7KzXfiLAg4Dp+q3Z98xED+h5RcX5knJTgiosUqHg2aqTHHRoKVCbex
+         DOxuiMK2i2YgBi5hSh9YVYc1mnS3g1Q7HsgwuqeTHYVzyRQFMtdX5+50CmiaoPdGSyp3
+         fbP5E0/muTr2k3OjAawylFVyph/Oe8XFmDyu9fYjSku7iSNBy/Sdov9b3z4Q9zY0HatW
+         YuLA==
+X-Forwarded-Encrypted: i=1; AL+hErHrejqiasoyhOSYsXqzAuCH5YCR75eutrHut9o7mWCU0DacObC4HJj6CXox8zxRQsPdOjmyXwZkWWaxTa8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGb6gj0DXPn5vRSGI9diph/u3NtOvpEalV5c4zqq/beoDKW23n3
+	l99mmBzJHy2kysDLYPXNmhy5YzdqECnU3j2t+3NMhArQ//t5ivblsujt
+X-Gm-Gg: AZFdTZfOKTvOHef+k82Kv0kEC5DBlR8gAke9KU/XvPAmQDqXhZYWWtp/z/bTErER7Tv
+	lnIAx9pILPf2+gHsHOoQ/ka3fn2zH+ohWDuvwqXUoKuGVJUmjiRVazu/ys+bEoTgurYPxVs/2Gc
+	3J33/dNmUpnyBO4SkCAJTdJ4eTdxfXpKDQh6+vHYt+2KCkkT7S/wIIS6QaABif9CMNgJ3xWtk1S
+	zdvXWeCakENHOaKkosjsD/7UJrjDCr1xKzsqRLR9cC5fq8hcuJT2v02PP7N1BkaELd6AyvBL9HB
+	hzY5IWP5rUsNEttuyZNdsAdKUjvw55vlhOP3G2v80h4tHH6vy7LfINRf3iQe9QqqA3lvw3gBFZk
+	KJ0vexg8vOa91phPnGgDAM0KEYSFfjheeFaVi58VmJIElxAXFJ9v7EOQRI0Qi3z1PDqP4rGA4iY
+	lzcKGNgyx3CiGkbRYnHrFFxAC2u2KVQi02T3lqQvVtLw0yxtGyRX2QMtKZhongGRudDGcey8sPk
+	qW3I9/FzeXaY0aP1BZK0Zt9hvpbF9yhBFerV0Hk5pkewh8GwhkY3LSinwnRn6jfit7JNN0Na1sX
+	P1kaylXmOY1WXejDfp5axja9nbjCK1qQJ2eWB13w2wq8hC4dr7XdwPRZjOfsVaSQ65tTcM/n
+X-Received: by 2002:a05:6000:3104:b0:4f1:44bf:fa8e with SMTP id ffacd0b85a97d-4f144bffce3mr15470451f8f.18.1798274803073;
+        Sat, 26 Dec 2026 00:46:43 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm43877926f8f.58.2026.12.26.00.46.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 00:46:42 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Lukas Schmid <lukas.schmid@netcube.li>,
+	Michal Piekos <michal.piekos@mmpsystems.pl>,
+	Alex Studer <alex@studer.dev>,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH v3 0/2] ARM: allwinner: t113s: Add CPU frequency scaling
+Date: Sat, 26 Dec 2026 09:46:37 +0100
+Message-ID: <20261226084639.784618-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,127 +109,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-MAIL:mse-fl2.zte.com.cn 6BQ8jQme096674
-X-TLS: YES
-X-ENVELOPE-SENDER: tan.hu@zte.com.cn
-X-SOURCE-IP: 192.168.251.13 unknown Sat, 26 Dec 2026 16:45:44 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B2F7EB8.000/4jxGQc5CMRz5B0qh
 
-> On Fri, Dec 25, 2026 at 11:26 AM <zhang.cheng35@zte.com.cn> wrote:
-> >
-> > Dear Zhanpeng Zhang
-> >
-> > Hi，
-> >
-> > Why does the patch remove 64-bit access ? We suggest that adding two 32-bit
-> > accesses support as an optional workaround while preserving the existing 64-bit
-> > access, rather than removing them.
-> >
-> > 1. In issue [1] ,Ved Shanbhogue pointed out that "Software may access a 64-bit
-> > register using either a 64-bit access or two 32-bit accesses. This choice is available
-> > to software; it is not an implementation option for hardware. Hardware must support
-> > a naturally aligned 64-bit access to a 64-bit register." However, this patch removes
-> > all 64-bit access , which is inappropriate.
-> >
-> > 2. The original RISC-V IOMMU driver uses 64-bit access functions by default.The
-> > two 32-bit accesses should be a KCONFIG option or vendor specific switch. ARM
-> > added a workaround for two 32-bit accesses rather than removing native 64-bit
-> > access [2] .
-> >
-> > Above all，we suggest that adding two 32-bit accesses support as an optional
-> > workaround while preserving the existing 64-bit access, rather than removing
-> > them.
-> 
-> 1. There is no guarantee of single-copy atomicity for 8-byte accesses
-> in spec. Quite the contrary: the spec explicitly and unconditionally
-> states that "Whether an 8-byte access to an IOMMU register is
-> single-copy atomic is UNSPECIFIED" — with no qualifications, and no
-> exceptions attached.
-> 
-> 2. The phrase "may be accessed" in that sentence does not imply any
-> requirement that hardware must support 64-bit MMIO access — it is
-> permissive language, not mandatory.
-> Notably, the very next sentence regarding 32-bit MMIO access states:
-> "Registers that are 32-bit wide must only be accessed using a 32-bit
-> access." The contrast is telling: when the spec intends to impose a
-> strict requirement, it uses unambiguous normative terms such as "must
-> only", which is conspicuously absent in the 64-bit case.
-> 
->    MAY   This word, or the adjective "OPTIONAL", mean that an item is
->    truly optional.  One vendor may choose to include the item because a
->    particular marketplace requires it or because the vendor feels that
->    it enhances the product while another vendor may omit the same item.
->    An implementation which does not include a particular option MUST be
->    prepared to interoperate with another implementation which does
->    include the option, though perhaps with reduced functionality. In the
->    same vein an implementation which does include a particular option
->    MUST be prepared to interoperate with another implementation which
->    does not include the option (except, of course, for the feature the
->    option provides.)
-> 
-> Ref: https://www.rfc-editor.org/rfc/rfc2119.html
-> 
-> -- 
-> Best Regards
->  GUO Ren
+The T113-S3 dtsi has CPU cooling maps but no OPP table, so cpufreq
+does not run. This series adds the OPP table.
 
-Thanks for your reply.  I have the following questions.
+The first patch prepares the clock driver. It has no notifiers for the
+Cortex-A7 cpux clock: cpufreq would change PLL_CPUX while the CPUs run
+from it. The patch moves cpux to PLL_PERI(1X) during the change and
+locks the PLL again, as the T113 user manual asks. The OPP table must
+not be applied without it.
 
-1. "A 4 byte access to an IOMMU register must be single-copy atomic."
+Changes in v3:
+- clk: the D1 and D1s already change PLL_CPUX today. Fix the commit
+  message and add the Fixes tag [Sashiko]
+- dts: the T113-S3 boards in mainline all use 0.88 V, fix the commit
+  message
+- No code changes.
 
-The atomicity of a single 4-byte access does not automatically make two independent 
-4-byte accesses equivalent to a single-copy atomic 8-byte access. Therefore, although 
-4-byte atomic access is mandatory, it does not follow that an 8-byte access can necessarily 
-be split into two 4-byte accesses by software as the side-effects.
+The Sashiko review of v2 had two more remarks on the first patch. I
+left both as they are, because all the sunxi-ng drivers with these
+notifiers work the same way:
+- the return value of the notifier registration is not checked.
+- the clocks are available before the notifiers are registered.
 
-2. "The 8-byte IOMMU registers are defined in such a way that software can perform 
-two individual 4-byte accesses, or hardware can perform two independent 4-byte 
-transactions resulting from an 8-byte access, to the high and low halves of the register, 
-in that order, as long as the register semantics, with regard to side-effects, are respected 
-between the two software accesses, or two hardware transactions, respectively."
+Changes in v2:
+- New patch "clk: sunxi-ng: d1: reparent CPUX during PLL changes".
+  The Sashiko review of v1 found the missing notifiers.
+- "ARM: dts: allwinner: t113s: Add CPU OPP table" is unchanged.
 
-The specification permits software to operate on a 64-bit register using two 4-byte 
-accesses, provided that the software can ensure that the register's side-effect semantics 
-are respected between the two accesses. However, from the software perspective, I do not 
-think a generic driver can ensure that all hardware implementations necessarily behave 
-this way. According to the specification, this access pattern is merely one way for hardware 
-to implement an 8-byte access, It does NOT mean that hardware MUST ensure the 
-correctness of two 4-byte accesses, especially in cases where the hardware has already 
-implemented atomic 8-byte accesses.
+Both patches were tested together on a T113-S3 board at a fixed
+0.9 V: 1 hour with the maximum frequency changed at random every
+5 to 55 ms between the five OPPs (30020 changes), with md5sum and
+gzip checksum loops on both cores. No errors. Not tested on a D1.
 
-3. "Whether an 8-byte access to an IOMMU register is single-copy atomic is UNSPECIFIED" 
+Link to v2: https://lore.kernel.org/all/20261219171015.1332043-1-angelo.compagnucci@gmail.com/
+Link to v1: https://lore.kernel.org/all/20261218194924.2943690-1-angelo.compagnucci@gmail.com/
 
-I think the atomicity here is with respect to hardware, and software does not care about it; 
-what software needs to care about is only whether the register semantics can be satisfied. 
-Regardless of whether the hardware supports atomic 8-byte accesses, 8-byte accesses in 
-software should be compliant behavior. This can be substantiated by the wording of the 
-specification itself and the reply "Any hardware implementation that does not support a 
-aligned 64b access to a 64b register is not compliant" from Ved Shanbhogue at link [1].
+Angelo Compagnucci (2):
+  clk: sunxi-ng: d1: reparent CPUX during PLL changes
+  ARM: dts: allwinner: t113s: Add CPU OPP table
 
-If the hardware supports 8-byte atomic access, an 8-byte access by software is undoubtedly 
-fine; if the hardware does not support 8-byte atomic access, as in point 2 above, it can be 
-implemented as two 4-byte accesses provided correctness is guaranteed. In either case, 
-software using 8-byte accesses is compatible.
+ arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi | 37 ++++++++++++++++++++
+ drivers/clk/sunxi-ng/ccu-sun20i-d1.c         | 23 +++++++++++-
+ 2 files changed, 59 insertions(+), 1 deletion(-)
 
-4. "Registers that are 64-bit wide may be accessed using either a 32-bit or a 64-bit access."
 
-According to the specification, 4-byte atomic access is mandatory for hardware, but hardware 
-is not required to support accessing an 8-byte register through two 4-byte accesses which would
-require additional design to ensure correct semantics. Although software may choose to use either 
-4-byte or 8-byte accesses，but a 64-bit access by software is not subject to any additional 
-conditions (as in point 3 above), whereas a 4-byte access by software is subject to 
-preconditions (as in point 2 above). 
+base-commit: c9700803be8261f3f0bb59c6032936a4c54ac95e
+-- 
+2.53.0
 
-Therefore, from a compatibility perspective, I think that on a 64-bit hart, the driver should 
-access registers using 8-byte accesses by default to avoid relying on the correctness of the 
-hardware’s semantics for two 4-byte accesses.
-
-[1] https://github.com/riscv-non-isa/riscv-iommu/issues/765#issuecomment-4803284829.
-
-Best Regards.
-Tan Hu
