@@ -1,117 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798313697;
-	b=5muWpNKpkm4qYV/Po2tpmc3GG+f/yXbLhel6zdoCmdweOJsl+QlzTYUxwauwtOeuLBXY
-	 /PwauMPlz/T5g4c31kLbbsU11xzWPi9MPflo/+zd5JcXRWM0Sg9YvVkm3rP1SgbKUXuco
-	 SomPpj7TJ1xZAJLfeyyI6MXli9sQuDKoqk+Yy4FxBDrpM6McjMOBUo45uOi6zLOrJdI2Z
-	 l2KnvonuvOaBJEOHExlKwff9+0apJk/kxhn4Ed0TWLKhSYQvM/s3RABimLKo7EeEz4RhP
-	 B+rM6RuNPnEJJinnpULQzOvIAnHZt+mLfcwTiFqlcNAn6aUEDqDTUFDiFU2uB6tiNIA==
+	t=1798313721;
+	b=lV0MLRFyQSj7dAc+lLbKxHaoie6eO2u0/U8KIuiviyEE4GCzKqYVH1BwVjSeAa6Lkfyw
+	 l1MSahPJMqhFj3xEztkaW6cKJqTgdHHJL3kwgHPbSXzsR8/Zx0lcE+iKNCN4UsNFEhvI7
+	 x9Z0gyv1ZDnyxvGSQu9+vihghw7RzyBS4VXqV5DjMelXOHeNSEoK3oa2qJ4QPywdm8pA9
+	 o5xHobX7+MrHHcDfx/ocdLL+YjO98rLno6hF4gsJWMCH5GCi9LCdUnhhnMgqZM5yhet3p
+	 tMLtfXDyrr+0ukxw/Fl92AAvjn00R6mgtNt2ulLMrJ6xoiNr+tyJBnx3ThOKPqf78TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798313697;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tutd3hPIFOlumowGIZH6ss4rfHxsjnKdYkYsbw3XJpY=;
-	b=XPFdVlQFavMrBKQcQgd3WtySWEsBTwSzqU4KLMTJqJhTjL/PXK2aMpIWRR1QCV1E1Rar
-	 VYHEyur4DDi95x0ResHPmVrjf6L6wYGzEjFFILFfBHj9IsvfAofkwET6BsieQWX/EXN5j
-	 P7407nr3zHYE9TwYWW1/E2TqjCJIkQIGKt6c98MWu47ktZcQMKDlFLDyGsqvPldDxVdUY
-	 eXlRzyPJzpSIdNF3UM+QY/mOO/NKQ/rE99j4CacraqHPN2sT85ko+azOVK3t7ad8dMfjW
-	 //lpvotpsA832JJppbQ4pFBSJ0uNnt1pDWYSFUBaZW5KwjS+YnjwoANUNg5RKmv5OSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798313721;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=puXqy3X3PAKtlqiz1zn/kUXz5zJ8tqupkTHv3S1DMf8=;
+	b=xBC5eGgPkkhWCD9fw4w36SK7wjV/jbI7zD5OgGi3HaRCTZaBe53ykCTIiDJg+R9U5PNP
+	 eaW36hN5I1id5uTK1YjJKFA/mK7+hKW5KC8nVLV1spIwirumbALefxbZn/r8zxUgEA3EI
+	 cgRIz+ffrAhPurk3TzLDUxloK5JnZ91MnD+RLx8ng34Zi9m/cXSYg3e4ad6MKjDV93t/K
+	 jq3XiWQn3j72X4I7LrZqh4jm3n7nOMHvOWPuvpsR3T57qcHlYWt3nDR7DPkRFAhUMy7Bv
+	 mG/qtXLEjLhttXpn27kd4faRrdOARIw7uMY+twyt7FsoGY5KGATTFYrw3AglA/5bvlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fajul4ui;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=EvaggwOY;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Q8KV68Rb;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C018606A320
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 19:34:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C018606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D327C606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 19:35:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D327C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fajul4ui
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-49d05d51553so29470245e9.2
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:34:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798313696; x=1798918496; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tutd3hPIFOlumowGIZH6ss4rfHxsjnKdYkYsbw3XJpY=;
-        b=Fajul4uiSoSeBuj9Vq2zml+NgMEqIFhiSgqi8vmGbtS9PaptFQVBp2XGuPEoG8orxT
-         6mxjARuwpmk9h2iuKnxnOO8bsDf5CnbDaGTlZaud9kydfCjVDQHzuB8tIbA8/YRrLTCB
-         boxz0eoIe9u0DrkHqRfGtVTUqyHmf7E59PK5hGkmrpTWzHo+WtxPx/VFO4OJyNBY08SP
-         MqSWm6tlfUIES9WWYaZVBaI+uKkVIslLSbri0agNDBH1YaZ2/AbHYjdki4+Sy/pWxbg8
-         361Fbw3VdvBsbLqGxGnKFzvPnIm2gGZVTIVDT3sc3MMj8dC7DqhvJYLmVICqhFENWAKw
-         P1/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798313696; x=1798918496;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tutd3hPIFOlumowGIZH6ss4rfHxsjnKdYkYsbw3XJpY=;
-        b=Ut5MTzM3IPPWfDZXKgQpRsk9/Vipw9sGPfodxCxf/z6rOabUu0pTYsWRg9SoZDytB6
-         zcuHHrLH/oVupO6maH5bN5/HEEffnoinmYnUTVqeZxVNu/KFAi0PBGRmbMZc8h8INp97
-         X153Rdebk/pnhm139VsYJfHSPwNt+H6rJSjf0BeLIIE+9Gtej08okr9pOmUJ30A34bEX
-         5U/Um6M5RLzJeqWv/VctxA/COxxe4Yy8jFktxU0MCVt1aFxbvQKCD+YOLU9ONeeMMG0s
-         3pWK5FhxegX2gFvB5+gf2UFOiH9vvY6rE+q5+f2xkBRVt0kkrNxSsQx66pCryVx5T5h3
-         11dQ==
-X-Forwarded-Encrypted: i=1; AL+hErFYzDYcKNDC0mgQaMZ99Hu826wnyIM3BfespImDz1cY4mBEg/0DYvOzCozqooC3r+YHJnnHeu0CTDVbgyU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uElUSbSDBHeAORwQd0eMUh/jkoykkoctPVW7OsvdXfRJLgRAUrP
-	Sa8adZazLJWgan/ekd6CPmvejSR/xYXPDj/3xtcd5XYbijMCk0KLYfAm
-X-Gm-Gg: AZFdTZcMRg52CpsEbLZKBqkUDfmsCiAMoZCkQm7dGaf7Qxz8cRj5qYv9Iyarsvoj4zX
-	dBgmwSx70sFGhW+pcVpA1dSfUqo/3Icx387199MRRWdzSHHy6YauWlcTtRKALfMMbmAfF7WkIk+
-	aEKjp9ZvY073vT+7jXtLzz/NYkAcV/dwoOE85XopMl0yvKcBunxNqAAESZdFJ+f5j+tajrZkSjv
-	NoPLTgox6oobcv1PbPcwSS8vOoenHRs34smGTRRryLIcAGxpd20PgFuAFTPgevZ88/QFWusfwwD
-	qfo2XfSVRuNQjhjVhzz2yuMECmGzji7EicrWKtvWvmL1bcEzj3aoYLER+K8rACyrf1Sj+rYBEgi
-	MRN64Xl8Ta+euLh7fCDLRNV6u8EqUTgN4oJYrUTV6Pglba8HheI18XlvqghwFER/Y5aHbrkQ9P/
-	/kDIdgd6EauaCxaDLCWO4OJtQEkEIvhraFzcWe1ZYwej8Ue8eKJs5KcBLnWmPXq8nL4DI8xrmOP
-	sFjDCQMGmQLcmOTqj/xsb3Cyb68Sa+UhBkcNkPfqbog+eq8BpM5faDW9w6YpVkNho+VSJ2QmoYr
-	voh7glaErzFz+8iWxncQeUM8i0l3Kyx8ElR+Vn6TapYn1AHv7qPes0zHp2vXI68C/KNzs8oQy9J
-	zM3kO5rTb/IeH5d3tWjmM+/OoFcluRz+uXRCbqSCsRSgtbdgM1pHcOfAzsYKcB2ireIl8JVD//G
-	q2X1NNjTPlst2e4Mg1gIB1zoCwRSr8Hi788vhcm0rz0P0o2mzYhf6j+e5KxA==
-X-Received: by 2002:a05:600c:8b17:b0:4bc:67b9:d1ed with SMTP id 5b1f17b1804b1-4bdcf8e8992mr256262875e9.35.1798313695313;
-        Sat, 26 Dec 2026 11:34:55 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a02-3100-b07e-9101-0540-8037-8ace-488e.310.pool.telefonica.de. [2a02:3100:b07e:9101:540:8037:8ace:488e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm537654155e9.15.2026.12.26.11.34.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 11:34:54 -0800 (PST)
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	Gregor Herburger <gregor.herburger@linutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>,
-	Scott Branden <sbranden@broadcom.com>,
-	Eric Anholt <eric@anholt.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Sasha Levin <sashal@kernel.org>,
-	Artem Martus <artemmartus2012@gmail.com>,
-	Peter Robinson <pbrobinson@gmail.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Andre Przywara <andre.przywara@arm.com>
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add compatible
-Date: Sat, 26 Dec 2026 20:34:44 +0100
-Message-Id: <20261226193444.71138-1-kmehltretter@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
-References: <20260810-bcm2712-d-stepping-compatible-v4-0-73f74479539c@linutronix.de> <20260810-bcm2712-d-stepping-compatible-v4-2-73f74479539c@linutronix.de> <ay5oircIf0RCLGqV@monoceros> <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=EvaggwOY;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=Q8KV68Rb
+DKIM-Signature: a=rsa-sha256; b=EvaggwOYSLiiTe6azZZQjFHlwoxqTG2bWVemoVz72EG8m/JVPR4Cq97OfJShHw94egUb/5gaywTDxrkyzps6AJSixTqUtY6p7nI8LtaxttvRHDLU2aYE2lIEH9CcU4l1kfxKrMAGxFWG2lD4ZyynrEa4c6OSZAVgy9hi8L40cOanTEr0QSYWkkJ3Ny5K07+HUtkT0l13PCyDCFrItJQ44EAwKDtT4JY5OpQ74jOg2JY0grrQhGbQy4wHL/DnDwxMe4H293d7cQ8ublFaakZbYg3J/bECvDkrqIJiWQsX0i6LX/wicLMuF7gnItKi93OoUyQwp9CWOCRgXaG4dtX9Vw==; s=purelymail1; d=atomlin.com; v=1; bh=8uD2LQEp9zzuFnkSsFc4LqDD8lHpqlTt+rMGvFus65s=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=Q8KV68RbmCDYBSC1ovAZPI0OmBKihVOh0jpx4eA2mTnNWgmDrqSE8Z3W/OAfStpAQmwPAEmyoTQAowmZj1XID2gmZ9tboxtQETjUG/1dvvR48QWEM01UeIL86ZI+Nkz6Mx0o3ZvjmQui3BIZ1JAs94Lw6/nFkwXrplgm6WVpDhxKtk1Jx+Uogq3PZE0W8d5TIdiy/0BBQ35GDe2vsQzjJcmAql4lHTYAuRCoBd6dreD5yId5IZRGS98MzjvijuIv+O8lat2l28KOiHdlxSy2tbwjw80fJBU3GTVipdTBTcILChAFpbCJzJLATO+cqVBO7BO6n7GSGM3pPlhRdF947g==; s=purelymail1; d=purelymail.com; v=1; bh=8uD2LQEp9zzuFnkSsFc4LqDD8lHpqlTt+rMGvFus65s=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 907140482;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sat, 26 Dec 2026 19:33:52 +0000 (UTC)
+Date: Sat, 26 Dec 2026 14:33:51 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Petr Mladek <pmladek@suse.com>
+Cc: john.ogness@linutronix.de, rostedt@goodmis.org, 
+	senozhatsky@chromium.org, mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
+	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, bsegall@google.com, mgorman@suse.de, 
+	vschneid@redhat.com, kprateek.nayak@amd.com, akpm@linux-foundation.org, 
+	baoquan.he@linux.dev, rppt@kernel.org, pasha.tatashin@soleen.com, pratyush@kernel.org, 
+	ruirui.yang@linux.dev, david@kernel.org, ljs@kernel.org, liam@infradead.org, 
+	vbabka@kernel.org, surenb@google.com, mhocko@suse.com, kees@kernel.org, 
+	anna-maria@linutronix.de, frederic@kernel.org, tglx@kernel.org, mhiramat@kernel.org, 
+	mathieu.desnoyers@efficios.com, brendan.jackman@linux.dev, hannes@cmpxchg.org, ziy@nvidia.com, 
+	bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org, 
+	kexec@lists.infradead.org, linux-mm@kvack.org, linux-trace-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev
+Subject: Re: [RFC PATCH v2 1/5] panic, sys_info: Fix duplicate and dropped
+ all-CPU backtraces in panic
+Message-ID: <tbc7bk2ic2tnwhlfd6zflinsgbz7zwldbzc62nwdggmxlk7lpj@75mov456rm2b>
+References: <20261103024453.922373-1-atomlin@atomlin.com>
+ <20261103024453.922373-2-atomlin@atomlin.com>
+ <avshouTNBIeM5qtP@pathway.suse.cz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,31 +73,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <avshouTNBIeM5qtP@pathway.suse.cz>
 
-Hi Stefan,
+On Mon, Nov 16, 2026 at 04:30:42PM +0100, Petr Mladek wrote:
+> On Mon 2026-11-02 21:44:49, Aaron Tomlin wrote:
+> > When sys_info() was factored out of kernel/panic.c by
+> > commit b76e89e50fc3 ("panic: generalize panic_print's function to show
+> > sys info"), __sys_info() gained an unconditional call to
+> > trigger_all_cpu_backtrace() when SYS_INFO_ALL_BT is set, while
+> > panic_other_cpus_shutdown() retained its own call to
+> > panic_trigger_all_cpu_backtrace().
+> > 
+> > This causes two problems during a kernel panic:
+> > 
+> >     1.  vpanic() invokes panic_trigger_all_cpu_backtrace() inside
+> >         panic_other_cpus_shutdown() before stopping secondary CPUs, and
+> >         then invokes trigger_all_cpu_backtrace() a second time inside
+> >         sys_info(panic_print) after secondary CPUs have already been
+> >         shut down, stalling for up to 10 seconds waiting for offline
+> >         CPUs to respond to NMIs. Furthermore, if SYS_INFO_ALL_BT is
+> >         configured via the kernel.kernel_sys_info sysctl rather than
+> >         panic_print, panic_other_cpus_shutdown() misses it prior to CPU
+> >         shutdown.
+> > 
+> >     2.  If sys_info(SYS_INFO_ALL_BT) is invoked on the panicking CPU
+> >         prior to panic_other_cpus_shutdown(), calling
+> >         trigger_all_cpu_backtrace() directly bypasses
+> >         panic_trigger_all_cpu_backtrace() and leaves
+> >         panic_triggering_all_cpu_backtrace unset. Because panic_cpu is
+> >         already active, vprintk_emit() silently drops all NMI backtrace
+> >         messages originating from non-panic CPUs.
+> > 
+> > Export panic_trigger_all_cpu_backtrace() with a panic_on_this_cpu() and
+> > one-shot guard so all-CPU backtraces are only emitted once before
+> > secondary CPUs are stopped, consult sys_info_get_mask(panic_print) in
+> > panic_other_cpus_shutdown(), record prior Oops stack dumps in
+> > panic_try_start(), and route SYS_INFO_ALL_BT in __sys_info()
+> > through panic_trigger_all_cpu_backtrace() on the panicking CPU.
+> > 
+> > --- a/kernel/panic.c
+> > +++ b/kernel/panic.c
+> > @@ -451,13 +452,21 @@ bool panic_try_start(void)
+> >  	old_cpu = PANIC_CPU_INVALID;
+> >  	this_cpu = raw_smp_processor_id();
+> >  
+> > -	return atomic_try_cmpxchg(&panic_cpu, &old_cpu, this_cpu);
+> > +	if (!atomic_try_cmpxchg(&panic_cpu, &old_cpu, this_cpu))
+> > +		return false;
+> > +
+> > +	if (atomic_read(&panic_redirect_cpu) == PANIC_CPU_INVALID &&
+> > +	    (test_taint(TAINT_DIE) || oops_in_progress))
+> > +		panic_this_cpu_backtrace_printed = true;
+> 
+> This would be pretty hard to maintain. The complexity of the check
+> shows how many code paths affect the decision. I can't imagine how
+> to synchonize all the pieces this way.
+> 
+> We need another approach. I remember that I have already proposed
+> something some time ago.
+> 
+> The idea was to enhance sys_info() API to remember what has already
+> been printed. trigger_all_cpu_backtrace() and frieds should
+> not longer be called directly. They should be called only via
+> sys_info() API.
+> 
+> See https://lore.kernel.org/all/aj5tFiwhRqPkAkqU@pathway.suse.cz/
+> for more details.
+> 
+> I think that this would be a better way to go.
+> What do you think, please?
+> 
+Hi Petr,
 
-On Sat, Dec 26, 2026 at 09:44:33AM +0100, Stefan Wahren wrote:
-> Could you please check if os_check=0 as mention here [1] avoid the issue?
-[...]
-> I don't have access to a RPi 5 D0 board, could you please test if adding
-> the "brcm,bcm2712" (with os_check=1) as fallback also avoid the issue?
+Apologies for the late response.
 
-Both do on a Raspberry Pi 500+ (D0, revision 0x00e04190), which fails
-the same way:
+I agree. The state-tracking approach is much cleaner and replaces
+panic_this_cpu_backtrace_printed, panic_all_cpu_backtrace_printed, the
+panic_try_start() check, and panic_sys_info_dumped in patch 5/5 [1].
 
-  "raspberrypi,5-model-b-d0", "brcm,bcm2712-d0"                  no boot
-  the same, with os_check=0 in config.txt                        boots
-  "raspberrypi,5-model-b-d0", "brcm,bcm2712-d0", "brcm,bcm2712"  boots
+I would add the following:
 
-All three use bcm2712-d-rpi-5-b.dtb and the kernel from v7.4-rc3.
-Mainline has no dtb for the Pi 500+ yet.
+    - Track already-dumped CPUs in a cpumask alongside sys_info_done_mask
+      and handle SYS_INFO_ALL_BT inside lib/sys_info.c (excluding dumped
+      CPUs and toggling panic_triggering_all_cpu_backtrace on the panicking
+      CPU), removing direct all-CPU backtrace calls from panic,
+      oops_enter(), and the watchdogs
 
-With os_check=0 alone, the RTC is missing on v7.4. The RTC is only
-registered for "brcm,bcm2712".
-Mainline fixed this in e5406ee19475, but linux-7.4.y does not have it yet.
-With the fallback, the RTC works.
+    - In panic_other_cpus_shutdown(), consult the effective mask (including
+      kernel_si_mask) before calling sys_info(SYS_INFO_ALL_BT), then
+      unconditionally call sys_info_done(SYS_INFO_ALL_BT) before stopping
+      secondary CPUs
 
-Thanks,
-Karl
+    - Use atomic bitops for sys_info_done_mask, ignore sys_info_reset() once
+      panic_in_progress(), and only reset in oops_exit() for non-fatal
+      Oopses
+
+Does that match what you had in mind? Would you prefer this rework as a
+standalone prerequisite series, or at the front of v3?
+
+[1]: https://lore.kernel.org/all/20261103024453.922373-6-atomlin@atomlin.com/
+
+Kind regards,
+-- 
+Aaron Tomlin
