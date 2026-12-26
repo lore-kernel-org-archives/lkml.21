@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798327817;
-	b=mC1kB+758eA+qF+72n/bYHGzBRRqIJJXGzgl72jp+5HLFEaq/9+LVFD+PtPvtZY3Ulw/
-	 gvIb3mcU4dY1SatsuVY5ppbpymZZD/cS54IlSYS3xOcK6V9Jhvq0fP8BjVCCPfveSa2fF
-	 NUpmDnFpEseCm9IWdB3lsFGYaqrYizALI+Mv3flvX3jOZvZ0dWpzV1n0YXXrbdTiDzI/t
-	 lbMzfGuijk0bpWbNCath2nkAXoP6eycsmGRpy2pv4mB8Rf7WQIFJTn4QpEm5P2F3BLSkK
-	 GXJgMUNFEjneF9/3TVtnwgkkUa6ETCS8Ps9OclFNSLdhCbWX8D60m0AygRfSrEnKwWA==
+	t=1798327814;
+	b=ZRDyNmjv/Tsh3vOMwmDFFhcSk+3M67WUQP2hZoXzqzHmSCYESoufRRXfZAYRbWxco36M
+	 bGHWQ/3CL7KB1vMIlN+mJIR0WlWX1tEnb3UB3eu+o3uk03Pu6mFKNvPTDmmwwLuXIc3fp
+	 Vp3Mc284R4kfkibAsYqXeBitZ9Pr5+lkbk0xxpO4Cre9GqVjvwNcH/cUs5ESGi08TrqT4
+	 jJkEhTLUXtjc6x2ouohYMi9/svuieEcSYY8HEVwll9Vphpz2nJ/NJtt7fYPQOYz2eyQze
+	 IiXDBO0ATXqZRp/HG/HwTVGCfid/qlWvUCxINuFE60v/VCkKmgZ2fjac3/W1Z183w0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798327817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798327814;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Z7OsaPfc5VWOu+RcD+He6ASDffvwq9+0orZkm5SF5xo=;
-	b=pVR2Fnz1XpqCaC0YvuxN+mWhTXMtnsdWsndYCXh8G6rqXugW/w7vrs+rkGNToZC57M+x
-	 Z+u1nWw4oFpZ08BP9NffbhoDC8kzSQVA0Fpbbvq1btofDfSgMvrE41S1kF/H/Tp1EJ4Mb
-	 6Qi1kZYK8KWzyeQ/YIMduIyEowrO/pd9wyFX9DqPUlGej/OGuEQXhbWXtbDCoc8drma+O
-	 /LLnHvSXrjCGYF4uSzPKETQLM/Ir54M0dajRcZo5Z3B36gofqcbwVwu4Uk9kes79g0n1S
-	 VzHL775E77zybb9ptH3A3Rm2rXbnVzT4qK+Qvs7cC9w8KZJ3CBNDyArhInVZVJ+yYsg==
+	bh=K4hvQKNTsHTisKd2/0YhgSJHP2tYjxqZ4OhLUCTn9CE=;
+	b=VxO4QYDhOPA6L0gJ0ibmo56y89SWsC/zkZfknGmWCC8l+HBmuqyFaCMFyjBF0WSnU4c9
+	 16X8wJbr+mj1PKYV0BqmwT/mZr6otQgUlFSv56qOIIvsVIGwlF/cqaEwqe7JJI/vvZPfm
+	 rveKwmjx3OIAfGEnfhMHLFR2Y3bbzkt7pSUTgobALMymACM05YntGeCEuTAyqJQuecMvm
+	 kr/S6vJ7njmzBhFyZfi8YfJ3ax8vB1E8A6fS3uztOwB7ZFCZyXAQRqUjhUCw4YzOUyBP0
+	 mmcSm3QzvFad+eAFejj5kr1WkBY3dv/UEC3FArh0fijudJ1R0khEUTWZgMK7YhP98pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkreLEtK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5pMMHTa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32028606A33F;
-	Sat, 26 Dec 2026 23:30:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0BD606A326;
+	Sat, 26 Dec 2026 23:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkreLEtK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B6411F000D9;
-	Sat, 26 Dec 2026 23:30:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5pMMHTa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 091251F000DA;
+	Sat, 26 Dec 2026 23:30:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798327817;
-	bh=Z7OsaPfc5VWOu+RcD+He6ASDffvwq9+0orZkm5SF5xo=;
+	s=k20260515; t=1798327814;
+	bh=K4hvQKNTsHTisKd2/0YhgSJHP2tYjxqZ4OhLUCTn9CE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=DkreLEtKEl3w0mYwjX9p1TUcSyOpBlNgQQDfFtVlosgqYx5uAQ483PgevXBXT4UL0
-	 JDXNx0K1OuF2PQ8UnhsnVx1VdTRdHdRcyCVwL8RS3qmqQR99OFjXV0mDirlwODdzNE
-	 lUwSY0gO50LgZGgkZGxd77XhHyENN+ERKffnKmq/Rp0MRrUoOSGz5b1H0/hZuIjJFO
-	 j98rxFKaSQerXv0dxKl9QJsaveEt2EKFE8aCkROjoFOuVnSeLqGZ/x/LrF4ceHLt3S
-	 E6eBSV7/3sZbGJXNLzE7C19AZWc/ivcMRbEhU+2DzYYDzBUjafKZJUYcMMRk9+wGR7
-	 pc5k9QK95LSKQ==
+	b=a5pMMHTaWjXonoMn/i8O3JH5vs8NFBHE544RzLhKQjvezKSna4AXeOxvDFhfysc1M
+	 cW4Fa21U+lx0bmMLpg/S/bwTeuNKlTDTAQ8+CiePjRkZeS5rAJMH3bnhwwbmNQ7+DU
+	 VdrtIcUJs1LpVDZRRAeEJFZLvaYGyzGZYaedtJ8ZAE+mtaX47MArofDmAxVk3jjjoK
+	 tC5S+ezEvu59ZDg8AQLZk1jfd9qtPlHYCCfYRBb1qWerMaV3yRIoYLz583xP65hd2z
+	 MLr7ghgwwwqFIl4aSjCwkHEkuurd+ppe8Wqaa3hfRrW5wazpknP0GACLeyFA+yMqmj
+	 H9F8dUaU6S7/g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D3E392653D;
-	Sat, 26 Dec 2026 23:30:16 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D29392653D;
+	Sat, 26 Dec 2026 23:30:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,43 +54,40 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net/smc: keep the read of the urgent byte inside
- the RMB
+Subject: Re: [PATCH net-next v2] ptp: Annotate lockless max_vclocks reads and
+ updates with READ_ONCE()/WRITE_ONCE()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179832781553.1075103.2427547623310316757.git-patchwork-notify@kernel.org>
-Date: Sat, 26 Dec 2026 23:30:15 +0000
-References: <20261218-b4-disp-04cf85a6-v2-1-95ccd669d291@proton.me>
-In-Reply-To: <20261218-b4-disp-04cf85a6-v2-1-95ccd669d291@proton.me>
-To: Bryam Vargas <hexlabsecurity@proton.me>
-Cc: davem@davemloft.net, sidraya@linux.ibm.com, mjambigi@linux.ibm.com,
- willemb@google.com, kuba@kernel.org, pabeni@redhat.com, edumazet@kernel.org,
- dust.li@linux.alibaba.com, alibuda@linux.alibaba.com, hidayath@linux.ibm.com,
- tonylu@linux.alibaba.com, linux-kernel@vger.kernel.org,
- linux-rdma@vger.kernel.org, netdev@vger.kernel.org,
- guangguan.wang@linux.alibaba.com, linux-s390@vger.kernel.org,
- wenjia@linux.ibm.com, ubraun@linux.ibm.com, horms@kernel.org,
- guwen@linux.alibaba.com, raspl@linux.ibm.com
+ <179832781253.1075103.1060056856081657953.git-patchwork-notify@kernel.org>
+Date: Sat, 26 Dec 2026 23:30:12 +0000
+References: <20261219101955.1945-1-kerem300yt@gmail.com>
+In-Reply-To: <20261219101955.1945-1-kerem300yt@gmail.com>
+To: Kerem KIRMACI <kerem300yt@gmail.com>
+Cc: richardcochran@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ vadim.fedorenko@linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Fri, 18 Dec 2026 20:07:04 -0500 you wrote:
-> From: Bryam Vargas <hexlabsecurity@proton.me>
+On Sat, 19 Dec 2026 13:19:54 +0300 you wrote:
+> ptp->max_vclocks is updated under ptp->n_vclocks_mux in
+> max_vclocks_store(), while max_vclocks_show() and the early check in
+> max_vclocks_store() read ptp->max_vclocks locklessly.
 > 
-> smcr_cdc_msg_to_host() and smcd_cdc_msg_to_host() import the peer's
-> producer cursor from the wire without bounding its count.
-> smc_cdc_handle_urg_data_arrival() then uses that count as a raw index
-> into the RMB, so a count past rmb_desc->len makes the receive tasklet
-> read past the RMB, and recv(MSG_OOB) hands that byte to the application.
+> Annotate the lockless reads with READ_ONCE() and the update in
+> max_vclocks_store() with WRITE_ONCE() so concurrent sysfs accesses do
+> not cause KCSAN data races or load/store tearing, without taking a
+> sleeping mutex in max_vclocks_show().
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net/smc: keep the read of the urgent byte inside the RMB
-    https://git.kernel.org/netdev/net/c/fa3fe4f8b22e
+  - [net-next,v2] ptp: Annotate lockless max_vclocks reads and updates with READ_ONCE()/WRITE_ONCE()
+    https://git.kernel.org/netdev/net/c/963f19e64c4a
 
 You are awesome, thank you!
 -- 
