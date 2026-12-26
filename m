@@ -1,98 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798262329;
-	b=xSbBX/hxQdFUJxIOTRP3LzP/hrxh2oSgRyK6QSCXbcB7/1uRllf1LuyLA4x5bgfoJmm5
-	 SQgPCi77zcKuj84csethI3J0Zp6BPO3sMbmHEIhnzLR0ng2gYiovVFD4Kcebutz0ECKl9
-	 f5ZGYdL7BQ7dbcz1lIUrBDv5GPXVbFWXE6kWzR7F+YjAYu6j7X8ApzM/lRB2let/GcpC1
-	 pCMlDa29p2XGAsmrjEAJgpgOrkYToz1P9lbuWNdvrT8TumxV1WEZWf1roXQIdt+ltCzUC
-	 Eraps+yOe7wllkFSTAxbo325cmQyt5RBiANDovMQG2uReKc1txblAnxNXYVcH2oKVSA==
+	t=1798262661;
+	b=yhIXoBwz2TrI/pUvs6S54L2rN7OZL6HYzLvZeeq80lsCflMnWSRRjl53QL3/BksGtnFL
+	 KWqoO5GU3mUCKdZTi6pkhNLv/lHEfjx2fpSsbPXIKfW2mx2HHRIYA0wlNZKDweR0IWG0E
+	 hJ6D93aMEu1GduG0XrDoii91dveCUJDg0i+5fOJAFg8IvxMNOw0eLvaCJd7I+/NZr7HX7
+	 m9adW9KnajeoeFkYUmWy9Y7jvWlEJsEqi0eUsQQNGgJxzTeKJMLxO8etVDQR3/SAAvgDF
+	 cede4lbxxldEeu5DL2YalWiA3uIXxgetH5hd5GLs8ucBkWv2GHEbOj8V7gzJTaeH+vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798262329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798262661;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=b+1l3x8rprkMijSoGM6O8Orl3TEe6+/KOsyX8xICjVs=;
-	b=rqJmQmXKOfFwN67VU+/fl0CmjYKCky9z20EcE1CGdHEJMy6Rvld6/HEoYVz/JfIYAqEc
-	 QbrU1aOCXVUM1Rs8M0GIJoXoOP+NhMRenDI89lD/CYiMZzeNGG1iKb9oxWjsZtdWKo9vc
-	 DGRgYl/VT8xqo3Brb3R46IHqxCbmdKvCsC5CCCjo9YifM0wt5+VOpGe3rjwfuSgVTJjsZ
-	 RuP0t26YttMv3y9NeNvgMpr9EU5aa6XqC9Bvh9al0uthMjWNv89nT9u1dUGgznMZcIcAa
-	 srpYENNFlz3es7IbkC4fGkL1nVA0qw1N/A9j3Vj+ZnCSkaiRSu2lzkLSXfePYk5+MUw==
+	bh=oE9V7eoP2oe6HXwos/YViETjCRvWVmrT+xIqeEHeYng=;
+	b=LEuoF2HLNhcm1ZYGjCGBJp5JKkVks8Fmy2cpEJxTbg04K0sWizV1z6AYOMLDy/1wY5Od
+	 X7RkbBryjjfJzxSS7rNC/1dIL/q7u7XAJRy87aV2gLtpdePO8vC6ktEXdumlBgocdST2g
+	 vjL8qQln0dNDEN6sO8LWf8WroBKQAzLyg3hW2ER1hZREgWRtVjRq+FMrrADl49Qln+9Xg
+	 a4X1+LaiYxgNAKdkuLsQh6fkIcz4lUCK/512lnHu5sm3jMi/Py2mgpcegi6YF4lbia0WI
+	 iFYh3mMkEKl4YzI4QoU6lxjRF7y1xqQ6rPi0l8rCT3bBT0OokHOnGoDf08sEhLsDT3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VeRJuVTR;
-	arc=none smtp.remote-ip=74.125.229.2
-Received: from mail-dy2-f2.google.com (mail-dy2-f2.google.com [74.125.229.2])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ff0mBAGe;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE7C606A31A
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:18:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE7C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951A8606A31F
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 05:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 951A8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VeRJuVTR
-Received: by mail-dy2-f2.google.com with SMTP id 5a478bee46e88-327b1d5824fso3075728eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:18:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ff0mBAGe
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38adbe81e8dso4848939eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 25 Dec 2026 21:24:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798262328; x=1798867128; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798262661; x=1798867461; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b+1l3x8rprkMijSoGM6O8Orl3TEe6+/KOsyX8xICjVs=;
-        b=VeRJuVTRTt2O8p/t2372AqTwTofrwwE4HSvPKfjI3NrwTzsD4ywv6k3LN7MdF9yO3Z
-         26dTUWIbo0KeXJI1vMutttrQdnDRoU2NPEeEuBF33gC2KthLWkt5cbS8QmY4mEP/TyCk
-         Y7C6ix5JGWaCCFBfLu78ihi9px5tP05CYj42z2U8cpIEbvHUWLmQRTH/mGMCkGl1OOWQ
-         kyaV6oikyVepzUZ0nMRZgTAu1nQYHfNh9eB8bOfsz3sEwr8YHCqZNLrRFwC3z+g3zzeJ
-         xI+XmMejQNNcnoGMqCXJFhZ6Igp7F7/G52uNe4Y9yZebVEiut3G1pD6Y/JFzQ9DzNxnq
-         LSkw==
+        bh=oE9V7eoP2oe6HXwos/YViETjCRvWVmrT+xIqeEHeYng=;
+        b=Ff0mBAGe1PF3WJUc6PozXYj3kDGflBcfQ4JraguSUQ2BKeGj9fVy6nmSsMIpiPhFEg
+         uz20XJ3VL1mCKeRqo9AD5GiP1Wn3SYRyhyxOjTuFGsxzYyx3pmCng0NC8Jfkooq7qLyT
+         cttmFYKEe7uFuWnRENQr9Nkz3dJa90D5LqtsD5a+z9+uW6kxY3letEEUQPYBj3o4nQG3
+         BjbeH6xvs7k1FOEJOPu/qIw2hJIYya7TPwYt6KZsmiKiPspnZZ5u1fnyVGl8mtw1NYg6
+         TMWhWlLnFIFOQo5ZVSNVo92G7uicwr6UwbPpX3V/0QDELNxxIbnWwp2lO1C16AU6nXE8
+         JSwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798262328; x=1798867128;
+        d=1e100.net; s=20260707; t=1798262661; x=1798867461;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=b+1l3x8rprkMijSoGM6O8Orl3TEe6+/KOsyX8xICjVs=;
-        b=P+RvK+FVkww4Jl2f67dyXvrdIbB73j05Iy7YemZ7f+HqpBhRKbJKOvHcjTjEvV7aEH
-         puNy61Iuq4r5xIgWyT6DtVA46Bv4di5/fufw+S1CU1lG3PboeXx7nSU4UHM72M8z6SES
-         ZKeva8bKj/88uP+AbqSqHFwVRbV1z2LBOAYGQrggbWxvSfF7ktLYOYXYNIceVzBiI1Gd
-         0tjEnyT/FadGoB7hNbsL7ppQOooIpyeMatvzEsp+aRWvrSLXqgMyYbJhqlpn1tj4tbcz
-         BE5VJxciFkyv0sQxX47/x4B/N1RicsEJm9C2Ue2navpRXZVEt6O4c9oU91sin23qGdSj
-         VsCg==
-X-Forwarded-Encrypted: i=1; AL+hErEgawlkDemzjz8yc6PYjkhBUpwE73xlFZMLTGoqJiB7gqm5y5PB7Oica3Zq7u5ODeJI6xAUHmCGLDieYNs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvSAMl532ontoqamt8IS5ANFY4Qy0p5r8tjW+N5jH8eRd+2tGP
-	xeQSkLSC9k8duGgsszd5aCPnJ00ZKYw67JkhRJqukTMJu4I5BYKiLw2I
-X-Gm-Gg: AZFdTZePGsF89Bo1xtOyg37SkLV34aHU9sDpNiby1rwkW2TZDD672tgBvQ9Rnub69WR
-	eml9GD6qCevXyFrpLT0ejDa+XiygawJSMbYCwIBlKPLYpFYRgm/Lr4lP2NcapgRw8D1HBYohOzw
-	TBZS6qoiFEz5AuByCYoPiefITzLkjpTBFdPiopFrknvhMuyzJEIZlygX5xA+COfKl33BlRUIGxT
-	ZPx0BkdORB/jgpfGW/OaGXJbA1ek6i42k5q2+8kucHoYjxiIAol91z5jcbneg1dRd2Eo6iEJJAH
-	Zd1KFoidn5gOTJoZXxB5SCFvGbc8wbU2wDsAtCfbGZbQvBFRan6dy7wzG6YoBAkvQOqfZsEv1xG
-	Jm+SpUcsc6T+VSm9uv6fb1HXjkwfEwRDepwZ7P86j6AmLlZsG7C8DpUpeZFzzExSRvr8y1dUgqz
-	76N65INvseqJu93tXPlNraKLopOZk0I/fnFX4HgOkI/FDiDgRZ8uOvXPJjhlRSGCNx/id7Aq6b3
-	T0t2misEXSMQm8oy8jjzuqPR1auoBE9pcD3Vp8t8l0DgCIWINDe2hPoArvD44qrivntNeJNYkaB
-	1SygML/ZU2lyQ+2FdkkGT20dq/3ZgYkden2GauSp8worWg==
-X-Received: by 2002:a05:7300:dc05:b0:38a:37a4:c403 with SMTP id 5a478bee46e88-38b18206227mr20071547eec.8.1798262328005;
-        Fri, 25 Dec 2026 21:18:48 -0800 (PST)
-Received: from MS-A2.. ([38.71.27.225])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm1793774eec.17.2026.12.25.21.18.44
+        bh=oE9V7eoP2oe6HXwos/YViETjCRvWVmrT+xIqeEHeYng=;
+        b=CtLqJU3JZxPCa940y42ulwPW3dO8qW7xDCsuk681grOdxZ3rlGBHms7SjBt8nvKbb1
+         WyUhVdKaJ3/im8QlCCU/aODykQB4eiSfN8xiue51DcmC+L+Gd0C+TEa3JRYazDLOQb/2
+         EFKIGJOZNCrf7YJBJZLHARqhODW5bbcUM+rUaWYhHWIaMVnY0C6iT+ROxpecz7a4v8LT
+         Z8o65SSvFzdgR+PxIzl9f9cBqmWu9aFLC/dAxImVvJ+Vjvazh1sc/bnANX5OFM+AN+vG
+         ywOmSkp9dbqXybzQrP/CzgmTkPPxUPui665xcLFCNEi5I9psOup+XrxnVaOscuqqCExw
+         ustQ==
+X-Forwarded-Encrypted: i=1; AL+hErGxVqPQaCtl2kNkY8tAREShWvc3bP2KUcz/VJq1xSmS1Mn8IaUKoFnRmzDBG5c+xeQN/iS3TlrbJg4la3s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjY2IKx33JPr3Y8D3ifKa9AtdlmpKaR3v/7mWfqEOs3H2p2S6D
+	aKsUiJlX7p+AqwaTMaWQe0E3tQbK23kKxYUjjK0p95vcKKt0uJHAqpBn
+X-Gm-Gg: AZFdTZdEZSjv7DSyDlAjR1piNgJcy+jAPaHorNz+9eBGz2z9sxe5JH8cyfPtLOwn8tR
+	fMrwOEk5bzuGE+BKrlaCoUnawwIIxa5wW7GTYa19/Y110rFXJXopHzYOI4EckT34FAlpIHTXhGo
+	QFA20nLuJLLIg+8irwuHwJ81qP5Bv8bg2SeStodt8GgYKUsjNLhWv7uFcgei8ZDDvqsmW3mYpbL
+	S0MoqMFoANOAB0KHMXSp/AR7+1bT/qEJPgS/vmzEqIQUrLqElWzIzgW4F+Kd62uLzLoEgmDn+sw
+	S+XSPj2J/Zh93HKuzCPCRpQDHzyqFR2NYPsATqALeCY3ArUf6Lki7Gz8JzA9Vaokkg3m2ea+Vyh
+	Hh9S+0ef/h9MdO/W3S/Bwpmidn0ILgSk58Iov7b/mJ1SHWTGm/MFcr7t89VZWvkWC+xger62LTl
+	6Z6fwrMoYRJyxQNgC8kdkUTcrf6U6umoSGoR9pfr1sYTYejORIYoKcF7E3kIdMLu5Pku623E177
+	sH2NovaQHyfssOypXWd8pZDkkSByEEWjXF4y08VNSPlqrN334xqKMrCfq7IfhAFodlnNiuTkZmk
+	Slj2525gLD77QaRHx6UQkC8yX6XWih6YqK1jpBaOlFlD3JI/GxqRbObeS7Z+uMmwTV7ou91tF9E
+	JhwGzRyTiy1BdISAFvsv9IUJeaM9zA+zwAA==
+X-Received: by 2002:a05:7300:80d6:b0:387:43db:4d6 with SMTP id 5a478bee46e88-38b18345ef5mr21829972eec.5.1798262660688;
+        Fri, 25 Dec 2026 21:24:20 -0800 (PST)
+Received: from localhost (144.34.225.111.16clouds.com. [144.34.225.111])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d032063cdsm33305343eec.29.2026.12.25.21.24.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 21:18:47 -0800 (PST)
-From: Li Ruijian <li.richking@gmail.com>
-To: Jason Wessel <jason.wessel@windriver.com>,
-	Daniel Thompson <danielt@kernel.org>,
-	Douglas Anderson <dianders@chromium.org>
-Cc: kgdb-bugreport@lists.sourceforge.net,
+        Fri, 25 Dec 2026 21:24:20 -0800 (PST)
+From: Lai Jiangshan <jiangshanlai@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Will Deacon <will@kernel.org>,
+	Boqun Feng <boqun@kernel.org>
+Cc: Waiman Long <longman@redhat.com>,
+	Matthew Wilcox <willy@infradead.org>,
+	David Gow <david@davidgow.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
 	linux-kernel@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	Naveen Kumar Chaudhary <naveen.osdev@gmail.com>,
-	Tim Bird <tim.bird@sony.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Subject: [PATCH v3] kdb: fix NULL dereference in kdb_summary() before bdev_cache_init()
-Date: Sat, 26 Dec 2026 13:18:36 +0800
-Message-ID: <20261226051836.194855-1-li.richking@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	linux-kselftest@vger.kernel.org,
+	kunit-dev@googlegroups.com,
+	linux-doc@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	Lai Jiangshan <jiangshan.ljs@antgroup.com>
+Subject: [PATCH 0/6] locking: Use compact lists for lock waiters
+Date: Sat, 26 Dec 2026 13:24:10 +0800
+Message-Id: <20261226052416.87131-1-jiangshanlai@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,72 +112,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Running the kdb "summary" command at an early kgdbwait prompt crashes
-with a NULL pointer dereference in nr_blockdev_pages(), because
-kdb_summary() calls si_meminfo() before bdev_cache_init() has allocated
-blockdev_superblock.
+From: Lai Jiangshan <jiangshan.ljs@antgroup.com>
 
-Calling nr_blockdev_pages() from kdb is also unsafe later on since a
-stopped CPU may hold blockdev_superblock->s_inode_list_lock. Read
-totalram_pages() and global_zone_page_state(NR_FREE_PAGES) directly in
-kdb_sysinfo(), and report "Buffers:" as "unavailable" unconditionally.
+Mutexes, rwsems and semaphores each keep a pointer to the first waiter.
+The waiters form a circular doubly linked list, so the first waiter's
+prev pointer gives direct access to the tail. This saves one pointer
+per lock while keeping FIFO insertion cheap.
 
-Fixes: 1008fe6dc36d ("block: remove the all_bdevs list")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Ruijian <li.richking@gmail.com>
----
-v3:
-- Print "Buffers: unavailable" unconditionally and drop <linux/fs.h> and
-  the blockdev_superblock check (Bradley Morgan).
-- v2: https://lore.kernel.org/r/20261224104633.3159354-1-li.richking@gmail.com
+Each lock has its own code to handle an empty queue and advance the
+first pointer on removal. Walking the queue in either direction also
+requires detecting wraparound. Commit 0adc92b910b3 ("locking/mutex:
+Fix ww_mutex wait_list operations") illustrates how easy it is to get
+these details wrong.
 
-v2:
-- Rewrite the commit message concisely (Greg Kroah-Hartman, Bradley Morgan).
-- v1: https://lore.kernel.org/r/20261223070203.461205-1-li.richking@gmail.com
+Share that code in a compact list (clist). Its head contains a single
+pointer and each entry still uses struct list_head. The sizes of the
+three lock structures stay the same.
 
- kernel/debug/kdb/kdb_main.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Patch 1 adds list_entry_safe() and a KUnit test. Like hlist_entry_safe()
+and rb_entry_safe(), it returns NULL for a NULL node pointer. Patches
+2 and 3 add clist and its tests. Patches 4 through 6 convert semaphore,
+rwsem and mutex. In the mutex slow path, check whether the waiter is
+first after reacquiring wait_lock, before deciding whether to request
+handoff or spin.
 
-diff --git a/kernel/debug/kdb/kdb_main.c b/kernel/debug/kdb/kdb_main.c
-index 40c332d2179d..4ea0e835cc63 100644
---- a/kernel/debug/kdb/kdb_main.c
-+++ b/kernel/debug/kdb/kdb_main.c
-@@ -24,6 +24,7 @@
- #include <linux/vmalloc.h>
- #include <linux/moduleparam.h>
- #include <linux/mm.h>
-+#include <linux/vmstat.h>
- #include <linux/init.h>
- #include <linux/kallsyms.h>
- #include <linux/kgdb.h>
-@@ -2371,9 +2372,13 @@ static void kdb_sysinfo(struct sysinfo *val)
- 	val->loads[1] = avenrun[1];
- 	val->loads[2] = avenrun[2];
- 	val->procs = nr_threads-1;
--	si_meminfo(val);
--
--	return;
-+	/*
-+	 * si_meminfo() calls nr_blockdev_pages(), which dereferences
-+	 * blockdev_superblock before bdev_cache_init() and takes
-+	 * s_inode_list_lock, which a stopped CPU may already hold.
-+	 */
-+	val->totalram = totalram_pages();
-+	val->freeram = global_zone_page_state(NR_FREE_PAGES);
- }
- 
- /*
-@@ -2413,8 +2418,8 @@ static int kdb_summary(int argc, const char **argv)
- 	/* Display in kilobytes */
- #define K(x) ((x) << (PAGE_SHIFT - 10))
- 	kdb_printf("\nMemTotal:       %8lu kB\nMemFree:        %8lu kB\n"
--		   "Buffers:        %8lu kB\n",
--		   K(val.totalram), K(val.freeram), K(val.bufferram));
-+		   "Buffers:        unavailable\n",
-+		   K(val.totalram), K(val.freeram));
- 	return 0;
- }
- 
+Lai Jiangshan (6):
+  list: Add list_entry_safe()
+  list: Add compact lists (clist)
+  list: test: Add KUnit tests for clists
+  locking/semaphore: Use a clist for the waiters
+  locking/rwsem: Use a clist for the waiters
+  locking/mutex: Use a clist for the waiters
+
+ Documentation/core-api/list.rst |   9 ++
+ drivers/acpi/osl.c              |   2 +-
+ include/linux/clist.h           | 223 ++++++++++++++++++++++++++
+ include/linux/list.h            |  13 ++
+ include/linux/mutex.h           |   4 +-
+ include/linux/mutex_types.h     |   2 +-
+ include/linux/rwsem.h           |   8 +-
+ include/linux/semaphore.h       |   6 +-
+ include/linux/types.h           |   4 +
+ kernel/locking/mutex-debug.c    |   2 +-
+ kernel/locking/mutex.c          |  51 +++---
+ kernel/locking/rwsem.c          |  85 ++++------
+ kernel/locking/semaphore.c      |  39 ++---
+ kernel/locking/ww_mutex.h       |  27 +---
+ lib/tests/list-test.c           | 266 +++++++++++++++++++++++++++++++-
+ 15 files changed, 586 insertions(+), 155 deletions(-)
+ create mode 100644 include/linux/clist.h
+
 -- 
-2.43.0
+2.39.5 (Apple Git-154)
 
