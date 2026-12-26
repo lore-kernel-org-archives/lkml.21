@@ -1,72 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798310605;
-	b=MFMypdp5VUWnItglV4eCyqg2nY84cMxYwA+ilAlQomuayCUl0G2uBb2eL6934l4UcW5n
-	 aAoltgxj3agi5z8sbyZlvVxbhuFl/nEUBdwPeeKZUM2B7Y2MX6A7dC/yFcc1ENaFdK3XK
-	 qPXy+EQjh7Jdw//k+8qhg2kuyalE11LKNYEmhpWBSEpmqusbQcUBJ++3cciul9UBSyY08
-	 r+P+/daWB55YAaCd1+DhY5o+6CUq2v36MsBTwuSyf8aLNhp7MNCd1vuh2hOUZfsHuwHP3
-	 Oz5DlBt2lE0CmbYgMn8hc1ac+2gkLcvnZJXq0kWY74cvxmxbzao5vETvK1xNpfx26RQ==
+	t=1798310989;
+	b=ESvMOKHbrhKdjvKnpnm1UgZnh+MGKJejxqtHlwT8bK6NkJWiy9myL6Q2T0+4jm610PaF
+	 C3TVvrBnH65HXbgzOQxS2qjLMNKLVIQ+Ngj7Eh2upvHVGKgzx+YFTMjejBd5uH2RjFvS/
+	 2LnpMXG4lFMbZZLZ4NDXIWz3qfsKSPxXB3eQ8A0/czj/jdAFPNPx/pXda3p4ppRitIZ5R
+	 6b30Vb+twAm070iNAvw7Gckhc1PJDZffDcBAMdPF/xAYW6MIiCcWRG6E7O1I5NQ7kjR5k
+	 3IOJ1apEvhmUEl49Q9zL70XRUL5O1ztU2LhK4fF8CwClLemJnV6EzvbFy6BqCCfcvWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798310605;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=ymoUUTyeZ9aImEmkVSYkJC1MiCRVi+qD80ILAUhB7Go=;
-	b=1dmOOoAN3KvATVP/mDk6qU/yij6/ICJsr1zGGtsX/WodIFDu/nO2D35mSaIrOIuCM2Nt
-	 jEDvKInj2/OGY2re7Vid2bOkdOoSdDNN9Q7cYegGH2n6Wm65GfvPhvXQuGEMLoQ7EqEa8
-	 Rc3vcmkR5pN/4knZrkCfekHpf5nwV8O9WnUTIjsExWWkgUKaN6SVaEJnAoc5DZpm7DKyf
-	 0YZiuqhU2X4WpqQFsuDj4u13x9SkbeGg2M7SqzNptXAsSruOQ+srVPnZgv12H/BynLKI/
-	 PtsPxkHTUj/GnUT+bTvisuvcjJFptfQB0eZuUJuMMTUWdvrm960xVwXM371L5cCkbvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798310989;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=k8dsw7Q7Ulwnb9z3iRZr5wGcPPG1IxOnPcY+mLGHMU4=;
+	b=Cl1MleWdW4nCCBHbi5kGwIATZ9d/l8pRXXltxuO4O7UCZnuuavNgIZJTrw9TbEgV/fxJ
+	 qbZPxcLXaL4rwSe/3ilv0ddoVLPvMkdv2o/rYwyL83oBt6eQjYLzxuo1+XAuOX2SKiXxE
+	 TL04Zo1lYUKaMuKicUAogcxOjEiSAD+ThTmVeBFwBNkiCUgXuyjuNgO4SQyMpU6qwiVJn
+	 1QSljvuMqhdXV3hmJE/EBiLP7xB3qm3ppsntpJJ4xaeB+y+IOX4xe7OZZMreouZBnJkJ6
+	 am0N055qtIkSMzeZiTkfvqY3htJheGE4Ixxg2sNREIIIKKD7TLuTyOf95Ut4F0AIKJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xYToWjgh;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZO8cfKqm;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iM1S84lG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDEF5606A31A;
-	Sat, 26 Dec 2026 18:43:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDEF5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86440606A31A;
+	Sat, 26 Dec 2026 18:49:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xYToWjgh;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZO8cfKqm
-From: John Ogness <john.ogness@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1798310596;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ymoUUTyeZ9aImEmkVSYkJC1MiCRVi+qD80ILAUhB7Go=;
-	b=xYToWjghNeP9+J9+XfIt/aq6Ke2944DGsbEnfx5wwfu/fPyiYtAHboDRLcAMQjsVcipoRp
-	nQu8Rm3+lVv6cHoTO6QpAFAGq40oT/fA6f2eC9xFufDgA9TdWa/1diCPrI9kCDxa13SGKg
-	GggWaerGg5dblj5EFuJCJ/drKv/tMPH1igPHFgMioV9akMCA7HBWICijBAdf357xG7VsK4
-	NVbT0TWGli28atooprCH6+LZnrtX6ZMSPRA3Y9g89D8AFVkNPjebjPVyd8l2Y1deefvoHV
-	gOwNDVhq1Tz4+2Q5GfY1fR+Ll76iCSv40tZp7J0hUjJco9PeZSc1C9DD2FUjsw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1798310596;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ymoUUTyeZ9aImEmkVSYkJC1MiCRVi+qD80ILAUhB7Go=;
-	b=ZO8cfKqm11JaEYoHWUwPCKIDf258Qmdc2/IaLHZbI5MmTVc739yu5ILQsAStx00twv0F3B
-	LWmM7xs8u0kEn6Cw==
-To: Bramuel Barack <bramwelbarack89@gmail.com>, Petr Mladek
- <pmladek@suse.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri
- Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, Bramuel
- Barack <bramwelbarack89@gmail.com>, Russell King <linux@armlinux.org.uk>,
- Steven Rostedt <rostedt@goodmis.org>, Sergey Senozhatsky
- <senozhatsky@chromium.org>
-Subject: Re: [PATCH v2] printk/nbcon: Touch watchdogs in atomic flush
-In-Reply-To: <20261226114655.53118-1-bramwelbarack89@gmail.com>
-References: <20261220182422.29287-1-bramwelbarack89@gmail.com>
- <20261226114655.53118-1-bramwelbarack89@gmail.com>
-Date: Sat, 26 Dec 2026 19:49:16 +0106
-Message-ID: <87pkun7uij.fsf@jogness.linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iM1S84lG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEF2A1F000DA;
+	Sat, 26 Dec 2026 18:49:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798310989;
+	bh=k8dsw7Q7Ulwnb9z3iRZr5wGcPPG1IxOnPcY+mLGHMU4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=iM1S84lG3zb90Q3AoqtHzk0kNsgXqGuH79EhZ4ao7xEStDuZpAYBrIjoYd+pp6QH5
+	 ZksPFhtz9eDj6VWukAdJz59Z95LGldLmWc0x9qxHXhDMpsIuYvrWNeFnrz+TjDt5E9
+	 Wo8mWQ6VkAu/kGAXD6DKdeDMTUiblDUG/0sxqxxIFUZq/BqkzjJzIudMNfJxE0VNul
+	 49ManEqzA2dQlWXtX/ft91ljM/Kld6BrhKfsnXOIhLWfSy4NkkMRviBm4yIii6Gp/q
+	 rm6IDhp/eUWfrVOaWqo1l31IZAaBOD/ZfL428li0B/OPrd4F/xA5VfaxJx17gpj25t
+	 KUdz36BrXSxZw==
+Date: Sat, 26 Dec 2026 10:49:48 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Javen <javen_xu@realsil.com.cn>, "hkallweit1@gmail.com"
+ <hkallweit1@gmail.com>, "linux@armlinux.org.uk" <linux@armlinux.org.uk>,
+ "davem@davemloft.net" <davem@davemloft.net>, "edumazet@google.com"
+ <edumazet@google.com>, "pabeni@redhat.com" <pabeni@redhat.com>,
+ "nb@tipi-net.de" <nb@tipi-net.de>, "maxime.chevallier@bootlin.com"
+ <maxime.chevallier@bootlin.com>, "netdev@vger.kernel.org"
+ <netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+ <linux-kernel@vger.kernel.org>, "daniel@makrotopia.org"
+ <daniel@makrotopia.org>, "vladimir.oltean@nxp.com"
+ <vladimir.oltean@nxp.com>
+Subject: Re: [PATCH net-next v8 1/4] net: ethtool: tsconfig: allow selecting
+ a provider
+Message-ID: <20261226104948.4945d198@kernel.org>
+In-Reply-To: <3291a41b-d425-4548-b85d-c8a152492579@lunn.ch>
+References: <20261214064136.617-1-javen_xu@realsil.com.cn>
+	<20261214064136.617-2-javen_xu@realsil.com.cn>
+	<20261219131934.7a36dbf3@kernel.org>
+	<b72f392c972347e8a60937794e27545c@realsil.com.cn>
+	<20261222120511.59be4527@kernel.org>
+	<15b6faa82d134906b2ff17dfbd668c26@realsil.com.cn>
+	<20261223152843.68c66669@kernel.org>
+	<3291a41b-d425-4548-b85d-c8a152492579@lunn.ch>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,27 +74,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On 2026-12-26, Bramuel Barack <bramwelbarack89@gmail.com> wrote:
-> In emergency context, such as WARN(), nbcon flushes pending records
-> synchronously via ->write_atomic() with preemption disabled and IRQs
-> potentially masked for the entire backlog. On slow serial consoles,
-> busy-waiting for each character while flushing a large backlog can
-> outlast the hard lockup threshold and trigger a false lockup report
-> or panic.
->
-> Commit 687b9af7fc3f ("serial: amba-pl011: touch the watchdogs in
-> write_atomic()") addressed this for pl011 by calling
-> touch_nmi_watchdog() at the end of write_atomic(). Move the
-> touch_nmi_watchdog() call into generic nbcon_emit_next_record() right
-> after ->write_atomic() so all current and future nbcon atomic consoles
-> are covered automatically, and drop the now-redundant call from
-> amba-pl011.
->
-> Suggested-by: John Ogness <john.ogness@linutronix.de>
-> Signed-off-by: Bramuel Barack <bramwelbarack89@gmail.com>
+On Thu, 24 Dec 2026 11:31:20 +0100 Andrew Lunn wrote:
+> > I'm very far from being a PHY expert but why do we need this state?
+> > Can't we evaluate the condition that attach uses every time we need
+> > to know?
+> > 
+> > But in broad strokes - yes that's what I meant  
+> 
+> It is history, and to work around issues with semi broken hardware.
+> 
+> If i remember correctly, the Marvell PHY hardware is partially
+> broken. The Marvell MAC PTP hardware works better. However, typically
+> a PHY PTP is more accurate than a MAC PTP because it knows more about
+> frame boundaries, delays etc. So when extending the kernel to support
+> multiple PTP engines on one path, the logical default policy would be
+> to use PHY PTP over MAC PTP. But that would break existing Marvell
+> setups where currently only MAC PTP exists, the PHY driver is missing
+> the needed code. That code is however lurking in the wings, ready to
+> come on stage.
+> 
+> So we have some complexity to avoid regressions for existing
+> systems.
+> 
+> It is also made more complex that ethtool/ioctl can know about the MAC
+> capabilities as soon as the MAC probe is complete. However, most MAC
+> drivers don't connect to the PHY until open, when a second PTP engine
+> might pop into existence.
+> 
+> I don't know if we can return ENETDOWN on all PTP ethtool/ioctl paths
+> until the interface is open. That might cause regressions in
+> configuration?
 
-Thanks!
-
-Reviewed-by: John Ogness <john.ogness@linutronix.de>
+Yes, my intuition is also that risk of regressions and complexity
+outweighs the benefit for returning ENETDOWN.
