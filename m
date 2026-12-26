@@ -1,102 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798284775;
-	b=sktX5v8PAk/gdbNUJR7tO9qYF0+nBFB5xpuqfWfJPfwhV8+bDkdOyeO8Y9iqL+XxtbLM
-	 riaBhPKw+MNloqLT0rTdPM7KaN0ziISgoSsrTOZaBu6YMb7BBZ/JA9U/fcCMxl2y4++q8
-	 QFnarBsa1HKuoc/0c59Wqts966INYs3Re2L3yL3JDM9Z7ti/wZSI7vLlq9JcQ7nMtfWGI
-	 LYhCN9ahspVNyrEd4kO7HEiyyv4G3maaw9dgyIVz18NMp3WTpx3ZIiza4w4qQig666xiv
-	 VEVncP5kZMwS8i8sLMVxd3Nrt+7opngiLzGrWzQCIscUc9FvarNhsexqUuktgFWZv+A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798284775;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798284912;
+	b=uLVzrUIrnrOg6vybb+26iq61GBgDnfb00atssWa5sRq51t+8md6XhzHieF00KfdkDq4T
+	 nGQ4p6RWVNLE0EDxukQt2Fn2DfMZ7RA6LyKqzYoVhhJPXJhJftd+bJLVST80pc1B10vSS
+	 1yiLGv10Ywh9WYzs8FFDDfVq0rCVIuSnZkWLyi/FSkgL4rGzeEZxj6Yi66IjHuc1NPNbF
+	 cgdgt/6RDoFj0FHXzC1dIxlPIWHOTA5bSd50OO2Atvf94XyXAqVy/vPsAABTs/DjXOhwi
+	 T0cZxzhr2loXDLEgPNHQ3A8wcaJ2nqgDv/wztERlCsZgri7/whIhJuGMZtPvYj9HMIw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798284912;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:In-Reply-To:References:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=J+0F0B/xMdOJiUDB9zXI3Pc+qhgbc6j/tS8rs9/lgyo=;
-	b=j+XbalULFOyLHp7qjV/p9B/8NbeRS5MS3EWhpwnUl9B6CeDtWokHQ4A+oUq7Sg8N3tYs
-	 wvfn8LC9hNc+rkOFj/56T+qCpe/ktaP6nr0O2owADbTAsbmvmjGz368LzegzMRFUrg0Na
-	 lo8nOqM7m2efKoGpKkgZuhqtUk760kBH5RPiQAMV+n1TC/jV17r0yVgsu4K8+fdZI+ovd
-	 OET0g3HSLC/IN8SRd1JZXWB1FX6dPsdPd6rjfPVHrje5AzMlYsVSd49Ekw80jbfaNnlkP
-	 THEB/Z2D/jtz5aUUuKSzqW8PS3GprbOxUswyu59xrj/L/NxMNiXgygi35X5HCRifFnQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=yW2x9p1WpDW8Kbdnm8x8Afo2Y6HRjtQU3rPN45nqtAI=;
+	b=OiBwg1smXGAFUN9eDE09AfTs0OxM0NIG26MnS/gw+37n9ympkkhdx9VaTsC/1Oth7gfk
+	 Cs7ao0bCPo3wrhN9rFUzmpnT6p7A8E/lgcfrBhj7Nc5gmX6606hucd1auaKSTFs5/KUr3
+	 m3ivWY++9G9GIvUzuBbOj61q/a4LvTUVFU6F+QrA8fD77iBHfHJvvmNvNtY+bzjsUoRb1
+	 AXhu4/W5W7AEN6v89KknBxTsNSFvtVvIYSVTKvCTXZBmPI4g5Yw0tYRQ19EQtWpGmDAs/
+	 oIP73aww87y0dyDYn9XsUV0zManb448TMr59p7vmMAVf3IHw7/ykLNfu993hfjhkOfg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DIYKdvbV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.176
-Received: from mail-vk1-f176.google.com (mail-vk1-f176.google.com [209.85.221.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUtqyNIi;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4741D606A322
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4741D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43670606A31A
+	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 11:35:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43670606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DIYKdvbV
-Received: by mail-vk1-f176.google.com with SMTP id 71dfb90a1353d-5f21cc3a4b0so97932e0c.2
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 03:32:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798284774; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Vhx9C6WTfSsKs0oumS+gISoI10W7dgTpTMYybXBtIPeXQUq/mvFt8osjAxHk25V1N7
-         EUWYg6c8DNwpvXpu1Sfz7syK8rfloQWoVzt8uXGjFi0tYmgq9+Qkgt7Xdwi1QYRhct7V
-         6IeF/5OhKdtbq3I++VRE83aeZULqTealerZqvI+9OA0PEU3Znxkuou54HJXlFXQLziWP
-         NbyAO8qTK5F+WpBNGoubkPKS1Ogw7SzWXqONJ/ZPS7nfSoLxi0cfPYc5v8DKmkdrYXP1
-         7/+hsVE3dbCN98Q6AGbeqFUzXHMogWheSjEBCU3BtSNUjzrP8akTgwhF794luuz2co2K
-         59TA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:from
-         :mime-version:dkim-signature;
-        bh=J+0F0B/xMdOJiUDB9zXI3Pc+qhgbc6j/tS8rs9/lgyo=;
-        fh=4ns+TFDvKUJ9XjJtAF/XK6HJE2ySkfDkWHDO6J4nfLo=;
-        b=ZADBUP8NNwDzQX3p7eM9phYTEj8TcEOZUbFE/24K5JBqL7WgM8Yaeb5wom6frRuWbk
-         YeXKKwqo87hPpy3LQ4no+vVAaW9KaIEXxmeNchlQy3/jBvt0nmj6K0ok2Zb4pS2bxWAc
-         y2b6cbyV/1j1eCKIs5Qe3DroNIlDLpEFoZCaLXedcPVAYZzTTgPPHs+AywQIarhwmmWo
-         az32rlzRn1sZyKr334ZQEfaNZMjiiCjEVZpR1PzCU+eoxEBMsTfg1DUqR5ychneLahVe
-         MbP+GybwF0Z41Sz3qOagrq8W6FPKDUN5Qxky1WK55pqBNh3ApJX2a7SvA2dsDqAhN4zP
-         ZiXQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CUtqyNIi
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f15bc78cabso611168f8f.2
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 03:35:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798284774; x=1798889574; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J+0F0B/xMdOJiUDB9zXI3Pc+qhgbc6j/tS8rs9/lgyo=;
-        b=DIYKdvbVZai7yoMDQjbAKtae388maKkCLDoB3zmeIMEUifMuFB954G/fMjDedqlR5e
-         RyldrA1D1L8W+j1Eovlsu5748h+0PwbIQ18y59kj2258PbQjd7fNtLBcObzDLEfN8W2X
-         pV2LxejBvdha7r/uYZyU0U5Y2nDj0g9VavSafsMTawn2T2DcUOUM2Oqu0Hh6lzJRYECz
-         x4e02T7NJqCVl6AcgP2IRnXmcrnlHODPyZB0B9C4+/eK26+1heD6mU9d0bhRmLx+C5qc
-         vcOknGgUuAZMf6pFZbAd0VXbyab/oouJzCM4eXzkztB0bOMW76mpshvWGAw8XUSON+t4
-         gnew==
+        d=gmail.com; s=20260707; t=1798284910; x=1798889710; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yW2x9p1WpDW8Kbdnm8x8Afo2Y6HRjtQU3rPN45nqtAI=;
+        b=CUtqyNIid2+LUwzb+R/MbPN/sInBemh4kt1o4xyUw5XmKfUPR88rwE4r0ekR+AVXPp
+         896/yT877eK0r4I+ZOCypAujWm6RZuAZgfcXXC7dWGF+L/93GOwCA81KHmkNG+7sm15v
+         F7oJsShBacT+9NOuwcdyh6Q7plxNfnWKNhv8JQcW69uogQ2xm73JdbjEjKZESwItzXjI
+         +FNfPFh9kPFbIca3xBanfjtT/SWaBClgmnl8dOv31yyWtF6O8cujtYzTAKcZSZ1y6X+G
+         08U5UtUOc85vPEPzw+AutsaIhQ2JCSxGCrO9aWmIxk8Mo/T60Zt2kgoSkZoU9EC/V/Xv
+         SaTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798284774; x=1798889574;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=J+0F0B/xMdOJiUDB9zXI3Pc+qhgbc6j/tS8rs9/lgyo=;
-        b=kzyH1mIHwHZxalDf5mABGHKKbbL4F/lCzwzjo/wkPhTvxAHsA5rJlyevQRh9SxyWY9
-         K7F6MTHo59QnTRRI5n02xoNjMNFxkTq3qY9k91yEarKT4S2+CEBWBahdLCcN+eskOd7R
-         v91Q5Ld5j4muUairC4VCsWk9XAqveoHLjSgYI0URMgB6PZTlASqDnUkmeIiKoJRmbTXU
-         qxLHHWwY6TyzNVgnJTbX2tILIjQzSH0P7pNbEUDCI3wMeFelFQUrMfdHk31YXhmP9aUq
-         i9VhiisnMZQn3MsSn09YjJnnIULWcdFioHla7/g78HklzX4M19UMN8HSxkSnHhaM0zoM
-         MWWg==
-X-Forwarded-Encrypted: i=1; AL+hErFHikK+yEVBmsdcQmbZgtdTvZEqgfTVYJxXlml1PBIJdFo+oFMg8WhkPx1M+oBCxmAU+xXEeUwsBYL5dYo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH6NvMKKSEiaZ7wv9AV7NUvD1WoCSibAyxcii4I4Ol5sdCDgepf
-	xCA0lc7cAyi2jQaDb0YhuvTg66JNsz79cQOY+Cm6t6j9JGnCfKaEUHZyNPJeQ67Hp2eudvAW6KZ
-	d/KSdnzba+jrM9BbtXPWFBQ28logJouY=
-X-Gm-Gg: AZFdTZeX3iGFnpyhW7AMvB4+zjEYpZMvJ3iDzG+OpDwRqSelHtZGo+CN5wyxdXvZ3cA
-	716PNOmGOAmkahE8nH2KBs/uX3ON6uu774MSJZAml5rzX+2PLPoRrTO4/mb1fLJ1YFji68C4Wbe
-	vAovSWy/Z0qNLEjoyTgx1JCnbr9gDUdoYPjHej0J8F6piyxuxl+8su4dymEcb8+aosWF9WJhvx8
-	Wj3YMPuQ4Nx1ohclnifO9Lm/TcDDRUk5gh7iIjGxhjOPJVecyFrK3u0I4DAwahc7FL74+giwePN
-	00toX0IfNoOQnugAUgc8F7GuRAZZ/GEej5Fb2K8F5VM45KfOJkxJEHbP2c5h81dS+TEeSx7G9Qr
-	Ma7/4CAtvMdbkAGsDXQMPUCDNJPBeT2JOq3YVc/qlf/uXO2XF+cDpZwVqtgnLwp1+PN5G1Al/tt
-	s6xi90oi/n1pQuOxZZyXak8wCyDEDTfV3KcIiPocrxPNS4bIcy56986QlIAjw=
-X-Received: by 2002:a05:6102:2c1c:b0:7d2:d45e:5c9d with SMTP id
- ada2fe7eead31-7ddbffd7947mr3652092137.13.1798284774127; Sat, 26 Dec 2026
- 03:32:54 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 26 Dec 2026 11:32:53 +0000
+        d=1e100.net; s=20260707; t=1798284910; x=1798889710;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yW2x9p1WpDW8Kbdnm8x8Afo2Y6HRjtQU3rPN45nqtAI=;
+        b=dPj52rzbsNPC/cCuYCbTGwBamY0U7nImLzH/FkX2Cyl6wBGZkYHayTDUAb0oWTxmbX
+         PlSim539y8RKqxWdUhUTTwD5+AuV1xaX9IA2IF9JSUZmgUP/urVFW1jcBrrwD008GO3y
+         xz/FHGrs7zEfCpNhGqSLpTRsJTszxKU7pWgMEEZKVbnWmnLOAgNfJahB6zJsO0JQdHAK
+         UCqRFx/pvwKep8NYO64UjKU6nOOu4/kKJcrLXg0LKh1szaHYGqqFux65/8iR79pxuhoy
+         OGrMCKp97nS5NOXHkra2fqKb8lxPmq+3ylmYkZYxZZmfZ6V2lTj0p47jQ0Z/jxezK5+6
+         4dDQ==
+X-Forwarded-Encrypted: i=1; AL+hErGr1BoOeEFFOJfoGVtTHBZz3lv3SyKe2W7Db4vnSNF+NHG0bKAVYceKJM/cM7seIqJ8oF4Z+ad7L76xYW8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMFqG5l2pBm22Rqm0JwUPMHkq7Y89UkwhW7DfTC3sPdW2s+ZEn
+	OctcIZ/NJcJSjHEr8dlp/bTdpvR+oOklSrWXCGRSXIPL/KI54gfuts7b
+X-Gm-Gg: AZFdTZfY/De2tjrZBS2MZjg5O81VVEhGdhqcXo63TkYGQTnl+W2tDBUewbxbm32IhdR
+	RGy/yekjSS5KWnYMSgjg1Nz5M0qQC75g1X3PaMOGOTuGF32QmmOmm958bmCwHZ8u7hLYgJL1r3u
+	ZD82WLOg+MxpZOS7eZbDAJybbUIMCdPA8Emk2r99AOMPbKeRshG9/PsZPZxW3dJFEvbr9ZebEZO
+	MbFk4Nk/u9f+8ECLt5WtiqE2FarLym/zxhNQL2uoBRBZIYb3wfwJ8D63DbqrDwpuZvrXcaVMOs5
+	W+IwcrBbEjNDgi5Xonmm8hD+UBtHOB8QQxTVerEAkddBFaM2Z8VR3n5qTYEOt4XxMQT/p+zKsAg
+	KWjusdGXFt6szIouHkN1rLRFaCfen4KcrObaiUOdTjYUMpmnFNm2Rw4mhp0salIvmWjv8XJUZUp
+	XhuNx88o0V9t/UzxjOLc0+rj97hWyxxm+sr2vrFMKUoMRfCEASIs9ZQTY8RSm835ik7Bo6UGESb
+	ZlHYwuyzgAFxKD4WgZGJCX3wN0jRBW8PUWhX1mFQ32WbsfZ7/X9jWlZ3sEJfgfegDwG2ILPjiPW
+	e1NDHzSJq9Alk9WfyiGQuvnJBdb/Yo/GtFRn6s3QkdXNSgn9tTp8jjPgbh8S1pDo/mp8D5+rqk3
+	NCABYpnLz685wL0oSDD0L1V1umJGAxkzTUEPMj2l6MrYaQ6k=
+X-Received: by 2002:a05:6000:41d1:b0:4ec:3253:79c3 with SMTP id ffacd0b85a97d-4f00e1d868emr22850144f8f.52.1798284910308;
+        Sat, 26 Dec 2026 03:35:10 -0800 (PST)
+Received: from bazzite.cable.virginm.net (cpc158825-hari22-2-0-cust258.20-2.cable.virginm.net. [86.18.133.3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd030asm46420765f8f.50.2026.12.26.03.35.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 03:35:09 -0800 (PST)
+From: David Melikidze <mezigore@gmail.com>
+To: "Lee, Chun-Yi" <jlee@suse.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Armin Wolf <W_Armin@gmx.de>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/2] platform/x86: acer-wmi: Add hwmon support for Predator PA08-I51
+Date: Sat, 26 Dec 2026 11:34:52 +0000
+Message-ID: <20261226113453.120717-1-mezigore@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,50 +98,128 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-In-Reply-To: <567a7129-df2b-4b63-b823-7f44b0a8c394@web.de>
-References: <20261226001341.211005-8-mauriziocasciano7@gmail.com>
- <584d94cf-05f0-4b78-b830-09f326eb5e15@web.de> <CAO7O_xj2BN4j-Ltr0-=zM=F3C9DFR99uzFA-DJxy0Dg5F6THnQ@mail.gmail.com>
- <567a7129-df2b-4b63-b823-7f44b0a8c394@web.de>
-Date: Sat, 26 Dec 2026 11:32:53 +0000
-X-Gm-Features: Aa3M54r1hYVW7mdeScvv_yjQRJM8lKLV48cDUeoxEtCDWJFO19mZS0X-23u7HGM
-Message-ID: <CAO7O_xiGigStTvCLHFOHJbXjMR65TNSDDJ3w-h5nSMu9iX=C_g@mail.gmail.com>
-Subject: Re: [v13 07/10] ASoC: rt5677: Provide a bias path for headset buttons
-To: Markus.Elfring@web.de
-Cc: linux-sound@vger.kernel.org, linux-gpio@vger.kernel.org, 
-	broonie@kernel.org, linux-kernel@vger.kernel.org, 
-	kernel-janitors@vger.kernel.org, yung-chuan.liao@linux.intel.com, 
-	brgl@kernel.org, cezary.rojewski@intel.com, dmitry.torokhov@gmail.com, 
-	perex@perex.cz, kai.vehmanen@linux.intel.com, lgirdwood@gmail.com, 
-	linusw@kernel.org, oder_chiou@realtek.com, peter.ujfalusi@linux.intel.com, 
-	pierre-louis.bossart@linux.dev, tiwai@suse.com, jekhor@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Markus,
+The Acer Predator Atlas 8 handheld (PA08-I51) implements the
+GetGamingSysInfo() sensor interface, but its firmware reports its two
+fan speeds with sensor IDs 0x04 and 0x08 instead of the CPU and GPU fan
+IDs 0x02 and 0x06. The supported sensor bitmap is 0x8D (IDs 1, 3, 4 and
+8), so the fans are currently not exposed.
 
-I don't see a need for another variant in this series. Both callers
-pass a struct snd_soc_dapm_context * and use the runtime subclass.
-The same local guard covers both. Neither caller needs the card
-pointer form or the root subclass.
+Allow a quirk to override the fan sensor IDs and enable hwmon for this
+model. The platform profile interface is not enabled because reading
+the current profile fails on this firmware.
 
-The firmware transfer deliberately drops the DAPM lock and takes
-it again afterwards. I'd keep that handoff explicit.
+Tested on a PA08-I51 (BIOS V1.05, EC 1.3): fan1_input matches the CPU
+fan speed read from the EC (about 2350 RPM), fan2_input reads 0 while
+the second fan is stopped, and temp1_input/temp3_input match the EC CPU
+and external temperatures. The platform profile and rfkill are
+unaffected.
 
-With Best Regards,
-Maurizio Casciano
+This patch was drafted with an LLM coding assistant (opencode with
+Claude Opus 5.5) from my ACPI table dumps and EC readings; I reviewed
+the code and tested it on the device.
 
-On Sat, 26 Dec 2026 12:10:09 +0100, Markus Elfring
-<Markus.Elfring@web.de> wrote:
-> > Yes, a dedicated DAPM guard would let rt5677_set_dsp_vad() return
-> > directly if snd_soc_dapm_sync_unlocked() fails.
-> >
-> > snd_soc_card_dapm_mutex_lock() uses mutex_lock_nested() with
-> > SND_SOC_DAPM_CLASS_RUNTIME. I'll wrap snd_soc_dapm_mutex_lock()
-> > and snd_soc_dapm_mutex_unlock() in a local DEFINE_GUARD() to
-> > preserve that lockdep subclass, following the pattern used for
-> > snd_soc_card_mutex in sound/soc/soc-pcm.c.
-> Would there be a need to add further DEFINE_GUARD() calls for any more
-> lock guard variations (to involved header files)?
->
-> Regards,
-> Markus
+Signed-off-by: David Melikidze <mezigore@gmail.com>
+---
+Changes in v2:
+ - None. Sent again as 1/2 of a series, because the new 2/2 (fan
+   control) builds on it.
+
+v1: https://lore.kernel.org/r/20261212135500.55742-1-mezigore@gmail.com
+
+ drivers/platform/x86/acer-wmi.c | 35 +++++++++++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
+index 8b28f4610..d0460bb0a 100644
+--- a/drivers/platform/x86/acer-wmi.c
++++ b/drivers/platform/x86/acer-wmi.c
+@@ -137,7 +137,9 @@ enum acer_wmi_predator_v4_sensor_id {
+ 	ACER_WMID_SENSOR_CPU_TEMPERATURE	= 0x01,
+ 	ACER_WMID_SENSOR_CPU_FAN_SPEED		= 0x02,
+ 	ACER_WMID_SENSOR_EXTERNAL_TEMPERATURE_2 = 0x03,
++	ACER_WMID_SENSOR_CPU_FAN_SPEED_2	= 0x04,
+ 	ACER_WMID_SENSOR_GPU_FAN_SPEED		= 0x06,
++	ACER_WMID_SENSOR_GPU_FAN_SPEED_2	= 0x08,
+ 	ACER_WMID_SENSOR_GPU_TEMPERATURE	= 0x0A,
+ };
+ 
+@@ -407,6 +409,7 @@ struct quirk_entry {
+ 	bool platform_profile;
+ 	bool pwm;
+ 	bool commun_bluetooth;
++	const enum acer_wmi_predator_v4_sensor_id *fan_sensors;
+ };
+ 
+ static struct quirk_entry *quirks;
+@@ -519,6 +522,17 @@ static struct quirk_entry quirk_acer_predator_pt14_51 = {
+ 	.pwm = true,
+ };
+ 
++/* Fan sensor IDs used by the Predator Atlas 8 firmware instead of 0x02/0x06 */
++static const enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_sensors_2[] = {
++	[0] = ACER_WMID_SENSOR_CPU_FAN_SPEED_2,
++	[1] = ACER_WMID_SENSOR_GPU_FAN_SPEED_2,
++};
++
++static struct quirk_entry quirk_acer_predator_pa08_i51 = {
++	.hwmon = true,
++	.fan_sensors = acer_wmi_fan_sensors_2,
++};
++
+ static struct quirk_entry quirk_acer_predator_v4 = {
+ 	.hwmon = true,
+ 	.platform_profile = true,
+@@ -754,6 +768,15 @@ static const struct dmi_system_id acer_quirks[] __initconst = {
+ 		},
+ 		.driver_data = &quirk_acer_nitro_anv16_71,
+ 	},
++	{
++		.callback = dmi_matched,
++		.ident = "Acer Predator PA08-I51",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Predator PA08-I51"),
++		},
++		.driver_data = &quirk_acer_predator_pa08_i51,
++	},
+ 	{
+ 		.callback = dmi_matched,
+ 		.ident = "Acer Predator PH315-53",
+@@ -3013,6 +3036,14 @@ static const enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_channel_to_sensor_
+ 	[1] = ACER_WMID_SENSOR_GPU_FAN_SPEED,
+ };
+ 
++static enum acer_wmi_predator_v4_sensor_id acer_wmi_fan_sensor_id(int channel)
++{
++	if (quirks->fan_sensors)
++		return quirks->fan_sensors[channel];
++
++	return acer_wmi_fan_channel_to_sensor_id[channel];
++}
++
+ static const enum acer_wmi_gaming_fan_id acer_wmi_fan_channel_to_fan_id[] = {
+ 	[0] = ACER_WMID_CPU_FAN,
+ 	[1] = ACER_WMID_GPU_FAN,
+@@ -3040,7 +3071,7 @@ static umode_t acer_wmi_hwmon_is_visible(const void *data,
+ 
+ 		fallthrough;
+ 	case hwmon_fan:
+-		sensor_id = acer_wmi_fan_channel_to_sensor_id[channel];
++		sensor_id = acer_wmi_fan_sensor_id(channel);
+ 		break;
+ 	default:
+ 		return 0;
+@@ -3080,7 +3111,7 @@ static int acer_wmi_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
+ 		return 0;
+ 	case hwmon_fan:
+ 		command |= FIELD_PREP(ACER_PREDATOR_V4_SENSOR_INDEX_BIT_MASK,
+-				      acer_wmi_fan_channel_to_sensor_id[channel]);
++				      acer_wmi_fan_sensor_id(channel));
+ 
+ 		ret = WMID_gaming_get_sys_info(command, &result);
+ 		if (ret < 0)
+-- 
+2.56.1
+
