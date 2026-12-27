@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798390921;
-	b=kLcm8Gm1f7kJ0KVP8E7EcgljUEbQg1ge+TJJZI7ggvddiv/4dTjGow+2mWYZpRSYNws2
-	 ztuSmyyWyu1bpp2J4C39QE9KN5hGE94NAqtAykYOf0K5bwQvWPOrCGMlmwpYg68NX8oqp
-	 2lT6cPrcWKjaPeHZOZmGuuTTPnnu/CCVmsqdu53UfbrN5rVJzAHq4DHVKWXIQfZv1qnfF
-	 gug6oYi9ZOHq814RwzSTUzCoqoF+Jg+93b3ZfOeP2XJ2HAJR9t4+HH8JY6z0GaH0gGZqc
-	 Dcc6K0V5UJwFziEbUnPo9CDDv3KAOTvzftzUg+X+fRmW9/QnKF1kZavGy6sNxcjXUhQ==
+	t=1798390927;
+	b=RHUo97NNxa2h5U6hxXsQZx3v0k8XfAonrPuRqy1M0JZTu6QL+cnR7ubOnO0keQMWGKms
+	 elwjHg0LE7GqAXtqX5YI2POzBaLkNLCEJotTUsPO8Eeg7mLkchXveM8JSGJDMQ8YYQq+s
+	 p8tqAIoDbbNfVoTTtP2t+4VOi2khx7VJUzJBoIrgcHuXZUnfZ3mVao9DBS0Lbqm2y16Gw
+	 nFyT5zWPgFJmXZDB+OxdqQQJOBiUYvFXc23yZL9HJYf2kJrVt/C8h0rcY0e3nQdX4xBEy
+	 bAWPqIHclGs3z+T58oqvyqg8Gwl/ISxAgjPbQ7jzoGI7UTR+rhoFx9s2PHHFvvi13cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798390921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798390927;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Yo0JRTLb7SGE44x2ROc00OCP4j2T8hAaiNU4+NNbvdw=;
-	b=i6aUaO35M8UGACyF22D896QvJP6ahHlxMscKJX85RIpDRX951vaJxhh3FffPN7nlh4Nb
-	 cIZlogOwV09yqG9Sgpnf0neZu93vm+J7cVfCKRm7QTvsppYw7XtUUVe3XJH6FLM6df0fs
-	 CTylS3SJj338OlppUDGA3cxOUBdg1bXJlRMhuuPG4qKyOCWa/K9CyaWspDDuMY76/KxJB
-	 NUbUV8fYjRnooipQAl7207x+afHAQeLtb3mGNYzW8/pPT7GSVgqKcnKck1JRwxkcSCvhL
-	 pfGx6EiJntRvl0iovxb9UlSXGC+Qq5B6ubgBxoQFSIo0mUp9sbxOx6GiuPSXU0Fr4Gw==
+	bh=1YaJT4B2ESU4Y8mxvIewmT33XZJBkGNNKCU121G9Leg=;
+	b=WVBfoLn49HdCyHqkWk67eO/nnSnNJXvYn9qvnqxqfMo12DgkfWUyXIdcSRLJIHT9eMmA
+	 TasIPZUqxZcEkWDwVSHCzvwimND3d3UnSnqF3sZp0vJYpBpNNomyx5O4LR6mz0JbhXEn+
+	 XFY8CIXtkK8ouNspxTUTe/rlmmo/AKep3+zsF5QpAxmaOic1+5XD/ERTwK8WCeDmObXbC
+	 cD0KTjfHBCpomZYynQnGkudcA3IWuqeO0EuIz8VHbxQYK3agCrBac42dCQl3/GhdYpLYU
+	 EjMqT0MRZzgwMFfVpEGiihTgB++B9+agquUzuMaFYoQchhWb1CTGDt7TeM9K7ZwRfyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bvic0NHH;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yn2Qwe4M;
+	arc=none smtp.remote-ip=209.85.215.181
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33664606A320
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:02:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33664606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 716E7606A320
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:02:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 716E7606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bvic0NHH
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so1986754b3a.3
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:02:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yn2Qwe4M
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso2447509a12.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:02:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798390920; x=1798995720; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798390927; x=1798995727; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Yo0JRTLb7SGE44x2ROc00OCP4j2T8hAaiNU4+NNbvdw=;
-        b=bvic0NHHrEx3x96IQPHnMjgge+WYfS6hqrBcMzOBA1xdIF7Rvo/vZkKtnMEknSxxoz
-         FTbbYCD/uHVnNVjOERDSAOCZ5tOxq7iwmp9tOsivNRbtZYbHU+VPMqdOPsMX5zvAnlft
-         fMIBegfB4Tru0IFLcdV0dyWetYg9eNZXa/z0R1JAI0lfeKv30xYbQQu7LQEPMVLCn86O
-         VyuCZ8F73/nPX9iERV+bA2n9wa0nz/lEkM0w4u/JmG7na1US3A7xghoGQolELxGiea67
-         58RNzYrC5m7wRw6Kq11ynALdvNfouBxJ1sJfiSj4+1/THCBuNe3O/x63CbYImrgzclS1
-         2gfg==
+        bh=1YaJT4B2ESU4Y8mxvIewmT33XZJBkGNNKCU121G9Leg=;
+        b=Yn2Qwe4MQW2pv4Vv3L6+DW3zO99AV2ITRUBYf7j9Ja9arft4opOSPHSvl+8Fu5Rn3S
+         YGrSQuDgG65ETr/U+gdcGCNEkmLJNxn3MkmX1/Ft+Oza19hARAs6x5nxOVh2J8K/OtgI
+         VXkWyJKpimkJMfo3N5UdpAtHWYbo7wEQgDg1hjSTTPrbwas2/Xle0vEthW7rrAqAWLYR
+         FYxwpnRKsRY7V9g1LTS1DDIHeE8/ouu4J6yJU1jF5PgIWGBwuCPvr2XAUWzW6zbQra45
+         zF52Y5PqO4bi37jnh698a04uaExP1aj5D3nKBpBDdxFfPCPE20c80g7C73zcF+sq3J/5
+         fJzg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798390920; x=1798995720;
+        d=1e100.net; s=20260707; t=1798390927; x=1798995727;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Yo0JRTLb7SGE44x2ROc00OCP4j2T8hAaiNU4+NNbvdw=;
-        b=cKtouJFxmsCPZi59leXl/+j+Rp+b36dKo1ch5Xpij2gzqoOkTAgmy2rhqPAT+ogQFD
-         QQYfJo196Y7D7eqNX05B2R9C2QX9KZuL/ZjzgqnaEpSTGWckogOd1AfNL1fJIwegaMUL
-         bj5ZqzxFk6xdpjdJfqrW08SefMuoLQcVoUNrC/riYwjqPUPYVCg9I/GPsYwNMGJpJby4
-         C9wCarZaWQxNwQM7pdh4H7VJh7ljbkw2eJ842xv6OQKlAabq4e8WEXHcTz5VF2rIlUAH
-         XHHipKgzMURTx5/SPJFAIA68lawJ2P/RPQSmamkhUKH9ZTHwuc9C+HRvgDKDz9IKKQUs
-         hnag==
-X-Forwarded-Encrypted: i=1; AL+hErHkKG9pUkNkak0W/YU+aCpyH3zaA0P+4SCkAv8/Zcf2+3h2OTvQyexNyu6J/cB2ux8WOkcg5Xg4IYIMNmA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsuSG0UKJ2o27EOAv8AN6oSjwGTVlI4yFBu2zWgMEKuPjK9Zom
-	fHz7bI9sK+oWZ/2yFmbDtK94xUVUMlPAsQUkGP3ErI+ur4oj7ErzlYiY
-X-Gm-Gg: AZFdTZd4SYb4l0ao/nsUoFTus9vgi+pgmjC9La1h+drkyFL0GhyU/Qf6bZXGwuSCfRu
-	sMmfLs79fkskMxYMle1woBJmc+5X8pD5YuovTeZuiDW2iQOG/H4cCgPzmgZBAPzCp8EHqz8abnm
-	v1TFihSPel3F6gHEIACJlDmRTvRCNzE+Qh1gjLse6MtEhswTTO9yUc3fm3Akh0rtZN0VrXuraKS
-	uiJ8NNJcJumzlcuoYTQV27WlVISFWjYEsPYolbqCIZPRiHJssAYyGsc25NFufAYbOP1TV0Qd/i7
-	0AqSH6S/TxLjUoRAxC4g/aDs+FilK/l3lbqRHCRVdX1cjVP/7U88Zs44CaBAcfp+XUCxRicTawk
-	mGz6+bkzBasS+ay8WaQt9bq5jAvi7+qzRqPyrnE/o2NAW9/S3OqsPO5KAZsXMFhgLAy/N/aZrrY
-	UnkQgTPCoYxI8OeL+nTnSsAR6IpHhXeTrcHUzViipyPxMJ7UvPC/1G8Ceuqwa56TXsaP2itzNGx
-	OPs7TC0sZ+tvGzml/DFW8NajnqnMwO2Ke3KLEsEJNTdJrtyOmkWt+MOW2A5M3PDEibAF7RiCJeV
-	8O/uHRCd7BtWSyqNMPdHruEScD400nsV4rdch7HSKY4CqhOeAGrrWpnsdDCkROhZK76XnYy/xGi
-	Y/J4uGL2fpdY52tIUYy3p5bmsgToggWxAaRMbZccr6tAEeKCR6YHKzKsvL/SkK3FKkA==
-X-Received: by 2002:a17:90a:149:b0:3bb:f479:e26a with SMTP id 98e67ed59e1d1-3bbf479e3b1mr7286067a91.11.1798390920290;
-        Sun, 27 Dec 2026 09:02:00 -0800 (PST)
+        bh=1YaJT4B2ESU4Y8mxvIewmT33XZJBkGNNKCU121G9Leg=;
+        b=UtZ4tbej1CXDRA7ZlnbGYhFUVTZaoW7/E01tKw4nUYcQUueBncRqwlpYWauMEurEno
+         2ZgqK6XR7jrgo9qwpR5APKpQMUOdJDd7DoVaHX0kyKgmn27lEC/nDl93mYXkmYteYwMM
+         CPZxS45DBd0UiING24fkRdao2/Op0R2sdwydE+0CVmdf6JaCneQPAhjESFldZ1s6XijZ
+         dHwCDSIVpqek8IWih8Rvgm6qRZCNvFUR9naysgmXfTV++qtv+XcN2QYTocdTqiqhZg9C
+         QOYRJc/t+XMOyhPkE4h8RFcVeHggtbABfrBuOvMJ6Ps4yW5tytDja2015DpTQSng+mUk
+         ip0g==
+X-Forwarded-Encrypted: i=1; AL+hErFO/MDytxIx7GGgsai88kS96Qja+ZvXq1/3e0pDXgdgTnDI/BuN6iI4Wo/magoa4ZrMlK/QganalWzwYDc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvX5bF3yN9xNwK7uOUSJUcHzXwBVmAJtY7sbm/g+ygYgrkMUHs
+	zCKUSOqw1530DXP7CnHD8EPYGS0SD2db8+d1WqmQd0smKYYC9aDqWwNr
+X-Gm-Gg: AZFdTZeIhINkEsiOabQu+Yi0VPVO2fGzPqfwG7Dc0X2UPIVeCDcwfr3EQTXGDLvUF5r
+	/6D07TyhvGKkDkVc8yfNXXx85JKHG7/Kp5I2IWJxe5Z4PX96FpGO9OpZaek+DspRYDUxlMoJgCL
+	f6yMCubmtYOk4D5EqjChZQ8adOlZOff7j32KJVkpI1i1fKQWEJL2TVHi4Tm2G24gid/RCTKIaUa
+	900kN4v10y1tUiTzyQ1E1l3sWlOBTmT/cQfjnMmo5R3GOBuZVClBT0mcYV7R0kSvDZcdPZe1ezm
+	0WQCkiTW7bu2ZDc8tk7Dc8NL7QQiiq+EdWRomu01pXiUJYHZx8MHdZxGoCYCosj1RY6XWjCPmkH
+	oJRhkPVrI8h61u5xZ9jFpTnrMt9e+G0ugV61nWnJoRtxdrJ5eIhKelY44IjbpxmKeL1RuPgfWNc
+	ILtJGGRSGSKL7ZXpaiWTlDxQI7qyVedwUfWmQI6cHzpOYlekSPVmLIdYp3BpsRC9Jpm5OjrnGjv
+	HEpEBtXCGxcNiqHzIWU57St4UQ6+NaRfFzIiuaO3rCJG1fSUiTx2hjhrTcvOQrauZOgqvHKDY+q
+	t5c3iGAqCq7iCSnENhcSL4NL0vKvM7mA+7BSkhyh+oHFLSi7t33if/mdMpvTIEuqTQOMr0CXc00
+	kHmVK6d8K6TZNgaF4+jsCC0AaUFhaclfQzHrUydlpf3m84UWQLFumAy7UKJ1AIW8qRDhVR2QMso
+	V+rygYabzVnes=
+X-Received: by 2002:a17:90b:55cb:b0:3b9:6981:a244 with SMTP id 98e67ed59e1d1-3bbbbbcab1emr13580437a91.62.1798390926620;
+        Sun, 27 Dec 2026 09:02:06 -0800 (PST)
 Received: from kernel.. ([116.128.244.169])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm15479669a91.15.2026.12.27.09.01.56
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm15479669a91.15.2026.12.27.09.02.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 09:01:59 -0800 (PST)
+        Sun, 27 Dec 2026 09:02:05 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
 To: paulmck@kernel.org,
 	josh@joshtriplett.org
@@ -91,9 +92,9 @@ Cc: Kunwu Chan <kunwu.chan@gmail.com>,
 	rcu@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 08/14] rcutorture: Remove the temporary directory left by parse-console.sh
-Date: Mon, 28 Dec 2026 01:01:01 +0800
-Message-ID: <fd7d29cbaa2c16fb2ef88ae6136888ede6893b5c.1798390398.git.kunwu.chan@gmail.com>
+Subject: [PATCH 09/14] rcutorture: Require a single successful hazptrtorture verdict
+Date: Mon, 28 Dec 2026 01:01:02 +0800
+Message-ID: <a837215d0af56958931a9411e71fd89102e5bbd3.1798390398.git.kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1798390398.git.kunwu.chan@gmail.com>
 References: <cover.1798390398.git.kunwu.chan@gmail.com>
@@ -108,92 +109,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-parse-console.sh puts its scratch files next to the directory
-created by mktemp -d.  The exit trap removes the files but leaves
-an empty directory on every invocation.
+A stray SUCCESS line can make a hazptr run pass without a verdict.
+Two concatenated consoles can also hide which run succeeded.
 
-Keep both files in the directory and remove it on exit.  Stop if
-mktemp fails.
+Require exactly one end-of-test line from hazptr or hazptr-stack
+and check that it reports SUCCESS.  Allow the printk priority,
+timestamp and caller fields.  Print a summary on failure so
+torture.sh reports it.
 
-Fixes: 3e9b009c168e ("torture: Convert parse-console.sh to mktemp")
+Fixes: 7fe384584d73 ("torture: Add a hazptrtorture.c torture test")
 Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
 ---
- .../selftests/rcutorture/bin/parse-console.sh | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+In patch 11/28 of my November series [1], hazptr.sh checked the
+guest verdict.  This patch moves that check to parse-console.sh
+and also rejects duplicate verdicts.
+
+[1] https://lore.kernel.org/r/20261104165504.2430480-12-kunwu.chan@gmail.com
+
+ .../selftests/rcutorture/bin/parse-console.sh | 47 ++++++++++++++++---
+ 1 file changed, 41 insertions(+), 6 deletions(-)
 
 diff --git a/tools/testing/selftests/rcutorture/bin/parse-console.sh b/tools/testing/selftests/rcutorture/bin/parse-console.sh
-index a6f1625a5996..8431eb509aba 100755
+index 8431eb509aba..063b3a00f18c 100755
 --- a/tools/testing/selftests/rcutorture/bin/parse-console.sh
 +++ b/tools/testing/selftests/rcutorture/bin/parse-console.sh
-@@ -11,11 +11,11 @@
- #
- # Authors: Paul E. McKenney <paulmck@linux.ibm.com>
+@@ -33,9 +33,38 @@ then
+ fi
+ cat /dev/null > $file.diags
  
--T="`mktemp -d ${TMPDIR-/tmp}/parse-console.sh.XXXXXX`"
-+T="`mktemp -d ${TMPDIR-/tmp}/parse-console.sh.XXXXXX`" || exit 1
- file="$1"
- title="$2"
++test_succeeded ()
++{
++	if test "$TORTURE_SUITE" != hazptr
++	then
++		grep -q SUCCESS "$1"
++		return
++	fi
++	# Accept a single hazptr result. Strip printk fields as in kvm-recheck-nmi.sh.
++	LC_ALL=C awk '
++	{
++		sub(/\r$/, "")
++		sub(/^<[0-9]+>/, "")
++		sub(/^\[[[:space:]]*[0-9]+\.[0-9]+\][[:space:]]*/, "")
++		sub(/^\[[[:space:]]*[CT][0-9]+\][[:space:]]*/, "")
++	}
++	/^hazptr(-stack)?-torture:--- End of test: / {
++		results++
++		ok = /^hazptr(-stack)?-torture:--- End of test: SUCCESS:([[:space:]]|$)/
++	}
++	END { exit !(results == 1 && ok) }
++	' "$1"
++}
++
+ # Check for proper termination, except for rcuscale and refscale.
+ if test "$TORTURE_SUITE" != rcuscale && test "$TORTURE_SUITE" != refscale
+ then
++	summary_prefix=
++	if test "$TORTURE_SUITE" = hazptr
++	then
++		summary_prefix='Summary: '
++	fi
++
+ 	# check for abject failure
  
--trap 'rm -f $T.seq $T.diags' 0
-+trap 'rm -rf "$T"' 0
+ 	if grep -q FAILURE $file || grep -q -e '-torture.*!!!' $file
+@@ -60,7 +89,7 @@ then
+ 			if (normalexit)
+ 				print sum " instances"
+ 		}'`
+-		print_bug $title FAILURE, $nerrs
++		print_bug "$summary_prefix$title" FAILURE, $nerrs
+ 		exit
+ 	fi
  
- . functions.sh
- 
-@@ -131,36 +131,36 @@ then
- 			else
- 				print "BAD SEQ " badseqno1 ":" badseqno2 " last:" ver " version " badseqnr;
+@@ -133,25 +162,31 @@ then
  		}
--		}' > $T.seq
-+		}' > "$T/seq"
+ 		}' > "$T/seq"
  
- 	if grep -q SUCCESS $file
+-	if grep -q SUCCESS $file
++	if test_succeeded "$file"
  	then
--		if test -s $T.seq
-+		if test -s "$T/seq"
+ 		if test -s "$T/seq"
  		then
--			print_warning $title `cat $T.seq`
-+			print_warning $title `cat "$T/seq"`
+-			print_warning $title `cat "$T/seq"`
++			print_warning "$summary_prefix$title" `cat "$T/seq"`
  			echo "   " $file
  			exit 2
  		fi
  	else
  		if grep -q "_HOTPLUG:" $file
  		then
--			print_warning HOTPLUG FAILURES $title `cat $T.seq`
-+			print_warning HOTPLUG FAILURES $title `cat "$T/seq"`
+-			print_warning HOTPLUG FAILURES $title `cat "$T/seq"`
++			print_warning "${summary_prefix}HOTPLUG FAILURES" $title `cat "$T/seq"`
  			echo "   " $file
  			exit 3
++		elif test "$TORTURE_SUITE" = hazptr
++		then
++			echo "Summary: $title expected exactly one successful hazptr verdict"
++		else
++			versions=$(grep --binary-files=text 'ver:' "$file" | wc -l)
++			printf '%s no success message, %s successful version messages\n' \
++				"$title" "$versions"
  		fi
- 		echo $title no success message, `grep --binary-files=text 'ver:' $file | wc -l` successful version messages
--		if test -s $T.seq
-+		if test -s "$T/seq"
+-		echo $title no success message, `grep --binary-files=text 'ver:' $file | wc -l` successful version messages
+ 		if test -s "$T/seq"
  		then
--			print_warning $title `cat $T.seq`
-+			print_warning $title `cat "$T/seq"`
+-			print_warning $title `cat "$T/seq"`
++			print_warning "$summary_prefix$title" `cat "$T/seq"`
  		fi
  	fi
  fi | tee -a $file.diags
- 
--console-badness.sh < $file > $T.diags
--if test -s $T.diags
-+console-badness.sh < $file > "$T/diags"
-+if test -s "$T/diags"
- then
- 	print_warning "Assertion failure in $file $title"
--	# cat $T.diags
-+	# cat "$T/diags"
- 	summary=""
- 	n_badness=`grep -c Badness $file`
- 	if test "$n_badness" -ne 0
-@@ -208,7 +208,7 @@ then
- 		summary="$summary  Starves: $n_starves"
- 	fi
- 	print_warning Summary: $summary
--	cat $T.diags >> $file.diags
-+	cat "$T/diags" >> $file.diags
- fi
- for i in $file.*.diags
- do
 -- 
 2.43.0
 
