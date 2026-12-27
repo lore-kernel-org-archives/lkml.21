@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798410486;
-	b=ORN16d8P7fZ7tVU2bPm4Nt+5IuKNGgeetqgCK/00MzcIcXYdtn6ufidXbrbSuMR05dZ3
-	 4pn9WgNI/RdiNM+MkTidqyT4ELd/s22kcII6zEbs5DwXn/aJwtZ0fNqvb6KVqheeVq1Cw
-	 lUpsYTMoeA/SaR5Uof51A9O8kNLonfHy+FQrMM32JxpMA7f3dHOV2cIvq1DTC3lZmYAp1
-	 WBfeGR/YUdoEsV6f9ceQovSl1zvSy2bgMym2+84glohQEt/IOi2AwJdYJ3wVAQckHYLv+
-	 EG7w4Nh4k8kP5+zK8FR6nWFVrsgoj1qhEy3pigfBFsF3jB+n+splwth41UF7q4A+0Pg==
+	t=1798410580;
+	b=2c2GdB27qzjP2PNT2zIfPo7GaDLMONIuvrTAPyPcAg3t4GbQtw1eODksJyXc2h6MMU+H
+	 q9Fb+I2RE/SNXBi4fCUE/ibwL/o/qrrAq0nptTNqgnw9YeW9WsTeuZM8kt6UYFDqoJi5c
+	 u3xE6jXsXElNwDQ2O16E2d0NwxUqVzFX/HGEdNCX1HKBTEEALjw2rQbX6DBHCK54HLIZq
+	 Hr27elAhu+96eAkXHGnYTGe+e5Ts39VJdZMAGDPPLyQJwVJ3RVseWwl0TkHzryVqn1BBP
+	 oV1hup/JFKI3JRxeBLcBD1YpEFSrxZ8rApL1Sb0B5Ko6r6PtlVNCWDHwD5YBBz/1JqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798410486;
-	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
-	 References:Date:MIME-Version:Content-Type;
-	bh=jxqMXAqXrOponCC/cWT5B6FXJtMji5Bak6QvHOO2vD4=;
-	b=W98N55dDUHzN9W9aBfP0ZPcpmDPkAawEUYHLxLxXCq2brvTo0exXciZUxd9mlqi2temp
-	 MdMRYBIZhXXhgC3gpxqVPL8DWsbJpJTBWNuw/LVO/rRNMOjwevfhsikb7/m6+EV7Uo2Se
-	 s4BGJvKa5yC2sef8nKGZBX2qR3g3xdZUp8sQiPHlvpo8cHhR9vFB4KlFo76IUebc93uXG
-	 uo+B1mPqw/wSYSh57KYEFUm5DYVDOfTDfwh2N0zHMJysVyRvhqjNQbyGw32SiexxRLi+/
-	 Av3C4pz0K+blaQe7JwKEUGVBAf/Rua0qH+N0pJnC9aaIR5bts/eBm1QECJQkfI1PmFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798410580;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=l9EdguJG+lfdv0adaclqcbd9Hkt2q3yB3UETQph+JA4=;
+	b=ClxmGOukNdBgLXTQO5AuldiZZptoVXDlrMGpb1yS0YZWbC2zDs3PRGP8M1tX7dtF5V6n
+	 V2n+zFSadzDBukXgq1sCM7j+LageLOkBUnyKX9w4PrwLlzzhio0GTKt1PokmDHJozSnNJ
+	 g8e1704cp2/daer8Shk5GePzE/strvC+pugEn6agPQPXTUl8pzT1NK+zh+88gm1nKaUIJ
+	 wCqgGoThESP8Cg0p4Uywxn6IP4mnALpSz4+uMNCqx0cGQJs8vJ5B8nkRwfkgGpy4syDU8
+	 BJNI3COvixkytdDl9oO5uhpUagyLuinqix1/mJb/89+yJECr3Zw0aO/pbdmCF4Soqjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFExxA0I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmGYT6C3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30371606A31F;
-	Sun, 27 Dec 2026 22:28:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC94606A32D;
+	Sun, 27 Dec 2026 22:29:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFExxA0I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92E6C1F000D9;
-	Sun, 27 Dec 2026 22:28:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmGYT6C3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4111B1F000D9;
+	Sun, 27 Dec 2026 22:29:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798410485;
-	bh=jxqMXAqXrOponCC/cWT5B6FXJtMji5Bak6QvHOO2vD4=;
-	h=To:Cc:Subject:From:In-Reply-To:References:Date;
-	b=IFExxA0IsDWATGD7iZ8gvcI9QRo1GSLznhMiCOaOqs6dVGpK9fk7Y6KIcOrEyPuP2
-	 mLW5QcpaZCRymLq1onTzmuQvRcV/c0soF19B0tOwWv8/5gf0XzpkZBaviGIbKsCaeV
-	 aucbZ9ogbRtmBErg0LLozkonu3q/Rlp4oFzln66TrwGvheYQzTHv3Puevf/71t80jf
-	 vnpJkOTPOO3wLWvD0IYuxXlyXQeY1zAs5qEGf/JKlfqmvQWvK07d+6bsxkbuXDC50I
-	 YfLL5DzpjjGKJqdYvI/JJnUTjKBhZjzuhpVePWmMwtN6Ltobk7bMep8dT/2sljj0KB
-	 rWZfOWeLVLT5g==
-To: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
-Cc: Dongdong Hao <doubled@leap-io-kernel.com>,  "James E . J . Bottomley"
- <James.Bottomley@HansenPartnership.com>,  "Martin K . Petersen"
- <mkp@kernel.org>,  Damien Le Moal <dlemoal@kernel.org>,  Hannes Reinecke
- <hare@kernel.org>,  linux-scsi@vger.kernel.org,
-  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] scsi: leapraid: don't warn on a task management request
- from user space
-From: "Martin K. Petersen" <mkp@kernel.org>
-In-Reply-To: <20261224152947.580581-1-hmjm081106@gmail.com>
-Message-ID: <yq1ld5as6jd.fsf@mail.kernel.org>
-References: <20261224152947.580581-1-hmjm081106@gmail.com>
-Date: Sun, 27 Dec 2026 17:28:04 -0500
+	s=k20260515; t=1798410580;
+	bh=l9EdguJG+lfdv0adaclqcbd9Hkt2q3yB3UETQph+JA4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JmGYT6C3/NTwYvS9sqhphDclpsfu4OnYALw8de30T/CnFhB+tXJze4dQi7gMATDG1
+	 Qj6617VuFn5NmdFgiWTEOkwsgKuCZNMpJzc1TxZvW4lQkJoBRvqT9ITWyTUD7qhArf
+	 QFE1ZeshDUmYc9/y/U22oxi4V44JK5RCG9AtOvne1fTBrTyHocR6d+LSW7XLuLwPYt
+	 C3KLzVFlEP1T1mGTfHe37rCmqddEPDq1qI59pZSkEleqKaHNmmVPVOSYen40KCXJID
+	 bVxT2mzA7uW6ZapP2iNqIELuPwuXRCTk8nPsZ9ftNUiITvymD/g6Ybnd5XJndlBUoK
+	 kWvo4mwsbbyTw==
+Date: Sun, 27 Dec 2026 23:29:36 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
+Cc: viken.dadhaniya@oss.qualcomm.com, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, andersson@kernel.org, 
+	konradybcio@kernel.org, dmitry.baryshkov@oss.qualcomm.com, linmq006@gmail.com, 
+	zhengxingda@iscas.ac.cn, kees@kernel.org, agross@kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, krzysztof.kozlowski@oss.qualcomm.com, 
+	bartosz.golaszewski@oss.qualcomm.com, bjorn.andersson@oss.qualcomm.com, konrad.dybcio@oss.qualcomm.com, 
+	brgl@kernel.org
+Subject: Re: [PATCH v9 0/4] Enable multi-owner I2C support for QCOM GENI
+ controllers
+Message-ID: <azGKBaMfDbQGerYI@zenone.zhora.eu>
+References: <20260813140047.1006478-1-mukesh.savaliya@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,17 +63,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260813140047.1006478-1-mukesh.savaliya@oss.qualcomm.com>
 
+Hi Mukesh,
 
-Hezekiah,
+> Mukesh Kumar Savaliya (4):
+>   dt-bindings: i2c: qcom,i2c-geni: Document multi-owner controller
+>     support
+>   dmaengine: qcom: gpi: Add lock/unlock TREs for multi-owner I2C
+>     transfers
+>   soc: qcom: geni-se: Keep pinctrl active for multi-owner controllers
+>   i2c: qcom-geni: Support multi-owner controllers in GPI mode
 
-> The func field of the request is copied from user space by the ioctl
-> handler, so WARN_ON() here can be triggered by any caller that is able
-> to open the device. A WARN_ON() is meant for kernel bugs, not for bad
-> input, and it panics the machine when panic_on_warn is set.
+What happened to this series? I see that it has gone through
+several rounds of review. How are you planning to get it merged?
 
-Applied to 7.5/scsi-staging, thanks!
+Also, some of Sashiko's comments look valid to me. Have you had a
+chance to look at them?
 
--- 
-Martin K. Petersen
+Andi
