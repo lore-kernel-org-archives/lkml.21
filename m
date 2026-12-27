@@ -1,96 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798398786;
-	b=VtJ76cCX4HaSSZBqjuExBtVecfxCGNTo3s1B1tcvPjBqk0wsS2LluI9Ct6GtifwIaK6R
-	 lrDtUk4t+lnCdFqMQQqmsVeGvQAhNGmlptlf6VjjGNm9ARQvBeMZaWUa9QzmHKFOmo1wn
-	 LyZ0WFwFDt8bGu1wDPrNSZRlaV6KMksISIgaEL14i+6Fb5c9y7qHmMbq0BU2LKnsK1XRI
-	 HFUlOw7svJhoUEICCqr/mfHsphZmr20C98EVupmt+aqobdbOtkDOSfPOA2mw4e/GPjodj
-	 KmUuw/nTJXAoWOqheAcx60mDqcsB4LeiM0xX65dJnTwdOz+bleGJRrS+2bCc7FqPQTg==
+	t=1798398949;
+	b=PxRgihsVu1KljYMUmwG4Q5q090T82WO3QXlV/HaN5vmis4hxGxGdDuMjhtFOxDD8Qqfh
+	 uYAryZGFitgvDL7VQGn7V2yHtaUZLRfkYWdIWvp4zVyjk++K/ktpu7WR6CxqKEqcEZHx3
+	 Fnk3gkkFZHRqaOuiejNcFBq16LsLPr8FVggkBx2a2uZJYOFWOWQADOnT+CqZ+sA517/ES
+	 jK0llgSx8mAqv2g5VkYvUQGkFQMMac6hF9fXV0RW+9KGo/Vioo8hIdAufz1FaGqCAD4WI
+	 KDkKQjsU7yLdWXRP+XH8Su5Maei1bNyUNK7IMiTzm34v8qlJL80AsaS+jT2h688u82Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798398786;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8aIKu/nDtGXkqE9W0pai4ATVByL4Kk6Nf35dnJ73c78=;
-	b=UcT1WRZGzYwUY0eO42fsMziIsa7qucnQTP1ljDdeRpG1x2lfa7p4kxmoVcg6hTQMeuLN
-	 +afu9MCKJc6nKZXHMkYae39zg6MOTonm5UcA4tMdlPUY6pYVygSQVor1LRJ/XSBNj4ZFo
-	 3RLLwDsp/HhE15E3fFmghv0LHrCMtrr+vSRnfrra9HNgqetSRluXoZj8HoTSe2BaOkLGc
-	 bIcQryeagZm8U4HVdQ/AbzWE9fxKh/dPA3mfXSkDXHtZIO/pPS5PvnzAvyVQnxUmX8K1M
-	 x0Hxd2f4WknceNXI+xFgYk6MBlWJadgZ/Ye7GTYtgV5zKMTHmwm03/yTeOQ27opPm2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798398949;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=DxZiiZsQeBvbkE9WVWSZh9TUqPg+G0ezI1Udv4/jU9s=;
+	b=WGflaNYyBzUcwRdP2hJztP24x3e6AsyWcmkKGmAeCp7OzejQFUDJkb7v9QJ5iHqijJvI
+	 yXJ4DkZ54mYz+2BcD0nUspPbWOMFDvOsd52IKasi0r8bSyFfBszj2TxOMTqKhKAMqkLRv
+	 Q1yKQSoXywH6i8MQf4oo/+B7WLPO6T3Hh7tbp87n23uyUAt7+UeOoyHFt1Tg4IoPfAmPg
+	 5C/9N/RSRlauid3AInl2eLdor8hJp2SrOqRpyRxaW9QRPzsOJF34DAhsArzX7F2IxkXGJ
+	 UMFx7qX9CGzVsCNSVZpzciZY9foRWY78hsQJ3rsWz63JOgWP/b9FlOZbzHmeXcijW+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0uTolIqg;
-	arc=none smtp.remote-ip=209.85.208.170
-Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8ZqrNRg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E72606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 19:13:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89E72606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A999A606A31A;
+	Sun, 27 Dec 2026 19:15:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0uTolIqg
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3c334d36a4bso35867241fa.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 11:13:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798398784; x=1799003584; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8aIKu/nDtGXkqE9W0pai4ATVByL4Kk6Nf35dnJ73c78=;
-        b=0uTolIqgC9S9DdUjr+dQrrKrIYfaniOthO/4h1w0hoQPt1un/wLHOnL4DYgUEfr0jg
-         NgLlG9ozR0e9RuCLDSrfilL/ctyFBt+BXeYZJoL/W+8swTo8jnGbdaWzt3wXAmlB9LZ3
-         fYI7cU+LX3sx5R7uS2mVUj8I7z6tKFFy79Ace0Z49PI64fLaYDYNp5cNowPWFk0QvajY
-         YqRhvywHg9o12iQjpryXlj9WS5bkqwLnSwK+xt2a/SK4sfrqSsepKxDJUP4mnI+r26AQ
-         w8nlLAPWSI5P/MYImdoNJrOUyx79HUA28GN0PfuVZBWYHTv7XhYd6gLRnHGRL4kJHw+6
-         2fTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798398784; x=1799003584;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8aIKu/nDtGXkqE9W0pai4ATVByL4Kk6Nf35dnJ73c78=;
-        b=ocoRwsVCK0QXNzrMnJqttzi3hiwbvdrzwREjdSh7dV4lwDd+pjw3dI3JE2J7J1LCsK
-         H6n4ssAnXEAw4HbYwxSbXjAZzGMtGCp9Mla0RZDiSzH5rG7QE7W7Ywp5Ya7S9NZLWwtG
-         hgYNds+qJUv88X82Zbu8LXAzLTIol0sk0drZkQxxqSJ1vr78KvlGzBCGmMHD/fQAnBOT
-         ZdlYrFBroWLIfzmxXZJ6IMA86b9cM1HLkya+SXEbC0/velQPncttDE02qhNT9Ryw4Gjk
-         REioliPS/WzephJkeID8CyRt8XfGwG1UCmqdZxam16CRqvBzzjXC+Wln/VdNU0yUFoNt
-         pCtw==
-X-Forwarded-Encrypted: i=1; AL+hErGuHf8ajVU3eIhQAvLX8B9D4Dg0tcwQm0SkHyp+NK+rOmsBlQEc1L/8P5wBKs0DERDYkJvl3zOKCfNI3Ck=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFF+TCH2G5uvw+KGukG4pO2UCbEGGrFk2j2cUGL3eWReeRkdnHW
-	tsP12DAcesSlb5MUxsylF53I/6KWX/zWqPhyPj4L2PIQeb5DET9JTBDX
-X-Gm-Gg: AZFdTZebiJezEabWkQqsxwuAXkuB+iA9pUNBWx3LUeaHj92mxwzkmhpHQ3BryyCAYUN
-	3qzvERpbU8iiEM7CCvBwE32BH9UV+dR10kL9BvI9rW4UmSmqQVnEODbu+gdO4oNsq0wdL2yh3z+
-	bbSdiJLAQwrLq1XXdJZ3cSPiWKPlpcYB538mc3hPZ0aHJ5u1B8uJ8GOKVTnRCUWuRD6dHtpSQnc
-	WZHzItK3WIuc2tsjrRufaNPSl4OCorVZLbIHjI+G+/jlDTjztQlgPPyF3nFiZ7R+w5VG6KUir74
-	iJ30jecIdqMORu4hjWT3ZKp5uPTzmcS/L+QCFBREt0hnPRqu1+0hSv+EwCWYYnW9CyyK4KZ+yHY
-	Frg+f0CdOJPi/LumGdYbtJamhOcriMvHl0neDQuRE7YYH6uH85pRVOvyy6LfZzczzNdrKDqJm3L
-	jGgfBpkADeDkKqT4hW0Ml6NArl/lPURrMyA4usINNA5zZ6++sTaK2bDHkltOhp7Oj4MpqZjxKX8
-	BioQyE21NCVGkZR+g+5Cu8pJuF9eFfgA5tNAI9GcIbWdqxTAMALudDbj5VDRnYWZCslaL0nqRv0
-	2qdcz+znv69g3P7RJ47pM+7srz0JRHq8FtSOkRnQ+jc9nyXhsD1yBNYIOPkGr5CZC4FR7isVqUF
-	HzKU2VaqtpUhuP4DDWY0wy2VTdmf6qKbzKhizgWyN45QQ/J5pnQI=
-X-Received: by 2002:a05:651c:a143:b0:3b0:2810:8c4d with SMTP id 38308e7fff4ca-3c253b5be60mr39259521fa.13.1798398783297;
-        Sun, 27 Dec 2026 11:13:03 -0800 (PST)
-Received: from kutay-VMware-Virtual-Platform ([95.70.192.194])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b27d11bsm65782971fa.20.2026.12.27.11.13.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 11:13:02 -0800 (PST)
-From: =?UTF-8?q?Nevzat=20Kutay=20Aydo=C4=9Fdu?= <kutaynevzat2006@gmail.com>
-To: trenn@suse.com,
-	shuah@kernel.org,
-	jwyatt@redhat.com,
-	jkacur@redhat.com
-Cc: linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Nevzat=20Kutay=20Aydo=C4=9Fdu?= <kutaynevzat2006@gmail.com>
-Subject: [PATCH] cpupower: Add Turkish translation
-Date: Sun, 27 Dec 2026 22:12:15 +0300
-Message-ID: <20261227191215.19990-1-kutaynevzat2006@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V8ZqrNRg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2BC61F000D9;
+	Sun, 27 Dec 2026 19:15:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798398949;
+	bh=DxZiiZsQeBvbkE9WVWSZh9TUqPg+G0ezI1Udv4/jU9s=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=V8ZqrNRgY3NvUYcKG/KPI21o/wMhxFW53e2EDPIcgmRPUuv7Y8a8IGwbq66Riu5Kt
+	 51CCxzsqczMipk/cnnoU4jRkf7BCk8LPDBmtEybw8mUs7TaJStgKdA6sdldmdycurJ
+	 3zH5Ptolj2WHGBb+QILRQb8G+s6kSQNfsTo2134nAhKJMHCr6+BtWt6P/jMBxtlHjU
+	 6vpzPaY9cjkt5rpvTWiziR1I7glHvC0qjpC2aRLiDa74ASM0iNCEV05B8RZT8NN1tF
+	 cIlsd75oDIwRSXQofm449SWJc8w6h7KYdlDzQ6SeRbTQdWj8auPDbUgKZ6lRnc2ceS
+	 8iNheubgClgcA==
+Subject: Re: [PATCH net] net: virtio: fix out-of-bounds read in
+ virtio_net_hdr_tnl_to_skb()
+From: netdev-bot+sashiko@kernel.org
+To: xmei5@asu.edu
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+ xuanzhuo@linux.alibaba.com, netdev@vger.kernel.org,
+ virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+ co+f9eeccae9ffdde11@bugs.sh, stable@vger.kernel.org, kuba@kernel.org
+Date: Sun, 27 Dec 2026 19:15:48 +0000
+Message-ID: <179839894824.179043.7200011403570772270@kernel.org>
+In-Reply-To: <20261223190548.3010183-1-xmei5@asu.edu>
+References: <20261223190548.3010183-1-xmei5@asu.edu>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,783 +64,210 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-Add Turkish translations for all 137 translatable messages in
-cpupower and include Turkish in the list of supported languages.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The initial translations were generated with assistance from
-Deepl
+Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 0 (2)
 
-Signed-off-by: Nevzat Kutay Aydoğdu <kutaynevzat2006@gmail.com>
----
- tools/power/cpupower/Makefile |   2 +-
- tools/power/cpupower/po/tr.po | 742 ++++++++++++++++++++++++++++++++++
- 2 files changed, 743 insertions(+), 1 deletion(-)
- create mode 100644 tools/power/cpupower/po/tr.po
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/tools/power/cpupower/Makefile b/tools/power/cpupower/Makefile
-index ab428e336d87..ad1d2402258c 100644
---- a/tools/power/cpupower/Makefile
-+++ b/tools/power/cpupower/Makefile
-@@ -59,7 +59,7 @@ LIB_VER=			$(LIB_MAJ).$(LIB_MIN).$(LIB_FIX)
- 
- PACKAGE =			cpupower
- PACKAGE_BUGREPORT =		linux-pm@vger.kernel.org
--LANGUAGES = 			de fr it cs pt ka zh_CN
-+LANGUAGES =			de fr it cs pt ka tr zh_CN
- 
- 
- # Directory definitions. These are default and most probably
-diff --git a/tools/power/cpupower/po/tr.po b/tools/power/cpupower/po/tr.po
-new file mode 100644
-index 000000000000..4b0936f085e7
---- /dev/null
-+++ b/tools/power/cpupower/po/tr.po
-@@ -0,0 +1,742 @@
-+# Turkish translation of cpupower.
-+# SPDX-License-Identifier: GPL-2.0-only
-+msgid ""
-+msgstr ""
-+"Project-Id-Version: cpupower\n"
-+"Report-Msgid-Bugs-To: \n"
-+"POT-Creation-Date: 2026-12-27 21:59+0300\n"
-+"PO-Revision-Date: 2026-12-27 22:00+0300\n"
-+"Last-Translator: Nevzat Kutay Aydoğdu <kutaynevzat2006@gmail.com>\n"
-+"Language-Team: Turkish\n"
-+"Language: tr\n"
-+"MIME-Version: 1.0\n"
-+"Content-Type: text/plain; charset=UTF-8\n"
-+"Content-Transfer-Encoding: 8bit\n"
-+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
-+
-+#: utils/helpers/amd.c:223
-+#, c-format
-+msgid "  amd-pstate limits:\n"
-+msgstr "  amd-pstate sınırları:\n"
-+
-+#: utils/helpers/amd.c:224 utils/helpers/cppc.c:34
-+#, c-format
-+msgid "    Highest Performance: %lu. Maximum Frequency: "
-+msgstr "    En yüksek performans: %lu. En yüksek frekans: "
-+
-+#: utils/helpers/amd.c:233 utils/helpers/cppc.c:43
-+#, c-format
-+msgid "    Nominal Performance: %lu. Nominal Frequency: "
-+msgstr "    Nominal performans: %lu. Nominal frekans: "
-+
-+#: utils/helpers/amd.c:239 utils/helpers/cppc.c:48
-+#, c-format
-+msgid "    Lowest Non-linear Performance: %lu. Lowest Non-linear Frequency: "
-+msgstr "    En düşük doğrusal olmayan performans: %lu. En düşük doğrusal olmayan frekans: "
-+
-+#: utils/helpers/amd.c:245 utils/helpers/cppc.c:53
-+#, c-format
-+msgid "    Lowest Performance: %lu. Lowest Frequency: "
-+msgstr "    En düşük performans: %lu. En düşük frekans: "
-+
-+#: utils/helpers/amd.c:250
-+#, c-format
-+msgid "    Preferred Core Support: %lu. Preferred Core Ranking: %lu.\n"
-+msgstr "    Tercih edilen çekirdek desteği: %lu. Tercih edilen çekirdek sıralaması: %lu.\n"
-+
-+#: utils/helpers/misc.c:251
-+#, c-format
-+msgid ""
-+"Following CPUs are online:\n"
-+"%s\n"
-+msgstr ""
-+"Şu CPU'lar çevrimiçi:\n"
-+"%s\n"
-+
-+#: utils/helpers/misc.c:269
-+#, c-format
-+msgid ""
-+"Following CPUs are offline:\n"
-+"%s\n"
-+msgstr ""
-+"Şu CPU'lar çevrimdışı:\n"
-+"%s\n"
-+
-+#: utils/helpers/misc.c:270
-+#, c-format
-+msgid "cpupower set operation was not performed on them\n"
-+msgstr "Bu CPU'lara cpupower set işlemi uygulanmadı\n"
-+
-+#: utils/helpers/cppc.c:33
-+#, c-format
-+msgid "  CPPC limits:\n"
-+msgstr "  CPPC sınırları:\n"
-+
-+#: utils/idle_monitor/nhm_idle.c:35
-+msgid "Processor Core C3"
-+msgstr "İşlemci çekirdeği C3"
-+
-+#: utils/idle_monitor/nhm_idle.c:42
-+msgid "Processor Core C6"
-+msgstr "İşlemci çekirdeği C6"
-+
-+#: utils/idle_monitor/nhm_idle.c:50
-+msgid "Processor Package C3"
-+msgstr "İşlemci paketi C3"
-+
-+#: utils/idle_monitor/nhm_idle.c:57 utils/idle_monitor/amd_fam14h_idle.c:67
-+msgid "Processor Package C6"
-+msgstr "İşlemci paketi C6"
-+
-+#: utils/idle_monitor/snb_idle.c:32
-+msgid "Processor Core C7"
-+msgstr "İşlemci çekirdeği C7"
-+
-+#: utils/idle_monitor/snb_idle.c:39
-+msgid "Processor Package C2"
-+msgstr "İşlemci paketi C2"
-+
-+#: utils/idle_monitor/snb_idle.c:46
-+msgid "Processor Package C7"
-+msgstr "İşlemci paketi C7"
-+
-+#: utils/idle_monitor/hsw_ext_idle.c:34
-+msgid "Processor Package C8"
-+msgstr "İşlemci paketi C8"
-+
-+#: utils/idle_monitor/hsw_ext_idle.c:41
-+msgid "Processor Package C9"
-+msgstr "İşlemci paketi C9"
-+
-+#: utils/idle_monitor/hsw_ext_idle.c:48
-+msgid "Processor Package C10"
-+msgstr "İşlemci paketi C10"
-+
-+#: utils/idle_monitor/amd_fam14h_idle.c:53
-+msgid "Package in sleep state (PC1 or deeper)"
-+msgstr "İşlemci paketi uyku durumunda (PC1 veya daha derin)"
-+
-+#: utils/idle_monitor/amd_fam14h_idle.c:60
-+msgid "Processor Package C1"
-+msgstr "İşlemci paketi C1"
-+
-+#: utils/idle_monitor/amd_fam14h_idle.c:74
-+msgid "North Bridge P1 boolean counter (returns 0 or 1)"
-+msgstr "Kuzey köprüsü P1 mantıksal sayacı (0 veya 1 döndürür)"
-+
-+#: utils/idle_monitor/mperf_monitor.c:41
-+msgid "Processor Core not idle"
-+msgstr "İşlemci çekirdeği boşta değil"
-+
-+#: utils/idle_monitor/mperf_monitor.c:48
-+msgid "Processor Core in an idle state"
-+msgstr "İşlemci çekirdeği boşta"
-+
-+#: utils/idle_monitor/mperf_monitor.c:56
-+msgid "Average Frequency (including boost) in MHz"
-+msgstr "MHz cinsinden ortalama frekans (hız artışı dahil)"
-+
-+#: utils/idle_monitor/cpupower-monitor.c:50 utils/cpufreq-info.c:625
-+#: utils/cpufreq-set.c:59 utils/cpupower-set.c:30 utils/cpupower-info.c:25
-+#: utils/cpuidle-info.c:177 utils/cpuidle-set.c:90 utils/powercap-info.c:108
-+#, c-format
-+msgid "invalid or unknown argument\n"
-+msgstr "geçersiz veya bilinmeyen argüman\n"
-+
-+#: utils/idle_monitor/cpupower-monitor.c:204
-+#, c-format
-+msgid "Monitor %s, Counter %s has no count function. Implementation error\n"
-+msgstr "%s izleyicisindeki %s sayacının sayma işlevi yok. Uygulama hatası\n"
-+
-+#: utils/idle_monitor/cpupower-monitor.c:219 utils/cpufreq-info.c:641
-+#: utils/cpupower-set.c:147 utils/cpupower-info.c:97 utils/cpuidle-info.c:197
-+#, c-format
-+msgid " *is offline\n"
-+msgstr " *çevrimdışı\n"
-+
-+#: utils/idle_monitor/cpupower-monitor.c:248
-+#, c-format
-+msgid "%s: max monitor name length (%d) exceeded\n"
-+msgstr "%s: İzleyici adı uzunluk sınırı (%d) aşıldı\n"
-+
-+#: utils/idle_monitor/cpupower-monitor.c:262
-+#, c-format
-+msgid "No matching monitor found in %s, try -l option\n"
-+msgstr "%s içinde eşleşen izleyici bulunamadı, -l seçeneğini deneyin\n"
-+
-+#: utils/idle_monitor/cpupower-monitor.c:279
-+#, c-format
-+msgid "Monitor \"%s\" (%d states) - Might overflow after %u s\n"
-+msgstr "\"%s\" izleyicisi (%d durum) - %u saniye sonra taşma olabilir\n"
-+
-+#: utils/idle_monitor/cpupower-monitor.c:336
-+#, c-format
-+msgid "%s took %.5f seconds and exited with status %d\n"
-+msgstr "%s işlemi %.5f saniye sürdü ve %d durum koduyla sonlandı\n"
-+
-+#: utils/idle_monitor/cpupower-monitor.c:414
-+#, c-format
-+msgid "Cannot read number of available processors\n"
-+msgstr "Kullanılabilir işlemci sayısı okunamıyor\n"
-+
-+#: utils/idle_monitor/cpupower-monitor.c:432
-+#, c-format
-+msgid "Available monitor %s needs root access\n"
-+msgstr "%s izleyicisi root yetkisi gerektiriyor\n"
-+
-+#: utils/idle_monitor/cpupower-monitor.c:443
-+#, c-format
-+msgid "No HW Cstate monitors found\n"
-+msgstr "Donanımsal C durumu izleyicisi bulunamadı\n"
-+
-+#: utils/cpupower.c:70
-+#, c-format
-+msgid "Usage:\tcpupower [-d|--debug] [-c|--cpu cpulist ] <command> [<args>]\n"
-+msgstr "Kullanım:\tcpupower [-d|--debug] [-c|--cpu cpu_listesi ] <komut> [<argümanlar>]\n"
-+
-+#: utils/cpupower.c:72
-+#, c-format
-+msgid "Usage:\tcpupower [-c|--cpu cpulist ] <command> [<args>]\n"
-+msgstr "Kullanım:\tcpupower [-c|--cpu cpu_listesi ] <komut> [<argümanlar>]\n"
-+
-+#: utils/cpupower.c:74
-+#, c-format
-+msgid "Supported commands are:\n"
-+msgstr "Desteklenen komutlar:\n"
-+
-+#: utils/cpupower.c:77
-+#, c-format
-+msgid ""
-+"\n"
-+"Not all commands can make use of the -c cpulist option.\n"
-+msgstr ""
-+"\n"
-+"Bazı komutlar -c cpu_listesi seçeneğini desteklemez.\n"
-+
-+#: utils/cpupower.c:78
-+#, c-format
-+msgid ""
-+"\n"
-+"Use 'cpupower help <command>' for getting help for above commands.\n"
-+msgstr ""
-+"\n"
-+"Yukarıdaki komutlarla ilgili yardım almak için 'cpupower help <komut>' kullanın.\n"
-+
-+#: utils/cpupower.c:120
-+#, c-format
-+msgid "Report errors and bugs to %s, please.\n"
-+msgstr "Lütfen hataları %s adresine bildirin.\n"
-+
-+#: utils/cpupower.c:146
-+#, c-format
-+msgid "Error parsing cpu list\n"
-+msgstr "CPU listesi ayrıştırılırken hata oluştu\n"
-+
-+#: utils/cpupower.c:210
-+#, c-format
-+msgid "No valid cpus found.\n"
-+msgstr "Geçerli CPU bulunamadı.\n"
-+
-+#: utils/cpupower.c:222
-+#, c-format
-+msgid "MSR access not available.\n"
-+msgstr "MSR erişimi yok.\n"
-+
-+#: utils/cpupower.c:231
-+#, c-format
-+msgid "Subcommand %s needs root privileges\n"
-+msgstr "%s alt komutu root yetkisi gerektiriyor\n"
-+
-+#: utils/cpufreq-info.c:32
-+#, c-format
-+msgid "Couldn't count the number of CPUs (%s: %s), assuming 1\n"
-+msgstr "CPU sayısı belirlenemedi (%s: %s), 1 varsayılıyor\n"
-+
-+#: utils/cpufreq-info.c:64
-+#, c-format
-+msgid "          minimum CPU frequency  -  maximum CPU frequency  -  governor\n"
-+msgstr "          en düşük CPU frekansı  -  en yüksek CPU frekansı  -  yönetici\n"
-+
-+#: utils/cpufreq-info.c:133
-+#, c-format
-+msgid "Error while evaluating Boost Capabilities on CPU %d -- are you root?\n"
-+msgstr "CPU %d için hız artırma özellikleri belirlenirken hata oluştu. Root yetkiniz var mı?\n"
-+
-+#. P state changes via MSR are identified via cpuid 80000007
-+#. on Intel and AMD, but we assume boost capable machines can do that
-+#. if (cpuid_eax(0x80000000) >= 0x80000007
-+#. && (cpuid_edx(0x80000007) & (1 << 7)))
-+#.
-+#: utils/cpufreq-info.c:143 utils/cpufreq-info.c:212
-+#, c-format
-+msgid "  boost state support:\n"
-+msgstr "  hız artırma desteği:\n"
-+
-+#: utils/cpufreq-info.c:145
-+#, c-format
-+msgid "    Supported: %s\n"
-+msgstr "    Destekleniyor: %s\n"
-+
-+#: utils/cpufreq-info.c:145 utils/cpufreq-info.c:146 utils/cpufreq-info.c:213
-+msgid "yes"
-+msgstr "evet"
-+
-+#: utils/cpufreq-info.c:145 utils/cpufreq-info.c:146 utils/cpufreq-info.c:213
-+msgid "no"
-+msgstr "hayır"
-+
-+#: utils/cpufreq-info.c:146 utils/cpufreq-info.c:213
-+#, c-format
-+msgid "    Active: %s\n"
-+msgstr "    Etkin: %s\n"
-+
-+#: utils/cpufreq-info.c:158
-+#, c-format
-+msgid "    Boost States: %d\n"
-+msgstr "    Hız artırma durumları: %d\n"
-+
-+#: utils/cpufreq-info.c:159
-+#, c-format
-+msgid "    Total States: %d\n"
-+msgstr "    Toplam durum sayısı: %d\n"
-+
-+#: utils/cpufreq-info.c:164
-+#, c-format
-+msgid "    Pstate-Pb%d: %luMHz (boost state)\n"
-+msgstr "    Pstate-Pb%d: %lu MHz (hız artırma durumu)\n"
-+
-+#: utils/cpufreq-info.c:167
-+#, c-format
-+msgid "    Pstate-P%d:  %luMHz\n"
-+msgstr "    Pstate-P%d:  %lu MHz\n"
-+
-+#: utils/cpufreq-info.c:186
-+#, c-format
-+msgid "    %.0f MHz max turbo 4 active cores\n"
-+msgstr "    %.0f MHz en yüksek turbo frekansı (4 etkin çekirdek)\n"
-+
-+#: utils/cpufreq-info.c:191
-+#, c-format
-+msgid "    %.0f MHz max turbo 3 active cores\n"
-+msgstr "    %.0f MHz en yüksek turbo frekansı (3 etkin çekirdek)\n"
-+
-+#: utils/cpufreq-info.c:196
-+#, c-format
-+msgid "    %.0f MHz max turbo 2 active cores\n"
-+msgstr "    %.0f MHz en yüksek turbo frekansı (2 etkin çekirdek)\n"
-+
-+#: utils/cpufreq-info.c:201
-+#, c-format
-+msgid "    %.0f MHz max turbo 1 active cores\n"
-+msgstr "    %.0f MHz en yüksek turbo frekansı (1 etkin çekirdek)\n"
-+
-+#: utils/cpufreq-info.c:234
-+#, c-format
-+msgid "  boost frequency steps: "
-+msgstr "  hız artırma frekans kademeleri: "
-+
-+#: utils/cpufreq-info.c:253 utils/cpufreq-info.c:277
-+#, c-format
-+msgid "  current CPU frequency: "
-+msgstr "  geçerli CPU frekansı: "
-+
-+#: utils/cpufreq-info.c:255
-+#, c-format
-+msgid " Unable to call to kernel\n"
-+msgstr " Çekirdek çağrısı başarısız oldu\n"
-+
-+#: utils/cpufreq-info.c:262
-+#, c-format
-+msgid " (asserted by call to kernel)\n"
-+msgstr " (çekirdekten alındı)\n"
-+
-+#: utils/cpufreq-info.c:286
-+#, c-format
-+msgid " (asserted by call to hardware)\n"
-+msgstr " (donanımdan alındı)\n"
-+
-+#: utils/cpufreq-info.c:297 utils/cpufreq-info.c:358 utils/cpufreq-info.c:380
-+#: utils/cpufreq-info.c:401
-+#, c-format
-+msgid "Not Available\n"
-+msgstr "Kullanılamıyor\n"
-+
-+#: utils/cpufreq-info.c:302
-+#, c-format
-+msgid "  hardware limits: "
-+msgstr "  donanım sınırları: "
-+
-+#: utils/cpufreq-info.c:319
-+#, c-format
-+msgid "  no or unknown cpufreq driver is active on this CPU\n"
-+msgstr "  bu CPU'da etkin bir cpufreq sürücüsü yok veya sürücü bilinmiyor\n"
-+
-+#: utils/cpufreq-info.c:333
-+#, c-format
-+msgid "  Unable to determine current policy\n"
-+msgstr "  Geçerli ilke belirlenemedi\n"
-+
-+#: utils/cpufreq-info.c:336
-+#, c-format
-+msgid "  current policy: frequency should be within "
-+msgstr "  geçerli ilkenin frekans aralığı: "
-+
-+#: utils/cpufreq-info.c:338
-+#, c-format
-+msgid " and "
-+msgstr " – "
-+
-+#: utils/cpufreq-info.c:342
-+#, c-format
-+msgid ""
-+"The governor \"%s\" may decide which speed to use\n"
-+"                  within this range.\n"
-+msgstr ""
-+"\"%s\" yöneticisi bu aralıkta kullanılacak hızı\n"
-+"                  belirleyebilir.\n"
-+
-+#: utils/cpufreq-info.c:356
-+#, c-format
-+msgid "  available cpufreq governors: "
-+msgstr "  kullanılabilir cpufreq yöneticileri: "
-+
-+#: utils/cpufreq-info.c:378
-+#, c-format
-+msgid "  CPUs which need to have their frequency coordinated by software: "
-+msgstr "  frekansları yazılım tarafından eşgüdümlenmesi gereken CPU'lar: "
-+
-+#: utils/cpufreq-info.c:399
-+#, c-format
-+msgid "  CPUs which run at the same hardware frequency: "
-+msgstr "  aynı donanım frekansında çalışan CPU'lar: "
-+
-+#: utils/cpufreq-info.c:449
-+#, c-format
-+msgid "  energy performance preference: %s\n"
-+msgstr "  enerji ve performans tercihi: %s\n"
-+
-+#: utils/cpufreq-info.c:465
-+#, c-format
-+msgid "  maximum transition latency: "
-+msgstr "  en yüksek geçiş gecikmesi: "
-+
-+#: utils/cpufreq-info.c:467
-+#, c-format
-+msgid " Cannot determine or is not supported.\n"
-+msgstr " Belirlenemiyor veya desteklenmiyor.\n"
-+
-+#: utils/cpufreq-info.c:504
-+#, c-format
-+msgid "  available frequency steps:  "
-+msgstr "  kullanılabilir frekans kademeleri:  "
-+
-+#: utils/cpufreq-info.c:604
-+#, c-format
-+msgid "The argument passed to this tool can't be combined with passing a --cpu argument\n"
-+msgstr "Bu araca verilen argüman --cpu argümanıyla birlikte kullanılamaz\n"
-+
-+#: utils/cpufreq-info.c:621
-+#, c-format
-+msgid ""
-+"You can't specify more than one --cpu parameter and/or\n"
-+"more than one output-specific argument\n"
-+msgstr ""
-+"Birden fazla --cpu parametresi veya çıktıya özgü birden fazla\n"
-+"argüman belirtemezsiniz\n"
-+
-+#: utils/cpufreq-info.c:638 utils/cpupower-info.c:94 utils/cpuidle-info.c:194
-+#, c-format
-+msgid "analyzing CPU %d:\n"
-+msgstr "CPU %d inceleniyor:\n"
-+
-+#: utils/cpufreq-set.c:34
-+#, c-format
-+msgid ""
-+"Error setting new values. Common errors:\n"
-+"- Do you have proper administration rights? (super-user?)\n"
-+"- Is the governor you requested available and modprobed?\n"
-+"- Trying to set an invalid policy?\n"
-+"- Trying to set a specific frequency, but userspace governor is not available,\n"
-+"   for example because of hardware which cannot be set to a specific frequency\n"
-+"   or because the userspace governor isn't loaded?\n"
-+msgstr ""
-+"Yeni değerler ayarlanırken hata oluştu. Olası nedenler:\n"
-+"- Yönetici (root) yetkiniz var mı?\n"
-+"- İstediğiniz yönetici kullanılabilir durumda mı ve modülü yüklü mü?\n"
-+"- Geçersiz bir ilke mi ayarlamaya çalışıyorsunuz?\n"
-+"- userspace yöneticisi kullanılamadığı halde belirli bir frekans mı\n"
-+"  ayarlamaya çalışıyorsunuz? Donanım sabit bir frekansa ayarlanamıyor\n"
-+"  veya userspace yöneticisi yüklenmemiş olabilir.\n"
-+
-+#: utils/cpufreq-set.c:151
-+#, c-format
-+msgid "wrong, unknown or unhandled CPU?\n"
-+msgstr "Yanlış, bilinmeyen veya desteklenmeyen bir CPU mu seçildi?\n"
-+
-+#: utils/cpufreq-set.c:285
-+#, c-format
-+msgid ""
-+"the -f/--freq parameter cannot be combined with -d/--min, -u/--max or\n"
-+"-g/--governor parameters\n"
-+msgstr ""
-+"-f/--freq parametresi -d/--min, -u/--max veya -g/--governor\n"
-+"parametreleriyle birlikte kullanılamaz\n"
-+
-+#: utils/cpufreq-set.c:291
-+#, c-format
-+msgid ""
-+"At least one parameter out of -f/--freq, -d/--min, -u/--max, and\n"
-+"-g/--governor must be passed\n"
-+msgstr ""
-+"-f/--freq, -d/--min, -u/--max ve -g/--governor parametrelerinden\n"
-+"en az biri belirtilmelidir\n"
-+
-+#: utils/cpufreq-set.c:333
-+#, c-format
-+msgid "Setting cpu: %d\n"
-+msgstr "Ayarlanan CPU: %d\n"
-+
-+#: utils/cpupower-set.c:55 utils/cpupower-info.c:45
-+#, c-format
-+msgid "Subcommand not supported on POWER.\n"
-+msgstr "Bu alt komut POWER mimarisinde desteklenmiyor.\n"
-+
-+#: utils/cpupower-set.c:72
-+#, c-format
-+msgid "--perf-bias param out of range [0-%d]\n"
-+msgstr "--perf-bias parametresi [0-%d] aralığının dışında\n"
-+
-+#: utils/cpupower-set.c:146
-+#, c-format
-+msgid "Cannot set values on CPU %d:"
-+msgstr "CPU %d için değerler ayarlanamıyor:"
-+
-+#: utils/cpupower-set.c:154
-+#, c-format
-+msgid "Error setting perf-bias value on CPU %d\n"
-+msgstr "CPU %d için perf-bias değeri ayarlanırken hata oluştu\n"
-+
-+#: utils/cpupower-info.c:79
-+#, c-format
-+msgid "Intel's performance bias setting needs root privileges\n"
-+msgstr "Intel performans tercihini ayarlamak için root yetkisi gerekiyor\n"
-+
-+#: utils/cpupower-info.c:81
-+#, c-format
-+msgid "System does not support Intel's performance bias setting\n"
-+msgstr "Sistem Intel performans tercihi ayarını desteklemiyor\n"
-+
-+#: utils/cpupower-info.c:105
-+#, c-format
-+msgid "Could not read perf-bias value[%d]\n"
-+msgstr "perf-bias değeri okunamadı [%d]\n"
-+
-+#: utils/cpupower-info.c:108
-+#, c-format
-+msgid "perf-bias: %d\n"
-+msgstr "perf-bias: %d\n"
-+
-+#: utils/cpuidle-info.c:30
-+#, c-format
-+msgid "CPU %u: No idle states\n"
-+msgstr "CPU %u: Boşta kalma durumu yok\n"
-+
-+#: utils/cpuidle-info.c:34
-+#, c-format
-+msgid "Number of idle states: %d\n"
-+msgstr "Boşta kalma durumu sayısı: %d\n"
-+
-+#: utils/cpuidle-info.c:35
-+#, c-format
-+msgid "Available idle states:"
-+msgstr "Kullanılabilir boşta kalma durumları:"
-+
-+#: utils/cpuidle-info.c:62
-+#, c-format
-+msgid "Flags/Description: %s\n"
-+msgstr "Bayraklar/Açıklama: %s\n"
-+
-+#: utils/cpuidle-info.c:65
-+#, c-format
-+msgid "Latency: %lu\n"
-+msgstr "Gecikme: %lu\n"
-+
-+#: utils/cpuidle-info.c:67
-+#, c-format
-+msgid "Residency: %lu\n"
-+msgstr "Durumda kalma süresi: %lu\n"
-+
-+#: utils/cpuidle-info.c:69
-+#, c-format
-+msgid "Usage: %lu\n"
-+msgstr "Kullanım: %lu\n"
-+
-+#: utils/cpuidle-info.c:71
-+#, c-format
-+msgid "Duration: %llu\n"
-+msgstr "Süre: %llu\n"
-+
-+#: utils/cpuidle-info.c:82
-+#, c-format
-+msgid "Could not determine cpuidle driver\n"
-+msgstr "cpuidle sürücüsü belirlenemedi\n"
-+
-+#: utils/cpuidle-info.c:86
-+#, c-format
-+msgid "CPUidle driver: %s\n"
-+msgstr "CPUidle sürücüsü: %s\n"
-+
-+#: utils/cpuidle-info.c:91
-+#, c-format
-+msgid "Could not determine cpuidle governor\n"
-+msgstr "cpuidle yöneticisi belirlenemedi\n"
-+
-+#: utils/cpuidle-info.c:95
-+#, c-format
-+msgid "CPUidle governor: %s\n"
-+msgstr "CPUidle yöneticisi: %s\n"
-+
-+#: utils/cpuidle-info.c:106
-+#, c-format
-+msgid "CPU %u: No C-states info\n"
-+msgstr "CPU %u: C durumları hakkında bilgi yok\n"
-+
-+#: utils/cpuidle-info.c:110
-+#, c-format
-+msgid "active state:            C0\n"
-+msgstr "etkin durum:                  C0\n"
-+
-+#: utils/cpuidle-info.c:111
-+#, c-format
-+msgid "max_cstate:              C%u\n"
-+msgstr "max_cstate:                   C%u\n"
-+
-+#: utils/cpuidle-info.c:112
-+#, c-format
-+msgid "maximum allowed latency: %lu usec\n"
-+msgstr "izin verilen en uzun gecikme: %lu µs\n"
-+
-+#: utils/cpuidle-info.c:113
-+#, c-format
-+msgid "states:\t\n"
-+msgstr "durumlar:\t\n"
-+
-+#: utils/cpuidle-info.c:115
-+#, c-format
-+msgid "    C%d:                  type[C%d] "
-+msgstr "    C%d:                  tür[C%d] "
-+
-+#: utils/cpuidle-info.c:117
-+#, c-format
-+msgid "promotion[--] demotion[--] "
-+msgstr "yükseltme[--] düşürme[--] "
-+
-+#: utils/cpuidle-info.c:118
-+#, c-format
-+msgid "latency[%03lu] "
-+msgstr "gecikme[%03lu] "
-+
-+#: utils/cpuidle-info.c:120
-+#, c-format
-+msgid "residency[%05lu] "
-+msgstr "durumda kalma[%05lu] "
-+
-+#: utils/cpuidle-info.c:122
-+#, c-format
-+msgid "usage[%08lu] "
-+msgstr "kullanım[%08lu] "
-+
-+#: utils/cpuidle-info.c:124
-+#, c-format
-+msgid "duration[%020Lu] \n"
-+msgstr "süre[%020Lu] \n"
-+
-+#: utils/cpuidle-info.c:173 utils/cpuidle-set.c:86
-+#, c-format
-+msgid "You can't specify more than one output-specific argument\n"
-+msgstr "Çıktıya özgü birden fazla argüman belirtemezsiniz\n"
-+
-+#: utils/cpuidle-set.c:51
-+#, c-format
-+msgid "Bad value: %s, Integer expected\n"
-+msgstr "Geçersiz değer: %s, tam sayı bekleniyor\n"
-+
-+#: utils/cpuidle-set.c:66
-+#, c-format
-+msgid "Bad latency value: %s\n"
-+msgstr "Geçersiz gecikme değeri: %s\n"
-+
-+#: utils/cpuidle-set.c:117 utils/cpuidle-set.c:159
-+#, c-format
-+msgid "Idlestate %u disabled on CPU %u\n"
-+msgstr "%u numaralı boşta kalma durumu CPU %u üzerinde devre dışı bırakıldı\n"
-+
-+#: utils/cpuidle-set.c:119 utils/cpuidle-set.c:132
-+#, c-format
-+msgid "Idlestate %u not available on CPU %u\n"
-+msgstr "%u numaralı boşta kalma durumu CPU %u üzerinde kullanılamıyor\n"
-+
-+#: utils/cpuidle-set.c:122
-+#, c-format
-+msgid "Idlestate disabling not supported by kernel\n"
-+msgstr "Çekirdek boşta kalma durumlarını devre dışı bırakmayı desteklemiyor\n"
-+
-+#: utils/cpuidle-set.c:124
-+#, c-format
-+msgid "Idlestate %u not disabled on CPU %u\n"
-+msgstr "%u numaralı boşta kalma durumu CPU %u üzerinde devre dışı bırakılamadı\n"
-+
-+#: utils/cpuidle-set.c:130 utils/cpuidle-set.c:151 utils/cpuidle-set.c:171
-+#, c-format
-+msgid "Idlestate %u enabled on CPU %u\n"
-+msgstr "%u numaralı boşta kalma durumu CPU %u üzerinde etkinleştirildi\n"
-+
-+#: utils/cpuidle-set.c:135
-+#, c-format
-+msgid "Idlestate enabling not supported by kernel\n"
-+msgstr "Çekirdek boşta kalma durumlarını etkinleştirmeyi desteklemiyor\n"
-+
-+#: utils/cpuidle-set.c:137
-+#, c-format
-+msgid "Idlestate %u not enabled on CPU %u\n"
-+msgstr "%u numaralı boşta kalma durumu CPU %u üzerinde etkinleştirilemedi\n"
-+
-+#. Not reachable with proper args checking
-+#: utils/cpuidle-set.c:177
-+#, c-format
-+msgid "Invalid or unknown argument\n"
-+msgstr "Geçersiz veya bilinmeyen argüman\n"
-+
-+#: utils/powercap-info.c:41
-+#, c-format
-+msgid "%sPower can be monitored in micro Watts\n"
-+msgstr "%sGüç mikrovat cinsinden izlenebilir\n"
-+
-+#: utils/powercap-info.c:45
-+#, c-format
-+msgid "%sPower can be monitored in micro Jules\n"
-+msgstr "%sEnerji mikrojul cinsinden izlenebilir\n"
-+
-+#: utils/powercap-info.c:61
-+#, c-format
-+msgid "No powercapping driver loaded\n"
-+msgstr "Yüklü güç sınırlama sürücüsü yok\n"
-+
-+#: utils/powercap-info.c:70
-+#, c-format
-+msgid "Powercapping is disabled\n"
-+msgstr "Güç sınırlama devre dışı\n"
-+
-+#: utils/powercap-info.c:74
-+#, c-format
-+msgid ""
-+"Powercap domain hierarchy:\n"
-+"\n"
-+msgstr ""
-+"Güç sınırlama alanlarının hiyerarşisi:\n"
-+"\n"
-+
-+#: utils/powercap-info.c:78
-+#, c-format
-+msgid "No powercap info found\n"
-+msgstr "Güç sınırlama bilgisi bulunamadı\n"
+- [Medium] The patch makes virtio_net_hdr_tnl_to_skb() read csum_start of
+  a UDP tunnel GSO header as little endian regardless of the device…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  virtio_net_hdr_tnl_to_skb() (include/linux/virtio_net.h:526-533) sets…
+- [Medium] This problem wasn't introduced by this patch, but the outer
+  transport offset check in virtio_net_hdr_tnl_to_skb()…
+- [Low] This problem wasn't introduced by this patch, but the selftest
+  helper build_virtio_net_hdr_v1_hash_tunnel()…
+- [Low] This problem wasn't introduced by this patch, but the error path
+  of tun_vnet_hdr_tnl_from_skb() (drivers/net/tun_vnet.h:251-261)…
+
+--
+
+net: virtio: fix out-of-bounds read in virtio_net_hdr_tnl_to_skb()
+
+This commit makes virtio_net_hdr_tnl_to_skb() always read csum_start of a UDP
+tunnel GSO header as little endian, matching the later call to
+__virtio_net_hdr_to_skb(). Before this, a non-little-endian tun device could
+pass the offset checks with an unbounded inner_nh, leading to an
+out-of-bounds read of the inner IP header.
+
+> diff --git a/include/linux/virtio_net.h b/include/linux/virtio_net.h
+> index fc9667176f23c..3135dae031a4d 100644
+> --- a/include/linux/virtio_net.h
+> +++ b/include/linux/virtio_net.h
+> @@ -490,7 +490,7 @@ virtio_net_hdr_tnl_to_skb(struct sk_buff *skb,
+>  	inner_l3min = virtio_l3min(inner_isv6);
+>  	outer_l3min = ETH_HLEN + virtio_l3min(outer_isv6);
+
+[Severity: Medium]
+This is a pre-existing issue, but should outer_l3min in
+virtio_net_hdr_tnl_to_skb() include ETH_HLEN when has_eth is false?
+
+tun_get_user() in drivers/net/tun.c passes has_eth = false for IFF_TUN:
+
+	bool has_eth = (flags & TUN_TYPE_MASK) == IFF_TAP;
+
+Those frames start at the L3 header, so outer_th is 20 for IPv4 without
+options and 40 for IPv6 without extension headers. The minimum computed here
+is 34 or 54, so this check returns -EINVAL:
+
+	if (outer_th < outer_l3min ||
+
+Using a larger outer_th doesn't help, because virtio_net_tnl_offsets_ok()
+requires it to equal the real transport offset.
+
+Does this mean UDP tunnel GSO frames with a normal outer IP header are always
+rejected when written to an IFF_TUN device?
+
+>  
+> -	inner_th = __virtio16_to_cpu(little_endian, hdr->csum_start);
+> +	inner_th = __virtio16_to_cpu(true, hdr->csum_start);
+
+[Severity: Medium]
+This closes the out-of-bounds read, but do the callers still read csum_start
+in a different byte order?
+
+The commit message gives the byte order disagreement as the root cause and
+says:
+
+    Little endian is the only consistent reading here.
+
+tun_get_user() calls __tun_vnet_hdr_get() before the tunnel parser runs, and
+that helper uses the device byte order for every gso_type:
+
+drivers/net/tun_vnet.h:__tun_vnet_hdr_get() {
+	...
+	hdr_len = tun_vnet16_to_cpu(flags, hdr->hdr_len);
+
+	if (hdr->flags & VIRTIO_NET_HDR_F_NEEDS_CSUM) {
+		hdr_len = max(tun_vnet16_to_cpu(flags, hdr->csum_start) + tun_vnet16_to_cpu(flags, hdr->csum_offset) + 2, hdr_len);
+	...
+	if (hdr_len > iov_iter_count(from))
+		return -EINVAL;
+	...
+}
+
+Take a tun fd with a vnet header size of at least TUN_VNET_TNL_SIZE and
+TUNSETVNETBE set, or a big-endian host without TUNSETVNETLE. A little-endian
+tunnel header with csum_start = 100 and csum_offset = 16 is read here as
+25600 and 4096, so hdr_len becomes at least 29698.
+
+Smaller frames then fail with -EINVAL. Larger ones continue with the wrong
+hdr_len, which tun_get_user() uses for its linear and copylen sizing.
+
+Writing the fields as big endian satisfies __tun_vnet_hdr_get(), but
+virtio_net_hdr_tnl_to_skb() then misreads them.
+
+vhost_net_build_xdp() in drivers/vhost/net.c has the same pattern:
+
+	if ((gso->flags & VIRTIO_NET_HDR_F_NEEDS_CSUM) &&
+	    vhost16_to_cpu(vq, gso->csum_start) +
+	    vhost16_to_cpu(vq, gso->csum_offset) + 2 >
+	    vhost16_to_cpu(vq, gso->hdr_len)) {
+
+Could these helpers decode the fields as little endian when gso_type carries
+a UDP tunnel bit, or could tunnel GSO be refused on non-little-endian
+devices? If not, could the commit message say that only the out-of-bounds
+read is addressed?
+
+>  	inner_nh = le16_to_cpu(vhdr->inner_nh_offset);
+>  	outer_th = le16_to_cpu(vhdr->outer_th_offset);
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but does the selftest helper
+build_virtio_net_hdr_v1_hash_tunnel() need cpu_to_le16() conversions to match
+these reads?
+
+In tools/testing/selftests/net/tuntap_helpers.h it uses host-endian
+assignments:
+
+	vh_tunnel->outer_th_offset = eth_hlen + outer_iphlen;
+	...
+	vh->csum_start = vh_tunnel->inner_nh_offset + inner_iphlen;
+	vh->csum_offset = __builtin_offsetof(struct udphdr, check);
+	...
+	vh->hdr_len = hdr_len;
+	vh->gso_size = gso_size;
+
+On a big-endian host, an outer_th_offset of 34 is read back here as 8704 and
+the header is rejected.
+
+There also doesn't appear to be a net selftest using TUNSETVNETBE or
+TUNSETVNETLE. Could one be added to cover the configuration fixed here?
+
+>  	if (outer_th < outer_l3min ||
+
+[Severity: High]
+This is a pre-existing issue, but can virtio_net_hdr_tnl_to_skb() leave a
+tunnel gso_type on an skb that isn't GSO?
+
+When gso_size is at least the inner payload length,
+__virtio_net_hdr_to_skb() in include/linux/virtio_net.h returns 0 without
+setting gso_size or gso_type:
+
+	/* Too small packets are not really GSO ones. */
+	if (skb->len - nh_off > gso_size) {
+		shinfo->gso_size = gso_size;
+		shinfo->gso_type = gso_type;
+
+virtio_net_hdr_tnl_to_skb() then sets the tunnel bit without checking
+gso_size:
+
+		skb_shinfo(skb)->gso_type |= SKB_GSO_UDP_TUNNEL_CSUM;
+	} else {
+		skb_shinfo(skb)->gso_type |= SKB_GSO_UDP_TUNNEL;
+	}
+
+If that skb is forwarded, for example over a bridge, to a tun device using
+IFF_VNET_HDR without NETIF_F_GSO_UDP_TUNNEL, netif_needs_gso() is false
+because skb_is_gso() only tests gso_size. The stale bit is kept and the
+following path is reached:
+
+tun_put_user()
+  tun_vnet_hdr_tnl_from_skb()
+    virtio_net_hdr_tnl_from_skb()
+      if (!tnl_hdr_negotiated)
+              return -EINVAL;
+    WARN_ON_ONCE(1);
+
+Can a guest or a local tun user trigger this host warning, and lose the
+packet, with a crafted tunnel GSO header? This comes from reading the code,
+not from running a reproducer.
+
+If the destination does have the tunnel feature, the emitted header has a
+tunnel type with no inner GSO type, which virtio_net_hdr_tnl_to_skb() rejects
+on the receiving side.
+
+Would it make sense to set the tunnel bits only when gso_size was set?
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but should the error path of
+tun_vnet_hdr_tnl_from_skb() in drivers/net/tun_vnet.h also treat these
+headers as little endian?
+
+For tunnel GSO skbs, virtio_net_hdr_tnl_from_skb() writes the base header as
+little endian:
+
+	ret = virtio_net_hdr_from_skb(skb, hdr, true, false, vlan_hlen);
+
+If that call fails because of an unsupported inner GSO type, the error path
+decodes the fields in device byte order:
+
+	int hdr_len = tun_vnet16_to_cpu(flags, hdr->hdr_len);
+	...
+		   tun_vnet16_to_cpu(flags, hdr->gso_size),
+
+On a non-little-endian tun device, wouldn't the netdev_err() values and the
+hex dump length be wrong? The dump length is still capped by
+min(hdr_len, 64).
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223190548.3010183-1-xmei5%40asu.edu
