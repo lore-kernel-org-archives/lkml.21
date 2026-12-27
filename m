@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798346424;
-	b=nYCWIJ3o5AMp9uNPHx1yUqM+oshsQWLa9jZ1lokrXA0RBhBnVcErUTnbB9FhErGBTyRN
-	 CP7jO/G1meWmz8uXddD9MkfNQ5mf+u1TxFxhm8TtQpD+V98EZlkOHVkKczfpQjb71sO/s
-	 1VtEgaw+wzkPfgqzTTxfsdkj+xdOKT8qpY7AnrNXRaUW6v+6NlkHeFUvSW+e8kZ429kc/
-	 j9BN8Zoz7a+7SQLfrJF5yMcZ0SCO3avRnGs75md1PiwdEwyxsie+eK8TIB+ejbNfrJ1aW
-	 nzOiivYd7qmAIZzvVB3FEKUHGCS8dnqWSQ36h6eK2vLr4WhG8jGZKpgQj21hMk4H/Sg==
+	t=1798346787;
+	b=krrUaT8qIzvlFVq1oMSUhbzNaKC3ZKyT62Dhjt1ZJFQmECTo6GGLLwUeJp3HOgQA7u1f
+	 dFbHoMpAYty+vA2HnqFDX1SRNQflxYcIaTL+V34g05AwK4skpRDzRxiielN8ir0ITatiC
+	 aq1YvzH2D+WrHSzta36p6XldkhauL1FZrZkQr0OFh9jz6rLWRrkeJp3XZcGbzgaUEhMak
+	 jJfg9BJaGvOXlWMyYJWJfFzY14Q/UTeRw4QkPZk+BgGgVo5CcxfgMjKFk6WK0llqd6xNn
+	 IfI4mB6NTW8MKLNc1mNC+5SZrg1c+ua1+8VsBvaW2IwlX6S4AcdtaZoCPFgh04ZpY3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798346424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798346787;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ntw3vzg1vy6IQfKh0KmaL3u5OuojDOS6r/oCUk2Nf6w=;
-	b=NtLipAZ/vK431R+LNd4qfTtmHop5U/o/cqSnLreGk4Ei20VdI/8+f94w2LZYfItZQuhA
-	 NMVyg86tVcXr5/S4lPRJ6kNoI9Xv9SrIni99lW6eiJpD3aXktKxuwM0om97ajgFx79PBE
-	 3oucKaUU/BXoCUnjWtNO5p5ttU0idQu+FOM3AdFj0MC/FMGwYJQWrdpsfOPD+rUsSN0DP
-	 gQ2aqrynknE9EMYKvU83nTc4bWD076OGoZGODX0FIvShNWBs1Ie6SSwwp+LU9+ixTjpoI
-	 2WalmAxFJHUAnTp3PvKAEy/9nouYLLDTLYhEqqKHoKcnGTWxPGkge5GrDTMoHkOQOkA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OA1/TAquogXyjrHg61bl+CkE2qaQ+vgizEo7yZE/TwE=;
+	b=cn5TPNjCLKIXJVTlGUM+R7Qs+nnSONbDmLRXnarW1IbFdFUHd1GPvCxC3J5IxsLS8mq1
+	 kr/zMRz5M423EplRNpDSuDYfo8CBirX42H2VQwQhrxwUfY1rX5E/+IPzXZWBy4zivNv/z
+	 2XDotN6s/e75Iw8e5K13+jx+KzIsvL9yQvl63N85UMkllvpZt/BPpuYQy5yQF7rN6L/y8
+	 rdisgNJKSNPVQTXRxS5nMq1pJCeSZT+z1I8mr7qJjiBBXeVLMK6v0hZzEdKyVAits+yZ/
+	 d9dMT6kC2fZncqqz2mu5VDHqvT85nywlr9pvzYXKqt/Dt831OWRN4eIMQnaXbNGVaTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Djx9GZJ3;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="R1a6/W/i";
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61328606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 04:40:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61328606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69059606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 04:46:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69059606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Djx9GZJ3
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38abd922fc3so6720083eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:40:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R1a6/W/i
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so611600f8f.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:46:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798346423; x=1798951223; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ntw3vzg1vy6IQfKh0KmaL3u5OuojDOS6r/oCUk2Nf6w=;
-        b=Djx9GZJ3BnHoELWYw3wvG1+ool7LB8sIN8V8+x1NJCXiko/TWg/qo9IpBW/UowjtPS
-         mxR4lQ3JNn7VHxNujqPpe2S8ctvrzdk0vR5zipq6/1A+ZMT4AsKtjXHpEext3yoQBT9E
-         qFzNiemcKnte/Vv9GBm2t4FdWOCCyAZJ/AokoR86GPeNe+tDxCza5i9cljdrrtlSXdbK
-         +6KQFswMkCAXVsKApZSdNcTjCpT+Va8Y9TmzVmGCGQ3tQoPY9zWedyCuf+suyMC6kbXx
-         uy5pYEpXmpfYbNJD4r2EaXvGu47ejGTJlVxmX7DM0phLR4zD7g8Y2RiObsZB96J3r0D+
-         DEJQ==
+        d=gmail.com; s=20260707; t=1798346786; x=1798951586; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OA1/TAquogXyjrHg61bl+CkE2qaQ+vgizEo7yZE/TwE=;
+        b=R1a6/W/iOWZe6qKX7qxxwMh9So1xtlCy3s/KuZ6/Erkn1/8zJMOZuOAK7wqgc93r/h
+         iV/ZdNI1z9AGS81mHu6NDHdGdR+gyvBEnTHMKMzGTEukJQS84Dx0JRQ25vWNEqMe8juV
+         KTfDaftnPiL6Ti6r9B5L8d+VfCHCcW5qSVIXR6iRN/rYN2rvlIKPTNW9DmoZffkUBai8
+         qVPv6w9jl7FZkciYrkZZpAZWaPbN4eTVc1e1C6CcGW1S1m/WG5Rf1g298mty5ysasz95
+         Io9r0MnAFfpw7CCypjgVPdHkiDFnYEbDjNBni86T1w5d7LHfZcn1eWrZI9EmMa6m+koG
+         4oSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798346423; x=1798951223;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ntw3vzg1vy6IQfKh0KmaL3u5OuojDOS6r/oCUk2Nf6w=;
-        b=SZ98tyRLDRRlYUHgkguB01AlQVtlvvGlQlLniijRW+TB5GGF/TtADJW2wdl8u12C01
-         NhirE9Ee9R/eJFRFhOKS3GCb1+mubDKDP3Hrxol8Fv++RP6Ka8GULA7HBVjUfejgCm7J
-         78bZZtFSiCO4Oh7ugJCGPsmugs1ZLAVGraeIql6L20YE5G0E/QG5R1EVvlN5PHqN8wsd
-         xmyfih/flJTDaNLMxVVwls6PWr87J5fUzkj2q6T+Ld/jBsjvJRrFHIbLy5cFUdx3l42D
-         OH4PX1qc9MYBc+eZOdXdeLrZrU4l0lPL74ZBFJiApGDZCXiq9lOKL7wdP4PqtOp+dyzI
-         l3cA==
-X-Forwarded-Encrypted: i=1; AL+hErEhxiFqoF4oKaMQxRM51BqBjccjNC3B27lq83vPViyl4CCGXu3/enY0rSoE/uHiRgfT3FjixZr/y1OY1gQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1b25vKuNNLIoXYdvHzF0MDiFLmG32ZhUWT5lT1A7lq9ar1u/U
-	CU7yDpNXIGg1ngNKG98uy10a8eNNYhX7Yt6x+ad/efvQBkIWT0K9CNS9
-X-Gm-Gg: AZFdTZcFUnOQC7dWmZz06TEs68WGb+H3hws3lCNdAIGSUxLZtTb/fBjkjdF4QRnqIDb
-	A5ocA+p0gA79SlQhkTLip3eGMlqOdolVCZ+yQrBQRrQpUt2PDO3cxbhmjAV+vbSoHKW0lRjh6h8
-	SWMtqOhD0FTcbRhdB4n82yZXtSr8KjurDU34omHkH2qTAtcuvSZrHschvRy9rVZPkvLXdnZTaIK
-	dQCGDlqDU/65ZgwUGtO5u9V9RxqpJ8RhPPb9dT8lGRp34TKaNhhoDyvjUhErGQh6k7Hl+lL/iRa
-	H0jnWTC4Qgwg2jqCe04rf962LOVa/nirdklNimWnwAsHIEdbK/cPpLJd9sthUCTbahWpVOFulRo
-	4eZOE87a2sEpJyuc4kCjvb139F/Jggd8zBLkwbGMzvZ8LQAPUHvI2bl3GfHRq/vGtVN8MmCqubC
-	+kD/HeCLl4iATXKJ56jqGOFTL4MI3Qp8Ki1ec5uqp32HhOjmm2Fhv1ANOPd0JjNzSbCHn+Xt+av
-	/Ui+4RT3mbrh2I/e49mD/3lqMzZywsKH2xAxCbUKN+DTlwIm2b0KmmyQWeiOinzO1nO3Tk7XkqB
-	Sq4j1HNakD//zMLRiVjOHjh7woe2irYxv4Up3dTj4yzZOW8AAYepuTrjcbITwhFFhq3VBlbphGS
-	EC+AG9yqjmNaVkoGGlOPis16z/sDA0/hlf8cnpnYK/rGPwzCGb4t/ql2zi1FhYUL+
-X-Received: by 2002:a05:7300:6ca8:b0:386:a816:ca16 with SMTP id 5a478bee46e88-38b278840cemr22228333eec.15.1798346423152;
-        Sat, 26 Dec 2026 20:40:23 -0800 (PST)
-Received: from gmail.com ([212.87.193.62])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm52819223eec.3.2026.12.26.20.40.20
+        d=1e100.net; s=20260707; t=1798346786; x=1798951586;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OA1/TAquogXyjrHg61bl+CkE2qaQ+vgizEo7yZE/TwE=;
+        b=wUJT9uoD0eMDOlQ2wglOG0otRt0u3htHOq1Hse+lfj9k7n7QNWJVhTsG6aZxwMf8P0
+         cmNeThiK4U4P/gLjbRSU7I+RyFD7q/vtRuaure0+GP1tfbh2OuZLW6GLlttDU0J5Hhkj
+         r0+b2yrwxg/Jqtky63BsWgUjvU9PtH50zc6IHmEH+ro6faj2L911C2ycM3nSlI2cOm/r
+         IwJ5USkK1vp3CJf9SXYBlZAKkxdzfEqSZYiiFkkoKgppX5d4oWXKm2qNFLOOBfzHxiKI
+         MNVByatbLyiB5R35WUe/HL9LL7z7SZ58Y9/tXsFMcinsWfROmvE0jrAvbeCKS1psumJ1
+         S7sA==
+X-Forwarded-Encrypted: i=1; AL+hErGOswXySXu6EL3Od7ikayaMKE/9Ugh64WL5C1yeUx+6L9uGyanLaGpm6Qmh5vJ+fjMQ+8dArIbyx8ycD0w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWj5SufEb0kT34prDqe7ZYDiePuWH7avhnwaksKJDlQ1KCmHjI
+	4Zyj3lvqfM3Hwjc0mgcqz11EQqxf17EI7WDpBcmfkuOCi6V0YZPLBrgh
+X-Gm-Gg: AZFdTZf497f+YOmzXdyaboOkpkUGg0fGVPSbC+zOWdiURtgr4hqKuh+Rg3HBa+OEpto
+	Mu5TpMIHeE6EKA43fuLdKr8x8yJTeh/heeuaE/Ij9X/txLOcdvmgG/44rDCIdehnhJz5x98oTnG
+	KRbYeP1cgGTGuXmRvnMWNhKLX5fxMMTsAtvHNy+Qcvh0AGvciSI+V/BtHVPVZMMYGUg456IAM5Y
+	ARwOjEOCo4Rzrv3muwNnAo2KhxLJiobf0EtrdRqAZfZMgaYcYbw8nEPJ3DEqk/SXRro5Z4Ugtac
+	eeSsyl/7LglEBtIHs88tZV+0sM4NvKKQQLUSpedxoJD6o1srHewCI7Uz9V+N4Wwigqlze0tkHjZ
+	Xn+5jcbfHEng3Bl0pYVtqHHQ3/u4or3Amcm78awGXB9PNrfZi7DXyxf7+oJ4fr+N0f7h4rDnt1y
+	2rzR73E+jMrwQZumhD+l6YGp9RT2GDyqXtTzXcvxinv4mEcw8dUVCJ+mL8+vm/gb9X6sVIqGli1
+	cWo3EJh5xjVh7JeOgLshFmQwra41qlghYJNLVgg5JHpYvLkZoaLAWCJOWNmG65M9KTPIPDz5INz
+	esimTg4YxkslYTh1Zy4UicAo197XLRzQ6GZiHSAFOqJHyRcinfTxOmKkrdDQOqRccDYZghEC6AW
+	Hp/A0S4ktjriUm0aT4p5Ya7gOFAWmKh/lTh0Dr8UkPqUD
+X-Received: by 2002:a05:6000:2b93:b0:4f1:62d3:5d11 with SMTP id ffacd0b85a97d-4f162d37d20mr3036354f8f.50.1798346785663;
+        Sat, 26 Dec 2026 20:46:25 -0800 (PST)
+Received: from DESKTOP-BJ3EVC4.lan (85-67-246-30.pool.digikabel.hu. [85.67.246.30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm52219680f8f.9.2026.12.26.20.46.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 20:40:22 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: Zqiang <qiang.zhang@linux.dev>
-Cc: Kunwu Chan <kunwu.chan@gmail.com>,
-	paulmck@kernel.org,
-	frederic@kernel.org,
-	neeraj.upadhyay@kernel.org,
-	jfern@kernel.org,
-	urezki@gmail.com,
-	boqun@kernel.org,
-	rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rcutorture: Avoid creating the updown kthread for zero readers
-Date: Sun, 27 Dec 2026 12:40:14 +0800
-Message-ID: <20261227044016.2379268-1-kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261225093608.3904-1-qiang.zhang@linux.dev>
-References: 
+        Sat, 26 Dec 2026 20:46:25 -0800 (PST)
+From: Abdur Rofik <rofikcoga@gmail.com>
+To: linux-arm-msm@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	dri-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Abdur Rofik <rofikcoga@gmail.com>
+Subject: [PATCH v9 0/7] arm64: dts: qcom: add LG V60 ThinQ 5G (timelm) support
+Date: Sun, 27 Dec 2026 05:46:16 +0100
+Message-Id: <20261227044623.20952-1-rofikcoga@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,50 +104,148 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, 25 Dec 2026 17:36:08 +0800 Zqiang <qiang.zhang@linux.dev> wrote:
+This series adds initial mainline device tree and driver support for the
+Qualcomm SM8250-based LG V60 ThinQ 5G (timelm / LM-V600) smartphone.
 
-> The n_up_down module parameter specifies the number of concurrent
-> SRCU updown readers to exercise.  However, rcu_torture_updown_init()
-> only checks for negative values of n_up_down, allowing initialization
-> to proceed even when no readers are requested.
-> 
-> When n_up_down is zero, kzalloc_objs() returns ZERO_SIZE_PTR rather
-> than NULL.  The subsequent NULL check therefore does not prevent the
-> creation of the rcu_torture_updown kthread, even though the per-reader
-> initialization loop is skipped. with no readers to process, this kthread
-> repeatedly scans an empty array and sleeps.
-> 
-> This commit therefore make rcu_torture_updown_init() early return when
-> "n_up_down <= 0", avoiding both the zero-sized allocation request and
-> the creation of an unnecessary kthread.
-> 
-> Signed-off-by: Zqiang <qiang.zhang@linux.dev>
-> ---
->  kernel/rcu/rcutorture.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-> index 7f1c42e30065..cb4141c8da00 100644
-> --- a/kernel/rcu/rcutorture.c
-> +++ b/kernel/rcu/rcutorture.c
-> @@ -3183,7 +3183,7 @@ static int rcu_torture_updown_init(void)
->  	struct torture_random_state *rand = &rcu_torture_updown_rand;
->  	int ret;
->  
-> -	if (n_up_down < 0)
-> +	if (n_up_down <= 0)
+Hardware features supported in this stage:
+- Base board devicetree (sm8250-lg-timelm.dts)
+- PM8150, PM8150B, PM8150L, and PM8009 PMICs and regulators
+- UFS 3.0 storage and MicroSD card slot
+- GPIO keys (Volume Down, Assistant) and PON keys (Power, Volume Up)
+- Simple framebuffer (continuous splash handed off from bootloader)
+- Adreno 650 GPU with GMU and zap shader
+- LG SW43103 1080x2460 DSI command mode AMOLED panel with DSC
+- LG SW42902 I2C touchscreen controller
+- PM8150B USB Type-C controller in dual-role mode with USB-PD and
+  orientation switch
+- QCA6390 Bluetooth HCI controller on UART6
 
-I also tried torture_type=srcu with stall_only=1. The updown
-thread no longer starts with this patch.
+Changes in v9:
+- arm64: dts: qcom: sm8250 (new patch 6/7):
+  - Move usb-role-switch into sm8250.dtsi (&usb_1_dwc3) per Konrad
+    Dybcio's review, matching newer Qualcomm SoC dtsi files.
+- Base board DTS (per Konrad Dybcio's v8 review and downstream audit):
+  - Switch framebuffer to memory-region referencing cont_splash_mem,
+    drop the unit address, and drop unused #address-cells/#size-cells/
+    ranges from /chosen.
+  - Reorder pinctrl-n ahead of pinctrl-names file-wide.
+  - Keep a blank line before status and place status as the last
+    property in every node file-wide.
+  - Sort &tlmm pin state nodes by pin index (gpio20, gpio21, gpio39,
+    gpio77, sdc2_*).
+  - Drop &usb_1_dwc3 override (dr_mode = "otg" is the default and
+    usb-role-switch is now inherited from sm8250.dtsi).
+  - Fix gpio-reserved-ranges from <40 4>, <52 4> to <28 4>, <40 4> to
+    match the board's TrustZone-locked GPIOs (downstream
+    lge,access-denied-gpios = <1128..1131 1140..1143>, QUPv3 SE0 and
+    SE14; the downstream DTS does not name the attached peripherals).
+  - Drop bias-pull-up on wlan_en_state. The pinctrl state is applied
+    before the PMU driver requests WLAN_EN as GPIOD_OUT_LOW, so the
+    pull-up asserted the active-high enable before the QCA6390 supplies
+    were on.
+- drm/panel (lg,sw43103):
+  - Serialize the panel lifecycle and the backlight DCS transfers with a
+    mutex, so a sysfs brightness write cannot reach a powered-down or
+    detaching DSI link, and sw43103_disable() cannot interleave with a
+    brightness update.
+  - Stop writing MIPI_DCS_WRITE_CONTROL_DISPLAY on every brightness
+    change. The init sequence already programs the default color mode in
+    that register, and the write cleared bit 7 of it.
+  - Never fail ->unprepare() on a regulator error. drm_panel_unprepare()
+    keeps panel->prepared set when the callback fails, which would turn
+    every later prepare into a no-op; retry the disable once instead.
+  - Request reset-gpios as GPIOD_OUT_HIGH. The line is GPIO_ACTIVE_LOW,
+    so this holds the panel in reset until prepare() runs, matching what
+    ->unprepare() enforces.
+  - Add the missing GPIOLIB dependency to Kconfig.
 
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-Tested-by: Kunwu Chan <kunwu.chan@gmail.com>
+Changes in v8:
+- drm/panel (lg,sw43103):
+  - Return 0 from ->disable(). drm_panel_disable() only clears
+    panel->enabled when the callback succeeds, so a single transient DSI
+    error could leave the panel marked enabled and turn every later
+    drm_panel_enable() into a no-op.
+  - Populate the DSC configuration before publishing the panel with
+    drm_panel_add(), so a host that resolves the bridge without going
+    through mipi_dsi_attach() cannot run sw43103_program() with a NULL
+    dsi->dsc.
+- Input (lg,sw42902):
+  - Do not keep the i2c transfer count in a variable named 'error'.
+    Use 'ret' for the count, return -EIO explicitly on a short transfer,
+    and end on an explicit return 0.
+- Base board DTS:
+  - Describe the display clocks and the MDSS power domain for the
+    simple-framebuffer node. Without them clk_disable_unused() gates the
+    bootloader-programmed display clocks and the splash freezes once the
+    unused clock cleanup runs.
 
->  		return 0;
->  	if (!srcu_torture_have_up_down()) {
->  		VERBOSE_TOROUT_STRING("rcu_torture_updown_init: Disabling up/down reader tests due to lack of primitives");
-> -- 
-> 2.17.1
-> 
-> 
+Changes in v7:
+- Rebase onto v7.4-rc6.
+- Pick up Reviewed-by tags from Rob Herring on the two new bindings.
+- Base board DTS, per Konrad Dybcio's review:
+  - Type-C: use dual-role for both power and data, enable the PM8150B VBUS
+    regulator, and switch the DWC3 controller to OTG with role switching so
+    source mode is actually usable.
+  - Touchscreen: move pinctrl-0 ahead of pinctrl-names, keep status last.
+  - QCA6390 PMU: match the property order used by glymur-crd.dtsi.
+  - Bluetooth and WLAN enable pinctrl states: drop output-low, the PMU
+    driver drives those lines itself.
+
+Changes in v6:
+- Series structure & DTS:
+  - Squash all board DTS additions (base board, panel, touchscreen,
+    USB Type-C, Bluetooth) into a single commit per review feedback.
+  - Reorder series so DT bindings and drivers precede the board DTS.
+  - Sort root and &tlmm child nodes alphabetically in sm8250-lg-timelm.dts.
+- Board binding (Documentation/devicetree/bindings/arm/qcom.yaml):
+  - Collect Acked-by from Krzysztof Kozlowski.
+- MAINTAINERS:
+  - Drop the individual board entry for LG V60 ThinQ 5G (timelm).
+  - Rename the touchscreen entry to LG SW42902 TOUCHSCREEN DRIVER and
+    order entries alphabetically.
+- Panel binding & driver (lg,sw43103):
+  - Drop redundant literal block indicator '|' from description in
+    lg,sw43103.yaml.
+  - Clarify vendor as LG only: drop boe,sw43103 compatible and "LG / BOE"
+    wording across binding, driver, and Kconfig.
+- Touchscreen binding & driver (lg,sw42902):
+  - Rename schema title, description, Kconfig text, input device name,
+    and MODULE_DESCRIPTION from Silicon Works SW42902 to LG SW42902 for
+    vendor consistency.
+  - Drop redundant literal block indicator '|' from description in
+    lg,sw42902.yaml.
+
+Link: https://lore.kernel.org/r/20261215042726.73674-1-rofikcoga@gmail.com
+
+Abdur Rofik (7):
+  dt-bindings: arm: qcom: add LG V60 ThinQ 5G (timelm)
+  dt-bindings: display: panel: add LG SW43103
+  drm/panel: add LG SW43103 panel driver
+  dt-bindings: input: touchscreen: add LG SW42902
+  Input: touchscreen: add LG SW42902 support
+  arm64: dts: qcom: sm8250: add usb-role-switch to usb_1_dwc3
+  arm64: dts: qcom: add LG V60 ThinQ 5G (timelm) support
+
+ .../devicetree/bindings/arm/qcom.yaml         |   1 +
+ .../bindings/display/panel/lg,sw43103.yaml    |  67 ++
+ .../input/touchscreen/lg,sw42902.yaml         |  72 ++
+ MAINTAINERS                                   |  13 +
+ arch/arm64/boot/dts/qcom/Makefile             |   1 +
+ arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts | 849 ++++++++++++++++++
+ arch/arm64/boot/dts/qcom/sm8250.dtsi          |   1 +
+ drivers/gpu/drm/panel/Kconfig                 |  14 +
+ drivers/gpu/drm/panel/Makefile                |   1 +
+ drivers/gpu/drm/panel/panel-lg-sw43103.c      | 636 +++++++++++++
+ drivers/input/touchscreen/Kconfig             |  13 +
+ drivers/input/touchscreen/Makefile            |   1 +
+ drivers/input/touchscreen/sw42902.c           | 366 ++++++++
+ 13 files changed, 2035 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/panel/lg,sw43103.yaml
+ create mode 100644 Documentation/devicetree/bindings/input/touchscreen/lg,sw42902.yaml
+ create mode 100644 arch/arm64/boot/dts/qcom/sm8250-lg-timelm.dts
+ create mode 100644 drivers/gpu/drm/panel/panel-lg-sw43103.c
+ create mode 100644 drivers/input/touchscreen/sw42902.c
+
+-- 
+2.39.5
 
