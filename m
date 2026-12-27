@@ -1,91 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.63.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798332128;
-	b=cgB5lNE6o1sop180MKtB7tAsAfbQnMem02N0bnyeGpHkUOT9o3pHRF7Rppp5lH3qppwl
-	 0rP5zSHNEdr1x1Fw7fxVdKN5Uqgt5sQDkBQWV0ve+e4Ll3vVnCJUMYAR6rmcp/CMnLCv/
-	 8pEpnhee7usN4/1+o7Wofldb4JiYB15WQlVchAeuOdDtMpXFsfXm+D8So+AnpV7JcHR6e
-	 f34pT/o7nma5/MVQt4Uu5hzD9gsA54S5rdoruDdCC92E1NhXYTx9it66/6Xj3/y7vNHVm
-	 MTwMDLTFti4vtiB298sBod6zIpaZwIkLtlshPhxXi4yUUYkVp36spXXXdb0OrGNfmrw==
+	t=1798332165;
+	b=wc3nMNWBnhvcsEntgET26CofK0z0ZLm6qBLOPVEvpKF/gXI1D7cdonXq6XhnW2fk8ksy
+	 tALO+g+6+xSXK3+pGUcNz2Zf3MlF4hLiFz5VTTwbUeEAVxf0VTvwJdgDuO0VTPOkQCbHW
+	 5WthgouCwpOI2kMf4l10Nffrg74gILEt8m8lnuKbchjXN9Zo+CxUX4jfbKkRRh60D5NI9
+	 7LWLtaZv42Kj4d5OASNvGv7VSl7V74Q9DWL5qZFtddGLI8JCLmohyZvCBaBy0QCjSZ1Pc
+	 bvytTYy1a/uAkC1oM9BAsH55WZC6g8UM/v5zN2v5gQPd0MvHY7/6jyzySZuAvAh8kVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798332128;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:Content-Language:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=YuNyaO9VoJg76NkzKWPf9HO66jD1rGEsLT7DKpDWLtA=;
-	b=tQI5Tp3DwSHJovkJp9xPh3nSuTvMjBPc8pn75nYNnEaJKxUgp6f8tAgTKWogUOOjEofr
-	 ZUzsepGIDCNzQkahaQOjSzX6qZLzaLU6mQf/m25ZYjbbCZIymC26XoO4qRg3UfybejKVN
-	 JzKdxHejOsfiK2iB6YBzc3cZL0UST7kZ9f2etEOyMzqy6nL0prbzJuuHjPwmNm9tzBFtA
-	 rtPbZXk5pCiFAsGhW+neRWMs3YY1pp0llhrV8nNkOhbowVkL5g9aQ1chWTtebirD5GMWt
-	 pleZe2ho6+vGd+CTg7qPOAOaGPbddYGpXrx27IyeX2SgW8//IJU1afn62fVtXd3AZ5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798332165;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=9l7r3YSMLbHv1XaxAuAkaMTPZwtj7aWseA/c4yBGk14=;
+	b=sOqvNS4V5wVrtXeo9px3mOCKwql2VC42XzuJhyY7Kw2hEwcCCycDSHF1Cc9Hlo/EabUX
+	 clW00sUAAPMh43aMX4uMuHdMbzS5LNIdueNizixmwXOyjXNOMRFAEk3oPTL11Iswv4eqy
+	 RusZaq60FuV/sT9hwNfFtK819QZ9XZazDK91FOQ4Vwmm0c1et6kQ33EQS/P+q8QLuGMNx
+	 noFg5Lx2vvbAnalvP79X+FUfhVRgRlaPUxlXQZ3yHMsjKV3nV4qpG5iswWGy/EqsrLDjk
+	 0bPAH61837M8lvCR1uurg7gHapD0athEfJZN3MtpWceWSwPYUU6OeTxiRjEIQVnR69g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXTU3A4h;
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Sim2TV+V;
+	arc=none smtp.remote-ip=162.62.63.194
+Received: from out162-62-63-194.mail.qq.com (out162-62-63-194.mail.qq.com [162.62.63.194])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B580F606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B580F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92297606A31A;
+	Sun, 27 Dec 2026 00:42:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92297606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXTU3A4h
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-92651848f35so22248826d6.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:42:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798332127; x=1798936927; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:content-language:cc:to
-         :subject:user-agent:mime-version:date:message-id:from:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YuNyaO9VoJg76NkzKWPf9HO66jD1rGEsLT7DKpDWLtA=;
-        b=tXTU3A4hEjVIBO/epWGaLo71lz9w7ipPicQB6bb83HlfdyjJFl5J3AxXPowLR19eWQ
-         CybOAh09N+6gNETYfBvN2M/jEP3cgZpklygTtkFHQohq8T1r137uIrJC3Gq0FswaV5vm
-         vlEn2GZvjK0hKXedng9EYpgGhbFJK3OPI5RiTOk+eSzEfMh8SBO4rCDdBdQbq9UyQwOH
-         MLy6MhmvdfmDR72CmV57a67LHuKTj2zDW4BFu0MMg3fD2J4zA4naaJ949YUwrNncPS1S
-         olkh4dXUQtKHMAsztKN74ZVFQrnjvpCgf0hq0Y+Q6IajELCLwk1Bzd5U/HMwZOXq5ca0
-         PiOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798332127; x=1798936927;
-        h=content-transfer-encoding:content-type:content-language:cc:to
-         :subject:user-agent:mime-version:date:message-id:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YuNyaO9VoJg76NkzKWPf9HO66jD1rGEsLT7DKpDWLtA=;
-        b=1ia6+Sc3i5LnLl7TLi6HCFDMy+ffXx6ajebZyPXq3Q0Yo9K0MN40w1KGekIo54Dxn2
-         d05oL8mLUXrnWuwvZdgljjbrVP5lo7XQj/LCSrXPUAUdPO/UMbf64CEQXhnPmxHuYsAb
-         TY+xSo35WjdmvIp7mm0OJ0KK3HCH2UgQIUlKDYCqKMx5HeT7KakeFQI9QYZT3DNu6PG7
-         rMZKuVntGu379zU6jBVW5SlFSu8N6P9BmbjAJ9CbBscb9Pssg4O9Q01sOuWu8AzFOCVQ
-         Ki5ubYIodZi6eu9a5pEZubvBDYarNkudqjXpRyM5aBLVwIZ3IpP4H7MhlWZStfgYGcCB
-         chpw==
-X-Forwarded-Encrypted: i=1; AL+hErFvMz4a8DhxF7gqO2HcKeX8Qjz7L+fromyrkHnh3juLKgRM6FJgolqORNy59ZWJKeSwt4t5d0NkRPMkCAk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHbw5KStrPgbUsW/gWMdZ2aaTOa1ZHF9plX/suIpG6zM01s9S2
-	rM7+x2qWwslbN2X3LsZMM4sDlBrCLDtNBYWjrKh/OyQNxN4WBzIBlPp3
-X-Gm-Gg: AZFdTZcA2uDCW2knnd86ZWiDkoRRZ10bs2zFrJiln42DARGZnJtN2ZXiTEDzna4sgze
-	LCTYHjVTS8wDCopk99dTPlNM4fImbMs7Pj75lruJnIeOMb/Zl9UKLQw+3yascBYe8vNmb0wWdHd
-	89P9RqcH+uCOwB57prfY7K21XuB4aVpg+QJjDc0I/XxSqjQ6ur9tJiMIEmTFmHL4k6ROThctUZK
-	7mv9z+yadS0xJmDAoBDuT6XUO+x1i5pvRrZ1XK2MiF9WlSbDoWKkpCwSJJau1ZReFuUGfyDsmjB
-	MdpspjSXQs8DyC37nKvg/PXHwwLnMxZxpHKiKLRNefuHK2o626bkC9vka2I0eIkp0BCx+geB1vI
-	HUVbj8m74HvOcht6GwjEoUVemUpVlU2vPnSwR1aYTHypxYv3Bqc3kKDUQCMEp9IhpkUt7DJtfCq
-	RI+2l6JP6EY9CZKxU1pLmdWoZKGt7kAWV6BDz2knBdeEfGLtVm0fFmCHxLCxe2XfOdQz9Yh8+DU
-	Pw45h+497bP9HA6PY/WxV6giz+sg46zrrddB54LU8p7GYNQNWcI8UFC7HIfIGnbhqXy3b/58vIL
-	CMNMXowaKbZ/x/bbwHvkSyGdWdaDQ0H5VCDozAUUQYrx9aCjzjPenM0OMSZZUqLcuoJ0Li3nNbG
-	zkpkdNx+FB2VyjE93eUdLRfdaT6Q5U0vQxuavRvD5IbtH//MXLl+6dvz+1oHPtQMja1xgpLt0d0
-	3WaeTy7/b4DyV6QHj/JKTcRGEETLPPs3R5N9o3vmrJ5MRpu1OHIbQK
-X-Received: by 2002:a05:6214:87c1:10b0:924:a083:830f with SMTP id 6a1803df08f44-924a083837emr191233436d6.37.1798332126611;
-        Sat, 26 Dec 2026 16:42:06 -0800 (PST)
-Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-926608ba563sm63958206d6.11.2026.12.26.16.42.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sat, 26 Dec 2026 16:42:06 -0800 (PST)
-From: Olivier Pinard <olivierpinard92@gmail.com>
-X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
-Message-ID: <cf4cb481-f091-4696-b265-9fe3c63f799b@gmail.com>
-Date: Sat, 26 Dec 2026 19:42:04 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Sim2TV+V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798332158; bh=9l7r3YSMLbHv1XaxAuAkaMTPZwtj7aWseA/c4yBGk14=;
+	h=From:To:Cc:Subject:Date;
+	b=Sim2TV+VL9nuBBPBuIMLh6dlSNyWssKopafduDY2w2CKGld6pw8F8s97M06UDMKjg
+	 SpkUdNB0sjtbQ/ATyzpWq6KfHHVQk4M2kphnnAP88e3iSP3OWuUtrbju3wnn3LWZyu
+	 cRDnUakwL/afIlE0Ao2iAA2vT7cTc/1HUkMTiGQ4=
+Received: from [127.0.1.1] ([123.180.45.60])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id AA432073; Sun, 27 Dec 2026 08:42:36 +0800
+X-QQ-mid: xmsmtpt1798332156t7ehq3x2c
+Message-ID: <tencent_E1AF96DFBA1AE222929122256C9248DDC705@qq.com>
+X-QQ-XMAILINFO: M2fYR77PcAoOofLCuSIwbX76E2ryFSc77em/1+/bj9NUCvMdMpzYzwDgwdtOUR
+	 mouX+CB+5HotnNg5L9zUwE7PLrVWCQvv8u1yivsgCUUUDfwPZYv5RbdqNltwkWkpgVLXpnka4QL0
+	 hVo+z9vEoj9B5PV5BeljxxV7+Fe58sQeu93SQ9hZYpYr3zSuPiuN8J22rPHMuvYRSFazT9MA8Aes
+	 +NGfKHIW5EJsi5GTJfu37h+GVwBKSer9oiqOrS9xrbL+eu0nhmgMtv0cTe/6f0x+Dzb72utJI20e
+	 CJZ/96IOgJ82cXTxzMyo9lcaf1jc0AYqnKBL5fS+yp4mmxq2bbp812e4Ef0mRqXJW2OUOR3TCmYB
+	 QXowxLnN6vBw4VyhkAUjWXxedJL1oACVbiMDEzgOd4r68iWwwbWwkvOqjPOFhEnI3qwj7w8tflQJ
+	 9E76jOY2KHgy94j0onBPI+mMDdVX2k1nn9f3Gc6oz6ZXKSaqrbcQxZgKhmSVTyj1JH1SWCkIdshu
+	 1jdfmOyn6LU2HZzB4gbjzkHRWd1a1OJa4YAgn2YX9ZVRXdT7oXNiJy8cKhd3IZyCP8EUi3cNcH8u
+	 iF5RfKWUAubWs5L/7n3jArUkkhUP7Mk7kMgSkfuka/zK0aYM05K32MIal76YEVvHNqH/WxOYFujN
+	 quD7AtQ4RN+7g3h8ul5T38T3AIJcjrpfOyAFIlKUDq87CwjgWijD3DxOYOUPa+sdxsJKmXYmjbtl
+	 3nwZMKIfNbaOSHE1f9UoxhNchLK8Y3yb66BNL26L11DCczsEijf+GKKzx+Z9Lc9D6DO+AO0VFqD7
+	 ztoHMWXGSs5q6dO5DJvXYIYxmL7KyhK1EsKdLZ/H3M7hfnn1oQClSdsuR6KGZs1cMLhe4yo0NVAh
+	 hmSo7dqPrVRGbbIuG8aIM1RdopibJKdEjIzWi0Y6irJLNCSmZbWfLAbn0kkleM6N4xTOLpARUD9o
+	 Q+IHUSHz5QFjfZkh9gy7VP8Hu8fdpLUOHS4zLhxowBPF7fJfKf+mo/o9736k6eAKhHPwFwgWTosj
+	 pV3vIh9J3583C7LSzMx/ZoZ1u0dcgqyOdY1mdTXnQtf6YQFn90so6A4TYNyUCXgnKOz59NF2/2EJ
+	 L6PsFI/Q8Wf2gtpCnNjKJqIv2WBhSI9TLdo3FbDy2Jn1SFssfmJPJL40Z7LA==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-USESPAMBG: true
+From: Superboy188 <2704706375@qq.com>
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, Superboy188 <2704706375@qq.com>
+Subject: [PATCH] ALSA: hda/realtek: Fix speakers and mute LED on HP ENVY 13-ad1xx
+Date: Sun, 27 Dec 2026 08:42:28 +0800
+X-OQ-MSGID: <179833214803.5239.18006576370615369192@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,137 +76,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH] drm/msm/gem: Don't unmap shared buffers from a shared GPU VM
- on close
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>
-Cc: Sean Paul <sean@poorly.run>, Konrad Dybcio <konradybcio@kernel.org>,
- Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-GPUs without per-process address spaces (a2xx to a5xx) use one VM,
-gpu->vm, for every context. msm_gem_close() tears down the buffer's VMA
-in ctx->vm, so when one process closes its handle, the mapping also
-disappears for every other process that still uses the buffer. Userspace
-caches the iova, so the other process keeps submitting jobs with an
-address that is no longer mapped.
+HP ENVY 13-ad1xx (PCI SSID 103c:83a8) uses a Realtek ALC295 codec paired
+with an external ALC1309 smart amplifier (I2C address 0x12) for its four
+internal speakers:
 
-With a Wayland compositor this happens whenever a client exits while its
-last buffer is still on screen. On a Samsung Galaxy S5 (Adreno 330),
-starting and closing glmark2 windows under Hyprland gives a burst of
+- Pin 0x14 drives the top speakers via ALC295's internal Class-D amp,
+  but BIOS leaves its default pin config disabled (0x411111f0).
+- Pin 0x17 drives the bottom speakers via the external ALC1309 amp.
+- Simply enabling Pin 0x14 causes the auto-parser to assign Pin 0x17 to
+  DAC 0x06, which lacks hardware volume control, and leaves the ALC1309
+  uninitialized so the bottom speakers are quieter than the top speakers.
 
-  *** fault: iova=         6ed87c0, flags=0
+Enable Pin 0x14 (0x90170110) and chain ALC295_FIXUP_HP_X360, which
+removes DAC 0x06 from Pin 0x17 (sharing DAC 0x02 hardware volume across
+all four speakers), initializes the ALC1309 amp via Node 0x20 COEF I2C
+writes on init/resume, and chains ALC269_FIXUP_HP_MUTE_LED_MIC3 for the
+mute LED and auto-mute handling.
 
-at addresses spread over the size of the closed window's buffer, then
-"hangcheck detected gpu lockup", from which the GPU does not recover.
+Tested on HP ENVY 13-ad1xx (103c:83a8): all four speakers, hardware
+volume control, mute LED, internal microphone, headphone jack detection,
+and suspend/resume (including unplugging headphones during suspend) all
+work properly.
 
-When the VM is shared, leave the mapping alone while any handle or
-dma-buf still refers to the buffer, and remove it when vma_ref drops to
-zero, as is already done for kms->vm. The teardown has to be done there
-and not in the last close, because the last reference can be a dma-buf,
-and the VMA would then keep the object alive forever.
-
-GPUs with per-process address spaces are not affected.
-
-Fixes: 111fdd2198e6 ("drm/msm: drm_gpuvm conversion")
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Olivier Pinard <OlivierPinard92@gmail.com>
+Signed-off-by: Superboy188 <2704706375@qq.com>
 ---
-Tested on an Adreno 330 only (Samsung Galaxy S5, MSM8974 Pro), on 7.3.10
-with GPU runtime PM disabled: before, the GPU locked up within 3 rounds of
-opening and closing glmark2 windows; after, 9 of 9 rounds and 40 more
-windows without a fault. This version, on msm-next, is build-tested only
-(arm and arm64, W=1).
+ sound/hda/codecs/realtek/alc269.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-One case is not covered: if create_private_vm() fails on a6xx or later,
-msm_gpu_create_private_vm() falls back to gpu->vm, and the old behaviour
-stays. Comparing ctx->vm with gpu->vm would catch that in
-msm_gem_close(), but msm_gem_vma_put() would then have to do the teardown
-on those GPUs as well. I can add that if you prefer it.
-
- drivers/gpu/drm/msm/msm_gem.c | 35 +++++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
-
-diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
-index 6ee0e7d146..a91b985309 100644
---- a/drivers/gpu/drm/msm/msm_gem.c
-+++ b/drivers/gpu/drm/msm/msm_gem.c
-@@ -53,8 +53,11 @@ static int msm_gem_open(struct drm_gem_object *obj, struct drm_file *file)
- static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm *vm,
- 			    bool close, const char *reason);
- 
-+static struct drm_gpuvm *msm_gem_shared_gpu_vm(struct msm_drm_private *priv);
-+
- static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
- {
-+	struct msm_drm_private *priv = obj->dev->dev_private;
- 	struct msm_context *ctx = file->driver_priv;
- 	struct drm_exec exec;
- 
-@@ -77,6 +80,10 @@ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
- 	if (msm_context_is_vmbind(ctx))
- 		return;
- 
-+	/* The shared VM is torn down by the last msm_gem_vma_put() instead */
-+	if (msm_gem_shared_gpu_vm(priv) == ctx->vm)
-+		return;
-+
- 	/*
- 	 * TODO we might need to kick this to a queue to avoid blocking
- 	 * in CLOSE ioctl
-@@ -98,13 +105,41 @@ void msm_gem_vma_get(struct drm_gem_object *obj)
- 	atomic_inc(&to_msm_bo(obj)->vma_ref);
- }
- 
-+/*
-+ * Without per-process address spaces (a2xx..a5xx) all contexts use gpu->vm, and
-+ * userspace of any of them may have cached the iova of a shared buffer.  So one
-+ * context closing its handle must not unmap the buffer for the others.
-+ */
-+static struct drm_gpuvm *msm_gem_shared_gpu_vm(struct msm_drm_private *priv)
-+{
-+	struct msm_gpu *gpu = priv->gpu;
-+
-+	if (!gpu || gpu->funcs->create_private_vm)
-+		return NULL;
-+
-+	return gpu->vm;
-+}
-+
- void msm_gem_vma_put(struct drm_gem_object *obj)
- {
- 	struct msm_drm_private *priv = obj->dev->dev_private;
-+	struct drm_gpuvm *vm;
- 
- 	if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
- 		return;
- 
-+	vm = msm_gem_shared_gpu_vm(priv);
-+	if (vm) {
-+		struct drm_exec exec;
-+
-+		dma_resv_wait_timeout(obj->resv, DMA_RESV_USAGE_BOOKKEEP, false,
-+				      MAX_SCHEDULE_TIMEOUT);
-+
-+		msm_gem_lock_vm_and_obj(&exec, obj, vm);
-+		put_iova_spaces(obj, vm, true, "vma_put");
-+		drm_exec_fini(&exec);     /* drop locks */
-+	}
-+
- 	if (!priv->kms)
- 		return;
- 
-
-base-commit: b1aa8624ea18f29fee8ce2f343071d7f7563c54f
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 4914343..67cd88f 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4561,6 +4561,7 @@ enum {
+ 	ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS,
+ 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
+ 	ALC295_FIXUP_HP_X360,
++	ALC295_FIXUP_HP_ENVY_13_AD1XX,
+ 	ALC295_FIXUP_HP_PAVILION_X360,
+ 	ALC295_FIXUP_HP_CW1XXX,
+ 	ALC221_FIXUP_HP_HEADSET_MIC,
+@@ -6063,6 +6064,15 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC269_FIXUP_HP_MUTE_LED_MIC3
+ 	},
++	[ALC295_FIXUP_HP_ENVY_13_AD1XX] = {
++		.type = HDA_FIXUP_PINS,
++		.v.pins = (const struct hda_pintbl[]) {
++			{ 0x14, 0x90170110 },
++			{ }
++		},
++		.chained = true,
++		.chain_id = ALC295_FIXUP_HP_X360
++	},
+ 	[ALC295_FIXUP_HP_PAVILION_X360] = {
+ 		.type = HDA_FIXUP_VERBS,
+ 		.v.verbs = (const struct hda_verb[]) {
+@@ -8021,6 +8031,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x82bf, "HP G3 mini", ALC221_FIXUP_HP_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x103c, 0x82c0, "HP G3 mini premium", ALC221_FIXUP_HP_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x103c, 0x832e, "HP 250 G6", ALC282_FIXUP_HP_250G6_EQ),
++	SND_PCI_QUIRK(0x103c, 0x83a8, "HP ENVY 13-ad1xx", ALC295_FIXUP_HP_ENVY_13_AD1XX),
+ 	SND_PCI_QUIRK(0x103c, 0x83b9, "HP Spectre x360", ALC269_FIXUP_HP_MUTE_LED_MIC3),
+ 	SND_PCI_QUIRK(0x103c, 0x841c, "HP Pavilion 15-CK0xx", ALC269_FIXUP_HP_MUTE_LED_MIC3),
+ 	HDA_CODEC_QUIRK(0x103c, 0x8486, "HP Pavilion x360", ALC295_FIXUP_HP_PAVILION_X360),
 -- 
 2.98.0
 
