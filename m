@@ -1,92 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798346003;
-	b=rGERznFIotgr4Cw4dE2wyiGrnSBBW/70V8wv4GAhuCArFepNL5nEoRIFEpUlYZwWn2By
-	 bmXD5XPFIrbEjkNt2SUeu3irtU2jw+t1NpeF2TLrl6v8rKmyqTeR9mlWMpJWAfRfPzouq
-	 zcaLIKvKSXuJN0zKQWabLv3wT7fcbmk40kBcPXpQ9N1qCmM9dCVFmfw0Pgh3TfoFPEL7K
-	 8B3iVKhktrELDodFh4MfCLVA3RRkqthk7q+Vw1QlfgzM7ShX7LEZxAbT/8CO41lPkxKHO
-	 X3A50w6LFKXIsUGuteibfoJm31+UjfNEV86MOMLQE5PsypcMLxBoeGzEki+I007aMRA==
+	t=1798346021;
+	b=UIYfdx8JP+IRaowd1O2A/IiZI8mbizaD6czKguKzA25XcSIw7GS3KYVj1q7m6JdSjmbo
+	 dhM2/FSwLrhzlHL3hBCo1EBHoJQSKANJvDkEn3F8myqmkk5tgVy1EozHnGzkncxg4htek
+	 f3T7ucK1RXidbSg4sKYdElVCJpZZSPsrEJJKacGDU4LUqafkLvtweFB9SIVcf4FLUYgtY
+	 WdL8AEhonDNHqQiJ9zKfR4M21XU6dyEM7wmr9TwptYxaKcb2C6l/AJhjiu27S5I5qgQuE
+	 b2X6kp91tHdR3HY/I1eka93cTQmhMCCWnyQtpFljp3hXTKF5xOhjG7fMb7WMuMYA4zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798346003;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yePxMKfr5oTZ3jt1wnl/ARWAUNAduMFioaRssdmz6tU=;
-	b=Bbq8lHtI6GPY9r+m0fUpfP7PrbyZJ/sR2iDxfGptNyrFUWbMrYhwQGH/xtfuv5U00ETV
-	 ChO7FJcJEsibXrY0cq7zV4i6DlD+9YtPmclh/uV2k4621HCG7eaht5ut7EuD4YlF8yq/c
-	 ebBRbUS54CLDbHt+1zTpImuD3Xqf8Xho1h80YDwxr/YnC+nA7qn80MNNL+skxe+BnxYl5
-	 dfieVUafvpuKR7poddIsOufWh19Af4i3FU0Vk9cJZKkvwWJXQF4X30U8yKImnPjc9Yg5G
-	 Jz5A/Y8gJjtCckloXgqsNJx5WylQY6l7DuYxMeJGjL8KJZ4dVSJUn6kg13qCwXn9EQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798346021;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=y59c57wXfCpQzkL3zYcB26RTky6fZnyejTsGsTBf+y0=;
+	b=wGwMSSH3I+DtCUNAr+/dK7/CgpTRi5qu6btbFFgYUueEzLgJxIPmfwjC6pE7ujaFZWb+
+	 bQKGz7DcRl4jK4DxXjH1flPdPaoRvlUoP6hMCd+AjNRAv50roJjYo8/xvzny82lSPJZb4
+	 +tjhzGm0/d2omhoULZfrZ0QKS1qfWx76dDEjkPaTyCAue5/52M//NkoZW8N7Pc0BWjXwv
+	 NOeu8Yue4+qap5DWRI91PR9O1rf/LR2zhWYXPaANHo+w2KeEJm2m88NvavAiYoPP0vcI3
+	 lt3cfqWspJRXyxxPF/IxxslREoC4KfQUtcshgFxoYrVmSnrhHL/ZLKIy62O12Ti7mYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rLDMQgGQ;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C96F1606A320
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 04:33:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C96F1606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rLDMQgGQ
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f2a3f8942aso439448b3a.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:33:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798346002; x=1798950802; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yePxMKfr5oTZ3jt1wnl/ARWAUNAduMFioaRssdmz6tU=;
-        b=rLDMQgGQ2xZvXdotqBwIHagiat5fvPp9ODhoKOgXPi7gzy40X6DW4bTr3b7pAiHNhg
-         0353SPdk+VXAkVBJaZy+Ubz41tXa5zZVb7V2OPKHO7ysxJxGQjgM7bJOPfZ4nWnk0Q3w
-         xDKQp16xBHgw4jTPILttyh5MBRkhNk82gWlYnPlDj4HsX32HaUg75AYsUBtPjtm9IZNf
-         KDTm6oo5XcRs45z+7kmsriSxbPH+Ap4xUMm9/xvqMA9iqpzxNIcL5CuwdjXa7OvFNW21
-         GqitQ6JZMl0bRlGt4x649Fjqve5vJb2Nb9OiNI0Icc70fxr/TFsBNzQK0TydtFGDobky
-         VtDA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622D6606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 04:33:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622D6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-86668744267so5006366a34.2
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 20:33:41 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798346002; x=1798950802;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1798346020; x=1798950820;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yePxMKfr5oTZ3jt1wnl/ARWAUNAduMFioaRssdmz6tU=;
-        b=feeI3bw2Gf3LRAHFudAEO5DMyhndJpmTx7LFd4cwwYF25fTvjIjLdp76QhKfaUabEh
-         oo66J50jHgEtD/RySKewAeH4MQQqKN7z9LwGO4hZLXaoj+nGiZ5X/qGpo1uNjNaihtHb
-         5pg2B1wq5b7FEjTxc/iF0xDteDEDA5kn/qRK9mJfZN7nHwMR4bDIYMaaU51kt+FiTYTR
-         DgOGal+RBpDOvzNXSI7F9rDfbo2W6pxzQ31XkQ0G23Tb6/Sf/fmjNxzgOjpYfW2Vknaa
-         duJKnoOlmo2Es2D3nRROv3vu/VOWLMu7SvFApXZ/NytOue/6P0iBOzyq7QR3Qff47PCQ
-         MCgg==
-X-Forwarded-Encrypted: i=1; AL+hErGeuYYqqO98H12iT9d4diIg/reD915hOmpyeqcFIwtYkc88TCMhYC8bucYcQW9qLVr+RlXEM32YLmPU/8Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQe46zGDLn/T1TMPGK6O628V66lXBUnngPDhEkSk5Wa3SIpt9E
-	aLkSMGbPJszrdmeKdLmzy0cQHl+HWIMWnL/C8aflIS46WvJQmfuZ5wOH
-X-Gm-Gg: AZFdTZcPZZLhDKJ3VqqpekOMGyMK40O1an7ePetMaNtwOSRTCubBqoGeIUD8U9eUAps
-	WrrZl9ir19Ngx1rR6HLrmwEgsrI8J487dDRaLh902aROokNyt3oNyyLidxfLV2Qtg0yfMdfwqyh
-	hVS+mqhyfjTFYyDvcRjOlIBoQJVmpwwIA1pUyMEPYGkZ7/qh7DRg0wPIJgI0DwM7V3TISy9Xvhh
-	QRyYLD8doq7Oef5v+DK4bmcAaWMjL9nmwgR7qlFviWt99aTta6B+eJnTwuI5EnYGuSJ4cz8UJEv
-	3+GHvJmnqOi8OXR4Irp1D227mVL7VkAlk3iCwCx09S0ybgj5o1zRinD5lg+rBn714668Qsg/3/2
-	1c9FEkWGe7Ry4xo1RerTMSm7pt8fLe8qOSsnZ+Yd8UzW0PO/KLGWVM+76x1F9doeryf+dqzxZcv
-	naRGSxauXGjy29kexg6tMEf3ypejGu2tg/50pqtiSxoV1G93JrjxkCKH26rF06r0Ye9n8uuaJRG
-	4Yv0sFxo9d0nFtt5Dw6Iy+u2WSFwEMpY1MV6Bm7nKkrXyD3Tq4vRjNydEsgtNdmCED2Id3oBSuU
-	n45bDb7+hn1JOrxQqQL+oAREeQHlxeDfAM77jsLWpNHVoIlEcXGnUKfvismC71g=
-X-Received: by 2002:a17:90b:4b89:b0:3b9:6402:1e5d with SMTP id 98e67ed59e1d1-3bbbb49da5fmr14259066a91.34.1798346001996;
-        Sat, 26 Dec 2026 20:33:21 -0800 (PST)
-Received: from [127.0.1.1] ([116.231.106.91])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98db38120sm24958702a91.3.2026.12.26.20.33.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 20:33:21 -0800 (PST)
-From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>, Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Martin King <martin3kx@gmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>, David Fisk <lord.xidious@gmail.com>, regressions@lists.linux.dev, linux-kernel@vger.kernel.org, linux-rt-users@vger.kernel.org
-Subject: [PATCH v2] sched/rt: push a queued task when its priority is boosted
-Date: Sun, 27 Dec 2026 12:28:48 +0800
-Message-ID: <1798345728.74227.127490358758355@gmail.com>
-In-Reply-To: <CAJiLh+0QvskU67x2y8mpryq1XHg+f68o=ofynyX_0+bb=myA5w@mail.gmail.com>
-References: <CAEB5A_91hob8ddOhW=PrO1=O7GrFmSxY3r1-_Ard6x8KHHuJGA@mail.gmail.com> <20260814183652.611e7ecf@gandalf.local.home> <6db9c47f-a1f8-49dd-9e80-f9014d75f9e8@leemhuis.info> <20260903092037.5b739980@gandalf.local.home> <20261015061915.126442-1-chaosheng.qu.linux@gmail.com> <20261015084615.05957ae3@gandalf.local.home> <179526068763.97100.12205093734161349836@gmail.com> <20261124120829.53F8ppqc@linutronix.de> <1795844918.22303.56574936672463@163.com> <CAJiLh+0QvskU67x2y8mpryq1XHg+f68o=ofynyX_0+bb=myA5w@mail.gmail.com>
+        bh=y59c57wXfCpQzkL3zYcB26RTky6fZnyejTsGsTBf+y0=;
+        b=PACOIJL5ev5WvCoz545xvVa10ry4EdJymT0b6uLw5uIvR3psu9qpRv0QSG6ED+Pq7g
+         dTZUqtMSYd5G7v5V9nEgy91F8nAmf6jGw6pRDY5kWGw+oariAvPC2XOyiz0BHq6ygQ5V
+         93iwrVFIk1VaeFigCOD8WBDmFgHmIH1N+PVx4inZbzUjwl3Y0WzzPt6Hz0nVR9+IqdNv
+         +ZWzjfAQKS4Esvpw/yE/STlTBavsLqkLF4m98e7mfdPlb4VnnLCqO0vq1P4P+ZkeqBAo
+         6rNp4SrVm8eotRFFWddV100V51PQDboA3i/4V6j9vwF7reTU5NbDkJHCjm30yWtftm6R
+         PVyg==
+X-Forwarded-Encrypted: i=1; AL+hErHBpt3el6R4WkSjox66+zm1mlPvmOSZ1DRxgUev0WiXRkCt0RDzmzA+pX67Q2rMPtTctGHO+XB8znGL27o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEqUAex8Ysu/MEsE2bHzLYjTQuMxf5g8XXSYM+iap/Np8J9qLx
+	p+9oAL5yVsLWua2dBcEjXiPbZRsKNukYpjl57FOV6ixi8jMJBRJXnans+h7s/Kuxdl0vaih9/Nz
+	s+XHvPWmXtpZwTneKw6Nz0t04oi5NTO5TukdesIm32FWNJDU9l2DTRdRN16U=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,59 +58,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:14c2:b0:580:87c6:877 with SMTP id
+ 5614622812f47-589a2d4062cmr14336898b6e.26.1798346020546; Sat, 26 Dec 2026
+ 20:33:40 -0800 (PST)
+Date: Sat, 26 Dec 2026 20:33:40 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b309524.cb0b2b3a.6cf20.0069.GAE@google.com>
+Subject: [syzbot] Monthly input report (Dec 2026)
+From: syzbot <syzbot+list8029cf6ba2d08ceb3774@syzkaller.appspotmail.com>
+To: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-A PI boost can make a queued task the highest-priority RT task while it
-still cannot run on its own rq. prio_changed_rt() only calls resched_curr()
-in that case, so the task waits for the current task to schedule out.
+Hello input maintainers/developers,
 
-The pull side may not rescue it: pull_rt_task() only picks a task whose
-affinity includes the pulling CPU. With RT_PUSH_IPI off, a task whose mask
-excludes the idle CPUs can wait behind the hog.
+This is a 31-day syzbot report for the input subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/input
 
-Queue a push when the priority of a queued, non-current RT task goes up.
-Refresh its pushable entry first, since it still carries the priority from
-enqueue time. push_rt_task() then decides whether a target exists.
+During the period, 1 new issues were detected and 0 were fixed.
+In total, 13 issues are still open and 87 have already been fixed.
+There is also 1 low-priority issue.
 
-Tested-by: David Fisk <lord.xidious@gmail.com>
-Signed-off-by: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+Some of the still happening issues:
+
+Ref Crashes Repro Title
+<1> 657     Yes   possible deadlock in __kernfs_remove (3)
+                  https://syzkaller.appspot.com/bug?extid=1075f6dc93f398c1857e
+<2> 44      Yes   INFO: task hung in devres_release_group (2)
+                  https://syzkaller.appspot.com/bug?extid=d789904ff97c2f3dac88
+<3> 22      Yes   BUG: sleeping function called from invalid context in __hid_request
+                  https://syzkaller.appspot.com/bug?extid=912222e4cb82423535fa
+<4> 6       Yes   general protection fault in input_ff_flush
+                  https://syzkaller.appspot.com/bug?extid=788733b16e87faa63deb
+<5> 5       Yes   memory leak in __usbhid_submit_report (2)
+                  https://syzkaller.appspot.com/bug?extid=e2c057ea576d2644e2be
+
 ---
-v2:
-- re-add the pushable entry at the new priority before queuing the push; the
-  stale priority could make pick_next_pushable_task() return another task and
-  kept highest_prio.next from showing the boosted task (Sebastian)
-- queue the push only when the boosted task still cannot run locally
-- add David's Tested-by for the November 28 version
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
- kernel/sched/rt.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
 
-diff --git a/kernel/sched/rt.c b/kernel/sched/rt.c
-index 81a71aa5f094..c61cf34544e9 100644
---- a/kernel/sched/rt.c
-+++ b/kernel/sched/rt.c
-@@ -2510,8 +2510,18 @@ prio_changed_rt(struct rq *rq, struct task_struct *p, u64 oldprio)
- 		 * greater than the current running task
- 		 * then reschedule.
- 		 */
--		if (p->prio < rq->donor->prio)
-+		if (p->prio < rq->donor->prio) {
- 			resched_curr(rq);
-+		} else if (oldprio > p->prio && p->nr_cpus_allowed > 1) {
-+			/*
-+			 * The task's priority increased, but it still
-+			 * cannot run here. It may be able to run on
-+			 * another CPU now, so refresh its pushable
-+			 * entry and ask for a push.
-+			 */
-+			enqueue_pushable_task(rq, p);
-+			rt_queue_push_tasks(rq);
-+		}
- 	}
- }
- 
--- 
-2.43.0
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
 
-
+You may send multiple commands in a single email message.
