@@ -1,45 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798376015;
-	b=YBvAH6kc2Rtig9Ff1a7oKHaagfpTaYrGCP+aPoFkQKwNwp65mQ2uI5bPC5qUEL6eLKa1
-	 p+fTHg3k68ysPbBGvzrgWfO14V709DZS99yLmyD42Iqkyp5H1eUlA8NLuiZa+pOnX7GTz
-	 bvXe99wGfbIVJue0eqqgWRFsDFkuk2LZOhQaPfFXYRBsqkYSgXGDKSqvLNOtSA7h51Dd3
-	 dzQDSbveTVWPK3tFCT2z/ICvvDzW114GuzhW8MH+XbfZSEMhpmCZNvEA3NuS3XuB3yUdD
-	 3rlBPJHNJfDxOb4efNOOAenGedSy/zZzcTQfhN9usv7v06tTqJLPEk3UVfN+Jli6S6w==
+	t=1798376088;
+	b=1sftXt9vZckkuC9guzYthW+TYcf5HI8QwRwc6DvkGFOX91bwb7tsixWCwErn1AE49qOh
+	 FsbBEyrc6dbf66qIL5Fq/EOD9LyCZ+Jbsm5ZCFra3BxG/MsQes1FvoKlIMaBbg5Sn+kpX
+	 4EbmdGp/7tzHTQiQ7LamVl5XNqJ7NJlAbNsbO/7PuSXqQwdWYIe5vULLLqWfmyWdObJXU
+	 /GuU4Tk+f307tyOLTHR47Mxd6+3YKK1Xd1P0t2sd7zdB+lChh89L5YBRmlB+R4m2mRnYf
+	 da2/lFTPKsUfnzdzcw82EZ8bcApozYEs3Meyn36y9pIF1hXXVnIxjfViUEHJjRC1FIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798376015;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=TMbNejMmZL/aC2keCHExYe8pQJc/7vqMIkrnBovlBxg=;
-	b=ps7zTfOv3IpP0k+JvVzszGbV4Hn+dddoi9BmWvg3EmWOaModyRNhY3+7d9bkhDMtNnko
-	 f0f6d9GzkSlGxJ4GERje+d8wTJYi/Yp2vmDXmhZWSgvI0cL4JNEua4kNnobN2i6mbjcqO
-	 wc2cEY1jUrbc3pSa49cC2oNxE50Bu1XczkS7g2mMeenSYiQqzIe53Tg2fSwAFIPKub9uI
-	 VU5eOQGSfuUrXoC0DFxUjGtUmzi0ze+Bgw3j/0EmeONNpc4A/NTQW/AO7JZemb9cJrG2s
-	 XbU5fFGgnOPvRFjFmcr3qKDWw5aENdCQ0NOJJuE0TYen/v1DH+MR/id/422AeH33QZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798376088;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=kqt/ojJeaEM3cDJPXpKbfMn0j3wQ4mm/8nddD/kuE6w=;
+	b=ufvTXdP64t64OfGUPfd+cW1SdCcOkoPDgg6ADDuwnFSugapohJKBQs7IPmcozWQBWUlt
+	 lTUgHmDydSG19bPjsCthPIwImcpW2/ejyOS1JJK+XxJlzOZ7S4Ener1tLiJx4x/kVMWCm
+	 ZpFVx6iFWUm2jKACxmNNGyEDncLH6L6lwSMb+Sx9ft8yRj3iph1Drl7MLJsBLZk6pdVBZ
+	 LsXhjyeu/60lAa00QVuO2NM+/szzWZP5JlZ+PO+6mvvuwoTCGV5/qjiJoJahN7n3LgDUL
+	 /IW3uSv4SE1mzXxJBMM57BjLk0eW+ckvhhaKPzo6QlbUAt8pggflU5a60fwNRcLdBiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehZWUgPq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cxRlakWx;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4D0606A31A;
-	Sun, 27 Dec 2026 12:53:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D325C606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:54:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D325C606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ehZWUgPq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 454C91F000D9;
-	Sun, 27 Dec 2026 12:53:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798376014;
-	bh=TMbNejMmZL/aC2keCHExYe8pQJc/7vqMIkrnBovlBxg=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=ehZWUgPqIj72yzmlXmtUCE4BJacdoasgnIJwTXhVGW+QeRNXyd0jOvh8l9pZgIaYp
-	 tAxJYj5BBPQfwel/B1VrZdz1Pb3s37rHgteLNdH3X0KLZem4zVNElx8lnpZ9VJ6zC3
-	 1YKeAwVhYXOh61xN6u2cHoN3SP/5X/pk8XBSXp6tXI3TNFfEF4RgQL0apyW93OvC4m
-	 usTa8S/9WQKeOqDlEG2m2vx7VKOnBz9tvfsQrcOfOAIj+JFowhbwNN69T1qe4J1KaT
-	 H0aUVqvRjWZln/+zjTwD8+dzdAPsRyZXmnDBAXYull3Z0M5Gy+dOA5BLY/rgLTUAbX
-	 6SD6hXiXaQNSA==
-Content-Type: multipart/mixed; boundary="===============4510361800384918421=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cxRlakWx
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38abd922fc3so6998820eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 04:54:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798376087; x=1798980887; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kqt/ojJeaEM3cDJPXpKbfMn0j3wQ4mm/8nddD/kuE6w=;
+        b=cxRlakWx6+K34bg7Y3p0muOG6C5YSEDGFkTaIaHxCxR1MIMdqtDcMRHsGrB7sQX/Px
+         a4lDUnGxq/trjaMtvYFZGL6pIJ0or+iU2lxGefWsv96UGtTwzFqgSRmn6a3XZD4FtMcO
+         1SDkZbZhdIcHq6vdej19NuvRJdCon8tiLIAxW2uI221SOscAUVJVieHH/ZmlxghKS9mn
+         /ABcwRPwrs566eBidtmS91sXOVsT6rxiholkP5ZzIm4h5woruTm8eaCCW/BbkzqZLHMN
+         uHz4C+GbO+kWe+Nnbdf0AtU6z35wpW5Ng0tLdzBqwLMV0EvXOL4nWmb+uCdzHR6+LZ+o
+         AaWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798376087; x=1798980887;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kqt/ojJeaEM3cDJPXpKbfMn0j3wQ4mm/8nddD/kuE6w=;
+        b=l1ZuuYCQk5QSLubLl32AWHt3yJGXYK1hkyWTrVBawGtYJoAhyXmwMk6o+kO9qrpnAJ
+         l24XTUp4xZ/2/H3rht1c8SveHjJDEsAkM8/jGb/L3XBfgOoFLRISTR3awaT/MQ+WRwRW
+         EyDKxCxm6HI/fpz7Ea7ryPgODFer1iAF2GQ374ITJBh7zc7xVtCFQzORifp+WxlzKErx
+         xf/N/WJGD3yd3K4KIGhCRSDZO98TVKRnrQYw6WCDLDOb5aP+tHWrEhnZSbWIVMzOR5ju
+         SjKquSffZwJZp6Jfg8/QKogNQ7JNj1lehYqUJE93YR2oAzdwgPKz8S5Z2dVs+tXtmCxF
+         hMiw==
+X-Forwarded-Encrypted: i=1; AL+hErHuCDRRWOtpQJ6adxeJIC2PJ1xYvsg1MXKBh1Txtn8QBJng7HfAVH78RiL5+cE6Dch1o2naS2UOEjHftHM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbiFWYESOAi3YkJHWRvtUwhnlw8POvNthxMV/8I0cM/iBc8OVb
+	bGQL+GvMouICgAh2h/kbKn8s94TPeUS5Yd26miFm3SED/wfPdKk7BbiL
+X-Gm-Gg: AZFdTZcmBMgnL3JjKOs/5qVNMpjRkuZd773nPRf7dIvsEUCt94GepdJuPKHdHKcZnVP
+	aOxcQQDCAHgDUjj9xOigxvOGJjQ1Z8sUYZZA8y1JkqdRsCGyLe6kd3sNa+3gIuhbXzkuXYzYYw8
+	OTvouvQIqh4CaByhnLg/OP5Aub6UziYGM2+eFDIPbt0V3XAFj2sst31jMsvY/T7m8TGKyaY1JrN
+	FvKXZC0iplQzvXBy36VVgY8XupZ15UVKkFljV03MzrUKgu3F9ktwjNnBW+2AIWpCDdLIw+47M0z
+	r86NxFKf/Z6BYO+/5rPzRM8yJZnJKAKFfJh5noV0rkv1/PyFb5U6HujSupqfU+TWw/ggWKXPf2v
+	nQzAPt5C1co9ozHW4ifxKXcO99WZ+0ykNH+ezb9HQvyS8ulYWldJURo4Jsj+zZgxzbjh4rR1zJs
+	95jA5tHILOb7Ih+lQthd6cAL0rIziQeX4iKCy5XiRx4QmTjUKsVt+9f0nqzgvkE+uK0ZPRwEIJS
+	lDqjjQd2sBdnSdZicZWcSn48dxGGjBqsGlPg8c1ZOye43kevQfnMIR2pTauTiRMEGE9Ymuy+Auz
+	Ckw84KwiKwnpECg2biMhJ7XDudeNoFqyoiCzz/frW+DzOD5tI/LGdZIwbtFFhsz8KpUWCyDlV90
+	ZCwARsQ5Ps+mg2d3SFEMqODBT68rkoNgDR/Z7J+Q9vo0IQkbPGItIj2f/UBMehAU/LlVU2xIKP+
+	LxCllVg2l3AGl/GYmwckxG7HF/d5Qz+Lc=
+X-Received: by 2002:a05:7300:2d07:b0:38d:1698:8bd7 with SMTP id 5a478bee46e88-38d16989053mr18633345eec.23.1798376086828;
+        Sun, 27 Dec 2026 04:54:46 -0800 (PST)
+Received: from rahuls-x2elite ([117.250.205.36])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm26284273eec.13.2026.12.27.04.54.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 04:54:46 -0800 (PST)
+From: Rahul Pon <theflyingrahul@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Douglas Anderson <dianders@chromium.org>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/4] dt-bindings: arm: qcom: Add HP OmniBook 5 16
+Date: Sun, 27 Dec 2026 18:24:29 +0530
+Message-ID: <20261227125433.396-2-theflyingrahul@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
+In-Reply-To: <20261227125433.396-1-theflyingrahul@gmail.com>
+References: <20261227125433.396-1-theflyingrahul@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,74 +114,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <da74940b64b3553e13d750960223428d066ba48962924185b6f7cc68c0f89e71@mail.kernel.org>
-In-Reply-To: <20261227120105.3230695-1-sangmoon.kim@samsung.com>
-References: <20261227120105.3230695-1-sangmoon.kim@samsung.com>
-Subject: Re: [PATCH v4] driver core: add device_shutdown tracepoints
-From: bot+bpf-ci@kernel.org
-To: sangmoon.kim@samsung.com,gregkh@linuxfoundation.org,rafael@kernel.org,dakr@kernel.org,johan@kernel.org
-Cc: rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,hk416.an@samsung.com,soohyung75.lee@samsung.com,bpf@vger.kernel.org,driver-core@lists.linux.dev,linux-kernel@vger.kernel.org,linux-trace-kernel@vger.kernel.org,sashiko-bot@kernel.org,sangmoon.kim@samsung.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Sun, 27 Dec 2026 12:53:32 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============4510361800384918421==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Document the HP OmniBook 5 Laptop 16-bf1xxx, a laptop with the
+Snapdragon X2 Elite X2E84100 (Mahua) SoC.
 
-> driver core: add device_shutdown tracepoints
-
-TL;DR: The device_shutdown_start tracepoint fires after device_lock(), so a
-hang while acquiring the device or parent lock may leave no unmatched start
-event. The trace might not identify the stuck device.
-
-> diff --git a/drivers/base/core.c b/drivers/base/core.c
-> --- a/drivers/base/core.c
-> +++ b/drivers/base/core.c
-
-[ ... ]
-
-> @@ -4934,6 +4936,8 @@ void device_shutdown(void)
->  			device_lock(parent);
->  		device_lock(dev);
->  
-> +		trace_device_shutdown_start(dev, parent);
-> +
-
-The commit message says the last start event without a matching end event
-identifies the device whose shutdown did not complete.
-
-Since trace_device_shutdown_start() fires only after device_lock(parent) and
-device_lock(dev) have succeeded, what happens if one of those mutexes is held
-indefinitely by another task, for example a hub_event() holding
-usb_lock_device() on a stuck hub, or a blocked sysfs bind/unbind store?
-
-device_shutdown() would block in device_lock() before any start event is
-written for that device, so the trace would end with the device_shutdown_end
-of the previous device and contain no unmatched start event.  A post-mortem
-read of the persistent buffer would then not identify the stuck device.
-
-In drivers/base/power/main.c the per-device watchdog is armed before the
-lock is taken:
-
-    dpm_watchdog_set(&wd, dev);
-    device_lock(dev);
-
-Could the start event (or a separate pre-lock event) be emitted before
-device_lock(parent)?  dev_driver_string() is written for unlocked use, and
-the reference from get_device(dev) keeps dev_name() valid.  Otherwise, should
-the commit message state that hangs while acquiring the device or parent lock
-are not covered?
-
->  		/* Don't allow any more runtime suspends */
->  		pm_runtime_get_noresume(dev);
->  		pm_runtime_barrier(dev);
-
-[ ... ]
-
-
+Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+ Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52107966271
---===============4510361800384918421==--
+diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
+index d659fb00003..df6f046a38f 100644
+--- a/Documentation/devicetree/bindings/arm/qcom.yaml
++++ b/Documentation/devicetree/bindings/arm/qcom.yaml
+@@ -213,6 +213,7 @@ properties:
+ 
+       - items:
+           - enum:
++              - hp,omnibook-5-16-bf1xxx
+               - microsoft,surface-laptop-8-13p8
+               - qcom,mahua-crd
+               - qcom,mahua-qcb
+-- 
+2.53.0
+
