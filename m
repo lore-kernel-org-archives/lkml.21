@@ -1,117 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798395789;
-	b=o0f8RqVnkYMddp2bckv0yDyh7rEIjYp+MkJfP7G91tFDFGIigyZZCdDxxIHhsJUF+WeE
-	 owk8T0mDWYIrL5CSh5U0SPkc7I7MHEMLtryUvyMy9lAqpmRE0zxg9SPGM1orfJAxmtn4l
-	 ZZ8nwZk0FwwaMaoM1WTJ39xlwwJ3I/tE63h5hnwhYD3l/yUogZ9wh4Xy/KrcI8mI/4f53
-	 YP+7AwHFqw2oKgoi3AsyPjE8xrboQ4UDIVIwgEoDTOelCKd7mjVYQ6qlwDvrAfQy8snoN
-	 gDvFe6Nk+Z4ypGRdTOAuWiiGsl91kWqZvSO7zboDSr9jCMh6DRLNZqCjm1ozIBFfNUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798395789;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Ys2DGJFDove2O3N+KvXtJqX1GpvKzSDGF7Np+szKHoU=;
-	b=nQMaeKmqhhmsEadp5Z/WiYkS0Pxfodwt5h4hzvEOJB+r+NL11AAfHpmolGMHwahbX2Sq
-	 YByUCUGiez7id2tdcQV2zDOQytJ1Qvrfo3pPN52DfbESscBS3wk4q19ibLqYaYxmVJYf1
-	 u+YecZ1dEkyuOZDGX5Rxdr6GJxwQ/rATf0MkRsEjsr9Ol7QXM+d4BNo5J/6d8r6psKv+h
-	 sRhjKDvt7OviErqspVbor8CapT1K3J1NCrJ/+uSpPeKXK7NYbNQETbIjf4sTd/ophexzb
-	 YHM9WnVP1Kf2nYbqWZ0Tif6e4kAUS0NbORC5juyxx3KbLKCXJz0l3llOat7jqU5wXyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oWz4yjcG;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QiCM18nI;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798395871;
+	b=kON5HVsYY3wSV8ldX8z2/rmggR4Ql/H0UbfCooQjx5Vb//JQTsr3QCe/KPOh2uyZPtSq
+	 1p48eJzmrcuAtI5S/Xjv/2cz81UFPVvF6T6psexo/Bf0tcNf5ZGuhXKzl3VD0zRu6vVjc
+	 /V/nbkzrEzlGTwuexXwHM6Xe4qb1UokzxBsvmrM82JIbhH26jxjcS3VlF2kHYl9JMn9Yz
+	 oITe/WPqmDUJ3HvmxTBVzX88Zxvx2Gr7tBW5ZOThRjWGAvyaHg5W6efakbziK+D8mHd1e
+	 W0t0tsAAucuBFBsDRQahuyBzUemsTboMNXkFBv5XQhY1SuOgj78vokEBizldPAvNJQw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798395871;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=hN8ErHFAXSa7f28mrS1xmngrY1gNdA7LhWDPPbnL16k=;
+	b=RpOSTKsLYiCYCDnJfZNvTaUwtGOcLebc9Eg62a8Rnn2BPHegwIgC2A8wne+OBNm+Tbbj
+	 WQU26ArFZmNcUnHjKzjgtNkzTrt/mxVHgM3ezpWjGPnKBHzwSflswxu3py8JWAM/OIbUk
+	 qPai5iFEZ1FMJSJ2LUKsj9c1XV/4Ya2eApnEe4fSWptrWnKQ5IoEG1T/8yh1+zP2MH/6m
+	 tVKerA5x7nbZ6LuUM3js0DefinDuMNingcZpkkVL6Lgu/tMC8oZ6Eu/ry0EnUloYkl3tr
+	 KAYdISZDDwUqCC6QalhYmDn4CMIM3mIUX6tFZe1OuUPNUL6tVv7ZBScUmWQ5Z/NX3hg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=psQSHbse;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23085606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:23:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23085606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F669606A320
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:24:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F669606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oWz4yjcG;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QiCM18nI
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BRBna7N3767790
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:23:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=Ys2DGJFDove
-	2O3N+KvXtJqX1GpvKzSDGF7Np+szKHoU=; b=oWz4yjcGtdfiNwnJHF8mVfvSTf4
-	7pMm8t4Axf1egrehuvDn4BQ/i1+Yyn3aOe6yP2SzgK0JBMuCjtWgC/TQN1lWDn/z
-	JPT1+OC/kjlgJf1hdz6nbandmHF2JpaimQOZgVGdkGiSizLBQGgZ/D7xkldpU01R
-	ey2oTL6FHfJjwJGe9djxHTp3IkU9WZ6PgGJivZU9pt/aG0Z5cTTAmlj2NMohb1uL
-	6SuNOKts6+8ej2tL0X0Eh2kxojyPRBmbbO3B8Q6GyL8SrtqY7LDdJIJf0FWRLZ1S
-	oo1drkZuULzHW5dIeSOoE08fwKE4A0gWgDtdPdwVEOCRl+ycGJnOOy6k+QQ==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5y7jx5a-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:23:06 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so6868135eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 10:23:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=psQSHbse
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-56070770cafso36740251cf.2
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 10:24:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798395870; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QJCuK2wqoHupuLaYYiwp3F8g4gLxRZsWhCCdRCSbMxHjV/uxT6GW6GOwjVVsfP8h9+
+         ZkT+BUC5MeiSSCjAzrLi01+GF+/GH354cEfzP0I/95julJT1hL9dTe0kTPRv1Jwxw/Rh
+         jnZz6bQCn6nxonG2Wz/ENn/hA3RAyGcfcK8v/lFfN2QhQCna7uxF1+ZakQl4xS3m8sFw
+         cCkm/f7Olx3LBBsqX8XfMr0e82r3deMoz0D40rmbeZvz1ut3Erm9rJGvyfUJmuRnAzOW
+         vpB/s44K2Fc67GWrKi3UqZhfW0OWihx4Z/62kq9EHSyuO9Y+xXtM9m8rG0m5o9FesyQH
+         Wqgw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=hN8ErHFAXSa7f28mrS1xmngrY1gNdA7LhWDPPbnL16k=;
+        fh=kezsEy6QH7NBpp67gg6E4giPdHahsNh5SLMrPfHvHpI=;
+        b=JTu605pZY+72Jg71iEIxmHSWnSITMz5RRwqAd8dLgQjr5NihOiyUl+BH/s1pX1ZE7y
+         1SJ/urXtkIufu6CziQNRuMPwBmNaYRjpHu0EQGFKkt5dZnb++WNewBzZD1dZk8Pthr25
+         1RwqncoeNlxS9km1vOPlwO+UCENLDoiQ13Sp723TK1rZKNkH0tJO+o1dsEQ9JCud+h0B
+         EvvNccivrNJBOcCzABMNwVPrds9YkSTijP9zDErjOWG8pKxKcTIUxApYmMDQjkVlwkHL
+         Qrg42F922aUL1tdmtj8FKkRH1EQB7gowiV4UiLfLpfPqllBHdzo8PpcJhD+LDE0XUtux
+         YpqQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798395786; x=1799000586; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ys2DGJFDove2O3N+KvXtJqX1GpvKzSDGF7Np+szKHoU=;
-        b=QiCM18nIghA4Iie1WgEM9cGZ7etVjBme3KIUZ39Z3cU1Rs60C63kU3aQ3mCCREGdIz
-         91Y34jgoNu8PFHhTCmCpW96HpCJ3kdlyhhtATm6DlQi17mViU5WWiA3BIAk7dNDMgKVL
-         lGNJniTnpOr02dwZ0+hQAD1EJYFouL1tDZPn43c+MEnMsElR7SKb7SpL0NkvjqAYSdgg
-         yXBdAerSB3OR8ZlxZovwkMlmaNNv4B5hF78Qrjop/zUtvLiStBujbYt/895lClT6Mof1
-         bFwz7pyA+/ELx0wjaPQZvOmXyYAi9GGPxri/ZDuKt31Lt9IFvzbiGFQ8SzRBM0mRlIzz
-         L4kw==
+        d=gmail.com; s=20260707; t=1798395870; x=1799000670; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hN8ErHFAXSa7f28mrS1xmngrY1gNdA7LhWDPPbnL16k=;
+        b=psQSHbse3cmIy/pNCwcU292Vr0ZlveBAdbvdt9SG6qJWXHjlDBQC/SJEy9OYfoAm6n
+         0WMwBsxK0t0NWnT8CCG9OG3Dg6mIit+updm5SwZVOztJGKUbikFOkEzh1k2zOoVtnPG3
+         TRIDGBnsGh2XCTO/3M8rnSfXDfOwU0SE+g2fEKu7mwfY2rHa9EwXLudx/iccckDD4kLs
+         idupK4KANG3hLMPclIFa3dynSbmlnbgm3PEFqYzv9CCkE9Fm4X95CmNtIXuxzij2U2O4
+         DBmp17WHRX0X4emb4NSiYk+WC/4PcU9E7F24F/v03yD/h+Oi4hzMR06Dj4GzgTM1wb8N
+         PHIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798395786; x=1799000586;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ys2DGJFDove2O3N+KvXtJqX1GpvKzSDGF7Np+szKHoU=;
-        b=F0AxfqD88oqOXJJsJznGOuNvbJmBgbuAeZOlcWyvdWB0Cr+dfrBIL0jlhMcHjeJQlt
-         WGIvWR2yOy9lroKvsQqphk3gFTCx7xMH/j0trIgkzkejJiO3YDvfIhXLwmQcAhY9WFZW
-         hMG7aRo3D1M7YV9H9M2lC3FLVmvHAV+PdmrBZFR3iivqqgrmC+KE4T/iY0YlMu91Zle2
-         4ngTIJ7OHsJ8G4wvDEwryIsuXCh9TMcwKbHJI8G1FgIfd4OeyQQDLy8cHOjHMZeRMAT8
-         J/5942NrgzDaVwiKJ5WlEI4JBQzRrMwC+EmMoR+qv5cIDZv62ShAt4OE5bHPFEVUbqFy
-         5P/g==
-X-Forwarded-Encrypted: i=1; AL+hErFqGXPffY4hHXXi+AiK/dzfN/r5VEQYTNTAwKBMpF7eMnMsIvP/CG4maEZE/4SP5hVbOXeTwxgiHRs2nmM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGosZhUgq+UyXI3ggVPZi9V+LP3z36DIKplwbAqahkDgX/S8/82
-	5lQJ4qJZx30b0WRAwu2nMddbPStsDBlDVmdJiWO2ClI0R7eC/bkyzAlbgLu0NRKcxkl5d6P1fUP
-	zGV+7u9lPD25odpgv0dMqmfR5TPdRbySjW9ujZZqXuKRALWQvozO6tTnhJ4hsQhppEYI=
-X-Gm-Gg: AZFdTZdr9S3ab8kt6s8BkxEn7hTNXqdRPHVpVj5++Y2o0W8LtIGkJ//XqtEWs1rOVI/
-	9TIlIIMSz6LAOIqv8m2WkrCq61ZSIg9P+QDf2yTVS25XmvA7dnlqK8X8SFjWfqB1EH/6IdcYY1t
-	5xb1hc7u9GjCghbaoeIUGl5rEto3ctmlxuAEZrXT6kKe8eX0IhZRjlVrgPljaWF6Jhb37atXwRy
-	kzGKf5LMt7WACm8gvMAvM/yTQmbUgGnesn3nfoyshBASDBb/Ut582lkaejxsNQwtdHYk8sw2avF
-	QIg4LZKcg6bHu+AExePsqrL/gVrNjUR8HcbOxhW4PP31ZywTAOtcZ55W4Dd0N54XwjFuHNNZG0g
-	BEBuXo2srlq0DXeMUO1IBAIxI13sP19tshYG3SWIyuE1o0claVg6+MLOs2s3OeUgX90RW9GnG3s
-	Zyl8Xewyh/PdN9dt+J
-X-Received: by 2002:a05:7300:80c8:b0:38d:ae9:2fcb with SMTP id 5a478bee46e88-38d0ae936ddmr20645565eec.26.1798395785683;
-        Sun, 27 Dec 2026 10:23:05 -0800 (PST)
-X-Received: by 2002:a05:7300:80c8:b0:38d:ae9:2fcb with SMTP id 5a478bee46e88-38d0ae936ddmr20645542eec.26.1798395785134;
-        Sun, 27 Dec 2026 10:23:05 -0800 (PST)
-Received: from hu-faisalh-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm84337086c88.8.2026.12.27.10.23.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 10:23:04 -0800 (PST)
-From: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-        faisal.hassan@oss.qualcomm.com
-Subject: [PATCH v5 0/2] usb: dwc3: gadget: fix request unmap and linearize SG requests that exceed the TRB cache
-Date: Sun, 27 Dec 2026 23:52:58 +0530
-Message-Id: <20261227182300.1387428-1-faisal.hassan@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222142438.3231920-1-faisal.hassan@oss.qualcomm.com>
-References: <20261222142438.3231920-1-faisal.hassan@oss.qualcomm.com>
+        d=1e100.net; s=20260707; t=1798395870; x=1799000670;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hN8ErHFAXSa7f28mrS1xmngrY1gNdA7LhWDPPbnL16k=;
+        b=mNvzbAP36YNx2MNm2U+ecEF6vabNAO/6iHNil7tUS5HrtvBw3aSWAYK12LUdmqUTLs
+         egGfrFKWJV3CRz763oNhZSRg4AvddzYORGEiy7ARu8V+AhosfvDkacwSpd3ffTremDUf
+         48LOswcBUhL2Ddwc9X9DZDEOq+BljA7iodLalokw0STXdsyLLdM2Rks9HV2lR4N0u+SG
+         B7KDnXzkRdUEm5L7HPhjKo27InoXRNYxTZD0/7Ku0qdAlcqWOOPiGj/0ZXg7R3/StHd2
+         /eH8z9O4lDfVahc+0Vzll5rUpjY2fhJTApW8xT/fknCPBpKVQXaOKcT4KQHKoYdwraXB
+         eq8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHQcKcBOuch6R5IG+HPPrJlyDOge37l1ebXEWstcS6lo699sfLMr+YTQh4D4S/dGls24TVVo04gzT2s1Pg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhXgwRcfVlcQn5aVYcRp9y08ovD7ybFcJyrGKhr+n41aPGZ/hp
+	CqrswWrlrQKl7/sng2Jt1nVg4niusm4ISqBrzwZmFLe0l5GLrv6QzZn0Mx24Cb8QD3G68Y3Y0fK
+	C954DNOcRUIVU5pllYVmWTXZhgOTbzdI=
+X-Gm-Gg: AZFdTZcR+Qa86WG4RMgpWYABc6+QJX8OwPehSYoknzjUQHeO5OvzIVfebaVVht++yih
+	PoYCHdFf1hww86BVN1Gu9iqWSEC7Z4FAJdav56brh/vfYOr9Sd627wTWcaqIuN/SYBN70mGE66E
+	+u+8ilurHvEM6g47RdFUEiAirC8iY0WF5Fi2A0AF4fp3sWyb/asqC1dKAk6WbsLudFEvX/Z+VYj
+	/ogmNr/bCTSt2cvLbMa3UX9K2+BqtPGjKl6rSzMug9x2xb411dX1c+qcdBuBmEgudFtkQU43RIQ
+	0CLqghfwKGat3n5jZaUyEYhyMpwzacLMbvCriB1djtXiN6StlkVPfoEaNExvuxoulpM7mx0LZFC
+	8LtdyBetj/9v89Vm05JvaeHulBviahBfFXxmX9hLBw0pNM8vZUpXdQGSwFpzXc4itSLYS2bOxcE
+	8vkPtrJMGG5rUG2MGWmloC41w506vHg/f93FSPkqXM
+X-Received: by 2002:ac8:5d52:0:b0:560:3d0a:6c9d with SMTP id
+ d75a77b69052e-5609bf06e4amr248199931cf.62.1798395870038; Sun, 27 Dec 2026
+ 10:24:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,102 +104,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: ZWdAXflv65aLCtH3kLl3q1YqamVUW1rf
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA3MyBTYWx0ZWRfX1olCsrJTJbnv
- NF8YffPmKLsBBx2Qocl0DWboS+3H/IO9p61msvs6VWplJnA3jKgfbTpMhOosbzM9x5CjfLCfwcm
- yxMdD1lfFUuJqgXn5iFy5YLQkWpJZb8dqxzqK9TiyVhSWyimRSGRojkq2Umfv1JnYVi59hpgsVE
- rNswQJpIaVODotUTnE0CHHI6DVvkEoNuLYLPemqkwTvM+nhjpsWgqMWTPo7u3LpuRYcf+V/vO7P
- pf1zUbIYOWwP3vya+JR/7ALWhxps9StZaS9PRI87kcNl1ngHT7qZxOA6m4ESIaPD3m0rTUonYi9
- QenT13ZkfLrjzQCv6jHUkMaaPkQWCpW4rZBsVT8QRmDA8GI0jyt1OkLVbMqF/EWGYfIBkvXxQIf
- PrglP+KyC/CVR7W0sge/qK30VakgdeRzyvgFeATngbGrcWxxzwXUm3cjA6vLe8QvTtwB8AjGBrS
- I6SYEbbegcUYYYKhQcw==
-X-Authority-Analysis: v=2.4 cv=M77YuCws c=1 sm=1 tr=0 ts=6b31578a cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=UTwwdyBykExwjxJU-YAA:9 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-ORIG-GUID: ZWdAXflv65aLCtH3kLl3q1YqamVUW1rf
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA3MyBTYWx0ZWRfX37prDA+6nUCr
- mgs79VaPD7S5knZQdbqaUjEskmMPAoZ1EETygO073d6+PzmNbwg98k8f+PowvLVABhpyCdB36Xw
- YYMYVVoWV5E90cne5MqMNz7/dZD5Njo=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-27_04,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 lowpriorityscore=0 bulkscore=0 adultscore=0
- impostorscore=0 spamscore=0 suspectscore=0 malwarescore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612270073
+References: <20261227123318.615-1-hacenbm144@gmail.com> <20261227171409.GA133626@l14.localdomain>
+In-Reply-To: <20261227171409.GA133626@l14.localdomain>
+From: hacen BM <hacenbm144@gmail.com>
+Date: Sun, 27 Dec 2026 18:24:18 +0000
+X-Gm-Features: Aa3M54oy0bUyg73pwTvdi9HKE6sbztDzOjl-2-KvsC41z7CeTxwJkizk5ziZA0M
+Message-ID: <CACxOQYQvYMpZxsM20iLmtY-wEcgj_g5LT8TMt1=8Xc2LYsyy3w@mail.gmail.com>
+Subject: Re: [PATCH] tty: serial: samsung: Allow baud rates up to 4 Mbaud
+To: Henrik Grimler <henrik@grimler.se>
+Cc: gregkh@linuxfoundation.org, jirislaby@kernel.org, krzk@kernel.org, 
+	peter.griffin@linaro.org, alim.akhtar@samsung.com, 
+	linux-serial@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The DWC3 TRB cache holds at most 15 TRBs per transfer, and a packet whose
-chain needs more than that is never assembled. An SG IN request built
-from small entries, such as a 1024-byte request scattered over 16 pages
-of 64 bytes on a SuperSpeed bulk endpoint, stalls with NRDY and never
-completes. Patch 2 copies such requests into a contiguous buffer at
-queue time.
+Hi Henrik,
 
-Patch 1 fixes a request that is mapped but gets no TRB being left mapped
-on giveback and mapped again on every kick. This has been the case since
-requests started being mapped lazily, but linearized requests make it
-easier to hit, so fix it first. Patch 2 no longer needs its own unmap
-condition.
+Thanks for the review.
 
-__dwc3_gadget_start_isoc() errors are still returned from
-__dwc3_gadget_ep_queue() after the request has been added to the pending
-list. That behaviour dates back to 25abad6a0584 and is not touched here.
+> Does the vendor kernel for S22 change the max baud rate in the same
+> way as done in this patch?
 
-Changes in v5:
-- Patch 1: no change, Acked-by from Thinh carried over.
-- Patch 2: replace the per-packet subtraction loop in the SG walk with a
-  single boundary check and a modulo, so the walk stays O(num_sgs) while
-  dwc->lock is held.
-- Patch 2: reject requests longer than the 24-bit TRB size field with
-  -EMSGSIZE instead of queueing a truncated single TRB.
+Same place, but a higher value. The 5.10 vendor driver (exynos_tty.c)
+passes MAX_BAUD to uart_get_baud_rate(), and MAX_BAUD is 4800000:
 
-Changes in v4:
-- Patch 1: add Acked-by from Thinh, no code change.
-- Patch 2: cite the DWC_usb3, DWC_usb31 and DWC_usbx_ctl guides by
-  version and section in the commit message and code comment.
-- Patch 2: drop sg_trb_cache_buf and sg_trb_cache_bounced, and key the
-  restore off sg_trb_cache_sg, freeing request.buf.
-- Patch 2: rename dwc3_gadget_sg_trb_cache_limit() to
-  dwc3_gadget_sg_exceeds_trb_cache().
-- Patch 2: reserve the Link TRB slot after clamping the cache size to 15,
-  so the budget is min(GHWPARAMS4[5:0], 15) - 1 rather than
-  min(GHWPARAMS4[5:0] - 1, 15).
-- Patch 2: stop the SG walk at the request length, as the TRB builder
-  does, so trailing entries cannot trigger a needless bounce.
-- Patch 2: note in the code comment and commit message that the guides
-  state the rule for IN endpoints only and that requests with an SG list
-  mapped by the function driver are not bounced.
-- Rebased onto the current usb-next.
+https://github.com/LineageOS/android_kernel_samsung_s5e9925/blob/lineage-24.0/drivers/tty/serial/exynos_tty.c#L87
 
-Changes in v3:
-- Add patch 1 to track the mapped state in req->mapped and unmap
-  unconditionally on giveback.
-- Drop the req->sg_trb_cache_bounced unmap condition from patch 2.
+I used 4000000 because that is the rate this Bluetooth chip uses, and
+the highest one I tested.
 
-Changes in v2:
-- Linearize at queue time so allocation and SG list errors are returned
-  from usb_ep_queue(), and restore the original request on giveback.
-- Apply the workaround unconditionally instead of using a DT quirk.
+> The above paragraph belongs below the ---.
 
-v4: https://lore.kernel.org/all/20261222142438.3231920-1-faisal.hassan@oss.qualcomm.com/
-v3: https://lore.kernel.org/all/20261124111321.2731905-1-faisal.hassan@oss.qualcomm.com/
-v2: https://lore.kernel.org/all/20261006172254.1058992-1-faisal.hassan@oss.qualcomm.com/
-v1: https://lore.kernel.org/all/20261004031445.1450196-1-faisal.hassan@oss.qualcomm.com/
+I will move it in v2.
 
-Faisal Hassan (2):
-  usb: dwc3: gadget: fix DMA mapping leak of requests without TRBs
-  usb: dwc3: gadget: linearize SG requests that exceed the TRB cache
+> Please test on 7.4 as well, you might very well discover some other
+> regression when doing so.
 
- drivers/usb/dwc3/core.h   |  10 +++
- drivers/usb/dwc3/gadget.c | 157 ++++++++++++++++++++++++++++++++++++--
- 2 files changed, 160 insertions(+), 7 deletions(-)
+I will. My tree for this phone is on 6.17 so far, so I have to bring
+what Bluetooth needs to 7.4 first. Until now I only ran the
+set_termios code of 7.4 with the change on my 6.17 kernel. Bluetooth
+starts with it, and it does not start with the unpatched 6.17 driver.
+I will send v2 after a test on a real 7.4 kernel.
 
+v2 will also have a new first patch. The Sashiko review found that a
+clock which is too slow for the rate can give a divisor of zero in
+s3c24xx_serial_getclk(). Please do not apply v1.
 
-base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
--- 
-2.34.1
+This reply was prepared with the help of an AI assistant (Claude).
 
+Best regards,
+Mohammed
