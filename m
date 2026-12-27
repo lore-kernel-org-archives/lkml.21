@@ -1,65 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798340511;
-	b=qpWwK0grNJr6bANawbzDs+0mlEfNgGdau4DUulo3mydEZFXBdcaoZmhJcz3LGH9U/hqa
-	 RnQgpunAXHHGSF94rKqM+eL1RqFVzeYfKlllCSlbORhDep/+rjGUIiTMopsOtWlbZZtT6
-	 YptjyKi+3o1+7LbE1siC4gIYN8ep3vU2X+3bQePxkFUzHnqqPnB16bUID/RP9dxNai/tO
-	 fE6Q3rajizWTcr8rlhgnitVa0B1MCUecKTohO53xgjauqqgeSxmuvHYaaqjfMD2ACN6zD
-	 CrHyKehChf0ZQp5+3k1EoU012/rYQcOPr6PsnZFBhjk4UweXCkrqzUBR0ydRFH53voA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798340511;
-	h=DMARC-Filter:DKIM-Signature:From:Content-Type:X-Original-From:
-	 In-Reply-To:References:Content-Transfer-Encoding:Subject:Message-Id:
-	 X-Lms-Return-Path:To:Cc:Mime-Version:Date;
-	bh=j8yqjGm9ZTTFxYOtaOGRbXuhTfwWv5dY2Ymc/MKpaVo=;
-	b=0kfEVia/qkQvU3UAFKBorLB3b4c6L4yKkuwDuIDH3MX60Q0Rya1tyTAsm/vPP2eS7Kw1
-	 LGX4LdVH0CUh4OUFtlMwPp+ohpHX7vp3U5YYTIFNmZ+AyqV7N9kDorKAhUC1mcBYUJ84d
-	 VYtzHvYiabaCOvYvMVhb+RkNRvAm1tZlpH5KFLE3cyEzTXpDrFv8iYLQUdsp7Q9aPRnLi
-	 74eR6aTjyxT8EFpOIC0E4bS0PSSGtIk8sm6XQpzWgl5GL7VxFnNVFfk3xXMJYnFiTDYEj
-	 2FYkuxjTDgVh6GXmR6736ULtwqYkmbXbMb9Myg8RTtXQS5HIT+obgjTZeNUG0nISx/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VfXWDHoJ;
-	arc=none smtp.remote-ip=209.127.230.112
-Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798340725;
+	b=WU2n56GctWG+LhvhiauPyOW7pfQCbRksK4by/YTteuQnXxHSZqM0NG5MDSjkapbF+PG7
+	 ZqeMz2Bjfa2N6Swo4lPS7cbHp69OGDXuhgRpdBwN0fDCdCIbf905fqM3PnRXu5ndNue3/
+	 dAfHlpJm0QpKHTj8Uu5IXQ/WnfpI73vGxP5GCfIaGLwrx3BiYwdDeD/unQdNV2CkAPAq7
+	 keUfVxmLQQ/OF7f7Jd1/DsFbNCB07Vhd6smpwiJM//2z4AoE4RpegoxTsaKBUtPrEwwr1
+	 pc4vRkJNzTLLMdOy+j23eCWIa83pSzplPQl5O3fvS0YLKrj2X9skL9buWis9xjTHHJg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798340725;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mUbaz27YhSQ9DASh53WRE1gKQLzbYEcyX3SN8kDIrzM=;
+	b=2A89HP18iiqXSPSoSb8Kn4rmkxALzjI3HwiKh/HEyntvy0/46GHx7gfgxTIZD04dVzwK
+	 A6HIbDf5UJmJIww1ATGl90cakdHDkYPjRRzi5OOTet/vDbldEw7KoyYM37v3/rOCxPbtr
+	 /K3hnqiC5ZzYR/i0Q1ZEMtM+oqNkVthoT9IRfALSKbPCwE4pcHZ73jdH0ZZOb9R4UKAHK
+	 26LO+aq+GAQ4/9KjjYhpDoXfnLAw35GpoxEtsShKBxKCeDelQtLGALpqpj0qm6fNejqzg
+	 Zzjak2nZDE/7H1zCzrXpG8Th/cyioUvae/S6z3Ljr8+B6ii5LN9R5noCxnZVoLKqvmg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7ar8f7C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE3A1606A327;
+	Sun, 27 Dec 2026 03:05:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7ar8f7C
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798340724;
+	b=KrHUB2cfS3QrGNUfIUQ4SOHuwVrNYZseO+oVYPE3hk1fBZ2GHdaWfXd48We0m+myZg2j
+	 vJOCnBhu0cS9+yOFtfcat9Ehub6WVvDjQzDJFx49JJd1+hTSTQP3VBeEJPfeHMOFeU7EO
+	 pb64r51gP90SFSUeq2fCcVIikPRVVFn2TYZ9NKKmXbluXsXPW1fqB9JxyUs2eWUNPAw1w
+	 aTXxiYEUXKElUeC5by48hgCz4WqLxyUuted4w+TRTVyfCWFqMjuQIxeYSTYoatP3wAvKG
+	 nRtOLDQEPf/xYXYTsXkj8JeVv74FRRy1tZvoLGlrJ2dIxIbSMY82S/DjIgjZ/tEAk7w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798340724;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mUbaz27YhSQ9DASh53WRE1gKQLzbYEcyX3SN8kDIrzM=;
+	b=hFrPX22p4/orSRMNtOozDHmnL6um8ouUsmgNnPhi67bIfbPbVDZElWPNbnAFuN4Vp4Ts
+	 yS6A8s/2UBY8Rf1VEZVHryRUeKyxiAnZzUdL+i9BBUxBNw84eOxJh7nFY0xeJqhGaC2WE
+	 63yy7IktanbX6uHO0s8/7rI1CjKZA0YBgUmFTvlhl3iXv0fCbofIwvO2HmZXJrCRjPEcR
+	 WsexgWQ1CejXvbf93wGPhy2x2ElxSdyVV7SSWbVjAjl9tQFvSzVhP3OqyD3mm9OYPiATU
+	 KmttQwCYK3ie8cVvre20PRpFLaMjhXsH6Ay2T0O7F+i3x37NyyK3GhMXVIEX8JhMXHw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF33606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 03:01:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEF33606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=VfXWDHoJ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1798340505; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=j8yqjGm9ZTTFxYOtaOGRbXuhTfwWv5dY2Ymc/MKpaVo=;
- b=VfXWDHoJxCM/zDUNAi2sIfpOz7CHlz5GOxNM3olzvctNXCjZhh+uoDVTtBqro6xps/bRNd
- HTJOYhwTErEjfJguFzXwiWMzT9rPQR1w2uQGDjvcK+UWTXXIsvxdGxrjp97XctuzP8VwaU
- SwygWf3gAZy29Wec+y9EgGrdH3eC7Gz7tMmm5qnV8bB7x6kluSjxCb5dR5jQJ/4SYYG4ne
- wS36GQZbdXXkOXUd38u1h40Ri3LajQAHSbZgeKHMk6rgGnyUH4AHaFwX/ntuERsd7CSUtM
- bUhbwjedx9vF/AqZMVkizJKpsdBaIWSkrp1KuElfwfF7PSrt6UY7iaYM13Q1kQ==
-From: "Xing Ma" <maxing.lan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-X-Original-From: Xing Ma <maxing.lan@bytedance.com>
-In-Reply-To: <20261222113355.1448910-1-maxing.lan@bytedance.com>
-References: <20261222113355.1448910-1-maxing.lan@bytedance.com> <CACmSc3idUVm1rm-EAoNO6PzWz0ugpX2F9MxeNiSHGBH9_ixnmA@mail.gmail.com>
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] ext4: bound online discard scan and keep WAS_TRIMMED in FITRIM
-Message-Id: <20261227110129.3037749-1-maxing.lan@bytedance.com>
-X-Lms-Return-Path: <lba+26b307f97+12b964+vger.kernel.org+maxing.lan@bytedance.com>
-To: "Malcolm Macdonald" <malcmacd@gmail.com>
-Cc: "Theodore Ts'o" <tytso@mit.edu>, "Jan Kara" <jack@suse.cz>, 
-	"Zhang Yi" <yi.zhang@huawei.com>, 
-	"Baokun Li" <libaokun@linux.alibaba.com>, 
-	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
-	"Ritesh Harjani" <ritesh.list@gmail.com>, "Ye Bin" <yebin10@huawei.com>, 
-	<linux-ext4@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1BEB81F000D9;
+	Sun, 27 Dec 2026 03:05:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798340724;
+	bh=mUbaz27YhSQ9DASh53WRE1gKQLzbYEcyX3SN8kDIrzM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=B7ar8f7Cn3NjFAi8bnX51Caq+sRB+mJgzI9d0scAHhIMTO/t/ZpjlQ4oTN/0mvAKN
+	 IuSRdkoO7IUy6uiTVX0/g2w+psiJ2hFtdygAzBAAD0cYkcRotEivq1AwUc7nH18z2K
+	 /KZgZc1hAtWvEY/ZnTQ0WFMx1KUilS9ClCSANLC1r6lX2DwH2S9UcaJaUI4NndmnQf
+	 g23C8KXIcrQEg9UpNfKOSjkDf1ZR2M2fa9U0/CGQNokYVIwX+wfq8w2Rt64WTPilag
+	 BDucLBenl7fFW7DDXAxntG9JCKFjQ9t6tBoNTZEXD0QpxvXwDUuxvL+b4b+Ie9q7xl
+	 acqM6o3WbtBqQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A018557EF7;
+	Sun, 27 Dec 2026 03:05:23 +0000 (UTC)
+From: Aaron Kling via B4 Relay <devnull+webgeek1234.gmail.com@kernel.org>
+Date: Sat, 26 Dec 2026 21:05:23 -0600
+Subject: [PATCH v2 2/2] thermal: tegra: Add Tegra210B01 Support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,40 +81,265 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Date: Sun, 27 Dec 2026 11:01:29 +0800
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-t210b01-thermal-v2-2-83203ec6dd89@gmail.com>
+References: <20261226-t210b01-thermal-v2-0-83203ec6dd89@gmail.com>
+In-Reply-To: <20261226-t210b01-thermal-v2-0-83203ec6dd89@gmail.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>
+Cc: linux-pm@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Srikar Srimath Tirumala <srikars@nvidia.com>, 
+ Eugene Vernik <crimsonslayer76@gmail.com>, 
+ Aaron Kling <webgeek1234@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798340722; l=8322;
+ i=webgeek1234@gmail.com; s=20250217; h=from:subject:message-id;
+ bh=jvaR7UeYT21TaShX080i7QDpCM04o2YHwTPipgAJKzU=;
+ b=HkiFUque3vcTPPhpoVFpyE+vf5zwOd9PylxWiTikOnX4/zDLIJ1tKzvvTLRGonHqfN88Vetx0
+ W6hu3lKq5/pDRSSDMg3FcfvMrU1ZIv6EVFICtm9EyzG6sbIYLko7JLz
+X-Developer-Key: i=webgeek1234@gmail.com; a=ed25519;
+ pk=TQwd6q26txw7bkK7B8qtI/kcAohZc7bHHGSD7domdrU=
+X-Endpoint-Received: by B4 Relay for webgeek1234@gmail.com/20250217 with
+ auth_id=342
+X-Original-From: Aaron Kling <webgeek1234@gmail.com>
+Reply-To: webgeek1234@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 27, 2026 at 09:12:03AM +1100, Malcolm Macdonald wrote:
-> I hit this on real hardware, and your patch fixes it there. Thank you!
->
-> The machine is an iPad mini 1 (32-bit ARM) running v6.12 with
-> out-of-tree device support; its ext4 is unmodified. The root is ext4
-> with -o discard on raw NAND, and the block driver counts the blocks it
-> is told to discard. Deleting 26,655 files (4.5 GiB) at once made ext4
-> discard 850 GiB in total, on a 6 GiB filesystem.
-> ...
-> The obvious one-line fix, max + 1 instead of last + 1 in
-> ext4_try_to_trim_range(), also bounds online discard, but then FITRIM
-> misses that straddling extent. So the separate limit is needed.
-> ...
-> Tested-by: Malcolm Macdonald <malcmacd@gmail.com> # v6.12, arm and x86-64
+From: Aaron Kling <webgeek1234@gmail.com>
 
-Hi Malcolm,
+Add Tegra210B01 SOC_THERM configuration. There are two main differences
+from the original Tegra210:
 
-Thanks a lot for testing this on real hardware and sharing the numbers!
-850 GiB of discards from deleting 4.5 GiB on a 6 GiB raw NAND rootfs is
-a much clearer real-world data point than a synthetic null_blk setup,
-and thanks as well for checking the lockdep/KASAN/bigalloc cases and
-verifying the straddling-extent FITRIM behavior.
+* There is no mem thermal sensor
+* Pdiv, pdiv_ate, and tsample differ
 
-Since Gmail did not add an In-Reply-To header (so Patchwork missed it),
-I am replying under the original patch thread here with the Lore link to
-your report (and your Tested-by quoted above) for the maintainers and
-b4/Patchwork tracking:
+Based-on: https://gitlab.com/nvidia/nv-tegra/linux-5.10/-/commit/b15149a15154e6b2fc827f4f169e37c9e5b389d9
+Based-on-patch-by: Srikar Srimath Tirumala <srikars@nvidia.com>
+Co-developed-by: Eugene Vernik <crimsonslayer76@gmail.com>
+Signed-off-by: Eugene Vernik <crimsonslayer76@gmail.com>
+Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
+---
+ drivers/thermal/tegra/soctherm.c          |   4 +
+ drivers/thermal/tegra/soctherm.h          |   1 +
+ drivers/thermal/tegra/tegra210-soctherm.c | 133 ++++++++++++++++++++++++++++++
+ 3 files changed, 138 insertions(+)
 
-https://lore.kernel.org/all/CACmSc3idUVm1rm-EAoNO6PzWz0ugpX2F9MxeNiSHGBH9_ixnmA@mail.gmail.com/
+diff --git a/drivers/thermal/tegra/soctherm.c b/drivers/thermal/tegra/soctherm.c
+index a67312f826fac..e8ee8894114cd 100644
+--- a/drivers/thermal/tegra/soctherm.c
++++ b/drivers/thermal/tegra/soctherm.c
+@@ -2081,6 +2081,10 @@ static const struct of_device_id tegra_soctherm_of_match[] = {
+ 		.compatible = "nvidia,tegra210-soctherm",
+ 		.data = &tegra210_soctherm,
+ 	},
++	{
++		.compatible = "nvidia,tegra210b01-soctherm",
++		.data = &tegra210b01_soctherm,
++	},
+ #endif
+ 	{ },
+ };
+diff --git a/drivers/thermal/tegra/soctherm.h b/drivers/thermal/tegra/soctherm.h
+index 67d4ca149e591..0b278c33250bc 100644
+--- a/drivers/thermal/tegra/soctherm.h
++++ b/drivers/thermal/tegra/soctherm.h
+@@ -162,6 +162,7 @@ extern const struct tegra_soctherm_soc tegra132_soctherm;
+ 
+ #ifdef CONFIG_ARCH_TEGRA_210_SOC
+ extern const struct tegra_soctherm_soc tegra210_soctherm;
++extern const struct tegra_soctherm_soc tegra210b01_soctherm;
+ #endif
+ 
+ #endif
+diff --git a/drivers/thermal/tegra/tegra210-soctherm.c b/drivers/thermal/tegra/tegra210-soctherm.c
+index f6e1493f0202f..b4f2c7837fd69 100644
+--- a/drivers/thermal/tegra/tegra210-soctherm.c
++++ b/drivers/thermal/tegra/tegra210-soctherm.c
+@@ -44,6 +44,14 @@ static const struct tegra_tsensor_configuration tegra210_tsensor_config = {
+ 	.tsample_ate = 480,
+ };
+ 
++static const struct tegra_tsensor_configuration tegra210b01_tsensor_config = {
++	.tall = 16300,
++	.tiddq_en = 1,
++	.ten_count = 1,
++	.tsample = 240,
++	.tsample_ate = 480,
++};
++
+ static const struct tegra_tsensor_group tegra210_tsensor_group_cpu = {
+ 	.id = TEGRA124_SOCTHERM_SENSOR_CPU,
+ 	.name = "cpu",
+@@ -63,6 +71,25 @@ static const struct tegra_tsensor_group tegra210_tsensor_group_cpu = {
+ 	.thermctl_lvl0_dn_thresh_mask = TEGRA210_THERMCTL_LVL0_DN_THRESH_MASK,
+ };
+ 
++static const struct tegra_tsensor_group tegra210b01_tsensor_group_cpu = {
++	.id = TEGRA124_SOCTHERM_SENSOR_CPU,
++	.name = "cpu",
++	.sensor_temp_offset = SENSOR_TEMP1,
++	.sensor_temp_mask = SENSOR_TEMP1_CPU_TEMP_MASK,
++	.pdiv = 12,
++	.pdiv_ate = 6,
++	.pdiv_mask = SENSOR_PDIV_CPU_MASK,
++	.pllx_hotspot_diff = 10,
++	.pllx_hotspot_mask = SENSOR_HOTSPOT_CPU_MASK,
++	.thermtrip_any_en_mask = TEGRA210_THERMTRIP_ANY_EN_MASK,
++	.thermtrip_enable_mask = TEGRA210_THERMTRIP_CPU_EN_MASK,
++	.thermtrip_threshold_mask = TEGRA210_THERMTRIP_CPU_THRESH_MASK,
++	.thermctl_isr_mask = THERM_IRQ_CPU_MASK,
++	.thermctl_lvl0_offset = THERMCTL_LEVEL0_GROUP_CPU,
++	.thermctl_lvl0_up_thresh_mask = TEGRA210_THERMCTL_LVL0_UP_THRESH_MASK,
++	.thermctl_lvl0_dn_thresh_mask = TEGRA210_THERMCTL_LVL0_DN_THRESH_MASK,
++};
++
+ static const struct tegra_tsensor_group tegra210_tsensor_group_gpu = {
+ 	.id = TEGRA124_SOCTHERM_SENSOR_GPU,
+ 	.name = "gpu",
+@@ -82,6 +109,25 @@ static const struct tegra_tsensor_group tegra210_tsensor_group_gpu = {
+ 	.thermctl_lvl0_dn_thresh_mask = TEGRA210_THERMCTL_LVL0_DN_THRESH_MASK,
+ };
+ 
++static const struct tegra_tsensor_group tegra210b01_tsensor_group_gpu = {
++	.id = TEGRA124_SOCTHERM_SENSOR_GPU,
++	.name = "gpu",
++	.sensor_temp_offset = SENSOR_TEMP1,
++	.sensor_temp_mask = SENSOR_TEMP1_GPU_TEMP_MASK,
++	.pdiv = 12,
++	.pdiv_ate = 6,
++	.pdiv_mask = SENSOR_PDIV_GPU_MASK,
++	.pllx_hotspot_diff = 5,
++	.pllx_hotspot_mask = SENSOR_HOTSPOT_GPU_MASK,
++	.thermtrip_any_en_mask = TEGRA210_THERMTRIP_ANY_EN_MASK,
++	.thermtrip_enable_mask = TEGRA210_THERMTRIP_GPU_EN_MASK,
++	.thermtrip_threshold_mask = TEGRA210_THERMTRIP_GPUMEM_THRESH_MASK,
++	.thermctl_isr_mask = THERM_IRQ_GPU_MASK,
++	.thermctl_lvl0_offset = THERMCTL_LEVEL0_GROUP_GPU,
++	.thermctl_lvl0_up_thresh_mask = TEGRA210_THERMCTL_LVL0_UP_THRESH_MASK,
++	.thermctl_lvl0_dn_thresh_mask = TEGRA210_THERMCTL_LVL0_DN_THRESH_MASK,
++};
++
+ static const struct tegra_tsensor_group tegra210_tsensor_group_pll = {
+ 	.id = TEGRA124_SOCTHERM_SENSOR_PLLX,
+ 	.name = "pll",
+@@ -99,6 +145,23 @@ static const struct tegra_tsensor_group tegra210_tsensor_group_pll = {
+ 	.thermctl_lvl0_dn_thresh_mask = TEGRA210_THERMCTL_LVL0_DN_THRESH_MASK,
+ };
+ 
++static const struct tegra_tsensor_group tegra210b01_tsensor_group_pll = {
++	.id = TEGRA124_SOCTHERM_SENSOR_PLLX,
++	.name = "pll",
++	.sensor_temp_offset = SENSOR_TEMP2,
++	.sensor_temp_mask = SENSOR_TEMP2_PLLX_TEMP_MASK,
++	.pdiv = 12,
++	.pdiv_ate = 6,
++	.pdiv_mask = SENSOR_PDIV_PLLX_MASK,
++	.thermtrip_any_en_mask = TEGRA210_THERMTRIP_ANY_EN_MASK,
++	.thermtrip_enable_mask = TEGRA210_THERMTRIP_TSENSE_EN_MASK,
++	.thermtrip_threshold_mask = TEGRA210_THERMTRIP_TSENSE_THRESH_MASK,
++	.thermctl_isr_mask = THERM_IRQ_TSENSE_MASK,
++	.thermctl_lvl0_offset = THERMCTL_LEVEL0_GROUP_TSENSE,
++	.thermctl_lvl0_up_thresh_mask = TEGRA210_THERMCTL_LVL0_UP_THRESH_MASK,
++	.thermctl_lvl0_dn_thresh_mask = TEGRA210_THERMCTL_LVL0_DN_THRESH_MASK,
++};
++
+ static const struct tegra_tsensor_group tegra210_tsensor_group_mem = {
+ 	.id = TEGRA124_SOCTHERM_SENSOR_MEM,
+ 	.name = "mem",
+@@ -125,6 +188,12 @@ static const struct tegra_tsensor_group *tegra210_tsensor_groups[] = {
+ 	&tegra210_tsensor_group_mem,
+ };
+ 
++static const struct tegra_tsensor_group *tegra210b01_tsensor_groups[] = {
++	&tegra210b01_tsensor_group_cpu,
++	&tegra210b01_tsensor_group_gpu,
++	&tegra210b01_tsensor_group_pll,
++};
++
+ static const struct tegra_tsensor tegra210_tsensors[] = {
+ 	{
+ 		.name = "cpu0",
+@@ -193,6 +262,58 @@ static const struct tegra_tsensor tegra210_tsensors[] = {
+ 	},
+ };
+ 
++static const struct tegra_tsensor tegra210b01_tsensors[] = {
++	{
++		.name = "cpu0",
++		.base = 0xc0,
++		.config = &tegra210b01_tsensor_config,
++		.calib_fuse_offset = 0x098,
++		.fuse_corr_alpha = 1085000,
++		.fuse_corr_beta = 3244200,
++		.group = &tegra210b01_tsensor_group_cpu,
++	}, {
++		.name = "cpu1",
++		.base = 0xe0,
++		.config = &tegra210b01_tsensor_config,
++		.calib_fuse_offset = 0x084,
++		.fuse_corr_alpha = 1126200,
++		.fuse_corr_beta = -67500,
++		.group = &tegra210b01_tsensor_group_cpu,
++	}, {
++		.name = "cpu2",
++		.base = 0x100,
++		.config = &tegra210b01_tsensor_config,
++		.calib_fuse_offset = 0x088,
++		.fuse_corr_alpha = 1098400,
++		.fuse_corr_beta = 2251100,
++		.group = &tegra210b01_tsensor_group_cpu,
++	}, {
++		.name = "cpu3",
++		.base = 0x120,
++		.config = &tegra210b01_tsensor_config,
++		.calib_fuse_offset = 0x12c,
++		.fuse_corr_alpha = 1108000,
++		.fuse_corr_beta = 602700,
++		.group = &tegra210b01_tsensor_group_cpu,
++	}, {
++		.name = "gpu",
++		.base = 0x180,
++		.config = &tegra210b01_tsensor_config,
++		.calib_fuse_offset = 0x154,
++		.fuse_corr_alpha = 1074300,
++		.fuse_corr_beta = 2734900,
++		.group = &tegra210b01_tsensor_group_gpu,
++	}, {
++		.name = "pllx",
++		.base = 0x1a0,
++		.config = &tegra210b01_tsensor_config,
++		.calib_fuse_offset = 0x160,
++		.fuse_corr_alpha = 1039700,
++		.fuse_corr_beta = 6829100,
++		.group = &tegra210b01_tsensor_group_pll,
++	},
++};
++
+ /*
+  * Mask/shift bits in FUSE_TSENSOR_COMMON and
+  * FUSE_TSENSOR_COMMON, which are described in
+@@ -230,3 +351,15 @@ const struct tegra_soctherm_soc tegra210_soctherm = {
+ 	.use_ccroc = false,
+ 	.thermtrips = tegra210_tsensor_thermtrips,
+ };
++
++const struct tegra_soctherm_soc tegra210b01_soctherm = {
++	.tsensors = tegra210b01_tsensors,
++	.num_tsensors = ARRAY_SIZE(tegra210b01_tsensors),
++	.ttgs = tegra210b01_tsensor_groups,
++	.num_ttgs = ARRAY_SIZE(tegra210b01_tsensor_groups),
++	.tfuse = &tegra210_soctherm_fuse,
++	.thresh_grain = TEGRA210_THRESH_GRAIN,
++	.bptt = TEGRA210_BPTT,
++	.use_ccroc = false,
++	.thermtrips = tegra210_tsensor_thermtrips,
++};
 
-If a v2 is needed, I will carry your Tested-by verbatim as well.
+-- 
+2.56.1
 
-Thanks again,
-Xing
+
