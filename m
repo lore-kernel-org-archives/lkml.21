@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798361653;
-	b=3vLF03Nn3uVTMKQ0dHxXQhYFNMT14zv3ZPH90MfoN962eDF/3yzMfH//Xlh4U9HtEPXo
-	 H0UM2LWXtZp/UQBXeB5ECZbGkCuBoM4THULmdmkOAz+0jGSlCcxKw/nTn0Kqh8/II76W9
-	 Pks+BrMl9jIn1l5dOBIK1Hpfd6cP8PdGHaq4WrbY8owVfm4Ok/p3y0Z7p/8w/InJfAdkg
-	 +nSOvPJDg0HusOpt8aAoz9+WPQcs+OpAm+GojKLmshcMJXNV5GUhrlOAWkvP5oZewxC5y
-	 tzMUihLXWYSU8rb9V4/2QDxug0w6yLr62AhbctCME7DmdxGwqLnbljvUJwhhJm3lPLQ==
+	t=1798361670;
+	b=VlxNGXjFTu2EHrneNFqumD0m4+uZAyQgqFpyUE54PEw5HOPA3wGXScgtGhZCmU4B6xzr
+	 PVT30riLXJOlJkkWZo6ny+jg/ECtMe5P6o+3fy2hnWr4YU9MS/0zuuI9rmFBFrM6Zrxij
+	 zos3wg78QZ0eKxYAm+i2ZBpior3+VYtkD8RbyqdyYYcrSz2TY24tiljgv8Kz5rSScCXnc
+	 Z72pv+ZTWsDiU7orKsN5X2LWWRmVZb+E5J1es7WJ/IeEsYConeGS+P5dFJ7iVvUo/Jrka
+	 LDq9R7lFD8jE1iVtR99Emf42mtqDf6Onz3FaLeBJeXnF+RYUMFN/GASIJm0QsMlLgsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798361653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798361670;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yv1vYN1SQyq6FWA5pDwrq/dkOUGplQaqp0Kex7HgTAU=;
-	b=3zWSah5ptSGQyhzIvSRAicJypmWVrOxP4gnFGSsncGBK0KDfoTtcn7bz4Q5KCh321BFZ
-	 o/cd0TjsX/I/t21e7ug6YouyN7LY+Tr2IeNpn4iu+pCcPzBYal5giW4VrKvrQzAqaP0Tn
-	 rvBe8F58CAnt7I2xdYMXoDfSMMPtZTCmhnOoSQjreh/J6WdUqjw+1ufVzODJCYMSy4L6K
-	 84NM7j/P3zLOMrlnrJGnMpoeLrv3tia64jYioWjFuNjJy7K3K1dGqN6m0rHa3Za1CGmvh
-	 qsyleEuBayxCSDfupzTzCKO4hKed9u+G0Xcx4uh1T+xdh1xeTnkpwGps6zwYPHS8DbQ==
+	bh=WJSuflA6INEnvNl808evNtBu8Q6njxYiKMK7ifLuCMs=;
+	b=sAPvRw+p6oR8ehnnmrlDwZOLNJOnwYp/diKKO/lcVOyEnwKdIMuxC38PRiNUfFwjrCTe
+	 3uxXBmSnuaA2GCoUF4yyXqUZotGwVuVR/5C8a03yhri3qj+A4g+MKOGSlpGOG4I62PdAT
+	 jaCbCjgeMZRhPER1y+SvAzP41lMImDbH83CnWGac5JwexbJ/uSGWkGjEPEpc/OWNrPcmT
+	 jGakP8Vab5saFpeOw7E5r+cxZqmjV/hjoZolZI2ADMbR92CJuOx1z6kXE+4ZJTiJmO2zI
+	 aW6pqPDUS78OKgCPxPTPWVrP0ThblRMPhs6uUqeuyXhONvjRaJaiSdSV6+8S4fb3CYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
@@ -25,49 +25,49 @@ Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56AD606A689
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 08:54:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A56AD606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 362E6606A68D
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 08:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 362E6606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f596e11047so17432035ad.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:54:10 -0800 (PST)
+Received: by mail-pj2-f8.google.com with SMTP id d9443c01a7336-2f59df37e6bso7856255ad.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:54:26 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798361650; x=1798966450;
+        d=1e100.net; s=20260707; t=1798361665; x=1798966465;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=yv1vYN1SQyq6FWA5pDwrq/dkOUGplQaqp0Kex7HgTAU=;
-        b=hxBAuPFDUgolsfN6XLMOfqujV+XqK6v10++lsO8orNv0abTRtbQDIXfiR+ps08TS8m
-         uiY2+wjntrZWbItoLojP+ND2KGuVri44SILu7zmOaYhHd5SQrioE0X1R56/KPALNDeb+
-         maDpcfbJxo8D0Jh7kQjQ0b2Qu6jM3MQxO051lJ7zqxIVOFfrmOhmU/4dAg+pHbA4HVCZ
-         diHTbT3CIW1NjWaEQXMvl5lkzeenB2tDSUY2LeAup5XxwirsboS64GVSyV2seLQPVN31
-         vZenL+KWDRFiBqv3el4M/8jwUnltwW2E4emSh/Liawrr2DkMom2Ri1A8ig12XsWbJ/F2
-         AlFA==
-X-Forwarded-Encrypted: i=1; AL+hErGom34u4NWlc+Bca0bVMf/JGTvTkQaJk7zpzbwGYXlL0ZZLMo7qfloPMNlvZuLmtXSWoPE8OMToSQUxIUo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFuwIpAgtCR+T434Dbtk3A2AMIuj474pbGzQWbeDocYVOnKSaS
-	PlKjb+pAXN8Hh11ByTvc6+FeLc3lJ8gOrETkdG+x5ee6ITbx5l3Za2Mt
-X-Gm-Gg: AZFdTZfZ4NMia2AVqlf7uHIuiyx2UPJW3XKj3IFhqAlVp2YOVDAN/XHOjeOCHsLo3/r
-	V4TSItvxKoEj62m07OLiXczt2ZdV0y/zR6IPmWtAZrfqxqU2GFXpcyMC3BX5+EQNQYq5AUDSeHw
-	WP4Ncd3wqBmhK59VC2QobSpv0AnkBRl+2bsLqVNxYc9mKM+OBMDsw2ddC+JgBxLvXYwgpp2jKA9
-	vWpkEdV27n33Qvvkk7zG2p3eTiH5Ej6KhDWLqG2DiNCQxhjd+LjzLg7pKqePsir9fdPy2MbiTks
-	c6vvdo5Whd5rbeDfGiTt0dqxnph57hEQqBqm3d4ZTab/TCUh+CB8C6i2/1fCQ5yXWu6t7GFGDDV
-	FDNOrYdk4trFXaZfXHP4MeGQfmzjhyV2CeYQJFme/MEO56kgjAdR6/qznXgEHwwfS2s/2ZwW0ch
-	gxw2VPUxGAkPbMxAEjMNU+jeEsESjwp0p5VEPF0/x6tqSI04GeAMFoU9SoFtzALjP8FWV2lqVdt
-	6VQO7jYOyMcOm/XB2P6CBNbA/fgroU18Ko+grjWb6wlLrjlla0BeqfjU8T37Q0jmpwSzBE9Qz2Q
-	zcmOmomgfyZU9tZlkR20mzP6PFOknZmY9IdlOxPnBWVXJk5fppzP
-X-Received: by 2002:a17:903:19cf:b0:2ef:dc42:10a9 with SMTP id d9443c01a7336-2f771d48158mr143096175ad.7.1798361649691;
-        Sun, 27 Dec 2026 00:54:09 -0800 (PST)
+        bh=WJSuflA6INEnvNl808evNtBu8Q6njxYiKMK7ifLuCMs=;
+        b=0ttXA+6qnncDVgP8Z5330Xwiibq5xuROKpH9gy0Fc8sM8tF+cslQzvjbFRItpk8KC4
+         eO5ylScS+LHS/rFvr2jWOxcsgk9w+XlTxTAWwHcsPq/JWg1Nr23PLJCHgL8TGHeaaKV0
+         Cc3mblivlgR8ziLyagnrO/e/PbhH92D9O1Wy5m9CuJGOaS6lkXhaPu0vQne6ZQLgZgaH
+         O+tMNAJzECmsK6DDu9P3USXCbaeqgU0H5uWbFaT6dlhhkCv7AuVxr2nl2p9m5jBEhP/8
+         V8C0vP5zvoDbL7leT5Ar/333Xeg0gL5hMbqtkxpBBATtodqNtPKtV2wghIeUGHqDSapo
+         /CUA==
+X-Forwarded-Encrypted: i=1; AL+hErE5ch168hfP1GhX7Do6uNsJFi+V+kIt0acoVkvPJjBr2biZglrU4lTErUUi0uZpAKJMRn8xHcK/6kOAV9E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4uHwJdN7H0qE7bqzP1KigdG76uQ/TCZ0WB/f/uJwvVQdR+ZLA
+	s94ozbNvOLIKEFw4uTBRGEbixkazOdA7Xt7mMPTX9z+h/qt8Ew4BIikRRRn2fcTDITQ=
+X-Gm-Gg: AZFdTZfALFJmBNtXDpwXcUayAVHXiJWo4ItB23r8Nu7WY/tQDwZ2oLDoym9InEj6FXR
+	wrG6WDniKMfDV4SZCWOsLC0gwwgCKoU9DqizhGKn4oW8KDe0KDCk0T0sGI0moD5HJD1TTlFf6bc
+	LUE8EFSAIG4nLyk2hE6MDHv8KsX9m3/bzJHjWe7EJbOpMMS7IZT8x5rw4IC+tr2fVOpQuIz3OPd
+	0jbnuwFCO8XwJAx5CAotOKnf4z5e8gZzo/82VKw7oGp0OsO8pQ4Mg5eA0tLoZw6fmZcq1/85nzp
+	hBrIzCR4DhnKA0nXOx5CHKuIn89tuyguzRssUIM6OBoZXvAYtwJ/sRv4PvpOvskNHJJVCUKyI73
+	99rz4tS37wF1Z8PXVjuknPp+9h976GqDQ5EumhNGfWfDZar/rmY2kCsXAF5sVWeeaSevSzAdKc2
+	uW9+ZiKRxkGD+fsmqLidqIJj2EykofZuKEs1z12+svPGzUoA9YO8B89FCLSZyIkoQBI8aUxdiLs
+	131lAWGsP0EmT56YsIb/gD48Bp9U/PLTk+HGU+uq4Za5lto+TEpYs8QrujtB5L333TEJym8KVJA
+	UqRkbRG/+S761whZwOatiTaLhT1pJujarrqprNdmv9Xo3Y0Csxw=
+X-Received: by 2002:a17:902:e811:b0:2f5:33bf:1f0e with SMTP id d9443c01a7336-2f77213c462mr103771595ad.13.1798361665376;
+        Sun, 27 Dec 2026 00:54:25 -0800 (PST)
 Received: from [127.0.1.1] ([103.142.140.133])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21297asm107284935ad.18.2026.12.27.00.54.07
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7e3ea3a54sm34885625ad.66.2026.12.27.00.54.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 00:54:09 -0800 (PST)
+        Sun, 27 Dec 2026 00:54:24 -0800 (PST)
 From: Y.f Chu <yifeichu24@gmail.com>
-To: jaegeuk@kernel.org, chao@kernel.org
-Cc: linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
-Subject: [PATCH] f2fs: reset compression level with algorithm
-Date: Sun, 27 Dec 2026 16:54:05 +0800
-Message-ID: <20261227085405.3001686-1-yifeichu24@gmail.com>
+To: viro@zeniv.linux.org.uk, brauner@kernel.org, jack@suse.cz, amir73il@gmail.com
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] fs: validate truncate before permission notification
+Date: Sun, 27 Dec 2026 16:54:20 +0800
+Message-ID: <20261227085420.3001686-1-yifeichu24@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,40 +80,78 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During remount, default_options() restores the default compression
-algorithm to LZ4 before applying the new mount options.  It does not
-reset compress_level, though.  If the previous configuration selected a
-Zstandard level, the resulting options pair LZ4 with that level.
+vfs_truncate() currently calls fsnotify_truncate_perm() before checking
+whether the mount is writable, the inode is append-only, or write access
+can be acquired.  It also breaks leases before calling
+security_path_truncate().  As a result, rejected truncates can notify a
+fanotify pre-content listener or revoke a lease/delegation, including when
+an LSM denies the operation.
 
-New compressed inodes copy both values from the mount options and store
-them on disk.  On reload, sanity_check_compress_inode() rejects an LZ4
-inode carrying a nonzero compression level as corrupted.  This can make
-files created after a remount inaccessible, and configurations without
-LZ4HC support can also fail compressed writeback.
+Run the path truncate security hook before any of these externally visible
+side effects.  Also preflight the mount, append-only, and write-access
+checks before sending the pre-content event, so requests that already fail
+those checks do not wake an HSM listener.  Drop the preflight references
+before the event: a fanotify listener may need to write to the same
+filesystem, and the truncate must not hold freeze protection or inode write
+access while waiting.  Repeat the checks after the event to cover state
+changes while waiting and retain the existing synchronization around the
+actual truncate and lease break.  No inode write reference is held while
+waiting for fanotify, so the event cannot block lease acquisition.
 
-Reset the level to zero along with the default algorithm.  Zero is the
-LZ4 default and leaves the level unset, so explicitly supplied options
-can still override it when they are applied after defaults.  This keeps
-the algorithm and level consistent on initial mount and remount.
+The event remains before break_lease(), allowing a listener to provide
+pre-content data before truncation, while lease recalls only occur after
+the LSM and fanotify permission checks have allowed the operation.
 
-Fixes: 3fde13f817e2 ("f2fs: compress: support compress level")
+Fixes: 4acf3bc76e52 ("fsnotify: generate pre-content permission event on truncate")
 Cc: stable@vger.kernel.org
 Signed-off-by: Y.f Chu <yifeichu24@gmail.com>
 ---
- fs/f2fs/super.c | 1 +
- 1 file changed, 1 insertion(+)
+ fs/open.c | 25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index 52ce49c128aa..d505a761276d 100644
---- a/fs/f2fs/super.c
-+++ b/fs/f2fs/super.c
-@@ -2623,6 +2623,7 @@ static void default_options(struct f2fs_sb_info *sbi, bool remount)
- 	F2FS_OPTION(sbi).s_resgid = make_kgid(&init_user_ns, F2FS_DEF_RESGID);
- 	if (f2fs_sb_has_compression(sbi)) {
- 		F2FS_OPTION(sbi).compress_algorithm = COMPRESS_LZ4;
-+		F2FS_OPTION(sbi).compress_level = 0;
- 		F2FS_OPTION(sbi).compress_log_size = MIN_COMPRESS_LOG_SIZE;
- 		F2FS_OPTION(sbi).compress_ext_cnt = 0;
- 		F2FS_OPTION(sbi).compress_mode = COMPR_MODE_FS;
+diff --git a/fs/open.c b/fs/open.c
+--- a/fs/open.c
++++ b/fs/open.c
+@@ -89,8 +89,29 @@
+ 	if (error)
+ 		return error;
+ 
++	error = security_path_truncate(path);
++	if (error)
++		return error;
++
++	/* Preflight without holding write access across the fsnotify wait. */
++	error = mnt_get_write_access(path->mnt);
++	if (error)
++		return error;
++
++	if (IS_APPEND(inode)) {
++		mnt_put_write_access(path->mnt);
++		return -EPERM;
++	}
++
++	error = get_write_access(inode);
++	if (!error)
++		put_write_access(inode);
++	mnt_put_write_access(path->mnt);
++	if (error)
++		return error;
++
+ 	error = fsnotify_truncate_perm(path, length);
+ 	if (error)
+ 		return error;
+ 
+ 	error = mnt_want_write(path->mnt);
+@@ -112,7 +133,5 @@
+ 	if (error)
+ 		goto put_write_and_out;
+ 
+-	error = security_path_truncate(path);
+-	if (!error)
+-		error = do_truncate(idmap, path->dentry, length, 0, NULL);
++	error = do_truncate(idmap, path->dentry, length, 0, NULL);
+ 
+ put_write_and_out:
+ 	put_write_access(inode);
 -- 
-2.43.0
+2.47.3
