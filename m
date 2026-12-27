@@ -1,78 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798382013;
-	b=AJqFQ7YEzFxLvzKQuHXs+q3NmDCcTZo6hkXCjnyLqQsRVFNYPIKBzEr+DJUu9oVlhfJ8
-	 4nHowD/EChGucF8Fe2W0kylVnLVjVb4Fo1ebYEm+KsGbPaIcqdqQCyfilaMmUekD3Fm5v
-	 TJl8FWjexnYi2UuNme93rs4AtvDm7PA8YAr1BW5ydN/4KSe68t54+DL3ud1mtCLNyiwlN
-	 Z6empH5loWG/hBulVXWbh/0AnywHt3LPBFawvlgn8wa6EZzpanhtCazgVVANFw+gB9j5B
-	 un0QKOXABuTCg1X9D6H+YL3mz9RqT40anw9l+fabeCmMF4lck4/ixV3ftTQR6RJUpRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798382013;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oUfbg8iMCEaP7Q+2b+k/br5tTxSX1OCBdD5oyzPnAQo=;
-	b=YwUjSHVYuWkSx1GEtN8mbOMgJUE8I+5+bxJNHz5FWzQWC+gkqo1DDrTfpY9kejDJLd6G
-	 Bnw/fS2o9B2eUm3brFMn2mB67lKQAEI74Z7cxhaYm7LMTkhgk9cJwP85w0BoC7a3jRwa+
-	 q5Zl6ApsBH7OXx294Ocuxm6jIwGtkuBLvAa15V3iTubz2yi4Xa/KVoo32eVlGVdfN9Hpi
-	 1CU3mXsksJjohwVG5Qs+kwGYGYcYNyLewuYhxb1V6mvyPiFfOq9PGpwcrt78bb9GPWG5+
-	 cAUNyAE1ZkfIDB3GEk4B7HWLCHPgKKG3qzyt0ObD3iSSBHSxk3ce6v9Nozu2ibn89FA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RD+YUk53;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798382588;
+	b=tGkvdKjyCtRPjxMYRpJmqlExLzLuoL9OCwC9Md962YpwbFyoxQ/rPxR8+pIKIWbKgNj+
+	 tx85k/dH43rOLqY/9trZ2GMWzJHlUbn8CNPLgrVJgFiC/37Qv3Q01pgPKdp0nuwPXRrsm
+	 5XTCGeW9CcGNYKZ4u9FiczGFcJbKjGbF2+EjsoPCSUeEYEb9AeZCO8betnmIdnu50znMD
+	 stL29j5fW5kFhptDmtUj1fdPuqN8Jo6RAlPqtA1AnhAdgEp/IRRZ92F9kYukQBgRKdbRm
+	 AH06CzmN2MQB63e3QvD2uJThr+ufD0bdV56icE6v7sayVCl11trFs7QJn5syiyjOUsA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798382588;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=bO5R69E5WKDx8N2TV16D72E+yPqLaEA8+OXUrFkRcMM=;
+	b=AwOL/S66UjoxoDDytjlhv5TFqyYKl7BW5ZfxyfTq7pT2jHy8vG1X720rq1yXhF1Y4AeT
+	 qMw95xalTkIeudN33mqw3jwUia+Jo3G/XqJZD4dziv0hzzj3hmOc2nXnqGXs18IizBzB5
+	 90eRj4Rqw5N77dBHoysgSDcDRaKC5Lm1UoSifVCCvJJASqeBG49M/1fomdYIjOXHQIS/G
+	 IkkhpL7ZXkKj++ZkJvbejoVA70+RF8QcRZG7DH/GO38s8JSvN4+tIzlvw2+eiE1zQ/f/a
+	 dyxf+j8MP2AIuglZOPpHph1JB2027gatM6UiQwY8RlJy8MNLg5D5Ysti/Ju9j9h2Jfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=sJzcS99D;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=k0170Ws8;
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6FE606A31A;
-	Sun, 27 Dec 2026 14:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685F5606A31A;
+	Sun, 27 Dec 2026 14:43:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 685F5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RD+YUk53
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798382012;
-	b=VBUcEG0d4xPQRLwXtr/BOrfSb70JBiLXv59k1ZulwCe+VyUlGukCC9nqslMpBGSmSS4Z
-	 51zp/3Z4bGdzenYOzaK7kAGZVXnqBwQK83WmYShauiBqP3IFXutsNNvfPB4gyJJp8gD4F
-	 +14p0oNp558nehNk6ZNRxUwDlcxYkd0rES0v2opCLWn8xIS3cZVUMIdl+4dHngLdzYqOw
-	 9SB8vCrr4SrlhyEVwyDEROoDBy28PVk2fk/lSq/Pj5R75Jg34/kLYyX+F7T8kTT+Yj27U
-	 uh66nY4BmfqydinlI0RsLfNxglUVLf2ZABypH/0kZWRY6ZQA8dvhDdHtW39xi1HcLVA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798382012;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oUfbg8iMCEaP7Q+2b+k/br5tTxSX1OCBdD5oyzPnAQo=;
-	b=zaTAxsNuhMJ1uWc3OS5MtF1JXKBIBpKbA6l+CaK8qddR9YmHwKZlNHPATOIm4Hfp6bRg
-	 lGwPrG++Ks97bCSVY9coeTLu7JL44UZKCvu/dnyn5ad6HudyvTWXwdaijtq1YZstrR6V4
-	 ubOwUAxyL2/y3o0ks5iAjD9pGKxCIJCryr4JqwWMYcCOZJ5+Mci5yHHvQPan3Ara/prkx
-	 h89uxgNmWU6JoX5m9PkLSQhyWM+4f6+AsShCRL1tr5zUYpWd0yScumaR9o5NbWzDinFsA
-	 RblGsg+Ymxz4Ozybi0/VjmLAvKn0YeWh5BUHthrkJOBiSdZfB/rwFPkwEbDf1uQntRA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 028891F000D9;
-	Sun, 27 Dec 2026 14:33:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798382012;
-	bh=oUfbg8iMCEaP7Q+2b+k/br5tTxSX1OCBdD5oyzPnAQo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RD+YUk53ImTdHu9iQojLGmRZchI95GkD6leIKZ2NSl3Czft8HplAXjjvFfeYMZP3y
-	 92dW835ntinyVqzOvETC5Mcq8ElsW/ZQ2nNEMbo4eBI/DkZMZUdxUEoiZwdA1Msogl
-	 OLWXd4ckNqQT9Ot5VP6/XvL9re8bil4mjLMX+KsDqLB6iPxc8NIfux1iWk64I9/MM3
-	 iUgTI9f93MLVJ+p7R2SpnQG6d7yodmE2qN8xa780yhWWavdDBG31VFVrb9rW0RmA8G
-	 9wc4H8Xfd5YyDRit92Z4eDhDkur5LF5NYrtcOffULjeMfSItQfKZtAZZfjMXbWgZ7N
-	 i0NSZJxF5pEDg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 873FD580C2;
-	Sun, 27 Dec 2026 14:33:31 +0000 (UTC)
-From: Prateekshit Jaiswal via B4 Relay <devnull+prateekshitjaiswal73.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 20:03:27 +0530
-Subject: [PATCH] docs: kdoc: make KdocConfig.warning() a method
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=sJzcS99D;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=k0170Ws8
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Subject:Date:From; t=1798382575; bh=bO5R69E5WKDx8N2TV16D72E
+	+yPqLaEA8+OXUrFkRcMM=; b=sJzcS99DWunxLg9VDlUDWo78l9HQIABSgW8zM96WCmQQg9qZ15
+	nQSdiORUIahU23nG8eHrAKtlSjhA7qVne5Bw==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Subject:Date:From; t=1798382575; bh=bO5R69E5WKDx8N2TV16D72E
+	+yPqLaEA8+OXUrFkRcMM=; b=k0170Ws89vG9Q6DLFkKBcvdEweKzLbqwcKubXa46M3C3EQjsb7
+	ebi1Vp5qS6kyMAFqVZ6fd0Oa46/JrIegS1H03Bw3S71hPcQggzLEFWr83NXtveQltyeE+qOO32J
+	2S0m2SQU79cO+96yopUh4Rbv1HjGSjg8USM38WPnQvU3NCV3/QsA2eX6FKTpPEe1ZYfYgqkxdyj
+	6UmhSbQNiyTVi29XInRjdysmCUAFPQl5oMXStbik5ffbv1nOBva+tKMng1rF6IRTQPKK5UPNBlc
+	lPwe4teEjmV7xnqT5n2Iu6n0ioTE9fY3YrfbyyIpM/d5LNzexwKLCm32QQ4RGnTpnNw==;
+Message-Instance: m=1; h=sha256:hnkrH9+dGI3qTHqpWXBYlGcEapUkhl3WU+TINLU7
+	X7E=:0ps6M4hvScf9VlmQ2l+5RoQ81FczC9Yz2ozLdNJ+xIU=;
+DKIM2-Signature: i=1; m=1; t=1798382575; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PGpvcm9AOGJ5dGVzLm9yZz4=,PHRzYm9nZW5kQGFscGhhLmZy
+	YW5rZW4uZGU+,PGNhdGFsaW4ubWFyaW5hc0Bhcm0uY29tPg==,PG1hcmsucnV0bGFuZEBhcm0u
+	Y29tPg==,PHJvYmluLm11cnBoeUBhcm0uY29tPg==,PHBhbG1lckBkYWJiZWx0LmNvbT4=,PGFv
+	dUBlZWNzLmJlcmtlbGV5LmVkdT4=,PG1wZUBlbGxlcm1hbi5pZC5hdT4=,PGFsZXhAZ2hpdGku
+	ZnI+,PG5waWdnaW5AZ21haWwuY29tPg==,PHJpdGVzaC5saXN0QGdtYWlsLmNvbT4=,PGNobGVy
+	b3lAa2VybmVsLm9yZz4=,PGRpbmd1eWVuQGtlcm5lbC5vcmc+,PGd1b3JlbkBrZXJuZWwub3Jn
+	Pg==,PHBqd0BrZXJuZWwub3JnPg==,PHZndXB0YUBrZXJuZWwub3JnPg==,PHdpbGxAa2VybmVs
+	Lm9yZz4=,PG1hZGR5QGxpbnV4LmlibS5jb20+,PHNzaGVnZGVAbGludXguaWJtLmNvbT4=,PGxp
+	bnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=,PGxpbnV4LXJpc2N2QGxpc3Rz
+	LmluZnJhZGVhZC5vcmc+,PGxpbnV4LXNucHMtYXJjQGxpc3RzLmluZnJhZGVhZC5vcmc+,PGlv
+	bW11QGxpc3RzLmxpbnV4LmRldj4=,PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==,
+	PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PG1vbnN0ckBtb25zdHIuZXU+,PHJvYmluLmNsYXJr
+	QG9zcy5xdWFsY29tbS5jb20+,PHNjaHVzdGVyLnNpbW9uQHNpZW1lbnMtZW5lcmd5LmNvbT4=,
+	PGpyb2VkZWxAc3VzZS5kZT4=,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxp
+	bnV4LWNza3lAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5v
+	cmc+,PGxpbnV4LW1pcHNAdmdlci5rZXJuZWwub3JnPg==; s=v2-ed25519-20261206:
+	ed25519-sha256:gEHP/5qnaG/T7tlboAyMgADMsKGG7McnYBsFIzca/K3cud09KTrBBLTQNNlO
+	gAtKU3QA4ffRInHDyRf0wcjhCA==|v2-mldsa44-20261206:mldsa44:+uAdjHn2RlWzS4D8
+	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|v2-rsa-20261206:rsa-sha256:
+	DEnfck1rCs6RHx0dtxCLUjrlPUHaz6RH0tvDib7gw6KNa+2iyFmDE41+/dUUw6yrDdjnTbM+
+	3+Zakpf+9fnWNRay+2h4yPGaEbFtKcprAc6FOnXEuk3LCWRYLjCIvvxT2FcoXHoNPjBYKaC7
+	OPrAqUt/guHY2mlNUwpJPlj3Ws6IVfQe8v94uSZwkbPXH16n1iqHlFhZ8rNiv/cGoHRj6EjP
+	cK6J/m+q+yR4V4dtLzGSl45fy7cJcjsFyp7Vhxin00h3OrydL7yWUUcgLH16w9h/jrDfgUu+
+	MlIiZilDPWq5vAQ4BoQS5z048Gp5Fl8ZDCgbHgSgIaFf+vJQnv1Ptg==;
+From: Nickolay Goppen <setotau@mainlining.org>
+Date: Sun, 27 Dec 2026 17:42:50 +0300
+Subject: [PATCH 1/3] arch: export arch_dma_prep_coherent
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,134 +131,148 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-kdoc-mock-warning-v1-1-41e04d6780b4@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MMQqAMAxA0atIZgM2goJXEQdNYw1iKy2oIL27x
- fEN/7+QJKokGKoXolyaNPgCU1fA2+ydoNpioIY6Q9TjbgPjEXjHe45evUMmIy3zstpugdKdUVZ
- 9/uc45fwB3KfXbWMAAAA=
-X-Change-ID: 20261227-kdoc-mock-warning-c21e3ccbfd6b
-To: Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798382008; l=3881;
- i=prateekshitjaiswal73@gmail.com; s=20261107; h=from:subject:message-id;
- bh=CFoYNv4Np0vLQVURM0bsmJJzxxtEoTustKoGHQG0VW8=;
- b=89nkUicGxL91fr/luE+QEWx5Xxf7Fo7/ohuXbeRNFGh/AISmfJ8bSge9pc/kE2o9icBpLym0b
- sQZZnQoBxfUAZ4636TThCICp1XLbJpmy1U5l6h1jB017EN2AwZvw6oP
-X-Developer-Key: i=prateekshitjaiswal73@gmail.com; a=ed25519;
- pk=Z9QqjsqOUk3AvD5zQ8B+Kufufuvk9wEO7eT9m1nMJdo=
-X-Endpoint-Received: by B4 Relay for
- prateekshitjaiswal73@gmail.com/20261107 with auth_id=1445
-X-Original-From: Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
-Reply-To: prateekshitjaiswal73@gmail.com
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261227-qcom-iommu-dma-for-ipa2-v1-1-43b3a124f7bd@mainlining.org>
+References: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
+In-Reply-To: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
+To: Vineet Gupta <vgupta@kernel.org>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Guo Ren <guoren@kernel.org>, 
+ Michal Simek <monstr@monstr.eu>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Dinh Nguyen <dinguyen@kernel.org>, 
+ Simon Schuster <schuster.simon@siemens-energy.com>, 
+ Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Robin Murphy <robin.murphy@arm.com>, 
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Joerg Roedel <jroedel@suse.de>
+Cc: linux-snps-arc@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
+ iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ Nickolay Goppen <setotau@mainlining.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798382571; l=4108;
+ i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
+ bh=0ps6M4hvScf9VlmQ2l+5RoQ81FczC9Yz2ozLdNJ+xIU=;
+ b=bElRNtqFhEp2un7G+eODLnV2hr5lv3peUp39Qa+ga9DNBz2Euldhmp/mqBFW6Jni/lUCAkffZ
+ czAsWI2ZjEBBakmL7tnsfTIJTxjZeRdCe6Z5w6YPbotP2tVbRVeNvbM
+X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
+ pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-From: Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
+ipa.ko calls arch_dma_prep_coherent() for non-coherent DMA pages,
+but the symbol was not exported, so modpost fails for modular
+drivers, so add an export for this symbol.
 
-KdocConfig.__init__() binds self.warning to self.log.warning at
-construction time. Subclasses therefore cannot override warning(), and
-replacing self.log later does not change where config.warning() goes.
-
-MockKdocConfig ran into both. It defined warning() and swapped self.log
-for a logger with a MockLogging handler after super().__init__(), but
-config.warning() still called the original kdoc_files.py logger. Tests
-had to patch config.warning instead of reading the handler.
-
-Define warning() as a method that uses self.log at call time. Drop the
-mock's now-redundant warning(), whose docstring claimed it counted
-errors, which it never did.
-
-KernelFiles still replaces config.warning with its counting version, so
-kernel-doc and the Sphinx build behave as before.
-
-The new TestKdocConfig.test_warning fails without the fix (0 != 1).
-All 133 unit tests pass. kernel-doc -none, -rst and -Werror over 10319
-files produce identical output before and after.
-
-The problem was found with the help of an AI coding assistant
-(Claude Code); I wrote the code and have reviewed and tested the result.
-
-Fixes: eea0d807dbd4 ("docs: test_kdoc_parser: add support for dynamic test creation")
-Link: https://lore.kernel.org/r/20261114-kdoc-dup-warnings-v1-0-265f89bc3f9c@gmail.com
-Signed-off-by: Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
+Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
-This is the separate fix offered in the cover letter of the "print each
-warning once, and only for selected symbols" series (Link above).
+ arch/arc/mm/dma.c                 | 1 +
+ arch/arm64/mm/dma-mapping.c       | 1 +
+ arch/csky/mm/dma-mapping.c        | 1 +
+ arch/microblaze/mm/consistent.c   | 1 +
+ arch/mips/mm/dma-noncoherent.c    | 1 +
+ arch/nios2/mm/dma-mapping.c       | 1 +
+ arch/powerpc/mm/dma-noncoherent.c | 1 +
+ arch/riscv/mm/dma-noncoherent.c   | 1 +
+ 8 files changed, 8 insertions(+)
 
-The existing patch.object(self.config, 'warning') uses in
-test_kdoc_parser.py still work and are left alone; switching them to
-the handler can be done separately if wanted.
----
- tools/lib/python/kdoc/kdoc_files.py |  6 +++++-
- tools/unittests/test_kdoc_parser.py | 21 ++++++++++++++++-----
- 2 files changed, 21 insertions(+), 6 deletions(-)
+diff --git a/arch/arc/mm/dma.c b/arch/arc/mm/dma.c
+index 9b9adb02b4c5..c728b5b88643 100644
+--- a/arch/arc/mm/dma.c
++++ b/arch/arc/mm/dma.c
+@@ -29,6 +29,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ 	 */
+ 	dma_cache_wback_inv(page_to_phys(page), size);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+ 
+ /*
+  * Cache operations depending on function and direction argument, inspired by
+diff --git a/arch/arm64/mm/dma-mapping.c b/arch/arm64/mm/dma-mapping.c
+index 7f6f2f40dba2..e83247efc126 100644
+--- a/arch/arm64/mm/dma-mapping.c
++++ b/arch/arm64/mm/dma-mapping.c
+@@ -37,6 +37,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ 
+ 	dcache_clean_poc(start, start + size);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+ 
+ void arch_setup_dma_ops(struct device *dev, bool coherent)
+ {
+diff --git a/arch/csky/mm/dma-mapping.c b/arch/csky/mm/dma-mapping.c
+index 82447029feb4..8ae5fa4bd6f1 100644
+--- a/arch/csky/mm/dma-mapping.c
++++ b/arch/csky/mm/dma-mapping.c
+@@ -54,6 +54,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ {
+ 	cache_op(page_to_phys(page), size, dma_wbinv_set_zero_range);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+ 
+ void arch_sync_dma_for_device(phys_addr_t paddr, size_t size,
+ 		enum dma_data_direction dir)
+diff --git a/arch/microblaze/mm/consistent.c b/arch/microblaze/mm/consistent.c
+index b7ad4a98636d..bd089e036153 100644
+--- a/arch/microblaze/mm/consistent.c
++++ b/arch/microblaze/mm/consistent.c
+@@ -21,3 +21,4 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ 
+ 	flush_dcache_range(paddr, paddr + size);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+diff --git a/arch/mips/mm/dma-noncoherent.c b/arch/mips/mm/dma-noncoherent.c
+index 97b366041a6c..a7392aced268 100644
+--- a/arch/mips/mm/dma-noncoherent.c
++++ b/arch/mips/mm/dma-noncoherent.c
+@@ -127,6 +127,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ {
+ 	dma_sync_phys(page_to_phys(page), size, DMA_BIDIRECTIONAL, true);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+ 
+ #ifdef CONFIG_ARCH_HAS_SYNC_DMA_FOR_CPU
+ void arch_sync_dma_for_cpu(phys_addr_t paddr, size_t size,
+diff --git a/arch/nios2/mm/dma-mapping.c b/arch/nios2/mm/dma-mapping.c
+index fd887d5f3f9a..35c620536b74 100644
+--- a/arch/nios2/mm/dma-mapping.c
++++ b/arch/nios2/mm/dma-mapping.c
+@@ -66,6 +66,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ 
+ 	flush_dcache_range(start, start + size);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+ 
+ void *arch_dma_set_uncached(void *ptr, size_t size)
+ {
+diff --git a/arch/powerpc/mm/dma-noncoherent.c b/arch/powerpc/mm/dma-noncoherent.c
+index af2a42e47016..beb2b925304b 100644
+--- a/arch/powerpc/mm/dma-noncoherent.c
++++ b/arch/powerpc/mm/dma-noncoherent.c
+@@ -124,3 +124,4 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ {
+ 	__dma_sync_page(page_to_phys(page), size, DMA_BIDIRECTIONAL);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+diff --git a/arch/riscv/mm/dma-noncoherent.c b/arch/riscv/mm/dma-noncoherent.c
+index a1ec2d71d1c9..d5d658e51611 100644
+--- a/arch/riscv/mm/dma-noncoherent.c
++++ b/arch/riscv/mm/dma-noncoherent.c
+@@ -127,6 +127,7 @@ void arch_dma_prep_coherent(struct page *page, size_t size)
+ 
+ 	ALT_CMO_OP(FLUSH, flush_addr, size, riscv_cbom_block_size);
+ }
++EXPORT_SYMBOL_GPL(arch_dma_prep_coherent);
+ 
+ void arch_setup_dma_ops(struct device *dev, bool coherent)
+ {
 
-diff --git a/tools/lib/python/kdoc/kdoc_files.py b/tools/lib/python/kdoc/kdoc_files.py
-index ed82b6e6ab25..48f2cbed431c 100644
---- a/tools/lib/python/kdoc/kdoc_files.py
-+++ b/tools/lib/python/kdoc/kdoc_files.py
-@@ -107,7 +107,11 @@ class KdocConfig():
-         else:
-             self.log = logging.getLogger(__file__)
- 
--        self.warning = self.log.warning
-+    def warning(self, msg):
-+        """Ancillary routine to output a warning."""
-+
-+        self.log.warning(msg)
-+
- 
- class KernelFiles():
-     """
-diff --git a/tools/unittests/test_kdoc_parser.py b/tools/unittests/test_kdoc_parser.py
-index 21462a1c391b..955ade86ea1d 100755
---- a/tools/unittests/test_kdoc_parser.py
-+++ b/tools/unittests/test_kdoc_parser.py
-@@ -102,11 +102,6 @@ class MockKdocConfig(KdocConfig):
-         self.handler = MockLogging()
-         self.log.addHandler(self.handler)
- 
--    def warning(self, msg):
--        """Ancillary routine to output a warning and increment error count."""
--
--        self.log.warning(msg)
--
- #
- # Helper class to generate KdocItem and validate its contents
- #
-@@ -659,6 +654,22 @@ class TestUnusedWarnings(GenerateKdocItem):
-         self.assertEqual(len(emitted), 1)
-         self.assertIn("expecting prototype for to_user_ptr()", emitted[0])
- 
-+class TestKdocConfig(unittest.TestCase):
-+    """
-+    Test the KdocConfig class.
-+    """
-+
-+    def setUp(self):
-+        self.config = MockKdocConfig()
-+
-+    def test_warning(self):
-+        """
-+        Test that the warning method outputs a warning.
-+        """
-+        self.config.warning("test warning")
-+        self.assertEqual(len(self.config.handler.messages), 1)
-+        self.assertEqual(self.config.handler.messages[0], "test warning")
-+
- #
- # Class and logic to create dynamic tests from YAML
- #
-
----
-base-commit: a00e8c7502bc1581eaf561917d9bb0efc9658a9b
-change-id: 20261227-kdoc-mock-warning-c21e3ccbfd6b
-
-Best regards,
 -- 
-Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
-
+2.98.0
 
