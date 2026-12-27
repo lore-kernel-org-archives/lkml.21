@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798414096;
-	b=zqVgKENGPOVFHrjHmGGGiMa2xAmf9sK5Hd75WBOq/PGE9UpZ45fZih/FaaR1TFSiBE1C
-	 DEeOC3iQJ9ond+uYYl3o8/Blh1QJsH/nC4ID3PDSJe4kVPABzIU+bChF/p7GtEDCBI+s/
-	 VlvQLTj+I4mPD4TzARGZnIpEjBqltuY/OE/XlNofOI7xKvOqdsJjn6ApvE/O1WA4CkFHO
-	 j3d5y9AwZS/W948gDGpsD3k5J020ft4jFlwYA77Lvu5b3QYgb14Saq2kK/9KoAnfYA1Zw
-	 oUApcCghc3braTOkIQXiuHArt/EmSVa46Im8peZWAl9CqemhdCHHd3WsqiW6fTZ5Q+Q==
+	t=1798414101;
+	b=eKEueNX7LbFhhCF2wKc+91cIe32fZ6p4DHIxP3aybO0RP6T1SxpDFXMreEEH+Vp+IC87
+	 hT2ZC9Hq7G7KmGOIF8p9h3dvSjCEIdspVJVLUJfL0U9/IJREZYpNkXA2MKmQKOiFD3H6g
+	 36neV7DtcAP4guZ6yfsZYQ1T2Dv88q3rtUKO0Dh0tS1XoqKBvcdtLurENa9qzc0XJdz5N
+	 LAqbSANeMJYYuFyOur3MNaKUF2WJ80/OW7vtT3SxvLdqHilUovxmg0toioHcULtZzT2lT
+	 pqi/fdU63n/dlwTJ5mQpgSTzIsW2lAKF/dyFj4G8GtxZNGpEjkaBcocOZsbZXr04CWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798414096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798414101;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jOlI2IXUDQ1MIA0FACGkNEqatlELPAHEFM1X4gnesUI=;
-	b=sbf8uXFgSe02C+T5+mtZypduwixrl+4egHfB2xKH86AOc/ZEtxtE6y6e/fryWH37DRww
-	 aNcAzvSW8S6C/dfejwPfSuEnpdA7NWezsoOhmpzwigNFkBUe2By5SOGGC9B9/LZ0ovZv0
-	 xGLxKS0DfmK1h5aSkAJ/MXRy6Bo4ZgItXDBdGkyx8bYIfjJ0MR8X3zOL9pvJMpfN1C9iB
-	 KwVo0otX7H8C9n6GNYZ7zmoqGSE+0CPrLUNn+XBzo6wRvvGaJksisGgFX1pwNVR9QtWSf
-	 UHiLhr6gl+4EJODmkTLJd+wmP5a3THSa58lZTEV6L8yxTvEYxxHyyTYKgvUfUlvd+Tg==
+	bh=L5gBc858BLQyO7keoOqfZwXYzQ5SjCJUx1cATKRnOfA=;
+	b=YYVEXPE/rPM1m0ukNWLK2dRxOab04vYyHtCvh7NNRk4zGULUyy9PETfqfp5cClD2t4WZ
+	 RlwPiFrp4r9jOHL58v6pOPEN9uS8uIyeH8aNihXtyIyxeaa5Nyyb1A5OvHii4j6MIyliW
+	 fgKfSDkCKYqfRQC1I08LwuFrUrwjr9/MEfspt3PFC1sAyCkr7vfh63l5YOl8tMrlaKeMy
+	 +btfWvsNRDgcL9Z7xcB3O101fePMVUyXUgWyLIVCkWq2OUAYBc2OLDagrdKMHudsn8hRI
+	 Nm6vCL4vQAQejMvVaMNfTXyiJ6K31pSWq6km9mAeSU8dx6WdM+reHBR0tXOLLWbK9hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=layalina.io;
 	spf=pass smtp.mailfrom=layalina.io;
-	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SjxjQjj3;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XhxmXcet;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF6EC606A32D
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:28:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF6EC606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42689606A32D
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:28:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42689606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=layalina.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=layalina.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=SjxjQjj3
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so33368805e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:28:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XhxmXcet
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so34647215e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:28:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1798414094; x=1799018894; darn=vger.kernel.org;
+        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1798414100; x=1799018900; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jOlI2IXUDQ1MIA0FACGkNEqatlELPAHEFM1X4gnesUI=;
-        b=SjxjQjj37J8oxpakBE+NApOBDNT1/fMDFQxK0YkeJ0gjpij/mVLZ1v7aRDxSFm7iG0
-         E0RjQilmwoHLfQ04DHCFoV7iM/6y/mYt1KLR9hU7u27CuqIPm/UsiblPhlNMUyeIjdTo
-         bFtxYxgIgO6BL/MtAiWXokLYCXkOj6MzPGvqTCguUOUQIv1m1QbIco+N3POjQd5bktBR
-         XhEJ8X20aTJmZ37LHUFHZtXA9Z0eW476dMU0cPGqpCkmGuUQgP99Wy+u2IjvHcTMQ1ih
-         yam93+jmXXjAD01pIbasEcoHXskCoPGBrtaY/nGppRJK8Frc2kB7d0CLtxuGooGJLN9n
-         rCng==
+        bh=L5gBc858BLQyO7keoOqfZwXYzQ5SjCJUx1cATKRnOfA=;
+        b=XhxmXcetOVBVVjsm2pOtozwvAQoDcDzjR/9QSudu0q6NARGRJO1LEmj/ZyN7Yyjpcu
+         bHbiWAwNKsjKaSPp/MpImBobnCXeSEzj/RH1eV34kxIUUz7ojdnX2yyppq5mWWk50GsG
+         Rx8qp51A2SK7Dj1ktsPrJLEIBq4wsV4+7s2TJerKgPELuwHXQp4eeVfiFKazpjBmGw+z
+         CW69qEYCtUT3S86Bbr+Eytjjg5igDJ1WjEZ4avglP8j09ploqTb7fbKIa0gK1loKSR+B
+         dJJBjq9CR70wjM2sStngEI64LDh+F7m4tullHlpXwuUGnFn3h8YUzJ00cmU/gwwUnikM
+         jxfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798414094; x=1799018894;
+        d=1e100.net; s=20260707; t=1798414100; x=1799018900;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jOlI2IXUDQ1MIA0FACGkNEqatlELPAHEFM1X4gnesUI=;
-        b=1jF7d1jmABl6BQdGpy3B7QtWq21v4qm6bZA37D6/zdiF1sOEb0nb+QESjEDTVvXoZi
-         sE6ah+H07HtOr/g9rPHUdUiyYUdcAI7wY5idcPlan4eawG0pmY+i9SFZr/u8IHvjdCZa
-         jgAF2hX/QStYxkoWBqa12VbMNPM+FlbC9N7BXDCE4NEYfLNbTBdZE6tQm98cTsZ1A7Ey
-         P7IM+6g+ts7PeV4qc+E5gBH6iuK2hLthRl1cDIEAsahTr8Q7b1wwWY6gMmrcvEiN+XY+
-         EAvzD/AYHJhidYaCd3armZXc8eu7Kxyc7Z6HbCLJcW6R1sHQJe51+Pv9f45E5ocuJkpz
-         P8IQ==
-X-Forwarded-Encrypted: i=1; AL+hErHoeHk3vnT9q1XXc8DKevYazloBUbMW4aQJUwodEAXe76O11NQQ0SqUb7Os4SQAA1jLVCorO2hJgrkpoHo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHa3MR7TBxvDZ+5qpb9ay1CEByHPPNsetCtwEqKYvAp7VJ79Dwt
-	97eDO3QiL7M/M00B5XjvRWgyykvSPhzRBYNDNtR3xA8w+VDC3T5PzYBr+A6Matzr20U=
-X-Gm-Gg: AZFdTZccJDrPpXBYteAHtEdVje9El9HPiTcYGbot+FfjMlnX2jXMtju8JazJ2r+IWNa
-	MsMvcZ2vKdoOJBNKxkW7e9UtHn2PAkXuAEeVSCJzJNSugII5L5gbONtgtc904J5WAmhSilaH60+
-	yHwB82m3UgM0v493UtvBfhFMVqwTXorJ5YS7XTkjVIj/qqvf5htVoGH0NQZteYAg2hv4LDHtmLC
-	nDz+MKMKVDkilzwd/4bgfCI3OXxhyc7qSfT1kCxLm57S1SfgZtMkwVqsc8Ug2PoybyS0+CQWXl0
-	P+hEHnXdNx29LwSGM8xosp4svd2e2nLwuvO0ZgiF/jTNNZz0Qu2VOkYuwSsFDWSxMEAZSlev2ZK
-	V7I89wFDIJN7dL2xlOGY1jyn3bnYCwwx+leOOUxN+4vpOPQhuKgZxAbxCffsBUMzsoRIwARwZkY
-	/wlV3ZrCvVzFZb/u+ALjR0nGS4Lr+NkB/y8mmI+SHt9f3cbgp32p9No77Zd3unuyossZv9p+1d7
-	jbh+AkTqiJJ//eOsJLGMvQn4i3CXqWbOWPH4f6UsdQMLcN1jD1wxXdkNgmxWTizWgVHyDtth/mf
-	w3OfK9wbvZG9k441puILqH8ef1XqEIIcgbsePDTcuds=
-X-Received: by 2002:a05:600c:3150:b0:4bd:bc0a:46a7 with SMTP id 5b1f17b1804b1-4bdcf8cffebmr299055585e9.20.1798414094186;
-        Sun, 27 Dec 2026 15:28:14 -0800 (PST)
+        bh=L5gBc858BLQyO7keoOqfZwXYzQ5SjCJUx1cATKRnOfA=;
+        b=YrHe3TcSZPXDyz8a6oe4E8t75nElyQe43II8UcLR1UAHD9XS99TnUW8m1o+hZ2SHWr
+         0XKDL2G7KSmUG4kpAZWILcwZVeybzZ3KO14L5kGTpOOPFWv9WIVpNTqIaQzFGaRwtjhD
+         61/9CBM4XSofa1xS0E30wPskBCx+qYV7GBukZithlfQGm984Hf4SPSFjnT5rljhbpdv+
+         9GTLR3tmYC9ZP4HBVZz/ag5nfZ7Gqunn4uoyQyOSwt7M0pyyphZwxKpz88DoppdJqTZ+
+         QYFvzo2n0i1mXuxFRJMRMZpZ2TlIZplHL8iF3fxLR5LKfGo96PbrFGQW4bTARdRShO5l
+         eTCA==
+X-Forwarded-Encrypted: i=1; AL+hErFINGP2ZIqqONmhCpL6zwSzUR9rFpQ+4T4E2SjobJPuUz0SKHtzc0qqL1HZcFrB+8wRDEuvaYZ5EnS/Y+8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEyVLuHFgWhz9iZBu0wA1YnRx3Y0/eyg3vFd7NavvKkZhcNsoBa
+	8iBjN1pQomcRPUQHAQAEQ4ttc0+9obLas2jUFWZpto7KZoOVYG7uvAm//Eq5Rv/YEPI=
+X-Gm-Gg: AZFdTZcxnnGHb1ydNVKdlXDP1xWsJ2HVEwS0Suz7GnWeOUvah56zPO+n9utX+pWAEGH
+	+AfZt5C2WA/ku+KaGcDlLXJARuQzHUp44XxN+4C6x/V5mRg6vw/qG1E96Ozd7fauhd/BK2Jw19E
+	vUQO7MpTGM0HBO1KEPGNYAupV1XhkxYeuSt/6/fUfDSi8TilxBPWsEF/o8zt/upQxxVMawDTIje
+	UP/IHce1GpsYV0oB+9TkZLCwIp6H0mnydh8x9/YQ5EM4QvUfBV9+C37GsBkH2Y8KFetUwm22rBU
+	FRdAlVm4aY+u7uIQ2IkgX9GRFpx/W2ckA5LloMc8nWnjkvtsO3Zhfkca5VTGUEOHzxzi/3S7jsO
+	Cp61NSTIi8VYDgJ8E8eaoMxQm4DgjQYhv1W65CZxRY+4ZTtEWdLYNyHdHn65dyK1g571SVkV6s1
+	LlKE6uEhuHNSEke8f4Y/Zg4Rza7cycUEmU+UQkyffhYfYJGTD5Z/7vS+sRjzUayX3jELWt6i+kx
+	sQp6JQMOVDJAD29VS83U0rDf3FNn47x3HIhMMZSp6zNyh6+c0nHD8FNzZlEYnz/wcA4WaNeR375
+	XCiNLPyN3LmuBt/aDIRzGer/HGCFFdmWRGB3p73NT89x
+X-Received: by 2002:a05:600c:4183:b0:4bd:912e:4f43 with SMTP id 5b1f17b1804b1-4bdcce55da3mr197964125e9.4.1798414099315;
+        Sun, 27 Dec 2026 15:28:19 -0800 (PST)
 Received: from aerith ([37.38.24.173])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm33880340f8f.55.2026.12.27.15.28.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm33880340f8f.55.2026.12.27.15.28.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 15:28:13 -0800 (PST)
+        Sun, 27 Dec 2026 15:28:18 -0800 (PST)
 From: Qais Yousef <qyousef@layalina.io>
 To: Ingo Molnar <mingo@kernel.org>,
 	Peter Zijlstra <peterz@infradead.org>,
@@ -93,9 +93,9 @@ Cc: Juri Lelli <juri.lelli@redhat.com>,
 	Thomas Gleixner <tglx@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	Qais Yousef <qyousef@layalina.io>
-Subject: [PATCH v4 07/11] sched/fair: Ignore util estimation in overutilized and compute_energy()
-Date: Mon, 28 Dec 2026 02:27:16 +0300
-Message-ID: <20261227232720.37002-8-qyousef@layalina.io>
+Subject: [PATCH v4 08/11] sched/fair: perf_est: Take into account periodic tasks
+Date: Mon, 28 Dec 2026 02:27:17 +0300
+Message-ID: <20261227232720.37002-9-qyousef@layalina.io>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261227232720.37002-1-qyousef@layalina.io>
 References: <20261227232720.37002-1-qyousef@layalina.io>
@@ -110,136 +110,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Util estimation like util_est and perf_est can tend to over estimate the
-running time of the task to help give them the right performance. This
-is great for task placement in HMP systems and frequency selection in
-schedutil. But for deciding overutilized and how busy the task have been
-in compute_energy() this over estimation can lead to wrong results.
+The new faster rampup is great for performance. But terrible for power.
+We want the faster rampup to be only applied for tasks that are
+transitioning from one periodic/steady state to another periodic/steady
+state. But if they are stably periodic, then the faster rampup doesn't
+make sense as util_avg describes their computational demand accurately
+and we can rely on that to make accurate decision. And preserve the
+power savings from being exact with the resources we give to this task
+(ie: smaller DVFS headroom).
 
-Add new est arg to cpu_util() to allow skipping those estimation signals
-in cases where we need the pure util_avg like overutilized and
-eenv_pd_busy_time() which is used by compute_energy();
+We detect periodic tasks based on util_avg across util_perf_update()
+calls. If it is rising, then the task is going through a transition.
 
-Suggested-by: Vincent Guittot <vincent.guittot@linaro.org>
+We rely on util_avg being stable for periodic tasks with very little
+variations around one stable point.
+
+We also make sure that if perf_est is decaying, increases in util_avg
+wouldn't trigger a 'burst' to inflate perf_est further.
+
 Signed-off-by: Qais Yousef <qyousef@layalina.io>
 ---
- kernel/sched/fair.c | 26 ++++++++++++++++----------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ include/linux/sched.h |  2 ++
+ kernel/sched/core.c   |  2 ++
+ kernel/sched/fair.c   | 19 +++++++++++++++++++
+ 3 files changed, 23 insertions(+)
 
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index b41b1413e52f3..2b1f678079b4a 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -934,6 +934,8 @@ struct task_struct {
+ 	struct uclamp_se		uclamp[UCLAMP_CNT];
+ #endif
+ 
++	unsigned long			util_avg_dequeued;
++
+ 	struct sched_statistics         stats;
+ 
+ #ifdef CONFIG_PREEMPT_NOTIFIERS
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 5f82f08623149..eaed6777a5f3e 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -4692,6 +4692,8 @@ static void __sched_fork(u64 clone_flags, struct task_struct *p)
+ #endif
+ #endif
+ 
++	p->util_avg_dequeued		= 0;
++
+ #ifdef CONFIG_SCHEDSTATS
+ 	/* Even if schedstat is disabled, there should not be garbage */
+ 	memset(&p->stats, 0, sizeof(p->stats));
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 40c090f4eb5bb..3f4b8461a9882 100644
+index 3f4b8461a9882..fc34cddb80084 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -8218,17 +8218,22 @@ static inline void hrtick_update(struct rq *rq)
+@@ -6207,6 +6207,11 @@ static inline unsigned long task_util(struct task_struct *p)
+ 	return READ_ONCE(p->se.avg.util_avg);
  }
- #endif /* !CONFIG_SCHED_HRTICK */
  
-+static unsigned long
-+cpu_util(int cpu, struct task_struct *p, int dst_cpu, int boost, bool est);
++static inline unsigned long task_util_dequeued(struct task_struct *p)
++{
++	return READ_ONCE(p->util_avg_dequeued);
++}
 +
- static inline bool cpu_overutilized(int cpu)
+ static inline unsigned long _task_util_est(struct task_struct *p)
  {
- 	unsigned long rq_util_max;
-+	unsigned long util;
- 
- 	if (!sched_energy_enabled())
- 		return false;
- 
- 	rq_util_max = uclamp_rq_get(cpu_rq(cpu), UCLAMP_MAX);
-+	util = cpu_util(cpu, NULL, -1, 0, false);
- 
- 	/* Return true only if the utilization doesn't fit CPU's capacity */
--	return !util_fits_cpu(cpu_util_cfs(cpu), 0, rq_util_max, cpu);
-+	return !util_fits_cpu(util, 0, rq_util_max, cpu);
+ 	return READ_ONCE(p->se.avg.util_est) & ~UTIL_AVG_UNCHANGED;
+@@ -6284,6 +6289,7 @@ static inline void util_perf_dequeue(struct cfs_rq *cfs_rq,
+ 	trace_sched_perf_est_cfs_tp(cfs_rq);
  }
  
++static inline unsigned long task_util_dequeued(struct task_struct *p);
  /*
-@@ -9515,6 +9520,7 @@ static int select_idle_sibling(struct task_struct *p, int prev, int target)
-  * @p: task for which the CPU utilization should be predicted or NULL
-  * @dst_cpu: CPU @p migrates to, -1 if @p moves from @cpu or @p == NULL
-  * @boost: 1 to enable boosting, otherwise 0
-+ * @est: true to include util_est and perf_est, false to ignore them
-  *
-  * The unit of the return value must be the same as the one of CPU capacity
-  * so that CPU utilization can be compared with CPU capacity.
-@@ -9551,7 +9557,7 @@ static int select_idle_sibling(struct task_struct *p, int prev, int target)
-  * Return: (Boosted) (estimated) utilization for the specified CPU.
-  */
- static unsigned long
--cpu_util(int cpu, struct task_struct *p, int dst_cpu, int boost)
-+cpu_util(int cpu, struct task_struct *p, int dst_cpu, int boost, bool est)
- {
- 	bool add_task = p && task_cpu(p) != cpu && dst_cpu == cpu;
- 	bool sub_task = p && task_cpu(p) == cpu && dst_cpu != cpu;
-@@ -9580,7 +9586,7 @@ cpu_util(int cpu, struct task_struct *p, int dst_cpu, int boost)
- 		util = max(util, runnable);
+  * Update perf_est for a running task ignoring utilization invariance so that
+  * if the task suddenly becomes busy it will rampup quickly to settle down to
+@@ -6325,10 +6331,23 @@ static inline void util_perf_update(struct cfs_rq *cfs_rq,
+ 		WRITE_ONCE(se->avg.perf_est, perf);
+ 		se->delta_exec = 0;
+ 
++		/*
++		 * Record max(util, perf) rather than raw task_util(p) so that
++		 * when perf_est or util_est is still decaying from a prior
++		 * burst while task_util(p) has dropped, small jitter on the
++		 * next activation cannot re-trigger util_perf_update() and
++		 * re-inflate the decaying estimate upward.
++		 */
++		p->util_avg_dequeued = max(util, perf);
++
+ 		trace_sched_perf_est_se_tp(se);
+ 		return;
  	}
  
--	if (sched_feat(UTIL_EST)) {
-+	if (est && sched_feat(UTIL_EST)) {
- 		unsigned long util_est = READ_ONCE(cfs_rq->avg.util_est);
- 		unsigned long perf_est = READ_ONCE(cfs_rq->avg.perf_est);
- 
-@@ -9626,12 +9632,12 @@ cpu_util(int cpu, struct task_struct *p, int dst_cpu, int boost)
- 
- unsigned long cpu_util_cfs(int cpu)
- {
--	return cpu_util(cpu, NULL, -1, 0);
-+	return cpu_util(cpu, NULL, -1, 0, true);
- }
- 
- unsigned long cpu_util_cfs_boost(int cpu)
- {
--	return cpu_util(cpu, NULL, -1, 1);
-+	return cpu_util(cpu, NULL, -1, 1, true);
- }
- 
- /*
-@@ -9653,7 +9659,7 @@ static unsigned long cpu_util_without(int cpu, struct task_struct *p)
- 	if (cpu != task_cpu(p) || !READ_ONCE(p->se.avg.last_update_time))
- 		p = NULL;
- 
--	return cpu_util(cpu, p, -1, 0);
-+	return cpu_util(cpu, p, -1, 0, true);
- }
- 
- /*
-@@ -9786,7 +9792,7 @@ static inline void eenv_task_busy_time(struct energy_env *eenv,
- 	if (unlikely(irq >= max_cap))
- 		busy_time = max_cap;
- 	else
--		busy_time = scale_irq_capacity(task_util_est(p), irq, max_cap);
-+		busy_time = scale_irq_capacity(task_util(p), irq, max_cap);
- 
- 	eenv->task_busy_time = busy_time;
- }
-@@ -9820,7 +9826,7 @@ static inline void eenv_pd_busy_time(struct energy_env *eenv,
- 	int cpu;
- 
- 	for_each_cpu(cpu, pd_cpus) {
--		unsigned long util = cpu_util(cpu, p, -1, 0);
-+		unsigned long util = cpu_util(cpu, p, -1, 0, false);
- 
- 		busy_time += effective_cpu_util(cpu, util, NULL, NULL);
- 	}
-@@ -9844,7 +9850,7 @@ eenv_pd_max_util(struct energy_env *eenv, struct cpumask *pd_cpus,
- 
- 	for_each_cpu(cpu, pd_cpus) {
- 		struct task_struct *tsk = (cpu == dst_cpu) ? p : NULL;
--		unsigned long util = cpu_util(cpu, p, dst_cpu, 1);
-+		unsigned long util = cpu_util(cpu, p, dst_cpu, 1, true);
- 		unsigned long eff_util, min, max;
- 
- 		/*
-@@ -10006,7 +10012,7 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
- 			if (!cpumask_test_cpu(cpu, p->cpus_ptr))
- 				continue;
- 
--			util = cpu_util(cpu, p, cpu, 0);
-+			util = cpu_util(cpu, p, cpu, 0, true);
- 			cpu_cap = capacity_of(cpu);
- 
- 			/*
++	if (task_util(p) <= task_util_dequeued(p) ||
++	    task_util(p) - task_util_dequeued(p) <= UTIL_EST_MARGIN)
++		return;
++
+ 	delta = se->delta_exec / 1024; /* PELT 1ms = 1024us */
+ 	base = max(prev_perf, _task_util_est(p));
+ 	perf = approximate_util_avg(base, delta);
 -- 
 2.53.0
 
