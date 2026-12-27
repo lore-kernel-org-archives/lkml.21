@@ -1,94 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798391203;
-	b=0m/U/DOEYn+Nh/szmX9AQtuRa29Y+eoO87IKtphDLytTOiyUM047tBgF2oYv58XQqjmo
-	 OkzGpXFLLBHVc6/hJngtM9qgf5+4Wkst9122r+WH0udsryDAtp92NlnVtG6fPBdl+xPtg
-	 ADfZXjKdGvBidHYc2YcPp/CgpfdAbLY1HDZMsXr/xmUsL/PyALLtoZrkgr2ybory1hKOD
-	 TsjBPVHmM3t+CGAK1b/H6bBCMTxnA8BM0Tq1puX3iBtVMahQ5B7LvTvU+QaZ1gpCgyNh7
-	 y6X3IW4j/tpepPUt+qGmDG9MIqwTkQ7XLXei8APiJrijVk+zYG6iknhw2hrfpbJ1xrg==
+	t=1798391502;
+	b=Wt26PA6clhVN+She2gk6vZ/AV6aFjuOfEi5VpX3etDLEOoQCSkNsj8xjWpqw4lPjUAk9
+	 Js5rKm+pHI2D+Wtm70QCV/cbzvAflzoYFqfthbef/4jV9G5I+WL9UcfG4RmERxSOYy2+X
+	 wivQzLxAWjfBLDWnIAC/WtOt7cMEJhQ7w0iz3azn2qn/NQ5fcvnYmmo5sV0FA3Ij5utZn
+	 8blDD8HNOV4IEpQpycThWptg67mGdTlmQP+PPHz91pKtfRMz/0MGvlqgbU26TKCyLHRS6
+	 Os6KAoddUZPRP1hJOystGPlysX58hePpmjavm2N1yUHBDd148QQaSQpWGyHcTR3hEOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798391203;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GqbXOIja7WimaN3BF/pkysILc6DbcjcrIFdjR8Uo/r0=;
-	b=GN4h/YQ2UKrs6l1W0RR9y0GPQcoCeHaRB2KLI0Jd55S1QzAOAMVL/A58VCzNVIO0t0ES
-	 7R1WzetWVFqsJsNOOI9zMkYWETdF/6KB9sOVfFSh8LF6Z0kMbPmIG7gOoTKqZW0YMa//j
-	 qFhun0cxVL4fIH+c9ga50Zb7Du1P/st9lSTclCC/OUThbppKIe7/zYg8n+PWM7mfrnV+G
-	 At6XR9naguCJe5A9sOkTzhfRTG0Hzai0t8uSyrELFxWAoX5wlOM9GOiUyF4DSu4dfOz6d
-	 ERj1S4/k1uZLjOoDOkrV0ehTHXPe+fjQWZNeksjo7VAj/EAsWTOUoydsqvbk4qR+lAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798391502;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=JbpaeOn1zpGGHgEOphctOLQozHmi4baCugJazswdan0=;
+	b=eEWZH/ajtfkWXTDSG07dblXgs2IF7Fd304THV1RjsRJZ43IhHyT0tRrJvGJ2gv7dLVdP
+	 f3xZMD+kDo2yV0tsQfDcmc2bLYnaY8FM9mJyTjuE+6ziJ9QxmO5uWRWMZqw6CiPHovixV
+	 Mq/kTJ/uFlAp5suBEqNqKCzFrdfyRgLL1txSCc5l0DhyJunVH9MCfaixsrWmdacilWVBe
+	 jLyZvUmle1QTyUtBpW6SRUgU8WLC031RfdFE9EfGKAfWHKKcIslQQNRFQvdG4mJ9qoRs4
+	 kVAtrrLkkDMFNaM3ukM5ITZ/yN6Rp95SIkKSCOT3mDQ0m1H7H8XRDxemJMbVD3Am6eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UStVa1R6;
-	arc=none smtp.remote-ip=74.125.225.137
-Received: from mail-wm2-f9.google.com (mail-wm2-f9.google.com [74.125.225.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUqa+jx3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A15606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45A15606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 549F8606A31A;
+	Sun, 27 Dec 2026 17:11:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UStVa1R6
-Received: by mail-wm2-f9.google.com with SMTP id 5b1f17b1804b1-4bf2c07f124so6986905e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:06:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798391202; x=1798996002; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GqbXOIja7WimaN3BF/pkysILc6DbcjcrIFdjR8Uo/r0=;
-        b=UStVa1R6jhqUL4L0TqLdeG0qlJRDipxJkiJVsQgGPmHsAzMohM9xPvI13++Zraknzl
-         +p6IXYd3udm339awGiQsr22wxZDbyl1jZ0OVFdcQu6Ccn7oNrxZpFRu2n9e1Tn7PCmL1
-         f3MW4W5pnRhSaewjhcczQVgTWHueCbwjE6KTK8lOwIJ+M8gLtgwlskRnNLiR6lnRnwaZ
-         BRNqSPo3C67Q5n05NVnrCI23ZjDD9Niflaav3v2RS3d9NNmHirpxMncvK8eZVTDhYGCj
-         KrPSZktlMsdciGsYKSqDBqT8n+mArXR0AxiXpuJbNG2CPaS4UUBm3uCV0XvQS7r+Ekh/
-         2WOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798391202; x=1798996002;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GqbXOIja7WimaN3BF/pkysILc6DbcjcrIFdjR8Uo/r0=;
-        b=Xh7XinnDAur/a2jQIDQ4U5kZWiR5PGcM9ECNxh5uicr7p00kUaKJ4u45lUkQ4pV3Gp
-         +VRbcUctaxoh3D7p6iJ1k/ycxVG1uTsxrd/sgHkPNbfCM5GkkMYZVk98DqRF2da48+Qw
-         xgpEtNQPxZXS20xddCK0ZS4AV5AL5qptY0qCHjVo+BA2zpIhOuCa0kWKo4VU15LEufqs
-         PqfKyQEh90ZnTGmFgBj7XGygx70l/mwavgTRD9gtRYoAQ3MYPDkfBfA1C5OvT71PEXrp
-         vErJhd0K+gcUtDbqtEdtc0EUM+DQbQPslvm31B9Y1JwaH7qM8Bq89zXXx13V+MsrloSi
-         SsLg==
-X-Forwarded-Encrypted: i=1; AL+hErEUGBGiB6GSQ+QQBt45AAWTRqkc1KHAiNpg+vjSvc5sUa1LcENAEA/DFs/uDrvkGHW4OMKGxqgQGDRTnic=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXQ4g3jhmv/7eTve1TfnuzG+2p2mONu1xcT3NjUl/A4pETTZz1
-	aq6RPLu6hl8voaksEcCRAKulo/ftrz2KS4bq4FOxCdMcbCR4TJopaNJCU189xaJkYzuv4w==
-X-Gm-Gg: AZFdTZcUi1zMt0sTCxtuGUJ7dnXwS7U+Pah3iznmODQgqVSLdKPn8y+XAIYI9mSwd+P
-	jamTnBL/Co5vGPIVKZr9ZtxAaX2y9p7NBkA8Er3iZ34j7CT2/zC+ZF+te8Uq7a3ThgGN/RarpXF
-	MstnRgmvMVHJIASwbEFhHmybuOJlZ6mydV0XVbOB3FpGXxYfFO3tWffH5XDeWkvxryigISqSpx0
-	6Ww8aG0MHCwkqqhf31r1DXrp8AVsVtscdjoNJ26rckcJCd59XzBb79vXoh3DEyQU3Ct1V+wR0BT
-	xC8VQEYcjPXjMiCgStcWQyNHjX5hpEeaqRv4+S93AkgdKg9WgyjhRL9/91KX/EutVKdJQG7EEb8
-	y1k/d5Ayx/CsMxFUssOZzzvgmlOSlA0KbHPAYFq626VdWiF88FVB6PrWbqpWM2KokXcPB5UKhLa
-	gTym5ig/W+/5bxYn6GLltNt8NT+NcLYa301SzhCdDbwGYLR1YPm5rBZlTXxrmKOMTKRTyBfXZdu
-	OBYv1MSLQ4GIyjE9+9P+GrJD7PPUXkwC0WTzcmNkBEPuSNH8KXE0C06LRyftDCJQxa1iMth7WSH
-	xvewEwdTBqMzy/nbwBctkVFptmPTJd9jJ/XKI0NHznYoMBioHw07fXHhIBQITqlmEUfZtTs5g+o
-	Oz70ghgQQVWkdSF5Mbsfr94Yuzc7F4SUqs4k=
-X-Received: by 2002:a05:6000:29da:b0:4ac:4592:19ab with SMTP id ffacd0b85a97d-4effbcc91b6mr19629882f8f.18.1798391201482;
-        Sun, 27 Dec 2026 09:06:41 -0800 (PST)
-Received: from lenovo-5-pro ([188.25.171.11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm54788123f8f.44.2026.12.27.09.06.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 09:06:41 -0800 (PST)
-From: Alexander Grec <alex092lap@gmail.com>
-To: heikki.krogerus@linux.intel.com,
-	gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alexander Grec <alex092lap@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] usb: typec: ucsi: acpi: Add quirk for Lenovo Legion 5 Pro 16IAH7H
-Date: Sun, 27 Dec 2026 19:06:38 +0200
-Message-ID: <20261227170638.2888458-1-alex092lap@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUqa+jx3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 423921F000D9;
+	Sun, 27 Dec 2026 17:11:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798391501;
+	bh=JbpaeOn1zpGGHgEOphctOLQozHmi4baCugJazswdan0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PUqa+jx3TyPFoO6N3Ao1+l41P5NkaYMWf/+VlWZepfK77IKBXVsu90/AU3Le2rpaH
+	 OStwcwPrsG9TZG8ZOBJwHTXN2HKqqeHs1SBL89oslTHX1WSx5D3vJKpDCUcewnCgP2
+	 Cfyam/r8WOARso42B8qfdp/mRtrWnPwR7oRLjdpKBcffPZaJ3Tq35VTANthhV712Mi
+	 Mhhy1aSfrGIVTPlshYt0hYVOYcBoR5bIpzVP1xzrFsppkBHnLu5ZlMrBmobaZz7DWz
+	 m50suuiBgcQqvZA1GhlMvdJQ1J5UnqVP8TsqgT8RDWoPh0ux6G8Q8NNV1Zbrg6zOCL
+	 63UrdtjrdnLOQ==
+Subject: Re: [PATCH] net/smc: update link references in smc_cdc_msg_validate()
+From: netdev-bot+sashiko@kernel.org
+To: zhuzhuzhuzai@gmail.com
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
+ sidraya@linux.ibm.com, mjambigi@linux.ibm.com, linux-rdma@vger.kernel.org,
+ linux-s390@vger.kernel.org, tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kuba@kernel.org
+Date: Sun, 27 Dec 2026 17:11:40 +0000
+Message-ID: <179839150078.179043.14658033507774865005@kernel.org>
+In-Reply-To: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
+References: <20261223170145.74857-1-zhuruofan.zrf@alibaba-inc.com>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,70 +63,289 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On the Lenovo Legion 5 Pro 16IAH7H (82RF, BIOS J2CN61WW) the read
-function of the UCSI _DSM copies only MESSAGE_IN and CCI from the
-embedded controller to the mailbox. Nothing in the ACPI tables writes the
-VERSION field, so it reads zero, ucsi_register() returns -ENODEV and none
-of the three Type-C ports is registered.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-Reuse the zero version workaround of the Acer Nitro ANV15-41, which
-assumes UCSI 1.2. With it all three ports register, and the port with a
-USB PD charger reports the partner and a contract of 3.25 A. The firmware
-does not support GET_PDOS, so the voltages stay unknown.
+Critical: 2 · High: 1 · Medium: 1 · Low: 1
 
-Match the product name, because the board name LNVNB161216 does not look
-specific to this model.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Tested on this laptop with a 7.3.9 distribution kernel and the ucsi_acpi
-module of v7.3.9 with this change: unplugging and replugging the charger
-is reported, and a phone in each of the other two ports gets a USB PD
-contract and enumerates. Suspend and resume were not tested.
+- [Critical] smc_cdc_msg_validate() now drops conn->lnk's reference and
+  connection count without checking that the connection still owns them.
+- [Critical] The new smc_switch_link_and_count() call in
+  smc_cdc_msg_validate() can run on a connection that is still being set…
+- [High] net/smc: smc_cdc_msg_validate() switches conn->lnk to
+  inactive/deleting link
+- [Medium] The commit message says conn->lnk is overwritten "when a stale
+  CDC sequence number is received".
+- [Low] The commit fixes a link reference and connection count imbalance
+  in smc_cdc_msg_validate() that it says leads to a use of a freed link.
 
-Found, written and tested with an AI coding assistant (Claude), which read
-the ACPI tables with iasl.
+--
 
-Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
-Cc: stable@vger.kernel.org
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Signed-off-by: Alexander Grec <alex092lap@gmail.com>
----
+net/smc: update link references in smc_cdc_msg_validate()
 
-Notes:
-    This uses ucsi_acer_ops, which the pending series "Zero version quirk for Lenovo
-    ThinkPad T14 Gen 2a" renames to ucsi_zero_version_ops. I can resend after it is
-    applied.
-    
-    Seen once: when the phone was plugged into port 2, GET_CONNECTOR_STATUS for port 1
-    changed the power direction to source, although the charger there still ran the
-    laptop. It stayed like that until the charger was replugged. The ACPI adapter kept
-    the right state. The value comes from the firmware's reply.
+This commit replaces the direct conn->lnk assignment in
+smc_cdc_msg_validate() with smc_switch_link_and_count() under send_lock, so
+that the old link's reference and connection count are dropped and the new
+link's are taken.
 
- drivers/usb/typec/ucsi/ucsi_acpi.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> smc_cdc_msg_validate() overwrites conn->lnk directly when a stale CDC
+> sequence number is received.  This bypasses the per-link connection
+> count and link reference held by the connection, so the link can be
+> freed while conn->lnk still points to it and QP completion then
+> dereferences the freed link.
 
-diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-index e685b65d06ab..2070375b8cff 100644
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -271,6 +271,14 @@ static const struct dmi_system_id ucsi_acpi_quirks[] = {
- 		},
- 		.driver_data = (void *)&ucsi_hp_ops,
- 	},
-+	{
-+		/* Lenovo Legion 5 Pro 16IAH7H */
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "82RF"),
-+		},
-+		.driver_data = (void *)&ucsi_acer_ops,
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "LG Electronics"),
+[Severity: Medium]
+Is "stale" the right description of the trigger here? The branch in
+smc_cdc_msg_validate() looks like it handles the opposite case:
 
-base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
+net/smc/smc_cdc.c:smc_cdc_msg_validate() {
+	...
+	diff = conn->local_rx_ctrl.seqno - recv_seq;
+	if (diff < 0) { /* diff larger than 0x7fff */
+		/* drop connection */
+	...
+}
+
+This is taken when the received sequence number is ahead of
+conn->local_rx_ctrl.seqno, which means CDC messages were lost. With an older
+sequence number diff is positive and the function does nothing.
+
+The sender side matches this reading, as smcr_cdc_msg_send_validation() puts
+its last completed transmit, conn->tx_cdc_seq_fin, into the message.
+
+The function is also only reached from smc_cdc_rx_handler() when
+cdc->prod_flags.failover_validation is set. Old sequence numbers in ordinary
+CDC messages are dropped there by smc_cdc_before() without changing
+conn->lnk.
+
+Could the commit message describe the lost message case and mention the
+failover_validation condition?
+
+> Signed-off-by: Ruofan Zhu <zhuruofan.zrf@alibaba-inc.com>
+
+[Severity: Low]
+Should this have a Fixes: tag? The commit message describes a use of a freed
+link, but does not say when the problem was introduced.
+
+The best candidate appears to be:
+
+Fixes: 20c9398d3309 ("net/smc: Resolve the race between SMC-R link access and clear")
+
+That commit added the link reference handling in smc_switch_link_and_count()
+and the matching smcr_link_put(conn->lnk) in smc_conn_free(), but did not
+convert the assignment in smc_cdc_msg_validate().
+
+The separate conn_cnt imbalance looks older, from commit 07d51580ff65
+("net/smc: Add connection counters for links").
+
+> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> index 32d6d03df3214..bb389dad3c25e 100644
+> --- a/net/smc/smc_cdc.c
+> +++ b/net/smc/smc_cdc.c
+> @@ -319,7 +319,8 @@ static void smc_cdc_msg_validate(struct smc_sock *smc, struct smc_cdc_msg *cdc,
+>  		conn->out_of_sync = 1;	/* prevent any further receives */
+>  		spin_lock_bh(&conn->send_lock);
+>  		conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
+> -		conn->lnk = link;
+> +		if (conn->lnk != link)
+> +			smc_switch_link_and_count(conn, link);
+
+[Severity: High]
+Can this move the connection onto a link that is already being taken
+down?
+
+smc_switch_conns() only picks a target that passes smc_link_active(),
+holds it with smc_wr_tx_link_hold(), and skips sockets in SMC_INIT. Here
+the target is whichever link the message arrived on, and none of that is
+checked.
+
+When a link is deleted, the server marks it inactive, moves its
+connections away, and then waits for the peer before clearing it:
+
+net/smc/smc_llc.c:smc_llc_process_srv_delete_link() {
+	...
+	if (smc_link_downing(&lnk_del->state)) {
+		if (smc_switch_conns(lgr, lnk_del, false))
+			smc_wr_tx_wait_no_pending_sends(lnk_del);
+	}
+	...
+	qentry2 = smc_llc_wait(lgr, lnk, SMC_LLC_WAIT_TIME,
+			       SMC_LLC_DELETE_LINK);
+	...
+	smcr_link_clear(lnk_del, true);
+	...
+}
+
+The QP of lnk_del can still receive during that wait, so a peer can send
+a failover_validation message on it and have conn->lnk switched back to
+lnk_del. smcr_link_down() also has a window between smc_switch_conns()
+and smcr_link_clear().
+
+For an SMC_ACTIVE socket, the connection now takes a reference on
+lnk_del. The abort work does not release it, because
+smc_close_active_abort() moves the socket to SMC_CLOSED without calling
+smc_conn_free(). The smcr_link_put() in smcr_link_clear() then cannot
+drop the last reference, and __smcr_link_clear() is delayed until the
+application closes the socket.
+
+Until then the link slot cannot be reused, the WR buffers stay
+allocated, and smcibdev->lnk_cnt stays raised, which blocks removal of
+the IB device. This part is new with this change, as the old code only
+stored the pointer.
+
+For a socket still in SMC_INIT, can this also lead to a NULL pointer
+dereference? smc_close_active_abort() does nothing in that state, and
+smc_listen_work() goes on to send the accept message without checking
+conn->killed or conn->out_of_sync:
+
+net/smc/smc_clc.c:smcr_clc_prep_confirm_accept() {
+	...
+	hton24(clc->r0.qpn, link->roce_qp->qp_num);
+	clc->r0.rmb_rkey =
+		htonl(conn->rmb_desc->mr[link->link_idx]->rkey);
+	...
+}
+
+smc_ib_destroy_queue_pair() sets roce_qp to NULL when the link is
+cleared, and smcr_lgr_reg_rmbs() skips links that are not active, so the
+mr[] entry for lnk_del can be NULL as well. The old assignment could
+already cause this one, but the new code leaves it open.
+
+Should the switch be skipped when the link is not active or the socket
+is in SMC_INIT, while still setting out_of_sync and queueing abort_work?
+A plain smc_link_active() check could still race with the link going
+down right after it, so what would keep the link from being cleared
+between the check and the switch?
+
+[Severity: Critical]
+Can this put the old link a second time if it races with smc_conn_free()?
+
+smc_cdc_rx_handler() drops lgr->conns_lock before calling
+smc_cdc_msg_validate(). The sock_hold() keeps the smc_sock alive, but it does
+not protect the connection's link reference.
+
+smc_conn_free() drops that same reference without taking conn->send_lock, and
+it leaves conn->lnk set:
+
+net/smc/smc_core.c:smc_conn_free() {
+	...
+	smc_lgr_unregister_conn(conn);
+	...
+lgr_put:
+	if (!lgr->is_smcd)
+		smcr_link_put(conn->lnk); /* link_hold in smc_conn_create() */
+	...
+}
+
+With conn->lnk pointing to link A and the message arriving on link B, this
+sequence looks possible:
+
+CPU1 (RX tasklet)
+smc_cdc_rx_handler()
+    conn = smc_lgr_find_conn()
+    sock_hold(&smc->sk)
+    read_unlock_bh(&lgr->conns_lock)
+
+CPU0 (close)
+smc_conn_free()
+    smc_lgr_unregister_conn()
+        atomic_dec(&A->conn_cnt)
+    smcr_link_put(A)
+
+CPU1
+smc_cdc_msg_validate()
+    smc_switch_link_and_count(conn, B)
+        atomic_dec(&A->conn_cnt)    <- second decrement
+        smcr_link_put(A)            <- second put
+        smcr_link_hold(B)           <- not released later
+
+The extra put consumes a reference owned by another connection or by the link
+itself. If the refcount of A then reaches zero early, smcr_link_put() calls
+__smcr_link_clear() directly.
+
+That frees the WR buffers and zeroes the link, without the QP error
+transition, drain and destroy that smcr_link_clear() does first. Could the
+device or other connections then use freed memory?
+
+The reference on B also looks leaked, because later smc_conn_free() calls
+return early on conn->freed.
+
+The peer chooses the token, the failover_validation flag, the sequence number
+and the link used for the message. Can a misbehaving peer hit this window by
+sending such messages while the connection is closing?
+
+The old code only stored a pointer here, so the second put is new with this
+change.
+
+Would it work to do the switch while still holding conns_lock from the
+lookup, after checking that the connection is still registered?
+smc_lgr_unregister_conn() needs that lock for writing before the final put, so
+smc_conn_free() would then see the updated conn->lnk.
+
+[Severity: Critical]
+What happens if this runs on a connection that is still being set up?
+
+A new connection has local_rx_ctrl.seqno == 0, so a failover_validation
+message with a small positive sequence number gives diff < 0. If it arrives on
+a link other than conn->lnk, the switch is done.
+
+In smc_conn_create(), the connection becomes visible in lgr->conns_all before
+its link reference is taken:
+
+net/smc/smc_core.c:smc_conn_create() {
+	...
+	rc = smc_lgr_register_conn(conn, false);
+	write_unlock_bh(&lgr->conns_lock);
+	...
+	if (!conn->lgr->is_smcd)
+		smcr_link_hold(conn->lnk); /* link_put in smc_conn_free() */
+	...
+}
+
+In that window, can smc_switch_link_and_count() put a reference on the old
+link that this connection never took? The later smcr_link_hold() would then
+add a second reference on the new link, with only one of them released.
+
+On the client side, smc_connect_rdma() switches the link of an already
+registered connection without taking send_lock:
+
+net/smc/af_smc.c:smc_connect_rdma() {
+	...
+	smc_switch_link_and_count(&smc->conn, link);
+	...
+}
+
+Can both callers read the same old conn->lnk and put it twice?
+
+There may also be a NULL dereference on the server. If an SMC-R v2 attempt
+fails and v1 is retried with the same smc_sock, smcr_lgr_conn_assign_link()
+temporarily sets conn->lnk to NULL. Would a validation still in flight from
+the first registration then dereference NULL in smc_switch_link_and_count()?
+
+A conforming peer would not send this message during setup. However, the
+tokens come from the incrementing nexttoken counter in
+smc_lgr_register_conn(), so a misbehaving peer could predict them.
+
+smc_switch_conns() already skips connections in this state:
+
+net/smc/smc_core.c:smc_switch_conns() {
+	...
+	/* conn->lnk not yet set in SMC_INIT state */
+	if (smc->sk.sk_state == SMC_INIT)
+		continue;
+	...
+}
+
+Should smc_cdc_msg_validate() have a similar check? Another option might be to
+take the link reference before the connection is published, and to switch
+links under send_lock in the setup path.
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223170145.74857-1-zhuruofan.zrf%40alibaba-inc.com
