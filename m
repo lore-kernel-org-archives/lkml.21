@@ -1,63 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.120
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798397638;
-	b=PuDqauZ1Yqq9H2QAB2cnsksgmvectUYfhD0b8wktowLCFzfyTi0jmWPRUxkp8o2aCclw
-	 2xeeI5QL+QERWrzgTWA01AOj5b1IvPJ6g4ZfuyIH2xmHnDjg24jpx5JTP+RIpSXCxwZgG
-	 ntjiub1tDjj5RVMUrNIKVFQ+sjxX/l0nWEzZsOsauRwpqDeWyxmbhTPvXBdhZNSW6FNbj
-	 imltVK1kcjkx8RRHpuxI//II0MCuO0azGjOalsNpJeDkU4BNInjoOcYL9I92ch60q5xSE
-	 jwvGSy9u5/80alqb3VFNXIOvq29FYQucSSLWdnhOx3icKTaZbaOm0r4xIG7jVv2Uifg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798397638;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=cs3RjDJKMQMIr1Rr5IrbZp0v5PbVYgN6bRg0yBcHMU0=;
-	b=Qbz00sfVs9msDly2Qs7ybRK4PeinguJfS9E/UgcpCEaXIG3zjrMqfFpezi8fx1bkbZq0
-	 Y1UaK/UiCHoSjY5d3iGmR5YkXowKUXACkVPJ6lGkcI6jVZNPWwGS83MDC+Su+4PaFoETd
-	 QvqOaQ/kKx/bI3LbPg+fgvJP3c1HpSa2DTxHzGXsbcLS6M3it7tUNZEqQCmUCXDggXJfC
-	 gvQScZEa1PwW1GcYU3wC7fDpbu+OCuVy/OVu0aHcjPTx3mmgKKW2EOUL7ZTqNSsubnYcv
-	 iU0j2XrzshtC4IgImBk8t3ucUDpTzRsBX1WAX8GG20dDn2TWTOHE2s+Lux4MEFDyChA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kemmerling.me;
-	spf=pass smtp.mailfrom=kemmerling.me;
-	dkim=pass header.d=kemmerling.me header.i=@kemmerling.me header.a=rsa-sha256 header.s=zoho header.b=uJBdCNL8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.120
-Received: from sender5-pp-g120.zoho.com (sender5-pp-g120.zoho.com [165.173.182.120])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798397663;
+	b=Qhj7Xwv0+yI26ao5366/Q71cQUH1wG/LCdlWes6MY04b3PuQELfQ56MBxW50/pvs3ziG
+	 qxWjRjaX4hrV0nZ1NY2fIvj2ZC7RGsN32/EX7NYrBo+3R8o5mkII/umo3c0/OGVKsrsCv
+	 Dy2bT+62pbzUw791+JymQy53wtdiDzQdrw3u3dq7hHpm0Bjmiib2YlcZeEvSqo5v9aLfZ
+	 MhLlKCmaLZzPitILafp8+YO7cjpj7B8Ln49Tl0MzgUY+ADSxdAJxoGJlmtnEewBrIXtd/
+	 Yg+BCgr2ZGZfOhFJOMqdkWxC433k5onSd/zV9pYDaD1JWVzaoodV8ceLRm++n9pGmmg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798397663;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=BOv2ILRD9+/z3ePq8/9kvVlMUUv5P4Mz20URA2bM09s=;
+	b=pILR815BoQCzoiw3zpxMZ4PyDvevVjJVlpkrpBFFUBb8dLQmLcHZCe4UP2zLf3BCIwZi
+	 TloGUSM/u1I7qDhGelcMRRMMe8l2XflxAeQ6woNrG+rSKuOCkFNaW3tVtbTak0D3AGYPL
+	 L/hHJAjTOyLnZKNkHbNJAnB+ubU8WCweDNVQl1rLz0lKC5Ex1wf0A6jyfEzlN9ybSCd1D
+	 0Q3Soo6XjuRMkZKxSEbgVOHSZAMmPiLPaOy97/OzdKMELLdwRt1Pf+8OsBYZ8bMyThcNt
+	 zXhi8hPDYlVVbu71G+EH+tJWDh/kGPGJ3u1X8dOYZF8I7CLJVyxitKs0Pfho4FSoBjA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L7B66MrK;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E22aCP7v;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25BC606A31A;
-	Sun, 27 Dec 2026 18:53:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C25BC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kemmerling.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemmerling.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A06C606A322
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:54:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A06C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=kemmerling.me header.i=@kemmerling.me header.a=rsa-sha256 header.s=zoho header.b=uJBdCNL8
-ARC-Seal: i=1; a=rsa-sha256; t=1798397576; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=bQwPltOZtlXoP4qihOnGZLWqhn36/hvDkJU8sY+nVlwFbLXrlW/h5Cck7PHot73MVWzjwrhyOdZosTILf0gtOHZQseBVxGc0mX56I9j53XAw2j9jBXqO3WaPmL1WbioxwSBXRMKqg/GWsloN/RIQodGGHitXsG/cVyPj+9T2HSg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798397576; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=cs3RjDJKMQMIr1Rr5IrbZp0v5PbVYgN6bRg0yBcHMU0=; 
-	b=XVsIifb94y34woedcULaTZybSlnsIYvAZ3lapSuVpyLacMopaPIib0hAKa1nDDE2PyrwerXShdaoUtBEUG+WYeqrDZzZPuC/IUFh66yBNLMpydYwFpH868BBVGWRASYqmxOqalMr+5iaDeMLiHC8jEeziN1w4jsPChRnThgqfPM=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=kemmerling.me;
-	spf=pass  smtp.mailfrom=accounts@kemmerling.me;
-	dmarc=pass header.from=<accounts@kemmerling.me>
-DKIM-Signature: a=rsa-sha256; b=uJBdCNL89vNkfalZAWUZPGzt1mmrv+hn9f0xH855yVPovag/qLRc5bvBG94CpcFmeccoJIkbUJQoX5/0xt4//SjSNw759B25x8+E1KnmTbxV7+xmO/jLzJ1CzAJ3Wbq4rphNeugd0zof/uFbRN3HBMtjWgKNl8XJ7pd7/7cU5R4=; c=relaxed/relaxed; s=zoho; d=kemmerling.me; v=1; bh=cs3RjDJKMQMIr1Rr5IrbZp0v5PbVYgN6bRg0yBcHMU0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798397573933274.7009793879488;
-	Sun, 27 Dec 2026 10:52:53 -0800 (PST)
-From: Marco Kemmerling <accounts@kemmerling.me>
-To: Jonathan Woithe <jwoithe@just42.net>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Marco Kemmerling <accounts@kemmerling.me>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] platform/x86: fujitsu-laptop: Fix check for missing charge control
-Date: Sun, 27 Dec 2026 19:52:38 +0100
-Message-ID: <20261227185242.24151-1-accounts@kemmerling.me>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L7B66MrK;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E22aCP7v
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BRBmXm33016751
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:54:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=BOv2ILRD9+/z3ePq8/9kvV
+	lMUUv5P4Mz20URA2bM09s=; b=L7B66MrKfv+GXATNCm+nj/CkpHs8EE3i1LuE+R
+	aJVQLMhGo4NHRhq4DEZG/e6x7NH263a9wtHOnzFpD0CsLjDVO36FtjH75qSmhp/A
+	T8f66mPXu3Tdu0E56eNCkzhKMINijeRxk7hNjxe0yO1GnmsqhYUOCsGWkRSXZ3GC
+	f249MgG1ySAr1Bm/qVrHEdmPLiQU3GZQTGq6MpUleDsZBEZCTcZoV5MvZuQmWs03
+	O2Vh5Zn7YCKA7xeSOSQNVOCFerN4zp/pOkVVOWVB7dI2MnuD7bCw1pzdYfZ6KKAl
+	ZB+zuv1GfbcL/Y9vV9N/gxbb4jLzy8CHcBZOmnroJRllWRJA==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt6bfjwvn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:54:22 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-953c4593a2dso31248085a.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 10:54:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798397661; x=1799002461; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=BOv2ILRD9+/z3ePq8/9kvVlMUUv5P4Mz20URA2bM09s=;
+        b=E22aCP7vwCvURXIVsrUPiQI6h1F4RpUbbW/GXas5osUhPq9O4ffJ52TmxTV0DgGYEv
+         G3u1iIVO72AM0pcQ0WOYVbfY4W+luVCp4ROPUatR/7foC/TZhacmoXGcm4VrLrWIjWCU
+         7us4dvMhkMT8jJSo8PSTAJLXevzXRAtGXON8ES+NldcBxYeTDaDdsGF0UBYOQwiw/4gg
+         E5eDcP9iKRG13iy1fAh+QNEnBcl2+ht3C8cVsDX8fvHVASHvjpRy5IO45qvu+4pzZZ2W
+         l4zqQsK3iArE7BfsU1Wc2bb7sbJ8sUCFJ6bJtlYvK3MoHfawdNzy9l4GoLXi8Ly00jjp
+         dLpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798397661; x=1799002461;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=BOv2ILRD9+/z3ePq8/9kvVlMUUv5P4Mz20URA2bM09s=;
+        b=depq6mHYm4/sH0VsaQAe+QRAMRzZkFPwy4DBCyjEMaqor1raTE68we7cOoqBWaLNpq
+         7Z1LurrokHjbIjMC5UsqH6ocSlzqkrg13ZJk3BAmdRPmnGwBULriF144ycvmKxNIh0Fu
+         3wPeUZte+1FXyOQi9FCqCyRclLM1wrrbg7/UVVusnm3qv0EY5T9gmo+kw+yuWe9jiHZt
+         1sFD2gklr4oFlLoZ4LSa9YKMQyviB+Yy6TO5J9NniTbzDjHhGQRRN7u8pKT1VfcqeYOo
+         S03lz1Mb6k9zaBUy/qqGcnQVDpJ+SZB8eR/duG8R0+p7s+9bgIb+xpOpAv7tMM/C/0/T
+         5Vjg==
+X-Forwarded-Encrypted: i=1; AL+hErGcBCn0D5nV32eG3oR8LIS+9JmTHEAoRCMM6EWXJn2cm85yjrdqrNNO2znmCjjSreynIigac00wY5loBB8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAO+qB5Tlg8IwNrQH7KJD0uCiTSC9gPd3O9tcxRAl8mS3XkExU
+	jkNFEu0OR98txIP6MKpQqBh9Psx58ZOVo/bk/CqzO2S64A2TNrE4DBK3lrM3WbmtIE1s30f1faT
+	1QZP6M3fuPeksI0dIvvR4vii/ZugTRZOH9LzX+jnlHfgg8hhD2nJa+bHMUVGkK/I1hmk=
+X-Gm-Gg: AZFdTZfdiTUuEaw74VhLjHzHr7diU2RRCn35yl0FbuG77kkqk8bw0HytfKAYoRIB7OO
+	9NnzBuHESvfqa+Qn6Cwd4ISVOQNbuig+fxgO6l0njLPO2qDb7UqkLUZfI1y9E5iOI/CXUUWaK1Z
+	msaWe9QKaDe0VYu90XEmTsLwJp1BTH6VVYzm3aC3R7NEXKNLxjCHZnjPZj1knnNhtP1aRIqohje
+	bCIk0q+QEqt9Jt98CfO7P8uR8K7BYDDaoBhX+uAwY54oyHUmmpZWJmCpXrGWfd0YUqxy8hj1A3o
+	cDVJQQ8F+8eF8pG/2V2vKA/ONUnHn8wMRo1By7An8piBZOcDcE5xPwm37TtCAW9aDWz0e+v8DQ7
+	i84kl5LgKyFLWPDga+MZgOQW4P8lGLEQXYJdLjRbV+L21+eoFr28AainCzDesx35bBP1tpoOpG3
+	BYmYhnu3SjmMBv89v8f3A5R6dlUVGhBmTQIKdfMTGfay9lPga1jCJPtsDm7/asnyzp0nlIP76e
+X-Received: by 2002:a05:620a:4110:b0:94c:9f66:c9de with SMTP id af79cd13be357-9562c7c8318mr3321562385a.73.1798397661224;
+        Sun, 27 Dec 2026 10:54:21 -0800 (PST)
+X-Received: by 2002:a05:620a:4110:b0:94c:9f66:c9de with SMTP id af79cd13be357-9562c7c8318mr3321557985a.73.1798397660693;
+        Sun, 27 Dec 2026 10:54:20 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b27baf0sm61430941fa.16.2026.12.27.10.54.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 10:54:18 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: [PATCH v3 0/5] arm64: dts: qcom: enable WiFi/BT on SM8350 HDK
+Date: Sun, 27 Dec 2026 20:54:01 +0200
+Message-Id: <20261227-sm8350-wifi-v3-0-855d557c8922@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,59 +115,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMleMWsC/23N0Q6CIBQG4FdxXIc7gBJ11Xu0LhQhaSkFSjXnu
+ wd6k1s3Z/u3/3z/hLxyRnl0zCbkVDDe2D4GtsuQbKv+qrBpYkYUKIeSEew7wUrAL6MNZjXw8lB
+ LIliF4sfDKW3ei3a+rNmP9U3JIRGp0Ro/WPdZ5gJJvVXmsJUDwYBpQQ9k3wgBjJys9/lzrO7Sd
+ l0eD0oDgf4SYkvQSChdc6GJ1lDIP8Q8z1+77lUBAgEAAA==
+X-Change-ID: 20260531-sm8350-wifi-3b0659bc183a
+To: Rob Herring <robh@kernel.org>, Jeff Johnson <jjohnson@kernel.org>,
+        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Balakrishna Godavarthi <quic_bgodavar@quicinc.com>,
+        Rocky Liao <quic_rjliao@quicinc.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
+        devicetree@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+        Demeter Barna <me@fromdisposition.org>,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1928;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=Yjy4FRBcuvg+mv28bfD5yBVOL3f/QOUuEVzL1MuGUNA=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMV7MLIC1vQgFIr5Syn2M2tVT1YmE1HxKvIsoT
+ hL5EYB+kfKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazFezAAKCRCLPIo+Aiko
+ 1ZMxB/9nfaACHgb8PkX+iqA0JfqcSjZCFum7d6SsBGbe8qPNVML+2F8lKFP/CMtG1DJjGP9tJCz
+ 5aA1I8G/wOZfkjNyetWXfFmVJBQdC/HjlVEoewRSS1/RGB7G9i+1BsVUBAwcoU/hl67QvOznxTt
+ MjKzNo9EQRix/AwysZPSF71yEU69RWo1GIEOK07z3HWsTjI6ydT4Z7fu5JepbwHVT4lLk2QiHyf
+ zYdVynVhtTbckCPtMBV6t5jDflxQDWUumWzKnBHoMzcrojeeCs6QpTMSyOzZyJTSgArZ+XAft8k
+ 70q+alOtmBv1sV2Gw+tp3sNg4X1t4W2pTkK5RtwNDs7sGvMi
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA3NSBTYWx0ZWRfX/xfx8ti9IieN
+ aze2FMq2zFsx8wABuKF6p3JKI5jsCkJ47xUcTRxsZ2dL/qRpIDvMSwZy7DceGjmP2ih35T0AnbV
+ YoM7CBsxp2PMr1Dj6Infrs7Mwlulwu3Hg3KaPOmpK2pe7Lfuo/50Y/YrXbGdIPW6Vrj19ZJ+yhS
+ 0qwUo0FMAw5NuN1wCvavMgM3jFqWOKSBwyt5QXmZYQwkWVarXH0yd5YolUVyrd6OMSfXsJJQ8Po
+ D4hlavNsHxDhZgPt2i37xm+lRLUoV4diK9pUUq+LMrSweTlvygzj5XdEDBMRstkeMquC6iuHKjG
+ 5dZeqZpgEOZjh8x3qh9+woAnS1eUk1qsOQztjH6kowahcQMPVMY8ilga4I/Ha7Ju7uTkPn84+EK
+ m8xzgRjZA9d1mlutnP61j+qb5b8ww1926zWAgh8luBblt4iYq3y2Jj3HlKJRJObMtD8rmIK4DZF
+ 24jjp8DV3k3CPzzPYzQ==
+X-Authority-Analysis: v=2.4 cv=YYUodARf c=1 sm=1 tr=0 ts=6b315ede cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=bC-a23v3AAAA:8
+ a=EUspDBNiAAAA:8 a=nuRQXBBwBaIi6AEN5JMA:9 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-GUID: jXkYMcPVxdddxD0rqvyb-bkkihFIFNvi
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA3NSBTYWx0ZWRfX5imDwlb8e/oJ
+ 02296/CV0PbQA1Wi0Xosmvop2SFI8UiROScCR4A/H7ufP1G20RjxR7LKElevlQA6WetIsosiuGG
+ EibKaRerQCiyCHg6BgZ1vEGUjJi94OU=
+X-Proofpoint-ORIG-GUID: jXkYMcPVxdddxD0rqvyb-bkkihFIFNvi
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-27_04,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 phishscore=0 adultscore=0 impostorscore=0
+ bulkscore=0 suspectscore=0 clxscore=1015 malwarescore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612270075
 
-fujitsu_battery_charge_control_add() probes for charge control support and
-compares the result with UNSUPPORTED_CMD (0x80000000). The result is stored
-in an int, where that value is negative, so the preceding "< 0" check
-returns it to the caller as if it were an errno and the UNSUPPORTED_CMD
-check is never reached.
+The SM8350 HDK has an onboard WCN6851 WiFi/BT chip, which for a long
+time was not supported. Bring up different pieces required to enable
+this chip.
 
-Machines that have the FUJ02E3 device but no battery charge control, such
-as the ESPRIMO Q958 desktop, therefore log this on every boot:
-
-  fujitsu_laptop: Unable to register battery charge control: -2147483648
-
-Check for UNSUPPORTED_CMD first. Return 0 in that case, because missing
-charge control is not an error and does not deserve a warning.
-charge_control_supported stays false, so the battery hook is still not
-registered. Real errors are still returned and logged.
-
-The bug was found, and the fix and this changelog were written, with the
-help of Claude Code, an AI coding assistant.
-
-Fixes: 14c8a1451810 ("platform/x86/fujitsu-laptop: Add battery charge control support")
-Signed-off-by: Marco Kemmerling <accounts@kemmerling.me>
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
-Testing: the same change on v6.12.122, built without warnings (W=1) and loaded on an ESPRIMO Q958: the driver loads as
-before and the message is gone. Not tested on a machine that supports charge control. On current mainline
-(a79543c10b20) the file compiles without warnings (W=1), not run there.
+Changes in v3:
+- Rebased on linux-next
+- Dropped the PERST# parsing patch, already fixed upstream (Mani)
+- Dropped the sm8350 PCIe DT patch, superseded by 23658da80a4f
+- ath11k: added MODULE_FIRMWARE for WCN6855 hw1.1 (Sashiko)
+- ath11k: changed num_vdevs back to 3, 4 crashes the firmware
+- Link to v2: https://patch.msgid.link/20260608-sm8350-wifi-v2-0-efb68f1ff04c@oss.qualcomm.com
 
- drivers/platform/x86/fujitsu-laptop.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Changes in v2:
+- Bumped num_vdevs to 4 to follow other similar devices (Jeff)
+- Link to v1: https://patch.msgid.link/20260601-sm8350-wifi-v1-0-242917d88031@oss.qualcomm.com
 
-diff --git a/drivers/platform/x86/fujitsu-laptop.c b/drivers/platform/x86/fujitsu-laptop.c
-index f435371..88252e3 100644
---- a/drivers/platform/x86/fujitsu-laptop.c
-+++ b/drivers/platform/x86/fujitsu-laptop.c
-@@ -261,10 +261,14 @@ static int fujitsu_battery_charge_control_add(struct device *dev)
- 	 */
- 	s006_cc_return = call_fext_func(fext, FUNC_S006_METHOD,
- 					CHARGE_CONTROL_RW, 0x21, 0x0);
-+	/*
-+	 * UNSUPPORTED_CMD is negative when stored in an int, so check for it
-+	 * before checking for errors. Lacking charge control is not an error.
-+	 */
-+	if (s006_cc_return == UNSUPPORTED_CMD)
-+		return 0;
- 	if (s006_cc_return < 0)
- 		return s006_cc_return;
--	if (s006_cc_return == UNSUPPORTED_CMD)
--		return -ENODEV;
- 
- 	priv->charge_control_supported = true;
- 	acpi_battery_hook_register(&battery_hook);
--- 
-2.47.3
+---
+Dmitry Baryshkov (5):
+      wifi: ath11k: enable support for WCN6851
+      regulator: dt-bindings: qcom,qca6390-pmu: document WCN6851
+      dt-bindings: bluetooth: qcom,wcn6855-bt: document WCN6851
+      arm64: dts: qcom: sm8350: expand UART18 to 4 pins config
+      arm64: dts: qcom: sm8350-hdk: describe WiFi/BT chip
+
+ .../bindings/net/bluetooth/qcom,wcn6855-bt.yaml    |   8 +-
+ .../bindings/regulator/qcom,qca6390-pmu.yaml       |   4 +
+ arch/arm64/boot/dts/qcom/sm8350-hdk.dts            | 126 +++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/sm8350.dtsi               |   2 +-
+ drivers/net/wireless/ath/ath11k/core.c             |  97 ++++++++++++++++
+ drivers/net/wireless/ath/ath11k/core.h             |   1 +
+ drivers/net/wireless/ath/ath11k/mhi.c              |   1 +
+ drivers/net/wireless/ath/ath11k/pci.c              |  10 ++
+ drivers/net/wireless/ath/ath11k/pcic.c             |  11 ++
+ 9 files changed, 257 insertions(+), 3 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20260531-sm8350-wifi-3b0659bc183a
+
+Best regards,
+--  
+With best wishes
+Dmitry
 
