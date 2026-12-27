@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798399437;
-	b=lU5YIZkQjDkMXYigVtYnKgzXvLG9weFieRC8VACS0eMKK2GBOVYDBRNJZcVCPXVBlKZ7
-	 qq4IN97uPooYophMjK+yxck0jLppfoYV0+2ZvgYNbXp7jvkZpyD2/q1Ad7P5j+LO+gRfW
-	 hOOdvkfOiG1Ec7xbC0gfbeMcA5Bib+T4vi9Gwsjx4L3Lv0/wWgssTWYNqDIB2j2i8lB8b
-	 nDpZP6gApJyFjsI0u/o/ZEBkHNtruanBQzjeox0M4rvegHWVAFYrDG1hKZuqHJ7ZvRNtD
-	 2+IK5aKrv+qOzpOxthCox8Y1mcbi4FD39fpDjFS9kilQOMlQCEGNxwk+KuR7hF6nKLQ==
+	t=1798399454;
+	b=fGuNqQi0eiy+zfgkDoVHn1TemWUXfVBSAT5wZ8ovP1xjsCTKHdE7OxY4q0bJ58tLK+pi
+	 XdlQSqxCOQC3fEe+OM+4WWDnEw8eg5N5AJSN8ritXQ0OaneCqyOvurV3TDNzo7SCggSHd
+	 M1R62NeKNFDpkeLkqwPCYnGpH1iphp02zGt6AJ+tBp80ORP6YfrQo7djFSL0t0lz5TkHn
+	 eCNgE8DDPRixULyQ2a2Znwu770Eecv3QuAGh21KI2SWxO3050PW9Vj5T4Dh2fCE7GRVOM
+	 00YXRLcM7lHXTDtE/qdQpPue4DHTrt5FhAk6TB97xkHZsYeSHOkhQZzWPH9TFA6XLoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798399437;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IKwJijNtxw3pEha+5CDvFNEvJ25gnPaHhdzZ9bpZQas=;
-	b=Sg1Z07wsAEWf/fkvUh55gpxPA41Pc386aCfBppM4JC33cWngyFKLRQZDu3jUBYiVkfBW
-	 acxcIjCIojKmw89njCzdhO8dneeuB+emazVfTM5K4DR4VjBWefrawdB6gloPQSs9U48WK
-	 3VO0qIbBOHPqJJ6nOQ3+zVZzw+HRMzeLFpj1OwpZMQlOB7d6IuC2s7y3BBtEGXnaOmx5R
-	 jTA7r21+gAYZflKIxpM8zZu7PQU6pagVQTZub1/FTU/67CJ8xCcCheEspxpXYgvL0WQpR
-	 /33fD3wVU+mCvi6o8TwUCP+orsRzSOZyKgEe0mjADl/ClMO5a/LRTGNSNG2fVgLWSNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798399454;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=O80jkdrd2bQ61IQz31cETSVUsjF7MSrZiCk5XvBN8LY=;
+	b=2jtDFjTXizKcJkKJl7QroVeXUWjrQ5fZN4BBaOHvLN6ek3I9o8lPjf3aU0ZPi/X+OwVR
+	 oqPxtR/YtWcLN4fQBbbiBe2ULt6jtOCzUL9GEkMLvn/jfMw0GeO/ZS+bmXb0Hc3jYs/0D
+	 KQecaNjko54Drk9MDs1IgIovU0O2rTcjKx9y8yu2H/WT31f9kbh+qTxAoQSL08Rhrx62K
+	 PM8NWECsFnYgKAxxgsbCuSLqJEGRsuVjCSaVuiJj+rBs1zJmLYXQ6hr9IfqVOAX5nPvna
+	 cI59D0VM8q1kudwIE50/bfYlaEBxr8mcr+MCQzTppOCNb03KOI43vu/NZACDdtzsqww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5BU6Doi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--surenb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="mjyUket/";
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED470606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 19:23:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542C2606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 19:24:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 542C2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--surenb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5BU6Doi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88F891F00AE9
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 19:23:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798399436;
-	bh=IKwJijNtxw3pEha+5CDvFNEvJ25gnPaHhdzZ9bpZQas=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=X5BU6DoiDHP91t3+3fKs29mqIqr4p9rmjqzAp30SK+9aLnmKrxMsD43UCnzLRhYbQ
-	 tJiV47Y8DPfJdJQ1WbnlwNjA3d78fmBwxDwUTLTtu7B28yEjf0yYaVDsCfrgYvJmxT
-	 wOB+/Tm5jXZPjBmdWBnmED0k/1yzg+GSYN/h0cQ4ri7MOpbNdIYBW8kK/zNkqzHH6e
-	 q8unjWSl+aDcNlqcqyguwK8DpOPYdHxgWaFKftRP8maMFx8FQP4x9kjuaRF3LPoigr
-	 vCkAQLB50GNPxk0yC5t4VYMZafo55YatPyeJMewLHyhbJSq9CtNnjwuRQw7aAUIbA/
-	 BmtuFH15NhOVQ==
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-95157d59e0cso528599485a.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 11:23:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH+M1HsUL6yvJiWCZiBUwraG7lmL3RH13COjP7wWFE9uiShMezMRRe+/85otL7gfP0Qr3rngXi71TJqA3o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRJc1vmQGBsJrokJ2u5EOJPFyhl0fp99Pqo64On/wvTsS/NNGO
-	Pp6itC+g7RJQX5FhMTLqzWNGzp6L44cbMjIYvG1z9fcHFiX7m3IZcF1HlP7JCxk86RdI09bMT9j
-	Ww2tamRRnR0KDy8yoii7jLFEuTwS6xsI=
-X-Received: by 2002:a05:620a:28c8:b0:94c:ab02:5af0 with SMTP id
- af79cd13be357-9562be12260mr3338731885a.49.1798399435686; Sun, 27 Dec 2026
- 11:23:55 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mjyUket/
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38ab6e9c69bso3601399eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 11:24:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798399453; x=1799004253; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=O80jkdrd2bQ61IQz31cETSVUsjF7MSrZiCk5XvBN8LY=;
+        b=mjyUket/nCJZuU0T+syI6Z3SxWAB3gkGa/uIqlpMuANExA+K596b7NPYYXMD1Wy6bh
+         00V/2XIN9pPdLDflHsDWvyX05x5+HS2VWkGvE15c19ZZCiwB4GWacIhq1bILAKVH05Jq
+         VdG6aEEx9UVBOOqMTAWx8zYb914JaZZqMzqwCTadV9JFpjn76ysXjgxGWwhZwJDVrfn6
+         9xUUDnGgnup2y2AZK4yw8gZJgRi/WizVxq4Nmc+x8jNNyHh9IIuSAJirHDKS2AXZ3sRl
+         mCYSRL2Kiw3C8lYd8EzGaEGEVw9xn+SHzog4F3zO0dDCdee4RLG7xZpdkKs/ksd26dRj
+         5tJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798399453; x=1799004253;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=O80jkdrd2bQ61IQz31cETSVUsjF7MSrZiCk5XvBN8LY=;
+        b=FsBHv26UmZ58+IUj20FA0ZkxC8TqObGO49P2lfLRdy8WBk3zhGVGflhJmleBz3KI8b
+         3gGiOrG03/NNcxH9NnC6KfNDBBu6ltj6C/Ut8cKo8FFvJqVsIH64iCmxI5NI1zWCHyLM
+         sXDJ5UyY1Yn4Og9MgJLQF+Gejywd+A1K5Ew4hjWhzV3HwgFGNYi1YejPMkyBBG7sdBzq
+         FyMi+8n4rymh55JgRTITg89r31IbEyuz4s8StMAvuZH/J67dMu8YPGiFnZx2tknlkkhM
+         eIRZPwIDpYAY/EqdxmtTkvE025ByW9kpGcWtT3P7VdVeTq44+BkwAY/hBGxIk2QVjV4W
+         XHkw==
+X-Forwarded-Encrypted: i=1; AL+hErFdmPmTm1P0eamwa0mK9CzoDTuc/LODN4+zpd7AQQDB37kbSN1CzYhUIHfjQRbG/ygZZmll9W9ZLip3cQ8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5nmYXZ81ATy3z5qQe6+nTAZLpGTkoe9rrlFVB2ppi37nDN9mj
+	ix/7OaQjRv459vR+Mi+WpZ9jke8NqOlZr1TeUpiiLf7iOIvodY617bwHQjdm79YM+J3l+hH72gr
+	sJQN/bQ==
+X-Received: from dlgy6-n2.prod.google.com ([2002:a05:7023:c9c6:20b0:197:f679:f62d])
+ (user=surenb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cc92:20b0:1c2:f8ad:68b7
+ with SMTP id a92af1059eb24-1c9adca534fmr16174314c88.0.1798399452845; Sun, 27
+ Dec 2026 11:24:12 -0800 (PST)
+Date: Sun, 27 Dec 2026 11:24:06 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,118 +75,68 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261227101357.990838-1-liuxiang.277@bytedance.com>
-In-Reply-To: <20261227101357.990838-1-liuxiang.277@bytedance.com>
-From: Barry Song <baohua@kernel.org>
-Date: Mon, 28 Dec 2026 03:23:44 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4yyy+8fhnujfsHJffwSJKqTKL66Gxe1KfwgSDxzpS28OA@mail.gmail.com>
-X-Gm-Features: Aa3M54qbnFspE1o9dZTBG5DnZYmvjcxtSipKQ9jI_x6GsZltCIDTgjWbFoLyAkg
-Message-ID: <CAGsJ_4yyy+8fhnujfsHJffwSJKqTKL66Gxe1KfwgSDxzpS28OA@mail.gmail.com>
-Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
-To: Xiang Liu <liuxiang.277@bytedance.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Ridong Chen <ridong.chen@linux.dev>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261227192409.3379080-1-surenb@google.com>
+Subject: [PATCH v2 0/3] mm/percpu: avoid unnecessary obj_exts allocations
+From: Suren Baghdasaryan <surenb@google.com>
+To: akpm@linux-foundation.org
+Cc: david@kernel.org, hao.ge@linux.dev, vbabka@kernel.org, dennis@kernel.org, 
+	abhishekbapat@google.com, souravpanda@google.com, tatashin@google.com, 
+	surenb@google.com, linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 27, 2026 at 6:14=E2=80=AFPM Xiang Liu <liuxiang.277@bytedance.c=
-om> wrote:
->
-> Commit 664208a30604 ("mm: vmscan: put rotation-missed folios at the LRU
-> tail") restores tail placement for folios that may have missed
-> folio_rotate_reclaimable() while isolated: when do_rotate is set,
-> move_folios_to_lru() adds a folio to the LRU tail if it is inactive,
-> unmapped, clean, not under writeback, unreferenced, and has no
-> unexpected extra references.
->
-> However, move_folios_to_lru() does not check folio_test_locked(folio),
-> unlike folio_rotate_reclaimable() which explicitly skips locked folios.
-> This was noticed while testing that commit under asynchronous I/O
-> workloads (concurrent async swap and file reads), where
-> move_folios_to_lru() placed orders of magnitude more folios at the LRU
-> tail than had actually missed folio_rotate_reclaimable().
->
-> Specifically, both file readahead (readahead_folio()) and swap-in
-> readahead (swap_cluster_readahead() and swap_vma_readahead()) drop
-> their temporary folio reference after queuing asynchronous read I/O
-> while keeping the folio locked until I/O completes.  Such an in-flight
-> folio is inactive, unmapped, clean, not under writeback, unreferenced,
-> and satisfies folio_ref_count(folio) =3D=3D folio_expected_ref_count(foli=
-o).
->
-> When shrink_folio_list() encounters such a folio, folio_trylock() fails
-> and leaves it on the put-back list.  move_folios_to_lru() then puts the
-> still-locked folio back at the tail of the inactive LRU list instead of
-> the head, so subsequent reclaim scans immediately re-isolate the same
-> locked folio and repeatedly fail folio_trylock() until the read I/O
-> completes.  Just like a folio with an unexpected reference, a locked
-> folio cannot be reclaimed yet anyway.
->
-> Skip tail rotation when folio_test_locked(folio) is true in
-> move_folios_to_lru(), matching folio_rotate_reclaimable().
->
-> Verified in an 8-vCPU / 12 GiB KVM guest (traditional LRU, MGLRU
-> disabled) under cgroup v2 memory pressure:
->
-> 1. Root-cause instrumentation (sampling PG_locked and PG_uptodate right
->    before lruvec_add_folio_tail() in move_folios_to_lru()):
->
->    - Mixed anonymous swap + concurrent ext4 file reads (128 MiB memcg,
->      NVMe via virtio-blk): locked tail placements dropped from
->      7,162,589 to 0 (100% were !uptodate file cache folios).
->    - Mixed anonymous swap + concurrent ext4 file reads (256 MiB memcg,
->      null_blk 20us): locked tail placements dropped from 548,649 to 0
->      (100% were !uptodate file cache folios).
->    - Pure swap-in readahead (256 MiB memcg, null_blk 200us, no file
->      reads): locked tail placements dropped from 108 to 0 (100% were
->      !uptodate swapcache folios).
->
-> 2. Uninstrumented 5-round alternating runs (before vs after):
->
->    - Mixed anonymous swap + concurrent ext4 file reads (256 MiB memcg,
->      NVMe): median pgrotate_file dropped by 21.7% (5,407,206 ->
->      4,233,755).
->    - Pure anonymous streaming swap-out (512 MiB memcg, NVMe, regression
->      check for the original fix): median pgscan_anon (-0.002%),
->      pswpout (+0.002%), and steady-state SwapUsed (-0.004%) were
->      unchanged, with SwapCached staying low (~500 KiB), confirming
->      that the original writeback tail rotation is preserved.
->
-> Compiled with W=3D1 for both CONFIG_LRU_GEN=3Dy and CONFIG_LRU_GEN=3Dn, a=
-nd
-> tested under CONFIG_DEBUG_VM with zero warnings.
->
-> Fixes: 664208a30604 ("mm: vmscan: put rotation-missed folios at the LRU t=
-ail")
-> Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
-> ---
+When CONFIG_MEM_ALLOC_PROFILING is enabled but memory allocation profiling
+can't be used (it was disabled via sysctl.vm.mem_profiling=never, not
+enabled by default and not requested on the kernel command line, or shut
+down due to an initialization failure), every percpu chunk still allocates
+an obj_exts vector. If kmem accounting is disabled as well, this vector is
+never used and its memory is wasted.
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+Even when profiling is disabled while kmem accounting remains enabled or
+when cgroup.memory=nokmem is set while profiling is supported, every
+dynamic chunk still allocates the full struct pcpuobj_ext including the
+unused field, wasting half of its obj_exts vector.
 
-Does MGLRU have a similar issue, although less severe since it only
-retries once? Could you investigate this further?
+First, move need_pcpuobj_ext() to mm/percpu.c where it is used and refactor
+NEED_PCPUOBJ_EXT-dependent percpu code into helper functions to remove
+scattered #ifdef NEED_PCPUOBJ_EXT blocks. This cleanup does not introduce
+any functional changes.
 
-evict_folios():
+Next, skip obj_exts allocation completely when neither memory allocation
+profiling nor kmem accounting can be used by checking whether profiling is
+permanently disabled instead of relying on CONFIG_MEM_ALLOC_PROFILING.
 
-                /* retry folios that may have missed
-folio_rotate_reclaimable() */
-                if (!skip_retry && !folio_test_active(folio) &&
-!folio_mapped(folio) &&
-                    !folio_test_dirty(folio) && !folio_test_writeback(folio=
-)) {
-                        list_move(&folio->lru, &clean);
-                        continue;
-                }
+Finally, shrink obj_exts when both CONFIG_MEMCG and
+CONFIG_MEM_ALLOC_PROFILING are enabled but only one of the two is active at
+runtime, by turning struct pcpuobj_ext into a union of the cgroup pointer
+and codetag_ref (mirroring struct slabobj_ext) and tracking the present
+entries per chunk in a u8 obj_exts_flags bitmask stored in an existing
+2-byte padding hole in struct pcpu_chunk.
 
-If MGLRU has the similar issue, namely an unnecessary retry for folios
-undergoing readahead, could you send a separate patch to fix MGLRU?
+Changes since v1 [1]:
+- Added Reviewed-by tags, per SJ Park, Hao Ge and Abhishek Bapat.
+- Used READ_ONCE()/WRITE_ONCE() for mem_profiling_support accesses in
+  mm/alloc_tag.c, per Sashiko and Abhishek Bapat.
+- Added patch 3 to convert struct pcpuobj_ext into a union and allocate
+  only the active field when either memory allocation profiling is
+  permanently disabled or cgroup.memory=nokmem is set, per Hao Ge.
+- Rebased onto mm-unstable.
 
-Thanks,
-Barry
+[1] https://lore.kernel.org/all/20261217164853.3671152-1-surenb@google.com/
+
+Suren Baghdasaryan (3):
+  mm/percpu: move need_pcpuobj_ext() and clean up obj_exts ifdefs
+  mm/percpu: allocate obj_exts only if memory profiling is supported
+  mm/percpu: shrink obj_exts when profiling or kmemcg is disabled
+
+ mm/alloc_tag.c       |   6 +-
+ mm/percpu-internal.h |  36 ++++++----
+ mm/percpu.c          | 161 +++++++++++++++++++++++++++++++++++--------
+ 3 files changed, 158 insertions(+), 45 deletions(-)
+
+
+base-commit: dc513b992f7a7370eb61ff27f0a2986313dc3b80
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
