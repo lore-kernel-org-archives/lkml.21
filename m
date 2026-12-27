@@ -1,78 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798406613;
-	b=Cz7Q+viVAypGqyAq6KhP1ET+lgI2w3+h4tlDRWB09SK46xIbB+cJXXjZBpTg0yIR+Mm6
-	 SdLMFJmRmG91PMRi0zJOWcbVGplRky+DdFc4kpu1HaD/oPTZZcyJHbNVFu7e7T1Z5e+qj
-	 PySKBGa1zRwYT04cyaVI1z1jOO08jO45kjZhYc9cnxtGt1E4PNpg05CViXNvqlm49Ozi3
-	 D68GjQ4gFUkZrim+1OOJQ2AO42CovcvMluSKZjCIEBDPP9zkeA6G5wKB4v/Y339VpdtAz
-	 X9roS2XIuW2ikSkMQGchlwiIrVGr4m0KpSbQ9IYNkP1nKx+T1rPdwLTdQzuCx8bqDrg==
+	t=1798406907;
+	b=vNl8bEJImzzDdz5blY3Mvio+6HmfftldUINpnLgMJqtdFMwBbKqshA1n287MpBDn2iLl
+	 NH05U6bV4RVA4JBRXwgCjv7BrVkr6k2lSKRfzNgg8nvAFdYFTf1zCRR8OgG8haZU6AA04
+	 s35hA7kGtgEtg+RPPq2OQ4w4gfd8VRKD+0uZWnB3EEzF4QgF2sRl0KpXSYhbcpgMJtFp1
+	 GYcxbwCRksnW9Nr6LTMPTjfR5ABOtq+7HrgAOmTC+or+nH/cZ3keOKQai6Quvm+W3MT57
+	 u0TVgdR6mVWN3j7n/+uzDRwsAwzHF3yZ8t2LzyU+Pbk0S/ARyP7YtGvilnx/NU4YJPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798406613;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=BvOHgfK3dBrVCCSgeeo2SZGHfv3UK1rIl/NFU21p7nk=;
-	b=WZ1FjY9got4ArDw7DVtabJCPLw6U6ojkbxOVWI989qcYDGVLnTjFtiE076bgJ+e+ZmKT
-	 X0wSOLgsfb355oT0tPigVoWtdP4ISg5l3LcsAT0BSA8qKJFI6fMTQ2s4/SDMOeEUTc+VM
-	 RH8tPJGP2PkZa+8tzPccpt1pzwAbezKYA3mfPmRyQynqb/Tz3VlL9KvMPbRwgLK4o9B5K
-	 gOK/j9EJrtKmAnMuEWlYZQczM1Zpks4NQyotjvDyhrp5LDaU9JTTf16bi18k3x99jV3US
-	 cZDjOy9g9dpb5u4+bPKt326GhptxH1+GT4N9ai06wYflH+/j/AxF4vnspDMuhLSsWQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798406907;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tia4EOa9yctKAVq+YfoaDAqGFYb807RlUMe+goDYy7Q=;
+	b=EP3GaLmqCXYEl47/iWwPbe5k4H42cI3Mkd8UnbDlyy3TVBNb6lYnYtXGqlHM4faEgayS
+	 zRe4+8BcmkjLYLnnGYVlk+xyMAOOscN581fiBIvjIGiyTj/ZlJeXcwkcrZFeL+SA/zTS/
+	 5EE6N/OWlVhnmv/i4D74H1/4VY1WqN4pRwbeffMCizrngPNWFaUEUMijMwqm7AndJYFlD
+	 cz//B3zntj6DTy8Bid1+wGzThgRNuT+1Ezys5VRGp8wvia+MXJkMKON3ky094tOpdseIg
+	 gtly2QOUD4ZfGnA6ln6PLYYeLukLhIKB/k/NFSvxdylOccwQBnw62Jo2F1ikhDcJ+ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.win;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GhjbtGyp;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66766606A32C
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 21:23:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66766606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.win
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53AD0606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 21:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53AD0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-86667bee4d4so2739431a34.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:23:33 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GhjbtGyp
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-387486ad5abso8848808eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:28:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798406906; x=1799011706; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tia4EOa9yctKAVq+YfoaDAqGFYb807RlUMe+goDYy7Q=;
+        b=GhjbtGypEZAUgpGIY0n/gHSEHbn52UVfk2EVv4nCpsnnA9GvbDc1V5PvdrUxJcXI0q
+         WvIAfe81WUI5a0PyUizfD8IwxRupEyiAkhMqlD/qSwdbb4/9chLJ/OlvvbmntiU4IYD1
+         SqRa13mS5uJmES9tpfOV7/0Zs2K3HL+VwtYT5zvD6f++Zd/W7iXSVltav1U037cJmtDn
+         72HGagFNgJ6DyyrIS+xDQsFRKc+Tfyds22dW4Zpd84caoEYJ/POryQAtmocyODtG2Gjq
+         n76nLSbkydbU3zsVdab97bQKiLZCM0U9Z6ZibkOO5BqbsgoSeHE2wyl+xrx/Dzif2kM9
+         L6Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798406612; x=1799011412;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BvOHgfK3dBrVCCSgeeo2SZGHfv3UK1rIl/NFU21p7nk=;
-        b=I98/nNdV5uOhjf8y2oYkPnSLM01rszWrm14WGixud6N19fkHxpo9ES5p5jKgGo9LdE
-         cmselz78trOVz+CyrXYuEmLr1ek34jEJjdDtK3mDPq+0HGV0nWw6BudstDCsYN9I1urf
-         lUFrxGY6+cOL0+jCUocOegMFRcKmr1dUCEeMhmhqv4o49R25KVObE4oW1PImFLJmcsXr
-         wklY4j0Rq/btWZfGZZFLMfPwsLJo74F7Ldj+ZO1ykSD+fCdy7iKgiagx6s27ZUmWUoKn
-         OfC1/Ao5/4t0KYYaeMYOBNHav5V08tV44mibAEMzR6CuMGkuZPhruJoNP92wSPVlDcBo
-         4Y7Q==
-X-Forwarded-Encrypted: i=1; AL+hErEEfEgYzMacQx/3GuKoJUV2B+7Pz8EMRwteGFkhcHr8ttTuL+McFc9Ux2KXZFp4Eb71Q1USnMbmd+JRU3Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxXCRWwNwC7hgvynf6R+EwQaQA/ZTOeA6ax0grNubJFM6SbpNl
-	32SGNhAfKeQQKDm7P1GXiM7XK2rnlS8icWnVj4g31qMlxsIoXw4fnAGq9cFUnQjL8xolHQ==
-X-Gm-Gg: AZFdTZeoQCziSahUULNgOVvvMctvZiyoox0sHGuV16yy3BAJF1Nz7wBvMcZcxc0kahc
-	F3MulRd5p8wyjKkc4Z1dduoi/HCF+H6ae/eL0EoU2FbLApTxk7ilzHgjwrr57+lfzw0JI9mv1jh
-	Zyfm1Z65FKEQpvvH+uQBIqryKs9SfHWI5/O3jr1eZa9mhkByMrz6ndrfoAyGg/722pFMSfftLtA
-	j8X/ZkuqmVv2DKp3MVz3JYNMDzhc76BQopo6iYbcG2oxkkyseyiAyWxI6gzHvKZcVlax4oEeyjD
-	7EKu/vdFleg97JsTyZW0y080WAe7nhnFlWASpkbcvky5xzYs9BuV64x1VaF9iL6Uv1/8FYTxfD1
-	2RBd1IQyEehXJTqcN0wKfarup8ppz1dhHbPCeDrfxW+Fsp5BMlv/j0fSwR+yr2UOR1DV8XtiTwc
-	nzQwfDJ5LrTuKEl6cwqRKp8Y3A6x+IMGpKt9T2RtAKXDc+yIx7r/H9ugDcnRgXun/5RYu9mLJYz
-	mWp75gQ2gHpdeowWRllQG/Bptxh8tk1ao6E/IZ02VUK7mDIBSAjHpEn9RRm0ibJiv3MnXHa5kpM
-	y8e5V69aCsa4SayL2DP9q8ooNxVK/M7R/TihFrXk6AxQwsaMMRII6b9qq5yuehQG65Coxo2STAT
-	E3g2dOg==
-X-Received: by 2002:a05:6830:7188:b0:866:b36f:282c with SMTP id 46e09a7af769-866b36f3159mr9968420a34.27.1798406612198;
-        Sun, 27 Dec 2026 13:23:32 -0800 (PST)
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com. [209.85.161.54])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665512736dsm23706578a34.22.2026.12.27.13.23.31
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 13:23:31 -0800 (PST)
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-702fd86d674so5696605eaf.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:23:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGH+wAWCrjb9OPFL/hx41yTHvAH4u/n7mEpsVrR4tGvkhh6h9w/pJXYwVMVR7LeAfUtts/O6Ckx/n9O2eo=@vger.kernel.org
-X-Received: by 2002:a4a:d0b6:0:b0:71b:911f:ae01 with SMTP id
- 006d021491bc7-73ac5dd15ccmr9743410eaf.55.1798406611362; Sun, 27 Dec 2026
- 13:23:31 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798406906; x=1799011706;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tia4EOa9yctKAVq+YfoaDAqGFYb807RlUMe+goDYy7Q=;
+        b=QNmlSImqSq+5sBIjVdkgalaO14Midzwii2ISr+ouAoRtzQUm+Hi493zGF7GM8tXYKF
+         DTFZan+/WvM1ZW5N0F5NJ8H7YpHxdx83IKm6bW/I9GKGQbIn/XQehOrhDjUey6+bo2vo
+         0z7LZp4JcRFQifwcBDrmwIb3OdZsl1VloReNLgrd0VSNU6zRknzvAS44yox7u2JbrvRy
+         32OGJpu5KaVfkitAC0Qj0GrPpbMbxw4Ehkk9Pk+MBBCGTP+5dNfB1T0ABIB+WyjmBoU7
+         Xs/5zGg19ul1NJq5nYZSfmaLsWcTqEq6fyb66/tSYnKDJafiryTxBvdqJ3lrWfWE6DQG
+         jS9Q==
+X-Forwarded-Encrypted: i=1; AL+hErHeinGT9Ww2Jjc/G7rGDYVJ+LbyHGIjLgfZN75oL919uyXX/1TaeEZGuk2KN7K/M1MprYUUwE/vBH3SPNk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSml3K0e0X5t7M2FOuul/ug9qDQ5zj0LxwE/+W/iRZRSLWMhx+
+	bLKc8NAJ1yviDYsecKJNFR6fe7y65rIV/rUJz5WVKRZYv9tfTMr/OPlnQ7vyFcfITrU=
+X-Gm-Gg: AZFdTZdYoVOmooBmDtEijM3S7TV3+IpqP13FUFpje3qhCRE9f7C1ndCE7/uHrqTPQQd
+	bTCNAuiZdD+GR9dsNENN2Xvf+MMwuE50MmEtv+koGq/3fKEHwNBMoyATgrXzUzYe+GZFW2xeQ8/
+	WbUr9uxc5GmMvEYWMxHm4k99ofPDaOJ6gs7JLSKOTryBbNOqCKpKqazYwJM5DjPJy4ucmutQKT2
+	yQwlrgYhgMjrAWo5olb3p0hn0dUPobPPZdjC7OgOhUiu3Fux6NyfiowH/iw6AxvJIaqsGtCEeyr
+	iPkZSoCTUbdDCuAQZTDgm7jejKcgMY7dFvrEhPbmk548oxhC3+vma02/gpyMagrSkgXnGbW/CQK
+	PV3r/iaaLZ4JiV4gVEAt0P9Zcmmi4uZ1QunmPx8QOGtaYT0S84k5y9HLdRTHTBVJSAcP4GPyhvd
+	NYKIWAWnOfAnfJmkyBEM9u8GU95+KR6zt9bMtfTbyq4SM1oQUdYvALEi2yFYcnvr30LmVzuVlxg
+	OVqk1Gr8TyA2qCqpWrq5v0hznYnjYf8ZTULnRichFZU8BUvXAYvCYTOtx5JtIE+2bvG7CVZ1KFq
+	5odmV/8ho1OTkAiYMC4Qh7+DL0Qr5JtVl0d9CpT58+Uacmk+p6CqTA8jgbaJ4AuagilMyg4+F4p
+	dex7mJ9MuXINcb87IYNIkHlRsMx5oBQ==
+X-Received: by 2002:a05:7300:30c7:b0:387:2fe5:907b with SMTP id 5a478bee46e88-38b2783196amr26468434eec.21.1798406906234;
+        Sun, 27 Dec 2026 13:28:26 -0800 (PST)
+Received: from tofu.. ([2407:8700:0:53ab:228a:43c4:3cad:b7aa])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm34097897eec.22.2026.12.27.13.28.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 13:28:25 -0800 (PST)
+From: Alan Almeida <alan241093@gmail.com>
+To: Oliver Neukum <oneukum@suse.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] USB: cdc-acm: send ZLP to Uno R3 clones with a fake 16U2
+Date: Mon, 28 Dec 2026 02:58:08 +0530
+Message-ID: <20261227212808.836130-1-alan241093@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,389 +96,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212232652.4115402-1-jarkko@kernel.org>
-In-Reply-To: <20261212232652.4115402-1-jarkko@kernel.org>
-From: Ignat Korchagin <ignat@linux.win>
-Date: Sun, 27 Dec 2026 21:23:20 +0000
-X-Gmail-Original-Message-ID: <CAOs+rJV-vv=_ZENn1d9NS6EsHb45aTvnYrgg98P2EPGp8CMjYA@mail.gmail.com>
-X-Gm-Features: Aa3M54qXQKBw632RF-SOggJm5GkLK4Wj_3FpS-2WHvIQz5xNc4VGtu5s-JUg_84
-Message-ID: <CAOs+rJV-vv=_ZENn1d9NS6EsHb45aTvnYrgg98P2EPGp8CMjYA@mail.gmail.com>
-Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional CONFIG_ASYMMETRIC_KEY_PKEY
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
-	David Howells <dhowells@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
-	Herbert Xu <herbert@gondor.apana.org.au>, James Morris <jmorris@namei.org>, 
-	Lukas Wunner <lukas@wunner.de>, =?UTF-8?B?TWFyZWsgQmVow7pu?= <kabel@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Eric Biggers <ebiggers@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 11:29=E2=80=AFPM Jarkko Sakkinen <jarkko@kernel.org=
-> wrote:
->
-> Many kernels need in-kernel signature verification but do not need to
-> expose KEYCTL_PKEY_* operations on asymmetric keys to unprivileged
-> processes. Enabling CONFIG_ASYMMETRIC_KEY_TYPE currently does both.
->
-> Make these operations opt-in through CONFIG_ASYMMETRIC_KEY_PKEY, which
-> depends on CONFIG_ASYMMETRIC_KEY_TYPE and selects CONFIG_KEYCTL_PKEY.
-> Require the new option for the PKCS#8 private key parser. When it is
-> disabled, omit the keyctl() callbacks and stop selecting CRYPTO_AKCIPHER
-> from the public key subtype. In-kernel verification uses CRYPTO_SIG.
->
-> The Turris Omnia and MOX drivers use their own signing key type. Let
-> TURRIS_SIGNING_KEY select KEYCTL_PKEY so neither driver needs
-> ASYMMETRIC_KEY_TYPE.
->
-> Cc: keyrings@vger.kernel.org
-> Cc: linux-crypto@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-security-module@vger.kernel.org
-> Cc: David Howells <dhowells@redhat.com>
-> Cc: "David S. Miller" <davem@davemloft.net>
-> Cc: Herbert Xu <herbert@gondor.apana.org.au>
-> Cc: Ignat Korchagin <ignat@linux.win>
-> Cc: James Morris <jmorris@namei.org>
-> Cc: Jarkko Sakkinen <jarkko@kernel.org>
-> Cc: Lukas Wunner <lukas@wunner.de>
-> Cc: "Marek Beh=C3=BAn" <kabel@kernel.org>
-> Cc: Paul Moore <paul@paul-moore.com>
-> Cc: "Serge E. Hallyn" <serge@hallyn.com>
-> Suggested-by: Eric Biggers <ebiggers@kernel.org>
-> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-> ---
-> v2: https://lore.kernel.org/keyrings/20261212212049.3904104-1-jarkko@kern=
-el.org/
-> v1: https://lore.kernel.org/keyrings/20261211181216.963169-1-jarkko@kerne=
-l.org/
-> ---
->  crypto/asymmetric_keys/Kconfig           | 20 ++++++++++++++-
->  crypto/asymmetric_keys/asymmetric_keys.h |  3 ---
->  crypto/asymmetric_keys/asymmetric_type.c | 25 +++++++++++++++++--
->  crypto/asymmetric_keys/public_key.c      |  4 +++
->  crypto/asymmetric_keys/signature.c       | 31 ------------------------
->  drivers/firmware/Kconfig                 |  1 -
->  drivers/platform/cznic/Kconfig           |  3 +--
->  include/crypto/public_key.h              |  3 ---
->  security/keys/Kconfig                    |  3 +++
->  security/keys/Makefile                   |  2 +-
->  security/keys/internal.h                 |  2 +-
->  security/keys/keyctl.c                   |  2 +-
->  12 files changed, 53 insertions(+), 46 deletions(-)
->
-> diff --git a/crypto/asymmetric_keys/Kconfig b/crypto/asymmetric_keys/Kcon=
-fig
-> index ca2c11f82e32..9a5f0dab74ff 100644
-> --- a/crypto/asymmetric_keys/Kconfig
-> +++ b/crypto/asymmetric_keys/Kconfig
-> @@ -10,11 +10,28 @@ menuconfig ASYMMETRIC_KEY_TYPE
->
->  if ASYMMETRIC_KEY_TYPE
->
-> +config ASYMMETRIC_KEY_PKEY
-> +       bool "Asymmetric key operations via keyctl()"
-> +       select KEYCTL_PKEY
-> +       help
-> +         Allow unprivileged processes to query asymmetric keys and use t=
-hem
+Some Arduino Uno R3 clones have a USB chip that is marked ATmega16U2 but
+is a different part with its own firmware. It uses the VID and PID of the
+genuine board (2341:0043).
 
-The patch completely disables asymmetric key callbacks, not only for
-unprivileged processes, so the description might need a tweak.
+Its firmware passes data from the host on only after a short packet or
+after 1024 bytes. A write whose length is a multiple of 64 bytes gets
+stuck until a shorter one follows.
 
-> +         to encrypt, decrypt, sign and verify data through keyctl().
-> +
-> +         Private-key operations are supported only with RSA and are not
-> +         hardened against timing attacks. This interface is not suitable
-> +         for security-critical use.
-> +
-> +         Say Y if you use the iwd wireless daemon. In-kernel signature
-> +         verification, such as module and kexec signature verification,
-> +         does not require this option.
-> +
-> +         If unsure, say N.
-> +
->  config ASYMMETRIC_PUBLIC_KEY_SUBTYPE
->         tristate "Asymmetric public-key crypto algorithm subtype"
->         select MPILIB
->         select CRYPTO_HASH_INFO
-> -       select CRYPTO_AKCIPHER
-> +       select CRYPTO_AKCIPHER if ASYMMETRIC_KEY_PKEY
->         select CRYPTO_SIG
->         select CRYPTO_HASH
->         help
-> @@ -37,6 +54,7 @@ config X509_CERTIFICATE_PARSER
->  config PKCS8_PRIVATE_KEY_PARSER
->         tristate "PKCS#8 private key parser"
->         depends on ASYMMETRIC_PUBLIC_KEY_SUBTYPE
-> +       depends on ASYMMETRIC_KEY_PKEY
->         select ASN1
->         select OID_REGISTRY
->         help
-> diff --git a/crypto/asymmetric_keys/asymmetric_keys.h b/crypto/asymmetric=
-_keys/asymmetric_keys.h
-> index dc854cb737fb..4510260250ce 100644
-> --- a/crypto/asymmetric_keys/asymmetric_keys.h
-> +++ b/crypto/asymmetric_keys/asymmetric_keys.h
-> @@ -12,6 +12,3 @@ extern struct asymmetric_key_id *asymmetric_key_hex_to_=
-key_id(const char *id);
->  extern int __asymmetric_key_hex_to_key_id(const char *id,
->                                           struct asymmetric_key_id *match=
-_id,
->                                           size_t hexlen);
-> -
-> -extern int asymmetric_key_eds_op(struct kernel_pkey_params *params,
-> -                                const void *in, void *out);
-> diff --git a/crypto/asymmetric_keys/asymmetric_type.c b/crypto/asymmetric=
-_keys/asymmetric_type.c
-> index 16a7ae16593c..0ff8073dc908 100644
-> --- a/crypto/asymmetric_keys/asymmetric_type.c
-> +++ b/crypto/asymmetric_keys/asymmetric_type.c
-> @@ -565,8 +565,26 @@ static struct key_restriction *asymmetric_lookup_res=
-triction(
->         return ret;
->  }
->
-> -int asymmetric_key_eds_op(struct kernel_pkey_params *params,
-> -                         const void *in, void *out)
-> +#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
-> +static int query_asymmetric_key(const struct kernel_pkey_params *params,
-> +                               struct kernel_pkey_query *info)
-> +{
-> +       const struct asymmetric_key_subtype *subtype;
-> +       struct key *key =3D params->key;
-> +
-> +       if (key->type !=3D &key_type_asymmetric)
-> +               return -EINVAL;
-> +       subtype =3D asymmetric_key_subtype(key);
-> +       if (!subtype || !key->payload.data[0])
-> +               return -EINVAL;
-> +       if (!subtype->query)
-> +               return -EOPNOTSUPP;
-> +
-> +       return subtype->query(params, info);
-> +}
-> +
-> +static int asymmetric_key_eds_op(struct kernel_pkey_params *params,
-> +                                const void *in, void *out)
->  {
->         const struct asymmetric_key_subtype *subtype;
->         struct key *key =3D params->key;
-> @@ -603,6 +621,7 @@ static int asymmetric_key_verify_signature(struct ker=
-nel_pkey_params *params,
->
->         return verify_signature(params->key, &sig);
->  }
-> +#endif
->
->  struct key_type key_type_asymmetric =3D {
->         .name                   =3D "asymmetric",
-> @@ -614,9 +633,11 @@ struct key_type key_type_asymmetric =3D {
->         .destroy                =3D asymmetric_key_destroy,
->         .describe               =3D asymmetric_key_describe,
->         .lookup_restriction     =3D asymmetric_lookup_restriction,
-> +#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
->         .asym_query             =3D query_asymmetric_key,
->         .asym_eds_op            =3D asymmetric_key_eds_op,
->         .asym_verify_signature  =3D asymmetric_key_verify_signature,
-> +#endif
->  };
->  EXPORT_SYMBOL_GPL(key_type_asymmetric);
->
-> diff --git a/crypto/asymmetric_keys/public_key.c b/crypto/asymmetric_keys=
-/public_key.c
-> index d71747d93b2c..06e33c075c54 100644
-> --- a/crypto/asymmetric_keys/public_key.c
-> +++ b/crypto/asymmetric_keys/public_key.c
-> @@ -167,6 +167,7 @@ static u8 *pkey_pack_u32(u8 *dst, u32 val)
->         return dst + sizeof(val);
->  }
->
-> +#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
->  /*
->   * Query information about a key.
->   */
-> @@ -371,6 +372,7 @@ static int software_key_eds_op(struct kernel_pkey_par=
-ams *params,
->         pr_devel("<=3D=3D%s() =3D %d\n", __func__, ret);
->         return ret;
->  }
-> +#endif
->
->  /*
->   * Verify a signature using a public key.
-> @@ -464,8 +466,10 @@ struct asymmetric_key_subtype public_key_subtype =3D=
- {
->         .name_len               =3D sizeof("public_key") - 1,
->         .describe               =3D public_key_describe,
->         .destroy                =3D public_key_destroy,
-> +#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
->         .query                  =3D software_key_query,
->         .eds_op                 =3D software_key_eds_op,
-> +#endif
->         .verify_signature       =3D public_key_verify_signature_2,
->  };
->  EXPORT_SYMBOL_GPL(public_key_subtype);
-> diff --git a/crypto/asymmetric_keys/signature.c b/crypto/asymmetric_keys/=
-signature.c
-> index a5ac7a53b670..784cada449e4 100644
-> --- a/crypto/asymmetric_keys/signature.c
-> +++ b/crypto/asymmetric_keys/signature.c
-> @@ -12,7 +12,6 @@
->  #include <linux/export.h>
->  #include <linux/err.h>
->  #include <linux/slab.h>
-> -#include <linux/keyctl.h>
->  #include <crypto/public_key.h>
->  #include <keys/user-type.h>
->  #include "asymmetric_keys.h"
-> @@ -35,36 +34,6 @@ void public_key_signature_free(struct public_key_signa=
-ture *sig)
->  }
->  EXPORT_SYMBOL_GPL(public_key_signature_free);
->
-> -/**
-> - * query_asymmetric_key - Get information about an asymmetric key.
-> - * @params: Various parameters.
-> - * @info: Where to put the information.
-> - */
-> -int query_asymmetric_key(const struct kernel_pkey_params *params,
-> -                        struct kernel_pkey_query *info)
-> -{
-> -       const struct asymmetric_key_subtype *subtype;
-> -       struct key *key =3D params->key;
-> -       int ret;
-> -
-> -       pr_devel("=3D=3D>%s()\n", __func__);
-> -
-> -       if (key->type !=3D &key_type_asymmetric)
-> -               return -EINVAL;
-> -       subtype =3D asymmetric_key_subtype(key);
-> -       if (!subtype ||
-> -           !key->payload.data[0])
-> -               return -EINVAL;
-> -       if (!subtype->query)
-> -               return -ENOTSUPP;
-> -
-> -       ret =3D subtype->query(params, info);
-> -
-> -       pr_devel("<=3D=3D%s() =3D %d\n", __func__, ret);
-> -       return ret;
-> -}
-> -EXPORT_SYMBOL_GPL(query_asymmetric_key);
-> -
->  /**
->   * verify_signature - Initiate the use of an asymmetric key to verify a =
-signature
->   * @key: The asymmetric key to verify against
-> diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
-> index a3399b6c5b37..290e9c7df5c9 100644
-> --- a/drivers/firmware/Kconfig
-> +++ b/drivers/firmware/Kconfig
-> @@ -225,7 +225,6 @@ config TURRIS_MOX_RWTM_KEYCTL
->         bool "Turris Mox rWTM ECDSA message signing"
->         default y
->         depends on KEYS
-> -       depends on ASYMMETRIC_KEY_TYPE
->         select CZNIC_PLATFORMS
->         select TURRIS_SIGNING_KEY
->         help
-> diff --git a/drivers/platform/cznic/Kconfig b/drivers/platform/cznic/Kcon=
-fig
-> index 61cff5f7e02e..850319fb8c67 100644
-> --- a/drivers/platform/cznic/Kconfig
-> +++ b/drivers/platform/cznic/Kconfig
-> @@ -80,7 +80,6 @@ config TURRIS_OMNIA_MCU_KEYCTL
->         bool "Turris Omnia MCU ECDSA message signing"
->         default y
->         depends on KEYS
-> -       depends on ASYMMETRIC_KEY_TYPE
->         depends on TURRIS_OMNIA_MCU_GPIO
->         select TURRIS_SIGNING_KEY
->         help
-> @@ -93,6 +92,6 @@ endif # TURRIS_OMNIA_MCU
->  config TURRIS_SIGNING_KEY
->         tristate
->         depends on KEYS
-> -       depends on ASYMMETRIC_KEY_TYPE
-> +       select KEYCTL_PKEY
->
->  endif # CZNIC_PLATFORMS
-> diff --git a/include/crypto/public_key.h b/include/crypto/public_key.h
-> index 4c5199b20338..96473f3f6605 100644
-> --- a/include/crypto/public_key.h
-> +++ b/include/crypto/public_key.h
-> @@ -103,9 +103,6 @@ static inline int restrict_link_by_digsig(struct key =
-*dest_keyring,
->  }
->  #endif
->
-> -extern int query_asymmetric_key(const struct kernel_pkey_params *,
-> -                               struct kernel_pkey_query *);
-> -
->  extern int verify_signature(const struct key *,
->                             const struct public_key_signature *);
->
-> diff --git a/security/keys/Kconfig b/security/keys/Kconfig
-> index 3f64d60d0f8a..c0cd894d306c 100644
-> --- a/security/keys/Kconfig
-> +++ b/security/keys/Kconfig
-> @@ -22,6 +22,9 @@ menuconfig KEYS
->
->  if KEYS
->
-> +config KEYCTL_PKEY
-> +       bool
-> +
->  config KEYS_REQUEST_CACHE
->         bool "Enable temporary caching of the last request_key() result"
->         help
-> diff --git a/security/keys/Makefile b/security/keys/Makefile
-> index 5f40807f05b3..aafd28f7ee2f 100644
-> --- a/security/keys/Makefile
-> +++ b/security/keys/Makefile
-> @@ -22,7 +22,7 @@ obj-$(CONFIG_PROC_FS) +=3D proc.o
->  obj-$(CONFIG_SYSCTL) +=3D sysctl.o
->  obj-$(CONFIG_PERSISTENT_KEYRINGS) +=3D persistent.o
->  obj-$(CONFIG_KEY_DH_OPERATIONS) +=3D dh.o
-> -obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) +=3D keyctl_pkey.o
-> +obj-$(CONFIG_KEYCTL_PKEY) +=3D keyctl_pkey.o
->
->  #
->  # Key types
-> diff --git a/security/keys/internal.h b/security/keys/internal.h
-> index 4cf6b8070227..1821ba1165c1 100644
-> --- a/security/keys/internal.h
-> +++ b/security/keys/internal.h
-> @@ -316,7 +316,7 @@ static inline long compat_keyctl_dh_compute(
->  #endif
->  #endif
->
-> -#ifdef CONFIG_ASYMMETRIC_KEY_TYPE
-> +#ifdef CONFIG_KEYCTL_PKEY
->  extern long keyctl_pkey_query(key_serial_t,
->                               const char __user *,
->                               struct keyctl_pkey_query __user *);
-> diff --git a/security/keys/keyctl.c b/security/keys/keyctl.c
-> index 22cdec278768..8a905e6d54a7 100644
-> --- a/security/keys/keyctl.c
-> +++ b/security/keys/keyctl.c
-> @@ -28,7 +28,7 @@ static const unsigned char keyrings_capabilities[2] =3D=
- {
->         [0] =3D (KEYCTL_CAPS0_CAPABILITIES |
->                (IS_ENABLED(CONFIG_PERSISTENT_KEYRINGS)  ? KEYCTL_CAPS0_PE=
-RSISTENT_KEYRINGS : 0) |
->                (IS_ENABLED(CONFIG_KEY_DH_OPERATIONS)    ? KEYCTL_CAPS0_DI=
-FFIE_HELLMAN : 0) |
-> -              (IS_ENABLED(CONFIG_ASYMMETRIC_KEY_TYPE)  ? KEYCTL_CAPS0_PU=
-BLIC_KEY : 0) |
-> +              (IS_ENABLED(CONFIG_KEYCTL_PKEY)          ? KEYCTL_CAPS0_PU=
-BLIC_KEY : 0) |
->                (IS_ENABLED(CONFIG_BIG_KEYS)             ? KEYCTL_CAPS0_BI=
-G_KEY : 0) |
->                KEYCTL_CAPS0_INVALIDATE |
->                KEYCTL_CAPS0_RESTRICT_KEYRING |
-> --
-> 2.47.3
->
+Set SEND_ZERO_PACKET for it, so that such writes end with a zero-length
+packet. Match on bcdDevice, which is 1.00 on the clone and 0.01 in the
+genuine firmware. The entry has to be above the generic ACM entries,
+because the first match is used.
+
+This does not help with another bug of the chip: it stops accepting data
+when a single write is longer than 1024 bytes by a full packet or more.
+
+Tested with v7.0 on such a clone (marked MEGA16U2 2248 PH M3E28Q): 64 byte
+writes to the Uno bootloader get 32 of 32 replies in three runs, and none
+without this change until a shorter write follows.
+
+Link: https://github.com/iwtga/uno-r3-fake-16u2
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Alan Almeida <alan241093@gmail.com>
+---
+ drivers/usb/class/cdc-acm.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -2093,6 +2093,11 @@
+ 	{ USB_DEVICE_INTERFACE_CLASS(0x17ef, 0x6161, USB_CLASS_COMM),
+ 	  .driver_info = VENDOR_CLASS_DATA_IFACE | ALWAYS_POLL_CTRL },
+ 
++	/* Arduino Uno R3 clones with a fake ATmega16U2 (genuine: bcdDevice 0.01) */
++	{ USB_DEVICE_VER(0x2341, 0x0043, 0x0100, 0x0100),
++	.driver_info = SEND_ZERO_PACKET,
++	},
++
+ 	/* control interfaces without any protocol set */
+ 	{ USB_INTERFACE_INFO(USB_CLASS_COMM, USB_CDC_SUBCLASS_ACM,
+ 		USB_CDC_PROTO_NONE) },
