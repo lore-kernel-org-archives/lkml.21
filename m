@@ -1,67 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798395293;
-	b=EFcR+uQqj4T287soQ/EZ0Tp092736BUWWfPXCq8nhv/ld83Cw638HXAZ5DoftEpa+ZGu
-	 uXflB3yG0GkKLI6nqQK2Yb/2KZr1CtP2EneQseAjVYr3jnyyVXoMdhWvfBCfX7LKFc0vG
-	 erfJ4GsPL6Sp6mCc1RYZguWkiAF60PP9JwdyYprIAZCP8sN7bAgIGQsYkMk3jH2X5qjQY
-	 Qo/EcsBUQLe54kZLfDUEZcx+B7Ko7mDIH+C/Vj12pjv5w7Y6bqxb9M86mIxkxzqlftM7Q
-	 CNtVpeEf0vI9/IzARXH13NbAZcJ/VB1HaWHh8kjQ+vq3unzw8xV1s+Nrtfpvt/wj2nA==
+	t=1798395323;
+	b=kwe618ExHq1IHapaoD8uQDICqMQqEWKwFnRZSH7x9w+vJv95NyQorNk2yXNUYID6vaxp
+	 XlZudDur2jFdu5MbT9SFU5lUSa9l3Tx5+B0A0670x/e/3xCd7omMWZB0Wl7zZg0Q6C5KN
+	 SqaoU4EgdUEBjKDhwo4pEeiCF0c9PS0hQezffTOzvwYM80K8nNvxwYO7czAxdboLjV3Zc
+	 7lAXbQpxQtpbzQZ/FzL1w6HDiUilLbjDZXJ/GTA4/5KffqGWswM5DFNdJiTWQn5dFRw0x
+	 7NaNtnI0MdaKzuocrpwpMHAQCMI88jp+gFPXOeAcLbWovPLxElwvHAC0LB2Ls24KMqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798395293;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=dw4PUOxE6Y5WR2PIdeAW/8HyThdqid1e6b2izBV6fvM=;
-	b=BA4mdprTZvFHrQAl0uJ5Ihoo2kRXTNDKt8LZ6yoh/AemeA9QcJ8aQgy9XJE51H6otj+s
-	 ZGgztMiIX+ftVIXOHmexUcIgLkk/oWkXW24BGZmUo3mDd7Nak0+16a8/hW1VfOuizWnha
-	 2Am/IAfvxZI+wcYRWIRbsTndRm0riUHVCUx24P5SSmeZpZ/FfOu3pgvzxbEVt6thAESCT
-	 S16tm05uvwFJqU4SCEa1C6TGez7ZD2esNn5vsQs0UNEC+GNboVCXGZeuqSr8gAoQ9lBik
-	 111k2SG7TjIyUwyl11+jWI/+8IxqheXrwazz3z/vIyrZcrfI+A34YWxbmjbKm62P8ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798395323;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:
+	 Message-Id:Content-Type:Mime-Version:Subject:Date:In-Reply-To:Cc:To:
+	 References:X-Mailer:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Info-Out:X-JNJ;
+	bh=7PC046ORNuM5DZqg9tDE7/Z8iJTMsW7kpZS00oCwnfg=;
+	b=xQfzwzjrLLDamDlPPJyzXpEaGxUNE9onUknTRhJp69k821OKtnc8sDObzCdi5nlb5rP6
+	 8obXiN7KZ1cE9eWTMFsK1wlcKBch+VbWQkVslRlLmCP6YYW2nIuCgwkgEI7TWJ8NO0MsS
+	 1FIWNKrZIlGZ3MuN1cuwPrDN8tMulf8LSCq8TnIUVRdo5WUtOeH8Q0/CoYZ/cvK1IITv1
+	 7P0R+luAkpDGcAfD3iotiM1hwwDSYlaw3n3Mg7oBJ7TCBjBpUj5bUGGv9CRM03fP6XM73
+	 oqOBLh8J6yqaguM9Ui9KMditEtTGik0wZl3Xt+5SYIoXjNmCY8ieLPpjF+xhJ/+oP1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mythread.it;
-	spf=pass smtp.mailfrom=mythread.it;
-	dkim=pass header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=TMohA3TN;
-	arc=none smtp.remote-ip=62.149.156.136
-Received: from smtpcmd12136.aruba.it (smtpcmd12136.aruba.it [62.149.156.136])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=RtPJfJjF;
+	arc=none smtp.remote-ip=57.103.78.221
+Received: from outbound.st.icloud.com (st-2004i-snip4-11.eps.apple.com [57.103.78.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7405E606A320
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:14:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7405E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mythread.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mythread.it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0364606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:15:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0364606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=TMohA3TN
-Received: from fedora ([94.34.125.0])
-	by Aruba SMTP with ESMTPSA
-	id hslYxtgPfV5J9hslYx0EUW; Sun, 27 Dec 2026 19:14:44 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mythread.it; s=a1;
-	t=1798395284; bh=r4NvQzMzxyn3zer7SssAC2FUxqvPdyFJKzl4VNXKv3M=;
-	h=Date:From:To:Subject:MIME-Version:Content-Type;
-	b=TMohA3TNtmxbn+Z8rZQFbSy6UcNNvVi6r3LF7rD9PIfWNJVDv24+nqG/sg6ma93dp
-	 PFQ9H1yaxWf+6wwBwuPlF9A/cP6gV9IqZvzJrjEYQWAz8h6kUiUWXD1kvaem3AIPMu
-	 yAG+LOr+6O58D00O7UvJsk/tzzsdfL+tYGvJEFOKA5N3gSB5oR6J5sRIMmHxyh15gv
-	 Kh33CQ7R074oJ74a0ZymGIbm9kNph2ajjNZZBXP48YKGQs21IMcDi1sbhc8JwQWfUI
-	 z8y4xO7XFy3Y2gDkNPyYTJJOFuZg/NaQlZfHf8N/8p3l6wHhql6EC3UGOzIUx2RuIW
-	 I6BiYFPTb4N4w==
-Date: Sun, 27 Dec 2026 19:14:43 +0100
-From: Alessio Ferri <alessio.ferri@mythread.it>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
- <zajec5@gmail.com>, Philipp Zabel <p.zabel@pengutronix.de>, Florian
- Fainelli <florian.fainelli@broadcom.com>, Broadcom internal kernel review
- list <bcm-kernel-feedback-list@broadcom.com>, Thomas Bogendoerfer
- <tsbogend@alpha.franken.de>, Jonas Gorski <jonas.gorski@gmail.com>
-Cc: linux-wireless@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, Conor Dooley
- <conor.dooley@microchip.com>
-Subject: Re: [PATCH v5 0/5] bcma: support the BCM6362 integrated WLAN
- backplane
-Message-ID: <20261227191443.6a81f0c8@fedora>
-In-Reply-To: <20261227-bcm6362-wlan-v5-0-4c40ce5a2666@mythread.it>
-References: <20261227-bcm6362-wlan-v5-0-4c40ce5a2666@mythread.it>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=RtPJfJjF
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-9 (Postfix) with ESMTPS id 62DF018001B1;
+	Sun, 27 Dec 2026 18:15:19 +0000 (UTC)
+X-ICL-RepId: 01a2b8b6-d425-7641-b47a-4719d74720de
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798395321; x=1829931321; bh=7PC046ORNuM5DZqg9tDE7/Z8iJTMsW7kpZS00oCwnfg=; h=From:Message-Id:Content-Type:Mime-Version:Subject:Date:To:x-icloud-hme; b=RtPJfJjFvIgtrNTJNz/w/3e4Y1N636oXHPza9f+89LosC6sRNcTXRsbmD5KGM66vSbkqx9arIHERM7MaXWRLJYqvZQEWFMnWV8GsxINS6JYsvR1tg8p5RfSCKoH/QqAmD2UI0zSbSi9fprSxPDHuAmMjtuaZMuOwNCBa1CNlACdbShqoE97i//pPxIT/H6+3VtDuUc+iHmS45/TEBAfPZ2M4TiIZvzEprOFyPLx4xYPafHo7an280iwor5IMc7yRKUDoDCTxm+yzd8DK/6Tpxrikinn+baP7IoXs4eZ8OGWBWgIEEBpAt8oIyqNKaqRJnCQ/7753k3uYz5qSNzT7Rg==
+Received: from smtpclient.apple (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-9 (Postfix) with ESMTPSA id 58C311800200;
+	Sun, 27 Dec 2026 18:15:18 +0000 (UTC)
+From: dominik.a.frisch@icloud.com
+Message-Id: <65DD2EE1-566C-4D14-BDDF-F1C55912FB40@icloud.com>
+Content-Type: multipart/mixed;
+	boundary="Apple-Mail=_27AADE56-E506-4F59-8D8E-5A5099CDF7A6"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,25 +55,122 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
+Subject: Re: [PATCH] io_uring/net: keep waiting when a connect retry gets
+ -EALREADY
+Date: Sun, 27 Dec 2026 19:15:06 +0100
+In-Reply-To: <20261227180545.76213-1-dominik.a.frisch@icloud.com>
+Cc: io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+To: Jens Axboe <axboe@kernel.dk>
+References: <20261227180545.76213-1-dominik.a.frisch@icloud.com>
+X-Mailer: Apple Mail (2.3901.300.60.1.1)
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA3MiBTYWx0ZWRfX4cA/ZnYJARmh
+ WEtgZcJIh0f/XlptQ7tIiwV4ZiofEiNNLcQWXgKLy6WlJUvNt+8UWOg89aXdEpgVcZBb7FNtMkC
+ ZXMfpQW+RseL7htm/552mRr06yTJsPxpgZjUBvx8epNHfhBFn/3wgAOTbbdvAnkmmTfKxtjDeZf
+ GGwU1rcs5xUdI3p3q4+ov/oXhgCB3wEH/XCMh7kRglHXLpSHosOhVEx3+lLAfzzIsXMQoJh1rjd
+ xsz+8xx83UWVvEO3Ud6zitJlbKw9Yza4h+SU2bt/tYS10gsSvGY3rjpNWeGdom35LHLb4Fjgpre
+ tph4HhrkZbh0DIclv3tnKjVB7OeOEWJwF1eKBjVNaZGFg+kvfNwW6gehAqHJvo=
+X-Proofpoint-ORIG-GUID: _1xFOwoITmqZsKeaWK6Q5-chtVi8TpzU
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA3MiBTYWx0ZWRfX8Je9GNTl4St3
+ /Klrr+CvIkdBa5E3tKe/HFqGYF8v9PmhTFSr8frN4eMIaLtbH33PcfBTwkEDJJ64xaRk8yCdo1Q
+ ySgL6x0MzR+T8X7tmHRrbZt1DeyMpus=
+X-Proofpoint-GUID: _1xFOwoITmqZsKeaWK6Q5-chtVi8TpzU
+X-Authority-Info-Out: v=2.4 cv=Nu9E4MdJ c=1 sm=1 tr=0 ts=6b3155b7
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=0kMCx4jyGeMA:10 a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22
+ a=LARLWQ_3gZdgqLtsqUzo:22 a=2IuCkghChJ_8qUNiVmMA:9 a=CjuIK1q_8ugA:10
+ a=nKw9pFFl270dQlkhYI8A:9 a=JMNH9X61SiQA:10
+X-JNJ: AAAAAAABJUUXqr6PZjeoooJuFv3rNIbn0OfodulUuOKcwrcfIdJZ2OGmMaD2WO0C0Hw3R/
+ eOjPS/Kx+FgYNQbmMmvCR/ft6Q+jhqHTIl0UjsgPGsv2qs6uazKspYclN7yNLtyu5qcUUZ
+ qAySgdreNfAWJ1hGfQJ3sGC+1XzrdisSrF8SJz2MMhz9N7meqJEuaqa5vQp2vvoCKLNPHn
+ C0+E4ZDDj55VHL3mPNX+jzl/Xh/4/FLj4tufdW6reM0BWG9Iq+IcU06taFkLVV3h5nnwAj
+ gOqVcfpz/88TF0pDiMkm1PF5pSAtLyQnvXu6alhdltfyBukJw7ljvRsOud9FA46tbD7sJg
+ 0rtzJlpl1TTKabsBsX/+hDZyYjN6m4OAkvBopg3iVOtWUqihGiKh5D1Y5lmJQHSya1rF36
+ Era1lF3xCvcC1oBBUfssrEVS7lX+lG5VMUPR37k5cORCymiZMtEJ3nPpdkeh3LNERsQ3Sk
+ hvnzD2LaDzHe5FFzjHWFP/d1YADIJ0s1YJOKKeT/kSo7+uAQ2BnzJYpHvsR0++O1X0niop
+ V5X3Ucdt1Vs90kEcYgebGBtCAQHf1Mxnt65tVuno+BDuir4NmhKpR9huvw2+kdEED3g35U
+ 26yzoWoBqRvd5SVME9ibw0C0Ii5g22zgAquZKgIpuYLMcgIlWs1eKG13J8SEfxFES8B7cW
+ vbVNiWlEisksYI8/qn4jkqLWmaLE+VAO6i60GIH2tWb6qjVRb2DPERTwNyxxxh57DuaXMl
+ 1aKbwX3ddROZgywOcPWWAPp8RfcT48nav1jodioLCK7oS4ijzgXt8G6XRW7iNF07zAohxG
+ 494bB3Y2nszJsDuYmWxXJzmg38XUMnBGN+ap7M4JTrnWs6wmNVLtrT6+PpUY8y51JM+038
+ uGnR6uCi9EFOUQSgme2HT1L0SeeInWDVqLWUTmITJedv/N3z7NShaQikvI2Ppeg/4EEjMm
+ NSeTkQnaFWttF3eK+U1vbeQsqiHGupS7ofLF9iNRMjDOG6/rf/YJLQO3cqUDuw9/YuRkjq
+ kJMjrzRf3aq1CME0cKhiXpKphwP1G/iZJexvXoLYRV6ELnjMaCgi2TbMuAnIeAdsCBWqWI
+ ZqtfcSdjehQouNa4aW29bn2SVVJKF++E+p0diokgRgVQkEgkS5gKTKz4xtH+m973tkzn8B
+ 3XOdWHtgNp+wCUG7p+duG5wmS98FIvUtA5hZgxVpVDr9smA1s=
+
+
+--Apple-Mail=_27AADE56-E506-4F59-8D8E-5A5099CDF7A6
 Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfGKdoXd5uahRDxw4tVoFfRWm8CoIyl6pgLuwi5BbM8tLJUkArmVQyWtKUOmO7cBiwjZtx/UfxNxSJjOflkgzEaDng6w+bZkrOVaYcJwsaLRfwyGa0zlr
- z8EzjGpki/DSknvW90E/BrfR8zxqIAi0khJ9IiLqWBtnHA1rvpYupKXYt165tJ2NsdgmfoBlexCbDQTy+qGHQjzbyE71D1lYlQAiisbQX/T0PoipZs8rQvrr
- E61ztMAKjqbUxvBQcqetsuGpwNJqI9jWzKyHbTtbdO8x2JCuKm8KVNkXRhibFeODa/ZNBfop7jV65uteIWfvszkiInnIINtwK5+bcBtrVyL4nev9XzbYi0kP
- d4nBAtB8oazczcOsolnQ+CwpTMnrSgFQh/elBWAwfn2WyKPKUsuujpD6a0dGwn1ZtTr1haw81tmxN9kBQiEcGmvVn9YlugcbsgMdsSi1wZwjTpO6ZCxN/bwJ
- 9KK3KpwYs3Ah693DShMoaun3plIVjnEEsK3RLDiIC+VWUbLWPUPGfijzHxklpaPYt/wpljo46ZdPt2Fid9x/PCjrQtZeO+/+E/L65U48BSbK/gGMm/Q1LTvV
- L6FohxEKX9ttWp5G4K7muDYN9H33r/+tI87WFTaE8NTTHon+Bf5l9B5y10FnvDggYoA5zVQS2TSn9L00aGjeqCOf
+Content-Type: text/plain;
+	charset=us-ascii
 
-Il giorno Sun, 27 Dec 2026 19:10:04 +0100
-Alessio Ferri <alessio.ferri@mythread.it> ha scritto:
+The test program is attached. It needs the vsock_loopback module:
 
-> Changes in v5:
-> - Rebased on v7.5-rc1, no changes in practice
-> - Collected an Acked-by sent in v3 from Conor
-> - Link to v4:
-> https://lore.kernel.org/r/20261104-bcm6362-wlan-v4-0-f001f6d75dc3@mythread.it
-> 
+    gcc -O2 vsock-connect.c -o vsock-connect
+    ./vsock-connect 2000 4
 
-Obviously I meant "Rebased on v7.5 pre-rc1", I still cannot travel in
-time.
+It runs 4 processes with 2000 connects each, first through io_uring and
+then with epoll for comparison, and counts the connects that fail with
+-EALREADY.
+
+--Apple-Mail=_27AADE56-E506-4F59-8D8E-5A5099CDF7A6
+Content-Disposition: attachment;
+	filename=vsock-connect.c
+Content-Type: application/octet-stream;
+	x-unix-mode=0644;
+	name="vsock-connect.c"
+Content-Transfer-Encoding: 7bit
+
+// Build: gcc -O2 vsock-connect.c -o vsock-connect
+// Needs vsock_loopback. Usage: ./vsock-connect 2000 4 (connects per process, processes)
+// io_uring vsock connect: count EALREADY, then see whether that connect finishes anyway.
+#define _GNU_SOURCE
+#include <errno.h>
+#include <linux/io_uring.h>
+#include <linux/vm_sockets.h>
+#include <poll.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/epoll.h>
+#include <sys/mman.h>
+#include <sys/socket.h>
+#include <sys/syscall.h>
+#include <sys/wait.h>
+#include <unistd.h>
+static void die(const char*s){perror(s);exit(2);}
+static int run(int use_epoll,int n){
+  struct io_uring_params p={0}; int r=syscall(SYS_io_uring_setup,4,&p); if(r<0)die("setup");
+  char*q=mmap(0,p.sq_off.array+4*p.sq_entries+p.cq_entries*32+4096,PROT_READ|PROT_WRITE,MAP_SHARED|MAP_POPULATE,r,IORING_OFF_SQ_RING); if(q==MAP_FAILED)die("mmap");
+  struct io_uring_sqe*s=mmap(0,4*sizeof*s,PROT_READ|PROT_WRITE,MAP_SHARED,r,IORING_OFF_SQES); if(s==MAP_FAILED)die("sqes");
+  unsigned*tail=(void*)(q+p.sq_off.tail),*arr=(void*)(q+p.sq_off.array),mask=*(unsigned*)(q+p.sq_off.ring_mask);
+  unsigned*ch=(void*)(q+p.cq_off.head),cm=*(unsigned*)(q+p.cq_off.ring_mask); struct io_uring_cqe*c=(void*)(q+p.cq_off.cqes);
+  int bad=0,later=0,other=0;
+  for(int i=0;i<n;i++){
+    int l=socket(AF_VSOCK,SOCK_STREAM|SOCK_CLOEXEC,0),k=socket(AF_VSOCK,SOCK_STREAM|SOCK_NONBLOCK,0);
+    struct sockaddr_vm a={.svm_family=AF_VSOCK,.svm_cid=1,.svm_port=VMADDR_PORT_ANY}; socklen_t al=sizeof a;
+    if(bind(l,(void*)&a,sizeof a)||getsockname(l,(void*)&a,&al)||listen(l,4))die("listen");
+    int res;
+    if(use_epoll){
+      int e=epoll_create1(0); struct epoll_event ev={.events=EPOLLOUT}; epoll_ctl(e,EPOLL_CTL_ADD,k,&ev);
+      res=connect(k,(void*)&a,sizeof a)?-errno:0;
+      if(res==-EINPROGRESS){ epoll_wait(e,&ev,1,-1); struct sockaddr_vm b; al=sizeof b; res=getpeername(k,(void*)&b,&al)?-errno:0; }
+      close(e);
+    } else {
+      unsigned t=*tail,x=t&mask; memset(&s[x],0,sizeof*s); s[x].opcode=IORING_OP_CONNECT; s[x].fd=k; s[x].addr=(unsigned long)&a; s[x].off=sizeof a; arr[x]=x;
+      __atomic_store_n(tail,t+1,__ATOMIC_RELEASE);
+      if(syscall(SYS_io_uring_enter,r,1,1,IORING_ENTER_GETEVENTS,0,0)<0)die("enter");
+      res=c[*ch&cm].res; __atomic_store_n(ch,*ch+1,__ATOMIC_RELEASE);
+    }
+    if(res==-EALREADY){ bad++; struct pollfd f={k,POLLOUT,0}; poll(&f,1,2000); struct sockaddr_vm b; al=sizeof b; if(!getpeername(k,(void*)&b,&al)&&b.svm_port==a.svm_port)later++; }
+    else if(res)other++;
+    close(k);close(l);
+  }
+  printf("%s: %d connects, %d EALREADY (%d of them connected afterwards), %d other\n",use_epoll?"epoll":"io_uring",n,bad,later,other); return 0;
+}
+int main(int c,char**v){int n=atoi(v[1]),j=atoi(v[2]); for(int e=0;e<2;e++){ for(int i=0;i<j;i++) if(!fork()) {run(e,n);fflush(stdout);_exit(0);} while(wait(0)>0); }}
+
+--Apple-Mail=_27AADE56-E506-4F59-8D8E-5A5099CDF7A6--
