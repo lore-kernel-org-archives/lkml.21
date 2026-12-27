@@ -1,88 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798366161;
-	b=uAOkmvQpJCnk+uUY1XXHvtj48+BBx3me7QOxpITEOEPIr5LrtOZb+xmTbpLAoLZtt1uU
-	 1tgMWzxV+R2vdQLnKkBvPJGq4MczEU3VE4FdW7tFgocmDHobNziF2sGpKt7IEiNiHVxvJ
-	 IUVPDd8u5k/eg0wLNZoYlfwSz4V5s0CDOLtn89LVVgYQuyxaPe+dDBdILwMdrb5NOpJJj
-	 bJKPaRLUgegFnUIhx50loUpSeq6NkLQtkN1lecTH3XxNpRx4nlDHw3BKqb3ieON0Xa1H2
-	 vhYFIehX3mf+CgSv6Wuz2ez9Tq08Oxoh2NSBlm0JF1PrfxqMGNUexYudq9FLAlkZhjQ==
+	t=1798366190;
+	b=VLgUP3N0odp+fiO8+uaMlewWBl8y4lGft5zMoo0BbSVjoravtzO1GnFaejX7v+e8OAF9
+	 td/tJ/SGEsXbsMxOAhZC0V9QBPuzghzMRcdyNUVkRjq91NXaC1lCZO5+Phsff7keVgI7a
+	 pEW5fhkcWbO3AEb+P6pUXF8M5Ga2LhOp//bdVlP+qecYWTcBIsgkaOX+th6iqJ8v41IKg
+	 1Mvw9mVNBRYVMzdjfdU+u87al0wG8UZmoJJloz44IY1/U8YnImuXuDQ+IGKrl8vTbEIJV
+	 mL3U4CoV5zYxHrVtwXLxVgVlGGX6KIOX/3t5yH+m8QbJatcF637xqK4fH4dsmj8jytA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798366161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798366190;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=C8AuEnoC4unHcpqxZqYjrHru5j3e4PtdBiapEENmyR0=;
-	b=5U7PGdgzQQKCxeu0XY9YBmrLKTkDychsETyiU6zJG82muN8Pt7Eb8W8MmQqg6PPbUuZP
-	 foTeiauMG4f4t31x7/Fi5iGna/BM7bmUgwsVm44S4QlYer1Jf/2g9QTZls92mSyEaS6mx
-	 rTVExeU5bjTjG7xdkFiP9ag/0CZxxWQyjBl+Wiq0Z1MJWEH3meESuQ2Afp2UJ5rJ6rTs1
-	 eTiixcM7pPtCIXv1rW9x7UE2DjLcSGcbFLg0V7dJvWPDrQyq6woDNe2DBnD/WKQT2aVy+
-	 JnrOPGRJBLZ7IdwlA2FhnJLoOhAEDe3UEEx5tD2UIK47kMHSGxwV3tjB1riSAd++o0A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Wi1q1ZcA+mleDHk1EYYEibZqCbgrFSSBntRLcidv3ts=;
+	b=2XgtKg1ItxVSNMEyMXXKobC80Rs/Ckm1PSVwJ5b7dYeRHHCd3FNLfKgOV01ZrUU70uhX
+	 LphXlxQv1qYHqQqyoE2+TjRtAT4Jqr2cfl14Qbddm0zE2k4Ma5LoDP7/454IOfkh5LV8M
+	 RF0o1bu4AnratNQ3m+IEPf2SzEt6F7SfxLNbb0m2/hgDxAa78X4WzETIBTwyTQumCKC46
+	 SAIjswJgS9bC/yk1aiw952m1oh0b3VaLLNKtM26rpp2sRhAOTho32UTx8qb/tn2rAVY+r
+	 H0jYdPqmdsoYyn7SQQWkOimAeqgoEdnDFOFmzzDMMjOkVG287P2PzVb1cAKqEqfVuZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l9cnYr4s;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VEY4+0rW;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C40F606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 10:09:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C40F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F81E606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 10:09:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F81E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l9cnYr4s
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so32378955e9.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 02:09:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VEY4+0rW
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f15e363f36so1055604f8f.2
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 02:09:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798366159; x=1798970959; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=C8AuEnoC4unHcpqxZqYjrHru5j3e4PtdBiapEENmyR0=;
-        b=l9cnYr4sK7lUU7d616z4HFgCGeIEDowsYA/Mg+xyADSQ1NHCMCippOdS8brSOKc9VB
-         8EEjtjjF7afAVjwmSPBFx5iehgtezX6EkBq2qLXhDWPFja3DawZde7AQo5oJR8M2nUi6
-         QbQqJXk/QkoLxfj1lOS0Ek4WGBKMrFpHV4aJ6bZsqXlWKBRkTH5dTST7mqyDqBM3Ccv+
-         jmLRahI6DW/AK6bhbgf0RmjlMWpSYRxqU/dndixA7O6NtUTZ3k79yJ2gu5j5s8XnXsGW
-         u1SbEZ14BFp94omRVBcfX1fyAk2wAjO4qdLjEF/pcT/oefUDJYCpQZYfVV85Vq5KgKbJ
-         N5vw==
+        d=gmail.com; s=20260707; t=1798366189; x=1798970989; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Wi1q1ZcA+mleDHk1EYYEibZqCbgrFSSBntRLcidv3ts=;
+        b=VEY4+0rWrynQ465r/ncBE9tfndQITFE88C7iQb0qu5ZApkR1Om6qvj2ryPIM74y3h8
+         ns5PrM7QbHoKZwuXeMHUnLW3OYLFX2QbXaAKyo8lGbUCJgtTTeHUtiLgYkEi4MT30rWX
+         ZYxah8Lx9XHGjl+JC1eOZAzgysbA+FXAkPFucy5tmgPUXv6RATr7ZDEEvtB1SXncjeUy
+         GPKb3o9OScOWbE6Aq5RkUAVZGbbmOBsMPUXymFOr0FxLffq7MoNCXvRG2mGXlaO7QnZD
+         7vxn2VjHxx9IFH//2O+EKLLjVEMjRL96Rtkl8MUe7Pbc2i9aZjdzqI8s4HMzXxCfWy6R
+         sqRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798366159; x=1798970959;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=C8AuEnoC4unHcpqxZqYjrHru5j3e4PtdBiapEENmyR0=;
-        b=qNypAII4wfrZTZEqROX6gS1q0nFeeCwnpb/BMiQz8hX1lQAHNOJJtU6n72WNSvoOuQ
-         bqWe2jlBcC0m0Z0MLvJY7KIAtlInfgnSVp/z8nM4D0QQj+T9LxCMvQ6rkX2cljqNoRHA
-         BjT9XM6z//icD4Wt+e0bgE+O9KEkRCmxRO9/ZYoPzyxVyvgQLGpf4+HI5rrukV6JBuMy
-         t0KPXCO8L2bRrafmslqC686bglbQ1MOsu615IlBwYFfCDAogkv7uPEuNf/yOvTc/pAD5
-         8UMv0ZRYyo0IsH9EbAbxg5911dQU5VWt3s8AWk+YHb7L0D1jzLd/y0A2N8v+hBoe5/k8
-         Psiw==
-X-Forwarded-Encrypted: i=1; AL+hErEvpmMqrtTpCu3LFZUB5/pZm467SnG3H5YHradO+64plKBV00P6TyHWdYOm5+6Q+T3DzLFPMLlQvxGec/8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2Bn+Vux47ua0d1CmyOdVvCwVLUQCbPhAT9+VPmDLQlwYsqk1R
-	JRPdg+6LVxG5bfMJlbCNDoUuqITD2hsU1WeDID0a54u3NxMSJLuEfqHq
-X-Gm-Gg: AZFdTZeAcNous87dw3QTYYA+yzZNYmHdALZWrmKLIZ3WfmhYIQrcXG4FGbuHJBKJeiC
-	2mAr8Sv/4w1i9BiLaVVouOLRD6JH2fum8psIB3g9kyqHeU66LcdgdgoHHvwy/Bn5bgmjZDOsiDv
-	AWCWWGJFvQNnt/f9hmFV/NncHRBJ/wRJVwhmyRsw9yS8KKiXUDu/FK7BxXW2cNU8RetqiKGvk2d
-	uzQaJCLRFv7lE5ccKzZkG/cc05Fu4mbNskxW2JnF9yueZIxK8FUimh2/93a+OXCUYkmzBHkJJRA
-	8ZGbSM4MmXPEBu5YNxrQGzZTMf3khJODznat8EiSSYVNLTLgME6TxjtpZLCt159cMDagKRpZ7u6
-	cFsTWPQSzkB39w5eClKSdOMAv8PAPNKTpNY2+SeS1RNQjUa4HkzHX8CpU/cB7d/5+tMuA1VViGN
-	tV1nMP6JmbH/S870+y3uPzcziQvQF+dmUYTAA/FEVHgTVS/9EJcBgyyZQjmeimu6aDlna7wPegK
-	ftjUWN9f8fRPmTBN6We3MhnLPIPxmkpboaKEgDFTIqNEL4Lg05Xu4WRaOe3XyLBa2s9UFVEN/iZ
-	VYica1yzfW5FUmf2jjr2QXYUWOfK26j8F4ym7+isQWM4IYMQHsxRZ4biPa1t3Nggb68xUhWX0LL
-	QahrJ
-X-Received: by 2002:a05:600c:46cd:b0:4bd:d4b0:c688 with SMTP id 5b1f17b1804b1-4bdd4b0c6e3mr294565535e9.8.1798366158755;
-        Sun, 27 Dec 2026 02:09:18 -0800 (PST)
-Received: from [192.168.0.253] (3EC96E3B.catv.pool.telekom.hu. [62.201.110.59])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bdccbcc642sm353818805e9.0.2026.12.27.02.09.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 02:09:17 -0800 (PST)
-From: Gabor Juhos <j4g8y7@gmail.com>
-Date: Sun, 27 Dec 2026 11:09:11 +0100
-Subject: [PATCH] MIPS: rb532: drop unreachable 'break' statements from
- get_system_type()
+        d=1e100.net; s=20260707; t=1798366189; x=1798970989;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Wi1q1ZcA+mleDHk1EYYEibZqCbgrFSSBntRLcidv3ts=;
+        b=ew+djSOy1t5ItkVhDuEX4+28jgcBHLf1+I1I0FEf3Ixnw9Y6sDMXhQZ8+zhyH1SgSg
+         xQAIXZMOjBuFCUizClaEyYjJSTZsq0BK6GSSDpGEQXYd1j4GavIFtCrT+uzeU2s8I0Gq
+         Xt0uX4fmeQDH4iOwquTbdZSgzGM9Ni1mWgjBAMiA/dWdr7vp5j5JUYA8MmliRDSX8frO
+         F9kKGVwKLrKqKPD2TvxzCYaJppumHGbaIXWp9rKyoIVrCKKZpw8SqLIcumFaC5ulmcN+
+         6iESq1CzF7xisB3QOgcWI5CB+wom+vmPZzm4D3+88dX73zrdKRUrdfuGW7yZR5YhXCMv
+         QGUA==
+X-Forwarded-Encrypted: i=1; AL+hErGrNEW0tEmNKmmAUV6+Kw9TMw60f+uMlSPmr9/8RWe4ifAZUseMRCyCJtlFErDjOCLijBbV67tBJ7j5HfY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4HS/oQoRFvc0Ybm/fqGS2RTEShT5poGJl1Lrp4Ol4IdczhViy
+	Yb5AkZvbxSX5PobZ6/unop2+P3FqCBi7rBbGjVM4w1vS5OLLAWW/lkKk
+X-Gm-Gg: AZFdTZfyPO86mO0MtMFKAnhQyUchZlJxBWauY5oYh2QY98lvMBLJVaY2f3EOr9OEXwB
+	Vzd0I9rOzoTXlsF1XoP1guHlndY/0sorGFXo0xZxQl0K3XsxUZzi3NHOBGrgZknk2DGevO9JCYa
+	kmLaIcXV6evYVWyg/SkNtcwES3BXF3NmnykjddAK1QFfZ+j1ZauNjRYVS3IulEW5Yj6/4xiU912
+	79dbnL/u/zPvp7+sx00RXAIfn0GhXpPoNrXbm5V34efPS/dzyD9/ca/Lce7/XMb+zpyYBUKyF4H
+	Ik3Y5vYZt+pK7c9fSwAH6gvjOm0ahsP7R+kPcU+sotvbZ0MKb0us0yCTR4FXYkFTaPvv74Zx6jm
+	fsDl+5STONpEtDUh3hwJNtHxNsTP1Ay2VTqBtRlnziISdYrjoiIdQx/oFpHC/pUEFhsiKM7aN8S
+	SymE8DRcHgBNxs/iZNl6EBakl17q91mfZWXbgH5JgcymgEp5OqpOhTH6TvKTbCnMjcschPScwqM
+	BxBb+1/qhRorC5r6Zazoi7VbHKZ6KIZwEdyzg3lroI66xob6taFhT2OQ17wsys0sF+wpyxzg8lK
+	61IzSY8Z5f+PM5dagJKjO3QyECbEzB4xBcPtWjbWWq7nVWrm1jtjY33WiK1dzxZr6WWYm3EXo65
+	b6o8r+iuRpO9ldbdXYYb8MRYf6Yk6A4R/
+X-Received: by 2002:adf:fe41:0:b0:4ef:f31c:9a0a with SMTP id ffacd0b85a97d-4f00e1d5176mr20237210f8f.44.1798366188960;
+        Sun, 27 Dec 2026 02:09:48 -0800 (PST)
+Received: from localhost.localdomain ([217.131.80.72])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm26670542f8f.29.2026.12.27.02.09.47
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 02:09:48 -0800 (PST)
+From: =?UTF-8?q?Ey=C3=BCp=20Can=20Akman?= <eyupcanakman@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>
+Cc: "Eric W . Biederman" <ebiederm@xmission.com>,
+	Raphael Bauer <raphael.bauer@atsec.com>,
+	Alejandro Colomar <alx+linux-man@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-man@vger.kernel.org
+Subject: [PATCH] signal: make sigtimedwait() sleep again after a spurious wakeup
+Date: Sun, 27 Dec 2026 13:09:42 +0300
+Message-ID: <20261227100942.65860-1-eyupcanakman@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,48 +100,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-rb532-drop-breaks-v1-1-ba0443151824@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MMQqAMAxA0atIZgM2tRW8ijiojRoEKymIULy7x
- fEN/2dIrMIJ+iqD8i1J4llg6gqWfTo3RgnFQA15Q9Shzs4SBo0XzsrTkZCD863z62K5gdJdyqs
- 8/3MY3/cDT/fOEWMAAAA=
-X-Change-ID: 20261227-rb532-drop-breaks-ed56456fc3e0
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Gabor Juhos <j4g8y7@gmail.com>
-X-Mailer: b4 0.14.3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The break statements in the get_system_type() function are unreachable due
-to the preceding return statements. Drop the dead code.
+If two threads wait in sigtimedwait() for the same signal and it is sent
+to the process, one of them gets it and the other fails with EINTR at
+the same moment, although no handler ran. It should keep waiting until
+its timeout.
 
-No functional changes.
+The thread that gets the signal restores its blocked mask before it
+dequeues the signal. __set_task_blocked() then finds the signal still
+pending and newly blocked, and retarget_shared_pending() wakes the other
+waiter for it. That one finds nothing to dequeue and returns EINTR.
 
-Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
+Restoring the mask after the dequeue is not enough. With several signals
+pending, a waiter is still woken for a signal that another one takes. In
+a test with 8 waiters, 5 ms timeouts and two signals about every
+millisecond that order gave as many wrong EINTRs as before.
+
+Go back to sleep instead, unless the timeout has expired or
+signal_pending() is still true after the mask is restored. Use an
+absolute timeout, so that sleeping again does not extend it.
+
+With a shortened version of the reporter's program the second thread
+failed with EINTR in 10 of 10 runs, and now times out in 10 of 10. The
+test with 8 waiters had 7129 wrong EINTRs for 10680 signals before and
+has none now. No signal was lost in 3 runs with 1000000 signals each. A
+handler, SIGSTOP and SIGCONT, and a ptrace interrupt still end the wait
+with EINTR.
+
+Tested in an arm64 VM on mainline at a79543c10b20. The sas,
+mangle_uc_sigmask and posix_timers selftests pass.
+
+AI assistance: Claude Code (Claude Opus 5.6) found the cause and wrote
+the patch, the tests and this text. I reviewed it.
+
+Fixes: b182801ab35f ("signal: do_sigtimedwait() needs retarget_shared_pending()")
+Reported-by: Raphael Bauer <raphael.bauer@atsec.com>
+Closes: https://lore.kernel.org/lkml/e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com/
+Signed-off-by: Eyüp Can Akman <eyupcanakman@gmail.com>
 ---
- arch/mips/rb532/setup.c | 2 --
- 1 file changed, 2 deletions(-)
+ kernel/signal.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/arch/mips/rb532/setup.c b/arch/mips/rb532/setup.c
-index 51af9d374d66..e42469b01f34 100644
---- a/arch/mips/rb532/setup.c
-+++ b/arch/mips/rb532/setup.c
-@@ -73,9 +73,7 @@ const char *get_system_type(void)
- 	switch (mips_machtype) {
- 	case MACH_MIKROTIK_RB532A:
- 		return "Mikrotik RB532A";
--		break;
- 	default:
- 		return "Mikrotik RB532";
--		break;
+diff --git a/kernel/signal.c b/kernel/signal.c
+index 83dd7c162..c0f283c41 100644
+--- a/kernel/signal.c
++++ b/kernel/signal.c
+@@ -3820,6 +3820,8 @@ static int do_sigtimedwait(const sigset_t *which, kernel_siginfo_t *info,
+ 		if (!timespec64_valid(ts))
+ 			return -EINVAL;
+ 		timeout = timespec64_to_ktime(*ts);
++		if (timeout)
++			timeout = ktime_add_safe(ktime_get(), timeout);
+ 		to = &timeout;
  	}
- }
+ 
+@@ -3831,7 +3833,7 @@ static int do_sigtimedwait(const sigset_t *which, kernel_siginfo_t *info,
+ 
+ 	spin_lock_irq(&tsk->sighand->siglock);
+ 	sig = dequeue_signal(&mask, info, &type);
+-	if (!sig && timeout) {
++	while (!sig && timeout) {
+ 		/*
+ 		 * None ready, temporarily unblock those we're interested
+ 		 * while we are sleeping in so that we'll be awakened when
+@@ -3845,11 +3847,17 @@ static int do_sigtimedwait(const sigset_t *which, kernel_siginfo_t *info,
+ 
+ 		__set_current_state(TASK_INTERRUPTIBLE|TASK_FREEZABLE);
+ 		ret = schedule_hrtimeout_range(to, tsk->timer_slack_ns,
+-					       HRTIMER_MODE_REL);
++					       HRTIMER_MODE_ABS);
+ 		spin_lock_irq(&tsk->sighand->siglock);
+ 		__set_task_blocked(tsk, &tsk->real_blocked);
+ 		sigemptyset(&tsk->real_blocked);
+ 		sig = dequeue_signal(&mask, info, &type);
++		/*
++		 * Stop on timeout or a pending signal. Otherwise another
++		 * waiter took the signal, so sleep again.
++		 */
++		if (!ret || signal_pending(tsk))
++			break;
+ 	}
+ 	spin_unlock_irq(&tsk->sighand->siglock);
+ 
 
----
-base-commit: 75a4086856ce8dfda60e09466f28820f7ac1070c
-change-id: 20261227-rb532-drop-breaks-ed56456fc3e0
-
-Best regards,
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-Gabor Juhos <j4g8y7@gmail.com>
-
+2.0
