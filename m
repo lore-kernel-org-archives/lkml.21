@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798390905;
-	b=YKLdaniJpjpe3HhdMzSm7GVdaLd8oLVebp/p9ji1u3eWWLxQJbuybx4Hvob1HkHwCHRc
-	 e3w58lic+7aRWBR73M7Y2xP4qzRYzkAzWaUQ32GczCSKMUaNYBE9wVu/5wFtEfexbmNsL
-	 DC1SzmHZjD2yBLLCnNoebjg3ivFBC3B2RylhiHPmASt9724tA1+Mu51zSI9S3tVH/OZ/8
-	 eEJCxs0u4qajUMRQ0+4Flp0lc4hUCEoluh23H6nsQStu+elD7mvEkeUHwSih+bS28/ZwL
-	 yRcUbvzFsdjJ5lJmiOmq25+IOFTqWF/THZ+70qwj60u5RX61oy/A1b9pVfJHMSOBYqA==
+	t=1798390912;
+	b=iNbYBxao4RlqAFg1bK0H/d29Msuc84eIf8QuUzi7JlyaqhWo/aLHPEsOL72PU09jodGn
+	 6i1Sxye+fbucgGQbZzPuPl7Nhrx3jhYB5uC2lv55KeXTPh/39lWs62Ko8M+AvC99cVpJh
+	 DVkpDp6vzc5HZUh1n+DP1QxMoohrkrXV427m/x4sdOrdg+2bYFz6My0h89ia3pgnXhKbG
+	 wmHHyi6/6AW00ItmlhybldEPBI9bmU8kPQd8ctE72oAxCq5DsKEdpgVEu5QIoxZnQckQ2
+	 +Azi7/no/LUIy4QGh2SAlFc/l8PDE6lHN+agT30LbYUarrFeK9K2v/CX6NRHjOHYIcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798390905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798390912;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=b079fB8YvkZu1ZZh5sio3qBGlFfWqj/+4MOGiC4D3cU=;
-	b=LPJtI9mS3DtlIRdGmQ8fDfviiIYVrG/6t/S37FfaWZJXy8QhwHg1dVQNeen+HsKrwp5x
-	 DUJrtAP3B4byz9j5f81rYiOohWzAlgeHvLGIrBpWScm5Q4E6UkaNKACLI15Fl8ln2XOqW
-	 NB9VuUKdls9riOWvGH3OILklobvepUavwBYtkw4YBMxjzng4ydC52vuHIpu1/YG1qrQAM
-	 yz/4Y/zTmeK1JvUjaVugcs3SqSxSVWXByRrgXrdk24SPa/RVWXoAQwBbh84AqiGdY1l/D
-	 IEdjl6BIvdoxXNjgQbi6o38OFJhNuJ4sCjwIu67FKYtKkKsn3AjIcqG9HuVp1Gzkjow==
+	bh=mFmK6pCeTP7px8P50DCmXx0bnzoT/HYA7O2SxJ1B/8k=;
+	b=nDRY0R3bYvYZGGwLgfiNAgL/Gxia7Ib/JaLlPMFcuUugG2DQ96bP94C/Xq5peb/piGsX
+	 2dZo3GTnN322X+lVEXKNgWqT7ks2Rxf7jVADdCHzeCcPOdKws5D2wMF6mw4PRWhuPfISY
+	 ps532Ihr+r/uda3VY0FLKQdzPX21v+cXTZjfJWxTXsxGEyt8mN43DSp10Y9Rzbxsh5xFZ
+	 bFqz0z1HJWAr93Zewic42LngWG40YukS3o2pQnIp1UcRHsJIiVO0UBjB2Gopl4h3Vp6Uo
+	 LAYCapCVoYou++1H11H81xSdlsVPRBzT4RrxyVh1I43EOWYwUuH7oesSbSyEfIfJOCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=afm5LR1H;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VcCqIBkp;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E32A606A321
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:01:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E32A606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A58DD606A321
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:01:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A58DD606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=afm5LR1H
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f775b08c86so26430185ad.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:01:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VcCqIBkp
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso2447444a12.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:01:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798390905; x=1798995705; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798390911; x=1798995711; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=b079fB8YvkZu1ZZh5sio3qBGlFfWqj/+4MOGiC4D3cU=;
-        b=afm5LR1HNIEOfol+IeyPtAphLqpgo/Y/+oEObSSiWUYPvuIAHbW73/2m7LJXQBBUkW
-         d166u8LsB85sQVAKZCfm7OQo2zby29yj5Fo2TaLvnNg1rx3BBBe8nSQNQ4ora/SbCFzm
-         Ki0WBs2AOW7bWO0k+4mhDsxW/MTJ6RxQFubBwKY4Dtlpx/XUFRzC+jEYmvu5ng4PXsWN
-         MRFGza1A6rgzZeg0RY8IkCUyVaj9fxJfZ13NLDGF12w4bX3gZIBTx17zKo5WIQfb7ENY
-         /i9UBBO7fzlOcbe7K5laXZ2LTNvEa4zMemr33umk19b6DzxtlJd5EIxbFnvpRrZPlZcD
-         kZyQ==
+        bh=mFmK6pCeTP7px8P50DCmXx0bnzoT/HYA7O2SxJ1B/8k=;
+        b=VcCqIBkpV9MOnhSNSS2BdqmLtVECml/N/SoBCOYdLjol7O3TgATmNyYp0iDhrCQeYS
+         3ZrHof2idC5CdEGvoAqaIZeHGVEWkOPrsrnmI9J3hKYLolal8FmzDNWcBTeCJ2PPSKr0
+         jAzgYZVuMY5fcjsM7qy1Qwd2ADczfaJgq4fAUVju5teqXf+983ChU7TIprtRcx5ExNNM
+         uT+rGAb/GfPyUkd/kwMWq0lSn6agV4x6+JGJp5/wlow704lBN35BpTuT/jGh0uad5KYq
+         damLpTY4WOWftGUrLGAlcn2ON+9AZZf6v6brup3DRQ6+CZph83tjnozJwZ0sNQnRTiwS
+         rhEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798390905; x=1798995705;
+        d=1e100.net; s=20260707; t=1798390911; x=1798995711;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b079fB8YvkZu1ZZh5sio3qBGlFfWqj/+4MOGiC4D3cU=;
-        b=oXTBSlLtpwSQdBEEDsELrqi0vbK05BBD1oLitmlLcAnRAqfa/aiIPLvkHG2ZzpWnfu
-         lB4SWJXT7e7Yi/cYr2FogBOT4YlgWCr5Z5Kf8JS8Epez9jwWqSv654CKea6jRSnQkyM/
-         tJmiJt8LeYtg5H0cCU+SAOf6aVdoKmU/rFGMZmkSgIZXOI813s5wCzByEryTCeKNPjdD
-         p243h9NSlR9nOA9bPoK5mnlXdAxvHxnbqd/3V6tgqigdMF/brmAE4iBIPVrcjyAK06NT
-         L2f7eaOk5i1aAcTGIGuJTlSL4ynXuWLx2aU0eQL/XBq1VOjgRpnINe4/pZp9ZYI1gVl1
-         sFvw==
-X-Forwarded-Encrypted: i=1; AL+hErHGAic45QYL9Z36nWFbq3Z6+cTWlHAK7WX4VYAsURyJ/qLs1kHmkLRX/GjFQukDXwPQaqjdIePIYVjwilo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFblmHCzN7bEPg18JQxmbSpmKgnh9p1Zd8pO0sjDkeInuNCOFzp
-	tDzFReBx5j4Vj+xas0haT8mwyu6Kdwc74D0KlCiXLIAvzTNjDs4lC+CV
-X-Gm-Gg: AZFdTZd7P1b8dlOKe89hMhEWAOJRCr3dUCvE3OCilOboO95BuKUHYwDeiz9rjcVtfiz
-	t2BchoTk6gMdePeeg/nvyM/TfuBJ7gFUI4FQm1S1tWYCUuVgsItf2XjeNQb3Gm1xuUjJHrnlMs/
-	zwKxlacWDqHdSjzWoizFRw20Ca6IDVvybDJzjpOzJLWaZgZymznoISMn+3oluxvheloRxUUl0z0
-	c/vgmWdbO/9Z0Sjl9ZqfxfA1iVysjD16Mq1GHQ1czef3T5JYsC+1DGupIVpQ9/ZkGC/ATDUiJGB
-	LC5OyskHxkH7vNHn41Wv80MsXwcmyDCehLh+sa8oKmIqZ7TNeSJyiBKE4cNrvGVauHx+tmb0yPp
-	4wqhxaTsUEFX1iG79fqpw8x5vN3ZR+mh7NYVC285FSvjcF7RDVPRXItQ2qLT9NH4nxpzIWE3fQH
-	u+BQQgWn7tohMGHpP1xD/BmxkFDkpLSAB7KBpW6RaCGqUCz8Va81kWliz6TK98qJ1BcTraq2rN+
-	VjZsyqCKBL8WAFfKd25gOOmOBQp8X8IhPyqdnybyYuUkS7enOcfpDjOkTbXaK6iSQ5SsHR7yZaN
-	kPBsnHd0UKTSkVjRSixxCi7wEx/RNALZ98n0nYix1BliJxKYyGiY34uZOhFXSssVoK5n2aOUUha
-	KqGdadjhlKecbHl4vKmqX3G6o8vnTq+gOi7IPUyO3wrb6mJa1JpgKDx8B8msTyMHQIg==
-X-Received: by 2002:a17:90a:d443:b0:3bc:78ba:c891 with SMTP id 98e67ed59e1d1-3bc78ca215fmr1694041a91.21.1798390904637;
-        Sun, 27 Dec 2026 09:01:44 -0800 (PST)
+        bh=mFmK6pCeTP7px8P50DCmXx0bnzoT/HYA7O2SxJ1B/8k=;
+        b=ji3EWtusLiUzcsKXRQvLsyIAdNBR4MaPjRJ03kpJS5Mslivv9IaTWY5VtwfM2wFQ12
+         W/WTKj8OHkJnt3ZdGVs5tnuY+OGPaSz0VPbBabRTIZ8UyqLEr04TYEJXtrYgVU2qB9u5
+         62o0okowjxuUMQrkl4regpLWwyzMMkJ33n/QKdnGAwzSTEZ+2tl6w0hjgaUB8KZIWgMK
+         x8fVvBbG/ZOt/MH9N9g4DGhwus37LCPKZtj4R78Cp45UfO6EfNPY82mDxiFPCxTWJEPo
+         mPNI+Shkk6AgalrigEvDsWC8XKL9MhEYFmosoYHG8axr2YxJGNzM5nnF+vnGXoSr8uPh
+         msDA==
+X-Forwarded-Encrypted: i=1; AL+hErEnxMeUiaDXhQIkV+EQ28ccJg3SWzN/N6JXUHnywWqmrJ0PqZ5OY4xrDRA2e207WbzUJDlIv51VpahoSlE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXyFJKlD3+VaOnALTAeQppwPJL6GhMvDDLRttLs242Gpd4/z4M
+	w89SHeAX0aK0jx4wEo3FBJVFbrsTSFm4xuoP+EZNggJz4st2NewZ1Oh8
+X-Gm-Gg: AZFdTZflYplifF26aFtPnwYZOhSqUydoJSBDYCP18QmpwK5INc+PsW9c7RrPsj4gLZS
+	nT7a5G61I+HqKo+v6x3kw8v+XrOSF8qSAPfP0kn9uAEyt/fOr3ZxOg2kPfLDiLoEpmvfLDQLewF
+	vIvWB0tsssMzdo+OnATz6nzlP0nwtq9Xgj8Ejy0Wg/jrCsISNFhHqjmASBZWi7KBmF1SjltBcMp
+	4SwhqNHYNvKQLKPPbwO3TUl/DT/EV35K5GsHx85pg3Dfo9HUN+gmuAKMewJw/is+tmFSgJmbNCG
+	FRxRvNcTxT2D73xeO4mxXfY4iQxYgUN/T9eVQGurBYRb/hrMCuuYUsrD4NoSh/VFXHvRRTlS2Dk
+	dc8G36rnyAMGw7j8c7ZnKXdVH6HrXXRCxF/paKS8tFz7U/FR70F94mKStY9zBtGdGhKKZveWHLS
+	+u0DLB34oF3YVmhfBmjBOdd+wj+vdipaxh8lE4f4OQXdSKs0jN7gP55rh2ZlkeIiniLxdtz2eO6
+	2hgMr/iazyArUebELOU7ftOATQuiyy6Va1UkJDHiR50mNPDLj9CERWPL9Ls7aOZ5Fr7k4Jnro04
+	3ajKfJccPcnv21eC+18GgK+SdbW3HGpOSZ+0pMU/JftJuPA5oqgP7tSZuLxwG/+bkAf8mbDuoKC
+	6L6ffJPkzQxVNlxMO+GpabYANqNMhJ4lNXUQraHVp+JrNLGGuGEZlQeZIBYDK0kvXFPMWdlee7G
+	qazuaSXZUNzB8=
+X-Received: by 2002:a17:90b:5745:b0:3bc:2539:514f with SMTP id 98e67ed59e1d1-3bc253957afmr7226430a91.49.1798390910845;
+        Sun, 27 Dec 2026 09:01:50 -0800 (PST)
 Received: from kernel.. ([116.128.244.169])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm15479669a91.15.2026.12.27.09.01.40
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm15479669a91.15.2026.12.27.09.01.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 09:01:44 -0800 (PST)
+        Sun, 27 Dec 2026 09:01:49 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
 To: paulmck@kernel.org,
 	josh@joshtriplett.org
@@ -91,9 +92,9 @@ Cc: Kunwu Chan <kunwu.chan@gmail.com>,
 	rcu@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 05/14] rcutorture: Keep kvm-again from overwriting earlier results
-Date: Mon, 28 Dec 2026 01:00:58 +0800
-Message-ID: <d650f2d91b868a9c13ba52ea66ffa2b802176616.1798390398.git.kunwu.chan@gmail.com>
+Subject: [PATCH 06/14] rcutorture: Keep rerun boot arguments on the kernel side of --
+Date: Mon, 28 Dec 2026 01:00:59 +0800
+Message-ID: <c8995687870bc477021f9a3f4f5d8ea7f50b2e92.1798390398.git.kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1798390398.git.kunwu.chan@gmail.com>
 References: <cover.1798390398.git.kunwu.chan@gmail.com>
@@ -108,262 +109,367 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two reruns started in the same second can pick the same directory.
-The second copy then lands inside the first run, but cleanup still
-removes the first run's console logs and exit statuses.
+I ran hazptrtorture with four readers and put these arguments after
+the reader count to check what init would get:
 
-Create the destination exclusively unless the user asked for an
-in-place rerun.  Resolve the source path before copying and reject
-linked subdirectories.  Otherwise even a dry run can change another
-run's qemu-cmd.  Reject a destination inside the source before
-creating it, so a failed copy cannot change the original results.
+    -- initprobe hazptrtorture.shutdown_secs=91
 
-Unlink copied outputs before writing them.  Rename each new command
-into place only after the rewrite succeeds.  For an in-place dry
-run with a console log, print the command and keep the original.
+On the rerun I passed nreaders=2 followed by nreaders=0.  Both went
+to init.  The old setting was gone, so the guest defaulted to one
+reader per online CPU and reported SUCCESS with four readers.
 
-For remote runs, take the scripts from the current tree.  A nested
-result directory need not have a bin directory two levels up.
+Split the saved QEMU command into words, then parse -append.  A
+standalone "--" ends the kernel arguments, but the -- in key="a -- b"
+is part of the value.  Insert overrides in order before the separator
+and leave init's arguments alone.  Account for quotes around the
+whole assignment when looking up or replacing a timeout.
 
-Fixes: 7cf86c0b6279 ("torture: Add kvm-again.sh to rerun a previous torture-test")
-Fixes: f121fbbdafeb ("rcutorture: Permit kvm-again.sh to re-use the build directory")
+Let --duration replace a saved timeout even if it was -1 or given in
+hex.  An explicit --bootargs setting still wins.  Use the same parser
+for the RCU, lock and SCF rates.  With 900 events in 15 seconds and
+a 90-second timeout passed to init, the old code printed 10/s.
+If the timeout is disabled, still report Reader Batch close
+calls without computing a rate.
+
+Fixes: 50527f7cd051 ("rcutorture: Add --bootargs parameter to kvm-again.sh")
+Fixes: 018629e909ff ("torture: Make kvm-transform.sh update jitter commands")
 Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
 ---
- .../selftests/rcutorture/bin/functions.sh     |   6 +
- .../selftests/rcutorture/bin/kvm-again.sh     | 119 ++++++++++++------
- .../selftests/rcutorture/bin/kvm-remote.sh    |   3 +-
- 3 files changed, 86 insertions(+), 42 deletions(-)
+ .../rcutorture/bin/kvm-recheck-lock.sh        |   2 +-
+ .../rcutorture/bin/kvm-recheck-rcu.sh         |   9 +-
+ .../rcutorture/bin/kvm-recheck-scf.sh         |   2 +-
+ .../selftests/rcutorture/bin/kvm-transform.sh | 234 +++++++++++-------
+ 4 files changed, 159 insertions(+), 88 deletions(-)
 
-diff --git a/tools/testing/selftests/rcutorture/bin/functions.sh b/tools/testing/selftests/rcutorture/bin/functions.sh
-index 590b99c57a2f..0f75df10f696 100755
---- a/tools/testing/selftests/rcutorture/bin/functions.sh
-+++ b/tools/testing/selftests/rcutorture/bin/functions.sh
-@@ -361,6 +361,12 @@ extract_ftrace_from_console() {
- 	capture == 2'
- }
+diff --git a/tools/testing/selftests/rcutorture/bin/kvm-recheck-lock.sh b/tools/testing/selftests/rcutorture/bin/kvm-recheck-lock.sh
+index db2c0e2c8e1d..af51b7460acf 100755
+--- a/tools/testing/selftests/rcutorture/bin/kvm-recheck-lock.sh
++++ b/tools/testing/selftests/rcutorture/bin/kvm-recheck-lock.sh
+@@ -25,7 +25,7 @@ then
+ 	echo "$configfile -------"
+ else
+ 	title="$configfile ------- $ncs acquisitions/releases"
+-	dur=`grep -v '^#' $i/qemu-cmd | sed -e 's/^.* locktorture.shutdown_secs=//' -e 's/ .*$//' 2> /dev/null`
++	dur=$("$(dirname "$0")/kvm-transform.sh" --shutdown-secs locktorture < "$i/qemu-cmd")
+ 	if test -z "$dur"
+ 	then
+ 		:
+diff --git a/tools/testing/selftests/rcutorture/bin/kvm-recheck-rcu.sh b/tools/testing/selftests/rcutorture/bin/kvm-recheck-rcu.sh
+index 43e1387234d1..252cf8f0a9ef 100755
+--- a/tools/testing/selftests/rcutorture/bin/kvm-recheck-rcu.sh
++++ b/tools/testing/selftests/rcutorture/bin/kvm-recheck-rcu.sh
+@@ -31,7 +31,7 @@ then
+ 	echo "$configfile ------- " $stopstate
+ else
+ 	title="$configfile ------- $ngps GPs"
+-	dur=`grep -v '^#' $i/qemu-cmd | sed -e 's/^.* rcutorture.shutdown_secs=//' -e 's/ .*$//'`
++	dur=$("$(dirname "$0")/kvm-transform.sh" --shutdown-secs rcutorture < "$i/qemu-cmd")
+ 	if test -z "$dur"
+ 	then
+ 		:
+@@ -64,6 +64,13 @@ else
+ 	then
+ 		exit 0
+ 	fi
++	# Report close calls even when there is no duration for a rate.
++	if test -z "$dur"
++	then
++		print_warning "Summary: $nclosecalls Reader Batch close calls: $i"
++		echo "$nclosecalls Reader Batch close calls: $i" > "$i/console.log.rcu.diags"
++		exit 0
++	fi
+ 	# Compute number of close calls per tenth of an hour
+ 	nclosecalls10=`awk -v nclosecalls=$nclosecalls -v dur=$dur 'BEGIN { print int(nclosecalls * 36000 / dur) }' < /dev/null`
+ 	if test $nclosecalls10 -gt 5 -a $nclosecalls -gt 1
+diff --git a/tools/testing/selftests/rcutorture/bin/kvm-recheck-scf.sh b/tools/testing/selftests/rcutorture/bin/kvm-recheck-scf.sh
+index 3afa5c6eda4f..faa43a807749 100755
+--- a/tools/testing/selftests/rcutorture/bin/kvm-recheck-scf.sh
++++ b/tools/testing/selftests/rcutorture/bin/kvm-recheck-scf.sh
+@@ -25,7 +25,7 @@ if test -z "$nscfs"
+ then
+ 	echo "$configfile ------- "
+ else
+-	dur="`grep -v '^#' $i/qemu-cmd | sed -e 's/^.* scftorture.shutdown_secs=//' -e 's/ .*$//' 2> /dev/null`"
++	dur=$("$(dirname "$0")/kvm-transform.sh" --shutdown-secs scftorture < "$i/qemu-cmd")
+ 	if test -z "$dur"
+ 	then
+ 		rate=""
+diff --git a/tools/testing/selftests/rcutorture/bin/kvm-transform.sh b/tools/testing/selftests/rcutorture/bin/kvm-transform.sh
+index 75a2610a27f3..0d98a423f6b7 100755
+--- a/tools/testing/selftests/rcutorture/bin/kvm-transform.sh
++++ b/tools/testing/selftests/rcutorture/bin/kvm-transform.sh
+@@ -4,13 +4,15 @@
+ # Transform a qemu-cmd file to allow reuse.
+ #
+ # Usage: kvm-transform.sh bzImage console.log jitter_dir seconds [ bootargs ] < qemu-cmd-in > qemu-cmd-out
++#        kvm-transform.sh --shutdown-secs module < qemu-cmd
+ #
+ #	bzImage: Kernel and initrd from the same prior kvm.sh run.
+ #	console.log: File into which to place console output.
+ #	jitter_dir: Jitter directory for TORTURE_JITTER_START and
+ #		TORTURE_JITTER_STOP environment variables.
+-#	seconds: Run duaration for *.shutdown_secs module parameter.
+-#	bootargs: New kernel boot parameters.  Beware of Robert Tables.
++#	seconds: Run duration for *.shutdown_secs module parameter.
++#	bootargs: New kernel boot parameters.  These override seconds.
++#	--shutdown-secs: Print the effective positive timeout for recheck.
+ #
+ # The original qemu-cmd file is provided on standard input.
+ # The transformed qemu-cmd file is on standard output.
+@@ -21,42 +23,73 @@
+ #
+ # Authors: Paul E. McKenney <paulmck@kernel.org>
  
-+# Create parents as needed, but never reuse an existing run.
-+kvm_create_run_dir ()
+-T=`mktemp -d /tmp/kvm-transform.sh.XXXXXXXXXX`
+-trap 'rm -rf $T' 0 2
++# Read qemu-cmd as data, including when rechecking an old run.
++parse_qemu_cmd ()
 +{
-+	mkdir -p "$(dirname "$1")" && mkdir "$1"
++	awk "$@" '
++# A whole kernel argument can be quoted, including the name and "=".
++# Plain quotes are removed by Bash and escaped quotes by next_arg().
++function unquote(arg)
++{
++	if (arg ~ /^".*"$/)
++		return substr(arg, 2, length(arg) - 2);
++	if (arg ~ /^\\".*\\"$/)
++		return substr(arg, 3, length(arg) - 4);
++	return arg;
++}
+ 
+-image="$1"
+-if test -z "$image"
+-then
+-	echo Need kernel image file.
+-	exit 1
+-fi
+-consolelog="$2"
+-if test -z "$consolelog"
+-then
+-	echo "Need console log file name."
+-	exit 1
+-fi
+-jitter_dir="$3"
+-if test -z "$jitter_dir" || ! test -d "$jitter_dir"
+-then
+-	echo "Need valid jitter directory: '$jitter_dir'"
+-	exit 1
+-fi
+-seconds="$4"
+-if test -n "$seconds" && echo $seconds | grep -q '[^0-9]'
+-then
+-	echo "Invalid duration, should be numeric in seconds: '$seconds'"
+-	exit 1
+-fi
+-bootargs="$5"
++# The kernel treats dashes and underscores alike in parameter names.
++function param(arg)
++{
++	sub(/=.*/, "", arg);
++	gsub(/-/, "_", arg);
++	return arg;
++}
+ 
+-# Build awk program.
+-echo "BEGIN {" > $T/bootarg.awk
+-echo $bootargs | tr -s ' ' '\012' |
+-	awk -v dq='"' '/./ { print "\tbootarg[" NR "] = " dq $1 dq ";" }' >> $T/bootarg.awk
+-echo $bootargs | tr -s ' ' '\012' | sed -e 's/=.*$//' |
+-	awk -v dq='"' '/./ { print "\tbootpar[" NR "] = " dq $1 dq ";" }' >> $T/bootarg.awk
+-cat >> $T/bootarg.awk << '___EOF___'
++# Split the QEMU command at shell word boundaries.  Within -append,
++# \" quotes a kernel parameter value, possibly containing spaces or --.
++function words(s, a, shell,    i, start, n, quoted, c)
++{
++	for (i = 1; i <= length(s); i++) {
++		c = substr(s, i, 1);
++		if (!quoted && c ~ /[[:space:]]/) {
++			if (start)
++				a[++n] = substr(s, start, i - start);
++			start = 0;
++			continue;
++		}
++		if (!start)
++			start = i;
++		if (shell && c == "\\")
++			i++;
++		else if (c == "\"")
++			quoted = !quoted;
++	}
++	if (quoted) {
++		print "kvm-transform.sh: Unmatched double quote" > "/dev/stderr";
++		exit 1;
++	}
++	if (start)
++		a[++n] = substr(s, start);
++	return n;
 +}
 +
- # List directories with build or guest records.  A rerun must account for
- # every scenario that kvm-recheck.sh can find, even without a qemu-cmd.
- kvm_result_dirs ()
-diff --git a/tools/testing/selftests/rcutorture/bin/kvm-again.sh b/tools/testing/selftests/rcutorture/bin/kvm-again.sh
-index f71df5e9f6a0..16918714e98c 100755
---- a/tools/testing/selftests/rcutorture/bin/kvm-again.sh
-+++ b/tools/testing/selftests/rcutorture/bin/kvm-again.sh
-@@ -12,8 +12,9 @@
- scriptname=$0
- args="$*"
- 
--T="`mktemp -d ${TMPDIR-/tmp}/kvm-again.sh.XXXXXX`"
--trap 'rm -rf $T' 0
-+T=$(mktemp -d "${TMPDIR-/tmp}/kvm-again.sh.XXXXXX") || exit 1
-+qemu_cmd_tmp=
-+trap 'rm -rf "$T"; test -z "$qemu_cmd_tmp" || rm -f "$qemu_cmd_tmp"' 0
- 
- if ! test -d tools/testing/selftests/rcutorture/bin
- then
-@@ -28,6 +29,9 @@ then
- 	echo "Usage: $scriptname /path/to/old/run [ options ]"
- 	exit 1
- fi
-+# Keep paths valid after changing directories. Copy a directory, even
-+# when the caller supplied a symlink such as res/latest.
-+oldrun=$(CDPATH= cd -P -- "$oldrun" && pwd -P) || exit 1
- if test -f "$oldrun/torture_suite"
- then
- 	torture_suite="`cat $oldrun/torture_suite`"
-@@ -86,11 +90,6 @@ do
- 		got_datestamp=y
- 		ds=$2
- 		rundir="$resdir/$ds"
--		if test -e "$rundir"
--		then
--			echo "--datestamp $2: Already exists."
--			usage
--		fi
- 		shift
- 		;;
- 	--dryrun)
-@@ -125,13 +124,11 @@ do
- 		soft)
- 			arg_link="cp -Rs"
- 			;;
--		inplace)
--			arg_link="inplace"
--			rundir="$oldrun"
-+		inplace|inplace-force)
-+			arg_link="$2"
- 			;;
--		inplace-force)
--			arg_link="inplace-force"
--			rundir="$oldrun"
-+		*)
-+			usage
- 			;;
- 		esac
- 		shift
-@@ -149,11 +146,6 @@ do
- 		fi
- 		got_rundir=y
- 		rundir=$2
--		if test -e "$rundir"
--		then
--			echo "--rundir $2: Already exists."
--			usage
--		fi
- 		shift
- 		;;
- 	*)
-@@ -171,12 +163,35 @@ then
- 	arg_link="$default_link"
- fi
- 
-+case "$arg_link" in
-+inplace|inplace-force)
-+	if test -n "$got_rundir$got_datestamp"
-+	then
-+		echo "An in-place rerun cannot specify a new results directory." >&2
-+		usage
-+	fi
-+	inplace=1
-+	rundir="$oldrun"
-+	;;
-+*)	inplace= ;;
-+esac
++BEGIN {
++	nboot = words(ENVIRON["KVM_BOOTARGS"], bootarg, 0);
++	# Keep multiword values inside the quoted -append argument.
++	for (j = 1; j <= nboot; j++)
++		if (bootarg[j] ~ /[[:space:]]/ && bootarg[j] !~ /\\"/)
++			gsub(/"/, "\\\"", bootarg[j]);
++	for (j = 1; j <= nboot && unquote(bootarg[j]) != "--"; j++) {
++		replace[param(unquote(bootarg[j]))] = 1;
++		extra = extra " " bootarg[j];
++	}
++	for (j = j + 1; j <= nboot; j++)
++		extra_init = extra_init " " bootarg[j];
++}
 +
- echo ---- Re-run results directory: $rundir
++query != "" && /^[[:space:]]*(#|$)/ {
++	next;
+ }
  
-+# Both cleanup and command rewriting follow directory symlinks.
-+for dir in "$oldrun"/*
-+do
-+	if test -L "$dir" && test -d "$dir"
-+	then
-+		echo "$scriptname: Cannot rerun linked directory: $dir" >&2
-+		exit 2
-+	fi
-+done
-+
- qemu_binary="$(find "$oldrun" -maxdepth 2 -name 'qemu-cmd' -type f 2>/dev/null | head -1 | xargs -r grep -v '^#' 2>/dev/null | awk 'NF { print $1; exit }')"
- boot_image="`identify_boot_image "$qemu_binary"`"
+ /^# seconds=/ {
+@@ -68,7 +101,10 @@ cat >> $T/bootarg.awk << '___EOF___'
+ }
  
--if test "$oldrun" = "$rundir"
-+if test -n "$inplace"
- then
- 	# Check for a run having already happened.
- 	find "$rundir" -name console.log -print > $T/oldrun-console.log
-@@ -258,24 +273,35 @@ do
- 	fi
- done < "$T/planned"
+ /^# TORTURE_JITTER_START=/ {
+-	print "# TORTURE_JITTER_START=\". jitterstart.sh " $4 " " jitter_dir " " $6 " " $7;
++	$5 = jitter_dir;
++	if (seconds != "")
++		$6 = seconds;
++	print;
+ 	next;
+ }
  
--if test "$oldrun" != "$rundir"
-+if test -z "$inplace"
- then
--	# Copy old run directory tree over and adjust.
--	mkdir -p "`dirname "$rundir"`"
--	if ! $arg_link "$oldrun" "$rundir"
-+	# A failed recursive copy would leave a pending run in the source.
-+	dest=$(realpath -m -- "$rundir") || exit 1
-+	case "$dest" in
-+	"$oldrun"/*)
-+		echo "$scriptname: Cannot copy a run into itself: $rundir" >&2
-+		exit 1
-+		;;
-+	esac
-+	kvm_create_run_dir "$rundir" || exit 1
-+	if ! $arg_link "$oldrun/." "$rundir"
- 	then
- 		echo "Cannot copy from $oldrun to $rundir."
- 		usage
- 	fi
--	rm -f "$rundir/scenarios" || exit 1
-+	rm -f "$rundir/scenarios" "$rundir/re-run" || exit 1
- 	cp "$T/scenarios" "$rundir/scenarios" || exit 1
--	rm -f "$rundir"/*/{console.log,console.log.diags,qemu_pid,qemu-pid,qemu-retval,Warnings,kvm-test-1-run.sh.out,kvm-test-1-run-qemu.sh.out} "$rundir"/log
-+	rm -f "$rundir"/*/{console.log,console.log.diags,console.log.ftrace,Warnings} \
-+		"$rundir"/*/{qemu_pid,qemu-pid,qemu-retval,qemu-affinity,Make.out.diags} \
-+		"$rundir"/*/{kvm-test-1-run.sh.out,kvm-test-1-run-qemu.sh.out} \
-+		"$rundir"/{log,remote-log,kcsan.sum,STOP.1} || exit 1
- 	touch "$rundir/log"
- 	echo $scriptname $args | tee -a "$rundir/log"
--	echo $oldrun > "$rundir/re-run"
--	if ! test -d "$rundir/../../bin"
-+	printf '%s\n' "$oldrun" > "$rundir/re-run" || exit 1
-+	# An old run can be several levels below res/.
-+	if test -n "$arg_remote" && ! test -d "$rundir/../../bin"
- 	then
--		$arg_link "$oldrun/../../bin" "$rundir/../.."
-+		$arg_link "$RCUTORTURE/bin" "$rundir/../.." || exit 1
- 	fi
- 	if test "`basename "$boot_image"`" != vmlinux
- 	then
-@@ -283,23 +309,34 @@ then
- 	fi
- fi
+@@ -83,57 +119,85 @@ cat >> $T/bootarg.awk << '___EOF___'
+ }
  
--# Find runs to be done based on their qemu-cmd files.
--for i in $rundir/*/qemu-cmd
-+# A copied qemu-cmd may still link to the source run.
-+while read -r scenario
- do
--	cp "$i" $T
--	qemu_cmd_dir="`dirname "$i"`"
--	kernel_dir="`echo $qemu_cmd_dir | sed -e 's/\.[0-9]\+$//'`"
--	jitter_dir="`dirname "$kernel_dir"`"
--	kvm-transform.sh "$kernel_dir/`basename $boot_image`" "$qemu_cmd_dir/console.log" "$jitter_dir" "$dur" "$bootargs" < $T/qemu-cmd > $i
-+	qemu_cmd_dir="$rundir/$scenario"
-+	i="$qemu_cmd_dir/qemu-cmd"
-+	kernel_dir=$(printf '%s\n' "$qemu_cmd_dir" | sed -e 's/\.[0-9]\+$//')
-+	jitter_dir=$(dirname "$kernel_dir")
-+	qemu_cmd_tmp=$(mktemp "$qemu_cmd_dir/.qemu-cmd.XXXXXX") || exit 1
-+	kvm-transform.sh "$kernel_dir/$(basename "$boot_image")" \
-+		"$qemu_cmd_dir/console.log" "$jitter_dir" "$dur" "$bootargs" \
-+		< "$i" > "$qemu_cmd_tmp" || exit $?
- 	if test -n "$arg_remote"
- 	then
--		echo "# TORTURE_KCONFIG_GDB_ARG=''" >> $i
-+		echo "# TORTURE_KCONFIG_GDB_ARG=''" >> "$qemu_cmd_tmp" || exit 1
- 	fi
--done
--
--# Extract settings from the last qemu-cmd file transformed above.
--grep '^#' $i | sed -e 's/^# //' > $T/qemu-cmd-settings
--. $T/qemu-cmd-settings
-+	# Recheck uses qemu-cmd to identify the test that produced the log.
-+	# An in-place dry run must not relabel an earlier measurement.
-+	if test -n "$dryrun" && test -n "$inplace" && test -f "$qemu_cmd_dir/console.log"
-+	then
-+		cat "$qemu_cmd_tmp" || exit 1
-+		rm -f "$qemu_cmd_tmp" || exit 1
-+		qemu_cmd_tmp=
-+		continue
-+	fi
-+	chmod --reference="$i" "$qemu_cmd_tmp" || exit 1
-+	mv -f "$qemu_cmd_tmp" "$i" || exit 1
-+	qemu_cmd_tmp=
-+done < "$T/planned"
- 
- awk '
  {
-diff --git a/tools/testing/selftests/rcutorture/bin/kvm-remote.sh b/tools/testing/selftests/rcutorture/bin/kvm-remote.sh
-index a8397f86e49d..1dd8ca787f4c 100755
---- a/tools/testing/selftests/rcutorture/bin/kvm-remote.sh
-+++ b/tools/testing/selftests/rcutorture/bin/kvm-remote.sh
-@@ -117,8 +117,9 @@ else
- 		cat $T/kvm-again.sh.out | tee -a "$oldrun/remote-log"
- 		exit 2
- 	fi
--	cp -a "$rundir" "$RCUTORTURE/res/"
- 	oldrun="$RCUTORTURE/res/$ds"
-+	kvm_create_run_dir "$oldrun" || exit 1
-+	cp -a "$rundir/." "$oldrun" || exit 1
- fi
- echo | tee -a "$oldrun/remote-log"
- echo " ----" kvm-again.sh output: "(`date`)" | tee -a "$oldrun/remote-log"
+-	line = "";
+-	for (i = 1; i <= NF; i++) {
+-		if (line == "") {
+-			line = $i;
+-		} else {
+-			line = line " " $i;
+-		}
+-		if ($i == "-serial") {
+-			i++;
+-			line = line " file:" consolelog;
+-		} else if ($i == "-kernel") {
+-			i++;
+-			line = line " " image;
+-		} else if ($i == "-append") {
+-			for (i++; i <= NF; i++) {
+-				arg = $i;
+-				lq = "";
+-				rq = "";
+-				if ("" seconds != "" && $i ~ /\.shutdown_secs=[0-9]*$/)
+-					sub(/[0-9]*$/, seconds, arg);
+-				if (arg ~ /^"/) {
+-					lq = substr(arg, 1, 1);
+-					arg  = substr(arg, 2);
+-				}
+-				if (arg ~ /"$/) {
+-					rq = substr(arg, length($i), 1);
+-					arg = substr(arg, 1, length($i) - 1);
++	n = words($0, cmd, 1);
++	for (i = 1; i <= n; i++) {
++		if (cmd[i] == "-serial") {
++			cmd[++i] = "file:" consolelog;
++		} else if (cmd[i] == "-kernel") {
++			cmd[++i] = image;
++		} else if (cmd[i] == "-append") {
++			args = initargs = "";
++			s = cmd[++i];
++			sub(/^"/, "", s);
++			sub(/"$/, "", s);
++			argc = words(s, argv, 0);
++			for (j = 1; j <= argc; j++) {
++				arg = argv[j];
++				word = unquote(arg);
++				if (word == "--" || initargs != "") {
++					initargs = initargs " " arg;
++					continue;
+ 				}
+-				par = arg;
+-				gsub(/=.*$/, "", par);
+-				j = 1;
+-				while (bootpar[j] != "") {
+-					if (bootpar[j] == par) {
+-						arg = "";
+-						break;
+-					}
+-					j++;
+-				}
+-				if (line == "")
+-					line = lq arg;
+-				else
+-					line = line " " lq arg;
++				par = param(word);
++				if (query != "" && par == query)
++					dur = word;
++				if (seconds != "" && par ~ /\.shutdown_secs$/ &&
++				    sub(/=.*/, "=" seconds, word))
++					arg = word;
++				if (!(par in replace))
++					args = args " " arg;
+ 			}
+-			for (j in bootarg)
+-				line = line " " bootarg[j];
+-			line = line rq;
++			if (initargs == "" && extra_init != "")
++				initargs = " --";
++			cmd[i] = "\"" substr(args extra initargs extra_init, 2) "\"";
+ 		}
+ 	}
+-	print line;
++	if (query != "") {
++		sub(/^[^=]*=/, "", dur);
++		gsub(/\\?"/, "", dur);
++		print dur;
++		exit;
++	}
++	for (i = 1; i <= n; i++)
++		printf "%s%s", cmd[i], i == n ? "\n" : " ";
++}'
+ }
+-___EOF___
+ 
+-awk -v image="$image" -v consolelog="$consolelog" -v jitter_dir="$jitter_dir" \
+-    -v seconds="$seconds" -f $T/bootarg.awk
++if test "$1" = --shutdown-secs
++then
++	dur=$(KVM_BOOTARGS= parse_qemu_cmd -v query="$2.shutdown_secs") || exit 1
++	# Integer module parameters also accept octal and hexadecimal.
++	if [[ $dur =~ ^[+]?(0[xX][[:xdigit:]]+|0[0-7]*|[1-9][0-9]*)$ ]] &&
++	   printf -v dur '%d' "$dur" && test "$dur" -gt 0
++	then
++		echo "$dur"
++	fi
++	exit 0
++fi
++
++image="$1"
++if test -z "$image"
++then
++	echo Need kernel image file.
++	exit 1
++fi
++consolelog="$2"
++if test -z "$consolelog"
++then
++	echo "Need console log file name."
++	exit 1
++fi
++jitter_dir="$3"
++if test -z "$jitter_dir" || ! test -d "$jitter_dir"
++then
++	echo "Need valid jitter directory: '$jitter_dir'"
++	exit 1
++fi
++seconds="$4"
++if test -n "$seconds" && echo $seconds | grep -q '[^0-9]'
++then
++	echo "Invalid duration, should be numeric in seconds: '$seconds'"
++	exit 1
++fi
++KVM_BOOTARGS="$5" parse_qemu_cmd -v image="$image" -v consolelog="$consolelog" \
++	-v jitter_dir="$jitter_dir" -v seconds="$seconds"
 -- 
 2.43.0
 
