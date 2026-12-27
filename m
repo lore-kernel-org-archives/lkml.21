@@ -1,83 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798338552;
-	b=yt/SnNYl7HzMJoPtm62YE8kDuvsQzHpvunfOFUT4JfuvJf7jYF33XnZlYt2vEEURLsc6
-	 pccQ9LgfYb7rxMKLLHePnmajCuK1zCBjfIi9Y0r+1+4Upts+Ym0oqVzIEv6GswGQ2g2si
-	 ti18V/fibYHXGiOXwr3jcwVDmnGE5i/OprgxRBRYZFFQ+5c3bgduEwTJwpgAZAa4rRTHc
-	 20v81G90NWvJ2bz4h+h0QefeZHWHZJrbRZgvpPxN+q3trKYQhgExpaFTk0uzCyBKkVIcT
-	 /4+qkWQWkmYCTDL+gwFTs2TipZbjb2SkA2YHrF0jqNlECb20ij1a9tsWyxz1GEYmbug==
+	t=1798338643;
+	b=XEE0d8wA49Oug4v9gKbeuTgeTGxJJ5DTCtzWmMcd4OPoUYmcerkZi/3BRIVUaKwvpJBV
+	 /YR/wlUg4vEsw24lL2xauOmJ6so8PE4Wntfp0KrMpOI8EG1pMKsrs+lallKw/pxMzgU2C
+	 g4ytPP5tHhAq4AbH/edHDPDgbqOcj2ViLnZgCtAPGXsL9p4zxu0psVzIFuzAjzlnbXABO
+	 Q+W7wxYZrKJ/9FxSDptJdnxKMUE8XH9L5LWvwpbndLd74V7GF1XFjPfJuXqXArJ4IHroj
+	 7euyyNPxSfgetA1va1MFEbSLa1cNQq990r5dlk9rvvzpgSxKxYthZCPuUqSWRt7f+Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798338552;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=6pnnH+7cMBVsMtTduv61hbwuAXlLgSr1cx3bjF+nP3A=;
-	b=cmveFm5xrgH1jEZaQ/dIC9OMwKPuYwtUebsaBzk4YR8ij3cdPbBDjKWlCjUhgW7ePUDZ
-	 aBH+lShS+Nisc0rp1ESBrPyOQmxm/LdXVngzzFuIwThLyJqX4ySGZ/bbVdnch97oXzeGC
-	 3u9L2YnMDYZyzOTEmyMLErZ7AmIEtbMXN6T3mMBcitNXJy718WmqKNOPfuDKXXJIKCLt+
-	 YO3h+Hpo2/x02lgOxj5kqpAeV9I/7ocfz+aRPJGMaVb4vLSdrBGBpjv3AJQ/zHia0146C
-	 S2CFyVuDQm1x/fJh5CB8HI1O+z8U4BKJLA0+iwRAqsXRR5qTuzEz1c+Wkj6Al2uLqgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798338643;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FUHvo8iwluVxAR1T0vi8ZA9VZced4Iqe2kvAREr5qRc=;
+	b=SKxF1qxCbpZibp3750Nrbr304ovoThfmQM/CwOHsXjfMiPnZyIqfJ6vyE2XLjI8rO6iq
+	 Z2FEZ4r32+n4RYqHqT4PGnoqcyesYfSx66MFHgJlBCjFNRMSa47Qie7yoJTUmjBXQN/qs
+	 aO8R0SUbKMVyokBpwo+4uZvJSOGQiPncEsyYT77xGrC1qFBO7OeFf2a2xYxWnvk78HG1a
+	 Sa54NV7YK3VNNJ3g+0UsgNVYqWj+yF+uaZBY5NR/u7LeMJypbvF8ylnBUR1jQYIZXRSzC
+	 I6SYBZPTaCURczoxTcSPMug3cWGWMSphkHZsR0tADZW7VG9+sl1oF5PNXXdC6Pyn33Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="nbzXxu//";
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F014C606A321;
-	Sun, 27 Dec 2026 02:29:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F014C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Mi3/MuBm";
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC9F606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 02:30:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEC9F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nbzXxu//
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mi3/MuBm
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33fb4680717so7130124eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 18:30:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=nbzXxu//UT8wee9PKrOxlSflPVWX76dJ8mVsxfiue3XhGVmel9pY7SR2BMqUheH8e6XPGt/BfrzB4
-	 eG8GG5F1IY/+huOL8Q/PEJcvvLaR9KWQB7XhK6bBUJw5lR5Xnm0dY38dlLtJaeG/UBHQEyS9qE74HB
-	 SrxItUN2G21WgX6A=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b3077ee9e4-0e7a4;
-	Sun, 27 Dec 2026 10:29:02 +0800 (CST)
-X-RM-TRANSID:2ee86b3077ee9e4-0e7a4
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[8.153.199.75])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b3077e4b86-11949;
-	Sun, 27 Dec 2026 10:29:02 +0800 (CST)
-X-RM-TRANSID:2ee56b3077e4b86-11949
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-To: netdev@vger.kernel.org
-Cc: "Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Kees Cook <kees@kernel.org>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
-	virtualization@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v6 2/3] virtio_net: restore the VLAN filter table on resume
-Date: Sat, 26 Dec 2026 18:28:51 -0800
-Message-ID: <20261227022852.12286-3-yanhaishuang@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261227022852.12286-1-yanhaishuang@cmss.chinamobile.com>
-References: <20261227022852.12286-1-yanhaishuang@cmss.chinamobile.com>
+        d=gmail.com; s=20260707; t=1798338642; x=1798943442; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FUHvo8iwluVxAR1T0vi8ZA9VZced4Iqe2kvAREr5qRc=;
+        b=Mi3/MuBmDZzuEjRFR/1DjolHW9yUGj24JHz9HWbXe2cpA2SSx6GuImIBULtAJop81c
+         g31dGzzfKro0MEt3uK7kO1Uom6oKlwwfaBMKsU8IcYbmk9Nl16NGlxjucLvpvbCYIOrC
+         sZPLHsNyEpApt7bE2JDS4+UWVi0XwKqzfUG3F0kUoZA9iZsTAnTZ+1YhsKTnh2r1LCIp
+         pYIGrt4CHPbGprxjXRx25QlFviiNwoC8nw4oFMLdWQMm0TBEEBYKJFaVefjKRzsQV35+
+         Y1qlcQ6RNQKM+IchJ5ZGhgIyrrhMNG6vvppIH28i3UCec1ER6uuiSSqkPblrnII8cRmZ
+         Nomg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798338642; x=1798943442;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FUHvo8iwluVxAR1T0vi8ZA9VZced4Iqe2kvAREr5qRc=;
+        b=jymzxk0Zwnced83RXdi672c7TMo8vLFj7y3o5Qbx8GwIGTt+S8uPZ+6UYhrFi3yG4Q
+         19gQbSiPUZwATodte60iypDdgNcpm47wEGtp0enNftO9+qrbcvCGAs5KQos/WafGstlU
+         e4nYAC/fEaXQr5Fexk+plKVlBpY0k5tDfHRFT0muYzz32KeYILknFtSqfZPCZDBMVmbD
+         YKZWDt81JoJgDMr8vutdoTcOMjLJ8xJiqiPfqXRp3Tizt30vga4LS3yY/eY+6969KMsa
+         ZKobvlOLULtPLtT97o/cYyiCSIG7QcU5WT48fIHyO2qVrWfo8WWfmjls6nazavzsyzW9
+         P3pA==
+X-Forwarded-Encrypted: i=1; AL+hErHWrB8ymhKyWMnhOBHJLiqrXzdvC2DsHgz5An7a+ewSCDRqmRt/91Lkw/xfEGmXkn0qMitO9SWs4JRr7/U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGD4SNLez5bc1k3ZD3NMGmVFLl8RGTyMu/jnxc4cJoKQR4WcGz8
+	qa6grC7Z3cjWDSFMcfMHaKJR1yeAncsm80ILGOmKhVNbYqk54RhvkzQuDDdatSnnlMKZgg==
+X-Gm-Gg: AZFdTZcQ4T2uy1/rMHM/P4v+Oq6PXIg143pk+C1yekKYsnNCJtObvs4xtwNqW6tteHN
+	99O9XeDbKfH9OZhjBp/++x8rvBd+AHbDCEAYWw5tzhKZoxthbCV5A0HiYohxktqdw6pNOHnpL2X
+	5KeqKbHHjTkM4tzMh78S5nnMAphPcLxNeHiPqzL024T3q2o05dCNK8KAVWFhiyz+wrsEtBls+8H
+	dtMbtZvH2n7OrpesxEs/ctPWJjLSE8DrE8ot08jjxoxtb6T8BA/yoy8JcSENM7sgKWS+f/DP212
+	LFq+iVacxU3KrDTmixb9avbgyG5ckAy3UHkjf7JHsrd5TBV//iZQ24gazchSxCzlmY14twV8xQi
+	9q65xpdNo8lMl6OIdQ3/i6zAjfkBuHqTAsxNSPj5faNtLGF5tUMzCWYqAWmYEINHcxwzspZEjry
+	cFPLtTzDhXoYNQH6PnHZSXYTEvDBqT0As6i9mU4F9WtJiLz6I6C8xw1pc5Bz7Xs1lZtxaHdVoJe
+	inTiIZjTQqUNXE0FwQbekyDvRDGYwXc41us7RohLpm11MM/kWZcpPkb5NEh/Moq5Cv6Ty+Agnql
+	wFZV5xxPVlz6hpdzfmgwcNdIMQ1HvpsDNPwWjgGpOiZVFKlG0Z57MzwaMgXNhlPaSQgAn926mnO
+	XmewkuvVOXST/CIcZFisA47Eznm+TsMkC3Q/WWXzAvyRHw1CPpDjdc3+kPCwgsExJgzb6Cwju9t
+	yhZkYV91vKb3aGtwYwILyiA/3/XXwLHNPffaY/GzrdJWlv1Km6Tnb+42LEyLAXW5sGoHH7kqdv3
+	V3LEBYC/Irn6sXZcM7KRzYwY4qXy102a3URXIRSq5JI8jglQh2wIDC9qPJz80WunA==
+X-Received: by 2002:a05:693c:2281:b0:38a:c470:1ed7 with SMTP id 5a478bee46e88-38b181eb94bmr24706212eec.1.1798338642042;
+        Sat, 26 Dec 2026 18:30:42 -0800 (PST)
+Received: from desktop-murilo ([177.34.164.82])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm39312375eec.25.2026.12.26.18.30.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 18:30:41 -0800 (PST)
+From: Murilo Scolari <murilo.v.scolari@gmail.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] Input: xpad - stop output URB on probe error path
+Date: Sat, 26 Dec 2026 23:30:30 -0300
+Message-ID: <20261227023030.263389-1-murilo.v.scolari@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,123 +99,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Suspend resets the device, emptying its VLAN filter table, and
-virtnet_restore() doesn't re-add the VLAN IDs, so the device drops tagged
-packets once promiscuous mode is off.
+If xpad_init_input() fails after xpad_led_probe() has run (for instance,
+when input_register_device() or xpad_start_input() fails),
+xpad_led_probe() and xpad_led_disconnect() may have submitted
+xpad->irq_out to configure or turn off the controller LED.
 
-Track the IDs added through ndo_vlan_rx_add_vid() in a bitmap allocated at
-probe and re-add them before the device is opened. The core VLAN list
-can't be used: it is only pushed through 8021q.ko, which a VLAN-filtering
-bridge doesn't load, and it also holds 802.1ad IDs that virtio_net never
-sees.
+However, the err_deinit_output error path in xpad_probe() jumps directly
+to xpad_deinit_output() without calling xpad_stop_output() first, freeing
+xpad->irq_out, xpad->odata, and xpad while the output URB can still be in
+flight.
 
-Found by code review, reproduced in QEMU: after an s2idle cycle ARP on
-VLAN 100 got no reply; with the fix all are answered, also with S3 and
-hibernation.
+Call xpad_stop_output(xpad) before xpad_deinit_output(xpad) in
+xpad_probe()'s error path, matching xpad_disconnect().
 
-Fixes: 0741bcb5584f ("virtio: net: Add freeze, restore handlers to support S4")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Fixes: 4220f7db1e42 ("Input: xpad - workaround dead irq_out after suspend/ resume")
+Signed-off-by: Murilo Scolari <murilo.v.scolari@gmail.com>
 ---
- drivers/net/virtio_net.c | 48 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
+ drivers/input/joystick/xpad.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 1fab45cd8c5d..091e26caaee8 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -475,6 +475,9 @@ struct virtnet_info {
- 
- 	struct virtio_net_rss_config_hdr *rss_hdr;
- 
-+	/* VLAN IDs requested by the stack, sent again after a device reset */
-+	unsigned long *active_vlans;
-+
- 	/* Must be last as it ends in a flexible-array member. */
- 	TRAILING_OVERLAP(struct virtio_net_rss_config_trailer, rss_trailer, hash_key_data,
- 		u8 rss_hash_key_data[NETDEV_RSS_KEY_LEN];
-@@ -3998,6 +4001,7 @@ static int virtnet_vlan_rx_add_vid(struct net_device *dev,
- 	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
- 				  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
- 		dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
-+	set_bit(vid, vi->active_vlans);
+diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
+index 969f6b5..9d16c36 100644
+--- a/drivers/input/joystick/xpad.c
++++ b/drivers/input/joystick/xpad.c
+@@ -2229,6 +2229,7 @@ static int xpad_probe(struct usb_interface *intf, const struct usb_device_id *id
  	return 0;
- }
  
-@@ -4008,6 +4012,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
- 	__virtio16 *_vid __free(kfree) = NULL;
- 	struct scatterlist sg;
- 
-+	clear_bit(vid, vi->active_vlans);
-+
- 	_vid = kzalloc_obj(*_vid);
- 	if (!_vid)
- 		return -ENOMEM;
-@@ -5824,6 +5830,36 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
- 
- static int init_vqs(struct virtnet_info *vi);
- 
-+static void virtnet_restore_vlans(struct virtnet_info *vi)
-+{
-+	unsigned int vid, failed = 0;
-+	struct scatterlist sg;
-+	__virtio16 *_vid;
-+
-+	if (!vi->active_vlans || bitmap_empty(vi->active_vlans, VLAN_N_VID))
-+		return;
-+
-+	_vid = kzalloc_obj(*_vid);
-+	if (!_vid) {
-+		netdev_warn(vi->dev, "Failed to restore the VLAN filter table\n");
-+		return;
-+	}
-+	sg_init_one(&sg, _vid, sizeof(*_vid));
-+
-+	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
-+		*_vid = cpu_to_virtio16(vi->vdev, vid);
-+		if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
-+					  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
-+			failed++;
-+		if (virtqueue_is_broken(vi->cvq))
-+			break;
-+	}
-+	kfree(_vid);
-+
-+	if (failed)
-+		netdev_warn(vi->dev, "Failed to restore %u VLAN IDs\n", failed);
-+}
-+
- static int virtnet_restore_up(struct virtio_device *vdev)
- {
- 	struct virtnet_info *vi = vdev->priv;
-@@ -5839,6 +5875,9 @@ static int virtnet_restore_up(struct virtio_device *vdev)
- 
- 	virtio_device_ready(vdev);
- 
-+	/* The device is detached, so active_vlans can't change */
-+	virtnet_restore_vlans(vi);
-+
- 	rtnl_lock();
- 
- 	virtnet_send_mac_address(vi, vi->dev->dev_addr);
-@@ -7067,6 +7106,15 @@ static int virtnet_probe(struct virtio_device *vdev)
- 		vi->curr_queue_pairs = num_online_cpus();
- 	vi->max_queue_pairs = max_queue_pairs;
- 
-+	if (virtio_has_feature(vdev, VIRTIO_NET_F_CTRL_VLAN)) {
-+		vi->active_vlans = devm_bitmap_zalloc(&vdev->dev, VLAN_N_VID,
-+						      GFP_KERNEL);
-+		if (!vi->active_vlans) {
-+			err = -ENOMEM;
-+			goto free;
-+		}
-+	}
-+
- 	/* Allocate/initialize the rx/tx queues, and invoke find_vqs */
- 	err = init_vqs(vi);
- 	if (err)
+ err_deinit_output:
++	xpad_stop_output(xpad);
+ 	xpad_deinit_output(xpad);
+ err_free_in_urb:
+ 	usb_free_urb(xpad->irq_in);
 -- 
-2.43.0
-
-
+2.98.0
 
