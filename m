@@ -1,54 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798382998;
-	b=DDPId5dCc9qpZjXuaQoBakDfN99o7myO+wGYS9SrdOjdUFHs9fFmFDs6/RND5/SHOinR
-	 NLg/ddFMvFkXph7s26rOWq8iM4IYe1ewtl1mBficirMJgQKTiQgncczHkEZ3xjFhovwHd
-	 R9z1RYAXwTIxO/uve/t1lXVnj2Y+esJ6vCAnewox0QcV2CENhStA+8B70sA+t2aOHF4IL
-	 UEmFlUqd/pB5pOh+aXCOPdIzSDV6k58GWWfVx8Ps6KCM1d4m14axz/4Fyvj9ctBCzgbJr
-	 ASQ2vEgUvTo7N3iSacw2CxaxXvoaFPY50P522v3pYvgkkZDlGpvwebhbkdxkEe1nQVg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798382998;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hMzfy9oMBTEf0PFyzEaTt/sDFLtKOdUzC+5WHmZcDLg=;
-	b=xfDhIllgVk0wo+YFbnRSJIrpELBskfUe6Ornq0JrLRzin5CX3OK6lGLUGPgvPyQy3svw
-	 e2Dn5438KeBPLK9D5n5uS4VdjZ3CLMz1CKgoe2e5lOEVsApMdLJfxRdEr3RNkudQESDA/
-	 /rzYX2kFhyYgDrKi5Y2e77Uz4PvFjnksXySDYojhmB2HvQOcAsinflWbFc5b58zpS4JL3
-	 Q74/XqwsJri+4uRc1JWmZz/b3Wpi0gmclBFvzOqxsGKNUsV/DuSZiEaUinkQu4WyVDv6g
-	 8X3LBgZJd38AAJMcB6g4g30eyGwoGRN7OJTTPVGu56O0jyrSLT9Ebv02Xkf8MBpysHA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=weissschuh.net;
-	spf=pass smtp.mailfrom=weissschuh.net;
-	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=PKHLzJsX;
-	arc=none smtp.remote-ip=159.69.126.157
-Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798383100;
+	b=qDDgu0JrPeHScHlXHmGkiqf7HfLMS41jPrCyrmtTiiFGUYcAz/KJmXgfDSlUCnmwXPsK
+	 qMRgYFU3SOeCMSIvPZYMckXjqHpi3GKdar6kabmMze3M9Y1pJo91MwgKvboqA8TnO69Ma
+	 muGrZz5AWf3fYkH8ftTCi+TMOIP00vxvD53vDFtegiw46EArD6vKArJ8cHvckXopQnaeJ
+	 yQ6mrnQFTTBXvKc+hJ3E5ICUlLovg5QrAtRkOB/oCGgDNMe4lUG4jqSr/T3yZFb7IKnfY
+	 3kaCBkLuJgfDw+tjav85RQnUyMq5/pJQnfaZvOsW6wjJW97LAKZyo1B+ZOVblNZgw/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383100;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=u4EOhqe9WJkBMDmYD/f2kaaCvtfSLZyH1ErroSOJSiQ=;
+	b=cCNRoKEv/P8zBTjKLI0Q1/D9R/lWjLgko+kAnjlw2KOttlGZujSVpHtjd5V7zjvjhQgH
+	 d3hu2aPCIKJhx2fET0RGK8P5iKi5CCagKF36SS2mlsl9M4OrlyqLp2NuyoLBEKG/ptLrR
+	 +7MsSzP00UjlaQqwRvMr0qznq3sIqDBgKDqbf/TRajTxvIkfMbvG8N7k4GYKXGVbODZYn
+	 G9ggx2VKvxG0AFia7K6meC5A+VCa/ouPHMfBGpybNNe+aRU8JIhHIDfTei845Dj7jgezX
+	 yjjAZF1GmxCDdhOGjp39Oob9qKN5yTlP228IsoeK0ltmIw/RJXuMh6w4LGrel+TbcVg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyCUHqM9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE43606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:51:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyCUHqM9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798383099;
+	b=v+9V99sh+iDjIKu773AUcj4hXSFZE7+lkHV9IJW9Y/LOYxGOl7uKj+Agwl1EyxcKDIrT
+	 seTeoooXJgp1i4iyQXThtwFJn55QSAzg6hrz0z5ea5QGO8CBbvJYmtDA0V8KMiK71r93K
+	 EpALExdUGmqyxmhhEFJTVC3JT6bkuHadJX9GgdKIsxZf1zmifnTKXxf70TnkFkXdgDHy1
+	 TdHdR7OgVOdDW4PxzKYJiWKN78p8fkvJbTCcrt6XkzCPQmlfsJkKj9JyvvEhlGtjjHdNY
+	 2PoUF9CcEVSg5NTx6lBn4bynNj7u5xc5kIakirdJ2h9vXQH8HUST4lh/Sc7/K8HDCgw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798383099;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=u4EOhqe9WJkBMDmYD/f2kaaCvtfSLZyH1ErroSOJSiQ=;
+	b=WVwGXc96QZsQSmKy/NEEUJH10+xtmuGURVhS8Yv2qSgkuUwvPGTzA8kJMLijoourW+Sb
+	 zXfOEqRDzdOhSqul1ikiyHjTGa1X+bJQB/eA2EH2ZY/9FROybuSX3Or6VaVpFsMlNypHr
+	 qnPNMMiH0q6WVwVv0iqlkrQt0esp628nVo4eJNpf1ox37PZtZVoCWxDKyEbxk2zRmYPs+
+	 FYBtsMCGCwRygLJAvCJVV4KTMgToMvF9sdUGVF/GW1I/3Ha0uteAyrsktZ3nAX5k4RxHw
+	 qtdG2yCA2rfSOW1Yq8YbQokJXcqxpr0++DfmfF4+TT48wVdW/fJWlKv5lPFiiYBRFrA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A1D606A31A;
-	Sun, 27 Dec 2026 14:49:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63A1D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=PKHLzJsX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
-	s=mail; t=1798382996;
-	bh=hS2bOFTmOp1QhefDt1PWTMCU89IaVVjhWhf9dC25cs8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=PKHLzJsXx6iSUmzIJWvdfvy6KOCzzdItkHHYlBrpqj5K4qdH0cKdWg4CVvzxbjY3g
-	 zR8y07qZkgvrSgH8OxzDtO2mQfZaT6Un9bTdTSHPhImxWD1g0pK3JY7b+im5FH0HRo
-	 wnxGvoWtfNQYWZjWgqxNO6gA2M6K1MBazEP4gYdk=
-Date: Sun, 27 Dec 2026 15:49:55 +0100
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
-To: Danish Khateeb <danishkhateeb03@gmail.com>
-Cc: Willy Tarreau <w@1wt.eu>, Shuah Khan <shuah@kernel.org>, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] tools/nolibc: fix sscanf() when the input doesn't
- match
-Message-ID: <f20a7577-f8bf-47e2-99b5-0d4d1f2eb956@message-id.t-8ch.de>
-References: <20261224072826.255416-1-danishkhateeb03@gmail.com>
- <20261224072826.255416-2-danishkhateeb03@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 15D6C1F000D9;
+	Sun, 27 Dec 2026 14:51:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798383099;
+	bh=u4EOhqe9WJkBMDmYD/f2kaaCvtfSLZyH1ErroSOJSiQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=KyCUHqM98OQ3mSAmSdyTU4tSUyv+b4whAtBOa0wKRCRaMVH/RkKZn5E5yWK0UCx6x
+	 +VosNG6gnDmEXg/sxZ2Ej1h/Gb+4OJd8F7Lz3mSVykuMTSXYOLRKOmJYJMJcIYZzMC
+	 QmOoFQl4hExS8yMCq7N7Y8+0e/8WGlFLSC92qFySCczkM6Czw5SAX3oKVjQ6OhzeG/
+	 t6e5+I9S3jOsrYciB+iY1BHRiUuDObVJbrtOsVM2tesushTFxD+fi/U3yRfFuNrEWL
+	 L2mFtbfVOdMjAKECqDYqu/jKXaM07ChdZKuWieWZnYKy5QDVnKQekvDmI5C4AbJcBx
+	 BXFFxZEh6oqZg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9E178580DB;
+	Sun, 27 Dec 2026 14:51:38 +0000 (UTC)
+From: Egor Demkin via B4 Relay <devnull+proshkapro25.gmail.com@kernel.org>
+Subject: [PATCH 0/2] unwind: Fix work->bit handling and return truncation
+ in deferred unwinding
+Date: Sun, 27 Dec 2026 17:51:36 +0300
+Message-Id: <20261227-fix-unwind-deferred-bit-handling-v1-0-5b39ef9cb7c7@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,105 +84,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224072826.255416-2-danishkhateeb03@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNQQrCQAxFr1KyNuBE64hXkS7aJq0RiZJpVSi9u
+ 1GXD95/f4EirlLgVC3g8tSidwtImwr6S2ujoHIw0JYOiSjjoG+c7aXGyDKIuzB2OmHIfFMbsc6
+ UWql3+yNliMzDJTa/i3Pz5zJ3V+mnbxfW9QNzUQHRhAAAAA==
+X-Change-ID: 20261227-fix-unwind-deferred-bit-handling-5721ae534827
+To: Josh Poimboeuf <jpoimboe@kernel.org>, 
+ Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-kernel@vger.kernel.org, Egor Demkin <proshkapro25@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798383098; l=1625;
+ i=proshkapro25@gmail.com; s=default; h=from:subject:message-id;
+ bh=jUL3byfb5X+VI6BFY6EkDbu2NNtjSLEU+7Xq761zj3c=;
+ b=7mNj45BhdCgGjcqDH5pAbKGKyh2kfZ1EPILOdYvRz1IOq8Su5dtMy9G8fYjrMITLFcOwTAyBa
+ iptlxkdzCg9C8iQbZH8SqEbPZEwGf09suDM6EtA830EfC6qjxGdvMk3
+X-Developer-Key: i=proshkapro25@gmail.com; a=ed25519;
+ pk=lPvmeHvlHeXJlyelj/bUyf9EGXhEGGv1OIf1eEnVyME=
+X-Endpoint-Received: by B4 Relay for proshkapro25@gmail.com/default with
+ auth_id=2012
+X-Original-From: Egor Demkin <proshkapro25@gmail.com>
+Reply-To: proshkapro25@gmail.com
 
-On 2026-12-24 12:58:26+0530, Danish Khateeb wrote:
-> sscanf("foo", "%d", &i) returns 1 and sets i to 0, because nothing
-> checks whether strtoll() found a number. It should return 0 and leave i
-> alone. sscanf("foo", "bar") returns EOF instead of 0, but EOF is only
-> for input that ends before the first conversion.
-> 
-> Stop at the first conversion that finds no number, and only return EOF
-> at the end of the input.
-> 
-> Fixes: 22edf1f8d4dc ("tools/nolibc: add support for [v]sscanf()")
-> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
-> ---
-> 
-> Notes:
->     Tested in the same way as patch 1. I also compared 32 sscanf() calls
->     with glibc, and the results are the same now.
->     
->     An LLM was used to help with this patch.
-> 
->  tools/include/nolibc/stdio.h                 | 20 +++++++++++----
->  tools/testing/selftests/nolibc/nolibc-test.c | 26 ++++++++++++++++++++
->  2 files changed, 41 insertions(+), 5 deletions(-)
-> 
-> diff --git a/tools/include/nolibc/stdio.h b/tools/include/nolibc/stdio.h
-> index 00a95a267d90..d51eab9960c9 100644
-> --- a/tools/include/nolibc/stdio.h
-> +++ b/tools/include/nolibc/stdio.h
-> @@ -866,6 +866,9 @@ int vsscanf(const char *str, const char *format, va_list args)
->  			lpref = 0;
->  			format++;
->  
-> +			while (isspace(*str))
-> +				str++;
+This two-patch series fixes two bugs in kernel/unwind/deferred.c
+against commit a79543c10b20:
 
-This looks like it should be in a separate commit, with a test.
+1. Cancelled unwind_work entries (work->bit == -1) are mishandled in
+   unwind_deferred_request() (unsigned `bit < 0` check optimized away),
+   process_unwind_deferred() (concurrent test_bit(-1, &bits) and
+   re-read BIT(work->bit) under SRCU), and unwind_deferred_cancel()
+   (unlocked read and missing bit < 0 guard before BIT(bit)).
+2. unwind_deferred_request() returns `old & bit` (unsigned long) as
+   `int`, which returns INT_MIN for bit 31 and truncates to 0 for
+   bits >= 32 on 64-bit architectures instead of returning 0 or 1.
 
-> +
->  			if (*format == 'l') {
->  				/* same as in printf() */
->  				lpref = 1;
-> @@ -879,12 +882,14 @@ int vsscanf(const char *str, const char *format, va_list args)
->  			if (*format == '%') {
->  				/* literal % */
->  				if ('%' != *str)
-> -					goto done;
-> +					break;
->  				str++;
->  				format++;
->  				continue;
->  			} else if (*format == 'd') {
->  				ival = strtoll(str, &endptr, 10);
-> +				if (endptr == str)
-> +					break;
->  				if (lpref == 0)
->  					*va_arg(args, int *) = ival;
->  				else if (lpref == 1)
-> @@ -894,6 +899,8 @@ int vsscanf(const char *str, const char *format, va_list args)
->  			} else if (*format == 'u' || *format == 'x' || *format == 'X') {
->  				base = *format == 'u' ? 10 : 16;
->  				uval = strtoull(str, &endptr, base);
-> +				if (endptr == str)
-> +					break;
->  				if (lpref == 0)
->  					*va_arg(args, unsigned int *) = uval;
->  				else if (lpref == 1)
-> @@ -901,7 +908,10 @@ int vsscanf(const char *str, const char *format, va_list args)
->  				else if (lpref == 2)
->  					*va_arg(args, unsigned long long *) = uval;
->  			} else if (*format == 'p') {
-> -				*va_arg(args, void **) = (void *)strtoul(str, &endptr, 16);
-> +				uval = strtoul(str, &endptr, 16);
-> +				if (endptr == str)
-> +					break;
-> +				*va_arg(args, void **) = (void *)(uintptr_t)uval;
+Testing & Tooling Disclosure (Documentation/process/generated-content.rst):
+- Initial detection was performed with a Python static pattern scan
+  (unsigned `< 0` comparisons), followed by AI-assisted code review
+  and patch drafting (Gemini).
+- Verified with x86_64 defconfig + CONFIG_UNWIND_USER=y build
+  (`make W=1 kernel/unwind/deferred.o`, 0 warnings),
+  `scripts/checkpatch.pl --strict`, and `llvm-objdump -d` before/after
+  inspection.
+- Not runtime-tested in a booted kernel or with a reproducer.
 
-Is the cast through uintptr_t necessary? If so it should be a dedicated commit.
+---
+Egor Demkin (2):
+      unwind: Fix negative work->bit handling in deferred unwinding
+      unwind: Fix return value truncation in unwind_deferred_request()
 
->  			} else {
->  				SET_ERRNO(EILSEQ);
->  				goto done;
-> @@ -924,12 +934,12 @@ int vsscanf(const char *str, const char *format, va_list args)
->  			format++;
->  			str++;
->  		} else {
-> -			if (!matches)
-> -				matches = EOF;
-> -			goto done;
-> +			break;
->  		}
->  	}
->  
-> +	if (!matches && !*str)
-> +		matches = EOF;
->  done:
->  	return matches;
->  }
+ kernel/unwind/deferred.c | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261227-fix-unwind-deferred-bit-handling-5721ae534827
 
-(...)
+Best regards,
+--  
+Egor Demkin <proshkapro25@gmail.com>
+
+
