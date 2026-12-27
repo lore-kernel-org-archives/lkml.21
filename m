@@ -1,51 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.74.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798396805;
-	b=eO7KJ3m7xWnR00zbyob6XYRoAE+Fj+Ub4IIG92HIcdOO//W//gqPGcHOe8qHvFRLqoSs
-	 z+z1fqvokiT1lPCo3gpK6W8L5yFW9eQldP2MWtYJADUILGw6TbJi7rilruss0UBure3rz
-	 wHMz+9hGzcmoLWP60LW4IoVBvYuvky+1M5vnKVJZZibLBr1a+GcSIQbIQb6RByikTD0Ql
-	 y902l0HsySkk9XPyFR6WUOSAySniziJXiYf58u+sTAnQptwsqWuGJYHgIv8WZWJUNWqaO
-	 5N6Xos0KHTiCduq0gYBdYs0QMRzBF/fsq3KP8edp+vNGL9Y9+TpZeb8zlf60k8nUj+w==
+	t=1798397446;
+	b=Yqhk+RmOCqNbZkWtxBNRv6A6yeXs4EGmkVNCAQ6RvupTGwia3kFZXd5JypFvI2D7zlma
+	 TGJLId74ai1BBCwrF0dre6wY+p0nc3uJ7ROVFqnXA0tLW+XswFabXVzntvKXC6GLUqPOQ
+	 xQQCsSi4M1CNLCgPghPnTS+f7uNM3yu+wJgNDV9lobrEkgPHNN8OQOoTfDGyrGVtN/LSo
+	 iE89zCih/J5/H4ejLdn9BF8jvsvST0qMI2ZOi5UwkFn3ejmv/nW2p/VnDEqdunDvMreNF
+	 s6wB30J79lldOIkJXoUMTKCuQH5mf3ogbtCt7e7+3RgoDfyiwT/y/XPchwsqLj4s78g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798396805;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:
-	 Content-Type:Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-JNJ;
-	bh=S0w1hHc24IbI1s5QBQg6FORzhuuJTwZO1tUOAMasK1c=;
-	b=2Atj811S/5hVAGnJF9/QjvbjzdRQ5B+/jQMJfQ+H7DfFI4A/Q9Hr2GVFQzJL9XG6R5vm
-	 h/vSJlgwkssGuhPxttzHDp2Sq97UVZ1ekCKnkeVh2rre5Zt/G4zCOSPBfmAtV0riLbzPe
-	 Oa+1qce/GeRf8y3ky2PVKWnQcozY+cOAh7T6FUlAhCk6aWL/B4eiXg0Z+Jnycdo+3k6Mg
-	 UZCo6FTkenADeY3P2sRm0BVb+nkHNLdrCVUwiA5NSjJoqQwrJqrgdq76fcxwlZG8gwZRi
-	 ZGBQ8AUTJZDciGiEbv2gNxYyw7bx+H0wTYtLaw20XrGfswvIDxgKBh84DmvhQ0lnEBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798397446;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xsAi/k0AUu8w7sOcn4ZBtylcWUrkZ3gZy5tOv1ifRV8=;
+	b=cJ52rshaNPk9TunONKX6kjnCl7kU9T+X0p4fjz+Bxrgr/CIzBO/jaK2+KWHBxkyHUzsh
+	 vXWUj2MpGLTPvzKCmxs5d7nFokdRkuGkOAK/sCjyCYviASd1tc13aIZNP1d74ZhKLrk4H
+	 qHmUrG3BlC5MCjALMoGg0rqeG6vFosGnERgf5Jwx5wLFTHygrJ30yAEkpMntwIWCYjSO5
+	 edZdh0wQac0ZbajABY/hkosrpF4DAIPyhPvqQmNDm/DUXa+9jyDIH33MErhregBNVR8+m
+	 UT0Xj41zfBmoLdoYJLEoja9fzYefOS5vvqrK+2rTEsQIB13fadoC10dYzu2tBeP9b+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=j42uI+tM;
-	arc=none smtp.remote-ip=57.103.74.96
-Received: from outbound.ms.icloud.com (ms-2002l-snip4-3.eps.apple.com [57.103.74.96])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eA+Q23EE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E83606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:40:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E83606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E90606A31A;
+	Sun, 27 Dec 2026 18:50:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=j42uI+tM
-Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-3a-100-percent-5 (Postfix) with ESMTPS id 4457218001DA;
-	Sun, 27 Dec 2026 18:40:02 +0000 (UTC)
-X-ICL-RepId: 01a2b8cd-746f-7344-ba09-003eb5076ad4
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798396804; x=1829932804; bh=S0w1hHc24IbI1s5QBQg6FORzhuuJTwZO1tUOAMasK1c=; h=From:Content-Type:Mime-Version:Subject:Message-Id:Date:To:x-icloud-hme; b=j42uI+tMxK0IdAC6/16/fSMcJjjptxXCkSds99Jde4OR2nh00nR02TTfDp8IIOFgwFz12a5SjLNoZ3YmtCndOLF4qg8++44Tcq6fu4jMdSQ5egxxlG0v3BqwdHqKfl1+v/DDDP8GJhBe0OzDZ2fz34XYFbKHjB/3LASiujv1tRynAfAXTMJGp3S0lMZgHAUMllOqvERVUA1eFrmK6TGCVrzbTe8QCQAJC96kwLQbUaqyhyg/h8K3hTut5Qjwx9x/xH7dwfpefTTQkgvyGsFaxLG1z3i8VbpNg9jCuZAH1DfXpF3Q4eE6KVORL2vAEbEahxG+vgO2a5qv4thDKjCkjg==
-Received: from smtpclient.apple (unknown [17.156.208.39])
-	by p00-icloudmta-asmtp-us-west-3a-100-percent-5 (Postfix) with ESMTPSA id BC7F818000B9;
-	Sun, 27 Dec 2026 18:40:00 +0000 (UTC)
-From: dominik.a.frisch@icloud.com
-Content-Type: multipart/mixed;
-	boundary="Apple-Mail=_B0F31D14-1D2A-4AD2-BD12-1470CCE5CC61"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eA+Q23EE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B81C1F000D9;
+	Sun, 27 Dec 2026 18:50:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798397446;
+	bh=xsAi/k0AUu8w7sOcn4ZBtylcWUrkZ3gZy5tOv1ifRV8=;
+	h=From:To:Cc:Subject:Date;
+	b=eA+Q23EEXLGirbNlrR0cff3NFnnu+RY49qHQUl7hTE6b08ccnmMgliL/l7yJO4kF0
+	 YTTQpEZKEAH5cEkiLEPBlXobURa3X/FyPjCxTPJchEnYUAGxot4dAbWJ/z7HFGgEZ9
+	 9M1fw08cWyifFIDKa/6l4MWMH2/SI/Cu4SZXvuFMZ5RPlmPOJYHevWwAAWX72JbM1s
+	 03i2hqk+nzjvJekPAa9sgNm4g9xIcofbvJS7xFssE75AIfixrDqqyedERaR9GFNYh1
+	 wbICtQqkzSIjoN+qYD0LQ4VGK6OJYpPLIFAy6rBLO0VbzqQyEW7W/Xbb0o2mvT8aRQ
+	 v7HXlHqXg7w/w==
+From: Roman Gushchin <roman@kernel.org>
+To: Dennis Dalessandro <dennis.dalessandro@cornelisnetworks.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Roman Gushchin <roman@kernel.org>
+Subject: [PATCH] IB/rdmavt: fix ABBA spinlock deadlock in rvt_ruc_loopback()
+Date: Sun, 27 Dec 2026 10:50:39 -0800
+Message-ID: <20261227185040.2868137-1-roman@kernel.org>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,157 +58,146 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
-Subject: io_uring: read of a signalfd ends with -EAGAIN after 127 unrelated
- signals
-Message-Id: <DABBEF41-0309-4039-97B3-C1A935949ECB@icloud.com>
-Date: Sun, 27 Dec 2026 19:39:48 +0100
-Cc: io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-To: axboe@kernel.dk
-X-Mailer: Apple Mail (2.3901.300.60.1.1)
-X-Authority-Info-Out: v=2.4 cv=f8Hdl+yM c=1 sm=1 tr=0 ts=6b315b82
- cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
- a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=0kMCx4jyGeMA:10 a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22
- a=fTT_BlTF5xfLCWSJyvcG:22 a=BDcwyMtJk_MHg7DUY1wA:9 a=CjuIK1q_8ugA:10
- a=4r8QAWmt0n7NiLljjPUA:9 a=JMNH9X61SiQA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA3NCBTYWx0ZWRfX01l8dTLhI6qV
- yPHcCdwLmB8hqtx80qZY5Hz8OzG8BrEVraMP1xyl7/2j9CTb++cBfjcVFCgxjeBJywmJGEO+DdU
- xVObMqq9n2BC8YaWfcLjNNRU6gS0OHmPSOgaaQyVgoL0Jq3doOk8WrWZ+L1oKkMMJ//QS+NN3jk
- PGxyxpEaB/YMZUgGbdGitGCJP4Li5fHPi6Js+7LY2O3q7g0oYL4sXJncETXduzUzBIt5e9S0Vhy
- LdsYzomtKacuwHcJd7XvE4I6xbG7W0uum09oihG0BGWiAuGubRhGm33Aak/FzJmZ5FeZyLrJMpt
- LpbUR7WCg4wfklEiHvUQIbWcYq+N/WrBF99S1Vbhp/Q8+y2f0NLo+CCmW5Z6yU=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA3NCBTYWx0ZWRfX/2Z73pI5wcds
- bAYijen0MD5vI9l31Es99uJ/be63IfmMZUUqv1WE7jXvH41MHzbRtl2uE3aJytr+HqomQmiUbvd
- pxTryZmJ+5UW+HgFWaHHHVwLgVtZYyY=
-X-Proofpoint-GUID: q4ZLduXfEm2ZFIXNjFQAbu_OsqA71DVI
-X-Proofpoint-ORIG-GUID: q4ZLduXfEm2ZFIXNjFQAbu_OsqA71DVI
-X-JNJ: AAAAAAABJvSwIy0vteQT8z9E2QW6o21gI+HhNhCpaMGkUYjGQLirVvg8jpHlQ7JGdpfjDd
- 7WGpcjvKYpMHkrSccipq85e43N97u2dnvAHJWJIDxvhPR5ZfEhzn/DtfgipWAad4uJWy4q
- nIfjASsnYR5CTF+ete0GyiRAWc1vgL4wcIShufgdaBaKzHJjQiWeHiMPWKRdAL+ShPhKPd
- qub7I7ohwiQ3pdWA2Gt0e22Eda8Do73VaKw8QRHRnMwenzMIeiCKc7MJJsVKLFtMp96qhl
- cZaPawSPwII9uS0qYrg7EZchXNtDQG971HjpQTnqKm3b8ZxeXzfdSt25RCoXTyT4UdZj82
- qdozPvjuN9uQgsrTdCH/bQQwlAUBcbJ6ZmFIKU7X4ILpDcEO3nZDDcSnQ/gcGJq92hhxko
- O95M2bxDT4pvX95TPe6TGTxxGQV97e1arJO/1RQ4ogFd7thA1ZLN6CD+I5oajbPVHxkSnA
- qK37XUlBKxHeHlqQMhooom/pasrc++WI5uIUx+C0tJMcz7DuMkfOSiWQF3nh8KHpeSHRQo
- pq7UE6J7fSuVwO7xhXIrCGugBa/u2AsT+6wFIhVAI9M6tWlnDcjViQJdZdilKQc1kT4i9I
- uIlJx/wjLxOJ8UX5F1W7Au4pZLBmsq+U9IhkNwJUornMKld/l506TpS2O9TDlKFjduWHGM
- jOMMWVrTKpWG/sgIrk9PLDNJzivZfjqxLyC4dHqLY8EW2VE6YddRn4LNdJ8lmFl51mbRT1
- NVaTJ892dc3eKQFAlVz+gWYHBFYz+ubnH7jl8jf3p6pNj+bA/VxPJX/t217AWDnhk6Ruhr
- 9qQB0icpRAaKaA3hWDBcjozCPal+KfbQSooMH8mEwT7tT+M7wVYe8Uctvr7jfBnrvKspSt
- dZbT9kucAUnjuGUGywBjFdPWT147wjFJYlr+rNoTmdl/dqzq28kDRFMJ6nFZ72JX1iYkto
- OwIe+tvC+upLZ1d11B9Qu5yHb/oMLPtJTCiWBCo0cjXf93leTF86qm8/UZlcYHDsOuJZKH
- QlusMvpc1QJMMkvukkkIVracdvq+id0p8xDP6B550G18Nqn5fxUMngi3NrT7Yqfty+PK2Y
- TM805qdLKwwF2MLYaau4/LNuqzqeYKvg2MUcj5DL3YeXOG4uD0xwNURW99wcE+hHV6LuEw
- e2RSZSui5o+voqOONHbWMl519gHaIGl3T+1pJQRwqaIXw=
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+Every other multi-lock site in drivers/infiniband/sw/rdmavt/qp.c
+(including rvt_qp_mr_clean(), rvt_reset_qp(), rvt_modify_qp(), and
+rvt_destroy_qp()) acquires the QP locks in the canonical order:
 
---Apple-Mail=_B0F31D14-1D2A-4AD2-BD12-1470CCE5CC61
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain;
-	charset=us-ascii
+  r_lock -> s_hlock -> s_lock
 
-Hi,
+However, rvt_ruc_loopback() acquires sqp->s_lock before sqp->r_lock in
+both its normal completion/flush path (flush_send:) and its error path
+(serr_no_r_lock:).  This creates an ABBA spinlock deadlock when RDMA
+loopback traffic on a QP runs concurrently with MR deregistration
+(rvt_qp_mr_clean()) or QP state transitions (rvt_modify_qp()), as
+confirmed by Lockdep on v7.4-rc5:
 
-An IORING_OP_READ of a nonblocking signalfd normally waits, through poll,
-until a wanted signal arrives. It gives up with -EAGAIN if enough unwanted
-signals arrive first. In the attached program, 127 blocked signals outside
-the signalfd's mask end the read. With a blocking signalfd the same loop
-passes 1000 signals and the read then returns the wanted one.
+  ======================================================
+  WARNING: possible circular locking dependency detected
+  7.4.0-rc5 #1 Not tainted
+  ------------------------------------------------------
+  swapper/0/1 is trying to acquire lock:
+  (&sqp->r_lock){....}-{3:3}, at: rvt_ruc_loopback+0x740/0x920
 
-As far as I can tell from the source:
+  but task is already holding lock:
+  (&sqp->s_lock){....}-{3:3}, at: rvt_ruc_loopback+0x180/0x920
 
-- signalfd_notify() wakes sighand->signalfd_wqh for every signal, without a
-  key that says which one.
-- io_uring checks the file, finds no event, and as the poll is one-shot,
-  issues the read again. Each round uses up one of the APOLL_MAX_RETRY
-  attempts in io_req_alloc_apoll().
-- After the last one, io_arm_apoll() returns IO_APOLL_ABORTED, and for a
-  nonblocking file the -EAGAIN becomes the result.
+  which lock already depends on the new lock.
 
-The comment on APOLL_MAX_RETRY says that the condition should rarely trigger
-even once. Here an ordinary stream of other signals triggers it.
+  the existing dependency chain (in reverse order) is:
 
-Is -EAGAIN meant to be a possible result, so that callers must submit the
-read again? Or should a wakeup after which vfs_poll() reports no event not
-count as an attempt? I have no patch, because I do not know which other
-files rely on the limit.
+  -> #2 (&sqp->s_lock){....}-{3:3}:
+         _raw_spin_lock+0x2b/0x40
+         rvt_qp_mr_clean+0x49/0x1f0
 
-I found this with Claude Code, an AI coding tool, which also wrote the
-test program and drafted this mail.
+  -> #1 (&sqp->s_hlock){....}-{3:3}:
+         _raw_spin_lock+0x2b/0x40
+         rvt_qp_mr_clean+0x3d/0x1f0
 
-Tested on a79543c10b20, x86-64.
+  -> #0 (&sqp->r_lock){....}-{3:3}:
+         check_noncircular+0xb1/0xd0
+         __lock_acquire+0xb95/0xfd0
+         lock_acquire+0xe9/0x200
+         _raw_spin_lock+0x2b/0x40
+         rvt_ruc_loopback+0x740/0x920
 
---Apple-Mail=_B0F31D14-1D2A-4AD2-BD12-1470CCE5CC61
-Content-Disposition: attachment;
-	filename=signalfd-eagain.c
-Content-Type: application/octet-stream;
-	x-unix-mode=0644;
-	name="signalfd-eagain.c"
-Content-Transfer-Encoding: 7bit
+  Chain exists of:
+    &sqp->r_lock --> &sqp->s_hlock --> &sqp->s_lock
 
-// An io_uring read of a signalfd while unrelated blocked signals arrive.
-// Build: gcc -O2 -Wall signalfd-eagain.c -o signalfd-eagain
-// Expected: the read waits for SIGUSR1. Observed: it ends with -EAGAIN.
-#define _GNU_SOURCE
-#include <errno.h>
-#include <linux/io_uring.h>
-#include <poll.h>
-#include <signal.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/mman.h>
-#include <sys/signalfd.h>
-#include <sys/syscall.h>
-#include <unistd.h>
+   Possible unsafe locking scenario:
 
-static void die(const char *what) { perror(what); exit(2); }
+         CPU0                    CPU1
+         ----                    ----
+    lock(&sqp->s_lock);
+                                 lock(&sqp->s_hlock);
+                                 lock(&sqp->s_lock);
+    lock(&sqp->r_lock);
 
-int main(void)
-{
-	sigset_t all, want;
-	sigfillset(&all);
-	sigprocmask(SIG_BLOCK, &all, 0);
-	sigemptyset(&want);
-	sigaddset(&want, SIGUSR1);
-	int fd = signalfd(-1, &want, SFD_CLOEXEC | SFD_NONBLOCK);
-	struct io_uring_params p = {0};
-	int ring = syscall(SYS_io_uring_setup, 4, &p);
-	if (fd < 0 || ring < 0) die("setup");
-	size_t cql = p.cq_off.cqes + p.cq_entries * sizeof(struct io_uring_cqe);
-	char *q = mmap(0, cql + 4096, PROT_READ | PROT_WRITE, MAP_SHARED, ring, IORING_OFF_SQ_RING);
-	struct io_uring_sqe *s = mmap(0, p.sq_entries * sizeof *s, PROT_READ | PROT_WRITE, MAP_SHARED, ring, IORING_OFF_SQES);
-	if (q == MAP_FAILED || s == MAP_FAILED) die("mmap");
-	struct signalfd_siginfo info;
-	memset(s, 0, sizeof *s);
-	s->opcode = IORING_OP_READ;
-	s->fd = fd;
-	s->addr = (unsigned long)&info;
-	s->len = sizeof info;
-	s->off = -1;
-	*(unsigned *)(q + p.sq_off.array) = 0;
-	__atomic_store_n((unsigned *)(q + p.sq_off.tail), 1, __ATOMIC_RELEASE);
-	if (syscall(SYS_io_uring_enter, ring, 1, 0, 0, 0, 0) != 1) die("enter");
-	unsigned *tail = (void *)(q + p.cq_off.tail);
-	struct io_uring_cqe *c = (void *)(q + p.cq_off.cqes);
-	int sent = 0;
-	for (; sent < 1000 && !__atomic_load_n(tail, __ATOMIC_ACQUIRE); sent++) {
-		sigqueue(getpid(), SIGRTMIN + 1, (union sigval){0});	/* not in the set */
-		struct pollfd f = { ring, POLLIN, 0 };
-		poll(&f, 1, 1);
-	}
-	if (__atomic_load_n(tail, __ATOMIC_ACQUIRE)) {
-		printf("BUG: read ended with %d (%s) after %d unrelated signals\n", c->res, strerror(-c->res), sent);
-		return 1;
-	}
-	kill(getpid(), SIGUSR1);
-	struct pollfd f = { ring, POLLIN, 0 };
-	poll(&f, 1, 1000);
-	int done = __atomic_load_n(tail, __ATOMIC_ACQUIRE);
-	printf("%s: %d unrelated signals, then the wanted one: %d\n", done && c->res == sizeof info ? "OK" : "BUG", sent, done ? c->res : 0);
-	return 0;
-}
+   *** DEADLOCK ***
 
---Apple-Mail=_B0F31D14-1D2A-4AD2-BD12-1470CCE5CC61--
+Fix both flush_send: and serr_no_r_lock: to acquire sqp->r_lock before
+sqp->s_lock without adding any extra spinlock acquisitions on the
+loopback hot path:
+- At flush_send:, acquire sqp->r_lock then sqp->s_lock, call
+  rvt_send_complete(), and drop sqp->r_lock while keeping sqp->s_lock
+  held for the jump back to again: (on the error-flush entry jump to
+  flush_send:, drop sqp->s_lock first; RVT_S_BUSY keeps the send loop
+  single-threaded).
+- At serr_no_r_lock:, hold sqp->r_lock and sqp->s_lock across both
+  rvt_send_complete() and rvt_error_qp(), dropping the redundant second
+  sqp->r_lock acquire.
+
+Verified under Lockdep on v7.4-rc5 across normal multi-WQE loopback,
+error-state flush, and serr_no_r_lock paths with zero warnings.
+
+Fixes: 15703461533a ("IB/{hfi1, qib, rdmavt}: Move ruc_loopback to rdmavt")
+Fixes: 22cbc6c2681a ("IB/rdmavt: add missing locks in rvt_ruc_loopback")
+Signed-off-by: Roman Gushchin <roman@kernel.org>
+---
+ drivers/infiniband/sw/rdmavt/qp.c | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/infiniband/sw/rdmavt/qp.c b/drivers/infiniband/sw/rdmavt/qp.c
+index 3602b9ff2196..b5cee66ff596 100644
+--- a/drivers/infiniband/sw/rdmavt/qp.c
++++ b/drivers/infiniband/sw/rdmavt/qp.c
+@@ -2942,6 +2942,7 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
+ 			goto clr_busy;
+ 		/* We are in the error state, flush the work request. */
+ 		send_status = IB_WC_WR_FLUSH_ERR;
++		spin_unlock_irqrestore(&sqp->s_lock, flags);
+ 		goto flush_send;
+ 	}
+ 
+@@ -3123,11 +3124,11 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
+ 
+ send_comp:
+ 	spin_unlock_irqrestore(&qp->r_lock, flags);
+-	spin_lock_irqsave(&sqp->s_lock, flags);
+ 	rvp->n_loop_pkts++;
+ flush_send:
++	spin_lock_irqsave(&sqp->r_lock, flags);
++	spin_lock(&sqp->s_lock);
+ 	sqp->s_rnr_retry = sqp->s_rnr_retry_cnt;
+-	spin_lock(&sqp->r_lock);
+ 	rvt_send_complete(sqp, wqe, send_status);
+ 	spin_unlock(&sqp->r_lock);
+ 	if (local_ops) {
+@@ -3182,19 +3183,15 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
+ serr:
+ 	spin_unlock_irqrestore(&qp->r_lock, flags);
+ serr_no_r_lock:
+-	spin_lock_irqsave(&sqp->s_lock, flags);
+-	spin_lock(&sqp->r_lock);
++	spin_lock_irqsave(&sqp->r_lock, flags);
++	spin_lock(&sqp->s_lock);
+ 	rvt_send_complete(sqp, wqe, send_status);
+-	spin_unlock(&sqp->r_lock);
+ 	if (sqp->ibqp.qp_type == IB_QPT_RC) {
+-		int lastwqe;
+-
+-		spin_lock(&sqp->r_lock);
+-		lastwqe = rvt_error_qp(sqp, IB_WC_WR_FLUSH_ERR);
+-		spin_unlock(&sqp->r_lock);
++		int lastwqe = rvt_error_qp(sqp, IB_WC_WR_FLUSH_ERR);
+ 
+ 		sqp->s_flags &= ~RVT_S_BUSY;
+-		spin_unlock_irqrestore(&sqp->s_lock, flags);
++		spin_unlock(&sqp->s_lock);
++		spin_unlock_irqrestore(&sqp->r_lock, flags);
+ 		if (lastwqe) {
+ 			struct ib_event ev;
+ 
+@@ -3205,6 +3202,7 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
+ 		}
+ 		goto done;
+ 	}
++	spin_unlock(&sqp->r_lock);
+ clr_busy:
+ 	sqp->s_flags &= ~RVT_S_BUSY;
+ unlock:
+-- 
+2.98.0
+
