@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499144;
-	b=C9+8WsR6iT9PFpqTTIpPeZSkyc/vjs/SKd6fFgIGgJi+pgyZzpgdmMcqWZlIyRZP9ZUR
-	 EUJDs6Uk/TlInX8dnyMRBDh5Y3HoSPJhnz9wvmoMFY3PgzhKIGAwj7+dngBQ64twbuQFe
-	 /OSiCxHBXnNFE01G+P78CpZ7ZAdwCmq+RxqlAjctUTd0IpfTOTS1UD22+6B8P8IVGpWGt
-	 tib75sYtzrkHbyIM2Vggvo5ZKbE3UQqq1bCQ+q3mko8YUK0t0MoydkpzLi5bW/FMJahk/
-	 HDNicCoogQ+oLc9ZbpzwH7A2qNCBbO3rb/FiKdf60esh8d6b1dqlgvhjrymyzaETOww==
+	t=1798499150;
+	b=LOMy9JUW7SfAtP4PGhuyCLei8u0Tkh/UiyO5m1iiY8dVRUhnmdjmAyivECZsOtHBrymz
+	 qU544Gedder2Q3obZ18+0pdfYoVRlrWFmHv5wHIcs3Vty8vbxuydjzNhsiK1R1U3lo6Qx
+	 7fCiy7OR5bw0Y9KumsvqqEJsBLJWBfXLuDbI9AfL4l0hM402dMKvGp98KhyZyEVH3lhmT
+	 T1qcbnWZEy+ZLKr/5DrXDQQtE/FN6MMw3eB1PpWEKjulSSgDcsJCOU9R1GoCeDGPM1x/m
+	 qioq+9sL/SOVVOp62JRVeuDJwlxz4lwsWg3IfiUWQ2VxiTalhMdOu5B59S4wQj0qhjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499150;
 	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
 	 Subject:Message-Id:Date:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=Ebh4FsToUDE+EH/omk0ugJlnsXVGt1CmrWCd730l3oE=;
-	b=kQzomt5EzUYKCH9bxN9db7l86o6fkOwqmGn55/nC4CkbiFh09KZjCEtZNFuATaaWamuu
-	 Hg4dp8y3YaPpjBxRpic6ZIeCv19jiLAY3C4RNtOo9lHP+hK1nLHNQpMqkTsfZ0sSxx4cF
-	 MP1EjFwuUwa9AdtT6iWULO3EMILSlUTvnQGZvrQOFmhNaATJpDnN8haWWPIlbi9YcBI5x
-	 4v7iVJtNbHxPZ45Rm9i70huBiMfjpmvvDjfIObzg91S7jHCHzU7N97V2uOVCLY3y4jovA
-	 mWkvDUMIxTTU4x9q+pv1Wo471NA5cdSywMN3f2EhxKblxMNmJi0heGkXa2Ctp/Sqwtw==
+	bh=VwW4tdZA988Rb4NunqshWEG8kCc9TQux/w08cIKLMYo=;
+	b=c03AplX8kVcYF0aut/DW4cw6GaXVt0OeH7PDzNRRma1AKzww1r6QD/nVD9aIZg5SqCH6
+	 kCJ/DmIE7SZFKfwkkSWBI00rQtZ1EY3rcxZm1wwSPkLCQQX2sVNYDBjN1EQfKEF71g4sH
+	 I+hYES2DX4HwMLdLVy2rfaFsyOsl0diqVpskkvTne+pHCp3rpCJnA42CtNfr+zQP25jUZ
+	 5JljuaQPaqiwZDF4LvMqIoFGtmdoccKxIePMcbiCI/SQqyLrNxgJM6JWNxhGgKstysUbB
+	 brlVcO+n+qxQ/u3s5VdV3zbMHV8fL1aJDpmeH2LkUbl+OGRy07p9tZnmtH7tG1f57XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsomPodC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bahbrj4L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5E2606A68F;
-	Mon, 28 Dec 2026 23:05:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F72606A68F;
+	Mon, 28 Dec 2026 23:05:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dsomPodC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 504A81F000E4;
-	Mon, 28 Dec 2026 23:05:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bahbrj4L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3531F000D9;
+	Mon, 28 Dec 2026 23:05:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499144;
-	bh=Ebh4FsToUDE+EH/omk0ugJlnsXVGt1CmrWCd730l3oE=;
+	s=k20260515; t=1798499149;
+	bh=VwW4tdZA988Rb4NunqshWEG8kCc9TQux/w08cIKLMYo=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dsomPodCgwAzdktgtZADM4y1BO4CxTXmmZ/5T1MEr6dmsBxetUdgmypt0N0dV4Ej2
-	 yXApa+aOr24UXMsCrqFI3tUeAFn3ejm9prwH8w8RdFzmf0YCZdR2MXtq/jObJUp15L
-	 n+YD1LowtO017tUPvnMHS44zJqG2OTewLpfctaiKwhbdfvjrHFn4hUnqQ5t3TzjGSg
-	 cHrFiBoiQalquejMwHGqUSWbrrx7kGUMEny3a90YTVjw1O+0fnQFgrrhQPIAAhQwbL
-	 LKy34fsSSdnVrfZEogtms0556zqzxZDHzsReJZzEPyrC0aqLwgmGSivJ+41tfrpb/9
-	 I67tlk1uq8NaA==
+	b=Bahbrj4LPjfcsLPZGrli+NopsS9CCh6XCJmy03tGYn/NuatllDOHwTaHjMBc0yNMY
+	 ezLHwPcbCqZACR4bAgdfSOPJUXlx5G+4azODipwlrhm4EKR9Dg9KuCKTPl7onnvWI1
+	 8yiFY0QnzZ4PgGZStqGO5+c9LcT2orfu/9z0fW79VeuzzxBhLM6ORLY6EcQq3ObkRp
+	 ixl1ZzUmm/7vMScCNlUjk/PcoJux9t2SlyX6ConpSQ3KSxpmcwitEnczMw22rCjg1P
+	 +JXNwrCyLO4wZVyMw1+j2mURaeW43QvDGjUctrHV8oCr7jCB1dt1vRLvPLq9g3WART
+	 3MU3sEnjEkmnw==
 Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 60672436365B;
-	Mon, 28 Dec 2026 23:05:42 +0000 (GMT)
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 01D6643636C7;
+	Mon, 28 Dec 2026 23:05:48 +0000 (GMT)
 From: Mark Brown <broonie@kernel.org>
-To: Luis Di Vittorio <divittorioluis@gmail.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
- Bruce zhao <zhaolei@awinic.com>, Weidong Wang <wangweidong.a@awinic.com>, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261218043338.53554-1-divittorioluis@gmail.com>
-References: <20261218043338.53554-1-divittorioluis@gmail.com>
-Subject: Re: [PATCH] ASoC: aw88395: Fix firmware bin header array overflow
-Message-Id: <179833396937.962067.956193248404991089.b4-ty@b4>
-Date: Sun, 27 Dec 2026 01:12:49 +0000
+To: HyeongJun An <sammiee5311@gmail.com>
+Cc: oder_chiou@realtek.com, shumingf@realtek.com, jack.yu@realtek.com, 
+ lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261225110226.862898-1-sammiee5311@gmail.com>
+References: <20261225110226.862898-1-sammiee5311@gmail.com>
+Subject: Re: [PATCH v2] ASoC: rt715-sdca: Fix event generation in gain and
+ switch put
+Message-Id: <179833114939.962067.15876077879675474907.b4-ty@b4>
+Date: Sun, 27 Dec 2026 00:25:49 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,17 +67,17 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1128; i=broonie@kernel.org;
- h=from:subject:message-id; bh=5nq/cFcyOQ4xie9BRYIyRBqGxRfVCaN7q5NXKQ4B6kI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXrttc3fZe/PCQWHBoNV8XS6rE3LsmB6laItIvt6z+
- dCaCferOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRkwyMDH9d2t73SB7ifvfd
- eqK8psebCW6LjLWDFthdyzp5mbkkxICR4feuWx3vlzksXu83PWXbibcye9dYGC/rXX32qPFiPtN
- n9/gA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1140; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=MxDUSWRjg2DJvyI9WLbTlHJc38gpFnccyGwXDKo40J8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXnu3L9lx5Q1v+qcKW1kPhefKPCrBDbyGj1dejm0Ln
+ WbyhKugo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABNxmMDwP1TBd1vI4gjpmTed
+ Y25Py7yZ2G8nabSx0eScRkr1sRmnLRn+Csza9/mezKrwKg/TWinD08GXnv6aL37Od72p5uIer9t
+ 3WQA=
 X-Developer-Key: i=broonie@kernel.org; a=openpgp;
  fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 18 Dec 2026 05:33:38 +0100, Luis Di Vittorio wrote:
-> ASoC: aw88395: Fix firmware bin header array overflow
+On Fri, 25 Dec 2026 20:02:26 +0900, HyeongJun An wrote:
+> ASoC: rt715-sdca: Fix event generation in gain and switch put
 
 Applied to
 
@@ -84,8 +85,8 @@ Applied to
 
 Thanks!
 
-[1/1] ASoC: aw88395: Fix firmware bin header array overflow
-      https://git.kernel.org/broonie/sound/c/161e0e2061bc
+[1/1] ASoC: rt715-sdca: Fix event generation in gain and switch put
+      https://git.kernel.org/broonie/sound/c/a8ce1d5af6f4
 
 All being well this means that it will be integrated into the linux-next
 tree (usually sometime in the next 24 hours) and sent to Linus during
