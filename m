@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798402200;
-	b=ylpa/EYpx0VXNtQkXDXjSw806mb7wx4JqYvJTnF274A/vAFklVSCf8ifntWfpnicDIOl
-	 QzColL1fnslRj/KAkn/GpDqX6Iy1rCnUy22k8mfjW1v5C+WUzFBBMuGSOc4hx7voI2nH5
-	 Y/oL4nDkJ25jwpyooBjCnwngegJqNLjdFNGIiraVVwZotXy3FqLsrMlyBcSevZK0rync0
-	 pM5QKd2oqGBiLbfl30criYBqk0wRxMZSVhpVoXf4qNyUXUEi6ebZeGKIw4iESTROxPs7T
-	 6JdKitVSzjFfJ6uzya7aWfKtcwT7Pw7P8hsaZiNlFvQEwnEh/SZadRVYbBvjYLtShXA==
+	t=1798402204;
+	b=xnid2G1+ggriLtofU4+7AzYkBcWS/VgZ/N2hyEV0gOy/gygE4EW+NiIHxDr0dn90OLPC
+	 6FIKv/5RVIcM5DE+CWBCHTA5tMBiljqOJ2qnqt7XcZq8rg+g5Irw+0EuomOrKg67eWkU8
+	 EPs8ax6kOY+V+u+6+9hlGNsb9cGcnAh/phqRcd8+6Ggj2bU0N6gpsRVRQm9z7fzI3UQnQ
+	 k1aH8/DLLKW17+iClir9luNnkUklUe/g4PRTXBqhE1Rpj3Uuiv6Ns4xDOEBeahE0I7Yp0
+	 fqMMfaz+wk3bo+JZSEuTKYrJ2F0h15z8k13vIEbfK0rc3uIIt4X+SE5nmMg6x62W8/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798402200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798402204;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ouXiAxTbqjtatEQMX5tgppXpUNxVVpwzNPHV4BRoBQo=;
-	b=IF5Rzb+VO2+pvS1q47rx5LGPrlhA8NeObAZcccHU2TBDOAtfTeI1RsokbZ9ugBecaJoK
-	 4ccVpY86wmBBLPr/HcS1Y9fWHQBCR5xM+UojG1XBK9dF7piq7q/JbyZBjdNwSaA+WsYHN
-	 N0SEbvfFC+Y/rHVghDbN41iqA/NFgIw1UhDTcbYu2NCtHMIXDCiqtKGL430stqaAfdO6n
-	 UcT9eVWAteCnPv569r99rrIjXKKvUYCyEblRhCxNTjbtdrOue8AVcD5KuZEfiF0RLD+D5
-	 l+w4frGVX4SXbNSacr6K2kVNfhOFkUKF8yDarkHN2Oq533nOv5YzLyNbCR9e+YgE0cA==
+	bh=AN7g0R1VRJTQu/dkVRzwMlazBtJ7V7LMIPr/vADH0Hs=;
+	b=yjNQFOq/Y+gSq+aJ5tvl60nvadWuJ3Mm/m5GwrsV18MF4j76dZeA9KB7zxoTAjBXusjA
+	 z5CVcfzoe2NQqgwAOHcQ1z0yU1I1Ch29iOZSCvEccgKvVwpz6RBCHoJcZOyW/LYn8r3gY
+	 +EyiHsiiNIuvQd7iw/G54/vIqVBqomXAllB05+J5kg6EkEzjYRq55oETF7tnX6O1i7EUN
+	 +aH9sdW4GwMqGwCVzQp4f2VMYezjOlgA1KeSgh7akWDCGP6epLJ7Xjp3ZIm/SIKvjviCz
+	 9q3EYrZBsw3NaC3JLsLGNKVwuyvqkjWJQf8KMkyzkq5oHHSNY9DMTPif1K37wjLdPbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=stellman-greene.com;
 	spf=pass smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=MvHny78S;
-	arc=none smtp.remote-ip=209.85.219.46
-Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	dkim=pass header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=WFgmU52I;
+	arc=none smtp.remote-ip=209.85.219.50
+Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBC1606A320
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 20:09:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDBC1606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C78606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 20:10:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94C78606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=MvHny78S
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-926505c05cbso37146266d6.3
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:09:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=WFgmU52I
+Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-924840cd914so40819676d6.3
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:10:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene.com; s=google; t=1798402198; x=1799006998; darn=vger.kernel.org;
+        d=stellman-greene.com; s=google; t=1798402202; x=1799007002; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ouXiAxTbqjtatEQMX5tgppXpUNxVVpwzNPHV4BRoBQo=;
-        b=MvHny78StHkyyksQoQ2uZ15wahQB+icCch7/lLJqoYXjbMDHrZfaAy1wXrnxM8UA/e
-         h7SFBcuziDGcIxdlmj9NEGiOmGB1oTfBDreZIf+DSd6BNKMIOmayFOUVS3AbbnITDBgr
-         SjNx1CFy8ROvSkcImkUP1Mf+wpfNgUhoR+Mv/NlyPtQhxj2ojN30OOMF0vilM4HQzrdy
-         oRcKwMvAyisG3JVe+6KPQWc5MF8M7hx659V5V+P8YTW31aEvjCOxoVleyTSGmbqmqCev
-         m7cQogZW4DhOqm9oQESt6yhJsqjk1CzEVqXovoRPBlT1rZka0qZ7g2uRVt+bU55ZYwq3
-         Ut6w==
+        bh=AN7g0R1VRJTQu/dkVRzwMlazBtJ7V7LMIPr/vADH0Hs=;
+        b=WFgmU52IjeZm5/0Jr5iyAPm8GzWTm+z1D5GKDh5K+0zc1YSNTaCkmk6afG7ucqSkBR
+         5c6yD0/ww++hJSBBqlDlwKMMBG7wu7Mjo/A7yPSy6TfU3TtWjH/NNhGzjkhtXnVuL6QO
+         1Aj0EFXU7fqPtBW9kjQvv+m6W/8NhLaWupe+gmxwMtl8mQcX0jKMGIgM1lA5kzGbma7I
+         JDBPCxPcQfYyXyap6NMim7pBYTQ3uOg+zsQQXyKoYzkbAUyveK7FJ7KOpq70n6nhSiOu
+         4euq+fYkp1yhfPr7yOwBJ7Qr6tlOsyamqhFP2VAPpfv8sYQ+jwAmpzqoWA5oW5KWhEcC
+         oGwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798402198; x=1799006998;
+        d=1e100.net; s=20260707; t=1798402202; x=1799007002;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ouXiAxTbqjtatEQMX5tgppXpUNxVVpwzNPHV4BRoBQo=;
-        b=cmkZrRpnk5v6i3Wu7HQbBUUFt8Gfwr37GgimyvbW/blIt0PjhpXg4KzlGv9yD0QQj4
-         /V/0ExfHpMDvuRfJNsTwgot8JFHGlxHEmx/ZiJHUbpnHJudaX4it6J8xdD4ThNZ4C+tA
-         VggY+vARp6FECiLAgQh0B+IXp5F8QsX/SBruGbhtydzZLpFPLjZpSR70bp1ed4CTQ69R
-         2UAsddKEfhLleis14TK7t+QA3TFaK9e0wMTxXHMQXcu3KRtaw/ErhD9p+/l6Kt/Husvd
-         aMXViWqaEkKRfHkp2LKpNwBKcRjM7znlONTMOrEcwNVZqgvn93f92yBnsz8nLs0hJrfk
-         g+bw==
-X-Forwarded-Encrypted: i=1; AL+hErFpSyAePSa+d25w86BBuwkw29/groq6TcSGS/68gBu3rvRi3GSgdz5+UoNgasOxH05xEB/1YNcbhG2LzLk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHj8bZ/CvPilFdjooef9N2vrata/LtgNrqWYr4q+ElJUtBaCoWS
-	wDzyuQd+a17MBnx5HIl0PCR91wxFx2hOjFP1HmtSzpWKo9ArJ+47ebRonayGO5lx+jk=
-X-Gm-Gg: AZFdTZfdtKui6mGvJTO7yV5eWGeEyRZmbLr2qI/r4gKRx8/0D3eUamG+4NdobwflDfc
-	DTVMCAeULZjmJcqhluxohxReHTJnrCod8hJ9njyIP61tp8YgD4lNdJfB01yFddz2qnpXTqeR+1P
-	qXigx3OO1bjdq+oddhaRLKJ7R/BMZnGX83inaV2A7xS8jBB6QfTLvDDZjoXFIwma/cdEAZOB/R0
-	qEdKvrJ2z4LOM6hNdRtg5TIl2TKYXZyN/eCTQDNlrvs9L9IzEMr8wObg7MS0j66BrhWVkp5Ht5l
-	mpsoCBXT4Xbk7XWpsEXfcIK4WlNFt+VPhi2yKCYxBi55JJpzwZyzNZJzI8ZD23YRGFRVqIFPFrO
-	vyhI0JqgAw25Va6T0X7cmO402iYj9WtYYaCHd1DWR7I7O5g/F1jXEtZFFfpL0v9J1wbbVNgzGKC
-	hgOkb94ZPOObPGyQ/4oR4DzgnTbVGZoNbUjPLVRNl9y7852LCFUq0t/a9gnFUh88TPhNt7z/brK
-	zS5i30RdeuY9lfBKgUZi83r+S8Nmu3AnUj2H1HwMKH0q8Xipxl5ijTN3zs+otEn7Q0dCdSg7Ecu
-	01OC4paDZps6R2znYexgMQjT4Cs3h660mkJC8pWyrQxueIq/McmF6dKteAuhGsTodZONPq3+1Ir
-	3g/bxtiUOdB9anlDeW8eEPw==
-X-Received: by 2002:a05:6214:4689:b0:924:95a3:834a with SMTP id 6a1803df08f44-9249fda5df4mr350862966d6.32.1798402198564;
-        Sun, 27 Dec 2026 12:09:58 -0800 (PST)
+        bh=AN7g0R1VRJTQu/dkVRzwMlazBtJ7V7LMIPr/vADH0Hs=;
+        b=mqbwQZExcz+oSquDYxuw/YjqJZtiHmbCVDh0/hVAFKtUL2dwJRjSXLeKcPpGFlGpK5
+         zTFTK+6FSDSCrwPi9cab0oSt5F7/+dt3zkvDe0/r9feJxXLkGuiRWlf6DDkb9+I+uH7M
+         5/O/NxsMtC2IFwI/KOEMxS3Pi3cJtXvZm3lZMuPpbg4sR1MiOSh4i1vv3bht0IARkNSm
+         O2GxQkBlJsB7JUrwFjPBbUDJSEnUqi/n+RTQjaSyCgg5pcfT7OkSIr7PXxI5OUV6hMSM
+         6LiKoRbndf64f40lPMWF0Yv0eK+KFMv8R73UNoA7FdwQ7u7otr1jKiPuPymWx1Y36O2w
+         1zUw==
+X-Forwarded-Encrypted: i=1; AL+hErGKL13d4I6e6yzirmbrQVWPCPNojJ1n0s3S+enOAt48+yPe4eB9TAfrUoldZu4bUyP0mMn1XKGaTNy92zc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHd0Wrf8RyrLkEtDU/8hhUHQ+sdy7Yyuio0YHF7H6N113N9ien
+	AtiW1TD9u8nYgeRGzhMt35VltFtzm2msnl8pWt/rR+FuGnAcpz9ifwOVesft+R2k87PUssIinmU
+	8YZTwAOc=
+X-Gm-Gg: AZFdTZeqlD57XyBbrIu+J2q7wqeIy/mc6hT6iHz03nHVfjeM2iA7aiuHU8MoAhTZB1j
+	QQii955Jb3vjQ8M03zsQe5J9UDYCBQvSbirkTqbZJn/YXKir87NX4UsavdwhRjI0vcc1NMkmFld
+	BbIvA+aDnsVW+udqFrC8JfJ5zQKykokqFCVcXyZoSYj8xd6iLDPYWAWcr4p+Lqh8f6Xb35q0iFV
+	d4YveloCoi4AOWcHKmQeweqPd0FL9BMeVtzFhYxw/Ks/sgqF3RKc3vX0jIMr0goEWqfLQjcr5Et
+	X5Ne/vzd8u/Jzyi0JggX1ElX+R8P5S1Wfuazb32+T1pQ+L1NFw0yPmhVQTFjtNCGtlqcZeXgEiX
+	6oi9IRZkIfUaW4UXG+f6DFq/OsuiBAe2KDsK22Ucu+eEVKjtSU4L9tEqKwYGvxucnvXvsRPHPrD
+	xEg3Zjm/YLqJ0XQS4URoZIjSITt3b/oaPXi20yq0tw7/RftvSzXgAof/f1xbXkoMkB5xGdRMARi
+	55r56XIXdwBq8cOwU2hLGf1T8HhFmwdooHkki2rQZwga0AyFz101Ya6IkpnbvTn2BnC8EQuRLF0
+	unl5+LG8KxSFK9kfnoVksoFkdjodcFV91INdTTqt5vVoGWKU4/c8IOFOD+jI7RZRdzjGzEpzjdL
+	wVVIo+MTyU/Fog5zRwaR7/A==
+X-Received: by 2002:ad4:5dc2:0:b0:926:52aa:4b1b with SMTP id 6a1803df08f44-92652aa4bdcmr252109216d6.15.1798402202631;
+        Sun, 27 Dec 2026 12:10:02 -0800 (PST)
 Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:604c:cacf:e580:f13])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef15f87sm218011386d6.8.2026.12.27.12.09.57
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92482a5bc04sm195304316d6.16.2026.12.27.12.10.02
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 12:09:58 -0800 (PST)
+        Sun, 27 Dec 2026 12:10:02 -0800 (PST)
 From: Andrew Stellman <bugs@stellman-greene.com>
 To: "Michael S. Tsirkin" <mst@redhat.com>,
 	Jason Wang <jasowangio@gmail.com>,
 	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: Stjepan Poljak <stjepan.poljak@gmail.com>,
-	kvm@vger.kernel.org,
+Cc: kvm@vger.kernel.org,
 	virtualization@lists.linux.dev,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] vhost: reject NEXT on indirect descriptors
-Date: Sun, 27 Dec 2026 15:09:56 -0500
-Message-ID: <20261227200956.8732-1-bugs@stellman-greene.com>
+Subject: [PATCH v3] vringh: bound indirect descriptors walked per request
+Date: Sun, 27 Dec 2026 15:10:01 -0500
+Message-ID: <20261227201001.8912-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -104,66 +104,104 @@ Content-Transfer-Encoding: 8bit
 
 From: Andrew Stellman <astellman@stellman-greene.com>
 
-vhost_get_vq_desc_n() follows NEXT on a descriptor that also has INDIRECT
-set, so one request can use as many indirect tables as the ring has
-entries. get_indirect() walks up to 65536 descriptors in each table and
-starts counting again for the next one, so one request can walk up to the
-ring size times 65536 descriptors.
+__vringh_iov() walks an indirect table and adds each buffer to an iovec
+array, which doubles in size whenever it fills up. The walk stops with
+-ELOOP after as many descriptors as the table claims to have, and the
+guest sets that number.
 
-A guest can use that to make one request take a long time. I measured it
-with a user process driving /dev/vhost-net in place of a guest. With a TX
-ring of 32768 entries, the most vhost accepts, one request took 16 to 23
-seconds. With 256 entries, QEMU's TX limit for a tap backend, it took 0.19
-seconds. The vhost worker can be preempted and I didn't see a soft lockup,
-but the worker does nothing else until the walk ends.
+A guest can queue one request with an indirect table that claims to be
+huge, and set NEXT with next = 0 on the table's first descriptor so it
+points back to itself. __vringh_iov() then adds that buffer again and
+again. Each iovec is 16 bytes, so an array of 262144 is 4MB, which is
+KMALLOC_MAX_SIZE with 4K pages. The next doubling asks for 8MB, so the
+allocation fails with a warning. With panic_on_warn=1, the host panics.
 
-Fail the request if a descriptor has both flags set. The virtio spec says
-a driver must not set both, and Linux's virtio_ring doesn't. A driver that
-does set both works with vhost today. With this patch vhost reports an
-error and the request never completes.
+I used a table that claims 300000 descriptors, but any number over 262144
+reaches the doubling that fails. I ran it with vdpa_sim_net. The loop is
+in __vringh_iov(), so other users of vringh go through it too. mlx5_vdpa
+reads its control virtqueue with the same vringh_getdesc_iotlb() call,
+but I haven't tested it.
 
-The issue was found by Claude Opus 5.5 and Claude Sonnet 5.5 running
-Quality Playbook, an LLM-driven code review tool:
+  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x120/0x140, CPU#7: vDPA sim worker/398
+  Call trace:
+   ___kmalloc_large_node+0x120/0x140 (P)
+   __kmalloc_node_track_caller_noprof+0x348/0x458
+   krealloc_node_align_noprof+0x19c/0x360
+   __vringh_iov+0x854/0xb84
+   vringh_getdesc_iotlb+0x394/0x778
+   vdpasim_net_work+0x36c/0xd94
+   vdpasim_work_fn+0x78/0x170
+   kthread_worker_fn+0x21c/0x438
+   kthread+0x36c/0x41c
+   ret_from_fork+0x10/0x20
+
+Return -E2BIG for a table that claims more than 65536 descriptors, and
+for a request that walks more than 65536 indirect descriptors in total.
+The next field is 16 bits, so a chain can't reach more than 65536
+different descriptors in one table, and vhost's get_indirect() already
+rejects longer tables for that reason. The total is needed because a
+descriptor with both INDIRECT and NEXT set lets one request use several
+tables, which together could still grow the array past 4MB.
+
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
 https://github.com/andrewstellman/quality-playbook
 The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
 Claude Opus 5.6; I reviewed both of them.
 
-Fixes: 3a4d5c94e959 ("vhost_net: a kernel-level virtio server")
-Suggested-by: Stjepan Poljak <stjepan.poljak@gmail.com>
+Fixes: dbd29e075228 ("vringh: Fix loop descriptors check in the indirect cases")
 Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
 v3: rewrite the changelog to answer Michael's questions. No code change.
-v2 said it was tested with preempt=none. That was wrong: this arm64
-kernel doesn't support preempt=none and used full preemption.
-v2: reject INDIRECT|NEXT, as Stjepan Poljak and the Sashiko review
-suggested, since v1's entry count could be bypassed.
+v2: add the size check in move_to_indirect(), check for a loop before the
+total, and correct Fixes, as Sashiko's review raised.
 
-Tested on mainline a3e4404bbb72 in arm64 QEMU, without KASAN and with
-full preemption. With this patch the same requests fail in under 0.1 ms.
+Tested on mainline a3e4404bbb72 in arm64 QEMU with vdpa_sim_net: with
+panic_on_warn=1, the 300000-entry loop panicked before and didn't after.
 
-A reproducer for the long walk is available on request.
+A reproducer is available on request.
 
-v2: https://lore.kernel.org/r/20261225170133.6282-1-bugs@stellman-greene.com
-v1: https://lore.kernel.org/r/20261211142516.94046-1-bugs@stellman-greene.com
+v2: https://lore.kernel.org/r/20261225170137.6331-1-bugs@stellman-greene.com
+v1: https://lore.kernel.org/r/20261211142521.94281-1-bugs@stellman-greene.com
 
- drivers/vhost/vhost.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/vhost/vringh.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index a00151932e4e..bf2f0e8e155f 100644
---- a/drivers/vhost/vhost.c
-+++ b/drivers/vhost/vhost.c
-@@ -3012,6 +3012,10 @@ int vhost_get_vq_desc_n(struct vhost_virtqueue *vq,
- 			return -EFAULT;
+diff --git a/drivers/vhost/vringh.c b/drivers/vhost/vringh.c
+index 5094715dd8bc..aaf9d48a9582 100644
+--- a/drivers/vhost/vringh.c
++++ b/drivers/vhost/vringh.c
+@@ -202,6 +202,10 @@ static int move_to_indirect(const struct vringh *vrh,
+ 		vringh_bad("Invalid indirect len %u", desc->len);
+ 		return -EINVAL;
+ 	}
++	if (unlikely(len > (USHRT_MAX + 1) * sizeof(*desc))) {
++		vringh_bad("Indirect buffer length too big: %u", len);
++		return -E2BIG;
++	}
+ 
+ 	/* We will check this when we follow it! */
+ 	if (desc->flags & cpu_to_vringh16(vrh, VRING_DESC_F_NEXT))
+@@ -303,6 +307,7 @@ __vringh_iov(struct vringh *vrh, u16 i,
+ 			 void *dst, const void *src, size_t len))
+ {
+ 	int err, count = 0, indirect_count = 0, up_next, desc_max;
++	unsigned int indirect_total = 0;
+ 	struct vring_desc desc, *descs;
+ 	struct vringh_range range = { -1ULL, 0 }, slowrange;
+ 	bool slow = false;
+@@ -344,6 +349,11 @@ __vringh_iov(struct vringh *vrh, u16 i,
+ 			err = -ELOOP;
+ 			goto fail;
  		}
- 		if (desc.flags & cpu_to_vhost16(vq, VRING_DESC_F_INDIRECT)) {
-+			if (unlikely(desc.flags & cpu_to_vhost16(vq, VRING_DESC_F_NEXT))) {
-+				vq_err(vq, "Indirect descriptor has NEXT flag: idx %d\n", i);
-+				return -EINVAL;
-+			}
- 			ret = get_indirect(vq, iov, iov_size,
- 					   out_num, in_num,
- 					   log, log_num, &desc);
++		if (up_next != -1 && unlikely(++indirect_total > USHRT_MAX + 1)) {
++			vringh_bad("Too many indirect descriptors in %p", descs);
++			err = -E2BIG;
++			goto fail;
++		}
+ 
+ 		if (unlikely(desc.flags &
+ 			     cpu_to_vringh16(vrh, VRING_DESC_F_INDIRECT))) {
 -- 
 2.53.0
 
