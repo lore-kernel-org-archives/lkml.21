@@ -1,103 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798391744;
-	b=sbgjUIF5Gnx3g+SyBKqXvtZ5QNl9XqRYL//dTaaouOr3cjwS2nd95OJ2uFGDLSemECF9
-	 2cseDdePWSCkNWg7q3Ri7PAUY6SQoKoqiiHiM52+Um1Cp0+UWotuhPFVi5hr8jXQZPSbN
-	 OCToHe0ycc57Ez+qpAysU13dDiDWU5mfnpP9lylsQR2GXXi4mkwxni/uDoYoMwe4xeQy/
-	 TMnAGIrbmanNQrXdJM9Vy9POpwBE+TPPokoiktNIvKJykccyOsg2AzIWlwKooTRVhLaJ+
-	 NWNioI4PL71qW3Stt0yeSj5eXeZdbr6pBN5G0PbnVj8QeztaW2fa9nJ+8TmUQ270xbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798391744;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=EBTrvJw02npjKbwiFXHDHe0jJSc6XQ+yfvGxroNla9Q=;
-	b=oB58wb08EuoJ5w8QBaK5Tv34HmHRiHP2Ehwh7ciuASew1aa1R7G24r+jSLD7LdhXnG4R
-	 wrxQH8jEvC08gye06ELIHH2u2HZ+THO+clfzz5tboyxsMFxUx7qZzodynTZZZ2D4VRdEc
-	 se/5sdN9emNt8yxK4vBwqEP4lHF+p0HZwDjDe+SHUkADo2eHBcpAnSqr007nIbnADw0dD
-	 72G8aPMv7qdw9z9a68LITs+2tHwnxN+alZU5d62S6KiVjaVj9KjpFeZ/+HHJbqQIQUv28
-	 rVBROaMXnqulqIxOGsRpO/C4+I28oZT38ERRH3cQbK+iYcqkqs6Ioz1VrnZlkKYcYRA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNFjSqJa;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.90
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798392071;
+	b=UOsj3iO58fcNfzvQ7gisZrICYHFdO0Fg0jEHjPQfwDf4p1KjV5lync2m/2MNZcYTz9Bl
+	 y0t2v4jNTyqgWV4afKQamDYzt9+AWsrQqKvwnqcK7N8lr+84Cc503tPlVKs3N46od3EWC
+	 PCKwp5PU7Vkduekp8/Rerasjwm6xU/DbNC1j/LqYeGj7mhvdh+FmPaMPU/dwMGm5Ce9Yi
+	 Oqwval6O8obLw7QleQt9M8cwVQDxDaU2xOKdG+3wd5PFLNmyL2kjTaBGBqCtMZx/kegq4
+	 sYIvdvv6pIW+TwifuL1/jjE9gcQL5Ut2fjXCvb8vHk+IkH3zghx59Edl/j0H4M1GZpw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798392071;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=GaFPyVWGdZXEyuGrxayq3TyNVpKMwgNbnyM2z77kBz4=;
+	b=QLxxmypesY6t4GH2suc6I+oiiS5D7BlhX8uFMbHNYC83l+7PjtkcUkCgpjB4yQLvb/n0
+	 AjkUkPrHtWmyhlDM6seaSXyxQhM1JtGbuXI1CMhf7rLlrRe+VCD1RkMwC4QMAEFu9NYSF
+	 dqKgEOg9wKj5x+GSmlQQnI7EUBANgWhBAAVBu44V0Gr+mX9ETc29r48iOlvQ6fI1HUMtL
+	 pqyfBKoMUwjE1yxFCY/pw3KCzB9/MYCV1J0PchIaCOOE6qVg2N8s0zlFvHYf2R7Aal+gy
+	 NzPj4dbnaZRXo+ux3sJ358nftNjCJ1mo/IB6EU4Twfp1kkRG6eQahRBXliWMGHIAkRA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=valinux.co.jp;
+	spf=pass smtp.mailfrom=valinux.co.jp;
+	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=pgM1f6SF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.90
+Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11020090.outbound.protection.outlook.com [52.101.229.90])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 696A6606A325
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:15:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 696A6606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54BCB606A31A;
+	Sun, 27 Dec 2026 17:21:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54BCB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNFjSqJa
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab58f2d41so11126242eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:15:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798391742; x=1798996542; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EBTrvJw02npjKbwiFXHDHe0jJSc6XQ+yfvGxroNla9Q=;
-        b=LNFjSqJaR0z862/krkKmHsozbwBjE/QF5GMS/dAfxajcmi81X4DK2DLO9uUqGNz81r
-         /tJ+XWOmaElJTZw2xUkewch90UO5pOr1KUr7Jftv+o8zv9ElI4BO5dqwUa+dt/ssxM4M
-         6KN26uvNXnb2Vl8jNVRw8itJJWN1fiiesHxChawT2k4CFahlsvabZupp8ArOnr/LtWjd
-         crWqbcHSQwu71rdV2dagcZaouZdGiH4aBt421e2o3OX4LHhK80fHttHUPDlIugbWnJ/w
-         k/F/bOyurpLLf5SM5qzJ7WvyQjGb7wDDVjI+WaqIl32Uryn7FvP0MF5+mA2fRjk6p3lt
-         YJAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798391742; x=1798996542;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EBTrvJw02npjKbwiFXHDHe0jJSc6XQ+yfvGxroNla9Q=;
-        b=bfJuDV2B7w2fvw7LuS6hi6oLj4dzIj1IxjyJu1yDMbK6jzHbBVz7D0rctKY31JecrW
-         dtYSi5NWmnrA78oBgcQGR+sMriYsulpTlS+Nlczi92OyPwN1yuu0Uf6fCkYkZwlWbP77
-         x0F3H5CPEEEkDyKMGY7pFdNfQEotBI1tkvebaeLQcOGOx523z1qScrDswmRLyRZ6Fg5E
-         0ClDuZ9FfB2H7t1FEtnz2nXAaq5LkUNuZtTwj/R3mf/kLX5ipprHlBFpX04EEiTF6r2Y
-         Ld6O01x2bgIrawHkco3XJ9hfv2KaMELw4lTKxubQhvr2fu3+d/eigF9MXqNPuCJ4/p6X
-         7iQA==
-X-Forwarded-Encrypted: i=1; AL+hErGiQo4CG8m59FboVGVJgPL0ufNLaaYyj+O/p++HuOOBm4A7cVBbTgS+Ux4AI6a8adPO2J+4v4oMO4Dc11Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGB0yJpkv3W8W0Bptb4HSngI6iAbVxLXqvLeWXAAeCmPhSqPsch
-	TnoEI9PC8cqkZ560fIyMs3X/PQ0/tstLCFb0FV9TD3WYVoxxhSszlB8C
-X-Gm-Gg: AZFdTZe+5GgILfDNvEGjzNMziQP0/Bo+X0ASr8n8kbXhHQVy25BA5EA5L8WRya1dGJF
-	kodKpr5Pmk0hfQ84J62qAAj40SxH2gChk6hfSweRUWG91djxdWEFGsf9fRUlheRjP9PtFAyUuK9
-	wCtJzEmKcxTikidsSd8iFSroekzRpHahpflPA+Bs+6QBpZZw/wRbX+cJEOVRPt9I2URjjIuWRT9
-	KHfeQ7mFWhmZApt/F6iIvgjQHtMnEcKzhC7u3tPv6KFqwBmfoGIGZ87fBpFLDHvKKv3IiiYaNEv
-	CR2ofCawk4DWF/7ykAagxHGYlcQqN4QiDTLOZysXNeaF5a/VQIaFlXlTxaDKN3yH2C1uMqz41V9
-	aIUko0qf+loZvv3unNvCPFvcr2zaMfX8CpeLk2m5kXs0p/NCip0BH2yRLWeiDuK2CwasA/4XFmu
-	yzNDUcdHiQLgQ5oYEIZu/2eep4p4LY97OmUU8XSEWid7CN+sHdsUSfskugUoyWyui/zuATfNg2Y
-	C0Aow8h8NYj32hRUn6a7X13su7aben1RqO4G9W0tzUXjLwLIVKtydK7trLQgtjiNQPWr9g46d/s
-	tNDh1PE1C8cw4JCfJKcsGWAybWG5kfTV8DPJGxIUT+z/QGR5yGxOAmsoRD8ck3QUQ4Lyn1sVcjy
-	boVBCMTo5wxg+UrPb/AfjYr7d2J/ZwuUI5JHQERDcxqujKGVEVuRydqf4ONcqAhwEpl/0r/15Ay
-	+3GGj+Mbj9Tkk=
-X-Received: by 2002:a05:7300:dc05:b0:385:5b47:8aad with SMTP id 5a478bee46e88-38b2790945emr21595818eec.19.1798391742198;
-        Sun, 27 Dec 2026 09:15:42 -0800 (PST)
-Received: from kernel.. ([185.220.238.42])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm16920703eec.19.2026.12.27.09.15.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 09:15:41 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: paulmck@kernel.org,
-	josh@joshtriplett.org
-Cc: Kunwu Chan <kunwu.chan@gmail.com>,
-	rostedt@goodmis.org,
-	mathieu.desnoyers@efficios.com,
-	jiangshanlai@gmail.com,
-	shuah@kernel.org,
-	frederic@kernel.org,
-	rcu@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 13/14] rcutorture: Test KVM reruns and saved QEMU commands
-Date: Mon, 28 Dec 2026 01:15:15 +0800
-Message-ID: <642308453b25f6c12c96a9674e3435b05137e48f.1798390398.git.kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1798390398.git.kunwu.chan@gmail.com>
-References: <cover.1798390398.git.kunwu.chan@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=pgM1f6SF
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=gQhoV93nb8Hxwj3T0np8RtFCHkn3UC+A6lrB9dGadiXUqt5VrM6r1vr3ATC4qDm0v58M/sbfjfpoBq+bkdXGrFAhNTAKGh/Zmz0sM9bW0LIK9eWLvVbPF7lkoXxyPEQKyIK5IdChopwa9ixJv5P+iWezWvAmLbLk5HttsCIupSu1fxF8AcjVJ3vlbnbbny3TnpAHBCQsBLvzMH7EVCsZFYQErvCRiDrRrDcBeU62v7PSxn/FwoAaapk9vWZlJ+m7w8d320fRE6h5godtK6zoFfzbx6wiAnAl5eeICyFFdrRLXW1GAzHZM+FUCGcurKCoQNWGvMd6O/vxxuueVSLbBg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=GaFPyVWGdZXEyuGrxayq3TyNVpKMwgNbnyM2z77kBz4=;
+ b=T4NtFeN1/gX6/E4bGaZuNqn0UBo2hemAklLlqo2JIlN7yqurQd+AJChF074s6fdsYgi7KgJsNhqpVz7OJh9if7K8e1FEZQLW9FvLi6B2zzi+sLdLRFZcdR4sOZ1obhb6ZWy9+hzjR1GTw0P7hNjjClXFPBog3X6vx9ocEPWdpPzAKOmzL3PoAyyydlCt0p/HeHGEn/bcedL1V51sv4TUfTfiOMIvH0Vc6K7+llIpJ+t5AlkL9IE5Y+7H550vFKjvKR+OGVWOHEKSWlwevyV8/CM+Rdy+D10JcgabibOccCosr9YmjAZgcyAY5VAOUEoXL7Ql8OBx5JNc8nz4QXXOQQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
+ header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=GaFPyVWGdZXEyuGrxayq3TyNVpKMwgNbnyM2z77kBz4=;
+ b=pgM1f6SFxr+l4c2TPae2+iGGYOlIyv3zNymM/7Utgan9JpF5312Os7H0EKmFTNDCPlvhPmSZiLNIaVRFlZltd2AjRnZulq1hXqoDtIEN0bmReG7A9oUUTYCNSUv/K6GOCbsehW8G+DAxt7f7e0Pn1Rpfp3uOkk1w27RuvxTEfyo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=valinux.co.jp;
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
+ by TYTP286MB3501.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:39f::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Sun, 27 Dec
+ 2026 17:21:06 +0000
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9%3]) with mapi id 15.21.0755.013; Sun, 27 Dec 2026
+ 17:21:06 +0000
+Date: Mon, 28 Dec 2026 02:21:05 +0900
+From: Koichiro Den <den@valinux.co.jp>
+To: Marek Vasut <marek.vasut@mailbox.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, linux-pci@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>, 
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Alex Elder <elder@riscstar.com>, Arnd Bergmann <arnd@arndb.de>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Jingoo Han <jingoohan1@gmail.com>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Magnus Damm <magnus.damm@gmail.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Randolph Lin <randolph@andestech.com>, 
+	Rob Herring <robh@kernel.org>, Sherry Sun <sherry.sun@nxp.com>, 
+	Siddharth Vadapalli <s-vadapalli@ti.com>, Vidya Sagar <vidyas@nvidia.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Wilfred Mallawa <wilfred.mallawa@wdc.com>, 
+	Xincheng Zhang <zhangxincheng@ultrarisc.com>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
+	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH 1/2] PCI: dwc: rcar-gen4: Replace pe_rst GPIO PERST with
+ GPIO reset aux driver
+Message-ID: <azE6phVB3htIgDnV@z790sl>
+References: <20261028172133.20903-1-marek.vasut+renesas@mailbox.org>
+ <18b4e960-caa1-48b0-a5aa-f3585274787d@mailbox.org>
+ <auNPg8kAs2_O2_9R@ashevche-desk.local>
+ <d71a988a-988e-4769-8966-0ca54eb00528@mailbox.org>
+ <aywDS90g-zKpmVJW@z790sl>
+ <ay0djXYytu6WOlRw@debian>
+ <ce7aee95-474a-4c9c-ac25-b2dd2ee7c561@mailbox.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ce7aee95-474a-4c9c-ac25-b2dd2ee7c561@mailbox.org>
+X-ClientProxiedBy: TYCP286CA0066.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:31a::10) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:325::11)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,702 +112,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|TYTP286MB3501:EE_
+X-MS-Office365-Filtering-Correlation-Id: b7b6e7a8-d1f4-4ac8-ef45-08df643dcaaa
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|376014|7416014|261223233116899003|366016|23010399003|1800799024|4143699003|56012099006|261009223027099003|18002099003|22082099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	iygRz5c1CwNjb5lHi3atDj/E8iHMLnw5enr+POAMQQC6lE2NMO5EwMtYTAB4+G/vuLd8GUm6t8jkEwpEp+n1aaQm59nWWWDVDkqQAqxNagpWpzhRQW3DLEnM3l9L9JhWenoYLVgCXuMV5grjmxLXbIcoFSh/pdmYXlvBo8AUd0sGH302owN66BHvd5ZIWRukLe8pXjL+JCqznigOKORC/aU48Gqo5mwQdPg5KCFELmFJeTfA/yTZlWYVViYcWGQJj9Qs6sVVphAM0nvLC4tBxtUSIOq7kcU36Lr9av6+Eu1AK0TqVJx+S72LIn2JhbEJPp77k1AbPjEVS/6oobvUbjaw76lY9iXxpq+JXPccrZRiii85lT7QGYaLl5t5whYQg0K/StCUDZr7PdJPWJINBh2kfiOvtMWKklXb5Hb+ytlXtBEXlg18feuqVEsacb7JDaJHkjhRHZsGmZA4fZmlUwbWjrD2qw/MzVVStaeGNTVsLXQvqymo6P4FwT58qqYUXjYaJwL0Um8EB00QMIlyAsbie845+x0c/NaK/rL0XTZQauZgRcN7eiyh5/t39xWgdFEaQEp1Z8Ixd5pxGrbt5lkWix0iJiyW8DgW5/+xsTeSRj+/WAl6f33oJ+DRWhX9WWeCF5suNt8JsegTxKGkIp3S51uGNneaKN2f23ce1dw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(7416014)(261223233116899003)(366016)(23010399003)(1800799024)(4143699003)(56012099006)(261009223027099003)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?+pMDXBdYCaX5+01ZtyX9KQ0pO71OZ5LgM0QCQqq+xN8RKX9hPwjZb1p4Wa1e?=
+ =?us-ascii?Q?6zn+R1A2r27GzVBPwUCY6qgAdEKKlLr6vbd89pnLQgyAXlrjvzc3DEnRxyLF?=
+ =?us-ascii?Q?LYKXJRbwgDoHb/tqwDRyeybhsHGtEEmWLVb4J21RxXfS10LlKCTy0xzWC0Yi?=
+ =?us-ascii?Q?LsKbG+JcfIE2W2q/NhYo/FuklxEJGX/3nFxg779ut/+8XpO2wF1jJFd2BKUH?=
+ =?us-ascii?Q?+SIEkm9dxRfvtUvx4kZacWSAHdiqnzZ2qeIxpHD17mMsMgTRz31RbyuOiAV8?=
+ =?us-ascii?Q?jh/e+CzevIGOiMHeHAWhchnDoCyJ3/zuxLNAjD8Ur+R8p3kA1TvpHMF6HvjE?=
+ =?us-ascii?Q?etz/vOhJjwABxevIroH1dYV7pCK7WWVSjeKmyNkuL6nrfJ5n7H51PsmhRsxd?=
+ =?us-ascii?Q?jTt0caQILDabxd/plSBdMlbkWgLKUi1kgfR9dA/9XJI/viqfptt1x62VwE8z?=
+ =?us-ascii?Q?6U0i7AR5vH1Or+IrxJg/ugDxxNnMWurryFj7QyyFcOTWECgpY7oF0bkjCsAj?=
+ =?us-ascii?Q?JgACmb2+R3ts2CqtiIQ2v9CS/0wSyDJwB+CsxvXJc7dFInEHlL9m7nxhHiPN?=
+ =?us-ascii?Q?ZBxNWkfMqsGAzLlvBPJZXbw+AceM2B4YPZZPpTEQPjW0NJgBLpvHqzrJgv24?=
+ =?us-ascii?Q?Iyf8GeKOC79m9kzSGqUmki903nDZPT3KewbVoGpUwA3BmkqxJqKjOe+7qB1a?=
+ =?us-ascii?Q?s4yWMUTJV1F0wCbWvdBson30+QY+9wCaY/C/pyt43cnSzCty5KQWxtTUcL2T?=
+ =?us-ascii?Q?hnTAicRx9VIrcU88zU5LWgHkn45oCjXYJR2T3saaY/IPy8TE1x0snfY7Jsa5?=
+ =?us-ascii?Q?oFWmkc4/A8S06qGoJihsWdjsfTggL/uUJ7kYzrUDTItn4JCeaVGdmDbBCDh2?=
+ =?us-ascii?Q?fJW92gKOjISL88vYu9ZMBDuo/GH4Ld+2ezkRV6hckoYlnvneGHOl79+QokWv?=
+ =?us-ascii?Q?MdvPlrZz1vWU4osJ7UhXz6xfAUJWX/oJsAjHONwwvFqqJ/hZvlDrH0KIUKcW?=
+ =?us-ascii?Q?rkaEtvpCoDebKJpo88tIj0vMca32qFKK18PuqYB3Q3GF/PLDCBAZbJZiUWRr?=
+ =?us-ascii?Q?PEUvtK5uoCAOUpq+Jp4BZ6raTAebU5ZP7rNKBR4v+LUyBMlTqyGi82ZmOJ/Z?=
+ =?us-ascii?Q?KXuQ7L00qpIh24b7jwv6ia5D3Ts5x0CJmzVAXwsZGaLqGZcK9ZQXCS+Teeg8?=
+ =?us-ascii?Q?FLP3aFyhFXBfcUex6L+Adfy+Dytjk6Hbt5Fy9gCNnAZc0RiNX87FM3X/1iwl?=
+ =?us-ascii?Q?hm+LGXjdrkx6Oa0+XVDfOo9U9I8QJ9q8XcoqHZR827CkSp0uV8Za+h4vSrQl?=
+ =?us-ascii?Q?vIYXOjN33+nRSMDqh1s98Ale71AacyGk2A7aNeg7Rl2bs5XBSdtJPguAbIUr?=
+ =?us-ascii?Q?N9t6QQgHLOU7TkCqqs8pROGgFjZOuaeKuMLLGMz0WfWXV2dmlRRjP1P8k5KB?=
+ =?us-ascii?Q?4fxuscdCPbosDgUsZSq4vsDpmpQdCMzaJIOfcY76JWug0knSpTR/knfm93xy?=
+ =?us-ascii?Q?h0N8sbSLFiHkcYIT4PRU7Zzx5op5nBsI1t7K4wC7I5v4LLBxik4ryqmAkUjx?=
+ =?us-ascii?Q?GV0yi3tYQmXH9vPlrqnRbuozyKfuSknGcur6Pq1EYArzDbWaMzGUcpOFYCyL?=
+ =?us-ascii?Q?iqFYFSBbCB5xgfBpyy+3xA8Ni4NkzG+exJmkf01JpmwvlgubGQa0Z40SWFoP?=
+ =?us-ascii?Q?6tXhEjrx0odP8ey7gUt/tdF4Ta1nuSgv2cxDIveDNenMBf9DOjPHMYA93uoX?=
+ =?us-ascii?Q?YHSZ4m6A5Zk9ULSBlPw9qXY5elgYTTpyw06L6LApzLuOc6wSzrEQ?=
+X-OriginatorOrg: valinux.co.jp
+X-MS-Exchange-CrossTenant-Network-Message-Id: b7b6e7a8-d1f4-4ac8-ef45-08df643dcaaa
+X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Dec 2026 17:21:06.7734
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +3PIZTPqztPM0J7u+a/pktUCBpdTf/cBH7mNgREFqDaEaM+w/AtHvtkJkXx1CGi/VoQ/SLpwbP+U86xUQnYlNA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYTP286MB3501
 
-A saved command can pass bash -n and still give the kernel the wrong
-reader count.  Rewrite a saved command twice and check that the
-second command calls the QEMU stub exactly once with the expected
-arguments.  Check the rates printed by recheck as well.
+On Fri, Dec 25, 2026 at 10:13:34PM +0100, Marek Vasut wrote:
+> On 12/24/26 2:27 PM, Manivannan Sadhasivam wrote:
+> > On Thu, Dec 24, 2026 at 02:40:58AM +0900, Koichiro Den wrote:
+> > > On Thu, Oct 29, 2026 at 05:19:35PM +0100, Marek Vasut wrote:
+> > > > On 10/29/26 2:52 PM, Andy Shevchenko wrote:
+> > > > > On Wed, Oct 28, 2026 at 06:27:36PM +0100, Marek Vasut wrote:
+> > > > > > On 10/28/26 6:21 PM, Marek Vasut wrote:
+> > > > > 
+> > > > > [...]
+> > > > > 
+> > > > > > Bartosz, alternatively, I wonder if there is any way to request the
+> > > > > > reset-gpios as reset controller reset here already. That might be even
+> > > > > > cleaner, but I don't think there is anything like
+> > > > > > devm_reset_control_bulk_get_optional_exclusive_and_also_request_the_gpio_reset()
+> > > > > > or devm_reset_control_get_optional_exclusive_gpio_reset() . Maybe something
+> > > > > > like that could be added to the reset subsystem instead ?
+> > > > > 
+> > > > > It's already there, if I'm not mistaken, one describes reset-gpios in DT,
+> > > > > and reset-gpio driver takes care of this.
+> > > > That part works fine, but please see the DT snippets in the patch, I have
+> > > > both resets/reset-names and reset-gpios DT properties in the same DT node.
+> > > > That is why I need this crutch.
+> > > 
+> > > Hi Marek,
+> > > 
+> > > I just wonder if it would also make sense at this point to move 'reset-gpios' to
+> > > the Root Port node in R-Car Gen4 DTs, following 1af156149d9a. With PERST# as the
+> > > only reset described in the Root Port node, I think the "crutch" would no longer
+> > > be necessary.
+> > > We would need to fall back to the host bridge GPIO for old DTs (somewhat similar
+> > > to 250eea5c06f5?), but we could still drop dw_pcie::pe_rst in favor of something
+> > > like rcar_gen4_pcie::legacy_perst_gpio.
+> > > Please correct me if I'm missing something.
+> > > 
+> > 
+> > +1 for switching to Root Port binding.
+> Don't we have to support older DTs ? I think we cannot get rid of that
+> crutch.
 
-Fail a copy after the old samples have reached the destination.
-Drop a directory after the plan check to exercise a batch failure.
-Hold back the QEMU exit status until the monitor waits for it.
-With a two-CPU topology, fail the second affinity calculation and
-check that neither guest started.
+That's where rcar->legacy_perst_gpio (or whatever we name it) would come in.
+I would just move the existing GPIO lookup (ie. devm_gpiod_get_optional(dev,
+"reset", GPIOD_OUT_HIGH)) from the DWC core to pcie-rcar-gen4.c as a fallback
+for old DTs. In short,
 
-Run tools/testing/selftests/rcutorture/bin/kvm-again-test.sh from the
-kernel root.  It uses gawk and timeout and does not boot a guest.
+  Root Port (Gen4/Gen5)      -> rcar->perst             -> reset API
+  Host Bridge (old Gen4 DTs) -> rcar->legacy_perst_gpio -> GPIO API
 
-Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
----
- .../rcutorture/bin/kvm-again-test.sh          | 546 ++++++++++++++++++
- .../selftests/rcutorture/bin/kvm-test-lib.sh  | 114 ++++
- 2 files changed, 660 insertions(+)
- create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-again-test.sh
- create mode 100644 tools/testing/selftests/rcutorture/bin/kvm-test-lib.sh
+We'd still be able to drop dw_pcie::pe_rst and avoid the crutch of using the
+first unused reset index. (Sorry if I misinterpret what you meant by "crutch".)
+Moving 'reset-gpios' to the Root Port in the old DTs also seems to be in line
+with recent discussions on linux-pci. The downside might be that we'd need to
+keep a wrapper like the one you drop in your patch #2.
 
-diff --git a/tools/testing/selftests/rcutorture/bin/kvm-again-test.sh b/tools/testing/selftests/rcutorture/bin/kvm-again-test.sh
-new file mode 100755
-index 000000000000..c6d3c7044c62
---- /dev/null
-+++ b/tools/testing/selftests/rcutorture/bin/kvm-again-test.sh
-@@ -0,0 +1,546 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# Test rerun plans, copying results and rewriting saved QEMU commands.
-+# Usage: kvm-again-test.sh
-+#
-+# Author: Kunwu Chan <kunwu.chan@gmail.com>
-+
-+# Run from the kernel root.  No guest is launched.
-+set -eu
-+. tools/testing/selftests/rcutorture/bin/kvm-test-lib.sh
-+
-+setup_tree
-+again ()
-+(
-+	cd "$tmp" || exit 1
-+	"$testbin/kvm-again.sh" "$@"
-+)
-+
-+# Lose the second directory after preflight, on entry to the batch.
-+mv "$testbin/kvm-test-1-run-batch.sh" "$testbin/batch"
-+cat > "$testbin/kvm-test-1-run-batch.sh" <<'EOF'
-+#!/bin/sh
-+mv MISSING "$TMPDIR/${PWD##*/}.missing" || exit 1
-+exec "$(dirname "$0")/batch" "$@"
-+EOF
-+chmod +x "$testbin/kvm-test-1-run-batch.sh"
-+
-+check_interrupted_batch ()
-+{
-+	local name="$1" link="$2" plan="$3" armed="${4-}" rd="$tmp/$1"
-+
-+	printf '%s' "$plan" > "$rd/scenarios"
-+	if test -n "$armed"
-+	then
-+		mkdir "$rd/MISSING"
-+		cp "$rd/PREEMPT/qemu-cmd" "$rd/MISSING/"
-+	fi
-+	check_status "$name batch" 2 again "$rd" --link "$link"
-+	expect "$name pending" test -f "$rd/kvm-again.run"
-+	if test -n "$armed"
-+	then
-+		expect "$name started" test -f "$rd/PREEMPT/build.run"
-+		expect "$name stale PID" test ! -e "$rd/PREEMPT/qemu-pid"
-+		expect "$name stale status" test ! -e "$rd/PREEMPT/qemu-retval"
-+	fi
-+}
-+
-+scenario interrupted - - buildonly
-+check_interrupted_batch interrupted inplace $'1. PREEMPT MISSING\n' armed
-+check interrupted 3 "$tmp/interrupted"
-+
-+scenario interrupted-rerun 0 success
-+echo 12345 > "$tmp/interrupted-rerun/PREEMPT/qemu-pid"
-+check_interrupted_batch interrupted-rerun inplace-force $'1. PREEMPT MISSING\n' armed
-+check interrupted-rerun 3 "$tmp/interrupted-rerun"
-+expect "explain how to retry an interrupted rerun" grep -Fq -- '--link inplace-force' \
-+	"$tmp/check.log"
-+
-+# Check for a missing status without also failing on the missing scenario.
-+rm -f "$tmp/interrupted-rerun/kvm-again.run" "$tmp/interrupted-rerun/PREEMPT/build.run"
-+echo '1. PREEMPT' > "$tmp/interrupted-rerun/scenarios"
-+check interrupted-rerun-awaiting-status 3 "$tmp/interrupted-rerun"
-+echo 0 > "$tmp/interrupted-rerun/PREEMPT/qemu-retval"
-+check interrupted-rerun-status-arrived 0 "$tmp/interrupted-rerun"
-+
-+# A successful second batch must not hide the first one's failure.
-+cat > "$testbin/kvm-test-1-run-batch.sh" <<'EOF'
-+#!/bin/sh
-+test "$1" != "$FAIL_BATCH" || exit 73
-+echo "$RESULT" > "$1/console.log"
-+echo 0 > "$1/qemu-retval"
-+EOF
-+scenario batches - - buildonly
-+rd="$tmp/batches"
-+cp -R "$rd/PREEMPT" "$rd/PREEMPT.2"
-+printf '1. PREEMPT\n2. PREEMPT.2\n' > "$rd/scenarios"
-+FAIL_BATCH=PREEMPT check_status first-batch-failure 73 again "$rd" --link inplace
-+expect "skip the second batch" test ! -e "$rd/PREEMPT.2/console.log"
-+RESULT="$ok" check_status retry-both-batches 0 again "$rd" --link inplace-force
-+expect "clear the rerun marker on success" test ! -e "$rd/kvm-again.run"
-+mv "$testbin/batch" "$testbin/kvm-test-1-run-batch.sh"
-+
-+# Both reruns abort before any scenario can be marked pending.
-+scenario interrupted-before-first 0 success
-+check_interrupted_batch interrupted-before-first inplace-force $'1. MISSING PREEMPT\n'
-+check interrupted-before-first 3 "$tmp/interrupted-before-first"
-+
-+scenario empty-scenario-list 0 success
-+check_interrupted_batch empty-scenario-list inplace-force ''
-+check empty-scenario-list 3 "$tmp/empty-scenario-list"
-+
-+# Reject an ordinary in-place rerun before marking, but an accepted
-+# forced rerun must be pending even when the entire plan is missing.
-+scenario no-plan 0 success
-+rm "$tmp/no-plan/scenarios"
-+for mode in inplace inplace-force
-+do
-+	check_status "no plan $mode" 1 "$bin/kvm-again.sh" "$tmp/no-plan" --link "$mode"
-+	if test "$mode" = inplace
-+	then
-+		check rejected-rerun 0 "$tmp/no-plan"
-+	else
-+		check missing-plan 3 "$tmp/no-plan"
-+	fi
-+done
-+
-+scenario partial-scenario-list 0 success
-+printf '/bin/false\n# seconds=1\n' > "$tmp/partial-scenario-list/PREEMPT/qemu-cmd"
-+check_interrupted_batch partial-scenario-list inplace-force $'1. PREEMPT\n2. # no scenario\n'
-+check partial-scenario-list 3 "$tmp/partial-scenario-list"
-+
-+scenario duplicate-scenario 0 success
-+printf '/bin/false\n# seconds=1\n' > "$tmp/duplicate-scenario/PREEMPT/qemu-cmd"
-+check_interrupted_batch duplicate-scenario inplace-force $'1. PREEMPT PREEMPT\n'
-+check duplicate-scenario 3 "$tmp/duplicate-scenario"
-+
-+check_dryrun ()
-+{
-+	local title="$1" want="$2" rd="$3"
-+
-+	shift 3
-+	check_status "$title" "$want" "$bin/kvm-again.sh" "$rd" --dryrun "$@"
-+}
-+
-+mkdir "$tmp/bin"
-+scenario remote-invalid - -
-+printf '1. PREEMPT\n2.\n' > "$tmp/remote-invalid/scenarios"
-+check_dryrun remote-invalid-batch 2 "$tmp/remote-invalid" --remote \
-+	--rundir "$tmp/res/bad-batch"
-+printf '1. MISSING PREEMPT\n' > "$tmp/remote-invalid/scenarios"
-+check_dryrun remote-missing-scenario 2 "$tmp/remote-invalid" --remote \
-+	--rundir "$tmp/res/missing"
-+echo '1. PREEMPT' > "$tmp/remote-invalid/scenarios"
-+rm "$tmp/remote-invalid/PREEMPT/qemu-cmd"
-+check_dryrun remote-missing-command 3 "$tmp/remote-invalid" --remote \
-+	--rundir "$tmp/res/missing-command"
-+
-+# A missing command in batch two must not cost us the first result.
-+scenario late 0 success
-+cp -R "$tmp/late/PREEMPT" "$tmp/late/PREEMPT.2"
-+rm "$tmp/late/PREEMPT.2/qemu-cmd"
-+printf '1. PREEMPT\n2. PREEMPT.2\n' > "$tmp/late/scenarios"
-+check_dryrun late-remote 3 "$tmp/late" --remote --link inplace-force
-+check_dryrun late-local 3 "$tmp/late" --link inplace-force
-+printf '/bin/false\n# seconds=1\n' > "$tmp/late/PREEMPT/qemu-cmd"
-+cp "$tmp/late/PREEMPT/qemu-cmd" "$tmp/cmd"
-+check_status late-batch 3 again "$tmp/late" --link inplace-force --duration 2s
-+expect "keep the first command" cmp "$tmp/cmd" "$tmp/late/PREEMPT/qemu-cmd"
-+expect "keep the first result" grep -Fxq "$ok" "$tmp/late/PREEMPT/console.log"
-+
-+# kvm.sh accepts '+' in a configuration name.
-+scenario plus - -
-+mv "$tmp/plus/PREEMPT" "$tmp/plus/PREEMPT+DBG"
-+echo '1. PREEMPT+DBG' > "$tmp/plus/scenarios"
-+check_dryrun plus 0 "$tmp/plus" --link inplace
-+
-+scenario command-empty 0 success
-+echo '# no guest command' > "$tmp/command-empty/PREEMPT/qemu-cmd"
-+check_dryrun command-empty 3 "$tmp/command-empty" --link inplace-force
-+
-+scenario remote-source 0 success build.run
-+printf '# first batch\n\n4. PREEMPT # one scenario\n' > "$tmp/remote-source/scenarios"
-+echo previous-build > "$tmp/remote-source/re-run"
-+cp "$tmp/remote-source/PREEMPT/qemu-cmd" "$tmp/original-cmd"
-+cp "$tmp/remote-source/scenarios" "$tmp/original-plan"
-+for mode in soft hard
-+do
-+	copied="$tmp/res/$mode"
-+	check_dryrun "remote-$mode" 0 "$tmp/remote-source" --remote \
-+		--link "$mode" --rundir "$copied"
-+	expect "$mode skips stale state" test ! -e "$copied/PREEMPT/build.run"
-+	expect "$mode keeps original state" test -f "$tmp/remote-source/PREEMPT/build.run"
-+	expect "$mode source command" cmp "$tmp/original-cmd" "$tmp/remote-source/PREEMPT/qemu-cmd"
-+	expect "$mode source plan" cmp "$tmp/original-plan" "$tmp/remote-source/scenarios"
-+	expect "$mode source link" grep -qx 'previous-build' "$tmp/remote-source/re-run"
-+	printf '1. PREEMPT\n' > "$tmp/normalized"
-+	expect "$mode batch numbering" cmp "$tmp/normalized" "$copied/scenarios"
-+	printf '%s\n' "$ok" > "$copied/PREEMPT/console.log"
-+	echo 0 > "$copied/PREEMPT/qemu-retval"
-+	check "remote-$mode-result" 0 "$copied"
-+done
-+
-+scenario nested/old 0 success
-+check_dryrun nested-remote 0 "$tmp/nested/old" --remote --rundir "$tmp/send/res/new"
-+expect "stage the remote batch script" test -x "$tmp/send/bin/kvm-test-1-run-batch.sh"
-+
-+scenario multi 0 success
-+cp -R "$tmp/multi/PREEMPT" "$tmp/multi/PREEMPT.2"
-+rm "$tmp/multi/PREEMPT.2/Make.defconfig.out"
-+echo '1. PREEMPT PREEMPT.2' > "$tmp/multi/scenarios"
-+check_dryrun repeated-plan 0 "$tmp/multi" --remote --rundir "$tmp/res/repeated"
-+printf '/bin/false\n# seconds=1\n' > "$tmp/multi/PREEMPT/qemu-cmd"
-+check_interrupted_batch multi inplace-force $'1. PREEMPT\n'
-+check omitted-scenario 3 "$tmp/multi"
-+
-+# A previous measurement can survive even after its qemu-cmd is lost.
-+scenario stale 0 -
-+echo rcuscale > "$tmp/stale/torture_suite"
-+mkdir "$tmp/stale/notes" "$tmp/stale/PREEMPT.2"
-+cat > "$tmp/stale/PREEMPT.2/console.log" <<'EOF'
-+rcu-scale: start: 100 end: 7100 duration: 7000 gps: 1 batches: 1
-+rcu-scale: 0 writer-duration: 0 7000
-+EOF
-+check_dryrun stale-console-copy 2 "$tmp/stale" --rundir "$tmp/res/stale"
-+check_dryrun stale-console 2 "$tmp/stale" --link inplace-force
-+expect "identify the omitted scenario" grep -Fq 'Scenario missing from plan: PREEMPT.2' \
-+	"$tmp/check.log"
-+mv "$tmp/stale/PREEMPT.2/console.log" "$tmp/stale/PREEMPT/"
-+for record in qemu-retval builtkernel
-+do
-+	touch "$tmp/stale/PREEMPT.2/$record"
-+	check_dryrun "omitted-$record" 2 "$tmp/stale" --link inplace-force
-+	rm "$tmp/stale/PREEMPT.2/$record"
-+done
-+check_dryrun ignore-unrelated-directories 0 "$tmp/stale" --link inplace-force
-+
-+# Fail after copying the old measurements but before removing them.
-+check_scale original-sample 0 7 "$tmp/stale"
-+cat > "$tmp/fail-copy" <<'EOF'
-+cp ()
-+{
-+	command cp "$@" || return 1
-+	test "$1" != -R
-+}
-+EOF
-+BASH_ENV="$tmp/fail-copy" check_dryrun failed-copy 1 "$tmp/stale" --rundir "$tmp/partial"
-+check_scale partial-copy 3 '' "$tmp/partial"
-+check_scale partial-child 3 '' "$tmp/partial/PREEMPT"
-+
-+# Check the original files before any simulated result collection.
-+scenario original 0 success
-+ln -s "$tmp/original" "$tmp/current"
-+echo prior > "$tmp/original/PREEMPT/qemu-affinity"
-+echo old-trace > "$tmp/original/PREEMPT/console.log.ftrace"
-+echo old-summary > "$tmp/original/kcsan.sum"
-+touch "$tmp/original/STOP.1"
-+cp -R "$tmp/original" "$tmp/before"
-+for mode in copy hard soft
-+do
-+	copied="$tmp/res/from-link-$mode"
-+	check_dryrun "copy-link-$mode" 0 "$tmp/current" --link "$mode" --rundir "$copied"
-+	expect "$mode independent directory" test ! -L "$copied"
-+	expect "$mode original results" diff -qr "$tmp/before" "$tmp/original"
-+	for old in PREEMPT/qemu-affinity PREEMPT/console.log.ftrace STOP.1 kcsan.sum
-+	do
-+		expect "$mode discards $old" test ! -e "$copied/$old"
-+	done
-+done
-+
-+check_dryrun recursive-copy 1 "$tmp/original" --rundir "$tmp/current/sub/run"
-+expect "keep a recursive copy out of the source" test ! -e "$tmp/original/sub"
-+
-+# Even a default name can collide with an existing run.
-+cat > "$testbin/date" <<'EOF'
-+#!/bin/sh
-+case "$1" in
-++%Y.%m.%d-%H.%M.%S-again) echo fixed-again ;;
-+*) exec /bin/date "$@" ;;
-+esac
-+EOF
-+chmod +x "$testbin/date"
-+dest="$testbin/../res/fixed-again"
-+mkdir -p "$dest"
-+cp -R "$tmp/before/." "$dest/"
-+check_status collision 1 again "$tmp/original" --dryrun
-+expect "keep previous results on collision" diff -qr "$tmp/before" "$dest"
-+rm "$testbin/date"
-+
-+# A dry run must leave a completed run paired with its original command.
-+scenario preview 0 success
-+cp "$tmp/preview/PREEMPT/qemu-cmd" "$tmp/saved-cmd"
-+check_dryrun preview-inplace 0 "$tmp/preview" --link inplace-force \
-+	--bootargs hazptrtorture.nreaders=0
-+expect "in-place preview keeps the recorded command" \
-+	cmp -s "$tmp/saved-cmd" "$tmp/preview/PREEMPT/qemu-cmd"
-+
-+touch "$tmp/preview/kvm-again.run"
-+check_dryrun preview-pending 0 "$tmp/preview" --link inplace-force
-+check keep-pending 3 "$tmp/preview"
-+
-+scenario linked-scenario 0 success
-+mv "$tmp/linked-scenario/PREEMPT" "$tmp/target"
-+ln -s "$tmp/target" "$tmp/linked-scenario/PREEMPT"
-+check_dryrun linked-scenario 2 "$tmp/linked-scenario" --rundir "$tmp/res/linked"
-+
-+# An unrelated link must not let an in-place preview rewrite another run.
-+scenario other - - buildonly
-+scenario local - - buildonly
-+ln -s "$tmp/other/PREEMPT" "$tmp/local/other"
-+cp "$tmp/other/PREEMPT/qemu-cmd" "$tmp/before-cmd"
-+for mode in inplace inplace-force
-+do
-+	check_dryrun "linked-$mode" 2 "$tmp/local" --link "$mode" --bootargs foo=1
-+	expect "$mode keeps linked command" cmp "$tmp/before-cmd" "$tmp/other/PREEMPT/qemu-cmd"
-+done
-+check_dryrun physical-parent 0 "$tmp/local/other/.." --rundir "$tmp/res/physical"
-+expect "resolve .. after following the link" grep -Fxq "$tmp/other" "$tmp/res/physical/re-run"
-+
-+scenario jitter - - buildonly
-+sed -i 's/quiet"/quiet hazptrtorture.shutdown_secs=2" -s -S/' "$tmp/jitter/PREEMPT/qemu-cmd"
-+echo '# seconds=2' >> "$tmp/jitter/PREEMPT/qemu-cmd"
-+echo '# TORTURE_JITTER_START=". jitterstart.sh 1 /old 2 100 10"' >> "$tmp/jitter/PREEMPT/qemu-cmd"
-+check_dryrun jitter 0 "$tmp/jitter" --rundir "$tmp/res/jitter" --duration 5s \
-+	--bootargs hazptrtorture.nreaders=4 --bootargs 'hazptrtorture.nreaders="0"'
-+expected='quiet hazptrtorture.shutdown_secs=5 hazptrtorture.nreaders=4 hazptrtorture.nreaders="0"'
-+jitterdir="$tmp/res/jitter/PREEMPT"
-+cmd="$jitterdir/qemu-cmd"
-+expect "preserve kernel argument order and trailing QEMU options" \
-+	grep -Fq -- "-append \"$expected\" -s -S" "$cmd"
-+expect "redirect the kernel and console to the copy" grep -Fq -- \
-+	"-kernel $jitterdir/bzImage -serial file:$jitterdir/console.log" "$cmd"
-+expect "monitor duration" grep -Fxq '# seconds=5' "$cmd"
-+expect "jitter arguments and duration" \
-+	grep -Fxq "# TORTURE_JITTER_START=\". jitterstart.sh 1 $tmp/res/jitter 5 100 10\"" "$cmd"
-+
-+# A second rerun must recognize quoted values and alternate parameter spellings.
-+scenario quoted - - buildonly
-+echo 'qemu -append "quiet hazptrtorture.shutdown_secs=\"8\""' > "$tmp/quoted/PREEMPT/qemu-cmd"
-+check_dryrun escaped-duration 0 "$tmp/quoted" --rundir "$tmp/res/escaped" --duration 13s
-+expect "update escaped duration" \
-+	grep -Fq 'hazptrtorture.shutdown_secs=13"' "$tmp/res/escaped/PREEMPT/qemu-cmd"
-+check_dryrun quoted 0 "$tmp/quoted" --rundir "$tmp/res/quoted" \
-+	--bootargs 'hazptrtorture.torture-type=hazptr hazptrtorture.shutdown_secs="8"'
-+check_dryrun quoted-again 0 "$tmp/res/quoted" --rundir "$tmp/res/quoted-again" \
-+	--duration 13s --bootargs hazptrtorture.torture_type=hazptr-stack
-+cmd="$tmp/res/quoted-again/PREEMPT/qemu-cmd"
-+expected='qemu -append "quiet hazptrtorture.shutdown_secs=13'
-+expected+=' hazptrtorture.torture_type=hazptr-stack"'
-+expect "update quoted duration and replace a dashed parameter" grep -Fxq "$expected" "$cmd"
-+
-+# Init arguments can have the same names as kernel parameters.
-+scenario separator - - buildonly
-+echo 'qemu -append "quiet rcuscale.shutdown_secs=2 -- initarg rcuscale.shutdown_secs=9" -s -S' \
-+	> "$tmp/separator/PREEMPT/qemu-cmd"
-+check_dryrun separator 0 "$tmp/separator" --rundir "$tmp/res/sep" \
-+	--duration 20s --bootargs rcuscale.scale_type=hazptr
-+check_dryrun separator-again 0 "$tmp/res/sep" --rundir "$tmp/res/sep2" \
-+	--duration 30s --bootargs 'rcuscale.scale-type=rcu -- another'
-+expected='qemu -append "quiet rcuscale.shutdown_secs=30 rcuscale.scale-type=rcu'
-+expected="$expected -- initarg rcuscale.shutdown_secs=9 another\" -s -S"
-+expect "keep kernel overrides before -- and preserve init arguments" \
-+	grep -Fxq "$expected" "$tmp/res/sep2/PREEMPT/qemu-cmd"
-+
-+# Run only the commands generated from this fixture.  Check the arguments
-+# seen by QEMU, since valid shell syntax can still split the -append value.
-+scenario init-quote - - buildonly
-+echo 'qemu -append "quiet" -s -S' > "$tmp/init-quote/PREEMPT/qemu-cmd"
-+qemu ()
-+{
-+	calls=$((calls + 1))
-+	test "$#" = 4 && test "$1" = -append && test "$2" = "$expected" &&
-+	test "$3" = -s && test "$4" = -S
-+}
-+
-+run_qemu ()
-+{
-+	local calls=0
-+
-+	source "$1" && test "$calls" = 1
-+}
-+
-+check_args ()
-+{
-+	local name="$1" expected="quiet $4"
-+	local cmd="$tmp/res/$name-2/PREEMPT/qemu-cmd"
-+
-+	check_dryrun "$name" 0 "$tmp/init-quote" --rundir "$tmp/res/$name-1" --bootargs "$2"
-+	check_dryrun "$name-again" 0 "$tmp/res/$name-1" --rundir "$tmp/res/$name-2" --bootargs "$3"
-+	expect "$name shell syntax" bash -n "$cmd"
-+	expect "$name kernel and init arguments" run_qemu "$cmd"
-+}
-+
-+override='hazptrtorture.nreaders=0 -- nextarg'
-+check_args escaped-init 'hazptrtorture.nreaders=4 -- initprobe=\"alpha\" -v' "$override" \
-+	'hazptrtorture.nreaders=0 -- initprobe="alpha" -v nextarg'
-+check_args quoted-init 'hazptrtorture.nreaders=4 -- initprobe="alpha" -v' "$override" \
-+	'hazptrtorture.nreaders=0 -- initprobe=alpha -v nextarg'
-+check_args quoted-separator 'key=\"a -- b\" hazptrtorture.nreaders=4 -- initprobe' "$override" \
-+	'key="a -- b" hazptrtorture.nreaders=0 -- initprobe nextarg'
-+check_args quoted-standalone 'hazptrtorture.nreaders=4 "--" initprobe' \
-+	'hazptrtorture.nreaders=0 "--" nextarg' \
-+	'hazptrtorture.nreaders=0 -- initprobe nextarg'
-+check_args escaped-standalone 'hazptrtorture.nreaders=4 \"--\" initprobe' \
-+	'hazptrtorture.nreaders=0' 'hazptrtorture.nreaders=0 -- initprobe'
-+check_args quoted-value 'dyndbg=\"file foo.c +p\" x=1' 'dyndbg=off' 'x=1 dyndbg=off'
-+check_args quoted-name 'key=\"a  x=1 b\" x=1' 'x=2' 'key="a  x=1 b" x=2'
-+check_args quoted-override 'quietly=1' 'key="a -- b" x=1 -- initprobe' \
-+	'quietly=1 key="a -- b" x=1 -- initprobe'
-+check_dryrun unclosed-quote 1 "$tmp/init-quote" --rundir "$tmp/res/bad-quote" \
-+	--bootargs 'key=\"unterminated'
-+
-+# Rewrite an entire quoted assignment, not just a quoted value.
-+for arg in '"rcutorture.shutdown_secs=60"' '\"rcutorture.shutdown_secs=60\"'
-+do
-+	rd="$tmp/res/timeout-$n"
-+	check_dryrun whole-argument 0 "$tmp/init-quote" --rundir "$rd" --bootargs "$arg"
-+	cmd="$rd/PREEMPT/qemu-cmd"
-+	timeout_arg=$("$bin/kvm-transform.sh" --shutdown-secs rcutorture < "$cmd")
-+	expect "read the quoted timeout" test "$timeout_arg" = 60
-+	check_dryrun replace-timeout 0 "$rd" --rundir "$rd-new" --duration 15s
-+	expected='quiet rcutorture.shutdown_secs=15'
-+	expect "replace the entire timeout" run_qemu "$rd-new/PREEMPT/qemu-cmd"
-+done
-+
-+# Bash removes quotes around a saved "--".  Recheck must use the last
-+# kernel timeout, not one in a quoted value, an init argument or a comment.
-+scenario rates - - buildonly
-+args='quiet rcutorture.shutdown_secs=-1 key=\"a -- b\" locktorture.shutdown_secs=0x1e'
-+init='rcutorture.shutdown_secs=90 locktorture.shutdown_secs=90 scftorture.shutdown_secs=90'
-+printf 'qemu -append "%s "--" %s" -s -S\n# seconds=120\n' "$args" "$init" \
-+	> "$tmp/rates/PREEMPT/qemu-cmd"
-+scf='scftorture.shutdown_secs=10 scftorture.shutdown-secs=\"0x1e\"'
-+check_dryrun rates 0 "$tmp/rates" --rundir "$tmp/res/rates" --duration 15s --bootargs "$scf"
-+rd="$tmp/res/rates/PREEMPT"
-+expected='quiet rcutorture.shutdown_secs=15 key="a -- b" locktorture.shutdown_secs=15'
-+expected+=' scftorture.shutdown_secs=10 scftorture.shutdown-secs="0x1e"'
-+expected+=" -- $init"
-+expect "replace disabled and hex timeouts, keep explicit overrides" run_qemu "$rd/qemu-cmd"
-+for suite in rcu lock scf
-+do
-+	echo "$suite" > "$rd/../torture_suite"
-+	case "$suite" in
-+	rcu) echo 'rcu-torture: ver: 900 foo' ;;
-+	lock) echo 'Writes:  Total: 900 foo' ;;
-+	scf) echo 'scf-torture: scf_invoked_count ver: 1800 foo' ;;
-+	esac > "$rd/console.log"
-+	echo SUCCESS >> "$rd/console.log"
-+	check "$suite summary" 0 "$rd"
-+	rate='(60/s)'
-+	test "$suite" != lock || rate='(60 per second)'
-+	expect "$suite rate from kernel arguments" grep -Fq "$rate" "$tmp/check.log"
-+done
-+
-+# Wake the monitor only after the guest is reaped.  Hold its status
-+# until the monitor waits for the writer, or returns without waiting.
-+scenario delayed - - build.run
-+printf '/bin/false\n# seconds=0\n' > "$tmp/delayed/PREEMPT/qemu-cmd"
-+mkfifo "$tmp/reaped" "$tmp/release"
-+cat > "$tmp/monitor" <<'EOF'
-+sleep () { read -r writer <&3; }
-+wait ()
-+{
-+	if test "$BASH_SUBSHELL" = 0
-+	then
-+		test "$1" = "$writer" || exit 1
-+		echo release >&4
-+		builtin wait "$@"
-+	else
-+		builtin wait "$@"
-+		status=$?
-+		echo "$BASHPID" >&3
-+		read -r <&4
-+		test -f "$resdir/build.run" || return 99
-+		return "$status"
-+	fi
-+}
-+. "$1" "$2"
-+echo release >&4
-+builtin wait
-+EOF
-+unset TORTURE_AFFINITY TORTURE_KCONFIG_GDB_ARG TORTURE_NO_AFFINITY
-+unset TORTURE_JITTER_START TORTURE_JITTER_STOP
-+check_status delayed-writer 0 timeout 10 bash "$tmp/monitor" \
-+	"$bin/kvm-test-1-run-qemu.sh" "$tmp/delayed/PREEMPT" 3<>"$tmp/reaped" 4<>"$tmp/release"
-+expect "publish status before clearing build.run" grep -qx 1 "$tmp/delayed/PREEMPT/qemu-retval"
-+expect "clear build.run after a failed guest" test ! -e "$tmp/delayed/PREEMPT/build.run"
-+
-+# Exercise the real CPU allocator on a fixed two-CPU topology.
-+cat > "$testbin/kvm-assign-cpus.sh" <<'EOF'
-+#!/bin/sh
-+echo 'numnodes=1; nodecpus[0]=2; cpu[0][0]=0; cpu[0][1]=1; curnode=0; curcpu[0]=0;'
-+EOF
-+cat > "$testbin/kvm-test-1-run-qemu.sh" <<'EOF'
-+#!/bin/sh
-+echo "$TORTURE_AFFINITY" > "$1/started"
-+rm -f "$1/build.run"
-+EOF
-+initial_plan ()
-+{
-+	"$testbin/kvm.sh" --no-initrd --dryrun script --torture hazptr --configs PREEMPT \
-+		--cpus 2 --kconfig CONFIG_NR_CPUS=2 "$@"
-+}
-+check_status initial-affinity 0 initial_plan
-+expect "assign both CPUs" grep -Fxq 'export TORTURE_AFFINITY=0,1' "$tmp/check.log"
-+check_status no-affinity 0 initial_plan --no-affinity
-+expect "disable initial affinity" test "$(grep '^export TORTURE_AFFINITY=' "$tmp/check.log")" \
-+	= 'export TORTURE_AFFINITY='
-+
-+# Catch use of plain awk even on hosts where it defaults to gawk.
-+mkdir "$tmp/awk-bin" "$tmp/batch"
-+ln -s /bin/false "$tmp/awk-bin/awk"
-+cat > "$tmp/awk-bin/gawk" <<'EOF'
-+#!/bin/sh
-+for arg
-+do
-+	if test "$arg" = "scenario=$FAIL_CPU"
-+	then
-+		exit 73
-+	fi
-+done
-+exec "$REAL_GAWK" "$@"
-+EOF
-+chmod +x "$tmp/awk-bin/gawk"
-+export REAL_GAWK=$(command -v gawk)
-+run_batch ()
-+(
-+	cd "$tmp/batch" || exit 1
-+	PATH="$tmp/awk-bin:$testbin:$PATH" FAIL_CPU="$1" \
-+		timeout 10 kvm-test-1-run-batch.sh PREEMPT PREEMPT.2
-+)
-+for d in "$tmp/batch"/PREEMPT{,.2}
-+do
-+	mkdir "$d"
-+	printf '/bin/false\n# TORTURE_CPU_COUNT=1\n' > "$d/qemu-cmd"
-+done
-+echo '# TORTURE_JITTER_START="touch jitter.started"' >> "$tmp/batch/PREEMPT/qemu-cmd"
-+check_status fail-second-affinity 73 run_batch PREEMPT.2
-+expect "do not start jitter on failure" test ! -e "$tmp/batch/jitter.started"
-+expect "do not start the first guest" test ! -e "$tmp/batch/PREEMPT/started"
-+expect "do not start the second guest" test ! -e "$tmp/batch/PREEMPT.2/started"
-+check_status batch-affinity 0 run_batch ""
-+expect "assign CPU 0" grep -qx 0 "$tmp/batch/PREEMPT/started"
-+expect "assign CPU 1" grep -qx 1 "$tmp/batch/PREEMPT.2/started"
-+
-+# Reuse the first build to generate a real command without starting QEMU.
-+scenario saved - - buildonly
-+mkdir "$tmp/saved/PREEMPT.2"
-+touch "$tmp/saved/testid.txt"
-+save_command ()
-+{
-+	PATH="$PWD/$bin:$PATH" CONFIGFRAG="$PWD/$bin/../configs/hazptr" \
-+	TORTURE_BUILDONLY=1 TORTURE_NO_AFFINITY=no-affinity TORTURE_ALLOTED_CPUS=2 \
-+	TORTURE_QEMU_CMD=qemu-system-x86_64 TORTURE_MOD=hazptrtorture \
-+		"$bin/kvm-test-1-run.sh" "$PWD/$bin/../configs/hazptr/PREEMPT" \
-+		"$tmp/saved/PREEMPT.2" 20 '' ''
-+}
-+check_status save-command 0 save_command
-+cmd="$tmp/saved/PREEMPT.2/qemu-cmd"
-+expect "record --no-affinity" grep -qx '# TORTURE_NO_AFFINITY=no-affinity' "$cmd"
-+grep '^# TORTURE_NO_AFFINITY=' "$cmd" >> "$tmp/batch/PREEMPT/qemu-cmd" || :
-+check_status saved-no-affinity 0 run_batch PREEMPT.2
-+expect "leave the first guest unbound" grep -qx '' "$tmp/batch/PREEMPT/started"
-+expect "clear the second CPU assignment" grep -qx '' "$tmp/batch/PREEMPT.2/started"
-+
-+finish
-diff --git a/tools/testing/selftests/rcutorture/bin/kvm-test-lib.sh b/tools/testing/selftests/rcutorture/bin/kvm-test-lib.sh
-new file mode 100644
-index 000000000000..04b2dc6b1774
---- /dev/null
-+++ b/tools/testing/selftests/rcutorture/bin/kvm-test-lib.sh
-@@ -0,0 +1,114 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+# Build temporary torture results and check script output without a guest.
-+# Usage: Source from the KVM test scripts, from the kernel root.
-+#
-+# Author: Kunwu Chan <kunwu.chan@gmail.com>
-+
-+export LC_ALL=C
-+bin=tools/testing/selftests/rcutorture/bin
-+tmp=$(mktemp -d)
-+export TMPDIR="$tmp"
-+trap 'rm -rf "$tmp"' EXIT
-+ok='hazptr-torture:--- End of test: SUCCESS: nreaders=4 nwriters=1'
-+n=0
-+failed=0
-+
-+# Run the real scripts with selected tools replaced in a private tree.
-+setup_tree ()
-+{
-+	testbin="$tmp/$bin"
-+	mkdir -p "$testbin"
-+	cp "$bin"/*.sh "$testbin/"
-+	ln -s "$PWD/$bin/../configs" "$testbin/../configs"
-+}
-+
-+# Use "success" for a valid console and "-" to omit a status or console.
-+scenario ()
-+{
-+	local rd="$tmp/$1" d="$tmp/$1/PREEMPT" flag
-+
-+	mkdir -p "$d"
-+	echo 'kvm.sh --torture hazptr' > "$rd/log"
-+	echo hazptr > "$rd/torture_suite"
-+	echo '1. PREEMPT' > "$rd/scenarios"
-+	touch "$d"/{Make.defconfig.out,.config,ConfigFragment,ConfigFragment.input}
-+	touch "$d"/{builtkernel,vmlinux,bzImage,qemu-output}
-+	echo ' CC kernel/rcu/hazptrtorture.o' > "$d/Make.out"
-+	echo 'qemu-system-x86_64 -kernel bzImage -serial file:console.log -append "quiet"' \
-+		> "$d/qemu-cmd"
-+	test "$2" = - || echo "$2" > "$d/qemu-retval"
-+	case "$3" in
-+	-) ;;
-+	success) echo "$ok" > "$d/console.log" ;;
-+	*) printf '%s' "$3" > "$d/console.log" ;;
-+	esac
-+	shift 3
-+	for flag
-+	do
-+		case "$flag" in
-+		buildonly)
-+			echo 'kvm.sh --torture hazptr --buildonly' > "$rd/log"
-+			touch "$d/buildonly"
-+			;;
-+		rerun) touch "$rd/re-run" ;;
-+		nocmd) rm "$d/qemu-cmd" ;;
-+		*) touch "$d/$flag" ;;
-+		esac
-+	done
-+}
-+
-+# Record a failure without skipping the remaining checks.
-+expect ()
-+{
-+	local title="$1"
-+
-+	shift
-+	n=$((n + 1))
-+	if "$@"
-+	then
-+		echo "ok $n - $title"
-+	else
-+		echo "not ok $n - $title"
-+		failed=1
-+	fi
-+}
-+
-+check_status ()
-+{
-+	local title="$1" want="$2" rc=0
-+
-+	shift 2
-+	"$@" > "$tmp/check.log" 2>&1 || rc=$?
-+	if test "$rc" = 3 && test "$1" = "$bin/kvm-recheck.sh" &&
-+	   ! grep -q 'Summary: ' "$tmp/check.log"
-+	then
-+		rc="3 without a summary"
-+	fi
-+	expect "$title" test "$rc" = "$want"
-+	if test "$rc" != "$want"
-+	then
-+		echo "# Expected $want, got $rc"
-+		sed 's/^/# /' "$tmp/check.log"
-+	fi
-+}
-+
-+check ()
-+{
-+	check_status "$1" "$2" "$bin/kvm-recheck.sh" "${@:3}"
-+}
-+
-+check_scale ()
-+{
-+	local p99
-+
-+	check "$1 exit status" "$2" "$4"
-+	p99=$(sed -n 's/^99th percentile grace-period duration: //p' "$tmp/check.log")
-+	expect "$1 percentiles" test "$p99" = "$3"
-+}
-+
-+finish ()
-+{
-+	echo "1..$n"
-+	exit "$failed"
-+}
--- 
-2.43.0
+Best regards,
+Koichiro Den
 
+> 
+> (sorry for my slow reply, I am still flooded by emails)
