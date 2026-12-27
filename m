@@ -1,35 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798403182;
-	b=XsuuwWVy5VBtF6LzRY/fjPPh5mBLx73CFRsLDWr52jDyZxe/IqhhC0A1STF5s6Meu646
-	 FTSHNzszWo5QSMV3iYljmnBb5As9eu/vyl/Ct7TgFUIzliNZVE+lls/ejt7jOBJbM8XSL
-	 HWdlkxAEJXnG1ALdCf+FY8aZmRq2PuwEQXQGMQDr22IxrZsbmBhcgqJiep0q2ZpezgNWM
-	 vDVTZMQslpCHDjfZkoMmWIryQfzkloDCpPjZl/2hzDY6Eg/bI/HJWRFu1ZCyntoO8R6eT
-	 johy/IvuRDGb+Avom0kCJVXe1P2kqdpQI6FqpssxNFhPlL/pVENoXIJwkFpa0Kb+78A==
+	t=1798403230;
+	b=QwIqjutXqg5sCfuqp2FM6NcilC2YhI9V/AWONHJfXka6dnCAw91tPRdnisXdBafRfZGa
+	 G094lFQ+iShzzuIHPlbN+Thvj9w7lcw74rde9P8sZD9QgU6tMzqGxGaElsrxUnC1foiAC
+	 AOOZGLR2ppETeAronOZNAV5zybhzRIud15SrZXNgT8/JYOT0EAElsOGl6EGDFnrwpnYRY
+	 e5XLix7EUiJC2M/g4r9EhCOcYO0ThQnt6D+91qvlgEGrW5X0ZADQK4q9yI+fJ6s244qEc
+	 B6YR5ByzMH7Rk4nafXELuUCWy4tx39WikCAbIGPnQCMZ5pOlObKEoIpQqwI4gWXm2LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798403182;
-	h=Received:From:Subject:Date:Message-ID:To;
-	bh=sEEOq6YsmVuUaOnOZ3sGPCVoATmw1LQbiiDAGcuSTMY=;
-	b=cv0xx5XICoSPjLoqYkRKRm/6Lwj0+mX1C9eRPh8Cxcr0OQ4Li2aSFtlmhfWPsfuQPbun
-	 Yqou0EDEHfzqPeAyXHrlGFUVzb3ZZpUKOVJtLtSdHWT3Z/scY694m6yp1hWij+YNCW/sV
-	 hyNAX7sCkwTU19HGZ1llp5wpH166n9N3JjLHv6/9v1YglAKUwlbcnIZ6cZkpo5Yb1qqQ/
-	 j5Mgh7+8uR/mfj/IEl010GZwFdayMInJMNTS5QBSw2QC6kOeekl+BX9Y/EVYfGhRQvZr4
-	 EctDeeRQz7scDVstl0sQGPjXibCcVvcGUHBcrYkJMc64NnPLiaacuzoZMo4mhu/HrbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798403230;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ide6YPwsPMrScDrLMPAspCGbSoni/MaIwLD9sqP/g0g=;
+	b=H9pMXGuQdycVJ9Us7M54gfAjFTn+7RptWnQmZUpSqzOCO8Rv3jTpO9ruyD+3K+EF0N81
+	 VBIU2DDnxGVjBZT5X8u67lLLsAdWcBZqTPKh3bYDQVcbbu/OAjjgIM9CA6deDTLN9dQzB
+	 txOUCYSUa0RlXpfioVWuj0X60qAk7hxADTyClE0M0tw3+CzJ8UxaWlmAU5jt6oHjSDvqJ
+	 CSARGymNeHeazGoxbzaC7RlTnEMcYDSrgjB25Aqr5nfXkt7MbxR8T1CLiNV/jRxj2dF50
+	 XSOyAZ5Z1YAlVSNllBFPCEtawqwvTEBayE1ZnvotcbiYiOHQ68GmlQ+Ozjv4OLcqkCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCDF9606A32C;
-	Sun, 27 Dec 2026 20:26:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E4211F000D9;
-	Sun, 27 Dec 2026 20:26:22 +0000 (UTC)
-From: Clark Williams <williams@redhat.com>
-Subject: [ANNOUNCE] 6.6.166-rt88
-Date: Sun, 27 Dec 2026 20:25:26 -0000
-Message-ID: <179840312669.1641582.17953067300005416180@demetrius>
-To: LKML <linux-kernel@vger.kernel.org>,linux-rt-users <linux-rt-users@vger.kernel.org>,Steven Rostedt <rostedt@goodmis.org>,Thomas Gleixner <tglx@linutronix.de>,Carsten Emde <C.Emde@osadl.org>,John Kacur <jkacur@redhat.com>,Sebastian Andrzej Siewior <bigeasy@linutronix.de>,Daniel Wagner <daniel.wagner@suse.com>,Tom Zanussi <tom.zanussi@linux.intel.com>,Clark Williams <williams@redhat.com>,Pavel Machek <pavel@denx.de>,Joseph Salisbury <joseph.salisbury@oracle.com>,Luis Claudio R. Goncalves <lgoncalv@redhat.com>,Stable RT List <stable-rt@vger.kernel.org>
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eeyNjAob;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 81A85606A31A;
+	Sun, 27 Dec 2026 20:27:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A85606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eeyNjAob
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B12EC497;
+	Sun, 27 Dec 2026 12:27:05 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DF7D93F85F;
+	Sun, 27 Dec 2026 12:27:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798403228; bh=ykKnyFaElfDYCUj36fzBnOo0baMZyR2+EGxuvxdI1y0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=eeyNjAobmwy25y+1cJtgrYfQO4w0EXUCbPQ+XbtP8P4eCH1LIjoQyUYT9TDq/awWj
+	 nNPh4ynL4kVOrNQFrGThvbks4nAv4OYJrqqUbr+YfG3ZXk+vopR/7sLNZX0K/L5Qdm
+	 4KW9ZrI2mVMq9iMIEwvjQc2NWqQEq1+bMcoPP51U=
+Date: Sun, 27 Dec 2026 20:26:59 +0000
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	arm-scmi@vger.kernel.org
+Cc: sudeep.holla@kernel.org, philip.radford@arm.com,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	Liu Weibin <liuwb@xiaopeng.com>
+Subject: Re: [PATCH] firmware: arm_scmi: Check reported parent IDs are
+ plausible
+Message-ID: <azF0k-lkyOXhGPaF@pluto>
+References: <20261222141844.1440799-1-cristian.marussi@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -38,26 +61,62 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222141844.1440799-1-cristian.marussi@arm.com>
 
-Hello RT-list!
+On Tue, Dec 22, 2026 at 02:18:44PM +0000, Cristian Marussi wrote:
+> Add a check to verify that the reported parent IDs are within the set
+> of plausible clock IDs indexes.
+> 
+> Fixes: 77bbfe607b1d3 ("firmware: arm_scmi: Add support for clock parents")
+> Reported-by: Liu Weibin <liuwb@xiaopeng.com>
+> Signed-off-by: Cristian Marussi <cristian.marussi@arm.com>
+> ---
+> Based on sudeep/for-next/arm_fw/updates [1]:
+> 
+> 	commit 26bb8934b09e ("firmware: arm: scmi: Skip ACPI protocols absent from _DSD")
+> 
+> [1]: https://git.kernel.org/pub/scm/linux/kernel/git/sudeep.holla/linux.git/log/?h=for-next/arm_fw/updates
 
-I'm pleased to announce the 6.6.166-rt88 stable release.
+Reworked this one to avoid the failure instead.
 
-You can get this release via the git tree at:
+> ---
+>  drivers/firmware/arm/scmi/clock.c | 11 +++++++++--
+>  1 file changed, 9 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/firmware/arm/scmi/clock.c b/drivers/firmware/arm/scmi/clock.c
+> index fdeb3aa32981..7f1dd56a34bb 100644
+> --- a/drivers/firmware/arm/scmi/clock.c
+> +++ b/drivers/firmware/arm/scmi/clock.c
+> @@ -238,6 +238,7 @@ scmi_clock_protocol_attributes_get(const struct scmi_protocol_handle *ph,
+>  }
+>  
+>  struct scmi_clk_ipriv {
+> +	struct clock_info *cinfo;
+>  	struct device *dev;
+>  	struct scmi_clock_desc *clkd;
+>  };
+> @@ -290,10 +291,15 @@ static int iter_clk_possible_parents_process_response(const struct scmi_protocol
+>  						      void *priv)
+>  {
+>  	const struct scmi_msg_resp_clock_possible_parents *r = response;
+> +	u32 parent = le32_to_cpu(r->possible_parents[st->loop_idx]);
+>  	struct scmi_clk_ipriv *p = priv;
+>  
+> -	p->clkd->info.parents[st->desc_index + st->loop_idx] =
+> -		le32_to_cpu(r->possible_parents[st->loop_idx]);
+> +	if (parent >= p->cinfo->num_clocks) {
+> +		dev_err(p->dev, "Discovered out of range parent with ID %u\n", parent);
+> +		return -EPROTO;
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/rt/linux-stable-rt.git
+Will just log the anomaly and return success skipping the anomalous
+parent.
 
-  branch: v6.6-rt
-  Head SHA1: 82c24bbbce45b3966705bd2aea603ce54f9b0350
+I will include this in an upcoming series extending a bit the quirk
+framework and adding a bun ch of quirks.
 
-Or to build 6.6.166-rt88 directly, the following patches should be applied:
+Thanks,
+Cristian
 
-  https://www.kernel.org/pub/linux/kernel/v6.x/linux-6.6.tar.xz
-
-  https://www.kernel.org/pub/linux/kernel/v6.x/patch-6.6.166.xz
-
-  https://www.kernel.org/pub/linux/kernel/projects/rt/6.6/patch-6.6.166-rt88.patch.xz
-
-
-Enjoy!
-Clark
