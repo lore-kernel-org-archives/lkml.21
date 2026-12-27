@@ -1,99 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798364769;
-	b=rz9+aMP+c5dm+alDhn8Uy1XssN/ho2oYqQUNmgevWM7KAMaOCuvjXaq69L7PO4auhpXL
-	 hmRPKWn52x0dsFft/5RjIl9xF6F5fr5WhBgBYMvO3GQXZbIfYx1xa+/obpEGafF24OA+r
-	 v+TKSVMPSGIcozDU4FCJEe3XxVLp5Eva5QojQax9Sk3v2dDFWPPD6Jlk/QRetcHSqYveA
-	 0inoriUiJmYcX/jkKoejPZX4oVj2yiOKNvf9z6cfQEQbx1r+CEIJB985fsGlyYboC/R6c
-	 otLvTek/7jfVAa4AFYZg+F1TXV/vhbd5w8Mic9btF53OO6bBEo4KyC8adtG1u/5SxNA==
+	t=1798364824;
+	b=qCynSGvJZST+L4nr8k8ZQXTk17T4Dl6v3pwoKi4GqA6pmO5PBqLNMdKDqe+NKZyOfmQV
+	 Nw8/i+4a4XqCtKU6XBQ3Fo3v9S1mgPSiEJADRM1fsma/OlXZiCbYlCysAuJ/coZyRthSt
+	 cuLOh1RuIrC3fvceNSmHBJRHL/nLq9gA/PrSujjvJsQIfaI8idie9pAnf7z/YpFm+WrfM
+	 NRl2YGEWh7DbxUHah/r+fGQl8QIuWswElv+EYs1t0/7t9iKlZ4dkT6hufgfb9thGid9wN
+	 ybJ4ylBgioKRy9cAoHeZQZbbSc6qwhmJTNv5Sl2BO9tuQXAAhIzi01bJenQd7BCSvWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798364769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798364824;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=fzLIyveoS9U6i8yEBQha8UGLth1VtkNZtwlNNSGezyo=;
-	b=IdQ1YgGOlHW302OrksiNidTYv75m7OyRIY+wIogWXecv9gIBXNhTH1UTv5B0WpNjZC5k
-	 yJ5CL+H4Gj7ffuUN+OrElSyx5VFg/R25Rvi6KMbVH95TCq3A/geM9Snr8ze7qbjJhLprm
-	 TvPoAEai7+fs6uD5e9NZ7003tIUv4sWbkimYV9V1AM2T9InlTtCJ8fjlD0UnmPnETDeUI
-	 vDiu68JUgMAZlqMXF7693Zlc16MZuP0niQL35Xs26pnKZScwnoQB/0Od+IbCdgrc96TOB
-	 +or9/NyTpvPmHyJjHpvw2eiFfDRUfYT12la/aQwj2yZSxFtsFCqVkXvgolEo6wrk9hw==
+	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:Content-Language:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EHTp9CYboi0g7bMjuKOm9AzU7EjwayuXuJXQ2hQktUQ=;
+	b=xf8+9kMl3jlVskE1oUwfRt/gF/WZAT1ElI4So8j1V7wxtOXLOL/gpsc78I84z2AXJ5FK
+	 PWnRJSvlkdnk3WdJ3WW6Onnx76lyceGNQdkSrnNUSfZ5/zJqOenG4bYS35BSOAZsrb3qu
+	 c6s0Q5yNCt+xK6K+RRkSPwmSm+m+8zZHNZ/mem3FnWGDuu7pW+t62ImdNOj5TVfpaF+we
+	 8o37XO8niCO1mUwXaW5CUrBhuFye8ZTU+ClCw2arqGtjWVEeocDjB4y6xDO45j4NVukE+
+	 7XGmJnHmboMfJotA5+NX5BN+GN6jrbTS1p7ci9HToWjISWHd8xOG9ylWuUOHYJ7P8BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=U5L2W3wd;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4eyl8n+;
+	arc=none smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47486606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:46:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47486606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC43606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:47:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC43606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=U5L2W3wd
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so41744255e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 01:46:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v4eyl8n+
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55e717f7c9fso49132221cf.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 01:47:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798364767; x=1798969567; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=fzLIyveoS9U6i8yEBQha8UGLth1VtkNZtwlNNSGezyo=;
-        b=U5L2W3wdH78Z/d27vyOkDZD+1PYl6BhNJgYj315baLRPMZkAsOfXBcVXJiMZB3CQfl
-         gRaxxfWPNzh8Q+Dx7A5g6yK9c8hup4n/yoG3nAE745oYtlGR03mYiv6gYBUwn/2gcFoM
-         Xbnwa2+6G6mFkTH2Q+Iz2hzmym04AE7zsKsJkknWG+hcU6Yqyy26CZYGsLDTMmYoR4RN
-         nOBicJnyDTGodykSIcetpgo+xOMjCFM38ZLkUgDXbIBN67he8G+VfSOsXVpkhH3L5fmp
-         9KWnggbigxHSb56ASs1QqBD8U9AWututTyajcwkTAgrsKpLwRaNWHd1S4NyUCQY5FBlY
-         A9PA==
+        d=gmail.com; s=20260707; t=1798364822; x=1798969622; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:content-language:cc:to
+         :subject:user-agent:mime-version:date:message-id:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EHTp9CYboi0g7bMjuKOm9AzU7EjwayuXuJXQ2hQktUQ=;
+        b=v4eyl8n+r7LbjwHkfMliY9E/5I+tsjSDxR8FAdlAy+9ypxtArG8s9iuwnvhOyoQsPJ
+         /G3FmM8qVdPk1zPvPfO/wUvI6FJ8BxKwCQ9Hm8ng6Y7g7/Vz4MhN8A2LINbfRjs+m1yd
+         vqHB6sK8Tgb6kLoG02CjGi5HXSfMG/Evj71kvw4xAOJOceNAYL0/ZuaWIFJ/EwgWoRy7
+         OF1i0ktZwgCnrQOeXqOamQ85LBsT6BBo1yoAGYkMpwNdNY0j5o5QHS/D8HS73nXxDWnB
+         pSwAa28id/huMAkSxzuNnion4cVzPM/BZ16Z0jZBgOlKQhik42ZxpEU+mvNxOIq41Xj3
+         w/sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798364767; x=1798969567;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1798364822; x=1798969622;
+        h=content-transfer-encoding:content-type:content-language:cc:to
+         :subject:user-agent:mime-version:date:message-id:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fzLIyveoS9U6i8yEBQha8UGLth1VtkNZtwlNNSGezyo=;
-        b=ohpOULKToPu2OsX7c6QKslGv8ZGzWXmAcj7jUC4gJGVwsisTtLPCsfsyghjIIlD007
-         /zWs4n3B1kwWplEYffyxKeGLSr0L4mFi0RWfiCDZ12BTs7rWSXLINgPwC4zAi/0S8asK
-         Ky13q7Knrzw/AOJqOLVSCswueakXGdDEDNhrVp1WxtU3qvjGOILFFvCWl80+vCYGTWj7
-         NCRfGf1Rf/4p+7XNAul7IjUExBi0IejkwGyQ6xkvL/drcuy36qBTTRRxTqqa8JcSA3sU
-         W1TGjYrJfPfclrWMaskvChG5lOQeyamx27u564LUtQ20dl929sCEtsqKFpkmThazVST5
-         cMSQ==
-X-Forwarded-Encrypted: i=1; AL+hErGGeoXYTxjDxUNSZbe0WMjk4fr4J2KpZ7apXdmoDN9gOqn6QcGxGySbj7axHLsEjOj+eiW7Y3a3r7YZAQc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEa2gmOrFzrZoB8HUs4g1Z3eQCeCpAiZcJPE+wyrPRUIu8TEhm0
-	ALpkmeoB58MQFUsZj8NUPUX1ZFg5tyvi1F74R3X52JQa3vgpaGab9uJutr8BgDxquDc=
-X-Gm-Gg: AZFdTZc3ntCOU+oeUL/z/1sKNKRPHStVDe47x1NnWO6nKlesdL1H7qX1VDle5bFIjbp
-	iUaiUgvwETS+nSyiS4+yS2m/l2WPvn6BIWTzi3CrG3j9Uz9QQxvYVO3F0Fdle0N70GeC+JtK+9b
-	8AysR5ofDNv44B/g9uVQhU2jhODyeGcuAStbuvxhYxzLHxoNyBk1qOz05MoSOTWlqdtDf2s47l6
-	bTGHE+Zd9VJf7pz5RwwMtNAWWKgg72RSFVAshFGyS9C8ZEMNdQ0lkZTBCIo5cvubnfUFK7ycY9j
-	Bc2juBM1cVuiuA60SQp7vd06vgR7oVycHiQi3bdcw3/s7hr34s4E3etMSXu0Y0ovZsAjGVJ9U3G
-	PAUul5jRu1r2JD1cKfSVFT8+CA6UDIUgqbNWqJB0/6Scwh+8RWEeh0mkZ4qbjY7rj2YeEEVZVbb
-	QIYFqczgKyNC8zJ77lNaRET6fOFb8ohdv2p3ioRedbRrCJYcxLKucX3WVZ/GyVZw7Rkn1v/ZA5c
-	GcSTDJcOSmiIcpoMu9YEvENSd1MuImSUsfpu+o6GAEgtju0duEMMKue2Sh/bdeXAWfgoaHW6HcH
-	BQ5lbzy46l5w2j4jcqbolK4fbm/OrVqX6OAMe1l+CjrAndi4dAoRAXo=
-X-Received: by 2002:a05:600c:8287:b0:4bd:813f:5587 with SMTP id 5b1f17b1804b1-4bdcf8b5828mr273173135e9.21.1798364767630;
-        Sun, 27 Dec 2026 01:46:07 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm704189235e9.3.2026.12.27.01.46.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 01:46:07 -0800 (PST)
-Message-ID: <a87ffbd9e82d98dccd24bf26961645829ec15846.camel@linaro.org>
-Subject: Re: [PATCH v5 3/4] mfd: sec: Add support for Samsung S2MPB02
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: jiangtianyou189@gmail.com, broonie@kernel.org, krzk+dt@kernel.org, 
-	lgirdwood@gmail.com, conor+dt@kernel.org, robh@kernel.org, lee@kernel.org
-Cc: dsankouski@gmail.com, linux-kernel@vger.kernel.org, 
-	linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
-Date: Sun, 27 Dec 2026 09:46:56 +0000
-In-Reply-To: <20261226-regulator-s2mpb02-v5-3-85b0775f4213@gmail.com>
-References: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
-	 <20261226-regulator-s2mpb02-v5-3-85b0775f4213@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
+        bh=EHTp9CYboi0g7bMjuKOm9AzU7EjwayuXuJXQ2hQktUQ=;
+        b=B8BA8VwpheGGztYZPrjhaLv4YV7vW8osQGnbKbE07Le0DZWGtF/hqFtUXa4KIMBC3E
+         SZ2qKQRqNWiFUMrARDl1QqFe3LE576+Z8KPTOyW3oqH61Cy6hINzuZbOWb0OG70jD/0V
+         oh/y0eRe18m6YL/WNB6gdVkHA/YVS9GSwQ07DFT25LaAwezRnkJ/VxSNWtrTCB1SHAA1
+         Dq5r5nG+dsX1NOV0/YY6Zy4t6PGJnCIRMum/MfAoFpFR/8ZtbsGyZU+xxjRZPSVEqRCf
+         yCbqOIugopT13R2bCJfqS67nIc6Zbq8MJdxam9Gr3/esHJ3qkya7JVCJARWGWPNXjQrd
+         8Y9w==
+X-Forwarded-Encrypted: i=1; AL+hErG7IAnSYvCtP0HHBQMeLsTM4IVuHIPfc0AdHpJv0+KvTiUYUmWQJwDZobhWxsGvVYk7ZjCxM9lONh1bvmI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcdXTdC4bkt9Q3xQ3YmA6WJSpTLp+mWMUxR/Cu6bYLvshhXxIV
+	EV27FWGbTV6mtO0buoTh1Fj0oq5yGxOLHXrlKyg8l3AXm6oWBV0vRN0o
+X-Gm-Gg: AZFdTZcOpRkaZ04bRR0mCU+xuNdoLpoMK++ITXm0RBv8eiIt7+EtMiMhMjDxBAN4jWX
+	/xWL+zeLg+q8yW/PLKCNpLT+QrUVbUBPukKWf/rjq+MWZ2/OYXo1eooHvBAE8bDCVjPHgyKF3iE
+	ySEHOswmZFKnMoQMi8xu9l8KIuNRnXETplC0TeVohbuvoaylcaN3MZKkekVEichn9IGQAw71IRS
+	jmmgN6fAqWNutYgArJaGIp6mGNo1ukcX/GH9xrOC3ci/cUX8kHJJRDTnWu6/t00/wPaRowL+9a9
+	y7dqpLeS81z3mr/g1SuaCW4wW7EtffCG7h4ytgIWcic7oi1I9jXEYV6gJ7m5BtJ0bbPKBVy7WZT
+	f/KbDr/HwrjCE0WASATTLmZ06xc32r6hFEgk81O1JXM5CxpCr4m3Y1maZVl1G+o/OF56QLd4CoS
+	qEEWPMj7zit4eANzdb2oEpPUZEZtZDJoWrsaUAIuMO3aZqaC5hDEnGHRIomNhwpm1RYWfssivkv
+	OBcUCk7cqPz8tYtLSa9XST4sj8WDRFoGGE8rmJitO4bZ06yz8sZ9rtGaJKwL64c5eupmNpslM0y
+	RHvqRbtNiatGcGIuRUF/KkAgehpmZjYOkvHT3ATsLdRpS9S9DZm1u2y0xGydkUbJLE0CNc8gaDq
+	60vF2z+gMzhlFURmyzurMf1uP4nidJhrcjS+V4yz94yhs8Hixg0tjFzyqxv2HVqj7nTSG5upTIQ
+	CeOT4kEAO85Y8dKpd0DY0ApQFV6kEFrysP697b/FPAjVwOyZ6CvZ7K
+X-Received: by 2002:ac8:5992:0:b0:560:8147:230c with SMTP id d75a77b69052e-5608f42ee03mr260629351cf.4.1798364822121;
+        Sun, 27 Dec 2026 01:47:02 -0800 (PST)
+Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56088dd424fsm144018441cf.3.2026.12.27.01.47.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Dec 2026 01:47:01 -0800 (PST)
+From: Olivier Pinard <olivierpinard92@gmail.com>
+X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
+Message-ID: <43388c5c-6c23-428d-b14d-012fd629c5c6@gmail.com>
+Date: Sun, 27 Dec 2026 04:46:29 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,46 +95,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: [PATCH] rpmsg: qcom_smd: Make the bounce buffer as large as the FIFO
+To: Bjorn Andersson <andersson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, 2026-12-26 at 11:49 +0000, Jiang Tianyou via B4 Relay wrote:
-> From: Jiang Tianyou <jiangtianyou189@gmail.com>
->=20
-> The S2MPB02 companion PMIC shares its I2C address between the
-> regulators and a flash controller. Match it in the Samsung I2C
-> transport and limit accesses to the common register range through
-> LDO_DSCH3. As on S2MPS11 the revision register is at offset zero.
->=20
-> Add a regmap_irq_chip for S2MPB02 in sec-irq.c so that, when
-> interrupts is present in DT, all eight bits of INT1M (0x02) are
-> masked at probe while future child drivers can consume the domain.
-> Cover the documented IRLED_END source (bit 5) and group the seven
-> undocumented bits under an explicit 8-bit _UNUSED mask matching the
-> S2MPG10/S2MPG11 convention. INT1 (0x01) is clear-on-read in
-> Samsung's vendor driver, so omit ack_base, set .init_ack_masked =3D true
-> to perform an initial status read during probe, mark INT1 precious,
-> and keep INT1M non-volatile under REGCACHE_FLAT_S so incidental reads
-> do not clear pending status or trigger zero-initialized cache warnings.
-> When interrupts is absent in DT, sec_irq_init() still returns NULL.
->=20
-> Define the register offsets, regulator bitfield masks and regulator
-> IDs shared with the regulator driver in
-> include/linux/mfd/samsung/s2mpb02.h.
->=20
-> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
-> ---
-> =C2=A0drivers/mfd/Kconfig=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 2 +-
-> =C2=A0drivers/mfd/sec-common.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 8 +++++
-> =C2=A0drivers/mfd/sec-i2c.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 32 ++++++++++++++++++
-> =C2=A0drivers/mfd/sec-irq.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 20 ++++++++++++
-> =C2=A0include/linux/mfd/samsung/core.h=C2=A0=C2=A0=C2=A0 |=C2=A0 1 +
-> =C2=A0include/linux/mfd/samsung/irq.h=C2=A0=C2=A0=C2=A0=C2=A0 | 12 ++++++=
-+
-> =C2=A0include/linux/mfd/samsung/s2mpb02.h | 65 ++++++++++++++++++++++++++=
-+++++++++++
-> =C2=A07 files changed, 139 insertions(+), 1 deletion(-)
+A packet that wraps around the end of the rx FIFO is copied into the
+bounce buffer as a whole, but that buffer is never larger than 4 KiB. A
+wrapped packet of more than 4 KiB is written past its end.
 
-Reviewed-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+Such packets exist: the modem of the Moto G6 Play (MSM8920) sends them on
+its DIAG channel, which has an 8 KiB FIFO.
+
+A packet is only copied once all of it is in the FIFO, so it is always
+smaller than the FIFO. Allocate that much.
+
+The bug was found and fixed with the help of Claude, an AI assistant.
+
+Fixes: 53e2822e56c7 ("rpmsg: Introduce Qualcomm SMD backend")
+Cc: stable@vger.kernel.org
+Signed-off-by: Olivier Pinard <OlivierPinard92@gmail.com>
+---
+Tested on a Moto G6 Play (MSM8920), on 7.3-rc6 with this change and two
+temporary prints. With DIAG streaming, the modem sent a 5106 byte packet
+that wrapped in an 8192 byte FIFO, 1010 bytes more than the old buffer
+could hold. It was received, and DIAG kept streaming. Wi-Fi, Bluetooth and
+the audio and modem channels came up as before. I haven't captured a crash
+or a KASAN report from the old code.
+
+qcom_smd.c is the same in 7.3-rc6, mainline and rpmsg-next. On mainline
+this is build-tested only (arm64, W=1).
+
+I found two equivalent changes after writing this one. Neither seems to
+have been posted here:
+- Qualcomm's downstream kernels have "rpmsg: qcom_smd: increase bounce
+  buffer size" by Arun Kumar Neelakantam.
+- akbar_npj fixed it for OpenWrt on msm8916, after slub_debug showed about
+  2 KiB of DIAG data written past the buffer:
+  https://github.com/akbar-npj/msm8916-openwrt/commit/cc334b193766
+
+Claude (claude-opus-5-6) found the bug while debugging the modem of this
+phone for me. It wrote the change and the message, and ran the build and
+the phone test. An earlier version grew the buffer in the interrupt
+handler. A review with the Sashiko prompts suggested this simpler one.
+
+ drivers/rpmsg/qcom_smd.c | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/rpmsg/qcom_smd.c b/drivers/rpmsg/qcom_smd.c
+index 7dbe1c6ef..78673fa26 100644
+--- a/drivers/rpmsg/qcom_smd.c
++++ b/drivers/rpmsg/qcom_smd.c
+@@ -816,14 +816,10 @@ static int qcom_smd_channel_open(struct qcom_smd_channel *channel,
+ 				 rpmsg_rx_cb_t cb)
+ {
+ 	struct qcom_smd_edge *edge = channel->edge;
+-	size_t bb_size;
+ 	int ret;
+ 
+-	/*
+-	 * Packets are maximum 4k, but reduce if the fifo is smaller
+-	 */
+-	bb_size = min(channel->fifo_size, SZ_4K);
+-	channel->bounce_buffer = kmalloc(bb_size, GFP_KERNEL);
++	/* A packet is only copied out once all of it is in the fifo */
++	channel->bounce_buffer = kmalloc(channel->fifo_size, GFP_KERNEL);
+ 	if (!channel->bounce_buffer)
+ 		return -ENOMEM;
+ 
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.98.0
+
