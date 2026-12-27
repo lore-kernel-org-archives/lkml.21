@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798352319;
-	b=byaHEGjaZSABZQ/ZWQFjUDykmQiMh61W0f5tTp75Kh2UEwQTfjFua9zMy1vlkyafvlJN
-	 zr9Koq7QeL8UqO93X3hp0WXmrY9OO71RxNZI8k3KEgPJv2S/JWeRLxDouEZF7uPT5KSkZ
-	 VOV4Lz4n+mckMisxX4pXPCcClDzQa923KIfBLUDloSuENs40AVLyM+QQiQ4SguTAZuC7M
-	 p9eOSCIUIBam5FzT4R4vuOsMgEk7UIirouAP/qNaWf0teQnQ7ZbNJR6Qah2qYaC1YpnFU
-	 Cb8rRXVnYI3GwrrGcdivXHVQSVhKH2lIKt3fmuXyCzSBu6RHrjHZGf2IwjNSpPIT94w==
+	t=1798352324;
+	b=dOVeDp3uItlKXRrjnW36h+yzhNEHx+bGVn2BlV2eA6uKHua7j9EFsC7KDYWBm+3hUfJC
+	 3/fSedYknMK8L4aCSUtARwQer3LgiZyotAso87krW+KTNh1lqRDsDDcOv/jR2+JIghb/h
+	 farTOoRCsRIOaQb8Q9rTozyGNMk3VV4y2VdWtsucR6e3rgXq82ygfzACSnxzbFuK268e8
+	 ePYG7H4DxiDu9iRgNb4Mh9Bp4kQSbVPtfVeY/g1KDSZxIsCAxEH1f323mBIy8e6t5DISu
+	 1Tzps8W5ygndCVsW6KaOLrWmHy8PzXOdcsBODh+LKnhX5pHQJQYD8UJkq77tIDaIQfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798352319;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798352324;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jZRwJx6oFWMX7NlZLBwucj52/Fw7lBoNELm4LdAfy/I=;
-	b=POegDYBNWP3TQGIqGPSWjJ27dw7n8g11Mnj6dXo6h9UGCyBwG1lOCz/6ZoUMJ54P3Sh6
-	 nidP7xp5IRvlhrYlBKQW8DNBwvQxYpASfypZxyEM0DoY8Pr/4nVIJB66m7DFfOEGKhI0u
-	 U2tUh0hyaJO90Te7Eb2uWfKID1u+qIfrfe75aMhMsAdh0UnsfChZwDpkexHGIUpq8A083
-	 YxPCACMUvhGMZIFZNIxlvfSLMhThofE9tl5YkDbGgX6Gm4vd8wRK9TxAF5YVx/PYmlVfE
-	 sN6TeExn8VEaJ3+HF3PoW9eJKZIi4MJu6wFHbPMLmSYq28mf6QAmY49+erUh5OJmBxg==
+	bh=P5qvJquk115JlMN6xOKppA1U06mOqtDRhpa75unagWU=;
+	b=sQLHziWVxzOGlO3Nx93DwtsvATx03dKXSROnJLowkz7tYjNWUrl+S/IdfOnTZfJlwloR
+	 8zBZQZnWaHJdQ3UelZGt2AtYm7URMFDlKSy3nd2azdLSW++/WY/wvBvshupr4WziAW7Sr
+	 SsMghu01RsZsEc4vVbOPRjv6Mb9tTI6zD0bh0W5uJIoDKamdhboFv8TetXTkiSBAueeaI
+	 WIy1QsO2W86iGva85Bk+chsb/ejskaHKRHH5IW3CKpX+vuuTQedo2vO5U8Gi35V34XOQx
+	 oBhdV2tATRfpgbgUZKij4y/4KdeVFvMGv7Nifdm/Hve1la0/k1aF+VK99jhOXxq2qyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y6uhivT+;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQ3Bofbp;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4E5606A320
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:18:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE4E5606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91433606A320
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91433606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y6uhivT+
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bb815fec7bso1885928a91.2
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:18:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQ3Bofbp
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso30464515ad.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:18:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798352318; x=1798957118; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798352324; x=1798957124; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=jZRwJx6oFWMX7NlZLBwucj52/Fw7lBoNELm4LdAfy/I=;
-        b=Y6uhivT+ksqySrqAPseq+uvtqcERmpQ0EvavjKUfDwJjwdolx5++QLQPnhCWd3kgLS
-         juRui02MJsO46GQ3HWtSafaIRY2cPCwFpdSG7CCfFK2nXKGbWTMinwsS45spVSiAiIsX
-         lDMG4CiBAeZYO1stC+kWvdWIxtNR75ECo3vjnRErCy5WYoEYl+vk0CStp5nDUkcJX2rg
-         vBoEGNe7o5lX7Q3hnYu7ALs/4J35K5fejx0QHgpPbNc7iMMAXXWaUfUEDVMooR9LQ2nB
-         KNhKus9ewuWjimT3YsBFRwwf10M5X46T7MTh/U2SykCAzYbQkObrRFY7znhZ6kSfYMZ5
-         6CBA==
+        bh=P5qvJquk115JlMN6xOKppA1U06mOqtDRhpa75unagWU=;
+        b=vQ3Bofbp5q4DrPlP3qjXF1dPeb0q6fi4gNiuwDCZ/kt1GY7kkV/Hbk1Pzo770xcvt1
+         DPtJ/g2tWhmiWSpTWamrz+KVurBUuUYl5rRsV4Cg9MRhwQhE8LyuCcmlZphoC1Yy/zfr
+         1FIqpQMa6PA4pMxHDJsUPxQfHPKOHs5MCf4hymXeQX741T5ymTX/fGJHciS3YBzujTV4
+         JvIemeBczMIc/HM/h9zTOc+N6rMgi0mVzqcceH5+ZlKhhsBhYWka5G9mR9Qh5bP/dhkb
+         6Qdgno7JX/uoFqB+Ia1ABLlL37Mmt8AVe69GGdW/7+t+4jSxycLTezja/qsUP/4UOrs9
+         xfUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798352318; x=1798957118;
+        d=1e100.net; s=20260707; t=1798352324; x=1798957124;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jZRwJx6oFWMX7NlZLBwucj52/Fw7lBoNELm4LdAfy/I=;
-        b=tO/i7+Ql70MMCHhq/XB6ng4jQ+zwv1MVCo4VO1oT3i3gSgwkH8srIcN5LzkIXv6tEL
-         W1IHF/ixvWasSg0LIkfr3eSxC4g1MQRPX27vh6m8y7ixy+KqB/AFR0r8Z0onRCIjQfiC
-         2DOv5/6MDPtClLjZ59vjI1FxG8wlEYijJC86ZlaGfSnVnk8lxfVXFrqaEgRrXSOuw363
-         9XDclAjTJldUdyFICSla+EjFfQpwte7/0qOdvm2ddCw4kJ0n1HJs35pWv1MFXLkSKkr/
-         5PBFCT3g9VVpbQ6hfeahOODkZrcN3QVeZf8PPtZQzosgpe9wtGUYeWDhYsyq4A9xylAG
-         TaFw==
-X-Forwarded-Encrypted: i=1; AL+hErEO3fp0XDLX9VYLirZY1HITILlRGRtLeYTxoXFvCctYHfrBIn1ZCIyi8UplkCaCvW/Xk0ZgQrPqYuGHgGo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/k22cxPCB6o4TKxbt4jEw6jhOvr6rGrU3W0DYbW69aOc1cgBl
-	ls3IaJ7hbaSd54ck+1/KiQuMNbDplYpOPq+6lKCLSFD2P/QMkdRT1BWDfpLrSrP/
-X-Gm-Gg: AZFdTZcanM94iK+W/X/2o2RIcTO93GEQzCVr8/uwdDP2o4ZWFqPXGSaxzqf3oF8+XBN
-	AXwzwyeqbpCt5Zq23cx/HJBPJaFqQJNNXlwZVwZbaVqpk4gZNrxp6lCa0yIjEwo8hcdzaQFJr0Z
-	Cjsys2tCnLeOVHaad2KLkPaKB+kyHiPKMyP3UdD434KAt1iuKUF5tjURT2DzkQMACtYd8Z6pivd
-	BNJYG5MNLBgwg6XD1J82Z7/ePzmY1fk0+8xaGCnCDv9pnTSitybE/0krazuKbr2mZuT94sJdp1V
-	XhEwPowfrnmR1YPlGj/a6V2H0lX12CbpwZiypqe0Qf82LQByHydIkpwr8LKOOLv/madx6kvbGRg
-	39CZIg64w8rhSL+PXTh/erGjXDgWp/bLu9JPWVlaBWgP0rMZSZvZM/JzaR58CMMDLpyoecWS7f3
-	w9RFRHHavYDslmrPH/79KoGmVnoEqdMIvAIqZYqqfMUPv3bWBjJXjXrDHQSSHE2RdiWzQgOrk4t
-	Cci+aOoTq+wI2VA8AcdzMpjnpnO102tcs6dUaldphV+2CHRzwQ347guq6h2I7CKu34Q1eRpzLM7
-	BIeh+TC6becN8e+kgvV98/lI2IBe7QGnqWC0wHiSSqj1e6rFB3/z4JfvsG28IuE=
-X-Received: by 2002:a17:90b:3d8a:b0:3bc:2e3c:b7e3 with SMTP id 98e67ed59e1d1-3bc2e3cb8a3mr5333116a91.56.1798352317890;
-        Sat, 26 Dec 2026 22:18:37 -0800 (PST)
+        bh=P5qvJquk115JlMN6xOKppA1U06mOqtDRhpa75unagWU=;
+        b=sl/OUYNUYSUyuICL7xdU08Kz3FXEE935aoH7R5rG/zxprFeK95wydjrTGwIxM+aGiY
+         67kL+gOQq1qwuQXdO+8h+TIQecQpKTrUO/aSqB31rXi4M8Yqxyl2lX+RAmpFhuoHf8Dj
+         6OAg3sTqYTeSgC5tF9IqRuhAUWmfbIwC4jcQehHpHqrq0b60mIZPnf3Dz628eKnNAZvA
+         MXmY5PXwW/8xX6H6q+DZvCXxNBH77N42Jx9O9uiGq/WGXEm/IcMzpJl53FIypiibhf8x
+         G93do4Oi6SkBJ4R1zaevpAK4/JP3XIWRu3piUOBLmvlDrYshm0nXHGwo9GZwZPLkZqPJ
+         Fstg==
+X-Forwarded-Encrypted: i=1; AL+hErF3YzSpq4+AHn4GULw5+QLCP1+Np3ZHXkw/0J1zb3o8PJMrkhgt7XO6qeSdCvFVCsqWdcMiT3xpA1Og/yg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGi/F8Y9o3aQts8B2r5BTpl0Jpw7dcS+5XJ19Zs8mlANgYRF4O0
+	Vm9HIgVZa3p4KnDrUmHf0iNnSzPbm19o0rfdKAkqTc+b/DQDb/k/6qgL
+X-Gm-Gg: AZFdTZd4GIAywrepGtfl7MjF0D23sPsTX6uDfj5kjPpKrvDG5ylLKWDplHiVVFHHViU
+	KsLOae1OMoxcA+dfvuzarBDIvGIHfGYHA3nZY/mJ1MszzUiyTJNa8X/wRD5Z2T6iHFGDIJy0tIz
+	7TekF5S3Z5ETBHqtl1nvOM85LGLGHmfENdxEFoUCSX1KmmS9pQNivHTO7JbQtV3eCnLfMu3f8QL
+	rR15qVxoXoqRrKONeJ/uKaJ7tKMm9Ef0tTxsK3//dMTzg/62lP+O52pTj2RimfiJjhxaiEjBGn7
+	0cgoDOQGRiPDtu6HIN4l+REWap/uulr/Hh/DPjah4sXNqUKFeqR0lFBEAoAzE1JwXfGz2h3yTTl
+	Z5Rgl3+y8JN5bfodcbqrFaFlLCtIAfR3H53Tj5ZSXzKBw/2looKaaRnW2WYs6fL0tHbj9IMGfmJ
+	TA4+jGJKauWCesIFGi0JR6p3q1VPjVT7SKP4KvoZCWqsgiOV98YyOA+KZKOfhVTPTuXVxm0psqY
+	6xq/q8cPx5SAtxdAARIyDemsvkqaY+c831aG5wHF3EV4H93AYptC2FSVUjmzMpLS3kn7RPlRuWX
+	58iE/3tCbrEBpyB2y/NCq4GZl61lURkTDDvWHUkKL7BeEfBYlLljqB54/tOFMog=
+X-Received: by 2002:a17:902:fc85:b0:2f7:26e7:d303 with SMTP id d9443c01a7336-2f7722fe83emr154827565ad.30.1798352323795;
+        Sat, 26 Dec 2026 22:18:43 -0800 (PST)
 Received: from [127.0.1.1] ([180.154.13.193])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba839b713sm17555572a91.4.2026.12.26.22.18.36
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm158623775ad.60.2026.12.26.22.18.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 22:18:37 -0800 (PST)
+        Sat, 26 Dec 2026 22:18:43 -0800 (PST)
 From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
 To: linux-trace-kernel@vger.kernel.org
 Cc: Steven Rostedt <rostedt@goodmis.org>, Tomas Glozar <tglozar@redhat.com>, linux-kernel@vger.kernel.org
-Subject: [PATCH v7 2/3] rtla/tests: Test the -d/--duration option
+Subject: [PATCH v7 3/3] rtla/tests: Test cleanup on SIGINT and SIGTERM
 Date: Sun, 27 Dec 2026 14:18:00 +0800
-Message-ID: <e260b2a97dbb068a23c116734ed2fcfe6ab86d49.1798352280.git.chaosheng.qu.linux@gmail.com>
+Message-ID: <3cc5e70cc579e66211712c264dd51c154c1b1bfc.1798352280.git.chaosheng.qu.linux@gmail.com>
 In-Reply-To: <cover.1798352280.git.chaosheng.qu.linux@gmail.com>
 References: <cover.1798352280.git.chaosheng.qu.linux@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -99,73 +99,78 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Add an explicit runtime test for -d/--duration to osnoise, timerlat and
-hwnoise.  The test timeout is 10s for a 2s run, so a run that fails to
-stop on its own fails instead of waiting for the usual two minute test
-timeout.  Combined with the cleanup check in check(), these tests also
-verify that the duration exit path removes the tracefs instances.
+timeout sends SIGTERM by default, which rtla now handles through its
+cleanup path.  Add tests to osnoise and timerlat that run the top tool
+without a duration and let a 10 second timeout stop it.  Both the SIGTERM
+and SIGINT cases use set_timeout_signal(), which passes the signal to
+timeout.
+
+Pass --preserve-status and expect exit code 0, and check for timeout's
+"sending signal" line.  Without --preserve-status, timeout reports 124
+for any exit after the signal, so an rtla that failed to shut down
+cleanly would still pass.  In timerlat.t the tests are inside the
+BPF/tracefs loop, so both modes are covered.
 
 Signed-off-by: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
 ---
- tools/tracing/rtla/tests/hwnoise.t  | 7 +++++++
- tools/tracing/rtla/tests/osnoise.t  | 7 +++++++
- tools/tracing/rtla/tests/timerlat.t | 7 +++++++
- 3 files changed, 21 insertions(+)
+ tools/tracing/rtla/tests/engine.sh  | 4 ++++
+ tools/tracing/rtla/tests/osnoise.t  | 9 +++++++++
+ tools/tracing/rtla/tests/timerlat.t | 9 +++++++++
+ 3 files changed, 22 insertions(+)
 
-diff --git a/tools/tracing/rtla/tests/hwnoise.t b/tools/tracing/rtla/tests/hwnoise.t
-index b53d8d440fc5..21eae115e8fe 100644
---- a/tools/tracing/rtla/tests/hwnoise.t
-+++ b/tools/tracing/rtla/tests/hwnoise.t
-@@ -7,6 +7,13 @@ set_timeout 2m
+diff --git a/tools/tracing/rtla/tests/engine.sh b/tools/tracing/rtla/tests/engine.sh
+index 1cbc7b9f0388..688dddbf810f 100644
+--- a/tools/tracing/rtla/tests/engine.sh
++++ b/tools/tracing/rtla/tests/engine.sh
+@@ -179,6 +179,10 @@ set_timeout() {
+ 	TIMEOUT="timeout -v -k 15s $1"
+ }
  
- check "verify help page" \
- 	"hwnoise --help" 129 "Usage: rtla hwnoise"
++set_timeout_signal() {
++	TIMEOUT="timeout -v --preserve-status -k 15s -s $2 $1"
++}
 +
-+# Duration tests
-+set_timeout 10s
-+check "verify the -d/--duration param" \
-+	"hwnoise -q -c 0 -d 2s" 0
-+set_timeout 2m
-+
- check "detect noise higher than one microsecond" \
- 	"hwnoise -c 0 -T 1 -d 5s -q" 0
- check "set the automatic trace mode" \
+ unset_timeout() {
+ 	unset TIMEOUT
+ }
 diff --git a/tools/tracing/rtla/tests/osnoise.t b/tools/tracing/rtla/tests/osnoise.t
-index d196e72c9b24..c7ac5b0a952f 100644
+index c7ac5b0a952f..56a576a672d7 100644
 --- a/tools/tracing/rtla/tests/osnoise.t
 +++ b/tools/tracing/rtla/tests/osnoise.t
-@@ -9,6 +9,13 @@ check "verify help page" \
- 	"osnoise --help" 129 "osnoise version"
- check_top_hist "verify help page" \
- 	"osnoise TOOL --help" 129 "rtla osnoise"
-+
-+# Duration tests
-+set_timeout 10s
-+check_top_q_hist "verify the -d/--duration param" \
-+	"osnoise TOOL -c 0 -d 2s" 0
+@@ -112,4 +112,13 @@ check_top_hist "with trace output at end" \
+ check_top_q_hist "action with no threshold" \
+ 	"osnoise TOOL -d 1s --on-threshold shell,command='echo BAD'" 0 "" "BAD"
+ 
++# Signal cleanup tests
++set_timeout_signal 10s TERM
++check "cleanup on SIGTERM" \
++	"osnoise top -q -c 0" 0 "sending signal TERM"
++set_timeout_signal 10s INT
++check "cleanup on SIGINT" \
++	"osnoise top -q -c 0" 0 "sending signal INT"
 +set_timeout 2m
 +
- check_top_q_hist "verify the --stop/-s param" \
- 	"osnoise TOOL -s 30 -T 1" 2 "osnoise hit stop tracing"
- check_top_q_hist "verify the --trace param" \
+ test_end
 diff --git a/tools/tracing/rtla/tests/timerlat.t b/tools/tracing/rtla/tests/timerlat.t
-index 34f59dc1336a..fe53950ca58a 100644
+index fe53950ca58a..de352381d57d 100644
 --- a/tools/tracing/rtla/tests/timerlat.t
 +++ b/tools/tracing/rtla/tests/timerlat.t
-@@ -24,6 +24,13 @@ check "verify help page" \
- 	"timerlat --help" 129 "timerlat version"
- check_top_hist "verify help page" \
- 	"timerlat TOOL --help" 129 "rtla timerlat"
+@@ -166,6 +166,15 @@ else
+ 		"timerlat TOOL -T 2 --bpf-action $testdir/bpf/bpf_action_map.o" \
+ 		1 "BPF actions are not supported in tracefs-only mode"
+ fi
 +
-+# Duration tests
-+set_timeout 10s
-+check_top_q_hist "verify the -d/--duration param" \
-+	"timerlat TOOL -c 0 -d 2s" 0
++# Signal cleanup tests
++set_timeout_signal 10s TERM
++check "cleanup on SIGTERM" \
++	"timerlat top -q -c 0" 0 "sending signal TERM"
++set_timeout_signal 10s INT
++check "cleanup on SIGINT" \
++	"timerlat top -q -c 0" 0 "sending signal INT"
 +set_timeout 2m
-+
- check_top_hist "verify -s/--stack" \
- 	"timerlat TOOL -s 3 -T 10 -t" 2 "Blocking thread stack trace"
- check_top_hist "test in nanoseconds" \
+ done
+ 
+ test_end
 -- 
 2.43.0
 
