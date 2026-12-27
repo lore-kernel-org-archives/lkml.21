@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798376082;
-	b=nAPThH0NZoZtjVXK6u/D7eW3eQgoG45wWPsXocUtaqKZBhb/y9z+S37p0jW4TDxJru1/
-	 Ai9+Xb7l1iFWzzWwnF+7ALZuyBe2OuQT4fjpfYS+GhhxPKhRlVFqtJq/e3pgppFe9Oeld
-	 9l9JuxddZld3qMzwVWnBcPpV4semnySxoCIaK1k2RkF/zRmYuwefuk1MdjmN5KXszwJDM
-	 jYfw9BhVLpiQuFjjBPSxfFpCxMGi9L2t5Ogc3a7WotnwmuvHDArJNxa+223h49Ot2rRDL
-	 lVJ1D2gC0JgmcNUXEQ3QEdJo81Z/zcAaizRYHhohkjZNjR4VK/EatwnnkCH5ulQDjdw==
+	t=1798376094;
+	b=Y8gTCzxidUK6HSFmpeCspjkJuOGKS23PBALRL4vM2cNzI3/oCrdbeO/WNfo1Zihug4uo
+	 Jx60u8R/g3znrtw3s3xfceZayZDfsZbyX+jBniD2PEhzDR6d2Ms3PxGo+jHEIKP2THTb3
+	 0qKEfUFHEi+anHNDWOQ+gVLNZv+8sHswksfacVOpx31l0i0pTykke3lWdalYBWQcQSd+B
+	 7Qvf9TquIrfRMHP6Rfxe/MF2Yu+V4B4qG3cayfzK4adqySu9ph0jZPrgtYTSpA9l8dYNc
+	 /GrP1qorAAhQDf+YHjjvi4cP750XVjfRZNFIM8XaBVwtCqOEoWo5T/2XieInyMluZpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798376082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798376094;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ld5WiVgUbpEOLTHRAyWt8/gjqN97oAEj8s9DTk2AHdA=;
-	b=A9eH5kNJ6NafFS5+/alVtNXOQRwn+/GSqlfP2eDkz/5V1tx51UvHXyChh9iriaBLSB51
-	 UVDgaVQLxG24D5qh/k4II9DmyZ45y6ufHTOeyxYu7QOwxPfqNwJ38607+SAXH//0vioIt
-	 PZQQXzqg4YDhY6q8/zN30ub7ajTix0xOMvUsntPdodaKlRe7Dm/PYkw3FB2Vp8lELvHGR
-	 xcTI8hL4M7p/E41HUi1LlykKoDUSn2q4G8OJAjOArOlINiqhtg8AOiBQ+9Aw1/Plnbb3f
-	 wFmhET38EiK0rdAZfM60Ir1Ro5hvtmjOuhFmAjHve6+A/xtSLFDxPjyXt0dQkMd/N7w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TUULe9Unzg5H83+4R+8dI3lIkJO6z6tKmRT2IsopbEw=;
+	b=loKVBBa23cezPHWb058bh2MS3fcO67D3BcrpE/MqJCR+u7qxiyiWKu40SMQ51iwMKtDM
+	 5xowZi3AdpIETIDlUJvq826tiyND6o5af1h9t4eYjYbpV5ptWKsKcMrJj0IkFvgOEbSrD
+	 q4OJIzT5f6KxoRWAIbRbfHxXB7ziwis5gLShyidzcRg5hIGe7Hc9lnY92V02H6h+Ff/7L
+	 MrF1sbYPGvVH4hlugdDyptKI1YwiwPse+SeOgfCT7fAhA4Z89pJJv3ipAtrZ4pXJnii6T
+	 dgAvf5IbePNT6xtvFfGtYGMXnfMsBMDRDo16X3W0G0Q1Ci+QEgnRp5ViPpRARnLMRvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Diy8JUaT;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMhf5Bwe;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B36C9606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:54:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B36C9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0996F606A323
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:54:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0996F606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Diy8JUaT
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa699ce1cso7679975eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 04:54:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMhf5Bwe
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38acbc73b74so4538135eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 04:54:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798376081; x=1798980881; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ld5WiVgUbpEOLTHRAyWt8/gjqN97oAEj8s9DTk2AHdA=;
-        b=Diy8JUaT9DdGP/n92bFLFs9Ad6vSnAR5k2TUPfttSrdzSynA76csK+qaGA/33piJ9r
-         v8iW3Bhd5FwLJfWhtvmE8suSNbArQnoqrKW36mfS0OclqaKB3cm2NcqfEHkWRpPGhsz+
-         Z9jAiZB0SPHK+8ihpc2r7RcKVXmaOYqocOAusZ01YCDkiOsMvm7xeQPXPbFZZHihS/9a
-         Zmq7kDuWD9pmhX0OruLsqzH60E32eCze6aV4pul/UCYp56g0z5ERVXx/UX8hXSDDvuQz
-         E8BEXyADanxAMS/nAv++PeA/5Rs0Klwek0oembWJTJUYkiVOVN2egMGKd6Pn+O26I6Th
-         3FBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798376081; x=1798980881;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798376093; x=1798980893; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ld5WiVgUbpEOLTHRAyWt8/gjqN97oAEj8s9DTk2AHdA=;
-        b=eX7fLu9lWP50wmU9NpeW62LTq2RoE2+xQ3JBCwOb8TxTNqw+bVNKycfLAvRO2nVmwV
-         IKH2kmk/OLBzPdPmk8tEq/I9YIBST9QrjsuAy4+gCHDvlyPDc4vMGcmzCmAbb85g4eNN
-         +soLtRhB9XI8cfLqAStqGW+AQv6Y0J977A4NSkwIg5HKKFIiaITVqopMKj6feHYUPc3a
-         6em7bR+BnHF92soRzvMVaPqb2QEFe3KzT7jO/QDmxq2fG5WneaWEz9Fe6qOn/SoIIKkw
-         r9VBIz9JgfyCy7B5YUsYUYWJHpqiXonSOmMeB7KNuU+6IyGYEVvimBk+Wi44ECKY/XAr
-         82rg==
-X-Forwarded-Encrypted: i=1; AL+hErHHtFBvgy8Ra4DecY6Jr+/AnEXLkvfzcpmBtrNSV9MlKWWsVooGbvIO8VhM+J06UXUqjLRmZIyF5Ef1xkY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG++Kto96nbiAoD9W3uvcV9ZDHcPfSZ55Yv8QHrOuUrnBJquaOA
-	hwUV3QIoZ6bNGeeePo7ZhLSpyb2G/hWOwGs5KOUihYKmRrVtIqVuqOTP
-X-Gm-Gg: AZFdTZcCs84Qq0X1rF2XawGGuSS1Y8X07qZ/rBsrmB8jcVNUvHmH8up4HQN1GktgSHI
-	3TJiIiub5Qbw21YKgrW9I86leXezn+fEVReKp0Dko3XHfJ/bJaFZIkKfCPh1Z/ez6Ol1Z2qjLEv
-	G+aHbV4cZsYl0ii4GoVY+edNmJ4ZoCCUcV6fGWTYO2JL1W1K37deMzDLmTA4dIk5umD+w9z1CEX
-	kaNsF8qJWSKm2qsdNSKKMPkmh8Uk5chuLHglhbqXpYpFbYjBLboRaF65rAdZAlu2o3IKAUfjdGj
-	kzDf7V5UfDNLAGvdb51NUvycpQngDTSJydNr7IvDaZHJyuzNKuF4MA5si9KfaqYQYJPWtkgJYfW
-	GGiqW6cmrXuqQTZNVfAP4fcBuc19qmvzEerVcStJ2BOIgStV7E3eRcw/Noy5awVtUjtFBJN6Jj9
-	2y0sdRGNuyzhtkZ6CqQhpe2CdkjVW3r3lLPrF0MoRxqNxeBq3z2SnQT7cz5rOzRzf1+vB40LKut
-	eA3xBozj2/a15aZIcOn5DQWqNlF2KbkcZIExK1tovhG0V65lQtwsB/5HetrlcwQhOiRAMQuvcGo
-	c0cbzdmr74VaAml4ILMXsFfXMmzV7OPkEo3h5KqhblqauVDZQ/v7A8sUJ4o4UccfZmSwYgCthMG
-	K58uRTqEC9to40Ac0RVPjm31jMASdYcCurcq8P/pg8+8dr/zi615O7VYGqbfo+q5blbtQxRMCF0
-	a6/36kJlqQRbiWfZJdVC2D39ob2TWu6Pc=
-X-Received: by 2002:a05:693c:41cb:20b0:38d:2963:b845 with SMTP id 5a478bee46e88-38d2963bdafmr8295158eec.31.1798376080535;
-        Sun, 27 Dec 2026 04:54:40 -0800 (PST)
+        bh=TUULe9Unzg5H83+4R+8dI3lIkJO6z6tKmRT2IsopbEw=;
+        b=FMhf5BweAg8UAW2U3iOzJaHKV2mn2X02fDY6IeFSauIyL7IYpdGZ4cX+Xb9LuYsqec
+         Q2U1N3IybVfZvFv3aa+F/PCBWVZiIEI6EPliC5C62nIM+U6GZScpSW60ZD2LRAEIZuCZ
+         bUfALYiEAkXE1zV4Jp0Kq6oaATTYoCXGNF1/gOCumggEhqDLinCxVxQh/dcjIeEM8VsA
+         6IbE2k9ZCNpogiEDJL0pHtVl0TrI1tSgWEcsltbfiNmA5MQzRvoC0H5U6VB+OSWgWwkA
+         pxpAJGHDGGK7MYiE86v1nvStlLUF2B1IJaGce05yKLs1iPSsuN3QgUsJNsaS4DeeeydG
+         kKXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798376093; x=1798980893;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TUULe9Unzg5H83+4R+8dI3lIkJO6z6tKmRT2IsopbEw=;
+        b=G8mrZcln54+9ei+LWMejO/oJeCEf5Zmxtl6RXaJPi9gTqbca7FnS3jxP6u63LlfD1r
+         vQmSVVh4x72VWn42rYxB4eeVOrb6jlJ0bAgk2/BJEgHsgdKrkykvXNlKRfe6feghUvM1
+         WWHSwm5jYrdkyD0GyOvgpPu6b05CtWMhToGag6fuEfc058wrzJAPZkRs1hjZDA+33+G4
+         85ExeV/3nEbDNouPTNy8nGBFK/T3yMNEmhIGZOsW5cuWdlI0lc+lLxa9sNJS63cZn+ww
+         JNmHAMIIKA4oSLyisd4RV4IPj05DrLzNZ0hkUwbluNfYXC9GHOV49H1Sy6AObEroUeE6
+         BHaA==
+X-Forwarded-Encrypted: i=1; AL+hErGoyvN14XMJZNGHL9eVaxstNmAbbizVMJV22L7eXJHWDQBG3agMtb/ZJ07mitoM47/pf7t5awPMJF+H3bY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHceIeZKGt8rqJdRyiVxmDUjDLjYWqsCBwQkkrFHfpWTSPOPFne
+	TPNz8OwIXx0olXdePH+MfsqWbRi3ZBXQ9LSBTWBv6vc7HmGuSC2zbSzL
+X-Gm-Gg: AZFdTZcONjvcn+OCbuiKL3uoRP4pdkzZiw8B1eSOxCB1+SXozb9OkYv2JrN69UVX8U3
+	lfzidcxIcWcf1XgA8SzI4eEKXVfdDf3OLhM6goAEEiKwNPfA6QatcYVqtmlJmfshbIAqewhbEaC
+	RfEXqzCIgZhbQsZHx0qRrzfptr0uZqVJgms1eqG7KPs3hkYSBuQtaJqIvrHTZ/Qt1afyYRWEtK8
+	mJNvfO59AhvQggNAoM59M0q0DYj5NbNpdf2IwYvCE0/uorhPN1liaf+yDCa66QDrieWFLPYNW4/
+	YtPNt2r/bLx7qz7RNRFQu/MLoTGziyRuvoDwtI/qiGJ+8rzNlCangpkX8DZF/NdeH3cpKAzDkoV
+	V54UgBFxfVCWHZrYSt4aw8WF82egGAV+M5dWKNg5niyfavQK2Jm5CuM0E9WwtPBgu3HY3emMwgr
+	PIquPRCxxljOniQSbjguUgYCVtwC/aDdpCt5sxIX3nbbFyrWzWYieAXL9TtfnvqiFmvTdDWHlAy
+	nEdr2AmOFxdvKiTmEWS7HCkUzPtpTVFE3quN0lJmPYt0ErYqhM1t9pGK80HaWbO3aRoqb4FkJGT
+	RdYNKiHc8kq5Vl1KiuxDQskOUuFycOB0QIuf2EVFmpWhJoJHj7NWyK1Bky4v9N5WivKXzRKJOKl
+	hVIBjdcD6LMcZdwiolnbsjdwiIT0+HL1YuH4JZOxrDgiJqdssW+myDR+AwkhxUcygwT+5tMGZz9
+	kGvNm6l9yYRA==
+X-Received: by 2002:a05:7300:5b83:b0:386:9ff1:7f7d with SMTP id 5a478bee46e88-38b278ae184mr26821092eec.4.1798376093100;
+        Sun, 27 Dec 2026 04:54:53 -0800 (PST)
 Received: from rahuls-x2elite ([117.250.205.36])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm26284273eec.13.2026.12.27.04.54.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm26284273eec.13.2026.12.27.04.54.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 04:54:40 -0800 (PST)
+        Sun, 27 Dec 2026 04:54:52 -0800 (PST)
 From: Rahul Pon <theflyingrahul@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>
@@ -98,10 +99,12 @@ Cc: Abel Vesa <abelvesa@kernel.org>,
 	devicetree@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/4] arm64: dts: qcom: Add HP OmniBook 5 16
-Date: Sun, 27 Dec 2026 18:24:28 +0530
-Message-ID: <20261227125433.396-1-theflyingrahul@gmail.com>
+Subject: [PATCH 2/4] firmware: qcom: scm: Allow QSEECOM on HP OmniBook 5 16
+Date: Sun, 27 Dec 2026 18:24:30 +0530
+Message-ID: <20261227125433.396-3-theflyingrahul@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
+In-Reply-To: <20261227125433.396-1-theflyingrahul@gmail.com>
+References: <20261227125433.396-1-theflyingrahul@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,66 +116,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This adds the HP OmniBook 5 Laptop 16-bf1xxx, a 16" laptop with the
-Snapdragon X2 Elite X2E84100 (Mahua).
+The HP OmniBook 5 16 keeps its EFI variables behind the UEFI secure
+application, as the other Snapdragon X laptops do. Add it to the
+QSEECOM allowlist so that efivarfs works.
 
-Tested on next-20261221 with [1] and [2]: it boots to the desktop with
-the panel, GPU, keyboard, touchpad, lid switch, battery, Wi-Fi, NVMe,
-camera, speakers and microphones, and with USB storage on the USB-A
-port and behind a hub on both USB-C ports. Touch input, plugging the
-charger and suspend (s2idle) were tested on a 7.4-based Qualcomm
-integration kernel with the same nodes for these parts, not on linux-next.
-The version that ran on linux-next still had wakeup-event-action on the
-lid switch and qcom,uefi-rtc-info on the RTC; both are gone since.
+Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
+---
+ drivers/firmware/qcom/qcom_scm.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Runtime dependencies, none of them needed to build:
-- The panel runs at 2 lanes and 2.7 Gb/s and stays dark without the eDP
-  PHY update [1].
-- Lid events need the PDC mapping fix [2].
-- DisplayPort over USB-C needs the DP PHY series [3]. Without it the link
-  trains, but the monitor shows no picture. I have not tested linux-next
-  with it.
-
-Known problem: on linux-next, a full-speed USB device plugged directly
-into a port does not enumerate. It works behind a hub, and directly on the
-integration kernel, so this looks like the PHY or repeater drivers and
-not the device tree.
-
-Not described yet: the embedded controller (driver under review [4]),
-Bluetooth, the headset jack and the video codec. The RTC is described, but
-HP's firmware provides no variable for its offset, so it does not keep the
-time.
-
-The panel binding in patch 3 is for the display maintainers.
-
-This series was written with the help of an AI coding assistant,
-from the laptop's ACPI tables and Windows drivers. I reviewed it and
-tested it on the laptop.
-
-[1] https://lore.kernel.org/r/20261207-glymur-edp-phy-v2-0-8248f71f56d2@oss.qualcomm.com
-[2] https://lore.kernel.org/r/20261215-glymur-espi-fix-v1-1-a2681f511ba4@gmail.com
-[3] https://lore.kernel.org/r/20261217-glymur-phy-v3-v9-0-d3562462dfc1@oss.qualcomm.com
-[4] https://lore.kernel.org/r/20261216215233.1962-1-theflyingrahul@gmail.com
-
-Rahul Pon (4):
-  dt-bindings: arm: qcom: Add HP OmniBook 5 16
-  firmware: qcom: scm: Allow QSEECOM on HP OmniBook 5 16
-  dt-bindings: display: panel: samsung,atna33xc20: Document ATNA60KJ02
-  arm64: dts: qcom: Add HP OmniBook 5 16
-
- .../devicetree/bindings/arm/qcom.yaml         |   1 +
- .../display/panel/samsung,atna33xc20.yaml     |   2 +
- arch/arm64/boot/dts/qcom/Makefile             |   1 +
- .../dts/qcom/mahua-hp-omnibook-5-bf1xxx.dts   | 609 ++++++++++++++++++
- drivers/firmware/qcom/qcom_scm.c              |   1 +
- 5 files changed, 614 insertions(+)
- create mode 100644 arch/arm64/boot/dts/qcom/mahua-hp-omnibook-5-bf1xxx.dts
-
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-prerequisite-patch-id: ece1045d15b14976b5969e11fca4b4d0d15b95e0
-prerequisite-patch-id: 52091e5667909d30bd861a83f75782cf8fbb4ef6
-prerequisite-patch-id: aad106ef5434bb75f4489379406f735c7399880c
+diff --git a/drivers/firmware/qcom/qcom_scm.c b/drivers/firmware/qcom/qcom_scm.c
+index ee2d801892b..1be4b6b829f 100644
+--- a/drivers/firmware/qcom/qcom_scm.c
++++ b/drivers/firmware/qcom/qcom_scm.c
+@@ -2240,6 +2240,7 @@ static const struct of_device_id qcom_scm_qseecom_allowlist[] __maybe_unused = {
+ 	{ .compatible = "hp,elitebook-6-g1q" },
+ 	{ .compatible = "hp,elitebook-ultra-g1q" },
+ 	{ .compatible = "hp,elitebook-x-g2q" },
++	{ .compatible = "hp,omnibook-5-16-bf1xxx" },
+ 	{ .compatible = "hp,omnibook-ultra-kg0xxx" },
+ 	{ .compatible = "hp,omnibook-x14" },
+ 	{ .compatible = "huawei,gaokun3" },
 -- 
 2.53.0
 
