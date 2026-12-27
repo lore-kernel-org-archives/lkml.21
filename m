@@ -1,97 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798351534;
-	b=rAKRo1/2TRrHrMdFUbgFEV7VItneg4BDSRjbqffo579KXn/i1ok8Mi6IX/U6zxSeO0NQ
-	 m0hURcYLKh67B66qyZHzvlDi6O6ofKWc4Ztrytx9d5zZf1IOVGZRGBLxd3rHOGmjGTaLx
-	 aKlkDj+HmSXldN9qJRPcX7BlA1/A3NzLMhSOJQ0tDdVcIUywyWH8KA3mqshHI6lF8cjQn
-	 /Yyp0ReF6MCe48dnCBxAL1FeRcS+1pnjTARtZydNpXmv8oWKXs655OzOEb3P0hUL5JChX
-	 BnbBP0Gj4BuJtsaHZpTZGdLoVry25Ay9j7Ho3NVJw3vEs6xBIf6BgXZNWa52senAA4Q==
+	t=1798351550;
+	b=pSulKMfRmf5HQW4FlQIl58DXsRQKSTkVsm+gXyli+m9mRW4/AoCptD7uEWk0ZmLnFaHy
+	 KivOKP6DcAXzYdywkSZvPa0AgVqIA06/+hOXJrKU/gbijbUgHMbY8tsKtPOmH2bKOvs4z
+	 3US1KVG6fBQzCAlOmXymzeVN/mTlDKYdUaJ225wxD4MzikHRmUt+Q54uvPSALRVrfprVv
+	 7dYncIF9KccJErXwBGRO0XS7xNufMAdIxWRfCp7zH4ywHqAm037NfD3EbxpKsQFWzjgQ1
+	 qmdOG/DoMSgG9U1ydV5b+7cxsRR8Upnc6kDyLY/DrUBvNSjx26v+mYNAi/GyH+TSbOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798351534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798351550;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xwDp5NjNmY0IA5HXi6mr/3rpj1kZw5EmO9D20tm/RjY=;
-	b=E7VEUDof4O2wHYb83w5p6v+vW7Gsfd3hQWa/z3+EUronyadsGF7ZtdQG62mXPAaXSd5V
-	 suGYxH0E+3xD9gG6jxzoTW49NOA9r2idKgXzPnHbR0fZ5gA2Gvl/zAdMiIEQv/sKZDEDq
-	 Mw3GxHGNBQvt0B/g9CFh54QK9Vj/BZ/HnuO90W63FGxW9wXqv383Zskn6uWpANhTpSjkC
-	 f2358sCHniSx3AfnB/huXp1p9CpZolQYLOOH054NXcF+4PgSlgqu2Zc796qkMYyut9x6r
-	 mmReqZa8jqVRJHXM+vmSlbWGR1JpOkNUM43tcOK5WJRhCFAYMIUfThPzMB/yGGE9lBA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WhStDICouunahYMDnQEIJklMsySMIgv5M7r7odyx4rs=;
+	b=rqyuHJGnVA1MiMcHfd0poa29CsFm7oYa3MOwOvKgne8wIgQ8LHHGsWJ8FdLC3cJgs1j3
+	 PSjsClblK9TaLmmb0Ow6dSlzXfQ3+W7oVWOeFt1QXL5sFYOdQKPKdv/1bb6UolzkVFx+h
+	 aWc9znuPo/BNgXkZqu7TGJvUZr0tVeTNFL5NdVek1o/t/tzRj2m9JCZoIvyQrGfb1jJsr
+	 611FX197VSlbWq2EDNDX5kU4tYdY8Hm4ksbmfzgOpiHXGZ2ptF3f1Rxil3Y7bMWeDWpHC
+	 7o41afh3LWGcchxLkhDk5MwajaG6CyFg7zFDCcFhbXFbGXXL3KOEkUA6RvRCGgQPLzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="RLQk/pMm";
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CATXsb1H;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B17606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B17606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E52A2606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:05:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E52A2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RLQk/pMm
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f59c999af7so31404345ad.2
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:05:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CATXsb1H
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b9c28596b3so755996a91.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:05:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798351533; x=1798956333; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xwDp5NjNmY0IA5HXi6mr/3rpj1kZw5EmO9D20tm/RjY=;
-        b=RLQk/pMmX1nmhxQ9tQhzshjk8E+pIaS6mFnkwmrAnfZutcww8ZOFsO8EqZNCUiXOb4
-         1BVPbrdAsGoKvwMsZtW9NC/wDZDNH3GSqjr58hadV7CNZPdQt31UCqO8AeJZmYmvo1A3
-         TTosU11kRLMMHSbmmMdrBwMQwwt+nRnlzeC5Sw1zfbQERbmecYJo85r31QvgHpGZHHp1
-         AvBSSIoea+Wi6BCVVuXgljEoGch8x/bHyEXweY8fjdlqW0p0RcsZ9omggAGjbuJRiLqC
-         2eVv87XLFF8Z05I2qM6BpQ2WhLCl0LrJEW7BiGBTJsdgbDru7X3QaXZDukQ7DQJa4R2A
-         4qSw==
+        d=gmail.com; s=20260707; t=1798351549; x=1798956349; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WhStDICouunahYMDnQEIJklMsySMIgv5M7r7odyx4rs=;
+        b=CATXsb1H5eDMoobZsMJ1bTXo+6rrkf/ky5E7GBl1AVbAQF4tx8Agp8NcjeTrGgrWdy
+         W+vT7mnspMnGZGg0mtXQmfrTLxV1HYhEML1ZTpajYvIP4r3e36kgzw50kbsNtfU2XE3V
+         gT95aCFQ8GFxTjzdd3I2fnBxCWpVG/wL60B+dsXNL5WnBprvMkZQuYG8EnEBSK028PrN
+         eLWrAwgCO8GOf2O531uOj0hoIpG5pMkNenYb4cY37JrEN8UegfP8bwVvOCO5VdvORy17
+         lGjDRGxPIiuFlpg2qkRMMV3TGmFRXY41K9QbfRTMf8ufOqKKG/d4IQYngzE+CZdUnNYg
+         Ao8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798351533; x=1798956333;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xwDp5NjNmY0IA5HXi6mr/3rpj1kZw5EmO9D20tm/RjY=;
-        b=xTUXjz3n58RAPjOrP3QhGopXz7y7qVqVDtKrNCn7P5apBHJ10eMEXdkoyzZ0Ht/Dmg
-         cuiVUrWTScT8DlJECNgAMRXhxfWvlmRF8BN1G0/Pw123Ym1KcCod8DxUxRrYfvjfqn6O
-         /dmFVBP5DXcUh5e4f5AYHUVVvytp4Lt6QHY1cetWynkXfZLPPcGOv9BwyAaI1IMVVo4+
-         21oqWA4n2B07nr0uVQxyuU78lio19/YAa61j8YKpyONIiEifxTaRbBVhyPFlo6QnDPbh
-         ctq0a/DIcX3vBhOrik3FmBPOUkhmYIwI6uKTXsGOO8uGXJqxt+Ke8wS+C+t8kLu76l3o
-         m+3A==
-X-Forwarded-Encrypted: i=1; AL+hErEeO57l7Gt01DtQ0aHZtahUzoBCre2YzTXxRpeL3z3iHNT24QtfO3ZUFdKxRr3yoTuLvICLmGd+tUhr0Sc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF1mP6IRtUmUsZi8/U7ve3bAZbglBZiiqydnUTKJP6DTg8/Jzgu
-	IhKzMVxEWB9ABc1ZO8tzYm0FSdhKniebXOWa+52UIlOjOTYfKX/yXAuZ
-X-Gm-Gg: AZFdTZcqrMakh1FepcDyWUxPtyD3XejhIk+xW6YOa69r9O5x5DyYVIPF0rdzTjWAjsi
-	qoxMOw00EVGI6b9PrffRHNV9cOm721O4IBaDqHTSZATtlPZ3U5jzARXrZqbDWCGYuXO15T44W/y
-	srGY1z7HnyuywJYNTvGcUCd9W++M2+UN7D51T+iRwCT8HS5PgF8Q2UKg85dQqeaAjNU/o8T5LYt
-	URj2m2N1QDYYUAA9yM1Chl0MjFNRJrBw1Q3HClmNCOOcNDXG/CjxzqNmeBB1ROhBE0rpWhyfrvU
-	UNQhEpNDeSK/tlPy1nZfIbcTLDPJ51e4GszSRN4c8q1dZMjuGv0BQ70SjN4fdzjVxhCUnwyfH5N
-	iVUpevaMOahclR6y/HH9ePty3IFcVIsjf+uFLpAY0IU6YqM7HB+zX1BqI7i0RknlGyHTY5mL6S3
-	PMdbbGxoysVxLNTn2NLvZv2MM/hDog/xm677zV4H7GdRkCfy+Q5rZ8MZBtCfXtcy4lBZrHM50qM
-	PYe7eJHtVJWV+zrtdeMH815npOctxVgumo0xQdkGMC0pTBP42TgAi+xqBrY9pzTzK36mzKUEPdm
-	5tQUJFTWmwIWP/mlEU3DgySv0YCb8pl1vj37/TipiUyCclDcsRgUOKpLc7duDqWF7fsk4Pfwt77
-	wVDvaGKDh
-X-Received: by 2002:a17:902:e949:b0:2f1:73d2:801 with SMTP id d9443c01a7336-2f7722fe7ccmr125096675ad.29.1798351532924;
-        Sat, 26 Dec 2026 22:05:32 -0800 (PST)
-Received: from l3g0land.localdomain ([49.47.195.249])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f746e666d6sm127211375ad.56.2026.12.26.22.05.29
+        d=1e100.net; s=20260707; t=1798351549; x=1798956349;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WhStDICouunahYMDnQEIJklMsySMIgv5M7r7odyx4rs=;
+        b=GsL4Q1lE1dor1xi6xs4yJvSavM48JKc+0FHuOSnGYz8mTtw5mOKUFKXb9Ff0Evo6xW
+         1Le6uBXkGficDmtNKeqDlFmv5FALszKcEQcK+ke0MEodMKbq2yn/0GjPr+VPGZWvMUOW
+         f65cU5b22bKiN6Y52fcvUrYF7VmcxCRRI6h3XkMfdTWH8xb3tB4nkqfQNaL3mazXCZaY
+         +Dc3aQWlxoHph3S61Laef06sT+MFWtPJPCcVT3U0d172mp2cbTzfa45TGhx/QHnCqmcw
+         O23lW161XNHzhNYiq+USKxJU0cimNZBJpYyoIpXNFf+m6br10NVldEdz38B0HYV0GwOP
+         KlIw==
+X-Forwarded-Encrypted: i=1; AL+hErEp5bzGg4ZhHQi76OY5323ymikuZiuxKFgkIHc37/uRZFd9EmLifvdvBnsL7M/6EVVagGQdeyx9MDpQtX8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEu9vMcTGxWwyVDVssewNF1u/IAC+UF6FWHoqtwN4O5Jt6y81iQ
+	pvqQh3rErH8KqXKfbOIQEabK+nKDMDX7xCurp6OVtXqBwg2n2Tnp3R+Pp4aCRIonVI4=
+X-Gm-Gg: AZFdTZdBUkLF/SBiWz/l8WGJIQ4zu4LpzPuomRQd7dm7QSNTWbMgNEO9wLf5vRXSVMl
+	PGxZkmmOsaIbILCndEhsOQPeUGVU/YE3IwpPf7oO/U8JrhOeOcEM0Nb7r3S+t+BLYwvAa00yeJX
+	yBp9IEYdo2MuEnqWwKdaHqHpWyFmmUEHIO1KqHoVLMXPxIkqpcaXhlFKbxjQbwJP2TLV1au7/tW
+	6TIxpjDw4O1XkxRJEo5eeSlW24qe37t7hYbm8ry5iVA6qaZ+wJE742mhHTsqCrmPEjzw86dig3k
+	OA9XnObq+ECya/+p8JyysZzvmgZ/DlhcPv9aQ71HKzvhagB02IdkpKZpy3TwsjN9Rr14JJ2xsKy
+	gI8gmXhfv+vi059L0nwFQddbn5qvoRz3cUQgoQG7DjHLtRIXxAOmjnVWD/HLGS6B8oFPZJo6IVP
+	dlWYSwTOSTN0K80mfFRm3PPVPybnanjFjvXC6ZYP/z0rHCTX+I7tCqJ5UXX11wrWd5x7OgjO8nl
+	W2kl99Vk6VbLclEr+8CLZDfQd6OiU2S0JKLeqk3kUKcwNUSjXmckm2p8vTyO3E3mF/KAjoclfNg
+	QQijjMAESNtbxo9dEZkqI5QQDdVdUObhnrZ95GoEUjZ3D9pQz0QUJ1iiMpkMlbI8s733lVNA
+X-Received: by 2002:a17:903:2284:b0:2f0:7d6d:4a09 with SMTP id d9443c01a7336-2f77210d06cmr212194945ad.1.1798351549187;
+        Sat, 26 Dec 2026 22:05:49 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626c7e8sm17716825b3a.36.2026.12.26.22.05.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 22:05:32 -0800 (PST)
-From: Saikishen PV <saiikishen@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: linux-i2c@vger.kernel.org,
-	Saikishen PV <saiikishen@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Wolfram Sang <wsa@kernel.org>
-Subject: [PATCH 2/2] i2c: core: Add KUnit coverage for generic SCL recovery
-Date: Sun, 27 Dec 2026 06:05:14 +0000
-Message-ID: <20261227060514.2259-3-saiikishen@gmail.com>
+        Sat, 26 Dec 2026 22:05:48 -0800 (PST)
+From: Junzhe Yu <junzheyu1@gmail.com>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] mac80211: ieee80211_chsw_switch_ctxs() looks at the wrong channel context; already-swapped pairs are driver-removed and re-added
+Date: Sun, 27 Dec 2026 06:05:46 +0000
+Message-ID: <20261227140507.36801188-1-junzheyu1@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261227060514.2259-1-saiikishen@gmail.com>
-References: <20261227060514.2259-1-saiikishen@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,230 +96,141 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Exercise i2c_recover_bus() with an adapter that can fail a selected
-SCL read. Check the returned errno and the number of rising clock
-edges, including an error just before the ninth pulse. Check that
-recovery stops before asking the controller for bus status again.
+Hello,
 
-Distinguish an unsupported SCL read from absent SDA readback. Cover
-SDA release on the last pulse, SCL going low mid-recovery and a retry
-on the same adapter. Verify that each attempt calls prepare and
-unprepare once.
+Commit a1dc648aa76d ("wifi: mac80211: remove chanctx to link
+back-references") replaced
 
-OpenAI Codex helped design the cases and draft the test.
+	if (!list_empty(&ctx->replace_ctx->assigned_links))
+		continue;
 
-Signed-off-by: Saikishen PV <saiikishen@gmail.com>
+with
+
+	if (ieee80211_chanctx_num_assigned(local, ctx) != 0)
+		continue;
+
+in ieee80211_chsw_switch_ctxs() (net/mac80211/chan.c:1884), and likewise
+in the error-rollback loop (chan.c:1901). The count has to be taken on
+the replaced context, ctx->replace_ctx, not on the replacement: it is
+the links still assigned to the old context that decide whether the
+pair may be touched here.
+
+ieee80211_chanctx_num_assigned(local, ctx) is always 0 at this point,
+because link_conf->chanctx_conf is only repointed to the replacement
+later in ieee80211_vif_use_reserved_switch() (chan.c:2076, after the
+ieee80211_chsw_switch_ctxs() call at chan.c:2047). The guard therefore
+never skips, and every replacement pair is processed, including pairs
+whose old context was already swapped in the driver by
+ieee80211_chsw_switch_vifs() -> drv_switch_vif_chanctx(...,
+CHANCTX_SWMODE_SWAP_CONTEXTS). That driver call already set
+new_ctx->driver_present = true and old_ctx->driver_present = false
+(net/mac80211/driver-ops.c:418-432), so switch_ctxs then
+
+  - calls ieee80211_del_chanctx(local, ctx->replace_ctx), which hits
+    WARN_ON(!ctx->driver_present) in drv_remove_chanctx()
+    (net/mac80211/driver-ops.h:1012) and returns early, and
+
+  - calls ieee80211_add_chanctx(local, ctx) a second time on the
+    replacement context (drv_add_chanctx, driver-ops.h:988, has no
+    driver_present guard). With drivers that allocate chanctx drv_priv
+    in add_chanctx (e.g. iwlwifi stores a phy_ctxt id there and fails
+    with -ENOSPC when out of PHY contexts) this is a second, unbalanced
+    driver add. If that add fails, the error rollback (chan.c:1895-1906)
+    carries the same wrong guard; from reading the code, the pairs are
+    then rolled back wrongly and the channel contexts freed on the way
+    out can still be in use by the driver. That part was not
+    reproduced: mac80211_hwsim's add_chanctx cannot fail, so on hwsim
+    the visible defect is the warning and the double add.
+
+Reproducer
+==========
+
+Root in a QEMU guest, mac80211_hwsim only, raw netlink (no iw/hostapd
+needed):
+
+ 1. HWSIM_CMD_NEW_RADIO with HWSIM_ATTR_CHANNELS=2 (real chanctx ops
+    including switch_vif_chanctx with SWMODE_SWAP_CONTEXTS, and an
+    iface combination limiting the radio to 2 concurrent channels).
+ 2. Two AP interfaces on that radio, beaconing on 2412 and 2462, so
+    both channel-context slots are occupied.
+ 3. NL80211_CMD_CHANNEL_SWITCH on AP0 to 2462 (count 30): creating a
+    third context is impossible, so ieee80211_link_reserve_chanctx()
+    makes an in-place replacement reservation (chan.c:1573-1581).
+ 4. NL80211_CMD_CHANNEL_SWITCH on AP1 to 2462 while AP0's countdown
+    runs: ieee80211_find_reservation_chanctx() attaches AP1 to the
+    same reserved replacement context, as an assign-type reservation.
+ 5. Both countdowns end; ieee80211_vif_use_reserved_switch() runs with
+    n_vifs_switch=1 and n_vifs_assign=1, so ieee80211_chsw_switch_vifs()
+    swaps the pair in the driver and then ieee80211_chsw_switch_ctxs()
+    processes the very same pair again.
+
+Result on c44104f3642d (v7.4-rc3-803), KASAN + lockdep, plain hwsim:
+
+  WARNING: net/mac80211/driver-ops.h:1012 at ieee80211_del_chanctx+0x458/0x530, CPU#0: kworker/u8:0/13
+  CPU: 0 UID: 0 PID: 13 Comm: kworker/u8:0 Not tainted 7.4.0-rc3 #1 PREEMPT(lazy)
+  Workqueue: events_unbound cfg80211_wiphy_work
+  RIP: 0010:ieee80211_del_chanctx+0x458/0x530
+  Call Trace:
+   <TASK>
+   ieee80211_vif_use_reserved_switch+0xff0/0x19b0
+   ieee80211_link_use_reserved_context+0x206/0x320
+   ieee80211_csa_finalize+0x1cb/0x14b0
+   cfg80211_wiphy_work+0x218/0x510
+   process_one_work+0x8ac/0x1940
+   worker_thread+0x4ee/0xe70
+   kthread+0x2ce/0x3b0
+   ret_from_fork+0x52e/0x780
+   ret_from_fork_asm+0x1a/0x30
+   </TASK>
+
+The warning is the WARN_ON(!ctx->driver_present) in drv_remove_chanctx(),
+reached from the ieee80211_del_chanctx(local, ctx->replace_ctx, false) at
+chan.c:1887. ieee80211_chsw_switch_ctxs() is inlined, so it does not show
+by name.
+
+With the fix below, the same sequence switches both interfaces
+silently: the pair with an already-swapped old context is skipped,
+exactly as before the regression.
+
+The sibling occurrence of the same copy/paste in
+ieee80211_vif_use_reserved_switch() was already fixed by de3c5142349c
+("wifi: mac80211: fix channel switching code"); chan.c:1884 and
+chan.c:1901 were missed. Both commits are in v6.19; master a79543c10b20
+(2026-12-24) still has the two, and its net/mac80211/chan.c is identical
+to the tested commit.
+
+I can send the reproducer (a single C file, raw netlink) and the full log
+if you want them.
+
+Thanks,
+Junzhe Yu
+junzheyu1@gmail.com
+
+Fixes: a1dc648aa76d ("wifi: mac80211: remove chanctx to link
+ back-references")
 ---
- drivers/i2c/Kconfig             |  10 ++
- drivers/i2c/Makefile            |   2 +
- drivers/i2c/i2c-recovery-test.c | 169 ++++++++++++++++++++++++++++++++
- 3 files changed, 181 insertions(+)
- create mode 100644 drivers/i2c/i2c-recovery-test.c
+ net/mac80211/chan.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/i2c/Kconfig b/drivers/i2c/Kconfig
-index 1d9691ec0e7e..3a9ef4b788b5 100644
---- a/drivers/i2c/Kconfig
-+++ b/drivers/i2c/Kconfig
-@@ -149,6 +149,16 @@ config I2C_DYNAMIC_TIMEOUT
+diff --git a/net/mac80211/chan.c b/net/mac80211/chan.c
+index 9cba795..407d7f4 100644
+--- a/net/mac80211/chan.c
++++ b/net/mac80211/chan.c
+@@ -1881,7 +1881,7 @@ static int ieee80211_chsw_switch_ctxs(struct ieee80211_local *local)
+ 		if (ctx->replace_state != IEEE80211_CHANCTX_REPLACES_OTHER)
+ 			continue;
  
- 	  If unsure, say N.
+-		if (ieee80211_chanctx_num_assigned(local, ctx) != 0)
++		if (ieee80211_chanctx_num_assigned(local, ctx->replace_ctx) != 0)
+ 			continue;
  
-+config I2C_RECOVERY_KUNIT_TEST
-+	tristate "KUnit tests for I2C bus recovery" if !KUNIT_ALL_TESTS
-+	depends on KUNIT
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Exercise generic SCL recovery with simulated GPIO callbacks.
-+	  Check the return value, clock pulses and cleanup when a GPIO
-+	  read fails, when either line is held low, or when the adapter
-+	  cannot read back the bus status.
-+
- config I2C_DEBUG_CORE
- 	bool "I2C Core debugging messages"
- 	help
-diff --git a/drivers/i2c/Makefile b/drivers/i2c/Makefile
-index d27de18de46f..6e337253b509 100644
---- a/drivers/i2c/Makefile
-+++ b/drivers/i2c/Makefile
-@@ -20,4 +20,6 @@ obj-$(CONFIG_I2C_STUB)		+= i2c-stub.o
- obj-$(CONFIG_I2C_SLAVE_EEPROM)	+= i2c-slave-eeprom.o
- obj-$(CONFIG_I2C_SLAVE_TESTUNIT)	+= i2c-slave-testunit.o
+ 		ieee80211_del_chanctx(local, ctx->replace_ctx, false);
+@@ -1898,7 +1898,7 @@ err:
+ 		if (ctx->replace_state != IEEE80211_CHANCTX_REPLACES_OTHER)
+ 			continue;
  
-+obj-$(CONFIG_I2C_RECOVERY_KUNIT_TEST) += i2c-recovery-test.o
-+
- ccflags-$(CONFIG_I2C_DEBUG_CORE) := -DDEBUG
-diff --git a/drivers/i2c/i2c-recovery-test.c b/drivers/i2c/i2c-recovery-test.c
-new file mode 100644
-index 000000000000..2ab721903e49
---- /dev/null
-+++ b/drivers/i2c/i2c-recovery-test.c
-@@ -0,0 +1,169 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <kunit/test.h>
-+#include <linux/container_of.h>
-+#include <linux/errno.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/string.h>
-+
-+struct recovery_case {
-+	const char *name;
-+	unsigned int override_read;	/* One-based SCL read, zero for none */
-+	int scl_result;			/* Value returned on that read */
-+	unsigned int release_after;	/* Pulses until SDA goes high, zero if unreadable */
-+	int expected_ret;
-+	unsigned int expected_pulses;
-+	bool use_bus_free;
-+	bool retry;
-+};
-+
-+static const struct recovery_case recovery_cases[] = {
-+	{ "bus_free",		1, 0x100,	1,  0,			1 },
-+	{ "delayed_release",	0, 0,		4,  0,			4 },
-+	{ "scl_stuck_low",	1, 0,		1,  -EBUSY,		0 },
-+	{ "sda_stuck_low",	0, 0,		10, -EBUSY,		9 },
-+	{ "no_sda_readback",	0, 0,		0,  0,			9 },
-+	{ "scl_io_error",	1, -EIO,	1,  -EIO,		0 },
-+	{ "scl_timeout",	3, -ETIMEDOUT,	4,  -ETIMEDOUT,		2 },
-+	{ "scl_unsupported",	1, -EOPNOTSUPP,	1,  -EOPNOTSUPP,	0 },
-+	{ "scl_error_ninth",	9, -EIO,	9,  -EIO,		8 },
-+	{ "scl_error_no_sda",	1, -EOPNOTSUPP,	0,  -EOPNOTSUPP,	0 },
-+	{ "scl_error_bus_free",	2, -EIO,	2,  -EIO,		1, .use_bus_free = true },
-+	{ "scl_low_midway",	5, 0,		9,  -EBUSY,		4 },
-+	{ "release_ninth",	0, 0,		9,  0,			9 },
-+	{ "retry_after_error",	1, -EIO,	1,  -EIO,		0, .retry = true },
-+};
-+
-+struct recovery_bus {
-+	struct i2c_adapter adap;
-+	const struct recovery_case *scenario;
-+	unsigned int reads;
-+	unsigned int pulses;
-+	unsigned int bus_free_calls;
-+	unsigned int prepares;
-+	unsigned int unprepares;
-+	int scl;
-+};
-+
-+static struct recovery_bus *to_recovery_bus(struct i2c_adapter *adap)
-+{
-+	return container_of(adap, struct recovery_bus, adap);
-+}
-+
-+static int recovery_get_scl(struct i2c_adapter *adap)
-+{
-+	struct recovery_bus *bus = to_recovery_bus(adap);
-+
-+	if (++bus->reads == bus->scenario->override_read)
-+		return bus->scenario->scl_result;
-+	return bus->scl;
-+}
-+
-+static void recovery_set_scl(struct i2c_adapter *adap, int val)
-+{
-+	struct recovery_bus *bus = to_recovery_bus(adap);
-+
-+	if (!bus->scl && val)
-+		bus->pulses++;
-+	bus->scl = val;
-+}
-+
-+static int recovery_get_sda(struct i2c_adapter *adap)
-+{
-+	struct recovery_bus *bus = to_recovery_bus(adap);
-+
-+	return bus->pulses >= bus->scenario->release_after;
-+}
-+
-+static int recovery_get_bus_free(struct i2c_adapter *adap)
-+{
-+	struct recovery_bus *bus = to_recovery_bus(adap);
-+
-+	bus->bus_free_calls++;
-+	return bus->pulses >= bus->scenario->release_after;
-+}
-+
-+static void recovery_set_sda(struct i2c_adapter *adap, int val)
-+{
-+	/* The target releases SDA according to the observed clock pulses. */
-+}
-+
-+static void recovery_prepare(struct i2c_adapter *adap)
-+{
-+	to_recovery_bus(adap)->prepares++;
-+}
-+
-+static void recovery_unprepare(struct i2c_adapter *adap)
-+{
-+	to_recovery_bus(adap)->unprepares++;
-+}
-+
-+static void recovery_case_desc(const struct recovery_case *scenario, char *desc)
-+{
-+	strscpy(desc, scenario->name, KUNIT_PARAM_DESC_SIZE);
-+}
-+
-+KUNIT_ARRAY_PARAM(recovery, recovery_cases, recovery_case_desc);
-+
-+static void i2c_recovery_test(struct kunit *test)
-+{
-+	const struct recovery_case *scenario = test->param_value;
-+	struct i2c_bus_recovery_info bri = {
-+		.recover_bus = i2c_generic_scl_recovery,
-+		.get_scl = recovery_get_scl,
-+		.set_scl = recovery_set_scl,
-+		.set_sda = recovery_set_sda,
-+		.prepare_recovery = recovery_prepare,
-+		.unprepare_recovery = recovery_unprepare,
-+	};
-+	struct recovery_bus *bus;
-+	int ret;
-+
-+	if (scenario->use_bus_free)
-+		bri.get_bus_free = recovery_get_bus_free;
-+	else if (scenario->release_after)
-+		bri.get_sda = recovery_get_sda;
-+
-+	bus = kunit_kzalloc(test, sizeof(*bus), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, bus);
-+	bus->adap.dev.init_name = "i2c-recovery-test";
-+	bus->adap.bus_recovery_info = &bri;
-+	bus->scenario = scenario;
-+	bus->scl = 1;
-+
-+	ret = i2c_recover_bus(&bus->adap);
-+
-+	KUNIT_EXPECT_EQ(test, ret, scenario->expected_ret);
-+	KUNIT_EXPECT_EQ(test, bus->pulses, scenario->expected_pulses);
-+	KUNIT_EXPECT_EQ(test, bus->prepares, 1U);
-+	KUNIT_EXPECT_EQ(test, bus->unprepares, 1U);
-+
-+	if (scenario->use_bus_free)
-+		KUNIT_EXPECT_EQ(test, bus->bus_free_calls, scenario->expected_pulses);
-+
-+	if (scenario->retry) {
-+		unsigned int pulses = bus->pulses;
-+
-+		/* The one-shot read error has cleared. Reuse the same adapter. */
-+		ret = i2c_recover_bus(&bus->adap);
-+		KUNIT_EXPECT_EQ(test, ret, 0);
-+		KUNIT_EXPECT_EQ(test, bus->pulses - pulses, 1U);
-+		KUNIT_EXPECT_EQ(test, bus->prepares, 2U);
-+		KUNIT_EXPECT_EQ(test, bus->unprepares, 2U);
-+	}
-+}
-+
-+static struct kunit_case i2c_recovery_test_cases[] = {
-+	KUNIT_CASE_PARAM(i2c_recovery_test, recovery_gen_params),
-+	{}
-+};
-+
-+static struct kunit_suite i2c_recovery_suite = {
-+	.name = "i2c-recovery",
-+	.test_cases = i2c_recovery_test_cases,
-+};
-+
-+kunit_test_suite(i2c_recovery_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for generic I2C bus recovery");
-+MODULE_LICENSE("GPL");
+-		if (ieee80211_chanctx_num_assigned(local, ctx) != 0)
++		if (ieee80211_chanctx_num_assigned(local, ctx->replace_ctx) != 0)
+ 			continue;
+ 
+ 		ieee80211_del_chanctx(local, ctx, false);
