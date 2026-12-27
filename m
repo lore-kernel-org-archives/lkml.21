@@ -1,81 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798359469;
-	b=fmngOUxB7PUh3sMgx3fLTo3uj769UKlkuoe9o+ULrHGOzU0DRtVTGvFalF46PddxstnI
-	 ajZ8P7qexDV1Su7vXiQa3l27HfPJtCkyFu5euJ3W2elAPkA14GeFwTNDliEk1bZs012b1
-	 1gHLothDNF3be5aMTMww0sirkm5nVHAIFd/Cf3Nw0QLPSLuaLKFC+pLvw1AAVrjdOUG0T
-	 6xJ1dSAFgTBXCBSV2NjqwA8xJOue2sygG/R3EBcLnXH25grAdKAPpfN9TXRLpZMEGmYH/
-	 QC36xfZAg428aODeheWhki1tA9l8vzgunY3s3j0zEsgK5+y5tadp9rn+FU0O4lm2eOw==
+	t=1798359758;
+	b=L+0Pp4U08fwFtGKyXq608MC6iwQcrAU4DpxDXX6sKgf7ONiVqAUKloJOstWXStzOGz37
+	 y12kEmRN6s2ZTSEN52/ysrql6OXhIoe20aPFkq0L34u+5JFJ6BkCFz/jEurREEodia+tl
+	 uzQwyEa9zBUBTHTB+eEVH2rZAGnsSK1iqaUB2d7iltTkchYXZVgQUN8LWFxSttMRRO3iX
+	 8v1GhAZAQcx5sq2wD0eEONEVCjmprArJ1njm4NvegXCVXrc2UShgHa0UIpCdaxJETXnke
+	 0pJU3TxTj2g4LXEkxP0z64c1Bg20YTLKPdO+X67aRevryvrAe/SSy1aBGcmo4WHU1Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798359469;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=9ftwqAjRUJE7NjkuABPB5I9uWtKIF+Qmqno8d389zTM=;
-	b=oYLOvPIohCbjCy/iO5GEnnK4m3aYOGm59ijNSUTElFBEwG9c/DyquLv2DIj3nAUHfX5n
-	 vRfSm4DWJ+U6Cc/sPJH+w9zfL7kTRLFuhtTCY01bMuk2RPPgglZkK/7AEbU3ujAxqkM8a
-	 sKyRTkbk48kH53kWy8u2l687s/0AeNNDJArnNw0gUbOfKkiCyEotDux5gMFsrAQfkIfm2
-	 /zb/p4pmXSbZZYc5g17iJCqd9pFjE5ON3MtLvkjA91sw+Tjwms2pBC+bTsWlhYj2Ga4eI
-	 52N0tpXMhu6wirUaIRsJbzfYKCQGgKnIjk9HIyewyUxEmuPcHN0PPbc6+viuhTTj8MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798359758;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=21zQDr3sZOjXITaKISm+6QTFq9Vdk0PXUfHi9nR34ps=;
+	b=uhNcQ4UfgBZ+CJBYP1gZCV5KNReIVCKNhYDwl9n+1gEu4RvH6i0V10IThaF0RmrhbvTr
+	 X5ocJAM/ZLL5TDPGwWlkDybvxk2S4d7ymXjgHYD0pw3a+oloEiBbnV4Uq3gF9jjlNvNOQ
+	 dXtDer816JSGHafgsvIH7zfOEvBFOwIya1suwDkyMe8XIt0CZPlkS/kDNYPFSqJjj/bP/
+	 nrz+V77CozVyYBdKZHJOGoxo3uB8WBj0KR/vqyn6S3yCLT1xQST0hJIdAlun5WVzv2DcE
+	 Pp2pQQNM+rZ95sFSb7ix6OsRlfUsYOFyxQGTPpseIevZgzMxUVim9DgK8xouyXorpQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="OU/oVu6B";
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzSvmUTO;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F67606A31A;
-	Sun, 27 Dec 2026 08:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F67606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9B3606A320
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 08:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D9B3606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OU/oVu6B
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzSvmUTO
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce15b24ec2fso1713892a12.3
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:22:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798359468; x=1829895468;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=9ftwqAjRUJE7NjkuABPB5I9uWtKIF+Qmqno8d389zTM=;
-  b=OU/oVu6BkRiJYQDr3taIOCG+6BFr/Sk4L/1w3N/tqaLD4uDf7MPQUgrR
-   WWlQaIWAtzTZT5JLUsg0CbWd04wkLIyDbVJXH5i4JisOMmb0SzJXZqOAe
-   p+CLbu94cuRTLbmMfTIOCqObmLCKfwD/Ppg2dYY0DQ9Ll5EVxxWTDT4Uu
-   JLfDWve6+qTIEV8ALkyC3HHcpPc6gssLmHwAo+ELBL10Lw8Tahhltk3T0
-   sWHCVor9DnIWzdyfGlfRRC3tNu457HVnriAVGmvlN7uwY1oLaLrnPszv3
-   7u78RgLDGfMeX58WAPondVwvFm8hW9JJx0agsoFRrP/asn+nSUV1uzKZW
-   A==;
-X-CSE-ConnectionGUID: qdKNF0FPQGuiqtNfCeEANQ==
-X-CSE-MsgGUID: qDPbE7/VSYG0HbVS2l3Fag==
-X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7252601"
-X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
-   d="scan'208";a="7252601"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 00:17:47 -0800
-X-CSE-ConnectionGUID: G/CVyd8TQ5+IAH9cuFkWQQ==
-X-CSE-MsgGUID: wzsHBXKMQRKbc/fzUoDK3A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
-   d="scan'208";a="16643455"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 27 Dec 2026 00:17:46 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xhjRo-000000003JD-0GYM;
-	Sun, 27 Dec 2026 08:17:44 +0000
-Date: Sun, 27 Dec 2026 09:17:03 +0100
-From: kernel test robot <lkp@intel.com>
-To: Gabriel Aguiar <gabrielaguiar96@gmail.com>,
-	Guillaume Casal <guillaume.casal.42@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Input: xpad - support the trigger motors of Xbox One
- controllers
-Message-ID: <20261227090725.0fHoIeFd-lkp@intel.com>
-References: <20261226-ff-trigger-rumble-xpad-1@gmail.com>
+        d=gmail.com; s=20260707; t=1798359758; x=1798964558; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=21zQDr3sZOjXITaKISm+6QTFq9Vdk0PXUfHi9nR34ps=;
+        b=KzSvmUTOFOxodX56CmIEefVDtTNaet9VRspBQG9IgME2PLqdIP9L8LW9lBB2VIoDRZ
+         JneQrsYFbh1+Ov7C8tBnQAq6yXeCtwRKZvz+8i1ZgmS/mwG/MJwHOxyCeUGNwaOeatJ4
+         IXAO8a0nwctfS590IMOCIWQLGip3s47eg7UARCWlKDw3ny/pPDnUlMLec+fpgZ7VBKjL
+         NJRBSKE5/5KPYC3cpS4TiKYnk1Zmmh5TzH7yKxLkA4m4o7WytUrQ+TSrS9V/ND9ctrTg
+         9c5F/4CcrSKWETL5OI46X5eH/GPje7OPS9NoxU6/WKTCHa2vo+0YctjYX473VzodPSPm
+         jcoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798359758; x=1798964558;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=21zQDr3sZOjXITaKISm+6QTFq9Vdk0PXUfHi9nR34ps=;
+        b=XSdDiyEc92BRqZslOEEfCqWNfSXMlO1tVKn8BDfaESFZa0tCDXbdWlXZlBCIn9GwVf
+         W7pET2OEdBdpX0T9YvxO2vroBtIqCc1SsU4FuJi8YzIK/uXL55zCPBKc1aHIDbj7Fdxm
+         zlFtf/U5dp9+JQYC/m6zWzIBM9bDMUb3jrmfLh21j0fBL2bpjfkbYYQ0Q6w2cDRhfyoG
+         BPgTrQ/PFEzoG7J6CA0NpHvZ/4f1oIo+aFtPmP03zsPkOlCL4TorLbEYVUOMsR9W/fRa
+         3EWmtqdXMgVPQdqEwsEnFjiJ9it1EI7eXLrxIiplLVuxdMSJHDx+xBjVQ4sRZFtuh35a
+         riOA==
+X-Forwarded-Encrypted: i=1; AL+hErHCA1Vec5bdnmzVa6G/oeLA3bqWnUEnquvRz94eH6y7VayJiTLdPN8I3mjhOicdgN6iRPIurryBC2aOKvk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEddTEZublkVMCBSKHIFLRHq5scgz2Jc5ynut10IYUsHN676gyt
+	AcoHk4jfxblzAEHCVC9KzPB/w5PnGSYgOV45fe/8wAyvDz2f7UYBgTsp
+X-Gm-Gg: AZFdTZc1Jl4mqYqbirn1Or9BkLgARb8aUQvhJ8N8r3HeL7i1v7boh5Ckrq9A2LvrgQV
+	RumK6FIiFY4ADa3rc9sEeIdAeAMZ7DC1TPNn51sFdAt9+woZW4yjQSxRaS/xwerdAPrgu6tt0ZW
+	0BM3X5TIVAveZzceOTzdSuxtHTNciyTYQDsXc7Lw3JupRzRj3VYU+2luAxPrYC6jTSkuKPkWGY6
+	6Uu58wr3B6Wg1adRQJOD2xITnk8sUk8arAcECdZBh3b6rlibHsPClEAlhGrJ1tFgkJfHyUUUSBz
+	JUKECOi6Ol6Sir1WHcqKdDOhIX33ouhV9rwThbTf4nc9o0+JK1btOUrN5U4I+7P6Hpz8vXf+vv+
+	dO/9SHhHz7Bk4wImL7B5V1/oAn3rahKw6+kz9ZeoWrZp34qQOrjjTvMpytKvN6243dgUoLjGO2U
+	K83aKkbTsy4fLl58S5/zG80E1fats1a+XYN+fCTH3uuMePn+9S8gWYdW+CYmA5Dz0xIp2ZfFkWA
+	+pkOighwfbaA+8O/LqylQxfn9cTsVaVHvUdK3Rfm6vCRM1gDuMnqmpvduJOrrPKJP6cLonzWTC7
+	hs7TSFKZghQEqzto/yVqcdtgOuSdyFSyGXGPKRERq3qQgg==
+X-Received: by 2002:a05:6a21:2c17:b0:41e:a0c0:1235 with SMTP id adf61e73a8af0-430dd516f38mr14247708637.49.1798359757532;
+        Sun, 27 Dec 2026 00:22:37 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce47a0ecf04sm1668707a12.28.2026.12.27.00.22.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 00:22:37 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: David Heidelberg <david@ixit.cz>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	oe-linux-nfc@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net 1/2] nfc: nci: validate payload length in core response handlers
+Date: Sun, 27 Dec 2026 15:22:28 +0700
+Message-Id: <20261227082229.4072512-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,161 +101,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261226-ff-trigger-rumble-xpad-1@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Gabriel,
+nci_valid_size() only checks that an NCI response packet has at least
+1 byte of payload, not that the payload covers the per-opcode response
+structure:
 
-kernel test robot noticed the following build errors:
+- nci_core_reset_rsp_packet() reads the 3-byte struct
+  nci_core_reset_rsp whenever skb->len != 1 (e.g. skb->len == 2),
+  reading uninitialized memory past the payload.
+- nci_core_conn_create_rsp_packet() casts skb->data to the 4-byte
+  struct nci_core_conn_create_rsp when status == NCI_STATUS_OK without
+  checking skb_headlen(skb) < sizeof(*rsp).
 
-[auto build test ERROR on dtor-input/next]
-[also build test ERROR on dtor-input/for-linus linus/master v7.4 next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Check skb_headlen(skb) < sizeof(*rsp) before reading the response
+fields and complete the pending request with NCI_STATUS_SYNTAX_ERROR
+on truncated responses.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Gabriel-Aguiar/Input-xpad-support-the-trigger-motors-of-Xbox-One-controllers/20261226-201304
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/dtor/input.git next
-patch link:    https://lore.kernel.org/r/20261226-ff-trigger-rumble-xpad-1%40gmail.com
-patch subject: [PATCH] Input: xpad - support the trigger motors of Xbox One controllers
-config: parisc-randconfig-2200-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227090725.0fHoIeFd-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261227/20261227090725.0fHoIeFd-lkp@intel.com/reproduce)
+Verified with KMSAN over /dev/virtual_nci: a truncated 2-byte
+CORE_RESET_RSP triggers BUG: KMSAN: uninit-value before the fix and
+fails cleanly with -EPROTO after.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261227090725.0fHoIeFd-lkp@intel.com/
+Fixes: 6a2968aaf50c ("NFC: basic NCI protocol implementation")
+Fixes: 4aeee6871e8c ("NFC: nci: Add dynamic logical connections support")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ net/nfc/nci/rsp.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-All errors (new ones prefixed by >>):
-
-   drivers/input/joystick/xpad.c: In function 'xpad_play_effect':
->> drivers/input/joystick/xpad.c:1561:7: error: 'FF_TRIGGER_RUMBLE' undeclared (first use in this function); did you mean 'IRQF_TRIGGER_PROBE'?
-     case FF_TRIGGER_RUMBLE:
-          ^~~~~~~~~~~~~~~~~
-          IRQF_TRIGGER_PROBE
-   drivers/input/joystick/xpad.c:1561:7: note: each undeclared identifier is reported only once for each function it appears in
->> drivers/input/joystick/xpad.c:1626:31: error: 'union <anonymous>' has no member named 'trigger_rumble'
-       packet->data[6] = effect->u.trigger_rumble.left_magnitude / 512;
-                                  ^
-   drivers/input/joystick/xpad.c:1627:31: error: 'union <anonymous>' has no member named 'trigger_rumble'
-       packet->data[7] = effect->u.trigger_rumble.right_magnitude / 512;
-                                  ^
-   drivers/input/joystick/xpad.c: In function 'xpad_init_ff':
-   drivers/input/joystick/xpad.c:1656:42: error: 'FF_TRIGGER_RUMBLE' undeclared (first use in this function); did you mean 'IRQF_TRIGGER_PROBE'?
-      input_set_capability(xpad->dev, EV_FF, FF_TRIGGER_RUMBLE);
-                                             ^~~~~~~~~~~~~~~~~
-                                             IRQF_TRIGGER_PROBE
-
-
-vim +1561 drivers/input/joystick/xpad.c
-
-  1546	
-  1547	#ifdef CONFIG_JOYSTICK_XPAD_FF
-  1548	static int xpad_play_effect(struct input_dev *dev, void *data, struct ff_effect *effect)
-  1549	{
-  1550		struct usb_xpad *xpad = input_get_drvdata(dev);
-  1551		struct xpad_output_packet *packet = &xpad->out_packets[XPAD_OUT_FF_IDX];
-  1552		__u16 strong = 0;
-  1553		__u16 weak = 0;
-  1554	
-  1555		switch (effect->type) {
-  1556		case FF_RUMBLE:
-  1557			strong = effect->u.rumble.strong_magnitude;
-  1558			weak = effect->u.rumble.weak_magnitude;
-  1559			break;
-  1560	
-> 1561		case FF_TRIGGER_RUMBLE:
-  1562			if (xpad->xtype != XTYPE_XBOXONE)
-  1563				return 0;
-  1564			break;
-  1565	
-  1566		default:
-  1567			return 0;
-  1568		}
-  1569	
-  1570		guard(spinlock_irqsave)(&xpad->odata_lock);
-  1571	
-  1572		switch (xpad->xtype) {
-  1573		case XTYPE_XBOX:
-  1574			packet->data[0] = 0x00;
-  1575			packet->data[1] = 0x06;
-  1576			packet->data[2] = 0x00;
-  1577			packet->data[3] = strong / 256;	/* left actuator */
-  1578			packet->data[4] = 0x00;
-  1579			packet->data[5] = weak / 256;	/* right actuator */
-  1580			packet->len = 6;
-  1581			packet->pending = true;
-  1582			break;
-  1583	
-  1584		case XTYPE_XBOX360:
-  1585			packet->data[0] = 0x00;
-  1586			packet->data[1] = 0x08;
-  1587			packet->data[2] = 0x00;
-  1588			packet->data[3] = strong / 256;  /* left actuator? */
-  1589			packet->data[4] = weak / 256;	/* right actuator? */
-  1590			packet->data[5] = 0x00;
-  1591			packet->data[6] = 0x00;
-  1592			packet->data[7] = 0x00;
-  1593			packet->len = 8;
-  1594			packet->pending = true;
-  1595			break;
-  1596	
-  1597		case XTYPE_XBOX360W:
-  1598			packet->data[0] = 0x00;
-  1599			packet->data[1] = 0x01;
-  1600			packet->data[2] = 0x0F;
-  1601			packet->data[3] = 0xC0;
-  1602			packet->data[4] = 0x00;
-  1603			packet->data[5] = strong / 256;
-  1604			packet->data[6] = weak / 256;
-  1605			packet->data[7] = 0x00;
-  1606			packet->data[8] = 0x00;
-  1607			packet->data[9] = 0x00;
-  1608			packet->data[10] = 0x00;
-  1609			packet->data[11] = 0x00;
-  1610			packet->len = 12;
-  1611			packet->pending = true;
-  1612			break;
-  1613	
-  1614		case XTYPE_XBOXONE:
-  1615			packet->data[0] = GIP_CMD_RUMBLE; /* activate rumble */
-  1616			packet->data[1] = 0x00;
-  1617			packet->data[2] = xpad->odata_serial++;
-  1618			packet->data[3] = GIP_PL_LEN(9);
-  1619			packet->data[4] = 0x00;
-  1620			packet->data[5] = GIP_MOTOR_ALL;
-  1621			/*
-  1622			 * The packet sets all motors, but an effect only has the main
-  1623			 * ones or the triggers: keep the last values of the others.
-  1624			 */
-  1625			if (effect->type == FF_TRIGGER_RUMBLE) {
-> 1626				packet->data[6] = effect->u.trigger_rumble.left_magnitude / 512;
-  1627				packet->data[7] = effect->u.trigger_rumble.right_magnitude / 512;
-  1628			} else {
-  1629				packet->data[8] = strong / 512;	/* left actuator */
-  1630				packet->data[9] = weak / 512;	/* right actuator */
-  1631			}
-  1632			packet->data[10] = 0xFF; /* on period */
-  1633			packet->data[11] = 0x00; /* off period */
-  1634			packet->data[12] = 0xFF; /* repeat count */
-  1635			packet->len = 13;
-  1636			packet->pending = true;
-  1637			break;
-  1638	
-  1639		default:
-  1640			dev_dbg(&xpad->dev->dev,
-  1641				"%s - rumble command sent to unsupported xpad type: %d\n",
-  1642				__func__, xpad->xtype);
-  1643			return -EINVAL;
-  1644		}
-  1645	
-  1646		return xpad_try_sending_next_out_packet(xpad);
-  1647	}
-  1648	
-
+diff --git a/net/nfc/nci/rsp.c b/net/nfc/nci/rsp.c
+index 02024c94237f..845d00a3d402 100644
+--- a/net/nfc/nci/rsp.c
++++ b/net/nfc/nci/rsp.c
+@@ -34,6 +34,10 @@ static void nci_core_reset_rsp_packet(struct nci_dev *ndev,
+ 
+ 	/* Handle NCI 1.x ver */
+ 	if (skb->len != 1) {
++		if (skb_headlen(skb) < sizeof(*rsp)) {
++			nci_req_complete(ndev, NCI_STATUS_SYNTAX_ERROR);
++			return;
++		}
+ 		if (rsp->status == NCI_STATUS_OK) {
+ 			ndev->nci_ver = rsp->nci_ver;
+ 			pr_debug("nci_ver 0x%x, config_status 0x%x\n",
+@@ -311,6 +315,10 @@ static void nci_core_conn_create_rsp_packet(struct nci_dev *ndev,
+ 	pr_debug("status 0x%x\n", status);
+ 
+ 	if (status == NCI_STATUS_OK) {
++		if (skb_headlen(skb) < sizeof(*rsp)) {
++			status = NCI_STATUS_SYNTAX_ERROR;
++			goto exit;
++		}
+ 		rsp = (struct nci_core_conn_create_rsp *)skb->data;
+ 
+ 		conn_info = devm_kzalloc_obj(&ndev->nfc_dev->dev, *conn_info);
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.25.1
+
