@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798388342;
-	b=ZMBxLz1gjC3IC3bUTgBldpwg+0zebmdeDO0xN2xqW04es6EflLzQcbPHezqCclbG3ung
-	 LiJsUYXUizNY9n/Y4MY7DZ0ZFLcjxz6V+Tnq9qoTXYCCXEYny7e9kKxx6GGlpqNg6QGQ3
-	 WkxyTf9M/Cc2vaNdTGnkQmHEyN3gvga8sH225NL82LBuS/abH/alJoxZ5wZ4b6Tg7KnG+
-	 ITLGWpywvsEXZsV8FG9EicLDVpBP6oN3tr/jNUqNo/6SWlJzHKbHHUIpc1F1vScVkaWsX
-	 0uxvVChD2KkTXx09O8C1QN1vOBustW4/pmDgqPX0iH378M6z2lU0P3XAb6Lg3LE9PRw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798388342;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=EGc0VB4uJQC4TWMjstUjzKtH+qA77PS14Fcc+BmdK9c=;
-	b=T374gRm1N9cDetPWWkLhr8FsI7z84jGSVXU5mx99G5uuuV/lVW2hlGtAgVwAVqVAexRJ
-	 e4K3bGe0i9wRv4qUjAz/CgU+GIAZLf3mU/0Hv1h/ue+6Iw8oFvu6PJxoBnvRvwsaChy70
-	 H9B/ZYLpgYD3dTUpMUN17vkcFAZRKOPKY+Hek2zhIeMNpUf3v2a2FuPkJLMFcBHlKRNqe
-	 6eKWOqWUk0+gR3NiZeqItWY+GkXSKmpwgbcaT5de97AX5rkRMr/4slBVqZIGEKzd+OJof
-	 rkcE75xguL3dAefTIE0pEF1YoRfNrso566Eab/Leu/re+o9LMiav1eCPSlXzf8rFyZg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=joshuagrisham.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798388570;
+	b=vPxudQhKHi0sgV8wUHU8KwRyGxZtrqm44eYNsKYeBDL2dcczGcwHfFD/JoZE7XSxu8H6
+	 FQpgHN9DUazveIakQ/xP/kraEiDFOhTgolSMF4W5f5WvEzO9/hjInIPVtF2P0jzVAiIXA
+	 TxS1zG1Lur5eA9dS0BogfjqPm+iNGKXpABbpZUjVQLb7jniuh2Fj0+9xZrPaGRjod1luw
+	 iU7BI9SOOWie0JgyjBeOMYZys31l6XR63x+bfmldRAe6J8NbeG58X3pCENIJYk7HcJoL3
+	 b9QFrc16yk29NCMy4K1yTcPZMkwlS91Pxnx3TwXfenYI3HPWceHiB1pr5wMreP5KVEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798388570;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pnzbLta7ai7NK+9q9C4p5s60I+o472ZU5irXr8fX4KM=;
+	b=TKiF4v0P5FfW1374XBCup19CndwJmtz/jLZdb0ebBkL/01mXfjBVuTX4m0LAFLLo3iWv
+	 +VC87rGwEhD1l90wL6xYHZTotUrduJWEOiqNuqIeqV34HzHLqAzqrp/VEkm9IjOZlWWoe
+	 76IPLvvN8RbwL9RexN9bI2GlCvHr5ceZ1Dj+xBm6xNInVewURif4OnL/g3eGzMJgyy+Dz
+	 3lqiecxQARhN3+5RgpH4y7zO7BSETCylT64YDiBr8B9bu8YHgMED/eqd0gHdlrDJ7cxMq
+	 gE43ZljZy4rKo9BoL7O9cTvfTwdKJbt2WllZzEvA05X0iqcB4PNQZPLKJ00Z0MlMXOw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Ov79HbbH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.49
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010049.outbound.protection.outlook.com [52.101.84.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F44606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:19:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2F44606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshuagrisham.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55eafee7931so66929591cf.3
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 08:19:01 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798388341; x=1798993141;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EGc0VB4uJQC4TWMjstUjzKtH+qA77PS14Fcc+BmdK9c=;
-        b=0HAkJ74JhbxqsH1WOcqWuDPWGx7yhmHSJQZASVSG/zOC9E3laOylekDLQIBm41P2rA
-         A8+LS18U6phBl7ylmmaZjI5Ug3waNlxy0T2TGymfRWqc8EZKrAyueycRdjfArbMN3ncz
-         bi4DXlbhLMpUqkz/hJVtFeqe61xEedZOusgME0wC4QF13ds84K450xIKFzGRwqrkrk+n
-         ZPIpQ+dzfdRPnJ/u9WxA3pGhlETvnM98kmeLF7nV/upu0/2HLlVKGGTwo0fXPMx+LKal
-         ZQEoByWn3HdkuU4IbIEAuqx+nCJvKj3arEt0GzMIfFLvZQC7dKUKYXaDSxufA8Msobcu
-         XKOg==
-X-Forwarded-Encrypted: i=1; AL+hErFjJuX9CMXjcWb5EGYsDYLnUECVPxLhFgU4JlkeNpziKTmsyfMffB5/cOnT5LQdJNDjpEkba6uqcIPOuOc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEKkjM+4nexVFw4lk3K2CY0lw4DSe88lI+8F1bgFEJNnPbuvQ3j
-	eui0Wtqcm/7NFClzHa5O/6yR5QaGy1ktTVNrPoekvjh8LDo0EPZgvwn0GCjAwcdeSzk=
-X-Gm-Gg: AZFdTZfI9YvjGDLimypix5Jxlvv1whAANdV5JDP13pF9Wbmx64mOfoGHZWahF4vpp6K
-	d9ZlBJipwuXZGaAgWihndjsqr6q3CQrGgnpoCHolyqhWInZeeetsGnwvU65CZKzz9vzHCDvZiVc
-	F+WOZKlvrRixgnM6+o25kB8XScgq5Vnk9MLqfyHpN2QNozhutxGk0qrPXwwbDgEsN0TO/SlIcwB
-	WoIWxi3eU5TMXUDHKjxKZFUeBTvXqL7YW0ier6oVFM9D7rug+DL8O7DJunRibL3MFj35JYbJf6p
-	DVbpLic6K2Fn5Z9ijzqC0MC0xTTb/3jHTYqziuX9d5s0RqG9jiePpMuGofxyWzImqJsgphD1Gwb
-	o+IWpQU+opMSospnIq/V4GRBip90f0uFZsabUHwAMxJ5DTfEuc7uKHOXZEY4aJhy18/NzmrPOFq
-	3yEO54KAiLBLp75747a51IoKNSF08AxLHgCTAwJMNcjuc3IxKTruTcjtIbq011FJpyQdRG6v0bV
-	j4tfyKubEV7sP7jBCJr/VzVRnyz3hyI3vpxSv5UJhy/kl1H+C+O9Adl+Dt/RXJoVyX4MnIL/M0m
-	GpbgRG951Ht6jFs2d5a4aniqPAHZlC2LmaNM+Y2urEb364SNw+xA3N8+6CZU6wf5Uzk8EryG6kS
-	e3bg8MuEhNRyeBAeo36oH
-X-Received: by 2002:a05:622a:8d0e:b0:55f:77ed:ea9a with SMTP id d75a77b69052e-5608f4c391amr258589731cf.27.1798388340843;
-        Sun, 27 Dec 2026 08:19:00 -0800 (PST)
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com. [209.85.222.170])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92493a954bdsm168306556d6.23.2026.12.27.08.19.00
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 08:19:00 -0800 (PST)
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94c91e29ebaso625713285a.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 08:19:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG3PtWiw6cRFDSw+nMvCnO57KHbVHqazg8pGh/9gV5sIW96IhGi+fhoml4YigRb5Tnz6lcOkWCnSEPXwGg=@vger.kernel.org
-X-Received: by 2002:a05:622a:38a:b0:560:6b03:ea89 with SMTP id
- d75a77b69052e-5608f4c3d19mr323423281cf.19.1798388340124; Sun, 27 Dec 2026
- 08:19:00 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96EB0606A31A;
+	Sun, 27 Dec 2026 16:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96EB0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=Ov79HbbH
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=AAWJwoiWi3sHlknH4i6nqX6aeEM0SaxVtkrHbegEPHTsqDEY3p1XFjIZtL42Wb8CoWZ9FcOrrzqes8PT4D8JCYpaLdBeVB29DuhLxK+fZ8NtaKUUjqz3M7J4DBxCphGB+SQBJcM7WjLqo3YfGC0UuYH/q5KUKj8ox8n9PXl2iVjqTUjX25AiJSXWWJruYdeaySlJb7E03l6hQu0KMXYGMfD3HjJ106yYcWzqlAUhFHahJ3eX2/rLbgCv/vAh0kUF364fPTcgaYW2VcuGreOT866P55CIQnQ3xT/a5FntJXV5VuhDLOIs8lM7kkbgkwc2LyFakCFGsd0bSYhTnRn0xQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pnzbLta7ai7NK+9q9C4p5s60I+o472ZU5irXr8fX4KM=;
+ b=NT/5lt4owrRA803TDZZJJZyHz/0p89frS45nnl4TdwxqEvxf8IECNiTAGe10eXwT2iPVGGYZjcK/uQk6pAFFsQqf4bbQQhrgS/lFwE0FO/h+b2uMRDqDwlRA0ZP8uEACGjwFJBSIeF1aDaa8jtP9yX88dGeOQVKZ+6y5YOziqCtZuyFSkyTCW8xoPU+ak82LWrgpF+ByeT8HX9y81pLgARiPBEK64GJR6x3f0yPgSgI8p173MtlIbhMUdzzEZ2H4wb0SMPj14GhLewKVuavqsJdLm0lsAfBj8w5VnONRwJQqk8Osl4Cjj8yH63uwMRXBBocFaaLIz7VjsoRAVRPTAQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pnzbLta7ai7NK+9q9C4p5s60I+o472ZU5irXr8fX4KM=;
+ b=Ov79HbbHCHS8gYc9RbIhV4QiEzjzRLAa4LDGDa54wW8IVsmNBr1h5wiy5OfyWTFmK+NGxpQic9U+LalJgUiNFBDDuOOrGamB3SQcxTr7Bs8+XYGwk+SC5rIXd0cGxn6UFW/oANbIPSLGsXqeb6orgFzWcpc+3bJsNhJoKdRXbCU602JjwwiwFy65mFK54PoPL0WpVES3Rzi48TU/a0832DCJq1CoYzYFAOeVa/MXq8kWFsqviWl/nC2fXfU2D61dAFaEuQhoe059C1RXAruB0I/yIrzzVup+J/nZFwt2I2WMF0yFNJW4SrsHhggruqJN0Bg2Iase5azqqOKl0PLG5w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
+ by GV2PR04MB583050.eurprd04.prod.outlook.com with HTTP via P2P; Sun, 27 Dec
+ 2026 16:22:43 +0000
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0%4]) with mapi id 15.21.0755.013; Sun, 27 Dec 2026
+ 16:22:43 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
+Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
+	Ranjani Sridharan <ranjani.sridharan@linux.intel.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Kai Vehmanen <kai.vehmanen@linux.intel.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	sound-open-firmware@alsa-project.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	LnxRevLi@nxp.com,
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ASoC: SOF: pcm: set up the DSP widgets in hw_params again
+Date: Sun, 27 Dec 2026 18:22:34 +0200
+Message-ID: <20261227162234.3708703-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR4P281CA0232.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:e9::13) To AM6PR04MB4472.eurprd04.prod.outlook.com
+ (2603:10a6:20b:23::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,248 +105,179 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261026-galaxybook-perfmode-set-v1-1-9524f21a08d1@gmail.com>
-In-Reply-To: <20261026-galaxybook-perfmode-set-v1-1-9524f21a08d1@gmail.com>
-From: Joshua Grisham <josh@joshuagrisham.com>
-Date: Sun, 27 Dec 2026 17:18:49 +0100
-X-Gmail-Original-Message-ID: <CAMF+KebOv2j-vEO7haUVwVFWOuXkgXoQnCHHRwOg5AT8NNor+Q@mail.gmail.com>
-X-Gm-Features: Aa3M54qpYGf3wP_AMc4eP23P8_Zjq9sZiNDoZp_qdY6EQRh9Pu3mMVovuwtJ7R0
-Message-ID: <CAMF+KebOv2j-vEO7haUVwVFWOuXkgXoQnCHHRwOg5AT8NNor+Q@mail.gmail.com>
-Subject: Re: [PATCH] platform/x86: samsung-galaxybook: Accept performance mode
- set without success code
-To: nicola084@gmail.com
-Cc: Joshua Grisham <josh@joshuagrisham.com>, Hans de Goede <hansg@kernel.org>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|GV2PR04MB583050:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 1cc1cc77-589b-407a-be9e-4773c4c4c0be
+request-id: 56a73761-546f-4107-df96-08df6435a232
+X-MS-Office365-Filtering-Correlation-Id: 56a73761-546f-4107-df96-08df6435a232
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|261223233116899003|7416014|19092799006|23010399003|366016|1800799024|5023799004|11063799006|56012099006|3023799007|18002099003|261021135927099003|261022115727099003|261022113327099003|261022105027099003|261022075727099003|261028144727099003|261102123227099003|261009223027099003|261026135527099003|261026121527099003|261021130227099003|261021123027099003|261021133027099003|261026140227099003|261026130827099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	r1uuFpetqwQ1NXk30BdmY2WJh6mRcbQYXXpudZAKI+3b/+0sGHa6O7vUB5WKyd195SLCO8vjRhEn0QZsxtU9iqFr/0aArYEyIfFYypxeOA6rAbWf45xxOLdfmHZMB1BC8SmujK3mWXA2OqLKB/xA/m6+aCGRYjTvDQgQUsx1iCWdexUXjKrHpvINIcS7t77+Ou4tWUsFWTTV8yF86XGxpEVL9Qx+vSIq0Cxn/gQMJo2EoRBvjL7Zvke1S4QIIlCoD0ACpjr+uI97jxvOjaXkQoX+7A6D5Sg3ST+oIocfwmUk0cVkpOjPkaymYD5Oj7hKsrtvopiSNTDSWB+yf0kagHW2DVEMng7cOEmn7iC1umubgX9b1cLeBHMKi30/cEQ2TTQJZ5Yel+FgPWNw1nvpeZ55GVqCupPoLSQPlz7azzWZWojsBa/uuITZF7kcVfxFCHryuhlqaw4sM4W8WYSdPWaEYGhbE8iv7ljXeSBX4BJQxv4/CQWfBLvqWGqqYtjiSnmunBACot0uOCS/7SpwcFGp8W/CPq7I0LlhoY3zQIvr3qbZu7uE2ZzTosW0ILK91PUMBxAq7Apq8DFv4MjdmZ2pYs5wn+Bc7Sxles/dVZ4H2jwIfKALeVfqkrw96pbl
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(7416014)(19092799006)(23010399003)(366016)(1800799024)(5023799004)(11063799006)(56012099006)(3023799007)(18002099003)(261021135927099003)(261022115727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261028144727099003)(261102123227099003)(261009223027099003)(261026135527099003)(261026121527099003)(261021130227099003)(261021123027099003)(261021133027099003)(261026140227099003)(261026130827099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?WthZUiPvogS39AxCaaKB0CAdhscF9iRfX7pCZUYh1jHQtyyNeWE4iU+BLmPz?=
+ =?us-ascii?Q?VFebnI2FWbujf4llEaQdkp39Sb4nan/dthAmtWll2QgcT9SmpftmQra3DsCq?=
+ =?us-ascii?Q?N80xoUB8m3rLQp5BYqovikEZXtWyvrDlpbPEehAUzoPQudVdzB7bvl5vLVb/?=
+ =?us-ascii?Q?fMr9ymr0SdkouTyKYhG766Yt18WqO6DUGm5dGecDLAiv5hRKLJwcHuN/eXPX?=
+ =?us-ascii?Q?FATAmBAaNajc5qK08+7VUryNeqrPRyG/8lDkwcsf20EzZGyhby/7MA2sUz3i?=
+ =?us-ascii?Q?ZIxs0yUwNw7vy7ZoONNkdOjONnJcSX78W1jfjhsRI/OAwUG8Y75ZHhiFzev9?=
+ =?us-ascii?Q?9B+5xeUtB0ei1MoidCGKrqg5WdSC54ClCGvBNrPWaon/hEVWdmHAVRDD5wDE?=
+ =?us-ascii?Q?BcCUPNxf1y6R3yMpFVYD/f/nlb40f93pi+rGVBRd7sErVydRj5LXikYg/3tf?=
+ =?us-ascii?Q?6vEf5rURwrTjgfUd45vQ/N7O6RubownBXJRjQ3HameYniRJteypmXDEgwF5k?=
+ =?us-ascii?Q?rLHFCiB4hozfvuSl90Jhn0HPzPHqFxs9XZvnavAJyzbSkD+oNiIVq4G3sPiR?=
+ =?us-ascii?Q?Qu4f/qk4ms+JmvQbLiHofRWCLl8iJUdVwThzEW5i/UPgDsNkHC8IpF0L/DXj?=
+ =?us-ascii?Q?FaF/+IjWvczEaG+8+ANQrKtlhkqb/k0t7kz2i+vvtCKqykRweIKKKHxl5UNg?=
+ =?us-ascii?Q?11Ic0REjiKJzKTepeZK3F+8kLsUdff/utgcT1YiLP4/zAP2SW1MjP0ZYGzjr?=
+ =?us-ascii?Q?Y9mU76IHu3LgvSupIS2LgJfQNYYJlt5a64fs/2+0WY0VJt2voJ01yw05uVJM?=
+ =?us-ascii?Q?c9YmkeZK0QerpMxv2SHbODYC9i/m9hA9L/YtRrihgdH782qWYRJDwpoQUamA?=
+ =?us-ascii?Q?/Wfj7iCq/wPMYAi4s26V56tXKMIFDMx11GAJXyYNvAtBQIbifTp1UuyVQLlF?=
+ =?us-ascii?Q?RHVBjKFW5ykBtJUCzJngxYdIXZ/Lbvk0xPPeh5FKpghUhPELBDktWugLoSPM?=
+ =?us-ascii?Q?A0c1lkAkB0qxZgP285la/v9pEDqjv5J0RxagXbkHzNauQcFSs4Pr3V2uoa5d?=
+ =?us-ascii?Q?k21YlUt3SrN8Yeum3O+aNGw/dix8jCmrLJfMzpXEJOFKZdYlLNpI3QGjPbUs?=
+ =?us-ascii?Q?VLv5LmmHKaRv+qphig1ERq2JUaSYyfpdwvF9iHPz5y87n9AqSymahhz60zi1?=
+ =?us-ascii?Q?WBENIEXzzqd6iRC2fu/OGIUElUsM12Cu8lc9F1S5JaynDMSHxWQs8HWAGPPo?=
+ =?us-ascii?Q?J2DkRmwLMQklLAzquD9bAe0yXDR+XB33YATc6oTlgx3md5JNGJ3WNRdvDw9N?=
+ =?us-ascii?Q?2fXiYOdZufMvJZwfaGrBU1pgTyyVd7WYvJawwk1rPQVIDOFUAaPvUL4bGDmP?=
+ =?us-ascii?Q?kwDZy/3rzzOdK+n4oBZrgM6kvv0Juf5QZRqyveu7IlYV5ay1KyExWYq49wqH?=
+ =?us-ascii?Q?AehAE+4y6MwWi6v4IzENyc6soEpcQTv1pPb3vUKCJd55X3dnW1AnHOZ+ljqK?=
+ =?us-ascii?Q?DISfmC1DyJZzgHZ/ixorqDNIsxpeG1Or9lCNq2vu33goUpyLBt56frPiLt59?=
+ =?us-ascii?Q?YMha1NXy1Vu3cY4Zq1NvpKVFyO5DAGXSyo5dmjorIqXCUPkj94rov1GPerkN?=
+ =?us-ascii?Q?KAqE2vsU1vrj0c/dpg7FHVpu+jUwgqA2cYsSBZVtylAYP7kCoPv6kkFPABYx?=
+ =?us-ascii?Q?eFW1tDYWnlGINECzAk9Ldcd1bQwr6IpE/R35WvAx7WhTESVXZemEWp3c8BFe?=
+ =?us-ascii?Q?V4CohuRK9g=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 56a73761-546f-4107-df96-08df6435a232
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Dec 2026 16:22:42.9570
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: uy6smii9JowO4qRscyIpe5KYUC0PbW5MPGUCMXqaxR+G0pA+I0SD8ps7Fn01MXKUSRngAVWcxgYf6cky0Uebpw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB583050
 
-Hi Nicola,
+Commit f462697680aa ("ASoC: SOF: pcm: Split up widget prepare and setup")
+moved the setup of the DSP widgets from the hw_params to the prepare
+callback of the FE. The BE is prepared before the FE, and this powers up
+the codec. So with IPC4 the DSP now configures its DAI only after the
+codec is powered up.
 
-Thank you for the patch, and sorry for the slow reply!
+This is too late if the codec takes its MCLK from that DAI. On the
+i.MX95 EVK the WM8962 is the clock provider and gets MCLK from the SAI.
+It loses the register writes done without MCLK, its DAC stays off and it
+does not output the bit clock. The first playback after power on fails:
 
-I compared it with a DSDT from another NP750XDA owner, and it shows the
-same thing: CSXI presets RFLG to 0xff, and the SET path never writes
-0xaa. So reading the mode back looks like the right approach to me.
-https://github.com/joshuagrisham/samsung-galaxybook-extras/issues/89
+  aplay: pcm_write: write error: Input/output error
 
-I have also tested it on a Galaxy Book2 Pro (SAM0429), and all
-performance modes still work, also after suspend (in a build with a few
-other patches). The firmware there does return the success code, so this
-only shows that there are no regressions; it does not test the new
-read-back.
+The next ones work because the SAI is still configured.
 
-Reviewed-by: Joshua Grisham <josh@joshuagrisham.com>
-Tested-by: Joshua Grisham <josh@joshuagrisham.com>
+Set up the widgets at the end of hw_params, as before that commit. The
+FE hw_params runs after the BE one, so the link DMA is already assigned.
+The prepare callback still calls sof_pcm_hw_params(), which sets up the
+widgets again if they were freed by a suspend or an xrun.
 
-Best regards,
-Joshua
+Fixes: f462697680aa ("ASoC: SOF: pcm: Split up widget prepare and setup")
+Cc: stable@vger.kernel.org
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+---
+Changes in v2:
+- Set up the widgets in the hw_params of each FE, instead of setting up
+  all the FEs of a BE when the BE is prepared. v1 touched other FEs without
+  their locks and changed the order on Intel, as reported by Sashiko.
+- New subject.
 
+v1: https://lore.kernel.org/all/20261227152524.3678075-1-stefan.ghetu@nxp.com/
 
-Den m=C3=A5n 26 okt. 2026 kl 20:40 skrev Nicola Nicodemo via B4 Relay
-<devnull+nicola084.gmail.com@kernel.org>:
->
-> From: Nicola Nicodemo <nicola084@gmail.com>
->
-> On the Galaxy Book (NP750XDA, SAM0428) the performance mode SET call
-> applies the new mode, but the firmware never writes the 0xaa success
-> code to RFLG in its response. The relevant part of the DSDT
-> (\_SB.SCAI.CSXI -> HIPF) is:
->
->     Case (0x02)     /* GET */
->     {
->         IOB0 =3D BEST
->         RFLG =3D 0xAA
->     }
->     Case (0x03)     /* SET */
->     {
->         PRVM =3D BEST
->         BEST =3D IOB0
->         Switch (BEST)
->         {
->             ... /* update EC and DPTF state, no RFLG */
->         }
->     }
->
-> The platform profile probe ends by setting the balanced mode, so the
-> missing success code makes the probe fail, platform profile
-> registration fails and, as that error is fatal, the whole driver fails
-> to probe:
->
->     acpi SAM0428:00: failed to execute CSXI; device did not respond with =
-success code 0xaa
->     samsung-galaxybook SAM0428:00: platform_profile probe failed
->     samsung-galaxybook SAM0428:00: error -ENXIO: failed to initialize pla=
-tform profile
->
-> This also takes down the features that work fine on this device: the
-> battery charge control end threshold and the power_on_lid_open and
-> block_recording firmware attributes.
->
-> When the SET response has no success code, read the mode back with GET
-> and treat the SET as successful if the mode was applied. To do this
-> without logging an error on every mode change, split the evaluation of
-> the ACPI method out of galaxybook_acpi_method() into
-> galaxybook_acpi_evaluate(), which does not check the response codes.
->
-> With this change the driver probes on the NP750XDA, the low-power,
-> quiet, balanced and performance profiles can be selected and read back,
-> and the battery threshold and firmware attributes work.
->
-> Fixes: 56f529ce4370 ("platform/x86: samsung-galaxybook: Add samsung-galax=
-ybook driver")
-> Signed-off-by: Nicola Nicodemo <nicola084@gmail.com>
-> ---
-> Tested on a Galaxy Book NP750XDA (BIOS P22CFD.047.240905.HQ, 09/05/2024).
-> ---
->  drivers/platform/x86/samsung-galaxybook.c | 75 +++++++++++++++++++++++--=
-------
->  1 file changed, 57 insertions(+), 18 deletions(-)
->
-> diff --git a/drivers/platform/x86/samsung-galaxybook.c b/drivers/platform=
-/x86/samsung-galaxybook.c
-> index 99f72b204..8134fcfc6 100644
-> --- a/drivers/platform/x86/samsung-galaxybook.c
-> +++ b/drivers/platform/x86/samsung-galaxybook.c
-> @@ -220,8 +220,12 @@ static const guid_t performance_mode_guid =3D
->   * ACPI method handling
->   */
->
-> -static int galaxybook_acpi_method(struct samsung_galaxybook *galaxybook,=
- acpi_string method,
-> -                                 struct sawb *buf, size_t len)
-> +/*
-> + * Evaluate the method and copy its response into buf without checking t=
-he
-> + * response codes; most callers want galaxybook_acpi_method() instead.
-> + */
-> +static int galaxybook_acpi_evaluate(struct samsung_galaxybook *galaxyboo=
-k, acpi_string method,
-> +                                   struct sawb *buf, size_t len)
->  {
->         struct acpi_buffer output =3D {ACPI_ALLOCATE_BUFFER, NULL};
->         union acpi_object in_obj, *out_obj;
-> @@ -254,20 +258,6 @@ static int galaxybook_acpi_method(struct samsung_gal=
-axybook *galaxybook, acpi_st
->                 err =3D -EPROTO;
->                 goto out_free;
->         }
-> -       if (out_obj->buffer.pointer[GB_SAWB_RFLG_POS] !=3D GB_RFLG_SUCCES=
-S) {
-> -               dev_err(&galaxybook->acpi->dev,
-> -                       "failed to execute %s; device did not respond wit=
-h success code 0x%x\n",
-> -                       method, GB_RFLG_SUCCESS);
-> -               err =3D -ENXIO;
-> -               goto out_free;
-> -       }
-> -       if (out_obj->buffer.pointer[GB_SAWB_GB_GUNM_POS] =3D=3D GB_GUNM_F=
-AIL) {
-> -               dev_err(&galaxybook->acpi->dev,
-> -                       "failed to execute %s; device responded with fail=
-ure code 0x%x\n",
-> -                       method, GB_GUNM_FAIL);
-> -               err =3D -ENXIO;
-> -               goto out_free;
-> -       }
->
->         memcpy(buf, out_obj->buffer.pointer, len);
->         err =3D 0;
-> @@ -277,6 +267,31 @@ out_free:
->         return err;
->  }
->
-> +static int galaxybook_acpi_method(struct samsung_galaxybook *galaxybook,=
- acpi_string method,
-> +                                 struct sawb *buf, size_t len)
-> +{
-> +       int err;
-> +
-> +       err =3D galaxybook_acpi_evaluate(galaxybook, method, buf, len);
-> +       if (err)
-> +               return err;
-> +
-> +       if (buf->rflg !=3D GB_RFLG_SUCCESS) {
-> +               dev_err(&galaxybook->acpi->dev,
-> +                       "failed to execute %s; device did not respond wit=
-h success code 0x%x\n",
-> +                       method, GB_RFLG_SUCCESS);
-> +               return -ENXIO;
-> +       }
-> +       if (buf->gunm =3D=3D GB_GUNM_FAIL) {
-> +               dev_err(&galaxybook->acpi->dev,
-> +                       "failed to execute %s; device responded with fail=
-ure code 0x%x\n",
-> +                       method, GB_GUNM_FAIL);
-> +               return -ENXIO;
-> +       }
-> +
-> +       return 0;
-> +}
-> +
->  static int galaxybook_enable_acpi_feature(struct samsung_galaxybook *gal=
-axybook, const u16 sasb)
->  {
->         struct sawb buf =3D {};
-> @@ -581,6 +596,8 @@ static int performance_mode_acpi_set(struct samsung_g=
-alaxybook *galaxybook,
->                                      const u8 performance_mode)
->  {
->         struct sawb buf =3D {};
-> +       u8 current_mode;
-> +       int err;
->
->         buf.safn =3D GB_SAFN;
->         buf.sasb =3D GB_SASB_PERFORMANCE_MODE;
-> @@ -589,8 +606,30 @@ static int performance_mode_acpi_set(struct samsung_=
-galaxybook *galaxybook,
->         buf.subn =3D GB_SUBN_PERFORMANCE_MODE_SET;
->         buf.iob0 =3D performance_mode;
->
-> -       return galaxybook_acpi_method(galaxybook, GB_ACPI_METHOD_PERFORMA=
-NCE_MODE,
-> -                                     &buf, GB_SAWB_LEN_PERFORMANCE_MODE)=
-;
-> +       err =3D galaxybook_acpi_evaluate(galaxybook, GB_ACPI_METHOD_PERFO=
-RMANCE_MODE,
-> +                                      &buf, GB_SAWB_LEN_PERFORMANCE_MODE=
-);
-> +       if (err)
-> +               return err;
-> +
-> +       if (buf.rflg =3D=3D GB_RFLG_SUCCESS)
-> +               return 0;
-> +
-> +       /*
-> +        * Some devices (e.g. Galaxy Book 750XDA) apply the new performan=
-ce mode
-> +        * but never set the success code in their response, so read the =
-mode
-> +        * back to check whether it was applied.
-> +        */
-> +       err =3D performance_mode_acpi_get(galaxybook, &current_mode);
-> +       if (err)
-> +               return err;
-> +
-> +       if (current_mode !=3D performance_mode) {
-> +               dev_err(&galaxybook->platform->dev,
-> +                       "failed to set performance mode 0x%x\n", performa=
-nce_mode);
-> +               return -ENXIO;
-> +       }
-> +
-> +       return 0;
->  }
->
->  static int get_performance_mode_profile(struct samsung_galaxybook *galax=
-ybook,
->
-> ---
-> base-commit: 9d3475065167197742b0882aff21cf8e78393277
-> change-id: 20261026-galaxybook-perfmode-set-cb1b40c7025f
->
-> Best regards,
-> --
-> Nicola Nicodemo <nicola084@gmail.com>
->
->
+Tested on the i.MX95 19x19 EVK (IPC4, v7.4-rc1 based): the first playback
+after power on failed 6 out of 6 times before and 0 out of 6 times with
+this patch. Playback and capture at the same time, xrun recovery and
+playback after s2idle with pm_test=devices work. Also tested on the
+FRDM-IMX8MP with IPC3 on linux-next.
+
+Not tested on Intel or AMD hardware. After a suspend the widgets are still
+set up in prepare, as before f462697680aa.
+
+ sound/soc/sof/pcm.c | 36 +++++++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 17 deletions(-)
+
+diff --git a/sound/soc/sof/pcm.c b/sound/soc/sof/pcm.c
+index b4305dc43d61e..1eac423db9e37 100644
+--- a/sound/soc/sof/pcm.c
++++ b/sound/soc/sof/pcm.c
+@@ -123,8 +123,10 @@ static int sof_pcm_hw_params(struct snd_soc_component *component,
+ 	const struct sof_ipc_pcm_ops *pcm_ops = sof_ipc_get_ops(sdev, pcm);
+ 	struct snd_sof_platform_stream_params *platform_params;
+ 	struct snd_pcm_runtime *runtime = substream->runtime;
++	struct snd_soc_dapm_widget_list *list;
+ 	struct snd_sof_widget *host_widget;
+ 	struct snd_sof_pcm *spcm;
++	int dir = substream->stream;
+ 	int ret;
+ 
+ 	/* nothing to do for BE */
+@@ -203,6 +205,20 @@ static int sof_pcm_hw_params(struct snd_soc_component *component,
+ 	/* save pcm hw_params */
+ 	memcpy(&spcm->params[substream->stream], params, sizeof(*params));
+ 
++	/*
++	 * Set up the widgets now and not in prepare: the BE is prepared before
++	 * the FE and that powers up the codec, which may need the clocks that
++	 * the DSP provides once its DAI is configured.
++	 */
++	list = spcm->stream[dir].list;
++	ret = sof_widget_list_setup(sdev, spcm, params, platform_params, dir);
++	if (ret < 0) {
++		spcm_err(spcm, dir, "widget list setup failed\n");
++		spcm->stream[dir].list = NULL;
++		snd_soc_dapm_dai_free_widgets(&list);
++		return ret;
++	}
++
+ 	return 0;
+ }
+ 
+@@ -319,11 +335,7 @@ static int sof_pcm_prepare(struct snd_soc_component *component,
+ 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
+ 	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(component);
+ 	const struct sof_ipc_pcm_ops *pcm_ops = sof_ipc_get_ops(sdev, pcm);
+-	struct snd_sof_platform_stream_params *platform_params;
+-	struct snd_soc_dapm_widget_list *list;
+-	struct snd_pcm_hw_params *params;
+ 	struct snd_sof_pcm *spcm;
+-	int dir = substream->stream;
+ 	int ret;
+ 
+ 	/* nothing to do for BE */
+@@ -356,20 +368,10 @@ static int sof_pcm_prepare(struct snd_soc_component *component,
+ 		return ret;
+ 	}
+ 
+-	list = spcm->stream[dir].list;
+-	params = &spcm->params[substream->stream];
+-	platform_params = &spcm->platform_params[substream->stream];
+-	ret = sof_widget_list_setup(sdev, spcm, params, platform_params, dir);
+-	if (ret < 0) {
+-		dev_err(sdev->dev, "failed widget list set up for pcm %d dir %u\n",
+-			le32_to_cpu(spcm->pcm.pcm_id), dir);
+-		spcm->stream[dir].list = NULL;
+-		snd_soc_dapm_dai_free_widgets(&list);
+-		return ret;
+-	}
+-
+ 	if (pcm_ops && pcm_ops->hw_params) {
+-		ret = pcm_ops->hw_params(component, substream, params, platform_params);
++		ret = pcm_ops->hw_params(component, substream,
++					 &spcm->params[substream->stream],
++					 &spcm->platform_params[substream->stream]);
+ 		if (ret < 0)
+ 			return ret;
+ 	}
+-- 
+2.53.0
+
