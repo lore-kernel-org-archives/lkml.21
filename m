@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798405155;
-	b=NVLgWnTy2UGJvtIPuJLLJu1LBsXuTg1CS6VEQJab9iccBCWsqYyRNlCRjec5hhR8mVvi
-	 AuPU8lnpxlYcLUijklv3eC29I2yZPznM3KAjefWLy9oO+FrAJ7uLFkd5GsrHY5m9XuwoC
-	 Pc4Svea2wTqfE9c346YpLUxTeGOAQpZMc79Gto+v6bgjVMGuyxIRA3Bo7OXbLryHkmJZ5
-	 QkwUQGyWc07JtwM+1/+W1rNe/WyPT6zKxs2mZ52Co4nSks8B5N+82J4Y4Xpn3WCmAPeML
-	 KCmmiOOg6cn7osBH6qYS1z/dSTB6XOW0JGZN9gOCiaM2Z0vnmrFP9TZ5HsoNZE/VzoQ==
+	t=1798405162;
+	b=l1KW0+D+ShAkMJAyGpolKkBE2ThCIdxJ33fb5rZx1VoD/hhyLpb4dT+pZn+yFwfeH1d0
+	 44NiyY5UOyBprPwZNNo2F0uyhqUuy+oc61CJtun688EtgzJa15BUPU+B+vcI03LJciDL2
+	 fu+akbwweheG3THbqzwHLRNc/GJ6Rf4TLaDh1WkWJBX3nNCybq0/MfznTLweBOaWu7wsI
+	 jK6rmGKExDKp6H6/1lQaWa6atCY4rnYI8npZlun33pScT6qpalFUsXuzdHFrDA28Pt3L+
+	 amO3YpbieZTH+Mbd84LMnbYEETV9QCQbqnaRcmWod0onr38AhTR7MbyQj0S+UULh9AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798405155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798405162;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MudRE7yHdJ2yFH92m++YwQi08IXvgWG2s4hEEqHxaHU=;
-	b=fyBZ2t6vxEtRO8EmKa3k4y+wT8K+Gy5b4dVizFGpb4fEXEjpr+6M4YCoHHotfP+n7K6l
-	 XqVgQYfkQg1pyCRAiN52C7Df0hsHTph8SiBKA/CEF4ymlTgxQiwypsa6Uv0MrgIjPmYUU
-	 jLhYuiZI6GgXYMBXn5kzDhOxY5zUPmx+6wxUd2egFac4+LG/aRv2HIQsySRwX0q2nxr5r
-	 57oX6mP5H2AROU+M44PEfn/wJ4exn0J9Mh5zMprc3NPK9NntJTDtnmLJ/Pjot5A8Xkuxy
-	 2lZZqtWto6Pk/JR46AC2fEXreQQyfbhR0PWmN1EOtFzsTuGoZzsrGwVDUGjFQROGkyQ==
+	bh=ti9x33ZxkccJuPNMn/wst8qgmVNyWST5yBLRll5OmYo=;
+	b=0Ii3cd3K2QVOit6x2ZauSb4mQM7sjgtFJuVPq+nFb8j2MoeF2bLylHGBg5hJxLAEo+4a
+	 36+kgda7noqLKylpLqKBYj/tmXKmYjeby2CAQNaSkdel1Sri3c6vY+a/rN+mwjPrfWnoI
+	 GaFZAdrDjheyOMrVG1tAG5198t/6QVMU6udn9G3WJ5412W+Ba+EkdufNZO2xMz+IjI75q
+	 Cd5o5IsYFAysbSNvXPJzUTMfsHTlOfqhqZgOG5eE2exfv146cEnjwEvejhAvlm8xgQCx9
+	 aPWwqG7SHQwBjcbmkvndW9sFPa4fvZA/B+JAxO1ImKwoS2Nzy0YnWscUdZJcprHCIKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djLrigoS;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xl3Ycm8w;
+	arc=none smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207D9606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 20:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 207D9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C42606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 20:59:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3C42606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=djLrigoS
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4efce28383aso2910792f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:59:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xl3Ycm8w
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c5c022939aso3206516e87.3
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:59:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798405153; x=1799009953; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MudRE7yHdJ2yFH92m++YwQi08IXvgWG2s4hEEqHxaHU=;
-        b=djLrigoSwDxwYdsRTgv8zh8edSal6nRJTjs/uH5QmnxyNKxgCNlSG5egCYJt7mY6eg
-         H0N2/AnxrH+71ljA3TG/+M7rcdmjWp3LV/XrfmPLRnPdLv5YP+qc6Qsfgfn2FmuIw7H3
-         t2ovmBHf3FCF4AxX6xKKaexfFZv1F8w2cdSgLdO+HbjhwD7QVMNYKVbjJy85j8XnSSkR
-         GTwidQAwrkf4C/8uYVpoxUnfLH9t61oyAwTBl1clfKFiygr3a7S9JhOO3Tzpnpv/Zp6q
-         eQegU7ldsTNbkNB6ayAWwts/N+juUJmhf7rNDrx/txQlFLOpPIytro2Ro00wVv8Zx0jl
-         EE2A==
+        d=gmail.com; s=20260707; t=1798405160; x=1799009960; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ti9x33ZxkccJuPNMn/wst8qgmVNyWST5yBLRll5OmYo=;
+        b=xl3Ycm8wUe/i+ZsGLOXIRBzc4lZJkjtWKCT297/AVYDWLvpwOVp6aTYI++QcVGReII
+         LB0Tb+3FbOkr+M1olKIgUHeqbK67zVUVOGU4+Ww4ACZaYYmPrzVqdtFGmQmnkY9grrBu
+         fbGz6p7UKr9E8gDn20X6mYy0mnmEfw2CbCaCeIL8M/ToDAOvfThj0IX+CXCWPsH6WYiM
+         W8MAlfGwLdNB9o4iRstFJ3UBS7eyoGnQbwQgF+z2EU2mhIUzpb6sVHWVcS5jS/LB/Km6
+         bQ5sg9g3eUxCQiuP0N+X6XqYGM8mhDNn+z0GatzG1819EGr7pIzZvFxvW+Vy5tnVbMNJ
+         4iFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798405153; x=1799009953;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798405160; x=1799009960;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MudRE7yHdJ2yFH92m++YwQi08IXvgWG2s4hEEqHxaHU=;
-        b=VHhAte+hn2xrl+2uw2GTt7oG3e7lP1KrL0bXLxiPyzOwcbNPZCEz+xF6cAnZGmRi6W
-         vM/sfoecfH9cYSkix7qVP3Aq8AKEGvXomMxYlInFo4QBLAWfWvxwkQqbfR/ypMM1C2H1
-         1w8/6vMOgw1B6PCloUm0qm46ebIbI312+zU3ba3qI9HrVBU01L7jBNcsBG6/YZf+/cT7
-         W39W+EwBblwMiuU/GHg8HRpjkk5xwBub5B5Mx8uDGb/38wYtFxZFpOJjEM6gmGzGI3Le
-         TiFxcADHHIOQenmXwGAO0fkGlRfq+n+CUQzIwYqZIZULK2E6RiPjDorzcoLnlSQy1pt9
-         HYHg==
-X-Forwarded-Encrypted: i=1; AL+hErEP15/xn+m4RW8B6+AWK/N0lnLPYpm1fMPlqExOeMityyaI/h+R//e0MRqEkBANEO9WPk62DT0UeDgMPgc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwEIcSbziqPgmdIJT5GKxxgKVFySZfs1cKdqMjz/ahUcpEhEEO
-	nqRfN7QlKrL2RlooEpcKV6Cufe89IeKHWOSiDHZyZtUqw6awfZIpYMkI
-X-Gm-Gg: AZFdTZccHvCdA3qfuq+o1g/sFTHOyRWvHbCIQ8fZpl7QDw9fCl3ESkdFjhpqJ44LJM5
-	DJbgGS4o2cBQZOKntzUCz89GmLtoeTbDDgWlZF/e1KgN4j0Ndht+FwMX6y3gN9kOfmGbgmZkX4T
-	JQACvzua0Bco66ucjXN+ogkls20mckAb/O6v3u5oRBBax7eVV/lO6OR7KDHX0pMZ0rbRMdooLFm
-	xnUNrVibJpmHi5+pl3XB631wWukNPAmgS/pTnzicYnwTt0pIYu77Nnj6BVuYjQHkuLGkakD4aSj
-	FW7lENNaTCgH6pjJtTut4sPbhDol2f39dBr232Apydq1L/BWPepbXDEUr8WKeA/ZauW8qdp+ftY
-	9I0xL+Iw5pJpVKqy0ckKSXe2aIzi/QioTLW+oB8hnslSo9Z27p58OBuErmC1YrIShkRSSLFw+pf
-	H3qdZCAe2ee/fPetmC8nhTfapI5jBbI1Ks/UaENuctOqXM6hOPm1UqDZPhWX3MV6EC+Kh544Pim
-	AvOe1MPJnX7585CfpU1svILPLNrDrJrJ8F0NAmq2HheURFmVVOAcq/syYmWl7xvbsYH9dmEv4nf
-	zCsxQyEnHecx3kx4LKJg/FnTBTxVBKw1YYRXvwmGqQ4amKzy8urOCFE0WZHT0CoewuoxyMwRaMM
-	Fc5EZwA==
-X-Received: by 2002:a05:6000:26cd:b0:4f1:4e8c:495b with SMTP id ffacd0b85a97d-4f14e8c4b20mr16772563f8f.14.1798405153232;
-        Sun, 27 Dec 2026 12:59:13 -0800 (PST)
-Received: from ?IPV6:2606:4700:110:818f:16d5:f46f:e7b5:5e2a? ([2a09:bac5:58b5:2682::3d6:69])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm51857584f8f.21.2026.12.27.12.59.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 12:59:13 -0800 (PST)
-Message-ID: <5756ea09-3924-4473-b662-aae745e13aa9@gmail.com>
-Date: Sun, 27 Dec 2026 23:59:06 +0300
+        bh=ti9x33ZxkccJuPNMn/wst8qgmVNyWST5yBLRll5OmYo=;
+        b=m5Uddgnvrqb/Xkss4/Cu3u1CtytzETsyMJWo8HkGXC8iuKw9cS2E09uVGpuU+F17CX
+         7kRQAK8S9pMCAc/C7z3+mcU0Eb+TmF7njB2BBwnNIcmD7VBgOc6OPnkBzt94ytu6GCYp
+         6AuEc8tdT6SifhhBdmSJa45cDjnNEo/osOYyMELYmK8mgn6Ga6KfvI0rkgXqxh6LWCU8
+         TpTQnoxesq4dbl8LD0IuCIJ9xy/24b0c2qNtz6np/yV86l8doBdgvZI3m+Yxwq6DhCqb
+         5Gpc1Qj5Thp2q4DrGSSmxll5dQT0vGkT4GRh0VLcGB5pjhHZhrp10RRrMn/rpiDETuSl
+         WQaQ==
+X-Forwarded-Encrypted: i=1; AL+hErHzziLBR1sUTtaBgA9+niy7+PlGpa4a941DifL2pp9y/UqXH+z9aDuyf/iBcHqK/NZPd5/x6OotP1i4h4A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQybFSfVyJtcwsGNNfAxpQJL7kVds/fabewfr/Uz4Q1eWBmEwD
+	jQ85JFblv/yaWyQGJOf5CPXDXOo598w5cOsSl48UiyoU+sPYimlTofv1
+X-Gm-Gg: AZFdTZf6+ULrf5nUGIF4eMWoOd7VeJYnjGGwnGhVs1y+4vcryhK84mAdlSOxnKULIJJ
+	3CBad42lmP97Fy0HHv3ucabnO7gtFj0qhD4HpocEyi1uaigXHIaeETMBECInKOcSNxPPJ9MB4fK
+	4Ufwi8CrNzjbaPQKxiefBay9yRYvBmzGxAoismBnqjqwSqGVupHcRo3gF4QfmGQUyg2ncwXSxWD
+	/8nmzFkEK3mxFzO/IKUh0Xm1LsZm1XOOqh/K5W4CVlkZsArvVNUCUWFvqWJ0YPn2DZKPvNkUG02
+	nDkDiGsJaVcvkxdC9rFHoblWaayhZF5wBmsC7X7w8xGTjp252Di+CCYCgAbMdR9yrjqtBrxswpT
+	pn968glp+3fi8zRIOmwZ10mOBgTi3xfBOEzDuxmyKONn06bANJ7dRsZXRxkA9ozDtkArkDTOsx6
+	+2vUBgiPrC5x0jzXN82eReoZTFWMzR2tL+Y9HrZknx10Xs/0Wsig27mVpYlZfadd4NpY6eJbl+S
+	KWbHOjWtp3Hi7qz0rgBIcY6nNIJy8khOkCuKbWWi+Xxf4l/Victn5G+jj4oBrfJ8V7Ds0T295tG
+	8tgoQuejmv93s87HMTnh2E4n45eu1HUqZhJ6fKyMYfa6i7YI5fVSoNoHlJQyQnk9Zu7V+K8kfOI
+	9gQ12h1BKlf9t
+X-Received: by 2002:a05:6512:b85:b0:5c5:dfe4:fe6b with SMTP id 2adb3069b0e04-5c5dfe50056mr1397087e87.1.1798405159690;
+        Sun, 27 Dec 2026 12:59:19 -0800 (PST)
+Received: from NB-PW0860Z8.ptsecurity.ru ([185.169.100.78])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5d8c3764fsm1963856e87.20.2026.12.27.12.59.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 12:59:19 -0800 (PST)
+From: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH rtw-next] wifi: rtlwifi: rtl8192ee: read the frequency offset as a signed value
+Date: Sun, 27 Dec 2026 23:59:16 +0300
+Message-ID: <20261227205916.6023-1-i.t.akhmetshin@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,101 +95,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/x86: asus-nb-wmi: Ignore spurious 0xe5 events on
- GU605MY
-To: Denis Benato <denis.benato@linux.dev>,
- Evgeny Volferts <eugene.wolferz@gmail.com>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D . Jones" <luke@ljones.dev>
-Cc: Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261015163029.107250-1-eugene.wolferz@gmail.com>
- <d27c2b12-8968-4eec-b925-d5345ba1821e@linux.dev>
-Content-Language: en-US
-From: Bartu Alev <bartualev@gmail.com>
-In-Reply-To: <d27c2b12-8968-4eec-b925-d5345ba1821e@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+The PHY status reports the carrier frequency offset of each path as a
+signed byte, but path_cfotail[] is declared as u8 and is widened to an int
+without a cast to s8. A small negative offset therefore turns into a large
+positive one: -3 (about -7 kHz) is read as 253 (about +617 kHz).
 
+rtl92ee_dm_dynamic_atc_switch() trusts this value in station mode and moves
+the crystal trim to its maximum, away from the frequency of the AP.
 
-On 10/20/26 1:12 AM, Denis Benato wrote:
-> 
-> Hi Evgeny,
-> 
-> Thank you for your work!
-> 
-> I am thinking that a quirk with e5 in the name is a bit overly specific...
-> 
-> That code has never been handled and is just the EC repeating some settings.
-> 
-> I am thinking that perhaps the best thing to do is just create a case 0xE5 that
-> simply does the ignore with no quirks check and a nice comment outlining
-> why it is done.
-> 
-> I don't see asus repurposing that for something else honestly so it should
-> be future-proof enough and will potentially avoid this to other models as
-> well.
-> 
-> On the other end it would be cool to know what that really is telling us...
+Cast the value to s8.
 
-Hi Denis, Ilpo, Evgeny, and Seyed,
+Found by reading the code. Tested on a router with an RTL8192EE
+(big-endian MIPS, Linux 6.18) as a station, together with other rtlwifi
+fixes: the connection is stable.
 
-0xE5 is the Battery Health Charging notification trigger. It is backed
-by DSTS(0x00120057) (ASUS_WMI_DEVID_RSOC).
+Fixes: b1a3bfc97cd9 ("rtlwifi: rtl8192ee: Move driver from staging to the regular tree")
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
+---
+ drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Two conditions trigger 0xE5 on FA507NV:
-
-  1. Long-term AC / 100% charge reminder:
-     After long periods on AC, the EC repeats 0xE5 every ~10 EC ticks.
-     It stops when AC is unplugged or 0x00120057 is read/written.
-     Linux never reads 0x00120057 after boot, so the loop continues.
-
-  2. One-time 24h full-charge expiry:
-     A single 0xE5 fires when 24h full charge ends and the limit
-     returns.
-
-When 0xE5 arrives, DSTS(0x00120057) reports these bits:
-
-  Status bits (live on 0xE5):
-    - Bit 9  (0x00000200): Long-term 100% AC reminder active.
-      If the limit is 100 (and >= 30 days since setup), Windows
-      shows a full-charge warning prompt.
-    - Bit 11 (0x00000800): 24h DeferredLimit active.
-      On 1 -> 0 while the limit is not 100, Windows syncs the limit
-      and shows a "one-time full charge finished" prompt.
-    - Bit 13 (0x00002000): Smart Charging prompt flag (models where the
-      top byte of DSTS(0x00120057) is > 4; inactive on FA507NV).
-
-  Capability / state bits (boot DSTS(0x00120057)):
-    - Bit 16 (0x00010000): Battery Health Charging supported
-    - Bit 19 (0x00080000): Long-term full-charge prompt supported
-    - Bit 20 (0x00100000): Forced 80% prompt/timer supported
-    - Bit 23 (0x00800000): 24h DeferredLimit supported (started via
-                           DEVS(0x00120057, 0x80), or 0x180 with Smart
-                           Charging active)
-    - Bit 24 (0x01000000): Newer DeferredLimit version flag
-    - Bit 25 (0x02000000): Current charge limit readable in bits [7:0]
-                           (60..100)
-    - Top byte > 4:        Smart Charging supported
-
-On FA507NV, DSTS(0x00120057) returns 0x00890200 when bit 9 is active
-(bits 23 | 19 | 16 | 9). Bit 25 is 0, so [7:0] is unused here.
-Reading DSTS(0x00120057) clears bit 9 without changing the limit.
-DEVS(0x00120057, 100) also clears it on Windows.
-
-I came across these findings while trying to figure out the charge
-limit; I hope they help clear some things up.
-
-Best regards,
-Bartu Alev
-
-> 
-> If you don't come up with an answer I would defer to Ilpo whether preferring
-> reducing quirks or keeping the symmetry within that key_filter function.
-> 
-> I am fine either way.
-> 
-> Best regards,
-> Denis Benato
+diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
+index 658591b..9652da6 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
++++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
+@@ -191,7 +191,7 @@ static void _rtl92ee_query_rxphystatus(struct ieee80211_hw *hw,
+ 		if (bpacket_match_bssid) {
+ 			for (i = RF90_PATH_A; i <= RF90_PATH_B; i++)
+ 				rtl_priv(hw)->dm.cfo_tail[i] =
+-					(int)p_phystrpt->path_cfotail[i];
++					(s8)p_phystrpt->path_cfotail[i];
+ 
+ 			if (rtl_priv(hw)->dm.packet_count == 0xffffffff)
+ 				rtl_priv(hw)->dm.packet_count = 0;
