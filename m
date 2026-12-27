@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798381710;
-	b=LQoLzUuDMOVqplJkUdV2AWcjeD61fdpQG6bYUvNUDfgYJU9Yjuug4x9P2ll56ncl20ps
-	 11bci2OhZmYa20XkbQzxTMwTJ2khihFxgSRtm1nhbCH6t450AputTSrOlkVsaQdXo+P1K
-	 Vmr9TqNpAcTo08xUFm323QZz1oOjqkRr/bZSF95olhEnmsjT/emWPZWDJDAs2fucC/Flh
-	 a/2tthU3hr5+zc3i/YVoa1O9F9Wc06+Ces1eNjVpJV3syCjfVIzLXv+fWYI6gbH18TPzk
-	 h6dke0+/N27iAGkTBjW/ioluM0btyQA32ZXOYfzjCrDQ7Y4K1MMHJVJUPAL/331znEQ==
+	t=1798382013;
+	b=AJqFQ7YEzFxLvzKQuHXs+q3NmDCcTZo6hkXCjnyLqQsRVFNYPIKBzEr+DJUu9oVlhfJ8
+	 4nHowD/EChGucF8Fe2W0kylVnLVjVb4Fo1ebYEm+KsGbPaIcqdqQCyfilaMmUekD3Fm5v
+	 TJl8FWjexnYi2UuNme93rs4AtvDm7PA8YAr1BW5ydN/4KSe68t54+DL3ud1mtCLNyiwlN
+	 Z6empH5loWG/hBulVXWbh/0AnywHt3LPBFawvlgn8wa6EZzpanhtCazgVVANFw+gB9j5B
+	 un0QKOXABuTCg1X9D6H+YL3mz9RqT40anw9l+fabeCmMF4lck4/ixV3ftTQR6RJUpRA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798381710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798382013;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rYsv8caBDDE7R0bHXG6jTycMdjpbAH949caKzq3tvtY=;
-	b=LUZ+unWQKWRxPSuzoM+q94uVaTRO0aIsvvkk9L+gT3/xerfRJ1hT0H+N4Adkh6FduwYA
-	 vnZEyVxbmo+0+HyFBOgnXLmdEgD1qtqZxV2+5uRA3vyYhYieguFBTgfnJg+vCVHBEtEvc
-	 u6U8m+K7/1CrhyWO6Xlv7hDAwYAnxq5BmPFNntoD0Rz7seEEFV8409x2ml/ewrKfnpuER
-	 7WGyxsHC+BqvjYFLflL4IIUO+Yy95k9sl6EqMLkVWQ7WIKqkcLx7VVeH8bs4nycfuZDT4
-	 TNylJTsS01utgrrHd5UDrsAjtFwKW29iytPpvei3jMuwReaaIhhC3RBIa+6tLANxnnQ==
+	bh=oUfbg8iMCEaP7Q+2b+k/br5tTxSX1OCBdD5oyzPnAQo=;
+	b=YwUjSHVYuWkSx1GEtN8mbOMgJUE8I+5+bxJNHz5FWzQWC+gkqo1DDrTfpY9kejDJLd6G
+	 Bnw/fS2o9B2eUm3brFMn2mB67lKQAEI74Z7cxhaYm7LMTkhgk9cJwP85w0BoC7a3jRwa+
+	 q5Zl6ApsBH7OXx294Ocuxm6jIwGtkuBLvAa15V3iTubz2yi4Xa/KVoo32eVlGVdfN9Hpi
+	 1CU3mXsksJjohwVG5Qs+kwGYGYcYNyLewuYhxb1V6mvyPiFfOq9PGpwcrt78bb9GPWG5+
+	 cAUNyAE1ZkfIDB3GEk4B7HWLCHPgKKG3qzyt0ObD3iSSBHSxk3ce6v9Nozu2ibn89FA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZr9hjN3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RD+YUk53;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65169606A324;
-	Sun, 27 Dec 2026 14:28:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6FE606A31A;
+	Sun, 27 Dec 2026 14:33:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZr9hjN3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RD+YUk53
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798381710;
-	b=FTh2kCPXAnx2R5WHJnf+BpvcdtiIqNSw7YpAuXjCnTcrAR0M8rNedPTlWXqox3L9RzVa
-	 r1vYK+bK9EDtNyfwdlPqaB49ygp3XyHU+Ihay/RdsORFT5ijn6mdOf+O7FMrJjIc2Kt8+
-	 cPqpEfiTD15TLUADc7lC9Jniy6Refjey/yoXQBORE1lPwvBkbEfe5X7s63T+6AUmJpA/e
-	 yhhboyHrUQJdWbnX9T8hvAVesf8n76UFdiOGlIHT6bSlq3++0PTuZ7NYeDce/N/I73DPb
-	 nNRKfiTddPZxhy4YAEwoP/yyKma4xUgFizP0Fp7/cOSc8AgaiPhATIs4geFI1J/QDOQ==
+	t=1798382012;
+	b=VBUcEG0d4xPQRLwXtr/BOrfSb70JBiLXv59k1ZulwCe+VyUlGukCC9nqslMpBGSmSS4Z
+	 51zp/3Z4bGdzenYOzaK7kAGZVXnqBwQK83WmYShauiBqP3IFXutsNNvfPB4gyJJp8gD4F
+	 +14p0oNp558nehNk6ZNRxUwDlcxYkd0rES0v2opCLWn8xIS3cZVUMIdl+4dHngLdzYqOw
+	 9SB8vCrr4SrlhyEVwyDEROoDBy28PVk2fk/lSq/Pj5R75Jg34/kLYyX+F7T8kTT+Yj27U
+	 uh66nY4BmfqydinlI0RsLfNxglUVLf2ZABypH/0kZWRY6ZQA8dvhDdHtW39xi1HcLVA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798381710;
+	c=relaxed/relaxed; t=1798382012;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rYsv8caBDDE7R0bHXG6jTycMdjpbAH949caKzq3tvtY=;
-	b=R4Tx17wO96Zqi4c9ybTEB6JadgvoEdJL+IhixZqMmwFvgKMwZgfQ+3tnCOJKH2HRQkkq
-	 1Q1bolqmV+OdOCYm8HvsVbEvSvRET4WmpY/czesmv+xLbUEQnHyT/0VRKGK6rJUsX6X+Z
-	 +wLVeS8HLO1ylDVwEqwESAdShnWw+Xc23zzL/ws02C36o71f+rjOjyODDlmR9/VM+4ZG1
-	 +yvF+UclBHfN72gSbeTlfrA7FXrrH3XVLcIKErFOa4vYiK+xmT0LjEdkVYos/bQ0Ib5/g
-	 mkdup5P/fT2PSo4mdH2915Ih0JOzwpZUVk8BpS7ZErOHp9RPRE9+TkFxjmXv/k6kWTw==
+	bh=oUfbg8iMCEaP7Q+2b+k/br5tTxSX1OCBdD5oyzPnAQo=;
+	b=zaTAxsNuhMJ1uWc3OS5MtF1JXKBIBpKbA6l+CaK8qddR9YmHwKZlNHPATOIm4Hfp6bRg
+	 lGwPrG++Ks97bCSVY9coeTLu7JL44UZKCvu/dnyn5ad6HudyvTWXwdaijtq1YZstrR6V4
+	 ubOwUAxyL2/y3o0ks5iAjD9pGKxCIJCryr4JqwWMYcCOZJ5+Mci5yHHvQPan3Ara/prkx
+	 h89uxgNmWU6JoX5m9PkLSQhyWM+4f6+AsShCRL1tr5zUYpWd0yScumaR9o5NbWzDinFsA
+	 RblGsg+Ymxz4Ozybi0/VjmLAvKn0YeWh5BUHthrkJOBiSdZfB/rwFPkwEbDf1uQntRA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 10F7E1F000D9;
-	Sun, 27 Dec 2026 14:28:29 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 028891F000D9;
+	Sun, 27 Dec 2026 14:33:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798381710;
-	bh=rYsv8caBDDE7R0bHXG6jTycMdjpbAH949caKzq3tvtY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OZr9hjN3gzgP9a2a0vtGGSaIy3lO2jtgqCzxzG7rqAYt3cY9Qtnb9su/2yAOkHF7n
-	 I7duCF0bedMec0wIub9uXhfbPZriFCsK3rfWvSz9AIWGsSfo/fyq8eM8HUgVAN15KT
-	 XRImVE8kOOXrSXozgaDcs7bfq9kxtIyJv35+gc01b4pOnGJTvCA6KvEFFeP+pzBOXa
-	 mtWqHyfRmW7YQObeWnxEeF00R55S6MF6k9bNnu0rSXl5JjLWTUm3txhp8MCZ8YeC8g
-	 ft+BGzw2fuhgihEIXHv5mduLbK0soCJQeZtiGKSw+BWzZgNznOjtxIkAZLA7ajtcdx
-	 wbLeG75f20RpA==
+	s=k20260515; t=1798382012;
+	bh=oUfbg8iMCEaP7Q+2b+k/br5tTxSX1OCBdD5oyzPnAQo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=RD+YUk53ImTdHu9iQojLGmRZchI95GkD6leIKZ2NSl3Czft8HplAXjjvFfeYMZP3y
+	 92dW835ntinyVqzOvETC5Mcq8ElsW/ZQ2nNEMbo4eBI/DkZMZUdxUEoiZwdA1Msogl
+	 OLWXd4ckNqQT9Ot5VP6/XvL9re8bil4mjLMX+KsDqLB6iPxc8NIfux1iWk64I9/MM3
+	 iUgTI9f93MLVJ+p7R2SpnQG6d7yodmE2qN8xa780yhWWavdDBG31VFVrb9rW0RmA8G
+	 9wc4H8Xfd5YyDRit92Z4eDhDkur5LF5NYrtcOffULjeMfSItQfKZtAZZfjMXbWgZ7N
+	 i0NSZJxF5pEDg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8E8B1580BA;
-	Sun, 27 Dec 2026 14:28:28 +0000 (UTC)
-From: =?utf-8?q?Jessica_H=C3=B6ck_via_B4_Relay?= <devnull+thedirtypanda001.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 15:28:17 +0100
-Subject: [PATCH v2 1/2] staging: media: atomisp: remove unnecessary return
- statements
+	by lkml.kernel.org (Postfix) with ESMTP id 873FD580C2;
+	Sun, 27 Dec 2026 14:33:31 +0000 (UTC)
+From: Prateekshit Jaiswal via B4 Relay <devnull+prateekshitjaiswal73.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 20:03:27 +0530
+Subject: [PATCH] docs: kdoc: make KdocConfig.warning() a method
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,439 +83,134 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-kernel-fix-atomisp-remove-redumdamt-return-v2-1-da81acff33b4@gmail.com>
-References: <20261227-kernel-fix-atomisp-remove-redumdamt-return-v2-0-da81acff33b4@gmail.com>
-In-Reply-To: <20261227-kernel-fix-atomisp-remove-redumdamt-return-v2-0-da81acff33b4@gmail.com>
-To: Andy Shevchenko <andy@kernel.org>, Hans de Goede <hansg@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linux-staging@lists.linux.dev, 
- =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798381706; l=16007;
- i=thedirtypanda001@gmail.com; h=from:subject:message-id;
- bh=v0k6du1oyfRu5oSzriJbygtgMkcvGNZnP9rciFDchbA=;
- b=gBVpGQISep1WYseHYlhYMMsZjEo2uDkNAaFmj/Q9p7SqUgdeWzm8i4B+berhtdyOQAOgVniPZ
- /J3IWiNX8rnAz2YRRqivT6HB2aHxVuVWnB0zfUiOK7De45aMMeLHkBs
-X-Developer-Key: i=thedirtypanda001@gmail.com; a=ed25519;
- pk=r3RWSQDcZ1ZPSZzOZaryoWMxxfJPBDViV6zfaRNeO6Q=
-X-Endpoint-Received: by B4 Relay for thedirtypanda001@gmail.com/default
- with auth_id=1840
-X-Original-From: =?utf-8?q?Jessica_H=C3=B6ck?= <thedirtypanda001@gmail.com>
-Reply-To: thedirtypanda001@gmail.com
-Content-Transfer-Encoding: 8bit
+Message-Id: <20261227-kdoc-mock-warning-v1-1-41e04d6780b4@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MMQqAMAxA0atIZgM2goJXEQdNYw1iKy2oIL27x
+ fEN/7+QJKokGKoXolyaNPgCU1fA2+ydoNpioIY6Q9TjbgPjEXjHe45evUMmIy3zstpugdKdUVZ
+ 9/uc45fwB3KfXbWMAAAA=
+X-Change-ID: 20261227-kdoc-mock-warning-c21e3ccbfd6b
+To: Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798382008; l=3881;
+ i=prateekshitjaiswal73@gmail.com; s=20261107; h=from:subject:message-id;
+ bh=CFoYNv4Np0vLQVURM0bsmJJzxxtEoTustKoGHQG0VW8=;
+ b=89nkUicGxL91fr/luE+QEWx5Xxf7Fo7/ohuXbeRNFGh/AISmfJ8bSge9pc/kE2o9icBpLym0b
+ sQZZnQoBxfUAZ4636TThCICp1XLbJpmy1U5l6h1jB017EN2AwZvw6oP
+X-Developer-Key: i=prateekshitjaiswal73@gmail.com; a=ed25519;
+ pk=Z9QqjsqOUk3AvD5zQ8B+Kufufuvk9wEO7eT9m1nMJdo=
+X-Endpoint-Received: by B4 Relay for
+ prateekshitjaiswal73@gmail.com/20261107 with auth_id=1445
+X-Original-From: Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
+Reply-To: prateekshitjaiswal73@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: Jessica Höck <thedirtypanda001@gmail.com>
+From: Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
 
-Remove redundant return statements at the end of void functions in
-frame.c, event_fifo_private.h and pci/hive_isp_css_common/host/.
+KdocConfig.__init__() binds self.warning to self.log.warning at
+construction time. Subclasses therefore cannot override warning(), and
+replacing self.log later does not change where config.warning() goes.
 
-Signed-off-by: Jessica Höck <thedirtypanda001@gmail.com>
+MockKdocConfig ran into both. It defined warning() and swapped self.log
+for a logger with a MockLogging handler after super().__init__(), but
+config.warning() still called the original kdoc_files.py logger. Tests
+had to patch config.warning instead of reading the handler.
+
+Define warning() as a method that uses self.log at call time. Drop the
+mock's now-redundant warning(), whose docstring claimed it counted
+errors, which it never did.
+
+KernelFiles still replaces config.warning with its counting version, so
+kernel-doc and the Sphinx build behave as before.
+
+The new TestKdocConfig.test_warning fails without the fix (0 != 1).
+All 133 unit tests pass. kernel-doc -none, -rst and -Werror over 10319
+files produce identical output before and after.
+
+The problem was found with the help of an AI coding assistant
+(Claude Code); I wrote the code and have reviewed and tested the result.
+
+Fixes: eea0d807dbd4 ("docs: test_kdoc_parser: add support for dynamic test creation")
+Link: https://lore.kernel.org/r/20261114-kdoc-dup-warnings-v1-0-265f89bc3f9c@gmail.com
+Signed-off-by: Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
 ---
- .../pci/hive_isp_css_common/host/event_fifo_private.h        |  1 -
- .../atomisp/pci/hive_isp_css_common/host/fifo_monitor.c      |  5 -----
- .../pci/hive_isp_css_common/host/fifo_monitor_private.h      |  3 ---
- .../atomisp/pci/hive_isp_css_common/host/gp_device_private.h |  1 -
- .../atomisp/pci/hive_isp_css_common/host/gpio_private.h      |  1 -
- .../atomisp/pci/hive_isp_css_common/host/input_formatter.c   |  8 --------
- .../pci/hive_isp_css_common/host/input_formatter_private.h   |  1 -
- .../staging/media/atomisp/pci/hive_isp_css_common/host/irq.c | 12 ------------
- .../media/atomisp/pci/hive_isp_css_common/host/irq_private.h |  1 -
- .../staging/media/atomisp/pci/hive_isp_css_common/host/isp.c |  1 -
- .../media/atomisp/pci/hive_isp_css_common/host/isp_private.h |  2 --
- .../staging/media/atomisp/pci/hive_isp_css_common/host/mmu.c |  2 --
- .../media/atomisp/pci/hive_isp_css_common/host/sp_private.h  |  8 --------
- drivers/staging/media/atomisp/pci/runtime/frame/src/frame.c  |  4 ----
- 14 files changed, 50 deletions(-)
+This is the separate fix offered in the cover letter of the "print each
+warning once, and only for selected symbols" series (Link above).
 
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/event_fifo_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/event_fifo_private.h
-index e77d7cf61356..f9823b9c2246 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/event_fifo_private.h
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/event_fifo_private.h
-@@ -20,7 +20,6 @@ STORAGE_CLASS_EVENT_C void event_wait_for(const event_ID_t ID)
- 	assert(ID < N_EVENT_ID);
- 	assert(event_source_addr[ID] != ((hrt_address) - 1));
- 	(void)ia_css_device_load_uint32(event_source_addr[ID]);
--	return;
- }
- 
- STORAGE_CLASS_EVENT_C void cnd_event_wait_for(const event_ID_t ID,
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor.c b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor.c
-index f0de78815456..9aee5ebb2004 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor.c
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor.c
-@@ -492,8 +492,6 @@ void fifo_channel_get_state(
- 		assert(0);
- 		break;
- 	}
--
--	return;
- }
- 
- void fifo_switch_get_state(
-@@ -514,8 +512,6 @@ void fifo_switch_get_state(
- 	state->is_none = (data == HIVE_ISP_CSS_STREAM_SWITCH_NONE);
- 	state->is_sp = (data == HIVE_ISP_CSS_STREAM_SWITCH_SP);
- 	state->is_isp = (data == HIVE_ISP_CSS_STREAM_SWITCH_ISP);
--
--	return;
- }
- 
- void fifo_monitor_get_state(
-@@ -537,7 +533,6 @@ void fifo_monitor_get_state(
- 		fifo_switch_get_state(ID, sw_id,
- 				      &state->fifo_switches[sw_id]);
- 	}
--	return;
- }
- 
- static inline bool fifo_monitor_status_valid(
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor_private.h
-index 53a3fb796aab..123cb89cf3ee 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor_private.h
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/fifo_monitor_private.h
-@@ -31,8 +31,6 @@ STORAGE_CLASS_FIFO_MONITOR_C void fifo_switch_set(
- 	(void)ID;
- 
- 	gp_device_reg_store(GP_DEVICE0_ID, FIFO_SWITCH_ADDR[switch_id], sel);
--
--	return;
- }
- 
- STORAGE_CLASS_FIFO_MONITOR_C hrt_data fifo_switch_get(
-@@ -56,7 +54,6 @@ STORAGE_CLASS_FIFO_MONITOR_C void fifo_monitor_reg_store(
- 	assert(FIFO_MONITOR_BASE[ID] != (hrt_address) - 1);
- 	ia_css_device_store_uint32(FIFO_MONITOR_BASE[ID] + reg * sizeof(hrt_data),
- 				   value);
--	return;
- }
- 
- STORAGE_CLASS_FIFO_MONITOR_C hrt_data fifo_monitor_reg_load(
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gp_device_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gp_device_private.h
-index 71f20992ee98..f43e79a39f4d 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gp_device_private.h
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gp_device_private.h
-@@ -22,7 +22,6 @@ STORAGE_CLASS_GP_DEVICE_C void gp_device_reg_store(
- 	assert(GP_DEVICE_BASE[ID] != (hrt_address) - 1);
- 	assert((reg_addr % sizeof(hrt_data)) == 0);
- 	ia_css_device_store_uint32(GP_DEVICE_BASE[ID] + reg_addr, value);
--	return;
- }
- 
- STORAGE_CLASS_GP_DEVICE_C hrt_data gp_device_reg_load(
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gpio_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gpio_private.h
-index bcf6538ac0dc..27809117dde6 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gpio_private.h
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/gpio_private.h
-@@ -18,7 +18,6 @@ static inline void gpio_reg_store(
- 	OP___assert(ID < N_GPIO_ID);
- 	OP___assert(GPIO_BASE[ID] != (hrt_address) - 1);
- 	ia_css_device_store_uint32(GPIO_BASE[ID] + reg * sizeof(hrt_data), value);
--	return;
- }
- 
- static inline hrt_data gpio_reg_load(
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter.c b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter.c
-index c353461dcdf2..d2ac87fdfb4a 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter.c
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter.c
-@@ -64,8 +64,6 @@ void input_formatter_rst(
- 	 */
- 	if (!HIVE_IF_BIN_COPY[ID])
- 		input_formatter_reg_store(ID, addr, rst);
--
--	return;
- }
- 
- unsigned int input_formatter_get_alignment(
-@@ -87,7 +85,6 @@ void input_formatter_set_fifo_blocking_mode(
- 		input_formatter_reg_store(ID,
- 					  HIVE_IF_BLOCK_FIFO_NO_REQ_ADDRESS, enable);
- 	}
--	return;
- }
- 
- void input_formatter_get_switch_state(
-@@ -120,8 +117,6 @@ void input_formatter_get_switch_state(
- 					   _REG_GP_IFMT_input_switch_fsync_lut);
- 	state->if_input_switch_ch_id_fmt_type = gp_device_reg_load(GP_DEVICE0_ID,
- 						_REG_GP_IFMT_input_switch_ch_id_fmt_type);
--
--	return;
- }
- 
- void input_formatter_get_state(
-@@ -201,8 +196,6 @@ void input_formatter_get_state(
- 				HIVE_IF_FSM_VECTOR_SUPPORT);
- 	state->sensor_data_lost = input_formatter_reg_load(ID,
- 				  HIVE_IF_FIFO_SENSOR_STATUS);
--
--	return;
- }
- 
- void input_formatter_bin_get_state(
-@@ -230,5 +223,4 @@ void input_formatter_bin_get_state(
- 			 HIVE_STR2MEM_DUAL_BYTE_INPUTS_ENABLED_REG_ADDRESS);
- 	state->en_status_update = input_formatter_reg_load(ID,
- 				  HIVE_STR2MEM_EN_STAT_UPDATE_ADDRESS);
--	return;
- }
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter_private.h
-index 6b6ba49656e5..823861f2abe3 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter_private.h
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/input_formatter_private.h
-@@ -22,7 +22,6 @@ STORAGE_CLASS_INPUT_FORMATTER_C void input_formatter_reg_store(
- 	assert(INPUT_FORMATTER_BASE[ID] != (hrt_address)-1);
- 	assert((reg_addr % sizeof(hrt_data)) == 0);
- 	ia_css_device_store_uint32(INPUT_FORMATTER_BASE[ID] + reg_addr, value);
--	return;
- }
- 
- STORAGE_CLASS_INPUT_FORMATTER_C hrt_data input_formatter_reg_load(
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq.c b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq.c
-index 61dea386361a..6ca8fcd61b36 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq.c
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq.c
-@@ -60,7 +60,6 @@ void irq_clear_all(
- 
- 	irq_reg_store(ID,
- 		      _HRT_IRQ_CONTROLLER_CLEAR_REG_IDX, mask);
--	return;
- }
- 
- /*
-@@ -104,8 +103,6 @@ void irq_enable_channel(
- 		      _HRT_IRQ_CONTROLLER_MASK_REG_IDX, mask);
- 
- 	irq_wait_for_write_complete(ID);
--
--	return;
- }
- 
- void irq_enable_pulse(
-@@ -120,7 +117,6 @@ void irq_enable_pulse(
- 	/* output is given as edge, not pulse */
- 	irq_reg_store(ID,
- 		      _HRT_IRQ_CONTROLLER_EDGE_NOT_PULSE_REG_IDX, edge_out);
--	return;
- }
- 
- void irq_disable_channel(
-@@ -150,8 +146,6 @@ void irq_disable_channel(
- 		      _HRT_IRQ_CONTROLLER_CLEAR_REG_IDX, me);
- 
- 	irq_wait_for_write_complete(ID);
--
--	return;
- }
- 
- enum hrt_isp_css_irq_status irq_get_channel_id(
-@@ -212,7 +206,6 @@ void irq_raise(
- 			    (unsigned int)addr, 1);
- 	gp_device_reg_store(GP_DEVICE0_ID,
- 			    (unsigned int)addr, 0);
--	return;
- }
- 
- bool any_virq_signal(void)
-@@ -251,7 +244,6 @@ void cnd_virq_enable_channel(
- 			irq_disable_channel(IRQ0_ID, IRQ_NESTING_ID[ID]);
- 		}
- 	}
--	return;
- }
- 
- void virq_clear_all(void)
-@@ -260,8 +252,6 @@ void virq_clear_all(void)
- 
- 	for (irq_id = (irq_ID_t)0; irq_id < N_IRQ_ID; irq_id++)
- 		irq_clear_all(irq_id);
--
--	return;
- }
- 
- enum hrt_isp_css_irq_status
-@@ -302,8 +292,6 @@ void virq_clear_info(struct virq_info *irq_info)
- 
- 	for (ID = (irq_ID_t)0 ; ID < N_IRQ_ID; ID++)
- 		irq_info->irq_status_reg[ID] = 0;
--
--	return;
- }
- 
- enum hrt_isp_css_irq_status virq_get_channel_id(
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq_private.h
-index ae0a8466a70a..5e27f053f00c 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq_private.h
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/irq_private.h
-@@ -21,7 +21,6 @@ STORAGE_CLASS_IRQ_C void irq_reg_store(
- 	assert(ID < N_IRQ_ID);
- 	assert(IRQ_BASE[ID] != (hrt_address) - 1);
- 	ia_css_device_store_uint32(IRQ_BASE[ID] + reg * sizeof(hrt_data), value);
--	return;
- }
- 
- STORAGE_CLASS_IRQ_C hrt_data irq_reg_load(
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp.c b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp.c
-index 39cccbfa3fca..17a04ac623ff 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp.c
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp.c
-@@ -27,7 +27,6 @@ void cnd_isp_irq_enable(
- 		isp_ctrl_clearbit(ID, ISP_IRQ_READY_REG,
- 				  ISP_IRQ_READY_BIT);
- 	}
--	return;
- }
- 
- /* ISP functions to control the ISP state from the host, even in crun. */
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp_private.h
-index 177770a9bc1d..13c1015d9f86 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp_private.h
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/isp_private.h
-@@ -64,7 +64,6 @@ STORAGE_CLASS_ISP_C void isp_ctrl_setbit(
- 	hrt_data	data = isp_ctrl_load(ID, reg);
- 
- 	isp_ctrl_store(ID, reg, (data | (1UL << bit)));
--	return;
- }
- 
- STORAGE_CLASS_ISP_C void isp_ctrl_clearbit(
-@@ -75,7 +74,6 @@ STORAGE_CLASS_ISP_C void isp_ctrl_clearbit(
- 	hrt_data	data = isp_ctrl_load(ID, reg);
- 
- 	isp_ctrl_store(ID, reg, (data & ~(1UL << bit)));
--	return;
- }
- 
- STORAGE_CLASS_ISP_C void isp_dmem_store(
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/mmu.c b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/mmu.c
-index 70d118fe1e70..87d89eab7f2c 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/mmu.c
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/mmu.c
-@@ -12,7 +12,6 @@ void mmu_set_page_table_base_index(
-     const hrt_data		base_index)
- {
- 	mmu_reg_store(ID, _HRT_MMU_PAGE_TABLE_BASE_ADDRESS_REG_IDX, base_index);
--	return;
- }
- 
- hrt_data mmu_get_page_table_base_index(
-@@ -25,7 +24,6 @@ void mmu_invalidate_cache(
-     const mmu_ID_t		ID)
- {
- 	mmu_reg_store(ID, _HRT_MMU_INVALIDATE_TLB_REG_IDX, 1);
--	return;
- }
- 
- void mmu_invalidate_cache_all(void)
-diff --git a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/sp_private.h b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/sp_private.h
-index c69778411f2f..b03ae6658df3 100644
---- a/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/sp_private.h
-+++ b/drivers/staging/media/atomisp/pci/hive_isp_css_common/host/sp_private.h
-@@ -21,7 +21,6 @@ STORAGE_CLASS_SP_C void sp_ctrl_store(
- 	assert(ID < N_SP_ID);
- 	assert(SP_CTRL_BASE[ID] != (hrt_address)-1);
- 	ia_css_device_store_uint32(SP_CTRL_BASE[ID] + reg * sizeof(hrt_data), value);
--	return;
- }
- 
- STORAGE_CLASS_SP_C hrt_data sp_ctrl_load(
-@@ -51,7 +50,6 @@ STORAGE_CLASS_SP_C void sp_ctrl_setbit(
- 	hrt_data	data = sp_ctrl_load(ID, reg);
- 
- 	sp_ctrl_store(ID, reg, (data | (1UL << bit)));
--	return;
- }
- 
- STORAGE_CLASS_SP_C void sp_ctrl_clearbit(
-@@ -62,7 +60,6 @@ STORAGE_CLASS_SP_C void sp_ctrl_clearbit(
- 	hrt_data	data = sp_ctrl_load(ID, reg);
- 
- 	sp_ctrl_store(ID, reg, (data & ~(1UL << bit)));
--	return;
- }
- 
- STORAGE_CLASS_SP_C void sp_dmem_store(
-@@ -74,7 +71,6 @@ STORAGE_CLASS_SP_C void sp_dmem_store(
- 	assert(ID < N_SP_ID);
- 	assert(SP_DMEM_BASE[ID] != (hrt_address)-1);
- 	ia_css_device_store(SP_DMEM_BASE[ID] + addr, data, size);
--	return;
- }
- 
- STORAGE_CLASS_SP_C void sp_dmem_load(
-@@ -86,7 +82,6 @@ STORAGE_CLASS_SP_C void sp_dmem_load(
- 	assert(ID < N_SP_ID);
- 	assert(SP_DMEM_BASE[ID] != (hrt_address)-1);
- 	ia_css_device_load(SP_DMEM_BASE[ID] + addr, data, size);
--	return;
- }
- 
- STORAGE_CLASS_SP_C void sp_dmem_store_uint8(
-@@ -98,7 +93,6 @@ STORAGE_CLASS_SP_C void sp_dmem_store_uint8(
- 	assert(SP_DMEM_BASE[ID] != (hrt_address)-1);
- 	(void)ID;
- 	ia_css_device_store_uint8(SP_DMEM_BASE[SP0_ID] + addr, data);
--	return;
- }
- 
- STORAGE_CLASS_SP_C void sp_dmem_store_uint16(
-@@ -110,7 +104,6 @@ STORAGE_CLASS_SP_C void sp_dmem_store_uint16(
- 	assert(SP_DMEM_BASE[ID] != (hrt_address)-1);
- 	(void)ID;
- 	ia_css_device_store_uint16(SP_DMEM_BASE[SP0_ID] + addr, data);
--	return;
- }
- 
- STORAGE_CLASS_SP_C void sp_dmem_store_uint32(
-@@ -122,7 +115,6 @@ STORAGE_CLASS_SP_C void sp_dmem_store_uint32(
- 	assert(SP_DMEM_BASE[ID] != (hrt_address)-1);
- 	(void)ID;
- 	ia_css_device_store_uint32(SP_DMEM_BASE[SP0_ID] + addr, data);
--	return;
- }
- 
- STORAGE_CLASS_SP_C uint8_t sp_dmem_load_uint8(
-diff --git a/drivers/staging/media/atomisp/pci/runtime/frame/src/frame.c b/drivers/staging/media/atomisp/pci/runtime/frame/src/frame.c
-index 8614efc28b19..ae952df03cc6 100644
---- a/drivers/staging/media/atomisp/pci/runtime/frame/src/frame.c
-+++ b/drivers/staging/media/atomisp/pci/runtime/frame/src/frame.c
-@@ -525,7 +525,6 @@ static void frame_init_nv_planes(struct ia_css_frame *frame,
- 	frame_init_plane(&frame->planes.nv.y, y_width, y_stride, y_height, 0);
- 	frame_init_plane(&frame->planes.nv.uv, uv_width,
- 			 uv_stride, uv_height, y_bytes);
--	return;
- }
- 
- static void frame_init_yuv_planes(struct ia_css_frame *frame,
-@@ -558,7 +557,6 @@ static void frame_init_yuv_planes(struct ia_css_frame *frame,
- 		frame_init_plane(&frame->planes.yuv.v, uv_width, uv_stride,
- 				 uv_height, y_bytes + uv_bytes);
- 	}
--	return;
- }
- 
- static void frame_init_rgb_planes(struct ia_css_frame *frame,
-@@ -575,7 +573,6 @@ static void frame_init_rgb_planes(struct ia_css_frame *frame,
- 			 width, stride, height, 1 * bytes);
- 	frame_init_plane(&frame->planes.planar_rgb.b,
- 			 width, stride, height, 2 * bytes);
--	return;
- }
- 
- static void frame_init_qplane6_planes(struct ia_css_frame *frame)
-@@ -599,7 +596,6 @@ static void frame_init_qplane6_planes(struct ia_css_frame *frame)
- 			 width, stride, height, 4 * bytes);
- 	frame_init_plane(&frame->planes.plane6.b_at_r,
- 			 width, stride, height, 5 * bytes);
--	return;
- }
- 
- static int frame_allocate_buffer_data(struct ia_css_frame *frame)
+The existing patch.object(self.config, 'warning') uses in
+test_kdoc_parser.py still work and are left alone; switching them to
+the handler can be done separately if wanted.
+---
+ tools/lib/python/kdoc/kdoc_files.py |  6 +++++-
+ tools/unittests/test_kdoc_parser.py | 21 ++++++++++++++++-----
+ 2 files changed, 21 insertions(+), 6 deletions(-)
 
+diff --git a/tools/lib/python/kdoc/kdoc_files.py b/tools/lib/python/kdoc/kdoc_files.py
+index ed82b6e6ab25..48f2cbed431c 100644
+--- a/tools/lib/python/kdoc/kdoc_files.py
++++ b/tools/lib/python/kdoc/kdoc_files.py
+@@ -107,7 +107,11 @@ class KdocConfig():
+         else:
+             self.log = logging.getLogger(__file__)
+ 
+-        self.warning = self.log.warning
++    def warning(self, msg):
++        """Ancillary routine to output a warning."""
++
++        self.log.warning(msg)
++
+ 
+ class KernelFiles():
+     """
+diff --git a/tools/unittests/test_kdoc_parser.py b/tools/unittests/test_kdoc_parser.py
+index 21462a1c391b..955ade86ea1d 100755
+--- a/tools/unittests/test_kdoc_parser.py
++++ b/tools/unittests/test_kdoc_parser.py
+@@ -102,11 +102,6 @@ class MockKdocConfig(KdocConfig):
+         self.handler = MockLogging()
+         self.log.addHandler(self.handler)
+ 
+-    def warning(self, msg):
+-        """Ancillary routine to output a warning and increment error count."""
+-
+-        self.log.warning(msg)
+-
+ #
+ # Helper class to generate KdocItem and validate its contents
+ #
+@@ -659,6 +654,22 @@ class TestUnusedWarnings(GenerateKdocItem):
+         self.assertEqual(len(emitted), 1)
+         self.assertIn("expecting prototype for to_user_ptr()", emitted[0])
+ 
++class TestKdocConfig(unittest.TestCase):
++    """
++    Test the KdocConfig class.
++    """
++
++    def setUp(self):
++        self.config = MockKdocConfig()
++
++    def test_warning(self):
++        """
++        Test that the warning method outputs a warning.
++        """
++        self.config.warning("test warning")
++        self.assertEqual(len(self.config.handler.messages), 1)
++        self.assertEqual(self.config.handler.messages[0], "test warning")
++
+ #
+ # Class and logic to create dynamic tests from YAML
+ #
+
+---
+base-commit: a00e8c7502bc1581eaf561917d9bb0efc9658a9b
+change-id: 20261227-kdoc-mock-warning-c21e3ccbfd6b
+
+Best regards,
 -- 
-2.56.1
+Prateekshit Jaiswal <prateekshitjaiswal73@gmail.com>
 
 
