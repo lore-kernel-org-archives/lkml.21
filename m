@@ -1,85 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798415195;
-	b=sJhThjXfqjFPV4kmC4cWIOGFk4LZYZOvjG2Gd7DvXErAjU4fAee1Xx99jfiYIMz7+Op5
-	 fL0fzPRB8O1k2vyczPE9iqB56IHipnMMCv/0Im2VOzdjoOi/nq5LBzzJnWDmq8lQ3aTFg
-	 EWSUGH+0dm7UWNoNbo5qoWmXE9BdnXCp8gT/4RvDxV/xozlPKT1YIwBpNUzm2RuVDSFxw
-	 PCR1bglFYZM1rnj5/XMlBm4/gjNUyZbtqux6KV7fdQe94zr4MYCXoxdLxDkhgjZHrNJSp
-	 r/1jX0OMUvtt2j94ARaYExqAY6DXDl+Y22R+63WYiFfJvhhQcTI1rktwC6UZP0whl1A==
+	t=1798415482;
+	b=k57BxASkdpXwijFTv7d1I5G7UMzZGt0Yl6+CYsgyOZ0xHciAkNiGJdUDv87bbn4fpN9X
+	 Ux59Xj6rhfxAL/1jqVuyPV11tXJaTpgAjA9C8npvLEC09u7AGHNcOSVKrxRymjkXJi52e
+	 kIfwno0nfA+wsuwKKB8zgAc0mza6SOhclJGpYaE3sg/k2Ujr+AX16IpfrOVQPdtXJHNx9
+	 VRpRBcPy1udaW5jpWM2j/jBa2L4OKvayI3gPnmFwCsqHcVl9NAI3rFt8+UPJRIWaua8y5
+	 7icv3qb7jRypj5/ywvUGay3P/LAgHHX5BzTzQw9Qd1zIGMdiDfyfPhYxevIJkGzlvYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798415195;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
-	b=AHYDNhQj2t2RGK1ee4P0/0BNqUKbvioLydfYwjlpWVrepotcE4qHN/Mndm+n3UV9KAS6
-	 7yYEHym+10NKLQMqCh009Tcb4Zg4FRnQtcyThGgG9v38oZpBAODa97Lzb03qN1y67YY+e
-	 PZWNxZCOCPAVdUbO8KbG/BnizV3YKGjW95ZqlCYBVjK3XIF8BbmQtRX3lfzDnaE/9F4zr
-	 kDLFNQRcjkQklOupcV4GGrDZjhgvSNzHZM0Z3v6KPnW8t7Kb4h1EOyatswYMP9mzEHefH
-	 1T33AsxAiN86BhaJexceStxWZLNQ6ZbSHPyz+8bpRgFGf7WbMTN7Ih85cuIdptF14mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798415482;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=6TDlYbQTnfLeGwQ1xMyDwaVeD8SKuA3khcJ5zXyK4gc=;
+	b=3jDVUo2qwPK98cTc3V4fidrpPngojMQPyXxdLcQpm/Tt62ltSb9XXW4kN9yVfaeJD7SN
+	 djQWS3eCiRPOCo8Nztq/nqvpKbRoYApwdnO+Anjp3oofGKwfT+1cjjQmXyGHNdiwWsGPA
+	 l3U3kTtOaTRJnMceELHAbHRQ3ImLsdQjoQjZNLsxBQ6LsWv1tupuu61GTIx/JYyTz1yIY
+	 aKF4OXFL9gSRIUU0H7bHJY2AT2dd6Ze9GQ6F8jn6RfOxUCluOsRQCUOITN7SFfjpcHNtG
+	 iRs4JivEsVLCGnj1KY59D/fjf2asIW3hmu36dR0yAdz3YINIdSWb0Gv3Km7WQWzHFsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QRKBQsgt;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=rendec.net;
+	spf=pass smtp.mailfrom=rendec.net;
+	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=0NqiYMUh;
+	arc=none smtp.remote-ip=80.86.107.70
+Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C6F9606A334
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:46:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C6F9606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8844C606A332
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8844C606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QRKBQsgt
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so35348955e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:46:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798415193; x=1799019993; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
-        b=QRKBQsgtV05SpEMHnu4HkrLyPu2IcXv0XQ1hUIAOz2k8oEeVywvguTE48ExmrPGhhR
-         7Np1cWP2h1sjltXfnRifOdjVgD5SPAmUTZA33j2jA1kcK8mOSJ2RliOO67UJO+7PPv9t
-         zP3TW73Ic7faruOi+yJm6gXgg2VtwIhtiFWXvtjtMhMyqZpeudaKE+azbmzafdno3tub
-         jkdkbAR9Jj780nhvO8KUCAz7G53xEy4LpPvMEGpJHny48xybTvSGLMSbR7wHnMvsFwde
-         2qoNB65aRLSJdyCRmJ/17zW/0xLRb7Tl5KCOM/14syzsDZCDDk9ROuOizBfjj1rv+d5P
-         khGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798415193; x=1799019993;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5XANjql6hpz8rvao7aPhKNK0inNGaDnx40MjUcbk2p4=;
-        b=LWmy4ch0m4+U38Btto1Btk1W7jTleTK44xUXNEZfG0RSNV9ZMng+5ir3RZ1rzPFDZO
-         toFWVbYyOBxk6oA1aSLfJe/KxOU0F0emJfG2n4lXJ+etqbw3ukKiv97/FmoR2rhq480u
-         2VZK502rJbJe24tlQgY5eYU64HocAFE5hUnHaon/mlD5xn2k16ZXiorznw1+vRaRBV1e
-         en+R+CrdFjfOaS8DeOzBq1D8Mpudt7kNKQEs8xLOmbbSUzbv50wWKy0a3xqK37laQUo4
-         ZkmTdkwhHT24ZW5vG3VyZzNQjwHZ4Ni8Kdh8iBZRnE8DHKET+/mXj3lVrWCj9H8NHJ7e
-         InNA==
-X-Gm-Message-State: AB4q+uGUtw7tHxcdTF77i++QVqVhAScHo0lKrU+pO1Dfiii1tUdwZK1w
-	wkp1fYz+ppSdWGk9CnqY3UJgtG1+JzQl7zVi2SbZvi+zxs7AZk/Hk9VmUmFha0io7LE=
-X-Gm-Gg: AZFdTZfqqOP+PKKjhRWF2iDKqbQnUyzOqxFmIq93xc2f5Ox/3PcfEd800cIucfoY/lD
-	hSOteY/F8rebDIg+t1eNm3Ldlxx0H1kzO2Py8rVa3sG0X2fDok3VuQ8wL1jLr4kVCCyLq+pKAXS
-	Og4oIn809DCYceW5X+iXOUwfSaYEzfwBSud28l+kvNZ/YA3PHnPVa/B4iovNMmvzd0TmPc9Qg8I
-	BYlXVJta2K1JRT5ywLl8NsjyDg17FxttBbjGyHv0HD3lWBP9/Qy57wlV2RQp2ZAAFRFF+tByp21
-	Mg4HllIz+nVW2WdLXYef0Oq1pftTfti2GYS3mlL7CtoIDRCLrXVE1j3iIBrTaBtT+08IK7aGbPx
-	LRDJ9TjDmRg5bAms5u6NzMjbxpj2EDdv6jCJNiYe5y8gZYGzo2FPy0qdeZpsGFfTUyTsRFF3suH
-	jCOAWmHdnoAqhVOT71gO5THLzIOpPxVrompjylMz/ESocOdoLxNYCCbiXa94GYoOUXbZlMQaMmt
-	tr6wbUlN+pbLXSj2U+DSWGrldGT7Zkk3KfUDedWN56BqgqkUrb4w1aTNcKsJUj3SSpH76gtLWfU
-	uq4GFvqCeFAYMsn4vAdoNnptjUg06N4ygZqCwTlr/wXSlBIuCmvSKEetXLgfVQ==
-X-Received: by 2002:a05:600c:4f06:b0:4bc:67b9:d1f1 with SMTP id 5b1f17b1804b1-4bdcf8beb44mr289497765e9.7.1798415192925;
-        Sun, 27 Dec 2026 15:46:32 -0800 (PST)
-Received: from [192.168.0.163] ([51.37.238.74])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm637774855e9.14.2026.12.27.15.46.29
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 15:46:31 -0800 (PST)
-Message-ID: <74ba3a4b-f1e1-4695-a0f7-8897a70548e0@linaro.org>
-Date: Sun, 27 Dec 2026 23:46:28 +0000
+	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=0NqiYMUh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
+	s=default; t=1798415473;
+	bh=lAyelsYPTh2A3x24QOHUrAG+L1R/phkvSOsqmsrTI1s=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=0NqiYMUhYRfbkWmkmHYLsue60juksI74QLDjfZGI5ApXLFkfPepd6S/g5niqgPF25
+	 mlbkkvXIbSZLppCy+QyJqlnqMn97mpo8nl5VBiy+kmyRWW3F86C3D5bCqEzEpgvULe
+	 KlJpN/vOiibsCBRrNK3PiXuuATnB1UHMdLpXLVDImlW/5VV1337/V5RVUtaLxeAfwk
+	 stqDcbwGBtRdpYuWbfgSjanYX338ADwpC2faxWcteE6yp5e8G6Noi2IMebTG40V1QE
+	 63uX1Ivxyj0VD/cf7kjYQWmilN0B4HyelQLge4dMvCjvPV9UbBFqyF69s9p9mr9WFt
+	 uE9SXaF5sOadg==
+Received: from dog.kanata.rendec.net (unknown [174.112.193.187])
+	by mail.mindbit.ro (Postfix) with ESMTPSA id 568DB1C041A;
+	Mon, 28 Dec 2026 01:51:13 +0200 (EET)
+From: Radu Rendec <radu@rendec.net>
+Date: Sun, 27 Dec 2026 18:50:16 -0500
+Subject: [PATCH RFC 2/2] irqdomain: Add an owner to struct irq_domain
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,61 +58,212 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC 27/48] regulator: qcom_usb_vbus: Support devices
- created by the PMIC driver
-To: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>,
- Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Sebastian Reichel <sre@kernel.org>,
- Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck
- <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>,
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>,
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
- <20261227-b4-spmi-pmic-flat-v1-27-b3488aad9392@oss.qualcomm.com>
-From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Content-Language: en-GB
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-27-b3488aad9392@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261227-b4-irqdomain-lifecycle-v1-2-eeea1f048e31@rendec.net>
+References: <20261227-b4-irqdomain-lifecycle-v1-0-eeea1f048e31@rendec.net>
+In-Reply-To: <20261227-b4-irqdomain-lifecycle-v1-0-eeea1f048e31@rendec.net>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Radu Rendec <radu@rendec.net>
+X-Mailer: b4 0.14.2
 
-On 27/12/2026 03:55, Dmitry Baryshkov via B4 Relay wrote:
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> The driver depends on the device node of the function for the register
-> base and the match data. This prevents it from being used if the
-> function is instantiated by the PMIC driver, as such a function has no
-> reg or compatible properties.
-> 
-> Use the helpers which support both cases and add a platform device ID
-> table, so that the driver can be matched and loaded for such devices.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Track the kernel module that owns each irqdomain by adding an owner
+field to struct irq_domain. The field is populated through a similar
+field added to struct irq_domain_info.
+
+The existing irq_domain_create_* helpers are modified to automatically
+assign THIS_MODULE to the new field. When irq_domain_instantiate() is
+called directly, the caller is responsible for populating the field.
+
+Additionally, for hierarchical domains, the parent domain's module is
+pinned automatically when the child domain is instantiated, and the pin
+is released automatically when the child domain is removed - assuming
+the parent domain's owner has been set.
+
+For existing code that uses one of the irq_domain_create_* helpers, the
+parent module pinning works transparently without requiring changes.
+However, for this to be race free, the pointer to the parent domain must
+be obtained through one of the new helpers that also pin the parent's
+struct irq_domain before they return a pointer to it. Otherwise, the
+parent domain may go away after the pointer is obtained and before the
+child is instantiated.
+
+Signed-off-by: Radu Rendec <radu@rendec.net>
+---
+ include/linux/irqdomain.h |  8 ++++++++
+ kernel/irq/irqdomain.c    | 46 ++++++++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 52 insertions(+), 2 deletions(-)
+
+diff --git a/include/linux/irqdomain.h b/include/linux/irqdomain.h
+index 8575922b95ba6ea603c24a4297a408f619611733..427f99a66eb6be81ec886d543df2875a3bd74c8e 100644
+--- a/include/linux/irqdomain.h
++++ b/include/linux/irqdomain.h
+@@ -144,6 +144,7 @@ struct irq_domain_chip_generic;
+  *		structure from being freed.
+  *
+  * Optional elements:
++ * @owner:	The kernel module that owns the interrupt domain.
+  * @fwnode:	Pointer to firmware node associated with the irq_domain. Pretty easy
+  *		to swap it for the of_node via the irq_domain_get_of_node accessor
+  * @bus_token:	@fwnode's device_node might be used for several irq domains. But
+@@ -180,6 +181,7 @@ struct irq_domain {
+ 	refcount_t			refcount;
+ 
+ 	/* Optional data */
++	struct module			*owner;
+ 	struct fwnode_handle		*fwnode;
+ 	enum irq_domain_bus_token	bus_token;
+ 	struct irq_domain_chip_generic	*gc;
+@@ -330,6 +332,7 @@ struct irq_domain_chip_generic_info;
+  * @ops:		Domain operation callbacks
+  * @host_data:		Controller private data pointer
+  * @dev:		Device which creates the domain
++ * @owner:		The kernel module that owns the interrupt domain
+  * @dgc_info:		Geneneric chip information structure pointer used to
+  *			create generic chips for the domain if not NULL.
+  * @init:		Function called when the domain is created.
+@@ -350,6 +353,7 @@ struct irq_domain_info {
+ 	const struct irq_domain_ops		*ops;
+ 	void					*host_data;
+ 	struct device				*dev;
++	struct module				*owner;
+ #ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+ 	/**
+ 	 * @parent: Pointer to the parent irq domain used in a hierarchy domain
+@@ -466,6 +470,7 @@ static inline struct irq_domain *irq_domain_create_nomap(struct fwnode_handle *f
+ 		.direct_max	= max_irq,
+ 		.ops		= ops,
+ 		.host_data	= host_data,
++		.owner		= THIS_MODULE,
+ 	};
+ 	struct irq_domain *d = irq_domain_instantiate(&info);
+ 
+@@ -495,6 +500,7 @@ static inline struct irq_domain *irq_domain_create_linear(struct fwnode_handle *
+ 		.hwirq_max	= size,
+ 		.ops		= ops,
+ 		.host_data	= host_data,
++		.owner		= THIS_MODULE,
+ 	};
+ 	struct irq_domain *d = irq_domain_instantiate(&info);
+ 
+@@ -510,6 +516,7 @@ static inline struct irq_domain *irq_domain_create_tree(struct fwnode_handle *fw
+ 		.hwirq_max	= ~0,
+ 		.ops		= ops,
+ 		.host_data	= host_data,
++		.owner		= THIS_MODULE,
+ 	};
+ 	struct irq_domain *d = irq_domain_instantiate(&info);
+ 
+@@ -643,6 +650,7 @@ static inline struct irq_domain *irq_domain_create_hierarchy(struct irq_domain *
+ 		.host_data	= host_data,
+ 		.domain_flags	= flags,
+ 		.parent		= parent,
++		.owner		= THIS_MODULE,
+ 	};
+ 	struct irq_domain *d = irq_domain_instantiate(&info);
+ 
+diff --git a/kernel/irq/irqdomain.c b/kernel/irq/irqdomain.c
+index 85afc2f3167cd1091f5ca10dfc7b2eecb77f9a5e..c2b7dd71e368b88281f1a9927afe9e4b76ac1cd3 100644
+--- a/kernel/irq/irqdomain.c
++++ b/kernel/irq/irqdomain.c
+@@ -11,6 +11,7 @@
+ #include <linux/irqdomain.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/cleanup.h>
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/of_irq.h>
+@@ -327,11 +328,39 @@ static void irq_domain_instantiate_descs(const struct irq_domain_info *info)
+ 	}
+ }
+ 
++#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
++static bool domain_module_get(struct irq_domain *domain)
++{
++	struct irq_domain *entry;
++
++	if (!domain->owner)
++		return true;
++
++	/*
++	 * The irq_domain structure is protected by its own refcount (assuming
++	 * the pointer was obtained by one of the newer helpers that increment
++	 * it); but the backing module could have gone away since the pointer
++	 * was obtained. Check if the domain is still on the global domain list.
++	 * That indicates the module is still there, because irq_domain_remove()
++	 * removes it *before* the module goes away. Try to pin the module while
++	 * still holding the mutex to avoid a race where irq_domain_remove()
++	 * goes through and the backing module goes away before domain->owner is
++	 * dereferenced below via try_module_get().
++	 */
++	guard(mutex)(&irq_domain_mutex);
++	list_for_each_entry(entry, &irq_domain_list, link)
++		if (entry == domain)
++			return try_module_get(domain->owner);
++
++	return false;
++}
++#endif
++
+ static struct irq_domain *__irq_domain_instantiate(const struct irq_domain_info *info,
+ 						   bool cond_alloc_descs, bool force_associate)
+ {
+ 	struct irq_domain *domain;
+-	int err;
++	int err = -ENOENT;
+ 
+ 	domain = __irq_domain_create(info);
+ 	if (IS_ERR(domain))
+@@ -340,18 +369,21 @@ static struct irq_domain *__irq_domain_instantiate(const struct irq_domain_info
+ 	domain->flags |= info->domain_flags;
+ 	domain->exit = info->exit;
+ 	domain->dev = info->dev;
++	domain->owner = info->owner;
+ 
+ #ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
+ 	if (info->parent) {
+ 		domain->root = info->parent->root;
+ 		domain->parent = info->parent;
++		if (!domain_module_get(domain->parent))
++			goto err_domain_free;
+ 	}
+ #endif
+ 
+ 	if (info->dgc_info) {
+ 		err = irq_domain_alloc_generic_chips(domain, info->dgc_info);
+ 		if (err)
+-			goto err_domain_free;
++			goto err_domain_drop_parent_ref;
+ 		domain->flags |= IRQ_DOMAIN_FLAG_DESTROY_GC;
+ 	}
+ 
+@@ -381,7 +413,12 @@ static struct irq_domain *__irq_domain_instantiate(const struct irq_domain_info
+ err_domain_gc_remove:
+ 	if (info->dgc_info)
+ 		irq_domain_remove_generic_chips(domain);
++err_domain_drop_parent_ref:
++#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
++	if (domain->parent && domain->parent->owner)
++		module_put(domain->parent->owner);
+ err_domain_free:
++#endif
+ 	irq_domain_put(domain);
+ 	return ERR_PTR(err);
+ }
+@@ -429,6 +466,11 @@ void irq_domain_remove(struct irq_domain *domain)
+ 	if (domain->flags & IRQ_DOMAIN_FLAG_DESTROY_GC)
+ 		irq_domain_remove_generic_chips(domain);
+ 
++#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
++	if (domain->parent && domain->parent->owner)
++		module_put(domain->parent->owner);
++#endif
++
+ 	pr_debug("Removed domain %s\n", domain->name);
+ 	irq_domain_put(domain);
+ }
+
+-- 
+2.47.3
+
