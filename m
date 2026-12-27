@@ -1,47 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=4.193.249.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798352723;
-	b=NPkVy//umspStpk6mL2sll9YyaTej2hjluR752wJ9OnsHXqgTpevCkgIkM4xSTLPOfoM
-	 LdQ9p0tgnD+klDqw0g2BxXCzu744wj/c+iSde/fdfQtyH7r7ObjjJKWi6NynfvkeSaHPs
-	 Eyf4DLVIBJupg+nIZ3sjqn/Xt9YJNKukSkccKWSbZo+CBAX06ZdGloCbB5igoBmbS1y7O
-	 bqiqtMKIco9BLDMMz1Zme7XnOUhCyk+8xSlhW5vdsFctxQMz5gq4ltDcc0GrheU8+7yaz
-	 RLIiyUQBi74ZHV3sQZVCO0W6IiDmyguW2IZYSefQphdQr/LVCbJ+WulWYREnPat2lxg==
+	t=1798352891;
+	b=yePjQ5oLwvtwZ9FhZZiE3kiYbDt/4LXpDttMbMot3gX7uttqxnMEwfgh+xF+UmrXTSUs
+	 zeXJ5FWoThO2CMSSYr38ZF6EYDtPcWkwtHGu/Fcci0d0r9BsDrUiBJOzjYjEHHHRX7TEJ
+	 YGXDHRMw310HnNeLitWWqAHAT5rnhzD96cQZE0HEXYyPuf2NlVhZomyJPnH5viODvKAE0
+	 kHo+VEKT2m8CQUS+Q1k6nnfwVm78Bsl0WZQwFG8/evNwo+lU1q99tdwCnuP4mvw2gGNwO
+	 04j4gW2YSD06SaEA8YwPgYkJ5PlrPOdeUdkKDPsQ8r0JJeLxqjrs959O5a+v1ghyxyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798352723;
-	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
-	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=bGDPv+8x74hHZn5DldoIizZJW0qPAcyiGqIOCFGpG2Y=;
-	b=G2IPPELa+VoFVbw/seZuaenSKtu/OXrN3zbY9nKkFyIoDtZgMk5tLV3bhX6QOl0Z8PVJ
-	 NdpQWGWU+jv37KJnA06reyXagsLlFK3adyGH5nMu42dwkQGjqtaHyPxZBEyXGBtOre/nt
-	 vy6gVVeab7qnZK/MxNJ6vrn80ylk5k6Uz2E+5wBXd9vdoYYfCkgoDPwhhRmf614Utwx0S
-	 dtFCHuj+QX9tKdyZX1HwUkE/YlZhCJcaH4KhvElck/awKMIwM6F9x89gX6m2JbUC5HygC
-	 hFIDouAKYzCXFHvoFfiylOH9zgJNpnHLQVcaKfQHdSc+t5mxcjRB2K/s7Wgfsw3ZDJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798352891;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=y7BKlJjzwCCK0TXNFNwgbfHySPSHn178xZ5fO4j4be8=;
+	b=hJFGTnZ82gKb/8sqnDy7UxY0tCAwNBydiV5GFhgRCIsxf/s552q+tFdvd/PGfb5Wzv24
+	 tcfODRmDB3XxRgyG3E3CeJF/wALKQFvg84J4eWld2vBgWBItenSThR+XoRRlK6+hbLY3P
+	 862wgILyWTw2AKjysGHjFTPSwnnYlMY/fwUZ79RYZlF6Wlv0UUOr16o+xWsz6EM2hNPPh
+	 4y+to0+VCmZKdbEyLHb9M3HLHVVhIuUajVEj0tB+ZwhWB23VZsZ5Lz5upCpOLAQkt9DFI
+	 zhrWfshJlKDrb0+jyTg21xoCBPhZqHdFKXEfnyYmbqLWR5RzXXEOqR389if2KNX8r9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csu.edu.cn;
-	spf=pass smtp.mailfrom=csu.edu.cn;
-	arc=none smtp.remote-ip=4.193.249.245
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [4.193.249.245])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C8E3B606A31A;
-	Sun, 27 Dec 2026 06:25:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8E3B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
-Received: from klc666$csu.edu.cn ( [100.64.107.108] ) by ajax-webmail-app2
- (Coremail) ; Sun, 27 Dec 2026 14:25:11 +0800 (GMT+08:00)
-Date: Sun, 27 Dec 2026 14:25:11 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
-To: Axboe <axboe@kernel.dk>
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG] null_blk: WARNING in blk_validate_limits() from unvalidated
- configfs max_sectors
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
- 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="MRdM/R1w";
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC069606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:28:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC069606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MRdM/R1w
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38b7ca71453so2032451eec.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:28:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798352890; x=1798957690; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=y7BKlJjzwCCK0TXNFNwgbfHySPSHn178xZ5fO4j4be8=;
+        b=MRdM/R1w+K/WbKl+Zmf0mGQdRrKNwtNViDPcwJO5N/Dsn15JAWnNQ0VbKUOhsiAz0W
+         8FLj3yy9hw3YfQzwuhE/j6i0m0kiXr8TU8+E+izfQ7KOTXoz7bFDjBpjORBdclyMFdII
+         vKbbRvNurgSz6WPHTWsaiahxVTS1fGiBFTfnsA0L2C1RURUjbIjmc3FpKJQpdiff1B41
+         j2EM9YGbAsLJowef4RdlzQLcEB2UM9EiQZ8X0MrgZsuqiYM6VNwpRUbv8e59fWQFA2N1
+         e7RbKp1x7r0H4lwRffvHyltoLHnoHA+HfAnYPLfviWOFjT0zOwel+lMdzeT1MluKMn6C
+         4hOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798352890; x=1798957690;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y7BKlJjzwCCK0TXNFNwgbfHySPSHn178xZ5fO4j4be8=;
+        b=01MGk6PVGKzHusi/PwSJPAlVgU0HshOMpMV+b0jXboxa29HjGN6vyROg7wp+7Kg7RY
+         EiuOqzP/HlY4oj8Os6V90hGfvjczZogXTIRk4qEqEIeEXicsynuTy+Lsqr5tUBVGScE+
+         wpRsPgxqxtYcIjx4FLX5T/FDfFcz6N0zNfWpxbkzxLahgkB7oUXI24z5moMtlqUwfpYu
+         OulHTjXPONCSdLwLJWVoU4pBqdpUNVt/M7JtyGsH9kz8TVFKT02oLyygWcoT0KDY8WBP
+         YsEQlVleqtLETd57uNfjqGLd6MLiZ9L/symaBwO5ak/lNawSTXaXLphQGwcLy5XkfMQq
+         ZJVw==
+X-Forwarded-Encrypted: i=1; AL+hErF7SLuu/Ox29AA7TNUmihVamZfDrzvdnNiGCZZ9aCSYdnlsDNxIoPRcfk5ls/DCn7D07QG95NI/r5Cogms=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdvHaX3M7uAVPgp5IWjlpSe2DwO5M6i4VTFkjSqdO2N6I6yTm6
+	Xpzr13vhXD0VtJnsgJ9cr7ZcEiyN53t2QKbsRomW8fn0LitdLxONJ/B2
+X-Gm-Gg: AZFdTZc2emAX5P7iiHBYFAVCC0zz6HFY+9TBVXqOCXyxlKyQr6jBdoHDJNGHzWrcs7A
+	MFGedtYMuXmpLVSOnGtIoiv+MbsJR4Q0fAQP46R1EsrEgepa6vc/IzpoP9iLVdcsm7ibJ5MGQ6B
+	OM1EfE7z+V7p26z8YvQ4HT2b9CVCJrLNKfU4dIJxfv8rioRJ51vDelgfITqAC7GQgwc41C+SMoD
+	gO4MWeyNmO9crJxf3Rs1fRzPdZG93rER+ce1Pg5fTiXueQ7FUz35TJyS0ryNxdZCMXm6d9P+Vyf
+	Uu3POb43OGAq0h3Y6HYp0HhFd5GBIU7i5U8eo/KBxeJkjshbcPeRFdWyZaQ8td1NVLtnMX9Sa71
+	J2iDlWxJ3muBLLseFtAPT1F+BMiz2aWUwh1bavvbw3IY7D6v3snEpWVUYEaQeM0C6QD2G8qZiZR
+	V3xt3Odjd8doRq9ngP0AEjdN8cA/TgvpB6MQ80h+k4iKC+oPhJoQYuSQ3JvH2J5gNco1JXvAGzT
+	ghYZ8khRdqYcwKVIgq/dSruE90017KERX69/yztD3ILjRWiw7Xm7gP/PVYs/+IYLdVKaWUrTZAW
+	Wa57AOZDHrIhAbC4cWZbPJ6LMOhKwkd6Vvdf7+nMl7pr6eHCOJ+WuqVNIHN7ksujEzMSdkAHLi3
+	ReKbWI8DAj+g=
+X-Received: by 2002:a05:7300:bb04:b0:376:6530:248f with SMTP id 5a478bee46e88-38b278d5298mr23823573eec.24.1798352889795;
+        Sat, 26 Dec 2026 22:28:09 -0800 (PST)
+Received: from navy ([38.114.93.92])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm76556822c88.10.2026.12.26.22.28.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 22:28:09 -0800 (PST)
+From: fl <navyi0206@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: mchehab@kernel.org,
+	hverkuil@xs4all.nl,
+	linux-kernel@vger.kernel.org,
+	stable@kernel.org
+Subject: [PATCH v2] media: vivid: round the height down in the selection/crop path
+Date: Sun, 27 Dec 2026 14:28:04 +0800
+Message-ID: <20261227062804.1903-1-navyi0206@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,69 +97,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <71895eb3.112c3.1a2b62cae3d.Coremail.klc666@csu.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:FEDFygDXe8pHrzBr9KijAA--.19030W
-X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAggKAmsp9ZphwwABsM
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkCw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+Content-Transfer-Encoding: 8bit
 
-U3ViamVjdDogW0JVR10gbnVsbF9ibGs6IFdBUk5JTkcgaW4gYmxrX3ZhbGlkYXRlX2xpbWl0cygp
-IGZyb20gdW52YWxpZGF0ZWQgY29uZmlnZnMgbWF4X3NlY3RvcnMKCkhpLAoKSSBhbSByZXBvcnRp
-bmcgYSBrZXJuZWwgV0FSTklORyBpbiBibGtfdmFsaWRhdGVfbGltaXRzKCkgcmVwcm9kdWNlZCBv
-bgpMaW51eCA3LjMuMSB2aWEgdGhlIG51bGxfYmxrIGNvbmZpZ2ZzIGludGVyZmFjZS4gV2hlbiBh
-IHVzZXIgY3JlYXRlcyBhCm51bGxfYmxrIGRldmljZSB2aWEgY29uZmlnZnMsIHNldHMgbWF4X3Nl
-Y3RvcnMgdG8gYSB2YWx1ZSBzbWFsbGVyIHRoYW4KUEFHRV9TRUNUT1JTIChlLmcuLCAxKSwgYW5k
-IGFjdGl2YXRlcyB0aGUgZGV2aWNlIGJ5IHdyaXRpbmcgMSB0byBwb3dlciwKbnVsbF9hZGRfZGV2
-KCkgcGFzc2VzIHRoZSB1bnZhbGlkYXRlZCBtYXhfc2VjdG9ycyBkaXJlY3RseSBpbnRvCmJsa19t
-cV9hbGxvY19kaXNrKCksIHRyaWdnZXJpbmcgV0FSTl9PTl9PTkNFKGxpbS0+bWF4X2h3X3NlY3Rv
-cnMgPCBQQUdFX1NFQ1RPUlMpCmF0IGJsb2NrL2Jsay1zZXR0aW5ncy5jOjM4OS4KCkFuYWx5c2lz
-OgpJbiBkcml2ZXJzL2Jsb2NrL251bGxfYmxrL21haW4uYywgYG1heF9zZWN0b3JzYCBpcyBleHBv
-c2VkIGFzIGEgd3JpdGFibGUKY29uZmlnZnMgYXR0cmlidXRlIHZpYSBgTlVMTEJfREVWSUNFX0FU
-VFIobWF4X3NlY3RvcnMsIHVpbnQsIE5VTEwpYAoobGluZSA0NjEpLCBhbGxvd2luZyBhcmJpdHJh
-cnkgdW5zaWduZWQgdmFsdWVzIHRvIGJlIHdyaXR0ZW4gdG8KYGRldi0+bWF4X3NlY3RvcnNgLiBX
-aGVuIGBudWxsYl9kZXZpY2VfcG93ZXJfc3RvcmUoKWAgYWN0aXZhdGVzIHRoZQpkZXZpY2UsIGBu
-dWxsX2FkZF9kZXYoKWAgY2FsbHMgYG51bGxfdmFsaWRhdGVfY29uZihkZXYpYCAobGluZSAxODk0
-KSwKd2hpY2ggZG9lcyBub3QgY2hlY2sgYGRldi0+bWF4X3NlY3RvcnNgIGFnYWluc3QgYFBBR0Vf
-U0VDVE9SU2Agb3IKYGRldi0+YmxvY2tzaXplID4+IFNFQ1RPUl9TSElGVGAuCgpgbnVsbF9hZGRf
-ZGV2KClgIHRoZW4gaW5pdGlhbGl6ZXMgYGxpbS5tYXhfaHdfc2VjdG9ycyA9IGRldi0+bWF4X3Nl
-Y3RvcnNgCihsaW5lIDE5NjkpIGFuZCBpbnZva2VzIGBibGtfbXFfYWxsb2NfZGlzayhudWxsYi0+
-dGFnX3NldCwgJmxpbSwgbnVsbGIpYAoobGluZSAyMDE3KS4gSW5zaWRlIGBibGtfdmFsaWRhdGVf
-bGltaXRzKClgIChibG9jay9ibGstc2V0dGluZ3MuYzozODkpLAphIG5vbi16ZXJvIGBsaW0tPm1h
-eF9od19zZWN0b3JzIDwgUEFHRV9TRUNUT1JTYCBoaXRzIGBXQVJOX09OX09OQ0UoKWAKKGFuZCBz
-aW1pbGFybHkgYGxvZ2ljYWxfYmxvY2tfc2VjdG9ycyA+IGxpbS0+bWF4X2h3X3NlY3RvcnNgIGhp
-dHMKYFdBUk5fT05fT05DRSgpYCBvbiBsaW5lIDM5MikuCgpBcyBhIGNvbnRyb2wgb24gdGhlIHNh
-bWUga2VybmVsLCBzZXR0aW5nIGBtYXhfc2VjdG9yc2AgdG8gOAooYD49IFBBR0VfU0VDVE9SU2Ap
-IGFsbG93cyB0aGUgcmVwcm9kdWNlciB0byBjb21wbGV0ZSBjbGVhbmx5IHdpdGhvdXQKdHJpZ2dl
-cmluZyBhbnkgV0FSTklORy4gSXQgbWF5IGJlIHdvcnRoIHZhbGlkYXRpbmcgYGRldi0+bWF4X3Nl
-Y3RvcnNgIGluCmBudWxsX3ZhbGlkYXRlX2NvbmYoKWAgKHJlamVjdGluZyBub24temVybyB2YWx1
-ZXMgc21hbGxlciB0aGFuCmBQQUdFX1NFQ1RPUlNgIG9yIGBkZXYtPmJsb2Nrc2l6ZSA+PiBTRUNU
-T1JfU0hJRlRgIHdpdGggYC1FSU5WQUxgKSBiZWZvcmUKY2FsbGluZyBgYmxrX21xX2FsbG9jX2Rp
-c2soKWAuCgpUaGlzIGNhbiBiZSByZXByb2R1Y2VkIG9uOgpIRUFEIGNvbW1pdDogNzlhOTA3NjA5
-ZDUzZDVjZDY0NWI0MmMxMTU1MGQyOTVkNDNhYmY5OQpnaXQgdHJlZTogc3RhYmxlL2xpbnV4ICh0
-YWcgdjcuMy4xKQprZXJuZWwgdmVyc2lvbjogNy4zLjEtY2Z1enotZGVidWdsaXN0ICMyIFBSRUVN
-UFQobGF6eSkgKFFFTVUgeDg2XzY0LCBLQVNBTikKcmVwb3J0OiBodHRwczovL3Bhc3RlYmluLmNv
-bS9yYXcvWUhqUm1HQmIKY29uc29sZSBvdXRwdXQ6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy9G
-R1hna3FMOAprZXJuZWwgY29uZmlnOiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcveFR2VUJqbUoK
-QyByZXByb2R1Y2VyOiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvdDVrUEs2RnIKClsgICAxMy43
-MDE1MjNdIC0tLS0tLS0tLS0tLVsgY3V0IGhlcmUgXS0tLS0tLS0tLS0tLQpbICAgMTMuNzAxNTQz
-XSBXQVJOSU5HOiBibG9jay9ibGstc2V0dGluZ3MuYzozODkgYXQgYmxrX3ZhbGlkYXRlX2xpbWl0
-cysweDEwNTQvMHgxNzUwLCBDUFUjMTogcmVwcm8vMjM1ClsgICAxMy43MDc1MDJdIE1vZHVsZXMg
-bGlua2VkIGluOgpbICAgMTMuNzA4OTYwXSBDUFU6IDEgVUlEOiAwIFBJRDogMjM1IENvbW06IHJl
-cHJvIE5vdCB0YWludGVkIDcuMy4xLWNmdXp6LWRlYnVnbGlzdCAjMiBQUkVFTVBUKGxhenkpClsg
-ICAxMy43MTI1ODRdIEhhcmR3YXJlIG5hbWU6IFFFTVUgVWJ1bnR1IDI0LjEwIFBDIChpNDQwRlgg
-KyBQSUlYLCAxOTk2KSwgQklPUyAxLjE2LjMtZGViaWFuLTEuMTYuMy0yIDA0LzAxLzIwMTQKWyAg
-IDEzLjcxNjI4NF0gUklQOiAwMDEwOmJsa192YWxpZGF0ZV9saW1pdHMrMHgxMDU0LzB4MTc1MApb
-ICAgMTMuNzM2NjExXSBDYWxsIFRyYWNlOgpbICAgMTMuNzM3MTI4XSAgPFRBU0s+ClsgICAxMy43
-Mzc1NDddICBibGtfYWxsb2NfcXVldWUrMHgxMGIvMHg2NzAKWyAgIDEzLjczODMzNl0gIGJsa19t
-cV9hbGxvY19xdWV1ZSsweDE3MC8weDI4MApbICAgMTMuNzQyODMyXSAgX19ibGtfbXFfYWxsb2Nf
-ZGlzaysweDJhLzB4MTIwClsgICAxMy43NDM2NDRdICBudWxsX2FkZF9kZXYrMHhlMmMvMHgxZTMw
-ClsgICAxMy43NDk1MDZdICBudWxsYl9kZXZpY2VfcG93ZXJfc3RvcmUrMHgyOGYvMHgzNDAKWyAg
-IDEzLjc1NDI1NV0gIGNvbmZpZ2ZzX3dyaXRlX2l0ZXIrMHgyY2UvMHg0OTAKWyAgIDEzLjc1NTEw
-Nl0gIHZmc193cml0ZSsweGE5Zi8weGUyMApbICAgMTMuNzU5OTA3XSAga3N5c193cml0ZSsweDEy
-NC8weDI0MApbICAgMTMuNzYwNDUwXSAgZG9fc3lzY2FsbF82NCsweDhiLzB4NDcwClsgICAxMy43
-NjA5ODBdICBlbnRyeV9TWVNDQUxMXzY0X2FmdGVyX2h3ZnJhbWUrMHg3Ni8weDdlClsgICAxMy43
-NjE1MjBdICA8L1RBU0s+CgpQbGVhc2UgbGV0IG1lIGtub3cgaWYgeW91IG5lZWQgYW55IGFkZGl0
-aW9uYWwgaW5mb3JtYXRpb24gb3IgdGVzdGluZy4KCkJlc3QgcmVnYXJkcywKS29uZyBsaW5nY2hl
-bgo=
+The capture buffer size is derived from fmt_cap_rect.height by a truncating
+division by the vertical subsampling factor:
+
+	sizes[p] = (tpg_g_line_width(&dev->tpg, p) * h) /
+		   dev->fmt_cap->vdownsampling[p] +
+		   dev->fmt_cap->data_offset[p];
+
+while tpg_fill_plane_buffer() emits DIV_ROUND_UP() chroma lines.
+Commit a2ec28dd2a8 ("media: vivid: round the height down to the vertical
+subsampling factor") fixed this for the TRY_FMT/S_FMT path, but the
+selection/crop path can still make the height odd.
+
+vivid_vid_cap_s_selection() computes min_rect.height from
+s->r.height / MAX_ZOOM (4) and raises fmt_cap_rect.height to it.  A crop
+height of 68 therefore results in fmt_cap_rect.height = 17.  For NV12 the
+buffer is allocated for 16 chroma lines (8160 bytes in total) while the TPG
+writes 9 chroma lines of 320 bytes (8320 bytes in total).
+
+Reproducer on vivid-000 (single planar, NV12):
+
+	ioctl(fd, VIDIOC_S_INPUT, 3 /* HDMI */);
+	ioctl(fd, VIDIOC_S_FMT, 320x16 NV12);
+	ioctl(fd, VIDIOC_S_CROP, { 0, 0, 320, 68 });
+	poll(fd, ...);
+
+triggers:
+
+	BUG: KASAN: vmalloc-out-of-bounds in tpg_fill_plane_pattern+0x5c4/0x13f0
+	Write of size 320 at addr ffffc9000206ff40 by task vivid-000-vid-c/5189
+	The buggy address belongs to a 2-page vmalloc region starting at 0xffffc9000206e000
+
+The same path is reachable via VIDIOC_S_SELECTION with
+V4L2_SEL_TGT_CROP.
+
+Round fmt_cap_rect.height and compose_cap.height down to the vertical
+subsampling factor at the end of vivid_vid_cap_s_selection(), before
+updating the TPG, matching what vivid_try_fmt_vid_cap() does.
+
+The media-ci review of a2ec28dd2a8 already flagged this as a pre-existing
+issue ("dev->fmt_cap_rect.height can still be mutated to an odd value via
+VIDIOC_S_SELECTION"); a2ec28dd2a8 is the fix for CVE-2026-139027, so this is
+a bypass of that fix.
+
+Tested on v7.4-rc6: the reproducer above triggers the KASAN splat in 3/3
+cold-boot runs on the unpatched kernel.  With this patch the C reproducer
+runs twice, G_FMT reports 320x16 instead of 320x17 after the S_CROP call,
+and no KASAN report is produced.
+
+Fixes: ddcaee9dd4c0 ("[media] vivid: add support for single buffer planar formats")
+Cc: stable@kernel.org
+Signed-off-by: fl <navyi0206@gmail.com>
+---
+Changes in v2:
+- Resend via git send-email: v1 was line-wrapped and had tabs converted by
+  the webmail client, so it could not be applied.
+
+ .../media/test-drivers/vivid/vivid-vid-cap.c    | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/drivers/media/test-drivers/vivid/vivid-vid-cap.c b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+index 147af0f9b07..fc94f113441 100644
+--- a/drivers/media/test-drivers/vivid/vivid-vid-cap.c
++++ b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+@@ -931,6 +931,8 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 	struct vivid_dev *dev = video_drvdata(file);
+ 	struct v4l2_rect *crop = &dev->crop_cap;
+ 	struct v4l2_rect *compose = &dev->compose_cap;
++	unsigned int vdiv = 1;
++	unsigned int p;
+ 	unsigned factor = V4L2_FIELD_HAS_T_OR_B(dev->field_cap) ? 2 : 1;
+ 	int ret;
+ 
+@@ -1054,6 +1056,21 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 		return -EINVAL;
+ 	}
+ 
++	/*
++	 * The chroma planes of vertically subsampled formats hold
++	 * height / vdownsampling lines.  The buffer size calculation
++	 * truncates the height while the test pattern generator emits
++	 * DIV_ROUND_UP() chroma lines, so an odd height writes one line
++	 * past the end of the buffer.  Round the height down to the
++	 * subsampling factor, like vivid_try_fmt_vid_cap() does.
++	 */
++	for (p = 0; p < dev->fmt_cap->planes; p++)
++		vdiv = max(vdiv, dev->fmt_cap->vdownsampling[p]);
++	dev->fmt_cap_rect.height = rounddown(dev->fmt_cap_rect.height, vdiv);
++	dev->compose_cap.height = rounddown(dev->compose_cap.height, vdiv);
++	v4l2_rect_map_inside(&dev->compose_cap, &dev->fmt_cap_rect);
++	tpg_s_buf_height(&dev->tpg, dev->fmt_cap_rect.height);
++
+ 	tpg_s_crop_compose(&dev->tpg, crop, compose);
+ 	return 0;
+ }
+-- 
+2.34.1
+
