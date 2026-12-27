@@ -1,90 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798377067;
-	b=fXE6xNKmuF1GHIixiasxp5Z333H4l02mkCgxLP170XrOlmIuGP73VNMTrDVK1lMtJQVD
-	 YWaoQ0Z/vzJmYemx08vk95Cb3/NLLw24WEifuBH/AKcBoNzaWY7CqEPV6BJQrgfJwuvk7
-	 BC91yl/yjenRpBsoflC3K7dGf/LbtuXnm5PncvWQvl/nBZijPjtPN8JTFCzyCQCrk1ryA
-	 7q3laka14kQoFnlQ+Rs1f1UhhGX221YRTbFQhxcXS89RlyTNl3IWNeK/4llkLYWTi94Ni
-	 de7XsQjw26ZtHvv8m+QIKn3VUPFPslA58uuzkQgivqqTxjRfY30riPZ1gzratS59+kg==
+	t=1798377094;
+	b=21O76FEHBkamNivw1IsAltxdGN883DXuxF0pLkqB5qlnv1JyBSiRAKPabWdDBmZOntGz
+	 CU0wMAaHIbeIxJ/9MSxaHdyvH4vQ35k+Mq+8YrNAQayZz1wdK3q8r6BsNOYZdxTcxB0I0
+	 HXzTGTQ5Taszc3xAlGCt2yxrMLcomGz+Whmp67rqMoz199gp2TakaQzhMcWUuPs6O14Lb
+	 4PWDoLGRO2JBTR51EFGrfvzwJmJAjrzzyOqmtOcJ8kZxoFPIOjTPdu6O/P7yh1mLCw3vv
+	 nURij6+pNGRGOqx+uQtnhDihuQ64v4oYAVEzuu2gpcHHOme4wqq8vFRr7J15tztCDBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798377067;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tpOs1WiZg6KnSXcHhuGY8KFx18vZ39qQ70DkRnWpJd0=;
-	b=YWjE6Qs+nHQMz6Z6s44vTztIlrCq6cysaPqZZwkn16lsBCkDNrdcq/NI1M9hJOLVBmXZ
-	 6ZQqW7FsqL3CV+Qz1awODDAhB7XWtUN7uaZQGKAPqW1sv+/B0XNl2zA8ySQlT5XDyQBh3
-	 UV3qvRx/81PL/GRXSgmGBfoRy9PVKSzdtn5n6S9jz9b4y4XbrTOqGGXAwU3dFKvJB4q1o
-	 fBtSW8LavYbjO/shrV++Ua1PtBkfgXTN4WAryjLTzM0iKA2wa0zyG6JQOZQXcur6P7mmn
-	 L72YH5UN0w+NDH52e1Uzdexyv6pZ2H6zxWFHA8a1l2cgC2dlON1oy14A9Q0Fo1xIjNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798377094;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=yrvET3G/ulDQLMnuKtrWDV2t2GiFyFsygIL7QG7Cmyw=;
+	b=hSO2lhDr3i+JVSO4468I6KEWCxIO//FvQPRUoKKZBOzOMX9D8Bi3iGgm6Y3TVSN//YsB
+	 sUUOokibnZ8QtbXWrBAbV7dzJ6UngOakxHKUQufIwrKLdQ26rr4hFII18YmvqexNXPW/v
+	 uow0MjzzUWgs0W1mKwXr/uCRbyQEyoK0hW9n4m8yNN/Rbn2SZzsJ6xbKD69PA+mBSKOgn
+	 WTEODOHwOfa9OLwK2DvQxmJ0Eco40Z6GK3EprDVqvgevr3YAqg9nCvhMqursHWu8wTOnw
+	 N45o0gwKSNJVqNHJEEHybuXXzQ1fVJRqYgLIPhe9EjxbXcaNA0Shh+04vQhYLzwSQFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uhdqajQ5;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=gawnpVKJ;
+	arc=none smtp.remote-ip=195.10.208.46
+Received: from mout-b-106.mailbox.org (mout-b-106.mailbox.org [195.10.208.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E2C1606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:11:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E2C1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F23606A31A;
+	Sun, 27 Dec 2026 13:11:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41F23606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uhdqajQ5
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386bd881d39so7001830eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 05:11:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798377065; x=1798981865; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tpOs1WiZg6KnSXcHhuGY8KFx18vZ39qQ70DkRnWpJd0=;
-        b=uhdqajQ5AQs1XervnOKy8UHJtN8fdanHbh8lldH+cQ1cRi3k+vFo3V/bqlxa3YpGFZ
-         jUlh/BBEAhqzy+Ut20LberRnKh/srFiHRw+xbuexBgvRXtxTwLnsTWJyHKjscgmUFB/b
-         mvV4nO4ZJl8ZqXaafLN1Zf0wn/hcfJ1S6ZAnBXt/8kX11LcKX26IO/2yEVGlRg5Ye3o/
-         O9f0naKIZRL+NwykgeSELbA2KaaCxZj7ItQIP9ffMpp+6wBHFRLVfZdJ418Zy6ZwnKHq
-         XpBhQ1ZfAGhxz45s0fVEFYKZF2GusjEZ2UuA37HzuzD8L549/mWKZZTOZG1p7XKDKjbk
-         mPmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798377065; x=1798981865;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tpOs1WiZg6KnSXcHhuGY8KFx18vZ39qQ70DkRnWpJd0=;
-        b=Vk8VkaCtjRqkPt58jnPnDXd+WKmKDSwBZ/XRz9oiVHUNcIxUJFtNwyrCss/Qvl+Can
-         KNTQPdLRiZeTtxB4H7TBTABG3TzvnTXef30eW7l1kSGRznZ8sTMb2rHIDeBn/X5NhxCf
-         scP75Z7b4PKyriKYlNjRTDPohxcH/Ne05+GYHHfKnU9bUf8e83V90eehlOV/9x+p76kw
-         hOgw2QSGn7bdaYJFvPD5KSfdKZiGNgH4WBCOgpBvZlrg8ww2naCGSz0o02iMis60i1b0
-         CKEu7fgYdbCme6M2q6VSmAqEJtspWI1CG2bzzJeg/YzxaPdcdjJeiixq7Et7i4RGMo3+
-         9Uxg==
-X-Forwarded-Encrypted: i=1; AL+hErGr08PZ8SpCLdwCQa6eLfTKsKxXBcNz0xQu8r0vBYvRxqbcajF4PouhE87m1SRDXOFqTqNI9ZdBBO/HVxI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTSUN4XoZmqi8bdOgwlvq1PtudARSMcnoY7u+rPZkFGbDZopLI
-	2eTVaxuxZsSKMzmZXXFSZwuNELQ3NvsE+5d5SXsNpFetukmz2fNr1o7L6Uw+2N0iGO32KA==
-X-Gm-Gg: AZFdTZfnKyRe5v6t2RU3TZd/SVXbcnsxyhDNY3jRu0FOHxatb/kynKl6Wol17YnpcnJ
-	sD5qzga9Pm9Vn4RpbVE1ufxyg3BFu+6TJxCztsO36Upto9V+aZQaEGg8cZ4zwRdBfhNPVJM8em6
-	Iv/djUcQqkj+RypkZB+aDs2v8G9i0o4rGU7r2/8aViKK9WsN4qDVl/dxMolUgBFHk7RpDRX9euM
-	efgxpVSjs1ZmPdYwPMndVmlLBowhVTY+0tcYeVnun+929JI6V0UXeFXTwBySF2F2npNXSqKyi7y
-	85JQpkHw3dPTZJ7Oqvx9MjHqzj36i42h7GNTEI7vZJKWS9rNq0tiybNw7xQFQCvVugAysOvdbo3
-	BnIn+jj9ISS30EBS6Da35o8+/tj2oQk/VFHCbKN2eIX5UkjAjigDFFjsdgdbNZrXXSbV+hmOc6W
-	tR52TmjS5moYkZI9Ih6lTCEJHmq5FOqwsrFvK013414h4sMnyQfELQKEOrjXIhRDq5G7nd9X2lf
-	zFaq6mvCPKLYlcL29L/u2C6XytGLtBUf87zvpCx/SYiA8u+/7M1zKn9gDEN4R1H6384wQ7P/fn8
-	GrFRR2WOcr8Y11NJh3TQvz4MUt5zF0B56XYKbW5NQtaFD4q9W3NACZvYF1o=
-X-Received: by 2002:a05:7301:1695:b0:36c:a321:9fbc with SMTP id 5a478bee46e88-38b181e7623mr26544991eec.1.1798377065103;
-        Sun, 27 Dec 2026 05:11:05 -0800 (PST)
-Received: from [192.168.1.199] ([129.225.233.215])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm17283693eec.6.2026.12.27.05.11.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 05:11:04 -0800 (PST)
-From: Taiqi Ding <yinshibai114@gmail.com>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, syzbot+2f8a2038faa905b92ff6@syzkaller.appspotmail.com
-Subject: [PATCH v2] USB: serial: kobil_sct: serialize interrupt OUT writes
- asynchronously
-Date: Sun, 27 Dec 2026 21:10:51 +0800
-Message-ID: <179837705111.4844.8443341294002002759@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=gawnpVKJ
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jy0Gg1dPJzNnW2;
+	Sun, 27 Dec 2026 14:11:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1798377083;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yrvET3G/ulDQLMnuKtrWDV2t2GiFyFsygIL7QG7Cmyw=;
+	b=gawnpVKJq7547xnfEK9fQKufGyuOfENz63VDaupFROFhP+o/bojMvEjU0/pkrstgEvsNzX
+	x5DbEbT0hoymFLVX540ahmTOUoFbad7LhzHwHAXfn3FK19uvEVDE39Rf6Ag+hZuf5YECO2
+	vUbde97omaLNmS5GUW8i5Jg42zRf0ZgqdbLHj9HK4uqMhLh6GzZ2smhPgtg3tnC8wipus8
+	ie8+lc8d44hIyxNAe1Ov07iPCESFQjQnvHRz0ppW6NOiKjPChffxoty7zvu+XIO7ykXqKl
+	Axiv8F3w/1YkEKCfhqDJM6lrs58GHTrp0trlXbLCDYNXnt/DvczjxHfSGRno/w==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Goetz Goerisch <goetz@goerisch.eu>
+Cc: netdev@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	coreteam@netfilter.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
+	Beniamino Galvani <bgalvani@redhat.com>,
+	=?UTF-8?q?Daniel=20Gr=C3=B6ber?= <dxld@darkboxed.org>,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	Xavier Hsinyuan <XavierHsinyuan@outlook.com>,
+	=?UTF-8?q?David=20H=C3=A4rdeman?= <david@hardeman.nu>,
+	Alberto Leiva Popper <ydahhrk@gmail.com>,
+	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
+	ipv6@lists.monostack.org
+Subject: Re: [RFC net-next v3 15/15] docs: networking: add ipxlat guide
+Date: Sun, 27 Dec 2026 14:11:12 +0100
+Message-ID: <20261227131114.296414-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <31c3a87e-d061-4ea6-bf7e-f2b510dc0d11@goerisch.eu>
+References: <cover.1796635693.git.ralf@mandelbit.com> <023c678a7edc75fc3fbea2fb253f193e1b99e11f.1796635693.git.ralf@mandelbit.com> <31c3a87e-d061-4ea6-bf7e-f2b510dc0d11@goerisch.eu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,494 +97,221 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jy0Gg1dPJzNnW2
 
-kobil_write() submits port->interrupt_out_urb in a loop separated only
-by msleep(24) and returns immediately after submitting the final chunk,
-while kobil_write_int_callback() is an empty stub. In addition,
-priv->buf, priv->filled, priv->cur_pos, and port->interrupt_out_urb are
-not serialized across concurrent writers.
+Hi Goetz,
 
-If the previous interrupt OUT URB is still active (for example, on a
-slow or NAKing device, when bInterval exceeds 24 ms, or across
-consecutive writes), kobil_write() overwrites the active transfer buffer
-and resubmits port->interrupt_out_urb, triggering the "URB submitted
-while active" warning in usb_submit_urb().
+On Tue, 22 Dec 2026 20:48:09 +0100, Goetz Goerisch <goetz@goerisch.eu> wrote:
+> Hi Ralf, Antonio, and Daniel,
+>
+> Thanks for the thorough documentation.
+>
+> I reviewed the guide against two active IETF v6ops 
+> drafts—draft-ietf-v6ops-claton-16 [1] and 
+> draft-ietf-v6ops-nat64-wkp-1918-14 [2]
+> and have a few inline suggestions regarding WKP behavior, checksum 
+> neutrality, and host-side CLAT usage.
+> Both drafts are already in the RFC editor queue.
 
-Convert write handling to a non-sleeping delayed_work state machine
-protected by port->lock:
+Thanks for the heads up and the review.
 
-- kobil_write() only validates state, appends to priv->buf, and
-  schedules write_work once a complete APDU block is buffered, returning
-  0 when a write is already in progress. It never sleeps and keeps debug
-  logging outside port->lock.
-- kobil_write_work() runs in process context, stops and later restarts
-  port->interrupt_in_urb for half-duplex adapters (Adapter B/K), copies
-  one chunk up to port->interrupt_out_size (skipping invalid <= 0 sizes),
-  and submits port->interrupt_out_urb with GFP_NOIO.
-- kobil_write_int_callback() advances to the next chunk after the
-  existing 24 ms delay or finishes immediately on completion/error,
-  aborting remaining chunks and avoiding read URB restarts on teardown
-  errors (-ENOENT, -ECONNRESET, -ESHUTDOWN, -EPERM, -ENODEV,
-  -EHOSTUNREACH).
-- kobil_close() marks the port closed under port->lock, poisons both
-  interrupt URBs, cancels write_work synchronously, resets write state,
-  and unpoisons the URBs so late writers or callbacks cannot leave an
-  active URB on a closed port.
-- kobil_port_remove() clears driver data and marks the port closed under
-  port->lock before cancelling write_work and freeing priv, preventing
-  use-after-free when concurrent ldisc writers race with disconnect.
-- kobil_write_room() reports remaining buffer space only while open and
-  idle.
+> ...
+>
+> > +RFC 6052 prefix
+> > +---------------
+> > +
+> > +``pref64`` embeds the 32 bits of an IPv4 address into an IPv6 prefix, the
+> > +prefix NAT64 deployments advertise as Pref64. With a /96 prefix the IPv4
+> > +address forms the last 32 bits::
+> > +
+> > +    pref64 2001:db8:64::/96
+> > +    192.0.2.33 <-> 2001:db8:64::c000:221
+> > +
+> > +The prefix must have length /32, /40, /48, /56, /64 or /96 and no host bits
+> > +set. Shorter prefixes place the IPv4 address around bits 64 to 71, the
+> > +reserved "u" octet, which a /96 prefix must leave zero.
+> > +
+> > +RFC 6052 restricts the Well-Known Prefix ``64:ff9b::/96`` to global IPv4
+> > +addresses. ipxlat drops a packet whose translation would use the Well-Known
+> > +Prefix for a non-global IPv4 address, such as a private or a documentation
+> > +address, and reports it with an administratively prohibited ICMP error.
+> > +Local-use deployments can use ``64:ff9b:1::/48`` or a more-specific prefix as
+> > +described by RFC 8215, or a network-specific prefix. The examples below use a
+> > +network-specific prefix since their documentation addresses are not global.
+> > +
+>
+> draft-ietf-v6ops-nat64-wkp-1918-14 updates RFC 6052 Section 3.1 to lift 
+> this restriction so non-globally reachable IPv4 addresses are reachable 
+> using 64:ff9b::/96 (and public DNS64).
+> Specifically, the draft mandates that CLATs translate non-globally 
+> reachable IPv4 addresses under the WKP by default, while PLATs must 
+> provide a configuration toggle to allow or drop them.
+>
+> Before freezing the netlink UAPI, consider making this behavior 
+> configurable on the ipxlat object (e.g., via an optional flag to allow 
+> non-global IPv4 addresses under 64:ff9b::/96) rather than hardcoding the 
+> drop in the kernel.
 
-Reported-by: syzbot+2f8a2038faa905b92ff6@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/93f47100-892a-4cc2-ba5f-8c10e26dbf08@mail.kernel.org/T/
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
----
-Changes in v2:
-- Replace the per-port mutex and wait_for_completion_timeout() with a
-  non-sleeping delayed_work state machine protected by port->lock so
-  kobil_write() never sleeps in atomic or console contexts and does not
-  stall uninterruptibly per chunk.
-- Clear port drvdata and priv->open under port->lock before calling
-  cancel_delayed_work_sync() and kfree(priv) in kobil_port_remove(),
-  avoiding mutex destruction and use-after-free on disconnect races.
-- Poison both interrupt URBs and cancel write_work in kobil_close(),
-  and expand the teardown error filter (-EPERM, -ENODEV, -EHOSTUNREACH)
-  so late writers or callbacks cannot restart interrupt_in_urb on a
-  closed port.
-- Move debug logging outside port->lock and update kobil_write_room()
-  to reflect buffer availability while idle.
+Good to know that this limitation is being lifted as it makes ipxlat
+carry less arbitrary-looking policy, so I'm happy to get rid of this
+filter in the next revision. What I'm less convinced about, at least for
+now, is making this configurable through an ipxlat-specific UAPI option.
 
-AI assistance: Antigravity/Gemini assisted with root-cause analysis,
-addressing the Sashiko v1 review findings, reproducing the active-URB
-warning and testing v2 under KASAN and lockdep in QEMU x86_64 with
-dummy_hcd and raw_gadget, writing the fix and changelog, and running
-verification checks.
+I see [2] mandates it for PLAT, but the knob can also be synthesized
+through facilities Linux already exposes, namely nftables rules that
+reproduce the drop. That is clunkier than a flag, since it needs a set
+of about 15 non-global IPv4 prefixes but a PLAT is likely filtering
+bogons already, and RFC 6052 section 5.3 asks that packets to or from
+IPv4-embedded addresses get the same filtering as those to or from the
+embedded IPv4 addresses, so the drop becomes part of a filter the PLAT
+should have anyway. It also keeps ipxlat agnostic of (unsettled) policy
+and its UAPI smaller, without ruling out such an option later if needed.
 
- drivers/usb/serial/kobil_sct.c | 299 ++++++++++++++++++++++++++-------
- 1 file changed, 239 insertions(+), 60 deletions(-)
+This would of course come with documentation, maybe a "Filtering"
+section showing where translated packets meet the IPv4 filters. With the
+placement of the PLAT example (6->4 at postrouting, 4->6 at prerouting),
+6->4 packets enter IPv4 at LOCAL_OUT rather than FORWARD, so the filter
+belongs in an IPv4 output or postrouting chain, while 4->6 replies leave
+IPv4 at prerouting before routing, so they need an IPv4 prerouting
+filter with a priority before the translation rule's.
 
-diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sct.c
-index 4a622cf8e..1cb6a1a36 100644
---- a/drivers/usb/serial/kobil_sct.c
-+++ b/drivers/usb/serial/kobil_sct.c
-@@ -21,6 +21,7 @@
- 
- #include <linux/kernel.h>
- #include <linux/errno.h>
-+#include <linux/jiffies.h>
- #include <linux/slab.h>
- #include <linux/tty.h>
- #include <linux/tty_flip.h>
-@@ -28,6 +29,7 @@
- #include <linux/spinlock.h>
- #include <linux/usb.h>
- #include <linux/usb/serial.h>
-+#include <linux/workqueue.h>
- #include <linux/ioctl.h>
- #include "kobil_sct.h"
- 
-@@ -101,12 +103,23 @@ static struct usb_serial_driver * const serial_drivers[] = {
- };
- 
- struct kobil_private {
-+	struct usb_serial_port *port;
-+	struct delayed_work write_work;
- 	unsigned char buf[KOBIL_BUF_LENGTH]; /* buffer for the APDU to send */
- 	int filled;  /* index of the last char in buf */
- 	int cur_pos; /* index of the next char to send in buf */
-+	bool open;
-+	bool write_busy;
-+	bool read_paused;
- 	__u16 device_type;
- };
- 
-+static bool kobil_is_half_duplex(u16 device_type)
-+{
-+	return device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
-+	       device_type == KOBIL_ADAPTER_K_PRODUCT_ID;
-+}
-+
- static int kobil_ctrl_send(struct usb_serial_port *port, u8 req, u16 val)
- {
- 	return usb_control_msg(port->serial->dev,
-@@ -123,17 +136,19 @@ static int kobil_ctrl_recv(struct usb_serial_port *port, u8 req, u16 val, void *
- 			val, 0, buf, size, KOBIL_TIMEOUT);
- }
- 
-+static void kobil_write_work(struct work_struct *work);
-+
- static int kobil_port_probe(struct usb_serial_port *port)
- {
- 	struct usb_serial *serial = port->serial;
- 	struct kobil_private *priv;
- 
--	priv = kmalloc_obj(struct kobil_private);
-+	priv = kzalloc_obj(*priv);
- 	if (!priv)
- 		return -ENOMEM;
- 
--	priv->filled = 0;
--	priv->cur_pos = 0;
-+	priv->port = port;
-+	INIT_DELAYED_WORK(&priv->write_work, kobil_write_work);
- 	priv->device_type = le16_to_cpu(serial->dev->descriptor.idProduct);
- 
- 	switch (priv->device_type) {
-@@ -159,9 +174,19 @@ static int kobil_port_probe(struct usb_serial_port *port)
- static void kobil_port_remove(struct usb_serial_port *port)
- {
- 	struct kobil_private *priv;
-+	unsigned long flags;
- 
-+	spin_lock_irqsave(&port->lock, flags);
- 	priv = usb_get_serial_port_data(port);
--	kfree(priv);
-+	usb_set_serial_port_data(port, NULL);
-+	if (priv)
-+		priv->open = false;
-+	spin_unlock_irqrestore(&port->lock, flags);
-+
-+	if (priv) {
-+		cancel_delayed_work_sync(&priv->write_work);
-+		kfree(priv);
-+	}
- }
- 
- static void kobil_init_termios(struct tty_struct *tty)
-@@ -217,6 +242,14 @@ static int kobil_open(struct tty_struct *tty, struct usb_serial_port *port)
- 		result = kobil_ctrl_send(port, SUSBCRequest_Misc, SUSBCR_MSC_ResetAllQueues);
- 		dev_dbg(dev, "%s - Send reset_all_queues URB returns: %i\n", __func__, result);
- 	}
-+	spin_lock_irq(&port->lock);
-+	priv->filled = 0;
-+	priv->cur_pos = 0;
-+	priv->write_busy = false;
-+	priv->read_paused = false;
-+	priv->open = true;
-+	spin_unlock_irq(&port->lock);
-+
- 	if (priv->device_type == KOBIL_USBTWIN_PRODUCT_ID ||
- 			priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
- 			priv->device_type == KOBIL_KAAN_SIM_PRODUCT_ID) {
-@@ -232,18 +265,43 @@ static int kobil_open(struct tty_struct *tty, struct usb_serial_port *port)
- 
- static void kobil_close(struct usb_serial_port *port)
- {
-+	struct kobil_private *priv;
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&port->lock, flags);
-+	priv = usb_get_serial_port_data(port);
-+	if (priv)
-+		priv->open = false;
-+	spin_unlock_irqrestore(&port->lock, flags);
-+
- 	/* FIXME: Add rts/dtr methods */
--	usb_kill_urb(port->interrupt_out_urb);
--	usb_kill_urb(port->interrupt_in_urb);
-+	usb_poison_urb(port->interrupt_out_urb);
-+	usb_poison_urb(port->interrupt_in_urb);
-+
-+	if (priv) {
-+		cancel_delayed_work_sync(&priv->write_work);
-+		spin_lock_irqsave(&port->lock, flags);
-+		priv->filled = 0;
-+		priv->cur_pos = 0;
-+		priv->write_busy = false;
-+		priv->read_paused = false;
-+		spin_unlock_irqrestore(&port->lock, flags);
-+	}
-+
-+	usb_unpoison_urb(port->interrupt_in_urb);
-+	usb_unpoison_urb(port->interrupt_out_urb);
- }
- 
- 
- static void kobil_read_int_callback(struct urb *urb)
- {
--	int result;
- 	struct usb_serial_port *port = urb->context;
- 	unsigned char *data = urb->transfer_buffer;
-+	struct kobil_private *priv;
-+	unsigned long flags;
- 	int status = urb->status;
-+	bool resubmit;
-+	int result;
- 
- 	if (status) {
- 		dev_dbg(&port->dev, "%s - Read int status not zero: %d\n", __func__, status);
-@@ -252,93 +310,214 @@ static void kobil_read_int_callback(struct urb *urb)
- 
- 	if (urb->actual_length) {
- 		usb_serial_debug_data(&port->dev, __func__, urb->actual_length,
--									data);
-+				      data);
- 		tty_insert_flip_string(&port->port, data, urb->actual_length);
- 		tty_flip_buffer_push(&port->port);
- 	}
- 
-+	spin_lock_irqsave(&port->lock, flags);
-+	priv = usb_get_serial_port_data(port);
-+	resubmit = priv && priv->open && !priv->read_paused;
-+	spin_unlock_irqrestore(&port->lock, flags);
-+
-+	if (!resubmit)
-+		return;
-+
- 	result = usb_submit_urb(port->interrupt_in_urb, GFP_ATOMIC);
- 	dev_dbg(&port->dev, "%s - Send read URB returns: %i\n", __func__, result);
- }
- 
- 
--static void kobil_write_int_callback(struct urb *urb)
-+static void kobil_finish_write(struct usb_serial_port *port,
-+			       struct kobil_private *priv, bool restart_read)
- {
-+	unsigned long flags;
-+	int result;
-+
-+	if (restart_read) {
-+		result = usb_submit_urb(port->interrupt_in_urb, GFP_NOIO);
-+		dev_dbg(&port->dev, "%s - Send read URB returns: %i\n",
-+			__func__, result);
-+	}
-+
-+	spin_lock_irqsave(&port->lock, flags);
-+	priv->filled = 0;
-+	priv->cur_pos = 0;
-+	priv->write_busy = false;
-+	spin_unlock_irqrestore(&port->lock, flags);
-+
-+	usb_serial_port_softint(port);
- }
- 
-+static void kobil_write_work(struct work_struct *work)
-+{
-+	struct kobil_private *priv = container_of(work, struct kobil_private,
-+						  write_work.work);
-+	struct usb_serial_port *port = priv->port;
-+	bool stop_read = false;
-+	bool restart_read = false;
-+	unsigned long flags;
-+	int length, result;
-+
-+	spin_lock_irqsave(&port->lock, flags);
-+	if (!priv->open || !priv->write_busy) {
-+		spin_unlock_irqrestore(&port->lock, flags);
-+		return;
-+	}
-+
-+	if (priv->cur_pos >= priv->filled) {
-+		restart_read = priv->read_paused;
-+		priv->read_paused = false;
-+		spin_unlock_irqrestore(&port->lock, flags);
-+		kobil_finish_write(port, priv, restart_read);
-+		return;
-+	}
-+
-+	if (priv->cur_pos == 0 && kobil_is_half_duplex(priv->device_type) &&
-+	    !priv->read_paused) {
-+		priv->read_paused = true;
-+		stop_read = true;
-+	}
-+	spin_unlock_irqrestore(&port->lock, flags);
-+
-+	if (stop_read)
-+		usb_kill_urb(port->interrupt_in_urb);
-+
-+	spin_lock_irqsave(&port->lock, flags);
-+	if (!priv->open || !priv->write_busy) {
-+		spin_unlock_irqrestore(&port->lock, flags);
-+		return;
-+	}
-+	if (port->interrupt_out_size <= 0) {
-+		restart_read = priv->read_paused;
-+		priv->read_paused = false;
-+		spin_unlock_irqrestore(&port->lock, flags);
-+		kobil_finish_write(port, priv, restart_read);
-+		return;
-+	}
-+
-+	/* max endpoint size bytes in one urb */
-+	length = min(priv->filled - priv->cur_pos, port->interrupt_out_size);
-+	memcpy(port->interrupt_out_buffer, priv->buf + priv->cur_pos, length);
-+	port->interrupt_out_urb->transfer_buffer_length = length;
-+	priv->cur_pos += length;
-+	spin_unlock_irqrestore(&port->lock, flags);
-+
-+	result = usb_submit_urb(port->interrupt_out_urb, GFP_NOIO);
-+	dev_dbg(&port->dev, "%s - Send write URB returns: %i\n", __func__, result);
-+	if (result) {
-+		spin_lock_irqsave(&port->lock, flags);
-+		restart_read = priv->open && priv->read_paused &&
-+			result != -EPERM && result != -ENODEV &&
-+			result != -ESHUTDOWN && result != -EHOSTUNREACH;
-+		priv->read_paused = false;
-+		spin_unlock_irqrestore(&port->lock, flags);
-+		kobil_finish_write(port, priv, restart_read);
-+	}
-+}
-+
-+static void kobil_write_int_callback(struct urb *urb)
-+{
-+	struct usb_serial_port *port = urb->context;
-+	struct kobil_private *priv;
-+	unsigned long flags;
-+	unsigned long delay;
-+	int status = urb->status;
-+
-+	spin_lock_irqsave(&port->lock, flags);
-+	priv = usb_get_serial_port_data(port);
-+	if (!priv || !priv->open || !priv->write_busy) {
-+		spin_unlock_irqrestore(&port->lock, flags);
-+		return;
-+	}
-+
-+	if (status) {
-+		priv->cur_pos = priv->filled;
-+		if (status == -ENOENT || status == -ECONNRESET ||
-+		    status == -ESHUTDOWN || status == -EPERM ||
-+		    status == -ENODEV || status == -EHOSTUNREACH)
-+			priv->read_paused = false;
-+		delay = 0;
-+	} else if (priv->cur_pos < priv->filled) {
-+		delay = msecs_to_jiffies(24);
-+	} else {
-+		delay = 0;
-+	}
-+
-+	schedule_delayed_work(&priv->write_work, delay);
-+	spin_unlock_irqrestore(&port->lock, flags);
-+}
- 
- static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
- 			const unsigned char *buf, int count)
- {
- 	struct kobil_private *priv;
--	int length, todo, result;
-+	unsigned long flags;
-+	bool too_big = false;
- 
- 	if (count == 0) {
- 		dev_dbg(&port->dev, "%s - write request of 0 bytes\n", __func__);
- 		return 0;
- 	}
- 
-+	spin_lock_irqsave(&port->lock, flags);
- 	priv = usb_get_serial_port_data(port);
--
-+	if (!priv || !priv->open) {
-+		spin_unlock_irqrestore(&port->lock, flags);
-+		return -ENODEV;
-+	}
-+	if (priv->write_busy) {
-+		spin_unlock_irqrestore(&port->lock, flags);
-+		return 0;
-+	}
- 	if (count > (KOBIL_BUF_LENGTH - priv->filled)) {
-+		too_big = true;
-+		spin_unlock_irqrestore(&port->lock, flags);
-+	} else {
-+		/* Copy data to buffer */
-+		memcpy(priv->buf + priv->filled, buf, count);
-+		priv->filled += count;
-+
-+		/*
-+		 * only send complete block. TWIN, KAAN SIM and adapter K
-+		 * use the same protocol.
-+		 */
-+		if ((priv->device_type != KOBIL_ADAPTER_B_PRODUCT_ID &&
-+		     priv->filled > 2 &&
-+		     priv->filled >= priv->buf[1] + 3) ||
-+		    (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID &&
-+		     priv->filled > 3 &&
-+		     priv->filled >= priv->buf[2] + 4)) {
-+			priv->cur_pos = 0;
-+			priv->write_busy = true;
-+			schedule_delayed_work(&priv->write_work, 0);
-+		}
-+		spin_unlock_irqrestore(&port->lock, flags);
-+	}
-+
-+	if (too_big) {
- 		dev_dbg(&port->dev, "%s - Error: write request bigger than buffer size\n", __func__);
- 		return -ENOMEM;
- 	}
- 
--	/* Copy data to buffer */
--	memcpy(priv->buf + priv->filled, buf, count);
--	usb_serial_debug_data(&port->dev, __func__, count, priv->buf + priv->filled);
--	priv->filled = priv->filled + count;
--
--	/* only send complete block. TWIN, KAAN SIM and adapter K
--	   use the same protocol. */
--	if (((priv->device_type != KOBIL_ADAPTER_B_PRODUCT_ID) && (priv->filled > 2) && (priv->filled >= (priv->buf[1] + 3))) ||
--	     ((priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID) && (priv->filled > 3) && (priv->filled >= (priv->buf[2] + 4)))) {
--		/* stop reading (except TWIN and KAAN SIM) */
--		if (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
--				priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID) {
--			usb_kill_urb(port->interrupt_in_urb);
--		}
--
--		todo = priv->filled - priv->cur_pos;
--
--		while (todo > 0) {
--			/* max 8 byte in one urb (endpoint size) */
--			length = min(todo, port->interrupt_out_size);
--			/* copy data to transfer buffer */
--			memcpy(port->interrupt_out_buffer,
--					priv->buf + priv->cur_pos, length);
--			port->interrupt_out_urb->transfer_buffer_length = length;
--
--			priv->cur_pos = priv->cur_pos + length;
--			result = usb_submit_urb(port->interrupt_out_urb,
--					GFP_ATOMIC);
--			dev_dbg(&port->dev, "%s - Send write URB returns: %i\n", __func__, result);
--			todo = priv->filled - priv->cur_pos;
--
--			if (todo > 0)
--				msleep(24);
--		}
--
--		priv->filled = 0;
--		priv->cur_pos = 0;
--
--		/* start reading (except TWIN and KAAN SIM) */
--		if (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
--				priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID) {
--			result = usb_submit_urb(port->interrupt_in_urb,
--					GFP_ATOMIC);
--			dev_dbg(&port->dev, "%s - Send read URB returns: %i\n", __func__, result);
--		}
--	}
-+	usb_serial_debug_data(&port->dev, __func__, count, buf);
- 	return count;
- }
- 
--
- static unsigned int kobil_write_room(struct tty_struct *tty)
- {
--	/* FIXME */
--	return 8;
-+	struct usb_serial_port *port = tty->driver_data;
-+	struct kobil_private *priv;
-+	unsigned long flags;
-+	unsigned int room = 0;
-+
-+	spin_lock_irqsave(&port->lock, flags);
-+	priv = usb_get_serial_port_data(port);
-+	if (priv && priv->open && !priv->write_busy)
-+		room = KOBIL_BUF_LENGTH - priv->filled;
-+	spin_unlock_irqrestore(&port->lock, flags);
-+
-+	return room;
- }
- 
- 
+Would this work for you?
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+> > +CLAT
+> > +----
+> > +
+> > +An RFC 6877 CLAT gives IPv4 clients on ``lan0`` connectivity over the
+> > +IPv6-only uplink ``wan0``. The LAN is NATed to the CLAT address ``192.0.0.2``,
+> > +which an EAM maps to a dedicated IPv6 address, and every remote IPv4 address
+> > +is embedded in the PLAT's prefix ``2001:db8:64::/96``::
+> > +
+> > +    # dedicated, for example one more SLAAC address
+> > +    ip -6 addr add 2001:db8:1::c1a7/128 dev wan0 preferred_lft 0
+> > +    ip route add default dev wan0
+> > +    sysctl -w net.ipv4.ip_forward=1
+> > +
+> > +    nft -f - <<'EOF'
+> > +    table inet clat {
+> > +        ipxlat clat0 {
+> > +            pref64 2001:db8:64::/96
+> > +            eam 192.0.0.2/32 : 2001:db8:1::c1a7/128
+> > +        }
+>
+> Per Section 6.2.1 of draft-ietf-v6ops-claton-16, when acquiring a 
+> dedicated CLAT IPv6 address via SLAAC, the node SHOULD choose an 
+> Interface ID that is checksum-neutral with the local CLAT IPv4 address 
+> (per RFC 6052 Section 4.1).
+> Mentioning this here , or under "Control plane", would help userspace 
+> implementers avoid checksum recalculation overhead and allow 
+> checksum-agnostic protocols to work out of the box.
+
+Sure, I'll both mention it in the control plane section and add a
+comment here clarifying that this example's address is not
+checksum-neutral (or compute and use an idiomatic one).
+
+> > +
+> > +        chain nat44 {
+> > +            type nat hook postrouting priority srcnat; policy accept;
+> > +            oifname "wan0" ip saddr 192.168.1.0/24 snat ip to 192.0.0.2
+> > +        }
+>
+> Since draft-ietf-v6ops-claton-16 heavily targets end-hosts 
+> (desktops/laptops) running CLAT without downstream LAN clients, and 
+> given existing eBPF host CLAT implementations for NetworkManager and 
+> Android, that ipxlat can eventually replace,
+> it might be worth adding a brief note that single-host setups can assign 
+> 192.0.0.2/32 (with a 255.255.255.255 netmask per Section 6.1 of the 
+> draft) directly to a local interface and omit the nat44 chain altogether.
+
+Yes, will document and add a test for this setup.
+
+Host CLATs may eventually be better served by a different harness of the
+same engine, e.g. a device, but that's outside this series.
+
+> > +        chain xlat46 {
+> > +            type filter hook postrouting priority srcnat + 10; policy accept;
+> > +            oifname "wan0" meta nfproto ipv4 ipxlat name "clat0" drop
+> > +        }
+> > +
+> > +        chain xlat64 {
+> > +            type filter hook prerouting priority dstnat + 10; policy accept;
+> > +            ip6 daddr 2001:db8:1::c1a7 ipxlat name "clat0"
+> > +        }
+> > +    }
+> > +    EOF
+> ...
+> > +Overhead and MTU
+> > +----------------
+> > +
+> > +The IPv6 header is 20 bytes larger than an IPv4 header without options, and
+> > +28 bytes larger when the translated packet needs a Fragment Header, so an IPv4
+> > +packet that fits its path may not fit after translation. A packet with DF set
+> > +then gets Packet Too Big feedback, which ipxlat translates into Fragmentation
+> > +Needed with the MTU reduced accordingly, while a packet with DF clear is
+> > +fragmented by IPv6 output at the translated route's MTU. RFC 7915 suggests
+> > +fragmenting such packets to a configurable size, 1280 bytes by default, since
+> > +their sender expects no feedback. ipxlat does not implement that size; an MTU
+> > +metric on the route, described below, is a coarser workaround, since it also
+> > +applies to packets with DF set and to native IPv6 traffic using the route.
+> > +
+> > +If Packet Too Big feedback is lost on a known path, configure an MTU metric on
+> > +the translated-family route. It acts as an administrative ceiling while still
+> > +allowing Path MTU Discovery to learn a smaller value::
+> > +
+> > +    ip -6 route replace 2001:db8:64::/96 via 2001:db8:1::1 dev wan0 mtu 1280
+> > +
+> > +A CLAT can also advertise a smaller IPv4 MTU to its clients, for example with
+> > +the DHCP interface-MTU option, and TCP MSS clamping is another workaround.
+>
+> Section 8 of draft-ietf-v6ops-claton-16 recommends presenting IPv4 
+> applications with an MTU 28 bytes smaller than the IPv6 uplink MTU.
+> Mentioning MTU directly on the local IPv4 default route here would cover 
+> the end-host CLAT case alongside DHCP for downstream clients.
+
+Good idea, will do.
+
+> > +UDP without checksum
+> > +--------------------
+> > +
+> > +IPv4 permits a UDP checksum of zero while IPv6 does not. ipxlat computes the
+> > +missing checksum of an unfragmented datagram. A fragmented one cannot be
+> > +completed: its first fragment is dropped with an administratively prohibited
+> > +error, and the remaining fragments never reassemble. To drop all checksum-less
+> > +UDP instead, as RFC 7915 allows, add a rule ahead of the translation rule::
+> > +
+> > +    meta nfproto ipv4 udp checksum 0 drop
+>
+> RFC 7915 Section 4.5 specifies computing the checksum for unfragmented 
+> packets as the default behavior while allowing translators to offer a 
+> configuration option to drop them instead.
+> Clarifying that ipxlat's default matches the RFC 7915 default, and that 
+> the nftables rule serves as that optional drop policy, makes the 
+> compliance framing even clearer.
+>   It is also worth noting that recalculating rather than dropping 
+> zero-checksum UDP packets is important in practice, as dropping them can 
+> break services like Wi-Fi Calling ([3] draft-ietf-v6ops-6mops-16, 
+> Section 7.4.6).
+
+Agreed, I'll note that computing the checksum is the default RFC 7915
+describes and that the rule is how to get its optional drop (I'd still
+present it in the doc as a consequence of keeping policy out of the
+translator rather than as RFC compliance, for the same reason as the WKP
+point above). The Wi-Fi Calling case is a good concrete example and I'll
+mention it.
+
+> Thanks again for the great work on this series!
+>
+> Goetz
+>
+>
+> [1] https://datatracker.ietf.org/doc/draft-ietf-v6ops-claton/
+> [2] https://datatracker.ietf.org/doc/draft-ietf-v6ops-nat64-wkp-1918/
+> [3] https://datatracker.ietf.org/doc/draft-ietf-v6ops-6mops/
+>
+>
+
+Thank you for your interest in ipxlat!
+
 -- 
-2.47.3
-
+Ralf Lici
+Mandelbit Srl
