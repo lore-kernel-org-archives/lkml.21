@@ -1,47 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798378668;
-	b=AaA0e/Tv3tCNXAbIUSOifs5XvRtBvLcCn/laU3Y9ANUFEHnApve4ZYAwJn0o0uovHWf9
-	 65vubD1ZO1Ooi62xMTa7x/8Pq6VsAkaSuc4EuVy0+nr1X9vfXZGlRndZdGmWhEn3bplk9
-	 D1/YMC0f/MfIqZxdysmHBUh9ia5T/3abxdrYiDhrXQDXuVIQDrDaVlr8JWl1LQ1UID4Xr
-	 slhOfRx5y2ePNeg/HBIBkM8VPNBm/u+Ew9xGz2xFa2AUMfWpBoLZ9aBSqvrC7MbGEXcRC
-	 taw2zCGnDDG03P9OHotfcgsry+fTW2NXJQQaeZAB9DW7K7sQQeQQUbn8yUTZlvDTydg==
+	t=1798378720;
+	b=pHDyUJXpyMOP/K/NEWA6MidTlSP3FS+BDeAOACAOCy0WbBaFs6fhJFCGfMZXDgAEesFh
+	 41kqotlRe+lMSShWroAUe2K6MxFqiu+cWxzqn5n3vaLifY2BlbRsUy4Dhs92XuKFJxCWy
+	 MDbWA5hOkWRt+F15khbQLc1/dQIYh1Jgkx4s3rM6By1RGGGctVd+LtYrV3puoDvkLcSXx
+	 /Ts/gRT+aX95gQgC76TPwnuzv9SuhANunY5+3ghCu4Qd/uricDtUbqoaMfLSF9EYwO8aO
+	 d7weDnSWRZgRTbMl3eURrw1q9d2PgvvXKdmYBBMrZ9bWAq7SAM5AZOLvzfJa4vGNnMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798378668;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KmWi7htthnuBj1AjlJzREkkKSECpCYSkdTVlUqvcyYI=;
-	b=qKQiagpxrNbtUwZDW+nEGiJzz0tD10F9ZZeQ4LqZDPbwg1E4NooeHbqT18erhEOtMMpq
-	 lIFUBEhwn+Sy/pHV5wmWim/qOyD51nC9fUTiiNzlFHep6EjMJnowe4FcAg8RRGzZTnwSg
-	 lZqnb9PZ3fnVDgqMTmU+V0QcaLze0seTBcYZ+BhfO5HVHGDbrmXj3EuBtI2T4T/df+pZk
-	 TxelRrKlykIpb7XupIdNtnYbNC28UfxDTeVFqnCwKehpIKmn8PO/xqaiOPPTTx+Qf2slD
-	 PbmwwcM2ueoMnnKh+BjKTwsQhkMmy6h10qJDrGx6MZxunJ0j+eLqwAAyXFe5WMEFOOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798378720;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=a3LXMvPjMbrzrtFnltPuJXnhOCSEWur23fJDoxDyvdU=;
+	b=cTd5w6ahoSvyXL1dgtTmB9zeZGhd7iTpp0qhL92jgMaXvO3Hti9kGZXWO7swJvcXLEFw
+	 ZfHNq0sTnoX0fRnIqR2GyBTkuJmbdOjTFO1i2uWqOoaMeRqI437+SGeBjRZKCYh7G7IFx
+	 jQM0us+OfCBMtsrV1xKsI5pAApKqZeyBxdRipjShLHa3rZrRNXdwcF6dcw30Fg+gG3lBq
+	 5oQv9rF+XfBKHPUA5vQVHK0B6Je7dpFTdlrL6n+z4nyOWH3f8HUW1J85SEFd1nCI4Zy/f
+	 ulZm5CPf/aB73KkACpeQUMKPpBQLiAX06TEDuo495No9Mn29w+iLuUxIhyP+CrIQQfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ey9lwBNE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ghoul.dev;
+	spf=pass smtp.mailfrom=ghoul.dev;
+	dkim=pass header.d=ghoul.dev header.i=@ghoul.dev header.a=rsa-sha256 header.s=protonmail2 header.b="K5+PNj/o";
+	arc=none smtp.remote-ip=109.224.244.21
+Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19A5A606A31A;
-	Sun, 27 Dec 2026 13:37:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4DE606A31A;
+	Sun, 27 Dec 2026 13:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E4DE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ghoul.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ghoul.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ey9lwBNE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C885B1F000DA;
-	Sun, 27 Dec 2026 13:37:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798378667;
-	bh=KmWi7htthnuBj1AjlJzREkkKSECpCYSkdTVlUqvcyYI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ey9lwBNEsbGyXhtwroS5ttb203PSzf4w5k4jAvXOnOGizXnGpLs784eBkagGTZlkT
-	 MhSbZOZIqqFK9GARHtQkUOSZowoZ1sA1SZy+yC8Hstbk4a2JFYRZVeAW7MdP6rvcSK
-	 x6fMUez46vNXfm9ZtB5hyjjhmhNNqzcszyorwvlqSKBSjMgz1EbLLxFt/zFJVwp7zP
-	 bfH+B8akbt89o507rFhH5bbo4odB3SAp8G7abOvaenZtDtm1fPwe9P/QJCwVwnTrg8
-	 96P1VhWJz6Dp2WrYNJ2RaIggev/vhKYfjwg+glw60jS0NEp1rJYTTnuPFeVm841XmB
-	 eXrMcesxdQl9Q==
-Message-ID: <36b5cc3e-140c-4f97-8672-c40b9ba5a87a@kernel.org>
-Date: Sun, 27 Dec 2026 15:37:43 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=ghoul.dev header.i=@ghoul.dev header.a=rsa-sha256 header.s=protonmail2 header.b=K5+PNj/o
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ghoul.dev;
+	s=protonmail2; t=1798378716; x=1798637916;
+	bh=a3LXMvPjMbrzrtFnltPuJXnhOCSEWur23fJDoxDyvdU=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=K5+PNj/oiwEqP/gHVCrlhX7HDPiak612hc/8mXRmgWit3X85L8XvUkPuvOYnXqV47
+	 OUTHHr+aawUFLDPUPkf9juwOOoOfquZ7wcv7xYa64Pnn5mA79DZLgVIQyTcprlprAa
+	 dl0YaT+HWl1jbUPgz+OWntS05rocQQKn2009l5JKt6ll43vqhgwh+wZnZ/xVGvVAJF
+	 QVw5YdUucKPygh1pgzviMYiWkqjDRnRzUzAb9c6Dhlm20y7o0O6lqOqtsl2HdTPjyS
+	 VbQYap49rR91pgIrPGlwujpSJ+rxxmPCoB+qvsGdCg8PGbSUTe3c0bsuHg+7nsmT7C
+	 aCx7h7lSrgIuA==
+Date: Sun, 27 Dec 2026 13:38:31 +0000
+To: Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+From: Ahmed Yaseen <yaseen@ghoul.dev>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, kernel@lists.opengamingcollective.org, asusctl@lists.opengamingcollective.org, Ahmed Yaseen <yaseen@ghoul.dev>
+Subject: [PATCH 0/2] platform/asus: asus-armoury: add power limits for FX608JMI and GU405AP
+Message-ID: <20261227-asus-armoury-gu405ap-fx608jmi-v1-0-606b320b946f@ghoul.dev>
+Feedback-ID: 177610485:user:proton
+X-Pm-Message-ID: 114d8bddc549f1f398b283f00e9804695d28c20d
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,25 +61,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 01/14] dt-bindings: media: microchip,xisc: add SAM9X7
- compatible
-To: Balakrishnan Sambath <balakrishnan.s@microchip.com>, conor+dt@kernel.org,
- krzk+dt@kernel.org, robh@kernel.org
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- mchehab@kernel.org
-References: <20261223130545.696994-1-balakrishnan.s@microchip.com>
- <20261223130639.697250-1-balakrishnan.s@microchip.com>
-From: Eugen Hristev <ehristev@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261223130639.697250-1-balakrishnan.s@microchip.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/23/26 15:06, Balakrishnan Sambath wrote:
-> Add the microchip,sam9x7-isc compatible, with microchip,sama7g5-isc as the
-> fallback. Existing SAMA7G5 device trees remain valid.
-> 
-> Signed-off-by: Balakrishnan Sambath <balakrishnan.s@microchip.com>
-> ---
-Reviewed-by: Eugen Hristev <ehristev@kernel.org>
+Add power limits quirks for two more models, taken from their
+ThrottleGear XMLs submitted in the asusctl data collection thread.
+
+Signed-off-by: Ahmed Yaseen <yaseen@ghoul.dev>
+---
+Ahmed Yaseen (2):
+      platform/asus: asus-armoury: add power limits quirk for FX608JMI
+      platform/asus: asus-armoury: add power limits quirk for GU405AP
+
+ drivers/platform/asus/asus-armoury.h | 50 ++++++++++++++++++++++++++++++++=
+++++
+ 1 file changed, 50 insertions(+)
+---
+base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
+change-id: 20261227-asus-armoury-gu405ap-fx608jmi-dad36dbf52a3
+
+Best regards,
+-- =20
+Ahmed Yaseen <yaseen@ghoul.dev>
+
+
