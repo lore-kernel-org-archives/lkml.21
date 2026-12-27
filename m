@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798384939;
-	b=3rQ3feLOWQl7XrSl9sZQm4Tlgng8svgQJIW7UGldreK0tZ9ajPmiQX1+s+67wmiGtLPe
-	 UGUJwDuqHu+RCiJLUZo5vZ9zLzHqjxf2mRY4IxP3DNPmrSd9HnGsy69jnm5e4TLbEt6JW
-	 um5fc6ppRfe0gfLwdZ52PnwjR26Vgro1N0hUIewIrdtXVIwtw+cogUvYYYNgqb7bdF/Ol
-	 8Iwwg8TSq5Do+ys/3bJRUKbNilxxf4IzMJApwPIfZ/YSZtKap2RrRUZe93HYjMd8L+MQz
-	 rEq4r0ZXG7DDKoOimUBBT865XI2aWravI9ZP61XJMIi+USdBfQqFcSkJ3Ra9Tnf29NA==
+	t=1798384936;
+	b=cppmLx5D4cS+Z/MqK/uYCbG5dZmmlskxfK4sWReqQzufkAxKW/3p6mzLF6af5CTH5ipM
+	 0IrI16M0Wr7SORH9Mlh9Y5Lp9HhDUcK6quNxampFOW5hp/oEivbvAVW34IOB3hLwoIy7S
+	 LOwNeZDax+Ci333Wxy//dYNUDkXI5C48dsZHpp3Qut2Hrt/QsiuCHYrbBId4xdxreXbBD
+	 CvAc106JFHAGpNdbEvS4QL5QoDZvC0ZEg/v2LNxMlLLcoVaV6uv7Oh22S2aA2nLgV7mhq
+	 q7S/7gGU9H8g1dwPkLJ8tEnhTAgUampqNCP4ZJ64Zth+q5s47vDlM+u3LI7Q0bYjhkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798384939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798384936;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cXXw0gfWF+1nrmCXWwJNE4Kx3WHXYzNsH24ve5iZFzs=;
-	b=RTF02s0ot+kzPSDQLR49VbZLFypGUnnENc9JaeygcRGWgy+hRv9nAX7dytpPe6eGa6kK
-	 t/iTBewJWbwKULMqQqU3uTJAz8zoIW8yl5WQBOqAxvtUTOxCD/j8adncoY/B1la+SLpUu
-	 SE2DJdZlhGhBka6xHBsliv8pb3NHtucM2LIJSRiXCW+m6GBDft45rQRisqt2AWYq0yLmq
-	 THkBjjcBdaLJmHGt6FAXcf3ZyWHAqPgoBfH3GqJVo+PsHQweoQkcsqb2UU6o93gL8h5Ej
-	 bBroGB/DI01Sk64uf2NzztMKJ+xWHh+jSxyCPS4JbdY7r1w5kg1onQREfr8RnYfNvdg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/qfSFvlX+/6354ZUcxjiMMD8/lyGWItF+yvcyIpxGHE=;
+	b=B4c6vSBNuwIqhMKf7q9fc+HBxYTdh/KcDuuAtyN4yONcZNvJYI83RXBusyJ8qLB2Nut0
+	 8nHMNByCzJDDnFEyKyLR5vGLciM+jd2G4TQolOnyPABIG2Wd3OAeD7MJGRJpfDt5Yu5aE
+	 k6LmVspxs5VtIM/Es2FrW/w39qrIfRd4s3Nn1jGWMjuVGUm/fOJAynDRrRNKdPNkncbWd
+	 5W1LlDbhsWlgZhXoimsscEGGi1j4W+opwCdW7Qp8hXVoTN6HR83hQ7tB99w9R2quI9Vy7
+	 R23Z2KXy/Up1LeG4cGVssOix6cktFzSYpLguup+dmKZ+xmB3RJ5s1atr4tGDDscV1KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EInAQCgW;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x9E5+G6Z;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1085606A33C
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:22:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1085606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC76C606A321
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:22:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC76C606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EInAQCgW
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f1507310a7so1388241f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:22:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x9E5+G6Z
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so42670155e9.2
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:22:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798384937; x=1798989737; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cXXw0gfWF+1nrmCXWwJNE4Kx3WHXYzNsH24ve5iZFzs=;
-        b=EInAQCgWoas059/+iFuIl1ssVluoJJW4heWwbYui2f9gExU/5cQ08n6Hvs/cOT+F7L
-         3cqNn41J+LZ7UePPlW8UWx9oRProU5LAnJQwka3bXrTBH4suPAA+W4+4HXXpgqGr1cCa
-         VYL7nDx92+q9s3mI23whoaN0PEke1KQJmFqxHqLgNpETtj4Z722VNrXJsWPbIDF+Ss+c
-         Se4M2Lpg60vjsqPYx6f0xQLkcewa3G5mL9h+hpF10bJopCO5wyjxeoMugHoUaf6HGKmU
-         d1MzeKLCer0nd1N7Dz/29jtugRcfhZ8YheARFzevhxXQLcjt546YNdaZPhsjujwix3MR
-         bJAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798384937; x=1798989737;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798384934; x=1798989734; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cXXw0gfWF+1nrmCXWwJNE4Kx3WHXYzNsH24ve5iZFzs=;
-        b=QKy9w77Ab1HXf6I1qSfw0YI4Rv6FEnJS3gWbvfww0BKkneCQRFlBDxEE4Lpl9RV1ej
-         EMAx2e2+U6LOuACm1jw/3G7CNR4wCKGUNA+5Vp4VUpCPp3r0E+jxtoJzuBNNzk/NrMCS
-         Q5GCh/CtkYR2OfcwArlOSa+hZN1JnJcBSZrUObNhzRIX6bQf8mTkMd89MESqMCW59J+3
-         sg0PXlV1imJMhITJ78zMZouoATwtU2QYTug3epVU0zM8op9KBUnIndp9Zcgq+WLEnOb7
-         KfNTVtYbFgL6VHI+FsJYhR13X+9OCERlnFCw3/T6jLg6mIwZ5SmQojSz/GeUFwVNZumM
-         bUlg==
-X-Forwarded-Encrypted: i=1; AL+hErH9PPHt455Xd88NlXc5PZP0E5gR0W9Hx2zztOGGM7ELaVpgwczK2tccEjq/yovJA0MoPArCdoj9k8IiyWI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQ8mVCYarTYYIczWQrZLURnHhzzUxEfD30XiYSn5CiovzcZYA0
-	c0qD3H6UPURERwsAXDRU+oHzo11f4tBgahKSQ6zGmWPIZT8xWwUxvh+r
-X-Gm-Gg: AZFdTZfMrWNobLkR0bbtN5aHdET+neDZkbqETu7+dvb6JZPri1jnn5m5AH1podcJtHD
-	oihm+MC0qzxiAdaIrijKHtxMnnZI2ty2u9ZaJFi/ypnZzfd54krL20qEWbR1YiLAuJFYr/SESRc
-	7SHo7RoOc/aCsfBPymYA0OV+3zaoXuJc86/M06YEz3z1X+4svRpOKSdE/Lj11jZHZecR7uZRC9E
-	1Y5NSCUkjQh7y6Iyg0l708ntc2XFDvDFXQDO4mV7kvZD61EY+TfOaF3FKgSmu8AJye0NrZPTcJC
-	s5GuhNWOqrLFYBrxrTl3Nv9ArpGabfqwO1S8oiefAi1EhaLvWWUHUojduBKsm1Eg3OOg5RLv8yh
-	1dGvqmO1wsFSKpVuSey9Ufd7hVAVikNnYY55yOH/ToxbaSekc3KF63GENYuPq0a+jSrESi3gGG0
-	do6a0xJcPVhBQzSB/xUbzFTJP6ycwQkLbhdN7cNskDBh9PP/AX+uk0nuDdKiywYKAQGeDgHU4yy
-	SxzKpO08rz/Oq45OwUlYR+JkL661dvcbS3n13OYdL75i3YiJC06jMd9XSmmIWdkS8LBv5TWaSlF
-	0/Tk7wbI6BjHvR+d2dCg9ILwB6hFWNTnkEXRyRUScBavvZI8YjZx0J9d4pO/rqkkFd8YlPPVqMT
-	ZRpo2EHMzUv/4YMSTuJS3QwjxEEr0HbcKI3+7dOXWOTJ2+p54W4AwqcAN9y90wLEZzxfOJUGeHh
-	wFtpD6/hHKN8J/aN5ujqXpLvyZqLL/+d57d417uZ72STXUcx5OUCFyOGI9Gen1ouUpXpzh9Y9Z1
+        bh=/qfSFvlX+/6354ZUcxjiMMD8/lyGWItF+yvcyIpxGHE=;
+        b=x9E5+G6Z7pXGu7UakS23WXvCLFRCvV0UBjcvFDbshKllPyOUdMghQKzm9GP8VCI3u4
+         nWA1ZEkctyHXbfSgEbF05yGy3mti/ogQRU7AvuwO9brRLzOiZ04VUwOzd6Ruu/Yf3s5N
+         rWRh9l/mYPhjHgaI+L2EJYECo8+Y9bDftIeNWZbiI/AzSLbVdrBxPqEpPn3C9NZzk/KR
+         2EEJ+sltMiDgq6swGEvB55a7jp/bujCxMzQtmOORzPu0UszxGV3e98Ye53m6kObaVdY7
+         rD4XETLwmDD8e1ftpm6aH8EWVFAtU1dNfIX+tr4lxbUHNLP6PF/C35AzfgnugJILQ6/w
+         0z4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798384934; x=1798989734;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/qfSFvlX+/6354ZUcxjiMMD8/lyGWItF+yvcyIpxGHE=;
+        b=e/+sKLxVg+weUwRLcNAMahnJG4yJ8gL0c4fLr7zZg+VPz3CNaaD8H4kD6mlipYc667
+         yHYQJpTLnP4q+dk20IP0KclQOo+JtCqX08fpyOy3tyBHA7EFQ8i66n11ou9wM4sSQWBC
+         vYk2j7BUiRysKapkXzcjf5SO8uBFmsSJIuP70o4Vx6Xr3RR8/x89QYy8FNnlzcYXQa+h
+         ezIv7mjBALAa3codkr3vFeJcTPvJAmIO5iz+Tz+qwHnSlKMV2SmRX+v6WlecIJJ5qHU6
+         XhIFOzOAp+hTyXDCtYG5AP6glp3dBblxPwkPCEntjJarbZGK+Kdqloq6xAM9IG5EaVO7
+         qeEg==
+X-Forwarded-Encrypted: i=1; AL+hErGOSxO6zpp81QBYKfpDr+jCM7ldOkFjzYQTySA7sahkXHdmAH4j8bjkov8IwX1NIgFWm9alax3KJrODxWM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG++G9ZzrND5XWJ88rzdk1k/gzhDxHM4G7Scg+sA2q/Cfu1+qBA
+	7xWPlFSQI58bvkqn/BMWRDMWxynUmQ1uvlmr4xzxCHk/n+uQSjmWBcZ8
+X-Gm-Gg: AZFdTZeRKw9ES26FWYSpeKim1xVnYGdFVA8CCGQMpbGQa3bQrHxhjiu+969EvC85VmX
+	Q+xH6VjEetsGWcrBN/YdRV5TDoAasQ4yC1B5k46NSHQlcX25jVk+RQC99oTQCySLdoTb9CCJCQ4
+	ija/7btcZftBCoKhwRSGTmT8xy3tEDzUWVn6NKcZ32ox2D6q/jIqUaouysHsnNtdoZ+W3S7nJHh
+	xnLlht/uyfHMBbdZuB/ldjOyYanNxDNkNn1j6LXhb4Fsw5m1IXixRrTyiUnvT+cG/AlVnrHE+oA
+	818R/21ar4O1tAOJuQpYABtwcoH32pWtBVof/3wyNZiGuzhRMkdvGj47CqoNJxDAN3BXXwuFgMn
+	cnfurZDyploHNlKl2w1LTXn4FeikfH9q/HCeAEyh/FCZeoy437qZBK9Ddz8tdhCoZ0oJDERxBgj
+	JO4oNNXjYeqjWOKCxq9G+9TICy/GjeqLb7398eXevLW3sWFFngEEhEMIap5vOWv/YGXkzQPqd90
+	W5xHg/zOZ7WnOXFiia/62NVLG9CUdZfHgnFRfFi73rtc/URAmdOtXL7bbFtoJYBzH3X0WmXsGZP
+	B212hlOTkdcUIlXEmDyB0VSeVnILpA9rVuRmcRO93HegB2IQqmHV85se4yURnp2EOYRAw74yjpj
+	nA3DCEeFXnDAnwdWnVV2kSHHNe8btr0M0DiXpVX1VIrnmZ7SV7T2gPCUvcL1tI+UJUunZCeRmlB
+	+ZiNOdlP602trObTqIKgQuZeDJvipcjZJNkDLessaplq4Z1twguaUUrJ4ziZuPtQVLNjCYPFg8P
 	g==
-X-Received: by 2002:a05:6000:1789:b0:4f1:377f:70a0 with SMTP id ffacd0b85a97d-4f1377f71f4mr28385682f8f.30.1798384936836;
-        Sun, 27 Dec 2026 07:22:16 -0800 (PST)
+X-Received: by 2002:a05:600c:e547:10b0:4bd:d033:5ba5 with SMTP id 5b1f17b1804b1-4bdd0335e38mr174777855e9.29.1798384933995;
+        Sun, 27 Dec 2026 07:22:13 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-a031-d5f9-01fd-ca52.ipv6.o2.cz. [2a00:1028:8388:a84e:a031:d5f9:1fd:ca52])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f15dfa20e7sm13126879f8f.4.2026.12.27.07.22.16
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm621942025e9.9.2026.12.27.07.22.13
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 07:22:16 -0800 (PST)
+        Sun, 27 Dec 2026 07:22:13 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Michael Ellerman <mpe@ellerman.id.au>,
@@ -90,10 +91,12 @@ Cc: Michael Ellerman <mpe@ellerman.id.au>,
 	linuxppc-dev@lists.ozlabs.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] powerpc/e6500: Do not release the TLB lock without holding it
-Date: Sun, 27 Dec 2026 16:22:14 +0100
-Message-ID: <20261227152214.24173-1-pepe.schlehofer@gmail.com>
+Subject: [PATCH 1/2] powerpc/64e: Check for KUAP faults on e6500
+Date: Sun, 27 Dec 2026 16:22:11 +0100
+Message-ID: <20261227152212.24084-2-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261227152212.24084-1-pepe.schlehofer@gmail.com>
+References: <20261227152212.24084-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,49 +108,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The two threads of a core share a lock for changes in TLB1. When the
-kernel touches an address that is not in the vmalloc area and has no
-mapping, the TLB miss handler gives up before it takes that lock, but
-the code at tlb_miss_fault_e6500 releases it anyway. If the other thread
-holds it at that moment, both can write to TLB1 at the same time.
+With KUAP, the kernel runs with PID 0 on 64-bit Book3E and the TLB miss
+handlers refuse user addresses when MAS1[TID] is 0. The handler for the
+e6500 has no such check. It writes an indirect entry with TID 0 instead,
+and that entry is valid for every process.
 
-Set cr1.eq so that tlb_unlock_e6500 leaves the lock alone.
+Add the check there as well. Also correct the comment for cr2.eq, which
+is set for user addresses.
 
-Fixes: 28efc35fe68d ("powerpc/e6500: TLB miss handler with hardware tablewalk support")
+Fixes: 57bc963837f5 ("powerpc/kuap: Wire-up KUAP on book3e/64")
 Cc: stable@vger.kernel.org
 Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 ---
-Found by reading the code. In QEMU, I set the lock by hand as if the
-other thread had taken it, and the handler cleared it. With the patch,
-it stays set. I did not test two threads at the same time, because I do
-not have the hardware. The patch does not depend on my KUAP series.
-
- arch/powerpc/mm/nohash/tlb_low_64e.S | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/powerpc/mm/nohash/tlb_low_64e.S | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/arch/powerpc/mm/nohash/tlb_low_64e.S b/arch/powerpc/mm/nohash/tlb_low_64e.S
-index de568297d..58e3bfc33 100644
+index de568297d..a981a8220 100644
 --- a/arch/powerpc/mm/nohash/tlb_low_64e.S
 +++ b/arch/powerpc/mm/nohash/tlb_low_64e.S
-@@ -436,7 +436,7 @@ tlb_miss_huge_done_e6500:
- tlb_miss_done_e6500:
- 	.macro	tlb_unlock_e6500
- BEGIN_FTR_SECTION
--	beq	cr1,1f		/* no unlock if lock was recursively grabbed */
-+	beq	cr1,1f		/* no unlock if lock was not taken here */
- 	li	r15,0
- 	isync
- 	stb	r15,0(r11)
-@@ -493,6 +493,7 @@ tlb_miss_kernel_e6500:
- 	xoris	r15,r15,0xc		/* Check for vmalloc region */
- 	cmplwi	cr1,r15,1
- 	beq+	cr1,tlb_miss_common_e6500
-+	crset	cr1*4+eq		/* lock not taken, no unlock */
+@@ -289,7 +289,7 @@ itlb_miss_fault_bolted:
+  * r7  = esel_next
+  */
+ tlb_miss_common_e6500:
+-	crmove	cr2*4+2,cr0*4+2		/* cr2.eq != 0 if kernel address */
++	crmove	cr2*4+2,cr0*4+2		/* cr2.eq != 0 if user address */
  
- tlb_miss_fault_e6500:
- 	tlb_unlock_e6500
-
-base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
+ BEGIN_FTR_SECTION		/* CPU_FTR_SMT */
+ 	/*
+@@ -374,7 +374,16 @@ ALT_FTR_SECTION_END_IFSET(CPU_FTR_SMT)
+ 	oris	r10,r10,MAS1_VALID@h
+ 	beq	cr2,4f
+ 	rlwinm	r10,r10,0,16,1		/* Clear TID */
+-4:	mtspr	SPRN_MAS1,r10
++#ifdef CONFIG_PPC_KUAP
++	b	6f
++4:
++	rlwinm.	r15,r10,0,0x3fff0000
++	beq-	tlb_miss_fault_e6500	/* KUAP fault */
++6:
++#else
++4:
++#endif
++	mtspr	SPRN_MAS1,r10
+ 
+ 	/* Now, we need to walk the page tables. First check if we are in
+ 	 * range.
 -- 
 2.54.0 (Apple Git-157)
 
