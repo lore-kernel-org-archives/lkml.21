@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798343781;
-	b=Oguz788i3PP5AD6LN+6ENAZYloo9Hri/ztdet9+MkNx4vozKSgRR2p85Tns4ODC2x4bi
-	 ulKveSp92B3JdFq2XgyLY576auJekAKomuZvzaLT4ikl8q3PqAGPRiOTs/x1hn2gm77j4
-	 zViD+p1dfFWNLHsd6fcsn7jpKu8RQOXfpcAqNp36ETSMNmCmNuFM8Wnlpq/NR552Cbymi
-	 Gu/w0coyOd2NYny/Bl0eB5LtH/kaaBA00NZN85/Z9/eV6vU7/xsf7QIsXVaFSaY57nHSF
-	 hfsX0ZoS2kaoKJl+l/Wdy1E6vVGRf8SDZs2G836nPI2p4aOWBF1OqlWaQ6zxtr2nO9w==
+	t=1798343788;
+	b=BdFUjq2VhrkIVlKoG13Qzx2cUiFTpruBPOH4f0mGgHr1ZNz+c4Qjqh7txKK8oyQogU+V
+	 ILGJ/6p++WDOTQy5Q4Zj9DFT+rntxzQ8gnFI2eydjgFs1GMKivC4UVqt49MzryM1VChut
+	 uzMyQr6vA+wXkd5D2/ArXMt+Y6x7ftpfBH22kgEkIluFXuc+nRBJfdUC9uJSqvLGL6/V2
+	 +g8q+LXIEsbYqus/zHhdRrOksYbeXtZ4m8aiE58DklgAaCFE+gk8WKTCfhUOQ6PYCJyN6
+	 C9UtKfCBMDekr0v+lhnyS8DzyHkhY06CaU7Iky3UeGUUrviQ7HcVDrwYUcsdMFR68lA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798343781;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798343788;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fK5dEYeVTHxEz4C5sgOFC+/+7gnR06gXc4MKJKceAHI=;
-	b=z7/1HlGe73VO+5SRUEAhID7QcIxe8YCUGS6pLUv1pWLg8DCPMQTybJCzuMli5RozOKEd
-	 h2McL45lFym7Joq8lhyVXdGILLHG9Z4Xvv3hWS+Q7C1DqtF+2rf95dcIsoMej01LBlR75
-	 +KWcLnOcHHUB0EGOUKVagF5M6FVK8YRCEBd+KP+nzYHs1HVS9joHjBMT+LnpX3czhgRqu
-	 PZ1908wGjzVqF7EXl+0tE9fbjIOSvNpcrDTBE2wMj34uImhTDXNltnNz79AGfMqmFFFVb
-	 2fZFCYZsesW55Fm5YzpQZmTn+4vV2mjEUX8kVXEg9TN7hkkUOzsQlpxxAnRn+QIUCXg==
+	bh=g9CfshZoLHhOoSkvJpiFMNCpzaLIyXHtg4joapj6e4E=;
+	b=SDW9GloKWLGxVHm2rcJnGIb0wWbTYGGRZ+8TU3I1cvcVBUWR8gPfapruHXSJj9z90Yeq
+	 tslQwosfNIzryTZIULnpsI7EVB5FwVvtZAkPwDutsUZtK9BkUkinHY8HS/CjQTb+bRYKe
+	 DISeaDJiHGingkLnkJjUmfSROMyYUw+sAJv+76tNZjL9ADYd+TksOOgtMP0F7STLNYcbM
+	 yiZ8O0PbULzKpgL+eqp/BWPcnMBALu9WyS6yB0xMXNvUvRZ3bAbHQYbJisivBt28+oRg1
+	 gzFshlC0AYAH6VXvIjqFI/i/Wy0TOraG4kvIC08Cl4Z+PylPGjv+QIV/dAt6dq7FzlQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JK6taFuM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OF7RLMzi;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18891606C1BB;
-	Sun, 27 Dec 2026 03:56:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D827F606A6B9;
+	Sun, 27 Dec 2026 03:56:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JK6taFuM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OF7RLMzi
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798343780;
-	b=B0MWtp9tslGIFEOdaOsUrSBG2kkpHO417ppBY+dXGZf0M5+eiXHcmuoVy/8uYvFOX0nU
-	 k7PJu+uFm2Nnc3+qqLUvoc57pwIeEsoJowkqiG8gML+xMl0HUP2W6wI/7jCprfrD7hF2p
-	 3fVTscNZ0p3Fax24P+LGn8yR1YEMQGiaLqRn74k5xg04z35eWODhZTZPL6hAO2z+S+W8a
-	 JjH2K8oUySCHzc+kXwHdHIwYEtd+wkcyLYBlLfUNcaSSbRW+KPcPLjp91sjwp08lTZ+YB
-	 T8A2Eu+zn5h1jpgbBS72hxDBeNAhW6A7NwGuELGHrOvvzCwoDEWQE4x6dwgC0ImnvQw==
+	t=1798343788;
+	b=19NjFfsg8VlMTDG4/ENxy7CGjOX09qaDEQoffcp0VfzQE9DNpl++jDSidQfZIYCz4K9m
+	 r+u0Aihj7NHYW4toUexSJCbYP8UHAVTHMT5nCNUq5DHpl0440Vubl7h17zFpbbdN3fTY0
+	 z9e19whOscCMev4PW2F33gj+jio0EMAahPx+D4m6AwHYPiP9pCcKdw1bvQFLViAzFORfi
+	 smw1ceUDArj5VLnkZGfK87FnJbM1aAX/XHjuopVv9jhY4GCxwQhVnvyrz1EQyNXszwgmZ
+	 fVZeGo5lkksXCSihS+i67E8r2b34jSuBRXOXlDdi4osumh/u4UT+9vZPZYzxDu1QJXQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798343780;
+	c=relaxed/relaxed; t=1798343788;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fK5dEYeVTHxEz4C5sgOFC+/+7gnR06gXc4MKJKceAHI=;
-	b=bZjnsan3KXtcKQVyLbTfT1G+Bb5QviIPRkNhlav6XedvYdCdBGHTv8uhu1JRqjs/5DLS
-	 bZRSx0X+NUaNVMTtO2bvbqB41Rmscb+lBpCm0/L8eYKklL3cbM32xnj+pS6vfgf+itxPx
-	 CQsD1ndwtt68FnmV8wOZSXNerCL+cFpfbxOQq8Qx3oqdIid3uI6aP1M+Y08ddAgIBaEjF
-	 MQqC7e4Dy4NKNCRD7hMkmcjfcwhYZFOFXU5HpEAS9hOdXO3NGIzVy3fxSR6AJey3uAU5V
-	 CXRI+DhJyGC8rGJLIVaMK1sn3zQ3s48V5vQhtdT7xobzWIf7crWAKYficc6qND+cR8w==
+	bh=g9CfshZoLHhOoSkvJpiFMNCpzaLIyXHtg4joapj6e4E=;
+	b=dgPlELqprsXZASRxEUwCX/fcj7+uhF0NaA80CAbI44RRrRnRkWvwJIE1ZNSp5sd/yhka
+	 6o/cxK4QFGLMCEC7kcJnUIDNxcDxlH2jNkVi6FzPeyUO8Dw0JqzeIoKKBJx1yNCKAfgfC
+	 VFKxDoBFof5de5yaQeLSvNgrGNTO8cASwIt98FWNK3vqlE0aRlxiJxcq7U/LjYIRtScsB
+	 LiU1T9uJMG8Gx1bXLtY7HX3RC9c8DI8jnqGC3l2nyDremPzRwvl/9XnrdZW7eBdWNJv1f
+	 W90FwkScENutEt8hAWwlfa2Nx36XyV/4nKd6ebDWswikUTLxem37NMNmGub0gEPwPrA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 846411F01834;
-	Sun, 27 Dec 2026 03:56:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8432A1F0181A;
+	Sun, 27 Dec 2026 03:56:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798343780;
-	bh=fK5dEYeVTHxEz4C5sgOFC+/+7gnR06gXc4MKJKceAHI=;
+	s=k20260515; t=1798343788;
+	bh=g9CfshZoLHhOoSkvJpiFMNCpzaLIyXHtg4joapj6e4E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=JK6taFuM6KH5u023I382X70FFMLDHD5+q8yHsLx3UlXNWOxmBQmXt5SkshInzmo3w
-	 LFaTFP9t9IEdVyImR1uNlCHArMYj1CgoU/AEbae7PpvCrkum0oOeXrC5HChRFroQ64
-	 15Jt2OZi6kc7KVSN+KQlbCOg2drgP0DJfYn8ps+xMsFnGvPvuKKnT+iNtYVFJlQX9I
-	 fw3jue/lldzBhwF5PHWoI6D4OlrHBmy+tZt4F+jwT4n4ORx0mQL4PAEU0byUSxV+U0
-	 mmEtUmJ0kOBqZygBIDVzuBEZzvZaeFLJGZsfphp7F5d/gwHBXD/TEj9DErcqeTIZEn
-	 FEpdAxTwEGlxw==
+	b=OF7RLMzif/RYc1AIGZpmDFOnJvDh+BNpR4Bc82scFVswAyFw4s06QLePiZgiOxeI4
+	 qfXJaPzNH92N+oT/Rv/Item+epWQqMG4228IhtcC+kIonF5vZk6+IL0gie8CCdSStO
+	 bTcDpNncnFyTV5iDhuXJit/a/iJ+ijWDaNrL/I2gfJPaJ0Qz0MnKPoZu/2CCT2aHoH
+	 IWUJueF5xfuvfH4CJS272g57279qHzFOkQOBkla9dE6u82x7kwRIcIvAnL5nScmufR
+	 +X4VqC37UTnCTqgthxXRWKHVj1wNnG6YsuGP/s3m1XBnyeud5Kn4suXCSnR8OKLyZR
+	 31htGPXk50slA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A4C7457F38;
-	Sun, 27 Dec 2026 03:56:02 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6596E57F5E;
+	Sun, 27 Dec 2026 03:56:05 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Sun, 27 Dec 2026 05:55:19 +0200
-Subject: [PATCH RFC 15/48] thermal: qcom: adc-tm5: Support devices created
- by the PMIC driver
+Date: Sun, 27 Dec 2026 05:55:29 +0200
+Subject: [PATCH RFC 25/48] leds: rgb: leds-qcom-lpg: Wrap the writes to
+ SDAM
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-spmi-pmic-flat-v1-15-b3488aad9392@oss.qualcomm.com>
+Message-Id: <20261227-b4-spmi-pmic-flat-v1-25-b3488aad9392@oss.qualcomm.com>
 References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
 To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
@@ -122,16 +122,16 @@ Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
  linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
  linux-sound@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2171;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10624;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=oVntUr5fZpy2s4WrOJF903FmOqIET/C+lDAqxkVTpXQ=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrMIwqPwY/GdHbmc4D5D24QqrkUyvme8mqxB0oV
- tAP6vGgFxqJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazCMKgAKCRCLPIo+Aiko
- 1bWPB/sEWLyWr3qgLR0bs08xbluc7mzQBSzED70aMVJrCW89geyv1AOLdVFTceMXoFmb89tGtfn
- 5dPUiBKymdxWRx+mtKdbv2sgnE2YlPNMEQyfprfo5EUXypFhN4mXiTBBUqQVVu1BtH2WvUHSCmx
- tATdEMPqrBtE1tdLoYjzRfZaTew/PONqCxhQCzKE6s5DgMwzgTTMCImcuFfvBTCDsemr+iJSPfS
- RQ0qQC5j5ITxcI6NtUDU3MlYdp+K422LlNvLa9yAooS3CYwfyhMENzoDuuy0aqkz6jiLDyX3xuM
- Uhze24WofVFLRDr/J9u7fz72gbmgSw9NO5PLqjZeDRA5pbt0
+ bh=rIddyMUMAMzPUf32JWxrMgW2wItIIHT9/wJNT8kxmdg=;
+ b=kA0DAAoBizyKPgIpKNUByyZiAGswjDSgi3x8fbX49N7OBy2i91OExlenolRTeOQThLROwR3vt
+ 4kBMwQAAQoAHRYhBExwhJVcsmNW8LiVf4s8ij4CKSjVBQJrMIw0AAoJEIs8ij4CKSjVfzcH/jWx
+ ypaMz5EKuVDFG4tDeyryuoSvdz04kniTZeONgqo2hrsIPztyEQAs4J1w7pL1f1LrDSIsatiSWgx
+ XoMRPgRCr1lnTcbBkLboIcl+s0uRtxobmTXGNcKSaY9Yg/LABrAkIVB9hc066+rPb9/ElfC6STH
+ 5n2VT0mDMX5B1Nog3usCZSsMU/KOt4MgrhBLAMEkV+GqenN/s2bxno/26E+ffvSIaHu0pI5AE3S
+ lMvhGq9C05p3US4Yzi63MUW5KNNVWlghIWKJaxu9Xo0Tp/RZKVjRLNsGfaV539Soy5kBcMrPBnz
+ C4U77h28UmBJ9TDEt9SLmF1vR/RAmjpdKbgRa5Y=
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -142,69 +142,278 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-The driver depends on the device node of the function for the register
-base and the match data. This prevents it from being used if the
-function is instantiated by the PMIC driver, as such a function has no
-reg or compatible properties.
+The driver writes to the SDAM modules by passing the register offsets
+directly to nvmem_device_write(). This relies on the module being an NVMEM
+device of its own and on the offsets in this device being the register
+offsets, making it impossible to support any other way of describing the
+SDAM.
 
-Use the helpers which support both cases and add a platform device ID
-table, so that the driver can be matched and loaded for such devices.
+Add a structure describing the SDAM module and a function for writing to
+it. No functional changes.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/thermal/qcom/qcom-spmi-adc-tm5.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ drivers/leds/rgb/leds-qcom-lpg.c | 100 +++++++++++++++++++++++----------------
+ 1 file changed, 58 insertions(+), 42 deletions(-)
 
-diff --git a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
-index 12d30affcc5d..939c4fbc2546 100644
---- a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
-+++ b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
-@@ -20,6 +20,8 @@
- 
- #include <linux/unaligned.h>
- 
-+#include <soc/qcom/qcom-spmi-pmic.h>
-+
- #include "../thermal_hwmon.h"
- 
- /*
-@@ -950,7 +952,7 @@ static int adc_tm5_get_dt_data(struct adc_tm5_chip *adc_tm, struct device_node *
- 
- 	channels = adc_tm->channels;
- 
--	adc_tm->data = of_device_get_match_data(dev);
-+	adc_tm->data = platform_get_match_data(to_platform_device(dev));
- 	if (!adc_tm->data)
- 		adc_tm->data = &adc_tm5_data_pmic;
- 
-@@ -1002,7 +1004,7 @@ static int adc_tm5_probe(struct platform_device *pdev)
- 	if (!regmap)
- 		return -ENODEV;
- 
--	ret = of_property_read_u32(node, "reg", &reg);
-+	ret = qcom_pmic_get_base(pdev, 0, &reg);
- 	if (ret)
- 		return ret;
- 
-@@ -1055,7 +1057,18 @@ static const struct of_device_id adc_tm5_match_table[] = {
+diff --git a/drivers/leds/rgb/leds-qcom-lpg.c b/drivers/leds/rgb/leds-qcom-lpg.c
+index ee49418f97c3..2d85a8d33a4c 100644
+--- a/drivers/leds/rgb/leds-qcom-lpg.c
++++ b/drivers/leds/rgb/leds-qcom-lpg.c
+@@ -167,6 +167,14 @@ struct lpg_led {
+ 	struct lpg_channel *channels[] __counted_by(num_channels);
  };
- MODULE_DEVICE_TABLE(of, adc_tm5_match_table);
  
-+static const struct platform_device_id adc_tm5_id_table[] = {
-+	{ .name = "qcom-spmi-adc-tm5", .driver_data = (kernel_ulong_t)&adc_tm5_data_pmic },
-+	{
-+		.name = "qcom-spmi-adc-tm5-gen2",
-+		.driver_data = (kernel_ulong_t)&adc_tm5_gen2_data_pmic,
-+	},
-+	{ }
++/**
++ * struct lpg_sdam - SDAM module used by the LPG
++ * @nvmem:	NVMEM device providing the module
++ */
++struct lpg_sdam {
++	struct nvmem_device *nvmem;
 +};
-+MODULE_DEVICE_TABLE(platform, adc_tm5_id_table);
 +
- static struct platform_driver adc_tm5_driver = {
-+	.id_table = adc_tm5_id_table,
- 	.driver = {
- 		.name = "qcom-spmi-adc-tm5",
- 		.of_match_table = adc_tm5_match_table,
+ /**
+  * struct lpg - LPG device context
+  * @dev:	pointer to LPG device
+@@ -178,8 +186,8 @@ struct lpg_led {
+  * @lut_size:	number of entries in the LUT block
+  * @lut_bitmap:	allocation bitmap for LUT entries
+  * @pbs_dev:	PBS device
+- * @lpg_chan_sdam:	LPG SDAM peripheral device
+- * @lut_sdam:	LUT SDAM peripheral device
++ * @chan_sdam:	SDAM with the per-channel data (optional)
++ * @lut_sdam:	SDAM with the LUT (optional)
+  * @pbs_en_bitmap:	bitmap for tracking PBS triggers
+  * @triled_base: base address of the TRILED block (optional)
+  * @triled_src:	power-source for the TRILED
+@@ -203,8 +211,8 @@ struct lpg {
+ 	unsigned long *lut_bitmap;
+ 
+ 	struct pbs_dev *pbs_dev;
+-	struct nvmem_device *lpg_chan_sdam;
+-	struct nvmem_device *lut_sdam;
++	struct lpg_sdam chan_sdam;
++	struct lpg_sdam lut_sdam;
+ 	unsigned long pbs_en_bitmap;
+ 
+ 	u32 triled_base;
+@@ -250,23 +258,28 @@ struct lpg_data {
+ 
+ #define PBS_SW_TRIG_BIT		BIT(0)
+ 
++static int lpg_sdam_write(struct lpg_sdam *sdam, unsigned int reg, u8 val)
++{
++	return nvmem_device_write(sdam->nvmem, reg, 1, &val);
++}
++
+ static int lpg_clear_pbs_trigger(struct lpg *lpg, unsigned int lut_mask)
+ {
+ 	u8 val = 0;
+ 	int rc;
+ 
+-	if (!lpg->lpg_chan_sdam)
++	if (!lpg->chan_sdam.nvmem)
+ 		return 0;
+ 
+ 	lpg->pbs_en_bitmap &= (~lut_mask);
+ 	if (!lpg->pbs_en_bitmap) {
+-		rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_REG_PBS_SEQ_EN, 1, &val);
++		rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_REG_PBS_SEQ_EN, val);
+ 		if (rc < 0)
+ 			return rc;
+ 
+-		if (lpg->lut_sdam) {
++		if (lpg->lut_sdam.nvmem) {
+ 			val = PBS_SW_TRIG_BIT;
+-			rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_PBS_TRIG_CLR, 1, &val);
++			rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_PBS_TRIG_CLR, val);
+ 			if (rc < 0)
+ 				return rc;
+ 		}
+@@ -280,16 +293,16 @@ static int lpg_set_pbs_trigger(struct lpg *lpg, unsigned int lut_mask)
+ 	u8 val = PBS_SW_TRIG_BIT;
+ 	int rc;
+ 
+-	if (!lpg->lpg_chan_sdam)
++	if (!lpg->chan_sdam.nvmem)
+ 		return 0;
+ 
+ 	if (!lpg->pbs_en_bitmap) {
+-		rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_REG_PBS_SEQ_EN, 1, &val);
++		rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_REG_PBS_SEQ_EN, val);
+ 		if (rc < 0)
+ 			return rc;
+ 
+-		if (lpg->lut_sdam) {
+-			rc = nvmem_device_write(lpg->lpg_chan_sdam, SDAM_PBS_TRIG_SET, 1, &val);
++		if (lpg->lut_sdam.nvmem) {
++			rc = lpg_sdam_write(&lpg->chan_sdam, SDAM_PBS_TRIG_SET, val);
+ 			if (rc < 0)
+ 				return rc;
+ 		} else {
+@@ -307,10 +320,10 @@ static int lpg_sdam_configure_triggers(struct lpg_channel *chan, u8 set_trig)
+ {
+ 	u32 addr = SDAM_LUT_EN_OFFSET + chan->sdam_offset;
+ 
+-	if (!chan->lpg->lpg_chan_sdam)
++	if (!chan->lpg->chan_sdam.nvmem)
+ 		return 0;
+ 
+-	return nvmem_device_write(chan->lpg->lpg_chan_sdam, addr, 1, &set_trig);
++	return lpg_sdam_write(&chan->lpg->chan_sdam, addr, set_trig);
+ }
+ 
+ static int triled_set(struct lpg *lpg, unsigned int mask, unsigned int enable)
+@@ -344,12 +357,12 @@ static int lpg_lut_store_sdam(struct lpg *lpg, struct led_pattern *pattern,
+ 	for (i = 0; i < len; i++) {
+ 		brightness = pattern[i].brightness;
+ 
+-		if (lpg->lut_sdam) {
++		if (lpg->lut_sdam.nvmem) {
+ 			addr = SDAM_LUT_SDAM_LUT_PATTERN_OFFSET + i + idx;
+-			rc = nvmem_device_write(lpg->lut_sdam, addr, 1, &brightness);
++			rc = lpg_sdam_write(&lpg->lut_sdam, addr, brightness);
+ 		} else {
+ 			addr = SDAM_LPG_SDAM_LUT_PATTERN_OFFSET + i + idx;
+-			rc = nvmem_device_write(lpg->lpg_chan_sdam, addr, 1, &brightness);
++			rc = lpg_sdam_write(&lpg->chan_sdam, addr, brightness);
+ 		}
+ 
+ 		if (rc < 0)
+@@ -617,7 +630,6 @@ static void lpg_apply_pwm_value(struct lpg_channel *chan)
+ 
+ static void lpg_sdam_apply_lut_control(struct lpg_channel *chan)
+ {
+-	struct nvmem_device *lpg_chan_sdam = chan->lpg->lpg_chan_sdam;
+ 	unsigned int lo_idx = chan->pattern_lo_idx;
+ 	unsigned int hi_idx = chan->pattern_hi_idx;
+ 	u8 val = 0, conf = 0, lut_offset = 0;
+@@ -632,28 +644,31 @@ static void lpg_sdam_apply_lut_control(struct lpg_channel *chan)
+ 
+ 	if (!chan->ramp_oneshot)
+ 		conf |= LPG_PATTERN_CONFIG_REPEAT;
+-	if (chan->ramp_hi_pause_ms && lpg->lut_sdam)
++	if (chan->ramp_hi_pause_ms && lpg->lut_sdam.nvmem)
+ 		conf |= LPG_PATTERN_CONFIG_PAUSE_HI;
+-	if (chan->ramp_lo_pause_ms && lpg->lut_sdam)
++	if (chan->ramp_lo_pause_ms && lpg->lut_sdam.nvmem)
+ 		conf |= LPG_PATTERN_CONFIG_PAUSE_LO;
+ 
+-	if (lpg->lut_sdam) {
++	if (lpg->lut_sdam.nvmem) {
+ 		lut_offset = SDAM_LUT_SDAM_LUT_PATTERN_OFFSET - SDAM_START_BASE;
+ 		hi_idx += lut_offset;
+ 		lo_idx += lut_offset;
+ 	}
+ 
+-	nvmem_device_write(lpg_chan_sdam, SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset, 1, &val);
+-	nvmem_device_write(lpg_chan_sdam, SDAM_PATTERN_CONFIG_OFFSET + chan->sdam_offset, 1, &conf);
+-	nvmem_device_write(lpg_chan_sdam, SDAM_END_INDEX_OFFSET + chan->sdam_offset, 1, &hi_idx);
+-	nvmem_device_write(lpg_chan_sdam, SDAM_START_INDEX_OFFSET + chan->sdam_offset, 1, &lo_idx);
++	lpg_sdam_write(&lpg->chan_sdam,
++		       SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset, val);
++	lpg_sdam_write(&lpg->chan_sdam, SDAM_PATTERN_CONFIG_OFFSET + chan->sdam_offset, conf);
++	lpg_sdam_write(&lpg->chan_sdam, SDAM_END_INDEX_OFFSET + chan->sdam_offset, hi_idx);
++	lpg_sdam_write(&lpg->chan_sdam, SDAM_START_INDEX_OFFSET + chan->sdam_offset, lo_idx);
+ 
+ 	val = RAMP_STEP_DURATION(chan->ramp_tick_ms);
+-	nvmem_device_write(lpg_chan_sdam, SDAM_REG_RAMP_STEP_DURATION, 1, &val);
++	lpg_sdam_write(&lpg->chan_sdam, SDAM_REG_RAMP_STEP_DURATION, val);
+ 
+-	if (lpg->lut_sdam) {
+-		nvmem_device_write(lpg_chan_sdam, SDAM_PAUSE_HI_MULTIPLIER_OFFSET + chan->sdam_offset, 1, &hi_pause);
+-		nvmem_device_write(lpg_chan_sdam, SDAM_PAUSE_LO_MULTIPLIER_OFFSET + chan->sdam_offset, 1, &lo_pause);
++	if (lpg->lut_sdam.nvmem) {
++		lpg_sdam_write(&lpg->chan_sdam,
++			       SDAM_PAUSE_HI_MULTIPLIER_OFFSET + chan->sdam_offset, hi_pause);
++		lpg_sdam_write(&lpg->chan_sdam,
++			       SDAM_PAUSE_LO_MULTIPLIER_OFFSET + chan->sdam_offset, lo_pause);
+ 	}
+ 
+ }
+@@ -792,7 +807,7 @@ static void lpg_apply(struct lpg_channel *chan)
+ 	lpg_apply_pwm_value(chan);
+ 	lpg_apply_control(chan);
+ 	lpg_apply_sync(chan);
+-	if (chan->lpg->lpg_chan_sdam)
++	if (chan->lpg->chan_sdam.nvmem)
+ 		lpg_sdam_apply_lut_control(chan);
+ 	else
+ 		lpg_apply_lut_control(chan);
+@@ -1087,7 +1102,7 @@ static int lpg_pattern_set(struct lpg_led *led, struct led_pattern *led_pattern,
+ 	 * SDAM-based devices without dedicated LUT SDAM require equal
+ 	 * duration of all steps.
+ 	 */
+-	if (lpg->lut_base || lpg->lut_sdam) {
++	if (lpg->lut_base || lpg->lut_sdam.nvmem) {
+ 		lo_pause = pattern[0].delta_t;
+ 		hi_pause = pattern[actual_len - 1].delta_t;
+ 	} else {
+@@ -1424,7 +1439,7 @@ static int lpg_add_led(struct lpg *lpg, struct fwnode_handle *fw)
+ 		cdev->blink_set = lpg_blink_mc_set;
+ 
+ 		/* Register pattern accessors if we have a LUT block or when using PPG */
+-		if (lpg->lut_base || lpg->lpg_chan_sdam) {
++		if (lpg->lut_base || lpg->chan_sdam.nvmem) {
+ 			cdev->pattern_set = lpg_pattern_mc_set;
+ 			cdev->pattern_clear = lpg_pattern_mc_clear;
+ 		}
+@@ -1438,7 +1453,7 @@ static int lpg_add_led(struct lpg *lpg, struct fwnode_handle *fw)
+ 		cdev->blink_set = lpg_blink_single_set;
+ 
+ 		/* Register pattern accessors if we have a LUT block or when using PPG */
+-		if (lpg->lut_base || lpg->lpg_chan_sdam) {
++		if (lpg->lut_base || lpg->chan_sdam.nvmem) {
+ 			cdev->pattern_set = lpg_pattern_single_set;
+ 			cdev->pattern_clear = lpg_pattern_single_clear;
+ 		}
+@@ -1447,7 +1462,7 @@ static int lpg_add_led(struct lpg *lpg, struct fwnode_handle *fw)
+ 	if (!fwnode_property_read_string(fw, "linux,default-trigger", &trigger))
+ 		cdev->default_trigger = trigger;
+ 
+-	if (lpg->lpg_chan_sdam)
++	if (lpg->chan_sdam.nvmem)
+ 		cdev->max_brightness = PPG_MAX_LED_BRIGHTNESS;
+ 	else
+ 		cdev->max_brightness = LPG_RESOLUTION_9BIT - 1;
+@@ -1557,9 +1572,9 @@ static int lpg_init_sdam(struct lpg *lpg)
+ 		return -EINVAL;
+ 
+ 	/* Get the 1st SDAM device for LPG/LUT config */
+-	lpg->lpg_chan_sdam = devm_nvmem_device_get(lpg->dev, "lpg_chan_sdam");
+-	if (IS_ERR(lpg->lpg_chan_sdam))
+-		return dev_err_probe(lpg->dev, PTR_ERR(lpg->lpg_chan_sdam),
++	lpg->chan_sdam.nvmem = devm_nvmem_device_get(lpg->dev, "lpg_chan_sdam");
++	if (IS_ERR(lpg->chan_sdam.nvmem))
++		return dev_err_probe(lpg->dev, PTR_ERR(lpg->chan_sdam.nvmem),
+ 				"Failed to get LPG chan SDAM device\n");
+ 
+ 	if (sdam_count == 1) {
+@@ -1570,9 +1585,9 @@ static int lpg_init_sdam(struct lpg *lpg)
+ 					"Failed to get PBS client device\n");
+ 	} else if (sdam_count == 2) {
+ 		/* Get the 2nd SDAM device for LUT pattern */
+-		lpg->lut_sdam = devm_nvmem_device_get(lpg->dev, "lut_sdam");
+-		if (IS_ERR(lpg->lut_sdam))
+-			return dev_err_probe(lpg->dev, PTR_ERR(lpg->lut_sdam),
++		lpg->lut_sdam.nvmem = devm_nvmem_device_get(lpg->dev, "lut_sdam");
++		if (IS_ERR(lpg->lut_sdam.nvmem))
++			return dev_err_probe(lpg->dev, PTR_ERR(lpg->lut_sdam.nvmem),
+ 					"Failed to get LPG LUT SDAM device\n");
+ 	}
+ 
+@@ -1580,8 +1595,9 @@ static int lpg_init_sdam(struct lpg *lpg)
+ 		struct lpg_channel *chan = &lpg->channels[i];
+ 
+ 		if (chan->sdam_offset) {
+-			rc = nvmem_device_write(lpg->lpg_chan_sdam,
+-				SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset, 1, &val);
++			rc = lpg_sdam_write(&lpg->chan_sdam,
++					    SDAM_PBS_SCRATCH_LUT_COUNTER_OFFSET + chan->sdam_offset,
++					    val);
+ 			if (rc < 0)
+ 				return rc;
+ 
 
 -- 
 2.47.3
