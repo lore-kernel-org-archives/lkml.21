@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798374932;
-	b=Lf/sXm6y+e7MmaVo97+R+ACeXkz1L+iD4WPke6A8SZosiwprRO6yHG60RPKcQ0FkjrKA
-	 WkeoI4/fHenqMohBpySviG7z2gyUI0d/mmlu+SSbgwzB7W/mJbzvc8ACTew5I3f6ZntvK
-	 uayad8ceRkj73EPjNLwErIVQ26+4kJW4+IaXAmgPuTJUi3XdT24wLtsmDILNUXpgJUpty
-	 22P6xo7fSyrmw9rvc5alPZxwGySZ7yT17iL1S+Ukv+XSpeDrFNuvXoVHwBgIap+Imy4PW
-	 noAq0bmsNXaUE0NJF2gelRjrCvz/SZ6vir5dHeuOW19crIi0zQ8SoJ3bWQ/ChhivTSA==
+	t=1798375299;
+	b=GwBWeJuYx7HUUQ7yM7dEqIPdceltFm9x+qEp+kibKAVzmN1bkGVCZ1FOWReIPm/8Gvw+
+	 FYa8W9GPuE9GH4iBXStWrUMTvCLXWwahbQ5exJ9dz/OFeYCsJlzDqVW/Nt7P34ThwAf16
+	 NKdD/EcdGUDa48AjRmymIhDcPDdPgdTcVrdP5GuwAJCQS28VQNgXkZi/WM2eW/FlOljlS
+	 hxxmfo4Z7eTzUb5F+XdaRh10oB5j8VvCkYlbiYOpQa5F9lcVlebHQHw5RK4R9hMylCwYg
+	 0/KlS4oHPHd+kguR33Ucmmhto93utfuq/u+gWrJP3Rc9IE6gFMbYQYwEI9FZwARcORA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798374932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798375299;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KNTijs6TO8/k7/HQ2cyGK8FEYq5eUDDe27PLaYLhODQ=;
-	b=4FXrERC2Nt58KfJ0Bhs0R6mh6nSo9I44zlinQd3WXCCAZz056ATWRCClkOrS4G+tDLks
-	 GPCIBto4UoGOxnCUryLqvJ9jY9yiPOjSuXHs7mg/tjbGx15astUEbRjbr0zE2FBH3L8nf
-	 VZJYjGwf80g7Bayd98kggHHuDcL4eK/8fL+8zSQYDFUB2VuIEta6WT+521SQTTMGELOy6
-	 oLo5YrTOzuTO0sGgd/bOSQlUJUXY9MhsisNYV6qNDnhkFHiLwe1ImZkGO6mwg9LvZUG/S
-	 EO57qR+D1TyDcKfy8O1Gh1I8Rt2VFoj+gdwVa+0OAgV9QYDec5AY0wMpG995V5xQ80g==
+	bh=326exi/0aCvLqFTjNRHRCnpUyn3lOaN4wTV1SWqEv2E=;
+	b=YNu22RuXTnkANh2m/ArnpHrwc+78hQE+8CDcrf3hrb//5fC2AtYc5d2DiiVDKbxyt+gs
+	 jcqFha34z7bPEsrjABZ2O/BGarfwso0Hsju1QUrrkHTS68pF40lHqbSgNOdU2OYAwz0BR
+	 p3dUyM5YDw+UB2pMTxJlkysua5CLTh66sRhgPEgY3SlCWhmVEmfSxSzNqbvqZfLW4z5eW
+	 WHos13eJEuzffPv+TMOgi7NQh1q3lO3aZ7fR6CNfLdXWOlVUJWvZL/pxFh+kzPg89J7/v
+	 opBR7J/bYKlscEIWV2pk9LCwZcWshHSGYUEkEi4N0HpGb2nSBfPoel8/buLCfFlRDGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hj+eXfpt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QquedxDp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70F4E606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:35:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06D3C606A31A;
+	Sun, 27 Dec 2026 12:41:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hj+eXfpt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 444331F000DA;
-	Sun, 27 Dec 2026 12:35:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QquedxDp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D69D91F000D9;
+	Sun, 27 Dec 2026 12:41:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798374932;
-	bh=KNTijs6TO8/k7/HQ2cyGK8FEYq5eUDDe27PLaYLhODQ=;
+	s=k20260515; t=1798375298;
+	bh=326exi/0aCvLqFTjNRHRCnpUyn3lOaN4wTV1SWqEv2E=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hj+eXfptT2gx5TkO7Ocrbpccc4TomO1ExFKbVCMCp9qHOOvO0m+9Rcy3rip3Iz3/r
-	 IDEIz5zlGnm4JbPcGxNcNwrZA3HU4rsgyVA5Lczj6gCTr3aybfQcRVMqtHOXZeLYGE
-	 AxLWWQNsRMcrYGejf5l9Ug1adb9TrN3kQKEvqosxnh/LT2vjqm/wU0r+u5usyaP/XX
-	 k4MW0k+YZ4+ZLzrANATOukeLQDrziX5rMv65irYG1kZE02cFecCjP3N1JV6/P9M/ZS
-	 pQc/MfnP+Q/QhPpM+x8hRE+Hpgz9yLODBG8WiuKdfFdzOOG/1Rq/WiOjnFd82/dklg
-	 WBRMrry5/hUrw==
-Date: Sun, 27 Dec 2026 14:35:27 +0200
+	b=QquedxDplPsrXdwE5GqX2oSgW3kkSYhkXH5M6fAJwM0ScLqLcPc28F8LM2WNLBTOt
+	 JvJ8OOYJA9F2AbffJTI6Fq2o4Vo1f8TL0YTHvIFH7AkV8p/KpknDgcvmutljaTh+tS
+	 hc9uxQC4V0iBGJW3VMWKTVwyx3BvgJduXkwJZpXhTIspeqrgSoLK0QocgwKp+4WvpB
+	 HBA9q2LcsPcn4VXkrIwywyjSmgQA0oQ/z5iLKj/qBG1VoOm1cK++2HbKlxDKitjlh5
+	 g/GF+dP5O89J9O5wRuW9d7EBxA09VPAn7uE+0lQulpYlovFRpywF3kkVwbxQ3JPrkf
+	 AYkSg7G2cLKRA==
+Date: Sun, 27 Dec 2026 14:41:32 +0200
 From: Mike Rapoport <rppt@kernel.org>
-To: Aryan Sinha <sinha.aryan03@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Pasha Tatashin <tatashin@kernel.org>,
-	Pratyush Yadav <pratyush@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	kexec@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kexec: Return -EFAULT when compat kexec_load() fails to
- copy segments
-Message-ID: <azEGD3gaAeQ3CS_K@kernel.org>
-References: <20261224151636.33871-1-sinha.aryan03@gmail.com>
+To: Long Wei <longwei27@huawei.com>
+Cc: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>,
+	Pasha Tatashin <pasha.tatashin@soleen.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shuah Khan <shuah@kernel.org>, linux-mm@kvack.org,
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, hewenliang4@huawei.com
+Subject: Re: [PATCH v5 0/2] mm: memfd_luo: reject seal additions while the
+ memfd is preserved
+Message-ID: <azEHfFBX30W4sbxW@kernel.org>
+References: <20261222045005.1049317-1-longwei27@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,24 +65,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261224151636.33871-1-sinha.aryan03@gmail.com>
+In-Reply-To: <20261222045005.1049317-1-longwei27@huawei.com>
 
-On Thu, Dec 24, 2026 at 08:45:42PM +0530, Aryan Sinha wrote:
-> copy_from_user() function returns the number of bytes it cannot copy.
->  The compat syscall passes that value back to the userspace, so a bad segments
-> pointer gives a positive return value and it looks like success.
+On Tue, Dec 22, 2026 at 12:50:03PM +0800, Long Wei wrote:
+> memfd_add_seals() now rejects seal additions with -EBUSY whenever the
+> shmem mapping is frozen and the call would add new seal bits, the same
+> mechanism that already rejects ftruncate, fallocate and past-EOF writes
+> while a memfd is preserved.
 > 
-> To fix this, we return -EFAULT like the code did before it was reworked, and like the
-> native syscall does.
+> The interval matches the existing restrictions: from preserve() until
+> unpreserve(), and after retrieve() until finish().  Seals that are
+> already present stay addable as a no-op; in-range content writes remain
+> allowed too, as the folios are preserved in place, so writes to them
+> carry over naturally up to the kexec.
 > 
-> Fixes: 5d700a0fd71d ("kexec: avoid compat_alloc_user_space")
-> Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
-> ---
->  kernel/kexec.c | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
+> Patch 2 adds a non-kexec case to liveupdate.c: while a memfd is
+> preserved, adding a new seal must fail with -EBUSY, re-adding an
+> existing seal must succeed, a memfd that already has F_SEAL_SEAL must
+> fail with -EPERM, and sealing must work again once the session is closed
+> and the memfd unpreserved.
+> 
+> Long Wei (2):
+>   mm/memfd: reject seal additions while the mapping is frozen
+>   selftests/liveupdate: verify seals cannot be added while preserved
+> 
+>  include/linux/shmem_fs.h                      |  6 ++
+>  mm/memfd.c                                    | 13 ++++
+>  mm/memfd_luo.c                                |  5 +-
+>  .../testing/selftests/liveupdate/liveupdate.c | 62 +++++++++++++++++++
+>  4 files changed, 82 insertions(+), 4 deletions(-)
 
-I queued this and the patch will appear in liveupdate tree after the merge
-window.
+I queued it for the next cycle.
+
+> -- 
+> 2.43.0
+> 
 
 -- 
 Sincerely yours,
