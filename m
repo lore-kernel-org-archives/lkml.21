@@ -1,73 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798357337;
-	b=1txY0EIOREpSLgtqIrFY5UzIt07HVwwkSfvXbpAICRpRJVZJGovBM0cEd5EMfRoIBGn+
-	 sSKHKK8RCEUp4+ov9mjvhh5KlZfR8wViuQh0qx88Z/C3FPoc9wV8A4/oj+bYPIFiNZ37m
-	 yq2/Z7jXIDG+oUjQkwyTpByLQ2N04yjJKVv7meLuhou78HOahjKeXlHqmAjGAK2waWazV
-	 foW5+ypC2GNNYGxHCMyrAPnD6LTS4ifxfIjd9PQb/mlb4GCk5MzacUcFiD4reSHe5DaGl
-	 ahAu+Q3bYRpg8B18II0iUdAePVE65Su3XBlSYGv6gTNP6jyGZrV/z9a3+fjFb0D4SOw==
+	t=1798357419;
+	b=dQgqOlQuPozK0VtzUyppjDAVSJAw34uX7mFe0kpaJ6dyL2tWxxyJoLeC8fcCP2bqu0e8
+	 1ExDYTvlJLcFf0dsYLxyQtmlZ1T8eK9O2Ycl1/KP/7VMC3eUoldUSM73v+71dvQsplgMl
+	 RS2IkA3HixgKow5702As6iFr2li65NFjfhjChbZmrQFSmBYQ3guKsfJbZky8Y5AKbbe7j
+	 UyoBVbY6SSjpx/YRup7Q2ofWHnRLOBxwFkhWrZaiLd+PDe/ZI1di6hqvd0IHMnLxK+Ge0
+	 2ajtnGCWqATbWArAgOuh2YhOefpglqrK+leRoqb5q6us9QK9nMUoSFF8hCPdJzF7FCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798357337;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=iOW3dv2ehDMtbIIMdChwHUSCz7TxVTt7bluAxgJyE74=;
-	b=Rx4ROH8z7S8uBU95Nfx/WwGCaeAsJx/f2XEM4CceiqZ/MpK9cYA1RgxLb2RmAUKFHtn8
-	 dJONX4J/V/VybBWJti4Uh6c6US0e5edJo5Sd7t1sXS4j8L4jxKtEmzgYJ92M9T8t7qSsU
-	 tIb2tadDhGTW/GtKj//kW0WlIQoPONlh27Iw8jUKrLe2TSCZsCbMIWAdnpY8N5FXYUI+H
-	 IijDeq4yxpqee0Gx57lofAyYhS2THn0K9H9huGQJ7THHG8XTiVSIB7eZRY6hnVxYH/41I
-	 +gp5NUTuAF0ipeEJKFPbggfnD3wvIyRhOueqMq2/XJkg4by/OxLIAr9DTeGcWcD8ShA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798357419;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=R5nMuWxRdVGkJoe5YoMT16MIP9BJXx6W92sNlw+cJKM=;
+	b=KLGcqDu9TAgnyeN/T2tTZPeYTHstuU5Usm3HJIEpdLntD1hqhVhAEPcwDy25LCTyv+tc
+	 QvnJPZ2DLKVsBQAwGaYNMlImlKEsOVGjamm9P9aJy/XVJ9Iux7kGWHf4S04aULm2ceikx
+	 GVnmRCH+GjDQLDHwYP4kKTDJ6oNO51LQs6OTOKvR+KoQ7UZwjtYOPLASrjIqWzZWriXzh
+	 FDcEa8dWvue/KJLjIto/ak00PfKZdNJoedBhwWkx5kqCMGG8Mqmm2dcDclCMwu6m+HUT0
+	 OuUbGuL+BHqKT8uKZaSx/sFjHpxGWHLVhJSQdUDCRtKd72QvjoMEhFb2zgEKeOADXzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=It7zfoo6;
-	arc=none smtp.remote-ip=162.62.58.211
-Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="UXWn/Bip";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFDB606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:42:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FFDB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7113A606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:43:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7113A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=It7zfoo6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798357329; bh=iOW3dv2ehDMtbIIMdChwHUSCz7TxVTt7bluAxgJyE74=;
-	h=From:To:Cc:Subject:Date;
-	b=It7zfoo6o7FCRVxsr8WOjGCDaeVXorVCRrqxeV6zS93oE88AMBNqbRFtqyjOOQG5X
-	 eiPRsKnf6oFNiGjya4U8qjBEEef9BWEi2qrLOQ+woGuysdZWQTwOARX70rVZ9deFj6
-	 Pusse7TzX4TZUF+hRAxOjgBrGmWfgttn83FUctjE=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id A87AC60D; Sun, 27 Dec 2026 15:42:07 +0800
-X-QQ-mid: xmsmtpt1798357327tbwyekp78
-Message-ID: <tencent_B26E8398C4C49DFB9F7410CBBABC74531D06@qq.com>
-X-QQ-XMAILINFO: NwU6Bou9okj/9lXLDsNWNeebbIKafstg+DNZUIjkV+CSa25dFeG3HaMRQudGXh
-	 xeJs444DrcFn+NXQdkro/WCinaxgCgQaeEsGD3G/4tJDRQfyfYi6dKua4TuIPCFKFkCGD/hFQnnp
-	 Tq+NxJxjqR4H3G2N8jITevA0R0s8F8Id61GrH4ABzHPoCWHeAgAVRfx7ISuJeLcES4SWhFXrl0IU
-	 0wS5EcXohiwzPf3jdMk134wSi1yC2HhPAiK66ChmZxylAW962q3ugboLA/5bYhFS2BBXiQfVAdUL
-	 3+kMJmrLxLEVc/Qo4REamtroyDyI749gLxBoOTgi/N1KVFm8vHDsmMbDX15/OIAfil/UQ/pdzdGh
-	 DAVirwpbKYwGJF2Jv/3qsFHk7/l2URmTOS0cn40SC9H2Q6l8WXOe1jFVxHY04ql6ttCAtYVKNmxy
-	 x/1VqHCqH+IYAlQLwVHjosuf6o4regxVFZHDYQq8M8KfZuoULmhzXsqE4oVXKFOhI5rxlQn0TuN5
-	 sz1j/8KzOflWhuKO1dvaJRd7U/A2t5q9/ZPLJzGdAgGXgW7IAo1QIY2AOa437l8sWVHLj2Qf7rYt
-	 0QPcMnLGARSUPcOqmQJnbjgs9wkzBohaY/6I4pE2jtcCIqt+BHvrfWCjPFMwJNs5uUtPvlCXQ6A4
-	 AqXYa52mfQDc7zQ0ZQ+OAsnfkxL/l53o4la596CybtGFIRtEG9oMvzx2lifgya1qnW0r7PWKIuOW
-	 CB8cuIcmYf3HO1kDUN/BRXIcLlHnoUf9sPNvav2gGkF63SLYNOgT4b6U+PsGiO2GOLkg4NPfBlVd
-	 spPCHwZDlDK/Myn4juWMTiksQ0IhpnGa+yTNFW9Br9cAMROg6irq13DdyoK7X2MSvEnDuqcU8pRa
-	 Yt2owy5+07lHYdDAIcwrxHUreRINYpSfXNjDEaY3Kzefp2Bdg259E5fqzRbdi+xEPh4ytjLgsybQ
-	 PXHX/Qmn/0DQDKnaqp2LNxHtsGjFP0pBzkJ8dJmZCp6/LaCX1UWhmPRFbb0cxiiJzvZgiIgVD5sz
-	 RwLb9OzMAdn9JSFhmr6QoLH3POziGhvI14eLErm0sGowXIArdvmxqBDp2jfI4SWA94I3XUTw==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Shuai Liu <847807867@qq.com>
-To: jack@suse.cz
-Cc: linux-kernel@vger.kernel.org,
-	syzbot+0969bfaa0d6994c4c43a@syzkaller.appspotmail.com,
-	madhavansahu@gmail.com
-Subject: [PATCH v2] udf: Fix WARN_ON in udf_truncate_extents() when extents end before i_size
-Date: Sun, 27 Dec 2026 15:42:07 +0800
-X-OQ-MSGID: <20261227074207.1041437-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UXWn/Bip
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so26125925e9.3
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 23:43:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798357418; x=1798962218; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R5nMuWxRdVGkJoe5YoMT16MIP9BJXx6W92sNlw+cJKM=;
+        b=UXWn/Bip2WdG6JYYoAhSDFAIlJ6HY+Uf1F6zbKgAPsnJ88pHiFs3r7IEyy4L1jLZ7f
+         VMbotm/Op0WJvj3pnV34IuXv2D6NBusVVeDBibD8+A4FiiVmrO9HnFPek5k8vybUxF4A
+         zfl2T6UrX/0++SDFt1XM2pNIIAwSWSQu1QzNcnf3Td0Cmo9SzrIEhQL61MI5gP0NibiQ
+         bDasZXN8gz0M31h692HymPybfZ4ni/vmI192QmZ/4VzF2+GTcgnnqjmksnDrVLBzqfRu
+         hiTIj0UL2U+BYQZu/O/xVP19g27o5AXgRYMRK1DjIcOu5mjfIdJoW29SUfFjRDKODphc
+         mLwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798357418; x=1798962218;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=R5nMuWxRdVGkJoe5YoMT16MIP9BJXx6W92sNlw+cJKM=;
+        b=z/4w2I0eqVQMFQ2V2jaVqt3YakP1BRMRPuNbKnYqwNKnAbdeYxsMKIbt/kwNAKgFOT
+         xDbeqC6+WVcL2Ve82OR97ksgFZNFYhPmMPJIjFDA9sIcV4XlOQEoG6QzGF3yXCykFGzz
+         11xBWoR1BoiUMP6pw98pjd3bzpKOyDjcVJSm4x2fsYIMvFt7cuHEqQEbcInvoGBrr265
+         XUencRYLq82XlTG6mdA29fcoJ68ZX6vocPcphP67mZYXITqXcrc2zWTsqD4GpuNpUmMr
+         CtkitrsZYPoXBCNHd85QcvyUsQEJ8c33B92hNUrjzl7FldDBBqP6ngi9vizb7uM4ZrFw
+         5kjw==
+X-Forwarded-Encrypted: i=1; AL+hErFt9C0SF3/yfGMYTToFagOeSHoskByXsx99l69AiXzcmHUFZ3GM5VRKuCV7DMUa5zBD3QzUQkALdQXrDLA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHNtfOy35YCa5Zwmp2XrTCN+78KeVCqEGPn81VuwkCm28gmdTX
+	4NGSOThIpp8N7KEPsAzVzBBfabyEMhNQypsLUWEV5Iscf26m58/pZivh
+X-Gm-Gg: AZFdTZesdKCagNUWkezaHfPZVBImW9TbhL5TdhwM6QSNN8GAbmrjeBlURh28e5yUNPe
+	Xllh9bH36X07Wwb4tOGg9QhXO87iTwE4BuaL0su8YCQkB7KwruNvvDNAL9JGq0G8GFc4YOLWKcI
+	uhORCgt1+LpvToV7+mU8EpCJP3/bpYsGFdTggnqOtStl20/s1gmDc2xfQmc6X6VBRT8rMObjcb+
+	c2LoMuMGJY9MeSHrXVSxO9uILQ1tkIumXe2hCNA5Ih6bHt38HZRaRdFhAccOI754Le0WRKhIs8D
+	jt5tbawrWDvxc4K+XEjKbDy8J2kS5LkloUvgWQDj3tHXb6Ja7ih6UXegnCIRO5w5NTsNzfqmL6h
+	gr5fzoL4lhUkljo3+PbOoL2yRjvaviJRuljrtDocsvxppnH2PhigJR/+QX2hQd9myTt5F64OOo8
+	787VIqyg26XOTa4fW7AGcFdLXHFhOwqwpOiEMIY6SJv6dvSQCcLMZiNEE+qRKzBJctSCUR05uIX
+	jUUTQubX0DTXBGEVnpLrnr3ElCzKqYlaKzKXswWV9FVCeQP0+ahSM9sS53VkPiLwuTW/pCbZLTL
+	3lHOaZjIgBRNK4H8b9tQZFDr2q/VTRLh56xA0O4SDl+1oSBEdu2x
+X-Received: by 2002:a05:600c:470a:b0:4bc:23a9:d35e with SMTP id 5b1f17b1804b1-4bdcf8beb35mr263931105e9.10.1798357417501;
+        Sat, 26 Dec 2026 23:43:37 -0800 (PST)
+Received: from ArchOarora ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d788e9sm445690775e9.5.2026.12.26.23.43.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 23:43:36 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+To: ssaha2000@gmail.com
+Cc: Louis Chauvet <louis.chauvet@bootlin.com>,
+	Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Melissa Wen <melissa.srw@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/3] drm/vkms: Add KUnit tests for packed RGB format conversions
+Date: Sun, 27 Dec 2026 08:43:28 +0100
+Message-ID: <azDAbCahl-kdjLlL@Oarora>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261225-rgb565-test-v3-0-9415d61c3173@gmail.com>
+References: <20261225-rgb565-test-v3-0-9415d61c3173@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,133 +107,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
-A crafted UDF image can carry an inode whose informationLength is not
-covered by its allocation descriptors (e.g. i_size = 0x2000 with zero
-extents). When such an inode is truncated to a size which is still
-beyond the end of its extents, inode_bmap() walks to the end of the
-extent list and returns 0 together with a non-zero block offset.
-udf_truncate_extents() then computes a non-zero byte_offset and hits:
+On Fri, Dec 25, 2026 at 04:16:29PM -0700, Sidharth Saha via B4 Relay wrote:
+> This series adds KUnit tests for the packed RGB pixel format conversions
+> touched by Matheus's series "drm/vkms: support more formats and fix
+> RGB565 regression", now in drm-misc-next as 13d8b253a899..9d3951739d71.
+> 
+> The RGB565 writeback rounding restored by 13d8b253a899 ("drm/vkms: make
+> argb_u16_to_RGB565 round resulting values") was lost once before in a
+> refactor. These tests are meant to keep it, and the new RGB332, BGR233
+> and BGR565 conversions, from regressing.
+> 
+> There is one table-driven test per converter signature: packed write,
+> u8 read and __le16 read. Each row names its converter, so a new format
+> only needs new rows. Expected values are computed by hand. All cases
+> pass on drm-misc-next, and the suite builds and passes after each patch.
+> 
+> An AI assistant (Claude Code) helped prepare v3: converting the v2 test
+> values into the new tables, splitting and rebasing the series, fixing
+> whitespace, and drafting the commit messages and this cover letter. I
+> wrote the test structures and functions.
+> 
+> Signed-off-by: Sidharth Saha <ssaha2000@gmail.com>
+> ---
+> Changes in v3:
+> - Restructure the tests as suggested by Oarora: one table-driven test
+>   per converter signature, with the converter in each row and the
+>   format in the case name (e.g. "RGB565/red-only").
+> - Use KUNIT_ARRAY_PARAM_DESC() instead of per-table description
+>   functions.
+> - Fold the five patches into three, one per signature.
+> - Rebase onto current drm-misc-next.
+> - Link to v2: https://patch.msgid.link/20261221-rgb565-test-v2-0-f6826e52c6f8@gmail.com
+> 
+> Changes in v2:
+> - Rebase onto drm-misc-next now that Matheus's series is merged, and
+>   drop the dependency on it.
+> - Fix the Signed-off-by address, which was a GitHub noreply address.
+> - Patch 1: keep the {} terminator in vkms_format_test_cases[], so
+>   patches 1-4 no longer read past the end of the array (Sashiko).
+> - Patch 3: drop the duplicate argb_u16_to_RGB565() and
+>   argb_u16_to_BGR565() prototypes in vkms_formats.h (Sashiko).
+> - Link to v1: https://patch.msgid.link/20261116-rgb565-test-v1-0-27f49c1aa694@gmail.com
+> 
+> ---
+> Sidharth Saha (3):
+>       drm/vkms: Add KUnit tests for packed RGB writeback conversions
+>       drm/vkms: Add KUnit tests for RGB332 and BGR233 read conversions
+>       drm/vkms: Add KUnit tests for RGB565 and BGR565 read conversions
+> 
+>  drivers/gpu/drm/vkms/tests/vkms_format_test.c | 170 ++++++++++++++++++++++++++
+>  drivers/gpu/drm/vkms/vkms_formats.c           |  24 ++--
+>  drivers/gpu/drm/vkms/vkms_formats.h           |   8 ++
+>  3 files changed, 194 insertions(+), 8 deletions(-)
+> ---
+> base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+> change-id: 20261116-rgb565-test-3d8f9c3c9b3e
+> 
+> Best regards,
+> --  
+> Sidharth Saha <ssaha2000@gmail.com>
+> 
+>
 
-  WARNING: fs/udf/truncate.c:225 at udf_truncate_extents
-  ...
-  RIP: 0010:udf_truncate_extents+0xd79/0xef0
-  Call Trace:
-   udf_setsize+0xa6d/0x1090
-   udf_setattr+0x412/0x6f0
-   notify_change+0xd76/0x10a0
-   do_truncate+0x1c2/0x250
-   vfs_truncate+0x4b7/0x540
-   ksys_truncate+0xf3/0x1c0
-
-Extents ending exactly at the truncation point are however fine and
-leave byte_offset == 0: when a write past EOF fails, udf_write_failed()
-truncates the file back to i_size, and if i_size is block aligned the
-extents end exactly there with nothing left to do. Only a non-zero
-byte_offset means the extents do not cover the truncation point, which
-can only happen with corrupted on-disk metadata. Report that with
-udf_err() and fail the operation with -EFSCORRUPTED, consistent with
-udf_extend_file() rejecting extents past EOF, while keeping silent
-success for the aligned case.
-
-Both of these early exits also leave the buffer head held by
-inode_bmap() behind. The leak is reachable without a crafted image:
-appending to a fragmented file whose extents spill into an allocation
-extent block leaks one reference to that block for every append that
-fails with ENOSPC.
-
-Verified with QEMU: the syzbot reproducer triggers the WARN_ON on the
-unpatched kernel (twice), and on the patched kernel reports
-
-  UDF-fs: error (device loop0): udf_truncate_extents: (ino 303)
-  truncation beyond EOF (i_size 4100, extents end 0)
-
-with truncate() returning -EFSCORRUPTED and no WARNING/Oops/BUG. An
-append write failing with ENOSPC when the extents end exactly at the
-block-aligned i_size (udf_write_failed() truncating back after a failed
-write past EOF) stays silent with the fix.
-
-Reported-by: syzbot+0969bfaa0d6994c4c43a@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0969bfaa0d6994c4c43a
-Fixes: 7e49b6f2480c ("udf: Convert UDF to new truncate calling sequence")
-Suggested-by: Madhavan Sahu <madhavansahu@gmail.com>
-Signed-off-by: Shuai Liu <847807867@qq.com>
----
-Changes since v1:
- - Only report -EFSCORRUPTED when byte_offset is non-zero. Extents
-   ending exactly at a block-aligned i_size is a healthy state reached
-   via udf_write_failed() after a failed write past EOF; v1 reported
-   bogus corruption there (Madhavan Sahu).
- - Describe the ENOSPC buffer head reference leak scenario in the
-   changelog.
-
-Link: https://lore.kernel.org/all/20261226045418.563-1-madhavansahu@gmail.com/
-Base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
- fs/udf/truncate.c | 27 +++++++++++++++------------
- 1 file changed, 15 insertions(+), 12 deletions(-)
-
-diff --git a/fs/udf/truncate.c b/fs/udf/truncate.c
-index 75151a59f0da..98572dfce694 100644
---- a/fs/udf/truncate.c
-+++ b/fs/udf/truncate.c
-@@ -217,13 +217,16 @@ int udf_truncate_extents(struct inode *inode)
- 
- 	ret = inode_bmap(inode, first_block, &epos, &eloc, &elen, &offset, &etype);
- 	if (ret < 0)
--		return ret;
-+		goto out;
- 	byte_offset = (offset << sb->s_blocksize_bits) +
- 		(inode->i_size & (sb->s_blocksize - 1));
- 	if (ret == 0) {
--		/* We should extend the file? */
--		WARN_ON(byte_offset);
--		return 0;
-+		if (byte_offset) {
-+			udf_err(sb, "(ino %llu) truncation beyond EOF (i_size %llu, extents end %llu)\n",
-+				inode->i_ino, inode->i_size, iinfo->i_lenExtents);
-+			ret = -EFSCORRUPTED;
-+		}
-+		goto out;
- 	}
- 	epos.offset -= adsize;
- 	extent_trunc(inode, &epos, &eloc, etype, elen, byte_offset);
-@@ -260,8 +263,10 @@ int udf_truncate_extents(struct inode *inode)
- 			epos.bh = sb_bread(sb,
- 					udf_get_lb_pblock(sb, &eloc, 0));
- 			/* Error reading indirect block? */
--			if (!epos.bh)
--				return -EIO;
-+			if (!epos.bh) {
-+				ret = -EIO;
-+				goto out;
-+			}
- 			if (elen)
- 				indirect_ext_len =
- 					(elen + sb->s_blocksize - 1) >>
-@@ -274,10 +279,8 @@ int udf_truncate_extents(struct inode *inode)
- 		}
- 	}
- 
--	if (ret < 0) {
--		brelse(epos.bh);
--		return ret;
--	}
-+	if (ret < 0)
-+		goto out;
- 
- 	if (indirect_ext_len) {
- 		BUG_ON(!epos.bh);
-@@ -288,7 +291,7 @@ int udf_truncate_extents(struct inode *inode)
- 	} else
- 		udf_update_alloc_ext_desc(inode, &epos, lenalloc);
- 	iinfo->i_lenExtents = inode->i_size;
--
-+out:
- 	brelse(epos.bh);
--	return 0;
-+	return ret;
- }
--- 
-2.43.0
-
+Acked-by: Oarora Etimis <oaroraetimis@gmail.com>
