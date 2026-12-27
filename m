@@ -1,53 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798382619;
-	b=l5Ue4f7URaWiodk3aLCxVdN/gBaQesoVkgJV8yBw31EIWJTISyZyCHxK2jy9WL3q4heB
-	 PXUBS9M5R/5uTvMCCq8P2LPOiwqqKD9uJWJdDZCc7DuWcadgHOb9TotBmoLwUy7L0L7Xp
-	 3zc4WI+OfYfHskvxfQzqWrnY1PQ8wN8kq2kHDzjgWXqjZLlSGCy+ASZTTeYzp/HIEeq4H
-	 rvqnXF4BdnTHsVDrXLiQvPfd5J57VtZ0YZpUaFgmYhNhzqXzAj0l9DBWClPmoteyge4je
-	 7Cdjz0iSfjYKSlx9ZG3nFqizwSkgxsb1AUnlraloDZ93dQ5lGa99iV4x4DBo+gO/IGg==
+	t=1798382620;
+	b=ibdwb9RmAp2+TNPvvf6OT6xM4HCNIpYC20Dc1SONXmz/6nGVStPDVnqb6jCglGvVhBnq
+	 Pgjc3+1rT5da/S9msWxqLbTt4RtomtHM7yuMHDw3cOGNkO+ESyOz/Z2dbkqUxUVYn9ycc
+	 b6FN4Kup2omhh/lIko+FprwAcIlGP5cUnjf33ANXMGWaLJMHHBRpnXl+P2I+uxj2edksj
+	 ysFtwKAP0+mnZUcwTGMVLUJwcJhRvs2OiqgyXsO2iFIDaRh17+3xtKVSkfGp6KZkfeD4r
+	 2dtTng5fTF6YVqbkBqvex1ijQNOFpxxu/h1cDllRH098LqFtATCr7G4+YWGWVozAoTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798382619;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=EfX6EbffV6OZZdanjaoArICE2bLtaNlKixAA3Fk/1jE=;
-	b=FOTj4PtqG1Ay8hejfGq5InTBTZM/sy/1J4Kpi09W2NenSP+OxC1vj4OcEYsZdr+2bRWJ
-	 +JS2+wLmL+C7PDZ8BadcVFU1h2yB6FQxo8D5gS0LmTGgwgitHKfVaPx+YXvwsHBGOnnzE
-	 xVF0qdJNxvtwVBfCfa0KsLKNV9MIeAig+XfWk+4Jcjlvotl0B4mar8G1LasMMCD4FLXb+
-	 SzHgqiX/AmTKFkRcSv/XxaCsSrV4eubU5cQ0rosjF990JUHbMUcUmsXJPm6cOmm4BubeO
-	 RpCfV3pRtIgsVXDdKkxgETwny52UWAPsv2oL+kPD/iH6/jumcMcBmHDIlGmwI4Z1Mfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798382620;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=JMj1Ucb/B94XXfTvkB/1QHK8HzXivR/xNp76+Wz8dAM=;
+	b=dBOHqeQUnSqOcfRzKIh9tjQIROBO+e8UZIMjyibkJGTypBaDCN8YCT432IOdO+eTWPZ2
+	 PI1bVunSypn6HMlwj2TIkaMHTnzZVuWRobCIwwHb1sdTiGr/mV3C737Yiz78Ao9xuTB/R
+	 xF8HJjbGa9B1GwQBizEZJB6u6XDEvO+aV6mkx5P+qOVX1JxTPQqBtfxo2jFtaCs5zVA0l
+	 mgKWetOSWKAgBt8zUh5EIZF4//RwkUFUN6/DolrbO97LaMAG8Z+WApse0xJqaxYd2yMpR
+	 htUyu28OtliRovTLUT4DoG1TDYSXSSmojfqjaK9p3bQCZ2xZQmDprtWa5uc5RMQaJXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=weissschuh.net;
-	spf=pass smtp.mailfrom=weissschuh.net;
-	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=ifiwgHjV;
-	arc=none smtp.remote-ip=159.69.126.157
-Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=623AV8p2;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=qz6Xmaix;
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41A0606A31A;
-	Sun, 27 Dec 2026 14:43:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D41A0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25AF0606A324;
+	Sun, 27 Dec 2026 14:43:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25AF0606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=ifiwgHjV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
-	s=mail; t=1798382616;
-	bh=oMYa1tyyYbGckjKl1zM0OqwnjfPj2ODirLkBp3MjClE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ifiwgHjV1t7F8txLBaOZPP3i/YJn9FHZgYOzpIlhS9Fg7gbBcJow4v0bclbgkhKuD
-	 pnVjLVKGlsdrwBnu91BMwv7VMUNZpT90uN+gvHx9+maUm2Ml/Mfpil55VQn092y085
-	 iQXl4xqBp1H6CsHBKrchRk7TDdrSOGk9NIDLQoB0=
-Date: Sun, 27 Dec 2026 15:43:36 +0100
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
-To: Danish Khateeb <danishkhateeb03@gmail.com>
-Cc: Willy Tarreau <w@1wt.eu>, Shuah Khan <shuah@kernel.org>, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] tools/nolibc: fix strtol() endptr when there are no
- digits
-Message-ID: <e73ec308-f91b-4c6f-8113-94ba98167c8e@message-id.t-8ch.de>
-References: <20261224072826.255416-1-danishkhateeb03@gmail.com>
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=623AV8p2;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=qz6Xmaix
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Date:Subject:From; t=1798382573; bh=JMj1Ucb/B94XXfTvkB/1QHK
+	8HzXivR/xNp76+Wz8dAM=; b=623AV8p2XWRWImAYSgMRQ+07MMDg8H0cYQO/bn2e+Zr9TpzlTi
+	KBA9aMn44UsNMYWeOD5CWxPuTeLaJu+kpxDg==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Date:Subject:From; t=1798382573; bh=JMj1Ucb/B94XXfTvkB/1QHK
+	8HzXivR/xNp76+Wz8dAM=; b=qz6XmaixHDI588HOpNzo10rfYzy/Ovq/XbwKgnYa8dPODoD3ig
+	Bew93IR/O1R7SM5M/21eccoH28Cci/fsIzhccztkIzkSvjahshWMhCpzb5xQgxX1TEgl/ANNIEQ
+	PrqXuQo+mqh/AlGTN1i2qWekbl2RTjFHqPSin3V501TJ3gXqzi8rwilvSDXmjC2i3/CmV0w0mqj
+	yXGJ8EI7Ahu9S8IG/5BYyg0+gCan5oh1eBKJ91NBsVJDY3HmGhujHmydWy0EUATgdkrJ1m85LZc
+	cA7SI/Jg70kAxUzrJegNeTRbrzMerxKWBq5Yeg5ALiw1ceoIXs/150TVD3Fbcveon3g==;
+Message-Instance: m=1; h=sha256:0UJNAH3AUim95xFQsCvgVpyw4BVH8dZahEmpjqxL
+	C/I=:PHMxg7VkTtqyufC7fZo78+TfQfYHVn6WQht51f4yCPQ=;
+DKIM2-Signature: i=1; m=1; t=1798382573; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PGpvcm9AOGJ5dGVzLm9yZz4=,PHRzYm9nZW5kQGFscGhhLmZy
+	YW5rZW4uZGU+,PGNhdGFsaW4ubWFyaW5hc0Bhcm0uY29tPg==,PG1hcmsucnV0bGFuZEBhcm0u
+	Y29tPg==,PHJvYmluLm11cnBoeUBhcm0uY29tPg==,PHBhbG1lckBkYWJiZWx0LmNvbT4=,PGFv
+	dUBlZWNzLmJlcmtlbGV5LmVkdT4=,PG1wZUBlbGxlcm1hbi5pZC5hdT4=,PGFsZXhAZ2hpdGku
+	ZnI+,PG5waWdnaW5AZ21haWwuY29tPg==,PHJpdGVzaC5saXN0QGdtYWlsLmNvbT4=,PGNobGVy
+	b3lAa2VybmVsLm9yZz4=,PGRpbmd1eWVuQGtlcm5lbC5vcmc+,PGd1b3JlbkBrZXJuZWwub3Jn
+	Pg==,PHBqd0BrZXJuZWwub3JnPg==,PHZndXB0YUBrZXJuZWwub3JnPg==,PHdpbGxAa2VybmVs
+	Lm9yZz4=,PG1hZGR5QGxpbnV4LmlibS5jb20+,PHNzaGVnZGVAbGludXguaWJtLmNvbT4=,PGxp
+	bnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=,PGxpbnV4LXJpc2N2QGxpc3Rz
+	LmluZnJhZGVhZC5vcmc+,PGxpbnV4LXNucHMtYXJjQGxpc3RzLmluZnJhZGVhZC5vcmc+,PGlv
+	bW11QGxpc3RzLmxpbnV4LmRldj4=,PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==,
+	PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PG1vbnN0ckBtb25zdHIuZXU+,PHJvYmluLmNsYXJr
+	QG9zcy5xdWFsY29tbS5jb20+,PHNjaHVzdGVyLnNpbW9uQHNpZW1lbnMtZW5lcmd5LmNvbT4=,
+	PGpyb2VkZWxAc3VzZS5kZT4=,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxp
+	bnV4LWNza3lAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5v
+	cmc+,PGxpbnV4LW1pcHNAdmdlci5rZXJuZWwub3JnPg==; s=v2-ed25519-20261206:
+	ed25519-sha256:md6/HWDIwR5CvxP2LE4IAsnxOaIj0r+ndtnQGdzOwT0HA5J5vTPE7StCSLrj
+	nKRF+Wn9/OwssNbfxVQ+aoByAQ==|v2-mldsa44-20261206:mldsa44:0NVNq8/H/BrXWdJi
+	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|v2-rsa-20261206:rsa-sha256:
+	oSTEb3zVY1+grq1h9O2ZdfiTYjBk1SCgG/1jwwSflBh6lxYfELJzZHLLk4EIuzuD9RkByr2h
+	1Lu7Av5JtlvbKN200mqgAzuKtZ52cHgEVLyu8RfVgVzTx6VRNQfAWFYSEPXxVFRwr+89HqHW
+	pNb1CEv5tE53fAgJgDN3c4Byl76Dt8izG+HxJS+qoRKKN63/o0SwXkkdrtudCXnrPnRziRol
+	zlHVNZ0+sufttXHPf3AFj9tHtXqz9epgc8BwBgxpiBzWNJcyhEhcCJpdxgKNN6WkDjfgpKjy
+	F86LkJ7R/r9wCJaEYxsQ1SFGMsqWAP9Jozv2Ku3FmlwJGVb/GuJVwQ==;
+From: Nickolay Goppen <setotau@mainlining.org>
+Subject: [PATCH 0/3] iommu: preparations for ipa2 support
+Date: Sun, 27 Dec 2026 17:42:49 +0300
+Message-Id: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,107 +131,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224072826.255416-1-danishkhateeb03@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDtgxmLEq0gXaZzoCDGa1FIQ7
+ 96oy7f4f4fEUThBW+wQ+StJwpyhHgXY0cwDo/TZQCXVikjjaoNHCd5v2HuDLkSUxRBqx8o8ta5
+ sU0Gul8hOfte5e91O23ti+zl3cBx/meNb6HsAAAA=
+X-Change-ID: 20261227-qcom-iommu-dma-for-ipa2-7fe1a4773c83
+To: Vineet Gupta <vgupta@kernel.org>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, Guo Ren <guoren@kernel.org>, 
+ Michal Simek <monstr@monstr.eu>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Dinh Nguyen <dinguyen@kernel.org>, 
+ Simon Schuster <schuster.simon@siemens-energy.com>, 
+ Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Robin Murphy <robin.murphy@arm.com>, 
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Joerg Roedel <jroedel@suse.de>
+Cc: linux-snps-arc@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
+ linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
+ iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ Nickolay Goppen <setotau@mainlining.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798382571; l=1307;
+ i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
+ bh=PHMxg7VkTtqyufC7fZo78+TfQfYHVn6WQht51f4yCPQ=;
+ b=xpCi3qpFIB4L83CfjFB57LJWliyZdh7Rf2+4gScnqCGWW5BqZSZ2NbJqUMgNhkVuohrFSlly2
+ /44++dRCjacCVu9xJKJBHJj93a+3a2XJQ6hROPsXjSHt8U6AK8BOxib
+X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
+ pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-On 2026-12-24 12:58:25+0530, Danish Khateeb wrote:
-> If there is nothing to convert, strtol() has to set endptr to the start
-> of the string, but nolibc leaves it after any whitespace and sign. A
-> caller that compares the two to detect this gets it wrong.
-> 
-> A "0x" without a hex digit after it is also skipped completely, although
-> only the "0" is part of the number.
-> 
-> Fixes: 0cf24d36bb27 ("tools/nolibc: implement strtol() and friends")
-> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
-> ---
-> 
-> Notes:
->     Tested with nolibc-test under qemu-user on x86_64, i386, arm64, arm,
->     ppc64, s390x, riscv32 and m68k with GCC, and on x86_64 and arm64 with
->     clang. The new tests also pass with glibc.
->     
->     This applies cleanly together with Thomas' pending overflow fix:
->     https://lore.kernel.org/all/20261219-nolibc-strtox-overflow-v1-1-14f1460799bd@weissschuh.net/
->     
->     An LLM was used to help with this patch.
-> 
->  tools/include/nolibc/stdlib.h                | 8 ++++++--
->  tools/testing/selftests/nolibc/nolibc-test.c | 3 +++
->  2 files changed, 9 insertions(+), 2 deletions(-)
-> 
-> diff --git a/tools/include/nolibc/stdlib.h b/tools/include/nolibc/stdlib.h
-> index cccb8922bde7..c9785ad9fe84 100644
-> --- a/tools/include/nolibc/stdlib.h
-> +++ b/tools/include/nolibc/stdlib.h
-> @@ -441,6 +441,7 @@ char *u64toa(uint64_t in)
->  static __attribute__((unused))
->  uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_limit, uintmax_t upper_limit)
->  {
-> +	const char *start = nptr, *digits = nptr;
+This series adds support for device grouping in qcom_iommu driver to
+support ipa2 on systems such as msm8953 and fixes probe-order bug 
+where ipa driver should be probed first, and then ipa_bam on arm-smmu 
+systems, such as sdm660. This is a prerequisite for upcoming ipa2-series
+respin.
 
-The initialization of digits can be dropped if a failed base check
-returns directly. endptr does not actually need to be set if the base is
-invalid. Could you add a preparatory commit for that?
-(Also base 1 is invalid and should be rejected)
+Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+---
+Nickolay Goppen (3):
+      arch: export arch_dma_prep_coherent
+      iommu/arm-smmu: do not clobber group with ungrouped SID
+      iommu/qcom: Group devices that share context banks
 
->  	const char signed_ = lower_limit != 0;
->  	unsigned char neg = 0, overflow = 0;
->  	uintmax_t val = 0, limit, old_val;
-> @@ -467,16 +468,17 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
->  		limit = upper_limit;
->  
->  	if ((base == 0 || base == 16) &&
-> -	    (strncmp(nptr, "0x", 2) == 0 || strncmp(nptr, "0X", 2) == 0)) {
-> +	    (strncmp(nptr, "0x", 2) == 0 || strncmp(nptr, "0X", 2) == 0) &&
-> +	    isxdigit(nptr[2])) {
->  		base = 16;
->  		nptr += 2;
->  	} else if (base == 0 && strncmp(nptr, "0", 1) == 0) {
->  		base = 8;
-> -		nptr += 1;
+ arch/arc/mm/dma.c                       |  1 +
+ arch/arm64/mm/dma-mapping.c             |  1 +
+ arch/csky/mm/dma-mapping.c              |  1 +
+ arch/microblaze/mm/consistent.c         |  1 +
+ arch/mips/mm/dma-noncoherent.c          |  1 +
+ arch/nios2/mm/dma-mapping.c             |  1 +
+ arch/powerpc/mm/dma-noncoherent.c       |  1 +
+ arch/riscv/mm/dma-noncoherent.c         |  1 +
+ drivers/iommu/arm/arm-smmu/arm-smmu.c   |  9 ++++-
+ drivers/iommu/arm/arm-smmu/qcom_iommu.c | 58 ++++++++++++++++++++++++++++++++-
+ 10 files changed, 73 insertions(+), 2 deletions(-)
+---
+base-commit: e79dd793b0596318e0edde5d622e8d6d07c58566
+change-id: 20261227-qcom-iommu-dma-for-ipa2-7fe1a4773c83
 
-Can we get some new tests for octal parsing, to make sure this continues
-working? Maybe as a first commit.
+Best regards,
+--  
+Nickolay Goppen <setotau@mainlining.org>
 
->  	} else if (base == 0) {
->  		base = 10;
->  	}
->  
-> +	digits = nptr;
->  	while (*nptr) {
->  		c = *nptr;
->  
-> @@ -506,6 +508,8 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
->  		SET_ERRNO(ERANGE);
->  		val = limit;
->  	}
-> +	if (nptr == digits)
-> +		nptr = start;
->  	if (endptr)
->  		*endptr = (char *)nptr;
->  	return neg ? -val : val;
-> diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
-> index a924d53260fd..da008684de3d 100644
-> --- a/tools/testing/selftests/nolibc/nolibc-test.c
-> +++ b/tools/testing/selftests/nolibc/nolibc-test.c
-> @@ -2115,6 +2115,9 @@ int run_stdlib(int min, int max)
->  		CASE_TEST(strtol_hex_ff);           EXPECT_STRTOX(1, strtol, "ff", 16, 255, -1, 0); break;
->  		CASE_TEST(strtol_hex_prefix);       EXPECT_STRTOX(1, strtol, "0xFF", 16, 255, -1, 0); break;
->  		CASE_TEST(strtol_trailer);          EXPECT_STRTOX(1, strtol, "35foo", 10, 35, 2, 0); break;
-> +		CASE_TEST(strtol_no_digits);        EXPECT_STRTOX(1, strtol, " -foo", 10, 0, 0, 0); break;
-
-This testcase fails on musl. The test should be fine, but it should be
-skipped on !(musl || nolibc).
-
-> +		CASE_TEST(strtol_hex_no_digits);    EXPECT_STRTOX(1, strtol, "0xg", 16, 0, 1, 0); break;
-> +		CASE_TEST(strtol_zero_auto);        EXPECT_STRTOX(1, strtol, "0", 0, 0, -1, 0); break;
->  		CASE_TEST(strtol_overflow);         EXPECT_STRTOX(1, strtol, "0x8000000000000000", 16, LONG_MAX, -1, ERANGE); break;
->  		CASE_TEST(strtol_underflow);        EXPECT_STRTOX(1, strtol, "-0x8000000000000001", 16, LONG_MIN, -1, ERANGE); break;
->  		CASE_TEST(strtoul_negative);        EXPECT_STRTOX(1, strtoul, "-0x1", 16, ULONG_MAX, 4, 0); break;
-> 
-> base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
-> -- 
-> 2.98.0
-> 
