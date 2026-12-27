@@ -1,99 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798364438;
-	b=CkDYEXgI9v9bNioYgu9fMraUYOSCn/fkQDEMMF/Mz8X6fM6S0MWKaUXtOVSYaXcew3Fb
-	 IXJXiqtJEQixogSB+as/lj7d06D1aHYVir1e8s34x3M9WBa5+fMzmhO2fgmA2Qx6OGBMg
-	 hzFL3ftms65klad1MT7xHCdo5B9xyODQxljvavPMOLMAQ3A6MTi8i3lcAASgkX6NpSXUT
-	 WSLzS5HdxbmB8+Jp+1++oOQ64SCuouHyuaRuxbtSMXfIxJrkBMTZSemZmVC/pASuZcyMT
-	 T8AJbaBDlBQUmIpITDYdr8qvyZaM3Ushf1IANwNuzNYIr7/CR87l+d9VMa2WkBPxJ5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798364438;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798364467;
+	b=wWhaTmEPYb92FRTt5UlD3aE3/HaEPfhUVECEMeWlIzcS60Bmhg70+jbflZtdRDlXmMJ0
+	 hdGewA5UdlsuKPSavAfFOvXFy1vJwkfjgRXVFkxwsNm7xXeP346DKeJthMMad1zlFzgKf
+	 Pa9hX9pmx0AIj5Gf0ELNIuzRTHxxoN0lxvX7N+Iyqhd8efd/HiPID6EldqPRM2sABL1Te
+	 VmadcpO4MIx7Kc/0KIK8R/DWA8U3kjVe7nMwFq6Kd6rLfbOQfuYSlT/fYdy/GVktc+AB5
+	 Sf4V+ksmHAjX+c4oCi6F4bZVXtuYHymRxFy3lehs6lwDFRzvubJuHARSvgq6Ew+TcKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798364467;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=MbIpHNXVsxGC7kHxPTdHtR43TyOGTG0iKvUbg0Io674=;
-	b=QJzK9hTMYFvSe+fHF6+Lr5oIN5+7TUN7v+yOqVpLkPnhkWUU8eSc6z3D5EGnmSnKf+4O
-	 gXCNDjpDs/uFl+VwzgJVHsT9rJF/tHvFVl2At05QfyjSUl6cVf72y9q0Kap6z0H8PDorn
-	 qIexXwEqDjggBghT4XJFQ+Oc97RG8tAoKAbbTu4LVNL1du1eXk4PKUGpzSY+r4CwwEAjm
-	 LaCLcBBCpqxPnarNpZkMaby2XeZ8HKkwDz+JOWc3oAEoTpH8DRQxIOSW5+FFwXjvYynWQ
-	 roWkl91UF6DwRIr71uv3qgQAjAkXTyx1eUnfU7C2Wc58ETvc/H5Zxt1VgoI+DTc3VfA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dn8ZTCNp;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=pGbV3eVJCCtVbcfQgOTIHH5mDkD4LR5eI/QyQpGCal0=;
+	b=AMuaQo6b3x3hML0MTWOailwjPKnbawZe8ElyQfMD+O6raciEfWvpyeV8LQUDpkZZ1oKt
+	 Tbesf5IkXErSwEqRscQlVT9iZBuvmsrf1nQbXHn0XDYWiNVvUMzHJlLAbTDBRz7tWfTDS
+	 QRGQiO7OCSaDddYfL9eWNBet1HB4bCpXWAwCDbbRBLDsEtF9UhYVgVV2G9EVTgLHKHs2Z
+	 2E465ovVwiQtHGJ1IlRAWSi0Ya6Sv6ZuuR8EmegyAYMqjCSaSv4qyhOdFp5FkgzgvSH2b
+	 WLK4qJW0u5m1/ZXv9K0BmQYgDwfCmPiorbeFzAGVr1RNRkYShhw97wFQkSynN7anG1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xrni+gz1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07440606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:40:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07440606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BC51606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:41:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BC51606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=dn8ZTCNp
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so29404625e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 01:40:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xrni+gz1
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-681edb86d64so3148043d50.3
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 01:41:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798364466; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OLquPaXB98TOprfvqiquJrHzpFku3cXNeYXZn7dqEylpgcigCJCPD4AV6CexJmNj50
+         b0WGN4cMh2O6U4f3ak9EJFZH4kk6suAsU3+1jwoYep7gBp0awO2Nv3o4cfsBV/Njpufz
+         0XS4BIVvW/lU0DzJgN9N4C2q3K1L2d6qBV8KtWmbIXUqOVBrGv58ddlizcHwTfMUIJXj
+         O4WEK7Q4sy63FKueGR/I7yDbLq8gmEiCkOJqKKoOQM74e72WJdKhGbmdtayj7gOYOaxZ
+         +TLF+uUYGnMhWaEaqnhgwbI5lSQL+eZIIca0OUUDumpPIdy0yw9uxDf9/p1FtzS0xWnH
+         oKPA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pGbV3eVJCCtVbcfQgOTIHH5mDkD4LR5eI/QyQpGCal0=;
+        fh=6XGb6kjZlM2VZHIHq3vdiAXdk0rnsLK+9C7JcA/7gtk=;
+        b=LH9sGzlZcTupy92lbHSJc8RfHlWfvAw0Br0CdyM5LGSPO/Quq8BR6dVAp1vUifEsz2
+         bPB1LomtLzpyqOGzMGLxOCQzT9C7olI8/vwF79X5ts9udHDhuh1W9IVN4kGSfNFP1mwF
+         fZYEYRrLa6EbtmUN9Ka1kzZIhqcVLHO+oWfWLdMMcxZC8nqHW3AmmxBzFNTcnDv8Riqc
+         Lk+1evHGGRfvLFDKnjD/gR0MqsV4sKMhkno3ebDYWEqNqruKoaPY/Ms23S8KKrzwDXi8
+         FOdM3qM0mMReWRetrVXUbbcmtONkZUMCWJkK6I/6sbQ+OMqmgQMdvcMerp/akrpcuML0
+         DYMQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798364436; x=1798969236; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=MbIpHNXVsxGC7kHxPTdHtR43TyOGTG0iKvUbg0Io674=;
-        b=dn8ZTCNpWNvZzIJ4Z/7TJbzdLKahx+lPlssrlakSMVru7GI5nf+Ms5wCSfsgF9lR6A
-         VOMy4BENbxuS6eKmPvI2VxiKs8i1WbkZOixgw/ty9WH+dDKn6EN4WukEDsvvGy9Lf3Lu
-         M9HUQE6/6f8qRYhYKmyhtQwm3ogTdmFkUmvFMr03bFYWN0hE507d6tDFURVC7rwzHjsd
-         w9sNMot+qP6u6LjEwd/0K1Wp2pxwNJ6Sd1012WToaRWJJt+RytwKytkaPCvTt0iRvKCZ
-         afHMjm18fjEKXs20QgFiOqFMM9pT3287Ts4Y1cGXHDuWVdO6Y606UdE7c0kdSJs7q30+
-         vLkQ==
+        d=gmail.com; s=20260707; t=1798364466; x=1798969266; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=pGbV3eVJCCtVbcfQgOTIHH5mDkD4LR5eI/QyQpGCal0=;
+        b=xrni+gz1M5sgUTMKHeTbLvAMvFj3E8aRoxsBuvAfSlE8/wblSpTo7A5CHQXpm5VwA0
+         zclu/Cjgr7/VC1y40PmgIeKSA3alzsAbt4Y2ZxUDFxuWae+5vo3iDsPrtAxS5tjy02GE
+         hnSf5taEo/XvEr3bSRN0QWKak66iulmTO4MkEDv7eoaCmp/PYZWd8fPb31ksfTWcyEuX
+         kh64RgtVVxAz/eKjvsB7jhkT48P4DSXZYZAUOG1T6UbcvRP7QNPYTjl+xCkFYJlnEYLk
+         HHnQB8Wq3b2jauAM2zhGu+T2Zno5b1cRLr4agXMXy5EuH/vj14WNAhex7RHoWoY2Hxih
+         GKww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798364436; x=1798969236;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1798364466; x=1798969266;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MbIpHNXVsxGC7kHxPTdHtR43TyOGTG0iKvUbg0Io674=;
-        b=frolGnXCH57qbTmPQ9+u0bcaprn55YZsM85ehwrYoQD0mfqhfZzscoZ1O4rd1UfBP/
-         LSriEiL6wg8H+rh6dUAwQgnsAad97cQMBob2kbkmW9RzQ2rA9lW3Kd35WgCnXuDv2bkg
-         10rk5IcInMY+BxGRP1wU3qidzEpeupvvmYtDOesO/kqN/GpoSEcufY8PCkj5Jv/86zzm
-         S6fVIQEb5d059Fm1ftd4dkkN6GRLYceQ9JVj6yXmChKuHsOCPsbolv56FiDNfM6fjIol
-         63eALAbu2o+0gzrFzRiMjvx420ASZp7b3TJqG8s6lx3WfxSzWYRnfOvXqhTiOLrM7rht
-         3YZA==
-X-Forwarded-Encrypted: i=1; AL+hErGaIm8+ATGDo3YDe7xYLM4iQgtDHyDE4GKhhMzNiYRC+hQGqo5o4LCqiPDIeaXGHrWAynLOZsd8BVqBE3k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqnz8wVCHKrCWNHo7ukEVdk+XKoQQHXo7ETwUtB0t+pr89j3b1
-	zeWS47Et/+FvVHqNedezOsNjfy2F8jz5VCc4QJApc9Z7L4PDCbOEp7z6a4fGsVPIcEs=
-X-Gm-Gg: AZFdTZfCGOdrdYWdSOCMh8eJOrgqxyKzN/1Jo61DLJekwXyizh7FwfmGaP0Y4CtCLoq
-	PGHatu0Iz9rJRwfoAL9vXRGg8OiFZNI+wfa1H2rcECVA1d/h00Ry5JbVtboxZF2GGF+wC0uLyLC
-	9fgGtit99CVEa3jgbKxEogWQqS2O98HIXiQCdRIC1eSdwR1SSi6wMTCSQnHWigtiDXfiVUehlGD
-	jAW0DaBJX6iF6ROqjmpNob7OmkeWHQ8JEIZoF8EWrCrXwXNCyzg1cy4ZVwB21s0Mio/6pCa/A1P
-	vdrXwT/hpSQrcOUYPQMMrfV1rPNtb7jjPhY+M9o6sWWL13RmV3+5yuEHiMLHOBUYz2G5fCLuRT+
-	onOg2vv3gODilA/dvLw8qNN1ireXSYZ+Zc44nh3T9YT7cBuXpUJvC+MrVvgPjTNvza6fS+CrdMb
-	b/EqICTwkVK4YkJdRMilweGaNydzTq30Jr8FpKUhmTWiFnXVdG9h0SsQnyaY67uR6uhEgH22EGu
-	zLnUUozUWogYEGhnIQC/kAjYcYjOpd5SlTZ0eVKU1Oh9Is/p79VtGuVbROPjTpDUG3645YDQxu/
-	tslDz7/bW24n3OnkBvnBlhxvOEt6KWS0+hPrQNkd6QzmjDP3EEKnrP8=
-X-Received: by 2002:a05:600c:3acf:b0:4bd:8956:753a with SMTP id 5b1f17b1804b1-4bdcf8b091emr277221495e9.24.1798364436369;
-        Sun, 27 Dec 2026 01:40:36 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm555321235e9.1.2026.12.27.01.40.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 01:40:35 -0800 (PST)
-Message-ID: <24cc18722111c87bc7d96026d2992b2ddec23414.camel@linaro.org>
-Subject: Re: [PATCH v5 4/4] regulator: Add support for Samsung S2MPB02
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: jiangtianyou189@gmail.com, broonie@kernel.org, krzk+dt@kernel.org, 
-	lgirdwood@gmail.com, conor+dt@kernel.org, robh@kernel.org, lee@kernel.org
-Cc: dsankouski@gmail.com, linux-kernel@vger.kernel.org, 
-	linux-leds@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
-Date: Sun, 27 Dec 2026 09:41:24 +0000
-In-Reply-To: <20261226-regulator-s2mpb02-v5-4-85b0775f4213@gmail.com>
-References: <20261226-regulator-s2mpb02-v5-0-85b0775f4213@gmail.com>
-	 <20261226-regulator-s2mpb02-v5-4-85b0775f4213@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1-4 
+        bh=pGbV3eVJCCtVbcfQgOTIHH5mDkD4LR5eI/QyQpGCal0=;
+        b=p94/1y/UCJbGoxLaSDHUI0uhFEoQsMi53Bco6QvOy3A0TC+tmb9kJI+lpW+SvYXWmW
+         ogobUaGt/Itu06Y4x1ioLijaXq9cYXR2q7/Bc9TwPbeGJ4ES88FklBFFXG8+q38F4ONy
+         r1o7ejGtUudFpH2O1hylxJ+RURC+kUW6SFWomLNSTuyziT0FwJVqIhOrFsx6O/o3va36
+         hNSDMFokfnkAILAj264XLuvVF2/aYrmv6Oc7IrzBF5mKY7aw4ylfDwRmNzEOSGgY24My
+         gN5diQMCqTD5hal6ftZ/yNWHGGpo83nqyZkJw9Q1x4paM/rPwcKWZr0e6TPg1QDZBS40
+         QfCw==
+X-Forwarded-Encrypted: i=1; AL+hErFA85a1aI3Ulfs1aOinFFtYWS+y70M55MtGBQHuXXisAjFpAFdaGJ/UsoMEYJ1F+M6+pIB37EEuW8VMdMg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjiticvzSgjaVDJZhlvsywia+tNKOpSc4tWOOePJzvZT4ClSBv
+	SSJIzt1V/lROV1d1/WzufaqQE9JC6mI7aVzvjy3GJ8HBc7xK60EjYYz+wWMAu0PIceelLnsJpYn
+	kw/sEPkZSMmAqQmvas4agjvXTWHq/Vl8=
+X-Gm-Gg: AZFdTZfQuTlUBsujFC4ANd9KkX825SS8o0/d8t6WPnbQ4HPo8q7y3Jdu4/4tDcOfdr/
+	PALzJJBRPnAMERV6afhVWU4opV3NcA2ywz0YtwIwTQTD55bOGat4GYkhBHo2vl4YC2K08V6MjI6
+	LF6Z30FFzU4I8N5AoFzOS+eDU6lQTeTCZMhp1EzfD1VqPs4zc9u2IHBHnq4OsXzGB0fvcxjxn+b
+	GaXXzmqpZFS0/bXlejVy4awJlQkS2DntbqDxT2xkKg0k4kg0VyikR+gEF6qm+HFZ1wbDQOdJnX/
+	R6BxomMZwwOsv/CLHeiSbc9SE+J7sL4nlyT3fJQPKunblH6+6Hwul6xSkBLcwruCWt6js+4iNkP
+	te487GEBPjNDqoSec2DtxNdprNCZs7grPhHr/o55Fmz73LjrGjN5TrDf8yewq
+X-Received: by 2002:a05:690e:1186:b0:680:6897:4585 with SMTP id
+ 956f58d0204a3-6820eb02bf1mr5744261d50.22.1798364466385; Sun, 27 Dec 2026
+ 01:41:06 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,32 +104,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
+In-Reply-To: <20261218-rbrue-suez-pvr-pre-reset-lock-v2-0-eb74ddfaa7a7@gmail.com>
+From: Gyeyoung Baek <gye976@gmail.com>
+Date: Sun, 27 Dec 2026 18:40:55 +0900
+X-Gm-Features: Aa3M54r3IWfPJv8095T9iusC1vQYrEPNBKQAjL1eSAlkj4C2jYIDI5RdSEuLS1Q
+Message-ID: <CAKbEzntKow+LmHOCjZ_R8Yc=8DKjsRSQpjRY1vw9OYLayHNOcA@mail.gmail.com>
+Subject: Re: [PATCH v2 0/4] drm/imagination: Fix deadlocks in the GPU reset
+To: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: Alessio Belle <alessio.belle@imgtec.com>, 
+	Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Sarah Walker <sarah.walker@imgtec.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
+	Donald Robson <donald.robson@imgtec.com>, imagination@lists.freedesktop.org, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 2026-12-26 at 11:49 +0000, Jiang Tianyou via B4 Relay wrote:
-> From: Jiang Tianyou <jiangtianyou189@gmail.com>
->=20
-> Register both buck converters, the BB1 buck-boost converter and all
-> eighteen LDOs using the Samsung MFD regmap. Look up constraints on the
-> parent PMIC and tie the regulator lifetime to its platform child.
->=20
-> The two-bit enable field also selects external control. Disabling a
-> buck clears the whole field. The generic enable helper would then set
-> both bits, bypassing PWREN on a rail such as the DDR supply on
-> Zeroflte. Remember the boot mode for the next enable so the SoC can
-> still control the rail during sleep. Use the always-on mode only if
-> the rail was initially off and there is no mode to restore.
->=20
-> Allow COMPILE_TEST builds like the sibling Samsung PMIC regulator
-> drivers, since MFD_SEC_I2C depends on I2C=3Dy.
->=20
-> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
-> ---
-> =C2=A0drivers/regulator/Kconfig=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 11 ++
-> =C2=A0drivers/regulator/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 1 +
-> =C2=A0drivers/regulator/s2mpb02-regulator.c | 190 +++++++++++++++++++++++=
-+++++++++++
-> =C2=A03 files changed, 202 insertions(+)
+Hi Ryan,
 
-Reviewed-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+On Sat, Dec 19, 2026 at 2:32=E2=80=AFPM Ryan Brue <ryanbrue.dev@gmail.com> =
+wrote:
+>
+> A GPU hard reset can deadlock with the IRQ thread, with a job submission
+> and with the job timeout handler. Patch 1 is preparation: releasing a job
+> or a free list takes reset_sem, so it must not happen in the IRQ thread o=
+r
+> with reset_sem held. Patches 2 to 4 then fix one case each.
+>
+
+I was wondering about how resets are handled.
+
+pvr_power_reset() is currently called directly from several places. So
+it seems that callers need to know whether calling it there can
+deadlock, and code that must not overlap with a reset needs to take a
+lock.
+
+Would it make things simpler for the callers if, at some point, we made
+this function internal and only exposed a function that requests a reset
+on an ordered workqueue? If other work that must not run at the same
+time as a reset (e.g. the job timeout handler) also ran on that
+workqueue where possible, they could not overlap, so I think the lock
+and the counter added in patch 2 would no longer be needed.
+
+Also, are you preparing a new version that addresses Sashiko's comments?
+If so, I'll wait for it and test it on my board.
+
+
+--=20
+Thanks,
+Gyeyoung
