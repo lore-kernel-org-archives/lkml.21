@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.53.114.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798372902;
-	b=zJ990HaG//A5icgB/aS6UivLcm4g52cuiIYQ6x2T/nle/ygd2vi1MOKIGy3t3nnlB2Zr
-	 4Qh4OK1PSFc6Oq3kXwUQwMgwIyX7DYZyXL03FW/PvyNT+DIksU95grypcBvD7VfminSDt
-	 GgNLnlamO9mMhvxWcOCkapykBhuSG9GZ/ASaThPgq9MmSgj1qC1DIUbNlfGWubBhXt6BP
-	 2P8tPDg0VBVhNj5SJa7QV+etfQv1Bbp5VcQePff7BsChO+X255rqNHd1SMORJLwX6DUup
-	 n12Hc20DWz7GoKJIpCx+9OxBVGwRgJiKrfxECGKp/5jLgR2RrEZV3GOafbrUlNLrTXw==
+	t=1798372926;
+	b=qDmVj/OdwrYYe6n3LyPSsjikkGJ6n6f6bG/1faQ+fc9DzxxKVwh++u2hdZkXX4g30BNH
+	 LkrfWGxwyhrfEUCMb5tC1fstvgY5X+fB3hMGtbDixSyiti7EVwOYQAtVL+QS48fD158yB
+	 +I8VupqDzN2pr9WjcOlAmTc+1+W5OhFsBC3rc0WDdRtJ5+SQEKzYmpqOZP1A2YaEnSgQq
+	 qA11alcN5+xQXJml2EVf5G7DZH1PWVCzp9b9U38/ccMYgfi1uo5Fjn1524fx53xJqjNnq
+	 jV436VPOroULZU6VBtQ1sSIS3gYIC9qvS02jPFovBvVu+6vUOCrQ0KLfUDsUW0VFtvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798372902;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:X-Msg-Generator:
-	 Content-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
-	 References;
-	bh=ZJWXndKMBHg6+kIPJAG5I/umU0hoybNah+L2ev6q8YI=;
-	b=CbB1DtK8O9eDSaJIkGx3FD0su9qOYfwHieb6ReUCJS0CiZkpVs0YZDOMnZ5zOs2YLomD
-	 PIMaRTxlQFqH3+CvuRMyGQyS0Rl+AZkEqxoHy6C3kJ9JgKPkOwV5bQp91sS8RQOJx0YMB
-	 OdBj8UZiYVBvPLvK+NPx1/8khpvEavgMHELpUJf0WdZmuwM+mhJhOa2Q8v9ve8x6+QKBw
-	 8XIY8whPtsEfnEMIK1N5yrQ+rMSD5eWiEZEIJAO/+NduL04KthKTbZa8R+8kewePwuSm/
-	 2vB6LIQ0dgKyC5qfQiMTT9nl+Y/N6k/v9M1L0VK1nsDmJzCt1/mZ3fB9HXw+HtDE4WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798372926;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 X-TERRACE-DUMMYSUBJECT:Date:Message-Id:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TERRACE-SPAMMARK:
+	 X-TERRACE-PEERIP:X-TERRACE-SID:X-TERRACE-CLASSID;
+	bh=zrHs1P+WoJWYoM2vjAqrnizLouAUQcJ3N6g5WSOpW4E=;
+	b=IDM5d4JULYfMQmbsWVwP+Usby2UoKlYOBTZ/hhG2c+RNMWpCZc9k5jxR0VgzWr6a/0+R
+	 OCn3FhD9R26N4+RKWrvLxMWqSGT3ONJuaBeP13mF6zh8Qq3KkGBt08Jig2FEgp3AZtWja
+	 jxL4uWYXZD4gwfQrIqHjpjcCeBzPaAYv+Cm6mzUYL2BX2RStBSO7ToSc9GbR4Vm0zvisn
+	 lCnFLGBucNfGD7ckQmRV9K6NPh5YGB1Ll44BBy02HHTR4ZcHq6fv4qwJ+X8OXX6aU95ho
+	 KY1W+33qga5WR4fmog3ADU/BXtsXIe0pceCb9Nt6/9kxZizAXbusP8nsz+DBizK+Tvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ULVXlHby;
-	arc=none smtp.remote-ip=203.254.224.33
-Received: from mailout3.samsung.com (mailout3.samsung.com [203.254.224.33])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=nate.com;
+	spf=pass smtp.mailfrom=nate.com;
+	dkim=pass header.d=nate.com header.i=@nate.com header.a=rsa-sha256 header.s=s20231130tx header.b=XlRIdBYd;
+	arc=none smtp.remote-ip=117.53.114.172
+Received: from mailmtx2.nate.com (mailmtx2.nate.com [117.53.114.172])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8DE606A321
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:01:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E8DE606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC99606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:02:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DC99606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nate.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nate.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=ULVXlHby
-Received: from epcas1p3.samsung.com (unknown [182.195.41.47])
-	by mailout3.samsung.com (KnoxPortal) with ESMTP id 20261227120139epoutp03432b047f9d0857a439967e68fdb6a508~1Gp_syE6H2602026020epoutp03S
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:01:39 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout3.samsung.com 20261227120139epoutp03432b047f9d0857a439967e68fdb6a508~1Gp_syE6H2602026020epoutp03S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798372899;
-	bh=ZJWXndKMBHg6+kIPJAG5I/umU0hoybNah+L2ev6q8YI=;
-	h=From:To:Cc:Subject:Date:References:From;
-	b=ULVXlHbyhsNJEnv90+968eP8SdcXVmjokAnBhXCQq208NoYokzTari+Pv/72lGyIf
-	 W8LleFdM5bgm/kvh9AgmgTGsu4C+H+MTycTpK2QUycPt4Pnoxf7UD7ca9nH3JNgAUf
-	 IZ514mSWfaEQopr3z4BRVbf7qKkTdmBQMEphicV8=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas1p4.samsung.com (KnoxPortal) with ESMTPS id
-	20261227120137epcas1p4e4cc2c91637880aad9226a54b6cec4c1~1Gp9aRXDW1469314693epcas1p4i;
-	Sun, 27 Dec 2026 12:01:37 +0000 (GMT)
-Received: from epcas1p2.samsung.com (unknown [182.195.38.115]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jxyk9529Gz3hhT4; Sun, 27 Dec
-	2026 12:01:37 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261227120136epcas1p215387db1cd7ca5425011237734386d1e~1Gp8Z9DcO2397623976epcas1p2k;
-	Sun, 27 Dec 2026 12:01:36 +0000 (GMT)
-Received: from sangmoon-ubuntu-400 (unknown [10.253.105.252]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261227120136epsmtip1edcc697b709a909a04cd7c5170d7f4b3~1Gp8VghiZ2245922459epsmtip14;
-	Sun, 27 Dec 2026 12:01:36 +0000 (GMT)
-From: Sangmoon Kim <sangmoon.kim@samsung.com>
-To: gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
-	johan@kernel.org
-Cc: rostedt@goodmis.org, mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com, ast@kernel.org, daniel@iogearbox.net,
-	andrii@kernel.org, hk416.an@samsung.com, soohyung75.lee@samsung.com,
-	bpf@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	sashiko-bot@kernel.org, Sangmoon Kim <sangmoon.kim@samsung.com>
-Subject: [PATCH v4] driver core: add device_shutdown tracepoints
-Date: Sun, 27 Dec 2026 21:00:55 +0900
-Message-ID: <20261227120105.3230695-1-sangmoon.kim@samsung.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key) header.d=nate.com header.i=@nate.com header.a=rsa-sha256 header.s=s20231130tx header.b=XlRIdBYd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=nate.com;
+	s=s20231130tx; t=1798372923;
+	bh=VDsbmwMkBvTUL8o1tKPWUxc9d9pp4cRe7RLhGLf7NOU=;
+	h=Date:From:To:Subject;
+	b=XlRIdBYdEIFUHXx1gv924CF2BWZyoI9pH5I1nVA4ReEGnvtihbGpmARiZj4rKcraX
+	 QpNC6u2n+XRTqAA3Np0d4LKo4YWrb+Acvv+GuUbR3x7v5G05K3K/iA+gYPBZUPYL5d
+	 1PjOv3Ct78wR33GpT9SuzTGWl9H1U/Zs4EC4Ub0g=
+Received: from [121.143.20.106] ([121.143.20.106]) 
+          by mailmtx2.nate.com ([117.53.114.18]) 
+          with ESMTP id 1798372914.89616.139954996528896.mailmtx2
+          for <>; 
+          Sun, 27 Dec 2026 21:01:54 +0900 (KST) 
+From: Hwangyu Choi <asdsxc@nate.com>
+To: Oarora Etimis <oaroraetimis@gmail.com>
+Cc: Hwangyu Choi <asdsxc@nate.com>,
+	Louis Chauvet <louis.chauvet@bootlin.com>,
+	Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Melissa Wen <melissa.srw@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	=?UTF-8?q?Jos=C3=A9=20Exp=C3=B3sito?= <jose.exposito89@gmail.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/vkms: Don't fail the module load if the default device fails
+X-TERRACE-DUMMYSUBJECT: Terrace Spam system                                  *
+Date: Sun, 27 Dec 2026 21:01:41 +0900
+Message-Id: <20261227120142.669-1-asdsxc@nate.com>
+X-Mailer: git-send-email 2.40.0.windows.1
+In-Reply-To: <azDBwlaAn6KrQxCa@Oarora>
+References: <20261227043219.1238-1-asdsxc@nate.com> <azDBwlaAn6KrQxCa@Oarora>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,163 +77,80 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261227120136epcas1p215387db1cd7ca5425011237734386d1e
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-CMS-TYPE: 101P
-cpgsPolicy: CPGSC10-712,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261227120136epcas1p215387db1cd7ca5425011237734386d1e
-References: <CGME20261227120136epcas1p215387db1cd7ca5425011237734386d1e@epcas1p2.samsung.com>
+X-TERRACE-SPAMMARK: NOT spam-marked.                              
+  (by Terrace)                                            
+X-TERRACE-PEERIP: 121.143.20.106
+X-TERRACE-SID: 1798372914.89616.139954996528896.mailmtx2
+X-TERRACE-CLASSID: Terrace Spam system                                      
 
-Add device_shutdown_start/end tracepoints so that a hang during
-device_shutdown() can be attributed to the device whose shutdown did
-not complete: the last start event without a matching end event
-identifies the device, its driver and its parent.
+Hi Oarora,
 
-The shutdown phase currently has no ftrace coverage: pm_print_times
-and the existing device_pm_callback_start/end events only cover the
-suspend/resume callbacks. These events mirror device_pm_callback_start/end
-and are consumed the same way: live tracing, or post-mortem analysis
-of a persistent ring buffer (reserve_mem / trace_instance) after a
-soft reset.
+Thanks for the review. v2 is here:
+https://lore.kernel.org/all/20261227115308.1432-1-asdsxc@nate.com/
 
-For example, attributing a shutdown hang from a persistent buffer
-after a watchdog reset:
+On Sun, Dec 27, 2026 at 08:59:51AM +0100, Oarora Etimis wrote:
+> Failed module init must fail the load.
 
-  device_shutdown_start: gpio-keys gpio-14, parent: 10500000.pinctrl
-  device_shutdown_end:   gpio-keys gpio-14
-  device_shutdown_start: foo-driver foo-dev, parent: 10600000.i2c
+Agreed, v2 fails the load again.
 
-Here foo-dev has a start event but no matching end, so the shutdown
-hung there.
+> The card case belongs to the core module unloader, not to the driver: the
+> unload path already waits for references to drain before freeing a module,
+> and the init-failure path is missing that step.
 
-The parent argument of device_shutdown_start is marked __nullable for
-BPF, as device_shutdown() passes NULL for root devices.  If the named
-tracepoint template cannot be resolved, BPF falls back to the unnamed
-btf_trace_ typedef, where the suffix is lost; the event is therefore
-also listed in raw_tp_null_args[], mirroring device_pm_callback_start.
+Agreed. I tested Mahanta's v4 [1] with v2, and insmod waits until the
+card is closed, then the load fails without an oops. So I left this
+case to the core.
 
-Signed-off-by: Sangmoon Kim <sangmoon.kim@samsung.com>
----
-Changes in v4:
-- Add device_shutdown_start to raw_tp_null_args[]: the fallback to the
-  unnamed btf_trace_ typedef cannot see the __nullable suffix.
+> vkms only needs to unregister configfs on the error paths and return the
+> error.
 
-Changes in v3:
-- Mark the parent argument of device_shutdown_start as nullable for
-  BPF, as device_shutdown() passes NULL for root devices.
+I tried this first, but it is not enough because of mkdir. If
+userspace creates a configfs device while vkms_init() is running,
+configfs_mkdir() takes two module references. On the error path,
+configfs_unregister_subsystem() just detaches the subsystem with the
+device still inside ("Tried to unregister non-empty subsystem!"), and
+nobody can rmdir it after that.
 
-Changes in v2:
-- Move the tracepoints inside the device_lock(dev) critical section.
-- Pass the pinned parent pointer to device_shutdown_start instead
-  of re-reading dev->parent.
+Without [1] the module is freed, and ls in that directory oopses:
 
-v3: https://lore.kernel.org/all/20261226121806.2713670-1-sangmoon.kim@samsung.com/
-v2: https://lore.kernel.org/all/20261225112601.1718045-1-sangmoon.kim@samsung.com/
-v1: https://lore.kernel.org/all/20261222105026.10340-1-sangmoon.kim@samsung.com/
----
- drivers/base/core.c          |  6 ++++++
- include/trace/events/power.h | 42 ++++++++++++++++++++++++++++++++++++
- kernel/bpf/btf.c             |  1 +
- 3 files changed, 49 insertions(+)
+  BUG: unable to handle page fault for address: fffffbfff8101c58
+  RIP: 0010:configfs_get_name+0x88/0x130
+  Call Trace:
+   configfs_readdir+0x1f2/0x9b0
+   iterate_dir+0x267/0xb30
 
-diff --git a/drivers/base/core.c b/drivers/base/core.c
-index cbe05197d..2cfbfd354 100644
---- a/drivers/base/core.c
-+++ b/drivers/base/core.c
-@@ -33,6 +33,8 @@
- #include <linux/swiotlb.h>
- #include <linux/sysfs.h>
- 
-+#include <trace/events/power.h>
-+
- #include "base.h"
- #include "physical_location.h"
- #include "power/power.h"
-@@ -4912,6 +4914,8 @@ void device_shutdown(void)
- 			device_lock(parent);
- 		device_lock(dev);
- 
-+		trace_device_shutdown_start(dev, parent);
-+
- 		/* Don't allow any more runtime suspends */
- 		pm_runtime_get_noresume(dev);
- 		pm_runtime_barrier(dev);
-@@ -4931,6 +4935,8 @@ void device_shutdown(void)
- 			dev->driver->shutdown(dev);
- 		}
- 
-+		trace_device_shutdown_end(dev);
-+
- 		device_unlock(dev);
- 		if (parent)
- 			device_unlock(parent);
-diff --git a/include/trace/events/power.h b/include/trace/events/power.h
-index 4d17eb307..0d7191281 100644
---- a/include/trace/events/power.h
-+++ b/include/trace/events/power.h
-@@ -264,6 +264,48 @@ TRACE_EVENT(device_pm_callback_end,
- );
- #endif
- 
-+TRACE_EVENT(device_shutdown_start,
-+
-+	TP_PROTO(struct device *dev, struct device *parent__nullable),
-+
-+	TP_ARGS(dev, parent__nullable),
-+
-+	TP_STRUCT__entry(
-+		__string(device, dev_name(dev))
-+		__string(driver, dev_driver_string(dev))
-+		__string(parent, parent__nullable ? dev_name(parent__nullable) : "none")
-+	),
-+
-+	TP_fast_assign(
-+		__assign_str(device);
-+		__assign_str(driver);
-+		__assign_str(parent);
-+	),
-+
-+	TP_printk("%s %s, parent: %s",
-+		__get_str(driver), __get_str(device), __get_str(parent))
-+);
-+
-+TRACE_EVENT(device_shutdown_end,
-+
-+	TP_PROTO(struct device *dev),
-+
-+	TP_ARGS(dev),
-+
-+	TP_STRUCT__entry(
-+		__string(device, dev_name(dev))
-+		__string(driver, dev_driver_string(dev))
-+	),
-+
-+	TP_fast_assign(
-+		__assign_str(device);
-+		__assign_str(driver);
-+	),
-+
-+	TP_printk("%s %s",
-+		__get_str(driver), __get_str(device))
-+);
-+
- TRACE_EVENT(suspend_resume,
- 
- 	TP_PROTO(const char *action, int val, bool start),
-diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
-index 4e5a31d83..9bf17da9a 100644
---- a/kernel/bpf/btf.c
-+++ b/kernel/bpf/btf.c
-@@ -7335,6 +7335,7 @@ static const struct bpf_raw_tp_null_args raw_tp_null_args[] = {
- 	{ "netfs_failure", 0x10 },
- 	/* power */
- 	{ "device_pm_callback_start", 0x10 },
-+	{ "device_shutdown_start", 0x10 },
- 	/* qdisc */
- 	{ "qdisc_dequeue", 0x1000 },
- 	/* rxrpc */
--- 
-2.55.0
+With [1] insmod never returns (still waiting after more than 5
+minutes):
+
+  vkms: init failed but 2 reference(s) are still held after 10s
+
+The race is narrow. I needed CPU pinning and SCHED_IDLE for insmod to
+hit it.
+
+[1] doesn't help in this case, because it only waits for the
+references to go away. For the card, the open file holds the
+reference, so close or process exit always drops it. For configfs,
+the device itself holds the two references, and only configfs_rmdir()
+drops them. But detach_groups() skips the devices made by userspace,
+and the vkms directory becomes S_DEAD. From the code, rmdir then fails
+with -ENOENT: by path the vkms directory is gone, and from a cwd
+inside it may_delete_dentry() sees S_DEAD. Killing the process that
+made the device (its cwd was still inside it) doesn't help either. I
+tried that, and insmod was still waiting 5 minutes later.
+
+In v1 I said registering configfs last only moves the problem to the
+card. With [1] that is not true anymore, because the card case ends
+when the card is closed. The configfs case never ends, so I think vkms
+has to avoid it, and that is why v2 registers configfs last. It could
+also be fixed in configfs, but configfs_unregister_subsystem() expects
+the caller to remove all items first, and registering last is a much
+smaller change. The -EBUSY gate I mentioned in v1 also works, but it
+needs a flag that is set only after init succeeds, which is the same
+as registering last.
+
+[1] https://lore.kernel.org/all/20261207114202.3068-1-mjambigi@linux.ibm.com/
+
+Thanks,
+Hwangyu
+
 
