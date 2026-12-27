@@ -1,103 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798388635;
-	b=E2HaIO/OeyAoTQZ1naQx51Sy7GZxg45nXY6FWQzzEuZ/2dKn+enzXgkKon0syGddIl/1
-	 qRxQz6vNVF6LAxoBNQ/XFNyJc7cwXoe1n5YgHtfxWmhfI6PC6dt2w6tYM+8/CytuYoqIp
-	 Jv/CmGCX+/HVIopVVEtNzppnx3/ZJKbm7xEUTZubbP+zX88LnwnACLaCOfyOFeyKw+ZRG
-	 aHdaep7ZXVHb4fL9ED4Wbj0mdqYs0QfzUua5mJ4lZzZGpYCH/VuhWASyFXuerwx+5VQho
-	 cq++wEr084E69ZuNH6xdJO8hUDO+J/pTlD6w90sQUABq+P8mWhjrrN1L1rUvKYBnx9w==
+	t=1798389380;
+	b=DzstitBYfbMSieODKgKVojEgwn4JrwdV4xfMenvTovXeGXRm7hb2gTbVRASbEzoXkxHi
+	 quAfouNJH/UbtKg9D6afZSrJZFLIIMcuXF3i7XiRL4g6ByiodESHMYNC1z1bXdorSglS4
+	 /foykDWkqUegxU2lQeWSe0BwcJ786zMjFhnaAzf3Ik1Sa0PTVRlJVsvFPymFx0qeHpJZx
+	 BNtvsiriekS5jWuJPylLXvc6i+/O5aBOsAm1L4JydqakvHloiY6DG7edGhAWuzUZ20+RT
+	 562mX/s2xaa3WGRwyUx4J7UQRE8uKDiGzTDRJxDlSjesE4Pp9x7w0Q7IQ+jAuaSXYpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798388635;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=oCq0Jc1N57fQiN+/UC7uMhY7f64g4LAlJ0kAvLEF10A=;
-	b=0ZY3vQkKIRsQx/twtf0Lgs0Kl1hloRhnNUL3onE/8uTs4/snYnAaoDsGm8X+599ek5pB
-	 Y08X3yX0lEQRCao6wnd44Q22k5lqK8iHiLliQoM9e/Tu/vxqaeTIl3J69VU0Ch9v9IJWU
-	 CAJipoiWLL11PWcNgQ349gV1AZQ1sFTnJVDLuPjBqTOnTVu0RLNu8FIyiANteeo02kDAv
-	 uflplxBgw8HzNKzEbbq3iXzrSdwyNKtM2cr2lXifhTdHpAiu0XOes6t4jXzP9K33D4Pdm
-	 ihkqduQ81rhIiffiynp44JRFKFt85bohB5vJLU1U7PnaD1wZTvPRcVPkRgTyNCYyZCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798389380;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type;
+	bh=NMO/39J5XLGXm0jwDkQH4ky7Sh6JLKTJks25VX8cSZM=;
+	b=OhZ9at4BVYS+ykc300qGqRM6X8Uab7wZlVC39OlRlGOMBfDAFlQ2tvLWZaaQlNV9ahSd
+	 8ANXy6L0flVjHhzk+rTmh3Ly1GJRlXccqrf7EcFmmd0tX7fN+l6LX1Fkqx2TXzOheO9ET
+	 JMLoA2WuuR2iBdxw5JVPwMxjr84MNZgIqEgLBMdVk+TbE90eSlqkTtLzwu+UR7oxkwh/r
+	 Hb7nccG8Kmq/cwWxdV75XExrRNV36Ltx1IB6OVCO56fXZhRcbiLQWQLyLWGkzipx5zDRL
+	 voAUkWhlHW7tw7UUfdCTGNC3wGB+OLBzTLcL1wFLh5O5zUKplpOeIP/zOpZM3lcdqTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=a1GqWWUf;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=sf6u3W2c;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE41606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:23:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE41606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF45606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:36:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEF45606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=a1GqWWUf
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=oCq0Jc1N57fQiN+/UC7uMhY7f64g4LAlJ0kAvLEF10A=; b=a1GqWW
-	UfBJaBEW9FrD3b7XfHXyQeM51QGRH3P+0+ZN/tIRQFjb6DV5SOlPvrXRblmzANaQz331rEJ7hYv6a
-	w4nNOBKUZtA4kZUQK4NfV0XLiRxlSem4sAxS4Gp4Iduiy305jVCG7xh4+UHbHweH/0catrqAOpK8o
-	5FLNbeBZURyLlBKGhJreJcI4cMiDmP+r3pcTaPXXNhPIWuFJqvFwc/zdwt2i9dmp8kw6e8xrN5m3T
-	IzOrTlnuBa3QX5wq+A2SBbp4j+G8Z9dTbsY699j0z5/fe6bgYE9EwgBiFRAJA79UknQycnzi0nTJp
-	99GgZNd465zf/3ZAhd0rmheFds6A==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.1)
-	(envelope-from <riel@surriel.com>)
-	id 1xhr1c-00000009Geu-0gnL;
-	Sun, 27 Dec 2026 16:23:12 +0000
-Message-ID: <9e716ce19d42018a90b4812cc8cf22becf120b0c.camel@surriel.com>
-Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before
- giving up on reclaim
-From: Rik van Riel <riel@surriel.com>
-To: Matthias Goergens <matthias.goergens@gmail.com>, 
-	akpm@linux-foundation.org, linux-mm@kvack.org
-Cc: linux-kernel@vger.kernel.org, David Hildenbrand <david@kernel.org>, 
- Lorenzo Stoakes	 <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Lance
- Yang	 <lance.yang@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, Michal
- Hocko	 <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt	
- <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, Barry Song	
- <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, Baoquan He	
- <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- Minchan Kim <minchan@kernel.org>, Oleksandr Natalenko
- <oleksandr@natalenko.name>, Brian Geffon	 <bgeffon@google.com>, Steven
- Barrett <steven@liquorix.net>, Suleiman Souhlal	 <suleiman@google.com>, Yu
- Zhao <yuzhao@google.com>
-Date: Sun, 27 Dec 2026 11:23:11 -0500
-In-Reply-To: <20261227122107.169580-2-matthias.goergens@gmail.com>
-References: <20261227122107.169580-1-matthias.goergens@gmail.com>
-	 <20261227122107.169580-2-matthias.goergens@gmail.com>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=sf6u3W2c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:subject:message-id:mime-version;
+  bh=NMO/39J5XLGXm0jwDkQH4ky7Sh6JLKTJks25VX8cSZM=;
+  b=sf6u3W2cpgfcLtBegO3iF35xm1C6QdIqw5rZZ3C66iihcx4LkGWTDwBF
+   LOieyi6zFuV3EQPcQaaV3CFNsP7cslSrI/xKrFk9yk2Xmmv17VtR/Yl8Q
+   6Our5ZzMkH5zpP9ioQlSPTJTlC5rSrbSiAyIArRXWi8gyjVAHkl0pTQHX
+   U=;
+X-CSE-ConnectionGUID: +qgPD+oZQ/iWU18lC9UYhw==
+X-CSE-MsgGUID: rfHb8XCrTdOjtcHAsHadCw==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,130,1794870000"; 
+   d="scan'208";a="166582207"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 17:36:18 +0100
+Date: Sun, 27 Dec 2026 17:36:17 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Ralf Lici <ralf@mandelbit.com>, Antonio Quartulli <antonio@openvpn.net>, 
+    linux-kernel@vger.kernel.org
+Subject: drivers/net/ovpn/peer.c:536:1-20: ovpn_peer_vpn_addr_conflict4()
+ asserts &ovpn->lock is held but lacks __must_hold(&ovpn->lock) or
+ __must_hold_shared(&ovpn->lock); check prototype (fwd)
+Message-ID: <6cf3604f-c7d9-f860-8efa-d680cec5f51@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,64 +64,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 
-On Sun, 2026-12-27 at 20:21 +0800, Matthias Goergens wrote:
->=20
-> +++ b/mm/vmscan.c
-> @@ -1118,8 +1118,13 @@ static enum folio_references
-> folio_check_references(struct folio *folio,
-> =C2=A0	int referenced_ptes, referenced_folio;
-> =C2=A0	vma_flags_t vma_flags;
-> =C2=A0
-> -	referenced_ptes =3D folio_referenced(folio, 1, sc-
-> >target_mem_cgroup,
-> -					=C2=A0=C2=A0 &vma_flags);
-> +	/*
-> +	 * Don't wait for a contended rmap lock, to keep the latency
-> down. But
-> +	 * a CPU that splits a huge page may hold the lock of most
-> of the memory
-> +	 * there is to reclaim. When about to give up, wait for it.
-> +	 */
-> +	referenced_ptes =3D folio_referenced(folio, 1, sc->priority >
-> 2,
-> +					=C2=A0=C2=A0 sc->target_mem_cgroup,
-> &vma_flags);
-> =C2=A0
->=20
+Using __must_hold causes clang to check the call sites.
 
-I wonder if that sc->priority > 2 thing should just move
-into a reclaim_can_trylock() helper function?
+julia
 
-Then the big comment can live above the helper function,
-rather than inside folio_check_references().
+---------- Forwarded message ----------
+Date: Sun, 27 Dec 2026 16:35:13 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/net/ovpn/peer.c:536:1-20: ovpn_peer_vpn_addr_conflict4()
+    asserts &ovpn->lock is held but lacks __must_hold(&ovpn->lock) or
+    __must_hold_shared(&ovpn->lock); check prototype
 
-Also, this comment seems oddly specific to the one corner
-case you have observed. Maybe this comment could be a little
-less specific, because this bug might not be huge page
-specific, either.
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Ralf Lici <ralf@mandelbit.com>
+CC: Antonio Quartulli <antonio@openvpn.net>
 
-What if we're looking at filesystem pages that are behind
-a contended mapping->i_mmap_sem?
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+commit: d25e885b31a0f2808d936f95c9a558a8a792669b ovpn: reject duplicate peer VPN addresses
+date:   3 months ago
+:::::: branch date: 3 days ago
+:::::: commit date: 3 months ago
+config: csky-randconfig-r2103-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227162514.5zht02bP-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 16.2.0
 
-The code in __rmap_walk_file() shows that flipping
-the try_lock behavior ends up modifying the behavior
-of that code, too.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: d25e885b31a0 ("ovpn: reject duplicate peer VPN addresses")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261227162514.5zht02bP-lkp@intel.com/
 
-Maybe the comment could be something like this?
+cocci warnings: (new ones prefixed by >>)
+>> drivers/net/ovpn/peer.c:536:1-20: ovpn_peer_vpn_addr_conflict4() asserts &ovpn->lock is held but lacks __must_hold(&ovpn->lock) or __must_hold_shared(&ovpn->lock); check prototype
+>> drivers/net/ovpn/peer.c:565:1-20: ovpn_peer_vpn_addr_conflict6() asserts &ovpn->lock is held but lacks __must_hold(&ovpn->lock) or __must_hold_shared(&ovpn->lock); check prototype
+   drivers/net/ovpn/peer.c:1460:1-20: ovpn_peer_keepalive_work_mp() asserts &ovpn->lock is held but lacks __must_hold(&ovpn->lock) or __must_hold_shared(&ovpn->lock)
+   drivers/net/ovpn/peer.c:1485:1-20: ovpn_peer_keepalive_work_p2p() asserts &ovpn->lock is held but lacks __must_hold(&ovpn->lock) or __must_hold_shared(&ovpn->lock)
+   drivers/net/ovpn/peer.c:151:1-20: ovpn_peer_reset_sockaddr() asserts &peer->lock is held but lacks __must_hold(&peer->lock) or __must_hold_shared(&peer->lock); check prototype
+   drivers/net/ovpn/peer.c:976:1-20: __ovpn_peer_hash_transp_addr() asserts &peer->lock is held but lacks __must_hold(&peer->lock) or __must_hold_shared(&peer->lock)
+   drivers/net/ovpn/peer.c:751:1-20: ovpn_peer_remove() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
+   drivers/net/ovpn/peer.c:975:1-20: __ovpn_peer_hash_transp_addr() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
+   drivers/net/ovpn/peer.c:1025:1-20: ovpn_peer_hash_transp_addr() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock); check prototype
+   drivers/net/ovpn/peer.c:1042:1-20: ovpn_peer_hash_vpn_ip() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock); check prototype
+   drivers/net/ovpn/peer.c:1229:1-20: ovpn_peer_del_mp() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
+   drivers/net/ovpn/peer.c:1257:1-20: ovpn_peer_del_p2p() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
 
-/*
- * In order to reduce reclaim latency, skip contended locks.
- * Only wait for locks when the system gets close to OOM.
- */
-static bool reclaim_can_trylock(struct scan_control *sc)
-{
-	return sc->priority > 2;
-}
+vim +536 drivers/net/ovpn/peer.c
 
-If we want to go one step further, we could also
-rename rwc->try_lock to rwc->skip_contended, and
-the function above to reclaim_skip_contended()
+a3aaef8cd17303 Antonio Quartulli 2025-04-15  515
+d25e885b31a0f2 Ralf Lici         2026-08-28  516  /**
+d25e885b31a0f2 Ralf Lici         2026-08-28  517   * ovpn_peer_vpn_addr_conflict4 - check if the VPN v4 address is already in use
+d25e885b31a0f2 Ralf Lici         2026-08-28  518   * @ovpn: the openvpn instance to search
+d25e885b31a0f2 Ralf Lici         2026-08-28  519   * @peer: peer being added or updated, or NULL
+d25e885b31a0f2 Ralf Lici         2026-08-28  520   * @addr: VPN IPv4 address to check
+d25e885b31a0f2 Ralf Lici         2026-08-28  521   *
+d25e885b31a0f2 Ralf Lici         2026-08-28  522   * Check whether @addr is already assigned to another peer. @peer is ignored
+d25e885b31a0f2 Ralf Lici         2026-08-28  523   * when found, allowing peer updates that keep an existing address.
+d25e885b31a0f2 Ralf Lici         2026-08-28  524   * Unspecified addresses are ignored.
+d25e885b31a0f2 Ralf Lici         2026-08-28  525   *
+d25e885b31a0f2 Ralf Lici         2026-08-28  526   * Note: the caller must hold @ovpn->lock.
+d25e885b31a0f2 Ralf Lici         2026-08-28  527   *
+d25e885b31a0f2 Ralf Lici         2026-08-28  528   * Return: true on conflict, false otherwise.
+d25e885b31a0f2 Ralf Lici         2026-08-28  529   */
+d25e885b31a0f2 Ralf Lici         2026-08-28  530  bool ovpn_peer_vpn_addr_conflict4(struct ovpn_priv *ovpn,
+d25e885b31a0f2 Ralf Lici         2026-08-28  531  				  const struct ovpn_peer *peer,
+d25e885b31a0f2 Ralf Lici         2026-08-28  532  				  const struct in_addr *addr)
+d25e885b31a0f2 Ralf Lici         2026-08-28  533  {
+d25e885b31a0f2 Ralf Lici         2026-08-28  534  	struct ovpn_peer *tmp = NULL;
+d25e885b31a0f2 Ralf Lici         2026-08-28  535
+d25e885b31a0f2 Ralf Lici         2026-08-28 @536  	lockdep_assert_held(&ovpn->lock);
+d25e885b31a0f2 Ralf Lici         2026-08-28  537
+d25e885b31a0f2 Ralf Lici         2026-08-28  538  	/* we don't hash INADDR_ANY, no conflict in that case */
+d25e885b31a0f2 Ralf Lici         2026-08-28  539  	if (addr->s_addr != htonl(INADDR_ANY))
+d25e885b31a0f2 Ralf Lici         2026-08-28  540  		tmp = ovpn_peer_get_by_vpn_addr4(ovpn, addr->s_addr);
+d25e885b31a0f2 Ralf Lici         2026-08-28  541
+d25e885b31a0f2 Ralf Lici         2026-08-28  542  	return tmp && tmp != peer;
+d25e885b31a0f2 Ralf Lici         2026-08-28  543  }
+d25e885b31a0f2 Ralf Lici         2026-08-28  544
+d25e885b31a0f2 Ralf Lici         2026-08-28  545  /**
+d25e885b31a0f2 Ralf Lici         2026-08-28  546   * ovpn_peer_vpn_addr_conflict6 - check if the VPN v6 address is already in use
+d25e885b31a0f2 Ralf Lici         2026-08-28  547   * @ovpn: the openvpn instance to search
+d25e885b31a0f2 Ralf Lici         2026-08-28  548   * @peer: peer being added or updated, or NULL
+d25e885b31a0f2 Ralf Lici         2026-08-28  549   * @addr: VPN IPv6 address to check
+d25e885b31a0f2 Ralf Lici         2026-08-28  550   *
+d25e885b31a0f2 Ralf Lici         2026-08-28  551   * Check whether @addr is already assigned to another peer. @peer is ignored
+d25e885b31a0f2 Ralf Lici         2026-08-28  552   * when found, allowing peer updates that keep an existing address.
+d25e885b31a0f2 Ralf Lici         2026-08-28  553   * Unspecified addresses are ignored.
+d25e885b31a0f2 Ralf Lici         2026-08-28  554   *
+d25e885b31a0f2 Ralf Lici         2026-08-28  555   * Note: the caller must hold @ovpn->lock.
+d25e885b31a0f2 Ralf Lici         2026-08-28  556   *
+d25e885b31a0f2 Ralf Lici         2026-08-28  557   * Return: true on conflict, false otherwise.
+d25e885b31a0f2 Ralf Lici         2026-08-28  558   */
+d25e885b31a0f2 Ralf Lici         2026-08-28  559  bool ovpn_peer_vpn_addr_conflict6(struct ovpn_priv *ovpn,
+d25e885b31a0f2 Ralf Lici         2026-08-28  560  				  const struct ovpn_peer *peer,
+d25e885b31a0f2 Ralf Lici         2026-08-28  561  				  const struct in6_addr *addr)
+d25e885b31a0f2 Ralf Lici         2026-08-28  562  {
+d25e885b31a0f2 Ralf Lici         2026-08-28  563  	struct ovpn_peer *tmp = NULL;
+d25e885b31a0f2 Ralf Lici         2026-08-28  564
+d25e885b31a0f2 Ralf Lici         2026-08-28 @565  	lockdep_assert_held(&ovpn->lock);
+d25e885b31a0f2 Ralf Lici         2026-08-28  566
+d25e885b31a0f2 Ralf Lici         2026-08-28  567  	/* we don't hash ::, no conflict in that case */
+d25e885b31a0f2 Ralf Lici         2026-08-28  568  	if (!ipv6_addr_any(addr))
+d25e885b31a0f2 Ralf Lici         2026-08-28  569  		tmp = ovpn_peer_get_by_vpn_addr6(ovpn, addr);
+d25e885b31a0f2 Ralf Lici         2026-08-28  570
+d25e885b31a0f2 Ralf Lici         2026-08-28  571  	return tmp && tmp != peer;
+d25e885b31a0f2 Ralf Lici         2026-08-28  572  }
+d25e885b31a0f2 Ralf Lici         2026-08-28  573
 
---=20
-All Rights Reversed.
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
