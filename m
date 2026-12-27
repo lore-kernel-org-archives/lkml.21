@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383120;
-	b=paWrQ0X/aLOYpV+nggWN4vpUS0qXOeCVubeQLJXY0JUZf+FLWFccKe5DK5ea3xKvM6hu
-	 TztL8/HhQpImRWtB1cjr/ZhCmwlS3Rnr2jww0hCBpcDahpKkp6s5sHXryW5P6dojX+7pQ
-	 r8cWPAvHfxX+4mk/ngnRWpeFZ1ibwTC9/lhwZKdi4K63PfpXXy3CDqki67MqjQvV5hN80
-	 1KudQSVwtag3C6Vp3tvhdse8sHSYb0JSTivAJQDFgxAZ8fO3HslGXGcehRaOtE/7kKyqu
-	 5SU7dQqbnTAKqCATsfLb/TK07ASohgyWmzRHXCj7WdHDr5MvCKTP9svSZ2i/robJbQg==
+	t=1798383123;
+	b=w5sLUeXyR1ue9DwJxwSosgHoWeylFRizXAHaaqj/lVv/5mofTPzXnmqoaS6wFM+AiihM
+	 upef7MXfX5ajnXzGSrtlDyAzpyA3O8ldmt2s8qp+R+EPo1NnSz5TeDP1Gp/cvhSxez9qK
+	 hpP1K7XPP5el2tW+faFG9opWfiDBnXAL+ti7iDZjtORSXk2hVkptTCQOyVuTsBxRKb3rB
+	 7tTG8GBGurFZKx/6wFJUCPjwgHJD5YuVLr08O1P1INlfDYnkPBB3P/fgVXgv2nw+R1z36
+	 +Tq2uyVXQit1Jnve36H55K3eT/yaMqjGQiXQyfCda+Wv9WUKtCTKbD8Xq+Jf1OCUjhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383123;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mnb9NQRApmg0sBsCryqzFW6hGJMJ5MEwvgASQRaiimQ=;
-	b=V7F/VQ5lEWGCuPWWZdUkIT+nGIzBgGptUhm3FX4AuypKVUn2/plKU17dJe1Q9IEpWmn0
-	 jkckLRHmsI/Oy2j8VHgpKIhskHzjCmxmKQt4p2uNIP+UDUQiAeOw0MadymqAwK68TPtFc
-	 aWlz+cGzxiAMvpEU/QFfB6NH/VVARQQafb11BnZ/PLI8nmrjNf85MD95aHvuC+2GOmCYk
-	 snnKJrzPZuuOPX4G3u5MxJDUm1tt7qxCK8QDxZx55oysW1Ocs3+gqeXVqpGfrzCKjz4N9
-	 H0aBGrO28oAtIlofrJUS4kCL5qlCxkgGKxx2uNsIvnuhUHHwnVILgCw0I1h/o3cq3Tw==
+	bh=SnukBoyoiFKE3YGTBIzvNZj4e1f/ISFh+wT8yQZMQJc=;
+	b=5aZd4iWVv6ZZWK81PgyynUCBKAmoloO/9BFE2sQPubBZgkZP2nIW3TLN77VH0fz33oFv
+	 iG9Sw6VI7eKEQPiOauHjiSmQK/KStyMJhfKVdVKTadNTtHiUVqgCAN8EtJIcm45QNagUg
+	 xFuGoGiU/6QjdK7M7+u0sdPJxvZSeJMRuHZArD9WFK4C35ew8sl11yahwfSOMuUrtM/sh
+	 nvOYdJ+rpQlXF80R7IfCEuDEVu0+0ajtk3MhCZKerQIg8HrYUSTj/4BmJhos8zT/UqxFu
+	 A7xFw3L8rp/VWxSNg50PGAi0RHNkifEnDrdzKiCN/YJnsa56cgN8/ws+WP3SUCiyK4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UFC3izyQ;
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A6g7CLTK;
+	arc=none smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE2C6606A337
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:51:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE2C6606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10E4606A32A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:52:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E10E4606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UFC3izyQ
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-924a08243a5so30424646d6.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:51:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A6g7CLTK
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-9248b332c86so44701506d6.2
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:52:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798383119; x=1798987919; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798383122; x=1798987922; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mnb9NQRApmg0sBsCryqzFW6hGJMJ5MEwvgASQRaiimQ=;
-        b=UFC3izyQsGZ6vxM5q67UThe+ruoeyL6hQSAwXhA4QbabI6DyyUq6AkQA99gJYwoZLL
-         D15+d6RTTDtaJJvuXUnXXn6iE1jTIDo37wuu+fHpqrrf7wqs8W/1DlGPxFdQ9e0ppa8D
-         WoU1h8S0pn7B2L9NGtilRZhokKK7hEGBiQ2lMN6Z8tT4Sa6K5ZfugpOXEgkObJgTJEgQ
-         nggHWjGfU7JbJjOnXaAD48gGJqYaxjJvhwviWEtbj9SPM8FUWyBBc1MmBNlxp0jUDpwO
-         aapYxX+LOO6gf6lAPZjl2gmChyq5LVNYQCplnBuLDhBXA1qSBPQCVhWaJW/cvM63h6j+
-         t+mA==
+        bh=SnukBoyoiFKE3YGTBIzvNZj4e1f/ISFh+wT8yQZMQJc=;
+        b=A6g7CLTKMl1qzfWdl9u2fVRUSTK1rLpv5ybMDixEfbG1QOI7Np/HpoR6gwFRNqMCTo
+         AWiY4OdDMLJCuMPEvhZglP8RzJUm2a/6lOorxMFkmG46FOntrfr+1tG7bximQdjr03sw
+         TXJzPJGql+hbrLyM0bRZu0Limg89nh+s2j4mIM70NNbv6e4CehO8n5Y4r2oBPXJpB6XS
+         FgXV6CQSpoTQHVGrBewJ2xmZtmaDe6PlkrsxG4muB08HQzLeFwX+MQO1lrmYPGcFTVUz
+         zizMQCXj5DkJwtz4wEjVG4Vfn1wN0NGKQnN4vNIwz6pcA1c2rUJQ82QWYyha3Ea1lxZe
+         HICA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798383119; x=1798987919;
+        d=1e100.net; s=20260707; t=1798383122; x=1798987922;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mnb9NQRApmg0sBsCryqzFW6hGJMJ5MEwvgASQRaiimQ=;
-        b=ia3azwsX78bGAyE9gWWFBoPZtElZQz4ekCM8e9ORT106g1NOr3oODiuWTsfmsfflBE
-         4aUN/A+G1525w8tfg8lNdjB8MfbTSrjY+gpmqXK+KeUJxQkJ9RynRal5iIJR4GnyyF8r
-         CGbJWnoGXlEi9WcasltDcazKLWC0NORDWidvN/VGJ7JkLmdymXHthIihsBgIBlQ6Cefq
-         U9rf7uqfohS44+Wlk3oi4VViR14RvOxcmQP4CY5gYe5+H42O4AlyCEtV54kiO1R1cFhz
-         ewkXYHqts7ZJGS+nO2z1OAUIo5zwFnMev0hU6xamRVkiFRYzwHVhAoJ6GxqcTZs+s3ab
-         WYwQ==
-X-Forwarded-Encrypted: i=1; AL+hErG3ATXMbsGGkqg9qKIdeHhmYqfkGVn10hecjPE2Oz97biS1xVTA+TbBaHlpLnA+oczrUELp4S6lXI5JeZw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGujOpQDyKWnLl1NwTl5bsCEUrlZm8Kzir74G7/tHpSLUyFvv0S
-	Tuuc1Tn6GVSOqaTNnmXYFSpKkBJNE0Zw2khrgQRKFaShd7+1wQEmW2V5
-X-Gm-Gg: AZFdTZcECUM1PIElW5ho79iHfcU8t1/vddAWWYiZudGNPDToT4ee/pCGdBC+2Z1zZXG
-	iqLX+GXJYEORApFpETi8xeEM0FlwA6My6IjOspnfolRZr3fJxBfkd8Rv1EPTT9n9I50L0DnTB78
-	23iRCL9fO3KHXkxif27hIWkeTGpZx4SEqxlSyeT/ivJEP7Q+0upDC1CNZ4WdAxoHYUoABtJb4UY
-	QWmS41obmyxGV7rsjzK9oFWaFpeEzwVawmL6b6IZIzptjMFytk3AoZhufGxuWCWDUQIe3STbwv7
-	VlDpoT7ezP54QVwm2Vi0La2iqR52o9tybjZs+AAhD9KZocTfNh6PttuBdIyf/+mtQHtIz+sgBTz
-	y8/8kDto0+65ndAbK8tZp2675Q1lBGHHjJzmOADAOb0VamgTNiJTr3lBegS4anDAeJLZfhNQbxe
-	Dr1wLgl16m66fnXezqiJlhAgQBrePevmNi6UVW/aolZBjhnHY+JIffgkEjIoK7sx5Bg5WeMR4zR
-	F9kzXyO3EEiRgzpMVAbSnOIhV2zxE3gieE3cDPmjDTQdXnEnllK0YmrKCDsAC8oKav9yUIBMU3l
-	TmEH0EgwyF7uZeUDaO/uWIANHNWAG7KSO8gQaQwkF7MK1BKfRTLKstMdmDyCbTffOKD1mNGf1lg
-	0YApYgtmGw7zZbAbfRi+kCcKAwgrlwRDMp2ijy9Y3/+gs89sFqeQ=
-X-Received: by 2002:a05:6214:628c:b0:926:4709:48cf with SMTP id 6a1803df08f44-92647094ad9mr191961686d6.29.1798383118659;
-        Sun, 27 Dec 2026 06:51:58 -0800 (PST)
+        bh=SnukBoyoiFKE3YGTBIzvNZj4e1f/ISFh+wT8yQZMQJc=;
+        b=C6DcVXsgXTR8DWac3wFnvGk5sdherl7kFgmg1oMVEbiHKnV/NhFQG+64tDNlgDUh2I
+         sBo5kfPpwqhIjfXI8Us8/zuz38qt4XrU1tvOXVKhQpDWu9Dx6HiY4T1DRO4zuG1CqskI
+         dwcv3J2CDE5BcCh4xRyPyvbL9MEy48CACEOS9Go0+h44BEUZdLs+UlCQVYJco1l7HSP3
+         QoEM9Wd//a6pDsMLBG4vGeHZZkUZiGhyhRp6aI0Z+u9vzVssUKAAHNMcAGNbrbDSr/nX
+         Nh4hYaMBdPz6Er2j8ySORyCvxgmPpfgNKDCwIb6wgROfHilKpW32KLCvlHZ6wXyez0qe
+         FbKQ==
+X-Forwarded-Encrypted: i=1; AL+hErHui9E0/wPEGqsQhvmO0levCAHD91Xl8oEq7iMPRJlheEt76CxGgEHcQtwtLh053D/mdPxxZVEm2k1F1F8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1kD2NhgwUQrLoB5cicohhoAgeM0bE2h8gyXyUJsWyVek4c5/8
+	3dRZepHu5lzwlfG85w5HVLDZtFJAFtJ0FCJWt80mV1m3FcKFsmRHlq7ce8SsSWIg18Xp8A==
+X-Gm-Gg: AZFdTZfED5L7nE5fi3285VZU5O7buTyfLBJwF1Tb5cX96BAgMqiNo5xFO28PXegv02H
+	kc0VRzqRt/3wG/J0GHGhoQGEQ+WKusSR8RoqkFQvOVcUV7CW0psJUlRCl1pw/xa04z7OtVA62Up
+	kHY47fds2FMwznNBCTmm8DxB2MrL0moP/Kp5uoIDfYu/NnuCreOVNxPkg3apFq7Q2RGdjFk7jMX
+	HMepEY/FWklCMJzJvBv0/S9u/7Ey5J+Bg5MceZe4Iz9H0/yHWryY6+uZxy8od5ySoq4w/CeJ4NN
+	chM6RnuG2CR8PuQil3LoNuDW79G1YjGuIZ91JPNUhfg0rn1HsjXsRZ7OthXK4q0n/GKbS2kRStA
+	7YNZ38TuQQ6gsJIPlz9W8VIc8x494pojQW5IXQb8y/EsZdjbybHmV1Rf2ce/FWk+bjL4NP5yzkp
+	K3MtLPRAyK4CP0avxyQE02PlwKZ3QCxGAuzQxINdP10OomlQ2FGXlC9OdTxzIVAS9qcu9a1cTMt
+	2MnDfn7flpRhkWPkXbDjpuAYcZkSgIfXi7jJjwijUG6HUhDvacU6uls1VqtFhJGgAJcFX068FLW
+	pSh6QeRuayPV5MQ+5MovyWOGW6bmAPKHwVPzAjf83t0Cqa6ikCB12v9Ss+lNuEJZ2bgh7fn5lZQ
+	JF3ghRqXo6gSimp5jgleuHtkrsVeAXuda4YQHt7LnH3Ga1/8egV4=
+X-Received: by 2002:a05:6214:1c4e:b0:924:98f4:da53 with SMTP id 6a1803df08f44-9249fb6d80emr322075856d6.2.1798383122004;
+        Sun, 27 Dec 2026 06:52:02 -0800 (PST)
 Received: from localhost.localdomain ([2600:4040:203c:a500:1016:a66c:3ddd:3b5])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247ca269d3sm199071306d6.19.2026.12.27.06.51.57
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247ca269d3sm199071306d6.19.2026.12.27.06.52.01
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 06:51:58 -0800 (PST)
+        Sun, 27 Dec 2026 06:52:01 -0800 (PST)
 From: Pengfei Zhang <zhangfeionline@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Saravana Kannan <saravanak@kernel.org>
 Cc: devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	zhangpengfei16@xiaomi.com
-Subject: [PATCH 2/6] of: Fix NULL pointer dereference after a failed safe_name()
-Date: Sun, 27 Dec 2026 09:51:51 -0500
-Message-ID: <20261227145155.70808-3-zhangfeionline@gmail.com>
+Subject: [PATCH 5/6] of: unittest: Do not add the files of __symbols__ properties twice
+Date: Sun, 27 Dec 2026 09:51:54 -0500
+Message-ID: <20261227145155.70808-6-zhangfeionline@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261227145155.70808-1-zhangfeionline@gmail.com>
 References: <20261227145155.70808-1-zhangfeionline@gmail.com>
@@ -102,77 +102,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-safe_name() returns NULL when it cannot allocate the name of the sysfs
-file of a property. __of_add_property_sysfs() does not check that. The
-file is not created then, but the property is added to the node and
-keeps NULL as the name of its file. When the property is updated or
-removed, or the node is detached, the NULL name is passed on to kernfs:
+of_unittest_overlay_high_level() calls __of_add_property() and then
+__of_add_property_sysfs() for each property that it copies to
+__symbols__. Since commit fab610be30db ("of: Refactor node and property
+manipulation function locking") __of_add_property() adds the sysfs file
+itself. The second call finds the name taken and creates a second file
+for the same property:
 
-  WARNING: drivers/of/kobj.c:86 at __of_add_property_sysfs+0x214/0x2bc
-  ...
-  Unable to handle kernel paging request at virtual address dfff800000000000
-  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-  ...
-   kernfs_name_hash+0x24/0x128 (P)
-   kernfs_find_ns+0xd4/0x3c0
-   kernfs_remove_by_name_ns+0x58/0xe0
-   sysfs_remove_bin_file+0x54/0x88
-   __of_update_property_sysfs+0x58/0xb8
-   __of_update_property+0x1c8/0x308
-   of_update_property+0xb4/0x128
+  Duplicate name in __symbols__, renamed to "hvac_1#1"
 
-This was seen on v7.4 on arm64 with failslab failing the allocation in
-safe_name() while a test module added a property, and the module
-updating the property afterwards.
+It also overwrites the pointer to the name of the first file, which is
+never freed. kmemleak reports 8 such names after the unittest.
 
-safe_name() itself has the same problem when the name is taken: if the
-kasprintf() of the next name to try fails, the loop passes NULL to
-sysfs_get_dirent().
+Remove the second call.
 
-Return -ENOMEM from __of_add_property_sysfs() when there is no name, do
-not try to remove a file without a name, and leave the loop in
-safe_name() when kasprintf() fails.
-
-Fixes: 75b57ecf9d1d ("of: Make device nodes kobjects so they show up in sysfs")
-Fixes: d9fc88072332 ("of: fix memory leak related to safe_name()")
+Fixes: fab610be30db ("of: Refactor node and property manipulation function locking")
 Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
 ---
- drivers/of/kobj.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/of/unittest.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/drivers/of/kobj.c b/drivers/of/kobj.c
-index 0eec394e0..a7386ddd3 100644
---- a/drivers/of/kobj.c
-+++ b/drivers/of/kobj.c
-@@ -52,6 +52,8 @@ static const char *safe_name(const struct kobject *kobj, const char *orig_name)
- 		if (name != orig_name)
- 			kfree(name);
- 		name = kasprintf(GFP_KERNEL, "%s#%i", orig_name, ++i);
-+		if (!name)
-+			return NULL;
+diff --git a/drivers/of/unittest.c b/drivers/of/unittest.c
+index 3435c02db..b552a95fd 100644
+--- a/drivers/of/unittest.c
++++ b/drivers/of/unittest.c
+@@ -4190,11 +4190,6 @@ static __init void of_unittest_overlay_high_level(void)
+ 					 prop->name);
+ 				goto err_unlock;
+ 			}
+-			if (__of_add_property_sysfs(of_symbols, new_prop)) {
+-				unittest(0, "unable to add property '%s' in overlay_base node __symbols__ to sysfs",
+-					 prop->name);
+-				goto err_unlock;
+-			}
+ 		}
  	}
  
- 	if (name == orig_name) {
-@@ -78,6 +80,8 @@ int __of_add_property_sysfs(struct device_node *np, struct property *pp)
- 
- 	sysfs_bin_attr_init(&pp->attr);
- 	pp->attr.attr.name = safe_name(&np->kobj, pp->name);
-+	if (!pp->attr.attr.name)
-+		return -ENOMEM;
- 	pp->attr.attr.mode = secure ? 0400 : 0444;
- 	pp->attr.size = secure ? 0 : pp->length;
- 	pp->attr.read = of_node_property_read;
-@@ -92,6 +96,10 @@ void __of_sysfs_remove_bin_file(struct device_node *np, const struct property *p
- 	if (!IS_ENABLED(CONFIG_SYSFS))
- 		return;
- 
-+	/* safe_name() failed, there is no file */
-+	if (!prop->attr.attr.name)
-+		return;
-+
- 	sysfs_remove_bin_file(&np->kobj, &prop->attr);
- 	kfree(prop->attr.attr.name);
- }
 -- 
 2.47.3
 
