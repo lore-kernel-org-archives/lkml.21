@@ -1,103 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798363734;
-	b=XMzqxi/tv/CLhQxFk2ibsUaekiZDJ2m3Y0Qjq3Mug76nM5OhmafmnzFdsM+M+cubLwoW
-	 kHWbBKgDZbjIAOq0FdKEy87/Jk+hvjWjdInkWkurjpMWOSw1Ddr8fBvluPe/obuvCIH8b
-	 efd6QaeLk28V4zDEOxPy9WaPXTIWbWoJksi/IwOvzCyRlAWIy1IFaC7O6v1uLPxF0yEB7
-	 ecsq2+/sfgpZFp/J2+skAdSRh+plCYzmLgE88P1/dVTYbhV4X/hvV/Fya2Gtiu4/YUwEi
-	 twoDechpNciBG7GESHNiyX5C9axqGFE3vKbd4WSE85Qinj6eRlZVQAd8dVahWFSgg6g==
+	t=1798363872;
+	b=DOAypgPFfLrwZFex2Q6vAe4aSgMrHN7g4M+xZmF8uuZ1kmE8OLDuFJ04/bo2NLWwjvTv
+	 1dsBZ8+Kgwmo8FnMIs8NiCXBn2uCu9npQzG7Q9RTEFSkciKNlVGnN1aih5GbB5e4OBZVA
+	 GJ64IVpZSV2pMuLTMWGFsUsCvyuK5wVRKthEK3o2pumV2qb+aF527Qot0O7tsx49ffCiF
+	 QEqzzjqaTuuXSNxVMuqUp99C+wtKB3L3JYEyqtCkkCw2dh+1atK3OLW9UUW+tk+DrxlSO
+	 QtWzud9kqkIHXWUeHcVdcCgnFQZ0S1IleJ4jqLjvRahVoWG60wG3PhZlTKzZRkUTuFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798363734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798363872;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZQhyLxZHHjMZWQWmh1PDkbNX6kvTggUwICh9UEyC+/0=;
-	b=D9nQtggw+01/MpDv1Wp2bxx4trXlKfmGQXx6A/BXISlqNZapuTbuH9kMCAA99lq+xVTM
-	 zJGZ8Kyiim623nv3ogLNvXxslXojp469GNZ7bIt76E/f0VavvbXdmE5Xjvhcixg8UVh9x
-	 5O3kcp/a7VWpa79pLujFomvyMYnSxeTzGlBUDyXd2C9lKrzd2dv8kNJr8yMF4MN2WICyE
-	 M5+OBlLQvFgt8lDePatGgDtdDmzSfWuHleHj3ZJaKsNwmLtKwEuZDhLQWE/5KfUWYBMur
-	 y3353GAlLH8ruvivUP8dTQEhTgL4mxR34hL2fDT0wpQab9UqP3UHibppYzoerXhlNkg==
+	bh=RmbmxhB87Q9YPe0bg2+pOjwpNZZz5XOzARAeuCXefTk=;
+	b=f0t3ONY1ZynvrLG+WBIcYyrbaZLJJ2baWuONgl3akXY8Ex+AA5O5rp+/gnwVQEKHPiQe
+	 VN7q7pnxqMXkbC6VHyzNhDQXEYfGDfeR+6rRkZRxEH1SUAwa0SDn8+63t+iNwC2XY6Dln
+	 B24fBHgHSTyqxxFrYyBBrTJW7+snouwlCsJL2tfnLAfVtsXGMHTGKLEZVz1oTXXi7f6w8
+	 MN9zs4dS4WDBeZI7SFASrBWIBqiC/C+Z87C5M+qPuuVZCNHGQxsCFtK84rVC0fO86HTMf
+	 Z+FVG4g3ebzCivH7fvA808BXd0cTZtAJpW2hQma/B8OTwssOawNezZ9EHq5snqOB4Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UIBMdMU4;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=edM9m5sz;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EB6606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:28:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0EB6606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 118A6606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:31:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 118A6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UIBMdMU4
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-15ea896ddc8so5280454c88.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 01:28:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=edM9m5sz
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f715bcb8fcso26743775ad.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 01:31:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798363733; x=1798968533; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZQhyLxZHHjMZWQWmh1PDkbNX6kvTggUwICh9UEyC+/0=;
-        b=UIBMdMU4TiN7etcyJL0Yb2/4ZvNGrlrkfsJGz63yBAtwRTpNdD63PkqdeRG4Yn30NN
-         SHqrETitpTxAtFaRTNJ+OlKwBhYEYeKdcyKmmoW4CUrOW69C3Kz6TQVt+5CVT9Wwq2+H
-         tXskkdmSlOiTSKsqPOPZFFm8ZfsEb8sntsmk2Tn7UbrG1wOpAg1bZhAkkSIlVGnHZYNC
-         QrUCDR0yaRryjk7iWjOsD0NX7X/w0z0ywJejuHmGjsbFTNCamLs382vBJPB9AtsEu7Iy
-         2VgmlXgWv6sSb95gon3X0mIS0y8m8GPSvawy6MNsR+TfqtYeEvxeqHNaeor27EvvFHS3
-         ydJQ==
+        d=gmail.com; s=20260707; t=1798363871; x=1798968671; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RmbmxhB87Q9YPe0bg2+pOjwpNZZz5XOzARAeuCXefTk=;
+        b=edM9m5szTFE0S1OniV3vrKbkxSnWmgNzR0TO5Du/8onSFLrV0io9c0GTZ7r/9ygiEl
+         GP1Bb1bsJzsVLeavUOGDLUetc1cYIQ3DT/xnv4GpsnHcwJwwrp05bWUTFDu9VvNmZjNq
+         kHA7R/B51q3Wtdv2i8gyENR2GlcDThIYBUWxPZVuClLiHRDqenxPclrWdR9QnN/f2+G3
+         VHHuD2NDUKV0EsqtQhgYftNXNaloK5M8SR++E7MQqZoZ8dtuR5cqtrL37bU229jkAlrS
+         hfuZXKipCmeuayaiQ41oXP0c7SNQB3+75ffw3jTzvm5Iqk3y1ADRZss40xFBNHxvrRIS
+         aFaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798363733; x=1798968533;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZQhyLxZHHjMZWQWmh1PDkbNX6kvTggUwICh9UEyC+/0=;
-        b=LBJe8BfE69zj6I3IslRb/jM3VbG7anFVaI9gPTTtEmLBBa0QiATByk/WE2b0sM6k2+
-         HJS2a0m3n016jLMmOMX/zsNOUojm4msiKRvvaASg5KDBjEP84edKeJprsrXDP84ARmIo
-         l7XaJkRFBcL3yPwI1x7lZNUz1/ryTRhsFYWBz0yBtS59Vf3xNamR0yBBjNCIqVrrJ4Ee
-         N8a1dVbP6eN4YSn345pJNlHxOVRV+RMPh4AhhgQsk4tuFps8EmHFUIBU0w8MSgCZiDKy
-         G4hJyutlXBLnZ1ujKPzXttjdS6Yob+Yeg9tvXfzi5gbYSW8TLOxv9qguRWi81Eb+SKzH
-         Fn4A==
-X-Forwarded-Encrypted: i=1; AL+hErFqm43zG1hFJoeY5ncznPmv57p8cJXG5Kr+dC/rmlUWXovMYR5feIcrtmVVOc1SQ1yqcvOMjtdg/KM0ODY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uERsP7G/yAfNkqpvKdY+6JzNDJJs9viOP7QKey7O5QhYzDmcm15
-	AdYDPynKCwHlILr5F+kKjt8kEG43pxWKfjm9HIfOCJNFdqYiF6/PECmP
-X-Gm-Gg: AZFdTZeajWTyJOfZshc+sSmMhqy6mg8+nYoKkctbhzExJxNxE8bzVmV6WtrWVQ+Tj6I
-	8vT09fAtls7YF7J5tkpo0XyMzxNr3BlulEdtgQjMxFehBVElf3oF6EdVyzwD1tXE78Yd5b+3drk
-	YqJv1LiObr1EBUSZ4OR7eUvdfk0KkLonpH41gdxx3zA6lfNoyzgGdp9JDf31gSoCGkMyZLVe9zB
-	oDtDlay65QkWp/LRBD2a/lNMqVcJDc8BS8Zu0FH1u6r28kVRPZpAkmj98N5N+inydMXAtSL4BaB
-	aHxQHiFt9J5eFdTgEPiZJmfH9GDmGldsi7pGSuRr7JeZlEzYiOhh64HLH5yIPDAd2rON47luORn
-	kp/RsFU5kvge+SsIocYB5tfEDhQQLKHwHH47Oqub8hOERDXilAdxkMvIKo/Prxxq0LiAndRVl8I
-	uxGe4jHnvpRdFm7ah7UJUEEe351VDSt1zH+IqK/h4sS/QJXx8vD/KLe8r5C5Dif6VMaaa5kmneW
-	GRF24Zl+Ofh1dcI+SABfiTQ1JO5I8RUUjGbw7JJa5ohqK4bAXRq9Yh67QYmyahxbV1zuYhSZXGr
-	F1YMGVKD9H/Xs5redIuXjfM229Se5JWkxb5IjBsNabzFlkTcgpBiXBIPjtddwR3FwfqlteXjcno
-	7xz6BtQPK3tFsPoLivpYcIphQVNrkEBeh9s6I8ZBakau7
-X-Received: by 2002:a05:7300:6d95:b0:38a:45de:f6e0 with SMTP id 5a478bee46e88-38b18231d6bmr23574035eec.6.1798363732543;
-        Sun, 27 Dec 2026 01:28:52 -0800 (PST)
-Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d065532a6sm41851943eec.25.2026.12.27.01.28.48
+        d=1e100.net; s=20260707; t=1798363871; x=1798968671;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RmbmxhB87Q9YPe0bg2+pOjwpNZZz5XOzARAeuCXefTk=;
+        b=WTVBsPW8Gshj+UDNEeDn+kFApopwGybNCn6h/Vcgmi/cop3k45BXLO/1fURkRDyQT4
+         3HvEU1t387etxuQpPcUtyzlXw0kc0T7UbEJzJzKR/gf4NSZJL7rJR4g3euk8Ilclg8FF
+         lBqEXkuoiYjhiorV6iNOBlM7qTFoZANQ2jL8L+pI1B5KCVvfCJl0sDJl4DxQH4ZN3KP1
+         wTppjEXjx3FY/wnD3MKo+SE+lsOjd0H7xijhwVgzClLaQsWGdgFJnknj90bwR/TBGcR7
+         aet+1YCjQ46YST3MHRFmb067iQUy3wL6SJ5BP1892E+frQC+nr2qF3Fhjr46Kpw79qtU
+         b5CQ==
+X-Forwarded-Encrypted: i=1; AL+hErHE5tcm80VK1yRCEhVmZoJorF/HskjClDklH+YbvlmbNMvCBNgoTDPfY/M2z60k1XSyHuNqB0w2oOz9dYs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHoOx/tUVQdibS/DUxlBu4ja1qra54UP8gArEQj9bouaLYDaf7W
+	bflQDDDxIowbzPvgt2NzImcntv4DfDhVFzPMQ5UIGVoQjRE2PVLqVjY0
+X-Gm-Gg: AZFdTZfjdMnddGIDGqPYwd4y8d8Vtg+r3SusSmmeeER1TqbOKccON+Y1LBfIKayysEH
+	YcTohAKh/1GODELZ3IJK/SUtqxXpkNkvFDzFAS/VmKji9dx8NBS+NMx1Xx68ZZZQEpeteDPh7E+
+	PGfg5lrypT6tIWt8ElCqER36vhn+yIDtye6TNFFQr5Y7nIxTJ7XWRXOFgJ0G0aq3ifpZV0LXG1/
+	VxI8+zhM5bxkD4Jis3k4ywtWkq4DHehbjfOvvTYckDHvcNAP+co8/T61/Fc8OSrST5+MFcB99iN
+	wo5RCe1YrVR4sTPKEo5J0eeN/IIxCT9vdHSsMJTmZws8zoFODo+yS/fwSOcU6S0264KTRHEq8Lv
+	ulVjbEiNkEJACVX8ukWiHNTjkQSOX3DY90WiiP9H1ScuArrowNkPwHdzD/VMWDuV22j/SIPN8Nm
+	6K93XL2XiqXGdZFLV0LAsS4MlQjAgfCFBMP6Kqi3TJA1iK2eEaOVg+ylz0Mi+glrQRn8pQRNOaP
+	OwlS+hzSiLH2TWdPq3/7nEd0FQpOKYOYZV2C0+NPx8J7wLLudsFDQTVS6LCrvsEH1RAmF/qK9/D
+	TgRWahkDMagteC6rlqOBmkBzH4Xt4In9LgpopQxrEI/PtZd5VWa8PcijVg==
+X-Received: by 2002:a17:90b:3f46:b0:3bc:876c:900d with SMTP id 98e67ed59e1d1-3bc876c909cmr254117a91.52.1798363871085;
+        Sun, 27 Dec 2026 01:31:11 -0800 (PST)
+Received: from [192.168.1.199] ([129.225.209.75])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm40780202a91.16.2026.12.27.01.31.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 01:28:52 -0800 (PST)
-From: Weiming Shi <bestswngs@gmail.com>
-To: Daniel Borkmann <daniel@iogearbox.net>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: bpf@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Xiang Mei <xmei5@asu.edu>,
-	Weiming Shi <bestswngs@gmail.com>,
-	stable@vger.kernel.org,
-	co+388b6aaeaf83499b@bugs.sh
-Subject: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netlink policy
-Date: Sun, 27 Dec 2026 01:28:28 -0800
-Message-ID: <20261227092827.19088-2-bestswngs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Sun, 27 Dec 2026 01:31:10 -0800 (PST)
+From: Taiqi Ding <yinshibai114@gmail.com>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, syzbot+67f1c9765dc89db0c95a@syzkaller.appspotmail.com
+Subject: [PATCH] wifi: cfg80211: handle NULL netdev in NETDEV_ASSIGN
+ tracepoint
+Date: Sun, 27 Dec 2026 17:30:56 +0800
+Message-ID: <179836385615.17524.3116646410491516630@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,85 +94,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM accept any u16 value up to
-U16_MAX and store it directly in dev->needed_headroom and
-dev->needed_tailroom. An unbounded tailroom forces up to 64 KiB of
-tailroom reservation on every locally generated skb, and when
-LL_RESERVED_SPACE(dev) exceeds U16_MAX (for example with
-IFLA_NETKIT_HEADROOM = 65535 under userns CAP_NET_ADMIN),
-skb_reset_network_header() truncates the 16-bit skb->network_header
-offset and leaves skb_network_offset(skb) negative (-65536). In
-neigh_resolve_output(), __skb_pull() converts that to 0xffff0000 and
-moves skb->data ~4 GiB past skb->head before dev_hard_header() writes
-the link-layer header out of bounds:
+Commit 9c4f83092775 ("wifi: cfg80211: pass net_device to
+.set_monitor_channel") added a net_device parameter and NETDEV_ASSIGN
+to TRACE_EVENT(rdev_set_monitor_channel).
 
-  BUG: unable to handle page fault for address: ffffed1040930001
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:eth_header (net/ethernet/eth.c:86)
-  Call Trace:
-   neigh_resolve_output (net/core/neighbour.c:1632)
-   ip_finish_output2 (include/net/neighbour.h:554 net/ipv4/ip_output.c:236)
-   ip_output (include/linux/netfilter.h:314 net/ipv4/ip_output.c:437)
-   ip_send_skb (include/net/dst.h:471 net/ipv4/ip_output.c:131 net/ipv4/ip_output.c:1536)
-   udp_send_skb (net/ipv4/udp.c:1212)
-   udp_sendmsg (net/ipv4/udp.c:1494)
-   __sys_sendto (net/socket.c:798 net/socket.c:816 net/socket.c:2281)
-   __x64_sys_sendto (net/socket.c:2288 net/socket.c:2284)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-  Kernel panic - not syncing: Fatal exception
+However, nl80211_set_wiphy() calls __nl80211_set_channel() with a NULL
+net_device when configuring a monitor channel by wiphy index only,
+leading to cfg80211_set_monitor_channel() invoking
+trace_rdev_set_monitor_channel() with netdev == NULL. NETDEV_ASSIGN
+unconditionally dereferences netdev->name and netdev->ifindex, causing
+a NULL-pointer dereference whenever the tracepoint is enabled.
 
-Cap IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM at 1024 bytes via
-NLA_POLICY_MAX() in netkit_policy, leaving ample room for tunnel and
-encryption encapsulation while rejecting excessive reservations at
-device creation. Found with LLM-assisted review, reproduced on an
-unmodified kernel in QEMU, and tested against netkit headroom/tailroom
-reproducers and tools/testing/selftests/net selftests.
+Guard NETDEV_ASSIGN with !IS_ERR_OR_NULL(netdev), matching WDEV_ASSIGN,
+and clear name and ifindex otherwise.
 
-Fixes: b9ed315d3c4c ("netkit: Allow for configuring needed_{head,tail}room")
-Cc: stable@vger.kernel.org
-Suggested-by: Ido Schimmel <idosch@nvidia.com>
-Reported-by: <co+388b6aaeaf83499b@bugs.sh>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Fixes: 9c4f83092775 ("wifi: cfg80211: pass net_device to .set_monitor_channel")
+Reported-by: syzbot+67f1c9765dc89db0c95a@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/05ddf2a3-695e-4a13-8959-83ef0e0502b4@mail.kernel.org/T/
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
 ---
-v2:
-  - Limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netkit_policy instead of adding
-    skb_network_offset() checks in neighbour output (Ido Schimmel, Sashiko)
-  - Update Fixes tag to commit b9ed315d3c4c
-v1: https://lore.kernel.org/netdev/20261220132659.75794-4-bestswngs@gmail.com/
+AI assistance: Antigravity/Gemini assisted with root-cause analysis,
+reproducing the NULL-pointer dereference in QEMU x86_64 with
+mac80211_hwsim and tracefs enabled using the syzbot C reproducer,
+writing the fix and changelog, and verifying the patch before and
+after the change.
 
- drivers/net/netkit.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ net/wireless/trace.h | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-index 0753c0b531c6..edc07d646e1e 100644
---- a/drivers/net/netkit.c
-+++ b/drivers/net/netkit.c
-@@ -25,6 +25,9 @@
- #define NETKIT_NUM_RX_QUEUES_REAL 1
- #define NETKIT_NUM_TX_QUEUES_REAL 1
+diff --git a/net/wireless/trace.h b/net/wireless/trace.h
+index 31000ffeb..46b838246 100644
+--- a/net/wireless/trace.h
++++ b/net/wireless/trace.h
+@@ -39,10 +39,15 @@
  
-+#define NETKIT_HEADROOM_MAX       1024
-+#define NETKIT_TAILROOM_MAX       1024
-+
- struct netkit {
- 	__cacheline_group_begin(netkit_fastpath);
- 	struct net_device __rcu *peer;
-@@ -1254,8 +1257,8 @@ static const struct nla_policy netkit_policy[IFLA_NETKIT_MAX + 1] = {
- 	[IFLA_NETKIT_MODE]		= NLA_POLICY_MAX(NLA_U32, NETKIT_L3),
- 	[IFLA_NETKIT_POLICY]		= { .type = NLA_U32 },
- 	[IFLA_NETKIT_PEER_POLICY]	= { .type = NLA_U32 },
--	[IFLA_NETKIT_HEADROOM]		= { .type = NLA_U16 },
--	[IFLA_NETKIT_TAILROOM]		= { .type = NLA_U16 },
-+	[IFLA_NETKIT_HEADROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_HEADROOM_MAX),
-+	[IFLA_NETKIT_TAILROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_TAILROOM_MAX),
- 	[IFLA_NETKIT_SCRUB]		= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
- 	[IFLA_NETKIT_PEER_SCRUB]	= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
- 	[IFLA_NETKIT_PAIRING]		= NLA_POLICY_MAX(NLA_U32, NETKIT_DEVICE_SINGLE),
+ #define NETDEV_ENTRY	__array(char, name, IFNAMSIZ) \
+ 			__field(int, ifindex)
+-#define NETDEV_ASSIGN					       \
+-	do {						       \
+-		memcpy(__entry->name, netdev->name, IFNAMSIZ); \
+-		(__entry->ifindex) = (netdev->ifindex);	       \
++#define NETDEV_ASSIGN						\
++	do {							\
++		if (!IS_ERR_OR_NULL(netdev)) {			\
++			memcpy(__entry->name, netdev->name, IFNAMSIZ); \
++			(__entry->ifindex) = (netdev->ifindex);	\
++		} else {					\
++			memset(__entry->name, 0, IFNAMSIZ);	\
++			(__entry->ifindex) = 0;			\
++		}						\
+ 	} while (0)
+ #define NETDEV_PR_FMT	"netdev:%s(%d)"
+ #define NETDEV_PR_ARG	__entry->name, __entry->ifindex
 
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
-2.56.1
+2.47.3
 
