@@ -1,49 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798355428;
-	b=iMiVZwy2wCXONGJo5SGuEbroeJv1kK9o0aOOa/15lgDAkgbRYmKwjfqCIDEUeReGyTsJ
-	 KJL39j+gB9KUF6v55mMxDJLyWPQPK3VdVkwCJg9HcNQBYbj3LwvZ35A+6WW+BTEXXw6S0
-	 PemqbxnGOvXXG2Twq5WGAYQ1QD08VjQearguVqZKQc1BpxzKXHCbZM18euPJl4MGXAysZ
-	 10Gx4wbssgSsBxI1/qu8QnZM+JV31R/aCN5M0QUrMX53aAcnT2a+EvyQIG/YLR+Xewxaa
-	 Fj3FoRxw1MzVZuwyUYCmv3roZ9mWlHBEFAxCwEzDxIFRgc8Sd0FFmzBNsYWex6NHZQg==
+	t=1798355510;
+	b=srYDFpD60VrjCY3TMcyneyVECXz5Z0tmC6nSEHEGvLZXbe8l1Q1wd8wqucr6fbNUXpOu
+	 0XDeS1OSL8XB0Hu7av2jrVPR/zvl+8TNk5cj3XSmbPywxoZe1TtR7hCcZG0IMFloLYMrL
+	 rSMntAlR5It8XZzDihY+CBjUt7M3HdERRUMy5oLEbG/U6y++oAGVckkQR9FVGhpSRBogF
+	 3QyndqWijrc6Ee+G5n/s+adb8dQq41s8qp42rQ0pL/MvPX8//CTdjVQKpdPnssczY7ryY
+	 5/rJWpqTunTwqrwq5FAR+ZCy+fo2m0wLuIDsjztZM+mZz/r87KHd3ArRyoR/KALov4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798355428;
-	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
-	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=rLUkphYtSrRbge42aPz9lHYC/g1g4TJh76Mv8vSv3SE=;
-	b=alCiiGxLLa5y/yEurq9sZvqsTAoj61q9Av39J6f6idFHvC8HFxgjUXdgomS7rXbjZ55G
-	 IUUnzR51M2mVUIt3IjncGYcw2BSqamuN23mADuLe+P2gsKMXQp0w4eEASkGxAEKItUdg2
-	 YoVRlxjGGz/IEGoZLqZa1wt/kSBZJDck/3PZxW6rCGoD2c27fXkxz16lshYBBhbdlkBni
-	 u/dIe/hemLHvzppnL/ywCfgdGHDpN7wSbKGMahUiTxvA4clZrxBjlTcda93a410qJr1Q2
-	 rsHkZbAEHO96jx4npX+uPHFNaYWNKuMaNhNjSeVPWw3BPMu56zfK4wMRMHxoCLtyM3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798355510;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=WnVTDIugPIfyDqyS64TftCgEAeKW0WBYDjwU5Ztvl1M=;
+	b=xqUx1gTw22DSHuSJzZBSXpi0nDvFTSoDBa51+mg94swKmegCfmpzr0NIgN6G0aEyUlcZ
+	 hIYyUN9f4QcA+F10jiTGbvL6w3iPrYeLqLCQzRRyvByjWmft606ALWHNdUWHxScd+v0CQ
+	 JF8p6r2d5Bxrry0bocY+7zY9XyoAybHCtiqFiu8KAa638P5PK8hgKz9xxHgmUeSvLLrrn
+	 PDZ+xunOZ1HJXA1WXSNskuazFBImD8MnTrvKMX4Tp0sMnUehcJ5WNVYc+8aRQUECRasUn
+	 Suz/gyeK6wsiYaysc/FhjTeFP5j0f6PLBIf+LXNXNwGvPwFYzvHKMPZy67KSknt3/Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csu.edu.cn;
-	spf=pass smtp.mailfrom=csu.edu.cn;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B793D606A31A;
-	Sun, 27 Dec 2026 07:10:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B793D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
-Received: from klc666$csu.edu.cn ( [100.64.107.108] ) by ajax-webmail-app2
- (Coremail) ; Sun, 27 Dec 2026 15:10:10 +0800 (GMT+08:00)
-Date: Sun, 27 Dec 2026 15:10:10 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
-To: "Theodore Ts'o" <tytso@mit.edu>, Dilger <adilger.kernel@dilger.ca>
-Cc: Kara <jack@suse.cz>, Li <libaokun@linux.alibaba.com>, 
-	Mujoo <ojaswin@linux.ibm.com>, Yi <yi.zhang@huawei.com>, 
-	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG] ext4: WARNING in ext4_mb_scan_groups() when
- mb_optimize_scan=1 and mb_max_linear_groups == ngroups
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
- 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIIcyww4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5353A606A31F;
+	Sun, 27 Dec 2026 07:11:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIIcyww4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B9E11F000DD;
+	Sun, 27 Dec 2026 07:11:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798355510;
+	bh=WnVTDIugPIfyDqyS64TftCgEAeKW0WBYDjwU5Ztvl1M=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=dIIcyww4lzO/azj87B/IWc2/bpQNO8xtkzuID7DhPhlcEqzfTveXFHRrmHVreY3l2
+	 xxnqGnZeKJjgG/BDxNhTVnPhQISip/fne8Jwz4CqksRxvEyd68E9prqYLB41Jqqvg2
+	 s30ax+Ka5umriW2LiW/5ysWWy0rJdiuSRoDt+TjRO/7MTLDLvXOJ+GlACBHtKnfyKt
+	 7ArAorndzQRwxF85gipqLTqqWE0ayfIJBLZs6zBuFfXkQWTsD4kXYDKCf7r0Dfp0ji
+	 5AGRtE7laBpOXfxjWXdLh6sVuJ1xMjnzp3CphRKRIhbSyI1lvUDj7aj1xb/Y7Ybj4d
+	 1yBwZ8a1P6kmw==
+Subject: Re: [PATCH net v3] bng_en: add the 800G CR8, SR8 and DR8 PHY types
+From: netdev-bot+sashiko@kernel.org
+To: alexguo1023@gmail.com
+Cc: vikas.gupta@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ bhargava.marreddy@broadcom.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Sun, 27 Dec 2026 07:11:49 +0000
+Message-ID: <179835550903.179043.14062134097661684885@kernel.org>
+In-Reply-To: <179800892337.3074526.7902873349824461875@gmail.com>
+References: <179800892337.3074526.7902873349824461875@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,73 +63,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <49454c2b.112f2.1a2b655de5b.Coremail.klc666@csu.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:FEDFygAXwtDSuTBr9bmjAA--.23861W
-X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAggOAmswjRoHfQAAsw
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWDJw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
 
-SGksCgoKSSBhbSByZXBvcnRpbmcgYSBrZXJuZWwgV0FSTklORyBpbiBleHQ0X21iX3NjYW5fZ3Jv
-dXBzKCkgKGlubGluZWQgaW50bwpleHQ0X21iX3JlZ3VsYXJfYWxsb2NhdG9yKCkpIHJlcHJvZHVj
-ZWQgb24gYSBjbGVhbiBleHQ0IGZpbGVzeXN0ZW0gb24KTGludXggNy4zLjEuIFdoZW4gYSBjbGVh
-biBleHQ0IGZpbGVzeXN0ZW0gaXMgbW91bnRlZCB3aXRoCmBtYl9vcHRpbWl6ZV9zY2FuPTFgIGFu
-ZCBgL3N5cy9mcy9leHQ0LzxkZXY+L21iX21heF9saW5lYXJfZ3JvdXBzYCBpcwpzZXQgZXF1YWwg
-dG8gdGhlIGZpbGVzeXN0ZW0ncyBibG9jayBncm91cCBjb3VudCAoYG5ncm91cHNgKSwgZnJhZ21l
-bnRlZApibG9jayBhbGxvY2F0aW9uIHRyaWdnZXJzIGBXQVJOX09OKDEpYCBhdCBmcy9leHQ0L21i
-YWxsb2MuYzoxMjM0LgoKCkFuYWx5c2lzOgpJbiBmcy9leHQ0L21iYWxsb2MuYywgYGV4dDRfbWJf
-c2Nhbl9ncm91cHMoKWAgY2hlY2tzCmBzaG91bGRfb3B0aW1pemVfc2NhbihhYylgIChsaW5lIDEy
-MDcpLCB3aGljaCByZXR1cm5zIHRydWUgd2hlbgpgTUJfT1BUSU1JWkVfU0NBTmAgaXMgZW5hYmxl
-ZCBhbmQgYGFjLT5hY19jcml0ZXJpYSA8IENSX0dPQUxfTEVOX1NMT1dgLgpJdCB0aGVuIGV4ZWN1
-dGVzIHRoZSBsaW5lYXIgcHJlZml4IHNjYW4gKGxpbmVzIDEyMTUtMTIxOSk6CgoKICAgIGlmIChz
-YmktPnNfbWJfbWF4X2xpbmVhcl9ncm91cHMpCiAgICAgICAgcmV0ID0gZXh0NF9tYl9zY2FuX2dy
-b3Vwc19saW5lYXIoYWMsIG5ncm91cHMsICZzdGFydCwKICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICBzYmktPnNfbWJfbWF4X2xpbmVhcl9ncm91cHMpOwogICAgaWYgKHJl
-dCB8fCBhYy0+YWNfc3RhdHVzICE9IEFDX1NUQVRVU19DT05USU5VRSkKICAgICAgICByZXR1cm4g
-cmV0OwoKCkluc2lkZSBgZXh0NF9tYl9zY2FuX2dyb3Vwc19saW5lYXIoKWAgKGxpbmVzIDExODMt
-MTE4NCk6CgoKICAgIGlmIChjb3VudCA9PSBuZ3JvdXBzKQogICAgICAgIGFjLT5hY19jcml0ZXJp
-YSsrOwoKCldoZW4gYHNiaS0+c19tYl9tYXhfbGluZWFyX2dyb3VwcyA9PSBuZ3JvdXBzYCBhbmQg
-YGFjLT5hY19jcml0ZXJpYWAgaXMKYENSX0JFU1RfQVZBSUxfTEVOYCAoMiksIGBleHQ0X21iX3Nj
-YW5fZ3JvdXBzX2xpbmVhcigpYCBzY2FucyBhbGwKYG5ncm91cHNgIGdyb3VwcywgZmluZHMgbm8g
-bWF0Y2hpbmcgZXh0ZW50LCBpbmNyZW1lbnRzIGBhYy0+YWNfY3JpdGVyaWFgCnRvIGBDUl9HT0FM
-X0xFTl9TTE9XYCAoMyksIGFuZCByZXR1cm5zIDAgd2l0aCBgQUNfU1RBVFVTX0NPTlRJTlVFYC4K
-QmFjayBpbiBgZXh0NF9tYl9zY2FuX2dyb3VwcygpYCwgZXhlY3V0aW9uIGZhbGxzIGRpcmVjdGx5
-IGludG8KYHN3aXRjaCAoYWMtPmFjX2NyaXRlcmlhKWAgd2l0aG91dCByZXR1cm5pbmcgb3IgcmUt
-Y2hlY2tpbmcKYHNob3VsZF9vcHRpbWl6ZV9zY2FuKGFjKWAsIGhpdHRpbmcgYGRlZmF1bHQ6IFdB
-Uk5fT04oMSk7YCBhdCBsaW5lIDEyMzQKKGNvbmZpcm1lZCBieSBgUkJYID0gMHgzYCBpbiB0aGUg
-Y3Jhc2ggZHVtcCkuCgoKQWRkaXRpb25hbGx5LCBpZiBgc19tYl9tYXhfbGluZWFyX2dyb3VwcyA+
-PSBuZ3JvdXBzYCwgdGhlIGxpbmVhciBwcmVmaXgKc2NhbiBoYXMgYWxyZWFkeSBzY2FubmVkIGV2
-ZXJ5IGJsb2NrIGdyb3VwIGZvciB0aGUgY3VycmVudCBjcml0ZXJpYQoob3IgZXZlbiB3cmFwcyBh
-cm91bmQgYW5kIHJlc2NhbnMgdGhlIHNhbWUgZ3JvdXBzIGlmIGA+IG5ncm91cHNgKSwgc28KY2xh
-bXBpbmcgYGNvdW50ID0gbWluKHNiaS0+c19tYl9tYXhfbGluZWFyX2dyb3Vwcywgbmdyb3Vwcylg
-IGFuZApyZXR1cm5pbmcgaW1tZWRpYXRlbHkgd2hlbiBgY291bnQgPT0gbmdyb3Vwc2AgKG9yIHJl
-LWNoZWNraW5nCmBzaG91bGRfb3B0aW1pemVfc2NhbihhYylgKSBhdm9pZHMgYm90aCByZWR1bmRh
-bnQgc2Nhbm5pbmcgYW5kIHRoZQp1bnJlYWNoYWJsZSBgV0FSTl9PTigxKWAuCgoKQXMgYSBjb250
-cm9sIG9uIHRoZSBzYW1lIGNsZWFuIDE2IE1pQiBleHQ0IGZpbGVzeXN0ZW0gKGBuZ3JvdXBzID0g
-MWApCndpdGggYG1iX29wdGltaXplX3NjYW49MWAsIHNldHRpbmcgYG1iX21heF9saW5lYXJfZ3Jv
-dXBzPTBgIGNvbXBsZXRlcwp0aGUgaWRlbnRpY2FsIGZyYWdtZW50YXRpb24gYW5kIHdyaXRlIHdv
-cmtsb2FkIGNsZWFubHkgd2l0aCB6ZXJvCndhcm5pbmdzLgoKClRoaXMgY2FuIGJlIHJlcHJvZHVj
-ZWQgb246CkhFQUQgY29tbWl0OiA3OWE5MDc2MDlkNTNkNWNkNjQ1YjQyYzExNTUwZDI5NWQ0M2Fi
-Zjk5CmdpdCB0cmVlOiBzdGFibGUvbGludXggKHRhZyB2Ny4zLjEpCmtlcm5lbCB2ZXJzaW9uOiA3
-LjMuMS1jZnV6ei1kZWJ1Z2xpc3QgIzIgUFJFRU1QVChsYXp5KSAoUUVNVSB4ODZfNjQsIEtBU0FO
-KQpyZXBvcnQ6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy83MzluZGQ1NApjb25zb2xlIG91dHB1
-dDogaHR0cHM6Ly9wYXN0ZWJpbi5jb20vcmF3L2J0Y3BEN3JpCmtlcm5lbCBjb25maWc6IGh0dHBz
-Oi8vcGFzdGViaW4uY29tL3Jhdy9ZWVh5VWFrcQpDIHJlcHJvZHVjZXI6IGh0dHBzOi8vcGFzdGVi
-aW4uY29tL3Jhdy9CeXR0UDhXOQoKClsgICAxNC45MzkyODddIC0tLS0tLS0tLS0tLVsgY3V0IGhl
-cmUgXS0tLS0tLS0tLS0tLQpbICAgMTQuOTM5Mjk5XSBXQVJOSU5HOiBmcy9leHQ0L21iYWxsb2Mu
-YzoxMjM0IGF0IGV4dDRfbWJfcmVndWxhcl9hbGxvY2F0b3IrMHhkOTkvMHgyNDIwLCBDUFUjMDog
-a3dvcmtlci91ODoyLzQyClsgICAxNC45NDIyMzVdIE1vZHVsZXMgbGlua2VkIGluOgpbICAgMTQu
-OTQyODUxXSBDUFU6IDAgVUlEOiAwIFBJRDogNDIgQ29tbToga3dvcmtlci91ODoyIE5vdCB0YWlu
-dGVkIDcuMy4xLWNmdXp6LWRlYnVnbGlzdCAjMiBQUkVFTVBUKGxhenkpClsgICAxNC45NDY0MDFd
-IFdvcmtxdWV1ZTogd3JpdGViYWNrIHdiX3dvcmtmbiAoZmx1c2gtNzowKQpbICAgMTQuOTQ3Mzk2
-XSBSSVA6IDAwMTA6ZXh0NF9tYl9yZWd1bGFyX2FsbG9jYXRvcisweGQ5OS8weDI0MjAKWyAgIDE0
-Ljk1Mzc2NF0gUkFYOiAwMDAwMDAwMDAwMDAwMDAwIFJCWDogMDAwMDAwMDAwMDAwMDAwMyBSQ1g6
-IGZmZmZmZmZmODFlNTZmM2EKWyAgIDE0Ljk2NTUwM10gQ2FsbCBUcmFjZToKWyAgIDE0Ljk2NjAw
-Nl0gIDxUQVNLPgpbICAgMTQuOTcwOTE2XSAgZXh0NF9tYl9uZXdfYmxvY2tzKzB4MWQzOC8weDQ0
-MTAKWyAgIDE0Ljk3ODg0MV0gIGV4dDRfZXh0X21hcF9ibG9ja3MrMHgxNWYxLzB4MzNmMApbICAg
-MTQuOTg1OTYzXSAgZXh0NF9tYXBfY3JlYXRlX2Jsb2NrcysweGVmLzB4NjAwClsgICAxNC45ODY4
-MzhdICBleHQ0X21hcF9ibG9ja3MrMHg1NjIvMHhkNTAKWyAgIDE0Ljk5MTg5OF0gIGV4dDRfZG9f
-d3JpdGVwYWdlcysweDFiZTQvMHgzODIwClsgICAxNC45OTI3NThdICA8L1RBU0s+CgoKUGxlYXNl
-IGxldCBtZSBrbm93IGlmIHlvdSBuZWVkIGFueSBhZGRpdGlvbmFsIGluZm9ybWF0aW9uIG9yIHRl
-c3RpbmcuCgoKQmVzdCByZWdhcmRzLApLb25nbGluZ2NoZW4K
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] Mapping 800G_BASEDR8 to BNGE_MEDIA_DR makes a DR8 port stop
+  reporting 100G NRZ if firmware sets the 100GB NRZ bit (0x20) in its…
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  bnge_get_all_ethtool_lp_speeds()…
+
+--
+
+bng_en: add the 800G CR8, SR8 and DR8 PHY types
+
+This patch maps the 800G CR8, SR8 and DR8 firmware PHY types to media types
+in bnge_phy_types[]. It also adds a DR media type, with link modes for all
+PAM4 and PAM4_112 speeds. 800G LR8, ER8 and FR8 stay unmapped because ethtool
+has no link modes for them.
+
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_link.c b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+> index 3b0dfcf273762..d2a0218f90d91 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+
+[ ... ]
+
+> @@ -50,6 +51,9 @@ static const enum bnge_media_type bnge_phy_types[] = {
+>  	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASESR4] = BNGE_MEDIA_SR,
+>  	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASELR4] = BNGE_MEDIA_LR_ER_FR,
+>  	[PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASEER4] = BNGE_MEDIA_LR_ER_FR,
+> +	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASECR8] = BNGE_MEDIA_CR,
+> +	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASESR8] = BNGE_MEDIA_SR,
+> +	[PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASEDR8] = BNGE_MEDIA_DR,
+
+[Severity: Medium]
+Can this mapping make a DR8 port stop reporting 100G NRZ, if firmware sets
+the 100GB NRZ bit (0x20) in its speed masks?
+
+The new DR entries cover only the PAM4 and PAM4_112 rows, so
+bnge_link_modes[100GB][NRZ][DR] is zero. The speed is then skipped for both
+the supported and advertising masks:
+
+drivers/net/ethernet/broadcom/bnge/bnge_link.c:__bnge_get_ethtool_speeds() {
+	...
+		link_mode = bnge_link_modes[speed][sig_mode][media];
+		if (!link_mode)
+			continue;
+	...
+}
+
+Before this patch, the same port resolved to BNGE_MEDIA_UNKNOWN, and the
+all-media fallback in bnge_get_ethtool_speeds() listed 100000baseCR4, SR4,
+LR4_ER4 and KR4.
+
+The set paths still accept the speed:
+
+  - bnge_force_link_speed() allows forced 100G with 4 or unspecified lanes,
+    based only on support_speeds2.
+
+  - bnge_set_ethtool_speeds() accepts the 4-lane 100G modes of any media type
+    and sets the NRZ bit in elink_info->advertising.
+
+Could a user then configure a speed that a later get does not show? And if
+the advertising mask is read, changed and written back, would 100G NRZ be
+dropped from autoneg?
+
+The commit message says the lower speed DR entries are there so that a DR8
+port does not lose its modes for those speeds, but 100G NRZ appears to be
+lost in that way.
+
+It isn't clear from the source whether firmware ever sets this bit for a DR8
+module, but the driver doesn't exclude it.
+
+ethtool has no 4-lane 100G DR mode to put in the table. Would a fallback for
+rows without a DR mode work here, or a comment saying that NRZ is
+intentionally not reported for DR?
+
+>  };
+>  
+>  static u32 bnge_fw_to_ethtool_speed(u16 fw_link_speed)
+
+[ ... ]
+
+> @@ -582,41 +587,48 @@ bnge_link_modes[__BNGE_LINK_SPEED_END]
+
+[ ... ]
+
+>  	/* 200GB PAM4_112 */
+>  	BNGE_LINK_M(200GB, PAM4_112, CR,        200000baseCR2),
+>  	BNGE_LINK_M(200GB, PAM4_112, SR,        200000baseSR2),
+>  	BNGE_LINK_M(200GB, PAM4_112, LR_ER_FR,  200000baseLR2_ER2_FR2),
+>  	BNGE_LINK_M(200GB, PAM4_112, KR,        200000baseKR2),
+> +	BNGE_LINK_M(200GB, PAM4_112, DR,        200000baseDR2),
+
+[Severity: Medium]
+This is a pre-existing issue and was not introduced by this patch, but is the
+link partner speed mask being decoded with the wrong bit layout before it
+reaches this table?
+
+bnge_update_link() in bnge_hwrm_lib.c stores the firmware field without
+converting it:
+
+	link_info->lp_auto_link_speeds =
+		le16_to_cpu(resp->link_partner_adv_speeds);
+
+bnge_get_all_ethtool_lp_speeds() in bnge_link.c then passes that mask down to
+bnge_encoding_speed_idx(), which only knows the SPEEDS2 layout. In
+include/linux/bnge/hsi.h the two layouts assign different meanings to the
+same bits, for example:
+
+	#define PORT_PHY_QCFG_RESP_LINK_PARTNER_ADV_SPEEDS_100GB       0x800UL
+	#define PORT_PHY_QCFG_RESP_SUPPORT_SPEEDS2_200GB_PAM4_112     0x800UL
+
+If firmware fills the field as hsi.h documents, would a partner advertising
+100GB on an autoneg link that is up be reported as 200GB PAM4_112?
+
+With the media mapping from this patch, that would show up in lp_advertising
+as 200000baseSR2 on an SR8 port, or 200000baseDR2 on a DR8 port.
+
+The partner's PAM4 abilities are in a separate field,
+link_partner_pam4_adv_speeds, which the driver never reads. Should
+lp_advertising be built from the two link partner fields using their own bit
+definitions?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179800892337.3074526.7902873349824461875%40gmail.com
