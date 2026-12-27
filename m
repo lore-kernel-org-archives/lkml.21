@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798410923;
-	b=NfBTcLNv6IbQ0idapy22cII7gN41q3kfBXEyYH87C6z70JMgqxm8cFrg0JgjPDVzC/V5
-	 5mhClyZz1U3dnICAmZqG+EnhT7vxZK4oGAmoH1Mnv2QkMaxwf3gEvqT8i+ueVlAVjK5mN
-	 XkjAfk0EN31oQH0yN78yHXJZnuCC91Nsyl9nh8E4j9EMXOLBeLfIIHeHnT4k3KlGFLeNg
-	 7Fb16foqisYqvQb2CpX1DmpfI5FTqt0NvfGfmlwHDNkCySoVV3hS+bs0yzipz/Rt1/sQE
-	 S6jOLfBKd+EBwoFJjZOWr9LIBiNaqTcYkwZZ/+Fe6vy5xJlwaY++Voyz+3fZmQvnyCg==
+	t=1798410925;
+	b=HWx64pv7uqzynYdS+n9JhgqF8haY7ca65m3+ui9SzQoizVR4AgSymKKtT7pmgB25iCtZ
+	 jNYi4lErkyeOY7VTx7PUUhUE6skQEd1eUxOb+C0uj7ohns3FslMHAERoNZjckTAU2dQj1
+	 c6VfnzR6ssQmZ3Z9ZaaUZ3uaM5i5J74isTccJeytHNvUVwdk4JW6Rvmlwv33UIcmyuWX6
+	 pzaJFMCbzncAeY41ZwnGGH7M59MY6HCyCqt3Z9f+6cXLqVONZFIiAdxYG4o7+LDKKOJUV
+	 voBg+NRLt+EKkeGq3MoQbYqlEbEvKUlVtqLJkMSZKTntHZuFqr88LtinRSyicL+jaMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798410923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798410925;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kSt89Df47libDWnX5cqn6W32aJpOPH5/j385c99Vz54=;
-	b=X/l0Np883zmqN5X5q7zX98BC9OSXsvvFYnL5qC0NUQOTUpL6IN8ukQyy1Ud+gZtKwHz8
-	 jwR8vLcGkUgTxHV61QdUY4SZ6UDXrpEV1RDEVaJC0cJaq5LIfVUydNGGafdG6UTA50U/9
-	 0Zn3zRZM+tOo8FUv8fxO7IP060U4aXl5nqDmE3cb5PGYlj1BAXRXHiDJC4W9r5OvR4vvF
-	 ins5WH9Gip/ufmniMqWNHfN+4VyIKVZi676Cnv/offing3y+9QiWNmnyjTDHvJsNZpNJU
-	 UO+pKVcvFcifb73trVQjI/ZqDhtblFywf4cF5wb/OXAUpZOu+DY9vOBHsQ1V4T2j+rA==
+	bh=15q3xHRlsANUGJGn0KoA27+UMmQxNV2h4tvXuOA/WiE=;
+	b=rgyGrcKJsKsQAm4MDdgl8E9pttyVQNfTY+I1CuoeFKSQHFna65kRmZTmkXhvtDw1rZ3P
+	 /gTMH1VpYGFW3sLbfGKBC7T8B3VSWArhNxTvbEWQZzGLzL40s4/Kq6iz5MRNw+uksLPdk
+	 5/cowpVIgBG99jAnP3v6TaVHh8xekqrGztOCQCJVn/oKpnx8Pv+JWJE2SqDFysM7bvBtR
+	 rjd5hiCyeV2hdYQcZtDRfcprdo5GR1BrqAkA15IcIQGFeoEELi7DplrwnhAnvSvjfiMPh
+	 1DExO91FoHkuX19AVoEXDrOXsY1tc+Gvki+YLGxd+kQZSTAVlnRYvZeA1wtzmozfmYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YqesJ7Nk;
-	arc=none smtp.remote-ip=74.125.225.138
-Received: from mail-wm2-f10.google.com (mail-wm2-f10.google.com [74.125.225.138])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vgg510Ae;
+	arc=none smtp.remote-ip=74.125.225.133
+Received: from mail-wm2-f5.google.com (mail-wm2-f5.google.com [74.125.225.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E754606A68A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 22:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E754606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D44FE606A684
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 22:35:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D44FE606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YqesJ7Nk
-Received: by mail-wm2-f10.google.com with SMTP id 5b1f17b1804b1-4bc0a1df570so11322515e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:35:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vgg510Ae
+Received: by mail-wm2-f5.google.com with SMTP id 5b1f17b1804b1-4bc1e2f10b9so15806495e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:35:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798410922; x=1799015722; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798410923; x=1799015723; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kSt89Df47libDWnX5cqn6W32aJpOPH5/j385c99Vz54=;
-        b=YqesJ7NkItCe9Pq5Rbm/2/YeJiMT4cAeia2NOEfm1Q5S/1K6gzthKHV9suiKuMmsLT
-         gbeiG0Q7283AKRm4nVry79VylK386N2AF/Bxq4YKHT16Nf37h2olQJB7cMv8f9z4kB63
-         SPchV1w43IrBnzTjsZWdxZcZURNcXrOa5MUUsoFLnrxsCas5Ps3L1ZezMP9V/Xq79u7A
-         Z3yFD01ywGLmL64n/AgMi0U9Dw0OPRwFwWl0PsKTZ35JJeLaFBvyvJHL+jYv1YLOzyan
-         6p3M02uV6Dxurn6d8Gb7MX1DnYdj4t0MB5hYThU9AhxRagrFyPdkGxT75kmE+bedAA8H
-         tiWA==
+        bh=15q3xHRlsANUGJGn0KoA27+UMmQxNV2h4tvXuOA/WiE=;
+        b=vgg510Aed60tGRgaM4+yxb06Ynpcb3SQNaHd4DJZ4qmmZkf81fOrj1IbcIOVg+xsHt
+         fT78/KCavqxP3x7kCsDUElsCcQdkZzITEIXOG6SaiK4RJ2siZAy2n+jCqbsbtljB7Mo+
+         02ja7ha6S6tkW/HrB7khJ15oah6cEr1AiL/JR4RBkxAXNNAcDJ8Z3kR6eLm4wuh8eO/A
+         AXtK+J85oPgXoP6McexFefp3s09ceDc7couAEPiSn859TLl/dryVcYILKVONBL7edyaA
+         Xz4iKSM0kiBTTVF3TehSxObEj1OnGF250DPvk505EP/yM07fmsVeXUYlMVAMCLgfHoY7
+         En/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798410922; x=1799015722;
+        d=1e100.net; s=20260707; t=1798410923; x=1799015723;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kSt89Df47libDWnX5cqn6W32aJpOPH5/j385c99Vz54=;
-        b=c7eLpbJ3L3iFOnjN6VJFqZo+5N8eeoH6pO1x93gWfAdFTO5M2I/S7ytVOOkAgb60wB
-         ABl24nYV/jDPTmXaEX1KrTAxZlfDSyCZ2VZ2X3HczrvrW22zTgaxgXYKULHCtJurEjUn
-         JwcgCJ4DqUnyueiXS4X4VZrheRsEibYrd7GsmBlw32BiU6t1uNS1nXWCnlDYs+D8dVvP
-         YV/9ofPrKqsEJoNt755D3eFm+5j5fWEhGkZRA+OIP+LcCcQ0EB7+TYS5Lk7yzQezbAJI
-         DU14qYDw4MghR/pGh75iLZ7Q5t7NYb8UcH1h5hMPkQgvhutqrLSkEEJt3KfTKDUDJB7j
-         TRqQ==
-X-Forwarded-Encrypted: i=1; AL+hErGdSMoMzm26wGg8WGHZAGw/dFYaFckEjyKQTGEr2c9OK5QqAdOHOMb6DC4eMXp86NfPUlAp+wnO7B3yRSU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEb2i32BPBuRH/yZ/bsV+DW/bvJTa4yNE9YR5+BAESuadw81bUT
-	bfx6yEEanKGJoxRXUpt4DZhu5BKPEWMKJTV1qabnM0HzRfNu3YtkPQrf
-X-Gm-Gg: AZFdTZfXMCE6HkJVglqtMLdr+JxZ65Gz45sEL9NOVFLuhAXFYmXPEwx4Y0eym/sjzj2
-	cbHol1TmO0F2f7IahIQnVSZtdVmdxEQtAcSC/Va0UBJz5PqCGRg7i2o2XuqsxIaXChvnTDBwxiP
-	VHhK0aNW2u4Qisdwc4iaIerpwUbebZLpag4u/6x6u/AOu+LCmvl7t83HeRo4nOsPmf2xPcHDifX
-	krFgpH/t4YvEWqFEHw5QieuyfK3aUKC5usQ/jDEK6vAbdUMpfnKbFIHqe8BI5JnK9ze8kst+nzi
-	BqX3J2w/k0SMn0S6wIbh+gNTx3NDBUNlvzxKEeupjETFj0rNEPchftSjIqCOOohj9p+raJmHLnT
-	bCb3ePDNiCQE8ElxBPThGcKp/1T0/uMBo8uU/wHN3/hEOAk5E/8A6uv+BGscDSe/RS0L8BsKXd1
-	xQ6BAZ1MSHZzeHOCvUjPR0ABRk19JaDrwZC1caEgF76EnjmuHEoqBGLsfDQDoZTod9uquUosA1B
-	VBKKhkd1d38KQlxA7HIBtSTdYxxdwBouVrLBKVBrONN+fRc//0climUgS/JGLPwQWk/Dh1e8nBJ
-	SToK6We8xRa0dnoiW4u4JzYddrXfmSc+xIgxlS+UbtYWLikwkP54jDGwNZDE4Se2u/tTFIQJuCN
-	ONWfOgvSgDXMibgc6acsR+sXplHHM+UuE
-X-Received: by 2002:a05:600c:8b17:b0:4bc:67b9:d1ed with SMTP id 5b1f17b1804b1-4bdcf8e8992mr299455685e9.35.1798410921980;
-        Sun, 27 Dec 2026 14:35:21 -0800 (PST)
+        bh=15q3xHRlsANUGJGn0KoA27+UMmQxNV2h4tvXuOA/WiE=;
+        b=2srRuuZz0ImbSpj2SJcR7ZyNzZlN/IxPT+nDfo8qVaaAP0KqzYLUGlZipuz0GDO8WJ
+         lE5VS2MgBvfY813NjzByHRC2UPQI5aXinPjGTjnH8spIx5TPOoTV2CrplC5VLB1Vd3TW
+         GmSTnQOiZ2LSCFmw7TpKjDv1mKfBqAaocfIVY5PIKzke3HbrhVLPY0muxnqUcyf+mC4v
+         cAhziA0olzlPNYq/Uq7Pv9krfz6/2cK88y9YG7K/Gumz0/6+kKnvzDwNLBeAakwMH+CL
+         aJxqaMP/1yLVdz+N7GSuv3kmlqFZ2fVERuuDatjFibdRJB1ACZSjZlQwYdgYkhBVh0o2
+         yV1w==
+X-Forwarded-Encrypted: i=1; AL+hErGt+bvyxi75EryP6px9w+aKiudThuD65MUVrwmZrFFaIOEAAAsWpeeM5B1CP64UxN0rZqy8PMZmyjIaLxw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGm+C9BXjz6S+35RxFUEpa/MhJTMeADjmedbCm6ce7QWiYpQkxs
+	4pAc8ls6O49VJfqsi0IWizWP1RS7GOIpMuiQy3/gl1LGzZ4jwhLNxplu
+X-Gm-Gg: AZFdTZcv2PpAqbTVf45yIt863ZxRAZbPWHG/eBxUi1nyuEHz/NmdNJUjex++X+oDSjq
+	q1AXKdnL5QqZqNIyA7ifLrlYLU78RKvLTGmFBURYRDojRNXulnnE1pUcRMwPA0vj2AFDkhPom9L
+	83u4dzKwHK6MIsZAnIEkrOQ8UD9bLl1Ak0kGiytJT9P66/OQI4OZ+x9gF94pRPjdWslEYjB7ggp
+	Re7oC6dGFS2C02H0jazDOsqpgS4pSodNmsO0j5RHyRw3JlGnrXDk3REDm0MSElUJJr7SOZW0nYk
+	kitP4sFTPc4P8MTg9nBq1Kth2AVcvIRCI9f1g4lYY+7+nB2aEGJ/U5Y4n1SbQ2z/4pgXiBKeF/L
+	sPiLV95A9gwJIhDayhQT/X1Fm4v3GG8UI8HocA1/uTRkZSy9vjRdbZsd+E9UuXUWRuTHkgqmCDu
+	ed5rLmo4RmIqEAxVTWCJyYHH5d49oVt+wp4h65IB7eivBqAL2qmJgFHQJkiKj68PkyDuPeQP7Zq
+	l/xj5Gbfim0j1of+5iDOwbwoWdBUNeycxSUuq+j9TRp7mrthS9KT7iF2dGcjTjaeENpmTCvGz/1
+	ziPXpeYp0kPxAyQJsIyfL09zGnbRjQIWscUtSAeEg26KQFN7u0BKKVS7pCuF1iLPsawuUsMJN+T
+	5TDNq4mBWkoURl2SYoOuDGq9qG9hAmodf
+X-Received: by 2002:a05:600c:3f0d:b0:4bd:c97a:7e96 with SMTP id 5b1f17b1804b1-4bdcf8ba039mr251164445e9.30.1798410923185;
+        Sun, 27 Dec 2026 14:35:23 -0800 (PST)
 Received: from lenovo-5-pro ([188.25.171.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm561511795e9.11.2026.12.27.14.35.20
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm561511795e9.11.2026.12.27.14.35.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 14:35:21 -0800 (PST)
+        Sun, 27 Dec 2026 14:35:22 -0800 (PST)
 From: Alexander Grec <alex092lap@gmail.com>
 To: broonie@kernel.org,
 	zhangyi@everest-semi.com
@@ -88,9 +88,9 @@ Cc: lgirdwood@gmail.com,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Alexander Grec <alex092lap@gmail.com>
-Subject: [PATCH v2 2/3] ASoC: codecs: ES8389: release the supplies on removal
-Date: Mon, 28 Dec 2026 00:34:49 +0200
-Message-ID: <20261227223450.3282818-3-alex092lap@gmail.com>
+Subject: [PATCH v2 3/3] ASoC: codecs: ES8389: write one register at a time
+Date: Mon, 28 Dec 2026 00:34:50 +0200
+Message-ID: <20261227223450.3282818-4-alex092lap@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261227223450.3282818-1-alex092lap@gmail.com>
 References: <20261227223450.3282818-1-alex092lap@gmail.com>
@@ -105,134 +105,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-es8389_probe() enables the core supplies, but only the I2C shutdown handler
-disables them, so each rebind of the sound card leaves one more enable
-behind. The shutdown handler also disables them when the component was
-never probed.
+The maple tree register cache combines adjacent registers into one bulk
+write when it is synced. The ES8389 does not acknowledge a second data
+byte, so the sync on resume stops at the first such group and the
+component fails to resume:
 
-Use one power-off helper for both paths, and run it only when the supplies
-are on.
+  es8389 3-0010: ASoC error (-6): at snd_soc_component_resume()
 
-The register cache belongs to the I2C device and outlives the sound card,
-so drop it with the supplies, or the next probe can skip writes that the
-chip no longer holds. A mutex keeps shutdown and removal from powering
-down at the same time.
+An I2C trace shows the volume registers 0x26 to 0x29 sent in one message,
+which ends with -ENXIO, while all the single writes before it succeed.
+
+Tell regmap to split bulk writes.
 
 Found and fixed with an AI coding assistant (Claude). Tested on an
 Orange Pi 4 Pro (Allwinner A733) running a 7.4 kernel with out-of-tree
-board support, over repeated module loads and unloads.
+board support, with suspend-to-idle: resume no longer reports an error.
 
-Fixes: 59e447ca608b ("ASoC: codecs: ES8389: Add members related to power supply")
+Fixes: 0319c26889f7 ("ASoC: codecs: add support for ES8389")
 Signed-off-by: Alexander Grec <alex092lap@gmail.com>
 ---
- sound/soc/codecs/es8389.c | 44 ++++++++++++++++++++++++---------------
- 1 file changed, 27 insertions(+), 17 deletions(-)
+ sound/soc/codecs/es8389.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/sound/soc/codecs/es8389.c b/sound/soc/codecs/es8389.c
-index 9b24c7fc609c..8e1b5f4cfb1b 100644
+index 8e1b5f4cfb1b..84b7a4846a24 100644
 --- a/sound/soc/codecs/es8389.c
 +++ b/sound/soc/codecs/es8389.c
-@@ -13,6 +13,7 @@
+@@ -1144,6 +1144,9 @@ static const struct regmap_config es8389_regmap = {
+ 	.reg_bits = 8,
+ 	.val_bits = 8,
  
- #include <linux/clk.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/kernel.h>
- #include <linux/delay.h>
- #include <linux/i2c.h>
-@@ -43,6 +44,8 @@ struct	es8389_private {
- 	u8 mclk_src;
- 	u8 vddd;
- 	int version;
-+	bool powered;
-+	struct mutex power_lock;	/* shutdown can race with removal */
- 	enum snd_soc_bias_level bias_level;
- };
- 
-@@ -1074,6 +1077,8 @@ static int es8389_probe(struct snd_soc_component *component)
- 		return ret;
- 	}
- 
-+	guard(mutex)(&es8389->power_lock);
++	/* No address auto-increment: a second data byte is not acknowledged. */
++	.use_single_write = true,
 +
- 	ret = regulator_bulk_enable(ARRAY_SIZE(es8389_core_supplies), es8389->core_supply);
- 	if (ret) {
- 		dev_err(component->dev, "Failed to enable core supplies: %d\n", ret);
-@@ -1081,6 +1086,7 @@ static int es8389_probe(struct snd_soc_component *component)
- 		return ret;
- 	}
+ 	.max_register = ES8389_MAX_REGISTER,
  
-+	es8389->powered = true;
- 	es8389->hpf_freq = ES8389_HPF_DEFAULT;
- 	es8389_init(component);
- 	es8389_standby(component);
-@@ -1088,9 +1094,12 @@ static int es8389_probe(struct snd_soc_component *component)
- 	return 0;
- }
- 
--static void es8389_remove(struct snd_soc_component *component)
-+static void es8389_power_off(struct es8389_private *es8389)
- {
--	struct es8389_private *es8389 = snd_soc_component_get_drvdata(component);
-+	guard(mutex)(&es8389->power_lock);
-+
-+	if (!es8389->powered)
-+		return;
- 
- 	regmap_write(es8389->regmap, ES8389_MASTER_MODE, 0x28);
- 	regmap_write(es8389->regmap, ES8389_HPSW, 0x00);
-@@ -1101,6 +1110,17 @@ static void es8389_remove(struct snd_soc_component *component)
- 	regmap_write(es8389->regmap, ES8389_CSM_JUMP, 0x00);
- 	regmap_write(es8389->regmap, ES8389_ANA_CTL1, 0x08);
- 	regmap_write(es8389->regmap, ES8389_ISO_CTL, 0xC1);
-+
-+	regulator_bulk_disable(ARRAY_SIZE(es8389_core_supplies), es8389->core_supply);
-+	es8389->powered = false;
-+
-+	/* The chip forgets its registers, so the cache must too */
-+	regcache_drop_region(es8389->regmap, 0, ES8389_MAX_REGISTER);
-+}
-+
-+static void es8389_remove(struct snd_soc_component *component)
-+{
-+	es8389_power_off(snd_soc_component_get_drvdata(component));
- }
- 
- static const struct snd_soc_component_driver soc_codec_dev_es8389 = {
-@@ -1132,21 +1152,7 @@ static const struct regmap_config es8389_regmap = {
- 
- static void es8389_i2c_shutdown(struct i2c_client *i2c)
- {
--	struct es8389_private *es8389;
--
--	es8389 = i2c_get_clientdata(i2c);
--
--	regmap_write(es8389->regmap, ES8389_MASTER_MODE, 0x28);
--	regmap_write(es8389->regmap, ES8389_HPSW, 0x00);
--	regmap_write(es8389->regmap, ES8389_VMID, 0x00);
--	regmap_write(es8389->regmap, ES8389_RESET, 0x00);
--	regmap_write(es8389->regmap, ES8389_CSM_JUMP, 0xCC);
--	usleep_range(500000, 550000);//500MS
--	regmap_write(es8389->regmap, ES8389_CSM_JUMP, 0x00);
--	regmap_write(es8389->regmap, ES8389_ANA_CTL1, 0x08);
--	regmap_write(es8389->regmap, ES8389_ISO_CTL, 0xC1);
--
--	regulator_bulk_disable(ARRAY_SIZE(es8389_core_supplies), es8389->core_supply);
-+	es8389_power_off(i2c_get_clientdata(i2c));
- }
- 
- static int es8389_i2c_probe(struct i2c_client *i2c_client)
-@@ -1164,6 +1170,10 @@ static int es8389_i2c_probe(struct i2c_client *i2c_client)
- 		return dev_err_probe(&i2c_client->dev, PTR_ERR(es8389->regmap),
- 			"regmap_init() failed\n");
- 
-+	ret = devm_mutex_init(&i2c_client->dev, &es8389->power_lock);
-+	if (ret)
-+		return ret;
-+
- 	for (i = 0; i < ARRAY_SIZE(es8389_core_supplies); i++)
- 		es8389->core_supply[i].supply = es8389_core_supplies[i];
- 	ret = devm_regulator_bulk_get(&i2c_client->dev, ARRAY_SIZE(es8389_core_supplies),
+ 	.volatile_reg = es8389_volatile_register,
 -- 
 2.56.1
 
