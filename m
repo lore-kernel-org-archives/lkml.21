@@ -1,53 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798414989;
-	b=IwwePskxFr7wjd4gTkMPY+XmJGOjhl5A8g/wpzG+GKGg/q+RB45FiPN6jE4bKdA6wkK2
-	 VXTFQL5qjrKW2wp6Rpm9Nufk5w8T92avt3abEiCNBATQSUjiIEBRUOJiZ6h96yXUb11ml
-	 27cUIBqdrHbGh1RjSXeufwBtnSB7COnDlgF/7Xy8xx5oeESGrGXGj0pSpnc6g+0em/v5l
-	 kVKd3UE/Kh7++SlWNa3FQ6qc9aF09cwDTsiu+kDHhmg4zzHFZk2vb2j1/PuP0k3VBQisC
-	 S2nve7pvacyPgwZ3RsyX92hUaHyjzXK0qaMQNUEpoC5ccgQkDLpfvODPTx2rRAx4Zsg==
+	t=1798415018;
+	b=hqUF/65A6YV42oiTU+Ftl3Qs1/nQ9ToVv2G/g56tIjF8zV2hr8zHHKTvAiqp4qBuOZXF
+	 K42fnyEIjB6Kwe1euxLJ2T8XWg3KPFkWCYMgcPsuOcNbB6e1L0YlrExbgn0xeRJVHcyib
+	 vE5/Al7mYIxJPmAz0hgW/Yfdnk2AY8m9uZS12XrLbNCGXOOud5y4dL/D0jO25Cq5V8LlD
+	 07n1CwTUzM6+lEWtcj4C4g3KCfQrBWW0bWJHg42hWwmlwCBRR312jis7/9rJw8PlIGrBO
+	 AIdCl4Fe2O1EEF0WMOl7r7oNXikFhsWitZAsCLkj4bSjyDGk9GRNp8XFDnCnyufb2pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798414989;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0V3KcbwN4YWqZhj8K1JwdNsQN0sZ4pxlACw8yb18gHc=;
-	b=Fd5DwBQCe3nK+6tCagDVJTxiO5YxJ+wxd0wzUJuPjHodTQvsj7ZgE51RpqLuoXPA+uvd
-	 lMUB+ktDJ2i5bbHbhDHnsgCGYiYJhq88qo5miTg1sCOEDZPqGkhFqpaiINoZTJH6SpDus
-	 8W4mdPXFDI0kE+ExI5Rg0ErGP9PcQs4poCxGmwhhi+3BxyTckGn9Ykb0CcY+0lLtH3qYj
-	 I38Mn6Xsfd63X2jcs5mk1wH8ufniOph7pzObkAKD8TC5Q/l+jJ/tUiejGIvWtR6qIX4ck
-	 bxeoT4vuVWRxOtPsazxDWwFrLhpTKXHeK3GESZvafbUG7EHsm2NGfljn4sLjG+/YyoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798415018;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=mOkZlFkYITd25p53Ehi9KDR7w0H5LCNS8TfzGV+/gxU=;
+	b=xywSw3giEHTp+xl2BXV7ymvuMwdr5n/r6/2NO9kNbQSAQ4YpmLurVaqz1D4wV77/OZZA
+	 mhP+GyA7wvU9Fz2dY4x+TfoBTLuQ+j3gXyTO+B+6/tPLYyTO8zPbM4V4OFl94ThNeVh2U
+	 8l6VZ9QrVL/NqWWhA44ZpXL12xX/jEOI+CR7yt+1nlZ5MZVdD8PVQdpkYUcLkj1g3Sj7O
+	 3rlLbe81xp/V2c47Ie5pPGpgVo95II4WKyAb4/sLxrf73NcrLl35UDYHmSVhRNbbaJVsR
+	 CFqlV2OMsTMpbMVM4ykrq8CSw00ywkQshpvXYnJVXLRIqd1vpLdeNmkd8+U5Px93+mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChJJyIcv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=layalina.io;
+	spf=pass smtp.mailfrom=layalina.io;
+	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rSQtlKIi;
+	arc=none smtp.remote-ip=74.125.225.64
+Received: from mail-wr2-f0.google.com (mail-wr2-f0.google.com [74.125.225.64])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31AAD606A31F;
-	Sun, 27 Dec 2026 23:43:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 575AE606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:43:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 575AE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=layalina.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=layalina.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChJJyIcv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB9A31F000D9;
-	Sun, 27 Dec 2026 23:43:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798414988;
-	bh=0V3KcbwN4YWqZhj8K1JwdNsQN0sZ4pxlACw8yb18gHc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ChJJyIcvGVR/XwrGU5OwgpO/lWhz/ve7d6i/b25IjbxQFrIgknaKFResFGTI+Kbrn
-	 90RuKa6a4AXtFoFAhoJNYJhrHza0IT6Qr2ADYXXyy/1tqNbCZyrUZ8iRU7QJ2Hx2Pq
-	 YORhQ3Nwj/c3WEF96i5p7vIee5LxX1is/dNYG7oxtugX3wIGIJNXZopiv+RUEXulVW
-	 +p3x2XSB+rPoNrif222FMkN9EV/6MxtOmd9nh8m0s6GwZ9DqqzIE5bAnd6TKsy0D+l
-	 PDMHoq4ttBEFUbmBgq8ymYVMAvDoWsQDFWyxK8A3jX+4TvE1MItrmAD5skeoYZziHn
-	 sC4Ab1hICowQw==
-Date: Mon, 28 Dec 2026 00:43:05 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: m.wilczynski@samsung.com, shyckless@gmail.com
-Cc: linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Miguel Ojeda <ojeda@kernel.org>, rust-for-linux@vger.kernel.org
-Subject: Re: [PATCH v5] pwm: Don't read the chip after dropping the reference
- in __pwm_put()
-Message-ID: <azGhf8TPpW4fqlHb@monoceros>
-References: <20261225-pwm-v5-1-6d77a02b349e@gmail.com>
+	dkim=pass (2048-bit key) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rSQtlKIi
+Received: by mail-wr2-f0.google.com with SMTP id ffacd0b85a97d-4eff7a00617so270529f8f.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:43:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1798415017; x=1799019817; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mOkZlFkYITd25p53Ehi9KDR7w0H5LCNS8TfzGV+/gxU=;
+        b=rSQtlKIiAZ2sF7PhKtM31/Py2ixTrJSSu/628mYlwjsSb8ESxmzdLSGVz6/gPf4xTA
+         cegArqgUad8EbKqnBvdJhywIONzkdVRvT81iaX/+aewrdX7aVgWfC3LFEJTd6PuucjWK
+         l3WEE03inLnp7ym8C9noz0VUlhafr/iDGIa+K0Sv0gdqsi9CLwiyDUQzF2zKrsUQYLUM
+         PuCyh7veHT6LxQ39Kpy77A7IN0isSJ6u2IcoOfYb8QbSjGkYDmWuNIIAfl/TozOKPCl9
+         jJC/ysgf9lbM57QbjjfUZHygsF97uNs3KOQcL4Pewu3LezqxpJGTz2G/9WZdFfZJZhqh
+         ZgVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798415017; x=1799019817;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mOkZlFkYITd25p53Ehi9KDR7w0H5LCNS8TfzGV+/gxU=;
+        b=1kHBUBJXk15xKRltPqTv2966ZNCbp5C/IxBPHNV7eApXGhRGx347TV6eu/Z3M/61Xl
+         f/Lu5fIU3QxqeGlFjyxBocGFSvOMbhVUbDfwyeHh7wgpspbhs2DkeSwAX+li+TkkRbDx
+         RWgTBtCZjo4KvMs1Y4Zj8i+xA/pbu72L9JAwEHzt2iubpnWSHGdqmviosAMMyqP5Dlwd
+         AEHa62yyWDRMj5qthjpXNZh/xFHw2BCXN1WiPeu4gNySJ4PHA6+gukE3OkDruK1iKMEN
+         wWZVDu/9IrPkF+CSb08JX0+2NbVTaNOMRudNfXA5Lt8TWhyptfGYKtlvMd0pDhXnj2Eg
+         59Ag==
+X-Forwarded-Encrypted: i=1; AL+hErFx3LIPRFpjH9m861fHqODBWENyK4tYnBXX2HI5u9fE7YWO4U0EV52dHOVi8QfKs3m/+ap28f/E+EL4Wuc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkegc6DTBXSDeKvE6UajMbWIHZEAnjpbLnCD4YkjoTWX0YkXwQ
+	hY8CymMoBm8nydf0vLGeBV6y9T1X/IkYoUraZ3K5Ike157uYTQSPgz8QoSCFmgxED9E=
+X-Gm-Gg: AZFdTZfqXwdsAbRirtAcI9b8LzpT0kNb/KaK4KCHSB7jDFVJvQeiIJ959wITGyIcgra
+	lGy+cX8mYU1dTyIrDS6/2X6iyQElY5IB4Q9MmFpJlubvBE7UTZ/bWLKegppAHVEGoub9zdg5jNi
+	s8qIztVcLvOWrZGhPKMqkS9YvU+kLJawvHNUVjnhCGb2IUbmCXvPrZEtEeOyhOA1pm4yO4/fng5
+	JZO2YOKpxoOSIceZIFkkmWbMVvA38/O40qQSadbpfrtW8CkwJjtdr7FGXHd4ovMU0kCVXj5U0Qx
+	e7EDmlsbv0GOQVoANvmNfYxSwrZ0N7lvqvDZN7B7+HGX3Oxe4ftGPygpD4GE5+/ZiPLGjk48PE1
+	Zd4KfVk4pzWpdw8az7SZqoM+my2MSGbCy9tyWhW78wv8Ws2R4VETqyV9wBy5DIiUyWa9w8JAIlD
+	gVjQ+ar0R3bWdhxFtnzVtNwwmQzZCHIup7Gui0iXCpX+5UnDCL9MFB66lwNjfl68U8w+S74HkVv
+	+YpeW0cF0JYPEaQ8+0GY69xwmoWFV3dzTPj2RIIVPQ+LrZ57scH9Guw7D/32/MhJCPG2OO5+0Al
+	mL+1ofCojfur4TmSPSpYjZOshzEg2ac2Vk2FrMBPxBFeAGTCtJWZ3toid2hFAw9U
+X-Received: by 2002:a05:600c:8b17:b0:4bd:7fd6:e23d with SMTP id 5b1f17b1804b1-4bdcf88fadamr296680225e9.4.1798415016704;
+        Sun, 27 Dec 2026 15:43:36 -0800 (PST)
+Received: from aerith ([37.38.24.173])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm475597465e9.10.2026.12.27.15.43.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 15:43:35 -0800 (PST)
+Date: Mon, 28 Dec 2026 02:43:23 +0300
+From: Qais Yousef <qyousef@layalina.io>
+To: Jirka Hladky <jhladky@redhat.com>
+Cc: Chen Yu <yu.c.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Tim Chen <tim.c.chen@linux.intel.com>, Ingo Molnar <mingo@redhat.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
+	Madadi Vineeth Reddy <vineethr@linux.ibm.com>, Juri Lelli <juri.lelli@redhat.com>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Hillf Danton <hdanton@sina.com>, Joe Mario <jmario@redhat.com>, 
+	Jianyong Wu <jianyong.wu@outlook.com>, Yangyu Chen <cyy@cyyself.name>, 
+	Tingyin Duan <tingyin.duan@gmail.com>, Vern Hao <vernhao@tencent.com>, Vern Hao <haoxing990@gmail.com>, 
+	Adam Li <adamli@os.amperecomputing.com>, Aaron Lu <ziqianlu@bytedance.com>, Josh Don <joshdon@google.com>, 
+	Gavin Guo <gavinguo@igalia.com>, Libo Chen <libchen@purestorage.com>, 
+	linux-kernel@vger.kernel.org, Philip Auld <pauld@redhat.com>
+Subject: Re: [Patch v4 17/22] sched/cache: Avoid cache-aware scheduling for
+ memory-heavy processes
+Message-ID: <azGfYQl4DrPuxJFY@aerith>
+References: <cover.1775065312.git.tim.c.chen@linux.intel.com>
+ <339bb2636c7306e17540268a9295a8e673b92804.1775065312.git.tim.c.chen@linux.intel.com>
+ <20260409124642.GC3126523@noisy.programming.kicks-ass.net>
+ <a2d7e7b2-5a4c-48bc-b567-61e3cbd17786@intel.com>
+ <20260410092057.GG3126523@noisy.programming.kicks-ass.net>
+ <CAE4VaGAZavgRWDf=ukaj_EJvOO52hTpAYKPe1JEtUE3E2q0y0w@mail.gmail.com>
+ <ayHxcSaHvbidlrj8@aerith>
+ <ayTg3TEJpdnHFrcg@chenyu-dev>
+ <ayjIQHlB6HMrSlrT@aerith>
+ <CAE4VaGDeLEDkU7Mvc=kTCi3PaJ1p2UnRa-BeXjGu2LN2OprOTw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,160 +115,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="zcnsekw7xwunsb6b"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261225-pwm-v5-1-6d77a02b349e@gmail.com>
+In-Reply-To: <CAE4VaGDeLEDkU7Mvc=kTCi3PaJ1p2UnRa-BeXjGu2LN2OprOTw@mail.gmail.com>
 
+On 12/21/26 16:42, Jirka Hladky wrote:
+> Hi Qais, Chen Yu,
+> 
+> On Mon, Dec 21, 2026 at 8:17 AM Qais Yousef <qyousef@layalina.io> wrote:
+> > My major concern is not specific to cache-aware. But what I'm seeing is that
+> > scheduler have a lot of embedded policies that ping-pong and without pivoting
+> > to creating mechanism for users to pick their trade-offs, we'll continue to
+> > make our life difficult and encourage more to pivot to weird ways to get things
+> > done.
+> 
+> From the testing side I see both halves of this. Good defaults are
+> possible: with Chen Yu's recent fixes, the POWER9 stress-ng sem
+> regression we reported is down to a few percent in most
+> configurations [1]. The trade-off underneath stays workload specific,
+> though: on that machine co-locating two threads gains about 5%, while
+> two busy threads on one SMT4 core lose about 30%. The kernel can learn
+> the topology, but not which tasks actually share data.
 
---zcnsekw7xwunsb6b
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v5] pwm: Don't read the chip after dropping the reference
- in __pwm_put()
-MIME-Version: 1.0
+Maybe for NUMA this adds some sensible extra default for co-locating. But in
+general, I think making any assumptions about co-locating is not a good idea.
+But we shall see as this gets wider adoption.
 
-Hello,
+> 
+> > Note that I have seen issues where keeping tasks on the same CPU to share L1/L2
+> > is beneficial - and I'd love to see cache aware work outside of NUMA systems.
+> 
+> We have such a case on Intel Sierra Forest (Xeon 6780E, 2 sockets).
+> Each socket has 36 modules of 4 E-cores sharing a 4 MiB L2, and one
+> 108 MiB L3 for the whole socket. For fork-heavy processes whose
+> children fault in memory shared with the parent, the L2 module is the
+> boundary that matters, but cache-aware scheduling works at the LLC,
+> which spans all 36 modules, so it cannot express it. stress-ng
+> --mmapfork reproduces this, and containerized network functions show
+> the same pattern:
+> 
+>   children in one L2 module       561 ns per page fault
+>   spread over the socket          757 ns (+35%), 6.12-based kernel
+>                                  1310 ns (+134%), 5.14-based kernel
+> 
+> stress-ng --mmapfork goes from 151 to 206 ops/s when the children
+> share a module. Orchestrators hit the same boundary: kubelet's CPU
+> manager is being fixed to align CPUs to L2-level cache groups [2].
+> 
+> A mechanism where userspace tags the tasks that share data, together
+> with the level at which they should stay together, covers both cases:
+> the sem processes simply stay untagged, and the fork children are
+> tagged at L2-module level. Chen Yu's point that many deployments need
+> something that works without any configuration still stands, so I see
+> the two as complementary: in-kernel heuristics as a conservative
+> default, and tags for the workloads that know better. Happy to test
+> such tagging on Sierra Forest and POWER9 once there is kernel plumbing
+> for it.
 
-On Fri, Dec 25, 2026 at 03:25:00PM +0000, Suyuan Wang via B4 Relay wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
->=20
-> __pwm_put() drops the chip reference the consumer took and then reads the
-> chip to drop the module reference:
->=20
-> 	put_device(&chip->dev);
-> 	module_put(chip->owner);
->=20
-> If that put_device() drops the last reference, the chip is freed and
-> module_put() reads freed memory.
->=20
-> Usually it is not the last reference. An open /dev/pwmchipX keeps the
-> chip device alive, and a consumer that is linked to the provider with a
-> managed device link is unbound before the provider puts the chip.
->=20
-> It can be the last one when the provider's probe fails after
-> devm_pwmchip_add(). A consumer can get the PWM while the provider is
-> still probing, for example through a pwm_lookup table; the device link
-> is then created in the consumer-probe state. When the provider's probe
-> fails, devres removes the chip and drops the provider's reference, but
-> the device link only becomes dormant and the consumer stays bound. When
-> the consumer is unbound later, its pwm_put() drops the last reference.
->=20
-> With a test driver that forces this order, KASAN reports:
->=20
->   BUG: KASAN: slab-use-after-free in __pwm_put+0x21c/0x260
->   Read of size 8 at addr ff11000004b85530 by task swapper/0/1
->    __pwm_put+0x21c/0x260
->    devm_pwm_release+0x23/0x40
->=20
-> Read chip->owner before put_device() and drop the module reference
-> afterwards. The module reference has to be dropped last: Rust PWM
-> drivers set chip->dev.release to a callback in the provider module, so
-> the module must stay loaded until put_device() has returned.
->=20
-> Found with a static analysis tool and checked by hand.
->=20
-> Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
-> Cc: stable@vger.kernel.org
-> Reported-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
-> Changes in v5:
-> - Add the two comments Uwe suggested. No other change.
->=20
-> Changes in v4:
-> - Go back to the v1 code: read chip->owner into a local before
->   put_device() and call module_put() after it. v2 and v3 called
->   module_put() first, assuming that the chip is always released by
->   pwmchip_release() in the PWM core. That is not true for Rust drivers:
->   rust/kernel/pwm.rs sets chip->dev.release to a callback in the
->   provider module, so the module could go away before the release
->   callback runs (pointed out by the Sashiko review of v3).
-> - On Uwe's question on v1 whether the compiler can move the read of
->   chip->owner after put_device(): it can't, as put_device() is an
->   out-of-line call that may free the chip.
-> - Change the subject to match.
->=20
-> Changes in v3:
-> - Rewrite the commit message to describe the failed provider probe
->   case and add the KASAN report. No code change.
->=20
-> Changes in v2:
-> - Call module_put() before put_device() instead of reading chip->owner
->   into a local first (Uwe).
->=20
-> I don't see a way to exploit this. A consumer has to get the PWM while
-> the provider is still probing, and the provider's probe then has to
-> fail after devm_pwmchip_add(). In-tree that is only possible on errors
-> like a failed hwmon registration, during boot or module load. I don't
-> see how an unprivileged user could make that happen, so 7.6 is fine.
->=20
-> v3: https://lore.kernel.org/linux-pwm/20261217-pwm-v3-1-7b0fd5aed642@gmai=
-l.com/
-> v2: https://lore.kernel.org/linux-pwm/20261119-pwm-v2-1-fe761df4f272@gmai=
-l.com/
-> v1: https://lore.kernel.org/linux-pwm/20261119-pwm-v1-1-adeff0cc366a@gmai=
-l.com/
-> ---
->  drivers/pwm/core.c | 13 ++++++++++++-
->  1 file changed, 12 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/pwm/core.c b/drivers/pwm/core.c
-> index 4c6d716e5fde..6d3d1a2d88cb 100644
-> --- a/drivers/pwm/core.c
-> +++ b/drivers/pwm/core.c
-> @@ -2020,6 +2020,11 @@ EXPORT_SYMBOL_GPL(pwm_get);
->  static void __pwm_put(struct pwm_device *pwm)
->  {
->  	struct pwm_chip *chip =3D pwm->chip;
-> +	/*
-> +	 * This is used only once, but it must be read before chip->dev is
-> +	 * passed to put_device() as that might free chip.
-> +	 */
-> +	struct module *owner =3D chip->owner;
-> =20
->  	/*
->  	 * Trigger a warning if a consumer called pwm_put() twice.
-> @@ -2038,7 +2043,13 @@ static void __pwm_put(struct pwm_device *pwm)
-> =20
->  	put_device(&chip->dev);
-> =20
-> -	module_put(chip->owner);
-> +	/*
-> +	 * module_put() must be done after put_device() because
-> +	 * rust/kernel/pwm.rs sets chip->dev.release to a callback in the
-> +	 * provider module, so the module could go away before the release
-> +	 * callback runs.
-> +	 */
+The tagging is meant to be automatic via a workload transparent service too.
+I have some proposals but need help to plumb the cache aware into the sched qos
+interface I proposed. The goal for this service to allow changing the
+configuration and restart so you get what you need (at any point of time); you
+don't need new kernel/reboots or even restarting or modifying the workloads.
+But you need to understand their bottlenecks to setup what they need.
 
-@Michal: Is this accurate? I wonder: If put_device() drops a reference
-that isn't the last (and thus the release callback is supposed to run
-later), can it happen that module_put() drops the last reference and
-thus the registered release callback points to potentially freed memory?
-
-This concern is orthogonal to the fix in the patch under discussion, so
-I'm applying it to pwm/fixes anyhow.
-
-Best regards
-Uwe
-
-> +	module_put(owner);
->  }
-
---zcnsekw7xwunsb6b
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsxooYACgkQj4D7WH0S
-/k6J9Af+Pws1H21JpOciQekQWTTU6HuaUGqiqMXqlM4WPa028xtre8vSnKUYx5Lb
-suRFkrOJLHmoRGeMM7r5kuvHlm++EwXqZb60GgCUNyxg8vmEaVEO7cnRyclBE/NP
-6AzqxMVncoVundF4xOtfhOGsek37nujkPLzsWI5RQoqLhuxHdSPxDaHptYoX7UGO
-pkQnjvT0mDi16nyKqPbUkX1YJk2ClRWUPFV3mQbwlAUGbNNC8tMHlkXkUY4MNbHU
-RFTQpzL2MGrFlQ+xwUCzTv8pgTsXqA6k+Gqm13SoGhjq6OUU09Omb2CzW50JY12B
-NpW/Mt3F/pIWFurny+O8UG3N3lfFZg==
-=MZYq
------END PGP SIGNATURE-----
-
---zcnsekw7xwunsb6b--
+> 
+> [1] https://lore.kernel.org/all/CAE4VaGBb_T+cFEcbYWvsZhK1j8Y=P8X1R4r7i1ExYFh8tk19Tg@mail.gmail.com/
+> [2] https://github.com/kubernetes/kubernetes/pull/144253
