@@ -1,79 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798383100;
-	b=FGJqTKt6mfEeQwv0XCYvXwOfOuZSFkgqUCCDa/59syZivZC375Kh9wdhwMCW/0HfhgNH
-	 q8tOQnMYzaw/WPy3t4qUdmpH7FkaWz3dvqzIxQuOiPprD1fzUlsl6/4RwiftsUnUvkrw4
-	 eK/cPecE7XSFFkcm0bDwlu2c2oK2iy1aDDplKvWaUt0k/HIhtERjwYX8rQjvzDZYvAhjs
-	 nnd65nrIxXSvn06O1oU+rbKuNJnnBcHjawj0yEGSFGmOUg55Zr25d+G3FMcRZ7e+VvLoh
-	 4nCNEJJVqyUpcNaCBrFpCBIiSaTwIQF/ksVEBeJXpSrslKwgRzNB+12M6EVkND2PyLg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383100;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yjFVZ0YoqR57VnJjTfz1AHw3QJ2TFIbBvhDSycKrEIE=;
-	b=lWrdYz8tjYYFLH926M2YpKuGzANL5DKkUvcF+KOvRnbkJ1QqIyyTdq2FssigXdZkbAXO
-	 bBJ7vBdESHfCwV86suCL63ghc8VAPWOKK+rzAAxkhHZLP/b6/7L4cNvu7AK1fGNjD69Wa
-	 zOLpuqF1TfJYlpjbIwNBxL9brwBkRRmemRlB7ER/FkmN2CQxuuV5HZuaf7H8lvYXNHXgO
-	 G6+RFSdERIe+ilf4b5wU+W+xR/2QyonctcOC8TY5XMASR/rbrc8J11K1lb4n0c+bCDq8E
-	 10Hc85lgRR4Q+KY71lPid9+L+kh5Nh61KlcXhNPhHKVu/CuT+iCcwj4jAtFb+sycXBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HeXeU13Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 460A0606A321
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:51:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HeXeU13Y
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798383100;
-	b=O03iVdBzF1d6hNcu7E1TCHBY/FRMLVo3k8VSDfayLhcT3xhesyUyGc+qH+qDp84r2xFr
-	 y5Lei9+jDapdbe/b/5dsuPbEqYAQeGGqAwCGUu9UNX/VP3isYWY322iwp1vMEqY7WlOWI
-	 Qv8kPkpubRkv0Xvd46oIVoc9Q2oNr2rxx8ChLMQNTBUR8s1QHhfjcAnrERU/QmsNgx8Xs
-	 auu6+OGeWwebLTZ8Nc7WkoDlSjP77tTpK5trW+zHse4nQVB6sTwfzG+w7iIA+75pW/4UC
-	 6N2iF32/kVYsBpFtQIi5udwOuvhyT07neFIVIuXTTpCzVr8JylqWbbBenGcZruckL5g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798383100;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yjFVZ0YoqR57VnJjTfz1AHw3QJ2TFIbBvhDSycKrEIE=;
-	b=h0Hmhb00xoyJKl+ACUdBAcbZDkFgy9B4if00am0jdReAlEI0+u6g1i5bHvaTwq8U6EWj
-	 9M4bh/ctvsCRJxnDjJGiMGiMj75cZgkZhcCDL+isTbu56j/TNzrsi3dB8xDvbMKssBldh
-	 bp+N16Eq4uoKOHiNZSA97ihev280Zt4qAm03haZobKMxH3rWPOBPZOVkhLunD8HuXUWOK
-	 N0rOVBzgOx3zr+Bc3j4fqsrerWDrI98TpuqVx31S4i+nJuy1oGAoA/AXAANDqB7zO7KjY
-	 drHoDfHBN5DWIPqoKXbjc1PNEm8ushinLq+maIG1zBnFOvi1cZa7zJHyYtr4nHg0VGg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798383118;
+	b=ygUf3/vwO3McMtqYWc1mHBK9VTcY1ukULbTKpGLOJeUDGvVYuA58vpSbBiHtg53GnEcZ
+	 SuuO49HCp8udoK9J/q1ablJUkvEU1TMvTOgR8LBx63FK1oQ9GoHHOLncr/idzIEsz8gor
+	 JajWx8m2TUf1BvX0Q18/iwLvcxcnMnnN/B+lriLqzopSBboEjVQLXu9HsU42UbKZWHN2g
+	 I1XtAG+l7Ymw4Fbq5KKupP95zV7/E0Djseokx4HOQy+QUVvepc282+s4b1Lj+wx117NsA
+	 h4kaAsLdj2TyZnsLqM4NVdsjNJNfJf1kYM4Yz5GOv/2ZWq2yIV3ETTorih6xWwv3yrg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383118;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dr5Jx8b/GtnrvcuHsog1eXwNHUumPzQFGbMMG1/f/p8=;
+	b=Du4Z54lcauyvn+IsfnNDwEzha7xYqpnpNcZNU1JPxNl8OQTKwJpFB51mWY+Lh3xBteXP
+	 iaesPi1tIlsh2PSbovZfb4Nv/szKnruSGJS2wTOcNWtIuNodVVrY9mPU3NQpJ/fuv0s+b
+	 8nl3Q45H1E2+kfVsbAJWEGlG4gJKUIkaW+tbM907aFss4dn0pCNVdlbGUF84XfGuu5O/1
+	 AnV6iaOiaT2oVUb5bIJIOo/YQPpH2ClNv0ptKWQFyKOLHJBqnpLVy96cmNNTFbgyxnCkO
+	 +rbkC6oUdSW8g1ZDXNqLGIJvLTcTPw1F4TSyi4DKQjKOYN2+rkptMPhzIWZ0ItKMaYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hOG+Qi6M;
+	arc=none smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9FC441F000DB;
-	Sun, 27 Dec 2026 14:51:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798383100;
-	bh=yjFVZ0YoqR57VnJjTfz1AHw3QJ2TFIbBvhDSycKrEIE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HeXeU13YkQYz1DU3IPcb9o8aVcpGYO8X9Nqxgn7HMA7sWQ34TpT+2vYWMpipmDVLa
-	 wmPbLpWzo3uIdl7fXjFrRSaqK06qY4YKbE7YPkGdIQllwcprDkRTX4WS2seGz/Dozo
-	 oqpbdVEhGmWUftHpsL1BWxj9WMbkFNFfv++TEFzKHlCVSFiMMcxjQ+GdnLI3Q77upy
-	 I1tLj6YBAsZe2A809ChJCkQ1aqbIzc7nt52GLQPe3bwTYPQAIfN2IpqyQOasjNbtJn
-	 6oaTkdC2iLQQBu28BAZnyDZ1HKbjxTsWrsA8fIUfPk1rAXcWnSPU2X+NgQIYpgqyac
-	 9N+8jwOOgk7qg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2E785580E5;
-	Sun, 27 Dec 2026 14:51:39 +0000 (UTC)
-From: Egor Demkin via B4 Relay <devnull+proshkapro25.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 17:51:38 +0300
-Subject: [PATCH 2/2] unwind: Fix return value truncation in
- unwind_deferred_request()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82B0E606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:51:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82B0E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hOG+Qi6M
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-92679414c12so6913136d6.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:51:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798383117; x=1798987917; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dr5Jx8b/GtnrvcuHsog1eXwNHUumPzQFGbMMG1/f/p8=;
+        b=hOG+Qi6Mh7Xhc54DeBNipPP18gKvX4CzHvDhQ28movT6ObXbAlV/U2rgXe/IkT1zul
+         DmTNTPEu9YWxnk0kCyOlSJgyu95fFXD7j/ZZ+oTHp8/UOpBWdVfKJ90c9h2qwn8HdnvM
+         fh7YDubgxEn8tQ74+fmpR6A8glaP8GfBe6d7pwWbSUZJdx9qANFH3vxEjXdkTm7/3C7Z
+         h6y1PSBDQDwk8Km8CzNJkHij/th3a1ZNMfeaFPwC6A1LsF2nkj2pxj51UyBHK+JZ2rgz
+         4Muk4AB9kYKBdsBGFO888vl5e63BLuat/Ob0jJsccNHgWAZUrOJ8GQRMzFyIXU0hnMd4
+         qL3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798383117; x=1798987917;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dr5Jx8b/GtnrvcuHsog1eXwNHUumPzQFGbMMG1/f/p8=;
+        b=i6JA/zwfmYV2vpWYcNr1hJLxVYzg440/eaLSNPGg3nCx4mbubXtIxNSgiBApkYg92X
+         +QsVbqV6O6RJGAeNHYa7tcqEHg0ijzQkHu5wTtmVQP4LFDjF3Rgq0nkI5JMRLX1Kh+8J
+         c76sdnDJoP7vooByaPSQKZsJw4RAhNb1Fope7sSDlKNmPrawNJtQWhyok2SHkOM/2zzK
+         9YgdyWOMZxdwbWEX6DcJ8JE5VkP7CHUJ+Y3muYKuutaQYndq9nmGs5R5HCWk27rINgXg
+         TYy0f204NT2/BTrYvd9WE91qPJM0HJ83EWYaE53I6y7kzL626VYQ42LLXW7+Qdq1Q8WF
+         xI8Q==
+X-Forwarded-Encrypted: i=1; AL+hErFahYF+znkpiubmq5+4bLhvOYfdRpnR+irWTXO1Tv0tkjcKNTludPE4kt9M1JeZL1ph+geYCdmF1WkQ8+4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uECjr3Jx6HVDUR5kFRT0M5ORI5rXYUL3SFpL2o67mlPWNGlq7L3
+	K7MvI8VDtXsfcbbCjqe/FeIapY3HBJALKcRU7HgritrfE3w4HWE8hNQX
+X-Gm-Gg: AZFdTZfMRqUHDaL2sCOSD4+jR7OxwpJ6lV1+DEPo9nQVMOZAZ+ClT520UPk9uNe2qUd
+	ALbB8IxnTwg+c0LNTkVat/DLUsyUJPOAxqXBUIy1YMZB/tpRncN7TNP3aUuOgejeKKkPrb+eqME
+	Wrfgh29YXTRYayrNlxN9qFjQqy2BaGLKUhasUNa6pcGuK/2RgR5wry5vtlnjbNxi+5+SUfrH44x
+	ysuUzcg8jqgUPHW1aPspNeAOk25HvHUBHsqJXeunmmbLLKjO5JFBhM1gbEJHQJ0HozKTLL1wFaC
+	MCP/sXMKjlWb/X5/eh/b4dUxRVTJqgpjTjsm4JOxXen0TS34ISqFgvDVd9qrvyjc0ijinItfdNU
+	xbKwMQkY5zzSkTiYBXXU2oZh2SdY5KOpq2tJu8bhRjUrcchxNjFI35Z7elI4gAxcL9NuyWvKEEe
+	KJw10K5Sk1YN7+rYw/ZEOq6PBRwi4CUmX+ed3MFgu/Hl1MDsUGgV1m207c1ylB4LIpe0TCLQ9SG
+	6cmsQP2mMyDzE5Jd7v7JOtipKfNwxFcaYo6Mgl9y1Ti13MhGea8iz/kMrJMigskguRXdO34MBgq
+	h92Q9N6rnG7Il3K+YhHtzY1Jl3aEfTGB1yZdSSKj6IGfuztwpKj/sGWiUKz99stKILTiSthv/cn
+	G9M6unPpu5txvpwUe6gX780289Kux4pZnBFkM8reCF2i4BWYkcSs=
+X-Received: by 2002:a05:6214:3d10:b0:926:5d00:93fd with SMTP id 6a1803df08f44-9265d0095edmr169715856d6.50.1798383117169;
+        Sun, 27 Dec 2026 06:51:57 -0800 (PST)
+Received: from localhost.localdomain ([2600:4040:203c:a500:1016:a66c:3ddd:3b5])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247ca269d3sm199071306d6.19.2026.12.27.06.51.56
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 06:51:56 -0800 (PST)
+From: Pengfei Zhang <zhangfeionline@gmail.com>
+To: Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>
+Cc: devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	zhangpengfei16@xiaomi.com
+Subject: [PATCH 0/6] of: Fixes for the sysfs side of the devicetree
+Date: Sun, 27 Dec 2026 09:51:49 -0500
+Message-ID: <20261227145155.70808-1-zhangfeionline@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,70 +97,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-fix-unwind-deferred-bit-handling-v1-2-5b39ef9cb7c7@gmail.com>
-References: <20261227-fix-unwind-deferred-bit-handling-v1-0-5b39ef9cb7c7@gmail.com>
-In-Reply-To: <20261227-fix-unwind-deferred-bit-handling-v1-0-5b39ef9cb7c7@gmail.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>, 
- Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-kernel@vger.kernel.org, Egor Demkin <proshkapro25@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798383098; l=1667;
- i=proshkapro25@gmail.com; s=default; h=from:subject:message-id;
- bh=4Fn412uUFJOzs7wBJTs5mWfxLJDspwPode8OTfEUjtY=;
- b=Gb9HgnscVoeIPEljaznBDh9fIoCIfwvQ6oZdDYNm6VsvziD104mXpRzZfjponKp/UCUHuFD6Y
- mDpX6bc2znyD4TzIOnun24iMpVbD61mfRvKK2Q3s+1xyS+cypORWiB4
-X-Developer-Key: i=proshkapro25@gmail.com; a=ed25519;
- pk=lPvmeHvlHeXJlyelj/bUyf9EGXhEGGv1OIf1eEnVyME=
-X-Endpoint-Received: by B4 Relay for proshkapro25@gmail.com/default with
- auth_id=2012
-X-Original-From: Egor Demkin <proshkapro25@gmail.com>
-Reply-To: proshkapro25@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Egor Demkin <proshkapro25@gmail.com>
+Four fixes for the sysfs side of the devicetree, drivers/of/kobj.c, and
+two changes to the unittest. They were found while testing other
+changes to that file, which are posted separately on top of this.
 
-unwind_deferred_request() is documented to return 0 when a callback was
-successfully queued, 1 when it is already pending or executed, and a
-negative error code on failure.
+Patch 1: updating a property of a node that is detached removes and
+adds a sysfs file in a directory that is gone. kernfs warns, and the
+name of the file is freed twice.
 
-However, when the atomic_long_fetch_or() fast path detects that either
-UNWIND_PENDING or `bit` was already set, it returns `old & bit`
-directly. Both `old` and `bit` are `unsigned long`, while the function
-returns `int`:
+Patch 2: when safe_name() cannot allocate, a NULL name gets to kernfs,
+at once or when the property is updated or removed later.
 
-- For work->bit == 31, `old & bit` is 0x80000000UL, which converts to
-  INT_MIN (negative), causing callers such as perf to misinterpret a
-  pending request as an error.
-- For work->bit >= 32 on 64-bit architectures, `old & bit` truncates to
-  0 when converted to `int`, returning 0 instead of 1.
-- For work->bit in 2..30, it returns the raw bitmask rather than 1.
+Patch 3: when a node could not be added to sysfs, detaching it drops a
+reference that was never taken, and the node is freed under its owner.
 
-Normalize the return value with `!!(old & bit)` so it consistently
-returns 0 or 1, matching the early `if (old & bit) return 1;` check and
-the documented return contract.
+Patch 4: when a node could not be added to sysfs, attaching a child to
+it dereferences a NULL pointer.
 
-Fixes: be3d526a5b34 ("unwind deferred: Use bitmask to determine which callbacks to call")
-Signed-off-by: Egor Demkin <proshkapro25@gmail.com>
----
- kernel/unwind/deferred.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Patch 5: the unittest adds the sysfs files of the properties of
+__symbols__ twice, which leaks the names of the first ones.
 
-diff --git a/kernel/unwind/deferred.c b/kernel/unwind/deferred.c
-index fe5f03c61..e70de126b 100644
---- a/kernel/unwind/deferred.c
-+++ b/kernel/unwind/deferred.c
-@@ -285,7 +285,7 @@ int unwind_deferred_request(struct unwind_work *work, u64 *cookie)
- 		 * have also set pending and queued a callback.
- 		 */
- 		WARN_ON_ONCE(!(old & UNWIND_PENDING));
--		return old & bit;
-+		return !!(old & bit);
- 	}
- 
- 	/* The work has been claimed, now schedule it. */
+Patch 6: a unittest that updates a property of a detached node. With
+KASAN or slub_debug it shows the bug of patch 1.
 
+Patch 1 needs no failure to trigger, but no in-tree caller updates a
+property of a detached node today. Patches 2 to 4 need an allocation to
+fail and were seen with failslab. The traces are in the patches.
+
+Tested on arm64 under QEMU:
+- each patch builds without warnings (W=1) for arm64, also without
+  CONFIG_OF_DYNAMIC and without CONFIG_SYSFS, for powerpc
+  (pseries_le_defconfig) and for sparc64; checkpatch --strict; sparse
+- the OF unittest: 466 tests pass before, 471 after
+- KASAN, lockdep and kmemleak, with a test module (not part of this)
+  that adds, updates and removes properties and attaches and detaches
+  nodes while readers list and read them: 4.8 million changes in 5
+  minutes, no reports, and kmemleak finds nothing after the unittest
+  and the test. Without the series the same test triggers the bug of
+  patch 1 within seconds.
+- failslab: every allocation in turn failed (fail-nth) while a property
+  is added, updated and removed, while a child node is attached and
+  detached, also with the name taken so that safe_name() has to rename,
+  and while a node is attached that gets a child afterwards: no oops
+  and no KASAN report. Without the series this oopses as described in
+  patches 2 and 4. What remains is the WARN in
+  __of_add_property_sysfs() when sysfs_create_bin_file() fails, which
+  is there on purpose.
+
+Pengfei Zhang (6):
+  of: Fix use after free in __of_update_property_sysfs()
+  of: Fix NULL pointer dereference after a failed safe_name()
+  of: Fix refcount underflow in __of_detach_node_sysfs()
+  of: Fix NULL pointer dereference when the parent of a node is not in
+    sysfs
+  of: unittest: Do not add the files of __symbols__ properties twice
+  of: unittest: Test of_update_property() on detached node
+
+ drivers/of/kobj.c     | 17 ++++++++++---
+ drivers/of/unittest.c | 59 +++++++++++++++++++++++++++++++++++++++----
+ 2 files changed, 68 insertions(+), 8 deletions(-)
+
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.56.1
-
+2.47.3
 
