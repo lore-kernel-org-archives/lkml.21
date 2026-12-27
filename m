@@ -1,109 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798377115;
-	b=hKqejx2E136i0dExn7F0YWfU5pM8zKUjSzrNsYGsPqQZaIbK4yzUqchRmLKm8H32pzSB
-	 OWscDo8HmgQNsusSmU1uvr4YJtkLacVDKCINhv870fTJDYmm+EsZTbcYzTpdM2DnPgFVT
-	 M+UudBnejaYj2DOqUKsg1JtxEBr5i3/SlifRmhp/6/BFp2uv5ckD+huu59Q3QyV5Mbijw
-	 zEiBcTCDhdUSpKWXojp9xSryGpO2l7BnJgcSF1uLJjFBE3pa362AIAiJnzzt5sLU9ap84
-	 8e8aWQpDfAw9aY1b1XOyitvC7bAgfAYmjw3VRdakoHok2y8HC6kg5J/tYpBknMjxVSw==
+	t=1798377418;
+	b=fnGdzL7k/7jC+XodYoYIDw9qKI0IqnKAKXQvGQKSQVXfqPFmBpEr65NvHrqmO07GF7B7
+	 JmwBWLNPQXWdbF849OFkYS/G6S/xLbJhzZi1Zpq3M7tDc5IUlZWjOwxjccXVocbtewhCX
+	 XkO/TcrebuJifxQ18xn6ZbmzuvQRNzDUnkBV5zjGNOgLyxDB2QJ9dKkPRvfUXEvE6K5u+
+	 3+VJRY7qGXm8Ht4sW7PO7u1x+hT9Xz1nTx0KhEJ49YqAn85z0GY/lHVlqZXe2skBoldtK
+	 KGbDAIb6TtvX1EWMzVETwgayyeWtI4qcx+uvj3FOsr/4eXigE/8R+t4LySDNVT1HUXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798377115;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798377418;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4dLoGLPpdMe3mE7WuKrf9OR0g2NBzwCrByNxxlpt1DA=;
-	b=CyW4b68dXa3Pt9uwrHItLSHnu6tAoa/rKQlu5we0LGBcDzCoIoRpwnX014LbYksYzjD/
-	 Mxbjhz1FJuLYPDDk4YwHDhJwISmFPBxgz0kaJVfz/6GR8FgY7d2AbY6Gd+6OHHJ2PoIAJ
-	 lK4GLxG/DSLVrZSN1L4Esk0OeUaKXtBWZ8LMwlJQGv72vh1i1PyI7TrlAQTbjYiLglyFQ
-	 CH10FExmOV/Fp9U3PE6ZFH0gP2EuHCSikm64ln2CGMLnVKfnuFQ0EnIINUmWdh6D6lzGC
-	 OOvZkiZj5gWTc4+nS/3zoMZxpT6wlkhA0v2kvBmOFUWBifpsB2ILkuYp8XQiA8hYPYQ==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=jZHKwSWbcC31GJOdKVrDxFQsFAJYrj9FZl9XcMnXljI=;
+	b=4fa8gs/I0sFmyuD6yBZkyDsdnGzWq+P9cRPgGJFIfruc0BwFAaYw06qMc7NmY3a6BVVm
+	 jkq02wQd6IQ8Df1k3fEdBCa9BRLXr3xJSlVb7Kd8IJAHKaJoac3T28ebs4Yjs3riTjNCf
+	 eHSb8vLbuB97Hh+dkVjLd36oVWLyJgAkP53F2vH1faV0PrCeVbI1mN9rAilBFUiOG9eYP
+	 uyT51hafroCMCXYWMZkr+VPTYEGABPnnQVXLmEXS/qyjdvzlWpdrG3BU33TztOl+8dBr3
+	 olz+wXWrYzsNgipiky0u8wTO1RzwJvXMLorbR1/ucyHp4LntmpGrsXU1BThszJLDo3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="YAlM/8ug";
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ASUw98Gx;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5C6606A321
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5C6606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58C0606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:16:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B58C0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YAlM/8ug
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38aa699ce1cso7689797eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 05:11:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ASUw98Gx
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f1507310a7so1355365f8f.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 05:16:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798377114; x=1798981914; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4dLoGLPpdMe3mE7WuKrf9OR0g2NBzwCrByNxxlpt1DA=;
-        b=YAlM/8ugJOGkDo9cpyDBBRveDYSv/xUCxXjRzDAXVAR0SsWGKcZ/SmIMeoDYlnlTeY
-         WcRO5qKPHuFoFRhjEgFEKo1Frr4hbqaW+33uPS8LtEODXbOXdhxzhusYyCv9HVsmTfzN
-         fQnbKuJat/hGX3lFv3aUbBCPmEArWglpVrcrGc3RfHLymqF7AsHa8Q8I++ZRKQyhVN7A
-         kEa1R5YW6vQgelb0v8pc26rr3gVLkwmMc8XFHDEkl73lVT8mBAY3TnolOKkANrnOvHTj
-         iGuWXKfmseiTY+uz0LLftKuCkD+6mYRauxfHaGrEyEsEICebwBESnOnFoCaWdca1GXNb
-         Qb0A==
+        d=gmail.com; s=20260707; t=1798377416; x=1798982216; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jZHKwSWbcC31GJOdKVrDxFQsFAJYrj9FZl9XcMnXljI=;
+        b=ASUw98GxBZ+s80Y8iDkXKtmaiP/a01vFsccX7ickLaRA3wCr7UqK35iL2GT+WboMv/
+         mhBEULikvvujVt6DlXsky3XlOAgZSv4d1+m1Tcwc/tdQNCp1rFwhxBlHy6qMIdRV09la
+         7tiHGfK8dQW3ivCfY/KCxMdc3X9DKq/cFUBRGRPm9Gcd849rnF4RfaSS5euANH4BPWnI
+         Ee9BvgsTLpglbRm4dl9gDwYUmZP7bsZ3mVrYcdK158umw/QxzM3Sy7Y7bkrM4AG2iJa1
+         hJ1eeUmepRPT4LFV3wrMEiAUdewqVMev4HTILbTLGfqwswRkzNSXhBjCZwANeGI7w+A+
+         JGuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798377114; x=1798981914;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4dLoGLPpdMe3mE7WuKrf9OR0g2NBzwCrByNxxlpt1DA=;
-        b=TEQkYB5CizSJlhlXLLxHIIY//qgdpG+mzky8po7xXwdDWqgsD+Lzyj55hjYfBA/+0C
-         vhglEzPqChike5XVJWJB9k3s2ZwtinRGAoK9m7lYa1tcs67LEj+LJIrGp2jOXdbWFDOB
-         c1tXupQcAwFQnpgUned/aKgzbf6nfnxWe2uhm0K6/oWCV9Qo/46SOiuukwpPIGyLM5X/
-         hRS6r/qrdmsmYepHNrCQzu2gELgLFfQ4jpSZ7Vh0aLSsS1RbcrRAvmdoJbTSyn2VWB5q
-         HBXzxz7QVE74AOYenf1csodAzCyD1ekkGkV/fxDJG78W+eZ4LP0fXJBFqhgbqwv41Zep
-         yqjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEz+n1RxbvbKNqo3KUq81Avnzjzbk9GJGzNQsb3YBZfB9O4y/dVdh+c5QLyerC4cgqrCiyhFG0miBDPjiY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWPTyVUCqrbREjEhRZ3lOQ+x/TKW5tSmqG4BuouRvjfXzVULvQ
-	/mkfB3XSJkX9A7Yh1rHy94mm+ci7ACUdykkvdyfHNSRXsc9iRycESY9g
-X-Gm-Gg: AZFdTZeWxGW+ei69ZYmA5wu7MXYXsHyR/q3v48tPtrjCgtS46ee5pyh263W6eHx2klx
-	b0aK3Q6KnNTplFu5mNfOaGy0BQ+pb+XX1OLW9uE1DEIGtLGybSo4JFZ4sbI42FDtRD71uXehZBK
-	E7WnyyLL4FnrNYyiLhcibafhzr7Wx6uEH0OoScxbxBC1hrzJsKyeThoaAi+QaVZLkKY+fDfaO53
-	XdNdKsAbXsZIG6XYPzEtFyyNX9YiWYK+lDJc55ZM2MGKjXgJWK0/lfbplIp4Q/ini9I3ftHBy0F
-	+4SS4l9C8nLQreg8EsEjOtGnogT6/6iMGhBt9XzgtBpO8ZAfErMDt7nfBtv/9XiDmDw5EuO1EdY
-	6mjnEEVafmTbGdCaF8FlIrddjnfpkGkJ2Qv5fhziam1pJrlMNDz37wlhCPQrFikHxMUo+Cwn0XI
-	oK9J49P87h8fvQ4JAqrOCMHurdWHOf5AGOhVQQVdH1nojv+zs+dMKMq+Yhq/SH7VAF1EtFMBOms
-	DP4tn0skLbZK1l0d2waGLl5k46eFtrZzGHU/QQSBBfFvuYuc19IpfR4XtliMpaVQKxtDjSgUCPP
-	ZVR10S8RBtgF6dzwKrh+Ht04302Hx2nUvTpuqSCkG0s1KaJW+sEn+3dshrl3+GyW2dUtAv4JlkE
-	wlfdyR/zgI44rjJuh8vAP1ZE99ljkn7Lw1zWxlwkPDbBsLYyEF/ZLsgW2OEdUGwXT7XIEB5paCw
-	Y8Hvbab6ZCNA==
-X-Received: by 2002:a05:7300:6da4:b0:386:d0f0:5f75 with SMTP id 5a478bee46e88-38b2783baf8mr22670265eec.6.1798377114192;
-        Sun, 27 Dec 2026 05:11:54 -0800 (PST)
-Received: from rahuls-x2elite ([117.250.205.36])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm26402538eec.13.2026.12.27.05.11.48
+        d=1e100.net; s=20260707; t=1798377416; x=1798982216;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jZHKwSWbcC31GJOdKVrDxFQsFAJYrj9FZl9XcMnXljI=;
+        b=giPulMI3EsSZTkwIBjL8iTHwpueYgzkx4iqCHbqD3cERtm1B+2jC+ouV3s5vV3w1v3
+         zQ6wmfUfW3XHQZvOOcZOFPfBE5mtUG2rDUObS5Lf1dOgqUtZBXjSyzNfmqBbLr7SMiwF
+         SJxMPI+uLjPVrh3RJsB1zQgzlCtEBPvhOcAE5t5hs1JkPSQjUqtDclBVCdmlminl44pF
+         t+VFWK5pMi+TJTh5KMKwrxwBgq9TXO6qJsYMmfff3OxuaZh9kEEPiNAxQa4PgrhMetza
+         eY1MJol7TZOlkZtI6GNfjIf63FyInkStcpuysaxmoXwH2yb9bi+TgxrddM/E/R4Pxq7d
+         DLfQ==
+X-Forwarded-Encrypted: i=1; AL+hErHGkz6WMkxDbn1MWu1GzsuHYxDrFotAL5YHeu8VSjtaZENFfIQaXKbNZrkPvlcUZl4bLwK/7xdBbQwIa6k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvwqP5TburdWrIaS2sxRjTPDha3pCJuDKA+SImynMM4tOYYgCL
+	dnmy6pCTNU4F+9cXYli5mkfSJe0z+sbduUjVbfRJZwuBIlZlLtMyV2Y4PnjOoS/M
+X-Gm-Gg: AZFdTZcqTrq9Cmu+/xbI8A5mmeeJIHyfk1UpT2nX1gE+Z53sDJVr2dWhFzLY5vdRP9s
+	rI2JYYMkuL68ZiL/Kd9DuJV9dFnWiPkfzDDu5B6ZlaAWXkYoW34StPmH+HIIIFNCEJGYhQZItFz
+	f7pVkVtM5knDERLDmi5i/X566orL5fazeGbUzIULBP+WViNxCntmDwZPBjPjUWe1fRDaxWCOMz7
+	JwUo57+0jcOuaxc0MIs9wNlO8nsfmuUrrBh/blA3w8BpN1a54cZGqDk6kP+8prPz0uss27k3WRT
+	+SaWdoOC+RSt3D5/SGTsO2P6I6Atc9B0Mg+2wa3iQ+TnbvbUby6crbYuDahWS+HFtsUNb3R1m6D
+	n1wtwsGGunCMUFt29xIFPWt8roFIYDhYisPL2RXIrkyJiBURccSKxzOgVe91JQSwr38Rpl6k6oT
+	yxrNjMIBlH6OtS1XDocvP3dkxDDvZ2A+6tcYlXfDFM6udEDVr7efmiY6uQ5+RFbYu9WlGvFA8T1
+	UX9CR3gb6Uk39Lg+3ylJvRHnu6Ga2qQmEV9HR4nGW3VkMVy4f2Mkwgf0RdftJFLlFDy7qSKl5P5
+	iJDLc7i1APmEJx3MyONrej61dKgFxuoUq3/WsjXxZSJGu4Jo0rfIp3RzdvFXa+VtdWMuqtGAfqT
+	V1X4ZmpvWzRY=
+X-Received: by 2002:a5d:584a:0:b0:4f1:4aec:1622 with SMTP id ffacd0b85a97d-4f14aec1803mr19180466f8f.3.1798377415806;
+        Sun, 27 Dec 2026 05:16:55 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0a61d2a20sm33707723f8f.7.2026.12.27.05.16.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 05:11:53 -0800 (PST)
-From: Rahul Pon <theflyingrahul@gmail.com>
-To: Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Gourav Kumar <gourav.kumar@oss.qualcomm.com>,
-	linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v5 2/3] media: iris: add mahua platform data and enable qcom,mahua-iris
-Date: Sun, 27 Dec 2026 18:41:47 +0530
-Message-ID: <20261227131147.320-1-theflyingrahul@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20261224163612.294-1-theflyingrahul@gmail.com>
-References: <20261216-mahua_iris_enable-v5-0-524f89fa4c91@oss.qualcomm.com> <20261216-mahua_iris_enable-v5-2-524f89fa4c91@oss.qualcomm.com> <20261224163612.294-1-theflyingrahul@gmail.com>
+        Sun, 27 Dec 2026 05:16:55 -0800 (PST)
+Date: Sun, 27 Dec 2026 13:16:54 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Kuan-Wei Chiu <visitorckw@gmail.com>
+Cc: Bishnu Neupane <bishnuneup4ne@gmail.com>, akpm@linux-foundation.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] lib/math: handle x < 2 in slow_is_prime_number()
+Message-ID: <20261227131654.46ca1c15@pumpkin>
+In-Reply-To: <ay-1iDYbM44SpT19@google.com>
+References: <20261225135352.78621-1-bishnuneup4ne@gmail.com>
+	<20261225205848.4282d3ba@pumpkin>
+	<ay-1iDYbM44SpT19@google.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,27 +101,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Deepa,
+On Sat, 26 Dec 2026 20:39:36 +0800
+Kuan-Wei Chiu <visitorckw@gmail.com> wrote:
 
-Two more findings on the HP OmniBook 5 16 (Mahua, video-firmware.3.6 from
-HP), both with local changes on top of qcom-next:
+> Hi David,
+> 
+> On Fri, Dec 25, 2026 at 08:58:48PM +0000, David Laight wrote:
+> > On Fri, 25 Dec 2026 19:38:52 +0545
+> > Bishnu Neupane <bishnuneup4ne@gmail.com> wrote:
+> >   
+> > > slow_is_prime_number(1) currently returns true: int_sqrt(1) is 1, the
+> > > trial-division loop does not run, and the final check sees y == 1.
+> > > 
+> > > Return false for inputs smaller than 2 before computing the square root,
+> > > matching the definition of a prime number as an integer greater than 1.
+> > > 
+> > > The public is_prime_number() and next_prime_number() API serves small
+> > > values from the cached bitmap and only enters the slow paths for
+> > > x >= p->sz or x >= p->last, so this is not reachable through those
+> > > interfaces.  It is a correctness cleanup of the helper; extend the KUnit
+> > > test loop to cover inputs below 2.  
+> > 
+> > How about (untested):
+> > static bool nothing_like_as_slow_prime_number(unsigned long x)
+> > {
+> > 	unsigned long y;
+> > 
+> > 	if (x <= 3)
+> > 		return x >= 2;
+> > 	if (!(x % 2) || !(x % 3))
+> > 		return false;
+> > 	for (y = 5; x / y >= y; y += 4) {
+> > 		if (!(x % y))
+> > 			return x != y;
 
-1. vcodec0 works from Linux if HFI_PROP_CORE_ID is 2 before
-   HFI_CMD_START and 4 right after it, before any buffer is queued. The
-   firmware checks the ID when the property arrives and again at START.
-   H.264, HEVC, VP9 and AV1 then decode, with output identical to a
-   software decoder. This only goes around the check, so a firmware fix
-   would be better.
+			return false;
 
-2. The encoder needs a larger ARP buffer. With HFI_BUFFER_ARP_ENC
-   (204800) every encode fails with a session error when the second port
-   starts. I tried sizes in between: up to 356352 bytes fail, 360448
-   bytes work, for H.264 and HEVC up to 4K.
+> > 		y += 2;
+> > 		if (!(x % y))
+> > 			return x != y;
 
-Does your board encode with 204800 bytes? If not, I can send the ARP
-change as a patch on top of your series.
+			return false;
+> > 	}
+> > 	return false;
 
-Thanks,
-Rahul
+	return true;
+
+> > }
+> > 
+> > You can ignore multiples of 5 the same way, I think the sequence is
+> > 2 4 2 4 2 4 6 2 6 4 2 4 2 4 6 2 6 ...
+> > but the gain diminishes a lot with each prime you ignore.
+> > Starting with the low numbers has to be better, you only need to check
+> > the primes and they are much denser near the bottom.
+> >   
+> If the prime number API were used in any real use cases or hot paths,
+> I think this would definitely be worth considering. However, AFAICS it
+> is currently only used by drm selftests and its own kunit test, so I
+> wonder if we really need to optimize its performance.
+
+If the performance doesn't matter why bother with the sieve?
+(I didn't look at the sieve code - I last wrote one in the 1970s.)
+Just dividing by increasing odd numbers sounds like it might be enough.
+Skipping the multiples of 3 as well is trivial and removes 1/3 of the
+divisions.
+Going up not down is also likely to find a divisor much more quickly.
+
+I just tested this version - seems ok:
+
+static int prime(unsigned long x)
+{
+        unsigned long y;
+
+        if (x <= 3)
+                return x >= 2;
+        if (!(x % 2) || !(x % 3))
+                return 0;
+        for (y = 5; x / y >= y; y += 6) {
+                if (!(x % y) || !(x % (y + 2)))
+                        return 0;
+        } 
+        return 1;
+}
+
+gcc only does the divide once when you do both (x / y) and (x % y).
+
+David
+
+> 
+> Regards,
+> Kuan-Wei
+
