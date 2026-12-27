@@ -1,55 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798397446;
-	b=Yqhk+RmOCqNbZkWtxBNRv6A6yeXs4EGmkVNCAQ6RvupTGwia3kFZXd5JypFvI2D7zlma
-	 TGJLId74ai1BBCwrF0dre6wY+p0nc3uJ7ROVFqnXA0tLW+XswFabXVzntvKXC6GLUqPOQ
-	 xQQCsSi4M1CNLCgPghPnTS+f7uNM3yu+wJgNDV9lobrEkgPHNN8OQOoTfDGyrGVtN/LSo
-	 iE89zCih/J5/H4ejLdn9BF8jvsvST0qMI2ZOi5UwkFn3ejmv/nW2p/VnDEqdunDvMreNF
-	 s6wB30J79lldOIkJXoUMTKCuQH5mf3ogbtCt7e7+3RgoDfyiwT/y/XPchwsqLj4s78g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798397446;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xsAi/k0AUu8w7sOcn4ZBtylcWUrkZ3gZy5tOv1ifRV8=;
-	b=cJ52rshaNPk9TunONKX6kjnCl7kU9T+X0p4fjz+Bxrgr/CIzBO/jaK2+KWHBxkyHUzsh
-	 vXWUj2MpGLTPvzKCmxs5d7nFokdRkuGkOAK/sCjyCYviASd1tc13aIZNP1d74ZhKLrk4H
-	 qHmUrG3BlC5MCjALMoGg0rqeG6vFosGnERgf5Jwx5wLFTHygrJ30yAEkpMntwIWCYjSO5
-	 edZdh0wQac0ZbajABY/hkosrpF4DAIPyhPvqQmNDm/DUXa+9jyDIH33MErhregBNVR8+m
-	 UT0Xj41zfBmoLdoYJLEoja9fzYefOS5vvqrK+2rTEsQIB13fadoC10dYzu2tBeP9b+A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eA+Q23EE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.120
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798397638;
+	b=PuDqauZ1Yqq9H2QAB2cnsksgmvectUYfhD0b8wktowLCFzfyTi0jmWPRUxkp8o2aCclw
+	 2xeeI5QL+QERWrzgTWA01AOj5b1IvPJ6g4ZfuyIH2xmHnDjg24jpx5JTP+RIpSXCxwZgG
+	 ntjiub1tDjj5RVMUrNIKVFQ+sjxX/l0nWEzZsOsauRwpqDeWyxmbhTPvXBdhZNSW6FNbj
+	 imltVK1kcjkx8RRHpuxI//II0MCuO0azGjOalsNpJeDkU4BNInjoOcYL9I92ch60q5xSE
+	 jwvGSy9u5/80alqb3VFNXIOvq29FYQucSSLWdnhOx3icKTaZbaOm0r4xIG7jVv2Uifg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798397638;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=cs3RjDJKMQMIr1Rr5IrbZp0v5PbVYgN6bRg0yBcHMU0=;
+	b=Qbz00sfVs9msDly2Qs7ybRK4PeinguJfS9E/UgcpCEaXIG3zjrMqfFpezi8fx1bkbZq0
+	 Y1UaK/UiCHoSjY5d3iGmR5YkXowKUXACkVPJ6lGkcI6jVZNPWwGS83MDC+Su+4PaFoETd
+	 QvqOaQ/kKx/bI3LbPg+fgvJP3c1HpSa2DTxHzGXsbcLS6M3it7tUNZEqQCmUCXDggXJfC
+	 gvQScZEa1PwW1GcYU3wC7fDpbu+OCuVy/OVu0aHcjPTx3mmgKKW2EOUL7ZTqNSsubnYcv
+	 iU0j2XrzshtC4IgImBk8t3ucUDpTzRsBX1WAX8GG20dDn2TWTOHE2s+Lux4MEFDyChA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kemmerling.me;
+	spf=pass smtp.mailfrom=kemmerling.me;
+	dkim=pass header.d=kemmerling.me header.i=@kemmerling.me header.a=rsa-sha256 header.s=zoho header.b=uJBdCNL8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.120
+Received: from sender5-pp-g120.zoho.com (sender5-pp-g120.zoho.com [165.173.182.120])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E90606A31A;
-	Sun, 27 Dec 2026 18:50:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25BC606A31A;
+	Sun, 27 Dec 2026 18:53:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C25BC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kemmerling.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemmerling.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eA+Q23EE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B81C1F000D9;
-	Sun, 27 Dec 2026 18:50:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798397446;
-	bh=xsAi/k0AUu8w7sOcn4ZBtylcWUrkZ3gZy5tOv1ifRV8=;
-	h=From:To:Cc:Subject:Date;
-	b=eA+Q23EEXLGirbNlrR0cff3NFnnu+RY49qHQUl7hTE6b08ccnmMgliL/l7yJO4kF0
-	 YTTQpEZKEAH5cEkiLEPBlXobURa3X/FyPjCxTPJchEnYUAGxot4dAbWJ/z7HFGgEZ9
-	 9M1fw08cWyifFIDKa/6l4MWMH2/SI/Cu4SZXvuFMZ5RPlmPOJYHevWwAAWX72JbM1s
-	 03i2hqk+nzjvJekPAa9sgNm4g9xIcofbvJS7xFssE75AIfixrDqqyedERaR9GFNYh1
-	 wbICtQqkzSIjoN+qYD0LQ4VGK6OJYpPLIFAy6rBLO0VbzqQyEW7W/Xbb0o2mvT8aRQ
-	 v7HXlHqXg7w/w==
-From: Roman Gushchin <roman@kernel.org>
-To: Dennis Dalessandro <dennis.dalessandro@cornelisnetworks.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Roman Gushchin <roman@kernel.org>
-Subject: [PATCH] IB/rdmavt: fix ABBA spinlock deadlock in rvt_ruc_loopback()
-Date: Sun, 27 Dec 2026 10:50:39 -0800
-Message-ID: <20261227185040.2868137-1-roman@kernel.org>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key, unprotected) header.d=kemmerling.me header.i=@kemmerling.me header.a=rsa-sha256 header.s=zoho header.b=uJBdCNL8
+ARC-Seal: i=1; a=rsa-sha256; t=1798397576; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=bQwPltOZtlXoP4qihOnGZLWqhn36/hvDkJU8sY+nVlwFbLXrlW/h5Cck7PHot73MVWzjwrhyOdZosTILf0gtOHZQseBVxGc0mX56I9j53XAw2j9jBXqO3WaPmL1WbioxwSBXRMKqg/GWsloN/RIQodGGHitXsG/cVyPj+9T2HSg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798397576; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=cs3RjDJKMQMIr1Rr5IrbZp0v5PbVYgN6bRg0yBcHMU0=; 
+	b=XVsIifb94y34woedcULaTZybSlnsIYvAZ3lapSuVpyLacMopaPIib0hAKa1nDDE2PyrwerXShdaoUtBEUG+WYeqrDZzZPuC/IUFh66yBNLMpydYwFpH868BBVGWRASYqmxOqalMr+5iaDeMLiHC8jEeziN1w4jsPChRnThgqfPM=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=kemmerling.me;
+	spf=pass  smtp.mailfrom=accounts@kemmerling.me;
+	dmarc=pass header.from=<accounts@kemmerling.me>
+DKIM-Signature: a=rsa-sha256; b=uJBdCNL89vNkfalZAWUZPGzt1mmrv+hn9f0xH855yVPovag/qLRc5bvBG94CpcFmeccoJIkbUJQoX5/0xt4//SjSNw759B25x8+E1KnmTbxV7+xmO/jLzJ1CzAJ3Wbq4rphNeugd0zof/uFbRN3HBMtjWgKNl8XJ7pd7/7cU5R4=; c=relaxed/relaxed; s=zoho; d=kemmerling.me; v=1; bh=cs3RjDJKMQMIr1Rr5IrbZp0v5PbVYgN6bRg0yBcHMU0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798397573933274.7009793879488;
+	Sun, 27 Dec 2026 10:52:53 -0800 (PST)
+From: Marco Kemmerling <accounts@kemmerling.me>
+To: Jonathan Woithe <jwoithe@just42.net>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Marco Kemmerling <accounts@kemmerling.me>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] platform/x86: fujitsu-laptop: Fix check for missing charge control
+Date: Sun, 27 Dec 2026 19:52:38 +0100
+Message-ID: <20261227185242.24151-1-accounts@kemmerling.me>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,144 +68,58 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Every other multi-lock site in drivers/infiniband/sw/rdmavt/qp.c
-(including rvt_qp_mr_clean(), rvt_reset_qp(), rvt_modify_qp(), and
-rvt_destroy_qp()) acquires the QP locks in the canonical order:
+fujitsu_battery_charge_control_add() probes for charge control support and
+compares the result with UNSUPPORTED_CMD (0x80000000). The result is stored
+in an int, where that value is negative, so the preceding "< 0" check
+returns it to the caller as if it were an errno and the UNSUPPORTED_CMD
+check is never reached.
 
-  r_lock -> s_hlock -> s_lock
+Machines that have the FUJ02E3 device but no battery charge control, such
+as the ESPRIMO Q958 desktop, therefore log this on every boot:
 
-However, rvt_ruc_loopback() acquires sqp->s_lock before sqp->r_lock in
-both its normal completion/flush path (flush_send:) and its error path
-(serr_no_r_lock:).  This creates an ABBA spinlock deadlock when RDMA
-loopback traffic on a QP runs concurrently with MR deregistration
-(rvt_qp_mr_clean()) or QP state transitions (rvt_modify_qp()), as
-confirmed by Lockdep on v7.4-rc5:
+  fujitsu_laptop: Unable to register battery charge control: -2147483648
 
-  ======================================================
-  WARNING: possible circular locking dependency detected
-  7.4.0-rc5 #1 Not tainted
-  ------------------------------------------------------
-  swapper/0/1 is trying to acquire lock:
-  (&sqp->r_lock){....}-{3:3}, at: rvt_ruc_loopback+0x740/0x920
+Check for UNSUPPORTED_CMD first. Return 0 in that case, because missing
+charge control is not an error and does not deserve a warning.
+charge_control_supported stays false, so the battery hook is still not
+registered. Real errors are still returned and logged.
 
-  but task is already holding lock:
-  (&sqp->s_lock){....}-{3:3}, at: rvt_ruc_loopback+0x180/0x920
+The bug was found, and the fix and this changelog were written, with the
+help of Claude Code, an AI coding assistant.
 
-  which lock already depends on the new lock.
-
-  the existing dependency chain (in reverse order) is:
-
-  -> #2 (&sqp->s_lock){....}-{3:3}:
-         _raw_spin_lock+0x2b/0x40
-         rvt_qp_mr_clean+0x49/0x1f0
-
-  -> #1 (&sqp->s_hlock){....}-{3:3}:
-         _raw_spin_lock+0x2b/0x40
-         rvt_qp_mr_clean+0x3d/0x1f0
-
-  -> #0 (&sqp->r_lock){....}-{3:3}:
-         check_noncircular+0xb1/0xd0
-         __lock_acquire+0xb95/0xfd0
-         lock_acquire+0xe9/0x200
-         _raw_spin_lock+0x2b/0x40
-         rvt_ruc_loopback+0x740/0x920
-
-  Chain exists of:
-    &sqp->r_lock --> &sqp->s_hlock --> &sqp->s_lock
-
-   Possible unsafe locking scenario:
-
-         CPU0                    CPU1
-         ----                    ----
-    lock(&sqp->s_lock);
-                                 lock(&sqp->s_hlock);
-                                 lock(&sqp->s_lock);
-    lock(&sqp->r_lock);
-
-   *** DEADLOCK ***
-
-Fix both flush_send: and serr_no_r_lock: to acquire sqp->r_lock before
-sqp->s_lock without adding any extra spinlock acquisitions on the
-loopback hot path:
-- At flush_send:, acquire sqp->r_lock then sqp->s_lock, call
-  rvt_send_complete(), and drop sqp->r_lock while keeping sqp->s_lock
-  held for the jump back to again: (on the error-flush entry jump to
-  flush_send:, drop sqp->s_lock first; RVT_S_BUSY keeps the send loop
-  single-threaded).
-- At serr_no_r_lock:, hold sqp->r_lock and sqp->s_lock across both
-  rvt_send_complete() and rvt_error_qp(), dropping the redundant second
-  sqp->r_lock acquire.
-
-Verified under Lockdep on v7.4-rc5 across normal multi-WQE loopback,
-error-state flush, and serr_no_r_lock paths with zero warnings.
-
-Fixes: 15703461533a ("IB/{hfi1, qib, rdmavt}: Move ruc_loopback to rdmavt")
-Fixes: 22cbc6c2681a ("IB/rdmavt: add missing locks in rvt_ruc_loopback")
-Signed-off-by: Roman Gushchin <roman@kernel.org>
+Fixes: 14c8a1451810 ("platform/x86/fujitsu-laptop: Add battery charge control support")
+Signed-off-by: Marco Kemmerling <accounts@kemmerling.me>
 ---
- drivers/infiniband/sw/rdmavt/qp.c | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+Testing: the same change on v6.12.122, built without warnings (W=1) and loaded on an ESPRIMO Q958: the driver loads as
+before and the message is gone. Not tested on a machine that supports charge control. On current mainline
+(a79543c10b20) the file compiles without warnings (W=1), not run there.
 
-diff --git a/drivers/infiniband/sw/rdmavt/qp.c b/drivers/infiniband/sw/rdmavt/qp.c
-index 3602b9ff2196..b5cee66ff596 100644
---- a/drivers/infiniband/sw/rdmavt/qp.c
-+++ b/drivers/infiniband/sw/rdmavt/qp.c
-@@ -2942,6 +2942,7 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
- 			goto clr_busy;
- 		/* We are in the error state, flush the work request. */
- 		send_status = IB_WC_WR_FLUSH_ERR;
-+		spin_unlock_irqrestore(&sqp->s_lock, flags);
- 		goto flush_send;
- 	}
+ drivers/platform/x86/fujitsu-laptop.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/platform/x86/fujitsu-laptop.c b/drivers/platform/x86/fujitsu-laptop.c
+index f435371..88252e3 100644
+--- a/drivers/platform/x86/fujitsu-laptop.c
++++ b/drivers/platform/x86/fujitsu-laptop.c
+@@ -261,10 +261,14 @@ static int fujitsu_battery_charge_control_add(struct device *dev)
+ 	 */
+ 	s006_cc_return = call_fext_func(fext, FUNC_S006_METHOD,
+ 					CHARGE_CONTROL_RW, 0x21, 0x0);
++	/*
++	 * UNSUPPORTED_CMD is negative when stored in an int, so check for it
++	 * before checking for errors. Lacking charge control is not an error.
++	 */
++	if (s006_cc_return == UNSUPPORTED_CMD)
++		return 0;
+ 	if (s006_cc_return < 0)
+ 		return s006_cc_return;
+-	if (s006_cc_return == UNSUPPORTED_CMD)
+-		return -ENODEV;
  
-@@ -3123,11 +3124,11 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
- 
- send_comp:
- 	spin_unlock_irqrestore(&qp->r_lock, flags);
--	spin_lock_irqsave(&sqp->s_lock, flags);
- 	rvp->n_loop_pkts++;
- flush_send:
-+	spin_lock_irqsave(&sqp->r_lock, flags);
-+	spin_lock(&sqp->s_lock);
- 	sqp->s_rnr_retry = sqp->s_rnr_retry_cnt;
--	spin_lock(&sqp->r_lock);
- 	rvt_send_complete(sqp, wqe, send_status);
- 	spin_unlock(&sqp->r_lock);
- 	if (local_ops) {
-@@ -3182,19 +3183,15 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
- serr:
- 	spin_unlock_irqrestore(&qp->r_lock, flags);
- serr_no_r_lock:
--	spin_lock_irqsave(&sqp->s_lock, flags);
--	spin_lock(&sqp->r_lock);
-+	spin_lock_irqsave(&sqp->r_lock, flags);
-+	spin_lock(&sqp->s_lock);
- 	rvt_send_complete(sqp, wqe, send_status);
--	spin_unlock(&sqp->r_lock);
- 	if (sqp->ibqp.qp_type == IB_QPT_RC) {
--		int lastwqe;
--
--		spin_lock(&sqp->r_lock);
--		lastwqe = rvt_error_qp(sqp, IB_WC_WR_FLUSH_ERR);
--		spin_unlock(&sqp->r_lock);
-+		int lastwqe = rvt_error_qp(sqp, IB_WC_WR_FLUSH_ERR);
- 
- 		sqp->s_flags &= ~RVT_S_BUSY;
--		spin_unlock_irqrestore(&sqp->s_lock, flags);
-+		spin_unlock(&sqp->s_lock);
-+		spin_unlock_irqrestore(&sqp->r_lock, flags);
- 		if (lastwqe) {
- 			struct ib_event ev;
- 
-@@ -3205,6 +3202,7 @@ void rvt_ruc_loopback(struct rvt_qp *sqp)
- 		}
- 		goto done;
- 	}
-+	spin_unlock(&sqp->r_lock);
- clr_busy:
- 	sqp->s_flags &= ~RVT_S_BUSY;
- unlock:
+ 	priv->charge_control_supported = true;
+ 	acpi_battery_hook_register(&battery_hook);
 -- 
-2.98.0
+2.47.3
 
