@@ -1,52 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798405915;
-	b=pAfRx0KKnoMpIj3xViZyJFwaGJswcxd/jaYUvYcesKZ1WJ2hbsyhtqj8JG/4+32IbylP
-	 dzcc3Ld6hReMo5j68v9DXpW8nzq8Scy1ld//amaRHBNka+9yTjSasLm88LiLfbtStlfUd
-	 Fkwsf7KLv+pM+z8365vRjjDVHek8TCGLlld5UQ4JOBAgK+44M94bBi84Vea8zHDjRghxI
-	 2s5yD+PgtAN6G0UsrmLVDDHZos0tdmLehlZdi1jQcEKVVyMrPMEgDdHnKsMIZ1sDNREPq
-	 gtdEruOJBEUh1biZ74hfS4mqVswFeIF4RTI5ZHbI47OsjnO2duiNwaOm9Ak6KWpyOFA==
+	t=1798406613;
+	b=Cz7Q+viVAypGqyAq6KhP1ET+lgI2w3+h4tlDRWB09SK46xIbB+cJXXjZBpTg0yIR+Mm6
+	 SdLMFJmRmG91PMRi0zJOWcbVGplRky+DdFc4kpu1HaD/oPTZZcyJHbNVFu7e7T1Z5e+qj
+	 PySKBGa1zRwYT04cyaVI1z1jOO08jO45kjZhYc9cnxtGt1E4PNpg05CViXNvqlm49Ozi3
+	 D68GjQ4gFUkZrim+1OOJQ2AO42CovcvMluSKZjCIEBDPP9zkeA6G5wKB4v/Y339VpdtAz
+	 X9roS2XIuW2ikSkMQGchlwiIrVGr4m0KpSbQ9IYNkP1nKx+T1rPdwLTdQzuCx8bqDrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798405915;
-	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition;
-	bh=DpeZRjH17icrwfsZ5CVN39/0TZCeQsz4D7Pq2pF+xhU=;
-	b=26Xmzs7/CcIxTFZ8NiTuBwFuLjDcAscz60sYml6sbPdcvWDGwTvs7uEfx6PO4ipHjrI1
-	 h8lHQvxLAHtRBuqnPvYEgfWK1e7YlheNhGiB/8namxgDtSVukluw4hada7V3Mh9Ri89Q3
-	 7aNGoYEmAxyFzSDiedbA/L8enbZ4how6kk2sRfbzB1EO68jeY7RghN0Do3TlbQ2f2rZKR
-	 2ytTgGcMAzgw43WiSTOYPbTLI2aihgpUmicOc72CoTA1d3ceiD2GT01XJNzAFTbbNvKET
-	 6JboWSbL4I+zL60g9URbE2NIGRydRJwNCOZLqzirFucXHyxbnG05w1k9s9qDIh5SLBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798406613;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=BvOHgfK3dBrVCCSgeeo2SZGHfv3UK1rIl/NFU21p7nk=;
+	b=WZ1FjY9got4ArDw7DVtabJCPLw6U6ojkbxOVWI989qcYDGVLnTjFtiE076bgJ+e+ZmKT
+	 X0wSOLgsfb355oT0tPigVoWtdP4ISg5l3LcsAT0BSA8qKJFI6fMTQ2s4/SDMOeEUTc+VM
+	 RH8tPJGP2PkZa+8tzPccpt1pzwAbezKYA3mfPmRyQynqb/Tz3VlL9KvMPbRwgLK4o9B5K
+	 gOK/j9EJrtKmAnMuEWlYZQczM1Zpks4NQyotjvDyhrp5LDaU9JTTf16bi18k3x99jV3US
+	 cZDjOy9g9dpb5u4+bPKt326GhptxH1+GT4N9ai06wYflH+/j/AxF4vnspDMuhLSsWQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0ajUWNj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=linux.win;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.210.47
+Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2AD4606A31F;
-	Sun, 27 Dec 2026 21:11:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G0ajUWNj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C5EF1F000D9;
-	Sun, 27 Dec 2026 21:11:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798405914;
-	bh=DpeZRjH17icrwfsZ5CVN39/0TZCeQsz4D7Pq2pF+xhU=;
-	h=Date:From:To:Subject;
-	b=G0ajUWNjcMl2bmoU64AknSlGIoQCqg1nw5Q+CUXtyzEsBgX1qUXgtLsmPuP442+IL
-	 zPYdlMByn301qEek8Ca0x+P305kscqJFmKcYfJmP8lKbpy/1VLXzz8boxP6IrzO7H7
-	 stYXNOKmQn+g7TvCSR6q4AL00UcmAX2Pd0fRplazaCXiCNUbG2j/mO1/UUX3O6wb7a
-	 mSTNN37FW6ytqoMPqa1vT64jktUTxUsIa3l3kF4+neY2lKBMpVIxiTi0cetlq2WYTE
-	 rCsmzdSgkr195B8Qq9Nbe0Xahlv+wjKhBP+CsJyq8Xb71bYRSC1svjoNLfTY0yJpQ2
-	 3YnOAahiJAPLw==
-Date: Sun, 27 Dec 2026 22:11:51 +0100
-From: Helge Deller <deller@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>,
-	linux-kernel@vger.kernel.org, linux-parisc@vger.kernel.org,
-	John David Anglin <dave.anglin@bell.net>,
-	Matt Turner <mattst88@gmail.com>
-Subject: [GIT PULL] parisc architecture fixes and updates for v7.5-rc1
-Message-ID: <azF_F4ZdDmrqp4I9@p100>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66766606A32C
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 21:23:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66766606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.win
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-86667bee4d4so2739431a34.2
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:23:33 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798406612; x=1799011412;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BvOHgfK3dBrVCCSgeeo2SZGHfv3UK1rIl/NFU21p7nk=;
+        b=I98/nNdV5uOhjf8y2oYkPnSLM01rszWrm14WGixud6N19fkHxpo9ES5p5jKgGo9LdE
+         cmselz78trOVz+CyrXYuEmLr1ek34jEJjdDtK3mDPq+0HGV0nWw6BudstDCsYN9I1urf
+         lUFrxGY6+cOL0+jCUocOegMFRcKmr1dUCEeMhmhqv4o49R25KVObE4oW1PImFLJmcsXr
+         wklY4j0Rq/btWZfGZZFLMfPwsLJo74F7Ldj+ZO1ykSD+fCdy7iKgiagx6s27ZUmWUoKn
+         OfC1/Ao5/4t0KYYaeMYOBNHav5V08tV44mibAEMzR6CuMGkuZPhruJoNP92wSPVlDcBo
+         4Y7Q==
+X-Forwarded-Encrypted: i=1; AL+hErEEfEgYzMacQx/3GuKoJUV2B+7Pz8EMRwteGFkhcHr8ttTuL+McFc9Ux2KXZFp4Eb71Q1USnMbmd+JRU3Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxXCRWwNwC7hgvynf6R+EwQaQA/ZTOeA6ax0grNubJFM6SbpNl
+	32SGNhAfKeQQKDm7P1GXiM7XK2rnlS8icWnVj4g31qMlxsIoXw4fnAGq9cFUnQjL8xolHQ==
+X-Gm-Gg: AZFdTZeoQCziSahUULNgOVvvMctvZiyoox0sHGuV16yy3BAJF1Nz7wBvMcZcxc0kahc
+	F3MulRd5p8wyjKkc4Z1dduoi/HCF+H6ae/eL0EoU2FbLApTxk7ilzHgjwrr57+lfzw0JI9mv1jh
+	Zyfm1Z65FKEQpvvH+uQBIqryKs9SfHWI5/O3jr1eZa9mhkByMrz6ndrfoAyGg/722pFMSfftLtA
+	j8X/ZkuqmVv2DKp3MVz3JYNMDzhc76BQopo6iYbcG2oxkkyseyiAyWxI6gzHvKZcVlax4oEeyjD
+	7EKu/vdFleg97JsTyZW0y080WAe7nhnFlWASpkbcvky5xzYs9BuV64x1VaF9iL6Uv1/8FYTxfD1
+	2RBd1IQyEehXJTqcN0wKfarup8ppz1dhHbPCeDrfxW+Fsp5BMlv/j0fSwR+yr2UOR1DV8XtiTwc
+	nzQwfDJ5LrTuKEl6cwqRKp8Y3A6x+IMGpKt9T2RtAKXDc+yIx7r/H9ugDcnRgXun/5RYu9mLJYz
+	mWp75gQ2gHpdeowWRllQG/Bptxh8tk1ao6E/IZ02VUK7mDIBSAjHpEn9RRm0ibJiv3MnXHa5kpM
+	y8e5V69aCsa4SayL2DP9q8ooNxVK/M7R/TihFrXk6AxQwsaMMRII6b9qq5yuehQG65Coxo2STAT
+	E3g2dOg==
+X-Received: by 2002:a05:6830:7188:b0:866:b36f:282c with SMTP id 46e09a7af769-866b36f3159mr9968420a34.27.1798406612198;
+        Sun, 27 Dec 2026 13:23:32 -0800 (PST)
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com. [209.85.161.54])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665512736dsm23706578a34.22.2026.12.27.13.23.31
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Dec 2026 13:23:31 -0800 (PST)
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-702fd86d674so5696605eaf.2
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:23:31 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGH+wAWCrjb9OPFL/hx41yTHvAH4u/n7mEpsVrR4tGvkhh6h9w/pJXYwVMVR7LeAfUtts/O6Ckx/n9O2eo=@vger.kernel.org
+X-Received: by 2002:a4a:d0b6:0:b0:71b:911f:ae01 with SMTP id
+ 006d021491bc7-73ac5dd15ccmr9743410eaf.55.1798406611362; Sun, 27 Dec 2026
+ 13:23:31 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,110 +82,389 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20261212232652.4115402-1-jarkko@kernel.org>
+In-Reply-To: <20261212232652.4115402-1-jarkko@kernel.org>
+From: Ignat Korchagin <ignat@linux.win>
+Date: Sun, 27 Dec 2026 21:23:20 +0000
+X-Gmail-Original-Message-ID: <CAOs+rJV-vv=_ZENn1d9NS6EsHb45aTvnYrgg98P2EPGp8CMjYA@mail.gmail.com>
+X-Gm-Features: Aa3M54qXQKBw632RF-SOggJm5GkLK4Wj_3FpS-2WHvIQz5xNc4VGtu5s-JUg_84
+Message-ID: <CAOs+rJV-vv=_ZENn1d9NS6EsHb45aTvnYrgg98P2EPGp8CMjYA@mail.gmail.com>
+Subject: Re: [PATCH v3] KEYS: keyctl: Introduce optional CONFIG_ASYMMETRIC_KEY_PKEY
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
+	David Howells <dhowells@redhat.com>, "David S. Miller" <davem@davemloft.net>, 
+	Herbert Xu <herbert@gondor.apana.org.au>, James Morris <jmorris@namei.org>, 
+	Lukas Wunner <lukas@wunner.de>, =?UTF-8?B?TWFyZWsgQmVow7pu?= <kabel@kernel.org>, 
+	Paul Moore <paul@paul-moore.com>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Eric Biggers <ebiggers@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Linus,
+On Sat, Dec 12, 2026 at 11:29=E2=80=AFPM Jarkko Sakkinen <jarkko@kernel.org=
+> wrote:
+>
+> Many kernels need in-kernel signature verification but do not need to
+> expose KEYCTL_PKEY_* operations on asymmetric keys to unprivileged
+> processes. Enabling CONFIG_ASYMMETRIC_KEY_TYPE currently does both.
+>
+> Make these operations opt-in through CONFIG_ASYMMETRIC_KEY_PKEY, which
+> depends on CONFIG_ASYMMETRIC_KEY_TYPE and selects CONFIG_KEYCTL_PKEY.
+> Require the new option for the PKCS#8 private key parser. When it is
+> disabled, omit the keyctl() callbacks and stop selecting CRYPTO_AKCIPHER
+> from the public key subtype. In-kernel verification uses CRYPTO_SIG.
+>
+> The Turris Omnia and MOX drivers use their own signing key type. Let
+> TURRIS_SIGNING_KEY select KEYCTL_PKEY so neither driver needs
+> ASYMMETRIC_KEY_TYPE.
+>
+> Cc: keyrings@vger.kernel.org
+> Cc: linux-crypto@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-security-module@vger.kernel.org
+> Cc: David Howells <dhowells@redhat.com>
+> Cc: "David S. Miller" <davem@davemloft.net>
+> Cc: Herbert Xu <herbert@gondor.apana.org.au>
+> Cc: Ignat Korchagin <ignat@linux.win>
+> Cc: James Morris <jmorris@namei.org>
+> Cc: Jarkko Sakkinen <jarkko@kernel.org>
+> Cc: Lukas Wunner <lukas@wunner.de>
+> Cc: "Marek Beh=C3=BAn" <kabel@kernel.org>
+> Cc: Paul Moore <paul@paul-moore.com>
+> Cc: "Serge E. Hallyn" <serge@hallyn.com>
+> Suggested-by: Eric Biggers <ebiggers@kernel.org>
+> Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+> ---
+> v2: https://lore.kernel.org/keyrings/20261212212049.3904104-1-jarkko@kern=
+el.org/
+> v1: https://lore.kernel.org/keyrings/20261211181216.963169-1-jarkko@kerne=
+l.org/
+> ---
+>  crypto/asymmetric_keys/Kconfig           | 20 ++++++++++++++-
+>  crypto/asymmetric_keys/asymmetric_keys.h |  3 ---
+>  crypto/asymmetric_keys/asymmetric_type.c | 25 +++++++++++++++++--
+>  crypto/asymmetric_keys/public_key.c      |  4 +++
+>  crypto/asymmetric_keys/signature.c       | 31 ------------------------
+>  drivers/firmware/Kconfig                 |  1 -
+>  drivers/platform/cznic/Kconfig           |  3 +--
+>  include/crypto/public_key.h              |  3 ---
+>  security/keys/Kconfig                    |  3 +++
+>  security/keys/Makefile                   |  2 +-
+>  security/keys/internal.h                 |  2 +-
+>  security/keys/keyctl.c                   |  2 +-
+>  12 files changed, 53 insertions(+), 46 deletions(-)
+>
+> diff --git a/crypto/asymmetric_keys/Kconfig b/crypto/asymmetric_keys/Kcon=
+fig
+> index ca2c11f82e32..9a5f0dab74ff 100644
+> --- a/crypto/asymmetric_keys/Kconfig
+> +++ b/crypto/asymmetric_keys/Kconfig
+> @@ -10,11 +10,28 @@ menuconfig ASYMMETRIC_KEY_TYPE
+>
+>  if ASYMMETRIC_KEY_TYPE
+>
+> +config ASYMMETRIC_KEY_PKEY
+> +       bool "Asymmetric key operations via keyctl()"
+> +       select KEYCTL_PKEY
+> +       help
+> +         Allow unprivileged processes to query asymmetric keys and use t=
+hem
 
-please pull the changes for the parisc architecture for 7.5-rc1:
+The patch completely disables asymmetric key callbacks, not only for
+unprivileged processes, so the description might need a tweak.
 
-Matt Turner contributed many really cool things this time. He fixed the clock
-synchronization issues we faced with the last few kernels, he added support for
-performance counters on the latest CPU generation, and he found the
-undocumented bit in the IOMMU which will probaly allow us (after more than 20
-years) to support the AGP graphics card in the C8000 workstation.  John David
-Anglin fixed an issue which prevented programs with small stacks to start (on
-stack-grows-upwards architectures) and Zhang Jiao and Anh Nguyen Hoang
-provided patches to improve locking of the IOSAPIC and fixups in failure
-paths.
-
-Thanks!
-Helge
-
-----------------------------------------------------------------
-The following changes since commit 292ac9b693fa0ccb541abb54c60a8507507ce364:
-
-  Linux 7.4-rc6 (2026-12-06 14:33:56 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/deller/parisc-linux.git tags/parisc-for-7.5-rc1
-
-for you to fetch changes up to 02702a0c189ee62dce3108402e6567663a6b5e4e:
-
-  parisc: Drop 64-bit csum_ipv6_magic() inline assembly variant (2026-12-23 14:05:06 +0100)
-
-----------------------------------------------------------------
-parisc architecture fixes and updates for kernel v7.5-rc1:
-
-- Fix clock issues by synchronizing cr16 across CPUs on SMP
-- Add performance counters for PA8800/PA8900 CPUs
-- Fix HPMC (crash) handler on SMP kernels
-- Clear undocumented ROPE_CFG bit 2 on Pluto to DMA for AGP graphic card
-- Fix IOMMU mappings of more than BITS_PER_LONG IOVA pages
-- Handle allocation failures in arch_dma_alloc()
-- Fix start of programs with small stacks on CONFIG_STACK_GROWSUP
-  architectures
-- Fix locking in iosapic_unmask_irq()
-- Fix NULL pointer dereference in ccio_cujo20_fixup()
-- Drop 64-bit csum_ipv6_magic() inline assembly variant
-
-----------------------------------------------------------------
-Anh Nguyen Hoang (1):
-      parisc: pci-dma: Handle allocation failures in arch_dma_alloc()
-
-John David Anglin (1):
-      fs/exec: Fix off-by-one stack expansion overshoot on CONFIG_STACK_GROWSUP
-
-Matt Turner (22):
-      parisc: Load the CPU number with ldw in the TOC handler
-      parisc: Fix the HPMC handler stack on SMP kernels
-      parisc: Let only one CPU run the HPMC handler
-      parisc: Pass the fifth PDC argument in a register in the HPMC handler
-      parisc: Skip the IODC console init in the HPMC handler on 64-bit
-      parisc: Print the parisc_terminate() report on nbcon consoles
-      parisc: perf: swap the PCX-U and PCX-W RDR tables
-      parisc: perf: add an RDR table for PCX-W2 (PA-8700)
-      parisc: perf: add PA-8800/PA-8900 RDR and DR2 access
-      parisc: perf: program the PA-8800/PA-8900 counters
-      parisc: perf: add a perf events PMU for PA-8800/PA-8900
-      parisc: perf: add PA-8800/PA-8900 event sets and an instruction filter
-      parisc: perf: add PA-8800/PA-8900 memory and branch events
-      parisc: Synchronize cr16 across CPUs on SMP
-      parisc: sba_iommu: clear undocumented ROPE_CFG bit 2 on Pluto
-      parisc: sba_iommu: fix mappings of more than BITS_PER_LONG IOVA pages
-      parisc: iommu-helpers: let iommu_coalesce_chunks() fail
-      parisc: sba_iommu: return errors when out of IOVA space
-      parisc: sba_iommu: move sba_alloc_range() below sba_free_range()
-      parisc: sba_iommu: release delayed frees before failing a mapping
-      parisc: ccio-dma: return errors when out of IOVA space
-      parisc: Drop 64-bit csum_ipv6_magic() inline assembly variant
-
-Zhang Jiao (2):
-      parisc: fix race in iosapic_unmask_irq() missing spinlock
-      parisc: fix NULL pointer dereference in ccio_cujo20_fixup()
-
- arch/parisc/include/asm/checksum.h   |  29 +-
- arch/parisc/include/asm/ropes.h      |   1 +
- arch/parisc/kernel/Makefile          |   5 +-
- arch/parisc/kernel/hpmc.S            |  56 +++-
- arch/parisc/kernel/pci-dma.c         |  12 +-
- arch/parisc/kernel/perf.c            |  88 +++++-
- arch/parisc/kernel/perf_asm.S        | 163 ++++++++++
- arch/parisc/kernel/perf_event_mako.c | 586 +++++++++++++++++++++++++++++++++++
- arch/parisc/kernel/perf_mako.c       | 565 +++++++++++++++++++++++++++++++++
- arch/parisc/kernel/perf_mako.h       |  88 ++++++
- arch/parisc/kernel/perf_mako_image.h | 208 +++++++++++++
- arch/parisc/kernel/time.c            | 238 +++++++++++++-
- arch/parisc/kernel/toc_asm.S         |   2 +-
- arch/parisc/kernel/traps.c           |   6 +
- drivers/parisc/ccio-dma.c            |  54 +++-
- drivers/parisc/iommu-helpers.h       |  29 +-
- drivers/parisc/iosapic.c             |   3 +
- drivers/parisc/sba_iommu.c           | 193 ++++++++----
- fs/exec.c                            |   3 +-
- 19 files changed, 2190 insertions(+), 139 deletions(-)
- create mode 100644 arch/parisc/kernel/perf_event_mako.c
- create mode 100644 arch/parisc/kernel/perf_mako.c
- create mode 100644 arch/parisc/kernel/perf_mako.h
- create mode 100644 arch/parisc/kernel/perf_mako_image.h
+> +         to encrypt, decrypt, sign and verify data through keyctl().
+> +
+> +         Private-key operations are supported only with RSA and are not
+> +         hardened against timing attacks. This interface is not suitable
+> +         for security-critical use.
+> +
+> +         Say Y if you use the iwd wireless daemon. In-kernel signature
+> +         verification, such as module and kexec signature verification,
+> +         does not require this option.
+> +
+> +         If unsure, say N.
+> +
+>  config ASYMMETRIC_PUBLIC_KEY_SUBTYPE
+>         tristate "Asymmetric public-key crypto algorithm subtype"
+>         select MPILIB
+>         select CRYPTO_HASH_INFO
+> -       select CRYPTO_AKCIPHER
+> +       select CRYPTO_AKCIPHER if ASYMMETRIC_KEY_PKEY
+>         select CRYPTO_SIG
+>         select CRYPTO_HASH
+>         help
+> @@ -37,6 +54,7 @@ config X509_CERTIFICATE_PARSER
+>  config PKCS8_PRIVATE_KEY_PARSER
+>         tristate "PKCS#8 private key parser"
+>         depends on ASYMMETRIC_PUBLIC_KEY_SUBTYPE
+> +       depends on ASYMMETRIC_KEY_PKEY
+>         select ASN1
+>         select OID_REGISTRY
+>         help
+> diff --git a/crypto/asymmetric_keys/asymmetric_keys.h b/crypto/asymmetric=
+_keys/asymmetric_keys.h
+> index dc854cb737fb..4510260250ce 100644
+> --- a/crypto/asymmetric_keys/asymmetric_keys.h
+> +++ b/crypto/asymmetric_keys/asymmetric_keys.h
+> @@ -12,6 +12,3 @@ extern struct asymmetric_key_id *asymmetric_key_hex_to_=
+key_id(const char *id);
+>  extern int __asymmetric_key_hex_to_key_id(const char *id,
+>                                           struct asymmetric_key_id *match=
+_id,
+>                                           size_t hexlen);
+> -
+> -extern int asymmetric_key_eds_op(struct kernel_pkey_params *params,
+> -                                const void *in, void *out);
+> diff --git a/crypto/asymmetric_keys/asymmetric_type.c b/crypto/asymmetric=
+_keys/asymmetric_type.c
+> index 16a7ae16593c..0ff8073dc908 100644
+> --- a/crypto/asymmetric_keys/asymmetric_type.c
+> +++ b/crypto/asymmetric_keys/asymmetric_type.c
+> @@ -565,8 +565,26 @@ static struct key_restriction *asymmetric_lookup_res=
+triction(
+>         return ret;
+>  }
+>
+> -int asymmetric_key_eds_op(struct kernel_pkey_params *params,
+> -                         const void *in, void *out)
+> +#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
+> +static int query_asymmetric_key(const struct kernel_pkey_params *params,
+> +                               struct kernel_pkey_query *info)
+> +{
+> +       const struct asymmetric_key_subtype *subtype;
+> +       struct key *key =3D params->key;
+> +
+> +       if (key->type !=3D &key_type_asymmetric)
+> +               return -EINVAL;
+> +       subtype =3D asymmetric_key_subtype(key);
+> +       if (!subtype || !key->payload.data[0])
+> +               return -EINVAL;
+> +       if (!subtype->query)
+> +               return -EOPNOTSUPP;
+> +
+> +       return subtype->query(params, info);
+> +}
+> +
+> +static int asymmetric_key_eds_op(struct kernel_pkey_params *params,
+> +                                const void *in, void *out)
+>  {
+>         const struct asymmetric_key_subtype *subtype;
+>         struct key *key =3D params->key;
+> @@ -603,6 +621,7 @@ static int asymmetric_key_verify_signature(struct ker=
+nel_pkey_params *params,
+>
+>         return verify_signature(params->key, &sig);
+>  }
+> +#endif
+>
+>  struct key_type key_type_asymmetric =3D {
+>         .name                   =3D "asymmetric",
+> @@ -614,9 +633,11 @@ struct key_type key_type_asymmetric =3D {
+>         .destroy                =3D asymmetric_key_destroy,
+>         .describe               =3D asymmetric_key_describe,
+>         .lookup_restriction     =3D asymmetric_lookup_restriction,
+> +#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
+>         .asym_query             =3D query_asymmetric_key,
+>         .asym_eds_op            =3D asymmetric_key_eds_op,
+>         .asym_verify_signature  =3D asymmetric_key_verify_signature,
+> +#endif
+>  };
+>  EXPORT_SYMBOL_GPL(key_type_asymmetric);
+>
+> diff --git a/crypto/asymmetric_keys/public_key.c b/crypto/asymmetric_keys=
+/public_key.c
+> index d71747d93b2c..06e33c075c54 100644
+> --- a/crypto/asymmetric_keys/public_key.c
+> +++ b/crypto/asymmetric_keys/public_key.c
+> @@ -167,6 +167,7 @@ static u8 *pkey_pack_u32(u8 *dst, u32 val)
+>         return dst + sizeof(val);
+>  }
+>
+> +#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
+>  /*
+>   * Query information about a key.
+>   */
+> @@ -371,6 +372,7 @@ static int software_key_eds_op(struct kernel_pkey_par=
+ams *params,
+>         pr_devel("<=3D=3D%s() =3D %d\n", __func__, ret);
+>         return ret;
+>  }
+> +#endif
+>
+>  /*
+>   * Verify a signature using a public key.
+> @@ -464,8 +466,10 @@ struct asymmetric_key_subtype public_key_subtype =3D=
+ {
+>         .name_len               =3D sizeof("public_key") - 1,
+>         .describe               =3D public_key_describe,
+>         .destroy                =3D public_key_destroy,
+> +#ifdef CONFIG_ASYMMETRIC_KEY_PKEY
+>         .query                  =3D software_key_query,
+>         .eds_op                 =3D software_key_eds_op,
+> +#endif
+>         .verify_signature       =3D public_key_verify_signature_2,
+>  };
+>  EXPORT_SYMBOL_GPL(public_key_subtype);
+> diff --git a/crypto/asymmetric_keys/signature.c b/crypto/asymmetric_keys/=
+signature.c
+> index a5ac7a53b670..784cada449e4 100644
+> --- a/crypto/asymmetric_keys/signature.c
+> +++ b/crypto/asymmetric_keys/signature.c
+> @@ -12,7 +12,6 @@
+>  #include <linux/export.h>
+>  #include <linux/err.h>
+>  #include <linux/slab.h>
+> -#include <linux/keyctl.h>
+>  #include <crypto/public_key.h>
+>  #include <keys/user-type.h>
+>  #include "asymmetric_keys.h"
+> @@ -35,36 +34,6 @@ void public_key_signature_free(struct public_key_signa=
+ture *sig)
+>  }
+>  EXPORT_SYMBOL_GPL(public_key_signature_free);
+>
+> -/**
+> - * query_asymmetric_key - Get information about an asymmetric key.
+> - * @params: Various parameters.
+> - * @info: Where to put the information.
+> - */
+> -int query_asymmetric_key(const struct kernel_pkey_params *params,
+> -                        struct kernel_pkey_query *info)
+> -{
+> -       const struct asymmetric_key_subtype *subtype;
+> -       struct key *key =3D params->key;
+> -       int ret;
+> -
+> -       pr_devel("=3D=3D>%s()\n", __func__);
+> -
+> -       if (key->type !=3D &key_type_asymmetric)
+> -               return -EINVAL;
+> -       subtype =3D asymmetric_key_subtype(key);
+> -       if (!subtype ||
+> -           !key->payload.data[0])
+> -               return -EINVAL;
+> -       if (!subtype->query)
+> -               return -ENOTSUPP;
+> -
+> -       ret =3D subtype->query(params, info);
+> -
+> -       pr_devel("<=3D=3D%s() =3D %d\n", __func__, ret);
+> -       return ret;
+> -}
+> -EXPORT_SYMBOL_GPL(query_asymmetric_key);
+> -
+>  /**
+>   * verify_signature - Initiate the use of an asymmetric key to verify a =
+signature
+>   * @key: The asymmetric key to verify against
+> diff --git a/drivers/firmware/Kconfig b/drivers/firmware/Kconfig
+> index a3399b6c5b37..290e9c7df5c9 100644
+> --- a/drivers/firmware/Kconfig
+> +++ b/drivers/firmware/Kconfig
+> @@ -225,7 +225,6 @@ config TURRIS_MOX_RWTM_KEYCTL
+>         bool "Turris Mox rWTM ECDSA message signing"
+>         default y
+>         depends on KEYS
+> -       depends on ASYMMETRIC_KEY_TYPE
+>         select CZNIC_PLATFORMS
+>         select TURRIS_SIGNING_KEY
+>         help
+> diff --git a/drivers/platform/cznic/Kconfig b/drivers/platform/cznic/Kcon=
+fig
+> index 61cff5f7e02e..850319fb8c67 100644
+> --- a/drivers/platform/cznic/Kconfig
+> +++ b/drivers/platform/cznic/Kconfig
+> @@ -80,7 +80,6 @@ config TURRIS_OMNIA_MCU_KEYCTL
+>         bool "Turris Omnia MCU ECDSA message signing"
+>         default y
+>         depends on KEYS
+> -       depends on ASYMMETRIC_KEY_TYPE
+>         depends on TURRIS_OMNIA_MCU_GPIO
+>         select TURRIS_SIGNING_KEY
+>         help
+> @@ -93,6 +92,6 @@ endif # TURRIS_OMNIA_MCU
+>  config TURRIS_SIGNING_KEY
+>         tristate
+>         depends on KEYS
+> -       depends on ASYMMETRIC_KEY_TYPE
+> +       select KEYCTL_PKEY
+>
+>  endif # CZNIC_PLATFORMS
+> diff --git a/include/crypto/public_key.h b/include/crypto/public_key.h
+> index 4c5199b20338..96473f3f6605 100644
+> --- a/include/crypto/public_key.h
+> +++ b/include/crypto/public_key.h
+> @@ -103,9 +103,6 @@ static inline int restrict_link_by_digsig(struct key =
+*dest_keyring,
+>  }
+>  #endif
+>
+> -extern int query_asymmetric_key(const struct kernel_pkey_params *,
+> -                               struct kernel_pkey_query *);
+> -
+>  extern int verify_signature(const struct key *,
+>                             const struct public_key_signature *);
+>
+> diff --git a/security/keys/Kconfig b/security/keys/Kconfig
+> index 3f64d60d0f8a..c0cd894d306c 100644
+> --- a/security/keys/Kconfig
+> +++ b/security/keys/Kconfig
+> @@ -22,6 +22,9 @@ menuconfig KEYS
+>
+>  if KEYS
+>
+> +config KEYCTL_PKEY
+> +       bool
+> +
+>  config KEYS_REQUEST_CACHE
+>         bool "Enable temporary caching of the last request_key() result"
+>         help
+> diff --git a/security/keys/Makefile b/security/keys/Makefile
+> index 5f40807f05b3..aafd28f7ee2f 100644
+> --- a/security/keys/Makefile
+> +++ b/security/keys/Makefile
+> @@ -22,7 +22,7 @@ obj-$(CONFIG_PROC_FS) +=3D proc.o
+>  obj-$(CONFIG_SYSCTL) +=3D sysctl.o
+>  obj-$(CONFIG_PERSISTENT_KEYRINGS) +=3D persistent.o
+>  obj-$(CONFIG_KEY_DH_OPERATIONS) +=3D dh.o
+> -obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) +=3D keyctl_pkey.o
+> +obj-$(CONFIG_KEYCTL_PKEY) +=3D keyctl_pkey.o
+>
+>  #
+>  # Key types
+> diff --git a/security/keys/internal.h b/security/keys/internal.h
+> index 4cf6b8070227..1821ba1165c1 100644
+> --- a/security/keys/internal.h
+> +++ b/security/keys/internal.h
+> @@ -316,7 +316,7 @@ static inline long compat_keyctl_dh_compute(
+>  #endif
+>  #endif
+>
+> -#ifdef CONFIG_ASYMMETRIC_KEY_TYPE
+> +#ifdef CONFIG_KEYCTL_PKEY
+>  extern long keyctl_pkey_query(key_serial_t,
+>                               const char __user *,
+>                               struct keyctl_pkey_query __user *);
+> diff --git a/security/keys/keyctl.c b/security/keys/keyctl.c
+> index 22cdec278768..8a905e6d54a7 100644
+> --- a/security/keys/keyctl.c
+> +++ b/security/keys/keyctl.c
+> @@ -28,7 +28,7 @@ static const unsigned char keyrings_capabilities[2] =3D=
+ {
+>         [0] =3D (KEYCTL_CAPS0_CAPABILITIES |
+>                (IS_ENABLED(CONFIG_PERSISTENT_KEYRINGS)  ? KEYCTL_CAPS0_PE=
+RSISTENT_KEYRINGS : 0) |
+>                (IS_ENABLED(CONFIG_KEY_DH_OPERATIONS)    ? KEYCTL_CAPS0_DI=
+FFIE_HELLMAN : 0) |
+> -              (IS_ENABLED(CONFIG_ASYMMETRIC_KEY_TYPE)  ? KEYCTL_CAPS0_PU=
+BLIC_KEY : 0) |
+> +              (IS_ENABLED(CONFIG_KEYCTL_PKEY)          ? KEYCTL_CAPS0_PU=
+BLIC_KEY : 0) |
+>                (IS_ENABLED(CONFIG_BIG_KEYS)             ? KEYCTL_CAPS0_BI=
+G_KEY : 0) |
+>                KEYCTL_CAPS0_INVALIDATE |
+>                KEYCTL_CAPS0_RESTRICT_KEYRING |
+> --
+> 2.47.3
+>
