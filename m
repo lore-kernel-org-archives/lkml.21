@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798380062;
-	b=lzhIS7uCE+RqpLXbjDBHr6HUOtpAUM4Om/oiJL91mozT797HxVOl7BkTGqC5+5k/QZ7c
-	 L6zlpgM95yv99TyzlpRkCnHT7JOR7mP4EW1lXmoUwlDxxKN+HASGQd626qa2+vleU6tt7
-	 OaUZx7tHYsj14DWLWrrda4kZEMKUvRpLV42FImCBhjGdF2GpCJVbuIBITZ1cyBZymJRji
-	 ozIOJLTlSmLsDdA0j5/diUbYfHicZ0OoyXtB7ZUIROkEQyqXDw4E1TTpHV7NdY5IQII+H
-	 5ugAVH5ZRKm+yeWOdAMyb8SetvoKT3b19389qKi837MKLgu67d9D0xK9GJfzV5p48qg==
+	t=1798380058;
+	b=xEXB5cmwRIljoDu7TEtG3m7hzMdy3yBOU9pJhBgrrMu+S6rzun9rKUd04IZsSnOjcUsP
+	 VItpLBPdNeew6L81yMvYZ2oZuXMCaZo+GSW72LEj5Hp16t8CfAJSgIJnCko+soyrOLZ37
+	 M9bb926mR+TFyyq8lvtspZaGJcgUVXld247RnJ/7UgsEFpyoNQ+wxzt7y01TetTQ0WLJY
+	 JzjcVBz0VtUQJOOjxoLPgPuOG58cfc5GNOyBd452XvZn8XLwLdEJBMikpaAEoX4wCA4nE
+	 KIIPG8nmRIQ101IiRdjCCb+UV3Xm9E+opDIuOrutQncmTNn73G6KYdQi2QHSRoelidQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798380062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798380058;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bi4nOyxZ2JYgQdbw/VRZNXQ74AM9nig1QgGQsml2Sv4=;
-	b=N5guy+aVUY/2QlNRh2MmqkZIiAf5wF4ADgv6OzQ6Uz7KK3RPMCycJbWp3/KvNonqHsVP
-	 TFdU+1slPWuzDeykyxdB3XA8+iQZTYHB4053UfFvjkpy6m8MWdm1nYDiqHI1SxLW5X4om
-	 UU2IzsRYn8RrU3861hlbqW4LSjpAGzA47LnBrmFp1siHAjAfcqhkPrIoBy/QoNf7DlsXs
-	 sgXpJ98F7m9mvlic38RDVi4ehCb67Z4E9r4KdD/Ijm6jiiibZiR+vip//DHNL0P7IJYZY
-	 5KnORfhO1OLv7MLwCKGnaD3uvxNt+SyLne/WDweN5NfIjSgzFpGs26rb9OP9p5MD7SA==
+	bh=8wOIZXIP8Voh9AYre79dWSUs57ZDjcVoGhjksbHQZWw=;
+	b=ajg7w2eKkOuz46ezbuuo9RBqhMcpC+Mx6UGiead7awFunZBKwQHlF5wjlZdZF70AhIIR
+	 i+8oUDTaW73MYOAIAb/yHNLYKmgyLu5/rW1OrnkDA6zbZmudX332XK3hQibQmLRdDx2rH
+	 72RXAgQieh331ERqUn2LFUXmwq2XKTsYmBPZnlRD1WOMqvSb/aR/6Vzji07v34Wb0SXrd
+	 EkdrPIb85J8RnMoa0En3/b35IVF83BU0CDdzEEI9aznzMS0FV20XXsV/Zon5CFgnhMV52
+	 6p9VFXPlIAiiQPSiRAf5tadO8+AHYml/e/tSaH3/lhkO17iQhYWUyIhhzV1Pnw1VvPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DidoIJl6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOlRgOhu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2975E606A326;
-	Sun, 27 Dec 2026 14:01:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97395606A337;
+	Sun, 27 Dec 2026 14:00:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DidoIJl6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877D11F000D9;
-	Sun, 27 Dec 2026 14:01:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOlRgOhu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E7461F00AE8;
+	Sun, 27 Dec 2026 14:00:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798380062;
-	bh=Bi4nOyxZ2JYgQdbw/VRZNXQ74AM9nig1QgGQsml2Sv4=;
+	s=k20260515; t=1798380058;
+	bh=8wOIZXIP8Voh9AYre79dWSUs57ZDjcVoGhjksbHQZWw=;
 	h=From:To:Cc:Subject:Date;
-	b=DidoIJl6DNZ486c5uO8hatY3rI3ZXaDL/1SEi1xlQqISmH1bBN45nHnzLMHuNC6cR
-	 edMewUGp0fE62wGQsdyxNLidGqTwKxPZUYsNBMmn63nGc9LARoWi7zX+1IzSWbC7og
-	 PmtK0YU+VkbalDj2AK4Xn8FqUb7xkEuT8PDQtArQ/ZG6uZvl9mloF/oMi+eZNbDSiv
-	 TYnhrwvBrzrLCVucvG/U5Wmj/ZhTY27kyVLxWKDg8nJCKAEJjvem89C9B5Yak+2R8h
-	 qAEIpGrkIYFmFsluKPQU63jvvytkJ0hxzsl9Kjl8pHBFj+VGXCPfpXjXmVxMJ++E+q
-	 kgVmw6+Ln7fiw==
+	b=TOlRgOhu5EkHV2vLdkF0mNtOtdm/CRLJqBI26+VrASOLJLbDMUcfLJcNZt2x26cX8
+	 MHk9KVdYsU7E35agrY/qeWDEPacPk7eTVU8SaBILn72gQN0XUEc0Qik1bIxFwuBNDh
+	 LycyDlhVLtvOh/oHySbLof6rk0mKWqN4lOEDOMrwEKyucwK8l9QtqPPGZGO4qOUCEg
+	 qE+fbfFafTF+03/DrDRtYGR51NsT0ZDAAkbsReT3oroaa97PMUjd9BqkfGNU7xlQ7R
+	 3XZat5zH5wzTiTu7HTsBTKzmkTwFfzr+i+cR70SWq2ACiPHwZRV8igl77ziNd2mofY
+	 qEVzJ621JYaUA==
 From: Sasha Levin <sashal@kernel.org>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: linux-pm@vger.kernel.org,
+To: Linus Walleij <linusw@kernel.org>
+Cc: linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Daniel Mack <daniel@zonque.org>
-Subject: [PATCH] power: supply: ds2760: keep the supply name in the device info
-Date: Sun, 27 Dec 2026 09:01:00 -0500
-Message-ID: <20261227140100.3384906-1-sashal@kernel.org>
+	Patrice Chotard <patrice.chotard@foss.st.com>,
+	Nicolai Stange <nicstange@gmail.com>
+Subject: [PATCH] pinctrl: core: don't hold the mutex while removing the debugfs files
+Date: Sun, 27 Dec 2026 09:00:56 -0500
+Message-ID: <20261227140056.3384851-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -59,88 +60,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The battery of a ds2760 reports garbage or an empty string as
-POWER_SUPPLY_NAME in its uevents and in its uevent file, and building
-such a uevent can crash the kernel:
+Unregistering a pin controller while one of its debugfs files is being
+read can hang both tasks forever. Everything that needs the mutex of the
+controller or the lock of its device then hangs behind them. Unbinding
+the driver, unloading it and removing the device can all trigger it:
 
-  BUG: KASAN: vmalloc-out-of-bounds in string+0x22d/0x290
-  Read of size 1 at addr ffa000000119fc70 by task kworker/1:1/86
-  Workqueue: events power_supply_changed_work
-  Call Trace:
-   string+0x22d/0x290
-   vsnprintf+0x73d/0xc70
-   add_uevent_var+0x10a/0x2d0
-   power_supply_uevent+0x81/0x340
-   dev_uevent+0x338/0x400
-   kobject_uevent_env+0x354/0x450
-   power_supply_changed_work+0x10b/0x280
-  BUG: unable to handle page fault for address: ffa000000119fc70
+  INFO: task sh:402 blocked for more than 15 seconds.
+   wait_for_completion+0x1fa/0x440
+   debugfs_remove+0x51/0x70
+   pinctrl_unregister+0x66/0x4d0
+   device_release_driver_internal+0x396/0x6e0
+   unbind_store+0x152/0x180
+  INFO: task dbgread:413 blocked for more than 15 seconds.
+   __mutex_lock+0x5ea/0x1400
+   pinctrl_pins_show+0xe7/0x5e0
+   seq_read_iter+0x45d/0xb10
+   full_proxy_read+0x103/0x1a0
+  INFO: task dbgread:413 is blocked on a mutex likely owned by task sh:402.
 
-w1_ds2760_add_slave() formats the name into an array on its stack and
-stores the address in the power supply description. The power supply
-core keeps the description and reads the name through it for every
-uevent and every lookup by name, long after the function has returned.
-The crash needs a slave that was attached by a process which has exited
-since, such as a write to w1_master_add or the modprobe of this driver:
-its stack can be unmapped by then.
+pinctrl_unregister() removes the debugfs directory with pctldev->mutex
+held, and debugfs_remove() waits for the reads that have started.
+pinctrl_pins_show() and five other show functions take the same mutex,
+so a reader that waits for it never finishes. The removal moved under
+the mutex when the mutex became per controller, and it can deadlock
+since debugfs_remove() waits for running handlers.
 
-Move the array into struct ds2760_device_info, which is freed only after
-the power supply is unregistered.
+Remove the directory without the mutex, which protects nothing there:
+device_root is set once, when the controller is enabled, and what the
+show functions use is freed only after the directory is gone.
 
 Found while analysing a report from slockdep, a static lock-order checker.
 
-Fixes: bf4973553737 ("power: supply: ds2760_battery: merge ds2760 supply driver with its w1 slave companion")
+Fixes: 42fed7ba44e4 ("pinctrl: move subsystem mutex to pinctrl_dev struct")
+Fixes: 49d200deaa68 ("debugfs: prevent access to removed files' private data")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
- drivers/power/supply/ds2760_battery.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/pinctrl/core.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/power/supply/ds2760_battery.c b/drivers/power/supply/ds2760_battery.c
-index 142c7492c3c22..ec824baa0e194 100644
---- a/drivers/power/supply/ds2760_battery.c
-+++ b/drivers/power/supply/ds2760_battery.c
-@@ -110,6 +110,7 @@ struct ds2760_device_info {
- 	int full_counter;
- 	struct power_supply *bat;
- 	struct power_supply_desc bat_desc;
-+	char name[32];
- 	struct workqueue_struct *monitor_wqueue;
- 	struct delayed_work monitor_work;
- 	struct notifier_block pm_notifier;
-@@ -627,7 +628,6 @@ static int w1_ds2760_add_slave(struct w1_slave *sl)
- 	struct ds2760_device_info *di;
- 	struct device *dev = &sl->dev;
- 	int retval = 0;
--	char name[32];
- 	char status;
+diff --git a/drivers/pinctrl/core.c b/drivers/pinctrl/core.c
+index 4968747a9650d..326c952fa706e 100644
+--- a/drivers/pinctrl/core.c
++++ b/drivers/pinctrl/core.c
+@@ -2339,9 +2339,11 @@ void pinctrl_unregister(struct pinctrl_dev *pctldev)
+ 	if (!pctldev)
+ 		return;
  
- 	di = devm_kzalloc(dev, sizeof(*di), GFP_KERNEL);
-@@ -636,10 +636,10 @@ static int w1_ds2760_add_slave(struct w1_slave *sl)
- 		goto di_alloc_failed;
- 	}
+-	mutex_lock(&pctldev->mutex);
++	/*
++	 * Not under pctldev->mutex: this waits for the readers of the debugfs
++	 * files that are running, and they take that mutex.
++	 */
+ 	pinctrl_remove_device_debugfs(pctldev);
+-	mutex_unlock(&pctldev->mutex);
  
--	snprintf(name, sizeof(name), "ds2760-battery.%d", dev->id);
-+	snprintf(di->name, sizeof(di->name), "ds2760-battery.%d", dev->id);
- 
- 	di->dev				= dev;
--	di->bat_desc.name		= name;
-+	di->bat_desc.name		= di->name;
- 	di->bat_desc.type		= POWER_SUPPLY_TYPE_BATTERY;
- 	di->bat_desc.properties		= ds2760_battery_props;
- 	di->bat_desc.num_properties	= ARRAY_SIZE(ds2760_battery_props);
-@@ -700,7 +700,7 @@ static int w1_ds2760_add_slave(struct w1_slave *sl)
- 	}
- 
- 	INIT_DELAYED_WORK(&di->monitor_work, ds2760_battery_work);
--	di->monitor_wqueue = alloc_ordered_workqueue(name, WQ_MEM_RECLAIM);
-+	di->monitor_wqueue = alloc_ordered_workqueue(di->name, WQ_MEM_RECLAIM);
- 	if (!di->monitor_wqueue) {
- 		retval = -ESRCH;
- 		goto workqueue_failed;
+ 	if (!IS_ERR_OR_NULL(pctldev->p))
+ 		pinctrl_put(pctldev->p);
 
-base-commit: ae66bd41b86fd8f69950054d5de8c721550161da
+base-commit: e2e6bdaa6ae6e78b30c8bbce186cffeb6a6e4d3f
 -- 
 2.53.0
 
