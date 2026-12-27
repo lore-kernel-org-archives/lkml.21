@@ -1,79 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798349010;
-	b=mrf/1y3brbOLRIPZEVZ2vqUnE+T9y0gIHHPvS+Bh6JhLxklooJzwlk4V1Rsa7EGAtdUh
-	 10vlQ//54vqDgE72o/nCsuW+01VxGrVyPfUch81KPe6FvoqkPdP2cj0fhICuuRNxg7CTN
-	 bJAsC59PPf8994smVNyRoxLwbGpozKkIgvFZdZ5Nglj//H94uIDvQtf77DS0O2alTHlnk
-	 YPOnBrGP+6sCKQw6VxPCDWIJ0fAaGxZjisYhM8NxufDJBH5eI561jT0jX1jjZPbwFnZSy
-	 LgjZcr6pjzKKKj9sZgO+ypTG/7GiHloHEchUgcUs/engfRMOC4m8eQZWoK6WBQOpHbg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798349010;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Zvk7ARpejQElWOvfosufimRKOHea+JpOMAhJqqIICIo=;
-	b=WkXWO9+pzUi9O7M3qaRdDaybumqm3Tffe+26wxr8V4qVRTcjTXlNc9T98UTsqwoReIu7
-	 IBxA5cCdiRBjC4142d24AaH8m1fwAULN+1InqkNbx9McjqAmQ3JLpnK2li1M5vwFW3njm
-	 1AupDDdPH/q6ZyBChNaRgA95rrUbepvFn1FVLF1c44aKiN4iapL63zY31RvWXc4PPNeeu
-	 jLuSseW5wd+mbadqmSYG0BEDnCyDyiRi36bp8FDDR6xM2IqYdT9s08quScPKQUBwB1doX
-	 Fv//3VtR3OQOc/Jzs2bweWq08RqPP/1MKv/xFpF1Sn+FA2R8tfafZRw75bh7yQ6mEFw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktdxOdkC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C0CE606A31A;
-	Sun, 27 Dec 2026 05:23:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktdxOdkC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798349010;
-	b=VS2gpsexb/htRDY4k8WdGn3pCNZYShGjhu5nLLeNPNh1rl1ntxJ0YlBxi17nAPbxnTec
-	 YbChsGdUEP28x21dkEiwi4z/Ugowv9DtIVt/HxZD3WGdBir8f9wagStgSKRLA2n12gQOn
-	 s4XSoaP/UimxHNq/zGYh2yvbOJ5sM4YAznMB2SSsPwmMVyi4EV7nljswTzx6M+DHQoEBZ
-	 7WNTXuk57WqEc8yz4+zkc+BerJcstXGBUytBBqpQKf/vJapGZsrEgeKkNsnYJR3UIM6dg
-	 cyWrcu0ftNP/rvkjWaguAkbr8WA221+sV4M70q+I8i/viJ+Iih3b9oTvQJxaLLMIp6Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798349010;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Zvk7ARpejQElWOvfosufimRKOHea+JpOMAhJqqIICIo=;
-	b=iJatptyZmYhjV9EnpmzMOsNSMEYRjQZtWwK2LMSuXB00w6MYzVmkGie4G5sw2g26DGn3
-	 Yir8zbPbkqi8gtxA8m1ZECjkk/S4BCQqELdwkf1+AvqXVH4yEoYmv0OUbrgpJd/6DnM9J
-	 4ez7Fh3jbfiMEK1+5M+1SZ/FFxzHV84N2mFcxR9wuKq8Qbd6982eKsAQiDfy5w4EZ9AjE
-	 NGUkPn8gax2Ly/lD4n1ZWQ5EF05Ny/9yavfkLIQFHKsRdmGWj9NS9ekSnHpvVfefEyUJL
-	 vqy0KnLyfaGShfe1nAE+GYXvT52HeL4Lfw6eej7GNexYf3kxlCvQZNRVx0x+Y2b7dRg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798349567;
+	b=jwDMuLdPBSg+TdzBE/r10OSXx+fns4W2rrid7//grfPETwD5RIk8MLUBzCjBTBA8Iqlq
+	 jGr+cuKEgrfiIX/0P3erHW83GcLnKzYdfKg3N6/BPq6rFOK4cGJAP8XaD9H4+93S2jEhr
+	 6rD3sCVWFLgXX62A9yBfQC4DbGnrOhbtS/lDmu4ee4SbyJMCeDVCISXF1qhBqCMaGKig0
+	 Bxo6lMo2dFIY2qgA5JT4rNEPSPSf5FDrAjEnNDrW1OC163NjFDZm18nNeD/E0LMnr7GkY
+	 Sd7QgzIkhx5e8Y7eXajcATju1UVaSoLWUa9XYiS92lKVnIsw6G5Clz9+8CenAjTNCaQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798349567;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jNW1Oj1WhX2kY74vncuB9yke9+CQTE+w/7l/4beM4EE=;
+	b=grzQkMR+T5C8wUeIutvnISH6iP4XmGASWLabLnNv2Td9hUKVcHK4WaZjTFlTZBQaBvln
+	 /c+KQI8InsCFB/M9U/b2SUzSazuUL7NAZZlla9MHdm1Ei943KJgxrro+uozI5uF2x6OVN
+	 0BpBNBy+b/RipNG7GVNgBRzF1roUSQMz1iqe1dnjU3P+d6C23AdYHgQoJ4Gc+oJmLSONk
+	 GEpMAZMI0lovthkKast4s+nPL7MfzCcoiK9tQTJlpBnofoKSIeHC7kPhGi7xYytKKk5t3
+	 WrGnh7qy0/yIjMOrgLO/bHaXgQVjcohY3V0lha9LLJ05mr8tH8v2J7AGTEkiyy2kqoA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WNAoiOBi;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8F10A1F000D9;
-	Sun, 27 Dec 2026 05:23:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798349010;
-	bh=Zvk7ARpejQElWOvfosufimRKOHea+JpOMAhJqqIICIo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ktdxOdkC722D7fV24Ts63nMKH7GUJmTdHHPU94awyCTpVITGjl0HtxNNDr2QDAEH7
-	 VN9+vR/ERSI8FGz7psOsuHFbKodJCGxOT6CTsHzBpleWnlS2H6YFGja8JQdsR0UzFF
-	 KvkKq7Lr6iLX01CjtyhHxjsHQjWeD/N+yr/0C217c79j5N5W1Vw+a2BbI/diidsoZU
-	 mBASjWYrVQG4wqNO1im2pRqzH4tTpQgu5zQxSuhHf/sezq80FzVC5pr+wQUW2xIiZs
-	 WFvDk4tEDq14guK9kcOCwXb6poby10FaDM+96ZvYaOFZnplo0gFIeGaKx9/q6A/nnu
-	 x/7gsimssjP3w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E411857F90;
-	Sun, 27 Dec 2026 05:23:28 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 23:23:29 -0600
-Subject: [PATCH ath-next] wifi: ath12k: fix a NULL ar in set_key when a
- restart fails
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3231606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 05:32:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3231606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WNAoiOBi
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386bd881d39so6667653eec.1
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 21:32:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798349566; x=1798954366; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jNW1Oj1WhX2kY74vncuB9yke9+CQTE+w/7l/4beM4EE=;
+        b=WNAoiOBiKblX0DZszrobKIA175+f5uwQvTg7nPV8o4uO6DsfcOaKpYAG5r8YtsCaWZ
+         qcYfArbzmlvilEVq9wYweOd1TpckSYRVLscyzoC1tDCHZbFg7rbTToodG8rDwx92rCQn
+         IRzhSHQok3mFTCG5rBVKXNCpEpDa/8kLi99VKgOPAllZ6wypmmjxbq66QWCbvsRKCbhz
+         VajpxH14bIcI7jqMMaBU4wla1b2hAkzGmqCp1GYL9qJoqJ7siCGJv338IGbRCNp/0jjB
+         zYiRyKXzndhbE9wVhnJzBvgfjtdOkpw8EEPTsJPF2ZX821GSchAF4hVAQ0vS/T8G/SB9
+         3Gkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798349566; x=1798954366;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jNW1Oj1WhX2kY74vncuB9yke9+CQTE+w/7l/4beM4EE=;
+        b=pmivcp6seij04FDA5uYY3+tfLQXyMHt3CF1KsxYJt+xyAHEnFn3XOYUC2di3TINwaw
+         VIGME4D5Oz/jVUJoPHcnM+Uh8T0J8AseA+eDqkOjk/6h9aJdZrni0Dd2sti948Ttsa7V
+         F1exrPzMsnjNHSqF8P3YeTrraApcJTnlz9l3Jre35kJZnqMPbn7wXsAR97OlBSNKa53k
+         jBRZNdkjWVYd41ouzOStaPbVBOe5fmszf9fV8IeI0HmJlz2F60NUqBb0Rd42pwL08IQc
+         GGdTM0U1xkExNxQovjLlW4RpnYfs2ZEXfGJt4pUzccw7Xlhi0Kb5d0bbcAfoehoIA52m
+         Ogvw==
+X-Forwarded-Encrypted: i=1; AL+hErF4f+tNMAPBdKnzG8y/y0L3ZZRLj4ki5GB0G3oaO4WyqzbJMU/lCoLsh5a0bgbB031rJvgclTdaNj21JbM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVMLSevIRALyB905UZJOYDugOtfSKKDYrmwtSI4OHAN8LzRrrc
+	Bkl8cNNMegJyfG5wld3hgC9WTmHN4LJcvu0ftnvwKIxdta3Q4ZMi6uWzs3/GXetjc+lMdw==
+X-Gm-Gg: AZFdTZeHTPpvy4rof8+HKPhY7XptihKfl0okwu021V+n7VgnbPiYHNittwEvDZaQyPP
+	HOwRfMyfeiBu3iiStLurA23TUDSymyhsTpr/I7fkBbpsSIzKwelKeFX/kWbuqmLcAVu/Rp4z2Bw
+	azIH5xMe25VCZ/1godVdo4oK/s0hEYmS9tsgSV9y8FP5GGKsJiCN495pQ/eZPc2ZiqZE3R1F1w6
+	hFRhy7PMgycpVXxrG2bbwh0Ou978SevZ71f2WbVkfGX9cIb9dJ+man2ik5qeHOBfTZL6ju0KnKc
+	gJg5ZreBH43tGMTEJ/L1mOXiEgfmI21g8iW5t3pBdgmE7C6HROKxjjzNAX8CEsxLBfyPtAGzJE8
+	apuffocdsLh6VXBAAlRhXg0Nb2k0+OOfafMtXoMq99ihplkCjPgRd5DCM38A3n0X8Dts8DmQT4C
+	EzyvvrAFLYKxgfvcBev9BzgLDhh3LpH4Z/Gnum89imwsaIeFNOpcVShLlkyQSIHlKgCTckCF9X/
+	c3FTCQNsG2n9M2zrxrEFnpZ1XreVs6I88UePI6ue5QQcaShBe8OKnlvxH2KF7b78X+CTZL/+/L5
+	IrKMxEwunZiqLZ3J6Mt/tA9Kw9tbrq1mYClRMEjI9KSnoo5zS1gx6Vg643fyJri/UvXj1qoaMsn
+	hpb0=
+X-Received: by 2002:a05:7300:8196:b0:38a:5525:9f9b with SMTP id 5a478bee46e88-38b278cf02cmr24898717eec.20.1798349565696;
+        Sat, 26 Dec 2026 21:32:45 -0800 (PST)
+Received: from [192.168.1.199] ([129.225.209.75])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm54641792eec.15.2026.12.26.21.32.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 21:32:45 -0800 (PST)
+From: Taiqi Ding <yinshibai114@gmail.com>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, syzbot+c08a37bdf16a0f4e0e39@syzkaller.appspotmail.com
+Subject: [PATCH] wifi: mac80211: check rate mask when starting AP, mesh, IBSS,
+ or OCB
+Date: Sun, 27 Dec 2026 13:32:31 +0800
+Message-ID: <179834955123.31160.1372524242764139745@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,133 +95,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-b4-ath12k-set-key-null-ar-v1-1-70b1d97c5a06@gmail.com>
-X-B4-Tracking: v=1; b=H4sIANCgMGsC/yWMwQ6CMBAFf4Xs2U3oSoj4K8ZDWZ+yQqppi8EQ/
- t2qx8lkZqWEaEh0rFaKeFmyRyjgdhXp4MMNbJfCJLW0TqTlvmGfBycjJ2Qe8eYwTxP7yM2h03q
- vnUI9lf4ZcbXl9z5RaThgyXT+mzT3d2j+rmnbPmFh7p+HAAAA
-X-Change-ID: 20261226-b4-ath12k-set-key-null-ar-489c03c9ceca
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
- Jose Ignacio Tornos Martinez <jtornosm@redhat.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
- linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798349008; l=4007;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=jznLBl2CwVABbI81BH+FZlttQQ7L8t5I951IaYxkuOw=;
- b=rnzqcsr/mxoXenluvXfxk0eBOkYTGONJkN1RtV5AZ2cCWZBgMB2mzehkN8JR8epVMTRgu8CpB
- ZSvcf6AzL/EBSlqhZaB7loIleiMVATglMWvz15qb/hWDGmXvoC6qcRF
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+Commit e8e4f5280ddd ("mac80211: reject/clear user rate mask if not
+usable") added ieee80211_check_rate_mask() to reset an unusable user
+bitrate mask when associating as a station or updating basic rates via
+NL80211_CMD_SET_BSS, and validated active interfaces in
+ieee80211_set_bitrate_mask().
 
-When the firmware crashes a second time while mac80211 restarts the
-hardware after the first crash, ath12k_mac_vdev_create() fails with
--ESHUTDOWN and sets arvif->ar to NULL. ath12k_mac_op_sta_state() warns
-about that, skips the link and returns 0, so mac80211 goes on and
-installs the keys of the stations again. For a pairwise key,
-ath12k_mac_op_set_key() passes arvif->ar on without a check:
+However, an interface that is UP before starting operation (without a
+chanctx yet) accepts NL80211_CMD_SET_TX_BITRATE_MASK with an empty
+legacy rate mask (for example when HT/VHT/HE/EHT are supported). When
+the interface subsequently starts beaconing or operating as AP, mesh,
+IBSS, or OCB, ieee80211_check_rate_mask() is never called. For AP
+beacons, ieee80211_beacon_get_finish() falls back to
+sdata->rc_rateidx_mask[band] == 0 and triggers WARN_ONCE() in
+__rate_control_send_low() ("no supported rates ... in rate_mask 0x0").
 
-  Unable to handle kernel read from unreadable memory at virtual
-  address 0000000000000000
-  Workqueue: events_freezable ieee80211_restart_work [mac80211]
-  pc : ath12k_mac_op_set_key+0x58/0x328 [ath12k]
-  lr : drv_set_key+0x8c/0x120 [mac80211]
-  Call trace:
-   ath12k_mac_op_set_key
-   ieee80211_iter_keys_rcu
-   ieee80211_reenable_keys
-   ieee80211_reconfig
-   ieee80211_restart_work
+Moreover, AP (before SET_BSS), mesh (without basic rates), and OCB
+can enter operation with link->conf->basic_rates == 0, where
+ieee80211_check_rate_mask() previously warned and returned early
+without clearing the unusable mask.
 
-The commit below replaced a lookup of ar that had this check. The path
-for group keys still tests arvif->is_created.
+Update ieee80211_check_rate_mask() to fall back to all supported legacy
+rates on the operating band when basic_rates is zero (preserving the
+existing basic_rates overlap check whenever basic_rates is non-zero),
+and call it from ieee80211_start_ap(), ieee80211_join_mesh(),
+__ieee80211_sta_join_ibss(), and ieee80211_ocb_join() once the channel
+context is configured.
 
-Refuse to set a pairwise key on a link that has no ar, and skip such a
-link of an MLO station. No key is lost: the restart that follows the
-second crash installs it again.
-
-Tested on an access point with an IPQ9574 and three QCN9274 (ath12k from
-backports 7.2), by crashing the firmware of the 5 GHz radio again within
-10 ms of the restart request, with one WPA2 client. Without this patch
-the one run that got there ended in the oops above. With it, 4 of 4 such
-runs went through the new check and the radio was back after the next
-restart, with the client in the 3 runs where that was read. MLO stations
-were not tested. On ath-next this is compile-tested only.
-
-The change and this message were written with Claude, an AI coding
-assistant.
-
-Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
-
-Fixes: 25e18b9d6b4b ("wifi: ath12k: modify ath12k_mac_op_set_key() for MLO")
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+Fixes: e8e4f5280ddd ("mac80211: reject/clear user rate mask if not usable")
+Reported-by: syzbot+c08a37bdf16a0f4e0e39@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/6b2c25dc.17e21be8.380889.0512.GAE@google.com/
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
 ---
-This is the oops that I mentioned below the patch "wifi: ath12k: fix a
-NULL peer table lookup during firmware recovery" [1]. The two patches
-do not depend on each other.
+AI assistance: Antigravity/Gemini assisted with root-cause analysis,
+reproducing the warning in QEMU x86_64 with mac80211_hwsim using the
+syzbot C reproducer, writing the fix and changelog, and verifying the
+patch before and after the change.
 
-The tested modules had both of them, and the series "wifi: ath11k,
-ath12k: reconnect the stations of an AP after a restart" [2], which
-makes the client come back with a new key.
+ net/mac80211/cfg.c  |  4 ++++
+ net/mac80211/ibss.c |  1 +
+ net/mac80211/ocb.c  |  2 ++
+ net/mac80211/rate.c | 16 ++++++++++------
+ 4 files changed, 17 insertions(+), 6 deletions(-)
 
-A second crash can also hit the restart earlier, in
-ath12k_mac_op_start(). mac80211 then gives up ("Hardware became
-unavailable during restart") and the radio stays down. That happened in
-one more run and is not addressed here.
-
-[1] https://lore.kernel.org/r/20261226-b4-ath12k-peer-table-recovery-v1-1-a4594ae44415@gmail.com
-[2] https://lore.kernel.org/r/20261226-b4-ath-recovery-reconnect-ap-clients-v1-0-4873737b2b2b@gmail.com
----
- drivers/net/wireless/ath/ath12k/mac.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index 429925b6270d8..e8cdadcf28423 100644
---- a/drivers/net/wireless/ath/ath12k/mac.c
-+++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -6465,6 +6465,10 @@ int ath12k_mac_op_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
- 					 */
- 					continue;
+diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
+index 9d7c03b6a..f07f79ba0 100644
+--- a/net/mac80211/cfg.c
++++ b/net/mac80211/cfg.c
+@@ -2037,6 +2037,8 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
+ 			goto error;
+ 	}
  
-+				/* no vdev, see below */
-+				if (!arvif->ar)
-+					continue;
++	ieee80211_check_rate_mask(link);
 +
- 				ret = ath12k_mac_set_key(arvif->ar, cmd, arvif,
- 							 arsta, key);
- 				if (ret)
-@@ -6479,6 +6483,13 @@ int ath12k_mac_op_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
- 		if (WARN_ON(!arvif))
- 			return -EINVAL;
+ 	err = drv_start_ap(sdata->local, sdata, link_conf);
+ 	if (err) {
+ 		ap_tmpl_replace(link, link->u.ap.beacon, NULL);
+@@ -3648,6 +3650,8 @@ static int ieee80211_join_mesh(struct wiphy *wiphy, struct net_device *dev,
+ 	if (err)
+ 		return err;
  
-+		/* The vdev could not be created again: the firmware crashed
-+		 * once more during the restart. There is no peer to set a key
-+		 * for, and the next restart sets it.
-+		 */
-+		if (!arvif->ar)
-+			return cmd == SET_KEY ? -ENOLINK : 0;
++	ieee80211_check_rate_mask(&sdata->deflink);
 +
- 		ret = ath12k_mac_set_key(arvif->ar, cmd, arvif, arsta, key);
- 		if (ret)
- 			return ret;
+ 	err = ieee80211_start_mesh(sdata);
+ 	if (err)
+ 		ieee80211_link_release_channel(&sdata->deflink);
+diff --git a/net/mac80211/ibss.c b/net/mac80211/ibss.c
+index 69c462c71..ec105088a 100644
+--- a/net/mac80211/ibss.c
++++ b/net/mac80211/ibss.c
+@@ -312,6 +312,7 @@ static void __ieee80211_sta_join_ibss(struct ieee80211_sub_if_data *sdata,
+ 	sdata->vif.bss_conf.enable_beacon = true;
+ 	sdata->vif.bss_conf.beacon_int = beacon_int;
+ 	sdata->vif.bss_conf.basic_rates = basic_rates;
++	ieee80211_check_rate_mask(&sdata->deflink);
+ 	sdata->vif.cfg.ssid_len = ifibss->ssid_len;
+ 	memcpy(sdata->vif.cfg.ssid, ifibss->ssid, ifibss->ssid_len);
+ 	bss_change = BSS_CHANGED_BEACON_INT;
+diff --git a/net/mac80211/ocb.c b/net/mac80211/ocb.c
+index 90c43eec6..e57bd7e8e 100644
+--- a/net/mac80211/ocb.c
++++ b/net/mac80211/ocb.c
+@@ -208,6 +208,8 @@ int ieee80211_ocb_join(struct ieee80211_sub_if_data *sdata,
+ 	if (err)
+ 		return err;
+ 
++	ieee80211_check_rate_mask(&sdata->deflink);
++
+ 	ieee80211_bss_info_change_notify(sdata, changed);
+ 
+ 	ifocb->joined = true;
+diff --git a/net/mac80211/rate.c b/net/mac80211/rate.c
+index 10e6ad537..6d4c8476b 100644
+--- a/net/mac80211/rate.c
++++ b/net/mac80211/rate.c
+@@ -296,6 +296,7 @@ void ieee80211_check_rate_mask(struct ieee80211_link_data *link)
+ 	struct ieee80211_local *local = sdata->local;
+ 	struct ieee80211_supported_band *sband;
+ 	u32 user_mask, basic_rates = link->conf->basic_rates;
++	u32 all_rates, req_rates;
+ 	enum nl80211_band band;
+ 
+ 	if (WARN_ON(!link->conf->chanreq.oper.chan))
+@@ -307,19 +308,22 @@ void ieee80211_check_rate_mask(struct ieee80211_link_data *link)
+ 		return;
+ 	}
+ 
+-	if (WARN_ON_ONCE(!basic_rates))
++	sband = local->hw.wiphy->bands[band];
++	if (WARN_ON_ONCE(!sband || !sband->n_bitrates))
+ 		return;
+ 
++	all_rates = (1 << sband->n_bitrates) - 1;
++	req_rates = basic_rates ?: all_rates;
+ 	user_mask = sdata->rc_rateidx_mask[band];
+-	sband = local->hw.wiphy->bands[band];
+ 
+-	if (user_mask & basic_rates)
++	if (user_mask & req_rates)
+ 		return;
+ 
+ 	sdata_dbg(sdata,
+-		  "no overlap between basic rates (0x%x) and user mask (0x%x on band %d) - clearing the latter",
+-		  basic_rates, user_mask, band);
+-	sdata->rc_rateidx_mask[band] = (1 << sband->n_bitrates) - 1;
++		  "no overlap between %s rates (0x%x) and user mask (0x%x on band %d) - clearing the latter",
++		  basic_rates ? "basic" : "supported",
++		  req_rates, user_mask, band);
++	sdata->rc_rateidx_mask[band] = all_rates;
+ }
+ 
+ static bool rc_no_data_or_no_ack_use_min(struct ieee80211_tx_rate_control *txrc)
 
----
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
-change-id: 20261226-b4-ath12k-set-key-null-ar-489c03c9ceca
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.47.3
 
