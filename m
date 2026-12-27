@@ -1,61 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798333748;
-	b=eK2NCV8rqak5zzoQeH2MrgbzHYOflbcAGonvjLKTGeBg4IqSRCo1ZRGH5glyQmvIXWkQ
-	 jTjA1MwFAfNTIaKcsXuQ+sMakphtmvJa5a1I/gYkZ5QFw/QHXIG3U//DhJs2rtFhTk+mV
-	 SXF1R6WUoQ+bhyGgFu2G6T46w9tGs2FQcUZgqsN4SO82H4B5cMWH+ffhNzgXRsQQfcEi/
-	 NQSPRknMPYB49j0WnmcDA8UYotdOA3z9Z21pVsskq/bj2+50bQrrJM4CGIY3BxOvU0+fn
-	 Tal1Mitb7o7A3OR6rVDo8bM0QA2gikcOsmFMzvG3mQyRE9s8mRXfJak6rN/A7m0zheA==
+	t=1798334778;
+	b=2PdEhvmkBsH/UIgHsOCryS+bHvgaPKz2W0rUvSVbcA8MgW/RJU6yiO9wOZsLTYysMi6c
+	 GLvduLqQ7qYsG6edI2I5kggk7IZPLuL6TodzhSB6pQJl388rRujOsOl0m8XSuD0kIica5
+	 xZ0TYUwTaYOEvnkk4GgcjUnDKvUnmZVo76/VH6GX+S1QuZCxZjdrv02UJLmDsXATw9/44
+	 TlBOHPZZt0dpus8NkCmWA1ECU9KJ2jrT69Wt9uvf+07a+9uZVusNM99Xv1Sb9Xg4SeNF5
+	 jkG35kD4DFhCC1F/zrWXwQRWDvxOI+mXoNLqQpoXGpRmtOwRP+QZaHSO34Kr6jRx11Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798333748;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=c1VQz3YsG5t79ESo0y5MBCiW1ctjn3kqTEkdbs4xRFc=;
-	b=RRW0Wnbe/XauZc/E9GdUtoAjTVKutA3+rJuMOPeRK0HGs7NX4YSRDkS+DnEUd1Bf19XU
-	 g2ZPQpAtMK4c0Q4fZad3yXwQmYEUpr8CWtr1DXgXHjkg151J/LdQ4fTAigm4VmLQhPQIi
-	 rrtkYvTSyZUCZFMdoHZ25Wi857m7IkdpVeTPJrOOdJbpMNmbSx9sXtB7WUg2Udo5hDQBV
-	 TMXsGMQcrMa9T1P2RrWofw7FnLSNM9Bfp+A9vZnikoibCERAlit4EiHYATS7G3EHtXmi2
-	 QHuvl/b5oC26jEMnB3R10Dm002j7XLx07mA0DwdHz2gOeCeAs6AL7oWQoFYCskSbwxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798334778;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=51+k26b/lfTr225RjtID1yXiQyId8/S+z9FqQh4byV8=;
+	b=E80Ia8GmWHILrRnrW4XP46Nys8YgvsZoZ1z90emniu37l5p+hz/R7M7EuAqrLPjISjdY
+	 jAuOAyAgHLQMYjIzKDF3jkkhCt3fUA61UaCKNKdLp1Nrj2x3oxiN2qVkrJO+OWMYi7NdP
+	 vSTSmuWWrU11CmT/GFK0K0gB7HTQIoYxehTNMir+rkifs12kfxucchKqFX36mHJvbjWu9
+	 RBx50yFZ+lSaH0xLXH29rDHYbe0y7LQZ/OeWYgVk/4+eR5BJS5hxbybcRaccPbvY34Xr5
+	 X4+VmlFniN+logCci5q71XihU2qjj2cQABY0CC0o7jhYJC23a6TECdT0oXyae858r4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QllLYqa3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AB3pPxMU;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8361606A31F;
-	Sun, 27 Dec 2026 01:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 236BF606A320
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 01:26:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 236BF606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QllLYqa3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 699791F000D9;
-	Sun, 27 Dec 2026 01:09:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798333748;
-	bh=c1VQz3YsG5t79ESo0y5MBCiW1ctjn3kqTEkdbs4xRFc=;
-	h=From:To:Cc:Subject:Date;
-	b=QllLYqa3hAhictDZ9gkeOMgzorIzLueTHzyrab+UtWI3Uly8YH++SXO/JeyGKfOQD
-	 mWMeK9Df0lwvwxqLJNvvau41zmfcMLH7zkUIoGcdAkjG5AWds3SwGBkX+x79qrvtWf
-	 Z1KIPcxbxLrmFghyXLbePkE55bRo8qBsOgenlmRwsssk3XAJdE48hTs0y1pZ9K5/zU
-	 BT9NRuJwGeS12GWV9k2YkdLlh6Rug5MhRuVBv0KFdhesG3Te8vSwRdSoFdJf2dsGV2
-	 txvhjTe23JCRqI3adXrAecUv6G5m37Mrvj9TEgO89sLY9F/ad0N8/kby13VpeTrwqL
-	 ZveXNJrwu55bw==
-From: Sasha Levin <sashal@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: Andrii Nakryiko <andrii@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	linux-kbuild@vger.kernel.org,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] kbuild: Regenerate module BTF when the link command changes
-Date: Sat, 26 Dec 2026 20:09:06 -0500
-Message-ID: <20261227010906.3143020-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AB3pPxMU
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so28835255e9.3
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 17:26:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798334775; x=1798939575; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=51+k26b/lfTr225RjtID1yXiQyId8/S+z9FqQh4byV8=;
+        b=AB3pPxMUPwNjGXEHVUjLqDkCfL3N+lCH2NEcwY/3GvYVdhlCPFxJdeuzA6mg5hLB3c
+         Or9H0uibCX+NamOru90Rc1OAgJYQ7kutRRSw+psrRFon4z2cW222cwCcQyXbXqNr837O
+         I/gwvcn85PoP2osB80/HkFRQcSr8k5BlAoRNczC1wkrAS7veugzS7/vjEtkf7FmNSXSD
+         box7b8dXzfeqhE/tIg+hTKmShych1B2UnzIQmQN/XIe48j9z9KS8xH/QD/g3J4/HSyzC
+         z9u1v+iNMhT20nG0mWvHoPrW/+mgkjLDW935uhljiHhsKfY7MFKJyefAE2r0lQqLiIfI
+         XJeg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798334775; x=1798939575;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=51+k26b/lfTr225RjtID1yXiQyId8/S+z9FqQh4byV8=;
+        b=GDGfNs5A/vqGsXP63iZmOZNUoNvIe9Q7+T8n63Gn4HyMxCRYz8XkCOwLZZIpROsJ4B
+         5Ztt0ku9eJJS1pstj+HYYHx7jfFVcciopGDyXPtvcrv63d4bIj7OBvjpNiNr47Rv0KQR
+         3CirGtyGwQbP35Q4YR8UeDWDZQ+44YDpMvT2VtY0Jh9LUe9cz3/OwYuhflmPWI9KEZA9
+         ZDtX2mLPtkzEtZkbm58AW0SNvstZYL9NbGG1XmGjcpz45fAB9h+dJSn/KeFfextXhY2f
+         bBfAs4fZbj0sV6PPhuqkfPqMk4DNbHVRAg+zY0XBdW/UL3KoEXPzMMvtsFhDWc2J5G8l
+         OFNQ==
+X-Forwarded-Encrypted: i=1; AL+hErFzfABg8a8B39RQTkCZnXoxdn0C0Fkel5vwetjOWg9a3KVWd0X5yVuclb4c37LpJDljchOBbh4pt9yhE5o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRbHGaXQB+/X5PH5hnH+cUQyVlzUlQAz6u+FtiXmyt7gf22cy+
+	JZor6O/qgrW5+ht7mqZnNIgNY8ntDhDrPJ5rQPok/UfMdzxjgm+YYQNJQopyQD1DQsY=
+X-Gm-Gg: AZFdTZePOoSlqm6UCbdMiS6gfwVrYgc/fRqnOBBII5Xuh+m3tz7KBVgsyHcO4AvGE60
+	e64ZbwIkXnGLznewCwUqvLsprB3MTAhYObTGbM6TPBipz7GgrBB3xBvJzlaUDliBk0NX8UCRBJL
+	NDqb7z8Sc8ZlnCYjLzFZxKdmwc0p4Ey7fw6OVfKoZQL1i5Inz2eabv1Y1AzYYdAqGr5knaKATiU
+	Wfpre++tNtexxTgO4kr2QyyOvBD6vfwVFlbIiG4Zc0Uc6i1LEwtXSTWgs96OsnzXvNIZO2nm2d0
+	m8DEPYvKXJLDkEYgmgJmjUeVoG4BnyITIXRA45ht7qNISHGouBfC+RGeOGJzrDwyXbcYWI3a1uE
+	+FV4FfoKMp2yaHQhUxwUBVN9ekJ9VfEbvbWfdcMJgN2ZJqCYw/TCwGtOjCiBjH/hIqKok0c53ry
+	S2PaEmRTjlbNKE9SmM2m4z9Ikz/V97bI11OMraw50OBKlxHmvSD7xrISAnldpxDUMseyQ63qO4I
+	6yHSj8/K8kEHsAcb3FixSKZzg080raRNmZBEHItWbcuGCaj35+T4Cy73NUiwTFWodqFW0x22J/0
+	C3cO6+YRlB2Hzq5uhvUml0KDA47EIZJSeiiCWJitOkRWsHKu4EHjTM4M
+X-Received: by 2002:a05:600c:8b74:b0:4bd:be32:98a2 with SMTP id 5b1f17b1804b1-4bdcf8924f0mr248031195e9.11.1798334774942;
+        Sat, 26 Dec 2026 17:26:14 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm52128977f8f.40.2026.12.26.17.26.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 17:26:13 -0800 (PST)
+Date: Sun, 27 Dec 2026 02:26:08 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Stefan Wahren <wahrenst@gmx.net>
+Cc: Gregor Herburger <gregor.herburger@linutronix.de>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+	devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	regressions@lists.linux.dev, Artem Martus <artemmartus2012@gmail.com>, 
+	Peter Robinson <pbrobinson@gmail.com>
+Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
+ compatible
+Message-ID: <azBmJwDKBRqGDbs7@monoceros>
+References: <20260810-bcm2712-d-stepping-compatible-v4-0-73f74479539c@linutronix.de>
+ <20260810-bcm2712-d-stepping-compatible-v4-2-73f74479539c@linutronix.de>
+ <ay5oircIf0RCLGqV@monoceros>
+ <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,45 +106,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="cqtue2je4m4gjxsz"
+Content-Disposition: inline
+In-Reply-To: <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
 
-A module is relinked when one of its prerequisites is newer or when the
-link command has changed. BTF generation follows the link, but it only
-looks for newer prerequisites. A relink that happens just because the
-command changed leaves the module without its .BTF section:
 
-  $ make V=2 modules
-  $ make V=2 modules LDFLAGS_MODULE=--no-warn-rwx-segments
-    LD [M]  lib/tests/lineinfo_kunit_test.ko - due to command line change
+--cqtue2je4m4gjxsz
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
+ compatible
+MIME-Version: 1.0
 
-An external module loses .BTF and .BTF.base in the same way, also when
-a configuration option changes nothing but the link command. The build
-does not report this, and the module then loads without its BTF.
+Hello Stefan,
 
-Use the condition of if_changed for the BTF step as well. An unchanged
-rebuild still runs neither step, and a newer vmlinux still regenerates
-the BTF of in-tree modules.
+On Sat, Dec 26, 2026 at 09:44:33AM +0100, Stefan Wahren wrote:
+> Could you please check if os_check=0 as mention here [1] avoid the issue?
 
-Fixes: 5f9ae91f7c0d ("kbuild: Build kernel module BTFs if BTF is enabled and pahole supports it")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- scripts/Makefile.modfinal | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+While the documentation suggests this would work, it doesn't.
 
-diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
-index 458b56620ce70..e1692fe94c175 100644
---- a/scripts/Makefile.modfinal
-+++ b/scripts/Makefile.modfinal
-@@ -120,7 +120,7 @@ endif
- %.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
- 	+$(call if_changed,ld_ko_o)
- ifdef CONFIG_DEBUG_INFO_BTF_MODULES
--	+$(if $(newer-prereqs),$(call cmd,btf_ko))
-+	+$(if $(call if-changed-cond,ld_ko_o),$(call cmd,btf_ko))
- endif
- 	+$(call cmd,check_tracepoint)
- 
--- 
-2.53.0
+> Do you use U-Boot?
 
+Nope.
+
+> I don't have access to a RPi 5 D0 board, could you please test if adding the
+> "brcm,bcm2712" (with os_check=1) as fallback also avoid the issue?
+
+# fdtget -t s /boot/firmware/bcm2712-d-rpi-5-b.dtb / compatible
+raspberrypi,5-model-b-d0 brcm,bcm2712-d0 brcm,bcm2712
+
+is good enough to make the machine boot again even after removing
+os_check=0.
+
+> I want to understand, why Gregor needs "arm64: dts: broadcom:
+> bcm2712-d-rpi-5-b: add compatible" to fix a crash during boot.
+
+I guess the use case is U-Boot (or another boot loader different from
+the rpi boot rom) then can refuse using a c stepping dtb on a d stepping
+hardware and vice versa.
+
+Best regards
+Uwe
+
+--cqtue2je4m4gjxsz
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmswaS0ACgkQj4D7WH0S
+/k6XUwf/RwmVXf6i/rSoP0ysM25BPOYfs+onFJiT3Jb+1FJe9p3BEJwT/K5AanDG
+HJopUh+h+xKAVLkAvMGsrAFfJC08AbrqMHnYqNh68oSbXENZ8vIdxjquBrf9hBWl
+zNWVEWAqWNtyLrJJyCE+UI7i3f3nG6xhLWxTLhgfJTFs1+ZwN9uD7Famw4OmV+o6
+cNng8mY05yzsIwTk0nHBs08wucavXvnK446thNVEiTGXmjruLycbCPF5ZKZXhvEl
+wkHErZp+fTn5aL0D8BAN0OdPA9b2RwA1sVykro41bt1mNTsndzbqsvrKbz3NevrZ
+/yrWd0nVwV75SiZpWJcdFlMz0VuVhQ==
+=IIWT
+-----END PGP SIGNATURE-----
+
+--cqtue2je4m4gjxsz--
