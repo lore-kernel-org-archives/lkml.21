@@ -1,67 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798354899;
-	b=PLCFiBq5MHxPRD1AjFxf1VRmdjKV9+nk1TjUXm3rdRDCyK2XHEFi8teYUxzDMbASdTbh
-	 q8s4G5mFIq6PXO6owyO7uDvkcRTvpipFOhJmq3S9jjM/5krT4Z6OX+QApg4BNaBJym52C
-	 N7464DynvzOfiouMo+EmAv5u5qEKNcTyQv8nHGQ5h79KUNPGxyudQbk0+tNGgEBHO6uLy
-	 KmCYuoY+pt6L3fbmMZ1r9SG+o3zUdErMeVB/XJOCg24nC4fZ+Mz5ah/rNf8Jm4jO66Crm
-	 4Q5kt+9XO31CVKRt+L+0xcCPHk3H0AsKFYTXznk4YOvBmgZlAkrLm5u26sXVltcgAkw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798354899;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient;
-	bh=kEplRjburz+GmYUqnYmO+QKL4dd8WEfWnG62Bd+ZLHs=;
-	b=RQvp0lVh5Pc9lPiPnw8sl9rZjXwgJZxXT2AM4bVN4eQ1VC9PuShWCINZm+wXgL9oX1tX
-	 MrNzXVwkrWS3EKUr7dA9Nqhk56Til5sWw1igIMvxugp1o6WeCgISnDu/wpKFFPWgsq485
-	 RUpOethxzag3nSCdx5SGMJs5alpZu6bMz0vIychFLpq6jmhAPbPcGU+WbzsW0KnOxnwyz
-	 4QHE1p3MbJyb0qBT5vmk/EwMHl1jOlJZg8HaDfIphMRZaw+jOXonn64YsiaYRuKFKBTMz
-	 cZ76oZoh38frGFHaHU9yFERSczi3zYdV3evUYIJ2Ja6PhyGe8Zp09GiQFhesj2gCW5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=KmIKvOCa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798355326;
+	b=oT40iTpENdZiDthtm2euKeGKpsf8HCR7BycICnt7od00NQmo5bCP9lcKGTv7aMM6vhS7
+	 ztU7fI8/2zJAedqs6Qoc0MEQ294RBRCUXL4ojbJzFgMugDrPrmPl+Yh8gjH9Y4yeZ3aUQ
+	 70rHQx5yznPH9dt+FBOH8vgi4uTZYbYEBxLHaoL6lhWuXSOYnpXF5uhQcFxUwQbRG7y7H
+	 Cr2PFKVEqxcHmBoMYG36kUeKI3gXS8pI3q2gODHCilwedLfWUGYZu4b0+WDwca+fV56a3
+	 Z4Wo2MGq8wCDYeV6VyXhh8YwoYS760kLKoxo/US9JgZAB4X+lMgl1yJWEEQUyok4zJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798355326;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=wOqa0y7mL2dt0eXMmTsjgbmE7FgA607iVKzxVwEApUg=;
+	b=ix9gEPJsMI3yBdJDP5iLgmgoAk0bkqO0JDninxBjaYxFC0WFW2/AnvIBnItq+zDnfO1T
+	 fZ5xAnNxA9G8CHS4WUv5h4w3rb/ZukcPSWeI6vWOPXCza7+mruEaKzK4OQE46D8560cXm
+	 iaLSh82qBtJDA44GnNDgg1wvctqlsCwrBp5SRJnrFuFmwsoDRVwGH+8+sjvyb4JfzGIip
+	 OSmfvMV8PlpaDh+FI583OsbRlDNEyK7+/8Tj64uBGMz/xKYFbkzdlJ3xzj77kCphue1ve
+	 RYeujEwB8WKZM+BMp58zSd3pgYCa+ehiHFRXU/dKeDyLUhh+7ugAbQfwMscvnLNb6XQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UDvxMC/E";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F76606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:01:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5F76606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 352FA606A31A;
+	Sun, 27 Dec 2026 07:08:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=KmIKvOCa
-ARC-Seal: i=1; a=rsa-sha256; t=1798354889; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=TMYyGn8DhLJ6PmYPwS+AftkZIIL/8i5jidRHN+q9w13IEaLyFIr90fcc2kvj8CsWOfQTylttZ8DFbSOvLSeccLvJxUOoopc4vHEomakcz4RNZ/4m7KEiDzNP63708pp5hHlsz7HhA03NiKp5gJLptg3iRAwtEkUzZPCBp9MdiKk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798354889; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=kEplRjburz+GmYUqnYmO+QKL4dd8WEfWnG62Bd+ZLHs=; 
-	b=M8fECCwh8tq1afTrQmiZxGNYy7U/qbJTALT0GUpB6bj5zMaeSNajFW9Rw1ADNtUEAbk4WXQ3LkbsNYwW+LDgnz/NE8rJPDZU8gI41rja0vZ1kpaWs5/OvoMlI76CX7lMdlV3ZEYEGovgHDXrIA4kb3hZViS7PmhBkYMmPskHzHE=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=KmIKvOCamIJLrJJMDrkmNpB070I5VvjpZ7OqX2D+zAAJn7e01g3PQKJ3PhbW65jzabk9XB6C0cyd8r8Kirb8Upb6TABUD7Z8TiV8HK5DDiMwsBM0X+5+treAyaTyq00PAF7J8HbrFgMwULdFBra0ohGrKv/WxB9X0XoDSu+QpmA=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=kEplRjburz+GmYUqnYmO+QKL4dd8WEfWnG62Bd+ZLHs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798354886121317.34934884483334;
-	Sat, 26 Dec 2026 23:01:26 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>
-Cc: Ignat Korchagin <ignat@linux.win>,
-	Milan Broz <gmazyland@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Yu Junzhe <junzheyu1@gmail.com>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] dm-crypt: fix sleep in atomic context with eboiv and elephant
-Date: Sun, 27 Dec 2026 00:01:23 -0700
-Message-ID: <20261227070123.46943-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDvxMC/E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 758A31F000D9;
+	Sun, 27 Dec 2026 07:08:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798355326;
+	bh=wOqa0y7mL2dt0eXMmTsjgbmE7FgA607iVKzxVwEApUg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UDvxMC/Eto6taXkjvilaEQEAQdEb2Bm+nwksHEp0ryhIQBxf0D4ifrydidkOe/rQZ
+	 ViwKeieAhNa7E5k8qsxtcQPp1mHUUCgdFw0+SYIqfx0S07yoAYhLjYhldOqGfh6hdW
+	 hkvyyiNTj+h9E6xDprq2dRr41Y+08SqbLeeUsUSoU0S9v+/jtA1jYhU5CBaUPh5KJ6
+	 fYAlZYeteeJsNWynOUnjD8EgiBQll6GC+7ytE7fKnuQWjg3I5w8rgnIuDug7VgnZ57
+	 DK+0thp+Gpr6bOon+XJt+YYdHgf0WMlJ7/uPKyGdtZ08zjt5dtHYL1YVwi/YuhgQ1Z
+	 NziVoIZWj+Cjw==
+Subject: Re: [PATCH net v2 1/2] net: mscc: ocelot: set the entry type in
+ ocelot_mact_read()
+From: netdev-bot+sashiko@kernel.org
+To: alexguo1023@gmail.com
+Cc: vladimir.oltean@nxp.com, UNGLinuxDriver@microchip.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, alexandre.belloni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 27 Dec 2026 07:08:44 +0000
+Message-ID: <179835532498.179043.8623507892591544472@kernel.org>
+In-Reply-To: <179800881489.3073250.9549582078165736940@gmail.com>
+References: <179800881489.3073250.9549582078165736940@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,184 +64,181 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-Reading from an eboiv or elephant device with no_read_workqueue triggers
-"sleeping function called from invalid context" and can panic with an
-asynchronous cipher. With the flag, reads are decrypted in atomic context.
-The IV generator cannot run there as it allocates with GFP_NOIO and waits
-for its cipher.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-With cbc(aes) the IV is one AES block. Use the AES library to make it for
-reads and writes since the library does not sleep. With other ciphers
-decrypt reads in the workqueue.
+Critical: 0 · High: 0 (1) · Medium: 1 (1) · Low: 0
 
-Fixes: 39d42fa96ba1 ("dm crypt: add flags to optionally bypass kcryptd workqueues")
-Cc: stable@vger.kernel.org # 7.1+
-Reported-by: Yu Junzhe <junzheyu1@gmail.com>
-Closes: https://lore.kernel.org/r/20261201043001.269-1-junzheyu1@gmail.com
-Signed-off-by: Laveesh Bansal <laveeshb@laveeshbansal.com>
----
-Notes:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I tested on arm64 and x86_64. Reads splatted without the patch and worked
-with it.
+- [Medium] The bug described in the commit message does not exist in the
+  tree this patch applies to.
 
-I also ran 6 read workloads 3 times each with null_blk on x86_64. With the
-flag set, 4k eboiv reads were about 13% faster and no workload got slower.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  ocelot_fdb_dump() in drivers/net/ethernet/mscc/ocelot.c loses errors,…
+- [Medium] This problem wasn't introduced by this patch, but a failed
+  register read on an SPI-attached Ocelot switch is treated as valid…
 
-I tagged stable for 7.1+ only. On older kernels, the patch would need
-to be reworked.
+--
 
-I used an LLM to help me with the research, the initial code, tests and
-reviews. I did the final changes and reviews myself.
+net: mscc: ocelot: set the entry type in ocelot_mact_read()
 
- drivers/md/dm-crypt.c | 63 +++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 58 insertions(+), 5 deletions(-)
+This commit assigns entry->type from the ENTRYTYPE field of
+ANA_TABLES_MACACCESS at the end of ocelot_mact_read(). The stated goal is to
+stop ocelot_fdb_dump() from deriving is_static from uninitialized stack
+memory.
 
-diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index 010a720208031..539b18555e7b2 100644
---- a/drivers/md/dm-crypt.c
-+++ b/drivers/md/dm-crypt.c
-@@ -180,6 +180,7 @@ struct crypt_config {
- 		struct iv_tcw_private tcw;
- 		struct iv_elephant_private elephant;
- 	} iv_gen_private;
-+	struct aes_enckey *eboiv_key;
- 	u64 iv_offset;
- 	unsigned int iv_size;
- 	unsigned int sector_size;
-@@ -321,6 +322,11 @@ static struct crypto_aead *any_tfm_aead(struct crypt_config *cc)
- 	return cc->cipher_tfm.tfms_aead[0];
- }
- 
-+static unsigned int crypt_subkey_size(struct crypt_config *cc)
-+{
-+	return (cc->key_size - cc->key_extra_size) >> ilog2(cc->tfms_count);
-+}
-+
- /*
-  * Different IV generation algorithms:
-  *
-@@ -720,6 +726,12 @@ static int crypt_iv_random_gen(struct crypt_config *cc, u8 *iv,
- 	return 0;
- }
- 
-+static void crypt_iv_eboiv_dtr(struct crypt_config *cc)
-+{
-+	kfree_sensitive(cc->eboiv_key);
-+	cc->eboiv_key = NULL;
-+}
-+
- static int crypt_iv_eboiv_ctr(struct crypt_config *cc, struct dm_target *ti,
- 			    const char *opts)
- {
-@@ -733,9 +745,35 @@ static int crypt_iv_eboiv_ctr(struct crypt_config *cc, struct dm_target *ti,
- 		return -EINVAL;
- 	}
- 
-+	/* Other ciphers go through the crypto API, which can sleep */
-+	if (strcmp(crypto_tfm_alg_name(crypto_skcipher_tfm(any_tfm(cc))),
-+		   "cbc(aes)")) {
-+		clear_bit(DM_CRYPT_NO_READ_WORKQUEUE, &cc->flags);
-+		return 0;
-+	}
-+
-+	cc->eboiv_key = kmalloc_obj(*cc->eboiv_key);
-+	if (!cc->eboiv_key)
-+		return -ENOMEM;
-+
- 	return 0;
- }
- 
-+static int crypt_iv_eboiv_init(struct crypt_config *cc)
-+{
-+	if (!cc->eboiv_key)
-+		return 0;
-+
-+	return aes_prepareenckey(cc->eboiv_key, cc->key,
-+				 crypt_subkey_size(cc));
-+}
-+
-+static void crypt_iv_eboiv_wipe(struct crypt_config *cc)
-+{
-+	if (cc->eboiv_key)
-+		memzero_explicit(cc->eboiv_key, sizeof(*cc->eboiv_key));
-+}
-+
- static int crypt_iv_eboiv_gen(struct crypt_config *cc, u8 *iv,
- 			    struct dm_crypt_request *dmreq)
- {
-@@ -747,6 +785,16 @@ static int crypt_iv_eboiv_gen(struct crypt_config *cc, u8 *iv,
- 	int err;
- 	u8 *buf;
- 
-+	if (cc->eboiv_key) {
-+		__le64 block[2] = {
-+			cpu_to_le64(dmreq->iv_sector * cc->sector_size),
-+		};
-+
-+		/* Same as CBC encryption of one zero block with this IV */
-+		aes_encrypt(cc->eboiv_key, iv, (const u8 *)block);
-+		return 0;
-+	}
-+
- 	reqsize = sizeof(*req) + crypto_skcipher_reqsize(tfm);
- 	reqsize = ALIGN(reqsize, __alignof__(__le64));
- 
-@@ -776,6 +824,7 @@ static void crypt_iv_elephant_dtr(struct crypt_config *cc)
- 
- 	kfree_sensitive(elephant->key);
- 	elephant->key = NULL;
-+	crypt_iv_eboiv_dtr(cc);
- }
- 
- static int crypt_iv_elephant_ctr(struct crypt_config *cc, struct dm_target *ti,
-@@ -1015,6 +1064,11 @@ static int crypt_iv_elephant_init(struct crypt_config *cc)
- {
- 	struct iv_elephant_private *elephant = &cc->iv_gen_private.elephant;
- 	int key_offset = cc->key_size - cc->key_extra_size;
-+	int r;
-+
-+	r = crypt_iv_eboiv_init(cc);
-+	if (r)
-+		return r;
- 
- 	return aes_prepareenckey(elephant->key, &cc->key[key_offset], cc->key_extra_size);
- }
-@@ -1024,6 +1078,7 @@ static void crypt_iv_elephant_wipe(struct crypt_config *cc)
- 	struct iv_elephant_private *elephant = &cc->iv_gen_private.elephant;
- 
- 	memzero_explicit(elephant->key, sizeof(*elephant->key));
-+	crypt_iv_eboiv_wipe(cc);
- }
- 
- static const struct crypt_iv_operations crypt_iv_plain_ops = {
-@@ -1076,6 +1131,9 @@ static const struct crypt_iv_operations crypt_iv_random_ops = {
- 
- static const struct crypt_iv_operations crypt_iv_eboiv_ops = {
- 	.ctr	   = crypt_iv_eboiv_ctr,
-+	.dtr	   = crypt_iv_eboiv_dtr,
-+	.init	   = crypt_iv_eboiv_init,
-+	.wipe	   = crypt_iv_eboiv_wipe,
- 	.generator = crypt_iv_eboiv_gen
- };
- 
-@@ -2366,11 +2424,6 @@ static int crypt_alloc_tfms(struct crypt_config *cc, char *ciphermode)
- 		return crypt_alloc_tfms_skcipher(cc, ciphermode);
- }
- 
--static unsigned int crypt_subkey_size(struct crypt_config *cc)
--{
--	return (cc->key_size - cc->key_extra_size) >> ilog2(cc->tfms_count);
--}
--
- static unsigned int crypt_authenckey_size(struct crypt_config *cc)
- {
- 	return crypt_subkey_size(cc) + RTA_SPACE(sizeof(struct crypto_authenc_key_param));
+> diff --git a/drivers/net/ethernet/mscc/ocelot.c b/drivers/net/ethernet/mscc/ocelot.c
+> index 90d57eb6e4198..f28b95cd16dec 100644
+> --- a/drivers/net/ethernet/mscc/ocelot.c
+> +++ b/drivers/net/ethernet/mscc/ocelot.c
+> @@ -1572,6 +1572,7 @@ static int ocelot_mact_read(struct ocelot *ocelot, int port, int row, int col,
+>  
+>  	entry->vid = (mach >> 16) & 0xfff;
+>  	ether_addr_copy(entry->mac, mac);
+> +	entry->type = ANA_TABLES_MACACCESS_ENTRYTYPE_X(val);
 
-base-commit: ddbc383fddf8bd27e9e49401ce775f5ec80b8fbe
+[Severity: Medium]
+Is this assignment still needed in this tree? ocelot_mact_read() already
+sets entry->type from the same val, right after the valid check:
+
+drivers/net/ethernet/mscc/ocelot.c:ocelot_mact_read() {
+    ...
+	val = ocelot_read(ocelot, ANA_TABLES_MACACCESS);
+	if (!(val & ANA_TABLES_MACACCESS_VALID))
+		return -EINVAL;
+
+	entry->type = ANA_TABLES_MACACCESS_ENTRYTYPE_X(val);
+    ...
+	if (entry->type == ENTRYTYPE_MACv4 || entry->type == ENTRYTYPE_MACv6)
+		return -EINVAL;
+    ...
+}
+
+That came in with commit e6e28890172d ("net: mscc: ocelot: hide IP multicast
+entries from FDB dump"), which is already in the baseline.
+
+val isn't modified between the two assignments, so the new line stores the
+same value again. ocelot_fdb_dump() only looks at entry.type after
+ocelot_mact_read() has returned 0, when the field is already set.
+
+The commit message says:
+
+  "ocelot_mact_read() only fills in the MAC address and the VLAN of the
+  entry"
+
+and that the static flag "depends on leftover stack contents". Neither
+statement seems to hold for this tree.
+
+Can this patch be dropped? If stable trees without e6e28890172d need the
+fix, would a backport of that commit, or a stable-specific patch explaining
+the situation, work instead?
+
+>  
+>  	return 0;
+>  }
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can ocelot_fdb_dump(), the
+caller of ocelot_mact_read() in drivers/net/ethernet/mscc/ocelot.c, lose
+errors and leave entries out of "bridge fdb show"?
+
+Both error breaks leave only the inner bucket loop:
+
+drivers/net/ethernet/mscc/ocelot.c:ocelot_fdb_dump() {
+    ...
+	for (i = 0; i < ocelot->num_mact_rows; i++) {
+		for (j = 0; j < 4; j++) {
+    ...
+			err = ocelot_mact_read(ocelot, port, i, j, &entry);
+    ...
+			if (err == -EINVAL)
+				continue;
+			else if (err)
+				break;
+    ...
+			err = cb(entry.mac, entry.vid, is_static, data);
+			if (err)
+				break;
+		}
+	}
+    ...
+	return err;
+}
+
+When the netlink skb fills up, the callback returns -EMSGSIZE. The row loop
+then carries on, and the next ocelot_mact_read() overwrites err. Unless the
+failure happens in the last row, the function returns the status of a later
+bucket, typically -EINVAL for an empty bucket or another port's entry.
+
+rtnl_fdb_dump() only stops for a later resume on -EMSGSIZE:
+
+net/core/rtnetlink.c:rtnl_fdb_dump() {
+    ...
+		if (err == -EMSGSIZE)
+			break;
+    ...
+		/* reset fdb offset to 0 for rest of the interfaces */
+		ctx->fdb_idx = 0;
+		fidx = 0;
+    ...
+}
+
+With any other value it moves on to the next netdev, so aren't the port's
+remaining entries silently dropped?
+
+An -ETIMEDOUT from ocelot_mact_read() is lost the same way. The walk then
+issues a new read command for every remaining row, to a MAC table engine that
+was never seen to go idle, with mact_lock held throughout.
+
+This appears to date from commit 2468346c5677 ("net: mscc: ocelot: serialize
+access to the MAC table"), which replaced "return ret" with "break" when it
+added mact_lock.
+
+Could both error paths use a goto to the unlock instead, without returning
+the -EINVAL that is only used to skip entries?
+
+[Severity: Medium]
+This is a pre-existing issue, but what does ocelot_mact_read() decode if a
+register read fails on an SPI-attached switch?
+
+The register accessor ignores the return value of regmap_read() and returns
+an uninitialized local:
+
+drivers/net/ethernet/mscc/ocelot_io.c:__ocelot_read_ix() {
+    ...
+	u32 addr, val;
+    ...
+	regmap_read(ocelot->targets[target], addr + offset, &val);
+	return val;
+}
+
+ocelot_spi_regmap_bus_read() in drivers/mfd/ocelot-spi.c can return an error
+from spi_sync_transfer(). In that case _regmap_bus_read() doesn't write to
+val.
+
+ocelot_mact_read() then treats the indeterminate value as register contents:
+
+drivers/net/ethernet/mscc/ocelot.c:ocelot_mact_read() {
+    ...
+	val = ocelot_read(ocelot, ANA_TABLES_MACACCESS);
+	if (!(val & ANA_TABLES_MACACCESS_VALID))
+		return -EINVAL;
+    ...
+	macl = ocelot_read(ocelot, ANA_TABLES_MACLDATA);
+	mach = ocelot_read(ocelot, ANA_TABLES_MACHDATA);
+    ...
+}
+
+If an SPI transfer fails during an FDB dump, can ocelot_fdb_dump() report a
+type, MAC address or VLAN that the switch never returned, or skip a valid
+entry, with no error reported?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179800881488.3073250.1300029679272127517%40gmail.com
