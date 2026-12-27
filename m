@@ -1,103 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798414135;
-	b=fdzDDpB5MbnTQyh4/ZVMVidbFx1E3jw7mQ5d8N90t9T8sjrpbDurt1LHR4bKWEpEEN2R
-	 cXluGmA+fYiPN2yupmgQZUwyezZcoD0hI59IIk+oy4b06nlguUFWEUikYHtDP7o0JsaRM
-	 3sl9WQ2AKIYElCIxcPHRQVU4oBDznV3wc0T2knz8PIfqi2MceavooerWapD1Qy2PVbski
-	 zFhM700AZbeY3EMLc8lGklF0PVpewRXqaVFu8now9xoTTe5Ekyc3NvCVMsiDwGhqLwRXP
-	 NnQ0r6b0u+R1luxixklZ2F0MiWUHFm/TcOJ54PtpI00vv0id/AdtvMcnvYLRv6e+mxg==
+	t=1798414989;
+	b=IwwePskxFr7wjd4gTkMPY+XmJGOjhl5A8g/wpzG+GKGg/q+RB45FiPN6jE4bKdA6wkK2
+	 VXTFQL5qjrKW2wp6Rpm9Nufk5w8T92avt3abEiCNBATQSUjiIEBRUOJiZ6h96yXUb11ml
+	 27cUIBqdrHbGh1RjSXeufwBtnSB7COnDlgF/7Xy8xx5oeESGrGXGj0pSpnc6g+0em/v5l
+	 kVKd3UE/Kh7++SlWNa3FQ6qc9aF09cwDTsiu+kDHhmg4zzHFZk2vb2j1/PuP0k3VBQisC
+	 S2nve7pvacyPgwZ3RsyX92hUaHyjzXK0qaMQNUEpoC5ccgQkDLpfvODPTx2rRAx4Zsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798414135;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
-	b=Z4LdYDIrQPqrodVX4JEhlsxlffQOQV1XjvGzecKhxrkMoamTHMqQ85/sjH9aUHgpQrOm
-	 d1/I5pcN32b68ndWc6z5Fr/nPWK+M72cizUrKPFPxCxIybQUlB7eUVN9NhJEvEUZVpleR
-	 XvP8XxibVKlH8/UKUk1eqiOqH7aPKxDLpPZCjMuiMIBO+sejYUOj+t6zdpsbtAiHBNfMx
-	 es5GMp+jcmtIJhG+OVAsbSF0bqtUvErU6VqVicCgbSrseeZrWgSPl/AZeRRI+/JoTncX1
-	 aIjl+vV/qEE0UQ4Wh9MMY/4sch0raLZ3ejI3eTBIx7cox4fBYkbsYlcuvAjHiEPExBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798414989;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0V3KcbwN4YWqZhj8K1JwdNsQN0sZ4pxlACw8yb18gHc=;
+	b=Fd5DwBQCe3nK+6tCagDVJTxiO5YxJ+wxd0wzUJuPjHodTQvsj7ZgE51RpqLuoXPA+uvd
+	 lMUB+ktDJ2i5bbHbhDHnsgCGYiYJhq88qo5miTg1sCOEDZPqGkhFqpaiINoZTJH6SpDus
+	 8W4mdPXFDI0kE+ExI5Rg0ErGP9PcQs4poCxGmwhhi+3BxyTckGn9Ykb0CcY+0lLtH3qYj
+	 I38Mn6Xsfd63X2jcs5mk1wH8ufniOph7pzObkAKD8TC5Q/l+jJ/tUiejGIvWtR6qIX4ck
+	 bxeoT4vuVWRxOtPsazxDWwFrLhpTKXHeK3GESZvafbUG7EHsm2NGfljn4sLjG+/YyoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iv0fnDO6;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChJJyIcv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43BDF606A334
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:28:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43BDF606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31AAD606A31F;
+	Sun, 27 Dec 2026 23:43:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iv0fnDO6
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso36331655e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:28:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798414132; x=1799018932; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
-        b=iv0fnDO6nWqlzxf2nJT72xJ8AENP99dVNVb7kDZO4CzcF8SgUXEKO9IgfH0U98BeJE
-         Lq2Gy4eQ0GTHF2T+Ih2sPRUlKniES6i4QzeXeca3P3v5hgSpXc/6pk1nEF+iDzfo2WPX
-         hl0jBalN75q6WeVWG+G7ViDOj69v6tEQVYgR7csMnNYQFWG9MwqNrmmPSCxsYsvxrVVm
-         NyVSHHGbJG/KxccMdiQ/EXIsBEQhcvMvRR3XEXRYxgT7eZerYbi1++h/yAja992llljV
-         /o0+qm6NLwJbYsyLaKLEO8Vw+X2Z6OScfezx4RbA/6yJgRRZB6lqZvGhfbYPkEf3oROP
-         BXEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798414132; x=1799018932;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
-        b=DqNNNuICzhAjpc0pJpVj4D38DNQ7wyLMgRnY0WPaqYtgWtxUWMj8YcVEP376b0uaK+
-         gAW06y1G/HtMfXy+MqoChKNaoTtGIbXqSD2JB2mUCvxa+S9B9+lzBlLnpY6suCF92TkX
-         DD2v/PGwVZVN4x3xCxWZY6RRtpHMF2+RE1MR5idS+UaTz73PIHeCere2Jbe/i6jUY8sW
-         Wzh18D0u/H28zg/F7OHyJdLdtASKm5PrDD3jMCvYvUXDo7HoWSr1xNWfYQ6b4IGkuVQc
-         8y0pPv7uISqZpx3hubWwIm1MuFkWajql5wPZk5lLV+y2v49crxkGzRmuuAfDuAIM6mQu
-         +Hcg==
-X-Forwarded-Encrypted: i=1; AL+hErG8PS87sFj6dtkvEgHkmrrrroPRF7ouDOGKR1yiby5zuYDxBViG+ezezkVFOrIo6yxhP0KYMyTgPRbqiMY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjaCwBx9Ro7nBrncD6JYrscLnjl7XCeZzfJGPVCKIaDt7M8apy
-	cDaepJ+mhVSANOfTW0lg+k4y6PsP71uLQels3a7dUB1hb7fBhcSzzSHZUEIHL59wn/E=
-X-Gm-Gg: AZFdTZczZVIgDZFxCpopEHZX4L41uKciVHoO8Pj00N0/j98SOcqag17wJ4peYLS3edK
-	G5HIu47oSzsaytsRXgU4SHBnE/o+oNkpJd82gLdhObWBLSLrWZSZHhkPYKX5fbzVRfeoMuqnDgM
-	16ku2qhn2VLGClk+XHFvT5XyDzpDX6a0FetwFJeJN9lGLIobvSZj9CFp2WGsLosA+Px4NKWxFiu
-	e7WeceaEn8y1uA+99RM5LjDTQUVPWhq7SiYYtAR/ngt6IGOAKg1mNFw6BMk90HFHRGsmt/gcHct
-	ypW1jsUTtpWQS8wn23Ve1X2pBqMZASJ83wdyk/M8ljJI7VxR70OwWkyvaTI5UldNi6jtP2EhvGu
-	B3lRo+V7lo1FzRMuv63hGOteWXNtf0RlLcsR++f2Jr7exvA0eBr/Cr0udUf48sS8/1/n0ChcC+f
-	vRbe6iPnVX5DEABz2KepQG2Z/TDkx18d9u3Mhpp03Aa5STSB8AbZ4MITduh9uCbYv9oF57jrWFd
-	uZVNB1bktCFQMjF35Eqr2fTegp2UlqrBpEr42wEbR3SvNQUI74Vix/AgapAEixg/SGs5wEdHxtW
-	OjmrFnUUv5Trt8hUuvZhapHtlGqkuzXp385F9YpgKbpoYeL/5h2qhmBg
-X-Received: by 2002:a05:600c:3110:b0:4bd:c0fe:61e4 with SMTP id 5b1f17b1804b1-4bdcf8c940cmr321719065e9.17.1798414132459;
-        Sun, 27 Dec 2026 15:28:52 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm679831845e9.7.2026.12.27.15.28.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 15:28:51 -0800 (PST)
-Date: Mon, 28 Dec 2026 00:28:48 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org, 
-	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org, brgl@kernel.org, 
-	vishal.l.verma@intel.com, dave.jiang@intel.com, alison.schofield@intel.com, 
-	iweiny@kernel.org, mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, 
-	xuanzhuo@linux.alibaba.com, jgross@suse.com, sstabellini@kernel.org, 
-	oleksandr_tyshchenko@epam.com, baohua@kernel.org, xiaqinxin@huawei.com, 
-	m.szyprowski@samsung.com, robin.murphy@arm.com, driver-core@lists.linux.dev, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, kvm@vger.kernel.org, 
-	virtualization@lists.linux.dev, netdev@vger.kernel.org, xen-devel@lists.xenproject.org, 
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
-Message-ID: <azGentFhSLAJfC2u@monoceros>
-References: <20261220231616.2142382-1-dakr@kernel.org>
- <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChJJyIcv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB9A31F000D9;
+	Sun, 27 Dec 2026 23:43:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798414988;
+	bh=0V3KcbwN4YWqZhj8K1JwdNsQN0sZ4pxlACw8yb18gHc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ChJJyIcvGVR/XwrGU5OwgpO/lWhz/ve7d6i/b25IjbxQFrIgknaKFResFGTI+Kbrn
+	 90RuKa6a4AXtFoFAhoJNYJhrHza0IT6Qr2ADYXXyy/1tqNbCZyrUZ8iRU7QJ2Hx2Pq
+	 YORhQ3Nwj/c3WEF96i5p7vIee5LxX1is/dNYG7oxtugX3wIGIJNXZopiv+RUEXulVW
+	 +p3x2XSB+rPoNrif222FMkN9EV/6MxtOmd9nh8m0s6GwZ9DqqzIE5bAnd6TKsy0D+l
+	 PDMHoq4ttBEFUbmBgq8ymYVMAvDoWsQDFWyxK8A3jX+4TvE1MItrmAD5skeoYZziHn
+	 sC4Ab1hICowQw==
+Date: Mon, 28 Dec 2026 00:43:05 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: m.wilczynski@samsung.com, shyckless@gmail.com
+Cc: linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Miguel Ojeda <ojeda@kernel.org>, rust-for-linux@vger.kernel.org
+Subject: Re: [PATCH v5] pwm: Don't read the chip after dropping the reference
+ in __pwm_put()
+Message-ID: <azGhf8TPpW4fqlHb@monoceros>
+References: <20261225-pwm-v5-1-6d77a02b349e@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,58 +58,159 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="j26xmhfaemxtynzb"
+	protocol="application/pgp-signature"; boundary="zcnsekw7xwunsb6b"
 Content-Disposition: inline
-In-Reply-To: <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org>
+In-Reply-To: <20261225-pwm-v5-1-6d77a02b349e@gmail.com>
 
 
---j26xmhfaemxtynzb
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+--zcnsekw7xwunsb6b
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+Subject: Re: [PATCH v5] pwm: Don't read the chip after dropping the reference
+ in __pwm_put()
 MIME-Version: 1.0
 
-Hello Danilo,
+Hello,
 
-On Sun, Dec 27, 2026 at 11:26:24PM +0100, Danilo Krummrich wrote:
-> On Mon Dec 21, 2026 at 12:15 AM CET, Danilo Krummrich wrote:
-> >   driver core: fix allow_driver_override in the workaround comment
-> >   docs: driver-model: document driver_override restrictions
-> >   nvdimm: ramdax: Allow untainted use of driver_override
-> >   gpio: aggregator: Allow untainted use of driver_override
-> >   bus: simple-pm-bus: Allow untainted use of driver_override
-> >   vdpa: Allow untainted use of driver_override
-> >   xen/pciback: Allow untainted use of driver_override
-> >   dma-mapping: benchmark: Allow untainted use of driver_override
-> >   driver core: Add device_driver_override_excludes()
-> >   spi: Fix driver matching for devices created via new_device
+On Fri, Dec 25, 2026 at 03:25:00PM +0000, Suyuan Wang via B4 Relay wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
 >=20
-> I'd like to include this in a -fixes PR to Linus before -rc1, please let =
-me know
-> if there are any concerns.
+> __pwm_put() drops the chip reference the consumer took and then reads the
+> chip to drop the module reference:
+>=20
+> 	put_device(&chip->dev);
+> 	module_put(chip->owner);
+>=20
+> If that put_device() drops the last reference, the chip is freed and
+> module_put() reads freed memory.
+>=20
+> Usually it is not the last reference. An open /dev/pwmchipX keeps the
+> chip device alive, and a consumer that is linked to the provider with a
+> managed device link is unbound before the provider puts the chip.
+>=20
+> It can be the last one when the provider's probe fails after
+> devm_pwmchip_add(). A consumer can get the PWM while the provider is
+> still probing, for example through a pwm_lookup table; the device link
+> is then created in the consumer-probe state. When the provider's probe
+> fails, devres removes the chip and drops the provider's reference, but
+> the device link only becomes dormant and the consumer stays bound. When
+> the consumer is unbound later, its pwm_put() drops the last reference.
+>=20
+> With a test driver that forces this order, KASAN reports:
+>=20
+>   BUG: KASAN: slab-use-after-free in __pwm_put+0x21c/0x260
+>   Read of size 8 at addr ff11000004b85530 by task swapper/0/1
+>    __pwm_put+0x21c/0x260
+>    devm_pwm_release+0x23/0x40
+>=20
+> Read chip->owner before put_device() and drop the module reference
+> afterwards. The module reference has to be dropped last: Rust PWM
+> drivers set chip->dev.release to a callback in the provider module, so
+> the module must stay loaded until put_device() has returned.
+>=20
+> Found with a static analysis tool and checked by hand.
+>=20
+> Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
+> Cc: stable@vger.kernel.org
+> Reported-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> ---
+> Changes in v5:
+> - Add the two comments Uwe suggested. No other change.
+>=20
+> Changes in v4:
+> - Go back to the v1 code: read chip->owner into a local before
+>   put_device() and call module_put() after it. v2 and v3 called
+>   module_put() first, assuming that the chip is always released by
+>   pwmchip_release() in the PWM core. That is not true for Rust drivers:
+>   rust/kernel/pwm.rs sets chip->dev.release to a callback in the
+>   provider module, so the module could go away before the release
+>   callback runs (pointed out by the Sashiko review of v3).
+> - On Uwe's question on v1 whether the compiler can move the read of
+>   chip->owner after put_device(): it can't, as put_device() is an
+>   out-of-line call that may free the chip.
+> - Change the subject to match.
+>=20
+> Changes in v3:
+> - Rewrite the commit message to describe the failed provider probe
+>   case and add the KASAN report. No code change.
+>=20
+> Changes in v2:
+> - Call module_put() before put_device() instead of reading chip->owner
+>   into a local first (Uwe).
+>=20
+> I don't see a way to exploit this. A consumer has to get the PWM while
+> the provider is still probing, and the provider's probe then has to
+> fail after devm_pwmchip_add(). In-tree that is only possible on errors
+> like a failed hwmon registration, during boot or module load. I don't
+> see how an unprivileged user could make that happen, so 7.6 is fine.
+>=20
+> v3: https://lore.kernel.org/linux-pwm/20261217-pwm-v3-1-7b0fd5aed642@gmai=
+l.com/
+> v2: https://lore.kernel.org/linux-pwm/20261119-pwm-v2-1-fe761df4f272@gmai=
+l.com/
+> v1: https://lore.kernel.org/linux-pwm/20261119-pwm-v1-1-adeff0cc366a@gmai=
+l.com/
+> ---
+>  drivers/pwm/core.c | 13 ++++++++++++-
+>  1 file changed, 12 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/pwm/core.c b/drivers/pwm/core.c
+> index 4c6d716e5fde..6d3d1a2d88cb 100644
+> --- a/drivers/pwm/core.c
+> +++ b/drivers/pwm/core.c
+> @@ -2020,6 +2020,11 @@ EXPORT_SYMBOL_GPL(pwm_get);
+>  static void __pwm_put(struct pwm_device *pwm)
+>  {
+>  	struct pwm_chip *chip =3D pwm->chip;
+> +	/*
+> +	 * This is used only once, but it must be read before chip->dev is
+> +	 * passed to put_device() as that might free chip.
+> +	 */
+> +	struct module *owner =3D chip->owner;
+> =20
+>  	/*
+>  	 * Trigger a warning if a consumer called pwm_put() twice.
+> @@ -2038,7 +2043,13 @@ static void __pwm_put(struct pwm_device *pwm)
+> =20
+>  	put_device(&chip->dev);
+> =20
+> -	module_put(chip->owner);
+> +	/*
+> +	 * module_put() must be done after put_device() because
+> +	 * rust/kernel/pwm.rs sets chip->dev.release to a callback in the
+> +	 * provider module, so the module could go away before the release
+> +	 * callback runs.
+> +	 */
 
-I didn't review the individual drivers in detail, but on a quick glance
-they all seem reasonable. I wonder how you found those.
+@Michal: Is this accurate? I wonder: If put_device() drops a reference
+that isn't the last (and thus the release callback is supposed to run
+later), can it happen that module_put() drops the last reference and
+thus the registered release callback points to potentially freed memory?
 
-Acked-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
+This concern is orthogonal to the fix in the patch under discussion, so
+I'm applying it to pwm/fixes anyhow.
 
-Thanks for cleaning up behind me
+Best regards
 Uwe
 
---j26xmhfaemxtynzb
+> +	module_put(owner);
+>  }
+
+--zcnsekw7xwunsb6b
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsxnywACgkQj4D7WH0S
-/k4f1ggAoC9dnuiuePZB2XhwQBFNFsKm/FaQX7PZkLSunESW9i2PY9o4wKRg0CPS
-nv374b3YqjFUiUyfm2G6BGi+C7z7cYwBg+/LrEIE1LS4xPUx3zeXA1Xq81X54zr+
-nvcL4VWl4RickU9PF1RtCbPfKnNSElJBVw/PM2wYZ6rwQyoDhG0Lv27LtFbWDV3e
-kBe/80426VymlyLkYPY7VpCY1blBeDfUxAgPMk5eN9f6L/WCRBjR+wRVvsJraYeG
-ls2sS9Oic2BVgylzcuoTMYp5bItLKARYAN8+2ZTF9HnNTUyNTF7rYiqrB6bcSG6x
-8gq3PmT8eacfRWSbFDWRbMh9MK2g8w==
-=GZ3Q
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsxooYACgkQj4D7WH0S
+/k6J9Af+Pws1H21JpOciQekQWTTU6HuaUGqiqMXqlM4WPa028xtre8vSnKUYx5Lb
+suRFkrOJLHmoRGeMM7r5kuvHlm++EwXqZb60GgCUNyxg8vmEaVEO7cnRyclBE/NP
+6AzqxMVncoVundF4xOtfhOGsek37nujkPLzsWI5RQoqLhuxHdSPxDaHptYoX7UGO
+pkQnjvT0mDi16nyKqPbUkX1YJk2ClRWUPFV3mQbwlAUGbNNC8tMHlkXkUY4MNbHU
+RFTQpzL2MGrFlQ+xwUCzTv8pgTsXqA6k+Gqm13SoGhjq6OUU09Omb2CzW50JY12B
+NpW/Mt3F/pIWFurny+O8UG3N3lfFZg==
+=MZYq
 -----END PGP SIGNATURE-----
 
---j26xmhfaemxtynzb--
+--zcnsekw7xwunsb6b--
