@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798348853;
-	b=CWFwB2LdyNzH++n9Oc7xJqYYaUq88T2u7ZdTPSpG30NwBmJohIUTVjPIvYrDrEVKUCxI
-	 uLuTbBFEmq9BnECpYEMv9dKuPW2paYI/a8IC8iZy8GC9VWSKJp6q46q7nKmfIlmvm5/4+
-	 lnpH0B7pRSJZiH8+q0vFrQD5sr4/JREZ/gfECyWg0t6VUtKlnfKxFmE/j2TVRXTJ66MCR
-	 ua/GcXExvLljiTVRiOqoauCEJwqiBryOpc9fenH5NIzksRddJN6/sxkf1Di5cz5kpFDsx
-	 tUHZI0VRx5gUa2AJIGwhyqb/Brqn01o6Oaw4lfO7J9FLdfBdYjxU0YUMf6SU8KVOf1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798348853;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 Date:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HMqjQyKS8Qv+PPycHPxDrA9Y5rusH0031Y8F4NBMcoY=;
-	b=4q5PxdudlQf5qr7gxpoXKIOnxrPcWT4qEnfmn/frWUtLzNM7rcwLaYY6w5pypJzMB25w
-	 8H/A334PgKKrI1v6sqBCobEuv18Sd4bmZv5mKo73w9HfwhBb1HxYuv7vNNShJemLzqE2r
-	 Nniy1jKek/VV5Zcv+ydH+kN+Dsf2DcrUBB5FXQahtEhbWS6ec49pKqxC270sa88uvZjrg
-	 6Up8osSwF4GvczioQ9L/YEDYEeHEwOIs4iR4xR06AkrdnhmaJRbrbbg6ASBBKKcF6hVQm
-	 EGQOjcnvOq8eyC5McfI9kdESzNzbo+lSXw5IMQcswxdNTWnk/lRIB2bQS3Nu7ZX9jXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=S77IkqXc;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 52400606A6B4;
-	Sun, 27 Dec 2026 05:20:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52400606A6B4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798349010;
+	b=mrf/1y3brbOLRIPZEVZ2vqUnE+T9y0gIHHPvS+Bh6JhLxklooJzwlk4V1Rsa7EGAtdUh
+	 10vlQ//54vqDgE72o/nCsuW+01VxGrVyPfUch81KPe6FvoqkPdP2cj0fhICuuRNxg7CTN
+	 bJAsC59PPf8994smVNyRoxLwbGpozKkIgvFZdZ5Nglj//H94uIDvQtf77DS0O2alTHlnk
+	 YPOnBrGP+6sCKQw6VxPCDWIJ0fAaGxZjisYhM8NxufDJBH5eI561jT0jX1jjZPbwFnZSy
+	 LgjZcr6pjzKKKj9sZgO+ypTG/7GiHloHEchUgcUs/engfRMOC4m8eQZWoK6WBQOpHbg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798349010;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Zvk7ARpejQElWOvfosufimRKOHea+JpOMAhJqqIICIo=;
+	b=WkXWO9+pzUi9O7M3qaRdDaybumqm3Tffe+26wxr8V4qVRTcjTXlNc9T98UTsqwoReIu7
+	 IBxA5cCdiRBjC4142d24AaH8m1fwAULN+1InqkNbx9McjqAmQ3JLpnK2li1M5vwFW3njm
+	 1AupDDdPH/q6ZyBChNaRgA95rrUbepvFn1FVLF1c44aKiN4iapL63zY31RvWXc4PPNeeu
+	 jLuSseW5wd+mbadqmSYG0BEDnCyDyiRi36bp8FDDR6xM2IqYdT9s08quScPKQUBwB1doX
+	 Fv//3VtR3OQOc/Jzs2bweWq08RqPP/1MKv/xFpF1Sn+FA2R8tfafZRw75bh7yQ6mEFw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktdxOdkC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C0CE606A31A;
+	Sun, 27 Dec 2026 05:23:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=S77IkqXc
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 96DFFC9358; Sun, 27 Dec 2026 14:20:51 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798348851;
-	bh=rmFfTyMteescGCJaSEW+iQvyq7OhMfWB8eN7uNzZ3O8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=S77IkqXccnvpLlqGSP8asz3VSJes9hwA+U1ERHJ5HrTUD4Gxhaxt1Kt1a5YAwhd4E
-	 GJERTf5jx9I6W2Y6qBTSyDswkv2+L0In+HlrvsecxwnyLRB4UO/LSqOvY2rfVFMz7n
-	 0JbFwcv8sHLLYEzg0pk7TM8lD3+iZUjnrZiwwPozOKPkE6w85gpRM8bW2fiE4HaGQ5
-	 ZjvdkSCA2S6dqDzPJJf6oRAy1V1/2iTslpun3DnsyDXxL6d63BlfE/s417eU8hXQE6
-	 oIS6HxpYMXqmXxZ1HqjdrC7mHeMFvoAkaAqQXoYMccIOsvLBG5sXIJ5vUkOjRbBG6r
-	 Ch0lbScREWw3A==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 11/11] fs/ntfs3: let streams follow the permissions of their file
-Message-ID: <20261227-ntfs3-stream-names-11@snowrabbit.org>
-Date: Sun, 27 Dec 2026 14:20:37 +0900
-In-Reply-To: <20261227-ntfs3-stream-names-0@snowrabbit.org>
-References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktdxOdkC
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798349010;
+	b=VS2gpsexb/htRDY4k8WdGn3pCNZYShGjhu5nLLeNPNh1rl1ntxJ0YlBxi17nAPbxnTec
+	 YbChsGdUEP28x21dkEiwi4z/Ugowv9DtIVt/HxZD3WGdBir8f9wagStgSKRLA2n12gQOn
+	 s4XSoaP/UimxHNq/zGYh2yvbOJ5sM4YAznMB2SSsPwmMVyi4EV7nljswTzx6M+DHQoEBZ
+	 7WNTXuk57WqEc8yz4+zkc+BerJcstXGBUytBBqpQKf/vJapGZsrEgeKkNsnYJR3UIM6dg
+	 cyWrcu0ftNP/rvkjWaguAkbr8WA221+sV4M70q+I8i/viJ+Iih3b9oTvQJxaLLMIp6Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798349010;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Zvk7ARpejQElWOvfosufimRKOHea+JpOMAhJqqIICIo=;
+	b=iJatptyZmYhjV9EnpmzMOsNSMEYRjQZtWwK2LMSuXB00w6MYzVmkGie4G5sw2g26DGn3
+	 Yir8zbPbkqi8gtxA8m1ZECjkk/S4BCQqELdwkf1+AvqXVH4yEoYmv0OUbrgpJd/6DnM9J
+	 4ez7Fh3jbfiMEK1+5M+1SZ/FFxzHV84N2mFcxR9wuKq8Qbd6982eKsAQiDfy5w4EZ9AjE
+	 NGUkPn8gax2Ly/lD4n1ZWQ5EF05Ny/9yavfkLIQFHKsRdmGWj9NS9ekSnHpvVfefEyUJL
+	 vqy0KnLyfaGShfe1nAE+GYXvT52HeL4Lfw6eej7GNexYf3kxlCvQZNRVx0x+Y2b7dRg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8F10A1F000D9;
+	Sun, 27 Dec 2026 05:23:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798349010;
+	bh=Zvk7ARpejQElWOvfosufimRKOHea+JpOMAhJqqIICIo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ktdxOdkC722D7fV24Ts63nMKH7GUJmTdHHPU94awyCTpVITGjl0HtxNNDr2QDAEH7
+	 VN9+vR/ERSI8FGz7psOsuHFbKodJCGxOT6CTsHzBpleWnlS2H6YFGja8JQdsR0UzFF
+	 KvkKq7Lr6iLX01CjtyhHxjsHQjWeD/N+yr/0C217c79j5N5W1Vw+a2BbI/diidsoZU
+	 mBASjWYrVQG4wqNO1im2pRqzH4tTpQgu5zQxSuhHf/sezq80FzVC5pr+wQUW2xIiZs
+	 WFvDk4tEDq14guK9kcOCwXb6poby10FaDM+96ZvYaOFZnplo0gFIeGaKx9/q6A/nnu
+	 x/7gsimssjP3w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E411857F90;
+	Sun, 27 Dec 2026 05:23:28 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Sat, 26 Dec 2026 23:23:29 -0600
+Subject: [PATCH ath-next] wifi: ath12k: fix a NULL ar in set_key when a
+ restart fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,321 +83,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-b4-ath12k-set-key-null-ar-v1-1-70b1d97c5a06@gmail.com>
+X-B4-Tracking: v=1; b=H4sIANCgMGsC/yWMwQ6CMBAFf4Xs2U3oSoj4K8ZDWZ+yQqppi8EQ/
+ t2qx8lkZqWEaEh0rFaKeFmyRyjgdhXp4MMNbJfCJLW0TqTlvmGfBycjJ2Qe8eYwTxP7yM2h03q
+ vnUI9lf4ZcbXl9z5RaThgyXT+mzT3d2j+rmnbPmFh7p+HAAAA
+X-Change-ID: 20261226-b4-ath12k-set-key-null-ar-489c03c9ceca
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
+ Jose Ignacio Tornos Martinez <jtornosm@redhat.com>, 
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798349008; l=4007;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=jznLBl2CwVABbI81BH+FZlttQQ7L8t5I951IaYxkuOw=;
+ b=rnzqcsr/mxoXenluvXfxk0eBOkYTGONJkN1RtV5AZ2cCWZBgMB2mzehkN8JR8epVMTRgu8CpB
+ ZSvcf6AzL/EBSlqhZaB7loIleiMVATglMWvz15qb/hWDGmXvoC6qcRF
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
 Content-Transfer-Encoding: 7bit
 
-The owner, the mode and the immutable and append-only flags belong to the
-file. The inode of a stream gets a copy when it is set up, and the copy
-was never updated. While it is in the cache, the stream follows the old
-permissions of the file. A change made through the stream does not reach
-the file until the next mount.
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-Copy them from the base inode to its stream inodes, in this direction
-only, whenever the base changes. The VFS reads these fields from the
-inode in many places, so a ->permission() that looks at the base would
-not be enough.
+When the firmware crashes a second time while mac80211 restarts the
+hardware after the first crash, ath12k_mac_vdev_create() fails with
+-ESHUTDOWN and sets arvif->ar to NULL. ath12k_mac_op_sta_state() warns
+about that, skips the link and returns 0, so mac80211 goes on and
+installs the keys of the stations again. For a pairwise key,
+ath12k_mac_op_set_key() passes arvif->ar on without a check:
 
-Refuse chmod, chown, chattr and the DOS attributes on a stream with
-EOPNOTSUPP. They would need the i_rwsem of the base inode, or a chown of
-the file could race with them and leave a setuid bit that the old owner
-has set. The caller already holds the one of the stream, and rename()
-locks both in the order of their addresses, so taking the base here can
-deadlock.
+  Unable to handle kernel read from unreadable memory at virtual
+  address 0000000000000000
+  Workqueue: events_freezable ieee80211_restart_work [mac80211]
+  pc : ath12k_mac_op_set_key+0x58/0x328 [ath12k]
+  lr : drv_set_key+0x8c/0x120 [mac80211]
+  Call trace:
+   ath12k_mac_op_set_key
+   ieee80211_iter_keys_rcu
+   ieee80211_reenable_keys
+   ieee80211_reconfig
+   ieee80211_restart_work
 
-A write to a stream or a truncate still takes setuid and setgid away, now
-from the file and all its streams. It does not have the i_rwsem of the
-base either, so every change of the mode is made from the current i_mode
-under ni_lock. Otherwise a setfacl at the same time could bring the bits
-back.
+The commit below replaced a lookup of ar that had this check. The path
+for group keys still tests arvif->is_created.
 
-The VFS sets S_NOSEC in an inode after a write, to skip that check the
-next time. A chmod of the file clears it in the inode of the file only.
-Clear SB_NOSEC so that a stream never gets it, and set it for the file
-itself in ntfs_file_write_iter(), so that small writes to a file do not
-become slower.
+Refuse to set a pairwise key on a link that has no ar, and skip such a
+link of an MLO station. No key is lost: the restart that follows the
+second crash installs it again.
 
-Copying to a stream with "cp -p" copies the data but then reports an
-error, because it cannot set the mode.
+Tested on an access point with an IPQ9574 and three QCN9274 (ath12k from
+backports 7.2), by crashing the firmware of the 5 GHz radio again within
+10 ms of the restart request, with one WPA2 client. Without this patch
+the one run that got there ended in the oops above. With it, 4 of 4 such
+runs went through the new check and the radio was back after the next
+restart, with the client in the 3 runs where that was read. MLO stations
+were not tested. On ath-next this is compile-tested only.
 
-Fixes: be310476e886 ("fs/ntfs3: Add basic support for alternative data streams")
-Cc: stable@vger.kernel.org
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+The change and this message were written with Claude, an AI coding
+assistant.
+
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+
+Fixes: 25e18b9d6b4b ("wifi: ath12k: modify ath12k_mac_op_set_key() for MLO")
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
- fs/ntfs3/file.c    | 59 +++++++++++++++++++++++++++++++++++++++++++++-
- fs/ntfs3/inode.c   | 50 +++++++++++++++++++++++++++++++++++----
- fs/ntfs3/ntfs_fs.h |  2 ++
- fs/ntfs3/super.c   |  6 +++++
- fs/ntfs3/xattr.c   | 26 +++++++++++++++-----
- 5 files changed, 132 insertions(+), 11 deletions(-)
+This is the oops that I mentioned below the patch "wifi: ath12k: fix a
+NULL peer table lookup during firmware recovery" [1]. The two patches
+do not depend on each other.
 
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index 6b6e62b27ff..498ef1a92ee 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -148,6 +148,11 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	if (flags & ~(FS_IMMUTABLE_FL | FS_APPEND_FL | FS_NODUMP_FL))
- 		return -EOPNOTSUPP;
+The tested modules had both of them, and the series "wifi: ath11k,
+ath12k: reconnect the stations of an AP after a restart" [2], which
+makes the client come back with a new key.
+
+A second crash can also hit the restart earlier, in
+ath12k_mac_op_start(). mac80211 then gives up ("Hardware became
+unavailable during restart") and the radio stays down. That happened in
+one more run and is not addressed here.
+
+[1] https://lore.kernel.org/r/20261226-b4-ath12k-peer-table-recovery-v1-1-a4594ae44415@gmail.com
+[2] https://lore.kernel.org/r/20261226-b4-ath-recovery-reconnect-ap-clients-v1-0-4873737b2b2b@gmail.com
+---
+ drivers/net/wireless/ath/ath12k/mac.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 429925b6270d8..e8cdadcf28423 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -6465,6 +6465,10 @@ int ath12k_mac_op_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+ 					 */
+ 					continue;
  
-+	if (!is_ni_base(ni)) {
-+		/* The flags belong to the file. Change them there. */
-+		return -EOPNOTSUPP;
-+	}
++				/* no vdev, see below */
++				if (!arvif->ar)
++					continue;
 +
- 	if (flags & FS_IMMUTABLE_FL)
- 		new_fl |= S_IMMUTABLE;
+ 				ret = ath12k_mac_set_key(arvif->ar, cmd, arvif,
+ 							 arsta, key);
+ 				if (ret)
+@@ -6479,6 +6483,13 @@ int ath12k_mac_op_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+ 		if (WARN_ON(!arvif))
+ 			return -EINVAL;
  
-@@ -155,6 +160,7 @@ int ntfs_fileattr_set(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		new_fl |= S_APPEND;
- 
- 	inode_set_flags(inode, new_fl, S_IMMUTABLE | S_APPEND);
-+	ntfs_share_perm(inode);
- 
- 	/* Save nodump flag to return in ntfs_getattr. */
- 	if (flags & FS_NODUMP_FL)
-@@ -740,6 +746,38 @@ out:
- 	return err;
- }
- 
-+/*
-+ * ntfs_setattr_ads - Change the owner or the mode through an ADS.
-+ *
-+ * They belong to the file, and a change needs the i_rwsem of its base inode.
-+ * It cannot be taken here: the caller has the one of the ADS, and rename()
-+ * takes both in the order of their addresses.
-+ *
-+ * Only a write or a truncate that takes away setuid and setgid is allowed.
-+ */
-+static int ntfs_setattr_ads(struct inode *inode, struct iattr *attr)
-+{
-+	struct ntfs_inode *ni = ntfs_i(inode);
-+	struct inode *base = &ni->base->vfs_inode;
++		/* The vdev could not be created again: the firmware crashed
++		 * once more during the restart. There is no peer to set a key
++		 * for, and the next restart sets it.
++		 */
++		if (!arvif->ar)
++			return cmd == SET_KEY ? -ENOLINK : 0;
 +
-+	if ((attr->ia_valid & (ATTR_UID | ATTR_GID)) ||
-+	    !(attr->ia_valid & ATTR_FORCE))
-+		return -EOPNOTSUPP;
-+
-+	ni_lock(ni);
-+	base->i_mode &= attr->ia_mode | ~(S_ISUID | S_ISGID);
-+	ntfs_share_perm(base);
-+	ni_unlock(ni);
-+
-+	attr->ia_valid &= ~ATTR_MODE;
-+	mark_inode_dirty(base);
-+
-+	/* Like ntfs_setattr(), do not fail if the EAs cannot be written. */
-+	ntfs_save_wsl_perm(base, NULL);
-+
-+	return 0;
-+}
-+
- /*
-  * ntfs_setattr - inode_operations::setattr
-  */
-@@ -763,6 +801,14 @@ int ntfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	if (err)
- 		goto out;
- 
-+	if (!is_ni_base(ni) &&
-+	    (ia_valid & (ATTR_UID | ATTR_GID | ATTR_MODE))) {
-+		err = ntfs_setattr_ads(inode, attr);
-+		if (err)
-+			goto out;
-+		ia_valid = attr->ia_valid;
-+	}
-+
- 	if (ia_valid & ATTR_SIZE) {
- 		loff_t newsize, oldsize;
- 
-@@ -790,7 +836,14 @@ int ntfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		}
- 	}
- 
--	setattr_copy(idmap, inode, attr);
-+	if (ia_valid & (ATTR_UID | ATTR_GID | ATTR_MODE)) {
-+		ni_lock(ni);
-+		setattr_copy(idmap, inode, attr);
-+		ntfs_share_perm(inode);
-+		ni_unlock(ni);
-+	} else {
-+		setattr_copy(idmap, inode, attr);
-+	}
- 
- 	if (!is_ni_base(ni)) {
- 		ia_valid &= ~ATTR_SIZE;
-@@ -1314,6 +1367,10 @@ static ssize_t ntfs_file_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 		goto out;
- 	}
- 
-+	/* See ntfs_fill_super(). An ADS must look at the mode each time. */
-+	if (is_ni_base(ni) && !is_sxid(inode->i_mode))
-+		inode->i_flags |= S_NOSEC;
-+
- 	if (WARN_ON(ni->ni_flags & NI_FLAG_COMPRESSED_MASK)) {
- 		/* Should never be here, see ntfs_file_open(). */
- 		ret = -EOPNOTSUPP;
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index ac5e1114053..bb0ce127305 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -522,6 +522,49 @@ out:
- 	return err;
- }
- 
-+static void ntfs_copy_perm(struct inode *ads, const struct inode *base)
-+{
-+	ads->i_mode = base->i_mode;
-+	ads->i_uid = base->i_uid;
-+	ads->i_gid = base->i_gid;
-+	inode_set_flags(ads, base->i_flags & (S_IMMUTABLE | S_APPEND),
-+			S_IMMUTABLE | S_APPEND);
-+}
-+
-+/*
-+ * ntfs_share_perm - Copy the permissions of a base inode to its ADS inodes.
-+ *
-+ * The owner, the mode and the flags belong to the file. The VFS reads them
-+ * from the inode it has, so each ADS inode needs a copy.
-+ */
-+void ntfs_share_perm(struct inode *inode)
-+{
-+	struct ntfs_inode *ads;
-+
-+	spin_lock(&inode->i_lock);
-+	list_for_each_entry(ads, &ntfs_i(inode)->ads_list, ads_list)
-+		ntfs_copy_perm(&ads->vfs_inode, inode);
-+	spin_unlock(&inode->i_lock);
-+}
-+
-+/*
-+ * ntfs_set_mode - Set the bits of @mask in the mode of a base inode to those
-+ * of @mode, and copy the result to its ADS inodes.
-+ *
-+ * ntfs_setattr_ads() can take setuid and setgid away at any time, because it
-+ * does not have the i_rwsem of the base inode. So the new mode has to be made
-+ * from i_mode under ni_lock.
-+ */
-+void ntfs_set_mode(struct inode *inode, umode_t mask, umode_t mode)
-+{
-+	struct ntfs_inode *ni = ntfs_i(inode);
-+
-+	ni_lock(ni);
-+	inode->i_mode = (inode->i_mode & ~mask) | (mode & mask);
-+	ntfs_share_perm(inode);
-+	ni_unlock(ni);
-+}
-+
- /*
-  * ntfs_init_ads_node
-  *
-@@ -639,15 +682,14 @@ ok:
- 	inode->i_op = nb->vfs_inode.i_op;
- 	inode->i_fop = nb->vfs_inode.i_fop;
- 	inode->i_mapping->a_ops = nb->vfs_inode.i_mapping->a_ops;
--	inode->i_flags = nb->vfs_inode.i_flags;
--	inode->i_mode = nb->vfs_inode.i_mode;
--	inode->i_uid = nb->vfs_inode.i_uid;
--	inode->i_gid = nb->vfs_inode.i_gid;
-+	/* The base can get a setuid bit later, so do not take S_NOSEC. */
-+	inode->i_flags = nb->vfs_inode.i_flags & ~S_NOSEC;
- 	inode->i_generation = NTFS_ADS_GENERATION |
- 			      jhash(ni->file.ads.name, ads_len * sizeof(u16),
- 				    nb->vfs_inode.i_generation);
- 
- 	spin_lock(&nb->vfs_inode.i_lock);
-+	ntfs_copy_perm(inode, &nb->vfs_inode);
- 	list_add(&ni->ads_list, &nb->ads_list);
- 	spin_unlock(&nb->vfs_inode.i_lock);
- 
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index fa08197b05d..6db40c030f5 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -839,6 +839,8 @@ int ntfs_create_inode(const struct mnt_idmap *idmap, struct inode *dir,
- 		      struct dentry *dentry, const struct cpu_str *uni,
- 		      umode_t mode, dev_t dev, const char *symname, u32 size,
- 		      struct ntfs_fnd *fnd);
-+void ntfs_share_perm(struct inode *inode);
-+void ntfs_set_mode(struct inode *inode, umode_t mask, umode_t mode);
- int ntfs_link_inode(struct inode *inode, struct dentry *dentry);
- int ntfs_unlink_name(struct inode *dir, const struct dentry *dentry,
- 		     struct NTFS_DE *de, struct NTFS_DE **de2, int *undo_step);
-diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
-index ecf01ca78bf..d99e9484cd9 100644
---- a/fs/ntfs3/super.c
-+++ b/fs/ntfs3/super.c
-@@ -1357,6 +1357,12 @@ static int ntfs_fill_super(struct super_block *sb, struct fs_context *fc)
- 	}
- 	sbi->options = options;
- 	sb->s_flags |= SB_NODIRATIME;
-+	/*
-+	 * Do not let the VFS set S_NOSEC. If a file gets a setuid bit later, the
-+	 * VFS clears S_NOSEC only in the inode of the file, not in those of its
-+	 * ADS. ntfs_file_write_iter() sets it for the file.
-+	 */
-+	sb->s_flags &= ~SB_NOSEC;
- 	sb->s_magic = 0x7366746e; // "ntfs"
- 	sb->s_op = &ntfs_sops;
- 	sb->s_export_op = &ntfs_export_ops;
-diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
-index 49d490e626f..f0346287a4d 100644
---- a/fs/ntfs3/xattr.c
-+++ b/fs/ntfs3/xattr.c
-@@ -665,10 +665,12 @@ static noinline int ntfs_set_acl_ex(const struct mnt_idmap *idmap,
- 
- 	if (inode->i_mode != mode) {
- 		umode_t old_mode = inode->i_mode;
--		inode->i_mode = mode;
-+
-+		/* An ACL sets the permission bits, and can only clear setgid. */
-+		ntfs_set_mode(inode, 0777 | (~mode & S_ISGID), mode);
- 		err = ntfs_save_wsl_perm(inode, NULL);
- 		if (err) {
--			inode->i_mode = old_mode;
-+			ntfs_set_mode(inode, 0777, old_mode);
- 			goto out;
- 		}
- 	}
-@@ -898,6 +900,11 @@ static noinline int ntfs_setxattr(const struct xattr_handler *handler,
- 	if (!strcmp(name, SYSTEM_DOS_ATTRIB)) {
- 		if (sizeof(u8) != size)
- 			goto out;
-+		if (!is_ni_base(ni)) {
-+			/* They belong to the file. Change them there. */
-+			err = -EOPNOTSUPP;
-+			goto out;
-+		}
- 		/* system.dos_attrib only covers the low DOS attribute byte. */
- 		new_fa = (ni->std_fa & ~cpu_to_le32(0xff)) |
- 			 cpu_to_le32(*(u8 *)value);
-@@ -913,6 +920,12 @@ static noinline int ntfs_setxattr(const struct xattr_handler *handler,
- 		else
- 			new_fa = cpu_to_le32(*(u32 *)value);
- 
-+		if (!is_ni_base(ni) && (new_fa & FILE_ATTRIBUTE_READONLY)) {
-+			/* It belongs to the file. Change it there. */
-+			err = -EOPNOTSUPP;
-+			goto out;
-+		}
-+
- 		if (S_ISREG(inode->i_mode)) {
- 			/* Process compressed/sparsed in special way. */
- 			ni_lock(ni);
-@@ -933,10 +946,11 @@ set_new_fa:
- 
- 		if (ni->std_fa != new_fa) {
- 			ni->std_fa = new_fa;
--			if (new_fa & FILE_ATTRIBUTE_READONLY)
--				inode->i_mode &= ~0222;
--			else
--				inode->i_mode |= 0222;
-+			if (is_ni_base(ni))
-+				ntfs_set_mode(inode, 0222,
-+					      new_fa & FILE_ATTRIBUTE_READONLY ?
-+						      0 :
-+						      0222);
- 			/* Std attribute always in primary record. */
- 			ni->mi.dirty = true;
- 			mark_inode_dirty(inode);
--- 
-2.54.0 (Apple Git-157)
+ 		ret = ath12k_mac_set_key(arvif->ar, cmd, arvif, arsta, key);
+ 		if (ret)
+ 			return ret;
+
+---
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+change-id: 20261226-b4-ath12k-set-key-null-ar-489c03c9ceca
+
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
+
 
