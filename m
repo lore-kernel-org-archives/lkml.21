@@ -1,101 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.244.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798329283;
-	b=NezwcM//Ocw3zYaor3hKJxIG4ogZxew6ExVH8VvR0Z9Qyo44Xlx28n20zBlEj1RLQKwN
-	 6rl1zAaGRBYdd7YOqJGwF152IiqYzY8g/0/U1OUuFyIhwsN33+2mZz2JYsuflkgtuwIyz
-	 KXCfiy/GfzyBLhgJJkdM7y5WZBf2EWuZ7r+EE9tH3M15roud4VfOfT437URwP3zdFoUxR
-	 Gkeezi6KsNQMkPA7hiZLsjZvbZhJDzXt/SyNaFdFEZ8uCagF+M3k7t2R0nHEl1S/NvfGz
-	 ueUxzZ1dJZltJSzxE9VHG3l062gWfn/NTdGfZ00v8tWkok13HBypQWZ8H643fQhtYPQ==
+	t=1798330063;
+	b=UBwAUdTNNJ5oXy/yPeiZtiyG+3VRIqgpSZL0OaUdFgaRrE2dVK5hOrR0p+D7uSceWB0v
+	 DLMhfh0s4UlG2FmS5gvssu96Upq2ThAJnCOhlQ5OE6cTKBwJ2rgvf9zr43OC6Vix8gFh8
+	 ZtfF8o+boJYpdRyVXvMvtSEnvmXFDYiKrbUzYtl2SwIrcCkQ6Rh9el3bI7OmS+I0J00ER
+	 r9YPc+mDtOU2mm+xkM67Y8vduroHWUzYdN6VO//6iNyCZQhtaxC24l6oHSv7lvU3m+6V+
+	 /FEr7s4eTkH5eUYOd3yR10RvixpDcWu9j3x+i0cTB/PLrMpYnA2QgxdlCtnjYbcBdBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798329283;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798330063;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=asDrIHb9oOJU15DNWz+bIhmHkn30DlcwONbdLicjbQE=;
-	b=g39oHhKWwD8tfqSi85x/NrKT61ZtbRsOfMu0pbU4lF2dMGHd6Hx/G4+Lf5c5lZ24jT6i
-	 OshuqS9+BHPXx41avL8ScpSfVvzztPcEA6NVxE07fTO6Ib5/nWDyh2aD4RwJNwoL+Ls3V
-	 wIwxt6ARA2tws+g3zF012UbauTpWnrL2Fo0CeW82b329HTJOcFi0OGXubUWjS4CaRFJMu
-	 3RdvD4w8ggRrOHdEYDsrwS9tNtb6E2ZuCES1MXTcBTau8tuOf95Ev43owxO4NR8/RKFM/
-	 H7WIpitIchRIpgEdzKLVIfdW2eXjp8U73FwH3+ndLN4NR0iVYeMAnFBcCKA6u5RO6/Q==
+	bh=RHwHn2pu/w26sznJnsD4qABA7aRCdPoMc51Vkej+6fc=;
+	b=Csp7ybgLmqDgnSvgeOaYekJCkwNTNce8Q1ruWiiE7JM+52KNZpyDFHjHMNC2SjmAHdhQ
+	 ObD2Nj5P6cXdgmR824qI0BdWZw1xJWKOv04Z8VakrI6NEhwmst2LSKf3a+EsE/F4qrEik
+	 Vs6wSF/mKoF1Du5VBJsGpgvGz2HJQdMdrASvQpWi3ZQcDhGZbR1B6UxIT8+PCsDHyzuCr
+	 027iKvsKBkXrSfcymWCti1F54H5IDnOKaJFkIp81hpOA2DRFBTaCYAHQHUFSmQzb+fPai
+	 MkF4xOnFkEEheVFT0TQ+J5M4IgJP/NUpWAdGISCzD372X5aKs+Tzu1hiKzxhhaHqirA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zACzR/5l";
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dmarc=pass header.from=yahoo.com;
+	spf=(null) smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=TJ8N6miz;
+	arc=none smtp.remote-ip=106.10.244.141
+Received: from sonic310-21.consmr.mail.sg3.yahoo.com (unknown [106.10.244.141])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46EE5606A320
-	for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 23:54:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46EE5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E65E606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:07:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E65E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zACzR/5l
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33fb4680717so6983737eec.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 15:54:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798329282; x=1798934082; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=asDrIHb9oOJU15DNWz+bIhmHkn30DlcwONbdLicjbQE=;
-        b=zACzR/5lCp2Qks4uDv3VVIQb3BKmczRBb+ITUwXUM0v75FnFvGwjqsbUmSgf/uYyiF
-         y/zOhKN275VSltAbCBZ9qSSDJAyyKoWciwys2Euh6FzbgWVBefjbCUM15TQTsdcD1HNu
-         T3fJwo7hVlHYSwRRur77ClR5YPDog+UZFoqOAq4YgTUrJkBo93n/Lxd8juwmiFLuPa8S
-         9fMBSm3e/2XVGVykkCG+BFGuu3tidfCDjsvTxH+2nduyktnCI5ZHp6ELrhC84jTF7jt7
-         lH5TBm2NwRbhFsJcE3tzlMRQiuYM0HrthE2AjLAZ5Zzj8Q/+pDBFFx/GVH1mW99tiwDX
-         NCZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798329282; x=1798934082;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=asDrIHb9oOJU15DNWz+bIhmHkn30DlcwONbdLicjbQE=;
-        b=FvF2erQlcX4G1AlN7aSM+B0ZX1oVg9T3fJCf42aTZbPOw2bec/a4fP1B6S4o/v8sqX
-         VPX9GpQwN+WdmYFEXjAJQk7P/m6jGCz/Co9hZEzIhTkLDltIwIdQTENsE++o3mnEnduX
-         MW7DcgKIic7nyySybcmp+2Yjr7tOY3DbcHv1S09Me24XoF9PMyjSh+dibDTAX2mGADS3
-         zjzALIR1AAMIial7Wi7NkviK0uzKlwUTbPTD086GBblw+Egk8v8UkIg+t81E4WoLpZ1x
-         wSKlt5BGxl1NRKPRR4xEd3eDzbY+SvwIPPftnXD5BVOxCbI2gdNLtYQS4kVAiDoKR2C5
-         Smtw==
-X-Forwarded-Encrypted: i=1; AL+hErGfrRklU0HYrdjaXkrQBD0JFN0gOz6t5p+U7ToJmDcH1XdQWqzQ/k0Hd7gtTExQGTWong0a80SVkZ0l02Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkN/cJDUFvQjXL4sHkGxrvNMNgupNznLGBRUCBShrDUGdf+bR7
-	SuaUW7F0X1oGxDSOvpXnB8jHEQcxj4tVbEwd8bJF4Xknf6HUSuMoE9rK
-X-Gm-Gg: AZFdTZfVeLyo5zLUgIYqFNdCC+2cIS9OxtirHCQZWgSDbm2/vv+dBLgPT/GNuKsW3Lv
-	/xcKBvNg8kooSbrrLbo/w8jaUfHT0SUXhTFAn94aChTxtfrXLsPcurPxgTvxQALdRyx1ZkOhCgk
-	mUUohYuN08dQe2ZDRKfa1QTCfHOgOjkzL8dnRM811qMR+ZF2bSFFuzdlLE6pRC6gQEZ8fj9Ki+H
-	FUmaHL3NOAeDtkKnz8VHYlf2IbIW/eSvz6Dsgq0CqDYrdSJuRclOZ6miBCn7fFmujVj7W7shJYq
-	/UiaERaUGMIkKVIWJHJ5nkpDOP+j+TIkpwY+5Zu/x/vDnd1D34B9EYmUd4bPHyYubEt/hV5PWe2
-	HcdZeVqvSHfIs0Lc96AH6wXyCmKdgxUZtNXN/YGX42GwQB0egNAW15U7+m4+F5FypsgnK/uWOlz
-	IR7gURtJuU85DhhMqtPhwWyNF7t75xb6ULkSaBsbG9MSjTGDTiBq49LRhx1OiAaZOwbgTX5q0Ad
-	ViVAzDGBCiTmRGLUptu9AkwrPjLJLy3H/4xZiwyqbF7crTfTkL7g1nghjcb1CaGc6g/c6kQyiT/
-	TNBE+LGE0wC5LpIjo8Ndm5PdU7ltcuMPZHiWzeNi4ynyeCgrDQD6dGjCZTPlKlZ6B2sgFvcZgQE
-	psV3EHtpiDFPuoispf5dZXK5hv22a9p+L7DXtsz8fUwnBOSCDbfsPabAnr9SoQGDI9i41WVpYLX
-	V51A==
-X-Received: by 2002:a05:7300:fb85:b0:38a:c08d:78ea with SMTP id 5a478bee46e88-38b27b00436mr24219665eec.32.1798329282221;
-        Sat, 26 Dec 2026 15:54:42 -0800 (PST)
-Received: from server1868-4.tail96fc24.ts.net ([199.188.91.198])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm34998767eec.8.2026.12.26.15.54.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 15:54:41 -0800 (PST)
-From: Austin Schuh <austin.linux@gmail.com>
-To: Xin Long <lucien.xin@gmail.com>,
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>
-Cc: linux-sctp@vger.kernel.org,
-	netdev@vger.kernel.org,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	linux-kernel@vger.kernel.org,
-	Austin Schuh <austin.linux@gmail.com>
-Subject: [PATCH net] sctp: take the RCU read lock in sctp_bind_addr_state()
-Date: Sat, 26 Dec 2026 15:54:38 -0800
-Message-ID: <20261226235438.466890-1-austin.linux@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=TJ8N6miz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798330061; bh=RHwHn2pu/w26sznJnsD4qABA7aRCdPoMc51Vkej+6fc=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=TJ8N6mizApYC+Rl/e3P5wqtrMS0cmxLHd7cqQkj0wXcATmbao7peXlDMv7KMW8P5qqfxFRrH67d
+ j/ESwRLjQ9CIjCnj+araDULz0lCH0DTLfmk/bb4bgUqkgaE91X7pE25ZR61mugeH4KlwhArfGdw7V
+ UGFEImsKS3ZTRXV2McivTsFVhUznF9SNSJrtIrrAfAs/CzK7puMfHAbEAs9vGt5KWK3dwhFs6dvXl
+ wjiwFF4WPN8xl8wnEZE3Wd/Cshp6OwbeU73fUcXCsJckoNvd3lM324cSrQJsG750+Ojp23JfJtdsG
+ R/zR0BqwlsYT7OP/Aa5Xn5l2fy9wkpUrenmA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798330061; bh=LBlcvq71XEQ1FuosN2tiGryRsvWaNRZW0f9t1lSIC86=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=jn/ii63WidiCUwAqBkV9d38bxck
+ Q3ecsvVizrBQOgkPOQmRBkOtLcNRBRj8GBeOO78T57ACeRh7LjG+twixt7cQVHAbi6m3SgdCcR71O
+ ru+GKnk0FbwNRYqxC8EcNHpN3KjJFZtA8u03BTOW1WeOmx/jc1KFKFdQsiDDkm0BkL7rooPhAQhzv
+ wC3Tu1yJuCqxe0CKnaR/jSRABoTzyxF3+CRmFdqINN/yI20sZLmlbtOg14Q8M39UyVdaE0SUSnwH7
+ RWO0cG2LvmRD2c9K4DHgYRx02XFiHLbxrb94L8gLdvlnGXVft3piOqf0P0L5DWKE1LwAx3KYweaC/
+ w5j70VQ==
+X-YMail-OSG: fIpZg7IVM1kbH6onfjNsl7kPCGFm6bScA9ehLKw8CWhizdb5REic7de6VRYhqA1
+ P9kRx8hsHUlTxvVNcOcFZp1ymITYqNZebPk4ksNmLYdnO.bwty_aVXK33_VKSDXV1.HSqK5BU3QP
+ 7GElHrUYCpz0ZYnfXVufjPShG17CQB2yucL2YJ318ZMVuZQb2nm7CXQbQJk0AOGiWyKUrvLjAAmB
+ sXJcSM9G1REjK9zSM2JgKK0EXPWOgEsXRNzRD1MJXbEywpEHAJZz5LNmzYdoWjPjvjedAUUsxeu3
+ DjNjLpHci0xy.6dfeC9U1Awrrncf_D3nSFLbGnu77O5vBsbGr74fjSXjpeSBsAvOvKeGi3B4OFzn
+ BnB0rvOKp_SmD3N9WrOZ4Fk4kVqKVqcUv9_uZSgNVuAJt8r6MhRBDHrGtbPE4nWL.ya.6i0pZgqp
+ YjU9WN021l33pPGXE2glgyrMhJTQb.u5TW2FsmG0lSPY6dWAKtbOXU9qVd_5_SdMCPZB.WvAYXPm
+ QA4tziT5kkyU1GogrRyJhBKYOhxg0iNqbLhcgPDauyMEy.jJdkG870qGqpsZ9YiYTUgSCyPbQ0Cr
+ qCrrnaImS0oLsU8wkB31E0XE6uFP3WfzdK5ER0KcJbtf8K1FsvDzKcFdrIHYqffkblCCAp94_YtP
+ LNw8_nXikvMJl9aP5issXnZLJL6RQPV0LzS70TlLVY_tcILbwmAc5GJZU5zyJqAeHgMyJC.RAa.1
+ qG7yrURPt1INchwl_MOEqolXXa6d6KvV99uK9dP6_bDertNFYjxLPeGsxgpERTpDBuEeVfB1u9F0
+ iaKeVHYg8zY3v1HPPvFD3HoMH3o368Og2vCTO1LUJhi4N2DGDeTDpUj_NWfE2tKMwnjn1U9xCdJk
+ aZlTTSD6Z5JVyuD.PpuoeR7Fo0YPo2RWwbYbaFhSqrGRCbbwpuJimNGxHrDS.NxUJUPjqr.QHelL
+ 2JBDDtoDqQu_43eM4Me47sv1dJdOfnYwNdI2k.mCyej9OFa6bypqsM.0HU7_F13DyIG0y8s_ObMV
+ eyP_9Ox2o6ndBc5CBD3BodZuPxCjowk4RqzKJzRCQJD0irHjeHJeXFSPI5ENfbHyYrXW_VwEtzpF
+ gUtfkyCI2sO.ODhoFk9Hbig5zIZFmm_D96CIFAjo0s6sRvMUWCnKO262osbSNcQnhvd_x1BHCgPb
+ hiIyN0cS3C0VYMDoOttkBMlgO2.lba4WuEl.O5BvBYAiG3.YBJ0GFJwxxvwCwfm26a8VeoJPembg
+ zx73PFTdLxSMLfglwiRkeCAjWJkO2u3JWF.jkHHoCfUrNxnl5cSLc6j9L1SveycDJeMQsdktBuFL
+ veE8KGCiRHdMKVZvdu.xpYowkRWimxHEEDck.3AzxBA6ebB18XzQ3EgpQPkEU_ntV2s6EDo8QX45
+ oDucLiV6hCbmkA52teiqcdUQZbEoNdub6ta3nj.xNXaycV9oRcbtJKfBJ0mTyorDN2wyK7yJIK_H
+ yzH0ldAnUVSnUpY8QxZR66WyXN4SRCICJlvBcRWvri6CNVq71bKjHZp7iQX2FFwTXWEhFR_wIHkH
+ X53lwG.WSW210qsrLz6mDnCBND4AupMMyZ48I2H4Xbk4mKjiF0I_WZwMwTjCkAQE1Fg7jKQdEulX
+ KV3cvFMvQkcCIZnWpP3RpPbiGLhYETH.i5ZaKHTWDRvzrZgo6qvsejSufkAzmqgx.QVQUcHUrY43
+ gpQK1C9E6.7dvCycI3gKBV.eMoIxoBEBv1bxpAWlLuEniX3H3tYcprI5EEungnH4i8b8M9xp1w1Z
+ txVdHYSDJkXiaCA0oZfQ42uoHwKKWEhEsOGFediJnaHCfkz4WSpl8fQ6SUPxqbD4eTNq0WRILttl
+ xFO7Ml.vsm9EhcW5ZdXeBd_RDreaXWRbR9dujaq.yl1EfOmqxTJRqjQ88THI6sPz6cb4LYPFMmOJ
+ M7aFWvctmMGnG7HoS08LV5UC5Mh8uC1dmprYxaOajikHq1rmRiD9yADAdV5kzkhFHZcMp0OT87q0
+ PFdUs.WcF7RmOz26SisKIMR7WDBw7wKG1vIGfZUaqtzlHma0ReanF8BCousPhmMOn8aY3qDPB4ru
+ 0Nhv1AGlG0k0yiZ8ejz0iQnVr8dNB8TfYhrx78_YtO2E80xetFxQwj_2VtBW73tL.kaART08Ug0D
+ 7TKEkxCCU1VCaWP2bLciyJy1v2lqkJ8.RzRi4vrb.Osx.iR6XsB0L4oztP4.J_zIhz7bMTRb0l3.
+ qGFAqokIsfWVxcBKU8OdVvtugtsSnqufrH9b7iwmISnDLofJ_8w32
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: dd3c1415-e165-426e-8bb8-8f7f1dc73160
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic310.consmr.mail.sg3.yahoo.com with HTTP; Sun, 27 Dec 2026 00:07:41 +0000
+Received: by hermes--production-sg3-5ff9d6888d-hldtj (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID dc88870699425505fe5f5ef7d1f9194a;
+          Sun, 27 Dec 2026 00:07:39 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Nizat Mikayilli <nacht@dxdmail.cc>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] media: i2c: Add SK Hynix Hi-1337 image sensor driver
+Date: Sun, 27 Dec 2026 05:37:27 +0530
+Message-ID: <20261227000729.241364-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
+References: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,89 +113,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With CONFIG_PROVE_RCU_LIST, an ABORT that arrives while the application
-is using the socket can trigger this warning:
+Hi Nizat,
 
-  WARNING: suspicious RCU usage
-  net/sctp/bind_addr.c:419 RCU-list traversed in non-reader section!!
-  1 lock held:
-   #0: (sk_lock-AF_INET){+.+.}-{0:0}, at: sctp_setsockopt
-  Call Trace:
-   sctp_bind_addr_state
-   sctp_sf_do_9_1_abort
-   sctp_do_sm
-   sctp_assoc_bh_rcv
-   sctp_backlog_rcv
-   __release_sock
-   release_sock
-   sctp_setsockopt
+On Sat, Dec 26, 2026 at 11:39:19AM +0100, Nizat Mikayilli wrote:
+> If you prefer one driver for the Hi-1336 and the Hi-1337, please tell
+> me.
 
-sctp_bind_addr_state() used to take the RCU read lock itself.  That was
-removed because its callers were thought to always hold it, as the
-packet receive path does.  But if the application owns the socket when a
-packet arrives, the packet goes on the socket backlog.  release_sock()
-processes it later, without the RCU read lock.
+I compared the two drivers: the control registers and stream start are
+the same, and the rest could be per-chip data. One driver for both looks
+reasonable to me, and I can test the Hi-1336 part.
 
-We found no way for this to cause more than the warning.  The backlog
-runs with the socket lock held, and addresses are only removed from an
-association's list under that lock.
+Sakari, would you prefer one driver or two? I'll hold my Hi-1336 v2 until
+that's clear.
 
-Take the RCU read lock in sctp_bind_addr_state() again, as
-sctp_bind_addr_match() and sctp_bind_addr_conflict() do.
-
-Found by the tests of our userspace SCTP message bridge application, on
-a kernel with lockdep.  A small program that aborts associations while
-other threads call setsockopt() on them triggers the warning on net/main
-in every 20-second run, and in none with this patch.
-
-Fixes: 3cab2afb149c ("sctp: remove rcu_read_lock from sctp_bind_addr_state")
-Signed-off-by: Austin Schuh <austin.linux@gmail.com>
----
-The fix and this message were written by an LLM coding agent (Claude)
-working with me.  I reviewed them before posting.
-
-Tested on net/main in a virtme-ng VM with KASAN, lockdep and kmemleak:
-the reproducer above, sctp_ifwdtsn.sh, sctp_vrf.sh, lksctp-tools
-func_tests (v4 and v6) and the bridge's own tests pass without reports.
-
- net/sctp/bind_addr.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/net/sctp/bind_addr.c b/net/sctp/bind_addr.c
-index 31737f144c7f..0b20dac2df1e 100644
---- a/net/sctp/bind_addr.c
-+++ b/net/sctp/bind_addr.c
-@@ -411,19 +411,24 @@ int sctp_bind_addr_state(const struct sctp_bind_addr *bp,
- {
- 	struct sctp_sockaddr_entry *laddr;
- 	struct sctp_af *af;
-+	int state = -1;
- 
- 	af = sctp_get_af_specific(addr->sa.sa_family);
- 	if (unlikely(!af))
--		return -1;
-+		return state;
- 
-+	rcu_read_lock();
- 	list_for_each_entry_rcu(laddr, &bp->address_list, list) {
- 		if (!laddr->valid)
- 			continue;
--		if (af->cmp_addr(&laddr->a, addr))
--			return laddr->state;
-+		if (af->cmp_addr(&laddr->a, addr)) {
-+			state = laddr->state;
-+			break;
-+		}
- 	}
-+	rcu_read_unlock();
- 
--	return -1;
-+	return state;
- }
- 
- /* Find the first address in the bind address list that is not present in
-
-base-commit: d1073e098336e9e00a8621ca7b39ea029e87bc31
--- 
-2.47.3
-
+Best regards,
+Venkat
