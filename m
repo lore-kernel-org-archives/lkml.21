@@ -1,107 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798338499;
-	b=1YMjTRVW86QK8EGFt9VDn3y2t/t3EtwyeK+Auf9MSnPUiLLQ8Dd+0QXAPUPtmlWI/i2e
-	 9YOB21gloX1cfVGsuv3Cf/piHCB1X4+dFsSry+7s0beLc83zctlTdrDedIf8vQOBIUVKt
-	 u6Vmiiy9zUa3g+It0rskBFVcK3N2PdOFPFKhYGXAZ21SKY27Egp7HTwW+eYardCK8gerA
-	 T71g6yT3JFa9MgLUad4m+UwZWNBkAGP9UAZMGDrIXWPv64fjQUuDOFdeYyCN/AIVXFR7S
-	 tXV0+6xjmJC4gXyvI/GitIIb7xNzwv31zzkazJYTltD3dRIUlJEm64S+gzUjchWcMeA==
+	t=1798338542;
+	b=nP3DLarFG+Db1lrLjJADUktDxbSVhViHEv/es6Kt9eC4IsPqe9da2gpjnyoXAgbkFdn0
+	 DTt1Lh/lMy6lgW7v2P3yflrsQzCSCyu/Dwlwb8ADgoU5LSsAfqT8BQHiEwP2NQF9RwQ91
+	 C2sFpNUpRVMsYNUfw7EMmmK2sS7efyXOk7pWfuXczyj1wDBWfn5lYBWvR1BEQE7E1lY6q
+	 20IyQ80E+m3LCwMuG2cUMK67CZfNKfLQHrkrcetLzkN8auqWc7cAAKPosnGI45sIkmSO0
+	 cotttNprRPzy0FGCwieM3XMU9Y/drRvprf+t5xsO0Keusp0xJsSOujZTur8pq8M1nQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798338499;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WPO0gVCe6FczlfKq1CNbcsCPlFEdr7rKjzaeLaT/FjU=;
-	b=gIBN6LACReOMztdFr+Z/QP8xbqfcb1vzrJzgqh/CPCY288YJHhzZ54m0aGZKxJvCw92P
-	 kZ2S5m1c9c+qy4hWU6R+cKX3dH0is7060qhFBuDKZGxt+8C8W0n9BspwYMU2Zto8vDYo/
-	 cKUi7CUI7Tn2maAllkqsPQpy1g07YPKoMncBCfEocEl8ENNhjsVXldIG4A78NP8D3+uu6
-	 f40JlN3KbChaSL1DIMJeXJ1kiSLHtpXsa4JfudmL23lfY+kMleCi0t4LIyJcUwqSJabxy
-	 DzNnYmVmxxX0uLsIUlngkOzJB4u4yvsYuMMsyA9wvJY0STlVroxEwlish+2wT3Yzu6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798338542;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+Bpr0E5Dq4EKvPs+DXfEhF0Z5zCqq3ykvbhPe+owxNo=;
+	b=wQK5PU91p6i7dMp9icCr5JRXOLl3uX7goPksIK1WoBDXggIiU6+cWnziAp9tLD0itCej
+	 uQvGEgc6TZt3lFefgaIg1JWCFN+jiRyxZrKZxOENj4SrQYtyfiCL8AtZibLItizKH3QXm
+	 X8E2j21yRI2n99zTh8VjrhGSpXZs8SPtlSvmMqfMwIvo7NNpQfiQf12BSa8MdjZdKMJUj
+	 YhtrevU1i5gVdCRscPJFm2hByb3CChpFVolIRRaYQ3kVP4J1hM+3ObHQNIR3f+o9v0YEX
+	 8wz6x4qBJcooTm7CvKgpxXyVMIRA3R8Wzlags0sxO6rHqBTnlc19KR23ibzi6q8oLxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="F2R/WwQV";
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF7E606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 02:28:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF7E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=v89UtaIZ;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D619F606A31A;
+	Sun, 27 Dec 2026 02:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D619F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F2R/WwQV
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso7245847eec.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 18:28:19 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=v89UtaIZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798338498; x=1798943298; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WPO0gVCe6FczlfKq1CNbcsCPlFEdr7rKjzaeLaT/FjU=;
-        b=F2R/WwQVq4KiWifqUtP9qMfhJZfk9193kT5Zz+kj/XZCGsJebX0Bv/Ud+h6eqXZaNk
-         LuD2cPYfielRiffP3qeMfX2aMhJ54djPIoNPf/ehAwCbTrGt03+9IzfzEXsnov2zuWpv
-         wyHBiTlK4PEEbI+BpwTkPbs6QrQnXIUoKX6R5tP9SgPBRbGOKcrpzTSBvOZcWAg0m/7a
-         sxTCxt0AEjAja4kACSG0yrGV5yaLdYYBZrOd9Eo1yPwH3vyR8a1DXq7ksghdi1FVa9HF
-         QHclxgRpWrDgZ7mTx/axmBmYvb9nMpDxnbwpXPN2ttfC7L3MYd4C2/MttJJgzUrU7h6s
-         9GAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798338498; x=1798943298;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WPO0gVCe6FczlfKq1CNbcsCPlFEdr7rKjzaeLaT/FjU=;
-        b=w/fUnn1Cvto7cJXWgClJTTzgxtxkb64cPFGaF+zAy0Bz7vfQyCIZVMF8lnkfP907hU
-         w/j3hfgOLcosjZS6EmL3h4jsWrQaNl93y6+Bs3WB1ZlJsJIzWRIoVkh4Mo1zGrzLN9iU
-         rFGBj287exl959w5Ogo/Du+8n5J/hGeR8Z6eHSb3+/W+m/ybttWEH3MbyFMIFZSaX/Yg
-         FoYCB3Fq1Zgbm6gHOH66s3f1HrCQ1vo3E/OJItqZDQ71R/Hgffcl22slpaB1P1GttaqN
-         8d13+7MTOHl56x7o8yeOUlU+2dlOZCzqNU6/1xq/c02eZYXGcGu+x17h9Uul24eed3lB
-         uFMg==
-X-Forwarded-Encrypted: i=1; AL+hErFz+ZBcLem1hkXJlixFOU7/jpDNBMckbqTsU3EuqQtQ9XJ6kHYFdTHriVaYjAERkYOsctWv3ajo9Vf89XM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHwHk0rYejVup41oxlGWCTlfZNqCW3okW1BehCtwmceNbEpsVVz
-	hUWO+Nl+Zb4rYZUJ7WQcaYFymBE0N0K/u8nJ/9lwLRqBfcA56akW9wca
-X-Gm-Gg: AZFdTZeZME6CbfG8y273FE68B9TGmF/nZ4WuziNAtidBK5CVxoM55WxI8DrDxi26Pig
-	HglgO0yQMsF46Yezl1LLOOZ+1T/40bug1/MNzcQe3V8nfBzIx+57Ob3pEVySDXCaLt9baUjd7SP
-	m5MIN1C+/Zv3Runy5cUbj0pVb4fEepth8yC7xIUlnqqP/eKRp3kYDeqyIMx8CP0CulXQA8jpECS
-	zMZSnp6Iha0wUSsvqhswNhFPOln3Qos7zRSAUtYoH7YJwtxWwYih/SAZXTLGeaIAEzu44ZiyFo5
-	olqapK/sme//bqUamnFf43G1uz+pGBHGbmyYfGqI2cXS4CxDGeyGFUunAx2wHqH+O79NDoHTi8b
-	WmKw9yCt6wANip4ZV94KuRhzRJjso0zs9n2gDNb7UoZKoUMZJlfS1kXv+qcOQhN/I8LJ/5D8tXl
-	fhQeumzCnZUtleSfcS1CQihbwY+E0nKcEqMBkntIbAfLPqm1obbqb79GdeOYSMHX03hh5VT4Onj
-	UA5PCM/ZMCqGLpYrS+7DnV8JrWnv9wGw6vgfYNnQAIQtVW8bKOnfsVXYQsdkEAP7bqBVyLmnPgH
-	cXXqmfLF8dvW9prfEuKzWxyN31w3szh0xcKB2zNbIFJtUnA6c5vsQ8WwUU/E87sHc2pOUHR4R66
-	s4LXgqlh/bDcSaArUcixPs0t+LP7ThRYRFdXFdVSc6P6bhcc2rs+rKLXw8emEel8fcgIlCGks76
-	LPMYeOwv/3NtYlxdIq
-X-Received: by 2002:a05:7300:4349:b0:387:5117:e0 with SMTP id 5a478bee46e88-38b2785a3c2mr24214735eec.7.1798338498088;
-        Sat, 26 Dec 2026 18:28:18 -0800 (PST)
-Received: from localhost ([106.222.205.126])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm53413396eec.15.2026.12.26.18.28.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 18:28:17 -0800 (PST)
-From: Aditya Merchant <adityamerchant08@gmail.com>
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Alex Markuze <amarkuze@redhat.com>,
-	Ilya Dryomov <idryomov@gmail.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Tal Zussman <tz2294@columbia.edu>,
-	David Howells <dhowells@redhat.com>,
-	ceph-devel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=v89UtaIZJD8+KuEj4nTnICfUENkNzIOcHt2FmfC0mdj9+mOJDdAsqiZW4uxoiaudBhodsanU5R8l5
+	 WSRctmO7JsvgwecIFYGBO5paPduXe0ywdxdTfrIwzh6VgjMKNvJ5FfP/ZVUmXhXttCkXdDQzSq7rbF
+	 r6DsnsDB1HSWntzA=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b3077e4c66-73d2b;
+	Sun, 27 Dec 2026 10:28:59 +0800 (CST)
+X-RM-TRANSID:2ee96b3077e4c66-73d2b
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[8.153.199.75])
+	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b3077e4b86-1193f;
+	Sun, 27 Dec 2026 10:28:59 +0800 (CST)
+X-RM-TRANSID:2ee56b3077e4b86-1193f
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Kees Cook <kees@kernel.org>,
+	Jiaming Fan <fan.jiaming@hotmail.com>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] libceph, mm: remove the last users of __page_cache_alloc()
-Date: Sun, 27 Dec 2026 07:58:11 +0530
-Message-ID: <20261227013245.4e924092c6-1-adityamerchant08@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <c6480a20-99f1-42e5-a7fd-f04ee8ab6b7b@clyso.com>
-References: <c6480a20-99f1-42e5-a7fd-f04ee8ab6b7b@clyso.com>
+Subject: [PATCH net v6 0/3] virtio_net: restore the receive filters and XDP on resume
+Date: Sat, 26 Dec 2026 18:28:49 -0800
+Message-ID: <20261227022852.12286-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,10 +87,52 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Xiubo,
+A virtio_net interface can lose traffic after suspend/resume: the reset
+restores the default MAC address and empties the VLAN filter table, and
+the driver drops an attached XDP program. Patch 1 restores the MAC, patch
+2 the VLAN table, patch 3 keeps the XDP program and AF_XDP pools.
 
-> No need. I just updated it.
+Patch 3 is a new approach. v2-v5 saved the program aside and guarded each
+path that could reach the freed queue arrays; now the arrays are kept.
 
-Thanks for doing that, and for all the testing on this one.
+Tested with KASAN and lockdep, s2idle on arm64 (TCG), S3 and hibernation
+on x86 (KVM): MAC, VLAN, bridge VLAN filtering, XDP_DROP/PASS/TX, AF_XDP
+zero-copy traffic, XDP_REDIRECT into the device during 16 suspend cycles,
+and removing the program and the AF_XDP pool after a failed restore. The
+virtio_net selftest passes. Only tested with QEMU's virtio-net.
 
-Aditya
+After a failed restore, another suspend still hangs, as before. Jiaming
+Fan's patch [1] fixes that. It touches the same code; I ported it on top
+of this series and tested both together.
+
+The issues were found with the help of an AI coding assistant.
+
+[1] https://lore.kernel.org/netdev/OS3PR01MB10251117FA7F17F9A35C844D4E7512@OS3PR01MB10251.jpnprd01.prod.outlook.com/
+
+v6:
+- patch 2: restore before taking RTNL, one warning instead of one per VLAN
+  ID, plain kfree() (Sashiko).
+- patch 3: keep the queue arrays; wait for running ndo_xdp_xmit() calls
+  before deleting the virtqueues (Sashiko); also fixes AF_XDP.
+- Rebased.
+v5: https://lore.kernel.org/netdev/20261223093744.5708-1-yanhaishuang@cmss.chinamobile.com/
+v4: https://lore.kernel.org/netdev/20261220130103.12506-1-yanhaishuang@cmss.chinamobile.com/
+v3: https://lore.kernel.org/netdev/20261214082314.15115-1-yanhaishuang@cmss.chinamobile.com/
+v2: https://lore.kernel.org/netdev/20261212140643.47640-1-yanhaishuang@cmss.chinamobile.com/
+v1: https://lore.kernel.org/netdev/20261211045934.3948-1-yanhaishuang@cmss.chinamobile.com/
+
+Haishuang Yan (3):
+  virtio_net: restore the MAC address on resume
+  virtio_net: restore the VLAN filter table on resume
+  virtio_net: keep the XDP program across suspend
+
+ drivers/net/virtio_net.c | 249 +++++++++++++++++++++++++++++----------
+ 1 file changed, 188 insertions(+), 61 deletions(-)
+
+
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+-- 
+2.43.0
+
+
+
