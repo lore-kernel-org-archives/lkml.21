@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798370570;
-	b=ywNgTYDa+MdYzPXBIlcG7ssHxQEBTASsackLtMHx4+ctn5TSHQBosRte6SCTfw1Ia0Vj
-	 mjgGJITu8eq8+6iRFIsO0UuSV7lvNsRxiGGf5eaVCzn4ghjC9F8EGV7oVjwGqjKr1b0tb
-	 lz8rUO/HNFFQP8rnrhwAffKzpi76Mwdq51I1ibiVKpXFZBK2m9vUCsL83/DFJT1louScS
-	 oj4mfYq0O/K0hzXn2limWDKZcWeOU/U4S8VkT0l0qR/KkKhcTUZa98mR3jxEix6YTLfqL
-	 ha6NNyd8x6GEg+lMLoMZDmaZ452LK9OPd6WrNryNP90+R7V+nFf9pKdDrZB6wkHKZWQ==
+	t=1798370568;
+	b=mL6CioPyTF2T9wRFqjlqoI0glEZIHHaKwI/sjz9geNx/Rpt72jDhB9WL81KBINO8m8fE
+	 +btp/ZeWqFrktdyLeSkcgl+alrG/aVH4yTnKORJIgM4BGZCgusmKCbRcVXTGWE4/FZsCZ
+	 SaR3+XJR5Htj/HHKgT9qjmCAGhZ/6I7G2tCkwJ604XuRVpGGVBgrDDuU5XswUKVfkJ4r+
+	 kYV0neroA1uWy5oGRbhgiXSRVsppNyvsb5b3kUU0SqHvGMuCOAw2SDhS/q7vxsjdhk+zU
+	 VYmmAz7z+EusRidb5I2oHJ3e9vEi9oyEPPBt878WXHDIJs6EGnoYXiaNYd8pcv36uBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798370570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798370568;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4lJUqrwd7pNpV/q+ZMr2+rIN+oapA4TcgyBEEIVMAb4=;
-	b=DYBU3pdSAerlyMsMwRc/M9q7vOt9WtUVHbz9MW6aXyJabLgXRpjlJLFdxAEVm07EXZjr
-	 o7G3s+O3w4na6ifYQkQqojVA6UaP+OWPO3XDiwnDG5kP5vd54E/lSunAygaOPzOdPODcG
-	 7UxBu9PgKalglvN8Ar4dnlJAfmkV+L/pOR2Lma1+P2CtgW3fm4m9TG4qpksTuOza6q9X3
-	 x2lo4hQqV2f4F5/NfxK9DsTRxL2YjRIHlAIH9ADqnRKLoVdj8JVUwfpp68K/evskFX+xx
-	 eN90+bxXZec6FwxzF2qgTVKIgX8ugbjV9lNNQ3I/i1D8r3Gg4bNvuglW3xj4D0J5rzQ==
+	bh=9DQnY+msdD1cXT8eiuuwL4jMxX5wznbepAPpAaGlXO0=;
+	b=bkYIbpUjtKz0ccLoLwDRUarssEGl8CgVi0n1K3Pc+Y+MhjdRhAueY2HMDOELx4wgBSBV
+	 hb8vbuagQLbXEqxTqiFvkg7FiExnhDKLDXlGmoAC2nDT8ZDx3VVEUvS82ublNweVm7DqF
+	 TylIwCAwAA0GTCsVtped7sgKdJgSm4QvswH97f3PlTNlBgJQnQK3Xx643mc6TIsEtgOKZ
+	 Mg3rqP0pHgcI8hN9g3s5he+BS5eeSUCfj5aRWBFXvSZA7wYJNGV8HQ2CtuD33XGZu2p/w
+	 kRUhxTBcn4vi20JGqbepFQrVFGF8ZXfVh9NsHqWYCn/0qU9cUEvqEmykR+2SclzHrFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EGGy9UGv;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0aSGoNw;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F603606A33E
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 11:22:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F603606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E53D606A33A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 11:22:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E53D606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EGGy9UGv
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a2a394335so5977142eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 03:22:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0aSGoNw
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1cd844d8719so851383c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 03:22:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798370570; x=1798975370; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798370566; x=1798975366; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4lJUqrwd7pNpV/q+ZMr2+rIN+oapA4TcgyBEEIVMAb4=;
-        b=EGGy9UGvioTgx/PTbTVYzLQnHAE9lHMEHLZ78nxVCRHmVZ1dpXGf2P2eO8JWsKoeF8
-         AHUWedVjG6UY9K7FH63sOx72D4FqsI7nikUTo9ctLSPCyCAaz6JrBomkHlx5JwE6dfZJ
-         Ni71dfkq8169nMtglsthOgwJbqB9atz7pD6SfS0lp6JHX2hnNfaH7ehRGmxiMlAD7Bas
-         qKlrYEeO6XVhv+14dFlBY1rHiCpw6pJBPC8LipJ9be6cZYyaJsD8U7bkFhQWQvQcwy+0
-         ZUA4pfpuFRP2iZGJrS7BkYxs5lJcix79LRpfovb7xRVllFIkZK3Hk+e+2yn76AI1SXsj
-         y2YQ==
+        bh=9DQnY+msdD1cXT8eiuuwL4jMxX5wznbepAPpAaGlXO0=;
+        b=c0aSGoNwUzeBlkYRn1YWIQlUGIvOcL6WLVARWIcXyHP/H+1KDx6mStLuPoC+hdC+X5
+         Jzp9odUgLAN6mH8j0arkKkaSLu2r2Y/kGe9sIHadCpZr9ogLpUMosagxO5Q3Ja3kmJdP
+         oac5EbtYrHZSDOUVk3JG9kf0oWHYE7q5TN3bVZYtQfUeqoblLJPgVTT4iQKgAsEDkADU
+         oz2iwk0V8js6R9V7avTzP3urnhMuzm/R6hxCXRYVvedmR7COF15Unk1h2+jIWOso9jNF
+         w/BGwxRCwp3CDC+f9uo6UQf8ao4g4A6v+yRKwR9xi648fa2BPLp/b1py7lNWdMTCK3Ar
+         oaEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798370570; x=1798975370;
+        d=1e100.net; s=20260707; t=1798370566; x=1798975366;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4lJUqrwd7pNpV/q+ZMr2+rIN+oapA4TcgyBEEIVMAb4=;
-        b=UXbYEP6OZqMrPiYZ9UeNCvj1DH+Eu6vemPLjzS9scpwqfhDMOHEaebpxUhj7hAbis7
-         nA2jaMhd37n9yMt/THHaiVAHCzM+zYt+iLULHEjf5IPIOqoRFc09286pNYkUNCvSLHxp
-         56PfpIhO2hxOmQTJTd5wI+QVz3PtIY2yS9yQHr3eatNg158zhdEhKGhM+T6A8Ok6AGND
-         ewsg1IdC6sWll30qPyjXgNH1yelq0nhfqcgCYrCpsF2YOjYlW+2WYMoKKJTK9I0N+G4d
-         Dljm7Mdwfu9GC+hKdEBrp7XyZWayJbiUNYmCwBnfAV9KDUdjqnPF33LQ7gWeYzJq3GOp
-         K5NQ==
-X-Forwarded-Encrypted: i=1; AL+hErGX61JH1dRIuzzum2beQX6ojJnKNk+37eZA25d9QHVr5bWS1s8C76N7sXNsEXX2WBuSYnogvAUdli7IvE8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhRcZjbTJS6Tk5T+nWsrd/wDHa9YBAS/nLyvVDUa47SgX/vvgG
-	gaOqi/YPuQTwFqAsop/tMyoFE1DVZjm3ZNYKqurPMujgv1tFSWxdZEDN
-X-Gm-Gg: AZFdTZdl/F8ip2RS7Dfzl8XhjuWjKbXpkjg7yuUX+7fz9cp5NNjfIhMR0KPC53opmVW
-	76h3Yycnc8u9KNgz9v6nrbpSbzsC7qiFN2MOl5MQOa2BSEWa2rPgQ/4Bbjz2G5rRtDMKPp8QT9w
-	019ydaJZ6zvCcWcLuj+svccxYTHXRfeCK2K4Ryz/Di11IQ0vrnB2KMOimgX3r5aCiG34Zql/agZ
-	fPg9v/QnZVbgQesAilUPL3xcjdnxXdb1rvH5KMW9FgGBStjjcsubOB3dRMjCGkkPTqJp0vSMn9u
-	TJLn2TCkKiw6gN4OfjcgtdzQ4WjbCqSLmzAKLjsjP3HnaJ4MMQ1lIiSGCwC6fbDMrSFkyAY3rrg
-	Hrqwf0n0RUeO/qkw6Ae9uNf+taw0D+5Qw38T4KNP4R4d56TlDpqKSS6k/6T6SS8CZm0FN5m8NTb
-	3ih5iaSjA4ePOQmVnj8KD7zvUoZgV+9YjkrERH6+8i8Q9scZ5X0kXXUFoa5b4/fTkx8A6gGJeCD
-	u/R9W/cGDBWrPp0zwmVBBS+kpzIOIy7DurLGEg2rfPZKw7D8/7Oz9y69RiYU8EpGNeTcIM0kCoL
-	PQHHSVrgv+8ungrtNFyLXuZ1jA8ffLLQo4HCgdrIcRYNbB6rF/2CKy0xNx4SlOSe8fZW+QqEW4i
-	umkYa42fy
-X-Received: by 2002:a05:7300:5b88:b0:387:4c40:b7a0 with SMTP id 5a478bee46e88-38b182a9d4amr23274094eec.14.1798370569590;
-        Sun, 27 Dec 2026 03:22:49 -0800 (PST)
+        bh=9DQnY+msdD1cXT8eiuuwL4jMxX5wznbepAPpAaGlXO0=;
+        b=YSGPQ/YfIQSOgEXyMQqkpP/ZEDy+rk2ppjwZnGihf7TovliF8fAH1FV/ZnV5IZYe2w
+         xeOIcGMAxVCsc66nMVENhTX+cJWH39KLPYACCN6L8sYMA6xbKGdTXRKiQSbrr3olbdTb
+         NzhmBivn/w8BggoUimhpmknsq8q1jFJ0XWNjbowiBVm3HU/HnTZtpwt/hyX9FUaZHRB6
+         pxSoEbzQtrEwPIC9HScCrd3HhqcPP1laZ7nkmhHz1lpvtP75praohBEpoggagMe6mHyq
+         4JwcTPFidnm15wJF8I6kWav+fXmhSTNGZXASjRCDWcLLziUVR1dAPUyBNHDmY8qx6GLO
+         UGFA==
+X-Forwarded-Encrypted: i=1; AL+hErEItxEaUKZGmnQ0qmcLvf2YH98+8HXnV0GqujCpyccwxcYLZ3m+QIAgRx/9itfGDWL7jk1vOgl2KWyRwKY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDCkdXgkuO1NxCxmefhryIVdouHKXEmRr0M5AU4DMV9nz9lMqO
+	wQyzxRE/oRnvLFIdggqy7xPEkfBnJSpfgkvMQBWG1YVv/YwNTYJworSR
+X-Gm-Gg: AZFdTZeHK3yWO2Ltjiyylh6S2rYuZXHMmx7+EYxULBR6g9Elj8TzXYqrALneGgjswq9
+	PUqmMABOgXLpVM5J+1l5uPOr0iJnyavdYI07jELQg9XG2+joC4+lgm/+IIzLwTiSLRVuXNrbFlu
+	G8RnCqrpBlGmkwDSo2TGUuFr8YRcH0aYV/M17KJYejlt63YJDctppuHsm+6rub4jVKDeNNDlOEH
+	dRMwaxS4vVDQHfTtm2zeI95Hw3jjzgXDj/eZLVvpq30XtPhro6z6O62PtbgfgkQchXZ+WbTpjPz
+	QGNLvaXcZrza2/MutTcNFZ0yZhT0mWKblAQePxEyKcPS9unf4KgqXGJxakYS9CTUclQC2MLlGWP
+	M6n/KSk740eDVaJA74XOlh7z7TSWeKda97URYuVVeESQGv2BIxFNbVrdWDbN3GjZMxiRpQdW7ao
+	K8fkUyEXQwDp1YM6GodQe+iLsSbMxf+LtC6J4wM7Udh0lfMWz5bM8qEmHUu9ArnTS8zguXq9LJU
+	DnBd/RKRa9rXxrmTIb36PakrxmfIbC3P82zYMng1ZLVnOniS3/rPo2sXkuK5nEsBru/Mmk+RuFC
+	H1lUrIlpZbtSyt1F8L3Um4A2ca4fmfbb2SQniDAOHDYymMpCqOV5Stkyy8PGC+brNGZiardl5Wr
+	dfnqWfKXD
+X-Received: by 2002:a05:7023:c9e2:20b0:1b2:46ca:242e with SMTP id a92af1059eb24-1c9b6883f1amr15689907c88.14.1798370566140;
+        Sun, 27 Dec 2026 03:22:46 -0800 (PST)
 Received: from penguin.lxd ([12.187.136.98])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm74371157c88.1.2026.12.27.03.22.47
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm74371157c88.1.2026.12.27.03.22.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 03:22:48 -0800 (PST)
+        Sun, 27 Dec 2026 03:22:44 -0800 (PST)
 From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
 To: hannes@cmpxchg.org,
 	yosry@kernel.org,
@@ -95,9 +95,9 @@ Cc: rientjes@google.com,
 	willy@infradead.org,
 	senozhatsky@chromium.org,
 	baohua@kernel.org
-Subject: [PATCH v9 07/10] crypto: acomp - Add bit to indicate segmentation support
-Date: Sun, 27 Dec 2026 03:22:22 -0800
-Message-Id: <20261227112225.32140-8-kanchanapsridhar2026@gmail.com>
+Subject: [PATCH v9 05/10] mm: zswap: Batched entry initialization and xarray stores
+Date: Sun, 27 Dec 2026 03:22:20 -0800
+Message-Id: <20261227112225.32140-6-kanchanapsridhar2026@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
 References: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
@@ -112,68 +112,229 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This patch adds segmentation support for compression.
+Two other phases of zswap_store_pages() are broken down into
+routines that work on a batch of data when a large folio is being
+processed:
 
-Add a bit to the crypto_alg flags to indicate support for segmentation.
-Also add a helper for acomp to test whether a given tfm supports
-segmentation.
+ zswap_init_entries()
+ zswap_tree_stores()
 
-Co-developed-by: Herbert Xu <herbert@gondor.apana.org.au>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
-Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
+We thereby keep the working set for each of the core store
+functionalities (alloc/initialize zswap entries, pool/objcg reference
+increments, objcg charging) to be focused on a batch, thereby minimizing
+cache evictions and benefiting from cache locality.
+
+The resulting code is highly simplified and maintainable, where each of
+the batching sub-routines of zswap_store() can be optimized modularly.
+
+Performance validation with LZ4 on Intel Sapphire Rapids (96 cores):
+====================================================================
+
+ ------------------------------------------------------------------
+        Kernel Build, allmodconfig, -j 94, LZ4 zswap compressor
+                   mTHP enabled: 32k/64k/128k/2048k
+ ------------------------------------------------------------------
+                                  before           after
+ ------------------------------------------------------------------
+ real (s)                        1007.25          989.23
+ sys  (s)                       51035.26        49508.66
+ user (s)                       35599.85        35467.50
+ zswpout                       906676795       893035806
+ zswpin                        576897700       562451978
+ pgmajfault                    574281084       559643849
+ zswpwb                                0               0
+ high_events                     6296797         6089240
+ mTHP_zswpout:
+  32k                            1305489         1316773
+  64k                            1012318         1016701
+  128k                           1022938         1026630
+  2048k                           434497          439133
+ 2048kB-swpout-fallback           135710          132809
+ 32k/64k/128k-swpout-fallback          0               0
+ mTHP-zswpout-%                   31.08%          31.86%
+ ------------------------------------------------------------------
+
 Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 ---
- include/crypto/algapi.h             | 5 +++++
- include/crypto/internal/acompress.h | 5 +++++
- include/linux/crypto.h              | 3 +++
- 3 files changed, 13 insertions(+)
+ mm/zswap.c | 128 ++++++++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 92 insertions(+), 36 deletions(-)
 
-diff --git a/include/crypto/algapi.h b/include/crypto/algapi.h
-index 05deea9dac5e..7d406cfe5751 100644
---- a/include/crypto/algapi.h
-+++ b/include/crypto/algapi.h
-@@ -280,6 +280,11 @@ static inline bool crypto_tfm_req_virt(struct crypto_tfm *tfm)
- 	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_REQ_VIRT;
- }
+diff --git a/mm/zswap.c b/mm/zswap.c
+index aa4550207441..98a2a6a52d11 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -1553,52 +1553,62 @@ static void shrink_worker(struct work_struct *w)
+ * main API
+ **********************************/
  
-+static inline bool crypto_tfm_req_seg(struct crypto_tfm *tfm)
-+{
-+	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_REQ_SEG;
-+}
++/* Functions called by zswap_store(), that operate on batches of pages. */
 +
- static inline u32 crypto_request_flags(struct crypto_async_request *req)
- {
- 	return req->flags & ~CRYPTO_TFM_REQ_ON_STACK;
-diff --git a/include/crypto/internal/acompress.h b/include/crypto/internal/acompress.h
-index c50697b7052f..3020b670ce00 100644
---- a/include/crypto/internal/acompress.h
-+++ b/include/crypto/internal/acompress.h
-@@ -189,6 +189,11 @@ static inline bool crypto_acomp_req_virt(struct crypto_acomp *tfm)
- 	return crypto_tfm_req_virt(&tfm->base);
- }
- 
-+static inline bool crypto_acomp_req_seg(struct crypto_acomp *tfm)
-+{
-+	return crypto_tfm_req_seg(&tfm->base);
-+}
-+
- void crypto_acomp_free_streams(struct crypto_acomp_streams *s);
- int crypto_acomp_alloc_streams(struct crypto_acomp_streams *s);
- 
-diff --git a/include/linux/crypto.h b/include/linux/crypto.h
-index bfad00a1339c..f06441c8310d 100644
---- a/include/linux/crypto.h
-+++ b/include/linux/crypto.h
-@@ -138,6 +138,9 @@
- /* Set if the algorithm cannot have a fallback (e.g., phmac). */
- #define CRYPTO_ALG_NO_FALLBACK		0x00080000
- 
-+/* Set if the algorithm supports segmentation. */
-+#define CRYPTO_ALG_REQ_SEG		0x00100000
-+
- /* The high bits 0xff000000 are reserved for type-specific flags. */
- 
  /*
+- * Store multiple pages in @folio, starting from the page at index @start up
+- * to the page at index @end-1.
++ * zswap_init_entries() co-locates most of the zswap entry fields' setup under
++ * the assumption that all phases of store processing will succeed.
+  */
+-static bool zswap_store_pages(struct folio *folio,
+-			      unsigned long start,
+-			      unsigned long end,
+-			      int nid,
+-			      struct zswap_pool *pool,
+-			      struct obj_cgroup *objcg)
++static inline void zswap_init_entries(struct folio *folio,
++				      unsigned long start,
++				      struct zswap_entry *entries[],
++				      u8 nr_pages,
++				      int nid,
++				      struct zswap_pool *pool,
++				      struct obj_cgroup *objcg)
+ {
+-	struct zswap_entry *entries[ZSWAP_MAX_BATCH_SIZE];
+-	u8 i, nr_pages, store_fail_idx = 0, nr_incomp = 0;
+-	size_t total_batch_comp_length = 0;
+-	bool ret;
+-
+-	VM_WARN_ON_ONCE(start >= end || (end - start) > ZSWAP_MAX_BATCH_SIZE);
+-
+-	nr_pages = end - start;
+-
+-	ret = zswap_entries_cache_alloc_batch(entries, nr_pages);
+-	if (unlikely(!ret))
+-		return false;
++	swp_entry_t swp = folio_swap_entry(folio, start);
++	u8 i, pool_idx = pool->idx;
+ 
+ 	/*
+ 	 * Co-locate entry initialization as much as possible here to
+ 	 * minimize potential cache misses.
+ 	 */
+ 	for (i = 0; i < nr_pages; ++i) {
++		struct zswap_entry *entry = entries[i];
++
+ 		/*
+-		 * Set pool_idx before the xa_store() below publishes the entry, or a
+-		 * concurrent reader could resolve a stale pool_idx left by slab reuse
+-		 * to an unrelated live pool.
++		 * Set pool_idx before the xa_store() in zswap_tree_stores()
++		 * publishes the entry, or a concurrent reader could resolve a
++		 * stale pool_idx left by slab reuse to an unrelated live pool.
+ 		 */
+-		entries[i]->pool_idx = pool->idx;
+-		entries[i]->swpentry = folio_swap_entry(folio, start + i);
+-		entries[i]->objcg = objcg;
+-		entries[i]->referenced = true;
+-		entries[i]->nid = nid;
+-		INIT_LIST_HEAD(&entries[i]->lru);
++		entry->pool_idx = pool_idx;
++		entry->swpentry = swp_entry(swp_type(swp), swp_offset(swp) + i);
++		entry->objcg = objcg;
++		entry->referenced = true;
++		entry->nid = nid;
++		INIT_LIST_HEAD(&entry->lru);
+ 	}
++}
+ 
+-	for (i = 0; i < nr_pages; ++i) {
+-		if (!zswap_compress(folio, start + i, entries[i], pool))
+-			goto store_pages_failed;
+-	}
++/*
++ * zswap_tree_stores() stores the batch entries in xarray and locally aggregates
++ * statistics for the batch. Once all entries are stored successfully, it does
++ * objcg zswap charging, objcg/pool referencing and zswap atomic counter
++ * increments for the batch in one bulk operation. Finally, the batch entries
++ * are added to the zswap LRU list. If an error occurs during xa_store(),
++ * localized state unwinding is done to erase prior batch entries from the
++ * xarray. Remaining batch cleanup occurs in zswap_store_pages(), and folio
++ * cleanup in zswap_store().
++ */
++static bool zswap_tree_stores(struct folio *folio,
++			      struct zswap_entry *entries[],
++			      u8 nr_pages,
++			      struct zswap_pool *pool,
++			      struct obj_cgroup *objcg)
++{
++	u8 i, store_fail_idx = 0, nr_incomp = 0;
++	size_t total_batch_comp_length = 0;
+ 
+ 	for (i = 0; i < nr_pages; ++i) {
+ 		struct zswap_entry *old, *entry = entries[i];
+@@ -1613,11 +1623,11 @@ static bool zswap_store_pages(struct folio *folio,
+ 			zswap_reject_alloc_fail++;
+ 			/*
+ 			 * Entries up to this point have been stored in the
+-			 * xarray. Local cleanup in 'store_pages_failed' needs
++			 * xarray. Local cleanup in 'tree_store_failed' needs
+ 			 * to unwind entries from [0 to @store_fail_idx).
+ 			 */
+ 			store_fail_idx = i;
+-			goto store_pages_failed;
++			goto tree_store_failed;
+ 		}
+ 
+ 		/*
+@@ -1668,7 +1678,7 @@ static bool zswap_store_pages(struct folio *folio,
+ 
+ 	return true;
+ 
+-store_pages_failed:
++tree_store_failed:
+ 	/*
+ 	 * We only cleanup the current batch here. The cleanup of other
+ 	 * batches in the folio is deferred to zswap_store().
+@@ -1678,6 +1688,52 @@ static bool zswap_store_pages(struct folio *folio,
+ 			 swp_offset(entries[i]->swpentry));
+ 	}
+ 
++	return false;
++}
++
++/*
++ * Store multiple pages in @folio, starting from the page at index @start up
++ * to the page at index @end-1, i.e. @nr_pages. Each phase of
++ * zswap_store_pages() does batch processing of @nr_pages in the folio.
++ * State unwinding is kept to a minimum as a result of the batch processing: a
++ * batch proceeds to the next phase of store processing only if it passes this
++ * stage. The batch cleanup is consolidated under the @store_pages_failed
++ * label. Errors in storing a batch result in folio level cleanup occurring in
++ * zswap_store().
++ */
++static bool zswap_store_pages(struct folio *folio,
++			      unsigned long start,
++			      unsigned long end,
++			      int nid,
++			      struct zswap_pool *pool,
++			      struct obj_cgroup *objcg)
++{
++	struct zswap_entry *entries[ZSWAP_MAX_BATCH_SIZE];
++	bool ret;
++	u8 i, nr_pages;
++
++	VM_WARN_ON_ONCE(start >= end || (end - start) > ZSWAP_MAX_BATCH_SIZE);
++
++	nr_pages = end - start;
++
++	ret = zswap_entries_cache_alloc_batch(entries, nr_pages);
++	if (unlikely(!ret))
++		return false;
++
++	zswap_init_entries(folio, start, entries, nr_pages, nid, pool, objcg);
++
++	for (i = 0; i < nr_pages; ++i) {
++		if (!zswap_compress(folio, start + i, entries[i], pool))
++			goto store_pages_failed;
++	}
++
++	ret = zswap_tree_stores(folio, entries, nr_pages, pool, objcg);
++	if (unlikely(!ret))
++		goto store_pages_failed;
++
++	return true;
++
++store_pages_failed:
+ 	for (i = 0; i < nr_pages; ++i) {
+ 		if (zs_handle_is_allocated(&entries[i]->handle))
+ 			zs_free(pool->zs_pool, &entries[i]->handle);
 -- 
 2.39.5
 
