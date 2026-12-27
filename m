@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798403028;
-	b=WBxjBjXWqWQ9rpeZFG9X7PsBAJmF6TYgD22B5MverkTqkHlIte9DQ3t0CVJZ8/DDuB2h
-	 M0O+Lhc4uPG6rbXJlLrzNamS5rdT3Wynsmd0jbtHqgKrR5ESzOZLCzsPopN2TxkeaGg1Y
-	 tkQpc7iD/pcZHs51ZTcMzZMTGO4Qxnj36lLlseRtCfpFjBqkMl417iu/Uuw/g5R8epKX4
-	 DFN/76AQgpec5dULxlNDj/LuUsevEToyhmv6pHnSxar903cRvnjTkfCqhjbKWp+Vo1QT6
-	 GQQ8Jz41wf0mOcKsCjXmE7uiw0iOfmKoQNGU8fjoP1QBo1fS74kkQK3KHxHJMMympsQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798403028;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WFzHsGzZIaaDFxtqgHv4YkM3NuC5VbDNzgIGtzUVP10=;
-	b=gFebr0nygqnpS4Bp/09WnW++xRLGamyb/cYLZEF4Ladv+Eu8nD1wkqQZKtVVFAAuwgQl
-	 ZSeoe7zsK31EQXw5uSbiZXKp83iMrb278n47R/LGS8ox/bQz8j+2EmfGujs/jk+UT/rF5
-	 vrIrNA1EQvw8SqFAxgJmR/jx+i247XPj7SFQMNh28VzSgThUnBBCc6ris5cm9XGmLdm0G
-	 jEQRC6fjRf8x4PM3njVDrgL6lG6b8rK5MBopaaxjQzz/ChNfCtOxTqi3Q/uvR9FR8page
-	 DfNm3yg30bxG8T9oHtLVpCjjOLlYVO8hTTe4HEF812yyZQOcNfxuE7k1y7ES7AcYHAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H0/1xxCs";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.239.196.34
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798403177;
+	b=2lbm0KmN3a/OPlT9LH0l08AwTOSIDVORFhzIrAoHRmJgTZSMVA/6KwUnMtop7U/gXi9y
+	 Ux4J6eTghHwcgKCFepbRU2nAlDlO2DJHsV0LE7BCt5TwS+H7Nn6cQWkn5fOnR8ZHPK3Zw
+	 yvpQbsZ0tU3y6aFN/3f/TNbnijPxVGmIzOGq5J12NVRYV8M4vfYROm2NmCX+nGisFxyVr
+	 8kYBuSy2S5hqlU9V6erRLv0AhNv0dwx5jkuwaaFHJMCdEd04xMzrKxDsJMCV1P5XhEB2T
+	 L7jdSXOVXKsjjljVdgOVWkU61tO1/O9Hsq3PktcA0QmkYEZ0Yl8iFxBp7qshqUck9LA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798403177;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Subject:To:Cc:References:Content-Language:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Spam-Score:X-Spam-Report;
+	bh=KK7Iq/lfvQUC/+vJmV8usPRGUATFh5vWxskRdVm4rn4=;
+	b=ZKtF+WJueEYUpKluciq992MDmlEEVIanwr8yuNvQKE97l5oWt1+//7W2z+Xm3eSdIG7H
+	 q8101PygKHz0NWu80J4ZhyX3UMWNRRsjo5be55f+PZi96Z2kzFIkqufYCX+ZonylPtcAb
+	 rOrzSExlxSXDtI2qqQcPZukO54x2jdNnwtZpqAnDjAjnRWV3mY2MFzgmcN9FN/DfWaIhC
+	 7CGmLhaIv16eB6Ig9BHzKxGV/nsf+YYQURK98uMDM30P7BfE/e6nTAu4VqDlAsw5hK+XQ
+	 llTtric9onCaodIiQcNoxfFolLkf/C4wiMmREci5IenfuBx3gdF1bv6Ui/ahMnKv80A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=how.dk;
+	spf=pass smtp.mailfrom=how.dk;
+	dkim=pass header.d=how.dk header.i=@how.dk header.a=rsa-sha256 header.s=s2026 header.b="yW/3SLuc";
+	arc=none smtp.remote-ip=89.239.196.34
+Received: from mail1.how.dk (mail1.how.dk [89.239.196.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9877E606A331;
-	Sun, 27 Dec 2026 20:23:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C3E606A31A;
+	Sun, 27 Dec 2026 20:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55C3E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=how.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=how.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0/1xxCs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798403028;
-	b=Gpi1GkVPseYN8HT2DWCLFbdx3CGYwAFm/y5cr8kmpCkRZRG6hbmQFImVSv3nvQT3PqqU
-	 worqL2gvG9gChnoL4qC/OAZmuxkpK6wdorLbw08wUeUevay6WyiA1LfFH4jp8lkqIGHoV
-	 SEigDBR3LCUA09sDSKcWhJN3+gQMz2KO+ZEIEId6zvSB4y8MryvxUlcTXTRk6BYBU98s+
-	 9aIGH3pHWp7uvtWduaXdzcAXkYKk93qsx3zYPtdS4jIKxJnaAh+kAQiNQc42n1TLMpRNg
-	 Hvwq6B1vXAbsQYbqMEYd3AJ4rPOQuBII/TlMk4CooMpXY4Xh4WFFIYRd6aKzNDheITg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798403028;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WFzHsGzZIaaDFxtqgHv4YkM3NuC5VbDNzgIGtzUVP10=;
-	b=Fsh4lOWIKXdLwlLR2kBA5mVvwHxQdOpSU3II5tAHwoj/khxUFUZDRmCwmOVBK8DUOM+C
-	 ih0UPS4H9FnmhqLKjzcu9x1KjIQjAtwk+ctGXFSG2OfykCNZ3sGOwmpqbaH0G5jWvvHYP
-	 oOfhtPvg9Gm0YBysQNCmfCdOTf4Xa55xvdIPEBTg3y+kDhQWsATKJONPnZJVMWeD/TUri
-	 hPCM4RUGZ8Yjw5OFMC5lQBaDDvmTYSoEv78xwLH76Fgmsdw46JASBdG9h4VDqUBiX+roL
-	 u5dUci2iOeHacFzKwXhia6b0SwwvlJQcLOCxgtjwEYJ8no+Jjip00JPuPo1MvhFvX3Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 781111F000DB;
-	Sun, 27 Dec 2026 20:23:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798403028;
-	bh=WFzHsGzZIaaDFxtqgHv4YkM3NuC5VbDNzgIGtzUVP10=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=H0/1xxCsKDTrAHfJvB6artVTmafmjHd37PihjFhXzxi46fpOvcc0970yyr7hpE9gO
-	 SkGlYLIs9kIElKRwtIfTJvYfqBtj/V65qaXQjPpQQ3tctr7PKY9LEpARRGrXiM3W+I
-	 Jfjz+jlsmtqVtr3+2XU9mSMnqK0UC5RibiZvi1fJrGrHnTycbdDyvFypJNXxk17hLG
-	 Bk4TuEDVSjyRlnYFGLqUupWI0eaNgI3Bb+MCHpPLxmH1DtRTm2hBcIFBFOdrqAFGtB
-	 +LR8WwEEJq36t2ulrTN31TFYE7r+V1R0+CIv1XqlQjHWz6s1VrbLJIhGOHpXSEzePz
-	 Cn9Xu943hIrBQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0457A581C0;
-	Sun, 27 Dec 2026 20:23:47 +0000 (UTC)
-From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 13:23:45 -0700
-Subject: [PATCH v2 2/3] dyndbg: move prefix buffer into noinline slow path
- for __dynamic_*_dbg()
+	dkim=pass (2048-bit key) header.d=how.dk header.i=@how.dk header.a=rsa-sha256 header.s=s2026 header.b=yW/3SLuc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=how.dk;
+	s=s2026; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:
+	To:Subject:From:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=KK7Iq/lfvQUC/+vJmV8usPRGUATFh5vWxskRdVm4rn4=; b=yW/3SLuc+qviSt9u/nxtqg39kb
+	V5niP96xaDICSurcYclByJi6Y9ykdMplE4h49S7nMpWzJvXgv/gwX3QLCYXLnApJqlkpGIcBR87JQ
+	hFoLGpxYBuRu9uCe1c+nNam5/+iGqbYKOvprm3BxvmP8zkbT+acdm/GzIWxuLU3waZh3fAOtYaATI
+	oLbYyoPJiCPWPp/t2nYlMFE/nMIVsn69XIbsQHk2DBTZrMjwdQ+PDv6+gKYR2ZNPn5hfgTThbf6k6
+	hoYeP0ZUE5NYTxcgqKA5vcg1XqjdfwOyshdKaHrZB10cK+qPZ9TUdg7Q2XM2781a2oU0daneKdb5T
+	nwkUUM6g==;
+Received: from 89.239.196.35.static.fibianet.dk ([89.239.196.35] helo=[192.168.20.10])
+	by mail1.how.dk with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.98.2)
+	(envelope-from <linux@how.dk>)
+	id 1xhuod-00000000O6L-2d53;
+	Sun, 27 Dec 2026 21:26:03 +0100
+Message-ID: <dc86505d-0ee5-47ae-bb73-e9bd9e73dc88@how.dk>
+Date: Sun, 27 Dec 2026 21:26:07 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,266 +63,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-dd-rc0-v2-2-6bb93d685fe7@gmail.com>
-References: <20261227-dd-rc0-v2-0-6bb93d685fe7@gmail.com>
-In-Reply-To: <20261227-dd-rc0-v2-0-6bb93d685fe7@gmail.com>
-To: Jason Baron <jbaron@akamai.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>
-Cc: Petr Mladek <pmladek@suse.com>, John Ogness <john.ogness@linutronix.de>, 
- Steven Rostedt <rostedt@goodmis.org>, 
- Sergey Senozhatsky <senozhatsky@chromium.org>, 
- Jason Wessel <jason.wessel@windriver.com>, 
- Daniel Thompson <danielt@kernel.org>, 
- Douglas Anderson <dianders@chromium.org>, printk@lists.linux.dev, 
- kgdb-bugreport@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
- llvm@lists.linux.dev, Jim Cromie <jim.cromie@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798403026; l=7494;
- i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=hXCGj/5wVbZCn9DzBmY/R9HE2P89GTgX3orGORQUak8=;
- b=5F8MMqHw/RH4StI92xwQjfBWkffnB8YL5A4BF+zl2lvE+7FV6s9bte96LbXdeBo5+YXL3TSfD
- lgt13QAW+snATSp+6eJeUGPd2eBFHwD2h4CsvRoZpDBEnCEdL1ca9u6
-X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
- pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
-X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
- auth_id=958
-X-Original-From: Jim Cromie <jim.cromie@gmail.com>
-Reply-To: jim.cromie@gmail.com
+User-Agent: Mozilla Thunderbird
+From: Peter Favrholdt <linux@how.dk>
+Subject: Re: [PATCH 0/6] platform/lenovo: Enable ARM64 builds and Lenovo Yoga
+ Pro 9 15N1X11 (83SR)
+To: Rong Zhang <i@rong.moe>, linux@how.dk,
+ Sergio Melas <sergiomelas@gmail.com>, Guenter Roeck <linux@roeck-us.net>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Mark Pearson <mpearson-lenovo@squebb.ca>,
+ "Derek J. Clark" <derekjohn.clark@gmail.com>,
+ Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Ike Panhc <ikepanhc@gmail.com>, Henrique de Moraes Holschuh
+ <hmh@hmh.eng.br>, Jackie Dong <xy-jackie@139.com>,
+ Dave Carey <carvsdriver@gmail.com>
+Cc: David Cemin <dcemin@nvidia.com>,
+ Vladyslav Karpenko <karpenkovladyslav227@gmail.com>,
+ linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+ ibm-acpi-devel@lists.sourceforge.net
+References: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
+ <d4750cdb7bb18ab4b03266fc48e4f723a6c1fb79.camel@rong.moe>
+Content-Language: da
+Organization: HOW - do IT right
+In-Reply-To: <d4750cdb7bb18ab4b03266fc48e4f723a6c1fb79.camel@rong.moe>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-Spam-Score: -1.0 (-)
+X-Spam-Report: Spam detection software, running on the system "mail1.how.dk",
+ has NOT identified this incoming email as spam.  The original
+ message has been attached to this so you can view it or label
+ similar future email.  If you have any questions, see
+ the administrator of that system for details.
+ 
+ Content preview:  Hi Rong, On Sun, 27 Dec 2026 23:37:56 +0800, Rong Zhang wrote:
+    > Given the mid-air collisions, it's hard for the maintainers to track too
+    > many correlated series. I'd suggest you wait until the mentioned seri [...]
+    
+ 
+ Content analysis details:   (-1.0 points, 5.0 required)
+ 
+  pts rule name              description
+ ---- ---------------------- --------------------------------------------------
+ -1.0 ALL_TRUSTED            Passed through trusted hosts only via SMTP
+  0.0 TVD_RCVD_IP            Message was received from an IP address
 
-From: Jim Cromie <jim.cromie@gmail.com>
+Hi Rong,
 
-On x86_64 with CONFIG_INIT_STACK_ALL_ZERO=y, moving char buf[PREFIX_SIZE]
-out of the fast path into noinline slow-path helpers cuts stack frame
-sizes on every enabled callsite:
+On Sun, 27 Dec 2026 23:37:56 +0800, Rong Zhang wrote:
+> Given the mid-air collisions, it's hard for the maintainers to track too
+> many correlated series. I'd suggest you wait until the mentioned series
+> enter Ilpo's tree and rebase your series then.
 
-  __dynamic_dev_dbg():     264 B -> 112 B (-152 B)
-  __dynamic_netdev_dbg():  280 B -> 136 B (-144 B)
+Thanks for the pointers and the quick review!
 
-(__dynamic_ibdev_dbg() is unmeasured here; CONFIG_INFINIBAND=n in this
-build config.  __dynamic_pr_debug() is further reduced in the following
-commit.)
+That makes complete sense - your fan reporting series already covers the
+read-only fan RPM case nicely, and rebasing on top of David's
+drivers/platform/lenovo series once both land in Ilpo's tree will avoid
+the conflict.
 
-Merely dropping the explicit `= ""` initializer while keeping
-char buf[PREFIX_SIZE] declared before the _DPRINTK_FLAGS_INCL_ANY check
-still triggers -ftrivial-auto-var-init=zero (default under
-CONFIG_INIT_STACK_ALL_ZERO=y on GCC 12+ and Clang), emitting the
-128-byte stack zero-fill in all four __dynamic_*_dbg() functions.
+I will hold off on this series until those two land and then send a
+smaller rebased v2 covering the remaining pieces (moving ideapad-laptop
+for IDEA4003 battery conservation mode + battery hook deconfliction, the
+83SR wmi-gamezone thermal profile quirk, and keyboard backlight OSD
+reporting).
 
-Add static noinline __dynamic_*_dbg_prefix() helpers for pr_debug,
-dev_dbg, netdev_dbg, and ibdev_dbg, keeping the 128-byte prefix buffer
-strictly inside those slow paths.  NUL-terminate buf[0] at the start of
-__dynamic_emit_prefix(), drop the now-unused dynamic_emit_prefix()
-wrapper, and omit the leading empty prefix argument on the fast paths.
-
-Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
----
-v2:
-- Move char buf[PREFIX_SIZE] into static noinline slow-path helpers for
-  all four __dynamic_*_dbg() functions so CONFIG_INIT_STACK_ALL_ZERO=y
-  no longer zero-initializes 128 bytes on every fast-path call (Sashiko
-  v1 review).
-- Drop the now-unused dynamic_emit_prefix() wrapper.
-- Add x86_64 stack frame measurements.
----
- lib/dynamic_debug.c | 117 ++++++++++++++++++++++++++++++++++++----------------
- 1 file changed, 81 insertions(+), 36 deletions(-)
-
-diff --git a/lib/dynamic_debug.c b/lib/dynamic_debug.c
-index 70600b460434..fab25b9ce7be 100644
---- a/lib/dynamic_debug.c
-+++ b/lib/dynamic_debug.c
-@@ -875,6 +875,8 @@ static char *__dynamic_emit_prefix(const struct _ddebug *desc, char *buf)
- 	int pos_after_tid;
- 	int pos = 0;
- 
-+	buf[0] = '\0';
-+
- 	if (desc->flags & _DPRINTK_FLAGS_INCL_TID) {
- 		if (in_interrupt())
- 			pos += snprintf(buf + pos, remaining(pos), "<intr> ");
-@@ -903,33 +905,52 @@ static char *__dynamic_emit_prefix(const struct _ddebug *desc, char *buf)
- 	return buf;
- }
- 
--static inline char *dynamic_emit_prefix(struct _ddebug *desc, char *buf)
-+static noinline void __dynamic_pr_debug_prefix(struct _ddebug *descriptor,
-+					       const char *fmt, va_list *args)
- {
--	if (unlikely(desc->flags & _DPRINTK_FLAGS_INCL_ANY))
--		return __dynamic_emit_prefix(desc, buf);
--	return buf;
-+	struct va_format vaf = {
-+		.fmt = fmt,
-+		.va = args,
-+	};
-+	char buf[PREFIX_SIZE];
-+
-+	printk(KERN_DEBUG "%s%pV",
-+	       __dynamic_emit_prefix(descriptor, buf), &vaf);
- }
- 
- void __dynamic_pr_debug(struct _ddebug *descriptor, const char *fmt, ...)
- {
- 	va_list args;
- 	struct va_format vaf;
--	char buf[PREFIX_SIZE] = "";
- 
- 	BUG_ON(!descriptor);
- 	BUG_ON(!fmt);
- 
- 	va_start(args, fmt);
- 
--	vaf.fmt = fmt;
--	vaf.va = &args;
--
--	printk(KERN_DEBUG "%s%pV", dynamic_emit_prefix(descriptor, buf), &vaf);
-+	if (likely(!(descriptor->flags & _DPRINTK_FLAGS_INCL_ANY))) {
-+		vaf.fmt = fmt;
-+		vaf.va = &args;
-+		printk(KERN_DEBUG "%pV", &vaf);
-+	} else {
-+		__dynamic_pr_debug_prefix(descriptor, fmt, &args);
-+	}
- 
- 	va_end(args);
- }
- EXPORT_SYMBOL(__dynamic_pr_debug);
- 
-+static noinline void __dynamic_dev_dbg_prefix(struct _ddebug *descriptor,
-+					      const struct device *dev,
-+					      struct va_format *vaf)
-+{
-+	char buf[PREFIX_SIZE];
-+
-+	dev_printk_emit(LOGLEVEL_DEBUG, dev, "%s%s %s: %pV",
-+			__dynamic_emit_prefix(descriptor, buf),
-+			dev_driver_string(dev), dev_name(dev), vaf);
-+}
-+
- void __dynamic_dev_dbg(struct _ddebug *descriptor,
- 		      const struct device *dev, const char *fmt, ...)
- {
-@@ -944,16 +965,13 @@ void __dynamic_dev_dbg(struct _ddebug *descriptor,
- 	vaf.fmt = fmt;
- 	vaf.va = &args;
- 
--	if (!dev) {
-+	if (!dev)
- 		printk(KERN_DEBUG "(NULL device *): %pV", &vaf);
--	} else {
--		char buf[PREFIX_SIZE] = "";
--
--		dev_printk_emit(LOGLEVEL_DEBUG, dev, "%s%s %s: %pV",
--				dynamic_emit_prefix(descriptor, buf),
--				dev_driver_string(dev), dev_name(dev),
--				&vaf);
--	}
-+	else if (unlikely(descriptor->flags & _DPRINTK_FLAGS_INCL_ANY))
-+		__dynamic_dev_dbg_prefix(descriptor, dev, &vaf);
-+	else
-+		dev_printk_emit(LOGLEVEL_DEBUG, dev, "%s %s: %pV",
-+				dev_driver_string(dev), dev_name(dev), &vaf);
- 
- 	va_end(args);
- }
-@@ -961,6 +979,20 @@ EXPORT_SYMBOL(__dynamic_dev_dbg);
- 
- #ifdef CONFIG_NET
- 
-+static noinline void __dynamic_netdev_dbg_prefix(struct _ddebug *descriptor,
-+						 const struct net_device *dev,
-+						 struct va_format *vaf)
-+{
-+	char buf[PREFIX_SIZE];
-+
-+	dev_printk_emit(LOGLEVEL_DEBUG, dev->dev.parent,
-+			"%s%s %s %s%s: %pV",
-+			__dynamic_emit_prefix(descriptor, buf),
-+			dev_driver_string(dev->dev.parent),
-+			dev_name(dev->dev.parent),
-+			netdev_name(dev), netdev_reg_state(dev), vaf);
-+}
-+
- void __dynamic_netdev_dbg(struct _ddebug *descriptor,
- 			  const struct net_device *dev, const char *fmt, ...)
- {
-@@ -976,15 +1008,15 @@ void __dynamic_netdev_dbg(struct _ddebug *descriptor,
- 	vaf.va = &args;
- 
- 	if (dev && dev->dev.parent) {
--		char buf[PREFIX_SIZE] = "";
--
--		dev_printk_emit(LOGLEVEL_DEBUG, dev->dev.parent,
--				"%s%s %s %s%s: %pV",
--				dynamic_emit_prefix(descriptor, buf),
--				dev_driver_string(dev->dev.parent),
--				dev_name(dev->dev.parent),
--				netdev_name(dev), netdev_reg_state(dev),
--				&vaf);
-+		if (unlikely(descriptor->flags & _DPRINTK_FLAGS_INCL_ANY))
-+			__dynamic_netdev_dbg_prefix(descriptor, dev, &vaf);
-+		else
-+			dev_printk_emit(LOGLEVEL_DEBUG, dev->dev.parent,
-+					"%s %s %s%s: %pV",
-+					dev_driver_string(dev->dev.parent),
-+					dev_name(dev->dev.parent),
-+					netdev_name(dev),
-+					netdev_reg_state(dev), &vaf);
- 	} else if (dev) {
- 		printk(KERN_DEBUG "%s%s: %pV", netdev_name(dev),
- 		       netdev_reg_state(dev), &vaf);
-@@ -1000,6 +1032,20 @@ EXPORT_SYMBOL(__dynamic_netdev_dbg);
- 
- #if IS_ENABLED(CONFIG_INFINIBAND)
- 
-+static noinline void __dynamic_ibdev_dbg_prefix(struct _ddebug *descriptor,
-+						const struct ib_device *ibdev,
-+						struct va_format *vaf)
-+{
-+	char buf[PREFIX_SIZE];
-+
-+	dev_printk_emit(LOGLEVEL_DEBUG, ibdev->dev.parent,
-+			"%s%s %s %s: %pV",
-+			__dynamic_emit_prefix(descriptor, buf),
-+			dev_driver_string(ibdev->dev.parent),
-+			dev_name(ibdev->dev.parent),
-+			dev_name(&ibdev->dev), vaf);
-+}
-+
- void __dynamic_ibdev_dbg(struct _ddebug *descriptor,
- 			 const struct ib_device *ibdev, const char *fmt, ...)
- {
-@@ -1012,15 +1058,14 @@ void __dynamic_ibdev_dbg(struct _ddebug *descriptor,
- 	vaf.va = &args;
- 
- 	if (ibdev && ibdev->dev.parent) {
--		char buf[PREFIX_SIZE] = "";
--
--		dev_printk_emit(LOGLEVEL_DEBUG, ibdev->dev.parent,
--				"%s%s %s %s: %pV",
--				dynamic_emit_prefix(descriptor, buf),
--				dev_driver_string(ibdev->dev.parent),
--				dev_name(ibdev->dev.parent),
--				dev_name(&ibdev->dev),
--				&vaf);
-+		if (unlikely(descriptor->flags & _DPRINTK_FLAGS_INCL_ANY))
-+			__dynamic_ibdev_dbg_prefix(descriptor, ibdev, &vaf);
-+		else
-+			dev_printk_emit(LOGLEVEL_DEBUG, ibdev->dev.parent,
-+					"%s %s %s: %pV",
-+					dev_driver_string(ibdev->dev.parent),
-+					dev_name(ibdev->dev.parent),
-+					dev_name(&ibdev->dev), &vaf);
- 	} else if (ibdev) {
- 		printk(KERN_DEBUG "%s: %pV", dev_name(&ibdev->dev), &vaf);
- 	} else {
-
--- 
-2.56.1
-
+Best regards,
+Peter
 
