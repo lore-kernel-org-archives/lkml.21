@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383721;
-	b=b6zWOMFsxns+TAU79kzC1ZgekfYcNjzKVzTG8jBTB/kYqdV57xI7CDdx7uD7R6QHD3W1
-	 x2hHtkK/ueYr5H8rnN+DY4K1KE/ltQfrseTjAjfv0F9uGIfDPIUnlWioGq7AhjeYFQJEO
-	 C7bI8Ht0OswNGxeIIhqy+RTtL85XqcAuXnTc7N1+ZIr0sZKTQUdPMNvbhAxO1EYo6lGoN
-	 W4R/2X79Xu3qDnyw2LKgmyvuF1yDa84tlcDxOBY4lsmJwRdzFjKq5RlS4mEJZTILtAwag
-	 QV4QC0FsTYqQm88IA/uEOKINlO7v7h7hdORBJpvF0isX2mR7qI0aPk29LeAULC/BQhQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383721;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798384093;
+	b=vVb36Zk/+6Mkmd7WsXGrsMAk8ZU0OVnSKQuuPcON9LG1MTzjMOFOxWcy3pWFFUriD/cd
+	 mY7yZHaRAn4byft4Wrn0SIImJ4n6N9Ha6vshM2ZWgmwKeZPh+p5EgHmGDEXm9EjwWhI70
+	 4CY0z32doSnDACvQ4JWlqZ08hUByVkHXsJ3A90JaKHo5TzzKrKNKBk2//HAu/HxBWsmCm
+	 RGnJRtC6CUulEjCkFiCtWM9smnfppXLdCMimmNnYWm2HqQJMnz2kGEa4vT6bjtDWmQ/Fz
+	 fHR59Un0Uscu5Dl0o1M4tQBhPfy54pjgk8l5VTz8HqV+ZHZckNTO+XlMIgBic07QKyg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798384093;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=q1frwHHh36Oxzhhc1ocsCV9ct4RAAuGYUKWJPzg7PjI=;
-	b=rYQfXRdb7yNFjVmxpDr5iSRCXpQ2AVmKeP9qPwFVDmWWslQSsbFieNvFxVQhxOg2qG8U
-	 2n/QJIQ81tnfQAvbMVEbG6V3umtVxiFCapMNbpwidOaQLfJxRHMcLc7CsGk/jv+6PMUsh
-	 ZObhNuj+Dw7Mu2UvZRy0F1u5SvhCBCbZG3616vMn5E9rklVbAuRfWiZ3CNLDcdc09axjT
-	 u88TVVW2+lQSw4VXBeDDygyjpicrFtAQhNTm9PW0Ld3Fhs2neidbd8umy6Q3TG6UshPit
-	 kWVRFH1wqCaUNZirX5E/Ru5BHLuvEZiLDXDcLyRuSDbOhK+3UvA5T58vSFx6/B3oIAw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=d9RlYA84oTUZoT6vOLJVdejYSFWlYg9ql/sERHb8sas=;
+	b=M0PSotdFKB4Yde4IEZVH3JLvW++b3q7dqa2lX990tVBrpM5OGSCmeZlGoiLqzNgSl9YP
+	 P3/7hEkJt8p/r64MQ3E5AlMGAjqRC3WCono7KMmN2zGtdn6BdNULZwDVI9T7jRj4+IRNa
+	 CEmitDo1TupF+FYCwE2v9FlRJOHx+O/YWC2+VcVYzdNX9KUauKmm42sg8EEURZJuqng4Y
+	 9wEqp4svvgBMkEKY/by3e3/OSLH4bZVTB5Zaf6R/JBEES62qrSP3g3t708EyDTmZuuTGO
+	 Srq7vtPguHVKwtAPV5zOSQc7YyJL0ii+AOqz8emburusWcZeI8rMK6O5lEeD8wGHPmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=obHvL0Cp;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hSab12r2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C43606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:02:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1C43606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8075D606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:08:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8075D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=obHvL0Cp
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f76f7542edso32690305ad.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:02:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hSab12r2
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b92245c36dso33210647b3.3
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:08:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798384092; cv=none;
+        d=google.com; s=arc-20260327;
+        b=i1NtCdZxkwdNygFpzpCxdGNHMDAQPyNG13/sS5vvc3xybnxXmEYtEHw7DRBUntOWhQ
+         UzQOHfVtTE/MsrP45dLe/QrzO1a3eXmvGJPAN7LoQcoqm4CpWLUZRqMXHPPMUgDWnw+l
+         H8PiiudlAE3yFW2rLLyNaypxSAWO8n6sIH+ycUTmJm0qmkcuM6cAACRziyg+tKyNcho8
+         0Mo3jRoZw8xAgx+hjk9r5D0OtizsFQlAC8KG4BFBgba89mHMSRUXjQKLNrn35X0FYnrk
+         OdwSGg8bAnzo5mTWUuNX0wO6EK0mj1t9QDf0WskMLhcOSjgR9h8HirvmImq//XxHIIL7
+         k5tw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=d9RlYA84oTUZoT6vOLJVdejYSFWlYg9ql/sERHb8sas=;
+        fh=d+YsqrbME2fFVoYjhxnC1mvr2wlB6wVR2Ny7/L17Aq4=;
+        b=mvrCnkScV8hbZqd5321sq9MpWY/EHoknkEzg2S/ZJxoqbj8ola4NoTOKQhI9j0BpRi
+         /GMCHFUYfcrfj0W7AAwCNbIvaBWb1bk8/jqhS9b42rP6gL7qnpcS6NpcEyEooh4hVPS+
+         eeeCW23wOZU0Q6gujZ7kk+28XwcUksllAb7BO4gVj3QeP+63hW50kXkbtlSXxQmbflOB
+         YinYQxOVsrAuwiu3B6CjdYwcoF0WdE6slfUvunQ6fRytygXvx4GfjfeG+ezIqhXaGmkC
+         fkMtqJxIPR8FKUwBoRfIPQMRH4tUXmRSOLmDLiKxGYCuGEXBlWpSkbwAEBrIJojyBLeE
+         rZ5w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798383720; x=1798988520; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q1frwHHh36Oxzhhc1ocsCV9ct4RAAuGYUKWJPzg7PjI=;
-        b=obHvL0CpXaDwcJjUNO36pLss45iMeXoVMF9fmRm+QFlFS6QSTm5qDwiRQctwmuQkYn
-         cIbz1PexaTU/P9RBakIg60bDqTpk/+Az0PO1BOPXY8PXBXwNNMXpo9FiGc8+PNHHjGkC
-         oh7FCJKjLprUkbq5AVlbY6nrtQvCqHLw7DGL97qvc4+3mImjK01ZwQLNqwNC9zIuCzSR
-         uj5TLtFNrpxkJsq6rt2MwfQp60L/nu3ZnK3dW+DQOrWz9K0o7m6qWTD0Gay6BhTuL5hb
-         7SwvsnOg1VEx0bYsCFPOEU9iPQ2NlWekBREFrKzTqtkweIbANscFfc/F0I1TTej1DO3k
-         wBMg==
+        d=gmail.com; s=20260707; t=1798384092; x=1798988892; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=d9RlYA84oTUZoT6vOLJVdejYSFWlYg9ql/sERHb8sas=;
+        b=hSab12r2rVQszC9I2K40X3NO2hIIcwBaIW00aH8Wi8uWdUCxM+dv6kVXSTt2fWPFwq
+         C9x2Emv4/hI2NkdR+yCPsxEj+ELr3/GqrLAXORVURoZT+Q9lWIG69IAi8PwPFLEeIo2Q
+         UQrLUgoaug79U5VsW8PwaJLsWRCxhgXBWCDisJOOxVH81eORgWLKWH3jgrx8p3tUfkma
+         QAgcRt9qaE2prqbW6EjRWvUuRvnU2cqhjMjggf6Wc6GS8UsHjYbPEKuqHpCy9bx5SDwo
+         fwm6ituwmAE4gZ4xNyaOzsAMHvS6ZAb27+/bXufd8DCEolOivD/K35mRB48G6nhIAyto
+         P5DA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798383720; x=1798988520;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q1frwHHh36Oxzhhc1ocsCV9ct4RAAuGYUKWJPzg7PjI=;
-        b=Em9R0A7SApZqYSvAfUVGbEnBV3QLLA6K72C4Bt7OAhK6Mk/jbOVeX6+cp/JLfVzpXY
-         zMKQ825UanPT9qnW7XFoDophP5Honeiukzhce9+ISVUhbG93T0QC5H8T61aZFcV/Eumd
-         o1tjoAJ8tEG5hf2QZKUr85Tzn2uVxsOHisCmLgsxyNUIsNU5jdM2jhtUHHclfcJ7dxLR
-         74MUCr+1oFJJdpz+HRo4Sgv5qGngaOlVti1FVmf5Nk2v0dO6ODtl6HTKteEtxmNjum/h
-         zKyWb0iUp4QU5UmkmLG0kSNZwl+DWxdNS0VtTT/PE4St+Izxl8SL86oFt+9NN7jYdWy/
-         1K9Q==
-X-Forwarded-Encrypted: i=1; AL+hErGAdQMkAQgHek5E/KOKUC0989wcFiwfNc77QSE3O1YY6v+r9Vtg3ghb//rtX3PDWEePC3tJVoeUPphU5zU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJXB/wIcfwhGCXOvHCsGtvx6Aqkjoka9uzANudYmq5XRZJU4+C
-	QwWG8mknFh/9+eMoYhR/ESrwD+JMBAORpw0uCZ6KI2ITVQonw2BbOPhm
-X-Gm-Gg: AZFdTZd8+/7uEe4XLKifDNDeYeOFw3nTffjbO7Jwgb5Um+xIorncNduOxtf2J3DR1W+
-	hLV2otpO5xxHgmO4n6lzIeu9N4KRn09l9Oi/p5OcUQYk/CPc0UFVEUU1GMf2SNmXoEKEQHSupB2
-	KKOoLvkbdwjioLfA0X/oVlP1B2pHLI0WtBJytCVqkXw6lgaeL0fGV1fFoRYx4elyofGAfi21sdq
-	rKRfF7xDSfipVHCpM1XGtUqzDSPBMLkmT00RZerlSV8NZbj24c0El27OdSviXYPkI7rFz7cLU95
-	vXi0dXDs8B5Ezjm3CP0NHObbZBDdTnPWl96sVuDvK98QtBS3yr/Ivk2eizM+4nVBpUX/mLpwspr
-	uf28H0zK7RASHvpjoFc35Tb8YHMMCiF27MNJAYXk/z6QWzSgeb2ybsGiHgRSSOhizrOHxZ5uEUD
-	TcMN5gELaXhUpBbEZX9cwv/CnKGgXVHpm2tTzVaT4eLJ0XD15xGKyfwAqDiWg9OOtg4xR252tCk
-	Ya08LZHFJIv5z2h7d8s5yDZAyjkJLTjEkKFDQbDSjBtaioClC5CrO9zDQX6ygU1ePgiZiuAHqzC
-	yBPv5enBNBoqrdiwlqv6ub8m5CY2mm+E9Ca2Z809rPXaJQ==
-X-Received: by 2002:a17:903:19e5:b0:2f7:273a:1420 with SMTP id d9443c01a7336-2f772382427mr158774975ad.51.1798383720112;
-        Sun, 27 Dec 2026 07:02:00 -0800 (PST)
-Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad179sm164838415ad.67.2026.12.27.07.01.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 07:01:59 -0800 (PST)
-From: Cong Nguyen <congnt264@gmail.com>
-To: Shuai Xue <xueshuai@linux.alibaba.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: Hongbo Yao <yaohongbo@linux.alibaba.com>,
-	Neng Chen <nengchen@linux.alibaba.com>,
-	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] perf: alibaba_uncore_drw: Fix shared IRQ use-after-free on error and remove
-Date: Sun, 27 Dec 2026 22:01:51 +0700
-Message-Id: <20261227150151.783506-1-congnt264@gmail.com>
-X-Mailer: git-send-email 2.25.1
+        d=1e100.net; s=20260707; t=1798384092; x=1798988892;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d9RlYA84oTUZoT6vOLJVdejYSFWlYg9ql/sERHb8sas=;
+        b=Dsi7X7UxMV08bN1905S1bLmQnncoxM2BjGzukppQuIMQBFxyZUCQNS6gKlNoGfSazl
+         z+xwyqYTgdU7APgLaZEPvVIrKnCsDO0cwthZaXQguZ6ALaWkLfwodo6vSf2zgd1SoQB1
+         t4qzhcs5Ct0tyLiTVYaohULHcadFlzVZI6I1CPRMcI+pvykYdDxKSXmL2vajNhBr5P4M
+         2FNynTFfx4jVaH8tP3i+f85+6Ehrw5nCSIvKe2PMiXyF2vBHWfSfqmoTwMZrHeKAGRBE
+         eWSe7IhQUsrEaLEe6KQUCk+lpP0NKkkwPDgVQRZkeUoD965YsQTnuW2Yd8h6fdf60gtf
+         Mo8g==
+X-Forwarded-Encrypted: i=1; AL+hErHAHh09cevGoM+jELy3Y9PV2c1pIo/ZJCx0F3WGDLteFkeE/RwYto4x7LaAO7tLH9O6FWoopm2E4WVw0rM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJzYz+CLu0KCX3l5Zn72a5cPefnLOGTWQ9ORzJPY5NiGKOQeH8
+	APVHKtinD/PNzBGJi7OFx0kkCR0Omate9AsbJ843WEkxvEdXO3jctAvO6CLruJaTN7gAOXKjMpV
+	nhtd4sNHjtmHtB6m20SjRbFR+gQ2D9Wo=
+X-Gm-Gg: AZFdTZeW9HIJT5hXGkY9ahhfZJNGsreB4sGEW8XPDTwel+bFnvcxutVgfkWnYpwdzhq
+	qShOMVV/haYjMWIjLLEDRY+C+RnqOSnsjjIh7D8tXN5RPa1F17CJ20BY414cWFYgorKQwERpwQ8
+	g7oCzgOBD0QUJ8D1pE9ael3q/6HUpVtE8Dook6+ru5fzLRU6hLyK6W70dD4yfvbhhRBk0M2HpNY
+	5XdFv4zg2uDUgPULwM1Seu8oquo2Eo6Uc7cP0p2P9l+LIYcVNL6Y4GUlzscZR3prEct9+d4QXQ+
+	xtzNkbsSi8zVXytPgJM+93nHZL9Lcw2MxtVcUVvDV3/6NMzxIdOTXcTtNL7iy2pDFTZ3d52TueV
+	wHmzULW5qSPhCJQm3ZmQHleWdA4+xo9a1fTFAHxyz85yesnotKSXsNLERb7PR
+X-Received: by 2002:a05:690c:e147:20b0:8b9:318f:b0aa with SMTP id
+ 00721157ae682-8b9318fb84amr26863627b3.46.1798384092365; Sun, 27 Dec 2026
+ 07:08:12 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,125 +104,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261227082229.4072512-1-congnt264@gmail.com> <179835988453.3287.15715701097308518776@kernel.org>
+In-Reply-To: <179835988453.3287.15715701097308518776@kernel.org>
+From: =?UTF-8?B?Tmd1eeG7hW4gQ8O0bmc=?= <congnt264@gmail.com>
+Date: Sun, 27 Dec 2026 22:08:00 +0700
+X-Gm-Features: Aa3M54rmGqclefxYYccVQZOr99kEAbzOW9fYdspWVgMpCp1K_gJ8Cg4ZU43Rkgo
+Message-ID: <CAJpJ=GsYH=6qY9W4AJm6fzZ4FQq_VbBreC+ScStP=qQF1DWgOQ@mail.gmail.com>
+Subject: Re: [PATCH net 1/2] nfc: nci: validate payload length in core
+ response handlers
+To: netdev-bot+sinfo@kernel.org
+Cc: David Heidelberg <david@ixit.cz>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, oe-linux-nfc@lists.linux.dev, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-__ali_drw_pmu_init_irq() allocates a reference-counted struct
-ali_drw_pmu_irq shared across PMU instances, but registers the shared
-interrupt with devm_request_irq() tied to the first platform device and
-never calls free_irq() before kfree(irq):
+On Sun, Dec 27, 2026 at 3:24=E2=80=AFPM <netdev-bot+sinfo@kernel.org> wrote=
+:
+>
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> --
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
+Hi,
 
-- If irq_set_affinity_hint() or cpuhp_state_add_instance_nocalls() fails,
-  the error path jumps to out_free and frees irq while the shared IRQ
-  handler is still registered (and leaves the affinity hint set on cpuhp
-  failure).
-- On device removal, ali_drw_pmu_uninit_irq() calls kfree(irq) before
-  devres releases the IRQ, leaving ali_drw_pmu_isr() with a dangling
-  dev_id pointer. If multiple PMUs share the same IRQ, unbinding the
-  first device also frees the IRQ while remaining PMUs still rely on it,
-  and list_del_rcu() is not followed by synchronize_rcu() before the
-  PMU is torn down.
-- irq->irq_num is assigned after cpuhp_state_add_instance_nocalls(),
-  exposing a zero irq_num if ali_drw_pmu_offline_cpu() runs concurrently,
-  and ali_drw_pmu_uninit_irq() clears the affinity hint before removing
-  the cpuhp instance.
+Both issues were found by manual/LLM-assisted code inspection of
+net/nfc/nci/rsp.c.
 
-Switch to explicit request_irq()/free_irq() tied to irq->refcount using
-the static driver name, initialize irq->irq_num before requesting the
-IRQ, unwind the affinity hint and IRQ on init error paths, remove the
-cpuhp instance before clearing the affinity hint and freeing the IRQ on
-teardown, and call synchronize_rcu() after list_del_rcu() when other
-PMUs still hold a reference.
+- Patch 1/2 was reproduced at runtime in QEMU with CONFIG_KMSAN=3Dy and
+  CONFIG_NFC_VIRTUAL_NCI=3Dy by sending a truncated 2-byte CORE_RESET_RSP
+  (40 00 02 00 10) over /dev/virtual_nci with dynamic debug enabled on
+  net/nfc/nci/rsp.c:
 
-Fixes: cf7b61073e45 ("drivers/perf: add DDR Sub-System Driveway PMU driver for Yitian 710 SoC")
-Signed-off-by: Cong Nguyen <congnt264@gmail.com>
----
- drivers/perf/alibaba_uncore_drw_pmu.c | 23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+  BUG: KMSAN: uninit-value in nci_rsp_packet+0x3d90/0x3ec0
+   nci_rsp_packet+0x3d90/0x3ec0
+   nci_rx_work+0x21f/0x540
+   process_scheduled_works+0x8c8/0x13a0
+   worker_thread+0xb92/0x10b0
+   kthread+0x318/0x450
+   ret_from_fork+0x19d/0x480
+   ret_from_fork_asm+0x11/0x20
 
-diff --git a/drivers/perf/alibaba_uncore_drw_pmu.c b/drivers/perf/alibaba_uncore_drw_pmu.c
-index fc934bccf4a6..0a41646c928e 100644
---- a/drivers/perf/alibaba_uncore_drw_pmu.c
-+++ b/drivers/perf/alibaba_uncore_drw_pmu.c
-@@ -419,8 +419,7 @@ static irqreturn_t ali_drw_pmu_isr(int irq_num, void *data)
- 	return ret;
- }
- 
--static struct ali_drw_pmu_irq *__ali_drw_pmu_init_irq(struct platform_device
--						      *pdev, int irq_num)
-+static struct ali_drw_pmu_irq *__ali_drw_pmu_init_irq(int irq_num)
- {
- 	int ret;
- 	struct ali_drw_pmu_irq *irq;
-@@ -439,6 +438,7 @@ static struct ali_drw_pmu_irq *__ali_drw_pmu_init_irq(struct platform_device
- 
- 	/* Pick one CPU to be the preferred one to use */
- 	irq->cpu = smp_processor_id();
-+	irq->irq_num = irq_num;
- 	refcount_set(&irq->refcount, 1);
- 
- 	/*
-@@ -447,25 +447,28 @@ static struct ali_drw_pmu_irq *__ali_drw_pmu_init_irq(struct platform_device
- 	 * successfully, add IRQF_SHARED flag. Howerer, PMU interrupt should not
- 	 * share with other component.
- 	 */
--	ret = devm_request_irq(&pdev->dev, irq_num, ali_drw_pmu_isr,
--			       IRQF_SHARED, dev_name(&pdev->dev), irq);
-+	ret = request_irq(irq_num, ali_drw_pmu_isr, IRQF_SHARED,
-+			  ALI_DRW_DRVNAME, irq);
- 	if (ret < 0)
- 		goto out_free;
- 
- 	ret = irq_set_affinity_hint(irq_num, cpumask_of(irq->cpu));
- 	if (ret)
--		goto out_free;
-+		goto out_free_irq;
- 
- 	ret = cpuhp_state_add_instance_nocalls(ali_drw_cpuhp_state_num,
- 					     &irq->node);
- 	if (ret)
--		goto out_free;
-+		goto out_clear_affinity;
- 
--	irq->irq_num = irq_num;
- 	list_add(&irq->irqs_node, &ali_drw_pmu_irqs);
- 
- 	return irq;
- 
-+out_clear_affinity:
-+	WARN_ON(irq_set_affinity_hint(irq_num, NULL));
-+out_free_irq:
-+	free_irq(irq_num, irq);
- out_free:
- 	kfree(irq);
- 	return ERR_PTR(ret);
-@@ -483,7 +486,7 @@ static int ali_drw_pmu_init_irq(struct ali_drw_pmu *drw_pmu,
- 		return irq_num;
- 
- 	mutex_lock(&ali_drw_pmu_irqs_lock);
--	irq = __ali_drw_pmu_init_irq(pdev, irq_num);
-+	irq = __ali_drw_pmu_init_irq(irq_num);
- 	mutex_unlock(&ali_drw_pmu_irqs_lock);
- 
- 	if (IS_ERR(irq))
-@@ -507,15 +510,17 @@ static void ali_drw_pmu_uninit_irq(struct ali_drw_pmu *drw_pmu)
- 
- 	if (!refcount_dec_and_test(&irq->refcount)) {
- 		mutex_unlock(&ali_drw_pmu_irqs_lock);
-+		synchronize_rcu();
- 		return;
- 	}
- 
- 	list_del(&irq->irqs_node);
- 	mutex_unlock(&ali_drw_pmu_irqs_lock);
- 
--	WARN_ON(irq_set_affinity_hint(irq->irq_num, NULL));
- 	cpuhp_state_remove_instance_nocalls(ali_drw_cpuhp_state_num,
- 					    &irq->node);
-+	WARN_ON(irq_set_affinity_hint(irq->irq_num, NULL));
-+	free_irq(irq->irq_num, irq);
- 	kfree(irq);
- }
- 
--- 
-2.25.1
+  Uninit was created at:
+   kmem_cache_alloc_node_noprof+0x403/0x830
+   kmalloc_reserve+0x1af/0x340
+   __alloc_skb+0x445/0xb40
+   virtual_ncidev_write+0x65/0x210
+   vfs_write+0x2ee/0x8f0
 
+  With Patch 1/2 applied, NFC_CMD_DEV_UP fails cleanly with -EPROTO and
+  no KMSAN report is produced.
+
+- Patch 2/2 was found by code inspection and compile-tested (W=3D1); it
+  was not triggered at runtime.
+
+Thanks,
+Cong
