@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798376496;
-	b=CQdl6gVTUGiE1HrVCrABNWBaox0Vn4TEqdqyVpaaEOWmbFKOiaT3MP5IEfaP7kyzWEqD
-	 lcyKoZZ4jZ2gvTmT8qnWdh8JhHz+4Qe/ZF8+5+dnpBKJRVlau75tP7V6UQEkoO4W3dMsa
-	 PCHKPT1aZwQqxDKrDhZfjXhCjgVQXGb7qnof1sGcksn6kB05ISnHxZTLa9xraMJF9MQ+B
-	 Oq/kdVmKSk0ChHc9vb6eG1QkRgZLI/zVSttpPyqkvKQ3yp4VvAtP7RFuu01zsUXnSmn4v
-	 tr3okKtrzfZoCq6RcMCrJpGpHKkPpZQTz+mnTYQSO2I7qy94U8GopSUXUOVl7c+SAmA==
+	t=1798376501;
+	b=vfhHnlDQmWjMlY3uko2sA11rwXdnSFWms4Mb3Bhw/EY0UoDhsYQA1FJfXRH+N+Nh7V+j
+	 EOVL6CIv80imtR0xQ9sVHu61BCrkFWkoHFr99FBKzsQLE1SY9oe2oe67d+r07+pasfqLK
+	 Vib8izL4V/fvM901KVeLlSgDzY785sfGNWH6WdtsLngwoC/488NhovIA6R6xb9XRCEmdl
+	 TDYuulNfZ5mlKRAi5rWyCLUXgRq1yGcGWYO5NzCd3iJRnyycJNycjTRZ6E5mGhB337jq2
+	 5nkm2xLSVMex9RlW73wrT7//V0HD/KADJ94SC6gmgh3dZZ2HnPLKZ1V/s6SwhlkPH0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798376496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798376501;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=JiR8Y0AwMV/PvKw8HPxVn/6R2AFHPam35r3zd3s69Ek=;
-	b=zKJYJFR1Sr9IbyopmnMeQLc12xHXaDx2T7Y3vG3DoSIdiyb5MCBHj+afUvXBNAkSgQUq
-	 sI8MOgyGYI/gLLqkE5mmHyHFXEgUJa5DjE5yG76LugN1CtDLphh6hJ7sZGje7wrLSqVVD
-	 pvkoHKfNDFZQdIPfuKkO5MriKxrOAxKQdkVtcVCDRflesNRts9ihMtflXaxqqzeOETBoO
-	 YV2lgnePx9SyGstbPWpxuCPHTLa4UasOA7LDsPQkCeuBXVg+r0zAtwWhIzoJUI+cI6M6n
-	 tEay12O3THY6743fehs0reCxT9gZapQhBQlO7sqybpFO7yYVp9jd7UJzMT4MZ/cYu1g==
+	bh=h77LrqQUGIJZkQv1cx/M2hoH3r1QRNKd2zR3I9rxT4E=;
+	b=MAofjHMYrAPeoPU5e6j5CrixN7z0zfbIyow4ngeyxvxMuobradafiljGnKHffEbYoUFg
+	 TexuWNmuxnJ4afOq/dfvAOGcbYxNE1m+c/m0KMjfwJOBylMOMY4C7BK/jD6VJIEml6SMn
+	 FLS6HM6XTGHJzRrn4fyXzg1HWzQB6bIRm9y7K9V4/H1qNqPJGEfFclAfLPWj53bORYDD7
+	 q84PhCkuUmQlKre+4BXzG02gPRpx2nrjmfLeL+pAGWGZT+PNJVYYBKLeZJVz4JjGe8xJ3
+	 OgQOtRRWPwskTmU55up6Rdi/wUAMM59do0MWhFiCaFNpiwYGA+ujJZfGN6QViYp5jWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HfbKISdb;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RenUh3Q1;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A36606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:01:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39A36606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B5FA606A321
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:01:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B5FA606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HfbKISdb
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so31662955e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 05:01:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RenUh3Q1
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4efdb556955so2407986f8f.3
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 05:01:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798376493; x=1798981293; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798376499; x=1798981299; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JiR8Y0AwMV/PvKw8HPxVn/6R2AFHPam35r3zd3s69Ek=;
-        b=HfbKISdbGAyBY/P98sj6dOoyIs31CH45AG8cFmQtkI8AWdRtPDFl7P8Ln5CcN2+JWU
-         P0WSD+4wXsBznkQjBT/TsOcybq4yHujEOjmd84G8OkH9I5FPXVkYORLK3uo13aoWVWd/
-         NRr3YUJM+Y2u9LUFU4VW6nuaUraBrxsFfUSX68i+i4l7wtp7I6L/Re1KjeOdS0bxYQLj
-         pbUivRguIzhGWxhAUOEZX8wdV66CikOPfU3vzVZJA+8KDmYQyhE6FV4YE1QHiX5pfWi9
-         pRND1ecfLKBH5BRA8FZ8LytPKwFWpLAQD6dQWDdyIqU8mEUlFD3zZ+J7wCjsuVfsN/1O
-         ZHUA==
+        bh=h77LrqQUGIJZkQv1cx/M2hoH3r1QRNKd2zR3I9rxT4E=;
+        b=RenUh3Q1+XBv6rjdqTLdClfSXbVhSFAwbUh/sZk1fN/D9ucvcVmlv1AfNkKrzPGQjB
+         MiVkLXDBKwoGZJnh/JAv0qXwcOIYFTVArsl8OvwdRrLqCah3RCYK2or6bW1BA/yem2Bz
+         +sT4QCigiItWUTYQCbUwvsVD6mT9mRUJXVXRI8KeV8F5FUsVvfUW/YCjJsttp1v8Sh0J
+         1yfluqv1bMsD3EfGd0ddlmoC1OwhoTP5G6vlZbd03l7hK1ga5ebXHFZjB6yVEARjjJZe
+         xBUlCV0wIzcrH8STkEng0biivuB7xztDD0htSKEZagLg46J9DvJbNXt4iBG5AWt+Micf
+         vDRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798376493; x=1798981293;
+        d=1e100.net; s=20260707; t=1798376499; x=1798981299;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JiR8Y0AwMV/PvKw8HPxVn/6R2AFHPam35r3zd3s69Ek=;
-        b=qiyhpyMmxVx+PsmMFWeU63sz0vv1qQYceNMLrjUMXEi27qMxcxrL/hCt63VlAmY9lm
-         GC4L7Xeb2oM2dulIYxZsTABbcDMskGYVNUfaqzlyXGvwvZ19JphPq38gJOK0AgxNBoBq
-         wAewYHeyBSl9yVFJX1+iXeRWs5TkC0G9YjJVNYisA+tMKzVfem3sxszNGI0v6Vwvl53O
-         N7eAUlVhyEhf8BjDTmwMyMT8EbB6cNx8bJNZX8mAsBCvSfe/5JU4Y31PgZx5DpXxKQxn
-         xRceSZeYVp6XLvm+V4sdSN+Oz4ZVREY5VNkGERQ5ih45YjPci2bl0TxVxkGI3sjkow2k
-         /9ow==
-X-Forwarded-Encrypted: i=1; AL+hErEBb7Cb/KoSUjxuB70U8r8Z+morBF1sw6KalTHwQI24PppQHMF5SeAPbSxqDbWQP8dk5EwgX3faptw5cvI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+t7fSyp0a1rrBLYNI+9ZyC7r78rx/Y6+JZlm8M6e/lroKwxRY
-	PoO7ZxxSto4kAO4/j+8/V1lX0WXn2POA7cgR629tbQiMRULal3qO/ezv
-X-Gm-Gg: AZFdTZfbkVhN17is9aBMqZ+teyXfD3Za5EMgDrmz65hLEQvJE+CGAnDEsu5xd362FJf
-	QmEnmleLaGcih6+/YS+9S9PLBhX8TchI6f3SF2j7BXWhjwv2fVPkt5h28ZxIwcxs7VaggUX2amf
-	lZb46JGrAV3Is5yY9HnJaqjqE9VAmQlH/Q1HxoUbIGIDoUmVg+HPQr0fjT+XeKjUfARv4V+f+lU
-	aFdH1U6x67An965SCDBL0aKdBxaIihLKTB3Fik6G7Z4PmG+6ZghEc4dhJWcUzaXCSoCT3dqjAOF
-	SMs4VYz5OhG9okI2WDVZIRAG3FzFjWU0y/WWr4n+ol9Oe5S3KXHj+xujGLAeJnTalVxjCG8kpXC
-	1QMAI3POyZs8uvJDbfIrhl+W8Ig37cB8QSlFUdnXTnRcq117UrZIf5tWXVrPyE6WkPtEt1zF49P
-	OJwcrQDMW7V6kVu2NVZ68HU25/8k0ijj32kNwdVCbgOZkREnNTlBh49j1AzpAeyiCEglRTh0kLR
-	iiDlH7Aih794+JPxy8XeR+xou4MjHPkOFqzMpnzvoHPP24uDn+0A8Hbbv4FV/559+jmKRgF7bMZ
-	whQH8RZu9Vni3GCqD1+jKdLJLL7kEjFivpm8RvFQucWYq76bU7/mY9gQBwHCHWMiXeEyueeBnAr
-	u36IRwg0VVOLRVZ2xgKZ4ZWn7jM9fT/ZlYNbVKCcG+J4L9rVuSkWaHOS6y3rtzwBK4uSPA2Tfz1
-	cUhcXkuwYzYNeeD3BFu3fePpvCy7NJVAExojeYUTo8xLVg7y7TVpe0BSg0FZzaGdeMzvk4/zTJL
-	a/LwsgzOWC6gWVHMaf8NQc=
-X-Received: by 2002:a05:600c:4705:b0:4bd:b317:22e4 with SMTP id 5b1f17b1804b1-4bdcf85c81amr290470685e9.4.1798376493515;
-        Sun, 27 Dec 2026 05:01:33 -0800 (PST)
+        bh=h77LrqQUGIJZkQv1cx/M2hoH3r1QRNKd2zR3I9rxT4E=;
+        b=2ezib1k/Vl7JtpDkga+BARhM21PFo/D0rc+7YRHjmn8deEhQmskmENsdFKjyC9LTyJ
+         x/DoppSr0t2oRu38o5c6oSVPvAu5QBcsGwXUAcvbUZawOWQGQIS9djF2YWfF7CIdYjtj
+         40b+pcmus9Qd9BFbnpTjddZHU3IUL9wVcDLIJBRINKm1MWmyh4z0xE9T5sTnVlraNSCS
+         rl6XB1R7YCwLRbO1K6cWgI0nDTlbXTtt0gYwMOGKE0nCDCmcC045IbrLphEbSrzyXCTI
+         1F8X8ySka1G23+NkZScOmv3tqzPlbNHI6ZL/AJT1SwFhpyDoFGij3kLmPvj4aRN+GpKd
+         0HMQ==
+X-Forwarded-Encrypted: i=1; AL+hErGSm/iU4a8b/xGrESJzQweAjhGGIdH9Fl+NCUI+dRnhTZXdQLL1xgnyY5omVW3TnkfsPezgBCIQB3TmRKI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEC4Sxilr+Z+7pZ3CDb3ZI2zIB2zs31kXERi7ihiCFiyaJJkSAW
+	RGY+J4XmAG/GvYLpAfywZG4u15pN1Al2fs1nQEDpvPficC9KmyH+8oCR
+X-Gm-Gg: AZFdTZfyJ7wf5nwjA8G2Uv9RC/K4odn2BdTk4JnjoAKraLlEJweSzag0pGmK59BPcW3
+	D59tMia/7G4jeGdSgHgUSFNK2HDDy4XctyxVQz5SFAeSRRl/xqUJP/AcnUusGRQ+frwa1Tl4YH+
+	HaBSwZjlP8J1poWePwGD0k8C2ulCkZXOp30f7NgxKU+6ITQ2GLu9+XjUbXrl3m4iRci5jUh0Nh4
+	hWnZa1KcxHH5l1sadCKpT67XChy3n8sfg0PcVv4XyK1msivuqd2+SUDvcAaCBGxtIu8wufKa2G4
+	yQ0zx0i2gfQxhIb8B7tNsPdTRa7nOwlW/dbnCHTlcEH3YRJwWZWUcOrDEAvkgeKFDGtJRTo47T1
+	iZ6+vIOG04Qy+it5o1TY+4GyXjyzmEWxpnKyo9fiHEZyWmbsl/z2IvQPfCWg4dNvnAYmhoD387S
+	zMoEoYAz8eexwV080WJS7+hjSa7cWry/VjTsKOfDmAP0bWevdxLzYnxjRA2CV/3fJrsJOYwMjmV
+	O8KIWrpVtD/flebgfEWHIt2r2Pzcu8JWy5dzPSKyiHvUhHoeu4syP+m+DTSV8DPfIcULMOwIVKD
+	fEpGgTzq7dirHrn3/M4PW0WeQqnPhWzDUNo/MqiochIpujqkpBaBW9Xt9Sgx402twuaDQsmT77l
+	5Brlda4rVTbYGRcSIRI791TfOkSrp6lDZ0ir7rtFVTsrTCG9ZMZrJzOL26TbcroC94FWCapLMWM
+	3ZtCgW/dYBDdB4ag/4pDQHe48MuDq7Z77Q3Ptr4OsKmZjrGI+DI0CWT0+EH6xDYLDhQBjoj74Od
+	Y35bVSX1wYsnDxmX5d6QE0=
+X-Received: by 2002:a5d:6608:0:b0:4e8:f317:f845 with SMTP id ffacd0b85a97d-4f00dc04037mr22419821f8f.23.1798376499385;
+        Sun, 27 Dec 2026 05:01:39 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-a031-d5f9-01fd-ca52.ipv6.o2.cz. [2a00:1028:8388:a84e:a031:d5f9:1fd:ca52])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm54622164f8f.17.2026.12.27.05.01.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d53sm55905933f8f.56.2026.12.27.05.01.38
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 05:01:33 -0800 (PST)
+        Sun, 27 Dec 2026 05:01:39 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Michael Ellerman <mpe@ellerman.id.au>,
@@ -87,16 +87,11 @@ Cc: Michael Ellerman <mpe@ellerman.id.au>,
 	Christophe Leroy <chleroy@kernel.org>,
 	Ritesh Harjani <ritesh.list@gmail.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
 	linuxppc-dev@lists.ozlabs.org,
-	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] powerpc/64e: Align .text to 4 KiB
-Date: Sun, 27 Dec 2026 14:01:32 +0100
-Message-ID: <20261227130132.31195-1-pepe.schlehofer@gmail.com>
+Subject: [PATCH] powerpc/64e: Update IVPR after moving the kernel
+Date: Sun, 27 Dec 2026 14:01:38 +0100
+Message-ID: <20261227130138.31242-1-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -109,71 +104,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The .balign 0x1000 directive in exceptions-64e.S gives its input .text
-section a 4 KiB alignment. On 64-bit Book3E, the linker script uses
-ALIGN(0) to place the output .text section right after the 256-byte
-.head.text.
+When a 64-bit Book3E kernel copies itself to physical address zero, IVPR
+of the boot CPU still points to the exception vectors in the original
+image, and the handlers run from there as well. This code misses all
+later patching and its memory can be reused, so the kernel can crash.
 
-The vectors themselves are correctly aligned, but LLD warns about the
-address of the output section:
+LOAD_REG_ADDR() used to read the final address of interrupt_base_book3e
+from the GOT. It now computes the address relative to r2. When
+init_core_book3e() runs right after relocate(), r2 still points to the
+TOC of the original image.
 
-  ld.lld: warning: address (0xc000000000000100) of section .text is not
-  a multiple of alignment (4096)
+Move the second call to init_core_book3e() to start_here_multiplatform,
+where relative_toc() has updated r2 for the final kernel location. Do
+this even with CONFIG_RELOCATABLE=n, since the kernel can still copy
+itself to address zero.
 
-With CONFIG_WERROR=y, this breaks the build. GNU ld lowers the alignment
-of the section instead and does not warn.
-
-Align .text to 4 KiB on 64-bit Book3E, leaving 3840 bytes of padding
-after .head.text. Update OPEN_TEXT_SECTION() in head_64.S to match, so
-that ABS_ADDR() computes the correct offsets during early boot.
-
-Reported-by: Nicholas Piggin <npiggin@gmail.com>
-Closes: https://github.com/ClangBuiltLinux/linux/issues/1867
+Fixes: 754f611774e4 ("powerpc/64: switch asm helpers from GOT to TOC relative addressing")
+Cc: stable@vger.kernel.org
 Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 ---
-Tested with LLD 23 and GNU ld 2.47 on 7.3.10 (corenet64_smp_defconfig
-with CONFIG_WERROR=y and CONFIG_FRAME_WARN=2048) and on 6.18.68 (the
-OpenWrt config for QorIQ boards, also with CONFIG_LD_HEAD_STUB_CATCH=y).
-All six kernels boot in QEMU (ppce500 with an e5500). The two 7.3.10
-kernels also boot when they are loaded at 64 MiB and have to copy
-themselves to 0. I did not test on real hardware.
+Found in QEMU (ppce500 with an e5500) with kernels loaded at 64 MiB. A
+relocatable 6.18.68 kernel (the OpenWrt config for QorIQ boards) crashes
+at its first access to user memory, because the page fault handler in
+the original image does not have its static branches patched. A 7.3.10
+kernel (corenet64_smp_defconfig) boots, but with one CPU it crashes when
+a program fills the memory. With this patch both work, also with two
+CPUs.
 
- arch/powerpc/kernel/head_64.S     | 2 +-
- arch/powerpc/kernel/vmlinux.lds.S | 7 +++++--
- 2 files changed, 6 insertions(+), 3 deletions(-)
+I also built relocatable kernels from the commit in Fixes and from its
+parent. The parent works, the commit does not boot, and it works again
+with the same change. I did not test on real hardware.
+
+ arch/powerpc/kernel/head_64.S | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/arch/powerpc/kernel/head_64.S b/arch/powerpc/kernel/head_64.S
-index a54f6f979..63e2eb224 100644
+index a54f6f979..af9c2c54e 100644
 --- a/arch/powerpc/kernel/head_64.S
 +++ b/arch/powerpc/kernel/head_64.S
-@@ -203,7 +203,7 @@ CLOSE_FIXED_SECTION(first_256B)
- #ifdef CONFIG_PPC_BOOK3S
- #include "exceptions-64s.S"
- #else
--OPEN_TEXT_SECTION(0x100)
-+OPEN_TEXT_SECTION(0x1000)
+@@ -633,10 +633,6 @@ __after_prom_start:
+ 	LOAD_REG_IMMEDIATE(r25, PAGE_OFFSET) /* else use static kernel base */
+ 1:	mr	r3,r25
+ 	bl	relocate
+-#if defined(CONFIG_PPC_BOOK3E_64)
+-	/* IVPR needs to be set after relocation. */
+-	bl	init_core_book3e
+-#endif
  #endif
  
- USE_TEXT_SECTION()
-diff --git a/arch/powerpc/kernel/vmlinux.lds.S b/arch/powerpc/kernel/vmlinux.lds.S
-index 8fc11d656..84db2c1e9 100644
---- a/arch/powerpc/kernel/vmlinux.lds.S
-+++ b/arch/powerpc/kernel/vmlinux.lds.S
-@@ -86,9 +86,12 @@ SECTIONS
- #ifdef CONFIG_PPC64
- 	/*
- 	 * ALIGN(0) overrides the default output section alignment because
--	 * this needs to start right after .head.text in order for fixed
--	 * section placement to work.
-+	 * .text has to start at the offset given to OPEN_TEXT_SECTION().
-+	 * On Book3E that is 4 KiB, the alignment of the exception vectors.
- 	 */
+ /*
+@@ -957,6 +953,11 @@ start_here_multiplatform:
+ 	/* Adjust TOC for moved kernel. Could adjust when moving it instead. */
+ 	bl	relative_toc
+ 
 +#ifdef CONFIG_PPC_BOOK3E_64
-+	. = ALIGN(0x1000);
++	/* Set IVPR now that r2 points to the final TOC. */
++	bl	init_core_book3e
 +#endif
- 	.text ALIGN(0) : AT(ADDR(.text) - LOAD_OFFSET) {
- #ifdef CONFIG_LD_HEAD_STUB_CATCH
- 		KEEP(*(.linker_stub_catch));
++
+ 	/* Clear out the BSS. It may have been done in prom_init,
+ 	 * already but that's irrelevant since prom_init will soon
+ 	 * be detached from the kernel completely. Besides, we need
 
 base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
 -- 
