@@ -1,68 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467845;
-	b=OJDBnFJMJHrt4t8UZqcVSukrJZDxnHPkWePp9DbDertI+zKkCdppsuZ3+JUwly8XAnay
-	 l5mBaRt4boAVVHrJ3r4b+zUmsY6bZNHCKfSAK4Pd8RWznXL8Eo7+9LmylO9KrAeT7ThMF
-	 0uHf4wdrUkw3XB9GfQwIl/xhm5bmnge9EPBMWpM2c+SurZminEqH9yDjqAlmaXMRQpqYN
-	 LGbPfCmHJu0N8V04fkfqeck6GCxCZ7VwyATvOdanS0vuPPAQrL+BdZvJXjbqcd7UgoUDx
-	 hAw5umPEI8t/YRm1zISqzpu1Jjc/vm8Ok5LZoJnx4vmuFsWE+scvCphToez9jSC14ow==
+	t=1798467853;
+	b=w46CHTDSSTcLzAnhVmp94mvoUlhQPpiyKxhj5M6+s+CDwYBv5KNQFoxngvRD2bh/4UeK
+	 kLVw/wq7z/l6ZUV2yF/9Fl16NwaftEosHeNtRO6An2d2ss9r90Cqug0/OzBoVzoRox7KU
+	 EpN0Z5UJpKFR78AoantyyW4AB92CLDMvo2qZxKpFLboX6Qlq8IIUn+SUdypDkZaedqU1j
+	 uoprJiklmF6yLSv9Y/GiKdrrTJ9l9DwlSaXwaxe8vFDLU649/gaemGtRrm7BzXV6W/CiN
+	 QpHdjSwg4vVLstDCPETNmGZd1Wl6r8Mk670KsIm6zVIreHMDmLMfjZkMFGfD2wnRsog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467845;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Scanned-By;
-	bh=frOTBs4vTvZhv+K7d8EUrCZT05GVv8pFgz+eEDsZQbc=;
-	b=Qj4GmPCiZV398c0eKuSJjqlg0QpjDeG7fwRtM2WgoOeoic1N8MM8PhJ6DVNcmd7BVVId
-	 zjRGXK1EECW3UEoxYA0OCuBQhpgXNW+YE4+i1xVXsNeCHEtMJ2pzmFtPlOU6GLbU7LfSz
-	 0pemlxC0d8fhTp785WXzjB7CDeVGlZ9vQbZa8tg8CG8aL5ie0mQlpGiAN/eghMSiFV0SH
-	 nvn8UvWhBbnSLy5dwcfZRngbLnIzOYAnNsmjPMlUU8bISfnH5cDt5RsmsYv5tp6/ua0yv
-	 uCH+5SRJAw4gFig6wJBzWgQLsBQcVIRSTk4HasAn7wedHNQ9wRYWsW1tRUiXCBj5eHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467853;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=otYRWOOWj/KARRYnJMlwzzOmpC3Et9Bc9WSJBoU0KjE=;
+	b=4tJ8rYebejfsxkR5pHlnvJY5ARjKgzo1X5HnWG7UTj71dTWTgY58AfTfH0Dun9cVag7H
+	 utBTHZSgD5Z8MWrAw43lxpSozjrMq2v/jws4Pib+V0mK0pdYkzZS1GqVfDr1uqmArqywf
+	 6YSmv3mq5WUvSYMTMjV5K2OwBxu7NR8eTF5hWZNhz9xW5rgARzDj36ilWXJPMepirXCwE
+	 SB1ERhd33hfAHzrGqRVLNIuTVRNmsbpP20XSm5/siNjm6cKQMk/NfQfeM9BK32YcbBJZz
+	 1Owctlonl6VnT6wFG+EXquNbLlKp1DvSa2MyABkKssPprBnhwmUajwSjoJwg26Oh44Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ahw53iEt;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tpr38sEX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137B7606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:24:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 137B7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93CC6606A31F;
+	Mon, 28 Dec 2026 14:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Ahw53iEt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798467844;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=frOTBs4vTvZhv+K7d8EUrCZT05GVv8pFgz+eEDsZQbc=;
-	b=Ahw53iEtJo9vRSqqCXeJT9M82Mb5pl84846IMqJFokstirKFE29hntRzBh0IZXpV+UUqMo
-	j1Gc0VDxyCOzhnGo6DdMVpMfyOWWqROzD2v8UXQ9c/zU3K5KcycNUE0USCiQRtcLbEH7zO
-	Zu0hP35umukMLH8L7HTCzyA6BDtjjn4=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-310-YvOza2aFNpuT72t19ntzJw-1; Mon,
- 28 Dec 2026 14:23:58 +0000
-X-MC-Unique: YvOza2aFNpuT72t19ntzJw-1
-X-Mimecast-MFC-AGG-ID: YvOza2aFNpuT72t19ntzJw_1798467836
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3067A1956095;
-	Mon, 28 Dec 2026 14:23:55 +0000 (UTC)
-Received: from ipedrosa-thinkpadx1carbongen12.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id B6C121956088;
-	Mon, 28 Dec 2026 14:23:50 +0000 (UTC)
-From: Iker Pedrosa <ipedrosa@redhat.com>
-Date: Mon, 28 Dec 2026 15:23:16 +0100
-Subject: [PATCH 5/5] riscv: dts: spacemit: k3-pico-itx: enable USB-C
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tpr38sEX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64B191F000DA;
+	Mon, 28 Dec 2026 14:24:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798467853;
+	bh=otYRWOOWj/KARRYnJMlwzzOmpC3Et9Bc9WSJBoU0KjE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Tpr38sEXRRD3p6hGPeJytWd/c2fmgsakGK0y3ONrIrlVBZIWPdvYIAmBf4oROrvtu
+	 tyQLeQp5UYp0BPBftNRdlEo9mSQBboCX8tAcuvi7tH5n+hXaJ2cfxFY6kFwznL6CCB
+	 k2cYT1PYf7WVF8QtuTcwZ2R+3/CEixK0OniuxU2ugOHv/0GSSdRgyUIfX0uJ1pytc4
+	 AK6R46Vj9y0WJsv1lVbiHnW9KjCE8qO6jbM5AV9AKaZy5bJgF8+HdcG3+333bMC22g
+	 drZBROU/bxwXWJbe8XMjDSbbBoka22sP8MnVHeN065OgN0bHg67H2nz/CefB2R241F
+	 ZtFe2zYuWZRLw==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 907DE4279558;
+	Mon, 28 Dec 2026 14:24:06 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Rob Herring <robh@kernel.org>, Jeff Johnson <jjohnson@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+ Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Balakrishna Godavarthi <quic_bgodavar@quicinc.com>, 
+ Rocky Liao <quic_rjliao@quicinc.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+ Demeter Barna <me@fromdisposition.org>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261227-sm8350-wifi-v3-0-855d557c8922@oss.qualcomm.com>
+References: <20261227-sm8350-wifi-v3-0-855d557c8922@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v3 0/5] arm64: dts: qcom: enable WiFi/BT on
+ SM8350 HDK
+Message-Id: <179839998470.962067.16872812121410265269.b4-ty@b4>
+Date: Sun, 27 Dec 2026 19:33:04 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,98 +80,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-usb3-phy-driver-v1-5-afedf9d632da@redhat.com>
-References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
-In-Reply-To: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
-Cc: Inochi Amaoto <inochiama@gmail.com>, 
- Junzhong Pan <junzhong.pan@spacemit.com>, 
- Chunyan Zhang <chunyan.zhang@linux.spacemit.com>, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Iker Pedrosa <ipedrosa@redhat.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1313; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=6xupK+cRwsGb9REbIf/E68sLBhXUURQ05/N4Qx++59A=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNChlPe6491HfwodHJjWf+sns4flWbcc/Ob9pyF1cl1
+ 4Q9wsUSHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjI3SMM/3029rmWpfdzNuVk
+ Wnj8fdw4U1+ER9jqV8Q01xVJPxsO/WL4H3tpRbvhxpCQntRn+zqkdobfUlvLwsw4oXpW5AN1l90
+ yPAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Enable USB Port A, the board's USB-C data connector. The FUSB301 CC
-controller drives the orientation mux autonomously through its DIR pin
-on GPIO86, so no orientation graph is needed. Until the CC controller
-gets a driver the port is limited to peripheral mode at high speed.
+On Sun, 27 Dec 2026 20:54:01 +0200, Dmitry Baryshkov wrote:
+> arm64: dts: qcom: enable WiFi/BT on SM8350 HDK
+> 
+> The SM8350 HDK has an onboard WCN6851 WiFi/BT chip, which for a long
+> time was not supported. Bring up different pieces required to enable
+> this chip.
+> 
+> 
+> [...]
 
-Mux GPIO86 to its usb30 drd dir function. The group sets no
-drive-strength on purpose: the pad is an input, and setting
-drive-strength makes the pinctrl driver rewrite the bank-wide IO power
-domain register (pins 76-98), which the pcie0 perst and clkreq pads in
-the same bank require at 1.8 V.
+Applied to
 
-Tested on the board: the port enumerates on a host PC as a high-speed
-mass storage gadget (0525:a4a5).
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
 
-Signed-off-by: Iker Pedrosa <ipedrosa@redhat.com>
----
- arch/riscv/boot/dts/spacemit/k3-pico-itx.dts | 19 +++++++++++++++++++
- arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi | 13 +++++++++++++
- 2 files changed, 32 insertions(+)
+Thanks!
 
-diff --git a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-index 18d299b0f7fb..3a072090ae88 100644
---- a/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-+++ b/arch/riscv/boot/dts/spacemit/k3-pico-itx.dts
-@@ -375,6 +375,25 @@ &usb2_phy {
- 	status = "okay";
- };
- 
-+&usb3a {
-+	phys = <&usb3a_u2phy>, <&usb3a_u3phy>;
-+	phy-names = "usb2-phy", "usb3-phy";
-+	maximum-speed = "high-speed";
-+	dr_mode = "peripheral";
-+	status = "okay";
-+};
-+
-+&usb3a_u2phy {
-+	status = "okay";
-+};
-+
-+&usb3a_u3phy {
-+	/* PHY copy selected by the FUSB301 DIR output on GPIO86 */
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&usb30_drd_dir_0_cfg>;
-+	status = "okay";
-+};
-+
- &usb3b {
- 	phys = <&usb3b_u2phy>;
- 	phy-names = "usb2-phy";
-diff --git a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-index 94b9d6698265..81dd3702bed1 100644
---- a/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3-pinctrl.dtsi
-@@ -821,4 +821,17 @@ mmc1-uhs-clk-pins {
- 			power-source = <1800>;
- 		};
- 	};
-+
-+	usb30_drd_dir_0_cfg: usb30-drd-dir-0-cfg {
-+		usb30-drd-dir-0-pins {
-+			/*
-+			 * Input pad: no drive-strength on purpose, setting
-+			 * it would rewrite the bank-wide IO power domain
-+			 * (pins 76-98) that pcie0 keeps at 1.8 V.
-+			 */
-+			pinmux = <K3_PADCONF(86, 6)>;	/* usb30 drd dir */
-+
-+			bias-pull-down;
-+		};
-+	};
- };
+[2/5] regulator: dt-bindings: qcom,qca6390-pmu: document WCN6851
+      https://git.kernel.org/broonie/regulator/c/d217e25ae93b
 
--- 
-2.56.1
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
