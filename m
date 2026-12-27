@@ -1,78 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798387068;
-	b=Frm5caDpYKUfFjaLdYRmpxHD62JFiadcm2ChuRshYkjqiLoZcn4/haoY8/6lNaJZHOTA
-	 RhtDKaiSqxMp+y+12G6Erw2SKP7uvGiuO5y2utI5vKuAFvGGWo18HC1LpjlotKA2y62Qb
-	 woLmRaHwFslUjRm8xIH7qm9HifpM/EQR2crsfbkBkZNLs/a4cgyF7VrDvH+vmmwfgIaf/
-	 vvD9Lqz8krmboR7kz2ycBPlNocsFsJZEZnzZK82yLnVsCoLR0hu0EFBHLcJ6WM6YKDc7E
-	 rGdIo0mVuX+Pit2Hg3yF6hWFemIDf2WC7Vjns6wrkTBGKOoPO2ywDdgB09Jg8U7tVzw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798387068;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=HvmGCxxh/a4Rsim1kT5ra7p292XMy31dkCR0GRhSuNk=;
-	b=t3ZLEZLHPjPpaHylDLCetrDsYfN6VT3+02rAYtI+jKeCnkq36z91mh3tivD/Zy1yjJN8
-	 js7bXu1D1AOuuDfeUXrCG+fbpqDpZZ4zCvBpZ4ph1WH+WCPJhx15O9MPnX6jMAu9OBbeK
-	 NAVcd6ou6L9s+OBnHokZTibg6w5GurtciZvLCxHv8T3NBNi41kXd5L77DNMZqqpHW7hQ3
-	 HVcFHzC4Q3nFF746H0d5QHDITojwUt/u/2ryKKBn9Ce1PITtYQJNRJKx8guiWJgZZ8n/d
-	 ZZmPaSx+VXONDsqeK7n4CxJm1YXGa1ceylrky6scUQBRxY3bcC479PGOVSV7WLsesMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ac8o8WIX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 573B2606A336;
-	Sun, 27 Dec 2026 15:57:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ac8o8WIX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798387068;
-	b=pexndEqKeRcFmF7qTTYL/skNrr/0tJeg0ljAtf0DKoEH2YIuUDdnxDlT1OX//Oy+XlA8
-	 XM5JT4nAgCqLjc6MUPFDyk2ONL55LsqJyltbQeNSFmWKz5PCQ5vKotacP2TZMCxRFIhex
-	 6Hlyje57FbaaRhUtp7iCy32HepfJuvDwR2zlTBiwuVG9OK+giq/coGx/LRuJcR38/cZ+1
-	 leqhCjQdmwl9tBNFc+2xTuBbokySWNA48gmDalwUNqG+62gPd5KM3ZqWM/uw4OJ+QXpLY
-	 LyEEkdPtV0VbBEeVqkQ5gILIp7G6BYZQRkTKPYmkgRb1AHa5qqWYoZlfhrLvRfRA8HQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798387068;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=HvmGCxxh/a4Rsim1kT5ra7p292XMy31dkCR0GRhSuNk=;
-	b=hYgGYtLlXZegPGPJfP6Pl7JcSbPlx1Aa7lDqH/Ipww5YCR4RMIKDMbpbZaZElv70CMdY
-	 z/sVSbYJR4gRU0LYjvnu8G8WihevAtmKP8dg3Lq4Y/9nGkTCyppjlL6d56JjmyXCJFEpz
-	 iYqFqPzOcqeQOUmOJ9SrF4zNB4H6EGALzku+tKipIawm8Benm2+GVaayf1K5FYIcMH2bz
-	 q0V5cWIUazcboNgoDIqQpemYc0MzE9akCu6IB7T/Z3okQ9TGHr68HYMTlmxCve/1dCDxA
-	 nRU26Lw0IYaT7UkUAfNyG/SBjWVv/A+UbipB7ovFJjjQFr/a6ezLFyJSga5ZiiQYn0A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798387464;
+	b=OeFjlNncHW8x0BKQmgnf6AokIbd368iyOpg7ra/NWySHRw9zxP9cu0zViVP2OibBmcW8
+	 NQTL6C/hI25weBYs+KHJhgSxE9z3rQeB5aOIqfk/7JhVTW0Zunmk9IvinUMuk20z//HiW
+	 HCax4sglnUkYZRFc6qHi5mxxzMWhWo6/le82FFzZN2lchfH3MPlqM4FWI7VNNIeYXw8Es
+	 BYdk2ddTwn8pRQ4scLLXy7yRxI3PpvMcqdV/kUA53117rFv3ueW4tvcAGaW8W9/8PkahX
+	 Cpzu5AvcLaH3UhORNLW+rWlFPEF2504vq6fPQwFEnw93MG6VchZdeidrZnSKOYgdaMQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798387464;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=SgX79M2gRQi2YLQiTg93i3o1HdrC6KwK2Ffb8cOs3L4=;
+	b=uWE/10m3E8GzoTDhXeSsGMrvp0MepyI8pRpJjaofXVTdtrF77nsgodUs6ynyHO4JDBMV
+	 1Gp4DGhRgvD0rV5rG/IRnw/YjcU8bceRcySD2wqDd3oHAI7GogvkSr683xX3DuKIEImyb
+	 t2dTS8O40xsXiNhrG1ndJU4mRosoqcb2HTsjcB9PYkdrLo0Ff4jBw8ckVUj00TTw2PSyf
+	 EiAvrHpvWwFoyeEbV8CoONVb0uE2XaoegoivK3RYAGD6nRt2MALT4gFtD0f2JyGXx2usY
+	 UyB0CYVrzRhkPe3hBiHPkPfUOfpi+7QeiICFQVAuYFrLF/m2VMuG4qRT/pogI5soaRw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JcuBZ56G;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9BFE11F000DD;
-	Sun, 27 Dec 2026 15:57:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798387068;
-	bh=HvmGCxxh/a4Rsim1kT5ra7p292XMy31dkCR0GRhSuNk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ac8o8WIXglZzq+17qSf7XggBinSesEIgbpi/VL/VBEWhXNxttPeq2B508uwY0y5b/
-	 Jl6jSRBGRQMKaT9sKZCf0BQBlnvKDd7cBGUtzvI1vZXuMNxO8yh4X5FBjMaczKSZjn
-	 zeaq+DlCEL3KaCh4TTO1Wwl/SY/SngF7EK6J6xZm0UbNYyEGh5DxM06D+rja89aLr0
-	 ZA4k6Ug8Kl9/x+hAYX9vy0zcAYxds8KK2/gFiXiszgcKtABEBjZEmZml8bPPDuxGlX
-	 5l2HpQLEIwS/3Wjj1F+0SgubOnZHRGqUQfkP9awQPupGL9zJIqLG6pAGpAp/LVB7g2
-	 cI3q6ITKdtM2A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2BF3D5813B;
-	Sun, 27 Dec 2026 15:57:47 +0000 (UTC)
-From: Jesse Guo via B4 Relay <devnull+jesseguocn.qq.com@kernel.org>
-Date: Sun, 27 Dec 2026 23:57:44 +0800
-Subject: [PATCH 3/3] Input: xpad - keep the Beitong BTP-KP20 in XInput mode
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EDC606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:04:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9EDC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JcuBZ56G
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdd16d737bso38821965e9.3
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 08:04:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798387462; x=1798992262; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=SgX79M2gRQi2YLQiTg93i3o1HdrC6KwK2Ffb8cOs3L4=;
+        b=JcuBZ56G1PLUey+aIS9xsoenk93HC/9oyVNCEUmH4/FeVN8m2vCnXpu7MjO7AmP2LK
+         DnD9RpTZnyc+A/tNtnJNGtyYmdk/rx3BD0NbSgn715ooee2Aaq/GU7AULwsSkkkL+1lK
+         EMMYRdzN+fG2OFECvIoDvj6CEkAKQ5RVtJPgRhcfE+lsb6yyHwpM6hFa/b9GRCWaTEOr
+         E/mkyzPsVpalYpFmYcNDYVij0wmSWdOE+bqiNSykFU87Yz9t9O8RFxnPAm6lRXBXUhql
+         cR5DckK87fcglwiWw8yvMzVFYZ0TljOXoFhxmj3vbCnRJWY5fydCXPvFVVn2itciX5Bg
+         ITPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798387462; x=1798992262;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=SgX79M2gRQi2YLQiTg93i3o1HdrC6KwK2Ffb8cOs3L4=;
+        b=S2SYdTrUe4Q4gnS7bV5k26W7eSMbfV+Qzpj6XdP5Drl3B2Y/dedHn8b4S7ODOGAQY+
+         5ACvR7ksqchzvSsphj4LVCdAguZpIR9hUAe3TijfoEClHCE/7Ozuscb+NfRH1eXTDgiW
+         1DEH53XNyq86i3iNnGfKXmn9ONDpMB3yCwUbu2j/9+dqqn5nmpxSK1G0Q48brxRyYHYi
+         hz4k7qZkG3PZGzCmEDOJL6Ip1ttg7KyQVHCC2B4OjEzA29fGI6j/zp0YYNw1GXRDEGd2
+         oIFi5gh5apvFSjdMyXKfOxz3/bHSJWMI5j6MC3lDvTu5JJGGg2Gi93NVIb5FCIw4oHdQ
+         zehQ==
+X-Forwarded-Encrypted: i=1; AL+hErEHmD2i9Xy+zE2MH1pAFmPE9t6q/4AbYfj4Ofo4SB2mb7Q9JbxmvtdQJq/tnQx0u4f+61EuiGe785/0cBo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwZHzC3/82CNoHq+khYvQebjn+9zAr4VpR0iDxHSIy6owrrYau
+	A2ye4LsOBv1Vh4qarpJCcHMc+tgq75OGypSgUapJ1OsaEDhZcblNV0hn
+X-Gm-Gg: AZFdTZez9UG8lunWi4SLwBYVE9hQZYmpSUhyF6lGeWZ9kLParOPM61l8lDCpwN+4Omm
+	xmgQiN+iMi0K7zi18bPBaUKX3t+xithuJPBfc5uZX2T9S0LJRDqxfnDdEfipVQSNr2zfkRdo9d+
+	FjHvNU5s5c8jogsT76j/lALU2RSK3eWBKhHgg2STUXFfDR8FPwlAll2SSPU8eYeBnnNambyQZmE
+	iuYz8DwqiEohnwewpGkIISFB/ko8VU0CdW2g7El81CshHW9/C16WJh4sevc/mcB564kX/7tAEos
+	7RUcyWJAvbv4KLWAGvR2ylIEWuiaEMllb1D9kDrVRV8st+pzkjUGsI9qUrOCKyaFwEVfzZfZygR
+	BM33s6jt05gDhp+7xNUw/bHEc58vpxlj5pKEonPc+dYXwIIBZ2cl9FU6NBnLGhhr1e3tB4cZHtI
+	rxw7kSdMk7MTmmjtfJtBt9nCxuAJBSfVG0A3iwKu9gGalEwkGsZokhi45a06JVk7Os3+x/gZ5nz
+	cCffRbwFlrmx8KWc0dv7gYRJD55YCfBoOw9FttKtQv/JPfANV3t4TFnV0DEBpJeKInxla9mMC/6
+	6VDd+LFyLpj+qCDu80gFGBWza3QtCi6rlcZzjaiAGx9zLc8i+7VXXwOGFSXy21CS7PgO1WBBnXB
+	ppsNS
+X-Received: by 2002:a05:600c:310f:b0:4bb:81b2:c801 with SMTP id 5b1f17b1804b1-4bdcf8b07cemr286782805e9.20.1798387462088;
+        Sun, 27 Dec 2026 08:04:22 -0800 (PST)
+Received: from [192.168.0.253] (3EC96E3B.catv.pool.telekom.hu. [62.201.110.59])
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bdcec99e9asm352673415e9.10.2026.12.27.08.04.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 08:04:20 -0800 (PST)
+From: Gabor Juhos <j4g8y7@gmail.com>
+Date: Sun, 27 Dec 2026 17:04:12 +0100
+Subject: [PATCH] MIPS: drop duplicated select of GPIOLIB from Alchemy
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,136 +93,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-xpad-kp20-v1-3-25261902da5a@outlook.com>
-References: <20261227-xpad-kp20-v1-0-25261902da5a@outlook.com>
-In-Reply-To: <20261227-xpad-kp20-v1-0-25261902da5a@outlook.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Jesse Guo <JesseGuoTech@outlook.com>
+Message-Id: <20261227-alchemy-drop-gpiolib-select-v1-1-5b768dc175c8@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MSwqFMAwAwKtI1gZs8X8VeYsaowaqLe1DFPHuF
+ pezmRsiB+EIfXZD4EOiuD1B5RnQavaFUaZk0IWuldYNGksrbxdOwXlcvDgrI0a2TH/s6nE2RGX
+ VqgbS4APPcn778HueF5e+cgJtAAAA
+X-Change-ID: 20261227-alchemy-drop-gpiolib-select-96bfacc45817
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Linus Walleij <linusw@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Gabor Juhos <j4g8y7@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3827; i=jesseguocn@qq.com;
- h=from:subject:message-id;
- bh=YnHc3fj5l/vG9IEXOcOQaHQgi2lZBdfH37b50uUbPFk=;
- b=owEBbQKS/ZANAwAKAdI5FmzbxivyAcsmYgBrMTV48+XC/ZVWB/0eltM1lvTppPyCcEzK1IP2c
- nmuSz6587SJAjMEAAEKAB0WIQQC4Tk8UXS6Y0KWYg3SORZs28Yr8gUCazE1eAAKCRDSORZs28Yr
- 8i1kD/958i68CvR18NZHs5JZkp+jlWGrnGGkpOGMB/ogomEydUtjXewvNI+Ic8/VSBfxXYnm6P5
- XLCjrQByQ8bSOL9J4t46U4zIx3WZKGn9n66ucOLwevGymw1fdm3Zj4KL+a+5z12RqAbqrrSoHKX
- RkTZBrS6dJ5GEJI7nHpQSjJwcSqsuAGbTKUnoLGYtWk80iFvWpcOdX3a6TvnCqUVIFnY5AL9LoY
- iq7GVswNqYeNF1pW+ewoavqcKh6l7mARx5NAeV3bk3jkpSdENUnvUy4RyYWxwKWGEACcgBUUsmB
- KzLSUIpyIVRfMQSp2ud6NV/AnP/rneqzO63KDSz/G4BYhfglkdIeUo0igGckqacZq8g0BO71/as
- PsYq4J67FgAPR38iCOaaws0yjvZ5OqqAikZIza1rztfzwtCUN+oWIrTIPYrDfhDgSpwNnKhPiuv
- hk0KgLYxYzVL4oy5tsW95nHANXxib6mT3nErr4H7vDQ+BEgqPE1UFe9aMg3yBKT8GhYH+EX7vFZ
- nlmUDavaFZJTQEidrerBmnl5u1weGgQu0jWqnSWFUDHymPBzDMxrr7YGI6eNrKyIRoJd20xoazH
- OU+tO+jEuu6Y003XGLHQ+dNuXL1i/BDT1zvt89tL2twEDes+tZHu2fr6prW6uC6RJ53SOHKcu7p
- WT/AKvJ2UQyKZ/A==
-X-Developer-Key: i=jesseguocn@qq.com; a=openpgp;
- fpr=99FD0EC891CAE80A011478EB24068CA03442C4B1
-X-Endpoint-Received: by B4 Relay for jesseguocn@qq.com/default with
- auth_id=2015
-X-Original-From: Jesse Guo <jesseguocn@qq.com>
-Reply-To: jesseguocn@qq.com
 
-From: Jesse Guo <JesseGuoTech@outlook.com>
+Since commit 6f25741b7565 ("mips: select legacy gpiolib interfaces
+where used"), the MIPS_ALCHEMY config option selects GPIOLIB twice.
+For a given symbol, one select is enough, so remove the second one.
 
-The Beitong BTP-KP20 disconnects approximately one second
-after enumerating in XInput mode both over USB wired mode
-(20bc:5126) and via 2.4G wireless receiver (20bc:5128).
-It retries once, then falls back to Nintendo Switch
-mode (057e:2009).
-
-Testing all Xbox 360 LED commands on the receiver showed that
-only the steady player one LED command (01 03 06) keeps it
-in XInput mode. The default blink-then-on player LED command
-does not suffice. The command also proved to be effective
-in wired mode.
-
-Introduce FLAG_KP20_INIT and send the required command as soon as
-the output URB is ready during probe. Use the command slot
-(XPAD_OUT_CMD_IDX) to prevent subsequent LED updates from overwriting
-a pending initialization packet. This also preserves normal player
-identification and allows initialization regardless of
-CONFIG_JOYSTICK_XPAD_LEDS.
-
-Also move xpad_stop_output() into the shared err_deinit_output path so
-any active output URB is stopped before freeing output resources if
-later probe steps fail. All paths reaching this label have called
-xpad_init_output().
-
-Signed-off-by: Jesse Guo <JesseGuoTech@outlook.com>
+Fixes: 6f25741b7565 ("mips: select legacy gpiolib interfaces where used")
+Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
 ---
- drivers/input/joystick/xpad.c | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+ arch/mips/Kconfig | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
-index 753b4fba7e2f..045177ad024d 100644
---- a/drivers/input/joystick/xpad.c
-+++ b/drivers/input/joystick/xpad.c
-@@ -72,6 +72,7 @@
- #define PKT_XBE2_FW_5_11    4
+diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
+index 0b5f740518dc..c5ea96a222aa 100644
+--- a/arch/mips/Kconfig
++++ b/arch/mips/Kconfig
+@@ -207,7 +207,6 @@ config MIPS_ALCHEMY
+ 	select SYS_HAS_CPU_MIPS32_R1
+ 	select SYS_SUPPORTS_32BIT_KERNEL
+ 	select SYS_SUPPORTS_APM_EMULATION
+-	select GPIOLIB
+ 	select SYS_SUPPORTS_ZBOOT
+ 	select COMMON_CLK
  
- #define FLAG_DELAY_INIT BIT(0)
-+#define FLAG_KP20_INIT BIT(1)
- 
- static bool dpad_to_buttons;
- module_param(dpad_to_buttons, bool, S_IRUGO);
-@@ -343,6 +344,8 @@ static const struct xpad_device {
- 	{ 0x1bad, 0xfd00, "Razer Onza TE", 0, XTYPE_XBOX360 },
- 	{ 0x1bad, 0xfd01, "Razer Onza", 0, XTYPE_XBOX360 },
- 	{ 0x1ee9, 0x1590, "ZOTAC Gaming Zone", 0, XTYPE_XBOX360 },
-+	{ 0x20bc, 0x5126, "BEITONG BTP-KP20", 0, XTYPE_XBOX360, FLAG_KP20_INIT }, /* wired */
-+	{ 0x20bc, 0x5128, "BEITONG BTP-KP20", 0, XTYPE_XBOX360, FLAG_KP20_INIT }, /* receiver */
- 	{ 0x20bc, 0x5134, "BETOP BTP-KP50B Xinput Dongle", 0, XTYPE_XBOX360 },
- 	{ 0x20bc, 0x514a, "BETOP BTP-KP50C Xinput Dongle", 0, XTYPE_XBOX360 },
- 	{ 0x20d6, 0x2001, "BDA Xbox Series X Wired Controller", 0, XTYPE_XBOXONE },
-@@ -1486,6 +1489,13 @@ static int xpad_send_command(struct usb_xpad *xpad, const u8 *data, size_t len)
- 	return xpad_try_sending_next_out_packet(xpad);
- }
- 
-+static int xpad_kp20_init(struct usb_xpad *xpad)
-+{
-+	static const u8 led_p1[] = { 0x01, 0x03, 0x06 };
-+
-+	return xpad_send_command(xpad, led_p1, sizeof(led_p1));
-+}
-+
- static int xpad_inquiry_pad_presence(struct usb_xpad *xpad)
- {
- 	static const u8 inquiry[12] = { 0x08, 0x00, 0x0f, 0xc0 };
-@@ -2140,6 +2150,16 @@ static int xpad_probe(struct usb_interface *intf, const struct usb_device_id *id
- 	if (error)
- 		goto err_free_in_urb;
- 
-+	/*
-+	 * The KP20 needs the steady P1 LED on command to stay
-+	 * in XInput mode. Send it as soon as output is ready.
-+	 */
-+	if (xpad->flags & FLAG_KP20_INIT) {
-+		error = xpad_kp20_init(xpad);
-+		if (error)
-+			goto err_deinit_output;
-+	}
-+
- 	usb_fill_int_urb(xpad->irq_in, udev,
- 			 usb_rcvintpipe(udev, ep_irq_in->bEndpointAddress),
- 			 xpad->idata, XPAD_PKT_LEN, xpad_irq_in,
-@@ -2192,7 +2212,6 @@ static int xpad_probe(struct usb_interface *intf, const struct usb_device_id *id
- 		error = xpad360w_start_input(xpad);
- 		if (error) {
- 			xpad_deinit_input(xpad);
--			xpad_stop_output(xpad);
- 			goto err_deinit_output;
- 		}
- 		/*
-@@ -2211,6 +2230,7 @@ static int xpad_probe(struct usb_interface *intf, const struct usb_device_id *id
- 	return 0;
- 
- err_deinit_output:
-+	xpad_stop_output(xpad);
- 	xpad_deinit_output(xpad);
- err_free_in_urb:
- 	usb_free_urb(xpad->irq_in);
 
+---
+base-commit: 75a4086856ce8dfda60e09466f28820f7ac1070c
+change-id: 20261227-alchemy-drop-gpiolib-select-96bfacc45817
+
+Best regards,
 -- 
-2.98.0
-
+Gabor Juhos <j4g8y7@gmail.com>
 
