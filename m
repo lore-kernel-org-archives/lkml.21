@@ -1,126 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798331729;
-	b=R0AqpClqesQnVvRu4I+5RetxcvFKYA+y7/87rXYvzAPjFUi37euJ+4U+/9L+DuAaP9eE
-	 B/HQcMvry0cxIXy0x/dvBIvDB3F/HvLk+nXV4mtPklvAolVv4LVxgh8IGP4+briXT5vew
-	 IRy76oIgxOw3bqexlOkZBbrHojhaDKO+VHUIlQU6csBoCpIoSw37OJ2qcSX+uWsTKDcVu
-	 4tRikw8GG1M8t8HIAyry+SOlNEG86Ve+wLqPkCHO2ryqD7ug4QexlwEUos1hMdlSxGcOZ
-	 rDFhCkp8CXRMJ1mEF5MqNfXCcpXnklPd56iVp8REaQ5zCs1GNmkBL9hfGca+XpIWOTQ==
+	t=1798331793;
+	b=pcJdYsV4m6/58MENsuT9seu2VEi+nK3nj8qT7+iQ8rCz7CPJTO6iShbxd3WLPs8y+j9B
+	 uq/V3B2t8VG1mVXsgDXmDzth+Qy1o0qpbObcmgyldGUs0INMxL5oVSyAQ6PfeJCk+IiY+
+	 qxhI4vlG/YYZRdz17CO/tzTBUF/daw9ges6FBuvO8I3Jk4r6SSHM8IVq7V+3ZP5QL9kmW
+	 3Pd1P4E1XKnqclrpT6ylN1lRUJ3fQ+oEJ+udAs+Zr1rP6VyBmdbgMCbqlBV+cJQ9oQ/YJ
+	 LcVyTroh28ijvIiLEe/LcXLG82gRfLRRU3c4+JhRUOjSJ5HQTDIs4QZ3Tn2Ll1501VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798331729;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=E4DbyeVBJCA9RqLRLgxFevbLVLl4fgXYsdJgiKD91lk=;
-	b=2NFzsUGGFSEprHpwMjDeSQtlvm0lDiBKWpj8UqQ9nXmEMxoBzCA9J4kke6RP4Fl+ouRi
-	 UzjNcHT5WwQVrNOtUz6mqux0dpn8NpIYKQK4lUmIhY6RuMIS6l4I7MtbUgSMslFcDQ4ge
-	 bQpIlRaFa3beJD3JciKkzBS9MS3345/DQEQHxrQ+jXrHx0HiBaNk+/u8XICvebaJqKWyZ
-	 cOMn5XPx2iFg/NtzVm+4oavVIMrvUVGaQFNQTsmBSAd5q/rI2HwIew0vHQ4Y/16Y+BWKm
-	 v8uAtbKEqLOgfTdhBiXb/FZ5UaPJn1OCcvRS4z2Dpjs5Yst1yCFI1AL1pEsxhxi7HTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798331793;
+	h=DMARC-Filter:Received:X-QQ-mid:Message-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=9l7r3YSMLbHv1XaxAuAkaMTPZwtj7aWseA/c4yBGk14=;
+	b=YJ/tvOohDQHMQ7Oi/bdURYzLrqkxeJudiCp8bjSP96V3CdLq+BqWUfVC/F6yX061ywU6
+	 mZI33RkMyszIynQBZH5iPlPEV+AfJO5ReH+ULHtUY2KkZSKGDQY6CuqD7UOfknPFxm3p6
+	 xwG+r5iBhapfeR7Im9DPlA1ozCPAvdJLEDBgjYYc6RcyR6UxVoDB5l1eEZHguuZ+DNHSm
+	 53+9Bjt5PhF+I1XGeoZj/X5FgXAMiT4bjwkM1tgdKdiJlwfhfeCm3XHtOblIeuZcy1nuG
+	 bTWwbIQhAm2KbnXn62kQJoY0zAeyYaVshHUy+55B+6QO1QQ935M9O0dhMIm1ojwpHUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hAeI8o0O;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iSqnO5r+;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	arc=none smtp.remote-ip=162.62.58.216
+Received: from out162-62-58-216.mail.qq.com (out162-62-58-216.mail.qq.com [162.62.58.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB9E5606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:35:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB9E5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hAeI8o0O;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iSqnO5r+
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BQMvQxB440995
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:35:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	E4DbyeVBJCA9RqLRLgxFevbLVLl4fgXYsdJgiKD91lk=; b=hAeI8o0OIh8Ne+DI
-	Rt6XxLaJqn2AvIX+4AYiANxjd4Xzgon89A7gDA4xhCnYESClLvKv+buGIrBTDacx
-	DBSaPO8zKw61atehYYmb+hIX2Hz75DbV9iKOf9Zh2XpCdnGhVUxxWesxs0FvL/8Z
-	SfTjhHTyt16HPmZ5UrypOsQlIrR7uJsK0j3WmcMP8u0NX/izr+4JOQkcFioNIG6O
-	VEs9hW8UsmOb8dxb6eONqqKs5UE6J8b7POGSuLa721fB75FHBDri+IW+m/gmyd9L
-	YrNRfaf9XDVAldwraN2npfK8IF96CGpfhOEZDfX1krbs2CXQz8G7QKxLfYxy862p
-	0s/Vqw==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5ns1krk-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:35:26 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-95446817e16so845693685a.0
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 16:35:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798331726; x=1798936526; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E4DbyeVBJCA9RqLRLgxFevbLVLl4fgXYsdJgiKD91lk=;
-        b=iSqnO5r+r/v0uSxOQQU8zJ+UNL9OdiEPcXzh8JZPRcHb7kVF1FdhDeAxOAYpR0zTMU
-         4t3/xCLV9di/YEGn7b51PBgSa6JwtrC483Ot6l2CSt3PvwHy6TqBA0nujZXZQD2wPXaR
-         rJdmJf/nb6MCjBVF+OYQYGm26BJrwiSfAAL90ac/+LnP97GnK+aEqk6eL2k8tix4MfAa
-         sHt1ObY4xhX6rVLkZeXw8zfyFaHMPN58d0mGdwgTCetStZ2nt/2NzPu7bGt+93bGaM74
-         r71RRt4vRmcolRkkfff2VTdjTM38FJMtKJX6Q/frPIkezwiglfSVRFLbJnK97TlL7oC1
-         kF9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798331726; x=1798936526;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=E4DbyeVBJCA9RqLRLgxFevbLVLl4fgXYsdJgiKD91lk=;
-        b=KPAsS5Hlj1u8lGHgKFnch6Byy4ch2TbxduWx36ISTVgbSC1IMh/a6B2Pn1XjzN1d7O
-         zTjZ7LWs/3SJNr9RMlTMWCKNIBbJKcy9y6If+EDTb/l0WFbw/cu3GuKHImlSeJHrI6Ie
-         KhQTJPRnCs9kBLVomLY6r+7Y9ugwEeVChRthQ4HCt1es9VLzvOUhHKY5J2xFViRum64t
-         1wUN2v/ZyE6B1DblFlS67Q7o46eoyzc/PFXCBRCPZ3UlTuNtbKFfHhkTMQ/AZbJX4j9z
-         xoCimYTr7GlzlJ2l2SGycM17VeeynYEdaFOAf27Kkhad/A5/S/Upfg5M1bydfLvrMDfv
-         RUlQ==
-X-Forwarded-Encrypted: i=1; AL+hErFjgcoASCEvWrdmjeidt2KOZRUvx3sUbesfsZSKmRvxeTngm5byKxVToOCQKguiCkJbawPbOJMB5n8NoTo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGPzvLfkTbkhAUOjziWpKGVuZ0RYGy95luUHGBF/Kfd8AtubEm
-	QXJBsaoP+AKrsmh7S7fyywIcK/sFSWxUyVunnd8CCAI/Dl3SJLaeqS34bxTSIqGGZG+DAL7+TdE
-	ZGj6BS7DfnZFDXMdflYvy3GLvj/LkDAsZQuIcoXuNHihnryOIqFh7GH1XVOHIzTTu0qw=
-X-Gm-Gg: AZFdTZfPiW+JrmkAa9yKs3JtXXRPhsQ2/MaqMEFn4Lgu4gMmD9QmiaxcgsoYWsfXYCM
-	YVBBBXDhSQ/9xJ4NSmqd/olCCiVHlGJz+Na1uPjpko+ficwINiaq3J+5BMd7I8rjBD4QdDYgpTK
-	lo1IjMWsIv9bC9SJbGmzNenxRyxA0B9zadttkBFTKD8cMf6u5+6+9nYxZaRjudOZUmNPLNgx1zB
-	ueD9VD6wPAbW+YPohomNBYusYnhUh2SO6tgd9Cl5l7Hhno9+Erp3sER4mXnNURrDYjKrWzCyrUM
-	BPAy2SIZ7t4YW1v2qv4Vy6M4aZtIvdpafkensES7+8/N98ghWnZK77oMGj+pKd3rvriCwJKTuTt
-	+3PiO6CEtL9OlrsIgYzfRwydWGlaxYknoYBCD6qInUhyWZn9iVZ1kH6tqmbretpWvCG5wtLWawA
-	0WkHCrzTFbo875g6ludNkVXYkyyJwHayM2hOZRApVy+hK37cISW/N4VtZy3yPRnM4/iUb609wJ
-X-Received: by 2002:a05:620a:2848:b0:949:733e:ddd8 with SMTP id af79cd13be357-9562c0028cdmr2867885585a.54.1798331726155;
-        Sat, 26 Dec 2026 16:35:26 -0800 (PST)
-X-Received: by 2002:a05:620a:2848:b0:949:733e:ddd8 with SMTP id af79cd13be357-9562c0028cdmr2867883085a.54.1798331725669;
-        Sat, 26 Dec 2026 16:35:25 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c954300282sm444541fa.21.2026.12.26.16.35.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 16:35:23 -0800 (PST)
-Date: Sun, 27 Dec 2026 02:35:20 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
-        Arnd Bergmann <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Kumari Pallavi <kumari.pallavi@oss.qualcomm.com>,
-        =?utf-8?B?TG/Dr2M=?= Minier <loic.minier@oss.qualcomm.com>,
-        Andrey Derkach <gabin278@gmail.com>, Gray David <3059305632@qq.com>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] misc: fastrpc: Keep compute-cb devices across
- channel removal
-Message-ID: <a7v3n6acfbn5naj53tvg7ktfaqiwgvyg6xsmu3uh2foxfqjtbi@xlthwfvbnccr>
-References: <20261213144138.99522-1-shengchao.guo@oss.qualcomm.com>
- <20261213144138.99522-3-shengchao.guo@oss.qualcomm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF38606A31A;
+	Sun, 27 Dec 2026 00:36:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF38606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+Received: from [127.0.1.1] ([240e:341:4d3b:2900:3ac7:3a7d:1fba:7fad])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 91919A0C; Sun, 27 Dec 2026 08:36:25 +0800
+X-QQ-mid: xmsmtpt1798331785tcrspqxre
+Message-ID: <tencent_F19FDFB95AF76282312A257932571DCCEF05@qq.com>
+X-QQ-XMAILINFO: NwebEXNZyX/5Jm9J1vz1zhTrV8Bo8Ru0Jkzdhmg+Nsle+WsscJWRbYpVdmoOGo
+	 cHZGXulnKcNRkzyMi6NhTc568yNHEW2LzStHpPjQINrTdv315TMGEQP46V1gMTmTbalVZbRnlUIR
+	 DbDH3V4c/sJpch90yW6ILGRYbTWUPfdwS9QoKnyQTn+xAkPFVIGdUJH2Gt/lGAZGAAZxGC+fVtdJ
+	 C/ZLa+0z8QTd5NSF1KSagpHAsI3QIlMNQvbaWRNYaVyPWIq4fQEfbnYHWyES/dZXkU4McnA/4aL1
+	 qZrMqdiU3FiliWyH1WQxcLj0efP7ddURU+Tp1ZEwQT1Pl+Q48GXrAbC7bfootDj2b9Xjq3+86DBM
+	 oHF2g++yGstt/tIZQ4cPybWQ898KKYnI3ZvngGr9Y0ztdSQQQRu/6mnI4v+9VN7pACcOAw5dQGQu
+	 of1iiGTtMTUb+LuBka0DgDA10yD9fh9Y+xd330aUaskXVft4RojoAiRnwfc+uYC1FIRT7WYwQLJZ
+	 IwWJeV13U7mRr/YRBgJY2lzJ8mjCLnUg+MN0T/3JxS9UwdsT+gZSm3zM85zYPkidzDGIh4Ba/Zbi
+	 zmKfqVoMEaSB5zo95xWy0VSST8vHSY9tlunGhLR8hYBB6fwnE83FYyNXCUpGj4S1KYcCjt6cx0hx
+	 psQjlH70XIYf4KGfjSCbtZ0LzabzjPnxpUheJrJFeCQWJKjhCopckvT2wMSq7YGyc83YuIAXa2Ix
+	 jWq5gfcIoAZU9BBqest/o3B5chTB4JVLdr2Qcuvy4whU14DYWAjNMPzmCqjUalc6nKcTXlvIXjnY
+	 gw1s2CUHyNtRcgb3HlkpVx6Tm8V8hlUlDFmcKgFbr/o7HGGXUCIb5Q4Vnswgm7Sjo1a0RztYPHyX
+	 CKB2WRyre8iDYM51tUt9Txwmdv7CighpE+C6nHjmNoCq9Iva5HKkm0bDH/frM9+WgpCWzTKWTCs7
+	 fqyRbnuwJsxg66sl198J13PCzx0K8L8NNaq2z0bgPZd/cyHlKVs/cqPlrmb5q/UmssY5ZtUUYZgK
+	 BcbmrbMUIsUhp/MprI51FW0HdHefdmXEMvHWM+Roo0LqX0cSsNzluIUiDNO+rdIc5vboJePg==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Superboy188 <2704706375@qq.com>
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, Superboy188 <2704706375@qq.com>
+Subject: [PATCH] ALSA: hda/realtek: Fix speakers and mute LED on HP ENVY 13-ad1xx
+Date: Sun, 27 Dec 2026 08:36:25 +0800
+X-OQ-MSGID: <179833178510.4301.8890180003918013556@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,103 +65,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261213144138.99522-3-shengchao.guo@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDAwMSBTYWx0ZWRfX8ehlJXlq3Tdk
- aNV1SPjNEiJwBS3q8gQ3h/JA9A065mAfd3ZyGKDXz7fqqtbmJequgNdAzj7BGK865WPMJOOAl/o
- /3OVdjlsslk5Ej9UDUijqEebwTOBmFY=
-X-Authority-Analysis: v=2.4 cv=NIFAaE6g c=1 sm=1 tr=0 ts=6b305d4e cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=8nJEP1OIZ-IA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=lmccq1kd3XM3FzZCTEUA:9 a=3ZKOabzyN94A:10
- a=wPNLvfGTeEIA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-GUID: wYrtPs-VMwpvVGWcw3w-oyvTYYcRF2Fe
-X-Proofpoint-ORIG-GUID: wYrtPs-VMwpvVGWcw3w-oyvTYYcRF2Fe
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDAwMSBTYWx0ZWRfX5aXUBLmSlKUG
- Hfdb8pwVkERMS6LLJWlY84dS5bLL9Qj3FT1DL/s499ve1dLWyzjftg9mLWN5sbVAvhqGmNi0tSq
- NNlGTjbEUWmSudHDiinHq1KZPnn1vY26waqVUJc1Am0VKYpisnTj/cfc3vCCrUsHr6WIM6bd3et
- UWIMn0Jra+vyePN12zngW4ICSXOIWrPfhSFB7rZ41Q6gZnYmpbiHWHa2Xo5WznUU0y1my0WBstY
- XGVQs/DiJUUIgIBmz22/PVZMIC42xgsf+rgWZP6bXJt2viC7szT2IXGWzNqiiix8T6xg7FR73gJ
- 6YR2Ht6L5j0gNZOqsnynFoH4Vk+JfcZ9hOD4R0kB8qm+m0r7IqTBHzWTIIW+/Ws1zImz+Ke3hjk
- LZTppPd5tmKMsBhIitwWXC6yNUzD6CFb0J3A7lKTagIPvqQo0RDTepyXMxfS562cLdQybESvMzT
- HzGL8hwA6FCDm2uSfaA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-26_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 spamscore=0 phishscore=0 priorityscore=1501
- suspectscore=0 adultscore=0 clxscore=1015 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612270001
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email-compatible-python
 
-On Sun, Dec 13, 2026 at 10:41:38PM +0800, Shawn Guo wrote:
-> The memory of an exported dma-buf, of an invoke context and of the init,
-> map and mmap buffers of a fastrpc_user is allocated against a compute-cb
-> device. Userspace may release it only after the channel has been removed,
-> e.g. when a fastrpc daemon closes its dma-bufs in response to the remote
-> processor crashing, but fastrpc_rpmsg_remove() destroys the compute-cb
-> devices right away. Once a device is deleted, iommu_deinit_device()
-> frees its IOMMU domain and clears its dma_iommu flag, so the later
-> dma_free_coherent() is handed a freed device:
-> 
->   Unable to handle kernel paging request at virtual address 0000d4d5dddf6748
->   ...
->   CPU: 7 UID: 0 PID: 735 Comm: cdsprpcd ...
->   pc : dma_free_attrs+0xbc/0xfc
->   lr : dma_free_attrs+0x50/0xfc
->   Call trace:
->    dma_free_attrs+0xbc/0xfc (P)
->    fastrpc_release+0x28/0x40 [fastrpc]
->    dma_buf_release+0x40/0xa0
->    dentry_kill+0xec/0x2d4
->    finish_dput+0x1c/0x90
->    dput+0x3c/0x40
->    __fput+0x110/0x2f0
->    fput_close_sync+0x40/0x100
->    __arm64_sys_close+0x38/0x7c
-> 
-> A reference on the device would not help, as the IOMMU domain goes away
-> at device_del() regardless, and the buffers can't be freed at channel
-> removal either, as userspace may still have them mapped.
-> 
-> Keep the compute-cb devices for as long as the module is loaded instead.
-> Create them without a parent, so that they don't hang off the rpmsg
-> device, reuse them on a later probe of the channel, and only invalidate
-> the sessions on removal. Destroy them at module exit, by which time the
-> exported dma-bufs and open fastrpc files, which pin the module, are all
-> gone. A device that failed DMA/IOMMU configuration is still destroyed
-> straight away, as nothing can have used it.
-> 
-> The issue is seen on Nord Ride by crashing a CDSP while cdsprpcd holds
-> a fastrpc dma-buf.
-> 
-> Loïc Minier found that it also fixes SoC resets on ADSP recovery on the
-> Glymur CRD with v7.4-rc6. fastrpc_rpmsg_remove() runs before the remote
-> processor is stopped, so destroying the compute-cb devices tears down
-> their IOMMU domains while the DSP may still be accessing them.
-> 
-> The change builds on the driver creating the compute-cb devices itself,
-> so it depends on "misc: fastrpc: iterate CB nodes manually instead of
-> of_platform_populate" and "misc: fastrpc: move ADSP duplicate session
-> creation to the driver", both queued for v7.5.
-> 
-> Fixes: f6f9279f2bf0 ("misc: fastrpc: Add Qualcomm fastrpc basic driver model")
-> Cc: stable@vger.kernel.org
-> Tested-by: Loïc Minier <loic.minier@oss.qualcomm.com> # Glymur CRD, v7.4-rc6, mainline and next-20261210
-> Tested-by: Andrey Derkach <gabin278@gmail.com> # Xiaomi Mi 9 SE (SDM712), backport to 7.3.7
-> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> ---
->  drivers/misc/fastrpc.c | 77 ++++++++++++++++++++++++++++--------------
->  1 file changed, 52 insertions(+), 25 deletions(-)
-> 
+HP ENVY 13-ad1xx (PCI SSID 103c:83a8) uses a Realtek ALC295 codec paired
+with an external ALC1309 smart amplifier (I2C address 0x12) for its four
+internal speakers:
 
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+- Pin 0x14 drives the top speakers via ALC295's internal Class-D amp,
+  but BIOS leaves its default pin config disabled (0x411111f0).
+- Pin 0x17 drives the bottom speakers via the external ALC1309 amp.
+- Simply enabling Pin 0x14 causes the auto-parser to assign Pin 0x17 to
+  DAC 0x06, which lacks hardware volume control, and leaves the ALC1309
+  uninitialized so the bottom speakers are quieter than the top speakers.
 
-Tested-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> # SM8150 HDK
+Enable Pin 0x14 (0x90170110) and chain ALC295_FIXUP_HP_X360, which
+removes DAC 0x06 from Pin 0x17 (sharing DAC 0x02 hardware volume across
+all four speakers), initializes the ALC1309 amp via Node 0x20 COEF I2C
+writes on init/resume, and chains ALC269_FIXUP_HP_MUTE_LED_MIC3 for the
+mute LED and auto-mute handling.
 
+Tested on HP ENVY 13-ad1xx (103c:83a8): all four speakers, hardware
+volume control, mute LED, internal microphone, headphone jack detection,
+and suspend/resume (including unplugging headphones during suspend) all
+work properly.
+
+Signed-off-by: Superboy188 <2704706375@qq.com>
+---
+ sound/hda/codecs/realtek/alc269.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 4914343..67cd88f 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -4561,6 +4561,7 @@ enum {
+ 	ALC256_FIXUP_HUAWEI_MACHC_WAX9_PINS,
+ 	ALC298_FIXUP_HUAWEI_MBX_STEREO,
+ 	ALC295_FIXUP_HP_X360,
++	ALC295_FIXUP_HP_ENVY_13_AD1XX,
+ 	ALC295_FIXUP_HP_PAVILION_X360,
+ 	ALC295_FIXUP_HP_CW1XXX,
+ 	ALC221_FIXUP_HP_HEADSET_MIC,
+@@ -6063,6 +6064,15 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.chained = true,
+ 		.chain_id = ALC269_FIXUP_HP_MUTE_LED_MIC3
+ 	},
++	[ALC295_FIXUP_HP_ENVY_13_AD1XX] = {
++		.type = HDA_FIXUP_PINS,
++		.v.pins = (const struct hda_pintbl[]) {
++			{ 0x14, 0x90170110 },
++			{ }
++		},
++		.chained = true,
++		.chain_id = ALC295_FIXUP_HP_X360
++	},
+ 	[ALC295_FIXUP_HP_PAVILION_X360] = {
+ 		.type = HDA_FIXUP_VERBS,
+ 		.v.verbs = (const struct hda_verb[]) {
+@@ -8021,6 +8031,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x82bf, "HP G3 mini", ALC221_FIXUP_HP_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x103c, 0x82c0, "HP G3 mini premium", ALC221_FIXUP_HP_MIC_NO_PRESENCE),
+ 	SND_PCI_QUIRK(0x103c, 0x832e, "HP 250 G6", ALC282_FIXUP_HP_250G6_EQ),
++	SND_PCI_QUIRK(0x103c, 0x83a8, "HP ENVY 13-ad1xx", ALC295_FIXUP_HP_ENVY_13_AD1XX),
+ 	SND_PCI_QUIRK(0x103c, 0x83b9, "HP Spectre x360", ALC269_FIXUP_HP_MUTE_LED_MIC3),
+ 	SND_PCI_QUIRK(0x103c, 0x841c, "HP Pavilion 15-CK0xx", ALC269_FIXUP_HP_MUTE_LED_MIC3),
+ 	HDA_CODEC_QUIRK(0x103c, 0x8486, "HP Pavilion x360", ALC295_FIXUP_HP_PAVILION_X360),
 -- 
-With best wishes
-Dmitry
+2.98.0
+
