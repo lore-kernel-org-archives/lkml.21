@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798370569;
-	b=nGJp9H4g3Wx1uIXJaiS6gyE47zUIp2MBCnjl3Q/WILC9LjSvFRkwBp+uyI+cuKrgyMg2
-	 BUkhXkBqLr4l+eQYoYy9Vi2z9oshfuEL9dgDujTQqQ17EJ8pssKBt1tE5mYGCaqPl8dNO
-	 95rL1a4eEEEiZehMsC623sJPbqQMUsMpaE8T7vtGn6e8HIcYFX0Wo+02uzDVuaflBtIF6
-	 RtSKXMh9BeWe5KDBbhsnkhLejpi6egCtA4prsHPWXa3PBOQ8TT8z0NrV8ha+rw2/QpTJN
-	 t0y1vX09TGg0Nxa8DVvvhmXUKcl+2yIDVNWLDMr1n/4QJdbV66Hmst4b3w/x5xF3ogw==
+	t=1798370570;
+	b=ywNgTYDa+MdYzPXBIlcG7ssHxQEBTASsackLtMHx4+ctn5TSHQBosRte6SCTfw1Ia0Vj
+	 mjgGJITu8eq8+6iRFIsO0UuSV7lvNsRxiGGf5eaVCzn4ghjC9F8EGV7oVjwGqjKr1b0tb
+	 lz8rUO/HNFFQP8rnrhwAffKzpi76Mwdq51I1ibiVKpXFZBK2m9vUCsL83/DFJT1louScS
+	 oj4mfYq0O/K0hzXn2limWDKZcWeOU/U4S8VkT0l0qR/KkKhcTUZa98mR3jxEix6YTLfqL
+	 ha6NNyd8x6GEg+lMLoMZDmaZ452LK9OPd6WrNryNP90+R7V+nFf9pKdDrZB6wkHKZWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798370569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798370570;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DjHmhgXgOjflucHdvFAzlKcyxlNXG1VNAEy1RG8HHCQ=;
-	b=lDpJx9LfZJf0b3TDRjt+ZM61zsgaHIpsVjBcBKN6wnB6uG2h5S3xRWHmLZNl3et3yyPu
-	 DNBJ/pNsQsJqKPRW84H+A8TOWYyqGy9jB2V/PUFg54FGAJ90PrhKlkmrFp55QVA3WuLph
-	 Ru2S+ulcvcyxMg6yQx28XGyw2AshFHez4yl4heByaj48NBc3iG8gIEpIypHSxE15h0s7b
-	 2SWWWHe78/Yd5ruDcidXG18ijuhATP8fzK4CZvPGqPRAiph/SNpHpLr2SPxIV3WyI1MIR
-	 h6tt3d09t91nK6ZRsVn59NOlet6xLD3u+a4dzJqtTkgmF/ya6Rx+mdy4Yw7F9o3vgng==
+	bh=4lJUqrwd7pNpV/q+ZMr2+rIN+oapA4TcgyBEEIVMAb4=;
+	b=DYBU3pdSAerlyMsMwRc/M9q7vOt9WtUVHbz9MW6aXyJabLgXRpjlJLFdxAEVm07EXZjr
+	 o7G3s+O3w4na6ifYQkQqojVA6UaP+OWPO3XDiwnDG5kP5vd54E/lSunAygaOPzOdPODcG
+	 7UxBu9PgKalglvN8Ar4dnlJAfmkV+L/pOR2Lma1+P2CtgW3fm4m9TG4qpksTuOza6q9X3
+	 x2lo4hQqV2f4F5/NfxK9DsTRxL2YjRIHlAIH9ADqnRKLoVdj8JVUwfpp68K/evskFX+xx
+	 eN90+bxXZec6FwxzF2qgTVKIgX8ugbjV9lNNQ3I/i1D8r3Gg4bNvuglW3xj4D0J5rzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f4MBDDhn;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EGGy9UGv;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8FA8606A683
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 11:22:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8FA8606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F603606A33E
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 11:22:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F603606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f4MBDDhn
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38d03109f4cso198153eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 03:22:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EGGy9UGv
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a2a394335so5977142eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 03:22:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798370568; x=1798975368; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798370570; x=1798975370; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DjHmhgXgOjflucHdvFAzlKcyxlNXG1VNAEy1RG8HHCQ=;
-        b=f4MBDDhnEisxT2Q3Rpgb7zThMYjlTA2cVG5tQVKTSwaWpaODHK1TJQO8iH0mB7NtHi
-         BV250y6gpXQ6EvTcWzyvH15zx0WIMWN5URvo8yCtwJE/AOdFB+IBMgVOj0ctUcVtsJIv
-         7djAn2OsHVl54G7+ZILx0We7a3nHkoERQHwVwVTUX3/WrAw1gya9FWktp26aIkDnlJfE
-         OID5lvQvSeVoqIm3Q2FRZYBMUd3wT9daZ7UsoECHusMqT/+Sqj35jFSV6lwUIFYr4kki
-         r0/2fgXc9LeDPiCe+UTDlWHL12YKFYe4AV/zRc+A6stcG/jOovTwljLG2kgJa5NYKFvI
-         1TxQ==
+        bh=4lJUqrwd7pNpV/q+ZMr2+rIN+oapA4TcgyBEEIVMAb4=;
+        b=EGGy9UGvioTgx/PTbTVYzLQnHAE9lHMEHLZ78nxVCRHmVZ1dpXGf2P2eO8JWsKoeF8
+         AHUWedVjG6UY9K7FH63sOx72D4FqsI7nikUTo9ctLSPCyCAaz6JrBomkHlx5JwE6dfZJ
+         Ni71dfkq8169nMtglsthOgwJbqB9atz7pD6SfS0lp6JHX2hnNfaH7ehRGmxiMlAD7Bas
+         qKlrYEeO6XVhv+14dFlBY1rHiCpw6pJBPC8LipJ9be6cZYyaJsD8U7bkFhQWQvQcwy+0
+         ZUA4pfpuFRP2iZGJrS7BkYxs5lJcix79LRpfovb7xRVllFIkZK3Hk+e+2yn76AI1SXsj
+         y2YQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798370568; x=1798975368;
+        d=1e100.net; s=20260707; t=1798370570; x=1798975370;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DjHmhgXgOjflucHdvFAzlKcyxlNXG1VNAEy1RG8HHCQ=;
-        b=vQf9I69poW9H2/maSywxIx+meEoK4vhTYO5KnqvGwc/An5P6DnuzsRZZdURB8v3fXI
-         fuDAKlvcze43Y1hSAzNB4DXu2Xssi5jht5TxAMRaIQ6Z+ZVoY8z89zMwzdleqzWAD5h0
-         FahiKoICgG4BlZEy24/cKWAiBKaWmyjC2nU9XtbQM2D5g3XthOoFu1nNnEYqbLkKuDqW
-         iVAKTtIsxgNPxRMNo7k+hkuP0Dh1XyF2o+0Ymyw0Q9mn0apPDKgEtfw66aHJtdExMa9t
-         8VnU0ibonkn4fSbMO4wLjWC7ZvlJJogX69uLIRecbPKkI3imYRpoOI0wv7DgKa8oBdmy
-         CrZA==
-X-Forwarded-Encrypted: i=1; AL+hErG433FfmiFcfFp6+CSX9KYWFrTojnbZbjjNw9ye0ZjaLopSXZnBnecIHIiBkAZT7ybFgNqjwXv28xqy/XA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uErSVRctKDw1YhhyPp83bYkY1Lxzl3gpIV/5U2esy1CsuWGGf89
-	VmE5L1Nm2kLsF6T/OkGtGZ1xJWsIyGA61KhhisUR1vnkNfKrR8wocFx7
-X-Gm-Gg: AZFdTZdACc/Zd+VFE/pUSi2dC7Opxh8/KVmKSWtG7DiPnq+A81LHVBviZzwrXf+hxS9
-	jw6sccp7Qj1Gv0KFYJaCMuO/epz9Ejm85VQLS+x9p6UcTovzoxPgijdTM1lVo1yIUySQ/Jf9t9Z
-	5V1ibtAysesrg6upbZMNf/sa3Jgzd37tCBBJM3YlgaiptCb/p7mSA7InCOadT8Pkjnaa6SLHAiw
-	i4pTrJ1SXzP0sQjnl0Jx8eiwzEoPvcEzmm2k7iA/30b6fRxmRvXaH8XNFHlaszcHyyvaCBr9XS7
-	Yafaa4nK9buMm12VtsLtmOglLEvNZ67gcfWMkSwMR9qAxfgePOkzAJRZuVd7lNNr0L+8YajeDtr
-	vdg3VGlhQJJzs/IvyBe7h1AZ9ArFSaQmyE1ntH/4YAJxbbjylTeN9LkoSfKl7YkSzIqDZrDH2Jz
-	ZrsLnhI1fC59d1Vyfv+WSoJYClbR0j+ZfTXarxBoxD60PVqgq3KsjNRwsO0JQdUG16bDiFFQ1ZZ
-	cMIIYwK6gCFi/NnPx0Qbao2n792bbkqcPnCK4j2LrSt2sRt8T6nVnGHdfxduEMfugol3ClPqKDQ
-	H6oqlg5Nv/aSHhFTaxVUVnFStEfFwWnCZ9sk1mEUgzMa13HaKKnhzArZ7y7F/O8=
-X-Received: by 2002:a05:7300:546:b0:389:c26b:7cd2 with SMTP id 5a478bee46e88-38b27827efemr25537136eec.28.1798370567807;
-        Sun, 27 Dec 2026 03:22:47 -0800 (PST)
+        bh=4lJUqrwd7pNpV/q+ZMr2+rIN+oapA4TcgyBEEIVMAb4=;
+        b=UXbYEP6OZqMrPiYZ9UeNCvj1DH+Eu6vemPLjzS9scpwqfhDMOHEaebpxUhj7hAbis7
+         nA2jaMhd37n9yMt/THHaiVAHCzM+zYt+iLULHEjf5IPIOqoRFc09286pNYkUNCvSLHxp
+         56PfpIhO2hxOmQTJTd5wI+QVz3PtIY2yS9yQHr3eatNg158zhdEhKGhM+T6A8Ok6AGND
+         ewsg1IdC6sWll30qPyjXgNH1yelq0nhfqcgCYrCpsF2YOjYlW+2WYMoKKJTK9I0N+G4d
+         Dljm7Mdwfu9GC+hKdEBrp7XyZWayJbiUNYmCwBnfAV9KDUdjqnPF33LQ7gWeYzJq3GOp
+         K5NQ==
+X-Forwarded-Encrypted: i=1; AL+hErGX61JH1dRIuzzum2beQX6ojJnKNk+37eZA25d9QHVr5bWS1s8C76N7sXNsEXX2WBuSYnogvAUdli7IvE8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhRcZjbTJS6Tk5T+nWsrd/wDHa9YBAS/nLyvVDUa47SgX/vvgG
+	gaOqi/YPuQTwFqAsop/tMyoFE1DVZjm3ZNYKqurPMujgv1tFSWxdZEDN
+X-Gm-Gg: AZFdTZdl/F8ip2RS7Dfzl8XhjuWjKbXpkjg7yuUX+7fz9cp5NNjfIhMR0KPC53opmVW
+	76h3Yycnc8u9KNgz9v6nrbpSbzsC7qiFN2MOl5MQOa2BSEWa2rPgQ/4Bbjz2G5rRtDMKPp8QT9w
+	019ydaJZ6zvCcWcLuj+svccxYTHXRfeCK2K4Ryz/Di11IQ0vrnB2KMOimgX3r5aCiG34Zql/agZ
+	fPg9v/QnZVbgQesAilUPL3xcjdnxXdb1rvH5KMW9FgGBStjjcsubOB3dRMjCGkkPTqJp0vSMn9u
+	TJLn2TCkKiw6gN4OfjcgtdzQ4WjbCqSLmzAKLjsjP3HnaJ4MMQ1lIiSGCwC6fbDMrSFkyAY3rrg
+	Hrqwf0n0RUeO/qkw6Ae9uNf+taw0D+5Qw38T4KNP4R4d56TlDpqKSS6k/6T6SS8CZm0FN5m8NTb
+	3ih5iaSjA4ePOQmVnj8KD7zvUoZgV+9YjkrERH6+8i8Q9scZ5X0kXXUFoa5b4/fTkx8A6gGJeCD
+	u/R9W/cGDBWrPp0zwmVBBS+kpzIOIy7DurLGEg2rfPZKw7D8/7Oz9y69RiYU8EpGNeTcIM0kCoL
+	PQHHSVrgv+8ungrtNFyLXuZ1jA8ffLLQo4HCgdrIcRYNbB6rF/2CKy0xNx4SlOSe8fZW+QqEW4i
+	umkYa42fy
+X-Received: by 2002:a05:7300:5b88:b0:387:4c40:b7a0 with SMTP id 5a478bee46e88-38b182a9d4amr23274094eec.14.1798370569590;
+        Sun, 27 Dec 2026 03:22:49 -0800 (PST)
 Received: from penguin.lxd ([12.187.136.98])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm74371157c88.1.2026.12.27.03.22.46
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm74371157c88.1.2026.12.27.03.22.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 03:22:46 -0800 (PST)
+        Sun, 27 Dec 2026 03:22:48 -0800 (PST)
 From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
 To: hannes@cmpxchg.org,
 	yosry@kernel.org,
@@ -94,9 +95,9 @@ Cc: rientjes@google.com,
 	willy@infradead.org,
 	senozhatsky@chromium.org,
 	baohua@kernel.org
-Subject: [PATCH v9 06/10] crypto: acomp - Define a unit_size in struct acomp_req to enable batching mm: zswap: Set the unit size for zswap's compression request to PAGE_SIZE
-Date: Sun, 27 Dec 2026 03:22:21 -0800
-Message-Id: <20261227112225.32140-7-kanchanapsridhar2026@gmail.com>
+Subject: [PATCH v9 07/10] crypto: acomp - Add bit to indicate segmentation support
+Date: Sun, 27 Dec 2026 03:22:22 -0800
+Message-Id: <20261227112225.32140-8-kanchanapsridhar2026@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
 References: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
@@ -111,179 +112,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-We add a new @unit_size data member to struct acomp_req along with a
-helper function acomp_request_set_unit_size() for kernel modules to set
-the unit size to use while breaking down the request's src/dst
-scatterlists.
+This patch adds segmentation support for compression.
 
-An acomp_alg can implement compress batching by using the
-@req->unit_size to break down the SG lists passed in via @req->dst to
-submit individual @req->slen/@req->unit_size compress jobs for batch
-compression.
+Add a bit to the crypto_alg flags to indicate support for segmentation.
+Also add a helper for acomp to test whether a given tfm supports
+segmentation.
 
-The folio's pages for the compress batch can be retrieved from the
-@req->src scatterlist by using a struct sg_page_iter after determining
-the number of pages as @req->slen/@req->unit_size.
-
-Please note that acomp_request_set_callback() sets the @req->unit_size
-to 0.
-
-As per Sashiko's suggestion, acomp_fbreq_on_stack_init() copies over the
-unit_size from @old to @req, so as to match the behavior of
-acomp_request_clone().
-
-In zswap_acomp_req_init(), the unit size for zswap's compression request
-is set to PAGE_SIZE after the call to zswap_set_acomp_req_callback(),
-which initializes the unit size to 0. The req's unit size is left
-unchanged at 0 for the zswap async decompression request since
-crypto_acomp does not support decompression batching yet.
-
-Suggested-by: Herbert Xu <herbert@gondor.apana.org.au>
 Co-developed-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
 Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 ---
- include/crypto/acompress.h          | 49 +++++++++++++++++++++++++++++
- include/crypto/internal/acompress.h |  1 +
- mm/zswap.c                          | 16 ++++++++--
- 3 files changed, 63 insertions(+), 3 deletions(-)
+ include/crypto/algapi.h             | 5 +++++
+ include/crypto/internal/acompress.h | 5 +++++
+ include/linux/crypto.h              | 3 +++
+ 3 files changed, 13 insertions(+)
 
-diff --git a/include/crypto/acompress.h b/include/crypto/acompress.h
-index 5d5358dfab73..6462fc46f4ec 100644
---- a/include/crypto/acompress.h
-+++ b/include/crypto/acompress.h
-@@ -79,6 +79,7 @@ struct acomp_req_chain {
-  * @dvirt:	Destination virtual address
-  * @slen:	Size of the input buffer
-  * @dlen:	Size of the output buffer and number of bytes produced
-+ * @unit_size:	Unit size for the request for use in batching
-  * @chain:	Private API code data, do not use
-  * @__ctx:	Start of private context data
-  */
-@@ -94,6 +95,7 @@ struct acomp_req {
- 	};
- 	unsigned int slen;
- 	unsigned int dlen;
-+	unsigned int unit_size;
- 
- 	struct acomp_req_chain chain;
- 
-@@ -329,9 +331,56 @@ static inline void acomp_request_set_callback(struct acomp_req *req,
- {
- 	flgs &= ~CRYPTO_ACOMP_REQ_PRIVATE;
- 	flgs |= req->base.flags & CRYPTO_ACOMP_REQ_PRIVATE;
-+	req->unit_size = 0;
- 	crypto_request_set_callback(&req->base, flgs, cmpl, data);
+diff --git a/include/crypto/algapi.h b/include/crypto/algapi.h
+index 05deea9dac5e..7d406cfe5751 100644
+--- a/include/crypto/algapi.h
++++ b/include/crypto/algapi.h
+@@ -280,6 +280,11 @@ static inline bool crypto_tfm_req_virt(struct crypto_tfm *tfm)
+ 	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_REQ_VIRT;
  }
  
-+/**
-+ * acomp_request_set_unit_size() -- Sets the unit size for the request.
-+ *
-+ * This is a helper function that enables batching for zswap, IPComp, etc.
-+ * It allows multiple independent compression (or decompression) operations to
-+ * be submitted in a single request's SG lists, where each SG list ("segment")
-+ * is processed independently. The unit size helps derive segments from a
-+ * single request. crypto_acomp does not expect the segments to be related in
-+ * any way.
-+ *
-+ * Example usage model:
-+ *
-+ * A module such as zswap that's configured to use a batching compressor, can
-+ * accomplish batch compression of "nr_pages" with crypto_acomp by creating an
-+ * output SG table for the batch, initialized to contain "nr_pages" SG
-+ * lists. Each scatterlist is mapped to the nth destination buffer for the
-+ * batch. Depending on whether the @req is used for batch compress/decompress,
-+ * zswap must set the @req's source/destination length to be
-+ * "nr_pages * @req->unit_size" respectively.
-+ *
-+ * An acomp_alg can implement batch compression by using the @req->unit_size
-+ * to break down the SG lists passed in via @req->dst to submit individual
-+ * "@req->slen/@req->unit_size" compress jobs to be processed as a batch.
-+ *
-+ * Similarly, zswap can implement batch decompression by passing an
-+ * SG table with "nr_pages" SG lists via @req->src to process
-+ * "@req->dlen/@req->unit_size" decompress jobs as a batch.
-+ *
-+ * This API must be called after acomp_request_set_callback(),
-+ * which sets @req->unit_size to 0. This makes it easy for users of
-+ * crypto_acomp to rely on a default of not opting in to batching.
-+ * Users such as zswap opt in to batching by defining @req->unit_size
-+ * to a non-zero value for use by acomp_algs supporting batching.
-+ *
-+ * @du would be PAGE_SIZE for zswap, it could be the MTU for IPsec.
-+ *
-+ * @req:	asynchronous compress/decompress request
-+ * @du:		data unit size of the input/output buffer scatterlist.
-+ */
-+static inline void acomp_request_set_unit_size(struct acomp_req *req,
-+					       unsigned int du)
++static inline bool crypto_tfm_req_seg(struct crypto_tfm *tfm)
 +{
-+	req->unit_size = du;
++	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_REQ_SEG;
 +}
 +
-+
- /**
-  * acomp_request_set_params() -- Sets request parameters
-  *
+ static inline u32 crypto_request_flags(struct crypto_async_request *req)
+ {
+ 	return req->flags & ~CRYPTO_TFM_REQ_ON_STACK;
 diff --git a/include/crypto/internal/acompress.h b/include/crypto/internal/acompress.h
-index 9cd37df32dc4..c50697b7052f 100644
+index c50697b7052f..3020b670ce00 100644
 --- a/include/crypto/internal/acompress.h
 +++ b/include/crypto/internal/acompress.h
-@@ -233,6 +233,7 @@ static inline struct acomp_req *acomp_fbreq_on_stack_init(
- 	crypto_stack_request_init(&req->base,
- 				  crypto_acomp_tfm(crypto_acomp_fb(tfm)));
- 	acomp_request_set_callback(req, acomp_request_flags(old), NULL, NULL);
-+	req->unit_size = old->unit_size;
- 	req->base.flags &= ~CRYPTO_ACOMP_REQ_PRIVATE;
- 	req->base.flags |= old->base.flags & CRYPTO_ACOMP_REQ_PRIVATE;
- 	req->src = old->src;
-diff --git a/mm/zswap.c b/mm/zswap.c
-index 98a2a6a52d11..430fb201c46b 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -839,7 +839,8 @@ static void zswap_set_acomp_req_callback(struct acomp_req *req,
+@@ -189,6 +189,11 @@ static inline bool crypto_acomp_req_virt(struct crypto_acomp *tfm)
+ 	return crypto_tfm_req_virt(&tfm->base);
  }
  
- static int zswap_acomp_req_init(struct zswap_acomp_req *areq,
--				struct crypto_acomp *acomp)
-+				struct crypto_acomp *acomp,
-+				bool comp_req)
- {
- 	/* acomp_request_alloc() returns NULL in case of an error. */
- 	areq->req = acomp_request_alloc(acomp);
-@@ -849,6 +850,15 @@ static int zswap_acomp_req_init(struct zswap_acomp_req *areq,
- 	crypto_init_wait(&areq->wait);
- 	zswap_set_acomp_req_callback(areq->req, &areq->wait);
- 
-+	/*
-+	 * For compression requests, this should be called after
-+	 * acomp_request_set_callback(), which initializes req->unit_size to 0.
-+	 * Since crypto_acomp doesn't support batch decompression yet, leave the
-+	 * req->unit_size as 0 for the async decompression request.
-+	 */
-+	if (comp_req)
-+		acomp_request_set_unit_size(areq->req, PAGE_SIZE);
++static inline bool crypto_acomp_req_seg(struct crypto_acomp *tfm)
++{
++	return crypto_tfm_req_seg(&tfm->base);
++}
 +
- 	mutex_init(&areq->mutex);
- 	return 0;
- }
-@@ -884,13 +894,13 @@ static int zswap_cpu_comp_prepare(unsigned int cpu, struct hlist_node *node)
- 		goto fail;
- 	}
+ void crypto_acomp_free_streams(struct crypto_acomp_streams *s);
+ int crypto_acomp_alloc_streams(struct crypto_acomp_streams *s);
  
--	ret = zswap_acomp_req_init(&acomp_ctx->comp.areq, acomp_ctx->acomp);
-+	ret = zswap_acomp_req_init(&acomp_ctx->comp.areq, acomp_ctx->acomp, true);
- 	if (ret)
- 		goto req_fail;
+diff --git a/include/linux/crypto.h b/include/linux/crypto.h
+index bfad00a1339c..f06441c8310d 100644
+--- a/include/linux/crypto.h
++++ b/include/linux/crypto.h
+@@ -138,6 +138,9 @@
+ /* Set if the algorithm cannot have a fallback (e.g., phmac). */
+ #define CRYPTO_ALG_NO_FALLBACK		0x00080000
  
- 	/* Skip the per-CPU request when decompression can use the stack. */
- 	if (acomp_is_async(acomp_ctx->acomp)) {
--		ret = zswap_acomp_req_init(&acomp_ctx->decomp, acomp_ctx->acomp);
-+		ret = zswap_acomp_req_init(&acomp_ctx->decomp, acomp_ctx->acomp, false);
- 		if (ret)
- 			goto req_fail;
- 	}
++/* Set if the algorithm supports segmentation. */
++#define CRYPTO_ALG_REQ_SEG		0x00100000
++
+ /* The high bits 0xff000000 are reserved for type-specific flags. */
+ 
+ /*
 -- 
 2.39.5
 
