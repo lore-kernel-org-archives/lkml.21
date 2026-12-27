@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798391747;
-	b=qikBN8E/aecFYN8+lw9/C77z7sodf/PtU7KBuAI+EAUhU0H2laTE6wZL7UZUAcwACS0b
-	 nxXqnV80twexE42LDoXRHS2TPjcz4cbZAmbdqlTl6NKeUThaXpUCsu2Vz5cMKC3nHksCF
-	 LEPfCDPOE3/V++RfzdWfmn24WyP0MEBnevBTJDkHUHr9G3hngC1TEOuT+8XZ8p5cESdLS
-	 7yLSYBKfK71lGvjpi0qR71VpkNyQ9HijqhazoP5CTOhMnik4qYv1gs6dcy+XRhJWNNwW/
-	 5lPiDCW7WLQwLiXAC5Q2NCnsHHiLOTpTnMuDxqU9LTf8kv48+0aOIVfHUAX+XitQCrg==
+	t=1798391744;
+	b=sbgjUIF5Gnx3g+SyBKqXvtZ5QNl9XqRYL//dTaaouOr3cjwS2nd95OJ2uFGDLSemECF9
+	 2cseDdePWSCkNWg7q3Ri7PAUY6SQoKoqiiHiM52+Um1Cp0+UWotuhPFVi5hr8jXQZPSbN
+	 OCToHe0ycc57Ez+qpAysU13dDiDWU5mfnpP9lylsQR2GXXi4mkwxni/uDoYoMwe4xeQy/
+	 TMnAGIrbmanNQrXdJM9Vy9POpwBE+TPPokoiktNIvKJykccyOsg2AzIWlwKooTRVhLaJ+
+	 NWNioI4PL71qW3Stt0yeSj5eXeZdbr6pBN5G0PbnVj8QeztaW2fa9nJ+8TmUQ270xbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798391747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798391744;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qX2c5RWNIdvtic/HrVPqym/d5LSbIDEilmaJ793PZ7Y=;
-	b=O+cvi6us2S6XDRbNFTzvXlAnkWKDQRIy/V3KYw2bEupXaBh6KGK/jgZteArjZe4nbs9y
-	 H+jAokryJyzXPma07DMfjcekJDS2LAt2rlYYXqUUnPoT5COo1PBsQWKhD8PV+DVCmIpnO
-	 lNJVjSg+MQUZPOjz95TKO5aF0v7sXfDlBsy1j8ooqYFEcHNgTiEueEtffPIQAVtNP8RAP
-	 EkCGbl7mJXcXfFxvhXmPEb9yniFpAkq6PuOyEqEkC3m45D1rarPZ9/82TmUdOtelyPXpu
-	 9f13rEkYZvHaaOnP5rwvDGDkX4ZBK/hhzGdv8SOY9bLj/W6rTNIh+VREdMGcvOHnvKA==
+	bh=EBTrvJw02npjKbwiFXHDHe0jJSc6XQ+yfvGxroNla9Q=;
+	b=oB58wb08EuoJ5w8QBaK5Tv34HmHRiHP2Ehwh7ciuASew1aa1R7G24r+jSLD7LdhXnG4R
+	 wrxQH8jEvC08gye06ELIHH2u2HZ+THO+clfzz5tboyxsMFxUx7qZzodynTZZZ2D4VRdEc
+	 se/5sdN9emNt8yxK4vBwqEP4lHF+p0HZwDjDe+SHUkADo2eHBcpAnSqr007nIbnADw0dD
+	 72G8aPMv7qdw9z9a68LITs+2tHwnxN+alZU5d62S6KiVjaVj9KjpFeZ/+HHJbqQIQUv28
+	 rVBROaMXnqulqIxOGsRpO/C4+I28oZT38ERRH3cQbK+iYcqkqs6Ioz1VrnZlkKYcYRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="l0bF8pq/";
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNFjSqJa;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219A2606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:15:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 219A2606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 696A6606A325
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 696A6606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l0bF8pq/
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38adaf3b69aso4904184eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:15:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNFjSqJa
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab58f2d41so11126242eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:15:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798391746; x=1798996546; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798391742; x=1798996542; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qX2c5RWNIdvtic/HrVPqym/d5LSbIDEilmaJ793PZ7Y=;
-        b=l0bF8pq/b85nl/EJ82XQrydQ3fTHibNAxMYO8s/IQ+Y7gI+HSFMoKcOgDliv/jBGiu
-         BFR4DM24DpUoY1NNa75F8K6GvRPiqrcU/UkHSMgiG69sY0UHBZ347j2eFVq8l1xS2nck
-         ZQ/s4/lxDTCxoxaIVeHziGl+98dJFc4AZ8S2Ivhy3nzg8IAQ37U+Z0Ycz4M6TSo82l2W
-         76DDHYAPpPVCHmn3DxJfOV9dMRt1/rSEMraSLg+QmcK9/KXTwx9uGoocQMujRVcSzq5D
-         9Avkp9GDMMIlphlfVa1pykOCL8o7DIWYf/IMs+mOfAyCUyHYSSUCOaeWg7koXbRH6zWB
-         mMOw==
+        bh=EBTrvJw02npjKbwiFXHDHe0jJSc6XQ+yfvGxroNla9Q=;
+        b=LNFjSqJaR0z862/krkKmHsozbwBjE/QF5GMS/dAfxajcmi81X4DK2DLO9uUqGNz81r
+         /tJ+XWOmaElJTZw2xUkewch90UO5pOr1KUr7Jftv+o8zv9ElI4BO5dqwUa+dt/ssxM4M
+         6KN26uvNXnb2Vl8jNVRw8itJJWN1fiiesHxChawT2k4CFahlsvabZupp8ArOnr/LtWjd
+         crWqbcHSQwu71rdV2dagcZaouZdGiH4aBt421e2o3OX4LHhK80fHttHUPDlIugbWnJ/w
+         k/F/bOyurpLLf5SM5qzJ7WvyQjGb7wDDVjI+WaqIl32Uryn7FvP0MF5+mA2fRjk6p3lt
+         YJAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798391746; x=1798996546;
+        d=1e100.net; s=20260707; t=1798391742; x=1798996542;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qX2c5RWNIdvtic/HrVPqym/d5LSbIDEilmaJ793PZ7Y=;
-        b=dLiyOVCt22FyBuHnRjMzLksVi9fqKGSCmNtphpsZoq+FqUJFVx8l3AL7e7Dt3rv+bX
-         rvwkoaa7eUxKmOFLg+64UTHAM8vFQAhF8qiFF2pA0jIcMgoSALg9mJeQgYOddvvREocy
-         t7mdhsP92ONPSgSm5H25ef7skg3zIeUHu3k83ULDvfamfWStxdI168S+GamnohpoAGyX
-         6M1lgRyk+prp3HIVe+z0dipHBaCzmHbDjntWWfUXB0tMdUKA5TzS8aPUJx2VnxrBe3Wb
-         5nKDDp4OYC3axEX106IVshTeIu34wpLAZhcqsoozGlE7XJOkvlDSh5hhN65RXaywnj3x
-         wY+g==
-X-Forwarded-Encrypted: i=1; AL+hErHjgWcATnJrS00kOVWFpIgzkFRLbL5VZmdmYavrujFUkB+HQR9Bp6tBkxWgFKs52bjdszG+SGjQpLutYF8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8phW0Y8Jl2rrU3neoTZcMOEmP0PGtxnaBleT+Fth2dqHuxPCo
-	vWgSN2mA+LWlKvFrTCSGEahZj+IvEfO0t/Z5K3NfrdWF3tixJeXQXmI+
-X-Gm-Gg: AZFdTZcyAqTEMXyDNkXAfFUjdgDWTf4Ar3nhjWSwbUb1y6dErOgH0sAVimkYdrukSOM
-	k21iiFgPIVxjJGzJsJusBWNlz9+Kn4vrWqLUJIyoYryh9qCZ4tPmIhX6siHWBjCLFhupEvDAT+z
-	gh2xSdXPYBzBqv1vtoqfjn2qb3ntWnRqeAnEynaDKUjT2+SPSdxq/INWx41hQVXWXGRsJz3+wBB
-	avrl0kfpI2zr6HzayIrC8sC/byOcnaye4v0axgxFBf+NlhllGMVl8Z2YQrAzprt5zIBeqUQbRBz
-	/A435ROHcQJB4Wnw1xLFHZcph/Ud5dC2n54oZDejBPexLBwVbv5SO58CVzy3fAuCngeUKmxYMKU
-	meq5f+DhQfZXwoF5VijDAJb5yXzDgfb/DKlpgWBwmLx9gAwMCFF+YaHiz3mvQw+OxnnbnnqmYMZ
-	h2DwLIt4Cu3HVZh0+qwhIZ0qEaUU9nleXtFvne30Ka8z8jRZvwJ/MLv44vtWYrDKARBHbi4Ubpv
-	N1dOUYRcmtrig2ujBVz9l+MAVOuroLRa6n1tDVtEDQAbgmCFTwK1k1lZT2jr4Z+kfnZQRiJXa7e
-	rZstn3hZHdhg9sK2nJ9PsZgz5r4xdu26a12VKT8oXZlh21TqKA5Qp25v9wjgBghoaW/ehN05RW+
-	zVGetnMiABoft5q0rpJf/n89OF5BI9lsC0nWIBNNssDr/esm/dvlz9ky1L7Zm18rzKA==
-X-Received: by 2002:a05:7300:238f:b0:38a:5ce0:3919 with SMTP id 5a478bee46e88-38b1822abadmr26147928eec.7.1798391746032;
-        Sun, 27 Dec 2026 09:15:46 -0800 (PST)
+        bh=EBTrvJw02npjKbwiFXHDHe0jJSc6XQ+yfvGxroNla9Q=;
+        b=bfJuDV2B7w2fvw7LuS6hi6oLj4dzIj1IxjyJu1yDMbK6jzHbBVz7D0rctKY31JecrW
+         dtYSi5NWmnrA78oBgcQGR+sMriYsulpTlS+Nlczi92OyPwN1yuu0Uf6fCkYkZwlWbP77
+         x0F3H5CPEEEkDyKMGY7pFdNfQEotBI1tkvebaeLQcOGOx523z1qScrDswmRLyRZ6Fg5E
+         0ClDuZ9FfB2H7t1FEtnz2nXAaq5LkUNuZtTwj/R3mf/kLX5ipprHlBFpX04EEiTF6r2Y
+         Ld6O01x2bgIrawHkco3XJ9hfv2KaMELw4lTKxubQhvr2fu3+d/eigF9MXqNPuCJ4/p6X
+         7iQA==
+X-Forwarded-Encrypted: i=1; AL+hErGiQo4CG8m59FboVGVJgPL0ufNLaaYyj+O/p++HuOOBm4A7cVBbTgS+Ux4AI6a8adPO2J+4v4oMO4Dc11Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGB0yJpkv3W8W0Bptb4HSngI6iAbVxLXqvLeWXAAeCmPhSqPsch
+	TnoEI9PC8cqkZ560fIyMs3X/PQ0/tstLCFb0FV9TD3WYVoxxhSszlB8C
+X-Gm-Gg: AZFdTZe+5GgILfDNvEGjzNMziQP0/Bo+X0ASr8n8kbXhHQVy25BA5EA5L8WRya1dGJF
+	kodKpr5Pmk0hfQ84J62qAAj40SxH2gChk6hfSweRUWG91djxdWEFGsf9fRUlheRjP9PtFAyUuK9
+	wCtJzEmKcxTikidsSd8iFSroekzRpHahpflPA+Bs+6QBpZZw/wRbX+cJEOVRPt9I2URjjIuWRT9
+	KHfeQ7mFWhmZApt/F6iIvgjQHtMnEcKzhC7u3tPv6KFqwBmfoGIGZ87fBpFLDHvKKv3IiiYaNEv
+	CR2ofCawk4DWF/7ykAagxHGYlcQqN4QiDTLOZysXNeaF5a/VQIaFlXlTxaDKN3yH2C1uMqz41V9
+	aIUko0qf+loZvv3unNvCPFvcr2zaMfX8CpeLk2m5kXs0p/NCip0BH2yRLWeiDuK2CwasA/4XFmu
+	yzNDUcdHiQLgQ5oYEIZu/2eep4p4LY97OmUU8XSEWid7CN+sHdsUSfskugUoyWyui/zuATfNg2Y
+	C0Aow8h8NYj32hRUn6a7X13su7aben1RqO4G9W0tzUXjLwLIVKtydK7trLQgtjiNQPWr9g46d/s
+	tNDh1PE1C8cw4JCfJKcsGWAybWG5kfTV8DPJGxIUT+z/QGR5yGxOAmsoRD8ck3QUQ4Lyn1sVcjy
+	boVBCMTo5wxg+UrPb/AfjYr7d2J/ZwuUI5JHQERDcxqujKGVEVuRydqf4ONcqAhwEpl/0r/15Ay
+	+3GGj+Mbj9Tkk=
+X-Received: by 2002:a05:7300:dc05:b0:385:5b47:8aad with SMTP id 5a478bee46e88-38b2790945emr21595818eec.19.1798391742198;
+        Sun, 27 Dec 2026 09:15:42 -0800 (PST)
 Received: from kernel.. ([185.220.238.42])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm16920703eec.19.2026.12.27.09.15.42
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm16920703eec.19.2026.12.27.09.15.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 09:15:45 -0800 (PST)
+        Sun, 27 Dec 2026 09:15:41 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
 To: paulmck@kernel.org,
 	josh@joshtriplett.org
@@ -91,9 +92,9 @@ Cc: Kunwu Chan <kunwu.chan@gmail.com>,
 	rcu@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 14/14] rcutorture: Test KVM result checking
-Date: Mon, 28 Dec 2026 01:15:16 +0800
-Message-ID: <079e748c0b0a46f84226041709dc5fc2dd7d5de0.1798390398.git.kunwu.chan@gmail.com>
+Subject: [PATCH 13/14] rcutorture: Test KVM reruns and saved QEMU commands
+Date: Mon, 28 Dec 2026 01:15:15 +0800
+Message-ID: <642308453b25f6c12c96a9674e3435b05137e48f.1798390398.git.kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1798390398.git.kunwu.chan@gmail.com>
 References: <cover.1798390398.git.kunwu.chan@gmail.com>
@@ -108,39 +109,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Remove one of two scheduled scenarios during a simulated build.
-Check the first summary from kvm.sh and a later recheck.  Also
-remove just Make.out from a successful run and a build-only run.
+A saved command can pass bash -n and still give the kernel the wrong
+reader count.  Rewrite a saved command twice and check that the
+second command calls the QEMU stub exactly once with the expected
+arguments.  Check the rates printed by recheck as well.
 
-Run make with -sj2 and -s -j2 and recheck both builds after
-replacing the top-level log.  Also copy an older silent build
-that only recorded -s in that log.
+Fail a copy after the old samples have reached the destination.
+Drop a directory after the plan check to exercise a batch failure.
+Hold back the QEMU exit status until the monitor waits for it.
+With a two-CPU topology, fail the second affinity calculation and
+check that neither guest started.
 
-Recheck a good scenario before and after checking the whole run.
-In a mixed rcuscale run, only the good guest should contribute a
-percentile.  Exercise read errors, failed directory searches and
-writes to a full device.
-
-Run tools/testing/selftests/rcutorture/bin/kvm-recheck-test.sh from
-the kernel root.  It uses gawk and does not boot a guest.
+Run tools/testing/selftests/rcutorture/bin/kvm-again-test.sh from the
+kernel root.  It uses gawk and timeout and does not boot a guest.
 
 Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
 ---
- .../rcutorture/bin/kvm-recheck-test.sh        | 481 ++++++++++++++++++
- 1 file changed, 481 insertions(+)
- create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-recheck-test.sh
+ .../rcutorture/bin/kvm-again-test.sh          | 546 ++++++++++++++++++
+ .../selftests/rcutorture/bin/kvm-test-lib.sh  | 114 ++++
+ 2 files changed, 660 insertions(+)
+ create mode 100755 tools/testing/selftests/rcutorture/bin/kvm-again-test.sh
+ create mode 100644 tools/testing/selftests/rcutorture/bin/kvm-test-lib.sh
 
-diff --git a/tools/testing/selftests/rcutorture/bin/kvm-recheck-test.sh b/tools/testing/selftests/rcutorture/bin/kvm-recheck-test.sh
+diff --git a/tools/testing/selftests/rcutorture/bin/kvm-again-test.sh b/tools/testing/selftests/rcutorture/bin/kvm-again-test.sh
 new file mode 100755
-index 000000000000..852d90b82894
+index 000000000000..c6d3c7044c62
 --- /dev/null
-+++ b/tools/testing/selftests/rcutorture/bin/kvm-recheck-test.sh
-@@ -0,0 +1,481 @@
++++ b/tools/testing/selftests/rcutorture/bin/kvm-again-test.sh
+@@ -0,0 +1,546 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-2.0-only
 +#
-+# Test guest verdicts, nested results and rcuscale output.  Requires gawk.
-+# Usage: kvm-recheck-test.sh
++# Test rerun plans, copying results and rewriting saved QEMU commands.
++# Usage: kvm-again-test.sh
 +#
 +# Author: Kunwu Chan <kunwu.chan@gmail.com>
 +
@@ -148,475 +149,660 @@ index 000000000000..852d90b82894
 +set -eu
 +. tools/testing/selftests/rcutorture/bin/kvm-test-lib.sh
 +
-+one ()
-+{
-+	local name="$1" want="$2"
++setup_tree
++again ()
++(
++	cd "$tmp" || exit 1
++	"$testbin/kvm-again.sh" "$@"
++)
 +
-+	shift 2
-+	scenario "$name" "$@"
-+	check "$name" "$want" "$tmp/$name"
-+}
-+
-+one success 0 0 success
-+expect "remove the parser scratch directory" test -z "$(compgen -G "$tmp/parse-console.sh.*")"
-+one stack 0 0 "[    2.419200][   T19] ${ok/hazptr/hazptr-stack}"$'\r\n'
-+one raw-priority 0 - "<1>[    2.419200][   T19] $ok"$'\n' nocmd
-+one unrelated 3 0 $'unrelated SUCCESS\n'
-+one arbitrary-prefix 3 0 "[guest-wrapper] $ok"$'\n'
-+one failure 3 0 "${ok/SUCCESS/FAILURE}"$'\n'
-+one hotplug 3 0 "${ok/SUCCESS/HAZPTR_HOTPLUG}"$'\n'
-+one mixed 3 0 "$ok"$'\n'"${ok/SUCCESS/HAZPTR_HOTPLUG}"$'\n'
-+one duplicate 3 0 "$ok"$'\n'"$ok"$'\n'
-+one empty 3 0 ''
-+one no-console 3 0 -
-+one no-status 3 - "$ok"$'\n'
-+one exit1 3 1 "$ok"$'\n'
-+one killed 3 137 "$ok"$'\n'
-+one build-only 0 - - buildonly
-+one in-place 3 0 $'unrelated SUCCESS\n' buildonly
-+one in-place-output 3 - - buildonly kvm-test-1-run-qemu.sh.out
-+one pending-with-old-success 3 0 success build.run
-+one copied-rerun 3 - - buildonly rerun
-+one bare-metal 0 - "$ok"$'\n' nocmd buildonly
-+one before-cmd 3 - - nocmd
-+check bad-first 0 "$tmp/no-status" "$tmp/success"
-+check bad-last 3 "$tmp/success" "$tmp/no-status"
-+
-+# The parent run supplies the suite and the pending rerun marker.
-+ln -s "$tmp/exit1/PREEMPT" "$tmp/failed-link"
-+check failed-child 3 "$tmp/exit1/PREEMPT"
-+check failed-child-dot 3 "$tmp/exit1/PREEMPT/."
-+check failed-child-link 3 "$tmp/failed-link"
-+ln -s "$tmp/success/PREEMPT" "$tmp/good-link"
-+check success-child-link 0 "$tmp/good-link"
-+
-+# Ignore diagnostics left behind after removing a console.
-+mkdir "$tmp/success/PREEMPT.2"
-+touch "$tmp/success/PREEMPT.2/console.log.diags"
-+check orphan-diagnostics 0 "$tmp/success"
-+echo 'old warning' > "$tmp/success/PREEMPT.2/console.log.diags"
-+check stale-diagnostics 0 "$tmp/success"
-+rm -r "$tmp/success/PREEMPT.2"
-+
-+# Checking a whole run must not change a single scenario's result.
-+scenario siblings 0 success
-+good="$tmp/siblings/PREEMPT"
-+cp -R "$good" "$good.2"
-+echo "${ok/SUCCESS/FAILURE}" > "$good.2/console.log"
-+echo '1. PREEMPT PREEMPT.2' > "$tmp/siblings/scenarios"
-+check single-before 0 "$good"
-+check sibling-console 3 "$tmp/siblings"
-+check single-after 0 "$good"
-+check single-failed 3 "$good.2"
-+echo "$ok" > "$good.2/console.log"
-+echo 'error: test build failure' > "$good.2/Make.out"
-+check sibling-build 2 "$tmp/siblings"
-+check single-after-build 0 "$good"
-+check single-build-failed 2 "$good.2"
-+
-+scenario build-failed - - nocmd build.run
-+rm "$tmp/build-failed/PREEMPT/"{builtkernel,vmlinux,bzImage}
-+echo 'error: test build failure' > "$tmp/build-failed/PREEMPT/Make.out"
-+check build-failed 2 "$tmp/build-failed"
-+
-+scenario lost-index/result 0 success
-+rm "$tmp/lost-index/result/PREEMPT/Make.defconfig.out"
-+touch "$tmp/lost-index/result/kvm-again.run"
-+check lost-scenario-index 3 "$tmp/lost-index/result"
-+check lost-scenario-index-recursive 3 "$tmp/lost-index"
-+
-+# A guest may have failed even if its build index has disappeared.
-+scenario missing-index 1 "$ok"$'\n'
-+rm "$tmp/missing-index/PREEMPT/Make.defconfig.out"
-+check unindexed-status 3 "$tmp/missing-index"
-+mv "$tmp/missing-index/torture_suite" "$tmp/missing-index/TORTURE_SUITE"
-+check legacy-suite 3 "$tmp/missing-index"
-+ln -s "$tmp/missing-index" "$tmp/latest"
-+check linked-root 3 "$tmp/latest"
-+mv "$tmp/missing-index/TORTURE_SUITE" "$tmp/suite"
-+check lost-suite-failed-guest 3 "$tmp/missing-index"
-+mv "$tmp/suite" "$tmp/missing-index/TORTURE_SUITE"
-+scenario multi 0 success
-+cp -R "$tmp/missing-index/PREEMPT" "$tmp/multi/PREEMPT.2"
-+echo '1. PREEMPT PREEMPT.2' > "$tmp/multi/scenarios"
-+check unindexed-second-guest 3 "$tmp/multi"
-+echo 0 > "$tmp/multi/PREEMPT.2/qemu-retval"
-+echo "${ok/SUCCESS/FAILURE}" > "$tmp/multi/PREEMPT.2/console.log"
-+check unindexed-verdict 3 "$tmp/multi"
-+echo "$ok" > "$tmp/multi/PREEMPT.2/console.log"
-+check repeated-scenario 0 "$tmp/multi"
-+
-+scenario recursive/top 0 success
-+check nested-success 0 "$tmp/recursive"
-+scenario recursive/top/child 0 "${ok/SUCCESS/FAILURE}"$'\n'
-+check nested-failure 3 "$tmp/recursive"
-+check nested-mixed 3 "$tmp/recursive/top"
-+scenario missing-dir 0 success
-+echo '2. NOPREEMPT' >> "$tmp/missing-dir/scenarios"
-+check missing-dir 3 "$tmp/missing-dir"
-+mkdir "$tmp/missing-dir/NOPREEMPT"
-+check empty-dir 3 "$tmp/missing-dir"
-+check missing-results 1 "$tmp/absent"
-+check no-arguments 1
-+mkdir "$tmp/empty-results"
-+check empty-results 1 "$tmp/empty-results"
-+check empty-first 0 "$tmp/empty-results" "$tmp/success"
-+check empty-last 1 "$tmp/success" "$tmp/empty-results"
-+echo hazptr > "$tmp/empty-results/torture_suite"
-+echo '1. PREEMPT' > "$tmp/empty-results/scenarios"
-+check plan-without-results 3 "$tmp/empty-results"
-+scenario config-error 0 success
-+echo 'CONFIG_HAZPTR_TORTURE_TEST=y' > "$tmp/config-error/PREEMPT/ConfigFragment"
-+check config-first 0 "$tmp/config-error" "$tmp/success"
-+check config-last 1 "$tmp/success" "$tmp/config-error"
-+mkdir -p "$tmp/build-log/PREEMPT"
-+echo 'error: compilation failed' > "$tmp/build-log/PREEMPT/Make.out"
-+check build-log-only 2 "$tmp/build-log"
-+
-+# With no shutdown timer, recheck can still report close calls.
-+scenario close 0 success
-+echo rcu > "$tmp/close/torture_suite"
-+cat > "$tmp/close/PREEMPT/console.log" <<'EOF'
-+rcu-torture: rtc: ffff ver: 900 wgps: 901 tfle: 0
-+rcu-torture: Reader Batch: 111 222 1 0 0 0 0 0 0 0 0
-+rcu-torture:--- End of test: SUCCESS
++# Lose the second directory after preflight, on entry to the batch.
++mv "$testbin/kvm-test-1-run-batch.sh" "$testbin/batch"
++cat > "$testbin/kvm-test-1-run-batch.sh" <<'EOF'
++#!/bin/sh
++mv MISSING "$TMPDIR/${PWD##*/}.missing" || exit 1
++exec "$(dirname "$0")/batch" "$@"
 +EOF
-+echo 'qemu -append "quiet rcutorture.shutdown_secs=-1"' > "$tmp/close/PREEMPT/qemu-cmd"
-+check close-without-timeout 3 "$tmp/close"
-+expect "report the count" grep -q '1 Reader Batch close calls' "$tmp/check.log"
++chmod +x "$testbin/kvm-test-1-run-batch.sh"
 +
-+# A good console and a build-only marker both require their local build log.
-+scenario lost-log 0 success
-+rm "$tmp/lost-log/PREEMPT/Make.out" "$tmp/build-only/PREEMPT/Make.out"
-+check lost-build-log 2 "$tmp/lost-log"
-+mv "$tmp/lost-log/PREEMPT/Make.defconfig.out" "$tmp/defconfig"
-+check lost-both-logs 2 "$tmp/lost-log"
-+echo rcu > "$tmp/lost-log/torture_suite"
-+check rcu-lost-both-logs 2 "$tmp/lost-log"
-+echo hazptr > "$tmp/lost-log/torture_suite"
-+mv "$tmp/defconfig" "$tmp/lost-log/PREEMPT/Make.defconfig.out"
-+check lost-buildonly-log 2 "$tmp/build-only"
-+mkdir -p "$tmp/import/PREEMPT"
-+cp "$tmp/success"/{torture_suite,log} "$tmp/import/"
-+echo "$ok" > "$tmp/import/PREEMPT/console.log"
-+check console-only 0 "$tmp/import"
-+
-+# An incremental build can have no compiler output, even on a rerun.
-+touch "$tmp/lost-log/PREEMPT/Make.out"
-+TORTURE_TRUST_MAKE= check no-compilation 2 "$tmp/lost-log"
-+echo 'kvm.sh --trust-make' > "$tmp/lost-log/log"
-+check trusted-build 0 "$tmp/lost-log"
-+echo 'kvm.sh --kmake-arg -Itests --qemu-args -s' > "$tmp/lost-log/log"
-+TORTURE_TRUST_MAKE= check non-silent-build 2 "$tmp/lost-log"
-+echo 'kvm.sh --kmake-arg -s' > "$tmp/lost-log/log"
-+check silent-build 0 "$tmp/lost-log"
-+
-+# Older builds record -s only in the top-level log, which a copy replaces.
-+check_status copy-silent 0 "$bin/kvm-again.sh" "$tmp/lost-log" --link copy \
-+	--dryrun --rundir "$tmp/silent-copy"
-+cp "$tmp/lost-log/PREEMPT"/{qemu-retval,console.log} "$tmp/silent-copy/PREEMPT/"
-+check copied-silent-build 0 "$tmp/silent-copy"
-+
-+echo 'kvm-again.sh' > "$tmp/lost-log/log"
-+echo 'Silent kernel build' > "$tmp/lost-log/PREEMPT/log"
-+check silent-rerun 0 "$tmp/lost-log"
-+rm "$tmp/lost-log/PREEMPT/log"
-+echo '# TORTURE_TRUST_MAKE="y"; export TORTURE_TRUST_MAKE' >> "$tmp/lost-log/PREEMPT/qemu-cmd"
-+check trusted-rerun 0 "$tmp/lost-log"
-+
-+# torture.sh saves the make exit status for allmodconfig, but no vmlinux.
-+mkdir -p "$tmp/allmods/allmodconfig"
-+cp -R "$tmp/success" "$tmp/allmods/hazptr"
-+echo ' CC init/main.o' > "$tmp/allmods/allmodconfig/Make.out"
-+echo 0 > "$tmp/allmods/allmodconfig/Make.exitcode"
-+check allmodconfig-success 0 "$tmp/allmods"
-+printf '2\n0\n' > "$tmp/allmods/allmodconfig/Make.exitcode"
-+check allmodconfig-conflicting-status 2 "$tmp/allmods"
-+echo 0 > "$tmp/allmods/allmodconfig/Make.exitcode"
-+: > "$tmp/allmods/allmodconfig/Make.out"
-+check allmodconfig-empty 2 "$tmp/allmods"
-+echo ' CC init/main.o' > "$tmp/allmods/allmodconfig/Make.out"
-+echo 2 > "$tmp/allmods/allmodconfig/Make.exitcode"
-+touch "$tmp/allmods/allmodconfig/vmlinux"
-+check allmodconfig-failure 2 "$tmp/allmods"
-+mv "$tmp/allmods/allmodconfig/Make.out" "$tmp/build.out"
-+check allmodconfig-lost-log 2 "$tmp/allmods"
-+check allmodconfig-lost-log-alone 2 "$tmp/allmods/allmodconfig"
-+echo 0 > "$tmp/allmods/allmodconfig/Make.exitcode"
-+check allmodconfig-incomplete 2 "$tmp/allmods"
-+mv "$tmp/build.out" "$tmp/allmods/allmodconfig/Make.out"
-+check allmodconfig-restored 0 "$tmp/allmods"
-+echo 'ERROR: test build failure' >> "$tmp/allmods/allmodconfig/Make.out"
-+check allmodconfig-error 2 "$tmp/allmods"
-+rm "$tmp/lost-log/PREEMPT/Make.out"
-+check trusted-lost-log 2 "$tmp/lost-log"
-+
-+# An unprivileged user gets EACCES.  For root, force a read error
-+# at offset zero instead.  The caller removes or discards the file.
-+unreadable ()
++check_interrupted_batch ()
 +{
-+	chmod 000 "$1"
-+	if test -r "$1"
++	local name="$1" link="$2" plan="$3" armed="${4-}" rd="$tmp/$1"
++
++	printf '%s' "$plan" > "$rd/scenarios"
++	if test -n "$armed"
 +	then
-+		ln -sf /proc/self/mem "$1"
++		mkdir "$rd/MISSING"
++		cp "$rd/PREEMPT/qemu-cmd" "$rd/MISSING/"
++	fi
++	check_status "$name batch" 2 again "$rd" --link "$link"
++	expect "$name pending" test -f "$rd/kvm-again.run"
++	if test -n "$armed"
++	then
++		expect "$name started" test -f "$rd/PREEMPT/build.run"
++		expect "$name stale PID" test ! -e "$rd/PREEMPT/qemu-pid"
++		expect "$name stale status" test ! -e "$rd/PREEMPT/qemu-retval"
 +	fi
 +}
-+touch "$tmp/lost-log/PREEMPT/Make.out"
-+unreadable "$tmp/lost-log/PREEMPT/Make.out"
-+check trusted-unreadable 2 "$tmp/lost-log"
-+unreadable "$tmp/allmods/allmodconfig/Make.out"
-+check allmodconfig-unreadable 2 "$tmp/allmods"
 +
-+# Let make suppress a real command and check the saved build setting.
-+setup_tree
-+cat > "$tmp/Makefile" <<'EOF'
-+all:
-+	: CC kernel/rcu/hazptrtorture.o
-+	@touch vmlinux System.map Module.symvers bzImage
-+clean oldconfig:
-+	@:
-+defconfig:
-+	@touch .config
++scenario interrupted - - buildonly
++check_interrupted_batch interrupted inplace $'1. PREEMPT MISSING\n' armed
++check interrupted 3 "$tmp/interrupted"
++
++scenario interrupted-rerun 0 success
++echo 12345 > "$tmp/interrupted-rerun/PREEMPT/qemu-pid"
++check_interrupted_batch interrupted-rerun inplace-force $'1. PREEMPT MISSING\n' armed
++check interrupted-rerun 3 "$tmp/interrupted-rerun"
++expect "explain how to retry an interrupted rerun" grep -Fq -- '--link inplace-force' \
++	"$tmp/check.log"
++
++# Check for a missing status without also failing on the missing scenario.
++rm -f "$tmp/interrupted-rerun/kvm-again.run" "$tmp/interrupted-rerun/PREEMPT/build.run"
++echo '1. PREEMPT' > "$tmp/interrupted-rerun/scenarios"
++check interrupted-rerun-awaiting-status 3 "$tmp/interrupted-rerun"
++echo 0 > "$tmp/interrupted-rerun/PREEMPT/qemu-retval"
++check interrupted-rerun-status-arrived 0 "$tmp/interrupted-rerun"
++
++# A successful second batch must not hide the first one's failure.
++cat > "$testbin/kvm-test-1-run-batch.sh" <<'EOF'
++#!/bin/sh
++test "$1" != "$FAIL_BATCH" || exit 73
++echo "$RESULT" > "$1/console.log"
++echo 0 > "$1/qemu-retval"
 +EOF
-+for flags in '-s -j2' '-sj2'
++scenario batches - - buildonly
++rd="$tmp/batches"
++cp -R "$rd/PREEMPT" "$rd/PREEMPT.2"
++printf '1. PREEMPT\n2. PREEMPT.2\n' > "$rd/scenarios"
++FAIL_BATCH=PREEMPT check_status first-batch-failure 73 again "$rd" --link inplace
++expect "skip the second batch" test ! -e "$rd/PREEMPT.2/console.log"
++RESULT="$ok" check_status retry-both-batches 0 again "$rd" --link inplace-force
++expect "clear the rerun marker on success" test ! -e "$rd/kvm-again.run"
++mv "$testbin/batch" "$testbin/kvm-test-1-run-batch.sh"
++
++# Both reruns abort before any scenario can be marked pending.
++scenario interrupted-before-first 0 success
++check_interrupted_batch interrupted-before-first inplace-force $'1. MISSING PREEMPT\n'
++check interrupted-before-first 3 "$tmp/interrupted-before-first"
++
++scenario empty-scenario-list 0 success
++check_interrupted_batch empty-scenario-list inplace-force ''
++check empty-scenario-list 3 "$tmp/empty-scenario-list"
++
++# Reject an ordinary in-place rerun before marking, but an accepted
++# forced rerun must be pending even when the entire plan is missing.
++scenario no-plan 0 success
++rm "$tmp/no-plan/scenarios"
++for mode in inplace inplace-force
 +do
-+	ds="silent-$n"
-+	check_status "build $flags" 0 "$testbin/kvm.sh" --no-initrd --buildonly \
-+		--torture hazptr --configs PREEMPT --cpus 2 --kconfig CONFIG_NR_CPUS=2 \
-+		--qemu-cmd qemu-system-x86_64 --bootimage bzImage --kmake-arg "$flags" \
-+		--results "$tmp" --datestamp "$ds"
-+	expect "record $flags" grep -qx 'Silent kernel build' "$tmp/$ds/PREEMPT/log"
-+	echo 'kvm-again.sh' > "$tmp/$ds/log"
-+	check "recheck $flags" 0 "$tmp/$ds"
++	check_status "no plan $mode" 1 "$bin/kvm-again.sh" "$tmp/no-plan" --link "$mode"
++	if test "$mode" = inplace
++	then
++		check rejected-rerun 0 "$tmp/no-plan"
++	else
++		check missing-plan 3 "$tmp/no-plan"
++	fi
 +done
 +
-+# Exercise the first summary, before any manual recheck. Simulate a
-+# lost second build by moving its entire directory out of the run.
-+cat > "$testbin/kvm-test-1-run.sh" <<'EOF'
-+#!/bin/bash
-+case "$2" in
-+*.2) mv "$2" "$TMPDIR/lost" ;;
-+*) cp -R "$TMPDIR/success/PREEMPT/." "$2/"
-+   mv "$2/build.wait" "$2/build.ready" ;;
++scenario partial-scenario-list 0 success
++printf '/bin/false\n# seconds=1\n' > "$tmp/partial-scenario-list/PREEMPT/qemu-cmd"
++check_interrupted_batch partial-scenario-list inplace-force $'1. PREEMPT\n2. # no scenario\n'
++check partial-scenario-list 3 "$tmp/partial-scenario-list"
++
++scenario duplicate-scenario 0 success
++printf '/bin/false\n# seconds=1\n' > "$tmp/duplicate-scenario/PREEMPT/qemu-cmd"
++check_interrupted_batch duplicate-scenario inplace-force $'1. PREEMPT PREEMPT\n'
++check duplicate-scenario 3 "$tmp/duplicate-scenario"
++
++check_dryrun ()
++{
++	local title="$1" want="$2" rd="$3"
++
++	shift 3
++	check_status "$title" "$want" "$bin/kvm-again.sh" "$rd" --dryrun "$@"
++}
++
++mkdir "$tmp/bin"
++scenario remote-invalid - -
++printf '1. PREEMPT\n2.\n' > "$tmp/remote-invalid/scenarios"
++check_dryrun remote-invalid-batch 2 "$tmp/remote-invalid" --remote \
++	--rundir "$tmp/res/bad-batch"
++printf '1. MISSING PREEMPT\n' > "$tmp/remote-invalid/scenarios"
++check_dryrun remote-missing-scenario 2 "$tmp/remote-invalid" --remote \
++	--rundir "$tmp/res/missing"
++echo '1. PREEMPT' > "$tmp/remote-invalid/scenarios"
++rm "$tmp/remote-invalid/PREEMPT/qemu-cmd"
++check_dryrun remote-missing-command 3 "$tmp/remote-invalid" --remote \
++	--rundir "$tmp/res/missing-command"
++
++# A missing command in batch two must not cost us the first result.
++scenario late 0 success
++cp -R "$tmp/late/PREEMPT" "$tmp/late/PREEMPT.2"
++rm "$tmp/late/PREEMPT.2/qemu-cmd"
++printf '1. PREEMPT\n2. PREEMPT.2\n' > "$tmp/late/scenarios"
++check_dryrun late-remote 3 "$tmp/late" --remote --link inplace-force
++check_dryrun late-local 3 "$tmp/late" --link inplace-force
++printf '/bin/false\n# seconds=1\n' > "$tmp/late/PREEMPT/qemu-cmd"
++cp "$tmp/late/PREEMPT/qemu-cmd" "$tmp/cmd"
++check_status late-batch 3 again "$tmp/late" --link inplace-force --duration 2s
++expect "keep the first command" cmp "$tmp/cmd" "$tmp/late/PREEMPT/qemu-cmd"
++expect "keep the first result" grep -Fxq "$ok" "$tmp/late/PREEMPT/console.log"
++
++# kvm.sh accepts '+' in a configuration name.
++scenario plus - -
++mv "$tmp/plus/PREEMPT" "$tmp/plus/PREEMPT+DBG"
++echo '1. PREEMPT+DBG' > "$tmp/plus/scenarios"
++check_dryrun plus 0 "$tmp/plus" --link inplace
++
++scenario command-empty 0 success
++echo '# no guest command' > "$tmp/command-empty/PREEMPT/qemu-cmd"
++check_dryrun command-empty 3 "$tmp/command-empty" --link inplace-force
++
++scenario remote-source 0 success build.run
++printf '# first batch\n\n4. PREEMPT # one scenario\n' > "$tmp/remote-source/scenarios"
++echo previous-build > "$tmp/remote-source/re-run"
++cp "$tmp/remote-source/PREEMPT/qemu-cmd" "$tmp/original-cmd"
++cp "$tmp/remote-source/scenarios" "$tmp/original-plan"
++for mode in soft hard
++do
++	copied="$tmp/res/$mode"
++	check_dryrun "remote-$mode" 0 "$tmp/remote-source" --remote \
++		--link "$mode" --rundir "$copied"
++	expect "$mode skips stale state" test ! -e "$copied/PREEMPT/build.run"
++	expect "$mode keeps original state" test -f "$tmp/remote-source/PREEMPT/build.run"
++	expect "$mode source command" cmp "$tmp/original-cmd" "$tmp/remote-source/PREEMPT/qemu-cmd"
++	expect "$mode source plan" cmp "$tmp/original-plan" "$tmp/remote-source/scenarios"
++	expect "$mode source link" grep -qx 'previous-build' "$tmp/remote-source/re-run"
++	printf '1. PREEMPT\n' > "$tmp/normalized"
++	expect "$mode batch numbering" cmp "$tmp/normalized" "$copied/scenarios"
++	printf '%s\n' "$ok" > "$copied/PREEMPT/console.log"
++	echo 0 > "$copied/PREEMPT/qemu-retval"
++	check "remote-$mode-result" 0 "$copied"
++done
++
++scenario nested/old 0 success
++check_dryrun nested-remote 0 "$tmp/nested/old" --remote --rundir "$tmp/send/res/new"
++expect "stage the remote batch script" test -x "$tmp/send/bin/kvm-test-1-run-batch.sh"
++
++scenario multi 0 success
++cp -R "$tmp/multi/PREEMPT" "$tmp/multi/PREEMPT.2"
++rm "$tmp/multi/PREEMPT.2/Make.defconfig.out"
++echo '1. PREEMPT PREEMPT.2' > "$tmp/multi/scenarios"
++check_dryrun repeated-plan 0 "$tmp/multi" --remote --rundir "$tmp/res/repeated"
++printf '/bin/false\n# seconds=1\n' > "$tmp/multi/PREEMPT/qemu-cmd"
++check_interrupted_batch multi inplace-force $'1. PREEMPT\n'
++check omitted-scenario 3 "$tmp/multi"
++
++# A previous measurement can survive even after its qemu-cmd is lost.
++scenario stale 0 -
++echo rcuscale > "$tmp/stale/torture_suite"
++mkdir "$tmp/stale/notes" "$tmp/stale/PREEMPT.2"
++cat > "$tmp/stale/PREEMPT.2/console.log" <<'EOF'
++rcu-scale: start: 100 end: 7100 duration: 7000 gps: 1 batches: 1
++rcu-scale: 0 writer-duration: 0 7000
++EOF
++check_dryrun stale-console-copy 2 "$tmp/stale" --rundir "$tmp/res/stale"
++check_dryrun stale-console 2 "$tmp/stale" --link inplace-force
++expect "identify the omitted scenario" grep -Fq 'Scenario missing from plan: PREEMPT.2' \
++	"$tmp/check.log"
++mv "$tmp/stale/PREEMPT.2/console.log" "$tmp/stale/PREEMPT/"
++for record in qemu-retval builtkernel
++do
++	touch "$tmp/stale/PREEMPT.2/$record"
++	check_dryrun "omitted-$record" 2 "$tmp/stale" --link inplace-force
++	rm "$tmp/stale/PREEMPT.2/$record"
++done
++check_dryrun ignore-unrelated-directories 0 "$tmp/stale" --link inplace-force
++
++# Fail after copying the old measurements but before removing them.
++check_scale original-sample 0 7 "$tmp/stale"
++cat > "$tmp/fail-copy" <<'EOF'
++cp ()
++{
++	command cp "$@" || return 1
++	test "$1" != -R
++}
++EOF
++BASH_ENV="$tmp/fail-copy" check_dryrun failed-copy 1 "$tmp/stale" --rundir "$tmp/partial"
++check_scale partial-copy 3 '' "$tmp/partial"
++check_scale partial-child 3 '' "$tmp/partial/PREEMPT"
++
++# Check the original files before any simulated result collection.
++scenario original 0 success
++ln -s "$tmp/original" "$tmp/current"
++echo prior > "$tmp/original/PREEMPT/qemu-affinity"
++echo old-trace > "$tmp/original/PREEMPT/console.log.ftrace"
++echo old-summary > "$tmp/original/kcsan.sum"
++touch "$tmp/original/STOP.1"
++cp -R "$tmp/original" "$tmp/before"
++for mode in copy hard soft
++do
++	copied="$tmp/res/from-link-$mode"
++	check_dryrun "copy-link-$mode" 0 "$tmp/current" --link "$mode" --rundir "$copied"
++	expect "$mode independent directory" test ! -L "$copied"
++	expect "$mode original results" diff -qr "$tmp/before" "$tmp/original"
++	for old in PREEMPT/qemu-affinity PREEMPT/console.log.ftrace STOP.1 kcsan.sum
++	do
++		expect "$mode discards $old" test ! -e "$copied/$old"
++	done
++done
++
++check_dryrun recursive-copy 1 "$tmp/original" --rundir "$tmp/current/sub/run"
++expect "keep a recursive copy out of the source" test ! -e "$tmp/original/sub"
++
++# Even a default name can collide with an existing run.
++cat > "$testbin/date" <<'EOF'
++#!/bin/sh
++case "$1" in
+++%Y.%m.%d-%H.%M.%S-again) echo fixed-again ;;
++*) exec /bin/date "$@" ;;
 +esac
 +EOF
-+first_run ()
-+{
-+	"$testbin/kvm.sh" --no-initrd --buildonly --torture hazptr \
-+		--configs "$1" --cpus 1 --results "$tmp" --datestamp first
-+}
-+check_status "first summary fails" 3 first_run '2*PREEMPT'
-+expect "first summary identifies the missing scenario" \
-+	grep -q 'PREEMPT.2 missing scenario records' "$tmp/check.log"
-+check first-recheck 3 "$tmp/first"
-+cp "$tmp/first/scenarios" "$tmp/plan"
-+check_status reused-datestamp 1 first_run PREEMPT
-+expect "keep the previous plan" cmp "$tmp/plan" "$tmp/first/scenarios"
++chmod +x "$testbin/date"
++dest="$testbin/../res/fixed-again"
++mkdir -p "$dest"
++cp -R "$tmp/before/." "$dest/"
++check_status collision 1 again "$tmp/original" --dryrun
++expect "keep previous results on collision" diff -qr "$tmp/before" "$dest"
++rm "$testbin/date"
 +
-+# A stop request can end kvm-build.sh before it creates Make.defconfig.out.
-+scenario stopped 0 success
-+mkdir "$tmp/stopped/NOPREEMPT"
-+touch "$tmp/stopped/NOPREEMPT/kvm-test-1-run.sh.out"
-+rm "$tmp/stopped/scenarios"
-+check stopped-before-config 2 "$tmp/stopped"
-+echo '1. PREEMPT NOPREEMPT' > "$tmp/stopped/scenarios"
-+check stopped-after-plan 2 "$tmp/stopped"
-+echo rcu > "$tmp/stopped/torture_suite"
-+check stopped-rcu 2 "$tmp/stopped"
-+echo rcuscale > "$tmp/stopped/torture_suite"
-+# Keep the successful sibling valid for the selected suite.
-+cat > "$tmp/stopped/PREEMPT/console.log" <<'EOF'
-+rcu-scale:--- Start of test: nreaders=1 nwriters=0 nexp=0
-+rcu-scale: start: 0 end: 0 duration: 0 gps: 0 batches: 0
-+EOF
-+check stopped-rcuscale 2 "$tmp/stopped"
++# A dry run must leave a completed run paired with its original command.
++scenario preview 0 success
++cp "$tmp/preview/PREEMPT/qemu-cmd" "$tmp/saved-cmd"
++check_dryrun preview-inplace 0 "$tmp/preview" --link inplace-force \
++	--bootargs hazptrtorture.nreaders=0
++expect "in-place preview keeps the recorded command" \
++	cmp -s "$tmp/saved-cmd" "$tmp/preview/PREEMPT/qemu-cmd"
 +
-+# Configuration started, but the build stopped before creating Make.out.
-+mkdir -p "$tmp/partial/result/PREEMPT"
-+echo 'kvm.sh --torture hazptr' > "$tmp/partial/result/log"
-+echo hazptr > "$tmp/partial/result/torture_suite"
-+echo '1. PREEMPT' > "$tmp/partial/result/scenarios"
-+touch "$tmp/partial/result/PREEMPT/Make.defconfig.out"
-+check partial-build 2 "$tmp/partial/result"
-+check partial-first 0 "$tmp/partial/result" "$tmp/success"
-+check partial-last 2 "$tmp/success" "$tmp/partial/result"
-+check partial-nested 2 "$tmp/partial"
++touch "$tmp/preview/kvm-again.run"
++check_dryrun preview-pending 0 "$tmp/preview" --link inplace-force
++check keep-pending 3 "$tmp/preview"
 +
-+scenario no-diags 0 "${ok/SUCCESS/FAILURE}"$'\n'
-+# A readable .diags directory would itself make kvm-find-errors.sh fail.
-+ln -s missing/diagnostics "$tmp/no-diags/PREEMPT/console.log.diags"
-+check cannot-write-diagnostics 3 "$tmp/no-diags"
++scenario linked-scenario 0 success
++mv "$tmp/linked-scenario/PREEMPT" "$tmp/target"
++ln -s "$tmp/target" "$tmp/linked-scenario/PREEMPT"
++check_dryrun linked-scenario 2 "$tmp/linked-scenario" --rundir "$tmp/res/linked"
 +
-+# Redirect just the parser's scratch file to a full device.
-+cat > "$tmp/full" <<'EOF'
-+mktemp ()
-+{
-+	local dir
-+	dir=$(command mktemp "$@") || return
-+	case "$dir" in
-+	*/parse-console.sh.*) ln -s /dev/full "$dir/$full" ;;
-+	esac
-+	echo "$dir"
-+}
-+EOF
-+scenario scratch 0 success
-+echo 'WARNING: CPU: 0 PID: 1' >> "$tmp/scratch/PREEMPT/console.log"
-+BASH_ENV="$tmp/full" full=diags check full-diags 3 "$tmp/scratch"
-+printf '%s\n' 'hazptr-torture: ver: 0' "$ok" > "$tmp/scratch/PREEMPT/console.log"
-+BASH_ENV="$tmp/full" full=seq check full-seq 3 "$tmp/scratch"
-+
-+# /dev/full opens successfully, but fails on the first write.
-+ln -sf /dev/full "$tmp/no-diags/PREEMPT/console.log.diags"
-+check write-verdict 3 "$tmp/no-diags"
-+log="$tmp/scratch/PREEMPT/console.log"
-+printf '%s\n' "$ok" 'WARNING: CPU: 0 PID: 1' > "$log"
-+ln -sf /dev/full "$log.diags"
-+check append-warning 3 "$tmp/scratch"
-+# Recheck removes old per-test diagnostics before invoking the parser.
-+echo "$ok" > "$log"
-+echo diagnostic > "$log.extra.diags"
-+ln -sf /dev/full "$log.diags"
-+PATH="$bin:$PATH" TORTURE_SUITE=hazptr check_status append-extra 1 \
-+	"$bin/parse-console.sh" "$log" PREEMPT
-+
-+scenario scale 0 -
-+echo rcuscale > "$tmp/scale/torture_suite"
-+echo 'kvm.sh --torture rcuscale' > "$tmp/scale/log"
-+scale="$tmp/scale/PREEMPT"
-+console="$scale/console.log"
-+# An rcuscale guest can leave only part of its result behind.
-+rm "$scale"/{Make.defconfig.out,qemu-retval}
-+check scale-rcu-no-result 3 "$tmp/scale"
-+touch "$scale/buildonly"
-+check scale-rcu-build-only 0 "$tmp/scale"
-+echo 'rcu-scale:--- Start of test: nreaders=1 nwriters=0 nexp=0' > "$console"
-+echo 'rcu-scale: start: 0 end: 0 duration: 0 gps: 0 batches: 0' >> "$console"
-+check scale-rcu-import 0 "$tmp/scale"
-+rm "$scale/buildonly"
-+echo 0 > "$scale/qemu-retval"
-+check scale-rcu-unindexed 0 "$tmp/scale"
-+
-+echo 'NOTE: qemu-system-x86_64 either did not run or was interactive' > "$console"
-+check scale-launcher-note 3 "$tmp/scale"
-+echo 'Linux version 6.8.0-rc1' > "$console"
-+check_scale scale-boot-only 3 '' "$tmp/scale"
-+echo "Total time taken by all kfree'ers: 9000 ns, loops: 10, batches: 1" > "$console"
-+check_scale scale-kfree 0 '' "$tmp/scale"
-+
-+cat > "$console" <<'EOF'
-+rcu-scale: start: 100 end: 2100 duration: 2000 gps: 1 batches: 1
-+rcu-scale: 0 writer-duration: 0 2000
-+EOF
-+check_scale scale-valid 0 2 "$tmp/scale"
-+sed 's/^/<6>[   12.123456][   T78] /' "$console" > "$tmp/caller"
-+mv "$console" "$tmp/plain"
-+mv "$tmp/caller" "$console"
-+check_scale scale-caller 0 2 "$tmp/scale"
-+mv "$tmp/plain" "$console"
-+unreadable "$tmp/scale/scenarios"
-+check_scale unreadable-plan 1 '' "$tmp/scale"
-+rm "$tmp/scale/scenarios"
-+echo '1. PREEMPT' > "$tmp/scale/scenarios"
-+: > "$tmp/scale/torture_suite"
-+check empty-suite 1 "$tmp/scale"
-+echo > "$tmp/scale/torture_suite"
-+check blank-suite 1 "$tmp/scale"
-+echo rcuscale > "$tmp/scale/torture_suite"
-+unreadable "$tmp/scale/torture_suite"
-+check unreadable-suite 1 "$tmp/scale"
-+check unreadable-parent-suite 1 "$scale"
-+rm "$tmp/scale/torture_suite"
-+echo rcuscale > "$tmp/scale/torture_suite"
-+
-+# find can print usable records before failing on a nested directory.
-+cat > "$tmp/fail-find" <<'EOF'
-+find ()
-+{
-+	command find "$@" || return
-+	case "$*" in
-+	*"$fail"*) return 1 ;;
-+	esac
-+}
-+EOF
-+for fail in scenarios Make.out
++# An unrelated link must not let an in-place preview rewrite another run.
++scenario other - - buildonly
++scenario local - - buildonly
++ln -s "$tmp/other/PREEMPT" "$tmp/local/other"
++cp "$tmp/other/PREEMPT/qemu-cmd" "$tmp/before-cmd"
++for mode in inplace inplace-force
 +do
-+	BASH_ENV="$tmp/fail-find" fail="$fail" check_scale "find-$fail" 1 '' "$tmp/scale"
++	check_dryrun "linked-$mode" 2 "$tmp/local" --link "$mode" --bootargs foo=1
++	expect "$mode keeps linked command" cmp "$tmp/before-cmd" "$tmp/other/PREEMPT/qemu-cmd"
++done
++check_dryrun physical-parent 0 "$tmp/local/other/.." --rundir "$tmp/res/physical"
++expect "resolve .. after following the link" grep -Fxq "$tmp/other" "$tmp/res/physical/re-run"
++
++scenario jitter - - buildonly
++sed -i 's/quiet"/quiet hazptrtorture.shutdown_secs=2" -s -S/' "$tmp/jitter/PREEMPT/qemu-cmd"
++echo '# seconds=2' >> "$tmp/jitter/PREEMPT/qemu-cmd"
++echo '# TORTURE_JITTER_START=". jitterstart.sh 1 /old 2 100 10"' >> "$tmp/jitter/PREEMPT/qemu-cmd"
++check_dryrun jitter 0 "$tmp/jitter" --rundir "$tmp/res/jitter" --duration 5s \
++	--bootargs hazptrtorture.nreaders=4 --bootargs 'hazptrtorture.nreaders="0"'
++expected='quiet hazptrtorture.shutdown_secs=5 hazptrtorture.nreaders=4 hazptrtorture.nreaders="0"'
++jitterdir="$tmp/res/jitter/PREEMPT"
++cmd="$jitterdir/qemu-cmd"
++expect "preserve kernel argument order and trailing QEMU options" \
++	grep -Fq -- "-append \"$expected\" -s -S" "$cmd"
++expect "redirect the kernel and console to the copy" grep -Fq -- \
++	"-kernel $jitterdir/bzImage -serial file:$jitterdir/console.log" "$cmd"
++expect "monitor duration" grep -Fxq '# seconds=5' "$cmd"
++expect "jitter arguments and duration" \
++	grep -Fxq "# TORTURE_JITTER_START=\". jitterstart.sh 1 $tmp/res/jitter 5 100 10\"" "$cmd"
++
++# A second rerun must recognize quoted values and alternate parameter spellings.
++scenario quoted - - buildonly
++echo 'qemu -append "quiet hazptrtorture.shutdown_secs=\"8\""' > "$tmp/quoted/PREEMPT/qemu-cmd"
++check_dryrun escaped-duration 0 "$tmp/quoted" --rundir "$tmp/res/escaped" --duration 13s
++expect "update escaped duration" \
++	grep -Fq 'hazptrtorture.shutdown_secs=13"' "$tmp/res/escaped/PREEMPT/qemu-cmd"
++check_dryrun quoted 0 "$tmp/quoted" --rundir "$tmp/res/quoted" \
++	--bootargs 'hazptrtorture.torture-type=hazptr hazptrtorture.shutdown_secs="8"'
++check_dryrun quoted-again 0 "$tmp/res/quoted" --rundir "$tmp/res/quoted-again" \
++	--duration 13s --bootargs hazptrtorture.torture_type=hazptr-stack
++cmd="$tmp/res/quoted-again/PREEMPT/qemu-cmd"
++expected='qemu -append "quiet hazptrtorture.shutdown_secs=13'
++expected+=' hazptrtorture.torture_type=hazptr-stack"'
++expect "update quoted duration and replace a dashed parameter" grep -Fxq "$expected" "$cmd"
++
++# Init arguments can have the same names as kernel parameters.
++scenario separator - - buildonly
++echo 'qemu -append "quiet rcuscale.shutdown_secs=2 -- initarg rcuscale.shutdown_secs=9" -s -S' \
++	> "$tmp/separator/PREEMPT/qemu-cmd"
++check_dryrun separator 0 "$tmp/separator" --rundir "$tmp/res/sep" \
++	--duration 20s --bootargs rcuscale.scale_type=hazptr
++check_dryrun separator-again 0 "$tmp/res/sep" --rundir "$tmp/res/sep2" \
++	--duration 30s --bootargs 'rcuscale.scale-type=rcu -- another'
++expected='qemu -append "quiet rcuscale.shutdown_secs=30 rcuscale.scale-type=rcu'
++expected="$expected -- initarg rcuscale.shutdown_secs=9 another\" -s -S"
++expect "keep kernel overrides before -- and preserve init arguments" \
++	grep -Fxq "$expected" "$tmp/res/sep2/PREEMPT/qemu-cmd"
++
++# Run only the commands generated from this fixture.  Check the arguments
++# seen by QEMU, since valid shell syntax can still split the -append value.
++scenario init-quote - - buildonly
++echo 'qemu -append "quiet" -s -S' > "$tmp/init-quote/PREEMPT/qemu-cmd"
++qemu ()
++{
++	calls=$((calls + 1))
++	test "$#" = 4 && test "$1" = -append && test "$2" = "$expected" &&
++	test "$3" = -s && test "$4" = -S
++}
++
++run_qemu ()
++{
++	local calls=0
++
++	source "$1" && test "$calls" = 1
++}
++
++check_args ()
++{
++	local name="$1" expected="quiet $4"
++	local cmd="$tmp/res/$name-2/PREEMPT/qemu-cmd"
++
++	check_dryrun "$name" 0 "$tmp/init-quote" --rundir "$tmp/res/$name-1" --bootargs "$2"
++	check_dryrun "$name-again" 0 "$tmp/res/$name-1" --rundir "$tmp/res/$name-2" --bootargs "$3"
++	expect "$name shell syntax" bash -n "$cmd"
++	expect "$name kernel and init arguments" run_qemu "$cmd"
++}
++
++override='hazptrtorture.nreaders=0 -- nextarg'
++check_args escaped-init 'hazptrtorture.nreaders=4 -- initprobe=\"alpha\" -v' "$override" \
++	'hazptrtorture.nreaders=0 -- initprobe="alpha" -v nextarg'
++check_args quoted-init 'hazptrtorture.nreaders=4 -- initprobe="alpha" -v' "$override" \
++	'hazptrtorture.nreaders=0 -- initprobe=alpha -v nextarg'
++check_args quoted-separator 'key=\"a -- b\" hazptrtorture.nreaders=4 -- initprobe' "$override" \
++	'key="a -- b" hazptrtorture.nreaders=0 -- initprobe nextarg'
++check_args quoted-standalone 'hazptrtorture.nreaders=4 "--" initprobe' \
++	'hazptrtorture.nreaders=0 "--" nextarg' \
++	'hazptrtorture.nreaders=0 -- initprobe nextarg'
++check_args escaped-standalone 'hazptrtorture.nreaders=4 \"--\" initprobe' \
++	'hazptrtorture.nreaders=0' 'hazptrtorture.nreaders=0 -- initprobe'
++check_args quoted-value 'dyndbg=\"file foo.c +p\" x=1' 'dyndbg=off' 'x=1 dyndbg=off'
++check_args quoted-name 'key=\"a  x=1 b\" x=1' 'x=2' 'key="a  x=1 b" x=2'
++check_args quoted-override 'quietly=1' 'key="a -- b" x=1 -- initprobe' \
++	'quietly=1 key="a -- b" x=1 -- initprobe'
++check_dryrun unclosed-quote 1 "$tmp/init-quote" --rundir "$tmp/res/bad-quote" \
++	--bootargs 'key=\"unterminated'
++
++# Rewrite an entire quoted assignment, not just a quoted value.
++for arg in '"rcutorture.shutdown_secs=60"' '\"rcutorture.shutdown_secs=60\"'
++do
++	rd="$tmp/res/timeout-$n"
++	check_dryrun whole-argument 0 "$tmp/init-quote" --rundir "$rd" --bootargs "$arg"
++	cmd="$rd/PREEMPT/qemu-cmd"
++	timeout_arg=$("$bin/kvm-transform.sh" --shutdown-secs rcutorture < "$cmd")
++	expect "read the quoted timeout" test "$timeout_arg" = 60
++	check_dryrun replace-timeout 0 "$rd" --rundir "$rd-new" --duration 15s
++	expected='quiet rcutorture.shutdown_secs=15'
++	expect "replace the entire timeout" run_qemu "$rd-new/PREEMPT/qemu-cmd"
 +done
 +
-+# Only the specified analyzer fails.  A fallback could hide a real error.
-+cat > "$tmp/fail-gawk" <<'EOF'
-+if test "${0##*/}" = "$fail"
-+then
-+	gawk () { return 73; }
-+fi
-+EOF
-+BASH_ENV="$tmp/fail-gawk" fail=kvm-recheck-rcuscale.sh \
-+	check_scale scale-printk-error 3 '' "$scale"
-+cp "$console" "$tmp/printk"
-+# Reach the ftrace threshold, first without and then with a matching end.
-+for ntrace in {1..100}
++# Bash removes quotes around a saved "--".  Recheck must use the last
++# kernel timeout, not one in a quoted value, an init argument or a comment.
++scenario rates - - buildonly
++args='quiet rcutorture.shutdown_secs=-1 key=\"a -- b\" locktorture.shutdown_secs=0x1e'
++init='rcutorture.shutdown_secs=90 locktorture.shutdown_secs=90 scftorture.shutdown_secs=90'
++printf 'qemu -append "%s "--" %s" -s -S\n# seconds=120\n' "$args" "$init" \
++	> "$tmp/rates/PREEMPT/qemu-cmd"
++scf='scftorture.shutdown_secs=10 scftorture.shutdown-secs=\"0x1e\"'
++check_dryrun rates 0 "$tmp/rates" --rundir "$tmp/res/rates" --duration 15s --bootargs "$scf"
++rd="$tmp/res/rates/PREEMPT"
++expected='quiet rcutorture.shutdown_secs=15 key="a -- b" locktorture.shutdown_secs=15'
++expected+=' scftorture.shutdown_secs=10 scftorture.shutdown-secs="0x1e"'
++expected+=" -- $init"
++expect "replace disabled and hex timeouts, keep explicit overrides" run_qemu "$rd/qemu-cmd"
++for suite in rcu lock scf
 +do
-+	echo "task 0 11us : rcu_exp_grace_period: rcu $ntrace start"
-+done >> "$console"
-+check_scale scale-fallback 0 2 "$scale"
-+echo 'task 0 14us : rcu_exp_grace_period: rcu 100 end' >> "$console"
-+check_scale scale-ftrace 0 3 "$scale"
-+sed -i 's/^/[   12.123456][   C12] /' "$console"
-+check_scale scale-ftrace-caller 0 3 "$scale"
-+BASH_ENV="$tmp/fail-gawk" fail=kvm-recheck-rcuscale-ftrace.sh \
-+	check_scale scale-ftrace-error 3 '' "$scale"
-+mv "$tmp/printk" "$console"
-+touch "$tmp/scale/kvm-again.run"
-+check_scale scale-rerunning 3 '' "$tmp/scale"
-+check_scale scale-rerunning-child 3 '' "$scale"
-+ln -s "$scale" "$tmp/scale-link"
-+check_scale scale-rerunning-link 3 '' "$tmp/scale-link"
-+check_scale scale-rerunning-dot 3 '' "$scale/."
-+rm "$tmp/scale/kvm-again.run"
-+touch "$scale/build.run"
-+check_scale scale-running 3 '' "$tmp/scale"
-+rm "$scale"/{build.run,qemu-retval}
-+check_scale scale-no-status 3 '' "$tmp/scale"
-+mv "$scale/qemu-cmd" "$tmp/scale-cmd"
-+check_scale scale-imported 0 2 "$tmp/scale"
-+mv "$tmp/scale-cmd" "$scale/qemu-cmd"
-+echo 1 > "$scale/qemu-retval"
-+check_scale scale-failed 3 '' "$tmp/scale"
++	echo "$suite" > "$rd/../torture_suite"
++	case "$suite" in
++	rcu) echo 'rcu-torture: ver: 900 foo' ;;
++	lock) echo 'Writes:  Total: 900 foo' ;;
++	scf) echo 'scf-torture: scf_invoked_count ver: 1800 foo' ;;
++	esac > "$rd/console.log"
++	echo SUCCESS >> "$rd/console.log"
++	check "$suite summary" 0 "$rd"
++	rate='(60/s)'
++	test "$suite" != lock || rate='(60 per second)'
++	expect "$suite rate from kernel arguments" grep -Fq "$rate" "$tmp/check.log"
++done
 +
-+# A failed guest must not suppress its successful sibling's measurements.
-+cp -R "$scale" "$scale.2"
-+echo 0 > "$scale.2/qemu-retval"
-+sed 's/2100/7100/; s/2000/7000/g' "$console" > "$scale.2/console.log"
-+echo '1. PREEMPT PREEMPT.2' > "$tmp/scale/scenarios"
-+check_scale scale-mixed 3 7 "$tmp/scale"
-+rm -r "$scale.2"
-+echo '1. PREEMPT' > "$tmp/scale/scenarios"
-+echo 0 > "$scale/qemu-retval"
++# Wake the monitor only after the guest is reaped.  Hold its status
++# until the monitor waits for the writer, or returns without waiting.
++scenario delayed - - build.run
++printf '/bin/false\n# seconds=0\n' > "$tmp/delayed/PREEMPT/qemu-cmd"
++mkfifo "$tmp/reaped" "$tmp/release"
++cat > "$tmp/monitor" <<'EOF'
++sleep () { read -r writer <&3; }
++wait ()
++{
++	if test "$BASH_SUBSHELL" = 0
++	then
++		test "$1" = "$writer" || exit 1
++		echo release >&4
++		builtin wait "$@"
++	else
++		builtin wait "$@"
++		status=$?
++		echo "$BASHPID" >&3
++		read -r <&4
++		test -f "$resdir/build.run" || return 99
++		return "$status"
++	fi
++}
++. "$1" "$2"
++echo release >&4
++builtin wait
++EOF
++unset TORTURE_AFFINITY TORTURE_KCONFIG_GDB_ARG TORTURE_NO_AFFINITY
++unset TORTURE_JITTER_START TORTURE_JITTER_STOP
++check_status delayed-writer 0 timeout 10 bash "$tmp/monitor" \
++	"$bin/kvm-test-1-run-qemu.sh" "$tmp/delayed/PREEMPT" 3<>"$tmp/reaped" 4<>"$tmp/release"
++expect "publish status before clearing build.run" grep -qx 1 "$tmp/delayed/PREEMPT/qemu-retval"
++expect "clear build.run after a failed guest" test ! -e "$tmp/delayed/PREEMPT/build.run"
 +
-+touch "$scale/build.run"
-+check scale-rcu-pending 3 "$tmp/scale"
-+rm "$scale/build.run"
-+touch "$scale/Make.defconfig.out"
-+echo 1 > "$scale/qemu-retval"
-+check scale-rcu-error 3 "$tmp/scale"
-+echo 0 > "$scale/qemu-retval"
-+rm "$scale/Make.defconfig.out"
-+echo 'WARNING: CPU: 0 PID: 1 at kernel/rcu/rcuscale.c:1 test' >> "$console"
-+check scale-rcu-warning 3 "$tmp/scale"
-+touch "$scale/Make.defconfig.out"
-+rm "$console"
++# Exercise the real CPU allocator on a fixed two-CPU topology.
++cat > "$testbin/kvm-assign-cpus.sh" <<'EOF'
++#!/bin/sh
++echo 'numnodes=1; nodecpus[0]=2; cpu[0][0]=0; cpu[0][1]=1; curnode=0; curcpu[0]=0;'
++EOF
++cat > "$testbin/kvm-test-1-run-qemu.sh" <<'EOF'
++#!/bin/sh
++echo "$TORTURE_AFFINITY" > "$1/started"
++rm -f "$1/build.run"
++EOF
++initial_plan ()
++{
++	"$testbin/kvm.sh" --no-initrd --dryrun script --torture hazptr --configs PREEMPT \
++		--cpus 2 --kconfig CONFIG_NR_CPUS=2 "$@"
++}
++check_status initial-affinity 0 initial_plan
++expect "assign both CPUs" grep -Fxq 'export TORTURE_AFFINITY=0,1' "$tmp/check.log"
++check_status no-affinity 0 initial_plan --no-affinity
++expect "disable initial affinity" test "$(grep '^export TORTURE_AFFINITY=' "$tmp/check.log")" \
++	= 'export TORTURE_AFFINITY='
 +
-+# A successful sibling must not hide a missing rcuscale scenario.
-+mkdir "$tmp/nested"
-+cp -R "$tmp/success" "$tmp/nested/good"
-+mv "$tmp/scale" "$tmp/nested/scale"
-+rm -r "$tmp/nested/scale/PREEMPT"
-+check scale-missing-nested 3 "$tmp/nested"
-+rm "$tmp/nested/scale/scenarios"
-+touch "$tmp/nested/scale/kvm-again.run"
-+check scale-pending-nested 3 "$tmp/nested"
++# Catch use of plain awk even on hosts where it defaults to gawk.
++mkdir "$tmp/awk-bin" "$tmp/batch"
++ln -s /bin/false "$tmp/awk-bin/awk"
++cat > "$tmp/awk-bin/gawk" <<'EOF'
++#!/bin/sh
++for arg
++do
++	if test "$arg" = "scenario=$FAIL_CPU"
++	then
++		exit 73
++	fi
++done
++exec "$REAL_GAWK" "$@"
++EOF
++chmod +x "$tmp/awk-bin/gawk"
++export REAL_GAWK=$(command -v gawk)
++run_batch ()
++(
++	cd "$tmp/batch" || exit 1
++	PATH="$tmp/awk-bin:$testbin:$PATH" FAIL_CPU="$1" \
++		timeout 10 kvm-test-1-run-batch.sh PREEMPT PREEMPT.2
++)
++for d in "$tmp/batch"/PREEMPT{,.2}
++do
++	mkdir "$d"
++	printf '/bin/false\n# TORTURE_CPU_COUNT=1\n' > "$d/qemu-cmd"
++done
++echo '# TORTURE_JITTER_START="touch jitter.started"' >> "$tmp/batch/PREEMPT/qemu-cmd"
++check_status fail-second-affinity 73 run_batch PREEMPT.2
++expect "do not start jitter on failure" test ! -e "$tmp/batch/jitter.started"
++expect "do not start the first guest" test ! -e "$tmp/batch/PREEMPT/started"
++expect "do not start the second guest" test ! -e "$tmp/batch/PREEMPT.2/started"
++check_status batch-affinity 0 run_batch ""
++expect "assign CPU 0" grep -qx 0 "$tmp/batch/PREEMPT/started"
++expect "assign CPU 1" grep -qx 1 "$tmp/batch/PREEMPT.2/started"
++
++# Reuse the first build to generate a real command without starting QEMU.
++scenario saved - - buildonly
++mkdir "$tmp/saved/PREEMPT.2"
++touch "$tmp/saved/testid.txt"
++save_command ()
++{
++	PATH="$PWD/$bin:$PATH" CONFIGFRAG="$PWD/$bin/../configs/hazptr" \
++	TORTURE_BUILDONLY=1 TORTURE_NO_AFFINITY=no-affinity TORTURE_ALLOTED_CPUS=2 \
++	TORTURE_QEMU_CMD=qemu-system-x86_64 TORTURE_MOD=hazptrtorture \
++		"$bin/kvm-test-1-run.sh" "$PWD/$bin/../configs/hazptr/PREEMPT" \
++		"$tmp/saved/PREEMPT.2" 20 '' ''
++}
++check_status save-command 0 save_command
++cmd="$tmp/saved/PREEMPT.2/qemu-cmd"
++expect "record --no-affinity" grep -qx '# TORTURE_NO_AFFINITY=no-affinity' "$cmd"
++grep '^# TORTURE_NO_AFFINITY=' "$cmd" >> "$tmp/batch/PREEMPT/qemu-cmd" || :
++check_status saved-no-affinity 0 run_batch PREEMPT.2
++expect "leave the first guest unbound" grep -qx '' "$tmp/batch/PREEMPT/started"
++expect "clear the second CPU assignment" grep -qx '' "$tmp/batch/PREEMPT.2/started"
 +
 +finish
+diff --git a/tools/testing/selftests/rcutorture/bin/kvm-test-lib.sh b/tools/testing/selftests/rcutorture/bin/kvm-test-lib.sh
+new file mode 100644
+index 000000000000..04b2dc6b1774
+--- /dev/null
++++ b/tools/testing/selftests/rcutorture/bin/kvm-test-lib.sh
+@@ -0,0 +1,114 @@
++# SPDX-License-Identifier: GPL-2.0-only
++#
++# Build temporary torture results and check script output without a guest.
++# Usage: Source from the KVM test scripts, from the kernel root.
++#
++# Author: Kunwu Chan <kunwu.chan@gmail.com>
++
++export LC_ALL=C
++bin=tools/testing/selftests/rcutorture/bin
++tmp=$(mktemp -d)
++export TMPDIR="$tmp"
++trap 'rm -rf "$tmp"' EXIT
++ok='hazptr-torture:--- End of test: SUCCESS: nreaders=4 nwriters=1'
++n=0
++failed=0
++
++# Run the real scripts with selected tools replaced in a private tree.
++setup_tree ()
++{
++	testbin="$tmp/$bin"
++	mkdir -p "$testbin"
++	cp "$bin"/*.sh "$testbin/"
++	ln -s "$PWD/$bin/../configs" "$testbin/../configs"
++}
++
++# Use "success" for a valid console and "-" to omit a status or console.
++scenario ()
++{
++	local rd="$tmp/$1" d="$tmp/$1/PREEMPT" flag
++
++	mkdir -p "$d"
++	echo 'kvm.sh --torture hazptr' > "$rd/log"
++	echo hazptr > "$rd/torture_suite"
++	echo '1. PREEMPT' > "$rd/scenarios"
++	touch "$d"/{Make.defconfig.out,.config,ConfigFragment,ConfigFragment.input}
++	touch "$d"/{builtkernel,vmlinux,bzImage,qemu-output}
++	echo ' CC kernel/rcu/hazptrtorture.o' > "$d/Make.out"
++	echo 'qemu-system-x86_64 -kernel bzImage -serial file:console.log -append "quiet"' \
++		> "$d/qemu-cmd"
++	test "$2" = - || echo "$2" > "$d/qemu-retval"
++	case "$3" in
++	-) ;;
++	success) echo "$ok" > "$d/console.log" ;;
++	*) printf '%s' "$3" > "$d/console.log" ;;
++	esac
++	shift 3
++	for flag
++	do
++		case "$flag" in
++		buildonly)
++			echo 'kvm.sh --torture hazptr --buildonly' > "$rd/log"
++			touch "$d/buildonly"
++			;;
++		rerun) touch "$rd/re-run" ;;
++		nocmd) rm "$d/qemu-cmd" ;;
++		*) touch "$d/$flag" ;;
++		esac
++	done
++}
++
++# Record a failure without skipping the remaining checks.
++expect ()
++{
++	local title="$1"
++
++	shift
++	n=$((n + 1))
++	if "$@"
++	then
++		echo "ok $n - $title"
++	else
++		echo "not ok $n - $title"
++		failed=1
++	fi
++}
++
++check_status ()
++{
++	local title="$1" want="$2" rc=0
++
++	shift 2
++	"$@" > "$tmp/check.log" 2>&1 || rc=$?
++	if test "$rc" = 3 && test "$1" = "$bin/kvm-recheck.sh" &&
++	   ! grep -q 'Summary: ' "$tmp/check.log"
++	then
++		rc="3 without a summary"
++	fi
++	expect "$title" test "$rc" = "$want"
++	if test "$rc" != "$want"
++	then
++		echo "# Expected $want, got $rc"
++		sed 's/^/# /' "$tmp/check.log"
++	fi
++}
++
++check ()
++{
++	check_status "$1" "$2" "$bin/kvm-recheck.sh" "${@:3}"
++}
++
++check_scale ()
++{
++	local p99
++
++	check "$1 exit status" "$2" "$4"
++	p99=$(sed -n 's/^99th percentile grace-period duration: //p' "$tmp/check.log")
++	expect "$1 percentiles" test "$p99" = "$3"
++}
++
++finish ()
++{
++	echo "1..$n"
++	exit "$failed"
++}
 -- 
 2.43.0
 
