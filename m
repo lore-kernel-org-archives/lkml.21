@@ -1,96 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798336578;
-	b=IueMqT5EaQM8UjZc1gsLcKtMz2r++52qb7h5RH03KQXzS3un8bTZ6KufvA4fvs5ESdzr
-	 cl5xPlaZaw8akNmrSrk5mSswFTXhOi3CNpAVkvuJc2CLf5CparqyQuqBx92/lk3qgIohz
-	 MXyDmn1KoBzmYXO/7bXzYDhZ4k0p5zI3iO3F4HIKoqtyyjN+A6WuibpfBTIQp5SJTWvv9
-	 AGLKDFklS628SppBTK0IuyZbnsS6EGSAvVQEyqvQe1vX5sPzfsiSkvZ3uQiWoW5L4H/pn
-	 tU1pWXjpDe1NsJQYMxFENFSEwfEBue6NYM/DYlN+oqVb2XX/UWiKAPbeYNw5avHXiDw==
+	t=1798336871;
+	b=nz4Q3KPHiTDdw9cJRkRHB879IpKeMESuJbKMO8gRG52PHpMEXzk0IxQgY9ie+AEx/DbK
+	 DtcGA+UqUTeMx2QfPwfajNvQjeKTe/08VjuXV3GsY6v1rJeeKSsO77Effz7eQ/gCssuGk
+	 r5uPDQ33jghhcghOxmwTFqvInUbvfxv4773iojeENNbwTOLIxZZ5TnymJ3H3wBJYiOp1k
+	 2GNEyq0Tj7lUxj8BjPM4AOMbrCs98Qh4kdAL/PFuQZOaXWCELAzkUU8wAJl0WqqfDhyqF
+	 snek/+EKlgehre2ziYT+ubsaCtjB9RayEjRvT0+AR6JBFNP/Bt6E7Z188gNffEi2Crw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798336578;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=6SKRrZ7NfcLE7Sn6vOPMY9QPUgEKwRKiAFxT5H1s3bU=;
-	b=nwveygfneM3aabe7ufQwOWF874ydPD2mtQKuRCPyoLF4QXJ/4iSMUNrRUWl5j8yKNnZR
-	 CAVM9O4hQWbXa1XWEvrSfHMTTOo5Yat4AA29TaNhEl1MowPOp1MD0Aa9VTgvnpOCdPmch
-	 1+YsgVqzjg61zDNk+/sNMLmIsSHYVr8X9G/L4l4hVHtFaFPX2o8YISA5WkOZLZcEZONZZ
-	 3F0Nn3H9lduYtSUiZh8+CLgAbZ1o2sUzg/Ra160a0YYzpAyb5dUuabZtlAbaJmsDkP74O
-	 irV8kwl55dqgUFIotF5gSZ8Z76vv/jj7CrOzPopetOuRBb9CQTD02ySVLmzJGh4s+XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798336871;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/VDRTa7zEWYAS1OiyihMjOC6XKH91eK1NGGY1Ys/bTM=;
+	b=1sUo/KFu5uZtApFhX1o7uxWfxNPScF2b6NiZgQS1KQ1lGblROUcOm4TEo7/YAaKNmAE/
+	 8x2ASbkLLqvyZw51aN+VrG4hkmFhDgrwnC02C2OoKzoONwJG/OWj2076vrDZW2O5PzDmq
+	 nL5EEszz7VYxiR+eI2RXae4H4mOcDnc0yl/AwN2GSlUtxw9q2y5p9BxZbixI/xA8aVsGR
+	 pGzJw7QKH0xcJQSiBO3Cs89SzDOD+NXns/o0buVVLqa0wIYeeCV35kOcSauM+CkaD25DF
+	 wq2Pe6agokSpITuddUoGoss3XFHS3ws1GJkevjxJVL9I1kPoLk8i1Etzp0GmOoVg/NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0GQdEF74;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC1D4606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 01:56:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC1D4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=A4jZbVx0;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 13EAE606A320;
+	Sun, 27 Dec 2026 02:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13EAE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0GQdEF74
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-9524f0aecfdso551077285a.2
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 17:56:17 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=A4jZbVx0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798336577; x=1798941377; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6SKRrZ7NfcLE7Sn6vOPMY9QPUgEKwRKiAFxT5H1s3bU=;
-        b=0GQdEF74EdixwVEt4+zqPckqIe9iR10gahn94wD7YASeb38JnnzrTuqjbgLJgu0mZ/
-         vNRK46heWEpWOoXTCHMZuUN+0hKB18u2PNVtfr1XDOFd2MwQC0Ti8kox1aq2AlE63o7w
-         8YB0NI/qNwzZVivKU3T1lWWXpMyU8mCGNo6XeOvDwQrckCgRAzP3CzBGHD76wxmwIgHt
-         tnIFb5UTI5JBWYOkOEmdaytB3jBfSYUTvuRrIhZrnWWKw4n+QrctUb192m2/klaWeq+0
-         C8PK2l3Qfi1siGvAnsKvOX0O4boByUdv9koGydy4hFNe1nxB6ft2aK7jewiPjN+clj3e
-         y9/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798336577; x=1798941377;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6SKRrZ7NfcLE7Sn6vOPMY9QPUgEKwRKiAFxT5H1s3bU=;
-        b=N5qFvkFPTGOEbbowOymvBAZ6YXtt/kEbw4DV4HZw39RRqfDkFx2/BLVvLq70Y4HhNa
-         KaYzkmUNYMFOuRlY1KNvGoYpS/DA4eZXCDcKFtY5+Av/03VaoA5Xy9CBr4IF+SHillHO
-         fNuO4YzyA6y15qekPqzeUFOQSAiCt7yqrJ9epk8iXd43ojvxdg37Nty7ZMAHLZxd+/OD
-         Cxf/x13ho3WpsbHyowOH8If7xMaQiJMnyhMr5+/GNJ/k1rHqQiKSoYpYdjDMTPoVTPsg
-         Yb7TIFhVV0HDqzBM6Y2+7zEHStBCwjElWmew9Avmp3zyavTJQE2KOEOWydGd76PFxEhU
-         AINg==
-X-Forwarded-Encrypted: i=1; AL+hErG+VR1+oJaPe8VacA6xlvazpESXmqgFA8CMOrgsoQc/cOsFNiyAuBeK68P42UveDF8deA+yS1BcziSOyO8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsdKOIQ4lDfTMmVtDwy2tu29YZUNsGrPp94YDXMZ+uvqcQh4nW
-	3PKzKmF6qiZSVzftPoo+diVYYzhJ98nFuFYysNvKTh4YGgzWyl/hVlP74pzBBhmrUcw=
-X-Gm-Gg: AZFdTZdMmh3F138e9bjiLDq0w4hUsEomjlbm2O02lCkW12+sZeZPgI+3SuAe2uwlbEj
-	LggtmJfhcp43HoH8XCZhA+UYQEBUSG6ljI9ZjqCvxxVTmkwyLIMeGm886zm3h6jj5/DY7y8vhw7
-	wP8fBUeibeZnYo0fwVLcz9vQEMWCSA0MU9Gv+yIabe+hy95/HRvnFnNawgt5qjxh0U8M+Qktepx
-	KTxKBr0KrkmBDCZI6Z5Ck2M5oUX6NNIYzSMEDCRExbUK0Xpptx/t8wKscpyNFBqtWInnbuCBpAj
-	odQn1XZYir+gA/VrnwDy+cepzh34ZmR6rk694elwYvFqsvf5pCRP9/KQAVyTjfOip/kWAc6zubT
-	wgFuvmXokeDrbZ2Vc44zPq9h1523vfjPRwnUALcF239TtOug0loUBUwqGbW3Sw+Hnp3IJ4HoQAW
-	RxXptJVeOAoMspBFsFUH4o6Rqo7NpXN4z4tQN8Ig4vx76ta3BxW4iwLssJQjZVMfyeWOXnq9Qsw
-	uV7TpgZlraSnDTkGmc63ijfgGa+20JU0VKG4yFlPidSeOlMKohHajT1/nBM5us5BmU4VXvErWgI
-	/qHYwkEm4h7vq7snge+Z83XhQpkOAyKPLTp6twKhMV5ZnMPPyxBEVOzrYzFdozYaAx1jqbjHaiV
-	I59ALXnqn5WKGWud8Uzuc8Oz+
-X-Received: by 2002:a05:620a:3725:b0:93c:5f3c:f485 with SMTP id af79cd13be357-9562cca5903mr3168197185a.53.1798336576833;
-        Sat, 26 Dec 2026 17:56:16 -0800 (PST)
-Received: from localhost ([72.53.202.194])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951e01cd18asm1863296385a.41.2026.12.26.17.56.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 17:56:16 -0800 (PST)
-Date: Sat, 26 Dec 2026 20:56:14 -0500
-From: Felix Huang <akafelixab@gmail.com>
-To: Taiqi Ding <yinshibai114@gmail.com>
-Cc: Kees Cook <kees@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Brendan Higgins <brendan.higgins@linux.dev>, 
-	David Gow <david@davidgow.net>, Rae Moar <raemoar63@gmail.com>, linux-hardening@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] lib/tests: string_helpers: Test sysfs string matching
- boundaries
-Message-ID: <azBvzn3c8qHeF8is@fe-arch-pc.localdomain>
-References: <179829001994.15208.2866272516152050934@gmail.com>
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=/VDRTa7zEW
+	YAS1OiyihMjOC6XKH91eK1NGGY1Ys/bTM=; b=A4jZbVx0+YUtvyPFt4xrL/SZF1
+	6lw7pPOcxb/SuObzVxCMrviSBYSxsvYUYa3VswnoQDXclHohtqFDj3LYwLHgyqej
+	qk+/0KvY4WSZNSY1WnwqKshsmvk47AHBer+WAi4KUhtJVIIMpN1Tr0pZuaTiHxFT
+	NYFb7MGyey4B/hbh0=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.181.160])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCXCC1ScTBreXWgAQ--.966S2;
+	Sun, 27 Dec 2026 10:00:51 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Thinh.Nguyen@synopsys.com
+Cc: gregkh@linuxfoundation.org,
+	linux-usb@vger.kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	balbi@kernel.org,
+	heikki.krogerus@linux.intel.com
+Subject: [PATCH v18 0/3] usb: roles: support two connectors sharing one HS data bus
+Date: Sun, 27 Dec 2026 10:00:47 +0800
+Message-ID: <20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,11 +65,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <179829001994.15208.2866272516152050934@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgCXCC1ScTBreXWgAQ--.966S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7KrW5CFW3Gr1xWFWfAFW7CFg_yoW8urW8pr
+	Z8tFsxAr4kX34fXwsrC3W8KFyrGa1kJr9rJFW2q34Uu34rAa1UZrW8tFW5WF9rCrn3Wr1Y
+	va47W3yvka47CaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU90b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjc
+	xK6I8E87Iv6xkF7I0E14v26r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG
+	64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r
+	1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628v
+	n2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7x
+	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
+	67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCw
+	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
+	MIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIda
+	VFxhVjvjDU0xZFpf9x07betCcUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARENB2su-KcOKQBVs2
 
-Ran the string_helpers KUnit suite locally, all tests pass.
+Two USB Type-C receptacles can share one High Speed D+/D- pair when a
+multiplexer selects which connector drives the controller.  This series
+describes that mux in its own DT node and binding, adds role-switch lookup
+on graph endpoints, and adds a separate driver that owns the mux and both
+connector role switches.  dwc3 is unchanged against usb-testing.
 
-Tested-by: Felix Huang <akafelixab@gmail.com>
+Changes since v17:
+- the mux and both connector role switches are no longer in dwc3; they
+  live in drivers/usb/roles/usb-hs-mux.c and their own usb-hs-mux node
+  (1/3, 3/3)
+- switching connectors with the same role only flips the mux and does not
+  reinitialise the controller
+- rebased on usb-testing (ed33571be2468)
+
+Testing: both connectors were exercised in device role on hardware; a
+same-role connector switch only moved the mux and did not reinitialise the
+controller.  In host role, a device enumerated through xHCI on each
+connector (SuperSpeed on one, high-speed on the other).
+
+Qianhui Xu (3):
+  dt-bindings: usb: add USB HS connector mux binding
+  usb: roles: look up role switches attached to a graph endpoint
+  usb: roles: add USB High Speed connector multiplexer driver
+
+ .../devicetree/bindings/usb/usb-hs-mux.yaml        | 120 ++++++++
+ MAINTAINERS                                        |   7 +
+ drivers/usb/roles/Kconfig                          |   9 +
+ drivers/usb/roles/Makefile                         |   1 +
+ drivers/usb/roles/class.c                          |  45 +++
+ drivers/usb/roles/usb-hs-mux.c                     | 327 +++++++++++++++++++++
+ 6 files changed, 509 insertions(+)
+
+base-commit: ed33571be246833f63e637e6333cceede7be2ab3
+
+---
+Prepared with AI assistance (LLM coding assistant); reviewed and edited by
+the author, who takes responsibility for the content.
+
+Changes in v18:
+- moved the receptacle mux and both connector role switches out of dwc3
+  into drivers/usb/roles/usb-hs-mux.c and a standalone binding
+- dwc3 core, core.h, drd.c and debugfs.c are unchanged against usb-testing
+- fixed same-role connector switching to only move the mux
+- added hardware testing of both connectors
+- Link: https://lore.kernel.org/linux-usb/20261130012603.189458-1-xiaqinghuan@mail.ustc.edu.cn/
+
+--
+2.53.0
 
