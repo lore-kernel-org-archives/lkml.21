@@ -1,103 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798352195;
-	b=nsBqCWwjMRPWbNJWDIIH5CoGJV4o1lwRHiDmr4cfmgqKeHHOBa5W3Lcric5Rm+FpwPdU
-	 pL8d+3F6/cqNcDCZjxpHPzapwufHhkTdeiFfe9m2GU+KwNxmi4lzq3/2Jh27/Ny3XuJm5
-	 wBGKm7SGGqoN/PhbWeKrspaLpEdL1rB04geRCl98GGigslwx1FR2sirZ1Fy09tAY+vFWt
-	 yTE6UufFYJoWumv0d4d70UL05l4diRABZEyUHQCzUaqtg5uXKZj5WhdLvrvph9mwfhCTd
-	 Wt4fkG2pytT47HctrPQvngX4KDJisf/ftTPMGMcQT7MBC9aHUL2MG3sLEICehbDjcnQ==
+	t=1798352307;
+	b=w7YzEGeqSqmClkglHQC6fp+LArMiFTnyx3SYwduXTYO0AjrYhE7D7sPyLvzRjCT1GhlN
+	 0e54UKxsMTqgetUvj0lfFeTEaN1940aB2BVES3wLmzgMESdq3MF8dzaDdPxj5ku1oNmnc
+	 lDLo9OUj4h2LR8DxiFvtkJRAyxeKEaoAxdm6CRypjCV1PfmrKnVmZ2IPgsYH6GqrXPJa9
+	 cIWRPPch4jNa1v0vpEFdjo0OILkkhQZ0sT3ZRkwo1N+YWWKmA9H8Ha71GV/r8QOffJ2kW
+	 7aGpOYpdxKAkB6H66cmXJluZI9QAOqSOtV1D2iVido+YM98Hlt8toXzixFV9/TNDpzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798352195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798352307;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=YmLpYsYuJMEMgvEhbpugzEusKtTz4VgAMVtNlDSWqjU=;
-	b=fxVHYmMZ6bFvZrGs6CriuyyLm0kTMB5qE3+aLc5m/aj2KS20Ei03ZU9ks+PwyLML2nlo
-	 PQzFRUjfBwQu9vaQUqtPq6WzSMRJANGtmW+Roz5P0n/C+jHqUHGuIC1tsLlhKxBjaiiRQ
-	 fCghAqyhB9rEQ47h/DbLJNbcLCeMJE027oCSEO/GXmP4uMNABbtTe8kr9bm+GIbx3Unbi
-	 jl8VlgmnCyBmvY1mZKrWSoVCMnKPjxlbD7hhSpVfjAdf49qXXnOmfO69ShQrgr5hjb2WS
-	 BvtbShxoEq7wbtUgqwysKLeOVnRS/hjGOwmmGxOR6ivnGAAs0+UP1ihS1D8bYf2IAqQ==
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=0Nkn6FWc/9JoTCO3zNv3SD6IlYHvKFXJgpd0bhPzmIg=;
+	b=t9jjU3GBNqn2d52KGA1+7P8WHz7a3V+GHsoNZbYKSnjJVw57hPVOJqiil9JZEiBSRTtM
+	 Usv9eJTqfuoyBGXvU/e/L+1F7ZCpL2rVNjpcE8ATCRvFtjVr5RIJVqunY9V+8gv2JfEHM
+	 3vvG6LVupW8pgqoAfifO4eqT8a0V6D8wu/Cs+tH9qjou8SrLCsIrPU3X7uFCfUw2DdGie
+	 OCUNexqDgVYXBMXjPlubKDpreTqvyezKtcs9I0K/5kesEp3fHdvk58l71rgQLyfQUUake
+	 fsXkePNNuN0ksWKGC7P/2Ocpj14dJ+Jd6j5v5Ot3vBZ3+E9wGwXmFu7qxs+CjT0bPUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LxgmUzBF;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gvo03bmN;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE5B606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:16:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EE5B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FDB6606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:18:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FDB6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LxgmUzBF
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so6259409c88.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:16:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gvo03bmN
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f720af013eso27659375ad.2
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:18:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798352194; x=1798956994; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YmLpYsYuJMEMgvEhbpugzEusKtTz4VgAMVtNlDSWqjU=;
-        b=LxgmUzBFWMhuYj76TSNuVIFfnFqs5E+EgvHI/kAqgJRvHYZjqhxVAwjTMYM9XxElSH
-         1MVFKi1gCgs3GQI0LOFpka0o5r0QGzeaO5tm5uwbClgCxiRrRNd2oFZrYUkYJEofk78A
-         08WTUreeMALSgpj/gdsr6H+/AtaxdIrz+oiRlH9zb4ZWmIhyQlqnUGmhz8kVegfyZLy2
-         mZFJrGCMnxwr5Hx2jvINssfEz0ck9/QTF7YXBiXmMoWqRGiAycE5YtpPBVqJCSZdLPM8
-         ClGJaWe8tpllB98vg6SBtGEjXLUGpxpvxaK86jvxMOm6rwKsPuZ5Z9ZtQQMdisHPxiau
-         mv0A==
+        d=gmail.com; s=20260707; t=1798352306; x=1798957106; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0Nkn6FWc/9JoTCO3zNv3SD6IlYHvKFXJgpd0bhPzmIg=;
+        b=Gvo03bmNLQ9PUwrWYAZnINuE805DVKKoF28j0roNuoTWXoknMb0SXcr62NQv/qD0bX
+         SmRHuWDdPNZVCyp/vsubNBMVxO7jdlZW4PFKaOsteS2fpSO+w/b2qeGT4eE5OCK1VHfg
+         SXcEULcdJab4VLzOGF7frEttP2WpLRtZ2hME8yvQdD+5aFl0NU5wyTCPNIUEVAu7UkkU
+         0Em4Y4dlgPqZ7XXQ+Z0nkVn0sKgTw1Tcp836uswmCJZlaSwOn5QVZ/yOuPIDCsC5qNaK
+         50Cb5omWLx7t4k/dHIiZUdpxO8xn5hB3891XSnMc5mJEYOPsQsMHfkA6jcPndpEXW4Mm
+         /GmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798352194; x=1798956994;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=YmLpYsYuJMEMgvEhbpugzEusKtTz4VgAMVtNlDSWqjU=;
-        b=Lxx0TCW96/s4y/t5a5RU4FpFXsGnQno/XMwGBrwJldkOOWFzdE9qTyDwZ6pQ0O7R6w
-         k4nIyPCVAbyxkgKCP6/rwgMz/lmq2f8vc5t+22arOTiprF9i5nP2eLRmyiauW82YES1V
-         y4mIPvpLzVnUcWhFNlbsKhkTUyGdXiSyZowGd9aeyMGy2Yesx+hUfkPZaWmN7UuaOIcy
-         UpH6Rvd88RxDFga9oajlR9FzEjKMmRqh0v+CQAfQUUpaxUbYn8TxkOng6VBPjFUXS+ZW
-         VAXf4kHOx/GnjVC1S3qkxqPVwLagqiW6UOTS9sqz/YReV4JfZez/bLcDAuCoyFkSNIKP
-         mVRQ==
-X-Forwarded-Encrypted: i=1; AL+hErFOiT0pz82ioX4i9wU+ntzA8ty3GfVZvPsFp2uv78zDfEPq9dlON4xwjE2gPJGzYOD7tN1aXb+GHP25Xt4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF64qx/NHf1yjIgLSfPaLmugsMht8lRB42VeF3X9kAYkO6EGxBh
-	jnXCPbQBVXrPDIQk8WdyXO+KfW18wNSGSGcF52JrY7nvEsBsfhzwegHF
-X-Gm-Gg: AZFdTZfWX+G5aR/EqIzz+C5jHA7BJURgrIx/rUVbhypXbslXMyTIXRTvzsP4COBrzGv
-	u3Ea5FGEiJsnKw9yGBnhVoh3gaY006Jrw5TjsKyMx6PkgJ2hFsTLqgQt18Dyjh8JDvI7G3pbyIq
-	wDiCPsz9ltkzE70LFtyOjCcJh0lLOlMliJk31iF/XziZXRWGQHCDv8vkx9YN2g/E1CJZRBEVQ0i
-	k1aFPcBcKGwUectqhQavHEDUcoW980b+DAgLdWtLP1j0y3s61CHYJ+/lQKQepTcYcnh2xC5UZ+c
-	Gf4ye57UQoBkboiBgnHjCtqJc9YEhRIorPZWtD5SmaedxuJQg5CEGHfpopkJRa0FKAlfozNwbY2
-	tZAll2MuYztJDLSMfXOk4t5aSX8xvAeBQTz2/bdgvH57U/3L1ZJZ489A+wc0lgnGPrp/JsDlnUV
-	T3xZmTGAQNtkNTQ4fa2IisCf4rwtGl1fyWsnTCKjkGju+cLljx7UkF2O3Nt9SIB9yaxs66X8aAn
-	LlCS6uyMTjsRgTGtSz92GFrEr4XqOamjpcFg/B7AMqmE1ZYoRupkufZ49Ch0je3poI+7ZlaNy1S
-	L1KvLBnMjwz6g7c/ANP8/+V6e4W6LO10YF5psthoLdEpc25f4C9X+Nf0okUyzmHgCvfei8fZe6R
-	KPuNKTQs5KLS6HSQ=
-X-Received: by 2002:a05:7023:e4a:20b0:1b6:1ed4:a15 with SMTP id a92af1059eb24-1c9b731b864mr15596778c88.15.1798352194053;
-        Sat, 26 Dec 2026 22:16:34 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:761a:7f50:ebf3:f0fd])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm70090711c88.15.2026.12.26.22.16.32
+        d=1e100.net; s=20260707; t=1798352306; x=1798957106;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0Nkn6FWc/9JoTCO3zNv3SD6IlYHvKFXJgpd0bhPzmIg=;
+        b=1Ee6kgK5rcgMtVHmMnKEQl8gfMcA6U8kblQbF8spmeGQy5iylPQAEP5qG4wIanmDDR
+         s0YATc0Eh9mrnwdLzY/OW3qIlGv55rcX5c+2b3LTC3UU/v7lTG0ph4qw0FFviP29Fvu3
+         cFwCmSRjGm8SFidLsUoeGlfvJiq0J+3a5XStos0Q+gQm2rY9bWohRpzU8hvLSkfWaL9r
+         3yevo/cIzDdbxe9y4/TAaDq1LPuCCJGvxhd9rki/Eo9B/zun5T/o0lqOvh4Ys69cuEY2
+         PrGymaSu8trSiv/HxZp2Q5Vup3h9p1ARBpVEMM3HNMV7O6HTLrdv8g0M0hEgi2JkBrge
+         HjAQ==
+X-Forwarded-Encrypted: i=1; AL+hErGrHUXAkGRDinuf6/tY84w7vgs/EYgrcqbRvhSLN2zKrl9dJ+ffnghFGvs3Ec9SeQY4KM7k5FXNIkIn8QM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCb3aJJklmGnuRtCIiz+ia7uxuA+JfOtcr3VkeEONY+snw8m7G
+	wX4gtg7WcjmmAUeWXurBoOTfL38yEKkOfPM9PUPtCKNBmaq8dDNftdTt
+X-Gm-Gg: AZFdTZciWyczehZlc7IA85zJ+lrh5+aO4GCQZkQe1BeeP0kquz+RapIYsy4LT45k/6Y
+	et1W9Uy0EnXW5FfhP72aEetXCfSZHFgC7CTa3xrb1SOmoYAsbogktl73IUYJ9jifJEy1qbxFFUI
+	2JAjgShSpChO4FKuOY6z7rvIMvjD2WDXH0eptyxrCPaYvNsY+FmH1JGoGMVMlUMYgwjINSwOKeu
+	Jg3ALWjQf0mBKi80ymZ9T0d7odw9X8bfN4dQtZ8HT+bueL/qebIFJ8aJ+rcXJnPY3yOBvj5iruL
+	Ba3dxe5ecgTlCmjofbR44IpeJM6p5bjVVhwPw6mnDMM0EkfsrDTUUAkVefnhKUKDmoSOd+CcndE
+	crOcEatO/geYjyYzzsjrVR5idKAb7If1dyq2PfgViG2gCIn3XZFoOk1PzcvLrI8W6sLCUT/yZLg
+	+/1hOuufnj7qS1vFmsvZUjPzK6thXp9Q/Yc3ZMSnFKVkcB8q1er0ZczM8lwKYdX0Hu5It3SVuQX
+	+JHC2q3RkAvXUsaCzPUQvFb7NCrQTUMpoxLkHTXgjCb//o94M1cDDjXySzHYtDfXAonD4DPsVQM
+	OgQ59rUhCbr4mpVjZjcwzpWsrxW0Olabq3Cffjw5N/5Q1gEEc7CKMvi4JdGm/00=
+X-Received: by 2002:a17:902:d54a:b0:2f7:337e:cf90 with SMTP id d9443c01a7336-2f7721482e1mr125917125ad.42.1798352306398;
+        Sat, 26 Dec 2026 22:18:26 -0800 (PST)
+Received: from [127.0.1.1] ([180.154.13.193])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f746e6667esm129827455ad.62.2026.12.26.22.18.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 22:16:32 -0800 (PST)
-Date: Sat, 26 Dec 2026 22:16:31 -0800
-Message-ID: <9ae1761486e8e9d01203591edd5896d1@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Guangshuo Li <lgs201920130244@gmail.com>
-Cc: Sanjay Govind <sanjay.govind9@gmail.com>,
-	Vicki Pfau <vi@endrift.com>,
-	Kees Cook <kees@kernel.org>,
-	Antheas Kapenekakis <lkml@antheas.dev>,
-	Dmitriy Zharov <contact@zharov.dev>,
-	Qbeliw Tanaka <q.tanaka@gmx.com>,
-	Elliot Tester <elliotctester@gmail.com>,
-	Ted Mielczarek <ted@mielczarek.org>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Input: xpad - ignore short Xbox One packets
-In-Reply-To: <20260708135939.774433-1-lgs201920130244@gmail.com>
-References: <20260708135939.774433-1-lgs201920130244@gmail.com>
+        Sat, 26 Dec 2026 22:18:24 -0800 (PST)
+From: Chaosheng Qu <chaosheng.qu.linux@gmail.com>
+To: linux-trace-kernel@vger.kernel.org
+Cc: Steven Rostedt <rostedt@goodmis.org>, Tomas Glozar <tglozar@redhat.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v7 0/3] rtla/tests: verify tracefs instance cleanup
+Date: Sun, 27 Dec 2026 14:18:00 +0800
+Message-ID: <cover.1798352280.git.chaosheng.qu.linux@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,78 +93,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Guangshuo,
+This is v7 of the rtla cleanup tests, based on current master
+(a79543c10b20).  The two code fixes are already in, so this series only
+contains tests.
 
-On Wed, Jul 08, 2026 at 09:59:39PM +0800, Guangshuo Li wrote:
-> xpadone_process_packet() parses Xbox One reports from fixed offsets in
-> the interrupt transfer buffer.
->
-> A malformed device can complete an interrupt transfer with a short
-> actual_length. The transfer buffer is reused across URBs, so bytes beyond
-> actual_length can still contain data left by a previous, longer transfer.
-> Without checking the received length, the parser can report stale button,
-> axis or paddle state as if it belonged to the new packet.
->
-> A previous fix added bounds checking for the len-relative Share button
-> access. Add length checks for the fixed-offset Xbox One packet fields as
-> well, and skip optional extended fields when the corresponding bytes are
-> not present.
->
-> Fixes: 1a48ff81b391 ("Input: xpad - add support for Xbox One controllers")
-> Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
-...
-> @@ -1035,8 +1035,14 @@ static void xpadone_process_packet(struct usb_xpad *xpad, u16 cmd, unsigned char
->  	struct input_dev *dev = xpad->dev;
->  	bool do_sync = false;
->  
-> +	if (!len)
-> +		return;
-> +
->  	/* the xbox button has its own special report */
->  	if (data[0] == GIP_CMD_VIRTUAL_KEY) {
-> +		if (len < 3)
-> +			return;
-> +
->  		/*
->  		 * The Xbox One S controller requires these reports to be
->  		 * acked otherwise it continues sending them forever and
-> @@ -1044,6 +1050,8 @@ static void xpadone_process_packet(struct usb_xpad *xpad, u16 cmd, unsigned char
->  		 */
->  		if (data[1] == (GIP_OPT_ACK | GIP_OPT_INTERNAL))
->  			xpadone_ack_mode_report(xpad, data[2]);
-> +		if (len < 5)
-> +			return;
+v4 replaced the separate cleanup.t and helper script with a cleanup
+check in check(): every test case now verifies that no tracefs instance
+created by rtla remains.  Patch 1 also makes reset_osnoise() remove all
+instances rtla can create, including osnoise_trace and timerlat_aa.
 
-Every GIP packet has a 4-byte header, so we can check "if (len < 4)"
-once at the top instead of "!len". For GIP_CMD_VIRTUAL_KEY, check
-"if (len < 5)" once before calling xpadone_ack_mode_report(); there is
-no reason to ack a malformed 3- or 4-byte packet.
+Patch 2 adds explicit tests for the -d/--duration option to osnoise,
+timerlat and hwnoise.  Patch 3 adds set_timeout_signal() and tests that
+SIGTERM and SIGINT stop osnoise and timerlat and remove their instances.
+Both signal cases use set_timeout_signal().
 
-...
->  		/* paddle handling */
->  		/* based on SDL's SDL_hidapi_xboxone.c */
->  		if (xpad->mapping & MAP_PADDLES) {
->  			if (xpad->packet_type == PKT_XBE1) {
-> +				if (len < 33)
-> +					goto no_paddles;
-...
-> -
-> +no_paddles:
->  		do_sync = true;
->  	}
+v7: fix the commit message; both signal cases use set_timeout_signal().
 
-Instead of adding a "goto no_paddles" inside this long if/else chain,
-could we convert xpadone_process_packet() to a switch on data[0] and
-split the per-command and paddle handling into small helpers? Each
-helper can validate its own length at entry and call input_sync()
-directly, which drops "do_sync" (and fixes the double input_sync() on
-GIP_CMD_VIRTUAL_KEY) and avoids the goto.
+v6: pass --preserve-status to timeout and expect exit code 0, and match
+timeout's "sending signal" line.  Without --preserve-status, timeout
+returns 124 for any exit after the signal, so a failure to shut down
+cleanly would be masked.
 
-Thanks.
+v5: https://lore.kernel.org/linux-trace-kernel/cover.1797661487.git.chaosheng.qu.linux@gmail.com/
+v6: https://lore.kernel.org/linux-trace-kernel/cover.1798350957.git.chaosheng.qu.linux@gmail.com/
 
--- 
-Dmitry
+Testing: v5 passed on a 7.3-rc7 4 vCPU QEMU guest: the cleanup check,
+the -d tests in top mode, trace-output and failed-action cleanup, and
+the SIGTERM/SIGINT tests for osnoise and timerlat, including the
+negative case with an older rtla.  v6 and v7 only change the timeout
+invocation and a commit message; I did not re-run the guest for them.
+I checked the --preserve-status behaviour with a small signal-handling
+script, and all four test scripts pass bash -n.
+
+Chaosheng Qu (3):
+  rtla/tests: Verify instance cleanup in check()
+  rtla/tests: Test the -d/--duration option
+  rtla/tests: Test cleanup on SIGINT and SIGTERM
+
+ tools/tracing/rtla/tests/engine.sh  | 19 ++++++++++++++++++-
+ tools/tracing/rtla/tests/hwnoise.t  |  7 +++++++
+ tools/tracing/rtla/tests/osnoise.t  | 16 ++++++++++++++++
+ tools/tracing/rtla/tests/timerlat.t | 16 ++++++++++++++++
+ 4 files changed, 57 insertions(+), 1 deletion(-)
+
