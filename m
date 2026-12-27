@@ -1,58 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798380055;
-	b=kcFTGYS3JITPYq9xOSJ22JV9ZbdmTDwjxkzkTNWnLJQdEk/HXJrpE0fKRiJlf0zV2GlY
-	 Izryb9HnZnfkm/PmCjZyAtu+LxatjsHgQlfx0XK0+ttPJXQfoXKYW6ISFk+Aer5lj4nVQ
-	 hhlX/WffjRheDkSiysFSu75e9bdetVioe/oHhOYIJmYkyw/JwVOLpaZagGfukxfsQMama
-	 e6MFuK7ZHr4wLIw3nvP18Whpy/5E4nXRTKU4pNiILjyr0bMNYfcAVVOSQznlBEHGg6Mba
-	 5i+D2KoT+wfiWe8mgCwYBussF5IvYK3Au/pDe0aCeFqCWDUXyUs1H6b30bSTIQ4TlRA==
+	t=1798380056;
+	b=O0aw/7zhx08bCsStS0o9TIuBD9SOIczlcPMmS5r5lwDQwhYNoa5SkE5/L5aDQ6M60eux
+	 7zVYxbov7ApuTZ9htDksvjucoi2ZCYXMfuZNoDtcpEs9iudqGToaUGO/cjO+pvVkKJ+sr
+	 2bfzTnQnmjXjO9bP3cN7g+W4bnFZbVvI5qzlhUmz8ZT75P1ONXOD2O9zbbeuFSBvJdzY5
+	 qpCnMs0xtE83dF/3TsH1FgLDYFZTMvVoZlR/vr/Ji27E9Xv0JBdt+b6rqUECWJQRBe5Pi
+	 +V6XhQV32Z1GlvdjEpQrBwLqHGQ6aFVuU6N7ZepVafv1KiuszSQPWopc+vyVltXPj7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798380055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798380056;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=swh/hjlD24HMXoLkmPs89MDvLJrNl7YuN+pj1eA2h1E=;
-	b=lfK7Ju+A/EJep6yaHXIsMOuRzoNO2qHSvr9tilrEOtzmrCqzFFLXymLg2+enou6ipX0m
-	 JFVNkO2YA31hGc44us8+i1j7IHaoQdBZPI0qDAaYgUqvuCMfwEHxelyoTNHv8Hi/sc8SW
-	 q84fwUgxTKbZhtLO5jHNvISkLYcRcxiMewzovYESQZN9syCItmDrYfsJMRFX0vQdpFhk0
-	 64md50bk0lHWhbC5WHRmJZUgspZ8z0oESMvxqeAt0OXMgpHeFlxWL7U9K72dZv6xXppxK
-	 xO9/snALUwQCBCIwneOe/7VFQ0tjYY0L+HSNKHHbO7XVHYoJQO58ctlJPKzM3B7iDzQ==
+	bh=p8IWjQi6dQ6pVWd8Kj3hfoFUHI6nOujsJm44GZXSgGg=;
+	b=OXSUHbh5zUuopB75mMDtIAsOu1sUSKcr92YIWOl5YnS6GLZ0S97aoGhlvWBU7a/8L3Ec
+	 cdAQcTFFtGKzX34l7E6IbEHGVo4dtC3Wwv5BuvezVFCogBQdq8qvnW2I6hi3s/RkYhIh7
+	 3fJa/A5Wir9DVeJYYnpbCeVWTAkzssQh/NXFrqr2aSD84gL5KqBAi4VibFDsy8FFzSn3a
+	 GvyJ5XmeqxwMQDy3V6qmDmsRHDsHD29zF0EkfGxhUBrHT4ciMx672hL8J5YhMNAoM0zll
+	 rAaKpzQLvWOOC8q78pS4mdikj6ufqD8VjCumNQY4bSf+zJvqWngCP+vlMMZvfqs0uvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k57I2PEn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfb9JYJ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF22606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:00:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC96606A32D;
+	Sun, 27 Dec 2026 14:00:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k57I2PEn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38A41F000D9;
-	Sun, 27 Dec 2026 14:00:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfb9JYJ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73311F000E4;
+	Sun, 27 Dec 2026 14:00:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798380054;
-	bh=swh/hjlD24HMXoLkmPs89MDvLJrNl7YuN+pj1eA2h1E=;
+	s=k20260515; t=1798380056;
+	bh=p8IWjQi6dQ6pVWd8Kj3hfoFUHI6nOujsJm44GZXSgGg=;
 	h=From:To:Cc:Subject:Date;
-	b=k57I2PEn4WWcnEq0HgqrbO3pUNXtRafDO1U3N89HEzttEeklgbJgfZS1zwHRKcQir
-	 wF8pGjv+CecV4QqFkSI+PSS9d9ugNgIy7Coo8SJrr56pj1hVrUD7WZodw7GtqBKWRc
-	 IcppxMs4LMQfE5gkUaYSznUIejzHRk+8/bhyMTxzgvAaMlRnq9lAigy0GFqc/zuzvP
-	 8m9XeqxWf2duf5Lg78VTuEPkkwvHDIUL5Yz3DS+df9Of7+YMKREnfiAM/S70TZTj4W
-	 37vPncABthvJfqcgkhHoACyvHsTaPsA9TUpK5rl0qGwWZzIauwgS85gomfl3aV5kDo
-	 00OSoFkjHfC5A==
+	b=dfb9JYJ5cGMjopeYJ31uH+eo3UZghmfmaTLzO3OiEMb9eyY6Har4XgJhZm6SbYtru
+	 3h3/5ILHKhA/TnoWSGn2yZFdMw0PaQA3p5r7mvY7Bin+oPIqiYhdy9s7Lbm1L24OB8
+	 4Z1SFGs4b/7AMSkc3l7yVqQkW8FkWO/1N9x3IpTkgaZsc0DHUfNUhFJ9F0VOjcDqzq
+	 p/zlXc3f9Ex7fJgodZtXDnBOQD7E1fJYPxtFHlfRcSJEu5EX6gUKD6STUw0bDmTyiK
+	 EO2p3v7i80sPYOZCxlYt0f/iIdru3gzwVN0zD1Qkh5Lb4LDriXB9upcfSfayaonNPG
+	 UJYdQuyuIfC0Q==
 From: Sasha Levin <sashal@kernel.org>
-To: Felix Kuehling <Felix.Kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Philip Yang <Philip.Yang@amd.com>,
-	Alex Sierra <alex.sierra@amd.com>
-Subject: [PATCH] drm/amdkfd: keep an SVM range whole if splitting it fails on unmap
-Date: Sun, 27 Dec 2026 09:00:52 -0500
-Message-ID: <20261227140052.3384797-1-sashal@kernel.org>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] null_blk: don't sleep in ->poll
+Date: Sun, 27 Dec 2026 09:00:54 -0500
+Message-ID: <20261227140054.3384824-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -65,79 +58,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If an allocation fails while part of an SVM range is unmapped,
-svm_range_unmap_split() dereferences a NULL pointer. The task dies in
-munmap() with the lock of the range held and then hangs in exit_mmap(),
-where the notifier takes that lock again.
+A polled write to a memory backed null_blk device can sleep in an RCU
+read-side critical section:
 
-The function runs in the MMU notifier and ignores the result of
-svm_range_split(), which leaves the new range NULL when it fails. After
-a failed first split it reads tail->last, after a failed second one
-svm_range_add_child() writes through head. With the first allocation
-failed through failslab:
-
-  KASAN: null-ptr-deref in range [0x0000000000000098-0x000000000000009f]
-  RIP: 0010:svm_range_unmap_split+0x124/0x6c0 [amdgpu]
+  BUG: sleeping function called from invalid context at include/linux/sched/mm.h:295
+  RCU nest depth: 1, expected: 0
   Call Trace:
-   svm_range_cpu_invalidate_pagetables+0x856/0xb30 [amdgpu]
-   __mmu_notifier_invalidate_range_start+0x31f/0xa90
-   unmap_vmas+0x16c/0x380
-   unmap_region+0x154/0x260
-   vms_complete_munmap_vmas+0x380/0x8f0
-   do_vmi_align_munmap+0x3d3/0x460
+   __kmalloc_cache_noprof+0x95/0x4d0
+   null_insert_page+0xe9/0x450 [null_blk]
+   null_handle_memory_backed+0x4d1/0xb50 [null_blk]
+   null_poll+0x417/0x7f0 [null_blk]
+   blk_mq_poll+0x20b/0x330
+   bio_poll+0x1fe/0x380
+   iocb_bio_iopoll+0xbb/0x130
+   io_do_iopoll+0x1aa/0xa40
 
-The notifier cannot report the failure, and a failed split leaves the
-old range unchanged. Keep that range, with the unmapped pages in it. If
-only the second split fails, add the range that the first one made.
+iocb_bio_iopoll() calls ->poll with the RCU read lock held, and
+null_poll() does the data transfer of the requests on the poll list. A
+write to a page that is not in the backing store yet allocates it with
+GFP_NOIO. BLK_MQ_F_BLOCKING, which memory backed devices set for these
+allocations, covers only the dispatch of requests, not ->poll.
 
-Validating or migrating such a range fails with -EFAULT at the unmapped
-pages. Without XNACK, the queues of the process can then stay stopped
-after a later invalidation. The range goes away when one munmap() covers
-all of it, or at exit. Dropping it instead would take memory from the
-GPUs that the application still has mapped.
+Do the transfer in null_queue_rq(), as for all other requests, and only
+complete the request in null_poll(). Do it before blk_mq_start_request():
+the allocation can sleep past the timeout, and null_timeout_rq() expects
+a started request to be on the poll list. GFP_NOWAIT in null_poll() would
+turn memory pressure into I/O errors.
+
+With shared_tags=1 the write can still sleep under RCU, now in
+null_queue_rq(), because the shared tag set is not blocking by default.
 
 Found while analysing a report from slockdep, a static lock-order checker.
 
-Fixes: 4683cfecadeb ("drm/amdkfd: deregister svm range")
+Fixes: 0a593fbbc245 ("null_blk: poll queue support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+Tested on block-7.5 in an x86_64 VM with KASAN and lockdep: one polled
+O_DIRECT io_uring write to a memory_backed=1 device gives the report in
+11 of 11 boots, and in 0 of 12 with the patch. Data verification of
+polled and irq driven I/O passes with and without it.
 
- drivers/gpu/drm/amd/amdkfd/kfd_svm.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+A polled write that times out because nobody polls now leaves its data in
+the backing store. The shared_tags=1 bug is the one syzbot has reported:
+https://lore.kernel.org/all/6a9b44e0.a5e650b3.363816.0002.GAE@google.com/
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-index acc7689ecbd11..c2b6c0faf0024 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-@@ -2676,11 +2676,21 @@ svm_range_unmap_split(struct svm_range *parent, struct svm_range *prange, unsign
- 	if (start > prange->last || last < prange->start)
- 		return;
+ drivers/block/null_blk/main.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
+index d439f29e52101..b2fe7d7bb7b7b 100644
+--- a/drivers/block/null_blk/main.c
++++ b/drivers/block/null_blk/main.c
+@@ -1612,8 +1612,6 @@ static int null_poll(struct blk_mq_hw_ctx *hctx, struct io_comp_batch *iob)
+ 		req = list_first_entry(&list, struct request, queuelist);
+ 		list_del_init(&req->queuelist);
+ 		cmd = blk_mq_rq_to_pdu(req);
+-		cmd->error = null_process_cmd(cmd, req_op(req), blk_rq_pos(req),
+-						blk_rq_sectors(req));
+ 		if (!blk_mq_add_to_batch(req, iob, cmd->error != BLK_STS_OK,
+ 					 blk_mq_end_request_batch))
+ 			blk_mq_end_request(req, cmd->error);
+@@ -1696,14 +1694,24 @@ static blk_status_t null_queue_rq(struct blk_mq_hw_ctx *hctx,
+ 			return sts;
+ 	}
  
-+	/*
-+	 * A split allocates, and a failure cannot be reported from here. The
-+	 * range that was to be split is unchanged then and stays as it is,
-+	 * with the pages that the caller has just unmapped from the GPUs.
-+	 */
- 	head = tail = prange;
--	if (start > prange->start)
--		svm_range_split(prange, prange->start, start - 1, &tail);
--	if (last < tail->last)
--		svm_range_split(tail, last + 1, tail->last, &head);
-+	if (start > prange->start &&
-+	    svm_range_split(prange, prange->start, start - 1, &tail))
-+		return;
-+	if (last < tail->last &&
-+	    svm_range_split(tail, last + 1, tail->last, &head)) {
-+		if (tail != prange)
-+			svm_range_add_child(parent, tail, SVM_OP_ADD_RANGE);
-+		return;
-+	}
+-	blk_mq_start_request(rq);
+-
+ 	if (is_poll) {
++		/*
++		 * iocb_bio_iopoll() calls null_poll() with the RCU read lock
++		 * held, so the request is processed here and null_poll() only
++		 * completes it. Process it before starting it, because
++		 * null_timeout_rq() expects a started request to be on the
++		 * poll list.
++		 */
++		cmd->error = null_process_cmd(cmd, req_op(rq), sector,
++					      nr_sectors);
++		blk_mq_start_request(rq);
+ 		spin_lock(&nq->poll_lock);
+ 		list_add_tail(&rq->queuelist, &nq->poll_list);
+ 		spin_unlock(&nq->poll_lock);
+ 		return BLK_STS_OK;
+ 	}
++
++	blk_mq_start_request(rq);
+ 	if (cmd->fake_timeout)
+ 		return BLK_STS_OK;
  
- 	if (head != prange && tail != prange) {
- 		svm_range_add_child(parent, head, SVM_OP_UNMAP_RANGE);
 
-base-commit: ae2f68e630bd66053222e7b3400ceed79586b381
+base-commit: 09c6a57ac580dd4af6bcfb46911f120db68167d3
 -- 
 2.53.0
 
