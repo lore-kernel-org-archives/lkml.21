@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383124;
-	b=gZ9YSqiGwqNKNy0Dgeb6uAVz5Q+RYnUmj2x0fuC93z+EOQccturGqxi4hkE//mLYdNUI
-	 VKRYqqB3QO0koUsCdmiNIPT88G56USUuhuutMpSv4K7QbxPtpwrpSjjMoXdi3yrQoYVfQ
-	 japcZN4ZawL2xFQg/VhsPAKqHputZmV3PlggGF3/4SFyLPnmhMLOmEMXL1ovAZG//mnS7
-	 6x3OVPEotixaM9wCCZuhnKhGDsrZoMHaUX49kW/PkFshMU9X1yyXzmGjhdT8EVY3aGzEs
-	 P2qNBFJEILzBJiVwvxmNBqht6wmF6agXmX8SpQYsw799UMhvl8S2839333+MBQ67ugw==
+	t=1798383122;
+	b=owi412cmKVLhmLt48QlHl+V4amoxDk4d8hC+ca5S+nhqMt3360dU9g6NBF2TDfVIkZbO
+	 mzC6zOwng2xWsd/iIqYuvJ/liKJE8rwhyiw6xU8g6LT14D/1koqwDoklveeoTZgaA+DrC
+	 25P1vFlCkYdEeEjHjzUAcm6InqDcpRJ3P32Mh91Z/UyIrmO36xrK6DAxlC1XZ40kwI6ko
+	 eu5qbWwdmo9opSMf2GY314djnEg32ABhxmjIwFpMGtpp9qvzQ5ccIU4q3Djsslv0iUlfU
+	 U7zZvyNEEZaO07eE0uLXvRsA23zhXcHL1eTcNh61EJ1hEvXPkoT0FK7GHh5VpjoCP/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383122;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=md1filhjgApYpc2A8WwBCo+eMJx7yRDlNuR0Q0EHpiY=;
-	b=HPRYvqF7V7YwWeofrq8yzhm52K8o/JKnJg0nRqBR5fC9RZNo908K79AJJ6tlrFjFSnIc
-	 HLDQk/MWFZPXl6MF908uBeUWs0HY+T/WykyvjtRw0dfJi1IwG9ULkaJDWE+FISa23Wi5+
-	 1FEfR6ozsfqgKHBGMqNvuhP8VANO6up1YzBw2rAMF1gsrQ2f65LNLSu9lM5f2DeHrNMo8
-	 w+oE5z7xBS+B0gusWEw4fqypdSVEdzWzw3S8rS+8ppvkNKQSzP86Q2uKX3cO2AarQTCYN
-	 27droKrhQM8MVddpUI9t/a/QO4PQ2uhr2StXli05TPJS7DdxztZT3+pF3DaXjq5LMpQ==
+	bh=IEw4dbgoCApwoPssvVICYMvsedowJftJhEk2Rv5wj2E=;
+	b=rDpI2pr1tQw+EicxDJe9efM1y312QLPo3artma4eMgZqNMSKnC/dXKBxiv/0y38d8kEv
+	 uahIeHkhcPSoMiRGUhPvw+Q0Ss43M7/eS5NBZE3ZXt4KJah8qgzbtNdcoYpA23p7W2i5A
+	 lbM4GAJ+DW2Te8Pa2MNG9V51xW/QPSKJ6g+ABuukEO0RCs5y6Cuqqn0PPBN3WGu3EDqWr
+	 pKguCHmar35otuQxMLTe5+z/hI5+J4z7Yat2NtRdvziHqIn0Fs241j84A+cRRQKL4S87t
+	 hD2HsJSbKfOcdahy5rpSx1M1B1Nt19kcriC+zSUJh1tff8UsZfIJ2QMAGO1nbP/faQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQt8dCVf;
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WAzpRd2B;
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7622606A681
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:52:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7622606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301B1606A683
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 301B1606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EQt8dCVf
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-92110499585so51267016d6.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:52:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WAzpRd2B
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-9247e3ea98cso42120446d6.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:52:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798383123; x=1798987923; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798383120; x=1798987920; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=md1filhjgApYpc2A8WwBCo+eMJx7yRDlNuR0Q0EHpiY=;
-        b=EQt8dCVfEdRwQAoVS1xmok4NZ8qXTjTCCB/GOKrat4Lu0bAhdgPtBDEtlKM8lKK0aL
-         4uV9M1LSmgvlkMMx56zf/1nGPrgzE3MCW2X/2BpyUhGjalFG5qxK8P/JSyfDCLnxjB60
-         xEgNwgg2ImXIM7k51EZ9YOZ0egI1SYMlOMOco9K5RZOMGQH2e8xmjTzlQAnJ2XBLQD1M
-         TaODZV9zeIm+bmsKY8WYQW82lSVmp080PkGYKuW/PjdQh35Tl7WYp8npW8e83W8vpayQ
-         ciaXVdkFPyiy6+aVPccV+PZrb2jTfQpe8DuK3xToXaHnF7Yi3lDOlbNrEpCcGGMcJe7i
-         oTyA==
+        bh=IEw4dbgoCApwoPssvVICYMvsedowJftJhEk2Rv5wj2E=;
+        b=WAzpRd2Bewn/yUGtOSOXYUiTfN5z1O5FoQeVzGgtej2Kpi/JGbS10nVpGXi1PiirTX
+         wPOJc2ERP31PzhP7bdMc9bFFU+IVzMjrgbKOQtIYnrb85q1jTI5nPwW+3b460Gt8LqRV
+         tU37MLw6SOtGK1gpH6uxjHTYuza4gOMxmQklMXfhr0Yvka5V+lI9AQ2KHtajc5AEIJs3
+         TLjkMHzyL00k7m5e8DfU/dYqyTD68byXcHAF0yPFwStUhGbPof8i5j1KpB1XVLB67jaE
+         YUhm9KhrckqcUW62VF4WvepNU3jDMZ+R3OsdGwcDBFCBofq7XWLGWeJKFvI3vmQL6ulE
+         Ci8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798383123; x=1798987923;
+        d=1e100.net; s=20260707; t=1798383120; x=1798987920;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=md1filhjgApYpc2A8WwBCo+eMJx7yRDlNuR0Q0EHpiY=;
-        b=OoPcbjnyipQi2drbtDSd01/4m/GzhU74i7zJO5MGI4gkDSbGpA9zsIjyw7KKNzfuFq
-         DKLcDWn0ZVyyO6M6EOs9fLE+8cxlRnVgspMfOU82RgjAVQ+r++YcImAlkFIspQhZi1K7
-         PISCbtg3x7OcRt5caK0NosebCGulFnGVueJOqWkJALS0jsCSRcuCgC4SiS5Q734QhNBd
-         uWq5y1DWr2wN9ouEC+Q4to7dLBBq8F5vYp2bUJve6ZatwmgIMMRVKS5Oz/U5oUswaDjw
-         nGXKntcu8buXmmd2H9NQsu2zvXqxh+kmj9gl1piNWX8Xp8iCUKTnwutc912eM0lnc5ub
-         jG+g==
-X-Forwarded-Encrypted: i=1; AL+hErEseVNK44REyjcvuX+3lzX5wk+Bp5PGAVjMY1aJLmbQ4h3Gno5oO7ucKwYNtBDlj643fOgUnB0NMZy0BjE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3fQJwnxxtxBTjbnz2sxB3aLVpKn8y+85tLwe9MOHIwQf1zNk8
-	R20lFXjPicPf2sdXW29oiFncBUjAor4aOSyKIxtL0Mc3TkRRpnOIIJBL
-X-Gm-Gg: AZFdTZfhUBxUHHJNJZUUWm5m8T3Vtz4Qa3FuyFn8CtR1qipt2pDVn7iNJTIl1uDI1ed
-	ZQv++XACFbwp1zAcFNAAKou+KN+jbjCG1dVkyPTbXKpvp1vRnjaFiESCQTxjVPf+df+ICUF2/Rl
-	wAPHZ+egodhNbq+XA3TjM3lJzPvHGvqricpALuTSHPZXPsY3otPPXcIkjtjJOxlQGLmQekpbjfd
-	olr3UB/D4k+zu6791hMJWLC5UUYveOuznvrAbBnanUbMPJmlUkZYWm/6Yx8IityTBoTCyziXEL8
-	HBCAAd/xwbUTiVimYXdrLZOBnemCbHfSyO01QP6AtmX03UHq3Uib+njeKnazi3PYFdHROSOADL4
-	gbBMBWVafO0SgnCfgbmXJT00Qa3Sasta45N5N5OJMtOsasNExeUf3zFaj+6jFS/b6af27xSUcAf
-	p/MRRC6VYmCbEBMONt86eQbBdA7YRZwFEz7QrZ+7xt6r6P9Y4F8dMo5KWi21T884M2cmhD4uJoL
-	Ca3XiPZDM0l7ABF0CG8hSndt7IedKnJXWNnKq5YZfvx5v20IDKpuIyIfQ24wrhDEMk1CErQwQLY
-	rrq7OqSaAc4OaS7sP1FqngCQaIFWzfgg9Yavukz7kWG+0pBPbeTq7rZghjGLGL9J1SJ4Bn3lH12
-	I/ouMe+humPWEWuAUGednSHBq0gKy3Sj68J29aZapaEJm2bD3inW0j5IJfzC54rvD+nPSWp14
-X-Received: by 2002:ad4:5745:0:b0:924:7532:3667 with SMTP id 6a1803df08f44-9249fe0bbfdmr327107536d6.58.1798383122812;
-        Sun, 27 Dec 2026 06:52:02 -0800 (PST)
+        bh=IEw4dbgoCApwoPssvVICYMvsedowJftJhEk2Rv5wj2E=;
+        b=e6l/hxPpawHRQHF5Lnf92vA7sC5xEa+MMDVUXGjdeY5hvw40Q92KkpcBhf84wnMxPj
+         VpIQBMMmJeIJQeoJHoAWIqgu1h69VWoH1vzQwnjjrQ76IZsfpgJN8x91zUcKsBZyYcHX
+         MScJ2Xx2uKzRCyt3beAnzZoB4oJbArkNxf7j/QRjrGJknFYPhA+t5Mr/y+6KP43FvnEq
+         9xIlnuRCTtXHoUQQX1oolx2FGklp4txo97+ouX5CS+ppifx820EQwM/PVUBpIa/5K/JP
+         aives9DUSjK+ZuXiESTMtZYOiLR+YkEh6X8nL22mllPFSh4+cUi6fgn4oPwAdBo9jNO+
+         C1BQ==
+X-Forwarded-Encrypted: i=1; AL+hErFiJ7frNCniZu7kOzv5Ms/t+h0XlVply1uzu/ak7VB1XpDe1LNFRSfT7lilFC6qI7F7ek9uklUzhZYAVYg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGooz8baXmI8WIdMBfm4J91/g1qKLqceRDpOZRjRYIzW/Rcatpb
+	vV/Jm6KZYFALIBfzFfUg9zTtlAmZ0pc3w0sLiMW3V/l8COJAX/d4kVeS
+X-Gm-Gg: AZFdTZetpuy4WQjhI18gzlrBrgicvm5m3lJV2GkMw87CsDAO1Xb21NVL+jUZjslYspV
+	v3PRDsZ/s/e7hRkKaLXGECFpTgP2p25Hk9/dMZEiGZ8p5otjVAJUME9yrIeCqVcwW6t0yXCqe/K
+	PuTnkPfkuZiKdqz7Pv1JfuCP+YNEqe/zvFEcxxXLXHTdMp8IFNr8YRPCZ+LEJKQLLvwk5PKrjZs
+	lOKfQyGkCOIqiN/oqNYUMGztw8YbHxhCWHnud3NTPh6Wp006FEraPD7JU8+u7HS9IZ5edztmX3N
+	mJNfQjLwECnZRGAD1FMo/5UeWyqaGDvd91h0/XpXxUgDU7+eohHWb5KLPxep9EM6vURfJXIJSBK
+	LCfQvDSrQvLcJRQEXr07HB4cjFDKPB7Nk5X6QuqvSY9JL5b55vw68O+SmPS+OTxVvzFOTQxVnsl
+	t3wtSZ8LN9xKq5oGqeZNUP0Lr2WrYbzQmsCx+lSsv+2ytJipehEv6OBg9sOAOvR/x3SwWjLzeJd
+	eOhnyRZcgzbHNpfLEyyeSolBWEQqDLg+7NHS+Zz/5B+lSwUOjhbvnt28v1C/CFLcMeL/f+Xk+/P
+	tvGDs1v4JvSJWp2KnIYWnsk6Jbi/obLxspehK9dXqZi6B8HLevtYRdj88OCLWZ37KfQDHl2jXTn
+	aviFiCSETvuwbnaVq73Y3qqAQdmcPq0xG7wvggajvBq1aoTkyJKc=
+X-Received: by 2002:ad4:5dcb:0:b0:926:5ae5:6828 with SMTP id 6a1803df08f44-9265ae56987mr185291456d6.10.1798383120236;
+        Sun, 27 Dec 2026 06:52:00 -0800 (PST)
 Received: from localhost.localdomain ([2600:4040:203c:a500:1016:a66c:3ddd:3b5])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247ca269d3sm199071306d6.19.2026.12.27.06.52.02
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247ca269d3sm199071306d6.19.2026.12.27.06.51.58
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 06:52:02 -0800 (PST)
+        Sun, 27 Dec 2026 06:51:59 -0800 (PST)
 From: Pengfei Zhang <zhangfeionline@gmail.com>
 To: Rob Herring <robh@kernel.org>,
 	Saravana Kannan <saravanak@kernel.org>
 Cc: devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	zhangpengfei16@xiaomi.com
-Subject: [PATCH 6/6] of: unittest: Test of_update_property() on detached node
-Date: Sun, 27 Dec 2026 09:51:55 -0500
-Message-ID: <20261227145155.70808-7-zhangfeionline@gmail.com>
+Subject: [PATCH 3/6] of: Fix refcount underflow in __of_detach_node_sysfs()
+Date: Sun, 27 Dec 2026 09:51:52 -0500
+Message-ID: <20261227145155.70808-4-zhangfeionline@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261227145155.70808-1-zhangfeionline@gmail.com>
 References: <20261227145155.70808-1-zhangfeionline@gmail.com>
@@ -102,94 +102,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-No test case updates a property of a node that is not attached.
+__of_attach_node_sysfs() takes a reference on the node for its
+directory in sysfs, and __of_detach_node_sysfs() drops it. But
+__of_attach_node_sysfs() returns without the reference when safe_name()
+or kobject_add() fail, and __of_attach_node() ignores that.
+__of_detach_node_sysfs() then drops a reference that was never taken,
+and the node is freed under its owner:
 
-Add one: attach a node, add a property to it, detach the node and
-update the property. The test checks that the update succeeds and that
-the node has the new value.
+  BUG: KASAN: slab-use-after-free in of_find_property+0x13c/0x160
+  Read of size 8 at addr ffff0000cb626a58 by task python3/371
+  Call trace:
+   of_find_property+0x13c/0x160
+   of_reconfig_get_state_change+0x60/0x298
+   of_platform_notify+0x84/0x2fc
+   notifier_call_chain+0x100/0x3a0
+   blocking_notifier_call_chain+0x68/0x9c
+   of_detach_node+0xc4/0x108
 
-It also exercises the sysfs side of the update. If
-__of_update_property_sysfs() does not check that the node is attached,
-kernfs warns and the name of the property's sysfs file is freed twice,
-which a KASAN or slub_debug build reports when this test runs.
+  Freed by task 371:
+   kfree+0x1ec/0x580
+   of_node_release+0x1cc/0x440
+   kobject_put+0x140/0x240
+   of_node_put+0x1c/0x2c
+   __of_detach_node_sysfs+0x100/0x15c
+   __of_detach_node+0x164/0x214
+   of_detach_node+0xa8/0x108
 
+This was seen on arm64 with failslab failing the allocation in
+safe_name() when a node is attached with of_attach_node(), and
+detaching the node afterwards.
+
+Only drop the reference of a node that is in sysfs.
+
+Fixes: 5b2c2f5a0ea3 ("of: overlay: add missing of_node_get() in __of_attach_node_sysfs")
 Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
 ---
- drivers/of/unittest.c | 54 +++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
+ drivers/of/kobj.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/of/unittest.c b/drivers/of/unittest.c
-index b552a95fd..ab1a17ca9 100644
---- a/drivers/of/unittest.c
-+++ b/drivers/of/unittest.c
-@@ -1036,6 +1036,59 @@ static void __init of_unittest_changeset(void)
- #endif
+diff --git a/drivers/of/kobj.c b/drivers/of/kobj.c
+index a7386ddd3..8ffa0c61a 100644
+--- a/drivers/of/kobj.c
++++ b/drivers/of/kobj.c
+@@ -170,7 +170,6 @@ void __of_detach_node_sysfs(struct device_node *np)
+ 		for_each_property_of_node(np, pp)
+ 			__of_sysfs_remove_bin_file(np, pp);
+ 		kobject_del(&np->kobj);
++		of_node_put(np);
+ 	}
+-
+-	of_node_put(np);
  }
- 
-+static void __init of_unittest_update_detached(void)
-+{
-+#ifdef CONFIG_OF_DYNAMIC
-+	struct property padd = { .name = "prop", .length = 4, .value = "old" };
-+	struct property pupdate = { .name = "prop", .length = 4, .value = "new" };
-+	struct property *ppadd, *ppupdate;
-+	struct device_node *parent, *np;
-+	const char *propstr = NULL;
-+	int ret;
-+
-+	parent = of_find_node_by_path("/testcase-data/changeset");
-+	np = __of_node_dup(NULL, "update-detached");
-+	ppadd = __of_prop_dup(&padd, GFP_KERNEL);
-+	ppupdate = __of_prop_dup(&pupdate, GFP_KERNEL);
-+	if (!parent || !np || !ppadd || !ppupdate) {
-+		unittest(0, "testcase setup failure\n");
-+		goto out;
-+	}
-+
-+	np->parent = parent;
-+	ret = of_attach_node(np);
-+	if (unittest(!ret, "fail attach node\n"))
-+		goto out;
-+
-+	ret = of_add_property(np, ppadd);
-+	unittest(!ret, "fail add prop\n");
-+	if (ret)
-+		__of_prop_free(ppadd);
-+	ppadd = NULL;
-+
-+	ret = of_detach_node(np);
-+	unittest(!ret, "fail detach node\n");
-+
-+	ret = of_update_property(np, ppupdate);
-+	unittest(!ret, "fail update prop of detached node\n");
-+	if (ret)
-+		__of_prop_free(ppupdate);
-+	ppupdate = NULL;
-+
-+	ret = of_property_read_string(np, "prop", &propstr);
-+	unittest(!ret && !strcmp(propstr, "new"),
-+		 "detached node does not have the updated prop\n");
-+
-+out:
-+	if (ppadd)
-+		__of_prop_free(ppadd);
-+	if (ppupdate)
-+		__of_prop_free(ppupdate);
-+	of_node_put(np);
-+	of_node_put(parent);
-+#endif
-+}
-+
- static void __init __maybe_unused changeset_check_string(struct device_node *np,
- 							 const char *prop_name,
- 							 const char *expected_str)
-@@ -4565,6 +4618,7 @@ static int __init of_unittest(void)
- 	of_unittest_property_string();
- 	of_unittest_property_copy();
- 	of_unittest_changeset();
-+	of_unittest_update_detached();
- 	of_unittest_changeset_prop();
- 	of_unittest_parse_interrupts();
- 	of_unittest_parse_interrupts_extended();
 -- 
 2.47.3
 
