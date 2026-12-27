@@ -1,105 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798333443;
-	b=Y+Cql6W6kBP2b49TNNNpNmrAtf3sm7qWN0OPLOVtjgfcUj6LCPAAGTn56h9N996xaR2Y
-	 jiEEhoYezoJSK3+g21v6FK3yGekhiolgHJr6DwaUZSUbnU4QIEgRBE4qoOUZSSg1jCXIk
-	 L0xKS7ypLnIiBOv1Pbku4I7xaRfm5iimx0nA5o0lef/ZNCDgwP3L+iqNQsceSdYCr2cmW
-	 CxVsp51flT1Az1KAMhoOfNIwU9qHmZgm79HMZXwI+/9CsNouNERA7UHIjIa09xgRYcpVi
-	 uC25AZwXUPnV7LAaQ7u59AtYLkHfsqr8nHHwJP27av0vjTlFZhi1lJnnEC6ShVLydgQ==
+	t=1798333746;
+	b=sCx+Qt70W9xXgPLSR6gcnDuhS3boNsH8LJEtLUifjNY8y1N+8OT06pcbIHlaZa5GhH02
+	 ENiT9M6kjUjxlNGL8GL1ewilZ6GBeHTHmEZ1NWwXH9Ng1wrZzqYu1rbzrl8juQOrZBV7x
+	 ke+2o6QQ2yWPUQMYpok3BfN5/ZpgZXshUmGSFPl3UVB6ZQ5ySKPowVRm74JthiR5d3bab
+	 Xo1dPN8LTPrmtHqe/uhoRQOb0aQgFoRAXmHKg6mexN6MrWIsUV1GxKBUbIMH2jkdyx6Y1
+	 L+3o0gHF8AL4Xro25+AszH8pTVmtPsVb6QeJWLDJQUYy7aHUfMV+S4rYfpjv+gS0agg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798333443;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798333746;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nI1mkiwTC2qOKP6mfbatW/Nuw8vTTeQUDiDaJb36gF4=;
-	b=5ihS5B+kMZ4RBZVUvaUeU9zT7BbsCo30wTRl7vKf+wKwHDD2u54Y8b9ZL8Gyh5eBTOyz
-	 yJnAIA6P1WWbLXg1bhEl4C2BDRTsKBIgoLHkAgHyO2Mvf1a5i2oT4t3VaK+ezhGZf0fCK
-	 rQnWJZ5BI8dgWYwXJt0GCqRHs82e4QSgsETWbJDqMrE1TitjwjJrc+rQNBiM7ZHFoxW5P
-	 Tacp/1C0brmndxvY3ROzy7cFONp1/v3A3gnpFFkCv+ZiHTCN0OdbcvQbvm7QEXbstl8P2
-	 r+H/FbKE14/7NQj4wethDX1sLsA7eLGbqVBx1spW4HzbZzH3fj7hMopjMX2OmU+3YRA==
+	bh=jxH0ko3Dn3PdCOYFAFCArCHYUtJtYV+4kwZseKaBdbM=;
+	b=WhjklsQSbJhILJPDyPU0RJj/+KyG9FPp/GPvPZRaehuq5Xfds/96J5d6WBezPw7i7maS
+	 sF5/2MgXeO2RmEBMG1FVeD3uWPxD2P/G0ALVrs1tjs/lSqct6RSjM5ZCd9+wGRYOffae9
+	 MM0A7TOCx69gCJf4dckMhRL2kQvGnLr75QaNLHtRFYug5pYh2JuEQc4NNljpXmXU/zayA
+	 MgFuXrATnUEifTZ9D5K5kMLv4WcMW3gXHfmjIIqD8G9b6Y5E39DzglX1x3Cb/jgUMZ8Vl
+	 T9Yzjp+1VhOax77u9uFld0aNHbcq7WZk/WEpFka6ThEoRN4jX9FlR1h+SRm9VhMJ/zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Y/j0i9Q5";
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxbsYNmk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31EFD606A337
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 01:04:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31EFD606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FA2606A31A;
+	Sun, 27 Dec 2026 01:09:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y/j0i9Q5
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1aefd1bf74aso4144566c88.1
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 17:04:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798333442; x=1798938242; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nI1mkiwTC2qOKP6mfbatW/Nuw8vTTeQUDiDaJb36gF4=;
-        b=Y/j0i9Q51CoFT6FVgqXr+hTGT/3U+LPVQoL5foY1b5B3cvdN0nTAvA6+a1hh+0Z4Wt
-         ZVzy3KWMkS5O/51ZQhGdqoFRkR0/5IUcCiQ9FeY8/83qclysbJF/8mLP4R9GFlElBmDP
-         oRDGr3/PjMZT3kWo5grVy8C58KLoh5KXG51GWyLPey2DHnAC1V2Az72kKWFkrGRvVGgj
-         2AiCyBXRwppXNVcYuu8z527AFyqsVCkkhL9T1E6GHyYcpPO2QLLyNCDAYyHonm4UgBLI
-         h3ihQWAromWo5hKPDSwx3E/5uO9Se5D8OOegT7trvoBAbgQJfqUwdeLZ+QirU5l7eLSd
-         l03w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798333442; x=1798938242;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nI1mkiwTC2qOKP6mfbatW/Nuw8vTTeQUDiDaJb36gF4=;
-        b=JnKPfBFk1kBsut5Q4VfpJ1EtnQdKbCbVlnDbcKlg79ucJ6wELodQJF3sUSREraVO2H
-         mHtM5wwTAehgh5blQ1uTK6l4zZ5bWINuvv4wv6FXRKJtYEoHmPbhrbWuYoh4yVdwD+E7
-         56YObV4ww8w8Nr+Cnym05teEK2+YiuwjGKju9/NO7XZXlQ8oZDEOgJqwccewPWaShjav
-         TV+jTSr55FHfaMcR2O7JmOLJRL8gvjryjoO036BE1sLDCZnkvKIP+OV3sy/8/hz0+MSo
-         0miOvL0Mauz7Oy9zi9U+db5mlN+J/avLLg5y0WC9rIX4zbEefBD4Vtw7DVgnMvM8khZO
-         AQbg==
-X-Forwarded-Encrypted: i=1; AL+hErHmSssNc/SzevSns+21yk39Nz7AUSeZaWcafcFfGDuCD7/ZsmSmNw7mTzE67c4CtzxUebgU3LmiHvZzKMk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoZ3ozBv+E2vgFrQTjmudK8RNaXJAwfNxIGJuXmF+dzOybSlEd
-	6uyp1/0C+D0wEGvpuqSH5mBwchZ+y80vGQYaW8EXEHFZ5IuHpsECu+TBFVzSY+OZ0yw=
-X-Gm-Gg: AZFdTZcgKurVy1knhVEQ6sjj8VLc5Sd17hw84J+GerC2ngA5Sama201O5M71p8aY17t
-	nKFPV6qxKfhndB52jBdMFz8DSHFDwapDucpTXLtL8ufmNblfsXgSA8srii40AeR9pwdf/+dQyLr
-	oqqz38pYDLIcUhW55qUYYPgt3wMh9zKbbPPVrBcR21KIwJPZSry5c6b/oYBuXyqr+fYlDk5txAi
-	C6vcxsVEz7lsYghM6k0FAN/B93LDF60610TCNnjjBQZXgDHREtIP0o4YuWT3SdB/apT4BKi/Vyo
-	jiemw10SnMgWx7RLveOUQ0PIFDRDOrSDeGM9YSV+jevNf8J4WXXdsPyhIWK5CDYAsEf2TlLxDmi
-	UCphTei7nCNbCME100SXsgCyEw90mXON0bBHXn0VXUPG2xx32A8b70KAaIvB04Bl97z/NKVZltv
-	ILWxL7LL5asrg4D2hzphbw/mPTfPpsTqCCzcVXgFARHO2WNRQEU97X6bQG6IG1Pih1GtAMn3Mr2
-	7g24niG08N5tN6dP1qS9Mg8WEUEELMW1j3j0o/p8O1CxLst3rXDL1ndISprM/xBkROfi1NjTKRA
-	C/Txu95htn0T08Wqt4JFFygxUueqxZcAdGifDazn0fDJmqWuFQ+MmMdrn7wCt9dUIBpY0ePFfXm
-	Dq8Xei3DKyhltOBzb1tDR4IwR+d5g3Q/PVMJV
-X-Received: by 2002:a05:7022:296:10b0:1b7:ab79:3321 with SMTP id a92af1059eb24-1c8b6996b99mr16722011c88.9.1798333442329;
-        Sat, 26 Dec 2026 17:04:02 -0800 (PST)
-Received: from MacBookAir.net ([2603:8000:bb00:6468:295c:251:151c:e556])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm77334295c88.8.2026.12.26.17.04.01
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 17:04:02 -0800 (PST)
-From: Mahdi Alizadeh <alizademhdi@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>
-Cc: Justin Suess <utilityemal77@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Josh Don <joshdon@google.com>,
-	Barret Rhoden <brho@google.com>,
-	Hao Luo <haoluo@google.com>,
-	Tao Cui <cui.tao@linux.dev>,
-	sched-ext@lists.linux.dev,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/2] tools/sched_ext: scx_flatcg: Document the sync wakeup stall
-Date: Sat, 26 Dec 2026 17:03:56 -0800
-Message-ID: <20261227010357.231-2-alizademhdi@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261227010357.231-1-alizademhdi@gmail.com>
-References: <20261227010357.231-1-alizademhdi@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxbsYNmk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DFA31F000D9;
+	Sun, 27 Dec 2026 01:09:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798333746;
+	bh=jxH0ko3Dn3PdCOYFAFCArCHYUtJtYV+4kwZseKaBdbM=;
+	h=From:To:Cc:Subject:Date;
+	b=QxbsYNmkNr8zMv+U8MAr/gp01xPc0VradIuHt7i/yas4MlIMc+FgbBYO8xcmfhWNA
+	 wJ6Zk1Md5yKSb7lzX4GZfFa4D2ecfzmPns+IvG5Qd2PSaL0e7WhUQ/FJEzaSsCeSIr
+	 CaiqreCyIl2q2v0fKGBw3yxcMhwV1Jqizw3hK9zwQGOwH9b9C/DoDaOBDWnCLWepRp
+	 0Tzos4+P3yUTc10n6oquZbGBHzu3hgGyqd/AKcLvxRc1gp0RBndubphdrtK73XWLnE
+	 JTn90dwMQwsaQt1hejhwKkMtTHTRzxnyEWd3BBou9bJmTzCJxeI0j5nFjwovGEBHAb
+	 954mQztRVY7Xw==
+From: Sasha Levin <sashal@kernel.org>
+To: Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>
+Cc: Aaron Tomlin <atomlin@atomlin.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Rusty Russell <rusty@rustcorp.com.au>,
+	linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] module: do not BUG on an address lookup that races with the end of init
+Date: Sat, 26 Dec 2026 20:09:03 -0500
+Message-ID: <20261227010903.3143006-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,39 +66,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On an SCX_WAKE_SYNC wakeup, scx_bpf_select_cpu_dfl() can return the
-waker's CPU with @is_idle set while the waker is still running there,
-and fcg_select_cpu() then inserts the wakee into that CPU's local DSQ.
-Two tasks that wake each other through a pipe can keep the local DSQ
-occupied, so the CPU doesn't call ops.dispatch(), and a task in
-FALLBACK_DSQ or a cgroup's DSQ that may only run on that CPU waits. On
-Linux 7.3, a thread pinned to such a CPU and sleeping 1 ms in a loop was
-up to 0.57 s late.
+__module_address() finds a module in the address tree and then asserts
+that the address is within the module. When the init function of a
+module returns, do_init_module() takes its init ranges out of the tree
+and clears them. It does not wait for lookups that are under way, so one
+that found the module by an init address a moment before fails the
+assertion:
 
-flatcg is an example scheduler and is meant to show sync wakeups, so
-keep the behavior, as for scx_simple and scx_sdt, and describe the
-limitation next to the local insert.
+  kernel BUG at kernel/module/main.c:3966!
+  RIP: 0010:__module_address+0x81/0xa0
+  Call Trace:
+   __module_text_address+0x9/0x40
+   is_module_text_address+0xa/0x20
+   kernel_text_address+0x2a/0x70
+   __kernel_text_address+0x9/0x30
+   __show_trace_log_lvl+0x1a4/0x290
+   dump_stack_lvl+0x49/0x70
 
-Signed-off-by: Mahdi Alizadeh <alizademhdi@gmail.com>
+Return NULL instead. The address is in no module anymore.
+
+The lookup has to be of an init address, right when init ends. A stack
+dump on x86 makes such a lookup for every word on the stack that may be
+a text address, first in __kernel_text_address() and then again to print
+the symbol with %pB. The trace above is from an unmodified kernel. A
+test module left the address of its init text on the stack of a thread
+that called dump_stack(), and held that thread between the two steps
+with a kprobe until init had returned. Holding the lookup that %pB makes
+in module_address_lookup() instead fails the same assertion. The BUG
+has not been seen without a kprobe that holds the lookup.
+
+Fixes: 93c2e105f6bc ("module: Optimize __module_address() using a latched RB-tree")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/sched_ext/scx_flatcg.bpf.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ kernel/module/main.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/tools/sched_ext/scx_flatcg.bpf.c b/tools/sched_ext/scx_flatcg.bpf.c
-index 1d168d4..9849306 100644
---- a/tools/sched_ext/scx_flatcg.bpf.c
-+++ b/tools/sched_ext/scx_flatcg.bpf.c
-@@ -327,6 +327,13 @@ s32 BPF_STRUCT_OPS(fcg_select_cpu, struct task_struct *p, s32 prev_cpu, u64 wake
- 	 * If select_cpu_dfl() is recommending local enqueue, the target CPU is
- 	 * idle. Follow it and charge the cgroup later in fcg_stopping() after
- 	 * the fact.
-+	 *
-+	 * On an SCX_WAKE_SYNC wakeup, the target can also be the waker's CPU
-+	 * while the waker is still running there. Two tasks waking each other
-+	 * can then keep that CPU's local DSQ occupied, so that the CPU doesn't
-+	 * call ops.dispatch(), and a task in FALLBACK_DSQ or a cgroup's DSQ
-+	 * that may only run on that CPU can wait for a long time. A real
-+	 * scheduler that does sync wakeups needs to keep track of such tasks.
- 	 */
- 	if (is_idle) {
- 		set_bypassed_at(p, taskc);
+diff --git a/kernel/module/main.c b/kernel/module/main.c
+index 296a3c57adf60..b19a67f33a844 100644
+--- a/kernel/module/main.c
++++ b/kernel/module/main.c
+@@ -3963,8 +3963,14 @@ struct module *__module_address(unsigned long addr)
+ lookup:
+ 	mod = mod_find(addr, &mod_tree);
+ 	if (mod) {
+-		BUG_ON(!within_module(addr, mod));
+-		if (mod->state == MODULE_STATE_UNFORMED)
++		/*
++		 * do_init_module() takes the init ranges of a module out of
++		 * the tree and clears them right away. It does not wait for
++		 * a lookup that already found the module by one of them, and
++		 * for that one the address is in no module anymore.
++		 */
++		if (!within_module(addr, mod) ||
++		    mod->state == MODULE_STATE_UNFORMED)
+ 			mod = NULL;
+ 	}
+ 	return mod;
+-- 
+2.53.0
+
