@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798384467;
-	b=XLWDKMR3Xy7M9P0xDWtOf53DhswTwFJ1e7JJ6mxJ59e4iW+MaHKCwpF2hLhkeVH5mj+B
-	 NocpARBNzTkSNJNuroD84j4USWjob+W3Vhc0ZvR+E0eguxoi0xy1HvznRN8KGdzXFwkre
-	 emd1yt41BAfZBCSasc2uBy1GA3/cBb4nC0BthkGRBAZiHs9elArIY/tsfxj8/QoVk2M20
-	 JGI6J+uFTCc7mQYyRyBrF1H+wjsVfP2f4la2qg8BcsO8jGIIXGFC09KSMW+qpSZmWzBx8
-	 u+T6GfeXoTmd+czFtlPByOGluBDyrVmRnICzUD1TIE+3hfwWjZ0o7j6AwyhoixBporQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798384467;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=13o1+SStM9IHNV7zkI9p0n+ZPlIaom9iifaiYdDvYyk=;
-	b=WTPbLFCP5BjE03tKwumuwz3z/cxe9a9X/IFgUxiJB16jmTp8K+ze4Nh/g2DAzA+zPBHt
-	 Jch5n7ORGVYA1y1ZmX7jjYMhI2hr0EmWMueO5SO+CQtpssf6C/Fhtdf2E28cFxbZB97ZK
-	 /YmknvY2VsDi5i9e0PNxydRo35GK+of4+/tmjXM2NbrNDAb1a1K2rW5sNM332VA768NaE
-	 x+d86aZrm61/DD8BqYyyLWEbAeM3D4ALx2NUkN1Xxc81y3w63Wv7MU60AFPvTnXBZbUma
-	 +hEOtvRMIY4EoN+wuYgicsiKvNvm/W+GmP3E/+FjRoiG+6CibYsv3ySsilgR4D+JZnQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.net;
-	spf=pass smtp.mailfrom=gmx.net;
-	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b="RaBr/GXK";
-	arc=none smtp.remote-ip=212.227.17.21
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798384881;
+	b=hb0bWptYou44DPPJOpG3sI7T5RJjZMRne/ps/fGXmljywoQCkDsBlEK7vz6NQcZXQHgt
+	 3z+3/2AjbuBKmyMgh1p4G4nGn5KkjUIoZSdgZUMXuZguqu2T/0FmXwkDa9HgEbRC3YZ5R
+	 +tAtTvOYPzV/dLvJkajP+HOZJFinDT7HFP8Ovgay3D3mdzJ0mCEZ9EM1g1ux1eRo+vIu+
+	 ucfWmsr+y+yfqtRZXMcTiCGCllVJzBgKvQ1b87wHLgmK2KL0fQB6Sv6rkG/IUbXDKml82
+	 kwla5naoM+CLa4apWdVFJjloxUs9vGfSkIxu1HCj13ugJZvo9KzRsxyYXcHR+KvTr4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798384881;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YIHu8Ldt75h4T4qdJ0A8aaeGWHqFHOfeg6p9JkOOxqU=;
+	b=iUNIEZWPCxJfvvDsveKk1t48zlLnyaq6sslai0b94O6e6QkrJHyd/p3dfCQ9kRf24oAa
+	 PWXz1PhaQ+2Ltf8O4taaRo2aNjwYdbE2DiZ87MC3zoZrNOXzoUkZdAjDbfMmDFx1ryLsB
+	 ZNrQkGPpCKqcAz/umpbo2OmPOsWzx0OnIPhPU6rOAWVOBH4OOp4bkHG9H8tXKkHYE749E
+	 xyR5triWptafPeO2ET6KPsRSMJ2oqVUD8uKcCgncOo8ziJy8B0eXdXeuQDRrXjldE1XJV
+	 6qqfHxLcIL6G+DYYOzkYH+JyfWZtx8gEAqbWwDfNBNcRbZRJCUSsWXX7wD+fZpQh+rg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDNfPqhW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B09606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:14:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9B09606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B09606A329;
+	Sun, 27 Dec 2026 15:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=RaBr/GXK
-DKIM2-Signature:  i=1; m=1; t=1798384464;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.net;
- s=s31663417:rsa-sha256:ePPq0Qc0Z0bKOpzxUESjcHu2RgkW
-   iGbYh/IJg/vfGkKJhKvBBFuJ+e/Seuhmdhjf2BJ1c9SM8RevZnZtOIbNSQbWI7n6WGoP6s3EVjX
-   hHUzmKppySfuQEwrjyo+NlbPkvEm2xowsXiVFA+bZ/r3QyzVPILoFZKE7TrTl4riDFh01esejCM
-   +rN9laDFF7N0mlLWGMDEkPj8TUb46SJQNJmFpMqp2/tpq//lwsrpb/PUXEI5QpjsvQfVOMUuomV
-   m+ykhf0gi/0zxWYSeIJ3+SrZrX71sptabG7pHksJpxj2an0QRcKOcojDOjbz8aGjTiAyMvrQx+A
-   An+LV9REC08B8Q==;
-Message-Instance:  m=1;
- h=sha256:
-   2xPFFe0OKH07fKVEAG0a0j9KCnTpU8Sy/Uz89JgXX+w=:
-   /aFwlbq2k+wT+G4B01u5iVHNOcF1PIv0jjS6UE8wC6w=,
-  sha512:
-   08Q9izC2L4/07VPURYZcEwz1z9R5P1rCvNsKgWKyRayrMU6jmqW6/XfEL9ag+qbJ+Vv6wjqd41Eu3LqL1+ZKzA==:
-   cRuC3VIsgo/bBDB/vFlSzrzjD25Ptvb33Om+p3hK2fzRdig7WjZTlW4LdDDPg2XCcPvhWtAekpvi5EVSZ/UPBQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1798384429; x=1798989229; i=wahrenst@gmx.net;
-	bh=13o1+SStM9IHNV7zkI9p0n+ZPlIaom9iifaiYdDvYyk=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=RaBr/GXK1JGSJ/fvLCTvlWU470OIVsI+LrNGrHcudfGTYGDekxaXLHzM/qo+XC4y
-	 H7wBW4hajrXWCIDLbGy1v+ULISn5tZeaYAJt91MRG8S0V6RYbhkv1RqCeSTKkKd2Z
-	 FxZf1m7kv+Q1K02Hc22gLh3M0icMG4OCwTxchJMtt8XwSHMkzgD6gdH9A5lj4KhHb
-	 N09MF5djxBStUv3uXkr2Vmd7imBS68ZtoEO3v/ayPzcAvn2roxa0kS6qbfSy0uFJK
-	 SnWg8Lxw6SFmcN7AIgmimnV1OCCtqwb/XfQgF38TjO3BtNUUcEnln27MwL+svH8G/
-	 ZN+qpNeR7bQo4rBBFg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1My32F-1yY1cg1eU3-00w85T; Sun, 27
- Dec 2026 16:13:49 +0100
-Message-ID: <f1363f4a-6144-4af5-9d04-c45407dc7b21@gmx.net>
-Date: Sun, 27 Dec 2026 16:13:48 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDNfPqhW
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798384880;
+	b=1nbTPow/gEv/hZ/GYQAVRlhlfPkwQgHMjmrnFeRA5knQ/msDT2wKNi6cWChprmC3fJrb
+	 h/015czScj9BdlmNpD/Zx3M+p/AGkQevODGtpjeW/0ti2ggZFDufgf9XptMdax91lCTo0
+	 e3W5jW2HhElpOckqLAp5oqrTGNgdNbRng6NTp/KoruoQu2R9bZjxk9FQIHoYzF5ekur7D
+	 lgwXKWf7goC6STwoYRLYL1VrXikqVaw/kiyV5cvKsZSZCl6+3o5JHCoEsRRVQKz5nXrvk
+	 ww+KSRpBmQyODDDcJUtZLOOcvDVba7NawUwhmQfYGTBaM5QHynzgP6SstqeOANeksrQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798384880;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YIHu8Ldt75h4T4qdJ0A8aaeGWHqFHOfeg6p9JkOOxqU=;
+	b=U3WiBAIuPkvM//8CHGkbqJis0q2ilbqiycO0mWDdncIMNz0NfNCk1+oL0gXZLTFbihcG
+	 qc8tAvdd9N0OExOrsp7QpSmYl2JP9AXBgrVZJIe3rRdkf3Efw7QIKhbgdmnwjUVxEDUro
+	 6M0runExyygy4vWkNpHLsuTuzSN5rMvrHCxUYBAPMi/poP6BFeK2AiHollIROfSOsxP+9
+	 oneydSQzrHeps93VLxHLoJMvB/GMTZwQxJ7/hu+4H+GKoPOtpJANvPXd9+N15GowtJQE7
+	 AGc2DpKxpzcB2nLMHkIogUJr8ZmZ+lIF5AY3Uf/Zl47qIyWCfivVypAFmyKrdZSpkVA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 977241F000DD;
+	Sun, 27 Dec 2026 15:21:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798384880;
+	bh=YIHu8Ldt75h4T4qdJ0A8aaeGWHqFHOfeg6p9JkOOxqU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=QDNfPqhWoDM/z1LKjA3wfKJrcDYrsTGrVYUnaosQQLmmzsiZhkM6FD+XIy2qf0bqY
+	 RplbIw6yUgsYphDhANItEZjMjFzMojG1J4/io8COLYF0F/wE/3CoIm8lcQQ3NSjrd3
+	 7GceGkLjR8IIvooqcH3eG6yverFIwcUv+n/I9Yk7bkMjDs1izMFqj+B+//b9wqCb2z
+	 9P7DziHhZYXAUEbdauQWO2KD2Y/k14yF2ywe3FnN04nmZDlasztXCntd0jCWe9eaoe
+	 HdDBmStcQxA4pyBd/ip29PUNGft25Vd4ecjyZ8O3uq2SHtcg+ecsavETIKNaUD3Pq6
+	 ZQ8GmUswa3hwg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1D5545810A;
+	Sun, 27 Dec 2026 15:21:19 +0000 (UTC)
+From: Peter Favrholdt via B4 Relay <devnull+linux.how.dk@kernel.org>
+Date: Sun, 27 Dec 2026 16:21:18 +0100
+Subject: [PATCH 2/6] platform/lenovo: ideapad-laptop: Add support for
+ IDEA4003 ACPI VPC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,172 +83,213 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
- compatible
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Gregor Herburger <gregor.herburger@linutronix.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>, devicetree@vger.kernel.org,
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- regressions@lists.linux.dev, Artem Martus <artemmartus2012@gmail.com>,
- Peter Robinson <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>
-References: <20260810-bcm2712-d-stepping-compatible-v4-0-73f74479539c@linutronix.de>
- <20260810-bcm2712-d-stepping-compatible-v4-2-73f74479539c@linutronix.de>
- <ay5oircIf0RCLGqV@monoceros> <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
- <azBmJwDKBRqGDbs7@monoceros> <azEZi38YEIVuAT5v@monoceros>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <azEZi38YEIVuAT5v@monoceros>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:JxAkU0S8BX+bngjmJzVtNv4VzdVsvlqW8hGzUFt6GB9AKmgPsuZ
- eXvqUdH9MYRDOFxa6ifNAuhQznM+hQ1GajJIg+Djyw65TOLrQTjubnyPUUb66tINa5yLiVx
- e96rBMf7epfO0ak/dahonOQa+97dF97xRWEu0/yL7fISTNPJsmQWX2BJeW5aMLHIilTW3Zx
- 1sMrPzM0vBsl+wOIhDsig==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:mI565XIdF0g=;BjoEYDNqw4sOIqRbSHDzBE6UPjN
- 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
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-lenovo-arm64-83sr-v1-2-8e873b6646fc@how.dk>
+References: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
+In-Reply-To: <20261227-lenovo-arm64-83sr-v1-0-8e873b6646fc@how.dk>
+To: Sergio Melas <sergiomelas@gmail.com>, 
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Ike Panhc <ikepanhc@gmail.com>, 
+ Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
+ Jackie Dong <xy-jackie@139.com>, Dave Carey <carvsdriver@gmail.com>
+Cc: linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ ibm-acpi-devel@lists.sourceforge.net, Peter Favrholdt <linux@how.dk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798384877; l=6068;
+ i=linux@how.dk; s=20261224; h=from:subject:message-id;
+ bh=ieeLFssBDCF7Yyk5Spjy8BiezvqlgU7CrBlxSTdJC78=;
+ b=pZHMQK2tKxGupKFHpJYsg7wmO7QrrKzE0uDMzqhblU1ZmIA+5PUc37aF5YXWsN05jEKGuEmg+
+ 9/T/I3uUGWCBSnd3s4j0R04ZiLHf7YD4urzxAbUigopoKN3JxOCQa63
+X-Developer-Key: i=linux@how.dk; a=ed25519;
+ pk=cbkfs6tFdODedO7bUx/BY9J8nSjRKU9ajNzIcwblsC8=
+X-Endpoint-Received: by B4 Relay for linux@how.dk/20261224 with
+ auth_id=1987
+X-Original-From: Peter Favrholdt <linux@how.dk>
+Reply-To: linux@how.dk
+Content-Transfer-Encoding: 7bit
 
-Hi Uwe,
->> While the documentation suggests this would work, it doesn't.
-> After some reports in this thread that os_check=3D0 help, I double check=
-ed,
-> and I still confirm I get
->
->   62.30 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
->   62.93 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm27=
-12
->   62.93 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
->   62.45 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm,=
-bcm2712
->   62.52
->   62.53 The installed operating system (OS) does not indicate support fo=
-r Raspberry Pi 5
->   62.60 Update the OS or set os_check=3D0 in config.txt to skip this che=
-ck.
-So it seems your os_check entry in the config.txt seems to be ignored.
+From: Peter Favrholdt <linux@how.dk>
 
-Nevertheless there was a related issue [1], which has been fixed in the=20
-EEPROM bootloader. Could you please tell your firmware version?
+Arm64 Lenovo laptops such as the Lenovo Yoga Pro 9 15N1X11 expose their
+Virtual Power Controller under ACPI HID IDEA4003 instead of VPC2004.
+IDEA4003 implements GBMD/SBMC battery conservation mode and pairs with
+the standard Lenovo WMI event GUID (8FC0DE0C-B4E4-43FD-B0F3-8871711C1294)
+for hotkeys and the physical camera privacy shutter switch
+(SW_CAMERA_LENS_COVER, events 0x0c/0x0d), but does not expose the legacy
+x86 _CFG, VPCR, or VPCW methods.
 
-Best regards
+Allow IDEA4003 to probe without _CFG, gate legacy VPCR/VPCW operations
+behind method availability, and add IDEA4003 to ideapad_device_ids so
+battery conservation mode and WMI input switch events work on arm64
+Lenovo laptops.
 
-[1] - https://github.com/raspberrypi/firmware/issues/2044
+Signed-off-by: Peter Favrholdt <linux@how.dk>
+---
+ drivers/platform/lenovo/ideapad-laptop.c | 77 ++++++++++++++++++++------------
+ 1 file changed, 49 insertions(+), 28 deletions(-)
+
+diff --git a/drivers/platform/lenovo/ideapad-laptop.c b/drivers/platform/lenovo/ideapad-laptop.c
+index bc41e7a328..830359d99a 100644
+--- a/drivers/platform/lenovo/ideapad-laptop.c
++++ b/drivers/platform/lenovo/ideapad-laptop.c
+@@ -237,6 +237,7 @@ struct ideapad_private {
+ 		bool ctrl_ps2_aux_port    : 1;
+ 		bool usb_charging         : 1;
+ 		bool ymc_ec_trigger       : 1;
++		bool has_vpc_ec           : 1;
+ 	} features;
+ 	struct {
+ 		int initialized; /*  0: initializion pending/ongoing/failed
+@@ -2668,7 +2669,11 @@ static int ideapad_check_features(struct ideapad_private *priv)
+ 	priv->features.ymc_ec_trigger =
+ 		ymc_ec_trigger || dmi_check_system(ymc_ec_trigger_quirk_dmi_table);
+ 
+-	if (!read_ec_data(handle, VPCCMD_R_FAN, &val))
++	priv->features.has_vpc_ec = acpi_has_method(handle, "VPCR") &&
++				    acpi_has_method(handle, "VPCW");
++
++	if (priv->features.has_vpc_ec &&
++	    !read_ec_data(handle, VPCCMD_R_FAN, &val))
+ 		priv->features.fan_mode = true;
+ 
+ 	if (acpi_has_method(handle, "GBMD") && acpi_has_method(handle, "SBMC")) {
+@@ -2867,9 +2872,15 @@ static int ideapad_acpi_add(struct platform_device *pdev)
+ 	unsigned long cfg;
+ 	int err, i;
+ 
+-	if (!adev || eval_int(adev->handle, "_CFG", &cfg))
++	if (!adev)
+ 		return -ENODEV;
+ 
++	if (eval_int(adev->handle, "_CFG", &cfg)) {
++		if (!acpi_dev_hid_uid_match(adev, "IDEA4003", NULL))
++			return -ENODEV;
++		cfg = 0;
++	}
++
+ 	priv = devm_kzalloc_obj(&pdev->dev, *priv);
+ 	if (!priv)
+ 		return -ENOMEM;
+@@ -2918,19 +2929,21 @@ static int ideapad_acpi_add(struct platform_device *pdev)
+ 			dev_info(&pdev->dev, "FnLock control not available\n");
+ 	}
+ 
+-	/*
+-	 * On some models without a hw-switch (the yoga 2 13 at least)
+-	 * VPCCMD_W_RF must be explicitly set to 1 for the wifi to work.
+-	 */
+-	if (!priv->features.hw_rfkill_switch)
+-		write_ec_cmd(priv->adev->handle, VPCCMD_W_RF, 1);
++	if (priv->features.has_vpc_ec) {
++		/*
++		 * On some models without a hw-switch (the yoga 2 13 at least)
++		 * VPCCMD_W_RF must be explicitly set to 1 for the wifi to work.
++		 */
++		if (!priv->features.hw_rfkill_switch)
++			write_ec_cmd(priv->adev->handle, VPCCMD_W_RF, 1);
+ 
+-	for (i = 0; i < IDEAPAD_RFKILL_DEV_NUM; i++)
+-		if (test_bit(ideapad_rfk_data[i].cfgbit, &priv->cfg))
+-			ideapad_register_rfkill(priv, i);
++		for (i = 0; i < IDEAPAD_RFKILL_DEV_NUM; i++)
++			if (test_bit(ideapad_rfk_data[i].cfgbit, &priv->cfg))
++				ideapad_register_rfkill(priv, i);
+ 
+-	ideapad_sync_rfk_state(priv);
+-	ideapad_sync_touchpad_state(priv, false);
++		ideapad_sync_rfk_state(priv);
++		ideapad_sync_touchpad_state(priv, false);
++	}
+ 
+ 	err = ideapad_dytc_profile_init(priv);
+ 	if (err) {
+@@ -2940,18 +2953,21 @@ static int ideapad_acpi_add(struct platform_device *pdev)
+ 			dev_info(&pdev->dev, "DYTC interface is not available\n");
+ 	}
+ 
+-	if (acpi_video_get_backlight_type() == acpi_backlight_vendor) {
++	if (priv->features.has_vpc_ec &&
++	    acpi_video_get_backlight_type() == acpi_backlight_vendor) {
+ 		err = ideapad_backlight_init(priv);
+ 		if (err && err != -ENODEV)
+ 			goto backlight_failed;
+ 	}
+ 
+-	status = acpi_install_notify_handler(adev->handle,
+-					     ACPI_DEVICE_NOTIFY,
+-					     ideapad_acpi_notify, priv);
+-	if (ACPI_FAILURE(status)) {
+-		err = -EIO;
+-		goto notification_failed;
++	if (priv->features.has_vpc_ec) {
++		status = acpi_install_notify_handler(adev->handle,
++						     ACPI_DEVICE_NOTIFY,
++						     ideapad_acpi_notify, priv);
++		if (ACPI_FAILURE(status)) {
++			err = -EIO;
++			goto notification_failed;
++		}
+ 	}
+ 
+ 	err = ideapad_shared_init(priv);
+@@ -2963,9 +2979,10 @@ static int ideapad_acpi_add(struct platform_device *pdev)
+ 	return 0;
+ 
+ shared_init_failed:
+-	acpi_remove_notify_handler(priv->adev->handle,
+-				   ACPI_DEVICE_NOTIFY,
+-				   ideapad_acpi_notify);
++	if (priv->features.has_vpc_ec)
++		acpi_remove_notify_handler(priv->adev->handle,
++					   ACPI_DEVICE_NOTIFY,
++					   ideapad_acpi_notify);
+ 
+ notification_failed:
+ 	ideapad_backlight_exit(priv);
+@@ -2998,9 +3015,10 @@ static void ideapad_acpi_remove(struct platform_device *pdev)
+ 
+ 	ideapad_shared_exit(priv);
+ 
+-	acpi_remove_notify_handler(priv->adev->handle,
+-				   ACPI_DEVICE_NOTIFY,
+-				   ideapad_acpi_notify);
++	if (priv->features.has_vpc_ec)
++		acpi_remove_notify_handler(priv->adev->handle,
++					   ACPI_DEVICE_NOTIFY,
++					   ideapad_acpi_notify);
+ 
+ 	ideapad_backlight_exit(priv);
+ 	ideapad_dytc_profile_exit(priv);
+@@ -3020,8 +3038,10 @@ static int ideapad_acpi_resume(struct device *dev)
+ {
+ 	struct ideapad_private *priv = dev_get_drvdata(dev);
+ 
+-	ideapad_sync_rfk_state(priv);
+-	ideapad_sync_touchpad_state(priv, false);
++	if (priv->features.has_vpc_ec) {
++		ideapad_sync_rfk_state(priv);
++		ideapad_sync_touchpad_state(priv, false);
++	}
+ 
+ 	if (priv->dytc)
+ 		dytc_profile_refresh(priv);
+@@ -3033,6 +3053,7 @@ static SIMPLE_DEV_PM_OPS(ideapad_pm, NULL, ideapad_acpi_resume);
+ 
+ static const struct acpi_device_id ideapad_device_ids[] = {
+ 	{"VPC2004", 0},
++	{"IDEA4003", 0},
+ 	{"", 0},
+ };
+ MODULE_DEVICE_TABLE(acpi, ideapad_device_ids);
+
+-- 
+2.55.0
 
 
