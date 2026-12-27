@@ -1,108 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.90
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798392071;
-	b=UOsj3iO58fcNfzvQ7gisZrICYHFdO0Fg0jEHjPQfwDf4p1KjV5lync2m/2MNZcYTz9Bl
-	 y0t2v4jNTyqgWV4afKQamDYzt9+AWsrQqKvwnqcK7N8lr+84Cc503tPlVKs3N46od3EWC
-	 PCKwp5PU7Vkduekp8/Rerasjwm6xU/DbNC1j/LqYeGj7mhvdh+FmPaMPU/dwMGm5Ce9Yi
-	 Oqwval6O8obLw7QleQt9M8cwVQDxDaU2xOKdG+3wd5PFLNmyL2kjTaBGBqCtMZx/kegq4
-	 sYIvdvv6pIW+TwifuL1/jjE9gcQL5Ut2fjXCvb8vHk+IkH3zghx59Edl/j0H4M1GZpw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798392071;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=GaFPyVWGdZXEyuGrxayq3TyNVpKMwgNbnyM2z77kBz4=;
-	b=QLxxmypesY6t4GH2suc6I+oiiS5D7BlhX8uFMbHNYC83l+7PjtkcUkCgpjB4yQLvb/n0
-	 AjkUkPrHtWmyhlDM6seaSXyxQhM1JtGbuXI1CMhf7rLlrRe+VCD1RkMwC4QMAEFu9NYSF
-	 dqKgEOg9wKj5x+GSmlQQnI7EUBANgWhBAAVBu44V0Gr+mX9ETc29r48iOlvQ6fI1HUMtL
-	 pqyfBKoMUwjE1yxFCY/pw3KCzB9/MYCV1J0PchIaCOOE6qVg2N8s0zlFvHYf2R7Aal+gy
-	 NzPj4dbnaZRXo+ux3sJ358nftNjCJ1mo/IB6EU4Twfp1kkRG6eQahRBXliWMGHIAkRA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=valinux.co.jp;
-	spf=pass smtp.mailfrom=valinux.co.jp;
-	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=pgM1f6SF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.229.90
-Received: from TY3P286CU002.outbound.protection.outlook.com (mail-japaneastazon11020090.outbound.protection.outlook.com [52.101.229.90])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.33.109.252
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798392112;
+	b=AG9gkcAk3PhJNe/UuH2C9mL+7++lTt+jScNYLbU96TvYnLQg4YWMjPyooOE0hOFzffMY
+	 htP6pd5WrSN4RFBVJHP08f1HDsV7gZFHeZj4kYsXPvPDYk7DFQ4crj9+s6rHSHKG0wjkj
+	 WXxIzVWv8wgdarDtak1l8WByuEQgKSdfHMHroGMmLn0+ID2V+rIM+m8Gm1VR2iKkUgXNe
+	 Uvv5dAnlM45pmMxuhIfbLhfwyqEicYe6lB/BKhmf5fSdXubYYPqYhia/2UdwXyXGke8xw
+	 MVNja3/GwJNwa3BkVzv/Sr8uEJnqdD/U3fuL5gh4dBOI7rbitO/tKJeibHIMw+SPz5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798392112;
+	h=DMARC-Filter:Received:Received:Received:Received:X-OVh-ClientIp:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=98Y6FHdZ2z5PuRctnxXNs8HQLJXjV6lAoCbIEgkFK3U=;
+	b=K0KW3iW3WHH425k19w9SQ2SxCmCrEw9iGD/f5Aw8nXhR9efC4X/xq7/GmSHzHR2tzfK/
+	 JDtg9J1CHM0sNW5ApiGGwHLNGkyDnoKdkCnUeOHgTbZyrb7LbtE7owuRigWoNxTF8Cf/l
+	 u/AWh5nUpD6uwdEdwVTQ4knYOTzE9tTmmTLWuL5t68I2Z4iHj36TbQYjt1ak55Ib4lnRV
+	 WmkMy+F8HG+BA/OQ08WlNcRuLEN8FBomr4B68lwqM++rBNMDiUFyJ0T+tFsoeZkYrwD5y
+	 gB2/WNA8jqkqvskpVEBvQD4KDqbpHZkmZ6wLLkPziLH5DMB5NHjRyMwHLgUvrQqHbzA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kaod.org;
+	spf=pass smtp.mailfrom=kaod.org;
+	dkim=pass header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=dBALU6zm;
+	arc=none smtp.remote-ip=178.33.109.252
+Received: from 6.mo2.mail-out.ovh.net (6.mo2.mail-out.ovh.net [178.33.109.252])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54BCB606A31A;
-	Sun, 27 Dec 2026 17:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54BCB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16045606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16045606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kaod.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaod.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=pgM1f6SF
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gQhoV93nb8Hxwj3T0np8RtFCHkn3UC+A6lrB9dGadiXUqt5VrM6r1vr3ATC4qDm0v58M/sbfjfpoBq+bkdXGrFAhNTAKGh/Zmz0sM9bW0LIK9eWLvVbPF7lkoXxyPEQKyIK5IdChopwa9ixJv5P+iWezWvAmLbLk5HttsCIupSu1fxF8AcjVJ3vlbnbbny3TnpAHBCQsBLvzMH7EVCsZFYQErvCRiDrRrDcBeU62v7PSxn/FwoAaapk9vWZlJ+m7w8d320fRE6h5godtK6zoFfzbx6wiAnAl5eeICyFFdrRLXW1GAzHZM+FUCGcurKCoQNWGvMd6O/vxxuueVSLbBg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GaFPyVWGdZXEyuGrxayq3TyNVpKMwgNbnyM2z77kBz4=;
- b=T4NtFeN1/gX6/E4bGaZuNqn0UBo2hemAklLlqo2JIlN7yqurQd+AJChF074s6fdsYgi7KgJsNhqpVz7OJh9if7K8e1FEZQLW9FvLi6B2zzi+sLdLRFZcdR4sOZ1obhb6ZWy9+hzjR1GTw0P7hNjjClXFPBog3X6vx9ocEPWdpPzAKOmzL3PoAyyydlCt0p/HeHGEn/bcedL1V51sv4TUfTfiOMIvH0Vc6K7+llIpJ+t5AlkL9IE5Y+7H550vFKjvKR+OGVWOHEKSWlwevyV8/CM+Rdy+D10JcgabibOccCosr9YmjAZgcyAY5VAOUEoXL7Ql8OBx5JNc8nz4QXXOQQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
- header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GaFPyVWGdZXEyuGrxayq3TyNVpKMwgNbnyM2z77kBz4=;
- b=pgM1f6SFxr+l4c2TPae2+iGGYOlIyv3zNymM/7Utgan9JpF5312Os7H0EKmFTNDCPlvhPmSZiLNIaVRFlZltd2AjRnZulq1hXqoDtIEN0bmReG7A9oUUTYCNSUv/K6GOCbsehW8G+DAxt7f7e0Pn1Rpfp3uOkk1w27RuvxTEfyo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=valinux.co.jp;
-Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
- by TYTP286MB3501.JPNP286.PROD.OUTLOOK.COM (2603:1096:400:39f::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Sun, 27 Dec
- 2026 17:21:06 +0000
-Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- ([fe80::cce5:2aa8:53f9:dba9%3]) with mapi id 15.21.0755.013; Sun, 27 Dec 2026
- 17:21:06 +0000
-Date: Mon, 28 Dec 2026 02:21:05 +0900
-From: Koichiro Den <den@valinux.co.jp>
-To: Marek Vasut <marek.vasut@mailbox.org>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, linux-pci@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>, 
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Alex Elder <elder@riscstar.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Bjorn Helgaas <bhelgaas@google.com>, Frank Li <Frank.Li@nxp.com>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Jingoo Han <jingoohan1@gmail.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Magnus Damm <magnus.damm@gmail.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Randolph Lin <randolph@andestech.com>, 
-	Rob Herring <robh@kernel.org>, Sherry Sun <sherry.sun@nxp.com>, 
-	Siddharth Vadapalli <s-vadapalli@ti.com>, Vidya Sagar <vidyas@nvidia.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Wilfred Mallawa <wilfred.mallawa@wdc.com>, 
-	Xincheng Zhang <zhangxincheng@ultrarisc.com>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH 1/2] PCI: dwc: rcar-gen4: Replace pe_rst GPIO PERST with
- GPIO reset aux driver
-Message-ID: <azE6phVB3htIgDnV@z790sl>
-References: <20261028172133.20903-1-marek.vasut+renesas@mailbox.org>
- <18b4e960-caa1-48b0-a5aa-f3585274787d@mailbox.org>
- <auNPg8kAs2_O2_9R@ashevche-desk.local>
- <d71a988a-988e-4769-8966-0ca54eb00528@mailbox.org>
- <aywDS90g-zKpmVJW@z790sl>
- <ay0djXYytu6WOlRw@debian>
- <ce7aee95-474a-4c9c-ac25-b2dd2ee7c561@mailbox.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ce7aee95-474a-4c9c-ac25-b2dd2ee7c561@mailbox.org>
-X-ClientProxiedBy: TYCP286CA0066.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:31a::10) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:325::11)
+	dkim=pass (2048-bit key, unprotected) header.d=kaod.org header.i=@kaod.org header.a=rsa-sha256 header.s=ovhmo393970-selector1 header.b=dBALU6zm
+Received: from director2.derp.mail-out.ovh.net (director2.derp.mail-out.ovh.net [79.137.60.36])
+	by mo2.mail-out.ovh.net (Postfix) with ESMTPS id 4jy5qT3bnlz40Jq;
+	Sun, 27 Dec 2026 17:21:41 +0000 (UTC)
+Received: from director2.derp.mail-out.ovh.net (director2.derp.mail-out.ovh.net. [127.0.0.1])
+        by director2.derp.mail-out.ovh.net (inspect_sender_mail_agent) with SMTP
+        for <arnd@arndb.de>; Sun, 27 Dec 2026 17:21:41 +0000 (UTC)
+Received: from mta10.priv.ovhmail-u2.ea.mail.ovh.net (unknown [10.110.188.126])
+	by director2.derp.mail-out.ovh.net (Postfix) with ESMTPS id 4jy5qT07LYz2HKF;
+	Sun, 27 Dec 2026 17:21:41 +0000 (UTC)
+Received: from kaod.org (unknown [10.1.6.2])
+	(Authenticated sender: clg@kaod.org)
+	by mta10.priv.ovhmail-u2.ea.mail.ovh.net (Postfix) with ESMTPSA id 866E7192314E;
+	Sun, 27 Dec 2026 17:21:40 +0000 (UTC)
+Authentication-Results:garm.ovh; auth=pass (GARM-114S008a064c03c-516f-420f-ad2f-da54b2ec32bb,
+                    26372CE15C00BEB9A09112C8093782AB7AD54F4A) smtp.auth=clg@kaod.org
+X-OVh-ClientIp:82.66.77.115
+Message-ID: <c46187d4-934d-45e8-808a-a455c1650632@kaod.org>
+Date: Sun, 27 Dec 2026 18:21:40 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,116 +62,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|TYTP286MB3501:EE_
-X-MS-Office365-Filtering-Correlation-Id: b7b6e7a8-d1f4-4ac8-ef45-08df643dcaaa
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|376014|7416014|261223233116899003|366016|23010399003|1800799024|4143699003|56012099006|261009223027099003|18002099003|22082099003|261026121527099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	iygRz5c1CwNjb5lHi3atDj/E8iHMLnw5enr+POAMQQC6lE2NMO5EwMtYTAB4+G/vuLd8GUm6t8jkEwpEp+n1aaQm59nWWWDVDkqQAqxNagpWpzhRQW3DLEnM3l9L9JhWenoYLVgCXuMV5grjmxLXbIcoFSh/pdmYXlvBo8AUd0sGH302owN66BHvd5ZIWRukLe8pXjL+JCqznigOKORC/aU48Gqo5mwQdPg5KCFELmFJeTfA/yTZlWYVViYcWGQJj9Qs6sVVphAM0nvLC4tBxtUSIOq7kcU36Lr9av6+Eu1AK0TqVJx+S72LIn2JhbEJPp77k1AbPjEVS/6oobvUbjaw76lY9iXxpq+JXPccrZRiii85lT7QGYaLl5t5whYQg0K/StCUDZr7PdJPWJINBh2kfiOvtMWKklXb5Hb+ytlXtBEXlg18feuqVEsacb7JDaJHkjhRHZsGmZA4fZmlUwbWjrD2qw/MzVVStaeGNTVsLXQvqymo6P4FwT58qqYUXjYaJwL0Um8EB00QMIlyAsbie845+x0c/NaK/rL0XTZQauZgRcN7eiyh5/t39xWgdFEaQEp1Z8Ixd5pxGrbt5lkWix0iJiyW8DgW5/+xsTeSRj+/WAl6f33oJ+DRWhX9WWeCF5suNt8JsegTxKGkIp3S51uGNneaKN2f23ce1dw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(7416014)(261223233116899003)(366016)(23010399003)(1800799024)(4143699003)(56012099006)(261009223027099003)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?+pMDXBdYCaX5+01ZtyX9KQ0pO71OZ5LgM0QCQqq+xN8RKX9hPwjZb1p4Wa1e?=
- =?us-ascii?Q?6zn+R1A2r27GzVBPwUCY6qgAdEKKlLr6vbd89pnLQgyAXlrjvzc3DEnRxyLF?=
- =?us-ascii?Q?LYKXJRbwgDoHb/tqwDRyeybhsHGtEEmWLVb4J21RxXfS10LlKCTy0xzWC0Yi?=
- =?us-ascii?Q?LsKbG+JcfIE2W2q/NhYo/FuklxEJGX/3nFxg779ut/+8XpO2wF1jJFd2BKUH?=
- =?us-ascii?Q?+SIEkm9dxRfvtUvx4kZacWSAHdiqnzZ2qeIxpHD17mMsMgTRz31RbyuOiAV8?=
- =?us-ascii?Q?jh/e+CzevIGOiMHeHAWhchnDoCyJ3/zuxLNAjD8Ur+R8p3kA1TvpHMF6HvjE?=
- =?us-ascii?Q?etz/vOhJjwABxevIroH1dYV7pCK7WWVSjeKmyNkuL6nrfJ5n7H51PsmhRsxd?=
- =?us-ascii?Q?jTt0caQILDabxd/plSBdMlbkWgLKUi1kgfR9dA/9XJI/viqfptt1x62VwE8z?=
- =?us-ascii?Q?6U0i7AR5vH1Or+IrxJg/ugDxxNnMWurryFj7QyyFcOTWECgpY7oF0bkjCsAj?=
- =?us-ascii?Q?JgACmb2+R3ts2CqtiIQ2v9CS/0wSyDJwB+CsxvXJc7dFInEHlL9m7nxhHiPN?=
- =?us-ascii?Q?ZBxNWkfMqsGAzLlvBPJZXbw+AceM2B4YPZZPpTEQPjW0NJgBLpvHqzrJgv24?=
- =?us-ascii?Q?Iyf8GeKOC79m9kzSGqUmki903nDZPT3KewbVoGpUwA3BmkqxJqKjOe+7qB1a?=
- =?us-ascii?Q?s4yWMUTJV1F0wCbWvdBson30+QY+9wCaY/C/pyt43cnSzCty5KQWxtTUcL2T?=
- =?us-ascii?Q?hnTAicRx9VIrcU88zU5LWgHkn45oCjXYJR2T3saaY/IPy8TE1x0snfY7Jsa5?=
- =?us-ascii?Q?oFWmkc4/A8S06qGoJihsWdjsfTggL/uUJ7kYzrUDTItn4JCeaVGdmDbBCDh2?=
- =?us-ascii?Q?fJW92gKOjISL88vYu9ZMBDuo/GH4Ld+2ezkRV6hckoYlnvneGHOl79+QokWv?=
- =?us-ascii?Q?MdvPlrZz1vWU4osJ7UhXz6xfAUJWX/oJsAjHONwwvFqqJ/hZvlDrH0KIUKcW?=
- =?us-ascii?Q?rkaEtvpCoDebKJpo88tIj0vMca32qFKK18PuqYB3Q3GF/PLDCBAZbJZiUWRr?=
- =?us-ascii?Q?PEUvtK5uoCAOUpq+Jp4BZ6raTAebU5ZP7rNKBR4v+LUyBMlTqyGi82ZmOJ/Z?=
- =?us-ascii?Q?KXuQ7L00qpIh24b7jwv6ia5D3Ts5x0CJmzVAXwsZGaLqGZcK9ZQXCS+Teeg8?=
- =?us-ascii?Q?FLP3aFyhFXBfcUex6L+Adfy+Dytjk6Hbt5Fy9gCNnAZc0RiNX87FM3X/1iwl?=
- =?us-ascii?Q?hm+LGXjdrkx6Oa0+XVDfOo9U9I8QJ9q8XcoqHZR827CkSp0uV8Za+h4vSrQl?=
- =?us-ascii?Q?vIYXOjN33+nRSMDqh1s98Ale71AacyGk2A7aNeg7Rl2bs5XBSdtJPguAbIUr?=
- =?us-ascii?Q?N9t6QQgHLOU7TkCqqs8pROGgFjZOuaeKuMLLGMz0WfWXV2dmlRRjP1P8k5KB?=
- =?us-ascii?Q?4fxuscdCPbosDgUsZSq4vsDpmpQdCMzaJIOfcY76JWug0knSpTR/knfm93xy?=
- =?us-ascii?Q?h0N8sbSLFiHkcYIT4PRU7Zzx5op5nBsI1t7K4wC7I5v4LLBxik4ryqmAkUjx?=
- =?us-ascii?Q?GV0yi3tYQmXH9vPlrqnRbuozyKfuSknGcur6Pq1EYArzDbWaMzGUcpOFYCyL?=
- =?us-ascii?Q?iqFYFSBbCB5xgfBpyy+3xA8Ni4NkzG+exJmkf01JpmwvlgubGQa0Z40SWFoP?=
- =?us-ascii?Q?6tXhEjrx0odP8ey7gUt/tdF4Ta1nuSgv2cxDIveDNenMBf9DOjPHMYA93uoX?=
- =?us-ascii?Q?YHSZ4m6A5Zk9ULSBlPw9qXY5elgYTTpyw06L6LApzLuOc6wSzrEQ?=
-X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: b7b6e7a8-d1f4-4ac8-ef45-08df643dcaaa
-X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Dec 2026 17:21:06.7734
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +3PIZTPqztPM0J7u+a/pktUCBpdTf/cBH7mNgREFqDaEaM+w/AtHvtkJkXx1CGi/VoQ/SLpwbP+U86xUQnYlNA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYTP286MB3501
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ipmi: bt-bmc: Return 0 from a zero-length read
+To: weidongw@illinois.edu, Corey Minyard <corey@minyard.net>
+Cc: Joel Stanley <joel@jms.id.au>, Arnd Bergmann <arnd@arndb.de>,
+ Jeremy Kerr <jk@ozlabs.org>, openipmi-developer@lists.sourceforge.net,
+ linux-kernel@vger.kernel.org
+References: <20261223-kbug-l2322-v1-1-de40ee971595@illinois.edu>
+From: =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>
+Content-Language: en-US, fr
+Autocrypt: addr=clg@kaod.org; keydata=
+ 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
+In-Reply-To: <20261223-kbug-l2322-v1-1-de40ee971595@illinois.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 5270618941071273020
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGPc/VZmSMqWSpXeWTHFvIc0/mAgcpAEoCYZ4MovB3WjQC6wHsOVfK7mnuMZSy/FOvcmAR2jCsnFH2P+dkFXHnhI0FVP9MK2AwzBEtq5PjjvVhMyzCFSifTmQrNKyRbQWQguILLyVp7mRlhu1D2MgdQOTeuW2WpKWixvys71I3CXhgxG8E8ixnyjVor3KSvSGC6bOqFeyeRUHZeTn4rSAsJHOnkLFY2eFCQ/7glVNuLVty7tEGclrF2pps3cX3MnsLd9J7T4gckcDQdKYlQ6IGhtLgS8ZpFoxcmjSg9aCBBGrC8JkUZRBeyKCmWsRSOGzyCeGlxgICarvOxsg6Js7UzVwyTnvw8dodW6b5UT49SM+KhtAaHhgueeCvQTi08S0Uy0KeOnPrJm/Hbdfilto+7YAWw9RYioTIOYsOqayRpYDyvJqlXEgPS5c+q1cr5/Z+Xss3MPxqJGqS7TgVooTy4CcYYBqD8ryGfvXAcwkmwLIB3jn4eTIQHKwnKKvagpzLtnGp66FGqc1Cj/LZnAxS4zwYGTeUxAGDjutavyo0dI6MP43ldiA0Lu+LmzdaEzOu7TbaWWOwi0pf64MCm+sryS+QiVhBFeg0q5Y6DL6ck+lzYitvNMcYYJ1J5hkiwkkNNmd37gv1GRdTe0LcK5uyhD/1BXsuuf/fgAudExFkQ9Q
+DKIM-Signature: a=rsa-sha256; bh=98Y6FHdZ2z5PuRctnxXNs8HQLJXjV6lAoCbIEgkFK3U=;
+ c=relaxed/relaxed; d=kaod.org; h=From; s=ovhmo393970-selector1;
+ t=1798392102; v=1;
+ b=dBALU6zmobnd4FKCxR+7KmLteRWG5wqM5VjfAi0v833U8VZKoKJQW+qxsXP4w+JcACf+ia8x
+ WU01tWmCziaX0IyKSoh4oicwKgLFWDFaRNzvX2HhGkq8fUXG5CV8Zgre+5wzUAU0kGq2m9M9XDp
+ R5VmRNYp+dUFqTuQh5nPn4DIxGkQJrAqj3yKudN1PJ41QrAfVRzPWy5iKjeGahwEoxvbrJ5YJHy
+ W0J2c6weP/lYU8AV6/TIrPnBkkDh2NoRrKuITMyWABv5oJBcEqoSEOnQRuazIcuc2cGDcUbVdkv
+ WkO3WUAHcldBeOPc5eI2PFOOe5tsRlGjdbU2K5OkWvpmA==
 
-On Fri, Dec 25, 2026 at 10:13:34PM +0100, Marek Vasut wrote:
-> On 12/24/26 2:27 PM, Manivannan Sadhasivam wrote:
-> > On Thu, Dec 24, 2026 at 02:40:58AM +0900, Koichiro Den wrote:
-> > > On Thu, Oct 29, 2026 at 05:19:35PM +0100, Marek Vasut wrote:
-> > > > On 10/29/26 2:52 PM, Andy Shevchenko wrote:
-> > > > > On Wed, Oct 28, 2026 at 06:27:36PM +0100, Marek Vasut wrote:
-> > > > > > On 10/28/26 6:21 PM, Marek Vasut wrote:
-> > > > > 
-> > > > > [...]
-> > > > > 
-> > > > > > Bartosz, alternatively, I wonder if there is any way to request the
-> > > > > > reset-gpios as reset controller reset here already. That might be even
-> > > > > > cleaner, but I don't think there is anything like
-> > > > > > devm_reset_control_bulk_get_optional_exclusive_and_also_request_the_gpio_reset()
-> > > > > > or devm_reset_control_get_optional_exclusive_gpio_reset() . Maybe something
-> > > > > > like that could be added to the reset subsystem instead ?
-> > > > > 
-> > > > > It's already there, if I'm not mistaken, one describes reset-gpios in DT,
-> > > > > and reset-gpio driver takes care of this.
-> > > > That part works fine, but please see the DT snippets in the patch, I have
-> > > > both resets/reset-names and reset-gpios DT properties in the same DT node.
-> > > > That is why I need this crutch.
-> > > 
-> > > Hi Marek,
-> > > 
-> > > I just wonder if it would also make sense at this point to move 'reset-gpios' to
-> > > the Root Port node in R-Car Gen4 DTs, following 1af156149d9a. With PERST# as the
-> > > only reset described in the Root Port node, I think the "crutch" would no longer
-> > > be necessary.
-> > > We would need to fall back to the host bridge GPIO for old DTs (somewhat similar
-> > > to 250eea5c06f5?), but we could still drop dw_pcie::pe_rst in favor of something
-> > > like rcar_gen4_pcie::legacy_perst_gpio.
-> > > Please correct me if I'm missing something.
-> > > 
-> > 
-> > +1 for switching to Root Port binding.
-> Don't we have to support older DTs ? I think we cannot get rid of that
-> crutch.
-
-That's where rcar->legacy_perst_gpio (or whatever we name it) would come in.
-I would just move the existing GPIO lookup (ie. devm_gpiod_get_optional(dev,
-"reset", GPIOD_OUT_HIGH)) from the DWC core to pcie-rcar-gen4.c as a fallback
-for old DTs. In short,
-
-  Root Port (Gen4/Gen5)      -> rcar->perst             -> reset API
-  Host Bridge (old Gen4 DTs) -> rcar->legacy_perst_gpio -> GPIO API
-
-We'd still be able to drop dw_pcie::pe_rst and avoid the crutch of using the
-first unused reset index. (Sorry if I misinterpret what you meant by "crutch".)
-Moving 'reset-gpios' to the Root Port in the old DTs also seems to be in line
-with recent discussions on linux-pci. The downside might be that we'd need to
-keep a wrapper like the one you drop in your patch #2.
-
-Best regards,
-Koichiro Den
-
+On 12/23/26 23:07, Weidong Wang via B4 Relay wrote:
+> From: Weidong Wang <weidongw@illinois.edu>
 > 
-> (sorry for my slow reply, I am still flooded by emails)
+> bt_bmc_read() limits the frame length to the user buffer with
+> "len = count - 1", where len is a u8. For a read of 0 bytes this wraps
+> to 255, so 256 bytes are copied to a user buffer of size 0. Return 0
+> before waiting for a request when count is 0.
+> 
+> Found by a static analysis tool.
+> 
+> Fixes: 54f9c4d0778b ("ipmi: add an Aspeed BT IPMI BMC driver")
+> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+> ---
+> The fix and the changelog were drafted with AI assistance (Claude Code,
+> with a second review by OpenAI Codex), then reviewed by the submitter.
+> 
+> Testing:
+> - Compile-tested on x86_64 (allmodconfig, W=1):
+>    drivers/char/ipmi/bt-bmc.o; no new warnings.
+> - checkpatch.pl --strict: no errors or warnings.
+> ---
+>   drivers/char/ipmi/bt-bmc.c | 3 +++
+>   1 file changed, 3 insertions(+)
+> 
+> diff --git a/drivers/char/ipmi/bt-bmc.c b/drivers/char/ipmi/bt-bmc.c
+> index a179d4797011..b7f6cfee0fdc 100644
+> --- a/drivers/char/ipmi/bt-bmc.c
+> +++ b/drivers/char/ipmi/bt-bmc.c
+> @@ -184,6 +184,9 @@ static ssize_t bt_bmc_read(struct file *file, char __user *buf,
+>   
+>   	WARN_ON(*ppos);
+>   
+> +	if (!count)
+> +		return 0;
+> +
+>   	if (wait_event_interruptible(bt_bmc->queue,
+>   				     bt_inb(bt_bmc, BT_CTRL) & BT_CTRL_H2B_ATN))
+>   		return -ERESTARTSYS;
+> 
+> ---
+> base-commit: eecd158fbf8ab790be161d623c0f2a963171d62a
+> change-id: 20261223-kbug-l2322-9e7d39c8d65c
+> 
+> Best regards,
+> --
+> Weidong Wang <weidongw@illinois.edu>
+
+Reviewed-by: Cédric Le Goater <clg@kaod.org>
+
+Thanks,
+
+C.
+
