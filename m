@@ -1,86 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798412215;
-	b=i7sW3f1nkTlFO5lSnw/lHbYeZfQ9WeTPplS2AMfCvBL9yyOR1Vr23Pd0jf0fMLxQptrU
-	 VlJ7/2TiCcprosR9CXtRPdSV6dMpn/kqf08E4rg2KecDGL+I457K30AfDWlveqItlZS7j
-	 ehI9BdFcORI0rK2ft2XN97qnLJa/XdCCxzSIrpcDXb+KIOSqTMLiauhvC0tek8Igt8n/a
-	 px5MlIe7scUKmBq+Hg1vJiSUJm6XW2uT/i/x3kapSX2wxReorV3Kw6j5VF6roWAS49hsu
-	 edkw558tH2xWc/uBGYm5HnjMzaX6E9OZ+r619eS0yOy24b8j2S1OvvGtITD4mf8tvrw==
+	t=1798412616;
+	b=DhK7RlNEdjfc+cnEi8n83i4cteyMg0dtYCWyrSdpTJHvh+gp7kxa1ofSroqqq6SLVuUl
+	 uotLXxb5Lzp7dvHCviD9eBpBr+xeGGjwwY0TSAsfIfyj8rmTd8Ap/vkbCaYkhNuxsB/zM
+	 Cpf9tjCvEIC/2QY/tP+xQJuabMcQ2FPwtODndodIIN8YKSFg6l2lxDdt8JN0Bq+7nYP+p
+	 1KClL0Tnx/F5aGuLTh4HUkHLsGpJgPiWvuD5J1leiEyzdN/8Z+KBHJlrh31NVt9tIRBun
+	 aE2pmekUmoOLUcksTHFaPGb+ojRLz05H4BYXH6JCcxy9vK+Xx1+TvtRlMXskg0lRvtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798412215;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=y/NZCJDbiXbjcWVqhmA3uWMAsuSxQ2P+EoBblSKg0WU=;
-	b=UnljTeuZ2GIOrL9Ra6QCt4ELTWYgRRf1IxyqISBfihGePUK9/+5j7S0Tj42t3aMuCfw8
-	 vM5lLogpl+c61aC7ufcU3xjrNqBBqhI6AyB0YRp2Kg39OUWm4Zy8ZinVIjaMj/F37+QiM
-	 p0DrZ9eBAo1Q4UgLIBCn60z35fTsJddAKRxZpu05rSuYoc2p99yt+Tc4YfPlZvl3Gu8H+
-	 wuhXDBMYvQC9boOq/llW6duuyXmRqGfqLakJZ9DFaBUeUdNAtQlEJYl5+jkt/+K/mpyiv
-	 DBLYvEQdbrFG/E/vadyi1S9PnOuNxAVoP3CHEk/v8q0p3E/G/KxdMMs7W1wuevWBt/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798412616;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8sywhDhCcXdd6UI3FqGHyzb+lSMe1gXXDuhdUOWKSKI=;
+	b=I5+NnUq82gYct614ZxxtF7ZIU7J5YvYcfJBnbbgFKBQHFssOsTm2NCVpGByuuEIlwiFM
+	 axhc7UQdSOEa/6nxdHsSzHfVsqHO3QGC6R/wslIvGyFMDWuLTfzk1hE5URlGa36bFdslq
+	 YBD0TqrPVfhPLGTVX0OteYJHrJfDhISR6bGxB1QNhcJrtpRSiHMeR+6LlV/nk7+vxnLmv
+	 iahag16na3tbsdcNTpA6Pli2dEp0Hz4ti6YTeE3unjBdlWKF+freM+YGCk3f2B+mCIyXu
+	 KLDuGjcy+kA7NaW1lfUDbJaWAXNQJeGmiaKLx3BNDDOTCK6Dl2/AUYHNHumNDRJUlWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szelinsky.de;
-	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=X8ADFKSe;
-	arc=none smtp.remote-ip=85.214.127.56
-Received: from szelinsky.de (szelinsky.de [85.214.127.56])
+	dmarc=pass header.from=atomlin.com;
+	spf=pass smtp.mailfrom=atomlin.com;
+	dkim=pass header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=dy6fKmU4;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=WOpnHOlf;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE0F606A32A;
-	Sun, 27 Dec 2026 22:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EE0F606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8BD606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:03:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8BD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=atomlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atomlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=X8ADFKSe
-Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id B84E9E836C7;
-	Sun, 27 Dec 2026 23:56:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1798412206;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=y/NZCJDbiXbjcWVqhmA3uWMAsuSxQ2P+EoBblSKg0WU=;
-	b=X8ADFKSe7GyQWpyiPM+8XpUXnSz1d8rgP/CZ+uwmCD6mSTu2hIGWZ+NDmDbP6I1tHmRd3f
-	SnE9bY66ulHSglGZQOZubGtlf1/n0OXgVPbDNXb5bTlcLxCeCbcKAep2gf7pxxaO/AkgJu
-	GvD0gE9MhNlsQTTQsXy+dgGkBZGXGy0Ibh+BiFieo9erlisaIkG+849ky7fm1vY4a3ZS01
-	q6RgSnuBIF98bGNIO4VEY6aIAlIoUHnqbj9jsv9AT3t/8ubXjqb+vs2DNVIrpmCVrxwlCG
-	b5+U/asyypWjEDHH9jf7z6wY3jr2gYwRZZt+jBB4I0p2NEf6qAFTprmG2pWORA==
-X-Virus-Scanned: Debian amavis at szelinsky.de
-Received: from szelinsky.de ([127.0.0.1])
- by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id xJJbeB9g1dt0; Sun, 27 Dec 2026 23:56:46 +0100 (CET)
-Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
-	by szelinsky.de (Postfix) with ESMTPSA;
-	Sun, 27 Dec 2026 23:56:45 +0100 (CET)
-From: Carlo Szelinsky <github@szelinsky.de>
-To: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Kory Maincent <kory.maincent@bootlin.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jonas Jelonek <jelonek.jonas@gmail.com>,
-	Ross Cawston <ross@r-sc.ca>,
-	netdev@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH net-next v8 1/4] net: pse-pd: add devm_pse_poll_helper()
-Date: Sun, 27 Dec 2026 23:56:21 +0100
-Message-ID: <20261227225624.445682-2-github@szelinsky.de>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261227225624.445682-1-github@szelinsky.de>
-References: <20261227225624.445682-1-github@szelinsky.de>
+	dkim=pass (2048-bit key, unprotected) header.d=atomlin.com header.i=@atomlin.com header.a=rsa-sha256 header.s=purelymail1 header.b=dy6fKmU4;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail1 header.b=WOpnHOlf
+DKIM-Signature: a=rsa-sha256; b=dy6fKmU4AbCZNwSdt/BdPrRGEc3VHXZrHylxdSAzBH5UeTVltMDqduYu8NenCCJQyW42pwiVl3JfQThG8fA77NchKOcBmoXuF99uESFCg0wlW/T94Zdaowjl2ceMCd8A2/Cy7l7XkCFSYVZdO1TOYA47D5ToQo0mrVDtnDPtlfz+RiSJ0l0Lsmy/yTae2ah77JJyyxQc3xZ0ORbbn9XMCcZ0Ekyq5/MRYvTHdpm3A67+OIBX+rT6/V9ySUCxvyZRsAIaGf/wfFVvuADXv1LXEkNX4299ILTuPAuFdZJdYa9vyLQqGIDFKBhGOIBd8/6a9pP+L5OMygTVFTtKuvK7AA==; s=purelymail1; d=atomlin.com; v=1; bh=t9/EvD96Vob5zWnyAas/xe3u44NXhtKcax8tDstQ0+I=; h=Received:Date:From:To:Subject:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=WOpnHOlfMaD/czcJmu6Z10sf3PXlUHTJ6pO+R4eOdRlfEPBjz2l5OowKtY60dd89kWzPg9dliLIUlgZDBQBUJBUjuBL/Rr9lmqoITW9BVrTvtv+0Wd42zNzLhRdvbeQ3F49VIypf9Q8GDPdwZGDbmy4NdHnj3yFx6VzcXmhs7sl5Iu150q4f9c0jaDUb7le6gI9g1OZrdOdj2RhoJPbnsFsfQg6Fi4Fp0ksreBfole9d3jZALcXLvqim2U8l4Go0iyuFkTqDELXXLINqDmKF6YDptr3s6j9I9NT1oKzv41n/S8le4NWoI+jFHbtpV1zcr4+Jo2ZcBiqLvVtnMTMCZA==; s=purelymail1; d=purelymail.com; v=1; bh=t9/EvD96Vob5zWnyAas/xe3u44NXhtKcax8tDstQ0+I=; h=Feedback-ID:Received:Date:From:To:Subject:Message-ID;
+Feedback-ID: 1802931:67223:null:purelymail
+X-Pm-Original-To: linux-kernel@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1775089666;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Sun, 27 Dec 2026 23:03:03 +0000 (UTC)
+Date: Sun, 27 Dec 2026 18:03:02 -0500
+From: Aaron Tomlin <atomlin@atomlin.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: tom.leiming@gmail.com, hare@suse.de, dwagner@suse.de, 
+	emilne@redhat.com, frederic@kernel.org, marco.crivellari@suse.com, tj@kernel.org, 
+	sean@ashe.io, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v6] blk-mq: dispatch kworker to housekeeping CPU when
+ hctx cpumask is empty
+Message-ID: <dvdgg6dwagi7b34bdunkxnkit57ladf2k4vccyhgomvecrgaeu@2v2vjslimzno>
+References: <20261226172701.1185552-1-atomlin@atomlin.com>
+ <878e9ff8-3bfa-47c2-b35f-3a765580b06f@kernel.dk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,450 +64,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <878e9ff8-3bfa-47c2-b35f-3a765580b06f@kernel.dk>
 
-Some PSE controllers have no interrupt line, or the board does not wire
-it. The PSE core then never learns when a PD is plugged in or removed.
-Userspace gets no ethtool notifications, and the static budget strategy
-does not work: it only powers a port after the IRQ handler has reported
-a PD.
+On Sat, Dec 26, 2026 at 11:57:48AM -0700, Jens Axboe wrote:
+> What follows below is an LLM review of the patch.
 
-Let these controllers report the same events by polling. The driver
-passes the same pse_irq_desc as for devm_pse_irq_helper(). The core
-calls its map_event() about every 500 ms and handles the events like
-the IRQ handler does. The interval is fixed, as no driver needs another
-one yet.
+Hi Jens, Ming,
 
-With the "disabled" budget strategy, a polled controller keeps the
-power control in hardware. Else each power-on would wait for the next
-poll, which can take longer than Tpon allows. The static strategy must
-check the budget before each power-on, so there a port waits for the
-poll. If that misses Tpon, the port gets power after a new detection.
+> Applied to axboe/block-7.5 (09c6a57ac580). Build is clean, with and
+> without CONFIG_CPU_ISOLATION. The code is correct and does what it
+> says in a VM; the open points are in the commit message, and one
+> unanswered comment from Ming on v3. Has issues, minor; no respin of
+> the code needed.
+> 
+> Tested in a VM (8 CPUs, isolcpus=domain,4-7, PROVE_LOCKING, null_blk
+> with mq-deadline and queue depth 2), tracing where blk_mq_run_work_fn
+> is queued and run. Script and output are attached:
+> attach/isol-test.sh, attach/test-base.txt, attach/test-patched.txt.
+> 
+>   reads from isolated CPU 6        base            patched
+>   8 queues (empty hctx cpumask)    all on CPU 6    CPUs 0-3
+>   1 queue                          all on CPU 6    CPUs 0-3
+>   reads from housekeeping CPU 1    CPU 1           CPU 1
+> 
+> No lockdep or RCU splats on either kernel.
 
-Update the comments that say events need an IRQ.
+Thank you for testing.
 
-Signed-off-by: Carlo Szelinsky <github@szelinsky.de>
----
- drivers/net/pse-pd/pse_core.c | 212 ++++++++++++++++++++++++++++------
- include/linux/pse-pd/pse.h    |  20 +++-
- 2 files changed, 189 insertions(+), 43 deletions(-)
+> Ming replied to v3 that the current code follows what schedule_work()
+> and the other workqueue APIs do for work queued from an isolated CPU,
+> and asked for that to be handled there if it is considered wrong:
+> 
+> https://lore.kernel.org/all/20261016052203.489760-1-atomlin@atomlin.com/
+> 
+> I don't see an answer to that in the thread, and the v4..v6 change
+> logs don't take it up. The commit message still describes the local
+> run as an unintended result of a46c27026da1, which is not how the
+> author of that commit reads it. Can you answer that, and say in the
+> commit message why blk-mq should differ from the rest here?
 
-diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
-index ae31175921a0..51913b0e62c5 100644
---- a/drivers/net/pse-pd/pse_core.c
-+++ b/drivers/net/pse-pd/pse_core.c
-@@ -14,10 +14,33 @@
- #include <linux/regulator/driver.h>
- #include <linux/regulator/machine.h>
- #include <linux/rtnetlink.h>
-+#include <linux/workqueue.h>
- #include <net/net_trackers.h>
- 
- #define PSE_PW_D_LIMIT INT_MAX
- 
-+/* Fast enough for PD events, low load on the I2C bus */
-+#define PSE_POLL_INTERVAL_MS 500
-+
-+/**
-+ * struct pse_poll - poll state of a PSE controller
-+ * @pcdev: the polled PSE controller
-+ * @work: delayed work that polls the controller
-+ * @desc: copy of the driver's event description
-+ * @notifs: per-PI events of the current poll
-+ * @notifs_mask: PIs with events in the current poll
-+ * @err: 0 if the last poll worked, else the first error since then, to
-+ *	 log only changes
-+ */
-+struct pse_poll {
-+	struct pse_controller_dev *pcdev;
-+	struct delayed_work work;
-+	struct pse_irq_desc desc;
-+	unsigned long *notifs;
-+	unsigned long *notifs_mask;
-+	int err;
-+};
-+
- static DEFINE_MUTEX(pse_list_mutex);
- static LIST_HEAD(pse_controller_list);
- static DEFINE_XARRAY_ALLOC(pse_pw_d_map);
-@@ -392,13 +415,14 @@ static void pse_pw_d_retry_power_delivery(struct pse_controller_dev *pcdev,
-  * @pw_d: a pointer to the PSE power domain
-  *
-  * This function determines whether the power control for a specific power
-- * domain is managed by software in the interrupt handler rather than directly
-- * by hardware.
-+ * domain is managed by software in the event handler (IRQ or poll) rather
-+ * than directly by hardware.
-  *
-  * Software power control is active in the following cases:
-  * - When the budget evaluation strategy is set to static
-  * - When the budget evaluation strategy is disabled but the PSE controller
-- *   has an interrupt handler that can report if a Powered Device is connected
-+ *   has an interrupt handler (not polling) that can report if a Powered
-+ *   Device is connected
-  *
-  * Return: true if the power control of the power domain is managed by software,
-  *         false otherwise
-@@ -623,9 +647,9 @@ static int _pse_pi_delivery_power_sw_pw_ctrl(struct pse_controller_dev *pcdev,
- 	struct pse_pi *pi = &pcdev->pi[id];
- 	int ret, pw_req;
- 
--	/* pse_isr(), a priority change and the retry after a disable all
--	 * power a PI through here, so stop them here once unregistering
--	 * has started.
-+	/* The event handler, a priority change and the retry after a
-+	 * disable all power a PI through here, so stop them here once
-+	 * unregistering has started.
- 	 */
- 	if (pcdev->unregistering)
- 		return -ENODEV;
-@@ -907,7 +931,7 @@ static void pse_pw_d_release(struct kref *kref)
- }
- 
- /* Clear pi[id].pw_d before the domain's reference is dropped. The PI
-- * regulator ops and pse_isr() hold pcdev->lock while they use it.
-+ * regulator ops and the event handler hold pcdev->lock while they use it.
-  */
- static struct pse_power_domain *
- pse_pi_take_pw_d(struct pse_controller_dev *pcdev, int id)
-@@ -1119,6 +1143,20 @@ int pse_controller_register(struct pse_controller_dev *pcdev)
- 		goto free_kfifo;
- 	}
- 
-+	if (pcdev->poll) {
-+		struct pse_poll *poll = pcdev->poll;
-+
-+		poll->notifs = devm_kzalloc_objs(pcdev->dev, *poll->notifs,
-+						 pcdev->nr_lines);
-+		poll->notifs_mask = devm_bitmap_zalloc(pcdev->dev,
-+						       pcdev->nr_lines,
-+						       GFP_KERNEL);
-+		if (!poll->notifs || !poll->notifs_mask) {
-+			ret = -ENOMEM;
-+			goto free_kfifo;
-+		}
-+	}
-+
- 	ret = of_load_pse_pis(pcdev);
- 	if (ret)
- 		goto free_kfifo;
-@@ -1171,6 +1209,11 @@ int pse_controller_register(struct pse_controller_dev *pcdev)
- 	list_add(&pcdev->list, &pse_controller_list);
- 	mutex_unlock(&pse_list_mutex);
- 
-+	if (pcdev->poll)
-+		queue_delayed_work(system_freezable_power_efficient_wq,
-+				   &pcdev->poll->work,
-+				   msecs_to_jiffies(PSE_POLL_INTERVAL_MS));
-+
- 	return 0;
- 
- free_kfifo:
-@@ -1193,12 +1236,11 @@ void pse_controller_unregister(struct pse_controller_dev *pcdev)
- 	pcdev->unregistering = true;
- 	mutex_unlock(&pcdev->lock);
- 
--	/* Stop the IRQ and the notification worker first: pse_isr() uses
--	 * pcdev->pi and the power domains that pse_flush_pw_ds() drops,
--	 * and the worker reads the kfifo that is freed below.
--	 */
-+	/* Stop all event handling first, it uses what is freed below */
- 	if (pcdev->irq)
- 		disable_irq(pcdev->irq);
-+	if (pcdev->poll)
-+		cancel_delayed_work_sync(&pcdev->poll->work);
- 	/* Unlink before the PI array is freed: of_pse_control_get() walks
- 	 * the list and reads pcdev->pi[].
- 	 */
-@@ -1323,48 +1365,38 @@ static int pse_set_config_isr(struct pse_controller_dev *pcdev, int id,
- }
- 
- /**
-- * pse_isr - IRQ handler for PSE
-- * @irq: irq number
-- * @data: pointer to user interrupt structure
-+ * pse_handle_events - Handle the events of the PIs in @notifs_mask
-+ * @pcdev: a pointer to the PSE controller device
-+ * @pi_notifs: per-PI notification array
-+ * @notifs_mask: bitmap of PIs with events (sized for pcdev->nr_lines)
-  *
-- * Return: irqreturn_t - status of IRQ
-+ * Shared by the IRQ and the poll path. Caller must hold pcdev->lock.
-  */
--static irqreturn_t pse_isr(int irq, void *data)
-+static void pse_handle_events(struct pse_controller_dev *pcdev,
-+			      unsigned long *pi_notifs,
-+			      unsigned long *notifs_mask)
- {
--	struct pse_controller_dev *pcdev;
--	struct pse_irq_desc *desc;
--	struct pse_irq *h = data;
--	int ret, i;
-+	int i;
- 
--	desc = &h->desc;
--	pcdev = h->pcdev;
-+	lockdep_assert_held(&pcdev->lock);
- 
--	/* Clear notifs mask */
--	memset(h->notifs, 0, pcdev->nr_lines * sizeof(*h->notifs));
--	bitmap_zero(h->notifs_mask, pcdev->nr_lines);
--	mutex_lock(&pcdev->lock);
--	ret = desc->map_event(irq, pcdev, h->notifs, h->notifs_mask);
--	if (ret || bitmap_empty(h->notifs_mask, pcdev->nr_lines)) {
--		mutex_unlock(&pcdev->lock);
--		return IRQ_NONE;
--	}
--
--	for_each_set_bit(i, h->notifs_mask, pcdev->nr_lines) {
-+	for_each_set_bit(i, notifs_mask, pcdev->nr_lines) {
- 		unsigned long notifs, rnotifs;
- 		struct pse_ntf ntf = {};
-+		int ret;
- 
- 		/* Do nothing PI not described */
- 		if (!pcdev->pi[i].rdev)
- 			continue;
- 
--		notifs = h->notifs[i];
-+		notifs = pi_notifs[i];
- 		if (pse_pw_d_is_sw_pw_control(pcdev, pcdev->pi[i].pw_d)) {
- 			ret = pse_set_config_isr(pcdev, i, notifs);
- 			if (ret)
- 				notifs |= ETHTOOL_PSE_EVENT_SW_PW_CONTROL_ERROR;
- 		}
- 
--		dev_dbg(h->pcdev->dev,
-+		dev_dbg(pcdev->dev,
- 			"Sending PSE notification EVT 0x%lx\n", notifs);
- 
- 		ntf.notifs = notifs;
-@@ -1377,12 +1409,67 @@ static irqreturn_t pse_isr(int irq, void *data)
- 		regulator_notifier_call_chain(pcdev->pi[i].rdev, rnotifs,
- 					      NULL);
- 	}
-+}
-+
-+/**
-+ * pse_isr - IRQ handler for PSE
-+ * @irq: irq number
-+ * @data: pointer to user interrupt structure
-+ *
-+ * Return: irqreturn_t - status of IRQ
-+ */
-+static irqreturn_t pse_isr(int irq, void *data)
-+{
-+	struct pse_controller_dev *pcdev;
-+	struct pse_irq *h = data;
-+	int ret;
-+
-+	pcdev = h->pcdev;
-+
-+	/* Clear notifs mask */
-+	memset(h->notifs, 0, pcdev->nr_lines * sizeof(*h->notifs));
-+	bitmap_zero(h->notifs_mask, pcdev->nr_lines);
-+	mutex_lock(&pcdev->lock);
-+	ret = h->desc.map_event(irq, pcdev, h->notifs, h->notifs_mask);
-+	if (ret || bitmap_empty(h->notifs_mask, pcdev->nr_lines)) {
-+		mutex_unlock(&pcdev->lock);
-+		return IRQ_NONE;
-+	}
- 
-+	pse_handle_events(pcdev, h->notifs, h->notifs_mask);
- 	mutex_unlock(&pcdev->lock);
- 
- 	return IRQ_HANDLED;
- }
- 
-+static void pse_poll_worker(struct work_struct *work)
-+{
-+	struct pse_poll *poll = container_of(work, struct pse_poll,
-+					     work.work);
-+	struct pse_controller_dev *pcdev = poll->pcdev;
-+	int ret;
-+
-+	memset(poll->notifs, 0, pcdev->nr_lines * sizeof(*poll->notifs));
-+	bitmap_zero(poll->notifs_mask, pcdev->nr_lines);
-+	mutex_lock(&pcdev->lock);
-+	ret = poll->desc.map_event(0, pcdev, poll->notifs, poll->notifs_mask);
-+	/* Log only changes, not an error at every poll */
-+	if (!ret != !poll->err) {
-+		if (ret)
-+			dev_err(pcdev->dev, "Failed to poll events: %pe\n",
-+				ERR_PTR(ret));
-+		else
-+			dev_info(pcdev->dev, "Event polling works again\n");
-+		poll->err = ret;
-+	}
-+	if (!ret && !bitmap_empty(poll->notifs_mask, pcdev->nr_lines))
-+		pse_handle_events(pcdev, poll->notifs, poll->notifs_mask);
-+	mutex_unlock(&pcdev->lock);
-+
-+	queue_delayed_work(system_freezable_power_efficient_wq, &poll->work,
-+			   msecs_to_jiffies(PSE_POLL_INTERVAL_MS));
-+}
-+
- /**
-  * devm_pse_irq_helper - Register IRQ based PSE event notifier
-  * @pcdev: a pointer to the PSE
-@@ -1390,7 +1477,8 @@ static irqreturn_t pse_isr(int irq, void *data)
-  * @irq_flags: the flags to be passed to request_irq
-  * @d: PSE interrupt description
-  *
-- * Return: 0 on success and errno on failure
-+ * Return: 0 on success, -EBUSY if the controller already has an event
-+ * source, or another errno on failure
-  */
- int devm_pse_irq_helper(struct pse_controller_dev *pcdev, int irq,
- 			int irq_flags, const struct pse_irq_desc *d)
-@@ -1404,6 +1492,10 @@ int devm_pse_irq_helper(struct pse_controller_dev *pcdev, int irq,
- 	if (!d || !d->map_event || !d->name)
- 		return -EINVAL;
- 
-+	/* Only one event source per controller */
-+	if (WARN_ON(pcdev->poll || pcdev->irq))
-+		return -EBUSY;
-+
- 	h = devm_kzalloc_obj(dev, *h);
- 	if (!h)
- 		return -ENOMEM;
-@@ -1445,6 +1537,50 @@ int devm_pse_irq_helper(struct pse_controller_dev *pcdev, int irq,
- }
- EXPORT_SYMBOL_GPL(devm_pse_irq_helper);
- 
-+/**
-+ * devm_pse_poll_helper - Report PSE events by polling
-+ * @pcdev: a pointer to the PSE controller device
-+ * @d: PSE event description, the same as for devm_pse_irq_helper().
-+ *     d->name is not used.
-+ *
-+ * For PSE controllers without a usable IRQ. 500 ms after each poll, the
-+ * core calls d->map_event() again and handles the events like pse_isr()
-+ * does. Polling pauses during suspend.
-+ *
-+ * With the "disabled" budget strategy, the hardware keeps the power
-+ * control, see pse_pw_d_is_sw_pw_control().
-+ *
-+ * Call it after setting pcdev->dev and before
-+ * devm_pse_controller_register(), which starts the polling.
-+ *
-+ * Return: 0 on success, -EBUSY if the controller is already registered
-+ *	   or already has an event source, or another errno on failure
-+ */
-+int devm_pse_poll_helper(struct pse_controller_dev *pcdev,
-+			 const struct pse_irq_desc *d)
-+{
-+	struct pse_poll *poll;
-+
-+	if (!d || !d->map_event)
-+		return -EINVAL;
-+
-+	/* Call this once, and before registering, which sets pcdev->pi */
-+	if (WARN_ON(pcdev->pi || pcdev->poll || pcdev->irq))
-+		return -EBUSY;
-+
-+	poll = devm_kzalloc(pcdev->dev, sizeof(*poll), GFP_KERNEL);
-+	if (!poll)
-+		return -ENOMEM;
-+
-+	poll->pcdev = pcdev;
-+	poll->desc = *d;
-+	INIT_DELAYED_WORK(&poll->work, pse_poll_worker);
-+	pcdev->poll = poll;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(devm_pse_poll_helper);
-+
- /* PSE control section */
- 
- static void __pse_control_release(struct kref *kref)
-@@ -1914,8 +2050,8 @@ static int pse_pi_update_pw_budget(struct pse_controller_dev *pcdev, int id,
- 	 */
- 	mutex_lock(&pcdev->lock);
- 	/* Only a PI under software power control that is enabled and has a
--	 * PD detected gets a budget. Check this here, as pse_isr() changes
--	 * it under the same lock.
-+	 * PD detected gets a budget. Check this here, as the event handler
-+	 * changes it under the same lock.
- 	 */
- 	if (!pse_pw_d_is_sw_pw_control(pcdev, pi->pw_d) ||
- 	    !pi->admin_state_enabled || !pi->isr_pd_detected)
-diff --git a/include/linux/pse-pd/pse.h b/include/linux/pse-pd/pse.h
-index 17738ffcd224..bd4451ea7e6f 100644
---- a/include/linux/pse-pd/pse.h
-+++ b/include/linux/pse-pd/pse.h
-@@ -43,10 +43,15 @@ struct ethtool_c33_pse_pw_limit_range {
- };
- 
- /**
-- * struct pse_irq_desc - notification sender description for IRQ based events.
-+ * struct pse_irq_desc - notification sender description for IRQ or poll
-+ *			  based events.
-  *
-- * @name: the visible name for the IRQ
-+ * @name: the visible name for the IRQ, not used for polling
-  * @map_event: driver callback to map IRQ status into PSE devices with events.
-+ *	       When polling, irq is 0, and the callback must report only
-+ *	       the events since the last call, not the current state.
-+ *	       On error the core drops the events of this call, so a driver
-+ *	       that can should keep them and report them in the next call.
-  */
- struct pse_irq_desc {
- 	const char *name;
-@@ -186,8 +191,8 @@ struct ethtool_pse_control_status {
-  * @pi_get_prio: Get the PSE PI priority.
-  * @pi_set_prio: Configure the PSE PI priority.
-  * @pi_get_pw_req: Get the power requested by a PD before enabling the PSE PI.
-- *		   This is only relevant when an interrupt is registered using
-- *		   devm_pse_irq_helper helper.
-+ *		   This is only relevant when events are reported by
-+ *		   devm_pse_irq_helper() or devm_pse_poll_helper().
-  */
- struct pse_controller_ops {
- 	int (*setup_pi_matrix)(struct pse_controller_dev *pcdev);
-@@ -218,6 +223,7 @@ struct module;
- struct device_node;
- struct of_phandle_args;
- struct pse_control;
-+struct pse_poll;
- struct ethtool_pse_control_status;
- 
- /* PSE PI pairset pinout can either be Alternative A or Alternative B */
-@@ -249,7 +255,7 @@ struct pse_pi_pairset {
-  * @pw_d: Power domain of the PSE PI
-  * @pw_d_node: entry in the list of PIs that use @pw_d
-  * @prio: Priority of the PSE PI. Used in static budget evaluation strategy
-- * @isr_pd_detected: PSE PI detection status managed by the interruption
-+ * @isr_pd_detected: PSE PI detection status managed by the event
-  *		     handler. This variable is relevant when the power enabled
-  *		     management is managed in software like the static
-  *		     budget evaluation strategy.
-@@ -294,6 +300,7 @@ struct pse_ntf {
-  * @pi: table of PSE PIs described in this controller device
-  * @no_of_pse_pi: flag set if the pse_pis devicetree node is not used
-  * @irq: PSE interrupt
-+ * @poll: poll state, set by devm_pse_poll_helper(), only used by the core
-  * @pis_prio_max: Maximum value allowed for the PSE PIs priority
-  * @supp_budget_eval_strategies: budget evaluation strategies supported
-  *				 by the PSE
-@@ -316,6 +323,7 @@ struct pse_controller_dev {
- 	struct pse_pi *pi;
- 	bool no_of_pse_pi;
- 	int irq;
-+	struct pse_poll *poll;
- 	unsigned int pis_prio_max;
- 	u32 supp_budget_eval_strategies;
- 	struct work_struct ntf_work;
-@@ -350,6 +358,8 @@ int devm_pse_controller_register(struct device *dev,
- 				 struct pse_controller_dev *pcdev);
- int devm_pse_irq_helper(struct pse_controller_dev *pcdev, int irq,
- 			int irq_flags, const struct pse_irq_desc *d);
-+int devm_pse_poll_helper(struct pse_controller_dev *pcdev,
-+			 const struct pse_irq_desc *d);
- 
- struct pse_control *of_pse_control_get(struct device_node *node,
- 				       struct phy_device *phydev);
+Apologies to Ming for leaving that point unanswered on-list.
+
+Unlike generic schedule_work() callers, blk-mq has two specific properties
+here:
+
+    1.  So kblockd_workqueue has to remain WQ_PERCPU for normal multi-queue
+        dispatch (commit 28747fcd2211 ("block: remove WQ_POWER_EFFICIENT
+        from kblockd")). So, it cannot simply move to an unbound workqueue
+        the way most schedule_work() users can, and changing WQ_PERCPU
+        globally would break callers that genuinely require local-CPU
+        execution. As Frederic noted on v4, opt-in workqueue support
+        (WQ_PREFER_PERCPU) is still separate and not backportable to stable
+        trees.
+
+    2.  Commit a46c27026da1 cleared isolated CPUs from hctx->cpumask.
+        Since blk_mq_run_hw_queue() checks:
+
+           if (async || !cpumask_test_cpu(raw_smp_processor_id(), hctx->cpumask))
+
+        Even synchronous submissions (i.e. async == false) from an isolated
+        CPU are now redirected into blk_mq_delay_run_hw_queue(hctx, 0)
+        instead of dispatching inline in the submitting task's context.
+        When blk_mq_hctx_next_cpu() then returns WORK_CPU_UNBOUND,
+        zero-delay queueing on per-CPU kblockd_workqueue lands right back
+        on the local isolated CPU as a SCHED_NORMAL kworker, which a
+        SCHED_FIFO workload can starve.
+
+I will update the commit message to explain this directly instead of
+framing it as defeating a46c27026da1's intent.
+
+> It matters for the Fixes: and stable tags as well. The
+> nr_hw_queues == 1 case returned WORK_CPU_UNBOUND long before
+> a46c27026da1, so for single queue devices this is a change in
+> behaviour for IO submitted from an isolated CPU rather than a fix
+> for that commit.
+
+While the nr_hw_queues == 1 branch itself predates a46c27026da1,
+blk_mq_map_swqueue() strips isolated CPUs from hctx->cpumask for
+single-queue devices too. So, a46c27026da1 likewise redirected synchronous
+blk_mq_run_hw_queue(hctx, false) calls from isolated CPUs into zero-delay
+WORK_CPU_UNBOUND dispatch on the local kworker. Offloading explicitly async
+single-queue dispatches from isolated CPUs to a housekeeping CPU aligns
+with a46c27026da1 and leaves housekeeping CPUs and non-isolation configs
+unchanged. With that clarified in the commit log, keeping "Fixes:
+a46c27026da1" and "Cc: stable" makes sense to me, though I am fine dropping
+"Cc: stable" if you prefer.
+
+> The isolated cpuset partition case is only covered for queues that
+> were mapped after the partition was made. hctx->cpumask has the
+> isolated CPUs removed in blk_mq_map_swqueue() only, and nothing
+> remaps the queues when the HK_TYPE_DOMAIN mask changes. For a queue
+> that was mapped before, blk_mq_hctx_empty_cpumask() is false, so
+> blk_mq_hctx_next_cpu() never gets to the new helper and returns the
+> isolated CPU from hctx->cpumask.
+
+Understood. That matches the existing "FIXME:" in blk_mq_map_swqueue() for
+propagating dynamic cpuset isolation changes to hctx->cpumask. I will
+narrow the commit message to state that isolated cpuset partitions are
+covered for queues mapped after the partition is created (and for
+single-queue devices), leaving dynamic hctx->cpumask remapping to a
+separate change.
+
+> Two smaller things. This picks a new CPU on every call, where the
+> regular path stays on one CPU for BLK_MQ_CPU_WORK_BATCH runs, so
+> hctx->run_work moves between all housekeeping CPUs under load (it
+> was spread over CPUs 0-3 in the test above).
+
+So blk_mq_hctx_empty_cpumask() relies on hctx->next_cpu >= nr_cpu_ids to
+indicate an empty cpumask, so we cannot store a housekeeping CPU in
+hctx->next_cpu without changing that check or adding state to
+blk_mq_hw_ctx, and nr_hw_queues == 1 did not batch on next_cpu_batch
+previously either. Per-call round-robin matches wq_select_unbound_cpu() for
+unbound work queued from isolated CPUs, __queue_work() still pins active
+work to last_pool for non-reentrancy, and re-queues from the housekeeping
+worker itself stay local via WORK_CPU_UNBOUND.
+
+> And q->requeue_work is still queued with WORK_CPU_UNBOUND by
+> blk_mq_kick_requeue_list() and blk_mq_delay_kick_requeue_list(), so a
+> requeue from an isolated CPU runs the kblockd worker there like before. I
+> did not test that one.
+
+Agreed. Since q->requeue_work was untouched by a46c27026da1, I would prefer
+to keep this fix minimal for backporting and address q->requeue_work in a
+small follow-up patch or leave it for WQ_PREFER_PERCPU, if you would like.
+
+Kind regards,
 -- 
-2.43.0
-
+Aaron Tomlin
