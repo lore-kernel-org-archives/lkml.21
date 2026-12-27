@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798415482;
-	b=k57BxASkdpXwijFTv7d1I5G7UMzZGt0Yl6+CYsgyOZ0xHciAkNiGJdUDv87bbn4fpN9X
-	 Ux59Xj6rhfxAL/1jqVuyPV11tXJaTpgAjA9C8npvLEC09u7AGHNcOSVKrxRymjkXJi52e
-	 kIfwno0nfA+wsuwKKB8zgAc0mza6SOhclJGpYaE3sg/k2Ujr+AX16IpfrOVQPdtXJHNx9
-	 VRpRBcPy1udaW5jpWM2j/jBa2L4OKvayI3gPnmFwCsqHcVl9NAI3rFt8+UPJRIWaua8y5
-	 7icv3qb7jRypj5/ywvUGay3P/LAgHHX5BzTzQw9Qd1zIGMdiDfyfPhYxevIJkGzlvYg==
+	t=1798415481;
+	b=c16vw/yPRrcuGykFuUb0IKUzOj6HdpUBR/OmVG+BEIhNmaNVsbJ5oPxS9YCdN2ksBm5L
+	 JSaUMEnSgdGPWvzGJOdsY5lpLFcOE8Swx8G2xonT07ZW7/OW5XUirlpesgLo0gxTzl4cS
+	 V+BHsJgBou5vQ4C+2RMKxjO0PHljDgnrBbqe2c8M9+uLObOH6WWn5XHn5XHhsfhQW78qS
+	 DBO88As1q1G/jZL6KiSpIMiWn8/JPHBnjTzwzCQyjtXLEUGsikcdN85l2mzpMrYLwPV2H
+	 rcypuQpWTXGfGqHPWooun/+Mc8niiBK48AHGu27vGOl1xKiiWJepPZgCtcLNL13loRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798415482;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=6TDlYbQTnfLeGwQ1xMyDwaVeD8SKuA3khcJ5zXyK4gc=;
-	b=3jDVUo2qwPK98cTc3V4fidrpPngojMQPyXxdLcQpm/Tt62ltSb9XXW4kN9yVfaeJD7SN
-	 djQWS3eCiRPOCo8Nztq/nqvpKbRoYApwdnO+Anjp3oofGKwfT+1cjjQmXyGHNdiwWsGPA
-	 l3U3kTtOaTRJnMceELHAbHRQ3ImLsdQjoQjZNLsxBQ6LsWv1tupuu61GTIx/JYyTz1yIY
-	 aKF4OXFL9gSRIUU0H7bHJY2AT2dd6Ze9GQ6F8jn6RfOxUCluOsRQCUOITN7SFfjpcHNtG
-	 iRs4JivEsVLCGnj1KY59D/fjf2asIW3hmu36dR0yAdz3YINIdSWb0Gv3Km7WQWzHFsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798415481;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=7EWAFwmcMddBOjMcSfgo8LI3a65SoU8Rj76n4zKGbp0=;
+	b=u+e2d2EKDzegiSP7Qo5KH81TE0j5h4KdaKwULaRROPZ1NSaM/ya31x1Hck8GqKvfLpKu
+	 QQ76cvhKi/Q0FsiQ09520teLM2oQIOY2vKFg9VrTFEMwChkVcLyMpVeGYE7vfIheTKV3g
+	 rKO40guSJ8GeAyf9tHe6pN3Ro57zrBKNR/1eSpbnXMtGRn5h7RIC2ysindU+K+wQRlP12
+	 7g2pxIUvUCzkXRk19PcZauu6CSt86I5dtIbDbFsauO0EOd2wun8BHE0FfWg2dLw4BsBey
+	 LgWg7hlQF7E2zUZH3KN5y5+TFpkxKvpQNzsstQZ8XKqdK3A4QRhFV7KRJ/u4b0wWBmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=rendec.net;
 	spf=pass smtp.mailfrom=rendec.net;
-	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=0NqiYMUh;
+	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=wz+C7YWI;
 	arc=none smtp.remote-ip=80.86.107.70
 Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8844C606A332
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8844C606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21CF606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:51:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E21CF606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=0NqiYMUh
+	dkim=pass (2048-bit key, unprotected) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=wz+C7YWI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1798415473;
-	bh=lAyelsYPTh2A3x24QOHUrAG+L1R/phkvSOsqmsrTI1s=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=0NqiYMUhYRfbkWmkmHYLsue60juksI74QLDjfZGI5ApXLFkfPepd6S/g5niqgPF25
-	 mlbkkvXIbSZLppCy+QyJqlnqMn97mpo8nl5VBiy+kmyRWW3F86C3D5bCqEzEpgvULe
-	 KlJpN/vOiibsCBRrNK3PiXuuATnB1UHMdLpXLVDImlW/5VV1337/V5RVUtaLxeAfwk
-	 stqDcbwGBtRdpYuWbfgSjanYX338ADwpC2faxWcteE6yp5e8G6Noi2IMebTG40V1QE
-	 63uX1Ivxyj0VD/cf7kjYQWmilN0B4HyelQLge4dMvCjvPV9UbBFqyF69s9p9mr9WFt
-	 uE9SXaF5sOadg==
+	s=default; t=1798415472;
+	bh=QVvWKy5dxperUOb39twgFuUNEeUwiUSJN9Ef3r3NTE4=;
+	h=From:Subject:Date:To:Cc:From;
+	b=wz+C7YWInkOM3dq0CwRXR6DfB4ahdp/H/KufI7bT9BxoSjP4WiIygXDOAbXtrKfzh
+	 44eqcifeSOMAik+nHM/k94lU+g9wp0hKOynWKuGTeVeHS7L6dMCiLdLyL4XyaWgmcH
+	 +nGeo1a9PoCpsD9+tsASuj2JEmmkbhgORyAALJ56i0WLtBMVvB56bbv2WSxc3Zrsgm
+	 gJPJec39PDf9un5iyuamkScdKZtv5zM4Kb41ocGjM7/C4IkiEnf5zesw1D6sWFDQsX
+	 KH4B0+DWeZn6Hg47nk1xrT41MBMQbP30ik1RMm1lf1BucxxCMdeh9prrFhdPIoyZpt
+	 LEIbr74POEPFA==
 Received: from dog.kanata.rendec.net (unknown [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id 568DB1C041A;
-	Mon, 28 Dec 2026 01:51:13 +0200 (EET)
+	by mail.mindbit.ro (Postfix) with ESMTPSA id B5CEF1C0117;
+	Mon, 28 Dec 2026 01:51:11 +0200 (EET)
 From: Radu Rendec <radu@rendec.net>
-Date: Sun, 27 Dec 2026 18:50:16 -0500
-Subject: [PATCH RFC 2/2] irqdomain: Add an owner to struct irq_domain
+Subject: [PATCH RFC 0/2] irqdomain: Track domain ownership and parent
+ domain lifecycle
+Date: Sun, 27 Dec 2026 18:50:14 -0500
+Message-Id: <20261227-b4-irqdomain-lifecycle-v1-0-eeea1f048e31@rendec.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,210 +62,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-b4-irqdomain-lifecycle-v1-2-eeea1f048e31@rendec.net>
-References: <20261227-b4-irqdomain-lifecycle-v1-0-eeea1f048e31@rendec.net>
-In-Reply-To: <20261227-b4-irqdomain-lifecycle-v1-0-eeea1f048e31@rendec.net>
+X-B4-Tracking: v=1; b=H4sIADakMWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyNz3SQT3cyiwpT83MTMPN2czLTU5MrknFRdA7MUY6MUAwNDSxMzJaD
+ mgqLUtMwKsMHRSkFuzkqxtbUAQAX73W0AAAA=
+X-Change-ID: 20261227-b4-irqdomain-lifecycle-06d32d001946
 To: Thomas Gleixner <tglx@kernel.org>
 Cc: linux-kernel@vger.kernel.org, Radu Rendec <radu@rendec.net>
 X-Mailer: b4 0.14.2
 
-Track the kernel module that owns each irqdomain by adding an owner
-field to struct irq_domain. The field is populated through a similar
-field added to struct irq_domain_info.
+This is a first step in handling the lifecycle of hierarchical interrupt
+domains. It is a framework to prevent the kernel module that implements
+the parent domain from being removed while child domains are present. It
+follows the guidelines in [1] and aims to solve #1 described there.
 
-The existing irq_domain_create_* helpers are modified to automatically
-assign THIS_MODULE to the new field. When irq_domain_instantiate() is
-called directly, the caller is responsible for populating the field.
+To be clear, this is just the framework, and nothing is fixed *yet*.
+That's why I'm sending it as a RFC. I want to be sure I'm on the right
+track before I go on and make changes to existing drivers. Assuming the
+feedback is positive, my plan is to include additional patches in the
+series that change the existing drivers to use the framework. More on
+that below.
 
-Additionally, for hierarchical domains, the parent domain's module is
-pinned automatically when the child domain is instantiated, and the pin
-is released automatically when the child domain is removed - assuming
-the parent domain's owner has been set.
+The suggestion in [1] is pretty straightforward: add an "owner" field
+to struct irq_domain to track the owning kernel module, then change the
+core irqdomain code to take a reference on the parent domain's owner
+when the child domain is instantiated and release it when the child
+domain is removed.
 
-For existing code that uses one of the irq_domain_create_* helpers, the
-parent module pinning works transparently without requiring changes.
-However, for this to be race free, the pointer to the parent domain must
-be obtained through one of the new helpers that also pin the parent's
-struct irq_domain before they return a pointer to it. Otherwise, the
-parent domain may go away after the pointer is obtained and before the
-child is instantiated.
+But there are some synchronization subtleties that make this a bit more
+complicated than it sounds. Child domains are typically created in two
+steps: first, a pointer to the parent domain is obtained by searching
+the global domain list; second, the child domain is instantiated,
+passing the pointer to the parent domain that was obtained previously.
+* There's nothing that prevents the parent struct irq_domain from going
+  away between those two steps, and if it does, the pointer to the
+  parent domain is a dangling pointer by the time it's used to
+  instantiate the child; the "owner" field inside is useless. Patch 1
+  aims to solve this by adding a refcount to struct irq_domain, to
+  protect the structure itself.
+* Even with that problem solved, the parent's module can still go away
+  between the two steps; the pointer to the parent struct irq_domain is
+  no longer a dangling pointer, but the owner field inside it is. This
+  is addressed in Patch 2, which also adds the owner field itself. It
+  piggybacks on the existing mutex that protects the global domain list
+  and the strict ordering enforced in irq_domain_remove(): the parent
+  domain is removed from the list before the module goes away, so if the
+  domain is still on the list, it means the module is still alive. When
+  the child is instantiated, the list is checked first to make sure the
+  owner field is still valid.
+
+The patches were written with the intention to *not* break the existing
+drivers. That's why patch 1 adds a new set of helper functions that look
+up a domain (based on fw/of). These helpers take a reference on the
+struct irq_domain, and that reference must be explicitly dropped. To use
+the newly added framework, existing drivers will have to be modified to
+use the new lookup helpers and drop the reference.
+
+[1] https://lore.kernel.org/all/87cxrck73a.ffs@fw13/
 
 Signed-off-by: Radu Rendec <radu@rendec.net>
 ---
- include/linux/irqdomain.h |  8 ++++++++
- kernel/irq/irqdomain.c    | 46 ++++++++++++++++++++++++++++++++++++++++++++--
- 2 files changed, 52 insertions(+), 2 deletions(-)
+Radu Rendec (2):
+      irqdomain: Add a refcount to struct irq_domain
+      irqdomain: Add an owner to struct irq_domain
 
-diff --git a/include/linux/irqdomain.h b/include/linux/irqdomain.h
-index 8575922b95ba6ea603c24a4297a408f619611733..427f99a66eb6be81ec886d543df2875a3bd74c8e 100644
---- a/include/linux/irqdomain.h
-+++ b/include/linux/irqdomain.h
-@@ -144,6 +144,7 @@ struct irq_domain_chip_generic;
-  *		structure from being freed.
-  *
-  * Optional elements:
-+ * @owner:	The kernel module that owns the interrupt domain.
-  * @fwnode:	Pointer to firmware node associated with the irq_domain. Pretty easy
-  *		to swap it for the of_node via the irq_domain_get_of_node accessor
-  * @bus_token:	@fwnode's device_node might be used for several irq domains. But
-@@ -180,6 +181,7 @@ struct irq_domain {
- 	refcount_t			refcount;
- 
- 	/* Optional data */
-+	struct module			*owner;
- 	struct fwnode_handle		*fwnode;
- 	enum irq_domain_bus_token	bus_token;
- 	struct irq_domain_chip_generic	*gc;
-@@ -330,6 +332,7 @@ struct irq_domain_chip_generic_info;
-  * @ops:		Domain operation callbacks
-  * @host_data:		Controller private data pointer
-  * @dev:		Device which creates the domain
-+ * @owner:		The kernel module that owns the interrupt domain
-  * @dgc_info:		Geneneric chip information structure pointer used to
-  *			create generic chips for the domain if not NULL.
-  * @init:		Function called when the domain is created.
-@@ -350,6 +353,7 @@ struct irq_domain_info {
- 	const struct irq_domain_ops		*ops;
- 	void					*host_data;
- 	struct device				*dev;
-+	struct module				*owner;
- #ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
- 	/**
- 	 * @parent: Pointer to the parent irq domain used in a hierarchy domain
-@@ -466,6 +470,7 @@ static inline struct irq_domain *irq_domain_create_nomap(struct fwnode_handle *f
- 		.direct_max	= max_irq,
- 		.ops		= ops,
- 		.host_data	= host_data,
-+		.owner		= THIS_MODULE,
- 	};
- 	struct irq_domain *d = irq_domain_instantiate(&info);
- 
-@@ -495,6 +500,7 @@ static inline struct irq_domain *irq_domain_create_linear(struct fwnode_handle *
- 		.hwirq_max	= size,
- 		.ops		= ops,
- 		.host_data	= host_data,
-+		.owner		= THIS_MODULE,
- 	};
- 	struct irq_domain *d = irq_domain_instantiate(&info);
- 
-@@ -510,6 +516,7 @@ static inline struct irq_domain *irq_domain_create_tree(struct fwnode_handle *fw
- 		.hwirq_max	= ~0,
- 		.ops		= ops,
- 		.host_data	= host_data,
-+		.owner		= THIS_MODULE,
- 	};
- 	struct irq_domain *d = irq_domain_instantiate(&info);
- 
-@@ -643,6 +650,7 @@ static inline struct irq_domain *irq_domain_create_hierarchy(struct irq_domain *
- 		.host_data	= host_data,
- 		.domain_flags	= flags,
- 		.parent		= parent,
-+		.owner		= THIS_MODULE,
- 	};
- 	struct irq_domain *d = irq_domain_instantiate(&info);
- 
-diff --git a/kernel/irq/irqdomain.c b/kernel/irq/irqdomain.c
-index 85afc2f3167cd1091f5ca10dfc7b2eecb77f9a5e..c2b7dd71e368b88281f1a9927afe9e4b76ac1cd3 100644
---- a/kernel/irq/irqdomain.c
-+++ b/kernel/irq/irqdomain.c
-@@ -11,6 +11,7 @@
- #include <linux/irqdomain.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/cleanup.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
- #include <linux/of_irq.h>
-@@ -327,11 +328,39 @@ static void irq_domain_instantiate_descs(const struct irq_domain_info *info)
- 	}
- }
- 
-+#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
-+static bool domain_module_get(struct irq_domain *domain)
-+{
-+	struct irq_domain *entry;
-+
-+	if (!domain->owner)
-+		return true;
-+
-+	/*
-+	 * The irq_domain structure is protected by its own refcount (assuming
-+	 * the pointer was obtained by one of the newer helpers that increment
-+	 * it); but the backing module could have gone away since the pointer
-+	 * was obtained. Check if the domain is still on the global domain list.
-+	 * That indicates the module is still there, because irq_domain_remove()
-+	 * removes it *before* the module goes away. Try to pin the module while
-+	 * still holding the mutex to avoid a race where irq_domain_remove()
-+	 * goes through and the backing module goes away before domain->owner is
-+	 * dereferenced below via try_module_get().
-+	 */
-+	guard(mutex)(&irq_domain_mutex);
-+	list_for_each_entry(entry, &irq_domain_list, link)
-+		if (entry == domain)
-+			return try_module_get(domain->owner);
-+
-+	return false;
-+}
-+#endif
-+
- static struct irq_domain *__irq_domain_instantiate(const struct irq_domain_info *info,
- 						   bool cond_alloc_descs, bool force_associate)
- {
- 	struct irq_domain *domain;
--	int err;
-+	int err = -ENOENT;
- 
- 	domain = __irq_domain_create(info);
- 	if (IS_ERR(domain))
-@@ -340,18 +369,21 @@ static struct irq_domain *__irq_domain_instantiate(const struct irq_domain_info
- 	domain->flags |= info->domain_flags;
- 	domain->exit = info->exit;
- 	domain->dev = info->dev;
-+	domain->owner = info->owner;
- 
- #ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
- 	if (info->parent) {
- 		domain->root = info->parent->root;
- 		domain->parent = info->parent;
-+		if (!domain_module_get(domain->parent))
-+			goto err_domain_free;
- 	}
- #endif
- 
- 	if (info->dgc_info) {
- 		err = irq_domain_alloc_generic_chips(domain, info->dgc_info);
- 		if (err)
--			goto err_domain_free;
-+			goto err_domain_drop_parent_ref;
- 		domain->flags |= IRQ_DOMAIN_FLAG_DESTROY_GC;
- 	}
- 
-@@ -381,7 +413,12 @@ static struct irq_domain *__irq_domain_instantiate(const struct irq_domain_info
- err_domain_gc_remove:
- 	if (info->dgc_info)
- 		irq_domain_remove_generic_chips(domain);
-+err_domain_drop_parent_ref:
-+#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
-+	if (domain->parent && domain->parent->owner)
-+		module_put(domain->parent->owner);
- err_domain_free:
-+#endif
- 	irq_domain_put(domain);
- 	return ERR_PTR(err);
- }
-@@ -429,6 +466,11 @@ void irq_domain_remove(struct irq_domain *domain)
- 	if (domain->flags & IRQ_DOMAIN_FLAG_DESTROY_GC)
- 		irq_domain_remove_generic_chips(domain);
- 
-+#ifdef CONFIG_IRQ_DOMAIN_HIERARCHY
-+	if (domain->parent && domain->parent->owner)
-+		module_put(domain->parent->owner);
-+#endif
-+
- 	pr_debug("Removed domain %s\n", domain->name);
- 	irq_domain_put(domain);
- }
+ include/linux/irqdomain.h | 56 ++++++++++++++++++++++++++++++++++++++--
+ kernel/irq/irqdomain.c    | 66 ++++++++++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 113 insertions(+), 9 deletions(-)
+---
+base-commit: b4e90b589365b3c14d623a839b5fbece80cbe843
+change-id: 20261227-b4-irqdomain-lifecycle-06d32d001946
 
+Best regards,
 -- 
-2.47.3
+Radu Rendec <radu@rendec.net>
 
