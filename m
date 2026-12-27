@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798374315;
-	b=dq3/u2jmkZhTVk9Wgnsz5e8j9wNbL79wM4PaXUxNVeATGtXnakLbCLdNaPNFCqnIEpZM
-	 aHluOsJHWk9AwTmNCkH1csLY0McstYjVuBwIxOAuQGcMPodimPg6ny7Ke4IQyl45Yu50H
-	 ErwjSkrEIHeNmCI4Ds+RiqrTTlofztsW8SKYee+EocAsrOdnpIvIvo1scYno90733nvun
-	 ujKm5POXhqDtWic45TKswOkcxZYLnirBd6JHW9xTFTokdcfy7gemNUO5Yi6NcILPgONsH
-	 m+hJm7+zhZkOguhdsYVXdaEVq2UvEbhNmTOfPwxxOYshDga0R4TW93anBSTdCVA2SGw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798374315;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8fQHBV/TZL2Emz89jqgZOZ5j8J9HR7UOeF66ErpoVvc=;
-	b=vziznBv90LV6vVIPSjVYfraq1AlOWukwMRBpnhmTt5b1spyg3A5d8cT1iEWKFAUP1AIC
-	 zHiGYuZCEouf70QQtJxUJ4uEo5zBZCf2l3XqxxNCOw1LdzQwDh2THww6HcZiKDvP3+Qtj
-	 pO/yL7R8jms4tNuxovVEjT4sbX7eNeCYYd6B57dh64YmaIbUIx3joZqBTVGIh7+6HBMsG
-	 7Zhny7xso0bNfnU4eHbea+hWhyUvEr7Mlo6RRJSujK/bL6vAR3CCA5tPEgX3zC+Lnd4Ik
-	 iiNYiHy6A6YbwMnAVHXvn/7nxhh/07DPtI52zZkZOL0Vmo9L2uzJT0xjIJjZfNlO5sA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF90X2u0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798374420;
+	b=OjV8cBxlP2V6AWnAjlROJTlXBJdmbz/cyGHVA1uYtR1w7WgEG6/S+EQrkzMhJ6NJm6S4
+	 DAWORDBUYvcTHasnN5UezU7Xa6WL5NvTim8ZEZ+aUbbugmX1rWx5hGA6dpKLsFYtRUOAb
+	 1AgQ+rgP4TfMoitSn2R5Ofi8Ua1K67AjIuQka2Fx2OG5JfxFd4KjFrmc9g8vqX8RV5nxY
+	 2q/g6cFe39diz+3idN94p+MlvdipJrTfBHnAg2omOc9mWKdJGnnCXm1Si4jfflXFW6mMJ
+	 goaxOJ3OdCWnyoGWxgbsJhfEk7UvfbTsIDgP2uHKGHsQHM1ZJ+rPbMU6q8CXfzjoEaA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798374420;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=neiVC70heSl3EQm16ys4NUoKvbEkmUlXuJB0/cBXJvY=;
+	b=Ud0UncYtEiP4rQ2QKaXl9UFsGbZv44KZAQM/l0lKIv3JUiux0q78ce/tzFL1OHsc/nV7
+	 zOMuhD6Py9kJaQvR6VPxbk1BIf/3DPeREhWNyL0fG32XIN0Uhde/px4VtbDsZp/wKAltZ
+	 s3qdBtD28RvboQ5692fwwCGmUihJlntTj/zYb/MbmRQDjeUNxcuS5wUnTlK7NOY+FKBLz
+	 b/yTG8AFikhy9D0GNwHEI1MjS52tfCvqPZoeLxWbQakmgjPpeqA8q+yNAwTyQ9FfJlkdb
+	 gkHJY1LF+WQaCabc8my9hSBJSPTsSE/X5LnixhK0zXPoqDvgedSSbF6Aa74V2ZoTRfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=QuJgsq8F;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F449606A31A;
-	Sun, 27 Dec 2026 12:25:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991E5606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:26:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 991E5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF90X2u0
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798374315;
-	b=QJpSzU24P6yAQzmzRvWV/XV+bd/9/Hwbi4+ICW+uKph5/dxXBB1DguGzF/7pW15B9eRO
-	 MqQb7+1Xi975aJ5wfyaSuZivlHfkoCp7ZPSfBQJfkC9Ju9pP925ugd+yU5gUogdP5fesl
-	 SvbTBrmI92/b+/lBvKvzaimCDvStrYqc0cSd5w0BSXqETrTZGtuIYPSM2dTPMUOwOWOzf
-	 +Tp6aFcY8B+vp9r1QkHtX9ifWaI7qRZTAfGMTajlg2U/izLbLOKW9Ar5v5y03wAD/1t2x
-	 qTpEZC0UK82LzW81S1KDKEoHtQvj1uew+Jo5LkphhBrBg147rmFTkrNjD4O2EnPOkwg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798374315;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8fQHBV/TZL2Emz89jqgZOZ5j8J9HR7UOeF66ErpoVvc=;
-	b=Qy5CUXIjsqrjCvSj/4CHv32XjYawF5IPygTy9EYSJffUbOmqW/o0StC1ia5uJoi3PpLC
-	 CBM2+TZ1pAhVmyDyxhXOcAU6PXtlFk9AqF0MM2Fui7AKjakcN2F2ZXGvyku+ljdQ8XhXP
-	 n6vPx392ywy8o2C2QoMEguMhDKOXPR4ScU+jC2QFFdKEViT30p3f2+c6xxZRvSmtrq65u
-	 b/Vo/MDUMl9zhAh20n8HExh44/tFx7BprfwjBercNXKxo79kr2BUpNX+ONlpln401umq+
-	 9uI9Q2P3OvmD73wKzx6GTkjwA1cC5tSE0iRQfSSmRzo567EfQq/7uPttLiGXRdkpYZw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7FEFE1F000D9;
-	Sun, 27 Dec 2026 12:25:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798374315;
-	bh=8fQHBV/TZL2Emz89jqgZOZ5j8J9HR7UOeF66ErpoVvc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=oF90X2u08Jkvrb2zKoMtpuL/vPvvbHeQP2g5FHlPSYkv3uRMPn1QEPJDkI4mFHy+7
-	 6j+i92t6BZwdDz6xDebyRWSqZWui2qYfa7EP/TtuyAnCSSKyb0AUsBdVXHbUaO6/PD
-	 y8a+NVKO9z0/O+a0Qwpkq74kBwvBHpTx+sfQAZoPKD3U/dynTLBG0ihxZw35xe8LF1
-	 7EkdMr4uBgMZ8ZUBlgqqvzus51Pf5U/F4tcCK10gCnJnqF3nK9KBCljgYp6DSN6HvV
-	 ESfGHKyRgoIwbdKr4L2+90GfAHyJha0hTs/f/Qze1OksX3Lcd3xvLderAaCyndqr4r
-	 RxLyGu0dnxMug==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0C46D5807E;
-	Sun, 27 Dec 2026 12:25:14 +0000 (UTC)
-From: Suchen Zhang via B4 Relay <devnull+suz62063.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 12:22:41 +0000
-Subject: [PATCH v3] selftests/exec: report binfmt_script failures via exit
- status
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=QuJgsq8F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=neiVC70heSl3EQm16ys4NUoKvbEkmUlXuJB0/cBXJvY=;
+  b=QuJgsq8FF81ILoUmt6Ik/9QWJHmHo5F3neNFnQUsaFzanb30FB74t4A7
+   2G0gAEfXjijoYFKfVdGlZumUY15KGizP7gWxH5wf4/qrXQDpVGkB5ag4B
+   Y3KuQzMO6y6ytEOYLri8kBbE2seJAB5pa+1kiBnJqNbr1T1E6efLkkZzs
+   M=;
+X-CSE-ConnectionGUID: DfyVT0DASNapfVdP6HQ8Vg==
+X-CSE-MsgGUID: Gk0R/s7jQOGNkw9f+LKvhQ==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,129,1794870000"; 
+   d="scan'208";a="166575602"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 13:26:56 +0100
+Date: Sun, 27 Dec 2026 13:26:55 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Antonio Quartulli <antonio@openvpn.net>
+cc: linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: drivers/net/ovpn/peer.c:896:1-20: __ovpn_peer_hash_transp_addr()
+ asserts &peer->lock is held but lacks __must_hold(&peer->lock) or
+ __must_hold_shared(&peer->lock) (fwd)
+Message-ID: <789b5fdd-44df-de4e-7fe7-75c290f163d3@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,92 +64,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-binfmt-script-v3-1-2e07f5234586@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABADMWsC/x3MPQ6DMAxA4asgz7VEw08lrlJ1cBIHPDQgG6FKE
- XdvYPyG9woYq7DB1BRQPsRkzRXdo4GwUJ4ZJVaDa934dG5ELzl9d7Sgsu04pEi9jx2FVwu12ZS
- T/O7f+1PtyRi9Ug7LdbkI5/kHSKGwiHYAAAA=
-X-Change-ID: 20261226-binfmt-script-5fda4bd3ac70
-To: Kees Cook <kees@kernel.org>
-Cc: linux-kselftest@vger.kernel.org, Shuah Khan <shuah@kernel.org>, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798374160; l=2718;
- i=suz62063@gmail.com; s=binfmt202612; h=from:subject:message-id;
- bh=sZKYN/Qrfgk55baB/R2K9EB78fdLObHM3ENOnD/BIHc=;
- b=LRMGYnavkX27H5CX3pT2eVy0c52nzRZmiVGp/6Dr7GdbdLYtdw6hlGXOOtZGVRI3nS9BB8bXr
- 3txsLMLZjo5BOis08YZUbVlu437FOPIQPQJtxfPRyotvibWPgNESFFc
-X-Developer-Key: i=suz62063@gmail.com; a=ed25519;
- pk=ojdwYkZb/Z38pvHVQNMNOqrNwRS6tTkUt4G+TsKT8cM=
-X-Endpoint-Received: by B4 Relay for suz62063@gmail.com/binfmt202612 with
- auth_id=2007
-X-Original-From: Suchen Zhang <suz62063@gmail.com>
-Reply-To: suz62063@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=US-ASCII
 
-From: Suchen Zhang <suz62063@gmail.com>
+__must_held will enable caller checking by clang.
 
-binfmt_script.py prints a TAP plan, per-case results and a "# Totals"
-line, but it always exits with status 0. The kselftest runner decides
-pass or fail from the exit status, so a failing case is reported as
-"ok" for the whole binfmt_script.py test.
+julia
 
-The failure counter is also assigned rather than incremented, so the
-"# Totals" line reports at most one failure no matter how many cases
-fail.
+---------- Forwarded message ----------
+Date: Sun, 27 Dec 2026 13:12:34 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/net/ovpn/peer.c:896:1-20: __ovpn_peer_hash_transp_addr()
+    asserts &peer->lock is held but lacks __must_hold(&peer->lock) or
+    __must_hold_shared(&peer->lock)
 
-Increment fail_num on every failing case and exit with status 1 when
-any case failed.
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Antonio Quartulli <antonio@openvpn.net>
 
-Fixes: 99f5819bee67 ("selftests/exec: binfmt_script: Add the overall result line according to TAP")
-Signed-off-by: Suchen Zhang <suz62063@gmail.com>
----
-Changes in v3:
-- Fix email line wrapping that prevented v2 from applying.
-- No code changes from v2.
-- Ran binfmt_script.py on Alpine Linux 6.12.115-0-virt (x86_64):
-  all 27 cases passed, exit status 0. With two simulated failures,
-  the script reported two failures and exited with status 1.
-- v2: https://lore.kernel.org/all/CA+DUw0x7e99E6G4qF4gM5dPRGNz0Ufm5Pnn+bdSp5nj9qjn6QA@mail.gmail.com/
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+commit: cc12f7240c8c4dee557749d33237542613992f14 ovpn: rehash peer in by_transp_addr table on CMD_PEER_SET
+date:   5 months ago
+:::::: branch date: 3 days ago
+:::::: commit date: 5 months ago
+config: csky-randconfig-r2103-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227131149.gsT2QYPJ-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 16.2.0
 
-- Assisted-by: OpenAI Codex (GPT-6, exact build unknown)
-  Prepared the message and verified the patch.
----
- tools/testing/selftests/exec/binfmt_script.py | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: cc12f7240c8c ("ovpn: rehash peer in by_transp_addr table on CMD_PEER_SET")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261227131149.gsT2QYPJ-lkp@intel.com/
 
-diff --git a/tools/testing/selftests/exec/binfmt_script.py b/tools/testing/selftests/exec/binfmt_script.py
-index 2c575a2c0eab4124ba5d508bd7a132d7fc39d5e9..93e4e8b3f184edbba899d3bd959fa1a0f26b52b9 100755
---- a/tools/testing/selftests/exec/binfmt_script.py
-+++ b/tools/testing/selftests/exec/binfmt_script.py
-@@ -86,12 +86,12 @@ def test(name, size, good=True, leading="", root="./", target="/perl",
-         else:
-             print("not ok %d - binfmt_script %s succeeded when it should have failed"
-                   % (test_num, name))
--            fail_num = 1
-+            fail_num += 1
-     else:
-         if good:
-             print("not ok %d - binfmt_script %s failed when it should have succeeded (rc:%d)"
-                   % (test_num, name, proc.returncode))
--            fail_num = 1
-+            fail_num += 1
-         else:
-             print("ok %d - binfmt_script %s (correctly failed bad exec)"
-                   % (test_num, name))
-@@ -177,3 +177,5 @@ print("# Totals: pass:%d fail:%d xfail:0 xpass:0 skip:0 error:0" % (pass_num, fa
- if test_num != tests:
-     raise ValueError("fewer binfmt_script tests than expected! (ran %d, expected %d"
-                      % (test_num, tests))
-+
-+raise SystemExit(1 if fail_num else 0)
+cocci warnings: (new ones prefixed by >>)
+   drivers/net/ovpn/peer.c:1361:1-20: ovpn_peer_keepalive_work_mp() asserts &ovpn->lock is held but lacks __must_hold(&ovpn->lock) or __must_hold_shared(&ovpn->lock)
+   drivers/net/ovpn/peer.c:1386:1-20: ovpn_peer_keepalive_work_p2p() asserts &ovpn->lock is held but lacks __must_hold(&ovpn->lock) or __must_hold_shared(&ovpn->lock)
+   drivers/net/ovpn/peer.c:150:1-20: ovpn_peer_reset_sockaddr() asserts &peer->lock is held but lacks __must_hold(&peer->lock) or __must_hold_shared(&peer->lock); check prototype
+>> drivers/net/ovpn/peer.c:896:1-20: __ovpn_peer_hash_transp_addr() asserts &peer->lock is held but lacks __must_hold(&peer->lock) or __must_hold_shared(&peer->lock)
+   drivers/net/ovpn/peer.c:674:1-20: ovpn_peer_remove() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
+>> drivers/net/ovpn/peer.c:895:1-20: __ovpn_peer_hash_transp_addr() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
+>> drivers/net/ovpn/peer.c:931:1-20: ovpn_peer_hash_transp_addr() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock); check prototype
+   drivers/net/ovpn/peer.c:948:1-20: ovpn_peer_hash_vpn_ip() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock); check prototype
+   drivers/net/ovpn/peer.c:1130:1-20: ovpn_peer_del_mp() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
+   drivers/net/ovpn/peer.c:1158:1-20: ovpn_peer_del_p2p() asserts &peer->ovpn->lock is held but lacks __must_hold(&peer->ovpn->lock) or __must_hold_shared(&peer->ovpn->lock)
 
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261226-binfmt-script-5fda4bd3ac70
+vim +896 drivers/net/ovpn/peer.c
 
-Best regards,
+05003b408c201a Antonio Quartulli 2025-04-15  883
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  884  /* Move @peer to the by_transp_addr bucket matching its current bind.
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  885   *
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  886   * Caller must hold both peer->ovpn->lock and peer->lock, and must have
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  887   * already dereferenced a valid (non-NULL) peer->bind, passed in as @bind.
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  888   */
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  889  static void __ovpn_peer_hash_transp_addr(struct ovpn_peer *peer,
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  890  					 const struct ovpn_bind *bind)
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  891  {
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  892  	struct hlist_nulls_head *nhead;
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  893  	size_t salen;
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  894
+cc12f7240c8c4d Antonio Quartulli 2026-07-28 @895  	lockdep_assert_held(&peer->ovpn->lock);
+cc12f7240c8c4d Antonio Quartulli 2026-07-28 @896  	lockdep_assert_held(&peer->lock);
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  897
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  898  	if (WARN_ON_ONCE(!bind))
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  899  		return;
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  900
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  901  	/* peer may have been concurrently removed between the caller's
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  902  	 * initial lookup and our acquisition of ovpn->lock; skip the
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  903  	 * rehash so we don't re-insert a removed peer
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  904  	 */
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  905  	if (unlikely(hlist_unhashed(&peer->hash_entry_id)))
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  906  		return;
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  907
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  908  	switch (bind->remote.in4.sin_family) {
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  909  	case AF_INET:
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  910  		salen = sizeof(struct sockaddr_in);
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  911  		break;
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  912  	case AF_INET6:
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  913  		salen = sizeof(struct sockaddr_in6);
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  914  		break;
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  915  	default:
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  916  		return;
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  917  	}
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  918
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  919  	/* remove old hashing (no-op if entry is not currently linked) */
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  920  	hlist_nulls_del_init_rcu(&peer->hash_entry_transp_addr);
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  921  	/* re-add with current transport address */
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  922  	nhead = ovpn_get_hash_head(peer->ovpn->peers->by_transp_addr,
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  923  				   &bind->remote, salen);
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  924  	hlist_nulls_add_head_rcu(&peer->hash_entry_transp_addr, nhead);
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  925  }
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  926
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  927  void ovpn_peer_hash_transp_addr(struct ovpn_peer *peer)
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  928  {
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  929  	struct ovpn_bind *bind;
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  930
+cc12f7240c8c4d Antonio Quartulli 2026-07-28 @931  	lockdep_assert_held(&peer->ovpn->lock);
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  932
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  933  	/* rehashing makes sense only in multipeer mode */
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  934  	if (peer->ovpn->mode != OVPN_MODE_MP)
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  935  		return;
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  936
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  937  	spin_lock_bh(&peer->lock);
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  938  	bind = rcu_dereference_protected(peer->bind,
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  939  					 lockdep_is_held(&peer->lock));
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  940  	__ovpn_peer_hash_transp_addr(peer, bind);
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  941  	spin_unlock_bh(&peer->lock);
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  942  }
+cc12f7240c8c4d Antonio Quartulli 2026-07-28  943
+
 -- 
-Suchen Zhang <suz62063@gmail.com>
-
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
