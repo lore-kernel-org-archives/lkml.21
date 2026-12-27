@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798360420;
-	b=DqU5o7n9aYBn3sRFI7CGG89MNZwCOhlrEmM5cNtqgsqTjsSPDQgnyaJsnLMNyWfLFSJX
-	 NhiYKoEjWGeo/PH9mnCIaZvT6+1dNqdhDaM3QX6GNaagRgFTkoCCwJGak1hLIoqCGuVJ4
-	 zJ37yqYtvp2qTg4OM9YBmMy/eTJfRepQI62KJlg575FTrA3rpXRnxxBAApD1XWsKUnCns
-	 hIl7tbollQlcGXO83GNjzP2qEywYnZjoCYYZ9fNRDujXR3b94PEiFL53qTPb8WZ8ktRTx
-	 +kOYxvr+AAHxw9agC70vbG7+DsDrZMLFcw4FylplTAlGDT1qMSEfb4QyNK49lQzZ1Mw==
+	t=1798360426;
+	b=VyNr46fUfScCveQ1KKGQh+FCNinpTWKetb/wX9ZU936BsowYAQwjo9OLs17ouckPpj+n
+	 P0tg4KvyofKBw2c6ep25E0p4X2ShsDqhpXND72eBXur3vgBqI3lpxAqt8ZDfMc5VnWJNE
+	 cGUywfXB3xz2nwOkc8Dispn9iSNntZ9iJj4anghR7h0INjYFKlJFCCf5Mvlw7x0vT/OuR
+	 Co7Fdw0y4k/8angAHMEWmCjfJ4aSxJMotmi4vGMqMUXV1H0rip7+fwDt+A/HVLxBzznHs
+	 ltDCuP/osasH9116zaFaw4AetoOymnZFwKPByG8d9V5P1lRf+bj+VZg7Ou2gFtgX0Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798360420;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ddfOfdJh3uAmy0s/Yx30gPFuhFxctmeYWSL1Dn7ZYMc=;
-	b=DAKDd9panjEDaUTiaAaFLYTrWyjjz60lM2qYTToXW1cxOSNXA6j8B6eWSt+P5XPVRAl2
-	 RrRosE/r6RRazcS3r/30xWciVPIOMu0/ypZsGI2VQsWdxv+NqUSZvcidngcmmMs+3A4lj
-	 yP4uxVirspdODYMFxMuWuCAxfJwpLfVUiNeXhENRd+evCQvgPKWl2/AT15R3V6QQv496h
-	 8a2EzG9fhNvTY0ICdmtRVbRz2qoTA6yQbZvLqZhftv614iQLrkuBRc3JrzBBPmOyUtvDt
-	 /M2sHVZ6Ndeje0s0aj4frk5aLe5gGiLzptxhnz6wYThkBbxSBKSgle5inapLtsVaqtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798360426;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=NbUsEXzhhWIhSZcEtnGCwX+5zzt3tyy7ibKqNkWrhqQ=;
+	b=qbryK1E15+w/7ZxBCs3XF0XqPNacmR2zNugPkQ773i1WPYTzM+UNiPnO87uozjG6MfO0
+	 2kQlWVRcIU79yPm6k2S0y8XvJnQDpwIBJugaitUDSm8Ud06HmPgUpt3tLRC5G9OZziMIA
+	 W3NR+UdWZDvCEojNJ3tML86m34ikJNlBKzM5WDZZGhg/KTR4MRDjLsOAeIpagHLdWynqA
+	 8RlWvYoGPpF73SWIOufmUsVxVodBwAoVHTK/M02oyGtGKWr6carmTOi0Ty2ij5x4I2c2N
+	 6F8kd5JH66Ig/7S0YvG4K9yoNrFDbcxE3CdyQC4L9R9yy3urB4t1FqZEFpXz0kCWLKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOvbwnyM;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB979606A320
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 08:33:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB979606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOvbwnyM
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4efb90d8790so2786326f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:33:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798360418; x=1798965218; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ddfOfdJh3uAmy0s/Yx30gPFuhFxctmeYWSL1Dn7ZYMc=;
-        b=XOvbwnyM4WA+qkA3RgW5w7Hx3L4/tmB+GNgABGEXIV2NaiP7REhVH60JJXGwyK9456
-         +DPtawaQdjd9HEPXaknuwIpxQhUvBqykACbnHQyJ9nWnYb5++PuIQa6XrO4JPSBnBhHS
-         Jwu9Q3B1qTMOM0tFSDGMKHRCv3avNh5zXXru1Ehcy4ZyOGkPBHZcUbuGRQc1lzk+v+xn
-         kAvA8pY53uWkM+HLWt7PKlkVH05XBGcPY0mS/fcVu66voPEZPOjz05kc/yLvm4X8Nqpa
-         Cib0WA/j58FNPWWuXnit+74RKiNJXSwVpZUBbiDKxBtAn1R7po4WLWSPJwpUmjXz2eVq
-         e/tA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22522606A320
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 08:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22522606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-866bd9cb9a5so1943858a34.2
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:33:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798360418; x=1798965218;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ddfOfdJh3uAmy0s/Yx30gPFuhFxctmeYWSL1Dn7ZYMc=;
-        b=fIppbUOv1JLeXBam9rhJvt0gFl/vyYepQEM/mm52h1UaHAUJwsLc07lNA3md2YGRA4
-         3wbfJ8ctrOyvngGp+nUPRN0AH7hpBNKJfxlTC3iCsnCLBpGouHC+v0o/HPv5M9Ns1pb3
-         4Y1w1xs8XN20842eGU0EVvbJiqSdObjiTFESB7Zb7bRNPSgyS7lJTigwZ8vnSB4xyYiU
-         W1F+pS2J0wQCJF5z3Zm/8OLj56ER4JSWQgyTDG9WKQwJpGaqhMkgYz55+ObdiooH1kd4
-         TrlAxcP98l0YpahcuQEfQpNZp+CGrNZRRbcToZuGFsD/fKu0Jt+QirJ7u8Uib119DE9H
-         9BJw==
-X-Forwarded-Encrypted: i=1; AL+hErEVTD9DiJaTcz6NETXuAdpam1mxgwG1gYyzx8z9T8F5graYaB2TC8Teu0IyqWr2abWI7Z8u1DQpG0BJx7c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFtrwhJ5/cFoZ+AoRlwF41tOS9tF7KLUaGBQLuyjZi7lUy1/Yn
-	fMkp0RWgbRAlAWYML6f+ZHRGul3t7sNUeuBFsIDjyyY5u2GLIKzOKBlh
-X-Gm-Gg: AZFdTZfR2jTVuZugaefyVbeE3jTEyBhNGV1qKSrzHCPw7yCAd3/ePPpwC/GH13S9i/M
-	VfKKudWiBiz3mqalcNXqZjsXVYTMWpHwdwkDwTk8vOHHXXMuu213pfAHm5C41VeIiTGLYP+AFTe
-	W4TfZkUW4JXB48W2CQSS1cCE9QLSUQapOitGlcfME23tzk722BhX59Otz9o3ybFol4ONDKn1mZe
-	RNneigwqnfDaUIMLNBh+4WbRKmg7lsLRUnt+K0YWA24AleloCIAyisTAFgAQcO/qEYlNmONY5Rw
-	tbxN+culYEzkNLxevC6DyzXbYOMXrpWUpby3ZQ4dNmhubSkp1biYjIu7WouKEexbi9WrdScyyXt
-	gu2qbzNbdhKm9OLIVBbnPDfVWDVWuZ72CrBOnypadrK5gZQQestrbN27llpFz1MwIh2DDFVMZxy
-	7SeoydYtJKqfd3U2hus/vzBZ49BUda2/uz+YdIbBHXEM6Rm0bwihYEQ/q1Pehy5YBNZIOerHYmM
-	5lWog0pM5dbfcOhB0dkTsCWyj2+Q20ATlywsOXOeBJN16hbB+Gq1DuWsVYXA1WDSNK8UdhMcWOZ
-	MFaV/sXk7yyZ3NgcYOBrw7iOYDrzfOpyNMnR7QxSBUiIb5w6Cc53EGR1Uf3GLbQig66kwfis9oY
-	QWE6Ol7ReB7d7+D+qHq/yduaDsI6KTsbOf7b1G3a+9Wi8nYJ1xdtYKhYTKIxTMgUuViOKftb4sV
-	uslx+KqbM1HNFS03BGq3OswgG2e6EB5l5K9JevAYdQyo8+Jc1G6UqVCQ==
-X-Received: by 2002:a5d:5846:0:b0:4e4:13d5:d8b6 with SMTP id ffacd0b85a97d-4f00dc045a3mr28384297f8f.28.1798360417682;
-        Sun, 27 Dec 2026 00:33:37 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a02-3100-b0b4-de01-b070-20df-470b-b65a.310.pool.telefonica.de. [2a02:3100:b0b4:de01:b070:20df:470b:b65a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1392ffdd5sm31406088f8f.51.2026.12.27.00.33.34
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 00:33:36 -0800 (PST)
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] sched/fair: Task in a cgroup gets no CPU time for seconds
-Date: Sun, 27 Dec 2026 09:33:26 +0100
-Message-Id: <20261227083326.7685-1-kmehltretter@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+        d=1e100.net; s=20260707; t=1798360425; x=1798965225;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NbUsEXzhhWIhSZcEtnGCwX+5zzt3tyy7ibKqNkWrhqQ=;
+        b=q1mi+e7nEZ8TqxABPPyelskPzTw6u0KB0PDyl/VGJYqvMsMIQygYPAlKSeSueeJPeK
+         a5yfvKicX85ZFkvH6aZSOclgbOXuI8dp7nbOGe0/12v81y7f+D3Fw9ECsJZVLPQzILLp
+         rtXe46bMHEmSDfJ3g3J34qcUDh1gmj7GdSlDa02SyTr6rTmPn+0STSZ/pW18rmceRt3z
+         ybixOF9g1S+pMXHdwCwLbQ6ue6V/ptSBH+7rPrs6tXMGBNCEfjXZAd/UR1Tj22zZA4mo
+         Vwv0Jt51dDEQZP/B+zkYU0jHsQvT8pQTDHHu32VPDSRbTEj+V+01od+ZuCX9KbqbJ8v9
+         ZDOQ==
+X-Forwarded-Encrypted: i=1; AL+hErFRQW9KHsUJWJttrczkccvSiJf1UmVO/NaiYnzkeJXuprC6iTgCpi0qwwd4zh5A7t8E268FauXRiYu8Ue4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEI72qD3SVY9nnrEufvnNIdaCWiWBam3J8SZdE7HHwFU2RzToo2
+	RSso8znluvNMswbpIoutvNV6ui2C9LTwOX20sFbRdevG+o3Zo57VzyCdajmDhjQo+P7HkH7lOl+
+	xTOiSjFJJZ7+6i1qZfr7c8cnI5Mfowgv/jUfr0uIixxIl6n9bu6qcpPY50/o=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,44 +58,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:164c:b0:4ab:230c:5faa with SMTP id
+ 5614622812f47-5899d7b3f6cmr14515011b6e.18.1798360425162; Sun, 27 Dec 2026
+ 00:33:45 -0800 (PST)
+Date: Sun, 27 Dec 2026 00:33:45 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b30cd69.00b9346b.be1cf.0754.GAE@google.com>
+Subject: [syzbot] [iommu?] [net?] KMSAN: uninit-value in dma_map_phys
+From: syzbot <syzbot+0be490756ab5ac6cbbb2@syzkaller.appspotmail.com>
+To: almasrymina@google.com, dtatulea@nvidia.com, iommu@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, m.szyprowski@samsung.com, 
+	netdev@vger.kernel.org, pabeni@redhat.com, robin.murphy@arm.com, 
+	sdf@fomichev.me, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Since 85570f10a4c6 ("sched/eevdf: Move to a single runqueue") in v7.3 a
-busy task in a cgroup can get no CPU time for seconds. Current mainline
-(a79543c10b20) is still affected. This was found with a stress test that
-changes nice values in cgroups, done with the help of an LLM, not with a
-real workload.
+Hello,
 
-The cause is that a runnable task keeps its old weight until it is
-picked. This was already discussed in the RFC review [1], but most
-adjustments were expected to be minor. A write to cpu.weight can change
-the weight a lot at once. This happens with the default cgroup_mode
-(concur) and also with up.
+syzbot found the following issue on:
 
-The easiest way to see it is with two busy tasks pinned to one CPU, each
-in its own cgroup. One cgroup has cpu.weight 10000, the other 1. After
-three seconds the 1 is raised to 10000 as well, so both tasks should get
-half of the CPU. On a Raspberry Pi 500+ usage_usec in cpu.stat of the
-second cgroup did not change for the next 30 seconds. In QEMU it took 17
-seconds to recover, while on the parent commit the task got its half
-right away.
+HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=118b216b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=91dc2afa3484dd
+dashboard link: https://syzkaller.appspot.com/bug?extid=0be490756ab5ac6cbbb2
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1144b66b580000
 
-When the second task runs with the old, small weight, its vruntime jumps
-far ahead. After that it isn't eligible. And because it isn't picked, it
-doesn't get the new weight.
+The issue was bisected by AI to:
 
-This also happens without a write to cpu.weight, when a heavy task in
-the same cgroup goes to sleep (nice -20, with the runnable task at nice
-19), or when a task joins a new cgroup and then moves to another, busy
-CPU. In the last case (not bisected) the weight of the cgroup itself is
-stale.
+commit c153da3993549a420d706b8dced0bc2d84335b6f
+Author: Mina Almasry <almasrymina@google.com>
+Date:   Fri Oct 30 08:35:37 2026 +0000
 
-As an experiment, the weights of runnable tasks and their cgroups were
-updated in every tick. This removed the long waits in these tests. With
-nine or more busy tasks in nested cgroups task_tick_fair() then took
-more than twice as long (function profiler).
+    netdevsim: support devmem RX and TX bindings
 
-[1] https://lore.kernel.org/r/20260318090255.GG3738010@noisy.programming.kicks-ass.net
+reasoning:      https://syzkaller.appspot.com/ai_job?id=12a5a1df-ce31-41d2-b67a-fdd0c6ef8ac8
 
-Thanks,
-Karl
+AI-generated root cause summary:
+`page_pool_dma_map()` pre-maps freshly allocated, uninitialized order-0 pages
+(allocated via `alloc_pages_bulk_node()` without `__GFP_ZERO`) using
+`dma_map_page_attrs()` with `DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_WEAK_ORDERING`
+and `pool->p.dma_dir`. Because `nsim_create_page_pool()` configures `.dma_dir =
+DMA_BIDIRECTIONAL` and enables `PP_FLAG_DMA_MAP` whenever the `netdevsim` bus
+device has a non-NULL `dma_mask`, `dma_map_phys()` unconditionally calls
+`kmsan_handle_dma(phys, size, DMA_BIDIRECTIONAL)` for non-MMIO mappings without
+accounting for `DMA_ATTR_SKIP_CPU_SYNC`. `kmsan_handle_dma_page()` then runs
+`kmsan_internal_check_memory()` across all 4096 bytes of the newly allocated
+uninitialized page and reports a KMSAN uninit-value bug.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=0be490756ab5ac6cbbb2
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+0be490756ab5ac6cbbb2@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: c153da399354 ("netdevsim: support devmem RX and TX bindings")
+
+8021q: adding VLAN 0 to HW filter on device eth9
+=========
+=====================================================
+BUG: KMSAN: uninit-value in dma_map_phys+0x1b2/0x520 kernel/dma/mapping.c:181
+ dma_map_phys+0x1b2/0x520 kernel/dma/mapping.c:181
+ dma_map_page_attrs+0xbd/0x120 kernel/dma/mapping.c:202
+ page_pool_dma_map+0x11b/0x7e0 net/core/page_pool.c:556
+ __page_pool_alloc_netmems_slow+0x458/0xb90 net/core/page_pool.c:647
+ page_pool_alloc_netmems+0x146/0x270 net/core/page_pool.c:688
+ page_pool_alloc_pages include/net/page_pool/types.h:269 [inline]
+ page_pool_dev_alloc_pages include/net/page_pool/helpers.h:104 [inline]
+ nsim_pp_hold_write+0x7f6/0x9a0 drivers/net/netdevsim/netdev.c:970
+ full_proxy_write+0x1aa/0x380 fs/debugfs/file.c:389
+ vfs_write+0x45a/0x15a0 fs/read_write.c:670
+ ksys_write+0x1da/0x470 fs/read_write.c:724
+ __do_sys_write fs/read_write.c:735 [inline]
+ __se_sys_write fs/read_write.c:732 [inline]
+ __x64_sys_write+0x97/0xf0 fs/read_write.c:732
+ x64_sys_call+0x19ce/0x3350 arch/x86/include/generated/asm/syscalls_64.h:2
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Uninit was created at:
+ alloc_pages_bulk_noprof+0x1458/0x2020 mm/page_alloc.c:5420
+ alloc_pages_bulk_node_noprof include/linux/gfp.h:231 [inline]
+ __page_pool_alloc_netmems_slow+0x2d9/0xb90 net/core/page_pool.c:637
+ page_pool_alloc_netmems+0x146/0x270 net/core/page_pool.c:688
+ page_pool_alloc_pages include/net/page_pool/types.h:269 [inline]
+ page_pool_dev_alloc_pages include/net/page_pool/helpers.h:104 [inline]
+ nsim_pp_hold_write+0x7f6/0x9a0 drivers/net/netdevsim/netdev.c:970
+ full_proxy_write+0x1aa/0x380 fs/debugfs/file.c:389
+ vfs_write+0x45a/0x15a0 fs/read_write.c:670
+ ksys_write+0x1da/0x470 fs/read_write.c:724
+ __do_sys_write fs/read_write.c:735 [inline]
+ __se_sys_write fs/read_write.c:732 [inline]
+ __x64_sys_write+0x97/0xf0 fs/read_write.c:732
+ x64_sys_call+0x19ce/0x3350 arch/x86/include/generated/asm/syscalls_64.h:2
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Bytes 0-4095 of 4096 are uninitialized
+Memory access of size 4096 starts at ffff88813558f000
+
+CPU: 0 UID: 0 PID: 6149 Comm: syz-executor386 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
