@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798374082;
-	b=L+xgPFfN7lESuo3rsvV8mfE3ZMQkKg1o+hi5QjK2dvhmQs+FfkSWYF0gAWffuia3E8NK
-	 zIj6l7ewPcKJCuNJl/FjDKsEaXD6VMLq4zKG6nizx3J+TOyd1KSF/ikfAYTtgOkSvBHyW
-	 wviCK9pcpVnOGVt9o1pUA4RCZZzddCuKvMwOZ+VdCd6QEK9804oUejbZW8JfXJCIZ32cA
-	 bCDUrSUkrJro/uhT+UK+FFAqyXIWf0p0zfGJua4Yvb1MeJzgJGrst5xdNOGmDDTdZmyge
-	 qltCvwqwzpTLZPlMeQvA/brNFCBkBU5fqz3Zj2Z6kAeRRv2vhb6WHZ/J8u5yNZCAZpw==
+	t=1798374088;
+	b=QBbvaVFxuan0dZkmQ8vI23HSj4OIVXe2fFzeOMwhnaw8pNpCT/qFpXDMCUQtdAkA6tGf
+	 zEfgUaQooTI0PUSOX805clEp7C+SOXpZimzIMjqR7ZJKaHjFC0LIVYsW50igHYKjDoPpt
+	 dUuDWeh9mtNFa2EI6m5/D61EQm78aL+8FoMryq2Js67ncSvZQtlUNsUH3pG3mEyDr4lZC
+	 kLb/vH4pniXSI6B/0npHGBwt8Vq8cmPWeAd6JaFjWML1TVW7Qo8t8Zh+S5PUM91kDcA0J
+	 PlYI0qqL4cvn8HfOPfq8CHlXuhpghF4lOp+Xm7l9JZjX0u93dIpQzs3t3HfuQrmO/aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798374082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798374088;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CTL2mMMEykVb9jSYOIfE6HPrxBRNOCf1GdL3UWiBVuo=;
-	b=uPwS/yejKmhuFDAlKX3Hy571/yvPnHcE7PVsWrB8EF5XWKQF6VGVaw4dlpssj0wNR1UX
-	 1WZXOCk05m9HVxI6YOf9Cf9NA6b8LyxGJPYHGTz9PnMmcS4bUOd231OGOLadr/czyKata
-	 5iiAbvVKDN4/u8pRhINdTAjUtgRZxfS5Y3UKQP5MbrBcthEOIf0cmUIai6hZqtbHbw3Ut
-	 lz2vOenWEqMPw8nXiXE4/pfsU6X6wLFHb6x1zUxa69P3xKEbtS0pU8qRQ2Na42bbc+pYq
-	 Y3nfTtOH9BVAyuDfoVhdBsYcLfUiel4dSKXRg77Mdw3c8WTkwFUQ9oy+PACCKR34npw==
+	bh=Sayshn0avQDWnwUylXhMjEa1EcKEvfnmkO4lHzo0bds=;
+	b=MnYVuSGqcZmhnh5MsZGv6yvhAr/3avdAW8CitWxxKtxPiPD5pBFt6S5ZrhaURU9DK8/6
+	 DeH4aPUObvGAJWUleFhh/qJ9ZX6oGTXJ/2gfQKD5PBEZn1aCGY6XZcvJNSHpZ8I6OIMcu
+	 DYXhuTFze1rQDFtLp8hzzE8gRYdhqs01/7ixS8ucXnm/iPf+duN6g3q8wiSjqS3GFYchV
+	 xhLoCD4ounH3Rd3BjBTTDEff8X8oatypMIgcvtrP18JqdW+rU2lMX20ZDWzX4K0ERJtm9
+	 0mJhHjyUzwHjdKHEoKDcJPuaMDRp17YsrTSQdY8248sebgfaDiWH1+DsclWCIn8Uazg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="N/CiZb+q";
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFUsU9cj;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 694DA606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:21:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 694DA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E1B606A320
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 12:21:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75E1B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N/CiZb+q
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386bd881d39so6965325eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 04:21:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KFUsU9cj
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa42d64daso7571668eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 04:21:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798374081; x=1798978881; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798374087; x=1798978887; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CTL2mMMEykVb9jSYOIfE6HPrxBRNOCf1GdL3UWiBVuo=;
-        b=N/CiZb+qqFlU2b/SOnqObs3eZiHO8jD8CDdjG5/vGmNRM2Fu5XWNPsS84cmUVHFJWR
-         mK7dOSbtEcY5K9Lq3F4WLrSk7bl7W4wxwrZ2u8ze48qfoyKZC/89oVBKD1tO3Cq22VKD
-         1z3hSwGtVXR7PGxJaj8+xSuYnCwtn05CnlC4suFWf7nE3nWxhXCH2JxJpoZr4sHzZaXa
-         +6bCVhm+cdBIPIALWVVEIazUMHtK+lp1ZOEZUwwWSszw0AzUMBp8ZFst1tQeh86CuW8I
-         dQ2nmltlwrj/cyNK8/93IEtgsshkAVdmh2W//1IVBINyDyPpleSXvrvFia52EyZe2Gq4
-         rbew==
+        bh=Sayshn0avQDWnwUylXhMjEa1EcKEvfnmkO4lHzo0bds=;
+        b=KFUsU9cjvuZip85vw8JhRUR3wZ+ZyxqYAf8h5yDbC9CMqkI6nbJp04g9EVK7tAp5Rx
+         jw+bVlplC7ql8puuf4g1zXvtCYHArdfKlJZonpjOHU4zdxVLYML5QFOLhs5l+bsYVgyf
+         CKeow9c4vku0az4z5DTx7baGW7KKqO7TKKj1B51BQaUNPVglcj/nzoaDaVthOfi/KNG4
+         zs5oik/yAxdLRu4amR3A1cqOqSdkzq35HPBcnw43dBxAVVyz0xNX6CL2QYEAj+ONwdlY
+         UIlklwpOgOcXhMB06zwPBsmwLLZPexUyUJGOnidNcvw7ceYFXQZz+8p5awuBPhSKCnn6
+         oaPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798374081; x=1798978881;
+        d=1e100.net; s=20260707; t=1798374087; x=1798978887;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CTL2mMMEykVb9jSYOIfE6HPrxBRNOCf1GdL3UWiBVuo=;
-        b=Ell33gvj9LuxQxmOkTIhMgVzNHIXaa+No8hY6fpJ47AOnQwC9mWdOGOpoK9PuQ6P+K
-         iQgJs81xM6YeevH/FqQDa64YPrRdZOHtKYlIZkVywSGUahpIuEdSxhrIio8QOyGS80mX
-         5CEsOH92DFUP4zvUwX3Jw7+ORA+hUpcLb6lHY1XzDekYnDJP67iRvRv0jthDTV9oXVvd
-         dntroVy4yiro2/WgipKXx4pHBZkaYFl9aacmIne8AzoJ6TeKWCxNbKs82SVExkMVC/g0
-         5+k0vjB+hKSrpAvhoq9lMjrwDJYD+2lDcuHqc9zYC6Bh2R4uNUjHuFFXHKOTZdvBOhlK
-         rDqw==
-X-Gm-Message-State: AB4q+uGjqw8UnF9k4xyJca+BHcP+s11e4EdxOmIQF/2ESUknKMduLk/Z
-	TdnW446DWCtycB4vu19bLQMqe9Z5WCISk72tNSopZ2W2epJvddmMhnkd
-X-Gm-Gg: AZFdTZfxKJSkHxuNQ5NXiyDmY32ECP/h51QE5oPp/JpE2cOquLGNRHt1F+aMz8MmmOX
-	zOYMX6oVbWOZBYEBpqtMKEPe6mCfQcLiJ+FSKN8yA+nlVsZfi80fL7PFHN4Kn5A+TFz0SQ0e59A
-	ysI5n9yA+jLAyMuiUV9lXev3oe/PNj+OWh1wJIY23lryOBkkpeR+wHRTh6Fg8nsms3D9rC6tHYo
-	DyyPZ3dWfx6yrF7K5A4OxU5zHZNICGqGbbvw/u8pGYoAeA+SmGbbGe1B6mIpibN4VuQmjC1RQrS
-	S9CxB/DSuMT5/RX9Kx3NUJtSmu/4aL9V0Y4Mta9PH7A3p3x/Uw2P1yog1fkDb99xLsIOemESr1H
-	NEfvx5EyUJLuqbJP6AxReagchi+oSnuV2unAQcMeqt9RCfyVzXSIX2OhFNBx67zoc4H/9BuPlIQ
-	SwlmT8VhlGQekOu6bFxZkd+JIAebfDoKbTN6YLnPUahbhiPsW3er3cLvD1X4VLKr+MXvCSdTTqf
-	Pp4S0uyC8Tm7MT3jbgG6EC3ousrh1RU1ZRGsbQVA+JsMqADcuJ3yypLwLnC+rANbVjYhlJhMuzU
-	KWESigA+tSCbxjVSv++91DfhYkf6nCv2D6S1hgjMtEMSnZ1mC5AgsVLSf4CHXgBTgWhM5GpJEr8
-	peXLd5xM5mdHNZyCn3f0jTo2J+Od5LIGkLl7TLUIuMYpgUpkIcPVGXQMYFj0TC9pZPDy0VwZHO9
-	SYQKh5oppyLqEJI7hDntmqcdysEPuAuwkE990=
-X-Received: by 2002:a05:7300:d709:b0:386:abe8:32b0 with SMTP id 5a478bee46e88-38b2785a2f5mr25512929eec.8.1798374081255;
-        Sun, 27 Dec 2026 04:21:21 -0800 (PST)
+        bh=Sayshn0avQDWnwUylXhMjEa1EcKEvfnmkO4lHzo0bds=;
+        b=hWm1eKYPAjK6Py4NUooKgYhHSIEoFAgaFRZa8bV/rxqgX3WN5Ehb27KaqTua4dy0iz
+         BRwU461ZtRdOzqN3FsllAXA6/yuPNz6zaTCJzgI9iS0B/HgyRLi/GBdy3piQkCyaxh8b
+         RSdwYpEIb5wg8NBTgBNz93Dsn6IsuCzN8nDp5dWebVgOvOHLImtKBisOHk0X2/Ca2ojG
+         AoCASe+6LE1JU/yjLhVUy2u69vnZxv95ZMhEw8M02Hc/f57pH3F2YIVGBBDlGeHzZBgp
+         3yBQn6Dy/1bkVEYNqJ4w6xNtwI3DMtVYei+2pMphX/rCJ0M5T2KJPq/qdoZ2mmWW8fa7
+         h8GQ==
+X-Gm-Message-State: AB4q+uEcL9gt6afAaPmo9OTMs0OOMeKpWmluB4iwIbw+A9vVUg4kM368
+	pv45wfLfxAJXMehqgIfPJ+dOgz6u475UPVlWW8BVycSaiHLX2Jo14sED
+X-Gm-Gg: AZFdTZeeIq8FQTLPyPiY0l0YNXGiNoXlRuQxf30Kg+8vZI0Y4HF0afbsPBVWZFphDkO
+	WHYgLHq0HbxGdRNeNguzz2dRqv69ySwuP27/m1hkcf4V4t7pJPVU9FikN3v2jcUmv+XBV79IZQr
+	FnU1h11gztIcZkEY5GjAUYscc4ffXngwjIF/W7YAZZ8y9C74A5LGWP+zaUoAHqME2QRXEaxjN1l
+	6Q8cpFyj59gIZpIeGV751oHYcOSqgKAJBhaLMipglPOYbySKB0K0tDV8VUpyLJRALX3MJFLPYbW
+	KPEnr/5eKVokh0tKNsO/FWzmEUnBVX6Q4vaWd86Mua3gALIvJ5FZrF+kPTDEOEtPn2yDmG3HvHP
+	tODxnPDHTxMV29XYrQtZO7+DcZiJ8x7n8ij9nVcezD1DodiLQEhSxlUSgNaySm6irNH8p4lBqZl
+	XoOT4/tpye6vJJvWW3YR5qYA+E9h9aEMzjxJ1pq+kyal/ffQpy1kLc3OwqbNFkIsx2pDjfK9eNy
+	oPd8AHrUxeQx2fkycjVRH8BopkdGc0K3dpbaunbQbuMGsZAMXfIxcZElqDFMmHj6bKVN2aX302i
+	MrxyNZcSewMXeMvtOfTDO5C/0cL8YdXoRd5po2oJxN6bORFpyRU1xFUyagBdroO+FsKi3IyUpHC
+	wOwGbz8HMxVcUezaZFVyyTG0L3rSg+n6Ko8+l40fr2NM6qVlsczVOTrNWWkLmaSizUCFCjmK1hq
+	ow6VA3yr8uw9hQOwwAULsb39lrXFvVsALzgvI=
+X-Received: by 2002:a05:7300:6da2:b0:38d:d75:c300 with SMTP id 5a478bee46e88-38d0d75ce71mr19524399eec.32.1798374087318;
+        Sun, 27 Dec 2026 04:21:27 -0800 (PST)
 Received: from spider.bream-herring.ts.net ([103.6.151.236])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm13367224eec.17.2026.12.27.04.21.15
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm13367224eec.17.2026.12.27.04.21.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 04:21:20 -0800 (PST)
+        Sun, 27 Dec 2026 04:21:26 -0800 (PST)
 From: Matthias Goergens <matthias.goergens@gmail.com>
 To: akpm@linux-foundation.org,
 	linux-mm@kvack.org
@@ -106,9 +106,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Steven Barrett <steven@liquorix.net>,
 	Suleiman Souhlal <suleiman@google.com>,
 	Yu Zhao <yuzhao@google.com>
-Subject: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before giving up on reclaim
-Date: Sun, 27 Dec 2026 20:21:05 +0800
-Message-ID: <20261227122107.169580-2-matthias.goergens@gmail.com>
+Subject: [PATCH 2/3] mm/mglru: don't let a page held by another CPU pin its generation
+Date: Sun, 27 Dec 2026 20:21:06 +0800
+Message-ID: <20261227122107.169580-3-matthias.goergens@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261227122107.169580-1-matthias.goergens@gmail.com>
 References: <20261227122107.169580-1-matthias.goergens@gmail.com>
@@ -123,127 +123,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-folio_check_references() keeps a folio if its rmap lock is contended. All
-anonymous memory of a process can share one anon_vma, and split_folio()
-holds its lock for writing. So while one CPU splits a huge page, the other
-CPUs in reclaim may find the lock contended for every folio they look at.
-They put them all back and declare OOM after 16 rounds without progress.
+scan_folios() evicts from the oldest generation that has folios on its
+lists. If isolate_folio() fails because another CPU has cleared PG_lru or
+dropped the last reference, the folio goes back on the same list. If it's
+the only one left there, every further scan picks the same generation,
+finds the same folio and isolates nothing, no matter how many folios the
+younger generations hold.
 
-This happens with a swap file, which can't take a huge page in one piece
-like a swap partition can. It also needs the splitting CPU to be delayed,
-for example because it's a vCPU that got preempted by the host, or because
-it's waiting for such a vCPU to flush its TLB.
+This normally lasts only until the other CPU gets the lru_lock. But if that
+CPU is a vCPU that got preempted by the host, it can take long enough to
+OOM with most swap free.
 
-KVM guests with 4 vCPUs on one host CPU, 768 MB of RAM and a 2.5 GB swap
-file on ext4 panicked with "System is deadlocked on memory" and most swap
-free in 42 of 60 runs with host time slices of 20 or 100 ms, and in 3 of
-45 with the default of about 3 ms. In most of these panics, the lock was
-contended for the folios that the failing task had put back. With 100 ms
-slices, 28 of 30 runs still panicked with only the next patch, which fixes
-another cause, and 0 of 30 with this one as well.
+The other CPU is typically in folio_end_writeback() ->
+folio_rotate_reclaimable() -> folio_batch_move_lru(), which clears PG_lru
+and then waits for the lru_lock.
 
-Keep using trylock at first, to keep latency down, but wait for the lock at
-the last three priorities, where the alternative is to give up. This
-doesn't add a new deadlock: try_to_unmap() already waits for the same lock
-later in shrink_folio_list(), with the same folios locked.
+On v6.18.71, KVM guests with 768 MB of RAM and a 2.5 GB swap file on ext4
+hit this in 14 of 15 runs. With the same change none of 15 panicked, but
+one was very slow and hadn't finished after 420 s. Mainline scans for
+longer before giving up, so it's rare there, but the futile scans remain:
+with a 200 ms delay between the two steps in every 20th batch, an emulated
+guest made 2,027,216 of them in 253 delays, up to 101,745 in one. With this
+change it made 17 in 262 delays.
 
-In the test above, this also cuts CPU time by about a third (0.67 of the
-unpatched kernel, 95% confidence interval 0.57-0.79), because reclaim no
-longer keeps rescanning folios whose rmap lock is held by a huge page
-split. With the 4 vCPUs on 4 host CPUs, there was no measurable difference
-(1.01, 0.97-1.10).
+Move such a folio to the next generation, like sort_folio() does with
+folios that must not be evicted now. The other CPU still finds it, because
+it looks up the generation under the lru_lock when it takes the folio off
+the list.
 
-Fixes: 6d4675e60135 ("mm: don't be stuck to rmap lock on reclaim path")
+Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
 Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
 ---
- include/linux/rmap.h |  4 ++--
- mm/rmap.c            |  5 +++--
- mm/vmscan.c          | 11 ++++++++---
- 3 files changed, 13 insertions(+), 7 deletions(-)
+ mm/vmscan.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/include/linux/rmap.h b/include/linux/rmap.h
-index 9f5bfa317a5c..1cf19e015fea 100644
---- a/include/linux/rmap.h
-+++ b/include/linux/rmap.h
-@@ -864,7 +864,7 @@ static inline int folio_try_share_anon_rmap_pmd(struct folio *folio,
- /*
-  * Called from mm/vmscan.c to handle paging out
-  */
--int folio_referenced(struct folio *, int is_locked,
-+int folio_referenced(struct folio *folio, int is_locked, bool try_lock,
- 		struct mem_cgroup *memcg, vma_flags_t *vma_flags);
- 
- void try_to_migrate(struct folio *folio, enum ttu_flags flags);
-@@ -998,7 +998,7 @@ struct anon_vma *folio_lock_anon_vma_read(const struct folio *folio,
- #define anon_vma_init()		do {} while (0)
- #define anon_vma_prepare(vma)	(0)
- 
--static inline int folio_referenced(struct folio *folio, int is_locked,
-+static inline int folio_referenced(struct folio *folio, int is_locked, bool try_lock,
- 		struct mem_cgroup *memcg, vma_flags_t *vma_flags)
- {
- 	vma_flags_clear_all(vma_flags);
-diff --git a/mm/rmap.c b/mm/rmap.c
-index 93355f076854..8c84d8749543 100644
---- a/mm/rmap.c
-+++ b/mm/rmap.c
-@@ -1072,6 +1072,7 @@ static bool invalid_folio_referenced_vma(struct vm_area_struct *vma, void *arg)
-  * folio_referenced() - Test if the folio was referenced.
-  * @folio: The folio to test.
-  * @is_locked: Caller holds lock on the folio.
-+ * @try_lock: Give up if the rmap lock is contended
-  * @memcg: target memory cgroup
-  * @vma_flags: A combination of all the vma->flags which referenced the folio.
-  *
-@@ -1080,7 +1081,7 @@ static bool invalid_folio_referenced_vma(struct vm_area_struct *vma, void *arg)
-  * Return: The number of mappings which referenced the folio. Return -1 if
-  * the function bailed out due to rmap lock contention.
-  */
--int folio_referenced(struct folio *folio, int is_locked,
-+int folio_referenced(struct folio *folio, int is_locked, bool try_lock,
- 		struct mem_cgroup *memcg, vma_flags_t *vma_flags)
- {
- 	bool we_locked = false;
-@@ -1092,7 +1093,7 @@ int folio_referenced(struct folio *folio, int is_locked,
- 		.rmap_one = folio_referenced_one,
- 		.arg = (void *)&pra,
- 		.anon_lock = folio_lock_anon_vma_read,
--		.try_lock = true,
-+		.try_lock = try_lock,
- 		.invalid_vma = invalid_folio_referenced_vma,
- 	};
- 
 diff --git a/mm/vmscan.c b/mm/vmscan.c
-index bd966d911f04..d5f9732af11e 100644
+index d5f9732af11e..d1b1e71dee48 100644
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -1118,8 +1118,13 @@ static enum folio_references folio_check_references(struct folio *folio,
- 	int referenced_ptes, referenced_folio;
- 	vma_flags_t vma_flags;
- 
--	referenced_ptes = folio_referenced(folio, 1, sc->target_mem_cgroup,
--					   &vma_flags);
-+	/*
-+	 * Don't wait for a contended rmap lock, to keep the latency down. But
-+	 * a CPU that splits a huge page may hold the lock of most of the memory
-+	 * there is to reclaim. When about to give up, wait for it.
-+	 */
-+	referenced_ptes = folio_referenced(folio, 1, sc->priority > 2,
-+					   sc->target_mem_cgroup, &vma_flags);
- 
- 	/*
- 	 * The supposedly reclaimable folio was found to be in a VM_LOCKED vma.
-@@ -2587,7 +2592,7 @@ static void shrink_active_list(unsigned long nr_to_scan,
- 		}
- 
- 		/* Referenced or rmap lock contention: rotate */
--		if (folio_referenced(folio, 0, sc->target_mem_cgroup,
-+		if (folio_referenced(folio, 0, true, sc->target_mem_cgroup,
- 				     &vma_flags) != 0) {
- 			/*
- 			 * Identify referenced, file-backed active folios and
-
-base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+@@ -5252,6 +5252,18 @@ static int scan_folios(unsigned long nr_to_scan, struct lruvec *lruvec,
+ 			else if (isolate_folio(lruvec, folio)) {
+ 				list_add(&folio->lru, list);
+ 				isolated += delta;
++			} else if (gen != max_gen) {
++				/*
++				 * Raced with another CPU, which needs the
++				 * lru_lock to take this folio off the list.
++				 * Until it gets the lock, don't let the folio
++				 * pin this generation and hide all the younger
++				 * ones from reclaim.
++				 */
++				int new_gen = folio_inc_gen(lruvec, folio, gen);
++
++				list_move(&folio->lru, &lrugen->folios[new_gen][type][zone_idx]);
++				skipped += delta;
+ 			} else {
+ 				list_move(&folio->lru, &moved);
+ 				skipped_zone += delta;
 -- 
 2.98.0
 
