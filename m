@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798392193;
-	b=I6qEtBOtWWF8TSzEircT0q7VnUtlahnvWosSgInLQz5mnBfLJ0VEk47aSxwL8eXYI+/u
-	 7vxVybQZFwwZZ5P8my9ZNTmNyyoRNDrF+rpeWzl9DKkLsBJy+QLLP8figBKw6xlDeXl3K
-	 rRc5r++0VFnGL2fCOlqi7sgphWjlyAgd0i4bLJi3prnKgmd/rqf/tXOgouKmOlx4DWSzt
-	 oehehUfwxvBSGKF6vYgENadDuE7++4KRgf/vB4cIYQaoVqmG1N00AK/w0XfkS7wHJILCR
-	 mOvEp04YDfh/mQG3bl4JTgzNkJfT7G21LCtsbzPNiWH52pGvkXc+W1WrX9aD4DfBBvQ==
+	t=1798393006;
+	b=WBFF2d6DGJr8K8xCmmU2o40T6rYWspmDRWiLB24K11ieLyYbrWAmHdCb+tcIAgOvm+1y
+	 SSIrgQ8t3TY+/dFPi4lyUjNtEM8rtND/3z9Nj9Hx5rv6OI9taG9VuCGyox7yaMiNZaqKl
+	 VOQenhZMWNAGFjbX72G0CtT/VL0KZ2z/docAgzFHbQJ1mUqzLscNe3ibyrONK6O+cCSSD
+	 /5RKNj2ZY/mOEts4rLWqA3pESGX3diCqjUJXxseKPvFEXKV2GUv9MI6nIgEytCmlrYdoM
+	 KZsfXpVgsin6cmRp17AdPXa4PjktM0KCwO2SGclBv3DF3eGwRXUNwR6uT1Q1rA1CEOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798392193;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ij6zcLDXBAMNd96azjUMq4wHtUqhJTfRJbsgOhq5kXY=;
-	b=zqBn+ffcBgBioIyBylE3XyQ1U7KTeeaiESgWQtzImKUyl00LSOcGmKYWeQ8yjB/PtXH7
-	 83YTEX52/zPX2HSyJtI2WzjR6q+NCijMgGuqc/EyCGznrWc0nS1NOW6sX71MujkxLk46x
-	 OPv6o1dWM9anSauxrwvZsgYqSFKTWHrDB2w2ddkPPVJhY4WRn0B0SsEc439B44D1FcnXZ
-	 pdZcY9PIoIyrGQ6XW/m97xdGxcpdlznIEdz3iSihBYevvwE//HnjCAhtPFoifXAaf4r/0
-	 /KciCMTefuV5lKd5nGQfaHCBi1xddKovcQoFlhgXcayMRDzEhSK0DE4qcpLVEV660Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798393006;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
+	bh=YTx3XhO8sPKoFUG16ccM2rlJ1IoGyP9+icKG02NVvZI=;
+	b=kJFlQvtY74BqXTlyBki6tdZFPldrWLNVOHi1WtX5nB0DfhuyGOg13T9RtQEQPsEgHHE8
+	 b8FhSkHbIf+MO9Qm91u1aTbp/Ljg10v6QSkr15nVs9r+9BYGHZHyL8rU1UQxZ/S4B1AMe
+	 tsTrR0Vbr5wAf0wge03r6bQN0vZ2Izb4Nqm+aP3EbMAi3GB5XW4dF8UNpMgAHeegF6wRd
+	 1WdW+Kt7jGrKs6B5hjrETGSzrLm1B7WKN84sBgBNEM9Ik4nwz/baP/GKZV7r+1QIwA4OS
+	 R3Qj3M54cTa2luNx5e6IFPwCKlvbYpK5Ch0vHbGXl5fjvx4i6CEo+Ajk0/PNmEbOvXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h8+yYc6Q;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.202
+Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFEC2606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:23:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFEC2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h8+yYc6Q
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b9c0600071so2921964a91.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:23:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798392191; x=1798996991; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ij6zcLDXBAMNd96azjUMq4wHtUqhJTfRJbsgOhq5kXY=;
-        b=h8+yYc6QxgDw5nd5muDPQ9PjiCytABNpAEUoMZzw9wEMGCD933njl6pyOC75h1ojEo
-         YcLaFHYY+AUwiJ9uACI4rJBn9POSmZvHLrKf6JNKNBDvnQ60ntON+yKBfETYWMlBKr0z
-         sF+ZaghD1y7ZVVfR7DsvD38GYqAuXIA9EpTd5iRgDXFtnExp9eyJ3M7Y0LHQhpzwKRGy
-         wUheab+Ox2Ts2kdHnRhiiK1spgC4BkGB6ASMtEr3YRQCgT5DVTv6Jy4D/sa+OSricZrR
-         u82Ujpw3FAQk2yLivnCXFXnm65EFvGMWZNv464kXcRJQHqt+/CcuFVEHceC3riXCEYsg
-         gLDA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D726606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:36:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D726606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-56d3169ad31so452093b6e.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:36:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798392191; x=1798996991;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ij6zcLDXBAMNd96azjUMq4wHtUqhJTfRJbsgOhq5kXY=;
-        b=xIQkr5vb7f3hchyBtAiLjpse1aaoXYAlwE4zFMMFUvcfQDcTnMWKeS/8zz18mGLzV3
-         fs+iBOVUb2nrzpZqYqP3ggHvyFpeWvQkRwlfcsgr4q2moXiuU4pC9yx/k7EdFexZ1oD0
-         WNrH96+9D+pT+vA1EQV8Q7Tg+RB6ogH+Y18dXY++nCRZVJP7hO2bcC0z7Vj/RFBR4KUH
-         gyAXo+6Gxgt/ILbnfS2DRY2JjZrZeVtVTkyaRiZkAx0CFqJVG/qJq/BURQITAYkkrmmZ
-         xLCNNd1xrKE7nm4Gekgkf3viNyTPpyeefrrOJfPE74mkDdO0OhBmOWbvAYeZza6GDpo1
-         LUOQ==
-X-Forwarded-Encrypted: i=1; AL+hErETVH+HDNDX0OhIa46SQ6+3Hb4L+3KWIwIrViZ9ngf2s/eI30RdzdWS1MJDXnK4vnblmB2ac3jNFsm3oZU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxgZm2mph9O6/c5jR0IBmP7I54H5jKi8Ouiy5T68DHLv8nCDB3
-	9tqAdksR58wFLJxoX1IeivS9j+HsEWHM7eQX+yco49HuzdfYZ3hMIx9S
-X-Gm-Gg: AZFdTZczztEFMGI6bHHi/rXid593n7whD3fY5q+D4vFin7pJwtqxiavybDwGNRaRBhO
-	eI9cLz8GESXtYtsAEUuwmQ1JImXJ1ROH5qDMgrzz3AmpnsGzpgM+axadCxHBkro1iNfFrhJS9nc
-	ZiWaFztB2NsqkVKf4AKMz7gq7rZRRuqrcspCIfAUk0b2Z4KOGF4DylH9+7Vs140AIC6VdHIqOcC
-	SNpHslhunn3SRG8G8JsmcyK4xrsciZya8lPQquiSQlp+qYbjipb9nDA+OxSo+oBLi0h30nVB2YX
-	T5hTsy8bHC6ye7x9D5l3eRsHt9dLJx7QD26MNpF9ewU0e7g4hKQsDcy1DGmOJ+Yy28N+8sA/yrD
-	R6o2XaT3B8hWwWschndwdaF2kCAqwjHv5mdTNa/LFoORH0utOoK3VyJ51c7G1gwF1kBFqe1bxri
-	HvBzFNsv0ri9rVGeFsT27Jwji0JuiQIqU8sxOadCOPsEVOjA5JIvxJYjeGywFqHHgbzK6xLoZ0u
-	37Lm80v3HjhwnxT0heoGW4I4onLVkKpC9Ot6R7Lx88dZU07dtuK67r6I5jZTmAl7U4q4ai+ARzM
-	1jfBL3El6B3YjZr4mUphe6NmxbWDKxx5wSh+Cv8fwWNxgdpmpOPv
-X-Received: by 2002:a17:90b:3c49:b0:3bb:f5c6:24e1 with SMTP id 98e67ed59e1d1-3bbf5c6251fmr10386096a91.8.1798392191204;
-        Sun, 27 Dec 2026 09:23:11 -0800 (PST)
-Received: from cc-lxf.w453y.xyz ([59.164.88.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb971ad0c3sm16252027a91.1.2026.12.27.09.23.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 09:23:10 -0800 (PST)
-From: Abdul Wasey <w453y.me@gmail.com>
-To: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-sctp@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	"Mohit P. Tahiliani" <tahiliani@nitk.edu.in>
-Subject: [PATCH net 2/2] selftests: net: sctp: test a peer restart in SHUTDOWN-RECEIVED state
-Date: Sun, 27 Dec 2026 17:22:53 +0000
-Message-ID: <20261227172253.4105668-3-w453y.me@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261227172253.4105668-1-w453y.me@gmail.com>
-References: <20261227172253.4105668-1-w453y.me@gmail.com>
+        d=1e100.net; s=20260707; t=1798393004; x=1798997804;
+        h=content-transfer-encoding:content-type:to:from:subject:message-id
+         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YTx3XhO8sPKoFUG16ccM2rlJ1IoGyP9+icKG02NVvZI=;
+        b=b4t9J2QSzrKqYBmMwmBLNga6XMICbK9g+rKhkr4LromD3iLmgSEPYQ4awGEWFME61Z
+         3hNi8kLirHqufdazykmbn40T08BsJzwuEu0rN9kWRNYpb8h70vWBS5aXrqp+WlqpYKBx
+         T4hsuW0Lh2oYoQoGgKobjYJQO7yL5W2U8Me/qMfGCY5Q+LVB7yG/rUfkJH7+kzsP8eYT
+         PCfQcaW53t0GZYt+jb3ZQRRwogrIeng+qb4BAlGf45YEKmAxH04lizKBjYazM5KfXXRx
+         NLtX9ZF0r8+6zXtp4qa7/ENfQbjfPU8jIRCXlfhHOy9tZj5YrFjJ8jXOQMWqA0Vq12Rv
+         Iqqw==
+X-Forwarded-Encrypted: i=1; AL+hErFrWLKxAgn/2UqFW3Npds4thlHJdR8d4rsxZpsQsN+qpgrrz8HAl5ekEx21263zXizue6wayfwbs6wXGMU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfdgxz6Rk9vpdT+5BVjziq+5gu1IqS23Q1I2oPfpWGA+eYZDgM
+	5APdoMWtWZZS/VRMdk6dDQVdVH0NamdQaf4PKx2+vZA8T7/Eh0xEgimnHSuOnA2oFH/IWItJmqH
+	ukrkiz51SnnloLWGoIiBdcVf6ePIAfZW8gNBaGpeD0b4EUYD7WLqiAEIx0pM=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,318 +58,582 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:538d:b0:4e9:eb70:b98 with SMTP id
+ 5614622812f47-5899debaf08mr14825899b6e.32.1798393004620; Sun, 27 Dec 2026
+ 09:36:44 -0800 (PST)
+Date: Sun, 27 Dec 2026 09:36:44 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b314cac.00b9346b.be1cf.0756.GAE@google.com>
+Subject: [syzbot] [fs?] KASAN: use-after-free Read in sys_mount
+From: syzbot <syzbot+f5c1c9e9db16ceed76b5@syzkaller.appspotmail.com>
+To: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	mikulas@artax.karlin.mff.cuni.cz, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Restart the client while the association of the server is in
-SHUTDOWN-RECEIVED state. If the server closed its socket, or shut it
-down for sending, the association has to be shut down. If the socket is
-still open, it has to stay up.
+Hello,
 
-netem drops the data sent by the server, to stay in this state, and the
-ABORT sent by the client, to hide the restart from the server.
+syzbot found the following issue on:
 
-Signed-off-by: Abdul Wasey <w453y.me@gmail.com>
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel..=
+.
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=3D13ff605b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=3D41ab6eb5fd48c4b=
+8
+dashboard link: https://syzkaller.appspot.com/bug?extid=3Df5c1c9e9db16ceed7=
+6b5
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Deb=
+ian) 2.44
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/70d2ca6ecb7d/disk-=
+a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/390ce71fc899/vmlinux-=
+a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/cf209b69c5a9/bzI=
+mage-a79543c1.xz
+
+AI-generated root cause summary:
+When an HPFS filesystem is mounted with `check=3Dnone` (`sb_chk =3D=3D 0`),
+`hpfs_map_fnode()` (`fs/hpfs/map.c`) skips all validation of the on-disk `s=
+truct
+fnode`, including bounds checks on `ea_offs`, `acl_size_s`, `ea_size_s`, an=
+d its
+extended attribute list. `hpfs_get_ea()` (`fs/hpfs/ea.c:138`)=E2=80=94as we=
+ll as
+`hpfs_read_ea()` and `hpfs_set_ea()`=E2=80=94iterates from `fnode_ea(fnode)=
+` to
+`fnode_end_ea(fnode)` without performing any bounds validation of its own, =
+so
+attacker-controlled 16-bit values can push `fnode_ea(fnode)` up to `0x1fffe=
+`
+bytes and `fnode_end_ea(fnode)` up to `0x2fffd` bytes past the 512-byte sec=
+tor
+buffer. This causes `strcmp(ea->name, key)` and `next_ea(ea)`/`ea_valuelen(=
+ea)`
+to walk out of bounds past the backing `buffer_head` page into adjacent
+direct-map memory; in the reported crash, that lands on a freed buddy page
+previously used by `shmem` (pfn `0x50883`), causing KASAN to report a
+use-after-free. Even with `sb_chk !=3D 0` (the default `check=3Dnormal`),
+`hpfs_map_fnode()` fails to verify that at least 4 bytes remain before call=
+ing
+`next_ea(ea)` and does not check that `ea->name` is NUL-terminated within
+`ea_end`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3Df5c1c9e9d=
+b16ceed76b5
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit=
+:
+Reported-by: syzbot+f5c1c9e9db16ceed76b5@syzkaller.appspotmail.com
+
+hpfs: filesystem error: invalid number of hotfixes: 2066844986, used: 20668=
+44985; already mounted read-only
+hpfs: filesystem error: improperly stopped
+hpfs: filesystem error: warning: spare dnodes used, try chkdsk
+hpfs: You really don't want any checks? You are crazy...
+hpfs: hpfs_map_sector(): read error
+hpfs: code page support is disabled
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+BUG: KASAN: use-after-free in strcmp+0xa7/0xb0 lib/string.c:265
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ do_mount fs/namespace.c:4534 [inline]
+ __do_sys_mount fs/namespace.c:4761 [inline]
+ __se_sys_mount fs/namespace.c:4738 [inline]
+ __x64_sys_mount+0x293/0x310 fs/namespace.c:4738
+ hpfs_read_inode+0x706/0x11c0 fs/hpfs/inode.c:63
+The buggy address belongs to the physical page:
+Read of size 1 at addr ffff8880508838a4 by task syz.4.553/8343
+
+CPU: 0 UID: 0 PID: 8343 Comm: syz.4.553 Tainted: G    B                syzk=
+aller #0 PREEMPT(full)=20
+Tainted: [B]=3DBAD_PAGE
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ ea_valuelen fs/hpfs/hpfs_fn.h:147 [inline]
+ next_ea fs/hpfs/hpfs_fn.h:152 [inline]
+ hpfs_get_ea+0xae2/0xc20 fs/hpfs/ea.c:138
+ hpfs_fill_super+0x1222/0x1f50 fs/hpfs/super.c:659
+ get_tree_bdev_flags+0x392/0x630 fs/super.c:2111
+ vfs_get_tree+0x92/0x320 fs/super.c:2171
+ fc_mount fs/namespace.c:1306 [inline]
+ do_new_mount_fc fs/namespace.c:4094 [inline]
+ do_new_mount fs/namespace.c:4170 [inline]
+ path_mount+0x794/0x2780 fs/namespace.c:4521
+ do_mount fs/namespace.c:4534 [inline]
+ __do_sys_mount fs/namespace.c:4761 [inline]
+ __se_sys_mount fs/namespace.c:4738 [inline]
+ __x64_sys_mount+0x293/0x310 fs/namespace.c:4738
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x42 pfn:0x50883
+flags: 0xfff00000000000(node=3D0|zone=3D1|lastcpupid=3D0x7ff)
+raw: 00fff00000000000 ffffea0001447d48 ffffea0001aac008 0000000000000000
+raw: 0000000000000042 0000000000000000 00000000ffffffff 0000000000000000
+page dumped because: kasan: bad access detected
+page_owner tracks the page as freed
+page last allocated via order 0, migratetype Movable, gfp_mask 0x140cca(GFP=
+_HIGHUSER_MOVABLE|__GFP_COMP), pid 8278, tgid 8277 (syz.0.533), ts 25824212=
+0330
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0xfd/0x120 mm/page_alloc.c:1893
+ prep_new_page mm/page_alloc.c:1901 [inline]
+ get_page_from_freelist+0xf24/0x31b0 mm/page_alloc.c:4030
+ __alloc_frozen_pages_noprof+0x2b0/0x3070 mm/page_alloc.c:5577
+ dput+0x1f/0x30 fs/dcache.c:1111
+ __fput+0x515/0xb50 fs/file_table.c:520
+ task_work_run+0x150/0x240 kernel/task_work.c:233
+ resume_user_mode_work include/linux/resume_user_mode.h:50 [inline]
+ __exit_to_user_mode_loop kernel/entry/common.c:70 [inline]
+ exit_to_user_mode_loop+0x1d8/0x710 kernel/entry/common.c:101
+ __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
+ syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [in=
+line]
+ syscall_exit_to_user_mode include/linux/entry-common.h:343 [inline]
+ do_syscall_64+0x661/0x7b0 arch/x86/entry/syscall_64.c:107
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Memory state around the buggy address:
+ ffff888050883780: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+ ffff888050883800: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+>ffff888050883880: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+ hpfs_read_inode+0x706/0x11c0 fs/hpfs/inode.c:63
+ vfs_get_tree+0x92/0x320 fs/super.c:2171
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Code: 48 c7 c2 e8 ff ff ff f7 d8 64 89 02 b8 ff ff ff ff c3 66 2e 0f 1f 84 =
+00 00 00 00 00 0f 1f 40 00 49 89 ca b8 a5 00 00 00 0f 05 <48> 3d 01 f0 ff f=
+f 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+R10: 0000000003a00041 R11: 0000000000000246 R12: 0000200000000040
+R13: 00007f1a75e5aea0 R14: 0000000000009e22 R15: 00002000000000c0
+ </TASK>
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x42 pfn:0x50883
+flags: 0xfff00000000000(node=3D0|zone=3D1|lastcpupid=3D0x7ff)
+page_owner tracks the page as freed
+page last allocated via order 0, migratetype Movable, gfp_mask 0x140cca(GFP=
+_HIGHUSER_MOVABLE|__GFP_COMP), pid 8278, tgid 8277 (syz.0.533), ts 25824212=
+0330
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0xfd/0x120 mm/page_alloc.c:1893
+ prep_new_page mm/page_alloc.c:1901 [inline]
+ get_page_from_freelist+0xf24/0x31b0 mm/page_alloc.c:4030
+ __alloc_frozen_pages_noprof+0x2b0/0x3070 mm/page_alloc.c:5577
+ alloc_pages_mpol+0x201/0x560 mm/mempolicy.c:2577
+ folio_alloc_mpol_noprof+0x36/0x270 mm/mempolicy.c:2596
+ shmem_alloc_folio+0x135/0x160 mm/shmem.c:2257
+ shmem_alloc_and_add_folio+0x371/0xd40 mm/shmem.c:2299
+ shmem_get_folio_gfp+0x69c/0x1af0 mm/shmem.c:2913
+ shmem_get_folio mm/shmem.c:3015 [inline]
+ shmem_write_begin+0x1a4/0x420 mm/shmem.c:3697
+ generic_perform_write+0x2e5/0xaa0 mm/filemap.c:4426
+ shmem_file_write_iter+0x10e/0x140 mm/shmem.c:3872
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x6af/0x1040 fs/read_write.c:672
+ ksys_write+0x12a/0x250 fs/read_write.c:724
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+page last free pid 5653 tgid 5653 ts 264011006208 stack trace:
+ reset_page_owner include/linux/page_owner.h:26 [inline]
+ __free_pages_prepare mm/page_alloc.c:1435 [inline]
+ free_unref_folios+0xa62/0x17c0 mm/page_alloc.c:3051
+ folios_put_refs+0x4ad/0x6d0 mm/folio.c:1068
+ folio_batch_release include/linux/folio_batch.h:106 [inline]
+ shmem_undo_range+0x4d5/0x1780 mm/shmem.c:1437
+ shmem_truncate_range mm/shmem.c:1582 [inline]
+ shmem_evict_inode+0x3b1/0xc30 mm/shmem.c:1726
+ evict+0x403/0xb90 fs/inode.c:829
+ iput_final fs/inode.c:2036 [inline]
+ iput.part.0+0x989/0x1050 fs/inode.c:2085
+ iput+0x30/0x40 fs/inode.c:2051
+ dentry_unlink_inode+0x403/0x4d0 fs/dcache.c:510
+ dentry_kill+0x25d/0xd30 fs/dcache.c:899
+ finish_dput fs/dcache.c:1075 [inline]
+ dput.part.0+0xd2/0x240 fs/dcache.c:1116
+ dput+0x1f/0x30 fs/dcache.c:1111
+ __fput+0x515/0xb50 fs/file_table.c:520
+ task_work_run+0x150/0x240 kernel/task_work.c:233
+ resume_user_mode_work include/linux/resume_user_mode.h:50 [inline]
+ __exit_to_user_mode_loop kernel/entry/common.c:70 [inline]
+ exit_to_user_mode_loop+0x1d8/0x710 kernel/entry/common.c:101
+ __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
+ syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [in=
+line]
+ syscall_exit_to_user_mode include/linux/entry-common.h:343 [inline]
+ do_syscall_64+0x661/0x7b0 arch/x86/entry/syscall_64.c:107
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Memory state around the buggy address:
+ ffff888050883780: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+ ffff888050883800: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+>ffff888050883880: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+                                  ^
+ ffff888050883900: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+ ffff888050883980: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+BUG: KASAN: use-after-free in next_ea fs/hpfs/hpfs_fn.h:152 [inline]
+BUG: KASAN: use-after-free in hpfs_get_ea+0xb0d/0xc20 fs/hpfs/ea.c:138
+Read of size 1 at addr ffff8880508838a8 by task syz.4.553/8343
+
+CPU: 0 UID: 0 PID: 8343 Comm: syz.4.553 Tainted: G    B                syzk=
+aller #0 PREEMPT(full)=20
+Tainted: [B]=3DBAD_PAGE
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
+gle 12/15/2026
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ print_address_description mm/kasan/report.c:378 [inline]
+ print_report+0x13d/0x4b0 mm/kasan/report.c:482
+ kasan_report+0xdf/0x1c0 mm/kasan/report.c:595
+ hpfs_fill_super+0x1222/0x1f50 fs/hpfs/super.c:659
+ vfs_get_tree+0x92/0x320 fs/super.c:2171
+ fc_mount fs/namespace.c:1306 [inline]
+ do_new_mount_fc fs/namespace.c:4094 [inline]
+ do_new_mount fs/namespace.c:4170 [inline]
+ path_mount+0x794/0x2780 fs/namespace.c:4521
+RSP: 002b:00007f1a75e5ae58 EFLAGS: 00000246 ORIG_RAX: 00000000000000a5
+R10: 0000000003a00041 R11: 0000000000000246 R12: 0000200000000040
+flags: 0xfff00000000000(node=3D0|zone=3D1|lastcpupid=3D0x7ff)
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0xfd/0x120 mm/page_alloc.c:1893
+ prep_new_page mm/page_alloc.c:1901 [inline]
+ get_page_from_freelist+0xf24/0x31b0 mm/page_alloc.c:4030
+ alloc_pages_mpol+0x201/0x560 mm/mempolicy.c:2577
+ folio_alloc_mpol_noprof+0x36/0x270 mm/mempolicy.c:2596
+ shmem_alloc_folio+0x135/0x160 mm/shmem.c:2257
+ shmem_alloc_and_add_folio+0x371/0xd40 mm/shmem.c:2299
+ shmem_get_folio_gfp+0x69c/0x1af0 mm/shmem.c:2913
+ shmem_get_folio mm/shmem.c:3015 [inline]
+ shmem_write_begin+0x1a4/0x420 mm/shmem.c:3697
+ generic_perform_write+0x2e5/0xaa0 mm/filemap.c:4426
+ shmem_file_write_iter+0x10e/0x140 mm/shmem.c:3872
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x6af/0x1040 fs/read_write.c:672
+ ksys_write+0x12a/0x250 fs/read_write.c:724
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+page last free pid 5653 tgid 5653 ts 264011006208 stack trace:
+ task_work_run+0x150/0x240 kernel/task_work.c:233
+ resume_user_mode_work include/linux/resume_user_mode.h:50 [inline]
+ __exit_to_user_mode_loop kernel/entry/common.c:70 [inline]
+ exit_to_user_mode_loop+0x1d8/0x710 kernel/entry/common.c:101
+ __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
+ syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [in=
+line]
+ syscall_exit_to_user_mode include/linux/entry-common.h:343 [inline]
+ do_syscall_64+0x661/0x7b0 arch/x86/entry/syscall_64.c:107
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Memory state around the buggy address:
+ ffff888050883780: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+ ffff888050883800: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+>ffff888050883880: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+                                  ^
+ ffff888050883900: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+ ffff888050883980: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+BUG: KASAN: use-after-free in ea_valuelen fs/hpfs/hpfs_fn.h:147 [inline]
+BUG: KASAN: use-after-free in next_ea fs/hpfs/hpfs_fn.h:152 [inline]
+BUG: KASAN: use-after-free in hpfs_get_ea+0xae2/0xc20 fs/hpfs/ea.c:138
+Read of size 1 at addr ffff8880508838a9 by task syz.4.553/8343
+
+CPU: 0 UID: 0 PID: 8343 Comm: syz.4.553 Tainted: G    B                syzk=
+aller #0 PREEMPT(full)=20
+raw: 0000000000000042 0000000000000000 00000000ffffffff 0000000000000000
+page dumped because: kasan: bad access detected
+ shmem_get_folio mm/shmem.c:3015 [inline]
+ shmem_write_begin+0x1a4/0x420 mm/shmem.c:3697
+ generic_perform_write+0x2e5/0xaa0 mm/filemap.c:4426
+ shmem_file_write_iter+0x10e/0x140 mm/shmem.c:3872
+ resume_user_mode_work include/linux/resume_user_mode.h:50 [inline]
+ __exit_to_user_mode_loop kernel/entry/common.c:70 [inline]
+ exit_to_user_mode_loop+0x1d8/0x710 kernel/entry/common.c:101
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+BUG: KASAN: use-after-free in ea_valuelen fs/hpfs/hpfs_fn.h:147 [inline]
+BUG: KASAN: use-after-free in next_ea fs/hpfs/hpfs_fn.h:152 [inline]
+BUG: KASAN: use-after-free in hpfs_get_ea+0xafa/0xc20 fs/hpfs/ea.c:138
+Tainted: [B]=3DBAD_PAGE
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
+gle 12/15/2026
+ hpfs_fill_super+0x1222/0x1f50 fs/hpfs/super.c:659
+Code: 48 c7 c2 e8 ff ff ff f7 d8 64 89 02 b8 ff ff ff ff c3 66 2e 0f 1f 84 =
+00 00 00 00 00 0f 1f 40 00 49 89 ca b8 a5 00 00 00 0f 05 <48> 3d 01 f0 ff f=
+f 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+ dentry_unlink_inode+0x403/0x4d0 fs/dcache.c:510
+ ffff888050883800: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+ ffff888050883980: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+Call Trace:
+ vfs_get_tree+0x92/0x320 fs/super.c:2171
+RSP: 002b:00007f1a75e5ae58 EFLAGS: 00000246 ORIG_RAX: 00000000000000a5
+ shmem_get_folio_gfp+0x69c/0x1af0 mm/shmem.c:2913
+ print_address_description mm/kasan/report.c:378 [inline]
+ print_report+0x13d/0x4b0 mm/kasan/report.c:482
+ vfs_get_tree+0x92/0x320 fs/super.c:2171
+ fc_mount fs/namespace.c:1306 [inline]
+ do_new_mount_fc fs/namespace.c:4094 [inline]
+ do_new_mount fs/namespace.c:4170 [inline]
+ path_mount+0x794/0x2780 fs/namespace.c:4521
+ do_mount fs/namespace.c:4534 [inline]
+ __do_sys_mount fs/namespace.c:4761 [inline]
+ __se_sys_mount fs/namespace.c:4738 [inline]
+ __x64_sys_mount+0x293/0x310 fs/namespace.c:4738
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f1a74faaf3a
+Code: 48 c7 c2 e8 ff ff ff f7 d8 64 89 02 b8 ff ff ff ff c3 66 2e 0f 1f 84 =
+00 00 00 00 00 0f 1f 40 00 49 89 ca b8 a5 00 00 00 0f 05 <48> 3d 01 f0 ff f=
+f 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f1a75e5ae58 EFLAGS: 00000246 ORIG_RAX: 00000000000000a5
+RAX: ffffffffffffffda RBX: 00007f1a75e5aee0 RCX: 00007f1a74faaf3a
+RDX: 0000200000000000 RSI: 0000200000000040 RDI: 00007f1a75e5aea0
+flags: 0xfff00000000000(node=3D0|zone=3D1|lastcpupid=3D0x7ff)
+ shmem_get_folio mm/shmem.c:3015 [inline]
+ shmem_write_begin+0x1a4/0x420 mm/shmem.c:3697
+ generic_perform_write+0x2e5/0xaa0 mm/filemap.c:4426
+ folios_put_refs+0x4ad/0x6d0 mm/folio.c:1068
+Read of size 1 at addr ffff8880508838ae by task syz.4.553/8343
+raw: 0000000000000042 0000000000000000 00000000f0000000 0000000000000000
+page dumped because: kasan: bad access detected
+page_owner tracks the page as freed
+ shmem_alloc_and_add_folio+0x371/0xd40 mm/shmem.c:2299
+ shmem_get_folio_gfp+0x69c/0x1af0 mm/shmem.c:2913
+ shmem_get_folio mm/shmem.c:3015 [inline]
+ shmem_write_begin+0x1a4/0x420 mm/shmem.c:3697
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x6af/0x1040 fs/read_write.c:672
+ ksys_write+0x12a/0x250 fs/read_write.c:724
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+page last free pid 5653 tgid 5653 ts 264011006208 stack trace:
+ __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
+ syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [in=
+line]
+ syscall_exit_to_user_mode include/linux/entry-common.h:343 [inline]
+ do_syscall_64+0x661/0x7b0 arch/x86/entry/syscall_64.c:107
+Call Trace:
+ hpfs_read_inode+0x706/0x11c0 fs/hpfs/inode.c:63
+ hpfs_fill_super+0x1222/0x1f50 fs/hpfs/super.c:659
+RAX: ffffffffffffffda RBX: 00007f1a75e5aee0 RCX: 00007f1a74faaf3a
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0xfd/0x120 mm/page_alloc.c:1893
+ iput+0x30/0x40 fs/inode.c:2051
+ <TASK>
+ fc_mount fs/namespace.c:1306 [inline]
+ do_new_mount_fc fs/namespace.c:4094 [inline]
+ do_new_mount fs/namespace.c:4170 [inline]
+ path_mount+0x794/0x2780 fs/namespace.c:4521
+R10: 0000000003a00041 R11: 0000000000000246 R12: 0000200000000040
+ alloc_pages_mpol+0x201/0x560 mm/mempolicy.c:2577
+ folio_alloc_mpol_noprof+0x36/0x270 mm/mempolicy.c:2596
+ dput+0x1f/0x30 fs/dcache.c:1111
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+BUG: KASAN: use-after-free in next_ea fs/hpfs/hpfs_fn.h:152 [inline]
+BUG: KASAN: use-after-free in hpfs_get_ea+0xb0d/0xc20 fs/hpfs/ea.c:138
+Read of size 1 at addr ffff8880508838b2 by task syz.4.553/8343
+
+CPU: 0 UID: 0 PID: 8343 Comm: syz.4.553 Tainted: G    B                syzk=
+aller #0 PREEMPT(full)=20
+Tainted: [B]=3DBAD_PAGE
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
+gle 12/15/2026
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ print_address_description mm/kasan/report.c:378 [inline]
+ print_report+0x13d/0x4b0 mm/kasan/report.c:482
+ kasan_report+0xdf/0x1c0 mm/kasan/report.c:595
+ next_ea fs/hpfs/hpfs_fn.h:152 [inline]
+ hpfs_get_ea+0xb0d/0xc20 fs/hpfs/ea.c:138
+RSP: 002b:00007f1a75e5ae58 EFLAGS: 00000246 ORIG_RAX: 00000000000000a5
+RAX: ffffffffffffffda RBX: 00007f1a75e5aee0 RCX: 00007f1a74faaf3a
+RDX: 0000200000000000 RSI: 0000200000000040 RDI: 00007f1a75e5aea0
+RBP: 0000200000000000 R08: 00007f1a75e5aee0 R09: 0000000003a00041
+R10: 0000000003a00041 R11: 0000000000000246 R12: 0000200000000040
+ folio_alloc_mpol_noprof+0x36/0x270 mm/mempolicy.c:2596
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+Tainted: [B]=3DBAD_PAGE
+page dumped because: kasan: bad access detected
+ __fput+0x515/0xb50 fs/file_table.c:520
+BUG: KASAN: use-after-free in strcmp+0xa7/0xb0 lib/string.c:265
+ fc_mount fs/namespace.c:1306 [inline]
+ do_new_mount_fc fs/namespace.c:4094 [inline]
+ do_new_mount fs/namespace.c:4170 [inline]
+ path_mount+0x794/0x2780 fs/namespace.c:4521
+
+
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x42 pfn:0x50883
+Tainted: [B]=3DBAD_PAGE
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
+gle 12/15/2026
+ shmem_alloc_folio+0x135/0x160 mm/shmem.c:2257
+ ksys_write+0x12a/0x250 fs/read_write.c:724
+Tainted: [B]=3DBAD_PAGE
+flags: 0xfff00000000000(node=3D0|zone=3D1|lastcpupid=3D0x7ff)
+ shmem_file_write_iter+0x10e/0x140 mm/shmem.c:3872
+page_owner tracks the page as freed
+ shmem_file_write_iter+0x10e/0x140 mm/shmem.c:3872
+page last free pid 5653 tgid 5653 ts 264011006208 stack trace:
+RSP: 002b:00007f1a75e5ae58 EFLAGS: 00000246 ORIG_RAX: 00000000000000a5
+RAX: ffffffffffffffda RBX: 00007f1a75e5aee0 RCX: 00007f1a74faaf3a
+RDX: 0000200000000000 RSI: 0000200000000040 RDI: 00007f1a75e5aea0
+RBP: 0000200000000000 R08: 00007f1a75e5aee0 R09: 0000000003a00041
+R10: 0000000003a00041 R11: 0000000000000246 R12: 0000200000000040
+R13: 00007f1a75e5aea0 R14: 0000000000009e22 R15: 00002000000000c0
+ </TASK>
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x42 pfn:0x50883
+flags: 0xfff00000000000(node=3D0|zone=3D1|lastcpupid=3D0x7ff)
+ shmem_alloc_folio+0x135/0x160 mm/shmem.c:2257
+ shmem_alloc_and_add_folio+0x371/0xd40 mm/shmem.c:2299
+ ksys_write+0x12a/0x250 fs/read_write.c:724
+ resume_user_mode_work include/linux/resume_user_mode.h:50 [inline]
+ __exit_to_user_mode_loop kernel/entry/common.c:70 [inline]
+ exit_to_user_mode_loop+0x1d8/0x710 kernel/entry/common.c:101
+ __exit_to_user_mode_prepare include/linux/irq-entry-common.h:207 [inline]
+ syscall_exit_to_user_mode_prepare include/linux/irq-entry-common.h:230 [in=
+line]
+ syscall_exit_to_user_mode include/linux/entry-common.h:343 [inline]
+ do_syscall_64+0x661/0x7b0 arch/x86/entry/syscall_64.c:107
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+ ffff888050883980: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+RAX: ffffffffffffffda RBX: 00007f1a75e5aee0 RCX: 00007f1a74faaf3a
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+ hpfs_fill_super+0x1222/0x1f50 fs/hpfs/super.c:659
+ get_tree_bdev_flags+0x392/0x630 fs/super.c:2111
+ vfs_get_tree+0x92/0x320 fs/super.c:2171
+ fc_mount fs/namespace.c:1306 [inline]
+ do_new_mount_fc fs/namespace.c:4094 [inline]
+ do_new_mount fs/namespace.c:4170 [inline]
+ path_mount+0x794/0x2780 fs/namespace.c:4521
+RIP: 0033:0x7f1a74faaf3a
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x42 pfn:0x50883
+ dentry_kill+0x25d/0xd30 fs/dcache.c:899
+ finish_dput fs/dcache.c:1075 [inline]
+ dput.part.0+0xd2/0x240 fs/dcache.c:1116
+ dput+0x1f/0x30 fs/dcache.c:1111
+ __fput+0x515/0xb50 fs/file_table.c:520
+ task_work_run+0x150/0x240 kernel/task_work.c:233
+
+ hpfs_read_inode+0x706/0x11c0 fs/hpfs/inode.c:63
+ hpfs_fill_super+0x1222/0x1f50 fs/hpfs/super.c:659
+RAX: ffffffffffffffda RBX: 00007f1a75e5aee0 RCX: 00007f1a74faaf3a
+RBP: 0000200000000000 R08: 00007f1a75e5aee0 R09: 0000000003a00041
+flags: 0xfff00000000000(node=3D0|zone=3D1|lastcpupid=3D0x7ff)
+ hpfs_fill_super+0x1222/0x1f50 fs/hpfs/super.c:659
+R13: 00007f1a75e5aea0 R14: 0000000000009e22 R15: 00002000000000c0
+ </TASK>
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x42 pfn:0x50883
+flags: 0xfff00000000000(node=3D0|zone=3D1|lastcpupid=3D0x7ff)
+page_type: f0(buddy)
+raw: 00fff00000000000 ffffea0001a69fc8 ffffea0001aac008 0000000000000000
+raw: 0000000000000042 0000000000000000 00000000f0000000 0000000000000000
+page dumped because: kasan: bad access detected
+page_owner tracks the page as freed
+page last allocated via order 0, migratetype Movable, gfp_mask 0x140cca(GFP=
+_HIGHUSER_MOVABLE|__GFP_COMP), pid 8278, tgid 8277 (syz.0.533), ts 25824212=
+0330
+ folio_batch_release include/linux/folio_batch.h:106 [inline]
+ shmem_undo_range+0x4d5/0x1780 mm/shmem.c:1437
+ shmem_truncate_range mm/shmem.c:1582 [inline]
+ shmem_evict_inode+0x3b1/0xc30 mm/shmem.c:1726
+ iput+0x30/0x40 fs/inode.c:2051
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+Call Trace:
+ shmem_get_folio_gfp+0x69c/0x1af0 mm/shmem.c:2913
+ iput_final fs/inode.c:2036 [inline]
+ iput.part.0+0x989/0x1050 fs/inode.c:2085
+ iput+0x30/0x40 fs/inode.c:2051
+ dentry_unlink_inode+0x403/0x4d0 fs/dcache.c:510
+ dentry_kill+0x25d/0xd30 fs/dcache.c:899
+ finish_dput fs/dcache.c:1075 [inline]
+ dput.part.0+0xd2/0x240 fs/dcache.c:1116
+ dput+0x1f/0x30 fs/dcache.c:1111
+ __fput+0x515/0xb50 fs/file_table.c:520
+ task_work_run+0x150/0x240 kernel/task_work.c:233
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+hpfs: hpfs_map_sector(): read error
+hpfs: hpfs_map_sector(): read error
+----------------
+Code disassembly (best guess):
+   0:	48 c7 c2 e8 ff ff ff 	mov    $0xffffffffffffffe8,%rdx
+   7:	f7 d8                	neg    %eax
+   9:	64 89 02             	mov    %eax,%fs:(%rdx)
+   c:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+  11:	c3                   	ret
+  12:	66 2e 0f 1f 84 00 00 	cs nopw 0x0(%rax,%rax,1)
+  19:	00 00 00
+  1c:	0f 1f 40 00          	nopl   0x0(%rax)
+  20:	49 89 ca             	mov    %rcx,%r10
+  23:	b8 a5 00 00 00       	mov    $0xa5,%eax
+  28:	0f 05                	syscall
+* 2a:	48 3d 01 f0 ff ff    	cmp    $0xfffffffffffff001,%rax <-- trapping in=
+struction
+  30:	73 01                	jae    0x33
+  32:	c3                   	ret
+  33:	48 c7 c1 e8 ff ff ff 	mov    $0xffffffffffffffe8,%rcx
+  3a:	f7 d8                	neg    %eax
+  3c:	64 89 01             	mov    %eax,%fs:(%rcx)
+  3f:	48                   	rex.W
+
+
 ---
- tools/testing/selftests/net/.gitignore      |   1 +
- tools/testing/selftests/net/Makefile        |   2 +
- tools/testing/selftests/net/sctp_restart.c  | 177 ++++++++++++++++++++
- tools/testing/selftests/net/sctp_restart.sh |  71 ++++++++
- 4 files changed, 251 insertions(+)
- create mode 100644 tools/testing/selftests/net/sctp_restart.c
- create mode 100755 tools/testing/selftests/net/sctp_restart.sh
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/tools/testing/selftests/net/.gitignore b/tools/testing/selftests/net/.gitignore
-index dfba4e133..095f3ea30 100644
---- a/tools/testing/selftests/net/.gitignore
-+++ b/tools/testing/selftests/net/.gitignore
-@@ -36,6 +36,7 @@ reuseport_dualstack
- rxtimestamp
- sctp_hello
- sctp_ifwdtsn
-+sctp_restart
- sk_bind_sendto_listen
- sk_connect_zero_addr
- sk_so_peek_off
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 5c9bec88f..a1e10b01a 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -94,6 +94,7 @@ TEST_PROGS := \
- 	run_netsocktests \
- 	rxtimestamp.sh \
- 	sctp_ifwdtsn.sh \
-+	sctp_restart.sh \
- 	sctp_vrf.sh \
- 	skf_net_off.sh \
- 	srv6_csum_complete_test.sh \
-@@ -170,6 +171,7 @@ TEST_GEN_FILES := \
- 	rxtimestamp \
- 	sctp_hello \
- 	sctp_ifwdtsn \
-+	sctp_restart \
- 	skf_net_off \
- 	so_netns_cookie \
- 	so_rcv_listener \
-diff --git a/tools/testing/selftests/net/sctp_restart.c b/tools/testing/selftests/net/sctp_restart.c
-new file mode 100644
-index 000000000..6b47227d5
---- /dev/null
-+++ b/tools/testing/selftests/net/sctp_restart.c
-@@ -0,0 +1,177 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Helper for sctp_restart.sh: restart the client while the association of the
-+ * server is in SHUTDOWN-RECEIVED state, and check if it stays up.
-+ *
-+ * Runs in the server's netns, the client's sockets are created in the other.
-+ */
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <sched.h>
-+#include <stdbool.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <arpa/inet.h>
-+#include <netinet/in.h>
-+#include <sys/socket.h>
-+#include <sys/time.h>
-+#include <linux/sctp.h>
-+
-+#include "kselftest.h"
-+
-+#ifndef SOL_SCTP
-+#define SOL_SCTP	132
-+#endif
-+
-+#define SRV_ADDR	"10.0.0.1"
-+#define CLI_ADDR	"10.0.0.2"
-+#define SRV_PORT	5000
-+#define CLI_PORT	5001
-+
-+static void die(const char *what)
-+{
-+	fprintf(stderr, "%s: %s\n", what, strerror(errno));
-+	exit(KSFT_FAIL);
-+}
-+
-+static void set_loss(const char *ns, bool on)
-+{
-+	char cmd[256];
-+
-+	if (on)
-+		snprintf(cmd, sizeof(cmd),
-+			 "tc -n %s qdisc add dev veth0 root netem loss 100%%",
-+			 ns);
-+	else
-+		snprintf(cmd, sizeof(cmd), "tc -n %s qdisc del dev veth0 root",
-+			 ns);
-+	if (system(cmd)) {
-+		fprintf(stderr, "failed: %s\n", cmd);
-+		exit(KSFT_FAIL);
-+	}
-+}
-+
-+static int sctp_socket(const char *addr, int port)
-+{
-+	struct sockaddr_in sa = {
-+		.sin_family = AF_INET,
-+		.sin_port = htons(port),
-+	};
-+	/* Don't retransmit the lost data during the test. */
-+	struct sctp_rtoinfo rto = {
-+		.srto_assoc_id = SCTP_FUTURE_ASSOC,
-+		.srto_initial = 30000,
-+		.srto_min = 30000,
-+		.srto_max = 60000,
-+	};
-+	struct timeval tv = { .tv_sec = 2 };
-+	int fd, one = 1;
-+
-+	fd = socket(AF_INET, SOCK_STREAM, IPPROTO_SCTP);
-+	if (fd < 0)
-+		die("socket");
-+	if (setsockopt(fd, SOL_SCTP, SCTP_RTOINFO, &rto, sizeof(rto)))
-+		die("SCTP_RTOINFO");
-+	if (setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one)))
-+		die("SO_REUSEADDR");
-+	if (setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv)))
-+		die("SO_RCVTIMEO");
-+	inet_pton(AF_INET, addr, &sa.sin_addr);
-+	if (bind(fd, (struct sockaddr *)&sa, sizeof(sa)))
-+		die("bind");
-+	return fd;
-+}
-+
-+static void do_connect(int fd)
-+{
-+	struct sockaddr_in sa = {
-+		.sin_family = AF_INET,
-+		.sin_port = htons(SRV_PORT),
-+	};
-+
-+	inet_pton(AF_INET, SRV_ADDR, &sa.sin_addr);
-+	if (connect(fd, (struct sockaddr *)&sa, sizeof(sa)))
-+		die("connect");
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	struct linger abort_on_close = { .l_onoff = 1 };
-+	int lfd, sfd, cfd, srv_ns, cli_ns;
-+	const char *srv, *cli, *mode;
-+	bool up, want_up;
-+	char path[256];
-+	char buf[100];
-+	ssize_t n;
-+
-+	if (argc != 4) {
-+		fprintf(stderr, "usage: %s <server netns> <client netns> <close|shutdown|open>\n",
-+			argv[0]);
-+		return KSFT_FAIL;
-+	}
-+	srv = argv[1];
-+	cli = argv[2];
-+	mode = argv[3];
-+	want_up = !strcmp(mode, "open");
-+
-+	srv_ns = open("/proc/self/ns/net", O_RDONLY);
-+	snprintf(path, sizeof(path), "/run/netns/%s", cli);
-+	cli_ns = open(path, O_RDONLY);
-+	if (srv_ns < 0 || cli_ns < 0)
-+		die("open netns");
-+
-+	lfd = sctp_socket(SRV_ADDR, SRV_PORT);
-+	if (listen(lfd, 1))
-+		die("listen");
-+
-+	if (setns(cli_ns, CLONE_NEWNET))
-+		die("setns");
-+	cfd = sctp_socket(CLI_ADDR, CLI_PORT);
-+	do_connect(cfd);
-+	sfd = accept(lfd, NULL, NULL);
-+	if (sfd < 0)
-+		die("accept");
-+
-+	/* The data is lost: the server stays in SHUTDOWN-RECEIVED. */
-+	set_loss(srv, true);
-+	memset(buf, 0, sizeof(buf));
-+	if (send(sfd, buf, sizeof(buf), 0) != sizeof(buf))
-+		die("send");
-+	if (shutdown(cfd, SHUT_WR))
-+		die("client shutdown");
-+	n = recv(sfd, buf, sizeof(buf), 0);
-+	if (n) {
-+		fprintf(stderr, "server: no end of file after the client's SHUTDOWN\n");
-+		return KSFT_FAIL;
-+	}
-+
-+	if (!strcmp(mode, "close")) {
-+		if (close(sfd))
-+			die("server close");
-+	} else if (!strcmp(mode, "shutdown")) {
-+		if (shutdown(sfd, SHUT_WR))
-+			die("server shutdown");
-+	}
-+
-+	/* The ABORT is lost: the server doesn't see the client going away. */
-+	set_loss(cli, true);
-+	if (setsockopt(cfd, SOL_SOCKET, SO_LINGER, &abort_on_close,
-+		       sizeof(abort_on_close)))
-+		die("SO_LINGER");
-+	close(cfd);
-+	set_loss(cli, false);
-+	set_loss(srv, false);
-+
-+	cfd = sctp_socket(CLI_ADDR, CLI_PORT);
-+	do_connect(cfd);
-+	n = recv(cfd, buf, sizeof(buf), 0);
-+	up = n < 0 && errno == EAGAIN;
-+	if (up != want_up) {
-+		fprintf(stderr, "%s: the restarted association %s\n", mode,
-+			up ? "stays up" : "was shut down");
-+		return KSFT_FAIL;
-+	}
-+	return KSFT_PASS;
-+}
-diff --git a/tools/testing/selftests/net/sctp_restart.sh b/tools/testing/selftests/net/sctp_restart.sh
-new file mode 100755
-index 000000000..1686ab673
---- /dev/null
-+++ b/tools/testing/selftests/net/sctp_restart.sh
-@@ -0,0 +1,71 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# SCTP association restart by the peer in SHUTDOWN-RECEIVED state.
-+#
-+# TOPO: CLI_NS (veth0, 10.0.0.2) <---> (veth0, 10.0.0.1) SRV_NS
-+#
-+# The checks are done by sctp_restart, see there.
-+
-+source lib.sh
-+
-+ALL_TESTS="
-+	test_closed
-+	test_shutdown
-+	test_open
-+"
-+
-+setup()
-+{
-+	setup_ns CLI_NS SRV_NS || return
-+	defer cleanup_all_ns
-+
-+	ip -n "$SRV_NS" link add veth0 type veth peer name veth0 \
-+		netns "$CLI_NS" || return
-+	ip -n "$SRV_NS" addr add 10.0.0.1/24 dev veth0 || return
-+	ip -n "$CLI_NS" addr add 10.0.0.2/24 dev veth0 || return
-+	ip -n "$SRV_NS" link set veth0 up || return
-+	ip -n "$CLI_NS" link set veth0 up || return
-+}
-+
-+# $1: what the server does with its socket, $2: description
-+run_helper()
-+{
-+	RET=0
-+	setup
-+	check_err $? "setup failed"
-+	if [ "$RET" -eq 0 ]; then
-+		ip netns exec "$SRV_NS" \
-+			./sctp_restart "$SRV_NS" "$CLI_NS" "$1"
-+		check_err $?
-+	fi
-+	log_test "$2"
-+}
-+
-+test_closed()
-+{
-+	run_helper close "restart on a closed socket is shut down"
-+}
-+
-+test_shutdown()
-+{
-+	run_helper shutdown "restart after shutdown(SHUT_WR) is shut down"
-+}
-+
-+test_open()
-+{
-+	run_helper open "restart on an open socket stays up"
-+}
-+
-+require_command tc
-+modprobe -q sctp
-+if [ ! -d /proc/net/sctp ]; then
-+	echo "SKIP: SCTP not available"
-+	exit "$ksft_skip"
-+fi
-+
-+trap defer_scopes_cleanup EXIT
-+
-+tests_run
-+
-+exit "$EXIT_STATUS"
--- 
-2.53.0
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
