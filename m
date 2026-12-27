@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798384935;
-	b=cuUpPWVvCQ3P42Vick5C4OPE46n6eEhy5l4U0cGzl+sZ5aUXCNSsqBnT86GL9G5orDd+
-	 yBVY+tav8Lu2fzI69H9vZxQywDyT3LFFLX7MfPLIw/0oT/kK/PN6jBSNt3MiiXjtXME7R
-	 VFUnrmbKKPz1z7PYZP1y0KsXH2lgdJOHQU6jTgRhm6iB3Ok5Twru1zPFvh0J+CU9YvxFY
-	 Yl/RDiz8FYjMA6LGi6Iyn142oenRFkLOZsdwAzc1NLV9ANf/Qd9APAgzyrB3SDPK/bJBx
-	 pbaTuUOVCq4rAasSt2go1at/5CO9ZzMetJXoGJrnEKoHiOAWhf8PLHtzCDLNcEFiRyA==
+	t=1798384936;
+	b=qregAkUJFXx0QRp3kRSOl7CMwPBtZUKcOKpMsVsWwgev+glsY8IMV5UUOjqK5KvF2xMX
+	 1OqVr3Upoeq/W/Z0nPF2Ods7PBO3BgHEwQHL2WKtN+rzz80xBcPlzB4lxfnv9TzwyfH6P
+	 /9ZI6hDIWDRLZ73KwTY6sZ+DUMapR8AolBQ0cXN7rS3bsItzTtoT3hgyPCwkcR4Dj4rQJ
+	 cMhbXy4knPclMcYsygTanMi/LgoS84pPQ+PUr9sm2JHyvNIVFypWmKCDToSmyjxScRUcQ
+	 925N+J1ig9tNxVDUTlK3iLOew9XcKuZGBdTStSKXBSdTykwEF2sNs9Ig86YfwpaSYLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798384935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798384936;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/fTnpjJw8ThAFh3DKn0mmGYwS8FMZbeAXPxqzYeCx1o=;
-	b=eE14HGbf09Y4BFzZ0BHY7jcCPscXzd/GcdAbLeN58ZzRSCDGHJsmuj09NDMUURRQ9z2A
-	 wyQK8h3MqIFsxRCZ5aw7eRrrcAF5xuL0dSFzh4fVNyffsooWmqdTeUH0qASwkzEAcPscx
-	 dzwnBOsHQaJ6Rfk3hfC6IH5gfVlrptcuaoDs0PF1Q/oliMw2dBtQsAej75tsBYRCbX8Wv
-	 YUrQzitgLr5lkBX+DdjZaGvUybyH74eGORDGo14EhAGaJykFBD1r8+DBUmamzEZlQqlZa
-	 1bAtzeG1lg7Mw1/QSvtnlu9mijuLxF65s04MRcNdFDs3CuoMPIRnqCrTqov9ke/uMbw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=MMb2WgRl+UG5R5zt1d9tePCiMHnruNTLHY4HYJ+kpVI=;
+	b=SBiWhEbeHvI+9zfnghNj2Pdas01ZDXFYgCScPLsMDaGrkgbAFiRuESrk7jmQAIY31zki
+	 2lM+eBtIZ5rYqTZpSy4Gc9hKzLUeKmFasIJgaZ2v7Gm57OcylPL8TE5UtfmQ9lPKdLalF
+	 pjHcJi5EVlnNEDqUuNeUfqDO60yHkuu7ad/75VwQiEkRlnWfMGl1J8Sdip17//QuLnSfJ
+	 RawIrcQLuYzWHrMxFEULiwhOoGmM3jmWb2lQWU9XaOU/PMzPmwB4P9eQE9qCe/zTeRS9q
+	 LgglAJoeii+zJGgLTEEgUAhRZ+rt3N36GsIvWtGJfjqzyKPApTMWsL5iU8+Aoug3q+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CrqF73W4;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O2rH0ckM;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315D7606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:22:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 315D7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32321606A329
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:22:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32321606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CrqF73W4
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso36112075e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:22:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O2rH0ckM
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso43058385e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:22:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798384933; x=1798989733; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/fTnpjJw8ThAFh3DKn0mmGYwS8FMZbeAXPxqzYeCx1o=;
-        b=CrqF73W4pvueJve4Rya22vMChCQXyKmcK+wl9dLDhk3nECyVac3zB/x3tzlYsy6QZF
-         qNkkx/toC16j+Z6xUbCkOtkYH3yVuwFSgujSlS01RkhG4hrsFP96l2tRH0gqQporUIwt
-         MAwEVseR2yr30SxGen1Hazqy/o4gr6N83hTIhEyTm1bz3eBVXZ1RzNtlMfzjro7P05lc
-         qecJSTiOQ0zsX/K135Po4XE2yGEsJPh//NMsMmcqzlgbRJOUbADuGyvvZAYGL1ijGyk1
-         VrqFQOas3QzC2X/gDspcxgykJl6Y+Z+yI0H50u0po/oQuh5Av7+848w6UyXcp7tacl1W
-         TB2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798384933; x=1798989733;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798384934; x=1798989734; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/fTnpjJw8ThAFh3DKn0mmGYwS8FMZbeAXPxqzYeCx1o=;
-        b=WMZ/Jhbl/+9v4tS1vaIEnAtCqh5VOdF8rolAetcvPoSNORmhxc1FObrmT8VIAT9AID
-         2ggz7fbd9fYwOtgWOZolzOT7MZxJD+5rUcAvCyEr40fpXzbYugANw/ViMeoPfCoh38+X
-         O/6fF/jVxNvm6reP5BgrhGdEZM3FB3qayEOjymeW31uQqPEAV8+U6Xx4rOQDqdrCgyft
-         yIVqncgFeEzAtU195gWJ/NN94SMNrJe9gP2onWDMgZpMhnKZSt8g/BWMDeSS9CFdwcIj
-         MnwDgpo7av8btYTyw6NEu3WsvtRe42juDHN0k7mV9uP/p7fgCgMLt+NOMEDXJqkE4Ixp
-         xd5A==
-X-Forwarded-Encrypted: i=1; AL+hErHei4trj0MrgsAyt4ECAJ7QSWC3eOJgMEcIoXV+rOFxnBLCYvC0tksg4GJtwGYnZFx/8wHKisA3BDfKFo4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3hsj5v/YBHZfCJJJ5vpSqmPKQ+hfZJMEOviwBDlzQ0+JtW7TH
-	YE3WJnBUUmwxJyhO9VS20uFQdMSZh+qAhUX+9qglYeYemaj+F6OSVT34
-X-Gm-Gg: AZFdTZdXl/qOvyzojaaK7zmd0dptuokpJUpbh+bhTob5OI70ZAhYBw6gzb6ymLtp6qe
-	5WL2+bWDfOhfcRSZjTmDjBvi+ub8Ntei2hXvufnYJi4ODTMQxvovts6e4GG4JP+Y8IjTMhZhXS3
-	ame7zH1B929xO+jCVicYcZLu4BhiKizsAZ88eIXQWiK5nj9Z4o+kHZp54t0zN09LBgE4xNVH92h
-	DyVBPUySgZ+XAyaO6S8CAtaEVtOQMJt+k8JVIdo51Woe8ISCwxvLEuIQuDWF+Eg+4g1j0ojyAir
-	JpEoFzwFsZ5tGYARz56EkQpyG21RUHjPqp+vVHUthCySVaDgbm3P/mtGNSQnfIswafuY8Hgmjrm
-	3kqDD4NlngSwitFlHGN//0Bza1JlaZX8IIrSBaxkYXWvjH7pCRJuqNOyOXY9kopppwp0Zs+7sla
-	4qsXaRPgit4ehRdiiJw4qvpR5Omo0CvNljmmw5eF0PkAGVWw6jRj+Iem66Me5yT6oWwDioWHJwD
-	m+/oI+Yx7qHZJGLZwpmjb48OJSdHIytVOcA1NyTuHFnOJNm6x5iL+t7lgjbsfS/lwgWIzZdwPqB
-	enjHZEqFefjXNX3tAqE+7VdNWXOnXc60AxTNEyOOu4EdzWIgDlwwYamqc7ztCfDZfhyiFU6oW1/
-	hsFsX1rCuC1CUl4MLbstw5Vqp6lmJUnA8+OWQYg5KP+9ldN5GlpUbTGIu1ko0oQtLfg9B0VvEox
-	UwdslfVL0adFzy07eX23NSKldLuTz/0D+0OlXDuVT9j/bSE4ThUMhQwI9304+JGwojzjYRxrB4M
-	g==
-X-Received: by 2002:a05:600c:c107:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bdcf85bd45mr220551925e9.1.1798384933324;
-        Sun, 27 Dec 2026 07:22:13 -0800 (PST)
+        bh=MMb2WgRl+UG5R5zt1d9tePCiMHnruNTLHY4HYJ+kpVI=;
+        b=O2rH0ckM7uezb3W1U2YFHVvjtUzKFEMqaBlrxgwYMDHgG+HfQYHgutDXuqzxCb0hpn
+         5xfeJCwEz8oOhGAk5+9a0zLPY9nyLGroRrIqdh9ic5HeIKM4OmKGW7PTn0690e26kw6B
+         EPXBN1Bl/H4SGAF0cgaltfCR325aAbyvd2I9qGcTgrgtv1GKIz6bvpl3J18noExCBtDr
+         yX87SFf2THRx/Fd6aTRDBM71NZ7CWzc3U7MdN166E+M6kk0qZy25fRl4TIr95PwQOr3t
+         f/3Ap4x59l2patjalhLdSU6aUWQ9FhVOBx4eOJJJuJlRUBYRI0K9Y7k2sblYxAvovhuc
+         4hpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798384934; x=1798989734;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MMb2WgRl+UG5R5zt1d9tePCiMHnruNTLHY4HYJ+kpVI=;
+        b=g30MceZkjrDURyD4qVTnpU4zb3Awye/r9fMfJTX0cCnbr6t9U+xhL6NmQNNZlrJp0B
+         J0zJFgWZEk0VaI0mS2wm/FIsHH7jb4r0NupoVkjhupwZjDWk+ozKbDQg+nkyNxypnlE8
+         vUoP07/FG5/SAgI6OAREphFS1yFO9aY7q0Bm8HRTKZT0PTwZ8X4ImCHlIBNKcx+4Au81
+         NiPz/p2+QHG/l90tPqCYiD6FzK5KV/4ljKs1yY8X97eakoxqwlSMj+4CqVJx5pvU6iZY
+         FI7W1uMNl7kbzVKfby+YRDW07LPFDDtf3yNBy++bi+rEdN8Q6eogw/X+cCr0swB5KO7B
+         whdA==
+X-Forwarded-Encrypted: i=1; AL+hErG6PAOtMJ4QB1LsFCMNnHrscIkyKi6BBz68dhvDc8/ML3mimaSDNzAjUn1hTWcxi3rNEHB1WlTF1llSoDE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYCao15D+eJ90mgjIxAv4cY0Nspa67OY4M/8bKb/2ACRrmBuAH
+	eN713DzDzfJF0pDKC6YnImItFomRjt2/mj0jY8quuyDhaCZ4qO92WcaA
+X-Gm-Gg: AZFdTZeLOEO0uxhduUfJR803KA8gNmyP90RJpZG87+bupYoEZlh96J/+bnS9tGYpPdw
+	mj3jV8wWwhnOfmIVMNaCE0+s95nNtc39bPSo5/ZaapW7xKSh8WcJFOdO0uNvDE2fSkaxXY4kobs
+	8Z1XKAU6rRh3JprhosAdXDGrQME2+tR0+MAS2hZaVJ9WKZ2zpnkJ8Ys+1IgLCxAcDBDL5zACJy/
+	dafaouYSkHMifvPz9/bEDRhf34oDa/SnInz3Ry3yhp5V22xwgYzKwXf7BOCXt2Mdvo3GmUW9qcm
+	7wOsMLfug+5EXH2Wg92rOVxV67WpAJvRoP41VK7N2CSzBHXyB+2UG+xth36MUMVi0Q2g/l2bGqQ
+	mmZ8+N/zmolRVrucTag6BRvWFaSc3WN7jY07QaGh1qD/XyISFsGWynmIuOEvdFZcRMObWXsZP1o
+	DtIvSa98tWVs6q/rrokeg1hU+6sEtBy7H7bTpVQSKOKsFGc7VS04r4buiHie3zs5ZhzEemDXSpz
+	0AeiNOLD+Ml87uiyOlSKaWY8AWCeYgiBsqt09Snfo3+G9IqsvZf8RvRMtCVOM+TAnm2UGD6I3BD
+	Ap5mJ8ugBjXklKmCGMPS1CVkpkCozr3iJpnZqhXSYD5dp5jnHIk96gUULvfCKUesZuqZ5/io5V9
+	5I0gET8qYWHmv5hhLiJJF4ZO1T2zRsw40t+olvM3++YccjdSYdnehr3xxQRODnmGTjuYnnkuI42
+	PMTFUsWQMy8JUsTL1oMZdH2lLAGfrwZ33K7qQS4gnUo0A6I8pYXpxHltNqx6v6jGXe+/mkzdrgC
+	w==
+X-Received: by 2002:a05:600c:3ba7:b0:4bd:c227:dea0 with SMTP id 5b1f17b1804b1-4bdcf8b92e8mr288155815e9.10.1798384934531;
+        Sun, 27 Dec 2026 07:22:14 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-a031-d5f9-01fd-ca52.ipv6.o2.cz. [2a00:1028:8388:a84e:a031:d5f9:1fd:ca52])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm621942025e9.9.2026.12.27.07.22.12
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm621942025e9.9.2026.12.27.07.22.14
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 07:22:13 -0800 (PST)
+        Sun, 27 Dec 2026 07:22:14 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: Michael Ellerman <mpe@ellerman.id.au>,
@@ -88,11 +89,14 @@ Cc: Michael Ellerman <mpe@ellerman.id.au>,
 	Ritesh Harjani <ritesh.list@gmail.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] powerpc/64e: Make KUAP work again
-Date: Sun, 27 Dec 2026 16:22:10 +0100
-Message-ID: <20261227152212.24084-1-pepe.schlehofer@gmail.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 2/2] powerpc/64e: Enable KUAP again
+Date: Sun, 27 Dec 2026 16:22:12 +0100
+Message-ID: <20261227152212.24084-3-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261227152212.24084-1-pepe.schlehofer@gmail.com>
+References: <20261227152212.24084-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,31 +108,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-KUAP has been off on 64-bit Book3E since v6.6, and the TLB miss handler
-of the e6500 never had the check for it.
+Commit 26e041208291 ("powerpc/kuap: Use MMU_FTR_KUAP on all and refactor
+disabling kuap") made KUAP depend on MMU_FTR_KUAP. setup_cpu_spec() sets
+that feature on 32-bit and setup_kuap() sets it on 64-bit Book3S, but
+nothing sets it on 64-bit Book3E. Its setup_kuap() only clears it for
+nosmap.
 
-The order matters. With only the second patch, an access that KUAP
-should refuse leaves a TLB entry on the e6500 that is valid for every
-process.
+The kernel still prints that it activates KUAP there, but LKDTM shows
+that it does not work:
 
-Tested in QEMU with corenet64_smp_defconfig on e5500 and e6500: LKDTM,
-the usercopy KUnit tests, huge pages, two CPUs and nosmap. QEMU does not
-emulate the hardware tablewalk of the e6500, so I added that locally for
-the test. I do not have the hardware.
+  lkdtm: FAIL: survived bad read
 
-I also have a small test program and can send it to the maintainers in
-private.
+Set the feature in setup_cpu_spec() for 64-bit Book3E, too. On the e6500
+this needs the check for KUAP faults from the previous patch.
 
-Josef Schlehofer (2):
-  powerpc/64e: Check for KUAP faults on e6500
-  powerpc/64e: Enable KUAP again
+Fixes: 26e041208291 ("powerpc/kuap: Use MMU_FTR_KUAP on all and refactor disabling kuap")
+Cc: stable@vger.kernel.org
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+---
+ arch/powerpc/kernel/cputable.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
- arch/powerpc/kernel/cputable.c       |  7 +++++--
- arch/powerpc/mm/nohash/tlb_low_64e.S | 13 +++++++++++--
- 2 files changed, 16 insertions(+), 4 deletions(-)
-
-
-base-commit: 18aa406c518c80e1665c73b7295b7c7a4e296a17
+diff --git a/arch/powerpc/kernel/cputable.c b/arch/powerpc/kernel/cputable.c
+index 4731e27bb..8046467c2 100644
+--- a/arch/powerpc/kernel/cputable.c
++++ b/arch/powerpc/kernel/cputable.c
+@@ -67,8 +67,11 @@ static struct cpu_spec * __init setup_cpu_spec(unsigned long offset,
+ 		t->cpu_features |= old.cpu_features & CPU_FTR_PMAO_BUG;
+ 	}
+ 
+-	/* Set kuap ON at startup, will be disabled later if cmdline has 'nosmap' */
+-	if (IS_ENABLED(CONFIG_PPC_KUAP) && IS_ENABLED(CONFIG_PPC32))
++	/*
++	 * Set kuap ON at startup, will be disabled later if cmdline has 'nosmap'.
++	 * Book3S/64 sets it in setup_kuap().
++	 */
++	if (IS_ENABLED(CONFIG_PPC_KUAP) && !IS_ENABLED(CONFIG_PPC_BOOK3S_64))
+ 		t->mmu_features |= MMU_FTR_KUAP;
+ 
+ 	*PTRRELOC(&cur_cpu_spec) = &the_cpu_spec;
 -- 
 2.54.0 (Apple Git-157)
 
