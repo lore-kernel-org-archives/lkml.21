@@ -1,99 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798410925;
-	b=HWx64pv7uqzynYdS+n9JhgqF8haY7ca65m3+ui9SzQoizVR4AgSymKKtT7pmgB25iCtZ
-	 jNYi4lErkyeOY7VTx7PUUhUE6skQEd1eUxOb+C0uj7ohns3FslMHAERoNZjckTAU2dQj1
-	 c6VfnzR6ssQmZ3Z9ZaaUZ3uaM5i5J74isTccJeytHNvUVwdk4JW6Rvmlwv33UIcmyuWX6
-	 pzaJFMCbzncAeY41ZwnGGH7M59MY6HCyCqt3Z9f+6cXLqVONZFIiAdxYG4o7+LDKKOJUV
-	 voBg+NRLt+EKkeGq3MoQbYqlEbEvKUlVtqLJkMSZKTntHZuFqr88LtinRSyicL+jaMA==
+	t=1798411366;
+	b=N95hki6cGRL3b2lDULFvaHNrTsgkGEZ0xEyMl4M2g5Q/y/JB3/enEGhBJ0RMV1g6TJDL
+	 n7VynnfRxSlAfwBDrmyzOtvs3KTJq08CTCEhwAVTYejOqWPpZWi1a6TdJQcwjvZOVC86v
+	 nzXmyvxNfOgRPT45kXDkx/TaQjESUffvzUD+jju7XQEhXzE27QRjimktovmy89KTSiELT
+	 K+CLgw1sq6S1BfCnBWHcAU4j1tPsiUWU2+bQIR24wIjuSVPacrsyAayGYs8TPcsZl1dQa
+	 tTwSzvirW3xmddm2YxA+mXcvbv1BYGpcZflVBfWJVJGQ5W1bMs4vtbxlI1lpstzHRlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798410925;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=15q3xHRlsANUGJGn0KoA27+UMmQxNV2h4tvXuOA/WiE=;
-	b=rgyGrcKJsKsQAm4MDdgl8E9pttyVQNfTY+I1CuoeFKSQHFna65kRmZTmkXhvtDw1rZ3P
-	 /gTMH1VpYGFW3sLbfGKBC7T8B3VSWArhNxTvbEWQZzGLzL40s4/Kq6iz5MRNw+uksLPdk
-	 5/cowpVIgBG99jAnP3v6TaVHh8xekqrGztOCQCJVn/oKpnx8Pv+JWJE2SqDFysM7bvBtR
-	 rjd5hiCyeV2hdYQcZtDRfcprdo5GR1BrqAkA15IcIQGFeoEELi7DplrwnhAnvSvjfiMPh
-	 1DExO91FoHkuX19AVoEXDrOXsY1tc+Gvki+YLGxd+kQZSTAVlnRYvZeA1wtzmozfmYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798411366;
+	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
+	 References:Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=7Jq1HD+4/Q4jtAbMF+xPgJPZr+BbmUqMmIdAiAZZwUU=;
+	b=ZDVaJBaIOG/4foVyUzoLFLE39MyR9T9JCZ0LLSgMFkLxc8lLurRJPNtWTGBy1t3nayUk
+	 9Wldao7PYkDeM1G/WkLkj5NcMUaPOxu34L7Oi3RcCJbJPFBNI1E/NZZF7G4kmyYljyHbt
+	 8LAZYMZDeA/HZJp4RJVKsvmlvbtpNkWaqm8/IxVpkb6LljMnuUQhoezoxeleBabGj6wNp
+	 ufYbGlwkWXYJMihGIBiNVJwLXSI8q0l6vOJpHjG1VACLMIfGC7D0mRPfjIqITmWJJ/DKM
+	 k2ku5CAgAZGUtZfTCSgMYnJVdo384Hk0jIapdHhg4wMol3LRnRmj4bqQAYhxAvEfP2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vgg510Ae;
-	arc=none smtp.remote-ip=74.125.225.133
-Received: from mail-wm2-f5.google.com (mail-wm2-f5.google.com [74.125.225.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjwnsDGn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D44FE606A684
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 22:35:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D44FE606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCAE606A31F;
+	Sun, 27 Dec 2026 22:42:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vgg510Ae
-Received: by mail-wm2-f5.google.com with SMTP id 5b1f17b1804b1-4bc1e2f10b9so15806495e9.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:35:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798410923; x=1799015723; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=15q3xHRlsANUGJGn0KoA27+UMmQxNV2h4tvXuOA/WiE=;
-        b=vgg510Aed60tGRgaM4+yxb06Ynpcb3SQNaHd4DJZ4qmmZkf81fOrj1IbcIOVg+xsHt
-         fT78/KCavqxP3x7kCsDUElsCcQdkZzITEIXOG6SaiK4RJ2siZAy2n+jCqbsbtljB7Mo+
-         02ja7ha6S6tkW/HrB7khJ15oah6cEr1AiL/JR4RBkxAXNNAcDJ8Z3kR6eLm4wuh8eO/A
-         AXtK+J85oPgXoP6McexFefp3s09ceDc7couAEPiSn859TLl/dryVcYILKVONBL7edyaA
-         Xz4iKSM0kiBTTVF3TehSxObEj1OnGF250DPvk505EP/yM07fmsVeXUYlMVAMCLgfHoY7
-         En/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798410923; x=1799015723;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=15q3xHRlsANUGJGn0KoA27+UMmQxNV2h4tvXuOA/WiE=;
-        b=2srRuuZz0ImbSpj2SJcR7ZyNzZlN/IxPT+nDfo8qVaaAP0KqzYLUGlZipuz0GDO8WJ
-         lE5VS2MgBvfY813NjzByHRC2UPQI5aXinPjGTjnH8spIx5TPOoTV2CrplC5VLB1Vd3TW
-         GmSTnQOiZ2LSCFmw7TpKjDv1mKfBqAaocfIVY5PIKzke3HbrhVLPY0muxnqUcyf+mC4v
-         cAhziA0olzlPNYq/Uq7Pv9krfz6/2cK88y9YG7K/Gumz0/6+kKnvzDwNLBeAakwMH+CL
-         aJxqaMP/1yLVdz+N7GSuv3kmlqFZ2fVERuuDatjFibdRJB1ACZSjZlQwYdgYkhBVh0o2
-         yV1w==
-X-Forwarded-Encrypted: i=1; AL+hErGt+bvyxi75EryP6px9w+aKiudThuD65MUVrwmZrFFaIOEAAAsWpeeM5B1CP64UxN0rZqy8PMZmyjIaLxw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGm+C9BXjz6S+35RxFUEpa/MhJTMeADjmedbCm6ce7QWiYpQkxs
-	4pAc8ls6O49VJfqsi0IWizWP1RS7GOIpMuiQy3/gl1LGzZ4jwhLNxplu
-X-Gm-Gg: AZFdTZcv2PpAqbTVf45yIt863ZxRAZbPWHG/eBxUi1nyuEHz/NmdNJUjex++X+oDSjq
-	q1AXKdnL5QqZqNIyA7ifLrlYLU78RKvLTGmFBURYRDojRNXulnnE1pUcRMwPA0vj2AFDkhPom9L
-	83u4dzKwHK6MIsZAnIEkrOQ8UD9bLl1Ak0kGiytJT9P66/OQI4OZ+x9gF94pRPjdWslEYjB7ggp
-	Re7oC6dGFS2C02H0jazDOsqpgS4pSodNmsO0j5RHyRw3JlGnrXDk3REDm0MSElUJJr7SOZW0nYk
-	kitP4sFTPc4P8MTg9nBq1Kth2AVcvIRCI9f1g4lYY+7+nB2aEGJ/U5Y4n1SbQ2z/4pgXiBKeF/L
-	sPiLV95A9gwJIhDayhQT/X1Fm4v3GG8UI8HocA1/uTRkZSy9vjRdbZsd+E9UuXUWRuTHkgqmCDu
-	ed5rLmo4RmIqEAxVTWCJyYHH5d49oVt+wp4h65IB7eivBqAL2qmJgFHQJkiKj68PkyDuPeQP7Zq
-	l/xj5Gbfim0j1of+5iDOwbwoWdBUNeycxSUuq+j9TRp7mrthS9KT7iF2dGcjTjaeENpmTCvGz/1
-	ziPXpeYp0kPxAyQJsIyfL09zGnbRjQIWscUtSAeEg26KQFN7u0BKKVS7pCuF1iLPsawuUsMJN+T
-	5TDNq4mBWkoURl2SYoOuDGq9qG9hAmodf
-X-Received: by 2002:a05:600c:3f0d:b0:4bd:c97a:7e96 with SMTP id 5b1f17b1804b1-4bdcf8ba039mr251164445e9.30.1798410923185;
-        Sun, 27 Dec 2026 14:35:23 -0800 (PST)
-Received: from lenovo-5-pro ([188.25.171.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm561511795e9.11.2026.12.27.14.35.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 14:35:22 -0800 (PST)
-From: Alexander Grec <alex092lap@gmail.com>
-To: broonie@kernel.org,
-	zhangyi@everest-semi.com
-Cc: lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alexander Grec <alex092lap@gmail.com>
-Subject: [PATCH v2 3/3] ASoC: codecs: ES8389: write one register at a time
-Date: Mon, 28 Dec 2026 00:34:50 +0200
-Message-ID: <20261227223450.3282818-4-alex092lap@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261227223450.3282818-1-alex092lap@gmail.com>
-References: <20261227223450.3282818-1-alex092lap@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjwnsDGn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB7461F000DA;
+	Sun, 27 Dec 2026 22:42:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798411366;
+	bh=7Jq1HD+4/Q4jtAbMF+xPgJPZr+BbmUqMmIdAiAZZwUU=;
+	h=To:Cc:Subject:From:In-Reply-To:References:Date;
+	b=BjwnsDGnnsBuza5axIiVmT2T+rm8IU3l0w8UiApjR8gnKWPC/fc19weEH75FIn3jI
+	 QdFLb8reP69Oya2hwMC2HqCW8wn1FhjiZE47zySbhe2rQaJHTrqTzEZBkfN0OFMFQk
+	 HpprYVuVi95YCFtP5L88Q0rjUpasIwi522Sz+/eNmPLAiuuzPaaYrxmrMhzA2iOTrD
+	 3jURnCJjKNHKjHQK5xeQFOKobhYDba4Ghex8QVlDuwXmMcOqNGcR+7lqxwW7vqUKah
+	 sZBNhTIooMawoTDGD3XiplskNXqmo02ZuxNg/lJ9R8eExm5+b1oe3soxWW0PAFH6oF
+	 NlHhgyj/HfABQ==
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org,  "James E.J. Bottomley"
+ <James.Bottomley@HansenPartnership.com>,  "Martin K. Petersen"
+ <mkp@kernel.org>,  Arnd Bergmann <arnd@arndb.de>,  Bart Van Assche
+ <bvanassche@acm.org>,  Chaitra P B <chaitra.basappa@broadcom.com>,
+  Chandra Seetharaman <sekharan@us.ibm.com>,  Damien Le Moal
+ <dlemoal@kernel.org>,  Douglas Gilbert <dgilbert@interlog.com>,  Hannes
+ Reinecke <hare@kernel.org>,  James Bottomley
+ <James.Bottomley@SteelEye.com>,  Johannes Thumshirn
+ <johannes.thumshirn@wdc.com>,  linux-scsi@vger.kernel.org,  Louis Sautier
+ <sautier.louis@gmail.com>,  MPT-FusionLinux.pdl@avagotech.com,
+  MPT-FusionLinux.pdl@broadcom.com,  Nagalakshmi Nandigama
+ <Nagalakshmi.Nandigama@lsi.com>,  Ranjan Kumar
+ <ranjan.kumar@broadcom.com>,  Sathya Prakash
+ <sathya.prakash@broadcom.com>,  Sreekanth Reddy
+ <sreekanth.reddy@broadcom.com>,  Suganath Prabu Subramani
+ <suganath-prabu.subramani@broadcom.com>
+Subject: Re: [PATCH v3 00/12] scsi: Fix Critical and High issues reported by
+ Sashiko
+From: "Martin K. Petersen" <mkp@kernel.org>
+In-Reply-To: <20261217180314.3449707-1-lee@kernel.org>
+Message-ID: <yq14ibys5wy.fsf@mail.kernel.org>
+References: <20261217180314.3449707-1-lee@kernel.org>
+Date: Sun, 27 Dec 2026 17:42:44 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,44 +72,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The maple tree register cache combines adjacent registers into one bulk
-write when it is synced. The ES8389 does not acknowledge a second data
-byte, so the sync on resume stops at the first such group and the
-component fails to resume:
 
-  es8389 3-0010: ASoC error (-6): at snd_soc_component_resume()
+Lee,
 
-An I2C trace shows the volume registers 0x26 to 0x29 sent in one message,
-which ends with -ENXIO, while all the single writes before it succeed.
+> These issues were reported by Sashiko.
 
-Tell regmap to split bulk writes.
+From the AI review pipeline:
 
-Found and fixed with an AI coding assistant (Claude). Tested on an
-Orange Pi 4 Pro (Allwinner A733) running a 7.4 kernel with out-of-tree
-board support, with suspend-to-idle: resume no longer reports an error.
+ - Patch 1 leaves host-aware zone state inconsistent. A successful
+   COMPARE AND WRITE can cross two sequential-write-preferred zones. The
+   patch advances both write pointers but opens only the first zone, so
+   the second can still report Empty after being written.
 
-Fixes: 0319c26889f7 ("ASoC: codecs: add support for ES8389")
-Signed-off-by: Alexander Grec <alex092lap@gmail.com>
----
- sound/soc/codecs/es8389.c | 3 +++
- 1 file changed, 3 insertions(+)
+ - Patches 5=E2=80=936 expose a PRP overrun before patch 7 fixes it. The
+   corrected cursor can reach the last slot of the allocated list while
+   the old chaining rule is still in place. That rule can put a chain
+   pointer in the slot and write the final data entry past the
+   allocation. Fold patches 5=E2=80=938 together, or land the last-slot fix=
+ with
+   the cursor change.
 
-diff --git a/sound/soc/codecs/es8389.c b/sound/soc/codecs/es8389.c
-index 8e1b5f4cfb1b..84b7a4846a24 100644
---- a/sound/soc/codecs/es8389.c
-+++ b/sound/soc/codecs/es8389.c
-@@ -1144,6 +1144,9 @@ static const struct regmap_config es8389_regmap = {
- 	.reg_bits = 8,
- 	.val_bits = 8,
- 
-+	/* No address auto-increment: a second data byte is not acknowledged. */
-+	.use_single_write = true,
-+
- 	.max_register = ES8389_MAX_REGISTER,
- 
- 	.volatile_reg = es8389_volatile_register,
--- 
-2.56.1
-
+--=20
+Martin K. Petersen
