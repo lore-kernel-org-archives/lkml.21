@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798377650;
-	b=iIIOmIywZkbAQW6sWtmPW2dS8Q9mxbNsAtGnUwxvG69CqsT9NDP01OSBy0ylH6mausXK
-	 GzCajj0zjlMaM/yDJrcoyYAm7wg0CGA40lyIIzwo2GBkQ89Ca7840+u9wG4vWZfhGpgZx
-	 mQoRToE++hhAFIKtxAWHeD7NzSNMC7XHbgzq2bLtj+tBY//w2KYEtmsIQPM/GB4ovLi8q
-	 mA9R2ubyMqn6QqXBs2Xq+h7z6SgmvR8PbO6epslKmz29z7+x1S9h1zK4NV/7uwOLJgN8f
-	 yfIY/9aB/3qY6yKNSK7VKBGhQ0Fx+I1pr3irrPx5KAjUHc3QryiQ7JiGvmD1kPhTAig==
+	t=1798377703;
+	b=X+3lMYc7jdtZNFsHypwCuvRTc4SnzelcvQAJRQChiy75Xs35MnbrJLqUDFCgiMeQqWXC
+	 SdgCF4TciN8ZMlh3ysUFjrD38Z6nDseSQrMocI8/05M2xdTGB9gLXQULQXo3KntHzUKnw
+	 PXWYtu3lIKxSDDMmX4kVxU4JeJWCW2bcLnxOzkI3xjYsAGOPrt3pU71eHFRePcpkCM09/
+	 cxEj+DukT/KIVYqgTXES+1RScCQdoxxZAtKsqNVGwfDk+eHrmpNOqwGHgktqs+FTpp+24
+	 Fvo+zLxlBCjE5E9AEdApCtJZEwZHZVEo0Kyas7Z0pa4zxKtk20skjvBboONydaatT0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798377650;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+B/AY6jL/zRnB5QGeNykuzUheolzAp+b83L9sGdMQss=;
-	b=DZMt7fI8LH/44LF3E40qBmKb5T8CudwHenBZDsLIkWeajooy7lh3H7fviuxNI87neKN0
-	 NLlIRINgHR7JUwmewEhwmc85+S3alKe621lP7kZvFViF/SX9q6eDqzEjhyAMguwJSTVRJ
-	 is+JC3p3eFNI4SQSQWeRJxwCfmVgQ37/aTCN0imsWAo2Bz27UZqp1g+sHzrLD7CrbZBRH
-	 ZHQjD9m1WrNOyKGeRj4mLByiewjA9F5QxqMv22QcDE1cuNQcpjW76J6KXo2b85cd+rBtZ
-	 KgPA9KNB/0E9xj2H7yZjIDxozWIi1WFj1rEUvVuP0rdh/tnKJIH/VpR8MvQXpmBVaZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798377703;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=A9EKSbG1swAqaXj1nq+oeHBub2vMJwIdRF3KzKc4BvU=;
+	b=LQE1POFpmdlRmEvamAKobK6TdJPKsLOz57mGhrsOdSh9LyZ3Dcr2shGf5Qu3dtMIauhE
+	 Eai0+gVqgmf84F5uThm3udfYzJyKMw23QDiuSxaUGpVIeX+wxTy/+UyaBCywYlNmmZa8/
+	 pvomJQZ/LCZWekhPnLOypoua5bQsDgU6QpywDnikeKjH2YGW7U1nknah0N87m1RJStOPe
+	 OFFe9xsmFf2jnrZpErA8dhBrvOULDpjM9wMgQtC6ybZ7cQfEo0bWuCY6YWQi3KMIAvBQt
+	 C7+V4XTqjZOl5jY45DTUO5vSB4uedIg9yWWCDo7ogGKBioj8sQXxjxA7LhrIzoX/bwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UwHZRBzF;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="EqG4lK/x";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D80C4606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:20:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D80C4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F53606A31A;
+	Sun, 27 Dec 2026 13:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93F53606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UwHZRBzF
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38d387cb0a3so1070736eec.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 05:20:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798377649; x=1798982449; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+B/AY6jL/zRnB5QGeNykuzUheolzAp+b83L9sGdMQss=;
-        b=UwHZRBzF1CQ3RL9+/XpgkAL+Jg2OOFviJjHCZDJIapInRWllZJiGpH6Q7iQ0ERlCBa
-         PzeZctjb+DV1ySd8bTFqkJMU6DBZJiJqeoJrgKzs0k5zlw+tE9TBFJhBw5YflhL2WEgK
-         wug4KzNnX5W3ZyU7x5gYcwY096Z6efftyPA21hTZvquBpbLpQiNfYdFrIw95vBgd3Q8W
-         xmC9Z4u9q7QfCHddMJCrkkXpBuG2Y4UYxZyXjIj+mDIEXShwYSH+lJcDVyktSalSWheR
-         lQXeKtC5/Cpl9PoXHzsI2kkni23f2BG1hypU6qU5leMRofwsHaJbgo/8sGZaSYipdeWC
-         uNzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798377649; x=1798982449;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+B/AY6jL/zRnB5QGeNykuzUheolzAp+b83L9sGdMQss=;
-        b=HlEi2GiIiFaBoL0J7eTjVZBDy3uxTtXzIVJBK8t5TgdCU+GIm0k9EEhGK6OeYYaOrn
-         RoNPAnokVm7tmJlw4JYLlxG6bOlKtFn93876WMS1HDzkr2O4P+j4OkN7vzXzfz5jEV9D
-         8bgwwWJpyKNu2EMk5jkU5Hkxrkuq2S/P2bfw7iT5YJjt2ZsLeVHrSyjiAZ83cEPUIOv3
-         SuHMFItw4PT2T1LlpYBcY6wWy8OS++AglcouhlmFZ5vFoeL3s1cuz6swAPaA9HRUSJGM
-         pmmy2RVlrYHj6tIHWTerLT5iAMufLpNNoVmtqDSwSSFRQjFOQy9wY0SuzeD51Nogt+3z
-         ZTeg==
-X-Forwarded-Encrypted: i=1; AL+hErHgOwtEOp+P7iNC1Z3Kg8No7bjQdwL+RUv0OnGNTInWBx/HxhRNVeEtbXMjtbV3juLwiVbTIAxbe8O95Y8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHyfPxBjyQWkZL3ZY7cAsI5dnj0zlMOcJFRnOXpf+Tu32hRLysI
-	FeR8hKLmJzD5wtDmbJ3ac9OUsbVtlFlEDeT1xmE8Xai7TC/csKIV6JfnkSXPd+RrF0Y=
-X-Gm-Gg: AZFdTZftcmC+yQTa/Lk7NJ3QpfSMy90RNUu54aLZ8USGZjRnUPYWwwOxt9a4VxZZEu5
-	ZzIym81Q4dUIKHbZGBiJQ/S08ZPFH9WkXEaDE29cBZoumnExj3LuQyBhgrNc0HqLOejCTkRG3rQ
-	Em28keZGzqLLl6owhBLoi5TDOTv4KP8DQv2xbLiJG/HuJWUGeMrLJlyxDbFmuWS/braUX9JMJ3F
-	OqLjEdxeoNyCLRowFcHfoskkyg5ab0PSg3WF752iU6s6nFxO3KgsnYKfyI5Zo2yr3wndR9wTz8t
-	yIKhlL88t7Ebx2i9hLg9xqx3UmG1JWvw38Iat7gc00hLaD6pdVd8GmbnLYlbvNLo3gxz6n8T9ph
-	dLGK1Ep20GZHtLdMLeRIBvR6HGCzyTfynImRZ/1VHxfbErBJbHWQGRXMrXgFPrtIxUdjUPRL6us
-	RROOekFdel+1t5jrx2l1jVhBDZKdCCG19Kbm19kXLmBgvkFy5uzdQr8+XZT4/+NqScYBjMp3/lI
-	rsjEWOHy3IQ4upUU5fR/zt64hZvDQOUd0zaTBHcJn1k8iuLqUm8O9S0TEHXV2KLp4UbEwerFGM6
-	XNdVih4v8Okk+6G7Blb4EM3dGyCoeb30cSYptoKhhsiACoJPlxpp8me+RFBQOTHCoD226YitRGk
-	T2gTG4GwJV5PqppSZvxKqYb1oSd9WFJObwg==
-X-Received: by 2002:a05:701a:8155:20b0:1b5:d0f7:1ab3 with SMTP id a92af1059eb24-1c8aec7b1a9mr18751179c88.1.1798377648914;
-        Sun, 27 Dec 2026 05:20:48 -0800 (PST)
-Received: from anon-laptop ([2401:4900:8903:521b:2e71:6672:3c24:e06a])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm72556362c88.15.2026.12.27.05.20.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 05:20:48 -0800 (PST)
-From: Wahid Khan <wahidzk0091@gmail.com>
-To: almaz.alexandrovich@paragon-software.com
-Cc: ntfs3@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] fs/ntfs3: fix endless readdir loop on a directory without a $BITMAP
-Date: Sun, 27 Dec 2026 18:50:44 +0530
-Message-ID: <20261227132044.1635076-1-wahidzk0091@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261106061004.2338569-1-wahidzk0091@gmail.com>
-References: <20261106061004.2338569-1-wahidzk0091@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EqG4lK/x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=A9
+	EKSbG1swAqaXj1nq+oeHBub2vMJwIdRF3KzKc4BvU=; b=EqG4lK/xcVooanSXqQ
+	bYXJzOhl6DJmtmae2+y+uUs+nY6dVPrhoABJJotxECUep3U94BM90JrzzoD96x9/
+	DUrQlyLqpgH00pGrwHo+IWFIBCD199O2sYmuZTvSLS7QJv30hFCXoo6/yBtsRdm0
+	5kYEilaB7YY57htWTyD+8xZpA=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgD3rj3SEDFrE+O2OQ--.53905S2;
+	Sun, 27 Dec 2026 21:21:23 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH wireless v2] wifi: iwlwifi: mld: fix UAF in iwl_mld_add_link() error paths
+Date: Sun, 27 Dec 2026 21:21:21 +0800
+Message-ID: <20261227132121.2034110-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,13 +61,80 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgD3rj3SEDFrE+O2OQ--.53905S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxurW3tF4UKr4DWr17tw1DWrg_yoW5Wr43pr
+	WUGr17Cr48Jrs7ZF1kAa4fAFyDXa9rCFnruFWfWwn8urnxAF9ayw409Fyftas8tFs5Ca1Y
+	yrZ0qFn3AFnrJFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jf_-9UUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2xRg82sxENQ3bQAA3Y
 
-Hi Konstantin,
+In iwl_mld_add_link(), two error paths can trigger use-after-free or
+corrupt unrelated active links:
 
-Gentle ping on this one. It still applies to your master (3399c233482),
-mainline and linux-next, and I see no other change that fixes the loop.
+1. If iwl_mld_add_link_to_fw() fails after rcu_assign_pointer() has
+   published link to mld_vif->link[], the error path clears the
+   pointer and calls kfree(link) without waiting for an RCU grace
+   period. Concurrent RX/TX RCU readers can access freed memory.
+2. During hardware restart, link can already exist and remain
+   referenced by mld_vif->link[] with link->fw_id zeroed by
+   iwl_mld_cleanup_link(). If iwl_mld_init_link() fails (for example
+   -ENOSPC when all firmware link slots including 0 are occupied),
+   leaving mld_vif->link[link_id] populated causes error recovery in
+   iwl_mld_change_vif_links() to call iwl_mld_remove_link() on fw_id 0
+   and tear down an unrelated active link, while freeing non-default
+   links without RCU risks UAF for concurrent readers.
 
-I am happy to resend if that is easier for you.
+Clear mld_vif->link[bss_conf->link_id] on iwl_mld_init_link() failure
+and switch the shared free label to kfree_rcu(link, rcu_head) to match
+iwl_mld_remove_link().
 
-Thanks,
-Wahid
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64 and tested in QEMU with KASAN by
+invoking iwl_mld_add_link() directly during hw restart; not tested on
+real hardware.
+
+Fixes: d1e879ec600f ("wifi: iwlwifi: add iwlmld sub-driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+v1 -> v2:
+- On iwl_mld_init_link() failure, clear mld_vif->link[bss_conf->link_id]
+  and free non-default links via kfree_rcu() so hw-restart rollback in
+  iwl_mld_change_vif_links() does not invoke iwl_mld_remove_link() on a
+  zeroed fw_id 0 and remove an unrelated active link (reported by
+  Sashiko AI review).
+- Drop the now-unnecessary allocated boolean.
+- v1: https://lore.kernel.org/r/20261227095245.1925723-1-junlin_0118@163.com
+
+ drivers/net/wireless/intel/iwlwifi/mld/link.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/link.c b/drivers/net/wireless/intel/iwlwifi/mld/link.c
+index c7d50ba30b36..17f77a01bc31 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/link.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/link.c
+@@ -529,8 +529,10 @@ int iwl_mld_add_link(struct iwl_mld *mld,
+ 	}
+ 
+ 	ret = iwl_mld_init_link(mld, bss_conf, link);
+-	if (ret)
++	if (ret) {
++		RCU_INIT_POINTER(mld_vif->link[bss_conf->link_id], NULL);
+ 		goto free;
++	}
+ 
+ 	rcu_assign_pointer(mld_vif->link[bss_conf->link_id], link);
+ 
+@@ -545,7 +547,7 @@ int iwl_mld_add_link(struct iwl_mld *mld,
+ 
+ free:
+ 	if (!is_deflink)
+-		kfree(link);
++		kfree_rcu(link, rcu_head);
+ 	return ret;
+ }
+ 
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.43.0
+
