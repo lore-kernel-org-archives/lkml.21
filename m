@@ -1,55 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798376503;
-	b=3n/57b4hxVESPCfvJT3JT7MrHHKEjAwO6kihtlp61pjefdFI6FwBpFzcz7bEdK3/j+MZ
-	 BgXOzb8+Cg5XUoduygvpkrPEAdFl9bYNFrbXtLiIfh3lvUh5aVn7m3bzhZRSZRC8FcmuE
-	 MMjBpAdgFdWF2q/aAyhQFPiC2zMq+uyfkT+bpo1OQ0qnoGckHiiVgwWYyUqGApYSGHgSU
-	 Xnqk42FKm61LJv4CXLPdvqG2emVHzF8bIjmrWFwV1n8BtwS11a4XjHIuPKEtzFEvbRwIG
-	 4tigUmwMWpJp/k+YvBNqR9l42HTXHIcy/+HNYWEubmmRL7eat2DxQW246I52gAfgP0g==
+	t=1798376941;
+	b=VmmFOUiQHwyyxrw+L8p8y0ui8L70V8/W+4D3go0IwHkNYnPeAJ2DKqlSVjmxRuo/nzVP
+	 aZt5juhQUESSUwSDoh2V/UxqbgL4bSljV2SkhpIbNZ/8vVpIChDctgbQk1GwQxhLxFbH2
+	 VIcPje9Q6mAe9EJvSnNaoR3gKFrGntKxtFApnVJfDnXJMvD5tJ0gxfqKpJKw1DIFhAsnB
+	 yJDRWwkLC6vvurCgi64jfGu4Fl/6XCCByDxXUW2Vf/KC7IFNP9jje8C3e+/Eu8p9525dJ
+	 GhnBlrE90rff3i0wfEjjFSk/8ZkbN5Dz+BbO48TPar3VlKCmHWoGWw2N/1/C8t7vrwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798376503;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qmLCF7sni+JMqYGvLJ9kJS8bBCoU2HWCbcgdFDzMuv0=;
-	b=1Xlaiqc1A0+ub/Eb9HbOmXqLQzcaRYKefPssXAP04Lcdrd5O4Nz6wwp1dj4DDlucT5LN
-	 kNv9JNgvzzIPaMMOnf7gzB82LyRvqGAU7AWFx4vjh29muI1rSFdlL6Az0J1y9cWnKphVB
-	 1pRgCuag5uouQ/65ar5DEhdEN8pGzY98dJEzHYq51JkAmZran7eE4mw700EADUnPYsTOJ
-	 jyFty8sqmuixuVDYtQxqdVFkdBS4I0A0ZOoflpFveH1VibX6A+OQfXc8Gt8svZNIUPSwZ
-	 Z5rLRgxyMKHMNxWGdI39MCwmZIT06N3A7cn6bj/ddcpci5xd9r4g1dLy9g7/ecEkVpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798376941;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HXyZpEpdz2p3Yr9XHmmZPtxTH6WlbKuig08NMXbWlq4=;
+	b=ZaMw6rp8LX1qX3UwSyEPKh8+TXoxdNxahRlNf1QO7CsOM1gV7jFWpsAnX+pUsjBUhRP8
+	 AIxSk9QznDLxsYj8MoDzjxVf/zdXkBtypjRfoqWWVU4Yw3SzgCVK199yu9jRnIGf/3qph
+	 IDUlJefARU9dZ7m7T1kQ12fmC9QAIdEFmMtNalvJgHJ86rUthJ0tLTmJNEOKqV9RPJU7i
+	 eZPQhyWWx16Ku8XdtpJhVjTu+8/X5lT1SgOlBgFTO8JxuM7F4NTMzkEsbSJxvq19ZBp3x
+	 dsttUgnAxSEbtTiQcAjzPaI2xWJlNRi1P1K9I4RmF3FCNVNVg2imVtC4go3k8E9KhSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hbI7cJdQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=CqocIAk1;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC9D606A334;
-	Sun, 27 Dec 2026 13:01:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAEC6606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:09:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAEC6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hbI7cJdQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB7031F000D9;
-	Sun, 27 Dec 2026 13:01:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798376503;
-	bh=qmLCF7sni+JMqYGvLJ9kJS8bBCoU2HWCbcgdFDzMuv0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hbI7cJdQ/Jx8/FmJ0jLiKgskxusZ2JGf+qdaKMNbZ4zXQ0ys2x5uMarg9DuKEQVrq
-	 z3+KHrgXnQ886wtB5nbZ19tEYnkixawF5J1KEh80uXtZFAW4vvZRv5eKsvmQ3FFSkU
-	 3VtanBf1Y7citMoX5VKe96rQLg9rDTUZz8chNg08=
-Date: Sun, 27 Dec 2026 13:46:48 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Sangmoon Kim <sangmoon.kim@samsung.com>
-Cc: rafael@kernel.org, dakr@kernel.org, johan@kernel.org,
-	rostedt@goodmis.org, mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com, ast@kernel.org,
-	daniel@iogearbox.net, andrii@kernel.org, hk416.an@samsung.com,
-	soohyung75.lee@samsung.com, bpf@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, sashiko-bot@kernel.org
-Subject: Re: [PATCH v4] driver core: add device_shutdown tracepoints
-Message-ID: <2026122725-procreate-accurate-4972@gregkh>
-References: <CGME20261227120136epcas1p215387db1cd7ca5425011237734386d1e@epcas1p2.samsung.com>
- <20261227120105.3230695-1-sangmoon.kim@samsung.com>
+	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=CqocIAk1
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f156ce1844so2492067b3a.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 05:09:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=0x0f.com; s=google; t=1798376940; x=1798981740; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HXyZpEpdz2p3Yr9XHmmZPtxTH6WlbKuig08NMXbWlq4=;
+        b=CqocIAk1B3kqrKfZ4cQ2va3Rse/uBMHUHTzI9gYZ448019D/5sHhilYWu7YO7510w2
+         XrrbML4iMnEtQF0sWNVQzob3dGsOFMOAIYNCJrd8S3J61E125zk+v0e2b3v09HpCIPTu
+         5vTbXTgeclDtDf2wc1VIndFHR6W3s+R4ckeYo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798376940; x=1798981740;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HXyZpEpdz2p3Yr9XHmmZPtxTH6WlbKuig08NMXbWlq4=;
+        b=Itk+6OlgkEE8fIKSrwDO1F9TEG9o7kscaennBfDjF+ZfR/w5LaL4kYoOg3P1XPHNb8
+         7aY1P+7HJ9aQaf6DAVMzxIHLnxS2DOTvFtQDyi8NrwsMvEoNrHCThWsWcWzair8j0I+g
+         bqx4cuo1YX4vWC8JgzrYR81DT7v/T8IZRx0HZJuhMi8aBtraa2Thn12DPQOFhK5V1DL2
+         JDHjPC5thZoReLg8YEyAVvgtVBwKOd4LSxkepdsx6FLSlCABunRl4SgXQ7McSNtliA44
+         1KYQ6M7VN9+BY5FRG54oHnkJEZuyCQ4MbImjXf5D9ORfviXPyzweVPCp9fCS6B9PmW1f
+         AkVg==
+X-Forwarded-Encrypted: i=1; AL+hErGfzOLYWTvJUb86dDtSsFYMSMCL1/i2DPSNt2l5VP+sKLF/xXuEmDhcyV/bDqDencFs7BCgrkH5z4h4e14=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9NOQoT86ZV5VCTAvm6e2T2CAc8iA2N0yhqej3dugKr2FqZM6k
+	htcEnfgEJuG6LfSdymtfkElvytqLph6qIKN9oBDVlaqwYVfa7As0SN8gHXVPK4mAKRI=
+X-Gm-Gg: AZFdTZefUUThsDBaWr3ImULRS3q/f9AREWZK6LUkOK06/CrrgkKJm3nwTm6srTJswd3
+	rx17WMEbtaxpH5VXtJJqGNrmgnGgULCYve5soDitjEyW1mkOufujtWmoy1wDGD4Yy6SGddfdb/D
+	kZlPfDXc+rapjZy/+mCh5MaEhb9uQVYYN0BajINXqqybc25ubqrikjOD0le1JRl79zULdnw3xOY
+	JYlY6TfMBEdINuGmVPq8qAMQNNLZc6xSvQmzwdoPj/KWcPdktUEzmNooenXJ9nLr5R+Wfi1xpVo
+	udDP9gn6xvYxpgJpV7a55omAuZ1xr5VbKIprnhvsvn2SeoQvJsGC3+i722Qnq9jpFNRNeqfN/Yt
+	qhuwDeutscDIHF1F+zX6sLygzBBBlZGmBGQMp5Iu5eUkl26ErkMUsItTgtPtUEKmufiWRJ0NHpw
+	/5XvcK7dbIAmW67kOnwOVekFhBjJSAGTX98fgd6Y/ec6Jtdr2g+p5XT6MzM1RhImzIcGYHCAvNx
+	m+yxHv8WYgUTALhIJThmgRJYN23OzF5Ji1UdRFzThNrH41Evu/374bkzvNJRBtSt4agOTJI9mOG
+	FG+z/+cHi6xxAujRLQMP1T7imJG00NrVnXygSG22QKTQHFmfM69M09hxMMLj
+X-Received: by 2002:a17:90b:268a:b0:3a4:ca46:840f with SMTP id 98e67ed59e1d1-3bbbb0e8a06mr12778991a91.8.1798376939793;
+        Sun, 27 Dec 2026 05:08:59 -0800 (PST)
+Received: from shiro ([2400:4162:2428:2ffe:7fdb:cded:ab3:dd95])
+        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3bc7d6f20afsm2838672a91.6.2026.12.27.05.08.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 05:08:59 -0800 (PST)
+From: Daniel Palmer <daniel@0x0f.com>
+To: axboe@kernel.dk
+Cc: hare@suse.de,
+	linux-block@vger.kernel.org,
+	linux-m68k@lists.linux-m68k.org,
+	linux-kernel@vger.kernel.org,
+	Daniel Palmer <daniel@0x0f.com>
+Subject: [PATCH] amiflop: Fix regression with multiple drives
+Date: Sun, 27 Dec 2026 22:08:44 +0900
+Message-ID: <20261227130844.908512-1-daniel@0x0f.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,45 +94,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227120105.3230695-1-sangmoon.kim@samsung.com>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 09:00:55PM +0900, Sangmoon Kim wrote:
-> Add device_shutdown_start/end tracepoints so that a hang during
-> device_shutdown() can be attributed to the device whose shutdown did
-> not complete: the last start event without a matching end event
-> identifies the device, its driver and its parent.
-> 
-> The shutdown phase currently has no ftrace coverage: pm_print_times
-> and the existing device_pm_callback_start/end events only cover the
-> suspend/resume callbacks. These events mirror device_pm_callback_start/end
-> and are consumed the same way: live tracing, or post-mortem analysis
-> of a persistent ring buffer (reserve_mem / trace_instance) after a
-> soft reset.
-> 
-> For example, attributing a shutdown hang from a persistent buffer
-> after a watchdog reset:
-> 
->   device_shutdown_start: gpio-keys gpio-14, parent: 10500000.pinctrl
->   device_shutdown_end:   gpio-keys gpio-14
->   device_shutdown_start: foo-driver foo-dev, parent: 10600000.i2c
-> 
-> Here foo-dev has a start event but no matching end, so the shutdown
-> hung there.
-> 
-> The parent argument of device_shutdown_start is marked __nullable for
-> BPF, as device_shutdown() passes NULL for root devices.  If the named
-> tracepoint template cannot be resolved, BPF falls back to the unnamed
-> btf_trace_ typedef, where the suffix is lost; the event is therefore
-> also listed in raw_tp_null_args[], mirroring device_pm_callback_start.
-> 
-> Signed-off-by: Sangmoon Kim <sangmoon.kim@samsung.com>
-> ---
-> Changes in v4:
-> - Add device_shutdown_start to raw_tp_null_args[]: the fallback to the
->   unnamed btf_trace_ typedef cannot see the __nullable suffix.
+Commit 0033a9b41fc2 ("amiflop: use separate gendisks for Amiga vs MS-DOS mode")
+broke having multiple floppy drives connected to an Amiga.
 
-Please slow down, there is no rush here.  Take a few weeks off before
-resending this properly.
+fd_alloc_disk() sets first_minor to (drive + system) but floppy_open() is doing
+(first_minor & 3) to get the drive number and ((first_minor & 4) >> 2) to get
+the system.
+
+The issue in fd_alloc_disk() shows up when add_disk() is called for the second
+drive as its minor numbers overlap with the first drive and add_disk() fails.
+
+Fix the logic in fd_alloc_disk().
+
+Fixes: 0033a9b41fc2 ("amiflop: use separate gendisks for Amiga vs MS-DOS mode")
+Signed-off-by: Daniel Palmer <daniel@0x0f.com>
+---
+
+Spotted this error going through the dmesg on my Amiga actually looking for
+something else.
+
+ drivers/block/amiflop.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/block/amiflop.c b/drivers/block/amiflop.c
+index a477ada6b1ef..d1d8ecc02a03 100644
+--- a/drivers/block/amiflop.c
++++ b/drivers/block/amiflop.c
+@@ -1843,7 +1843,7 @@ static int fd_alloc_disk(int drive, int system)
+ 		return PTR_ERR(disk);
+ 
+ 	disk->major = FLOPPY_MAJOR;
+-	disk->first_minor = drive + system;
++	disk->first_minor = drive + (system << 2);
+ 	disk->minors = 1;
+ 	disk->fops = &floppy_fops;
+ 	disk->flags |= GENHD_FL_NO_PART;
+-- 
+2.55.0
 
