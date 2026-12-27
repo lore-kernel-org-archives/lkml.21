@@ -1,103 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798390927;
-	b=RHUo97NNxa2h5U6hxXsQZx3v0k8XfAonrPuRqy1M0JZTu6QL+cnR7ubOnO0keQMWGKms
-	 elwjHg0LE7GqAXtqX5YI2POzBaLkNLCEJotTUsPO8Eeg7mLkchXveM8JSGJDMQ8YYQq+s
-	 p8tqAIoDbbNfVoTTtP2t+4VOi2khx7VJUzJBoIrgcHuXZUnfZ3mVao9DBS0Lbqm2y16Gw
-	 nFyT5zWPgFJmXZDB+OxdqQQJOBiUYvFXc23yZL9HJYf2kJrVt/C8h0rcY0e3nQdX4xBEy
-	 bAWPqIHclGs3z+T58oqvyqg8Gwl/ISxAgjPbQ7jzoGI7UTR+rhoFx9s2PHHFvvi13cQ==
+	t=1798391203;
+	b=0m/U/DOEYn+Nh/szmX9AQtuRa29Y+eoO87IKtphDLytTOiyUM047tBgF2oYv58XQqjmo
+	 OkzGpXFLLBHVc6/hJngtM9qgf5+4Wkst9122r+WH0udsryDAtp92NlnVtG6fPBdl+xPtg
+	 ADfZXjKdGvBidHYc2YcPp/CgpfdAbLY1HDZMsXr/xmUsL/PyALLtoZrkgr2ybory1hKOD
+	 TsjBPVHmM3t+CGAK1b/H6bBCMTxnA8BM0Tq1puX3iBtVMahQ5B7LvTvU+QaZ1gpCgyNh7
+	 y6X3IW4j/tpepPUt+qGmDG9MIqwTkQ7XLXei8APiJrijVk+zYG6iknhw2hrfpbJ1xrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798390927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798391203;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1YaJT4B2ESU4Y8mxvIewmT33XZJBkGNNKCU121G9Leg=;
-	b=WVBfoLn49HdCyHqkWk67eO/nnSnNJXvYn9qvnqxqfMo12DgkfWUyXIdcSRLJIHT9eMmA
-	 TasIPZUqxZcEkWDwVSHCzvwimND3d3UnSnqF3sZp0vJYpBpNNomyx5O4LR6mz0JbhXEn+
-	 XFY8CIXtkK8ouNspxTUTe/rlmmo/AKep3+zsF5QpAxmaOic1+5XD/ERTwK8WCeDmObXbC
-	 cD0KTjfHBCpomZYynQnGkudcA3IWuqeO0EuIz8VHbxQYK3agCrBac42dCQl3/GhdYpLYU
-	 EjMqT0MRZzgwMFfVpEGiihTgB++B9+agquUzuMaFYoQchhWb1CTGDt7TeM9K7ZwRfyA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GqbXOIja7WimaN3BF/pkysILc6DbcjcrIFdjR8Uo/r0=;
+	b=GN4h/YQ2UKrs6l1W0RR9y0GPQcoCeHaRB2KLI0Jd55S1QzAOAMVL/A58VCzNVIO0t0ES
+	 7R1WzetWVFqsJsNOOI9zMkYWETdF/6KB9sOVfFSh8LF6Z0kMbPmIG7gOoTKqZW0YMa//j
+	 qFhun0cxVL4fIH+c9ga50Zb7Du1P/st9lSTclCC/OUThbppKIe7/zYg8n+PWM7mfrnV+G
+	 At6XR9naguCJe5A9sOkTzhfRTG0Hzai0t8uSyrELFxWAoX5wlOM9GOiUyF4DSu4dfOz6d
+	 ERj1S4/k1uZLjOoDOkrV0ehTHXPe+fjQWZNeksjo7VAj/EAsWTOUoydsqvbk4qR+lAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yn2Qwe4M;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UStVa1R6;
+	arc=none smtp.remote-ip=74.125.225.137
+Received: from mail-wm2-f9.google.com (mail-wm2-f9.google.com [74.125.225.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 716E7606A320
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:02:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 716E7606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A15606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:06:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45A15606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yn2Qwe4M
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso2447509a12.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:02:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UStVa1R6
+Received: by mail-wm2-f9.google.com with SMTP id 5b1f17b1804b1-4bf2c07f124so6986905e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:06:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798390927; x=1798995727; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1YaJT4B2ESU4Y8mxvIewmT33XZJBkGNNKCU121G9Leg=;
-        b=Yn2Qwe4MQW2pv4Vv3L6+DW3zO99AV2ITRUBYf7j9Ja9arft4opOSPHSvl+8Fu5Rn3S
-         YGrSQuDgG65ETr/U+gdcGCNEkmLJNxn3MkmX1/Ft+Oza19hARAs6x5nxOVh2J8K/OtgI
-         VXkWyJKpimkJMfo3N5UdpAtHWYbo7wEQgDg1hjSTTPrbwas2/Xle0vEthW7rrAqAWLYR
-         FYxwpnRKsRY7V9g1LTS1DDIHeE8/ouu4J6yJU1jF5PgIWGBwuCPvr2XAUWzW6zbQra45
-         zF52Y5PqO4bi37jnh698a04uaExP1aj5D3nKBpBDdxFfPCPE20c80g7C73zcF+sq3J/5
-         fJzg==
+        d=gmail.com; s=20260707; t=1798391202; x=1798996002; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GqbXOIja7WimaN3BF/pkysILc6DbcjcrIFdjR8Uo/r0=;
+        b=UStVa1R6jhqUL4L0TqLdeG0qlJRDipxJkiJVsQgGPmHsAzMohM9xPvI13++Zraknzl
+         +p6IXYd3udm339awGiQsr22wxZDbyl1jZ0OVFdcQu6Ccn7oNrxZpFRu2n9e1Tn7PCmL1
+         f3MW4W5pnRhSaewjhcczQVgTWHueCbwjE6KTK8lOwIJ+M8gLtgwlskRnNLiR6lnRnwaZ
+         BRNqSPo3C67Q5n05NVnrCI23ZjDD9Niflaav3v2RS3d9NNmHirpxMncvK8eZVTDhYGCj
+         KrPSZktlMsdciGsYKSqDBqT8n+mArXR0AxiXpuJbNG2CPaS4UUBm3uCV0XvQS7r+Ekh/
+         2WOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798390927; x=1798995727;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1YaJT4B2ESU4Y8mxvIewmT33XZJBkGNNKCU121G9Leg=;
-        b=UtZ4tbej1CXDRA7ZlnbGYhFUVTZaoW7/E01tKw4nUYcQUueBncRqwlpYWauMEurEno
-         2ZgqK6XR7jrgo9qwpR5APKpQMUOdJDd7DoVaHX0kyKgmn27lEC/nDl93mYXkmYteYwMM
-         CPZxS45DBd0UiING24fkRdao2/Op0R2sdwydE+0CVmdf6JaCneQPAhjESFldZ1s6XijZ
-         dHwCDSIVpqek8IWih8Rvgm6qRZCNvFUR9naysgmXfTV++qtv+XcN2QYTocdTqiqhZg9C
-         QOYRJc/t+XMOyhPkE4h8RFcVeHggtbABfrBuOvMJ6Ps4yW5tytDja2015DpTQSng+mUk
-         ip0g==
-X-Forwarded-Encrypted: i=1; AL+hErFO/MDytxIx7GGgsai88kS96Qja+ZvXq1/3e0pDXgdgTnDI/BuN6iI4Wo/magoa4ZrMlK/QganalWzwYDc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvX5bF3yN9xNwK7uOUSJUcHzXwBVmAJtY7sbm/g+ygYgrkMUHs
-	zCKUSOqw1530DXP7CnHD8EPYGS0SD2db8+d1WqmQd0smKYYC9aDqWwNr
-X-Gm-Gg: AZFdTZeIhINkEsiOabQu+Yi0VPVO2fGzPqfwG7Dc0X2UPIVeCDcwfr3EQTXGDLvUF5r
-	/6D07TyhvGKkDkVc8yfNXXx85JKHG7/Kp5I2IWJxe5Z4PX96FpGO9OpZaek+DspRYDUxlMoJgCL
-	f6yMCubmtYOk4D5EqjChZQ8adOlZOff7j32KJVkpI1i1fKQWEJL2TVHi4Tm2G24gid/RCTKIaUa
-	900kN4v10y1tUiTzyQ1E1l3sWlOBTmT/cQfjnMmo5R3GOBuZVClBT0mcYV7R0kSvDZcdPZe1ezm
-	0WQCkiTW7bu2ZDc8tk7Dc8NL7QQiiq+EdWRomu01pXiUJYHZx8MHdZxGoCYCosj1RY6XWjCPmkH
-	oJRhkPVrI8h61u5xZ9jFpTnrMt9e+G0ugV61nWnJoRtxdrJ5eIhKelY44IjbpxmKeL1RuPgfWNc
-	ILtJGGRSGSKL7ZXpaiWTlDxQI7qyVedwUfWmQI6cHzpOYlekSPVmLIdYp3BpsRC9Jpm5OjrnGjv
-	HEpEBtXCGxcNiqHzIWU57St4UQ6+NaRfFzIiuaO3rCJG1fSUiTx2hjhrTcvOQrauZOgqvHKDY+q
-	t5c3iGAqCq7iCSnENhcSL4NL0vKvM7mA+7BSkhyh+oHFLSi7t33if/mdMpvTIEuqTQOMr0CXc00
-	kHmVK6d8K6TZNgaF4+jsCC0AaUFhaclfQzHrUydlpf3m84UWQLFumAy7UKJ1AIW8qRDhVR2QMso
-	V+rygYabzVnes=
-X-Received: by 2002:a17:90b:55cb:b0:3b9:6981:a244 with SMTP id 98e67ed59e1d1-3bbbbbcab1emr13580437a91.62.1798390926620;
-        Sun, 27 Dec 2026 09:02:06 -0800 (PST)
-Received: from kernel.. ([116.128.244.169])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm15479669a91.15.2026.12.27.09.02.00
+        d=1e100.net; s=20260707; t=1798391202; x=1798996002;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GqbXOIja7WimaN3BF/pkysILc6DbcjcrIFdjR8Uo/r0=;
+        b=Xh7XinnDAur/a2jQIDQ4U5kZWiR5PGcM9ECNxh5uicr7p00kUaKJ4u45lUkQ4pV3Gp
+         +VRbcUctaxoh3D7p6iJ1k/ycxVG1uTsxrd/sgHkPNbfCM5GkkMYZVk98DqRF2da48+Qw
+         xgpEtNQPxZXS20xddCK0ZS4AV5AL5qptY0qCHjVo+BA2zpIhOuCa0kWKo4VU15LEufqs
+         PqfKyQEh90ZnTGmFgBj7XGygx70l/mwavgTRD9gtRYoAQ3MYPDkfBfA1C5OvT71PEXrp
+         vErJhd0K+gcUtDbqtEdtc0EUM+DQbQPslvm31B9Y1JwaH7qM8Bq89zXXx13V+MsrloSi
+         SsLg==
+X-Forwarded-Encrypted: i=1; AL+hErEUGBGiB6GSQ+QQBt45AAWTRqkc1KHAiNpg+vjSvc5sUa1LcENAEA/DFs/uDrvkGHW4OMKGxqgQGDRTnic=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXQ4g3jhmv/7eTve1TfnuzG+2p2mONu1xcT3NjUl/A4pETTZz1
+	aq6RPLu6hl8voaksEcCRAKulo/ftrz2KS4bq4FOxCdMcbCR4TJopaNJCU189xaJkYzuv4w==
+X-Gm-Gg: AZFdTZcUi1zMt0sTCxtuGUJ7dnXwS7U+Pah3iznmODQgqVSLdKPn8y+XAIYI9mSwd+P
+	jamTnBL/Co5vGPIVKZr9ZtxAaX2y9p7NBkA8Er3iZ34j7CT2/zC+ZF+te8Uq7a3ThgGN/RarpXF
+	MstnRgmvMVHJIASwbEFhHmybuOJlZ6mydV0XVbOB3FpGXxYfFO3tWffH5XDeWkvxryigISqSpx0
+	6Ww8aG0MHCwkqqhf31r1DXrp8AVsVtscdjoNJ26rckcJCd59XzBb79vXoh3DEyQU3Ct1V+wR0BT
+	xC8VQEYcjPXjMiCgStcWQyNHjX5hpEeaqRv4+S93AkgdKg9WgyjhRL9/91KX/EutVKdJQG7EEb8
+	y1k/d5Ayx/CsMxFUssOZzzvgmlOSlA0KbHPAYFq626VdWiF88FVB6PrWbqpWM2KokXcPB5UKhLa
+	gTym5ig/W+/5bxYn6GLltNt8NT+NcLYa301SzhCdDbwGYLR1YPm5rBZlTXxrmKOMTKRTyBfXZdu
+	OBYv1MSLQ4GIyjE9+9P+GrJD7PPUXkwC0WTzcmNkBEPuSNH8KXE0C06LRyftDCJQxa1iMth7WSH
+	xvewEwdTBqMzy/nbwBctkVFptmPTJd9jJ/XKI0NHznYoMBioHw07fXHhIBQITqlmEUfZtTs5g+o
+	Oz70ghgQQVWkdSF5Mbsfr94Yuzc7F4SUqs4k=
+X-Received: by 2002:a05:6000:29da:b0:4ac:4592:19ab with SMTP id ffacd0b85a97d-4effbcc91b6mr19629882f8f.18.1798391201482;
+        Sun, 27 Dec 2026 09:06:41 -0800 (PST)
+Received: from lenovo-5-pro ([188.25.171.11])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm54788123f8f.44.2026.12.27.09.06.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 09:02:05 -0800 (PST)
-From: Kunwu Chan <kunwu.chan@gmail.com>
-To: paulmck@kernel.org,
-	josh@joshtriplett.org
-Cc: Kunwu Chan <kunwu.chan@gmail.com>,
-	rostedt@goodmis.org,
-	mathieu.desnoyers@efficios.com,
-	jiangshanlai@gmail.com,
-	shuah@kernel.org,
-	frederic@kernel.org,
-	rcu@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 09/14] rcutorture: Require a single successful hazptrtorture verdict
-Date: Mon, 28 Dec 2026 01:01:02 +0800
-Message-ID: <a837215d0af56958931a9411e71fd89102e5bbd3.1798390398.git.kunwu.chan@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1798390398.git.kunwu.chan@gmail.com>
-References: <cover.1798390398.git.kunwu.chan@gmail.com>
+        Sun, 27 Dec 2026 09:06:41 -0800 (PST)
+From: Alexander Grec <alex092lap@gmail.com>
+To: heikki.krogerus@linux.intel.com,
+	gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Alexander Grec <alex092lap@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: typec: ucsi: acpi: Add quirk for Lenovo Legion 5 Pro 16IAH7H
+Date: Sun, 27 Dec 2026 19:06:38 +0200
+Message-ID: <20261227170638.2888458-1-alex092lap@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,115 +100,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A stray SUCCESS line can make a hazptr run pass without a verdict.
-Two concatenated consoles can also hide which run succeeded.
+On the Lenovo Legion 5 Pro 16IAH7H (82RF, BIOS J2CN61WW) the read
+function of the UCSI _DSM copies only MESSAGE_IN and CCI from the
+embedded controller to the mailbox. Nothing in the ACPI tables writes the
+VERSION field, so it reads zero, ucsi_register() returns -ENODEV and none
+of the three Type-C ports is registered.
 
-Require exactly one end-of-test line from hazptr or hazptr-stack
-and check that it reports SUCCESS.  Allow the printk priority,
-timestamp and caller fields.  Print a summary on failure so
-torture.sh reports it.
+Reuse the zero version workaround of the Acer Nitro ANV15-41, which
+assumes UCSI 1.2. With it all three ports register, and the port with a
+USB PD charger reports the partner and a contract of 3.25 A. The firmware
+does not support GET_PDOS, so the voltages stay unknown.
 
-Fixes: 7fe384584d73 ("torture: Add a hazptrtorture.c torture test")
-Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
+Match the product name, because the board name LNVNB161216 does not look
+specific to this model.
+
+Tested on this laptop with a 7.3.9 distribution kernel and the ucsi_acpi
+module of v7.3.9 with this change: unplugging and replugging the charger
+is reported, and a phone in each of the other two ports gets a USB PD
+contract and enumerates. Suspend and resume were not tested.
+
+Found, written and tested with an AI coding assistant (Claude), which read
+the ACPI tables with iasl.
+
+Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
+Cc: stable@vger.kernel.org
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Signed-off-by: Alexander Grec <alex092lap@gmail.com>
 ---
-In patch 11/28 of my November series [1], hazptr.sh checked the
-guest verdict.  This patch moves that check to parse-console.sh
-and also rejects duplicate verdicts.
 
-[1] https://lore.kernel.org/r/20261104165504.2430480-12-kunwu.chan@gmail.com
+Notes:
+    This uses ucsi_acer_ops, which the pending series "Zero version quirk for Lenovo
+    ThinkPad T14 Gen 2a" renames to ucsi_zero_version_ops. I can resend after it is
+    applied.
+    
+    Seen once: when the phone was plugged into port 2, GET_CONNECTOR_STATUS for port 1
+    changed the power direction to source, although the charger there still ran the
+    laptop. It stayed like that until the charger was replugged. The ACPI adapter kept
+    the right state. The value comes from the firmware's reply.
 
- .../selftests/rcutorture/bin/parse-console.sh | 47 ++++++++++++++++---
- 1 file changed, 41 insertions(+), 6 deletions(-)
+ drivers/usb/typec/ucsi/ucsi_acpi.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/tools/testing/selftests/rcutorture/bin/parse-console.sh b/tools/testing/selftests/rcutorture/bin/parse-console.sh
-index 8431eb509aba..063b3a00f18c 100755
---- a/tools/testing/selftests/rcutorture/bin/parse-console.sh
-+++ b/tools/testing/selftests/rcutorture/bin/parse-console.sh
-@@ -33,9 +33,38 @@ then
- fi
- cat /dev/null > $file.diags
- 
-+test_succeeded ()
-+{
-+	if test "$TORTURE_SUITE" != hazptr
-+	then
-+		grep -q SUCCESS "$1"
-+		return
-+	fi
-+	# Accept a single hazptr result. Strip printk fields as in kvm-recheck-nmi.sh.
-+	LC_ALL=C awk '
+diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
+index e685b65d06ab..2070375b8cff 100644
+--- a/drivers/usb/typec/ucsi/ucsi_acpi.c
++++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
+@@ -271,6 +271,14 @@ static const struct dmi_system_id ucsi_acpi_quirks[] = {
+ 		},
+ 		.driver_data = (void *)&ucsi_hp_ops,
+ 	},
 +	{
-+		sub(/\r$/, "")
-+		sub(/^<[0-9]+>/, "")
-+		sub(/^\[[[:space:]]*[0-9]+\.[0-9]+\][[:space:]]*/, "")
-+		sub(/^\[[[:space:]]*[CT][0-9]+\][[:space:]]*/, "")
-+	}
-+	/^hazptr(-stack)?-torture:--- End of test: / {
-+		results++
-+		ok = /^hazptr(-stack)?-torture:--- End of test: SUCCESS:([[:space:]]|$)/
-+	}
-+	END { exit !(results == 1 && ok) }
-+	' "$1"
-+}
-+
- # Check for proper termination, except for rcuscale and refscale.
- if test "$TORTURE_SUITE" != rcuscale && test "$TORTURE_SUITE" != refscale
- then
-+	summary_prefix=
-+	if test "$TORTURE_SUITE" = hazptr
-+	then
-+		summary_prefix='Summary: '
-+	fi
-+
- 	# check for abject failure
- 
- 	if grep -q FAILURE $file || grep -q -e '-torture.*!!!' $file
-@@ -60,7 +89,7 @@ then
- 			if (normalexit)
- 				print sum " instances"
- 		}'`
--		print_bug $title FAILURE, $nerrs
-+		print_bug "$summary_prefix$title" FAILURE, $nerrs
- 		exit
- 	fi
- 
-@@ -133,25 +162,31 @@ then
- 		}
- 		}' > "$T/seq"
- 
--	if grep -q SUCCESS $file
-+	if test_succeeded "$file"
- 	then
- 		if test -s "$T/seq"
- 		then
--			print_warning $title `cat "$T/seq"`
-+			print_warning "$summary_prefix$title" `cat "$T/seq"`
- 			echo "   " $file
- 			exit 2
- 		fi
- 	else
- 		if grep -q "_HOTPLUG:" $file
- 		then
--			print_warning HOTPLUG FAILURES $title `cat "$T/seq"`
-+			print_warning "${summary_prefix}HOTPLUG FAILURES" $title `cat "$T/seq"`
- 			echo "   " $file
- 			exit 3
-+		elif test "$TORTURE_SUITE" = hazptr
-+		then
-+			echo "Summary: $title expected exactly one successful hazptr verdict"
-+		else
-+			versions=$(grep --binary-files=text 'ver:' "$file" | wc -l)
-+			printf '%s no success message, %s successful version messages\n' \
-+				"$title" "$versions"
- 		fi
--		echo $title no success message, `grep --binary-files=text 'ver:' $file | wc -l` successful version messages
- 		if test -s "$T/seq"
- 		then
--			print_warning $title `cat "$T/seq"`
-+			print_warning "$summary_prefix$title" `cat "$T/seq"`
- 		fi
- 	fi
- fi | tee -a $file.diags
++		/* Lenovo Legion 5 Pro 16IAH7H */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "82RF"),
++		},
++		.driver_data = (void *)&ucsi_acer_ops,
++	},
+ 	{
+ 		.matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "LG Electronics"),
+
+base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
 -- 
-2.43.0
+2.56.1
 
