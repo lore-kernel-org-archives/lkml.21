@@ -1,105 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798370572;
-	b=ODMwzn+I0i8500YsxIGICYj0n6Gkjmkcm64DVR0aCitDED9UsxASTpk7nx5jNovBngBd
-	 w+ugOrPCjR/A9N4IwDAREwCJ79nWDveWrn02/qsVevLKz5B7cUPSOWuh4ZvBxqwHjUoMK
-	 r6LEMQcSMGijo04naX5srhYWN2MpQr4+XD8/rgtqKyy7dAVpwbE2Ux9FqcpU5rt+1HUMS
-	 On97tqxpSEBFnD8wl1JwA+x1nkOuW8/bUamodod5uxyM/dWmf26A4E9h2VQ42aOlysau/
-	 1RDwWconxvXM3UYoqLxZCMuc7FdRvaC+HPEdrzO15l8vVTYkaz4cwMTS+49flcEIysQ==
+	t=1798370972;
+	b=Lfh3rMi50uE6m0+VUcc0aLDFLiIV/HdMI4uWBDZZZU99ZqJd0ycfxSoEeXk+ZeyL9qsW
+	 3pUTdlXFEDqyAM4X2pLdEfzxq0bS9t9owEUtwCtnj5qufkXcA+HeFUCe8roRux71/7B4i
+	 el0w0vo48FBRgBjlbqTsy4Zj4qFU/soFsTAc/G5S5h/rexB2CgGK7GvPw5GA6a4MCtQh0
+	 7fzRi84iPx3lsiYyOnXIEaFvvm+WXx+zxoetWC3lFwD+9iUqb/BFK7W4KQXVHQBa2RCKZ
+	 +LUZ+Wtfpg33mQRFbBmBl8Qe/5LgwMvFuctVg0r2mlgz1NMplxa+v7cQfvdon61EfiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798370572;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ToGY+TgmRzuEIyAtrK0g9hkZh1SCnMhYd3MGqF0uVLk=;
-	b=IWl0czCz818N5VxTFq03sxynvf5NkN92Q10Db5NEdErW14DDwOcjO+ZynqyyzkK5fpOY
-	 WqMDh8oMkQ3lI6v5zF/nlE/7OcRhg5xgIHXPA2aRoOb04xys5v5LNok2r+9oFZVe4PoPc
-	 DAOnOH8tYL12ZSPhYGead0XKLhLg1gN7lq0ahUHSzKYqTqHUihln6dF55n9AwPNiGa+do
-	 kB+K75LJSQKa45YWx3k+0o1xENiqBvOGGkqEYdtXvnC7eKyYidORORP2appeVK1L2bDiY
-	 5fE6lGkKrPJApaauN4EXOyen7edwY2TpswTHITDDByxZWioNZHQTa1baFTfmNz56IXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798370972;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gxLfzjQzFFI7IKMGqvx1fBuTfFpUyLeW7lfd9tuGZDY=;
+	b=T7gm+yl8fljHC30l9CZD59l29DD6/NqcDJaAVetKJ6ATsvdJFSERQxyHcauyiWN3Yjm+
+	 SgVNa9WD1jx3oQQ9FEeD93eK4ndrB+8rTuNwmCFa2SSOiC4k0FdWH2rNhL7b79xCRPZL9
+	 7ItuXvDX5brELLblehqvOnr/VbxOathnBMlMmMdWVfHkpJ2E8MpAF+OQ6i3lENkHydKkH
+	 1OOLUl5/OzrdANdfOpgeOcLdOuEswWQ28J32zVhJoPCpe/SgnQMPC4c6UtVvb1urjb5Ky
+	 Gt5Cmic1IgkrHN1zOOy9gj1v6v/CJffDDJCmhd5Yjo10KN4EAkVXhevaVy93+3H9GPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cnTCAWvJ;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JVl19/GC";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F37B606A338
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 11:22:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F37B606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C966B606A32A;
+	Sun, 27 Dec 2026 11:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cnTCAWvJ
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5ffcf1681so5922138c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 03:22:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798370571; x=1798975371; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ToGY+TgmRzuEIyAtrK0g9hkZh1SCnMhYd3MGqF0uVLk=;
-        b=cnTCAWvJcY8QCLUGXjIUtVU0SYsvg5yISVaWDcw7UTJBtAZshtbt1Y66HuuV2RCiAF
-         C7E8PcSknBMLTqn+vrrILVbx/WGigcLFxJ6kAPaY+M/E0q1kXcHFLY6Z6Uq46lTA49OT
-         2az1499TeJ30dRYnz+wyt5Cn6bdWwbnRVl4dbEQDCZpJRMVrcmw5PnALJHTrpFgY/sTC
-         W6ihHVUqKGZFa1GQwoezsEfVsghGzDi3H0lUanv8CGskD3mIW5wcd6bbfNqUZOR+i1bp
-         DwbgMoTNLa5OquJGkCRyb2pLzC7nnhL19A07s33VRYmL2hnj/S5xPHIdmRXnbqhCMYpk
-         SZZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798370571; x=1798975371;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ToGY+TgmRzuEIyAtrK0g9hkZh1SCnMhYd3MGqF0uVLk=;
-        b=FW2HsWb8lEmtMGARlsU7gr1YpG9oib46E8qEAIKwp0C3n0QKDD+FnPOMEPTjL0xNED
-         swtDc9ihgcwjXlw26HGGNX2fhRaxzA//SM4VBjMSh+tiHE0t19zqUQvjqnu1IC25/wBq
-         W7m+cqrrCmEiJbEhsw8B1NciO3Qh6VyFi4aijp8ekP5rd35Hj8LV4OxtacEV+w6/dTos
-         evjlsW4uiGNO23ETyQKylwoMoECantyC3keIrvixC3h2c3ZW6jNz8GmfKlvSSVFYsPO1
-         ZntZmg8UYK+1qA4/J3KxLnFanDr2gjy+PaeH7XfKuWXO/K7OpeuUBNR7OgAeKA8wG6BN
-         J0Gw==
-X-Forwarded-Encrypted: i=1; AL+hErGhm85TKlb9I7WVkE4ERoeD6+7ae+5fltx7m7CKBptEVI8KBH2y+Wu8yecEmL2wyR7EEcsjxbDtnbzA+n0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+0QeomrG3vqGVJ+Ly3xEahJgAsiY6S224chgAC5mOlAHYl4nd
-	0d7ukzcueKFVqW8A5ZGwAVNEHn6FETLNIw5bRMaVM6G6Ok3z64Fe59uO
-X-Gm-Gg: AZFdTZfdV5cbHP4F9Cthj04WWkbSl2vZJ2BuhUYJv5AIQQFBp+e66rarg5pd8P86LYV
-	tuASxFgt3fKQ9oYCYv8JgfAn4WDdl9qnZLknR/Z+DHGM5uRyCpd/mHB4utGYtrJHQetmQrdIxoV
-	1EQUS4f3959s/mTaEPetQ8SJ+kcbmKN9D04eSgY/vHTSs9AV2fAlNM9NNoamPZ4FyFYdJOOsdTR
-	G2II6nPSF8uWdBvw52aBvAwefyVuZozow0mIePNEhA7v3iebV6n3qPLzPPkOnntQuaeFSqKHNqs
-	H9/sQNmJFlvfS008YjqBcG405ZeXZcnqk5+PrJnsuQ1fzdAKZ5BcgIP8/I1MAMeMM6mK+beVvzO
-	6Cu2cVaLU2QJ09cZMsFNZ5ZEvndgvxt+6bdBOg3ksuUi+8v64X5U3lYzgvqbGme6vhsLrXEF/C6
-	8YRhWeYVkRdlZ9MqINDty4CwkIyMoSuFr3y4xZPMYNLKt41FisvhnAmMSHX7kQI5BVEHFNSW5CE
-	nbrRdZASBjhJnuHZpoLA3mrL6NZpgVMIn1n0ylx54IEDg905DxPT+VzC8rijHI1jRtsXb7AtfJI
-	ZoqeMjr1Du+hewftsJRft0C1/FUTqrO6qG571wW6/d0FjOkqoL+9+ec5W9PxL4A=
-X-Received: by 2002:a05:7022:29c:10b0:1b7:721e:ebd0 with SMTP id a92af1059eb24-1c9b8f0d56dmr15607153c88.16.1798370571270;
-        Sun, 27 Dec 2026 03:22:51 -0800 (PST)
-Received: from penguin.lxd ([12.187.136.98])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm74371157c88.1.2026.12.27.03.22.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 03:22:50 -0800 (PST)
-From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-To: hannes@cmpxchg.org,
-	yosry@kernel.org,
-	nphamcs@gmail.com,
-	chengming.zhou@linux.dev,
-	akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	linux-crypto@vger.kernel.org,
-	kanchanapsridhar2026@gmail.com,
-	linux-kernel@vger.kernel.org
-Cc: rientjes@google.com,
-	willy@infradead.org,
-	senozhatsky@chromium.org,
-	baohua@kernel.org
-Subject: [PATCH v9 08/10] crypto: acomp - Add trivial segmentation wrapper
-Date: Sun, 27 Dec 2026 03:22:23 -0800
-Message-Id: <20261227112225.32140-9-kanchanapsridhar2026@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
-References: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVl19/GC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1CD61F000DA;
+	Sun, 27 Dec 2026 11:29:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798370972;
+	bh=gxLfzjQzFFI7IKMGqvx1fBuTfFpUyLeW7lfd9tuGZDY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JVl19/GCT11bZZRRVKEcQchNnaqy/eDOd+zH63L0OCEp9H623PNVMACpsHmX2b9H6
+	 hQs4QdoDlqGqKesi8CScvzgSLl+rX2pX4JoTHEI66J9yRCjnqgkQmB60vdN1MILzt3
+	 u86oNmAgIcemrja1NoAg+pquf9VTDo3rcgiZJfeAf86X8o96sd+UnZ5oTKZnC+GCnX
+	 bttzeI7oqqAmsFYnlEAbnXp4aBOFBC4K2w6S3uSvUwnZF0LI33L152yBZvdPtI8hDq
+	 lcTVSHVtrNdOI7W7QfMgAwnS+vJae7ZVakd2Tw7ZlOFYa/25wduaKLqhQzyWP3C9qh
+	 UUHtSJEs2lL5Q==
+Subject: Re: [PATCH net v4 2/4] ionic: fix device info register reads racing
+ the BAR unmap on PCI reset
+From: netdev-bot+sashiko@kernel.org
+To: nikhil.rao@amd.com
+Cc: brett.creeley@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, eric.joyner@amd.com,
+ abhijit.gangurde@amd.com, allen.hubbe@amd.com, leitao@debian.org
+Date: Sun, 27 Dec 2026 11:29:31 +0000
+Message-ID: <179837097137.179043.13698356016649227580@kernel.org>
+In-Reply-To: <20261223-b4-pr60-v4-2-63aac19e6326@amd.com>
+References: <20261223-b4-pr60-v4-2-63aac19e6326@amd.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,251 +64,320 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-This patch provides a wrapper for existing algorithms so that they can
-accept a single segment while returning the compressed length or error
-through the dst SG list length.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-This trivial segmentation wrapper only supports compression with a
-segment count of exactly one. The first user zswap will invoke
-compression with only one segment at a time.
+Critical: 0 · High: 1 (4) · Medium: 0 (1) · Low: 1
 
-Having this wrapper means that the same calling convention can
-be used for all algorithms, regardless of segmentation support.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-To gain latency in the zswap_store() hot path impacted by this patch:
+- [High] At this patch, `idev->hwstamp_regs` is still a second,
+  unprotected pointer into the BAR0 device info block.
+- [Low] The patch deletes the comment in `__ionic_is_fw_running()` that
+  explained why `fw_status == 0xff` counts as not running ("bad PCI…
 
-1) The most common code path is invoked first in
-   crypto_acomp_compress().
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  `ionic_reset_prepare()` stops the watchdog timer before it cancels the…
+- [High] This problem wasn't introduced by this patch, but
+  `ionic_reset_prepare()` never cancels `ionic->doorbell_check_dwork`…
+- [High] This problem wasn't introduced by this patch, but
+  `dev_info_regs` is visible to heartbeat readers while `ionic->wq` is…
+- [High] This problem wasn't introduced by this patch, but
+  `ionic_lif_deinit()` unmaps `lif->kern_dbpage` and sets it to NULL…
+- [Medium] This problem wasn't introduced by this patch, but
+  `ionic_clear_pci()` calls `pci_release_regions()` only when…
 
-2) The helper functions used in (1) are made __always_inline.
+--
 
-Important notes about req->unit_size / crypto_acomp_compress():
+ionic: fix device info register reads racing the BAR unmap on PCI reset
 
-1) When req->unit_size != 0, every destination SG entry covering
-   req->slen must back a buffer of at least req->unit_size bytes.
+This patch protects idev->dev_info_regs with open-coded RCU so that the
+firmware status check, the heartbeat check and the ethtool register dump
+cannot read BAR0 after ionic_clear_pci() has unmapped it. ionic_clear_pci()
+now clears the pointer and calls synchronize_rcu() before the unmap.
 
-2) crypto_acomp_compress() owns sg->length (initializing it to
-   req->unit_size on entry and writing per-unit output lengths or
-   negative errnos on completion).
+> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
+> index 5a73db2da64d3..4a313e902fa0e 100644
+> --- a/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
+> +++ b/drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c
+> @@ -220,12 +220,13 @@ static int ionic_sriov_configure(struct pci_dev *pdev, int num_vfs)
+>  static void ionic_clear_pci(struct ionic *ionic)
+>  {
+>  	if (ionic->num_bars) {
 
-Co-developed-by: Herbert Xu <herbert@gondor.apana.org.au>
-Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
-Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
-Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
----
- crypto/acompress.c                  | 67 +++++++++++++++++++++++++++--
- include/crypto/acompress.h          | 18 +++++++-
- include/crypto/internal/acompress.h |  4 +-
- include/linux/crypto.h              |  2 +-
- 4 files changed, 83 insertions(+), 8 deletions(-)
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can the num_bars check in
+ionic_clear_pci() leave the PCI regions reserved?
 
-diff --git a/crypto/acompress.c b/crypto/acompress.c
-index c8b4b8589769..738e7fcdc955 100644
---- a/crypto/acompress.c
-+++ b/crypto/acompress.c
-@@ -166,14 +166,18 @@ static void acomp_save_req(struct acomp_req *req, crypto_completion_t cplt)
- 
- 	state->compl = req->base.complete;
- 	state->data = req->base.data;
-+	state->unit_size = req->unit_size;
-+
- 	req->base.complete = cplt;
- 	req->base.data = req;
-+	req->unit_size = 0;
- }
- 
- static void acomp_restore_req(struct acomp_req *req)
- {
- 	req->base.complete = req->chain.compl;
- 	req->base.data = req->chain.data;
-+	req->unit_size = req->chain.unit_size;
- }
- 
- static void acomp_reqchain_virt(struct acomp_req *req)
-@@ -242,6 +246,10 @@ static int acomp_reqchain_finish(struct acomp_req *req, int err)
- {
- 	acomp_reqchain_virt(req);
- 	acomp_restore_req(req);
-+
-+	if (req->unit_size && acomp_request_issg(req) && req->dst)
-+		req->dst->length = unlikely(err) ? err : req->dlen;
-+
- 	return err;
- }
- 
-@@ -269,20 +277,68 @@ static int acomp_do_req_chain(struct acomp_req *req, bool comp)
- 	acomp_save_req(req, acomp_reqchain_done);
- 
- 	err = acomp_do_one_req(req, comp);
--	if (err == -EBUSY || err == -EINPROGRESS)
-+	if (unlikely(err == -EBUSY || err == -EINPROGRESS))
- 		return err;
- 
- 	return acomp_reqchain_finish(req, err);
- }
- 
-+static inline int crypto_acomp_init_dst_lengths(struct acomp_req *req)
-+{
-+	struct scatterlist *sg = req->dst;
-+	unsigned int rem = req->slen;
-+
-+	while (sg && rem) {
-+		sg->length = req->unit_size;
-+		rem -= min(rem, req->unit_size);
-+		sg = sg_next(sg);
-+	}
-+
-+	return unlikely(rem) ? -EINVAL : 0;
-+}
-+
- int crypto_acomp_compress(struct acomp_req *req)
- {
- 	struct crypto_acomp *tfm = crypto_acomp_reqtfm(req);
- 
-+	if (likely(req->unit_size && (req->unit_size == req->slen) &&
-+		   acomp_request_issg(req) && req->dst &&
-+		   !crypto_acomp_req_seg(tfm) && !acomp_is_async(tfm))) {
-+		int err;
-+
-+		req->dst->length = req->unit_size;
-+		err = tfm->compress(req);
-+		req->dst->length = unlikely(err) ? err : req->dlen;
-+		return err;
-+	}
-+
-+	if (unlikely(req->unit_size && (acomp_request_isvirt(req) || !req->dst)))
-+		return -EINVAL;
-+
- 	if (acomp_req_on_stack(req) && acomp_is_async(tfm))
- 		return -EAGAIN;
-+
-+	if (req->unit_size && acomp_request_issg(req)) {
-+		int err = crypto_acomp_init_dst_lengths(req);
-+
-+		if (unlikely(err))
-+			return err;
-+
-+		if (crypto_acomp_req_seg(tfm))
-+			return tfm->compress(req);
-+
-+		if (unlikely(req->slen > req->unit_size))
-+			return -ENOSYS;
-+
-+		return acomp_do_req_chain(req, true);
-+	}
-+
-+	if (unlikely(req->unit_size && (req->slen > req->unit_size)))
-+		return -ENOSYS;
-+
- 	if (crypto_acomp_req_virt(tfm) || acomp_request_issg(req))
--		return crypto_acomp_reqtfm(req)->compress(req);
-+		return tfm->compress(req);
-+
- 	return acomp_do_req_chain(req, true);
- }
- EXPORT_SYMBOL_GPL(crypto_acomp_compress);
-@@ -293,8 +349,13 @@ int crypto_acomp_decompress(struct acomp_req *req)
- 
- 	if (acomp_req_on_stack(req) && acomp_is_async(tfm))
- 		return -EAGAIN;
-+
- 	if (crypto_acomp_req_virt(tfm) || acomp_request_issg(req))
--		return crypto_acomp_reqtfm(req)->decompress(req);
-+		return tfm->decompress(req);
-+
-+	if (unlikely(req->unit_size))
-+		return -ENOSYS;
-+
- 	return acomp_do_req_chain(req, false);
- }
- EXPORT_SYMBOL_GPL(crypto_acomp_decompress);
-diff --git a/include/crypto/acompress.h b/include/crypto/acompress.h
-index 6462fc46f4ec..0eaffe6dd066 100644
---- a/include/crypto/acompress.h
-+++ b/include/crypto/acompress.h
-@@ -67,6 +67,7 @@ struct acomp_req_chain {
- 		struct folio *dfolio;
- 	};
- 	u32 flags;
-+	u32 unit_size;
- };
- 
- /**
-@@ -199,7 +200,7 @@ static inline void acomp_request_set_tfm(struct acomp_req *req,
- 	crypto_request_set_tfm(&req->base, crypto_acomp_tfm(tfm));
- }
- 
--static inline bool acomp_is_async(struct crypto_acomp *tfm)
-+static __always_inline bool acomp_is_async(struct crypto_acomp *tfm)
- {
- 	return crypto_comp_alg_common(tfm)->base.cra_flags &
- 	       CRYPTO_ALG_ASYNC;
-@@ -294,7 +295,7 @@ static inline void *acomp_request_extra(struct acomp_req *req)
- 	return (void *)((char *)req + len);
- }
- 
--static inline bool acomp_req_on_stack(struct acomp_req *req)
-+static __always_inline bool acomp_req_on_stack(struct acomp_req *req)
- {
- 	return crypto_req_on_stack(&req->base);
- }
-@@ -575,6 +576,19 @@ static inline void acomp_request_set_dst_folio(struct acomp_req *req,
-  *
-  * Function invokes the asynchronous compress operation
-  *
-+ * Important notes about @req->unit_size and @req->dst contract:
-+ *
-+ * 1) When @req->unit_size != 0, every destination SG entry covering
-+ *    @req->slen must back a buffer of at least @req->unit_size bytes.
-+ *
-+ * 2) crypto_acomp_compress() owns the sg->length for each SG list "sg" in
-+ *    @req->dst:
-+ *    - Initializing sg->length to @req->unit_size on entry, and
-+ *    - Writing per-unit output lengths or negative errnos to sg->length on
-+ *      completion of compression.
-+ *    - If crypto_acomp_compress() errors out before calling compression, it
-+ *      can leave the sg->length-s unchanged and return a negative errno.
-+ *
-  * @req:	asynchronous compress request
-  *
-  * Return:	zero on success; error code in case of error
-diff --git a/include/crypto/internal/acompress.h b/include/crypto/internal/acompress.h
-index 3020b670ce00..cb1da5e8dc6a 100644
---- a/include/crypto/internal/acompress.h
-+++ b/include/crypto/internal/acompress.h
-@@ -146,7 +146,7 @@ void crypto_unregister_acomp(struct acomp_alg *alg);
- int crypto_register_acomps(struct acomp_alg *algs, int count);
- void crypto_unregister_acomps(struct acomp_alg *algs, int count);
- 
--static inline bool acomp_request_issg(struct acomp_req *req)
-+static __always_inline bool acomp_request_issg(struct acomp_req *req)
- {
- 	return !(req->base.flags & (CRYPTO_ACOMP_REQ_SRC_VIRT |
- 				    CRYPTO_ACOMP_REQ_DST_VIRT));
-@@ -189,7 +189,7 @@ static inline bool crypto_acomp_req_virt(struct crypto_acomp *tfm)
- 	return crypto_tfm_req_virt(&tfm->base);
- }
- 
--static inline bool crypto_acomp_req_seg(struct crypto_acomp *tfm)
-+static __always_inline bool crypto_acomp_req_seg(struct crypto_acomp *tfm)
- {
- 	return crypto_tfm_req_seg(&tfm->base);
- }
-diff --git a/include/linux/crypto.h b/include/linux/crypto.h
-index f06441c8310d..9150c39416f4 100644
---- a/include/linux/crypto.h
-+++ b/include/linux/crypto.h
-@@ -491,7 +491,7 @@ static inline bool crypto_tfm_is_async(struct crypto_tfm *tfm)
- 	return tfm->__crt_alg->cra_flags & CRYPTO_ALG_ASYNC;
- }
- 
--static inline bool crypto_req_on_stack(struct crypto_async_request *req)
-+static __always_inline bool crypto_req_on_stack(struct crypto_async_request *req)
- {
- 	return req->flags & CRYPTO_TFM_REQ_ON_STACK;
- }
+In ionic_setup_one(), pci_request_regions() succeeds before ionic_map_bars()
+resets num_bars to 0. If pci_iomap() of the first memory BAR then fails,
+num_bars is still 0 on return:
+
+drivers/net/ethernet/pensando/ionic/ionic_bus_pci.c:ionic_map_bars() {
+    ...
+			bars[j].vaddr = pci_iomap(pdev, i, bars[j].len);
+			if (!bars[j].vaddr) {
+				...
+				return -ENODEV;
+			}
+    ...
+}
+
+The err_out_clear_pci path calls ionic_clear_pci(), which skips
+pci_release_regions(). Would a later probe or reset recovery of the same
+device then fail in pci_request_regions()?
+
+> -		ionic->idev.dev_info_regs = NULL;
+> +		WRITE_ONCE(ionic->idev.dev_info_regs, NULL);
+>  		mutex_lock(&ionic->dev_cmd_lock);
+>  		ionic->idev.dev_cmd_regs = NULL;
+>  		mutex_unlock(&ionic->dev_cmd_lock);
+>  		ionic->idev.intr_status = NULL;
+>  		ionic->idev.intr_ctrl = NULL;
+> +		synchronize_rcu();
+
+[Severity: High]
+Does idev->hwstamp_regs need the same treatment here? It is a second pointer
+into the BAR0 device info block, set in ionic_dev_setup():
+
+	idev->hwstamp_regs = &idev->dev_info_regs->hwstamp;
+
+ionic_clear_pci() never clears it, and the PHC readers are not in an RCU
+read-side section, so synchronize_rcu() does not wait for them.
+
+For example, in drivers/net/ethernet/pensando/ionic/ionic_phc.c,
+ionic_phc_gettimex64() tests the reset flag before taking phc->lock:
+
+	if (test_bit(IONIC_LIF_F_FW_RESET, phc->lif->state))
+		return -EBUSY;
+
+	spin_lock_irqsave(&phc->lock, irqflags);
+
+	tick = ionic_hwstamp_read(ionic, sts);
+
+If a PCI reset runs between the test and the read, can ionic_hwstamp_read()
+access the unmapped BAR? ionic_phc_adjfine(), ionic_phc_settime64() and
+ionic_phc_aux_work() have the same check-then-read window.
+
+After a failed reset, ionic_remove() also clears IONIC_LIF_F_FW_RESET before
+the PTP clock is unregistered, which removes the only guard while BAR0 is
+already unmapped.
+
+This appears to be resolved later in the series by "ionic: fix PHC reads
+racing the BAR unmap on PCI reset".
+
+[Severity: High]
+This is a pre-existing issue, but can the watchdog timer be re-armed after
+ionic_reset_prepare() has stopped it, before it gets to ionic_clear_pci()?
+
+ionic_reset_prepare() deletes the timer first and cancels the deferred work
+second:
+
+	timer_delete_sync(&ionic->watchdog_timer);
+	cancel_work_sync(&lif->deferred.work);
+
+If ionic_lif_deferred_work() is already handling a firmware-down
+IONIC_DW_TYPE_LIF_RESET item, it re-arms the timer while cancel_work_sync()
+is waiting for it:
+
+drivers/net/ethernet/pensando/ionic/ionic_lif.c:ionic_lif_deferred_work() {
+    ...
+				ionic_lif_handle_fw_down(lif);
+				...
+				mod_timer(&lif->ionic->watchdog_timer, jiffies + 1);
+    ...
+}
+
+Nothing deletes the timer again, and ionic_watchdog_cb() re-arms itself on
+every run. Recovery then reaches timer_setup() with the timer still enqueued:
+
+ionic_reset_done()
+  ionic_setup_one()
+    ionic_setup()
+      ionic_dev_setup()
+        ionic_watchdog_init()
+          timer_setup(&ionic->watchdog_timer, ionic_watchdog_cb, 0);
+
+Can this corrupt the timer wheel list? The live watchdog could also queue
+deferred work while ionic->wq is being destroyed or is NULL.
+
+Could the timer be deleted after the deferred work is cancelled, or be
+blocked from re-arming during the reset?
+
+[Severity: High]
+This is a pre-existing issue, but should ionic_reset_prepare() also cancel
+ionic->doorbell_check_dwork before ionic_dev_teardown() destroys ionic->wq?
+
+On devices with doorbell_wa set, ionic_doorbell_check_dwork() requeues itself
+every IONIC_NAPI_DEADLINE, so its timer is normally pending when a reset
+starts. ionic_remove() cancels it, but the reset path does not.
+
+If the timer expires after the workqueue is freed:
+
+delayed_work_timer_fn()
+  __queue_work()
+    reads wq->flags from the freed dwork->wq
+
+The IONIC_LIF_F_FW_RESET test in ionic_doorbell_check_dwork() does not help,
+because this happens before the work function runs.
+
+If recovery finishes first, ionic_watchdog_init() runs INIT_DELAYED_WORK() on
+the pending work, and ionic_restart_lif() queues it again while the old timer
+entry is still linked.
+
+Would calling cancel_delayed_work_sync() after setting IONIC_LIF_F_FW_RESET
+and before taking queue_lock work here? The work function takes queue_lock,
+so it could not be called with that lock held.
+
+>  
+>  		ionic_unmap_bars(ionic);
+>  		pci_release_regions(ionic->pdev);
+> diff --git a/drivers/net/ethernet/pensando/ionic/ionic_dev.c b/drivers/net/ethernet/pensando/ionic/ionic_dev.c
+> index 90543c61c75ed..2f0012bfcb305 100644
+> --- a/drivers/net/ethernet/pensando/ionic/ionic_dev.c
+> +++ b/drivers/net/ethernet/pensando/ionic/ionic_dev.c
+> @@ -410,7 +410,9 @@ int ionic_dev_setup(struct ionic *ionic)
+>  	}
+>  
+>  	mutex_lock(&ionic->dev_cmd_lock);
+> -	idev->dev_info_regs = bar->vaddr + IONIC_BAR0_DEV_INFO_REGS_OFFSET;
+> +	/* Pairs with READ_ONCE() in the RCU readers of dev_info_regs */
+> +	smp_store_release(&idev->dev_info_regs,
+> +			  bar->vaddr + IONIC_BAR0_DEV_INFO_REGS_OFFSET);
+
+[Severity: High]
+This is a pre-existing issue, but can a heartbeat reader see dev_info_regs
+while ionic->wq is not usable?
+
+There are two windows:
+
+- ionic_dev_setup() publishes dev_info_regs here, before
+  ionic_watchdog_init() allocates ionic->wq.
+
+- ionic_dev_teardown() destroys ionic->wq and sets it to NULL before
+  ionic_clear_pci() clears dev_info_regs.
+
+If ionic_heartbeat_check() runs in either window with IONIC_LIF_F_FW_RESET
+set and detects a transition to running firmware, it does:
+
+ionic_heartbeat_check()
+  ionic_lif_deferred_enqueue()
+    queue_work(lif->ionic->wq, &lif->deferred.work);
+
+Would that dereference a NULL or destroyed workqueue?
+
+Two callers could be active at that point: a watchdog timer re-armed by
+ionic_lif_deferred_work(), or a thread still polling in ionic_adminq_wait(),
+which calls ionic_heartbeat_check() without adminq_lock.
+
+The new release store orders the BAR mapping, but not the workqueue and
+watchdog state used by the same readers.
+
+>  	idev->dev_cmd_regs = bar->vaddr + IONIC_BAR0_DEV_CMD_REGS_OFFSET;
+>  	mutex_unlock(&ionic->dev_cmd_lock);
+>  	idev->intr_status = bar->vaddr + IONIC_BAR0_INTR_STATUS_OFFSET;
+> @@ -477,21 +479,17 @@ void ionic_dev_teardown(struct ionic *ionic)
+>  /* Devcmd Interface */
+>  static bool __ionic_is_fw_running(struct ionic_dev *idev, u8 *status_ptr)
+>  {
+
+[ ... ]
+
+> +	rcu_read_lock();
+> +	info_regs = READ_ONCE(idev->dev_info_regs);
+> +	fw_status = info_regs ? ioread8(&info_regs->fw_status) : 0xff;
+> +	rcu_read_unlock();
+>  
+> -	fw_status = ioread8(&idev->dev_info_regs->fw_status);
+>  	if (status_ptr)
+>  		*status_ptr = fw_status;
+>  
+> -	/* firmware is useful only if the running bit is set and
+> -	 * fw_status != 0xff (bad PCI read)
+> -	 */
+>  	return (fw_status != 0xff) && (fw_status & IONIC_FW_STS_F_RUNNING);
+
+[Severity: Low]
+This isn't a runtime bug, but could the comment removed from
+__ionic_is_fw_running() be kept?
+
+The 0xff check is still there, and 0xff is now also the local value for "BAR
+unmapped". The kernel-doc for fw_status in ionic_if.h describes only bit 0
+(running) and bits 4-7 (generation), so by that description 0xff looks like
+running firmware with generation 0xf.
+
+Could the comment be restored and extended to mention the unmapped case?
+
+>  }
+>  
+> @@ -502,6 +500,7 @@ bool ionic_is_fw_running(struct ionic_dev *idev)
+>  
+>  int ionic_heartbeat_check(struct ionic *ionic)
+>  {
+
+[ ... ]
+
+> @@ -600,7 +599,14 @@ int ionic_heartbeat_check(struct ionic *ionic)
+>  			READ_ONCE(ionic->cmd_timeout) * 2 * HZ))
+>  		return 0;
+>  
+> -	fw_hb = ioread32(&idev->dev_info_regs->fw_heartbeat);
+> +	rcu_read_lock();
+> +	info_regs = READ_ONCE(idev->dev_info_regs);
+> +	if (!info_regs) {
+> +		rcu_read_unlock();
+> +		return -ENXIO;
+> +	}
+> +	fw_hb = ioread32(&info_regs->fw_heartbeat);
+> +	rcu_read_unlock();
+
+[Severity: High]
+This is a pre-existing issue, but can ionic_adminq_post() pass this heartbeat
+check during a PCI reset and then ring a doorbell page that is already
+unmapped?
+
+ionic_lif_deinit() drops the doorbell page without holding adminq_lock, while
+lif->adminqcq is still set:
+
+drivers/net/ethernet/pensando/ionic/ionic_lif.c:ionic_lif_deinit() {
+    ...
+	ionic_bus_unmap_dbpage(lif->ionic, lif->kern_dbpage);
+	lif->kern_dbpage = NULL;
+
+	ionic_lif_reset(lif);
+}
+
+adminqcq is cleared only later, in ionic_qcqs_free(). In between,
+ionic_lif_reset() issues a device command and waits for it, so the window is
+more than a few instructions.
+
+dev_info_regs is still set at that point, so the heartbeat check can return
+0:
+
+CPU0                                CPU1
+ionic_reset_prepare()
+  ionic_lif_deinit()
+    ionic_bus_unmap_dbpage()
+    lif->kern_dbpage = NULL
+    ionic_lif_reset()
+                                    ionic_adminq_post()
+                                      lif->adminqcq is still set
+                                      ionic_heartbeat_check() returns 0
+                                      ionic_q_post()
+                                        ionic_dbell_ring(lif->kern_dbpage, ...)
+
+One way to reach this is an interface rename, where ionic_lif_notify() calls
+ionic_lif_set_netdev_info() with no IONIC_LIF_F_FW_RESET or device-present
+check. The reset path does not take RTNL, so that does not exclude it.
+
+Would clearing adminqcq or kern_dbpage under adminq_lock before the unmap
+close this race?
+
 -- 
-2.39.5
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223-b4-pr60-v4-0-63aac19e6326%40amd.com
