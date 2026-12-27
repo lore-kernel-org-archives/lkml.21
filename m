@@ -1,49 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.53.114.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798345880;
-	b=tlp2ZfuRv+eRBGMaDlyyu8BBu0tRnw1ydVyhNlnpahau+5bxHn04OdxlHMKwxsW+4uYD
-	 gkjHtBrzT2mzykfg6CnRzCKKlWo169NNXZ95hJgomeRjJsAi2P1+v6aXpJjL00/eJSFVN
-	 D6Zfe1Vfaf5c5eNgs+t/T8NVrMi6gvaYYhkCJye3DLiXGJ2AhTuTVLxzu/TxjpBgJikh0
-	 0waHO9L6djlTbXxPmetoNLLG79Wv5ASSxRJMI4Bzh8ZPTli1+z9r+G5GKssp7Ak6HBUti
-	 PhDQHewKx/9rLYYUThTU9fVtpRLlwmXiOa2daPYFjVgV+vipVHl12L7l/SmirEBZoew==
+	t=1798345969;
+	b=eKsM3InKEuub2//Vf4bSn3c6dau9ouRpl5g7psSuWJz3PogsnUt3CH2W8fpkzq/TAQU1
+	 ph6ZCmHJsIgT5bk9yk/xuyKNkwWrYKOrPCXbQQjJ34z+I6dYCtbZQF6s2y2EPoNtgl2hq
+	 AXvQm6zzxWMm8lHl7dCzZsiIz3IyPUJQrBqjQo662L/hwoy9sz4UIQzJW43PASgCPOWt6
+	 92BkK5TtiQD8JEuPyMSDCAcAPubMgDXBgiCz0Iz1wWIxJ1lrA6GCK2zpRNcx25bkJyXw6
+	 7/18L+f7VXR9gFwvVCD85w50lp4ihZpg3UPGmi0lIa0aMCubWhW1eMNWjZxOak2MLdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798345880;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=0/CpeTsT522+lAa5cnTa6UpPpcAKqGyyxkooLkzYjPI=;
-	b=zgSnHMoGDowW6VU5kdNK+hqSi4QxXlKyZcQR6hMosJCLAudg5An8yFQdLoDblntCAGYH
-	 cuGH/NUi3WTow0axSJMotOMTSl8qRyHTW6gGY/wna0TNWVxgfeEzWDIIFX1NeGnCKE1ZC
-	 WJaAfbnIF1Xhx2zLAXVk4Pej1zda4YtnVYi7DhCnyDkysjODdk3Lnrfh+P4UW8dT5PPbI
-	 p1YHT5fNB82nicAUVvJ2ORc9EoeLs5oCUufhGn17KrRThdVml8fui434ioGixZ0H332pt
-	 XBzOvIfGzf4yuxIOrNYR/pbuBtUsSACCDw2fsNPCTLd5Ufw2mjSNUvLj6WuPA7NuFxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798345969;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 X-TERRACE-DUMMYSUBJECT:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-TERRACE-SPAMMARK:
+	 X-TERRACE-PEERIP:X-TERRACE-SID:X-TERRACE-CLASSID;
+	bh=aDZSB0o5AXQub9pThlksBoJ54oV7OuIa2XvPQeVx7Fs=;
+	b=znPLTrLoWW8LCJlZNc86goanDYmxN5k3UBwSnfxIDP5/8b20d7mrXp708s7UHgLQu+bH
+	 zfabF3bKsPYKJlpegkiLXk9GUrR3l8aqNBq1Qh3CrtB9uoG/SiQqevAzGHsK72AikFxKo
+	 ElFRr9tCJOLdXfaOp55kZLzmzsW9wFLOCT7oydhInkYT3/5SZliT4qaXKEazjIkZGLzMy
+	 yzTSevDcTRgGVKrqL7m6U5FCFJrxlxDYxYCUKY5iriJBrgeN0vFJ1N3RBcWNjhxNW78rW
+	 PDJHlsJCtKDra+ngz7UBaaleqFWTTos0jY7wq5F5urN52K4woSFddf/RX/G0yKaFu4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=qT8Tiy6r;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A9C49606A31A;
-	Sun, 27 Dec 2026 04:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9C49606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=nate.com;
+	spf=pass smtp.mailfrom=nate.com;
+	dkim=pass header.d=nate.com header.i=@nate.com header.a=rsa-sha256 header.s=s20231130tx header.b=gVuqjYVj;
+	arc=none smtp.remote-ip=117.53.114.173
+Received: from mailmtx3.nate.com (mailmtx3.nate.com [117.53.114.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF017606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 04:32:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF017606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nate.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nate.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=qT8Tiy6r
-Received: from [192.168.1.72] (unknown [52.172.102.219])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 98C8920B7169;
-	Sat, 26 Dec 2026 20:31:06 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 98C8920B7169
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798345869;
-	bh=0/CpeTsT522+lAa5cnTa6UpPpcAKqGyyxkooLkzYjPI=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To:From;
-	b=qT8Tiy6rvE0Q7L66DxSIiPdUwZYZ/RuopEdFmmhLDw20lWaxeZ6nUMlxkYJGtmT7v
-	 yfuT+rICdnutHtAfoaDDmV445feJ0chXZT7R0drdyWe26PytmxCS8b5mxttPpSWT+O
-	 pvCIsxEGXegiu5o0z5bY5S7OQXRqK/NMK8X15MtA=
-Message-ID: <9230966e-63d5-4edc-9632-3d20c79c9b22@linux.microsoft.com>
-Date: Sat, 26 Dec 2026 20:31:10 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=nate.com header.i=@nate.com header.a=rsa-sha256 header.s=s20231130tx header.b=gVuqjYVj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=nate.com;
+	s=s20231130tx; t=1798345960;
+	bh=57PzA08ZmoCIfBXiZmh5j/Lc6KhAD5GUIGTg1CTBl5g=;
+	h=Date:From:To:Subject;
+	b=gVuqjYVjcw8f1N67vPT282gfQUN2XH/vDh/izV8dGejCB/UilPyiw9coQaMZs/wPX
+	 yg+4dnvd9WZB7dWybS1ErTs2tEiG+kd6cYkLQdwvGl9iv9OEbAzY7PmAxb6mDhQLMf
+	 jehJKf5oVTXbhvE/nOLcx5w9tuRBKzPgBh97CvQ8=
+Received: from [121.143.20.106] ([121.143.20.106]) 
+          by mailmtx3.nate.com ([117.53.114.18]) 
+          with ESMTP id 1798345952.6527.140446313563904.mailmtx3
+          for <>; 
+          Sun, 27 Dec 2026 13:32:32 +0900 (KST) 
+From: Hwangyu Choi <asdsxc@nate.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>
+Cc: Hwangyu Choi <asdsxc@nate.com>,
+	Haneen Mohammed <hamohammed.sa@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Melissa Wen <melissa.srw@gmail.com>,
+	Oarora Etimis <oaroraetimis@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	=?UTF-8?q?Jos=C3=A9=20Exp=C3=B3sito?= <jose.exposito89@gmail.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/vkms: Don't fail the module load if the default device fails
+X-TERRACE-DUMMYSUBJECT: Terrace Spam system                                  *
+Date: Sun, 27 Dec 2026 13:32:19 +0900
+Message-Id: <20261227043219.1238-1-asdsxc@nate.com>
+X-Mailer: git-send-email 2.40.0.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,66 +74,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: easwar.hariharan@linux.microsoft.com,
- Kameron Carr <kameroncarr@linux.microsoft.com>,
- "linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Mukesh R <mrathor@linux.microsoft.com>,
- "haiyangz@microsoft.com" <haiyangz@microsoft.com>,
- "wei.liu@kernel.org" <wei.liu@kernel.org>,
- "decui@microsoft.com" <decui@microsoft.com>
-Subject: Re: [PATCH] Drivers: hv: Remove loop from hv_do_rep_hypercall_ex()
-To: Michael Kelley <mhklinux@outlook.com>
-References: <20261216224047.1992027-1-mrathor@linux.microsoft.com>
- <4c01de33-5088-47bb-967d-5bbf66254a9c@linux.microsoft.com>
- <a700976e-22db-4b98-a4d6-0cd62cd50d61@linux.microsoft.com>
- <MN2PR02MB6863F52D2EA4CACA4B5951C9D45B2@MN2PR02MB6863.namprd02.prod.outlook.com>
- <d3422512-cd8d-4897-8b35-b1be07a74404@linux.microsoft.com>
- <MN2PR02MB6863BC0C6D4A19B6062145CED458A@MN2PR02MB6863.namprd02.prod.outlook.com>
-From: Easwar Hariharan <easwar.hariharan@linux.microsoft.com>
-Content-Language: en-US
-In-Reply-To: <MN2PR02MB6863BC0C6D4A19B6062145CED458A@MN2PR02MB6863.namprd02.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-TERRACE-SPAMMARK: NOT spam-marked.                              
+  (by Terrace)                                            
+X-TERRACE-PEERIP: 121.143.20.106
+X-TERRACE-SID: 1798345952.6527.140446313563904.mailmtx3
+X-TERRACE-CLASSID: Terrace Spam system                                      
 
-On 12/22/2026 08:59, Michael Kelley wrote:
-> From: Easwar Hariharan <easwar.hariharan@linux.microsoft.com> Sent: Monday, December 21, 2026 1:23 PM
->>
->> On 12/19/2026 10:01, Michael Kelley wrote:
->>> From: Kameron Carr <kameroncarr@linux.microsoft.com> Sent: Wednesday, December 16, 2026 3:28 PM
->>>>
->>>> On 12/16/2026 2:53 PM, Easwar Hariharan wrote:
->>>>> On 12/16/2026 14:40, Mukesh R wrote:
+vkms_init() registers the configfs subsystem first, and then creates
+the default device. When vkms_config_default_create() or vkms_create()
+fails, vkms_init() returns the error without unregistering configfs.
+The failed load frees the module, but vkms_subsys in that freed memory
+stays linked in the configfs subsystem list.
 
-<snip>
+I hit this when I tested the error paths with fault injection (failslab
+with the stack filter, to make vkms_create() fail with -ENOMEM). After
+the failed load, there are two problems:
 
-> 
-> The assumption is that this new WARN will never trigger because the
-> hypothetical Hyper-V bug has long since gone away. The rep hypercall code
-> with the loop was originally added when the current Hyper-V version was
-> 2012 (or 2012 R2). Maybe the bug was in the original Hyper-V 2008 release.
-> Since Linux support on Hyper-V now requires Hyper-V 2016 or later, whatever
-> bug might have existed in those older versions is presumably gone.
-> 
-> A more conservative approach that allows for the bug to still be around
-> is to retain the loop in hv_do_rep_hypercall_ex() and just add a rate limited
-> pr_warn() when the loop iterates. That's just a message, and would not
-> trigger a panic due to the panic_on_warn sysctl. That kind of message would
-> likely be noticed by Microsoft folks and trigger an investigation into what
-> Hyper-V is doing that produces an invalid result. Then if 2 or 3 years go by
-> without seeing such a message, remove the loop and use the more
-> hardcore WARN. I think this kind of approach is better than requiring
-> each rep hypercall call site deal with the potential for the Hyper-V bug.
-> 
-> It's a worthwhile discussion -- thanks for bringing it up.
+1) Loading vkms again gives a list corruption warning, and the load
+   fails with -EBUSY:
 
-The conservative approach makes more sense to me, since we aren't sure that the 
-bug in older versions is actually gone. Having the pr_warn still may result in
-livesite cases from customers that watch for changes in the logs if seen in the
-wild, but at least those can be addressed by quick changes in the hypervisor and
-a rollout, rather than having to go through an upstream patch and backport into
-distros process.
+  list_add corruption. prev->next should be next (ffffffffb9f7a1d0), but was ffffffffc0a6e0c0. (prev=ffffffffc0a6e0c0).
+  WARNING: lib/list_debug.c:32 at __list_add_valid_or_report+0x14b/0x1d0, CPU#2: insmod/1112
+  Call Trace:
+   link_group+0xb3/0x2d0
+   configfs_register_subsystem+0xc8/0x530
+   vkms_configfs_register+0x39/0x50 [vkms]
+   vkms_init+0x16/0xff0 [vkms]
+   do_one_initcall+0xc6/0x560
+   do_init_module+0x30b/0x940
+   load_module+0x5e9f/0x7f90
 
-Thanks,
-Easwar (he/him)
+2) mkdir in the stale /sys/kernel/config/vkms accesses the freed module
+   memory and gives an oops (needs root):
+
+  BUG: unable to handle page fault for address: fffffbfff815ac17
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:kasan_check_range+0x194/0x200
+  Call Trace:
+   __kasan_check_write+0x14/0x30
+   config_item_get+0x26/0x70
+   configfs_mkdir+0x283/0xf30
+   vfs_mkdir+0x2ae/0x730
+   filename_mkdirat+0x3ee/0x5f0
+   __x64_sys_mkdir+0x6c/0xa0
+
+Unregistering configfs on these error paths is not enough. While
+vkms_init() creates the default device, userspace can already create a
+configfs device or open /dev/dri/cardN, and a failed module init frees
+the module anyway. Registering configfs last only moves the problem to
+the card.
+
+So don't fail the module load when the default device cannot be
+created. Log the error and return 0. vkms stays loaded in the same state
+as with create_default_dev=0, and devices can still be created via
+configfs. A failure in vkms_configfs_register() still fails the load.
+
+This can also happen without fault injection, when an LSM denies the
+sysfs node of the default device in security_kernfs_init_security().
+
+Fixes: 13fc9b9745cc ("drm/vkms: Add and remove VKMS instances via configfs")
+Cc: José Expósito <jose.exposito89@gmail.com>
+Signed-off-by: Hwangyu Choi <asdsxc@nate.com>
+---
+Found with an AI coding assistant (Claude Code, Claude Opus 5.5) while it
+ran automated fault injection tests in a QEMU VM. It reported the bug
+and drafted the fix and this changelog. I reviewed the ways to fix it,
+had it test them, and chose this one. I reviewed the code and the test
+logs, and I take responsibility for this patch.
+
+Testing (x86_64 QEMU, drm-misc-next 5eb3613c6c87):
+- Found with KASAN and failslab (stack filter) while testing the
+  drm_minor_alloc() fix [1] with vkms as a second driver.
+- With this patch (KASAN off, kmemleak and UBSAN on): when each slab
+  allocation under drm_sysfs_minor_alloc() fails, the load succeeds
+  without the default device, a configfs device works, and the unload
+  is clean. When each one under configfs_register_subsystem() fails,
+  the load fails cleanly and the next load works.
+- A mkdir loop and a process holding the card during a failed load:
+  no oops (the card case oopses on the first try without this patch).
+- A BPF LSM program that denies only /sys/devices/faux/vkms, without
+  failslab: without this patch configfs is left behind; with it the
+  load succeeds and a configfs device works.
+- Two unrelated reports also happen without this patch: a WARNING in
+  drm_mode_object_unregister() (drm_dev_register() does not clear
+  dev->registered on its error path), and UBSAN in
+  drm_connector_cleanup() (the hdmi/writeback union, pointed out by
+  Sashiko [2]).
+
+If you prefer that the load still fails, I also tested unregistering
+configfs on the error paths and rejecting mkdir with -EBUSY until
+vkms_init() is done. It closes the configfs case, but not the card case.
+
+Note for Louis: in your v8 series, Sashiko pointed out that the
+vkms_init() error paths also need rcu_barrier() with patch 15/42 [3].
+With this patch the module is not freed when the default device fails,
+so only vkms_exit() needs to wait.
+
+[1] https://lore.kernel.org/all/20260929094322.1874-1-shechenglong@xfusion.com/
+[2] https://lore.kernel.org/all/sashiko-outbox-234745@kernel.org/
+[3] https://lore.kernel.org/all/20261218-vkms-all-config-v8-15-009c1c59b71a@bootlin.com/
+
+ drivers/gpu/drm/vkms/vkms_drv.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/vkms/vkms_drv.c b/drivers/gpu/drm/vkms/vkms_drv.c
+index f851cef4ff..15406a33bd 100644
+--- a/drivers/gpu/drm/vkms/vkms_drv.c
++++ b/drivers/gpu/drm/vkms/vkms_drv.c
+@@ -229,20 +229,31 @@ static int __init vkms_init(void)
+ 	if (!create_default_dev)
+ 		return 0;
+
++	/*
++	 * Do not fail the module load if the default device cannot be created.
++	 * A failed load frees the module right away, even if userspace already
++	 * uses configfs or the device. Devices can still be created via configfs.
++	 */
+ 	config = vkms_config_default_create(enable_cursor, enable_writeback,
+ 					    enable_overlay, enable_plane_pipeline);
+-	if (IS_ERR(config))
+-		return PTR_ERR(config);
++	if (IS_ERR(config)) {
++		ret = PTR_ERR(config);
++		goto out_err;
++	}
+
+ 	ret = vkms_create(config);
+ 	if (ret) {
+ 		vkms_config_destroy(config);
+-		return ret;
++		goto out_err;
+ 	}
+
+ 	default_config = config;
+
+ 	return 0;
++
++out_err:
++	DRM_ERROR("Failed to create the default device: %d\n", ret);
++	return 0;
+ }
+
+ void vkms_destroy(struct vkms_config *config)
+
+
