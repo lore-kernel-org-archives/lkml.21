@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383122;
-	b=HknWnsMiTMDCIyY4FoKnXJ1GkNC6AayLkuaqqF6/mWh7Yqc8YZxGvuUdeyxfkYLsiRru
-	 zSr+RE3H4XsLql0A/CQxN4Kag5lafT6gA5/7S7255dB6Cw0XQzzfTDyt/PDY3gUm2nVxv
-	 mtbYNZHzAG4jq6gf51lqXRdI76wfO5fO/QVwYtYJuy2iEu9TvZhRyw7V05G9DDR8dvNG6
-	 Un9yERMN9A1Z8UFmZf9K+7zH6zBa4M/yLQQNeW7u5OREFBQWzRYtwq5Os1ccsEinYLaKA
-	 KDUbOjoCfp5wmtxR6jyoV8BJW+qOKC6l77IjbOdiZP16K/gFRY3/5Fc3nithQqefwQA==
+	t=1798383164;
+	b=4CRylneRDpkmEvRMIQTmnEpAmQASYvYJKElrvWxr2qp1iUyP7rrqFebDGW2nB0LlarJe
+	 QH9uRK4zlONQYI1cHPYpyPGTUvcaxTmfUV3ytmgXhECBrr+s/oDbm5BX+qZ36FKIHld/Q
+	 52lnIFtD3yqjXOG8iMXj453wHagJ4erjAqtpNvgdSh0AW2z7uOwals7c4UzsZtkXUdfHb
+	 FpP/6uMiuUQRVDNsBvSjQ9sVfhimZtQJ3fOPCaxHZLdbRvvpJNU538mNEtCVThaxtsQwc
+	 kFAG1UAKFTj6K6AR2igR3pZOdmjpwDp9od9SIrN50mSqGLFxF4cbl7MsN5jiXR+LiAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383164;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WkJLYtqTatro7YRDGfV3oKvbDAJOHlQYKGlce9snerM=;
-	b=e/Rq+ycR1wd/xz3gZQKmmd6YusaDlCtJZhQCzJmSebRYDlAIRrWFflDE0oj6Ewn0+R90
-	 9tnbf70FvJBg4/P8OtSc3HANQzvTcoguS6memuwOBSWd+9/SknOOhK3uNoBePyBeW/dpN
-	 xvp1FvjdKs3+Ie2SEuvx+pVxo03nQj6XYPS6N8pOk2P1uAaCJ1D9Oe/Aotg1W4iXj6bXE
-	 KjpTqlNcL0XZYHtbyelcAiC9BjFcK21rUSjCPCzN4pSjUnMDBYFQ0arJADX8jH4flEAFd
-	 ikM8hFaus+oK7hTpV+m4yK/Ir0CB2sYaGN+jW7b1v9xw9TNxtJoHOyMt0+mPxjziaBQ==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=8NtY3gGTe36Wz6JV9HsMlGcWwzrtYF+QzDGzxTHYSJ4=;
+	b=Hs/3ruXs4bqJGmSa0uT5JNdkIXfMBPSPpHRzvbmPmR0p+LIFyXMx97AGUP4+lCGiI66g
+	 5E++o8+BzFzNJbCMO6QMqA+XrIM1qLRnlecaxoSILELlqq3sw0MNk6X7kPr4wg0drvpfk
+	 ebHtigtDqpP71eJZ8kBGc7CGCmVHdgiMawcBIBueyL67wAAErdZmhWdoo6JOsfNXJ3JIP
+	 QdNyvuqnRiRL4KII9rgbuD9UlffJYx4TL11kd3XjgtBiKzMsGoaoWgLnOYjGe65338Xmz
+	 AWw9bPJFJS0XuuB2sNeYl5vyq2BRxmxEaAssgdJQnobfhfsczjvLOY1KkBND/CBWb8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zb+XT7aN;
-	arc=none smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRsltyeE;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D744606A691
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:52:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D744606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202D5606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:52:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 202D5606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zb+XT7aN
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94c649bfeb0so511338985a.3
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:52:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRsltyeE
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so33221045e9.2
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:52:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798383121; x=1798987921; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WkJLYtqTatro7YRDGfV3oKvbDAJOHlQYKGlce9snerM=;
-        b=zb+XT7aNgwyvBs8AsVPu7gfTypg01OIvrjg3VXz3bzfpDpllvCSUzYf01uJSYiSzqK
-         uF1C10Xf7E4g6X4SeOdwS4kgJftEnKprk+ugNwAkieXgNRxlLAoBpPbA6kquigScOGfd
-         aYvTr/ODZGavia9Jk4+51LevKtUPU4h1ABoNvDhjdz1YjKgOFRRbaM7Y+koLhGmWGfLA
-         F0P8C+kzESCVN/YUPnfUW5/8GtH0uzNEvKWZeYYTyx2t3zuZD1NcYv3wVQGDCDUusMrK
-         vrdXGzCWjcva+2xSvWNFZksog+P3CZTifhwoSd0OUOzM9JqXDgKv7VhW1VbPqCIzRMth
-         hrFA==
+        d=gmail.com; s=20260707; t=1798383162; x=1798987962; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8NtY3gGTe36Wz6JV9HsMlGcWwzrtYF+QzDGzxTHYSJ4=;
+        b=mRsltyeEXCZGPKQe7YIaDjHyQLZiDs15doLZ60uuEfZ3eFncPlZ3otOxOzwk7b0mmJ
+         Txoi5jD8P7dXZ4VQyjroQLMlbPfhoSat1YXPe5XxkT+HJkhQVR6YYWMenwEFLOV331eT
+         wZMu6LMwOpYTfUtcY0QexZ9nzf+Vd8TVWYjxjwRNjmfV7uH2IxD3cRnXClnXulEm0qGv
+         abTJ2o0YzOaYsz9lL8PjJ+t7sNGA5llamqdHBVTr0FKpgLMx0ahdFYjx3pwIplSPuxos
+         5Fu5oJQwtiTxUxhL4ajJB/366oeavpeqXRyAqAJV3syxKasgThW1AxxAwoe2X9L2gmUv
+         6MxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798383121; x=1798987921;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WkJLYtqTatro7YRDGfV3oKvbDAJOHlQYKGlce9snerM=;
-        b=SxOE9MiPVl8l3rTNH9csEOm3QxqbtbktheGtU1MqfdlpkCAFjlX9dZAm0h2PG8evRE
-         5vNbdskJ8wwkwN3mg0OTolR3F4VPXKuuoEnxlyiqVmDWNEzK9+azgYjIXh/KGq5Fg+OO
-         xPAZB5PdQiNWnC87bLbaTEB8uxH+/KRBfV5qF2iI23TNOQ17TA02MbOlmLcVUe6Hd9kc
-         3XVcRPVdaiSth2qJDCyKhXVJEMN4GLnO1iIBXH44XOzhQikGAWlhq3Ye5oTUtd3bEcF0
-         nWDNyvPpnLzE//UnNZP1I0Qa5WFyL1yluutwS3eTDug5a8qbWFn4FJI+ZyD0EbnL3ax8
-         qmYA==
-X-Forwarded-Encrypted: i=1; AL+hErHEIyxBZkR46tZrZk6xGYEixCkkqMJLA9gHgRDMN2OI21b5kCtZmlvFXCBNItRYQPd0iBv6j5/qlBafUi0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVoSMz0ome37h1VDJINxih+2Au9GIyMzq4xWX8YL9L77P7goY/
-	v8sHQMR/QBMwkp2yfqod6V/f/o/jAQh3pGpUMy8R/KCXttiPxKcKbNRI
-X-Gm-Gg: AZFdTZdmi1foYabWDijti6oKCQiy2cnFNgwGq6R+IEEf3l6rcBB99mI5ZB85PTOVpa5
-	wsX+7hAaBkbzVgXUrgtRaPmdFMjHvKfLRunKQW22MGH33UITpQRwX/X87p31tDrkFJqY+7dVe2P
-	y2Wh50znV0efvppCtJvpchpxwqZFpW5bHBI3Bw+ANag8UTT9E1pUow38tYDOpxOEcxisnkZGFkg
-	6jYfIMX3zfBCxUuW8+cbfyiSAGFmg5vSiryHiaod0IEpJOljJPbByTHyVrKcZbNtCvV5D8hi2DA
-	SFPlbGrD+5dUfqOwNrfgqoV2eAFKT4e4V9tbuKsfudh11ljvI/LdyAHTBQNh+EOCR5prRLfxKhL
-	pHZFwwAO63/DPUkSevryZrDDjVX5JTdGlepEIRwGcMp3C3bOSKyReYy2ltgUA8Sk0mycZM2fwBF
-	ZtVhf6PJgRBe5lGUz8mG9UuDkxpQYsWpHbmF5U01IC58fdQPMsmGrnOsfPgbGEwjwBJbWVsz/X4
-	ONqCPYcamxvysf8p/6B0FPJFhLHp6OepCRVlAOCWEQ+ia2GinhG6tqIPKtIkKHkf9QorpLr+xqI
-	OCglFlFVT9A+PvJKxw8bigmxMygi7PAt+/GH3Gjle1ZMwqOAMEw1TQiu4mXttVtYcynHiOTS2xS
-	4wv3l6mndVjLkVvKBSVDAMRsqVz+yUNmZF7Z1uUWR0kJltNRdQDA=
-X-Received: by 2002:a05:620a:3f97:b0:94c:97c2:6e50 with SMTP id af79cd13be357-956292647ffmr3076467585a.2.1798383121169;
-        Sun, 27 Dec 2026 06:52:01 -0800 (PST)
-Received: from localhost.localdomain ([2600:4040:203c:a500:1016:a66c:3ddd:3b5])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247ca269d3sm199071306d6.19.2026.12.27.06.52.00
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 06:52:00 -0800 (PST)
-From: Pengfei Zhang <zhangfeionline@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>
-Cc: devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	zhangpengfei16@xiaomi.com
-Subject: [PATCH 4/6] of: Fix NULL pointer dereference when the parent of a node is not in sysfs
-Date: Sun, 27 Dec 2026 09:51:53 -0500
-Message-ID: <20261227145155.70808-5-zhangfeionline@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261227145155.70808-1-zhangfeionline@gmail.com>
-References: <20261227145155.70808-1-zhangfeionline@gmail.com>
+        d=1e100.net; s=20260707; t=1798383162; x=1798987962;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8NtY3gGTe36Wz6JV9HsMlGcWwzrtYF+QzDGzxTHYSJ4=;
+        b=BUsF3h7R4mcfSwSqPYG2J5O9fH5KgOciNopz/0VwXNARyLEPqhf+o82FYSX3CkHe7v
+         UKp6eHEvYI8BhYwiVXmz9+VWeOKjmCIRUiFWjOABi3SJwpalFvnuDobNekZqrJG+HmT0
+         XqMJWJZK2NAqAdte3BjDtDhqRinnrvEIEPfJDZuc6FGDDpV6u/riCZgkmeZCiYZM+yz4
+         l059DMqMsUGjoY32D7wKmLMKxRqyUZw56ooaHd6To7VRkYmPdYgSGCNkmxOocueyHawt
+         SbU766SifhJD8HKAuBb7dVxm7nKER2O4lPPJmruUki+I/crzbHRyCIE5krPH4hC3DVVh
+         AjhQ==
+X-Forwarded-Encrypted: i=1; AL+hErFlsdG53RiZZAS7EKAossEdEdVX9dMTNX0BrKmCsN/ponE+NxZ2KwLy27LmzQHU9BEh+aAbfWXK0YKPbIk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGNIZR5MoeY92a2536ZCim17sqIShUS0Ar/ldLeMzIw5/VmUZEY
+	JYvnzOF8RlFBSM1OFsLuhv7+tjyR6+vv0sBn/9DBs2U7y2BUfcxb+VqSCTjCzgpw
+X-Gm-Gg: AZFdTZdp47HxkKF5ZV88N72I4tlvuOjTSKmuJhXwdknE9GcuBzohnpsRh4Cqt8NLsG2
+	+qxlJ2Z8ZRH5CKmfh5pX6BPHFAKtJEQwNOvm6XyA7iBvJHPHPtOpg6MhpGSaNiylfz4e67u+zf1
+	cwkRxPgN4wRr1lMM1orjoqRfPzFPo5kKsCICTJCHBLnJeloxD36PxbrwMBalUl6eA+WgQ4MSkxt
+	WI9mlyS69BhgGxT136NTtE9f27CM99hkLPyEThbsbwhw8Pge/KRdiEajqxXOB7shFDJybPSSD0Y
+	c+ut1OU84DvDNl1XkWUTA8mgkcLubsYUQA3EelBnYu1XjOaR6vFFYa3ZIxcVan+NXbfkQs/pMRb
+	g4EzfQpS+wSLf2qH+iILc+9Vo3v4y6ccRbLv1xRucUBbbZcTmoAHIM+jb9HIQgjjYM7Py+RruUL
+	KGK4Szhh1zvqUf0YVDEqoxgfUt9pTFPd9Eo0jWth0TyrX0bOgFKBaiti+tqQoMK9t/eiGjbgOYM
+	hcqlfR+hXk7EwYND7+TklJKrp4FatNIEc4i8rRJ8mgzVRhGk48N46hADDp82M12A9a+tuAWbi00
+	MGNMAKoKIAqC4oKFWfrn2Nd017mh+XA48TykgCehasFXuPCT7uW/PTmmtMcQPGzGCg6eJuvqTKS
+	PJYlQdBxes0c=
+X-Received: by 2002:a05:600c:3ba6:b0:4bd:c0f3:c058 with SMTP id 5b1f17b1804b1-4bdcf8a3aa7mr259448415e9.18.1798383162296;
+        Sun, 27 Dec 2026 06:52:42 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee7bsm35388053f8f.8.2026.12.27.06.52.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 06:52:42 -0800 (PST)
+Date: Sun, 27 Dec 2026 14:52:40 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?= <linux@weissschuh.net>
+Cc: Willy Tarreau <w@1wt.eu>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tools/nolibc: fix the multiplication overflow check in
+ strol()
+Message-ID: <20261227145240.10a197ca@pumpkin>
+In-Reply-To: <f8a2e0ca-49da-45b0-bed5-be453e14a4ae@message-id.t-8ch.de>
+References: <20261219-nolibc-strtox-overflow-v1-1-14f1460799bd@weissschuh.net>
+	<20261220075925.47b4482f@pumpkin>
+	<f8a2e0ca-49da-45b0-bed5-be453e14a4ae@message-id.t-8ch.de>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,50 +101,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-__of_attach_node() ignores a failure of __of_attach_node_sysfs(), so a
-node can be in the tree without a directory in sysfs. When a child is
-attached to such a node, safe_name() looks up the name of the child in
-the directory of the parent, which is NULL:
+On Sun, 27 Dec 2026 13:59:39 +0100
+Thomas Wei=C3=9Fschuh <linux@weissschuh.net> wrote:
 
-  KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
-  Call trace:
-   kernfs_root+0x5c/0x19c (P)
-   kernfs_find_and_get_ns+0x24/0x70
-   safe_name+0x5c/0x11c
-   __of_attach_node_sysfs+0xbc/0x204
-   __of_attach_node+0x150/0x320
-   of_attach_node+0xa8/0x108
+> On 2026-12-20 07:59:25+0000, David Laight wrote:
+> > On Sat, 19 Dec 2026 15:05:05 +0100
+> > Thomas Wei=C3=9Fschuh <linux@weissschuh.net> wrote:
+> >  =20
+> > > The 'val < old_val' overflow check does not properly handle
+> > > multiplication overflows. Depending on the multiplied value, the
+> > > overflowed value can still be larger then the previous one.
+> > >=20
+> > > Switch to explicit overflow checking functions.
+> > >=20
+> > > clang for sparc64 emits a libcall for __builtin_mul_overflow().
+> > > Add a helper performing an explicit multiplication overflow check.
+> > >=20
+> > > Also update the testcase to use such a pathological value. =20
+> >=20
+> > I think you should test decimal values near 2**64.
+> > That is 18446744073709551611 (ULONG_MAX), 18446744073709551612
+> > (ULONG_MAX + 1) and 1844674407370955120 for the sparc64 code.
+> > There may be worse examples in other bases.
+> >=20
+> > I think it is enough to add the check:
+> > 	if ((u32)(val >> 56) * base >=3D 0x100)
+> > 		overflow =3D 1;
+> > to the original code.
+> > The multiply can exceed 2**64 by at most ((1 << 56) - 1) * base
+> > so if it would wrap adding that plus the digit will always generate a
+> > smaller value that the original one. =20
+>=20
+> This is still only an approximation because it truncates the lower bits,
+> which might be the part which leads to the actual overflow.
+> We can't err on either side of the estimation, it needs to be an exact
+> check.
 
-This was seen on arm64 with failslab failing an allocation in
-__of_attach_node_sysfs() when a node is attached with of_attach_node(),
-and attaching a child to that node afterwards. An overlay attaches the
-nodes that it adds in that order.
+Indeed, but the amount of the overflow is small and is picked up by
+the check after adding the next digit.
+While the 'builtin_add_overflow' check can use the carry flag, the
+multiply one almost certainly has to generate the double-length product.
+(although it can 'or' together all the high words).
 
-Do not add a node to sysfs when its parent is not there.
+This is what I meant:
+                old_val =3D val;
+                if ((unsigned int)(val >> 56) * base >=3D 0x100)
+                        overflow =3D 1;
+                val *=3D base;
+                val +=3D c;
 
-Fixes: 75b57ecf9d1d ("of: Make device nodes kobjects so they show up in sysfs")
-Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
----
- drivers/of/kobj.c | 4 ++++
- 1 file changed, 4 insertions(+)
+                if (val > limit || val < old_val)
+                        overflow =3D 1;
 
-diff --git a/drivers/of/kobj.c b/drivers/of/kobj.c
-index 8ffa0c61a..7f97e28d0 100644
---- a/drivers/of/kobj.c
-+++ b/drivers/of/kobj.c
-@@ -133,6 +133,10 @@ int __of_attach_node_sysfs(struct device_node *np)
- 	if (!IS_ENABLED(CONFIG_SYSFS) || !of_kset)
- 		return 0;
- 
-+	/* The parent could not be added to sysfs */
-+	if (np->parent && !of_node_is_attached(np->parent))
-+		return -ENOENT;
-+
- 	np->kobj.kset = of_kset;
- 	if (!np->parent) {
- 		/* Nodes without parents are new top level trees */
--- 
-2.47.3
+Seems to be ok.
+It is a lot smaller than the code gcc generates for sparc64
+using __builtin_mul_overflow().
+The same is going to be true for all 32bit arch as well.
+
+I didn't get the corner case correct though.
+You want the values just above 2**64/(base - 1)*base.
+The existing code gets 20496382304121724017 wrong in base 10.
+
+David
+
+>=20
+> > I don't think there is any point having two versions of the code. =20
+>=20
+> The __builtin_mul_overflow() is the only actual version.
+> The code generation by clang on SPARC64 is just buggy. Especially as it
+> works on SPARC32. But I'll see if I can coax clang to do the right thing.
+>=20
+>=20
+> (...)
 
