@@ -1,117 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798360490;
-	b=SunDfr0ohLNAw778R3FdD+NfUC4uVVt3fEcu/NvCWcVsHISt4jRQ1JxFScbaxf3Ua8wQ
-	 aqToEshv3LVO2Z6WFFF/RJuxRHSbEO8BQmzFQPJnWvtHyA7ukL8uF0IFx5i3CJwVB1jY7
-	 ODpA3oecCbMdxU0GO27EFaSv7rXamlNQutJZRIXjDn2ooYxoOXz5dIE4QhxKz/24LoCGg
-	 /hr/h43131aZrX86r3sUYO+RVhaNbZKOK6IDf8mALmQUUhAGVfmorEkgD7V0a6Ym2blGp
-	 vQIGrc09LEUWsiJtuuHKWZ3vbsJXiuvv1yqc2AlnG+4k4B1yVFftjtzY1YTq/uGviDw==
+	t=1798361620;
+	b=Epi3q3EUOOCunD/w+S1iLzCScPs6m1wHGynFcASkcW3NJcJjqu+JYdBI/SZ/RwPniCMs
+	 kpQUjfIuQqP7eCV8Cq+OO+S0dIJBnIJLlliEbm1k3CyMNh8N6tXoYZCh9bhthHb4tBoMn
+	 x9Nk1OMd/Pyqxy7SZgg6kzkYngGWRGYakinKd4rfs1RjQIRYunn+RTumt4WaYL59KHW8x
+	 IxpvQaJFRP3jfpS6N6u70FOHAC+bv81kAjyrIVmOxGOim8pYZBCyD8+CEWoKSPLR5aUkr
+	 aul9CT6SntiDgaY3SuAgVM4jqozO622TxuyjXfPTcHAfw9ooBdMAnP/95Z9Q4UHvEvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798360490;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=DjMsgqfLaqP/uNUnytA87ZEXizyle+oZ6UdjJ2lXwOw=;
-	b=rGxpfqeHbWWLK8Vc/TItjagh3skWpdwvMRLf3pwxckr+KSUKjCR+mTi7mBXBArcLBIoY
-	 eWSH9m1O17DvouyyClkqOcln4RdQDBwSup5v0bj4/9DOzu09bckOEmQ4/dz2LXE5Be2y4
-	 /7+JyENXATu4ktiUZuS7KCxaFc68Q5jnGQ+CmzSevsGr9ZTL94F9PSi5TplBXDA7deT0K
-	 N7jJnAnJfuaEndrH61+m9ulGM6MrMaV33iEpRgW0uYlGEha58kH2xpajwFsO/JunS7WZy
-	 0V52BSNY7QwNOOEzCvy1r4pA96B2VhPWKapbXA+7cHy01jHDq9rH3dWgp2pRucdnqHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798361620;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=sCKjjOizfNlHBxeghqRmQQTDLoZ+rVAqr1PgLCpqICw=;
+	b=0yx+2bNcK5chQE5gaDKcvJsTtnB4wkqMF/FTBzywkydsT6ostWLC6Jy3HBnaeLxivAd7
+	 ezR1Txg5ehXfUgoBqdlo6HRcbdc4gLQpnd3CDQPc1yGIiTd1d54NvnsEqZ0qPIqs3MX7w
+	 haU3uuA5xDxYbc61DEBPtRSHhyo28ZoaR39Sy7/7G4KlOfiFmNLxMQrqt10LyiIf2dnRR
+	 N8e5H7HPF//JFfa3gIg7GDnnwUy5wHp7KvT/OOPDicinhEhn9Qm+2OjUtXIMlrPhLxnY5
+	 1rTyTunTw4OD3CDiThiMRsQa56/k8J/pojcQYEsR1d182q36YrZq3cUrdkC4YSbriXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b="i/M5xVus";
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="JJ/zBnJq";
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8D6606A31A;
-	Sun, 27 Dec 2026 08:34:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F8D6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=i/M5xVus;
-	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=JJ/zBnJq
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1798360475; bh=DjMsgqfLaqP/uNUnytA87ZE
-	Xizyle+oZ6UdjJ2lXwOw=; b=i/M5xVusKRSjZAkgywS79ycGKAnrIdubWV+vpB/eRfAdLeZNhz
-	DsYSXw9bMu84da1IooEh6kPE0xVaOmLBSPCg==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1798360475; bh=DjMsgqfLaqP/uNUnytA87ZE
-	Xizyle+oZ6UdjJ2lXwOw=; b=JJ/zBnJqj5/rh+h38472eIs0hCegJtAmkaSRdwDVA0nTwCBESX
-	fm5OI3o4BNvRFiuodLC1qBIl0K35hiA135zB1LV+ZuZs4uJkYIVdrUY/6VVy7YN3v1rQSQd9yj2
-	LGVHT619dCMzHDB4AR6Hn2j6udn7ZO2lT2oHk7538CsVCog8hhT9+1QF3XPSSxHoOeCDzRDaDCd
-	fcFnPx6GtUoro/uFHVM26Yxhdxak9f6DazYrPJd+KL9U88s8wXzCrgM0UqNQBZlnE1GwOxOx8QO
-	k3VYY2NTUX+Pb8Ua/JB07pEKyJhSZZqTzK+EI6SSbPU0cpQi7oCsRyckvtvpwR1FmCw==;
-Message-Instance: m=1; h=sha256:q+dO6QAk+txUPjiv839UMsjyOC+jJVl8KwZPmAvA
-	x/Q=:hXmfUzF95V84XHAn01/R61tQdnYCwKfsGo4+h6rAlbA=;
-DKIM2-Signature: i=1; m=1; t=1798360475; d=mainlining.org; mf=PGJhcm5hYmFz
-	LmN6ZW1hbkBtYWlubGluaW5nLm9yZz4=; rt=PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFuZGVy
-	c3NvbkBrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtl
-	cm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PH5wb3N0
-	bWFya2V0b3MvdXBzdHJlYW1pbmdAbGlzdHMuc3IuaHQ+,PGJhcm5hYmFzLmN6ZW1hbkBtYWlu
-	bGluaW5nLm9yZz4=,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWFybS1t
-	c21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PHBo
-	b25lLWRldmVsQHZnZXIua2VybmVsLm9yZz4=; s=v2-ed25519-20261206:ed25519-sha256:
-	ByCNjQfIn8t03I0KpcmjoTShlPTyJGZZAeqTybkiXVlbQ7QDoH9keIamC6ofwmNVwx1mYe6h
-	s3gUfZMPgytaDA==|v2-mldsa44-20261206:mldsa44:IUxEn4CBXOzZ4y3w9WHH/nz+xShS
-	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
-	AAAAAAAAAAAAAAAAAAAAAAAAAAseLTc=|v2-rsa-20261206:rsa-sha256:lxePaqxPMCh7
-	ty6mdespjAAuUtfKRrba1xsgm8/B6Sg9hgd43ugzfkodSsa9rlVbJnJobFA+cnsZCgfdAxFu
-	TxMWOjk1TWTwTgya92WUBSwdVqC3AyJs1WP26QKPZn+pd2hSmP6Nbm++qOwBg/2ySoUj2Yjl
-	z6bFth4EI3X9hBJ35L2hPQGykP9XR8a0h322WbG8FNC5DgWuORrPwzYaXhzFUhOBy4mKkGr0
-	u2NvCxwCMu61BvgqBh9rLIvq/qumgrp8jSEESD2ZUwV/7TO3eMsjp0wAnHv8mSkide5tPBKP
-	N61u4ho0rJERmaft157WHL0O43eO3vKb9foueaR6+Q==;
-From: =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>
-Date: Sun, 27 Dec 2026 09:34:27 +0100
-Subject: [PATCH 1/2] dt-bindings: arm: qcom: Add Xiaomi Redmi 7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 490F5606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 08:53:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 490F5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pj2-f3.google.com with SMTP id d9443c01a7336-2f0f18feff0so24116355ad.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:53:39 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798361618; x=1798966418;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sCKjjOizfNlHBxeghqRmQQTDLoZ+rVAqr1PgLCpqICw=;
+        b=NZhPWCLFOVAfFSj00LiLaLrUYronNQCwygfGFz4MEKJ3i20TtN9ev02jn+hZx5ykye
+         RMT6ovgNfwGlXX/yDb4oO9AHTjGgPEoXOoGYHgRIuj32TAQF7VAVMAd56/ixhMkIVKwa
+         6mi9xq2xPoWkZAJXg+Rq6judp1QRNKWlYBxbcHNIylbRCxHwVfHv95GPUmwhODEnLkJ9
+         rnA4sHmVyNsQK2OgisRLsNNWqziVn8FJ8gscZKL3d1jnwfQMoTTlmXjqTLrU7Kawuj0+
+         iT43Ksxqm4qR1/YfDzfyb2UJg6/3ZUbAZhSO3USaVxHrCny0twJaqMUJajSESQkRc4+e
+         b4ng==
+X-Forwarded-Encrypted: i=1; AL+hErEX6pmj6Zaw4hN6lVEfgKUxWCnonMJ1KOtQAB8v6ABLg2BfLQl0rTHAnkylRAsjOZQOYrop8p9M1haX5W4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3AMPZ4tfaNgIlv0P/50N7drj4MxRs0iZ64b6n0VllzEjDsAUP
+	S6uhYhrCri8viRUbhfVmznMFxxy4ivn7bVo0hbplXau7C26zju8tT+nOrcoraPZkvho=
+X-Gm-Gg: AZFdTZdfM7Xv/F9JKk6PTKkC0SkB5+vu1rYluxuIAMLGahYlPaLcvIwQhz9hshkTALI
+	+aEZkklYrXUV54gaM2wSHyxtKZYLoDha204wTJAmdUQDH2sM8Bv4iLQaXHIK7DmrGcx3IrLvEQ0
+	hCs3uooxIhTy6HFu3jN4JhCH/9a/4lC0EmDeFZ/ErTdR3L/CMyAUGPdo5sHprIiYmaqWnGkdO1e
+	genZmJglwCUXKdD8FPp03bDlNK2KDxTosIS94+0AZO9mMtnfoKr6i5L1TxpFys4MbDV2o28KPkw
+	SUcmdZfuual+UNamfQJBEwRzcr+EDslwSZ9luA3wQhSHggeur6hoFkXSq+jMFz5qCbAPhnT5kyH
+	f40Hm6FG6rqfTha8M1ScNislnGJcbjRdN4bgGVLo+3BnVBpTq/unhE4c+TjNV7Hoy3E1XiRPDDT
+	B6MY5gMA8tJoUpLXiGKPWI837ce0b+z1ldGTbLNV8n9qU94p4aE3o73AEDq7j7EDme7u69ne5Hu
+	ZG+t44oTVaPijWRXMRB73nLKCX8zLBBU+8YlSrteNoj2S46pn+qRGn62ksjHV0YdIRrSyDK/KTy
+	OeAfDQ9cshDgfVB7JM4mz0DNJ3oDGhEGmf+1jelweW5XezXF0tA=
+X-Received: by 2002:a05:6a00:2ea6:b0:874:705d:f659 with SMTP id d2e1a72fcca58-8f274dfeb9fmr12369197b3a.39.1798361617803;
+        Sun, 27 Dec 2026 00:53:37 -0800 (PST)
+Received: from [127.0.1.1] ([103.142.140.133])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm17769706b3a.12.2026.12.27.00.53.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 00:53:37 -0800 (PST)
+From: Y.f Chu <yifeichu24@gmail.com>
+To: tytso@mit.edu, adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, ritesh.list@gmail.com, yi.zhang@huawei.com, boyu.mt@taobao.com, mszeredi@suse.cz
+Cc: linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] ext4: relookup inline dirents after rename updates
+Date: Sun, 27 Dec 2026 16:53:31 +0800
+Message-ID: <20261227085331.3001686-1-yifeichu24@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,48 +77,223 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261227-xiaomi-onclite-v1-1-be74722d614f@mainlining.org>
-References: <20261227-xiaomi-onclite-v1-0-be74722d614f@mainlining.org>
-In-Reply-To: <20261227-xiaomi-onclite-v1-0-be74722d614f@mainlining.org>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
- ~postmarketos/upstreaming@lists.sr.ht, 
- =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798360469; l=699;
- i=barnabas.czeman@mainlining.org; s=20240730; h=from:subject:message-id;
- bh=hXmfUzF95V84XHAn01/R61tQdnYCwKfsGo4+h6rAlbA=;
- b=9ywd7PJ8IjjRtEGDMVmCqCfmS16tDOujsWbsngFnvMaLIHFhvmzccuNOidY2YRM/ztKlfm8/w
- 5rHMR1zmDZjC5Yge5vDmv1oj6rWM+o/yU+2RcZjiogPsvo27LPOcZtN
-X-Developer-Key: i=barnabas.czeman@mainlining.org; a=ed25519;
- pk=TWUSIGgwW/Sn4xnX25nw+lszj1AT/A3bzkahn7EhOFc=
 
-Document SDM632 based Xiaomi Redmi 7 (onclite).
+Inline directory entries are stored in the inode's i_block area or in its
+system.data ibody xattr.  ext4_find_inline_entry() returns a pointer into
+the inode-table buffer after dropping xattr_sem, so a later change to the
+directory's ibody xattrs can move the entry while leaving the saved
+pointer stale.
 
-Signed-off-by: Barnabás Czémán <barnabas.czeman@mainlining.org>
+ext4_setent() updates a dirent and then dirties the directory inode.
+If i_extra_isize is smaller than s_want_extra_isize, marking the inode
+dirty can expand the extra-isize area and move ibody xattrs, including
+system.data.
+Consequently, updating one entry can invalidate a pointer to another
+entry in the same inline directory.  Reusing that pointer in
+RENAME_EXCHANGE or RENAME_WHITEOUT can overwrite xattr data or a different
+dirent, resulting in duplicate names, dangling references to freed
+inodes, or leaked inodes.
+
+Prepare ext4 filenames for post-update lookups before changing the
+directory.
+Casefolded-name preparation may allocate memory.  Doing it after the first
+dirent changes can fail and leave the rename partially completed.  Use the
+prepared filenames to find entries again after updates, with the rename's
+directory locks still held.  This refreshes the source before deleting it
+in same-directory inline renames; clear force_reread to avoid a
+second lookup.
+Reuse the prepared source filename when rolling back a failed whiteout
+rename.
+
+Do not hold xattr_sem across ext4_setent(): inode dirtying can acquire its
+write side while expanding i_extra_isize.  This affects only inline-data
+renames and leaves block-backed directory operations unchanged.
+
+Fixes: 32f7f22c0b52 ("ext4: let ext4_rename handle inline dir")
+Fixes: bd42998a6bcb ("ext4: add cross rename support")
+Fixes: cd808deced43 ("ext4: support RENAME_WHITEOUT")
+Cc: stable@vger.kernel.org
+Signed-off-by: Y.f Chu <yifeichu24@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ fs/ext4/namei.c | 91 ++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 86 insertions(+), 5 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/arm/qcom.yaml b/Documentation/devicetree/bindings/arm/qcom.yaml
-index d659fb000036..f0a6f370b80c 100644
---- a/Documentation/devicetree/bindings/arm/qcom.yaml
-+++ b/Documentation/devicetree/bindings/arm/qcom.yaml
-@@ -1003,6 +1003,7 @@ properties:
-           - enum:
-               - fairphone,fp3
-               - motorola,ocean
-+              - xiaomi,onclite
-           - const: qcom,sdm632
+diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+--- a/fs/ext4/namei.c
++++ b/fs/ext4/namei.c
+@@ -3535,6 +3535,23 @@ static int ext4_setent(handle_t *handle, struct ext4_renament *ent,
+ 	return retval;
+ }
  
-       - items:
-
++static int ext4_relookup_entry(struct ext4_renament *ent,
++			       struct ext4_filename *fname)
++{
++	struct buffer_head *bh;
++
++	bh = __ext4_find_entry(ent->dir, fname, &ent->de, &ent->inlined);
++	if (IS_ERR(bh))
++		return PTR_ERR(bh);
++	if (!bh)
++		return -ENOENT;
++
++	brelse(ent->bh);
++	ent->bh = bh;
++	return 0;
++}
++
+ static void ext4_resetent(handle_t *handle, struct ext4_renament *ent,
+-			  unsigned ino, unsigned file_type)
++			  unsigned int ino, unsigned int file_type,
++			  struct ext4_filename *fname)
+ {
+@@ -3544,8 +3561,11 @@ static void ext4_resetent(handle_t *handle, struct ext4_renament *ent,
+ 	/*
+ 	 * old->de could have moved from under us during make indexed dir,
+ 	 * so the old->de may no longer valid and need to find it again
+ 	 * before reset old inode info.
+ 	 */
+-	old.bh = ext4_find_entry(old.dir, &old.dentry->d_name, &old.de,
+-				 &old.inlined);
++	if (fname)
++		old.bh = __ext4_find_entry(old.dir, fname, &old.de, &old.inlined);
++	else
++		old.bh = ext4_find_entry(old.dir, &old.dentry->d_name, &old.de,
++					 &old.inlined);
+ 	if (IS_ERR(old.bh))
+@@ -3685,5 +3705,8 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 	int credits;
+ 	u8 old_file_type;
++	struct ext4_filename old_fname, new_fname;
++	bool old_fname_prepared = false;
++	bool new_fname_prepared = false;
+ 
+ 	if (new.inode && new.inode->i_nlink == 0) {
+ 		EXT4_ERROR_INODE(new.inode,
+@@ -3739,8 +3762,25 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 	if (new.bh) {
+ 		if (!new.inode) {
+ 			brelse(new.bh);
+ 			new.bh = NULL;
+ 		}
+ 	}
++	if (old.inlined && ((flags & RENAME_WHITEOUT) ||
++			    old.dir == new.dir)) {
++		retval = ext4_fname_setup_filename(old.dir,
++						   &old.dentry->d_name, 1,
++						   &old_fname);
++		if (retval)
++			goto release_bh;
++		old_fname_prepared = true;
++		if ((flags & RENAME_WHITEOUT) && old.dir == new.dir && new.bh) {
++			retval = ext4_fname_setup_filename(new.dir,
++							   &new.dentry->d_name, 1,
++							   &new_fname);
++			if (retval)
++				goto release_bh;
++			new_fname_prepared = true;
++		}
++	}
+ 	if (new.inode && !test_opt(new.dir->i_sb, NO_AUTO_DA_ALLOC))
+ 		ext4_alloc_da_blocks(old.inode);
+@@ -3801,6 +3841,11 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 		retval = ext4_mark_inode_dirty(handle, whiteout);
+ 		if (unlikely(retval))
+ 			goto end_rename;
+ 
+ 	}
++	if (new_fname_prepared) {
++		retval = ext4_relookup_entry(&new, &new_fname);
++		if (retval)
++			goto end_rename;
++	}
+ 	if (!new.bh) {
+@@ -3812,6 +3857,13 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 		if (retval)
+ 			goto end_rename;
+ 	}
++	if (old_fname_prepared && !(flags & RENAME_WHITEOUT)) {
++		retval = ext4_relookup_entry(&old, &old_fname);
++		if (retval)
++			goto end_rename;
++		/* The source entry now points at the current directory data. */
++		force_reread = 0;
++	}
+ 	if (force_reread)
+ 		force_reread = !ext4_test_inode_flag(new.dir,
+ 						     EXT4_INODE_INLINE_DATA);
+@@ -3900,4 +3952,5 @@ end_rename:
+ 		if (retval) {
+-			ext4_resetent(handle, &old,
+-				      old.inode->i_ino, old_file_type);
++			ext4_resetent(handle, &old, old.inode->i_ino,
++				      old_file_type,
++				      old_fname_prepared ? &old_fname : NULL);
+ 			drop_nlink(whiteout);
+@@ -3908,5 +3961,9 @@ end_rename:
+ 	} else {
+ 		ext4_journal_stop(handle);
+ 	}
+ release_bh:
++	if (old_fname_prepared)
++		ext4_fname_free_filename(&old_fname);
++	if (new_fname_prepared)
++		ext4_fname_free_filename(&new_fname);
+ 	brelse(old.dir_bh);
+@@ -3936,6 +3993,9 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 	};
+ 	u8 new_file_type;
+ 	int retval;
++	struct ext4_filename old_fname;
++	unsigned int old_extra_isize;
++	bool old_fname_prepared = false;
+ 
+ 	if ((ext4_test_inode_flag(new_dir, EXT4_INODE_PROJINHERIT) &&
+ 	     !projid_eq(EXT4_I(new_dir)->i_projid,
+@@ -3974,6 +4033,17 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 	if (!new.bh || le32_to_cpu(new.de->inode) != new.inode->i_ino)
+ 		goto end_rename;
+ 
++	if (old.dir == new.dir && old.inlined &&
++	    EXT4_I(old.dir)->i_extra_isize <
++			EXT4_SB(old.dir->i_sb)->s_want_extra_isize) {
++		retval = ext4_fname_setup_filename(old.dir,
++						   &old.dentry->d_name, 1,
++						   &old_fname);
++		if (retval)
++			goto end_rename;
++		old_fname_prepared = true;
++	}
++
+ 	handle = ext4_journal_start(old.dir, EXT4_HT_DIR,
+ 		(2 * EXT4_DATA_TRANS_BLOCKS(old.dir->i_sb) +
+ 		 2 * EXT4_INDEX_EXTRA_TRANS_BLOCKS + 2));
+@@ -4015,8 +4083,16 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 	new_file_type = new.de->file_type;
++	if (old_fname_prepared)
++		old_extra_isize = EXT4_I(old.dir)->i_extra_isize;
+ 	retval = ext4_setent(handle, &new, old.inode->i_ino, old.de->file_type);
+ 	if (retval)
+ 		goto end_rename;
++	if (old_fname_prepared &&
++	    EXT4_I(old.dir)->i_extra_isize != old_extra_isize) {
++		retval = ext4_relookup_entry(&old, &old_fname);
++		if (retval)
++			goto end_rename;
++	}
+ 
+ 	retval = ext4_setent(handle, &old, new.inode->i_ino, new_file_type);
+ 	if (retval)
+ 		goto end_rename;
+@@ -4055,6 +4128,8 @@ end_rename:
+ 	brelse(old.bh);
+ 	brelse(new.bh);
+ 	if (handle)
+ 		ext4_journal_stop(handle);
++	if (old_fname_prepared)
++		ext4_fname_free_filename(&old_fname);
+ 	return retval;
+ }
 -- 
-2.98.0
-
+2.39.2
