@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798387067;
-	b=Mkf6iefChpJQQTdWb5k5/RnLuJrTN8EeF6iXkmJM1fZz2I+JplkkZ6SART8KBrYLWayJ
-	 u8DvXEPrzC4qgOiZgl7TOF7pBtpvNGkmTEsPF2/MwsQViPuuktctgpVVOLMnwGaAbpyNb
-	 m15pOI/kdPNqLlGSzmDHrBnf49MwNtEy4ZglHxU/J7pugd2SC9P0ihVsS3U/lFOIL7iYe
-	 yxlTfWLQN0OS/Pq51cqQXJbkmqwy4He5UgdpqS1ZfXh1ONpn9RFQ/CA3nFZ0Na0ZUiEGu
-	 lfRwEy3HXD98xf7ApJhgcbJgReQNpa3QZ0zelXbEU8pWMwNB104x+FLnHZkeX+OwbDg==
+	t=1798387068;
+	b=CSibvlUsHHm4Y1LtKEkamwsBXvYQ4iZ6IeYs0/sWj6OQS+ngdTP3C5uYel8baq/RxJYe
+	 J5OhfnxpjrBikfV2cZRF3KC2kBDf7Y5sZZI5z9fANODPuKwnHYLwQOy5eZnmrNTp01ENw
+	 P1uLTRSMUtc6iKL9DDuFfasdfNYMxFM9984Eqj+jNK9fMpBl+YDhhUm8R4WP8gQoCS+uE
+	 YcZWdWqWVHw7REPTG8rG/7j5mQ2BPHnm+vBSN2soguV3DaLqr52J/5uZNuOe7RQoysHUW
+	 aAp83fG/OkncrMCuyLfBSNaDSFILeM7zueAhVWvyp5rI/OohIu3g8y1hBf8o7lhP9pg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798387067;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798387068;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=QHr8qAdfRlkaxlTedfD3EM3dB/3aqG1Gpx/ccCB5dTc=;
-	b=sdgAbpFLd5DaTjprDQf1R66VAaOZjcB9miHnXOKlEeJGvMyXmhBZKnzmsbPI6OVrGASm
-	 m0WsXUlg0+8nqaloo+Amc0Pr5V/ItsKifIjVW6/LyxI5WISEvVouES17uhcTDBHRU52qz
-	 qQ2MneoxACQ81PZHk4HJZol5KJiM7oLJa8pQaCrPpqNw6A93lnbjZVGtmcEqdr07jsDJ4
-	 Lfx9f7t1AYDBrlbBkLRVkEvV8gGAicp3tpfqG8g1urea6xK/ffQ9PMtYgnXkka0t32izK
-	 cgFGwQffm7jFlrKPtOI4gTLmYJ2ebyYzJeB6is8Xw++Bp6JO9tUKsKZ5mS7liue6Qxg==
+	bh=SwelPlTKVFgRJNqseh00BVDuH6HzJHnTsQTKSXOtmLo=;
+	b=z+GuBfemqBMgMdpn27us5JDDm7EkPZCu+cRkGCaqbbo7CUI6g2EkhLu7kbqTHSNktrDh
+	 8VFYSNdz75cTPY3wXPPgA5eEFVVouHIPZCSj2j4XKeIS+3AhzwTqTFjk3WOlyKtjAxj3D
+	 UourmjmHRRiYFzgQguE/ML45NlIgCWfzSx61RTdPWOugLlNxST3K3wLEzzZHrCGYGc//1
+	 sJ5ejMiJkxx3ZUq7eA7uemp3VrsZZna6+v/ShPOy7JyJiTNvgJPMLy63r5raDAnVA93Md
+	 UTslea77HGn0SDql5s5d4FWB+Ueuqskd52oITxGqMSIbQjKq7g4UovpUvV5yR+vRGgA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y601Ci5W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGRy5qmM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8AA4606A31F;
-	Sun, 27 Dec 2026 15:57:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BB2606A32A;
+	Sun, 27 Dec 2026 15:57:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y601Ci5W
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGRy5qmM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798387067;
-	b=X+rp8WIWNpRTFqukHy6ETCrxeOKbmDQx8w1wBMN02Zk0BCAryaGaFzpfZtyRKeJ8F7So
-	 dpyJxixsjkemoLMt1vcesJi3LTCSyoREatCeJPhks7BLFsqoeyTMLDEZkslgN1SshEakW
-	 IZnPDIr2hgzioTie6ki/tAbnmCDUuGkPtxSuy5L0F5XiFZc8k17iUljBErlzgOelHoy7Z
-	 rONmEmJZiIRNMgRGHPTI4yeMv8Z3eG+z/oJDAgxoBUyqL1yTeqhald8Y3dYvTqWoTSwVq
-	 1bs87ZEZFwMR6xSXwOngmAmWzGF65VIEcXvXKQPNaBfgXcxJHQ0JS3nV72O2+nTuSRg==
+	t=1798387068;
+	b=H09ARL6OZzyZuo2w6kREnCP31cbgOusH6/bx1wMU0D00Vf10D9aLoddtXzaajpQTJ7IC
+	 esFOP3NWGRctHNpFANgyQMqsRleX3d896rRsK7ScG/j6Pl2eZQKVq61S3zz8WjfuMiyAL
+	 oGalJ4G8SxJqpeosbqcJV+a6eZS1oMXQplI1ZQ4jtmLWmA+lGPmCh6qmBYdxnSKMShMFC
+	 I/S768nxkh6c7qlDVBcP3RyPTUNFDzdriVWPnsdaqerwYIfkAgiTrqzBquMyrCi0V6Fa/
+	 hevwPS5bCgOjCnc0akPqHGfnU32J9AIBWtVezgaWV+k8bTJtglxnDJv8wxznW4Ajxtw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798387067;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	c=relaxed/relaxed; t=1798387068;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=QHr8qAdfRlkaxlTedfD3EM3dB/3aqG1Gpx/ccCB5dTc=;
-	b=n/Q96XJqR5+VhlQifCQXY/NVrxR9++IiJgN/g0/OzMZOZ56mIXxx+ZvOvpRDVkr3KSIp
-	 itmuyvspCU8KmhCnZugMTnWnVgsjQVNEcIP9tlWdyKai7UD5Pn8RcDosDrscwSrV5XQ1F
-	 QEO6whBvrtF1jjo+dGKh+PDV2/y0Hs+vMM5KJJj7cziuYOnIyaRR+NEd7uMc2nj32O+qq
-	 xw3CJKy/dYUQkeP/UvZlZh9YQboVT9ZNPWeESgmd1wDdIhKRLqmOunJwymOSvLlau0zE5
-	 uxZwsJlVqkZqptboVVW2aejtbeHpR41M/ATtGYEetyMhkCawwE+aRibsm3+4DdwTkpw==
+	bh=SwelPlTKVFgRJNqseh00BVDuH6HzJHnTsQTKSXOtmLo=;
+	b=FA4quT//rDLdSEuUscszRv4wcEK6QvIWE3y9DwJHXEQP9L7UvEo+DKi3pgTAeJDa48Y+
+	 3NqOQ70ZcAsbh2ziH3Vrf+cMJvIvMurqksi24SWkYMNmpN3OG6HGttPNx/mNmgt7bjr1r
+	 ndDh/z0khMcO9WMtwWqFmCxAf++XSxC7JZk9BonfsXHF9NnzvBlRipiRqRtA8yYPdM7EA
+	 /sP1f0wLEOBGiBI1PpUeijjIbBulaTbr3bAO+jFekMjxR80a0s4QWzClCpSBi65UFpoNI
+	 zlstNkIxKgfElaADYsUq6lXbn5mvW6Mn4Si0aZifhTCpbedNYpGxwVuY1Xklb1Nix2Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 03D761F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5CEF71F000DC;
 	Sun, 27 Dec 2026 15:57:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798387067;
-	bh=QHr8qAdfRlkaxlTedfD3EM3dB/3aqG1Gpx/ccCB5dTc=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Y601Ci5WIZ4vvvorzPN5IMNQDvUvzuzbszv47B9PDkk5XJJs3uaexSsxu3yqNdneM
-	 d7TwiiJb0fAfuperdKbCly7BEzOBi6lzIFWj0pN/+T/YjFBv2T9tk9J+IzkdEu1TiI
-	 8hpfLgFdUTDnSPiJzxcQMHME50QLZMOBADIE5LlV8rMXcpaEL7URFIEpAQZTTH9eOL
-	 he7MnL24l16qvM5HtYxIX4n4iuvu5H35CMDDMDbXNFrsB3NSrgfSMFgpxGIl83TDen
-	 FpzujJQmIv+ZVCMtm+3MzNI3TyTklgCFmGqJtha5ymfdYQeZw0X4OE/Gvfpgx28K/u
-	 ZNUUCAcUxaXxA==
+	s=k20260515; t=1798387068;
+	bh=SwelPlTKVFgRJNqseh00BVDuH6HzJHnTsQTKSXOtmLo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=hGRy5qmM4cIeBB6Ht9utR5j5VO/+zmW5/LlAJ8v1CSc8h7DOBxwpIViZ0p5fD8M6J
+	 kbkkLUvrwVyVylMa5cvEjyYHAweuuupPDeiT32VlDR0AKaELaMPxI9k0LVQFlv2+4J
+	 AGhnoqnbkASZX/WLJIfHh1AOEl3GV51KyVtyyzX0SipoRebK/NHcSv+JXvFT5ebQeA
+	 L/v238R1BF47DkazKuf0lvDo9zzzmGJUbTcRxEZ1sVOjlkn3TLO7w1OnSrH3yH7lZU
+	 hKNaTlnHkQ+kAVdaDDh9+wczCYRfvU5UA/yTLEazMp9fX0vq41mnz4NqgJis4qnBmc
+	 5jIXLj5xGEgsw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5D24858133;
+	by lkml.kernel.org (Postfix) with ESMTP id E120B58137;
 	Sun, 27 Dec 2026 15:57:46 +0000 (UTC)
 From: Jesse Guo via B4 Relay <devnull+jesseguocn.qq.com@kernel.org>
-Subject: [PATCH 0/3] Input: xpad - add support for the Beitong BTP-KP20
- gamepad
-Date: Sun, 27 Dec 2026 23:57:41 +0800
-Message-Id: <20261227-xpad-kp20-v1-0-25261902da5a@outlook.com>
+Date: Sun, 27 Dec 2026 23:57:43 +0800
+Subject: [PATCH 2/3] Input: xpad - factor out the xpad_send_command()
+ helper
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,29 +85,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqAIBAF0KsMf52gsxDxKtHCcqwhKFGIILp70
- DvAe9ClqXREetDk0q7ngUhuICxbOlYxmhEJbNk7Zm/umrLZK1tj5+JDCSEtljEQapOi93+N0/t
- +y5s3IFsAAAA=
-X-Change-ID: 20261226-xpad-kp20-0bf68f88ac02
+Message-Id: <20261227-xpad-kp20-v1-2-25261902da5a@outlook.com>
+References: <20261227-xpad-kp20-v1-0-25261902da5a@outlook.com>
+In-Reply-To: <20261227-xpad-kp20-v1-0-25261902da5a@outlook.com>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Jesse Guo <JesseGuoTech@outlook.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2328; i=jesseguocn@qq.com;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3320; i=jesseguocn@qq.com;
  h=from:subject:message-id;
- bh=7uCs67XKvKemqiqgsdzV+LqbCWsByg8zkFgJrAhG7Vs=;
- b=owEBbQKS/ZANAwAKAdI5FmzbxivyAcsmYgBrMTV4BHiFr5x2xrQYinQM7G4+iuH8hBBY+gMKe
- D9ovYj3gZ+JAjMEAAEKAB0WIQQC4Tk8UXS6Y0KWYg3SORZs28Yr8gUCazE1eAAKCRDSORZs28Yr
- 8uKmD/9w1op2zhjwkCN/Nu5XoOoon/BYlHeLZmg25fqV4bcYXNai+CsfMy2quZummzG7cx7+v/J
- 2qsw7rbpqCkpH3Z5c/vs2SCp4OloQjLEonA+e4rBV0eL42EulgWcPU5/jTEsVISqqkbf4VCwWMD
- OFdU1yHGvL12mq6y0JGnt4X0yc/BYawThzHvLT1AiZ9wrFnu4TvkAOFTF0f4vHpyaeOYnIVE3vb
- a0r29GqcZAKRlL+zd/zkrjZlnDOhKRD94K6uQa62nc8V88tiQpIAeQBnIaIbNef8W6pbXKeBswN
- PLb7VnN+1P4Q0q4fwIBytnoTTvHzq3l3aZnNqbj2pbzNpzR6Ilq77b9meBlOyr9KkKaQOdAn0tN
- 6yGd6+EDmKSXBzw/rkS6t/pia/YxyR7J1/NvxgIY3k95NBGDebtKMNAa2dk3RzpNsOQRrIgqH/N
- w27Pivh75rhHmv6QgCFVa2y6fkpB2lHOq8d9XJlEIR1Kf1NnQTsVPmrBEcnAkywHf6s+fVDXs7A
- qLR4Ri7dfmR4nnHaTwTqhNwxmLE9JE4t2uTCx9a2SwKPNXfYim/iOzIVVAb9itog2V9HAtB22rQ
- DxtMGkE09L5LTMUJDpYqRVRX86metqCKemVryEtDgcBobNvDXL+m0AnmK9TTyEJVcMkWX9+ahjz
- ABhPk/rIm/HwqvQ==
+ bh=SYC8nr9UjspdwlZyfgjD9GVl6JeIfGPIRN7/nGdzY+A=;
+ b=owEBbQKS/ZANAwAKAdI5FmzbxivyAcsmYgBrMTV4+EqLOCa+a6GD7AGHVz9zyzYztplpq7HR6
+ 9wVj+N/kAaJAjMEAAEKAB0WIQQC4Tk8UXS6Y0KWYg3SORZs28Yr8gUCazE1eAAKCRDSORZs28Yr
+ 8iXoEACKN0HLDhea90urmvwjSmTiX78IfQVY/8bIJulMvwf89mSknNs5gMR6GbbM5uOGAU4RUdH
+ aU5U3wo8aJv6Oa7/R5BAEGrWTBX3Oy07pR85B0hq9tlL1vyq7mf5YTQ5z2SRdGrkhB9o2I/RKOA
+ EKvdh8qBZHVAAqpr8Grf/rNj1YToWt13U5JGVDLIJsxPArAHfdcM9ZrUlFQ+aSvingKmVIEduNB
+ MKOvYWEB2SErj3z+KlN8GmOO93cfOciQsGFl6ciWmAUIejFuv8XkKI5jjNFX29TqMqS3f+shpJt
+ NFmyBHEOUuXCYZlri6IrPMuO+0GBIeJEB9i632XzBVyomo2NwVGm5g0G33I7jYvKGVOddloDbKo
+ Z+BTIrruSNH8y7FTcjnJAnC7rM+raSZtxhw40wa04tsG/eVRCJMopct/9KxG8kdSv6MxFehGaO8
+ HrF4m+MYtgkdtXoJ6zgvlbWOS/kxNXDdw18E8djIU2WEk79aFNxUtmkMd4yZw7vm1BUKWLWRKx6
+ 8NSFVt4EOSoFXwVUi6ouMIDfn2nYLmSyc6UQeWIRm5rA4q9O2rYj3Rd7PD54wGif4ovdtJTO+uH
+ 3bv9j5v7pHrLcvIf4hsUgYUAB1bAgqQUnxewQZ8+hW9b5RWbDCwZ8qdtR85IYXjPIJZIEbhhqDC
+ Ziju+JiT5HMNfWg==
 X-Developer-Key: i=jesseguocn@qq.com; a=openpgp;
  fpr=99FD0EC891CAE80A011478EB24068CA03442C4B1
 X-Endpoint-Received: by B4 Relay for jesseguocn@qq.com/default with
@@ -116,58 +114,114 @@ X-Endpoint-Received: by B4 Relay for jesseguocn@qq.com/default with
 X-Original-From: Jesse Guo <jesseguocn@qq.com>
 Reply-To: jesseguocn@qq.com
 
-This series fixes an issue where the Beitong BTP-KP20 falls back
-to Nintendo Switch mode shortly after connecting, both over USB
-(20bc:5126) and via its 2.4 GHz wireless receiver (20bc:5128).
+From: Jesse Guo <JesseGuoTech@outlook.com>
 
-While investigating, I found two previous proposals: querying the
-Microsoft OS 1.0 Extended Compatible ID descriptors by VegetablCat
-[1], and sending a 7-packet interrupt OUT sequence by Zixing Liu [2].
-Only [2] worked on my hardware. Further testing showed that sending
-just the Xbox 360 steady player one LED command (01 03 06) during
-initialization is enough to keep the controller in XInput mode.
+xpad_inquiry_pad_presence() and xpad360w_poweroff_controller() both
+populate the command slot byte-by-byte under xpad->odata_lock and
+reset last_out_packet to prioritize the command.
 
-The first two patches prepare the driver for this quirk by storing
-device-specific flags as a bitmask and factoring out the existing
-command submission logic. Neither is intended to change existing
-behavior.
+Factor this common logic into xpad_send_command() so device-specific
+initialization quirks can also queue packets through XPAD_OUT_CMD_IDX.
 
-The third patch introduces the KP20-specific initialization quirk,
-using the existing command slot (XPAD_OUT_CMD_IDX) independently
-of LED support.
+Define the command packets as static const arrays with implicit
+zero initialization of the trailing bytes. All accesses to the
+shared output packet remain protected by the same lock.
 
-I've tested each of my patches incrementally on my hardware with both
-connection methods. The original fallback behavior was reproducible
-after each of the first two patches. With the full series applied,
-both devices remained in XInput mode throughout the 30-second
-observation period without re-enumerating.
-
-I also build-tested each patch with all four combinations of
-CONFIG_JOYSTICK_XPAD_LEDS and CONFIG_JOYSTICK_XPAD_FF Kconfig
-options.
-
-AI coding Agents including Codex and Antigravity assisted me with
-test automation, log analysis, code refactoring, and submission
-text.
-
-[1] https://lore.kernel.org/linux-input/tencent_72D4D10513DFB685733F4F75EDA62F6EE107@qq.com/
-[2] https://lore.kernel.org/linux-input/20260102030154.197749-3-liushuyu@aosc.io/
+No functional change intended.
 
 Signed-off-by: Jesse Guo <JesseGuoTech@outlook.com>
 ---
-Jesse Guo (3):
-      Input: xpad - replace the bool quirk flag with a bitmask in struct usb_xpad
-      Input: xpad - factor out the xpad_send_command() helper
-      Input: xpad - keep the Beitong BTP-KP20 in XInput mode
+ drivers/input/joystick/xpad.c | 56 ++++++++++++++-----------------------------
+ 1 file changed, 18 insertions(+), 38 deletions(-)
 
- drivers/input/joystick/xpad.c | 87 +++++++++++++++++++++----------------------
- 1 file changed, 43 insertions(+), 44 deletions(-)
----
-base-commit: 3bfda387372dbf0fb6aca8d59d1dc16eab36c874
-change-id: 20261226-xpad-kp20-0bf68f88ac02
+diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
+index 2281f4ef0ad3..753b4fba7e2f 100644
+--- a/drivers/input/joystick/xpad.c
++++ b/drivers/input/joystick/xpad.c
+@@ -1466,33 +1466,33 @@ static void xpad_deinit_output(struct usb_xpad *xpad)
+ 	}
+ }
+ 
+-static int xpad_inquiry_pad_presence(struct usb_xpad *xpad)
++static int xpad_send_command(struct usb_xpad *xpad, const u8 *data, size_t len)
+ {
+ 	struct xpad_output_packet *packet =
+-			&xpad->out_packets[XPAD_OUT_CMD_IDX];
++		&xpad->out_packets[XPAD_OUT_CMD_IDX];
++
++	if (!len || len > sizeof(packet->data))
++		return -EINVAL;
+ 
+ 	guard(spinlock_irqsave)(&xpad->odata_lock);
+ 
+-	packet->data[0] = 0x08;
+-	packet->data[1] = 0x00;
+-	packet->data[2] = 0x0F;
+-	packet->data[3] = 0xC0;
+-	packet->data[4] = 0x00;
+-	packet->data[5] = 0x00;
+-	packet->data[6] = 0x00;
+-	packet->data[7] = 0x00;
+-	packet->data[8] = 0x00;
+-	packet->data[9] = 0x00;
+-	packet->data[10] = 0x00;
+-	packet->data[11] = 0x00;
+-	packet->len = 12;
++	memcpy(packet->data, data, len);
++	packet->len = len;
+ 	packet->pending = true;
+ 
+-	/* Reset the sequence so we send out presence first */
++	/* Reset the sequence so we send the command first */
+ 	xpad->last_out_packet = -1;
++
+ 	return xpad_try_sending_next_out_packet(xpad);
+ }
+ 
++static int xpad_inquiry_pad_presence(struct usb_xpad *xpad)
++{
++	static const u8 inquiry[12] = { 0x08, 0x00, 0x0f, 0xc0 };
++
++	return xpad_send_command(xpad, inquiry, sizeof(inquiry));
++}
++
+ static int xpad_start_xbox_one(struct usb_xpad *xpad)
+ {
+ 	int error;
+@@ -1837,29 +1837,9 @@ static void xpad_stop_input(struct usb_xpad *xpad)
+ 
+ static void xpad360w_poweroff_controller(struct usb_xpad *xpad)
+ {
+-	struct xpad_output_packet *packet =
+-			&xpad->out_packets[XPAD_OUT_CMD_IDX];
+-
+-	guard(spinlock_irqsave)(&xpad->odata_lock);
++	static const u8 poweroff[12] = { 0x00, 0x00, 0x08, 0xc0 };
+ 
+-	packet->data[0] = 0x00;
+-	packet->data[1] = 0x00;
+-	packet->data[2] = 0x08;
+-	packet->data[3] = 0xC0;
+-	packet->data[4] = 0x00;
+-	packet->data[5] = 0x00;
+-	packet->data[6] = 0x00;
+-	packet->data[7] = 0x00;
+-	packet->data[8] = 0x00;
+-	packet->data[9] = 0x00;
+-	packet->data[10] = 0x00;
+-	packet->data[11] = 0x00;
+-	packet->len = 12;
+-	packet->pending = true;
+-
+-	/* Reset the sequence so we send out poweroff now */
+-	xpad->last_out_packet = -1;
+-	xpad_try_sending_next_out_packet(xpad);
++	xpad_send_command(xpad, poweroff, sizeof(poweroff));
+ }
+ 
+ static int xpad360w_start_input(struct usb_xpad *xpad)
 
-Best regards,
 -- 
-Jesse Guo <JesseGuoTech@outlook.com>
+2.98.0
 
 
