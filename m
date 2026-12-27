@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.251
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798394755;
-	b=dwfaqmL6W0mWsuKMPMrrKQMxvEL8Hvygute3fk8LsekZXc5+Kf8frwemWCB/isiaZCIV
-	 KQ6AaPOZj6klvjN8px78bOHiPXvXdcuPfDie5HELs8a4WrUqut2kuzBPcUC8D1q+NSN9D
-	 zALmWUH6j1ZHco+pbClo3K9iM7VT5TzVO78RC+2bkmi0lgzCKtKiVzrC/x6KyPVVSu4KK
-	 UbkKCy7SE/7ZTigeiaMmyLMclnHV5nWjFAKJu2y7c17eL37gX9g4uzrnTu273sQlrMIeU
-	 CZzmUzXS9wdDYHK6X3KRghHzb7Pz7QFOXwXdOm6nLr7GYLKxBZzkJeb+f/hgxSE9SDw==
+	t=1798394773;
+	b=WGRJEtMr3Gg48wobXdwHpJvrsR3YPpbQXzbtmJCSAXzmCTeoKT7szfYlsiWtedNXiKI4
+	 0P4MlztVCudge2AFdLKzNhbcygwkDbQ9fmTF/6ZkOHmAbwfNmrah3aL5LumEDv5gaPrRc
+	 BGyD9wS58xEQfCI7HOhlwGE1cg8cVPK6itfIxkxx7SNQd261d+EiS1JcPx3UakSYpWq1L
+	 gQwi+lZpyOb9BA8i3sgKz1lIRWKhmrztcqT3I5b6NZNOualPHSCynd8Rjde1Oq2U8Qkmq
+	 XX4krdy0MHCA2eeVacNvGH6xcdEDrINo7iC2aFR+eacRffNSuYfoARAZ1hPnPo5QD9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798394755;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8juFzmKS4HvLNPoaNLcA9j8gBJrSAQn5G6yp2aGeLKQ=;
-	b=KjzTbSskDBsHgp4e5rQ1gDJoNtGVFCAKKz4ixeYuaRWupk8kzWApbn2nbL4r5dzQl8x2
-	 xaa7sX2HJ2GEGhmgYMCHOXheBvzCWap8b6GUHSEyLJujZZCJM1OQvTQl7aA7BPc9ZYy1h
-	 3Wft9FEeuQQsEiFy5o6awwbs5O4wReO4BTaba/TyIi0InH2fOkWHmco+m+AE3HqhrhVPg
-	 jEBksrbszwTUzcJIeBwpsVw/UoH1FoqogZ4gF9sbHs4nOhyrFWUWOVkj6hVosPEGQwR1i
-	 oVEkRMHhLhTjauELg2p7ioGWHcHQbvkU8QHktvGPHeR/orQ+s0bn6GrGl9GNWB/MxuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798394773;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-JNJ;
+	bh=NPhlZxDfAY+/rjR/pbx7SWKYbdfhWfUazjpRk+g+DRo=;
+	b=rQFdW1/Pgp8pr59XZkd3RoTP+0M3I/9Zk6Lg/eRSQOfJk56BHbfGBWPakVT4hJHJYVdS
+	 wI6fLmmA6hP6mJ3RG7MtDcF8WEV3AvqyR5p3hp8M+uPdWU8SyjsfNPMxqtnKINbJnwzkX
+	 grtGKBWLzhFF5gsK7M/Qq6hKeCeUUnFiZSRvfKSz1676y2xfZIpeySEqp5ohop6v8u4Kh
+	 aIKgJhrWIbsKlwFUWViZv54ytcR3Dugr6R5CCcOw9eldQqc8V+0cU/mqWrmhRDWZ8cKX7
+	 yno7H4tmEM7YgvB4pWWHnBvkBZLuQ/zLEhvbGlRXhR0teJMo4tN90Pza9JPyOVKWIxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kJ0mzcBF;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=WbaKpjo7;
+	arc=none smtp.remote-ip=57.103.77.251
+Received: from outbound.st.icloud.com (st-2003h-snip4-11.eps.apple.com [57.103.77.251])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC610606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:05:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC610606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 660D7606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:06:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 660D7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kJ0mzcBF
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f76bb5e893so36771585ad.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 10:05:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798394754; x=1798999554; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8juFzmKS4HvLNPoaNLcA9j8gBJrSAQn5G6yp2aGeLKQ=;
-        b=kJ0mzcBF1UhcE+BF8baxNI0S+zOrzYeLbKQkO/5xgka25738ZjGy9sAyQCo1ThCirL
-         DDJ1tz7h7lbAAC5xBOoBWU91MmFXyNKTs40BAFA/Fni9gsLWdVV9y0Vs42Qyzhj0tXXH
-         gDo3pVrZizYCx4T+UtiNem+4id3B59T5MMWB2vXebffstwfX9M7h3IG58iPVSfhvKQIQ
-         vCoeVu9DSs+t43SOuPAA4n2FjmplPNnKBXzd2D2TdJQCImJa0rLivW1txuFKTR9OUKpB
-         zGwmN7ocp9Gf1SdRq3f+VYn4vUm9DE/EOeah7gkocz0Y0USec4AG9+xFpqKBed84Yw+B
-         X3/g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798394754; x=1798999554;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8juFzmKS4HvLNPoaNLcA9j8gBJrSAQn5G6yp2aGeLKQ=;
-        b=TzNLDS/53LA0s/2m1ftK9GXr8+G+FcU2JT2xMzRFsQQm3Zf+K3eCBdTCT8Iwv23OCh
-         Mg/xUucPYFzegHmTSQuVGLleWRI0NKJW7pGKUlccwJue5evmMl7sTpH0/bUszRm1iw5z
-         dBt7l74l01JJgw4yT74dG1GRDDOi6QxkZYCz1/sV2esqF3nylgvSbaLdAEQdyvTdCiQz
-         Ptk1zv2vIM6Ll1J6zEQUUmGa0Yr//cTNfcrhjbeC4ieNlCxUCMIFVf4/YD9g7wPCTKoy
-         BP3MaTPsJqQanylaYtMKoi3a4u8ivflelZ1gBqaPGDX9/FatLPW4LuVABNKYwbfaoKVP
-         o0iw==
-X-Forwarded-Encrypted: i=1; AL+hErGBZE89Cw4usvDViYcD4mCDJAKBtaA09xT8JgfHtCBMbFitkWwWVq3RUJyFYNAzELdpvInS2GqsdCjdwwM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHSN52xoYU/RN2p9vJjU3rmZWlbBvYbq2XiCnZVGmUkapGRhv37
-	A1AJFTjh4YMte27m1zhi4L2OGwfbs5os0CfZUOdjpnf8jWGMLPGj3Js7
-X-Gm-Gg: AZFdTZdkJ41B1i/t3L60tP93LNbT+kGDIrZZL4FMIQF1RsmAkjzhYDdrNtvAyA8Svlm
-	ExPq1a/kcRw4IPR1VzXTFh5j8s+2Y8SamQ/vHzv5ATNM0E+1xjMXVjYfNEdy5LMMIbdvsx5stYI
-	Jwq9bv74n3rfMxP8nKCcawHP4KzCJo63NzJILLqKB8+W16gvbvruEzlATgMUoB/EizGwdW9AoHw
-	KiyyELRaJ6sRI8AZG8H6XQ4yqnqolLBnGAEW/a4sTn+6q9na07aMFt5GVA0MEIbxw1g+BAEMzw+
-	90bwuYUYYUdIBL6pV0GSsuAqIASax/aKIMP9NdLGAtMtlhwjqRKpvWznifC+/Xa2KtQXkm9RYCv
-	+Luex7RnbIQLVAen9KliiE6NNvynnhy6PrdHonKPa20d2O7V6+FQVmcey8nyEod3HBXvD9FNgF+
-	nXEPHIAYVRfo+S+kZKfOYfVPxE2PGJ1CILFzRkAo4YEMfogWKXhJMpzrYqPNEOx2bobpLQpXNwY
-	bKhR4lHP/HEw8zO3DwaG9NJdIdVj0mP9v88naRcpCY4CZyEduqpDg0D6KKbSOlmncIWpraDB4SE
-	z31o3X/2/waBjROZkM8Jet5c1l7D+u2lYtgWzdTT0KSEdLX02w/2uxyQQY66id2JakC7KWVAdIp
-	xySjoKSn3xvo93/1jhKnN1cjDklO8+xs9Yzw=
-X-Received: by 2002:a05:6a20:94cb:b0:42e:5291:1273 with SMTP id adf61e73a8af0-430ddd0a516mr16581040637.69.1798394753580;
-        Sun, 27 Dec 2026 10:05:53 -0800 (PST)
-Received: from [198.18.0.1] (ec2-18-178-30-16.ap-northeast-1.compute.amazonaws.com. [18.178.30.16])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d129e96sm18579613a12.6.2026.12.27.10.05.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 10:05:53 -0800 (PST)
-Message-ID: <5dccb0fa-62b6-4284-b655-52d47c4affa1@gmail.com>
-Date: Mon, 28 Dec 2026 02:05:50 +0800
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=WbaKpjo7
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-2 (Postfix) with ESMTPS id B822A18003B3;
+	Sun, 27 Dec 2026 18:06:09 +0000 (UTC)
+X-ICL-RepId: 01a2b8ae-70a7-7add-b5bc-6811480a6988
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798394772; x=1829930772; bh=NPhlZxDfAY+/rjR/pbx7SWKYbdfhWfUazjpRk+g+DRo=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=WbaKpjo71wsOnFcCH0QDRB6THpmeSPT8I7cDWbCJuIOvrv6O+sFVBEoYVZoHWPUnPTRsxlU926ah3ROQ20u91J+mSNYIdDX5HjKJ9C2c/2boJb5Gp8z56OgoAx+y9A0wlBjmCPpO+v0aPQveU2GTXmfLJT/MqzUhZJweBuUW9xvlUE64aBMMe3TZ0XGQ/aLGo/OrHAMINqcpe//Q+QYN/kdiZmylDgXz8jTFwUHJ7cFArRcK6e1rcg8h8etaNCnTGwAVAVro0MdVJcq5LdTifCkRqyiSPYJupzN7231bDc/OwQHYs+w+3piOAnGophyQIp/q5Up03BgCjxq7NpnbdQ==
+Received: from localhost.localdomain (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-60-percent-2 (Postfix) with ESMTPSA id EE27A18005E2;
+	Sun, 27 Dec 2026 18:06:07 +0000 (UTC)
+From: Dominik Frisch <dominik.a.frisch@icloud.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: io-uring@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Dominik Frisch <dominik.a.frisch@icloud.com>
+Subject: [PATCH] io_uring/net: keep waiting when a connect retry gets -EALREADY
+Date: Sun, 27 Dec 2026 19:05:45 +0100
+Message-ID: <20261227180545.76213-1-dominik.a.frisch@icloud.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,23 +61,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Input: xpad - add support for GameSir G7 Pro dongle in
- Xbox mode
-To: Alexander Gollings <levirootsmanuva2@gmail.com>, dmitry.torokhov@gmail.com
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261115135814.34031-1-levirootsmanuva2@gmail.com>
-Content-Language: en-US
-From: Edward <1971701189a@gmail.com>
-In-Reply-To: <20261115135814.34031-1-levirootsmanuva2@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Authority-Info-Out: v=2.4 cv=PN+aavqC c=1 sm=1 tr=0 ts=6b315392
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=0kMCx4jyGeMA:10 a=VkNPw1HP01LnGYTKEx00:22 a=4Xuvw5ty44FKcjjuTMQI:22
+ a=K53Jce9BwCDhHY5M3ake:22 a=v3ZZPjhaAAAA:8 a=iZmk95xsRvUsERdmbeQA:9
+X-Proofpoint-ORIG-GUID: wwRPsxujwxBvaQ_fIrFe5I5YAyufqaV9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA3MiBTYWx0ZWRfX29bzquj6w/Rt
+ 1x8rgB0fLbyuh7iVUKdG6IHPgvx6aO9WL6qB3yfI+NpdSz+1rEat067ieA8V4yV/07Mx4bonWKs
+ 5JDNM3+LXZ1hD3gXC8OGwLNAGE7eVoyRFaUu4xSptaRL1zAX2CKJ6800UbuNc48t3nN/2s9xvmu
+ XQGYfKmcC9nVvlyxQYG/QnLcCWxxxXvMPc/jweTtUI0f2tC2HWc6P4w9glIJ9e0uh68SzMjZIDV
+ iJ00hZiSs120pGb2ijbHypZbVGBtMXNYO5OqaCYSe1tKodlgrvA6hwKR1xFCupaK3GJZb/1bID9
+ JOrfVQX/lVb06FxgPsCX0GMYWpQqYHVrNMSB1NC+KxQaZ2q+uZE4EI0PB4GH4I=
+X-Proofpoint-GUID: wwRPsxujwxBvaQ_fIrFe5I5YAyufqaV9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA3MiBTYWx0ZWRfXyZft+zXsdowm
+ czsd8xJH0Yazs6+KwShPKIF98Lo1nuUWCwRNkI2Pi9nyLACC/ySQMYCOuiq+5kSgDbAiOW7kjoF
+ 4pt4ffsJ+isbhcpum0o7JWm7hZVzJgQ=
+X-JNJ: AAAAAAABWk6BSW2c4t/Q2fpBA2x6xnXBcYVkK4dKX+2DESMMMxKr6aUMN2n/MmDpiU84N1
+ IkP+EGLNalBz2clOwsxJqHnA72CLhSjKClBIBbiovzYHdwLiVlJZ0n76uiOvch8NjUzHlN
+ ANUUuaGON8PV3brPvHgY6xSwiP1QWMNTvhx/k9NB8Dl8y2Zp5eBd6EUiJz7PzUR/IP2K/V
+ n8EdPRIJIlxyKE30jbt99NSQWMqk3TiNY6NzboufV+0U7MRxAy0RNwTp9JsKs/8kWyxvvE
+ AlsyuGCK9CMkWKq3z1GJvdwHMh3mWZ9J0oQMs+o3DDeb7nHkQSOmFK5aHR8aWtYyWMcI/C
+ 8q2A3OJpm59ewu9CtTAqhkkWALu/OrHiMnPn9DxqDc7K3JjGg16IuFtM1+6gKyPxkf2ooX
+ wdA7yPu9xg3QCWTvZhC6oESTZhs9FC31Otb4kONP0lWljQp3oBK+W1mpnc5evn/pLe1Nfx
+ p1U+bA56MPTJOrPIcJc44ulSvZzLKuVWif1pDXzui1fC0ydnHv3P7tlJ75fvalSed1JtuT
+ OkB3xgGCNibxKZPJ+684VJ+OX1HkFAenrOILfkrxhysh9BKQmLpHLm14ndTZ4qV7+lztCW
+ JvLofNkcBQ5cdEbMxuX+LSDlFPmNsJlGrf+G+SVkItCZ5n8XNTiI9YHshAtUvHuwxDt2/Z
+ ar5R5BSuXxYVU4WNwhic4HQmNhUvbwLVhp2MKYRJab5RcI2Mnan8AGUgxB5HJEEe+bFFUx
+ tFQYMDb3FGdeRTRKZwxDWrqbVecLTRbum2/hxtZ/x14ejgKcd6MnX7M3nlggsnQzzbLivE
+ yScKQkgdO4DuY4qk/zjmZP2/prgyRpcFEFhFyD5iaCzmgbej/evoyZZezSZ0qnncxC/26y
+ IqSFhMG3W1S19wSiTEch//3HZtO1g9fl57v14SiJl3YNJOA1n5EBrbbxsB+naDU+j9E+CA
+ PsZ/2wKK66kbPeR+9HbNYB4lkU3oauNX/V6+qQ6EGvaa5GZ65YhQskdjDIHQXgrmU5h+Is
+ Rz7eTXqj+TGJsy1kiCupc82CeFZLqOpgmSl0l5yoPn4nw2DWct8Bt2aXScJu00no0Z08HH
+ morwNc26SGi0Og9FFMnWh0w8RpZ2mBd8Z99H7eq4kPj4/ELw1efmIF7SD7HYLw==
 
-Hi Alexander,
+A connect that returned -EINPROGRESS is retried when its poll entry wakes.
+For AF_VSOCK that wakeup is often not about the connect: freeing the packet
+that carried the request wakes writers through sock_wfree(). The retry then
+finds the socket still in SS_CONNECTING, vsock_connect() returns -EALREADY,
+and io_uring completes the request with that error although the connection
+is established a moment later.
 
-I tested this patch with G7 Pro dongle and T4 Kaleid,
-both enumerating as 3537:1004.
+io_connect() already handles -EBADFD and -EISCONN on such a retry. Treat
+-EALREADY as -EINPROGRESS if this request started the connect, so that the
+request goes back to waiting. A connect on a socket that something else is
+already connecting still fails with -EALREADY.
 
-Both controllers work correctly, including the G7 Pro Share button.
+On x86-64 with vsock_loopback, four processes with 2000 connects each got
+-EALREADY for 7849 of 8000 before this change, and all 7849 connected
+afterwards. With the change it is 0 of 8000. The same loop with epoll never
+fails.
 
-Tested-by: Edward Leung <1971701189a@gmail.com>
+The bug was found, and this patch and its description were written, with
+Claude Code, an AI coding tool.
+
+Fixes: 3fb1bd688172 ("io_uring/net: handle -EINPROGRESS correct for IORING_OP_CONNECT")
+Signed-off-by: Dominik Frisch <dominik.a.frisch@icloud.com>
+---
+The test program follows as a reply.
+
+ io_uring/net.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/io_uring/net.c b/io_uring/net.c
+index 5753d2727..08bf382d8 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -1964,6 +1964,13 @@ int io_connect(struct io_kiocb *req, unsigned int issue_flags)
+ 	file_flags = force_nonblock ? O_NONBLOCK : 0;
+ 
+ 	ret = __sys_connect_file(req->file, addr, connect->addr_len, file_flags);
++	/*
++	 * The poll wakeup that led to this retry may have been for something
++	 * else. AF_VSOCK, for one, wakes writers when the packet carrying the
++	 * connect request is freed. The connect is still pending then.
++	 */
++	if (ret == -EALREADY && connect->in_progress)
++		ret = -EINPROGRESS;
+ 	if ((ret == -EAGAIN || ret == -EINPROGRESS || ret == -ECONNABORTED)
+ 	    && force_nonblock) {
+ 		if (ret == -EINPROGRESS) {
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
