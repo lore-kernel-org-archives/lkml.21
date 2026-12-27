@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798370568;
-	b=mL6CioPyTF2T9wRFqjlqoI0glEZIHHaKwI/sjz9geNx/Rpt72jDhB9WL81KBINO8m8fE
-	 +btp/ZeWqFrktdyLeSkcgl+alrG/aVH4yTnKORJIgM4BGZCgusmKCbRcVXTGWE4/FZsCZ
-	 SaR3+XJR5Htj/HHKgT9qjmCAGhZ/6I7G2tCkwJ604XuRVpGGVBgrDDuU5XswUKVfkJ4r+
-	 kYV0neroA1uWy5oGRbhgiXSRVsppNyvsb5b3kUU0SqHvGMuCOAw2SDhS/q7vxsjdhk+zU
-	 VYmmAz7z+EusRidb5I2oHJ3e9vEi9oyEPPBt878WXHDIJs6EGnoYXiaNYd8pcv36uBA==
+	t=1798370574;
+	b=Kro+Wodce3zLU0VHaxpKC75gj6gxCPIzJdB40FRDYe0r4hfCQWvkwnw0p5acWqKb4t1t
+	 WT9yf1KkOLcjxtYswx2PFdxXvHXKCYgg3mpDHRNgs3nqdEWFkc9130/OQOahkpxzedyTF
+	 H7SsWkAX0FguwoybslxYEqNAZ9PmEVZ+RxhUCsxF1pGbCsyituOi4rR8aJX2OoeU/zmp8
+	 kIXSivnvQEjM8Z321NAXSO3/NKPkh0DYGZUf8DwoD9MvLHiPcP4pGHbel5bpkgG+Pzg04
+	 dH1MG/VYAqeSa/gL5HZD+gRY56fF8P534AgyI05tPwncDGp4hIZeZF8WAD+iA3lDDqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798370568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798370574;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9DQnY+msdD1cXT8eiuuwL4jMxX5wznbepAPpAaGlXO0=;
-	b=bkYIbpUjtKz0ccLoLwDRUarssEGl8CgVi0n1K3Pc+Y+MhjdRhAueY2HMDOELx4wgBSBV
-	 hb8vbuagQLbXEqxTqiFvkg7FiExnhDKLDXlGmoAC2nDT8ZDx3VVEUvS82ublNweVm7DqF
-	 TylIwCAwAA0GTCsVtped7sgKdJgSm4QvswH97f3PlTNlBgJQnQK3Xx643mc6TIsEtgOKZ
-	 Mg3rqP0pHgcI8hN9g3s5he+BS5eeSUCfj5aRWBFXvSZA7wYJNGV8HQ2CtuD33XGZu2p/w
-	 kRUhxTBcn4vi20JGqbepFQrVFGF8ZXfVh9NsHqWYCn/0qU9cUEvqEmykR+2SclzHrFw==
+	bh=hXZL9q87JBeEBWzxpYsR0EQsG1s5Y6YU4HNjLRPE+fE=;
+	b=NlvcUx6rE1LG0ObsIZ1KERBTRmovgM2Em/BiGMqAjLD64uipP/OC1EO0qPqeYM6xRD/N
+	 dht7TVnW8IsUVlBpXcWgZZJKL1asvxeeTpRIk1id6Zkgl9C+WX+5DVZyStIfaJTzvUxxp
+	 DTwcSGB3tENgW6plDqbqHmlz8d923kMahJCchgEmlK+8vBVbzaBJNP5w5plMUEjPV5pgl
+	 kpPUTKbI4Xs9cPhXUu2Yqgc2eMFXlNX6q4fo3BtUA6xmkAyxRVzg6RZhvLpW8l7QJJ4T3
+	 KsvkqRKwvSNBhwwHQg7aJZZKTcWsZ3SQf0CfwADQLZ34DoEBPevGXKuH0wZcYaVYSXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0aSGoNw;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=olPMoH8u;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E53D606A33A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 11:22:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E53D606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B33C7606A680
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 11:22:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B33C7606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c0aSGoNw
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1cd844d8719so851383c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 03:22:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=olPMoH8u
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a456f1491so189523eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 03:22:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798370566; x=1798975366; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798370573; x=1798975373; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9DQnY+msdD1cXT8eiuuwL4jMxX5wznbepAPpAaGlXO0=;
-        b=c0aSGoNwUzeBlkYRn1YWIQlUGIvOcL6WLVARWIcXyHP/H+1KDx6mStLuPoC+hdC+X5
-         Jzp9odUgLAN6mH8j0arkKkaSLu2r2Y/kGe9sIHadCpZr9ogLpUMosagxO5Q3Ja3kmJdP
-         oac5EbtYrHZSDOUVk3JG9kf0oWHYE7q5TN3bVZYtQfUeqoblLJPgVTT4iQKgAsEDkADU
-         oz2iwk0V8js6R9V7avTzP3urnhMuzm/R6hxCXRYVvedmR7COF15Unk1h2+jIWOso9jNF
-         w/BGwxRCwp3CDC+f9uo6UQf8ao4g4A6v+yRKwR9xi648fa2BPLp/b1py7lNWdMTCK3Ar
-         oaEQ==
+        bh=hXZL9q87JBeEBWzxpYsR0EQsG1s5Y6YU4HNjLRPE+fE=;
+        b=olPMoH8uof02ifaqOI8S0COTjUeJ+Hw9cyv50ugA3p32k93QlEsN9PtnXzVkq3ywmG
+         qC3qIchhV0xtCDm7hIuDO3+MW4JdP/kyVOTjBWZe6GENLreYZcKHRwA77b30aDps2XzZ
+         4SYN4xBX3jy9UJrI7G0ucHgPRQhRpOSa2C4Cu92fudwXoreq0u82qI8n8i8A45lReFoo
+         y10kjddmJDKyGhkZPz5X1lgwrEnWG9aiWwTm5d06ENbWnM7Sh2+U8+p3872Ldyat+NkF
+         Hp5TSYtndUdTtjfURqYoctNDl4l7egONHLns4GK/4hqDKXy04KjTk7K1pvi4Rw7nexQp
+         vWYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798370566; x=1798975366;
+        d=1e100.net; s=20260707; t=1798370573; x=1798975373;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9DQnY+msdD1cXT8eiuuwL4jMxX5wznbepAPpAaGlXO0=;
-        b=YSGPQ/YfIQSOgEXyMQqkpP/ZEDy+rk2ppjwZnGihf7TovliF8fAH1FV/ZnV5IZYe2w
-         xeOIcGMAxVCsc66nMVENhTX+cJWH39KLPYACCN6L8sYMA6xbKGdTXRKiQSbrr3olbdTb
-         NzhmBivn/w8BggoUimhpmknsq8q1jFJ0XWNjbowiBVm3HU/HnTZtpwt/hyX9FUaZHRB6
-         pxSoEbzQtrEwPIC9HScCrd3HhqcPP1laZ7nkmhHz1lpvtP75praohBEpoggagMe6mHyq
-         4JwcTPFidnm15wJF8I6kWav+fXmhSTNGZXASjRCDWcLLziUVR1dAPUyBNHDmY8qx6GLO
-         UGFA==
-X-Forwarded-Encrypted: i=1; AL+hErEItxEaUKZGmnQ0qmcLvf2YH98+8HXnV0GqujCpyccwxcYLZ3m+QIAgRx/9itfGDWL7jk1vOgl2KWyRwKY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDCkdXgkuO1NxCxmefhryIVdouHKXEmRr0M5AU4DMV9nz9lMqO
-	wQyzxRE/oRnvLFIdggqy7xPEkfBnJSpfgkvMQBWG1YVv/YwNTYJworSR
-X-Gm-Gg: AZFdTZeHK3yWO2Ltjiyylh6S2rYuZXHMmx7+EYxULBR6g9Elj8TzXYqrALneGgjswq9
-	PUqmMABOgXLpVM5J+1l5uPOr0iJnyavdYI07jELQg9XG2+joC4+lgm/+IIzLwTiSLRVuXNrbFlu
-	G8RnCqrpBlGmkwDSo2TGUuFr8YRcH0aYV/M17KJYejlt63YJDctppuHsm+6rub4jVKDeNNDlOEH
-	dRMwaxS4vVDQHfTtm2zeI95Hw3jjzgXDj/eZLVvpq30XtPhro6z6O62PtbgfgkQchXZ+WbTpjPz
-	QGNLvaXcZrza2/MutTcNFZ0yZhT0mWKblAQePxEyKcPS9unf4KgqXGJxakYS9CTUclQC2MLlGWP
-	M6n/KSk740eDVaJA74XOlh7z7TSWeKda97URYuVVeESQGv2BIxFNbVrdWDbN3GjZMxiRpQdW7ao
-	K8fkUyEXQwDp1YM6GodQe+iLsSbMxf+LtC6J4wM7Udh0lfMWz5bM8qEmHUu9ArnTS8zguXq9LJU
-	DnBd/RKRa9rXxrmTIb36PakrxmfIbC3P82zYMng1ZLVnOniS3/rPo2sXkuK5nEsBru/Mmk+RuFC
-	H1lUrIlpZbtSyt1F8L3Um4A2ca4fmfbb2SQniDAOHDYymMpCqOV5Stkyy8PGC+brNGZiardl5Wr
-	dfnqWfKXD
-X-Received: by 2002:a05:7023:c9e2:20b0:1b2:46ca:242e with SMTP id a92af1059eb24-1c9b6883f1amr15689907c88.14.1798370566140;
-        Sun, 27 Dec 2026 03:22:46 -0800 (PST)
+        bh=hXZL9q87JBeEBWzxpYsR0EQsG1s5Y6YU4HNjLRPE+fE=;
+        b=TLe6pXP2BARdtdbxogFCqjNoY0woSmI5BqH5sc6BTKydF1tGr2PAOXEIQhYQjr6Gf+
+         S+F5ippmxil8KkfbO7yoEuPi2zplect9HP4p2foLzegMD9KsLoNJdo5ZLEdpPIiKrb0/
+         Nxd4Iqfe8VSuz12GrHnHloJEB4bbtwCuLYJrVWznPPWdhzWKcr5Kz3DKigha0lVA+/4F
+         WtJs7JANZNpePNh3IxChuJK2jbMAig02i4NR/4NA+eOCZf0loGSbC5rlE9KbJykcGWcr
+         aLRlyDLMPCQGBISuGVVefvIRZ4VmFqav6+LGa8jRJhbwg77yXpDWrq2PHRCHx7PWtHy5
+         PIJg==
+X-Forwarded-Encrypted: i=1; AL+hErHoBK+mNZERnyHyKIxx2Hos9tkuIu6x+4WC8I8VMJQzUjcp+WoYmbONXSWlAOzbrrz6Gwd7ErigUcFEvoY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJI0cHqVCPyUZ/CoQcxFSfOax+eveC0mGggN0ETdSTFDg6uCU7
+	q0hhBD2yRa9TD7AltJPjsiGgCDW2oN6yQH2sip+S5SzHyWltWQzwYrzTg+nWDg==
+X-Gm-Gg: AZFdTZdcPLh5f9bldHdt5VXE7z1qT4VO0Um6IjbaSj1dXzRMj6Za0UldaRHg46GAk76
+	htKYZjIG2aPnzE4ZQhtE5JVirmNgM4qSwmoh++dDuRR2MfAYD2/k6N/bv72vp3t4tOfV1n82px4
+	xCWNwOl/zQfrk8NGzXCVXNxlWCJQTQilGTA9oESwxEdd1J888L1tWWz8yup+EBDfSSXfRiYe9LH
+	R24gF94xg6LqK6JGJQX3X52nLx4/daO1ukti4V9ZunqjDpGXrIpkYPPjMsnp+6PqSejItvRJ7YU
+	7ay0uGTsROuONwY8jKoXYEOoqUmpBE4KNjvKUb6I9yb2JxrLHqKRpxKUBya0aIbYat7pRWg1FiB
+	+wyZ8kP5qBEv5gRyjXM27JUTNdQZgjEoUYoeyOLJwVEdhppIhZAOQHZiB8CwFxFZ+LhtwPWXXoO
+	EN+R3vh7IoUuh8o1ks9uTKQFXAiIqe5+OslodCwSu32yFD62H5AVL0ANJCoCQ1u28+mNBJs/tte
+	grGNUyPCXiU4l0uupM0AfxarJitUNatpWO9NRZcVUxsSOHNS4xUivU/QUoLOGk68GAh581qGp2u
+	EqbKy0CCQkCcaM4x8wDJ4KtZPdp9ik4emE26pYr1BYUfojQfPWgZeZZtUMZuxo0=
+X-Received: by 2002:a05:7300:dc05:b0:38a:37a4:c403 with SMTP id 5a478bee46e88-38b18206227mr25358988eec.8.1798370572822;
+        Sun, 27 Dec 2026 03:22:52 -0800 (PST)
 Received: from penguin.lxd ([12.187.136.98])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm74371157c88.1.2026.12.27.03.22.44
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm74371157c88.1.2026.12.27.03.22.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 03:22:44 -0800 (PST)
+        Sun, 27 Dec 2026 03:22:52 -0800 (PST)
 From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
 To: hannes@cmpxchg.org,
 	yosry@kernel.org,
@@ -95,9 +94,9 @@ Cc: rientjes@google.com,
 	willy@infradead.org,
 	senozhatsky@chromium.org,
 	baohua@kernel.org
-Subject: [PATCH v9 05/10] mm: zswap: Batched entry initialization and xarray stores
-Date: Sun, 27 Dec 2026 03:22:20 -0800
-Message-Id: <20261227112225.32140-6-kanchanapsridhar2026@gmail.com>
+Subject: [PATCH v9 09/10] crypto: acomp - Add API to get a compression algorithm's batch-size
+Date: Sun, 27 Dec 2026 03:22:24 -0800
+Message-Id: <20261227112225.32140-10-kanchanapsridhar2026@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
 References: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
@@ -112,229 +111,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two other phases of zswap_store_pages() are broken down into
-routines that work on a batch of data when a large folio is being
-processed:
+This commit adds a @batch_size data member to struct acomp_alg.
 
- zswap_init_entries()
- zswap_tree_stores()
+An acomp_alg compression algorithm that supports batching of
+compressions must register segmentation support and provide a
+@batch_size greater than 1, representing the maximum batch-size that the
+compressor supports, so that kernel users of crypto_acomp, such as
+zswap, can allocate resources for submitting multiple compress jobs that
+can be batched, and invoke batching of compressions.
 
-We thereby keep the working set for each of the core store
-functionalities (alloc/initialize zswap entries, pool/objcg reference
-increments, objcg charging) to be focused on a batch, thereby minimizing
-cache evictions and benefiting from cache locality.
+The new crypto_acomp_batch_size() API queries the crypto_acomp's
+acomp_alg for the batch-size. If the acomp_alg has registered a
+@batch_size greater than 1, this is returned. If not, a default of "1"
+is returned.
 
-The resulting code is highly simplified and maintainable, where each of
-the batching sub-routines of zswap_store() can be optimized modularly.
+zswap can invoke crypto_acomp_batch_size() to query the maximum number
+of requests that can be batch compressed. Based on this, zswap
+can use the minimum of any zswap-specific upper limits for batch-size
+and the compressor's max @batch_size, to allocate batching resources.
 
-Performance validation with LZ4 on Intel Sapphire Rapids (96 cores):
-====================================================================
+This enables zswap to compress multiple pages as a batch to improve
+swapout performance and memory savings.
 
- ------------------------------------------------------------------
-        Kernel Build, allmodconfig, -j 94, LZ4 zswap compressor
-                   mTHP enabled: 32k/64k/128k/2048k
- ------------------------------------------------------------------
-                                  before           after
- ------------------------------------------------------------------
- real (s)                        1007.25          989.23
- sys  (s)                       51035.26        49508.66
- user (s)                       35599.85        35467.50
- zswpout                       906676795       893035806
- zswpin                        576897700       562451978
- pgmajfault                    574281084       559643849
- zswpwb                                0               0
- high_events                     6296797         6089240
- mTHP_zswpout:
-  32k                            1305489         1316773
-  64k                            1012318         1016701
-  128k                           1022938         1026630
-  2048k                           434497          439133
- 2048kB-swpout-fallback           135710          132809
- 32k/64k/128k-swpout-fallback          0               0
- mTHP-zswpout-%                   31.08%          31.86%
- ------------------------------------------------------------------
-
+Signed-off-by: Kanchana P Sridhar <kanchana.p.sridhar@intel.com>
 Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 ---
- mm/zswap.c | 128 ++++++++++++++++++++++++++++++++++++++---------------
- 1 file changed, 92 insertions(+), 36 deletions(-)
+ crypto/acompress.c                  | 14 ++++++++++++++
+ include/crypto/acompress.h          | 12 ++++++++++++
+ include/crypto/internal/acompress.h |  3 +++
+ 3 files changed, 29 insertions(+)
 
-diff --git a/mm/zswap.c b/mm/zswap.c
-index aa4550207441..98a2a6a52d11 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -1553,52 +1553,62 @@ static void shrink_worker(struct work_struct *w)
- * main API
- **********************************/
+diff --git a/crypto/acompress.c b/crypto/acompress.c
+index 738e7fcdc955..a471ef782507 100644
+--- a/crypto/acompress.c
++++ b/crypto/acompress.c
+@@ -360,6 +360,20 @@ int crypto_acomp_decompress(struct acomp_req *req)
+ }
+ EXPORT_SYMBOL_GPL(crypto_acomp_decompress);
  
-+/* Functions called by zswap_store(), that operate on batches of pages. */
-+
- /*
-- * Store multiple pages in @folio, starting from the page at index @start up
-- * to the page at index @end-1.
-+ * zswap_init_entries() co-locates most of the zswap entry fields' setup under
-+ * the assumption that all phases of store processing will succeed.
-  */
--static bool zswap_store_pages(struct folio *folio,
--			      unsigned long start,
--			      unsigned long end,
--			      int nid,
--			      struct zswap_pool *pool,
--			      struct obj_cgroup *objcg)
-+static inline void zswap_init_entries(struct folio *folio,
-+				      unsigned long start,
-+				      struct zswap_entry *entries[],
-+				      u8 nr_pages,
-+				      int nid,
-+				      struct zswap_pool *pool,
-+				      struct obj_cgroup *objcg)
- {
--	struct zswap_entry *entries[ZSWAP_MAX_BATCH_SIZE];
--	u8 i, nr_pages, store_fail_idx = 0, nr_incomp = 0;
--	size_t total_batch_comp_length = 0;
--	bool ret;
--
--	VM_WARN_ON_ONCE(start >= end || (end - start) > ZSWAP_MAX_BATCH_SIZE);
--
--	nr_pages = end - start;
--
--	ret = zswap_entries_cache_alloc_batch(entries, nr_pages);
--	if (unlikely(!ret))
--		return false;
-+	swp_entry_t swp = folio_swap_entry(folio, start);
-+	u8 i, pool_idx = pool->idx;
- 
- 	/*
- 	 * Co-locate entry initialization as much as possible here to
- 	 * minimize potential cache misses.
- 	 */
- 	for (i = 0; i < nr_pages; ++i) {
-+		struct zswap_entry *entry = entries[i];
-+
- 		/*
--		 * Set pool_idx before the xa_store() below publishes the entry, or a
--		 * concurrent reader could resolve a stale pool_idx left by slab reuse
--		 * to an unrelated live pool.
-+		 * Set pool_idx before the xa_store() in zswap_tree_stores()
-+		 * publishes the entry, or a concurrent reader could resolve a
-+		 * stale pool_idx left by slab reuse to an unrelated live pool.
- 		 */
--		entries[i]->pool_idx = pool->idx;
--		entries[i]->swpentry = folio_swap_entry(folio, start + i);
--		entries[i]->objcg = objcg;
--		entries[i]->referenced = true;
--		entries[i]->nid = nid;
--		INIT_LIST_HEAD(&entries[i]->lru);
-+		entry->pool_idx = pool_idx;
-+		entry->swpentry = swp_entry(swp_type(swp), swp_offset(swp) + i);
-+		entry->objcg = objcg;
-+		entry->referenced = true;
-+		entry->nid = nid;
-+		INIT_LIST_HEAD(&entry->lru);
- 	}
-+}
- 
--	for (i = 0; i < nr_pages; ++i) {
--		if (!zswap_compress(folio, start + i, entries[i], pool))
--			goto store_pages_failed;
--	}
-+/*
-+ * zswap_tree_stores() stores the batch entries in xarray and locally aggregates
-+ * statistics for the batch. Once all entries are stored successfully, it does
-+ * objcg zswap charging, objcg/pool referencing and zswap atomic counter
-+ * increments for the batch in one bulk operation. Finally, the batch entries
-+ * are added to the zswap LRU list. If an error occurs during xa_store(),
-+ * localized state unwinding is done to erase prior batch entries from the
-+ * xarray. Remaining batch cleanup occurs in zswap_store_pages(), and folio
-+ * cleanup in zswap_store().
-+ */
-+static bool zswap_tree_stores(struct folio *folio,
-+			      struct zswap_entry *entries[],
-+			      u8 nr_pages,
-+			      struct zswap_pool *pool,
-+			      struct obj_cgroup *objcg)
++unsigned int crypto_acomp_batch_size(struct crypto_acomp *tfm)
 +{
-+	u8 i, store_fail_idx = 0, nr_incomp = 0;
-+	size_t total_batch_comp_length = 0;
- 
- 	for (i = 0; i < nr_pages; ++i) {
- 		struct zswap_entry *old, *entry = entries[i];
-@@ -1613,11 +1623,11 @@ static bool zswap_store_pages(struct folio *folio,
- 			zswap_reject_alloc_fail++;
- 			/*
- 			 * Entries up to this point have been stored in the
--			 * xarray. Local cleanup in 'store_pages_failed' needs
-+			 * xarray. Local cleanup in 'tree_store_failed' needs
- 			 * to unwind entries from [0 to @store_fail_idx).
- 			 */
- 			store_fail_idx = i;
--			goto store_pages_failed;
-+			goto tree_store_failed;
- 		}
- 
- 		/*
-@@ -1668,7 +1678,7 @@ static bool zswap_store_pages(struct folio *folio,
- 
- 	return true;
- 
--store_pages_failed:
-+tree_store_failed:
- 	/*
- 	 * We only cleanup the current batch here. The cleanup of other
- 	 * batches in the folio is deferred to zswap_store().
-@@ -1678,6 +1688,52 @@ static bool zswap_store_pages(struct folio *folio,
- 			 swp_offset(entries[i]->swpentry));
- 	}
- 
-+	return false;
-+}
++	if (crypto_acomp_req_seg(tfm) &&
++	    crypto_comp_alg_common(tfm)->base.cra_type == &crypto_acomp_type) {
++		struct acomp_alg *alg = crypto_acomp_alg(tfm);
 +
-+/*
-+ * Store multiple pages in @folio, starting from the page at index @start up
-+ * to the page at index @end-1, i.e. @nr_pages. Each phase of
-+ * zswap_store_pages() does batch processing of @nr_pages in the folio.
-+ * State unwinding is kept to a minimum as a result of the batch processing: a
-+ * batch proceeds to the next phase of store processing only if it passes this
-+ * stage. The batch cleanup is consolidated under the @store_pages_failed
-+ * label. Errors in storing a batch result in folio level cleanup occurring in
-+ * zswap_store().
-+ */
-+static bool zswap_store_pages(struct folio *folio,
-+			      unsigned long start,
-+			      unsigned long end,
-+			      int nid,
-+			      struct zswap_pool *pool,
-+			      struct obj_cgroup *objcg)
-+{
-+	struct zswap_entry *entries[ZSWAP_MAX_BATCH_SIZE];
-+	bool ret;
-+	u8 i, nr_pages;
-+
-+	VM_WARN_ON_ONCE(start >= end || (end - start) > ZSWAP_MAX_BATCH_SIZE);
-+
-+	nr_pages = end - start;
-+
-+	ret = zswap_entries_cache_alloc_batch(entries, nr_pages);
-+	if (unlikely(!ret))
-+		return false;
-+
-+	zswap_init_entries(folio, start, entries, nr_pages, nid, pool, objcg);
-+
-+	for (i = 0; i < nr_pages; ++i) {
-+		if (!zswap_compress(folio, start + i, entries[i], pool))
-+			goto store_pages_failed;
++		if (alg->batch_size > 1)
++			return alg->batch_size;
 +	}
 +
-+	ret = zswap_tree_stores(folio, entries, nr_pages, pool, objcg);
-+	if (unlikely(!ret))
-+		goto store_pages_failed;
++	return 1;
++}
++EXPORT_SYMBOL_GPL(crypto_acomp_batch_size);
 +
-+	return true;
+ void comp_prepare_alg(struct comp_alg_common *alg)
+ {
+ 	struct crypto_alg *base = &alg->base;
+diff --git a/include/crypto/acompress.h b/include/crypto/acompress.h
+index 0eaffe6dd066..bfbc38de0ce5 100644
+--- a/include/crypto/acompress.h
++++ b/include/crypto/acompress.h
+@@ -606,6 +606,18 @@ int crypto_acomp_compress(struct acomp_req *req);
+  */
+ int crypto_acomp_decompress(struct acomp_req *req);
+ 
++/**
++ * crypto_acomp_batch_size() -- Get the algorithm's batch size
++ *
++ * Function returns the algorithm's batch size for batching operations
++ *
++ * @tfm:	ACOMPRESS tfm handle allocated with crypto_alloc_acomp()
++ *
++ * Return:	@tfm's acomp_alg's @batch_size, if it has defined a
++ *		@batch_size greater than 1; else return 1.
++ */
++unsigned int crypto_acomp_batch_size(struct crypto_acomp *tfm);
 +
-+store_pages_failed:
- 	for (i = 0; i < nr_pages; ++i) {
- 		if (zs_handle_is_allocated(&entries[i]->handle))
- 			zs_free(pool->zs_pool, &entries[i]->handle);
+ static inline struct acomp_req *acomp_request_on_stack_init(
+ 	char *buf, struct crypto_acomp *tfm)
+ {
+diff --git a/include/crypto/internal/acompress.h b/include/crypto/internal/acompress.h
+index cb1da5e8dc6a..b75060ab09df 100644
+--- a/include/crypto/internal/acompress.h
++++ b/include/crypto/internal/acompress.h
+@@ -28,6 +28,8 @@
+  *
+  * @compress:	Function performs a compress operation
+  * @decompress:	Function performs a de-compress operation
++ * @batch_size:	Maximum batch-size for batching compress/decompress
++ *		operations.
+  * @init:	Initialize the cryptographic transformation object.
+  *		This function is used to initialize the cryptographic
+  *		transformation object. This function is called only once at
+@@ -47,6 +49,7 @@
+ struct acomp_alg {
+ 	int (*compress)(struct acomp_req *req);
+ 	int (*decompress)(struct acomp_req *req);
++	unsigned int batch_size;
+ 	int (*init)(struct crypto_acomp *tfm);
+ 	void (*exit)(struct crypto_acomp *tfm);
+ 
 -- 
 2.39.5
 
