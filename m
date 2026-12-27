@@ -1,104 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798414116;
-	b=HWpLa2rM+OuyOx40IdQxSIQrH/DL9HFHFhEjoyGa4e+Q3/S97nmR6+e4TsXO10F68t8l
-	 9C12T550J67XLXW9SdsXRrTtmCExbqWOyUDq8dP3+27RZe0bgR/Ah4sx4GMMPRbmBuFET
-	 kcFBW7VcQ+GiT99YDrWPCntzMtRuBb6mIOtkDJHHO6Bc6WeaFGM3gfj/rvdOCdpgXNeZd
-	 tpIpYCOJmk3mCvHP6OZxQJ2x3xv5hFDyvOvOka6GE4B6z7mF59XBHcN91OXFCLO/nSKiM
-	 bTnSRK8TFSV8ND7JtzmBqMb2o0ao87ICiYJR83xlGbqjkjDEMyS+tUBYRGtDJq+ulFg==
+	t=1798414135;
+	b=fdzDDpB5MbnTQyh4/ZVMVidbFx1E3jw7mQ5d8N90t9T8sjrpbDurt1LHR4bKWEpEEN2R
+	 cXluGmA+fYiPN2yupmgQZUwyezZcoD0hI59IIk+oy4b06nlguUFWEUikYHtDP7o0JsaRM
+	 3sl9WQ2AKIYElCIxcPHRQVU4oBDznV3wc0T2knz8PIfqi2MceavooerWapD1Qy2PVbski
+	 zFhM700AZbeY3EMLc8lGklF0PVpewRXqaVFu8now9xoTTe5Ekyc3NvCVMsiDwGhqLwRXP
+	 NnQ0r6b0u+R1luxixklZ2F0MiWUHFm/TcOJ54PtpI00vv0id/AdtvMcnvYLRv6e+mxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798414116;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798414135;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hHpn1tbo+R72tyRRwZy7VnBR9rROSYBAfShKXRrnUu4=;
-	b=oG5BiTl0xrJaGihayP2kH9M4ocr338XS/HuRpYoJEgCCxrWWU0X13vHzQgyLxX/qDmcc
-	 QCo7D7YXn0UKR1yQ0Dfc77sy4RJ0LHemEXGrynYzk2vpnzaqCQGA/WZt+GIeuXhFQilnM
-	 QGuaT8gQFK6VB6qxPBJZAr8SU1zn1G4PDwgyjP2PfE7Q0zCH4to5bA6VrlMJ8s3diWd2Z
-	 GYHrBVcNMNLOqcvKGgoMRJKszHuqRTORCmuIHH4zjsrFLkXNVRTWmOLZ2YuOw1OFKu2lF
-	 h0tHzM0KIv8MMUjasoAI3kKaRMM8wNKIdTHa0V5+giGyVb0LIUMaGbtyj4FT+612MqA==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
+	b=Z4LdYDIrQPqrodVX4JEhlsxlffQOQV1XjvGzecKhxrkMoamTHMqQ85/sjH9aUHgpQrOm
+	 d1/I5pcN32b68ndWc6z5Fr/nPWK+M72cizUrKPFPxCxIybQUlB7eUVN9NhJEvEUZVpleR
+	 XvP8XxibVKlH8/UKUk1eqiOqH7aPKxDLpPZCjMuiMIBO+sejYUOj+t6zdpsbtAiHBNfMx
+	 es5GMp+jcmtIJhG+OVAsbSF0bqtUvErU6VqVicCgbSrseeZrWgSPl/AZeRRI+/JoTncX1
+	 aIjl+vV/qEE0UQ4Wh9MMY/4sch0raLZ3ejI3eTBIx7cox4fBYkbsYlcuvAjHiEPExBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=layalina.io;
-	spf=pass smtp.mailfrom=layalina.io;
-	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DDDr0NqS;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iv0fnDO6;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55EE5606A32A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:28:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55EE5606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=layalina.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=layalina.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43BDF606A334
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43BDF606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=DDDr0NqS
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso4415722f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:28:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iv0fnDO6
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso36331655e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:28:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1798414115; x=1799018915; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hHpn1tbo+R72tyRRwZy7VnBR9rROSYBAfShKXRrnUu4=;
-        b=DDDr0NqSbH3NG6NV8Lqe4jm+9wz9RTfIJ/l6Gjiw/veFFBFDzDSsrhlp0g74eUTFoJ
-         7knYCOVQ9+IjEi6xcECY67RUpYGn8zHhGxRPAxpyDm/8CJozhHryKG6HHGA+JA0m1PwK
-         +kajr4RhUSm3F0mgfYMMjxaJXwxzpwuaGJP9V8/NAkwvO13iqr42le9rzzOV0A6aKT8s
-         3xlnr9xTc8QRl0ocQisX8FIJTWte7KqD0Lfi1hkUwhAKABzJgxfiCfhBJ31zv7eDcqSQ
-         j3DEmG0f2ZVXJ63uwyzS1MQnp+8PToOYHDrnAVO9/EGeptZKMc++xNW3ahLLrFdv1Wy9
-         JxxA==
+        d=baylibre.com; s=google; t=1798414132; x=1799018932; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
+        b=iv0fnDO6nWqlzxf2nJT72xJ8AENP99dVNVb7kDZO4CzcF8SgUXEKO9IgfH0U98BeJE
+         Lq2Gy4eQ0GTHF2T+Ih2sPRUlKniES6i4QzeXeca3P3v5hgSpXc/6pk1nEF+iDzfo2WPX
+         hl0jBalN75q6WeVWG+G7ViDOj69v6tEQVYgR7csMnNYQFWG9MwqNrmmPSCxsYsvxrVVm
+         NyVSHHGbJG/KxccMdiQ/EXIsBEQhcvMvRR3XEXRYxgT7eZerYbi1++h/yAja992llljV
+         /o0+qm6NLwJbYsyLaKLEO8Vw+X2Z6OScfezx4RbA/6yJgRRZB6lqZvGhfbYPkEf3oROP
+         BXEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798414115; x=1799018915;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hHpn1tbo+R72tyRRwZy7VnBR9rROSYBAfShKXRrnUu4=;
-        b=er/2NZuWg7VufadhxPi9EEXg5G2bI/wMIi+QLsVrMDgbCQqdtUBGpHjRJ8vcsQMgDd
-         T7+ITl0JDl6NyH5ptdkdxvum8CatL6k6JUDqZacZRRRsP9t4hQhK7IqNwTNA0a7snD59
-         /mj6zj96qjIU59LJ7SsM1v+J26uIOC5S6LnO41jD/ZOABF0Wb2bH0zwXLZ+BZLf1lZrP
-         e857ixy+18Vd2+qsBNsyGDTBfJDuJuq9LgFfBJDsz6pMcLmFFW07w0NjQjDhv7c7+ErU
-         e3shZObINMs3WeKZeiiVAosYFFppITcMfs87RDnEeHjIVTO64kAhfRSXl4rmnnIS7OEV
-         5C4A==
-X-Forwarded-Encrypted: i=1; AL+hErEZN5kl0Jnlia64pW88jvsBGQoRzI8CbVYE4iJ94hXosh3Lg4I0lBDx93rqcAB8IDzjMUeTYm52Jn8n4zM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGmg9UfKbxU92CUtVfSnIoqO9VUNAlXnc3ayUFO1wyV3HXMtRa
-	HBd7X2hnChJ6lUSimwAxIOn2ZcM5GZCYWIU+yXklThKXWT2nc0h3rVig+znJAZQbTOM=
-X-Gm-Gg: AZFdTZcnqp8LCJf/5VjUFlTFvXOAZ+oo3XzMFu3+Nzq9CsBUWBpcOnrTqgIccKWPFS8
-	bRvlyr8Kh+q8S0XGL4oh9Uy9KQbF7aWP4sAfbxo5oN+lfBCRgxNk6Y5oaxmHSZ4GGnzjAY76Xs6
-	S+YU7s03GsVzx1VIGQ22yMty09q3Z4tGV4ooojnNtdgASexYR7NKrVkWihW9ngrIlSuFhuKEqdg
-	6KQsn/nyxYDovGbRMShJbPhyfpX22urLpH5z5Foq+f+AauZOpj5PPYkIg/6mIR4kaezlMUUEq/e
-	eYgyHuyv+YlsIhrKIsCcC8pg7GEAMcpWSwdKbySrTpwvkEUfFcLjvE0a91G0S82vmKcjorAoIQp
-	5V0qaVPoy9nEq/BKEdBAQtb4q6bOWHkVY1WS5BlKe0QWDvm1hqd0zxcPAn1VjZTeOkxheZmuuAP
-	7F+pPQ4Wxjsgr4DzpCCc+YuINyBoPOzi1dfWMdO8XKUsSE4PJs9ARk0bhMeFLTtSvyQmxhkJ65A
-	qC4CUZBG3apJlOV2O+K0Mchj9oybN7dqZlGosAmb5LY1HhG3e5gFfwc7A7MAfUUZiyxYQTbeeVF
-	KGD3Y/X8ToN73u9bfpExX8idsvvTmYV0EUV96jHSxa4=
-X-Received: by 2002:a05:6000:240f:b0:4f1:5b2b:5a52 with SMTP id ffacd0b85a97d-4f15b2b5ebamr12554801f8f.8.1798414114797;
-        Sun, 27 Dec 2026 15:28:34 -0800 (PST)
-Received: from aerith ([37.38.24.173])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm33880340f8f.55.2026.12.27.15.28.30
+        d=1e100.net; s=20260707; t=1798414132; x=1799018932;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mqj/zLqo+jgkpERoybbPHr1EeBZfS/BeEZnGfz4zVLE=;
+        b=DqNNNuICzhAjpc0pJpVj4D38DNQ7wyLMgRnY0WPaqYtgWtxUWMj8YcVEP376b0uaK+
+         gAW06y1G/HtMfXy+MqoChKNaoTtGIbXqSD2JB2mUCvxa+S9B9+lzBlLnpY6suCF92TkX
+         DD2v/PGwVZVN4x3xCxWZY6RRtpHMF2+RE1MR5idS+UaTz73PIHeCere2Jbe/i6jUY8sW
+         Wzh18D0u/H28zg/F7OHyJdLdtASKm5PrDD3jMCvYvUXDo7HoWSr1xNWfYQ6b4IGkuVQc
+         8y0pPv7uISqZpx3hubWwIm1MuFkWajql5wPZk5lLV+y2v49crxkGzRmuuAfDuAIM6mQu
+         +Hcg==
+X-Forwarded-Encrypted: i=1; AL+hErG8PS87sFj6dtkvEgHkmrrrroPRF7ouDOGKR1yiby5zuYDxBViG+ezezkVFOrIo6yxhP0KYMyTgPRbqiMY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjaCwBx9Ro7nBrncD6JYrscLnjl7XCeZzfJGPVCKIaDt7M8apy
+	cDaepJ+mhVSANOfTW0lg+k4y6PsP71uLQels3a7dUB1hb7fBhcSzzSHZUEIHL59wn/E=
+X-Gm-Gg: AZFdTZczZVIgDZFxCpopEHZX4L41uKciVHoO8Pj00N0/j98SOcqag17wJ4peYLS3edK
+	G5HIu47oSzsaytsRXgU4SHBnE/o+oNkpJd82gLdhObWBLSLrWZSZHhkPYKX5fbzVRfeoMuqnDgM
+	16ku2qhn2VLGClk+XHFvT5XyDzpDX6a0FetwFJeJN9lGLIobvSZj9CFp2WGsLosA+Px4NKWxFiu
+	e7WeceaEn8y1uA+99RM5LjDTQUVPWhq7SiYYtAR/ngt6IGOAKg1mNFw6BMk90HFHRGsmt/gcHct
+	ypW1jsUTtpWQS8wn23Ve1X2pBqMZASJ83wdyk/M8ljJI7VxR70OwWkyvaTI5UldNi6jtP2EhvGu
+	B3lRo+V7lo1FzRMuv63hGOteWXNtf0RlLcsR++f2Jr7exvA0eBr/Cr0udUf48sS8/1/n0ChcC+f
+	vRbe6iPnVX5DEABz2KepQG2Z/TDkx18d9u3Mhpp03Aa5STSB8AbZ4MITduh9uCbYv9oF57jrWFd
+	uZVNB1bktCFQMjF35Eqr2fTegp2UlqrBpEr42wEbR3SvNQUI74Vix/AgapAEixg/SGs5wEdHxtW
+	OjmrFnUUv5Trt8hUuvZhapHtlGqkuzXp385F9YpgKbpoYeL/5h2qhmBg
+X-Received: by 2002:a05:600c:3110:b0:4bd:c0fe:61e4 with SMTP id 5b1f17b1804b1-4bdcf8c940cmr321719065e9.17.1798414132459;
+        Sun, 27 Dec 2026 15:28:52 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm679831845e9.7.2026.12.27.15.28.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 15:28:33 -0800 (PST)
-From: Qais Yousef <qyousef@layalina.io>
-To: Ingo Molnar <mingo@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Stultz <jstultz@google.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Tim Chen <tim.c.chen@linux.intel.com>,
-	"Chen, Yu C" <yu.c.chen@intel.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Qais Yousef <qyousef@layalina.io>
-Subject: [PATCH v4 11/11] sched/fair: Don't mess with util_avg post init
-Date: Mon, 28 Dec 2026 02:27:20 +0300
-Message-ID: <20261227232720.37002-12-qyousef@layalina.io>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261227232720.37002-1-qyousef@layalina.io>
-References: <20261227232720.37002-1-qyousef@layalina.io>
+        Sun, 27 Dec 2026 15:28:51 -0800 (PST)
+Date: Mon, 28 Dec 2026 00:28:48 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org, 
+	corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, 
+	broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org, brgl@kernel.org, 
+	vishal.l.verma@intel.com, dave.jiang@intel.com, alison.schofield@intel.com, 
+	iweiny@kernel.org, mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com, 
+	xuanzhuo@linux.alibaba.com, jgross@suse.com, sstabellini@kernel.org, 
+	oleksandr_tyshchenko@epam.com, baohua@kernel.org, xiaqinxin@huawei.com, 
+	m.szyprowski@samsung.com, robin.murphy@arm.com, driver-core@lists.linux.dev, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-spi@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, nvdimm@lists.linux.dev, kvm@vger.kernel.org, 
+	virtualization@lists.linux.dev, netdev@vger.kernel.org, xen-devel@lists.xenproject.org, 
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+Message-ID: <azGentFhSLAJfC2u@monoceros>
+References: <20261220231616.2142382-1-dakr@kernel.org>
+ <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,91 +107,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="j26xmhfaemxtynzb"
+Content-Disposition: inline
+In-Reply-To: <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org>
 
-The extrapolation logic for util_avg for newly forked tasks tries to
-crystal ball the task's demand. This has worked well when the system
-didn't have the means to help these tasks otherwise. But now we do have
-util_est that will rampup faster. And uclamp_min to ensure a good
-starting point if they really care.
 
-Since we really can't crystal ball the behavior, and giving the same
-starting value for all tasks is more consistent behavior for all forked
-tasks, and it helps to preserve system resources for tasks to compete to
-get them if they truly care, set the initial util_avg to be 0 when
-util_est feature is enabled.
+--j26xmhfaemxtynzb
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
+MIME-Version: 1.0
 
-This should not impact workloads that need best single threaded
-performance (like geekbench) given the previous improvements introduced
-to help with faster rampup to reach max perf point more coherently and
-consistently across systems.
+Hello Danilo,
 
-The logic can be forced back on using UTIL_EST_FORCE_POST_INIT
-sched_feat.
+On Sun, Dec 27, 2026 at 11:26:24PM +0100, Danilo Krummrich wrote:
+> On Mon Dec 21, 2026 at 12:15 AM CET, Danilo Krummrich wrote:
+> >   driver core: fix allow_driver_override in the workaround comment
+> >   docs: driver-model: document driver_override restrictions
+> >   nvdimm: ramdax: Allow untainted use of driver_override
+> >   gpio: aggregator: Allow untainted use of driver_override
+> >   bus: simple-pm-bus: Allow untainted use of driver_override
+> >   vdpa: Allow untainted use of driver_override
+> >   xen/pciback: Allow untainted use of driver_override
+> >   dma-mapping: benchmark: Allow untainted use of driver_override
+> >   driver core: Add device_driver_override_excludes()
+> >   spi: Fix driver matching for devices created via new_device
+>=20
+> I'd like to include this in a -fixes PR to Linus before -rc1, please let =
+me know
+> if there are any concerns.
 
-Signed-off-by: Qais Yousef <qyousef@layalina.io>
----
- kernel/sched/fair.c     | 19 +++++++++++++++++++
- kernel/sched/features.h |  9 +++++++++
- 2 files changed, 28 insertions(+)
+I didn't review the individual drivers in detail, but on a quick glance
+they all seem reasonable. I wonder how you found those.
 
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 6f69eeea6ac85..1ef6a621274b9 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -1307,6 +1307,19 @@ void init_entity_runnable_average(struct sched_entity *se)
- }
- 
- /*
-+ * When util_est is used, the tasks can rampup much faster by default. And with
-+ * the rampup_multiplier, tasks can ask for faster rampup after fork. And with
-+ * uclamp, they can ensure a min perf requirement. Given all these factors, we
-+ * keep util_avg at 0 as we can't crystal ball the task demand after fork.
-+ * Userspace have enough ways to ensure good perf for tasks after fork. Keeping
-+ * the util_avg to 0 is good way to ensure a uniform start for all tasks. And
-+ * it is good to preserve precious resources. Truly busy forked tasks can
-+ * compete for the resources without the need for initial 'cheat' to ramp them
-+ * up automagically.
-+ *
-+ * When util_est is not present, the extrapolation logic below will still
-+ * apply.
-+ *
-  * With new tasks being created, their initial util_avgs are extrapolated
-  * based on the cfs_rq's current util_avg:
-  *
-@@ -1356,6 +1369,12 @@ void post_init_entity_util_avg(struct task_struct *p)
- 		return;
- 	}
- 
-+	/*
-+	 * Tasks can rampup faster with util_est, so don't mess with util_avg.
-+	 */
-+	if (sched_feat(UTIL_EST) && !sched_feat(UTIL_EST_FORCE_POST_INIT))
-+		return;
-+
- 	if (cap > 0) {
- 		if (cfs_rq->avg.util_avg != 0) {
- 			sa->util_avg  = cfs_rq->avg.util_avg * se_weight(se);
-diff --git a/kernel/sched/features.h b/kernel/sched/features.h
-index 500ece3e341fe..a451c202f98f0 100644
---- a/kernel/sched/features.h
-+++ b/kernel/sched/features.h
-@@ -135,6 +135,15 @@ SCHED_FEAT(WA_BIAS, true)
-  */
- SCHED_FEAT(UTIL_EST, true)
- 
-+/*
-+ * Force extrapolating util_avg on fork.
-+ *
-+ * When util_est is enabled the extrapolation is not necessary since tasks can
-+ * rampup faster and can be controlled with a rampup multiplier to get better
-+ * responses making the need for the extrapolation moot. Switch this on to
-+ * force the extrapolation logic.
-+ */
-+SCHED_FEAT(UTIL_EST_FORCE_POST_INIT, false)
- SCHED_FEAT(LATENCY_WARN, false)
- 
- /*
--- 
-2.53.0
+Acked-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
 
+Thanks for cleaning up behind me
+Uwe
+
+--j26xmhfaemxtynzb
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsxnywACgkQj4D7WH0S
+/k4f1ggAoC9dnuiuePZB2XhwQBFNFsKm/FaQX7PZkLSunESW9i2PY9o4wKRg0CPS
+nv374b3YqjFUiUyfm2G6BGi+C7z7cYwBg+/LrEIE1LS4xPUx3zeXA1Xq81X54zr+
+nvcL4VWl4RickU9PF1RtCbPfKnNSElJBVw/PM2wYZ6rwQyoDhG0Lv27LtFbWDV3e
+kBe/80426VymlyLkYPY7VpCY1blBeDfUxAgPMk5eN9f6L/WCRBjR+wRVvsJraYeG
+ls2sS9Oic2BVgylzcuoTMYp5bItLKARYAN8+2ZTF9HnNTUyNTF7rYiqrB6bcSG6x
+8gq3PmT8eacfRWSbFDWRbMh9MK2g8w==
+=GZ3Q
+-----END PGP SIGNATURE-----
+
+--j26xmhfaemxtynzb--
