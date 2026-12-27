@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798410580;
-	b=2c2GdB27qzjP2PNT2zIfPo7GaDLMONIuvrTAPyPcAg3t4GbQtw1eODksJyXc2h6MMU+H
-	 q9Fb+I2RE/SNXBi4fCUE/ibwL/o/qrrAq0nptTNqgnw9YeW9WsTeuZM8kt6UYFDqoJi5c
-	 u3xE6jXsXElNwDQ2O16E2d0NwxUqVzFX/HGEdNCX1HKBTEEALjw2rQbX6DBHCK54HLIZq
-	 Hr27elAhu+96eAkXHGnYTGe+e5Ts39VJdZMAGDPPLyQJwVJ3RVseWwl0TkHzryVqn1BBP
-	 oV1hup/JFKI3JRxeBLcBD1YpEFSrxZ8rApL1Sb0B5Ko6r6PtlVNCWDHwD5YBBz/1JqA==
+	t=1798410703;
+	b=awwSpC4QKQeXM7bOhSSUF5MNi7F9Lo8CNkKjpKHpn/E00vuFZxfVY9b1c5wCJs21EDac
+	 74BiUZ6WK6cUd7aIn6JA5Ob/pUwh8GP5SNvI79LCUmTASxzjDFy+EGpo6VAZZ/Qa88XFd
+	 x3WsSLlGk/hf7WU0uMPOZbHvhum318GyCg67hSZJ1jC0ymKQTBOgVEnTVNm5Jtrzk9wZ1
+	 w3zfTUE1d5E7VQ5NKEbU/i6eLwLADhrOExmWkYAx+K853nGzAAPSCy1SRLvdRAS1STRFr
+	 6eXM463Zy8swxCDKiStptf6HjvwGhl/bTwchCv3qjAsifyMlFTpb2eQ6fYKyZAXyYGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798410580;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=l9EdguJG+lfdv0adaclqcbd9Hkt2q3yB3UETQph+JA4=;
-	b=ClxmGOukNdBgLXTQO5AuldiZZptoVXDlrMGpb1yS0YZWbC2zDs3PRGP8M1tX7dtF5V6n
-	 V2n+zFSadzDBukXgq1sCM7j+LageLOkBUnyKX9w4PrwLlzzhio0GTKt1PokmDHJozSnNJ
-	 g8e1704cp2/daer8Shk5GePzE/strvC+pugEn6agPQPXTUl8pzT1NK+zh+88gm1nKaUIJ
-	 wCqgGoThESP8Cg0p4Uywxn6IP4mnALpSz4+uMNCqx0cGQJs8vJ5B8nkRwfkgGpy4syDU8
-	 BJNI3COvixkytdDl9oO5uhpUagyLuinqix1/mJb/89+yJECr3Zw0aO/pbdmCF4Soqjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798410703;
+	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
+	 References:Date:MIME-Version:Content-Type;
+	bh=s5f69RMcpshUW67zdhmGu/OI6Qn3hy9qV05SAHqc9oQ=;
+	b=bRAJLFmvIO8ZFlS/qbYQ8ReRF9hhCZnjC1L6Pm4Jz8CbUrC9mtwyR3PAbAiyO3A2F12u
+	 Jv5RmEgGD6v3vJWMBFkrWL3CGXxG4oJpsPnrjvC4zDOuvg1mRjCpUpJP9+w4HwhyhS0u0
+	 1ULzW7OfyH2ubtUE2RzxFQ9zFjMJSIytMymjQdLqFJ2mDSNTmay7+PGSffIN7usoyznGk
+	 wtofmHvg53+qopQy0jsEDD25LF+oRs1NGLoHfCDDrRmwcsyI/td9uT9jQlUDQDKawVq3I
+	 WOj0eMzTFT+hG9/j5pPKhIHUo/U4AAl6/5f2pYlKn/ZhSEAxUduZvGovbLBGCJ+9Fmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmGYT6C3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8SZtwQT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC94606A32D;
-	Sun, 27 Dec 2026 22:29:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8730606A31F;
+	Sun, 27 Dec 2026 22:31:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmGYT6C3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4111B1F000D9;
-	Sun, 27 Dec 2026 22:29:38 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a8SZtwQT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F7F91F000DA;
+	Sun, 27 Dec 2026 22:31:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798410580;
-	bh=l9EdguJG+lfdv0adaclqcbd9Hkt2q3yB3UETQph+JA4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JmGYT6C3/NTwYvS9sqhphDclpsfu4OnYALw8de30T/CnFhB+tXJze4dQi7gMATDG1
-	 Qj6617VuFn5NmdFgiWTEOkwsgKuCZNMpJzc1TxZvW4lQkJoBRvqT9ITWyTUD7qhArf
-	 QFE1ZeshDUmYc9/y/U22oxi4V44JK5RCG9AtOvne1fTBrTyHocR6d+LSW7XLuLwPYt
-	 C3KLzVFlEP1T1mGTfHe37rCmqddEPDq1qI59pZSkEleqKaHNmmVPVOSYen40KCXJID
-	 bVxT2mzA7uW6ZapP2iNqIELuPwuXRCTk8nPsZ9ftNUiITvymD/g6Ybnd5XJndlBUoK
-	 kWvo4mwsbbyTw==
-Date: Sun, 27 Dec 2026 23:29:36 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
-Cc: viken.dadhaniya@oss.qualcomm.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, andersson@kernel.org, 
-	konradybcio@kernel.org, dmitry.baryshkov@oss.qualcomm.com, linmq006@gmail.com, 
-	zhengxingda@iscas.ac.cn, kees@kernel.org, agross@kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, krzysztof.kozlowski@oss.qualcomm.com, 
-	bartosz.golaszewski@oss.qualcomm.com, bjorn.andersson@oss.qualcomm.com, konrad.dybcio@oss.qualcomm.com, 
-	brgl@kernel.org
-Subject: Re: [PATCH v9 0/4] Enable multi-owner I2C support for QCOM GENI
- controllers
-Message-ID: <azGKBaMfDbQGerYI@zenone.zhora.eu>
-References: <20260813140047.1006478-1-mukesh.savaliya@oss.qualcomm.com>
+	s=k20260515; t=1798410703;
+	bh=s5f69RMcpshUW67zdhmGu/OI6Qn3hy9qV05SAHqc9oQ=;
+	h=To:Cc:Subject:From:In-Reply-To:References:Date;
+	b=a8SZtwQT844yNJS/jJm7XlmlDjcep1DjXbvg7K5eymQSArNqHC15dZLFva3WvNbwx
+	 DAwusxskCxoPJrgL2RvKSav2YCJcPkRwXD25v3hAJFM0CUspkjuFDfa2WMIu8pdYkF
+	 cBOoaDlLnB0antQ+9eqhD6KEAsbVirWyeR/XGx7euZ8gMxgw+aZ1k6pgp3gW1jm/aM
+	 X3v6CZXAKsuJu9ZQJ4yOo0fXZ2mROC12HXAwZGFg9WQyqLz+xckM9MtDAxHdjDo39l
+	 W+sJ0ILoMMxFFmVEJ48Iq4+MYNXkQCMmCG4mT/VB9NekDEZZl2oUYPZ0vlo6tyG2TM
+	 VttqQavnhXUEw==
+To: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+Cc: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,  "Martin
+ K. Petersen" <mkp@kernel.org>,  John Garry <john.garry@linux.dev>,  Jason
+ Yan <yanaijie@huawei.com>,  linux-scsi@vger.kernel.org,
+  stable@vger.kernel.org,  linux-kernel@vger.kernel.org,  Bin Yu
+ <byu@xidian.edu.cn>,  Shuo Qin <23159100078@stu.xidian.edu.cn>
+Subject: Re: [PATCH v4] scsi: libsas: Bound the host name copy in
+ manufacturer information
+From: "Martin K. Petersen" <mkp@kernel.org>
+In-Reply-To: <20261225023840.179926-1-26031212453@stu.xidian.edu.cn>
+Message-ID: <yq1fqvis6d3.fsf@mail.kernel.org>
+References: <20261225023840.179926-1-26031212453@stu.xidian.edu.cn>
+Date: Sun, 27 Dec 2026 17:31:42 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,24 +61,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260813140047.1006478-1-mukesh.savaliya@oss.qualcomm.com>
+Content-Type: text/plain
 
-Hi Mukesh,
 
-> Mukesh Kumar Savaliya (4):
->   dt-bindings: i2c: qcom,i2c-geni: Document multi-owner controller
->     support
->   dmaengine: qcom: gpi: Add lock/unlock TREs for multi-owner I2C
->     transfers
->   soc: qcom: geni-se: Keep pinctrl active for multi-owner controllers
->   i2c: qcom-geni: Support multi-owner controllers in GPI mode
+Xincheng,
 
-What happened to this series? I see that it has gone through
-several rounds of review. How are you planning to get it merged?
+> The SMP REPORT MANUFACTURER INFORMATION response copies eight bytes
+> from the SCSI host template name. If the name is shorter than the
+> vendor ID field, memcpy() can read past the end of the string, as
+> reported by KASAN.
 
-Also, some of Sashiko's comments look valid to me. Have you had a
-chance to look at them?
+Applied to 7.5/scsi-staging, thanks!
 
-Andi
+-- 
+Martin K. Petersen
