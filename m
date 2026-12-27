@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798399991;
-	b=u+QQmwJOpokf9uvMj8wk+KNzxdFnbRNJQSPVj9RMbSAbzKz0JwlykTygAlXd1NeR46kj
-	 98DtosWNdjtsq4JM1h2nEpjSC1UiG5GzvUTB8Ox1Xka5QvWcYRlqpsVHc0zJtOMsZBf7B
-	 OSLWqoiAmKJXcqXxqKOGxGAvb6Hw1zFMP1NB6bk6PcnFS1tXYDiRz7RV74OKMZWb2cJjJ
-	 j6H7QSHx9JdlW3dWKt1Da5USn0tyCQ9kwtYTrdaV67Ue8nJv6JfGEOgvYTguyBSazwx3f
-	 txpho0hgDOHKi6oxFnYt/OGqKt2ODKEyRmQfcJGV+wrup3a8CWEhffiZycLsMFgOo9A==
+	t=1798400038;
+	b=0rpy5EElhxnIcJ0lkvwrNdS86Zhd4M8y4/kKuKHU3KmOw/pPTQJxt+93WimFS8T9Ks0D
+	 fHG4UgGuqHVj5aljD0tVv/HqQwRMq62CrhkNrmIJMpgwudyym8r3BweTpi5mEYy0NL2IR
+	 Fy+f+j59603SWqCcleLJ/fo9CJGOAo357dPu56/ZVqt4HAQuSMnnGh9uyKNFmGLNKhhPL
+	 NkXTrR2eZ1w1gB7/WBbYEyMFpuVixjRroLSdQupt7Ef3hYl23tmjzQehGdh/+r2Ddk+4P
+	 89RXHHdT7Bj+rLlAlvC1/pOw3zr0gjN30DZ/jLatXz909bumfVr/BWw4Fn2szeHt18Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798399991;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=HUOmfzZ4WbUkTg7cuc1zU0c9IEmcvwDnhLbRaBptw0Y=;
-	b=f0K+t7rr5H7c/AURXCvTUzwjl9hdEa8p1L7Cb7x1LVuaEs6R5ZPk6DgiZl74kZaBh37T
-	 Xa74ffY0kf465ZpDWk/pq53Se7EU7jnkMmCVVf97efjSyJ2VYYvWjbZRitMhvuTZBEVRX
-	 qcdYpaMnHDQ5GAcgLrGVIcaB2RVWDoW/dbKbRftnyvtVa+Sa8brQBkCq36/uUNAfjrM3l
-	 KhXEIifDZ9CptFGleZVuLRnt/y7/ZscHDeATDgX8j7Cz5CpVczMzXj44iRSKBAhvlZb1h
-	 kT8KDQmpysgLRejX/OIe7Uj19YZR8sDYBMS/1CmJ9xFZF4NvW+1DthxlkMascKVxsEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798400038;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8c3b/rVoaKKnCPopD8U5Xm75BU874YC0u2CPQtxmckM=;
+	b=LtiaqHIa2Gq3PtxxADm33LHpiP2e3KkOPOWL6Rw5UtkFfUp1hAyQDfXshNmIKf5uIFWy
+	 lKnrNWFUOY6hwLpEN/oq3bjha+GxbT1BujDHrMkOvAqX3N1Rfo80OYz6gqlg+s4f4lXUR
+	 caWh9wjsjMymAkuBASNDavVEm9lu4YNVzuIdsHGWSbaNqBUUgH2/GXAGXD04l/VkdEzE8
+	 zoNPrGe9n68uxNdwu2ZgRKUbzP+zNFQYdY0CRsAZUg3mfhahkGc5mPs2zJ5VLXKkDtzt4
+	 PhWuEt2pkHWyCKWQe2O5rvkWA0/UnEgYDWFD/bLw0PzN36w2iwcl2IW3kFvQZo9rT3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=kJyfhDPB;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6ppMUnw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C8BE606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 19:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C8BE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A30C3606A320;
+	Sun, 27 Dec 2026 19:33:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=kJyfhDPB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=HUOmfzZ4WbUkTg7cuc1zU0c9IEmcvwDnhLbRaBptw0Y=;
-  b=kJyfhDPBa6+bZta2JjO72ycGyT2kZqoeNTPMCooqZN1I1JUZd8L8uC9X
-   esBuFgxTGtUZbiDDn1p41qRwWIFOoIj4hfncj8Z8ABlLUpCSk5xDTP7YC
-   cAnCTuE2v7bP5t+EfEsxSzpu1waWcldfyFrBGSimowjq+wspQwttIdD/+
-   0=;
-X-CSE-ConnectionGUID: mvYB+HI2RFq47a4p5o5Ksg==
-X-CSE-MsgGUID: jY6XTzTEQBe8fumqZt9IIg==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,130,1794870000"; 
-   d="scan'208";a="312030940"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 20:33:08 +0100
-Date: Sun, 27 Dec 2026 20:33:08 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Sascha Bischoff <Sascha.Bischoff@arm.com>
-cc: Jonathan Cameron <jonathan.cameron@huawei.com>, 
-    Marc Zyngier <maz@kernel.org>, linux-kernel@vger.kernel.org
-Subject: arch/arm64/kvm/vgic/vgic-v5.c:240:1-20: vgic_v5_set_ppi_dvi() asserts
- &irq->irq_lock is held but lacks __must_hold(&irq->irq_lock) or
- __must_hold_shared(&irq->irq_lock); check prototype (fwd)
-Message-ID: <3b69aad3-93d4-1e23-1d97-1635da123032@inria.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H6ppMUnw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC8861F000D9;
+	Sun, 27 Dec 2026 19:33:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798400038;
+	bh=8c3b/rVoaKKnCPopD8U5Xm75BU874YC0u2CPQtxmckM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=H6ppMUnw9mXQb1pM48ijqYIspQTS4ZYu86H1xfTyTfAfuPlzjg1ACQeIbpa7oX3Rt
+	 h8lLU21XEOc/YX7hI2KpyzRRqwlom53mevXN3vmIi2j7McrmoKV2F50V8SKphwiMt6
+	 D2DpyGIkw8sTFQQjI8eISViilthFEcNcTz6XbsXsqygObudQVdF28sKHjAZNpcTD5g
+	 tEi9iv9okM6d2TKQ6SVwS6VOTWRnHe5bGD0ijoYw2q/MkOdvD5edwW1GaPNS4xYZ9N
+	 S+hjADAWh3Hhj0K/0e6IY+Is9JpIfYWU5ws9aVIB5aQLYboCMesCI6UbLMQMGgGiZv
+	 D8cBb21qvb0yQ==
+Subject: Re: [PATCH net v2] net: mpls: keep transport offsets valid across
+ label changes
+From: netdev-bot+sashiko@kernel.org
+To: bestswngs@gmail.com
+Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, co+b3e1928dd33a1bd6@bugs.sh, xmei5@asu.edu,
+ stable@vger.kernel.org
+Date: Sun, 27 Dec 2026 19:33:57 +0000
+Message-ID: <179840003731.179043.10983153048550509504@kernel.org>
+In-Reply-To: <20261223191903.2113888-3-bestswngs@gmail.com>
+References: <20261223191903.2113888-3-bestswngs@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,71 +64,268 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 
-Using __must_held allows clang to check callsites.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-julia
+Critical: 0 · High: 2 · Medium: 2 · Low: 0
 
----------- Forwarded message ----------
-Date: Sun, 27 Dec 2026 20:19:02 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: arch/arm64/kvm/vgic/vgic-v5.c:240:1-20: vgic_v5_set_ppi_dvi() asserts
-    &irq->irq_lock is held but lacks __must_hold(&irq->irq_lock) or
-    __must_hold_shared(&irq->irq_lock); check prototype
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Sascha Bischoff <Sascha.Bischoff@arm.com>
-CC: Marc Zyngier <maz@kernel.org>
-CC: Jonathan Cameron <jonathan.cameron@huawei.com>
+- [High] The patch rejects encapsulated GSO skbs in skb_mpls_pop() and
+  mpls_forward() because "simultaneous tunnel and MPLS GSO is…
+- [High] The new skb->encapsulation && skb_is_gso(skb) check also matches
+  ordinary, non-tunnelled MPLS GSO skbs, so valid packets are dropped.
+- [Medium] The patch claims to "keep transport offsets valid", but
+  skb_mpls_push(), skb_mpls_pop() and mpls_forward() set a stale…
+- [Medium] The patch moves a stale transport_header up to network_header
+  without ensuring that a TCP header is linear there.
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: 9491c63b6cd7bdae97cd29c7c6bf400adbd3578f KVM: arm64: gic-v5: Enlighten arch timer for GICv5
-date:   9 months ago
-:::::: branch date: 3 days ago
-:::::: commit date: 9 months ago
-config: arm64-randconfig-r2111-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227201010.tWfpiVPp-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
+--
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 9491c63b6cd7 ("KVM: arm64: gic-v5: Enlighten arch timer for GICv5")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261227201010.tWfpiVPp-lkp@intel.com/
+net: mpls: keep transport offsets valid across label changes
 
-cocci warnings: (new ones prefixed by >>)
->> arch/arm64/kvm/vgic/vgic-v5.c:240:1-20: vgic_v5_set_ppi_dvi() asserts &irq->irq_lock is held but lacks __must_hold(&irq->irq_lock) or __must_hold_shared(&irq->irq_lock); check prototype
+This commit moves a transport_header that sits at or before the network
+header along with network_header in skb_mpls_push(), skb_mpls_pop() and
+mpls_forward(). It also refreshes mac_len in skb_mpls_pop() and rejects
+encapsulated GSO skbs in skb_mpls_pop() and mpls_forward().
 
-vim +240 arch/arm64/kvm/vgic/vgic-v5.c
+> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+> index 5562950060c80..82f861f064cb2 100644
+> --- a/net/core/skbuff.c
+> +++ b/net/core/skbuff.c
 
-4d591252bacb2d0 Sascha Bischoff 2026-03-19  231
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  232  /*
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  233   * Sets/clears the corresponding bit in the ICH_PPI_DVIR register.
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  234   */
-9491c63b6cd7bda Sascha Bischoff 2026-03-19  235  void vgic_v5_set_ppi_dvi(struct kvm_vcpu *vcpu, struct vgic_irq *irq, bool dvi)
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  236  {
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  237  	struct vgic_v5_cpu_if *cpu_if = &vcpu->arch.vgic_cpu.vgic_v5;
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  238  	u32 ppi;
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  239
-5a98d0e17e59210 Sascha Bischoff 2026-03-19 @240  	lockdep_assert_held(&irq->irq_lock);
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  241
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  242  	ppi = vgic_v5_get_hwirq_id(irq->intid);
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  243  	__assign_bit(ppi, cpu_if->vgic_ppi_dvir, dvi);
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  244  }
-5a98d0e17e59210 Sascha Bischoff 2026-03-19  245
+[ ... ]
 
-:::::: The code at line 240 was first introduced by commit
-:::::: 5a98d0e17e59210b400734f2359c4453aab3af21 KVM: arm64: gic-v5: Implement direct injection of PPIs
+> @@ -7162,6 +7167,10 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 next_proto, int mac_len,
+>  	if (unlikely(!eth_p_mpls(skb->protocol)))
+>  		return 0;
+>  
+> +	/* Networking stack does not allow simultaneous Tunnel and MPLS GSO. */
+> +	if (unlikely(skb->encapsulation && skb_is_gso(skb)))
+> +		return -EINVAL;
+> +
 
-:::::: TO: Sascha Bischoff <Sascha.Bischoff@arm.com>
-:::::: CC: Marc Zyngier <maz@kernel.org>
+[Severity: High]
+Can this check in skb_mpls_pop() also match plain MPLS GSO skbs that were
+never tunnelled, and drop valid packets?
+
+The GSO unwind helper sets the encapsulation bit unconditionally:
+
+include/net/gso.h:skb_gso_error_unwind() {
+	skb->protocol = protocol;
+	skb->encapsulation = 1;
+    ...
+}
+
+and mpls_gso_segment() calls it for a successful NULL return as well as for
+errors:
+
+net/mpls/mpls_gso.c:mpls_gso_segment() {
+    ...
+	segs = skb_mac_gso_segment(skb, mpls_features);
+	if (IS_ERR_OR_NULL(segs)) {
+		skb_gso_error_unwind(skb, mpls_protocol, mpls_hlen, mac_offset,
+				     mac_len);
+    ...
+}
+
+tcp_gso_segment() returns NULL when it only has to validate an SKB_GSO_DODGY
+skb that the device can otherwise handle. For a TCP GSO skb from tap or
+virtio_net that gets a label pushed and is sent out a veth or netkit device,
+the sequence looks like this:
+
+validate_xmit_skb()
+  __skb_gso_segment()
+    mpls_gso_segment()
+      tcp_gso_segment() returns NULL
+      skb_gso_error_unwind() sets skb->encapsulation = 1
+  the original skb is transmitted, still MPLS and still GSO
+
+peer device:
+  tcf_mpls_act()
+    skb_mpls_pop() returns -EINVAL
+  the action returns TC_ACT_SHOT
+
+Before this patch, skb_mpls_pop() accepted these skbs. The OVS pop_mpls()
+path reaches the same check, and mpls_forward() has the same condition.
+
+Would it be better to test the tunnel gso_type bits here, or to have
+skb_gso_error_unwind() restore the original encapsulation value?
+
+>  	err = skb_ensure_writable(skb, mac_len + MPLS_HLEN);
+>  	if (unlikely(err))
+>  		return err;
+> @@ -7173,6 +7182,10 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 next_proto, int mac_len,
+>  	__skb_pull(skb, MPLS_HLEN);
+>  	skb_reset_mac_header(skb);
+>  	skb_set_network_header(skb, mac_len);
+> +	if (skb_transport_header_was_set(skb) &&
+> +	    skb->transport_header <= skb->network_header)
+> +		skb->transport_header = skb->network_header;
+
+[Severity: Medium]
+The subject says this keeps transport offsets valid, but is the result a
+valid L4 offset?
+
+After this assignment in skb_mpls_pop(), transport_header points at the next
+label or at the IP header. The same assignment in skb_mpls_push() and
+mpls_forward() also leaves it on a label or an IP header.
+
+This stops the unsigned underflow, but for a non-encapsulated GSO skb with a
+stale transport_header, the two consumers named in the commit message still
+seem to compute wrong lengths.
+
+In net/core/gso.c, skb_gso_network_seglen() now counts zero bytes of L3
+header:
+
+	unsigned int hdr_len = skb_transport_header(skb) -
+			       skb_network_header(skb);
+
+	return hdr_len + skb_gso_transport_seglen(skb);
+
+so when mpls_forward() calls mpls_pkt_too_big() on a GSO skb larger than the
+mtu, the segment size is underestimated by the length of the IP header.
+
+In net/core/dev.c, qdisc_pkt_len_segs_init() only rejects a negative offset
+for TCP GSO:
+
+	if ((int)hdr_len < 0 ||
+	    !pskb_may_pull(skb, hdr_len + sizeof(struct tcphdr)))
+		return SKB_DROP_REASON_SKB_BAD_GSO;
+
+	th = (const struct tcphdr *)(skb->data + hdr_len);
+	tlen = __tcp_hdrlen(th);
+
+With transport_header on an IPv4 header, doff is taken from the first octet
+of the source address. A 10.x source gives a length of 0 and a drop, while a
+192.x source gives a 48 byte TCP header. skb_gso_transport_seglen() reads
+doff from the same place through tcp_hdrlen().
+
+Should the real L4 offset be recovered for these skbs, or could the commit
+message at least describe this limitation?
+
+> +	skb_reset_mac_len(skb);
+>  
+>  	if (ethernet && mac_len >= ETH_HLEN) {
+>  		struct ethhdr *hdr;
+> diff --git a/net/mpls/af_mpls.c b/net/mpls/af_mpls.c
+> index e2e5da8d757b8..7ea37016a3e11 100644
+> --- a/net/mpls/af_mpls.c
+> +++ b/net/mpls/af_mpls.c
+> @@ -400,6 +400,9 @@ static int mpls_forward(struct sk_buff *skb, struct net_device *dev,
+>  	if (skb->pkt_type != PACKET_HOST)
+>  		goto err;
+>  
+> +	if (unlikely(skb->encapsulation && skb_is_gso(skb)))
+> +		goto err;
+> +
+
+[Severity: High]
+Does mpls_xmit() in net/mpls/mpls_iptunnel.c need handling for encapsulated
+GSO skbs as well?
+
+It is the lwtunnel MPLS push path. It has no check for
+skb->encapsulation && skb_is_gso(skb), and it overwrites the inner metadata
+that the tunnel set up:
+
+net/mpls/mpls_iptunnel.c:mpls_xmit() {
+    ...
+	skb_set_inner_protocol(skb, skb->protocol);
+	skb_reset_inner_network_header(skb);
+
+	skb_push(skb, new_header_size);
+    ...
+}
+
+If the route to a VXLAN remote uses encap mpls, a TCP GSO skb gets there
+through:
+
+iptunnel_handle_offloads() sets skb->encapsulation = 1
+ip_finish_output2()
+  lwtunnel_xmit()
+    mpls_xmit()
+
+When the output device's mpls_features lack UDP tunnel GSO, as on veth,
+netkit or mlx5, software segmentation then runs:
+
+mpls_gso_segment()
+  inet_gso_segment()
+    skb_udp_tunnel_segment()
+      __skb_udp_tunnel_segment()
+
+That last function pulls to the inner mac header and does:
+
+	skb->mac_len = skb_inner_network_offset(skb);
+
+inner_network_header now refers to the outer IP header, so for VXLAN over
+IPv4 the offset is -36, which is stored in the u16 mac_len as 65500.
+skb_mac_gso_segment() then uses that as its pull depth, segmentation returns
+-EINVAL for skbs shorter than that, and validate_xmit_skb() drops the packet.
+
+mpls_xmit() isn't touched by this patch, but commit 48d2ab609b6b from the
+Fixes: tags is the one that added these assignments there. The commit message
+doesn't mention this path.
+
+The segmentation failure was only confirmed for UDP tunnels. ipip skbs, for
+example from ipip_tunnel_xmit(), don't use the overwritten fields in the same
+way and may still segment correctly, so a plain rejection in mpls_xmit()
+could regress them.
+
+Would segmenting before the label push be an option here?
+
+>  	if ((skb = skb_share_check(skb, GFP_ATOMIC)) == NULL)
+>  		goto err;
+>  
+> @@ -425,6 +428,9 @@ static int mpls_forward(struct sk_buff *skb, struct net_device *dev,
+>  	/* Pop the label */
+>  	skb_pull(skb, sizeof(*hdr));
+>  	skb_reset_network_header(skb);
+> +	if (skb_transport_header_was_set(skb) &&
+> +	    skb->transport_header <= skb->network_header)
+> +		skb->transport_header = skb->network_header;
+
+[Severity: Medium]
+Can moving transport_header forward here in mpls_forward() cause a read past
+the linear data?
+
+Only the 4 byte label has been pulled at this point. For a non-encapsulated
+TCP GSO skb with skb->len > mtu, the MTU check that follows reads doff at
+transport_header + 12 without a length check:
+
+mpls_pkt_too_big()
+  skb_gso_validate_network_len()
+    skb_gso_network_seglen()
+      skb_gso_transport_seglen()
+        thlen = tcp_hdrlen(skb);
+
+As an example, take a tap user sending an MPLS frame larger than a page with
+a virtio_net_hdr using gso_type TCPV4, NEEDS_CSUM, hdr_len 40 and
+csum_start 20. That guarantees 40 linear bytes, and the label stack starts at
+offset 14.
+
+If act_mpls pops three labels and mpls_forward() pops a fourth,
+network_header is at offset 30. skb_mpls_pop() only ensures
+mac_len + MPLS_HLEN bytes for each pop, so nothing extends the linear area
+along the way.
+
+Before the patch, transport_header stayed at offset 20 and doff was read at
+offset 32, inside the linear area. With the patch, transport_header becomes 30
+and doff is read at offset 42, in uninitialized skb head memory. The value
+then feeds the MTU decision.
+
+Should this path make sure the TCP header is linear, for example with
+pskb_may_pull(), before mpls_pkt_too_big() is called?
+
+>  
+>  	skb_orphan(skb);
+>  
+
+[ ... ]
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223191903.2113888-3-bestswngs%40gmail.com
