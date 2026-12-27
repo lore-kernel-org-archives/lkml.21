@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798385217;
-	b=M/MdfqcK1/bQESWiAp5e9NFZdIaev1hX0M6/F8PnCH/avIzsMFF9npwBci21CME6Gr4z
-	 nag5gJi9p+37EC4Noo6i702JgU6hCsVonam7/3XlbGg5NV0/7N2sX+hDE/fd4CEdQWJQu
-	 XuwcxrarNPvmjYOU3dnwhkWcaQa2eMZ0FfBd4xgp2eysJ+A/zpRkiyyN4M1mz8u3pgAv7
-	 SXMzjX3YsyAWTJ7iMhHu10cYd54VTkAWj1dd3G5AxdQnub2WxFQQ+oQFIeaS0pVdFKW1+
-	 n7bakXw01UYyglVgXj5SFa9oilaQLfVHzi+36e8iy/NvnL6joLi19aJUwp7MELZyvZA==
+	t=1798385534;
+	b=TTjtCm8Ma0N40cKx2fDuWgw0sPVn83Aget4XqUJZ36bJBI9IJTCViKGQIG8bDEI+vWs1
+	 VH7Sx/WMxhJdwnjP8yl9ZVlJL1h7DpLtbKxmZuY4Wj7KSCxYMVCspknwt6bHAP89tVH/E
+	 1AYlX57OekU/ZNYnBpQEJ5kLcQ5nM76m6D3DZ5ogj1h3f7Pq+oBxT2Xac4N/8liWuWzxq
+	 icXEFlDLs7IDvLGM0vmgtomF+zyvUMtyCXrdtDvl4p9K4C8Ga2nqNrrTtuPSxOoD+2dL0
+	 ML9NvaWp68TMau75/7soe9dhp5FrLnhkNIDOYHyZBoXTziwUZ++GR331cz5khmdsx5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798385217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798385534;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=tpjsnmSo/Scwo0wDFdOzZ6A1Gj1lo5wJp344L8K5af0=;
-	b=thuKT1MzZkMTNZsOmZjVopyACaGXNO4gPYwp4b0QBRrF7YytNIRjF4vYv5K083Pwe8gG
-	 NNgwtgJ+PnI6AY0RZPxLGCdPa/j9hydb7X5M5LH6KxjDmaJTlxLc40RXUw3XKt79fGdlm
-	 M1NoU97qoGFcHiE45Rb/cLamUKTM+BTkHfZfAEbQBzSQIDnbcwQU4e2cP4/TY8oFlwkrV
-	 rrFuWSdafashSGuvwg2fNudFCQAajeLRyRxSxUeAyDtadPuWpfAqBLzo2iJ6Eln3rBTSy
-	 HNMYpNBHxExcR9h3SCR9wb6U0GN/KeRCJQEAR5hBXwkYPTPhSzonMhmWxy2DHPCUihA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=waU+JKCxX4K6Ltgfp4pzbktvR0tBQBn9Mv3G4hrU3CE=;
+	b=nkKRJWzNR9yA6DEQWOp3fpYo8BJR+xhgBq+5Ya06ncFtR2MvwGwq5Bxoi69Eqw7Fekdc
+	 CPp+cruluQXwHY4UeRWPiBW/UQvgd0ejoXcHysYWbazd1uwxGuGoLjPqRxrgQgoHgOAOi
+	 Zrf8rNpGudxnvdYKKb2vVYytJmLWzp89XU5SnKzs4Vb1QVSoEzrrmH2h/yT88qYAcvVEy
+	 dvnbjL1hutWe9ioszoN4w9P177hUbZZgrMycR+cHU+1weQdmxfo1ai/Lpc+LHMAG/NB0i
+	 Dm11Azy3nkAtBeAH64rBvLcfvkmxp3XwWFTYbnqS7VFydEfReFegkHJY+OGmUlR3ElA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHsz8++P;
-	arc=none smtp.remote-ip=74.125.225.71
-Received: from mail-wr2-f7.google.com (mail-wr2-f7.google.com [74.125.225.71])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XU9cVxyT;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9661F606A336
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:26:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9661F606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13155606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:32:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13155606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHsz8++P
-Received: by mail-wr2-f7.google.com with SMTP id ffacd0b85a97d-4efa41fde77so879594f8f.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:26:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XU9cVxyT
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f7c08fa3bdso9933025ad.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:32:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798385215; x=1798990015; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tpjsnmSo/Scwo0wDFdOzZ6A1Gj1lo5wJp344L8K5af0=;
-        b=tHsz8++P3wMMCCk5PqZbkNVQVddJK6FE25hzGs1bg3xmjLBU0QeN+V1eG074LPeZVG
-         MgaLJVgJk1kj6jObMyDNqSyO/x0k2geCW/zc5GbED+2VcPpcC6S0IP102Z8Xsx5cVIoc
-         PQ5bVvZa9C7zL1MZMZaG9L0UHk3EeSO1Xviij6++wGD5JxA2mIVRYAc3aBA+jVbdLIPa
-         T40XocERTF5IUbX16AjRsBbYZUGm7j2MfS+ITTJYhxknFanuclKvbY1LyPgu5GZ3IM5z
-         7gLNy+v406JuiuWsp1mcSe92ohM/eGgDvTu/i7RwLD660hmAP9bgGwIWC3fmy5l9UWKd
-         H0vA==
+        d=gmail.com; s=20260707; t=1798385533; x=1798990333; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=waU+JKCxX4K6Ltgfp4pzbktvR0tBQBn9Mv3G4hrU3CE=;
+        b=XU9cVxyTvS/NNB23BYrlSkbslDXPjU2jTJgdlIdSrOMEgGp77V0V5s3b63D6zHsWEe
+         r6+N1PCIu+xYH2oCspx/eAqNeopIJ2nUURE3NORoRqXcD+vbfTueXDRY4tgvo16c9k5j
+         JyJ6hUdrnZrnek6XuYU8zE8cNTTPmXhtEA48dY+dsYvGPxsEpqQP1IyVwOZQc3I9BAd8
+         a+/1YfVJQRE6JsF5mzOJuZB7C36COiSg6LPqonRrT2H2BiXP/dUh7gejoLtSoGmeJAEO
+         TXT6m88k/REGGaSinSqg7OJpnAwrlRP4/idUurWO8r5latxfbTDX+rI8OviDuOAJ7EL6
+         8/bw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798385215; x=1798990015;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tpjsnmSo/Scwo0wDFdOzZ6A1Gj1lo5wJp344L8K5af0=;
-        b=N9zNbJ5cDzxSv9s7LwV6Wg7+ut/QBjLXUyPLxrBNrAdUsp8gVKQqgD8KzscBbZmBvY
-         XRfDiPUWKse+nvibja4BqTeZjMsZkz8rh/YQWAco8HGHceBJMoMEiJ5hLn+lUPeutBwJ
-         9UufSF5kNf3YWJDnnYmz8b6Jgh9RWBxkYsl6f0OqM1bVPz0KHucMmmHTP+txkGbO8QCC
-         U4HMCtagAlLZztWx9PxkxxqGOq3oihthh781PEpuTzcJwV9uxjO0JN6WFdNiBdcdQJP3
-         pAeujMyDurI9ghCjJpIpT8BYj2I/5rUc35EWaM4QupChBafkVSUrmJsPnprCp0BPo+js
-         eiEg==
-X-Forwarded-Encrypted: i=1; AL+hErGAHLfu5Uy5v9LJ7tD9XfBj9upuaPr740W4LMvyixnlxAmuCTd6gIIZqvBPrJXbBdC2HZNOkBMp38T59OI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgFK6egpPKNKDqyrjCGPjSL9NEb0HYXbh2nqDfr0UoTFZyd0CA
-	ctW+hvP1lHyhrqtlC+A4izSJLlEFbPf8tWhRXuMGWCwlI3MsctzHSg4F2HFYY+s6dEe04A==
-X-Gm-Gg: AZFdTZf+FrGFXkXgIp4O7iXi1/MG/bIXiIpYX9w5IwmmKDFKkS5K31uZNneqDvdducA
-	AJq9Zvh+oBXnPuIX/7Hn/TnpxXdjuAI5WNJKMV5IKCoW7rWVFKi2nReBP1eYcTByvUu09/x68Mi
-	GN02lp/AgXw1ztKwCTYKBGNriNCWmlmtZAVKyRrxHHkmXXLfLuwQT5HP/JePFwpOSmnXYpdd68B
-	bmSf7Krat/zENOc480ly/Y3HdlfXeY+2Xu3LE6uNt4rNmDwI35ATCeDyyJRctmGYgMYYodY3u1F
-	2MGByVHyJ01s0cwoIQ7Zs8fifngTtDfqY8rhNNDtQd5vHAdJZWb2wU3aQb9JwWZzfU7DGUxMRb+
-	cIi3POoxPpZVum1jc6k5+NCrpUI5YotOet8e8DbsuXaopUyjDWY0WahjkA6nwQICM7B9ap6COeS
-	eJhuE05RB+HJnFnHCGUVS9ZdJpPwHs/ZhNYAdGeiUZk4pGOffB0SL8A8oz55th9tUOcjw0ZJX+M
-	zzGFi5Hfs7+5I4hBOnUbvq8SeNUPtWx0t6RG27/Hd60gnsNNnd3Wel2v6G0PUVEYrMQ+MvUKmVs
-	3GQWKRiWcI2eO+biJldRWA7gFCwUjd4+h0hAnnLMTtelfkGeiqXgIhMNmNJudqz++2kVBU5eajZ
-	cIyXfI1lodbpCHzlw011z6rnwaZciQ9CzQA==
-X-Received: by 2002:a05:6000:4283:b0:4ed:35eb:5722 with SMTP id ffacd0b85a97d-4effb796fdamr26093322f8f.2.1798385214946;
-        Sun, 27 Dec 2026 07:26:54 -0800 (PST)
-Received: from lenovo-5-pro ([188.25.171.11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm34255060f8f.15.2026.12.27.07.26.54
+        d=1e100.net; s=20260707; t=1798385533; x=1798990333;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=waU+JKCxX4K6Ltgfp4pzbktvR0tBQBn9Mv3G4hrU3CE=;
+        b=OUz61UwQdLbF24P20b9ziwf7aBNpGD5NNXzIotzTuAOeZg9PqlQwjxnwyYbGtOkrR1
+         R9/dnO/VmGAy9vkqgFkZSjLY9YA5whi4Sdjuq8uDFFQQGPA4EoHRNWtfRZKgDWEmbSVV
+         z6bRk+KSbQ1viVna0OuMCA+/AQsCA12IFYUq+eG7FwL4k5df2QY+iEsNtcPqiRjWhj8W
+         MF72Zcsnc2It7s/lPBf5HMXTtGmV9O03Roqp/rkvvs9bSi2tcskdngo6TJNVIJXkbnHG
+         wZxu3VTyVLMV9Bk/5n02oAcn7vEnXkzh3r2YL6Vwwnt1G470dJ2EqkN2IZ1Twev48atP
+         Jz+w==
+X-Forwarded-Encrypted: i=1; AL+hErE65lprTdKovqoykq+fvQuMpeoy8hJBHy/UNF8JGvmjBFPbC25uPpEWG8I3RvU+t1gVS6pVwFN0eYHvQvc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRqeNKhjcJqO2aPMBnNZvdJjIarn/yrXGLTndg/Xt9a6k51lVN
+	CKv41+TVu6INccZmEOx1iXbyfBUv8uIItuJNa5MpbVjN6yU/6eY6B9Os
+X-Gm-Gg: AZFdTZdpByqF/964XgNz8yFUuRuV/N7f5WDsjViGiWRTO2BrhGRD92tsmcZpsJ66r9J
+	VLkTRrNvIP+bvQh6SdR9LL6DVgAEh7RJv4fGHxLevjcNEOC3z9TWWvU8f8tE3d88egiAQ49lCTI
+	blzSRA5zq/SY8mqR/zPs026m0SH1CAv/bW7XEXj51GSK4+EJLKfinuZyKoQkZk6G7YVXFhao/Pm
+	9wuKN4RjPCfnwJITK/0VUVn/XfQ7kdPxcgcU2uEasMSafVTz67yfePUTc/IQchWWTKf3pdBW0EE
+	l6pBsIeU4PvMSeiih5KBpUNSs5K9Z5L0tbhTsUPrCYrA/0r2TSpIIwXXRvEO95V/rOGlLvk48sp
+	kTpfKJgLuWhEZ7PSzL5/0xlTXtz2ZIsogJrkJCsggxbU32StVo78XEfoNX+v9LI6XOsZM3Jt3LU
+	Jk1mjuw4KcYUhyzMmIVoPYD9qaTxtRQveMJ2TJgrPfzbps/Vz/mSSGTdTEMJoaiyQkEQK3ar1xR
+	f3FROkyDhyYBNhEfX1Do2k4CM8IxXgb4ia2Z2X4FE+f/4WHw53G9Pl6XQDm/wKaGA6q/TMr4R5o
+	A7pm5DIedB/nNxDbIGJ6vQwMOQqk9wbOkGF6/YbjcAj8CQ==
+X-Received: by 2002:a17:903:1c3:b0:2f7:6b86:183f with SMTP id d9443c01a7336-2f77232bb48mr158640945ad.39.1798385533346;
+        Sun, 27 Dec 2026 07:32:13 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7779d1692sm108348875ad.24.2026.12.27.07.32.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 07:26:54 -0800 (PST)
-From: Alexander Grec <alex092lap@gmail.com>
-To: broonie@kernel.org,
-	zhangyi@everest-semi.com
-Cc: lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alexander Grec <alex092lap@gmail.com>
-Subject: [PATCH 3/3] ASoC: codecs: ES8389: write one register at a time
-Date: Sun, 27 Dec 2026 17:26:31 +0200
-Message-ID: <20261227152631.2812750-4-alex092lap@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261227152631.2812750-1-alex092lap@gmail.com>
-References: <20261227152631.2812750-1-alex092lap@gmail.com>
+        Sun, 27 Dec 2026 07:32:13 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: David Heidelberg <david@ixit.cz>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	oe-linux-nfc@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] nfc: hci: validate response length and pipe in nfc_hci_create_pipe()
+Date: Sun, 27 Dec 2026 22:32:05 +0700
+Message-Id: <20261227153205.854622-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,45 +103,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The maple tree register cache combines adjacent registers into one bulk
-write when it is synced. The ES8389 does not acknowledge a second data
-byte, so the sync on resume stops at the first such group and the
-component fails to resume:
+nfc_hci_create_pipe() casts the ADM_CREATE_PIPE response skb->data to
+struct hci_create_pipe_resp and reads resp->pipe without checking
+skb->len or validating the returned pipe identifier:
 
-  es8389 3-0010: ASoC error (-6): at snd_soc_component_resume()
+- If the response payload is shorter than sizeof(*resp) (5 bytes),
+  reading resp->pipe reads out of bounds.
+- If resp->pipe >= NFC_HCI_MAX_PIPES (128), a value above
+  NFC_HCI_INVALID_PIPE (0x80) bypasses the caller check in
+  nfc_hci_connect_gate() and writes out of bounds to hdev->pipes[pipe];
+  a value equal to NFC_HCI_INVALID_PIPE leaves *result as 0 so
+  nfc_hci_connect_gate() returns success without creating a pipe.
 
-An I2C trace shows the volume registers 0x26 to 0x29 sent in one message,
-which ends with -ENXIO, while all the single writes before it succeed.
+Validate skb->len < sizeof(*resp) and pipe >= NFC_HCI_MAX_PIPES,
+returning NFC_HCI_INVALID_PIPE with *result = -EPROTO on malformed
+responses.
 
-Tell regmap to split bulk writes.
+Found by code inspection; compile-tested with W=1 (not triggered at
+runtime).
 
-Found and fixed with an AI coding assistant (Claude). Tested on an
-Orange Pi 4 Pro (Allwinner A733) running a 7.4 kernel with out-of-tree
-board support, with suspend-to-idle: resume no longer reports an error.
-
-Fixes: 0319c26889f7 ("ASoC: codecs: add support for ES8389")
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01GpFr6nreDQmHMzB3E6iQA4
-Signed-off-by: Alexander Grec <alex092lap@gmail.com>
+Fixes: 118278f20aa8 ("NFC: hci: Add pipes table to reference them with a tuple {gate, host}")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- sound/soc/codecs/es8389.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/nfc/hci/command.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/sound/soc/codecs/es8389.c b/sound/soc/codecs/es8389.c
-index d5ade43bcaad..2dfcae57c73b 100644
---- a/sound/soc/codecs/es8389.c
-+++ b/sound/soc/codecs/es8389.c
-@@ -1135,6 +1135,9 @@ static const struct regmap_config es8389_regmap = {
- 	.reg_bits = 8,
- 	.val_bits = 8,
+diff --git a/net/nfc/hci/command.c b/net/nfc/hci/command.c
+index af6bacb3ba98..f784a00a16c1 100644
+--- a/net/nfc/hci/command.c
++++ b/net/nfc/hci/command.c
+@@ -225,10 +225,21 @@ static u8 nfc_hci_create_pipe(struct nfc_hci_dev *hdev, u8 dest_host,
+ 	if (*result < 0)
+ 		return NFC_HCI_INVALID_PIPE;
  
-+	/* No address auto-increment: a second data byte is not acknowledged. */
-+	.use_single_write = true,
++	if (skb->len < sizeof(*resp)) {
++		kfree_skb(skb);
++		*result = -EPROTO;
++		return NFC_HCI_INVALID_PIPE;
++	}
 +
- 	.max_register = ES8389_MAX_REGISTER,
+ 	resp = (struct hci_create_pipe_resp *)skb->data;
+ 	pipe = resp->pipe;
+ 	kfree_skb(skb);
  
- 	.volatile_reg = es8389_volatile_register,
++	if (pipe >= NFC_HCI_MAX_PIPES) {
++		*result = -EPROTO;
++		return NFC_HCI_INVALID_PIPE;
++	}
++
+ 	pr_debug("pipe created=%d\n", pipe);
+ 
+ 	return pipe;
 -- 
-2.56.1
+2.25.1
 
