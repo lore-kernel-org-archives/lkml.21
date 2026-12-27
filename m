@@ -1,62 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798408037;
-	b=2mITf3tWLawRLu6LefmhBcHhyh+GiPMXxk9nJEhLfvL7/x6+6clcGnhfDKdzryfF36qT
-	 uEQhfJbtUcO8kwcMH/1OfnUOvy+MAtvtoitk0RgQ3O0ikuuE4rAUT40HjTn/G2f6uLiNM
-	 j4O7ALa9aTQo4CSvXEz+k4rt0h0zJWqdxxHvk343ugVdxeKAPf6m2vl/Dkv4GablaF0Wr
-	 YaZFHDWN+IOx0T+TzI8P2Tg9YyIkYRgMfbv3gM5sMurVZV8lKVFTDVrzwNjwvdUgRDimc
-	 6mTcLsZum9DwUcMaTJ1dP+L91lwKXlzbY2EsCFlJGQMQxqBjOcGbtPMhHkLpicmrnWA==
+	t=1798408626;
+	b=s0u+/CS8eroNL12iuriENH6XY3Gx07zqHTpLFoAJGahEBfSv8KCQL8oz/Wdoy/Fc00wZ
+	 qscOhXariRkkUpvCbVuJSCwNhU48NK0A5RzLcsuoAHVwiVCZ3ZmQbtCBDlJDRVvpi1mH4
+	 KFM4N5KFtsfKmO5/9KTxgbuwyQ8FWLzgQiWex6HbCnjUR8D52l4eVvgA4e8ETCS11JBQd
+	 jPiZNtJdYi9ceSgrkDrrV2m3hVadiNJ65jBTHRZGbTmGG+/n/uvdFpkIJwcEhTI0aKij9
+	 0OZ/6BqJuiZXQo/umSGZqWTolVDAFULUUKkMOU85fvNeNHucEuMkvYal61AwoWkOWLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798408037;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=vKbf+pxCyACkidPwRRAORYjwsAlGZPTpqO+97ci8RqI=;
-	b=OWzrPXBBwIrSY59i+eTSNUo7NW5396DDeWHGwOUqbCfrscuWxQbFfsmogx58neTbMidY
-	 6r1rL0rSC8faMegHqbP1n9sCmmEnNoYwYivZMm+2yOe7no8KSgiiBTNwlcyuOzE/8dVF5
-	 sjUqeOnjHf0v6ddES4nzMbcWUuGFb7q8cG1lIx9fFKFPm2tpoL1AZIW9fL20IMRJjfEpy
-	 0IYnoOttFtKV+hGqh/XqxNlEeTZ2PTE0+dqdaazavL34Hu8F8Ir3Q86QASKvEvuVXLFJL
-	 WxInwFAhXj9KxxbioPfWhP6WnTJ8aYoWXkiDChWIbAvzU61N4EMEkvi58vUOXWDjlfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798408626;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=riCovrsRvVOycs/jHicHt7r4DTHh0OIFgokhcG2eLN8=;
+	b=XkHJAPxwydWQgzn504q3oo8VHQ8cBDUTuyRdNLQQd62ZkQTK2DzrUJwfFeKczq5L4+SX
+	 eHL7LdMpTbAD6ZsGwOoGKVgGQBZopLVGiMjYMw/MkFh9jbUGKLVI0RZiFyBC424ACWiVY
+	 NoT2shREkDfC1IsEXzx7skb3YRi9W5W5dHHEdfi/Oq9s/9bgjHjt91PLnKBGOGI0BlsS6
+	 HRo2W6ls5l6r+wtyFmyxXg2aQ86WtvFZys/329Zt3ySI03W9Mv/XNH/cT5v4PO2hh7Bmf
+	 pOxUbYF25xfw0hY765ukvU2njfwwsTY4VLFhYngvPyb4pUsavhHv5sqiOxwCFZsIdBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ljones.dev;
-	spf=pass smtp.mailfrom=ljones.dev;
-	dkim=pass header.d=ljones.dev header.i=@ljones.dev header.a=rsa-sha256 header.s=sig1 header.b=zPRcpz84;
-	arc=none smtp.remote-ip=57.103.89.216
-Received: from outbound.ci.icloud.com (ci-2005i-snip4-5.eps.apple.com [57.103.89.216])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=B6v4bSEN;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E8D7606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 21:47:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E8D7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ljones.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ljones.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55FB4606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 21:57:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55FB4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ljones.dev header.i=@ljones.dev header.a=rsa-sha256 header.s=sig1 header.b=zPRcpz84
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-3 (Postfix) with ESMTPS id 909051800166;
-	Sun, 27 Dec 2026 21:47:13 +0000 (UTC)
-X-ICL-RepId: 01a2b978-d4cd-79a2-bafd-b2d0f58995e7
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ljones.dev; s=sig1; t=1798408035; x=1829944035; bh=vKbf+pxCyACkidPwRRAORYjwsAlGZPTpqO+97ci8RqI=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=zPRcpz84KB1IC+Usgr2SbUIVqnKGjS3K8KEMmFbuAwZV0eWnV8GaxKDb87Vsi+eXzyKD+teWQBR50Qlfw95cC4PcmQFUPgSXfTC4GOdWPB9Si85LWHWMpFxtCQLJ+XI3KdN4/7ShP3qRBRDwhi4eM2aFwneLuhtIBe938Ik+CBqzfgPJCST752h/AeOOh01eTw4mOcYMN7TpsDL91oRUSCm8rp59ohXgnzFyTGnZLon3hSUGhpIUelrPpo2uOqgWDcJAzpbcu5g/ohjmb5vtw+SdglpXT+dDhtRF97r8q4FzqogaJImqMdJUhRgVajF52+3S62DEzvwfbTp13P3pnQ==
-mail-alias-created-date: 1566896761000
-Received: from localhost.localdomain (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-60-percent-3 (Postfix) with ESMTPSA id A07DC18000E0;
-	Sun, 27 Dec 2026 21:47:10 +0000 (UTC)
-From: luke@ljones.dev
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: corentin.chary@gmail.com,
-	denis.benato@linux.dev,
-	yaseen@ghoul.dev,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	"Luke D. Jones" <luke@ljones.dev>
-Subject: [PATCH] MAINTAINERS: Remove myself from ASUS notebook drivers
-Date: Mon, 28 Dec 2026 10:46:56 +1300
-Message-ID: <20261227214655.72641-2-luke@ljones.dev>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=B6v4bSEN
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso6222923c88.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:57:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1798408624; x=1799013424; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=riCovrsRvVOycs/jHicHt7r4DTHh0OIFgokhcG2eLN8=;
+        b=B6v4bSENUiR+62YYOlU953Jvcf9n9ushV3yHA39gH9X11Tl2GyRmJHS/QNsm5XCkQp
+         Cvq1iyjXvnB4maWpyQDMftHPua0gzPjnut+EM9e15ZdtnPJgWeqDIpuQaBfYGp4HYxiL
+         DtolxsqhAmgGSakHxPMPTPx6fkBChWkhPL9KBwfIQbFSuJA9TivB+Mi5regFuAyBG+tO
+         /f46NSNEt1rVdLarzgP2tcQ0zrC51oVRthKmJ3/ouo0Ri+jSqijJw8yX1gTszwQaLOgc
+         Arcm+1VbcZApiI4Cp4Kw3RMAWamsisGVW+JBzFHIvQFX8PCmclkQ3NA0inmgnB9Bqdud
+         yTpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798408624; x=1799013424;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=riCovrsRvVOycs/jHicHt7r4DTHh0OIFgokhcG2eLN8=;
+        b=fnI4MX9acXFr5lBQ+m2plu/g0HCALgOzjh+jEWFsPOKyMfta+RPZgA7huKT+bWmDlU
+         mROQbbk/UFAlt6wPqpNN4hxiiyA9chzyhPZHboRh7OjngsJyNt+Q+tOdBx34T6WPiKRq
+         TQrIbtN0NZ45KAJC/2stPWsLTuAVf+TgGtCJWBcuPepD8WPHlWymUZDrYtzOIqED0YOC
+         wqd1TUNJFgZItsqFMbQ5Ky9OKAtVMN655Nye/1OUaHgZn8HdAhMFLQ+af2Dk/cfvbqwp
+         MJOPDtbf3stqzMEYZhhwljzgtGPPh1fu0M3NkoE95OcqDUI+n90yJ+7ywRaceIYglPoz
+         iUjQ==
+X-Forwarded-Encrypted: i=1; AL+hErEJE3lpjtkyG7kjagQfcqpBtQb767LIwEQJw/gD7Iyzy52fnCrPXnszat4YTHrEnVQ0Q/pvC1PVgc68GII=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1LWUISxfo9EEkZt+IWmMe0OqTjPpcwU/zE6FFk+l8slxK+Taw
+	ePLUz1uyjEiADt4f4mUnzzveELS3Mdk7EQoy5sEdOma3A3LLX9Gw63hl2/VdSe1lgmA=
+X-Gm-Gg: AZFdTZeqTM1vbMJ3i46Ull7NVj2xcc7NxH0kxdVI0QBvXEmoETuAaUv9jaAWeULWdQS
+	O1sP1p/x52J+v4KmVPszCIn0E3ZsNbddl7/+4j111H/Iab8INw3seSwv40o9fTx18B+0a5ztlDC
+	icPudLPN50QMaqGKzBdFGNlFertTKmYl/tTK6A9iE9fAxBfSdseztDwUcSzGc0YXHjpenoYhtSQ
+	U3cLaQyjjSoO6Cg+Wf4SyKhpkwA2ErU65wYQylQMHGBElAx9Wx585Pz+jHq/hWHhfSLBGEiJ0lz
+	e0UjXS2M2kRBiKtxIL9Z11knHXHs0OPg+G+kTUEw/JJeWX9JIXf5p1QUNsQs7VK3Ip629AzsHJC
+	lESVmjf2INr7cs1LZ3LW2aMyp+CoiyAGpsmfg9Q7zVRlKE3RpNefUoUgVtLh8OKv/sHir5uWFGW
+	KwjihNwVLlce8DTK81Bmg2mbUG5OYFGsvjYL74Yc23HlpEqLV1zeX4ihmuFZKv2OaLN2586b91+
+	crU1O9K8U84VQA4UtFcOkBWRdDY4xiIvtullZuAbiLvA5T3VlRV1ahELMUvL+19mW53WVelHH+N
+	pLplyroaCZmK2F735tYRIRPd0HpysbKDurjK6TtUJkP1fBMz7YjHEmwQImHqEVFZL6tk2LPt4dD
+	4ZF8i7KdE/tVThn6D5Bik0LhVBjGO7XtPc8BGmVv0yFknZ9UyZjm02iVeVrgZ/rzgtHRk5GRz
+X-Received: by 2002:a05:701a:6949:20b0:1b7:5dfe:be32 with SMTP id a92af1059eb24-1c9b76faceamr17306961c88.9.1798408623920;
+        Sun, 27 Dec 2026 13:57:03 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm75266659c88.15.2026.12.27.13.57.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Dec 2026 13:57:03 -0800 (PST)
+Message-ID: <2a513ec1-3130-4180-b39b-13451d327b1f@kernel.dk>
+Date: Sun, 27 Dec 2026 14:57:02 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,65 +93,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: 6KQxD_LHkyQeh_oZFDYZIYcWDoRCPJDb
-X-Proofpoint-GUID: 6KQxD_LHkyQeh_oZFDYZIYcWDoRCPJDb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA4NiBTYWx0ZWRfX1LaxMLeXlEjA
- KEGFrm9BaiygNxcIIe1y/kFhnpw/E2vJ2L/3IwS/yJM9G4wd/zD43p5OgYbXD6vfu29L3jrn0xa
- uAPjQ0XrVzYZKF+SjAlEkC4Kc1GWc3A=
-X-Authority-Info-Out: v=2.4 cv=WdqZ+EhX c=1 sm=1 tr=0 ts=6b318762
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=kibvr5HLtuNvmma_iept:22 a=EmTZQha9bAnfYDchpHGQ:22 a=pGLkceISAAAA:8
- a=VwQbUJbxAAAA:8 a=GR4XkFwWI2QjcPidWfcA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA4NiBTYWx0ZWRfX62HPAZD2wE8A
- o9VKBdXge8VOhpnU7XGicd3bKocpiGJxkGVVmHlqhldla2fBHRwF6N51WIPEdjaxnYVN1G2/mr6
- QlA/G2lMNrwZfTdHDuVtaMisol2PCTP3YxPBqqnM6LW+P03lBuQu3DFqPcaqRItgbWYE1BGVcEH
- a0Z0XmFKlftXxRDzwomf+xom5Ye4J69DX1qnjMJb4Zjj+1JE78guVUJwbNRAMA8eV+7zkU0pmIg
- sP/UOLz9DFiSxSv7VQ+r7SmvyS4NiUALkjXamL9GPeQ7vdL6Cph6jCvzhdiB/n+vWbVFa28IaFV
- vp7ieM1DyPk3/olrCD6l5TjnJxQ71OsT1sKj2YGlscUqkjAEV2OdPibkIrxbVA=
-X-JNJ: AAAAAAAByOFaBGDGahp6kvhRjWQwbfOWbQNMQR9Jvg2xDEqOOoG7VFNax/gkUQ1AOGfok1
- mJdR9i7uJkEClX2v3qM2l0EL/dz4mbuaema4Eca6PVL0LTeMF0fxeNrwDOfED6RqWWc5oO
- /dosZ+xHy6gERDmBrytAX0A0aoGDuF4fhn27x/pAAHoR1WhcT2w8MLLBfnI+sRvSGfg+Gp
- 9Fzpeq20X1nukt1NmSvd0wRitUXVeguHWI5mccvLgDbICD6fQG4CQaWa9FaGPyDEtHUTmW
- 1Vbf1CbVvEIwJFDY6HAdD7rrW3QGqcS7bwROK/Tuk0fhRyx91HtRTPxpXC5LM0pk7fLtaf
- SGwuZ/oH25K74Nc6hOlSem1bQBIK7F4u2wf/ncM4ueOA840de8WNYEtFrXaXJoHUpOc5lE
- Lfzo5ySd0REHAZYwOoiRI8ZAQlApkhmtPBMOdcCi1U+qb+KzsKGq4m2oKQvRQO8YT3BTSH
- Qblh6qjzg7rT5FEMGgkrwmWQR2XlD+4HCNm3k0DxI8IFAGFeYAAmp2cacYR0D/D8TIzlVw
- H1N74DlrvlQ31e7y47IRCgNiQijAnx8/2gipCrs278Tq8ZrofYFa60hE3p5wIkZv//muvy
- YBRmWqy0XNF2vAmjTIpoY8OH3FEUtsK+Ubq/CaRx2xazvExFCS31YHDFW7AH6N1F/BK9Tf
- G6KkzOzGczzzPwbTz1geIaQNIFqRKQJXTCfnAh/VUrPxUPLxyc2r+vSCYEC5pe26JGXzMR
- HSyZCKSsHxfnYpn/OWiK+AAtSId9QBpMpjdKtf0FD4YwouWIZGTVK5rSLApwllphVCOh3x
- SCUxgb7iHOADHQsj3aXi2IIqoSr+9w1A2sNC3L8vXpDatpio+2mZpz+FS5cU55XyLEtjBf
- zQ3s6+lYr5ktfd6sVOttVR+BFF0IeVB1ZAgpkAA70ZvSVIosFm+7f5v6dS/XBKwTQ+LrP0
- JSgM4KZ6oXzkf7QqDdFmb5i3Dm+aPk9GvgHkjSsBPJq6lsihfdzcbSUXg6UxMQ40Kkat/B
- MT5OVTBmWrJRZ/tU1szVY0ttcsfeBcBOFVQC3iM6y0QKJbMBotYMJhTv+krKG+GMCrd90F
- ckaCIo2nCiL+4YGVGmJIn3TmM7M4C2fLKA5BldfzPG/BdXa7DOsY9b6owB8STrVRt7nQmA
- aoPr+sYkwh2Zom/Ak4glKPwYFXb/Ug8OWEQTjmUaWmUP+LgmPyX5qatV3MyG+W2UMpxyX7
- vHV1KAQH+S29gGTu4PtRrn5N6WGAqWg=
+User-Agent: Mozilla Thunderbird
+Subject: Re: io_uring: read of a signalfd ends with -EAGAIN after 127
+ unrelated signals
+To: dominik.a.frisch@icloud.com
+Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <DABBEF41-0309-4039-97B3-C1A935949ECB@icloud.com>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <DABBEF41-0309-4039-97B3-C1A935949ECB@icloud.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: "Luke D. Jones" <luke@ljones.dev>
+On 12/27/26 11:39 AM, dominik.a.frisch@icloud.com wrote:
+> Hi,
+> 
+> An IORING_OP_READ of a nonblocking signalfd normally waits, through poll,
+> until a wanted signal arrives. It gives up with -EAGAIN if enough unwanted
+> signals arrive first. In the attached program, 127 blocked signals outside
+> the signalfd's mask end the read. With a blocking signalfd the same loop
+> passes 1000 signals and the read then returns the wanted one.
+> 
+> As far as I can tell from the source:
+> 
+> - signalfd_notify() wakes sighand->signalfd_wqh for every signal, without a
+>   key that says which one.
+> - io_uring checks the file, finds no event, and as the poll is one-shot,
+>   issues the read again. Each round uses up one of the APOLL_MAX_RETRY
+>   attempts in io_req_alloc_apoll().
+> - After the last one, io_arm_apoll() returns IO_APOLL_ABORTED, and for a
+>   nonblocking file the -EAGAIN becomes the result.
+> 
+> The comment on APOLL_MAX_RETRY says that the condition should rarely trigger
+> even once. Here an ordinary stream of other signals triggers it.
+> 
+> Is -EAGAIN meant to be a possible result, so that callers must submit the
+> read again? Or should a wakeup after which vfs_poll() reports no event not
+> count as an attempt? I have no patch, because I do not know which other
+> files rely on the limit.
+> 
+> I found this with Claude Code, an AI coding tool, which also wrote the
+> test program and drafted this mail.
 
-I have not worked on these drivers for a long time and have handed
-the role over. Remove my entry.
+Why don't you have it take a stab at writing a kernel patch too, and
+verify that it works? It's doing everything else already seemingly. With
+that, then this is actually helpful.
 
-Signed-off-by: Luke D. Jones <luke@ljones.dev>
----
- MAINTAINERS | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index f5e41ccacbdb..0153f367af3f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4261,7 +4261,6 @@ F:	drivers/hwmon/asus-ec-sensors.c
- 
- ASUS NOTEBOOKS AND EEEPC ACPI/WMI EXTRAS DRIVERS
- M:	Corentin Chary <corentin.chary@gmail.com>
--M:	Luke D. Jones <luke@ljones.dev>
- M:	Denis Benato <denis.benato@linux.dev>
- M:	Ahmed Yaseen <yaseen@ghoul.dev>
- L:	platform-driver-x86@vger.kernel.org
 -- 
-2.54.0 (Apple Git-157)
-
+Jens Axboe
