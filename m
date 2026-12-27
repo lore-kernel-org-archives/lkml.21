@@ -1,107 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798383566;
-	b=Cwv6+7qYJvyXLUJmKN4lqed3zqo3gQvXAvXrZEbTKd8CQc+wre2xk/pJCJzMCAlwhO3d
-	 cDmkZDFchDFMstenKnD8TPb26gmIsZ6Y/D21Z1osp0aJSsik24kDECaW67BTszwOLZcAf
-	 VttKMYYtOPI4NMmG6WZeGs3IKiXml/cF/uhJ1lfCOB8r4yNvBwtao1RV/mL81xTxcDyRo
-	 ZPEHIhsdL1/eVTW1B9YIgr1jdvtKfdm68qr0JKKEClqtcl8I4Dlt7cvT2N8Ayitt4Sgxf
-	 fuMUTViJWrFa7Es31jeCfzf6mbGlvQSyYmbqnEmQETsRaBAr0GbT8VEpL6nn9GBZ+yw==
+	t=1798383721;
+	b=b6zWOMFsxns+TAU79kzC1ZgekfYcNjzKVzTG8jBTB/kYqdV57xI7CDdx7uD7R6QHD3W1
+	 x2hHtkK/ueYr5H8rnN+DY4K1KE/ltQfrseTjAjfv0F9uGIfDPIUnlWioGq7AhjeYFQJEO
+	 C7bI8Ht0OswNGxeIIhqy+RTtL85XqcAuXnTc7N1+ZIr0sZKTQUdPMNvbhAxO1EYo6lGoN
+	 W4R/2X79Xu3qDnyw2LKgmyvuF1yDa84tlcDxOBY4lsmJwRdzFjKq5RlS4mEJZTILtAwag
+	 QV4QC0FsTYqQm88IA/uEOKINlO7v7h7hdORBJpvF0isX2mR7qI0aPk29LeAULC/BQhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798383566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798383721;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iRUjRWwZ2g2vj+r4DfFfYmlgYj5Mb0AQir3nKTevObk=;
-	b=RXuRV5b/RMmBRiCjVv1AuYzQB1jOrMU5t3QiUFbDIhKlpjxAlcGc/lR7ETKBqnjrl7YK
-	 iD6eosiBwe0zviwB5Iq3yv57y7K+TtXMCA97s1PijNgtN0NsXK0YYaBWf261VRHCQFGSK
-	 dt4wcGVKjeRHxmeFfrJE3liOKo6KCKxBLK/MvQypRoZ68H4lAW3xgcwrhC6mkCuSgdrDT
-	 D/B2Crb6JoxhFlmWuHXvwnqaN6vR1TqyIW6c6gCWEgCY/R/P875X+DDvTfG3dx/3GhREA
-	 bGKUVti37WsiKBAXy2DgyFfkTNn+XJsz6CNdre8828Ru/bNXQU3cfnWdIcXCdV24tPg==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=q1frwHHh36Oxzhhc1ocsCV9ct4RAAuGYUKWJPzg7PjI=;
+	b=rYQfXRdb7yNFjVmxpDr5iSRCXpQ2AVmKeP9qPwFVDmWWslQSsbFieNvFxVQhxOg2qG8U
+	 2n/QJIQ81tnfQAvbMVEbG6V3umtVxiFCapMNbpwidOaQLfJxRHMcLc7CsGk/jv+6PMUsh
+	 ZObhNuj+Dw7Mu2UvZRy0F1u5SvhCBCbZG3616vMn5E9rklVbAuRfWiZ3CNLDcdc09axjT
+	 u88TVVW2+lQSw4VXBeDDygyjpicrFtAQhNTm9PW0Ld3Fhs2neidbd8umy6Q3TG6UshPit
+	 kWVRFH1wqCaUNZirX5E/Ru5BHLuvEZiLDXDcLyRuSDbOhK+3UvA5T58vSFx6/B3oIAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dd24bka7;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=obHvL0Cp;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C088C606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 14:59:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C088C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C43606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:02:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1C43606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dd24bka7
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f776e574d7so42526815ad.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:59:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=obHvL0Cp
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f76f7542edso32690305ad.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:02:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798383565; x=1798988365; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iRUjRWwZ2g2vj+r4DfFfYmlgYj5Mb0AQir3nKTevObk=;
-        b=dd24bka7q1ctkT2dZL8lgcr7L4T8e4SL1A1bXJcvktTJr1EQNeFliApnnn+/EcEJlw
-         1LFgO1IkjqBEwnnewc+GpesQVzqPtVMHn3W3IqpZinJiYHVJeCe6HD9QkxvqWuh1kZC1
-         HmzzzDanW1LEWwQ0DliiD8ssEbSIz71RCWaCqgPIkbqG2JHf9GKT3H3hUDnlcKmgDjH4
-         r+K2T/qgFXWjeXORcoJDoKiQFFjwqaz3BRBa2aKA4JmJU7oRGnwyduwCqxY0v3HAejWG
-         /+hUzu46285EQLwEThLYzpaxbYKzJWGpF2l4x0oAwQJmIlS0TriX05Pfd0RoLmwm5vOp
-         um/g==
+        d=gmail.com; s=20260707; t=1798383720; x=1798988520; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=q1frwHHh36Oxzhhc1ocsCV9ct4RAAuGYUKWJPzg7PjI=;
+        b=obHvL0CpXaDwcJjUNO36pLss45iMeXoVMF9fmRm+QFlFS6QSTm5qDwiRQctwmuQkYn
+         cIbz1PexaTU/P9RBakIg60bDqTpk/+Az0PO1BOPXY8PXBXwNNMXpo9FiGc8+PNHHjGkC
+         oh7FCJKjLprUkbq5AVlbY6nrtQvCqHLw7DGL97qvc4+3mImjK01ZwQLNqwNC9zIuCzSR
+         uj5TLtFNrpxkJsq6rt2MwfQp60L/nu3ZnK3dW+DQOrWz9K0o7m6qWTD0Gay6BhTuL5hb
+         7SwvsnOg1VEx0bYsCFPOEU9iPQ2NlWekBREFrKzTqtkweIbANscFfc/F0I1TTej1DO3k
+         wBMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798383565; x=1798988365;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iRUjRWwZ2g2vj+r4DfFfYmlgYj5Mb0AQir3nKTevObk=;
-        b=HM40yjCt62ywXKQGVTvP16MmJHHeb2pWH4GY4ZbtyAkfn95wKCF9NTOuv6CpERQPl4
-         gfLyNbVgqxMNWQI9LouftP+cR6Waqs4dAA5qJ38cNBA468qh0jq5ytL97Z5r8wA6njR8
-         FP9sukhVk0R5dku9/lFgYWBcst34S8Vf8Yu2+p5QYue3EhdklxmpsUf7obeBR5+GR8gt
-         0mU3DhdSLCKLqjA+NAV3rxzbpDR4AGTfCYNhQ4gl8G1szrQivyM9fheXkV4WgvJfHL2T
-         vHeZ0A1dDzf/xrJTn18D5GeyghKyArEPpZty5TzAh/JgdceCrNTa0DxwfYAm5IgI1YRA
-         OBag==
-X-Forwarded-Encrypted: i=1; AL+hErFLtjvfPTGOflbi2ffBN/eeOlXZQ0m+Qf0/u3DbZUwD/GHnwVFUD8IKr9ahEuWqv3KTek9MOifNKfjc0cc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFeSoxHHrWcv7FSTEMDmiTq0PX4LXusJZUONYfjhMI7NBS3tb7A
-	hw0aR1a+2aQaiUe8kPdqANE6bl/NG3oOKV+Kc/S1wOx/D2Y1+7y9h9P/SFXM1ibTlnY=
-X-Gm-Gg: AZFdTZcZV7Gd/h41e3598z0CMlizgoJp/4O7EB5x6CCcWs2GcpICGCrHoU6Lk5QIdEF
-	IS8t/jaxjATRT5itmD2CPZs76zvC7Px/BWEFBb9rgpv8vhHG/GHgO0QM2RF5MmVm9lL66ioEGDT
-	7pc/QWSmphwS4enEhfnG/X/EOhZj+NBiZBh3B+hhgRCoJMLHjib/a5ntQX8YQNNOwk6gpKeDTpD
-	v28jieu7PEHk2QYWY41TvwC3urWf/mqLzhgFcIF6MjXl9Z/IQM2EfyhDhqxDifaWmw+CRahsk/V
-	o5NRuPGHsp6y8KJs8VjDht/ybc8BuRTPLGZIw5T12Mt6eTxp+G11ZDdnoHFK17SRFNpAp6WXTeL
-	N7PUSZnHQHqHogbsby5nRgs57flR1D7W3OO09bF0siqnk+eDSXU79CNfmvjgdiwEDD3OJ74C0Co
-	yPP7j3n72HvxHqUShvxspOMrDf3DwF/BZ0p4UjBV3vHuobR5cXlBqo5qFdJ7+DfKVZ1vqlTzOSW
-	KKTM9/9yFlaQn0AxK7VhXGOLIo4uhzOLFBbOSimEZnvhI+x8Hb5c74ood4PLv0v0zUgFuYOgmid
-	N3i0WKhF2dLIk2uIKecw3kNrXxFP2tqs4Lj/4S3Dkga+7r4IsY4rJJdaK/Si2y4T1PLLYozb4gQ
-	om8T2H8JNVxCA1CzcsAcNgvAs9DDCuKf2JSXKmxBTGKUcQx0PrR57UZvDZZSnqU4aPT/scgVmqe
-	6qnQWMsyL9uGdBozYvwI0EgNschBWf
-X-Received: by 2002:a17:90a:ae15:b0:3b9:b9e6:9915 with SMTP id 98e67ed59e1d1-3bbbb7d5402mr10632777a91.54.1798383564978;
-        Sun, 27 Dec 2026 06:59:24 -0800 (PST)
-Received: from manbing-B360-AORUS-GAMING-3-WIFI.dynamic.kbronet.com.tw (180-177-201-98.dynamic.kbronet.com.tw. [180.177.201.98])
-        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm20700924a91.6.2026.12.27.06.59.22
+        d=1e100.net; s=20260707; t=1798383720; x=1798988520;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=q1frwHHh36Oxzhhc1ocsCV9ct4RAAuGYUKWJPzg7PjI=;
+        b=Em9R0A7SApZqYSvAfUVGbEnBV3QLLA6K72C4Bt7OAhK6Mk/jbOVeX6+cp/JLfVzpXY
+         zMKQ825UanPT9qnW7XFoDophP5Honeiukzhce9+ISVUhbG93T0QC5H8T61aZFcV/Eumd
+         o1tjoAJ8tEG5hf2QZKUr85Tzn2uVxsOHisCmLgsxyNUIsNU5jdM2jhtUHHclfcJ7dxLR
+         74MUCr+1oFJJdpz+HRo4Sgv5qGngaOlVti1FVmf5Nk2v0dO6ODtl6HTKteEtxmNjum/h
+         zKyWb0iUp4QU5UmkmLG0kSNZwl+DWxdNS0VtTT/PE4St+Izxl8SL86oFt+9NN7jYdWy/
+         1K9Q==
+X-Forwarded-Encrypted: i=1; AL+hErGAdQMkAQgHek5E/KOKUC0989wcFiwfNc77QSE3O1YY6v+r9Vtg3ghb//rtX3PDWEePC3tJVoeUPphU5zU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJXB/wIcfwhGCXOvHCsGtvx6Aqkjoka9uzANudYmq5XRZJU4+C
+	QwWG8mknFh/9+eMoYhR/ESrwD+JMBAORpw0uCZ6KI2ITVQonw2BbOPhm
+X-Gm-Gg: AZFdTZd8+/7uEe4XLKifDNDeYeOFw3nTffjbO7Jwgb5Um+xIorncNduOxtf2J3DR1W+
+	hLV2otpO5xxHgmO4n6lzIeu9N4KRn09l9Oi/p5OcUQYk/CPc0UFVEUU1GMf2SNmXoEKEQHSupB2
+	KKOoLvkbdwjioLfA0X/oVlP1B2pHLI0WtBJytCVqkXw6lgaeL0fGV1fFoRYx4elyofGAfi21sdq
+	rKRfF7xDSfipVHCpM1XGtUqzDSPBMLkmT00RZerlSV8NZbj24c0El27OdSviXYPkI7rFz7cLU95
+	vXi0dXDs8B5Ezjm3CP0NHObbZBDdTnPWl96sVuDvK98QtBS3yr/Ivk2eizM+4nVBpUX/mLpwspr
+	uf28H0zK7RASHvpjoFc35Tb8YHMMCiF27MNJAYXk/z6QWzSgeb2ybsGiHgRSSOhizrOHxZ5uEUD
+	TcMN5gELaXhUpBbEZX9cwv/CnKGgXVHpm2tTzVaT4eLJ0XD15xGKyfwAqDiWg9OOtg4xR252tCk
+	Ya08LZHFJIv5z2h7d8s5yDZAyjkJLTjEkKFDQbDSjBtaioClC5CrO9zDQX6ygU1ePgiZiuAHqzC
+	yBPv5enBNBoqrdiwlqv6ub8m5CY2mm+E9Ca2Z809rPXaJQ==
+X-Received: by 2002:a17:903:19e5:b0:2f7:273a:1420 with SMTP id d9443c01a7336-2f772382427mr158774975ad.51.1798383720112;
+        Sun, 27 Dec 2026 07:02:00 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad179sm164838415ad.67.2026.12.27.07.01.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 06:59:24 -0800 (PST)
-From: Eren Chou <manbing3@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Jay Vosburgh <jv@jvosburgh.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Stanislav Fomichev <sdf.kernel@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	Eren Chou <manbing3@gmail.com>
-Subject: [PATCH net v4 2/2] bonding: annotate data-races around dev->flags
-Date: Sun, 27 Dec 2026 22:58:11 +0800
-Message-ID: <20261227145811.1464203-3-manbing3@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261227145811.1464203-1-manbing3@gmail.com>
-References: <20261227145811.1464203-1-manbing3@gmail.com>
+        Sun, 27 Dec 2026 07:01:59 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Shuai Xue <xueshuai@linux.alibaba.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Hongbo Yao <yaohongbo@linux.alibaba.com>,
+	Neng Chen <nengchen@linux.alibaba.com>,
+	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] perf: alibaba_uncore_drw: Fix shared IRQ use-after-free on error and remove
+Date: Sun, 27 Dec 2026 22:01:51 +0700
+Message-Id: <20261227150151.783506-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,82 +102,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-netif_is_bond_master() and netif_is_bond_slave() can be called without
-RTNL. For example, the RoCE GID code calls them from a workqueue under
-rcu_read_lock() only. The bonding driver updates dev->flags under RTNL
-with plain read-modify-writes, which can race with these readers.
+__ali_drw_pmu_init_irq() allocates a reference-counted struct
+ali_drw_pmu_irq shared across PMU instances, but registers the shared
+interrupt with devm_request_irq() tied to the first platform device and
+never calls free_irq() before kfree(irq):
 
-bond_master_upper_dev_link() is a likely case:
-netdev_master_upper_dev_link() emits NETDEV_CHANGEUPPER, which queues
-the RoCE work, and IFF_SLAVE is set right after that.
+- If irq_set_affinity_hint() or cpuhp_state_add_instance_nocalls() fails,
+  the error path jumps to out_free and frees irq while the shared IRQ
+  handler is still registered (and leaves the affinity hint set on cpuhp
+  failure).
+- On device removal, ali_drw_pmu_uninit_irq() calls kfree(irq) before
+  devres releases the IRQ, leaving ali_drw_pmu_isr() with a dangling
+  dev_id pointer. If multiple PMUs share the same IRQ, unbinding the
+  first device also frees the IRQ while remaining PMUs still rely on it,
+  and list_del_rcu() is not followed by synchronize_rcu() before the
+  PMU is torn down.
+- irq->irq_num is assigned after cpuhp_state_add_instance_nocalls(),
+  exposing a zero irq_num if ali_drw_pmu_offline_cpu() runs concurrently,
+  and ali_drw_pmu_uninit_irq() clears the affinity hint before removing
+  the cpuhp instance.
 
-Use WRITE_ONCE() for these updates. In bond_setup_by_slave(), merge the
-two updates into a single store.
+Switch to explicit request_irq()/free_irq() tied to irq->refcount using
+the static driver name, initialize irq->irq_num before requesting the
+IRQ, unwind the affinity hint and IRQ on init error paths, remove the
+cpuhp instance before clearing the affinity hint and freeing the IRQ on
+teardown, and call synchronize_rcu() after list_del_rcu() when other
+PMUs still hold a reference.
 
-bond_setup() is left alone, because it runs before the device is
-registered.
-
-This does not change bond_ether_setup() calling ether_setup(), which
-resets dev->flags before IFF_MASTER is restored. A lockless reader can
-still see that intermediate value.
-
-Found by code review, not by a KCSAN report.
-
-Fixes: 238fdf48f2b5 ("IB/core: Add RoCE table bonding support")
-Signed-off-by: Eren Chou <manbing3@gmail.com>
+Fixes: cf7b61073e45 ("drivers/perf: add DDR Sub-System Driveway PMU driver for Yitian 710 SoC")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
+ drivers/perf/alibaba_uncore_drw_pmu.c | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-Notes:
-    Compile-tested only.
-    
-      v4:
-       - new patch
-
- drivers/net/bonding/bond_main.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 649741a9d8b3..0004df1965e3 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -1576,8 +1576,9 @@ static void bond_setup_by_slave(struct net_device *bond_dev,
- 		slave_dev->addr_len);
- 
- 	if (slave_dev->flags & IFF_POINTOPOINT) {
--		bond_dev->flags &= ~(IFF_BROADCAST | IFF_MULTICAST);
--		bond_dev->flags |= (IFF_POINTOPOINT | IFF_NOARP);
-+		WRITE_ONCE(bond_dev->flags,
-+			   (bond_dev->flags & ~(IFF_BROADCAST | IFF_MULTICAST)) |
-+			   IFF_POINTOPOINT | IFF_NOARP);
- 	}
- 	if (was_up)
- 		dev_open(bond_dev, NULL);
-@@ -1719,14 +1720,14 @@ static int bond_master_upper_dev_link(struct bonding *bond, struct slave *slave,
- 	if (err)
- 		return err;
- 
--	slave->dev->flags |= IFF_SLAVE;
-+	WRITE_ONCE(slave->dev->flags, slave->dev->flags | IFF_SLAVE);
- 	return 0;
+diff --git a/drivers/perf/alibaba_uncore_drw_pmu.c b/drivers/perf/alibaba_uncore_drw_pmu.c
+index fc934bccf4a6..0a41646c928e 100644
+--- a/drivers/perf/alibaba_uncore_drw_pmu.c
++++ b/drivers/perf/alibaba_uncore_drw_pmu.c
+@@ -419,8 +419,7 @@ static irqreturn_t ali_drw_pmu_isr(int irq_num, void *data)
+ 	return ret;
  }
  
- static void bond_upper_dev_unlink(struct bonding *bond, struct slave *slave)
+-static struct ali_drw_pmu_irq *__ali_drw_pmu_init_irq(struct platform_device
+-						      *pdev, int irq_num)
++static struct ali_drw_pmu_irq *__ali_drw_pmu_init_irq(int irq_num)
  {
- 	netdev_upper_dev_unlink(slave->dev, bond->dev);
--	slave->dev->flags &= ~IFF_SLAVE;
-+	WRITE_ONCE(slave->dev->flags, slave->dev->flags & ~IFF_SLAVE);
- }
+ 	int ret;
+ 	struct ali_drw_pmu_irq *irq;
+@@ -439,6 +438,7 @@ static struct ali_drw_pmu_irq *__ali_drw_pmu_init_irq(struct platform_device
  
- static void slave_kobj_release(struct kobject *kobj)
-@@ -1862,7 +1863,7 @@ static void bond_ether_setup(struct net_device *bond_dev)
- 	unsigned int flags = bond_dev->flags & (IFF_SLAVE | IFF_UP);
+ 	/* Pick one CPU to be the preferred one to use */
+ 	irq->cpu = smp_processor_id();
++	irq->irq_num = irq_num;
+ 	refcount_set(&irq->refcount, 1);
  
- 	ether_setup(bond_dev);
--	bond_dev->flags |= IFF_MASTER | flags;
-+	WRITE_ONCE(bond_dev->flags, bond_dev->flags | IFF_MASTER | flags);
- 	bond_dev->priv_flags &= ~IFF_TX_SKB_SHARING;
+ 	/*
+@@ -447,25 +447,28 @@ static struct ali_drw_pmu_irq *__ali_drw_pmu_init_irq(struct platform_device
+ 	 * successfully, add IRQF_SHARED flag. Howerer, PMU interrupt should not
+ 	 * share with other component.
+ 	 */
+-	ret = devm_request_irq(&pdev->dev, irq_num, ali_drw_pmu_isr,
+-			       IRQF_SHARED, dev_name(&pdev->dev), irq);
++	ret = request_irq(irq_num, ali_drw_pmu_isr, IRQF_SHARED,
++			  ALI_DRW_DRVNAME, irq);
+ 	if (ret < 0)
+ 		goto out_free;
+ 
+ 	ret = irq_set_affinity_hint(irq_num, cpumask_of(irq->cpu));
+ 	if (ret)
+-		goto out_free;
++		goto out_free_irq;
+ 
+ 	ret = cpuhp_state_add_instance_nocalls(ali_drw_cpuhp_state_num,
+ 					     &irq->node);
+ 	if (ret)
+-		goto out_free;
++		goto out_clear_affinity;
+ 
+-	irq->irq_num = irq_num;
+ 	list_add(&irq->irqs_node, &ali_drw_pmu_irqs);
+ 
+ 	return irq;
+ 
++out_clear_affinity:
++	WARN_ON(irq_set_affinity_hint(irq_num, NULL));
++out_free_irq:
++	free_irq(irq_num, irq);
+ out_free:
+ 	kfree(irq);
+ 	return ERR_PTR(ret);
+@@ -483,7 +486,7 @@ static int ali_drw_pmu_init_irq(struct ali_drw_pmu *drw_pmu,
+ 		return irq_num;
+ 
+ 	mutex_lock(&ali_drw_pmu_irqs_lock);
+-	irq = __ali_drw_pmu_init_irq(pdev, irq_num);
++	irq = __ali_drw_pmu_init_irq(irq_num);
+ 	mutex_unlock(&ali_drw_pmu_irqs_lock);
+ 
+ 	if (IS_ERR(irq))
+@@ -507,15 +510,17 @@ static void ali_drw_pmu_uninit_irq(struct ali_drw_pmu *drw_pmu)
+ 
+ 	if (!refcount_dec_and_test(&irq->refcount)) {
+ 		mutex_unlock(&ali_drw_pmu_irqs_lock);
++		synchronize_rcu();
+ 		return;
+ 	}
+ 
+ 	list_del(&irq->irqs_node);
+ 	mutex_unlock(&ali_drw_pmu_irqs_lock);
+ 
+-	WARN_ON(irq_set_affinity_hint(irq->irq_num, NULL));
+ 	cpuhp_state_remove_instance_nocalls(ali_drw_cpuhp_state_num,
+ 					    &irq->node);
++	WARN_ON(irq_set_affinity_hint(irq->irq_num, NULL));
++	free_irq(irq->irq_num, irq);
+ 	kfree(irq);
  }
  
 -- 
-2.43.0
+2.25.1
 
