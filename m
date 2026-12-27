@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798385212;
-	b=M8CyxDa+iKXVuFCnUXG4Fa9GHYqpfquMzfn6XI5y5PzOsREMl+t+0fwPfpVF9LxRhF70
-	 8Myh2EEB+n+OA3LjQ5SI4caojJ18bFiSIudNM8ML7/EVllGOHQFae2NJymUXwBOaAhNrB
-	 riOqnqrbUbyQwgOmpW1Ll915cbsS/7bYtBMtOXXZT58m1vIXAyo0J1k4eaB8WYcZC1tnA
-	 8mG7bo9dK6QBgRYoj8RJ8jOh+WtBpF8fiw6zsqytK6sQ6Q5uTiGKOE9a7/Hte1gEylcl+
-	 5421n9kNBRemGP2e94L6Sl+FOQzfSpNuGHxe33U8ZOysSEc7u2PRPuDazq1vyc07XXA==
+	t=1798385214;
+	b=cYAQ7PS1dvkFlRlsSwx1oK/YTRnluwOhQnRgdsC+MSb8VNs1mJfqRwNI7M7NsrNJ3K+K
+	 M9XvCSXmq5sb1ZHqOUGUgDoXCowkr31bWmZYdd2qRXP2IX+uRGg/qJcwXZX+BRnERzxL6
+	 CLBJhxqX7ACx+IQJFRYewAGpeehZo07+Ei6l3aEZp+Cyu99tQLtkYJUjKTW5Q/HPNLL26
+	 XKOm2fISBYB/sM0gUurLs3Ol2WJW32ZoWMGvay5l8LU/lVMY16Yjv7v3VbcG5MG72dNrr
+	 wj//u8dFDTwgQjcr88rf5tmoy8tOVclSOIrRJ/ACd2Q9irvJc5rZW7Ai8SXaZR8UlGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798385212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798385214;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=y/OlJKEjwKhACGiVYuHs/cj3OaD5KA8S4chy/cA0y/Q=;
-	b=TqlusoRW7ACfwHi0kN+jUk2VAX+UR+orQvCOoo6jnFGNb57WCMm+oBoJ+N+Ch7aHDW/p
-	 2xjVME0J+1BpH6lDqvT0/B4mBPPdnqebgcPeznpUIh96S1G4Xx9Fyrz+c65lVL2gPwlgb
-	 cOawJIl/K5apGkTjhusJjMMksXFwA4UvV9pl5vr8JR8mOAano6Nu9Pe7NaCfvF1tjBxrx
-	 c3MCbbDseuBDhXU3uiNN/w2IYXJpzHWoMJfHWTmqXAny2PJEiXsoK9RtvGcB8MRcGnSDu
-	 VyQOEe3TKvX1UDyjk+4QsIV5ndSUQUB42h5Tbk+zy1xOIOWihj3If/BS4pmX/KZ1+tQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=67De+nMAMScVTCSVSZY3I5G1ISlvyoIBd1tqXtj+nug=;
+	b=jhzdxEaMdilUk5WDH1pR+oaaT3dy9ooXDzFhqO1fM+aN5E8bixSN1ulcYQ2EPQW6UwjX
+	 eqvGYmL94pCO3UDy6lJMLwLey/ZukQ0oBLFJI8ShV0Q38ForwyUiEv+wp0X5OV/3iqtzw
+	 UyFLJ74/HSRzKjM6BL0DdRI7Cd5nBcixeORMqfJupko83p8BWE/tJB74FGgoH6U+2UySj
+	 mJS6SUrRDQBqoI1h9X7usgboPcOi7ZHpyjbeyOTsNTq1u2ic49hhnYL+EicH0zU3R37qg
+	 RdqTPIBDosij2icSL7lywzlA8hbmB8ZgMlQhtPXZIzpgGPG7FyFNbdpickFb40QSSww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WW00a2t/";
-	arc=none smtp.remote-ip=74.125.225.135
-Received: from mail-wm2-f7.google.com (mail-wm2-f7.google.com [74.125.225.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JIuRpmYz;
+	arc=none smtp.remote-ip=74.125.225.75
+Received: from mail-wr2-f11.google.com (mail-wr2-f11.google.com [74.125.225.75])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31056606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:26:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31056606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B98606A32D
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 15:26:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B98606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WW00a2t/
-Received: by mail-wm2-f7.google.com with SMTP id 5b1f17b1804b1-4bd91959a4fso16392175e9.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:26:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JIuRpmYz
+Received: by mail-wr2-f11.google.com with SMTP id ffacd0b85a97d-4ef63edadd5so2086915f8f.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 07:26:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798385210; x=1798990010; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y/OlJKEjwKhACGiVYuHs/cj3OaD5KA8S4chy/cA0y/Q=;
-        b=WW00a2t/ewhgvLPDmDw04zylfeKI39YgJpnB54EK65KBevx4hk24B/GnEDkD4BgT98
-         DTryUO1F9Och/I9a8u7t93XmISYigbUTNW/c1YyFD8iPNXdkGuFP0LEqw/xKTCvB3sZm
-         pkGfalEty0JdxdU6EcfTcyWLFwEh5qbMJavJ0mCPD/MQSBst+beUIThnj2iuXVKCMFr/
-         IpflZZQ5x7seGmU5KYggoz4CN8S8bW5o1lbQj6krezrLKxX5VDUKHWSQkn3hxqYsDQ+d
-         t788q8XIXjr+S2sZ9Lp10926tihCrumm+cm/wFkqI8EceTTHV/iJLKUtYTsS7VD8dVdE
-         mA0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798385210; x=1798990010;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798385212; x=1798990012; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=y/OlJKEjwKhACGiVYuHs/cj3OaD5KA8S4chy/cA0y/Q=;
-        b=q7H48IBCbPYFTtiQUvBPw/v8M3/oC8BUE0vFMIWo4tHihnoaW5wBon6ZiWaDF4eN+5
-         Jt/JdeIc0Rog60TYidfKpbI9pp7MSF6aJyJszZsVDXEqeV6F/zDYKF97dhRI5MbQQ8dA
-         qiWNG1oqtj2qvmG6kwf2JG3JtrCAwj35ZnYvaCgqpuX6E/0CuZCCxXc3+PW88LG3rZLu
-         DQtFW7ZjZnWrOY7O+53J70fezxzmMj4QKyycbLsseDCvTjitz1WLraOGXNixuwwHY1Kw
-         G45Oz+lkZUeOL0OPsH+/zRv7y7VcrmSyzIfepoTZ6GC0sVdbd1WnMkdPY51lutwWrYyY
-         9BUg==
-X-Forwarded-Encrypted: i=1; AL+hErGG+vmiK98MdLONOdjUvoXal0vC88q+W72GEEMHyy6WFLg30cS+Kqd2Qir1dIBxOHH2CZGrOsuqMzaW2zs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLWtChbYJrxfsYBYwz3Lg+erV2ad/y5vLuzeIvLvhBiLpr0F4z
-	HrHOg05ZdSmX5zCDN8FLudmxT8AtqqLGo6NKIPQlbyZTnCXMS5mTZnRo
-X-Gm-Gg: AZFdTZeZkNuFh1Gu4mL/AKCY0PUB6XAwSu19tRW4P0MD1bLv05/8jqqM461CK7Rv12a
-	MyDJraPHnxVK6Fuv9Lp3llk7jjjAnH1bqINT2E9k+K7/741d2VmTyC4ZgcL8goDTJ95Pwuu0jLo
-	Ftc4yjS7/ZGHs3ImapRXvUSjZPkFuZ/CV5y26yWR/jHk2Pb9r+Nvymmz0+TMOOGSGKosl9kZbLW
-	phP/Q6q0HXqa1FSJogna9gdmPvSmzIfEyKtG+4QnSAIjVPGQ0rbLOrr80yksFiFtIJ+SDK56ROE
-	BnlJRX0MFhMnPu8+b4oW5NCq3F6/N4rEymb4w4D3+Jud3ZBOpk5eAOKE2Vl0C0q3vha+ImwzEAb
-	r1vcIkT8yJ6x8uaET2MHSGgA5wXa+tz8NppdQvopIekF+N9/ppemlyWGrpYZE1exte+K1d6jhxN
-	ntVkrR6AGp7EXWur8mbrAqgmtFqGR8OPiyhquvvqj5FWQK4KgKnJRHU8TaV6B5BM+mO10NAJqa1
-	n5xGRZFS9oee2PPpBPR9kxGZQn72EQbD16ZEBJPgFAc47FvZSKFLtFScMESrW8bLutwsyuNLSsn
-	PpaU6x45DOFc0nWZwD/1Je+lZ5h3m7NO4s5ENfOUcWoek2S20XWKDOJvCveCUYMWARIwzc98RHU
-	QfVF+1KbGqGlekMPJ764+yFpgWy0+sYWSGA==
-X-Received: by 2002:a05:600c:4ed3:b0:4bd:c227:dead with SMTP id 5b1f17b1804b1-4bdcf8c6e60mr300671905e9.15.1798385210451;
-        Sun, 27 Dec 2026 07:26:50 -0800 (PST)
+        bh=67De+nMAMScVTCSVSZY3I5G1ISlvyoIBd1tqXtj+nug=;
+        b=JIuRpmYzggAw/71xrNUe2YhnaltmGWxQiD4IaPdaIOobQOtlsSjB/B87Sw2Qw5DKDm
+         18yFC/KCvzJC+r5bQbHeaaTttFZi+qfNqsaT9iP7v9quNtdEalG2w4cQzzzFB3R7ERzd
+         zvTW7cbj3k481CsEUieQ4v5MQbCoGHYuOb8Vg6NCk0QRjZyI8pit+qI6lvV0KHXLeBbA
+         plEP3g7HRwsatR5cA1DPCY/OOYac04WwXZC9dO0o1ivGfKo1DWHOj5kXIDVPEdugs35P
+         +DX8WupvLdmcBSDLXMDm44D9T4/06jcms40sI6SEzYzSes40xiJ0UvStTWsHfuY0g4Fe
+         jA3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798385212; x=1798990012;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=67De+nMAMScVTCSVSZY3I5G1ISlvyoIBd1tqXtj+nug=;
+        b=2VoirLWbp99maBcQOMQtcMN/j+KtorHYDlfY4xPN7BUnO2uT4I3iBL9AXrLIfLBFgZ
+         6lNYa61Xx+UnItRWxQcSX0shXVcwWfBiVVE4GNPIaCpj2yQQQ4/B5Ug9IDYdqnfZ0AJc
+         SHdaowDbz5lTc0DXjrxsxVqw+a30k2dfJcoe2n4n+dbJzZbqNpDavdm9cFzksji/wF/2
+         BTOM0dhFhUs3raZXxjuRGLZ7szWllhhnizceZPIm9utz9cSDA4V/StxoBlBzQJY4bhIw
+         44XU9e/M1OOI73mvhaHLsNM41/tT2eXS4scnVptAvDumNSLmJXGYTFC0nZF17y0MTpKk
+         OZWQ==
+X-Forwarded-Encrypted: i=1; AL+hErF/9PWINu8uZCWasVV3HmD3Pl5zYIey88ZCvhWi6qW6UPy/jz+sXSY/ajaCU0nEQjAZ/3+O174IqHZeGFU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7PVcXFS8n2xMFkkiWY1S9/TwBFqv7/K+G6anRK5Zkq4DxaMeX
+	JA4sisymyk9cnbzev0SouLF6qGumkbhBX6qKHUrXVtj7BzjLciMXzBV1
+X-Gm-Gg: AZFdTZdqiUFoI9D6RUtptQIsLolKz+Jdfe+S4FmfnhElS/tIq9g4UndgSsvRLFwr70x
+	lCfU08TlVR5NEel/8GHqnGloxBaknkNrmylDKnYl/R3wvwtY0VEwYQYueEKQ+1LgHvoM26umSjN
+	7vbqAE9SDdF2b9h1eTgoY1D31YfRUquOMfWmYfZwziC5Y4Vi2BHzWQrxBcbUUK6hMT5PJ+CVZ0p
+	zcqj4BqHDROmLZiAV6pnGgvuw+NQ4ov2+XWXRxOBDEQ5uhH+OhqtogimtaIMXywRXKKmLZHkf88
+	7nD2fRDjEwz45YYjjZGOKbn1n5MCUV2jj9rewUpPjBupZKH7yBHRuvymndTqAA84FQOVBItmsEd
+	9shY6WakONmsW3dGLO2wF/m2xVzu6o405/PnkHLkmwa9rlOXUIpkbqjZpfSmmzQgkEOefI72FOQ
+	9NNr0MKEm7SVP6/5HmlZAHpfYZd6FP0QeCne8eyBfeyofAfv4Ggs/LjYLmmwNYZBAdmPyOVk9dO
+	Z7z62F1SxwUGMJxFlIGF/QYQ/cl/QllUHjiJ92ZRz+3vfcv1FvRl2c69QXtqjTv4+YDqeniWqil
+	CbYkMFowTVVTS9BovA/0FZXUDtzvpIHq06JHeCM7g3ClBIg0XksiKx7SYs+hO/tB62eAMsmd1Fi
+	kFs8zdPQEzaNhKMTK42gAVVAZWshy7sf9ng==
+X-Received: by 2002:a05:6000:184a:b0:4eb:ef33:8fec with SMTP id ffacd0b85a97d-4effe8c3a0amr30390239f8f.15.1798385212108;
+        Sun, 27 Dec 2026 07:26:52 -0800 (PST)
 Received: from lenovo-5-pro ([188.25.171.11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm34255060f8f.15.2026.12.27.07.26.49
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm34255060f8f.15.2026.12.27.07.26.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 07:26:50 -0800 (PST)
+        Sun, 27 Dec 2026 07:26:51 -0800 (PST)
 From: Alexander Grec <alex092lap@gmail.com>
 To: broonie@kernel.org,
 	zhangyi@everest-semi.com
@@ -87,10 +88,12 @@ Cc: lgirdwood@gmail.com,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Alexander Grec <alex092lap@gmail.com>
-Subject: [PATCH 0/3] ASoC: codecs: ES8389: fix unload, rebind and resume
-Date: Sun, 27 Dec 2026 17:26:28 +0200
-Message-ID: <20261227152631.2812750-1-alex092lap@gmail.com>
+Subject: [PATCH 1/3] ASoC: codecs: ES8389: keep the pin pulls on power-down
+Date: Sun, 27 Dec 2026 17:26:29 +0200
+Message-ID: <20261227152631.2812750-2-alex092lap@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261227152631.2812750-1-alex092lap@gmail.com>
+References: <20261227152631.2812750-1-alex092lap@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,33 +105,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Three fixes for bugs seen on an Orange Pi 4 Pro (Allwinner A733):
+The last write of es8389_remove() and es8389_i2c_shutdown() clears
+ES8389_PULL_DOWN. On the Orange Pi 4 Pro the codec stops answering at I2C
+address 0x10 right after it, and its chip ID (0x83 0x89 0x01) reads back
+from address 0x12 instead. The address pin probably depends on the internal
+pull. The next probe then gets no answer, until power is removed.
 
-  1. The codec stops answering at its I2C address after the sound card is
-     removed, until power is cut.
-  2. The core supplies are left enabled after each removal.
-  3. Resume from suspend fails with -ENXIO.
+Leave the register alone. The codec still answers after all the other
+power-down writes.
 
-The board needs A733 support that is not upstream yet, so they were tested
-on a 7.4 kernel with that support added. That kernel also had a separate
-fix for unbalanced MCLK disables in this driver, which is not part of this
-series. On the sound tree's for-next they are build tested only, each patch
-with W=1.
+Found and fixed with an AI coding assistant (Claude). Tested on an
+Orange Pi 4 Pro (Allwinner A733) running a 7.4 kernel with out-of-tree
+board support, over repeated module loads and unloads, a warm reboot and
+two cold starts.
 
-An AI coding assistant (Claude) was asked to bring up and test sound on
-the board. It found these bugs while doing that, wrote the fixes and the
-changelogs, and ran the tests on the board.
+Fixes: 0319c26889f7 ("ASoC: codecs: add support for ES8389")
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01GpFr6nreDQmHMzB3E6iQA4
+Signed-off-by: Alexander Grec <alex092lap@gmail.com>
+---
+ sound/soc/codecs/es8389.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
-Alexander Grec (3):
-  ASoC: codecs: ES8389: keep the pin pulls on power-down
-  ASoC: codecs: ES8389: release the supplies on removal
-  ASoC: codecs: ES8389: write one register at a time
-
- sound/soc/codecs/es8389.c | 35 ++++++++++++++++-------------------
- 1 file changed, 16 insertions(+), 19 deletions(-)
-
-
-base-commit: eaaf7f79bea5c7341e435014631eea2bdba91ee1
+diff --git a/sound/soc/codecs/es8389.c b/sound/soc/codecs/es8389.c
+index 40de047d1872..9b24c7fc609c 100644
+--- a/sound/soc/codecs/es8389.c
++++ b/sound/soc/codecs/es8389.c
+@@ -1101,8 +1101,6 @@ static void es8389_remove(struct snd_soc_component *component)
+ 	regmap_write(es8389->regmap, ES8389_CSM_JUMP, 0x00);
+ 	regmap_write(es8389->regmap, ES8389_ANA_CTL1, 0x08);
+ 	regmap_write(es8389->regmap, ES8389_ISO_CTL, 0xC1);
+-	regmap_write(es8389->regmap, ES8389_PULL_DOWN, 0x00);
+-
+ }
+ 
+ static const struct snd_soc_component_driver soc_codec_dev_es8389 = {
+@@ -1147,7 +1145,6 @@ static void es8389_i2c_shutdown(struct i2c_client *i2c)
+ 	regmap_write(es8389->regmap, ES8389_CSM_JUMP, 0x00);
+ 	regmap_write(es8389->regmap, ES8389_ANA_CTL1, 0x08);
+ 	regmap_write(es8389->regmap, ES8389_ISO_CTL, 0xC1);
+-	regmap_write(es8389->regmap, ES8389_PULL_DOWN, 0x00);
+ 
+ 	regulator_bulk_disable(ARRAY_SIZE(es8389_core_supplies), es8389->core_supply);
+ }
 -- 
 2.56.1
 
