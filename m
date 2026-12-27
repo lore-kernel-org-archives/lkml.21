@@ -1,103 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798393155;
-	b=t/Rw+UwvfOWB/qgZ6wE5docz5FmZ/sGgM4dZQ5cTGa++s154Jpf9qIvjjWsZe2tHtwoY
-	 OY7ySE+jmuIblbHph31zKj5wbRtDLUYAjgHSX4QnhV651GhlbgsbsVzN2/PPJhz/sY1Sm
-	 h4iSbNcO6gd+saZkoCyPN3rUL6Pte5nVV44ohTzQBnA2f9ZAMO92IcL5ZYZVYTGkgTrBW
-	 xuSaKtk3mI5TpJXQ16l/71XAlHHAfys5hMefIcJ+qWDfdUCE4CrFwigJ79+/HCVAqEL+l
-	 AJCYbNFolM6BO6EPvBv510HYPuy7Rj4hv3edDcAmXEaz6Sri/xezj7syz4XgZy2H3Pw==
+	t=1798393591;
+	b=R4CBmjG/hHUyVndHttDoy5dKn1FmKrlvMZp7VvNKSrGEhyILNqubDakQ6uEqyO2nyDas
+	 J/IUa/hEn6cM41JSdJtWJsCW42U/f+rBcFl4HpsqyUybMqTwjQDgN8odIwJUqc2rbg+eo
+	 bcNRA3oHLD54Vaxlpzm6u/sB6zmPJYoEoZallpPUx1I157hWlPebGjhDtDbpOj1lcoO/w
+	 B+u5TW+E9Qmo68646lQWwe8FItTufKcNOemAlr2zPEwfW6BW0Iwqh/HYNcHE/avPZwR0Z
+	 VchK2RElhNa6tB+WstN8bksFNzg/QMFOrrQ65xI0Re/qHubrOrEgmqSCIGn8ur2IwXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798393155;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jP219PTXD/qXKIHuaCHgjv+iTw1Sx13ljmknB/9zAD0=;
-	b=hWm1ZXmlbaOECDSaTUbCfAIyemWm9lc/6KteE8v5MDCP5bbPcd2Vpx7z3+Ch6/2PFSRs
-	 voJIFdpTuWzrPPDbc5El7s2NdYBfG32MAdIfixbHh3lZH7qI5rAnnN28YkpCbxLTJjldN
-	 Ks8hbxlzIZNQ+P1liMFEWtkNrnxe3s1Mu2ZZBbAzqz2SwTYdE44KPfd/70L916eRsjHjB
-	 2SSdkQu4f+1xyb/docvERPBSLR9D7bvsa+UNioAkOSWG5LZN5j8tOz+Q3HGHUTywbHVr2
-	 CLmivUWqvd30FbfbeB9TEkD5Z1m9gmvcvfuWQuGzVIUFn1/tzQoUsBtlUsk3K/ZqBxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798393591;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=FZhBvwxLj3GJKtoXQjKULJzsb7M5IaaLjkAPN4ebZck=;
+	b=M23LpL782ZVHzAGeH6mUlh7DELWBdDPcjJdq3TLs1Tf1KE5rPijEKSCcn4+2o9pXKXI6
+	 zk18+fG7RR4TEpKWre5VA/pXd8+6Lm7s9o/4NxrzmV6TMU1SWFpVh8YIp6vYKx8cI7Zka
+	 NDyDvOQdagJYqGAjTzu6jWVl7d3ForZm4o/asI7GTjJ2rLh3u4gycPxVnRUokhpFFM7F5
+	 Ggio3pFF2bDrrgcKqo8PtaCg6QvSLBMoSAKWS6auZAEggUTHjEFQbHJnkXZ2FJnv3L1mA
+	 Zl3P10jeMWMNcb2BN6/D4zzUQ6yOw7J7rBhTLJH9rasVO6yOq7EjZWNBjYfxl3wPCSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZJhwHr7Z;
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=nkLy8nwF;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38162606A320
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:39:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38162606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E14606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:46:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E14606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZJhwHr7Z
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-56081eabcefso37779631cf.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:39:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798393154; x=1798997954; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jP219PTXD/qXKIHuaCHgjv+iTw1Sx13ljmknB/9zAD0=;
-        b=ZJhwHr7Zzj/n766iJYzIGxWi+PMoT2ZUJ7Gc+uEYs3psVuxr9ty25f2kQlqD8P+Ca0
-         Y9nkY4zvPcK9oPT/8QqUfRQF/pN4aeLB0dWnUJb4J0zmmx61GfjPkQlcWX8hj+x3w63/
-         WIVNOPrsGkd2bEifsyQ/ULYS4xE4uAOEXC8Oq7eFYQg5/Y0rKMEVxiqV+fXOHQMNs5Sn
-         P+XjV/q0Lx8f1NOQbW9xcVGEYHK7C9+DHSFfuZ7n581ToSw26FJUeFmpa0AplLlDUZ+G
-         Gzx9ESaGQD1MzmwqTHpEs3gj6zLSCctlnjUppNeuMyYxiR3rJt90HTd37Z1Ja0gNC7sc
-         S0Sw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798393154; x=1798997954;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jP219PTXD/qXKIHuaCHgjv+iTw1Sx13ljmknB/9zAD0=;
-        b=Caguti88xjH+4WBhKBtBJGAPKOc+V0tkIpJhoFQAjSucqUVtQtxveOta13jsJpnLKQ
-         OxT1LOoGk1fALJLzVtt/mVc44LbSW5GtM416+o2WwOs3cl7jxzpznqOFOjDS8rRelxUH
-         ZyNl9sflAvGt38X0/23FgzZXrIFJKmg5dwYhKcfuDBU5Fe39dlJDEOkYt3wliT5+7POA
-         qWKRh50U2TPrygz4vVjtYrCfyEEfy4y+NcfepFNoLQikVp9y8WKkFdf3MfMg/JRYyo9T
-         kBJtsX5HPwekolVOHMT5bcpfJHCEW5ylWh8iYqdMW/ifvB0nQsOiamRRpY7Ayc01Vpn5
-         ffrQ==
-X-Forwarded-Encrypted: i=1; AL+hErE6G3V9ttR45Blc4ge4dDyeVYLDNuFRKEGbw0o8SKcXpE/18m/ZMEi2Lu9IpJ9gj4MN36GT/an0rqHUE9k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGy2z8b58ePLQOJd9E/LzdMBay7YYW2jXhdagS/kEbEYmZB/rcB
-	yZ06GebhOcsLb05Pa2HxrBfNRQk0z8KRwQQzTpHve3WEyYB1ZmmePv2CnzM3zx4KUIA=
-X-Gm-Gg: AZFdTZd4Eq6CP3RnpMu16TaMiJn7bcZBvmrs9rPP0XWA35YCBU+RzZ8xm1wsT+C2ViI
-	6wRUXj087+1OtrdiHAWoJgDXeeGBn/ytKQO0Q5OzomLJYuRdO5YFbfaO29WJOPIWvHBslzmxqfD
-	9d+JuGuG5JoIc6Z05P3Ul0NgY8QUJsfQeZKqA2W3PNn9MBQhC3QE9uYtgPNmhvt909HIJoIT5T7
-	gbc8etVepUnRslJS7+G2vVJ96KBDulDiuFSBaIWbJM0Mk+P2jOy05Zqtn6wT7+iI/eUYfI4zMhP
-	3RsU3CYt9CKwISwF/DcQMroW97Q+lyYytTb9/0RyhtKv1+3z/a5z8PQh6VbrTbupamS/+rPFpkJ
-	UdD1WkZHX8+wsT/Gtf89kOs2rwlUJjJAhfet8ydrE0mfFK9Oh5Zs+DE5BgP6PzqKjUvuFRof/jw
-	xI7dxuRn5M+ftBB1t4liMlrhilw/+YAjZQA77Ius3mWiM7duJFa+Gv0WELRCAclmKyRDEH68vZ3
-	Xqk5LAgxsSZ8cYbfkWMws5ybdOMPoHRUlrZg4OW333GaU5y1XyE9LpfhYAz3aMU7GE5YARHX0aK
-	mn2ua9C7E/EAXp9jIJzdAU1VElXAb55k+6KMib3peL0Ka+gQr3geq1BhGFP8mMGl1PB5YtF2lx5
-	SpDeaE5g88NVVxtiXzt9Vqmrj+pnjBtmdlbL3hVxWcXF5nSxFfek=
-X-Received: by 2002:a05:622a:3c7:b0:560:6fd1:f75d with SMTP id d75a77b69052e-5608f3d460fmr319619661cf.8.1798393154041;
-        Sun, 27 Dec 2026 09:39:14 -0800 (PST)
-Received: from localhost.localdomain ([2600:4040:203c:a500:1016:a66c:3ddd:3b5])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607be11020sm177494681cf.10.2026.12.27.09.39.11
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 09:39:12 -0800 (PST)
-From: Pengfei Zhang <zhangfeionline@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: sashiko-bot@kernel.org,
-	Conor Dooley <conor+dt@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	devicetree@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	zhangpengfei16@xiaomi.com
-Subject: Re: [PATCH 1/2] sysfs: add private binary files
-Date: Sun, 27 Dec 2026 12:39:10 -0500
-Message-ID: <20261227173910.20703-1-zhangfeionline@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <sashiko-outbox-289622@kernel.org>
-References: <20261227145312.71222-1-zhangfeionline@gmail.com> <20261227145312.71222-2-zhangfeionline@gmail.com> <sashiko-outbox-289622@kernel.org>
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=nkLy8nwF
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=FZhBvwxLj3GJKtoXQjKULJzsb7M5IaaLjkAPN4ebZck=; b=nkLy8n
+	wFLlviKloQLGF56D9Z7mH98Y3vARmCBg5NQDDsFE/ieeD9uVtOPP8cFitREuH0zM7CyBCH8G2u1PE
+	0yBjukhY+dipPsnYvSA3HcHj7Jbm9NnUlosuSgMTAL8IuPttdLON+Bh2ABmMqjpoJ693DsKAnvDA0
+	Z7SvyYr6oFlI4mqxqw4MP0SHEtOwgGsEtgKceZ7c2qleNbJBlHSUHps7/th/z/U/DQS4uvHI+V1cu
+	R/L4D3j4sjpPVTaG+Y52zkfvLWd5sA5aq+GBWCKChhJ3yxmik1H/7bE9xvny/1Qdg/lNtvGkpLgCl
+	kC6b3O9jDJ10cvR2XShfCudweaaw==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.1)
+	(envelope-from <riel@surriel.com>)
+	id 1xhsJg-00000009H0M-2561;
+	Sun, 27 Dec 2026 17:45:56 +0000
+Message-ID: <fd518f74155defa2723cb6f5e6d4ce4d9545353a.camel@surriel.com>
+Subject: Re: [PATCH 2/3] mm/mglru: don't let a page held by another CPU pin
+ its generation
+From: Rik van Riel <riel@surriel.com>
+To: Matthias Goergens <matthias.goergens@gmail.com>, 
+	akpm@linux-foundation.org, linux-mm@kvack.org
+Cc: linux-kernel@vger.kernel.org, David Hildenbrand <david@kernel.org>, 
+ Lorenzo Stoakes	 <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka	 <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Lance
+ Yang	 <lance.yang@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, Michal
+ Hocko	 <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt	
+ <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, Barry Song	
+ <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, Baoquan He	
+ <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Minchan Kim <minchan@kernel.org>, Oleksandr Natalenko
+ <oleksandr@natalenko.name>, Brian Geffon	 <bgeffon@google.com>, Steven
+ Barrett <steven@liquorix.net>, Suleiman Souhlal	 <suleiman@google.com>, Yu
+ Zhao <yuzhao@google.com>
+Date: Sun, 27 Dec 2026 12:45:56 -0500
+In-Reply-To: <20261227122107.169580-3-matthias.goergens@gmail.com>
+References: <20261227122107.169580-1-matthias.goergens@gmail.com>
+	 <20261227122107.169580-3-matthias.goergens@gmail.com>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,29 +107,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Will sharing a single static lock_class_key in sysfs_create_priv_bin_file()
-> cause false lockdep warnings across unrelated callers?
+On Sun, 2026-12-27 at 20:21 +0800, Matthias Goergens wrote:
+>=20
+> +++ b/mm/vmscan.c
+> @@ -5252,6 +5252,18 @@ static int scan_folios(unsigned long
+> nr_to_scan, struct lruvec *lruvec,
+> =C2=A0			else if (isolate_folio(lruvec, folio)) {
+> =C2=A0				list_add(&folio->lru, list);
+> =C2=A0				isolated +=3D delta;
+> +			} else if (gen !=3D max_gen) {
+> +				/*
+> +				 * Raced with another CPU, which
+> needs the
+> +				 * lru_lock to take this folio off
+> the list.
+> +				 * Until it gets the lock, don't let
+> the folio
+> +				 * pin this generation and hide all
+> the younger
+> +				 * ones from reclaim.
+> +				 */
+> +				int new_gen =3D folio_inc_gen(lruvec,
+> folio, gen);
+> +
+> +				list_move(&folio->lru, &lrugen-
+> >folios[new_gen][type][zone_idx]);
+> +				skipped +=3D delta;
+> =C2=A0			} else {
+> =C2=A0				list_move(&folio->lru, &moved);
+> =C2=A0				skipped_zone +=3D delta;
 
-Not with the one user that there is, but yes once there is a second
-one. v2 will have the key in struct sysfs_priv_bin_ops, so that every
-user has its own class:
+Similar comment as on the first patch.
 
-	struct sysfs_priv_bin_ops {
-		ssize_t (*read)(struct kobject *kobj, void *priv, char *buf,
-				loff_t off, size_t count);
-		struct lock_class_key key;
-	};
+Your comment describes one specific failure mode,
+which happens today, but in the future might be
+slightly different.
 
-> [Severity: Low]
-> The @read kernel-doc says it is called like &bin_attribute.read "with the
-> object in place of the attribute", which contradicts the signature.
+That comment could be more generic, maybe
+something like this?
 
-Right, it is @priv that takes the place of the attribute, and there is
-no file. Will be fixed in v2 as well.
+/*
+ * The found page is in the middle of being promoted.
+ * Reclaim from the next higher generation.
+ */
 
-Thanks,
-Pengfei
+
+--=20
+All Rights Reversed.
