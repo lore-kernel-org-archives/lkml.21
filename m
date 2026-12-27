@@ -1,78 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798351180;
-	b=H86kUjI+mC/pOrGaMnEzrEgsFpjAtHnkMl2rmt4xqG1kP9+N4FsRBRofvh27K2XSgGBs
-	 KVERBm++nYrG6h+PJ5gyJGRTxqjNV3QjylKIl4HdjoGbr7WAZqPtBk6GUjyTpJXdtlE2O
-	 qcoB3N9/jlC0EZtX0e0Dw/xOQGXeKVhwxtkFLEWER+78TVu9Hgj5KI9uwm90ibDEB0TuI
-	 EgT21ALEADgrBxrV2bfx7MrhR2UYDDT6eZLhOhLLEmGi1lKwypve43JIblDzkD2USYp06
-	 FbuCJL4I8TAvKwEMiF52kh+RVBt2C1l9ntW5Mt2V9vc4V4oC370FruoFxmV/F+qNRxA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798351180;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=L6Mw7jMe5YZ1m17tYvuZ8/UfNlVXbBcw+F5qdoPpp/w=;
-	b=NyTjPqOSTAU+sTTkHecWomFEU7toHe3fq0zPhPwnZIBjkWu+6MUMNfeb4Pck4mghbsg+
-	 uxJ7oFUXT0x7NONKtLV7E2/ow7i6He04soABODL+sGqV7YaWac4TgcRk73VpfBEc38lYR
-	 492HNYx4fIafxx0+SLmEW4mmeEgl+RnU+VWbjUHIhzkpV8mc/xwJLeCAVWSabgtIFt2LC
-	 DGiU6UG8xGxJRcg9wrMMnJa9+icbdI5Kb7Fn3ZfwYI9cubQa0ww5UvrF9KVvKtzjOC3N4
-	 MjcCgud1TrcY/hcHajgy00l+t9U1Bjou0s2zzkpYx8Dp10r82uzRhSWYIkjfsLc3AFQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR6PSmBG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798351219;
+	b=WxVv+ezL4WEaQZUJo9MhiJiiRdvQoQRjWVOoHhxme2ZO2auK1xLFh1t7IOlFniikRhuW
+	 7fXbUKd2XkpsOaZGJlEYKUOuixw7Fv1uu5cTj5ul1ML9d+Zd+nUQoycv7UqhC3zjGzOWf
+	 Xza2rIDB5ikgw+W5Dj5sUZakKdNOLUD3VSlYZNwfEVlKd4akfNJVrmi1XF2mdfmNkMrRs
+	 oGppNa98lA/udsJUGht6VV9eLnFND+92zBL5LTLfyhc8RAlwzXfzPMPWaMUlbfk/iu24z
+	 AnfMy6fvegKUpc14aOSOsJmnpHJ4CmBZQdhtZbWM2wpCqSKmbpej4hrd+eUouz7Kgvg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798351219;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
+	b=u8WQDphqQmk7EXoBsmFiavxSlyqtgaWo2Q6Ig2M+Aim0JqT4Aq9a5FYd5O8egWcBtAmS
+	 oKFI99qkfvhnDqPZr52a61guVVsnuWeNdPYp8MOZ8n0upeyk+p8trpGghBG4HDTIJQApn
+	 zOHpRf4cNsRvPug/lOZgPDvcbxhxe6+kCrFVlOL++HDHo1q9TxID4r7Wr1qrVXUDsdawg
+	 Rr40TQgLvQe+s4ijllYQ7zZusfeuwDBp0HSIG5mMQuM/QURZ+INENleqazXfpqK2fgS93
+	 m5Da0l/C3u2QFMxOT9oT9nwI4XY1bPpg6J8HY49Ltz+iSru+hvLmk7RBcOROxxXF1/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqsSRINX;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F4E606A31A;
-	Sun, 27 Dec 2026 05:59:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E20CF606A322
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:00:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E20CF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR6PSmBG
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798351180;
-	b=S9NSPLI1Vw9rlpvVrwMuVjX0fiQd/0rmz93ephqee3Hsq3s0rBBZ56WFIvG/67XJKzB6
-	 72/Pf3TI4WRCiQuanvarhMB80ML0tATZXNm+jWq7ZkWFvgu3vldI8Zw1fEkhl2vyI4HPr
-	 lE+02aoYeVhlbGUu33A4fw7YafTuc9k9Xfy7ZKWsKrR7ux/ny5p2010GATSGN7LKOUTNz
-	 cj2KwgunfG1B8eYVPi71ESdnD3GDBQ7c4vg4ONhSgK6twZ9LsSJq7o8FN3MMhIQ6HOdYL
-	 UISB78at59lVUvalqNoWAMg92dDORb7brf6k96FZ1oe+4NTu9Kie9mbFa5+2CZ5Ca1Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798351180;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=L6Mw7jMe5YZ1m17tYvuZ8/UfNlVXbBcw+F5qdoPpp/w=;
-	b=xXsvkbru8AiMlpaIMHFtN55UmzZB7UP1U5ysyLut8yR6O7RTpkDlIVB+Nyjb9VlZZ5Y8
-	 VGx4Oj2Q9VwmxnzCPD2ZyBig+XAC3BzDpEiTADkw1jRot4sRXGn8XhVALINJP8XfUdYti
-	 1neVg0eBcQx3C8tg5HODDOQamZV7M6nE3KpQ1nYUY3X5rp0KSqqXtB/DVzfyH6qWfCxlW
-	 /txOf2gz1jzZ4KRD/57k/emp+bD4Gf+FqX6P4ZQewCr9W0IbqRShJk40fySgz01+/ODzX
-	 4bAlGg8GRmEwC/h4Z9Sbau4aubjuRfHQjIlextHKcPys2mnRY8bLM7yR47mvLOjjrVQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C95BB1F000D9;
-	Sun, 27 Dec 2026 05:59:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798351180;
-	bh=L6Mw7jMe5YZ1m17tYvuZ8/UfNlVXbBcw+F5qdoPpp/w=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=WR6PSmBGT07MffwXAfiUmj+M9F5Aln6BwEIcnp+EfM87t7IaNSCGp4MlfqBPI+1zD
-	 bPD8Gq6d1Vpo0Encnow9SIiGnGpEOWIQ1LcWZ/Rh+Cy7ZIlJElCqC0hkTmYzcWlpGu
-	 VUzGa6vwRaqgh0CUq2obTPwMtnjMcl//2G6hWV8HGAYx8nInxqTWoqCya2q+S4GcOQ
-	 kCkN0gD/pi5GD04SHXl+ilYl3XbZlMH4dlpR2p9vLJUKwzVVRarcZn+8dEeKoZcPI1
-	 VlgKu5CxdgfknFZW9hrqv1DNrUTu/bZLIkSKl+WqpGxmE2mHNXVoTE/7kZdM7pHRzZ
-	 54/uxjVu9jYew==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2815D57FC5;
-	Sun, 27 Dec 2026 05:59:39 +0000 (UTC)
-From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 10:59:38 +0500
-Subject: [PATCH] module: load codetags before parsing parameters
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HqsSRINX
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1d6231bbce7so1792814c88.0
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:00:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798351218; x=1798956018; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
+        b=HqsSRINXxXc/iRPCA+mvZK49nTuStnaF4vD0Jeh51ApP9D6rbyDO7HdVNNIFhjL4wj
+         RW4ijztTIHt1Izu+kQNu9+D1DH4ljkKPR14OzuPwZBKYgQcgir4oGBwQAfyVs5k6bPkf
+         4PPg9MqAomNT5ZQufQomtoN9AIvd9+FBLKMSfEOOe+Tyu8xqqi35ZcmcsfSpD29/16Zi
+         vAT0Y2n+JB/INzCET0GrIksbm+KSuzcL1+/y7qm3cn9+1SMYGAFlLpKNw1H14easenEO
+         AYMpiC2kzGASBL1mS6/57vf6T9M7dCk98kquudRcbwP0L35klRb7s+KCio0TYEMemDM/
+         aeAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798351218; x=1798956018;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=3+7o+vgA53fVdNkqKgUGwwNq07WioeWfBW3tMZdltHA=;
+        b=K8JPoFz92wGAEVtNOSFxow6zJ7ikGVcpVWs8tepzuR7oAp7hC+OuUuujCjGZ5S4DrP
+         v9ohgbszmpu1iLZxJmz5BjMaOn4pvN6LWIjpMlLhBLTdEHZyEz9Y1DcDPsy3DhtzXgpA
+         nFQ9n49z3oqam5cGSx+xn2cnytn7n/vEnia3mKrLTngrN7fdY/0fdQj2ECbGyMFc5Mza
+         5Qq9oNYljqhAphSmr8eymYfm15XBBGCgIJHevWtLSyrcZeAjgmIYvl4lXjSJRTduQ//V
+         jjUQKswM1Ml0GXRdoFn3ecf4LYPu5VYUYqjATnAWeKoTm/pS+jKr2pHjs554hC0MAYd+
+         t6HA==
+X-Forwarded-Encrypted: i=1; AL+hErHUgZhH4qcg1Ms4CdPfQKa2UAGegcVxgveQqyCgbAM5Hr6B0CotZqrbGhaIfTDPBl+zr2VzVKHFiw04DLU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCynOQRXAmIY3YQpUzDCjtnS5UVqeFrK3oW3yMXs6Npsn2mEaU
+	7WDmIIgCWe4tXo5CNSxVSF9y6kvq4CSSaWKpnJjPaEewPSk88AZqxuw3
+X-Gm-Gg: AZFdTZfvIswmKGM1Iqm1cZYUrv0VH3d+FbY/2FAYGWAoigt0cUshmw77cGWC+6XtDq0
+	FTm3tZ+kng2cxRaanDMlqgD/PJWa0v4L1OVzcMkRuFYaH0WzjxU+7Ggc/O2GOJgcvNfZTQ4z8WN
+	LJzrwvQbHGmITfmeM+nrvMZYOAcJnLMfWUqm2zB9qBBkiUntHbKHsRkFDj+HpzHSIgQfnG/fVvH
+	vqvic7bkKXUibA4v0qXcoGDt1GE0ELczcdNFOhSKnYKE+pt0F0EQOo77ZEqQRD5thT+wo6rQj+2
+	fL2W1yeQGxeuhKklKfTaswKqLex2XDWKlVmqiPSTxOiMApsVh5NigfMoMpNRj53hTg62+fQC15j
+	6LH9e9B6u3oELDmV9C4Yj9mDsJVDecpnlnlsQvspvGQd4qLJyjJ6rwSuLPVOuvTOUP3AEjDFkvu
+	awjd/WhVAcXPblKIU2ag3tOZTHAIUykNIAl1OiSRnxMpjzFqwEDV5Jino3KO3v2hZdzrF7lQmU0
+	XOQUPWGdUEoBFCICijRWMH3FrSQJEWnLslvcpmO/RjXX6sqBJesy0AYByYy0OJAaLt3N0dQPy6B
+	OTLHKby1iLYZ16yafwqyVEOktTERQrlC2LziAQhg3KgwbeG3Q35sHjPw5DjVRN4ZoWETm833WKJ
+	EMaXGuVRIg8AcGG8=
+X-Received: by 2002:a05:701a:cb86:10b0:16d:1e24:5cc3 with SMTP id a92af1059eb24-1c9b893e7demr15812470c88.19.1798351217908;
+        Sat, 26 Dec 2026 22:00:17 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:761a:7f50:ebf3:f0fd])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm74160311c88.5.2026.12.26.22.00.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 22:00:16 -0800 (PST)
+Date: Sat, 26 Dec 2026 22:00:16 -0800
+Message-ID: <f8c0b248c4b5740043911e91e8430d64@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: dmitry.baryshkov@oss.qualcomm.com
+Cc: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno Sá <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Nam Tran <trannamatk@gmail.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	mfd@lists.linux.dev,
+	driver-core@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC 22/48] Input: pm8941-pwrkey - support devices created by the PMIC driver
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-22-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com> <20261227-b4-spmi-pmic-flat-v1-22-b3488aad9392@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,127 +152,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-module-codetag-params-v1-1-f1d036a153fc@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrm0CjULwKsZF6VQoEYZMwZgQ7
- u6oy7f4fwfXZOpwLXZI+jK3OGdUpwJk4LlXtJANVFJdETU4xbA9FSUGXbnHhRNPjmeuqb00FEQ
- 6yO2S9GHv3/d2/9u3blRZvzM4jg+QuGPdeQAAAA==
-X-Change-ID: 20261227-module-codetag-params-4a629572dccb
-To: Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
- Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
- Aaron Tomlin <atomlin@atomlin.com>, Suren Baghdasaryan <surenb@google.com>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Kent Overstreet <kent.overstreet@linux.dev>, Hao Ge <hao.ge@linux.dev>, 
- linux-mm@kvack.org, linux-modules@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Dmitry Bakhmatov <desmitry@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798351178; l=3333;
- i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
- bh=rDSfPgSC+bHgCI7SUM+RVvJ64oHj3VBXfuZLy7jy0Vc=;
- b=EFrQMsSlAeWKydFhF/C9MHI2xY8tjqYeExUC9Tf0MULva7K7Fyf2dZGGOFg6PSDbJt+hEU6Dk
- bClMWvfHJC2CUmz3ZmnxM1RoE0Fzxv1OZhHsRFeXZ1yRBnrFvDtDBI0
-X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
- pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
-X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
- auth_id=2000
-X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
-Reply-To: desmitry@gmail.com
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-From: Dmitry Bakhmatov <desmitry@gmail.com>
+Hi Dmitry,
 
-The callback of a module parameter may allocate memory. With memory
-allocation profiling enabled, the allocation is accounted to a tag of the
-module, but load_module() calls parse_args() before codetag_load_module()
-allocates the per-CPU counters of the tags. The kernel then writes through
-a NULL per-CPU pointer:
+On Sun, Dec 27, 2026 at 05:55:26AM +0200, Dmitry Baryshkov via B4 Relay wrote:
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+>
+> The driver depends on the device node of the function for the register
+> base and the match data. This prevents it from being used if the
+> function is instantiated by the PMIC driver, as such a function has no
+> reg or compatible properties.
+>
+> Use the helpers which support both cases and add a platform device ID
+> table, so that the driver can be matched and loaded for such devices.
+>
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+...
+> @@ -290,18 +292,28 @@ static int pm8941_pwrkey_probe(struct platform_device *pdev)
+>  		}
+>  	}
+>  
+> -	addr = of_get_address(regmap_node, 0, NULL, NULL);
+> -	if (!addr) {
+> -		dev_err(&pdev->dev, "reg property missing\n");
+> -		return -EINVAL;
+> -	}
+> -	pwrkey->baseaddr = be32_to_cpup(addr);
+> +	if (platform_get_resource(pdev, IORESOURCE_REG, 0)) {
+> +		error = qcom_pmic_get_base(pdev, 0, &pwrkey->baseaddr);
+> +		if (error)
+> +			return error;
+>  
+> -	if (pwrkey->data->has_pon_pbs) {
+>  		/* PON_PBS base address is optional */
+> -		addr = of_get_address(regmap_node, 1, NULL, NULL);
+> -		if (addr)
+> -			pwrkey->pon_pbs_baseaddr = be32_to_cpup(addr);
+> +		if (pwrkey->data->has_pon_pbs)
+> +			qcom_pmic_get_base(pdev, 1, &pwrkey->pon_pbs_baseaddr);
+> +	} else {
+> +		addr = of_get_address(regmap_node, 0, NULL, NULL);
+> +		if (!addr) {
+> +			dev_err(&pdev->dev, "reg property missing\n");
+> +			return -EINVAL;
+> +		}
+> +		pwrkey->baseaddr = be32_to_cpup(addr);
+> +
+> +		if (pwrkey->data->has_pon_pbs) {
+> +			/* PON_PBS base address is optional */
+> +			addr = of_get_address(regmap_node, 1, NULL, NULL);
+> +			if (addr)
+> +				pwrkey->pon_pbs_baseaddr = be32_to_cpup(addr);
+> +		}
+>  	}
 
-  BUG: unable to handle page fault for address: ffff88809db24008
-  RIP: 0010:__alloc_tagging_slab_alloc_hook+0xf7/0x130
-  Call Trace:
-   __kmalloc_noprof+0x17c/0x190
-   quirks_param_set+0xd7/0x340 [nvme]
-   parse_args+0x12c/0x260
-   load_module+0x168a/0x1890
+Why go through qcom_pmic_get_base() if you are already calling
+platform_get_resource() here? Saving the resource pointer and using
+res->start directly avoids the duplicate lookup and lets us drop the
+dependency on soc/qcom/qcom-spmi-pmic.h. Something like this:
 
-This one is nvme.quirks= with nvme built as a module. When it happens in
-the initramfs, the machine doesn't find its root disk.
+	res = platform_get_resource(pdev, IORESOURCE_REG, 0);
+	if (res) {
+		pwrkey->baseaddr = res->start;
 
-Load the codetags right before parse_args(). Unload them when one of the
-steps that follow fails; that wasn't needed as long as
-codetag_load_module() came last.
+		if (pwrkey->data->has_pon_pbs) {
+			/* PON_PBS base address is optional */
+			res = platform_get_resource(pdev, IORESOURCE_REG, 1);
+			if (res)
+				pwrkey->pon_pbs_baseaddr = res->start;
+		}
+	} else {
+		...
+	}
 
-Fixes: 12ca42c23775 ("alloc_tag: allocate percpu counters for module tags dynamically")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
----
-Tested with 7.4.0 in QEMU, before and after: nvme.quirks=, and a small
-module with a parameter that allocates. Loading, a bad second parameter,
-a failing init function, loading again and unloading all work now.
+Otherwise this looks good to me.
 
-A callback that frees its memory in .free is still reported as "has N
-allocated at module unload", because free_module() unloads the codetags
-before it calls module_destroy_params(). The same happens today when such a
-parameter is written through sysfs, so I left that alone.
+Thanks.
 
-Found when a laptop didn't boot with nvme.quirks=. Investigated and written
-with the help of Claude Code (Opus 5.6 Max).
----
- kernel/module/main.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
-
-diff --git a/kernel/module/main.c b/kernel/module/main.c
-index 3fda27a55a..367f4a75fd 100644
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -3616,6 +3616,11 @@ static int load_module(struct load_info *info, const char __user *uargs,
- 	if (err)
- 		goto bug_cleanup;
- 
-+	/* Parsing args may allocate memory in the module, so do this first. */
-+	err = codetag_load_module(mod);
-+	if (err)
-+		goto coming_cleanup;
-+
- 	mod->async_probe_requested = async_probe;
- 
- 	/* Module is ready to execute: parsing args may do that. */
-@@ -3643,10 +3648,6 @@ static int load_module(struct load_info *info, const char __user *uargs,
- 			goto sysfs_cleanup;
- 	}
- 
--	err = codetag_load_module(mod);
--	if (err)
--		goto livepatch_cleanup;
--
- 	/* Get rid of temporary copy. */
- 	free_copy(info, flags);
- 
-@@ -3655,14 +3656,12 @@ static int load_module(struct load_info *info, const char __user *uargs,
- 
- 	return do_init_module(mod);
- 
-- livepatch_cleanup:
--	if (is_livepatch_module(mod))
--		free_module_elf(mod);
-  sysfs_cleanup:
- 	mod_sysfs_teardown(mod);
-  coming_cleanup:
- 	mod->state = MODULE_STATE_GOING;
- 	module_destroy_params(mod->kp, mod->num_kp);
-+	codetag_unload_module(mod);
- 	blocking_notifier_call_chain(&module_notify_list,
- 				     MODULE_STATE_GOING, mod);
- 	klp_module_going(mod);
-
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261227-module-codetag-params-4a629572dccb
-
-Best regards,
---  
-Dmitry Bakhmatov <desmitry@gmail.com>
-
-
+-- 
+Dmitry
