@@ -1,59 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798408976;
-	b=Ay5kTrQcYSNtsWem65Dn5LG8VozAyAaClFv12LxRSukyPHDLAdFA4el1mlYzLvvo+CAw
-	 HHeEOExJeI9r+LCXXxlWU/v1Yf971563QZlSJesyh3YqKK11erDyuRk9jpiwLROoprKDC
-	 FnYyjc3A0BHHrgpms3Fa3X7TZlZLsLxX6amHCs6YwO1F/ED4fAHwwfIkgg6fV3SkEW3rT
-	 4hWaPaKi+fp4G92BdxrG1IJFI5pPkSiseZ5o1XaME2I8cIfAGy8nI01YPNTevEpyRjHsd
-	 ssP/JCQCN1lCrPtUtOh87Si1bvbppglhtxgwaFNZOCfed8LDD6jaqE5HOjV9GP0eQsA==
+	t=1798409065;
+	b=swTOsYg8FHxIx+Nk7DdNB44dKtaXDZd2cbHiCTXcdnA6Z9rI2IJGG6N8oNT9Vp/BGSjx
+	 VjVuHh0R2zzVhxIdr/zITy5PEEygFbVlo5CZ/+W3r3kXH86BTojxlUV6NNr5eK6G/thAB
+	 XBSWm+hNVuWK9+1S8chDra4Ua10NThlNbN/EWyL2Afjar7SJpur7ea8GfY0vx3bEjxy6s
+	 X+tDr+G/7LVEvdH9LLscaSO4/1MLGenmExHSvSHgggyWhdxBEqWOFVv+SqrlL1dU284e1
+	 cjnaZgDM1F4r02GVguj1ZyoeWH1J/NxYmwN9uocipKyJuUMSsUabJm2FkbPcvw94mDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798408976;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AKAYvqux3brP3+AnjkL1Cm1Wbe3iuSzlW4DjJ2QLMUM=;
-	b=1nUGMIvFFodr15wzLwTRKBfirZbi4UFp1V1jA2I+BT6vcjkXLCgK2kJxEYN8v0nu1wuH
-	 fTSi9K8EoZAJmX4hUe/PJi1y4GI/BSvuYl0e+hHAikW6Voi4E4nFAUZbK+CP2rGdnNNyK
-	 g1is5LybbDBx5bUPJ4Ccwr2ReCfFPOgZgclKMQmkLsh2HNBrKb1+9K4dieWk2Bcpth9KY
-	 gSgv6iNnhE6i/uUmeTjbs6SfOJjfLYfiTFu3yfqH8G68zcasBW2txCCXMjyMSE6DCnca3
-	 MFIEFAV+LqY2XYoQiLlAxYH0NAv3n0NEOD3czRNwI0p3H8HOarvgkGgkesr4eGFM6JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798409065;
+	h=Received:DKIM-Signature:To:Cc:Subject:From:In-Reply-To:Message-ID:
+	 References:Date:MIME-Version:Content-Type;
+	bh=q/CF+ysW1XNhcj88mdxZ4G4EMKM0mROep60/fwX3bd4=;
+	b=q1HSYjXH4YpMkGn9vvwrVjxKusbo/rk1XmQosDltg5dfSvuUlG4/vn2Rwl8wXe3FJUa4
+	 7Rs3yTBwqoO2W1fJja5F2ArX3y7Z4uF8Ud8yYPEyIR+qyUoIhJuDJHLyW61kv0cGOEG7H
+	 DjtKQuvrwNcrWbkkgnUKqehcINyFJlBAYjL3nxfN1CleT/9knRBVEHhuu73FHSwouqZcP
+	 KM+Q/xjZvvl9gtDnryLh6rpBfEwcqvzP/YK/Rk4fJg8B9/IynE+oY85xd/Hwg4qWj11Ku
+	 SlLYTrS/Uzo+Xm6rfdh9fyH8Z0s3xSRtqd/4trExhBhb1tz6Zo+EQrOTlW5WnfXtxwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1tXcEs+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZwqchkZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82EA606A31F;
-	Sun, 27 Dec 2026 22:02:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B55D606A31F;
+	Sun, 27 Dec 2026 22:04:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1tXcEs+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E49F1F000DA;
-	Sun, 27 Dec 2026 22:02:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZwqchkZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2239F1F000D9;
+	Sun, 27 Dec 2026 22:04:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798408976;
-	bh=AKAYvqux3brP3+AnjkL1Cm1Wbe3iuSzlW4DjJ2QLMUM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F1tXcEs+MTIg9t0rQ8NgA73DvE6PEX64JmWs2Do07+j6Xx+AkMs38QIdyT1BNB5yV
-	 3hvzEllleM6xjyDYkpMtrjPCR9stw89YLFGtPtBGtz4Ob2B/kFuSamxRirZfEDUEgo
-	 XySziybXbcMyfx1EkyEt+jjR7OWHyMBaJjtvKxCnP/WbbjeZ3zMZdOtgZSCgTPwzyX
-	 ixPRXTHcM59c8D0dLAWjeE8S60cEGZsmzNvM5QlY+ev1dxMFhWAPRdpT/Qmj8L7zE3
-	 hMiMs0dm4k/+K321Xf6xirIHzm+zO2QYcXtSx1Ssq6A0OuuPIQTHwObCgMoX4wqNl5
-	 94ZQzlmRjeAGQ==
-Date: Sun, 27 Dec 2026 15:02:51 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: Russell King <linux@armlinux.org.uk>, Linus Walleij <linusw@kernel.org>,
-	Imre Kaloz <kaloz@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ARM: allow big-endian kernels to be linked with LLD
-Message-ID: <20261227220251.GA3036516@ax162>
-References: <20261226182336.25194-1-pepe.schlehofer@gmail.com>
- <20261227193039.GA885922@ax162>
- <20261227214705.1537-1-pepe.schlehofer@gmail.com>
+	s=k20260515; t=1798409065;
+	bh=q/CF+ysW1XNhcj88mdxZ4G4EMKM0mROep60/fwX3bd4=;
+	h=To:Cc:Subject:From:In-Reply-To:References:Date;
+	b=SZwqchkZamunBU+7X6ARhoEJv8vCsRYpNQrU8bYeyGNBz75uXZaAfwteQkQjTaW4+
+	 GJv/w5xbu74Y4RaiUkPngXgwVNsH/i1teezy16z/nYQSwuNDW44MfetrlVUvhKiMsp
+	 GWPRKJqsVB3BwDrF4C6NVrWwFir1ch02S5qRkg95xofvARKanUPGXu1ffcZ52fDlZa
+	 FkACAfDQIYqqrEmYh6CS/NuDxoT5MIMigvB5HHTPS4fHNi8RdqbMZGYjvqX84tmKDe
+	 1ld3/kIKtUZspnY0+AOpCmxdbDilcjR40xfISn6hFwaKKPEz99HxOqeNLgzpjJ4eL0
+	 zgzGfcY/dwm3w==
+To: Andrew Stellman <bugs@stellman-greene.com>
+Cc: "Martin K . Petersen" <mkp@kernel.org>,  target-devel@vger.kernel.org,
+  linux-scsi@vger.kernel.org,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 7.5/scsi-staging] scsi: target: core: Fix the MODE SENSE
+ long block descriptor length
+From: "Martin K. Petersen" <mkp@kernel.org>
+In-Reply-To: <20261213023413.86839-1-bugs@stellman-greene.com>
+Message-ID: <yq1h5fytm7h.fsf@mail.kernel.org>
+References: <20261213023413.86839-1-bugs@stellman-greene.com>
+Date: Sun, 27 Dec 2026 17:04:24 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,35 +58,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227214705.1537-1-pepe.schlehofer@gmail.com>
+Content-Type: text/plain
 
-On Sun, Dec 27, 2026 at 10:47:05PM +0100, Josef Schlehofer wrote:
-> Hi Nathan,
-> 
-> On Sun, Dec 27, 2026 at 12:30:39PM -0700, Nathan Chancellor wrote:
-> > I don't think there is a point in taking this patch now that this symbol
-> > is deprecated and made not selectable with the dependency on BROKEN
-> > added by commit fe91e4e9da70 ("ARM: mark CPU_ENDIAN_BE8 as deprecated")
-> > in 7.3.
-> 
-> It is deprecated, but still selectable on ARMv5. The dependency is
-> ARCH_MULTI_V5 || BROKEN, and ixp4xx_defconfig explicitly enables
-> big-endian. The patch leaves BE8 behind BROKEN.
 
-Ah fair, I had misread that as '&&'.
+Andrew,
 
-> I checked that defconfig on a79543c10b20 with Clang 23.1.8. With GNU ld
-> it stays big-endian, while with ld.lld it silently switches to
-> little-endian. With the patch it stays big-endian with both.
-> 
-> IXP4xx can also run little-endian since commit 2262f02ac2aa ("ARM:
-> ixp4xx: Relax endianness"), but OpenWrt still uses it in big-endian
-> mode. So I think the patch makes sense as long as BE32 is supported.
+> spc_modesense_long_blockdesc() writes a 20-byte header and block
+> descriptor but returns 17. When LLBAA is set on a LUN with 2^32 or
+> more blocks, MODE SENSE(10) overwrites the last three bytes of BLOCK
+> LENGTH with the first mode page and reports a MODE DATA LENGTH that's
+> three bytes too short. Return 20 instead of 17.
 
-Yes, I agree.
+Applied to 7.5/scsi-staging, thanks!
 
 -- 
-Cheers,
-Nathan
+Martin K. Petersen
