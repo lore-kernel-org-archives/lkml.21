@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798348831;
-	b=tKghe1nztHzSPfkby/kWVjtfRhSfpr78oPhNmT2oF6fOLl9tzyelJvL6rDuw/SHnYFZ8
-	 M+OcNNjqqb1vKIxwgQHYQxLOhxGxAjryoNrmHNoCOEaQXfI4CW9kueeT6MHSDpYHZENY0
-	 7eWnFdxaZkIMns+pBNoywP++cWgBtF3ahROhG3Mioctgu16Pj1aYxlafECcUeVJwwY9n2
-	 Okeu1lQGKxOsg7sTRX9EjqcJ8rw9w67JUoOknVwo1L/icv7VqzW7rLfKmntdCSQlUsFJ2
-	 oS7qaR3MwklG4i1WuT00s6NE5nAOa/yVF7OgpsKrE/gmDIAKDTGPRvH3BVWv2d5YvQg==
+	t=1798348834;
+	b=NVAIl8cYp5IzKNhAgwRe/Al00iNiEOTD5kjdMWu01kr+qpJbYsJ6LTVKAfn6mGCFkhks
+	 0N4QjGOWopujfPkxtmgjnS4407wjDpp11hLwyrUkHMZ01nyPUaLBdzvB+YqmnPcIcxIBk
+	 qtROMz/HUDV/FrSOXVvp9+oKXWAlki6QWDBqrakCOZeKwKhX5WhBtw8HSoSzvSqZ4Uv1E
+	 PFi7Obo9Uw1EWcRv2yGo1+8GPL41KXaW9a0PucyusWVyB5xf/8jHqZMzfr2VNGvVQpJSc
+	 OBmJylJnOlY/KGiWqvxUZgHkMQtk7HOpXxAoz3Zww1wurJqlAwE7ciIVIZMGopStXxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798348831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798348834;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ys8zbQVez9saBsF7gveY9/zq0UfCreJE1G8Ezzxa50o=;
-	b=tr0X4NenddnqzftpYof/vbk+oi63k8ZOLXro4Nx6aTEXVBKU/5QbTD+u8A55Dd3aODWR
-	 Rk3CzNPfwKm6ZnfpbEAf6qU9FzzyU8ARs8L4ylVA8TkUw8I7a6FkNkkWCJTKgdsPXwMY7
-	 N/de4FI+lKC1vfj9Odb1TcNdNhMyeis3GWhO06Sclbb+ONLnRSdWuKLe3E3rc+xych1or
-	 Zzsl1OF1ZnrAe74kMou6oeOSMhtuMAphs8FFZc7sCvXo8OlGG4sb3MxC+ML5fzS30T8qB
-	 UzjzxCrVm77/lyIz8pI5aU0n3psYk6pUxsHR6bQztvFZQcv1CFOGCxXMitJK2+nDJ+A==
+	 Date:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qgNSpkZQ+AKSF1l5oL1bLfNc1CexTaKkJTHvv1yRvks=;
+	b=i6NbhyAHZrkiUYaGIxMqrZV7nzQi0vSgIY8pS2zW12BRk8T5zkQM76a/u/A1WF7k9uM5
+	 uIVbP9ZxhmVzrfzDuJUNiAHvXvWvQsVZjG4TR6PkcFSIbEuw45WZ5wjU7Usc9e3QUa+KA
+	 4gib31fxKDcsY32azVca7wU9Kg6MRUgO5vhcCRx1CjsYcIVWWT1MAwh09Qcq+HYtSAnnP
+	 FSe/ur0Fevi6kEL+FoITFccg3X3V6cllsFX9Q1m+Lz/T7U0VFzHrw7RH6RMS8TAksC913
+	 SjL1UGKz1ac5reg4kqMTvC/nzTAW9Zj7RxnRg9FzFf1t/hYdi7Iy0QCYj7gqfDNoyxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=BymkiB6o;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=QK8wE+xC;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11223606A31A;
-	Sun, 27 Dec 2026 05:20:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11223606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8C5AB606A32A;
+	Sun, 27 Dec 2026 05:20:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C5AB606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=BymkiB6o
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=QK8wE+xC
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 802C8C9313; Sun, 27 Dec 2026 14:20:28 +0900 (JST)
+	id A9801C935A; Sun, 27 Dec 2026 14:20:32 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798348828;
-	bh=Bk3R8qGYoPuHCI5xmalHF6LuUi+J5irZSKoeWQRPRwg=;
-	h=From:To:Cc:Subject:Date:From;
-	b=BymkiB6oy4LD9jwOJgbhupaDIPWwgcceqELVVtnyvNisKymupPM+6VKgHdCycXr3o
-	 3IOo1MaKtL75dG7PJAjDNe+s0MvvgGeOB2AQ58JOXkQZQBvuO+JaFz3PMUnraqGGZk
-	 ZH9xSBrormgaBTKreuZsjeS20YigRaOFNfP4/qZplhxGPjU1GWiIV/vqD1viZewQAc
-	 7Wz0BN7vaZCQG0goe3fWAqN6GXuKZbsPdqXbLb+nwTyuwXkV7+r5r7CVbve3r4oPbz
-	 VIJTx71/T/K/nZU50CTcHKZJ1S3Qkf4mfP2DpEKgCEKWL+i9Hy8FrDV8wTKLFVK3JF
-	 ipn4QK5p9W9Iw==
+	s=bambi; t=1798348832;
+	bh=U3DaLGW5Pix/GFN4dgMpZxPF0zoiuHu33SDDHSElHQc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=QK8wE+xCLUFHb7l5MsgBMQX+TohiN2PhqR3m9rhFzCDsVDVUD1h5tMYGxm5E4UXW6
+	 1Xe9NIoe8ggEbpBFSwW79davVLg/x+LHh5h52YBkw403CjeR+ercz6t78sulN3GtQd
+	 lvRZkG77tpE0BsTua2m/Ff1tsejFxbMc6Fkf62YyE3MuAdHjcqnDUUbhInj5X4Im6E
+	 Qr5+yAEivqh+QbH8LezrUACKPKEsxfcqhOphK1oOwsAeOJzJa+jHYRXYBmLXTxXTbv
+	 c5iAHg4TPIbXdUB1dIdjKWtjvJxmNKgYF0rz4ZZhag/Nf7CGpXGl1QFuzpfekj191s
+	 oYyikmyTyR+UQ==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
 	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH 00/11] fs/ntfs3: fix the names, file handles and permissions of streams
-Message-ID: <20261227-ntfs3-stream-names-0@snowrabbit.org>
-Date: Sun, 27 Dec 2026 14:20:26 +0900
+Subject: [PATCH 02/11] fs/ntfs3: put the entry back if its replacement does not fit
+Message-ID: <20261227-ntfs3-stream-names-2@snowrabbit.org>
+Date: Sun, 27 Dec 2026 14:20:28 +0900
+In-Reply-To: <20261227-ntfs3-stream-names-0@snowrabbit.org>
+References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,83 +64,167 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 
-"mv a b" over an old "b" leaves "b:s" as the stream of the old "b".
-"mv x f:s" makes a directory entry "f", or replaces "f" if there is one.
-Reading "f:s" over NFS returns the data of "f". After a new mount, POSIX
-ACLs are ignored in permission checks until somebody runs getfacl. This
-series fixes these and some bugs beside them.
+indx_delete_entry() replaces an entry of a node or of the root with the
+next entry from a leaf, which can have a longer name. If there is no room
+for it, the root or the node has to be split, and that needs memory and
+clusters. When it failed, unlink() returned an error, but the file of the
+replacement had lost its name. If the entry was in the root, the file to
+delete had lost its name too, and the pointer to the subtree was lost with
+all names in it.
 
-Patches 1 and 3 are about names with a colon that end up as the name of
-the file or of the directory. shaos reported the rename on 20 October
-("an ADS rename target can overwrite a base file"), and I could reproduce
-it.
+Keep a copy of the entry. On error put it back, and the replacement into
+its leaf, where the room is still free.
 
-Patches 2 and 4 are not about streams. If unlink() had to split the root
-of a directory index and there was no free cluster, it returned ENOSPC
-and 114 of the other names in a directory of 400 files could not be found
-any more. If rename() failed after it had unlinked the target, the target
-was lost with its data.
+This helps if there is no free cluster, or if an allocation fails before
+the root is emptied. It does not help if indx_new() fails in
+indx_insert_into_root(). The entries of the root are gone by then, and
+the old entry is not put back. Maciej Sadowniczyk has reported that case,
+and also that the NTFS_DIRTY_ERROR set for it is lost at umount if the
+volume was marked dirty before.
 
-Patch 5 refuses a hard link to a stream, which left a broken name behind.
-Patch 6 needs that, and drops the names of the streams when the file is
-removed or renamed. In a test that renames, removes and creates files in
-a loop, 699 of 1140 looks at a stream found the wrong one. With the patch
-it was 0 of 2248.
+Fixes: 82cae269cfa9 ("fs/ntfs3: Add initialization of super block")
+Cc: stable@vger.kernel.org
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+ fs/ntfs3/index.c | 90 +++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 85 insertions(+), 5 deletions(-)
 
-Patch 7 gives streams file handles of their own, which fail with ESTALE.
-
-Patch 8 brings the ACLs back into the permission checks. It does not need
-the others. Patch 10 reads ACLs of more than 4096 bytes, which could be
-written but not read. With patches 9 and 11 the streams follow the ACL,
-the owner and the mode of their file. Until now each stream inode had a
-copy that was not updated.
-
-Two cases remain. If an allocation fails in indx_new(), the root has been
-emptied already, and patch 2 cannot bring the names back. Maciej
-Sadowniczyk reported that on 31 October. And if a stream is removed and
-created again while its old inode is still there, the create fails with
-EINVAL.
-
-I tested the series on the ntfs3 master, at 3399c2334823 with "-o ads",
-with KASAN and lockdep. In the test where allocations fail during an
-unlink, lockdep was off, because ntfs_readdir() had unlocked twice before
-that, and lockdep stops at its first report.
-
-Two tests that change a file and its streams at the same time crash the
-plain master, in ntfs_iget5_flags() and in ntfs_test_inode(). With this
-series they still do. With the stream series of Richard Varone and Piyus
-Kedia and the two patches of Shawn Shao applied first, they pass.
-
-Some patches on the list touch the same lines. After Piyus Kedia's
-series, patch 3 needs a small change, and after Shawn Shao's "mark the
-base inode dirty after ADS unlink", patch 6 does. I can send them in that
-form.
-
-Showta Ishizaki (11):
-  fs/ntfs3: do not make a directory entry from the name of a stream
-  fs/ntfs3: put the entry back if its replacement does not fit
-  fs/ntfs3: do not take a directory for a stream of itself
-  fs/ntfs3: put the target of a failed rename back
-  fs/ntfs3: do not make a hard link to a stream
-  fs/ntfs3: drop the names of a stream with the name of its file
-  fs/ntfs3: do not decode the file handle of a stream to its file
-  fs/ntfs3: read POSIX ACLs in permission checks again
-  fs/ntfs3: let streams follow the ACL of their file
-  fs/ntfs3: read ACLs of more than PATH_MAX bytes
-  fs/ntfs3: let streams follow the permissions of their file
-
- fs/ntfs3/file.c    |  61 ++++++++++++++++-
- fs/ntfs3/frecord.c |   6 +-
- fs/ntfs3/index.c   |  90 ++++++++++++++++++++++--
- fs/ntfs3/inode.c   | 147 +++++++++++++++++++++++++++++++++------
- fs/ntfs3/namei.c   | 166 +++++++++++++++++++++++++++++++++++++++++----
- fs/ntfs3/ntfs_fs.h |  23 ++++++-
- fs/ntfs3/super.c   |  11 +++
- fs/ntfs3/xattr.c   |  71 +++++++++++--------
- 8 files changed, 501 insertions(+), 74 deletions(-)
-
-
-base-commit: 3399c2334823973959d41809a8a1b1d467f75ff9
+diff --git a/fs/ntfs3/index.c b/fs/ntfs3/index.c
+index 520e5a9ca7d..72f637aacb8 100644
+--- a/fs/ntfs3/index.c
++++ b/fs/ntfs3/index.c
+@@ -2379,6 +2379,61 @@ out:
+ 	return err;
+ }
+ 
++/*
++ * indx_undo_replace - Put back what indx_delete_entry() took out.
++ *
++ * @fnd:	path to the deleted entry.
++ * @level:	its level, 0 for the root.
++ * @vbn:	its node, if it was not in the root.
++ * @used:	bytes in use there without the deleted entry.
++ * @old_de:	the deleted entry, with its sub_vcn.
++ * @re:		the entry that was taken from below to replace it.
++ */
++static bool indx_undo_replace(struct ntfs_index *indx, struct ntfs_inode *ni,
++			      struct ntfs_fnd *fnd, int level, __le64 vbn,
++			      u32 used,
++			      const struct NTFS_DE *old_de, struct NTFS_DE *re,
++			      const void *ctx, NTFS_CMP_FUNC cmp)
++{
++	struct INDEX_ROOT *root;
++	struct INDEX_HDR *hdr;
++	struct mft_inode *mi;
++	struct indx_node *n;
++
++	if (level) {
++		/* The failed insert can have cleared or refilled fnd. */
++		if (fnd->level < level)
++			return false;
++		n = fnd->nodes[level - 1];
++		if (n->index->vbn != vbn)
++			return false;
++		hdr = &n->index->ihdr;
++	} else {
++		root = indx_get_root(indx, ni, NULL, &mi);
++		if (!root)
++			return false;
++		hdr = &root->ihdr;
++	}
++
++	/* The entries can be in another node now. */
++	if (le32_to_cpu(hdr->used) != used)
++		return false;
++
++	if (!hdr_insert_de(indx, hdr, old_de, NULL, ctx, cmp))
++		return false;
++
++	if (level)
++		indx_write(indx, ni, n, 0);
++	else
++		mi->dirty = true;
++
++	/* Back to the leaf, where no sub_vcn is needed. */
++	re->flags &= ~NTFS_IE_HAS_SUBNODES;
++	le16_sub_cpu(&re->size, sizeof(u64));
++
++	return !indx_insert_entry(indx, ni, re, ctx, NULL, 1);
++}
++
+ /*
+  * indx_delete_entry - Delete an entry from the index.
+  */
+@@ -2390,13 +2445,13 @@ int indx_delete_entry(struct ntfs_index *indx, struct ntfs_inode *ni,
+ 	struct INDEX_HDR *hdr;
+ 	struct ntfs_fnd *fnd, *fnd2;
+ 	struct INDEX_BUFFER *ib;
+-	struct NTFS_DE *e, *re, *next, *prev, *me;
++	struct NTFS_DE *e, *re, *next, *prev, *me, *old_de;
+ 	struct indx_node *n, *n2d = NULL;
+-	__le64 sub_vbn;
++	__le64 sub_vbn, vbn;
+ 	int level, level2;
+ 	struct ATTRIB *attr;
+ 	struct mft_inode *mi;
+-	u32 e_size, root_size, new_root_size;
++	u32 e_size, root_size, new_root_size, used;
+ 	size_t trim_bit;
+ 	const struct INDEX_NAMES *in;
+ 	NTFS_CMP_FUNC cmp;
+@@ -2483,13 +2538,31 @@ int indx_delete_entry(struct ntfs_index *indx, struct ntfs_inode *ni,
+ 		 */
+ 		next = de_get_next(e);
+ 
++		/* The replacement can be longer. Keep a copy for undo. */
++		old_de = kmemdup(e, e_size, GFP_NOFS);
++		if (!old_de) {
++			err = -ENOMEM;
++			goto out;
++		}
++
+ 		err = indx_get_entry_to_replace(indx, ni, next, &re, fnd2);
+-		if (err)
++		if (err) {
++			kfree(old_de);
+ 			goto out;
++		}
+ 
+ 		if (re) {
+ 			de_set_vbn_le(re, de_get_vbn_le(e));
+-			hdr_delete_de(hdr, e);
++			if (!hdr_delete_de(hdr, e)) {
++				/* The header is corrupt. */
++				ntfs_set_state(ni->mi.sbi, NTFS_DIRTY_ERROR);
++				kfree(re);
++				kfree(old_de);
++				err = -EINVAL;
++				goto out;
++			}
++			used = le32_to_cpu(hdr->used);
++			vbn = level ? ib->vbn : 0;
+ 
+ 			err = level ? indx_insert_into_buffer(indx, ni, root,
+ 							      re, ctx,
+@@ -2497,11 +2570,18 @@ int indx_delete_entry(struct ntfs_index *indx, struct ntfs_inode *ni,
+ 							      fnd, cmp) :
+ 				      indx_insert_into_root(indx, ni, re, e,
+ 							    ctx, fnd, 0, cmp);
++			if (err && !indx_undo_replace(indx, ni, fnd, level,
++						      vbn, used, old_de, re,
++						      ctx, cmp))
++				ntfs_set_state(ni->mi.sbi, NTFS_DIRTY_ERROR);
+ 			kfree(re);
++			kfree(old_de);
+ 
+ 			if (err)
+ 				goto out;
+ 		} else {
++			kfree(old_de);
++
+ 			/*
+ 			 * There is no replacement for the current entry.
+ 			 * This means that the subtree rooted at its node
 -- 
 2.54.0 (Apple Git-157)
 
