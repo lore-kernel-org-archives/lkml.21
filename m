@@ -1,60 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798358794;
-	b=XZ6FH9J4JumGYn+6LcXKLHjg/+lVZ9bh+mDxDHuR4IT19lDhLxaGGU2ku1fsVgw7rA3u
-	 21/nCPWJom9/wJcwwQOmzAjk8fyM8Rwlr1jxtbV/kZGn7cBXTA0Zico14HSAmrK8lR1rk
-	 kUsCclU8JIOdauQL2NbVTzfA8O7dMu20ACgMJtO0ojIut6C4GoKOoouuNpCWYZ92WwcEM
-	 ulaAPZZuM9Sycz2dqK0WE+YOA1PFVvn0fkhM7bm6JshTulTu8c8imw366gGkIn/chghyr
-	 OxBvH8NqSLzzclK3Qvrvw11+/Sdh/Dqhmpff0VWKMcUtDPrJKVxQ1xTULEw6cf3gMzw==
+	t=1798358876;
+	b=tWe/es4QKxCV4pw+wY0J1V3EhkR2gdKbwAYjHcOWm9q6CHpma+C/KOR1T6hBFKeNzEsX
+	 hDTqK9mu5PdMaKEmbSqs6aAr7RLBNd0lZtx/3o6hxgE/ayOQ8smMDXx5/ng7YrGyV69Yp
+	 cMFRHuVSZ0BgCMvc8J8IwA129Pq4ZyWDmheAEyAJWCgm2t06PkDZRFtg+YO34oZSuiTAb
+	 WChDfmS8heAA2cUFIKh3DH3x0iRM64RqEjXz++vH0QBKCvhYdAGJLOXnvZBu/75ePMGsB
+	 uIjDYaignixvi7ONvOmWT9WClz/NhoUETqXFMs1zZKw1m2IEpw5LRkzzpjkU5O2UfQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798358794;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Z0L0xFXsU2VuKkDYWvs/bW2PepSYmPPAMyAMI0xeyaU=;
-	b=eECOqMJkqiS8DEMtliLWqwqEvo9fG1V/bomdbsIlqYu79qdbr5HtoCZc2JvKWhNzEexo
-	 Q+hYykHFu07CzTHT2WYMFhdRfhRCfKl2j6F2T8naAWUDBrq5RvPs1/Vv/417EoEFtRKEK
-	 yDFunbn2Y2pGAiXPTPn9yACLsxNMdbtxoKxrkyxu57MUlbakF0HI0spLcJ4m/L1zA53kM
-	 1OS2+CotUzujaoyRB841aNesMxZXcN6aPq79f5Hl8dZSNpJFiznWtLnWvLDujsr68AymH
-	 44EbdtJCsxkznMURNDetH3RsH8OYubDP1l2ueMeYlSWHKsgxoOnlLUFIALhumw97KfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798358876;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+bTyy9c+8BzW6Po0+qWll/CDwY2RoknoYQDa+Pqox6Q=;
+	b=Xuv9fS7zXY4st8+beEaATd/Gq3AgUTlCE+IZO5/crWKA4Bt4o7N8DApOlgVNCHZJcIY8
+	 /EViCuK3QCk3edTaKLJRER+mEJSM3MnXaEep9ibNnN12Ns432dkYgo2wZp61JwdufbBr/
+	 1c6U7VJSKfZhzYNdPci0emkZ0g6nvzbFejPqaQ3H8DUgocwunFgW3xdI/Z5C9+5jLXjt3
+	 B5APnNliQeYm2DsKe+7Pb2m2+eo7PaoQ9HZ1fI46Y+MMGCKVqCv9Rx85t4Hepqijhyh+2
+	 BMN8ca049+5TYuU2o7mnoMdZHPb+EgOFDz/08qs+24DSHr57H9438JkofpLG8LidQzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOGU8nBA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ptd2WSPu;
+	arc=none smtp.remote-ip=74.125.225.137
+Received: from mail-wm2-f9.google.com (mail-wm2-f9.google.com [74.125.225.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A41F606A31A;
-	Sun, 27 Dec 2026 08:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90380606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 08:07:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90380606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOGU8nBA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 628641F000DA;
-	Sun, 27 Dec 2026 08:06:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798358794;
-	bh=Z0L0xFXsU2VuKkDYWvs/bW2PepSYmPPAMyAMI0xeyaU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=oOGU8nBAG3ygqnN3TRXw11mORNwYC/+dLkaRNrtOmQaplEpTK+/fc94BWlLFqcGP2
-	 cnj33iQSutgxSno4w6W83py3VlofyWGfE7oSk8GEHdhNQpUI/6O6RiSQOvXDKWTgaH
-	 pZkquZ8nRjF14ggxZbF2jmjTNoBSI8LiE609I9DQIDoVKGlLrGXvW1SGTrKjYsPzPf
-	 Yt4QwldhqZghFdpkO270yeT4h/U7j0ZwBnQ+F2gD+YZ/kFWtShnDPDlptr1/X3gQUA
-	 K4uNK+vY3IL/wkgnJN5tf3vcdOukkaO5hl6LrmUQiWLLlknc0MKq7BBnAKYLWxF+mJ
-	 D33Vs70HXgQpw==
-Subject: Re: [PATCH net] net: systemport: Stop RDMA and UniMAC before freeing
- RX ring on resume
-From: netdev-bot+sashiko@kernel.org
-To: alexguo1023@gmail.com
-Cc: florian.fainelli@broadcom.com, bcm-kernel-feedback-list@broadcom.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, f.fainelli@gmail.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Sun, 27 Dec 2026 08:06:32 +0000
-Message-ID: <179835879292.179043.8031360771899915888@kernel.org>
-In-Reply-To: <179801227981.3131752.13658350696527818514@gmail.com>
-References: <179801227981.3131752.13658350696527818514@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ptd2WSPu
+Received: by mail-wm2-f9.google.com with SMTP id 5b1f17b1804b1-4bdd3968dedso11601525e9.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:07:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798358874; x=1798963674; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+bTyy9c+8BzW6Po0+qWll/CDwY2RoknoYQDa+Pqox6Q=;
+        b=ptd2WSPuIk68bQuRHAvOy7yHcTBkvQTnx00AGMKqJi/PLKpgpXCrAALdHrLtk6ivnI
+         BrnTptJbT/N02yyDnuWQYxiNXSN0uzslV6kja+uSqSQoWA38aWkigyHdEaZvNrVgt0Vz
+         gK5xrGQvuZFhzS3G8I0ER8F6G+ETYD8+b3zilXAg3E10lCyuXIVZZ2OfCffICkiIS3l1
+         P3jicf59+E5uu2IA86OBCXKSci4yXxeolF/zp031mNs3se+H+eGxIwUE8obiI7thuMW6
+         9W/nUoNVnIFty20LTSnjhkziRSE0ZfF/81pPNcmgjPu9NoLpyEe33YsZEkJx07AQ+AQx
+         YVsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798358874; x=1798963674;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+bTyy9c+8BzW6Po0+qWll/CDwY2RoknoYQDa+Pqox6Q=;
+        b=jH8XosYR7dshhwH2tcnZ263ljh0TJwh8adSpoyBljah3FE7rJ5YBvaDfmKP34PS3o2
+         QCUkjBs+GK9uoOezT6OzcgEoVkYedZgkGpmP7hx4GCJ9bH3VNckJMNPeQgKr3BIEQQIr
+         9XHUY6e8FLFx6RNVTQMIPxmulGFkQNBLidYJYvoDlGG22L3AonZqECJPj6ETChgW2dlC
+         lV565WiEsfKQPq+gaYLvkRjMh0EuzSoEJ0wmzeVVODSeck1TS+IseRgzy2wjc7QjkUgZ
+         I8qAQkozuDnDaQRL4idNrm7Y3e1YqtuWQhD4QYuP2UXwPTC6y44EKNXQogUxtAh8UP7/
+         p7pA==
+X-Forwarded-Encrypted: i=1; AL+hErEeaiP2GPwQsXRaZBHnuLIprjQEQsg6uSQ9GIIZ7Ma8paomoKSjtXWSHiQzqjsP8tLwUp72kqf33pazbuY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjDJ0xQN2NcCtmlIPbCgMnxZDUYBPAQ+rqwvUMZqFnk8cvQb+1
+	vWWg5UigpvYbY2vfmxfIfKq85w3X5zig9d5ifrjrQWdk8sf2h9Ia4gfM
+X-Gm-Gg: AZFdTZeotKGzTp+NHKFQScq8beVmdVxMOUm2B0+DK9NeLgPcdP3MSvGjpVuu09Tp/WW
+	80Ds2/4bMF6K++YQfcj1+3+TZf27x0P9kQDHxT+LbnVeR5iI7D3ZFCc56XkYy4/onYTGD9IuR6c
+	PW63IDwWkSlJ//3rEpkHzGoWe+kxw7ctx2Oq2RFXiMvGP5+n5NejGVXvOuE92bSnTAb0Q8JkZPp
+	xnjOf6BDHWgJghYllKR2QEiIq2iHDxu5esF1I5q+Ffcs5+WL3mI3X092PZ+66Qr9wc8fGAvfJr3
+	5OSclnXE9HvpQ/wOOCAbltT98qHdwyqhKlavMYI9b49VVlhudi1vJEJ+BBO4Wh+1dLLqtAJcRKV
+	UKgMygtheb6A2PZDW4BoeK65e9CT/UWntL8RPSgaxYq6NL7FgEds4D8HHp7eCBtAx3P3odBGKo3
+	qjXX0v43Q/uojiaGxYZch9OFUukyUGkjVTq8Q/yOO8zxsNPLV2K8gjt9G2ILd8/CJDkHsZx1feK
+	ayCIegq6QHaZem2naiG8GzCXeb86kMwarNGvY4UNRi3Cjo1Cc2Ol56gaEqo+lM1MLjKPEfh49bt
+	jdLT5eMEOgJFgdIP85uV/53AX/vbwGhZ9eq/ec8ioLAxn1bNU0ocDVOMjyGx8t3jq14SqvdlwZB
+	XgnZO7njBC7qZcC4vApn3JP9y
+X-Received: by 2002:a05:600c:4ed3:b0:4bd:b775:74eb with SMTP id 5b1f17b1804b1-4bdcf8b89fdmr275543735e9.29.1798358873752;
+        Sun, 27 Dec 2026 00:07:53 -0800 (PST)
+Received: from DESKTOP-6M0DCTC.localdomain ([187.52.242.65])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm567147755e9.15.2026.12.27.00.07.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 00:07:52 -0800 (PST)
+From: Muhammad Abdullah Maaz <krnlbash@gmail.com>
+To: Scott Branden <scott.branden@broadcom.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Subject: [PATCH] misc: bcm-vk: fix false fortify panic when appending inband SGL
+Date: Sun, 27 Dec 2026 13:07:18 +0500
+Message-ID: <20261227080718.350-1-krnlbash@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,244 +100,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+bcm_vk_write() allocates room for the message plus ib_sgl_size extra
+bytes, but sets to_v_blks to the size of the message only.
+bcm_vk_append_ib_sgl() then copies the scatter lists to
+to_v_msg[to_v_blks], and to_v_blks is only raised after it returns.
 
-Critical: 0 · High: 1 (1) · Medium: 2 (2) · Low: 1
+As to_v_msg[] is __counted_by(to_v_blks), the space left at that point
+is computed as zero. With CONFIG_FORTIFY_SOURCE=y and a compiler which
+tracks the count for this access (seen with GCC 16.2), the check in
+memcpy() fails and the kernel hits a BUG() on a valid copy. Embedding is
+enabled by default, so sending a buffer with a short enough scatter
+list should be enough to hit this.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Raise to_v_blks before each copy. GCC reads the count where the array is
+referenced, so compute the destination after the update instead of
+keeping a pointer to the old end. The final count is the same as before,
+so drop the update in the caller.
 
-- [High] The new out_disable_rdma path in bcm_sysport_resume()
-  (drivers/net/ethernet/broadcom/bcmsysport.c) calls…
-- [Medium] In bcm_sysport_resume()
-  (drivers/net/ethernet/broadcom/bcmsysport.c), a timeout from…
-- [Medium] When tdma_enable_set(priv, 1) times out in
-  bcm_sysport_resume() (drivers/net/ethernet/broadcom/bcmsysport.c),…
-- [Low] The commit message says the new bcm_sysport_resume() error path
-  disables UniMAC RX/TX and RDMA 'in the same order as…
+The problem was found by comparing the fortify checks which GCC and
+Clang emit for __counted_by arrays, with the help of an AI assistant
+(Claude), which also wrote the fix and this changelog.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but after any
-  bcm_sysport_resume() failure, including the TDMA timeout path modified…
-- [Medium] This problem wasn't introduced by this patch, but
-  bcm_sysport_open() in drivers/net/ethernet/broadcom/bcmsysport.c has…
-- [Medium] This problem wasn't introduced by this patch, but wol_clk is
-  enabled and disabled under different conditions in…
+Build tested with GCC 16.2 and Clang 23.1.7. The function was also run
+in userspace with fortified string functions: the old code aborts with
+GCC, the new code gives the expected buffer and count with both. It was
+not tested on hardware.
 
---
+Fixes: 3c69d52e3e12 ("misc: bcm-vk: Annotate struct bcm_vk_wkent with __counted_by")
+Signed-off-by: Muhammad Abdullah Maaz <krnlbash@gmail.com>
+---
+ drivers/misc/bcm-vk/bcm_vk_msg.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-net: systemport: Stop RDMA and UniMAC before freeing RX ring on resume
-
-This commit adds an out_disable_rdma label to bcm_sysport_resume(). When
-enabling TDMA times out, the UniMAC RX/TX and RDMA are now disabled before
-the RX and TX rings are freed.
-
-> Disable the UniMAC RX/TX and RDMA before freeing the rings on this error
-> path, in the same order as bcm_sysport_suspend().
-
-[Severity: Low]
-This isn't a bug, but is the ordering statement accurate?
-
-In drivers/net/ethernet/broadcom/bcmsysport.c, bcm_sysport_suspend() does:
-
-	umac_enable_set(priv, CMD_RX_EN, 0);
-	ret = rdma_enable_set(priv, 0);
-	...
-	ret = tdma_enable_set(priv, 0);
-	...
-	/* Wait for a packet boundary */
-	usleep_range(2000, 3000);
-
-	umac_enable_set(priv, CMD_TX_EN, 0);
-
-The new path in bcm_sysport_resume() disables UniMAC RX and TX together
-before RDMA, and has no TDMA disable step.
-
-Could the wording be corrected, or the sequence changed to match suspend?
-
-> diff --git a/drivers/net/ethernet/broadcom/bcmsysport.c b/drivers/net/ethernet/broadcom/bcmsysport.c
-> index 0902dd0dd94bc..4b55406c8e09b 100644
-> --- a/drivers/net/ethernet/broadcom/bcmsysport.c
-> +++ b/drivers/net/ethernet/broadcom/bcmsysport.c
-> @@ -2863,7 +2863,7 @@ static int __maybe_unused bcm_sysport_resume(struct device *d)
->  	ret = tdma_enable_set(priv, 1);
->  	if (ret) {
->  		netdev_err(dev, "TDMA timeout!\n");
-> -		goto out_free_rx_ring;
-> +		goto out_disable_rdma;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but does bcm_sysport_open() in
-drivers/net/ethernet/broadcom/bcmsysport.c need the same fix?
-
-If tdma_enable_set(priv, 1) times out there after rdma_enable_set(priv, 1)
-has succeeded, the unwind is:
-
-out_clear_rx_int:
-	intrl2_0_mask_set(priv, INTRL2_0_RDMA_MBDONE | INTRL2_0_TX_RING_FULL);
-out_free_rx_ring:
-	bcm_sysport_fini_rx_ring(priv);
-
-This only masks interrupts, so the RX buffers are unmapped and freed while
-RDMA is still enabled.
-
-UniMAC RX has not been turned on yet at that point in open, so new frames
-should not be arriving, but the "Caller should ensure RDMA is disabled"
-requirement in bcm_sysport_fini_rx_ring() is still not met.
-
-TDMA_EN also stays set in TDMA_CONTROL when the clock is released. On a
-later open, bcm_sysport_init_tx_ring() updates TDMA_CONTROL with a
-read-modify-write. Would that preserve the stale TDMA_EN while the TX rings
-are being reprogrammed?
-
->  	}
->  
->  	phy_resume(dev->phydev);
-> @@ -2874,6 +2874,9 @@ static int __maybe_unused bcm_sysport_resume(struct device *d)
->  
->  	return 0;
->  
-> +out_disable_rdma:
-> +	umac_enable_set(priv, CMD_RX_EN | CMD_TX_EN, 0);
-
-[Severity: Medium]
-Should this unwind in bcm_sysport_resume()
-(drivers/net/ethernet/broadcom/bcmsysport.c) also call
-tdma_enable_set(priv, 0) before UniMAC TX is disabled?
-
-tdma_enable_set(priv, 1) writes TDMA_EN before polling and does not clear it
-when it returns -ETIMEDOUT:
-
-	tdma_writel(priv, reg, TDMA_CONTROL);
-
-	/* Poll for TMDA disabling completion */
-	do {
-		...
-	} while (timeout-- > 0);
-
-The path then calls bcm_sysport_fini_tx_ring() for every queue and releases
-the clock with TDMA_EN still set.
-
-If the engine comes up after the poll window, the TX rings would be torn down
-with TDMA running, while bcm_sysport_fini_tx_ring() says "Caller should stop
-the TDMA engine".
-
-> +	rdma_enable_set(priv, 0);
-
-[Severity: High]
-What happens if this rdma_enable_set(priv, 0) call in bcm_sysport_resume()
-(drivers/net/ethernet/broadcom/bcmsysport.c) times out?
-
-The return value is ignored. If RDMA_STATUS never reports RDMA_DISABLED
-within the poll window, the helper returns -ETIMEDOUT and the code still
-falls through to bcm_sysport_fini_rx_ring().
-
-That function only warns, then unmaps and frees every RX buffer:
-
-	reg = rdma_readl(priv, RDMA_STATUS);
-	if (!(reg & RDMA_DISABLED))
-		netdev_warn(priv->netdev, "RDMA not stopped!\n");
-
-Can the RX DMA engine still write into the freed skbs in that case?
-
-bcm_sysport_suspend() and bcm_sysport_stop() both check this result and
-return without freeing the rings, for example in bcm_sysport_suspend():
-
-	ret = rdma_enable_set(priv, 0);
-	if (ret) {
-		netdev_err(dev, "RDMA timeout!\n");
-		return ret;
-	}
-
-Could this path skip bcm_sysport_fini_rx_ring() when RDMA does not stop?
-
->  out_free_rx_ring:
-
-[Severity: Medium]
-Should the earlier RDMA enable failure in bcm_sysport_resume()
-(drivers/net/ethernet/broadcom/bcmsysport.c) also go through an RDMA disable
-step? It still jumps to this label, below the new shutdown code:
-
-	ret = rdma_enable_set(priv, 1);
-	if (ret) {
-		netdev_err(dev, "failed to enable RDMA\n");
-		goto out_free_rx_ring;
-	}
-
-rdma_enable_set() writes RDMA_EN before polling and does not roll it back on
--ETIMEDOUT, so the RX buffers are unmapped and freed with the engine still
-commanded on.
-
-If the engine starts after the poll window and before the clock is released,
-and there is data in the RX path, can it write into freed memory?
-
-UniMAC RX is off at this point, but bcm_sysport_suspend() skips the RX flush
-when priv->wolopts is set, so leftover frames may be possible after
-Wake-on-LAN.
-
->  	bcm_sysport_fini_rx_ring(priv);
->  out_free_tx_rings:
-
-[Severity: High]
-This is a pre-existing issue, not introduced by this patch, but can a failed
-bcm_sysport_resume() (drivers/net/ethernet/broadcom/bcmsysport.c) lead to a
-permanent hang on the next ifdown, driver unbind or suspend?
-
-After any resume failure, including the TDMA timeout handled here,
-netif_running() is still true, but priv->napi was disabled in suspend and is
-only re-enabled by bcm_sysport_netif_start() on success:
-
-bcm_sysport_suspend()
-  bcm_sysport_netif_stop()
-    napi_disable(&priv->napi)
-
-bcm_sysport_resume()
-  fails, bcm_sysport_netif_start() is not reached
-
-ifdown, unbind or the next suspend
-  bcm_sysport_netif_stop()
-    napi_disable(&priv->napi)
-
-The second napi_disable() waits in napi_disable_locked() (net/core/dev.c)
-with no timeout:
-
-	while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
-		usleep_range(20, 200);
-		val = READ_ONCE(n->state);
-	}
-
-Both bits are still set from the first disable, so would this loop ever
-finish? On ifdown or unbind, RTNL is held while it waits.
-
-If the hang were avoided, bcm_sysport_stop() would then access registers with
-the clock off and call clk_disable_unprepare(priv->clk) a second time.
-
-[Severity: Medium]
-This is also a pre-existing issue, not introduced by this patch, but can
-priv->wol_clk become unbalanced between bcm_sysport_suspend() and
-bcm_sysport_resume() in drivers/net/ethernet/broadcom/bcmsysport.c?
-
-bcm_sysport_suspend() enables it under two conditions:
-
-	if (device_may_wakeup(d) && priv->wolopts) {
-		clk_prepare_enable(priv->wol_clk);
-
-while bcm_sysport_resume() only checks one:
-
-	if (priv->wolopts)
-		clk_disable_unprepare(priv->wol_clk);
-
-If WoL is configured through ethtool and wakeup is then disabled through the
-device's power/wakeup sysfs attribute, wakeup_store() clears the device wakeup
-setting but leaves priv->wolopts set.
-
-Would resume then call clk_disable_unprepare(priv->wol_clk) without a
-matching enable?
-
+diff --git a/drivers/misc/bcm-vk/bcm_vk_msg.c b/drivers/misc/bcm-vk/bcm_vk_msg.c
+index 17114092a284..bbc8ebfc8907 100644
+--- a/drivers/misc/bcm-vk/bcm_vk_msg.c
++++ b/drivers/misc/bcm-vk/bcm_vk_msg.c
+@@ -549,7 +549,7 @@ static u32 bcm_vk_append_ib_sgl(struct bcm_vk *vk,
+ 	struct bcm_vk_msgq __iomem *msgq;
+ 	struct bcm_vk_sync_qinfo *qinfo;
+ 	u32 ib_sgl_size = 0;
+-	u8 *buf = (u8 *)&entry->to_v_msg[entry->to_v_blks];
++	u32 msg_blks = entry->to_v_blks;
+ 	u32 avail;
+ 	u32 q_num;
+ 
+@@ -568,9 +568,16 @@ static u32 bcm_vk_append_ib_sgl(struct bcm_vk *vk,
+ 		if (data[i].address &&
+ 		    (ib_sgl_size + data[i].size) <= vk->ib_sgl_size) {
+ 			item_cnt++;
+-			memcpy(buf, entry->dma[i].sglist, data[i].size);
++			/*
++			 * to_v_msg[] is counted by to_v_blks, so grow the
++			 * count before referencing the appended blocks.
++			 */
++			entry->to_v_blks = msg_blks +
++				DIV_ROUND_UP(ib_sgl_size + data[i].size,
++					     VK_MSGQ_BLK_SIZE);
++			memcpy((u8 *)&entry->to_v_msg[msg_blks] + ib_sgl_size,
++			       entry->dma[i].sglist, data[i].size);
+ 			ib_sgl_size += data[i].size;
+-			buf += data[i].size;
+ 		}
+ 	}
+ 
+@@ -1201,7 +1208,6 @@ ssize_t bcm_vk_write(struct file *p_file,
+ 		/* try to embed inband sgl */
+ 		sgl_extra_blks = bcm_vk_append_ib_sgl(vk, entry, data,
+ 						      num_planes);
+-		entry->to_v_blks += sgl_extra_blks;
+ 		entry->to_v_msg[0].size += sgl_extra_blks;
+ 	} else if (entry->to_v_msg[0].function_id == VK_FID_INIT &&
+ 		   entry->to_v_msg[0].context_id == VK_NEW_CTX) {
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179801227981.3131752.13658350696527818514%40gmail.com
+2.53.0
+
