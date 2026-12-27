@@ -1,54 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798360426;
-	b=VyNr46fUfScCveQ1KKGQh+FCNinpTWKetb/wX9ZU936BsowYAQwjo9OLs17ouckPpj+n
-	 P0tg4KvyofKBw2c6ep25E0p4X2ShsDqhpXND72eBXur3vgBqI3lpxAqt8ZDfMc5VnWJNE
-	 cGUywfXB3xz2nwOkc8Dispn9iSNntZ9iJj4anghR7h0INjYFKlJFCCf5Mvlw7x0vT/OuR
-	 Co7Fdw0y4k/8angAHMEWmCjfJ4aSxJMotmi4vGMqMUXV1H0rip7+fwDt+A/HVLxBzznHs
-	 ltDCuP/osasH9116zaFaw4AetoOymnZFwKPByG8d9V5P1lRf+bj+VZg7Ou2gFtgX0Vw==
+	t=1798360492;
+	b=olI8sE+HoVbQGuaDrC/eW+6BmkfOfgDLnxXiUcrhZ1qu0FayZg97Q/x2o0rA5zwSu+0Q
+	 /O0UGTe1ijYAc4FX8SNy+gyZM0nm3lmOCXC0y4+24PZaHHHKOiJ8GM6L2H6ABU0wVgXUM
+	 urIBVpgmIrWoKH8Z9aVX5T7W3yZ3AzW33BxwiwpUlyRFLGPmWFqy4980ewqOZ0oYTQx76
+	 AM6EYHJoQ3rcDfg4XVtXYole80XyPKwhbtesFhtSe+NGjdizsr8XlLsFB2V1nE78MMkm+
+	 oIk+q7XtQssE771scACeKmiUmcEkZGSyhWgh8tsz86SGid4u7jOXSoGSb87MXRSjkuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798360426;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=NbUsEXzhhWIhSZcEtnGCwX+5zzt3tyy7ibKqNkWrhqQ=;
-	b=qbryK1E15+w/7ZxBCs3XF0XqPNacmR2zNugPkQ773i1WPYTzM+UNiPnO87uozjG6MfO0
-	 2kQlWVRcIU79yPm6k2S0y8XvJnQDpwIBJugaitUDSm8Ud06HmPgUpt3tLRC5G9OZziMIA
-	 W3NR+UdWZDvCEojNJ3tML86m34ikJNlBKzM5WDZZGhg/KTR4MRDjLsOAeIpagHLdWynqA
-	 8RlWvYoGPpF73SWIOufmUsVxVodBwAoVHTK/M02oyGtGKWr6carmTOi0Ty2ij5x4I2c2N
-	 6F8kd5JH66Ig/7S0YvG4K9yoNrFDbcxE3CdyQC4L9R9yy3urB4t1FqZEFpXz0kCWLKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798360492;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=WpeKAJeqI+YzAQHTAs67Mu48H6pwdKoHGR+J7x91EHw=;
+	b=G47f7mPXZ6RJUmEhfPIc4TIJVNKFrcDtWKp2hLB3F7BpENG1nlMm871wXsa9oCLPTY10
+	 SOVWzR7NdlokoNaflmorc2+VMJXNnH5IoUnRjJI83+NdA9wER0jd9uINXANKYWVX2gEMR
+	 dIy1sHuEzVKavEBw4nVWUy/9naxO61w3aK0z4QCvpi/g34DVQx0ElDIGV4vT8sCcf284o
+	 3V422MP4avG3nURPSoAzQchvd4Q9LPSIeAQKtepXCeKI4lwojZ3kW84zQx8tA5p4T2SBi
+	 S8G2Sdi7mT8bOK7IO828xq5dU97cjnlnPIR0iT/XRbX5Mdg6TrvWo/C2hSSO+wX6YAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=RFk687MK;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=RpBxmRTD;
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22522606A320
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 08:33:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22522606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-866bd9cb9a5so1943858a34.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:33:45 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798360425; x=1798965225;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NbUsEXzhhWIhSZcEtnGCwX+5zzt3tyy7ibKqNkWrhqQ=;
-        b=q1mi+e7nEZ8TqxABPPyelskPzTw6u0KB0PDyl/VGJYqvMsMIQygYPAlKSeSueeJPeK
-         a5yfvKicX85ZFkvH6aZSOclgbOXuI8dp7nbOGe0/12v81y7f+D3Fw9ECsJZVLPQzILLp
-         rtXe46bMHEmSDfJ3g3J34qcUDh1gmj7GdSlDa02SyTr6rTmPn+0STSZ/pW18rmceRt3z
-         ybixOF9g1S+pMXHdwCwLbQ6ue6V/ptSBH+7rPrs6tXMGBNCEfjXZAd/UR1Tj22zZA4mo
-         Vwv0Jt51dDEQZP/B+zkYU0jHsQvT8pQTDHHu32VPDSRbTEj+V+01od+ZuCX9KbqbJ8v9
-         ZDOQ==
-X-Forwarded-Encrypted: i=1; AL+hErFRQW9KHsUJWJttrczkccvSiJf1UmVO/NaiYnzkeJXuprC6iTgCpi0qwwd4zh5A7t8E268FauXRiYu8Ue4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEI72qD3SVY9nnrEufvnNIdaCWiWBam3J8SZdE7HHwFU2RzToo2
-	RSso8znluvNMswbpIoutvNV6ui2C9LTwOX20sFbRdevG+o3Zo57VzyCdajmDhjQo+P7HkH7lOl+
-	xTOiSjFJJZ7+6i1qZfr7c8cnI5Mfowgv/jUfr0uIixxIl6n9bu6qcpPY50/o=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA64606A329;
+	Sun, 27 Dec 2026 08:34:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DA64606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=RFk687MK;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=RpBxmRTD
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Date:Subject:From; t=1798360472; bh=WpeKAJeqI+YzAQHTAs67Mu4
+	8H6pwdKoHGR+J7x91EHw=; b=RFk687MKBzx+kOF/8LAp/rMBC2vpJbpGV+YeCat+M8v+VaaF4m
+	lTWUx6ggMi/mzToAU/sGpIoMFtwXG4No25Dg==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Date:Subject:From; t=1798360472; bh=WpeKAJeqI+YzAQHTAs67Mu4
+	8H6pwdKoHGR+J7x91EHw=; b=RpBxmRTD+eBHEz9g3ghzwvHbXO9hMKgQLf7W5FMPUY2MSRv8+F
+	y31d6jirCA6YCTKyONv2vcYacGEDbOA6kvye3Xu8yQqjDwViusWtibp3qNqHuSW+CZOo7xxd54K
+	SuT9SrxHvhXdjmZnPJiTOX5AM6uKYEl1qD5jysga/lY7+MwekI80KLMhwnskej3PuZz3QklgChj
+	sWp+LpbW58azg3GUMzfV5Hg4TDfd1kY8hhsh7vvvPUAvRNZbu3lIJJmeB3RnuC9AsDpksVzNcLT
+	pWw/7HK5Ja8TXvSmJVXHGiq3tjJdWc8LjM6IcF2RaD9Gsv1sPxzLqpOOxdMcMHt+yow==;
+Message-Instance: m=1; h=sha256:bc23wgFnXOcksMsroM1LIV//pf86o+EyURkXCcz9
+	bI8=:dRJ3Uf1ujpNc0t3n6X6brZrPZcZ9xnNsoyXVnUwhgzk=;
+DKIM2-Signature: i=1; m=1; t=1798360472; d=mainlining.org; mf=PGJhcm5hYmFz
+	LmN6ZW1hbkBtYWlubGluaW5nLm9yZz4=; rt=PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFuZGVy
+	c3NvbkBrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtl
+	cm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PH5wb3N0
+	bWFya2V0b3MvdXBzdHJlYW1pbmdAbGlzdHMuc3IuaHQ+,PGJhcm5hYmFzLmN6ZW1hbkBtYWlu
+	bGluaW5nLm9yZz4=,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWFybS1t
+	c21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PHBo
+	b25lLWRldmVsQHZnZXIua2VybmVsLm9yZz4=; s=v2-ed25519-20261206:ed25519-sha256:
+	Kf6U92cNQs9e2lnKe3Mr9fTzRY49C+xSy/cOtJeGWU0mB0kl3m5p+XFeDUnVdNIK7hutkLJu
+	q5UPOYLPRPCYDg==|v2-mldsa44-20261206:mldsa44:JE4o4n5E903k4JkY41m91jBcq6Fw
+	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
+	MDVRbnl+jpS+9gAAAAAAAAAAABMlO0c=|v2-rsa-20261206:rsa-sha256:UVlr1WyRYSTC
+	ruK9iODlBt8FfMAu9+ERVAcWyFGFRxqvm5fn7GWGTa7cf/uK0jec68zlB74WPb31zxfxc2+R
+	mO5qjvtIyDrDRrblfFyXKIkvvqwFkMYmWFqKQlDWRxSuUJ/lEI7k95bQh+M6qX/W/rcUWU7/
+	8Y4KjrsQqafpvSV45470WhnHai6elrRGrKgVOY2KQ29KH2KsyThUlNxBJ5fiKsLA46EnfKbe
+	g4osfa3FkgjQj/8sn3jFjfk/2qz7pca1mKV0h12+uKWmcMYXgnC3Z9or2fO2kxoaPNulrR8g
+	/e+qFkDun/Dyj8eZj7HuEGufNcJzE0Z+1a8muc/hyQ==;
+From: =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>
+Subject: [PATCH 0/2] Add initial support for Redmi Note 7
+Date: Sun, 27 Dec 2026 09:34:26 +0100
+Message-Id: <20261227-xiaomi-onclite-v1-0-be74722d614f@mainlining.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,132 +122,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:164c:b0:4ab:230c:5faa with SMTP id
- 5614622812f47-5899d7b3f6cmr14515011b6e.18.1798360425162; Sun, 27 Dec 2026
- 00:33:45 -0800 (PST)
-Date: Sun, 27 Dec 2026 00:33:45 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b30cd69.00b9346b.be1cf.0754.GAE@google.com>
-Subject: [syzbot] [iommu?] [net?] KMSAN: uninit-value in dma_map_phys
-From: syzbot <syzbot+0be490756ab5ac6cbbb2@syzkaller.appspotmail.com>
-To: almasrymina@google.com, dtatulea@nvidia.com, iommu@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, m.szyprowski@samsung.com, 
-	netdev@vger.kernel.org, pabeni@redhat.com, robin.murphy@arm.com, 
-	sdf@fomichev.me, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ4CIQxA0auQriWBRlh4FeOiQmesUTAwY0gId
+ xd1+Rb/d6hchCucVIfCb6mS04Q9KAg3SitridOABr1FdLoJ5afonMJDNtaWnA8Gj5HIwYxehRd
+ pv+H58nfdr3cO2/cCY3wAUmSwhXIAAAA=
+X-Change-ID: 20261225-xiaomi-onclite-1a56c024daa5
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+ ~postmarketos/upstreaming@lists.sr.ht, 
+ =?utf-8?q?Barnab=C3=A1s_Cz=C3=A9m=C3=A1n?= <barnabas.czeman@mainlining.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798360469; l=697;
+ i=barnabas.czeman@mainlining.org; s=20240730; h=from:subject:message-id;
+ bh=dRJ3Uf1ujpNc0t3n6X6brZrPZcZ9xnNsoyXVnUwhgzk=;
+ b=USjvthslEYgQ7rwWj3nwee7CxOrDqWkqEWVwxn6Tm/cZS6TNEKZ2QlmetpvBhnVFCReVfrPqx
+ 4jpDiN8F9/aBcY7eoQnTpGPm/w0XBYF9JTiwJFUBbFaK0jS2hj0mAmP
+X-Developer-Key: i=barnabas.czeman@mainlining.org; a=ed25519;
+ pk=TWUSIGgwW/Sn4xnX25nw+lszj1AT/A3bzkahn7EhOFc=
 
-Hello,
+Add initial support for SDM632 based Redmi Note 7.
 
-syzbot found the following issue on:
-
-HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=118b216b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=91dc2afa3484dd
-dashboard link: https://syzkaller.appspot.com/bug?extid=0be490756ab5ac6cbbb2
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1144b66b580000
-
-The issue was bisected by AI to:
-
-commit c153da3993549a420d706b8dced0bc2d84335b6f
-Author: Mina Almasry <almasrymina@google.com>
-Date:   Fri Oct 30 08:35:37 2026 +0000
-
-    netdevsim: support devmem RX and TX bindings
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=12a5a1df-ce31-41d2-b67a-fdd0c6ef8ac8
-
-AI-generated root cause summary:
-`page_pool_dma_map()` pre-maps freshly allocated, uninitialized order-0 pages
-(allocated via `alloc_pages_bulk_node()` without `__GFP_ZERO`) using
-`dma_map_page_attrs()` with `DMA_ATTR_SKIP_CPU_SYNC | DMA_ATTR_WEAK_ORDERING`
-and `pool->p.dma_dir`. Because `nsim_create_page_pool()` configures `.dma_dir =
-DMA_BIDIRECTIONAL` and enables `PP_FLAG_DMA_MAP` whenever the `netdevsim` bus
-device has a non-NULL `dma_mask`, `dma_map_phys()` unconditionally calls
-`kmsan_handle_dma(phys, size, DMA_BIDIRECTIONAL)` for non-MMIO mappings without
-accounting for `DMA_ATTR_SKIP_CPU_SYNC`. `kmsan_handle_dma_page()` then runs
-`kmsan_internal_check_memory()` across all 4096 bytes of the newly allocated
-uninitialized page and reports a KMSAN uninit-value bug.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=0be490756ab5ac6cbbb2
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+0be490756ab5ac6cbbb2@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: c153da399354 ("netdevsim: support devmem RX and TX bindings")
-
-8021q: adding VLAN 0 to HW filter on device eth9
-=========
-=====================================================
-BUG: KMSAN: uninit-value in dma_map_phys+0x1b2/0x520 kernel/dma/mapping.c:181
- dma_map_phys+0x1b2/0x520 kernel/dma/mapping.c:181
- dma_map_page_attrs+0xbd/0x120 kernel/dma/mapping.c:202
- page_pool_dma_map+0x11b/0x7e0 net/core/page_pool.c:556
- __page_pool_alloc_netmems_slow+0x458/0xb90 net/core/page_pool.c:647
- page_pool_alloc_netmems+0x146/0x270 net/core/page_pool.c:688
- page_pool_alloc_pages include/net/page_pool/types.h:269 [inline]
- page_pool_dev_alloc_pages include/net/page_pool/helpers.h:104 [inline]
- nsim_pp_hold_write+0x7f6/0x9a0 drivers/net/netdevsim/netdev.c:970
- full_proxy_write+0x1aa/0x380 fs/debugfs/file.c:389
- vfs_write+0x45a/0x15a0 fs/read_write.c:670
- ksys_write+0x1da/0x470 fs/read_write.c:724
- __do_sys_write fs/read_write.c:735 [inline]
- __se_sys_write fs/read_write.c:732 [inline]
- __x64_sys_write+0x97/0xf0 fs/read_write.c:732
- x64_sys_call+0x19ce/0x3350 arch/x86/include/generated/asm/syscalls_64.h:2
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Uninit was created at:
- alloc_pages_bulk_noprof+0x1458/0x2020 mm/page_alloc.c:5420
- alloc_pages_bulk_node_noprof include/linux/gfp.h:231 [inline]
- __page_pool_alloc_netmems_slow+0x2d9/0xb90 net/core/page_pool.c:637
- page_pool_alloc_netmems+0x146/0x270 net/core/page_pool.c:688
- page_pool_alloc_pages include/net/page_pool/types.h:269 [inline]
- page_pool_dev_alloc_pages include/net/page_pool/helpers.h:104 [inline]
- nsim_pp_hold_write+0x7f6/0x9a0 drivers/net/netdevsim/netdev.c:970
- full_proxy_write+0x1aa/0x380 fs/debugfs/file.c:389
- vfs_write+0x45a/0x15a0 fs/read_write.c:670
- ksys_write+0x1da/0x470 fs/read_write.c:724
- __do_sys_write fs/read_write.c:735 [inline]
- __se_sys_write fs/read_write.c:732 [inline]
- __x64_sys_write+0x97/0xf0 fs/read_write.c:732
- x64_sys_call+0x19ce/0x3350 arch/x86/include/generated/asm/syscalls_64.h:2
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Bytes 0-4095 of 4096 are uninitialized
-Memory access of size 4096 starts at ffff88813558f000
-
-CPU: 0 UID: 0 PID: 6149 Comm: syz-executor386 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
-
-
+Signed-off-by: Barnabás Czémán <barnabas.czeman@mainlining.org>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Barnabás Czémán (2):
+      dt-bindings: arm: qcom: Add Xiaomi Redmi 7
+      arm64: dts: qcom: sdm632: Add device tree for Xiaomi Redmi 7
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+ Documentation/devicetree/bindings/arm/qcom.yaml    |   1 +
+ arch/arm64/boot/dts/qcom/Makefile                  |   1 +
+ arch/arm64/boot/dts/qcom/sdm632-xiaomi-onclite.dts | 343 +++++++++++++++++++++
+ 3 files changed, 345 insertions(+)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261225-xiaomi-onclite-1a56c024daa5
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+Best regards,
+--  
+Barnabás Czémán <barnabas.czeman@mainlining.org>
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
