@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798351530;
-	b=4VBwzwDp93OLOWxA3d4hD75ePOKXDnLFGCbX8aaYPGKuhDAH7HapxafhrGIz3zBWUyQf
-	 Qf2futntWHE5nFOWqFAKp6sRtcPi6q6gzYjVFhzInVkvAcXyYaUMFuAukOnLjfAvoCjFx
-	 5vjCMlyQlVCOBavofiEZVaR5z7l1ikmz5DtqXRiXTpmW+qnIjq17odLrdfBJ1qfoQfVLd
-	 EPwDTO4FFVvtck6MNBSPK7sYBwCEZOO7vpQ7Z+qGcOQNFwLKDsVjGIp7SHsemNiqvD9+N
-	 20asYnyw/TRd/pNmnsA2svPQvUto9cR3HQPZ9dBdaoy7k+8jumrAsfLkk9GA39v+J/w==
+	t=1798351534;
+	b=rAKRo1/2TRrHrMdFUbgFEV7VItneg4BDSRjbqffo579KXn/i1ok8Mi6IX/U6zxSeO0NQ
+	 m0hURcYLKh67B66qyZHzvlDi6O6ofKWc4Ztrytx9d5zZf1IOVGZRGBLxd3rHOGmjGTaLx
+	 aKlkDj+HmSXldN9qJRPcX7BlA1/A3NzLMhSOJQ0tDdVcIUywyWH8KA3mqshHI6lF8cjQn
+	 /Yyp0ReF6MCe48dnCBxAL1FeRcS+1pnjTARtZydNpXmv8oWKXs655OzOEb3P0hUL5JChX
+	 BnbBP0Gj4BuJtsaHZpTZGdLoVry25Ay9j7Ho3NVJw3vEs6xBIf6BgXZNWa52senAA4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798351530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798351534;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WkQ6PenfrArUI+5NslvhkFC6mvK4hAM3bIq2bNeyW7Q=;
-	b=pr5BQ8T+mqjAGInUU14jxlPfVPY8S94nsOz+Ztad0NQCJoCbbwmB4W3Z+Rmtn4hc0I2f
-	 DH7KFdd5sJ4HOoTiCetQtx/qxJBweoB3Cnl1TxaX493/RkXqztFRg4/q+AielnDJUg0DG
-	 ynTM18adFj/5/eHLth0cP2UsKwyuYs2KuiJOLsRE5hPJ9I5+kHOM47jkAJ+g3pUCh186d
-	 ADFnFZH9bpOg//f4H8hmjbOZzgSxI4lhXh6/+/7gbw1xxd7+ts7G2fdzIYll6mceix5HR
-	 kTTI4RFPMQis8+anH23jU1mny3byf1K8ry/b4WKwfDcrT+9NQ5GFVL2PXWpe/zJOA9A==
+	bh=xwDp5NjNmY0IA5HXi6mr/3rpj1kZw5EmO9D20tm/RjY=;
+	b=E7VEUDof4O2wHYb83w5p6v+vW7Gsfd3hQWa/z3+EUronyadsGF7ZtdQG62mXPAaXSd5V
+	 suGYxH0E+3xD9gG6jxzoTW49NOA9r2idKgXzPnHbR0fZ5gA2Gvl/zAdMiIEQv/sKZDEDq
+	 Mw3GxHGNBQvt0B/g9CFh54QK9Vj/BZ/HnuO90W63FGxW9wXqv383Zskn6uWpANhTpSjkC
+	 f2358sCHniSx3AfnB/huXp1p9CpZolQYLOOH054NXcF+4PgSlgqu2Zc796qkMYyut9x6r
+	 mmReqZa8jqVRJHXM+vmSlbWGR1JpOkNUM43tcOK5WJRhCFAYMIUfThPzMB/yGGE9lBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MQQCAvt2;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="RLQk/pMm";
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42F1B606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:05:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42F1B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5B17606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 06:05:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B17606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MQQCAvt2
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f59c999af7so31404255ad.2
-        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:05:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RLQk/pMm
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f59c999af7so31404345ad.2
+        for <linux-kernel@vger.kernel.org>; Sat, 26 Dec 2026 22:05:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798351530; x=1798956330; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798351533; x=1798956333; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WkQ6PenfrArUI+5NslvhkFC6mvK4hAM3bIq2bNeyW7Q=;
-        b=MQQCAvt2dYxiGZ/WVPWFuSjmJp8tSgCIDBpHq86b4gJvRw9Z/lLM0z4TTZfP7C3+fV
-         rPL4MW6zki14NyxGpzeD5GHAVHOHxyEePPcPLYWzuQUxLb+SuI/2tWU8G1GCywsarUMv
-         hvPQsh7xpM8x13/G3d6Jnd83sGW1SjHtqva3WwKSPJP297g1cdDKIMHg77yWDothbLID
-         XD2stYISHj+x3qE/aRY5oMXslvXmXPL/Ob5FU98+GVPYDE4YZOnLliG6ZcUeF2Oet+jV
-         8WzF4SrgHCvAgeVabnURYLAHo1RRn4FMyM5X8xSiTm9EqN2F1ToxpXWpPPyCJ/53h3MO
-         Q/HQ==
+        bh=xwDp5NjNmY0IA5HXi6mr/3rpj1kZw5EmO9D20tm/RjY=;
+        b=RLQk/pMmX1nmhxQ9tQhzshjk8E+pIaS6mFnkwmrAnfZutcww8ZOFsO8EqZNCUiXOb4
+         1BVPbrdAsGoKvwMsZtW9NC/wDZDNH3GSqjr58hadV7CNZPdQt31UCqO8AeJZmYmvo1A3
+         TTosU11kRLMMHSbmmMdrBwMQwwt+nRnlzeC5Sw1zfbQERbmecYJo85r31QvgHpGZHHp1
+         AvBSSIoea+Wi6BCVVuXgljEoGch8x/bHyEXweY8fjdlqW0p0RcsZ9omggAGjbuJRiLqC
+         2eVv87XLFF8Z05I2qM6BpQ2WhLCl0LrJEW7BiGBTJsdgbDru7X3QaXZDukQ7DQJa4R2A
+         4qSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798351530; x=1798956330;
+        d=1e100.net; s=20260707; t=1798351533; x=1798956333;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WkQ6PenfrArUI+5NslvhkFC6mvK4hAM3bIq2bNeyW7Q=;
-        b=QweKcr8vcINL0jHZtJO3n4cNHYcGkU2Yy+k75uVx19pPfZUD/LbGyP1SQaolUOQtQd
-         M7knd6xvFbXar4p0xBxLIyQ6UQC6v8+5j7mvhXHwI9/gF4Oa7bcshg6F8CE1sTPwr4/e
-         rI71Om5Jkyss1W5V8rY0uf3LvEqTze+Z5TM179p2Rrn5yHYFQQcjyGHT4//FqRUGzwJl
-         pyIyYsBJ2V2EDb7m/FHQuEycSBIyNTHTLGTPoYlOPjG5E2OzRY2evD+52xUUNsQCgfVv
-         KTVJnqaWT5Ml24DejbZetE/c6gPslJog25KwTxghTPBQQA6K7yZ29XVlq43jl1MY5/4i
-         LLHw==
-X-Forwarded-Encrypted: i=1; AL+hErFt5iCkOgItRTpO4IAuWPOxOnzAtE6rHFQ1Uk1TkKHSC89EUGI4jxrhNWN1n7K75R1Au5rgLV+lxZPCwyk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8Yw99ERGXNp6A07iVR80YFlJ8sJsN1XTnCEOpCdhFt5OIwNpq
-	Ex9wJ+YYADQCas2WjpVZ8yQAWGhe8gHfra32tNYNbzQMXa5yJNitBK0v
-X-Gm-Gg: AZFdTZdXPkyIRHUWp/pALUSWEylbtYzPOXOzMuA1ZeuQi80EWYWndAxMP90DWGRAuDF
-	lZrQZinpF071uZ9y2gdHf++8U0oW+a1iGUoihA3M2wSVWydWr7DDUAJrYNQhPZFtOANhExUMnPf
-	7oLQKTh6eNfvaBdX8pcrqHEKta6Oz0TF9xgexVq0rf9jUkmmTTPfKhistbHek8vTWKZlQRSKhmn
-	HOAr714w3ack3aXgWp61q8NXrM+5Op+MIMDsMqwuzNYnvTiTGUpyz6p0YqVvTKOvxASFaWPyE4s
-	UyPw+TGRTDVC8t+vwUmjLqMvELzcjtLWXbxcemxMyio3PnYIPdxuPAN7TtNrnpzIRdHJcApvY7j
-	6JOsH5YGv+0cv7ElIHCceiH3z7QPMbei+k9lXbvQ7bE05WK3BxV18Ik6C3FoRZknuhXajSxOrzN
-	OCMFV92SZVRmKhPXZwZjFWRrhZIauvis3lZ5HmPpzs2t5Qb/7T/fBTuSPeD7u1vnofR7lGn9q3J
-	ZLLxxG8wgmWXnG0G0pi31f5ByvnjZ4Jdh7DF5OmM+PeE4JVkdiK7045E0dPoFY9lrKj0AReRjcV
-	ZwCOybmtLOoSW1wQ9ahC33pNN9MKPIgqxiJsM3LIqJyJHg3SODKLeLmxFyUT/UhiwsBCU1dlssz
-	hMA7wNUE=
-X-Received: by 2002:a17:903:228e:b0:2f0:3d6d:a089 with SMTP id d9443c01a7336-2f7720fd508mr131883355ad.1.1798351529549;
-        Sat, 26 Dec 2026 22:05:29 -0800 (PST)
+        bh=xwDp5NjNmY0IA5HXi6mr/3rpj1kZw5EmO9D20tm/RjY=;
+        b=xTUXjz3n58RAPjOrP3QhGopXz7y7qVqVDtKrNCn7P5apBHJ10eMEXdkoyzZ0Ht/Dmg
+         cuiVUrWTScT8DlJECNgAMRXhxfWvlmRF8BN1G0/Pw123Ym1KcCod8DxUxRrYfvjfqn6O
+         /dmFVBP5DXcUh5e4f5AYHUVVvytp4Lt6QHY1cetWynkXfZLPPcGOv9BwyAaI1IMVVo4+
+         21oqWA4n2B07nr0uVQxyuU78lio19/YAa61j8YKpyONIiEifxTaRbBVhyPFlo6QnDPbh
+         ctq0a/DIcX3vBhOrik3FmBPOUkhmYIwI6uKTXsGOO8uGXJqxt+Ke8wS+C+t8kLu76l3o
+         m+3A==
+X-Forwarded-Encrypted: i=1; AL+hErEeO57l7Gt01DtQ0aHZtahUzoBCre2YzTXxRpeL3z3iHNT24QtfO3ZUFdKxRr3yoTuLvICLmGd+tUhr0Sc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1mP6IRtUmUsZi8/U7ve3bAZbglBZiiqydnUTKJP6DTg8/Jzgu
+	IhKzMVxEWB9ABc1ZO8tzYm0FSdhKniebXOWa+52UIlOjOTYfKX/yXAuZ
+X-Gm-Gg: AZFdTZcqrMakh1FepcDyWUxPtyD3XejhIk+xW6YOa69r9O5x5DyYVIPF0rdzTjWAjsi
+	qoxMOw00EVGI6b9PrffRHNV9cOm721O4IBaDqHTSZATtlPZ3U5jzARXrZqbDWCGYuXO15T44W/y
+	srGY1z7HnyuywJYNTvGcUCd9W++M2+UN7D51T+iRwCT8HS5PgF8Q2UKg85dQqeaAjNU/o8T5LYt
+	URj2m2N1QDYYUAA9yM1Chl0MjFNRJrBw1Q3HClmNCOOcNDXG/CjxzqNmeBB1ROhBE0rpWhyfrvU
+	UNQhEpNDeSK/tlPy1nZfIbcTLDPJ51e4GszSRN4c8q1dZMjuGv0BQ70SjN4fdzjVxhCUnwyfH5N
+	iVUpevaMOahclR6y/HH9ePty3IFcVIsjf+uFLpAY0IU6YqM7HB+zX1BqI7i0RknlGyHTY5mL6S3
+	PMdbbGxoysVxLNTn2NLvZv2MM/hDog/xm677zV4H7GdRkCfy+Q5rZ8MZBtCfXtcy4lBZrHM50qM
+	PYe7eJHtVJWV+zrtdeMH815npOctxVgumo0xQdkGMC0pTBP42TgAi+xqBrY9pzTzK36mzKUEPdm
+	5tQUJFTWmwIWP/mlEU3DgySv0YCb8pl1vj37/TipiUyCclDcsRgUOKpLc7duDqWF7fsk4Pfwt77
+	wVDvaGKDh
+X-Received: by 2002:a17:902:e949:b0:2f1:73d2:801 with SMTP id d9443c01a7336-2f7722fe7ccmr125096675ad.29.1798351532924;
+        Sat, 26 Dec 2026 22:05:32 -0800 (PST)
 Received: from l3g0land.localdomain ([49.47.195.249])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f746e666d6sm127211375ad.56.2026.12.26.22.05.26
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f746e666d6sm127211375ad.56.2026.12.26.22.05.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 22:05:28 -0800 (PST)
+        Sat, 26 Dec 2026 22:05:32 -0800 (PST)
 From: Saikishen PV <saiikishen@gmail.com>
 To: Andi Shyti <andi.shyti@kernel.org>
 Cc: linux-i2c@vger.kernel.org,
@@ -86,9 +86,9 @@ Cc: linux-i2c@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Viresh Kumar <viresh.kumar@linaro.org>,
 	Wolfram Sang <wsa@kernel.org>
-Subject: [PATCH 1/2] i2c: core: Propagate SCL read errors during bus recovery
-Date: Sun, 27 Dec 2026 06:05:13 +0000
-Message-ID: <20261227060514.2259-2-saiikishen@gmail.com>
+Subject: [PATCH 2/2] i2c: core: Add KUnit coverage for generic SCL recovery
+Date: Sun, 27 Dec 2026 06:05:14 +0000
+Message-ID: <20261227060514.2259-3-saiikishen@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261227060514.2259-1-saiikishen@gmail.com>
 References: <20261227060514.2259-1-saiikishen@gmail.com>
@@ -103,65 +103,230 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The GPIO-backed get_scl() callback returns a negative errno when
-gpiod_get_value_cansleep() fails. i2c_generic_scl_recovery() treats
-any nonzero return as a high clock, so it continues pulsing SCL. If
-SDA subsequently reads high, recovery reports success to the caller.
+Exercise i2c_recover_bus() with an adapter that can fail a selected
+SCL read. Check the returned errno and the number of rising clock
+edges, including an error just before the ninth pulse. Check that
+recovery stops before asking the controller for bus status again.
 
-Check the SCL read result before issuing the next pulse. On error,
-jump to the common cleanup so the adapter can unprepare recovery and
-restore its pinctrl state. This also preserves -EOPNOTSUPP from an SCL
-read across the fallback for adapters without bus-status readback.
-Document the return values for get_scl().
+Distinguish an unsupported SCL read from absent SDA readback. Cover
+SDA release on the last pulse, SCL going low mid-recovery and a retry
+on the same adapter. Verify that each attempt calls prepare and
+unprepare once.
 
-OpenAI Codex helped draft the change.
+OpenAI Codex helped design the cases and draft the test.
 
-Fixes: 5f9296ba21b3 ("i2c: Add bus recovery infrastructure")
 Signed-off-by: Saikishen PV <saiikishen@gmail.com>
 ---
- drivers/i2c/i2c-core-base.c | 7 ++++++-
- include/linux/i2c.h         | 5 +++--
- 2 files changed, 9 insertions(+), 3 deletions(-)
+ drivers/i2c/Kconfig             |  10 ++
+ drivers/i2c/Makefile            |   2 +
+ drivers/i2c/i2c-recovery-test.c | 169 ++++++++++++++++++++++++++++++++
+ 3 files changed, 181 insertions(+)
+ create mode 100644 drivers/i2c/i2c-recovery-test.c
 
-diff --git a/drivers/i2c/i2c-core-base.c b/drivers/i2c/i2c-core-base.c
-index 3f411a7ff592..f2dc611d71be 100644
---- a/drivers/i2c/i2c-core-base.c
-+++ b/drivers/i2c/i2c-core-base.c
-@@ -250,8 +250,12 @@ int i2c_generic_scl_recovery(struct i2c_adapter *adap)
- 	 */
- 	while (i++ < RECOVERY_CLK_CNT * 2) {
- 		if (scl) {
-+			ret = bri->get_scl(adap);
-+			if (ret < 0)
-+				goto out_unprepare;
-+
- 			/* SCL shouldn't be low here */
--			if (!bri->get_scl(adap)) {
-+			if (!ret) {
- 				dev_err(&adap->dev,
- 					"SCL is stuck low, exit recovery\n");
- 				ret = -EBUSY;
-@@ -284,6 +288,7 @@ int i2c_generic_scl_recovery(struct i2c_adapter *adap)
- 	if (ret == -EOPNOTSUPP)
- 		ret = 0;
+diff --git a/drivers/i2c/Kconfig b/drivers/i2c/Kconfig
+index 1d9691ec0e7e..3a9ef4b788b5 100644
+--- a/drivers/i2c/Kconfig
++++ b/drivers/i2c/Kconfig
+@@ -149,6 +149,16 @@ config I2C_DYNAMIC_TIMEOUT
  
-+out_unprepare:
- 	if (bri->unprepare_recovery)
- 		bri->unprepare_recovery(adap);
- 	if (bri->pinctrl)
-diff --git a/include/linux/i2c.h b/include/linux/i2c.h
-index 6a847fc88d25..3307d129b098 100644
---- a/include/linux/i2c.h
-+++ b/include/linux/i2c.h
-@@ -639,8 +639,9 @@ struct i2c_timings {
-  * struct i2c_bus_recovery_info - I2C bus recovery information
-  * @recover_bus: Recover routine. Either pass driver's recover_bus() routine, or
-  *	i2c_generic_scl_recovery().
-- * @get_scl: This gets current value of SCL line. Mandatory for generic SCL
-- *      recovery. Populated internally for generic GPIO recovery.
-+ * @get_scl: Return a positive value if SCL is high, zero if low, or a negative
-+ *	errno if the read fails. Mandatory for generic SCL recovery. Populated
-+ *	internally for generic GPIO recovery.
-  * @set_scl: This sets/clears the SCL line. Mandatory for generic SCL recovery.
-  *      Populated internally for generic GPIO recovery.
-  * @get_sda: This gets current value of SDA line. This or set_sda() is mandatory
+ 	  If unsure, say N.
+ 
++config I2C_RECOVERY_KUNIT_TEST
++	tristate "KUnit tests for I2C bus recovery" if !KUNIT_ALL_TESTS
++	depends on KUNIT
++	default KUNIT_ALL_TESTS
++	help
++	  Exercise generic SCL recovery with simulated GPIO callbacks.
++	  Check the return value, clock pulses and cleanup when a GPIO
++	  read fails, when either line is held low, or when the adapter
++	  cannot read back the bus status.
++
+ config I2C_DEBUG_CORE
+ 	bool "I2C Core debugging messages"
+ 	help
+diff --git a/drivers/i2c/Makefile b/drivers/i2c/Makefile
+index d27de18de46f..6e337253b509 100644
+--- a/drivers/i2c/Makefile
++++ b/drivers/i2c/Makefile
+@@ -20,4 +20,6 @@ obj-$(CONFIG_I2C_STUB)		+= i2c-stub.o
+ obj-$(CONFIG_I2C_SLAVE_EEPROM)	+= i2c-slave-eeprom.o
+ obj-$(CONFIG_I2C_SLAVE_TESTUNIT)	+= i2c-slave-testunit.o
+ 
++obj-$(CONFIG_I2C_RECOVERY_KUNIT_TEST) += i2c-recovery-test.o
++
+ ccflags-$(CONFIG_I2C_DEBUG_CORE) := -DDEBUG
+diff --git a/drivers/i2c/i2c-recovery-test.c b/drivers/i2c/i2c-recovery-test.c
+new file mode 100644
+index 000000000000..2ab721903e49
+--- /dev/null
++++ b/drivers/i2c/i2c-recovery-test.c
+@@ -0,0 +1,169 @@
++// SPDX-License-Identifier: GPL-2.0-only
++#include <kunit/test.h>
++#include <linux/container_of.h>
++#include <linux/errno.h>
++#include <linux/i2c.h>
++#include <linux/module.h>
++#include <linux/string.h>
++
++struct recovery_case {
++	const char *name;
++	unsigned int override_read;	/* One-based SCL read, zero for none */
++	int scl_result;			/* Value returned on that read */
++	unsigned int release_after;	/* Pulses until SDA goes high, zero if unreadable */
++	int expected_ret;
++	unsigned int expected_pulses;
++	bool use_bus_free;
++	bool retry;
++};
++
++static const struct recovery_case recovery_cases[] = {
++	{ "bus_free",		1, 0x100,	1,  0,			1 },
++	{ "delayed_release",	0, 0,		4,  0,			4 },
++	{ "scl_stuck_low",	1, 0,		1,  -EBUSY,		0 },
++	{ "sda_stuck_low",	0, 0,		10, -EBUSY,		9 },
++	{ "no_sda_readback",	0, 0,		0,  0,			9 },
++	{ "scl_io_error",	1, -EIO,	1,  -EIO,		0 },
++	{ "scl_timeout",	3, -ETIMEDOUT,	4,  -ETIMEDOUT,		2 },
++	{ "scl_unsupported",	1, -EOPNOTSUPP,	1,  -EOPNOTSUPP,	0 },
++	{ "scl_error_ninth",	9, -EIO,	9,  -EIO,		8 },
++	{ "scl_error_no_sda",	1, -EOPNOTSUPP,	0,  -EOPNOTSUPP,	0 },
++	{ "scl_error_bus_free",	2, -EIO,	2,  -EIO,		1, .use_bus_free = true },
++	{ "scl_low_midway",	5, 0,		9,  -EBUSY,		4 },
++	{ "release_ninth",	0, 0,		9,  0,			9 },
++	{ "retry_after_error",	1, -EIO,	1,  -EIO,		0, .retry = true },
++};
++
++struct recovery_bus {
++	struct i2c_adapter adap;
++	const struct recovery_case *scenario;
++	unsigned int reads;
++	unsigned int pulses;
++	unsigned int bus_free_calls;
++	unsigned int prepares;
++	unsigned int unprepares;
++	int scl;
++};
++
++static struct recovery_bus *to_recovery_bus(struct i2c_adapter *adap)
++{
++	return container_of(adap, struct recovery_bus, adap);
++}
++
++static int recovery_get_scl(struct i2c_adapter *adap)
++{
++	struct recovery_bus *bus = to_recovery_bus(adap);
++
++	if (++bus->reads == bus->scenario->override_read)
++		return bus->scenario->scl_result;
++	return bus->scl;
++}
++
++static void recovery_set_scl(struct i2c_adapter *adap, int val)
++{
++	struct recovery_bus *bus = to_recovery_bus(adap);
++
++	if (!bus->scl && val)
++		bus->pulses++;
++	bus->scl = val;
++}
++
++static int recovery_get_sda(struct i2c_adapter *adap)
++{
++	struct recovery_bus *bus = to_recovery_bus(adap);
++
++	return bus->pulses >= bus->scenario->release_after;
++}
++
++static int recovery_get_bus_free(struct i2c_adapter *adap)
++{
++	struct recovery_bus *bus = to_recovery_bus(adap);
++
++	bus->bus_free_calls++;
++	return bus->pulses >= bus->scenario->release_after;
++}
++
++static void recovery_set_sda(struct i2c_adapter *adap, int val)
++{
++	/* The target releases SDA according to the observed clock pulses. */
++}
++
++static void recovery_prepare(struct i2c_adapter *adap)
++{
++	to_recovery_bus(adap)->prepares++;
++}
++
++static void recovery_unprepare(struct i2c_adapter *adap)
++{
++	to_recovery_bus(adap)->unprepares++;
++}
++
++static void recovery_case_desc(const struct recovery_case *scenario, char *desc)
++{
++	strscpy(desc, scenario->name, KUNIT_PARAM_DESC_SIZE);
++}
++
++KUNIT_ARRAY_PARAM(recovery, recovery_cases, recovery_case_desc);
++
++static void i2c_recovery_test(struct kunit *test)
++{
++	const struct recovery_case *scenario = test->param_value;
++	struct i2c_bus_recovery_info bri = {
++		.recover_bus = i2c_generic_scl_recovery,
++		.get_scl = recovery_get_scl,
++		.set_scl = recovery_set_scl,
++		.set_sda = recovery_set_sda,
++		.prepare_recovery = recovery_prepare,
++		.unprepare_recovery = recovery_unprepare,
++	};
++	struct recovery_bus *bus;
++	int ret;
++
++	if (scenario->use_bus_free)
++		bri.get_bus_free = recovery_get_bus_free;
++	else if (scenario->release_after)
++		bri.get_sda = recovery_get_sda;
++
++	bus = kunit_kzalloc(test, sizeof(*bus), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, bus);
++	bus->adap.dev.init_name = "i2c-recovery-test";
++	bus->adap.bus_recovery_info = &bri;
++	bus->scenario = scenario;
++	bus->scl = 1;
++
++	ret = i2c_recover_bus(&bus->adap);
++
++	KUNIT_EXPECT_EQ(test, ret, scenario->expected_ret);
++	KUNIT_EXPECT_EQ(test, bus->pulses, scenario->expected_pulses);
++	KUNIT_EXPECT_EQ(test, bus->prepares, 1U);
++	KUNIT_EXPECT_EQ(test, bus->unprepares, 1U);
++
++	if (scenario->use_bus_free)
++		KUNIT_EXPECT_EQ(test, bus->bus_free_calls, scenario->expected_pulses);
++
++	if (scenario->retry) {
++		unsigned int pulses = bus->pulses;
++
++		/* The one-shot read error has cleared. Reuse the same adapter. */
++		ret = i2c_recover_bus(&bus->adap);
++		KUNIT_EXPECT_EQ(test, ret, 0);
++		KUNIT_EXPECT_EQ(test, bus->pulses - pulses, 1U);
++		KUNIT_EXPECT_EQ(test, bus->prepares, 2U);
++		KUNIT_EXPECT_EQ(test, bus->unprepares, 2U);
++	}
++}
++
++static struct kunit_case i2c_recovery_test_cases[] = {
++	KUNIT_CASE_PARAM(i2c_recovery_test, recovery_gen_params),
++	{}
++};
++
++static struct kunit_suite i2c_recovery_suite = {
++	.name = "i2c-recovery",
++	.test_cases = i2c_recovery_test_cases,
++};
++
++kunit_test_suite(i2c_recovery_suite);
++
++MODULE_DESCRIPTION("KUnit tests for generic I2C bus recovery");
++MODULE_LICENSE("GPL");
