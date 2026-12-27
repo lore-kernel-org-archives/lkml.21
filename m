@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798344092;
-	b=iMwOYI7HVKXL5wU6uANVlbmhlO01tdKhIwaRV9CBdkycfnYcmrjyiecs2A+/yaTbQEmy
-	 ujXzJEY0EtijTwoXrRdBUMeeA83yt/4QuFdth6JnSUy4/34WQ8/ra6W37TO45BrQbYiAX
-	 EkCd5WkrTENP0yeGdfinfaAGMTLf1NYiEChM/THf2ZjmrZ12k/7Ws/l2DDs2hL3cvOlRV
-	 +xYAjfXit1wOyuHdtE4EeDBnlchI3bl3wsT9vd1vylOqcsfg1aPLl4uBvbM+jwIzrMOCm
-	 Jy6zskshru/4mzQv4/dMG7OwIXXi5sWt/VQfbDsj3cmnWL1zNup1ch91Z/v6bEqzV/w==
+	t=1798344792;
+	b=W3I04+/ckeOParC0i+avByV80jEZAT659d0NqaxnaojzYyjlfZ6CKh/lK8tFwhxcPvXO
+	 VzVQh1+2roWCCAThB2FZtfTCziiZMb5lk8Yvy6vP4RYQygX7pytEbb3gR7MEfOQIRoWnh
+	 cjIyhE76rhU5BvXW68u615muyBWYiTB1bRsWjSZgQTefmV2ZenjWkzAFnJGjTA3fWAaHR
+	 Zi8QSPDt0N8Qd1NqfqsQj7oO4ZRBzvQJ3M8X1UufBQQnQNrLa3sM9ULu4TRusbHlo20rk
+	 Vapk0ONpMSxKyWYh3fx1Poc1v5QPI9fabhCTQJS/FxHFFhzlHYhrYqWFgNIV4rlYQ5Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798344092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798344792;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aBRseH8z/neRtsa3rsqtzzQ4ZaKn6WcZlB36mwLtpb0=;
-	b=Rlmb3RRKzluPfNcrGreelcyX+qu3bh4btM/DHPU/+mFMuqw5Xe5k1nrSR1WVhyk+hfwL
-	 QN33llXARmDfK76PeB5A/bHeE6ok2s0ABZje7wspsPBF0yrTS5CXDTWqmcPwzb93LnNK+
-	 4DOfc6RHX5RV9+yQzg0vRClSdlo2RIeWCcE0Qxbrq7YGHHOFcRpU9Wxczik2GNZaN6Ik4
-	 M0jlvoxHC1GS5mHtgfhHiEQb/RLXxVUryfk+SaoDJqcApNXN3Ko5JpAOJzeB+K1Wb/kqn
-	 cFYoPmH31j++8VUj4Uxo64ZSsdWiivBl2qH0Yh33rB65cMHLbfWJfuBJBfOyIzeM7GA==
+	bh=ijYLkgq3DgJ8dm/gKf1dBe7FVutYZ/qZ35P+gHNApuE=;
+	b=Y5k8tgMk2fcWYh1iR3aSIuNjSsJ1hwS3Wcwdlqup2bsgtaTMbHK3Epm+3VQ7ddKklGYQ
+	 ji5pp0uu4WkxhHjirrYxMNSLxIkD29D1jaCzVhf9NcvU8hVoZeoBb1KMHJ+7CCreXt31o
+	 K0kOwNAF/rXcaFNLnY09/V1yNcRrmuli1nLYbFA+hvzryb/E7xLgScqgtGASxp3eebB5A
+	 m3DZz6BtYp6u4TSpXAto9JUAeRuUnGeEi6erfVG+BEp7Ip0ypT5oT/ZdSAdL+Tg4FhvFi
+	 1HWw1kakoA87z5f5poQdiMEHD6HteS30SxQJkEwLFksclS9VnwE9gLy290/xrFAABUA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLzITCt3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=En4sxONR;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA6A606A320;
-	Sun, 27 Dec 2026 04:01:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32554606A31A;
+	Sun, 27 Dec 2026 04:13:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CLzITCt3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=En4sxONR
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798344092;
-	b=byZphylTQ4zVyTugvP/5OfJ4rPfrB6SYCIQIw5I9oEn1Mms3teoOfl8ZG1L3uQq7n+s4
-	 Rc0KwGbSSPWRNI0WVFPvqqiRN3uH6Qg4546DiBW6wpwi5FgQWmE6AGFoZldVwufzUmXdM
-	 XgTSSD4aX4TGxaiAgSqaw/IhL9Aj/iWN4bxpWqNNxIY19oSweoAXpvyDx2QmYvcyKPTt1
-	 trm22KwvBz5i2XD2JTGjni8b2XaLdVlXVpBvaIpabJwNdICBeLEin3RekgPCdRtr/Nw3n
-	 OfrdRW7KERCLLFXst7QgbsjmtYhDmqcpfzsUTPrwTlm+rjeu9VEI+o/zVPzXkteSOOA==
+	t=1798344792;
+	b=UWabWm803xO5S1/UPVBgAgqeHuonK3Oq6njH9ObSCgYZebkBN4zB20MWdDdf6vnyJW/6
+	 aNWMbaxevgWVnLwSSblnmtNuxMUuMzKsE50XFQTdD7Wobupwb9roJ+iUlUJbc5kLtyNf3
+	 bOEc8+G/lP0c+H0jJvl1PWsxp7PbK+7ffWnVmjzg4KxFjFWTDNYs8Vw0rfm6GVAO2F+wT
+	 g0S9KJ3skZ1cpAR5pyRXtEeTgM6Ve03l/oIDgF5TdjpwHAhc0jYeT6woUVjMBlvntVpTE
+	 tqE7lihpbwZDdJ5OBUS1jep8RmeT0fD5i6TB240Tobqovx1aK3vxRm2fvPxSJEHtgEg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798344092;
+	c=relaxed/relaxed; t=1798344792;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aBRseH8z/neRtsa3rsqtzzQ4ZaKn6WcZlB36mwLtpb0=;
-	b=3GuQrg+8x72qQNUR3jh8WtfDG1mvM5aQjrRAVJ48plkqhjQMnRs3/FhUcZFQyveJGWUz
-	 neMvwAVPwbxL8u1UsuDCGRst9I1MlUl5LQK5I4JMAbUpadznLt0m22q1DuUpg2tf8ura4
-	 dywMHRpVGLXNkyzMXefwjfgGQllEFNZStakokBwTdO2b5FOixtoxmgqasGepNmROoriQw
-	 v8MTNACIZAPcJxQbhOBctQCvbdrht0jjHdgADShjKNoLPwIgMgybMDG2+5IeyAywgAwX6
-	 +scFIFROR88y1DagchNc9cPgazBXthQn3BBYRnWKz0OmiqXTBfmUzgMVffKjDt4NvLw==
+	bh=ijYLkgq3DgJ8dm/gKf1dBe7FVutYZ/qZ35P+gHNApuE=;
+	b=WAI+4iFYBF7V4SJyEoB6J/eTP22R1mHuKtFnxkK9xQIwBEJlyWFE4F95FD6pAJJpg8Vr
+	 WAjOLKBw1HArscvK4C3C3zr+p7NnZdkjqr585gXR338aIkVxpWLR5oM7HGcyZU2zKmgOi
+	 wymzp9b4RajhN/QgzNHYXuqzDxR4mZqPh95gTzNist17kEwulq4jw1uV/NK6Qr9N9nEJW
+	 LrUv3dNi2IX0xOB/N5DAhDPIXEXUzoHr5VuS7BMpfRMBNXHhhl0curVZ9VOu5yr0dOGXz
+	 xQHJ4prCm1ptW4zrta91mD44gFsSjpGqdhKhX4zAreDmOCfa8kL0KnHHxXBLkZl8RNA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 741EE1F000DB;
-	Sun, 27 Dec 2026 04:01:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 762621F000DB;
+	Sun, 27 Dec 2026 04:13:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798344091;
-	bh=aBRseH8z/neRtsa3rsqtzzQ4ZaKn6WcZlB36mwLtpb0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=CLzITCt3MkEQXfeewSizo4KG1eju/MBLx8Gn40jA9QFXwZTVpGj/V4b+86kM55w7m
-	 +aMM5/3tq+cxJumjlfdKY2IQ31J/Dqm+qLrRaVdpBd1RscsTgro5Uesa0DRmqC6Vcn
-	 1AxCIaS5GSRzCm0D4jR+X9UPnOw6AjI+HvD1Yx66afw6+PxVTIXelwPLMLrx6e8ZYt
-	 03+nPxR+vZuE53KJFv7ly05CCDDqqkiG8c7BHJdxhOnyJqq8B9FX+Ro4Qj75f/1LVI
-	 3w2SnaCJ2JzU7to1kAOvB2h8m3LKRS6+KtKUkKatXSxCZ8E5/587wnbDOaED3uOtWq
-	 1Wjvdhf7a/SEw==
+	s=k20260515; t=1798344792;
+	bh=ijYLkgq3DgJ8dm/gKf1dBe7FVutYZ/qZ35P+gHNApuE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=En4sxONRWWBYQqa9O9gs7tB14vfNZuFYcob4Z7sFkMTHNJCGK6uEJbLzB+RaqcRPD
+	 fQ5fjKWQzbol+AZDL8jYfFjwloU6a/5YY06uBoGam2qp+LjVQW19uMOEvH+czD3K4C
+	 4MTx9VOUWfVbEJ44V8EveS0wdwGmJKR3x+v4VldhrRF4j6C7y1tpXyeOsJVmKvIYIX
+	 tvWuFgsIV7aTGT9ky9PyX3PRcFD02yQjfsiwsm2ZAdDRnIea+UmVjtUaAKiD5+bRba
+	 5mCSDVlBk0uPMVNQpgAFF6+inUZ94906bKj/kgrG4ghIK6HYQzroDj6QE/Pi2x9Xtp
+	 l/T1a1QOrSh0Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F3C1F57F01;
-	Sun, 27 Dec 2026 04:01:30 +0000 (UTC)
-From: Matt Cabrices via B4 Relay <devnull+mattcabrices.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 23:01:32 -0500
-Subject: [PATCH] iommu/mediatek: Hold a reference to the cached groups
+	by lkml.kernel.org (Postfix) with ESMTP id 01B1757F3F;
+	Sun, 27 Dec 2026 04:13:11 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Sat, 26 Dec 2026 22:13:10 -0600
+Subject: [PATCH ath-next 1/2] wifi: ath11k: reconnect the stations of an AP
+ after a restart
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,97 +84,115 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-iommu-mediatek-group-ref-v1-1-d00195c7bf8f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrDugIyTgVaSL1IzpVJJIYkQQ7
- 960Lr8H7z8hcxLOMDQnJN4lSwwV3aOB6W2CYxRbDdSS6ogUSvS+oGcrZuMFXYplxcQz9qSs0rr
- XxhDU+1pHOf7p8Xk7l9eHp+3Xg+v6AmfNkN98AAAA
-X-Change-ID: 20261226-iommu-mediatek-group-ref-326d67737aa2
-To: Yong Wu <yong.wu@mediatek.com>, Joerg Roedel <joro@8bytes.org>, 
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: iommu@lists.linux.dev, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Matt Cabrices <mattcabrices@gmail.com>
+Message-Id: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-1-4873737b2b2b@gmail.com>
+References: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-0-4873737b2b2b@gmail.com>
+In-Reply-To: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-0-4873737b2b2b@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>, 
+ Chaitanya Tata <chaitanya.mgit@gmail.com>, 
+ Florian Maurer <fmaurer@disroot.org>, 
+ Julius Bairaktaris <julius@bairaktaris.de>, 
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
+ ath12k@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798344092; l=2353;
- i=mattcabrices@gmail.com; s=20261227; h=from:subject:message-id;
- bh=tfrwnxfMLgs7OrH8jSFGvfbTPdwxDysEOXtK1dpvzSU=;
- b=v6lNh0HDk07xer3NVy4wrXUum1kYItHGNsnXuWtms1gDOZrFkLgL7gmZoyZI9EUybhwMCiAqo
- Xg8MInytNtGAJQezfc1XGpiJdXZCAa6ZAVn53mSH5EKUCqPXGxJAgNv
-X-Developer-Key: i=mattcabrices@gmail.com; a=ed25519;
- pk=O3EYwFJ6RGuQV3rCuhEBLpdFyMKFDsZy/HLXUaj1LU8=
-X-Endpoint-Received: by B4 Relay for mattcabrices@gmail.com/20261227 with
- auth_id=2005
-X-Original-From: Matt Cabrices <mattcabrices@gmail.com>
-Reply-To: mattcabrices@gmail.com
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798344790; l=3242;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=djIXOEyLAsKDgv2fmd61Kx6zNYeCsmJGv7k+0BBAzek=;
+ b=8NhW7DaozToZpCKYBJ4drVp2NRy8wGaC8OKn01yVcJUDGtjPher3yErP54AyKMSSkCL4UHwtq
+ n7zyMjfkoMIA37XDNaBi/IZtoyIgAHACYZWYBL/tS8zhCPDIQEtd7sF
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Matt Cabrices <mattcabrices@gmail.com>
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-The driver remembers the group of each IOVA region in m4u_group[], but
-the only references to it are those of the devices. Once the last device
-of a group is removed, the group is freed, and the next device of that
-region gets the stale pointer:
+After a firmware crash and recovery, mac80211 installs the same keys
+again and the stations of an AP stay associated. The restarted firmware
+begins at 0 with two numbers of the data frames it sends:
 
-  BUG: KASAN: slab-use-after-free in iommu_group_ref_get+0x30/0x48
-   iommu_group_ref_get
-   mtk_iommu_device_group
-   __iommu_probe_device
-   iommu_bus_notifier
+- the sequence number, so that a station drops the frames as older than
+  its receive window until the number has caught up
+- the packet number (PN) of the pairwise key, so that a station drops
+  the frames as replays, for as many frames as it got before the crash
 
-This needs a master that comes and goes, such as a platform device which
-a driver creates for one of its ports, and unregisters when it is unbound
-or its probe is deferred.
+An encrypted station that has been connected for a while gets no more
+data until it reconnects. It also means that packet numbers are used
+twice with one key, which CCMP and GCMP do not allow.
 
-Take a reference for m4u_group[], and drop it when the IOMMU is removed.
+For its own station interfaces the driver already disconnects after a
+restart. Do the like for an AP: report every station with
+ieee80211_report_low_ack(), as for a kickout by the firmware. hostapd
+then disassociates the station, if disassoc_low_ack is set, and it comes
+back with a new key and new numbers.
 
-Found by unloading and loading a video decoder driver, still out of tree,
-that registers such devices, under QEMU with KASAN. With this change the
-report is gone, and the driver can be reloaded on an MT6835 tablet.
+Tested on an IPQ8074 access point (ath11k from backports 7.2) with
+forced firmware crashes, one client, and pings from it:
 
-Found and written with Claude (Anthropic), which also wrote this
-changelog.
+  network  frames before  pings lost after the crash
+  WPA2             3012   3201 of 3600
+  open              210    205
+  open             3010      0 (the sequence number wraps at 4096)
 
-Fixes: 0df4fabe208d ("iommu/mediatek: Add mt8173 IOMMU driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matt Cabrices <mattcabrices@gmail.com>
+With this patch the client was associated again by itself after 5 of 5
+crashes, on WPA2 and open networks, and data was back after about 8
+seconds. With disassoc_low_ack=0 it was not. On ath-next this is
+compile-tested only.
+
+The change and this message were written with Claude, an AI coding
+assistant.
+
+Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
+
+Link: https://lore.kernel.org/r/20261210113649.3085487-1-fmaurer@disroot.org
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
- drivers/iommu/mtk_iommu.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath11k/mac.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/drivers/iommu/mtk_iommu.c b/drivers/iommu/mtk_iommu.c
-index 0e03959..3eb3598 100644
---- a/drivers/iommu/mtk_iommu.c
-+++ b/drivers/iommu/mtk_iommu.c
-@@ -990,8 +990,9 @@ static struct iommu_group *mtk_iommu_device_group(struct device *dev)
- 	group = data->m4u_group[groupid];
- 	if (!group) {
- 		group = iommu_group_alloc();
-+		/* m4u_group keeps a reference of its own: the devices may go and come back */
- 		if (!IS_ERR(group))
--			data->m4u_group[groupid] = group;
-+			data->m4u_group[groupid] = iommu_group_ref_get(group);
- 	} else {
- 		iommu_group_ref_get(group);
- 	}
-@@ -1470,6 +1471,9 @@ static void mtk_iommu_remove(struct platform_device *pdev)
- 	iommu_device_sysfs_remove(&data->iommu);
- 	iommu_device_unregister(&data->iommu);
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 74e552149bcdb..e2685f738754a 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -9256,6 +9256,15 @@ ath11k_mac_op_set_bitrate_mask(struct ieee80211_hw *hw,
+ 	return ret;
+ }
  
-+	for (i = 0; i < MTK_IOMMU_GROUP_MAX; i++)
-+		iommu_group_put(data->m4u_group[i]);
++static void ath11k_mac_restart_disconnect_sta(void *data,
++					      struct ieee80211_sta *sta)
++{
++	struct ath11k_sta *arsta = ath11k_sta_to_arsta(sta);
 +
- 	list_del(&data->list);
++	if (arsta->arvif->vdev_type == WMI_VDEV_TYPE_AP)
++		ieee80211_report_low_ack(sta, 1);
++}
++
+ static void
+ ath11k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
+ 				enum ieee80211_reconfig_type reconfig_type)
+@@ -9301,6 +9310,15 @@ ath11k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
+ 					ieee80211_hw_restart_disconnect(arvif->vif);
+ 			}
+ 		}
++
++		/* The restarted firmware numbers its data frames from 0 again,
++		 * both the sequence number and the PN of the unchanged key, and
++		 * the stations drop them as old. Let user space disconnect the
++		 * stations of an AP: they come back with a new key.
++		 */
++		ieee80211_iterate_stations_atomic(hw,
++						  ath11k_mac_restart_disconnect_sta,
++						  NULL);
+ 	}
  
- 	if (MTK_IOMMU_IS_TYPE(data->plat_data, MTK_IOMMU_TYPE_MM)) {
+ 	mutex_unlock(&ar->conf_mutex);
 
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261226-iommu-mediatek-group-ref-326d67737aa2
-
-Best regards,
---  
-Matt Cabrices <mattcabrices@gmail.com>
+-- 
+2.43.0
 
 
