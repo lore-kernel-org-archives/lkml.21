@@ -1,57 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798399845;
-	b=2+lmRvRrJP3bF14TQ2CCbIXQqIg9I9pEeB0n3hydxqE6cfcQVrYghCKGaoC4R8aIKKDx
-	 ZkEBdqnezRGrL7dEqecfk5Q2n1N9nUq998kZRVbJR2qseQ5JmA1jTdQqe6ORdIL1SSqRc
-	 /5TU4EJ9LEDG7UB+nBTobe6NHBIFH7o5k6KhCAXmplCnUMb4gXPoEroYGn6vsPblZi+YM
-	 eSIOUkIZE6vj4B300oLQmDAkLBnzififyQENPk75G8MOjPrOWmb+0qlZ35+QbKLWVpYt0
-	 h5wV8KXEH/LYHB0oc9+0+dlrZhin+QC8P07N4qwz3MiKAyAb7Y4l6UqJuLImWWLdDQQ==
+	t=1798399857;
+	b=xumL/e2IA9UiPlR2LGGpPLL6XAWDAzzVzeKZ3fn0CCieZLKcLm+gT0mp0KK3eqbkNZXI
+	 AvmUv5US9Jb8tcqJHWMp0vTBp3g3up3q60McVIkLEnY/QLOeiHwVQRfHVadd6q4P2L/nC
+	 +shhlBr9Bom2E4s06AmREKSC7evwzgSJYBphElU3i+WaK/9iPVYMoGwY6C4mIKGea4uZ2
+	 krtlHp0O7HAqUaMaCZ3Au2dyBa6z3MZ9voMSfYtaUpPhkKnhGPGw2URoAihMU4RYXDukC
+	 j7Kb7xDZ/F4UAH+7XOPBq2oJIEIz1mgLhSVGwhAEUs8Qc1AYR6gVs14/5dyeu1lQrMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798399845;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=LMxDXN6TG8GaNuKHt5vzErdhIXEpFtzLE3uZxAz8pK0=;
-	b=Snl0PbzpFXZdBqTpmZUXZsXeA57IwImjxGkIGQpY4Qkp53OkmpLzmqfBDitAlAfj2aus
-	 A0BGN46285WIBCOuD6lOlfDb4mmYQpU13pB/qcdWlSMTC553RqOBCyj1Hn2eFOqz8TNrA
-	 0fK5p6SLtbzewL0BhvDLXvRD29iL8RzfxV49AVQgc7WWa6zWE+wd0j5hguwmwl7eMYwR8
-	 55jHyQXKUbB/WFZpIOj2C+Bri6/vU4PWJBS0LIjIQNud7bnwJXmB2dt5ua71NE1MyuxPy
-	 cze7cBmallHpfU1i8TuO35D/13HF0ClnGBzzkzYBCXJGllelhD6NFmJFi0N+nHplZSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798399857;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Z7rQqPFTfBykXJ/PxNIiNr9Zs+vROy9FfipPId6jFlw=;
+	b=vi4E3oHo+wVRWkhWCp45EOLzxZVGh8cdMB5uPahh+6ILXDwQ/3QXU1xjkwKt/3T3EGg7
+	 ljShQ0C9x/Wis4vt7S3q3CuEgwTA2jE65B672SiQ8JIt2YTGJRUqAPK8/Sx0oXJb/qIuT
+	 xjZoUJusrGt/1JMJ27yVNJqvzLeEjXScYashwXHBuunaPzydyfn80vIxYa9cfZ98md0im
+	 FCEN3+/N78UrSJhdMz7jF5X5IWDgJCahF2kbTyTvauduRoAbBTSYi9p9onpiqwvrgO5ym
+	 hyFDi0tKhKy/wMrOmikV7I8VrB7zhgNIkazHAkGKtq5X5JoYQaU5Q4pfZEFV+pqTICg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HR9sQR7D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XLk/WnUC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CCC0606A31A;
-	Sun, 27 Dec 2026 19:30:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C9B9606A31A;
+	Sun, 27 Dec 2026 19:30:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HR9sQR7D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E43E1F000D9;
-	Sun, 27 Dec 2026 19:30:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLk/WnUC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BABBF1F000D9;
+	Sun, 27 Dec 2026 19:30:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798399844;
-	bh=LMxDXN6TG8GaNuKHt5vzErdhIXEpFtzLE3uZxAz8pK0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HR9sQR7D4B4021L+xw4zIxF1waRJI3fegrWbxoXiGDfD2vT8m3irOa8BExlfLJebh
-	 LMkf2M/x4ubapljFMkxid8Cr62mVA5VLuR/VqOEbzA9R2OmMB4bcqg7OVIqvJ8axOP
-	 H1r7ExlAAdyr9QTs+MaV9XXGU/KYLEzVH/QfHmBB1wjE2qKS4kP+6NiLO9X42vuJSd
-	 0Ja5KHzsWaUlb2P9nTUp6YF9RlKqiTelceHhbSqMszEodPkhhpmAcvfBTmV/KnMhkS
-	 rBVwxc90dGLmqTgbbrqudwHBOjk20bnOXFXKauxVBdS5jzN4w1w46gj50L+kyQN6hD
-	 Kui53Tj/E9Xlg==
-Date: Sun, 27 Dec 2026 12:30:39 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: Russell King <linux@armlinux.org.uk>, Linus Walleij <linusw@kernel.org>,
-	Imre Kaloz <kaloz@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-arm-kernel@lists.infradead.org, llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ARM: allow big-endian kernels to be linked with LLD
-Message-ID: <20261227193039.GA885922@ax162>
-References: <20261226182336.25194-1-pepe.schlehofer@gmail.com>
+	s=k20260515; t=1798399856;
+	bh=Z7rQqPFTfBykXJ/PxNIiNr9Zs+vROy9FfipPId6jFlw=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=XLk/WnUCYQzv2CZC9UEVmNMyVb+T34PfHSPDFf1szsEdpI6Ji5tgur6a8wP4NftO9
+	 Ot5+95fJHz7yhaCEpltfUBx4zxF1p1sEHu01CiGiBRILIK7BKCamYX6Fmg4/3hjzz/
+	 c4kfT4a6/sr2cz5pfFenCvW8cjej31YkQPld45Xi58/ulSlIGpv1K9YqE5RAvmlGiM
+	 37sDzZSWVfcW9kXBCfOBS8TDbcoRldKjMJh7ZQAAKaJbRwBubVA1SinKZmM9R+kMAP
+	 esmg99gysircWf48TWQgRJVLquOHP5mGmivSVPbOAJaWhMZ4HHoEINWOSwlA5cmioj
+	 feLLI6Is26E0Q==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 8F335411B414;
+	Sun, 27 Dec 2026 19:30:54 +0000 (GMT)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,70 +52,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261226182336.25194-1-pepe.schlehofer@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 2/3] ASoC: codecs: ES8389: release the supplies on
+ removal
+From: Mark Brown <broonie@kernel.org>
+To: Alexander Grec <alex092lap@gmail.com>
+Cc: broonie@kernel.org, zhangyi@everest-semi.com, lgirdwood@gmail.com, 
+ perex@perex.cz, tiwai@suse.com, linux-sound@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261227152631.2812750-3-alex092lap@gmail.com>
+References: <20261227152631.2812750-1-alex092lap@gmail.com>
+ <20261227152631.2812750-3-alex092lap@gmail.com>
+Date: Sun, 27 Dec 2026 19:30:53 +0000
+Message-Id: <179839985369.962067.14759998772705462692.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=932; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=hXzxKllRr7eR2H3ewTi3yuENN1N4xrIKkOYs81mfqCc=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIN0/PkdQKTV+xt1dDa/umI9XSrVA7uqldLIsINvtz+7
+ bjb9fzDjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAExEtpvhf+3P8ijVjP3Ncy9J
+ 7wsvFhT+cvXGi1/Lmj49Xv0yTqNhbiLD//hzc/RiHphll36yuSE7WdfL1tBt9o0r3pKHyvI6DN3
+ 2MQMA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Hi Josef,
+> es8389_probe() enables the core supplies, but only the I2C shutdown handler
+> disables them, so each rebind of the sound card leaves one more enable
+> behind. The shutdown handler also disables them when the component was
+> never probed.
+> 
+> Use one power-off helper for both paths, and run it only when the supplies
+> are on.
 
-On Sat, Dec 26, 2026 at 07:23:36PM +0100, Josef Schlehofer wrote:
-> Commit 28187dc8ebd9 ("ARM: 9025/1: Kconfig: CPU_BIG_ENDIAN depends on
-> !LD_IS_LLD") disabled big-endian kernels with LLD, because LLD could not
-> link them at that time. ixp4xx_defconfig asks for a big-endian kernel,
-> but a build with LLVM=1 silently turns it into a little-endian one.
-> 
-> LLD supports big-endian Arm since version 17 [1], and commit
-> ce3267a39a92 ("kbuild: Bump minimum version of LLVM for building the
-> kernel to 17.0.1") made that version the oldest supported one. Remove
-> the dependency.
-> 
-> ixp4xx_defconfig was only built, with LLVM 17.0.1 and 23.1.8. The boot
-> test was done in QEMU with a big-endian kernel for the Versatile PB,
-> which needed local changes.
-> 
-> Link: https://releases.llvm.org/17.0.1/tools/lld/docs/ReleaseNotes.html [1]
-> Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
-> ---
-> I have no IXP4xx board and QEMU does not emulate one. Mainline does not
-> allow a big-endian Versatile PB either, so I changed its Kconfig and the
-> register accessors in asm/io.h for the test. That kernel boots the
-> OpenWrt root filesystem for IXP4xx in QEMU 10.0, and KUnit gives the same
-> results with LLVM 17.0.1, with LLVM 23.1.8 and with GCC and GNU ld.
-> 
-> BE8 stays behind BROKEN. When I allow it, an ARMv7 kernel linked with LLD
-> 23.1.8 boots in QEMU too, with the same KUnit results as from GCC and
-> GNU ld.
-> 
-> A test on a real board would be welcome.
-> 
->  arch/arm/mm/Kconfig | 1 -
->  1 file changed, 1 deletion(-)
-> 
-> diff --git a/arch/arm/mm/Kconfig b/arch/arm/mm/Kconfig
-> index ae4ae680e..856c16d4c 100644
-> --- a/arch/arm/mm/Kconfig
-> +++ b/arch/arm/mm/Kconfig
-> @@ -773,7 +773,6 @@ config CPU_LITTLE_ENDIAN
->  config CPU_BIG_ENDIAN
->  	bool "Build big-endian kernel (DEPRECATED)"
->  	depends on ARCH_MULTI_V5 || BROKEN
+> @@ -1101,6 +1104,14 @@ static void es8389_remove(struct snd_soc_component *component)
+>  	regmap_write(es8389->regmap, ES8389_CSM_JUMP, 0x00);
+>  	regmap_write(es8389->regmap, ES8389_ANA_CTL1, 0x08);
+>  	regmap_write(es8389->regmap, ES8389_ISO_CTL, 0xC1);
+> +
+> +	regulator_bulk_disable(ARRAY_SIZE(es8389_core_supplies), es8389->core_supply);
 
-I don't think there is a point in taking this patch now that this symbol
-is deprecated and made not selectable with the dependency on BROKEN
-added by commit fe91e4e9da70 ("ARM: mark CPU_ENDIAN_BE8 as deprecated")
-in 7.3.
-
-> -	depends on !LD_IS_LLD
->  	help
->  	  Say Y if you plan on running a kernel in big-endian mode.
->  	  This works on many machines using ARMv6 or newer processors
-> 
-> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-> -- 
-> 2.54.0 (Apple Git-157)
-> 
-> 
+This keeps the regmap cache so we'll be out of sync if the supplies
+actually turn off and we reprobe.  We need to either restore all the
+chip defaults, reset the chip or resync the cache on probe.
 
 -- 
-Cheers,
-Nathan
+Mark Brown <broonie@kernel.org>
