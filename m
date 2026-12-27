@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798390917;
-	b=gJVfN2lE3tcGAb+2Iq5crwkwQPjLA7ny6dBEKMaFbto1N18ZLl90LHkoD9awRMA/5XUP
-	 /2LyPBiPOSr1LgNLfCraPsTrtrl4pWsZ9wCeF96hGYS89nBWf8s5PlmKVjyHxzn45bCyz
-	 UGZRFqZYzofPrMLDeHhXge9e8w41vRMAo6ye1U/Ah2TtdPoI/m/EV8KPkKDRanpQwpQu0
-	 RzLEMVHFkjTn1Shm8RH0ZXjmfTNBAi6r8iajKp+IH6+0WB7YskFGgAhnHtWnfGuaUG2Zr
-	 BSjK/kDvaxRGIReY5hi28isst5hUavSf4MG/adgxq671OYCcWVkemmpUQMiku7loNrw==
+	t=1798390921;
+	b=kLcm8Gm1f7kJ0KVP8E7EcgljUEbQg1ge+TJJZI7ggvddiv/4dTjGow+2mWYZpRSYNws2
+	 ztuSmyyWyu1bpp2J4C39QE9KN5hGE94NAqtAykYOf0K5bwQvWPOrCGMlmwpYg68NX8oqp
+	 2lT6cPrcWKjaPeHZOZmGuuTTPnnu/CCVmsqdu53UfbrN5rVJzAHq4DHVKWXIQfZv1qnfF
+	 gug6oYi9ZOHq814RwzSTUzCoqoF+Jg+93b3ZfOeP2XJ2HAJR9t4+HH8JY6z0GaH0gGZqc
+	 Dcc6K0V5UJwFziEbUnPo9CDDv3KAOTvzftzUg+X+fRmW9/QnKF1kZavGy6sNxcjXUhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798390917;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798390921;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xBy1iqiCCvj/m0XHRPX/yIFpYZqR9PwOtHklYNoYTAw=;
-	b=Kaw+6mVQKxe9YT6YvMdZBSQdE5tYz+TA3G+F7EG1oQQvlS4qB4eEVI52D8zqMBf9ku6w
-	 /U/vNlrNIo4kOgYfssEu20vcwrJ8s9ol5Mr9XOe5y1syuSP8dOubFj3gyP1BcHM7iv4My
-	 BKG2tnaLBiWHGX1dQpcfvO9QnRiaWh2oOFfEw5TuBeeQ0byjdoG8jGky58Uowf/LqBbgy
-	 RerB7J/3RvtnOl7fQpxVhPwOO3OYFtdF/EN6qEUh00FeylcW6l/rQeKQ0UtEd1iyECx8f
-	 tYBgJNGcNnjKQxXn+NacaPwgwGcLB+KsOVWt4m7J5NamYkl+FdcIYEiDlABuikuTo3g==
+	bh=Yo0JRTLb7SGE44x2ROc00OCP4j2T8hAaiNU4+NNbvdw=;
+	b=i6aUaO35M8UGACyF22D896QvJP6ahHlxMscKJX85RIpDRX951vaJxhh3FffPN7nlh4Nb
+	 cIZlogOwV09yqG9Sgpnf0neZu93vm+J7cVfCKRm7QTvsppYw7XtUUVe3XJH6FLM6df0fs
+	 CTylS3SJj338OlppUDGA3cxOUBdg1bXJlRMhuuPG4qKyOCWa/K9CyaWspDDuMY76/KxJB
+	 NUbUV8fYjRnooipQAl7207x+afHAQeLtb3mGNYzW8/pPT7GSVgqKcnKck1JRwxkcSCvhL
+	 pfGx6EiJntRvl0iovxb9UlSXGC+Qq5B6ubgBxoQFSIo0mUp9sbxOx6GiuPSXU0Fr4Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=geiqh61a;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bvic0NHH;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDDCA606A320
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:01:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDDCA606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33664606A320
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:02:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33664606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=geiqh61a
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3bc6a363646so331669a91.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:01:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bvic0NHH
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so1986754b3a.3
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:02:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798390916; x=1798995716; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798390920; x=1798995720; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xBy1iqiCCvj/m0XHRPX/yIFpYZqR9PwOtHklYNoYTAw=;
-        b=geiqh61axuIJWZTvrXO/7tWZ3xzvGG5G0SLKARf5ktYUsvo8uwQWiE8GZltZZxzZlH
-         EciARMGrr90oYMuJgdk+2FEtzpAnxKKiSWSxOmZorN58S8PKCkOwQwkeoYPbELQ9K0NA
-         1K8h1EntnP1YWwoEJj4/23A2MOHQlijo5zPXyutnwU871xN2CsenOp9m708Cx/mkUHXy
-         5o8EY7mFS9qlw9OuQvgGq05Vo5eizWX/UDUyC/FIn35btLvUlQuCY+0u77Z6ETniqvLq
-         Npm1QVmxLrSFzfhrw1xfW+4KyCYOdLr8VIpRMdsw/PxtgoQHF+bg1RKhPyfaAktJv8sH
-         RJHQ==
+        bh=Yo0JRTLb7SGE44x2ROc00OCP4j2T8hAaiNU4+NNbvdw=;
+        b=bvic0NHHrEx3x96IQPHnMjgge+WYfS6hqrBcMzOBA1xdIF7Rvo/vZkKtnMEknSxxoz
+         FTbbYCD/uHVnNVjOERDSAOCZ5tOxq7iwmp9tOsivNRbtZYbHU+VPMqdOPsMX5zvAnlft
+         fMIBegfB4Tru0IFLcdV0dyWetYg9eNZXa/z0R1JAI0lfeKv30xYbQQu7LQEPMVLCn86O
+         VyuCZ8F73/nPX9iERV+bA2n9wa0nz/lEkM0w4u/JmG7na1US3A7xghoGQolELxGiea67
+         58RNzYrC5m7wRw6Kq11ynALdvNfouBxJ1sJfiSj4+1/THCBuNe3O/x63CbYImrgzclS1
+         2gfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798390916; x=1798995716;
+        d=1e100.net; s=20260707; t=1798390920; x=1798995720;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xBy1iqiCCvj/m0XHRPX/yIFpYZqR9PwOtHklYNoYTAw=;
-        b=x5OjoRL9X4JA1Bzqq/S++BIBZYRR/kdvrg9g+534krGRPwZYjn4mNQ2zO0XDE4jW/u
-         s71NLwmkU89Zgu0/XsBRXu9L90PlrqfTX5Z8IQ2n7+vHXNMu02W8zr8oE4AfvP87nGZJ
-         slU29FFyymHGCpdjxYYFnqKLB2Pha99mw7a8WyGEiKIHXKDUUsunZSJCKTcB40Rv3teH
-         PuTGml7UpvTeIFUCAtsd6xTV5K4WCV1ry04ghA1fwg9edYvBVaoFOiv9VSOZ5jupAoaj
-         GtXIXpa1RrxjuNKFyQboskPru87vXZvR1Ld0wHh/r0727J5lmsh0bafeP18LBrFckc6E
-         Rbzg==
-X-Forwarded-Encrypted: i=1; AL+hErEdoHD4qZhl2t5suM8wgNavuTDZGsgX0P293TEAKyW/yRuEG/EQXF/JrxZb+KPiv1835GitNEhdzkvwezI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgtVNbR96kFFRgFN7F1qAIMwg0VIgkt3yLOVsXkitjuCjvGV/d
-	asMBpXm+92e90vkGfn94+1jU0/JUg1VendpS/7JpjzCSWCR2wbBTpHiB
-X-Gm-Gg: AZFdTZfqRwmvqOUUjFbqzU6lfo4xKcWfXf48GZXZNQ9rAQaiWdzSBA9WVuG3q+cBc3b
-	IRR5/PjuzVu+aRf6PXJOqA1VdpCOe3CsNqc+6p3+FzIBSiIKB80rchuOV0mrOrK+gnpTm1ArxER
-	8fSpcInnO1GuYinGZr04fofp8XA/7HT8v1VlpUvj+TPS7vc/07h0tBz5/mveURxTUxP7FWnX4AF
-	IYAuRbUm9STV4vfy/AyWjVk0uB8B2TEhuv9QL0KVN4yM1QC/tasdY9iG27ZSihe/0UGATLz84bd
-	kCHQpUGVVF0tZsGCPJQHdUW723XAkEn8rSYH+OyC14+Akosxrmm6QpfDg3MQry0OnkJzhXVtFFj
-	6wDDkXHCq0QLYHxiig9O6rcUNlC93oAFHOyWo/i+ljrif/dFdFZuBy4yV89J3QXAnvAdGdUZHBo
-	qBR6DCI1xxwxVmFI/gUkVLItjxJbgvdmLFhB3JdlTdjrIiByXNo8ERquCJx9P9TONwoBRpgGACy
-	MdvLJpiOcFzUCZmun/O07xHSKTdpPbUfIodvTL72CRdIFtwwIlaVzkXZp/oOrGYhVJlHRvJSf+D
-	jYbNoCTmfKgInzyIY1ZNdUMejIijzDDwBs07B5Dj/pmRCcuo8vs6OxmUmXzbTlEDIX0vzdUIJAG
-	bkXemQ6ZLHlfiukFc6s1Pec7tVVP8uUaSSFua0ga83Kc7BU4TP4nS4KyvPNzOnSnZ7gLh1Za9Jo
-	o7PFG6FWsuImo=
-X-Received: by 2002:a17:90b:3c91:b0:3bb:66f0:4aae with SMTP id 98e67ed59e1d1-3bbbb7e0d40mr13214250a91.66.1798390916034;
-        Sun, 27 Dec 2026 09:01:56 -0800 (PST)
+        bh=Yo0JRTLb7SGE44x2ROc00OCP4j2T8hAaiNU4+NNbvdw=;
+        b=cKtouJFxmsCPZi59leXl/+j+Rp+b36dKo1ch5Xpij2gzqoOkTAgmy2rhqPAT+ogQFD
+         QQYfJo196Y7D7eqNX05B2R9C2QX9KZuL/ZjzgqnaEpSTGWckogOd1AfNL1fJIwegaMUL
+         bj5ZqzxFk6xdpjdJfqrW08SefMuoLQcVoUNrC/riYwjqPUPYVCg9I/GPsYwNMGJpJby4
+         C9wCarZaWQxNwQM7pdh4H7VJh7ljbkw2eJ842xv6OQKlAabq4e8WEXHcTz5VF2rIlUAH
+         XHHipKgzMURTx5/SPJFAIA68lawJ2P/RPQSmamkhUKH9ZTHwuc9C+HRvgDKDz9IKKQUs
+         hnag==
+X-Forwarded-Encrypted: i=1; AL+hErHkKG9pUkNkak0W/YU+aCpyH3zaA0P+4SCkAv8/Zcf2+3h2OTvQyexNyu6J/cB2ux8WOkcg5Xg4IYIMNmA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsuSG0UKJ2o27EOAv8AN6oSjwGTVlI4yFBu2zWgMEKuPjK9Zom
+	fHz7bI9sK+oWZ/2yFmbDtK94xUVUMlPAsQUkGP3ErI+ur4oj7ErzlYiY
+X-Gm-Gg: AZFdTZd4SYb4l0ao/nsUoFTus9vgi+pgmjC9La1h+drkyFL0GhyU/Qf6bZXGwuSCfRu
+	sMmfLs79fkskMxYMle1woBJmc+5X8pD5YuovTeZuiDW2iQOG/H4cCgPzmgZBAPzCp8EHqz8abnm
+	v1TFihSPel3F6gHEIACJlDmRTvRCNzE+Qh1gjLse6MtEhswTTO9yUc3fm3Akh0rtZN0VrXuraKS
+	uiJ8NNJcJumzlcuoYTQV27WlVISFWjYEsPYolbqCIZPRiHJssAYyGsc25NFufAYbOP1TV0Qd/i7
+	0AqSH6S/TxLjUoRAxC4g/aDs+FilK/l3lbqRHCRVdX1cjVP/7U88Zs44CaBAcfp+XUCxRicTawk
+	mGz6+bkzBasS+ay8WaQt9bq5jAvi7+qzRqPyrnE/o2NAW9/S3OqsPO5KAZsXMFhgLAy/N/aZrrY
+	UnkQgTPCoYxI8OeL+nTnSsAR6IpHhXeTrcHUzViipyPxMJ7UvPC/1G8Ceuqwa56TXsaP2itzNGx
+	OPs7TC0sZ+tvGzml/DFW8NajnqnMwO2Ke3KLEsEJNTdJrtyOmkWt+MOW2A5M3PDEibAF7RiCJeV
+	8O/uHRCd7BtWSyqNMPdHruEScD400nsV4rdch7HSKY4CqhOeAGrrWpnsdDCkROhZK76XnYy/xGi
+	Y/J4uGL2fpdY52tIUYy3p5bmsgToggWxAaRMbZccr6tAEeKCR6YHKzKsvL/SkK3FKkA==
+X-Received: by 2002:a17:90a:149:b0:3bb:f479:e26a with SMTP id 98e67ed59e1d1-3bbf479e3b1mr7286067a91.11.1798390920290;
+        Sun, 27 Dec 2026 09:02:00 -0800 (PST)
 Received: from kernel.. ([116.128.244.169])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm15479669a91.15.2026.12.27.09.01.51
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm15479669a91.15.2026.12.27.09.01.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 09:01:54 -0800 (PST)
+        Sun, 27 Dec 2026 09:01:59 -0800 (PST)
 From: Kunwu Chan <kunwu.chan@gmail.com>
 To: paulmck@kernel.org,
 	josh@joshtriplett.org
@@ -92,9 +91,9 @@ Cc: Kunwu Chan <kunwu.chan@gmail.com>,
 	rcu@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 07/14] rcutorture: Plan CPU affinity with gawk before starting a batch
-Date: Mon, 28 Dec 2026 01:01:00 +0800
-Message-ID: <1091314be5bbbe3301ca5484870a891bc24050a1.1798390398.git.kunwu.chan@gmail.com>
+Subject: [PATCH 08/14] rcutorture: Remove the temporary directory left by parse-console.sh
+Date: Mon, 28 Dec 2026 01:01:01 +0800
+Message-ID: <fd7d29cbaa2c16fb2ef88ae6136888ede6893b5c.1798390398.git.kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1798390398.git.kunwu.chan@gmail.com>
 References: <cover.1798390398.git.kunwu.chan@gmail.com>
@@ -109,137 +108,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The CPU allocator uses arrays of arrays.  With mawk as the default
-awk, kvm.sh can report success with an empty batch and a rerun can
-lose its CPU assignments.
+parse-console.sh puts its scratch files next to the directory
+created by mktemp -d.  The exit trap removes the files but leaves
+an empty directory on every invocation.
 
-Use gawk in both paths.  Compute all assignments before starting
-jitter or any guest so that a failure on the second scenario leaves
-the first one unstarted.  Honor --no-affinity on the initial run
-and save it in qemu-cmd for reruns.
+Keep both files in the directory and remove it on exit.  Stop if
+mktemp fails.
 
-Fixes: cdeef67d8fed ("torture: Make kvm.sh select per-scenario affinity masks")
-Fixes: a5202e173d3b ("torture: Make kvm-test-1-run-batch.sh select per-scenario affinity masks")
+Fixes: 3e9b009c168e ("torture: Convert parse-console.sh to mktemp")
 Signed-off-by: Kunwu Chan <kunwu.chan@gmail.com>
 ---
- .../rcutorture/bin/kvm-test-1-run-batch.sh    | 29 ++++++++++++-------
- .../rcutorture/bin/kvm-test-1-run.sh          |  4 +++
- tools/testing/selftests/rcutorture/bin/kvm.sh | 12 ++++----
- 3 files changed, 29 insertions(+), 16 deletions(-)
+ .../selftests/rcutorture/bin/parse-console.sh | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/tools/testing/selftests/rcutorture/bin/kvm-test-1-run-batch.sh b/tools/testing/selftests/rcutorture/bin/kvm-test-1-run-batch.sh
-index f87046b702d8..08ff25699942 100755
---- a/tools/testing/selftests/rcutorture/bin/kvm-test-1-run-batch.sh
-+++ b/tools/testing/selftests/rcutorture/bin/kvm-test-1-run-batch.sh
-@@ -45,19 +45,14 @@ done
- grep '^#' $1/qemu-cmd | sed -e 's/^# //' > $T/qemu-cmd-settings
- . $T/qemu-cmd-settings
+diff --git a/tools/testing/selftests/rcutorture/bin/parse-console.sh b/tools/testing/selftests/rcutorture/bin/parse-console.sh
+index a6f1625a5996..8431eb509aba 100755
+--- a/tools/testing/selftests/rcutorture/bin/parse-console.sh
++++ b/tools/testing/selftests/rcutorture/bin/parse-console.sh
+@@ -11,11 +11,11 @@
+ #
+ # Authors: Paul E. McKenney <paulmck@linux.ibm.com>
  
--# Start up jitter, start each scenario, wait, end jitter.
--echo ---- System running test: `uname -a`
--echo ---- Starting kernels. `date` | tee -a log
--$TORTURE_JITTER_START
--kvm-assign-cpus.sh /sys/devices/system/node > $T/cpuarray.awk
-+# Plan the whole batch before starting jitter or launching any guests.
-+declare -A affinity_export
-+kvm-assign-cpus.sh /sys/devices/system/node > $T/cpuarray.awk || exit $?
- for i in "$@"
- do
--	echo ---- System running test: `uname -a` > $i/kvm-test-1-run-qemu.sh.out
--	echo > $i/kvm-test-1-run-qemu.sh.out
--	export TORTURE_AFFINITY=
--	kvm-get-cpus-script.sh $T/cpuarray.awk $T/cpubatches.awk $T/cpustate
- 	if test -z "${TORTURE_NO_AFFINITY}"
+-T="`mktemp -d ${TMPDIR-/tmp}/parse-console.sh.XXXXXX`"
++T="`mktemp -d ${TMPDIR-/tmp}/parse-console.sh.XXXXXX`" || exit 1
+ file="$1"
+ title="$2"
+ 
+-trap 'rm -f $T.seq $T.diags' 0
++trap 'rm -rf "$T"' 0
+ 
+ . functions.sh
+ 
+@@ -131,36 +131,36 @@ then
+ 			else
+ 				print "BAD SEQ " badseqno1 ":" badseqno2 " last:" ver " version " badseqnr;
+ 		}
+-		}' > $T.seq
++		}' > "$T/seq"
+ 
+ 	if grep -q SUCCESS $file
  	then
-+		kvm-get-cpus-script.sh $T/cpuarray.awk $T/cpubatches.awk $T/cpustate || exit $?
- 		cat << '		___EOF___' >> $T/cpubatches.awk
- 		END {
- 			affinitylist = "";
-@@ -77,9 +72,21 @@ do
- 		}
- 		___EOF___
- 		cpu_count="`grep '# TORTURE_CPU_COUNT=' $i/qemu-cmd | sed -e 's/^.*=//'`"
--		affinity_export="`awk -f $T/cpubatches.awk -v cpu_count="$cpu_count" -v scenario=$i < /dev/null`"
--		$affinity_export
-+		affinity_export[$i]=$(gawk -f "$T/cpubatches.awk" -v cpu_count="$cpu_count" \
-+			-v scenario="$i" < /dev/null) || exit $?
+-		if test -s $T.seq
++		if test -s "$T/seq"
+ 		then
+-			print_warning $title `cat $T.seq`
++			print_warning $title `cat "$T/seq"`
+ 			echo "   " $file
+ 			exit 2
+ 		fi
+ 	else
+ 		if grep -q "_HOTPLUG:" $file
+ 		then
+-			print_warning HOTPLUG FAILURES $title `cat $T.seq`
++			print_warning HOTPLUG FAILURES $title `cat "$T/seq"`
+ 			echo "   " $file
+ 			exit 3
+ 		fi
+ 		echo $title no success message, `grep --binary-files=text 'ver:' $file | wc -l` successful version messages
+-		if test -s $T.seq
++		if test -s "$T/seq"
+ 		then
+-			print_warning $title `cat $T.seq`
++			print_warning $title `cat "$T/seq"`
+ 		fi
  	fi
-+done
-+
-+# Start up jitter, start each scenario, wait, end jitter.
-+echo ---- System running test: `uname -a`
-+echo ---- Starting kernels. `date` | tee -a log
-+$TORTURE_JITTER_START
-+for i in "$@"
-+do
-+	echo ---- System running test: `uname -a` > $i/kvm-test-1-run-qemu.sh.out
-+	echo > $i/kvm-test-1-run-qemu.sh.out
-+	export TORTURE_AFFINITY=
-+	${affinity_export[$i]}
- 	kvm-test-1-run-qemu.sh $i >> $i/kvm-test-1-run-qemu.sh.out 2>&1 &
- done
- for i in $runfiles
-diff --git a/tools/testing/selftests/rcutorture/bin/kvm-test-1-run.sh b/tools/testing/selftests/rcutorture/bin/kvm-test-1-run.sh
-index 957800c9ffba..1a223f221e7f 100755
---- a/tools/testing/selftests/rcutorture/bin/kvm-test-1-run.sh
-+++ b/tools/testing/selftests/rcutorture/bin/kvm-test-1-run.sh
-@@ -207,6 +207,10 @@ echo "# TORTURE_JITTER_START=\"$TORTURE_JITTER_START\"" >> $resdir/qemu-cmd
- echo "# TORTURE_JITTER_STOP=\"$TORTURE_JITTER_STOP\"" >> $resdir/qemu-cmd
- echo "# TORTURE_TRUST_MAKE=\"$TORTURE_TRUST_MAKE\"; export TORTURE_TRUST_MAKE" >> $resdir/qemu-cmd
- echo "# TORTURE_CPU_COUNT=$cpu_count" >> $resdir/qemu-cmd
-+if test -n "$TORTURE_NO_AFFINITY"
-+then
-+	echo "# TORTURE_NO_AFFINITY=$TORTURE_NO_AFFINITY" >> $resdir/qemu-cmd
-+fi
+ fi | tee -a $file.diags
  
- if test -n "$TORTURE_BUILDONLY"
+-console-badness.sh < $file > $T.diags
+-if test -s $T.diags
++console-badness.sh < $file > "$T/diags"
++if test -s "$T/diags"
  then
-diff --git a/tools/testing/selftests/rcutorture/bin/kvm.sh b/tools/testing/selftests/rcutorture/bin/kvm.sh
-index 86dd5c131d22..7ad6aa393665 100755
---- a/tools/testing/selftests/rcutorture/bin/kvm.sh
-+++ b/tools/testing/selftests/rcutorture/bin/kvm.sh
-@@ -487,8 +487,8 @@ echo $scriptname $args >> $resdir/$ds/log
- echo ${TORTURE_SUITE} > $resdir/$ds/torture_suite
- mktestid.sh $resdir/$ds
- ___EOF___
--kvm-assign-cpus.sh /sys/devices/system/node > $T/cpuarray.awk
--kvm-get-cpus-script.sh $T/cpuarray.awk $T/dumpbatches.awk
-+kvm-assign-cpus.sh /sys/devices/system/node > $T/cpuarray.awk || exit $?
-+kvm-get-cpus-script.sh $T/cpuarray.awk $T/dumpbatches.awk || exit $?
- cat << '___EOF___' >> $T/dumpbatches.awk
- BEGIN {
- 	i = 0;
-@@ -534,7 +534,7 @@ function dump(first, pastlast, batchnum,  affinitylist)
- 		print "mkdir " rd cfr[jn] " || :";
- 		print "touch " builddir ".wait";
- 		affinitylist = "";
--		if (gotcpus()) {
-+		if (no_affinity == "" && gotcpus()) {
- 			affinitylist = nextcpus(cpusr[jn]);
- 		}
- 		if (affinitylist ~ /^[0-9,-][0-9,-]*$/)
-@@ -620,17 +620,19 @@ END {
- 		dump(first, i, batchnum);
- }
- ___EOF___
--awk < $T/cfgcpu.pack \
-+# The CPU selection helper uses GNU awk arrays of arrays.
-+gawk < $T/cfgcpu.pack \
- 	-v TORTURE_BUILDONLY="$TORTURE_BUILDONLY" \
- 	-v CONFIGDIR="$CONFIGFRAG/" \
- 	-v RCUTORTURE="$RCUTORTURE" \
- 	-v ncpus=$cpus \
-+	-v no_affinity="$TORTURE_NO_AFFINITY" \
- 	-v jitter="$jitter" \
- 	-v rd=$resdir/$ds/ \
- 	-v dur=$dur \
- 	-v TORTURE_QEMU_ARG="$TORTURE_QEMU_ARG" \
- 	-v TORTURE_BOOTARGS="$TORTURE_BOOTARGS" \
--	-f $T/dumpbatches.awk >> $T/script
-+	-f $T/dumpbatches.awk >> $T/script || exit $?
- echo kvm-end-run-stats.sh "$resdir/$ds" "$starttime" >> $T/script
- 
- # Extract the tests and their batches from the script.
+ 	print_warning "Assertion failure in $file $title"
+-	# cat $T.diags
++	# cat "$T/diags"
+ 	summary=""
+ 	n_badness=`grep -c Badness $file`
+ 	if test "$n_badness" -ne 0
+@@ -208,7 +208,7 @@ then
+ 		summary="$summary  Starves: $n_starves"
+ 	fi
+ 	print_warning Summary: $summary
+-	cat $T.diags >> $file.diags
++	cat "$T/diags" >> $file.diags
+ fi
+ for i in $file.*.diags
+ do
 -- 
 2.43.0
 
