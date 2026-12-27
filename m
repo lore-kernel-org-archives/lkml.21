@@ -1,58 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.79.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798394804;
-	b=KWEtEcrPM8xMsMmhUQfRKgzgknemk18xt0VUeJsUqDemgad+KU9g83BTcdsSxb9aC3Zw
-	 iyWnYsthUK08ThuqMoHSoSSrxYzLBWukqdrcdgW4vkBI9yoPJBzfZkV/zAwMYkw6wZWi2
-	 pgivZIXdpa7/PAqtRgC0UY40pcIVZelrmhembYUyJ9r7zZz5wqyiKVy99d0TPB3YfbH+6
-	 /wLoAeRUFowGsudc21s44VTwR7vTcjty920VelvIkRqcBJyOEbRej8PTK5/uKcPTjnb92
-	 pa4csMu+iBq97BpOQU0WgXTcFcVrI2ZkEWtDTmomMqqgActFySYifJywppFmIxQNX4w==
+	t=1798394975;
+	b=ARyr8UEXn/LrFw40TTKs70y/CMtlYObQ2af/zvROqVODj9pVRpoi67WOrk2SDfD9cHFe
+	 mjgLeARC3dvPicUuDO0UAV+4VAlcvAq4dCPe29vHFr8FJqgzR4b+fFlleaRN5rvrMr5vp
+	 qFUporOBxF81zH5K10rYlbD4R5OtyX/A6nPub2vslrEMMcBjSGnj0c/fMLPdkdb/R0Phj
+	 gX3GN3D9ulQjSU2s5P2+QPqbfsRxYAku8aY8WS/NwuqA+YkXj+tfaenlgnAMLhNSPYpk6
+	 zLtFV5j5/qLh7xWPwOEsqr1S8mU9QGjMAaIKARp4mMVcUtyH4vmBy8h9u4vrTX45uyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798394804;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Info-Out:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=WdxNQYoCtdRYVotz6Ho/srs8q+3TsBEpfTLFP75zcr8=;
-	b=luW9Qa/Ox/zm4/F+CsTm/S//u9xB6AVybcLffk1T4BZBKxYsbyaPNNGP3XIFh/xnRTu+
-	 0dcRCjIIVkVuXJ+5UFpHJBS4jnAR/DvBEm5qAKU49IxH12xsM77D3vPToe9pdS1kbhLce
-	 swm8lBigt1E/PEB3YIide2VPlZUHtD7Nk26Ympdv/P6p+DhhXXciR2KOtys9+wb4s3DuE
-	 c1k51VTdEC3TBUr3Uj+WL04nw0khXSb4kQur/fGWf22GRQZK+wTqF5bEqIJ+dmsoiFguy
-	 BEqgkUa4F2IryBeVlOKyTWwcaZ8jHDJPGv4HEwe7v6Hc9Tfc/4GUckVSQiPHQOpz0xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798394975;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=9LwH/I4mmM595Ly/yxpsDn+s+k1/CmFhHDLZRwJdOuw=;
+	b=Htrlo8xMaj5ilpteY42n7/i2VXf3K8tVorduLcmGnpl6EDwYUeGbkS4vWdo7McQ2xdsV
+	 BjyRxuePrdIxmPc71JiJYf5bCV1IRFMIUNzWVsLVIUjwNqDafz6rjjpX0M0n++reE1Nom
+	 h/ogmLHp0junzgEdiqiaVWeZOPRZZ0yPzuBCCtf1uhVHkFIhRJN9hZhyurYi/Acl7HsCQ
+	 R3ovPsy4MTg4Gu2ThJ1g96UstOUyyI8xrl7m2c8wwxVWvfvwhBXIFzIenGyxmUWOwhaI2
+	 b+1XVefpbsGPu+3IFnT3XSa8n9kZggaEN8MYkWVcFjjY/tiW07SlAJUk0ttGzD1dHIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=GcHxiXM6;
-	arc=none smtp.remote-ip=57.103.79.48
-Received: from outbound.st.icloud.com (st-2005c-snip4-5.eps.apple.com [57.103.79.48])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XmAD/iV0";
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 585C2606A320
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:06:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 585C2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A3F606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:09:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97A3F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=GcHxiXM6
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPS id 8CB93180028F;
-	Sun, 27 Dec 2026 18:06:42 +0000 (UTC)
-X-ICL-RepId: 01a2b8ae-f13a-7417-a35a-baae65be4c4e
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798394803; x=1829930803; bh=WdxNQYoCtdRYVotz6Ho/srs8q+3TsBEpfTLFP75zcr8=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=GcHxiXM6DAyjCrM7r1zUHfjX2FZZ5/kvoUiHK4TXw5kNbn25QoNZy74D3hfArInvc+Az0iDPTivid/Qlj/uGHZdpJ4iMBtTv7OrvOBfSkI2qOPvQTxDqUWCryPg38lkjIT/uyOo/O9Z2b2ycE5PMaE3FtGrzzohZVnaTmm1xXRcccqmyI2VkpZ+E6pPkxdb9FAVF+DDfVrY6YSrMCcD/O9HuDsby1glphk61DnUpSvNeKCEW0auEqPgJIF7Tsu9bSXdUhk//MNiW8CcnjHdir5Rsi7jQobl+Mq9i8JeyJfZuK5LwKyoEvXxvPXkxXmBe/X2tQYUGndKPPRNMfZ0oiA==
-Received: from localhost.localdomain (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPSA id 1E0141800159;
-	Sun, 27 Dec 2026 18:06:41 +0000 (UTC)
-From: Dominik Frisch <dominik.a.frisch@icloud.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Dominik Frisch <dominik.a.frisch@icloud.com>
-Subject: [PATCH] io_uring: start a linked timeout before a blocking io-wq attempt
-Date: Sun, 27 Dec 2026 19:06:29 +0100
-Message-ID: <20261227180629.76244-1-dominik.a.frisch@icloud.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XmAD/iV0
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so38437665e9.3
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 10:09:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798394973; x=1798999773; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9LwH/I4mmM595Ly/yxpsDn+s+k1/CmFhHDLZRwJdOuw=;
+        b=XmAD/iV02o+uPPXPpx2verREJzaS4j7E5Az6+1DrzAOE/MhEZ6Hac6dorkNm0fSmw/
+         VMVg6dIY2WHvOXIIH2hb6PjyHMOrDO802XxS6x9FkOlyOXYdi7ZgyjLEF70IjHSnbIPW
+         YDfXq6GSDGCS/6z7jGWPm+zbfUahUoebWUWRSG1fRv30l3HERy2tPaugl0LtcHQfBAOs
+         vavPqy+E5KAFvXBv2Olgx+9pTwL7cDMifPz+gQWhPctsSPBQ72Ue956kPP7StDzU3akn
+         fifIr0EpauCAHi5yDU/Cw7Y24jPVHx1JG1SZPDF7uJ2Am1oHKJwTbCUtCayvnmFbJ9pl
+         FrBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798394973; x=1798999773;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9LwH/I4mmM595Ly/yxpsDn+s+k1/CmFhHDLZRwJdOuw=;
+        b=DER4jc19t9dGsVKQv+y3tNhszAdnmzKwuMpBsyFwqTD0Rz3vYQrZqxfjRPnigHjp9E
+         RhRBPGj4+Aj1YLkfI2QkfcgHOr/2wZK7SAlnoA7s9h4ol9U+wKX/Rdw3rTe+ha4c4OuK
+         1W+2QqolHDoEzAYCHAh5Ur7fq5UENqpV4OsDg2bZ+X6LqZJzK6NDK6sxBcwSU47435wk
+         mBoyAsXM5vnmhAdr/RquMBKlRJ2ElnemhHQEjfIe74iJJRzLdMKh8aMpiUg6b6IZP8WR
+         QPoXcoL+AevGmT5oKMvKd799bD6WfRLi+3kzinwaXnLtuTeEAriZZuoj+f9elzgLFHeq
+         e9pg==
+X-Forwarded-Encrypted: i=1; AL+hErEcc2tz/2emV3LZwvNOyQs3RJY8JuLwF6cPxC1TkwqicyPcbYi8CrY1sDvb+6dd7eTRMHu5euTZGqjBdAA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHT6EB1PT0LdX/Ts9udP0AGe5E5lqMeGBI8TFfLtFkeCtJlwnDs
+	sJZNAgR43q+2xOONJL2g0n5yXk6kMSg4AP7eI41j9RR4ADLzXh9SCehC
+X-Gm-Gg: AZFdTZcz/7S9o9i81lXHmPwf8BF/DJ9BhQJbRen2yZoOruy3NBL570Dh28QXamnOf7T
+	uVP8Uk9s2wmj1+osUy3QqYWR/RESWngcKsxhjg5TR3Ua+NqWz/AEhBHhT2IuvnvKQ7zoVeq2y58
+	u6fWoaQGjP7r6BGCbuE3U3mCnE2uWcJYtqXDR6X5o3szqHmoJ+ytn8OxAheJN50UxcvNgPi85Il
+	aTaP1dfAl3qjZze04JnxxsBh4uuAMdfWk5nm3wfbUkNvnMKkel4bNFJzFvi38ohIOVeCDPz0pWK
+	IHQuKoruV3CWzopYZHx57PGcudJnsIdm+DJxZxjRha9b6FZXjKA/L0sJ+jBKfJoVBPws9WrZVro
+	upEgsk94kOm4dV43OkCg4hSnQZrJmngY3v7T3kZu7tKXWYtahxJrcRxvEiLC+ovZXBSTVF+wCo8
+	EBou+y5Lyqvpv1v/0/GTZn+ViO/t/jjxWJWz7vLfhVp9sQUfB7Lc9tXQ8NYDee0SNkBEwnqS7ox
+	k+yYKfRy207tEbjFvWSVt9DTkmVQq6hGFnMzysl3DWZk9QOAY74A8N8l/Xm+HMpgdDdO8HyR6rp
+	R+RhvG3CFz6wUgXVsPkVE9oxi9XohlNwPPQJoZXwiJ2ZmEpYPLX85dRI+d8TF/n565nAWOOEb7i
+	FaGhbSjHWnic=
+X-Received: by 2002:a05:600c:4ed2:b0:4bd:acdd:b37e with SMTP id 5b1f17b1804b1-4bdcf8c6ademr276075645e9.35.1798394972760;
+        Sun, 27 Dec 2026 10:09:32 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm410274035e9.1.2026.12.27.10.09.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 10:09:32 -0800 (PST)
+Date: Sun, 27 Dec 2026 18:09:31 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?= <linux@weissschuh.net>
+Cc: Willy Tarreau <w@1wt.eu>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tools/nolibc: fix the multiplication overflow check in
+ strol()
+Message-ID: <20261227180931.34a4f8b2@pumpkin>
+In-Reply-To: <87fb5240-b099-4a70-b3f9-85b2ad8c8696@message-id.t-8ch.de>
+References: <20261219-nolibc-strtox-overflow-v1-1-14f1460799bd@weissschuh.net>
+	<20261220075925.47b4482f@pumpkin>
+	<f8a2e0ca-49da-45b0-bed5-be453e14a4ae@message-id.t-8ch.de>
+	<20261227145240.10a197ca@pumpkin>
+	<87fb5240-b099-4a70-b3f9-85b2ad8c8696@message-id.t-8ch.de>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,97 +103,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA3MiBTYWx0ZWRfX5r1dxr5vT5Lq
- 0jPk5JNz8BZy6s4ySL9vuaQd2x8bFMdGcb/n9jyuvYTPJQSIMhladLmUqqn9sK/II/w9SnrQQd6
- k8NyBmHQekn3Zhsdmsx3CIzyQkLenJslFq9kzqxxCsNNWkrNdr/IhK5eiV9oZd7mpK79tF0xCZn
- WZPD+L7zyJQ90/By07DhkrwRJknrX2JNrypVVdy+G0brKGt5v3RmOjgePAcWwETnK7CTHkY73nU
- aHHs2Drda9ZesHU0XOYfRJKil1CsfF/4q2sO1eD/H1QI4Vv2HjQsbYDQ5RtPge3yvMTXFdFUQIu
- i7f2Fa5bbvehyvFaM7ZkzeckT+TN868UhGnDem8aXQ1THPJdFRIeIFsFhCu09I=
-X-Authority-Info-Out: v=2.4 cv=KJTPn1Fo c=1 sm=1 tr=0 ts=6b3153b2
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=0kMCx4jyGeMA:10 a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22
- a=VVJ28YZw67JHBSQwrKnE:22 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8
- a=qRBN1ryAo0hCJOArMOAA:9
-X-Proofpoint-GUID: 2b65KVsrYjwK73MsthWjPlWd8W9JefNX
-X-Proofpoint-ORIG-GUID: 2b65KVsrYjwK73MsthWjPlWd8W9JefNX
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA3MiBTYWx0ZWRfXwMdRADztQ5Jh
- Qoc3aMOd56BwHfHUMUE2GbExCVI4pwqlkxnnsfaBqqaZXSPlV25Q7gLT2AxwAK2WpD1tfJXSIv0
- mxC9qR52/h9CkKLag9DOXm2qvbt1ZbI=
-X-JNJ: AAAAAAABU048QLhrz1u/JR76l3CdVwXdxxGBkI/ZVtOeVLbENjx1d5cc89JEuO+9kGsx8j
- 9i8xXoMmPZNkwrqHmySC7LndnuUTcr4lgMt/uA78TvKeGE0k5FPtAcihIB/nxrAHE5qW3k
- t7VtbuKARLoN7MWLoWSnbjGJ8Z/QM0qn/bIfvsdk7DsftEuGAq9pmr/DzscSlZ5w+lnhV0
- WPDCGlTJXCFJKtJaldpFD1cu1ZJjxJij8au/VlKZN7usu+bqKbK3ZthB4q0HbCFwJThydn
- v8k4siRm+5ahCOOYLss6uTtSaEyPrEHwHntfyhoZRqz+ameY2JGseE+2PwMjFXA/nZ59V7
- HP7C2370hg25Z0s35n6UTDR4eBKNtSgtxk8+zjwuunkNoYi+6ozJLEy+Tn8/zWu9WAzOV1
- +smnCP7o2fa1B3jGdiaFqZXYY6cacP+b3pc3z5UzG7thVPt6KhUEWda8ec5MrmQhAqkb1c
- gj9kIruAU2UsQVBBBVyq3jTn7Jcuqu0Wp7zS+dxd2mdXTfH/nZyHVx30Q7GymT5sJcTQUb
- GCAerBqRc2AkFKr7SAx+CH6vpQVX6L5J7WRlA4bxlHqZFhdO4N60GcTQUvgzXgtkQJdFzI
- riOU7i2YFUhCDQVUlNKluYWuMnJq0jSi5T4Ptza7wOR9/0vLBV+jT98pTRepjeqDohh05F
- KOlD9JdYNQmkX4f1phUs3x9k93u8EhRcgYGTm6YBPLbzUZbF/FN/w9vb74j/sIYSqPyWLS
- mjd8BjMDadTVW6HQVT0vwSc7nYeGeDjAeJ3DHOj8du7pmo4/2x3uskyIDZwcnEHiGpu0ls
- Fs6ZgiN5Fe56TkZe3tFvQb5W53yZdB9ZT7HyIJV/Z+S/4VZ0xecqeWgMVVK14CoSxpKrCV
- qOZot7xuwkES78f0aDputt9AeEaPcO/16gGUBKe12N86m816hqhg9lhcY8T5+IU9EMwM2H
- r+czz/W3kKEGnNpI4qwxDiNXev7ePQIb2qqy3vYpULggPX3uA2DNV1MW1y8r07wdOci/5j
- iTLvbxe4qc7xaHPvP2JITCUm06QiB7/BF3o0ws74n43rPyaeWfD+0WuOzdeSNR3HA/fT2E
- fFRJjCKe7uRDJJx9z5WZB78rfSrVz/KxkB/7my9MxSFBSML4Js4O+gggt2+N8DJmHn7E
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-A linked timeout has no effect on a request whose first attempt already
-blocks in an io-wq worker, such as a splice from an empty pipe. Neither the
-request nor the timeout completes.
+On Sun, 27 Dec 2026 17:41:31 +0100
+Thomas Wei=C3=9Fschuh <linux@weissschuh.net> wrote:
 
-io_wq_submit_work() and io_queue_iowq() used to start the timeout without
-waiting for the attempt to return. Since the commit below, __io_issue_sqe()
-prepares it before def->issue() and queues it only after that call returns.
-For an opcode that is always forced to io-wq, the call is the blocking
-operation itself, so the timer starts when there is nothing left to time
-out.
+> On 2026-12-27 14:52:40+0000, David Laight wrote:
+> > On Sun, 27 Dec 2026 13:59:39 +0100
+> > Thomas Wei=C3=9Fschuh <linux@weissschuh.net> wrote:
+> >  =20
+> > > On 2026-12-20 07:59:25+0000, David Laight wrote: =20
+> > > > On Sat, 19 Dec 2026 15:05:05 +0100
+> > > > Thomas Wei=C3=9Fschuh <linux@weissschuh.net> wrote:
+> > > >    =20
+> > > > > The 'val < old_val' overflow check does not properly handle
+> > > > > multiplication overflows. Depending on the multiplied value, the
+> > > > > overflowed value can still be larger then the previous one.
+> > > > >=20
+> > > > > Switch to explicit overflow checking functions.
+> > > > >=20
+> > > > > clang for sparc64 emits a libcall for __builtin_mul_overflow().
+> > > > > Add a helper performing an explicit multiplication overflow check.
+> > > > >=20
+> > > > > Also update the testcase to use such a pathological value.   =20
+> > > >=20
+> > > > I think you should test decimal values near 2**64.
+> > > > That is 18446744073709551611 (ULONG_MAX), 18446744073709551612
+> > > > (ULONG_MAX + 1) and 1844674407370955120 for the sparc64 code.
+> > > > There may be worse examples in other bases.
+> > > >=20
+> > > > I think it is enough to add the check:
+> > > > 	if ((u32)(val >> 56) * base >=3D 0x100)
+> > > > 		overflow =3D 1;
+> > > > to the original code.
+> > > > The multiply can exceed 2**64 by at most ((1 << 56) - 1) * base
+> > > > so if it would wrap adding that plus the digit will always generate=
+ a
+> > > > smaller value that the original one.   =20
+> > >=20
+> > > This is still only an approximation because it truncates the lower bi=
+ts,
+> > > which might be the part which leads to the actual overflow.
+> > > We can't err on either side of the estimation, it needs to be an exact
+> > > check. =20
+> >=20
+> > Indeed, but the amount of the overflow is small and is picked up by
+> > the check after adding the next digit.
+> > While the 'builtin_add_overflow' check can use the carry flag, the
+> > multiply one almost certainly has to generate the double-length product.
+> > (although it can 'or' together all the high words).
+> >=20
+> > This is what I meant:
+> >                 old_val =3D val;
+> >                 if ((unsigned int)(val >> 56) * base >=3D 0x100)
+> >                         overflow =3D 1;
+> >                 val *=3D base;
+> >                 val +=3D c;
+> >=20
+> >                 if (val > limit || val < old_val)
+> >                         overflow =3D 1;
+> >=20
+> > Seems to be ok. =20
+>=20
+> That doesn't work for strtoll("4100000000000", NULL, 36);
 
-Queue the timeout before the call if the attempt comes from io-wq and may
-block. All other attempts keep the current order.
+I wanted to make the shift as big as possible to make the literal (0x100)
+small.
+My thought was that it depended on the base, but the max depends
+on the square of the base.
+Since 36**2 is 1296 you can shift by (64 - 12) and compare against 1 << 12.
+As in:
+                if ((unsigned int)(val >> (64 - 12)) * base >=3D (1u << 12))
+                        overflow =3D 1;
+OTOH you could shift 48/16 bits, eg as:
+		if (((unsigned int)(val >> (64 - 16)) * base) >> 16)
 
-A splice from an empty pipe with a linked timeout of 100 ms, three runs
-on each kernel, x86-64:
+(if intmax_t isn't 64 bits other things will break...)
 
-  parent of the commit below   both complete after 100 ms
-  the commit below             nothing completes within 2 s
-  current master               nothing completes within 2 s
-  master with this patch       both complete after 100 ms
+>=20
+> FYI I am happy to delay this until after you are back from vacation.
 
-As before that commit, the timeout itself completes with -ENOENT.
+I am back, just still tired from driving 500 miles (800km) yesterday.
 
-The bug was found, and this patch and its description were written, with
-Claude Code, an AI coding tool.
+> There is no hurry here, especially as we are in the middle of the merge
+> window and Danish's patches for the same code are also under discussion.
 
-Fixes: b53e523261bf ("io_uring: always arm linked timeouts prior to issue")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dominik Frisch <dominik.a.frisch@icloud.com>
----
-The test program follows as a reply.
+There is also the question of how conformant this code really needs to be
+for error cases given the use of the nolibc code.
 
- io_uring/io_uring.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Of course, if you intend the the code to be used for more than kernel testi=
+ng,
+then fixing the error paths makes more sense.
+But that requires better support for multi-file programs :-)
+=20
+>=20
+> > It is a lot smaller than the code gcc generates for sparc64
+> > using __builtin_mul_overflow().
+> > The same is going to be true for all 32bit arch as well. =20
+>=20
+> As there are a not so many possible bases we can also just have static
+> constants. The compiler can even calculate them.
+>=20
+> static const uintmax_t multiplication_limits[] =3D {
+> 	[2] =3D UINTMAX_MAX / 2,
+> 	[3] =3D UINTMAX_MAX / 3,
+> 	[4] =3D UINTMAX_MAX / 4,
+> 	...
+> };
+>=20
+> (Or with a macro)
+>=20
+> That would be a ~300 byte lookup table. Better than an equivalent
+> switch-case block.
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index ce264b385..5926fdd49 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -1540,6 +1540,15 @@ static inline int __io_issue_sqe(struct io_kiocb *req,
- 			creds = override_creds(req->creds);
- 		if (req->flags & REQ_F_ARM_LTIMEOUT)
- 			link = __io_prep_linked_timeout(req);
-+		/*
-+		 * A blocking attempt from io-wq may not return before the
-+		 * timeout should have fired, so start it first.
-+		 */
-+		if (link && (issue_flags & (IO_URING_F_IOWQ | IO_URING_F_NONBLOCK)) ==
-+		    IO_URING_F_IOWQ) {
-+			io_queue_linked_timeout(link);
-+			link = NULL;
-+		}
- 	}
- 
- 	if (!def->audit_skip)
+Yes, I did think of that version.
+I also bet that the only bases that ever get used are 10, 16 and
+possibly 8.
+And most of the time 8 is used it is a mistake!
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+>=20
+> > I didn't get the corner case correct though.
+> > You want the values just above 2**64/(base - 1)*base.
+> > The existing code gets 20496382304121724017 wrong in base 10.
+> >=20
+> > David
+> >  =20
+> > >  =20
+> > > > I don't think there is any point having two versions of the code.  =
+ =20
+> > >=20
+> > > The __builtin_mul_overflow() is the only actual version.
+> > > The code generation by clang on SPARC64 is just buggy. Especially as =
+it
+> > > works on SPARC32. But I'll see if I can coax clang to do the right th=
+ing.
+
+Hmmm... godbolt doesn't have a clang sparc compiler and I've not got the
+cross compiler downloaded.
+But if it gets it wrong here then all the places that use
+__builtin_mul_overflow() are likely to be buggy.
+(I also think that most of them should have 'sanity bound checks' much
+earlier to avoid vary large values that don't overflow causing grief.)
+
+David
+
+> > >=20
+> > >=20
+> > > (...) =20
+
