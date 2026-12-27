@@ -1,80 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798351061;
-	b=vWfczLxsUAXrHw0MNsBEVaevT7yekqzLS+Ei3w8kCzZeERpn1muHYApmkh49H5aWmLlY
-	 +6PMXMlvmeQkMZKDxCyUy+N3zpcPMiPlY+19V1vJVwQ2FmYKJ/3hsOC0xATSF/qnNAm3Q
-	 Q2OHbO68o6JxwpU0+1OLPmyz6bzrNbrX+dwqN9UivNPZZ0nSYjNpIZYJjO4Skq8WDEBTj
-	 QqLZt5lrh/wSKMngwP95cFo13EQ6ZpLq6xXMRJQLnW2bSdR4SbPeNji0jYx+6v8fGOWPn
-	 d92oZ+OxC0BoQmEaTH4PUDyDGJBYVLKkMYsmfnY+rnINm3yUvQR6W4bSq2m5cJupXuw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798351061;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=xbl19NhSI6J6QqZoDo+9LMNBzFwr/xmFDDRnfKJb8hc=;
-	b=xRHgvGojRgmqTTkCdgssB9mGL0NbPXor2NBiLZAkidn1+/hGHvTGrim0Cfbl9X7yEEl2
-	 4OrLlhwuUxPcu7z46/2fliQydIB4DahFqPm9peG0OJl0tQP8kykjE//Ymvxe79MSd9pfV
-	 MqdmvHPynG7hBRc1V+GtvMfoEuNhSELibHmse8qTwj95B1nnCuegwhSJMFSPspQkI0Kon
-	 2Z0Xs9gU1tTWTYnH95pI4PX9wxivuuer0SPZenXuigKFOzBHDmlVLG9edINSVyobWl8g/
-	 K9hEkGe4WKPY4IaTed+XH1vB9rdQtLs/Vx7KYcjeqIGRZ7sEHNUGpPBNa4im4pt31iw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BvaeurMa;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798351180;
+	b=H86kUjI+mC/pOrGaMnEzrEgsFpjAtHnkMl2rmt4xqG1kP9+N4FsRBRofvh27K2XSgGBs
+	 KVERBm++nYrG6h+PJ5gyJGRTxqjNV3QjylKIl4HdjoGbr7WAZqPtBk6GUjyTpJXdtlE2O
+	 qcoB3N9/jlC0EZtX0e0Dw/xOQGXeKVhwxtkFLEWER+78TVu9Hgj5KI9uwm90ibDEB0TuI
+	 EgT21ALEADgrBxrV2bfx7MrhR2UYDDT6eZLhOhLLEmGi1lKwypve43JIblDzkD2USYp06
+	 FbuCJL4I8TAvKwEMiF52kh+RVBt2C1l9ntW5Mt2V9vc4V4oC370FruoFxmV/F+qNRxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798351180;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=L6Mw7jMe5YZ1m17tYvuZ8/UfNlVXbBcw+F5qdoPpp/w=;
+	b=NyTjPqOSTAU+sTTkHecWomFEU7toHe3fq0zPhPwnZIBjkWu+6MUMNfeb4Pck4mghbsg+
+	 uxJ7oFUXT0x7NONKtLV7E2/ow7i6He04soABODL+sGqV7YaWac4TgcRk73VpfBEc38lYR
+	 492HNYx4fIafxx0+SLmEW4mmeEgl+RnU+VWbjUHIhzkpV8mc/xwJLeCAVWSabgtIFt2LC
+	 DGiU6UG8xGxJRcg9wrMMnJa9+icbdI5Kb7Fn3ZfwYI9cubQa0ww5UvrF9KVvKtzjOC3N4
+	 MjcCgud1TrcY/hcHajgy00l+t9U1Bjou0s2zzkpYx8Dp10r82uzRhSWYIkjfsLc3AFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR6PSmBG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A13606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 05:57:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85A13606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F4E606A31A;
+	Sun, 27 Dec 2026 05:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BvaeurMa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798351059;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=xbl19NhSI6J6QqZoDo+9LMNBzFwr/xmFDDRnfKJb8hc=;
-	b=BvaeurMabPE7NkRPr7G3ZSaZV5UstxDleED7/0qBrPvbPvaOKkfZwd2LYSYok6dBly3MGb
-	03AzTV7pMiQpbjUBV35xHmRYzafUr6I1K7Hm4o9cx0IFiw1fu20NCcmCaVXC3xjyd3IIw+
-	MQkU1xsFdbsV4quOY/A2kmfnCSx33B0=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-48-sWe_F47VOBanrxXyAL7lKw-1; Sun,
- 27 Dec 2026 05:57:33 +0000
-X-MC-Unique: sWe_F47VOBanrxXyAL7lKw-1
-X-Mimecast-MFC-AGG-ID: sWe_F47VOBanrxXyAL7lKw_1798351051
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WR6PSmBG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798351180;
+	b=S9NSPLI1Vw9rlpvVrwMuVjX0fiQd/0rmz93ephqee3Hsq3s0rBBZ56WFIvG/67XJKzB6
+	 72/Pf3TI4WRCiQuanvarhMB80ML0tATZXNm+jWq7ZkWFvgu3vldI8Zw1fEkhl2vyI4HPr
+	 lE+02aoYeVhlbGUu33A4fw7YafTuc9k9Xfy7ZKWsKrR7ux/ny5p2010GATSGN7LKOUTNz
+	 cj2KwgunfG1B8eYVPi71ESdnD3GDBQ7c4vg4ONhSgK6twZ9LsSJq7o8FN3MMhIQ6HOdYL
+	 UISB78at59lVUvalqNoWAMg92dDORb7brf6k96FZ1oe+4NTu9Kie9mbFa5+2CZ5Ca1Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798351180;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=L6Mw7jMe5YZ1m17tYvuZ8/UfNlVXbBcw+F5qdoPpp/w=;
+	b=xXsvkbru8AiMlpaIMHFtN55UmzZB7UP1U5ysyLut8yR6O7RTpkDlIVB+Nyjb9VlZZ5Y8
+	 VGx4Oj2Q9VwmxnzCPD2ZyBig+XAC3BzDpEiTADkw1jRot4sRXGn8XhVALINJP8XfUdYti
+	 1neVg0eBcQx3C8tg5HODDOQamZV7M6nE3KpQ1nYUY3X5rp0KSqqXtB/DVzfyH6qWfCxlW
+	 /txOf2gz1jzZ4KRD/57k/emp+bD4Gf+FqX6P4ZQewCr9W0IbqRShJk40fySgz01+/ODzX
+	 4bAlGg8GRmEwC/h4Z9Sbau4aubjuRfHQjIlextHKcPys2mnRY8bLM7yR47mvLOjjrVQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DCBF41956096;
-	Sun, 27 Dec 2026 05:57:30 +0000 (UTC)
-Received: from snishika-thinkpadp16vgen1.tokyo.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 809511956087;
-	Sun, 27 Dec 2026 05:57:25 +0000 (UTC)
-From: Seiji Nishikawa <snishika@redhat.com>
-To: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Yicong Yang <yangyicong@hisilicon.com>,
-	linux-kernel@vger.kernel.org,
-	Seiji Nishikawa <snishika@redhat.com>
-Subject: [PATCH] sched/deadline: Fix stale TICK_DEP_BIT_SCHED when a dl_server is dequeued
-Date: Sun, 27 Dec 2026 14:56:57 +0900
-Message-ID: <20261227055657.2868706-1-snishika@redhat.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id C95BB1F000D9;
+	Sun, 27 Dec 2026 05:59:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798351180;
+	bh=L6Mw7jMe5YZ1m17tYvuZ8/UfNlVXbBcw+F5qdoPpp/w=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=WR6PSmBGT07MffwXAfiUmj+M9F5Aln6BwEIcnp+EfM87t7IaNSCGp4MlfqBPI+1zD
+	 bPD8Gq6d1Vpo0Encnow9SIiGnGpEOWIQ1LcWZ/Rh+Cy7ZIlJElCqC0hkTmYzcWlpGu
+	 VUzGa6vwRaqgh0CUq2obTPwMtnjMcl//2G6hWV8HGAYx8nInxqTWoqCya2q+S4GcOQ
+	 kCkN0gD/pi5GD04SHXl+ilYl3XbZlMH4dlpR2p9vLJUKwzVVRarcZn+8dEeKoZcPI1
+	 VlgKu5CxdgfknFZW9hrqv1DNrUTu/bZLIkSKl+WqpGxmE2mHNXVoTE/7kZdM7pHRzZ
+	 54/uxjVu9jYew==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2815D57FC5;
+	Sun, 27 Dec 2026 05:59:39 +0000 (UTC)
+From: Dmitry Bakhmatov via B4 Relay <devnull+desmitry.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 10:59:38 +0500
+Subject: [PATCH] module: load codetags before parsing parameters
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,113 +82,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-module-codetag-params-v1-1-f1d036a153fc@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxA0auQrm0CjULwKsZF6VQoEYZMwZgQ7
+ u6oy7f4fwfXZOpwLXZI+jK3OGdUpwJk4LlXtJANVFJdETU4xbA9FSUGXbnHhRNPjmeuqb00FEQ
+ 6yO2S9GHv3/d2/9u3blRZvzM4jg+QuGPdeQAAAA==
+X-Change-ID: 20261227-module-codetag-params-4a629572dccb
+To: Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+ Aaron Tomlin <atomlin@atomlin.com>, Suren Baghdasaryan <surenb@google.com>, 
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Kent Overstreet <kent.overstreet@linux.dev>, Hao Ge <hao.ge@linux.dev>, 
+ linux-mm@kvack.org, linux-modules@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Dmitry Bakhmatov <desmitry@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798351178; l=3333;
+ i=desmitry@gmail.com; s=20261226; h=from:subject:message-id;
+ bh=rDSfPgSC+bHgCI7SUM+RVvJ64oHj3VBXfuZLy7jy0Vc=;
+ b=EFrQMsSlAeWKydFhF/C9MHI2xY8tjqYeExUC9Tf0MULva7K7Fyf2dZGGOFg6PSDbJt+hEU6Dk
+ bClMWvfHJC2CUmz3ZmnxM1RoE0Fzxv1OZhHsRFeXZ1yRBnrFvDtDBI0
+X-Developer-Key: i=desmitry@gmail.com; a=ed25519;
+ pk=lJv59z4AIW1AfI0D9dlxK1pliw24aDiWFTmi63+OrQI=
+X-Endpoint-Received: by B4 Relay for desmitry@gmail.com/20261226 with
+ auth_id=2000
+X-Original-From: Dmitry Bakhmatov <desmitry@gmail.com>
+Reply-To: desmitry@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Commit 52d15521eb75 ("sched/deadline: Don't count nr_running for
-dl_server proxy tasks") stopped calling add_nr_running() and
-sub_nr_running() for a dl_server. These functions also call
-sched_update_tick_dependency(), which sets or clears TICK_DEP_BIT_SCHED.
-It is no longer called when a dl_server is queued or dequeued.
+From: Dmitry Bakhmatov <desmitry@gmail.com>
 
-On a nohz_full CPU that is busy with a SCHED_FIFO task, a fair task
-runs through the fair server. The steps below show what happens to
-TICK_DEP_BIT_SCHED from the time the fair task is enqueued until the
-fair server is dequeued:
+The callback of a module parameter may allocate memory. With memory
+allocation profiling enabled, the allocation is accounted to a tag of the
+module, but load_module() calls parse_args() before codetag_load_module()
+allocates the per-CPU counters of the tags. The kernel then writes through
+a NULL per-CPU pointer:
 
-  1. The fair task is enqueued. enqueue_task_fair() calls
-     add_nr_running(). The fair server is deferred and not queued
-     yet, so TICK_DEP_BIT_SCHED is not set.
-  2. The fair server is queued. inc_dl_tasks() no longer calls
-     add_nr_running() for it, so the bit is not set. The tick stays
-     stopped while the fair task runs, although the fair server
-     needs it.
-  3. The fair task exits or sleeps. dequeue_task_fair() calls
-     sub_nr_running(). The fair server is still queued, so the bit
-     is set.
-  4. The fair server is dequeued. dec_dl_tasks() no longer calls
-     sub_nr_running() for it, so the bit is not cleared.
+  BUG: unable to handle page fault for address: ffff88809db24008
+  RIP: 0010:__alloc_tagging_slab_alloc_hook+0xf7/0x130
+  Call Trace:
+   __kmalloc_noprof+0x17c/0x190
+   quirks_param_set+0xd7/0x340 [nvme]
+   parse_args+0x12c/0x260
+   load_module+0x168a/0x1890
 
-After 4, only the SCHED_FIFO task is left, but the tick keeps running
-at HZ.
+This one is nvme.quirks= with nvme built as a module. When it happens in
+the initramfs, the machine doesn't find its root disk.
 
-The problem after step 4 can be reproduced when CPU 1 is a nohz_full
-CPU (the kernel is booted with nohz_full=1) and HZ is 1000:
+Load the codetags right before parse_args(). Unload them when one of the
+steps that follow fails; that wasn't needed as long as
+codetag_load_module() came last.
 
-  # chrt -f 90 taskset -c 1 sh -c 'while :; do :; done' &
-  # taskset -c 1 true
-
-After these commands, the number of local timer interrupts on CPU 1
-(LOC in /proc/interrupts) in 10 seconds is:
-
-  without this patch: LOC/10s = 10003
-  with this patch:    LOC/10s = 0
-
-Step 2 causes the opposite problem. The tick is stopped while the fair
-server is queued, so the runtime of the fair server is not checked in
-time. This can be seen with a fair task that keeps running:
-
-  # chrt -f 90 taskset -c 1 sh -c 'while :; do :; done' &
-  # taskset -c 1 sh -c 'while :; do :; done' &
-
-The fair server has 50 ms of runtime per second, so the fair task is
-expected to run 1000 ms in 20 seconds. Its CPU time in 20 seconds (the
-first field of /proc/<pid>/schedstat) is:
-
-  without this patch: 1405 ms
-  with this patch:    1005 ms
-
-Without this patch, the fair task takes about 40% more CPU time from
-the SCHED_FIFO task than the fair server allows.
-
-Call sched_update_tick_dependency() when a dl_server is queued or
-dequeued. nr_running still does not count the dl_server, so the CPU
-offline stall fixed by commit 52d15521eb75 ("sched/deadline: Don't
-count nr_running for dl_server proxy tasks") does not come back.
-
-This may raise a concern. Setting TICK_DEP_BIT_SCHED sends an IPI to the
-CPU, and the fair server has a period of 1 second, so this patch could
-send an IPI every second to a nohz_full CPU even if it runs only one
-fair task. In fact, that does not happen. The time that the fair task
-runs is charged to the fair server. On such a CPU the fair task runs all
-the time, so the fair server always uses up its runtime. In that case
-dl_server_timer() does not queue the fair server. It only sets the timer
-again for the next period, so the bit is not set. When a SCHED_FIFO task
-is running and a fair task is waiting, the fair server is queued and the
-bit is set. Even without this patch, dl_server_timer() sends an IPI to
-the CPU at this point, through resched_curr(), to switch to the fair
-task. The IPI from this patch is sent together with it, so the
-SCHED_FIFO task is not interrupted more often than before.
-
-Fixes: 52d15521eb75 ("sched/deadline: Don't count nr_running for dl_server proxy tasks")
+Fixes: 12ca42c23775 ("alloc_tag: allocate percpu counters for module tags dynamically")
 Cc: stable@vger.kernel.org
-Signed-off-by: Seiji Nishikawa <snishika@redhat.com>
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
 ---
- kernel/sched/deadline.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Tested with 7.4.0 in QEMU, before and after: nvme.quirks=, and a small
+module with a parameter that allocates. Loading, a bad second parameter,
+a failing init function, loading again and unloading all work now.
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 33fea0ce25dc..ca5b553319e2 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -2393,6 +2393,8 @@ void inc_dl_tasks(struct sched_dl_entity *dl_se, struct dl_rq *dl_rq)
+A callback that frees its memory in .free is still reported as "has N
+allocated at module unload", because free_module() unloads the codetags
+before it calls module_destroy_params(). The same happens today when such a
+parameter is written through sysfs, so I left that alone.
+
+Found when a laptop didn't boot with nvme.quirks=. Investigated and written
+with the help of Claude Code (Opus 5.6 Max).
+---
+ kernel/module/main.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/kernel/module/main.c b/kernel/module/main.c
+index 3fda27a55a..367f4a75fd 100644
+--- a/kernel/module/main.c
++++ b/kernel/module/main.c
+@@ -3616,6 +3616,11 @@ static int load_module(struct load_info *info, const char __user *uargs,
+ 	if (err)
+ 		goto bug_cleanup;
  
- 	if (!dl_server(dl_se))
- 		add_nr_running(rq_of_dl_rq(dl_rq), 1);
-+	else
-+		sched_update_tick_dependency(rq_of_dl_rq(dl_rq));
++	/* Parsing args may allocate memory in the module, so do this first. */
++	err = codetag_load_module(mod);
++	if (err)
++		goto coming_cleanup;
++
+ 	mod->async_probe_requested = async_probe;
  
- 	inc_dl_deadline(dl_rq, deadline);
- }
-@@ -2405,6 +2407,8 @@ void dec_dl_tasks(struct sched_dl_entity *dl_se, struct dl_rq *dl_rq)
+ 	/* Module is ready to execute: parsing args may do that. */
+@@ -3643,10 +3648,6 @@ static int load_module(struct load_info *info, const char __user *uargs,
+ 			goto sysfs_cleanup;
+ 	}
  
- 	if (!dl_server(dl_se))
- 		sub_nr_running(rq_of_dl_rq(dl_rq), 1);
-+	else
-+		sched_update_tick_dependency(rq_of_dl_rq(dl_rq));
+-	err = codetag_load_module(mod);
+-	if (err)
+-		goto livepatch_cleanup;
+-
+ 	/* Get rid of temporary copy. */
+ 	free_copy(info, flags);
  
- 	dec_dl_deadline(dl_rq, dl_se->deadline);
- }
--- 
-2.56.1
+@@ -3655,14 +3656,12 @@ static int load_module(struct load_info *info, const char __user *uargs,
+ 
+ 	return do_init_module(mod);
+ 
+- livepatch_cleanup:
+-	if (is_livepatch_module(mod))
+-		free_module_elf(mod);
+  sysfs_cleanup:
+ 	mod_sysfs_teardown(mod);
+  coming_cleanup:
+ 	mod->state = MODULE_STATE_GOING;
+ 	module_destroy_params(mod->kp, mod->num_kp);
++	codetag_unload_module(mod);
+ 	blocking_notifier_call_chain(&module_notify_list,
+ 				     MODULE_STATE_GOING, mod);
+ 	klp_module_going(mod);
+
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261227-module-codetag-params-4a629572dccb
+
+Best regards,
+--  
+Dmitry Bakhmatov <desmitry@gmail.com>
+
 
