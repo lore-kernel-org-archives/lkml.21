@@ -1,81 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798364991;
-	b=owGhAAJEVHqJuj89qQr9mevWG8iq/IGO4UAZ/FEdMKibz+zMac03/uu0Yi6tcIsCQgL9
-	 I7unkfZY0LHh0KXTMPqmoudDB1itevHp+DyZeV66VwiBBkx5L/+/CyAM7vxnEaJ59SOJb
-	 tNdv2YJhtu3qng/2vM0hWINUSYg5HZGGigAfC+IkDIbSy/HQnRDHAYkrUQm6rIUjCVP6T
-	 RI+qD2Ue6WaWCvm7CA0PmBVkodiaFsEBEJwD8SDighp9/b6L9VJ6GGnebpE2oEElbf1Wx
-	 jU4Hqv1l0gWAKUIRf+7LZkLjXj8/6Xgl44C8b6OpeNHlL8h5dbQID04NdaGxxgm1YKg==
+	t=1798364999;
+	b=WGo807pK3rO8KvAVjFS9I7IZU2dg69awVfAUUfVnNi4hIYWnC2HKk54FA5r8cEZ2xhRQ
+	 kUZ6zX3NDVrbJnxcrQtqisUENBgY0xLLAZPK/PCaOlHm1zXlYJzmjQkOnt/krvCn2n3TX
+	 Bt4u8OkUti82tSlnu9Xloy+/8KvEWIHTOR5ZfcggpRRo4yCJHsvV+5xnCofNo5/WMV+mb
+	 3JIKsRWJ6lTJZT5RpwGOrjJivqMHaW/9hF+m+T9SyZMNLFBYM/ZFFZCS91uoBjpewGvGX
+	 Fyi9aO8dLxLBS4vcN6/9mZkTFaWFV2Ge8gfzlj8iVou4+54ZyrKEAe3uWk9FFbVcx8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798364991;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=BS/4wTFG+ewhl90q++WFI0uPC3e7YzVDQvr6aph+4Zc=;
-	b=jf3MFM3mx5IpnJ05oOvkjtlGO0rxAuRmMXewt12zACNmyaqJtMqjwD9AwX/5N3KcgtY7
-	 nf1+vbch8Po5lobw1RYc4zkVfKsG92h73fBGcSVDX42qYXjNPEjtCckMIXwMwWN8RWT2E
-	 INYErx6VFGePSxySAjjlTeDGd3nF7y1g9NHlv+GHN6AOninmoN1FwbHVAN0sYnDYlMHBl
-	 hsXGZoV0FZdmBHv5vTDg5aJZUZIjUwOzw4YqN8Va/2O9RtuzZ0/DGu3pxhO27FvVD2Cx7
-	 On5E7zAeXCaTdG82woO1+HP8TQr+X1Ligy8r7azod6VUjFYQ8rmCJ85RKfK/lP6pmMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798364999;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qmIM79tuSgVlwzJgsgxPbTI/jyLPzelAoPOuVmw9Fkk=;
+	b=C7VIGCIFFjPW9qSiMq5ZP1gHjkgEERDWBe/BKrxZQirAgktvQEcXGqCVEkiRciFHH0+m
+	 d8XEJWZGSLa94ozX8sz+SGPGrR7lmkqvdtKi6Q64Igqhy9onvMrRkHwQLt4dCpU1AzVal
+	 Ebt6QE3ZPrZze7ewAvFgoRCJfTdIlXiVKcPSCYYI5ccWIS4SEyNMuieWWlGkZ+WUNgX8J
+	 PDh1p/vJ5OXY4SBsHgIGneToefOt0CzN5A42Gj7JWSyXRRKd/P3tZ1ulxNMZtQDRl4n09
+	 Rhka1gCNPfcR1r2HASKERkgDDXq3Spb6a3Zf9UIT4dHo95tIXFiXmdEWYnqsX4wYP0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Irz+Xbqk;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxFvqtf8;
+	arc=none smtp.remote-ip=74.125.229.136
+Received: from mail-dl2-f8.google.com (mail-dl2-f8.google.com [74.125.229.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6E0606A31A;
-	Sun, 27 Dec 2026 09:49:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF6E0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E578D606A320
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:49:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E578D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Irz+Xbqk
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TxFvqtf8
+Received: by mail-dl2-f8.google.com with SMTP id a92af1059eb24-1d77971d06dso68754c88.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 01:49:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798364990; x=1829900990;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=BS/4wTFG+ewhl90q++WFI0uPC3e7YzVDQvr6aph+4Zc=;
-  b=Irz+Xbqk8kD1Q+B22cCYBmWr/tWcO9mLyMz9NHPgRlP/XMB7U3DmuG2N
-   Eu0X5mF0qC1mi2BzUVku6mGluOmodq6BPF91shCivRKrYQzsBZby2Bnb0
-   nnJUhKLeviqhtS4VGZLDP/BbFiwu0eY9ocNGR1dwf2X09MHDLn3tYBxOR
-   bK8eskukC+bM/spXsDvK8CJaEj+CTPD2RGsWFWKfXSN08D0544XTouiF8
-   g06EqOl+n9vCbdiieyeNciVU+ZSBfZ5JkTRvtx3JP74ohdUswt0aCymUM
-   VT65O783nWpZ3kZxiCi8wcZTRHn1NWIC4ykpmz9coePxhaVowIiq42CP3
-   g==;
-X-CSE-ConnectionGUID: 1ICGO9mSQv27xt/epEBDPw==
-X-CSE-MsgGUID: JLY5JbdwR8agvCw0bfIq7A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12007"; a="7354052"
-X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
-   d="scan'208";a="7354052"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 01:49:49 -0800
-X-CSE-ConnectionGUID: b/tKFdd9Q5C+zYctK3aAIA==
-X-CSE-MsgGUID: ZeaSPSFoQI2RL1LrvT/ENQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,129,1794902400"; 
-   d="scan'208";a="19904168"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 27 Dec 2026 01:49:48 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xhksr-000000003KZ-3LiH;
-	Sun, 27 Dec 2026 09:49:45 +0000
-Date: Sun, 27 Dec 2026 10:49:26 +0100
-From: kernel test robot <lkp@intel.com>
-To: Gabriel Aguiar <gabrielaguiar96@gmail.com>,
-	Guillaume Casal <guillaume.casal.42@gmail.com>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Input: xpad - support the trigger motors of Xbox One
- controllers
-Message-ID: <20261227104707.ExAjZ8Qj-lkp@intel.com>
-References: <20261226-ff-trigger-rumble-xpad-1@gmail.com>
+        d=gmail.com; s=20260707; t=1798364998; x=1798969798; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qmIM79tuSgVlwzJgsgxPbTI/jyLPzelAoPOuVmw9Fkk=;
+        b=TxFvqtf8LUu5YtdKUNlHhTpkbZUehG5jPCbPaZBv2KNgFVfnVGeNjPV0FES1Q7kA7i
+         ZGtvOGne7ufKziAogWWaoJPvxVSztZ4EUogZwfAHVkXjWgMtdGB3qZUiJfrfEf8VpPTw
+         598K3MP0QCasXn+rBXmArDCFqSg5HF66t2uyGnO/7dfUPF46ZgGYVbcYVAkVvr9v3ht9
+         vgYEmzgct4TWFmYDux9tUujIrYOFIm4g4TvvpZBeI+HRVDe6qvIFbdP2u3sOKlJBJt0V
+         krSHnoDE1memP8LhEdyljVEOXEMuW6ndzCkij/NafyRpSwjRQcx1LJ7ZtTbRmprciIBz
+         hQxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798364998; x=1798969798;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qmIM79tuSgVlwzJgsgxPbTI/jyLPzelAoPOuVmw9Fkk=;
+        b=CU/OHs+6TqKupB2NCg8XmkSakmmqwkLSX8YUkEOxSIThtlq9nfazgZBcyaQDG+HStv
+         dey/CP2Zsc3a46veCv4AsdxkLt/SnZ/iUSWW9FTEE8y42OuL3OgKCA+iHEIu4WfKqWv9
+         APLZgpgJGXNwmelVwBiVxan8G/L4HA7zKUSSwTw1AfPOM7zYwOgwfiQmgRqBr5DdgKkj
+         LCuKqaAHAjbBmXyyK9Trzn+RM+StK+Ej9NeG87BbUQg+DpW965yIqPty9EVYRwne6Q5h
+         aPA/fgdr2flHq3dpUdl3CsemWOp7a5o0pJmVYc/hE929NmXlumjShKguMNP5pAyFvvEr
+         Vkgw==
+X-Forwarded-Encrypted: i=1; AL+hErFq/rEEWKPW3dyKvS2cFAm7o8qOLAASDQ2LqoqVplJ8bcsYp/LSC1zMQTqcLXONdIKKeIBOkf+/1vRAGIg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGyOjak62vrW9MIxssuiZA1NVfvnAVU9iJkw1t6FdNRg/6qxtX
+	nCYCalos/6bNhkafTdgdelr1Yor5EcOIaQKonzSeA+RkpOWAnrBYoQ5vvulKUi1fiS3S/wlM
+X-Gm-Gg: AZFdTZe+tKFiGYhgubHDXchRlBTWDXurGjr+5b3rKcHPAkyI9y3brp7DBZkedI5eUnU
+	RaAhqCsE11Nt+uAosPhl0Q0J6OASc8t/rvd8NUPRPi+OqJSFGrZ/ePqe8rp6DbUZnd0yjxEKe12
+	0PY2OpmXa0kZkm0Il7snmfhaIyHTimMTIvod+ZyyZBUh6/vFPLYBs1mA6b3Sf7qWkWPvcrmL21y
+	pCHjQ75N+dvmxp+MnQWR97JrIZ1wY/FbpXwGQNTEXMKkvQoXczvLustxnbkuFgm85V3t252NCMB
+	Og9o/5sEZESD6tbHnlfxU882oBt2Bt/jblH7u3qM2QNaoW2zxLltTCKvF74fJP41XBX2Q20PYwK
+	Vaxt3RtaHTD+DpTS1MWcs/3HXZNI1/8zQYnLBPaPbxQQxpztpt9Rp9weU2ziAH3oeHUX1GtM9rf
+	N87cKK5GecLlTTzSQriab0VoSANK39htM888HDycYk3gmnOKj6UEmDpfF6vHXdNAUXLj9Y7eT+0
+	oKZGC+atWNsSpWqibUDjvRM5nUgIumlRrmtOdfD+UvJL9srGadfYmq9/YTePLxuittAvFa0ksD/
+	FBuSYF+qoWcuQ8uR4H8+xtmQDxZr9pTYNCQnyw9q2OSK2bjvBI/BuGrJ8ZBwXRFixWl2x+V2sdG
+	qba2Wk9ygkOk=
+X-Received: by 2002:a05:7300:d507:b0:38a:7bfd:91 with SMTP id 5a478bee46e88-38b182a904amr25049417eec.13.1798364997760;
+        Sun, 27 Dec 2026 01:49:57 -0800 (PST)
+Received: from navy ([38.114.93.92])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2cc2384esm25109497eec.9.2026.12.27.01.49.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 01:49:57 -0800 (PST)
+From: fl <navyi0206@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: mchehab@kernel.org,
+	hverkuil@xs4all.nl,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] media: vivid: round the height down in the selection/crop path
+Date: Sun, 27 Dec 2026 17:49:51 +0800
+Message-ID: <20261227094951.976-1-navyi0206@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,159 +97,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261226-ff-trigger-rumble-xpad-1@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Gabriel,
+The capture buffer size is derived from fmt_cap_rect.height by a truncating
+division by the vertical subsampling factor:
 
-kernel test robot noticed the following build errors:
+	sizes[p] = (tpg_g_line_width(&dev->tpg, p) * h) /
+		   dev->fmt_cap->vdownsampling[p] +
+		   dev->fmt_cap->data_offset[p];
 
-[auto build test ERROR on dtor-input/next]
-[also build test ERROR on dtor-input/for-linus linus/master v7.4 next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+while tpg_fill_plane_buffer() emits DIV_ROUND_UP() chroma lines.
+Commit a2ec28dd2a88 ("media: vivid: round the height down to the vertical
+subsampling factor") fixed this for the TRY_FMT/S_FMT path, but the
+selection/crop path can still make the height odd.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Gabriel-Aguiar/Input-xpad-support-the-trigger-motors-of-Xbox-One-controllers/20261226-201304
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/dtor/input.git next
-patch link:    https://lore.kernel.org/r/20261226-ff-trigger-rumble-xpad-1%40gmail.com
-patch subject: [PATCH] Input: xpad - support the trigger motors of Xbox One controllers
-config: i386-randconfig-2103-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227104707.ExAjZ8Qj-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261227/20261227104707.ExAjZ8Qj-lkp@intel.com/reproduce)
+vivid_vid_cap_s_selection() computes min_rect.height from
+s->r.height / MAX_ZOOM (4) and raises fmt_cap_rect.height to it.  A crop
+height of 68 therefore results in fmt_cap_rect.height = 17.  For NV12 the
+buffer is allocated for 16 chroma lines (8160 bytes in total) while the TPG
+writes 9 chroma lines of 320 bytes (8320 bytes in total).
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261227104707.ExAjZ8Qj-lkp@intel.com/
+Reproducer on vivid-000 (single planar, NV12):
 
-All errors (new ones prefixed by >>):
+	ioctl(fd, VIDIOC_S_INPUT, 3 /* HDMI */);
+	ioctl(fd, VIDIOC_S_FMT, 320x16 NV12);
+	ioctl(fd, VIDIOC_S_CROP, { 0, 0, 320, 68 });
+	poll(fd, ...);
 
->> drivers/input/joystick/xpad.c:1561:7: error: use of undeclared identifier 'FF_TRIGGER_RUMBLE'
-    1561 |         case FF_TRIGGER_RUMBLE:
-         |              ^~~~~~~~~~~~~~~~~
-   drivers/input/joystick/xpad.c:1625:23: error: use of undeclared identifier 'FF_TRIGGER_RUMBLE'
-    1625 |                 if (effect->type == FF_TRIGGER_RUMBLE) {
-         |                                     ^~~~~~~~~~~~~~~~~
->> drivers/input/joystick/xpad.c:1626:32: error: no member named 'trigger_rumble' in 'union ff_effect::(unnamed at include/uapi/linux/input.h:480:2)'
-    1626 |                         packet->data[6] = effect->u.trigger_rumble.left_magnitude / 512;
-         |                                           ~~~~~~~~~ ^
-   drivers/input/joystick/xpad.c:1627:32: error: no member named 'trigger_rumble' in 'union ff_effect::(unnamed at include/uapi/linux/input.h:480:2)'
-    1627 |                         packet->data[7] = effect->u.trigger_rumble.right_magnitude / 512;
-         |                                           ~~~~~~~~~ ^
-   drivers/input/joystick/xpad.c:1656:42: error: use of undeclared identifier 'FF_TRIGGER_RUMBLE'
-    1656 |                 input_set_capability(xpad->dev, EV_FF, FF_TRIGGER_RUMBLE);
-         |                                                        ^~~~~~~~~~~~~~~~~
-   5 errors generated.
+triggers:
 
+	BUG: KASAN: vmalloc-out-of-bounds in tpg_fill_plane_pattern+0x5c4/0x13f0
+	Write of size 320 at addr ffffc9000206ff40 by task vivid-000-vid-c/5189
+	The buggy address belongs to a 2-page vmalloc region starting at 0xffffc9000206e000
 
-vim +/FF_TRIGGER_RUMBLE +1561 drivers/input/joystick/xpad.c
+The same path is reachable via VIDIOC_S_SELECTION with
+V4L2_SEL_TGT_CROP.
 
-  1546	
-  1547	#ifdef CONFIG_JOYSTICK_XPAD_FF
-  1548	static int xpad_play_effect(struct input_dev *dev, void *data, struct ff_effect *effect)
-  1549	{
-  1550		struct usb_xpad *xpad = input_get_drvdata(dev);
-  1551		struct xpad_output_packet *packet = &xpad->out_packets[XPAD_OUT_FF_IDX];
-  1552		__u16 strong = 0;
-  1553		__u16 weak = 0;
-  1554	
-  1555		switch (effect->type) {
-  1556		case FF_RUMBLE:
-  1557			strong = effect->u.rumble.strong_magnitude;
-  1558			weak = effect->u.rumble.weak_magnitude;
-  1559			break;
-  1560	
-> 1561		case FF_TRIGGER_RUMBLE:
-  1562			if (xpad->xtype != XTYPE_XBOXONE)
-  1563				return 0;
-  1564			break;
-  1565	
-  1566		default:
-  1567			return 0;
-  1568		}
-  1569	
-  1570		guard(spinlock_irqsave)(&xpad->odata_lock);
-  1571	
-  1572		switch (xpad->xtype) {
-  1573		case XTYPE_XBOX:
-  1574			packet->data[0] = 0x00;
-  1575			packet->data[1] = 0x06;
-  1576			packet->data[2] = 0x00;
-  1577			packet->data[3] = strong / 256;	/* left actuator */
-  1578			packet->data[4] = 0x00;
-  1579			packet->data[5] = weak / 256;	/* right actuator */
-  1580			packet->len = 6;
-  1581			packet->pending = true;
-  1582			break;
-  1583	
-  1584		case XTYPE_XBOX360:
-  1585			packet->data[0] = 0x00;
-  1586			packet->data[1] = 0x08;
-  1587			packet->data[2] = 0x00;
-  1588			packet->data[3] = strong / 256;  /* left actuator? */
-  1589			packet->data[4] = weak / 256;	/* right actuator? */
-  1590			packet->data[5] = 0x00;
-  1591			packet->data[6] = 0x00;
-  1592			packet->data[7] = 0x00;
-  1593			packet->len = 8;
-  1594			packet->pending = true;
-  1595			break;
-  1596	
-  1597		case XTYPE_XBOX360W:
-  1598			packet->data[0] = 0x00;
-  1599			packet->data[1] = 0x01;
-  1600			packet->data[2] = 0x0F;
-  1601			packet->data[3] = 0xC0;
-  1602			packet->data[4] = 0x00;
-  1603			packet->data[5] = strong / 256;
-  1604			packet->data[6] = weak / 256;
-  1605			packet->data[7] = 0x00;
-  1606			packet->data[8] = 0x00;
-  1607			packet->data[9] = 0x00;
-  1608			packet->data[10] = 0x00;
-  1609			packet->data[11] = 0x00;
-  1610			packet->len = 12;
-  1611			packet->pending = true;
-  1612			break;
-  1613	
-  1614		case XTYPE_XBOXONE:
-  1615			packet->data[0] = GIP_CMD_RUMBLE; /* activate rumble */
-  1616			packet->data[1] = 0x00;
-  1617			packet->data[2] = xpad->odata_serial++;
-  1618			packet->data[3] = GIP_PL_LEN(9);
-  1619			packet->data[4] = 0x00;
-  1620			packet->data[5] = GIP_MOTOR_ALL;
-  1621			/*
-  1622			 * The packet sets all motors, but an effect only has the main
-  1623			 * ones or the triggers: keep the last values of the others.
-  1624			 */
-  1625			if (effect->type == FF_TRIGGER_RUMBLE) {
-> 1626				packet->data[6] = effect->u.trigger_rumble.left_magnitude / 512;
-  1627				packet->data[7] = effect->u.trigger_rumble.right_magnitude / 512;
-  1628			} else {
-  1629				packet->data[8] = strong / 512;	/* left actuator */
-  1630				packet->data[9] = weak / 512;	/* right actuator */
-  1631			}
-  1632			packet->data[10] = 0xFF; /* on period */
-  1633			packet->data[11] = 0x00; /* off period */
-  1634			packet->data[12] = 0xFF; /* repeat count */
-  1635			packet->len = 13;
-  1636			packet->pending = true;
-  1637			break;
-  1638	
-  1639		default:
-  1640			dev_dbg(&xpad->dev->dev,
-  1641				"%s - rumble command sent to unsupported xpad type: %d\n",
-  1642				__func__, xpad->xtype);
-  1643			return -EINVAL;
-  1644		}
-  1645	
-  1646		return xpad_try_sending_next_out_packet(xpad);
-  1647	}
-  1648	
+Round fmt_cap_rect.height and compose_cap.height down to the vertical
+subsampling factor at the end of vivid_vid_cap_s_selection(), before
+updating the TPG, matching what vivid_try_fmt_vid_cap() does.
 
+The media-ci review of that commit already flagged this as a pre-existing
+issue ("dev->fmt_cap_rect.height can still be mutated to an odd value via
+VIDIOC_S_SELECTION"); it is the fix for CVE-2026-139027, so this is a
+bypass of that fix.
+
+Tested on v7.4-rc6: the reproducer above triggers the KASAN splat in 3/3
+cold-boot runs on the unpatched kernel.  With this patch the C reproducer
+runs twice, G_FMT reports 320x16 instead of 320x17 after the S_CROP call,
+and no KASAN report is produced.
+
+Fixes: ddcaee9dd4c0 ("[media] vivid: add support for single buffer planar formats")
+Cc: stable@vger.kernel.org
+Signed-off-by: fl <navyi0206@gmail.com>
+---
+Changes in v3:
+- Fix the commit reference hash length and rewrap a long line as reported
+  by checkpatch.
+- Use stable@vger.kernel.org in Cc as reported by the media-ci patchstyle
+  check. No code changes.
+
+Changes in v2:
+- Resend via git send-email: v1 was line-wrapped and had tabs converted by
+  the webmail client, so it could not be applied.
+
+ .../media/test-drivers/vivid/vivid-vid-cap.c    | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/drivers/media/test-drivers/vivid/vivid-vid-cap.c b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+index 147af0f9b07..fc94f113441 100644
+--- a/drivers/media/test-drivers/vivid/vivid-vid-cap.c
++++ b/drivers/media/test-drivers/vivid/vivid-vid-cap.c
+@@ -931,6 +931,8 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 	struct vivid_dev *dev = video_drvdata(file);
+ 	struct v4l2_rect *crop = &dev->crop_cap;
+ 	struct v4l2_rect *compose = &dev->compose_cap;
++	unsigned int vdiv = 1;
++	unsigned int p;
+ 	unsigned factor = V4L2_FIELD_HAS_T_OR_B(dev->field_cap) ? 2 : 1;
+ 	int ret;
+ 
+@@ -1054,6 +1056,21 @@ int vivid_vid_cap_s_selection(struct file *file, void *priv, struct v4l2_selecti
+ 		return -EINVAL;
+ 	}
+ 
++	/*
++	 * The chroma planes of vertically subsampled formats hold
++	 * height / vdownsampling lines.  The buffer size calculation
++	 * truncates the height while the test pattern generator emits
++	 * DIV_ROUND_UP() chroma lines, so an odd height writes one line
++	 * past the end of the buffer.  Round the height down to the
++	 * subsampling factor, like vivid_try_fmt_vid_cap() does.
++	 */
++	for (p = 0; p < dev->fmt_cap->planes; p++)
++		vdiv = max(vdiv, dev->fmt_cap->vdownsampling[p]);
++	dev->fmt_cap_rect.height = rounddown(dev->fmt_cap_rect.height, vdiv);
++	dev->compose_cap.height = rounddown(dev->compose_cap.height, vdiv);
++	v4l2_rect_map_inside(&dev->compose_cap, &dev->fmt_cap_rect);
++	tpg_s_buf_height(&dev->tpg, dev->fmt_cap_rect.height);
++
+ 	tpg_s_crop_compose(&dev->tpg, crop, compose);
+ 	return 0;
+ }
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.34.1
+
