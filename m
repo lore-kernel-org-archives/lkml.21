@@ -1,64 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798379318;
-	b=fsYepCKhWK2Nhld+XZxGUIStaYL6n7qpk2Xh601l97bIWWQmpQY1zppnaJ8F747iAEEe
-	 65W35L5QvSrM55dHVh0eDtWVZPmYnWSgv1htjAoPHbCEWkAJK/BvrnVfR7bGZNC2OnoPW
-	 Yn1xN+6Fq6mpxfo7Jpb57pCziylDyEbbA180U4NzC0Aa2DFUqc7sSSMRN7oClSvmRbPeJ
-	 2kfpoPXKFEoC4TmEgio56mu/c8EvcfbLdf2OzZsl84BnEJDNd+0y080dYrnctT7B4I1o9
-	 pOfrqaEsYsuJW36dFEZAsdpuuTCSi0Rtyw3k1mGD2gEziatEWVsX1Sij7N7MPKW4s2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798379318;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=VswoagrM69g4vAcG9H5q2mrWEygJMmWlv50rPgU9Whc=;
-	b=CDVi3DJSaYoBZ9l4Qu7mK7r4iz9TkeuFF0py5QkBKR0vkslHWHENwXA3mOsZ91fFlGO2
-	 aoNmao1AXBiYTxr8oscYOB5JGH82/fmsoWS1g+KSMZVsQsf2BkE6ztWhd94mErpc9Cvra
-	 YGJGRGgglzcXXCZpbysFoXTvsEYGqPzEam4km8LgsXtwWdH28xB/gxPU0jZffL+p1NfVD
-	 T7PPjcDJJPbMcaSRya5N6DwBN+l+SbfxSf3aJmZn81097oo1fgFl5ResEGskmmE3NOLI7
-	 zwxobC9PbY6PoWoZ4hxjUvweKR9RJTvTNfqfrwCPE+gvMux3PBQyXNs991tsYemcrJw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BQva00WB;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11294606A31F;
-	Sun, 27 Dec 2026 13:48:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11294606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798379364;
+	b=Qz7EVnc6jRt/hbFeVBpLhfZ2uWodoQyiPEcx1H9XGuYN4bM103ABurA8ZfcwvmeIRQD0
+	 02AKo11a4GzyivFLaQmAQlBZYdRJlpjPWXj1bG1Q/y41WWH+P5NufsigV5P3cvgLeRkLT
+	 W+xQ8TgRjolSxXf2yn8LjwPwJTrnLru2MaYqVeQVgR1mlcdHb26syhal9QdmU0q/4yIlJ
+	 SGv9KxyBxrFD+Ql1/v6/Y+xxE/HMf2u8Ff2TesxhIgH7ciYduQpGuEYkJ/yyoLE1PQWv7
+	 lOUVeV08n0UkhBeNTt+qSVFFjEwlmRRLg6gsGPM9+fK+2nar4aDtH3+E4QwIV04gj9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798379364;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9Li3pe5Jlb2VV6jZzR42zrrfvzaEuDlteRBIkVHeu+M=;
+	b=CTFK4YqRM6wUYfccjOobRBm92GMT3R5qSadsPpSQ7TyQdmT0wnwI/jivzqf5efScXyRg
+	 SOcZa9q7ZW35p5/JUhL+OuCz1kZ4kBI0bvq4DwR0s5RjNueZuE2y/Kr0d2hLMDfJr2SpM
+	 ErREs2Eodxi1ERPg6nfrZ6zD14km1HVkXI7NpWXtx4hZkaLFAIui0e81fFMdLgugaVtpH
+	 oscWUX8oluRoYrJxX8S7gqgrnk0IZH4kl1LLay2aEU3ro4y9kjVG99dtvIMzQD7H4/EaM
+	 wNcB6sd6EafgtgSGuL2IpJ0Tw6eZJBBryWGDmIvRl+IWGbutsBEfzvR36V78Cl7hOmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uzDhcOMI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
+Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD4A606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 13:49:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AD4A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BQva00WB
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6D70D497;
-	Sun, 27 Dec 2026 05:48:27 -0800 (PST)
-Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9537F3F632;
-	Sun, 27 Dec 2026 05:48:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798379310; bh=W/plVHxINf+QJDENrgtCqheQ4x86lDK62Qwmf87EI8o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=BQva00WBCFZT6BgXA4rptSoAoLSY1p1EMRjsAaSwCueJIiDDWedZ86LCiz1lF2kmn
-	 zAI7pDGgytH4Fs7oTVLErhQkT7jq4iGYiH2uA7mYzfpY+lhx4Uc72Hm5ejOwvi+feM
-	 5dyI+Ez7pHPiU2mj7/FJfcOy4u6q1Yg929eDBg0M=
-Date: Sun, 27 Dec 2026 13:47:58 +0000
-From: Wei-Lin Chang <weilin.chang@arm.com>
-To: Dan Carpenter <dan@pereq.eu>, Marc Zyngier <maz@kernel.org>, 
-	Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Sean Christopherson <seanjc@google.com>, Shuah Khan <shuah@kernel.org>
-Cc: Karthik Bhargavan <karthik@pereq.eu>, 
-	=?utf-8?Q?Cl=C3=A9ment?= Blaudeau <clement@cryspen.com>, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 1/3] KVM: arm64: nv: Make non-shareable range TLBIs UNDEF
- if not advertised
-Message-ID: <zymgpnwnwdbczqbmrf53ghqjhxjcodbpjyxf4awnthejiuiu3l@6dqxxvwt5yzd>
-References: <20261216-nv-selftests-v1-0-edf9df930080@pereq.eu>
- <20261216-nv-selftests-v1-1-edf9df930080@pereq.eu>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uzDhcOMI
+Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b8fc7740fcso39488807b3.2
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 05:49:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798379363; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IGJDSFQJIlILByogxBeJaWxNFUvPrIsP4xl0gIfFu52Cq978/p09TK1kP+R5Vna6gC
+         ak3mWkW7VLdoC7JZlsbMyVQXghzNVBDLMgIN25RrAUzpHb9jExdNn0+GRbFKUAjJfnzC
+         +nwibnTqUhNvP3RFSHpRAlCzAEtcBlrnaXpuCRiVrPSv0GGI3qoVv/iWNrxB9Sob/jz3
+         fYd0KFE8tgC+GD1mk4F75DeiCtok2pMDQMtaasDeHLfvAP1yvR4N7/kKh3pzFT9RNBMi
+         F4VjOdlXgLbZgqqgMrzn2aCgcAWhr4flOG/kdhfxmx3wgmb4DRihl+OKUjNDlGdYXooe
+         H8sA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9Li3pe5Jlb2VV6jZzR42zrrfvzaEuDlteRBIkVHeu+M=;
+        fh=zHwW38D+OE9UZBpTZDh5vqyiV39G9s7LZw2tcc3eYls=;
+        b=iRSo2qEfnZQ8h7zJ3B3qV7O4Cr7OBz9OYWKh7obp1NPwcDDVkCLx+WK5nU8TEL+BBW
+         hr4wX59Mx4YznoqsHL2/zBOiw2WtAelhr4cFkvomWYTp/lrjxSxaOkyBDNvKfTfhMX4D
+         vGmac7jVxj2i0EpKLHV5h9Xp4R6eUlhWlLfW179kIaokS7F0mw7YInya8uvh1R+HHXcN
+         jy9z4gmJWFLwuntuJT44oIvOf1iQeZglAOeq1G+IpcrVF2quQ3cQVxt420asmGvCRHvt
+         5jtbJXYaVTk6o2s9dgTP+/+goOkEu5WyxR4xTU7iv1PHSo7ywoGxDwDD6N08lSGqOf45
+         sgkA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798379363; x=1798984163; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9Li3pe5Jlb2VV6jZzR42zrrfvzaEuDlteRBIkVHeu+M=;
+        b=uzDhcOMIcyxXew8ZcgtDdg5qbQwTHVS5g6G3tzQKeZ0Ph5RVmAP90z/SXcVx4sZOKf
+         lnLyFEJNWYCt4oUAV0uFg4tNR/5JMfN5SF+kp8QBzOcPTW59PW2UqCKPf7J0OqXw6+71
+         bhTEQJYt1kmS/enyUcRlNPsNrufNJzRHJPL4WlTtDN/yvJvgMPuzr9uZinj683/UBbxC
+         hYBa1B167/6joxhVby0Hlh06dBQZ9jlz8Z1S3RD6uhYQQdGN3fAzrJoHjEj4NUnzMKIc
+         TkSjH7dhVd9GKUPn8mz55VunTQlVXX894wHkTRs6tUZwL/NzBeKEBQwlGt5sXMi22Mir
+         WrTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798379363; x=1798984163;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9Li3pe5Jlb2VV6jZzR42zrrfvzaEuDlteRBIkVHeu+M=;
+        b=P7d+aPWvzyfrt7fzMuO8IMubv0VCCsPIC6RAq+LsNQVixPzc+DwMhwbvHsRhl4UhbT
+         f44ayvx7+GkENaBuEFpzRtFA6yLl4YoCq3waoj5gUofRfvTnc2O2rcGs7oEMtcGT1Iy0
+         f/BoQaTj/N/0xW+mRwacKzzO+o1WuXlS8vWu42a9F2pKPzewu6pFH98JSnluJn2yOKFk
+         +9SIQjdCnCcQTEoJEb5MK7vmZVi6ZbtzGf3+uqmIHUuU1w91alrs+s8ymRC6ZYI6dfPJ
+         6uVWGLM5ZskGAlua7IyqVpBZRnVSF54cu4xedMoYsRK0vMTveb0y5tYFuI8bWObiU9QB
+         n9wg==
+X-Forwarded-Encrypted: i=1; AL+hErEpUCFvvESQ2jy4vq6HqQ/WUl6tdmZWv4Mg38mYTEFTa23xJm0LDy5Nh6/PXYs27d6yBb8gWqZ/1biROyI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRnnqzB94R33HyoUl+M5JUziuVjbpwxNWJpNQDmcg1tnQMJWTA
+	xlaiexKdPTheoCiED6H1gSuLxpzdLqzw72DXOzpjIiFUufJKPezqjhLJBvqrxIwINOlGbQwVWPs
+	bFP2iasKfD71Vh2BIlqVmS9m2Rytj0yE=
+X-Gm-Gg: AZFdTZcXrQhjik218L9kgQIOpl08JrJCAYc1x9P4FSYe5h1n1FXZge3kI4VUSNeqwht
+	hhplUY6ZxHddsaVJJizQWf8PKpoC/tUoSLS4S5fXUBojzLnxgq7dBqj1G7gK0BYJpseEyqfw3TF
+	o2NhlNAzXq1lGp+KEuj2+gKlEOtv7dCJx39qf+YLwR587BrcrlCFaOZEoHjY1yJR8qC1tUlIJMw
+	mxE65UEtewPTn9gCW4pwQ0Ctmzmfi9Plx5MjKesii/Latu71ZuWsv442Z3SIW5rlQLl0lzm1XD6
+	7yf6gtVxeQYzCtwQBHO7WqeVZWm7ZT9/Qi6LmPPY9/S+OewZxybUfBDviiiXyM47St5JKgPCWUw
+	bGmkJ6LPZheCVXuOsKBn+Ytvcbp3cdgrRtDJkLX2Fw5CRODG4PdKB8XLIbUdL
+X-Received: by 2002:a05:690c:c4e8:b0:8b9:45d8:e0c5 with SMTP id
+ 00721157ae682-8b945d8eaedmr22170397b3.30.1798379363076; Sun, 27 Dec 2026
+ 05:49:23 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,54 +104,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-nv-selftests-v1-1-edf9df930080@pereq.eu>
+References: <179837705111.4844.8443341294002002759@gmail.com> <2026122749-girdle-recolor-6560@gregkh>
+In-Reply-To: <2026122749-girdle-recolor-6560@gregkh>
+From: =?UTF-8?B?5LiB5rOw5qOL?= <yinshibai114@gmail.com>
+Date: Sun, 27 Dec 2026 21:49:09 +0800
+X-Gm-Features: Aa3M54pml38wgCBdO25M3whqySiKyLEblH-GVDDEAuyk4e6XoNhIp5gj3qqCE_o
+Message-ID: <CAOhL8paZpTX62Tjrio0yE2PXkfkSsXK8x9V=Z0izGa-_Zb7SKA@mail.gmail.com>
+Subject: Re: [PATCH v2] USB: serial: kobil_sct: serialize interrupt OUT writes asynchronously
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Johan Hovold <johan@kernel.org>, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	syzbot+2f8a2038faa905b92ff6@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 10:13:10AM +0300, Dan Carpenter wrote:
-> CPUs which support nested virtualization also support range TLBIs.
-> However, a VMM can turn this feature off by clearing ID_AA64ISAR0_EL1.TLB,
+Understood, apologies for the noise and for rushing v2. I'll drop this
+patch since I don't have real KOBIL hardware to test on, and I'll slow
+down and respect the 1 patch/week limit going forward.
 
-Also ID_AA64ISAR0_EL1.TLB < 2, but this is just a nit.
+Thanks,
+Taiqi
 
-> so we test for that in kvm_supported_tlbi_ipas2_op().  The problem is that
-> non-shareable range TLBIs weren't checked.
-> 
-> 	if (CRm == TLBI_CRm_IPAONS && (Op2 == 3 || Op2 == 7)
-> 
-> The "ONS" in "TLBI_CRm_IPAONS" stands for "Outer and Non-Shareable".  The
-> Op2 values are RIPAS2E1OS (3) and RIPAS2LE1OS (7) which end in "OS" and
-> are outer-shareable.  Add RIPAS2E1 (2) and RIPAS2LE1 (6), which are
-> non-shareable, as well.  (The inner-shareable Op2 values were tested
-> earlier in the function).
-> 
-> This probably does not have a large impact in the real world.  However,
-> I need it to make my new selftest pass.
-> 
-> Fixes: 5d476ca57d7d ("KVM: arm64: nv: Add handling of range-based TLBI operations")
-> Signed-off-by: Dan Carpenter <dan@pereq.eu>
-> ---
->  arch/arm64/kvm/sys_regs.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index c84182e2d569..ba0a56f6550d 100644
-> --- a/arch/arm64/kvm/sys_regs.c
-> +++ b/arch/arm64/kvm/sys_regs.c
-> @@ -4110,7 +4110,7 @@ static bool kvm_supported_tlbi_ipas2_op(struct kvm_vcpu *vpcu, u32 instr)
->  	    !kvm_has_feat(kvm, ID_AA64ISAR0_EL1, TLB, OS))
->  		return false;
->  
-> -	if (CRm == TLBI_CRm_IPAONS && (Op2 == 3 || Op2 == 7) &&
-> +	if (CRm == TLBI_CRm_IPAONS && (Op2 == 2 || Op2 == 3 || Op2 == 6 || Op2 == 7) &&
->  	    !kvm_has_feat(kvm, ID_AA64ISAR0_EL1, TLB, RANGE))
->  		return false;
->  
-> 
-> -- 
-> 2.53.0
-> 
-
-Either way:
-
-Reviewed-by: Wei-Lin Chang <weilin.chang@arm.com>
+On Sun, Dec 27, 2026 at 9:43=E2=80=AFPM Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
+>
+> On Sun, Dec 27, 2026 at 09:10:51PM +0800, Taiqi Ding wrote:
+> > kobil_write() submits port->interrupt_out_urb in a loop separated only
+> > by msleep(24) and returns immediately after submitting the final chunk,
+> > while kobil_write_int_callback() is an empty stub. In addition,
+> > priv->buf, priv->filled, priv->cur_pos, and port->interrupt_out_urb are
+> > not serialized across concurrent writers.
+> >
+> > If the previous interrupt OUT URB is still active (for example, on a
+> > slow or NAKing device, when bInterval exceeds 24 ms, or across
+> > consecutive writes), kobil_write() overwrites the active transfer buffe=
+r
+> > and resubmits port->interrupt_out_urb, triggering the "URB submitted
+> > while active" warning in usb_submit_urb().
+> >
+> > Convert write handling to a non-sleeping delayed_work state machine
+> > protected by port->lock:
+> >
+> > - kobil_write() only validates state, appends to priv->buf, and
+> >   schedules write_work once a complete APDU block is buffered, returnin=
+g
+> >   0 when a write is already in progress. It never sleeps and keeps debu=
+g
+> >   logging outside port->lock.
+> > - kobil_write_work() runs in process context, stops and later restarts
+> >   port->interrupt_in_urb for half-duplex adapters (Adapter B/K), copies
+> >   one chunk up to port->interrupt_out_size (skipping invalid <=3D 0 siz=
+es),
+> >   and submits port->interrupt_out_urb with GFP_NOIO.
+> > - kobil_write_int_callback() advances to the next chunk after the
+> >   existing 24 ms delay or finishes immediately on completion/error,
+> >   aborting remaining chunks and avoiding read URB restarts on teardown
+> >   errors (-ENOENT, -ECONNRESET, -ESHUTDOWN, -EPERM, -ENODEV,
+> >   -EHOSTUNREACH).
+> > - kobil_close() marks the port closed under port->lock, poisons both
+> >   interrupt URBs, cancels write_work synchronously, resets write state,
+> >   and unpoisons the URBs so late writers or callbacks cannot leave an
+> >   active URB on a closed port.
+> > - kobil_port_remove() clears driver data and marks the port closed unde=
+r
+> >   port->lock before cancelling write_work and freeing priv, preventing
+> >   use-after-free when concurrent ldisc writers race with disconnect.
+> > - kobil_write_room() reports remaining buffer space only while open and
+> >   idle.
+> >
+> > Reported-by: syzbot+2f8a2038faa905b92ff6@syzkaller.appspotmail.com
+> > Closes: https://lore.kernel.org/all/93f47100-892a-4cc2-ba5f-8c10e26dbf0=
+8@mail.kernel.org/T/
+> > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> > Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
+> > ---
+> > Changes in v2:
+> > - Replace the per-port mutex and wait_for_completion_timeout() with a
+> >   non-sleeping delayed_work state machine protected by port->lock so
+> >   kobil_write() never sleeps in atomic or console contexts and does not
+> >   stall uninterruptibly per chunk.
+> > - Clear port drvdata and priv->open under port->lock before calling
+> >   cancel_delayed_work_sync() and kfree(priv) in kobil_port_remove(),
+> >   avoiding mutex destruction and use-after-free on disconnect races.
+> > - Poison both interrupt URBs and cancel write_work in kobil_close(),
+> >   and expand the teardown error filter (-EPERM, -ENODEV, -EHOSTUNREACH)
+> >   so late writers or callbacks cannot restart interrupt_in_urb on a
+> >   closed port.
+> > - Move debug logging outside port->lock and update kobil_write_room()
+> >   to reflect buffer availability while idle.
+>
+> Please slow down and do not send patches so quickly, and again, test
+> this on a real device.  Make this 1 patch a week at most.
+>
+> greg k-h
