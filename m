@@ -1,97 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798359045;
-	b=3nQeGGW7XLsNeD9gh82o9yEyULPz4R/2IzQMAG4F1J8eO7cT7cIIwUWt+AaQ2vqTlZiv
-	 EZLzNUQ22zA3drJu9etcgBMAG5LAC0STa9l/h7Rx1+oRtBxQ1u/1F6H8DOe/G16gwT2u0
-	 PS92UX5PwnSuUrKznXUQW0oSIEzAfdxnO6CmlYDK62497acfDVnMQ8EspGhpILfzdwVt/
-	 k/djnbHDi7uBlvkU+6kQlRFOUXyScHOXUv41U7V5+yu5+QJEFCZvt4GVV7wCJBwkzRv7J
-	 tJddggsVK9vDp+Ueg63v2wnZmVLPzeOPQjNn0ejGcQnD7qViw8UjLWL7+dvWmxinEuw==
+	t=1798359060;
+	b=a1zfitouz5zvp4G3GDumgyYGpiY1nDtXfqmUPLEuP2GH3rZnVP/yTV3QXgQsNWqfDRyT
+	 0TGIIuZRMqBFbYaJ64fGc/1ITxjuf7Q2o9G73MQ80CFuiF9tkYJhImjmS+uEI89WzLMg/
+	 ODFNegs7EzCUymfOMA7pBH2Ks5fusddICMsi2k3qhWj8StfRR564IXlVQ5sqvDH73ufek
+	 M2KrXSjH9ZcrWh3Zv1PAb0+OaCLcmV+jQGtWnjbJYukXOIbSrhwU6YLS1/jvj66LaTHnq
+	 mZ2EKJ8ZHsQ6DNXRqg3onqMvGH38AQMev/hzQlOFeHZOturZOydTGrAeGnJ7fdmF9xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798359045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798359060;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=cw6POZO0O0CWVQ132tpQGZdZGq4kTuldRirvmWWOMb4=;
-	b=q1SEN0DlxzDoGrpNyM/H4/64DZJVumhviQSUJRQWOIzD9t6zWq0rWn/fjc93fIipSfjt
-	 1ydeeDk2WU9PHHvAdc+0X/+PDECMd9RJc1fenbUczfttL4/cWrLq5OSaNJFIcr4xKUMb/
-	 fmcWGMvuq9VAPHlzQ7TQisUQ2THM87RXVCzAAP7FvXCexTjbQlZsUAClrDrLaExv2PjEY
-	 ufDs5Egh0Sh5REcELi5xmcIhiWDAGNgiE0fFMrQoaCBfRxv5Qpos381rYdkH8LiYyQflt
-	 9ASLTCPXnMqqEqJKiOdJutEJwz7wAgR/oii1W5cOxf7vm8YDiuSWPo5NkODhYhC3nXw==
+	 Subject:From:To:Cc:Date:Message-ID;
+	bh=W+NlfpUcqF8d/AQTyhjrhhNh3kyYC5W2kWPYN4ZGgc8=;
+	b=Qf6+Szl++VEa+O2y+SLmKTVg4HAORe9/+GLkZoSDKsjtxcO2OnJfsKTRr6XVhRxzRnVq
+	 q1O7Q3dD5yBg7ufJKdysL1mSwsh7zHRBtq/whffed5MnLdTdVNYbtvXCliVHkJINnneHP
+	 mYcMwxZJiXVaCy8AydOC8CQeRViZvSd/6tT14P/a3dwROi+1WcWlnwhQs361YCyj99q7e
+	 dR+TpAj5YyEMGR4OOCXg0bIf87ULBrlp06/oJnXfKLuvEbZ6IaWdrYnWx3xYlAkCMFgBo
+	 NnfMwi2ci0wcVle5XnYXJx1jcK7ZwxnvHCjV50Uk7aq0igBGXW8sMo3spI/8n6vMh2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L3VLvpGj;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lzGPAYl5;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CED5606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 08:10:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CED5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC07606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 08:11:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DC07606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L3VLvpGj
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bb70e0be6fso2783716a91.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:10:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lzGPAYl5
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b4c8b51b58so2964241b3a.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 00:11:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798359044; x=1798963844; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cw6POZO0O0CWVQ132tpQGZdZGq4kTuldRirvmWWOMb4=;
-        b=L3VLvpGjACFi0UhGvUXNoy++wC/3DCRwGj6e8gf5TjGul4/A3axRBg2uz6O4DNYrpO
-         jmq6l55ToyWW9PEFKfYLC0NH9NBa1Tnf1hyvMOBUbnGKXVqZXfX8DTVzT1TU8B8vyVXk
-         Z9oc7T7nowjJnj23AoHuFqF6XwTpzWYm2x7qPnRFf92seaeETzZLmHC41Nt8b1kWLoFU
-         /orhaxPcKpMQ+opb3GS+fncZ11oOrsPd2FZwnuEV1Uy1fk7T0M3DuQany05+LK7aLEAy
-         sSTfbsm9eXuqpztlrwV0sdVcemRuGFFiZ51yRc5Cl/ZPiSQ8fD7jwHc4tLrLar58P5dR
-         lV8w==
+        d=gmail.com; s=20260707; t=1798359060; x=1798963860; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=W+NlfpUcqF8d/AQTyhjrhhNh3kyYC5W2kWPYN4ZGgc8=;
+        b=lzGPAYl5i58d6kEj0VdQh9juGVcEh2l+S53Zwh0AECfJr11FfzG1IUdFpHZwrKORls
+         hk/LYZaNDSHL38vgja2Gw6EPdmDXjWmGA9UXNBxnsOWJCABa38uIOcYVmQ406me9iBP3
+         G0rVdvmv01DAjk7Vd67nEw1CTOnWmBSgkqD9oKaoYi1/IyWw4Go+ny7e9OgXD0/TeNQN
+         VUQA7Vz/QLm+2vNEEBGXrSsetJiLFpsEnSnKoMwbygHUVOtjceaJJuphrPvkGO4CmljZ
+         S3uPLJxXUJaanblbTXrKzyDswIiAokcHU/tVGSiptM5JixJHm320idY5rEalkkwYTC0r
+         eFVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798359044; x=1798963844;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cw6POZO0O0CWVQ132tpQGZdZGq4kTuldRirvmWWOMb4=;
-        b=TZP3chx1Rl9uy2HQn/SLJXuL9UoQAdxaqmC2Qo/KKib4xT7V905kx7ABXgfspn4CEP
-         vWgQxsjq74rBct901P9WNtzxz6cAJkrJMKLOx6sWaqqlht7T8vrHmPYU/AqHoscDsVui
-         krmcVl3c/qKUP9m0/Ft88IN2t0tzlqoyMhiJTJmBi/9xf24gkE/8Uc1FWwCuYY/bD/c7
-         hT5t5fad3Tjae91sQ8BNpPC7gQHo4OII0cMnfvrnjb8/Jwm+igdNpHX8kkPPIsaEnd8P
-         amGLzaG9dyENU2SmtTV4bxs3L0sWm3TctdUeez8HHuTCB/IdtZk07yNtmea2a/WKycIJ
-         SKmA==
-X-Forwarded-Encrypted: i=1; AL+hErFTlZyOdvgx8S6SiR1kGr7j5WXhA+SLJGg9o7B54DT9SC83Or0SpB0JQUaKjTWYhuG8EOzb5iplxH3fg00=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzRwnjMwYdrmiisgt/Bp91lVLKQ75A9VFqESEfaWggufgakTMM
-	1NZ+9ZB+W2xYKtgbRO/WlKOVpkrdW6kt1qdjwGpBQUQNwNi/4IoP8Yf5
-X-Gm-Gg: AZFdTZd8whCW3omjyevKFs7+V0UMsZXXFTI6DxYo5OL2/6aZ9pM6TD0Gg+fZZ0K/GbW
-	fAw9U7iEa6wFydqVJ8Xt6ezpr59YOS/mNnJZIUTwHODYOV87WzwzrSL77jx5gQXxeQ31MN0280D
-	Oy/8Bibw8g0oNWC+CCuU6amE3eQeIX9SzB9WDJygF+U4PT1U5IyazvUX6A2tBLIggRzBNQxUez5
-	pWAACK+xe7InSAjB1gsZg6UB1mIbVLx5xxnTKVwwxNjZ+4gJiNWd8LOotrW7tTgbTB/fIcFsp3F
-	Ht4MBA3QwLKCs40fOxKfDdYkv9pYJL1B1p5VVeJuF8KqsnobHZqvYlcUJvZnxuZ3Xy0J0ZsOqsI
-	K2VqI4tKQLL3XeIyfkwbI2Pfwpguq/2eWLlTFMm7ERFVN4Y4IM4/+Pn0VqS2rlqAxdZ56eH3uff
-	7GDJcb3ssDoyvZGewxQVcqmo04yH2x0RMQZi4t4lBQM0X2q+fiqSpZOLydShV613zMlltgiHa6M
-	SWKp41o5UAVlYkMZQWECtCpdai1AKP+OgWCvKVtq7Vhexj39LtoYKePz4CN/lyfcAUi24swuppO
-	w2ac6hXihx9VTIitYA2+BANplt1ljNnDJVCQkzOnqVFFGSzoUJfALFWdcNVunQ==
-X-Received: by 2002:a17:90b:2641:b0:3bb:8bdf:e30c with SMTP id 98e67ed59e1d1-3bbbb48d88emr14147324a91.14.1798359044473;
-        Sun, 27 Dec 2026 00:10:44 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798359060; x=1798963860;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W+NlfpUcqF8d/AQTyhjrhhNh3kyYC5W2kWPYN4ZGgc8=;
+        b=s0qstLD1COxNywF5qTSTFd8czCImdX2YuRItyYuCdsS3YaZkVBtoo/K9WJWqFPmOhF
+         hNUrqZxaP9cvDh6IqJle77NWjyIs52AOB0KFAqndDT+mncftJQntGDnCEkz3/6AzUPex
+         bMl6Qog9PwBQpeolfckCnVdG4sR+K6Y9uRzWb/7SuYO979t2timra4ZlmhEu3gCUe7Tj
+         PTIYucPBV+qs8B8vw5tq+HbK33cy7hcXW4SFccft/jFLD/gU+MZ2YoWpqyPGi+jfYWwz
+         ODdO3V7UvrgdU7MOveGs4QQ8RR9N4n/t1cj05yqtqzR5fiXJiocKlMEGLeUGqWTlflhS
+         lksw==
+X-Forwarded-Encrypted: i=1; AL+hErG9Immhpqr/eN7azLSXxbgiUEAmXt8NboutyqHCpdwXGxjp2U83uKQHwqbyh11HBkqTSDaWnmMpUTHuPKg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkXciXGfhy+OMbUvv3pIv5KBWCUHAE4mBMaHK8qK/l9t/no+j2
+	Yb7D/b2JFf/wedJdi9jJ0XLlFPSCrA1n2JPARo28YJYHwe+udKbTj+cI
+X-Gm-Gg: AZFdTZdOqqNXlY2gZm2FIU+VDywn6j7qvUwFk3S0VhUo3SEIkm+dZX21NbAf4Xxu2t4
+	UNe0wSMrC8EOTle1sIYx+0TE5S/JNi8j5hFp6fT+pStAWuqkislzGH3dR96pR7jXT+je7buElya
+	FyR1hYjfQDNyeNLkzxCOs0hJccvgbdkehHShxd1IxZ0KxrLyYBoRYUyd2xsjNrVyzYBQhSD+P/V
+	+g9WuCaWziWwGuPgdUc1mdM7xcmDBJd9u4jEafYFFZuf4L8itankWaBJNtN8aOLV4kZitW2MiQq
+	uVGD4exUdbTOnbQuMPXDKCvgju5OAeMi+nbrx+rTgeCkgScE5R39K3yvjYmY94AFRWxMhAaeNsP
+	Q89AuwM1sEj6VFkbSLupBOXEv7Bpa0kVTtC1rAumfNqCppL45vN6lwbOOcp7b8P8CyyDXSWks/V
+	MuonQ2BIO7UtAJTFZupIoL0PXqAuebFEnF4vrgkKWfSiNtry6OJnlPcZSDL7/IDlIT/0moaF3dN
+	7AjqaJWDAuyrPl3uGO8iw4ToVhb5oe3rpfH3HKbm0fHuqdFiKvhBAhgsh/xXn+rmRzJw4cEGzLu
+	lXi1TvBG6gYEMF7qkyukqu8NgLHMJuBWKanEsGuXF0CFdY5JrJrU7ZeoMEvUB2cAPNtkB2KwjZk
+	CKH0zmw0=
+X-Received: by 2002:a05:6a00:2e07:b0:8e9:6a4f:6974 with SMTP id d2e1a72fcca58-8f274dcae96mr12749031b3a.20.1798359059624;
+        Sun, 27 Dec 2026 00:10:59 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba839b713sm17781732a91.4.2026.12.27.00.10.41
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626801bsm17752242b3a.31.2026.12.27.00.10.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 00:10:44 -0800 (PST)
+        Sun, 27 Dec 2026 00:10:59 -0800 (PST)
+Subject: [PATCH net v2] i40e: use 5000baseT in the 5G entry of i40e_speed_lut
 From: Alex Guo <alexguo1023@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: vikas.gupta@broadcom.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- bhargava.marreddy@broadcom.com, netdev@vger.kernel.org,
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3] bng_en: add the 800G CR8, SR8 and DR8 PHY types
-Date: Sun, 27 Dec 2026 08:10:38 +0000
-Message-ID: <179835903826.1302913.2545874710097389826@gmail.com>
-In-Reply-To: <179835550903.179043.14062134097661684885@kernel.org>
-References: <179835550903.179043.14062134097661684885@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Date: Sun, 27 Dec 2026 08:10:52 +0000
+Message-ID: <179835905255.1311005.16515500901737978747@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,25 +95,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-> Can this mapping make a DR8 port stop reporting 100G NRZ, if firmware sets
-> the 100GB NRZ bit (0x20) in its speed masks?
+In i40e_speed_to_link_speed(), the SPEED_5000 row of i40e_speed_lut checks
+for ETHTOOL_LINK_MODE_2500baseT_Full_BIT, a copy-paste slip from the
+SPEED_2500 row. When a user forces 5000 Mb/s with autonegotiation off, a
+port that supports 5000baseT_Full but not 2500baseT_Full gets
+I40E_LINK_SPEED_UNKNOWN, i40e_set_link_ksettings() logs 'Given speed is
+not supported' and returns -EOPNOTSUPP. Conversely, a port that only
+supports 2500baseT would wrongly pass the 5G check.
 
-Yes, if firmware sets that bit for a DR8 module. I do not know whether
-it ever does.
+Check for 5000baseT_Full in the 5G row.
 
-100G NRZ uses 4 lanes, and ethtool has no 4-lane 100G DR mode, so there
-is no correct entry to add to the table. Before this patch, such a port
-listed the CR4, SR4, LR4_ER4 and KR4 modes, only because its media type
-was unknown. None of them describes a DR module, so I left the NRZ entry
-empty on purpose.
+Fixes: 7f72d923149c ("i40e: Add support for ethtool -s <interface> speed <speed in Mb>")
+Reviewed-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
 
-If firmware can report 100G NRZ for DR8, please let me know and I will
-handle that case in a v4.
+    Changes in v2:
+    - No code change. Resend targeting net instead of iwl-net, as requested
+      by Tony Nguyen, and collect the Reviewed-by tag.
+    - v1: https://lore.kernel.org/r/179682517631.1752025.8370989447810280025@gmail.com
+    
+    How it was found: by an LLM-based static analysis tool that starts from
+    existing bug fixes and looks for other code with a similar bug pattern,
+    then confirmed by reading the code.
+    It has not been reproduced at runtime. Compile-tested only (x86_64
+    allmodconfig); not tested on real hardware.
 
-The link partner speed mask issue was there before this patch and would
-need a separate fix.
+ drivers/net/ethernet/intel/i40e/i40e_ethtool.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thanks,
-Alex
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+index 6a992df06fa1..5a4d3dea3f2c 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+@@ -1185,7 +1185,7 @@ i40e_speed_to_link_speed(__u32 speed, const struct ethtool_link_ksettings *ks)
+ 		{SPEED_20000, I40E_LINK_SPEED_20GB,
+ 		 {I40E_LBIT(20000baseKR2)} },
+ 		{SPEED_2500, I40E_LINK_SPEED_2_5GB, {I40E_LBIT(2500baseT)} },
+-		{SPEED_5000, I40E_LINK_SPEED_5GB, {I40E_LBIT(2500baseT)} }
++		{SPEED_5000, I40E_LINK_SPEED_5GB, {I40E_LBIT(5000baseT)} }
+ #undef I40E_LBIT
+ };
+ 
+-- 
+2.43.0
+
