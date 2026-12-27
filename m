@@ -1,100 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798371019;
-	b=GBEI/CBdGWjP+s/lYUNBgn+6FBMVb2CPYG4KXtlsh871EfkcqhJ3lF4djfcik4SQOKKu
-	 6U2ryD6AEIfiQXovBlV5PCV7fR5JeERNRwyo8KiussVsmDhxn2+Dg8Jzfz7B6ylPfP6Z0
-	 kCTF386asDJO20ZKIPPh1r9rfA9no64gwy/IXx7NyiHNzqzd/AKI7hIgi72t0QKK4rwCV
-	 QmNEFAnagtUKI/41cWW4rvxsfjtGkm+6kT3wYHBhgpXr2x2yEnvCuDm7WuaKLJztJquNp
-	 5lWtQYsaDsT8rbsQ5xogkYYHXF4FpD6nGmDZUWVe9b6rSDgbi9egBF5A0LWif1e4neQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798371019;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ZvK+wOBlvII6euFKbBo4PehY3u2F2FMWwbomWshNRWI=;
-	b=5tgfFP3pJwWebra6m/6O1uUy4b1CwXWycfA86S5W6BSv6r+7Wxn8XxaqLui4hKgJfNio
-	 KJzJO74JS6MRmGQDVZWgmL85/EHcVzsMHEgScODhPMT0GAxUVc2FmhqEyBm8ftYwC9f0j
-	 zM0S1FRlflSbv9tHmz+/PjWoPix18W5krBB0Yk+02hzyb6sts4jdgqP7RnQAUxKf1PNR+
-	 zhNoZtdHmMqldL7b+N3vwHgy7oGdfMJC6hHHn7wA6XxG28nNMn+/m+DweJb9eSpx56gA2
-	 v+MKGDsSCWLFlubLX449LZWLNxru3gD0liz2QLmRZD7R7D74iFgGLOMiDTluDp9o7DA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axEeIF3D;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798371151;
+	b=X5Sf+Zo/vAWy0C6tFw0fcYmPvjsU2uOVmd3wuSoSRIfB9J5Wz8Ia36Y8Dg0VoTHvAuzs
+	 CVuiwX8n4SjmXsipzyxBIFX1N/e40REJKmRw58V/JoJ1wRaN0zv6D0/I8aRf2Nk0JUgpL
+	 v4/9MLR4qfEQDDSmQ6cQm43DJPc15T1E3ryUlz2dzA1Kdj9RNf+5HDEMNKuJJa+BQS22V
+	 tkSU4hPRCmA/RnKNRUMKMDus2WpY8Sxxus2AY344WOxm3Uwt8AUB3/L8DkJD98CQQu6zp
+	 Sj6N/lePLFhueljo6oqtL64FXL3ZWy+HU/Z26ZHhxrYBXZ97DT1RNCzi/uMwL/cu25w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798371151;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5s+r3gN8QOkz/JxTOnrR4RxOTtLDtMUfrHHrAChDHOQ=;
+	b=rbXtxeX4zLajgG7G+h/zRIrjwv/Y+8bQEpWfqlwGFxqVoBxgeuJfw64xPTopBk0xjT6m
+	 aLYBOsAZUd9aJviarvKTxb2x1nc8UvY9MoPraSfqzkXwGszyqqN5XLe4DgMO+uu4R+l3P
+	 3FemlvvLC6eY1CNsKewaFBJA5IJ3/m9KPHTz8M1S0HjRCjOr+cCj7rtv9725qabP67iX3
+	 Pe0NhPOQt8MZmJbk6isUbpqa7fAQgK2TbBwtARPC5sWlChNJaKWAP9v7fAGsKkGnQUwFp
+	 DG/0QWpEaiWp0mFGbDkW0xP4Hl8bXZfXMLSBfjaibe153voy8738Tq0QP9r5U5Ll35g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gEKdJZ/B";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 562B7606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 11:30:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 562B7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1F6606A31A;
+	Sun, 27 Dec 2026 11:32:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=axEeIF3D
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b9694f4fa1so2136547b3.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 03:30:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798371018; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TvR2NLL+/j8VP+eyURQbf0geo3nQP0CSLJAr7oq4mtTGCTTL5EsvgAYQwAhS6dAxF5
-         DDoHHxqXIzPNPaqdPxFz8Yfml7AtKJs4bVwCxAZpJoMr8CI+vg+5yG535SdybnLTlM1b
-         577WVLQTtOlnGHQftHIrn1blwbH2RqHpyK38kNqCfaR6H2JmbDB6BqfVQ/p1taBg75NQ
-         1261xPXXTiS2L3WoZrp2UfCSjYwPtye6Yz8tlimrZWdCvW84oeYLv5CVQvDhufNHDCqm
-         4hwIB/OpBDFebROyHwjntz50fKPrlFwKQ0/suiMEhTDEGPOFf+EjtQj6w53Pa3+S/yq/
-         hMrw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ZvK+wOBlvII6euFKbBo4PehY3u2F2FMWwbomWshNRWI=;
-        fh=M1yXdzINp0e9Yxg59NKbIjQnb2Bz13gRCs0ampbnyTI=;
-        b=D43ygZJGpBMiHZn8JBao7R/IZhRwP5DAVfnzCNfZ2bnedyh0cFPPtR38P808wrl9xU
-         YY5U9KuIrP55sAgDj7cAwhNeljXbtlkCTekiBTA0NHHAEnTREooJNRy8ZB+ZeQ0dC5Bc
-         57G+z4bYZc81+HjVUm+7sS1xbUiSEDzP54gugRUeM3T54RN2+MgkLWHJRyT/aQRXqshf
-         5LswC2lrgGLhDzPsg28vlRaJN+BFMo46JHSEq32nPy+tBkFwyzdy5fp2YnnuzFIhHEuk
-         2LqjGtURlVQRhnJxrhJmbziLCaUDM5cCZm8P4Z42HkGx2uPUGzVqBB9f9SyRmbQv/TWo
-         RqxQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798371018; x=1798975818; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZvK+wOBlvII6euFKbBo4PehY3u2F2FMWwbomWshNRWI=;
-        b=axEeIF3DHkwPBwp2h5WoZRS5y15QB2f8m8Xfh+W5NrqbGgvO6FlczSAxNLCFH23tu/
-         UiEg4X6RWBpU6YBdU4YaTFlS6ghifGD/LyjasTb7FOMEyr3l3pk7GuXl2RKN8Pj3wuBa
-         nOeejVGZgfzAcWLRetPxStzoOvRBnMp2tY0RbXOEFmtkLGHcZizRPrd1lbwdJeXg+n7V
-         MpC2KsUgAJvEtgdqKWOHPYTJYJQAJdbUVKWBoKwWe6oKCW9CO7ooMoMZu7dTg1F9Y1I5
-         5+rPdIcXMgZPzx9S+0npWLztYISL+ZjkOdQIONBu0yHeIjLUMeyRzeHr75LYR5PAwQbL
-         z5Vg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798371018; x=1798975818;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZvK+wOBlvII6euFKbBo4PehY3u2F2FMWwbomWshNRWI=;
-        b=FFQkHh4Zlcmj/VGuy4y1lZj6JKEypJ/It7bLDglyA4oxt6kt2KR5XK2mEgUxnHzjxy
-         5zQBx68xLTRMKt5IF4rc94JSCLnA8h1PgcSdg6jgt8FSPDaSe++zBF8MSYIwkYQpHpom
-         h+WB0m+DnS8+qF+Nga/ekVVP2NWCr0WsoshEMya1B7QuaSKN15KQDIQESsuf/O2d/Xvq
-         CKPCk0Rk4FmGar1pJezlRs+WVcH2IPqfJKM+p3QFi4wvcIjxfx68r8BnZ2ScgsOtYo3o
-         pW2hC4B1m1yQE1J3lyE7FohnpR0svmH0Kq1NziWa1Xi7vkgcXXf0WoVeyo/VwBtOaWNR
-         VdIw==
-X-Forwarded-Encrypted: i=1; AL+hErHLv/agZ1K+nUzT+zoS/XAc2oEfaojfjM1koe1RaETTqgktlvcc6gZtIicPoZ9pWW1GVUKvkr7eVfVyqCQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgcRJlD6C5Vkchs9F1EZybQf9/MFSDwyw0Xa27A9VTGqGOpBfd
-	CmmFVK3Ogiths5Rbml7AbdSva8iZv26o5PcoZoMjGkTnF0Vp18jxPTRvhcqLhZERdjKeBqs5gVY
-	jdcpz3alLKVj9Hq90nZw0f/oqcTrq/iY=
-X-Gm-Gg: AZFdTZc+ZssNI2MgwJdHSz0Syf72XyVnrQmu0qzhjjAMI6c+0lDqoJXJIMGBMZn55Wd
-	b7LuvwYhDraDnmehl6bUqBPL5pQal05MF4znqLUKxs8lbtiTw7t77XawO6GTrwScLGgyhoVwRcQ
-	W61qvV1t7Y522JsFOUmJuHnd/GN9A+1NUYpaBHXI7Ona44vWYkbohpDk5H1QWYj+X+hcf+kb0Ib
-	VRC11DMRcWNoPFAGpSs72FRlDU1/+CGHlmd7Dxk1zvVuKGac8MoJbOclqubkjVWDJsrhsUDXJLT
-	VPZGDYkKgJtxUMq6MlXvv3EBYKcgHG+EhDiKeyR0CEyZUBflGyl2NC/tCWX/zZ4a1NSWFvc7amh
-	ElSDRq4llZ8KU5IBTPDUOBTGRwKhUFxCeTYGo5IkjvM941XPdJX7XzUKp7g==
-X-Received: by 2002:a05:690c:a1d8:b0:8b7:d7e3:b1ff with SMTP id
- 00721157ae682-8b91937f116mr33186037b3.68.1798371018208; Sun, 27 Dec 2026
- 03:30:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gEKdJZ/B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FE861F000D9;
+	Sun, 27 Dec 2026 11:32:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798371150;
+	bh=5s+r3gN8QOkz/JxTOnrR4RxOTtLDtMUfrHHrAChDHOQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gEKdJZ/BOJSxHjbYnuXXvCuwPiRfFckZ0biEfB7g67SRk4J2OyNe3reMGKNtXNlKH
+	 l48PedJ+NQo/DNKb4kzq+vh0pTyQTfU/9qFXEZtGaJ1Nkj8kT8iJvcpLMvG0BmwqdT
+	 32SUXsafdFNPKIQjvClHftINQ5qguaaj47HmyS1oGyi+TnaDGYiutQPaCMEddHHZXd
+	 w0xO9pleRK4ZGyfiite1dCsph/fqG3s6gJHbDrClNK8Hze2+jYkYZYLVcsTNBHpItR
+	 xTDrQE/7MYi3YiHssFC8hKEqbRHWjkp2XQM/jxll/G1xh764d+9hl8NA5RXjiP7CIS
+	 mt4e6kH3cXYwQ==
+Date: Sun, 27 Dec 2026 12:32:27 +0100
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: linux-man@vger.kernel.org, shadow@lists.linux.dev, 
+	libc-alpha@sourceware.org, linux-kernel@vger.kernel.org, lwn@lwn.net
+Subject: Re: Linux man-pages project maintenance
+Message-ID: <azD1PrLaBQIZmMdD@devuan>
+References: <ay2sbs7hA4yy04_x@devuan>
+ <ay3Na8hSFiYs6Ozf@hallyn.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,72 +57,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
-In-Reply-To: <20261227112225.32140-1-kanchanapsridhar2026@gmail.com>
-From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
-Date: Sun, 27 Dec 2026 03:30:05 -0800
-X-Gm-Features: Aa3M54qIR2oAUwtZWxpGELzE7Zk6IqN4WslkGuQtiRX5cMkurNNghqqGohDpLqE
-Message-ID: <CACpmpod_hMFFi5inZ+d3XLuGPM2ErwXVXedyiBqUYw0NUOAGPQ@mail.gmail.com>
-Subject: Re: [PATCH v9 00/10] Batched zswap_store() framework with compression batching
-To: hannes@cmpxchg.org, yosry@kernel.org, nphamcs@gmail.com, 
-	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
-	herbert@gondor.apana.org.au, davem@davemloft.net, 
-	linux-crypto@vger.kernel.org, kanchanapsridhar2026@gmail.com, 
-	linux-kernel@vger.kernel.org
-Cc: rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org, 
-	baohua@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="qwjkmuxsflhwne6i"
+Content-Disposition: inline
+In-Reply-To: <ay3Na8hSFiYs6Ozf@hallyn.com>
+
+
+--qwjkmuxsflhwne6i
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-man@kernel.org>
+To: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: linux-man@vger.kernel.org, shadow@lists.linux.dev, 
+	libc-alpha@sourceware.org, linux-kernel@vger.kernel.org, lwn@lwn.net
+Subject: Re: Linux man-pages project maintenance
+Message-ID: <azD1PrLaBQIZmMdD@devuan>
+References: <ay2sbs7hA4yy04_x@devuan>
+ <ay3Na8hSFiYs6Ozf@hallyn.com>
+MIME-Version: 1.0
+In-Reply-To: <ay3Na8hSFiYs6Ozf@hallyn.com>
 
-On Sun, Dec 27, 2026 at 3:22=E2=80=AFAM Kanchana P. Sridhar
-<kanchanapsridhar2026@gmail.com> wrote:
+Hi Serge,
+
+> Date: 2026-12-24 19:56:59-0600
+> From: "Serge E. Hallyn" <serge@hallyn.com>
 >
-> v9: Batched zswap_store() framework with compression batching
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-[...]
+> Thanks for all the help along the way, Alex.
 
-Hi Herbert,
+It's been a pleasure!  :-)
 
-I just posted v9 that should address most of Sashiko's comments on the
-crypto_acomp patches. Can you please add Reviewed-by/Acked-by, based
-on your code review of v9. Thanks!
 
-Hi Nhat, Johannes, Yosry,
+Have a lovely day!
+Alex
 
-I was able to further improve batch compression latency in v9. Can you
-please add Reviewed-by/Acked-by, based on your code review of v9.
-Thanks!
+--=20
+<https://www.alejandro-colomar.es>
 
-Best regards,
-Kanchana
+--qwjkmuxsflhwne6i
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> Kanchana P. Sridhar (10):
->   mm: zswap: Iterate over all NUMA nodes in shrink_memcg()
->   mm: zswap: Store the folio's node id in the zswap_entry
->   mm: zswap: Store large folios in batches
->   mm: zswap: Batched objcg charging/referencing and pool referencing
->   mm: zswap: Batched entry initialization and xarray stores
->   crypto: acomp - Define a unit_size in struct acomp_req to enable
->     batching mm: zswap: Set the unit size for zswap's compression
->     request to PAGE_SIZE
->   crypto: acomp - Add bit to indicate segmentation support
->   crypto: acomp - Add trivial segmentation wrapper
->   crypto: acomp - Add API to get a compression algorithm's batch-size
->   mm: zswap: Batched zswap_compress() for storing large folios in
->     batches
->
->  crypto/acompress.c                  |  81 ++-
->  include/crypto/acompress.h          |  79 ++-
->  include/crypto/algapi.h             |   5 +
->  include/crypto/internal/acompress.h |  11 +-
->  include/linux/crypto.h              |   5 +-
->  include/linux/memcontrol.h          |  15 +-
->  mm/memcontrol.c                     |  29 +-
->  mm/zswap.c                          | 734 +++++++++++++++++++++-------
->  8 files changed, 772 insertions(+), 187 deletions(-)
->
-> --
-> 2.39.5
->
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsw90QACgkQ64mZXMKQ
+wql8OQ//bhnc88oWsdRyWbKncc+mmhE+KIUbw4FGY52yy+QXWe1YqHrisoB4VGRE
+Jm7Nf24sR+fTV88XCUJW6umvUeT7Bf8aEgE06KVt1Vs245m2HsYqrMJYmLGJCFg+
+ZHJqOY4VSy/3d8X2qq+yFJbQO4aW8mH2MFuE38Wb9MK5Ftn40jDIsniOLpIQuUlo
+GsSD73UoMcrFiifM/zf8hZnKrCadqpEygfke8QQPDJsp9UF+p7XF9ZDnE12bJMOw
+u2vZRRh5X0aDaiFpHWLc02DtCM8Miv5JFWsiZobMOzT4E+NGEUVq6TpfgnaS2P4J
+gQhJsd90YFm77lS9gPJicohVrapP+ga/O0Uirp0TvJ1Ej1rQksLPY35lbuBKLWVh
+btB+OTIZ+bRSBUXLurkN+JPdPDBU3FANY5/EbuEAevITIjRipIoBqT2KGlaA7NNf
+JK2Gop+jJ778TDANd3BfgDd9yOwPZzQ/HwZnJm8TOxd4f5O2q+heslagA77AbLlm
+e9B5PXjVKqw+ERTPsGyKXYoEDUgOsJlSMhJa7nTO/L7Ks3Af8vrFJDoocFXlfbV8
+N5mM07Dfx0sPZjYB+0UG/SQbeJYJ8zOtopE4+ZHH0fCUS648VA8vejifeBj4Il5S
+uiDDpM2hedahricOibUlCFYy3QLZzk0yGZ/f1iLN8eDu0j3CsFQ=
+=1ouq
+-----END PGP SIGNATURE-----
+
+--qwjkmuxsflhwne6i--
