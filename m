@@ -1,61 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.186
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798391656;
-	b=Xkw91+v6EVs0B2FEj+OfG29zTXd0JJK4ML0FamJ8aAMIi+w9HHbSJ1cVegPCdVA+WwSg
-	 tIJUTzdTlq5iBq2RWFegC1Ye8u4+fdwqBV2cuIxBrAp3bHkZpMH1Ohh0mGan3TVMvLdsc
-	 PDdQ/eFJlV8BgtEr7+eKlHhftAXxqMGHzmQs5A4O3BiOsBeKhPq53ZkSIuPT3y7Y1pxNo
-	 xJe9pCr3fs8fIhD4dI8YdKz01dm0wJpp8Z4JubmrCiPoOguLHANk8wR7QiqP+smB30e1c
-	 FO5t69ZCXfRf0N/I0CISDSUYQfQ6rOMtHfvSg6RG7yMF360tvvRP76EFyi+Py5BnwxQ==
+	t=1798391712;
+	b=z34U8xZT+v2DZeMI7+R9+BRFt68pcj4RPAWtHv/XqS9ijnPpiLAwdeGwgCsRBM4bYEcu
+	 DjgGiC+d3uzOxPPZ+ZzN+oVXW52YUjWaAP11Zjw78/XBGCVX0ALjJby4etEDM0mDpEph7
+	 DRuVoxzFA43Yzht1BTInTZzSqzqjRatKkQCJobh9gGf7u4Oi2NxqcopCjXem4jW+gkwfy
+	 rBmo8/+eUB7Po+7HPjPgpxm1vxOZQnn8yb7c9jo+yLgHkCk5MZ2y0FGbdQ36zmKkgTxw0
+	 J1vJUj1puv2nKQITY6oDYPEoAiuFCYYkLPTejHAjVqeGfiyUx/XqHGtmTegU5jycXnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798391656;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GTDCFNY4+qIqwZZEKQFetUYQNkj+yr+wZUBxMsdssdc=;
-	b=Rt0Kxgs8lYtc7RCE73OySZPdfwF1ilhn1SrKEN2UPqFjLoP+BDQsuJeGlo2ZjsmSEpV+
-	 THc0TwxSUiYDEfawfJNlOtcgby3HTf85dLzSw0VIX8FKmfgZ4YSCXgPE5hS8WzM9sJMTk
-	 8B8GdU4aaWIZjB9pqxM6ga8HozZWSZTDWRqfbMY5bBt6lVWG/aXqvSAkJJBiGoFyifTeX
-	 iNG19KFg3zWSRuVsZr55bVm4V+tvjw6xneVHQrnvQvA7GnexYLU1b9Uxd6k6sJdhPENi1
-	 WloCHXS5QsVr5lzdBAv01CIxHwjTWl7tQ3Ri+xEChScMuAQ7WhZDM0TyFXgyQWrkFVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798391712;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hLWaoTGsltu9uxXykHbvOFnHtiygaciA57Wrml671U4=;
+	b=xu50Hp+p2BIS7u2MgcKp8ZMznGcOZyYbhKDh0y5S9MpvNshyXr0ZSoVaLMUKxz83o4Kv
+	 x7n8VZ4uvnykhSRK6aNKgqGN6wo9X2KgntqKlDk/TcydkABM7vUi3FuHApPp3X0Ap6O2F
+	 hMm+7e4E8XMKHEDuNIpft2YvjHrfsNVwGcIqguPCIcb4dnZEqxIElNoQ3GInjgkX3C2Kv
+	 qfCkqq39Syb0IClWjVL0KPzHgxKeQXZx4pHGwrJmhw/Rknxa0OVGJ1oAKlkklJbEbwQ7m
+	 Pd35Gd9xqA2gjFXLYMFa2l9PQbL2aeF+6h9quLSK4i7bxdF2MHUAVjq08czbMX6N8dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=grimler.se;
-	spf=pass smtp.mailfrom=grimler.se;
-	dkim=pass header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=B3BjJSIm;
-	arc=none smtp.remote-ip=91.218.175.186
-Received: from out-186.mta0.migadu.com (out-186.mta0.migadu.com [91.218.175.186])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=au87j2dZ;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556F8606A320
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:14:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 556F8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=grimler.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grimler.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E0D606A322
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:15:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60E0D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=B3BjJSIm
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=orq6DyHTOj3o3Z94Q8pNj431m2s/KRHqlrbCYhOLTEo=;
- c=simple/simple; d=grimler.se;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798391652; v=1; x=1798996452;
- b=B3BjJSImpjJtcgMDKnfoc3sVFt95r0Ac25EDEvlAyvTX/G5Lw6yB0a2F+Q3oe1P4MN3WfguG
- MMUCCJNfXFtcK6qf1pGmAJfC5lYouyPFa/Rf1gPfGMDrtkhzhMNp6MuIQkzIU2bCFuDiYhT8jyH
- R8XztCJK2wkfDoylBKDErIO0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id fe4c0ffab71d8ac8;
-	Sun, 27 Dec 2026 17:14:11 +0000
-X-Mizu-Trace-ID: fe4c0ffab71d8ac8
-X-Migadu-Flow: FLOW_OUT
-Date: Sun, 27 Dec 2026 18:14:09 +0100
-From: Henrik Grimler <henrik@grimler.se>
-To: Mohammed Benachir <hacenbm144@gmail.com>
-Cc: gregkh@linuxfoundation.org, jirislaby@kernel.org, krzk@kernel.org,
-	peter.griffin@linaro.org, alim.akhtar@samsung.com,
-	linux-serial@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tty: serial: samsung: Allow baud rates up to 4 Mbaud
-Message-ID: <20261227171409.GA133626@l14.localdomain>
-References: <20261227123318.615-1-hacenbm144@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=au87j2dZ
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33fb4680717so8038660eec.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 09:15:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798391711; x=1798996511; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hLWaoTGsltu9uxXykHbvOFnHtiygaciA57Wrml671U4=;
+        b=au87j2dZPfa2DFxDB5iweo0kkw2ROepZSRJMjb0073d/19sngfdWflFv8T4PEuW7Gl
+         vTh0OPd76t63ke+KlDggZnxL2er/yjkvykr6O1EGQdbMtRc09wBA8yqR50syCj8dEXGM
+         4KFzoJJjkjdPDHWB6bHttAkIk0ctQ4TVv+6NXWvOmnyT3EeCqRK8inCXzPrDpRZklcXy
+         m2S1C2F9UY9S1j9rufZFUvFHl6MVfqe9Cjf0k69j/nwtbg0fOmWM81SxjWx/BEevH8u2
+         +ecKGlzg8OBlxAAwLDa2dfy2pBbuvbXX8buMXt8NnmmLnpjeGNCmB72lqG9dOLUUzBXp
+         ZMAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798391711; x=1798996511;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hLWaoTGsltu9uxXykHbvOFnHtiygaciA57Wrml671U4=;
+        b=I/n14s1DbTp/yJNuU5dT+7VSvgPIYYkh7c3w4w91UeRC4zwbaZMbXLP2hP/FjDrz4X
+         Yl+vFDtcAk3X40WQ+X7IqhNB2jikuvHgXcpSw8Uf4hKpovugrJ9ZF49S82u25MYVdCTi
+         Fxc1R3LZmPI9JJfaZMDO7Z04cEmGyTsDnqLhDg0iTsLL3dibvhdr0exqRmiaFaM2R2Xf
+         CTnZSuwI3Kk4ZwLWoyXCZgYrN3vnitCYo/mJ1YWDK2BtXXd4iwVzRvhCjYFxrWbPwtET
+         BokSSYZ7aoGs3WKB7vFySUecGo6c3b1EDRVmVCFIV9x1pwqEUk+qZP6AwxCtrFIZTXQ7
+         A7iQ==
+X-Forwarded-Encrypted: i=1; AL+hErEADqFZeWjLlQVqTkqAdXDmdkSG4YVaW5TuRvLwK4gVEyJGzRRzgbqq4J3ytkGLv1n2UFJDHixy1b8xtiU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhS7fYimPFNqCYdJxa8Wtf50ICaapYbGSTnlw1NDCFYUbKyjwo
+	itOxYhxE09sp8WOzQ7cacwkih7p8XXRXGn2Jn8TTiLjWmVAvMicqSw7C
+X-Gm-Gg: AZFdTZdcnRsuy63mDs4ewtcpe9s61sDgn6qLg8VbCyqknO+lccUPmhhjJOOSVeXF/2r
+	BKgL0O2IKjOIT+wBqqBzK5b0YJfnkMzow2gmrqovt2Yhhbkrv1qjbkvm64eyPWU9x1EIss76vMc
+	4cOubMBnWV7165cfq8Rtt4GqeXJsKytb3YYjMGpR2Sc9eKIp5vKOkC8DYqjq3GKOWsEEFpqADmU
+	Ux5VogGU4GPFORezsdZ6JYoX27Bi1Z5HOo9LWMXf3LVG/mTK9C+2j/epPtRA/y6VhEuTSmauYg5
+	mcvGTc1Wo/q4bU/KkP3Hg3dXiofg3KWS5BH/7pEqYUEgkZmLv23GM0/dDFqaWJr3AXxELeXtw31
+	5OncTYMzTwhNPJDkBZXQBLAOh3F77++L7AlVSAE8/zAhQVqTKqLqas8LU6uUipv2AEsQ0hLBDNC
+	Id25s/oCGH3qbuTAMmKLKCUTCl8G5MOtxwD1iSHlFa/sm1nqj98x0chJ16sYJziwx1+H90ibBxV
+	T5zeTJXjW/uDFP6NOTeX14BvN3c3NJ1sTthAuRI/N6ADT2Ch3jE0ZadDjYX+g0ORI8kuPPCxM9D
+	s7rw9JtWMncN4eci2WKuY4Np9ItRM5ByMtVlil1AKCcFvBzfK0YqlifuA3ozuCpWz0WTEe1jjHv
+	A5oojFafkOpHgNbWEXjGDs4k=
+X-Received: by 2002:a05:7300:6115:b0:38a:4c47:fecc with SMTP id 5a478bee46e88-38b2790c569mr26968641eec.14.1798391711458;
+        Sun, 27 Dec 2026 09:15:11 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm35329603eec.11.2026.12.27.09.15.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 09:15:11 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Anton Yakovlev <anton.yakovlev@opensynergy.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: virtualization@lists.linux.dev,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	co+705c4b84e2357b9d@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] ALSA: virtio: skip PCM-less entries in virtsnd_pcm_build_devs()
+Date: Sun, 27 Dec 2026 09:14:48 -0800
+Message-ID: <20261227171446.1873479-3-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,69 +103,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227123318.615-1-hacenbm144@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Mohammed,
+virtsnd_chmap_parse_cfg() calls virtsnd_pcm_find_or_create() for each
+channel map's hda_fn_nid. When a device reports at least one PCM
+substream on one functional group node ID and a channel map on another
+node ID without PCM substreams, snd->pcm_list contains a virtio_pcm
+entry with zero substreams.
 
-On Sun, Dec 27, 2026 at 12:33:17PM +0000, Mohammed Benachir wrote:
-> The Bluetooth controller of the Broadcom BCM4389 in the Samsung Galaxy
-> S22 Ultra (Exynos 2200) runs its UART at 4 Mbaud. The driver limits the
-> rate to 3 Mbaud since commit ec18f48bbc41 ("tty: serial: samsung:
-> Increase maximum baudrate"), so a request for 4 Mbaud is not honoured.
-> The controller has already switched to the new rate at that point, and
-> the download of its firmware stalls.
-> 
-> Raise the limit to 4 Mbaud.
+The first loop of virtsnd_pcm_build_devs() skips entries with no
+substreams and leaves vpcm->pcm NULL, but the final loop lacks that
+check and passes vpcm->pcm to snd_pcm_set_managed_buffer_all(), causing
+a NULL pointer dereference in preallocate_pages_for_all() during
+virtsnd_probe():
 
-Does the vendor kernel for S22 change the max baud rate in the same
-way as done in this patch?
+  KASAN: null-ptr-deref in range [0x00000000000000d0-0x00000000000000d7]
+  RIP: 0010:snd_pcm_set_managed_buffer_all (sound/core/pcm_memory.c:404)
+  Call Trace:
+   virtsnd_pcm_build_devs (sound/virtio/virtio_pcm.c:489)
+   virtsnd_probe (sound/virtio/virtio_card.c:244)
+   virtio_dev_probe (drivers/virtio/virtio.c:349)
+   really_probe (drivers/base/dd.c:637 drivers/base/dd.c:715)
 
-> The UART is clocked at 200 MHz on this SoC,
-> for which the driver already computes an exact divisor (UBRDIV 2,
-> UFRACVAL 2). The value is only an upper limit, ports that use lower
-> rates are not affected.
-> 
-> The limit was found and this patch and its text were prepared with the help
-> of an AI coding assistant (Claude). The test below was done on the phone.
+Skip entries with a NULL vpcm->pcm in the final loop of
+virtsnd_pcm_build_devs(), matching virtsnd_chmap_build_devs().
 
-The above paragraph belongs below the ---.
+Found with an LLM-assisted code review and reproduced in QEMU; fix and
+changelog drafted with AI assistance and build-tested.
 
-> Signed-off-by: Mohammed Benachir <hacenbm144@gmail.com>
-> ---
-> Tested on a Galaxy S22 Ultra: the function from v6.17 with this change sets
-> the port to 4000000 baud (UBRDIV 2, UFRACVAL 2), the firmware download of
-> about 780 kB completes and Bluetooth starts. Built and tested on v6.17 only;
-> v7.4 has the same code here. Not tested on other SoCs.
+Fixes: 29b96bf50ba9 ("ALSA: virtio: build PCM devices and substream hardware descriptors")
+Cc: stable@vger.kernel.org
+Reported-by: <co+705c4b84e2357b9d@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com
+---
+ sound/virtio/virtio_pcm.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Please test on 7.4 as well, you might very well discover some other
-regression when doing so.
+diff --git a/sound/virtio/virtio_pcm.c b/sound/virtio/virtio_pcm.c
+index ec2a0a883b2b..629104d7072c 100644
+--- a/sound/virtio/virtio_pcm.c
++++ b/sound/virtio/virtio_pcm.c
+@@ -472,6 +472,9 @@ int virtsnd_pcm_build_devs(struct virtio_snd *snd)
+ 	}
+ 
+ 	list_for_each_entry(vpcm, &snd->pcm_list, list) {
++		if (!vpcm->pcm)
++			continue;
++
+ 		for (i = 0; i < ARRAY_SIZE(vpcm->streams); ++i) {
+ 			struct virtio_pcm_stream *vs = &vpcm->streams[i];
+ 			struct snd_pcm_str *ks = &vpcm->pcm->streams[i];
 
-Best regards,
-Henrik Grimler
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.56.1
 
-> A 4 Mbaud limit was proposed in 2012 and not applied:
-> https://lists.infradead.org/pipermail/linux-arm-kernel/2012-February/083151.html
-> 
->  drivers/tty/serial/samsung_tty.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/tty/serial/samsung_tty.c b/drivers/tty/serial/samsung_tty.c
-> index 7ce8f2f..285e2b9 100644
-> --- a/drivers/tty/serial/samsung_tty.c
-> +++ b/drivers/tty/serial/samsung_tty.c
-> @@ -1485,7 +1485,7 @@ static void s3c24xx_serial_set_termios(struct uart_port *port,
->  	 * Ask the core to calculate the divisor for us.
->  	 */
->  
-> -	baud = uart_get_baud_rate(port, termios, old, 0, 3000000);
-> +	baud = uart_get_baud_rate(port, termios, old, 0, 4000000);
->  	quot = s3c24xx_serial_getclk(ourport, baud, &clk, &clk_sel);
->  	if (baud == 38400 && (port->flags & UPF_SPD_MASK) == UPF_SPD_CUST)
->  		quot = port->custom_divisor;
-> 
-> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-> -- 
-> 2.43.0
-> 
