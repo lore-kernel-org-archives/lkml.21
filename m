@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798394038;
-	b=0U+NbQ6tf+Xuq4WI8VVWcMt3q/+ePYBVXxklMTGHTzRwntEJomH7xVM8R99IeYPKWZ4u
-	 INymGWvclgQV/pAIz0uoc6hafb3GbybTvWhYBFLfqLGVGKZfF86qFSINpo/UB7kBQpgLr
-	 PZGGNIFRGhss/vLR6vjwPlsoq1Pamfx+9ryO/fgm9Gv3wSKlgbIQZDk0EYcarBrMUDqUr
-	 i/f9QluImnLPQ79exoa4b2T5BF4UQOun5Nivft01CUV2P6K9oH/hM0wylV8LAhmVgLQ3f
-	 +Eve/rvASfKW1ybRbikClONZvi9ZTG+DWM+NNb/TL8qY1Agk79Lyya/wgn5yRl7dt1w==
+	t=1798394133;
+	b=XI3CAuk+jM3A5XYVfhSvm2+083vLMqJ5vPijQAMuFPnnnVsNxHi5IWU4q5IV6MSvi04I
+	 znkI7xQvJDtS1IMYjuBG82eOoZ7huSgPGQTgdVOOAAS/hmJiEBSVwjfmmQORk/N/HegwT
+	 awT7ZF4WJwEYyhA28T0pMF1mocIs74N7zu+c1umU5GRBAHlbQRkMg2YMvlCSzeVHcnCyl
+	 EWgWS8W4a+a1qZNiRIkSdliEzYtLZUkJSgoGe4151EnGFci/1TedFmzr8ijn6/tn084Jk
+	 DaT56zReKPr8iOElPGz7kUGGLjx1kCVOXD+MRLiSZbswVAVwVr0EXVWyEEbOacWUhiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798394038;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=RxXZ3xYeRa+XJLAsHeeHU3SCox1O+sKBv2/+ZiPZWyc=;
-	b=WAjhAZMV7ynaF/BaNkUpK7Y7LKiXJW4vxlh8MjgF48N2p6/JBR6dWCW9FqnymEOaYinI
-	 JXiaBDPkR/LuMBAIP0jRX3Y4ywvdFWtNFfQpWC5VQez7I33wCmIOQ3I9oLqmQHrQ3EuiI
-	 v7zkrSRWTp406KAfxwmSBvcUflhiA8/H+7DMIZAl0HavOHI83gmbEsk8Fagn9wWmz2YD+
-	 qplppZkRIc95EqT1cEuTOBuv4UdOCFrNvW9u4fgti1C6TTWcgeajmA5kr+dAYDjsqx2Lw
-	 Bxt49/k81vJ7ypNM3ZDqGKX6IQlGbkDjE3ie62uj3QwcpsXX5K3T+ozvTzWkYFlvCoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798394133;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Mx/kWWm1XQK+OGvah7/qw2v4JJxR/upMCfE+s6FLUVw=;
+	b=NNzSDAmI80nfJIkUsLWEmhnyd9iwbl+jORFpXSYn7impboaUOFXlL331sAIdGpXGnteS
+	 iYrsB4s8uvrtyv9ykgXAGtmQuWqWmH1V31e5oK4VFxcYVV9ayxHKHbaoKw+3vIpLEaIAG
+	 sRVvSkGnKYTnUneeWr55ffvEDUqcNHa9Zlda/FGQoh+oJbFnuYlLSKS1LtIAII7hsvBt/
+	 GiJveIBuxuYAqPyK+oQkCPvKbgo3d7mr+gcl9Q2LQV6+h2qfPvUSQaozorWFymTBPdZwJ
+	 iUZu98oDHZHfzn+ulL0OqhBb70cuO0ofEd5zShChUHP+RIv+QO9Gg8SYhdJSDrZw5YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=SqPpPkg8;
-	arc=none smtp.remote-ip=109.224.244.123
-Received: from mail-244123.protonmail.ch (mail-244123.protonmail.ch [109.224.244.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MtIY4dGL;
+	arc=none smtp.remote-ip=95.215.58.176
+Received: from out-176.mta1.migadu.com (out-176.mta1.migadu.com [95.215.58.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 123A6606A31A
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:53:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 123A6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD391606A31F
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD391606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=SqPpPkg8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798394034; x=1798653234;
-	bh=RxXZ3xYeRa+XJLAsHeeHU3SCox1O+sKBv2/+ZiPZWyc=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=SqPpPkg8DmV6oDGH/uMpTilpM29n6AFoeUYvwiWAr99oG0WvTzn7t9pcl1rQzEKby
-	 fjMghDKh78cB+P5TDT4J1oynYYsq0ZzF3b7IlvRImtG7fggNCpd9ul1Ps1Zr7RAslX
-	 8+EWtt2MQnctfbz3x0wkYbStcK1fo1ZlSgHKzJN3p/WAgXUkevWwaqfFUPJ5qfpLTC
-	 zmRBs2p/014WVbBENCL86eg+FYcUgIC6iqtmpzS8WbwOJMdtJrNdGfdBTImr2bFQEh
-	 JezZ9ppMNaxYCe3/nU3TyPldr471/TWqbCiW9CxLMJgyiqaRa0IjJfy7P6nSSC75zW
-	 sPgbn8xWZ2aHA==
-Date: Sun, 27 Dec 2026 17:53:48 +0000
-To: Cen Zhang <zzzccc427@gmail.com>
-From: Lee Keon-Hyeong <leegun25@proton.me>
-Cc: alex.aring@gmail.com, stefan@datenfreihafen.org, miquel.raynal@bootlin.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, zhilinz@nebusec.ai, lucien.xin@gmail.com, linux-wpan@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, baijiaju1990@gmail.com, jjzuming@gmail.com
-Subject: Re: [PATCH net] ieee802154: 6lowpan: Hold wpan reference until lowpan destruction
-Message-ID: <AgjmflU794V4Vx2ja6TRH1iaUW1y7Ej6cIKkCTLlUwLgEgr8dvHFhJ7MisD6fjKUK1D9euWHyds2_MSCyc6XVDrIqZVxDsGbmfY1BtMfW0Q=@proton.me>
-In-Reply-To: <pm-ip-core-objects-candidate-0015-v5-006dffdec5c84633dfbe@gmail.com>
-References: <pm-ip-core-objects-candidate-0015-v5-006dffdec5c84633dfbe@gmail.com>
-Feedback-ID: 167971190:user:proton
-X-Pm-Message-ID: 587ec164f281579bc5017cfa73f4a10d31b5fe44
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MtIY4dGL
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Vgc247Zwtj2UUt49Jy/JgsBfMDisJfhNNnuJoq+abZs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798394130; v=1; x=1798998930;
+ b=MtIY4dGLUwM7I/6tNqurds/8Z7fbxLOmiXTbCDWcx+ZqSGHS5mLAlgBKgLyyfNJmE2Dda/Xn
+ py9XAYuQmMkkuR8Z5Qa0Qs531rd0/rqTjipcWc+d4tVdXLd8UaJfw2hA1eZ1pA4bfmPCwMCZdAj
+ UutmHnydZ1cvmUgY15ceYTFY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5beb49ef2be6bd7b;
+	Sun, 27 Dec 2026 17:55:29 +0000
+X-Mizu-Trace-ID: 5beb49ef2be6bd7b
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <d8c012e3-07a3-4d23-8564-d1bb95341dc3@linux.dev>
+Date: Sun, 27 Dec 2026 18:55:24 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,238 +58,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-next v2 0/4] RDMA/siw: complete each READ exactly
+ once on error and close
+To: james@jamessawyer.co.uk, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>
+Cc: Michael Bommarito <michael.bommarito@gmail.com>,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261225-siw-reject-hdr-v2-0-f1aee2357498@jamessawyer.co.uk>
+From: Bernard Metzler <bernard.metzler@linux.dev>
+In-Reply-To: <20261225-siw-reject-hdr-v2-0-f1aee2357498@jamessawyer.co.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Monday, October 12th, 2026 at 10:24, Cen Zhang <zzzccc427@gmail.com> wro=
-te:
+On 25.12.2026 18:34, James Sawyer via B4 Relay wrote:
+> After an error, siw can complete one RDMA READ twice, or leave a READ without
+> a completion. With nvmet-rdma the first corrupts memory and the second leaves
+> a release worker waiting forever in nvmet_sq_destroy(). A peer can cause both
+> before it is accepted as a host.
+> 
+> Patches 1 and 2 stop the second completion. A peer gets it by sending a
+> header that siw_get_hdr() rejects while another message is unfinished.
+> Patches 3 and 4 complete the READs that are left behind when an earlier READ
+> fails or the connection is closed. Patch 3 needs patch 1.
+> 
+> Tested on a 7.4 kernel with KASAN, using a raw iWARP peer and nvmet-rdma on
+> siw. Without the series, both double completions give a use-after-free and a
+> double free. With it there are no reports, and 10 of 10 complete READs still
+> work. When the peer fails one READ while a second one is outstanding, this
+> many connections left a stuck worker:
+> 
+>    mainline 82b2a2eebc     3 of 3
+>    Ubuntu 7.0.0-56         5 of 5 (no KASAN)
+>    patches 1-3             4 of 18
+>    all patches             0 of 19
+> 
+> The double completion was also reproduced between two machines on an Ubuntu
+> 7.0 kernel. There the peer needs a read depth of 1 and two commands, because
+> siw_sq_flush() was only called with a pending transmit before commit
+> eac80b6c55ca ("RDMA/siw: Flush the ORQ when CLOSING or TERMINATE moves to
+> ERROR").
+> 
+> The reproducer is not posted here. I can send it privately to a maintainer.
+> 
+> ---
+> Changes in v2:
+> - Merge the series "RDMA/siw: flush all outstanding READs on error and
+>    close" as patches 3 and 4. I had called the two series independent; that
+>    was wrong, patch 3 needs patch 1 (Sashiko).
+> - Patches 3 and 4: update the changelogs for the new order. No code changes.
+> - Retest the combined series.
+> - v1 of patches 3 and 4: https://patch.msgid.link/20261224-siw-flush-reads-v1-0-b850c41c4194@jamessawyer.co.uk
+> - Link to v1: https://patch.msgid.link/20261224-siw-reject-hdr-v1-0-98df58bda6af@jamessawyer.co.uk
+> 
+> ---
+> James Sawyer (4):
+>        RDMA/siw: Complete the interrupted message, not the rejected header
+>        RDMA/siw: Check mpa_len before switching the receive context
+>        RDMA/siw: Advance the ORQ when a READ completes in error
+>        RDMA/siw: Flush outstanding work when closing the connection
+> 
+>   drivers/infiniband/sw/siw/siw_qp.c    |  4 +++-
+>   drivers/infiniband/sw/siw/siw_qp_rx.c | 44 +++++++++++++++++++++--------------
+>   2 files changed, 29 insertions(+), 19 deletions(-)
+> ---
+> base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+> change-id: 20261224-siw-reject-hdr-142b8bea5a1c
+> 
+> Best regards,
+> --
+> James Sawyer <james@jamessawyer.co.uk>
 
-> The underlying wpan device must remain alive while users of the lowpan
-> netdevice can invoke its neighbour discovery callbacks. lowpan_newlink()
-> retains wdev, but lowpan_dellink() drops that reference immediately
-> after unregistering ldev, before ldev's outstanding references have
-> drained.
->=20
-> With router reachability probing enabled, rt6_probe_deferred() holds
-> ldev while sending a neighbour solicitation. If the worker selects a
-> valid link-local source before physical wpan unregister, it can continue
-> into option sizing after address teardown. The following order is
-> possible:
->=20
-> 1. The RT6 worker enters ndisc_send_ns() with its reference to ldev.
-> 2. ipv6_get_lladdr() copies the source and releases its lock and RCU
->    read section. The worker is preempted before ndisc_ns_create().
-> 3. Physical wpan unregister calls lowpan_device_event(), which calls
->    lowpan_dellink(). It unregisters ldev and drops the wdev reference.
-> 4. netdev_run_todo() skips the still-referenced ldev and frees wdev.
-> 5. The worker resumes into lowpan_ndisc_opt_addr_space(), dereferencing
->    the freed wdev through ldev's stored pointer.
->=20
-> RTNL and synchronize_net() do not join this workqueue execution after
-> source selection. Out-of-order netdevice finalization therefore permits
-> a use-after-free read of wdev->ieee802154_ptr and its embedded wpan_dev.
->=20
-> Release the existing wdev reference from ldev's private destructor so it
-> covers the worker's entire use of ldev. Install the destructor only
-> after successful registration, preserving the existing reference release
-> on registration failure. Once ldev's users finish, its destructor drops
-> the wdev reference and physical device finalization can proceed.
->=20
-> KASAN report as below:
->=20
->     BUG: KASAN: slab-use-after-free in lowpan_ndisc_opt_addr_space+0x324/=
-0x380
->     Read of size 8 at addr ffff8881077d44c8 by task kworker/0:1/11
->=20
->     CPU: 0 UID: 0 PID: 11 Comm: kworker/0:1 Not tainted 7.2.0-rc5-pmb-bt-=
-functional-v1+ #1 PREEMPT(lazy)
->     Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix,=
- 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
->     Workqueue: events rt6_probe_deferred
->     Call Trace:
->      <TASK>
->      dump_stack_lvl+0x93/0xd0
->      print_report+0xce/0x630
->      ? lowpan_ndisc_opt_addr_space+0x324/0x380
->      ? srso_alias_return_thunk+0x5/0xfbef5
->      ? __virt_addr_valid+0x20d/0x410
->      ? lowpan_ndisc_opt_addr_space+0x324/0x380
->      kasan_report+0xe0/0x110
->      ? lowpan_ndisc_opt_addr_space+0x324/0x380
->      ? __pfx_lowpan_ndisc_opt_addr_space+0x10/0x10
->      lowpan_ndisc_opt_addr_space+0x324/0x380
->      ndisc_ns_create+0x5c9/0x760
->      ? srso_alias_return_thunk+0x5/0xfbef5
->      ? pmbd_probe_hit_cookie+0xee/0x1c0
->      ? __pfx_ndisc_ns_create+0x10/0x10
->      ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
->      ? srso_alias_return_thunk+0x5/0xfbef5
->      ? ipv6_get_lladdr+0x287/0x470
->      ndisc_send_ns+0xae/0x1a0
->      ? __pfx_ndisc_send_ns+0x10/0x10
->      ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
->      ? srso_alias_return_thunk+0x5/0xfbef5
->      ? debug_object_deactivate+0x2f8/0x3c0
->      rt6_probe_deferred+0xf4/0x290
->      ? process_one_work+0x895/0x19c0
->      ? __pfx_rt6_probe_deferred+0x10/0x10
->      ? srso_alias_return_thunk+0x5/0xfbef5
->      process_one_work+0x908/0x19c0
->      ? __pfx_process_one_work+0x10/0x10
->      ? srso_alias_return_thunk+0x5/0xfbef5
->      ? lock_is_held_type+0x8f/0x100
->      ? srso_alias_return_thunk+0x5/0xfbef5
->      worker_thread+0x65c/0xe40
->      ? srso_alias_return_thunk+0x5/0xfbef5
->      ? __kthread_parkme+0x175/0x220
->      ? srso_alias_return_thunk+0x5/0xfbef5
->      ? __pfx_worker_thread+0x10/0x10
->      kthread+0x34f/0x460
->      ? srso_alias_return_thunk+0x5/0xfbef5
->      ? __pfx_kthread+0x10/0x10
->      ret_from_fork+0x659/0x940
->      ? __pfx_ret_from_fork+0x10/0x10
->      ? srso_alias_return_thunk+0x5/0xfbef5
->      ? __switch_to+0x74f/0xf80
->      ? __pfx_kthread+0x10/0x10
->      ret_from_fork_asm+0x1a/0x30
->      </TASK>
->=20
->     Allocated by task 1:
->      kasan_save_stack+0x33/0x60
->      kasan_save_track+0x14/0x30
->      __kasan_kmalloc+0xaa/0xb0
->      __kvmalloc_node_noprof+0x358/0x900
->      alloc_netdev_mqs+0xa0/0x1250
->      ieee802154_if_add+0xdb/0x10e0
->      ieee802154_register_hw+0x6ef/0xa10
->      hwsim_add_one+0x699/0x12e0
->      hwsim_probe+0x2c/0x130
->      platform_probe+0xbe/0x1d0
->      really_probe+0x21f/0xa90
->      __driver_probe_device+0x1ec/0x490
->      driver_probe_device+0x4f/0x130
->      __driver_attach+0x248/0x580
->      bus_for_each_dev+0x143/0x1d0
->      bus_add_driver+0x2ea/0x660
->      driver_register+0x155/0x490
->      hwsim_init_module+0x11f/0x170
->      do_one_initcall+0xf3/0x4e0
->      kernel_init_freeable+0x59d/0xae0
->      kernel_init+0x24/0x280
->      ret_from_fork+0x659/0x940
->      ret_from_fork_asm+0x1a/0x30
->=20
->     Freed by task 535:
->      kasan_save_stack+0x33/0x60
->      kasan_save_track+0x14/0x30
->      kasan_save_free_info+0x3b/0x60
->      __kasan_slab_free+0x5f/0x80
->      kfree+0x236/0x5a0
->      device_release+0xd7/0x280
->      kobject_put+0x1ad/0x610
->      netdev_run_todo+0x931/0x1460
->      ieee802154_unregister_hw+0x5f/0x100
->      hwsim_del+0x304/0x580
->      hwsim_del_radio_nl+0x158/0x1f0
->      genl_family_rcv_msg_doit+0x1f6/0x2e0
->      genl_rcv_msg+0x48b/0x700
->      netlink_rcv_skb+0x133/0x390
->      genl_rcv+0x2d/0x40
->      netlink_unicast+0x504/0x840
->      netlink_sendmsg+0x7f7/0xcf0
->      __sys_sendto+0x425/0x470
->      __x64_sys_sendto+0xe5/0x1c0
->      do_syscall_64+0x115/0x6a0
->      entry_SYSCALL_64_after_hwframe+0x77/0x7f
->=20
->     The buggy address belongs to the object at ffff8881077d4000
->      which belongs to the cache dyn-kmalloc-8k of size 8192
->     The buggy address is located 1224 bytes inside of
->      freed 8192-byte region [ffff8881077d4000, ffff8881077d6000)
->=20
->     The buggy address belongs to the physical page:
->     page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x=
-1077d0
->     head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount=
-:0
->     flags: 0x200000000000040(head|node=3D0|zone=3D2)
->     page_type: f5(slab)
->     raw: 0200000000000040 ffff888100048280 dead000000000122 0000000000000=
-000
->     raw: 0000000000000000 0000000000020002 00000000f5000000 0000000000000=
-000
->     head: 0200000000000040 ffff888100048280 dead000000000122 000000000000=
-0000
->     head: 0000000000000000 0000000000020002 00000000f5000000 000000000000=
-0000
->     head: 0200000000000003 fffffffffffffe01 00000000ffffffff 00000000ffff=
-ffff
->     head: 0000000000000000 0000000000000000 00000000ffffffff 000000000000=
-0000
->     page dumped because: kasan: bad access detected
->=20
->     Memory state around the buggy address:
->      ffff8881077d4380: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->      ffff8881077d4400: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->     >ffff8881077d4480: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->                                                   ^
->      ffff8881077d4500: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->      ffff8881077d4580: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
->     =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
->=20
-> Fixes: faab39f63c1f ("net: allow out-of-order netdev unregistration")
-> Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-> Assisted-by: LLM
->=20
-> diff --git a/net/ieee802154/6lowpan/core.c b/net/ieee802154/6lowpan/core.=
-c
-> index 6a8d6852cb93..42ae2df8b9a4 100644
-> --- a/net/ieee802154/6lowpan/core.c
-> +++ b/net/ieee802154/6lowpan/core.c
-> @@ -67,6 +67,11 @@ static int lowpan_dev_init(struct net_device *ldev)
->  =09return 0;
->  }
-> =20
-> +static void lowpan_dev_free(struct net_device *ldev)
-> +{
-> +=09dev_put(lowpan_802154_dev(ldev)->wdev);
-> +}
-> +
->  static int lowpan_open(struct net_device *dev)
->  {
->  =09if (!open_count)
-> @@ -181,6 +186,7 @@ static int lowpan_newlink(struct net_device *ldev,
->  =09=09return ret;
->  =09}
-> =20
-> +=09ldev->priv_destructor =3D lowpan_dev_free;
->  =09wdev->ieee802154_ptr->lowpan_dev =3D ldev;
->  =09return 0;
->  }
-> @@ -193,7 +199,6 @@ static void lowpan_dellink(struct net_device *ldev, s=
-truct list_head *head)
-> =20
->  =09wdev->ieee802154_ptr->lowpan_dev =3D NULL;
->  =09lowpan_unregister_netdevice(ldev);
-> -=09dev_put(wdev);
->  }
-> =20
->  static struct rtnl_link_ops lowpan_link_ops __read_mostly =3D {
->=20
+Hi James, many thanks for working on that.
 
-I reproduced the UAF on 52ea7895c5 with mac802154_hwsim and KASAN, without =
-modifying the kernel source. The UAF no longer occurs after applying the pa=
-tch, and the fix itself looks reasonable to me.
+Believe it or not, I’m taking a break at the moment – from
+siw as well. As we do not look at a world-shattering problem,
+please give me a few days off.
+And, I’ve learnt from reviewing previous AI-driven patches
+that it’s definitely worth taking a closer look before
+accepting them.
 
-However, I noticed that the KASAN report includes pmbd_probe_hit_cookie(). =
-Were any kernel modifications needed for reproduction?
+Thanks!
 
-It would be helpful to include the reproduction and testing methods in the =
-commit message. I also think the KASAN report could be shortened to the rel=
-evant stack traces.
 
-Thanks,
-Lee
+
