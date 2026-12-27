@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798389436;
-	b=CgP8ztSEYzIStwcLS+1pThjjVhVuPka0OYk/vG7r1kDKm4mkMttNVFBvu176m50m/Y+O
-	 JF0vzI7wuv3i4YZVJF0PK0EUATe+RtafgBtIerYJV3hpb3t7Dqt1xyHLoMcTmnoDZpMYW
-	 xi45C/yN+zYmkl8peoIFz+EkWBz92J6nUhA37kr+5wrFwjsZ4clh98FlDL4RNagIyCDn2
-	 kFdb/UA0FqGAZjaefx81MwNFsT1xORc/o/4W1FRstnWuV7WyHGziU1mWIdilXAR78eEVd
-	 02IyI/hKaBX7JiD9f+djjVpaqrK+qLG8w63YSdqO47ndfiWeoIicDAwwypyBabl/xEQ==
+	t=1798389695;
+	b=aM0rzaASqF09UGnPEINymWFleHfjJyKD9tQ+Rtkvd+ThhP8VLsbrv1zq+iDYwC8XctLB
+	 MMUTyjOHbhsf7gMJRXchwDzfW3z89xqkCauMWxMU9LQlCbMfdBZUr2iDUyMkqI7iWddBP
+	 ZpJkiGfDjxUvLkgUQ7XlSWAnPhPBaTjRnxoOAaxjb0NLmRkqvjkJgVv8NJZW2WABYcDMn
+	 yXh531UvE4JYIoNcJ1dwv/FbXNoBh4ZFxwp3F4l46vsmyITO3Uj2QA0mSUYzMl6u9zhkB
+	 lFLtgajGGpJ6Yjj7QhMUbrYyQAq8rY0Ba78v/mvin4uwXaAZ1UXqIGfTvSyjNm9LLzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798389436;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=xmk1Iapr4IPpdNqV/nz/gmDDaTQ03VSrF8UH4vkj9Mg=;
-	b=UxIUx1FPJgG+oU4QgfR8XU3HsnGHGPJr0QnMzdwTUuWDnpg+/qSpE5zEBLPlD3QxgQjh
-	 THieNRw0kU418uvuedf0SOPq2blDYEOc31Ey95iTJ4N95l4a9kYTMn+i/pE1fhboVdWbf
-	 hzStF7U5tgx31I33tHBM5n5FD08w7JI7xonmyeWmy85gguatWLL08qVb1uPIPXCePB/z9
-	 2lpkE0/M2UmVZ8jG1CPifHOxb1JsdiBw8SIt8Hg20q/RlrTIY4+Idb90qmLtFQUhGLbic
-	 mU2Af7RJfFkA8UtjlDR/m+FQNgPogrnCrPtxQBqIakcy/EN8+svyrsCzxGPJ07igqqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798389695;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=45TRAWSaLCV3tyhEBPec9frW9HQf4cqFzJN2YtbGbvs=;
+	b=GG5ZZnsLr0Nucq+KpVKaKBFzE8fNSBUsBllMnDFZPJPIW9Zl+3oOD+UbbF6e3WBszSf/
+	 aH7NWOnLbtxvgHYfCwaQxr8DN6FE0YK1QWhSwilNjJIUNOg5pQVRsBcNmfmh8OmQGayb3
+	 VlDUVBCSKbLB7HLd/vNc5qVi8kP6YltPSDrILdRl6Ur9bMGw7Xh+yl5hPjpgRDzigSCRj
+	 bkyk+uk8zrGdeMnPCOKjtTH974wCbP38UmHBc04shGVqlPdZPi91xcrF7vfaiBVtss0KY
+	 74gqC8dpL27lK5YYcKKaRMWOdqEe7kv+ajeC5EjM0UDVhfEcc8lTc2Qew4ew59I/whw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="MAT9/LuM";
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=Oc2AWN0A;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE55606A31F
-	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:37:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EE55606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D13606A31A
+	for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:41:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1D13606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=MAT9/LuM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=xmk1Iapr4IPpdNqV/nz/gmDDaTQ03VSrF8UH4vkj9Mg=;
-  b=MAT9/LuMm4h83TPvrXLCdFIWiRqXAE0Ak6/BK6sDbqOCozB8gn1YQP4U
-   ze61bwhFbhRpCq68x+QNJ/0XUDCAa8V6ibw0iuQ8dXNUrj42p0+hdQ/0n
-   V9BuoCTZkX+zAcPHJd2umqrXNhx/1LrcbbeDW87lWF4L5HCy045CWb5zS
-   0=;
-X-CSE-ConnectionGUID: lYBdDU2jSqWUClIIzAfR+A==
-X-CSE-MsgGUID: 0pMe50YlQBWfGDXbxYqHbA==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,130,1794870000"; 
-   d="scan'208";a="166582255"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 17:37:14 +0100
-Date: Sun, 27 Dec 2026 17:37:13 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Ralf Lici <ralf@mandelbit.com>
-cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
-    Antonio Quartulli <antonio@openvpn.net>
-Subject: drivers/net/ovpn/udp.c:196:1-20: ovpn_dst_cache_current() asserts
- &peer->lock is held but lacks __must_hold(&peer->lock) or __must_hold_shared(&peer->lock)
- (fwd)
-Message-ID: <5ae4700-c9d3-f649-e663-3c46b2420aa@inria.fr>
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=Oc2AWN0A
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1798389692;
+	bh=DB9ljCGRJUdmULjh7RPzvhCU0joMyWKRLYaQ2tkuH88=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Oc2AWN0AkecFxsmP0BkhnwaRxdDL1yb3AR15gYZqEtVimD/hAZS+PsSFyes5Fzxzq
+	 3ok61lku9Wx2AIdY9jUusoCY1knyMl2jlW+JY6UXd+RoYczFCeskPHZYHz53+Gp3oL
+	 KRXCs1nDSQa1BQ/21UcDSNujm0zqYykZb6yxpk8o=
+Date: Sun, 27 Dec 2026 17:41:31 +0100
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Willy Tarreau <w@1wt.eu>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tools/nolibc: fix the multiplication overflow check in
+ strol()
+Message-ID: <87fb5240-b099-4a70-b3f9-85b2ad8c8696@message-id.t-8ch.de>
+References: <20261219-nolibc-strtox-overflow-v1-1-14f1460799bd@weissschuh.net>
+ <20261220075925.47b4482f@pumpkin>
+ <f8a2e0ca-49da-45b0-bed5-be453e14a4ae@message-id.t-8ch.de>
+ <20261227145240.10a197ca@pumpkin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,79 +60,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261227145240.10a197ca@pumpkin>
 
-Using __must_hold causes clang to check the call sites.
+On 2026-12-27 14:52:40+0000, David Laight wrote:
+> On Sun, 27 Dec 2026 13:59:39 +0100
+> Thomas Weißschuh <linux@weissschuh.net> wrote:
+> 
+> > On 2026-12-20 07:59:25+0000, David Laight wrote:
+> > > On Sat, 19 Dec 2026 15:05:05 +0100
+> > > Thomas Weißschuh <linux@weissschuh.net> wrote:
+> > >   
+> > > > The 'val < old_val' overflow check does not properly handle
+> > > > multiplication overflows. Depending on the multiplied value, the
+> > > > overflowed value can still be larger then the previous one.
+> > > > 
+> > > > Switch to explicit overflow checking functions.
+> > > > 
+> > > > clang for sparc64 emits a libcall for __builtin_mul_overflow().
+> > > > Add a helper performing an explicit multiplication overflow check.
+> > > > 
+> > > > Also update the testcase to use such a pathological value.  
+> > > 
+> > > I think you should test decimal values near 2**64.
+> > > That is 18446744073709551611 (ULONG_MAX), 18446744073709551612
+> > > (ULONG_MAX + 1) and 1844674407370955120 for the sparc64 code.
+> > > There may be worse examples in other bases.
+> > > 
+> > > I think it is enough to add the check:
+> > > 	if ((u32)(val >> 56) * base >= 0x100)
+> > > 		overflow = 1;
+> > > to the original code.
+> > > The multiply can exceed 2**64 by at most ((1 << 56) - 1) * base
+> > > so if it would wrap adding that plus the digit will always generate a
+> > > smaller value that the original one.  
+> > 
+> > This is still only an approximation because it truncates the lower bits,
+> > which might be the part which leads to the actual overflow.
+> > We can't err on either side of the estimation, it needs to be an exact
+> > check.
+> 
+> Indeed, but the amount of the overflow is small and is picked up by
+> the check after adding the next digit.
+> While the 'builtin_add_overflow' check can use the carry flag, the
+> multiply one almost certainly has to generate the double-length product.
+> (although it can 'or' together all the high words).
+> 
+> This is what I meant:
+>                 old_val = val;
+>                 if ((unsigned int)(val >> 56) * base >= 0x100)
+>                         overflow = 1;
+>                 val *= base;
+>                 val += c;
+> 
+>                 if (val > limit || val < old_val)
+>                         overflow = 1;
+> 
+> Seems to be ok.
 
-julia
+That doesn't work for strtoll("4100000000000", NULL, 36);
 
----------- Forwarded message ----------
-Date: Sun, 27 Dec 2026 14:53:52 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/net/ovpn/udp.c:196:1-20: ovpn_dst_cache_current() asserts
-    &peer->lock is held but lacks __must_hold(&peer->lock) or
-    __must_hold_shared(&peer->lock)
+FYI I am happy to delay this until after you are back from vacation.
+There is no hurry here, especially as we are in the middle of the merge
+window and Danish's patches for the same code are also under discussion.
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Ralf Lici <ralf@mandelbit.com>
-CC: Antonio Quartulli <antonio@openvpn.net>
+> It is a lot smaller than the code gcc generates for sparc64
+> using __builtin_mul_overflow().
+> The same is going to be true for all 32bit arch as well.
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: fa603710bdb9aea33c0d9cc2c05ed24d84f58753 ovpn: validate peer state before caching UDP dst
-date:   3 months ago
-:::::: branch date: 3 days ago
-:::::: commit date: 3 months ago
-config: csky-randconfig-r2103-20261227 (https://download.01.org/0day-ci/archive/20261227/20261227145158.bDJHC9qb-lkp@intel.com/config)
-compiler: csky-linux-gcc (GCC) 16.2.0
+As there are a not so many possible bases we can also just have static
+constants. The compiler can even calculate them.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: fa603710bdb9 ("ovpn: validate peer state before caching UDP dst")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261227145158.bDJHC9qb-lkp@intel.com/
+static const uintmax_t multiplication_limits[] = {
+	[2] = UINTMAX_MAX / 2,
+	[3] = UINTMAX_MAX / 3,
+	[4] = UINTMAX_MAX / 4,
+	...
+};
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/net/ovpn/udp.c:196:1-20: ovpn_dst_cache_current() asserts &peer->lock is held but lacks __must_hold(&peer->lock) or __must_hold_shared(&peer->lock)
+(Or with a macro)
 
-vim +196 drivers/net/ovpn/udp.c
+That would be a ~300 byte lookup table. Better than an equivalent
+switch-case block.
 
-7c66b7a4ae80a93 Ralf Lici 2026-08-28  175
-fa603710bdb9aea Ralf Lici 2026-08-28  176  /**
-fa603710bdb9aea Ralf Lici 2026-08-28  177   * ovpn_dst_cache_current - check whether a route lookup matches peer state
-fa603710bdb9aea Ralf Lici 2026-08-28  178   * @peer: the peer owning the bind and dst cache
-fa603710bdb9aea Ralf Lici 2026-08-28  179   * @bind: the RCU bind used for the route lookup
-fa603710bdb9aea Ralf Lici 2026-08-28  180   * @key: the route key used for the route lookup
-fa603710bdb9aea Ralf Lici 2026-08-28  181   *
-fa603710bdb9aea Ralf Lici 2026-08-28  182   * Check that @bind is still the current peer bind and that @key still matches
-fa603710bdb9aea Ralf Lici 2026-08-28  183   * the peer route key. The caller must hold @peer->lock. The TX path keeps
-fa603710bdb9aea Ralf Lici 2026-08-28  184   * @bind inside an RCU read-side critical section, so pointer identity is enough
-fa603710bdb9aea Ralf Lici 2026-08-28  185   * to detect whether the bind was replaced while the route lookup was running.
-fa603710bdb9aea Ralf Lici 2026-08-28  186   *
-fa603710bdb9aea Ralf Lici 2026-08-28  187   * Return: true if the lookup result still matches the current peer state and
-fa603710bdb9aea Ralf Lici 2026-08-28  188   * may update the dst cache.
-fa603710bdb9aea Ralf Lici 2026-08-28  189   */
-fa603710bdb9aea Ralf Lici 2026-08-28  190  static bool ovpn_dst_cache_current(const struct ovpn_peer *peer,
-fa603710bdb9aea Ralf Lici 2026-08-28  191  				   const struct ovpn_bind *bind,
-fa603710bdb9aea Ralf Lici 2026-08-28  192  				   const struct ovpn_route_key *key)
-fa603710bdb9aea Ralf Lici 2026-08-28  193  {
-fa603710bdb9aea Ralf Lici 2026-08-28  194  	const struct ovpn_bind *curr_bind;
-fa603710bdb9aea Ralf Lici 2026-08-28  195
-fa603710bdb9aea Ralf Lici 2026-08-28 @196  	lockdep_assert_held(&peer->lock);
-fa603710bdb9aea Ralf Lici 2026-08-28  197
-fa603710bdb9aea Ralf Lici 2026-08-28  198  	curr_bind = rcu_dereference_protected(peer->bind,
-fa603710bdb9aea Ralf Lici 2026-08-28  199  					      lockdep_is_held(&peer->lock));
-fa603710bdb9aea Ralf Lici 2026-08-28  200
-fa603710bdb9aea Ralf Lici 2026-08-28  201  	return curr_bind == bind &&
-fa603710bdb9aea Ralf Lici 2026-08-28  202  	       ovpn_route_key_equal(key, &peer->route_key);
-fa603710bdb9aea Ralf Lici 2026-08-28  203  }
-fa603710bdb9aea Ralf Lici 2026-08-28  204
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> I didn't get the corner case correct though.
+> You want the values just above 2**64/(base - 1)*base.
+> The existing code gets 20496382304121724017 wrong in base 10.
+> 
+> David
+> 
+> > 
+> > > I don't think there is any point having two versions of the code.  
+> > 
+> > The __builtin_mul_overflow() is the only actual version.
+> > The code generation by clang on SPARC64 is just buggy. Especially as it
+> > works on SPARC32. But I'll see if I can coax clang to do the right thing.
+> > 
+> > 
+> > (...)
