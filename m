@@ -1,101 +1,138 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798480587;
-	b=PEtNJwhEofVnSgO9X522smKVZ6qzWHJVnioNqC/c/yQev2SdkSueXYi9f5l0YQw1BYIf
-	 j7EbsqLjaA701bRjJ56QMzSkOADefyggZImbrN7guN0MRRw09c9+NXAip3pQG0itEXUiu
-	 eoWiOSOpPPvVcjoi66H4R4Xqhel/IUGH+r7LOW9wPK83hoQK5sngjU+G+akaqH2+7XNpq
-	 MSj+59b1air9byr4uc2swZSS0VllBTmi9E+DMKw2EbgNz3PoQtRmTsl59ha6PvCQOZrAY
-	 FkpAPfp2YfOIm19qcvyl7LVVm9Nptu2+zy25CtK8RurLXj3uOSfZHJwa+CxZV+f68yA==
+	t=1798480609;
+	b=MeoWxzbpfuRRkgF5WCmD6ZIjZh/6FOxV5ogjUY/zA33IMDEB6g/MAeTCxZnyQDWWeY3M
+	 Qd0mEtTHpZrieDp10Bnj4o7U4qfL+J3czeDSEqAVAXl74aH7KDPZhoRvKgCPqBxhUXzAR
+	 NgKtd9GIlgYPY8NYbEICiFHhwRJlKDZkviipmJvOQ865eKSDA51bv9QzTQznncIrjOyUK
+	 hyEtELUXWORAwsL4QAeTmagTgOjWK2Gc26RQPeXn9r4c9wvQ/eChl0HRzPjFLcQlGnDA2
+	 g9kdJDz09xuTi2IkLFq5nWvruGQvzLGvmhBHyXYWj04TSUEKDELK4UjDg4EofnnNBJA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798480587;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=b4j8c7sjaEPjlSUnQsQr6P2FBfnaGn9WtwLq084acQA=;
-	b=ikRb3E8jzUm2M3vYRCuq6P2kqpRhT34y0z3OnIcM7d99O+Wsr95cc6/FPe7a0ZAtalot
-	 s79FbQWvKGgNPM1RYp3t/9zAncLXVLMOk3qL8YgEFhUPsv11UooBBcuyn/JkVfWam0M0i
-	 Gc3yJTbcerW8sp/Yo4zP8mW57vHvdWAnXCX55sHGzs79H5lp1RNKxoafbV19dj1zsdxl+
-	 hnXz3Wzjj7HUgvxmXssKJ+NMS4bivZsqEt2kEpifEPcr1VQW8pl6QTHGeQkoaYBRkAQ7J
-	 yWT3v3Ggn24TxstZwANB+Ufs5smV9Go+lz7e+nq78pmMJZM1gvOFs8bvrWAuDs28q7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798480609;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=trsHCEolJEdohT7VnkLIpZpgit8I9gksCu2IZcrl26A=;
+	b=BZ8DZHcf5yiF/HWXpd1Bh1q8jmXUtHc6yMKdHN8UhjSniUB3dX90dH7oUk+mzzagAFrP
+	 Q45BfK19ZUMmUyMQZ/pZh81vCUwNsAqSvJeBBBpMpLNku92CCoFEL7ut2eWyQGof5/fPs
+	 9WNRIKFsSVU4wSQuCUYjvagXpuVMB0bBJoHtN4bw8RmdUtYH6m7A6+UjtR9egTTASR6bA
+	 IZEyaRR9/xYQ0ETfvDs5xGj1Ke0PwxPW8spdnVk63ag/o2LMuSeIaWrLLCgNjBfpO2hFZ
+	 uSE7/g+7wqb/ns0sN8Mfd6U2Ntgps7CySGjHzYxlilyPIzKBWDp5TLP8TGb4Q5MzHpg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqSbiTGU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ggfkg27r;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF679606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:56:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF679606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 486C3606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:56:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 486C3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqSbiTGU
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b7ccbd5fb2so46521457b3.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:56:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798480586; cv=none;
-        d=google.com; s=arc-20260327;
-        b=klbmamBIg/VjrcZVgDBWB0ggXPTIPqi4ntmQMKbKzsFvQuDcOlX+6uzEiAXWJM0GDF
-         tTHLgNTi7p3S7P+ix0FHU0pUFoWGVBeRxWILKmwgZUploYC+azryvf6EZPHDzVuTlFMz
-         VDyUeWOco/QmFQde2sxwPAW5UStMzLmriaWl7XtjsSTyu9td9acUagb/UHWQYsdM4rS1
-         ClzdnZ3+yFDBrdVx7TG0DFR+H0g17+1EjbkM0asLanh6s/IdxDIK4Zh0haHvuTebhA7O
-         zQ3Q7o106rgwU/tZu+l8n+etDm2zJu2eInyGkHs65Utp4YiYcTFftwA/KYHY9g+HGklK
-         9wog==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=b4j8c7sjaEPjlSUnQsQr6P2FBfnaGn9WtwLq084acQA=;
-        fh=rWWkRqQ5yLGkY/fqO107ZVpE1h6abGf+z2E7zFC3oTU=;
-        b=SUrNJNpLTc/idbY8uXjn/eOj2g06KadNymgMtClL9EjlCFYz+fMbZTevuyhoU+ZiZn
-         Qv3DhAxa5/fpUducXNTdgmaGagZ9MmEyolYTMYXAsB5r63axTSBy4cLTYTNpRSY1/9cF
-         4YW1oy1iFaMoyS4BQ29pLXHGQQnuVGNCQfg6uiAro7lVR75Rsd0UmX05U2nQiQ6sBbte
-         pNIFWPcPbxsFoamh/QJ8Ki6JTMzmxettFRqmhoNnV74b2jBfyeUXmGBLpZ9OvnwfeQqg
-         Fqxp/XCiuyBgvHCqZJgMBhN6zgYtESOYFtJReBdS2bSjsAxAPl2iGYqw0K8T4tSwTEfa
-         qoMA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ggfkg27r
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798480586; x=1799085386; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=b4j8c7sjaEPjlSUnQsQr6P2FBfnaGn9WtwLq084acQA=;
-        b=ZqSbiTGUm9wziNjveUPkcpB0CQpPFY4RcdMkalS+AvQqLVD73Ru5WvXbjUWjUTx8Zt
-         2YCDUEvy3laXtTEXA4mpL2GS7vNDYE3w6xoLG3h2UpUYBCiPjQsxQ0DMfv/0zWRf4oTk
-         6JjhwjAdBpbTMJ5nsyoI9xBEU2Jf4aAK4SbyPCVWbWnYZ7uEi44yu4/DY2rMjG8mnxIn
-         oB5JwoEwocS+OJi8+/jNf8/dNmWQnD4idVnCfTbWnA9uBRK9t3RF98ZNQ0ySOPhNEL/J
-         DgtsXm0uOMMo7MkdOnH3gdDrHs+7qMfH1bLXuBvC9t4TPh2tJKeKmc1W6vmOMRM/hF8l
-         +xPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798480586; x=1799085386;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b4j8c7sjaEPjlSUnQsQr6P2FBfnaGn9WtwLq084acQA=;
-        b=b3asrbWAqSlBle98Cqdhwv064VkrRnjWWWHfAsJVkgmqUzALCP9JDLd+U/c7Oy6a/5
-         kHE0pvHuqGEbkhcDgQjVpoT/MsssrDAldJRg7I/GaAL9zEnVeCG1ujGcJtP5t/K/xQJa
-         4slUb2HtXRjfsGR4hcwUePcyswZFFadPP4u4xTB/2evsGm3UT9kYDbhUOLvJb9DH37Jt
-         7Msbdyu88IzSk4gSCaVUrPXFiztYJ/RxN5aZUoxeLp1/cKgAUk4XWQNyBRSEXIc0z2qr
-         qtF7EBY/Any3xIL1La51/oymsYYF0stP6daOXVmi2Tg+vxllh7rNX4eWrsCqvX116Mvb
-         Rr3g==
-X-Forwarded-Encrypted: i=1; AL+hErEIcYmgP9v7S2GgDc4EYXWG1D8E6vvyYHeLm4yQvrXYucoRoNKNdl0xDY8Ro4umNfH0X/7qKkFYkD53xzQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyuFSgz7ZfaR2BYDW0eCeJqmWis8J2EZzkcz8g2l8E0OBHGJhR
-	Fhsl76jj+AMTBrz9NKf3wzYhSNCoPGVuuGj20zDLabkcfKg+FfGMPArVmsZSz68W7OrkLeIrPmw
-	h+oiekczAWDUqiQQx+NLjB9H1Xrw9+So=
-X-Gm-Gg: AZFdTZeGlDs/ulYKwC2NxbQQMXTz7aKpP3eFVn3pkhtn9DJdPWkBaS+DIw50OxeNKvF
-	tXME5vGa1SYk68BQ+idzj4AS0GvUEO7gNpC8Q5wDKOsiVphTNhvjzHPKLRM4OF7J+IpwPt/214+
-	9hXNWIPoo1+ZPU0SVDB4gRA7uCUNqutj3NwEza4swPWGWODbJqjcGeHdidXsyf/ah33ix8EUjbN
-	TBs6LQ5/pOvpBPG+htspv8yDQPTowMUTobEDUxbxdMwWGUd9lEH07Bp6KHMQqmg3PmJO5GxHyaw
-	8tsC1gnDvI1EpcJbkBhG2G8BfXsyq0jwWRC9ycyGhypb10fkzmKjc6DDDN7gLwOkMflJEx0YPbH
-	Q+3U9C0uD0W4vZxtLfY6OvACNbAfOg+iWpvixtnI4PQtARWBxxoAbndOlSan/TMQZK+psjePvJB
-	4ImCVjNZcHtMIOdMk=
-X-Received: by 2002:a05:690c:6e83:b0:8b8:f063:b9ef with SMTP id
- 00721157ae682-8b919297de3mr69815217b3.47.1798480585689; Mon, 28 Dec 2026
- 09:56:25 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798480608; x=1830016608;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=trsHCEolJEdohT7VnkLIpZpgit8I9gksCu2IZcrl26A=;
+  b=Ggfkg27rv43pBB+3Pf0RrNTEDd/f5+4SokROxuYqgRd7QuEDyXmM99cp
+   JVTDMDHR9NrJ5JbyWwG0pXFaQcoYWHIKZmcfGai1OICAsH/GRmSQSyNOT
+   RigCZ7swM2jQGk9VSla6Lv2ldt6pLJVJpfavRF+RMZw9oD37GAD72TaPZ
+   kSDlSJYC0Ea9U1NQq7i7QJtiWvwhZpc50MPBzajGewab7Muh8/ja8Xlll
+   VI8+brY4Uq8cW1GS6mPp/gv9V2o00z6gKzC8EBAhWx1k5EN2kJg5UMHCP
+   Qx3Ym5NYJPXgjwiyq4RCsixcPd/bNzUfIuc5MWyC/gOHB2LnOrzeaVt0C
+   Q==;
+X-CSE-ConnectionGUID: 3/FKDjLVSACrCQKB/bgP+A==
+X-CSE-MsgGUID: hbX17XQcTXWVfDteWEv5Aw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7276469"
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="7276469"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 09:56:47 -0800
+X-CSE-ConnectionGUID: rpBEFHCGT72CEPTKVais6g==
+X-CSE-MsgGUID: 5d0GIPSKR4akt23vlLIJaw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="20977667"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 09:56:47 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 09:56:46 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 09:56:46 -0800
+Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.10) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 09:56:46 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ViyMOfuSEQA9yyhLoKTv1PhoPRqFV/uKUWmHD5t2vOk8to+r0zT4Q+Nb/UX4vx2fMMDAbur69pkEIvYjfZqRT4q19dpYiVjPrlHE5YBDpiKChK8iaM4eqvAAv7fmA0k/YFN/pEWtPaKmxJojk1lLljeJT722pruUNqVjU+v0NkzoPEzAK4m9TISmV46t8lDyf/lV/BIYDEj090Xlhi14KYUeW33gQevOS4gFF4nyVqeN8RrMd7p/5c0RdTiLKTYaTkECMld8hMv7VkSEbjxx/puqHHoXYpVs69woxASoYgGu14wGXhtbSn8l1CgcO944qVnt1M5M+lqhcx6O0F52vw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=trsHCEolJEdohT7VnkLIpZpgit8I9gksCu2IZcrl26A=;
+ b=CLYMEAalszNjOi2kO3J79lgQaf17efPmYt1i6AeO/QDWzGhyLt0HITkq9dYpu3QMa2uyfLEllPT4NQb0IUmqsTTjrU2hv6ZCbh+zEZFtV6vYzDIK8EvlsWRhJDIVzBuxaTJiK3gl1xFiMXlkGICb8Wl7x9+hOjM0E+piLBuRz2zco5Sd9ynTQQTgta8Zak/dPXA+IiC62N/pDAfSrZGe2qG4zadu+KZr5b+6Kgyc4rrduL+bMP0Yx78necxzZAYdyhS9dRmyo7V8iJYqJ5wW+pWMbcnr/bq9WAwneGplFC3BjkPfHmyDl9HCV6rH6+Vi6C09semtdWjOOb2lnJKMYg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
+ by MN0PR11MB5961.namprd11.prod.outlook.com (2603:10b6:208:381::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 17:56:44 +0000
+Received: from IA1PR11MB7198.namprd11.prod.outlook.com
+ ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
+ ([fe80::2c4e:e92a:4fa:a456%4]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 17:56:43 +0000
+Message-ID: <d7025dad-33d1-4fc1-ad1c-70c2c1156f3a@intel.com>
+Date: Mon, 28 Dec 2026 19:56:38 +0200
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/4] i3c: master: Fix IBI teardown when DAA re-adds a
+ device
+To: Sam Agazaryan <samagazaryan@google.com>, Alexandre Belloni
+	<alexandre.belloni@bootlin.com>, <linux-i3c@lists.infradead.org>
+CC: Frank Li <Frank.Li@nxp.com>, Miquel Raynal <miquel.raynal@bootlin.com>,
+	Jeremy Kerr <jk@codeconstruct.com.au>, Joel Stanley <joel@jms.id.au>,
+	Zbigniew Lukwinski <zbigniew.lukwinski@linux.intel.com>, "Ravindra Yashvant
+ Shinde" <ravindra.yashvant.shinde@nxp.com>, Felix Marti
+	<felixmarti@microsoft.com>, Bart Van Assche <bvanassche@acm.org>,
+	<linux-kernel@vger.kernel.org>
+References: <20261221211120.3778774-1-samagazaryan@google.com>
+Content-Language: en-US
+From: Adrian Hunter <adrian.hunter@intel.com>
+Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
+ 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
+ Domiciled in Helsinki
+In-Reply-To: <20261221211120.3778774-1-samagazaryan@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: DUZPR01CA0312.eurprd01.prod.exchangelabs.com
+ (2603:10a6:10:4ba::8) To IA1PR11MB7198.namprd11.prod.outlook.com
+ (2603:10b6:208:419::15)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,325 +142,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223191903.2113888-3-bestswngs@gmail.com> <179840003731.179043.10983153048550509504@kernel.org>
-In-Reply-To: <179840003731.179043.10983153048550509504@kernel.org>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Tue, 29 Dec 2026 01:55:49 +0800
-X-Gm-Features: Aa3M54obTZe3qZYTcxSjVbDKwMC7Wxf2FDV799WG3D4D9rS23Kul4pTDoxgfZI8
-Message-ID: <CANgPUi2CvvEib2fe87hJ9otRT0FvE3Zd2jeQWLGYL3LC+c=cow@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: mpls: keep transport offsets valid across
- label changes
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, co+b3e1928dd33a1bd6@bugs.sh, xmei5@asu.edu, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|MN0PR11MB5961:EE_
+X-MS-Office365-Filtering-Correlation-Id: c7b36d96-6b29-49b1-5583-08df650beeba
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|7416014|376014|261223233116899003|22082099003|18002099003|10067099003|261021123027099003|261021121427099003|261022075727099003|261026121527099003|261026140227099003|261009223027099003|261102123227099003|261028144727099003|261022105027099003|5023799004|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: zjmllymAmmBjXP8ImmpQIpm9vdTiN6E3GmUtYrbVdvq2F23f9RBrxOBu14LRVORjTBuvHwr4eNhXug/stSxnCL0JjJZy98iLZUnlqX0an1bTmXa1TFEps68SkrwOLm6I0Wqf+y0kLcHOAqEtWo/6dxqOCYRf50kHN78R2Kdy68xNd3nDagNp59Jv5IQ6w0nl1lG/4B4Tuziz31oPcKWtN567rZXhA05HFOJpzuMZqS/UiKtZpRa+74bZwQs9QAZOvNA2m3b2yTXXlUi+WiLcx8Oxeh/u2cKF5HWBf+Ehe3Vl5WEj4isw61NxAhp4H+S6o7rToHKQ1VRVQJCyI2DoQu1VIZAz9u82x71apLWid2SLOql2DSSMl3nnyA1alXtamtZ68oiZki/ZQdYPY9hqktia5Sa+cSwcMkcBW+2SxnRQwM8Qri/LOukSecL0fep0SsfgGM8YKw7+TMpYhIAHjzBqSuamOxT1TDaX8rf2C+T43SlRGQXDKpCt7vHfkNG8QZssbA0l4axvKTdbSALs7zPkPebr/bU8Ftti+AIQPomuuWxdUM5mw0zhLK/0DoQR8VvieWOE3GzOWgAJ4OyI0YDRknQg2aS35itqLAgI1GfFox1OIg1ELv6vNaC8UzTpZU+g6qVwTKcQiWA8NT3iQ64Fq93nyXBZ8pzr1/FVfP4=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(261223233116899003)(22082099003)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261022075727099003)(261026121527099003)(261026140227099003)(261009223027099003)(261102123227099003)(261028144727099003)(261022105027099003)(5023799004)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?RGI4eTI1WmNMSDJPUEVIVWFLU1F6VXFDemJST1RTNGhZY0RZdDJLd2hEa3M2?=
+ =?utf-8?B?R1M1VW0wMk1sR0Mrakw4UFV6YVpVZ2J3a1RneU9Sc1ZJZ0FSUjNJaVRiOHoy?=
+ =?utf-8?B?cnRkdjJ3aUlHSHBhODVsd0NtRmNEMER4ZTlndUpKditVWEV1by8wcGx6Lzhp?=
+ =?utf-8?B?R2NYck5ZN3hFT0pwYkZ6Zjl3dk5oRmM3QlFxRHZCZEY5ZTRrWEJPenlQL3dZ?=
+ =?utf-8?B?RlIvZjBTeXVxYmgxa2hzOFkrVVM5SElwVzltUWcrM1JvWndpVys0ME1uUGZj?=
+ =?utf-8?B?bmtXejA4VWphU2ZxMzkzbk5HaUlUSmM3S3ZFNW1CK0ZBUnZrbzBZZjh2cjE5?=
+ =?utf-8?B?WGlLcE1ONU42N09CZjZVWVZXZ29RK2YvQks1MGpPZWQ3UDRRUXo1cmZVcDdP?=
+ =?utf-8?B?ellyd1ljMUdjZjhsbUpoM29yM25OWnlxSzBjQ3B0U1NCbUw3dWliN2t0NHoz?=
+ =?utf-8?B?KzFFYnQxMnhJRHVaTlR2Y09YemdxbjFoczNOOFpNTFNrbmRMVHhtZm5UT294?=
+ =?utf-8?B?d0l1YnU3ckRsRll6YURjYk84YlhIOUV4UVhZaGNTVkpGTVNXZERnNDJnMHlF?=
+ =?utf-8?B?Z2tKVkpadExPcmtRK3VzcGZEVnNGdFV1K3I5RGJNWVVCUWx5cDV6MlRzakxK?=
+ =?utf-8?B?YjFJYzBobTVCM3NONStmWE1HcVhGSFR5WE9XL1BTK2sxU2FYTkpJRm0xbi9J?=
+ =?utf-8?B?T1YrNHozcW91TjJOTnZPYy9FczJJc0tERHY3SGZiSkh5amxQT3l5QW9EYTJZ?=
+ =?utf-8?B?dzJRUnJUMEtMZjdWanJyb0RLQTd0bFA4b1VsRHpNUUFpZ2RNVGdTVDN1N2Js?=
+ =?utf-8?B?VDVpMmd1elIwV2ZBR0J0WXhzejZRc1YyN0RSZFVTb1paVUdYU1g1d1lobnJy?=
+ =?utf-8?B?WFZBQnRFNm9xQmk2U3pOUURuQ05NTlFmYUxEQ3g1eEN0KzJ3WlNzVXBEcml4?=
+ =?utf-8?B?MGF4S3BiSG03SFNFY3NZTUJKUHJHdk9BbUU0SysrMWFlWU1ITGpISzRUbE10?=
+ =?utf-8?B?OU5JTTNXYXV4N0NYQ0FOdnFGWGdHOTR0RFE5Y0tSOVlFSlBtQlF6U2NEUDRI?=
+ =?utf-8?B?Z1d5RXBudURoV05vQzFiWnJBVzc0Zld6V3VIdlh1NUZjVm1EMnQzcVU5TVRI?=
+ =?utf-8?B?RzcxdmhERHM4MWxST1hQYlBSUHdFbGVBSTdtVnMvcVFuVkRPU1hlZ3liOE05?=
+ =?utf-8?B?OUxxZm8vUkhpQlBMVzVFblBHeS9WaGZBSkVJTzRydUhRYVNML2FteHlTZUla?=
+ =?utf-8?B?eEkyeHRid3NGZ1ZnTEtKV29lQjJiTWViSStTQU13Y2FEeldlN1U1R3dSUFg4?=
+ =?utf-8?B?Sjl3ODNrbUlxVFVMa0dqK09FU1dNRXFpaG51dUJROXp6MUdJOS9OOUZwVllx?=
+ =?utf-8?B?Z2xEK0RXeVRCOHFpL1ErVTBGUnpMeDBDWCtoMkV0YkhLMExjcW9hY0dsZmE1?=
+ =?utf-8?B?bGh5WVh0SXB5dWR3NUpBVlR5dGt2S2lDeVJ4NElxaXFTZkpKTjdCcEJkVE1l?=
+ =?utf-8?B?UkdMTjZrTjRaMzduclJRS1MrM1l5WkV6ZXdYOTlaTEh2K0p2bUtjdXp2eXox?=
+ =?utf-8?B?OTVUUUJrdmM0TjBZWERQbkZOZWNqM3ZKRjZVd3g5RG5wY0d4TUcxVk10bDlQ?=
+ =?utf-8?B?NlZSbi94bDdPUDlOMFJPVHgwbFBVQWl1a1oyWGZiZzFyN052RTRNeEtQT0Vo?=
+ =?utf-8?B?cUh3TmdNNUtPV292K0tJaTFQa0lIRzltSFl2YXB3NlVmZ3I1V0x1MHZnaTNh?=
+ =?utf-8?B?bkZDOHZXa1lNZTFvZ3FPQUtQNks3SHRyTEh2eHJYYS93dklOV0JyMVVUUHFs?=
+ =?utf-8?B?T204cjRWdFZydmdqZEdLeVA5VEpFWXFOZ2V3Umx1dzJXTEJjSzFpWTJKUnZx?=
+ =?utf-8?B?VUdEWnY3UU5PT2NYKzAzaEZYTkdzSlpkZjR2VDhhQ0hQK1hSb1lUMzNsRk0y?=
+ =?utf-8?B?SmtKRE9qbHJyUWt2Y3hWMDlBdkF0S0ZXV0dzODZJbjV0VFVHMHVMWG5wdFlI?=
+ =?utf-8?B?c1hmRE83SU51cDBBa1g4SktjUHFMdm5VVEg5MTlJYUFkV01vNGVxOEpuVWlO?=
+ =?utf-8?B?Tk81T0VVQ1VVbzdnQ1hyeGhDWE1MWVRVcnJEWkZqTDFPb29ic21LRWpPSmxp?=
+ =?utf-8?B?Qmpta2F6ZUM2VnZMV1pKNGZ1aDNabklheTMxTG9SNFBjSFhETWNZTHZmTmxm?=
+ =?utf-8?B?UndKYnFBOVBDUElSNXFadGd6Y2xNdzN3MlROR2MwTEdpNjhpMDBKTGZ2R0JB?=
+ =?utf-8?B?ODBDcWh0MzIvcTAzR2RlbDMxT1ZNd2JoYUpxTCt6ZTNXZDNXUzk0dXNVYXdu?=
+ =?utf-8?B?a2ZvL281My9NTUR3VkdlMEI5eXlTQmgrWStVdTR6UDFxVVMyU1NzallyNFNx?=
+ =?utf-8?Q?LEHiF6wB3IUTvmEM=3D?=
+X-Exchange-RoutingPolicyChecked: Ng1CG9V9tkQ+1BF+HOYXIkWI5R+fmQcUC1r0fDNOgDWeL9FpKpFkxRD5/LpRyjWeRqP41TCS+pQuI4YR3HWI14+J7sSD6SGATzLuGDalkowQpPlT9k3r45gb7ApkVIOivfoZFemNFYvDXWXqH8sK92jUmazN2mwB11CrptNZeQnitt+OEmA6NqVqzwfk1we3Trxbfwz8xw7uXiVsOn30k8Ys4DZK7rcdUNmWzbzBY+YwZlow9tU81KHhnwk8adDdRFkUF8E36A7UzKTf2MFIxRYIcqnZV+mCwq9VFiz8O5SccLN9vcrmq1dwrMWQYgm2/FsznzD5VsPDjr3EQx4XHA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: c7b36d96-6b29-49b1-5583-08df650beeba
+X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 17:56:43.7539
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ONU7jSJExtPtyCeZiQwrIHNei8cVNdeuxBbWLyCDc4AyqG5u27qox7+ORJEl1YkKolyxC4O4ug+PlDYijMBS5A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR11MB5961
+X-OriginatorOrg: intel.com
 
-On Mon, Dec 28, 2026 at 3:33=E2=80=AFAM <netdev-bot+sashiko@kernel.org> wro=
-te:
->
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 2 =C2=B7 Medium: 2 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [High] The patch rejects encapsulated GSO skbs in skb_mpls_pop() and
->   mpls_forward() because "simultaneous tunnel and MPLS GSO is=E2=80=A6
-> - [High] The new skb->encapsulation && skb_is_gso(skb) check also matches
->   ordinary, non-tunnelled MPLS GSO skbs, so valid packets are dropped.
-> - [Medium] The patch claims to "keep transport offsets valid", but
->   skb_mpls_push(), skb_mpls_pop() and mpls_forward() set a stale=E2=80=A6
-> - [Medium] The patch moves a stale transport_header up to network_header
->   without ensuring that a TCP header is linear there.
->
-> --
->
-> net: mpls: keep transport offsets valid across label changes
->
-> This commit moves a transport_header that sits at or before the network
-> header along with network_header in skb_mpls_push(), skb_mpls_pop() and
-> mpls_forward(). It also refreshes mac_len in skb_mpls_pop() and rejects
-> encapsulated GSO skbs in skb_mpls_pop() and mpls_forward().
->
-> > diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> > index 5562950060c80..82f861f064cb2 100644
-> > --- a/net/core/skbuff.c
-> > +++ b/net/core/skbuff.c
->
-> [ ... ]
->
-> > @@ -7162,6 +7167,10 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 nex=
-t_proto, int mac_len,
-> >       if (unlikely(!eth_p_mpls(skb->protocol)))
-> >               return 0;
-> >
-> > +     /* Networking stack does not allow simultaneous Tunnel and MPLS G=
-SO. */
-> > +     if (unlikely(skb->encapsulation && skb_is_gso(skb)))
-> > +             return -EINVAL;
-> > +
->
-> [Severity: High]
-> Can this check in skb_mpls_pop() also match plain MPLS GSO skbs that were
-> never tunnelled, and drop valid packets?
->
-> The GSO unwind helper sets the encapsulation bit unconditionally:
->
-> include/net/gso.h:skb_gso_error_unwind() {
->         skb->protocol =3D protocol;
->         skb->encapsulation =3D 1;
->     ...
-> }
->
-> and mpls_gso_segment() calls it for a successful NULL return as well as f=
-or
-> errors:
->
-> net/mpls/mpls_gso.c:mpls_gso_segment() {
->     ...
->         segs =3D skb_mac_gso_segment(skb, mpls_features);
->         if (IS_ERR_OR_NULL(segs)) {
->                 skb_gso_error_unwind(skb, mpls_protocol, mpls_hlen, mac_o=
-ffset,
->                                      mac_len);
->     ...
-> }
->
-> tcp_gso_segment() returns NULL when it only has to validate an SKB_GSO_DO=
-DGY
-> skb that the device can otherwise handle. For a TCP GSO skb from tap or
-> virtio_net that gets a label pushed and is sent out a veth or netkit devi=
-ce,
-> the sequence looks like this:
->
-> validate_xmit_skb()
->   __skb_gso_segment()
->     mpls_gso_segment()
->       tcp_gso_segment() returns NULL
->       skb_gso_error_unwind() sets skb->encapsulation =3D 1
->   the original skb is transmitted, still MPLS and still GSO
->
-> peer device:
->   tcf_mpls_act()
->     skb_mpls_pop() returns -EINVAL
->   the action returns TC_ACT_SHOT
->
-> Before this patch, skb_mpls_pop() accepted these skbs. The OVS pop_mpls()
-> path reaches the same check, and mpls_forward() has the same condition.
->
-> Would it be better to test the tunnel gso_type bits here, or to have
-> skb_gso_error_unwind() restore the original encapsulation value?
->
-> >       err =3D skb_ensure_writable(skb, mac_len + MPLS_HLEN);
-> >       if (unlikely(err))
-> >               return err;
-> > @@ -7173,6 +7182,10 @@ int skb_mpls_pop(struct sk_buff *skb, __be16 nex=
-t_proto, int mac_len,
-> >       __skb_pull(skb, MPLS_HLEN);
-> >       skb_reset_mac_header(skb);
-> >       skb_set_network_header(skb, mac_len);
-> > +     if (skb_transport_header_was_set(skb) &&
-> > +         skb->transport_header <=3D skb->network_header)
-> > +             skb->transport_header =3D skb->network_header;
->
-> [Severity: Medium]
-> The subject says this keeps transport offsets valid, but is the result a
-> valid L4 offset?
->
-> After this assignment in skb_mpls_pop(), transport_header points at the n=
-ext
-> label or at the IP header. The same assignment in skb_mpls_push() and
-> mpls_forward() also leaves it on a label or an IP header.
->
-> This stops the unsigned underflow, but for a non-encapsulated GSO skb wit=
-h a
-> stale transport_header, the two consumers named in the commit message sti=
-ll
-> seem to compute wrong lengths.
->
-> In net/core/gso.c, skb_gso_network_seglen() now counts zero bytes of L3
-> header:
->
->         unsigned int hdr_len =3D skb_transport_header(skb) -
->                                skb_network_header(skb);
->
->         return hdr_len + skb_gso_transport_seglen(skb);
->
-> so when mpls_forward() calls mpls_pkt_too_big() on a GSO skb larger than =
-the
-> mtu, the segment size is underestimated by the length of the IP header.
->
-> In net/core/dev.c, qdisc_pkt_len_segs_init() only rejects a negative offs=
-et
-> for TCP GSO:
->
->         if ((int)hdr_len < 0 ||
->             !pskb_may_pull(skb, hdr_len + sizeof(struct tcphdr)))
->                 return SKB_DROP_REASON_SKB_BAD_GSO;
->
->         th =3D (const struct tcphdr *)(skb->data + hdr_len);
->         tlen =3D __tcp_hdrlen(th);
->
-> With transport_header on an IPv4 header, doff is taken from the first oct=
-et
-> of the source address. A 10.x source gives a length of 0 and a drop, whil=
-e a
-> 192.x source gives a 48 byte TCP header. skb_gso_transport_seglen() reads
-> doff from the same place through tcp_hdrlen().
->
-> Should the real L4 offset be recovered for these skbs, or could the commi=
-t
-> message at least describe this limitation?
->
-> > +     skb_reset_mac_len(skb);
-> >
-> >       if (ethernet && mac_len >=3D ETH_HLEN) {
-> >               struct ethhdr *hdr;
-> > diff --git a/net/mpls/af_mpls.c b/net/mpls/af_mpls.c
-> > index e2e5da8d757b8..7ea37016a3e11 100644
-> > --- a/net/mpls/af_mpls.c
-> > +++ b/net/mpls/af_mpls.c
-> > @@ -400,6 +400,9 @@ static int mpls_forward(struct sk_buff *skb, struct=
- net_device *dev,
-> >       if (skb->pkt_type !=3D PACKET_HOST)
-> >               goto err;
-> >
-> > +     if (unlikely(skb->encapsulation && skb_is_gso(skb)))
-> > +             goto err;
-> > +
->
-> [Severity: High]
-> Does mpls_xmit() in net/mpls/mpls_iptunnel.c need handling for encapsulat=
-ed
-> GSO skbs as well?
->
-> It is the lwtunnel MPLS push path. It has no check for
-> skb->encapsulation && skb_is_gso(skb), and it overwrites the inner metada=
-ta
-> that the tunnel set up:
->
-> net/mpls/mpls_iptunnel.c:mpls_xmit() {
->     ...
->         skb_set_inner_protocol(skb, skb->protocol);
->         skb_reset_inner_network_header(skb);
->
->         skb_push(skb, new_header_size);
->     ...
-> }
->
-> If the route to a VXLAN remote uses encap mpls, a TCP GSO skb gets there
-> through:
->
-> iptunnel_handle_offloads() sets skb->encapsulation =3D 1
-> ip_finish_output2()
->   lwtunnel_xmit()
->     mpls_xmit()
->
-> When the output device's mpls_features lack UDP tunnel GSO, as on veth,
-> netkit or mlx5, software segmentation then runs:
->
-> mpls_gso_segment()
->   inet_gso_segment()
->     skb_udp_tunnel_segment()
->       __skb_udp_tunnel_segment()
->
-> That last function pulls to the inner mac header and does:
->
->         skb->mac_len =3D skb_inner_network_offset(skb);
->
-> inner_network_header now refers to the outer IP header, so for VXLAN over
-> IPv4 the offset is -36, which is stored in the u16 mac_len as 65500.
-> skb_mac_gso_segment() then uses that as its pull depth, segmentation retu=
-rns
-> -EINVAL for skbs shorter than that, and validate_xmit_skb() drops the pac=
-ket.
->
-> mpls_xmit() isn't touched by this patch, but commit 48d2ab609b6b from the
-> Fixes: tags is the one that added these assignments there. The commit mes=
-sage
-> doesn't mention this path.
->
-> The segmentation failure was only confirmed for UDP tunnels. ipip skbs, f=
-or
-> example from ipip_tunnel_xmit(), don't use the overwritten fields in the =
-same
-> way and may still segment correctly, so a plain rejection in mpls_xmit()
-> could regress them.
->
-> Would segmenting before the label push be an option here?
->
-> >       if ((skb =3D skb_share_check(skb, GFP_ATOMIC)) =3D=3D NULL)
-> >               goto err;
-> >
-> > @@ -425,6 +428,9 @@ static int mpls_forward(struct sk_buff *skb, struct=
- net_device *dev,
-> >       /* Pop the label */
-> >       skb_pull(skb, sizeof(*hdr));
-> >       skb_reset_network_header(skb);
-> > +     if (skb_transport_header_was_set(skb) &&
-> > +         skb->transport_header <=3D skb->network_header)
-> > +             skb->transport_header =3D skb->network_header;
->
-> [Severity: Medium]
-> Can moving transport_header forward here in mpls_forward() cause a read p=
-ast
-> the linear data?
->
-> Only the 4 byte label has been pulled at this point. For a non-encapsulat=
-ed
-> TCP GSO skb with skb->len > mtu, the MTU check that follows reads doff at
-> transport_header + 12 without a length check:
->
-> mpls_pkt_too_big()
->   skb_gso_validate_network_len()
->     skb_gso_network_seglen()
->       skb_gso_transport_seglen()
->         thlen =3D tcp_hdrlen(skb);
->
-> As an example, take a tap user sending an MPLS frame larger than a page w=
-ith
-> a virtio_net_hdr using gso_type TCPV4, NEEDS_CSUM, hdr_len 40 and
-> csum_start 20. That guarantees 40 linear bytes, and the label stack start=
-s at
-> offset 14.
->
-> If act_mpls pops three labels and mpls_forward() pops a fourth,
-> network_header is at offset 30. skb_mpls_pop() only ensures
-> mac_len + MPLS_HLEN bytes for each pop, so nothing extends the linear are=
-a
-> along the way.
->
-> Before the patch, transport_header stayed at offset 20 and doff was read =
-at
-> offset 32, inside the linear area. With the patch, transport_header becom=
-es 30
-> and doff is read at offset 42, in uninitialized skb head memory. The valu=
-e
-> then feeds the MTU decision.
->
-> Should this path make sure the TCP header is linear, for example with
-> pskb_may_pull(), before mpls_pkt_too_big() is called?
->
-> >
-> >       skb_orphan(skb);
-> >
->
-> [ ... ]
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261223191903.2113888-3-bestswngs%40gmail.com
+On 21/12/2026 23:11, Sam Agazaryan wrote:
+> When DAA re-adds a device that is already on the bus, as on a Hot-Join
+> after a target reset, __i3c_master_add_i3c_dev_locked() frees the old
+> descriptor's IBI resources with the bus maintenance lock held.
+Hi Sam
 
-I will send v3 to address them.
+Thanks for working on this. Rather than making the teardown safe, could
+we avoid it altogether by keeping olddev?
 
-pw-bot: cr
+The idea is to keep olddev and free newdev instead. SETNEWDA moves the
+device back to its old address as it does now, and then newdev is
+detached and freed. olddev's i3c_device, IBI info, workqueue, pool and
+controller state are never touched. If SETNEWDA fails, olddev is
+reattached at the DAA-assigned address instead.
+
+This just a suggestion. It looks simpler, except for the
+SETNEWDA-failure error path.
+
+AI made a list of the trade-offs:
+
+Pros:
+
+1. It removes the cause rather than the symptoms. Nothing is freed or
+   re-requested inside DAA: no ->free_ibi(), no destroy_workqueue(),
+   no kfree(dev->ibi). So neither the pool use-after-free nor the
+   destroy_workqueue() deadlock can happen on this path, and queued IBIs
+   are delivered as they are today, rather than cancelled.
+
+2. It gets rid of a whole class of dangling pointers. Replacing olddev
+   means every reference to it has to be found and cleared first. Today
+   that is HCI ibi_devs[], dw devs[].ibi_dev, cdns/svc/adi ibi.slots[],
+   svc descs[] and tbq_slot, the HCI PIO in-progress slot, slot->dev in
+   every pool slot (rewritten per IBI by HCI DMA too), and the hub's
+   parent_desc. Missing any one is a use-after-free, which is what
+   happened here. Keeping olddev leaves them all valid.
+
+3. There is no i3cdev->desc swap, so nothing (a running IBI handler, a
+   sysfs reader) can see the descriptor change underneath it.
+
+4. The core change is small, and the only controller changes needed are
+   for the SETNEWDA error path (see con 1). In
+   __i3c_master_add_i3c_dev_locked(), the IBI save/free/re-request/
+   re-enable block, the i3cdev->desc swap and its error-path cleanup
+   all go away, replaced by a small helper that sends SETNEWDA, detaches
+   newdev and sends ENEC again if IBIs were enabled (needed because, for
+   example, HCI auto-DISECs a Target whose IBI it rejects while it is at
+   the DAA-assigned address). Overall it removes more code than it adds.
+   There is no new controller API, and no change to how slots are
+   recycled or to the ->recycle_ibi_slot() contract, and no new IBI
+   state that every IBI op has to check.
+
+5. Address slot accounting gets simpler. At the moment, detaching olddev
+   also frees its static address and init_dyn_addr slots, even though
+   the new descriptor still uses the same boardinfo.
+
+6. With a stable descriptor, we could later tell drivers that their
+   device was reset (the FIXME in the existing code), or have
+   controllers report PID/BCR/DCR during DAA (the TODO in
+   mipi-i3c-hci cmd_v1.c) and skip the temporary descriptor.
+
+Cons and risks:
+
+1. If SETNEWDA fails, the device stays at the DAA-assigned address.
+   Today that needs no reattach: newdev is already attached there and
+   its IBIs are set up afresh. Keeping olddev means it has to be
+   reattached at the new address while its IBIs are live, which most
+   controllers do not expect:
+     - HCI, svc and adi look OK.
+     - dw reattach rewrites the DAT entry with SIR_REJECT, may move
+       data->index without moving devs[].ibi_dev, and sir_rej_mask is
+       still keyed on the old address, so IBIs would stop working.
+     - cdns reattach only updates DEV_ID_RR0, so SIR_MAP keeps the old
+       address and IBIs are NACKed.
+     - The hub refuses: i3c_hub_reattach_i3c_dev() does
+       WARN_ON_ONCE(data->parent_desc.ibi) and returns -EBUSY. However,
+       AI found this is not reachable today: hub DAA runs on the parent
+       bus, so a rejoining downstream device is added there and its
+       olddev on the hub bus is never matched. If that changes, the
+       check could be relaxed to allow updating just
+       parent_desc.info.dyn_addr.
+   If the core disables IBIs at controller level before the reattach
+   and re-enables them afterwards, cdns is covered, and so is dw apart
+   from moving devs[].ibi_dev along with data->index. The spec requires
+   SETNEWDA for any Target that supports ENTDAA, so this path should be
+   rare.
+
+2. olddev keeps the device information read when it was first added. A
+   device whose BCR or DCR changes is treated as broken: the original
+   values are kept, with a warning, and the device and its driver have
+   to live with that. That also keeps the controller's IBI setup, which
+   is derived from BCR, consistent with what is stored. The other
+   fields (MRL, MWL, max IBI payload length and so on) should not change
+   either, since nothing in the kernel sends SETMRL or SETMWL.
+
+3. Whatever controller state olddev had is carried over, instead of
+   starting again from scratch.
+
+4. Some things are no better than today, though no worse either:
+     - Device-side state lost in the reset is not restored: event
+       enables (which default to on), SETMRL, and anything the driver
+       configured.
+     - Drivers are not told about the reset.
+     - Values drivers cache go stale if the address does change.
+       mctp-i3c caches the address and uses it to compute PEC.
+     - A second device with the same PID would get SETNEWDA to an
+       address that may still be in use. The current code does the same.
+
+Regards
+Adrian
