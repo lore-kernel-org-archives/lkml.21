@@ -1,77 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798463963;
-	b=RFW/xnFNoVIidyzAZ5YmFO1mnRfWsAdIb3CVcyVqsS4pXhQ8Ne7gsVoyWFw4Xrwb+7tb
-	 guryl9NAnj7YT8QROgkQxUlwToDmiGV6rOSZ8nSX+0s+CZZUD0SLSL0I3SwitsBIWEr+M
-	 wlbAckwDCE2bzThNYzWY6uFqkA52WzSkVdEgU3ptAlasMGb7iige7HGQnLcSx4SklPIfY
-	 GZ/TfOybbb6xZn66Ux9nlTQCassB4YZDksAiDNtYr1lpeL+8ChSiMh1OYi5Hd2LXkbBzv
-	 6Rx33K7abScwVk4BSG8glXiLlZWIBL6yj3nRyErCpJgF9MzeS2BvC6pGJEaTkoehCVw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463963;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=ThEXeWgI6MnFX5r1kYItZ0y+skLRtuexzEyNj0jSIh4=;
-	b=Og0pCSYMaCsLiJ3e3O+OVPeJaFPvpZRjRVEh+0pYkpB8xE/0XyId7cvLv3Kg2Dto7qnX
-	 V/LjCRrf8X1fMUeDGqenqSgiE8qkSnrCckPu5Xbejn5IaBKhdsE1hRISCkKRK3Vnu/Mgr
-	 VRPlxu3XPr0xOcWM6LaKxjG48WDqwL8qBYjk/OzxwVu32Neuh3AfzLNOz1mmJgIp2Aio7
-	 +GXiupFnXqW30ZgNUTANAixSwmYuYqVPpdIiqOZ6fL1mdDJZvs3GQYYTjxkRV8iJ0ntyc
-	 y3z/IxzWct+5g2Kh98hfje4ZRQ4TXvJb62iiZ5VK7qpakJC+MHhuJ8iywhhfqLoTh/A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=adinetech.com;
-	spf=pass smtp.mailfrom=adinetech.com;
-	dkim=pass header.d=adinetech.com header.i=@adinetech.com header.a=rsa-sha256 header.s=zmail header.b=iTrZYIak;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
-Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798463991;
+	b=B2svtUy38odjlc9QteK212L4DI8anEfKRhu/PnJJsGq3LwfySTnOpCLcCcQ1nomF5NTX
+	 gGKwjWwChLZoFbbc1oZ+oj6wy0/a54DNzPzeDmdSqoTcEDNSLflzoMhBkNErLIhYL3F0l
+	 YW7qlaH1HwwGMKTU31va+GN1vqY+NKSC6lR0zt6hq4ZIMIeUC4ilLFPvlIzXtAwoz0mwT
+	 XmPMk+GBiBk64IBUFvSPa2K2GzdDkavi8dWARjanOeby8hfuhHRz1BxOJV56+DO7gaQkz
+	 HcEHTeaYlkdOnLAwNXVJaHEujJMSCrUZAZZ2aD/HlmdwHNotV0L/Y1NddSCfLtitX+Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463991;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=mMbUzIHrZnBV1RC1K1pZGPNXyB4UD2oEEiMR50DCUeE=;
+	b=JftXKcGZtwnQgJnaJDRr/oLs4gMmeRTlreCYtcL2dnC0VqkS+HooDGVYMMDhcqc1EwEg
+	 5I5Tv1L+1RkvdZT1NO385Xw8MnHaiO984zi8HUhpBcrmpiyZFm1EE1AVq+BqR4SgkB09K
+	 lq3dZaVPE+eiDa+lDqGB1Mzu4ZwzrOh0pAQkeTH433obVGwkidUzRlwPt7xxWWDzqitaK
+	 EnITwIfx9orFtc4JtwdC2IJeDzg6DlL9ZPOsfapDajTyQw0fdDn4bbb5mBEidSk8n0ZQf
+	 wnIPYS4/mI6fJb4qbygVtwzHIGJ+oTsrpJ3XDQXl1FklKZZI3ZMW4nSatzIJxtc75rQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=eHeXnIv+;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E39606A31F;
-	Mon, 28 Dec 2026 13:19:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E39606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=adinetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=adinetech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D80606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:19:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D80606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=adinetech.com header.i=@adinetech.com header.a=rsa-sha256 header.s=zmail header.b=iTrZYIak
-ARC-Seal: i=1; a=rsa-sha256; t=1798463911; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=VdXeWNp1CiWM7uMcUHK47Pj4wF3Ulcj6feoDKIKqNlQc4W+fL6SwNi0CZ5K2lbLU0P4t6Y2f1ydwm37OctdmA3gKo/Qle29b6pwM+juU1MQUrR6rLLkHt4iFAFJ2IaknfqDIEh75kZTr9U+5RQIn0fAmcisJscPzSnLXy+NWKXE=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1798463911; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=ThEXeWgI6MnFX5r1kYItZ0y+skLRtuexzEyNj0jSIh4=; 
-	b=W4wfoJTBDnH8clyiqtBfBWZ5Rii9MLz3YYRsJY3x+xXnzFfauspVLijFMJkawSogd0K6w+Al93bI3bjBFW766HIyZconYzVTqki3r9YfM2kWPPvsgy9afioiJc2DFVPonEoOv9S6+E25v9wglxSxBwRMFlR4LQoUpmV654D6wWk=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=adinetech.com;
-	spf=pass  smtp.mailfrom=hello@adinetech.com;
-	dmarc=pass header.from=<hello@adinetech.com>
-DKIM-Signature: a=rsa-sha256; b=iTrZYIakxngeo5IQb4NHUMPii0xF5RClyI1UQZcQzQ3NTDmr/hmHBYVwugftqF31VcyG419055Amy40dKuTgNNyR4Vg8yQvsaNLROJJsMikvVq7TG7wa9SyBCPSfUxXgbOpXYdNVZIYApkE9yTQhvb0l+apkH1a2AacxpRCN/y4=; c=relaxed/relaxed; s=zmail; d=adinetech.com; v=1; bh=ThEXeWgI6MnFX5r1kYItZ0y+skLRtuexzEyNj0jSIh4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1798463909122326.5977637526739;
-	Mon, 28 Dec 2026 18:48:29 +0530 (IST)
-From: Adine Vikash <hello@adinetech.com>
-To: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Lee Jones <lee@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Dhruvin Rajpura <drajpura@qti.qualcomm.com>,
-	Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
-	Burke Cates <burke.cates@gmail.com>,
-	Christian Cortner <ccortner@gmail.com>,
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v9 7/7] mfd: qcom-pm8008: Tolerate missing interrupt
-Date: Mon, 28 Dec 2026 18:48:25 +0530
-Message-ID: <20261228131825.26162-1-hello@adinetech.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261218-pm8010_i2c_support-v9-7-d2559081e265@oss.qualcomm.com>
-References: <20261218-pm8010_i2c_support-v9-7-d2559081e265@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=eHeXnIv+
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261228131947euoutp0173db22e30eda998897a32afe8450aaa6~1bXfeccis0868808688euoutp01c
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:19:47 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261228131947euoutp0173db22e30eda998897a32afe8450aaa6~1bXfeccis0868808688euoutp01c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798463987;
+	bh=mMbUzIHrZnBV1RC1K1pZGPNXyB4UD2oEEiMR50DCUeE=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=eHeXnIv+/1bWDjWuDePdNEDReTriu23PLi2AzHlU/6PLYKloWyiec73eYySJTvoq9
+	 i8Fq7Hsxm5KToOeXuQ21X6shTehQH2ZlY23jUsjqQ9qWW8aDBQI2K8bSbK4C7lpJNT
+	 hZDFraA0NSZuOndCdzgOpASBKax1ulUZcY1YyJZM=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261228131947eucas1p2b2b45a070649ebb1d52b2869925ffa7d~1bXe5mnxB0771307713eucas1p2m;
+	Mon, 28 Dec 2026 13:19:47 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261228131946eusmtip13d71d92f93247da687d355d20d5d7d83~1bXeY_jIz0933809338eusmtip1C;
+	Mon, 28 Dec 2026 13:19:46 +0000 (GMT)
+Message-ID: <b6f08304-95ad-4e96-8953-ac280223e812@samsung.com>
+Date: Mon, 28 Dec 2026 14:19:46 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,32 +64,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] phy: starfive: jh7110-inno-hdmi: Fractional pixel
+ clock fixes
+To: "Michiel W. Beijen" <mb@x14.nl>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+	<neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, Heiko
+	Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, Hal Feng
+	<hal.feng@starfivetech.com>, Owen O'Hehir <oo.hehir@gmail.com>,
+	linux-phy@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <20261228070406.3306097-1-mb@x14.nl>
+Content-Transfer-Encoding: 7bit
+X-CMS-MailID: 20261228131947eucas1p2b2b45a070649ebb1d52b2869925ffa7d
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261228070420eucas1p28e29007d89e84a820721b486fcea25ac
+X-EPHeader: CA
+X-CMS-RootMailID: 20261228070420eucas1p28e29007d89e84a820721b486fcea25ac
+References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
+	<CGME20261228070420eucas1p28e29007d89e84a820721b486fcea25ac@eucas1p2.samsung.com>
+	<20261228070406.3306097-1-mb@x14.nl>
 
-On Fri, Dec 18, 2026 at 05:14:06PM +0530, Kamal Wadhwa wrote:
-> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
->
-> PM8010 is often wired up with the interrupt pin tied to ground. Only
-> register the IRQ infrastructure if we have a parent irq.
->
-> When there is no parent IRQ, also skip adding the qpnp-temp-alarm MFD
-> cell and its IRQ resource, since that cell depends on the IRQ domain
-> created by pm8008_irq_config().
 
-Just adding a data point from PM8008 hardware as well: the Realme 8 Pro
-(RMX3081 / SM7125) wires a PM8008 solely for its camera sensor LDOs with
-no interrupt line connected, and hits the exact same probe failure
-without this change.
 
-I have been running an equivalent regulator-only no-IRQ fallback on
-6.14.7 on RMX3081 (registering only the pm8008-regulator cell when no
-IRQ is present), and this patch handles the TYPE_PM8008 path cleanly as
-well via pm8008_no_irq_cells and regmap_irq_get_domain(NULL) returning
-NULL.
+On 12/28/26 08:04, Michiel W. Beijen wrote:
+> Hi Michal,
+> 
+> I own a VisionFive 2 Lite board, tested your PHY v8 patch set and ran
+> into two things, here are patches:
+> 
+> The first is a bug in the series. A pixel clock that runs the pre-PLL in
+> fractional mode makes my monitor drop the link every five seconds or so.
+> That includes 1920x1080@59.94 which you included. Integer rates such as
+> 148.5 and 241.5 MHz are fine. The StarFive vendor driver always sets bit
+> 7 of register 0x1a2, setting this fixes it for me. Unfortunately I don't
+> know what that bit really does, since bit 6 already keeps spread
+> spectrum disabled. Do you or Hal have documentation for it?
 
-(Minor note for completeness: on TYPE_PM8008, pm8008_no_irq_cells also
-omits pm8008-gpio in addition to qpnp-temp-alarm, which matches skipping
-the IRQ domain.)
+I can confirm v8 leaves bit 7 of 0x1a2 clear: reading the register back
+at 1080p59.94 gives 0x40. My capture device doesn't drop the link either
+way, which is probably why I never saw it. I'll fold your fix into v9 of
+the PHY driver with:
 
-Reviewed-by: Adine Vikash <hello@adinetech.com>
+    Co-developed-by: Michiel W. Beijen <mb@x14.nl>
+    Signed-off-by: Michiel W. Beijen <mb@x14.nl>
+
+if that's OK with you.
+
+
+
+> 
+> The second lets the PHY compute the pre-PLL settings for rates that
+> aren't in the table, from 87.5 to 297 MHz. That brings back
+> 3440x1440@50 at 266.58 MHz, the resolution I need for my display, which
+> the monolithic driver could do.
+
+I'd rather not go this way. The table only lists rates that are known to
+work, and computing settings for everything in that range would let
+through modes that nobody has verified on this PHY. If you need
+3440x1440@50, please send a patch that adds a 266.58 MHz entry to the
+table, tested on your monitor, once the PHY driver is merged.
+
+I'll send v9 in early January. A Tested-by on your monitor would be very
+welcome then.
+
+> 
+> Feel free to squash either of them into your next version, whatever is
+> easiest for you.
+> 
+> I wrote these with Claude Code support. It compared your PHY
+> code with the vendor driver, proposed both changes and wrote the
+> commit messages, and I tested every step on the board: first the
+> fallback, which failed to lock with the dividers of the fractional
+> table entries (24x VCO), then the 8x/16x dividers, then the flicker
+> fix after narrowing it down to fractional mode with the modes above.
+> 
+> Thanks!
+> Michiel
+> 
+> Michiel W. Beijen (2):
+>   phy: starfive: jh7110-inno-hdmi: Fix fractional pixel clocks
+>   phy: starfive: jh7110-inno-hdmi: Compute rates missing from the table
+> 
+>  drivers/phy/starfive/phy-jh7110-inno-hdmi.c | 105 +++++++++++++++++---
+>  1 file changed, 91 insertions(+), 14 deletions(-)
+> 
+
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
