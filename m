@@ -1,86 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457624;
-	b=jY9Oo3YeiQWq+mB+5ZuZ0RoFS9m/3rqK7CbR66APiVuLJIy/YHi2t8aOto6naPi03OR9
-	 pH1ZUsCjjS80Keg3cv9ogxzoIA5jV94xgPqSMicX60yMymFvE+qRR/Vq+l4hZxw6mGIUU
-	 WgtsdbNwoWlqPvmW2wSf/ZPrdmgdg6zMzLTg8/4h6UbjIKcN0iWa9AsDhAqdRLEvxgQ0Z
-	 VytUygZD3rnHhM058pox5yCbpWrNn7gA7bgAQfvv6iL11HpYcmvJJcBfpbipM/BeMQSCf
-	 AsxlXDJYoAJWxwDwSCLQN9dtmhG2mWEL1trB9rc/7E7Bd5du/Spw6EWMcEnU9nJhVmw==
+	t=1798457763;
+	b=CE/QENzVH0bW80eMX9xFONpKzBLOm/i+e4P37mbEafFpLF2lfg+gYyu7Qf0nq0Z1GVYI
+	 KzweNxjyEMeTIkp+s+BGcSI1R/deL2Xu9hiXXD00OQhM7vdBM+EjkhCkTP+KWJNmkycE9
+	 kFIcdf/zc5SvY0X6PBQgkFHCYE7ThWP1e+MIQ2v77sHnaBjLhAV0LexnvVcnCb7bpeRrT
+	 n4I91YvhTAwyGx4qr29lo6lpdsEwAEuB5jA5JvkI/baguVFykMI1WBwKr1HWz4e1T1D7Q
+	 2sO+8w4WSml+z0v7JdcMLfRewdeEH0/6W1/Tznxu5VmD/V4fbmTGQUGdHCrReAUjYUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457624;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
-	b=Ff929Kir/LVy/MnrvFyCvSEBdZTn+xfMLPJu6294j0bwwsM7W/W3oHATZF8MhX7F5iiZ
-	 G1y/9OGh4H1ZuNbHPHPuCSQLg2pyCcYkq831cxQZU+2ecfeNtr90BU1JcKTJzjUpiPsfn
-	 K6xcmgVNlz0U1x2GbP6yM+DzjDA4D/MIDgZPKKRdAXCei0+tI568NyPRQL5Eiam9/G4Yh
-	 A3UXyo0TXda2UnSrZjqOAYyyB3wRIKTi84G8Q6J+/p6ZL9eTxUCLdNW9Uxh7dWFjJtDFY
-	 E7zGbNnCvvXh0h1GCVT+DPXF/FD0Rd4RL0wk60xjHI7R0ZlFR1EEs5s7DqFvi6tXt7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457763;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=OCY1M9ArWSnWuuMCMnO2Gpi71ubbIDE+J7X7Rtx6kZM=;
+	b=0P1VfeVVFw8wKK12/yOAoq/8SNHExTDLyGDtm8g9jnDWSsgw2duNXb3o49iOnn15Y2aA
+	 4aybj2WH/CE2LM58QlvRkIwvvDl/jBsuljJmYp6IorWDWU4ZUoXwzDJrCDzItgB20/xMl
+	 ATlSkUxESL7IL61YTMahGPcv+Ei210rOLk2Wp+EaEC5GLkv85PbL3EC/P4+b5XCmQ0dZt
+	 Ka8DDdvyC9tpApW5eTaaY8dzGRBN8caw21OUCTCXlJqadMhj84RNMo6rs7LspgboT8hWK
+	 LdPTVrD7SIQ6twqkqhb+9jUS9ochu3wshMK46XSkP3BDwgUIFg9LBUE+ItvnoLfr09A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YmKqUd//";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WE1cMvcH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7839606A690;
-	Mon, 28 Dec 2026 11:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 707C0606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:36:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YmKqUd//
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30E3B1F000D9;
-	Mon, 28 Dec 2026 11:33:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WE1cMvcH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CFC11F000DE
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:36:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798457624;
-	bh=ZrAI0VWxOMsYF+s3H1L5YvQpO0kHvzzuQlICb0T1muw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=YmKqUd//uwkao9ZEeqN0F3rGfACqOKJ8ZBqv9bpRuF91bAOSn9uKVi1P84AceJAHi
-	 XkNKiwnr3fhN9X3jRGZridLP/HrOc6qQv5EO2aPpptPluD6vpwYlHLPOvYhhrhNV/V
-	 s8GoCZl1ErWADQ/qzC27UVgjj0i6hfCpwzJVVsHyysmqx9t2diCDinZYj8G4i4xonr
-	 6dZqf1ZE5i7j4TtPrdLzWGxHdnrsHmHY/7ukob3/DFRPoEwdNPKE0nLY9CGpwSJSkD
-	 FPNU6xnKhDlYCwGiqkf3Brz+cbBFAPXIMBH3N3FTc8LaxwStq3Ut5LLQlhpd/4N/NM
-	 WozsHekiLXq4w==
-Date: Mon, 28 Dec 2026 11:33:20 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC 05/48] driver core: platform: Add
- platform_get_match_data()
-Message-ID: <20261228113320.30109780@jic23-hlaptop>
-In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
-References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
-	<20261227-b4-spmi-pmic-flat-v1-5-b3488aad9392@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798457763;
+	bh=OCY1M9ArWSnWuuMCMnO2Gpi71ubbIDE+J7X7Rtx6kZM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=WE1cMvcH+Mry37HWynZaRVVgkiuQA9N/9f9gp3h8/0XuBB+ZLpUx+Ktnc0ZHOl9FL
+	 Y4SKo4Z4hNzVMN5ApTfGdsAbGXQkXXpkz9qJnK8kT1cBAHZK0pn3qUKWRB1fUnA4eo
+	 Q54OcH6FH0llN1UEni9L+BufymC+qkbXLahcxV6MOBTaZczWTF/PQMhRXg5pf/0L//
+	 V8LX80nu7fnfPtZYLzx2HnCFZYTiqmMQtwjjfkxAg+D0S64cv4+j3aVBpbmZ1t09D7
+	 +Tt2YSvDLoIb4Hqieqeq5/+wClwhF9aNoN1YLQtTEciLnbvMllUeJVobsEXAIJP+S7
+	 qQStp58gv8+Bw==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c526cd606f0so669741766b.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:36:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGltk5HRXwYuBcMKm4PctEhrXMhHlbY/bEgseyd6JtxgR2zWvrXBKfGmqiaQlerUWZ3HBSqVG6k68jP0bE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5So0yIKmn0YUUdjKmd19oJAiumJOoX5z/87VE7EM/AfHcqDNF
+	IHFgUOuXjOo3J3Rqs7GU1RQsoiHhCLCrTft+ThY7ar/4HQUkgKbClBG1BoBaqj+MlMQ9uRhXoMm
+	AdXhhva8AwSAJT9BEyF112U9DbZ+ooUI=
+X-Received: by 2002:a17:907:8690:b0:c52:4f39:534d with SMTP id
+ a640c23a62f3a-c59ea807cddmr1207972666b.21.1798457761644; Mon, 28 Dec 2026
+ 03:36:01 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,90 +59,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261227102438.177048-1-congnt264@gmail.com> <20261227102438.177048-2-congnt264@gmail.com>
+In-Reply-To: <20261227102438.177048-2-congnt264@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Mon, 28 Dec 2026 20:35:48 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9YbNwP33_-_7FQE5Zg9BQh40UdZY7ycZ_CBn_4LG5NDg@mail.gmail.com>
+X-Gm-Features: Aa3M54pyYdk_mehPeW4LZDE8RZsIvsJ1nuByYmrs-xPqG1FUlK3PWYA5n8iCio0
+Message-ID: <CAKYAXd9YbNwP33_-_7FQE5Zg9BQh40UdZY7ycZ_CBn_4LG5NDg@mail.gmail.com>
+Subject: Re: [PATCH 2/3] ksmbd: unregister genl family before canceling ipc_timer_work
+To: Cong Nguyen <congnt264@gmail.com>
+Cc: Steve French <smfrench@gmail.com>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
+	Tom Talpey <tom@talpey.com>, linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, 27 Dec 2026 05:55:09 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
-
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> 
-> A platform device can be matched either by the firmware node or by the
-> platform device ID table. device_get_match_data() handles only the former
-> case, so the drivers which support both have to look at the ID table entry
-> on their own.
-> 
-> Add a helper which checks both, similar to i2c_get_match_data() and
-> spi_get_device_match_data().
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Good.  I've asked a few folk to do this as part of various driver submissions
-over the years, but it never quite happened and I never got to it myself.
-
-There are some sashiko comments on possible use after free, but I think
-they apply to paths that don't matter for the ways this will typically
-be used.  Maybe it could be hardened though so take a look and
-make your own choice.
-
-For me this is good enough!
-
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-
-
-> ---
->  drivers/base/platform.c         | 26 ++++++++++++++++++++++++++
->  include/linux/platform_device.h |  2 ++
->  2 files changed, 28 insertions(+)
-> 
-> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-> index 7e3d874c9208..766c77d661f0 100644
-> --- a/drivers/base/platform.c
-> +++ b/drivers/base/platform.c
-> @@ -1232,6 +1232,32 @@ platform_match_id(const struct platform_device_id *id, struct platform_device *p
->  	return NULL;
->  }
->  
-> +/**
-> + * platform_get_match_data - get match data of a platform device
-> + * @pdev: platform device
-> + *
-> + * Get the data from the firmware match table of the driver and, if there is
-> + * none, from its platform device ID table.
-> + *
-> + * Return: match data or NULL if there is none.
-> + */
-> +const void *platform_get_match_data(const struct platform_device *pdev)
-> +{
-> +	const struct platform_device_id *id;
-> +	const void *data;
-> +
-> +	data = device_get_match_data(&pdev->dev);
-> +	if (data)
-> +		return data;
-> +
-> +	id = platform_get_device_id(pdev);
-> +	if (!id)
-> +		return NULL;
-> +
-> +	return (const void *)id->driver_data;
-> +}
-> +EXPORT_SYMBOL_GPL(platform_get_match_data);
-> +
->  #ifdef CONFIG_PM_SLEEP
->  
->  static int platform_legacy_suspend(struct device *dev, pm_message_t mesg)
-> diff --git a/include/linux/platform_device.h b/include/linux/platform_device.h
-> index 3bd0f1f0d870..60ffe95fe794 100644
-> --- a/include/linux/platform_device.h
-> +++ b/include/linux/platform_device.h
-> @@ -43,6 +43,8 @@ struct platform_device {
->  
->  #define platform_get_device_id(pdev)	((pdev)->id_entry)
->  
-> +const void *platform_get_match_data(const struct platform_device *pdev);
-> +
->  #define dev_is_platform(dev) ((dev)->bus == &platform_bus_type)
->  #define to_platform_device(x) container_of((x), struct platform_device, dev)
->  
-> 
-
+On Sun, Dec 27, 2026 at 7:24=E2=80=AFPM Cong Nguyen <congnt264@gmail.com> w=
+rote:
+>
+> ksmbd_ipc_release() cancels ipc_timer_work before calling
+> genl_unregister_family(). Because handle_startup_event() schedules
+> ipc_timer_work via ipc_server_config_on_startup(), a concurrent
+> KSMBD_EVENT_STARTING_UP request that has already passed
+> ksmbd_server_configurable() during ksmbd_server_shutdown(), or arrives
+> during ksmbd_server_init() error unwind while server_conf.state is still
+> SERVER_STATE_STARTING_UP, can re-arm ipc_timer_work after cancellation.
+> ipc_timer_heartbeat() can then run after module unload.
+>
+> Unregister ksmbd_genl_family first so no netlink callbacks can run or
+> re-arm ipc_timer_work before cancel_delayed_work_sync() completes.
+>
+> Fixes: 0626e6641f6b ("cifsd: add server handler for central processing an=
+d tranport layers")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+This issue has already been fixed by commit 30cd94afaeff in #ksmbd-for-next=
+.
+Thanks.
