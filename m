@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475416;
-	b=c39ErHWbF3WzzHM1zYc+4I4TjBrceA5Mslrs3m9HNTnBi5zV2cFmnPmGiEzKR09Jbv/5
-	 iiedNjBpHbldcvSNAVs5GKM/XBBmzA1TJhGI2l26pISIo5OVOzytEFSLesB0Qk3uukZs8
-	 ozAQkbMffIpDKkoolKsQGIkw7to8ppnD5WoOqvnWp/QegidVaesD71uxRip8V0q9WawRr
-	 kNHTzwvf3Z4g1HYaDdriVAk9ZZZY5GrfrbwelLIGg/8EyAImhKClRbaIAJPKionns1rvE
-	 lCffpPTiAtjemv7qISF1zsqgbghLzlSa6YzCmB2PN4xDsSNFeZJy1oCaTt4BsoaY9lg==
+	t=1798475446;
+	b=MRB/h4/Z5m02Z78fVHr7JHst8NJp2sXIQy7hfa24m0IBsYcKvZyvm4gBsJMaTlAw781f
+	 kE4+PNVfKhT2hzg54blBimMcH+DvBtuGooyVqKiP0+9P3kzmJ3Nz5WZrCffOVE6p7Vi9O
+	 YF8kKXsWsMKwrAQ1MFWCLTuQPdiJzFZfe13/pOdwyO3XbbeacRojL0OnUlafohVcE0TTD
+	 mL8dtcKf76592JX/0RD/q7f9S0nRR3xKAbO81ww5lnumQo8jR9+hDDQliIqPJ5KY1pQRi
+	 php6pFys8Boh6nDS5Xw0ysaEEK98bwrmNsaejzVM295b2T9/Jc1ZOZZs6aDJtwlijVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475446;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=0XBoBPctI/ZYyuKMR0hCbAerOdboBC/72FiKrtxg+10=;
-	b=Oj1S1HzZQznvn3wHxAJH3szyxmmQH4jKtGPkWEo4mGFjuSR5b2A2nW6zEiUlEy3L9kbi
-	 mhYlegyW3N++NHGQoZWlws96XF6tPGrQRobr7Rajf8i5GeJAlqgHgBzKrz9L3dGr6KpsZ
-	 QGbZcXGB1QJlPmj+wDn3G2aOKYmdTu4BVlpMBNS0AVCGmyF5B2qQ0c1j8ylyELRrlCOJR
-	 e14WaFtJA9y191h9r9DMeIE998bYv02nTz0NZHn6S33G0HZr0tpv7wEQjbkZ1W5tlxU06
-	 yzu2oyst+4NFaVWDffdW0e8HrwULzfOMFkpx9NCyF03Z1NRxoncu/jyVsorkZ6vOtxw==
+	bh=OBmUcUndMxTW5vMFzYICOLARxf1FcDgmxfACHt+77FE=;
+	b=1NYk9uGJvoFk+F0PxZm+gJJR17DEdj8wVppWdXfnE/76juoi/gand8+1rDc6dYHsKc1U
+	 qq30wIxBKmbY+/Rqj5h4lbvco+SWo297H2wySqC5lQtk3yTMlpS0IfrYTbBP8hdkuUHHx
+	 OJgiG+NmQ+kkJQR7z8htDylGPGY99BDMfwUJCAN4SxR4QeCVTMx5vpLfT2REWGyVizbED
+	 fHdkslUjlbabOg+Mr6X30UUbHspAV6ir8kp6nrHRrwFoN8ZIjCc3NDL0awJ3sIoOHsqiD
+	 fwP9T5pcJEccYbRqRie/0OhL0GpHfcVU0TQXOmCb39qU/nz+XeVyD/2VU+p0bCXWGvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MTax4IJJ;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jI3DTAb5;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E72606A684;
-	Mon, 28 Dec 2026 16:30:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E72606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF9ED606A31F;
+	Mon, 28 Dec 2026 16:30:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF9ED606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=MTax4IJJ
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jI3DTAb5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=0X
-	BoBPctI/ZYyuKMR0hCbAerOdboBC/72FiKrtxg+10=; b=MTax4IJJuszrrrKad7
-	Btqoh9cS9Sv2RnFeLwoFuQ2uJskF9wTwkJ7nUsvNhYqmlIaYfFUWyI8V3+de2BH+
-	hbhuIznvF/OGjbLlI824/ZY5Q/lx6wBeHMaVZS8rkZX8sxl1lptrSO7/THwpw1sw
-	8xK8ydFFMJtc4ZxiU55TerHxY=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=OB
+	mUcUndMxTW5vMFzYICOLARxf1FcDgmxfACHt+77FE=; b=jI3DTAb5BX7bMXw6LN
+	hhcv9E56OiCNdymv3/9gX1wrnGyAV5MtVorrWz7DkYdt53ZRT9dW26z1R/vhQK5+
+	jHKxLLjW8V7e5pWdGl7LCgnEaEH6TGTp/DOqFQPYYlhj97+JYjxfCMBf7lZoSjbR
+	XsdzsuvrQu4g9qnKqklpRHnjw=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgB3qCeMjjJrGViZOg--.19446S2;
-	Tue, 29 Dec 2026 00:30:04 +0800 (CST)
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgD333yrjjJrvXDbMw--.21038S2;
+	Tue, 29 Dec 2026 00:30:35 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: andersson@kernel.org
 Cc: konradybcio@kernel.org,
@@ -52,9 +52,9 @@ Cc: konradybcio@kernel.org,
 	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v2 6/8] arm64: dts: qcom: y700: enable SLPI, CDSP and Venus
-Date: Tue, 29 Dec 2026 00:30:03 +0800
-Message-ID: <20261228163003.6764-1-riverzhou2000@163.com>
+Subject: [RFC PATCH v2 7/8] arm64: dts: qcom: y700: enable front and rear cameras
+Date: Tue, 29 Dec 2026 00:30:34 +0800
+Message-ID: <20261228163034.6778-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <river-v2-12-dts-cover-20261228@163.com>
 References: <river-v2-12-dts-cover-20261228@163.com>
@@ -68,66 +68,229 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgB3qCeMjjJrGViZOg--.19446S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KrWruF43ZFWfGF1kuFyUJrb_yoW8Ar18pa
-	s7Ars7trn3uF4xtFyYv34jkwnxZws5Ja9rXrnrZ3y8Kw15ur90qr95tFn3uF4UKFZ5Wa1a
-	yFs2qrnY9F4ktaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jUJ5rUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7AwuMmsyjowTVwAA3j
+X-CM-TRANSID:PCgvCgD333yrjjJrvXDbMw--.21038S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKrWkKw4xWF13Ar4Utry3XFb_yoW7Zw1xpF
+	nxZFs5CFy8ZFyF9ws8uw1IyF1rWws3Ga97Crn0qryrGw4Y9a4DC3W8tr1rXFy5GFWxZw15
+	ZFZxZryjgF4qvw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcuc_UUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6ws1OWsyjqsRuQAA34
 
-SLPI hosts the Snapdragon Sensor Core used by libssc and iio-sensor-
-proxy. CDSP and Venus are needed for the camera/compute and Iris decode
-paths. All three use firmware already present in the initramfs/rootfs.
+Enable the front S5K4H7 and rear OV13B10 camera nodes, CCI buses,
+CAMSS/CSIPHY endpoints and clocks on the Y700 board.
 
 Signed-off-by: River Zhou <riverzhou2000@163.com>
 
 ---
- arch/arm64/boot/dts/qcom/sm8250-lenovo-tb9707f.dtsi | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../boot/dts/qcom/sm8250-lenovo-tb9707f.dtsi  | 170 ++++++++++++++++--
+ 1 file changed, 159 insertions(+), 11 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb9707f.dtsi b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb9707f.dtsi
-index b7d84aeb4..74de61b6b 100755
+index 74de61b6b..6f07dc370 100755
 --- a/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb9707f.dtsi
 +++ b/arch/arm64/boot/dts/qcom/sm8250-lenovo-tb9707f.dtsi
-@@ -672,10 +672,10 @@ &camcc {
+@@ -4,6 +4,7 @@
+  */
+ 
+ #include <dt-bindings/arm/qcom,ids.h>
++#include <dt-bindings/clock/qcom,camcc-sm8250.h>
+ #include <dt-bindings/media/video-interfaces.h>
+ #include <dt-bindings/phy/phy.h>
+ #include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+@@ -640,36 +641,183 @@ vreg_l11c_3p0: ldo11 {
+ 
+ };
+ 
+-/* Cameras have no verified sensor description on this board. */
++/*
++ * Camera bring-up.  The regulator voltages, enables and GPIO numbers are
++ * taken verbatim from TB-9707F DTBO fragment@43 (board-id 0x2010008).
++ * They are shared by both sensors.
++ */
++/ {
++	camera_vana: regulator-camera-vana {
++		compatible = "regulator-fixed";
++		regulator-name = "camera_vana";
++		regulator-min-microvolt = <2800000>;
++		regulator-max-microvolt = <2800000>;
++		gpios = <&tlmm 84 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++	};
++
++	camera_vdig: regulator-camera-vdig {
++		compatible = "regulator-fixed";
++		regulator-name = "camera_vdig";
++		regulator-min-microvolt = <1200000>;
++		regulator-max-microvolt = <1200000>;
++		gpios = <&tlmm 99 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++	};
++
++	camera_vio: regulator-camera-vio {
++		compatible = "regulator-fixed";
++		regulator-name = "camera_vio";
++		regulator-min-microvolt = <1800000>;
++		regulator-max-microvolt = <1800000>;
++		gpios = <&tlmm 78 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++	};
++};
++
+ &camss {
+-	status = "disabled";
++	status = "okay";
+ 
+ 	vdda-phy-supply = <&vreg_l5a_0p88>;
+ 	vdda-pll-supply = <&vreg_l9a_1p2>;
+ 
++	ports {
++		port@1 {
++			csiphy1_ep: endpoint {
++				clock-lanes = <7>;
++				data-lanes = <0 1 2 3>;
++				bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
++				remote-endpoint = <&ov13b10_ep>;
++			};
++		};
++
++		port@3 {
++			csiphy3_ep: endpoint {
++				clock-lanes = <7>;
++				data-lanes = <0 1 2 3>;
++				bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
++				remote-endpoint = <&s5k4h7_ep>;
++			};
++		};
++	};
+ };
+ 
+ /*
+- * No camera node: the vendor DT has zero ov8856 hits. The previous ov8856 node
+- * came from the Xiaomi Pad 5 Pro together with its MCLK3 clock, tlmm 109 reset
+- * line and pm8008 rails. Add a camera only after confirming the sensor on this
+- * board.
++ * Front camera: stock qcom,cam-sensor1 (cell-index 1), attached to cam_cci0
++ * I2C master 1, CSIPHY3, MCLK1 (GPIO95) and reset GPIO109.  The stock
++ * qtech_s5k4h7 module uses 8-bit slave address 0x20 (= 7-bit 0x10), four
++ * data lanes and 24 MHz MCLK.  The rear OV13B10 is added after this path
++ * has been verified on hardware.
+  */
++&cci0 {
++	status = "okay";
++};
++
++&cci0_i2c1 {
++	camera_front: camera@10 {
++		compatible = "samsung,s5k4h7";
++		reg = <0x10>;
++
++		avdd-supply = <&camera_vana>;
++		dvdd-supply = <&camera_vdig>;
++		dovdd-supply = <&camera_vio>;
++
++		clocks = <&camcc CAM_CC_MCLK1_CLK>;
++		clock-names = "xvclk";
++		assigned-clocks = <&camcc CAM_CC_MCLK1_CLK>;
++		assigned-clock-rates = <24000000>;
++
++		reset-gpios = <&tlmm 109 GPIO_ACTIVE_LOW>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&cam_mclk1_default &cam_front_reset_default>;
++
++		orientation = <0>;
++		rotation = <270>;
++
++		port {
++			s5k4h7_ep: endpoint {
++				clock-lanes = <7>;
++				data-lanes = <1 2 3 4>;
++				bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
++				link-frequencies = /bits/ 64 <356000000>;
++				remote-endpoint = <&csiphy3_ep>;
++			};
++		};
++	};
++};
++
++&tlmm {
++	cam_mclk1_default: cam-mclk1-default-state {
++		pins = "gpio95";
++		function = "cam_mclk";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	cam_front_reset_default: camera-front-reset-default-state {
++		pins = "gpio109";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-disable;
++	};
++
++	cam_rear_reset_default: camera-rear-reset-default-state {
++		pins = "gpio92";
++		function = "gpio";
++		drive-strength = <2>;
++		bias-pull-up;
++	};
++};
++
+ /* QCE crypto engine driver is not built; do not leave its clocks pending. */
+ &crypto {
  	status = "disabled";
  };
  
--/* CDSP is unused until FastRPC/audio bring-up. */
-+/* CDSP: used by the camera/compute stack; follows the tested Shio Y700 setup. */
- &cdsp {
- 	firmware-name = "qcom/sm8250/cdsp.mbn";
+-&cci0 {
+-	status = "disabled";
++&cci1 {
++	status = "okay";
+ };
+ 
+-&cci1 {
+-	status = "disabled";
++/*
++ * Rear camera: stock qcom,cam-sensor0 (cell-index 0), attached to cam_cci1
++ * I2C master 1, CSIPHY1, MCLK3 (GPIO97) and reset GPIO92.  The I2C address
++ * 0x36 is a candidate for the first test; chip ID 0x560d42 must confirm it.
++ */
++&cci1_i2c1 {
++	camera_rear: camera@36 {
++		compatible = "ovti,ov13b10";
++		reg = <0x36>;
++
++		avdd-supply = <&camera_vana>;
++		dvdd-supply = <&camera_vdig>;
++		dovdd-supply = <&camera_vio>;
++
++		clocks = <&camcc CAM_CC_MCLK3_CLK>;
++		clock-names = "xvclk";
++		assigned-clocks = <&camcc CAM_CC_MCLK3_CLK>;
++		assigned-clock-rates = <24000000>;
++
++		reset-gpios = <&tlmm 92 GPIO_ACTIVE_LOW>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&cam_mclk3_default &cam_rear_reset_default>;
++
++		orientation = <1>;
++		rotation = <90>;
++
++		port {
++			ov13b10_ep: endpoint {
++				clock-lanes = <7>;
++				data-lanes = <1 2 3 4>;
++				bus-type = <MEDIA_BUS_TYPE_CSI2_DPHY>;
++				link-frequencies = /bits/ 64 <528000000>;
++				remote-endpoint = <&csiphy1_ep>;
++			};
++		};
++	};
+ };
+ 
+ &camcc {
 -	status = "disabled";
 +	status = "okay";
  };
  
- &gmu {
-@@ -1003,10 +1003,10 @@ &qupv3_id_2 {
- 	status = "okay";
- };
- 
--/* SLPI sensors are not brought up yet. */
-+/* SLPI hosts the Snapdragon Sensor Core (accelerometer, gyro, ALS, prox). */
- &slpi {
- 	firmware-name = "qcom/sm8250/slpi.mbn";
--	status = "disabled";
-+	status = "okay";
- };
- 
- &tlmm {	bt_en_state: bt-default-state {
-@@ -1117,10 +1117,10 @@ cpu7_opp22: opp-3187200000 {
- 	};
- };
- 
--/* Video decode is not brought up yet. */
-+/* Venus hardware, driven by the mainline qcom-iris V4L2 decoder. */
- &venus {
- 	firmware-name = "qcom/sm8250/venus.mbn";
--	status = "disabled";
-+	status = "okay";
- };
- 
- /* UFS: disabled for bring-up, it deadlocks in error recovery after devfreq -EBUSY
+ /* CDSP: used by the camera/compute stack; follows the tested Shio Y700 setup. */
 -- 
 2.43.0
 
