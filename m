@@ -1,155 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.56
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798459390;
-	b=yBgt6asHmMxhaSzFcj/1I8oMPvP0FOPWTxfMosKBw+samjlJj1+HHMGNRNdm1xqN9ghg
-	 d9erIAg4HTWSZvb2VVJFrLc/+a/7Cp8XTMSDMBZL2sjwNRn9PMYz6LOq93cyQFCrijmdT
-	 FdGtbxGhKFx++QH43cvNCv5awxxLQRSWamDLVg3Ht7WEQepuDNEYFV0rJ7lymIO8blcVG
-	 vizur7cnlH4qF9L8QfbJEti/WB0nhJvJOmQzSj+N7mbDHmNu8MnhT62kbjgL4lNnK9L8L
-	 A9td4iaukR2+psKDzeGZzBtjX2yKLkMN65w6ya9zHain50QPqJx95EUyIOwUPInxLsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798459390;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=aHQY8/e13u7xz4ScahgggU1wFdFNvmxEFiQjBNGzChM=;
-	b=uf3Pf/8yxlMdhsTT6lIp2W1iHWG+HJP/+Jz6KlIwPjXx+8ZBtvHeOX8QGm2zhOCRHu1Z
-	 PvVX3vX6z5KxzQjPVjmx+UVUaTDZ4lg/VHq3Y3kIP4YdUqfmbmioSd5DVhQ4NFqrxgW75
-	 jbClnzZ0X3j/U8Ak3gpcgw6M/HjgjOqGpmU8CG/Urgc9e9COHRkomhqoIeoNw/YfTmxx6
-	 0yGKW22pLoq1nHCRevfnaNQfu7YZZB3IQqrzH2jCR+Gem9pAlIcsK1pZcS2gG26pBmCT+
-	 QT1Kr2HR9zDaxPZllBO0jO3qAKTUEa//DkybalWHFBMy4tfjNpfDkrkMyr5qF1Q8yYA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L0aQdsQt;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.56
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011056.outbound.protection.outlook.com [52.101.57.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798459416;
+	b=cGg31cquz8UldULaDEbGoIJ1caYKjo/7B/WWts1/rhp4fpV4TYFjgiPHY5Hmnxe+HMVV
+	 wxtLE4ebZUdZTYaLIALx5/jkYWgvzTj6fW95jtrZIoweamt9B5RAILY/rOzm/ca5/8VF3
+	 WSvlVXdlTOuA3nkK5OhkvniicK5awSWRbye7/riftbNkylRbJKcABROC4rPkC4r3aDYeA
+	 NdFi0xIp1N6Fbax9Fj3l1zZjQoNmMvXt41FMTWs6dzFXosfkDptQavyLDmAjbrfXIprOk
+	 D2Vj1WXQ2RAooc7yxAM3CtVdRy1qjEmI/yx6LthOokZ4lLy+HBwkHYQAedZgv0XlNlg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798459416;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ws/EIxfQSsg+RvWxz9sluXTn3QEHWMJdznhM+0tcnuc=;
+	b=AtZKmogZxI7nD3c0GMFG3Ulw/M3X2LSlKhgoBURQgKnbT4E7feTfv1dU7fT8ox2MZJnu
+	 oD26vtYLMLcv/6t+ap5a+Ytv1mGevTeNXQ24+lV451T3r+5Xaq/FcJe3g8FqlYz+2Zws0
+	 piDMTUE3JwwZAjCm58keIwXn3x3J75PE2cecwohQLfyNeBA06m3UhcmYwaIstzQfzp3m5
+	 WC845ZgNUhI+88gVnk7v5QQyPQ2zm2q19uPWAf2HxwVFB5cwrm2PFroMP+temA77kQYEy
+	 NIUvIPao2YDAxukOANXiAb1VWr3lyAztvZXvTzf3qVB7Ih80e6lKyLcgexR1JRkbssQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nl7B91IN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB06606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:03:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EB06606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B741606A31F;
+	Mon, 28 Dec 2026 12:03:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L0aQdsQt
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xsvqtJ17aAZYB3KdwanpGrtazCE1pVZvhx/ktFNtTJhz/89svJUaGLW6gs+he4ZoLpUoLbsG4uH2mpqTbgfgpIEqmcBoP3hMYha2P+yHP6uNWjR6aO53RLWykbQE93c4bVfoYZsa9od8nnFFP8wooKeLyTi1k05XM/C5rlkiGBooohTgYBeboWTFmFAw0Tr8OQKqw9Rn/Kc92ysgcmlp+8oocPKGlI0T31dlwrWXKAVSpx/GMXo0xI6AvAEdMC4ImX8gC3lCXRmD20beGH2kl5AAhkJ9ZxdVqrQghVqhh/p5q2GAMK7ncqc8VpNS7EJlbwVBhO6jdvwc6MJp3tHv/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aHQY8/e13u7xz4ScahgggU1wFdFNvmxEFiQjBNGzChM=;
- b=u12MBTBhyPoXsD2IfgQUdMb133m/jIBd/fcLTFN/E34WbtjhOimrW+exvx/lBeGP5pbNM3nzNVdDR2051v8CFhdMgg9aiFn4iEL+S77N1tX2dVHEdXjYO9cPZ1bhjEBR9uZb71wqjbiVpV7vfql3dfRRCYYobNiMA8KAwxZ5LVzEtCPezH1v+iVBTkk+21LCqfAqXIx8Qlo09+sbPLCJ4fiLBqBPyBM8ibLbTbzCnDwlMmIl7Dyn5Xv81RNXoVYfZ1TO+me1nbDvRXrU0Dkbj+IlX7L4FRp2dKebf5Qs9VcN52N87uU1Ci7OVlGdYbaF8SZWPZPqfOx8hAgvW+P7eQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aHQY8/e13u7xz4ScahgggU1wFdFNvmxEFiQjBNGzChM=;
- b=L0aQdsQtMuzrZRR4RAyb3cIeqJy6k9DEAOkjwKLB/j3EUNpRR9g/4ozkxkj8IGCBQWqIZd5MJr/7aD08CcG8L8UAoWe2jD2wnpmLktkAUcwrMdyFW89Gg8T4TZypIIyfi/yF0Irgk5itnwbkZ77LjVPkD7z+TUvFguBARlVFpH+tFas99y7pxy+0UvEdN8W9fN5Y9nezJSEBSlWOnpydpM5qm+DDbTmyJvrh9sTN+/NjYWdSFQrNx6X33m0uCcOrNCBT8/gJbkjRZ8tTIkNQX9wYgTp3UA+A65rYQuYR5zgdDpYtTMAQUaquh+InZHiY+m/uKlPArjmpRk8AD4sExA==
-Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
- by CY8PR12MB7513.namprd12.prod.outlook.com (2603:10b6:930:91::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 12:03:07 +0000
-Received: from BL0PR12MB5505.namprd12.prod.outlook.com
- ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
- ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 12:03:06 +0000
-From: Shahar Shitrit <shshitrit@nvidia.com>
-To: Stjepan Poljak <stjepan.poljak@gmail.com>
-CC: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowang@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?utf-8?B?RXVnZW5pbyBQw6lyZXo=?=
-	<eperezma@redhat.com>, "virtualization@lists.linux.dev"
-	<virtualization@lists.linux.dev>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH net 2/2] virtio_pci: Access the admin virtqueue only under
- its lock
-Thread-Topic: [PATCH net 2/2] virtio_pci: Access the admin virtqueue only
- under its lock
-Thread-Index: AQHdkiqE2Cfi66UD90aOTTe1ANJjHrdvFcAAgANLhvA=
-Date: Mon, 28 Dec 2026 12:03:06 +0000
-Message-ID:
- <BL0PR12MB55057372AEE9B0438AEE893BDA22A@BL0PR12MB5505.namprd12.prod.outlook.com>
-References: <20261222153907.3967572-1-shshitrit@nvidia.com>
- <20261222153907.3967572-3-shshitrit@nvidia.com>
- <20261226094329.1977541-1-stjepan.poljak@gmail.com>
-In-Reply-To: <20261226094329.1977541-1-stjepan.poljak@gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BL0PR12MB5505:EE_|CY8PR12MB7513:EE_
-x-ms-office365-filtering-correlation-id: 627ca768-316c-47ca-48fc-08df64da8897
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|261223233116899003|366016|23010399003|1800799024|11063799006|56012099006|4143699003|261009223027099003|6133799003|38070700021|18002099003|22082099003|261102123227099003|261026121527099003|261021121427099003|10067099003;
-x-microsoft-antispam-message-info:
- p4FFtSy0qYbDY6AXeBq7hmdIP60+2RkfN2yLYptxg2m0piJkQzChyFONNp5FKMfKe1gu0RZUNLI9sJ+VdMPX14/WRCwSZ7z2edaUIDso822/QaAnlu1Map0nfFAQ6dnmiNjeSlXwSbaCSCiCrIokvUx1tU2+FnWUSIMfeKimykkPShqX2xFOZnfeE1i5OuRXvYwnfprNAR7zY8RS6fMl4WaLIKdbgYG3z0CqCYPZZhArdxuJs5G+NEB+eTKO+MjknffT0Q8Usc9ZTfFUY5+JFRDjRoW8DS3NC6B0ArMQDiOI8qG1c2LnrH7+x3t/pMzbgYXjcNvYMrQFR5jcnUCiOmZNSDQ4Wrxj+DA//LnBQ/s1Xp6hRM18JaZ1HPvq4uvrIxfeHgCSlnVi6mm9KTiHoBEloRnC/2nmWK2tbbqKP2NGjMMwrQk3+fh7nhjE/sUJq5eB3fL32nD0IuKeoW1lXR5h47UaLSMHVzhHwGzXQeGPIoYg8DQOlEukzGFpcNeY2XjAXskR6GokrT3pNrkVQk365jboa52rodFQUJ3Q+Lt9GA3Kf6CLXoYpmqPyKuedzo5kKjLKPObwYQc2Sqn00RZ3DDOQidlPnM0OWXXWhcKCWzR9xHv95gg1Ydr+B7GtZL4na3zgjHem9pvMTON28dgG919UTwfFj66JN7wEQRoVyo8YxkAcfEYjzM4mdWKtrvFLFLPPRo+Kee5t53ooS5lBUZCQuJ0d4jfcCUcAVGA=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(6133799003)(38070700021)(18002099003)(22082099003)(261102123227099003)(261026121527099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?T0duZnA5cTlacTZLb08ybCtLRUprTUhDMEtNZjNRbHdiSmhhNHczeDFuN2Qx?=
- =?utf-8?B?ZGpjeHV5N1hqWDJSWUpsQ1ZjcFlEU016WHRlL2d6TDJxTzA4a01VWkhKUS9h?=
- =?utf-8?B?N3F3Z0RQNEJjeVNVREUxNzZwZVo1UGp1MXR2Y3M3LzFMMk9hMVVsOUtMSjYw?=
- =?utf-8?B?RVltK0hWanFBVzlVSGlZNmVEL3J4WVJqTk5pcGpJais4czdoVlB3dXErWmJp?=
- =?utf-8?B?OStvSVVNTW0yOG9DVjV2TENGRTJCVndlSjF0UW5qSHlTQnlpY1pLREUxNzAx?=
- =?utf-8?B?WmxjTEtON3hVcTA1bTZZeGlIRVdUZzloNzZrakg1ZjB1a3d4a0lMQk4zSWlW?=
- =?utf-8?B?dURVQjFuYmRLYmlWN0hBa3h3SFEvUURvUkQxdzNHN0djTm1wZXd5bld1UDVs?=
- =?utf-8?B?SmlveGI4M2x6NVFCQ2xWZDNDcjdUcThBRVFXdmVMUkN5Y1U4d1l0ZW1GK2hT?=
- =?utf-8?B?b2JCS0NtdkM1UzJrb0lYbS91bHBIYStQZStPbE01aEhDRk52SXNmMEYzeXNN?=
- =?utf-8?B?YXd6cVdNRDBLeGZneGhHQ2JrRlFVOHhLdlFIYzcrTElycERPeko4R0M2ZE9j?=
- =?utf-8?B?WE42VkU1N1BreFU2VEhXaC9YeTFSVWI3K2grdXBNUU9lVzVyV3luWHB4aVhK?=
- =?utf-8?B?dHVITlBhK0RpNVNHQlQ5WGdtYlRBMXVJdTIweVVnRkdwNjZaVmJSajZGQnQ2?=
- =?utf-8?B?dzZjSUxMSk1WVU5jRXBwbnZld2M5T01SSGJxMVE3S0c2UThnbHN0QStEM1Ew?=
- =?utf-8?B?SmFMTlZrR2QveUtFTy9kVUxmTkpMR0dZVExSMllFTlBtWnVqYW0zRVBRRWpU?=
- =?utf-8?B?UGZ3OHZKMXhPUVcrWnIveVRpdEJZdyttc0ZqTXhjS05YM3FYZFc4cm40K1J0?=
- =?utf-8?B?WXpCTVhYRzcrZnNKRGFTbDZCenViOFR4QTZ3UGxNNVhwUHVjMGl2b0Y4cERQ?=
- =?utf-8?B?WGtlSWQ5dkszdCtaekxzaTBXc0dnYTZvTmJicDRpUkdPNFM2ejRNZFZFdUUz?=
- =?utf-8?B?SXprNXpuVEZUTXVuSEY0R2RvR1M1NHphQUd3Q3RPVnJKK05VR1J5QVB0WmZS?=
- =?utf-8?B?VU1tN0FINEl0dkNOYXJDbmU2VE9QeE1yaHZhalRSODRBMWRNVFFQbVVpbVJk?=
- =?utf-8?B?NTRQMWpDWWJuWHc1UXM4QlVhSUNKcml4M2RBVFlVUXA5b1E4SlNVNGsyRExJ?=
- =?utf-8?B?YnA4dVFQY1N2N0l3R1RmSXFTZUxub1ZmQUlRY2VhWnQ4NmNqeGN4OWdrU1No?=
- =?utf-8?B?em5YWHR0dlFxYTNXOE1xRk4rK29EaWM4TzRqMnZGeXFmemU4L0VTbDIxTUd0?=
- =?utf-8?B?Z0ZJL1IvQzMxQ2pNSXUzMTAzUWNWVXVidjB3SkoyMHlFaWpSbmxQUEhLNisw?=
- =?utf-8?B?NWVmUi9zTHAwZWFGSEpWTU1tZzJ4ckZUYVFOYUdLR1dlNnNWNTA0dkoydzd1?=
- =?utf-8?B?eXgvb1BtNEUrOTRqd1k2SmVRU29LV1lvSGZCbDBIOFJ2QlNEc2FxNlMwNmM1?=
- =?utf-8?B?Y3RtK0NEWVNOMUkyN2piYk5xVFlTLzdWb0oxbmNVOFZGMFFrS2YzTmtPMkVk?=
- =?utf-8?B?Y0Zkd0FuRE55TjZaYTBrWGlWTVFoV2FGemp1V1NUckdJRXNIeitGeTJucWhJ?=
- =?utf-8?B?azQ4bWtxTExRY2VOZksrQ1hTZWxpbFVGNjFnSkV6WTVrYnVjUm1GVFpQQ2lo?=
- =?utf-8?B?NXVHQ1g4TnRJc1Y2Qk1Na2FLMmRBWUxiUkc0YnQvS2VJWE5FcmhLbTRHd2dX?=
- =?utf-8?B?NUQxYzE4UW9OV2FmdGErOEFzZTd2TG1sMUpWNDRDNXRCdWNVNmxFb2hxd0pE?=
- =?utf-8?B?TWxvOVFaYzg0Q3Y2WkVuVkZoakR3VzFpbUJSVk9DbEIxUlVKRmIwYUtIV0xZ?=
- =?utf-8?B?U25KcHZTUmp3N3IwVkM0TmcyQXdDcUVkOHN1cnJlS0VWOWNXRi9NNmNnM0dl?=
- =?utf-8?B?cTNLUmJUR0RWejZxTTZpVHdHK3F6R09tUUQvc0Z4d3QyL204L05XdUYrUTZ0?=
- =?utf-8?B?d1pGSnBSNDFvWGZTYy84YjFCNlNNSjlzMzhoMEJDaUowSG1UTytQS1VPMmlj?=
- =?utf-8?B?ejZ3ZFlOKy9lUysvSkU4U1E0NjFDNVlCUEhMRFplTzEwVHdEM2h2WjNEdWJL?=
- =?utf-8?B?aUhDV2pTQks1N25FRTBEM3JSNms0Zm9sNlUrTTBXbGlyS1dPVDNLcmlyaU5h?=
- =?utf-8?B?alk4UmYya080OFBXN2ZrUzQzdkFqQWJoMlFTeWJKNlZiRGtFNGdiQnUrL3VE?=
- =?utf-8?B?SlRsaHIybEcraGRNemQyTGJ0aERLUUJxYWYzUU0xb3pRSGJkWktzUXlqYWs0?=
- =?utf-8?Q?cQzc8hN4Tg0a3P5/GQ?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nl7B91IN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD5621F000D9;
+	Mon, 28 Dec 2026 12:03:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798459415;
+	bh=Ws/EIxfQSsg+RvWxz9sluXTn3QEHWMJdznhM+0tcnuc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=nl7B91INHS5+2B1jVhz4fTrQMtGE3GotKE/xfcio9RAbJHxQy19Q8ea/Dmgls+W1m
+	 PWPsJ7Oc73BFb6dEK0vt6uSFcrW7nD5izQqo+f6StW6zo+Q7Gk7/ZbYQFMPr8wtGDd
+	 FD833kGKE1wyV+PPP6OLGZTJDDUjWCcTktJ34c3qvwS3dOQzlRxjHE8xewRq27O6wX
+	 S0UJm2Wgsn3JQ1ECotG27VRTyJy+yvMLw0g52xYudcDr8zmAGVBKbPMkbgGbq8sm+F
+	 9Ca023feE4KW4arue2LmdZbXocqAvVem17wnpj2vYbFPlQiTeAwZdGeSgeKxZsSccV
+	 LjaPaCIf6uU6w==
+Date: Mon, 28 Dec 2026 12:03:11 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC 18/48] iio: adc: qcom-spmi-adc5: Support devices
+ created by the PMIC driver
+Message-ID: <20261228120311.08373bed@jic23-hlaptop>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-18-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+	<20261227-b4-spmi-pmic-flat-v1-18-b3488aad9392@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -159,43 +90,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 627ca768-316c-47ca-48fc-08df64da8897
-X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 12:03:06.6952
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: T4llinFqZstbe5k0nlXEnPLQZzAYmn5wgoT3GMz9btkgrW4FtKCtTR44AsFIro3YVLHfle9pKBpzPhk+HSk3tQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7513
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-SGkgU3RqZXBhbiwNCg0KVGhhbmsgeW91IGZvciB0aGUgcmV2aWV3IQ0KDQpJIGRvbuKAmXQgdGhp
-bmsgdGhpcyBjb21tZW50IGlzIG5lY2Vzc2FyeSBhdCB0aGlzIHBvaW50LCBzaW5jZSwgYXMgeW91
-IG5vdGVkLCByZXNldCBhbmQgcmVzaXplIGRvIG5vdCBhcHBseSB0byB0aGUgYWRtaW4gdmlydHF1
-ZXVlLg0KR2l2ZW4gdGhhdCwgZmVlbCBmcmVlIHRvIHBvc3QgeW91ciByZXZpZXdlZC1ieS4NCg0K
-dGhhbmtzLA0KU2hhaGFyDQoNCi0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQpGcm9tOiBTdGpl
-cGFuIFBvbGphayA8c3RqZXBhbi5wb2xqYWtAZ21haWwuY29tPiANClNlbnQ6IFNhdHVyZGF5LCBE
-ZWNlbWJlciAyNiwgMjAyNiAxMTo0MCBBTQ0KVG86IFNoYWhhciBTaGl0cml0IDxzaHNoaXRyaXRA
-bnZpZGlhLmNvbT4NCkNjOiBNaWNoYWVsIFMuIFRzaXJraW4gPG1zdEByZWRoYXQuY29tPjsgSmFz
-b24gV2FuZyA8amFzb3dhbmdAcmVkaGF0LmNvbT47IFh1YW4gWmh1byA8eHVhbnpodW9AbGludXgu
-YWxpYmFiYS5jb20+OyBFdWdlbmlvIFDDqXJleiA8ZXBlcmV6bWFAcmVkaGF0LmNvbT47IHZpcnR1
-YWxpemF0aW9uQGxpc3RzLmxpbnV4LmRldjsgbGludXgta2VybmVsQHZnZXIua2VybmVsLm9yZw0K
-U3ViamVjdDogUmU6IFtQQVRDSCBuZXQgMi8yXSB2aXJ0aW9fcGNpOiBBY2Nlc3MgdGhlIGFkbWlu
-IHZpcnRxdWV1ZSBvbmx5IHVuZGVyIGl0cyBsb2NrDQoNCkhpIFNoYWhhciwNCg0KSSd2ZSB0YWtl
-biBhIGxvb2sgYXQgdGhpcyBwYXRjaCBzZXJpZXMgYW5kIGFmdGVyIGNhcmVmdWwgYW5hbHlzaXMs
-IHRoZSBsb2NraW5nIGFuZCBoYW5kbGluZyBvZiBhZG1pbl92cS5pbmZvIHNlZW0gY29ycmVjdC4N
-Cg0KSSBoYXZlIG9ubHkgb25lIG9ic2VydmF0aW9uOiB2aXJ0cXVldWVfZGV0YWNoX3VudXNlZF9i
-dWYoKSBpcyBub3cgY2FsbGVkIHdpdGggYWRtaW5fdnEubG9jaywgYnV0IG90aGVyIGZ1bmN0aW9u
-cyBsaWtlIHZpcnRxdWV1ZV9yZXNldCgpIGFuZCB2aXJ0cXVldWVfcmVzaXplKCkgcmVhY2ggaXQg
-dGhyb3VnaCB2aXJ0cXVldWVfZGlzYWJsZV9hbmRfcmVjeWNsZSgpIHdpdGhvdXQgYWRtaW5fdnEu
-bG9jay4NCg0KVGhhdCBpcyBmaW5lIGZvciBub3cgYXMgdGhlc2UgZnVuY3Rpb25zIGFyZSBub3Qg
-YXBwbGljYWJsZSB0byB0aGUgYWRtaW4gdmlydHF1ZXVlLiBIb3dldmVyLCBpdCdzIHdvcnRoIGtl
-ZXBpbmcgaW4gbWluZCBpZiBzb21lb25lIGxhdGVyIHdhbnRzIHRvIGFkZCBhZG1pbiB2aXJ0cXVl
-dWUgcmVzZXQgb3IgcmVzaXplIHN1cHBvcnQgKGUuZy4gZm9yIGxpdmUgbWlncmF0aW9uIG9yIGVy
-cm9yIHJlY292ZXJ5KSwgZXNwZWNpYWxseSBhcyB2aXJ0cXVldWUgcmVzZXQgYW5kIHJlc2l6ZSBy
-ZXF1aXJlIHN5bmNocm9uaXphdGlvbiB3aXRoIG90aGVyIHZpcnRxdWV1ZSBvcGVyYXRpb25zIHRo
-ZW1zZWx2ZXMuDQoNCkknbGwgbGVhdmUgaXQgdXAgdG8geW91IHdoZXRoZXIgdGhpcyBzaG91bGQg
-YmUgbGVmdCBpbiBmb3JtIG9mIGEgc2hvcnQgY29tbWVudCBvciBzb21lIG90aGVyIGRvY3VtZW50
-YXRpb24uDQoNClJlZ2FyZHMsDQpTdGplcGFuDQo=
+On Sun, 27 Dec 2026 05:55:22 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> The driver depends on the device node of the function for the register
+> base and the match data. This prevents it from being used if the
+> function is instantiated by the PMIC driver, as such a function has no
+> reg or compatible properties.
+> 
+> Use the helpers which support both cases and add a platform device ID
+> table, so that the driver can be matched and loaded for such devices.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  drivers/iio/adc/qcom-spmi-adc5.c | 15 ++++++++++++---
+>  1 file changed, 12 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/qcom-spmi-adc5.c b/drivers/iio/adc/qcom-spmi-adc5.c
+> index 24ac84580570..a25b2ad1abd3 100644
+> --- a/drivers/iio/adc/qcom-spmi-adc5.c
+> +++ b/drivers/iio/adc/qcom-spmi-adc5.c
+> @@ -19,6 +19,8 @@
+>  #include <linux/regmap.h>
+>  #include <linux/slab.h>
+>  
+> +#include <soc/qcom/qcom-spmi-pmic.h>
+> +
+>  #include <dt-bindings/iio/qcom,spmi-vadc.h>
+>  
+>  #define ADC5_USR_REVISION1			0x0
+> @@ -825,6 +827,13 @@ static const struct of_device_id adc5_match_table[] = {
+>  };
+>  MODULE_DEVICE_TABLE(of, adc5_match_table);
+>  
+> +static const struct platform_device_id adc5_id_table[] = {
+> +	{ .name = "qcom-spmi-adc5", .driver_data = (kernel_ulong_t)&adc5_data_pmic },
+> +	{ .name = "qcom-spmi-adc7", .driver_data = (kernel_ulong_t)&adc7_data_pmic },
+I'd prefer these follow the more open format
+	{
+		.name = ...
+		.driver_data = ...
+	},
+	{
+		.name..
+
+Other than that this looks fine.
+
+Jonathan
+
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(platform, adc5_id_table);
+> +
+>  static int adc5_get_fw_data(struct adc5_chip *adc)
+>  {
+>  	const struct adc5_channels *adc_chan;
+> @@ -849,7 +858,7 @@ static int adc5_get_fw_data(struct adc5_chip *adc)
+>  
+>  	chan_props = adc->chan_props;
+>  	iio_chan = adc->iio_chans;
+> -	adc->data = device_get_match_data(adc->dev);
+> +	adc->data = platform_get_match_data(to_platform_device(adc->dev));
+>  	if (!adc->data)
+>  		adc->data = &adc5_data_pmic;
+>  
+> @@ -890,7 +899,7 @@ static int adc5_probe(struct platform_device *pdev)
+>  	if (!regmap)
+>  		return -ENODEV;
+>  
+> -	ret = device_property_read_u32(dev, "reg", &reg);
+> +	ret = qcom_pmic_get_base(pdev, 0, &reg);
+>  	if (ret < 0)
+>  		return ret;
+>  
+> @@ -932,6 +941,7 @@ static int adc5_probe(struct platform_device *pdev)
+>  }
+>  
+>  static struct platform_driver adc5_driver = {
+> +	.id_table = adc5_id_table,
+>  	.driver = {
+>  		.name = "qcom-spmi-adc5",
+>  		.of_match_table = adc5_match_table,
+> @@ -940,6 +950,5 @@ static struct platform_driver adc5_driver = {
+>  };
+>  module_platform_driver(adc5_driver);
+>  
+> -MODULE_ALIAS("platform:qcom-spmi-adc5");
+>  MODULE_DESCRIPTION("Qualcomm Technologies Inc. PMIC5 ADC driver");
+>  MODULE_LICENSE("GPL v2");
+> 
+
