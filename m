@@ -1,53 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798461240;
-	b=GqX53QsKtGrjHUL+INfsAQVLXGFzuaP7ONOOb53KNCFflYSocBaAWw2Um2TgWlJXTt81
-	 kv/TPAAFVmixMvMF3fJKv+aTWMH5GeDtVvK0lIWxNNpCQdUzaBkyetzGp57E4y0FktwhC
-	 lYxkjeJ+6aUqiCczqLs7D+0uxDvhhQGN7KKv48wcsILcVfZ5+tLfcGQyCsyzU7skolRzF
-	 vca9IkkAXVTIqqzQwhQG7/Ll8sDgPz50+vqc36fHFgqwufDWIYRds4jKkOPtNY/Fjf3pE
-	 i5a1YLpvyMq2W70IV14zUa5+BPehf5ufspy1NIbp0QEsJKB1WP98XUlOwpLFYUAch7w==
+	b=PnF9/lqEVYRriglrITx+vnXc+0vDtBgy1fVQ7FHN1SJIUv9IskKrOZ2Z193wEgGLPVNO
+	 D5MlGstxuzv78K9kxJ9Vi7K8veDORQUPSyI92S+tF6np90QzqHa9a9e7ay7k+NCTEoL9+
+	 /3NROcBn86RFU0JJrEX1DS0/FtBDh9BkPocjtm2WCkSINuJq9ZHOf9zqhY6vd/A+nwT5q
+	 ob/iTyh97CMaBP1/hxd0l7ih4ktUten/6f1APZO9kbeT64hvxrwvrYutOOmQFkYIuQEhf
+	 81Eim3ROP71ql8DpP90xh7Mi81m23gDhmTduXthuQwCCZuFhE0a5theeDiGev7JqJWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798461240;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 MIME-Version:X-Received:Date:X-Google-Appengine-App-Id:
 	 X-Google-Appengine-App-Id-Alias:Message-ID:Subject:From:To:
 	 Content-Type;
-	bh=LMPaRNnEcrNQP4z3eC4PCeBFKQxKNX8/KA4NAZgNzSI=;
-	b=mNz7nGxdd5uI7rJqd9Tz8Jvdl/YQDA7CSnRPLiuXLzQ087olX6jS5OGAOGF/VfD77L6d
-	 uPs3o+2+TYyOH7MLa1X/KBfqZEk3ZiVX6L5BXQYuDR2mMd3ORXzcNxOBXXA65znjAX6yJ
-	 hEV91LPenTLRhX9KnhwrRVeLALLBxNn58eDDYm5WKzRH56Jg3PvHfeSZZktFLBuvA2koM
-	 FN6irbYUuf4AVIDIscVtWFmW63eEdh4BdfJrz1WHe1ZxZ/3Ax4ItlS6Qahji59bLTdpps
-	 VJTC2EXA5gvb7oFfoC8HoHrVROgx6hpR0UTM5umy6/dZ7OCtWIQgotvZHCShroipvZQ==
+	bh=A3yuprBbSB+NNwJ1gYuXRxRhACxOGNCbKaMNx/6qyak=;
+	b=LAZTx1iw9UNR3AK2aVfa+sNIXr3vOutqyeozstWE/BiSEqRMij16VFETXzLNvKxqARPA
+	 V3meda6ewTSgpUOP6cW7ecbitxpFOd5kzbgAk+/ibOOWW4VIQfvNHx15GYYULZqg0x7Wi
+	 FMhlvYuvcOin0UqhxbKTQ46RMsJ19vzciDQZQ/fIQ9Z85rCM2Z127IKJNTVCgP02Y5Mjb
+	 AawtUd2CIftHV4KiXT4msgMkDYIf53Pi9aWh0ICDl51JZVsYED9IbBHb9e27igq/bDiPf
+	 RXit1yfX6CpmjltqJ2qFxC/94E0dh/ueIdhwYIxr0ymlexmWMNiJY9risYjqkiULqQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=syzkaller.appspotmail.com;
 	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D0ED606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF6A606A683
 	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:34:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D0ED606A684
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF6A606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-585ff0857bcso5148127b6e.2
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4ea2c058e67so5930894b6e.1
         for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 04:34:00 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798461240; x=1799066040;
+        d=1e100.net; s=20260707; t=1798461239; x=1799066039;
         h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LMPaRNnEcrNQP4z3eC4PCeBFKQxKNX8/KA4NAZgNzSI=;
-        b=cQTo4WRWHuACZOG76U6achJq6IvpU83uPZUtBtS/MmHm8zcpE3vRT7KJHoO+5qOsDY
-         ta5rLs9wi34DVu1VOnlEfM2Za3c7k6Wog78gXJhmDBKXjHKNdennlFK0HnZdW0JF6ugn
-         X8NbnHz8ruYL4SHKkgZMbGhcC//JRoD49octK9MhOSo0gfV1tXmAFT1MnaXy7d3qtozO
-         gO2EdRnqW2q8lMFnxQ3w7bJzBu//YR1PK/D5KzmzUPE4J9ICcS9IYhn9XgqSZRrN/0iM
-         0pdCmov0LiHicxkRfA05dKXo//HtHk9jnJCmtO9OxHccMvuKPyU+Hvb/15Jz2QcGQbBs
-         1Wrw==
-X-Gm-Message-State: AB4q+uGW2PN9LTMYmY4FwctrZibra3oBvfZN8mwuXrOVjsN/hvhlFZbz
-	IcW1A4jNONEewiSDgKsMdQqVK7IGN4zdkE+mn9dxPW8nvrsqclQ8BzSblHjYfBVHm8FfOe7ejnS
-	l+qTol/HU0d8YtmutjjtGDjDjSlVH95TJa5iWO0nNXDWiVGQWny54dpws9Wo=
+        bh=A3yuprBbSB+NNwJ1gYuXRxRhACxOGNCbKaMNx/6qyak=;
+        b=r2mUSSR7ITZBHFgBbFmfoDKQb4SQLD3OKgeceg2YKcFPZVTWxMPt2cXM7V4/Cgr1eh
+         BbwW0mmhpkJ4z45HpCnhWMbMcZhsPx1vrdIFnPlJvedszpN2VsvwP7ArTA7NjX4OTRMQ
+         bgTi5xRqwl+zn3xkEz6//B5M1Sg/f8Z3EmYgsI4ClCFULTWHi18+9AGxZwfLvFyLM3kg
+         kIyPKWFOrEZalF2tfZQsvIIVjDd645JvtjE/h4BiQbyjNNkvfSwHwCB5NE8xbGptueuZ
+         oF6Y7Cpqrp3M9zWVcnzXNRGINqLBNXiffQ3oMGKpmrIsQIMY70pb7TL+oI4XXJYSepvW
+         GvSw==
+X-Gm-Message-State: AB4q+uGSWuAZlEmNwscnwgJduO0/ew3MnneBRqVHkzhHAL1bDt8vtRo2
+	0wZvzTreQXakAEPEGQpwP6eZIF/OzQisRhSt9EbUCwFHcgvU82QmtcWCMa5PPLMj2SVAZdo+iwf
+	RBn9FDabCJHCZuZCno5UUxuHtmNeVcYEmdC1IPYgFccBzg8PyDSr6F/DtKNk=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,52 +57,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1713:b0:4e9:df3c:c45c with SMTP id
- 5614622812f47-5899c7ba78amr16163132b6e.19.1798461239763; Mon, 28 Dec 2026
+X-Received: by 2002:a05:6808:5088:b0:580:42d4:cd12 with SMTP id
+ 5614622812f47-5899c7baec9mr17806066b6e.15.1798461239449; Mon, 28 Dec 2026
  04:33:59 -0800 (PST)
 Date: Mon, 28 Dec 2026 04:33:59 -0800
 X-Google-Appengine-App-Id: s~syzkaller
 X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b325737.7f7ffe79.20474.0015.GAE@google.com>
-Subject: [syzbot] Monthly net report (Dec 2026)
-From: syzbot <syzbot+list4523af4ee7eb3c97b3ee@syzkaller.appspotmail.com>
-To: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+Message-ID: <6b325737.7f7ffe79.20474.0014.GAE@google.com>
+Subject: [syzbot] Monthly mm report (Dec 2026)
+From: syzbot <syzbot+lista88a52f96eb8f9e5ccd6@syzkaller.appspotmail.com>
+To: linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
 	syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
 
-Hello net maintainers/developers,
+Hello mm maintainers/developers,
 
-This is a 31-day syzbot report for the net subsystem.
+This is a 31-day syzbot report for the mm subsystem.
 All related reports/information can be found at:
-https://syzkaller.appspot.com/upstream/s/net
+https://syzkaller.appspot.com/upstream/s/mm
 
-During the period, 4 new issues were detected and 6 were fixed.
-In total, 44 issues are still open and 1870 have already been fixed.
-There are also 34 low-priority issues.
+During the period, 0 new issues were detected and 2 were fixed.
+In total, 54 issues are still open and 402 have already been fixed.
+There are also 36 low-priority issues.
 
 Some of the still happening issues:
 
 Ref  Crashes Repro Title
-<1>  8784    Yes   KMSAN: uninit-value in eth_type_trans (2)
-                   https://syzkaller.appspot.com/bug?extid=0901d0cc75c3d716a3a3
-<2>  1114    Yes   INFO: task hung in tun_chr_close (5)
-                   https://syzkaller.appspot.com/bug?extid=b0ae8f1abf7d891e0426
-<3>  1109    No    INFO: task hung in netdev_run_todo (4)
-                   https://syzkaller.appspot.com/bug?extid=894cca71fa925aabfdb2
-<4>  598     Yes   INFO: task hung in nsim_destroy (4)
-                   https://syzkaller.appspot.com/bug?extid=8141dcbd23a8f857798a
-<5>  565     No    possible deadlock in __ipv6_dev_mc_inc
-                   https://syzkaller.appspot.com/bug?extid=afbcf622635e98bf40d2
-<6>  169     Yes   INFO: rcu detected stall in rescuer_thread (2)
-                   https://syzkaller.appspot.com/bug?extid=d5f7a5097c24c7c2dbbb
-<7>  35      Yes   INFO: task hung in inet6_rtm_deladdr (3)
-                   https://syzkaller.appspot.com/bug?extid=55141a0ffa0d17f01c71
-<8>  5       Yes   kernel BUG in rxrpc_purge_client_connections
-                   https://syzkaller.appspot.com/bug?extid=e2f5927fc701355ef101
-<9>  4434    Yes   INFO: task hung in addrconf_dad_work (5)
-                   https://syzkaller.appspot.com/bug?extid=82ccd564344eeaa5427d
-<10> 2595    Yes   INFO: task hung in switchdev_deferred_process_work (3)
-                   https://syzkaller.appspot.com/bug?extid=d6bbe0f5705cb8a5aa2b
+<1>  53080   Yes   KASAN: use-after-free Read in copy_folio_from_iter_atomic (2)
+                   https://syzkaller.appspot.com/bug?extid=6cc93ec9a4035badb85f
+<2>  9423    Yes   WARNING in trace_suspend_resume
+                   https://syzkaller.appspot.com/bug?extid=99d4fec338b62b703891
+<3>  654     Yes   INFO: rcu detected stall in sys_newfstatat (4)
+                   https://syzkaller.appspot.com/bug?extid=1c02a56102605204445c
+<4>  421     Yes   kernel panic: System is deadlocked on memory (2)
+                   https://syzkaller.appspot.com/bug?extid=c61d6962d0b7e698439e
+<5>  326     No    INFO: task hung in migrate_pages_batch (4)
+                   https://syzkaller.appspot.com/bug?extid=f523acb98cd782b4872e
+<6>  202     Yes   INFO: rcu detected stall in sys_unshare (9)
+                   https://syzkaller.appspot.com/bug?extid=872bccd9a68c6ba47718
+<7>  167     Yes   INFO: rcu detected stall in dentry_kill
+                   https://syzkaller.appspot.com/bug?extid=0635dc2e2c3c21a6aa04
+<8>  156     Yes   INFO: rcu detected stall in sys_sendmmsg (7)
+                   https://syzkaller.appspot.com/bug?extid=53e660acb94e444b9d63
+<9>  143     Yes   INFO: rcu detected stall in sys_setsockopt (4)
+                   https://syzkaller.appspot.com/bug?extid=6e61d59e9d2150c8492b
+<10> 115     Yes   BUG: Bad rss-counter state (6)
+                   https://syzkaller.appspot.com/bug?extid=5981772e2b70777a3b01
 
 ---
 This report is generated by a bot. It may contain errors.
