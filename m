@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798426187;
-	b=srIcWx6aBxHf9kMRHxIpe776mny4okXgUzFuxj6ihPZjlVXUB0K0XcwiFXiuEZBbG2q9
-	 DS3mKpn1ntLjMZBAvDvZ2CVIGJogR7muVvwmtTkSrvKg/Ns3qlsINql1p3DMzTeKIMYxu
-	 DiSX28Xqp68e5iqaihKzNgQ0xV8P32mPAt7X15tRI56A6ZEx9LpubpgWtQoafT2tcMaQ6
-	 jhf3qyvKQe69QYrk38y+PW61itHNWdXv2/6C7ZB68y4lf8aj9k1rLmmGcrWTshENXFCb/
-	 obX+1aajd1L0UN27LWwduWKQ7kTJGpl7UEqZed3tA+yQUpO/jLDvN7SsRESKyDVBPdg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798426187;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798426239;
+	b=V96we0lfbYAhZpgBhbwegziePjF0LvLb/L2UHna/z0BigPgnhoCBVAzzz1YPVpMWSTtW
+	 D7y/uhqb+7sCzW02bCU5q+p/egZ1K9hS2c3ERwVfGd2sw39bvap5+SJQ86Dydl4LdLIss
+	 l+Rb6r8SVQX3XM0gWI8NoSGkx+oH0ygy1uGO8sENM8z9YCCLf6n/IEPmS/FA3hiuV/f4z
+	 hQZluo1i7BAl7d6h0qLXD3jH+lDbXMclR5NMlRUQ0fSX80OhB3umRBAJNsHmwWrxffGuN
+	 6mQu1GQNPWR+qYWix6zKb9ibT/d8RFVZdz32ZPzgqlmHuczgqefzRMRieQQ0wisbp8g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426239;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UlBBbDteGskB8VPcza3jxR0D/8gEABvcwG9XWFAwSyA=;
-	b=SINwDqy4MgtlTVK+fFE8lUmgJF7uZoxggFkv48okqPF8LXbziGf1/uP8BEKNorc3t28v
-	 mB6vYJ7Da0shAJrznQgg++2aFnNA2D+2uFALsyP3WNg9bdKXBk/Y/6owLEIi54soLVPEy
-	 F8+tdoFK+xXh4/iu++zzQxvns3P/VmJW1YUDbmy8C2Lp15IAt3X+4y5z2u63flOZR3OUw
-	 P93xr2FJFrINMeZz1ZH7NECp8I41ZNjml6ALNbi1SWAvio5pnNh7X3+fAGlgbfe4RpOUS
-	 qIwGKPyy1jx2fwTIrCozxIQLYq+yn0yvS62CaZvqgeAdKwrH5MD+g1SNz4ccOFA+rDw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=beyondclick.com.br;
-	spf=none smtp.mailfrom=beyondclick.com.br;
-	dkim=pass header.d=beyondclick-com-br.20260707.gappssmtp.com header.i=@beyondclick-com-br.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WnSXHfWj;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=nLjGKrQLhL+dQk+7vdQKRgYxm6Ul2WTJAodf35vPMgM=;
+	b=kuTXLQJ5zCPE9TbSejdInlyLUmwCVDh8a1t0ewv84nbNGmYAZjpbQh6Dq35cZxt5+8Yp
+	 FQoyWl5KNNa9DfpQAgu/PvU3H6Y34SuNYFBDtH7zwv87CKZTDmP6VTILP45UN1Pf+rHAa
+	 H093uU9k8zwzCz+rNhGvlP5DSE1tJ/neKyWCad/i8tE/71uUrXzmnQYIxPHJcz0l2GK4/
+	 Kfb/PxfdHwnySxIVuzMNKSx8nx+Lzrm5zjh1BriF5uyQqwG1j+YRVbvEARj/Qxufs8H3X
+	 A54BNT6fXs14V0AS6tzQqFcUx7YWVP3B6aMpTQQf4GKzpTNdJKdqqq2Im5GaHTYmdnw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yE3QrSUE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D022606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:49:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D022606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=beyondclick.com.br
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=beyondclick.com.br
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D435606A68A
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:50:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D435606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=beyondclick-com-br.20260707.gappssmtp.com header.i=@beyondclick-com-br.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WnSXHfWj
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b7839816d1so5696176c88.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:49:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yE3QrSUE
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-68081eb31cfso3634535d50.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:50:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798426237; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cnBnP5C560p4qqexsv65xXhiP1ZnnWD1inVxVHkZ9t5rdu+aapv8TD1TwpA+POwQLR
+         aWH7wJh0rvpzxUpLpYsGbjs0024YZXJmbyrw2fYycN5s2TqWkcoiVNcY6HsOm+xdRHBE
+         Hwt6lQsMdWIB37pQj0HkpOAIe0NWqZKIs4cYzyImWhL1GCSGqGc2ZQynjsk54xPKTEiy
+         MWSuyMtgdMC/phkcGHlXp2PATmnPDsgNCoVROmxyKgE3rDQm9tS6kyygbVmF0bRJJ3Pw
+         NBGVATWnnODMsNqBBxzE5VQWzad3eAbkCTX4rSO1GvZWHhLfisfPJFHYaxFfrwN/ltRo
+         /WgA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=nLjGKrQLhL+dQk+7vdQKRgYxm6Ul2WTJAodf35vPMgM=;
+        fh=TqJYZf6A2f91fI3MszrRIW5vmzrbY4yJjfcGyNWM3XE=;
+        b=cLz1eIUJ+9teL7F77c8JrusGVPv6cLeop7exT3S2fT3jJRCJRSWpRcVl5qkGteEBf2
+         UB+cDZVaWuqZzhLpRPhUxlR3SQXf3rUWeI4Dij2FuSZli93ZctV/AFzDbG9YY372djCh
+         Cg9SB/ToqzAyspfn3IZYQtOmEj9crcW3kIspGRMDjYgKCGqlreFq0101Heyjq5TMRCDP
+         5M/hXnllsvDI5x/22yiNXCfk4S34f/OCrw/CyzGkvZa8ZV2a7tckFYijyfBiqsoNBbJj
+         lcAS1rjVfDEXxoUWUUP/D3KJVSd1vn5o3kGoIZr/jNJbpQD4b2MGh4l65vUvljowa435
+         tYkw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=beyondclick-com-br.20260707.gappssmtp.com; s=20260707; t=1798426185; x=1799030985; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UlBBbDteGskB8VPcza3jxR0D/8gEABvcwG9XWFAwSyA=;
-        b=WnSXHfWjXcyBs3bwCBd4YgR3dlJ7frVngTYtdJUL2I+0hQroSGuG/H9xkykAgYv/wk
-         SRfG1d4znDMlbCNYeaSGVv2oaZLp/vwe+R2bLjOE/5+DK5aUF7GVw2oFNE8owOyyw9KV
-         ScFAcSP8kjVdoFTNokATvjtSM5dXqB5AQaiCSJnHCwIWc3cDhmrjbrsJU0eFC7CqkYwp
-         CNhfV2nq6GfoZ8NBWXiWC16n5t1eF/zCYaJwoDT1v/Ku0w2UVjLQ7A9+uAG0bf5G+QwD
-         Y8ldTIwq4Nyyg/kJvh1uov1pm5x+uqm6ZglywteUOmBGSUiUaSbBRJdjP6EfgkdbMb9i
-         kl1g==
+        d=gmail.com; s=20260707; t=1798426237; x=1799031037; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nLjGKrQLhL+dQk+7vdQKRgYxm6Ul2WTJAodf35vPMgM=;
+        b=yE3QrSUEsSoWl0uqNxZM80NQheAj/PIXlKgWUDxEf4/Wih0ck4uvT7GRc4IZJWvEvg
+         ucfK1x+DXsYeome313Sjua1r/+gQhEx+JQZd4OOBmRDuHO9LhGTDNAtIkv2VE9hz5Jd5
+         juOCLApZUsi1U45bF2ibdYKWDSj8yNmDTLXTRT+KuwnRLdyNU4ES71yQlNP8Uc6n5kPY
+         pSbThAl+NYmZ9gJHVrZwnE+Vxsue2KpKwdMs40N8GPWV3o/5s2QgWL7KzMmP6D3xm2QH
+         Ont1ip9a0xnKxELwYow3omtxH1pT8FLgGI1K/4JGHtWWHqRLNJXAZp3BDoCChehgriXg
+         Da9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798426185; x=1799030985;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UlBBbDteGskB8VPcza3jxR0D/8gEABvcwG9XWFAwSyA=;
-        b=sgGm+6AuduVl7PbQSOnu2Dh/8V3pRINwbhvEtYY1lZySBl/LD+mvMN5uWRczPXAbcD
-         Kr4EgbmFZSMNHj8E6ZRRxlK5Z3CNlumoUeL576Q460+yEQpG6On2i2Ru4rq2NBS4vdfr
-         4JjcvunOAWMItUVvrwLAqi3ns2j3xyH0jszLTqX+Jl1hNPpZH/Y0+C0VblMN83lBBZRw
-         3/E7Mw4HlLr+ITePUaHiMmViZn+IR7QSKNRQJ6H2FesaTeVyktxerpJbPlpD25sNxdgc
-         EZpLCA88jxCPmCFp8K4HUbgUjH08zou+lKeW2j7Bmj71sOtgTJIlw56v6gOCEv2FXSfJ
-         eKwg==
-X-Forwarded-Encrypted: i=1; AL+hErGUwdvR9oXF1sB5aBaLN6EIsdFXI8p9FmgZhiE+xJEG0j3V3PjNnpLtDvuRAPlBxUjQfJ8yDyXsMAhSuVI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAlHHyn/wIkcEQiZn59Zs76V4l9H7DhD2mSLBLCMudGLAh5ZF0
-	yJL28qZzdsAhLEofB5IDUnM1fiDRnZG5NSS7BYD+19UaCUc4sKSPAtVFApHK4zMtfA0=
-X-Gm-Gg: AZFdTZdd2yH74Ph1KJETyVBZ3WAnoamHMVRtmpDZ1KWZyhCJCYuG8AYqdhHi/lX7CT7
-	hDULLfLkh0L+hrmlx9G0v1ZgrB83+v2o/1xqyTdWNvT4RobcIjRssMi3oNNrZalPunJvNCyWBD3
-	3VGlIsGRVcNhDlz42Hw0vvsOSTs2XFzrydr6b4bfvIKtqmmOLZvpHovMqbTHlz44YoiGPoklWTW
-	HSC6GCo/RQFgXq7LMqlyMo5IEiRvDLBVRNZeg4ntjiDFnQMIb84D3yNuRT6r+PQR9f8iHSQN9iy
-	JkwKwUxjFw4T/7ryNIxyQQoWzHrdMePr4+gFY/gQiFb3oBdGTpgqBHusR4ABg0E8tb4pbzTplM6
-	F2LYJ+V1o4ZC5QEfbgvQzXaodut76SOqaQ6n/FPxvisPtPD45p9aJe2M/ME1e6N57vnfjl+iDv2
-	rXqLYrIAOOhzegJ6CdVA52QQOTYJNeAZkIWJy2FYBE9o3VIt09isWlJAJpQmq1eqnwEdLZebr3K
-	JOce1NeDMSkpZjAG8xBVYOcAaXV5r27mP/mZnlwx+cLGdXxhr1BRdZ4CKcqtliSqzdllRGSWwPd
-	hOBAmFgqHVC7Z8UfuUV2q0PxomlHsA6YB1UbuT5LfHAsE/hnzFTp9qhqCHA=
-X-Received: by 2002:a05:7300:d505:b0:38a:bcd5:59d with SMTP id 5a478bee46e88-38b27967c3dmr28478474eec.20.1798426184851;
-        Sun, 27 Dec 2026 18:49:44 -0800 (PST)
-Received: from HAL9003 ([2804:14d:5c7c:306b:1a50:81bb:ff87:68fa])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm77050037c88.9.2026.12.27.18.49.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 18:49:44 -0800 (PST)
-From: =?UTF-8?q?Antonio=20Carlos=20da=20Gra=C3=A7a=20Mota=20Dur=C3=A3o=20de=20Souza?= <acdesouza@beyondclick.com.br>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Werner Sembach <wse@tuxedocomputers.com>,
-	=?UTF-8?q?Antonio=20Carlos=20da=20Gra=C3=A7a=20Mota=20Dur=C3=A3o=20d?= =?UTF-8?q?e=20Souza?= <acdesouza@beyondclick.com.br>,
-	stable@vger.kernel.org
-Subject: [PATCH] HID: multitouch: Keep latency normal on close for PixArt 0x1336
-Date: Sun, 27 Dec 2026 23:48:32 -0300
-Message-ID: <20261228024832.39838-1-acdesouza@beyondclick.com.br>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1798426237; x=1799031037;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=nLjGKrQLhL+dQk+7vdQKRgYxm6Ul2WTJAodf35vPMgM=;
+        b=TYaTuyndFpNcx5DAhcBTJ8V3G5NlapnvMKXosiDlkiT/f5ANjgpHBFxLDDUplWgptd
+         tXaU3G4Vg262JMQ7LPb3YBd7DBghXezNQ9S8tbovDBq2iB9X6PrsrfbwKPIYoOta8C4o
+         /GiN843ZSIBJBTmbInAcAWh4bhR4W2K0wTk4tkilBqGbdaTJDn0kTWAkrZu3gM3cKIw5
+         pOVt9FPImLQ2J2JE1Zbwe9Sqij0623dDnLPW+9cY3sFJKrXSwAwBy3CdrKuBTVmGtbk5
+         ffRGfXV4akKbaebfBnRIZCTEj+j9yeKc6a1zzkA2sq/+Aw3anWcQqX/O05o9IV37f8yz
+         u5Ig==
+X-Forwarded-Encrypted: i=1; AL+hErH+yJLlVq555+Iv33wkrJ/0I137eZNSNCTisrUg+479S9ypSQduyKqom/+++rbihWUQ6cVZPiTgcHAv1Qw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHoZCAy4EE5eZg2ai/zEmnRTpQkjsjCuIRoKBceFTpjpnioQr+U
+	bgScpzVLPDEcD1KMwAhJJZ6Xq94EmXhZ5McqCEKiBC+hu+UB8JpwgafLy78haOKpwnb+7qZdeBt
+	NcCn8V9RuBWbTvt9Ovsw4y1qEFC/bPGY=
+X-Gm-Gg: AZFdTZd1aI/QrabsofWLO3yyLsSsYJx46f6O4+BPxaF4Wxbwd5jlGksaKYgCnywPdy/
+	NgM/L8tp/Pmi7UoJXNpJyGlEXcfa3Yw+EwV7pwZaHbdvO4t9/cUFaw/zMThlF4nucFCV05FZl4B
+	KKcQMvoDH0aYxy53OqmgLVP4+CWi/3mPdi8gJQzBSYegjIHEH1McukhQjUGGSOEGx5S53l9zRUY
+	nQ2v+dfgxuC1MwL5xjOYu5D+z9cbVL+XLcCwb2e+IfA5jdof9IzAiu8Eo16RGGIFtBNixbLuRLU
+	A1JqFIpXoXLxpVjveNizwpqSJaEn5JSY3J2gMw//o1+55tPtoJQKsDznMEdv5QjyVfkED9Hjp3M
+	9MzARphUnIhrDWobBSyMxX3RBmPhDqEOYOAb++wTWPWjn37MQhVHFFQrn6J4=
+X-Received: by 2002:a05:690e:b86:b0:67d:e9c9:8dea with SMTP id
+ 956f58d0204a3-6820eb59c9emr4435317d50.66.1798426237557; Sun, 27 Dec 2026
+ 18:50:37 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,61 +101,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: =?UTF-8?B?6ZmI6ZyH5aWl?= <huocaijiasuo@gmail.com>
+Date: Mon, 28 Dec 2026 10:50:26 +0800
+X-Gm-Features: Aa3M54ro2eOtKUwW9mUjy2JSXbCpOUjvVADVfE0EF9r7yfP2xVKwBsnglJEnGr4
+Message-ID: <CABY3jGbvXqeHiEHMbWnp=qriYuY8iHu0p47Zv4H9=npa9zOJFA@mail.gmail.com>
+Subject: [PATCH v2] Input: hideep - fix sysfs attribute permissions
+To: dmitry.torokhov@gmail.com
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Uniwill touchpads have a built-in gesture to deactivate and reactivate
-them by double tapping the upper left corner. Commit ec3070f01fa3
-("HID: multitouch: Keep latency normal on deactivate for reactivation
-gesture") keeps the latency normal on close for the PixArt 0x0255 and
-0x0274 touchpads, because the gesture stops working when the latency
-is set to high.
+The version and product_id sysfs attributes only provide a show
+callback, but they are declared with mode 0664, so they appear
+writable even though there is no store callback behind them.
+Declare them with mode 0444 to match their read-only nature.
 
-The PixArt 0x1336 touchpad (ACPI UNIW0001) in the Avell A60 MUV, a
-Uniwill design, has the same gesture: the firmware consumes the taps,
-sends Super+Ctrl+F24 and lights its "touchpad off" LED while the
-Surface Switch is off. Once userspace closes the device to disable
-it, the driver switches it to high latency, and the double tap that
-should reactivate it is mostly missed.
+The update_fw attribute only provides a store callback, but it is
+also declared with mode 0664. Declare it with mode 0200 so that it
+is write-only for the owner and not group-writable.
 
-Add the device to MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE.
-
-Tested on an Avell A60 MUV running 7.3.11, over 10 deactivate and
-reactivate cycles each, with both of the touchpad's evdev nodes
-closed while deactivated:
-
-  - unpatched: the reactivation double tap never worked on the first
-    try, took 6 tries on average when it worked, and failed all of
-    10 tries in 4 of the 10 cycles;
-  - with this entry: it worked on the first try in 8 of 10 cycles and
-    within 3 tries in all 10, about as often as the deactivating
-    double tap.
-
-The investigation (HID descriptor and feature report probing, evdev
-capture) and this change were done with the help of Claude Code
-(claude-opus-5-5). I reviewed the change and tested it on the
-hardware myself.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Antonio Carlos da Graça Mota Durão de Souza <acdesouza@beyondclick.com.br>
+Signed-off-by: Zhenao Chen <huocaijiasuo@gmail.com>
 ---
- drivers/hid/hid-multitouch.c | 3 +++
- 1 file changed, 3 insertions(+)
+Changes in v2:
+- Also change update_fw from 0664 to 0200, as suggested by Dmitry.
+- Resend in plain text; v1 was line-wrapped and did not reach
+  linux-input@vger.kernel.org.
 
-diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouch.c
-index 9587465c1..5041d7be3 100644
---- a/drivers/hid/hid-multitouch.c
-+++ b/drivers/hid/hid-multitouch.c
-@@ -2680,6 +2680,9 @@ static const struct hid_device_id mt_devices[] = {
- 	{ .driver_data = MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE,
- 		HID_DEVICE(BUS_I2C, HID_GROUP_MULTITOUCH_WIN_8,
- 			USB_VENDOR_ID_PIXART, 0x0274) },
-+	{ .driver_data = MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE,
-+		HID_DEVICE(BUS_I2C, HID_GROUP_MULTITOUCH_WIN_8,
-+			USB_VENDOR_ID_PIXART, 0x1336) },
- 
- 	/* VTL panels */
- 	{ .driver_data = MT_CLS_VTL,
+ drivers/input/touchscreen/hideep.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/input/touchscreen/hideep.c
+b/drivers/input/touchscreen/hideep.c
+index 9384657..7a7f64e 100644
+--- a/drivers/input/touchscreen/hideep.c
++++ b/drivers/input/touchscreen/hideep.c
+@@ -934,9 +934,9 @@ static ssize_t hideep_product_id_show(struct device *dev,
+  return sysfs_emit(buf, "%04x\n", be16_to_cpu(ts->dwz_info.product_id));
+ }
+
+-static DEVICE_ATTR(version, 0664, hideep_fw_version_show, NULL);
+-static DEVICE_ATTR(product_id, 0664, hideep_product_id_show, NULL);
+-static DEVICE_ATTR(update_fw, 0664, NULL, hideep_update_fw);
++static DEVICE_ATTR(version, 0444, hideep_fw_version_show, NULL);
++static DEVICE_ATTR(product_id, 0444, hideep_product_id_show, NULL);
++static DEVICE_ATTR(update_fw, 0200, NULL, hideep_update_fw);
+
+ static struct attribute *hideep_ts_attrs[] = {
+  &dev_attr_version.attr,
 -- 
-2.56.1
-
+2.43.0
