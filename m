@@ -1,46 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798431646;
-	b=MT5QHJPQ0lzB9LPY2AJqG9EESvVnp9edXKJ7EvX3B0zX294S8PgSwX715VP0XgpYkfR1
-	 nyrdc9ERxInS8/4tLoiBGFhUewcOoKAbOl9UGWkYaANWLj+F2WBQ1DLBIa6hXEoe1eh3W
-	 aa0CA+HZXM5w/T7SyeiRILraesaNYAuSxQMwvoXX9dq8PfuEJtWayhnsMySBoSZe/5yep
-	 3nOQXTeBypEtbzcCifGca6sdBPdW+psuOPnZcaCjFt9D/YGblyBPJgPH0j9j40UBgSIHY
-	 +H3MyaJu5bVoA1axnGaSd7IpP+xtYFsgKXAznTSKNPwfzO7DD9bdjmcyWKNYDr3vz0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798431646;
-	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:DKIM-Signature;
-	bh=10vRR8wAov2VgmbsBaVRsGDa4S2WGYthhibJWJhLIDE=;
-	b=0/ZvoippthB0Z6ZzxYDlcolfSHHlwioLH1OBENkEdNX+rtiA2YJPBYIsCzR0swBCldgw
-	 JguFoMuOULLcAuuFOo//J80IJMN3xRdZAZc8mLh0jo2nPFuCkm1alJVujQqlB2TwJULKo
-	 EZKu+/zYopXkOCal2HtRvsbccb8x3BJeffoWUIvrqMrXTgQ8sNvkckXV+pbh3TFmiHjtd
-	 E+qDhzmqGIh2Wk0Gg3VaDI7khD0Cb6dXhc32wN8FfmGzKduN+h0dKQmUfJnJHuw0MJ/5G
-	 dxP1RbTDu53QoL1SMERvlCabUEV4tlLbbY50ezFZXDUJupmCivZlED9d7t9VQ0HO1lg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baidu.com;
-	spf=pass smtp.mailfrom=baidu.com;
-	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=TIdykeFi;
-	arc=none smtp.remote-ip=180.76.5.236
-Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id 6CB90606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 04:20:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CB90606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798431917;
+	b=i7NqKXKZZH0HiJP+yZmDUgQ2JvpszubTAQ+m/utS33+xTm08ulBQC13saCvpSw0jyFsc
+	 6encDwo3dzm5cp+JUxoUz+IEJMve2Lhu1KgtD3Wz+6uvo8ufh2OqC3MDz7pTHI8Z0X4CA
+	 oW+eWqkjgg3FU9qgF9vO25akbx8hZNd5XjGppJvOCF2vW37sTXv4gdQ586g2R7jZJ8wCR
+	 jr2GZO1/VI7wXJTajHYfuMVdcJaVayR5kCFw3pE4VjcLGzJxPlVD7ntISQMDa9quvc3Sr
+	 U9x4vFAI1MQmh9sVwHU3RTEiP1s13KfDtDTz+xXpmnSKGODRK7/q3lsE5mePvXsR+Ag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798431917;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Content-Type;
+	bh=ooFJnV+q4FoyoCQwv7R7+fAJmcGJrUImrVxRtCS++cA=;
+	b=qJLEXF5FDJAWrlzdIJ/0AvFSPR4FzUjhtSrQ89An+rSv30LN7B6hdFHXUEgO9Zm+zrJD
+	 6ICj+HbJS191yODuyVhyMdLasfw+ljx01lItCE8fwSFe4IJUo5vEUja2RNND36eIWWZPn
+	 povmP0jJxVEB3ioBP23sU47dhVqaE5EM1Be6b8BnwIKJWXDgR9JHSd2OBUJfm2lF2V7XS
+	 +pXTFxdtTg9seSGn/eXVUYirvFIVG4I/F6ShQ+6+Ctr2ZgP5UmUkgpzPFIeFn0RAzMN7p
+	 4onMXV6gbqXfXJkJXId33v8Rkysyoa82gIUTIYwc1VzGVWpHn197zqSXZG2okrYdlFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DS1BMFxH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD22D606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 04:25:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD22D606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=TIdykeFi
-X-MD-Sfrom: lirongqing@baidu.com
-X-MD-SrcIP: 172.31.50.47
-From: lirongqing <lirongqing@baidu.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, <iommu@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-CC: Li RongQing <lirongqing@baidu.com>
-Subject: [PATCH RFC] dma/swiotlb: index IO TLB pools in an XArray
-Date: Mon, 28 Dec 2026 12:20:25 +0800
-Message-ID: <20261228042025.2195-1-lirongqing@baidu.com>
-X-Mailer: git-send-email 2.17.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DS1BMFxH
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-68226988f6cso2713980d50.2
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 20:25:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798431916; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LKqioO8hbwvpneuaNNeLxEx/Or8yFW12UwMC0r3tbqJ80LEvWlFg5QXa+qdozi7lKL
+         9HWHpjvpgDp+bmBszAm6rVbpK+QpqCo9xXg97ufQ3O1e9jetlltzEJc6seLQr7W0Mpmm
+         RIofNzNFi9B/ZNYRP6cQVAIkAi2huZr960nLg7PwjFc3x50OiJ34Tujyt7/NexT29dP9
+         9HXSFrgZLQopxgurkFgUw9UgqymC/RYkKbbwxSdPXWpYdrKaVTLP5ObAupSA2hj9WQjD
+         7S66tCySQRF/Sr4FHy9CATaNKdd2SSDW3dAokvdr102yI2uvmCOcOWT6SYsGMUcPamlz
+         chiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
+         :dkim-signature;
+        bh=ooFJnV+q4FoyoCQwv7R7+fAJmcGJrUImrVxRtCS++cA=;
+        fh=CBEsmv6h0YKvrpT+T4Yw+2EMG1f90X3EQoBa94LTGAY=;
+        b=mv127NQMmsTrd6wkcgSx5IY1KRN7RCKc3Ng456k8QnVA8sAXtFJlqYI9PS1a+twLcG
+         sLbOZHodsaynLCod7J8hdoQq4s7ApXwyfpeD4q+Z59Ts/is1N4fGOqlCWWK1OCQISgmo
+         X/0fEV/zsOzRj+Qg1k2bOw14BpqBzeDbQiXCqDMYMCO9AK/R9edNGpWMDvRQZLzSUFg4
+         KGvghUEm9aQCDV7803EyA8O6luNJT+iZdb1rzmov5I5AYKvkjfE6Gjjldoo8Z5ZWXxaJ
+         Jrl4bvgCeVQMBE/GsV9BUAdnWv68H/OOvlT+XjdRidiBZxv4nnacNSG3EuGBzcoIX174
+         Gn4Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798431916; x=1799036716; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ooFJnV+q4FoyoCQwv7R7+fAJmcGJrUImrVxRtCS++cA=;
+        b=DS1BMFxHOtqJZ4l8Mh1TyhQ+3A+dSPRKS9dvfVOPdmHUkHkfGpte+c1CufZ2PeYuXp
+         1GNDtC2ZDuQNdmMxjZq5cBUGcMI5c8/+H92VHR9ctIZkfwV5qCpJUh/HWHGLDEfIU08T
+         1uuVQgWjLs4+wE46MwwdnsJKY1TnBncI/Bd9DBpL8VV3+L7sV9tT9rKqSrMd+QUEXuIi
+         abKYa5yeXB1LjDbIuasTTGQd27DPrmwznHOgVQQTNrebHydrmol4Dvz2BLOvCUa082Yh
+         YP1q7ZtdKEXQtMQMyEOunykej45kioBOUpib2XmbNEerX5tt1UZl9bcwiMSGJUg3gOrP
+         GkSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798431916; x=1799036716;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ooFJnV+q4FoyoCQwv7R7+fAJmcGJrUImrVxRtCS++cA=;
+        b=PAtzFM1X4MQUX2erG5K5uYrnViZzfskz/OUmg+48/cEgx/MCuVVFB/I62/AfE/SG0x
+         O/DfRFikbvKb499Do+xWnWVDr2GZu1pCMJs5wvXJQfOp0lOyO462a/PIj8rSlm3/cXXg
+         PF8NAmtpp2EJQV6OhuvHM0tcLORfwjc0U5Pa5ffJvMOVTrchAKryD6ec5QlakJVpS2s4
+         lj9dgeZ41VvTqiHtxw1WUic5TQXCh7EkzRn+FrnmBeEmy0hcD4b3a+QUjzbmhMQ/PF5t
+         UuHfXmqWQzYL0CYInXUwWAvkX07nI+kJU8RABt7QMHMHZZkLDNaBODv0nRYaDEd0pLvf
+         NVfw==
+X-Forwarded-Encrypted: i=1; AL+hErEdEFjx/s3KBZ3zmk5cQrDeaEv7TMvo3pCd9wQFJp3sdmGq//RS+IyiT7sOdvTBb9h1Z8rXPBm2xTlT4iQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGA64rLiqSGqFjVbJn/HgnE2uCliyfLGd1guQlYC0IpLGJ1/gDM
+	UfkkaPqbSXwwxTZyqfBd4f6/hxQ1RUw7XW9gyc04TX4qT86aCyDQoIUCKZc6Tvie2PHCQN6kbkD
+	Kn6v7+yeq08BaQI/0EkxH6f5f2qaaGnQ=
+X-Gm-Gg: AZFdTZeMKTE/Q7ehoRGcDmn7ESRRDJPjiaf/vJczwHp2aCuV30nVithk8YEFEHqKbDx
+	UiKKCIaBU0+frj0ISbg4+GMDJhfr0OZmT0DaDzc6kw2+6S7HWAXe/99oqYuEutrankk6FMWYfKu
+	18HB1WLsoA7IC6mBQupJQimuL1lLltf+5TaerUGpcAXsWu/+otDyfUSXsYK7Xrmbw8afEBHvsq/
+	gkj4eqzz0uFnyo8wmDDYw8V0lGFK+fYX+TNbhUXAN4F8nfN0SDU4iQFC7mC1Luhi6szq21xgyPT
+	74qtPI+HxAGOJL6MJ62zSIwz+DJ7VlHIBpnKEsmkcspvqnkEWnMMftb3XYx3BVdoyZIXKRkBP90
+	Z+RqX7DkTDkYqGKs/VqyyDndq9/yXmKZZ7T9yZvUjnPrAo+C83XqVUf/aSLie/VTTKo7YC8R/0r
+	craoYFKjCT6VTTNkEKUGXkSfmyIVI9EeyOecmhcb24i0IWI0415j+q4lzJ7FdK05WLBmVItrpey
+	fmkltaJUcl2d3jQSPugFvJvQ2xPaepQRemjSb9hRIM=
+X-Received: by 2002:a05:690e:a43:b0:682:565d:f584 with SMTP id
+ 956f58d0204a3-682565dfd5amr1026162d50.95.1798431915534; Sun, 27 Dec 2026
+ 20:25:15 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 28 Dec 2026 05:25:14 +0100
+In-Reply-To: <179828493221.3287.13577670663713795617@kernel.org>
+References: <179828446712.377.14245712116673847307.ovpn-tcp-ulp-v1@b4> <179828493221.3287.13577670663713795617@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,297 +109,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: bjkjy-exc13.internal.baidu.com (172.31.51.13) To
- bjkjy-exc3.internal.baidu.com (172.31.50.47)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
-	s=selector1; t=1798431636;
-	bh=10vRR8wAov2VgmbsBaVRsGDa4S2WGYthhibJWJhLIDE=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
-	b=TIdykeFiGc4WIc8uAjPGn1V9vAkGFBPh4HOkPktlxP3X3VNMx3ozLER/G3MnF6j+3
-	 CdozN85Ms6swyaomFgxXkjFMk4SInDJkJ64caWoqVMjG7SvgVpCvJwcGu1ijFrg2r+
-	 lU7jIFzm6K5ya4AdBEuFziNQx5OA6f7vUoCs/DpIk+yh2lgLmGTQheZFjCH2jF8umY
-	 11+iOjyrgFNWl/aPh45ghiHqCnxsvUTFMhHb2rWrRGbP/GH4vp+qooyQCoKCiP81Bq
-	 CdJYwutlEF23146nhtVrtcVTR/wMzNel1mxqbhNfcFXtIlBrdPy1B13CLl5D9hOZLb
-	 TiORFdEKp2oDg==
+From: bin luo <luob87709@gmail.com>
+Date: Mon, 28 Dec 2026 05:25:14 +0100
+X-Gm-Features: Aa3M54porLGR-hpOUokpvUStOv9_WETTPYkJUhQ-tbkCQ21fMz7ZUmZnMBVO70U
+Message-ID: <CALa7h7G4EGGL-VdRORkyUebHD=jb7Qm_yBCUUNr6d0x-5XXupQ@mail.gmail.com>
+Subject: Re: [PATCH net] ovpn: disallow TCP ULP stacking on ovpn sockets
+To: netdev-bot+sinfo@kernel.org, Bin Luo <luob87709@gmail.com>, 
+	Antonio Quartulli <antonio@openvpn.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Neal Cardwell <ncardwell@google.com>, Ralf Lici <ralf@mandelbit.com>, 
+	Sabrina Dubroca <sd@queasysnail.net>, Kuniyuki Iwashima <kuniyu@google.com>, Simon Horman <horms@kernel.org>, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Li RongQing <lirongqing@baidu.com>
+This issue was found through static analysis and manual code review of
+ovpn's sk->sk_prot swap/restore lifecycle against TCP ULPs.
 
-__swiotlb_find_pool() linearly scans mem->pools and the per-device
-transient pool list on every unmap/sync. With thousands of transient
-pools this becomes a measurable background CPU hotspot.
+It was reproduced at runtime on v7.4-rc4 in a KVM guest over loopback
+by attaching an established TCP socket to an ovpn peer, installing kTLS
+via setsockopt(SOL_TCP, TCP_ULP, "tls") with TLS_TX/TLS_RX keys,
+sending a payload with MSG_MORE to leave an open TLS TX record,
+deleting the peer via OVPN_CMD_PEER_DEL (which restores sk->sk_prot to
+tcp_prot), and closing the socket.
 
-Index all IO TLB pools in mem->pools_xa keyed by PFN and look them up
-with xa_load() in __swiotlb_find_pool(). Retain the list traversal as a
-fallback if XArray node allocation fails. A partially completed range
-store is harmless for the same reason: the pool is added to the lists
-before it is indexed, so lookups for the unindexed part of its range
-fall back to the lists.  The two-step publication cannot race with the
-deletion of the pool: transient pools are used only by the allocation
-that created them (the allocation search scans mem->pools, never
-dev->dma_io_tlb_pools), so while the pool is being indexed it still
-holds that in-flight allocation, whose bounce address is only returned
-to the driver once the pool is fully published.  A transient pool is
-deleted with its single buffer, so nothing can empty it earlier.
+This bypasses tls_sk_proto_close(), leaks tls_context, and reliably
+triggers WARN_ON_ONCE(sk->sk_forward_alloc) in inet_sock_destruct():
 
-Transient pools are only visible to the device that created them: the
-list lookups scan mem->pools and dev->dma_io_tlb_pools, never another
-device's transient pools. Record the owning device in pool->owner when a
-transient pool is created (%NULL for pools shared by all devices of the
-allocator), and ignore foreign transient pools found in the XArray;
-addresses in another device's transient pool then fall through to the
-lists and return %NULL, as before.
+  ovpn0: deleting peer with id 1, reason 1
+  ------------[ cut here ]------------
+  WARNING: net/ipv4/af_inet.c:162 at inet_sock_destruct+0x5d8/0x7e0,
+CPU#0: ovpn_tls_qa/95
+  Modules linked in: ovpn
+  RIP: 0010:inet_sock_destruct+0x5d8/0x7e0
+  Call Trace:
+   <IRQ>
+   __sk_destruct+0x76/0x6d0
+   tcp_v4_rcv+0x333b/0x3d00
+   ...
 
-mem->pools_xa is modified only by swiotlb_pool_xa_insert() and
-swiotlb_pool_xa_remove(), which both hold the xa_lock with interrupts
-disabled; readers never take the xa_lock, as xa_load() is RCU-based.
-The transient-pool insert can run in hardirq context, and
-xa_store_range() takes the xa_lock with a plain spin_lock() regardless
-of the XArray lock flags (those only control how the lock is reacquired
-after being dropped to allocate nodes), so the helpers disable
-interrupts explicitly, which is equivalent to acquiring the xa_lock
-with spin_lock_irqsave().  Removing a pool cannot fail: erasing a range
-with xa_store_range() never allocates memory, so no stale entries can
-result from a failed removal.
+With the patch applied, both stacking orders (ovpn->kTLS and
+kTLS->ovpn) and concurrent attach vs setsockopt(TCP_ULP) races are
+rejected, and closing the socket produces no warnings.
 
-The XArray of the default allocator is initialized statically next to
-the lock and the pool list it mirrors; the reserved-memory allocator
-initializes its XArray when its io_tlb_mem is allocated, so every
-pools_xa is fully initialized before it can be used.
-
-swiotlb_exit() removes the default pool from the XArray before tearing
-it down, so that no entries for the torn-down pool are left behind.
-
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
----
- include/linux/swiotlb.h | 13 +++++++-
- kernel/dma/Kconfig      |  1 +
- kernel/dma/swiotlb.c    | 81 +++++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 94 insertions(+), 1 deletion(-)
-
-diff --git a/include/linux/swiotlb.h b/include/linux/swiotlb.h
-index 5f24edf4..f035f07 100644
---- a/include/linux/swiotlb.h
-+++ b/include/linux/swiotlb.h
-@@ -9,6 +9,7 @@
- #include <linux/limits.h>
- #include <linux/spinlock.h>
- #include <linux/workqueue.h>
-+#include <linux/xarray.h>
- 
- struct device;
- struct page;
-@@ -69,6 +70,9 @@ extern void __init swiotlb_update_mem_attributes(void);
-  * @node:	Member of the IO TLB memory pool list.
-  * @dyn_free:	RCU work item used to free the pool from process context.
-  * @transient:  %true if transient memory pool.
-+ * @owner:	Device that exclusively owns this pool. Only transient pools
-+ *		have an owner; %NULL means the pool is shared by all devices
-+ *		of the allocator.
-  * @cc_shared:	%true if the pool memory is shared for confidential computing.
-  */
- struct io_tlb_pool {
-@@ -85,6 +89,7 @@ struct io_tlb_pool {
- 	struct list_head node;
- 	struct rcu_work dyn_free;
- 	bool transient;
-+	struct device *owner;
- 	bool cc_shared;
- #endif
- };
-@@ -102,6 +107,10 @@ struct io_tlb_pool {
-  * @phys_limit:	Maximum allowed physical address.
-  * @lock:	Lock to synchronize changes to the list.
-  * @pools:	List of IO TLB memory pool descriptors (if dynamic).
-+ * @pools_xa:	XArray of IO TLB pools, indexed by PFN. Modified only by
-+ *		swiotlb_pool_xa_insert()/swiotlb_pool_xa_remove(), which
-+ *		hold the xa_lock with interrupts disabled; readers use
-+ *		xa_load() and never take the lock.
-  * @dyn_alloc:	Dynamic IO TLB pool allocation work.
-  * @total_used:	The total number of slots in the pool that are currently used
-  *		across all areas. Used only for calculating used_hiwater via boot
-@@ -123,6 +132,7 @@ struct io_tlb_mem {
- 	u64 phys_limit;
- 	spinlock_t lock;
- 	struct list_head pools;
-+	struct xarray pools_xa;
- 	struct work_struct dyn_alloc;
- #endif
- #ifdef CONFIG_DEBUG_FS
-@@ -161,7 +171,8 @@ static inline struct io_tlb_pool *swiotlb_find_pool(struct device *dev,
- 	 * If a SWIOTLB address is checked on another CPU, then it was
- 	 * presumably loaded by the device driver from an unspecified private
- 	 * data structure. Make sure that this load is ordered before reading
--	 * dev->dma_uses_io_tlb here and mem->pools in __swiotlb_find_pool().
-+	 * dev->dma_uses_io_tlb here and mem->pools or mem->pools_xa in
-+	 * __swiotlb_find_pool().
- 	 *
- 	 * This barrier pairs with smp_mb() in swiotlb_find_slots().
- 	 */
-diff --git a/kernel/dma/Kconfig b/kernel/dma/Kconfig
-index c73f280..1289cfb 100644
---- a/kernel/dma/Kconfig
-+++ b/kernel/dma/Kconfig
-@@ -112,6 +112,7 @@ config SWIOTLB_DYNAMIC
- 	bool "Dynamic allocation of DMA bounce buffers"
- 	default n
- 	depends on SWIOTLB
-+	select XARRAY_MULTI
- 	help
- 	  This enables dynamic resizing of the software IO TLB. The kernel
- 	  starts with one memory pool at boot and it will allocate additional
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index db65e87..c476b7f 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -44,6 +44,7 @@
- #include <linux/string.h>
- #include <linux/swiotlb.h>
- #include <linux/types.h>
-+#include <linux/xarray.h>
- #ifdef CONFIG_DMA_RESTRICTED_POOL
- #include <linux/of.h>
- #include <linux/of_fdt.h>
-@@ -89,6 +90,7 @@ static void swiotlb_dyn_alloc(struct work_struct *work);
- static struct io_tlb_mem io_tlb_default_mem = {
- 	.lock = __SPIN_LOCK_UNLOCKED(io_tlb_default_mem.lock),
- 	.pools = LIST_HEAD_INIT(io_tlb_default_mem.pools),
-+	.pools_xa = XARRAY_INIT(io_tlb_default_mem.pools_xa, 0),
- 	.dyn_alloc = __WORK_INITIALIZER(io_tlb_default_mem.dyn_alloc,
- 					swiotlb_dyn_alloc),
- };
-@@ -414,6 +416,71 @@ static void swiotlb_init_io_tlb_pool(struct io_tlb_pool *mem, phys_addr_t start,
- 	return;
- }
- 
-+#ifdef CONFIG_SWIOTLB_DYNAMIC
-+
-+/**
-+ * swiotlb_pool_xa_insert() - index a memory pool for lookup
-+ * @mem:	Software IO TLB allocator.
-+ * @pool:	Memory pool to be indexed.
-+ *
-+ * Index the pool so lookups do not need to walk the pool lists. A failure
-+ * to allocate XArray nodes is harmless: lookups fall back to the lists.
-+ */
-+static void swiotlb_pool_xa_insert(struct io_tlb_mem *mem,
-+				   struct io_tlb_pool *pool)
-+{
-+	unsigned long first, last, flags;
-+	void *err;
-+
-+	first = pool->start >> PAGE_SHIFT;
-+	last = (pool->end - 1) >> PAGE_SHIFT;
-+
-+	/*
-+	 * xa_store_range() takes the xa_lock with a plain spin_lock(),
-+	 * regardless of the XArray lock flags, so disable interrupts
-+	 * explicitly, which is equivalent to acquiring the xa_lock with
-+	 * spin_lock_irqsave().  This is safe because these two helpers are
-+	 * the only writers of mem->pools_xa and both hold the xa_lock with
-+	 * interrupts disabled, while readers never take the lock (xa_load()
-+	 * is RCU-based).
-+	 */
-+	local_irq_save(flags);
-+	err = xa_store_range(&mem->pools_xa, first, last, pool, GFP_ATOMIC);
-+	local_irq_restore(flags);
-+	if (xa_is_err(err))
-+		pr_warn_ratelimited("Failed to insert swiotlb pool at %pa\n",
-+				    &pool->start);
-+}
-+
-+/**
-+ * swiotlb_pool_xa_remove() - remove a memory pool from lookup
-+ * @mem:	Software IO TLB allocator.
-+ * @pool:	Memory pool to be removed.
-+ */
-+static void swiotlb_pool_xa_remove(struct io_tlb_mem *mem,
-+				   struct io_tlb_pool *pool)
-+{
-+	unsigned long first, last, flags;
-+	void *err;
-+
-+	first = pool->start >> PAGE_SHIFT;
-+	last = (pool->end - 1) >> PAGE_SHIFT;
-+
-+	/*
-+	 * Storing a NULL entry with xa_store_range() erases the whole range
-+	 * and cannot fail: erasing never allocates memory.  As in
-+	 * swiotlb_pool_xa_insert(), disable interrupts around the call.
-+	 */
-+	local_irq_save(flags);
-+	err = xa_store_range(&mem->pools_xa, first, last, NULL, GFP_ATOMIC);
-+	local_irq_restore(flags);
-+	if (xa_is_err(err))
-+		pr_warn_ratelimited("Failed to remove swiotlb pool at %pa\n",
-+				    &pool->start);
-+}
-+
-+#endif /* CONFIG_SWIOTLB_DYNAMIC */
-+
- /**
-  * add_mem_pool() - add a memory pool to the allocator
-  * @mem:	Software IO TLB allocator.
-@@ -426,6 +493,7 @@ static void add_mem_pool(struct io_tlb_mem *mem, struct io_tlb_pool *pool)
- 	list_add_rcu(&pool->node, &mem->pools);
- 	mem->nslabs += pool->nslabs;
- 	spin_unlock(&mem->lock);
-+	swiotlb_pool_xa_insert(mem, pool);
- #else
- 	mem->nslabs = pool->nslabs;
- #endif
-@@ -668,6 +736,7 @@ void __init swiotlb_exit(void)
- #ifdef CONFIG_SWIOTLB_DYNAMIC
- 	io_tlb_default_mem.can_grow = false;
- 	cancel_work_sync(&io_tlb_default_mem.dyn_alloc);
-+	swiotlb_pool_xa_remove(&io_tlb_default_mem, mem);
- 	spin_lock(&io_tlb_default_mem.lock);
- 	list_del_rcu(&mem->node);
- 	io_tlb_default_mem.nslabs -= mem->nslabs;
-@@ -947,6 +1016,14 @@ struct io_tlb_pool *__swiotlb_find_pool(struct device *dev, phys_addr_t paddr)
- 	struct io_tlb_pool *pool;
- 
- 	rcu_read_lock();
-+	pool = xa_load(&mem->pools_xa, paddr >> PAGE_SHIFT);
-+	/* Transient pools are only visible to the device that owns them. */
-+	if (pool && pool->owner && pool->owner != dev)
-+		pool = NULL;
-+	if (pool && paddr >= pool->start && paddr < pool->end)
-+		goto out;
-+
-+	/* Fall back to the lists for pools not present in the XArray. */
- 	list_for_each_entry_rcu(pool, &mem->pools, node) {
- 		if (paddr >= pool->start && paddr < pool->end)
- 			goto out;
-@@ -971,6 +1048,7 @@ static void swiotlb_del_pool(struct device *dev, struct io_tlb_pool *pool)
- {
- 	unsigned long flags;
- 
-+	swiotlb_pool_xa_remove(dev->dma_io_tlb_mem, pool);
- 	spin_lock_irqsave(&dev->dma_io_tlb_lock, flags);
- 	list_del_rcu(&pool->node);
- 	spin_unlock_irqrestore(&dev->dma_io_tlb_lock, flags);
-@@ -1387,10 +1465,12 @@ static int swiotlb_find_slots(struct device *dev, phys_addr_t orig_addr,
- 	}
- 
- 	pool->transient = true;
-+	pool->owner = dev;
- 	spin_lock_irqsave(&dev->dma_io_tlb_lock, flags);
- 	list_add_rcu(&pool->node, &dev->dma_io_tlb_pools);
- 	spin_unlock_irqrestore(&dev->dma_io_tlb_lock, flags);
- 	inc_transient_used(mem, pool->nslabs);
-+	swiotlb_pool_xa_insert(mem, pool);
- 
- found:
- 	WRITE_ONCE(dev->dma_uses_io_tlb, true);
-@@ -2082,6 +2162,7 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
- #ifdef CONFIG_SWIOTLB_DYNAMIC
- 		spin_lock_init(&mem->lock);
- 		INIT_LIST_HEAD_RCU(&mem->pools);
-+		xa_init(&mem->pools_xa);
- #endif
- 		add_mem_pool(mem, pool);
- 
--- 
-2.9.4
-
+Thanks,
+Bin
