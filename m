@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454388;
-	b=X7JF5GHTu92aE+x4od0EVeVhKWEl00szFy0L+Fe8fATByQ3Oo0qC9ph+Ow0P87LXI+Ot
-	 FLLQNjeQBNr2RWajVN7AqNSJjGn4PKEydJAKl9GYCuhJ/5MmvpNW5gAcbpGbAJQO9QoEV
-	 VqThX+YPRZnJqP5zEkKYbXluGXiUq76BO66+DRP86K7n2+i2U5wvuE4XnascfbJ8Sbpww
-	 Ug+ZiJm+zu3eZuB1ASyUfvuX4gFPBWx9lPBNjkcsKaPhehh6IlSlll85b9MkJ70EueLEm
-	 6ytx9RnlWxzbwL7jHTVm1O7s6GIrp6qptsFKhE9e04DShaWO/uiKKAJte5/BWeUAO3Q==
+	t=1798454397;
+	b=a7jL/MBeUsTMGIdSPvSYcw3FAB+JbphTw+ABMKLwAf0OXUlTUq0ZQZF9t1uTWTSsi+U8
+	 VewBH2yKlfoS4hdareJPDty321F1Mo1yxOQ3duDoNnN+AW+RVNNU2OW9Rv876aMmkqxup
+	 P04fNNK8vLcPAUBqPl6uGCvF3K7Hd5gifp5PGr7aJeBmnqxA4yh7F80oAhPsiTxj/Fmu1
+	 ufdGI7s2+Pd5SwIpnyoUeSyjUWNiCBhy/KkiD3QHDxsynbhxXtSsNfPKp9N992qBYmWdz
+	 1WQrkUPC0kDUGG+dblqXeAs1QneFS0zInUb8/zQqa5ngToLpeT9wqR5Xhs6ivq+5jfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454388;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=k/Ihzy80fbMDzjaTr8kB571OTp+0IOmIz/Xe0yjNWrc=;
-	b=LFxXOu87EnhPtziEjixy9WEkS5ax8CFDTqnctacpokRhQ8UWPxxob6AuQb8TaARknxjN
-	 nAXwVFsgj0e4Z+77HCM0w0qraFbK+25VxqEuCTZyHrl6FTJI9ODvQPbx5dTZb62ogtwLc
-	 wchfwaqtLOy6Mr9jmGLspBaITLsYG0OYQ7ieSm9npqPr/DJ9AJCjbHvAja9UNTR9es59E
-	 5WVx5qgFk8kthcLbIa4GHVS7oBZO/mEqea5foBu3QKdXowbazc1inAAytalP3DomT8P1q
-	 9sDsqilJHeE98M0b0EvYmGBiMX2iEMRHh9F1zKrwebXvdT0kBMiHPW3nJbiM/Iat9JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454397;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VrX/BLjYU7xWEHk5PtbbdbKVLQDOPu2PZrCMeBcxTDE=;
+	b=Bc1InIO6A0pf5tJD6WDomS4I8eSOyJoHITiQJWaGngv3hHnMtegaTEXuAxzNDSqv0x/L
+	 wX/01WqlphtNKgO5a3bMpUBLz+ANmroDcrV/j1Wdh1m9qLeOcQK+c1xh+1XSAD7LYktIm
+	 OlJHUOjmNlYCZK1l2TbGqqmgKDfT86D6hD9ogV6cW/iVsiQtluvBKZvIqQBezELPf2kys
+	 D9VhvdEdNZ/NsSTvVBZ8D725UXMTz/yUE9KBwNkbKkoLLJvwJxcP1rVPZFvqNDWPqaSOm
+	 DNn+3vzd16Czf8aZjCDLa4i5gPPRDf7yQXQTuEo7XUeKELD1yyRGaEeCw6iRgeHPB7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=Tsy6G7Ha;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HNDpm4Rq;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE33606A31F;
-	Mon, 28 Dec 2026 10:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE33606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F1B9606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:39:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F1B9606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=Tsy6G7Ha
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=k/Ihzy80fbMDzjaTr8kB571OTp+0IOmIz/Xe0yjNWrc=; b=Tsy6G7HaugYU
-	qo9jImTyXTAggUtFFa2lF6CfBeg1AUS5g31u7NI3dULxa7OClNHjDWa4vzqoJoHDeU2HL801LNBsQ
-	coaDh73bQH1zNInKW8yVJyCU9UHIHgDNfasCNIG7YDe+jTdJyJr1FQ+OY9psEch9aHu95mb9iHUdf
-	fgJMxVDJ5GKGRRdbS9uXjQJw6DxAyV9GL/1HbQMssUg/FQvyl0eA1heW1Mzhe2MRu7dgnfMIhaVle
-	5izMVBercONm+qljqGaOVBervdhxhH45EOXlpJ6QtrL6TOIrFp+tFibpQyjAOSVl3lF4Jb1aXL4OC
-	HkxRBYQJp+J3cfU2nJwCgg==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xi88U-00BxQn-0y;
-	Mon, 28 Dec 2026 11:39:37 +0100
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: shuah@kernel.org,
-	kees@kernel.org,
-	akpm@linux-foundation.org
-Cc: linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Aleksei Oladko <aleksey.oladko@virtuozzo.com>,
-	Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Subject: [PATCH v2] selftests: do not override CFLAGS set by the build environment
-Date: Mon, 28 Dec 2026 12:39:36 +0200
-Message-ID: <20261228103937.3796930-1-eva.kurchatova@virtuozzo.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HNDpm4Rq
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so2193084f8f.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:39:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798454395; x=1799059195; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VrX/BLjYU7xWEHk5PtbbdbKVLQDOPu2PZrCMeBcxTDE=;
+        b=HNDpm4Rqj8QtkFsC/UjRzjGy499i3eipGPUlNKBsKJrJw3CbLMDO4KlJOQex0KsQzK
+         ZuPLIEiUfkM5cjAGSix6BslBeyWh6HXHABao4cWoOs68p7va2QmyVIOYiEiRK10tU4lG
+         LTMeMkJxrkRKL3rvuewlMc/bFmyO8Hr0M6rbj7cV2oHQM8yKp+g7nJMGseQ8JqWvec+x
+         RadAURFDE/DZzVw2zBe+IMJz1dhtIKAPAvzkKwii5b4GDS3snRzdNr5XAN/NrX8mrQ7+
+         Wim3CrxWBjVN1Gyr2tbp6818DaerJXvvHOVw9g4/tOvWpqyKQDeJAVZeANon+mdXAloq
+         YoXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798454395; x=1799059195;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VrX/BLjYU7xWEHk5PtbbdbKVLQDOPu2PZrCMeBcxTDE=;
+        b=AG+enFfIIC25vnN53eg78+Zjh1Uzf2z5cVKOWYuSKTIvbMgVnxxVbhc7xmdha8h4Lx
+         Krm5wT5x0NLy7S0oiaIOVcwRQPyplWhZLSL2qridBvFqUolbKg3BfyXMU+NwDsDoVXRY
+         TAnSBwJbZXSAiw1SPix72tmhIpsqIF1icqMm3k8mfdpxEVntnbuXfW7OPdJfDRLg8alY
+         aW2XFXSrinhZiJ4tVQP0btmSbRZxxx+uyKPAZROMecgJA5NEfBsgV3tDgw36UQI3unxH
+         CtGQ5Cugb/T4FpZZAol2kyrpy3t6OH0QOjDGZ+5K3bO8rnzZkew1Co7peXOeZR3VzIzS
+         +5Jw==
+X-Forwarded-Encrypted: i=1; AL+hErH9ar/ZO1gd+bKkYjSbMts52KvJjIX9inb9IZT9Bgo1hnD8khqKdScVrNIdOubJbebYppEKMVHUk+vfbhg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGT42cEzswWUSNhdXb88g+zIr0hGYx79YENurXf0RX0hBuIvTGy
+	AN2aoYhBdGohvwD/EGAA+2CHY6QFNY7Os6gII+ZrhGdnmuLAfiQ6WueS
+X-Gm-Gg: AZFdTZe32+ZmGIk8pV4a7xwZQJwNZjs+/KESwsVFmov4EGpXM1syUM5N4eIqWPoaKkw
+	nDjDjf9MHBI2yW2sueaa4r2BBIqGH4Q80R1fTq2HBi5gi4ZS8YdLQIaMMCEdEAtNIQDepPq8p/I
+	qBsPKgMrDewwCIESbt0fdXJHDJiV/+khnk2cee/hSswX+FpRBc7QmqXAbRTcZVgy7EHx/OZp6IU
+	bpQSYF8OFBguACtCyBlHwH4QwUWtTrmGJdlHHgvEQA76Xq0dldLH4qPnA3Q31Gj9KdofVRIUGhI
+	CKaOn8AX2fZtI6fMfxhEziS569tSJP3vo7RWVM7TGKa1LmrEvvmXmoHRJArmG0cIeN9WT1sWt1m
+	lhCoGE3n2tbuKmm2V2nB83HZpJtApQpUcz92SLwUT/MgOAAugfGCQNz+FtcZnZQ/3XiolYbeGpi
+	R/r58SnS0lk1lqtNVdLCyOW2v1aiBfBylB9Ix6A1rOFJU0wftbazo4IwiKy7y/ZeznJC0VhfAc9
+	tu6SyoA6geDbyU2XzaFWzhs0SSLb53UWkyU/4DCUB5/KCWZUvbn6xSxXjnzN0WabpdPa0SwfZtS
+	IsrlasyU16+/93/W8OtAQ19Zci8sz2ifGh/JblzHzz9M9ZcFlRJgkvCJSzVUMqgsFsI3AOYQT7/
+	pOJ1vZV8PmLX+xtnC9OrvG3iRpRmTVeXdMnLUIhzn+6hQ5az1or1Ujazrl61MchD27vOf6MRfAR
+	f26p4=
+X-Received: by 2002:a05:600c:3f0d:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdcf85be62mr269655335e9.3.1798454395510;
+        Mon, 28 Dec 2026 02:39:55 -0800 (PST)
+Received: from fast-linux-poke (2a02-1810-4e2e-a00-dcd6-2c06-bf3c-f73c.ip6.access.telenet.be. [2a02:1810:4e2e:a00:dcd6:2c06:bf3c:f73c])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a5c3sm27675149f8f.3.2026.12.28.02.39.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 02:39:55 -0800 (PST)
+From: Igor Klochko <igor.klochko@gmail.com>
+To: wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	noodles@earth.li,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Igor Klochko <igor.klochko@gmail.com>
+Subject: [PATCH] ARM: dts: sun5i: chip: Add the Bluetooth reset GPIO
+Date: Mon, 28 Dec 2026 11:39:52 +0100
+Message-ID: <20261228103952.951895-1-igor.klochko@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,221 +107,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Aleksei Oladko <aleksey.oladko@virtuozzo.com>
+On the C.H.I.P., Bluetooth is missing after a warm reboot and only comes
+back after a power cycle. hci_h5 registers, but the RTL8723BS never answers
+and no hci device shows up. Nothing is logged.
 
-Some kselftests Makefiles assign CFLAGS using 'CFLAGS=...'
-which overrides any CFLAGS provided by the build environment.
+The driver has no way to reset the chip. It opens the port at 115200 baud,
+but the previous boot has switched the controller to another rate, which it
+most likely keeps over the reboot.
 
-If the environment set flags, overriding CFLAGS may result in
-inconsistent compiler and linker options and cause build failures,
-for example when building PIE binaries:
+According to the C.H.I.P. v1.0 schematic, the Bluetooth reset pin is wired
+to PB4 (net BT-RST-N). Describe it as enable-gpios, which hci_h5 already
+pulses before it talks to the controller.
 
-  # export CFLAGS="-fPIE"
-  # export LDFLAGS="-pie"
-  # make -C tools/testing/selftests/ TARGETS=mount_setattr
-  make: Entering directory '/build/kernel/tools/testing/selftests'
-  make[1]: Entering directory '/build/kernel/tools/testing/selftests/mount_setattr'
-    CC       mount_setattr_test
-  /usr/bin/ld: warning: -z pack-relative-relocs ignored
-  /usr/bin/ld: /tmp/ccikConN.o: relocation R_X86_64_32 against `.rodata.str1.8' can not be used when making a PIE object; recompile with -fPIE
-  collect2: error: ld returned 1 exit status
-  make[1]: *** [../lib.mk:222: /build/kernel/tools/testing/selftests/mount_setattr/mount_setattr_test] Error 1
+Tested on a PocketCHIP (C.H.I.P. with a carrier board) running v7.4.
+Without this change the controller did not answer after either of 2 warm
+reboots. With it, it answered after all 16.
 
-Fix this by appending to CFLAGS using 'CFLAGS+=' instead of
-overriding them.
+The cause was found, and this change and its description were written, with
+the help of an AI coding assistant, using
+the schematic, the driver source and boot logs from the device.
 
-The fix is not applied to the Makefiles in x86, riscv, mm, arm64
-and powerpc as they fully define their flags.
-
-Signed-off-by: Aleksei Oladko <aleksey.oladko@virtuozzo.com>
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Fixes: efb09e4ea81a ("ARM: dts: sun5i: chip: Enable bluetooth")
+Signed-off-by: Igor Klochko <igor.klochko@gmail.com>
 ---
+In 1 of the 16 warm reboots with this change, the controller answered, but
+the firmware upload then failed:
 
-Notes:
-    Changes in v2:
-    - Rebased on current mainline: ipc and mount_setattr changed their
-      CFLAGS lines since v1; same change otherwise.
-    - Link to v1: https://lore.kernel.org/all/20260306002100.519673-1-aleksey.oladko@virtuozzo.com/
+  Bluetooth: hci0: Invalid header checksum
+  Bluetooth: hci0: command 0xfc20 tx timeout
+  Bluetooth: hci0: RTL: download fw command failed (-110)
 
- tools/testing/selftests/efivarfs/Makefile             | 2 +-
- tools/testing/selftests/exec/Makefile                 | 2 +-
- tools/testing/selftests/firmware/Makefile             | 4 ++--
- tools/testing/selftests/ipc/Makefile                  | 4 ++--
- tools/testing/selftests/mount/Makefile                | 4 ++--
- tools/testing/selftests/mount_setattr/Makefile        | 2 +-
- tools/testing/selftests/move_mount_set_group/Makefile | 2 +-
- tools/testing/selftests/resctrl/Makefile              | 2 +-
- tools/testing/selftests/safesetid/Makefile            | 2 +-
- tools/testing/selftests/signal/Makefile               | 2 +-
- tools/testing/selftests/timens/Makefile               | 2 +-
- tools/testing/selftests/tty/Makefile                  | 2 +-
- tools/testing/selftests/vDSO/Makefile                 | 2 +-
- 13 files changed, 16 insertions(+), 16 deletions(-)
+That looks like a separate problem and is not addressed here.
 
-diff --git a/tools/testing/selftests/efivarfs/Makefile b/tools/testing/selftests/efivarfs/Makefile
-index e3181338ba5e..f6c412059af3 100644
---- a/tools/testing/selftests/efivarfs/Makefile
-+++ b/tools/testing/selftests/efivarfs/Makefile
-@@ -1,5 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0-only
--CFLAGS = -Wall
-+CFLAGS += -Wall
+ arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts b/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
+index 8c784a2c0..a03dea273 100644
+--- a/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
++++ b/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
+@@ -258,6 +258,7 @@ &uart3 {
  
- TEST_GEN_FILES := open-unlink create-read
- TEST_PROGS := efivarfs.sh
-diff --git a/tools/testing/selftests/exec/Makefile b/tools/testing/selftests/exec/Makefile
-index 607f5ecd9d76..5ce8e2fba79b 100644
---- a/tools/testing/selftests/exec/Makefile
-+++ b/tools/testing/selftests/exec/Makefile
-@@ -1,5 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0
--CFLAGS = -Wall
-+CFLAGS += -Wall
- CFLAGS += -Wno-nonnull
- CFLAGS += $(KHDR_INCLUDES)
- 
-diff --git a/tools/testing/selftests/firmware/Makefile b/tools/testing/selftests/firmware/Makefile
-index 7992969deaa2..dd9acf972cf5 100644
---- a/tools/testing/selftests/firmware/Makefile
-+++ b/tools/testing/selftests/firmware/Makefile
-@@ -1,7 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0-only
- # Makefile for firmware loading selftests
--CFLAGS = -Wall \
--         -O2
-+CFLAGS += -Wall \
-+          -O2
- 
- TEST_PROGS := fw_run_tests.sh
- TEST_FILES := fw_fallback.sh fw_filesystem.sh fw_upload.sh fw_lib.sh
-diff --git a/tools/testing/selftests/ipc/Makefile b/tools/testing/selftests/ipc/Makefile
-index 930a334747a6..bb0a88a7ddb6 100644
---- a/tools/testing/selftests/ipc/Makefile
-+++ b/tools/testing/selftests/ipc/Makefile
-@@ -3,11 +3,11 @@ ARCH ?= $(shell uname -m 2>/dev/null || echo not)
- override ARCH := $(shell echo $(ARCH) | sed -e s/i.86/i386/)
- ifeq ($(ARCH),i386)
-         override ARCH := x86
--	CFLAGS := -DCONFIG_X86_32 -D__i386__
-+	CFLAGS += -DCONFIG_X86_32 -D__i386__
- endif
- ifeq ($(ARCH),x86_64)
-         override ARCH := x86
--	CFLAGS := -DCONFIG_X86_64 -D__x86_64__
-+	CFLAGS += -DCONFIG_X86_64 -D__x86_64__
- endif
- 
- CFLAGS += $(KHDR_INCLUDES)
-diff --git a/tools/testing/selftests/mount/Makefile b/tools/testing/selftests/mount/Makefile
-index 2d9454841644..38361a896363 100644
---- a/tools/testing/selftests/mount/Makefile
-+++ b/tools/testing/selftests/mount/Makefile
-@@ -1,7 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
- # Makefile for mount selftests.
--CFLAGS = -Wall \
--         -O2
-+CFLAGS += -Wall \
-+          -O2
- 
- TEST_PROGS := run_unprivileged_remount.sh run_nosymfollow.sh
- TEST_GEN_FILES := unprivileged-remount-test nosymfollow-test
-diff --git a/tools/testing/selftests/mount_setattr/Makefile b/tools/testing/selftests/mount_setattr/Makefile
-index 2e5b16fcdf10..66e1a0d893b4 100644
---- a/tools/testing/selftests/mount_setattr/Makefile
-+++ b/tools/testing/selftests/mount_setattr/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- # Makefile for mount selftests.
--CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2 -pthread -D_FILE_OFFSET_BITS=64
-+CFLAGS += -g $(KHDR_INCLUDES) -Wall -O2 -pthread -D_FILE_OFFSET_BITS=64
- 
- LOCAL_HDRS += ../filesystems/wrappers.h
- 
-diff --git a/tools/testing/selftests/move_mount_set_group/Makefile b/tools/testing/selftests/move_mount_set_group/Makefile
-index 94235846b6f9..8771a5491ea3 100644
---- a/tools/testing/selftests/move_mount_set_group/Makefile
-+++ b/tools/testing/selftests/move_mount_set_group/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- # Makefile for mount selftests.
--CFLAGS = -g $(KHDR_INCLUDES) -Wall -O2
-+CFLAGS += -g $(KHDR_INCLUDES) -Wall -O2
- 
- TEST_GEN_FILES += move_mount_set_group_test
- 
-diff --git a/tools/testing/selftests/resctrl/Makefile b/tools/testing/selftests/resctrl/Makefile
-index 984534cfbf1b..1d566a91faa7 100644
---- a/tools/testing/selftests/resctrl/Makefile
-+++ b/tools/testing/selftests/resctrl/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- 
--CFLAGS = -g -Wall -O2 -D_FORTIFY_SOURCE=2
-+CFLAGS += -g -Wall -O2 -D_FORTIFY_SOURCE=2
- CFLAGS += $(KHDR_INCLUDES)
- 
- TEST_GEN_PROGS := resctrl_tests
-diff --git a/tools/testing/selftests/safesetid/Makefile b/tools/testing/selftests/safesetid/Makefile
-index e815bbf2d0f4..d3811515d8e3 100644
---- a/tools/testing/selftests/safesetid/Makefile
-+++ b/tools/testing/selftests/safesetid/Makefile
-@@ -1,6 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
- # Makefile for SafeSetID selftest.
--CFLAGS = -Wall -O2
-+CFLAGS += -Wall -O2
- LDLIBS = -lcap
- 
- TEST_PROGS := safesetid-test.sh
-diff --git a/tools/testing/selftests/signal/Makefile b/tools/testing/selftests/signal/Makefile
-index e0bf7058d19c..6c437f95132d 100644
---- a/tools/testing/selftests/signal/Makefile
-+++ b/tools/testing/selftests/signal/Makefile
-@@ -1,5 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0-only
--CFLAGS = -Wall
-+CFLAGS += -Wall
- TEST_GEN_PROGS = mangle_uc_sigmask
- TEST_GEN_PROGS += sas
- 
-diff --git a/tools/testing/selftests/timens/Makefile b/tools/testing/selftests/timens/Makefile
-index f0d51d4d2c87..357077792395 100644
---- a/tools/testing/selftests/timens/Makefile
-+++ b/tools/testing/selftests/timens/Makefile
-@@ -1,7 +1,7 @@
- TEST_GEN_PROGS := timens timerfd timer clock_nanosleep procfs exec futex vfork_exec
- TEST_GEN_PROGS_EXTENDED := gettime_perf
- 
--CFLAGS := -Wall -Werror -pthread
-+CFLAGS += -Wall -Werror -pthread
- LDLIBS := -lrt -ldl
- 
- include ../lib.mk
-diff --git a/tools/testing/selftests/tty/Makefile b/tools/testing/selftests/tty/Makefile
-index 7f6fbe5a0cd5..e9c22dafe5e1 100644
---- a/tools/testing/selftests/tty/Makefile
-+++ b/tools/testing/selftests/tty/Makefile
-@@ -1,5 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0
--CFLAGS = -O2 -Wall
-+CFLAGS += -O2 -Wall
- TEST_GEN_PROGS := tty_tstamp_update tty_tiocsti_test
- LDLIBS += -lcap
- 
-diff --git a/tools/testing/selftests/vDSO/Makefile b/tools/testing/selftests/vDSO/Makefile
-index 1af346ac8708..6935fa80a73c 100644
---- a/tools/testing/selftests/vDSO/Makefile
-+++ b/tools/testing/selftests/vDSO/Makefile
-@@ -11,7 +11,7 @@ TEST_GEN_PROGS += vdso_test_correctness
- TEST_GEN_PROGS += vdso_test_getrandom
- TEST_GEN_PROGS += vdso_test_chacha
- 
--CFLAGS := -std=gnu99 -O2 -Wall -Wstrict-prototypes
-+CFLAGS += -std=gnu99 -O2 -Wall -Wstrict-prototypes
- 
- ifeq ($(CONFIG_X86_32),y)
- LDLIBS += -lgcc_s
+ 	bluetooth {
+ 		compatible = "realtek,rtl8723bs-bt";
++		enable-gpios = <&pio 1 4 GPIO_ACTIVE_HIGH>; /* PB4 */
+ 		device-wake-gpios = <&axp_gpio 3 GPIO_ACTIVE_HIGH>;
+ 		host-wake-gpios = <&pio 1 3 GPIO_ACTIVE_HIGH>; /* PB3 */
+ 	};
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
 -- 
 2.56.1
 
