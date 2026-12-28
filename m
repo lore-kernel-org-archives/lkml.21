@@ -1,93 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.139
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798452062;
-	b=nvL5QwvMN9aA1obV+qRXC49TueMre7bZ3zBywU3oe10gJSIHYJlqCBaWNupqC8rypJoY
-	 VOodhoiawfCf5JYB5mbAl3RPLMg/XRASYWdj0E0KTUxE+guLKa0OMwamsAz8PIRor0G7m
-	 aKbk7ZeYLCd4i7NjY+MbLWxQ+oJBbRqDz88tZTgbaYd5pJJ3RytBWxy4NRLpSnl4TEtuD
-	 cWItyc2E+Gu76/aFpwUdRD/wyKVaXB6mK8REOoQ9ZFISmDcqyl2v7bfTrJclc74Wfphb7
-	 rb0yZjjvWoGFa03evsDPkZZtAaexn6L4qNV5V44upFZIFiB25eGU7jcj0Paio/KPhqg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798452062;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=OwkYnKj13oCYoaCnU5rUlym2Ul9KFNzCM7UXbQZEt/Y=;
-	b=lv6nzNyhOZsG8OhhcIvwDuicUCt3uFhoxxY9d0cK/TbY24IapfngyXVCFu8YWfSUA9rP
-	 TpKaULbgGdvGxjFmk6QroDA3kpbjf9cM6Y6Qh0G/NfSZrKoRF6Fb2/pqOprO6YDoKEcrO
-	 jMgzuQsNowWyWN4hZBC70d0cF9m/599Z8danysi8tofiEiwHGRSEBqU3dwXcBSNxgPFEJ
-	 PpUb7iSMo5cpVnWEdjRRe7H5aB8cgCiJ5jED9p1zgEfC5hp1XT0IPjNzDhLBA9z9IfjEt
-	 2ycMeUZXhobGRxRf5b+agpFkkYpoY7/R/2Kwb4/f+dESp/9HoDtcBzWXSFuisCoThIQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.139
-Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2139.outbound.protection.partner.outlook.cn [139.219.146.139])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.22
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798452379;
+	b=2+E9kGQJT+a0Kc/p/y4YDgxxmgNGbwn9+AxpAJoSXZVo8ejSY84beo53XPbEmLrplUWR
+	 RWJMJbnkt14noM8d3nAHsGn0TBiaXSjnir/aLXWlcd2vI3PxyCCkLdLCvX/LQriTK5MpY
+	 6AAiwVEqOGrt8LgjYgUk8F4cAgLHFmQ/GyyCI80FN0SyAoPnGaDEJCAktdwu9D4pRjsrk
+	 pAmJYdG3e6jczpg8CoS0dDu8GRPEamxiBRudD62+uIxOs6Sq4pssGrbqCisxIIrU2wqkv
+	 YBK0rhJZs0z4ykdAAANGLDCUtN3JmfhmUsvjZ8G2XESPfmJAWekSVz0+XOcTmfVxG6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798452379;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=oL11rN9HIXz5oNkuPafLOxLYdfAT4i5WeI+MMNPbyVg=;
+	b=g6EqXXmQYKCbAPNxkikv/2+pOe8JyBYMQp0ZKB5aKjpoWe4Ug0uG8U0bQU9zUmpmeCCD
+	 CDDfxOJhJ4vWwF0PzneEI+XZrgV8EzXfgQeXUEheppC9o1LAylzeBNTJuBV1PTadAwyzl
+	 9SGv3tbyftwMOhBvqGvIYr+ICfteuEKGJ5PR9Kjxis2KtmpOd6UFY0PRJSXSsQCpEHE0E
+	 Kn2eLZ5vPhmaKLv87d/rTngNeo8SE3+FVycuOKK3XyDA5/yEYdZbDB3IMRvaxCDNOLPDU
+	 R/sgcWMNQtrcRfqJ0dyT6Wyr8HsiFvX3ZX/R0ikm34t3GsDQWGpP3XVf94ierhKAHcQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Aqjq2M1x;
+	arc=none smtp.remote-ip=212.227.17.22
+Received: from mout.gmx.net (mout.gmx.net [212.227.17.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B196606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:01:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B196606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=GO359LuiBuajpFajug78oWhBxJOAUz9vpuqnSp1j9f/B6BAVjtFxwUOCS4AlVM4KPwyerjJkLtoUhvGNuOP6eQ+cDAKOusgrtID/4lsY9eRh4KswB+GfoySw5jsakVNra4GIImb5sCLJuPVkeT8cELAvjw0/PhO5LAGbKDm8+UOGkigsqdxBqOqmcDjW8/kPWxk3liDwwxofasPBjYh7GE/bxBEfpjBXO7OAbk2NqCwjKM5LTrEXcwlgo+T7wAGkaIRWlhUUdrn09pYu5gchlk9yF4gTY2KXhj99Esbf9Pm9Yilg/EXnQEFdRWIwi+sbcDBst7vChaIU8TgV1VhtTQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OwkYnKj13oCYoaCnU5rUlym2Ul9KFNzCM7UXbQZEt/Y=;
- b=DFf2K6gfbH9EhtlJrgMSavBx2BY3ubUWCMRPNpdLDztpP1Jnf8qnOZj18IR/Zh4lbbll9WH2FxFVjlDQUtF6I8wB6ymZfg1ej3xTcc2+HyCgalEVs2DW6fauXgz5waPMFoCksnPLUJ+pBGJ5J3DfbX8WedRnfjzF3pqZVahPSKah3wOnPZR48EbgvWWLkQaGmR1efcv/h6pBlFvNI1f6SVdOwXcfbk8TGm/AYQPrJkyvoqHiwTM/riCsQXedeTgZdKeDK67EPLTy+8tDvNVZdB2K0cgaXznxdYBiLxPx0xYipKiwLgRB0HXn87nLTHGVRL0fZTB+zfAkiNnwmdR5VQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:11::9) by ZQ2PR01MB1145.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:6::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Mon, 28 Dec
- 2026 10:00:49 +0000
-Received: from ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn
- ([fe80::d3f5:bd3b:8597:2049]) by
- ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn ([fe80::d3f5:bd3b:8597:2049%3])
- with mapi id 15.21.0731.010; Mon, 28 Dec 2026 10:00:49 +0000
-From: Liqiang Zhang <liqiang.zhang@starfivetech.com>
-To: Andy Yan <andy.yan@rock-chips.com>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Keith Zhao <keith.zhao@starfivetech.com>,
-	Jack Zhu <jack.zhu@starfivetech.com>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE805606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:06:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE805606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Aqjq2M1x
+DKIM2-Signature:  i=1; m=1; t=1798452376;
+ mf=PGRlbGxlckBnbXguZGU+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:pvRWJBAqQAcVSCOfmsN/CuEmkrrw
+   nn1CnpHhrziVFSlh8TSXll5sJMl9/6SA1zQZW4FDT79OJVIq5vZ5ZwiAjBlipQZpUbY2I3KmZd+
+   lcV6ld4iw4A5cdEf5Rml8Qdkxhoi4zK5/2gC2r/hyHFb7rzXPYsOahTZv0h/gzHBBACExwihxTo
+   9YIIiqqMS4sYAfZkrQtRazE4hEtaY75imSFvzHfvQYg3eCYUduwDblLzWT2Fk+ty/9bjZUBnisG
+   jczzIfnqjPuJEmcPgIBKOhKs6H92Rj6ONi+BepRD+mfjkWA28V2ExOzkE5w1u7LuFhfQ1C8gbAy
+   HZ6xdUCm4DEdCg==;
+Message-Instance:  m=1;
+ h=sha256:
+   XgnKAEDONV3w/7KUBecLHOiqwMDcaXod0jqKep18F8U=:
+   kLleQK/U034sUSZW9UJcl1X97P5Vx8xg61lZhxvoD6Q=,
+  sha512:
+   SD5PYPyCDGJpKj0ufdPvknPzecvErOL3bLK8ISEAe3zvP0S8tQX4mw/zxxRMh4pKvEafJLc9wQWy7RSTUlQelg==:
+   BWLF3THYjvpJskaVszpiGnn6mubUil1mROXYHwSC+xwhxTyxfYe1IBoM4s3n04QzA+zwYbWu4v08na+CWGQX3Q==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1798452359; x=1799057159; i=deller@gmx.de;
+	bh=oL11rN9HIXz5oNkuPafLOxLYdfAT4i5WeI+MMNPbyVg=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
+	 References:MIME-Version:Content-Type:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=Aqjq2M1xAWhRCdvHqZsD/iGWmiDr2qsYiaYy1lbpsB7K499Y4T8sx5FUQ1zzuaUS
+	 4pFLE8s8ZOtF6PVHQht8DfGu2JdXvGCylgTDcaJwYBW6yOWI+toWELeJF2zmut+tc
+	 U6ZU9nZ960QynUy6zIQS2fuGU3vQDJxTo4w9RyUV3zmqrWNZ5bbeDvVUJJ9LOjM0P
+	 +fUtbrjWPvJeRtAxEebOe29ZRhaQza9pog2/zNDOQBwies2oU1opFitx2pPC+IF9W
+	 v72O8RLRswWPPdkC/M/nUKOthwPDD2VZtxgaVjMGJZQ+wQnz1g6OE5jrjykauhIkr
+	 Kap8z8maPrHj37L2xQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MhU9j-1yClfg2Nsp-00nfUS; Mon, 28
+ Dec 2026 11:05:59 +0100
+From: Helge Deller <deller@gmx.de>
+To: linux-fbdev@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: RFC: drm/starfive: upstreaming plan for JHB100 DW DPTX (BMC-side DP engine shared by hosts)
-Date: Mon, 28 Dec 2026 18:00:40 +0800
-Message-ID: <20261228100042.60048-1-liqiang.zhang@starfivetech.com>
-X-Mailer: git-send-email 2.43.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: BJSPR01CA0009.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:c::21) To ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:11::9)
+	Bernie Thompson <bernie@plugable.com>,
+	James Sawyer <james@jamessawyer.co.uk>
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] fbdev: udlfb: make the edid attribute writable only by root
+Date: Mon, 28 Dec 2026 11:05:58 +0100
+Message-ID: <179845230590.10519.14367727621358222234.b4-ty@b4>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261223-udlfb-edid-perm-v1-1-5b0d277e11c1@jamessawyer.co.uk>
+References: <20261223-udlfb-edid-perm-v1-1-5b0d277e11c1@jamessawyer.co.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,161 +90,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZQ2PR01MB1322:EE_|ZQ2PR01MB1145:EE_
-X-MS-Office365-Filtering-Correlation-Id: a9721259-3985-4da2-9c95-08df64c97346
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|52116014|7416014|376014|261223233116899003|23010399003|366016|1800799024|56012099006|261026140227099003|261022105027099003|261022075727099003|261026121527099003|261028144727099003|261021123027099003|261021121427099003|6133799003|3023799007|18002099003|261009221227099003|261009223027099003|261102123227099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	0tTH+ob+FHhwoxkwf1MxBsAfCCdUXFQK0XHUFgUz+uyLNzlXS1num/YgQ6dCP1CX3psL5YVkCXmmNnRpSi5zYagNKlGQS19UT2ed5pBVcWRCXTy9fsryMU/GFEihd4iGkfMx1g8S3NZhYjZQLTelGmPalvocuB1YvmNGdog++h9LUQ5w2b/Iyxw2xtHdNgroCNe2pxt1L0SB6n5/WF2XnTXyYWkhRZzM3kbHBIZDGGjUWsLUO1DxReZGqpqVAoAnTOYodZddpoEN+wgyZTJZF0aPU2lFdF4Oo0Jm39mbCSDy+2lIMsCiw7yPyNxHZ9/iP76zNM8I3TpwekHmsZJj+2s0gzZ35r66cCmmJ9Ndbvs6PeCjG89euJBx8w2PEnWj5CO8TB+9dDOzW1bv/hJDVYAygdsNiHBgFwxCEY53gDeRbFJAHnhehtAULsLQkSr+U1AZAcXhSfNzCMBKC/2DB3VyB0cA+yfQUeVhgu4mEXhDCcPmI3W2XMSV7Ag3ukOdNe2ci4hQFTYUaTc2mHoRB0a4Bb5xteX0JquD0M7euxlkLnSvvBqEMxyVP2VlGeG9
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(52116014)(7416014)(376014)(261223233116899003)(23010399003)(366016)(1800799024)(56012099006)(261026140227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261028144727099003)(261021123027099003)(261021121427099003)(6133799003)(3023799007)(18002099003)(261009221227099003)(261009223027099003)(261102123227099003)(38350700014)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?NJ/3H21pgkrilz6mNOeFHwt9yR7MO4NdNYh/wbOpK6Gi39soPyIjA9Mn4Lr1?=
- =?us-ascii?Q?QxIPjamJt/u0V5jCOIpjtZi/WpWDHhT7ekdjs6smS51YR4i3PKEEY/WtCLB3?=
- =?us-ascii?Q?TvHw/vpqX1fFtZuiq3904LOyPQxgP8bBIQ/cIB9zambcGYOiRbLRfznXfAvu?=
- =?us-ascii?Q?uUYFCdgsVk4Ze5IhEGNZVbo8+BbW99p5SzIb8cYo/lTu39/9cKcHasd7udyw?=
- =?us-ascii?Q?06OK/PAgtZ9taHyzeL3QgFsvEuOU5U+cSI4w8sW9qOG/Zo85aUho8N16gDhE?=
- =?us-ascii?Q?REwv5qVibhpeh8x3jP3yvaQiJU6lbqt7WD3li11xQWbAPOz94P3q9UMZjNkJ?=
- =?us-ascii?Q?rvCewyRp7/MdkFrKTX7JjSLLtAkeEMN0EDcN3xnq7v51gdqCbuwgatj4LIGO?=
- =?us-ascii?Q?Zjue75hR6trBiYCqWn15q6OJWXwCjU6zAEqzC1ZB8kYoCXlc2MoQgLHWGPoS?=
- =?us-ascii?Q?1OlcjB7MOzSQoNOO1PoL4HdU161zbWEvVXlnXjtwtHWNdLr9/6BO6TS4vr0R?=
- =?us-ascii?Q?rB6Lh/d6A9iYl+E0DAv8//PzMA2kclFQy+U4kCc+Fspf0vo6cvzDDBoACFD0?=
- =?us-ascii?Q?SnBBpk4oDf/XkeXu1xPOLOQ9Ux+GqhMfhv0Ibyuedd+s75T5AIn8B9H8kl+v?=
- =?us-ascii?Q?V7u3+x05B3XhoVcYtR29mMglDhULjys1dynCzaq6A2df2LpOx6np4HkBnSXv?=
- =?us-ascii?Q?YSrGKTRSMsY/wYVkLU8qoLgaQ2fDgzv2kZwxMr3W40oPbFgrXMVICd1Mp3t9?=
- =?us-ascii?Q?c6kJp66aVyLFRZ+c3QdSasGm5/H2JaeS1urDC93TBi9cIFim+BGoC/ez+Qkq?=
- =?us-ascii?Q?6oGWlUdjIHaFXrvXsAbFNlJ4eTQ2QUWZzSrW2AyxQgn+k6/vXORBeCLRLxjK?=
- =?us-ascii?Q?mAIFd4TeSOxRJqRWsC/7ZJKuVB9fk2gYU8oY7nDemqLmi71/w1UO8eBUZwQU?=
- =?us-ascii?Q?xfvqX3jBYexLtEP1CupFRuXkjGhHNnITZy3dZooQI2c31WfMWqg7ZTT44xY0?=
- =?us-ascii?Q?b2Yv+9XHsOvFmDU8cUfuyl5pgYh7Enh4E3RoPkC3o4RoiSIihJlGbH8vjDtT?=
- =?us-ascii?Q?GD599rCU8ZIfD3EffRawIxudObnwHwYLLx8cO659CkKCop8UoKYLPNEvylBD?=
- =?us-ascii?Q?uNqJXNgvz9zVotmNdqrRMoEgkiMB/5vM3qygx1YVQYSr4jN+1+kxku0RNTcs?=
- =?us-ascii?Q?/xQD3Zj/sCsZIvJtX9VORDxwUJOgm2LGUAx4k1PWxX8VIbimPdLwDbt9AmFL?=
- =?us-ascii?Q?81xJ0uvdzrZl7+bi9G1Nj2hJqRYG+xPKyzxqVBj3GG2ygPVqBAzdvwI3BrIA?=
- =?us-ascii?Q?UNhPDFT4jDllpmx8o7xzDIj+WZzCXkNlrTylXLnM1AWgNQNlKP0z1aYZfHus?=
- =?us-ascii?Q?jh14UH7LaVWYYZFFcd8vbTSSmABfeimslRzd5NfWnHWzC/7txu3qIZUTaMwE?=
- =?us-ascii?Q?M4Ysri14s7AWy66tEuUKTqFPw9gnARI2bPitHu5iOKzlzQaj28jLRVIwkKtF?=
- =?us-ascii?Q?G+XOi0G7JyVaRa8/BXdlCVdbuorcTQBvBxRrDT0ViCYa0PZCCZmrYxnyFiFc?=
- =?us-ascii?Q?oC1uOtFUiolyjyQ1TV+jj+AbY/iSi2C8zgLob5CfIOJhMXPdYAdvUohKSAaf?=
- =?us-ascii?Q?rrbuoc3FTmeW2QYChwdrin/8CAS+M8M86Vkm6k4BODKnISxueObL4oUi52yz?=
- =?us-ascii?Q?sul2aN7/h5jv8GQ9td2JKDHWPiYLs1Bari5PhN8WWjGKwW0F/Io5CRFrrEdY?=
- =?us-ascii?Q?Fh8U4OxjwNI25MXUaS7xFXcCfFemels=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a9721259-3985-4da2-9c95-08df64c97346
-X-MS-Exchange-CrossTenant-AuthSource: ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 10:00:49.6201
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BKmua7lD5K3rnx0JLWZJie8siwpmmS0YRfTLixjrxVqLAI/kC0Ap5/Sa+RdLWDhUgewgVvMUlPSPTbbw8yRC2C7JFCtrpHvIxWQBdye4Ak0=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ2PR01MB1145
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:wDTtq4xm5ZwzM/ktmQ/bokl4AWp0D8fn/V3yuqB+DX2ykqMIGzl
+ oq1a8R/m8YFUT0mVxBKygcSnmnITDtA739xNQ/YuTLeTqZE2+bmahfShhnecBdxa+Wy8N1g
+ ooY4ir30FeulNhwpCmsyEKahLlYtWuWgiVOG0VX08MrPCT6tlXRxLmhK9K62PwLMjuutLE3
+ tMS1isXriQvooxYkwgC8g==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:VnLLoVZFjRc=;u4dHyLwBNFlSBbsArVHMPlehqqF
+ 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
+ mokt8vkha1Jyx3TVFFS4Gx4O
 
-Hi DRM maintainers,
 
-We are working on DisplayPort support for the StarFive JHB100 SoC (Synopsys
-DesignWare DPTX). Before preparing upstream patches, I would like to ask for
-guidance on the expected upstream model and subsystem placement.
+On Wed, 23 Dec 2026 12:14:47 +0000, James Sawyer wrote:
+> The edid sysfs attribute of a DisplayLink framebuffer is mode 0666.
+> Writing 128 bytes to it makes edid_store() call dlfb_setup_modes(),
+> which throws away the mode list, re-reads the EDID from the display
+> over USB and rebuilds the list. If the display does not return a usable
+> EDID, the written one is parsed instead and, once accepted, the display
+> is reprogrammed with dlfb_ops_set_par(). The write is refused only
+> while the framebuffer is open.
+>=20
+> [...]
 
-System context and position of this driver
-------------------------------------------
-On JHB100, the DP TX controller, its PHY and a video-output dynamic switch
-("dynsw") are BMC-side hardware shared by up to two external host processors
-(Host0 and Host1; single-node systems only have Host0). This Linux driver runs
-on the BMC side and owns the DPTX/PHY/dynsw. It is not a normal KMS output
-attached to a local CRTC: the display timing/CRTC comes from the selected
-external host, while this driver acts as the DP output engine and proxy
-between the external DP sink and that host.
+Applied, thanks!
 
-System block diagram (host side / BMC side / sink side):
+[1/1] fbdev: udlfb: make the edid attribute writable only by root
+      commit: a8caf8dd03bc52a81b95cef5f407798571c784b0
 
-  +---------------+     +----------------------+     +------------+
-  | Host0/1 DC    | --> | BMC DP (DPTX+PHY)    | --> | DP sink    |
-  +---------------+     +----------------------+     +------------+
-
-  --> pixel/DP video path (dynsw, DPTX and PHY are BMC-side hardware).
-  Control: H2B/B2H between Host DC and driver, AUX/HPD to DP sink.
-
-Host cooperation flow (current out-of-tree implementation):
-
-  External DP sink <--> BMC-side jhb100-dw-dp driver (AUX/HPD/EDID)
-  BMC-side driver --> DPTX + PHY + dynsw (link/video config)
-  Host0/1 DC --> dynsw --> DPTX + PHY --> sink (pixel stream)
-  Host0/1 DC --> BMC-side driver (H2B: mode/CRTC/dynsw messages)
-  BMC-side driver --> Host0/1 DC (B2H: EDID/connect status/IRQ)
-
-1. Sink -> driver -> host (EDID/HPD emulation):
-   The driver registers drm_dp_aux plus an I2C/DDC adapter, reads EDID and
-   HPD/DPCD from the external DP sink, writes the EDID (up to 384 bytes) and
-   connection status into the B2H shared area for the currently bound host
-   (HOST_BIND_STATUS.HOST_MAP), and rings the BMC_TO_HOSTx_IRQ doorbell. The
-   bound host therefore sees a virtual DP display attached to its own display
-   controller. The B2H mailbox is shared with the VGA bridge driver and
-   protected by vs_dc_b2h_lock() from the dc8000 clock driver.
-
-2. Host -> driver (mode/CRTC/dynsw control):
-   Host display messages arrive over H2B shared registers. The dc8000 clock
-   driver on the BMC side owns the H2B interrupt lines and dispatches H2B_TYPE
-   events through vs_dc_register_link_notifier(). This driver subscribes to
-   that notifier and handles:
-     - SET_MODE: read a struct drm_display_mode from
-       HOST0/HOST1_DISPLAY_MODE_DATA0 in shared H2B memory;
-     - DC_CRTC_ENABLE / DC_CRTC_DISABLE: start/stop the DP video stream and
-       wait for CRTC-disable handling before the host switches modes;
-     - DYNSW_ON / DYNSW_OFF: configure dynsw pixel source (Host0/Host1),
-       sync polarity, and output routing;
-     - CONNECT_POWER_OFF.
-
-3. Driver -> DPTX/PHY/dynsw:
-   The driver converts the host display mode into DPTX timing and link
-   parameters, performs DPCD capability reads, link training (CR/EQ, rate/lane
-   fallback), PHY power/reset/SSC configuration, MSA/VIDEO register setup, and
-   starts/stops the video stream. A GPIO switch IRQ handles host binding
-   changes: disable dynsw, update HOST_MAP and B2H EDID/connect status, re-
-   enable dynsw for the new host, then re-read EDID and trigger retraining.
-
-Current local implementation (out-of-tree, JHB100 6.18-based kernel) is under
-drivers/gpu/drm/starfive/:
-  - jhb100-dw-dp.c / jhb100-dw-dp.h
-  - jhb100-dw-dp-aux.c
-with DT binding Documentation/devicetree/bindings/display/starfive,jhb100-dp.yaml.
-It depends on StarFive-specific interfaces: b100,h2b-syscon, b100,b2h-syscon,
-dc-syscon, starfive,syscon, vout-syscon, vs_clk_drv.c notifier/lock helpers,
-starfive-dc-notifier.h, starfive-espi.h and JHB100 clock/reset topology.
-
-Questions for upstream
-----------------------
-1. Where should this BMC-side, mailbox-controlled DP output engine live?
-   Specifically, is drivers/gpu/drm/starfive/ appropriate even though there
-   is no local KMS CRTC/connector/bridge pipeline and modeset is driven by
-   external host mailboxes, or would upstream prefer drivers/soc/starfive/
-   (or another non-DRM location) for a platform driver that only reuses DP
-   helpers such as drm_dp_aux, drm_edid and drm_display_mode?
-   Our uncertainty is about that subsystem boundary: the driver is clearly
-   DP-specific, but it is controlled by vendor h2b/b2h syscon interfaces and
-   acts as an EDID/HPD proxy for external hosts rather than as a KMS output.
-
-2. If it should be modeled inside DRM, what abstraction does upstream expect?
-   Should it be a drm_bridge glue driver, and if so how should a BMC-side
-   bridge be tied to the external host's KMS pipeline? Or should we reuse the
-   existing drivers/gpu/drm/bridge/synopsys/dw-dp.c (dw_dp_ops) for the
-   low-level DPTX/PHY part and keep the mailbox/switch/EDID-proxy logic in a
-   StarFive-specific driver?
-
-3. How should host-emulated HPD/EDID and host-driven mode/CRTC/dynsw messages
-   map to standard DRM semantics (bridge enable/disable, connector detect/HPD,
-   modeset notifications) in a way that upstream considers acceptable?
-
-4. For upstreaming, how would you suggest splitting the StarFive-specific
-   dependencies (h2b/b2h syscon protocol, dc notifier/lock helpers, DT
-   schema) relative to the DRM-facing code?
-
-If helpful, I can prepare an RFC patch series (or a small RFC patch + DT
-binding draft) on top of drm-misc-next to make the discussion concrete.
-
-Thanks,
-Liqiang Zhang
+Best regards,
+=2D-=20
+Helge Deller <deller@gmx.de>
