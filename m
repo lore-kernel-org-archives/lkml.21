@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798502081;
-	b=In9BqwQ8ZCjyju0WYPJpR01OLaj9HOsyQMIN2xgrufCQDVcZEjFaDR2/f58gLTiykabE
-	 4rZ9miIAPOSThTry/ERGcFUNmtrq4xPs3s/TAyxTchqfz/+bQRZ7gAWixjLInXt4lar5Q
-	 2et8C2ZWH0PhRBC85rnODoOM/bPGfzrV9Bnml7mQKL8iCMaOQHPk3X/vr0XWJz3poSAZi
-	 eAWWhkkzYwYqIl4oNaYLEAAEQj8RTq7OZCOaxd/R3UbfNlGLT5NUDmrBAGHdSFtmGviQU
-	 XDUINTZFodKFF4Ko7UI2nwzGlsKJQtZlLcjJ6iSOaUzN/kBWuHjjvuXX3coYFrSimfQ==
+	t=1798502084;
+	b=ejqkHrn2ZXdfYFdKL+eQZugyZxfG1cB/WY07WAsJcwQKwjGLc0rfSUU9RPDKAzOMCY7h
+	 AI8daB1q7kDEZM7NxDijSXvzBqx1amEeTk7rgorcQdWNPGqlcTGq989s6Dw3mYO/F9Zvf
+	 DJVnPQcyFk8N00UpLVCiJo0H+sASgiIvU7MXHq8jW18Oc0lbqaLuiku/7yC3X+YITltQc
+	 FgBg9AJ1FPrakW8Pp6tVUQdEZ8/sQzr5/Z3Jji1IpGAMRt1agBeF3M89SWj7ysC1X03Ba
+	 4PcVVPmqXO3uys255L3monyIQyIWPAqw3nfQJTNbTXs3FaaydtH4PqjSzeBzm3BxGYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798502081;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KZODj2ITIpF8db9XPogWFcOxcBgjz+un5zBpiZ/hGP4=;
-	b=ahdKT7UwX/wo0PhSpULK9H66kv/6JMvS0Ifqx0P2v2x+nkcybrPM9VhsrxKEgET5Ek6N
-	 Gcl8u07rGy2m6/x25le0FA0n/t1YG+RlmOQinF1N9tyKnvtBfvogEKUsDQGeiHKqo6/Zo
-	 22PPiIHTmqzS53HkLXestwJ1kq1pW4+KR2cEELQUPwiElJsUTV/5/ymrgDecpQa1pd+H2
-	 GfPuU51vdc2ss+xovX7o/jmbKvT0RFiX4XDiAzU5zaoA+j2cT6ZGzFucy+UXMCeKQZfjK
-	 /GltodctLVtEeN1wvQHMv1GNXbQ7PsTdx1X+67Do9AB9z34gy/CHbsdXol1TNH8UWNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798502084;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=L9vAWcUO9OMqw8twyGFn0AkUZ4vmL8eVNKvi4rBFunY=;
+	b=HN9HhqwbB9RQdfmHWhyof8V1Dm9JCTYOlcO1CXbl1A7a8h5ySH5q9C2uocH1P6jV8GqN
+	 xfzkXQ56SXJ6XtU2kEW5vW3yBw4umnjoDLVwlYlVhVNGTiNNVPO6MJs/U1BPIedz+MsC2
+	 FI/sOdYHWrV/iidXhC8K7vWmSMAXmoSPJ+q+xUzetj3iltF1Uov6UWzUBFahp5tYJF/dw
+	 AWdt3Ol9k/gCW8dugjiX+RxQg7F/soGCoA8wK20jJL4LeOkCJBD8zzB2fzRxio5zZD+Zy
+	 Dy61woLHZjrmXRlkMhxeYbZQqcsQoP+4w259L1ja9P212w4qe9cuhNwo7jzqMl986tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dUda9P/K";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqdIs1Fa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 471E9606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 23:54:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73304606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 23:54:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUda9P/K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 946D11F000D9;
-	Mon, 28 Dec 2026 23:54:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqdIs1Fa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12B641F000DB
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 23:54:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798502080;
-	bh=KZODj2ITIpF8db9XPogWFcOxcBgjz+un5zBpiZ/hGP4=;
-	h=From:To:Cc:Subject:Date;
-	b=dUda9P/KRtTQl6FRtvWQZr1JLInhTtrbfBJMacWev1rWUWWdbsxqvkrbV7bqtdAqN
-	 XxInzfaGNeZv+b9Dy+EIIIN2783raMGlgtx3vKJz+P6TRka+AjIrS3BEGSV8F9RbX2
-	 GWIIImcf3/K6nkz6TDGlfl6RXroRHZZfR9z2lGAhepQrXo5G800sn7TYgBpUE+MV88
-	 oP+D6GdOItVXUfyDXNdduy1q3RsrfktY3zqyEYXewrQ3NYMYAUGfH4deFprtVAUUqM
-	 QFzmemB+ta91Qdb8OE7V1mw662mL1BRcloMFuuEKKDmfmROHjZVEp3Wi2vsyh8fuA9
-	 CPFg9sJRZ+I4g==
-From: Borislav Petkov <bp@kernel.org>
-To: X86 <x86@kernel.org>
-Cc: LKML <linux-kernel@vger.kernel.org>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>
-Subject: [PATCH] x86/xstate: Integrate check_xtile_data_against_struct() better into callsite
-Date: Mon, 28 Dec 2026 15:54:35 -0800
-Message-ID: <20261228235435.1490444-1-bp@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1798502084;
+	bh=L9vAWcUO9OMqw8twyGFn0AkUZ4vmL8eVNKvi4rBFunY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fqdIs1FaU28DwWgE3OVHZ/hsmNyReIA4evQql36di8DCQT/J0eb1Q2v/MrJY+ZIW6
+	 t7h3snsXl+XD5LKfD9daYKDTma+QkgiwxvUhPBoitNhO9haVJAPoEpm6cVFLrHB4/b
+	 Vz4UzTbN2NUD+0X4zYYa6tKud/Fwim4yDAkEl0S7uBk5cP+GZC4K2m6nWIfumMtAAR
+	 5VwSbY2mTQfnempbPkIK3beXURTVmW6TUf+3ZPo0AGDvwf+EGISg6H1vmhfMIuHtXn
+	 0KoM8xtrDj7ZBo+Mf1pabw0THoXCUtUMo/kb6VJcATfqNk4lzCfw0akO6OPGbASCEa
+	 jDE00uphQupDQ==
+Received: by mail-qk1-f181.google.com with SMTP id af79cd13be357-953020da262so864642885a.2
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 15:54:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHM9In2+TTheZTs02+8Nr2L08tx+kHOv8cQ2WeGlq2xqOY+DETZEHwl01OL+wDRI6QM/POkVZIeoRwdNOc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvbzH3uBUmtcHezogufMI7ujHHIbAOuDy68hF+2MVN5XTmcHTW
+	ix7Sg1kKyejfltjjU7M0uYsY0JDJmUpXXVLE6HmIz7rt6Hc0d6MLlofIYThfKBAuXNgJzy9SAKI
+	94LrJ0uzur1sxIC/ptVON1Kf2OvEPlzc=
+X-Received: by 2002:a05:620a:f03:b0:93e:c12c:f147 with SMTP id
+ af79cd13be357-9562c0043f2mr4030335585a.81.1798502083354; Mon, 28 Dec 2026
+ 15:54:43 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,67 +59,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261227122107.169580-1-matthias.goergens@gmail.com>
+ <20261227122107.169580-2-matthias.goergens@gmail.com> <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
+In-Reply-To: <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Tue, 29 Dec 2026 07:54:32 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
+X-Gm-Features: Aa3M54p18rLdFV3qgTgPTx_PKr8ywIOh2aPrGWR-nn_bkizHiziLwvxwpX9qk68
+Message-ID: <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
+Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before
+ giving up on reclaim
+To: Matthias Goergens <matthias.goergens@gmail.com>
+Cc: akpm@linux-foundation.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Minchan Kim <minchan@kernel.org>, 
+	Oleksandr Natalenko <oleksandr@natalenko.name>, Brian Geffon <bgeffon@google.com>, 
+	Steven Barrett <steven@liquorix.net>, Suleiman Souhlal <suleiman@google.com>, Yu Zhao <yuzhao@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: "Borislav Petkov (AMD)" <bp@alien8.de>
+On Tue, Dec 29, 2026 at 6:23=E2=80=AFAM Barry Song <baohua@kernel.org> wrot=
+e:
+[...]
+>
+> Could you provide more details about the kernel version you tested,
+> whether you used CLRU or MGLRU, and whether almost all reclaimable
+> folios were subject to rmap lock contention?
 
-Have it return bool so that the callsite in check_xstate_against_struct()
-can be simplified and made more readable.
+Sorry, I missed your cover letter. This is exactly the extreme case
+I was referring to, which seems very unlikely in real-world workloads.
 
-No functional changes.
+Nevertheless, it is indeed a problem from a correctness perspective,
+and I suspect it would be even more problematic with CLRU?
 
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
----
- arch/x86/kernel/fpu/xstate.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+However, the fix might introduce a regression in workloads where rmap
+lock contention is rare and we would rather skip contended folios
+and quickly reclaim other folios. On the other hand, adding a counter
+to detect whether reclaim is stalled due to rmap lock contention
+seems like overengineering.
 
-diff --git a/arch/x86/kernel/fpu/xstate.c b/arch/x86/kernel/fpu/xstate.c
-index 21e1328bc142..a14d01b98bd2 100644
---- a/arch/x86/kernel/fpu/xstate.c
-+++ b/arch/x86/kernel/fpu/xstate.c
-@@ -497,9 +497,9 @@ static void __init __xstate_dump_leaves(void)
-  *
-  * @size:	The tile data state size
-  *
-- * Returns:	0 on success, -EINVAL on mismatch.
-+ * Returns:	True, on success, False on mismatch.
-  */
--static int __init check_xtile_data_against_struct(int size)
-+static bool  __init check_xtile_data_against_struct(int size)
- {
- 	u32 max_palid, palid, state_size;
- 	u32 eax, ebx, ecx, edx;
-@@ -532,7 +532,7 @@ static int __init check_xtile_data_against_struct(int size)
- 			       __stringify(XFEATURE_XTILE_DATA),
- 			       sizeof(struct xtile_data), tile_size);
- 			__xstate_dump_leaves();
--			return -EINVAL;
-+			return false;
- 		}
- 
- 		if (max > max_tile)
-@@ -544,9 +544,10 @@ static int __init check_xtile_data_against_struct(int size)
- 		pr_err("%s: calculated size is %u bytes, cpu state %d bytes\n",
- 		       __stringify(XFEATURE_XTILE_DATA), state_size, size);
- 		__xstate_dump_leaves();
--		return -EINVAL;
-+		return false;
- 	}
--	return 0;
-+
-+	return true;
- }
- 
- /*
-@@ -577,7 +578,7 @@ static bool __init check_xstate_against_struct(int nr)
- 	case XFEATURE_CET_USER:	  return XCHECK_SZ(sz, nr, struct cet_user_state);
- 	case XFEATURE_CET_KERNEL: return XCHECK_SZ(sz, nr, struct cet_supervisor_state);
- 	case XFEATURE_XTILE_CFG:  return XCHECK_SZ(sz, nr, struct xtile_cfg);
--	case XFEATURE_XTILE_DATA: check_xtile_data_against_struct(sz); return true;
-+	case XFEATURE_XTILE_DATA: return check_xtile_data_against_struct(sz);
- 	case XFEATURE_APX:        return XCHECK_SZ(sz, nr, struct apx_state);
- 	default:
- 		XSTATE_WARN_ON(1, "No structure for xstate: %d\n", nr);
--- 
-2.53.0
+Could we wait for the rmap lock only at sc->priority =3D=3D 0?
+This would address two concerns, at least to some extent:
 
+1. Unnecessarily blocking on the rmap lock at priorities 2 and 1.
+2. The potential impact on kswapd, as pointed out by Sashiko.
+
+Would priority 0 alone be sufficient to fix the issue you reproduced?
+
+Thanks,
+Barry
