@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798472850;
-	b=4EwAmoBXpYPM1A20IjLbj5SQsJARmmyijR0TWSSGCKjz4+iq579ROmLDxt4VBbjRDrQW
-	 uos6udSdaw+2n94Jqx4PJ7WMZunxE13MQU+mYMvWpiBwW/tmOlvXQJ5qPrN3N6WiRUS8w
-	 ZIqWflsj/62tyzEMNttugvcn5kKjP2K2TiHchFZeZpaOBeBy4zaacrjsj9lzZbVyRu8r/
-	 bQX0vjD779dUbZMP0SIHfZRK/lHRDCGTxH4T3xf9UHjgk5GIKkxmmAawjSyLe45dMAyrl
-	 TivENqTqdZrcvr1GMd0O+PGIhDxHVEedDCcbmmpK32EeDdHUyiN69iP9WwtoIIUeC1g==
+	b=k+l2E2nb0qaa2GzLCwFTPWZGJq7FBN6bLEYcpzuxbiXlqX7aCB2M2B+izIm8mBv+dMf4
+	 1VfrnaGERm4sUxVaAjzjwtPy2jdgn2NUeZoRTiE4NDfAFprRxmhLcF5Pfv9uL+H5NmJxP
+	 qRX4rIGBtlbpBBrpnUN9HVdrSi9ChsHO2pw3hQrCrppXYtwKZu2yJiPRzLB6CMONhoqtV
+	 YtnNrZglBPEwVZAEp4chQKZlf1iDtk+GwCPSVJLuUKWyVPr481TeHjkU9qW4gNVIcVwTe
+	 F8nrxJcsocRdcAmsW9OWZFYESLTOr/K8m2hTdgLdV93tpnwPr6QG0TsWXqnrUGl91SA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798472850;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=yJsH9BJJvlczyQsqQFOjPqYOqX6+Uc/IGB80M2UVUZQ=;
-	b=eHa1hTcqq/gTAitVTqaNq/W9Cd5E6cCq5P91SSyFwcRKNGfTE0kw07COQ87XpOXwzRxQ
-	 U7ymAy2kk60iQS6PSbKBW7ORq/xVHKQbMVtfHfVnAF7A8DcNHld/KaoOVRtbDX56xmiFg
-	 DK4p+mJh6G5Ck52c2NCBy9H+3MFT5jMxXst1yo7QEbY5iW8ojUrV5Y9up3Vm7uDL4qyQa
-	 d2yM7KTX0vgJyCXlBpiE2LOodpDNXFCIPOoO/lEmaRgzcRs5DVRO3ERPiZZGqhnLKoA+N
-	 99qUdkXUKr8D2iO8SIB6SrbmAn3vL1ZMrfdxiS/daBDZo6REn2+2T5BnXCS7iyTP/Cg==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fF4i1r63R0RRoH3/i0TVAC6J43AWduxUSkWOmhi6AxE=;
+	b=AOavfRvcEENpHD1G4z99RnP2eImJthaERsMiijuRnGvAPicwozbiX3kgP8/TWy+FH5Ft
+	 GdlXgrbZEYNjnvfFezn57Dadef9bBKNsEZM6nVJ34XGu+RfMDgq/xScZn2WiMxPqVA9pf
+	 o0+kLdyqP+FHl/p9IbQ/k4XUdt17SJpNQ07ribvoCUL3LwxIWC1AG0wPz9TjLZrL4uaeJ
+	 RkOVQ+UvMcOfXgymjZKbULUL6I2zKtM3wet94ADG5Baac17tUc+UpQHCbfCGqm4Jdav36
+	 QY0LrV3gBf0sXUqzGJW9Qqb5IkEN5mViiZ4YCaImw5HbvoWSjnVbbbIOakSbZn1LV9g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="glm/vr+M";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nIrB3V/z";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11719606A682;
-	Mon, 28 Dec 2026 15:47:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7969606A693;
+	Mon, 28 Dec 2026 15:47:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glm/vr+M
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nIrB3V/z
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798472849;
-	b=BXVzqZBFU3PzVGUx8fKNcZ7pub/fhGcCus0G92sy8TsYIOBPZP6iPI7ZJYdyaFLCoW4V
-	 P/qtGGoWA+ccMfmdtthAxfwG6jQv9pKpUwHPS4sWN5u31mWHNBgxHWXTE3I7f1iO/iG/O
-	 q7oBSKX4vEaq8ljUb097FG0RiRrHa98a7AMlDBQC8vSu2gnVdRZg2FZL329XHf1fV5aHP
-	 +gIyJEc32U6ruPO6fkihQHn+TlWrX+3oLO0CUKfo1omTwdyMfCYsDLzC0gmmZtdDkLmxT
-	 cmBktT434txsKTdclGjTYtCZlzeV91Cg/9r0n/lFV43uxofzsUcBjIEy1f/zjddgVpw==
+	t=1798472850;
+	b=XfuMv13DYRTGRKhyFRPGdMPtv0ANCHwzspqOl/pLI/E++elDg3Vm6DyQAfNAeTKm3+tI
+	 hmORD17arQPF9qSGOc3XIe92XllRoZRGWEGc1698csTUehYsXG0alU5quSacryQ8D25jE
+	 YEVKgmQulCzDIDA1kb+elnVSdvPfLdeF02uqhR19hK5tzVi3C9Lpqy9zlBYbS0oVQT/Be
+	 lLwGBxlPQOqm6ZVkzgWcyOBBBr0n9hiQV9NWYiwNW8EDCxc+5ZAHcrAoofd+TYhxi0ZfP
+	 UNW0cXTN0JJecdS6VAt73J42Gib8aqDG0oxxO92c4kLi+gXE7h9M0REDQq2sB7upDNw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798472849;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=yJsH9BJJvlczyQsqQFOjPqYOqX6+Uc/IGB80M2UVUZQ=;
-	b=m/Q8dffLiw6ShIR9IsJVQ5ppWKe2UkyoTW2e7VgUoDZHJ1qofdTgsxSEEURcha3SU8ON
-	 YmQoWRr7fLYLKio2vqD72I/QY2XL4z/67RW3pHuxOHHGIXh7mPayiXSftuf5vwPMm/YV7
-	 N0wacKA1yOGLr25Es3fhe2AJ04GrE5KyYntP74XWtBLAynkG7APql4RmtsRmnwKNjxFL0
-	 HscYNWpcAxmzhIGIfzV1Kx8zfHC0SR9BdT+irx6XXRgbwpn567JXctxcmq4Evg3ybk9Ps
-	 mc6IBLV2eLw7hvemTKNc6WcAdw7gRb5zIvJM1zkJb0CI/0o5b1vs2ZbxOEKlrk1cyPw==
+	c=relaxed/relaxed; t=1798472850;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fF4i1r63R0RRoH3/i0TVAC6J43AWduxUSkWOmhi6AxE=;
+	b=DfnCdH/3//quG5nkMiVzTH1SufcouJNBLHofm2K/Kay0Gc9/S6Xm9bmbvvEoQJ870vmP
+	 Ic6z1hx0Fvv6u0xvUHETkGc6QCXW4RYBe9k+UgJM/IrG2jOgUKQpZY5/WsDIc1/cgVvaF
+	 wwd9D8MupSCHPwwFJ2XpjQ4c4joBfKllgsS1MTMfqw/HsLwfXkwE2fM7A83JZLzwn9j3P
+	 AG0jgrUan3Nc1vNT7B9jEgN1Xnb066MfvVRXs/nwlfciMCkGWrpfF2kLr2Tn2k/6IfqdI
+	 Hn6xKSsIvXnE3uqYh0xEjnbpcrr6MbiXt/T+e+rPzdyi94C/dZUdRcObmvA/bWSY8/g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1D1FB1F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id A027B1F000D9;
 	Mon, 28 Dec 2026 15:47:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798472849;
-	bh=yJsH9BJJvlczyQsqQFOjPqYOqX6+Uc/IGB80M2UVUZQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=glm/vr+MYQLD65vreKOKpiJSgiCCuDuBaX3ZYaLVuf/iu8uXAhyp1CqyFC+E16KXc
-	 7q8hqPqdSUxeGBMJzwqAzqKujr/m7YjwxnsihOLh6KGrMCtsgfA0RFJsSya3c9pxEm
-	 Kovuc64t3O01oKE13Oj8MWjwxciW/XDCt7V4AzsgZfnexGROMLz6TfBcaB5hR7Sb97
-	 mXGSg7zWknREngKYRZQ8yyZHKnkjV30CLaxx1lO++iM5QXsTWRQa5BxsjyVXIQA49g
-	 amx8uJHsRWMPHr2fkJDOUPvs38ou9ah43TiqoYOCbXVRl40b5X2ewmlMvT6wAO0hnV
-	 Qxp6aRNEcPSeA==
+	s=k20260515; t=1798472850;
+	bh=fF4i1r63R0RRoH3/i0TVAC6J43AWduxUSkWOmhi6AxE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=nIrB3V/zs7Dlc1TqXGEVjtfemoLExaWZy9940znLvW9ipoduqUR2M5wWbPadAAuHW
+	 EWNJyTKjVRKDdBIkP4je2O0gep2lb5WkeTD2zOpYKwe92/W6DxNYNdB9kiVcU3zRU4
+	 UxaYgZTnLPFY7wAqIfTG+VTn/tmon1BHZRL+iUgHMFyloJud4/SfiLNHqYk850xHkD
+	 +W8neOEj4iJV4BYccGA18T7bjIhP4KAVh91hIddJHE53oLCot/b8n9V0Fj4umadBVV
+	 kTCoQfjWK6duHzJM91Zc4zoq8G1EVpEuyYic+T+QaQX0h9dl0hoCljaA9uFp0IRRoP
+	 KXwadFT7tzWXA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A372A583B9;
-	Mon, 28 Dec 2026 15:47:28 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 334B5583C6;
+	Mon, 28 Dec 2026 15:47:29 +0000 (UTC)
 From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Subject: [PATCH 0/3] mtd: parsers: qcom: Accept partition tables with up to
- 80 entries
-Date: Mon, 28 Dec 2026 09:47:28 -0600
-Message-Id: <20261228-mtd-qcomsmem-80-v1-0-2c7aaee8ff16@gmail.com>
+Date: Mon, 28 Dec 2026 09:47:30 -0600
+Subject: [PATCH 2/3] dt-bindings: mtd: partitions: qcom,smem-part: V4
+ tables hold 80 entries
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,66 +84,58 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJCEMmsC/yXMTQqDMBBA4avIrB1IBq3Sq4gLTcZ2CvEnoyKId
- 29ql9/ivROUo7DCMzsh8i4q05hg8wzcuxtfjOKTgQw9LFGNYfW4uClo4IC1wZIqKv1ge1MVkKo
- 58iDHfWzav3XrP+zW3wau6wsP3kvjcwAAAA==
-X-Change-ID: 20261228-mtd-qcomsmem-80-52725df1b074
+Message-Id: <20261228-mtd-qcomsmem-80-v1-2-2c7aaee8ff16@gmail.com>
+References: <20261228-mtd-qcomsmem-80-v1-0-2c7aaee8ff16@gmail.com>
+In-Reply-To: <20261228-mtd-qcomsmem-80-v1-0-2c7aaee8ff16@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
  Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
 Cc: Manivannan Sadhasivam <mani@kernel.org>, linux-mtd@lists.infradead.org, 
  devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
  Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798472848; l=1428;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798472848; l=1166;
  i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=qruqK7JBBlp3+ff7vENxRtRCxW1Yfs70oMdNEYCi5WA=;
- b=bL3mgtssgOJYqUfUPc2PpOD8uyHhWt6euj0EFlyzsRHGfkfB4gSpIOTE3n42W/Tu3p9CI5H7t
- zobKQ0NStuRBwbI4Lsa2Zj0zuo708FXxjhtoa67j9wahDLBe4vJqMfB
+ bh=zsbXkilMhdoQ5ZOeX5gEHsor5f0X7UYXpbYVzEpby1s=;
+ b=fpy+1guAsrW/ijNXNKv6kuixoiQ0Z0VClU37damEXGYETuFU+2PtmuSYv0Bfluaw/id3X+xYF
+ K6xNTH/pxEvAUyhmQ9hz19Sbg+3Uq3kFAgqhtBkzl2W5W5i/kJWXQ2W
 X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
  pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
 X-Endpoint-Received: by B4 Relay for
  christophergriffin05@gmail.com/20261024 with auth_id=1309
 X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
 Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The Inseego FX4200, a 5G router with a Qualcomm SDX72, has 56 partitions
-in the version 4 table that the boot loader leaves in SMEM. The parser
-stops at 48.
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-Patch 1 fixes a missing length check that is there without the new
-limit. Patches 2 and 3 raise the limit to that of the vendor's driver.
+Version 4 of the partition table is not limited to 48 partitions: the
+downstream NAND driver for the SDX75 accepts up to 80 in a version 4
+table, and the Inseego FX4200, a router with this SoC family, has 56.
+Correct the description.
 
-This version is only compile tested. What ran is a backport of patches 1
-and 3 to 6.18.68, with the same code changes, on one FX4200, started from
-RAM. The parser found all 56 partitions. Two of them, and the first 16 MB
-of a third, had the same checksums as under the vendor's system. Nothing
-was written to the flash.
-
-Not tested: a table that is too short, which patch 1 refuses, and version
-3 tables.
-
-This work was written with Claude, an AI coding assistant, from the
-analysis to the text.
-
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
-Christopher Griffin (3):
-      mtd: parsers: qcom: Check the length of the partition table
-      dt-bindings: mtd: partitions: qcom,smem-part: V4 tables hold 80 entries
-      mtd: parsers: qcom: Accept up to 80 partitions
+ Documentation/devicetree/bindings/mtd/partitions/qcom,smem-part.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
- .../bindings/mtd/partitions/qcom,smem-part.yaml    |  2 +-
- drivers/mtd/parsers/qcomsmempart.c                 | 34 +++++++++-------------
- 2 files changed, 14 insertions(+), 22 deletions(-)
----
-base-commit: d9b68b04256078f8918d9f6bfeabcc85f98aa83c
-change-id: 20261228-mtd-qcomsmem-80-52725df1b074
+diff --git a/Documentation/devicetree/bindings/mtd/partitions/qcom,smem-part.yaml b/Documentation/devicetree/bindings/mtd/partitions/qcom,smem-part.yaml
+index 1c2b4e780..9a0d38213 100644
+--- a/Documentation/devicetree/bindings/mtd/partitions/qcom,smem-part.yaml
++++ b/Documentation/devicetree/bindings/mtd/partitions/qcom,smem-part.yaml
+@@ -13,7 +13,7 @@ description: |
+   The Qualcomm SoCs supporting the NAND controller interface features a Shared
+   Memory (SMEM) based partition table scheme. The maximum partitions supported
+   varies between partition table revisions. V3 supports maximum 16 partitions
+-  and V4 supports 48 partitions.
++  and V4 supports 80 partitions.
+ 
+ select: false
+ 
 
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
+-- 
+2.43.0
 
 
