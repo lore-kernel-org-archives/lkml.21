@@ -1,61 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798487733;
-	b=swgOHRPaPJ4LbbYDdkSiEhn6zAwdr3jEJurKl1TjFybCgT+jzcdzeprhjGHenJd+F5x6
-	 IqEI8pAzUhRXGtSusH+WUmnmk64sqvcnD6wJme4VLgKoL/ccVv6Mq7d5Y+wBAaL1VeeEU
-	 V/KaL9k0XcOTAJYK+Rf1aNzCiDbVGZ1HS0ykiLODgCZwBoGr0I8p/udC1RGeW2dUfpghe
-	 vyGqHlcHVvn86W8DpBIzw6yIgw3A4Z0BNtnnO5LVSo8vJkvMNzGEU1qc5RyOrYUt8knsf
-	 HUAM7kP6AwOk4s6cGQu2PInv6JvDLUVqKPYMA+usIiYmW2hoZFXiOKkc9cEOhsxAb9g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798487733;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=4K5fY/0/NzbGm/Qp3JKyGZmUANeBQfNwbc4oyL+dCA4=;
-	b=nGfWgpKdwE2b/StypzcFOcq4EocYpjgBFGxjktrldkoE164CNR62LOxEKh3lIiPZDcGg
-	 kVVGuv5lmKWWyJGZ10p49GuK4zZkAAYFPRCOVm+ymO04sJLpCWyL76+7PUu5QGqS0kt61
-	 KmF5uhG/dp+gw8TXmVAnene0sq8yTjJ5r2uunjl4mRPPxPaeODryiIurdp7KVMY5lhGTV
-	 uXWXAm1q8Nk2bl41Uql5tOdzch+LwiYNU9wwztU/poV4IZnspgZdAY7tWGkpp6nRIgEkQ
-	 GzsIzw6Dzpn+mLvUuG/1eugMEvkpjt2gNi1j806RJM/RadBXtyBKCE8yBmKGJM6zLXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VggOpTb1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=140.113.235.121
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798488176;
+	b=jlJpyDl53CUOxf9JKkvOqKGKvHU4c7i2LXVsf1m6RX9oFfWYAn8zvTRq0xz4iZCgxMja
+	 gPghPNwd5iJDocvgztXJN6hWT3ahN7xS+OPOpmlxxP0AdEoazncc7CtoiydrDqSHI1Zn4
+	 ctkfByQBc0Oim+pjCyjsnJK/QBMgEsF0C6oow6x2jknzLjgeI1pSDpAao4mbC7zqGffMJ
+	 HwvoIPsWvfDNPt0GznE7rJJxWdsV/xWOX8pjgoHwu+dES+VlJH0pB0w7RaVXp7jb4XKj8
+	 bd7pYZnJvt1vWuKvZRJbgVJfhQN7EyASyxYZfYrVBxn25ZF98lSf5aKGOBOXrOpDJYA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798488176;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Mailpolicy:X-Policy-Status;
+	bh=y9JYrYSv2KjNv8A+XqeU4v12I0FT8QFRrIgSFhEDyjU=;
+	b=u28J1GCBKZHKx3Bx3cAkgocmpZ6XaZ5oKgBux+xJK0fMphzOt5oqOu70Trzwz+sHv9Q+
+	 Edr/2Cotx9KjxVgZtG3V4Kp5cdElcWr3WP30NKrAxKU8TI4BO8xFiEu/xP+l289OasQDC
+	 x1QILRi7NhH1O0vtpNUQMHS9Shijcfa5uvvRpYTUcuCwIyrw+V83w39LVOU3K6pCERBpg
+	 /AaYylNv9SRVvzB3JYHEjtF3cuz1qf0ZsiCHcGUHxxqO/YhA846Xc6aHIrkFtcgs7zrMX
+	 /zkOJaKQahIhawM3nnNIJWj24WHG/1aGnRvRbPqqArUb/D+Ncg0FsKRqnQQwLwqSEWg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cs.nycu.edu.tw;
+	spf=pass smtp.mailfrom=cs.nctu.edu.tw;
+	dkim=pass header.d=cs.nycu.edu.tw header.i=@cs.nycu.edu.tw header.a=rsa-sha256 header.s=20211117.mailer1.cs.nycu header.b=cemQQg1a;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=140.113.235.121
+Received: from mailer1.cs.nctu.edu.tw (mailer1.cs.nctu.edu.tw [140.113.235.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FB9606A31F;
-	Mon, 28 Dec 2026 19:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758FC606A31F;
+	Mon, 28 Dec 2026 20:02:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 758FC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.nycu.edu.tw
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.nctu.edu.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VggOpTb1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2B131F000DA;
-	Mon, 28 Dec 2026 19:55:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798487733;
-	bh=4K5fY/0/NzbGm/Qp3JKyGZmUANeBQfNwbc4oyL+dCA4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VggOpTb1c1nZq3+E4ychIDgmWEihOhWN0mEhtTE93G0DMgn30ShoimWfIRj+tGI+a
-	 CJgpRKTSH8D0T9a6DfhOOQL+85f7Q97Fcts0u3zIz2phebVEHCC3CU2RszTMmkI+Bq
-	 Rzo6IF3xHuH+0K/G3COrZ97j8pD4/M5/rJj1iKmdD6nQESOJmRN1BvrrwWhMyW7DuZ
-	 2l4clKht9pY8gyuoIxekSHLceGzKqvGPgG1MUVwdERjulLS9cZBS/b8RIVEIqFsr48
-	 pCqyg+xE00l1M0wgHQ2zSlxkxiSyK/HaNtkaAtIyckj7QXY8wqmXa3Md+Pw12S5dhY
-	 3dWeRHpYHdrNA==
-Subject:
- Re: [PATCH net] xfrm: do not let xfrm4_transport_finish() return -EINVAL
-From: netdev-bot+sashiko@kernel.org
-To: xmei5@asu.edu
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
- ipsec@lists.linux.dev, linux-kernel@vger.kernel.org,
- co+300a988eece0cda0@bugs.sh, stable@vger.kernel.org
-Date: Mon, 28 Dec 2026 19:55:32 +0000
-Message-ID: <179848773252.179043.4790999061703153174@kernel.org>
-In-Reply-To: <20261224194259.3815118-1-xmei5@asu.edu>
-References: <20261224194259.3815118-1-xmei5@asu.edu>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=cs.nycu.edu.tw header.i=@cs.nycu.edu.tw header.a=rsa-sha256 header.s=20211117.mailer1.cs.nycu header.b=cemQQg1a
+Received: from csmail9.cs.nctu.edu.tw (csmail9.cc.cs.nctu.edu.tw [10.1.9.26])
+	by mailer1.cs.nctu.edu.tw (Postfix) with ESMTP id 8346C1840A4;
+	Mon, 28 Dec 2026 20:02:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cs.nycu.edu.tw;
+	s=20211117.mailer1.cs.nycu; t=1798488169;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=y9JYrYSv2KjNv8A+XqeU4v12I0FT8QFRrIgSFhEDyjU=;
+	b=cemQQg1aEUSK4XkmjYTvyVrp1bBeMM/yqCpXDt7n6unw6awXiqTqQ7Z9xyQSdUxfz0mTmo
+	MQL2LdDaYAksoxvf+jXu/TVbTTmi2jrpZWFCrSB+GZ1xERwOLKbE0pX9fs+8GcL3UZ13GJ
+	hxs5kgBtzhKW3gnHjSgqxG2y/YRHmdw=
+ARC-Seal: i=1; s=20191018.mailer1; d=cs.nctu.edu.tw; t=1798488169;
+	a=rsa-sha256; cv=none;
+	b=2QgQ3l4Yn586TWub0LNPxgUDUEBPZ243mxHE2G5KSE5E1nKhvyKrUqcMffHoCLC6m6qOyp
+	7SV0zHi5HI0Yortp23h/8nhC2Gtie9KoZ1Yw0WHmDhMwDTwoPHWzQn5bLlUahX4yDRIr1v
+	+lDlc0PoqwNpA9/HlGjGsRn+1zbEEBRqEikAcM/z5uKmvVXG1BeakQqn5EoT+khsH0DFQF
+	31WD61wTN0VfO4iOndNlqsozLZulTvyUCpq/NX0EprPxeR9lD+S2IFD+wue4Bm83NOdOJB
+	m9FlhjNBROPYuWA7UzA5l2nfGJsvMOsr4vEuWJhtOMWzBSE78AYuaLLtb6MQLSTDCuflT/
+	wzn9DH0qQ+zrLQJQdMvkTGIo6AJhZURDmSYvKKbYRls5W9kvFsQB5xgDQ42pKsgZ9l0eij
+	7hIzR7cBIT+R/Ve9e4/C/DCPaVtr7Lofhe0OowtPun5Nlh9a+8cLj4latcCvgQfYRJmZpH
+	3PUVAQcUe4fyDBDzs08/TX44DVXOKG21l1ZH310B8LvijeRl/ZaMeuvczp7pxfut9vBUhW
+	xf7uPTD0vkvddnq3UHBQhTYBObVcu4+SgfLqtWeLqKDZpv6U5/04kTEoy8XY3zhY99mXN7
+	GH9P/LsBjRCKhXS2+MJwasGVNZqocBrOWdclJuRTYiX5Hed8THLuY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=cs.nctu.edu.tw;
+	s=20191018.mailer1; t=1798488169;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=y9JYrYSv2KjNv8A+XqeU4v12I0FT8QFRrIgSFhEDyjU=;
+	b=mXlRzvMpExNC73cZy6h7ZAxkQHLCG6JmuyDcfZx7hud5KymOhl34+9FPT2ulom+Xvy4DE8
+	YaFD2VHmvUOopbp0Ym/m6cbAddcJX1IgD6JLSKd4wJay/X+lDuWoIYEEogqFY7hiS1duzU
+	8kq4esiA2kbNRwmjk1VfGa6obOe65/8/KmR6KoOOlgjwefxaru8wPJEgE1QQmljAfcYiw0
+	WGELaXkHaulpPYuVifDdzW6JznkeNzelL+HD5A0Bg+fP9e0S8rXk3eKftyanac/Eayrh4/
+	AMESNCFuwNfXYTidtoS+gkkD+U7biWRlCb6b6ImgcHlNvOTd1PmCZO1XffaRo0RuscFBsZ
+	Y4it0woLDT3dQ5VRNyzpXz94IR94usxCbcKcL6iEVeNapUzD5umOYw17PgpKCPEF0wB1k9
+	SCahx5NwZmRz1xn5QNo2JEkjlOratlxnsnHeYJSFjMnYZ590u4FRO8irYDAXO2cdCVRho+
+	+9+g7tU9wFedhmvwboizvOP5P48QlM3WFYTck15oGsQ9D23BHIqaxBNwSc0sKxHX38dO9r
+	I9kBWm07HMiCf/0Rk7UwWpq/LxECP+kxkraUZuyyDCsGUXhlkFopkf2ifYS4eE/T+RvN0/
+	qC+a7+fbewuXOCXjncl8W2CjTrb+pVGC82vcqBT1WsY+cJlUrWIIU=
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	none
+Received: from localhost.localdomain (unknown [140.113.105.19])
+	(Authenticated sender: hctsai1006)
+	by csmail9.cs.nctu.edu.tw (Postfix) with ESMTPA id 519B713F64D;
+	Tue, 29 Dec 2026 04:02:49 +0800 (CST)
+From: Hsiu-Chi Tsai <hctsai1006@cs.nycu.edu.tw>
+To: dhowells@redhat.com,
+	jarkko@kernel.org
+Cc: corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	keyrings@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hsiu-Chi Tsai <hctsai@linux.com>
+Subject: [PATCH] Documentation: security: keys: process and thread keyrings use quota
+Date: Tue, 29 Dec 2026 04:02:49 +0800
+Message-ID: <20261228200249.1455524-1-hctsai1006@cs.nycu.edu.tw>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,197 +103,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Mailpolicy: cs.nycu.edu.tw
+X-Policy-Status: accepted
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+From: Hsiu-Chi Tsai <hctsai@linux.com>
 
-Critical: 0 (1) · High: 1 (1) · Medium: 1 · Low: 0
+core.rst says that process-specific and thread-specific keyrings are not
+counted towards a user's quota. That has not been true since commit
+7e047ef5fe2d ("[PATCH] keys: sort out key quota system").
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+install_process_keyring_to_cred() and install_thread_keyring_to_cred()
+pass KEY_ALLOC_QUOTA_OVERRUN. With that flag key_alloc() skips the limit
+check but still adds the keyring to qnkeys and qnbytes. On a 7.0 kernel,
+the key count in /proc/key-users goes up by one when a task creates its
+process keyring, and by one more when it creates its thread keyring.
 
-- [High] The fix closes only one of two return-value collisions on the
-  line it modifies.
-- [Medium] The commit message justifies the fix with an ownership claim
-  that the code contradicts.
+Fixes: 7e047ef5fe2d ("[PATCH] keys: sort out key quota system")
+Signed-off-by: Hsiu-Chi Tsai <hctsai@linux.com>
+---
+ Documentation/security/keys/core.rst | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but the IPv6
-  counterpart has a similar return-value collision on !CONFIG_NETFILTER…
-- [High] This problem wasn't introduced by this patch, but handle_esp()
-  in net/xfrm/espintcp.c:52-55 discards the return values of…
+diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
+index a60b2f7..76a5a4f 100644
+--- a/Documentation/security/keys/core.rst
++++ b/Documentation/security/keys/core.rst
+@@ -179,8 +179,9 @@ The key service provides a number of features besides keys:
+      files.  The root user may also alter the quota limits through sysctl files
+      (see the section "New procfs files").
+ 
+-     Process-specific and thread-specific keyrings are not counted towards a
+-     user's quota.
++     Process-specific and thread-specific keyrings are counted towards a
++     user's quota too, but creating one does not fail if that takes the user
++     over quota.
+ 
+      If a system call that modifies a key or keyring in some way would put the
+      user over quota, the operation is refused and error EDQUOT is returned.
 
---
-
-xfrm: do not let xfrm4_transport_finish() return -EINVAL
-
-On !CONFIG_NETFILTER builds, xfrm4_transport_finish() returns -iph->protocol
-to request a resubmit, and inner protocol 22 collides with the -EINVAL value
-that the IPsec protocol multiplexers read as a decline. The patch skips the
-shortcut for that protocol number, so the packet is delivered through
-xfrm4_rcv_encap_finish() instead.
-
-> The loop then passes an skb
-> that xfrm_input() has already consumed to the next handler, which reads a
-> stale XFRM_SPI_SKB_CB() and dereferences an attacker-controlled offset in
-> xfrm_input_state_lookup().
->
-> xfrm_input() always consumes the skb, so it must never return a value that
-> means "declined".
-
-[Severity: Medium]
-Is the statement that xfrm_input() always consumes the skb accurate?
-
-On the path being fixed, xfrm4_transport_finish() in net/ipv4/xfrm4_input.c
-returns before anything queues or frees the skb:
-
-	if (!async && -iph->protocol != -EINVAL)
-		return -iph->protocol;
-
-xfrm_input() passes that value up unchanged, and ip_protocol_deliver_rcu() in
-net/ipv4/ip_input.c keeps using the same skb:
-
-	protocol = -ret;
-	goto resubmit;
-
-That looks like ownership being handed back to the caller, which is also what
-the first sentence of the commit message describes.
-
-Would it be more precise to say that an skb which has already been
-decapsulated, with its control block overwritten, is offered to another
-handler as if it were untouched?
-
-The crash also seems to need a second handler registered after the one that
-returned -EINVAL, for example the xfrm interface handler ahead of esp4. With
-only esp4 registered, xfrm4_rcv_encap() in net/ipv4/xfrm4_protocol.c leaves
-the loop, sends an ICMP port unreachable and frees the skb.
-
-Could the commit message mention that precondition, so that backporters can
-judge exposure?
-
-> diff --git a/net/ipv4/xfrm4_input.c b/net/ipv4/xfrm4_input.c
-> index f6f2a8ef3f884..eea188b74e18b 100644
-> --- a/net/ipv4/xfrm4_input.c
-> +++ b/net/ipv4/xfrm4_input.c
-> @@ -55,7 +55,7 @@ int xfrm4_transport_finish(struct sk_buff *skb, int async)
->  	iph->protocol = XFRM_MODE_SKB_CB(skb)->protocol;
->  
->  #ifndef CONFIG_NETFILTER
-> -	if (!async)
-> +	if (!async && -iph->protocol != -EINVAL)
->  		return -iph->protocol;
-
-[Severity: High]
-Can this still leak the skb when the inner protocol is 0?
-
-For inner protocol 0 with async == 0, the new condition in
-xfrm4_transport_finish() is true and the function returns -0, which is 0.
-Callers read 0 as "skb consumed", but at this point the skb has been neither
-freed nor queued.
-
-A next header of 0 appears to get this far. esp_input_done2() in
-net/ipv4/esp4.c only filters IPPROTO_NONE:
-
-	if (err == IPPROTO_NONE)
-		err = -EINVAL;
-
-and xfrm_input() in net/xfrm/xfrm_input.c only rejects negative values:
-
-	if (nexthdr < 0) {
-
-The 0 is then returned through:
-
-xfrm4_transport_finish()
-  -> xfrm_input()
-    -> xfrm4_rcv_encap()
-
-ip_protocol_deliver_rcu() resubmits only for ret < 0, and on the ESP-in-UDP
-path udp_queue_rcv_one_skb() in net/ipv4/udp.c treats ret <= 0 as handled. It
-looks like nothing frees the skb in either case, so the skb, its secpath with
-the xfrm_state references, and its dst reference are all lost.
-
-A peer with a transport-mode ESP SA, or a local user able to configure SAs in
-a user/net namespace, could repeat this until memory is exhausted. The early
-return of 0 predates this patch, but it is the same kind of return value
-collision on the line being changed.
-
-Should protocol 0 be excluded here as well, for example:
-
-	if (!async && iph->protocol && iph->protocol != EINVAL)
-		return -iph->protocol;
-
-or could the shortcut be removed, so that these packets go through the
-NF_HOOK()/xfrm_trans_queue() path, which takes ownership of the skb?
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but does
-handle_esp() in net/xfrm/espintcp.c leak the skb when this shortcut is taken?
-
-It discards both return values:
-
-	if (skb->protocol == htons(ETH_P_IPV6))
-		xfrm6_rcv_encap(skb, IPPROTO_ESP, 0, TCP_ENCAP_ESPINTCP);
-	else
-#endif
-		xfrm4_rcv_encap(skb, IPPROTO_ESP, 0, TCP_ENCAP_ESPINTCP);
-
-With CONFIG_NETFILTER=n, a synchronously decrypted transport-mode ESP-in-TCP
-packet makes xfrm4_transport_finish() return -iph->protocol and leave the skb
-for the caller to resubmit. handle_esp() neither resubmits nor frees it.
-
-Each such packet would then be lost, along with its skb, secpath/xfrm_state
-references and dst reference. After this patch, only inner protocol 22 avoids
-this on IPv4.
-
-The IPv6 call looks affected in the same way, since xfrm6_transport_finish()
-in net/ipv6/xfrm6_input.c returns 1 with the skb still live.
-
-Removing the synchronous shortcut would cover the IPv4 case. Alternatively,
-could handle_esp() honour the resubmit request? This comes from reading the
-code and was not reproduced.
-
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can the IPv6 counterpart hit a
-similar return value collision and end up in a BUG_ON()?
-
-On !CONFIG_NETFILTER builds, xfrm6_transport_finish() in
-net/ipv6/xfrm6_input.c requests a resubmit with a positive value:
-
-	if (!async)
-		return 1;
-
-For ESP-in-UDP over IPv6, xfrm6_udp_encap_rcv() forwards that 1 unchanged,
-although its own comment says:
-
- * Returns >0 if skb should be passed to UDP.
- * Returns <0 if skb should be resubmitted (-ret is protocol)
-
-udpv6_queue_rcv_one_skb() in net/ipv6/udp.c only returns early for
-ret <= 0, so the decapsulated skb falls through to normal UDP processing:
-
-udpv6_queue_rcv_one_skb()
-  -> udp_csum_pull_header()
-    -> skb_pull_rcsum(skb, 8)
-         BUG_ON(len > skb->len);
-
-By then skb->len is the inner payload length chosen by the sender, and there
-does not seem to be a length check on the way. A synchronously decrypted
-transport-mode packet with an inner payload of 1 to 7 bytes would then trigger
-the BUG_ON() in softirq context.
-
-With a longer payload, the first 8 bytes are stripped and the rest of the
-decrypted data is queued to the encapsulation (IKE) socket instead of going to
-the inner protocol.
-
-Should xfrm6_udp_encap_rcv() translate the resubmit request into the form its
-UDP caller expects, or should the IPv6 shortcut be dropped too? This also
-comes from reading the code and was not reproduced.
-
->  #endif
->
-
+base-commit: 902b6b938e50b59e47d86d701f9ad36f24d57a48
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224194259.3815118-1-xmei5%40asu.edu
+2.53.0
+
