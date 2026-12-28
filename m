@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798492496;
-	b=yZ505bzjyvIuufcGAwNbKC/mod2gQKkRdnClrJLWVXGOVzaFpKfVguEPS2AwhWGhGCzf
-	 sVlR83ZL5+W9dFlQKGX5zJo0Z05cXKkXoTePo7iKLHkvpuCodCmfXWGNIIV+/oWbY8GwA
-	 Qpv+bBBUJLKfm6TUTFqFNseGrw3n9VuF94weLOd2/0axQiq1HnqKkh0xZOGZw92UcAJ8O
-	 E9dBVep58/726ZPvmUw46kEsG8OpD2WoW75n12i7QafqfOp7uqivXJmALR0/lXZXteHYB
-	 sqQC+uR3YLUiValf9zYp/GJb0S8QCyl9IWXTzcds1rTqSWKGvniEKcuitSWDyGpSJpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=xq2GIog0KzJbqJjDUmvKUuNdslX5M2KxTxzYwBdPkE/flUTWIyY0y+V5jR106NpYzsMB
+	 J5ZQ6/VxQ2yyddCvyDdOmJ5SQfMmbhXG1hG1/fvXvLxgLvpJxZIvR917Pa6Xs0LvfvUfG
+	 SYdqRAKfBs9nhivgorqv8pCU30JHi8uCRtI6r+sCE/qtcBBIuxiRmVAgJcgkihEXxo8mf
+	 mQnNHbERrjFJzEsmdC8KnNQopsMpGa+kYA3ISiIcHDVGiGVl8/wpTR2UKdlt7doYqx9cL
+	 i1/Cq4RrYcJZ45ylmKjvo1KpVU72RpwtEQ165kQppBl27ePQfj3s0UfbsecWIOzOp4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798492496;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Date:Message-ID;
-	bh=+jNwAbInAVOObE5WboyNzOU1N1lxQBZDBlDDJ6NWyRE=;
-	b=ot5l8C5smsW9/vPen3eTTZ8zfw6bmMgeIT0crlqb7yo4mPlvwoEPNFlZQ7DIUfUMQLKA
-	 wXAmfpiXrD7X5pdbu8pkWt2vJmWqyXyIsB+R5J2oHT9sAcuGuInPuA/GoXL6hAI/8s6Kb
-	 vUjcMGYiKrrAlMKOP4zN8qzkHeChf552D0zFXNvwzQrb2ykd3d6bLVSWPUeOkYaSxXdIl
-	 zS29CuuIe/QtvPLbsEVOcSbrwteWsRlW70IDuCbs0it+JxgIlP3ZbdUxI1O/4HYBdxyvt
-	 aQoSLg6LNxfUJczOcNFTe+omm/5IMgOopJnu3s8+ipC+8U7e+ul1885CHLpvF1INs6g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=PHWVGD2/3v/R5oFDMlnZGqL37VEKSO/pMF2q5gw0eMM=;
+	b=2ElbjR4ccmCTF3qDqbn5CIbvE0cXjA4yVnI1+dvE1QK3tpLT2fBg5wy5dXKrUWiuPwvB
+	 ETfp2XweHrynSSAlZR6iuCeec+wHUowwNxT6+NqzAnDcuGTX0zZ6XpoBsUErKPp60Qeug
+	 0lo0Mvi3EBZJrg2r/QnN5zxdZ1dSK9uZ/le7IqhZH4Zczuu6kposN88eZRnLD0cBsu2Cy
+	 shWzB/XAAzCeBzFOx86fUYNR92J9hACrNrVsdIfCw39jEkIa018LdlnZlDm2nA0mVfz5X
+	 wXJpCm+LX3DTOtnW0fKrm6bsXsbHIk9AHrUbU/Nm4e0ZYzq4cdmXm3sXwQSMllCCbrg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qw+cA2XU;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ndMfEqah;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8751606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:14:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8751606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5D9606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:14:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D5D9606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qw+cA2XU
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8f2ca837d99so796131b3a.3
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:14:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ndMfEqah
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5ffcf1681so7444047c88.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:14:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798492495; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NRmPtBo+pqBdDhvnrUODRVVf9vItXZMgP/wfiURA4NoUYLv83MVGrgYqFT76Y1K/qk
+         e5R7DEUpvDWTrNio3m9xcRC7qogTaP/6NqDwrwi5ccKReJTEI1grsXqijaNbKrHB/8Dc
+         Ba2U1QV9G4CI1OARE2d9ENhlgoT34DmvO/2UFVbf/zzZwRJRo3dvPP7oNsh4IMabSoqS
+         ehaDYtrkxXdq7+JPOok1AEbvXRrdrnOgsGP0ZyCYfWzrrNLdzod/d4Kq/DxftgB6BjI5
+         zPhMHT8XSUtofjveb8zMfPaEizSMwy7pZsawSqsMAc0a45VFRrnnWnQ6X+iynLefGuDJ
+         rJ6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=PHWVGD2/3v/R5oFDMlnZGqL37VEKSO/pMF2q5gw0eMM=;
+        fh=/I/5EW695MoWegL8h6LiQO+bWVbNSnaPV/OjfDToJPI=;
+        b=XkhIeetbnpbxK2a1NUmjjwUK08vRRGcE46K0pxo+mxka9b3jDXy/nTqI0Gp2Nv/uwN
+         iGxrFQggP16orzbsVh97oH9HX80ekJ9up+nzDFAM4GJlQAe+2H/+Gu1W39kP+GWLZM99
+         uM/5u/mQ+EK5C8oIz6S4TRA/MZ3bPRuTI/odp6B0MruwEl910UjCTlB1V3WtNvOaDFDR
+         dBYAUC+ESnl5dUAkA4WL/ViZ3bSZTcNn7V55DVZlLIY5Z4uFKxx7QD23iXujY/S8Kq5d
+         ua0RPFfUsk+HH8WI49FasN5+1dMoSCJqeeW8Ktq+4LFykpYjuSF0gbv4TgY+K+Zdgz+w
+         3img==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798492495; x=1799097295; darn=vger.kernel.org;
-        h=message-id:date:content-transfer-encoding:content-type:mime-version
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+jNwAbInAVOObE5WboyNzOU1N1lxQBZDBlDDJ6NWyRE=;
-        b=Qw+cA2XUScAiBT5j1mPFdA/sJPollM+w2NGNQ9K/sTyns2Kr065BTbazu7GtCD9jTz
-         dNKuv2aI8/KSOoiinwqmgw5Iibx4psvi/0BgJDmInkhPgWqvJck5cWVlZO+L7pPwe6CD
-         YTkGlIOTtM1DnoahfLcZ2QBbj4uNQl1TEAVFxh6HRqiujpdlclLFoOs7GITEM3Ye6PBt
-         XPp8V9Xnk2SkmhQGiD0e4GKHE0jbKZvS7yoMwigyMg5ux4kduKRm+Wfq5WOcqXRKwXgh
-         w0ugxT0oUK8Jg09LyucSc2krfHnoQSkL92w9BWyKEvrvRUCbT/VWWJu1ZJImxe0cJHFh
-         TUWQ==
+        bh=PHWVGD2/3v/R5oFDMlnZGqL37VEKSO/pMF2q5gw0eMM=;
+        b=ndMfEqahkKIkE0ISOgMwpgdneJYkDv1BxPyKwpD2pmymabLZ2DPjH+ZE59NVXzvNea
+         t9JhHT2dbBXIgwXlyvpl5JuSy3fBA086PAdHgOOAyiPNFokv2TMAV4MrglX7S3MmpKXi
+         2o9gcDBOs/cThD/WWr3NB9no69mTvLa++t0ffcgDhUeiD88lJsMb/pVUeXYtRk5VB702
+         DqhROnsPlcArcZ05fTfWSjy/3UqNAv/iGyNmFhBlvFa3zS6Hm/rjz4z2toGr3yjdJe2C
+         aW2a4dWGLyG0wcuYIzPIX3XM+8oUGXxLkcMFS7oaM+xIJwuu5NV1K/oQk3ixCiAbNOFS
+         D+Mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798492495; x=1799097295;
-        h=message-id:date:content-transfer-encoding:content-type:mime-version
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+jNwAbInAVOObE5WboyNzOU1N1lxQBZDBlDDJ6NWyRE=;
-        b=XPfWGYDDob9e4FH5X60m57gawfKDF3yT2PpQHgnS4Z/eSS31GQf/STRmVASXgnEF7X
-         odhihsu+FkbI7eiP9rC73LSaYUGo/6os0ihmPasCODJsWs3MAI8s4fkOpQLeaOaYcVty
-         jDzyjnPGfuufxkRHBs9Qtzl+KT76BMe2Oqhj8zyGUW9N1C/hvR9p02POP5kGQMfODDTD
-         X5CMpOmBGQ0MTNE2PDWNGWrYGPofmTa2mng97zuHZpOPDc+ZSlppjgqBi3yE6d5duTJb
-         Qq5GTy/iHISMCs2bQr1QgtYGKvya2OdPL54vhSgPvAF5cdbkV/vNlb5itKrT9uSBog+a
-         d1+A==
-X-Forwarded-Encrypted: i=1; AL+hErFvIsU8aLZ9uEzZyhfQXpyBkXhgDZ3y6XYfT4kawXEATi2Xpw3MATFHrXmV0xQiVxy6Y8A8AoNe/A9MjJQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGiB4DB9Cr8tGrL4RnAHAaCK5U5RI7VnITWM0o3m0Oygd+YvLS
-	mk9xzhb1XhuPsV2LBcwQDeu68gaIhLQGAEgz04JLa4j+POhpSgmEDA6Q
-X-Gm-Gg: AZFdTZdPAQ3SKYdPWW3917eoGn1lU/PRwEGBw+0NxUDDU4Pqy8T1rh1k9gL1Tu9AV0V
-	2FPm2c7Ad7WdodDO0tJ+WMT/3AJmnMpLiPGv3BUgSpqrb7o9y3YZSoyM9mwpdTxfvQ7Z2vXdzh5
-	vsNvDiIjEkuGeCYr3E08ONLUPDMZjSGEwAIkaw/d9IOkLTDWHmFnXfVgHMkcgb2UeCqOhgzbc2u
-	V4A4dja23KM4aE4KdsaZxb61TQkoYTfDswVOKWCsZ4/GwlYknKmTJep1Sfn0HcV1/j4f0ReKliC
-	ZclYX9in24veWtL/kzdmbg2xXgxRpt16IsFEeSXCgQBWWejp3ENWiCjn7TJMf/wvRYBPe/Fxhjw
-	6EtFbrpeuZIZ5OW+kll0Wm4jMExJOOb6H9DaS5xOj14e6lrcop7+ouPusZPYovWb8GGnGInFVfo
-	ad+XHb/GvfQfkdCWgFeizR+ligPaH/ciMLRIPVWzjH+52ZojX/mCsXEo7XFvUxrFtYCMUvDYWYw
-	GjJYBNUpZ5TxrKFHefkWsRZ8tjuDERhgnWjq0hCOlL5qTmyOv+FGVqxzAAcBfOacY6WYncn2RIE
-	x/Frghg/lzZx9FYAAqTD3/aPzEB2nR9FAoMclOnJVs47YIC2bso38/fS7F5959K54APVSgzGhO9
-	p9giLVHS5CfcAkaZKG7dGzAN5H9f8/t06QP84T24wVjc5
-X-Received: by 2002:a05:6a00:4144:b0:899:67fe:3c52 with SMTP id d2e1a72fcca58-8f274c6bb79mr16333640b3a.15.1798492495179;
-        Mon, 28 Dec 2026 13:14:55 -0800 (PST)
-Received: from [127.0.0.1] (ec2-35-94-208-218.us-west-2.compute.amazonaws.com. [35.94.208.218])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460984d9sm20559186b3a.5.2026.12.28.13.14.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:14:54 -0800 (PST)
-From: Ahmed Al-Mansouri <engineerahmedmansouri@gmail.com>
-To: Dave Kleikamp <shaggy@kernel.org>
-Cc: jfs-discussion@lists.sourceforge.net, linux-kernel@vger.kernel.org
-Subject: [PATCH] jfs: check the sync list instead of lsn in dbUpdatePMap
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PHWVGD2/3v/R5oFDMlnZGqL37VEKSO/pMF2q5gw0eMM=;
+        b=BsJ/ttse4mM4Nmsk00bxjQQJoPwWGEVv6jWuUIYqPP6a/unHHeXLzQB6noibQwJ9R3
+         Ssn+s9KWzebH2XhEK3ISSrlOSSKukpCGHO4O6cPetLGYMLNRX/6FAjupYla22nXdOSj2
+         cPndmny3WuvFWpsDaT1kXozn5v9MDL9oT4T8Obuc0kYdpVKN9pTk+Z1OMelbd88HGyg4
+         APWTQzwBRnSGx0UQri8rXzRQQuS2i5q3Q3CR5UyAYjdTyTHpC4A6I/8ks0SM5KgsoOGg
+         QoPardpU74NoDi6nqjrmvQ9Dn7L++wZ6C2gIxjLLQqhKS/9pM/X1uHjzh6IsLbHAJ0as
+         jWZg==
+X-Forwarded-Encrypted: i=1; AL+hErHgZzFR/kGLkLzVsyPKCZv2gRaUT/rym1nmHlozQsRlZfDWAk0kwkbYt24q/hJC1Ayld/WAz+xs95kZKA4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6MT7Niz8MSzkOElCjY8wbldWXPa1JB2ooaChvnADVDcGs1fUG
+	w+S6QxGXH071RJZLlrBFpsGQiWyaDwjWPftZvhK+GKHw7DiVsu89+0VqudKCbngHykWZZag8ozl
+	8iXts+QdE/zYQLIQCJZtwDSDjwzv7yTQ=
+X-Gm-Gg: AZFdTZdm+bJRvCVoj7JPywmA6LAYTXnSIRAxPfUVlWRJSgb6rfZqA5rszciMH3pulfG
+	1+hL1XwZiLtiZRyyWes1ZwkhHsbbipI2Jk0T/fm0I/gNwpMwxwl+EmRL7LjvTHuruYxoXOd4LDs
+	M7FxfPjzZk9e98Y6jlynpglyboOp+tB9tcHmhN31MmGMt1WV5mpOkbPd9wC/w/1JtTh3CXsz10D
+	MZc/Jdle6ZS5mMqaGf6M79HjajSGx9sR7gBufQDhPPwUasSgUkG8uvS+43gZjzdkTX7G8T5CGrC
+	s8veIaIv72c1jYrdxlx1h/QD3rmsfSBfv7wpex6pYafULwQA199ggfE3uttLloryoQgXaTo/2vA
+	HeeUmnq9WlqJxycY0DmzfVnJlOJEfXKID9AVp9eQaMfOlU4TbeOlb0JDMa+az9Se/vq5oYa8dmV
+	KjbtAPJhkSVumVqooi
+X-Received: by 2002:a05:701b:4507:10b0:1d3:2ab2:25c with SMTP id
+ a92af1059eb24-1d32ab2060fmr11297850c88.32.1798492495287; Mon, 28 Dec 2026
+ 13:14:55 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,89 +104,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-Date: Mon, 28 Dec 2026 23:14:54 +0200
-Message-ID: <179849249441.1069.15992225402415165288@gmail.com>
+References: <20261221235545.25251-1-piotr.beska.dev@gmail.com> <bc42878a-204c-40b7-a191-7e8169ae185c@gmx.de>
+In-Reply-To: <bc42878a-204c-40b7-a191-7e8169ae185c@gmx.de>
+From: =?UTF-8?B?UGlvdHIgQmXFm2th?= <piotr.beska.dev@gmail.com>
+Date: Mon, 28 Dec 2026 22:14:42 +0100
+X-Gm-Features: Aa3M54pWpxeQGt58FNXAkRIhnPs4cglIwjtJIUnbGGev8VEiSf2RprrNQYcbkI8
+Message-ID: <CACcsy5xg4NwmOmasQTwyD_iBe-WGMmvHct0KJfDhgqr0rCZ2-w@mail.gmail.com>
+Subject: Re: [PATCH 0/1] i2c: piix4: Fix SMBus race with ACPI firmware on AMD X870/X870E
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: andi.shyti@kernel.org, jdelvare@suse.com, linux-i2c@vger.kernel.org, 
+	linux@roeck-us.net, matthew.bettencourt@gmail.com, rafael@kernel.org, 
+	Shyam-sundar.S-k@amd.com, linux-hwmon@vger.kernel.org, 
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-This replaces an earlier copy of this patch that reached the lists
-HTML-mangled and was never readable.  It is the same change, sent as plain
-text.
+Hi Armin,
 
-syzbot bug: https://syzkaller.appspot.com/bug?extid=7773ed6e5dfbfb0c202a
+thanks for looking at this.
 
-dbUpdatePMap() tests mp->lsn to decide whether a dmap metapage is already on
-the transaction's sync list.  That sentinel is wrong: a metapage linked by a
-transaction that logged no page of its own keeps mp->lsn at zero, so a second
-call for the same page takes the insert branch and calls list_add() on a node
-that is already linked.
+> IMHO the whole ACPI mutex idea is _very_ fragile, as the scope and name of
+> those mutexes should be considered implementation-specific, as they might
+> change even between BIOS versions.
 
-The patch tests the list instead.  It follows 3c778ec88208 ("jfs: fix
-corrupted list in dbUpdatePMap"), which initialised the synclist nodes and made
-removal leave them empty; that is what makes list_empty() the right question
-where the lsn sentinel now lies, so this completes that change rather than
-competing with it.
+Agreed, nothing guarantees those names. But:
 
-What is and is not verified: the patch applies to current mainline, checked
-against today's fs/jfs/jfs_dmap.c, and the bug it addresses is still open and
-still crashing on syzbot's trees, last crash within the last day.  The
-reproduction is syzbot's; I have not reproduced it locally.
+- They have been stable so far. \M408 plus \M409/\M410 with the same
+  argument counts are in all 134 public dumps that carry this CPM
+  library (several vendors, AM4 to AM5, several years), and unchanged
+  between the two ASUS X870E Extreme BIOS versions I compared (1605,
+  1715).
+- If a future BIOS renames them, the check fails and piix4 behaves
+  exactly as it does today. Nothing gets worse; that board just doesn't
+  get the protection.
 
-jfs: check the sync list instead of lsn in dbUpdatePMap
+For v2 I'm also going to narrow it down to the boards that actually
+have the problem. The DISCUSB4 code only shows up with an ASMedia
+ASM4242 USB4 controller:
 
-syzbot reports a double list_add in dbUpdatePMap():
+- loaded on X870/X870E, ASUS ROG Strix B850-E, Gigabyte B650E AORUS PRO
+  X USB4 and ASUS Pro WS WRX90E-SAGE SE (boot logs);
+- absent on boards without USB4;
+- absent on X670E boards with Intel JHL8540 USB4, which use a different
+  CPM table (CPMTBASL) whose power methods don't touch the SMBus at all
+  (decompiled from the ASUS Crosshair X670E Hero BIOS).
 
-  BUG: corrupted list in dbUpdatePMap
-  list_add double add: new=ffff888020396898, prev=..., next=...
-  dbUpdatePMap
-  txAllocPMap
-  txUpdateMap
-  jfs_lazycommit
+So v2 only takes the mutex when \_SB.M625 (CpmSendDUSB4Command, part
+of the DISCUSB4 code) is present as well. Every other AMD system stays
+untouched.
 
-dbUpdatePMap() decides whether a dmap metapage is already on a transaction's
-sync list by testing mp->lsn.  That test is not reliable: mp->lsn is only set
-when a page-lock of the transaction is logged, and the branch below sets it to
-tblk->lsn, which is still zero for a transaction that logged no page of its own.
+> AFAIK this issue should also exist on Windows when 3rd party system monitoring
+> tools are being used. Can you contact the manufacturer of your device and ask
+> if they can try to fix this with a BIOS update?
 
-The first dbUpdatePMap() call for the dmap page therefore links the metapage
-while leaving mp->lsn at zero.  txUpdateMap() reaches dbUpdatePMap() again for
-the same page from txAllocPMap() for the inode extent, sees mp->lsn == 0, takes
-the else branch and calls list_add(&mp->synclist, &tblk->synclist) on a node
-that is already linked, which trips the list debug check.
+On Windows the same race should be possible, but much less likely:
+monitoring tools poll at runtime and usually pause around suspend,
+while on Linux spd5118 touches MR11 in exactly the suspend window in
+which _PS0 runs (8 of 12 cycles here). That may be why it went
+unnoticed.
 
-This follows 3c778ec88208 ("jfs: fix corrupted list in dbUpdatePMap"), which
-initialised the synclist nodes and made removal leave them empty.  That is what
-makes the node itself able to answer the question: the list says whether the
-metapage is linked, so test that.  With the metapage already linked the second
-call only recomputes lsn and clsn and moves the node after the tblock, which is
-what the lsn branch already does.
+I'll report it to ASRock and AMD. The same CPM library already has an
+SMBus routine that waits for the bus to be free (M47A,
+CpmSmbusExecutor); the GPIO expander path just doesn't use it. Still,
+boards in the field will keep running current BIOSes for years.
 
-diUpdatePMap() has the same test; it is left alone here because its branch
-asserts mp->clsn, and a metapage linked with lsn zero has not set clsn yet.
+> That being said, i suspect that the vendor has a secondary firmware interface
+> for performing SMBus transactions. Can you share the output of acpidump?
 
-Reported-by: syzbot+7773ed6e5dfbfb0c202a@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=7773ed6e5dfbfb0c202a
-Signed-off-by: Ahmed Al-Mansouri <engineerahmedmansouri@gmail.com>
----
- fs/jfs/jfs_dmap.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Here it is (BIOS 4.70, xz-compressed acpidump output):
 
-diff --git a/fs/jfs/jfs_dmap.c b/fs/jfs/jfs_dmap.c
-index a841cf2..2863f9a 100644
---- a/fs/jfs/jfs_dmap.c
-+++ b/fs/jfs/jfs_dmap.c
-@@ -640,7 +640,13 @@ dbUpdatePMap(struct inode *ipbmap,
- 		lastlblkno = lblkno;
- 
- 		LOGSYNC_LOCK(log, flags);
--		if (mp->lsn != 0) {
-+		/*
-+		 * mp->lsn is zero for a metapage that was linked by a
-+		 * transaction which logged no page of its own, so it
-+		 * cannot tell whether the metapage is on the list.
-+		 * The list itself can.
-+		 */
-+		if (!list_empty(&mp->synclist)) {
- 			/* inherit older/smaller lsn */
- 			logdiff(diffp, mp->lsn, log);
- 			if (difft < diffp) {
+  https://drive.google.com/file/d/1oFgTVE28QhprWTVuVTY1jywp4vQLvBw5/view?usp=sharing
+
+I went through it again. The only WMI device is \AOD (PNP0C14, from
+AMD's "AOD" SSDT, method GUID 95F20B61-3D44-41F8-87E1-03CBF94C4E8F).
+Its methods mostly return buffers prepared by the firmware; one of them
+(AM05) is a generic SMI mailbox that writes to port 0xB2, and the
+tables don't show what SMM does with it. No WMI method or _DSM reaches
+the CPM SMBus helpers (M409/M410/M47A) or \M408, and there are no
+static SMBus or GenericSerialBus regions.
+
+So the only AML touching the SMBus is CPM's CpmRead/WriteSmbusByte,
+reached from power management: GPP8 _PS0/_PS3 (DISCUSB4) and, as a
+code path, PWRS._ON/_OFF of the chipset (GPP7) downstream devices via
+M4F1. In my traces (30 suspend cycles) every firmware access came from
+GPP8.
+
+Thanks,
+Piotr
