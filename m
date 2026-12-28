@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798483810;
-	b=UMfyIYtGvW9WIwUgD5RT2AX22/dxN83jIuM+uQYGrRz/7WqJ1ZjMHY+Q1saJDTm07hox
-	 MLJqi+NkHBJJSY1xfGscn98mlWd9DkTHkZ58hRwNxb7k47dVL7C6qg1hmaZ8vYITyRio0
-	 SB1Sbgyvmt6OwVNKZPJX6+oMtlwY8M4ndSO4MPEs/1BhRGHhy2ewmjDxAqoBN5Yx6aPU8
-	 YskoVcTAYNH3Bn9H4J7gg3JGzemi049Buhjaf7KZIjYSiqADnF8ijYnJ2NLkQQokGzEz+
-	 uAR3PMquliWp34VprnFXoTo2G7aRtGwnrdeN5N6NneIHzOe753L9/Heev+9d1D63aMg==
+	t=1798484105;
+	b=tPwDyqgklM1uIM+6pQynQi5BOVaEmY+XA1HLOUvqc7oPUSndhEJpZvtYZmEFySe7/Toy
+	 phxWlsf3XOKJyZinuMeZ7Q8obZbT1CUP7LavlowkyHlyIt31t5N1hMHF/dwPhfSRNTU91
+	 +Kw6DU812FoE7RCN2MhAtlslNnuFetiR1qs2aejbNX10SSvBgIp9CYBl8ZjWFiBszNipT
+	 ebCyv88Vf5igk5wW2tJSvzsgvsOncEq2Z8urdNNm0ih5RTBvVZ5A/oktLD5HXJjM8nfbn
+	 zUExOJyUIhExA3MgUy6JyyBz64YLE6gYUKPpM/5qHfbKbnwnowhjlu+JKQMMsaSiWRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798483810;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798484105;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=An6iyXVDg8WxaC9i6+BPmxne9OVYx2MTaGsDCvIIeuo=;
-	b=QNIz0aAfq++SMRXQ+SXk3NOKs0Zubms8yw3xRYORRRpUogdh5dPfWVJ3UjqMfXaRizPU
-	 sE27IzovkZGwJhYBIaiOxo+nQUQs8EikCoEe49aDeSWMKAVTo3zJ7JDg4ZxDSlLdDdPOS
-	 xBeZWodOux6UghiBG/oUCrQC7wmmu+PSAxshsIcO7LqJf5tcgB8DyR3Q2N9E0x/8zx/K6
-	 Lk9tf050k/OeRUdHNlV8tgI0ExBBKjTONSMfsph5jdKK3+YSIuUWMpkNLyMlvNafx6jLF
-	 rQtTegt8yZgNBCXDDZ+qOukNepaZ4Ku6rMdphKlHoQcMdJAnqBwo7PjZuqAC8MaV3Yg==
+	bh=ujjWsfVrfrOo/RTCheBOa1ddoDnXJEhOXxNM9oIaZrE=;
+	b=r4RvVtbeojE+VJAuAH4AHDnJ3rXhFCG+slHk+xf1v3t2IkYyeH/KfzAsFz6avVR9gnwP
+	 Ptd6UQdrsKvMPgW3QdB9ll7CdfjvuYuQrXrqr3DPGqIPv6fZMAMzHgCjwHpjUgdq2x3DM
+	 8fGfcn3/HlnAWk0UuyisAHWpXnwByjPzMLSyuNO8+9KyJt8SzS3snrd2lGil0TuqHUxLw
+	 Ys6gvcB/q6Ihk9EzPVPR2HEHDDFUiPGhYUv6BXI+t7W2QjNOhq15cGHQgGQM/eMizqSM6
+	 OYLXuDOx+rfomZvKox7cxx7UH4X8yQHI+EuAXiF2hjDKsspt2wugOz0DBJIFI9lzwzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ui7xckeU;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INtywelb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F62606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 18:50:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92F62606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7B0606A31F;
+	Mon, 28 Dec 2026 18:55:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ui7xckeU
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b7839816d1so6950005c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:50:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798483809; x=1799088609; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=An6iyXVDg8WxaC9i6+BPmxne9OVYx2MTaGsDCvIIeuo=;
-        b=ui7xckeUbF+7eqlwr4A2y5i212KBXiPN8d9Mi408Xc/EcW0EP8I5QoJaUCzjLUihQZ
-         bwciV1UEZfB6177JSi+MZAVOsw3Zm/0hypLYEPkFAUfdDe37+QHFRLNpTb2yO90NuNLC
-         ZxQN1areBSocCuIjFHvX5mCXrtr8PkQyhjc2jr74v19WOH4Ro9d02/IO/JADI2/SJS8f
-         nhvdbv3Y4ojSvpqWXCZLP/WjoTE0skOTp4LhVUFoGJMYjYQUEfzfah55iY6/KLpWmEbJ
-         sCNVYD5e0t5rfAWThDbSSXtjcL60xDbKLoRKb3k7UrIJ7gxm/y8tyeCCqepFIbrRp0X6
-         LQkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798483809; x=1799088609;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=An6iyXVDg8WxaC9i6+BPmxne9OVYx2MTaGsDCvIIeuo=;
-        b=A/XtQ/oo8fT+u31hsd0jlfvb23PeeV1BTpv59YgSbBg4vltL+JxKwEhkWLxYoqeRdv
-         a5JUjgERbk84JUwyTziZdSNVRVAnytVrlwiV5fVRspPNIoO6zp4ik8g9DCnJbjYDEreK
-         CHFJ/5BmfCeeJnJbUnLVfQa1eAL4dUZm3lX3VNBJLITXqFkdjqzT6MxwO/tRI/SNOG2Z
-         SEOYmYx8F85higLOpSjU97ge3aucDkBNQyTJlTpF7My3+j5g2b4Hh2JEIVJj7tOlCbYN
-         xt+/9Np3PAeLWaqRKsTloMaM0GGJL93DHAYzlbtNcTTCZGB04YGWb7dg9v9KG1BChBgV
-         1pIQ==
-X-Forwarded-Encrypted: i=1; AL+hErFWhDqOguBs1ck2qgOUyhZfbMhq3ZtCFYMxNlliwCkSEBqNVcD+tcNFKVNvP1Q19xAkMaSeb6D4Xk28ddI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZH95FnXyZ4T34SR/4seRLpQdJJsT/oXyZdwNVR6LdvwBQ/bzh
-	KYXBuKbFurE3zpjjwJRWuFDS+sbF3q1On6D/SEEDwoYQqkskx1QfKG29
-X-Gm-Gg: AZFdTZeVZ5vsNx6nVe106Mg/uvus8L8tKHKuD/mm1n3v1YDQmOWGinv6dP99FtZ1rZO
-	DqelKzS7HTHRSlXD3ezGXjH4bARP+67E2gHgRTY11IU0QKQMUNDaLNjloWwTVaT1lFn9CQgdZ7u
-	5MrbQMGSLtUTu58bb1LJSD/fCsrCTgTq5mXnH8xpqOHxSIIgsWa8h0LOpcGmDafmNkiZ4ElCaJy
-	VZQhjMfvE6T0nDiq1kN/JPezWJPopZj8dqWd39Y1Ql5MG2lX/YabXUobMcYebzcvk8+pDAHDIxJ
-	8TtwbZPE/FnLWuCR1ZOjFqDAT1QJNRvhhaSEOAS7f85cvsWmUdu/5bzJH26Q35g9XJ1sbnYsmQL
-	mX9CTOIzc+SPQ/FbX5e5AKJY3ispurJmzEuiC/EtJEpkVyHWdRYFnWXQCrUkVYeojcmRrNOFOoR
-	gi8aDN+lJ6ICNDRktKolPEEuwiNEX9I4S/wPbf/rItQDTEiAGgD2XLcwOHXGYWGVKnd4SllpVm6
-	N0yL/zEYKUIX376eMVf1uQ3tS5mb8iv0K/sIbghLdgEWItgNeUkV/COvc6UqHgO60KdVbLZmya9
-	Mhxf1GpjK4IisK/NXMfYMJozBjVmMJb0wmRgdR45+ZUDa5piK0aA5MprhCLcmChjZOc8oreF7Py
-	y+W/nfXh5ZZfK
-X-Received: by 2002:a05:701a:cc4f:20b0:166:b307:5855 with SMTP id a92af1059eb24-1c9adab7401mr20567233c88.0.1798483809154;
-        Mon, 28 Dec 2026 10:50:09 -0800 (PST)
-Received: from localhost.localdomain ([2402:8100:317b:9d36:1850:db3c:f557:e4ec])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm83138626c88.13.2026.12.28.10.49.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 10:50:08 -0800 (PST)
-From: Shubham Suryawanshi <shubhamsuryawanshi646@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Swati Agarwal <swati.agarwal@oss.qualcomm.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Shubham Suryawanshi <shubhamsuryawanshi646@gmail.com>
-Subject: [PATCH] arm64: dts: qcom: lemans-evk: Fix swapped secondary USB QMP PHY supplies
-Date: Tue, 29 Dec 2026 00:19:27 +0530
-Message-ID: <20261228184927.7699-1-shubhamsuryawanshi646@gmail.com>
-X-Mailer: git-send-email 2.47.1.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INtywelb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EA821F000D9;
+	Mon, 28 Dec 2026 18:55:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798484105;
+	bh=ujjWsfVrfrOo/RTCheBOa1ddoDnXJEhOXxNM9oIaZrE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=INtywelbfNtrfwjUdJGNrINbSgOscZQQizrH3lgCeu/2lPtzUJR4AqHqnTOMFgdb/
+	 mKerogUEF+Hu9F6nIUhNeHg2VmxoUHbRxOmSL0mu8SE+5Io7LCWZ7i1QMy88IGmIW5
+	 6IGvVStHqfkmzK8uqGyYlbLFk2wS0vb0Q3uJQzKLQDgfkgiJA+zWb8RU4xlDa2oN6V
+	 8tDUJIhpQRueo8JRVYhBJVAPNZOb2WH7jav5inOp5+Q3tdXFTeqbBwLQafXaZDy/fn
+	 Kp+9W9e+G2We/tBu7JwaTB9l0aRqikdCHkjQ13cA77qw2vW+QTLw6u5mNvbuYKCioB
+	 /6/GVScWi8y/Q==
+Date: Mon, 28 Dec 2026 18:54:55 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Michal Simek
+ <michal.simek@amd.com>, Conall O'Griofa <conall.ogriofa@amd.com>,
+ <linux-iio@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <git@amd.com>, Sai Krishna Potthuri
+ <sai.krishna.potthuri@amd.com>
+Subject: Re: [PATCH v7 4/4] iio: adc: xilinx-xadc: Add I2C interface support
+Message-ID: <20261228185455.7ae9a98f@jic23-hlaptop>
+In-Reply-To: <20261221-togreg-v7-4-543f4ae2a589@amd.com>
+References: <20261221-togreg-v7-0-543f4ae2a589@amd.com>
+	<20261221-togreg-v7-4-543f4ae2a589@amd.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,54 +64,305 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The QMP PHY expects the vdda-phy supply to be the lower voltage (~0.8V)
-and the vdda-pll supply to be the higher voltage (~1.2V). But these two
-supplies are swapped for the secondary USB QMP PHY on this board, feeding
-1.14V to vdda-phy and 0.72V to vdda-pll.
+On Tue, 22 Dec 2026 11:56:54 +0530
+Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com> wrote:
 
-Commit 932113c3c778 ("arm64: dts: qcom: lemans: Fix swapped USB QMP PHY
-vdda-phy/vdda-pll supplies") fixed the same mistake for the primary USB
-QMP PHY on this board and for both USB QMP PHYs on the Lemans Ride
-boards, but missed the secondary one on this board.
+> Add I2C interface support for Xilinx System Management Wizard IP along
+> with the existing AXI memory-mapped interface. This support enables
+> monitoring the voltage and temperature on UltraScale+ devices where the
+> System Management Wizard is connected via I2C.
+> 
+> I2C path is read-only and supports only the internal System Monitor
+> channels. These are converted continuously according to the System
+> Management Wizard hardware configuration, so the driver does not program
+> the channel sequencer, and VAUX channels and the external mux are not
+> supported.
+> 
+> Key changes:
+> - Implement 32-bit DRP (Dynamic Reconfiguration Port) packet format
+>   as per Xilinx PG185 specification.
+> - Add separate I2C probe with xadc_i2c_of_match_table to handle same
+>   compatible string ("xlnx,system-management-wiz-1.3") on I2C bus.
+> - Handle a missing get_dclk_rate callback in the sampling rate functions
+>   and hide the sampling frequency attribute, to support interfaces
+>   without clock control.
+> - Create separate iio_info structure(xadc_i2c_info) without event
+>   callbacks for I2C devices
+> - Add xadc_i2c_read_transaction() to perform the DRP read.
+> - I2C path still uses xadc_parse_dt() for channel setup, so the
+>   external mux and xlnx,channels properties are still parsed, and an
+>   invalid value fails probe. They have no effect on the I2C path, which
+>   exposes only the internal channels.
+> - Do not access the device at probe(). I2C path reaches the PL
+>   SysMon indirectly through a DRP bridge that may not be up at that
+>   time; a path that is not up shows as an I2C error on the first
+>   register access, and the next access retries.
+> 
+> Co-developed-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+> Signed-off-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+> Signed-off-by: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
+Hi,
 
-Fix it by swapping the two supplies back, so that both USB QMP PHYs use
-the same regulators in the same order.
+Most of the comments in here are about splitting a few things out as precursors.
+The more interesting one perhaps is that ops->type is becoming rather unwieldy and
+you already partly fixed that via has_adc_b.  Would it be a problem to encode
+the other places that enum is used in a similar feature specific fashion and drop
+that enum entirely?  That approach of a type enum very rarely scales well as a driver
+gets more complex and supports more parts and now seems like a good opportunity to
+get rid of it!
 
-Found by SiliconScout, a tool I built that compares the QMP PHY supply
-voltages of all Qualcomm boards.
+> diff --git a/drivers/iio/adc/xilinx-xadc-core.c b/drivers/iio/adc/xilinx-xadc-core.c
+> index 7c12a1d94839..eb136a0ec56f 100644
+> --- a/drivers/iio/adc/xilinx-xadc-core.c
+> +++ b/drivers/iio/adc/xilinx-xadc-core.c
 
-Fixes: 224d718f2f6b ("arm64: dts: qcom: lemans-evk: Enable secondary USB controller in host mode")
-Assisted-by: Claude:opus-5-6
-Signed-off-by: Shubham Suryawanshi <shubhamsuryawanshi646@gmail.com>
----
+> @@ -747,7 +765,7 @@ static const char *const xadc_type_names[] = {
+>  	[XADC_TYPE_US] = "xilinx-system-monitor",
+>  };
+>  
+> -struct iio_dev *xadc_device_setup(struct device *dev, int size, enum xadc_type type)
+> +struct iio_dev *xadc_device_setup(struct device *dev, int size, const struct xadc_ops *ops)
+>  {
+>  	struct iio_dev *indio_dev;
+>  
+> @@ -755,8 +773,8 @@ struct iio_dev *xadc_device_setup(struct device *dev, int size, enum xadc_type t
+>  	if (!indio_dev)
+>  		return ERR_PTR(-ENOMEM);
+>  
+> -	indio_dev->name = xadc_type_names[type];
+> -	indio_dev->info = &xadc_info;
+> +	indio_dev->name = xadc_type_names[ops->type];
 
-Notes:
-    Compile-tested only, with no new dtc warnings. Not tested on hardware,
-    and dtbs_check was not run. In the compiled dtb only these two properties
-    change, and they now match the primary USB QMP PHY on this board.
+Are there many uses of ops->type?  Ideally I'd prefer to see the differences encoded
+as specific entrees like you've done for has_adc_b.  The name could definitely be stored
+their directly.  This sort of magic enum tends to end up as insufficiently flexible as
+more variants are added.
 
- arch/arm64/boot/dts/qcom/lemans-evk.dts | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> +	indio_dev->info = ops->info;
+>  	indio_dev->modes = INDIO_DIRECT_MODE;
+>  
+>  	return indio_dev;
+> @@ -783,6 +801,22 @@ int xadc_device_configure(struct iio_dev *indio_dev, int irq,
+>  }
+>  EXPORT_SYMBOL_NS_GPL(xadc_device_configure, "IIO_XADC");
+>  
+> +int xadc_common_init(struct device *dev, struct xadc *xadc, const struct xadc_ops *ops)
 
-diff --git a/arch/arm64/boot/dts/qcom/lemans-evk.dts b/arch/arm64/boot/dts/qcom/lemans-evk.dts
-index 603a3fa18..f5fbed755 100644
---- a/arch/arm64/boot/dts/qcom/lemans-evk.dts
-+++ b/arch/arm64/boot/dts/qcom/lemans-evk.dts
-@@ -1253,8 +1253,8 @@
- };
- 
- &usb_1_qmpphy {
--	vdda-phy-supply = <&vreg_l1c>;
--	vdda-pll-supply = <&vreg_l7a>;
-+	vdda-phy-supply = <&vreg_l7a>;
-+	vdda-pll-supply = <&vreg_l1c>;
- 
- 	status = "okay";
- };
+See below. I'd have this as a precursor patch.
+Nice to not touch the platform driver at all in the patch that is adding
+i2c support.
 
-base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
--- 
-2.47.1.windows.1
+> +{
+> +	int ret;
+> +
+> +	xadc->ops = ops;
+> +
+> +	ret = devm_mutex_init(dev, &xadc->mutex);
+> +	if (ret)
+> +		return ret;
+> +
+> +	spin_lock_init(&xadc->lock);
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_NS_GPL(xadc_common_init, "IIO_XADC");
+> +
+>  MODULE_LICENSE("GPL v2");
+>  MODULE_AUTHOR("Lars-Peter Clausen <lars@metafoo.de>");
+>  MODULE_DESCRIPTION("Xilinx XADC IIO core driver");
+> diff --git a/drivers/iio/adc/xilinx-xadc-i2c.c b/drivers/iio/adc/xilinx-xadc-i2c.c
+> new file mode 100644
+> index 000000000000..1b82e3e4398b
+> --- /dev/null
+> +++ b/drivers/iio/adc/xilinx-xadc-i2c.c
+> @@ -0,0 +1,156 @@
+
+> +
+> +/*
+> + * Only the internal channels, which the IP sequences by default, are
+> + * exposed. xadc_parse_dt() still reads the external mux and xlnx,channels
+> + * devicetree properties, but they have no effect because the driver does
+> + * not program the channel sequencer.
+> + */
+> +static int xadc_i2c_setup_channels(struct iio_dev *indio_dev,
+> +				   unsigned int *conf, int irq)
+> +{
+> +	int ret;
+> +
+> +	ret = xadc_parse_dt(indio_dev, conf, irq);
+> +	if (ret)
+> +		return ret;
+> +
+> +	indio_dev->num_channels = XADC_NUM_INTERNAL_CHANNELS;
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct xadc_ops xadc_system_mgmt_wiz_i2c_ops = {
+> +	.read = xadc_i2c_read_transaction,
+> +	.setup_channels = xadc_i2c_setup_channels,
+> +	.type = XADC_TYPE_US,
+> +	.info = &xadc_i2c_info,
+> +	.has_adc_b = false,
+> +	.temp_scale = 509314,
+> +	.temp_offset = 280231,
+> +};
+> +
+> +static int xadc_i2c_probe(struct i2c_client *client)
+> +{
+> +	struct device *dev = &client->dev;
+> +	unsigned int conf0, bipolar_mask;
+> +	const struct xadc_ops *ops;
+> +	struct iio_dev *indio_dev;
+> +	struct xadc_i2c *xadc_i2c;
+> +	struct xadc *xadc;
+> +	int ret;
+> +
+> +	ops = device_get_match_data(dev);
+> +	if (!ops)
+> +		return -ENODATA;
+> +
+> +	indio_dev = xadc_device_setup(dev, sizeof(*xadc_i2c), ops);
+
+See below. I think perhaps pass in the iio_info as well.
+
+> +	if (IS_ERR(indio_dev))
+> +		return PTR_ERR(indio_dev);
+> +
+> +	xadc_i2c = iio_priv(indio_dev);
+> +	xadc_i2c->client = client;
+> +	xadc = &xadc_i2c->xadc;
+> +
+> +	ret = xadc_common_init(dev, xadc, ops);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = xadc_device_configure(indio_dev, 0, &conf0, &bipolar_mask);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to setup the device\n");
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+
+> diff --git a/drivers/iio/adc/xilinx-xadc-platform.c b/drivers/iio/adc/xilinx-xadc-platform.c
+> index 5ffab93da59e..6650fda5db0c 100644
+> --- a/drivers/iio/adc/xilinx-xadc-platform.c
+> +++ b/drivers/iio/adc/xilinx-xadc-platform.c
+
+There are various changes in here that to me don't seem related to adding
+i2c as such and should either be pushed back into existing earlier patches
+or on their own.
+
+> @@ -437,6 +437,8 @@ static const struct xadc_ops xadc_zynq_ops = {
+>  	.update_alarm = xadc_zynq_update_alarm,
+>  	.setup_channels = xadc_parse_dt,
+>  	.type = XADC_TYPE_S7,
+> +	.info = &xadc_info,
+> +	.has_adc_b = true,
+>  	/* Temp in C = (val * 503.975) / 2**bits - 273.15 */
+>  	.temp_scale = 503975,
+>  	.temp_offset = 273150,
+> @@ -544,6 +546,8 @@ static const struct xadc_ops xadc_7s_axi_ops = {
+>  	.setup_channels = xadc_parse_dt,
+>  	.flags = XADC_FLAGS_BUFFERED | XADC_FLAGS_IRQ_OPTIONAL,
+>  	.type = XADC_TYPE_S7,
+> +	.info = &xadc_info,
+> +	.has_adc_b = true,
+>  	/* Temp in C = (val * 503.975) / 2**bits - 273.15 */
+>  	.temp_scale = 503975,
+>  	.temp_offset = 273150,
+> @@ -560,6 +564,8 @@ static const struct xadc_ops xadc_us_axi_ops = {
+>  	.setup_channels = xadc_parse_dt,
+>  	.flags = XADC_FLAGS_BUFFERED | XADC_FLAGS_IRQ_OPTIONAL,
+>  	.type = XADC_TYPE_US,
+> +	.info = &xadc_info,
+> +	.has_adc_b = false,
+>  	/**
+>  	 * Values below are for UltraScale+ (SYSMONE4) using internal reference.
+>  	 * See https://docs.xilinx.com/v/u/en-US/ug580-ultrascale-sysmon
+> @@ -606,7 +612,7 @@ static int xadc_probe(struct platform_device *pdev)
+>  	if (!ops)
+>  		return -ENODEV;
+>  
+> -	indio_dev = xadc_device_setup(dev, sizeof(*xadc), ops->type);
+> +	indio_dev = xadc_device_setup(dev, sizeof(*xadc), ops);
+>  	if (IS_ERR(indio_dev))
+>  		return PTR_ERR(indio_dev);
+>  
+> @@ -619,10 +625,12 @@ static int xadc_probe(struct platform_device *pdev)
+>  			return irq;
+>  
+>  	xadc = iio_priv(indio_dev);
+> -	xadc->ops = ops;
+>  	init_completion(&xadc->completion);
+> -	mutex_init(&xadc->mutex);
+> -	spin_lock_init(&xadc->lock);
+> +
+> +	ret = xadc_common_init(dev, xadc, ops);
+> +	if (ret)
+> +		return ret;
+
+This wants to be a separate patch factoring out this function of potentially just
+move it back to where this code is first introduced in the file split up.
+My preference would be separate patch given it's not strictly speaking a move.
+
+> +
+>  	INIT_DELAYED_WORK(&xadc->zynq_unmask_work, xadc_zynq_unmask_worker);
+>  
+>  	xadc->base = devm_platform_ioremap_resource(pdev, 0);
+> diff --git a/drivers/iio/adc/xilinx-xadc.h b/drivers/iio/adc/xilinx-xadc.h
+> index 4bb6a33972a3..423d1ef1fb6d 100644
+> --- a/drivers/iio/adc/xilinx-xadc.h
+> +++ b/drivers/iio/adc/xilinx-xadc.h
+> @@ -18,6 +18,7 @@
+>  
+>  struct iio_dev;
+>  struct clk;
+> +struct iio_info;
+>  struct xadc_ops;
+>  struct platform_device;
+>  
+> @@ -86,6 +87,8 @@ struct xadc_ops {
+>  
+>  	unsigned int flags;
+>  	enum xadc_type type;
+> +	const struct iio_info *info;
+
+Possibly split this out as a precursor.  It isn't yet obvious to me that
+this wants to be in ops at all as it is more about which bus driver
+than which device. Maybe just pass it into the core init alongside ops
+as a separate parameter.
+
+> +	bool has_adc_b;
+
+I'd split the has_adc_b out as a precursor.  
+
+>  	int temp_scale;
+>  	int temp_offset;
+>  };
+> @@ -216,7 +219,12 @@ static inline int xadc_write_adc_reg(struct xadc *xadc, unsigned int reg, u16 va
+>  #define XADC_FLAGS_BUFFERED		BIT(0)
+>  #define XADC_FLAGS_IRQ_OPTIONAL		BIT(1)
+>  
+> -struct iio_dev *xadc_device_setup(struct device *dev, int size, enum xadc_type type);
+> +#define XADC_NUM_INTERNAL_CHANNELS		9
+> +
+> +extern const struct iio_info xadc_info;
+> +extern const struct iio_info xadc_i2c_info;
+> +
+> +struct iio_dev *xadc_device_setup(struct device *dev, int size, const struct xadc_ops *ops);
+>  int xadc_parse_dt(struct iio_dev *indio_dev, unsigned int *conf, int irq);
+>  int xadc_device_configure(struct iio_dev *indio_dev,
+>  			  int irq, unsigned int *conf0, unsigned int *bipolar_mask);
+> @@ -224,5 +232,6 @@ int xadc_read_samplerate(struct xadc *xadc);
+>  int xadc_write_samplerate(struct xadc *xadc, int val);
+>  int xadc_setup_buffer_and_triggers(struct iio_dev *indio_dev, int irq);
+>  int xadc_postdisable(struct iio_dev *indio_dev);
+> +int xadc_common_init(struct device *dev, struct xadc *xadc, const struct xadc_ops *ops);
+>  
+>  #endif
+> 
 
