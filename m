@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.87.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798460614;
-	b=pbp8oN+02R8WlzN2kv1vAmklfq1nEOxXuwDeEP8qOZNYwIkSl7MPyqT/GlBBK49quWPW
-	 lTIe0BvNYzUzh0L3e9tcRznmuWlVdwfcPJec7k7ncGp6gKD7NfwTRUg0CVWNr3B6sZp1G
-	 Whtcaxa1SsU+zE2Qg3wsnrmTyCl6+Lrxt0pM+8RCgEwz7q6NCSmggOnWqSedgHhV9Lvuw
-	 zmvdAHo75zeSabC2B+S7es60X21Uy8+TXP0Jn1AkTtk2eBBDyxf4+2goE18wiTTXcO2jz
-	 oTN54uaL3BqCExhI1WxH/M6+PQWmAwp/lhTP61b+FSBLQjxp9Rai8hAyWJX5IprDxxA==
+	t=1798460717;
+	b=D4DERuJVYcxJtZuI4TOnr/DjSVSTXBUaDaU6mLJocZomgqVSQy+0jiWJh68UrlxpqLvR
+	 OmKCQHXwRAql/L+KqQSx/qmxoNpUHO3XkHdLyneAUdxwEKMBb7Nu0wPz8md9+PbHHNBk5
+	 9OF4iJ4aWoCRfeqo7olU/Q0XCTh6ics5NNAgmBN/guq4iuYMb3LMoraZ4hLLl540XI7Bh
+	 AUkHI5Hf6f6bVGiDWPAEI0di02snpthl4um9+hQa63OVchSFLmooNbCybiVGqN/V2vLu7
+	 kVFbnSyv8MhLI2ufqASI1jpBICZSeop4jL0LWka38n6k68E+rINi8CpkS9le+KFFcKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798460614;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:X-Proofpoint-GUID:
-	 X-JNJ;
-	bh=dUe3GnpmoiHWBrmUEDmUoPsYpItG7FF1E8YiwS9ICtE=;
-	b=5mQf5x89ouXW4X/eN6Howcibl3kPF/qfWgUaIQ1ZRsr3rMAkgYiU7RoXgzCJAyWLhm2v
-	 y49qHo1OOlmtBYzk3N8PbyUbnb/+eKrPe5oiDyX/4FAGeHra+JIIBjEVKTG4VKLcCUVyA
-	 JkjpDaO09tgQVJyqRWyvE8LCUjx6OkmwkP8FPoIeK1UUA/jDFzdCP4sgUwhvNsjBmqfuO
-	 MCJR4RPymGqZ2IOWIfsES2eVHmJ2g9gxtRaY28tTALuRpTkDEw6XTRW/U5003rwlTLMg9
-	 jMvsQV5JF98MqwZ3Qy4ZEn1XXN+GPwe9B+zVNMGqVj9IdsTr5wbpMPe1Q7eNmQKxtvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798460717;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=c0LtPCejriB5PrFld5E5YlgnyYVA7jU/2XK9oGoU75w=;
+	b=HsWFDaQlCPVG4eOIa3cC595NIBcFRHfo/e1hi0NaXRBuSGUsNFBHKJeKW0v4AOpvA9fY
+	 tV/RGkioK5RrQ2iOONpwT+7yEWTWHKPD6jrPVn4yfB4CrYPxWBhWr7hmYTkDHrvRjGjtF
+	 E/Bdzj4nwZMC2chYZqjNT+2+8upN4H1qXlTrbEo4HmOn8TA1CA8+pkk/jllLzeHmEl5yz
+	 JHqXbfFt3SZI8osyXiIMkv32Cx5Jh2Q7zyt6/se9ZzURItZRHrEEZJcyc8bLE3F42Npaj
+	 ujG09m/NQdP3Zm1JYeFTtyr3mapxPIZqW43nbBymsrcwRlDWILYr96vbsj77ClKw1fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ciderboi.xyz;
-	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=U7XXeD7R;
-	arc=none smtp.remote-ip=57.103.87.217
-Received: from outbound.qs.icloud.com (qs-2002i-snip4-6.eps.apple.com [57.103.87.217])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCthfNuN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1870A606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:23:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1870A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F3A606A31F;
+	Mon, 28 Dec 2026 12:25:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=U7XXeD7R
-Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-2d-60-percent-10 (Postfix) with ESMTPS id 8DE163000241;
-	Mon, 28 Dec 2026 12:23:32 +0000 (UTC)
-X-ICL-RepId: 01a2bc9b-1fa4-7754-aa20-38b83f78e73f
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798460613; x=1829996613; bh=dUe3GnpmoiHWBrmUEDmUoPsYpItG7FF1E8YiwS9ICtE=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=U7XXeD7R5LDgl7Ujomkp4bWXiqSS6Ti4iCSRAtY+lYTO4g5ans/8B/i8em9auEbakCLdzEKut/nPZGcWlPsMRBcJwSvzSal6YEjQY0o9ztslXwC4ZTjB5IpM/7Gn1kxLyAFinr+kO/fz8olRjOALLrRFtqQ9qNRGgFodYqdT5vBB2Wqpg8GG5hrvU8MPDfCx2Vmy8F+EiCHZPKGgUNACP1o8h12f4BxzkEs5Wds3LgIuVj/Mg4V69tUiRBT1dzIMePhjfnN6bOJZ9aLqLzKLcAhhVXxN42W0ZYi52YUFrgmI0SlqAbp03iBXNIV4dkRKMq8+qn4qSBdCHf4jjbVMNg==
-mail-alias-created-date: 1729973774170
-Received: from omnibook.tail82b8b.ts.net (unknown [17.57.155.37])
-	by p00-icloudmta-asmtp-us-east-2d-60-percent-10 (Postfix) with ESMTPSA id 6834B3000180;
-	Mon, 28 Dec 2026 12:23:30 +0000 (UTC)
-From: Nitya Naman <me@ciderboi.xyz>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] platform/x86: hp-wmi: Add charge control for HP OmniBook X Flip 14
-Date: Mon, 28 Dec 2026 17:53:18 +0530
-Message-ID: <20261228122318.21303-1-me@ciderboi.xyz>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCthfNuN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83D8B1F000D9;
+	Mon, 28 Dec 2026 12:25:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798460716;
+	bh=c0LtPCejriB5PrFld5E5YlgnyYVA7jU/2XK9oGoU75w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FCthfNuN0N85DcYCeU1BKdDk7ndTN8cUZrXGAYuS70QaqNQXDMU5PdZhiGT5Pmviz
+	 d1QKmYrqyWZ8X2HCUiWka+BIEoKHE11SB2mXdJYWlzJ/BwnqXabql9FX6xPjeczqz3
+	 7DsajwmnToZ6z1V7k73bdtd2GD390mRlZcJDDEg2edCrxGOEDJUqOgYCfucXVgVOUX
+	 hOHtif7k3gMCMdHH/xYOW18TUn+NI8y3nbHCyEJ8KRKCG7TqfEp2dAHX06f+m6eIZz
+	 uVyv/3jvn5gXpmtqcLeXtkwK0lChhPBdHG2qK0Yu66wEmMpZHthAHH2jjxwmF8LR5y
+	 b6GIRS7iOkRcw==
+Date: Mon, 28 Dec 2026 13:25:11 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Ajit Pandey <ajit.pandey@oss.qualcomm.com>, Imran Shaik <imran.shaik@oss.qualcomm.com>, 
+	Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, linux-pwm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: pwm: qcom: add Shikra PWM controller
+Message-ID: <20261228-influential-amigurumi-galago-747047@quoll>
+References: <20261116-pwm_qcom_shikra-v1-0-67ee4553adc5@oss.qualcomm.com>
+ <20261116-pwm_qcom_shikra-v1-1-67ee4553adc5@oss.qualcomm.com>
+ <20261116-grumpy-pudu-of-reputation-9fb39e@quoll>
+ <a7508b06-ea31-415d-887a-b4320aee1c3e@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,77 +64,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: DryiXn--A7zHg9xEecsdTEeLiJ3mLfsJ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0OCBTYWx0ZWRfX3ECFWilcoE5p
- xfhTfSUGspiFovIx9stxZvF1BuhHi7D82fN+ki8El6BqZLwrZ1PzqbRQYl12ZK2Q2pZLiAG2fi6
- 4t0LHsscoCjmGdkcuTcEt1nvCiZ1laM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0OCBTYWx0ZWRfXx3GKcVh1VtUj
- dG4rrILN8wE2rUBmxmA6VsdK9LgeXKSIrMrcSHnG7oJTWSWR5n6gxeKWeN00eyTD1DhkJOwcW3W
- MCtTj8EyLs35Nhz0IC/j6dwG6wDMsS78zV33C4gTDDRIGzepYJLjWkeNb+BDoX9t8WC5RS62/oW
- kEl7AUOqALCvYf+yRTbadZspMCV9Z/3RR9eBl75ToMgh4s5ramPZmhIzMClrTdhUvRSKNwyPZVK
- G3YxqSES7+jSUgqJVpEELoo0wnUARL+C/OdIRBhG81iynXOcIGrXI3qI/x3Gbu+fVICMSr6+7xr
- /mOnWoIZe3ZIARS4BiDnI0TgtFj+c/smlsSnaC6p+cqQDmom+vf4aYmpa3s82Q=
-X-Authority-Info-Out: v=2.4 cv=IOGXmQvG c=1 sm=1 tr=0 ts=6b3254c4
- cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
- a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22
- a=Da-wPGOzCPo0rgK0bsWi:22 a=SUtkaYZUAAAA:8 a=HtSi8fs8lJQR972C3-0A:9
- a=h1_--Z1uHpqHRtDfDhuu:22
-X-Proofpoint-GUID: DryiXn--A7zHg9xEecsdTEeLiJ3mLfsJ
-X-JNJ: AAAAAAABpY6cVg5KpLjeRBLANgPbyf9Qaf4Im47v33AAzWihhHsBPzvklEoQQMbJAjwZY2
- yhkuAfCy+dRD5NBOV/A+0XEDo6W2YsdVBj6SPIXSpZiEFnpKnLLjG/daXoZhq0x46OzPXe
- iZGbn+vU0Emewpqy/7xTkbSOZNmcsPhqWGhGapS/0woSOkl7ZRLzhtF7CbAyMBvibxruWt
- vPnPsLIAlidwi853J5DYiF8q4HmfO30+jYFVTaxIdZdY4fcex7MrkduMX9TVRGSws44DXR
- DUMgiU2FInKS1FqBIrLT37gau3hchANVyfH4RvfjAWtGhleXzrfuwCzC4a4HXSA3ceOMPy
- QXxgIT87hUQIBhU3qF2EPzb0d2mOOtxUEvQHoG42WEgq5cZ4xzM77fJZ49cGGd+T75USRY
- a4hbj3+bCpzOlS7a92HjNqJSYYWGBs/WTpAhMWblY453oGftFljO8NkSPoeFpae9+bEzPa
- OUXo3m0jFPJskkwTJee+dnwHXii7RElqcCm+05/ser4GgfLeR6kd7sMiqk52za+kOsCH2S
- g4a6YVfftVc0jnqsNpr0a01PVIHUpM6qzV77AtrheF/mlVnFUri6xASYoJPxjf1QJHw/WB
- A4SXBbNvRQvyuIFp1IW+8LdPQkg2qUHNbx2b8SSH20+V5Wlg+RwbSJ4DfDbaB+GT4A5EbO
- N4i5tzfbnJ+Lp0a4ppPkp1e5jzg15JNK2nqhS5iULGFrF8P1srjCTyMI6P0uD5yywkSOcE
- 2kyhgZ9mueTWXF1aIaoM5mvHMSJH0HjUEWjb0A4eE1garW1q327uqGmjWIfiq/le+/hmCb
- 3XYvhNiyXcSFQPY1+O3H4lvDrHNemDcsyEXdII3WzaqOjCYPkgjHj23rxnwXdaMQ/geEXy
- zS1GiKAi3NgyKHHV4Lletagc54Vujl+qd0t4mAJJWN5GikKy222Uy7HovxnipxZxacvYy+
- fGuis6n2gPoQo/wa+JKCKRXM6YHWGKaFih1p8bDKamUzcxovbsneod77UegXtFPvFcT+ok
- SpkNKVTXDN0zQZfuf3Xk508U8xGf3QxhgV+f01Nk10IdQ3R4QMCgF5eGIunFed73TLwX8o
- Ks14HTZBplHrCMUsQksBrmBNTTeQgCH74bNUbxYKRE7y3C91iBXz88uu3F8ERYxJqlBJqJ
- P3si2mQ9TssOEEc34NlQscZT5TrK/k+J0Ud+1RYjaGdygpo0JydtGLjNigWsDIWYtO472m
- Fl+dmRQTGJnr0Q==
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <a7508b06-ea31-415d-887a-b4320aee1c3e@oss.qualcomm.com>
 
-The HP OmniBook X Flip 14-fm0xxx (board 8D9F) exposes the same battery
-charge mode interface through the HP WMI BIOS GUID (command 0x2b,
-GBCO/SBCO) as the boards already in hp_wmi_charge_control_quirks: GBCO
-returns the charge mode in the low byte and SBCO takes the mode in bits
-15:8.
+On Thu, Dec 10, 2026 at 03:32:04PM +0530, Taniya Das wrote:
+> 
+> 
+> On 11/16/2026 3:35 PM, Krzysztof Kozlowski wrote:
+> > On Mon, Nov 16, 2026 at 12:29:48PM +0530, Taniya Das wrote:
+> >> +patternProperties:
+> >> +  "^pwm@[0-9a-f]+$":
+> >> +    type: object
+> >> +    description: Per-frame PWM channel sub-node.
+> > 
+> > I don't get the need for the children. The the parent has pwm-cells, so
+> > it should be enough.
+> > 
+> 
+> The child nodes are intended to support a PWM hardware variant where
+> each frame has its own independent clock input. This structure provides
+> forward compatibility with that hardware configuration.
 
-On 8D9F, GBCO reads 0x00 (auto); writing 0x05 (inhibit) reads back as
-0x04 and writing 0x00 restores auto. Add the board to the quirk list so
-hp-wmi registers charge_behaviour on the battery.
+So far I see nothing stopping independent clock inputs to be listed as
+clock inputs. We do not add binding constructs for devices which are not
+supported. If you wanted the binding to be complete, then please post
+that device bindings as well, so we get complete picture.
 
-Signed-off-by: Nitya Naman <me@ciderboi.xyz>
----
- drivers/platform/x86/hp/hp-wmi.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
-index 2c242b1..8a85b70 100644
---- a/drivers/platform/x86/hp/hp-wmi.c
-+++ b/drivers/platform/x86/hp/hp-wmi.c
-@@ -715,6 +715,13 @@ static const struct dmi_system_id hp_wmi_charge_control_quirks[] __initconst = {
- 			DMI_MATCH(DMI_BOARD_NAME, "8E3B"),
- 		},
- 	},
-+	{
-+		/* HP OmniBook X Flip 14-fm0xxx */
-+		.matches = {
-+			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
-+			DMI_MATCH(DMI_BOARD_NAME, "8D9F"),
-+		},
-+	},
- 	{}
- };
- #endif
--- 
-2.56.1
+Best regards,
+Krzysztof
 
