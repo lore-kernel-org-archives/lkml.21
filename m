@@ -1,93 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798450375;
-	b=MAV9EpvlQIXZ5xhKX1ZE2RC3ZJpVhboxwtS4MM+7MOxVRGoaN07FxKx2K2heDkgyG9ED
-	 rLoHctWe3eC2glmbZQH0Ls0zpbEZPTzlTGMb37c0kycyv4QPgrnuMOYIHY8KkrgdPPIsK
-	 nkyN2MioxeRXpmClFsrtOF+Gvj23BKkbaAyyHZeVQymixwlTQO+9mGP3xZT0MzWEpTifv
-	 c7F8u3bheYgwmM8IzTSBwL5iUrDlxoTjlCK1v/bTyYb129IFVA/K2xZaxii7Uh8MAFdqT
-	 EPr9/EwlVKjMoaJDfQd4juimZvW+VpZ/A5EWuYQ+vT1qx65uf+tMNiSUbpKYBkmScQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798450375;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798450394;
+	b=Ki9db5ftgf7X0AxOAot+OgCwVrFOCSUmsJrDUzFwQhwe5A0mawI/B6n5oxPNXV/dhPVL
+	 FbVZL2/8uA/PN2rGCxWdKgz9bwI3w6UHbGTD9uHC79jOk5HefiKEm6N37rccthMR2O81f
+	 JpKC/1cJC9uboyEGIDqR2Ln/1oN/Vzx3lTNZ0Ihvf1Qg4NFpXWwGCcyI741huwrt70VMg
+	 ZMNlAV909rLwIJkx8n304S/VnW6tEzLD9yg4uC49bzxbpXh44PDduD1iv93cAW6EbaVnK
+	 x2WvIwtk6M6/HO2r3TxGTQFjYjIN7zFhV98JN3fKiXysMqckw2p5Lq4Yo7iA7poQU+w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798450394;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=h2tZogjT6LRz3vOZNE18H5MpjyIej8/BTrloUfjQ3Sg=;
-	b=CuaHH3a68E6Da0A03bO0tRPH97biAv2KnFZNI/bA/v3GJYxseAoNAWPqAqbFnDC1lv3L
-	 JrbQgCqxAu6xRsmfM16RU4VaD4GnBuihfVHwyjgm1O9UHgna98uC7xFm2PE3r1BLtAeXE
-	 19MBCgvvDkLw03FG3d5s1D6/Ts9Yq3rph8KYLlyIxRsCQdurhtBgrIa9uT4ZQEGVPv7yj
-	 RkeJXVqidstZd7ovtgkCsZ8QU44TJbpZOxQDsVPoR1HBctK4joOSrbAHa/rW0J4Ce/sXH
-	 zQGNl7jwF2MHQnkhLN+KgXkPLc5vcN9RSPPSNel3xFsEy+dKWtuo4zVlOimpna32QXg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BV1620PI;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5mEEDd6lp+Emo23QKFVMO+hTYtKbjvNfdTGanBA1Y3c=;
+	b=OenC8HLJUISq/XpgU3vSylruYDuVFbdVcaYqQyYTmVnbvUCmoG1iCMIoFeLKDUHUszw+
+	 MsBdrwMjRSG054NQMp37+0dlUdHdKoRtW0wE/eyM5Q2Aabn+AmBUaYsEfaMjHSTPAldgC
+	 Wmp5ro1tE6vXrKL3XRcljuHBPzdj2ZYTWCE2b6oqIJM5HGwV7KZz8KpjWLQFhFU+Umfsf
+	 Ro92DWr0zSS544+HjYYZ9uYCTIr2NRvRXgWDgv3I3r1XVLNhFc/TJpFo7LFwxRAiz0i2G
+	 YhjbNf/JgXSqO4aStxzkHXOT9biBR+dwQipftMuzX2WxPrGzVkZdsomJX/II0LZWVLQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fjO4U7xk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 945D0606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:32:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 945D0606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AA20606A686
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:33:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AA20606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BV1620PI
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f16819c856so671312f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 01:32:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fjO4U7xk
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-681d866374cso4796315d50.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 01:33:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798450393; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Mjkhzfmy3+ugIlpWUpAQYspdOLKNFwGyyZcQF2kCCbR4i2tjEOUOQi0/yWzvNWKbi1
+         lTDoByACjQ//w0YEZ34nND0Qnd1aPjzuaQ8rVs+fQEyRNdulXzXSYvNY0bzWW6tznDhS
+         iLaFM/kcO1U9/SKnQ7fctmNtpMwH07CytQaNzfLb1xPvVg/NKFSoMNV6lrm5ffJyXQ6v
+         7feBZLUwD3fQWl3pWzwnzES7O+OxP+n30Aee2usc+9xeTYvMSISuTXwCf/0UgnGB19xY
+         5kFB5LDYCKxyQ/8ngpAad8WIEvuAz9z/m3MMj0WmtwInE9OE4NPbT7MeKNyeO9W47CHl
+         FXQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=5mEEDd6lp+Emo23QKFVMO+hTYtKbjvNfdTGanBA1Y3c=;
+        fh=mkrTbC7ovqe2SdHoRbe+/NFaSeduVb7ljZg3S7qZRNs=;
+        b=Tjby9V08pw3W1H62FQo1iiYgVD8EtPT234/nc5Nt5lYX3DaKPJNaRx1inkI/LbAidf
+         bO0kw1TsgowpZIMhYP9PiIjsZ1ijMiVGlLrWbWYo+Q2UieVTzEj+C8wqyyqzJ4IKSuFE
+         RLQyw9uQJFb1/cpwl7/N1r2GEuXAbeKuFxkM3+2Ky/hcMD7AgPiKwXuDDmy/8+ZC6yvU
+         vinxDfRLy/+7l00POlLcLjyJVV96XMWAYHLa0PQzCJvGB3R++dtU94W79xPUy/WB0ipV
+         DWM5ijUX7tZKfAlO6dTImbYENeYEgndvqDyS5wsPhFXkhdU6mrqlMCkrCSGQu1Zc2sZ0
+         fKcg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798450373; x=1799055173; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798450393; x=1799055193; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=h2tZogjT6LRz3vOZNE18H5MpjyIej8/BTrloUfjQ3Sg=;
-        b=BV1620PIaUzVuMB1FkatFuhs5BmjvdkZr4/RRimaSVBITlWqGOgMh3ugq1YIC8XpPs
-         weyNyZsQ4/DKi0mcFV3oNqU6NmCQnNbztxXnckE9cdZkHfdqgpxNzV+TIhetnrKF1k5i
-         xv06BfLul8a/2R5J0m7EWJgY8yFK8YudMuBGyq60mRer/64W9hKYh+7SbbsP+/YJ59+O
-         aUeGzBTev5YTSISkKWoqlXijIxn4dtdMmD5eBPgKDNV0VC3TGmAfIR7LZ09uC6nkgCRE
-         /tNTaB6NEoKKKT4N2ARk3AnQ6AhHuE/d6+dA57PU81TbCwa+NeevEe1N8nvB2qEArbDw
-         MwnA==
+        bh=5mEEDd6lp+Emo23QKFVMO+hTYtKbjvNfdTGanBA1Y3c=;
+        b=fjO4U7xkC2x29GFfdQCq/vsIwG+tNzEidXrp45Cr0lsZR39QhJXzbhxgVboxo0coPd
+         gUtP3vLh+UXQ57IsUVNzoSz4vJU5dyeWLPyhuCAf8YLTjZ9HrGwE+ihdSxRxU15NzFnw
+         /IqfC7uW4hPDE2r4EHJNR3nU+MOU+QOBDKmmvujsbeGlROoPzd56+E+tRdKPWDzeBw/s
+         yUoEpOzFFpgZaR/vre+K36mXrSADp2z4SP8ohK/fIP47q836og0Su3GVSfBNBisu3fe3
+         cyr2aJ0QmtX6u7nQm3tsp6hLkOCq32je7dzlQJyJPtEZixcUaLfzXJlWRMrWGQhf7gRG
+         Efrw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798450373; x=1799055173;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798450393; x=1799055193;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h2tZogjT6LRz3vOZNE18H5MpjyIej8/BTrloUfjQ3Sg=;
-        b=NW/jIdwUiW626sxfNcnhdzskkgj8nCKNt1SFIg/7J1njmD8d9bkV+uaNF2e04UaBMV
-         K3YGJQ2eLF+Ad3KzuMionDBjw8RaPe+wKqhww3hPiTKkc4QEUwnqR3fxnDnt83ZsgaBU
-         2cyYLEgBUMxHRmC8bN+IrRVWysMzTr9Bd5JeYbRIjwsgfmu0hkKHv8BWNG1EOXxLwrrV
-         ozxv7YImtiZG4BaxQD01ReQmyXG/Us9jDr+eyekOIcQpoU6fG/HnKDOnL5v7zj1WLywe
-         naBClZNh5DtJKoga5nCSXDy+z6B7O/G8G0PnR2rCS6oO6Z4rmOhIgsvJpNsw8gw/6Q9v
-         fjAQ==
-X-Forwarded-Encrypted: i=1; AL+hErHIgXfFSsrG5pdxhk9okxFD60Kn2tMmlU2SgKPy77/Psd9fQRQxEfq3TdWAxKCQmu9AyaijWnDhKEhYpKc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFo6J0+vOD2f20TRU91AENzZiZXoVLMFaBuzslC5NeHf8DwhV7w
-	z3YfNe3R4ceFrGWzpC1bdgKZ4LH/AOCbCrT9Gt0iiNbuiFxficrLHnkkHj5j0kiMjEA=
-X-Gm-Gg: AZFdTZckppPg/HPFlaaqwYS7yAa+ywBSsBAFSIwgNmSK0xlHRwMiSaQlVQR87x4bMkK
-	ptQED1suY/Adv9S6H0zECBG6m6MTDl1acHlYNwXznojkxOJHMUrVYJzEU8TkHIz6ardyJacQxb6
-	YR4L156I4km5fdTXsWVlPmqBI3+HGxcgYxJPpFjXup4JqhS0o1ILjNDyuMzIUSRoWr/c3VTNH6p
-	MXKYlg8w34EUfTRF7zE52pER8HP07e1zQvJvH8QajjZJwQMvXAe2gwNJBGK53WLCoKYUNW9KdfQ
-	zZkyZK6vex14t+wx9DEcjLv2RSeb+TQpfLzTUP+TpcDs+qk7AarqFUh9BaKX2AYKTW6sHXsqTKv
-	F0jQdXcTbMFVWIc+ipXfmdTyj+a74Rb2hul4oHOhX5LHVRTi0eNDxzbZMBynjwtOFZFgqU+c4bC
-	jRcyF7cY2Zf84KFPiJE+43GavifY4uTo/Lw0Fik7bDQypTA0INj7utrVZDpZ2CoUhOrgBNJ2V1+
-	DcP7rlwsIs9D6NA2OnBT8qQlrpTKI72y4dznSoSHnjF8/Uq+Jfz9muGFWaZEGfEoE7Ju5uWta0j
-	otBcureq+3WjRt5c8aCAmBajc1BTL4qpI6/RMtum1iwrD2/rV9pcuX8=
-X-Received: by 2002:a05:6000:2911:b0:4f0:d6d7:ef9a with SMTP id ffacd0b85a97d-4f0d6d7f2a6mr33509049f8f.12.1798450372565;
-        Mon, 28 Dec 2026 01:32:52 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13ea99db3sm34965216f8f.45.2026.12.28.01.32.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 01:32:51 -0800 (PST)
-Date: Mon, 28 Dec 2026 10:32:47 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Fabian Lippold <fabianlippold1184@gmail.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Jason Chen <jason.z.chen@intel.com>, Shawn Tu <shawnx.tu@intel.com>
-Subject: Re: [PATCH] media: i2c: Add OmniVision OV08A10 camera sensor driver
-Message-ID: <azIsJcWXmPEXmjfS@monoceros>
-References: <20261224071222.29042-1-fabianlippold1184@gmail.com>
+        bh=5mEEDd6lp+Emo23QKFVMO+hTYtKbjvNfdTGanBA1Y3c=;
+        b=2gSUKuAQotYuDpdl3qloFZ34KP9/qhZ3fTt7ce5E5QTUzuCl+HcwxgsCHhUrEG24np
+         tH4xK/IWSYX0BjwI10yxwqlWSOkUMEALPRc6NtnOYaagBtIruYqKm39JBOvYe9EYBfYM
+         QPDlN3VC8gsPG6DZtX1fZAxeh/icMyLnk8t1A2gg7HlGriVks4wKUmqprjcKjUzRcHdv
+         GplGtCWzrpab08y3T+IsHTnArcZcIt8cpmutpo2ZusidqwLexzjWREXQxZpuRE3Y0jI9
+         lcA7vXWcrWllZ2oxd+vRXMXcaFlO+kyUuxdWYFLEEaruvi/L+Z0/Pkqv+vPF6hcI2MU5
+         ULXg==
+X-Forwarded-Encrypted: i=1; AL+hErFShV8Rl7KdPQteLqfaPOyojLZdhUbfmmnFFTiXIAN3H92rk9zMtTYK/PBWYiCXHR+5m3sXgRNkE2e9pAM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDLm5EdJ1LIvKSm51Dn5GVHiNRwTdr4kBIDEvhM+ygX7AjKoF0
+	pq/xDnDMfrW6eunlsrplZ7i1dwFjj4chFP0HQT6QhPpzBwBkWX922ls+ivPwFVndYzubmtpiz0o
+	aPdIw8V764O9LV+wAFkcIkaYm3osxeDc=
+X-Gm-Gg: AZFdTZeyV6q4xxobR+6VBy+y2HkYbZD2usAjcIILUyggy8l7Omejp+Ik3GTuWfyD9eP
+	XRFTQu9wNMqo7KtrOSTIj0NYsKVN0kGXihu4tCKkExHWF/Z2jGQVGK51IflmrEjHb8tHNeW6rX8
+	TYCGmWsm+X/5DthZFecajK824W3vkxnEZeY5wdqJ7nEMAQFCShhIZIPSzeoxcesWncwc6n/+6pP
+	3DLeS8vMpDL70fnvcW9BlXpBmoOnoZFoPwXJwLxao4LCEYTRUHnTDjFXksCS6DYGa/VNa5E3/Rq
+	dbiBVOZzTtdjA82q1lCpFE9IRaFGXbw3hWK56yBmAhE6S+nIZxSjXhd/sxDfjEJvgxydzAjIhTn
+	MI8Ihi+5UMn3i1ukTgZG7DQtzlMTk0ULgIvWSZgAnKyXzImIGAEv+XP6jN8KG7T5vGzCT0F3lVx
+	DBty/OdaRY2PP3e6PIcQij2UCRKluJ35THhCahYXGhOYNc8VyNtm6ACkIstYxhqGYE3RRJvl36m
+	OiOtlrHbdUR0gprO4cbSskAYb+c2v7DF344W4oQOU5rYsH7yqXWZho5+2Cj2w==
+X-Received: by 2002:a05:690e:1906:b0:682:53ab:c511 with SMTP id
+ 956f58d0204a3-68253abdd77mr1629361d50.33.1798450392891; Mon, 28 Dec 2026
+ 01:33:12 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,46 +106,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="zaugsy7n5xz6ummq"
-Content-Disposition: inline
-In-Reply-To: <20261224071222.29042-1-fabianlippold1184@gmail.com>
+References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com> <20261224-rt-mips-preempt-rt-v2-18-be8ce9341ef3@bootlin.com>
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-18-be8ce9341ef3@bootlin.com>
+From: Jonas Gorski <jonas.gorski@gmail.com>
+Date: Mon, 28 Dec 2026 10:33:02 +0100
+X-Gm-Features: Aa3M54oTfxzAs3nNN7W5yIycZ53ro6lhn64g-uGL-Ize_h5aD8EAlqxs53WE_bo
+Message-ID: <CAOiHx=kHuo8Ls1RL0tYXYhYYY=j=EXR8iP9Mw7qfvWcFvDrhUQ@mail.gmail.com>
+Subject: Re: [PATCH v2 18/33] MIPS: mm: Read the CPU number with interrupts
+ off in R4K TLB flushes
+To: =?UTF-8?B?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, John Crispin <john@phrozen.org>, 
+	Jiaxun Yang <jiaxun.yang@flygoat.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Paul Cercueil <paul@crapouillou.net>, 
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Linus Walleij <linusw@kernel.org>, 
+	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, kvm@vger.kernel.org, 
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+	Gregory CLEMENT <gregory.clement@bootlin.com>, =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Florian Fainelli <f.fainelli@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Thu, Dec 24, 2026 at 7:50=E2=80=AFPM Th=C3=A9o Lebrun <theo.lebrun@bootl=
+in.com> wrote:
+>
+> From: Florian Fainelli <f.fainelli@gmail.com>
+>
+> On UP the flush_tlb_range() and flush_tlb_page() macros call the
+> local helpers directly. Unlike the SMP wrappers, they do not disable
+> preemption first. With DEBUG_PREEMPT, local_flush_tlb_range() calls
+> smp_processor_id() in preemptible context on the MTX-1 during exec
+> and mprotect. local_flush_tlb_page() has the same ordering.
+>
+> Move the CPU lookup and the context check into the existing IRQ-off
+> section. Use an irqsave guard so that interrupts are restored on the
+> empty-context path too.
+>
+> OpenAI Codex traced the warnings on the MTX-1, prepared the change
+> and tested it with DEBUG_PREEMPT.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+> ---
+>  arch/mips/mm/tlb-r4k.c | 17 ++++++++---------
+>  1 file changed, 8 insertions(+), 9 deletions(-)
+>
+> diff --git a/arch/mips/mm/tlb-r4k.c b/arch/mips/mm/tlb-r4k.c
+> index dd8d002aed78..608c72c17fc3 100644
+> --- a/arch/mips/mm/tlb-r4k.c
+> +++ b/arch/mips/mm/tlb-r4k.c
+> @@ -111,12 +111,13 @@ void local_flush_tlb_range(struct vm_area_struct *v=
+ma, unsigned long start,
+>         unsigned long end)
+>  {
+>         struct mm_struct *mm =3D vma->vm_mm;
+> -       int cpu =3D smp_processor_id();
+> +       int cpu;
 
---zaugsy7n5xz6ummq
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH] media: i2c: Add OmniVision OV08A10 camera sensor driver
-MIME-Version: 1.0
+I admit I'm not very versed in preempt, but couldn't you just use
+raw_smp_processor_id()? Now you are always taking the lock even if
+cpu_context() returns 0.
 
-On Thu, Dec 24, 2026 at 08:12:17AM +0100, Fabian Lippold wrote:
-> +#include <linux/i2c.h>
-> +#include <linux/mod_devicetable.h>
+>
+> +       guard(irqsave)();
+> +       cpu =3D smp_processor_id();
+>         if (cpu_context(cpu, mm) !=3D 0) {
+> -               unsigned long size, flags;
+> +               unsigned long size;
+>
+> -               local_irq_save(flags);
+>                 start =3D round_down(start, PAGE_SIZE << 1);
+>                 end =3D round_up(end, PAGE_SIZE << 1);
+>                 size =3D (end - start) >> (PAGE_SHIFT + 1);
+> @@ -163,7 +164,6 @@ void local_flush_tlb_range(struct vm_area_struct *vma=
+, unsigned long start,
+>                         drop_mmu_context(mm);
+>                 }
+>                 flush_micro_tlb();
+> -               local_irq_restore(flags);
+>         }
+>  }
+>
+> @@ -214,15 +214,15 @@ void local_flush_tlb_kernel_range(unsigned long sta=
+rt, unsigned long end)
+>
+>  void local_flush_tlb_page(struct vm_area_struct *vma, unsigned long page=
+)
+>  {
+> -       int cpu =3D smp_processor_id();
+> +       int cpu;
 
-Please don't include <linux/mod_devicetable.h>. You're only using
-acpi_device_id from it and that is already provided by <linux/i2c.h>
-with introducing less build dependencies. (Orthogonal to that, is it
-right to not use i2c_device_id in an i2c driver?)
+Likewise.
 
-As I'm working on removing <linux/mod_devicetable.h> I appreciate if no
-new users are introduced.
-
-Best regards
-Uwe
-
---zaugsy7n5xz6ummq
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsyLLsACgkQj4D7WH0S
-/k5AHwf/RvStDMOMa1zIhpJ6y+SS6LM76ueJICE3i3jZYjsEwCH+DGTVSZpqydmR
-fGLWsT4eViXUrTjoUlJ0kz4n/1WbVpyYyr4rqx5e+eIENAFJqLEyxUYkkbKpdA/S
-u+89aniaMdiVa3SbC0A5tQdVBQwIrrWBiQ2ALSk/+vXl5+NCUmHcGs7T+d0mRgsk
-qm0QL9lhdMcdymTrqauduc617tLdd0U7Q8+UdHfV1WhI2Kor+p2ls3PKGBOE9GkA
-QwX6JuD6Db5GP5JqBRJP2lULHlK0bUPiA+j087QfuCqCfseNhs72QxIb3KvtalDv
-l/jwOx+IUIGqQv9F10BMyntJGTSXEQ==
-=bJf0
------END PGP SIGNATURE-----
-
---zaugsy7n5xz6ummq--
+Best regards,
+Jonas
