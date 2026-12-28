@@ -1,116 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798442257;
-	b=X8Bb4jmhERiSDtfaFz2YIe39XdV/5k98+5MevKt4MVrdQL7yJFTyDuxSfp9BHJkyUqY2
-	 OpHr+3DtKMVPmbfBN1IQClfiXgYKeMmAV+SJh1yZn7/JL6xk1e71IwGCvPUavec9sLFEi
-	 sEpxDEZnStUCCm57ICSrpVGOS/PKm2EH0cvrI2gHrxFiNGNyOQC8iqQM8VVXMymceorBy
-	 CEVUPKGmx3x1mPkR7/wIAH8kKKYrhfnUfYzs6RFoe7xd7xPROySgKd7XprzlMs0ZsUqhT
-	 /I08D94gQ7a/4w/HjpR+9ZUPYsuxmZrMfZx3eEOqqwQF8XTXHsY/KHOVPg2HXta4n5Q==
+	t=1798442513;
+	b=2IBxSki8e9JwnSW1GY34Cfhh9CqRgDFPwvOCb6iqhy8th2rRYzVqs9xhguwDpruNVd1B
+	 RgpiPG4n+cToDm4plKeztx+81NLYGXKASyQeukpDzQtxPXoSflLpsgT8yCVe2hqd8frEf
+	 enqYMsov/5H9DYx3zcLoMSv+YQzt5gts31k+hgcFiGzJa0QZV80xdPOJWkU1TDGGt8RWJ
+	 IUP7WQxTBJWpnx1ItsbsaV8FHRzfNyUrLzXdzaqdXVaI/go1NYvtsXyaCedDugZUU9IlG
+	 mbX+BT4YTjWPSHiBI04+tJkipkJF+S4Q2wC+HETGGr1ALGmJ8OYpOPYWL0giAmNvmBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798442257;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=gJFarSC+ZNf8GIFT3B5qkX8yfzyuOm+LNJDbOaXzxXc=;
-	b=H5vdxyjp426T7VW+5YDKjyrnK5AaFpSBLDp5cPQ2L5DiPCA1bqB/XgAgJ0iPE/OAGewM
-	 0YmXiwhCpuHAlxLrl4beqMtMLRixbLuhitrLvGPyIir0vbeyLbswqgvujseZgi1scG9ll
-	 4H1neLaxAmFIrHP8zTdx2s5lUduEgJPTr7YjcXmP/oenl/3WktsitcXITxRZlAeQdj2Kh
-	 BvENss0YszgG+ADtao7tAblAAinn/mVcVgeZWzDrjsXDnW4UZClc8kxbm4qMDIkYvJSNy
-	 9VAAXhkoMZfyiv7rKwZR6vBwJU4j5SFwz0fqDD1yfvGJ+Y8uXXcmQjY3d69NycR36cQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442513;
+	h=DMARC-Filter:Received:Received:Received:Received:Received:From:To:CC:
+	 Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:x-originating-ip:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=SM3La9JpYXoBlyh0rIrlHAwzBrLSlMWCEQeiApbAIEI=;
+	b=AA6298aieo2KQv/ZPAD832d7Q5ylulQ2hiQxb5wtLre7yWGsg4ysNVO0MAmPolyl4sQH
+	 WwMgytOnrjfsTcCA1nCiXUfU+4/P5YMzAk3P+E1w6H4kpdIeDTRiqoigrD3KP7k7DsdWo
+	 +Nq0MQwWuhVzz47AwkvO+ZsGOd5osAbr0sU33+TNoflEo61fxTj+ys/jv0+Kh6vAz81IQ
+	 8+88zcE/qPVH0brVl+d+LgXIBKR2lqoHlXBZI+lDGu515Q/zeluRMqglV6S3Z9z8IcvXc
+	 fLG0Iq9snvU4kdUCdu8sd+hEWgUGhkY5YzTFl5rw58ch/fXthTjzKLy2uXJXrnBcVCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZYQjhe6l;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EgpuREWb;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3007606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3007606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZYQjhe6l;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EgpuREWb
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3ow8a4046304
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:17:35 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=gJFarSC+ZNf8GIFT3B5qkX8yfzyuOm+LNJD
-	bOaXzxXc=; b=ZYQjhe6lTBGVZtKygEiA3J78WMTywFtIQ/5EMyruOk7jtNYetVb
-	ZJL0oQrzctnhHnp1lAOYOJB0WpjKZpnFnSryOJELW2i1Kfwt3kmJ8Tbw7AW2iiqX
-	ueS+gVp8a7IiiYSuX3Zmw12NrCwYANf5V9MiXtL6vBak6mfSOhWgnaxS9lYfsWMW
-	2TObRmwREOaeg9cATTfNcWtkzf2sXC/4QZfARrVU80L4L84e2+aC1xXFQJeg6Rk2
-	GNIUIhiJAJpE0gl3LgwI+atmvHZyk2fufy+oNfvRDSTaQ5K7259hWSQDBhlQxizs
-	bXYD2SaQ4VrZFeMxnaykzDEekwufN3nICbA==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5ns4a82-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:17:35 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41aa2b9a8so3637559a91.3
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:17:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798442254; x=1799047054; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gJFarSC+ZNf8GIFT3B5qkX8yfzyuOm+LNJDbOaXzxXc=;
-        b=EgpuREWb02TziWKgWT3ZMMVh2pukd+4N1FcYFt/orQ9vhI6ItfathKySQO9gmuG6ij
-         fYjPfzza5LARCWskv+5ItmKMvE4TQAVi4iCAulH54OBuc+wNU8brytgVpksTYl03Lbmt
-         65CceYuc7ltMoUVZ+Sq0f5I1OLnepU077m3jbroEPb0Yy5p0++kkE+dRiwyXd1XDhk2M
-         aPNe4F1AObjbqZOXV/2HZayz7M52/J1x0Gy4x0xpEvSRA1jPzm888ASPa8H3kTRFwCqC
-         71VSx9i99rg7UEBY+IDdP+86Gzo9BaDKyEPro/kppWYnvzY54iUB8D4eby9Yeykq20Vj
-         JW3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798442254; x=1799047054;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gJFarSC+ZNf8GIFT3B5qkX8yfzyuOm+LNJDbOaXzxXc=;
-        b=ba+oqyVaVeIlcSskeq6oHLGJgLMiGzjJxyWao5RnOKmwXUDqu0xdeILladf4e+fijg
-         vlU7h0CxFrlfXCVZOGGyHh6u9dr30DHspdAiMD3QxuUfqjO7dePcNPGXRscABXOftqiB
-         owgmXpwJUghnenr7Z2rZw5MyQwVzXJXVyLrYmLvxEG2mCXuYZEi+B3izt9IUXHLGjnAr
-         jDemm720e/luXEmMv4tefC4vPw/d2eBMuSbpmbpyM34tbQdM6DfQGlG6HVfxeC2FYoB2
-         PbbENgqBcHmuzBTk3NbZseLXdn/Q7PDEPyGxaYwuvhakHl2+YEaG7/pgvbKr28rHlJx3
-         Pu/w==
-X-Forwarded-Encrypted: i=1; AL+hErFHDjMxqfInKtxA45Rt0Aot2pbnV5AD/IfvZz+YfG1xVRc62B1L0+aVlc7GpZ+khNH5Yry0n0xBDPY7AHY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1iQtqe1zOCl2t70Dq7X3L5hjWzsNpqsBm8hlvbs3toYRzGhyC
-	LuPe+YIPx70/UOA5ZW1Mp8N4u6kIa6oXFaYrnTobJ01jUX/447CXj5YtgLkOeTXKlhwE1K/Zpy6
-	P4psoUEUElbnVT/eGh+dsNMFqeTdIxKuJWbK34SdDz+bgmu70+4xGTBYN1Y0WOTO376A=
-X-Gm-Gg: AZFdTZf5gaLJeZwvsWGTUeHDkxz/3v20NANkJPcWv7nhjBWud9h7p6VJ8pWDsiVQYPt
-	MmKwKs+wabNaNwSFoCrlDDyxjtLpplBvtrqGFh7MLOoe9NWxfxKJNqA/Rb1I0NHc2JoGjt6IXzP
-	s097NFK6HawAELvP1UL+zEq7/4hxdRuASfCZHXghkjMagRA/PMbbbXh/cNIBTxxlgmiym7TPOLF
-	hWXMNiDDjwxt5ylOPIkcMw1H7YlnXqgqETrNLejWxS/TiFj3wOo8ilnDLgMMWh2GQcJrL8wwznE
-	LBmjzTjbNQnd+HScLK70WrGsjH74w8q8h+emNkujJmL2SGRuDMG2mDvgnWd+m89m1dR3vgRazS0
-	z28vPddpfys0sBcrOApNAhkoYoFbDfrMQC9t6joMh6Ca6cK/iQnShpQpug7+tVyVybXEOQV/w
-X-Received: by 2002:a17:902:e5cd:b0:2f7:13f7:52b5 with SMTP id d9443c01a7336-2f771d443e7mr152650115ad.5.1798442254486;
-        Sun, 27 Dec 2026 23:17:34 -0800 (PST)
-X-Received: by 2002:a17:902:e5cd:b0:2f7:13f7:52b5 with SMTP id d9443c01a7336-2f771d443e7mr152649925ad.5.1798442254003;
-        Sun, 27 Dec 2026 23:17:34 -0800 (PST)
-Received: from perf-sh02-lnx.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f73c617507sm147778495ad.76.2026.12.27.23.17.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 23:17:33 -0800 (PST)
-From: Yingjie Bai <yingjie.bai@oss.qualcomm.com>
-To: Ulf Hansson <ulfh@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Mike Tipton <mike.tipton@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] pmdomain: qcom: rpmhpd: don't clamp NSP domains before sync_state
-Date: Mon, 28 Dec 2026 15:17:00 +0800
-Message-ID: <20261228071700.669791-1-yingjie.bai@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dmarc=pass header.from=hygon.cn;
+	spf=pass smtp.mailfrom=hygon.cn;
+	arc=none smtp.remote-ip=101.204.27.37
+Received: from spam01.hygon.cn (unknown [101.204.27.37])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1CD9E606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:21:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CD9E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
+Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jySST1jyzzg1cl;
+	Mon, 28 Dec 2026 15:21:29 +0800 (CST)
+Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
+	by spam01.hygon.cn (Postfix) with ESMTP id 4jySSQ5N9Bzg1cl;
+	Mon, 28 Dec 2026 15:21:26 +0800 (CST)
+Received: from cncheex05.Hygon.cn (unknown [172.23.18.115])
+	by maildlp1.hygon.cn (Postfix) with ESMTPS id 17BB77755;
+	Mon, 28 Dec 2026 15:21:24 +0800 (CST)
+Received: from cncheex04.Hygon.cn (172.23.18.114) by cncheex05.Hygon.cn
+ (172.23.18.115) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1544.36; Mon, 28 Dec
+ 2026 15:21:27 +0800
+Received: from cncheex04.Hygon.cn ([fe80::1b6f:6c58:58a4:430d]) by
+ cncheex04.Hygon.cn ([fe80::1b6f:6c58:58a4:430d%10]) with mapi id
+ 15.02.1544.036; Mon, 28 Dec 2026 15:21:27 +0800
+From: Jianyong Wu <wujianyong@hygon.cn>
+To: Chen Yu <yu.c.chen@intel.com>
+CC: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
+	<vincent.guittot@linaro.org>, Tim Chen <tim.c.chen@linux.intel.com>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Phil Auld <pauld@redhat.com>,
+	"Andrew Morton" <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, "maddy@linux.ibm.com" <maddy@linux.ibm.com>, Michael
+ Ellerman <mpe@ellerman.id.au>, "ljs@kernel.org" <ljs@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-mm@kvack.org" <linux-mm@kvack.org>, "jianyong.wu@outlook.com"
+	<jianyong.wu@outlook.com>, Yuan Zhong <zhongyuan@hygon.cn>, Huangsj
+	<huangsj@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>, Zhiwei Ying
+	<yingzhiwei@hygon.cn>
+Subject: RE: [RFC PATCH v3 00/17] sched: Scale cache-aware aggregation at LLC
+ granularity
+Thread-Topic: [RFC PATCH v3 00/17] sched: Scale cache-aware aggregation at LLC
+ granularity
+Thread-Index: AQHdZ0yyCjqzwFh+iEKAQhuogD8IPbdvAz+AgANOdpA=
+Date: Mon, 28 Dec 2026 07:21:27 +0000
+Message-ID: <6d101177a8cd44e6942a8240387a6db5@hygon.cn>
+References: <20261029022036.4002331-1-wujianyong@hygon.cn>
+ <ay+kcQBVsl3OgO/R@chenyu-dev>
+In-Reply-To: <ay+kcQBVsl3OgO/R@chenyu-dev>
+Accept-Language: zh-CN, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,154 +87,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyNyBTYWx0ZWRfXxDtQV+JOQsCr
- 9bX3fyF6A2Ds/cO5YDcffOy8GqHWhmOotF7wI4yXWDrO5swGgWowlU5zUxMWYxKIy2Oa5JMDbv5
- OgdH/AGCeIyWfz8eRvOpK8DVocRYvBs=
-X-Authority-Analysis: v=2.4 cv=NIFAaE6g c=1 sm=1 tr=0 ts=6b320d0f cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=hcfyh57a_4aFt2VCkK0A:9 a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-GUID: zqdc-XoSAkwSDXMF0p5n-GfiXzhSaaDy
-X-Proofpoint-ORIG-GUID: zqdc-XoSAkwSDXMF0p5n-GfiXzhSaaDy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyNyBTYWx0ZWRfX4NcztQN09+gL
- K5vYocdf8D0jwLaTzr/XqzNW0w//JS9usjcc8041TUu/2OYqo+Cm9Bm1/y7TL/oo/hmIto5u1gn
- 9gRMnaKJpotNeneqLVLLhxEqNBX2VJC1z/bRCyNvJ/3g2MMaQU+wTug8sE3NYWLVEy7+S+/pvu1
- pOPSgmlzJlgAXuZaD/2DLozM0c75sYZUKUI5ZrgnExs8CCgvLFh2gV6KQYMxYi454Fap9YGBC1C
- mg0IelXDkmoFMbQrTizeZSEwpX8+5idU+2MCOeIppqMdw5sGV+EOCEa8r8lJEP3gKOWFm/s8sO4
- tCLVTcqhnQAz+zGOP6i9Sqrrldf8+pjG8cOLJqXR/tw8dXYVAJ0nVdNXR/B0QD9QZ8hCsvXtxAo
- zAAVJnxZtpXI8twJ0X/mzgiX6oa2Zq2+4SIhYnP33+HnANPBVPg2KOSzwm/Wfdh3C4lJKWLtgpz
- 4Dw+2/nKGmjCH2zTlyQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 spamscore=0 phishscore=0 priorityscore=1501
- suspectscore=0 adultscore=0 clxscore=1011 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280027
 
-Until rpmhpd's sync_state() runs, rpmhpd_aggregate_corner() clamps every
-vote to the highest corner so that rails left active by the bootloader
-keep their required level until their drivers probe.
+Hi Chenyu,
 
-Nothing the bootloader leaves behind runs on the NSP power domains (nsp,
-nsp0, nsp1, nsp2, nsp3): across all Qualcomm devicetrees they are only
-consumed by CDSP remoteproc nodes as temporary boot proxy votes, and
-CDSP votes its own NSP rail through its dedicated RSC after handover.
+> I agree with this direction for generating offset sequence and leverage t=
+he
+> inverse array to figure out if we are moving closer to preferred LLC or n=
+ot.
+>=20
+> One thought below:
+> Would it make sense to split this series and start with the in-node
+> part only? That is, keep the LLC affinity order within the preferred
+> node, and leave out the NUMA distance based node ordering for now
+> (patches 2 and 3, and the NUMA parts of patches 8 and 9).
+>=20
 
-When CDSP boots before all other rpmhpd consumers have probed,
-qcom_pas_handover() drops APPS's performance vote and calls
-pm_runtime_put(), whose asynchronous rpmhpd_power_off() requests corner
-0. Because rpmhpd clamps that request back to the highest corner until
-sync_state(), APPS's proxy vote remains held and CDSP stalls in its RSC
-power-collapse sequence, stopping responses to both QMI and GLINK.
+Makes sense to me. I agree that starting with the in-node part would make
+the series easier to review and evaluate.
 
-During boot this can trigger a deadlock: loading fastrpc synchronously
-waits up to 5 s per unresponsive CDSP for GLINK OPEN_ACK, while
-qcom_sysmon synchronously waits up to 5 s per unresponsive CDSP for QMI
-subsystem event responses. When udev holds a soc@0 child during fastrpc
-probe, remaining rpmhpd consumers are blocked behind it and cannot
-trigger sync_state() until the timeouts expire, after which the delayed
-unfreeze causes CDSP to assert in sleep_statsi.c:600.
+> The policy within the preferred node(this is the NUMA balancing's
+> preferred node)
+> would be generally the same as your current strategy:
+>=20
 
-Replace the open-coded gfx/gmxc pointer check in
-rpmhpd_aggregate_corner() with a per-domain skip_sync_state_clamp flag
-and set it on gfx, gmxc, and the NSP domains (nsp, nsp0, nsp1, nsp2,
-nsp3) so APPS can drop its NSP proxy vote before sync_state().
+One question here. Why do we want to restrict aggregation to the task's
+preferred NUMA node?
 
-Tested on SA8775P (Lemans Ride SX, 5x Before vs 5x After alternating
-boots, 0 failed systemd units): eliminates all fastrpc endpoint
-timeouts, qcom_sysmon timeouts, and CDSP sleep_statsi.c:600 fatals,
-reducing sysinit.target median from 6.35 s (5/5 failing, worst 16.33 s)
-to 2.38 s (5/5 clean) and multi-user.target median from 16.14 s (worst
-26.01 s) to 11.06 s, with all 5 DSPs up in 1.26-1.46 s.
+AFAICS, the current implementation selects a preferred LLC for the entire
+sched_cache_group independently of each task's preferred NUMA node.
+Therefore, the group's preferred LLC may reside outside a task's preferred
+NUMA node.
 
-Fixes: 3a39049f88e4 ("soc: qcom: rpmhpd: Use highest corner until sync_state")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yingjie Bai <yingjie.bai@oss.qualcomm.com>
----
- drivers/pmdomain/qcom/rpmhpd.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+If we restrict aggregation to each task's preferred NUMA node, we would
+need a way to select a preferred LLC within that node as the starting point
+of the LLC affinity sequence.
 
-diff --git a/drivers/pmdomain/qcom/rpmhpd.c b/drivers/pmdomain/qcom/rpmhpd.c
-index 3f50e7d5dd10..4ed926f1c0df 100644
---- a/drivers/pmdomain/qcom/rpmhpd.c
-+++ b/drivers/pmdomain/qcom/rpmhpd.c
-@@ -41,6 +41,7 @@
-  * @addr:		Resource address as looped up using resource name from
-  *			cmd-db
-  * @state_synced:	Indicator that sync_state has been invoked for the rpmhpd resource
-+ * @skip_sync_state_clamp:	Do not clamp to highest corner before sync_state
-  */
- struct rpmhpd {
- 	struct device	*dev;
-@@ -48,6 +49,7 @@ struct rpmhpd {
- 	struct generic_pm_domain *parent;
- 	struct rpmhpd	*peer;
- 	const bool	active_only;
-+	const bool	skip_sync_state_clamp;
- 	unsigned int	corner;
- 	unsigned int	active_corner;
- 	unsigned int	enable_corner;
-@@ -118,6 +120,7 @@ static struct rpmhpd gbx = {
- static struct rpmhpd gfx = {
- 	.pd = { .name = "gfx", },
- 	.res_name = "gfx.lvl",
-+	.skip_sync_state_clamp = true,
- };
- 
- static struct rpmhpd gfx1 = {
-@@ -206,26 +209,31 @@ static struct rpmhpd nmxc = {
- static struct rpmhpd nsp = {
- 	.pd = { .name = "nsp", },
- 	.res_name = "nsp.lvl",
-+	.skip_sync_state_clamp = true,
- };
- 
- static struct rpmhpd nsp0 = {
- 	.pd = { .name = "nsp0", },
- 	.res_name = "nsp0.lvl",
-+	.skip_sync_state_clamp = true,
- };
- 
- static struct rpmhpd nsp1 = {
- 	.pd = { .name = "nsp1", },
- 	.res_name = "nsp1.lvl",
-+	.skip_sync_state_clamp = true,
- };
- 
- static struct rpmhpd nsp2 = {
- 	.pd = { .name = "nsp2", },
- 	.res_name = "nsp2.lvl",
-+	.skip_sync_state_clamp = true,
- };
- 
- static struct rpmhpd nsp3 = {
- 	.pd = { .name = "nsp3", },
- 	.res_name = "nsp3.lvl",
-+	.skip_sync_state_clamp = true,
- };
- 
- static struct rpmhpd qphy = {
-@@ -236,6 +244,7 @@ static struct rpmhpd qphy = {
- static struct rpmhpd gmxc = {
- 	.pd = { .name = "gmxc", },
- 	.res_name = "gmxc.lvl",
-+	.skip_sync_state_clamp = true,
- };
- 
- /* Eliza RPMH powerdomains */
-@@ -1006,7 +1015,7 @@ static int rpmhpd_aggregate_corner(struct rpmhpd *pd, unsigned int corner)
- 	unsigned int peer_active_corner = 0, peer_sleep_corner = 0;
- 	unsigned int peer_enabled_corner;
- 
--	if (pd->state_synced || pd == &gfx || pd == &gmxc) {
-+	if (pd->state_synced || pd->skip_sync_state_clamp) {
- 		to_active_sleep(pd, corner, &this_active_corner, &this_sleep_corner);
- 	} else {
- 		/* Clamp to highest corner if sync_state hasn't happened */
--- 
-2.43.0
+More importantly, cache-aware scheduling selects a single preferred LLC
+for the entire sched_cache_group, whereas NUMA balancing maintains a
+preferred node for each task. Tasks within the same group may have
+different preferred NUMA nodes. Even if we could select a preferred LLC
+for each of these nodes, we might end up aggregating threads of the same
+group separately across multiple nodes, which would undermine the original
+goal of thread aggregation.
+
+How about restricting aggregation to the node containing the group's
+preferred LLC instead, while keeping the existing NUMA balancing
+constraints unchanged? This way, we could reuse the current preferred
+LLC selection mechanism and address further interactions with NUMA
+balancing in a follow-up series.
+
+> - Moving closer to the preferred LLC: allow it if the destination LLC
+>   has room, or if the source LLC is noticeably busier and the move does
+>   not reverse the imbalance.
+>=20
+> - Moving further away from the preferred LLC: forbid it if the source
+>   LLC would drop below the aggregation threshold. Otherwise the source
+>   is full enough, so leave the decision to the generic load balancer.
+>=20
+> Cross-node migration would keep its current behavior.
+>=20
+> This would make the core idea easier to review and to evaluate on its
+> own. Once we get endorsement from the community, the NUMA distance
+> ordering
+> can be added on top as a follow-up series.
+>=20
+> BTW, I think the per-node offset[] and inverse[] arrays need a better
+> description in plain language, in addition to the formula. Otherwise it
+> takes the reader some time and has to use AI :( to understand why the
+> code
+> looks like this. A simple example of why they are introduced would help,
+> something like:
+>=20
+> offset[] lists, in priority order, how many steps to move forward from
+> the preferred LLC. inverse[] is the reverse lookup: given the number
+> of steps from the preferred LLC to another LLC, it returns the
+> priority of that LLC (0 is the highest, the preferred LLC itself).
+>=20
+> Example, 8 LLCs in the node:
+>=20
+> offset[]  =3D 0 1 3 6 2 7 5 4
+> inverse[] =3D 0 1 4 2 7 6 3 5
+>=20
+> With LLC2 preferred, LLC0 is (0 - 2 + 8) % 8 =3D 6 steps away, and
+> inverse[6] =3D 3, so LLC0 has priority 3 for LLC2. In the other
+> direction, offset[3] =3D 6, so priority 3 is LLC (2 + 6) % 8 =3D 0.
+>
+> Both arrays store steps relative to the preferred LLC rather than LLC
+> IDs, so one copy is shared by all the LLCs in a node.
+>=20
+
+Thanks for the example. This makes it much easier to understand.
+I'll incorporate it into the next version.
+
+Thanks
+Jianyong
 
