@@ -1,68 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798447495;
-	b=raqm6VW24u6l3wqlEE1sof9bNQqLegdhCnpPHaJOEOLS5nTZ/JRj7iv6CSQzy9/bum6O
-	 uTwdOyZT5BfRP8TH3g0Qf9SNBJi0X4JLwnio4X0BUhE5ohUaXWpARMlNVY3ZclVt+8E7z
-	 C9E3kBjTXGKlr/ffpd9QnygdvJNCbIozhEkdRERIhr66gTHhyNndB9drRADNskgmPCPV7
-	 YAmsnyDhYizRVqEhK6XmHHfLNq2WIVK+zkJVhDmixPJ5V51XHC+bTAXtjB1oTCX9xIK8o
-	 ZqIqC15hZd48ibLTJqIY/EYJgyMM/d6/ZV++gfwG3K5MzfZG7BqwVVG47IijgF2dJ2g==
+	t=1798447525;
+	b=XaV9Yq39wajfWHVW9V+HYmlK5CZXD8e4RoUk8UjHksra5iwDWrrt+j6R+D2iM9gYXGMn
+	 PJwTnuQrWdneIH+2XqWgjUduV1bFUZP9TJjyRmkPC8R/JzgqQ/lWNp4izlfZvWBrFc2ay
+	 sUSS1dA8WT1dsIvklbETF5JcM/vZ47YR5deOMyHG88SH8uMH6pq6bR/vr+YxS998xz0r8
+	 9+A9gYEwZR1kY50+xVfwxL3iBElgfC7h8lt+m+bVtFPP6D/HaUdVjhnYOMjv5Jl4c0CTg
+	 2uBAJHiZYLeFbttAcZYHJv5MT9hQp+rKqfAyg9JYVDVDVklYlBNKLMW4+Iq+sO1DUeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447495;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=sdU6yIAxHGHcMydEq7nUNFxACn/V193jgPHVnqzm2X0=;
-	b=4p8H86KZ2pIkoQVyJO90ifvRraMKPAcX8Vg38UhH0mTxyE130n0NMUdbIZPdMO2rkuHR
-	 QwRwNRpzkhvJVc95OFQVc5+Fr84rRRyVYQ8VTdODsSN2yH6Es5NteJZ7XIkJTIRsqA1jg
-	 gQOjnyxTuBr7iEj3em8QithtuqlfJOb9DbtKwyb3dF1Q+i+5AJgNIbAf0XcVQN/UblYWu
-	 cQJd0C6pocGTvX+OQqx0yzUqAuwtykSpUQ2UzUbL+GaNCtPiGa7JbKzk2UurvI+uMdQ6D
-	 jm2FRJFkqznxou73QOwz+4uaPUkj0j93OFZcq8+zNu4NO7gxXE+pK7H/Mt3GtEj7wPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447525;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=WnyUulROWvBVcRzNugiBB2NBufKlsUgRCQL6X/SPN1Q=;
+	b=gCXOtEtPmMU/+RUC/cPm2AdmJTqwqFllShftycOfva5x3WCjZji+pfIYmCI+/DdzJ3EJ
+	 yTnCWWLKFz85+zj1DnQgwk6NjLMOTp3nnzexkLlxEjyqXiNySUySsGAt8Lxtt197c13z+
+	 dG1C3KMs6hnAOuQUiUQmiLdH2iqJcaOhOb9p6CzdACbCz5ZOS5yMGV0f9F+Cb7Fllw0Ki
+	 mz5QcjI8Jn1ZfZM3LDmrljO79Apo2KtYnOIFOJtnYuzgqJIVsySDrgzLSXdw54CEo4ki5
+	 v1Vl3hY1G1X35wzWWXea9Ujxh2MklluPd4wtSOI1sAJHZkCGNv6ZJZe5alFsGjrdDdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QmObcgnK;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QapETCjT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D08606A31F;
-	Mon, 28 Dec 2026 08:44:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D08606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFE2606A31F;
+	Mon, 28 Dec 2026 08:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QmObcgnK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798447495; x=1829983495;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=sdU6yIAxHGHcMydEq7nUNFxACn/V193jgPHVnqzm2X0=;
-  b=QmObcgnKdpzLKlDxGJf4Ji4pUu+XWKLNGc4RZtW13uaEX2gy2xBgIWYq
-   7j8VQ036UHD6V7MWjnXRj+w6gWGMinHiz8KDCmRNSZxXIrk7StdcBIbMT
-   pUrvk8Jz/Z3qkWVgRFqEKmWemxoxerKfB2afZdGkaVRDEo/PWXYyg2e/2
-   WbWyM3AaSG8putN6GNmwT6sB+DQScTxL4binegLlrbuhx++e56A9u+yHX
-   ElvELYKELXNkFjbJUGWcRGniCXztYsYF0ChzLXP7Gg3NtFHka/X43ybob
-   WvNTYUwMA/uLB+VnuV0s2uiIQb4nI+zOGJVbpWUoCE2iUwOhKbNqTle9x
-   g==;
-X-CSE-ConnectionGUID: k7RMG1sQSie4z/tCs6z2OA==
-X-CSE-MsgGUID: YViXUcDDSIuvgJY5LoJOOg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7520327"
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="7520327"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 00:44:55 -0800
-X-CSE-ConnectionGUID: 6cbGbd6wSvmL23h8ZYTq4g==
-X-CSE-MsgGUID: ZTxfKS+mSdyuJwC6PGqQiw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
-   d="scan'208";a="22128140"
-Received: from smoticic-mobl1.ger.corp.intel.com (HELO [10.245.245.136]) ([10.245.245.136])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 00:44:51 -0800
-Message-ID: <4bc556ab-750a-49cb-8357-10a4a83cf361@linux.intel.com>
-Date: Mon, 28 Dec 2026 10:44:58 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QapETCjT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7685A1F000DA;
+	Mon, 28 Dec 2026 08:45:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798447525;
+	bh=WnyUulROWvBVcRzNugiBB2NBufKlsUgRCQL6X/SPN1Q=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QapETCjTncbYkTWkC7FzHOgSfNbfu6683mYKcjY68r+KWS0R1AbZV3puGl7Ktb/6y
+	 Pw4TpUy/6q2zdF/2RqRWSmTv8Rdq8YvU58AcZH24No7EPwGkX3vDm1glDdBfKrPPtQ
+	 cHtnhGptRLPS8uEDVaPt8gwYx21J3bVqq7pzXFSWU/50pGm8Y4dC32m3H8SZod494K
+	 67WtqXVF4hWJ6gX6OYqp7cG8crlrI2k9eBnL6UO0f5bRTPszWoreiJZWeTd0rMa8I8
+	 QGB0pwYF2fSjmSfWQL4sgXmZT1ShjvgSrRNVhIbhHTGdjc0B7tCqyvYt2hSJmpU0Ht
+	 2LVOU6BCy+opQ==
+Subject: Re: [PATCH net v3] net: sis190: fix lost TX queue wakeup between xmit
+ and completion
+From: netdev-bot+sashiko@kernel.org
+To: wangyang25@otcaix.iscas.ac.cn
+Cc: romieu@fr.zoreil.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, hdanton@sina.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 08:45:24 +0000
+Message-ID: <179844752402.179043.1567926827474746080@kernel.org>
+In-Reply-To: <179810094455.2581819.8787085895799823873@otcaix.iscas.ac.cn>
+References: <179810094455.2581819.8787085895799823873@otcaix.iscas.ac.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,150 +63,376 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] ASoC: SOF: pcm: set up the DSP widgets in hw_params
- again
-To: Stefan Ghetu <stefan.ghetu@nxp.com>, Mark Brown <broonie@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>
-Cc: Bard Liao <yung-chuan.liao@linux.intel.com>,
- Ranjani Sridharan <ranjani.sridharan@linux.intel.com>,
- Daniel Baluta <daniel.baluta@nxp.com>,
- Kai Vehmanen <kai.vehmanen@linux.intel.com>,
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
- Vijendar Mukunda <Vijendar.Mukunda@amd.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- sound-open-firmware@alsa-project.org, linux-sound@vger.kernel.org,
- linux-kernel@vger.kernel.org, LnxRevLi@nxp.com, stable@vger.kernel.org
-References: <20261227162234.3708703-1-stefan.ghetu@nxp.com>
-From: =?UTF-8?Q?P=C3=A9ter_Ujfalusi?= <peter.ujfalusi@linux.intel.com>
-Content-Language: en-US
-In-Reply-To: <20261227162234.3708703-1-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
+Critical: 0 (2) · High: 2 (2) · Medium: 0 (2) · Low: 2
 
-On 27/12/2026 18:22, Stefan Ghetu wrote:
-> Commit f462697680aa ("ASoC: SOF: pcm: Split up widget prepare and setup")
-> moved the setup of the DSP widgets from the hw_params to the prepare
-> callback of the FE. The BE is prepared before the FE, and this powers up
-> the codec. So with IPC4 the DSP now configures its DAI only after the
-> codec is powered up.
-> 
-> This is too late if the codec takes its MCLK from that DAI. On the
-> i.MX95 EVK the WM8962 is the clock provider and gets MCLK from the SAI.
-> It loses the register writes done without MCLK, its DAC stays off and it
-> does not output the bit clock. The first playback after power on fails:
-> 
->   aplay: pcm_write: write error: Input/output error
-> 
-> The next ones work because the SAI is still configured.
-> 
-> Set up the widgets at the end of hw_params, as before that commit. The
-> FE hw_params runs after the BE one, so the link DMA is already assigned.
-> The prepare callback still calls sof_pcm_hw_params(), which sets up the
-> widgets again if they were freed by a suspend or an xrun.
-> 
-> Fixes: f462697680aa ("ASoC: SOF: pcm: Split up widget prepare and setup")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-> ---
-> Changes in v2:
-> - Set up the widgets in the hw_params of each FE, instead of setting up
->   all the FEs of a BE when the BE is prepared. v1 touched other FEs without
->   their locks and changed the order on Intel, as reported by Sashiko.
-> - New subject.
-> 
-> v1: https://lore.kernel.org/all/20261227152524.3678075-1-stefan.ghetu@nxp.com/
-> 
-> Tested on the i.MX95 19x19 EVK (IPC4, v7.4-rc1 based): the first playback
-> after power on failed 6 out of 6 times before and 0 out of 6 times with
-> this patch. Playback and capture at the same time, xrun recovery and
-> playback after s2idle with pm_test=devices work. Also tested on the
-> FRDM-IMX8MP with IPC3 on linux-next.
-> 
-> Not tested on Intel or AMD hardware. After a suspend the widgets are still
-> set up in prepare, as before f462697680aa.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Can you open a PR with this so it will be tested in CI?
+- [High] The fix leaves a second lost-wakeup path open.
+- [High] The new wake condition in sis190_tx_interrupt() can still wake a
+  completely full TX ring, contrary to the commit message claim that it…
+- [Low] The commit message describes a completion-side ordering bug that
+  the pre-patch code did not have.
+- [Low] The patch reworks a lockless handshake on tp->cur_tx and
+  tp->dirty_tx but marks only one access.
 
-> 
->  sound/soc/sof/pcm.c | 36 +++++++++++++++++++-----------------
->  1 file changed, 19 insertions(+), 17 deletions(-)
-> 
-> diff --git a/sound/soc/sof/pcm.c b/sound/soc/sof/pcm.c
-> index b4305dc43d61e..1eac423db9e37 100644
-> --- a/sound/soc/sof/pcm.c
-> +++ b/sound/soc/sof/pcm.c
-> @@ -123,8 +123,10 @@ static int sof_pcm_hw_params(struct snd_soc_component *component,
->  	const struct sof_ipc_pcm_ops *pcm_ops = sof_ipc_get_ops(sdev, pcm);
->  	struct snd_sof_platform_stream_params *platform_params;
->  	struct snd_pcm_runtime *runtime = substream->runtime;
-> +	struct snd_soc_dapm_widget_list *list;
->  	struct snd_sof_widget *host_widget;
->  	struct snd_sof_pcm *spcm;
-> +	int dir = substream->stream;
->  	int ret;
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  sis190_tx_timeout() can race with sis190_tx_interrupt() on another CPU…
+- [Critical] This problem wasn't introduced by this patch, but
+  sis190_remove_one() calls cancel_work_sync(&tp->phy_task) before…
+- [High] This problem wasn't introduced by this patch, but cur_tx and
+  dirty_tx are published without ordering against the descriptor and…
+- [High] This problem wasn't introduced by this patch, but
+  sis190_tx_timeout() tears down the TX ring before the chip and the…
+- [Medium] This problem wasn't introduced by this patch, but
+  sis190_mii_probe() calls list_add(&tp->first_phy, &phy->list) with the…
+- [Medium] This problem wasn't introduced by this patch, but on half-
+  duplex links sis190_start_xmit() modifies a descriptor after handing…
+
+--
+
+net: sis190: fix lost TX queue wakeup between xmit and completion
+
+This commit reworks the TX queue stop/wake handshake between
+sis190_start_xmit() and sis190_tx_interrupt(). It replaces the pre-reclaim
+queue_stopped snapshot with a check of the queue state and ring space after
+tp->dirty_tx is published. It also upgrades the barriers on both sides to
+full barriers.
+
+Link: https://lore.kernel.org/netdev/179790806013.1290947.7903106532099804083@otcaix.iscas.ac.cn/
+Link: https://lore.kernel.org/netdev/179782946958.3834726.1650924786462437855@otcaix.iscas.ac.cn/
+
+> 2. Missing store-load ordering on both sides:
+
+[ ... ]
+
+>    (arm64, powerpc, riscv). On the completion side, smp_wmb() after
+>    publishing tp->dirty_tx does not order that store before checking
+>    netif_queue_stopped(dev).
+
+[Severity: Low]
+This isn't a runtime problem, but is this description of the completion side
+accurate? Before this patch, sis190_tx_interrupt() in
+drivers/net/ethernet/sis/sis190.c never called netif_queue_stopped(). It only
+tested the local snapshot:
+
+	tp->dirty_tx = dirty_tx;
+	smp_wmb();
+	if (queue_stopped)
+		netif_wake_queue(dev);
+
+When queue_stopped was true, the first access to the XOFF bit was the
+test_and_clear_bit() in netif_tx_wake_queue(), which is already fully
+ordered. When it was false, XOFF was not examined at all, so that failure is
+entirely the stale snapshot described in item 1.
+
+Could the message say that smp_mb() is needed because of the newly added
+netif_queue_stopped() check, and that the only store-load hole that existed
+before was in sis190_start_xmit()?
+
+> diff --git a/drivers/net/ethernet/sis/sis190.c b/drivers/net/ethernet/sis/sis190.c
+> index ed5276d492b97..6fcc48f187dc4 100644
+> --- a/drivers/net/ethernet/sis/sis190.c
+> +++ b/drivers/net/ethernet/sis/sis190.c
+> @@ -688,15 +688,9 @@ static void sis190_tx_interrupt(struct net_device *dev,
+>  {
+>  	struct net_device_stats *stats = &dev->stats;
+>  	u32 pending, dirty_tx = tp->dirty_tx;
+> -	/*
+> -	 * It would not be needed if queueing was allowed to be enabled
+> -	 * again too early (hint: think preempt and unclocked smp systems).
+> -	 */
+> -	unsigned int queue_stopped;
 >  
->  	/* nothing to do for BE */
-> @@ -203,6 +205,20 @@ static int sof_pcm_hw_params(struct snd_soc_component *component,
->  	/* save pcm hw_params */
->  	memcpy(&spcm->params[substream->stream], params, sizeof(*params));
+>  	smp_rmb();
+>  	pending = tp->cur_tx - dirty_tx;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but are cur_tx and dirty_tx
+published with enough ordering against the descriptors and skb slots they
+cover?
+
+In sis190_start_xmit() the barrier comes after the increment, so nothing
+orders the OWNbit store before the new cur_tx:
+
+	desc->status = cpu_to_le32(OWNbit | INTbit | DEFbit | CRCbit | PADbit);
+	...
+	tp->cur_tx++;
+
+	smp_wmb();
+
+In sis190_tx_interrupt() there is no read barrier between the cur_tx load
+here and the later load of txd->status in the loop.
+
+If a handler is running for an earlier completion on a weakly ordered CPU,
+can it see the new cur_tx together with the old zeroed status? It would then
+treat a just-queued frame as completed, and unmap and free its skb while the
+device is about to read it.
+
+In the other direction, tp->dirty_tx is stored with no barrier after the
+descriptor and tp->Tx_skbuff[entry] are cleared. Can those late clearing
+stores overwrite a slot that sis190_start_xmit() has already reused?
+
+The barriers changed by this patch cover only the stop/wake handshake.
+
+> -	queue_stopped = (pending == NUM_TX_DESC);
 >  
-> +	/*
-> +	 * Set up the widgets now and not in prepare: the BE is prepared before
-> +	 * the FE and that powers up the codec, which may need the clocks that
-> +	 * the DSP provides once its DAI is configured.
-> +	 */
-> +	list = spcm->stream[dir].list;
-> +	ret = sof_widget_list_setup(sdev, spcm, params, platform_params, dir);
-> +	if (ret < 0) {
-> +		spcm_err(spcm, dir, "widget list setup failed\n");
-> +		spcm->stream[dir].list = NULL;
-> +		snd_soc_dapm_dai_free_widgets(&list);
-> +		return ret;
-> +	}
-> +
->  	return 0;
->  }
+>  	for (; pending; pending--, dirty_tx++) {
+>  		unsigned int entry = dirty_tx % NUM_TX_DESC;
+
+[Severity: Critical]
+This is a pre-existing issue, but can this reclaim loop race with
+sis190_tx_timeout() on another CPU and free the same skb twice?
+
+sis190_tx_timeout() in drivers/net/ethernet/sis/sis190.c relies on tp->lock
+to keep the handler out:
+
+	/* Stop a shared interrupt from scavenging while we are. */
+	spin_lock_irq(&tp->lock);
+	sis190_tx_clear(tp);
+	spin_unlock_irq(&tp->lock);
+
+Neither sis190_irq() nor sis190_tx_interrupt() takes tp->lock, and the
+timeout path never waits for a handler that is already running.
+
+If a TX timeout coincides with completion handling, both CPUs can load the
+same tp->Tx_skbuff[i] before either one clears it. Both would then unmap and
+free that skb.
+
+If sis190_tx_clear() gets there first, the handler can instead see the zeroed
+status as a completion and dereference a NULL skb at:
+
+	stats->tx_bytes += skb->len;
+
+[Severity: High]
+This is also a pre-existing issue, but does sis190_tx_timeout() tear down the
+TX ring before the chip and the interrupt handler are quiesced? This overlaps
+with the tp->lock question above, but the DMA and stale index parts look
+separate.
+
+The timeout path clears CmdTxEnb and IntrMask with posted writes, then calls
+sis190_tx_clear(). The soft reset only happens afterwards, in
+sis190_hw_start(). The writes are not unconditionally flushed, and there is no
+wait for the Tx engine to stop.
+
+Can the chip still be reading buffers while sis190_tx_clear() unmaps and
+frees them?
+
+For the index, suppose a handler on another CPU is in this loop with a local
+dirty_tx of 70:
+
+sis190_tx_timeout()
+  sis190_tx_clear()
+    tp->cur_tx = tp->dirty_tx = 0;
+
+sis190_tx_interrupt()
+  tp->dirty_tx = dirty_tx;	/* stores 70 */
+
+On a later TX interrupt, would pending = tp->cur_tx - dirty_tx underflow, so
+that the loop walks into an empty slot and dereferences a NULL skb?
+
+sis190_down() has the ordering that seems to be needed: sis190_asic_down(),
+then synchronize_irq(), then sis190_tx_clear(). Since ndo_tx_timeout runs in
+timer context, where synchronize_irq() may not be usable, would the reset need
+to move to a work item?
+
+> @@ -722,8 +716,10 @@ static void sis190_tx_interrupt(struct net_device *dev,
 >  
-> @@ -319,11 +335,7 @@ static int sof_pcm_prepare(struct snd_soc_component *component,
->  	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
->  	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(component);
->  	const struct sof_ipc_pcm_ops *pcm_ops = sof_ipc_get_ops(sdev, pcm);
-> -	struct snd_sof_platform_stream_params *platform_params;
-> -	struct snd_soc_dapm_widget_list *list;
-> -	struct snd_pcm_hw_params *params;
->  	struct snd_sof_pcm *spcm;
-> -	int dir = substream->stream;
->  	int ret;
->  
->  	/* nothing to do for BE */
-> @@ -356,20 +368,10 @@ static int sof_pcm_prepare(struct snd_soc_component *component,
->  		return ret;
+>  	if (tp->dirty_tx != dirty_tx) {
+>  		tp->dirty_tx = dirty_tx;
+
+[Severity: Low]
+Should the other lockless accesses to tp->cur_tx and tp->dirty_tx be marked
+as well? The patch adds READ_ONCE(tp->cur_tx) below, but these stay plain:
+
+sis190_tx_interrupt():
+	pending = tp->cur_tx - dirty_tx;
+	tp->dirty_tx = dirty_tx;
+
+sis190_start_xmit():
+	tp->cur_tx++;
+	dirty_tx = tp->dirty_tx;
+	if (dirty_tx != tp->dirty_tx)
+
+These are data races under the LKMM and can be reported by KCSAN. The herd7
+result in the commit message applies here only if the accesses in the litmus
+test match the source.
+
+The re-check in sis190_start_xmit() also depends on the compiler emitting a
+second load of tp->dirty_tx. On x86, __smp_mb__after_atomic() is an empty
+statement, so that now relies on the memory clobber in set_bit().
+
+Documentation/networking/driver.rst shows WRITE_ONCE() and READ_ONCE() for
+ring indexes. Could the same be used here?
+
+> -		smp_wmb();
+> -		if (queue_stopped)
+> +		/* Pairs with smp_mb__after_atomic() in sis190_start_xmit(). */
+> +		smp_mb();
+> +		if (netif_queue_stopped(dev) &&
+> +		    (READ_ONCE(tp->cur_tx) - dirty_tx) < NUM_TX_DESC)
+>  			netif_wake_queue(dev);
+
+[Severity: High]
+Can this still wake a completely full ring? The commit message says the check
+"preserves the guard against waking a ring that was concurrently refilled",
+but the two tests are not atomic with netif_wake_queue().
+
+With NUM_TX_DESC = 64, dirty_tx = D and cur_tx = D+63:
+
+CPU1 sis190_start_xmit()
+  cur_tx = D+64, reads dirty_tx = D, stops the queue
+
+CPU0 sis190_tx_interrupt()
+  publishes dirty_tx = D+1
+  sees the queue stopped, 63 < 64, decides to wake
+
+CPU1 sis190_start_xmit()
+  re-reads dirty_tx = D+1, wakes the queue itself
+  next xmit: cur_tx = D+65, ring full again, stops the queue
+
+CPU0 sis190_tx_interrupt()
+  netif_wake_queue() clears the newer stop
+
+sis190_start_xmit() has no index-based ring-full check on entry and relies
+only on OWNbit. If the oldest descriptor still has OWNbit set, the next xmit
+hits "BUG! Tx Ring full when queue awake!".
+
+If the chip has completed that descriptor but it has not been reclaimed yet,
+doesn't the next xmit overwrite tp->Tx_skbuff[entry], leaking the old skb and
+its DMA mapping?
+
+In that case cur_tx - dirty_tx becomes 65, and the equality test in
+sis190_start_xmit() no longer stops the queue:
+
+	if ((tp->cur_tx - NUM_TX_DESC) == dirty_tx) {
+
+Reclaim can then visit the same slot twice and dereference a NULL skb at
+skb->len on the second visit.
+
+include/net/netdev_queues.h notes that this style of lockless wake does not
+prevent false wake ups, and that drivers should check for ring full at the
+start of the xmit handler. Would a cur_tx - dirty_tx >= NUM_TX_DESC check,
+with stop and re-check, at the top of sis190_start_xmit() close this?
+
 >  	}
->  
-> -	list = spcm->stream[dir].list;
-> -	params = &spcm->params[substream->stream];
-> -	platform_params = &spcm->platform_params[substream->stream];
-> -	ret = sof_widget_list_setup(sdev, spcm, params, platform_params, dir);
-> -	if (ret < 0) {
-> -		dev_err(sdev->dev, "failed widget list set up for pcm %d dir %u\n",
-> -			le32_to_cpu(spcm->pcm.pcm_id), dir);
-> -		spcm->stream[dir].list = NULL;
-> -		snd_soc_dapm_dai_free_widgets(&list);
-> -		return ret;
-> -	}
-> -
->  	if (pcm_ops && pcm_ops->hw_params) {
-> -		ret = pcm_ops->hw_params(component, substream, params, platform_params);
-> +		ret = pcm_ops->hw_params(component, substream,
-> +					 &spcm->params[substream->stream],
-> +					 &spcm->platform_params[substream->stream]);
->  		if (ret < 0)
->  			return ret;
+>  }
+> @@ -1242,7 +1238,8 @@ static netdev_tx_t sis190_start_xmit(struct sk_buff *skb,
+>  	dirty_tx = tp->dirty_tx;
+>  	if ((tp->cur_tx - NUM_TX_DESC) == dirty_tx) {
+>  		netif_stop_queue(dev);
+> -		smp_rmb();
+> +		/* Pairs with smp_mb() in sis190_tx_interrupt(). */
+> +		smp_mb__after_atomic();
+>  		if (dirty_tx != tp->dirty_tx)
+>  			netif_wake_queue(dev);
+
+[Severity: High]
+Does the other netif_stop_queue() call in sis190_start_xmit() need the same
+treatment? The OWNbit branch at the top of the function stops the queue with
+no barrier and no re-check:
+
+	if (unlikely(le32_to_cpu(desc->status) & OWNbit)) {
+		netif_stop_queue(dev);
+		netif_err(tp, tx_err, dev,
+			  "BUG! Tx Ring full when queue awake!\n");
+		return NETDEV_TX_BUSY;
+	}
+
+This branch needs an awake queue on a full ring, which the wake race described
+above can still produce. If the ring then drains completely between the OWNbit
+read and the stop:
+
+sis190_start_xmit()
+  reads desc->status, OWNbit set
+
+sis190_tx_interrupt()
+  reclaims all outstanding descriptors
+  netif_queue_stopped(dev) is false, no wake
+
+sis190_start_xmit()
+  netif_stop_queue(dev)
+  return NETDEV_TX_BUSY
+
+The ring is now empty, so no further TX completion will arrive to wake the
+queue. Wouldn't it stay stopped until dev_watchdog() calls
+sis190_tx_timeout(), which is the failure this patch sets out to fix?
+
+Could this branch use the same stop, full barrier, re-check and wake sequence
+as the ring-full path here?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but on half-duplex links, does
+sis190_start_xmit() modify the descriptor after the chip already owns it?
+
+	desc->status = cpu_to_le32(OWNbit | INTbit | DEFbit | CRCbit | PADbit);
+	if (tp->negotiated_lpa & (LPA_1000HALF | LPA_100HALF | LPA_10HALF)) {
+		/* Half Duplex */
+		desc->status |= cpu_to_le32(COLEN | CRSEN | BKFEN);
+		if (tp->negotiated_lpa & (LPA_1000HALF | LPA_1000FULL))
+			desc->status |= cpu_to_le32(EXTEN | BSTEN); /* gigabit HD */
+	}
+
+If the Tx engine is already working through earlier descriptors, it could
+fetch this one without COLEN, CRSEN and BKFEN.
+
+If the chip also writes back completion status between the load and store of
+one of these updates, the store would put OWNbit back on a finished
+descriptor. sis190_tx_interrupt() would then stop at that entry until the
+watchdog resets the device.
+
+Could the full status value be built in a local variable and written once
+after the wmb()?
+
+[Severity: Critical]
+This is a pre-existing issue, but can phy_task run after the net_device has
+been freed? sis190_remove_one() in drivers/net/ethernet/sis/sis190.c cancels
+the work before unregistering the device:
+
+	sis190_mii_remove(dev);
+	cancel_work_sync(&tp->phy_task);
+	unregister_netdev(dev);
+	sis190_release_board(pdev);
+
+If the interface is up when the device is removed, both sis190_phy_timer()
+and the LinkChange branch in sis190_irq() can call
+schedule_work(&tp->phy_task) after the cancel. sis190_down() and
+sis190_close() stop the timer and the interrupt later, but nothing cancels or
+flushes the work again.
+
+sis190_release_board() then calls iounmap() and free_netdev(). A phy_task that
+is still pending, or blocked in rtnl_lock(), would be using freed memory,
+including the work_struct itself.
+
+Should cancel_work_sync() move to after unregister_netdev() and before
+sis190_release_board()?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but are the list_add() arguments
+swapped in sis190_mii_probe() in drivers/net/ethernet/sis/sis190.c?
+
+	list_add(&tp->first_phy, &phy->list);
+
+The prototype is list_add(new, head), so this inserts the list head into the
+new entry's list. When more than one PHY address responds, only the last
+sis190_phy stays reachable from tp->first_phy.
+
+Doesn't that leak the earlier sis190_phy allocations, since sis190_free_phy()
+walks from first_phy? sis190_default_phy() walks the same list, so it would
+only consider the last PHY when choosing a transceiver.
+
+Should this be list_add(&phy->list, &tp->first_phy), or list_add_tail() with
+the same argument order?
+
 >  	}
 
 -- 
-Péter
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179810094455.2581819.8787085895799823873%40otcaix.iscas.ac.cn
