@@ -1,101 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=140.113.235.121
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798499705;
-	b=blBQmTYPRU59xsqvV96/iInQeLPAc1dFZnkbnUNq5EMKmf+jSp3e/Hembh+4Q0FKZkhx
-	 wPmIXOx16xAZa3u1gl+oPGL+HJDYYfgB1KCNt3SfZW6UZalCXgintPWI/3gGKM274yYO4
-	 1moEtqdlSWqlezt6R1f1lXDDL3IvyQacfH02byK7kynpqV8dxE8bKR7XYEBpL5SpuFr6x
-	 apksdc4drjcDfkPzSxB722gwnglMxZVUPGmO6g9wUrdx4b7Mp41UOMNEjfWrjk8AtVQWF
-	 lA+9I+udA6m746R4a+GY3iJM5F1PBB2cpzaNBujoquHXEyi/OSGaXZzKz6xx1Q4YrkQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499705;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-Mailpolicy:X-Policy-Status;
-	bh=WZFCFIyqf1CjVAi1qSWgHSzyvwNkvEsbA+P50e+/VRE=;
-	b=XAA6CXGbF/uqZrIvId96M/mf9CT2svTAJgnIWOHGk5rQpXxqSZRpAHbqpGtuKa4Omyhm
-	 Rvhfv58IRdD074ji0lpBm1INCbQLl0OC7EAVBksZuS6Ogj0zlrUzANKspR9Pocvg3uFjH
-	 3HkIPj+3yBRT2QBiG5pGnAxtXr/rWiIHfGmWCOOdKpbUByAiSnTqUIUMPLxE79zrbyyQ5
-	 YvjQQaGIdIbsp3DBOuIpWYn/2IvgJSIkDfbcxwcMHXI8uc7XnmkA8pJ8mbCsEIs3gdKMj
-	 /NPKgXNrwpXV+Ji7vr2bi/pQLRt9F7mpg5OOReL8lRxrnEjgpVodwdvhbR+7fPUhrWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cs.nycu.edu.tw;
-	spf=pass smtp.mailfrom=cs.nctu.edu.tw;
-	dkim=pass header.d=cs.nycu.edu.tw header.i=@cs.nycu.edu.tw header.a=rsa-sha256 header.s=20211117.mailer1.cs.nycu header.b="u8m/YdoG";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=140.113.235.121
-Received: from mailer1.cs.nctu.edu.tw (mailer1.cs.nctu.edu.tw [140.113.235.121])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798499804;
+	b=FqDdR5QfZMJQw9d+ADqhf305p5YnBNPiNLcBcrYQoxCJpFYeL8Croq1SHprmg4mASshz
+	 t8dZM/lFvKmQmFPSqi9iO8BqEDowGMyE5pmdDu7b5NgGIRIpVNV3xPv7VRGlm+JQBaiTe
+	 IE6LXvWv9TlzgVKwAqHc37NNCcp96aMKWUl8Cm7Frqt4KcJCYwvh7qwzcCC7AofXoELUA
+	 jkSHxxoJZZlqFQy/n0UNbpXjgeeGZpaHFqEsC4Pibemd2L8BKdzz9nMs38sh3Nc9i2GK1
+	 Zj6hoM2g6hP2jcwlchKBylHfE+5QX14Rw5zFYdwEq9LGee93ZcQewsiivjaNxIucYlQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499804;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=xqbT81ze5sOQk8NURKONrZWN0gH5hnFnRc+Pnz6/5To=;
+	b=ttKnymZ9CDiD6CauTNPV51hC1wwt1ReBDbJ5MtgFA7DvOJqWtFfbotSKV3aKUoOJkuuU
+	 ZPn2onW0s5x4pfU6Y8NL/snvDKABMAPLW3857R77+DOPSkBUQyYgPS9PgYYXksFGh5C02
+	 1gSgaMi2uD66NGxK5F6AT4FGfbT8vax2wGzp4xeupL3KXcz4SonkPS9mBsw+MQzV5ShkU
+	 IB+AFKKPl0U3WSousTmFHLurXUhb5CevAg+zSIbmfpLIP0xNBAZY++gGq9iOlkYiDiVoR
+	 z0bn9EqHX2WoAlEGjQ7vefNKlBOMbBNB98mwdZ3DJ5mcUEX6bAs3uzW8UeKp/BhZo9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xk4D2tLr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B4D606A31F;
-	Mon, 28 Dec 2026 23:15:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B4D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.nycu.edu.tw
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.nctu.edu.tw
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC508606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 23:16:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cs.nycu.edu.tw header.i=@cs.nycu.edu.tw header.a=rsa-sha256 header.s=20211117.mailer1.cs.nycu header.b=u8m/YdoG
-Received: from csmail9.cs.nctu.edu.tw (csmail9.cc.cs.nctu.edu.tw [10.1.9.26])
-	by mailer1.cs.nctu.edu.tw (Postfix) with ESMTP id BCE9F1840AE;
-	Mon, 28 Dec 2026 23:15:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cs.nycu.edu.tw;
-	s=20211117.mailer1.cs.nycu; t=1798499701;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WZFCFIyqf1CjVAi1qSWgHSzyvwNkvEsbA+P50e+/VRE=;
-	b=u8m/YdoGo4md7BnqJjfaSiRxn6uGlCmhJw4FWAmLZPclyHp5pBHkUCbWo6UoKDRsI6tFT7
-	7LWuxRLnAZn81oQjbw0c6BBrZ2f7lM/1wfl3qbXp0QmPCV1s3zJVaIG4aFUOwjPYmN+CtO
-	no39BV2zjcjwJME5Px73pMjvy5U2rmg=
-ARC-Seal: i=1; s=20191018.mailer1; d=cs.nctu.edu.tw; t=1798499701;
-	a=rsa-sha256; cv=none;
-	b=z8A7yQyFuY+8D/Q0KAHFleSr8U4CplvDXBFy97mLe40e0y651sJkA6vUtIyvWLdq6I8jL/
-	+/pTC7fT+FrcfGiRyJfh8tch+JCnK+chOAz/kWAW2VFQV8enVzmLjvXUQ9smn10vF7AcA9
-	rJYVUTWTIhFBgkfUI5miIZiF8Z1jm6OIvHgBoG/7JFGgIYSDBo8K5M09tNN00fKtpmN0N8
-	ocVvhNWAIJSVfmyFgY44IcpCmipAgdZHK3Yvi57E2U4VlxyYFj51mMQa16kha/pvAV/0Ta
-	8Di/mHK34fFw++YdJe/c26SYae2RMBmP9MWy2vmdbtfkDxoOXtWstj8Rc+HeANuM9d+jnx
-	wZn6oKM0t87ibZEXPbjchTr4jXvkVyk1IBej1Gt9LOthCzaBCONO+p3gyxnf/I2XdPcmpr
-	48t8/vAcNOQBDW/YvHx/5FlV8fYIWYaWzkGbvC5qK3wzWMtbFJX7VasxH16RAZVFTZNxar
-	2lq4rweCnaE+zyPj0thezD0sEc4cNQ+MhieyxrkQ3x6/ZbgkMaoCeDwCOFchoqvNsxBxgd
-	kW7L1+VL8ywzYjZRXtG56rGztMPVm8cpwhlPunOjIfRYXd/Uj3kVeXMiB1RkCJciLP9ZM5
-	YxWEsO/j5EciK6WPfhDDxc17j2boKovfewclGnyCMqDsjloQP23Nw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=cs.nctu.edu.tw;
-	s=20191018.mailer1; t=1798499701;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=WZFCFIyqf1CjVAi1qSWgHSzyvwNkvEsbA+P50e+/VRE=;
-	b=zaeI6STbQFspJ5vWFh2aexibpigJ4ylZoaDUCRWB5L/ZN1AQQiiPNIRXmeLNq3c65ca3VU
-	Hi0CVP9B+9KIYhaz1V5PqsWhikVJhY3Shl0yPPa/KpjZ62x49tF7hYbn2nfSm8T9izpkkS
-	0Tm13QYtqXaljzEswFMuzeeWH/CwxFiKE3kfhS/w9y2w/y6XqzYzk+T5KZEUIGUl5iji1P
-	RnUYumvtXldPMrIMndIB6q+Uor1V/A2wQtEzj/jX6kG887zFde+A3LcSGj2H3+oVw6uwSW
-	YAo2cPXkc56vRH++utJg2MVWFhwKpOoh72aFqKxq/+qNOXDtuoAc9pVxE1uQKIec40+9wJ
-	1jWKMONRp9qvH5mrQhhn3O4NNirZtvYn15lMoNgitMPD5l9c6RSLW+m55BPMamfScusZhV
-	3JitN8Yirhn0cmMAS7Yq6oSrSq8tac6C+HvzAGHHpTQF1O0tLYTjqImcWFpSfZdMATMW5X
-	93BhgD7KICq3uPvw1GbFNZ/v1OXO00hqLPgxO5fReJG6WEoe1NLkyzO6KcX+Ur1Ys0knaT
-	95a42CdrW6Efk9xRAyNf4Qmi+eZ3/YoB0F8vxDbnRKCiYk4oxpUb8ho22qNHoVslp4kCq5
-	wpUG2WbrjCw9/kIkS6GCoGR38cWFiqMtDRGflo6SRMcYwp3pgcXF4=
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	none
-Received: from localhost.localdomain (unknown [140.113.105.19])
-	(Authenticated sender: hctsai1006)
-	by csmail9.cs.nctu.edu.tw (Postfix) with ESMTPA id AF87313F672;
-	Tue, 29 Dec 2026 07:15:01 +0800 (CST)
-From: Hsiu-Chi Tsai <hctsai1006@cs.nycu.edu.tw>
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: dhowells@redhat.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, hctsai@linux.com
-Subject: Re: [PATCH] Documentation: security: keys: process and thread
- keyrings use quota
-Date: Tue, 29 Dec 2026 07:15:00 +0800
-Message-ID: <179849970002.1993454.2091259585696518340@cs.nycu.edu.tw>
-In-Reply-To: <azLlqS9nFnvuo8Ki@kernel.org>
-References: <20261228200249.1455524-1-hctsai1006@cs.nycu.edu.tw>
- <azLlqS9nFnvuo8Ki@kernel.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xk4D2tLr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C13C01F000DA;
+	Mon, 28 Dec 2026 23:16:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798499804;
+	bh=xqbT81ze5sOQk8NURKONrZWN0gH5hnFnRc+Pnz6/5To=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Xk4D2tLrFjMFsWxcVT7tSW5crNIU2+LqE3Si6SFy1bwwymbSfFq8SJKCevM0CT30C
+	 Qobj+D2gX1jkzTVAozKlzaANSldS22VaFvHZEOnbXCK3P5Yyc617mqQmcJPQcHWCfh
+	 8dRRCbaxDosyYbNr/AkdiNQSHPjFrfibNFQcuxdNLDpmQpS/oJoya1nC/Q5oetSznQ
+	 hptJ+/sGxKDGkJ1l79GscH95UZPc4PXA9RN69F9qoN6JXowC9TbAL6LT+4CRl2Mk70
+	 K/ZSesRXwGPKnGACdBAz7l7HJ5MNU2eKa5Jt6MW3rP9Jz87oqDv50iPoHQlMvl+qxg
+	 nbzAbmPplV5KQ==
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 0E5E3198003A;
+	Mon, 28 Dec 2026 18:16:40 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Mon, 28 Dec 2026 18:16:42 -0500
+X-ME-Sender: <xms:2O0ya_mxaUuxJqJoEsF8L7LD3c-Lvu_YpdJwyMbbGbVTEtExuzolyw>
+    <xme:2O0ya_P8UlJGOnYaJFaHIEiKv31-T_Qrid95bwJCdbFqQJU3Lx3BpyZ6u0PfaL_y1
+    CQQq7839YeoPKu5diPNQFWjMt7cbIik3uTk9sXOpCoeCgcUf0CNhug>
+X-ME-Received: <xmr:2O0ya6GWV8mMPMXq3RlWvW61NDMkSPmiG7CW_DatQT3ZWsdqYdqu47cH1Q>
+X-ME-Proxy-Cause: dmFkZTGxNQdyCkEJQM/EFYyFZTwPVt6EJE67drwqIKStue9DexxqRZ/pIk1e8pAYMpmg4f
+    nyquYXai8+E2PB4gDdOn33yLAUInN8FK7l1qOwkdOKfkbem0gjgRbTp6kWSsG140UPHz9I
+    2xCijpFUpoOg5YE+3rwNAHBd1fAqf2hl7JUhKxJuvA+xTrpzGaAmkl6Y1fVmGliDNEAB5m
+    8vvSZU4pA0/QS7Zualo2vlZgANnlAqM7W5KuyS+8+NP/PVWRT3LLNto9l+tqBm0ClYpAiH
+    KPvE/T1hr1UXa3eNcg1u7G7/uLCWvFHWmIhNZ2exUwcHw5vP3+AYQO90IxmjEWIW0+gQAs
+    TEj4lR9m5eXIWpVdeaFKZb63++RbWxwWdiaC4lPeUUyDc6e3OHHBfiMi3DNNk0pSmupPJP
+    D8Pz7qVKkO/i9004PaqXzM782Rj+lC1qY0Cc+Bbb5+VnYgxKtDgCX8SAF2m0joirrXNORU
+    IP174GJrutcWyulCh0N0VkHsMhAxnkgfpgykkXHHi81SWzFENFUpN3yKAkNmzKYcRrWTEb
+    jmjKngPzXsGsICfgyZv2j83c6YV6sYmxVt2d9F0HZM7s7ZWyA8hsFx8bEOvvGlY/QGE1LE
+    UwvB6JoeAt5Cx++1i0Noaru8+NpJTuRWOAbASu8YLWWgSjhut3/zkM+l82iw
+X-ME-Proxy: <xmx:2O0ya1vdQG0THZei-EK-vT5xSK60YHg6ncPu4RzZK2mSKj3kO7OU6Q>
+    <xmx:2O0ya6ShKHIC94McKWGkfFVY_Ra8j46_fV9jsfhpkV9YwE5Fg5ZJdg>
+    <xmx:2O0ya_NOHXM7MxwynfSRXEh44nV7qYpMpsReZz4N0aKVCeTM1nAmQA>
+    <xmx:2O0ya470l26Uw6wfgArUWCXlc4Qz1d6t3Bo2tQxsl5zUYBKkEUsu6g>
+    <xmx:2O0ya6Un_WY6Bs_6G2NrKk47WxsdCGlMv_S2WSzeGR7di4iKzwYGFKyS>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 28 Dec 2026 18:16:40 -0500 (EST)
+Date: Mon, 28 Dec 2026 15:16:39 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Jiaming Zhang <r772577952@gmail.com>
+Cc: David Hildenbrand <david@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] mm: annotate data race on compound_info in folio_flags
+ helpers
+Message-ID: <azLtoUDlhRWUNc5V@shutemov.name>
+References: <20261227101045.1829312-1-r772577952@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,13 +87,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailpolicy: cs.nycu.edu.tw
-X-Policy-Status: accepted
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261227101045.1829312-1-r772577952@gmail.com>
 
-On Tue, Dec 29, 2026 at 12:41:45AM +0200, Jarkko Sakkinen wrote:
-> Please find a better phrasing for this.
+On Sun, Dec 27, 2026 at 06:10:45PM +0800, Jiaming Zhang wrote:
+> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+> index 0da1f1ec2e23..5a3e2bf256f2 100644
+> --- a/include/linux/page-flags.h
+> +++ b/include/linux/page-flags.h
+> @@ -342,7 +342,11 @@ static const unsigned long *const_folio_flags(const struct folio *folio,
+>  {
+>  	const struct page *page = &folio->page;
+>  
+> -	VM_BUG_ON_PGFLAGS(page->compound_info & 1, page);
+> +	/*
+> +	 * compound_info shares storage with folio->lru.next, which LRU paths
+> +	 * update concurrently. Bit 0 stays clear for all non-tail pages.
+> +	 */
+> +	VM_BUG_ON_PGFLAGS(data_race(page->compound_info) & 1, page);
+>  	VM_BUG_ON_PGFLAGS(n > 0 && !test_bit(PG_head, &page->flags.f), page);
+>  	return &page[n].flags.f;
+>  }
 
-Thanks, Jarkko. I've shortened the commit message and reworded
-the quota paragraph for v2.
+Wouldn't READ_ONCE() be a better fit? That's what the other lockless
+readers of compound_info use.
 
-Hsiu-Chi
+Actually, I think we can go back to PageTail() here. It was open-coded in
+4de22b2a6a74 because of page_is_fake_head(), which is gone since
+32c440d67e6c ("mm: drop fake head checks"). PageTail() is now just
+READ_ONCE(page->compound_info) & 1.
+
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
