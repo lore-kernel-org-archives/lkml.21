@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798449528;
-	b=AeylPAN7A1uBx59BqbnrwAvLZzUjLquAfWROc1Nv2kiIXWywyIima7WhErJyRAyKreaI
-	 1nc8ewXZjKbXbDLzTE9fo/RhbwOZPnJV5LWaG51RajUYfAIs7oCIgfubj7xtoVDnFWCJn
-	 zATWoCX0e6kSfcaRkVRLppvL7bDqhsGlETckgywq/+Ny5ZMY2GeBPTcfeWSxCz/JDHabZ
-	 1mbvxoNpltBNQGU6eLRlb28SkFakPQv5hnwzxJh6bJKK5AVtZ+g4rHEQIMWEFPMLmix6Y
-	 t/WLb3pPzvoORyguJ6Eag9Dua/zyNSViJQA7LgSaErSVZlLoQegNYufnizG5JUL0o6g==
+	t=1798449887;
+	b=i6cnXkCp3PQuSDo4d8bau+ASMgq17R5410ioqpFTipx2NP6jjiXzZ374af0Bt3+4+wta
+	 MpwenxKYvhWaXq/9mZ8RsXLQNhlrOgCBqYvlr1emtHE8bPHnoSgjJZSNZVKsl5ZvQeJi0
+	 +dqMb3zaCZdE6r5eKuQmIWKdq1kMH7X9zhoMvU3JoO49c2SqMiSiqORPP0LynRjrFkn5J
+	 zKUrNavY6PStLVUVp8PmRiowWxO1JkhlBVOf7HLlOcmUa76qZROuP2eZPVjL2D983eX1A
+	 3dVcxi/8HMmTQDX3w+3ohy+4l6g7pQ1eefQHor3xLJGspcw6nom06HLqvMNix8N9Bfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798449528;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oRh23F6Qx3N18i+Ib2rN9JAYXq8hbjTYhm8busNaJE8=;
-	b=ZjmBdBkgo6ClQYNTNvzNyvokixd5Q2Ic83HHCB6tGVaxQ7BF73GPItgtd+RNbgiqFf0v
-	 1B/Re5LTNseuax/3UtxZ8VoPefnXMOM2bU5Lvt0n0yGK20Ak8mEz0/PNT6hc+QcvY9GCI
-	 zL8su0BcgSV9Xj5Q0Es/OineQ868kKpjILJbWTN9ahS/LA48iELUQtZvcrE9AyNQZK/OT
-	 eSmfD1PZDSAvhqsmliCByxvBLF2LA4zc1qQxTO6z17WuWghdC9RSNgZt1o6j+KYBeiN6d
-	 1mUiB9GxnriPx3xHxR47An7W4u2EFQ23zfpgH1gv+5TwtC6Huhjw5sbC0wNxXCg0mYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449887;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=/wHWM0Shx1yCuYmzDVbGp9yEEk+OcEAEcQYGov2QUAU=;
+	b=VDDwPrKJ1l71je8h64AujZEc4M2U4fIL6fAo2H3cysWBsXiUvlVm7PQ4Eqju7OYXHm6H
+	 oOy2Oi4qlUd3E7/bjY5WzXnndYaHzPdClpu05pH8uzP0psqWHGl3+BgN6HzfyJWPVles0
+	 diJem+0xj7DPupUQ2/CsWReq57Zu8LAzc2e2L8D2ivPkZrF4pd2nq8yLbqxFmTMGkh2Hs
+	 SYBDYgZtHV0tfDpYsvxhIQXxAB27EpVJPf1XpvObXYhaNyt6t4TWc+IsSuaJKgwN5FBez
+	 rJIW9PzYyl9I/nuaPXQyAxfn5ZsXCJjfPB4iv3B1S8m7Vsy74UTC5XjyKyPXDP/lCZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMiZTEeD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b="W/783JUP";
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6327B606A31F;
-	Mon, 28 Dec 2026 09:18:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9B4606A31F;
+	Mon, 28 Dec 2026 09:24:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA9B4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMiZTEeD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F77D1F000D9;
-	Mon, 28 Dec 2026 09:18:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798449528;
-	bh=oRh23F6Qx3N18i+Ib2rN9JAYXq8hbjTYhm8busNaJE8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JMiZTEeDYkStB686vYkRNsJdw+83CztzIvwXsa2WdWi+KNf1g8q8/BYm/WtdzxDLi
-	 tx2zPDZNIjB+tfaBRSs32NI+LiZS2TjB9F8fbEVFBbfeaoqZqchk0fTzp9gMfSuY8M
-	 HAPDjCvlKOe3ixwwxrPhFtPxUJsuvy7Wy/z/MD9vxzN8pLfkVCFUtbmWwGnC+9yH9y
-	 s8mlHJIl/j055CXCiaYDQDd/OGqMHfKGoktsTfUQsI/JraC6zWV1TbE0q6JIbnTXUj
-	 bq4tQGWCBVz7OyHpkSSCZatcOLD2Kvy/QB7igyTy+BgS3XbedO6obBgFKEjZuXs90i
-	 SIbJGbSxWkVgw==
-Subject: Re: [PATCH net v3] e1000e: close interface if reopen fails after
- offline self-test
-From: netdev-bot+sashiko@kernel.org
-To: zihengw03@163.com
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
- netdev@vger.kernel.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 28 Dec 2026 09:18:47 +0000
-Message-ID: <179844952703.179043.13689451272054271353@kernel.org>
-In-Reply-To: <20261224090628.230682-1-zihengw03@163.com>
-References: <20261224090628.230682-1-zihengw03@163.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=W/783JUP
+Received: from abreu.localdomain (dynamic-078-054-023-170.78.54.pool.telefonica.de [78.54.23.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 155324C4DE3C4F;
+	Mon, 28 Dec 2026 10:23:40 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Eddie Huang <eddie.huang@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Lee Jones <lee@kernel.org>,
+	Macpaul Lin <macpaul.lin@mediatek.com>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev
+Subject: [PATCH] rtc: mt6397: Count the years from 1968 again
+Date: Mon, 28 Dec 2026 10:23:24 +0100
+Message-ID: <20261228092327.410425-1-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,356 +66,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
-
-Critical: 0 (1) · High: 1 (4) · Medium: 0 (2) · Low: 2
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] After a failed reopen, there is still a window in which netpoll
-  can enter the torn-down adapter, and the patch prints a new e_err()…
-- [Low] The patch is tagged `Cc: stable@vger.kernel.org` with `Fixes:
-  d5ea45da1f04` (2016), so it will be selected for stable trees that do…
-- [Low] The kernel-doc for e1000e_close() still says that a global MAC
-  reset is issued and all transmit and receive resources are freed.
-
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but the
-  err_req_irq unwind in e1000e_open() frees the Rx buffers and both…
-- [High] This problem wasn't introduced by this patch, but the same
-  unchecked reopen after an offline self-test exists in the sibling…
-- [High] This problem wasn't introduced by this patch, but on
-  e1000_pch_spt and newer MACs (i219) the err_req_irq unwind in…
-- [High] This problem wasn't introduced by this patch, but
-  e1000_print_hw_hang() can run after the Tx ring has been freed.
-- [High] This problem wasn't introduced by this patch, but the offline
-  self-test closes the adapter with a direct e1000e_close() call while…
-- [Medium] This problem wasn't introduced by this patch, but
-  e1000_diag_test() compares the whole flags field with…
-- [Medium] This problem wasn't introduced by this patch, but the
-  err_req_irq unwind in e1000e_open() calls e1000e_release_hw_control()…
-
---
-
-e1000e: close interface if reopen fails after offline self-test
-
-This commit checks the return value of e1000e_open() after the offline
-self-test in e1000_diag_test() and calls netif_close() when the reopen fails.
-It adds an __E1000_OPEN state bit so that e1000e_close() becomes a no-op on an
-adapter that was already unwound. It also clears buffer_info in the ring setup
-error paths.
-
->     Check the return value of e1000e_open() in e1000_diag_test(). On
->     failure, log the error, mark ETH_TEST_FL_FAILED, call netif_close()
->     under the RTNL lock already held by dev_ethtool() (rather than
->     dev_close(), since dev_ethtool() already calls netdev_lock_ops()) so
->     IFF_UP and netif_running() are cleared, and set if_running = false.
-
-[ ... ]
-
->     Fixes: d5ea45da1f04 ("e1000e: call ndo_stop() instead of dev_close() when running offline selftest")
->     Cc: stable@vger.kernel.org
-
-[Severity: Low]
-Could the stable backport note be moved into the permanent commit message?
-
-The new failure path in e1000_diag_test() calls netif_close(), which does not
-exist in v6.12 or older, so applying the patch there would fail to build. The
-note that dev_close() is the equivalent on those trees is only in the v3
-changelog below the --- separator, and is dropped when the patch is applied.
-
-The text that remains says netif_close() was chosen "rather than dev_close()",
-which points a backporter away from the right substitution. Would moving the
-note above ---, or annotating the Cc: stable line, work here?
-
-> diff --git a/drivers/net/ethernet/intel/e1000e/ethtool.c b/drivers/net/ethernet/intel/e1000e/ethtool.c
-> index 6f45a37b17d4c..41b86564b8ca0 100644
-> --- a/drivers/net/ethernet/intel/e1000e/ethtool.c
-> +++ b/drivers/net/ethernet/intel/e1000e/ethtool.c
-> @@ -1854,8 +1854,17 @@ static void e1000_diag_test(struct net_device *netdev,
->  		e1000e_reset(adapter);
->  
->  		clear_bit(__E1000_TESTING, &adapter->state);
-
-[Severity: Medium]
-This is a pre-existing issue, but can e1000_diag_test() skip this whole
-offline branch when offline tests were requested? The branch is selected by
-comparing the entire flags field:
-
-drivers/net/ethernet/intel/e1000e/ethtool.c:e1000_diag_test() {
-    ...
-	if (eth_test->flags == ETH_TEST_FL_OFFLINE) {
-    ...
-}
-
-ethtool_self_test() passes the user-supplied flags to ops->self_test() without
-masking. A request with ETH_TEST_FL_OFFLINE | ETH_TEST_FL_EXTERNAL_LB would
-then take the online branch.
-
-The register, EEPROM, interrupt and loopback tests are skipped in that case,
-and data[0] to data[3] are set to 0, which userspace reads as a pass. Should
-this test the ETH_TEST_FL_OFFLINE bit instead?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but what keeps netpoll out of the
-adapter while the offline tests are running?
-
-e1000_diag_test() calls e1000e_close() directly, which bypasses the
-netpoll_poll_disable() call in __dev_close_many() and leaves netif_running()
-true. The rings are freed and buffer_info is NULL until the reopen.
-
-If netconsole is bound to this interface in MSI-X mode, a kernel message
-printed during the tests can take this path:
-
-netpoll_poll_dev()
-  e1000_netpoll()
-    e1000_intr_msix()
-      e1000_intr_msix_tx()
-        e1000_clean_tx_irq()
-          eop = tx_ring->buffer_info[i].next_to_watch;
-
-e1000_intr_msix_tx() only tests __E1000_DOWN after e1000_clean_tx_irq() has
-returned, and e1000_netpoll() does not check the new __E1000_OPEN bit.
-
-Can this dereference the NULL buffer_info, or freed memory if it overlaps the
-free in e1000e_close(), even when the self-test and the reopen both succeed?
-
-> -		if (if_running)
-> -			e1000e_open(netdev);
-> +		if (if_running) {
-> +			int err = e1000e_open(netdev);
-
-[Severity: High]
-This is a pre-existing issue in other drivers and not something this patch
-introduced, but are the same unchecked reopens in e1000, igb and igc going to
-be handled separately?
-
-drivers/net/ethernet/intel/e1000/e1000_ethtool.c:e1000_diag_test()
-		if (if_running)
-			e1000_open(netdev);
-
-drivers/net/ethernet/intel/igb/igb_ethtool.c:igb_diag_test()
-		if (if_running)
-			igb_open(netdev);
-
-drivers/net/ethernet/intel/igc/igc_ethtool.c:igc_ethtool_diag_test()
-		if (if_running)
-			igc_open(netdev);
-
-If one of these opens fails on a ring allocation or IRQ request, NAPI stays
-disabled and the rings are freed while IFF_UP and netif_running() stay set.
-
-The next ifdown, unregister or offline self-test then calls napi_disable() on
-an already disabled instance. The wait in napi_disable_locked() has no
-timeout:
-
-	while (val & (NAPIF_STATE_SCHED | NAPIF_STATE_NPSVC)) {
-
-Would that block forever while holding RTNL? The commit message doesn't
-mention these drivers, so could it say whether they were considered?
-
-> +
-> +			if (err) {
-> +				e_err("Failed to reopen interface after offline test: %d\n",
-> +				      err);
-> +				eth_test->flags |= ETH_TEST_FL_FAILED;
-> +				netif_close(netdev);
-
-[Severity: High]
-Can netpoll still enter the torn-down adapter between the e1000e_open() unwind
-and this netif_close() call?
-
-In that window netif_running() is still true, netpoll has not been disabled,
-and tx_ring->buffer_info is NULL. The new e_err() is printed inside it.
-
-With netconsole bound to this interface and the adapter in MSI-X mode (82574),
-its output can reach the ring:
-
-netpoll_poll_dev()
-  e1000_netpoll()
-    e1000_intr_msix()
-      e1000_intr_msix_tx()
-        e1000_clean_tx_irq()
-          eop = tx_ring->buffer_info[i].next_to_watch;
-
-None of these functions check __E1000_OPEN before touching the ring, so would
-this dereference the NULL buffer_info?
-
-Moving the e_err() after netif_close() would only narrow the window. The
-allocation failure messages in e1000e_setup_tx_resources() and
-e1000e_setup_rx_resources() are printed in the same state, before the lengthy
-e1000e_reset() in the unwind.
-
-Should e1000_netpoll() bail out when the adapter is not open, with the close
-path synchronizing against netpoll callers already in flight?
-
-> +				if_running = false;
-> +			}
-> +		}
->  	} else {
->  		/* Online tests */
->  
-> diff --git a/drivers/net/ethernet/intel/e1000e/netdev.c b/drivers/net/ethernet/intel/e1000e/netdev.c
-> index 6f85dab5c55c5..c4955da298303 100644
-> --- a/drivers/net/ethernet/intel/e1000e/netdev.c
-> +++ b/drivers/net/ethernet/intel/e1000e/netdev.c
-
-[ ... ]
-
-> @@ -4734,6 +4736,8 @@ int e1000e_open(struct net_device *netdev)
->  
->  	e1000e_trigger_lsc(adapter);
->  
-> +	set_bit(__E1000_OPEN, &adapter->state);
-> +
->  	return 0;
->  
->  err_req_irq:
-
-[Severity: Critical]
-This is a pre-existing issue, and the changelog already defers it to a
-separate patch, but can the NIC write received frames into freed pages during
-this unwind?
-
-e1000_configure() has already set E1000_RCTL_EN and posted DMA-mapped Rx
-buffers by the time e1000_request_irq() or e1000_test_msi() can fail. The
-error path then frees the rings before the MAC is reset:
-
-drivers/net/ethernet/intel/e1000e/netdev.c:e1000e_open() {
-    ...
-err_req_irq:
-	cpu_latency_qos_remove_request(&adapter->pm_qos_req);
-	e1000e_release_hw_control(adapter);
-	e1000_power_down_phy(adapter);
-	e1000e_free_rx_resources(adapter->rx_ring);
-err_setup_rx:
-	e1000e_free_tx_resources(adapter->tx_ring);
-err_setup_tx:
-	e1000e_reset(adapter);
-    ...
-}
-
-Nothing clears E1000_RCTL_EN before the frees. A frame arriving in that window
-could be written by DMA into pages already returned to the allocator, and
-descriptor write-back could hit the freed coherent ring.
-
-e1000_power_down_phy() doesn't reliably close the window, because the 82571
-and ich8lan callbacks skip the power-down when manageability is active or PHY
-reset is blocked.
-
-The reopen in e1000_diag_test() goes through this unwind when IRQ setup fails.
-Should Rx and Tx be disabled, flushed and waited for as in e1000e_down(), or
-the MAC reset, before the rings are freed?
-
-[Severity: High]
-This is also a pre-existing issue, but on e1000_pch_spt and newer MACs (i219),
-can the same err_req_irq unwind oops before the new error handling in
-e1000_diag_test() is reached?
-
-e1000e_free_tx_resources() sets tx_ring->desc to NULL, and e1000e_reset() then
-calls e1000_flush_desc_rings(). That function decides whether to flush from
-hardware state only:
-
-drivers/net/ethernet/intel/e1000e/netdev.c:e1000_flush_desc_rings() {
-    ...
-	if (!(hang_state & FLUSH_DESC_REQUIRED) || !tdlen)
-		return;
-	e1000_flush_tx_ring(adapter);
-    ...
-}
-
-TDLEN(0) is still non-zero from e1000_configure_tx(). If the hardware reports
-FLUSH_DESC_REQUIRED at this point, e1000_flush_tx_ring() writes through the
-NULL descriptor pointer:
-
-	tx_desc =  E1000_TX_DESC(*tx_ring, tx_ring->next_to_use);
-	tx_desc->buffer_addr = cpu_to_le64(tx_ring->dma);
-
-Even with a valid pointer, bumping TDT would make the MAC fetch from the freed
-ring, since TDBA still points to it. The QEMU e1000e model emulates an 82574,
-so the runtime testing would not have exercised this path.
-
-Does the flush and reset need to happen before the rings are freed?
-
-[Severity: Medium]
-This is a pre-existing issue as well, and the commit message notes the
-release, but should the e1000e_release_hw_control() call under err_req_irq be
-conditional on FLAG_HAS_AMT?
-
-On non-AMT parts such as 82571 and 82572, DRV_LOAD is set once in
-e1000_probe() and is meant to stay set until remove:
-
-	if (!(adapter->flags & FLAG_HAS_AMT))
-		e1000e_get_hw_control(adapter);
-
-After an IRQ setup failure in e1000e_open() the bit is cleared. These paths
-set it again only when FLAG_HAS_AMT is set:
-
-  - e1000e_reset()
-  - a later successful e1000e_open()
-
-The if (!if_running) block now used after a failed reopen in
-e1000_diag_test() doesn't restore it on non-AMT parts either.
-
-Does this leave ASF or pass-through firmware believing the driver is gone,
-even with the interface back up, until a resume or AER recovery sets the bit?
-
-> @@ -4767,6 +4771,9 @@ int e1000e_close(struct net_device *netdev)
->  	struct pci_dev *pdev = adapter->pdev;
->  	int count = E1000_CHECK_RESET_COUNT;
->  
-> +	if (!test_and_clear_bit(__E1000_OPEN, &adapter->state))
-> +		return 0;
-> +
-
-[Severity: Low]
-This isn't a functional problem, but could the kernel-doc for e1000e_close()
-be updated for the new early return? It still says:
-
- * needs to be disabled.  A global MAC reset is issued to stop the
- * hardware, and all transmit and receive resources are freed.
-
-With __E1000_OPEN clear, the function now returns 0 without doing either, and
-the failed-reopen path in e1000_diag_test() relies on that when netif_close()
-invokes ndo_stop. A sentence in the kernel-doc, or a comment at the check,
-would cover the already-closed case.
-
->  	while (test_bit(__E1000_RESETTING, &adapter->state) && count--)
->  		usleep_range(10000, 11000);
->  
-
-[Severity: High]
-This is a pre-existing issue, but can e1000_print_hw_hang() run after
-e1000e_close() has freed the Tx ring?
-
-e1000_clean_tx_irq() queues print_hang_task when it detects a possible Tx
-hang. e1000e_close() frees the ring without cancelling or flushing that work,
-and the only cancel_work_sync() for it is in e1000_remove().
-
-The work reads buffer_info in its initializers, ahead of the __E1000_DOWN
-check:
-
-drivers/net/ethernet/intel/e1000e/netdev.c:e1000_print_hw_hang() {
-    ...
-	unsigned int eop = tx_ring->buffer_info[i].next_to_watch;
-    ...
-	if (test_bit(__E1000_DOWN, &adapter->state))
-		return;
-    ...
-}
-
-If the work is queued just before an ifdown or the self-test close, would this
-dereference a NULL or freed buffer_info?
-
-Moving the check first would not be enough, since close could still free the
-ring after the check. Should e1000e_close() also cancel print_hang_task before
-freeing the rings?
-
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798449821; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=/wHWM0Shx1yCuYmzDVbGp9yEEk+OcEAEcQYGov2QUAU=; 
+	b=W/783JUPQS9+nPk6D8CfQkpXtabiSC1eA9Y5qOpLJyUm3j4+93DNeBnA0FBhpuitvQ2DpiTRxxtr
+	/atbekvWvjrSYdDSIRD6YKu0smWHttgGfboU09Flm5wXRXL7Lv0fzEMnrU6JDtvfU+eNYmJsxml6Se
+	E3l8wZqW+v2MRYdJd/0I8fHkqaQ/4lTnqiUhbHX6pLMC1x4bw0lTMeFptLUiCoJckk0TPvhkgPbcsy
+	GJbTMLozLYab47qoydyWtOIWCWSB5o2ucnwiTD5UHSb6rhFGJh1DtoB2VTA/oOuBtAVIorgRcGu28h
+	wvUUCL37+ERdVqKXyioq9MK3TmGuFVWg==
+
+Since Linux 6.13, the date is wrong on the Acer Chromebook R13 (MT8173 with
+MT6397) after switching between kernels. Linux 7.4 reads the date set by
+Linux 6.12 as 2086:
+
+    mt6397-rtc mt6397-rtc: setting system clock to 2086-12-27T08:17:30 UTC (3691815450)
+
+After Linux 7.4 has set the clock, Linux 6.12 reads the year 2094.
+
+The year register has seven bits. Before the commit below, the driver stored
+the year minus 1968, so 2026 is 58. Now it stores the year minus 1900, so
+2026 is 126. The commit wants to keep the reading, and sets start_secs to
+1968-01-02 for that, but this only selects the window of 128 years. The
+content of the register still differs: 58 is read as 1958, and moved by 128
+years to 2086. The day is missing, as 1900 is not a leap year.
+
+The firmware (coreboot, src/soc/mediatek/common/rtc.c) counts from 1968, too.
+
+Counting from 1900 also breaks after February 2028. The register value is 0
+then, so Linux treats the year as 1900, which has no February 29th. With 1968
+as the base, the leap years match until the end of the range in 2095.
+
+So, subtract 1968 again, and set the range to what the register can hold. The
+offset by the RTC core is then not needed, and the devicetree property
+start-year still works.
+
+The date is wrong once after updating from a kernel with the commit below,
+until the clock is set again.
+
+Fixes: 34bbdc12d04e ("rtc: mt6359: Add RTC hardware range and add support for start-year")
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
+
+Notes:
+    Written with the help of Claude Code (claude-opus-5-6); cause calculated from boot logs of the device.
+
+ drivers/rtc/rtc-mt6397.c       | 15 +++++++--------
+ include/linux/mfd/mt6397/rtc.h |  4 ++++
+ 2 files changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+index ab402f9f85c3c..c6d39ea0dd72c 100644
+--- a/drivers/rtc/rtc-mt6397.c
++++ b/drivers/rtc/rtc-mt6397.c
+@@ -78,7 +78,7 @@ static int __mtk_rtc_read_time(struct mt6397_rtc *rtc,
+ 	tm->tm_mday = data[RTC_OFFSET_DOM];
+ 	tm->tm_wday = data[RTC_OFFSET_DOW];
+ 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_TC_MTH_MASK;
+-	tm->tm_year = data[RTC_OFFSET_YEAR];
++	tm->tm_year = data[RTC_OFFSET_YEAR] + RTC_MIN_YEAR_OFFSET;
+ 
+ 	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC, sec);
+ exit:
+@@ -120,7 +120,7 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
+ 	data[RTC_OFFSET_DOM] = tm->tm_mday;
+ 	data[RTC_OFFSET_DOW] = tm->tm_wday;
+ 	data[RTC_OFFSET_MTH] = tm->tm_mon;
+-	data[RTC_OFFSET_YEAR] = tm->tm_year;
++	data[RTC_OFFSET_YEAR] = tm->tm_year - RTC_MIN_YEAR_OFFSET;
+ 
+ 	mutex_lock(&rtc->lock);
+ 	ret = regmap_bulk_write(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
+@@ -166,7 +166,7 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
+ 	tm->tm_hour = data[RTC_OFFSET_HOUR] & RTC_AL_HOU_MASK;
+ 	tm->tm_mday = data[RTC_OFFSET_DOM] & RTC_AL_DOM_MASK;
+ 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_AL_MTH_MASK;
+-	tm->tm_year = data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK;
++	tm->tm_year = (data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK) + RTC_MIN_YEAR_OFFSET;
+ 
+ 	tm->tm_mon--;
+ 
+@@ -202,7 +202,7 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
+ 	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
+ 				(tm->tm_mon & RTC_AL_MTH_MASK));
+ 	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
+-				(tm->tm_year & RTC_AL_YEA_MASK));
++				((tm->tm_year - RTC_MIN_YEAR_OFFSET) & RTC_AL_YEA_MASK));
+ 
+ 	if (alm->enabled) {
+ 		ret = regmap_bulk_write(rtc->regmap,
+@@ -371,10 +371,9 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+ 	device_init_wakeup(&pdev->dev, true);
+ 
+ 	rtc->rtc_dev->ops = &mtk_rtc_ops;
+-	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
+-	rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
+-	rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
+-	rtc->rtc_dev->set_start_time = true;
++	/* The year register has 7 bits, and firmware and Linux count from 1968. */
++	rtc->rtc_dev->range_min = mktime64(RTC_MIN_YEAR, 1, 1, 0, 0, 0);
++	rtc->rtc_dev->range_max = mktime64(RTC_MIN_YEAR + 127, 12, 31, 23, 59, 59);
+ 
+ 	ret = devm_rtc_register_device(rtc->rtc_dev);
+ 	if (ret)
+diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
+index f4da579ec6385..f9a7224d5dcff 100644
+--- a/include/linux/mfd/mt6397/rtc.h
++++ b/include/linux/mfd/mt6397/rtc.h
+@@ -67,6 +67,10 @@
+ #define RTC_PDN2               0x002e
+ #define RTC_PDN2_PWRON_ALARM   BIT(4)
+ 
++#define RTC_MIN_YEAR           1968
++#define RTC_BASE_YEAR          1900
++#define RTC_MIN_YEAR_OFFSET    (RTC_MIN_YEAR - RTC_BASE_YEAR)
++
+ #define MTK_RTC_POLL_DELAY_US  10
+ #define MTK_RTC_POLL_TIMEOUT   (jiffies_to_usecs(HZ))
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224090628.230682-1-zihengw03%40163.com
+2.56.1
+
