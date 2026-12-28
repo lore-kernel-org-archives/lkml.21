@@ -1,59 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798448981;
-	b=5knJWmhc9UXK/Jc61Czoa2lPQhJEFNLhX0Qu8ISVcknJ1f9yTRjbFXYj3nYXkzjIQb6S
-	 Wo09+AuINz+Oxq5BW+BOIBIlcf01lmduT45uWBWQyN5JNc92pDGchU3+Gs1g/u+soE+pN
-	 w53jnZNdnOi5TsXXuf6iRPUa7cXg6FU0Hmyy2gn9lKfkcyX9VR/gi34ZpMwjcLzVmWXUn
-	 fgjoBy50LTZuiIhUueCcsq6kr6+FmQdFq6kwkGIrcE1hqsKm9wgjTo8v9ABDk1JVuPRK6
-	 Tq64OOEFvFSjDsspJwBySf3WerSAGU8xkHq1rCumeEZMbMJVIHFS74VM+ZYZRIBjZcg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798448981;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Y7zfALesau5NTWQhzAVjI/1UYekCyjDmVC1MTfcEp9M=;
-	b=P1yG3jiPJQkWGBzGA2+PATCh9Xqhg6AUBCQlcOkgGXYjr3iGJo2gm6BgqiRo+uVKg5r4
-	 mQTilmxBoev0o+SPQRSNkfq+4Am+Pdn6tORAfzEo5Z4kdSlW59LJnI6fVDhQmzXuNR/E6
-	 R8X2/hrqffvYTDV7i+SEdcLtEqBNMcdss6d+DoOUWGQo+Z4uQsOfBuitRxLGPmT6Qihu1
-	 bHzpV4Fc2AhzfDKtrxXBV1dQvyRvMhrJoKGx0IFLAi6qdLQ30PmfmG6MEDR1FlyrwFP7L
-	 p7M97+0wBlV0vGr6Sqr6b64t19lsGrdMQsD+zaTp+51pXCAlD2cCJi5D+o5+awQhfgg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaEJmoJL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798449002;
+	b=U5Vol5cKdFYzupSouh1uRil67eEjaFdIG6VkdOhBMizfAxKnlH3kBK4z7Wv0FkZ5JDfZ
+	 nVKAEI5ai226KlZNgLN+scNKz4nAKwrTnKopaL40+UWook/pNjD7FRoMAQXcm8CojKMx0
+	 c5+SDAYSGo1+DM1ZXB2GqtnC9EA78jod6VdUTalY7x4xBB/wWKFQ0lp9TC7QBTEGLpgXK
+	 TfDGWn7fxRmbD4No0ajP24JAzeZ1WqD+ujkPXwybSt2eBGMJcyZ5BAIxxySI5k8Eos6em
+	 NjN/O1dzF+g+F95JvCXMwr4qbDlnHaIzEAmFWnD1DiB/Gb6e02aXHeL71XVahxjlOwA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449002;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ycUwu2evWZ7ySNTIlLwdXvKblT+ze7/WDLhdlRDog1s=;
+	b=pV5Zu41wPUucN6aGwe1sBepLaXzmIXhsvDG0dLUHX+A4BLoSVl4JuZDm/vG/bDTUTJWR
+	 9Vg1zbPcrdDQPuhDPNox9nMzvWtpMTjtEONkJE2z9YMRv5mhF/JzElXQmnz++mXcqvIYY
+	 Ojp6lqlzAHzgPYeWvaDpDQffkaaXXcFVl2vwZ9STk6YYd5ecm3kghTB8sy2hanuO5ZYwl
+	 /U17zrN4qntFX4v+ZthmvWHIxKoVHZGH4WXIe8uE9lK5hgJrLdz9RTX9NUvXlDeHQCu+F
+	 4EwmmlP+iSA2DiCILKz0BJj8GtHyGT1jxySEv7w89JrkvP3YSUvEJImwvnbUb3bqTiw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K0oYvzYS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8D6606A697;
-	Mon, 28 Dec 2026 09:09:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B1C6606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:10:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B1C6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaEJmoJL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC60D1F000DA;
-	Mon, 28 Dec 2026 09:09:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798448980;
-	bh=Y7zfALesau5NTWQhzAVjI/1UYekCyjDmVC1MTfcEp9M=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iaEJmoJLg3F1LYpUceJ9l5tDA8gjIICDZAwDwFCJTqCKVp+oHuyp6RBabUOXm1PLf
-	 +ZvoKra75gKG5GJ0003VYeSlllD6sv3wPuhsjjOt0shLuk06Cqz79vt2Yvg9D1SBae
-	 RJIlBqnJXEN4FWvFjKTa+46D8PB4NngrNY8wk/IVHhvUva/RnjWx8V1XcYV2KGW2mN
-	 HXC1kkGHzPV8eTZTqQ066cAzv+zl7m/x1C7bEtEnSYZnpX2F4/VdLFVStixygdMkxX
-	 SktTP3SdIHAHGIMgFnJ/DD3/T7oQptVbGewiejGa2uV3x+NRMEU/2ty06f/kJFXm5D
-	 whjAsK5rNV+IA==
-Subject: Re: [PATCH net v3] net: slicoss: reject transmit completions that
- name an invalid buffer
-From: netdev-bot+sashiko@kernel.org
-To: guozh23@xiaopeng.com
-Cc: LinoSanfilippo@gmx.de, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 28 Dec 2026 09:09:39 +0000
-Message-ID: <179844897946.179043.15391016483133311232@kernel.org>
-In-Reply-To: <20261224083823.2951452-1-guozh23@xiaopeng.com>
-References: <20261224083823.2951452-1-guozh23@xiaopeng.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K0oYvzYS
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-681ead3b7d8so4332009d50.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 01:10:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798449000; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rXKr1ozgSizG7ZuVNvZS4XtDlQWFbkAvKLiX/bvYdHIFMLMyipJ/veiDSM+16bQ416
+         iHjLRhJo/6cWm04nWiION5y3jKDja5M6BvfXJub08oINkfIk0vsjyRxXNZkruq9iMP9p
+         c5O8T7Zn1VvHd9WPPobgkHHzPiVqF8GP+ree8OEaCCot8Ru99ehks9AHdgOj/I+12ZRL
+         /U8yVMslOqxSTITkz7kxaUJQvm6TWpu0o8dgufH7FqwjRpyaFiyLk4/ielgpciYyQuZm
+         VabRgTbaol/keGjoXVx8PLw6RHkH/q0t9656q2HkIkcNYq+o4fHEN+I1bYoF7g1T1g27
+         VR2w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ycUwu2evWZ7ySNTIlLwdXvKblT+ze7/WDLhdlRDog1s=;
+        fh=FUIJ+/kh4KOYNVnwi9U+N90QILmz0bQBz9lB2Z8nq2M=;
+        b=aMncIxycy5TJdP2+SFPRMEgWF9XdLd/ikKs4+PVVfwuU+2NgEn1GgN3eCK8x20yCXC
+         BQDp90IJwh7nRNlSWUOmwfnnGtb1JYM99YZGMoh3aAocuK89fOFNIoX8hfCim2uQZ8I5
+         cAc4zP10cqw3HOV8hmIjS2ZnyVruTN9TqQ0ih6ghokL/bL/kYzP9uB29FOnjAxlKKl25
+         0mPAuMMvYB+vH+IbWCqbHUXftBsnGcbRMMMSUWHLi//HFKc3kdZYSZqpw3JoZBSbM9Ej
+         oJR2F1I6LdUZYaNoSucY9olrxEhWVsZ2+P2eokJhnqMs8WY242bJGjmk6LgvPdCMMi5k
+         GSjQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798449000; x=1799053800; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ycUwu2evWZ7ySNTIlLwdXvKblT+ze7/WDLhdlRDog1s=;
+        b=K0oYvzYSog7WXGQFq4BUpxT0dd9Utjibh/LDiDaCDR5dDabLl1O/RoS2T7jlvV2sw6
+         Zzn2gehkvk/EA2DETHZ1eaR8CuvF8yUS8BoqJQM1aZooU45mMqjKbXrfgCKMnfExqNF3
+         GCSnJc42lp/+GYREsgXQ8ViuJ7EP3Cr/zTrA6Cp+IcVAGCbr/0fMYwJul9VsUyteYpyb
+         SbagvJi5bPY/2Yj7Ub1lOt61WUxSl+rJs2lJ0S5YH3/Umt2o0A+LyX70+ZOmRVtz9gW4
+         fJHSMEzeCAgeL3PX0QZ6rUqYHKY0920iL+4qov9ZDqt17DwcgZb4jkUcNpVfLarpg1ny
+         aqGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798449000; x=1799053800;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ycUwu2evWZ7ySNTIlLwdXvKblT+ze7/WDLhdlRDog1s=;
+        b=bjvf+SHQIEHNvFMxTjL8Yfkpc0CPiFBr71/nm4SLyjN9skAdu6R/F43gNeoOJmwN2U
+         zSM06xU4PFyGOjgAnD0KH1H7UBF7Cv0fJDubTVXT4HJLUImx7IXxl3Q7ZnurfoXxYONA
+         q4rpern4U5ydY4zLoOtcaJ8ki8EOAM7EE+SRLn0HNxpl/a4Fodl4WDnJnm0oxfsR4iJx
+         E06K21S3pmCTLRTMqMYxE28rWYjGvkV++r87A8WSPv3zxnVssUgsiFXhvyqB+UvqTDbv
+         TFdFrGff+N9wyQBuyLMZ34SOaUJ7e5rGrBBCMfejhl7QqqqGcJGgSujsqziQapr+FbXm
+         X9gQ==
+X-Forwarded-Encrypted: i=1; AL+hErHC6OQDCQJjL7TAK/5IJdALaMuG6e84CiHeXC0Xv3g+L9xb64VA35cnVZOGoQ5q1kXup4aqNQJLn0K3fWk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3tHVrMzflwlyVR49iRAjzAnjIA/osSUBqAPLgbb3ZRHrn/8bZ
+	VmMWe+WXuanqM+Us8+OQ0/9nbGHwKt1OG3PX3rZjsDM5PqIql7qp5vFl9+L12cTRaveIdZIKGJZ
+	JCf0wqZb67jLWXixu1if/i3b90WrBiLe2zw==
+X-Gm-Gg: AZFdTZfsZ7ioWzWhp5UonIRuloMcOml1tlRjcTTB9SAHLa2jQ9s+VWdYgC4rUXMRwP0
+	GZbLKWrzHGjxzW5t/vTbmgPhnAfs+AOj+efDURoymjSzFmy5ulaXNV2rKN4hSJ6Izkz4+6krd4G
+	4C7MSRp1iVp26/9NbLB0pSXC0Oh7rJzg8SGxEEH1aLhQVU9KgpWwz+oCgUDHDoeYEcPDBSp1IEe
+	bFz5QJ6EhLeYBOobpbjCL/5fxvSjgDjTpk2SzxLERop8Q4fkKzM3u2VCwRhJ4cHLD4DM8uGgh8z
+	60OX7Un6W3O7gFrBOWBUCsb2yOQAl9VgVEbtTAGzr/lbONLeKOcCSRD4xHVQNnV1MX2Zkkt9vnR
+	dFToj5Z2q6I1pnprlAAp81sBbKz/y7OI+vlm1U4YKq0pz6E5g5ejTQzGkVF4l/hj+c8OMDKq8Jb
+	casA4HDnw10PrJ5Yi4Cw7Kctpc0sT1HjGFYjYSyeCNElXgw3EdLUZvZIuW417/dfyytY9Po8oEc
+	wMSZ7xjQGq66Dvs6Z6A9cwGeBmCz3Fr5Agb3lRK6exb6LOIYf3kwt0cml0PlQ==
+X-Received: by 2002:a05:690e:4513:20b0:682:a09:a26 with SMTP id
+ 956f58d0204a3-6820e999bf5mr2956665d50.2.1798449000341; Mon, 28 Dec 2026
+ 01:10:00 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,310 +106,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261226201728.857489-1-kudzo51@gmail.com>
+In-Reply-To: <20261226201728.857489-1-kudzo51@gmail.com>
+From: Jonas Gorski <jonas.gorski@gmail.com>
+Date: Mon, 28 Dec 2026 10:09:48 +0100
+X-Gm-Features: Aa3M54qqrabo2G3hDuAcJuPX7SWGwSYbfhLcfTqayJpC86-pVZJ8M0Fsm01RD14
+Message-ID: <CAOiHx=ngwdu6G9fPw_t9ihsaT2q5fvC0tBTH0MQ3NJyW8500Hg@mail.gmail.com>
+Subject: Re: [PATCH net v2] net: dsa: b53: enable assisted learning on the CPU port
+To: Kordian Chmielewski <kudzo51@gmail.com>
+Cc: netdev@vger.kernel.org, Florian Fainelli <f.fainelli@gmail.com>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Vladimir Oltean <olteanv@gmail.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hi,
 
-Critical: 0 · High: 0 (2) · Medium: 2 (2) · Low: 1 (1)
+On Sat, Dec 26, 2026 at 9:17=E2=80=AFPM Kordian Chmielewski <kudzo51@gmail.=
+com> wrote:
+>
+> The switch does not learn addresses from the frames that the CPU sends.
+> b53_setup_port() turns learning off on the CPU port, except on the
+> BCM5325, and frames with Broadcom tag opcode 1, which names the egress
+> port, bypass the address table anyway.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Nitpick: sending frames with opcode 1 is unrelated, as they only
+ingress on the CPU port, so the CPU port wouldn't be valid forwarding
+destination anyway.
 
-- [Medium] The new SLIC_SKIP_STAT_DESC_IDX path in slic_xmit_complete()
-  consumes a completion with an unusable handle but does nothing about…
-- [Medium] slic_next_compl_idx() tests stat->status and then reads
-  stat->hnd from the same coherent DMA descriptor with no dma_rmb() in…
-- [Low] The commit message does not mention that the patch changes how
-  the slic_xmit_complete() loop in…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  slic_xmit_complete() still trusts any in-range completion index…
-- [High] This problem wasn't introduced by this patch, but
-  slic_handle_receive() passes a device-written 16-bit length to…
-- [Medium] This problem wasn't introduced by this patch, but slic_poll()
-  is not told when slic_xmit_complete() stops at SLIC_MAX_TX_COMPLETIONS…
-- [Medium] This problem wasn't introduced by this patch, but
-  slic_xmit_complete() publishes txq->done_idx to the lockless reader in…
-- [Low] This problem wasn't introduced by this patch, but the 'no skb
-  found for desc idx' warning in slic_xmit_complete() is a plain…
-
---
-
-net: slicoss: reject transmit completions that name an invalid buffer
-
-This commit bounds the TX buffer index that slic_next_compl_idx() derives
-from the device-written status descriptor. Out of range values are returned
-as SLIC_SKIP_STAT_DESC_IDX, which slic_xmit_complete() warns about and skips.
-The completion loop is also changed to a fixed number of iterations.
-
-> Return SLIC_SKIP_STAT_DESC_IDX for such an index and have
-> slic_xmit_complete() warn about it and continue draining the status ring,
-> in the same way as it already does for a completion that has no skb.  A
-> low field of zero, whose computed index is 0xffffffff, now takes this path
-> too instead of ending the loop.
-
-[Severity: Low]
-This isn't a bug, but could the commit message also mention the new loop
-bound in slic_xmit_complete() in drivers/net/ethernet/alacritech/slicoss.c?
-
-The old loop counted only completions with a valid skb:
-
-	} while (frames < SLIC_MAX_TX_COMPLETIONS);
-
-The new one counts every consumed status descriptor, including the existing
-"no skb found" completions:
-
-	for (i = 0; i < SLIC_MAX_TX_COMPLETIONS; i++) {
-
-The reason is only given in the v3 changelog below the --- line, which is
-dropped when the patch is applied.
-
-> diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
-> index 9456ffd5067e8..366bf5878154c 100644
-> --- a/drivers/net/ethernet/alacritech/slicoss.c
-> +++ b/drivers/net/ethernet/alacritech/slicoss.c
-> @@ -91,6 +91,8 @@ static unsigned int slic_next_compl_idx(struct slic_device *sdev)
->  		return SLIC_INVALID_STAT_DESC_IDX;
->  
->  	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
-> +	if (idx >= SLIC_NUM_TX_DESCS)
-> +		idx = SLIC_SKIP_STAT_DESC_IDX;
-
-[Severity: Medium]
-Is a dma_rmb() needed in slic_next_compl_idx() between the stat->status test
-and the stat->hnd read?
-
-drivers/net/ethernet/alacritech/slicoss.c:slic_next_compl_idx() {
-	...
-	if (!stat->status)
-		return SLIC_INVALID_STAT_DESC_IDX;
-
-	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
-	...
-}
-
-The descriptors come from dma_alloc_coherent() in slic_init_stat_queue(), and
-nothing orders these two loads. On a weakly ordered CPU, can the driver see
-the new status together with the 0 it stored in stat->hnd at the last reset?
-
-In that case idx becomes 0xffffffff and the new check turns it into
-SLIC_SKIP_STAT_DESC_IDX. The descriptor is then cleared, "invalid tx
-completion idx" is logged, and a valid completion from working hardware is
-lost along with its skb and DMA mapping.
-
-The missing barrier predates this patch, and the same stale read used to end
-the loop. The new check and this statement in the commit message do depend on
-the read being ordered, though:
-
-    An index that does not name a ring entry can only come from faulty or
-    malicious hardware.
-
-Would adding dma_rmb() after the status test close this?
-
->  	/* reset desc */
->  	stat->hnd = 0;
->  	stat->status = 0;
-> @@ -348,15 +350,23 @@ static void slic_xmit_complete(struct slic_device *sdev)
-
-[ ... ]
-
-> -	do {
-> +	for (i = 0; i < SLIC_MAX_TX_COMPLETIONS; i++) {
->  		idx = slic_next_compl_idx(sdev);
->  		if (idx == SLIC_INVALID_STAT_DESC_IDX)
->  			break;
-
-[Severity: Medium]
-This is a pre-existing issue, but what happens when slic_xmit_complete()
-stops at SLIC_MAX_TX_COMPLETIONS with status descriptors still pending?
-
-The limit is 100, while the TX ring has 256 entries. slic_xmit_complete()
-returns void, so slic_poll() can't tell that work is left. It completes NAPI
-and acknowledges the interrupt:
-
-drivers/net/ethernet/alacritech/slicoss.c:slic_poll() {
-	...
-	if (done < todo) {
-		napi_complete_done(napi, done);
-		/* reenable irqs */
-		sm_data->isr = 0;
-		...
-		slic_write(sdev, SLIC_REG_ISR, 0);
-	...
-}
-
-slic_handle_receive() never writes to done, so this branch is taken for any
-positive budget.
-
-It isn't clear from the driver whether the device raises SLIC_ISR_CMD again
-for descriptors it has already posted. If it doesn't, would the leftover
-completions wait until a later transmit completes? And if all 100 iterations
-were skipped entries with the queue stopped, could TX stall?
-
-The patch slightly widens this case, because skipped and no-skb completions
-now count towards the limit.
-
->  
-> +		if (unlikely(idx == SLIC_SKIP_STAT_DESC_IDX)) {
-> +			if (net_ratelimit())
-> +				netdev_warn(dev, "invalid tx completion idx\n");
-> +			continue;
-> +		}
-
-[Severity: Medium]
-Can this skip path in slic_xmit_complete() leak the skb and DMA mapping of
-the slot the device actually finished with?
-
-Suppose the device completes slot N but writes an out of range handle:
-
-slic_next_compl_idx()
-    clears the descriptor, advances stq->done_idx, returns the skip value
-slic_xmit_complete()
-    continues, txbuffs[N] keeps its skb and mapping
-    next valid completion for N+1 sets txq->done_idx = N+1
-
-Slot N now looks free to slic_get_free_queue_descs(). When put_idx wraps
-around to it, slic_xmit() overwrites the old record without a check:
-
-drivers/net/ethernet/alacritech/slicoss.c:slic_xmit() {
-	...
-	buff = &txq->txbuffs[txq->put_idx];
-	buff->skb = skb;
-	dma_unmap_addr_set(buff, map_addr, paddr);
-	dma_unmap_len_set(buff, map_len, maplen);
-	...
-}
-
-There is also a stall case. If the queue is stopped and the remaining
-completions are all skipped, txq->done_idx never moves and the queue is not
-woken. slic_netdev_ops has no ndo_tx_timeout to recover from that.
-
-Should the skip path trigger a recovery such as a card reset and ring
-re-init, or should the driver reclaim the slots that done_idx passes over?
-
+> So when a station moves from a LAN port to an interface of the same
+> bridge that is outside the switch, for the switch it stays behind that
+> port, as long as the link of the port stays up. This is what happens to
+> a client that roams from an access point behind a LAN port to the Wi-Fi
+> of the router itself: the bridge knows where it is now, but frames from
+> the LAN do not reach it until the old entry ages out, which takes five
+> minutes by default. Commit d5f19486cee7 ("net: dsa: listen for
+> SWITCHDEV_{FDB,DEL}_ADD_TO_DEVICE on foreign bridge neighbors")
+> describes the same case.
+>
+> Let DSA put the addresses that the bridge learns on such interfaces into
+> the address table, as static entries towards the CPU port. DSA removes
+> such an entry when the bridge sees the station on a LAN port again. This
+> also stops the switch from flooding the frames for Wi-Fi clients to all
+> LAN ports, which it did because it did not know their addresses.
+>
+> Set assisted_learning_on_cpu_port in b53_switch_alloc(), which bcm_sf2
+> uses as well, and clear it in b53_setup() for a switch without Broadcom
+> tags. In the bridge setup that Documentation/networking/dsa/b53.rst has
+> for such a switch, a VLAN interface on the conduit is a port of the
+> bridge, and the bridge learns the stations behind the LAN ports on it.
+> DSA would add them all as entries towards the CPU port, and they would
+> lose their connection. A switch without tags keeps the old behaviour,
+> including the problem above.
+>
+> This was found by chance in the driver code, while working on OpenWrt
+> support for the TP-Link Archer AX6000 v1 and analysing the feedback of a
+> user on GitHub. It was then reproduced on that router, which has LAN
+> ports on a BCM4908 (bcm_sf2) and on a BCM53134 (b53). A station moves
+> from a LAN port to a TAP interface in the bridge, with the same MAC
+> address, and is then pinged from the port it left. Without this patch,
+> none of 15 pings was answered on the BCM53134, and on the BCM4908 the
+> first answer came about five minutes after the move. With it, all 15
+> were answered on both.
+>
+> The kernel was Linux 6.18 with out-of-tree patches. One of them lets b53
+> use Broadcom tags on the BCM53134, which is behind a port of the
+> BCM4908; mainline does not use them there. With the tags off and the
+> bridge set up as in b53.rst, a station on the BCM53134 reached the
+> router with this patch (15 of 15 pings), but not with the flag set for
+> every switch (0 of 15). No selftests were run.
+>
+> Fixes: 12f460f23423 ("net: dsa: bcm_sf2: add HW bridging support")
+> Fixes: 7edc58d614d4 ("net: dsa: b53: Turn on Broadcom tags")
+> Suggested-by: Jonas Gorski <jonas.gorski@gmail.com>
+> Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
+> ---
+>
+> Notes:
+>     v2:
+>      - set the flag in b53_switch_alloc(), which covers b53 and bcm_sf2,
+>        instead of in bcm_sf2 only (Jonas Gorski)
+>      - do not set it for a switch without Broadcom tags
+>      - tested on a BCM53134, too
+>      - dropped Florian's Reviewed-by, because this is a different patch
+>     v1: https://lore.kernel.org/netdev/20261222124254.362678-1-kudzo51@gm=
+ail.com/
+>
+>     I could test only these two switches. On net this is compile-tested o=
+nly.
+>     In the first test on the BCM53134, the kernel without this patch had =
+v1,
+>     so the flag was set for the BCM4908 only.
+>
+>     When the conduit is a port of another DSA switch and is in the bridge
+>     itself, without a VLAN interface, the flag did no harm in my test. It
+>     even solved the problem there: after the move, 15 of 15 pings were
+>     answered with the flag, and 0 of 15 with this patch. b53 cannot tell
+>     these setups apart, so it is off for all of them.
+>
+>     For stable: up to 6.12, b53_fdb_add() returns -EOPNOTSUPP on the BCM5=
+325
+>     and the BCM5365. With the flag, DSA would print an error there for ev=
+ery
+>     LAN port in the bridge each time the bridge learns or removes an addr=
+ess
+>     outside the switch. Nothing else would change.
+>
+>     On the BCM63xx each hash bucket holds one entry. If another station i=
+s
+>     in it, b53_fdb_add() returns -ENOSPC, DSA prints an error and the swi=
+tch
+>     keeps flooding, as before.
+>
+>  drivers/net/dsa/b53/b53_common.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+>
+> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_c=
+ommon.c
+> index 686d5eaf0bbe..6b87ed81fdef 100644
+> --- a/drivers/net/dsa/b53/b53_common.c
+> +++ b/drivers/net/dsa/b53/b53_common.c
+> @@ -1406,6 +1406,13 @@ static int b53_setup(struct dsa_switch *ds)
+>          */
+>         ds->untag_bridge_pvid =3D dev->tag_protocol =3D=3D DSA_TAG_PROTO_=
+NONE;
+>
+> +       /* Without tags, the conduit or a VLAN interface on it is a port =
+of the
+> +        * bridge, which learns the stations behind the user ports there.=
+ Do
+> +        * not let DSA point them to the CPU port.
+> +        */
+> +       if (dev->tag_protocol =3D=3D DSA_TAG_PROTO_NONE)
+> +               ds->assisted_learning_on_cpu_port =3D false;
 > +
->  		txq->done_idx = idx;
->  		buff = &txq->txbuffs[idx];
->  
+>         /* The switch does not tell us the original VLAN for untagged
+>          * packets, so keep the CPU port always tagged.
+>          */
+> @@ -3479,6 +3486,9 @@ struct b53_device *b53_switch_alloc(struct device *=
+base,
+>          */
+>         ds->vlan_filtering_is_global =3D true;
+>
+> +       /* The switch does not learn addresses from the frames the CPU se=
+nds */
 
-[Severity: High]
-This isn't a bug introduced by this patch, but should slic_xmit_complete()
-also check that an in-range index names an outstanding slot?
+It's not that the switch can't learn, but we explicitly disable
+learning when b53_setup_port() is called for the CPU port(s) (as you
+wrote in the commit message).
 
-A handle with a low field of 1..256 passes the new check, and txq->done_idx
-is updated before the skb test:
+> +       ds->assisted_learning_on_cpu_port =3D true;
 
-drivers/net/ethernet/alacritech/slicoss.c:slic_xmit_complete() {
-	...
-	txq->done_idx = idx;
-	buff = &txq->txbuffs[idx];
+Neither BCM5325 nor BCM5365 support disabling learning, so their CPU
+port is learning and thus they don't need this.
 
-	if (unlikely(!buff->skb)) {
-		netdev_warn(dev,
-			    "no skb found for desc idx %i\n", idx);
-		continue;
-	}
-	...
-}
-
-The no-skb path does not restore done_idx. For example, with all transmits
-complete, put_idx = 10 and done_idx = 9, a bogus hnd of 12 gives:
-
-    idx = 11, txq->done_idx = 11, txbuffs[11].skb is NULL, continue
-    slic_get_free_queue_descs(10, 11, 256) returns 11 - 10 - 1 = 0
-
-slic_xmit() then returns NETDEV_TX_BUSY on every attempt. Nothing is
-outstanding to correct done_idx and there is no ndo_tx_timeout, so does TX
-stay stalled until the interface is taken down and up?
-
-Two other cases look possible with a duplicate or bogus in-range handle:
-
-- With a full ring at put_idx = 10 and done_idx = 11, a repeated completion
-  for slot 10 sets done_idx = 10 and the free count becomes 255. slic_xmit()
-  can then overwrite in-flight slots and leak their skbs and DMA mappings.
-
-- An index naming a different in-flight slot unmaps and frees an skb the
-  device may still be reading.
-
-Moving the done_idx assignment after the skb check would fix the empty-slot
-cases. The in-flight case would need an outstanding-range or in-order check.
-
-[Severity: Low]
-This is a pre-existing issue, but could the "no skb found for desc idx"
-netdev_warn() in slic_xmit_complete(), in
-drivers/net/ethernet/alacritech/slicoss.c, be rate limited as well?
-
-The new out of range branch just above it uses net_ratelimit(). A device that
-keeps sending handles in 1..256 for slots with a NULL skb still reaches the
-plain netdev_warn(), up to 100 times per call with the new loop bound.
-
-> @@ -374,7 +384,7 @@ static void slic_xmit_complete(struct slic_device *sdev)
->  
->  		dev_kfree_skb_any(buff->skb);
->  		buff->skb = NULL;
-> -	} while (frames < SLIC_MAX_TX_COMPLETIONS);
-> +	}
->  	/* make sure xmit sees the new value for done_idx */
->  	smp_wmb();
-
-[Severity: Medium]
-This is a pre-existing issue, but is this smp_wmb() in slic_xmit_complete()
-in drivers/net/ethernet/alacritech/slicoss.c in the right place?
-
-txq->done_idx is written with a plain store in each iteration, and the only
-write barrier comes after the loop. Nothing explicitly orders the
-buff->skb = NULL store for slot N before the later done_idx store that lets
-slic_xmit() reuse slot N.
-
-With a nearly full ring and slot N next to be filled, can this happen on a
-weakly ordered CPU?
-
-CPU0 slic_xmit_complete()            CPU1 slic_xmit()
-txbuffs[N].skb = NULL (delayed)
-txq->done_idx = N+2 (visible)
-                                     sees a free descriptor
-                                     txbuffs[N].skb = new skb
-NULL store becomes visible,
-new skb pointer is lost
-
-The completion for the new skb would then print "no skb found", and the skb
-and its DMA mapping would leak. The completion loop runs outside
-netif_tx_lock(), which is only taken afterwards.
-
-The unmap and free calls between the two stores may provide ordering on some
-configurations, but nothing here guarantees it.
-
-Would smp_store_release() for done_idx, or an smp_wmb() before each store,
-close the gap? The lockless accesses to done_idx also lack READ_ONCE() and
-WRITE_ONCE() annotations.
-
-[Severity: High]
-This isn't a bug introduced by this patch, and it is in the RX path rather
-than in the code quoted above, but can the device-written length in
-slic_handle_receive() overrun the receive skb?
-
-drivers/net/ethernet/alacritech/slicoss.c:slic_handle_receive() {
-	...
-	len = le32_to_cpu(desc->length) & SLIC_IRHDDR_FLEN_MSK;
-	skb_put(skb, len);
-	...
-}
-
-SLIC_IRHDDR_FLEN_MSK is 0x0000ffff, so len can be as large as 65535.
-slic_refill_rx_queue() allocates only SLIC_RX_BUFF_SIZE + ALIGN_MASK (2303)
-bytes and maps 2048 of them for DMA.
-
-If the device sets SLIC_IRHDDR_SVALID without SLIC_IRHDDR_ERR and writes an
-oversized length, skb_put() ends up in skb_over_panic().
-
-If the length exceeds the mapped area but still fits the tailroom, does
-napi_gro_receive() pass bytes the device never wrote up the stack?
-
-Could len be checked against the usable buffer size before skb_put()?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224083823.2951452-1-guozh23%40xiaopeng.com
+Best regards,
+Jonas
