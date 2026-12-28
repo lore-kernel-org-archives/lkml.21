@@ -1,109 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798478863;
-	b=Kip/WY0YijE8nE8IargWAZjQten8h+53KfstktM9inlzgL4S3qEYV4x9OgViha/SKLpx
-	 0T+uj82/M7JlOOR9OYhpaDcz7rQF+JV/HBgHkZpS/ZSD5pJ8TT+FlhORGZyNB8lOG48vY
-	 plCImG2/O5WEsHHxkDfzpInmHExNCfmPkZEZUt1Rat/KKillO/yAm3LeaFbCJ4p2QZVPN
-	 BtdzNJ0HaoOttKS7gIFxls3SKF9okUD9IEkKnoOC8UTwf7EtglR47OHOJv93VjkYB35fx
-	 56cZF/h89u1IF6vWla1+zTMizjwmU+SVyOBxmweY5Ml0k6Es/0JRhlPrclJZZweJ8ng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798478863;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xZ8svOEuymoyS48hm4YjhrAqhxbD+i3M21kyKUFvH1w=;
-	b=pchkOA4ChTGcgtVQ21ugDvoPhcHsLQsUxkAQMFuL8QuMDeTgv0zEaOR/HGoxat7fJMET
-	 FoDOpFveEGMWM/rO8a2A6Hqs+GDRzf6poQV72DLpYMZYyHsJD7LpKEd96eDZNyT3xzU27
-	 pKspSzoSY17m76z3B6/3XKcPGWBD7le7bTQQQ2dAvofz3n3Wa/+Nrtxnz1hCpWTGfkiTx
-	 L96iZI0lwNJd5iqWXv6dJ5C2nGRVbpU4kGGaQk6xpYjbi4rJl1UuZwbxNFmk194f29JlZ
-	 rd5hBVL8rIq0YkI01aGnjPAXpkxrV4IBWbY0NbEhkgVaLb3YfMHuCY43Vm+/2AQe+mQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DOUyPorm;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798478977;
+	b=qxMzl0gUWY/9NLzSztHfGwjlNC0r+lIcr3UK2kMB8E+GXGpaPb+EOyDwXoQ9knU9G+Bi
+	 +tyGksVjpKQGJkUC5zqZeZwQ/FICOAZm8yussz4X7y233FE2GbKClzhquDit0TGXDcBpU
+	 W5VZHaNbetod79H9uUZEHUDRhq7BgLixA4+SQP56an0e/hmO+FDGPxlZsvUkMiFKM2WLp
+	 /WC+9FSUlRspNNBgXgCaX0eu9pniYxFTG8r9IzWFXFDCtx+MkqXypsI9jIqVu3u+MEGLn
+	 Qyez8tX36p1nh8Zmz6+0gaDwbBzK01dMxQXLtAIbKOVCbxox2oZY/hGT7WDN5PbUgKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478977;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=o/hvgD/Yu4OUdOLPJ/PUiFTtm+hI9tMKaphmwbLoFJA=;
+	b=01pvbfrjcJ4HRIdKs3E5yr7RBlMWKdy1KBvXxnr9ppMNXkv4FMcDrEy66lpC4Ty18iBk
+	 XigeB3KzUqhd7FOFMpwxXCBoN0pMqtEsws2qCPgrIlxTAmaaqTnaqu9yNb+pIt/2bZRQv
+	 sBh0gnLHTJV09b2p/cPHlWC+V+GMedhc9hHNnhHnjs4k2j9P1nEgLxdia1dzxIdfVIL0W
+	 zwkGJxl6gGxFLekZS9whh1POxEDmuTfrNtyzTimE/9+LhVWrqYAaFqtu5VE3V/1ag4FTr
+	 Rls0LYCz+dvo0KciQyYfJaEk7pRLrUDQUPFV5Of6/xSZnMrDrCMdfqRxHuLeQpjBT2g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AKUM4AIf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B980606A31F;
+	Mon, 28 Dec 2026 17:29:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AKUM4AIf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798478976;
+	b=nPzqAK7MmPlQxahtO5QlEut9EYNH86gU1SMrILPavYQ8TD9Jv8TA8jluOocfUNZ/tXOy
+	 hXcXirb2wFzrJCtz5cSkoVYdjRHPEwLmiINAXSRcgoI9SyM6tamHIyrAh5bZdXv4aoZf9
+	 az9FxCOc6PYlBzv4eWy1/4yHp4Ltwhgkhuaki45voBV3zqWA9u52ds9CvhyZJvG4TEvFK
+	 by35pAi3HemR9TX6OJ4B+aIQ5p4mot6CprZF6JArauCciBRrE5vhqU/kYnFXxpnG7vHt4
+	 00+a/Nbjl76mO7vwLTr4mhzHlSFLUJ/xByHYWNOjDcmWQVHlGhZtzLhpQSZo7xUd76w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798478976;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=o/hvgD/Yu4OUdOLPJ/PUiFTtm+hI9tMKaphmwbLoFJA=;
+	b=YL/lJ9sSJtv2bzA5Zsf9COmG+MBNDgWOTED17Tk/i3xWyL4c6yDPdQn7DYegOScLDzci
+	 1RT0Cic4uw+wNEM1x0nUF0NhKkPBd26Bde7Csx53aKnr18L8nnmzyRmWcPKaGa9Cypf8S
+	 2DTxYXtFzzfMedP9WZqFBjjyM0WzVBt9kjBNsGf9wwGYOFvx6/7yNKJh0GP+uawiigkME
+	 B6/4c7XbFCvhpPtFXZk9Eekhjdi9hAPuJ/lnQfZ+yqMC6M84TQCuz+KINSuPp0T956iYW
+	 zXe2LKS1ZXtHYUZT1pgzvP+8Ckkx33kl/Hvbkce4fVMVGW/8j5haUeoNMX572VOyK5Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8855606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:27:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8855606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DOUyPorm
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ef23c94113so3492240f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:27:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798478861; x=1799083661; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xZ8svOEuymoyS48hm4YjhrAqhxbD+i3M21kyKUFvH1w=;
-        b=DOUyPormnkKWt9qWXzltfXY6sBgvX6q+AINFaejKROlcVOe7JtzvQjDixTVkWMNuT8
-         D1XPJIT+wqZRsbZN9+67Us9s7/SrL2mAj3zSaXq/HjWn2iSW+3HrDidw1KGtMnBf3Lfv
-         moi783XAy/xLWxbYw1+dbCpK5PCuE/htA4TDWR+K0Po/4e7RuudwOvsrSuvD5IMk80hd
-         BmQDsEN4WQR17kzRFFy2M4drhceC5qTCj1hhfJBFZw887Zzo076wEI8dtuWVpfaGXr5e
-         5N/zS2AQhR3nAjrJRzOuwM/91mUWpRpzU0p1pK0+bJN4fBD7cUKyQNlUolspb0kfHgeb
-         IdWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798478861; x=1799083661;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xZ8svOEuymoyS48hm4YjhrAqhxbD+i3M21kyKUFvH1w=;
-        b=mqEmz2w3e5MlfJstzNtLW/4xGD9Juan+LYckZtS4FYdYLK4ZETyGklz+oxfNbx4pA8
-         J6qhMg6lS5wY29bSy2WqjkKce5H6U3uWw6EEXrHoT2LgBgDaygS6CdQdDqV0WKeMIc96
-         jO4J92aYIG7oOCN5lkIn2LrDegu5S/zGsSChIT/Vl+tMHPU8xw5qhSGX36dG9frO9HGV
-         7gc9fSfiR2o1ClXpnSrNZi8uqjQKVB6yxiqRrKsoi6OAYmp1d3GnQPcsnaXwYkVNpWb/
-         P6K93SXTe3Nw5tFAU2DavaGH12136viPwrIA4YHSdg9iaBR6shYQ8KHxtQ28zOdk48QT
-         S5dQ==
-X-Forwarded-Encrypted: i=1; AL+hErFd5DTuW0XAC2Me0vqm7NqQzheGGMTn26Kvd/b0BKey+nmh8kcgMBIG5RJ0iWDgu9k8bz4Al7P9Fab6K2U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfpdJOgvJl9vYusKmGSgXrOu8r/9q53w99G1ysFtLNSc9FDYAS
-	rNKm6GJTb4nyzGliLA3CYyJY2KNaV7OVI3ti/S0BCUU/rluom87q6I9H
-X-Gm-Gg: AZFdTZdJdPECKbO0+yYSdf13l0whEc9azTIp5nHt4ICxBuDU5otJgZsObMeuY8tYGzY
-	+SUpRQ+OV/qniaHIYM0CA6C0NsMRpePP5UO3Fr0juNDWUPsDlbigEkCgzWf53H4IDancBNfrCp0
-	59dlEltniJPrwng+5L68QD9PK9RAGLCJG5JqWVv8EmLPbhSC0xKm0cUuqQYfuUYcheNxGiU85yI
-	aa23FlVsDSP0wDhvXKSQTe/b2fpNvZLODdYI3EadL79WhyeZPgZoT3AyRnG7Yfc4uavAKWn44vv
-	gpdyE9Q4cUeNSCs/4LOQ6zhQyEl3LbAD4delcmtTYpLYS2cs/3gqt3xwLD2yjaZcT6GF3oFam+v
-	gXi97iXGNJSAYQell+m5O73ZVjv1L/GqOGpQuZkbtr+F0QkBNofyHH8GjdirjHvRgBVgjn2pNdH
-	XoTE0KZSsblHXx6sEGzswQfz1CJK+D/owZhSK7O/JSs3TCFUKPPtxJoLIxbr+0nLcSAPoajRZ06
-	NoS8QdQeRBtqVX3lPRNmy8NyoQzJbTWqxYUbXtJLNUsvHSJPuZqTPhq+DKOIOB7v+s+6bXvnRSs
-	hMMFaGAgh7UrkSatlyDIHxdJYwnbrkfyBJv28r9xNSI0dDeyAKgFUtxaTIJMzze8SxrHauZxcdT
-	f+TrZeNux08O9lWj5vSB0oOjnSQo5kt/T7QXuXtMekBfW7sUDMknDje2ba8Uk7cNE6ipMDnFAxn
-	kMyaMYbqwDjqcePTFPFP9GnyNp
-X-Received: by 2002:a05:6000:4702:b0:4e8:eba7:5058 with SMTP id ffacd0b85a97d-4eff7a218d2mr33838618f8f.9.1798478860669;
-        Mon, 28 Dec 2026 09:27:40 -0800 (PST)
-Received: from machine.tailc46b99.ts.net ([2a0d:3344:57f6::1031])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1392ffdd5sm39496686f8f.51.2026.12.28.09.27.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:27:40 -0800 (PST)
-From: luka177 <lukapanio@gmail.com>
-To: andreas@kemnade.info
-Cc: lee@kernel.org,
-	danielt@kernel.org,
-	jingoohan1@gmail.com,
-	pavel@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	deller@gmx.de,
-	griffin@kroah.com,
-	junjie.cao@linux.dev,
-	mitltlatltl@gmail.com,
-	dri-devel@lists.freedesktop.org,
-	linux-leds@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/6] backlight: aw99706: Add Awinic AW99703 support
-Date: Mon, 28 Dec 2026 18:27:35 +0100
-Message-ID: <20261228172735.55206-1-lukapanio@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207194548.065fdfaf@kemnade.info>
-References: <20261205131601.37d78f97@kemnade.info> <20261207194548.065fdfaf@kemnade.info>
+	by smtp.kernel.org (Postfix) with ESMTPS id 4A5941F000DA;
+	Mon, 28 Dec 2026 17:29:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798478976;
+	bh=o/hvgD/Yu4OUdOLPJ/PUiFTtm+hI9tMKaphmwbLoFJA=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=AKUM4AIffI56Rfr8qIay/82VnsJvMH6Fjt3tZSL0lM9cAIelhAForOGMPDCbX3fwo
+	 MXkEg3ewGfpiNevsls3qWqasHBAAP/N+aMo2hj/IecbST+AeJfGi5PZVo3NXeWYZ/V
+	 LQMzuh2B2AF2XT+lX4CcIhuyuZV9A93ApZsCWfXScKkDUOYFT6L3edx5iIjatxhI6M
+	 JPKhz6kGhMcWWpU1CzMIQUFmVRsWsdAe4iR5YZYKWETLoyYjr5VymqaaHp4P//kdtL
+	 i9/RSXmJ9WyhkYq3GBHEnFBACPkmcq/AW5mJdZT41fEnpXSfX5Qo1BuhgamCF+2mbT
+	 vzmEPtkM/+OPw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C94FC58412;
+	Mon, 28 Dec 2026 17:29:35 +0000 (UTC)
+From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
+Date: Mon, 28 Dec 2026 18:28:38 +0100
+Subject: [PATCH v7 01/11] dt-bindings: soc: amlogic: meson-gx-hhi-sysctrl:
+ Fix compatible matching in conditionals
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,27 +83,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-meson-drm-create-hdmitx-phy-v7-1-69cab331c28c@aliel.fr>
+References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
+In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-phy@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ Ronald Claveau <linux-kernel-dev@aliel.fr>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3578;
+ i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
+ bh=zB7yeRWuO0tchvsy8bkqE1Sj20Tb20F0pOuCZUIdO/E=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bRnLK2nh3tuTlVh7NF/k261/L3/b9AjedRfHsUe53e5
+ Vx5eDaio5SFQYyLQVZMkaV/ruWJd5ePnvm6Rz0FZg4rE8gQBi5OAZgIizIjw73/v5MieMtL29yL
+ 5M7tOf7q7t3ln+58VGjevyl3S/phEVlGhuPfKwTjC3+zzc8TjU8ymlPsI/8hUHA3b8UOvqz7+fp
+ 23AA=
+X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
+ fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
+X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
+ auth_id=744
+X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Reply-To: linux-kernel-dev@aliel.fr
+Content-Transfer-Encoding: 7bit
 
-On Mon, 7 Dec 2026 19:45:48 +0100, Andreas Kemnade wrote:
-> So the initial state problem is already part of the existing driver.
-> I have sent a fix.
-> PM extensions can wait for later.
->
-> So this all is a
-> Tested-by: Andreas Kemnade <andreas@kemnade.info>
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-Thanks a lot for testing on the Kobo, and for the fix.
+The conditional schemas select on "compatible" with a bare enum. On a
+list such as:
 
-Your fix is based on top of this series, so unless you or Lee prefer
-otherwise I will carry it in v3, with your
-authorship ofc. Then I can also read back the enable state at probe
-in the same place, which sashiko pointed out is needed once HWEN is no
-longer toggled low during probe.
+  compatible = "amlogic,meson-gx-hhi-sysctrl", "syscon", "simple-mfd";
 
-Agreed on turning HWEN and the supply off while the backlight is off;
-I will leave that for a follow-up once this is in.
+an enum applied to the whole array only matches single-entry lists, so
+the if: blocks never match as intended and the per-variant constraints
+are not applied reliably.
+
+Wrap the enums in "contains" so that the conditions match on any entry
+of the compatible list.
+
+Doing so exposes the "phy" child node of "amlogic,meson-gx-hhi-sysctrl":
+it was forbidden (phy: false), but some DT legitimately describe an
+"amlogic,g12a-mipi-dphy-analog" PHY node under this system controller,
+which resulted in dtbs_check warnings such as:
+
+  system-controller@0 (amlogic,meson-gx-hhi-sysctrl): False schema does
+  not allow {'compatible': ['amlogic,g12a-mipi-dphy-analog'],
+  '#phy-cells': 0, ...}
+
+Allow the phy child node for amlogic,meson-gx-hhi-sysctrl by referencing
+the amlogic,g12a-mipi-dphy-analog binding instead of rejecting it.
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Fixes: 4d023beb3998 ("dt-bindings: soc: amlogic: document System Control registers")
+Fixes: 960a4140ade8 ("dt-bindings: soc: amlogic,meson-gx-hhi-sysctrl: Document the System Control registers found on early Meson SoC")
+Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+---
+ .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  | 32 +++++++++++++---------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+index f3a85c67ce8a..285edac4c082 100644
+--- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
++++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+@@ -40,8 +40,9 @@ allOf:
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - amlogic,meson-hhi-sysctrl
++          contains:
++            enum:
++              - amlogic,meson-hhi-sysctrl
+     then:
+       properties:
+         clock-controller:
+@@ -53,9 +54,10 @@ allOf:
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - amlogic,meson-gx-hhi-sysctrl
+-            - amlogic,meson-axg-hhi-sysctrl
++          contains:
++            enum:
++              - amlogic,meson-gx-hhi-sysctrl
++              - amlogic,meson-axg-hhi-sysctrl
+     then:
+       properties:
+         clock-controller:
+@@ -67,9 +69,10 @@ allOf:
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - amlogic,meson-gx-ao-sysctrl
+-            - amlogic,meson-axg-ao-sysctrl
++          contains:
++            enum:
++              - amlogic,meson-gx-ao-sysctrl
++              - amlogic,meson-axg-ao-sysctrl
+     then:
+       properties:
+         clock-controller:
+@@ -81,17 +84,20 @@ allOf:
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - amlogic,meson-gx-hhi-sysctrl
++          contains:
++            enum:
++              - amlogic,meson-gx-hhi-sysctrl
+     then:
+       properties:
+-        phy: false
++        phy:
++          $ref: /schemas/phy/amlogic,g12a-mipi-dphy-analog.yaml
+ 
+   - if:
+       properties:
+         compatible:
+-          enum:
+-            - amlogic,meson-axg-hhi-sysctrl
++          contains:
++            enum:
++              - amlogic,meson-axg-hhi-sysctrl
+     then:
+       properties:
+         phy:
+
+-- 
+2.56.1
 
 
-Thanks,
-Luka
