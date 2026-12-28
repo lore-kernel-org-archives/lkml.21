@@ -1,61 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500719;
-	b=hy3UstlVIHyrRQnsI+23n1Fats/IFNEcK+p/ktItoDJ/KDT4X/g0EauQGPzPJlUIja0m
-	 aytRVKqRwNNKesCUFMcXkTVk47rvXBEV0r8oPmG7no6jqslHg8RJ0VojZQuZUvZ457CzQ
-	 YsTpck2VPOkUnCfR1fX66/MMAfs2+0C2JqIYV0tTEMCDpsz0M1livNnWiib+CE6EIslHc
-	 iP05sNO42Vy8cbszACYepFouOTFQ4WeW2rP/KjDePca/7N/PzZZBfoNmZ2EWZwKc9lBLD
-	 QtwUZhDlWHhLjIdOsDsR5k18kEf3pQ3La4GPkEzYHU8WXIAmuIWp/LvGzc3ZOtp7Aiw==
+	t=1798500873;
+	b=N9Yek40MyeCSDYhd7lSwh1+fhpouGwIqz6xGHUVzJlZvjrGZqws8B4+FyCcx9Aj4Ww2y
+	 PYtUK+pu9nN+RRzfS+DTclUukF5ASi8zTXEGYv1N300AjJlEZgvuK2uScVgR0f4vGVzlO
+	 nq3wpTgeE/1GjnzB1vXpteiosrW0POJqtuGIBJrnTm2aG8KIfcG8jqooydIEOcwLVswdT
+	 nIuAnx9L4wJvk/GJRva0Jg7+Zx80GCNdvgFDxQxR/hVw1QUyJkmsytXAdlV8GEpHNLopQ
+	 2hqKtZo7JuuOY5j5tWJLYLmO93v0/GZCVmERoeIUViBds4uC6J9PNQrsz0yl+k+QYRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500719;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CxNRfKUgosYfbqV+Zhj9vskTDYh0T34H0vIQh/h+tds=;
-	b=iWyQtyGRWFwGtKdSYekVdv+Ap/PfAUzn6K8D6G+534fP4hlzyR8IiF4Fl+KPdKYXYFys
-	 ui8jYLcabguUaLJko48BviCu/gM2vemoDLNxkKOIUPJO1OYaVpJzHDquWb/9+BNawrSKr
-	 cb22wy7YnL30Ieu3rfudCeVSpj8w/YWK3YmZNqdoc7o1t21xlRLSWvLwOTltwXdWy8dU5
-	 ISe02c7pYJ7w8rR+cKlZ7H5UaTOkfcZRip4NP+iQBjGv5AOBZ3oSR3LiIWxhMWDTo/pAg
-	 /lZoI428QpCOP13632bmYkKxeyO5LVdwSxyx+qsSw7x3BAzn4MkWmqU98Ih5Xq7DlPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500873;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=w1WflQL+DRhWuQYM37KgtfK+WTr1ENB+qObBdZb1keM=;
+	b=o98JmGE43ZxLrU0geXpuKqtETFXt+j3JJpWYjQNg0PtwidHltnRfNbBJMjVVkQaon36M
+	 nXJz9IC4ai4p9xtH3gNFr78SNiHiYQjjC8zSMDGbdMTlhUrQ5fMLJvw4+jCt3SpYhJ8aM
+	 wmDVTgD3bE5jozXE7a1wHGle6LcWcR3OXl3tjfql1uyVrUb6PGNxRyQC6nHYfrRvBOnIj
+	 DpmKV0xIKOIJsvwaibFzOpDU2ZtXXgOzDzqNZEQANU9j6WizwglewZi2yOWUbHCMv4epO
+	 bmUz9wRVNpmeIYYLBbEWC01uDDhLaf5Yw+JqVLyIuP1p50UE7js/m/ri1eBc5qs/eQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPrMCFNh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=AKTfXj06;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576CB606A31F;
-	Mon, 28 Dec 2026 23:31:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E05606A31F;
+	Mon, 28 Dec 2026 23:34:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPrMCFNh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F04C1F000DB;
-	Mon, 28 Dec 2026 23:31:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798500718;
-	bh=CxNRfKUgosYfbqV+Zhj9vskTDYh0T34H0vIQh/h+tds=;
-	h=From:To:Cc:Subject:Date;
-	b=WPrMCFNhr575zmMKhUzwC+bCKI89WmWSGluc08IB1kfzuYKMxgReqNhdgqIGTIndZ
-	 VhcUDhY0AvcZ9e6m4jEJME9YakmWtdBV5QkXGcRZZHaty9X2qrRmVutfSQ6s+o+DzN
-	 /hUKR9i/MDx8wnd3KfryHEH3mUf02UoQLwAf+AqPhZS2lSROHgAaSx/ZhQqo+1FVSK
-	 Ieu0gfR6FcugXQ75AcBf+N1WN/7+YUhfMdeinmRQBMyAyYItw/DQaS8zxn84Wi3p6V
-	 TRvyOMzTP8AFSMeN7NVWlYKdNQ+LevTt3HpRhCrrr8qKALBskYVsJPWTlTamw8tKp8
-	 K4NdTrWYP2qIA==
-From: Roman Gushchin <roman@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Roman Gushchin <roman@kernel.org>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH] mm/memcontrol: cap mem_cgroup_get_max() and fix v1 underflow
-Date: Mon, 28 Dec 2026 23:31:49 +0000
-Message-ID: <20261228233155.4193992-1-roman@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=AKTfXj06
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=w1WflQL+DRhWuQYM37KgtfK+WTr1ENB+qObBdZb1keM=;
+	t=1798500873; x=1799710473; b=AKTfXj06Kw1oWEKgsTGtwHucv3KTHKTMlLDdYwRLb7MQV1e
+	KKZlUX7cQBEh9Yho7on7cmz1vb3p3wh5kFYztuMoVjLTH6w6SLlHEy4KnOcROb1f7bXAouP3+ytv6
+	8Bw/XlRE+clK8k3bS1tFstH/82433Auixn7nWtZPn2kZ5zCzthDyZWHsB1r91uwD8thNAyxHdyITc
+	9Mu0EO24u/RxLHXBI05Q3Zx1zRBd1CodRMktfsN8ts+Q6B/27tGiPohKI4ZjVA6d0Uvytdw5wziSo
+	hLm3Z7XyMVZ0g1TE+jJDpvqvYn1xv5RibTUSha5yf7zSRPOsa2ijODPWDpHrJL9Q==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xiKEX-0000000G3Hc-3nMM;
+	Tue, 29 Dec 2026 00:34:30 +0100
+Message-ID: <4dbcbc764f41b0bbe2b53a0ff05bdc674d951636.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next v5 17/19] wifi: mac80211: add mac80211
+ support to handle NL80211_CMD_SET_ST_CTX
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 29 Dec 2026 00:34:28 +0100
+In-Reply-To: <20261202-smd-v5-17-1b020be65c7c@oss.qualcomm.com>
+References: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
+	 <20261202-smd-v5-17-1b020be65c7c@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,57 +69,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-malware-bazaar: not-scanned
 
-A concurrent memory_max_write() setting memory.max to "max" without
-oom_lock lets mem_cgroup_get_max() return PAGE_COUNTER_MAX plus swap.
-On 32-bit, PAGE_COUNTER_MAX is LONG_MAX, so totalpages exceeds
-LONG_MAX and oom_badness() can overflow signed long or wrap negative.
-On cgroup v1, READ_ONCE(memcg->memsw.max) - max can also underflow if
-memory.max and memsw.max are concurrently lowered.
+On Wed, 2026-12-02 at 15:58 +0530, Pooventhiran G wrote:
+>=20
+> +static int ieee80211_set_st_ctx(struct wiphy *wiphy, struct wireless_dev=
+ *wdev,
+> +				const u8 *addr,
+> +				struct cfg80211_smd_transition_info *st_info)
+> +{
+> +	struct ieee80211_local *local =3D wiphy_priv(wiphy);
+> +	struct ieee80211_sub_if_data *sdata;
+> +	struct sta_info *sta;
+> +
+> +	lockdep_assert_wiphy(wiphy);
+> +
+> +	sdata =3D IEEE80211_WDEV_TO_SUB_IF(wdev);
+> +
+> +	if (sdata->vif.type !=3D NL80211_IFTYPE_AP &&
+> +	    sdata->vif.type !=3D NL80211_IFTYPE_AP_VLAN)
+> +		return -EOPNOTSUPP;
+> +
+> +	sta =3D sta_info_get_bss(sdata, addr);
+> +	if (!sta)
+> +		return -ENOENT;
+> +	if (!sta->sta.smd_sta ||
+> +	    sta->st_state !=3D IEEE80211_STA_ST_PREPARED)
+> +		return -EINVAL;
+> +
+> +	if (!wiphy_dereference(wiphy, sta->ptk[sta->ptk_idx]))
+> +		return -EINVAL;
 
-Clamp memory.max to totalram_pages() upfront and use
-min(memsw.max, max + total_swap_pages) for memsw accounting, matching
-constrained_alloc() without counting unusable host swap.
+I'm not really sure I understand this check - on the one hand, you have
+these validity flags for "do I have PNs" but then on the other you're
+requiring a key anyway? I mean, clearly you _have_ to have a key for
+(standard) ST, but why does this check apply? How could the station even
+get to the right state without a key? And if we're not using this check
+for anything, why have it? The driver's probably need to access
+something else anyway, they don't even have that specific key pointer
+available to them?
 
-Fixes: 8d387a5f172f ("mm/memcg: simplify mem_cgroup_get_max()")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-290723@kernel.org
-Signed-off-by: Roman Gushchin <roman@kernel.org>
----
- mm/memcontrol.c | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+If you had some other code - see my other email - that actually
+populated some info like the PN from this then it'd make more sense, but
+then probably introduce the check with the other code?
 
-diff --git a/mm/memcontrol.c b/mm/memcontrol.c
-index d2f747b0c561..def1a3e93376 100644
---- a/mm/memcontrol.c
-+++ b/mm/memcontrol.c
-@@ -1930,17 +1930,13 @@ void mem_cgroup_print_oom_meminfo(struct mem_cgroup *memcg)
-  */
- unsigned long mem_cgroup_get_max(const struct mem_cgroup *memcg)
- {
--	unsigned long max = READ_ONCE(memcg->memory.max);
-+	unsigned long max = min(READ_ONCE(memcg->memory.max), totalram_pages());
- 
--	if (do_memsw_account()) {
--		if (mem_cgroup_swappiness(memcg)) {
--			/* Calculate swap excess capacity from memsw limit */
--			unsigned long swap = READ_ONCE(memcg->memsw.max) - max;
--
--			max += min(swap, (unsigned long)total_swap_pages);
--		}
--	} else {
--		if (mem_cgroup_swappiness(memcg))
-+	if (mem_cgroup_swappiness(memcg)) {
-+		if (do_memsw_account())
-+			max = min(READ_ONCE(memcg->memsw.max),
-+				  max + (unsigned long)total_swap_pages);
-+		else
- 			max += min(READ_ONCE(memcg->swap.max),
- 				   (unsigned long)total_swap_pages);
- 	}
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+johannes
