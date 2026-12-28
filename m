@@ -1,62 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469435;
-	b=JXiKoi4BLT7r+pAZzH2Iq+pBZC1W0zxWGoKHLaCzLS6M7YhEpRZOl4uZkET0+sYg2JlO
-	 +/XuP9Qdj8ALSFRO27yuxFZVxE0FnXkTziFXuEyzO3qnzAU1eA/+oUB6mLJophExV8XN4
-	 1VmS9pEGG9ubxwCPyDsFZmri4ZCIbhygHQvRLBdQIGDVWcYfcl21T8VoNbVRvbUTJSH3J
-	 qDd4Im6QWzB05jqlrpfAf0LVWaKKN7uF5LEdRYGh+rWU86cmuF9rs4nqNKqTorLrmyDCE
-	 JCpEIcNL6ba9RoDNmouQxKkl/6VEWdZeBxResGe2EUVE6e9j6hK5qHd3OWT6zVOu81g==
+	t=1798469474;
+	b=xVW31LdQbkezuSooPts8YtFViWWehw10R43CoCCbDVqccw0x8SHGv3Eu9LbIQaaQTy02
+	 8u7jBo5a6wkZJITVZnxdbPq08bjThGuiGA0c0mlliwoYuJiboV6JMv69BIoZdMCPACp+5
+	 VX9Twsr2dwi7oAMBfsQbQr7lB57ooiJxEfhhL+S3ntK05Tlybidol7sR2tNpQWjmGNCbP
+	 cIkrCZfnkZgfpsTGODkOZqOtWAdGYxfN93ukWiKwBpWQU2B5S/yJS6U7XAcyA/o04OfNi
+	 P7xHR+EylRN9t7ZymfwlgakLTRLh8XZ05YTZxdi1cmfA2MMLeRxpvAGuEYgcoXsOiiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469435;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=8rm6yJ9cYeSZnCldowaDMRw7W2B7ovrpQI2DKEJfwto=;
-	b=FTijwXy8Z84KHUXJEnAj3KY1GkPNvbNgJVmdECMx7d7RYEqpTRTwoFrdFKJjMIYlPERT
-	 ij/DzN1x2yshxJr5M/lcCXSAzOyWBS47EFZN7H0XmLtmLkC6UZBgt3+ungHGtkv1rKDXg
-	 8t7mC8mVH1VO/oJNJeHPvMhFmPmZ0ttfnOw+f8rxVsmmhsFLbNV3o+3BBjFfeIfVnXWdx
-	 UE7qj0eNQkE38KqbTjuBNVxcr1BLvuzOYFqfRa3YGCeCUlGp6Iii2En+uu82V5LqlUvap
-	 SwzQHWe4zXZlTQMPm4vu+zijgvgGoGCYT0NHNVPiXI1tl71ZixJ1W+3n/hdoW7U5iZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469474;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FDHW3gcBwWByTTVrfyCgIWWPxH3c+c+CI4EFac4jUeI=;
+	b=dcbh1U+/c6g+eq228IJIAookYRc7muGHD8/KBpZu12kEMCuIihILKZkA2zux/V90H8pX
+	 i+SaYgPE4gjeYXe5gsYJnFPONOz1hg02EmYEA3uBnptNiEgFQK7l/Ur/MsD9zV8VIZVew
+	 VKHRgJcyLOTNgJ+Al3CtHnoVqGmE241iORoTULci4epEw+8VvtIGZR9dBG2R4IWOfF9lx
+	 I/j39kfxdTeWvmR2X7rycISrE3JUymD40vZL8HHI0FhmwRN90U0EqojgtoVeX82T4rKxY
+	 fr88NRGex30OkkW+4pr7SyWu1/B4qsNZ2Z5/6IQ1M7ccqGlZR3dd2IYXig3GODrxtYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hF/jzug2";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQq0Ds8g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CE7606A31F;
-	Mon, 28 Dec 2026 14:50:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B51606A31F;
+	Mon, 28 Dec 2026 14:51:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hF/jzug2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CE981F000D9;
-	Mon, 28 Dec 2026 14:50:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EQq0Ds8g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8221F000D9;
+	Mon, 28 Dec 2026 14:51:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469434;
-	bh=8rm6yJ9cYeSZnCldowaDMRw7W2B7ovrpQI2DKEJfwto=;
+	s=k20260515; t=1798469474;
+	bh=FDHW3gcBwWByTTVrfyCgIWWPxH3c+c+CI4EFac4jUeI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hF/jzug2iZbMF+UUZrC25N/9a63Xx6HNG8gXmxCIRMYlacoZTFIN2UvQJLqlxi9Pw
-	 8n5jtoMojMX6wr+pUPmp02H2pL/tu4jWIEmzmmFx8IKAKyWWVISD3CIscgH7D9AjCT
-	 sVKsTklaZ+Ng2GgAqWuuBGIbA4lyfWm+sC/wKUYMyl4slqUrmLTEhFQiSJ/0hYi3XF
-	 tlsEZ8JVqrHvxa1a51p3etCYRoO0LUur4v5amrlozCwLTi830+7T3MymPhI4jLbipt
-	 YCYXf+MTF5LSkTkKw44Jvi1k4a9EtPRtULz5Wri3aF912aWblumnpD2qfjWwrMCwG4
-	 7fAgirHBMyo0Q==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 30204427A8E0; Mon, 28 Dec 2026 14:50:28 +0000 (GMT)
-Date: Mon, 28 Dec 2026 14:50:28 +0000
-From: Mark Brown <broonie@kernel.org>
-To: River Zhou <riverzhou2000@163.com>
-Cc: vkoul@kernel.org, yung-chuan.liao@linux.intel.com,
-	pierre-louis.bossart@linux.dev, srini@kernel.org,
-	david.rhodes@cirrus.com, rf@opensource.cirrus.com,
-	lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, i@seaslug.moe,
-	j@metarealtyinc.ca, gregkh@linuxfoundation.org, arpith99@gmail.com,
-	hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
-	linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 0/17] ASoC: qcom and codec fixes for SM8250/Y700
-Message-ID: <61ec3b3d-5c74-4920-b5f9-986c9b6ab77f@sirena.org.uk>
-References: <03-audio-cover-20261228@163.com>
+	b=EQq0Ds8gn/bwmC6KsO7GzkvCGjZ9x5+C2hHG46OZq0lEGJ7rKw0H/QXkVgxl2FWWn
+	 TVsxuj4ilI/3VU48h+MgN7N0g/loD8TFg+foMfNEZ8aOrRiZuqlWtCd+4xbZX6iVSB
+	 wAEAqcX51qH+IiKWVslxUqKnh69Fmb9KdVNwEGD3eDCIA3LmFyrIbusobFZSwqc69+
+	 YF3EefvNBlmpem/beMHKOz6m7b7jkinJOOj0EsYmlMl1IDVrimaAGHPt39hV/9qmhr
+	 CspGUOVl9oBJsMPrbB2EbhvhI1aMqy3YxaqiOS9mULUmr1aV/o8n2b0sckdY5MehkX
+	 Ffw/PDm2Aqklg==
+Date: Mon, 28 Dec 2026 08:51:12 -0600
+From: Rob Herring <robh@kernel.org>
+To: Biju Das <biju.das.au@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-gpio@vger.kernel.org, Biju Das <biju.das.jz@bp.renesas.com>
+Subject: Re: [PATCH 1/6] dt-bindings: memory: renesas,rzg3e-xspi: Document
+ RZ/G3L support
+Message-ID: <20261228145112.GA4148257-robh@kernel.org>
+References: <20261222-xspi_rzg3l-v1-0-0dce0df2eb7d@bp.renesas.com>
+ <20261222-xspi_rzg3l-v1-1-0dce0df2eb7d@bp.renesas.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,34 +68,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="A6agx2hINB3C9F8x"
-Content-Disposition: inline
-In-Reply-To: <03-audio-cover-20261228@163.com>
-X-Cookie: Phasers locked on target, Captain.
-
-
---A6agx2hINB3C9F8x
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261222-xspi_rzg3l-v1-1-0dce0df2eb7d@bp.renesas.com>
 
-On Mon, Dec 28, 2026 at 02:29:38PM +0800, River Zhou wrote:
-> This series contains ASoC: qcom and codec fixes for SM8250/Y700 for the Lenovo Legion Y700 Gen1
-> (TB-9707F, SM8250-AC).  It is a focused subset of the Y700 out-of-tree
-> work rebased onto Linux 7.3.11; each patch is intended to be reviewed
-> independently by the subsystem maintainers.
+On Tue, Dec 22, 2026 at 11:28:51AM +0000, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+> 
+> Document the xSPI controller found on the Renesas RZ/G3L SoC. It is
+> identical to the one on the RZ/G3E SoC, except that its interrupts are
+> level-triggered rather than pulse (edge) signals. The trigger type is
+> described by the interrupt specifier, so keep the existing
+> interrupt-names and use RZ/G3E as the fallback compatible.
+> 
+> Drop "pulse" from the interrupt descriptions, as it does not apply to
+> all supported SoCs.
+> 
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+> ---
+>  .../memory-controllers/renesas,rzg3e-xspi.yaml     | 87 +++++++++++++---------
+>  1 file changed, 53 insertions(+), 34 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml b/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml
+> index cdeca4c795f3..eaf5ee9a0fda 100644
+> --- a/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml
+> +++ b/Documentation/devicetree/bindings/memory-controllers/renesas,rzg3e-xspi.yaml
+> @@ -18,9 +18,6 @@ description: |
+>    subnode:
+>    -  "jedec,spi-nor";
+>  
+> -allOf:
+> -  - $ref: /schemas/spi/spi-controller.yaml#
+> -
+>  properties:
+>    compatible:
+>      oneOf:
+> @@ -28,6 +25,7 @@ properties:
+>  
+>        - items:
+>            - enum:
+> +              - renesas,r9a08g046-xspi  # RZ/G3L
+>                - renesas,r9a09g056-xspi  # RZ/V2N
+>                - renesas,r9a09g057-xspi  # RZ/V2H(P)
+>                - renesas,r9a09g077-xspi  # RZ/T2H
+> @@ -46,13 +44,13 @@ properties:
+>  
+>    interrupts:
+>      items:
+> -      - description: Interrupt pulse signal by factors excluding errors
+> -      - description: Interrupt pulse signal by error factors
+> +      - description: Interrupt signal by factors excluding errors
+> +      - description: Interrupt signal by error factors
+>  
+>    interrupt-names:
+>      items:
+> -      - const: pulse
+> -      - const: err_pulse
+> +      - enum: [pulse, level]
+> +      - enum: [err_pulse, err_level]
 
-This doesn't apply against current code, please check and resend.
+Let's not extend this bad pattern of encoding the trigger type in 
+interrupt names.
 
---A6agx2hINB3C9F8x
-Content-Type: application/pgp-signature; name="signature.asc"
+Rob
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazJ3MwAKCRAv73Ows9A4
-iWe0AQCFeEBQrVtN0TykIIxnpJQiSY9Ighsmd5tcqXABFHyeWgEAtHRV+6Z+XFch
-0MxU+i3Ieo97F6gI5E0o0ZwJLsYNhgA=
-=jV53
------END PGP SIGNATURE-----
-
---A6agx2hINB3C9F8x--
