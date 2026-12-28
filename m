@@ -1,102 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498617;
-	b=MlD+QjIggUwZ5cboON863HlU3ajm3vvPhIgufCubcdoMoBE/a2n20ANOSFnedZxt0pNu
-	 SAj/lIUVocGuQeIPWdAXe/DF15DK76GfrMJAnyZqFh8Q7Rr6APjTXRbA2d/XxIF2b1aor
-	 JVpSJOqQua3PdCsVXKSQFjG2SrVfYy9izcxxS3IxTcSBvySUiOdIi+/0yTHtG8JXaq0Hd
-	 eyfiYBt4bJSa1C1R/kIqkcVUR2sS9uBPEO4plAhX5M/5+xk6i5ApG4ITrqoln1NkKchOH
-	 mkc/F9N6jpTyo2BEJB90dFJaOVsOUEM/h5uWZTjv6Z/oKyc48xslbZt2pLc8DfDLoog==
+	t=1798498732;
+	b=O+5uyyyo5sYsSIy33Zd7DeK5zJX204Q9dYkQTytx5r/KH8aYGBbKFJ1lF8R/K3orODT0
+	 X43unYk9hW/pZ0sp2ajn1bphko1+wI3GLAY9RL5At4IyYJIHj3kGrlN8sj9xGKyujXHVg
+	 waRItCw4tRAPcpGefsQ8pd9zPp1dSxpU8Jr8aa5jOtNg9HkUeQGxkDPEEPLuVH2aNuGc6
+	 jKKDiv9VkxPxjYxlcDBl4McGdL/yBK4fTIbD/oPrzKgIL22kzEdf9nwMdqCRAkzrHBbMf
+	 STLr/XKB4Cbn6P5h0qt5Gt3f4vLhUt6Z5WThroam/bSp2PNnUOWbapocaXs8rWpLEzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498617;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Date:Message-Id:From:To:Cc:Subject:In-Reply-To:
-	 References:Content-Transfer-Encoding:MIME-Version;
-	bh=rZ3qsDhxsB19rKF59RttisFJqZ4RVTflG0OSa2LRxCA=;
-	b=3MOcb7mz7YO+pb29GJXo6SgdUGuxr5Gylja2hyr9VXOZskoL9J9WjQmjeXnpwbFHk3zJ
-	 a56EcY8CoVylh0Ge5m/ROlEKfVHYzVVboQ4pH8+Q+hN4sZ1bo8htnb2dYr3Fg1oINXgP1
-	 0jb+L2zOMCQxbHkSBx3qbku0r760E52wELdDYBy1Y/CKroW1tb0GKEHve0DOca+ReqROX
-	 RIWzIJMG3jUBgHLlxd9YL61P9wmMM07Vr2b/B3932mbYZZyVhr7AliSEamxTdqIPJl4/o
-	 OxrX15vdwgxtpEfCw6aw+s9Q5iFLqGXtS9DyeZmcKf7hnwJiJTAhw+xqFb8/SJrwGjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498732;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=qqSp4Nip6+8A+0Ht0y0cHK4BQTA4p13sPDoOu6GoedY=;
+	b=QcJvlYjlw66/2ES4J4DyCwIwWkDTTV62yfbvYJrTsPU2y3ysATmFscMHnXUPvRswD1NC
+	 vShW9iAMuLmP0yTnL3+0D4n7XGyDeL5j1Mdu7pK0qB5wD8p2Bxgz+QiHFlRceHlleA54K
+	 9fEEJT3ST3mRvh5SZsqLP86JbdlxhAdGU4mltuUUnPoKBigFukcMoBrjhnpu24TovlT7/
+	 tXXrSTe5dJfli7hGKRArle8FPHtL/u34Z5q2PcnDS5Yt+5Hm7AptOFGN4z+bDG6rIIyj3
+	 VJRO2DyCWg1XR62PuZ9g+GQIgN0hoTaYS1/e2T2QLZv/b9baZYAMqBg9aJrVv9zkeJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYmPvZ1n;
-	arc=none smtp.remote-ip=209.85.221.169
-Received: from mail-vk1-f169.google.com (mail-vk1-f169.google.com [209.85.221.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=NpalTmKs;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE73E606A686
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:56:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE73E606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D08E606A335;
+	Mon, 28 Dec 2026 22:58:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYmPvZ1n
-Received: by mail-vk1-f169.google.com with SMTP id 71dfb90a1353d-5f037541aefso1686908e0c.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:56:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798498616; x=1799103416; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rZ3qsDhxsB19rKF59RttisFJqZ4RVTflG0OSa2LRxCA=;
-        b=XYmPvZ1nU/q600R+ESgz35baM5dvXYjaSNTVdapC41wL9r0c/pMYscUhnXDZUE5X77
-         Y9zmguvv3hREy9pkGBePZlzi/WPaFUxemVWiH1VZU9uUAkNsEjER0QOBxnmHGvYbRAqZ
-         0cI0E4Je/hbh+FgsPFxcs5UmrSX7fpMFlhHf12r1qQ6gQRd+vd2aiudjFPC3AlgcR65c
-         zZgg67ERZuPPhL3qpdkKGU5x1qrCzmqsq9o1XmtWPXEj+R2C5NQru8hTAhJV1EngGf5T
-         zxA/nYRi0wbdz37qveGs//1kq54Wug6ZIQ11X/j3iL09KwRKP9CXjd0hQR+U57wjHHJ0
-         desQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798498616; x=1799103416;
-        h=mime-version:content-transfer-encoding:references:in-reply-to
-         :subject:cc:to:from:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rZ3qsDhxsB19rKF59RttisFJqZ4RVTflG0OSa2LRxCA=;
-        b=b1uokN4HM1auEH9cboAkR0ZV5tHhJTCRP33QKvobUNcXs+UB+1vs/tUydUG7PkH/BF
-         CiPAoqcfHfLEk1DRtKHlFGiButiUlaptHbmaUyAz1etd/nlfpO8AxfFfIEGeCKg6dsjW
-         an2FrhTD04UJma7X1QzMrJVz5eowkqvl4/rp/+fZsK3IYwRW60Y+WHf8QufJDTxYjB7D
-         AUtYS/CQ5qedWX/PrXTxodJXsJdFCYy1BKrAJy9hVIJEM95uCHGPZX5v4L+BK8IWlY48
-         YAG4iVIVJe2seX/nI9fxsjGvRtQ8EUIcsEglatqJ2oB2i0C61odw4wneYtfQjt647+U/
-         nJWQ==
-X-Forwarded-Encrypted: i=1; AL+hErECOiwgo7IXPqak/YaLAmidbfxyJzqmvmN+2ba6FchVUUw7+yTZ3zqjtTm838go+MvD/Bcfg+iwKX32L/4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9RkZck7VyzQXp9EM0BTvvKY83nLAJx6N5qDmXXQqFUq+memvJ
-	ZNY7lxUicE48b8uid5et4PmI9r3ybXO7YWvBPwBnU0K8vPEPC7WmF0br
-X-Gm-Gg: AZFdTZc8Q0aR/YHv1TzoGBddF00/o9ZKWc42B3l2BIg88S9H1ORRpT8i+fSToomup4o
-	BozfyuzQWXlsRR9jZH7FWXkrDdoh5sNIBU57+gPNei8tbzbyyUDsZcPVjjnG+keuYW1t3nBLAKp
-	xhGTx4g6TSqxktEx3fHjKUHwr1RF/KWOZ+o/5ln1goDVDCAALwxHpPsT8GfmVv+5gBJjYxZvUgU
-	2n5fyv53o5Xfi+VTimM9Sjpu0DivOOmYNYKl11rM1KM6onPFwjn1bZT7gMyhxRm9dAYI2SAx34Q
-	ggOMCPeSHoZiqeuZ939HysktOxN8oAEDyjSM8DnveBkCnC8aNArgvzhEmJHb1t+UKuyHiMJbY7U
-	QtAtFhQI3te3IBvDnqcx5Gs3gdy7aFpdCeaQFCT40WrqCBreKPL7ODor5d38f6LPaB3FUFAFZCD
-	nB6lpX1Yb9oADR4FZ+bJeNyVhZqDkiZO+Co/lqX94/SbJ4O81onw0Dep1isu9r8gFRao2D7z9MW
-	VMn7SoD1CVy8w4vkUMaorGzg78vbGU3JRq5zE8fnB00tHXXhI6wM1/OjX0Ppt2ADse6l1lh8qv9
-	JlhyDkupMG8cRu7JYQYA+UAR0bAqtRYhTlfmbXy5y2iu+l1jwhwONejsUk6pY/1bXmR5EHCd1EY
-	EUzgoG8Szuf6db03EurCQ/VzUrj72rMdKKOp3IR5sr1xttHzrE5ewHkcW1w4jx7PHFmXk5cPGIw
-	==
-X-Received: by 2002:a05:6122:e225:b0:5f0:42e1:d0b3 with SMTP id 71dfb90a1353d-5f1f4b88ad3mr5645189e0c.11.1798498615695;
-        Mon, 28 Dec 2026 14:56:55 -0800 (PST)
-Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f20cbb2595sm3457408e0c.3.2026.12.28.14.56.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 14:56:54 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 28 Dec 2026 14:56:50 -0800
-Message-Id: <DNWQJRNPT0CT.2QEBDYQEBAQBV@gmail.com>
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "Henry Qiu" <linux@cbcicada.com>, <linux-integrity@vger.kernel.org>
-Cc: "Mimi Zohar" <zohar@linux.ibm.com>, "Roberto Sassu"
- <roberto.sassu@huawei.com>, "Dmitry Kasatkin" <dmitry.kasatkin@gmail.com>,
- "Eric Snowberg" <eric.snowberg@oracle.com>, "Paul Moore"
- <paul@paul-moore.com>, "James Morris" <jmorris@namei.org>, "Serge E.
- Hallyn" <serge@hallyn.com>, <linux-kernel@vger.kernel.org>,
- <linux-security-module@vger.kernel.org>, <bpf@vger.kernel.org>
-Subject: Re: [RFC PATCH] ima: measure BPF program load attempts as critical
- data
-In-Reply-To: <20261228084816.60894-1-linux@cbcicada.com>
-References: <20261228084816.60894-1-linux@cbcicada.com>
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=NpalTmKs
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=qqSp4Nip6+8A+0Ht0y0cHK4BQTA4p13sPDoOu6GoedY=;
+	t=1798498732; x=1799708332; b=NpalTmKsjRKVYBWIfbzmzV1Om14fK4B62GrnpM71oam0AK2
+	njsZcw/I7QTmQ+hF7Z5nC3lyHklzMRkpe5sklOr+h59oXj2XaidLhk0xkCQQZbzKGSX09n8riqe8Y
+	Y4PjBHPh4vPWSLjWPDwddzeKBH6DXsyUlwMJt6qBg3w6cMMmBIPi5d0sNDSJJQn0dshhNZyoR7nty
+	LGwg/Gm7GK0/gifwBvo0CDURKlPT9CtP4/0pUbhw+LWsjk967gwEobFWD+oZz+DbPJcSibKG30frS
+	f8sdCLnXmEFzWDF4VWLfuhDmKugVAAB1pZL4cIGbbGsJG41rjQQLjxTfFwj9tFOg==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xiJg0-0000000FnVN-2KQY;
+	Mon, 28 Dec 2026 23:58:48 +0100
+Message-ID: <9966d06bbe12c53f8b0a25d26db9649989db37a5.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next v5 16/19] wifi: mac80211: handle UHR Link
+ Reconfiguration frame
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 23:58:47 +0100
+In-Reply-To: <20261202-smd-v5-16-1b020be65c7c@oss.qualcomm.com> (sfid-20261202_112928_475178_CD073B57)
+References: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
+	 <20261202-smd-v5-16-1b020be65c7c@oss.qualcomm.com>
+	 (sfid-20261202_112928_475178_CD073B57)
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,67 +70,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-malware-bazaar: not-scanned
 
-On Mon, Dec 28, 2026 at 12:48 AM Henry Qiu <linux@cbcicada.com> wrote:
-> bpf_prog_calc_tag() already clears map FDs when computing the program
-> tag. IMA applies the same principle when measuring instructions: it
-> hashes a copy with direct map FDs set to zero. For BTF references, zero
+On Wed, 2026-12-02 at 15:58 +0530, Pooventhiran G wrote:
+>=20
+> +static void
+> +ieee80211_rx_h_userspace_mgmt_st_req_frame(struct cfg80211_rx_info *info=
+,
+> +					   struct ieee80211_rx_data *rx)
+> +{
+> +	struct ieee80211_mgmt *mgmt =3D (void *)info->buf;
+> +	u8 type;
+> +
+> +	if (!rx->st_ctx)
+> +		return;
+> +
+> +	type =3D mgmt->u.action.uhr_link_reconf_req.type;
+> +
+> +	info->st_info.type =3D type;
 
-Nack.
-LSMs should not parse bpf insns or keep their own copy of
-bpf_prog_calc_tag(). That's a layering violation.
+This is confusing, you defined a separate enum (nl80211_st_ctx_type) for
+this. If you're going to use the spec values then don't define a new
+enum, and if you want them identical put a BUILD_BUG_ON somewhere?
 
-> When the hook runs, IMA records the event as "bpf_load" if the policy
-> selects it for measurement. Since BPF events are critical data, the rule
-> "measure func=CRITICAL_DATA" covers them, as does the
-> ima_policy=critical_data boot option. To select only BPF events, use
+> +	rx.st_ctx =3D st_ctx;
+> +
+> +	if (WARN_ONCE((status->flag & RX_FLAG_8023) && rx.st_ctx,
+> +		      "802.3 packet but with IEEE P802.11bn ST context"))
+> +		goto drop;
 
-sashiko is right about the cost.
-It hits hosts that didn't ask to measure bpf.
+"P802.11bn" will be strange in a few months time ...
 
-With ima_policy=critical_data a container with a bpf token can now
-OOM the host. Every load with a new prog name adds a record, even when
-the verifier rejects the prog. IMA keeps the record and doesn't charge
-it to memcg.
+Also, that drop goes over kcov_remote_stop().
 
-With ima_policy=tcb IMA copies and hashes the insns on every load.
-Then it finds no rule for bpf and drops the digest.
-
-> To generate a reference value for the insn_digest field shown above, use
-> the instruction array the loader is about to submit via the bpf()
-> syscall with the BPF_PROG_LOAD command, after any relocations.
-
-This digest doesn't identify the prog.
-libbpf patches CO-RE offsets and kfunc ids into the insns,
-so the same prog has a different digest on another kernel.
-
-Different progs can have the same digest too.
-Take an unsigned xdp prog and add one BPF_CORE_TYPE_ID_LOCAL relo:
-
-  bpf_check()
-    security_bpf_prog_load()   r0 = XDP_DROP; exit   <- IMA hashes this
-    bpf_check_core_relo()      r0 = XDP_PASS; exit   <- this runs
-
-libbpf loads progs that share a subprog as entries.
-Every entry gets a record with the digest of one insn:
-
-  bpf_prog_alloc_entries()
-    eattr.insn_cnt = 1;
-    entry = bpf_prog_alloc_attr(&eattr, uattr);
-    security_bpf_prog_load(entry, ...);      <- entry->len == 1
-
-> A future BPF change could expose their digest so that measurements could
-> distinguish programs with identical instructions but different signed
-> map data.
-
-No need. A light skeleton embeds the loader insns, the map data and
-the signature in the binary.
-IMA can measure that binary and the signing keys today:
-
-  measure func=BPRM_CHECK
-  measure func=KEY_CHECK keyrings=.bpf
-
-Use these rules instead, and let bpf-lsm reject unsigned loads.
-See Documentation/bpf/signing.rst.
-
-pw-bot: cr
+johannes
