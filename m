@@ -1,66 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439416;
-	b=vznir+xhF+Nk/xr5Qsm24CympU5EqGKsD6XoeWKp+2364VXJniMAj1HhzY4gRB6Hi+n0
-	 k0J1/JEMGu+HMN4blOJYFACbMC1mwMyFN7VKsBB7K4KzlSInltVXmXcrNRNzQkJQqEyQE
-	 osyGZioRScEgJM6qUDDK69m/W/ChWHw3tqPam7MnmFWKZFMnWMxzcTjDJKV89mMdgCxAH
-	 s/807rTklTucTEvyYoP0LCl0SqBY1BK155ato1/FEqXCuunUkAt+tihfB2R8bXkNDvNCX
-	 +vdT5wfnufcg0of0iq3yx8iPGGEcDk2CAFpX2d75FIJjBfqNPjnRyUFf8VKOCDSDRIg==
+	t=1798439421;
+	b=RdK06Z2fWJjrMGqJ2AQ2WkKcVrEn2XSDYKNeRUT+q77l6qvJHJSBiJQMrQyu3VBRTx9b
+	 nzzcTT+63KkvmUV3F2oOHvmx2kLKdk02RciQgn01rIuGA5qIVSTfhMkF0Iko2uaVl3ZGf
+	 l7iRK4l9tTmQZ0X/qCI8YkiCnwjol9ofIpUG3DtmI1dB18ASfC9VrplMpHbmQm0kawvpp
+	 O0fskBJ1AGQFDV8S/n2U16X8/gYOsXn6JjlSFU0ILuzCXojh0UYbjJuUO8ORrH3QadtyW
+	 Hz2PLphDg+EOKivBI2xY7O8dbtRZ1OUCRkVptvSyVQoTPss1BDZO/GN7fohwIgCh8Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439421;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=KW+D7m4q3KcPLS3WWj1Vek4BQVCH+bl8MMXCzpaaV0U=;
-	b=Z6lDk95Mi7KQ70XWtWrtF1i5VmZpcaMK4XKqWDsfoP9kea70sGKhjQIQt1ZqFPJEjoLt
-	 9xK+ZCSPjJ0rUetU56KG5XYq+c+XuugXt9yCwEzGlRlxSGA4mX7JcB9WfYiK8e5EKuaLK
-	 DNzuRL0RvW3vpNaaQrtvsx+WJ/mTGqo2Cy3T5o2DjwtFSq6he5pSTVhKC5YFQCM3xf0iI
-	 a2V+w1oWmWM95qxKjm30MlnQlMJTqPLBu0oPWxZuvgmA20D0XX7oqx1B4NgNfzKLKP+5h
-	 UlXji9jmcAbUOSdbgX8hb3D7IsHjYz9oR1Qs8lQ/M7JK4+wxiBP8htnUrpVCkRxY3/Q==
+	bh=XTVxd7HRK6A7Gc1oEfMBo7EhjOFzu0fdW8mTW3wXoBE=;
+	b=J0oDo4V1IZr48iNpG3+plwfG7TKAsn1yVEQcFT2sSNRjXnvUUzwb3Ku19Y0JfMwYVFyY
+	 TRQKVUjgnNH2US3RNn0qYloVxQRK1aMuoJNBroNnwMKxuFlZ3oUOirwhNdHaz634+0QAH
+	 dtDGdfUx8CirB2a7YFZijVKNw3RL9cKsR2YgnpOEZw+2wtBIl/rA9wyJ4ptvsNuCaJyAa
+	 g57N/+PCeKY7wxVOpWOKjGui7QlHJErOqyqy2JErXyMrQE/wwjx/5QBYhnUlv6af5983A
+	 cd3JJ/3/O6h2tSMAgEfFm1ouVGIco1uvO6jL84jPNCQJWPgjOljQt8D3k41e7RtBGbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JsgT9kUp;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tq3h+1E+;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E45606A6A4;
-	Mon, 28 Dec 2026 06:30:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E45606A6A4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3755260A261F;
+	Mon, 28 Dec 2026 06:30:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3755260A261F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JsgT9kUp
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tq3h+1E+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KW
-	+D7m4q3KcPLS3WWj1Vek4BQVCH+bl8MMXCzpaaV0U=; b=JsgT9kUpPYsuII71xV
-	4QteIiTyuKpCOuHBlxDXqYgZmTvpKkDn5CCfQew6AnB5MRRzuO9V0813WaOhzGrC
-	j4ilX6LFTSjzHDhtXZW6zkMfBwQO0kSNQurg8C/c2jT4ng3uOlkGRrHNzTG5dV7E
-	7saKmGl0wIUeDSnfg7YTYAz5A=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XT
+	Vxd7HRK6A7Gc1oEfMBo7EhjOFzu0fdW8mTW3wXoBE=; b=Tq3h+1E+SDdEugxceN
+	t9pDkyzxltRp+DbcyFYcM446Q1lsV39Wnu9QJDIv1O8YHr0ey2y6BNKzoZ1Aqsso
+	OOA94yj//KvNU71fW93+hfIwzvPfB2lXWULbG/950OWEjVUPf3AboyfPwlc66+O9
+	6WnAcHUQwncWw2I7pUulLGRmA=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnP_7RATJrSocgTA--.62522S2;
-	Mon, 28 Dec 2026 14:29:38 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S4;
+	Mon, 28 Dec 2026 14:28:31 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: lujianhua000@gmail.com
-Cc: neil.armstrong@linaro.org,
-	jesszhan0024@gmail.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
+To: maarten.lankhorst@linux.intel.com
+Cc: mripard@kernel.org,
 	tzimmermann@suse.de,
 	airlied@gmail.com,
 	simona@ffwll.ch,
+	robin.clark@oss.qualcomm.com,
+	lumag@kernel.org,
+	abhinav.kumar@linux.dev,
+	jesszhan0024@gmail.com,
+	sean@poorly.run,
+	marijn.suijten@somainline.org,
+	arpith99@gmail.com,
+	hverkuil+cisco@kernel.org,
+	gregkh@linuxfoundation.org,
+	sakari.ailus@linux.intel.com,
+	j@metarealtyinc.ca,
+	i@seaslug.moe,
+	arpit.saini@oss.qualcomm.com,
 	linux-arm-msm@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/4] drm/panel: novatek-nt36523: add the Lenovo Legion Y700 panel
-Date: Mon, 28 Dec 2026 14:29:35 +0800
-Message-ID: <20261228062935.1732-1-riverzhou2000@163.com>
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 2/13] drm/msm/dsi: do not gate the command DMA on a TE signal nobody provides
+Date: Mon, 28 Dec 2026 14:28:14 +0800
+Message-ID: <20261228062827.1604-2-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <02-drm-panel-cover-20261228@163.com>
-References: <02-drm-panel-cover-20261228@163.com>
+In-Reply-To: <01-drm-msm-cover-20261228@163.com>
+References: <01-drm-msm-cover-20261228@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,150 +83,60 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnP_7RATJrSocgTA--.62522S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtw13Zr1xtr1UCw4kWFWxWFg_yoWfXrWrp3
-	ZrXr1qqrWkZrZxAayUAa92vF1kZFs3Ja4IqanxAa4xurs2vwsrJFyUtr17J3ZFq39aqa1r
-	Wrs0vFyxXan3ZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j8nYwUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xLb32syAdLqegAA3n
+X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw4kCF4fJr43uF1DZryDAwb_yoW8ur17pF
+	9FyryrArW0yFsrKr4UZ3W8Za48AasaqayxWFy3K3sxAw4UAFyUXryqk3s5Ka47JF1xCFWY
+	9F97tr9xGF1kAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jdtxhUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6w-KzmsyAY-fwwAA3r
 
 From: ShioUmiusi <i@seaslug.moe>
 
-The Y700 Gen1 carries an NT36523 driven over two DSI links, three C-PHY
-lanes each, 1600x2560 at 120 Hz in burst video mode with a non-continuous
-clock.
+dsi_ctrl_enable() sets DSI_TRIG_CTRL_TE unconditionally and, on 6G v1.2+,
+also DSI_TRIG_CTRL_BLOCK_DMA_WITHIN_FRAME. Nothing in the msm driver ever
+requests the panel's TE GPIO, so the first bit gates on a signal that is not
+connected, and the second makes the command DMA wait for a frame boundary.
 
-Add the mode, the vendor init sequence and the panel descriptor. The init
-sequence is sent to both links; the DDIC is a single chip behind two ports,
-so both halves get the same register writes.
+While video mode is off there is no frame boundary to wait for, so every
+command transfer times out with -110 and the panel never receives its init
+sequence. Program the software DMA trigger alone.
 
 Signed-off-by: ShioUmiusi <i@seaslug.moe>
 ---
- drivers/gpu/drm/panel/panel-novatek-nt36523.c | 525 ++++++++++++++++++
- 1 file changed, 525 insertions(+)
+ drivers/gpu/drm/msm/dsi/dsi_host.c | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36523.c b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-index 4a168dd35..01e7bd278 100644
---- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-+++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-@@ -1328,7 +1328,532 @@ static int nt36523_probe(struct mipi_dsi_device *dsi)
- 	return 0;
- }
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
+index d92659d80..d21438a5b 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_host.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
+@@ -880,14 +880,21 @@ static void dsi_ctrl_enable(struct msm_dsi_host *msm_host,
+ 			DSI_CMD_DMA_CTRL_LOW_POWER);
  
-+/* Lenovo Legion Y700 (TB-9707F): Novatek NT36523, dual DSI, 1600x2560@120 */
-+
-+static const struct drm_display_mode y700_modes[] = {
-+	{
-+		.clock = 570575,
-+		.hdisplay = 1600,
-+		.hsync_start = 1644,
-+		.hsync_end = 1684,
-+		.htotal = 1724,
-+		.vdisplay = 2560,
-+		.vsync_start = 2586,
-+		.vsync_end = 2590,
-+		.vtotal = 2758,
-+		.width_mm = 118,
-+		.height_mm = 190,
-+	},
-+};
-+
-+static int y700_init_sequence(struct panel_info *pinfo)
-+{
-+	struct mipi_dsi_device *dsi0 = pinfo->dsi[0];
-+	struct mipi_dsi_device *dsi1 = pinfo->dsi[1];
-+	struct mipi_dsi_multi_context dsi_ctx = { .dsi = NULL };
-+
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0x10);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xb9, 0x05);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0x20);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x18, 0x40);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0x10);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xb9, 0x02);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0xd0);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x00, 0x30);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x09, 0xee);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1c, 0x88);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1d, 0x08);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0xf0);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x3a, 0x08);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0xe0);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x4f, 0x02);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0x20);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x05, 0x09);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x06, 0xc0);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x07, 0x3a);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x08, 0x1e);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0d, 0x23);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0e, 0x55);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0f, 0x37);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x30, 0x10);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x31, 0x02);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x32, 0x42);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x58, 0x40);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x60, 0xbb);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x62, 0x36);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x63, 0xa6);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x69, 0x98);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x6d, 0x66);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x75, 0xc4);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x77, 0x3b);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x8b, 0x25);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x8c, 0x25);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x94, 0x00);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x95, 0xd7);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x96, 0xd7);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0x24);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x00, 0x23);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x01, 0x03);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x02, 0x22);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x03, 0x22);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x04, 0x03);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x05, 0x13);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x06, 0x12);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x07, 0x11);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x08, 0x10);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x09, 0x0f);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0a, 0x0e);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0b, 0x0d);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0c, 0x0c);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0d, 0x03);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0e, 0x04);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0f, 0x28);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x10, 0x00);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x11, 0x03);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x12, 0x26);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x13, 0x03);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x14, 0x27);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x15, 0x27);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x16, 0x23);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x17, 0x03);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x18, 0x22);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x19, 0x22);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1a, 0x03);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1b, 0x13);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1c, 0x12);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1d, 0x11);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1e, 0x10);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1f, 0x0f);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x20, 0x0e);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x21, 0x0d);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x22, 0x0c);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x23, 0x03);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x24, 0x04);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x25, 0x28);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x26, 0x00);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x27, 0x03);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x28, 0x26);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x29, 0x03);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x2a, 0x27);
-+	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x2b, 0x
+ 	data = 0;
+-	/* Always assume dedicated TE pin */
+-	data |= DSI_TRIG_CTRL_TE;
++	/*
++	 * No dedicated TE pin.
++	 *
++	 * The TE bit is set unconditionally, but nothing in the msm driver ever
++	 * claims a panel TE GPIO, so that bit has no signal behind it. Combined
++	 * with DSI_TRIG_CTRL_BLOCK_DMA_WITHIN_FRAME the command DMA then waits
++	 * for a frame boundary that never arrives while video mode is off, and
++	 * the transfer times out with -110.
++	 *
++	 * Keep only the software DMA trigger, which is what the bootloader
++	 * leaves in this register.
++	 */
+ 	data |= DSI_TRIG_CTRL_MDP_TRIGGER(TRIGGER_NONE);
+ 	data |= DSI_TRIG_CTRL_DMA_TRIGGER(TRIGGER_SW);
+ 	data |= DSI_TRIG_CTRL_STREAM(msm_host->channel);
+-	if ((cfg_hnd->major == MSM_DSI_VER_MAJOR_6G) &&
+-		(cfg_hnd->minor >= MSM_DSI_6G_VER_MINOR_V1_2))
+-		data |= DSI_TRIG_CTRL_BLOCK_DMA_WITHIN_FRAME;
+ 	dsi_write(msm_host, REG_DSI_TRIG_CTRL, data);
+ 
+ 	data = DSI_CLKOUT_TIMING_CTRL_T_CLK_POST(phy_shared_timings->clk_post) |
+-- 
+2.43.0
 
