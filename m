@@ -1,64 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462873;
-	b=q0OmPuWkOOafiRbPYN5sAgNyBE71EWzbpY6CKdvKyiBhaPbRgTVLO3P+4WDeN3twGSC7
-	 C2iqwYdb5RMZQE3DsxxLkyt2rvUvyZMTPe0jbxQsPnFjoSlr2KsSVtq4vThgnn2z+j8Xs
-	 MGIOVK/Yb7ziIOCMaTzcwrJSe6TmqLYn/COIprhsgPIDzSRXaYSVsTnRQhMsKBq+QApLP
-	 fgN0n/6m0+ITHEX4oZTp/Fho8+ZdMubUx6a+lTgsepsSEgRbDXYNomeTkoae1qq3qWHDs
-	 6KSm0vzN2L+EjJMQlhMI7N0GP1qgkyGbjmUS4Kac86/2vSkOvEvEuT23Jv3WdhThVgg==
+	t=1798462892;
+	b=CANsbCaH7eH7Yv4XwQf3Mf+zw96qdezTCMRE/eMwJLCgdLxYlUNzbxoos+VBoiW1m4mz
+	 fTeugHKcQ6Rt7andZy4AzsDSpjbWINu7+hO/SIfecxpku4T0CR6Lk+AJi6N39lea2ntIN
+	 ZWvHaquNTyRzxvzgjaYOu30wEla1mVPvdJhep8bg9n6TXLuiyGGbjFU35Pyisd2cX0/kb
+	 vV8GlbAfQMGStJkmzNnqXB41dUz2XMZ0332LenLQnCV3sz2GDh8rmtGIUyImAXkCDbXjK
+	 7lwkMGz3IfdCtcAXpSsVAZ4oXHxkoWIWvO+k4cTWRrDgzcO/LCiObMr3s5u3h1kkxmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462873;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=mi3oYML6xaz+2NOsIIBoxN9xITOgdd3INeD4m89PyuI=;
-	b=NPPcrww1kcb0EsQgIf3cfrAS7ifh9tAhzEpidiZl63cvINbVnoOdpGZR/+Jc2FTbkEum
-	 2wb6pMMHhHM8u06RLrsiSrjBBqgnVMZmNA6f9HjltMZDlJO3PI4u+P6drX+SoYoEygjPG
-	 EgFjGSoLI+q7JAfrVgTfNC8tFeGHoWPAEHpv6mR7Xx5iJWxpeT8gEdQelaQpa81m9Wgfm
-	 VAG1JvgkfKab+t6aNfQR2QIF+9CYdUSlad+JZ6lsxLuUJJ3aUN3T9zrNtJt/LJ/SVhr/q
-	 TUWFljV+O5Y6F/UiECSmqoPhAUbtsTsfCzCoJ+/Vza8tCumV22zN2ysEru5Ql9SupAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462892;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=fWl86NI9XiCVBVLD+NNw0s2MALgn04LqwcYSW8IbO8k=;
+	b=OKP8CIzNIDWUDYRNZc+j3ehd9lHjyIZ+ROU2YAyiHmhDe5t16uRVzhuWBJ31AsQOytG1
+	 Xt3rt1ocNxDcTGrBcnOnBXoHldRchLXaB8oFKc00SFL2naFrLOxreFD9+VgbZ2VkfoTrj
+	 W3LYhWddxD+h1ty5Mtc9Rvr+Q688F8uprP2bVlFDLNXnE0V2GD9akf5PDs2ArbXwOvTdc
+	 9ec+KhKGlpXtYretkH67uLXw/BnU3285V1VDUV1RtfPqrZ+r8lgNUFZrBwwT1QRCOA9VF
+	 nJmDle7Dan787Clxfckvp6s5aOjmAkjaUwssK0Op5kQR0oA0nSqx5mIvwaN0jeWPE9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="mAOk/X9e";
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AZeOuYvx;
+	arc=none smtp.remote-ip=95.215.58.187
+Received: from out-187.mta1.migadu.com (out-187.mta1.migadu.com [95.215.58.187])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92256606A682;
-	Mon, 28 Dec 2026 13:01:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92256606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7B3606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:01:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA7B3606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mAOk/X9e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mi
-	3oYML6xaz+2NOsIIBoxN9xITOgdd3INeD4m89PyuI=; b=mAOk/X9eyMYfsCDho9
-	NfbHT3x4S74Cfk/yDvi+V/uM62CAZUZY8ra67ZDWsODTukcDUgxOKVcHZOtwzI73
-	q4+Jb1P0lHtUixTWQMbMVs5+XlQ8UpDKa69WwYAESD9kMyV9IbqjokF8iQk5bbbC
-	Gu0O5QpKQje2ljxM56vmChV8o=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD33+B_XTJrdcNXRQ--.11203S2;
-	Mon, 28 Dec 2026 21:00:48 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: mchehab@kernel.org
-Cc: j@metarealtyinc.ca,
-	gregkh@linuxfoundation.org,
-	hverkuil+cisco@kernel.org,
-	arpith99@gmail.com,
-	sakari.ailus@linux.intel.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 2/3] media: i2c: y700-camera: add GT9768 VCM power and focus control
-Date: Mon, 28 Dec 2026 21:00:43 +0800
-Message-ID: <20261228130043.4211-1-riverzhou2000@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <river-09-media-camera-cover-20261228@163.com>
-References: <river-09-media-camera-cover-20261228@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AZeOuYvx
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7ngLG3VP6No9MMoBXeJbP3J5/y6rOcIxrUU8xcO304I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798462890; v=1; x=1799067690;
+ b=AZeOuYvxhJ7828RdoOtdCWazun5CKZF/Jq92iKKP3fwK7YvxHYhE50hZuC+/wERBHGPTm0m0
+ c/w5Bqtpajd+dGrRFe0khdqoqObOhQHtWnpkcLdu6sfAlFNtQ3PSaLZbmUjsvytKz+RfAhMUwFR
+ MpSod2cq5s9Dd4Wfi5A1bKCM=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 6d2098dc4b66fe58;
+	Mon, 28 Dec 2026 13:01:29 +0000
+X-Mizu-Trace-ID: 6d2098dc4b66fe58
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 28 Dec 2026 21:01:26 +0800
+From: Weijie Yuan <weijie.yuan@linux.dev>
+To: Alex Shi <alexs@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Dongliang Mu <dzm91@hust.edu.cn>,
+	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 13/38] docs/zh_TW: process: sync kernel-driver-statement.rst
+ with the English original
+Message-ID: <43834b1a07da3f5168c9ccc3f5cb45bd17ef11fd.1798459083.git.wy@wyuan.org>
+References: <cover.1798459083.git.wy@wyuan.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,200 +66,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD33+B_XTJrdcNXRQ--.11203S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3JryUCr13Aw1fXw47JF4kCrg_yoW7Gw47pa
-	1UAryYkr40qFWfWFsrAr4qyF1fWws2qa4xt3yxW3Zavr13Kr1UGFyxKFyFkFn3Cr97GFW2
-	vrs0yF4xuF1jkr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jajgcUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7ADe4msyXYAryQAA32
+In-Reply-To: <cover.1798459083.git.wy@wyuan.org>
 
+From: Chen-Yu Yeh <chenyou910331@gmail.com>
+
+The translation carries no "update to commit" marker.  A comparison
+against the current English text shows the content is complete: the
+signer list matches all 177 names, including Aaro Koskinen from
+commit b13267ba579d ("documentation: add my name to kernel driver
+statement"), and the process_statement_driver label from
+commit edba5eecfd6e ("doc:it_IT: add some process/* translations") is
+referenced. The prose, however, was converted from zh_CN and still reads
+in mainland terminology:
+
+- localize terminology (內核→核心, 模塊→模組, 驅動程序→驅動程式,
+  用戶→使用者, 社區→社群, 代碼→程式碼, 支持→支援, 靈活性→彈性,
+  封閉源→閉源, 爲→為)
+- render "adopt a policy of supporting their customers" as a policy
+  rather than "taking measures", and make "We speak only for
+  ourselves" read naturally
+- wrap the :Original: line to stay within 80 columns
+
+update to commit edba5eecfd6e ("doc:it_IT: add some process/*
+translations")
+
+Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
+Signed-off-by: Weijie Yuan <wy@wyuan.org>
 ---
- drivers/media/i2c/y700-camera.c | 103 +++++++++++++++++++++++++++++++-
- 1 file changed, 102 insertions(+), 1 deletion(-)
+ .../zh_TW/process/kernel-driver-statement.rst | 24 ++++++++++---------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/media/i2c/y700-camera.c b/drivers/media/i2c/y700-camera.c
-index cb7df6f02..95c9b3221 100644
---- a/drivers/media/i2c/y700-camera.c
-+++ b/drivers/media/i2c/y700-camera.c
-@@ -107,6 +107,7 @@ struct y700_sensor {
- 	struct clk *mclk;
- 	struct gpio_desc *reset;
- 	struct regulator_bulk_data supplies[3];
-+	struct regulator *vaf;		/* rear GT9768 VCM, PM8150A L7 */
+diff --git a/Documentation/translations/zh_TW/process/kernel-driver-statement.rst b/Documentation/translations/zh_TW/process/kernel-driver-statement.rst
+index 34bcb6f164cb..11de92a7bcf3 100644
+--- a/Documentation/translations/zh_TW/process/kernel-driver-statement.rst
++++ b/Documentation/translations/zh_TW/process/kernel-driver-statement.rst
+@@ -4,22 +4,24 @@
  
- 	struct v4l2_subdev sd;
- 	struct media_pad pad;
-@@ -115,6 +116,7 @@ struct y700_sensor {
- 	struct v4l2_ctrl *pixel_rate;
- 	struct v4l2_ctrl *exposure;
- 	struct v4l2_ctrl *analog_gain;
-+	struct v4l2_ctrl *focus;
- 	s64 link_freq_menu[1];
- 	struct mutex lock;
- };
-@@ -172,6 +174,59 @@ static int y700_write(struct y700_sensor *s, u16 reg, u8 value)
- 	return 0;
- }
+ .. include:: ../disclaimer-zh_TW.rst
  
-+/* 1-byte register address devices on the same CCI bus (GT9768 VCM). */
-+static int y700_write_addr(struct y700_sensor *s, u16 addr, u8 reg, u8 value)
-+{
-+	struct i2c_client *client = s->client;
-+	u8 buf[2] = { reg, value };
-+	struct i2c_msg msg = {
-+		.addr = addr,
-+		.flags = 0,
-+		.len = sizeof(buf),
-+		.buf = buf,
-+	};
-+	int ret;
-+
-+	ret = i2c_transfer(client->adapter, &msg, 1);
-+	if (ret < 0)
-+		return ret;
-+	return ret == 1 ? 0 : -EIO;
-+}
-+
-+/* GT9768 initSetting from TXD_ov13b10.bin (actuatorDriver regSetting). */
-+static const struct y700_reg gt9768_init[] = {
-+	{ 0x02, 0x00 },
-+	{ 0x03, 0x00 },
-+	{ 0x04, 0x00 },
-+	{ 0x06, 0x00 },
-+	{ 0x07, 0x01 },
-+	{ 0x08, 0x20 },
-+	{ 0x09, 0x00 },
-+	{ 0x0a, 0x00 },
-+};
-+
-+#define GT9768_I2C_ADDR	0x0c
-+
-+static int y700_vcm_init(struct y700_sensor *s)
-+{
-+	unsigned int i;
-+	int ret;
-+
-+	/* VAF is already enabled by the OV13B10 power sequence. */
-+	for (i = 0; i < ARRAY_SIZE(gt9768_init); i++) {
-+		ret = y700_write_addr(s, GT9768_I2C_ADDR, gt9768_init[i].addr,
-+				      gt9768_init[i].val);
-+		if (ret) {
-+			dev_err(s->dev, "GT9768 init write %02x failed: %d\n",
-+				gt9768_init[i].addr, ret);
-+			return ret;
-+		}
-+		usleep_range(100, 150);
-+	}
-+
-+	return 0;
-+}
-+
- static int y700_write_table(struct y700_sensor *s, const struct y700_reg *regs,
- 			    unsigned int num)
- {
-@@ -218,11 +273,24 @@ static int y700_power_on(struct device *dev)
- 		if (ret)
- 			goto ov_err_vio;
+-:Original: :ref:`Documentation/process/kernel-driver-statement.rst <process_statement_driver>`
++:Original: :ref:`Documentation/process/kernel-driver-statement.rst
++           <process_statement_driver>`
  
-+		/*
-+		 * OV13B10 stock power-up sequence enables VAF after MCLK and
-+		 * before releasing reset (the VCM and sensor share the I2C
-+		 * bus).  The rail range comes from DTBO qcom,actuator0:
-+		 * 2,856,000..3,104,000 uV, matching vreg_l7c_2p85.
-+		 */
-+		if (s->vaf) {
-+			ret = regulator_enable(s->vaf);
-+			if (ret)
-+				goto ov_err_clk;
-+		}
- 		usleep_range(10000, 10500);
- 		gpiod_set_value_cansleep(s->reset, 0);
- 		usleep_range(2000, 2500);
- 		return 0;
+-內核驅動聲明
+-------------
++核心驅動程式聲明
++----------------
  
-+ov_err_clk:
-+		clk_disable_unprepare(s->mclk);
- ov_err_vio:
- 		regulator_disable(s->supplies[2].consumer);
- ov_err_vdig:
-@@ -272,6 +340,8 @@ static int y700_power_off(struct device *dev)
- 		gpiod_set_value_cansleep(s->reset, 1);
- 		usleep_range(2000, 2500);
- 		clk_disable_unprepare(s->mclk);
-+		if (s->vaf)
-+			regulator_disable(s->vaf);
- 		regulator_disable(s->supplies[2].consumer);
- 		regulator_disable(s->supplies[1].consumer);
- 		regulator_disable(s->supplies[0].consumer);
-@@ -361,6 +431,19 @@ static int y700_apply_controls(struct y700_sensor *s)
- 			return ret;
- 	}
+-關於Linux內核模塊的立場聲明
++關於Linux核心模組的立場聲明
+ ===========================
  
-+	if (s->variant->id == Y700_OV13B10 && s->focus) {
-+		u16 dac = clamp_t(u16, s->focus->val, 0, 1023);
-+
-+		ret = y700_write_addr(s, GT9768_I2C_ADDR, 0x03, dac >> 8);
-+		if (ret)
-+			return ret;
-+		usleep_range(100, 150);
-+		ret = y700_write_addr(s, GT9768_I2C_ADDR, 0x04, dac & 0xff);
-+		if (ret)
-+			return ret;
-+		usleep_range(100, 150);
-+	}
-+
- 	return 0;
- }
+-我們，以下署名的Linux內核開發人員，認爲任何封閉源Linux內核模塊或驅動程序都是
+-有害的和不可取的。我們已經一再發現它們對Linux用戶，企業和更大的Linux生態系統
+-有害。這樣的模塊否定了Linux開發模型的開放性，穩定性，靈活性和可維護性，並使
+-他們的用戶無法使用Linux社區的專業知識。提供閉源內核模塊的供應商迫使其客戶
+-放棄Linux的主要優勢或選擇新的供應商。因此，爲了充分利用開源所提供的成本節省和
+-共享支持優勢，我們敦促供應商採取措施，以開源內核代碼在Linux上爲其客戶提供支持。
++我們，以下署名的Linux核心開發人員，認為任何閉源的Linux核心模組或驅動程式都是
++有害且不可取的。我們一再發現它們對Linux使用者、企業以及更廣大的Linux生態系統
++有害。這樣的模組否定了Linux開發模式的開放性、穩定性、彈性和可維護性，並使
++其使用者無法獲得Linux社群的專業知識。提供閉源核心模組的供應商迫使其客戶
++放棄Linux的關鍵優勢，或是另選新的供應商。因此，為了充分享有開源所帶來的成本
++節省與共享支援的好處，我們敦促供應商採取以開源核心程式碼在Linux上支援其客戶的
++政策。
  
-@@ -378,6 +461,12 @@ static int y700_start_streaming(struct y700_sensor *s)
- 		return ret;
- 	usleep_range(10000, 10500);
+-我們只爲自己說話，而不是我們今天可能會爲之工作，過去或將來會爲之工作的任何公司。
++我們僅代表自己發言，而非代表我們目前、過去或將來可能任職的任何公司。
  
-+	if (s->variant->id == Y700_OV13B10) {
-+		ret = y700_vcm_init(s);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	ret = y700_apply_controls(s);
- 	if (ret)
- 		return ret;
-@@ -548,7 +637,7 @@ static int y700_init_controls(struct y700_sensor *s)
- 
- 	s->link_freq_menu[0] = s->mode->link_freq;
- 
--	v4l2_ctrl_handler_init(hdl, 4);
-+	v4l2_ctrl_handler_init(hdl, 5);
- 	s->link_freq = v4l2_ctrl_new_int_menu(hdl, &y700_ctrl_ops,
- 					      V4L2_CID_LINK_FREQ, 0, 0,
- 					      s->link_freq_menu);
-@@ -573,6 +662,9 @@ static int y700_init_controls(struct y700_sensor *s)
- 		s->analog_gain = v4l2_ctrl_new_std(hdl, &y700_ctrl_ops,
- 						   V4L2_CID_ANALOGUE_GAIN,
- 						   0x80, 0x7c0, 1, 0x3e0);
-+		s->focus = v4l2_ctrl_new_std(hdl, &y700_ctrl_ops,
-+					     V4L2_CID_FOCUS_ABSOLUTE,
-+					     0, 1023, 1, 0x200);
- 	}
- 
- 	ret = hdl->error;
-@@ -656,6 +748,15 @@ static int y700_get_resources(struct y700_sensor *s)
- 	if (ret)
- 		return dev_err_probe(s->dev, ret, "failed to get regulators\n");
- 
-+	if (s->variant->id == Y700_OV13B10) {
-+		s->vaf = devm_regulator_get(s->dev, "vaf");
-+		if (IS_ERR(s->vaf))
-+			return dev_err_probe(s->dev, PTR_ERR(s->vaf),
-+					     "failed to get VAF regulator\n");
-+		dev_info(s->dev, "VAF supply ready (boot voltage %d uV)\n",
-+			 regulator_get_voltage(s->vaf));
-+	}
-+
- 	return 0;
- }
- 
+  - Dave Airlie
+  - Nick Andrew
 -- 
-2.43.0
+2.98.0.224.gaa1675211e
 
