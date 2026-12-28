@@ -1,54 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462346;
-	b=JXeD8WySakyBnwiYnw0y9/1mgcU6nGzfS6IY4ypAPfSBKzh7PVExFXuwC2+jnYEPUmIf
-	 njh6/yNiNKUdMP2DRDuyIIEtOQf7Jhm7evroBKqU/bfepohJOJGkWjicUb8c4L1bsAlGT
-	 d1bdf+GPi2UvtFZZ163C6jCL41wKEDj8iMIFUtq80r3V6doH32KFIIWRHhcerENvZtR+O
-	 Ug+5akgnsY6U0bPoMlehQRdM6mgeP8//NU9pQDxuyfH+f8rtRWkMaWhxH7r9bvXIYfzcf
-	 k/5Z9LARe1/pWBwsM94wDR9msW9GDSHi3ulKkoOBoWklCtan3pycK83Ff+4kNAsL7Cw==
+	t=1798462348;
+	b=Awx9KhuDA0EX1oybC2blqCcFjRChhklP0RgIpCcSfqNLD03R2VWyNcJaeNJUlNt1zCyr
+	 YWn95U8UPGjouoyp56hN1mg55kDZ1m0D32mRKwvnt8FDajsZp2PQQBySnfNNl92toa2LD
+	 YRNDiKFPRwOzhiEFafKNgML2dd4waFcQ6lklY2KDe5+4yqBfvpDxs5EtP5PIsHsXUFCux
+	 2uRuJGwnzHzFjRV2hRy7atNUO7w0d8SkwjQQgYmrI85/o++1c4Q/+Il4C3VBaoSabOVa6
+	 TtGOIVKGOteMGnnIcKEry4Q4ktMwh27cp+CVRZm8YE2GeB5c1gAjs2tB4GM+qGUYUIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462346;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZLnpd855tOTrWKZPmwCzEsxe2REerXM0pCbg7oZJeI8=;
-	b=LvVaqHlSj5kmygSFCeEmfU/zuoqGzJzl+cjRm5dFkORp0CSkRDPYq6rfFLCh+iaYBtD/
-	 SP8KRX0mLuLm6KswyPX6BWZA8bEsAGKwFn63WaZdwEmQD2jP8wmH80dgtKFpSE9JW2GkH
-	 KCA5nEHwlS9Ks+V5OtC4SVms908kSL9fAMQRl+Rqm1IApR/jQyKNjx04OULYZmdCQza01
-	 4wu5ZW+geZE/n8vz0Acoha10QWxrkKMIE3GIWTO9qiPz8cP/jW4oRj6Q3rJtzq5eY84yX
-	 O8shCMvYZp0AGTjS0C73Lc7VlCkmehsr59Zp9B1AXFJpdHX9Z9AO6tXUy26YrN5yBBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462348;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=zcCLObP+YyLyOlDc7rKWpaG2u/OVsWzRZxXjHFY5Gm4=;
+	b=Eiouq3yUGnmE3FWaNIEX6xqeZ69N//OleJ75SUk1c2u/FMdkPvbWvDG4yU0zL123J7QN
+	 UENUKSAuG8ZPMKpDBawjH14URjhTw5NNMI4f3AS7nJylwVEUtE/JYRQ5tqD094yaLHgAb
+	 ej02Kb3Gkt1XSB/a4Igi2LMiB+33lXi7d/OHv4735Bq53bZymRcDqPCswtCp2uzj7uN9W
+	 xqGCWZOl5aINWrjGkSLgYzdtncH3u2Mzh5ZpaWpbXIQ8ostsVymJFt+BfDB6NvwZaJQK/
+	 pO5X/HWplfzDtSwobaTItp2hVjLZyxsoc7jofEkn5zKsdHTcGmWH6ll18yTtSCydmSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pObjJ39O;
-	arc=none smtp.remote-ip=91.218.175.149
-Received: from out-149.mta0.migadu.com (out-149.mta0.migadu.com [91.218.175.149])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O3TOQc7Y;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83D8606A6A6
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:52:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83D8606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 293AA606A6A7
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 293AA606A6A7
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pObjJ39O
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=97FQqc6BqWLBjW5lequhQEL6pxHd7N2POjHKqRtPIso=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462343; v=1; x=1799067143;
- b=pObjJ39Oj1FgfrDsvS9706Oaim2UtBxxzO4YOIvy6rHgF7D1oAf6Idc1dHR3U9ERQ5GrkBdn
- oE0Eyu0I3yqajrOR9PowOLde4yfaSl4VLdYGhGg1qHzrn979Gy0BGtNcbO1/Nr6fBCMfdDCdKB0
- +exmrJY87sOzPiX9IE/1dLOQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b43cfed080bc0b97;
-	Mon, 28 Dec 2026 12:52:23 +0000
-X-Mizu-Trace-ID: b43cfed080bc0b97
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
-Date: Mon, 28 Dec 2026 20:52:16 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=O3TOQc7Y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798462348; x=1829998348;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=zcCLObP+YyLyOlDc7rKWpaG2u/OVsWzRZxXjHFY5Gm4=;
+  b=O3TOQc7Yr3ZK5PLhRvF3m9GK0gsucSWyy04WIkoXtJVIQHz52wVOzL6O
+   te7gOYvj99EfpbfWud+j1gHwaOYl7vRAQMH2X3c/6SPOQZvLGY+O0+fMA
+   qPKOKvJf/zgGi43/o5liacwLG6nR/nAGbhjp9CU+VktYpEBnqCh6hdlhw
+   kGd0a2c/0S56nw2LNtHkVaMZnZm2xpcFRgQrGPJ6nBvZmLslEk3QES+Ox
+   4bofyvfw1GQoTvzeVeqkE1z5hI3t2QtJ9RntF06OWPkxC1tLhFLx7jWtx
+   XH464HQM7D/IJJifQ4ZicVQWY3IWSaCwoC3R7GFEDO5NoIkeyML5sib5J
+   g==;
+X-CSE-ConnectionGUID: aZhNZaWyQVahGvYlYfkN/Q==
+X-CSE-MsgGUID: c3QvruBHQoeDhJtt3eFPQA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7340704"
+X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
+   d="scan'208";a="7340704"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 04:52:27 -0800
+X-CSE-ConnectionGUID: or5g10zFSGyfWRR+dEomgg==
+X-CSE-MsgGUID: 2BpyYiHURfKA/XVUcsWU+Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
+   d="scan'208";a="18039919"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa009.jf.intel.com with ESMTP; 28 Dec 2026 04:52:23 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xiAD6-000000003jD-47HP;
+	Mon, 28 Dec 2026 12:52:20 +0000
+Date: Mon, 28 Dec 2026 13:51:53 +0100
+From: kernel test robot <lkp@intel.com>
+To: Qais Yousef <qyousef@layalina.io>, Ingo Molnar <mingo@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>
+Cc: oe-kbuild-all@lists.linux.dev, Juri Lelli <juri.lelli@redhat.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	John Stultz <jstultz@google.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Tim Chen <tim.c.chen@linux.intel.com>,
+	"Chen, Yu C" <yu.c.chen@intel.com>,
+	Thomas Gleixner <tglx@kernel.org>, linux-kernel@vger.kernel.org,
+	Qais Yousef <qyousef@layalina.io>
+Subject: Re: [PATCH v4 04/11] sched/fair: Remove magic hardcoded margin in
+ fits_capacity()
+Message-ID: <20261228134421.6srpMc0q-lkp@intel.com>
+References: <20261227232720.37002-5-qyousef@layalina.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,112 +93,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
- since d59fc95be9d0
-To: James Sawyer <jamessawyer@outlook.com>, Eric Dumazet <edumazet@kernel.org>
-Cc: Neal Cardwell <ncardwell@google.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
- <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261227232720.37002-5-qyousef@layalina.io>
+
+Hi Qais,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on af472be82873f9e0f184a44ec22aabb3a88c9577]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Qais-Yousef/sched-cpufreq-Rename-map_util_perf-to-sugov_apply_dvfs_headroom/20261228-022710
+base:   af472be82873f9e0f184a44ec22aabb3a88c9577
+patch link:    https://lore.kernel.org/r/20261227232720.37002-5-qyousef%40layalina.io
+patch subject: [PATCH v4 04/11] sched/fair: Remove magic hardcoded margin in fits_capacity()
+config: m68k-randconfig-2200-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228134421.6srpMc0q-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 8.5.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228134421.6srpMc0q-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261228134421.6srpMc0q-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from arch/m68k/include/asm/cmpxchg.h:6,
+                    from arch/m68k/include/asm/atomic.h:7,
+                    from include/linux/atomic.h:7,
+                    from include/linux/cpumask.h:10,
+                    from include/linux/energy_model.h:4,
+                    from kernel/sched/fair.c:23:
+   kernel/sched/fair.c: In function 'fits_capacity':
+>> kernel/sched/fair.c:118:58: error: implicit declaration of function 'get_actual_cpu_capacity'; did you mean 'em_adjust_cpu_capacity'? [-Werror=implicit-function-declaration]
+     return util < min(cpu_rq(cpu)->fits_capacity_threshold, get_actual_cpu_capacity(cpu));
+                                                             ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/minmax.h:92:28: note: in definition of macro '__careful_cmp_once'
+     auto ux = (x); auto uy = (y);   \
+                               ^
+   include/linux/minmax.h:105:19: note: in expansion of macro '__careful_cmp'
+    #define min(x, y) __careful_cmp(min, x, y)
+                      ^~~~~~~~~~~~~
+   kernel/sched/fair.c:118:16: note: in expansion of macro 'min'
+     return util < min(cpu_rq(cpu)->fits_capacity_threshold, get_actual_cpu_capacity(cpu));
+                   ^~~
+   kernel/sched/fair.c: At top level:
+>> kernel/sched/fair.c:6244:29: error: conflicting types for 'get_actual_cpu_capacity'
+    static inline unsigned long get_actual_cpu_capacity(int cpu)
+                                ^~~~~~~~~~~~~~~~~~~~~~~
+   In file included from arch/m68k/include/asm/cmpxchg.h:6,
+                    from arch/m68k/include/asm/atomic.h:7,
+                    from include/linux/atomic.h:7,
+                    from include/linux/cpumask.h:10,
+                    from include/linux/energy_model.h:4,
+                    from kernel/sched/fair.c:23:
+   kernel/sched/fair.c:118:58: note: previous implicit declaration of 'get_actual_cpu_capacity' was here
+     return util < min(cpu_rq(cpu)->fits_capacity_threshold, get_actual_cpu_capacity(cpu));
+                                                             ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/minmax.h:92:28: note: in definition of macro '__careful_cmp_once'
+     auto ux = (x); auto uy = (y);   \
+                               ^
+   include/linux/minmax.h:105:19: note: in expansion of macro '__careful_cmp'
+    #define min(x, y) __careful_cmp(min, x, y)
+                      ^~~~~~~~~~~~~
+   kernel/sched/fair.c:118:16: note: in expansion of macro 'min'
+     return util < min(cpu_rq(cpu)->fits_capacity_threshold, get_actual_cpu_capacity(cpu));
+                   ^~~
+   cc1: some warnings being treated as errors
 
 
+vim +118 kernel/sched/fair.c
 
-On 12/26/26 6:47 PM, James Sawyer wrote:
-> Hi Eric,
-> 
-> Since v6.16, a loopback TCP receiver that uses small reads is much
-> slower with the default tcp_rmem. I bisected it to
-> 
->   d59fc95be9d0 ("tcp: remove zero TCP TS samples for autotuning")
-> 
-> This is that commit against its parent ea33537d8292, with the same
-> config, in a KVM guest on a Xeon E5-2698 v3. One sender does 1 MB
-> writes, one receiver does fixed-size reads, each pinned to its own CPU.
-> Median Gbit/s of 20 runs over two boots, and median final sk_rcvbuf:
-> 
->   read size                    parent         d59fc95be9d0
->   4K                           30.9  1365K    19.3   331K
->   16K                          39.0  4015K    25.8   419K
->   64K                          38.9  7411K    34.1   582K
->   4K, tcp_rmem[1] = 1 MB       30.9  1260K    30.7  1061K
->   4K, tcp_timestamps = 0       17.4   329K    21.8   395K
-> 
-> On the slow kernel the 4K reader is only 74% busy and sleeps about 1.2
-> times per MB. On the parent it is 100% busy and almost never sleeps.
-> 
-> Mainline is still affected. In an arm64 guest, 4K reads, 10 runs each:
-> 
->   ea33537d8292                                   116.8 Gbit/s
->   d59fc95be9d0                                    70.5
->   a79543c10b20 (mainline, 24 Dec)                 75.2
->   a79543c10b20, zero TS delta counted as 1 ms    121.5
-> 
-> What I think happens: before the commit, a zero timestamp delta gave a
-> 1 ms RTT sample, so tcp_rcv_space_adjust() looked at about 1 ms worth of
-> copied data. Now it uses the window based estimate, about 3 us here.
-> In a trace of 12000 decisions on mainline, copied - inq never exceeded
-> rcvq_space.space, so sk_rcvbuf stayed at 128K. The parent is just as
-> slow with timestamps off, which fits: it has no 1 ms sample then.
-> 
-> So loopback was fast because of a wrong RTT sample, and I am not asking
-> for a revert. The smaller buffers are clearly intended, and with a
-> receiver that does heavy work per read, a larger buffer gained nothing
-> in my tests. But here the receiver drains the queue and then sleeps, and
-> the buffer still does not grow.
-> 
-> netperf shows it as well:
-> 
->   netperf -H 127.0.0.1 -t TCP_STREAM -l 2 -T 1,2 -- -m 1M -M 4K
-> 
-> On a 7.0.14 arm64 guest, six runs each, this gives 57 to 84 Gbit/s with
-> the default tcp_rmem and 84 to 96 with tcp_rmem[1] = 1 MB.
-> 
-> It is not only a VM effect. On the same Xeon without a VM, running a
-> patched 7.3.10 (xanmod), 4K reads get 6.9 Gbit/s with tcp_rmem[1] at
-> 128K and 19.6 with 1 MB. I have no before/after numbers without a VM.
-> 
-> A veth pair between two namespaces does not show it: on the 7.0.14
-> guest, 4K reads give 80.5 Gbit/s with the default tcp_rmem and 82.2 with
-> 1 MB, against 71.5 and 85.3 on loopback in the same run (medians of six
-> 1 second runs).
-> 
-> I only tested single flows, and no real NIC. The commit was also
-> backported to v6.12.35 and v6.15.4, which I have not tested.
-> 
-> Is this an acceptable cost for loopback, or should the receive buffer
-> still grow when the reader keeps emptying the queue? I can test patches
-> and send my test program.
-> 
-> #regzbot introduced: d59fc95be9d0
-> 
-> I used an AI assistant (Claude) for the bisection, the testing, the
-> analysis and this mail.
-> 
-> Thanks,
-> James
+   106	
+   107	/*
+   108	 * fits_capacity() must ensure that a task will not be 'stuck' on a CPU with
+   109	 * lower capacity for too long. This threshold is the util value at which if
+   110	 * a task becomes always busy it could miss misfit migration load balance
+   111	 * event. So we consider a task is misfit before it reaches this point.
+   112	 *
+   113	 * If there's a pressure on this cpu as returned by get_actual_cpu_capacity(),
+   114	 * then use it as-is without threshold as this is a moving target.
+   115	 */
+   116	static inline bool fits_capacity(unsigned long util, int cpu)
+   117	{
+ > 118		return util < min(cpu_rq(cpu)->fits_capacity_threshold, get_actual_cpu_capacity(cpu));
+   119	}
+   120	
 
-
-possible solution is that we ignore one mss in inq.
-
-
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index ac236ec958a8..e21f5fc22f9e 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -1021,6 +1021,7 @@ void tcp_rcv_space_adjust(struct sock *sk)
-        copied = tp->copied_seq - tp->rcvq_space.seq;
-        /* Number of bytes in receive queue. */
-        inq = tp->rcv_nxt - tp->copied_seq;
-+       inq -= min_t(int, inq, inet_csk(sk)->icsk_ack.rcv_mss);
-        copied -= inq;
-        if (copied <= tp->rcvq_space.space)
-                goto new_measure;
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
