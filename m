@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469282;
-	b=vwb0ifc7OVC7R3GU50JcfR/sqxZs2dUIkpiPGCr5vnQaRw2Pejju/9Vp6pt19iSHu3c9
-	 iP8AI5J486rNLtbeOzpRhzaRbb2rF2w5GxhMqPriKftfmmFdR9RrWDfKmsL8hNKsvxjDa
-	 vUHC2tGfZvZt0Lr5A0ODjSpp4sBf5PahVLnAcAJEAF0i0r1eZen7X7si9ENXDo/YENQIj
-	 Bovns//NV5MiyMy7eEaqyzQWJhFMxI6usi+inS1aidgA8aNbXKsDHDyTavLZEwPFWxLsv
-	 juS9+Bgqokl+AS0y8xHW1v0fsn6S4HdzI19xF/uY3vgS8sSCJB8mlO2flqYNWxhUuhw==
+	t=1798469286;
+	b=TL0S4utJlze+8g9Uo5zbc4RetcKR1vSu6SesogC35YRZ6GGp2QOtwKb0vg1YPhkwtBFa
+	 AZNjJYl2vzzlvjgprNPMdHfkuYEmMcjJ61bmiLtcIPmRMnP9zu64yIsA7oCapAnQKEn9X
+	 /jhHvNf//MHW++8Q/1MvNw997dwj6MtfZWzWWbAOAqu76vTwKhHm0KqAQZ6tzWI/zGUoS
+	 Zmxp5F5nM9ZLhoCye+LHk7d2p4M79Hp3T4e5nCUdjS6YD7Hw5cNdSontLXtdc3D6g33JE
+	 S4z0XHGK5cvS0Jv985LySY6hI74jy7wijeEsSvlS/9G3dM32ySx3XEPa66QqpJ5LxhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469286;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fQoUD0ZIoxyw9ozffk1Hj+f934y8jrM8U3Ahw/HlM9k=;
-	b=n/6ZvEulIWuV8TDkHrucqwv8udBRuh78FgxTww02CP3yu9qyypiOITfBWKHAVuV4YyZa
-	 5CHgj1zRL0Ro7Xuj18+jHBzxrfEQqNssLLF0ynDj0IzJGZpzCQVHbB4uqIGuFbUJzPfrz
-	 J9TwnDIwFRMPj5jb6hj73rcxlCXEaDQ9isQgi05XHCKBPp8ssHLvH1RY+qgzUZ1oZ4G3L
-	 6rjVPeMoRif6vbgVuSaPxb2h84kHN5Kgn5F9j+mgJGrpeMMm/lNx+uH4PYgnrSoM+i9yl
-	 2iy+X94uhr23Kyu4fsA/M8PYieEpWHFAbnxtwYToxKPeVhBvMq7iKxjctKCL39ux/6w==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=oCCbRFfROQzwqpCqqI5Jp7dQz4fXvC71Z5WtRDt2WQo=;
+	b=yJEpKA0y492MtR5gn43DzIGIeK66zLw6cvYp73U3m4d+jOiSiz2kLWyrWVZDrM96lZ27
+	 /+9v9txGIBGu5BheQ+PAxHfFxTqmwiW1UYJ5Lso8fWOgDfpdsV3mVIBaMYMdQKSvomCYm
+	 sIixqJAhqphqz8Aje08R999x6k/PPr8AxanVU06EwRIph/FB/c2SEVTq+CfQa+K47QGbS
+	 bDxSVJocMEaiknvlcXnAxJ6y9HaBDHaJTx1R+dCdVrzwx+yUhDbEjvBW/OSjtqko8ayGh
+	 QXVl7/u11mpZ0tyWunMiM2/HnvHh8dtfHA4F/GqqqWVnVv97t+lJevMBgUV0TF1u1Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=igalia.com;
 	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=qG2pKsS7;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=V+W+mTLt;
 	arc=none smtp.remote-ip=213.97.179.56
 Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD8F606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:48:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD8F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3911B606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:48:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3911B606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=qG2pKsS7
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=V+W+mTLt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
 	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=fQoUD0ZIoxyw9ozffk1Hj+f934y8jrM8U3Ahw/HlM9k=;
-	t=1798469281; x=2113829281; b=qG2pKsS7wOLlgXGv72Zop6rVMBAkUU5Dh6PXGozjWkfXhwZ
-	AwlF4dQ1hBNEHQvn+NaaeObK+Y25xuHyKmPT8NLwRmO92x+q6uFAnHYPk966gjdAIMkHzRRM8vDs7
-	4Hr1scMyBZ8hfmg1X3XUDfYPrktRmBMcvTw6cn4O5lq91oqtkNRgTSU1/RnfAXdY+mOP0BZiJitpo
-	68ifWQNyrEgveoOYNAUPJ8LyxXd7vraWrKS8TNZoUZEgJcECAlAaZL7OyMAIQVPPoiy+DBdkguPWN
-	/IKs0+LAmx1BQDRaGYpFm2MScZ+FvwjQjE+4PFNg5qa6S9LywFC4yHFm0z+cc9/w==;
+	Cc:To:From:From:Reply-To; bh=oCCbRFfROQzwqpCqqI5Jp7dQz4fXvC71Z5WtRDt2WQo=;
+	t=1798469285; x=2113829285; b=V+W+mTLtifLg489JW4JO0hMwG4vjT+qWH9M9mbq0px3cmOp
+	MH97vlOK5f4chb6J8acIw20CQ+o7jp7W5uPox3Ss0kJ2C3+52zPiN6C8/WY32Re78BclzEC9zQUSG
+	7mRPooChUHBVu1IMA3qJW3dP3tPprG9EQ811ZNeLclcJEc8tFo3ZWjgA74/9pKOMN9/PPQ8c77f2B
+	pIfL0YuOd+U8uhYClo1tadkJrtr27tHMMophwP++nWrJt7haoQQzuouuLqCtONu04SBjQal4iZVuD
+	b6t8Wc0W0f1mqzzC7akvbqQZZCr82fFoidbolzGGpzRWEna+w+HOg68slToNmVIw==;
 Received: from [58.29.145.179] (helo=localhost)
 	by fanzine2.igalia.com with esmtpsa 
 	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
 	(envelope-from <changwoo@igalia.com>)
-	id 1xiC0y-0000000AkwR-3fEi;
-	Mon, 28 Dec 2026 15:47:57 +0100
+	id 1xiC14-0000000Akwc-1k1L;
+	Mon, 28 Dec 2026 15:48:03 +0100
 From: Changwoo Min <changwoo@igalia.com>
 To: tj@kernel.org,
 	void@manifault.com,
@@ -56,10 +57,12 @@ Cc: david.dai@linux.dev,
 	kernel-dev@igalia.com,
 	sched-ext@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 0/2] sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
-Date: Mon, 28 Dec 2026 23:47:49 +0900
-Message-ID: <20261228144751.613288-1-changwoo@igalia.com>
+Subject: [PATCH v8 1/2] sched_ext: Check the owner of p->scx.bpf_priv in scx_bpf_task_priv()
+Date: Mon, 28 Dec 2026 23:47:50 +0900
+Message-ID: <20261228144751.613288-2-changwoo@igalia.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261228144751.613288-1-changwoo@igalia.com>
+References: <20261228144751.613288-1-changwoo@igalia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,60 +74,224 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Patches 1-4, 6 and 7 of v6 are in sched_ext/for-7.6. This resends the
-remaining scx_qmap patch on top of a kernel change that makes the lookup
-safe.
+Commit b07817f20c61 ("sched_ext: Add p->scx.bpf_priv for O(1) task
+context lookup") leaves it to the scheduler to check that the value is
+its own. With sub-schedulers, a task can move to another scheduler
+whenever its rq lock isn't held, even in the middle of an op that drops
+the lock. This is too easy to get wrong.
 
-With sub-schedulers, a task can move to another scheduler whenever its rq
-lock isn't held. v7 left it to each scheduler to check that
-p->scx.bpf_priv is its own, and qmap_dispatch() missed a case. It could
-write through another scheduler's value for @prev, as the rq lock can be
-dropped before it gets there. Such a check is too easy to get wrong.
+Record the owner's id and a sequence count next to the value, updated
+under the task's rq lock as with a seqcount. scx_bpf_task_priv() returns
+the value only if the count is even and stable and the id is the
+caller's. The count catches a task that moves away and back. Like
+p->scx.slice_oob, keep only the low 32 bits of the id, so the three
+fields are compact and, where the layout allows, are read from a single
+cacheline.
 
-Patch 1 makes the kernel keep the owner's id and a sequence count next to
-the value, so that scx_bpf_task_priv() returns the value only to its
-owner, as Tejun suggested. Patch 2 is the qmap example on top of it, which
-no longer needs an owner check of its own.
+The reader orders its loads with read barriers. The verifier rejects
+load_acquire on a task pointer that is trusted on one path and RCU on
+another, as in a subprogram called with both.
 
-Two details differ from the suggestion:
-
- - The id is the low 32 bits of the sched id, as with p->scx.slice_oob.
-   That squeezes the value, the id and the count into 16 bytes, so a
-   lookup can read all three from a single cacheline where the layout
-   allows.
-
- - The reads use read barriers, not acquire loads. The verifier rejects
-   load_acquire on a task pointer that is trusted on one path and RCU on
-   another, as in qmap's lookup_task_ctx():
-
-     same insn cannot be used with different pointers
-
-The scx side, updated for v8, uses scx_bpf_task_priv() in its shared task
-data library and in scx_lavd:
-
-  https://github.com/multics69/scx/tree/changwoo/taskc-caching
-
-ChangeLog v7 -> v8:
- - New patch 1 (Tejun).
- - scx_qmap: Take the value with scx_bpf_task_priv() and drop
-   lookup_own_task_ctx().
-
-v7: https://lore.kernel.org/r/20261223130259.311038-1-changwoo@igalia.com
-v6: https://lore.kernel.org/r/20261221052824.545151-1-changwoo@igalia.com
-
-Changwoo Min (2):
-  sched_ext: Check the owner of p->scx.bpf_priv in scx_bpf_task_priv()
-  sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
-
+Suggested-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Changwoo Min <changwoo@igalia.com>
+---
  include/linux/sched/ext.h                | 22 ++++---
  kernel/sched/ext/ext.c                   |  2 +-
  kernel/sched/ext/sub.h                   | 26 ++++++++-
  tools/sched_ext/include/scx/compat.bpf.h | 73 ++++++++++++++++++++++--
- tools/sched_ext/scx_qmap.bpf.c           | 27 ++++++---
- 5 files changed, 123 insertions(+), 27 deletions(-)
+ 4 files changed, 105 insertions(+), 18 deletions(-)
 
-
-base-commit: 1c24a707f9f13aece0e282a38eeff82a5774d7e4
+diff --git a/include/linux/sched/ext.h b/include/linux/sched/ext.h
+index 185cd0d47394..ecedab84059c 100644
+--- a/include/linux/sched/ext.h
++++ b/include/linux/sched/ext.h
+@@ -282,17 +282,23 @@ struct sched_ext_entity {
+ 	 * scheduler's ops.init_task() sets it in scx_init_task_args. It's kept
+ 	 * in @bpf_priv_oob until @p switches to the scheduler, and handed back
+ 	 * in scx_exit_task_args, also when @p never switched. Cleared before
+-	 * ops.exit_task(). Any BPF program can read it, so a tracing program
+-	 * can reach the context of the current task with a single load. A
+-	 * lockless reader can race with ops.exit_task() and see a context
+-	 * being freed or reused, as with any arena object.
++	 * ops.exit_task().
+ 	 *
+-	 * With sub-schedulers, @p may be on another scheduler. A reader
+-	 * holding @p's locks compares scx_task_sched_id() with its
+-	 * scx_bpf_sched_id(). The value and @p's scheduler change in separate
+-	 * stores, so a lockless reader tags the value with its own id instead.
++	 * @bpf_priv_sched_id is the low 32 bits of the id of the scheduler
++	 * @bpf_priv belongs to, see scx_bpf_sched_id(). As with @slice_oob,
++	 * the id is truncated to keep the fields compact. @bpf_priv_seq counts
++	 * their updates and is odd while one is in progress, as with a
++	 * seqcount. Any BPF program can read the three. @p may move to another
++	 * scheduler whenever its rq lock isn't held, so a reader checks that
++	 * @bpf_priv_seq is even and stays the same across the reads, and that
++	 * @bpf_priv_sched_id is its own, as scx_bpf_task_priv() in
++	 * compat.bpf.h does. A lockless reader can still race with
++	 * ops.exit_task() and see a context being freed or reused, as with any
++	 * arena object.
+ 	 */
+ 	u64			bpf_priv;
++	u32			bpf_priv_seq;
++	u32			bpf_priv_sched_id;
+ 	u64			bpf_priv_oob;
+ #endif
+ 
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index d690cca8dec8..c051714fd31b 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -4852,7 +4852,7 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
+ 	 * readers can't find it once ops.exit_task() frees what it points to.
+ 	 */
+ 	args.bpf_priv = p->scx.bpf_priv;
+-	WRITE_ONCE(p->scx.bpf_priv, 0);
++	scx_set_task_bpf_priv(p, 0, 0);
+ #endif
+ 
+ 	if (SCX_HAS_OP(sch, exit_task))
+diff --git a/kernel/sched/ext/sub.h b/kernel/sched/ext/sub.h
+index 8de707c41626..b79e24e2ce1a 100644
+--- a/kernel/sched/ext/sub.h
++++ b/kernel/sched/ext/sub.h
+@@ -12,6 +12,27 @@
+ 
+ #include "internal.h"
+ 
++/*
++ * Follows the seqcount write protocol. Writers hold @p's rq lock, or @p isn't
++ * visible yet. See sched_ext_entity's @bpf_priv for the read side.
++ */
++static inline void scx_set_task_bpf_priv(struct task_struct *p, u64 priv,
++					 u64 sched_id)
++{
++#ifdef CONFIG_64BIT
++	u32 seq = p->scx.bpf_priv_seq;
++
++	WRITE_ONCE(p->scx.bpf_priv_seq, seq + 1);
++	/* Also orders what ops.init_task() stored to what @priv points to */
++	smp_wmb();
++	WRITE_ONCE(p->scx.bpf_priv, priv);
++	WRITE_ONCE(p->scx.bpf_priv_sched_id, (u32)sched_id);
++	/* Readers that see the even count see the new value and id */
++	smp_wmb();
++	WRITE_ONCE(p->scx.bpf_priv_seq, seq + 2);
++#endif
++}
++
+ /*
+  * Also without sub-scheds, as BPF's scx_task_sched_id() reads it. @p's value
+  * for its old sched never reaches @sch, which gets what its ops.init_task()
+@@ -21,11 +42,10 @@ static inline void scx_set_task_sched(struct task_struct *p, struct scx_sched *s
+ {
+ #ifdef CONFIG_64BIT	/* only set from ops.init_task(), see there */
+ 	if (sch) {
+-		/* Lockless readers may dereference the value */
+-		smp_store_release(&p->scx.bpf_priv, p->scx.bpf_priv_oob);
++		scx_set_task_bpf_priv(p, p->scx.bpf_priv_oob, sch->id);
+ 		p->scx.bpf_priv_oob = 0;
+ 	} else {
+-		WRITE_ONCE(p->scx.bpf_priv, 0);
++		scx_set_task_bpf_priv(p, 0, 0);
+ 	}
+ #endif
+ 	rcu_assign_pointer(p->scx.sched, sch);
+diff --git a/tools/sched_ext/include/scx/compat.bpf.h b/tools/sched_ext/include/scx/compat.bpf.h
+index 83d37e51572e..90aa96c9e2bc 100644
+--- a/tools/sched_ext/include/scx/compat.bpf.h
++++ b/tools/sched_ext/include/scx/compat.bpf.h
+@@ -524,24 +524,85 @@ scx_exit_task_args_priv(const struct scx_exit_task_args *args)
+ 
+ struct sched_ext_entity___bpf_priv {
+ 	u64 bpf_priv;
++	u32 bpf_priv_seq;
++	u32 bpf_priv_sched_id;
+ } __attribute__((preserve_access_index));
+ 
+-/* p->scx.bpf_priv, or 0 on kernels without it */
++u64 scx_bpf_sched_id___new(void) __ksym __weak;
++
++/*
++ * Orders the loads before it against those after it. x86 and s390 don't
++ * reorder loads. Elsewhere a fetching atomic, which BPF JITs emit fully
++ * ordered, does.
++ * load_acquire can't be used, as the verifier rejects it on a task pointer
++ * that is trusted on one path and RCU on another.
++ */
++static __always_inline void __scx_smp_rmb(void)
++{
++#if defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_s390)
++	barrier();
++#else
++	volatile u64 v = 0;
++	u64 r;
++
++	/* Use the result, or clang may emit the unordered non-fetching add */
++	r = __sync_fetch_and_add(&v, 0);
++	asm volatile("" :: "r"(r));
++#endif
++}
++
++/*
++ * p->scx.bpf_priv if it belongs to the calling scheduler, 0 otherwise or on
++ * kernels without it. The kernel updates the value, the low 32 bits of its
++ * owner's id and a sequence count together. Read them all with the count even
++ * and unchanged.
++ *
++ * The caller's id is cached in a static shared by all programs in the BPF
++ * object, so the object must not attach more than one scheduler at a time.
++ * Like scx_bpf_sched_id(), only programs that can call scx kfuncs may use it.
++ */
+ static __always_inline u64 scx_bpf_task_priv(const struct task_struct *p)
+ {
+ 	struct sched_ext_entity___bpf_priv *scx = (void *)&p->scx;
++	static u64 own_id;
++	u32 seq, id;
++	u64 priv;
+ 
+-	if (bpf_core_field_exists(scx->bpf_priv))
+-		return READ_ONCE(scx->bpf_priv);
+-	return 0;
++	if (!bpf_core_field_exists(scx->bpf_priv_seq) ||
++	    !bpf_ksym_exists(scx_bpf_sched_id___new))
++		return 0;
++
++	seq = READ_ONCE(scx->bpf_priv_seq);
++	if (seq & 1)
++		return 0;
++	__scx_smp_rmb();
++	id = READ_ONCE(scx->bpf_priv_sched_id);
++	if (unlikely(id != (u32)own_id)) {
++		u64 cur;
++
++		if (!id)
++			return 0;
++		/*
++		 * Unset on first use, stale if this object is detached and
++		 * attached again
++		 */
++		cur = scx_bpf_sched_id___new();
++		if (cur != own_id)
++			own_id = cur;
++		if (id != (u32)cur)
++			return 0;
++	}
++	priv = READ_ONCE(scx->bpf_priv);
++	__scx_smp_rmb();
++	if (READ_ONCE(scx->bpf_priv_seq) != seq)
++		return 0;
++	return priv;
+ }
+ 
+ /*
+  * v7.5: Add scx_bpf_sched_id(). Ids start at 1, increase monotonically and are
+  * never reused. 0 means no scheduler, including on kernels without the kfunc.
+  */
+-u64 scx_bpf_sched_id___new(void) __ksym __weak;
+-
+ static inline u64 scx_bpf_sched_id(void)
+ {
+ 	if (bpf_ksym_exists(scx_bpf_sched_id___new))
 -- 
 2.98.0
 
