@@ -1,73 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798437685;
-	b=3xRxLY9ErguqX4OhIY0NeosKl/RLYeZl4+t672/0j1BJIRsasA5yZIGJLXHanFJse80r
-	 6XBEpuYoEH+JuUguAULab23meoDre+bkGirpO7d4tqg9Y/caGLzkS6uMjsmLbbfv4Zlot
-	 1i67IuhgWg8Dcm5H/nCtqIcun3Lmj1OSwbNWKhfotXZfLQb/+SCsqsOKd9nKqwncLLZxV
-	 aKtRgnSLeWmkEgahi0vaIu+2Eztdj/1G6sLG9IGjqOez2TgqzBm7nXVIti4ez1+8arbm1
-	 ZiBiXqWN4tnhal5LeGM1Zt0ipmaz4+mH2xEiQiul2IOcpF3WtcREAQu+uI4N0rbhbLA==
+	t=1798438310;
+	b=MUPkr9dc6n6cpk0BqbjlGhRrrkuMN0vbO2h5k4vFo2O+oWNu/YGe90+KEKiLP8qF4rZF
+	 LO61LgYLVZiISEOnSstQ43fLechztJXE4Qt8/VfNSTV+UfrONGO9Wfb3mEaOVQpyrwEos
+	 jmh4Q6v5SRJWHWc4qKSUOXPnxsKfYh2FYhtstqmkAlAAVfwuLzSVjnP1g8xG5q25Unkim
+	 dVRcdkur6W53ALI/QXoJPW2T1jPqd1JzF8ryM9sajV9zz2I5tqsaLpN7+4OUIS+bhQ+Fd
+	 9cZiEBATmoRAjukDOYDoo5pqKV2xhO0p5QJypeu0DDgFDmltztmY9rJ7H0UqMwXkzwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798437685;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 X-Debian-User;
-	bh=ZOlgzBWfzHFdd9jVibNVho3yz1Ndd5VMLOkPbL9WV/I=;
-	b=aI7ZcoxJArLshL2JeW+dwkn2nYLiDG7BB6QVaSz/RcQBEuuO8PEenI8Ihw/NLQgMxSo0
-	 WFyaQQgediDNMyWj3m69DHq1mTae57qEBpsNiA/i+bs41AXtK6fDh0ycRP2t/r0XO/RXC
-	 ZL7oBUbsr8TZqyxp0KJO3cFOWgwOddjqE+7mbUTBTW3utxXdkg2T/LyP3JU+rFXDkxSIh
-	 T9OnZlHQ4STgAqKaYKaHTCyh2oPrNeJFiftff38dN38pPrZoeFo6+V5IedJtG4WYrqTLE
-	 NYpRavHSAVT5jX3f98i7E2TQagKj/oVlGWvx5R1aYievfzT+SyU08PC0kOVAjZ8P3sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798438310;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=sLzFZ1ojWWxZ3KHifSXEcAOyr6sqON4mgeODSuEn9jM=;
+	b=Yp4IgcDZUfBfzwgAi4/CxDePS4OM6wnp4LzsVHovLL9MJcspoOIHMyIJUmryDi58mX/A
+	 Tl/1MrjfPA1secM0RgUr2v83elSg1l6jTZi3m1/JyGpVZweYefEbweGHrvghSE851um4W
+	 2vGWJaZKht7LyW0mjSLV7YlRVqo4Mzn2vLh+8seLY9OPnbG+vx27W9WsqjQv4YO9MoGYz
+	 St2HkI58NTav98Ot0MS0yl9J52leBG4IYRIn4iavahSH0e8+3ihbJbC3ZZVLINTCYVVWO
+	 YGdN2zdepBMywnfn4bEtH0ZJoDmf8uTcY17H6avDsdH5xKR4IpUlmmCNvevqsCX/63A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=KVHP7Yib;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Yk6mxtz8;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6C0606A31F;
-	Mon, 28 Dec 2026 06:01:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6C0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5154D606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:11:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5154D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=KVHP7Yib
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Type:MIME-Version:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=ZOlgzBWfzHFdd9jVibNVho3yz1Ndd5VMLOkPbL9WV/I=; b=KVHP7YibL+Sj4/l4cA37LD73bt
-	UbLvDo6fZq303RPtYQ1JMt7pzzDvLZMvavsgdX8CjXCxKGz6PWQOgVFhZXcxJk6mHjw3Cye1+CHki
-	Cs7lqqNvRAhkuicYQ0CRaVnf7zJiYApau8PRqFMBF00HO9da657lko1TqCX72bMqcc+ceVULRjibC
-	1Pmb2T6HfAFwSlc+tqTBRHCyYs2mOKN50CCr1G7ps6KPUyPaCDDCtMo45Z5H8h6WDuCbcWs3bn4Wx
-	D4obKqEbgilGGJjA6rHmkNFuk4GHyGpManwB8ujfmpqtqXhpbaUE9uftWZrn6CEmZvZPX6ScwhvdZ
-	eKz3f0tg==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <carnil@debian.org>)
-	id 1xi3n3-005zex-0R;
-	Mon, 28 Dec 2026 06:01:01 +0000
-Received: by eldamar.lan (Postfix, from userid 1000)
-	id AB06FDC0B59; Mon, 28 Dec 2026 07:00:59 +0100 (CET)
-Date: Mon, 28 Dec 2026 07:00:59 +0100
-From: Salvatore Bonaccorso <carnil@debian.org>
-To: Jouni =?iso-8859-1?Q?H=F6gander?= <jouni.hogander@intel.com>,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Yk6mxtz8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=sL
+	zFZ1ojWWxZ3KHifSXEcAOyr6sqON4mgeODSuEn9jM=; b=Yk6mxtz8CnaaWNhwZX
+	YGDUJ0LtS36dLZz8bcQIYRwP+O9lrbk834uyr1DUIzZ71Si6kDLi+VdmcuZCMNS7
+	lzbBtpmpUOhwywjAPoar+RX6oBnRR/1DpiV7tFnPGrW2luWycFhpUDm0nYdPw1xM
+	SCSLTanSy1PMuU5D+T9fMBj54=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDnj69u_TFrTSkORQ--.16938S3;
+	Mon, 28 Dec 2026 14:10:57 +0800 (CST)
+From: oushixiong1025@163.com
+To: Thomas Zimmermann <tzimmermann@suse.de>
+Cc: Dave Airlie <airlied@redhat.com>,
+	Sean Paul <sean@poorly.run>,
 	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Mika Kahola <mika.kahola@intel.com>,
-	Andrea Bolognani <eof@kiyuko.org>
-Cc: 1158226@bugs.debian.org, stable@vger.kernel.org,
-	regressions@lists.linux.dev, Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Uma Shankar <uma.shankar@intel.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	intel-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [regression] f1f5942c3fda ("drm/i915/display: Flush the fbdev
- frontbuffer") breaks unl0kr on Surface Go 2 tablet
-Message-ID: <179843746433.653814.4167467911350292851@eldamar.lan>
+	Maxime Ripard <mripard@kernel.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Shixiong Ou <oushixiong@kylinos.cn>
+Subject: [PATCH 2/2] [RFC] drm/udl: Defer damage upload to a plane damage worker
+Date: Mon, 28 Dec 2026 14:10:40 +0800
+Message-Id: <20261228061040.414278-2-oushixiong1025@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261228061040.414278-1-oushixiong1025@163.com>
+References: <20261228061040.414278-1-oushixiong1025@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,90 +69,209 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Debian-User: carnil
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnj69u_TFrTSkORQ--.16938S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtrykWF13AF1ktr4xGFWxZwb_yoWxZry3pF
+	45AF98trW5tFs8Wa47Cw42yrW3Ca1xKa48KrW8G39a9F15Kry7Cas5AF93uF45JrWDW3W3
+	Xr9FyryDC3Wjkr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jI1v3UUUUU=
+X-CM-SenderInfo: xrxvxxx0lr0wirqskqqrwthudrp/xtbC4RHC0Wsx-XHM7gAA3X
 
-Control: forwarded -1 https://lore.kernel.org/regressions/179843746433.653814.4167467911350292851@eldamar.lan
+From: Shixiong Ou <oushixiong@kylinos.cn>
 
-Hi
+Convert udl to drm_plane_damage_worker. The USB transfer no longer runs
+from atomic_update(), but from a workqueue at a rate limited by the
+display refresh. Drop the shadow-plane state, which is no longer needed
+now that the worker maps the framebuffer itself.
 
-Andrea Bolognani reported in Debian (https://bugs.debian.org/1158226)
-that after commit f1f5942c3fda ("drm/i915/display: Flush the fbdev
-frontbuffer") unl0kr on Surface Go 2 tablet does not displayed
-correctly anymore.
+Cancel pending damage flushes on suspend and before tearing down the
+URB list.
 
-He did as well test 7.4-rc6 at time of writing and the regression was
-there on mainline as well. The bisect result shows f1f5942c3fda
-("drm/i915/display: Flush the fbdev as the culprit in
-https://bugs.debian.org/1158226#27.
+Signed-off-by: Shixiong Ou <oushixiong@kylinos.cn>
+---
+ drivers/gpu/drm/udl/udl_drv.c     |  3 ++
+ drivers/gpu/drm/udl/udl_drv.h     |  3 ++
+ drivers/gpu/drm/udl/udl_main.c    |  3 ++
+ drivers/gpu/drm/udl/udl_modeset.c | 62 +++++++++++++++----------------
+ 4 files changed, 39 insertions(+), 32 deletions(-)
 
-For reference quoting the original report:
+diff --git a/drivers/gpu/drm/udl/udl_drv.c b/drivers/gpu/drm/udl/udl_drv.c
+index 1922988625eb..11f202a6c5bb 100644
+--- a/drivers/gpu/drm/udl/udl_drv.c
++++ b/drivers/gpu/drm/udl/udl_drv.c
+@@ -29,6 +29,9 @@ static int udl_usb_suspend(struct usb_interface *interface,
+ 	if (ret)
+ 		return ret;
+ 
++	/* Stop damage flushing before the USB device goes to sleep */
++	drm_plane_damage_worker_cleanup(&udl->damage_worker);
++
+ 	udl_sync_pending_urbs(udl);
+ 	return 0;
+ }
+diff --git a/drivers/gpu/drm/udl/udl_drv.h b/drivers/gpu/drm/udl/udl_drv.h
+index 145bb95ccc48..6e8c94ec2eea 100644
+--- a/drivers/gpu/drm/udl/udl_drv.h
++++ b/drivers/gpu/drm/udl/udl_drv.h
+@@ -16,6 +16,7 @@
+ 
+ #include <drm/drm_connector.h>
+ #include <drm/drm_crtc.h>
++#include <drm/drm_plane_damage_worker.h>
+ #include <drm/drm_device.h>
+ #include <drm/drm_encoder.h>
+ #include <drm/drm_framebuffer.h>
+@@ -59,6 +60,8 @@ struct udl_device {
+ 	struct drm_connector connector;
+ 
+ 	struct urb_list urbs;
++
++	struct drm_plane_damage_worker damage_worker;
+ };
+ 
+ #define to_udl(x) container_of(x, struct udl_device, drm)
+diff --git a/drivers/gpu/drm/udl/udl_main.c b/drivers/gpu/drm/udl/udl_main.c
+index 17950fe3a0ec..9e6aaf1a7b95 100644
+--- a/drivers/gpu/drm/udl/udl_main.c
++++ b/drivers/gpu/drm/udl/udl_main.c
+@@ -380,6 +380,9 @@ int udl_init(struct udl_device *udl)
+ 
+ int udl_drop_usb(struct udl_device *udl)
+ {
++	/* No more damage flushes once the URB list is gone */
++	drm_plane_damage_worker_cleanup(&udl->damage_worker);
++
+ 	udl_free_urb_list(udl);
+ 
+ 	return 0;
+diff --git a/drivers/gpu/drm/udl/udl_modeset.c b/drivers/gpu/drm/udl/udl_modeset.c
+index 02138457a97b..3196ab5a7a0d 100644
+--- a/drivers/gpu/drm/udl/udl_modeset.c
++++ b/drivers/gpu/drm/udl/udl_modeset.c
+@@ -9,15 +9,15 @@
+  */
+ 
+ #include <linux/bitfield.h>
++#include <linux/iosys-map.h>
+ 
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_atomic_helper.h>
+ #include <drm/drm_crtc_helper.h>
+-#include <drm/drm_damage_helper.h>
++#include <drm/drm_plane_damage_worker.h>
+ #include <drm/drm_drv.h>
+ #include <drm/drm_edid.h>
+ #include <drm/drm_fourcc.h>
+-#include <drm/drm_gem_atomic_helper.h>
+ #include <drm/drm_gem_framebuffer_helper.h>
+ #include <drm/drm_gem_shmem_helper.h>
+ #include <drm/drm_modeset_helper_vtables.h>
+@@ -202,12 +202,12 @@ static long udl_log_cpp(unsigned int cpp)
+ }
+ 
+ static int udl_handle_damage(struct drm_framebuffer *fb,
+-			     const struct iosys_map *map,
++			     const struct iosys_map *data,
+ 			     const struct drm_rect *clip)
+ {
+ 	struct drm_device *dev = fb->dev;
+ 	struct udl_device *udl = to_udl(dev);
+-	void *vaddr = map->vaddr; /* TODO: Use mapping abstraction properly */
++	void *vaddr = data->vaddr; /* TODO: Use mapping abstraction properly */
+ 	int i, ret;
+ 	char *cmd;
+ 	struct urb *urb;
+@@ -249,6 +249,22 @@ static int udl_handle_damage(struct drm_framebuffer *fb,
+ 	return 0;
+ }
+ 
++/*
++ * Flush callback of the damage worker. Uploads the accumulated damage
++ * area from the framebuffer's current content to the device.
++ */
++static void udl_damage_flush(struct drm_plane_damage_worker *worker,
++			     struct drm_framebuffer *fb,
++			     struct iosys_map *data,
++			     const struct drm_rect *clip)
++{
++	int ret;
++
++	ret = udl_handle_damage(fb, data, clip);
++	if (ret)
++		drm_warn(fb->dev, "Failed to flush plane damage: %d\n", ret);
++}
++
+ /*
+  * Primary plane
+  */
+@@ -282,38 +298,15 @@ static int udl_primary_plane_helper_atomic_check(struct drm_plane *plane,
+ static void udl_primary_plane_helper_atomic_update(struct drm_plane *plane,
+ 						   struct drm_atomic_commit *state)
+ {
+-	struct drm_device *dev = plane->dev;
+-	struct drm_plane_state *plane_state = drm_atomic_get_new_plane_state(state, plane);
+-	struct drm_shadow_plane_state *shadow_plane_state = to_drm_shadow_plane_state(plane_state);
+-	struct drm_framebuffer *fb = plane_state->fb;
++	struct udl_device *udl = to_udl(plane->dev);
+ 	struct drm_plane_state *old_plane_state = drm_atomic_get_old_plane_state(state, plane);
+-	struct drm_atomic_helper_damage_iter iter;
+-	struct drm_rect damage;
+-	int ret, idx;
+-
+-	if (!fb)
+-		return; /* no framebuffer; plane is disabled */
+-
+-	ret = drm_gem_fb_begin_cpu_access(fb, DMA_FROM_DEVICE);
+-	if (ret)
+-		return;
+-
+-	if (!drm_dev_enter(dev, &idx))
+-		goto out_drm_gem_fb_end_cpu_access;
+-
+-	drm_atomic_helper_damage_iter_init(&iter, old_plane_state, plane_state);
+-	drm_atomic_for_each_plane_damage(&iter, &damage) {
+-		udl_handle_damage(fb, &shadow_plane_state->data[0], &damage);
+-	}
+-
+-	drm_dev_exit(idx);
++	struct drm_plane_state *plane_state = drm_atomic_get_new_plane_state(state, plane);
+ 
+-out_drm_gem_fb_end_cpu_access:
+-	drm_gem_fb_end_cpu_access(fb, DMA_FROM_DEVICE);
++	drm_plane_damage_worker_update(&udl->damage_worker, old_plane_state,
++				       plane_state);
+ }
+ 
+ static const struct drm_plane_helper_funcs udl_primary_plane_helper_funcs = {
+-	DRM_GEM_SHADOW_PLANE_HELPER_FUNCS,
+ 	.atomic_check = udl_primary_plane_helper_atomic_check,
+ 	.atomic_update = udl_primary_plane_helper_atomic_update,
+ };
+@@ -322,7 +315,9 @@ static const struct drm_plane_funcs udl_primary_plane_funcs = {
+ 	.update_plane = drm_atomic_helper_update_plane,
+ 	.disable_plane = drm_atomic_helper_disable_plane,
+ 	.destroy = drm_plane_cleanup,
+-	DRM_GEM_SHADOW_PLANE_FUNCS,
++	.atomic_create_state = drm_atomic_helper_plane_create_state,
++	.atomic_duplicate_state = drm_atomic_helper_plane_duplicate_state,
++	.atomic_destroy_state = drm_atomic_helper_plane_destroy_state,
+ };
+ 
+ /*
+@@ -543,6 +538,9 @@ int udl_modeset_init(struct udl_device *udl)
+ 	ret = drm_mode_config_create_initial_state(dev);
+ 	if (ret)
+ 		return ret;
++
++	drm_plane_damage_worker_init(&udl->damage_worker, dev, udl_damage_flush);
++
+ 	drmm_kms_helper_poll_init(dev);
+ 
+ 	return 0;
+-- 
+2.25.1
 
-> From: Andrea Bolognani <eof@kiyuko.org>
-> Date: Fri, 18 Dec 2026 18:58:21 +0100
-> Subject: Bug#1158226: linux-image-amd64: Version 7.3.8 breaks unl0kr on Surface Go 2 tablet
-> Message-ID: <ayVznX31L28xgGv3@meyneth>
-> 
-> Source: linux
-> Version: 7.3.8-1
-> Severity: normal
-> X-Debbugs-Cc: debian-amd64@lists.debian.org
-> User: debian-amd64@lists.debian.org
-> Usertags: amd64
-> 
-> After upgrading my Surface Go 2 tablet running testing from kernel
-> 7.3.7 to 7.3.8, unl0kr (which is used to input the LUKS password) is
-> no longer displayed correctly.
-> 
-> Instead of being presented with the unl0kr screen right away, the
-> display quickly flashes, then the following messages are shown on the
-> console:
-> 
->   stty: standard input: cannot perform all requested operations
->   Ignoring invalid config file /usr/share/unl0kr/unl0kr.conf
-> 
-> After ~10s, unl0kr is actually displayed, but it appears inert: the
-> mouse pointer does not move when interacting with the touchpad,
-> on-screen buttons do not react when pressed, and the cursor in the
-> text entry does not periodically blink.
-> 
-> Despite appearances, unl0kr is actually operational: punching in the
-> LUKS password via the keyboard attached to the tablet allows to
-> proceed with booting, and even touch input is usable despite the lack
-> of visual feedback.
-> 
-> Messing with keyboard input can restore parts of the UI. For example,
-> switching to other ttys with Ctrl+Alt+F2 and similar can make the
-> text entry appear, complete with blinking cursor, after which further
-> keyboard input is reflected as expected. Touching the screen can also
-> sometimes make the corresponding part of the UI appear.
-> 
-> These symptoms remind me of #1124634, which I had filed several
-> months ago and affected the same hardware. The issues described there
-> are no longer present in the booted system, but the early boot
-> situation is somewhat similar.
-> 
-> The error messages reported above are likely red herrings. It is true
-> that the keyscript for unl0kr calls the stty command several times:
-> 
->   https://salsa.debian.org/DebianOnMobile-team/buffybox/-/blob/debian/latest/debian/initramfs/scripts/unl0kr-keyscript
-> 
-> However, I've played back the recording of a successful boot and
-> verified they show up in that case too; they simply disappear quickly
-> because unl0kr is displayed pretty much right away.
-> 
-> I've also tried the most recent kernel available in testing, 7.3.9,
-> and can confirm that the behavior is the same.
 
-The regression is thus as well present in the 7.3 series (where it was
-noticed first as the problematic commit was backported).
+No virus found
+		Checked by Hillstone Network AntiVirus
 
-#regzbot: introduced: f1f5942c3fdac3bb553d0019f60d11ca35f9b836
-#regzbot: link: https://bugs.debian.org/1158226
-
-Andrea is on recipients here as well in case he needs to perform some
-testing.
-
-Regards,
-Salvatore
