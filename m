@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439479;
-	b=v50GFHpM5owJzIJAHQFs1nnaGrVtdAe7CJiDKPZtHQUH6A9aB1G5zAZgztHNWD1wNxIm
-	 xeIFpuhhc6SXA62CuEc2sTpjIOOekmIbmsfYkzqqXuyUo6LKv6Jzx288dFWhQB8skQxmH
-	 oen+myinMc/JAdeH9iHTm2A+uIgEVSmEhZC5SikJJdXR7yER1mBaBq60SXprmxPM4R4L/
-	 mwARPL4ar04KniQd/50U0qKeww2zWTIooSyXVDmGu5mXgaGcFHAkHp3uGbZ0RvNYNGtin
-	 kneN+IwHWdOmAGZ22EcNnRbuxaNjsN1+qHITyvkIDhwqP8nR7DNYJIkV3h2Rd0NeO+g==
+	t=1798439482;
+	b=QLDAj302xr4l9CeC5CCfJxmu80gb8f+DimKKp/O1di4VYNH183GrEy3wDuU4MvPO9dF2
+	 GSOcNWhRr8Q0A3/t68Mwp3AJFlknZ4PajnuyiuBE5GQvZAsAeNsTEmkDmWnkt47X+jU9B
+	 aT0e5+QkVvrFAkOLvav6wAwwN3IAzbBgQOoYuWHO4PciwfQ0WaCscqDcPezKZiK4hMZmK
+	 jo1exPk5LBwiE/Ngqh8PZVIXunOBK6z+YNieBqD3iQzh92fOTWK6/ALSZ2e5SylInvIRb
+	 1iuWuedTsyqOxMPcrN6pGcXvt/BJTDKNgQOAOUGAwrTvXN9uQCtolBuilZGKu+50whQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439482;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=fPJVnPAAff1czta+4QROqk0bW7VEL8oWCLRBseO5Jis=;
-	b=ZRs2Hh9aJY8ztRpl2B6TH+90fK2nvszXVId0hq0KJ75F4iZweCplLQzPwMjwmM4yV6fi
-	 7+7EwUv9zVWMBk/zOlsNdOzMwCaSeAlX1TKFOZxIWd1YGpfIbKoGDQ7zmXmerGXteN6IC
-	 HfjOFKWbMepmjLMUXCOcYzXE9B2AiuWnoTOS43zgoabm7V6j9jZUe/uj8l5FOaienKZs8
-	 HJv4UYSUnEaPsULr/pTQl3Sm+aZVpzCkqLIDifwsDIizitMctvmDbRt5P+xg9G1Jm3JWr
-	 CT8bq4d2XL4oO3UP45vKhbTVtgC6mllIswWuvgdtTqqSt4cfFSo/wC0MPawzMplLwUQ==
+	bh=QBA/SMLn3rdm9A35/GPDyUnceacjgeC9YEqTB21rYf0=;
+	b=e8uTusZMG5oqjqe3whyl3Yrtoe3GrWdYNAB39KTs2pzApySK6tUT1ntaRMbSG4Qa56Lf
+	 jww2hmEBAB7aronNfZ53kZILGcqMI4FF4TC/lwM6HHYMr2Yen0SD0sHxQ9sHFIDM2QXMK
+	 bCdL/ce6YH6od/ZYiRNIWZmG7SvNdw8iXkUB9ulVuiEe4MNFf4DleEKNIqUrEF1SMk4xi
+	 O7bDQ09mh6QY2LQ60ARXL8W86gBZdLvhVsbowpAy73WSXFJd8jRRWITzLyFudOCDzq2lg
+	 Nn/i3Fy8c+E3hYFPIHXwokCwxLfyCRzAcKJmmPtLsdFKr5aX6Cjs/6dEDGS87ngfIuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hP3FRcf+;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TMC7DAzL;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B6C606A692;
-	Mon, 28 Dec 2026 06:31:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B6C606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1867C606A684;
+	Mon, 28 Dec 2026 06:31:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1867C606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hP3FRcf+
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TMC7DAzL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=fP
-	JVnPAAff1czta+4QROqk0bW7VEL8oWCLRBseO5Jis=; b=hP3FRcf+IBehIme0r9
-	ICzXEvqnckOxFG1sTiPEOgPuHflVbFUcqCSjJfjpikWOdd3bum4pjWwSxTfPVhR3
-	8ZrFg9mPruLxlUYDG6B3+of+YAl0Ac/UZzqkZdH7jbHcCv5BDSJ4X7CJvIImKmo4
-	6sx7ya22x6qMW0OFNmFYylGqo=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=QB
+	A/SMLn3rdm9A35/GPDyUnceacjgeC9YEqTB21rYf0=; b=TMC7DAzLkH0YQlKLMA
+	jqDNiwbHAWNUMC/AxV85gFKe/ljFoJLQDuFw4lbqeepX2N9vpForHOiWrLAUAhov
+	gfis6Qjw2ZuoVfDhjSya46U/+yjo0lUB0QOVu+3PIugklfnEYU0kMMMOng1l6bR2
+	O8Q40Cp8NoeDD3CLIKGjKHGrE=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgAn6Si+ATJr1t5FOg--.7597S2;
-	Mon, 28 Dec 2026 14:29:19 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S9;
+	Mon, 28 Dec 2026 14:28:37 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: maarten.lankhorst@linux.intel.com
 Cc: mripard@kernel.org,
@@ -67,9 +67,9 @@ Cc: mripard@kernel.org,
 	freedreno@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 12/13] drm/msm/dsi: fix AHB clock staying enabled across suspend
-Date: Mon, 28 Dec 2026 14:29:15 +0800
-Message-ID: <20261228062915.1664-1-riverzhou2000@163.com>
+Subject: [PATCH 7/13] drm/msm/dsi/phy: 7nm: configure slave PHY clock dividers before PLL start
+Date: Mon, 28 Dec 2026 14:28:19 +0800
+Message-ID: <20261228062827.1604-7-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <01-drm-msm-cover-20261228@163.com>
 References: <01-drm-msm-cover-20261228@163.com>
@@ -83,243 +83,82 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgAn6Si+ATJr1t5FOg--.7597S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtF15tw1UtryxCFyrJr1xAFb_yoW3Jr48pF
-	WUt3yYyrWkJas2gws3AwnrC3WYkw4ftay3tr9xG3Zava47Jr1jyFsavr1j9Fn8tr92kFy7
-	XFs7JFyDuF40vFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jmzuXUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wHX22syAcHnxgAA3e
+X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S9
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1xAFy7GFy7XFyUur4xCrg_yoW5tr4DpF
+	W8tw1jk3yqyF97WrsrXF4DZrZ5CF1SqFWxtF17Kw13Can3t345GrW5C3s5GFy3Cr97uFsr
+	X3sFkayDXF1FvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jctxDUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BXM0GsyAZUVsAAA3N
 
-From: Arpit Saini <arpit.saini@oss.qualcomm.com>
+From: Jiekai He <i@seaslug.moe>
 
-pm_clk_suspend()/resume() only call clk_disable()/clk_enable() for the
-AHB ("iface") clock, never clk_unprepare(), so prepare_count never
-reaches 0. The clock (and its source) stays reported as enabled
-through s2idle suspend even though the display stack is fully
-suspended:
+In bonded dual-DSI mode, msm_dsi_phy_enable() resets both PHYs and then
+explicitly skips msm_dsi_phy_pll_restore_state() for MSM_DSI_PHY_SLAVE.
+In dsi_pll_7nm_vco_prepare(), the driver enables PLL bias, digital reset,
+global clock, and RBUF_CTRL on the slave PHY, but never reprograms the
+slave PHY's CMN_CLK_CFG0 divider or CMN_CLK_CFG1 DSICLK_SEL fields.
 
-  disp_cc_mdss_ahb_clk [19200000] ->
-    disp_cc_mdss_ahb_clk_src [19200000] ->
-    bi_tcxo [19200000] -> xo-board [76800000]
-  disp_cc_mdss_ahb_clk_src [19200000] ->
-    bi_tcxo [19200000] -> xo-board [76800000]
+As a result, after PHY reset on a 7nm bonded C-PHY link (SM8250 / Lenovo
+TB-9707F), the slave PHY remains at its reset defaults for these fields
+(CMN_CLK_CFG0 = 0xf1, DSICLK_SEL = 0) while the master PHY runs with
+CMN_CLK_CFG0 = 0x11 and DSICLK_SEL = 3.
 
-Calling clk_prepare_enable()/clk_disable_unprepare() directly from the
-PHY's runtime_suspend/runtime_resume is not safe either, since it can
-deadlock against the PHY's own PLL clocks taking the global CCF
-prepare_lock during clk_prepare()/clk_unprepare().
+Match the hardware programming sequence in dsi_pll_7nm_vco_prepare()
+before asserting CMN_PLL_CNTRL: mirror the master PHY's pix_clk_div
+(DIV_CTRL_7_4) with bit_clk_div = 1 (DIV_CTRL_3_0) to the slave PHY's
+CMN_CLK_CFG0, and mirror the master PHY's DSICLK_SEL to the slave PHY's
+CMN_CLK_CFG1. Mirroring the master's current DSICLK_SEL rather than
+hardcoding a value keeps the sequence valid for both D-PHY and C-PHY
+configurations.
 
-Fix this by moving clk_prepare()/clk_unprepare() out of the runtime PM
-path. clk_enable()/clk_disable() (spinlock only) stay in
-runtime_suspend/runtime_resume. clk_prepare()/clk_unprepare() move to
-suspend_late/resume_early, avoiding the prepare_lock collision and
-actually dropping prepare_count to 0. DPM_FLAG_NO_DIRECT_COMPLETE
-ensures these hooks always run on sleep.
+After this change, both cold boot and suspend/resume converge cleanly to:
+  dsi0_phy: CMN_CLK_CFG0 = 0x11, CMN_CLK_CFG1 = 0x33
+  dsi1_phy: CMN_CLK_CFG0 = 0x11, CMN_CLK_CFG1 = 0x37
 
-Fixes: 0b3ccb76b95b ("drm/msm/dsi: Fix 14nm DSI PHY PLL Lock issue")
-Signed-off-by: Arpit Saini <arpit.saini@oss.qualcomm.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/758449/
-Link: https://lore.kernel.org/r/20261006-dsi-ahb-clk-suspend-fix-v1-1-67da848e1b0a@oss.qualcomm.com
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Fixes: 1ef7c99d145c ("drm/msm/dsi: add support for 7nm DSI PHY/PLL")
+Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
- drivers/gpu/drm/msm/dsi/phy/dsi_phy.c | 132 ++++++++++++++++++++++++--
- drivers/gpu/drm/msm/dsi/phy/dsi_phy.h |   4 +
- 2 files changed, 127 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
-index e7815d69a..ffa9c3101 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.c
-@@ -3,9 +3,9 @@
-  * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+index 43f9182a3..59a740303 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
+@@ -500,6 +500,20 @@ static int dsi_pll_7nm_vco_prepare(struct clk_hw *hw)
+ 	if (pll_7nm->slave)
+ 		dsi_pll_enable_pll_bias(pll_7nm->slave);
+ 
++	if (pll_7nm->slave) {
++		u32 cfg0 = readl(pll_7nm->phy->base + REG_DSI_7nm_PHY_CMN_CLK_CFG0);
++		u32 cfg1 = readl(pll_7nm->phy->base + REG_DSI_7nm_PHY_CMN_CLK_CFG1);
++
++		/* Mirror pix_clk_div (DIV_CTRL_7_4) and force slave bit_clk_div = 1 */
++		dsi_pll_cmn_clk_cfg0_write(pll_7nm->slave,
++					   (cfg0 & DSI_7nm_PHY_CMN_CLK_CFG0_DIV_CTRL_7_4__MASK) |
++					   DSI_7nm_PHY_CMN_CLK_CFG0_DIV_CTRL_3_0(1));
++		dsi_pll_cmn_clk_cfg1_update(pll_7nm->slave,
++					    DSI_7nm_PHY_CMN_CLK_CFG1_DSICLK_SEL__MASK,
++					    cfg1);
++		wmb(); /* ensure slave clock divider/mux config lands before PLL start */
++	}
++
+ 	/* Start PLL */
+ 	writel(BIT(0), pll_7nm->phy->base + REG_DSI_7nm_PHY_CMN_PLL_CNTRL);
+ 
+@@ -721,9 +735,9 @@ static int dsi_7nm_set_usecase(struct msm_dsi_phy *phy)
+ 
+ /*
+  * The post dividers and mux clocks are created using the standard divider and
+- * mux API. Unlike the 14nm PHY, the slave PLL doesn't need its dividers/mux
+- * state to follow the master PLL's divider/mux state. Therefore, we don't
+- * require special clock ops that also configure the slave PLL registers
++ * mux API. In bonded mode, dsi_pll_7nm_vco_prepare() mirrors the master PHY's
++ * pixel divider and DSICLK_SEL (with bit_clk_div = 1) to the slave PHY before
++ * starting the PLL, so special slave-aware clock ops are not required here.
   */
- 
-+#include <linux/clk.h>
- #include <linux/clk-provider.h>
- #include <linux/platform_device.h>
--#include <linux/pm_clock.h>
- #include <linux/pm_runtime.h>
- #include <dt-bindings/phy/phy.h>
- 
-@@ -610,6 +610,105 @@ static int dsi_phy_get_id(struct msm_dsi_phy *phy)
- 	return -EINVAL;
- }
- 
-+static int dsi_phy_prepare_ahb_clk(struct msm_dsi_phy *phy)
-+{
-+	int ret;
-+
-+	if (clk_is_enabled_when_prepared(phy->ahb_clk) || phy->ahb_clk_prepared)
-+		return 0;
-+
-+	ret = clk_prepare(phy->ahb_clk);
-+	if (!ret)
-+		phy->ahb_clk_prepared = true;
-+
-+	return ret;
-+}
-+
-+static void dsi_phy_unprepare_ahb_clk(struct msm_dsi_phy *phy)
-+{
-+	if (phy->ahb_clk_prepared) {
-+		clk_unprepare(phy->ahb_clk);
-+		phy->ahb_clk_prepared = false;
-+	}
-+}
-+
-+static int dsi_phy_runtime_suspend(struct device *dev)
-+{
-+	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
-+
-+	if (phy->ahb_clk_enabled) {
-+		clk_disable(phy->ahb_clk);
-+		phy->ahb_clk_enabled = false;
-+	}
-+
-+	if (clk_is_enabled_when_prepared(phy->ahb_clk))
-+		dsi_phy_unprepare_ahb_clk(phy);
-+
-+	return 0;
-+}
-+
-+static int dsi_phy_runtime_resume(struct device *dev)
-+{
-+	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
-+	int ret;
-+
-+	if (clk_is_enabled_when_prepared(phy->ahb_clk)) {
-+		ret = clk_prepare_enable(phy->ahb_clk);
-+		if (ret)
-+			return ret;
-+
-+		phy->ahb_clk_prepared = true;
-+	} else {
-+		/* Do not enable an unprepared clock after a failed system resume. */
-+		if (!phy->ahb_clk_prepared)
-+			return -EIO;
-+
-+		ret = clk_enable(phy->ahb_clk);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	phy->ahb_clk_enabled = true;
-+
-+	return 0;
-+}
-+
-+static int dsi_phy_suspend_late(struct device *dev)
-+{
-+	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
-+	int ret;
-+
-+	ret = pm_runtime_force_suspend(dev);
-+	if (ret)
-+		return ret;
-+
-+	/* Runtime PM is quiesced, so it is safe to release preparation now. */
-+	dsi_phy_unprepare_ahb_clk(phy);
-+
-+	return 0;
-+}
-+
-+static int dsi_phy_resume_early(struct device *dev)
-+{
-+	struct msm_dsi_phy *phy = dev_get_drvdata(dev);
-+	int ret, resume_ret;
-+
-+	ret = dsi_phy_prepare_ahb_clk(phy);
-+	/* Balance force_suspend even if restoring preparation failed. */
-+	resume_ret = pm_runtime_force_resume(dev);
-+
-+	return ret ?: resume_ret;
-+}
-+
-+static void dsi_phy_release_ahb_clk(void *data)
-+{
-+	struct msm_dsi_phy *phy = data;
-+
-+	/* Runtime PM is either not enabled yet or has already been quiesced. */
-+	dsi_phy_runtime_suspend(&phy->pdev->dev);
-+	dsi_phy_unprepare_ahb_clk(phy);
-+}
-+
- static int dsi_phy_driver_probe(struct platform_device *pdev)
+ static int pll_7nm_register(struct dsi_pll_7nm *pll_7nm, struct clk_hw **provided_clocks)
  {
- 	struct msm_dsi_phy *phy;
-@@ -683,17 +782,31 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, phy);
- 
--	ret = devm_pm_runtime_enable(dev);
-+	phy->ahb_clk = msm_clk_get(pdev, "iface");
-+	if (IS_ERR(phy->ahb_clk))
-+		return dev_err_probe(dev, PTR_ERR(phy->ahb_clk),
-+				     "Unable to get iface clk\n");
-+
-+	/*
-+	 * As a clock provider, the PHY can be runtime-resumed with the CCF
-+	 * prepare_lock held. Keep clocks with separate enable operations
-+	 * prepared across runtime PM, and only unprepare them during system
-+	 * sleep (dsi_phy_suspend_late()/dsi_phy_resume_early()).
-+	 */
-+	ret = dsi_phy_prepare_ahb_clk(phy);
- 	if (ret)
--		return ret;
-+		return dev_err_probe(dev, ret, "Unable to prepare iface clk\n");
- 
--	ret = devm_pm_clk_create(dev);
-+	ret = devm_add_action_or_reset(dev, dsi_phy_release_ahb_clk, phy);
- 	if (ret)
- 		return ret;
- 
--	ret = pm_clk_add(dev, "iface");
--	if (ret < 0)
--		return dev_err_probe(dev, ret, "Unable to get iface clk\n");
-+	/* Even a runtime-suspended PHY must release preparation for sleep. */
-+	dev_pm_set_driver_flags(dev, DPM_FLAG_NO_DIRECT_COMPLETE);
-+
-+	ret = devm_pm_runtime_enable(dev);
-+	if (ret)
-+		return ret;
- 
- 	if (phy->cfg->ops.pll_init) {
- 		ret = phy->cfg->ops.pll_init(phy);
-@@ -712,7 +825,8 @@ static int dsi_phy_driver_probe(struct platform_device *pdev)
- }
- 
- static const struct dev_pm_ops dsi_phy_pm_ops = {
--	SET_RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
-+	RUNTIME_PM_OPS(dsi_phy_runtime_suspend, dsi_phy_runtime_resume, NULL)
-+	LATE_SYSTEM_SLEEP_PM_OPS(dsi_phy_suspend_late, dsi_phy_resume_early)
- };
- 
- static struct platform_driver dsi_phy_platform_driver = {
-@@ -720,7 +834,7 @@ static struct platform_driver dsi_phy_platform_driver = {
- 	.driver     = {
- 		.name   = "msm_dsi_phy",
- 		.of_match_table = dsi_phy_dt_match,
--		.pm = &dsi_phy_pm_ops,
-+		.pm = pm_ptr(&dsi_phy_pm_ops),
- 	},
- };
- 
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
-index d2277a976..63d30a257 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy.h
-@@ -107,6 +107,10 @@ struct msm_dsi_phy {
- 	phys_addr_t lane_size;
- 	int id;
- 
-+	struct clk *ahb_clk;
-+	bool ahb_clk_prepared;
-+	bool ahb_clk_enabled;
-+
- 	struct regulator_bulk_data *supplies;
- 
- 	struct msm_dsi_dphy_timing timing;
 -- 
 2.43.0
 
