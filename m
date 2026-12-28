@@ -1,48 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798434915;
-	b=u1g+Es4/5LRvpXsTpJh2QpGhWPIyUAuiloTAelwW5co/64ToPv77/qoqhRhXodM3QfQM
-	 fqktnZuwhKVv7PIO+DdtJDlL7orez93bGV/SxW+ywpg7Ok7eZMQOi8KfQCnkv7MEhT+sQ
-	 7y1BUgR5EtDWl9CPwIjwLoH27Vr7L+qXWWVsOs1803njetcYt3Tyx/q6WeCbPNbwfwuOx
-	 pLQf6g/wlTNnnWhf6DJGk9u/Vu/qUg8dAJvytfmnhYtPf6BbQC3w6BA+rvuU68M8zmGG0
-	 c8hLfgyecHdDYbf1QE4l25ievkal/YX1+h9LhdRa8sCL3ZhvdQF9V7LvhzSsKot2sCw==
+	t=1798435070;
+	b=C2MoqXKyx4HSGd831J3lFm95K8B4iUOIuXSi563xKpqingA2ycya5yx8MW7MB6IF/nVD
+	 VQRdT9wlhITZrrbN0MHPous+sZvyRvkeqkNloIw2TfuC552EuuDfOMrXKAZ74cJ1UIFd9
+	 cxlQs8B3V8wfGFB+WC3PzHK8jEhHnsBMMjQgYwpP3hkDGjfx7DBHX8Vgqwi+DmTxbEqrM
+	 H+V6xgp8CZ8EQEBL/vLigWGuai+tQLoPi9YnwzzGH1YB5Srs9M7IWEERKuPaTLUoFWj2g
+	 w7SBAknCLYInjGS/Tktd8v5sK/U8V6riSS8dZ5TC7jHk6mMxt4c8quTvWtQDZ6rQ6Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798434915;
-	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
-	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=DXS98pgBNTJQ/xVTp6ftHTjlkFWaiFV01H9nUDC599k=;
-	b=jZDTvGp1D+X03ZXL2RoZo2YBdFql+kO0ZlOVq8+WnLO8nAu6g5XD2auyzm2c8R5fGxuS
-	 kaZovJ7W0AeUUOThJeBYhAG6CQwx9uqvpqKgPX3L8rcrl8DM59i90KAjtidVZetgrMpP9
-	 PfgIfZHRvRcPB+g/paca8EzsNHO1bqcuLvqJJBykU+lJNk5wWdqdm+bjVe6mwu0jDbppG
-	 7Vi7//4Uck0H6GRO7gU3ovv9zNWh7i8vSJTca+43ln4x5z9Z9ENiRohRunDyRrh51WBju
-	 jhlYV9OAAWyEJMd2Bb5G41lPLYD0+Ox13XrxX4OvkxK+DfeXD3WL5mYKS1C+LFCcDNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798435070;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9qZe1S37jHikT5DB5RJcbCPxsKwvgZYI9ZLc3HwFWwQ=;
+	b=nyKek+VYe5iw03nlL8OGQi9wpYnBqJ+D+kvS+bP6pfE2PJXv4a7W1/AmEwibHgX+Ut9L
+	 +Q3jpOlwfqBV8HA0MFZSOrIQo/7RHAASokPiCrwnVg7qvM9ZqPj6EJ/Vj43BbvJc0LLmT
+	 ZWFZi0Gs9h6Gf1eQedhPSuBx1n1+5Hgc1tEoot0k2egO7ZrZJB4u+M7YbAhwnc/feKZBO
+	 Ab0NQKYj/n+80B3y8sxxZgKwZjpPrhPTiBI7rrLdV5lVo3eQyDhzqd1G35f/MCd4QfEFK
+	 O4V4mwXZztOTsa6uGyofwM8iPdF6whxUdzSEjcOrRJNCgN4dpDtFJtbgYZLMz0Nx9NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csu.edu.cn;
-	spf=pass smtp.mailfrom=csu.edu.cn;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2DD2C606A684;
-	Mon, 28 Dec 2026 05:15:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DD2C606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
-Received: from klc666$csu.edu.cn ( [100.64.107.108] ) by ajax-webmail-app2
- (Coremail) ; Mon, 28 Dec 2026 13:15:01 +0800 (GMT+08:00)
-Date: Mon, 28 Dec 2026 13:15:01 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
-To: song@kernel.org, yukuai@fygo.io
-Cc: magiclinan@didiglobal.com, xiao@kernel.org, linux-raid@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: [BUG] md: refcount use-after-free in
- sysfs_break_active_protection() via concurrent array_state=clear
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
- 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Khn6Wp74;
+	arc=none smtp.remote-ip=95.215.58.151
+Received: from out-151.mta1.migadu.com (out-151.mta1.migadu.com [95.215.58.151])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40E5606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:17:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D40E5606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Khn6Wp74
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=vvCJi5vB7knFZjs5WFLqCosWP/lm2pnSCcaC9iIvlps=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798435066; v=1; x=1799039866;
+ b=Khn6Wp74KOHONdsJUQhzULFCCMF+AQsP7eV7vjtESxMTA6AekLh0WCLU36zVbNolYpPqTkuA
+ WNNc3QXBPROSNv21uAQOxoFKjqyfJFliQbJsoGQUWFXNDeq+9twrluIaFrQrXVyGsp5ZECRgO32
+ T9mETASSWP3rVRzTakaBG8wc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b7484d1b3ad2f0ca;
+	Mon, 28 Dec 2026 05:17:46 +0000
+X-Mizu-Trace-ID: b7484d1b3ad2f0ca
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 28 Dec 2026 05:17:37 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, u.kleine-koenig@baylibre.com,
+	siratul.islam@linux.dev, maxwell@maxwelld.cc,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH v5 1/2] dt-bindings: iio: chemical: Add aosong acd10
+Message-ID: <20261228051737.GA1781199@u5ce4748bae3b54.ant.amazon.com>
+References: <cover.1797825470.git.akhilesh.patil@linux.dev>
+ <7a740caba51bce5a6015d679829b993fe5ed047c.1797825470.git.akhilesh.patil@linux.dev>
+ <20261223-supportive-kind-bull-d1b080@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,72 +70,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <5363948c.11b1c.1a2bb12ce20.Coremail.klc666@csu.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:FEDFygD3r9NV8DFrgjimAA--.21731W
-X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAQcOAmsvqFo1agABsi
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWDJw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223-supportive-kind-bull-d1b080@quoll>
 
-IEhpLAoKICAgIEkgYW0gcmVwb3J0aW5nIGEgcmVmY291bnQgdXNlLWFmdGVyLWZyZWUgKGByZWZj
-b3VudF90OiBhZGRpdGlvbiBvbiAwOwogICAgdXNlLWFmdGVyLWZyZWVgLCBmb2xsb3dlZCBieSBg
-c2F0dXJhdGVkYCBhbmQgYHVuZGVyZmxvdzsgdXNlLWFmdGVyLWZyZWVgCiAgICB3YXJuaW5ncykg
-cmVwcm9kdWNlZCBvbiBMaW51eCA3LjMuMSBpbiBgZHJpdmVycy9tZC9tZC5jYCAoYG1kX2F0dHJf
-c3RvcmUoKWApLgoKICAgIEFuYWx5c2lzOgogICAgSW4gYGRyaXZlcnMvbWQvbWQuYzo2MTQ3LTYx
-NTZgOgoKICAgICAgICBpZiAoZW50cnktPnN0b3JlID09IGFycmF5X3N0YXRlX3N0b3JlICYmIGNt
-ZF9tYXRjaChwYWdlLCAiY2xlYXIiKSkKICAgICAgICAgICAga24gPSBzeXNmc19icmVha19hY3Rp
-dmVfcHJvdGVjdGlvbihrb2JqLCBhdHRyKTsKCiAgICAgICAgc3Bpbl9sb2NrKCZhbGxfbWRkZXZz
-X2xvY2spOwogICAgICAgIGlmICghbWRkZXZfZ2V0KG1kZGV2KSkgewogICAgICAgICAgICBzcGlu
-X3VubG9jaygmYWxsX21kZGV2c19sb2NrKTsKICAgICAgICAgICAgaWYgKGtuKQogICAgICAgICAg
-ICAgICAgc3lzZnNfdW5icmVha19hY3RpdmVfcHJvdGVjdGlvbihrbik7CiAgICAgICAgICAgIHJl
-dHVybiAtRUJVU1k7CiAgICAgICAgfQogICAgICAgIHNwaW5fdW5sb2NrKCZhbGxfbWRkZXZzX2xv
-Y2spOwoKICAgIEFsdGhvdWdoIHRoZSBleGl0IHBhdGggYWxyZWFkeSByZXN0b3JlcyBhY3RpdmUg
-cHJvdGVjdGlvbiBiZWZvcmUKICAgIGBtZGRldl9wdXQoKWAgKGxpbmVzIDYxNjQtNjE2NiksIHRo
-ZSBlbnRyeSBwYXRoIHN0aWxsIGNhbGxzCiAgICBgc3lzZnNfYnJlYWtfYWN0aXZlX3Byb3RlY3Rp
-b24oa29iaiwgYXR0cilgICpiZWZvcmUqIGFjcXVpcmluZyBhCiAgICByZWZlcmVuY2UgdmlhIGBt
-ZGRldl9nZXQobWRkZXYpYC4gQmVjYXVzZQogICAgYHN5c2ZzX2JyZWFrX2FjdGl2ZV9wcm90ZWN0
-aW9uKClgIHVuY29uZGl0aW9uYWxseSBpbnZva2VzCiAgICBga29iamVjdF9nZXQoa29iailgLCB3
-aGVuIG11bHRpcGxlIHRocmVhZHMgY29uY3VycmVudGx5IHdyaXRlIGAiY2xlYXIiYAogICAgdG8g
-YC9zeXMvYmxvY2svbWRYL21kL2FycmF5X3N0YXRlYCwgb25lIHRocmVhZCBjYW4gY29tcGxldGUg
-dGVhcmRvd24gYW5kCiAgICBkcm9wIGBtZGRldi0+a29iamAncyByZWZjb3VudCB0byAwIHdoaWxl
-IGFub3RoZXIgdGhyZWFkIGlzIGFib3V0IHRvIGNhbGwKICAgIGBzeXNmc19icmVha19hY3RpdmVf
-cHJvdGVjdGlvbigpYCAtPiBga29iamVjdF9nZXQoKWAsIHRyaWdnZXJpbmcKICAgIGByZWZjb3Vu
-dF90OiBhZGRpdGlvbiBvbiAwOyB1c2UtYWZ0ZXItZnJlZWAgYW5kIHN1YnNlcXVlbnQgcmVmY291
-bnQKICAgIHNhdHVyYXRpb24vdW5kZXJmbG93IHdhcm5pbmdzLgoKICAgIFJlcHJvZHVjdGlvbiAo
-My8zIHdpdGhpbiB+MSBzZWNvbmQ7IDAvMSBvbiBjb250cm9sKToKICAgIDEuIENvbmN1cnJlbnRs
-eSBvcGVuL2Nsb3NlIGAvZGV2L21kOWAgd2hpbGUgbXVsdGlwbGUgdGhyZWFkcyB3cml0ZQogICAg
-ICAgYCJjbGVhclxuImAgdG8gYC9zeXMvYmxvY2svbWQ5L21kL2FycmF5X3N0YXRlYC4KICAgIDIu
-IFdpdGhpbiB+MSBzZWNvbmQsIHRoZSBrZXJuZWwgbG9ncyBgcmVmY291bnRfdDogYWRkaXRpb24g
-b24gMDsKICAgICAgIHVzZS1hZnRlci1mcmVlYCBpbiBga29iamVjdF9nZXQoKWAgPC0gYHN5c2Zz
-X2JyZWFrX2FjdGl2ZV9wcm90ZWN0aW9uKClgCiAgICAgICA8LSBgbWRfYXR0cl9zdG9yZSgpYCwg
-Zm9sbG93ZWQgYnkgYHJlZmNvdW50X3Q6IHNhdHVyYXRlZGAgYW5kCiAgICAgICBgcmVmY291bnRf
-dDogdW5kZXJmbG93OyB1c2UtYWZ0ZXItZnJlZWAuCgogICAgQXMgYSBjb250cm9sIG9uIHRoZSBz
-YW1lIGtlcm5lbCwgcnVubmluZyB0aGUgZXhhY3Qgc2FtZSBjb25jdXJyZW50IGxvb3AKICAgIHdy
-aXRpbmcgYCJpbmFjdGl2ZVxuImAgaW5zdGVhZCBvZiBgImNsZWFyXG4iYCBjb21wbGV0ZXMgY2xl
-YW5seSB3aXRoCiAgICB6ZXJvIHdhcm5pbmdzLgoKICAgIFN1Z2dlc3RlZCBmaXg6CiAgICBBY3F1
-aXJlIHRoZSBgbWRkZXZgIHJlZmVyZW5jZSB2aWEgYG1kZGV2X2dldChtZGRldilgIHVuZGVyCiAg
-ICBgYWxsX21kZGV2c19sb2NrYCAqYmVmb3JlKiBjYWxsaW5nIGBzeXNmc19icmVha19hY3RpdmVf
-cHJvdGVjdGlvbihrb2JqLAogICAgYXR0cilgIHNvIHRoYXQgYHN5c2ZzX2JyZWFrX2FjdGl2ZV9w
-cm90ZWN0aW9uKClgIGFuZAogICAgYHN5c2ZzX3VuYnJlYWtfYWN0aXZlX3Byb3RlY3Rpb24oKWAg
-YXJlIHN0cmljdGx5IG5lc3RlZCB3aXRoaW4KICAgIGBtZGRldl9nZXQoKWAgLyBgbWRkZXZfcHV0
-KClgLgoKICAgIFRoaXMgY2FuIGJlIHJlcHJvZHVjZWQgb246CiAgICBIRUFEIGNvbW1pdDogNzlh
-OTA3NjA5ZDUzZDVjZDY0NWI0MmMxMTU1MGQyOTVkNDNhYmY5OQogICAgZ2l0IHRyZWU6IHN0YWJs
-ZS9saW51eCAodGFnIHY3LjMuMSkKICAgIGtlcm5lbCB2ZXJzaW9uOiA3LjMuMS1jZnV6ei1kZWJ1
-Z2xpc3QgIzIgUFJFRU1QVChsYXp5KSAoUUVNVSB4ODZfNjQsIEtBU0FOKQogICAgcmVwb3J0OiBo
-dHRwczovL3Bhc3RlYmluLmNvbS9yYXcvTDRLZjBRUTIKICAgIGNvbnNvbGUgb3V0cHV0OiBodHRw
-czovL3Bhc3RlYmluLmNvbS9yYXcvWjczdXdSaTkKICAgIGtlcm5lbCBjb25maWc6IGh0dHBzOi8v
-cGFzdGViaW4uY29tL3Jhdy9FMjVpdnpnNQogICAgQyByZXByb2R1Y2VyOiBodHRwczovL3Bhc3Rl
-YmluLmNvbS9yYXcvYXh0amFHNGsKCiAgICBbICAgMTMuMDU5NTE0XSByZWZjb3VudF90OiBhZGRp
-dGlvbiBvbiAwOyB1c2UtYWZ0ZXItZnJlZS4KICAgIFsgICAxMy4wNTk1MjBdIFdBUk5JTkc6IGxp
-Yi9yZWZjb3VudC5jOjI1IGF0IHJlZmNvdW50X3dhcm5fc2F0dXJhdGUrMHhhZC8weDExMCwgQ1BV
-IzE6IHJlcHJvLzIzMwogICAgWyAgIDEzLjA5NTg5M10gIGtvYmplY3RfZ2V0KzB4MTM1LzB4MTUw
-CiAgICBbICAgMTMuMDk1ODkzXSAgc3lzZnNfYnJlYWtfYWN0aXZlX3Byb3RlY3Rpb24rMHgxZS8w
-eGQwCiAgICBbICAgMTMuMDk4MDAzXSAgbWRfYXR0cl9zdG9yZSsweDFlMi8weDJmMAogICAgWyAg
-IDEzLjEzMDQzMF0gcmVmY291bnRfdDogc2F0dXJhdGVkOyBsZWFraW5nIG1lbW9yeS4KICAgIFsg
-ICAxMy4xMzA0MzRdIFdBUk5JTkc6IGxpYi9yZWZjb3VudC5jOjIyIGF0IHJlZmNvdW50X3dhcm5f
-c2F0dXJhdGUrMHg5NS8weDExMCwgQ1BVIzE6IHJlcHJvLzIzNAogICAgWyAgIDEzLjE5NTM1OV0g
-cmVmY291bnRfdDogdW5kZXJmbG93OyB1c2UtYWZ0ZXItZnJlZS4KICAgIFsgICAxMy4xOTUzNjRd
-IFdBUk5JTkc6IGxpYi9yZWZjb3VudC5jOjI4IGF0IHJlZmNvdW50X3dhcm5fc2F0dXJhdGUrMHhj
-NS8weDExMCwgQ1BVIzE6IHJlcHJvLzIzMgogICAgWyAgIDEzLjIyNTE2N10gIG1kX2F0dHJfc3Rv
-cmUrMHgyNjcvMHgyZjAKCiAgICBCZXN0IHJlZ2FyZHMsCiAgICBsaW5nY2hlbiBLb25n
+On Wed, Dec 23, 2026 at 09:22:39AM +0100, Krzysztof Kozlowski wrote:
+> On Mon, Dec 21, 2026 at 04:47:17AM +0000, Akhilesh Patil wrote:
+> >  
+> > +AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
+> > +M:	Akhilesh Patil <akhilesh.patil@linux.dev>
+> > +S:	Maintained
+> > +F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+> > +
+> >  AOSONG AGS02MA TVOC SENSOR DRIVER
+> 
+> Fix this order while placing your new entry.
+
+Sure. I will place new driver entry alphabetically in the MAINTAINERS 
+file in v6.
+
+> 
+> >  M:	Anshul Dalal <anshulusr@gmail.com>
+> 
+> Best regards,
+> Krzysztof
+> 
