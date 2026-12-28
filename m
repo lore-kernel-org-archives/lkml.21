@@ -1,73 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470696;
-	b=jbSd/7nfVy1sFICBnR84s5lyUjEPbvJ1+BZ9zXekxY8komOTaaGOMi4DmZ9y89c4ekxN
-	 FRN+mf1ETQtKNTZItXEmqBRRG5QLcsjqgJ6fzQqY/8u8uflabmYRPRAhozLHn4An7KF2S
-	 Euot1eyiJzGARQ/KCjI76rjL3+t0wkErstUM+jRuoWkIW4vqFlMEC4xcqv1LYTCkN4CUH
-	 qsdP5ZlvJjAW4A6TACGIA7PkpFeg5ohWk8Knd5ugbisPkOC7E/xXh8YIFeb6YT7BsHdPt
-	 Y633qG4MReF2taXWigXbKtLfYUbYU8LACsiIFVkYWbIReeVWgvtiZpsD33BGilr/q+Q==
+	t=1798470698;
+	b=L/KiCo2DAuH2sEViPub+xGrcOv313FCL09ZxpwPdIogdcSEAIklaTZCuPCx6ByD8qCN1
+	 MHeKkb4kj55Tq0CUk7JOACK464nUDCtC33WW5TUh0weaoIi2z1ITBn1TTqwSooUNU9OdH
+	 /PqMzIj1iEMeKnVqIzBK2cu/yJaiL1MqO+qhMjDWGjDwu8ZhibQ1v3woYJ5VgazC8Nhqh
+	 RB4QpvA8Rt5DtcmHK3Cdq7qrbHcflfOSjWYROkNjCCUpEpo/uWjUS0rhdIspK25LgiiZv
+	 RfADDE08/O4QZ2YBJChBxa7vZB+Kcl2yCLk4faYOzWIVMp8TOBwTIgV37BIEqQh3mwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470696;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=OZ0GPR6Ae4yHOWttW5Zrd8Xaj1jRlsoeojhzPp8RY94=;
-	b=PtmxPiSNFDTATkeWdT8euhqgD6CjL9LXiJ4RF93gCDMcfWsTJws9kBGQHqs6SioFuu5c
-	 FMUDtiLMKlsorolYEowhvSLW0jrqGtSTIqbVZiMypNhA4TN4hGkU1lIbQgaBpKWvWrN0U
-	 +KWYzpMLZQ0F60JC0tAk/fN2zRsoqeL6OUUgnf9QWky4fenRftTBU2fp+2uU8EpnMeooJ
-	 nQVFIPTwQj2BNWRDT2stKpzBZ3uw4U/8c4SgdqiTP44SVjoRKh0BosEQUsXzu0gW3F6tW
-	 0QCO8oQLrjxF8dJDkV5cBoY4sTG4agsTcUS1HX9n6sEqZ2P2oujLFDSB3VqGdFc+PNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470698;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=t2gt4TY1E8/oZM4vJcK2UFuXP5DpLu7NgePhDFQ6dsI=;
+	b=ttWKNLiGEZ+StuKMFVj//xs2U0Prn9qpS48ZEoUDN9ULeKZwE9rtvp18kyNTQn/sUz1y
+	 jIiBsppyvEbsSa8kv+Rpk7/UU7py9VIYhGXuadb409owSQupkCUEGdQ6azsQ3m25Kjv1x
+	 50jYOrYaAlG5qph1IfKMMgk3Uqnxmv8oxaNcr0QxgqyifC7JYK75L9QG3e7qoLeevcwCB
+	 v1tuSp3F0y2Q/txQ34gN4v9M5afAel/8QDWea6uVnlt5nV+Py7hsG8hV32Y6LQH+IK9ZL
+	 8+KJbtb9qbmrDoV3ZEJuheE8zhtjMBURHicpy+cJwdulzOA6EyWYFhyq3ht1kf9KGSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPu3OzMR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="tQT/5mPe";
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95901606A683;
-	Mon, 28 Dec 2026 15:11:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE07D606A699
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 15:11:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE07D606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPu3OzMR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E91CE1F000DA;
-	Mon, 28 Dec 2026 15:11:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798470696;
-	bh=OZ0GPR6Ae4yHOWttW5Zrd8Xaj1jRlsoeojhzPp8RY94=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=MPu3OzMRunnGc3D/rBuE3UBAE/IUIR2G8jst36bbJ1WHO6UlxT9J2GnEHhMdmE73r
-	 vdkCacsfXPnsN3uIdwsp/9HwPkRKJ4bxzVB9sYTORJvIOqyTiaKUfPpPlkPhcMtw/w
-	 1ubTjQTzeAB5F9eAiUi2YIVorJpb2bufbZi+/gotHQwIDUpRF6XBhh7KSf22nuaoMB
-	 1xK6vEoX/HAXCJ/4x/3ih39NlB8ZiTT76eFR1toybVtlYT7J/iWRzRhncHlaouD8wC
-	 9fW8Epdy9mucYnTUk8NK2gIDiWYmXBUzKkxGwgzNDXcfR76KC3d9ZwADldcMr1BzvH
-	 oBvV3lSbscrmw==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 41DEDF40066;
-	Mon, 28 Dec 2026 10:11:35 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Mon, 28 Dec 2026 10:11:35 -0500
-X-ME-Sender: <xms:J3wya25arNzdVVUvbEwYYbCsX6IHuqd1iAwEK-xZbd_E_ASo0wq0VA>
-    <xme:J3wya6somGtOnY-xzrt_ce4C0mwcrreSKORdFjcOHNijyAuGu4i--zIpvYGQ7avvT
-    KH4DQhb2531zNVAcWiFlSr01hbGuXnI4IoYAl6h6icXfLoZcVbX5U3d>
-X-ME-Proxy-Cause: dmFkZTGYF3JbjWv55JkfUfh/jYASBdk7VNFK1P9Skoin6Up91gQ9OfjqX5QzLj8NWvGxxO
-    +foO/IwnSB42EVYcLuPn26rGm37NdSb0tlXyRSfDTITvEyyG3+AliX0WPfywvP5S8hNKif
-    8alAzBC+TaM1lGzkiVHWEQGVOrnt4OOlzNDG7fDCW6sdt6Bh2IPKNy9xGHuNoiUj1gsNmv
-    rd82oanEP26k9oDCbzKWn/uAvjNIwcgwR9JnbzTyQ7dglzjYypQ3MGwhsoWpPCIlRqWB++
-    hChRPmVtlnx8BxrO6+HXF278n8Qx1yGvtNRj+QwMavRL1wxXHBUNZ+pHb7t9X6tkg6I8mU
-    q4Eq8N/vtkx7TaKEFFE9coD8jUMQLDVYw5qsuUq2ictawGca/N1RV7Aa47eg5f/5m2uT7W
-    O0EKXzm8IJAmB09NhwrMzP5Sh2FV+yNZPlmkbTc8S/1HQY5K/2x9CLGhqBaIqEyiIHLqFu
-    SKK1Pxa9jIBUUyy3VM1s2pBHmlfq5CfZ29cBsu0oUDEfpIMry9+buK2G75h6o2CTBdkNl+
-    jJ3ct+tcTOzSIN5IsINSCnJjj+5qfGPBsWBmNTekrkeQOrkVRodTxUwJwrC4Tra27+btaa
-    Nx7UNHprPhz+tf2w8QN8en1AIFPJXKfjDpZLQsNCZmm0fuw6z+FhJahqmH+Q
-X-ME-Proxy: <xmx:J3wya3I1rV9BxG6gQH4ifqvnjuODysgM_ibzrsTGOZuWPY8aQCl1Nw>
-    <xmx:J3wyaxrNSeHBZO_KjxCjg9omemR2IM6bawIegXsoBN2u7pZE0kSE6w>
-    <xmx:J3wya9u6k3OwywHZk-E3Xqka0l__fHLx2udjelW7gXCnp0s0Sj-Nkw>
-    <xmx:J3wyazKdVSl1yaOOAuz_Og7-js57VQuzJIeJRUNwjAYvwsI8ZIBujQ>
-    <xmx:J3wya0q9tERsbWANatTzFJWM8bknW7GnUdAweCDyXMTuoaykk7c8_uES>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 1CC7D7839B2; Mon, 28 Dec 2026 10:11:35 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=tQT/5mPe
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261228151135euoutp02d2dcc0608b6a5e1d59cb14c7c5bafa7b~1c5G9-JV02884028840euoutp026
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 15:11:35 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261228151135euoutp02d2dcc0608b6a5e1d59cb14c7c5bafa7b~1c5G9-JV02884028840euoutp026
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798470696;
+	bh=t2gt4TY1E8/oZM4vJcK2UFuXP5DpLu7NgePhDFQ6dsI=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=tQT/5mPeeU4rzXbg/dttKTHAxGHfDBtH3+nHufhIEyUpTkWA6bzEp3QRFxCE+kSTu
+	 HAha6Z2AHA8p8XArPVfsa5/EWF3rnXd2Br4F1FJpOIyKChVsvkdkmvexTU9MgiXsMN
+	 zC1g3cB3zRD1i0Ffph3ivTFDo/2DcNO5xX3+y5Fc=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261228151135eucas1p232bba7a38a63b65bee3d5efe15452452~1c5GufRsS2231322313eucas1p2T;
+	Mon, 28 Dec 2026 15:11:35 +0000 (GMT)
+Received: from [192.168.1.44] (unknown [106.210.136.40]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261228151135eusmtip25d0c72cbc4d71d15bca341a2c1e52ba8~1c5GdJE8H1077910779eusmtip2E;
+	Mon, 28 Dec 2026 15:11:35 +0000 (GMT)
+Message-ID: <3d1a3d6b-0e16-45b6-81e1-b92a38a9b4ec@samsung.com>
+Date: Mon, 28 Dec 2026 16:11:35 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,159 +64,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AqVyUWd1heco
-Date: Mon, 28 Dec 2026 10:11:14 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: luob87709@gmail.com
-Cc: "Jeff Layton" <jlayton@kernel.org>,
- "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Message-Id: <50636ef6-5edd-4db4-b96f-57e3b4852a72@slotpi15m67>
-In-Reply-To: 
- <179845953719.383.14510169410070925043.sunrpc-svcsock-callback-lock-v1@b4>
-References: 
- <179845953719.383.14510169410070925043.sunrpc-svcsock-callback-lock-v1@b4>
-Subject: Re: [PATCH] SUNRPC: serialize socket callbacks with sk_callback_lock in
- svcsock
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
-
-Hello, thanks for the report.
-
-
-> - __udp_enqueue_schedule_skb() invokes sk->sk_data_ready() in softirq
->   context without lock_sock() or bh_lock_sock(),
-> - TCP listening sockets invoke parent->sk_data_ready() from
->   tcp_child_process() without locking the parent socket, and
-> - sock_wfree() invokes sk->sk_write_space() without lock_sock().
->
-> As a result, svc_data_ready(), svc_write_space(),
-> svc_tcp_listen_data_ready(), and svc_tcp_state_change() can read
-> sk->sk_user_data concurrently with svc_sock_detach() and dereference
-> svsk after svc_sock_free() has freed it:
-
-None of the three callers listed invokes sk_state_change. Is there a
-caller of sk_state_change that does not hold the socket lock? If not,
-the description shouldn't list svc_tcp_state_change() as affected.
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5] pwm: Don't read the chip after dropping the
+ reference in __pwm_put()
+To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	shyckless@gmail.com
+Cc: linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, Miguel Ojeda
+	<ojeda@kernel.org>, rust-for-linux@vger.kernel.org
+Content-Language: en-US
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+In-Reply-To: <azGhf8TPpW4fqlHb@monoceros>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261228151135eucas1p232bba7a38a63b65bee3d5efe15452452
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261227234315eucas1p21c5dd284d357cae1442347451a116fe4
+X-EPHeader: CA
+X-CMS-RootMailID: 20261227234315eucas1p21c5dd284d357cae1442347451a116fe4
+References: <20261225-pwm-v5-1-6d77a02b349e@gmail.com>
+	<CGME20261227234315eucas1p21c5dd284d357cae1442347451a116fe4@eucas1p2.samsung.com>
+	<azGhf8TPpW4fqlHb@monoceros>
 
 
-> Fixes: 069c225b8820 ("SUNRPC: lock the socket while detaching it")
 
-Commit 069c225b8820 added lock_sock() and the sk_user_data = NULL
-store to svc_sock_detach(). The callbacks read sk_user_data without a
-lock before that commit as well, so it narrowed this race and did not
-introduce it. Is there an earlier commit this tag should name?
+On 12/28/26 00:43, Uwe Kleine-König wrote:
+> Hello,
+> 
+> On Fri, Dec 25, 2026 at 03:25:00PM +0000, Suyuan Wang via B4 Relay wrote:
+>> From: Suyuan Wang <stevewong@hust.edu.cn>
+>>
+>> __pwm_put() drops the chip reference the consumer took and then reads the
+>> chip to drop the module reference:
+>>
+>> 	put_device(&chip->dev);
+>> 	module_put(chip->owner);
+>>
+>> If that put_device() drops the last reference, the chip is freed and
+>> module_put() reads freed memory.
+>>
+>> Usually it is not the last reference. An open /dev/pwmchipX keeps the
+>> chip device alive, and a consumer that is linked to the provider with a
+>> managed device link is unbound before the provider puts the chip.
+>>
+>> It can be the last one when the provider's probe fails after
+>> devm_pwmchip_add(). A consumer can get the PWM while the provider is
+>> still probing, for example through a pwm_lookup table; the device link
+>> is then created in the consumer-probe state. When the provider's probe
+>> fails, devres removes the chip and drops the provider's reference, but
+>> the device link only becomes dormant and the consumer stays bound. When
+>> the consumer is unbound later, its pwm_put() drops the last reference.
+>>
+>> With a test driver that forces this order, KASAN reports:
+>>
+>>   BUG: KASAN: slab-use-after-free in __pwm_put+0x21c/0x260
+>>   Read of size 8 at addr ff11000004b85530 by task swapper/0/1
+>>    __pwm_put+0x21c/0x260
+>>    devm_pwm_release+0x23/0x40
+>>
+>> Read chip->owner before put_device() and drop the module reference
+>> afterwards. The module reference has to be dropped last: Rust PWM
+>> drivers set chip->dev.release to a callback in the provider module, so
+>> the module must stay loaded until put_device() has returned.
+>>
+>> Found with a static analysis tool and checked by hand.
+>>
+>> Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
+>> Cc: stable@vger.kernel.org
+>> Reported-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+>> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+>> ---
+>> +	/*
+>> +	 * This is used only once, but it must be read before chip->dev is
+>> +	 * passed to put_device() as that might free chip.
+>> +	 */
+>> +	struct module *owner = chip->owner;
+>>  
+>>  	/*
+>>  	 * Trigger a warning if a consumer called pwm_put() twice.
+>> @@ -2038,7 +2043,13 @@ static void __pwm_put(struct pwm_device *pwm)
+>>  
+>>  	put_device(&chip->dev);
+>>  
+>> -	module_put(chip->owner);
+>> +	/*
+>> +	 * module_put() must be done after put_device() because
+>> +	 * rust/kernel/pwm.rs sets chip->dev.release to a callback in the
+>> +	 * provider module, so the module could go away before the release
+>> +	 * callback runs.
+>> +	 */
+> 
+> @Michal: Is this accurate? I wonder: If put_device() drops a reference
+> that isn't the last (and thus the release callback is supposed to run
+> later), can it happen that module_put() drops the last reference and
+> thus the registered release callback points to potentially freed memory?
+> 
+> This concern is orthogonal to the fix in the patch under discussion, so
+> I'm applying it to pwm/fixes anyhow.
+> 
+> Best regards
+> Uwe
+> 
+>> +	module_put(owner);
+>>  }
 
+Yeah the comment is accurate.
 
-> diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
-> index 48c4c0ad720e..682970e6c737 100644
-> --- a/net/sunrpc/svcsock.c
-> +++ b/net/sunrpc/svcsock.c
-> @@ -345,20 +345,24 @@ static void svc_sock_secure_port(struct svc_rqst *rqstp)
->   */
->  static void svc_data_ready(struct sock *sk)
->  {
-> -	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
-> +	void (*odata)(struct sock *sk) = NULL;
-> +	struct svc_sock	*svsk;
->
->  	trace_sk_data_ready(sk);
->
-> +	read_lock_bh(&sk->sk_callback_lock);
-> +	svsk = sk->sk_user_data;
+The release callback lives in the driver module. Normally it runs before
+the module is unloaded. With CONFIG_DEBUG_KOBJECT_RELEASE it can run
+after, and that crashes. I reproduced this with a minimal Rust PWM
+module, insmod + rmmod.
 
-svc_data_ready() runs each time TCP queues received data on a
-connected socket. Taking a BH-disabled rwlock there costs two atomic
-operations on sk_callback_lock for every call, even when the lock is
-not contended. I'd like to find a way to keep that cost out of the
-socket receive path -- or the patch description / cover letter
-should include measurements that demonstrate the performance cost
-of the patch, as it is currently proposed, is acceptable.
-
-<hand waving>
-
-Notice that the callbacks do not need to exclude each other. They
-need the svc_sock to stay allocated until they return. RCU can
-provide that guarantee without a lock in the callbacks. AFAICT:
-
- - The four callbacks fetch the svc_sock with
-   rcu_dereference_sk_user_data() inside rcu_read_lock().
-
- - svc_sock_detach() clears the pointer with
-   rcu_assign_sk_user_data(sk, NULL).
-
- - svc_sock_free() defers kfree(svsk) until after a grace period.
-   struct svc_sock does not have an rcu_head today, so one would
-   need to be added for kfree_rcu().
-
-rcu_assign_sk_user_data() and rcu_dereference_sk_user_data() also
-order the store in svc_setup_socket() against the callbacks, so the
-wmb()/rmb() pair can still go away.
-
-With RCU, a callback can run after svc_sock_detach() has returned
-and before the svc_sock is freed. Can you check that
-svc_xprt_enqueue() and svc_xprt_deferred_close() are safe to call
-on a transport that svc_delete_xprt() is tearing down? I believe
-XPT_BUSY is still set at that point and svc_xprt_enqueue() returns
-early, but each of the four callbacks needs to be checked carefully.
-
-</hand waving>
-
-Folks on netdev who know the socket callback code better than I do,
-please chime in.
-
-
-> @@ -366,15 +370,20 @@ static void svc_data_ready(struct sock *sk)
->   */
->  static void svc_write_space(struct sock *sk)
->  {
-> -	struct svc_sock	*svsk = (struct svc_sock *)(sk->sk_user_data);
-> +	void (*owspace)(struct sock *sk) = NULL;
-> +	struct svc_sock	*svsk;
->
-> +	read_lock_bh(&sk->sk_callback_lock);
-> +	svsk = sk->sk_user_data;
->  	if (svsk) {
-> -		/* Refer to svc_setup_socket() for details. */
-> -		rmb();
->  		trace_svcsock_write_space(&svsk->sk_xprt, 0);
-> -		svsk->sk_owspace(sk);
-> +		owspace = svsk->sk_owspace;
->  		svc_xprt_enqueue(&svsk->sk_xprt);
->  	}
-> +	read_unlock_bh(&sk->sk_callback_lock);
-> +
-> +	if (owspace)
-> +		owspace(sk);
-
-I wonder if this new logic can lose a wake-up on a TCP socket.
-svc_xprt_enqueue() now runs before the saved sk_write_space callback.
-On TCP the saved callback is sk_stream_write_space(), which clears
-SOCK_NOSPACE:
-
-net/core/stream.c:sk_stream_write_space() {
-	if (__sk_stream_is_writeable(sk, 1) && sock) {
-		sk_clear_nospace(sk);
-	...
-}
-
-svc_xprt_enqueue() -> svc_xprt_ready() -> svc_tcp_has_wspace() tests
-the same bit:
-
-	return !test_bit(SOCK_NOSPACE, &svsk->sk_sock->flags);
-
-__tcp_check_space() invokes sk_write_space only while SOCK_NOSPACE is
-set. So svc_xprt_ready() sees the bit set and declines to enqueue the
-transport, and then sk_stream_write_space() clears the bit. TCP does
-not invoke sk_write_space again until SOCK_NOSPACE is set again, and a
-transport with XPT_DATA set can sit unqueued.
-
-The RCU version does not need to move the saved callbacks out of the
-critical section, so each callback could keep its current order.
+I can send a patch for that when I get back to work around 6th January
 
 
+Best regards,
 -- 
-Chuck Lever
+Michal Wilczynski <m.wilczynski@samsung.com>
