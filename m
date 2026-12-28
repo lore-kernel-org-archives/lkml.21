@@ -1,63 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798426616;
-	b=10IpfRxUVedh+kxAuJBprntgQ+oKKHk6zH0A8RBbcZZ4enHRapWv6z0s0xyX6Gs0eyUU
-	 gDzjVdg3NRsIkOo6iI3K88FO1/IyssedNE3E9kpnVJ+d8L70NYeRKHQlKh893KlH2WSeg
-	 WaPp/vl7dTb2q0O5IiOUJRJdrnqn5qoWgP/KKavkoaAKUw3KXgt/qNmXNk81vNDFE8Q/w
-	 8ZEjRkysjq2R8e9F5Hh0e6722bAduscJZVMgJ6SPl51p8KBAYw9LG96Xfaa4BSxPRD4wD
-	 P4DQYrjqtqn4rch+4QndGi785tBzDTOPUV8l/uamg4tRrSrF2aBWK/LEihAH6H5h+jQ==
+	t=1798426626;
+	b=hcMEe+icRs+8i/S7B19HUnH60mH3Gd1iWpl83L3NiS4F7eNN1t/SrWMNPkysID4rWcX9
+	 i1uN6Y0OC7mrthSPHXADIOVNo+NkBT/jKdHqhhwH/OB6hw0k+yf7dPazNqeJYiGPSjaYA
+	 eiuFIl5Xo32KYxFektsmUUahJAEc9VPHRFd5M5WTapSdMLwFqKsbJgb6PY9W99RYnmdRP
+	 LYQb7pfQmLAEV9a3CXkqK3JorvZReB5fDGPpdyqNrR2bxIZFsPs6cXCWa50KwkOQUfI+T
+	 N1iYU4rhEUxjVQxzIkW1Hws9lwKhTiWtCEY1c3/iTRCcVxv4DkIUw105TfkjmxrP7uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798426616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426626;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=bjBbdRJ6oln3l2kCyP7NWjv2xFooi5x0ZjDLbiQeeTk=;
-	b=hy9oqW+3juEGcb6IlmLSVD8h07j77NWxfcdQ5u5BvhS/qyeEDU40PbYPN6pVLg87xGZ/
-	 1U2WSYd29I0H7RDkYl0neAFR97EGaU961y7Yalg3xp5qWv5oo49DWUY0UZMxwnkzC9SM/
-	 VfIEYBzhqcNNKo5pHFIS1GBYvzJl039oW186nzARFG2d4Ocs+Do1oyTCIeUCPLDpEZLmp
-	 Dd/x5QLhbCwUHFQy32kV405xPs3Vaa8cu+TdSxNHda9WdhgqO71cwJHumTH7nmawIi430
-	 sIV+BV4Zsf+NXxmPJosVHDhmogUxWMr1DNMz+0DQtd0PRxX4tGRrPU2t2JSVRQI85NQ==
+	bh=3XJ8i405bRQJvKmOYkHyxUzF7V/E9uz1U+Sm0lwktsk=;
+	b=YoOz6Cfy57eZsU9N8THD6S1q9OIlFlBlN4JJinAkrtysW1A5kgR8qheq2mugP/gyJHad
+	 7Y1BDMtzSFtzWjskcztaxUY0eODAG0X84amT1jEKhZvV/M9jtr4VfZR4Y3zkthBXbx3OH
+	 i338dIcMVqNVANFxWhkmKcgqcUaMCH5TBqR+uygWpK+p2LSWcTqmYfKXT+RG8ngDuAfqz
+	 Z2qTkaEhDWfAb8qHiGNcQsL6WBwEn8WNGJ7Q0vDeU3llT3olMYKNx4pm/cozTpReiSXsA
+	 zNOsZv1yRm8gPQnafmRoWmiXBPeJND/8EX0qEiv2+0B8W61+Kv6LdeymXbcIhv0qEJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecWCMzYS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjQlLmjf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8147A606A31F;
-	Mon, 28 Dec 2026 02:56:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF72960A2603;
+	Mon, 28 Dec 2026 02:57:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecWCMzYS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 141501F000DA;
-	Mon, 28 Dec 2026 02:56:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjQlLmjf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 700CD1F000E4;
+	Mon, 28 Dec 2026 02:57:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798426616;
-	bh=bjBbdRJ6oln3l2kCyP7NWjv2xFooi5x0ZjDLbiQeeTk=;
+	s=k20260515; t=1798426626;
+	bh=3XJ8i405bRQJvKmOYkHyxUzF7V/E9uz1U+Sm0lwktsk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ecWCMzYSWByr9xsZveCg1WoIJxU227FFcLW6xagdwNXvPycqBjcEtHjQJdSmoUfn0
-	 +ZGHCrknRtZQCrTHeqtUvjqHf0avWqF6g/o1yeirPCDRWQpodWLcKRt4yxblQbXLFp
-	 ceIdho+R8/NgU8cDGWArdbvEkvhd0GnE7PIDFyETunkPbQgmAbVByleaEs8Go41hnp
-	 Ji12wdXWgtlq2ta0BIoON6KcqwVpdd7m5EFv7X6vQChOYX/x1BqRreCML2JOxTLW6m
-	 NHAogElz9uOg9ZhTVTZkZ4cSBpPaXmCMWH9WCBTJQYhb1EPksmzpKpg6+SyTt8gP4D
-	 jf0/Up9DDUiMQ==
+	b=kjQlLmjfc2tppavNYauONkDN5M7O28a16vbi/t4Z2QgUCnRd1+SviKsA/TAsjozUv
+	 VQnAJlKZN6bysFUEJIFKOwNgplEhLAcFKGW4p9Zxkep57Efn+r1J9aYOofzIcLdoNi
+	 74nqLJdhWJ/9DitgtJjGlK/ZoRGxHpt4EYofx/FfW2esJ7rgCaBFficec4EHhcQ0XQ
+	 MWxcBRizx0KlpzaqRSNaXyxOyxEKRQwG3Tl7yvK/eriWNyOfgtpLbqceeVGIZ8vTXX
+	 nzaWvcBgKqTHQ0NzFWRGWWBHxKVLHSbQztUDnREjmgHUPR5WNscs+Eoz0b7+mjaqnv
+	 y78EwnJ3jI72Q==
 From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: Bart Van Assche <bvanassche@acm.org>,
-	Shuo Qin <23159100078@stu.xidian.edu.cn>
-Cc: "Martin K . Petersen" <mkp@kernel.org>,
+To: Sathya Prakash Veerichetty <sathya.prakash@broadcom.com>,
+	Kashyap Desai <kashyap.desai@broadcom.com>,
+	Sumit Saxena <sumit.saxena@broadcom.com>,
+	Sreekanth Reddy <sreekanth.reddy@broadcom.com>,
 	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Ian Rogers <irogers@google.com>
+Cc: "Martin K . Petersen" <mkp@kernel.org>,
+	Laurence Oberman <loberman@redhat.com>,
+	mpi3mr-linuxdrv.pdl@broadcom.com,
 	linux-scsi@vger.kernel.org,
-	Ming Lei <tom.leiming@gmail.com>,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: Re: [PATCH v2] scsi: core: Free the tag set after unregistering shost_dev
-Date: Sun, 27 Dec 2026 21:56:34 -0500
-Message-ID: <179788642756.1776527.412645004001548960.b4-ty@b4>
+	llvm@lists.linux.dev,
+	Elkin Cruz <elkin@google.com>
+Subject: Re: [PATCH v2 0/3] scsi: mpi3mr: Fix error return, start_time, and timeout check in mpi3mr_bring_ioc_ready()
+Date: Sun, 27 Dec 2026 21:56:42 -0500
+Message-ID: <179788642761.1776527.12810482349897145502.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204021549.30623-1-23159100078@stu.xidian.edu.cn>
-References: <20261204021549.30623-1-23159100078@stu.xidian.edu.cn>
+In-Reply-To: <20261120190031.1587531-1-irogers@google.com>
+References: <20261120190031.1587531-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,24 +72,33 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Fri, 04 Dec 2026 10:15:49 +0800, Shuo Qin wrote:
+On Fri, 20 Nov 2026 11:00:28 -0800, Ian Rogers wrote:
 
-> scsi_remove_host() can free the tag set while host_busy is still
-> readable through sysfs. show_host_busy() walks the tag set and can
-> access the tag pointer array concurrently with its release.
+> Split the mpi3mr_bring_ioc_ready() error-handling and retry fixes into
+> three independent patches with individual Fixes: tags as requested by
+> Laurence Oberman:
 > 
-> Drop the host's tag-set reference after unregistering the host
-> devices. Unregistering shost_dev removes host_busy and waits for
-> active callbacks, so the tag set remains valid throughout each read.
-> Keep the completion wait in scsi_remove_host() so that low-level
-> drivers can release resources used by .exit_cmd_priv() after it returns.
+> 1. Return -1 instead of 0 on failure exits in mpi3mr_bring_ioc_ready()
+>    when retval is 0 (such as unrecoverable controller faults, hot-unplug
+>    during reset/diag-save waits, or ready-state faults and timeouts
+>    after mpi3mr_setup_admin_qpair() sets retval = 0).
+> 2. Initialize start_time = jiffies on entry and guard the post-enable
+>    timestamp reset with a boolean flag so pre-enable failures and
+>    subsequent retries never read an uninitialized start_time.
+> 3. Rewrite 'elapsed_time_sec < (mrioc->ready_timeout - 60)' as
+>    'elapsed_time_sec + 60 < mrioc->ready_timeout' to avoid 32-bit
+>    unsigned underflow if a controller reports ready_timeout < 60.
 > 
 > [...]
 
 Applied to 7.5/scsi-queue, thanks!
 
-[1/1] scsi: core: Free the tag set after unregistering shost_dev
-      https://git.kernel.org/mkp/scsi/c/3ee1eaa8a28b
+[1/3] scsi: mpi3mr: Return error on all failure exits in mpi3mr_bring_ioc_ready()
+      https://git.kernel.org/mkp/scsi/c/d0a062885c2b
+[2/3] scsi: mpi3mr: Initialize start_time on all paths in mpi3mr_bring_ioc_ready()
+      https://git.kernel.org/mkp/scsi/c/d4e537a6a22c
+[3/3] scsi: mpi3mr: Avoid ready_timeout underflow in mpi3mr_bring_ioc_ready()
+      https://git.kernel.org/mkp/scsi/c/393856ff49b6
 
 -- 
 Martin K. Petersen
