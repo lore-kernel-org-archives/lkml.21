@@ -1,57 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798468259;
-	b=Z0d8zSc9A3RDHoL3BBlYRj8e2HrYDGSwfhade/zS4c8EinX3h7lRVaSuKq9ZkiuEynUM
-	 wA+RS6RZTmIk2qEZXBJFshTQUVX7/6G0YMWSSIQRqdrO1TjMjLcO5f3v5twsBuM2rH8Vq
-	 HdvJJMhOyWF5TPa9I9rVs6ku70IMPLZ4DxvH90CknxneiAHGimH29eI3CoyyBY0SnWLAr
-	 MZOTQ42WzbmrucEoMux1+kOfXliZdeO+ZsXL6b9905e2umNL8CETscbYjotmktcWVLOAb
-	 dreCu4xWY0+p0Q+zMtdNFayCHmQuLX2l1oiIHpLx2OyMDOwmTLfoaXlkAsAX4GYPIjw==
+	t=1798468482;
+	b=cK5V8uakq3VTQVzKttFoIiQRci6H5imjWgqpJDAaGcRJvE8/fIJ87OeI9qOsh5b3I4XL
+	 q+GuZE2pggnahZe6HkpOtylP7/6Gxw9DFrC702hRzjKFDqRms262arrZOAJFVZ+sOn3Di
+	 rkC87tk4OrIj7AlydtThkein5rDjbvw5UQhv+t1/n69FbdlrHh2T0vslXfDV6K048wPue
+	 PVeGrVWU5+G3HmmpPEwKeMqF+mWPA3nXU5l8ZqQOcXmUsS+xqAxFZCR356JiIVagnhmxB
+	 bWjWNlQhytw8k/nq0OyRJHiOZObXr/AdXLTQr+nkzW6HKbyU/g5gREOEIz6ZoPnkU5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798468259;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=g4ZlT1GRQ06sfTKhaPf2atoP43UlahojGYL5LieUN7k=;
-	b=2h+U2dyhVCnj225plqM8+sWX6vB885bkMJJ234OMJYF2HMTAEWPGw5+CFrIlNjLKGrfp
-	 WvFFKsNfVqHLvWMf2jE8G4yZ0tmav71InZFido61Dn23Rs1gi5ExVBxB0XYfectMAjA0+
-	 JiEL7YYtS0L76FFt30X+ki20l+63Wsnkpm/Hd8QL+cfDaBkburkE+X6TtKd4enYhNjFlR
-	 GvdZg0dp8mET9mcK8Fs0OB7P3C4rXNqSLr5hQVz7hEkOfmfPtgbPutX4Ik6juEhDHbvTG
-	 nDp12Z/SaKj6Vnljb5qJyMG/kTpNVdL2XQ2PrwfBpPl+f4FpjnZbBTRNH7KrnkxbOrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468482;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=aiHfukXOLVOdSuYIB16KzPuOtIVsNQOk8rDjydnPl9s=;
+	b=3c5tZBBXjhVouUwdZOMZXTe0Y7a4/lwNd+ibrKCOaUgD1YJiBhqMRotbPu7xEiXe+95d
+	 0oe0xrHShdpPf/Jg62gDRxg2CxIMvOHeK41VIbtMGXyW3mm/ZbwoRXuZjRk3oZXq6Y/0U
+	 YIKgB3oTDpT/fLw/ugsb6sXPCUbGaIbS04u+Y+8H+8so5V1/KiwqVlmSpVH8DjYHprWxg
+	 gVKy5aeW4NOeXf2F+jm/ibqVjnkExj1b/edes8IrSrIddYILy30soU8kzPqOCvjv/zzJM
+	 OW8TGYrQ0k7SGuXl1QBGTNAqXdzJqK3ZL+UtPAb26mCFhpsatxIMkfPHNquzXuXbyiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DyeQq7DV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC71E606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:30:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DyeQq7DV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C70A51F000D9;
-	Mon, 28 Dec 2026 14:30:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798468259;
-	bh=g4ZlT1GRQ06sfTKhaPf2atoP43UlahojGYL5LieUN7k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DyeQq7DVb5jWzRmgLiLUFIvPzaYIGUUNc3m8zMm4InHztX/t3qykcubKielVoxE+N
-	 10Yj7Io0WKIxcakAlNguhPxJYjsgiFRwKlOMfOPifJGRoxXL2ma/rok0I3ihlO6YAf
-	 n+J8iIIDbJt0h6wvwRWFxvDOOBNpp4MfNN8cqkgQ=
-Date: Mon, 28 Dec 2026 15:31:33 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Li Ruijian <li.richking@gmail.com>
-Cc: Jason Wessel <jason.wessel@windriver.com>,
-	Daniel Thompson <danielt@kernel.org>,
-	Douglas Anderson <dianders@chromium.org>,
-	Daniel Thompson <daniel@riscstar.com>,
-	kgdb-bugreport@lists.sourceforge.net, linux-kernel@vger.kernel.org,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	Naveen Kumar Chaudhary <naveen.osdev@gmail.com>,
-	Tim Bird <tim.bird@sony.com>, Jens Axboe <axboe@kernel.dk>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Subject: Re: [PATCH v4] kdb: fix NULL dereference in kdb_summary() before
- bdev_cache_init()
-Message-ID: <2026122813-sloppily-transform-bbe8@gregkh>
-References: <20261228095814.4023083-1-li.richking@gmail.com>
+	dmarc=pass header.from=csu.edu.cn;
+	spf=pass smtp.mailfrom=csu.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AB06E606A695;
+	Mon, 28 Dec 2026 14:34:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB06E606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
+Received: from klc666$csu.edu.cn ( [100.64.107.108] ) by ajax-webmail-app2
+ (Coremail) ; Mon, 28 Dec 2026 22:34:35 +0800 (GMT+08:00)
+Date: Mon, 28 Dec 2026 22:34:35 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
+To: axboe@kernel.dk, akpm@linux-foundation.org
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] sbitmap / kyber: general protection fault in free_percpu()
+ due to uninitialized sb->alloc_hint when depth == 0
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
+ 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,80 +51,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228095814.4023083-1-li.richking@gmail.com>
+Message-ID: <15348e88.1217b.1a2bd131c15.Coremail.klc666@csu.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:FEDFygD3r9N8czJrNtKnAA--.22163W
+X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAQcPAmsyS1sJRgAAsN
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkCw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-On Mon, Dec 28, 2026 at 05:58:14PM +0800, Li Ruijian wrote:
-> Running the kdb "summary" command at an early kgdbwait prompt crashes
-> with a NULL pointer dereference in nr_blockdev_pages(), because
-> kdb_summary() calls si_meminfo() before bdev_cache_init() has allocated
-> blockdev_superblock.
-> 
-> Calling nr_blockdev_pages() from kdb is also unsafe later on since a
-> stopped CPU may hold blockdev_superblock->s_inode_list_lock. Read
-> totalram_pages() and global_zone_page_state(NR_FREE_PAGES) directly in
-> kdb_sysinfo(), and drop the "Buffers:" line from kdb_summary().
-> 
-> Fixes: 1008fe6dc36d ("block: remove the all_bdevs list")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Li Ruijian <li.richking@gmail.com>
-> ---
-> v4: Drop the "Buffers:" line from kdb_summary() (Daniel Thompson,
->     Bradley Morgan).
->     v3: https://lore.kernel.org/r/20261226051836.194855-1-li.richking@gmail.com
-> v3: Drop <linux/fs.h> and the blockdev_superblock check (Bradley Morgan).
->     v2: https://lore.kernel.org/r/20261224104633.3159354-1-li.richking@gmail.com
-> v2: Rewrite the commit message concisely (Greg Kroah-Hartman, Bradley Morgan).
->     v1: https://lore.kernel.org/r/20261223070203.461205-1-li.richking@gmail.com
-> 
->  kernel/debug/kdb/kdb_main.c | 16 ++++++++++------
->  1 file changed, 10 insertions(+), 6 deletions(-)
-> 
-> diff --git a/kernel/debug/kdb/kdb_main.c b/kernel/debug/kdb/kdb_main.c
-> index 40c332d2179d..ffb497fbe9a7 100644
-> --- a/kernel/debug/kdb/kdb_main.c
-> +++ b/kernel/debug/kdb/kdb_main.c
-> @@ -24,6 +24,7 @@
->  #include <linux/vmalloc.h>
->  #include <linux/moduleparam.h>
->  #include <linux/mm.h>
-> +#include <linux/vmstat.h>
->  #include <linux/init.h>
->  #include <linux/kallsyms.h>
->  #include <linux/kgdb.h>
-> @@ -2371,9 +2372,13 @@ static void kdb_sysinfo(struct sysinfo *val)
->  	val->loads[1] = avenrun[1];
->  	val->loads[2] = avenrun[2];
->  	val->procs = nr_threads-1;
-> -	si_meminfo(val);
-> -
-> -	return;
-> +	/*
-> +	 * si_meminfo() calls nr_blockdev_pages(), which dereferences
-> +	 * blockdev_superblock before bdev_cache_init() and takes
-> +	 * s_inode_list_lock, which a stopped CPU may already hold.
-> +	 */
-> +	val->totalram = totalram_pages();
-> +	val->freeram = global_zone_page_state(NR_FREE_PAGES);
->  }
->  
->  /*
-> @@ -2412,9 +2417,8 @@ static int kdb_summary(int argc, const char **argv)
->  
->  	/* Display in kilobytes */
->  #define K(x) ((x) << (PAGE_SHIFT - 10))
-> -	kdb_printf("\nMemTotal:       %8lu kB\nMemFree:        %8lu kB\n"
-> -		   "Buffers:        %8lu kB\n",
-> -		   K(val.totalram), K(val.freeram), K(val.bufferram));
-> +	kdb_printf("\nMemTotal:       %8lu kB\nMemFree:        %8lu kB\n",
-> +		   K(val.totalram), K(val.freeram));
->  	return 0;
->  }
->  
-> -- 
-> 2.43.0
-> 
-
-This changes a user/kernel api, are you sure you can remove that line?
-Does any tool require it?
+4oCLSGksCgoKICAgIEkgYW0gcmVwb3J0aW5nIGEgZ2VuZXJhbCBwcm90ZWN0aW9uIGZhdWx0IGlu
+IGBmcmVlX3BlcmNwdSgpYCAoY2FsbGVkIHZpYQogICAgYGt5YmVyX2V4aXRfaGN0eCgpYCAtPiBg
+c2JpdG1hcF9mcmVlKClgKSByZXByb2R1Y2VkIG9uIExpbnV4IDcuMy4xLgoKCiAgICBBbmFseXNp
+czoKICAgIDEuIEluIGBibG9jay9reWJlci1pb3NjaGVkLmM6NDYxYCwgYGt5YmVyX2luaXRfaGN0
+eCgpYCBhbGxvY2F0ZXMKICAgICAgIGBzdHJ1Y3Qga3liZXJfaGN0eF9kYXRhICpraGRgIHVzaW5n
+IGBrbWFsbG9jX25vZGUoKWAgKHVuaW5pdGlhbGl6ZWQKICAgICAgIG1lbW9yeSksIHRoZW4gY2Fs
+bHMgYHNiaXRtYXBfaW5pdF9ub2RlKCZraGQtPmtjcV9tYXBbaV0sIGhjdHgtPm5yX2N0eCwKICAg
+ICAgIGlsb2cyKDgpLCBHRlBfS0VSTkVMLCBoY3R4LT5udW1hX25vZGUsIGZhbHNlLCBmYWxzZSlg
+IChsaW5lcyA0NzYtNDc4KS4KICAgIDIuIEluIGBsaWIvc2JpdG1hcC5jOjEyMC0xMzBgLCBgc2Jp
+dG1hcF9pbml0X25vZGUoKWAgaGFuZGxlcyBgZGVwdGggPT0gMGAKICAgICAgIGJ5IHJldHVybmlu
+ZyBlYXJseSAqYmVmb3JlKiBpbml0aWFsaXppbmcgYHNiLT5hbGxvY19oaW50YDoKCgogICAgICAg
+ICAgIDEyMDogICAgaWYgKGRlcHRoID09IDApIHsKICAgICAgICAgICAxMjE6ICAgICAgICBzYi0+
+bWFwID0gTlVMTDsKICAgICAgICAgICAxMjI6ICAgICAgICByZXR1cm4gMDsKICAgICAgICAgICAx
+MjM6ICAgIH0KICAgICAgICAgICAxMjQ6CiAgICAgICAgICAgMTI1OiAgICBpZiAoYWxsb2NfaGlu
+dCkgewogICAgICAgICAgIDEyNjogICAgICAgIGlmIChpbml0X2FsbG9jX2hpbnQoc2IsIGZsYWdz
+KSkKICAgICAgICAgICAxMjc6ICAgICAgICAgICAgcmV0dXJuIC1FTk9NRU07CiAgICAgICAgICAg
+MTI4OiAgICB9IGVsc2UgewogICAgICAgICAgIDEyOTogICAgICAgIHNiLT5hbGxvY19oaW50ID0g
+TlVMTDsKICAgICAgICAgICAxMzA6ICAgIH0KCgogICAgICAgQXMgYSByZXN1bHQsIHdoZW5ldmVy
+IGBoY3R4LT5ucl9jdHggPT0gMGAgKGFuIHVubWFwcGVkIGhhcmR3YXJlIHF1ZXVlKSwKICAgICAg
+IGBraGQtPmtjcV9tYXBbaV0uYWxsb2NfaGludGAgcmV0YWlucyB1bmluaXRpYWxpemVkIHNsYWIg
+Y29udGVudHMuCiAgICAzLiBXaGVuIHRoZSBJL08gc2NoZWR1bGVyIGlzIHN3aXRjaGVkIGF3YXkg
+ZnJvbSBga3liZXJgIChvciB0aGUgZGV2aWNlIGlzCiAgICAgICByZW1vdmVkIHZpYSBgZGVsX2dl
+bmRpc2soKWAgLT4gYGVsZXZhdG9yX3NldF9ub25lKClgKSwKICAgICAgIGBreWJlcl9leGl0X2hj
+dHgoKWAgKGxpbmUgNTE4KSBjYWxscyBgc2JpdG1hcF9mcmVlKCZraGQtPmtjcV9tYXBbaV0pYCwK
+ICAgICAgIHdoaWNoIHBhc3NlcyB0aGUgdW5pbml0aWFsaXplZCBgc2ItPmFsbG9jX2hpbnRgIHBv
+aW50ZXIgdG8KICAgICAgIGBmcmVlX3BlcmNwdSgpYCAoYGluY2x1ZGUvbGludXgvc2JpdG1hcC5o
+OjE4N2ApLCBjYXVzaW5nIGEgZ2VuZXJhbAogICAgICAgcHJvdGVjdGlvbiBmYXVsdCBpbiBgcGNw
+dV9jaHVua19hZGRyX3NlYXJjaCgpYCAvIGBmcmVlX3BlcmNwdSgpYC4KCgogICAgSG93IGBoY3R4
+LT5ucl9jdHggPT0gMGAgaXMgZGV0ZXJtaW5pc3RpY2FsbHkgdHJpZ2dlcmVkIHZpYSBgbnVsbF9i
+bGtgOgogICAgMS4gQ3JlYXRlIGEgYG51bGxfYmxrYCBkZXZpY2UgdmlhIGNvbmZpZ2ZzIHdpdGgg
+YHN1Ym1pdF9xdWV1ZXM9MWAsCiAgICAgICBgcG9sbF9xdWV1ZXM9MGAsIGFuZCBgcG93ZXI9MWAg
+KHNvIGBzZXQtPm5yX21hcHMgPT0gMWApLgogICAgMi4gTGl2ZS1yZWNvbmZpZ3VyZSBgcG9sbF9x
+dWV1ZXM9MWAgdmlhIGNvbmZpZ2ZzOgogICAgICAgYG51bGxiX3VwZGF0ZV9ucl9od19xdWV1ZXMo
+KWAgZXhwYW5kcyBgc2V0LT5ucl9od19xdWV1ZXNgIHRvIDIgd2hpbGUKICAgICAgIGBzZXQtPm5y
+X21hcHNgIHN0YXlzIDEsIGxlYXZpbmcgYGhjdHhbMV1gIHVubWFwcGVkIChgbnJfY3R4ID09IDBg
+KS4KICAgIDMuIFdyaXRlIGBreWJlcmAgdGhlbiBgbm9uZWAgdG8gYC9zeXMvYmxvY2svPGRldj4v
+cXVldWUvc2NoZWR1bGVyYC4KICAgICAgIE9uIHRoZSBzd2l0Y2ggYXdheSBmcm9tIGBreWJlcmAs
+IGBmcmVlX3BlcmNwdSgpYCBjcmFzaGVzIG9uIHRoZQogICAgICAgdW5pbml0aWFsaXplZCBgYWxs
+b2NfaGludGAgcG9pbnRlci4KCgogICAgUmVwcm9kdWN0aW9uICgzLzMgZGV0ZXJtaW5pc3RpYyB3
+aXRoIGBzbHViX2RlYnVnPVBgLCBhbHNvIGhpdCAxNCB0aW1lcwogICAgZHVyaW5nIGZ1enppbmcg
+d2l0aG91dCBgc2x1Yl9kZWJ1Zz1QYDsgMC8xIG9uIGNvbnRyb2wpOgogICAgQXMgYSBjb250cm9s
+IG9uIHRoZSBzYW1lIGtlcm5lbCAoaW5jbHVkaW5nIGBzbHViX2RlYnVnPVBgKSwgb21pdHRpbmcg
+dGhlCiAgICBsaXZlIGBwb2xsX3F1ZXVlcz0xYCB1cGRhdGUga2VlcHMgYG5yX2N0eCA+IDBgIG9u
+IGFsbCBoYXJkd2FyZSBxdWV1ZXMgYW5kCiAgICBjb21wbGV0ZXMgY2xlYW5seSB3aXRoIHplcm8g
+Y3Jhc2hlcy4KCgogICAgU3VnZ2VzdGVkIGZpeDoKICAgIFNldCBgc2ItPmFsbG9jX2hpbnQgPSBO
+VUxMO2AgaW4gdGhlIGBkZXB0aCA9PSAwYCBicmFuY2ggb2YKICAgIGBzYml0bWFwX2luaXRfbm9k
+ZSgpYCBpbiBgbGliL3NiaXRtYXAuY2AgKGFuZCBvcHRpb25hbGx5IHVzZQogICAgYGt6YWxsb2Nf
+bm9kZSgpYCBpbiBga3liZXJfaW5pdF9oY3R4KClgKS4KCgogICAgVGhpcyBjYW4gYmUgcmVwcm9k
+dWNlZCBvbjoKICAgIEhFQUQgY29tbWl0OiA3OWE5MDc2MDlkNTNkNWNkNjQ1YjQyYzExNTUwZDI5
+NWQ0M2FiZjk5CiAgICBnaXQgdHJlZTogc3RhYmxlL2xpbnV4ICh0YWcgdjcuMy4xKQogICAga2Vy
+bmVsIHZlcnNpb246IDcuMy4xLWNmdXp6LWRlYnVnbGlzdCAjMiBQUkVFTVBUKGxhenkpIChRRU1V
+IHg4Nl82NCwgS0FTQU4pCiAgICByZXBvcnQ6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy9rWjZI
+N2I0eAogICAgY29uc29sZSBvdXRwdXQ6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy8weWhrMXI2
+VAogICAga2VybmVsIGNvbmZpZzogaHR0cHM6Ly9wYXN0ZWJpbi5jb20vcmF3LzFGZkNjdmloCiAg
+ICBDIHJlcHJvZHVjZXI6IGh0dHBzOi8vcGFzdGViaW4uY29tL3Jhdy9NYzViSFdpVQoKCiAgICBb
+ICAgMTMuNDQzNTM2XSBPb3BzOiBnZW5lcmFsIHByb3RlY3Rpb24gZmF1bHQsIHByb2JhYmx5IGZv
+ciBub24tY2Fub25pY2FsIGFkZHJlc3MgMHhkZmZmZmMwMDAwMDAwMDA1OiAwMDAwIFsjMV0gU01Q
+IEtBU0FOIE5PUFRJCiAgICBbICAgMTMuNDQ4MzQ2XSBLQVNBTjogbnVsbC1wdHItZGVyZWYgaW4g
+cmFuZ2UgWzB4MDAwMDAwMDAwMDAwMDAyOC0weDAwMDAwMDAwMDAwMDAwMmZdCiAgICBbICAgMTMu
+NDU5NzIyXSBSSVA6IDAwMTA6ZnJlZV9wZXJjcHUrMHg4MzEvMHhkNDAKICAgIFsgICAxMy40ODgw
+MzhdIENhbGwgVHJhY2U6CiAgICBbICAgMTMuNDg4MDM4XSAgPFRBU0s+CiAgICBbICAgMTMuNDg4
+MDM4XSAga3liZXJfZXhpdF9oY3R4KzB4NzMvMHgxNjAKICAgIFsgICAxMy40OTA3OTNdICBibGtf
+bXFfZXhpdF9zY2hlZCsweDE1NS8weDM3MAogICAgWyAgIDEzLjQ5MTgyMF0gIGVsZXZhdG9yX2V4
+aXQrMHg0My8weDYwCiAgICBbICAgMTMuNDkyNjUwXSAgZWxldmF0b3Jfc3dpdGNoKzB4MTI4LzB4
+NTgwCiAgICBbICAgMTMuNDkzNzEwXSAgZWxldmF0b3JfY2hhbmdlKzB4MjZmLzB4NDkwCiAgICBb
+ICAgMTMuNDk0Nzk0XSAgZWx2X2lvc2NoZWRfc3RvcmUrMHgyYzMvMHgzNjAKICAgIFsgICAxMy40
+OTYyMTBdICBxdWV1ZV9hdHRyX3N0b3JlKzB4Mjc2LzB4MzIwCiAgICBbICAgMTMuNDk3NDMwXSAg
+PC9UQVNLPgoKCiAgICBCZXN0IHJlZ2FyZHMsCiAgICBsaW5nY2hlbiBLb25nCg==
