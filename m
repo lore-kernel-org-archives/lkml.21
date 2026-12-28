@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798416214;
-	b=pCauLN2ibz1UpCNINqXIJBq5ZVrKDAOuefyrCvX8Rm9TVfaJib89Tk5EpjGX4AtJasYC
-	 b8wPsVHJmL3VLNHTN3n7+0AgMsZ6UxjkB5cMsZOqbRkqtzex4U9yM7j9FpOorpvsA8yeC
-	 5ciM96HqH3IlfHTxbMJQF5scMXP44RY2I+FGwdKDPkAmpQU5XP/ehVIA2DVWAXpxJ996F
-	 8g1gfAsRJrBgIcdzcupAPmxWHHrVSZ+4kE8jviLz2QUOJX0WvTOltV81kkBPHSdzLJQGA
-	 JnOdIQbsApdT/sjw257Z7H1nXgeuHqw+axK2fkETaDE3a18ivjBdbF+cyPh1sC29hVA==
+	t=1798416220;
+	b=bF0YuUEQ7B46aNcLoPKiHnZQ/uHtnkvSlSWM0l2S0h0ExgSFLir1oicIABd7IMz7fGGQ
+	 zC8fn4UAcrplbOLDDPB56bAPYunMA+X1o90wvYU6hTzYPmoqNKEmlwuo0VdailUcMCLs1
+	 4T/pQZcn8W9ap7ZLuYZVkhF57nnScv4yNlGoOh7qgkkgCBW6fgD+Fo374Yc7L7vZMve6g
+	 L7c1YZu+XoUluqX2Dk/yTKfPvXIqh7Rf/6f6OUCWC94FNxEIKIhzoTIqEnp4z0LRXdqsY
+	 TQ0bOS/9MiS+LBIIQWAzCj8nuKfapudD1wNATtaSZKwI8XLvK/7DpcZBU77fmRGnJhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798416214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798416220;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=djjf0oyICTwuinnmp56xrqAUSSllj35cnw4h//+TyrM=;
-	b=cvdL6/Ej8XEOg4uCPOlzXo84xXa5EcCM6LtfHDw2Sotu445dJy81J/OHH3nNAc3nKwze
-	 nh+w4kxtgHJ7hFZcxKBInf6J8h4oakcU886zbizyZq0UM8OwU+9vMegZPYdTt8K0hOXOR
-	 QdgmBnl9mDo6PpqgQ+Q1vO2xfmNkiYRSsC6cjgQCFQNqWtiJqyQn8Wkae3u1l4bm/ntrb
-	 BI5jqyXMA6Ej53yLb05Rbf09JhFEsgjCvmUyPYIUsB+EekI0ZD6OYj7pk9NAJgORM5zqZ
-	 HcI1FBTw5E2HjW3Y8MEVvdW7vYE0TkQb8zjVbviN9czhfEbtip/tbIvB8Adh9AgggrA==
+	bh=HaKWKFd5niCS+HTX96CG5RM6971ds3wlw6kHSa4qltA=;
+	b=1CRW7u8nWSUNN6uXtElCCFW4DBvGLk0L+CcaRpEHh3EuHR3RkqLz7y5+PO0K1ZaNVTv5
+	 Ttcx6thuhkXb8LxvVOmEasb/w0IcbQOjPtUHteqtBn7bKfJ9J+rUMQu7oldrMe6o1NnaF
+	 kuOqO7QzG/1jZO34zQP1u9tBoN1c2nzKaEFjDi/iiPT1/VMrA0H2izsjQo08RwuXYQQPx
+	 qBArdU3xfU+R2ulHd2YyfA2Y2yKqiyP/zUl1aVdNmvyStOU2XaEVrTYjbKMEpPE3Jvbzv
+	 4clwWHjMkzCfBsU1ivtHo/UoFvhUsthFPipAf1/WhLHxM5DIGOcZnMIVL0j3Wr2ZyGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bVDBIRiV;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7d9jCrH;
+	arc=none smtp.remote-ip=209.85.216.52
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3074606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:03:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3074606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7056A606A32A
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:03:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7056A606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bVDBIRiV
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bb7a9e2d1bso905870a91.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:03:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p7d9jCrH
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bb6841cc91so740315a91.3
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:03:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798416213; x=1799021013; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798416219; x=1799021019; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=djjf0oyICTwuinnmp56xrqAUSSllj35cnw4h//+TyrM=;
-        b=bVDBIRiVDWyrMm+QOpPDyl6Q2VGSd3fJKJIPW0s9RtoGeEpbp5JjJQGJV+Zj9MKpgt
-         WlofLEngb6zUnwodA1E6L1A+C2NluYBOujCHLTJEAhhximhFd8sldkwJ1anaaX608CBE
-         nM+aQXO3ow1hgP2F4HmRzZk1xt0rymZ9xj5vPLFHiWGipAV7YzH0ih/cYXIs6wJ4MO81
-         xe3m0xxOEge6IbGFvfW89j1FOJDRAJSWMP+hvXU9B8UE6zZ3p1GRRzwtTW5pVvJWGYz5
-         NR1p+Sj3Mq7ZN4eHzsRVXSf98J/gg9cfKgIyAreBnMeIM6axkmZNLXCFvtcX93HiYjfU
-         I5ZA==
+        bh=HaKWKFd5niCS+HTX96CG5RM6971ds3wlw6kHSa4qltA=;
+        b=p7d9jCrHLxvdqZkiM3hunqZ4lT9aE1CX9lpx2ZDIVnE237BvKiXLQtVqOm4jOLsKWT
+         ZqebKZ2fc/t+XXY/nUx9w99VAVieD+ZfM9mnQZjGrE4fkFKjxF0Jty+EkShtfNu3Lh/O
+         3/Kla36W1XvlOZLFdab4WkKAwyayM0RKnRAbGj4QOaE06GZ4kkjyNEm5nXn0xx9Sqas4
+         HFWVrO5oBTod78H1kLSJNJnI7aiO4KY1AhwxNH+N+zXYbpwZSk7tPYiaAe/6hm1QoXQT
+         fAYojfN1ueW6GgUSiAPsRrQv9aS7gJQ7XI4/mHp3UBWjl+cjt5HKkLG88A93r1cFilSN
+         N8Pg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798416213; x=1799021013;
+        d=1e100.net; s=20260707; t=1798416219; x=1799021019;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=djjf0oyICTwuinnmp56xrqAUSSllj35cnw4h//+TyrM=;
-        b=AhFxk4RcwQKPLhNDJyk32MNEVCNePAtLtVf8zrbOHgMX+XrytnRT3vSKQ9x4yoMeVG
-         ZibJ500HopeHtCZwXlZCct2pwFXlCxa/leSlE3nr8BXBp4umTt/ntL38U5NUBEsaA4xg
-         ekmNLDAYLRqfxJhp316JU1r8qGmAawl4PZ5t4hbaGXXpWGr6XYN7Ai8nlZOtNkN55GN3
-         c268exe+LGFvlW2hKPD27vYVtVUG8E3T3gX/kk0hrnOoemfSfxWIcb9XicbfzrxPYJUq
-         42imujjnbVIGhyToytIDlCic5HE48ZhayXphb8Y+55695M0sARP3owUZzOwbA7qHq3oR
-         Hkgw==
-X-Forwarded-Encrypted: i=1; AL+hErG3d1sVj1SNH3emF53dS92G+jgPkMHHHs7aYfQ5y2TH6I42TEJVQ0yutTdEDq2YETX8jfl0g4ft2J8EbT8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7U4X/XSKzr5hkvYLicpbOupQcmu6NfueqU4Caxm9VZpRBkecv
-	hmxrmDOJcACyc7WAjeeXYiNX/RyJP4H8GUB1zKj/KTHlmqJjUTrsGQyr
-X-Gm-Gg: AZFdTZezfWBr1IaCuejjTYie0kcFY7+Fm4am2LLScFkIconmX2ABXGTSNSok66sWXLc
-	AzuCGXmwewh4lRCZlxWkXKtLlmOGMlj/7UGS62VpY+Md3JCTVnhH4m0kfF6EQEv7QWSQb1ZDxyf
-	ZSZwnhVTo0EcSeluCxsClyLyS8h8thi8B0Z6YU+zY49ltCSis+W5AHDf26WWoodocPxpzo5KnNE
-	bgE5t3V8di0dlMKIiO9EG7PFGrykFSB2GDtRgdi01tzI8ODbgneYkDMWC8OCLAWv4lL86tlTtNo
-	cFCMOfuykc92vQVNtmH+V61m1VP0ZdVpa5Vw/jTqRSHx7/cqDM2WcdU6Pjz9uCWgbtCOZ+rtXwX
-	qDA4lDbrnJ9OOcmB24l4YnEm1NsCS/5VSWKWk8ZX7INGh4rnnH2r0XUfNn6sbAQrDzPBAjnZ0C4
-	1GT2FREBt6IoozB0uPpSdaSC5KQ6hiqigjPBaFr85BFwOizq2n06HW9ZCbMnLMVL5qJnbv/5vg6
-	O6Zy3xxdv0bY+pjBydzIAj6UoDAQRJUajPzS95Yb53pPVVtD7jppXh6Jq0ug51Mo6aw7LHzBcR3
-	GxEp6Vm6K7KdEYQFfIyT7B7xDfsBSZvawRbonuBPvIh4ezJ/ao1S6ZuxEi7XkDiZtLHm2fZLamY
-	0WrnhonipHBrpdoF5KGOQHYQ8I3ndNxFuM2b0j0e7ayOubOigzf6w3iICylrhcNoXX4P4WRvbUa
-	g9dBt2
-X-Received: by 2002:a17:90b:4b0d:b0:3bb:885b:cdde with SMTP id 98e67ed59e1d1-3bbbb459400mr24532023a91.4.1798416212520;
-        Sun, 27 Dec 2026 16:03:32 -0800 (PST)
+        bh=HaKWKFd5niCS+HTX96CG5RM6971ds3wlw6kHSa4qltA=;
+        b=he0vLz6oxl8YZW6BMoHmxWER/P+2WSo34M1ul3fh/H3t5tJmI94UZfFWDG636DjO9x
+         lM43O5lvQpllH4BKedYRakuoM9keM2tmS3lISrtQLctOHhyawp7XcVqITgKkI0KqjGN+
+         nbBxFkIIr/trHa2CTe3juCuGkFDegVu5dx/1n5KIOEGHI8M4XhxrDgYgTdpBWgVM2Bs9
+         yJa2I8o0kEZnirD/UG4Ure53lmRj65fqW75rhbhlXFxetCggm6oDcQk1+TSyJZQPT6iW
+         ExvyLdETP9PKe1fhUSODrF1oqVC0xTOk4UUo/2y5YcSoohtcT6OJPHuenfVgpMciVxMA
+         ytyQ==
+X-Forwarded-Encrypted: i=1; AL+hErG8RUQ8VYfYULu0h81205mM7j2nogR9utaH6kuKU0TVm95nqjtw01dyLGdFuxWRMOfhuO7395HQlcJYCsg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOAIXzF+fkUKNus//GXFONqK5JLYklcE8JK5JclqUdMONcRzYW
+	U3OK+Cu7rIDeVJYq+BqvO5KgF9eVkY9W+e5L3ca/pOoYd2HP4mKuw4gb
+X-Gm-Gg: AZFdTZcdZHL00WzqQIqxeCupVHY46z8rlxURODYFWmUPxRA0rS1LM5T8Eo0h4XSzYIP
+	sdtPy/zDDKAM8s8Sml3cu7FyI+BTOCYtWa8iFDECRd8F0Lk9ZpLw+suyx/NVRaTu/xGW6wUDz/X
+	XVuRCj45QOS+tqQnuNLDn1aCR1d78IlPHkhHB3CAmqlaICmTLJUflJof4Pwrn4khPQsqQyHyhKA
+	7RcKphiqIn4Yt3qn8RFCQcD/7IuEBiHPUafoRR2hrG1uOWonGnDfNyvTQnNRbunMn2wOXlLDMiP
+	CwYfF7SDL3Nf40Q310TNmRg3Y8hkjsBEyVEVd6Xt0p+BNay/OzegYoLXCDxm+aikm3ly0HMh4Lu
+	9TpktuzDEhoKwaQ7xUrR1VJ5C5FE0GVbY4HJS+AHKUXTLJqfsEVU74+XpubWiN3yKbqzttH8V8M
+	/V3SkDCKx8nD/L16rxrPrEgPakcI8yDfzyIHhIYlS3NelEqqmfOZF6k/H+9HXJ34vLMzyOyHLrk
+	03Z4ZVf78Mo50RG4d8ltrE3yZU9RQ6XQN3HQPTvT6Dfo3/Op6IuewXn1C9ondJCihCQ2v4my1Qd
+	9GlHDMci92Crwsw9vB5TXU6TQNPVwJX2P+6cVl4hz1ZdDmyvoqyuR5+fBRCq2Sz6ki614MqcFnY
+	1hhIJjUw1GnC3hVTMvdRT7DNGAtFHjJ7TpFUUAVQsG4JzokJlVlLhNIIho4mO3DFcdZiptzmpSo
+	WIsjOJ
+X-Received: by 2002:a17:90a:742:b0:3bc:7325:1d9e with SMTP id 98e67ed59e1d1-3bc73251eacmr3218786a91.1.1798416218249;
+        Sun, 27 Dec 2026 16:03:38 -0800 (PST)
 Received: from chenyou.. (112-104-168-131.adsl.dynamic.seed.net.tw. [112.104.168.131])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm39834478a91.17.2026.12.27.16.03.29
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm39834478a91.17.2026.12.27.16.03.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 16:03:31 -0800 (PST)
+        Sun, 27 Dec 2026 16:03:37 -0800 (PST)
 From: Chen-Yu Yeh <chenyou910331@gmail.com>
 To: alexs@kernel.org,
 	corbet@lwn.net
@@ -90,9 +90,9 @@ Cc: wy@wyuan.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Chen-Yu Yeh <chenyou910331@gmail.com>
-Subject: [PATCH 5/7] docs/zh_TW: process: add driver_development_debugging_guide.rst translation
-Date: Mon, 28 Dec 2026 08:02:57 +0800
-Message-ID: <20261228000300.3179771-6-chenyou910331@gmail.com>
+Subject: [PATCH 6/7] docs/zh_TW: process: add kgdb.rst translation
+Date: Mon, 28 Dec 2026 08:02:58 +0800
+Message-ID: <20261228000300.3179771-7-chenyou910331@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261228000300.3179771-1-chenyou910331@gmail.com>
 References: <20261228000300.3179771-1-chenyou910331@gmail.com>
@@ -108,306 +108,845 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Translate
-Documentation/process/debugging/driver_development_debugging_guide.rst
-into Traditional Chinese from the current English text.  There is no
-zh_CN translation of this file to consult.
+Translate Documentation/process/debugging/kgdb.rst into Traditional
+Chinese from the current English text.  There is no zh_CN translation of
+this file to consult.
 
-Differences from the English original:
+The English original has no SPDX line, so use the kernel default
+GPL-2.0, as the other zh_TW translations do.
 
- - The kernel-doc directives for devcoredump are replaced by the names
-   of the source files, since repeating them would declare the same
-   functions twice.
- - The DebugFS prerequisite has unbalanced backquotes in the English
-   text, which render as one broken literal.  Write it as two literals.
+The kernel-doc directive for include/linux/kgdb.h is replaced by the
+name of the file, since repeating it would declare the same functions
+twice.
 
 List the new file in the toctree of process/debugging/index.rst as in
-the English index, drop it from the TODOList, and point the references
-in the index and in userspace_debugging_guide.rst to the translation.
+the English index, and drop it from the TODOList.
 
-update to commit e99efa8ac8fd ("docs: debugfs: do not recommend
-debugfs_remove_recursive")
+update to commit dd07489fead4 ("docs: kgdb: Fix path of driver options")
 
 Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 ---
- .../driver_development_debugging_guide.rst    | 213 ++++++++++++++++++
  .../zh_TW/process/debugging/index.rst         |   5 +-
- .../debugging/userspace_debugging_guide.rst   |   7 +-
- 3 files changed, 220 insertions(+), 5 deletions(-)
- create mode 100644 Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst
+ .../zh_TW/process/debugging/kgdb.rst          | 792 ++++++++++++++++++
+ 2 files changed, 793 insertions(+), 4 deletions(-)
+ create mode 100644 Documentation/translations/zh_TW/process/debugging/kgdb.rst
 
-diff --git a/Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst b/Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst
+diff --git a/Documentation/translations/zh_TW/process/debugging/index.rst b/Documentation/translations/zh_TW/process/debugging/index.rst
+index ea597c2a1081..deceb62b6d74 100644
+--- a/Documentation/translations/zh_TW/process/debugging/index.rst
++++ b/Documentation/translations/zh_TW/process/debugging/index.rst
+@@ -16,12 +16,9 @@
+ 
+    driver_development_debugging_guide
+    gdb-kernel-debugging
++   kgdb
+    userspace_debugging_guide
+ 
+-TODOList:
+-
+-* kgdb
+-
+ 特定子系統指南
+ --------------
+ 
+diff --git a/Documentation/translations/zh_TW/process/debugging/kgdb.rst b/Documentation/translations/zh_TW/process/debugging/kgdb.rst
 new file mode 100644
-index 000000000000..c6f0b26aabe5
+index 000000000000..4f401ecbe9ff
 --- /dev/null
-+++ b/Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst
-@@ -0,0 +1,213 @@
++++ b/Documentation/translations/zh_TW/process/debugging/kgdb.rst
+@@ -0,0 +1,792 @@
 +.. SPDX-License-Identifier: GPL-2.0
 +
 +.. include:: ../../disclaimer-zh_TW.rst
 +
-+:Original: Documentation/process/debugging/driver_development_debugging_guide.rst
++:Original: Documentation/process/debugging/kgdb.rst
 +
-+======================
-+驅動程式開發的除錯建議
-+======================
++===================================
++使用 kgdb、kdb 與核心除錯器內部機制
++===================================
 +
-+本文件是對裝置驅動程式除錯的一般起點和查閱資料。
-+本指南著重於需要重新編譯模組或核心的除錯方式，而
-+Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
-+則會帶你了解動態除錯、ftrace 等工具，以及其他有助於對問題和行為除錯的工具。
-+一般除錯建議請見 Documentation/translations/zh_TW/process/debugging/index.rst 。
++:作者: Jason Wessel
 +
-+.. contents::
-+    :depth: 3
++簡介
++====
 +
-+以下各節介紹你可以使用的工具。
++核心有兩個不同的除錯器前端（kdb 和 kgdb），它們都與 debug core 介接。如果你在
++編譯期和執行期正確地設定核心，就可以使用其中任一個除錯器前端，並在兩者之間動態
++切換。
 +
-+printk() 及其相關函式
++Kdb 是一個簡易的 shell 風格介面，你可以在系統主控台上透過鍵盤或序列主控台使用
++它。你可以用它來檢查記憶體、暫存器、行程清單、dmesg，甚至設定中斷點，讓程式在
++某個位置停下來。Kdb 不是原始碼層級的除錯器，不過你可以設定中斷點，並進行一些基
++本的核心執行控制。Kdb 的主要目的是進行一些分析，以協助開發或診斷核心問題。如果
++程式碼是以 ``CONFIG_KALLSYMS`` 建置的，你就可以用名稱存取核心內建部分或核心模
++組中的某些符號。
++
++Kgdb 的目的是作為 Linux 核心的原始碼層級除錯器。它與 gdb 搭配使用，對 Linux 核
++心除錯。其設想是，gdb 可以用來「中斷進入」核心，以檢查記憶體和變數，並查看呼叫
++堆疊的資訊，就像應用程式開發者用 gdb 對應用程式除錯一樣。你可以在核心程式碼中
++放置中斷點，並進行一些有限的單步執行。
++
++使用 kgdb 需要兩台機器。其中一台是開發機，另一台是目標機。要除錯的核心在目標機
++上執行。開發機則針對包含符號的 vmlinux 檔案（而不是 bzImage、zImage、uImage 等
++開機映像檔）執行一個 gdb 實例。開發者在 gdb 中指定連線參數，並連接到 kgdb。開
++發者以哪一種方式用 gdb 連線，取決於測試機的核心中有哪些可用的 kgdb I/O 模組，
++這些模組可以編譯為內建，也可以編譯為可載入的核心模組。
++
++編譯核心
++========
++
++-  為了能夠編譯 kdb，你必須先啟用 kgdb。
++
++-  kgdb 測試的編譯選項在 kgdb 測試套件一章中說明。
++
++kgdb 的核心設定選項
++-------------------
++
++要啟用 ``CONFIG_KGDB``，請在
++:menuselection:`Kernel hacking --> Kernel debugging` 下尋找，並選擇
++:menuselection:`KGDB: kernel debugger`。
++
++雖然 vmlinux 檔案中有符號並不是硬性要求，但沒有符號資料的 gdb 往往不太有用，所
++以你會想要開啟 ``CONFIG_DEBUG_INFO``，它在設定選單中稱為
++:menuselection:`Compile the kernel with debug info`。
++
++建議（但不強制）你開啟 ``CONFIG_FRAME_POINTER`` 核心選項，它在設定選單中稱為
++:menuselection:`Compile the kernel with frame pointers`。這個選項會在編譯出的
++可執行檔中插入程式碼，在不同的位置把框架資訊儲存到暫存器或堆疊中，讓 gdb 這類
++除錯器在對核心除錯時，能更準確地建構堆疊回溯。
++
++如果你使用的架構支援核心選項 ``CONFIG_STRICT_KERNEL_RWX``，你應該考慮把它關
++閉。這個選項會使軟體中斷點無法使用，因為它會把核心記憶體空間的某些區域標記為唯
++讀。如果 kgdb 支援你所使用架構的硬體中斷點，而你希望在開啟
++``CONFIG_STRICT_KERNEL_RWX`` 選項的情況下執行，就可以使用硬體中斷點，否則你就
++需要關閉這個選項。
++
++接下來，你應該選擇一個或多個 I/O 驅動程式，把除錯主機與被除錯的目標連接起來。
++早期開機除錯需要支援早期除錯的 KGDB I/O 驅動程式，而且該驅動程式必須直接內建到
++核心中。Kgdb I/O 驅動程式是透過核心參數或模組參數來設定的，你可以在說明參數
++kgdboc 的章節中了解更多。
++
++以下是一組範例 ``.config`` 符號，用來為 kgdb 啟用或停用相關選項::
++
++  # CONFIG_STRICT_KERNEL_RWX is not set
++  CONFIG_FRAME_POINTER=y
++  CONFIG_KGDB=y
++  CONFIG_KGDB_SERIAL_CONSOLE=y
++
++kdb 的核心設定選項
++------------------
++
++Kdb 比建構在核心的 debug core 之上的簡單 gdbstub 要複雜得多。Kdb 必須實作一個
++shell，還在核心的其他部分加入了一些輔助函式，負責印出有趣的資料，例如你執行
++``lsmod`` 或 ``ps`` 時會看到的內容。要把 kdb 建置到核心中，請依照與 kgdb 相同
++的步驟進行。
++
++kdb 的主要設定選項是 ``CONFIG_KGDB_KDB``，它在設定選單中稱為
++:menuselection:`KGDB_KDB: include kdb frontend for kgdb`。理論上，如果你打算在
++序列埠上使用 kdb，在設定 kgdb 時應該就已經選擇了 I/O 驅動程式，例如
++``CONFIG_KGDB_SERIAL_CONSOLE`` 介面。
++
++如果你想搭配 kdb 使用 PS/2 樣式的鍵盤，就要選擇 ``CONFIG_KDB_KEYBOARD``，它在
++設定選單中稱為 :menuselection:`KGDB_KDB: keyboard as input device`。
++``CONFIG_KDB_KEYBOARD`` 選項在 kgdb 的 gdb 介面中沒有任何用途。
++``CONFIG_KDB_KEYBOARD`` 選項只適用於 kdb。
++
++以下是一組範例 ``.config`` 符號，用來啟用或停用 kdb::
++
++  # CONFIG_STRICT_KERNEL_RWX is not set
++  CONFIG_FRAME_POINTER=y
++  CONFIG_KGDB=y
++  CONFIG_KGDB_SERIAL_CONSOLE=y
++  CONFIG_KGDB_KDB=y
++  CONFIG_KDB_KEYBOARD=y
++
++核心除錯器開機參數
++==================
++
++本節說明影響核心除錯器設定的各種執行期核心參數。下一章會介紹 kdb 和 kgdb 的使
++用方式，並提供一些設定參數的範例。
++
++核心參數：kgdboc
++----------------
++
++kgdboc 驅動程式的名稱原本是「kgdb over console」的縮寫。如今，它是設定 gdb 如
++何與 kgdb 通訊，以及設定你想用哪些裝置與 kdb shell 互動的主要機制。
++
++對於 kgdb/gdb，kgdboc 的設計是使用單一序列埠。它的目的是涵蓋這樣的情況：你想把
++序列主控台作為主要主控台使用，同時也用它進行核心除錯。你也可以在未指定為系統主
++控台的序列埠上使用 kgdb。Kgdboc 可以設定為核心內建，也可以設定為可載入的核心模
++組。只有把 kgdboc 建置為核心內建時，才能使用 ``kgdbwait`` 和早期除錯。
++
++你也可以選擇啟用 kms（Kernel Mode Setting）整合。當你搭配 kgdboc 使用 kms，而
++且你的視訊驅動程式具有原子模式設定（atomic mode setting）掛鉤時，就可以在圖形
++主控台上進入除錯器。當核心恢復執行時，會還原先前的圖形模式。這項整合可以作為有
++用的工具，協助診斷當機，或用 kdb 分析記憶體，同時仍允許執行完整的圖形主控台應
++用程式。
++
++kgdboc 參數
++~~~~~~~~~~~
++
++用法::
++
++	kgdboc=[kms][[,]kbd][[,]serial_device][,baud]
++
++如果你同時使用任何可選設定，就必須遵守上面列出的順序。
++
++縮寫：
++
++-  kms = Kernel Mode Setting（核心模式設定）
++
++-  kbd = Keyboard（鍵盤）
++
++視你使用的是 kdb 和／或 kgdb 而定，你可以在下列其中一種情境中，設定 kgdboc 使
++用鍵盤和／或序列裝置。如果你同時使用任何可選設定，就必須遵守上面列出的順序。使
++用 kms + 僅 gdb 通常不是有用的組合。
++
++使用可載入模組或內建
++^^^^^^^^^^^^^^^^^^^^
++
++1. 作為核心內建：
++
++   使用核心開機參數::
++
++	kgdboc=<tty-device>,[baud]
++
++2. 作為可載入的核心模組：
++
++   使用命令::
++
++	modprobe kgdboc kgdboc=<tty-device>,[baud]
++
++   以下是兩個範例，說明 kgdboc 字串可能的格式。第一個適用於使用第一個序列埠的
++   x86 目標。第二個範例適用於使用第二個序列埠的 ARM Versatile AB。
++
++   1. ``kgdboc=ttyS0,115200``
++
++   2. ``kgdboc=ttyAMA1,115200``
++
++在執行期用 sysfs 設定 kgdboc
++^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++
++在執行期，你可以把參數寫入 sysfs 來啟用或停用 kgdboc。以下是兩個範例：
++
++1. 在 ttyS0 上啟用 kgdboc::
++
++	echo ttyS0 > /sys/module/kgdboc/parameters/kgdboc
++
++2. 停用 kgdboc::
++
++	echo "" > /sys/module/kgdboc/parameters/kgdboc
++
++.. note::
++
++   如果你是在已經設定好或已經開啟的 tty 上設定主控台，就不需要指定鮑率（baud）。
++
++更多範例
++^^^^^^^^
++
++視你使用的是 kdb 和／或 kgdb 而定，你可以在下列其中一種情境中，設定 kgdboc 使
++用鍵盤和／或序列裝置。
++
++1. 只透過序列埠使用 kdb 和 kgdb::
++
++	kgdboc=<serial_device>[,baud]
++
++   範例::
++
++	kgdboc=ttyS0,115200
++
++2. 透過鍵盤和序列埠使用 kdb 和 kgdb::
++
++	kgdboc=kbd,<serial_device>[,baud]
++
++   範例::
++
++	kgdboc=kbd,ttyS0,115200
++
++3. 透過鍵盤使用 kdb::
++
++	kgdboc=kbd
++
++4. 搭配核心模式設定使用 kdb::
++
++	kgdboc=kms,kbd
++
++5. 搭配核心模式設定使用 kdb，並透過序列埠使用 kgdb::
++
++	kgdboc=kms,kbd,ttyS0,115200
++
++.. note::
++
++   Kgdboc 不支援透過 gdb 遠端協定中斷目標。你必須手動發送 `SysRq-G`，除非你有
++   一個代理程式，能把主控台輸出分流到終端機程式。主控台代理程式有一個供除錯器
++   使用的獨立 TCP 連接埠，以及一個供「人類」主控台使用的獨立 TCP 連接埠。代理
++   程式可以替你處理 `SysRq-G` 的發送。
++
++在沒有除錯器代理程式的情況下使用 kgdboc 時，你可能會在兩個進入點之一連接除錯
++器。如果在你載入 kgdboc 之後發生例外，主控台上應該會印出一則訊息，說明它正在等
++待除錯器。這種情況下，你要中斷終端機程式的連線，然後改為連接除錯器。如果你想中
++斷目標系統並強制進入除錯工作階段，就必須發出 `Sysrq` 序列，然後輸入字母 `g`。
++接著中斷終端機工作階段的連線，並連接 gdb。如果你不喜歡這樣，可以選擇修改 gdb，
++讓它也在初次連線時替你發送 `SysRq-G`，或者使用除錯器代理程式，這樣未經修改的
++gdb 也能進行除錯。
++
++核心參數：``kgdboc_earlycon``
++-----------------------------
++
++如果你指定了核心參數 ``kgdboc_earlycon``，而且你的序列驅動程式註冊了支援輪詢的
++開機主控台（不需要中斷，並實作了非阻塞的 read() 函式），kgdb 就會嘗試使用開機
++主控台運作，直到它能切換到由 ``kgdboc`` 參數指定的一般 tty 驅動程式為止。
++
++通常只有一個開機主控台（特別是有實作 read() 函式的），所以只要單獨加上
++``kgdboc_earlycon`` 就足以讓它運作。如果你有多個開機主控台，可以加上開機主控台
++的名稱來區分。請注意，對於同一個連接埠，透過開機主控台層註冊的名稱與透過 tty
++層註冊的名稱並不相同。
++
++例如，在某塊開發板上，若要明確指定，你可以這樣做::
++
++   kgdboc_earlycon=qcom_geni kgdboc=ttyMSM0
++
++如果裝置上唯一的開機主控台是「qcom_geni」，就可以簡化為::
++
++   kgdboc_earlycon kgdboc=ttyMSM0
++
++核心參數：``kgdbwait``
++----------------------
++
++核心命令列選項 ``kgdbwait`` 會讓 kgdb 在核心開機期間等待除錯器連線。只有當你把
++kgdb I/O 驅動程式編譯到核心中，並以核心命令列選項指定了 I/O 驅動程式的設定時，
++才能使用這個選項。在核心命令列中，kgdbwait 參數一定要放在 kgdb I/O 驅動程式的
++設定參數之後，否則在要求核心使用 I/O 驅動程式來等待之前，該驅動程式還沒有設定
++好。
++
++使用這個選項時，核心會在 I/O 驅動程式和架構所允許的最早時間點停下來等待。如果
++你把 kgdb I/O 驅動程式建置為可載入的核心模組，kgdbwait 就不會有任何作用。
++
++核心參數：``kgdbcon``
 +---------------------
 +
-+這些是 printf() 的衍生函式，它們的輸出目的地各不相同，有些支援動態開啟或關閉，
-+有些則不支援。
++``kgdbcon`` 功能讓你在 gdb 連接到核心時，可以在 gdb 中看到 printk() 訊息。Kdb
++不使用 kgdbcon 功能。
 +
-+簡單的 printk()
-+~~~~~~~~~~~~~~~
++當除錯器已連接並在執行時，kgdb 支援使用 gdb 序列協定把主控台訊息發送給除錯器。
++有兩種方法可以啟用這項功能。
 +
-+經典的方法，對於快速而粗略地開發新模組，或是擷取疑難排解所需的任意資料，都非常
-+有效。
++1. 用核心命令列選項啟用::
 +
-+先決條件：``CONFIG_PRINTK`` （通常預設啟用）
++	kgdbcon
 +
-+**優點**：
++2. 在設定 I/O 驅動程式之前使用 sysfs::
 +
-+- 不需要學習任何東西，使用簡單
-+- 容易依你的需求精確修改（例如資料的格式化，請見
-+  :doc:`/core-api/printk-formats`，以及在日誌中的可見度）
-+- 可能造成程式碼執行延遲（有助於確認時序是否是影響因素）
++	echo 1 > /sys/module/debug_core/parameters/kgdb_use_con
 +
-+**缺點**：
++.. note::
 +
-+- 需要重新建置核心或模組
-+- 可能造成程式碼執行延遲（這可能導致問題無法重現）
++   如果你在設定 kgdb I/O 驅動程式之後才這麼做，該設定要到下一次重新設定 I/O 時
++   才會生效。
 +
-+完整文件請見 :doc:`/core-api/printk-basics`
++.. important::
 +
-+Trace_printk
-+~~~~~~~~~~~~
++   你不能在作為使用中系統主控台的 tty 上使用 kgdboc + kgdbcon。錯誤用法的一個
++   例子是::
 +
-+先決條件：``CONFIG_DYNAMIC_FTRACE`` 和 ``#include <linux/ftrace.h>``
++	console=ttyS0,115200 kgdboc=ttyS0 kgdbcon
 +
-+它使用起來比 printk() 稍微不方便一點，因為你必須從追蹤檔案而不是核心日誌中讀取
-+訊息（請見 :ref:`tw_read_ftrace_log`），但當 printk() 為程式碼執行增加了不想
-+要的延遲，導致問題時有時無或被隱藏時，它就非常有用。
++你可以在不是系統主控台的 tty 上，搭配 kgdboc 使用這個選項。
 +
-+如果這樣的處理仍然造成時序問題，你可以試試 trace_puts()。
++執行期參數：``kgdbreboot``
++--------------------------
 +
-+完整文件請見 trace_printk()
++kgdbreboot 功能讓你可以更改除錯器處理重新開機通知的方式。行為有 3 種選擇。預設
++行為一律設為 0。
 +
-+dev_dbg
-+~~~~~~~
++.. tabularcolumns:: |p{0.4cm}|p{11.5cm}|p{5.6cm}|
 +
-+列印敘述，可以用動態除錯（請見
-+Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
-+的「動態除錯」一節）來控制，並包含在該情境中所使用的裝置的額外資訊。
++.. flat-table::
++  :widths: 1 10 8
 +
-+**什麼時候適合把除錯列印留在程式碼中？**
++  * - 1
++    - ``echo -1 > /sys/module/debug_core/parameters/kgdbreboot``
++    - 完全忽略重新開機通知。
 +
-+永久保留的除錯敘述，必須對開發者排解驅動程式的異常行為有所幫助。判斷這一點與其
-+說是科學，不如說是一門藝術，不過
-+Documentation/translations/zh_TW/process/coding-style.rst 的「13) 列印核心訊
-+息」一節提供了一些準則。幾乎在所有情況下，除錯敘述都不應送進上游，因為正常運作
-+的驅動程式應該是安靜的。
++  * - 2
++    - ``echo 0 > /sys/module/debug_core/parameters/kgdbreboot``
++    - 向任何已附加的除錯器用戶端發送分離（detach）訊息。
 +
-+自訂 printk
-+~~~~~~~~~~~
++  * - 3
++    - ``echo 1 > /sys/module/debug_core/parameters/kgdbreboot``
++    - 收到重新開機通知時進入除錯器。
++
++核心參數：``nokaslr``
++---------------------
++
++如果你使用的架構預設啟用 KASLR，你應該考慮把它關閉。KASLR 會隨機化核心映像檔所
++對應到的虛擬位址，這會讓 gdb 感到混亂，因為 gdb 是從 vmlinux 的符號表解析核心
++符號的位址。
++
++核心參數：``rodata``
++--------------------
++
++在某些架構（例如 arm64）上，``CONFIG_STRICT_KERNEL_RWX`` 預設開啟，而且在
++menuconfig 中看不到；在這種情況下，你可以把 ``rodata=off`` 傳給核心。
++
++使用 kdb
++========
++
++在序列埠上使用 kdb 的快速入門
++-----------------------------
++
++這是如何使用 kdb 的快速範例。
++
++1. 在開機時用核心參數設定 kgdboc::
++
++	console=ttyS0,115200 kgdboc=ttyS0,115200 nokaslr
++
++   或者
++
++   在核心開機之後設定 kgdboc；假設你使用的是序列埠主控台::
++
++	echo ttyS0 > /sys/module/kgdboc/parameters/kgdboc
++
++2. 手動進入核心除錯器，或等待 oops 或錯誤（fault）發生。手動進入核心除錯器有幾
++   種方法；所有方法都要用到 `SysRq-G`，這表示你必須在核心設定中啟用了
++   ``CONFIG_MAGIC_SYSRQ=y``。
++
++   -  以 root 身分登入或具有超級使用者工作階段時，可以執行::
++
++	echo g > /proc/sysrq-trigger
++
++   -  使用 minicom 2.2 的範例
++
++      按下：`CTRL-A` `f` `g`
++
++   -  當你已經 telnet 到支援發送遠端 break 的終端伺服器時
++
++      按下：`CTRL-]`
++
++      輸入：``send break``
++
++      按下：`Enter` `g`
++
++3. 在 kdb 提示字元下，你可以執行 ``help`` 命令，查看可用命令的完整清單。
++
++   kdb 中一些有用的命令包括：
++
++   =========== =================================================================
++   ``lsmod``   顯示核心模組載入的位置
++   ``ps``      只顯示活躍的行程
++   ``ps A``    顯示所有行程
++   ``summary`` 顯示核心版本資訊和記憶體使用情況
++   ``bt``      使用 dump_stack() 取得目前行程的回溯
++   ``dmesg``   查看核心 syslog 緩衝區
++   ``go``      讓系統繼續執行
++   =========== =================================================================
++
++4. 使用完 kdb 之後，你需要考慮重新啟動系統，或使用 ``go`` 命令恢復正常的核心執
++   行。如果你已經讓核心暫停了很長一段時間，那些依賴即時網路連線或任何與實際時
++   鐘時間有關的應用程式可能會受到不利影響，所以在使用核心除錯器時，你應該把這
++   一點納入考量。
++
++使用鍵盤連接主控台的 kdb 快速入門
++---------------------------------
++
++這是如何搭配鍵盤使用 kdb 的快速範例。
++
++1. 在開機時用核心參數設定 kgdboc::
++
++	kgdboc=kbd
++
++   或者
++
++   在核心開機之後設定 kgdboc::
++
++	echo kbd > /sys/module/kgdboc/parameters/kgdboc
++
++2. 手動進入核心除錯器，或等待 oops 或錯誤（fault）發生。手動進入核心除錯器有幾
++   種方法；所有方法都要用到 `SysRq-G`，這表示你必須在核心設定中啟用了
++   ``CONFIG_MAGIC_SYSRQ=y``。
++
++   -  以 root 身分登入或具有超級使用者工作階段時，可以執行::
++
++	echo g > /proc/sysrq-trigger
++
++   -  使用筆記型電腦鍵盤的範例：
++
++      按住：`Alt`
++
++      按住：`Fn`
++
++      按下並放開標示為此名稱的按鍵：`SysRq`
++
++      放開：`Fn`
++
++      按下並放開：`g`
++
++      放開：`Alt`
++
++   -  使用 PS/2 101 鍵鍵盤的範例
++
++      按住：`Alt`
++
++      按下並放開標示為此名稱的按鍵：`SysRq`
++
++      按下並放開：`g`
++
++      放開：`Alt`
++
++3. 現在輸入 kdb 命令，例如 ``help``、``dmesg``、``bt``，或輸入 ``go`` 繼續核心
++   的執行。
++
++使用 kgdb / gdb
++===============
++
++為了使用 kgdb，你必須把設定資訊傳給其中一個 kgdb I/O 驅動程式來啟用它。如果你
++沒有傳入任何設定資訊，kgdb 就不會做任何事。只有在載入並設定了 kgdb I/O 驅動程
++式時，kgdb 才會主動掛接到核心的陷阱（trap）掛鉤。如果你取消設定 kgdb I/O 驅動
++程式，kgdb 就會取消註冊所有的核心掛鉤點。
++
++如果啟用了 ``CONFIG_SYSFS`` 和 ``CONFIG_MODULES``，所有 kgdb I/O 驅動程式都可
++以在執行期重新設定，方法是把新的設定字串 echo 到
++``/sys/module/<driver>/parameters/<option>``。傳入空字串就可以取消該驅動程式的
++設定。在除錯器已附加的期間，你無法更改設定。在嘗試取消設定 kgdb I/O 驅動程式之
++前，請務必先用 ``detach`` 命令分離除錯器。
++
++用 gdb 連接序列埠
++-----------------
++
++1. 設定 kgdboc
++
++   在開機時用核心參數設定 kgdboc::
++
++	kgdboc=ttyS0,115200
++
++   或者
++
++   在核心開機之後設定 kgdboc::
++
++	echo ttyS0 > /sys/module/kgdboc/parameters/kgdboc
++
++2. 停止核心執行（中斷進入除錯器）
++
++   為了透過 kgdboc 連接到 gdb，必須先停止核心。停止核心有幾種方法，包括使用
++   kgdbwait 作為開機參數、透過 `SysRq-G`，或讓核心執行到發生例外，並在那裡等待
++   除錯器附加。
++
++   -  以 root 身分登入或具有超級使用者工作階段時，可以執行::
++
++	echo g > /proc/sysrq-trigger
++
++   -  使用 minicom 2.2 的範例
++
++      按下：`CTRL-A` `f` `g`
++
++   -  當你已經 telnet 到支援發送遠端 break 的終端伺服器時
++
++      按下：`CTRL-]`
++
++      輸入：``send break``
++
++      按下：`Enter` `g`
++
++3. 從 gdb 連接
++
++   範例（使用直接連接的連接埠）::
++
++           % gdb ./vmlinux
++           (gdb) set serial baud 115200
++           (gdb) target remote /dev/ttyS0
++
++
++   範例（kgdb 連接到 TCP 連接埠 2012 上的終端伺服器）::
++
++           % gdb ./vmlinux
++           (gdb) target remote 192.168.2.2:2012
++
++
++   連接之後，你就可以像對應用程式除錯那樣對核心除錯。
++
++   如果你在連接時遇到問題，或者在除錯時發生了嚴重的錯誤，最常見的做法是讓 gdb
++   詳細輸出它與目標的通訊內容。你可以在發出 ``target remote`` 命令之前，輸入下
++   列命令來做到這一點::
++
++	set debug remote 1
++
++請記住，如果你在 gdb 中選擇繼續執行，而需要再次「中斷進入」，就需要再發出一次
++`SysRq-G`。你可以在 ``sys_sync`` 設定中斷點，輕鬆地建立一個簡單的進入點，然後
++就可以從 shell 或腳本執行 ``sync`` 來中斷進入除錯器。
++
++kgdb 與 kdb 的互通性
++====================
++
++你可以在 kdb 和 kgdb 之間動態切換。debug core 會記住你上次使用的是哪一個，並自動
++以相同的模式啟動。
++
++在 kdb 和 kgdb 之間切換
++-----------------------
++
++從 kgdb 切換到 kdb
++~~~~~~~~~~~~~~~~~~
++
++從 kgdb 切換到 kdb 有兩種方法：你可以用 gdb 發出 maintenance packet，或者可以
++盲打命令 ``$3#33``。每當核心除錯器在 kgdb 模式下停止時，它會印出訊息
++``KGDB or $3#33 for KDB``。請務必注意，你必須一次就正確地輸入這個序列。你不能
++輸入退格鍵或刪除鍵，因為 kgdb 會把它們解讀為除錯串流的一部分。
++
++1. 盲打下列內容，從 kgdb 切換到 kdb::
++
++	$3#33
++
++2. 用 gdb 從 kgdb 切換到 kdb::
++
++	maintenance packet 3
++
++   .. note::
++
++     現在你必須終止 gdb。通常你會按下 `CTRL-Z`，然後發出命令::
++
++	kill -9 %
++
++從 kdb 切換到 kgdb
++~~~~~~~~~~~~~~~~~~
++
++從 kdb 切換到 kgdb 有兩種方法。你可以在 kdb shell 提示字元下發出 kgdb 命令，手
++動進入 kgdb 模式；也可以在 kdb shell 提示字元處於作用中時連接 gdb。kdb shell
++會尋找 gdb 透過 gdb 遠端協定通常會最先發出的命令，如果它看到其中一個命令，就會
++自動切換到 kgdb 模式。
++
++1. 在 kdb 中發出命令::
++
++	kgdb
++
++2. 在 kdb 提示字元下，中斷終端機程式的連線，並改為連接 gdb。
++
++從 gdb 執行 kdb 命令
++--------------------
++
++你可以使用 gdb monitor 命令，從 gdb 執行有限的一組 kdb 命令。你不會想執行任何
++執行控制或中斷點操作，因為這可能會擾亂核心除錯器的狀態。如果已經連接 gdb，就應
++該用 gdb 進行中斷點和執行控制操作。比較有用的命令是 lsmod、dmesg、ps，或者也許
++還有一些記憶體資訊命令。要查看所有 kdb 命令，可以執行 ``monitor help``。
 +
 +範例::
 +
-+  #define core_dbg(fmt, arg...) do { \
-+	  if (core_debug) \
-+		  printk(KERN_DEBUG pr_fmt("core: " fmt), ## arg); \
-+	  } while (0)
++    (gdb) monitor ps
++    1 idle process (state I) and
++    27 sleeping system daemon (state M) processes suppressed,
++    use 'ps A' to see all.
++    Task Addr       Pid   Parent [*] cpu State Thread     Command
 +
-+**什麼時候應該這麼做？**
++    0xc78291d0        1        0  0    0   S  0xc7829404  init
++    0xc7954150      942        1  0    0   S  0xc7954384  dropbear
++    0xc78789c0      944        1  0    0   S  0xc7878bf4  sh
++    (gdb)
 +
-+最好直接使用 pr_debug()，之後可以用動態除錯來開啟或關閉。此外，許多驅動程式會
-+透過由模組參數設定的變數（例如 ``core_debug``）來啟用這些列印。不過，模組參數
-+`已經不再建議使用 <https://lore.kernel.org/all/2024032757-surcharge-grime-d3dd@gregkh>`_。
++kgdb 測試套件
++=============
 +
-+Ftrace
-+------
++在核心設定中啟用 kgdb 時，你也可以選擇啟用設定參數 ``KGDB_TESTS``。開啟這個選
++項會啟用一個特殊的 kgdb I/O 模組，它是為了測試 kgdb 內部函式而設計的。
 +
-+建立自訂的 Ftrace 追蹤點
-+~~~~~~~~~~~~~~~~~~~~~~~~
++kgdb 測試主要是供開發者測試 kgdb 的內部機制，也是開發新的 kgdb 架構專屬實作時
++的工具。這些測試其實不是給 Linux 核心的終端使用者使用的。主要的文件來源是查看
++``drivers/misc/kgdbts.c`` 檔案。
 +
-+追蹤點會在你的程式碼中加入一個掛鉤（hook），當該追蹤點啟用時，這個掛鉤就會被呼
-+叫並記錄下來。例如，在除錯過程中，它可以用來追蹤是否執行到某個條件分支，或是在
-+程式碼流程的特定位置傾印內部狀態。
++也可以在編譯期設定核心設定參數 ``KGDB_TESTS_ON_BOOT``，讓 kgdb 測試套件執行主
++要的一組測試。這個特定選項的目標是自動化迴歸測試，不需要修改核心開機設定參數。
++如果開啟了這個選項，可以指定 ``kgdbts=`` 作為核心開機參數來停用 kgdb 測試套
++件。
 +
-+這裡有一份關於 :ref:`如何實作新的追蹤點 <trace/tracepoints:usage>` 的基本說明。
++核心除錯器內部機制
++==================
 +
-+完整的事件追蹤文件請見 :doc:`/trace/events`
++架構細節
++--------
 +
-+完整的 Ftrace 文件請見 :doc:`/trace/ftrace`
++核心除錯器由數個元件組成：
 +
-+DebugFS
-+-------
++1. debug core
 +
-+先決條件：``CONFIG_DEBUG_FS`` 和 ``#include <linux/debugfs.h>``
++   debug core 位於 ``kernel/debug/debug_core.c``。它包含：
 +
-+DebugFS 與其他除錯方法不同，它不會把訊息寫入核心日誌，也不會在程式碼中加入追
-+蹤。相反地，它讓開發者可以操作一組檔案。你可以用這些檔案儲存變數的值，或產生暫
-+存器或記憶體的傾印；你也可以讓這些檔案可寫入，用來修改驅動程式中的值或設定。
++   -  通用的作業系統例外處理常式，其中包括在多 CPU 系統上把各處理器同步到停止
++      狀態。
 +
-+可能的使用情境包括：
++   -  與 kgdb I/O 驅動程式溝通的 API
 +
-+- 儲存暫存器的值
-+- 追蹤變數
-+- 儲存錯誤
-+- 儲存設定
-+- 切換某項設定，例如開啟或關閉除錯
-+- 錯誤注入
++   -  呼叫架構專屬 kgdb 實作的 API
 +
-+當資料傾印的大小難以在一般核心日誌中消化時（例如傾印原始位元流資料時），或者當
-+你不需要隨時關注所有的值、但希望能夠檢視它們時，這特別有用。
++   -  在使用除錯器時，安全地讀寫記憶體的邏輯
 +
-+一般的做法是：
++   -  軟體中斷點的完整實作，除非被架構覆寫
 +
-+- 在 probe 期間建立目錄（``struct dentry *parent =
-+  debugfs_create_dir("my_driver", NULL);``）
-+- 建立檔案（``debugfs_create_u32("my_value", 444, parent, &my_variable);``）
++   -  叫用 debug core 的 kdb 或 kgdb 前端的 API。
 +
-+  - 在這個範例中，該檔案位於 ``/sys/kernel/debug/my_driver/my_value`` （使用
-+    者、群組和所有人都具有讀取權限）
-+  - 對該檔案的任何讀取，都會回傳變數 ``my_variable`` 目前的內容
++   -  用於原子核心模式設定的結構和回呼 API。
 +
-+- 移除裝置時清理目錄（``debugfs_remove(parent);``）
++      .. note:: kms 回呼函式是在 kgdboc 中被叫用的。
 +
-+完整文件請見 :doc:`/filesystems/debugfs`。
++2. kgdb 架構專屬實作
 +
-+KASAN、UBSAN、lockdep 與其他錯誤檢查工具
-+----------------------------------------
++   這個實作通常位於 ``arch/*/kernel/kgdb.c``。舉例來說，
++   ``arch/x86/kernel/kgdb.c`` 包含了實作硬體中斷點的細節，以及為這個架構上的陷
++   阱處理常式動態註冊和取消註冊的初始化工作。架構專屬的部分實作了：
 +
-+KASAN（Kernel Address Sanitizer）
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++   -  包含一個架構專屬的陷阱捕捉器，它會叫用 kgdb_handle_exception()，讓 kgdb
++      開始工作
 +
-+先決條件：``CONFIG_KASAN``
++   -  gdb 專屬封包格式與 struct pt_regs 之間的雙向轉換
 +
-+KASAN 是一個動態記憶體錯誤偵測工具，有助於找出釋放後使用（use-after-free）和越
-+界（out-of-bounds）的缺陷。它使用編譯期插樁（instrumentation）來檢查每一次記憶
-+體存取。
++   -  架構專屬陷阱掛鉤的註冊和取消註冊
 +
-+完整文件請見 :doc:`/dev-tools/kasan`。
++   -  任何特殊的例外處理和清理
 +
-+UBSAN（Undefined Behavior Sanitizer）
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++   -  NMI 例外處理和清理
 +
-+先決條件：``CONFIG_UBSAN``
++   -  （可選）硬體中斷點
 +
-+UBSAN 依靠編譯器插樁和執行期檢查來偵測未定義行為。它的設計目標是找出各式各樣的
-+問題，包括有號整數溢位、陣列索引越界等。
++3. gdbstub 前端（又稱 kgdb）
 +
-+完整文件請見 :doc:`/dev-tools/ubsan`
++   gdbstub 位於 ``kernel/debug/gdbstub.c``。它包含：
 +
-+lockdep（Lock Dependency Validator）
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++   -  實作 gdb 序列協定的所有邏輯
 +
-+先決條件：``CONFIG_DEBUG_LOCKDEP``
++4. kdb 前端
 +
-+lockdep 是一個執行期的鎖相依性驗證工具，可以偵測核心中潛在的死結，以及其他與上
-+鎖相關的問題。它會追蹤鎖的取得與釋放，建立相依關係圖，並分析其中是否有潛在的死
-+結。lockdep 對於驗證核心中取鎖順序的正確性特別有用。
++   kdb 除錯器 shell 分為數個元件。kdb 的主體位於 kernel/debug/kdb。在其他一些
++   核心元件中有許多輔助函式，讓 kdb 可以在不取得可能導致核心死結的鎖的情況下，
++   檢查和回報核心的相關資訊。kdb 的主體實作了下列功能。
 +
-+PSI（Pressure stall information tracking）
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++   -  一個簡單的 shell
 +
-+先決條件：``CONFIG_PSI``
++   -  kdb 的主要命令集
 +
-+PSI 是一種測量工具，用來找出硬體資源過度超額使用（overcommit）的情況；這種情況
-+可能造成效能中斷，甚至導致 OOM 終止行程。
++   -  用來註冊額外 kdb shell 命令的註冊 API。
 +
-+裝置 coredump
-+-------------
++      -  ``ftdump`` 命令是獨立 kdb 模組的一個好例子，它用來傾印 ftrace 緩衝
++         區。請見：``kernel/trace/trace_kdb.c``
 +
-+先決條件：``CONFIG_DEV_COREDUMP`` 和 ``#include <linux/devcoredump.h>``
++      -  關於如何動態註冊新的 kdb 命令，你可以從 ``samples/kdb/kdb_hello.c``
++         建置 kdb_hello.ko 核心模組作為範例。要建置這個範例，可以在核心設定中
++         設定 ``CONFIG_SAMPLES=y`` 和 ``CONFIG_SAMPLE_KDB=m``。之後執行
++         ``modprobe kdb_hello``，下次進入 kdb shell 時，就可以執行 ``hello``
++         命令。
 +
-+提供基礎設施，讓驅動程式能把任意資料提供給使用者空間。它最常與 udev 或類似的使
-+用者空間應用程式搭配使用，由這些程式監聽表示傾印已就緒的核心 uevent。Udev 有規
-+則可以把該檔案複製到某處，以供長期儲存和分析，因為在預設情況下，傾印的資料會在
-+預設的 5 分鐘後自動清理。這些資料可以用驅動程式專屬的工具或 GDB 來分析。
++   -  kdb_printf() 的實作，它會繞過核心日誌，直接向 I/O 驅動程式發出訊息。
 +
-+裝置 coredump 可以用 vmalloc 區域、讀取與釋放方法，或是 scatter/gather 清單來
-+建立。
++   -  kdb shell 的軟體／硬體中斷點管理
 +
-+你可以在下列位置找到實作範例：
-+`drivers/media/platform/qcom/venus/core.c
-+<https://elixir.bootlin.com/linux/v6.11.6/source/drivers/media/platform/qcom/venus/core.c#L30>`__、
-+藍牙 HCI 層、幾個無線驅動程式，以及幾個 DRM 驅動程式。
++5. kgdb I/O 驅動程式
 +
-+devcoredump 介面
-+~~~~~~~~~~~~~~~~
++   每個 kgdb I/O 驅動程式都必須提供下列項目的實作：
++
++   -  透過內建或模組進行設定
++
++   -  動態設定和 kgdb 掛鉤註冊呼叫
++
++   -  讀取和寫入字元的介面
++
++   -  從 kgdb 主體取消設定時的清理處理常式
++
++   -  （可選）早期除錯方法
++
++   任何 kgdb I/O 驅動程式都必須與硬體非常緊密地配合運作，而且其運作方式不得啟
++   用中斷，也不得在沒有完全還原的情況下更改系統上下文的其他部分。當 kgdb 主體
++   需要輸入時，會反覆「輪詢」kgdb I/O 驅動程式以取得字元。如果沒有可用的資料，
++   I/O 驅動程式應該立即返回。這麼做可以為未來保留觸碰看門狗硬體的可能性，讓目
++   標系統在啟用看門狗時不會重置。
++
++如果你打算為新的架構加入 kgdb 架構專屬支援，該架構應該在其架構專屬的 Kconfig
++檔案中定義 ``HAVE_ARCH_KGDB``。這會為該架構啟用 kgdb，此時你就必須建立架構專屬
++的 kgdb 實作。
++
++每個架構都必須在其 ``asm/kgdb.h`` 檔案中設定幾個旗標。它們是：
++
++-  ``NUMREGBYTES``：
++     所有暫存器的大小（以位元組為單位），這樣我們就能確保它們全部都能放進一個
++     封包中。
++
++-  ``BUFMAX``：
++     GDB 讀入資料的緩衝區大小（以位元組為單位）。它必須大於 NUMREGBYTES。
++
++-  ``CACHE_FLUSH_IS_SAFE``：
++     如果呼叫 flush_cache_range 或 flush_icache_range 永遠是安全的，就設為 1。
++     在某些架構上，由於我們讓其他 CPU 停留在等待模式，在 SMP 上呼叫這些函式可
++     能不安全。
++
++此外，還有下列供共用後端使用的函式，位於 ``kernel/kgdb.c``，除非標記為（可
++選），否則必須由架構專屬的後端提供；若標記為（可選），在架構不需要提供專屬實作
++的情況下，可能會使用預設函式。
 +
 +該 API 在以下核心程式碼中：
 +
-+include/linux/devcoredump.h
++include/linux/kgdb.h
 +
-+drivers/base/devcoredump.c
++kgdboc 內部機制
++---------------
 +
-+**Copyright** ©2024 : Collabora
-diff --git a/Documentation/translations/zh_TW/process/debugging/index.rst b/Documentation/translations/zh_TW/process/debugging/index.rst
-index 8edf23ac54f9..ea597c2a1081 100644
---- a/Documentation/translations/zh_TW/process/debugging/index.rst
-+++ b/Documentation/translations/zh_TW/process/debugging/index.rst
-@@ -14,12 +14,12 @@
- .. toctree::
-    :maxdepth: 1
- 
-+   driver_development_debugging_guide
-    gdb-kernel-debugging
-    userspace_debugging_guide
- 
- TODOList:
- 
--* driver_development_debugging_guide
- * kgdb
- 
- 特定子系統指南
-@@ -53,7 +53,8 @@ Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
- 你能否輕易地替換有問題的模組，或安裝新的核心？
- 
- 若是如此，你可用的工具就多得多，相關工具請參見
--Documentation/process/debugging/driver_development_debugging_guide.rst 。
-+Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst
-+一文。
- 
- 時序是否是影響因素？
- --------------------
-diff --git a/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst b/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
-index 581907a0744d..5e1493f2c88a 100644
---- a/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
-+++ b/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
-@@ -10,7 +10,7 @@
- 
- 本文件簡要介紹從使用者空間對 Linux 核心除錯的常用工具。
- 針對驅動程式開發者的除錯建議，請見
--Documentation/process/debugging/driver_development_debugging_guide.rst
-+Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst
- 一文。
- 一般除錯建議請見 Documentation/translations/zh_TW/process/debugging/index.rst 。
- 
-@@ -82,8 +82,9 @@ Ftrace
- 
- 你也可以追蹤特定的事件，方法請見
- :ref:`使用事件追蹤 <trace/events:2. using event tracing>`。事件可以依照這裡的
--說明來定義：:ref:`建立自訂的 Ftrace 追蹤點
--<process/debugging/driver_development_debugging_guide:ftrace>`。
-+說明來定義：
-+Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst
-+的「建立自訂的 Ftrace 追蹤點」一節。
- 
- 完整的 Ftrace 事件追蹤文件請見 :doc:`/trace/events`
- 
++kgdboc 與 uart
++~~~~~~~~~~~~~~
++
++kgdboc 驅動程式其實是一個非常薄的驅動程式，它依賴底層的硬體驅動程式具有供 tty
++驅動程式附加的「輪詢掛鉤」。在 kgdboc 最初的實作中，serial_core 被更改為公開一
++個低階的 UART 掛鉤，用於在原子上下文中以輪詢模式讀寫單一字元。當 kgdb 向除錯器
++發出 I/O 請求時，kgdboc 會叫用 serial core 中的一個回呼函式，而後者又會使用
++UART 驅動程式中的回呼函式。
++
++搭配 UART 使用 kgdboc 時，UART 驅動程式必須在 struct uart_ops 中實作兩個回呼函
++式。``drivers/8250.c`` 中的範例::
++
++
++    #ifdef CONFIG_CONSOLE_POLL
++        .poll_get_char = serial8250_get_poll_char,
++        .poll_put_char = serial8250_put_poll_char,
++    #endif
++
++
++與建立輪詢驅動程式有關的任何實作細節，都要使用
++``#ifdef CONFIG_CONSOLE_POLL``，如上所示。請記住，輪詢掛鉤的實作方式必須能從原
++子上下文中呼叫，並且必須在返回時還原 UART 晶片的狀態，這樣當除錯器分離時，系統
++才能恢復正常。對於你考慮使用的任何一種鎖，都需要非常小心，因為在這裡失敗很可能
++就表示要按下重置按鈕。
++
++kgdboc 與鍵盤
++~~~~~~~~~~~~~
++
++kgdboc 驅動程式包含設定與所連接鍵盤通訊的邏輯。只有在核心設定中設定了
++``CONFIG_KDB_KEYBOARD=y`` 時，鍵盤基礎設施才會編譯到核心中。
++
++PS/2 類型鍵盤的主要輪詢鍵盤驅動程式位於 ``kernel/debug/kdb/kdb_keyboard.c``。
++當 kgdboc 填入名為 :c:expr:`kdb_poll_funcs[]` 的陣列中的回呼函式時，這個驅動程
++式就會掛接到 debug core。kdb_get_kbd_char() 是輪詢硬體以取得單一字元輸入的最上層
++函式。
++
++kgdboc 與 kms
++~~~~~~~~~~~~~
++
++kgdboc 驅動程式包含在你使用 ``kgdboc=kms,kbd`` 時，要求圖形顯示切換到文字環境
++的邏輯，前提是你的視訊驅動程式具有 frame buffer 主控台和原子核心模式設定支援。
++
++每次進入核心除錯器時，它都會呼叫 kgdboc_pre_exp_handler()，而後者又會呼叫虛擬
++主控台層中的 con_debug_enter()。在恢復核心執行時，核心除錯器會呼叫
++kgdboc_post_exp_handler()，而後者又會呼叫 con_debug_leave()。
++
++
++
++致謝
++====
++
++下列人士對本文件有所貢獻：
++
++1. Amit Kale <amitkale@linsyssoft.com>
++
++2. Tom Rini <trini@kernel.crashing.org>
++
++2008 年 3 月，本文件由下列人士完全重寫：
++
++-  Jason Wessel <jason.wessel@windriver.com>
++
++2010 年 1 月，本文件更新並納入 kdb。
++
++-  Jason Wessel <jason.wessel@windriver.com>
 -- 
 2.43.0
 
