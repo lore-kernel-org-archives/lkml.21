@@ -1,46 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798442619;
-	b=E+/zhePkYyphuKIrgjhZsNm/42hflgVAjA0Kt74zJitv0V5xbf9/EzuuBcVTd7kLBv43
-	 GTxXX75F6UTJEE0vYIrAsUwTzX05bmxTAfqsZObA/R8zxhehFzfBrrjUfHXp6sNGKSwMY
-	 9IZFIGbEmjDRF/7vOyjT9gyns1jF5WTjc38lvhZeI9fHo0vkL/3GwQoz0nVcM3LoAPszY
-	 XgX/MPQZax6sQGqF8YHCa5e74KUZjp5mUbFJ8KvRRTE4bgL+q9mcDRudDDuUw1pSFuFFL
-	 xDUDQIidZ1CAuyMlov4NiFUNaiIplI6gkqAURuSxEu56cxRyMbHOddzJvUX5hR2jAtw==
+	t=1798442646;
+	b=wsUWXbYNazeknnphbbqtCZ89S0KRayqXr4n2/3YU9YeF6TUN5Yy1jF8LZMQtF4Kxl2nv
+	 WdxuEdBAM7vIgzlkS7VLKQaGaKqvnSDtUbwmlLBDjh0wrdSICeb3oIFHKD+x66g+g042r
+	 E4wysKTlGvWGapyGQWqs+wBdpVfVNgkZ08CAclgmOgdrSq+rmIsllbRrKDUmKSi6B2NoU
+	 0VMvm0r84S0hCErD0YBAyhvBNFDfl0T7bnLFKUqaWbCYjD4Og5BKUgMHHRFPcYMiawFT0
+	 qbJlIUafzByifMvyYD87P/tvubjdjN+DVCbmQfPLL7N72xS0MahcvfIJMKaVTMLrOZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798442619;
-	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:DKIM-Signature;
-	bh=4zYPCqZF+HZaHwe3sXy6TWhLYKSM4Os7HwywkOsw7Tk=;
-	b=ZQ6jDGVb/WNyyIUTltOP3gAn/stuQDT8jBrrtVbRwJLFwvtsIwENBfMihYDN73QKfsBz
-	 M6XKGobEmpduCxbIX0PBgXv2pjn9raNaCfF+CVFAD9gmVKtDxRVmKDKvqecgpQX5VL4DE
-	 6l9tsTg0gERbJEjTGPSNUbyYUtQwEWwto04pjmOHbcwlNoX1v2G4ulHsDq/xBHdCSs9P7
-	 WoL6UI5KGvm8TiyuikCc4hrlYLkBxJV20S7o/e7ewkj8Wbk8fPzO+a9WOreubKjVRtkLr
-	 6RpWCN58iQFlKN1ElngQnVlf7XWmL6bGG9CdFhh/as5NiUw03YWapV4uhk1dFxePc+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442646;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hurywepDfeAt+Tp1jdzkdAhJVwTSxSvfswpRBByJnJc=;
+	b=wnbcz5w0foC/gF+O60Wx7w+Umy9OGn66NZmYXhJ3YfclO3Tw4awS7Z5Kqq/ahL/6TnIQ
+	 Bda4j/ACd5uGA+yVLY5OleK3nmX7BVOMsVmz3DtWcrHXGPf/cnnVSRfni14U97b8wpnI9
+	 /oHALUS1E3usyE55jt4Thh3GgmXmStix9D2+GTfS2+4dTb0rtTVuLFFyySFPjYmqL/HgS
+	 kr0eoEx5sWmPHGSFHnFBk7rR847tiMM5OL6ifYfkjmYb1wR3nsO41YVto0JNank/newIx
+	 f7JmbVTiSx0ExRi2Woi7/ulcuPa5N+nKN86VuFpRe1Y3qhggdYySeHj0s5fgyp9SA9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baidu.com;
-	spf=pass smtp.mailfrom=baidu.com;
-	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b="VNyZlg/j";
-	arc=none smtp.remote-ip=180.76.5.236
-Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id CEE1E606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE1E606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1oKLtDu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442E7606A31F;
+	Mon, 28 Dec 2026 07:24:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=VNyZlg/j
-X-MD-Sfrom: lirongqing@baidu.com
-X-MD-SrcIP: 172.31.50.47
-From: lirongqing <lirongqing@baidu.com>
-To: Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
-	<robin.murphy@arm.com>, <iommu@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-CC: Li RongQing <lirongqing@baidu.com>
-Subject: [PATCH] swiotlb: tolerate dynamic pool allocation failures quietly
-Date: Mon, 28 Dec 2026 15:23:23 +0800
-Message-ID: <20261228072323.1720-1-lirongqing@baidu.com>
-X-Mailer: git-send-email 2.17.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1oKLtDu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86B0A1F000D9;
+	Mon, 28 Dec 2026 07:24:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798442645;
+	bh=hurywepDfeAt+Tp1jdzkdAhJVwTSxSvfswpRBByJnJc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=m1oKLtDujourZzbfjyBo1In7I4wGT1DNUajXTTsVsXBGqkouMrZy9XcejunxqsKyX
+	 r/KqgDnumZAAostXeb7Wvxgm5MiVVfqC8MZn/FiEJOXCvic5VVHWRaAO/5O8WXVJE3
+	 m0O8xX4jHmihBmsj/Rh4FnU3EemnGhN4t9NweRq+f6Hntgeb5Xeow69L3QpYNUPvuD
+	 2nQaW/rxZ4EnJ0crtlEXKTCbC86vtqqRnbdF39a5tP0YLUKOHp00VA0h3UvV0Bu2F3
+	 RQGLxy+RoRwmDIXbdNZR1xD5P/VDMX0RkVI514NSmzLAcIoTMfnDYKxCI0spZ1S740
+	 Jz1Sfnr4Jzx5g==
+Date: Mon, 28 Dec 2026 08:24:01 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Nizat Mikayilli <nacht@dxdmail.cc>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/4] dt-bindings: display: panel: anapass,ana38407:
+ Drop vddio-supply
+Message-ID: <20261228-international-airborne-oarfish-a45e87@quoll>
+References: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
+ <20261225-gts9wifi-enable-display-v2-1-9753842637b4@dxdmail.cc>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,64 +64,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: bjkjy-exc13.internal.baidu.com (172.31.51.13) To
- bjkjy-exc3.internal.baidu.com (172.31.50.47)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
-	s=selector1; t=1798442614;
-	bh=4zYPCqZF+HZaHwe3sXy6TWhLYKSM4Os7HwywkOsw7Tk=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
-	b=VNyZlg/jKZqMJvHmqhHTOHQumDhfIQ19BWUVUXFHobtAHD6FOzjj2x9zUn1YReLVr
-	 3KsUunCrepFg9alutBavv4NHM9LeUsq1qPaUDSh8nVtnyufliCVLNwyx2Bfl2E5JL3
-	 mJQCMzlWKlPs+iDfPY+/Odb5g4yQEHwNA6BD0b1BD9Lu+lSCOa9K3oHdED/2p/Pos5
-	 1GbuMnivYlKvK9LERyE5RtnGGAr+MDSWjUmduD6G+xaxZMplkAXLdkisiY27DWPPHB
-	 bn4qEmJP/ekgQuNkOVQX5W9peZ/a+HJCnDul/izbe5n0V0PfUqZXLiwN3TbQzE12Fe
-	 QBZg+8GpDsFpA==
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261225-gts9wifi-enable-display-v2-1-9753842637b4@dxdmail.cc>
 
-From: Li RongQing <lirongqing@baidu.com>
+On Fri, Dec 25, 2026 at 01:26:42PM +0100, Nizat Mikayilli wrote:
+> The panel node in the vendor device tree of the Galaxy Tab S9 Wi-Fi lists
+> only one supply, which the binding describes as vci. The panel also works
+> with L12B, the vddio-supply in the example, turned off.
 
-Dynamic pools are allocated exactly when the system is under memory
-pressure, and both call sites handle allocation failure: the worker
-retries smaller sizes and is rescheduled on the next demand, and the
-transient path fails the mapping.  The page allocator nevertheless
-reports every failed attempt with warn_alloc(), including a full
-memory state dump.
+Vendor sources are usually incorrect and incomplete. You need to provide
+reasons in terms of hardware.
 
-Pass __GFP_NOWARN at both call sites, and __GFP_NORETRY to the worker:
-the OOM killer is never invoked for the high-order TLB allocation, but
-it can be reached by the small pool structure and slot array
-allocations, and killing a task for bounce buffer metadata is
-disproportionate -- the whole pool is freed again if the slot array
-still cannot be allocated.
-
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
----
- kernel/dma/swiotlb.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-index 5ac9a0e..ee3df33 100644
---- a/kernel/dma/swiotlb.c
-+++ b/kernel/dma/swiotlb.c
-@@ -1016,7 +1016,8 @@ static void swiotlb_dyn_alloc(struct work_struct *work)
- 	struct io_tlb_pool *pool;
- 
- 	pool = swiotlb_alloc_pool(NULL, mem, IO_TLB_MIN_SLABS, default_nslabs,
--				  default_nareas, mem->phys_limit, GFP_KERNEL);
-+				  default_nareas, mem->phys_limit,
-+				  GFP_KERNEL | __GFP_NOWARN | __GFP_NORETRY);
- 	if (!pool) {
- 		pr_warn_ratelimited("Failed to allocate new pool");
- 		return;
-@@ -1511,7 +1512,7 @@ static int swiotlb_find_slots(struct device *dev, phys_addr_t orig_addr,
- 	nslabs = nr_slots(alloc_size);
- 	phys_limit = min_not_zero(*dev->dma_mask, dev->bus_dma_limit);
- 	pool = swiotlb_alloc_pool(dev, mem, nslabs, nslabs, 1, phys_limit,
--				  GFP_NOWAIT);
-+				  GFP_NOWAIT | __GFP_NOWARN);
- 	if (!pool)
- 		return -1;
- 
--- 
-2.9.4
+Best regards,
+Krzysztof
 
