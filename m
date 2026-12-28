@@ -1,98 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798464186;
-	b=zUuwqav27bPRNSp6ocfJL4fbAZDYIhfIFsxZwolvvK9ZIv3uviuYpPo+oljw+IFIdHtc
-	 rSp6uT6LU0eWtpUfXrsZpQmz13Hs4oWsy5UImD76wDHOuwRAO/wyrhTeZjEKDT/CxxR3c
-	 JrwLUTLSQgwT86F/wdkZE6dnHy2ChwHFLpjsyMhz9pm2a+fwynfgapNgHWBEYbwZou/jR
-	 TPXK1K4KA+YWxyzlQfMLI6qMwrQqs+Lt0J4htLOP3mJBYYb99CgQeAW55iREU3Kt1uCnk
-	 HyV77tL/hoawyuNdFPO4Xa1dtpCceirRIOmFMKMdjuVE2VnNJ6eQttyMpXwFNr1knYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798464186;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=PcwqaeHEmUbp24IW0SsiVdMLAE07X9zdq8SXZqRQdVw=;
-	b=PWMZnb5VAksdqhLbHKTtH63BzxCSg+YPWXEHOfpQS+a9XRoZld1aoe7Q1EfTxykmA+Lz
-	 wiE7TDL6eVpRVL1RyvxP8inAHNyyVaXrA8NM7TFf+/qgrr06yBfd0MOe5JKiXFre8VxSh
-	 e6IgV4BCrdhpRdQwseVx8uqTyRfAig4c6Ls9d9se7CXYwVcNciUpjQ8TB+Uz+BxV+X1+w
-	 7vCdETtCV6s7R1/bkXQSucI+clJRRxdkA41iSOalKU5fNRbJrErqA5FIHvNV0Kyk6sd0e
-	 TLgJb9iNnjQAFc0VVAV5mB5/fd8Zg1pc3a88qLJRvSpX2SNG7zqn2rZxKdDcoAuol6Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VF5bwawF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798464361;
+	b=LOAFTbwL63zOLFQ9BRrmXdhOg3KOTRxQK5QvJhn8FelGb1NYWvz2CCX5X5eziyT+N/KY
+	 +ODJO0mx7ZnlHf2rVa7fXCjpUt98hhn9hb2W6BZboMX4jJSYM21H1t+wCHT4in/LWfPz1
+	 C/4KQZkwhCFzOTpTxE4N6S8tzNCC33XOR/K12ESUE+qaVJYVtO7AtwuXkxf+GhCbRpG4O
+	 be/4iQqaQ3iOxW8vIrJ1FqxrXykdTgK7kufbxmzeZh74SrqqIiYYNh3yHpOHoi+alnkjE
+	 z1gknYgq6c7I0oaZPI3B5xgb21u1da7+QbO+rPgmx/EI/wZwn0qDyBKTQw/rf8vJoTg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798464361;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tH8vDOp+lyQQXbt4Sv7fUAZc1JeIBLxe/hop5ZGoxlM=;
+	b=ZEEhvmmEAe3APAQdvl09dwR8Ulh2rWuk1/oe7eysfKgw0DaQfBMpAbPjd9lnEASagcOv
+	 ajpfmarO3LZJFszX57VHlZzA8CPcprt42fmCumnfYP5+jowbtRFRjPxx0mJPlxG6ARsic
+	 SJt7scEzmj2aL/SOKSwjEZz3Vhuew3lUaCyMn50DSi5IsQ/ToQ995cFELrm+BgdZxJ9iR
+	 rt95lDg5C2FBuU6GMmL71E30VSqCT8x8k16BJXHuubS9J6pxYatObC/M0R51EQQ9RnTiS
+	 kWLDewwpqvvIeDh3/VLHpxUvv3UBLGWznGjiWZnfdy5WMoJ/43vkKoMQuZiyBQp+C2w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9oTwK7j;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B45D1606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:23:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B45D1606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDD1606A31F;
+	Mon, 28 Dec 2026 13:26:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VF5bwawF
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so6561167a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:23:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798464184; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LM3xACr3a5+nHpLxVKs4LvWYaqNI87dOakajytn6alWKTQcc6fySSNXRze773xmiK3
-         9cZK7nsy7H7bLH8DLafJCldL8hlhiNUYsYZZXk/N593FCj5zeptfdy3Jk178UPPJqBIk
-         2lUM7s8IpkMPXEIgZSUOXHyOSfCkQr7ovhKpAFjqA8kXkleuCt3GCKahGiVJLMPNkiaM
-         7DiakCNr1Uo+bgmwGwJQD4oAytoKfAvDR2CmavcBv+ecwq5XuafDUvnQOTOgkc5CWhXU
-         MBj2zKyCimrbKXJi7IGExUYVn2BQ8rk1kQ76i9fmiLPEQG5JzlM/3iBon/apNDe/AgxM
-         DiDw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=PcwqaeHEmUbp24IW0SsiVdMLAE07X9zdq8SXZqRQdVw=;
-        fh=vYwpmpn8vY0HcOnzaDbQSVVlUydsoFHcW41IgzStIRc=;
-        b=sw71+6yii9HZAPmLCgsckPOWZRguTLZe1p1SitiC4X5eo2hE+tsC3jcfVG9V0ddafo
-         3t+awZxJgr8onmTMaQspsgL+3nvd0y7SVhkEBE2VCRnogoSPWRWdpQ0h9B9IAfuthxI0
-         7R51egrNU+RVT3LYWVDtJ6+0+Qf32LAm/XjZUA3nKDMBoxDM3L4lq1WndeJB6STGaIvA
-         tFDnx4DUbSX4LnMlKY2/an50BbQ+xzqMavmg7E4qE6qdPRMqjv9X7WJPclsMeCJg2cZj
-         wuiV4/GenF1iR1B1+STthn2JpfyNgdx8a41biL0tq/7tzL3MgNVv/ZG3nBtvAZshPzOf
-         rmDA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798464184; x=1799068984; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PcwqaeHEmUbp24IW0SsiVdMLAE07X9zdq8SXZqRQdVw=;
-        b=VF5bwawFlicl6UO/4eEBxyHoeX3qTmB5FjFDyNhCKZNKW4yqbTnevSO4dVBOdud1Hi
-         yuGzgB76TDfaUVQge9LCoNwcOWM5TqdD1isr/Wqn40JVeYViBdfIxVCUXIj+lu9CIp12
-         IKIymbU4TroIlQsWRnBlGIwx1UEpyYTqBSkeBfRGv5K8XExGMt7qGFPnOyLD/M5MkYUr
-         dl2qJTvKhBrK6mN7AANTq2/9xEH/Gl/xSWB/fqy6U37qzFooNLLI5gPfOJleDCdfmYb1
-         L/U1zSAwvR+CIyJBABUCcPB1R3VALrrpin4LZ3y0k0cjPn+9ruas1EDMRRBWk5OEXmvl
-         J49Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798464184; x=1799068984;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PcwqaeHEmUbp24IW0SsiVdMLAE07X9zdq8SXZqRQdVw=;
-        b=yLnjFDrZukYZn3gpVBMMUXjUJ1YB4VTEmBSUJLDDEuXZ2Sw2ifj0gtShcFbdyu6hd+
-         QfUjO0TOugrkkZ0CdixuAh78XxUf+7vK+yiOi8Hm8zjSyhMyzi495pCW4822Y+DZqztP
-         O5bCwEyhkgehSNxBrzSuyIILn7u46LkDWSk9ukNaONGzk5urnOCCHgzmzg999OhrXO+u
-         AbGQ8om5nMHQh0OcOatnjqkMH5b2auOfSACO948+lhO1L7/OkzJtkzGed+KgkGUWwVjX
-         nCsBE81pY/gk+sbU0ykGHXnFPx/VFWEc+gpjgXAsSKZK1Z5DeTc268CPUw44h9UZy0Ap
-         zngQ==
-X-Forwarded-Encrypted: i=1; AL+hErFNSebTu+ALUdyYVKbAaT+eO/7zUpZ8KGrVqJwSKGDo9E5uMxaHOca9+D/qfXQSBzR6gWAMzg7gN2n4IkI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiiL7L9rxgfwWHdB1g6ihn8uKTU+qI5IbHZ/qZczPGA15RarR1
-	+DZW7dYPQWYtARk8yfIep4q6naNsNQkZmc0qg+zZ8GTjOGEyW+jc9/DPxE81h3mxBVASiiFx8Bt
-	JycT/2AgpVYNr4SUKwsmm5Qzj0aK82HY=
-X-Gm-Gg: AZFdTZdAU9G9os1jZjnadV9Qknao7T6/DiroJ4shNc/Vi5yfXIJ58VPNEOMRetlPLpm
-	FaQku8CEnfPGu9y3YQlDbXPMXCEnLO0FXaB1RJKf16geJpiiNC1AAbLgW5gWgt8BLtu2qgt2256
-	xyQBmLaY61XsJi2E+6P8vGTftgLgqJfxX6vN5jGNok26niYsnMCpObfu+HHKK4Z5byEF49bQYnd
-	1JWEOFxeq+y6AYJoZTRDCC1qQP1M4NTtfcbyHPyH1y9Rpd9cBX84a3DSX3YusvwERNIAUhgHZoQ
-	SItUivSnjdVT4JfcSJSOucehK7RV0MgFpAPt1JockzAIw3HkKpJuW3FlCbuBxUELJ65h0xS9mhd
-	GyjvL6d6bdYRy4Tes6xKqpkQ5Y2TQvK+NC259tm74VsDu1UDds1aWIkPzkOsKmPCVJOIhGhO2el
-	RWqccmFQt/aMS0ig==
-X-Received: by 2002:a05:6402:4347:b0:6da:7d63:98f0 with SMTP id
- 4fb4d7f45d1cf-6da7d63a2a4mr3172751a12.17.1798464183773; Mon, 28 Dec 2026
- 05:23:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9oTwK7j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E662A1F000D9;
+	Mon, 28 Dec 2026 13:25:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798464361;
+	bh=tH8vDOp+lyQQXbt4Sv7fUAZc1JeIBLxe/hop5ZGoxlM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=S9oTwK7j+T63HUJ39EarA6B4quWR4l1lrS3M4p7aUD4MGcurzzf7p9v2TS1ukYmmG
+	 zlGUBpEivKmCI4wal+eKQ7Bke3vA+3V8yODKxd3+pl3l3YPw8v7VH+bHRBJzpGQ6ty
+	 VvP4JPbSHd/uL6YBUNBTPyj4DHntZXDl05Ukas7mJFUQfB7lcIOuxEjWqCZqrn13x3
+	 FyV2P3X6rGC9SUXRTGfiMyyo7CjP5b/BcRW1gEm8akJ+Lbqu29ICFqFRQJbs38SA2y
+	 2JKuH61ZLkGoqntOqRj1sRGBhqv0iZIK5fHv1DmOcp1vevmWXhX0Eh/pWNOyWkd1Uu
+	 mg+XKNMbddeWg==
+Date: Mon, 28 Dec 2026 13:25:51 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Cc: 0x200kb@gmail.com, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ linux-kernel@vger.kernel.org, David Lechner <dlechner@baylibre.com>,
+ linux-arm-msm@vger.kernel.org, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: qcom-pm8xxx-xoadc: Assign amux_ip_rsv for
+ parsed channels
+Message-ID: <20261228132551.2b27c1f8@jic23-hlaptop>
+In-Reply-To: <20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com>
+References: <20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,67 +62,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Vincenzo Palazzo <vincenzopalazzodev@gmail.com>
-Date: Mon, 28 Dec 2026 14:22:50 +0100
-X-Gm-Features: Aa3M54pLLyXSW8DFJ6X6pGuGSIGMEnbojVxsc4y3fGwt4H6xPtlveDbBXwQq51c
-Message-ID: <CAKy8djRxp33J0PgR3yBhefF93Ma1Yv6riNC+1Q3ab9gOsgR+Vg@mail.gmail.com>
-Subject: Re: [PATCH] wifi: mt76: mt7925: fix NULL dereference in CSA worker
-To: cnfourt@gmail.com, nbd@nbd.name, lorenzo@kernel.org, 
-	ryder.lee@mediatek.com, matthias.bgg@gmail.com, 
-	angelogioacchino.delregno@collabora.com
-Cc: stable@vger.kernel.org, shayne.chen@mediatek.com, sean.wang@mediatek.com, 
-	mingyen.hsieh@mediatek.com, lucid_duck@justthetip.ca, 
-	yu-ching.liu@mediatek.com, leon.yen@mediatek.com, 
-	linux-wireless@vger.kernel.org, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun, Oct 25, 2026 at 10:01:18PM +0800, Gris Ge wrote:
-> Reproduced the panic by injecting CSA-less "abort" beacon, works well
-> after patched.
+On Sun, 27 Dec 2026 02:04:34 +0800
+Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org> wrote:
 
-Hi,
+> From: Bin Kong <0x200kb@gmail.com>
+> 
+> pm8xxx_read_channel_rsv() uses ch->amux_ip_rsv to program the
+> ADC_ARB_USRP_RSV reference selection bits on variants without
+> broken_ratiometric (PM8018, PM8038, and PM8921), and
+> pm8xxx_xoadc_parse_channel() validates the optional "qcom,ratiometric"
+> property into local variable rsv. However, ch->amux_ip_rsv is never
+> assigned anywhere in pm8xxx_xoadc_parse_channel(), leaving it stuck at
+> 0 (AMUX_RSV0) for every channel instead of the channel table default or
+> the device-tree override.
+> 
+> Initialize ch->amux_ip_rsv from hwchan->amux_ip_rsv and update it with
+> rsv when "qcom,ratiometric" is present.
+> 
+> Tested on Nokia Lumia 1020 (MSM8960 + PM8921).
+> 
+> Fixes: 63c3ecd946d4 ("iio: adc: add a driver for Qualcomm PM8xxx HK/XOADC")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Bin Kong <0x200kb@gmail.com>
 
-Adding one more data point, this time on aarch64.
+Given we have to touch this code anyway to fix this bug, I think we can do
+better and modernize it a bit.
 
-I hit the same NULL deref on 2026-12-27, on a headless NVIDIA DGX
-Spark (GB10, MT7925 14c3:7925, mt7925e, WM fw 20251210093025). Kernel
-is Ubuntu 24.04.4's 7.0.0-1025-nvidia, tainted G O because of the
-out-of-tree nvidia modules. Ubuntu backported 7900da40e315 via LP:
-#2129209, so this kernel has the bug.
+The way we do optional properties today in IIO is
+	const char *prop_name;
 
-Same shape as Andreas, no injected frames. A normal roam, then the AP
-starts a channel switch, then the oops:
+	...
 
-  08:03:46 wlP9s9: CTRL-EVENT-CONNECTED (new BSSID, 5200 MHz)
-  08:03:47 wlP9s9: CTRL-EVENT-STARTED-CHANNEL-SWITCH freq=5200 (80 MHz)
-  08:03:48 oops
+	prop_name = "qcom,ratiometric";
+	if (fwnode_property_present(fwnode, prop_name) {
+		ret = fwnode_property_read_u32(fwnode, propname, &rsv);
+		if (ret)
+			return ret;
 
-  Unable to handle kernel NULL pointer dereference at virtual address
-0000000000000000
-  Internal error: Oops: 0000000096000006 [#1] SMP
-  CPU: 9 Comm: kworker/u80:6 Tainted: G O 7.0.0-1025-nvidia #26~24.04.1-Ubuntu
-  Hardware name: NVIDIA NVIDIA_DGX_Spark/P4242, BIOS 5.36_0ACUM027 06/12/2026
-  Workqueue: phy0 mt7925_csa_work [mt7925_common]
-  pc : mt7925_csa_work+0x80/0x190 [mt7925_common]
-  Code: f94c0b02 aa1603e1 f85f0260 52800004 (f9400042)
+		ch->calibration = VADC_CALIB_RATIOMETRIC;
+		if (rsv > XOADC_RSV_MAX) {
+			dev_err(dev, "%s too large RSV value %d\n", name, rsv);
+			return -EINVAL;
+		}
+		if (rsv == AMUX_RSV3) {
+			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
+			return -EINVAL;
+		}
 
-f94c0b02 is `ldr x2, [x24, #0x1810]` (dev->new_ctx, NULL, into x2).
-The faulting f9400042 is `ldr x2, [x2]` (dev->new_ctx->def.chan). Same
-bug as the x86_64 reports.
+		ch->amux_ip_rsv = rsv;
+	} else {
+		ch->amux_ip_rsv = hwchan->amux_ip_rsv;
+	}
 
-On this box Wi-Fi was only a failover. Wired Ethernet was the primary
-link. The oops still left dev->mt76.mutex held, so rtnl_lock wedged
-the whole host. 133 tasks stuck in D state, getaddrinfo() hung (raw
-UDP DNS still answered), and new SSH sessions piled up until sshd hit
-MaxStartups. Power cycle to get back in.
+As it both handles corrupted DT entries by error return rather than hiding them
+and makes it obvious we are falling back to a default.
 
-I filed it on Ubuntu too, linux-nvidia-7.0:
-https://bugs.launchpad.net/bugs/2194385
+	
+> ---
+> Base: linux-next (next-20261221)
+> 
+> Tool disclosure: an AI coding assistant assisted with investigating the
+> PM8921 XOADC miscalibration and drafting this patch; the fix was verified
+> on real PM8921 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and
+> rebased onto linux-next (next-20261221).
+> ---
+>  drivers/iio/adc/qcom-pm8xxx-xoadc.c | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
+> diff --git a/drivers/iio/adc/qcom-pm8xxx-xoadc.c b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+> index bb86b2f3a..464f84367 100644
+> --- a/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+> +++ b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+> @@ -776,6 +776,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+>  	ch->label = hwchan->datasheet_name;
+>  	fwnode_property_read_string(fwnode, "label", &ch->label);
+>  	ch->hwchan = hwchan;
+> +	ch->amux_ip_rsv = hwchan->amux_ip_rsv;
+>  	/* Everyone seems to use absolute calibration except in special cases */
+>  	ch->calibration = VADC_CALIB_ABSOLUTE;
+>  	/* Everyone seems to use default ("type 2") decimation */
+> @@ -791,6 +792,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+>  			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
+>  			return -EINVAL;
+>  		}
+> +		ch->amux_ip_rsv = rsv;
+>  	}
+>  
+>  	/* Optional decimation, if omitted we use the default */
+> 
+> ---
+> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+> change-id: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
+> 
+> Best regards,
+> --  
+> Bin Kong <0x200kb@gmail.com>
+> 
+> 
 
-I have not run the patch, so no Tested-by. Hopefully this helps the review!
-
-Cheers!
-
-Vincent
