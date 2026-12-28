@@ -1,55 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469076;
-	b=xkhyA/hQDJzooxfwKyC+Iz5omg/FB/IQOtZ2LAhzHApAJzrX+jl4jpbi6UYUyyiLEt6e
-	 MCWjCZZpcDQOZKbeSrRmvLduuSTCl0im+NA+QLlevNjNfpBYHa9/mXH9/UUyFRinLSLlZ
-	 mem/6Bf5FI9lBGMdLKMY02UZhsOmvpSYdiwqYlt+1J7qNkvObQ+QBVULZFNXiDfCPA2Kw
-	 fyqIWyEPcJ5Znrx33Z6aC2eIn8fvQypIIlbkuZVxWHDktb/fv0RU4N5utTvG3cRuzS+Mg
-	 s/m7ZYgJakbcHFKsKvWAYegL0wZaHJeWFipcWPQTCZR4wCrIzg7g45XBZe5wwJX1/rQ==
+	t=1798469167;
+	b=WtRTKZIOV0FsdgVAVVXQl5qWASqCcBGxR8Ud59enHnkXpvf6h7buQq5haYbZ+XVcSwBF
+	 qyp3gY6z3KK1pl67YvhIeIa7zau33dWEimvGFK1sg1X2+dJg3B0xzwhy0bd2JuGvPRF6m
+	 snsopJBI4JX0OT4srBNXpTisBPVjRb8CCE+VU35tj9hZK+MmhUvMJszw6xHna1AbCeq1W
+	 sNfGn7UeJOlUBqIUTFk/ix6asr6vMKrZNS+G5iehiSPdTFwJHJVd+jr3ZlrnsVDENkCHW
+	 c0zu60BvRC7fX27heRlAYEoVEohLPC3CON9T/vNqMElxy8cD2vhZEmDLdK0WlIskmYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469076;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=nwz3sll3XL6tllcg5ZqN2kxRvA4EM3cHWi4T0Jbjcjk=;
-	b=BRr5OJ5m5fDEZ98lV16b1yihFoQjsQUMlCwP0+1nBXMV5PPHXUh0CM0Yb+z+yTZwiDLm
-	 mbQXCFykywsoRJ5ChaSiSCpx5DGZEqnd9bCMq0FshQwksFDdQLnJdt+KyeQBmGypxPZKU
-	 QRoWhjcOsguKPZkWqJAn3ESYP6sSo1UxtsprZ7Ir9DrZVUca8CWX/YzRqrV2NFr2es7u5
-	 oU7weLqm0Cbm+CfcTTSLtRbmdT41FGFQCwZ/jkADqcRoWyPLscmJvxWp8YzFpO5XF92ls
-	 uaa3905dGCZmRuny5QwX4oNLC3HqESd2tSZI1XOV3bfdmv9AzIyrmqN1bsfLvUIuQxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469167;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WWTE+j3opnOjLX/Z3YvLbg7yrIT/b2bGhk1GyZ7+YNc=;
+	b=X/0zKLaQvkIz8atFsfQ49fLVVwGejmP6WfHiB8h9EdKKIphuDn3F3c6fnCmo/rBzKwUl
+	 rPEXsJ1yB7/lzTDuLBJxO0E/S6JP6Okv80X5XjjhTuAcwCTCyXFNHyNSfU0Up9ws0W5q6
+	 8JKYFzBR+v8gbfmzF1Xj02ABMQ1ZjFJobUMdT1qZd0wWu4dvtgHVVnxSgl2D2ZeGvG37q
+	 A4LqqGSaMyTEtWODPqdSClkX9fvMn/5AqOrxFYLS7ZWg4AlDnxIDiQHm0TrRo9wq5w6NK
+	 8iswt0hR9g8HCCnUl3nEOnSnh0yP+INmjItadjkLqyxd2GJoDk2c4lzoA184gqM5IcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ogbnvX1S;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIOSf+Uf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B88C4606A686
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:44:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B88C4606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E90606A31F;
+	Mon, 28 Dec 2026 14:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ogbnvX1S
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=nwz3sll3XL6tllcg5ZqN2kxRvA4EM3cHWi4T0Jbjcjk=; t=1798469075; x=2113829075; 
-	b=ogbnvX1SoNHjm9zmFuwuVz/v3C1iA0oTC9i6aynQZ+arbudUccrIe5fu3pQoL1fKkf+an36Nkv9
-	E45i5MSB1qR164Gq+GUkXcboO9MZLG/02GApBAGH5DP8PapINMg8Ti6e55/9gNlI1p39v1gpWSSpu
-	IWucdwgr6/FCfArVviNChL7jZq0PDf+LXWFk1QPW6p5aFVGjOIM1JV8IWP8f3eK6qBX90wK2ph8SX
-	QTkSpkmZ2VnxxlFYdo/yS8I9wZfct6dmghcnMI2Y990BVdGSJ0hL5ue5XcXRsHZn15zy0T3qF1Ct9
-	iQZCsj8jtzo5yc98965x2h2NBqPVEqTL/wog==;
-Received: from [58.29.145.179] (helo=[192.168.8.152])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	(envelope-from <changwoo@igalia.com>)
-	id 1xiBxd-0000000AktB-02wb;
-	Mon, 28 Dec 2026 15:44:29 +0100
-Message-ID: <75c72aeb-b658-4870-8b5e-856ff2cf8205@igalia.com>
-Date: Mon, 28 Dec 2026 23:44:22 +0900
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VIOSf+Uf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A49291F000D9;
+	Mon, 28 Dec 2026 14:46:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798469167;
+	bh=WWTE+j3opnOjLX/Z3YvLbg7yrIT/b2bGhk1GyZ7+YNc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VIOSf+UfCGrBgk1nKUYbGKzhI2Trak0jdY01YMsIkc1TpxSeaaM2yqkWse5tW+Zq/
+	 grw5jBeqciLNhbCCxe681l/9FNCRfPmzKByyVB3NT4Ofc5Lmqsyxr0EIRzwbP5Clig
+	 LmqT+mKOKQkP5FGTUYe4hNI58+2M28Yf+SknMcmlVbJowoF6ze+7OzOOizW7RB1/L3
+	 +iOsDZZ85XnrIpXHeVpk4+p3nCRhTrylXEl6UijZsiO4+NLAzKBtc6ShLbXC/YpUJ5
+	 UAOtwz982WtIQeMPqxPWZsZBAEg/ssf1X81bxOhVRvM97/Cs2paR7qMApCQACBLMld
+	 2DANf7gFHbQxg==
+From: Danilo Krummrich <dakr@kernel.org>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: bhelgaas@google.com,
+	kwilczynski@kernel.org,
+	ojeda@kernel.org,
+	boqun@kernel.org,
+	gary@garyguo.net,
+	bjorn3_gh@protonmail.com,
+	lossin@kernel.org,
+	a.hindborg@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
+	daniel.almeida@collabora.com,
+	tamird@kernel.org,
+	acourbot@nvidia.com,
+	work@onurozkan.dev,
+	linux-pci@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rust: pci: restore the adapter's remove callback
+Date: Mon, 28 Dec 2026 15:46:01 +0100
+Message-ID: <20261228144601.158286-1-dakr@kernel.org>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261220174130.1567383-1-dakr@kernel.org>
+References: <20261220174130.1567383-1-dakr@kernel.org>
+X-Patch-Reply: applied
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,56 +75,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7] sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
-To: Tejun Heo <tj@kernel.org>
-Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev,
- Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com,
- sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <e82a9c7e76c6b9a004b4fe8d0773c7e1@kernel.org>
- <20261223130259.311038-1-changwoo@igalia.com>
- <22a54279ba705e0b247d864a25e7ca5f@kernel.org>
-From: Changwoo Min <changwoo@igalia.com>
-Content-Language: en-US, ko-KR, en-US-large, ko
-In-Reply-To: <22a54279ba705e0b247d864a25e7ca5f@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hello Tejun,
+On Sun, 20 Dec 2026 18:41:30 +0100, Danilo Krummrich wrote:
+> [PATCH] rust: pci: restore the adapter's remove callback
 
-On 12/24/26 7:55 AM, Tejun Heo wrote:
-> Hello, Changwoo.
-> 
-> On Wed, Dec 23, 2026 at 10:02:59PM +0900, Changwoo Min wrote:
-> I'm worried that this is too easy to get wrong, and too subtle and difficult
-> to reproduce to debug easily. I don't want to push it onto each scheduler
-> implementation either. Would it make sense to have the kernel also keep the
-> owning sched's id and a sequence count next to bpf_priv, updated whenever
-> the owner changes, and have scx_bpf_task_priv() do the safe thing? It can
-> read the sequence, the value, the owner id and the sequence again, and
-> return 0 unless the sequence is stable and the id is the caller's, caching
-> its own sched id on first use. A scheduler which knows better is still free
-> to read the field directly.
+Applied, thanks!
 
-I agree. It's worth spending a few extra bytes to rule out a misuse that
-would make a nasty, hard-to-find bug. v8 does what you describe.
-The id is the low 32 bits of the sched id, as with p->scx.slice_oob.
-That squeezes the value, the id and the sequence into 16 bytes, so a
-lookup can read all three from a single cacheline where the layout
-allows.
+  Branch: driver-core-linus
+  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
 
+[1/1] rust: pci: restore the adapter's remove callback
+      commit: 082af2ea4c3b
 
-> 
-> The reads would need to be acquire loads for the weakly ordered archs. An
-> acquire load of a task field written in inline asm loads fine here from the
-> ops' task arguments and from a DSQ iterator's task.
-I used plain loads with read barriers instead of acquire loads. In
-qmap's lookup_task_ctx(), for example, the same load instruction gets a
-trusted task on one call path and an RCU task on the other. The verifier
-accepts that for a plain load but rejects it for load_acquire. The read
-barrier is barrier() on x86 and s390, and a fetching atomic elsewhere.
+The patch will appear in the next linux-next integration (typically within 24
+hours on weekdays).
 
-I'll post v8 shortly.
-
-Thanks,
-Changwoo
+The patch is queued up for Linus's tree and should land in the next -rc release.
