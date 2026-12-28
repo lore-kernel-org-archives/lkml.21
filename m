@@ -1,78 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439425;
-	b=Lu1nHE7L1vub3bRagkNmsJkPUlmxmfwnLkp/FRuz1gS3TmellgAkDyPU4kkpjy0/u/Rq
-	 MTqH4uI+ZtK3P6I8w0PswlYS+1nWwdPN+bqAwTywhuURyzBk42LB2mfkW1tKIZavVbmpX
-	 5tYQvJASxfkBswW+eJkKkk0w5hV2JIimRtM/IssxY77QAFpGM4RWAg0LIoHCCH9QrOqnI
-	 puAmBIAC9Kz8CraU3G+UuNy+GQ+34BTl9W5o7WfNPBBAlNWb2nxACRbJlDM/gmzoK7vL6
-	 aC4limiESVnsOWLVZSKmJpPSvcmHogJ9gud529HO35uVlJ/DcXzd/utofEYsGgk08nA==
+	t=1798439420;
+	b=5fog1OVE8zh7O82yx++C26wVzg8VtIPUXTdLtM3K0WCnnK/B48wZqxdlgwv9ARQ7ZxAa
+	 ehfE7gHRZuZPBF6NxesPaTYyiszw11tV2XyuGQ3di+qFfINNntefJQktMVVFSAzJz1kTv
+	 vMBPfWVyluT1BZXDVEhSKW1GzfRILGxsencryvWjVQSEj2JhH8Per/NWi+ADK1Ob1dA5k
+	 76gktt6kQcKhkvpSLx07f3qSrKQF2pKSgt/ng4pYgNELlGyXynK7Up0LAzC08vUNSSUFc
+	 lSHBb/GTA1M8z9h69Mue4FM7ZozC3twzoAm7y7uKPkmErkgCDQnzmRmSywuvZ/bCTgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439425;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=ueO1/rl1G5spYrmTfbPKGHDRjFqr5fiGV7m2Ml4D/7w=;
-	b=Tpvi01s4St+RFK4la8qZRP+rXI9FblDy412Yc3CoI5IjCezxYykyeHbQ8m2am2ioQTbc
-	 zTCkPjkrH7D1lGZ33X9SJHcdjSxLCQlbb9BmXB7bBly2ko4BxVuTzPfvoxDdgw52z1lkh
-	 3ugIdKvM0bD76VtQmrse3HVJKvDKbrFF9759sUUCnSVo2tATlemlGFX4/8+g5tyzyGUVQ
-	 xmVhzn29lbI9jn5QXvfvD0Yc6SkKoPYioDartT5m35dLL8P4Wu2psWyeXsv3bEoybIE6p
-	 93MqU3w3jDMlaCmKIRHMcqnA1trJzaLHi806UzszbrKGde64eoLQnP5I4iPe+QMExqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439420;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oH3biAPCyjkQ/T5r17mCA417muDX9CDrVXOkDyqtnUA=;
+	b=D/orVbYidYHr/YHa8A0tZ5BaBWUsXi9D5qXy4Ku9Kqzc+F4u9Tvyo0qWa6+u+dTXRRmN
+	 X7xIhcZipAg5QBUHjN5u1N9PRMmEFRvBEs7Kp8PEr0RdSifZgnQc1VRS9EJDae02sCf7E
+	 BnzBqNzXaqe8mSiTtOcDZksSLVaVLC/yLSq5fZj5tlTWeEv0XIWhCsiDdnF2PF7cxyQIq
+	 7laNixqc6qLDqr+8BPIjImEXaSknO3JFioe8s8mvPYJc3goxJjzGbKuxujhRV5POpmneO
+	 teXX4OZjgqmM8zDMRWqhy+nP9TIqjZOkoU0SNH3dMmParXwMAzEzEiKLTNh4iVWCeng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N8UBIcAa;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u06gAQbW;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21659606A31F;
-	Mon, 28 Dec 2026 06:30:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21659606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA07660A261C
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:30:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA07660A261C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=N8UBIcAa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=ue
-	O1/rl1G5spYrmTfbPKGHDRjFqr5fiGV7m2Ml4D/7w=; b=N8UBIcAaj08GssEp4s
-	m+jqQctdhn13WMzjM8J1q/oj2ktSGUucgrkk5178IZawXXWy9s2P0YLYSnV5idsS
-	b+rSrgfcY/KZYeozQzwbA5BRtn8kc/7Iwx+98X+cG6ErtibMT0irGOWnTMrsSES1
-	Bh6otfFPenQvoNM1eBRwi6ec8=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S3;
-	Mon, 28 Dec 2026 14:28:30 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: maarten.lankhorst@linux.intel.com
-Cc: mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	robin.clark@oss.qualcomm.com,
-	lumag@kernel.org,
-	abhinav.kumar@linux.dev,
-	jesszhan0024@gmail.com,
-	sean@poorly.run,
-	marijn.suijten@somainline.org,
-	arpith99@gmail.com,
-	hverkuil+cisco@kernel.org,
-	gregkh@linuxfoundation.org,
-	sakari.ailus@linux.intel.com,
-	j@metarealtyinc.ca,
-	i@seaslug.moe,
-	arpit.saini@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/13] drm/msm/dsi: phy 7nm: program the lane config for C-PHY and start the PLL
-Date: Mon, 28 Dec 2026 14:28:13 +0800
-Message-ID: <20261228062827.1604-1-riverzhou2000@163.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u06gAQbW
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bbdb234b1fso1894966a91.3
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 22:30:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798439419; x=1799044219; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oH3biAPCyjkQ/T5r17mCA417muDX9CDrVXOkDyqtnUA=;
+        b=u06gAQbWsM+XtCH63/dgqeTWTAYw/b4nh4PLfOiBjoWqkL2aNmsBQ6dpGergGf12Qa
+         VinAV0TnWaHO+I2evxmoEx9tJVcOjHQgeSZMZ/SrLqktfJVZTrudqYOXZqgW69HY4VmF
+         xgvENV4RW3LXD3aV4ba0vS0u4FZsp6FhWyGLZURGgGaazEamLftSCBQ+ttDQJT1srUq5
+         5esCPwlYm1uDyogqpEEUm+vvJTM1WNn9SqUxP60Nc64aMOvjKuooVpWeoQmB+ypXPVIB
+         EakFo4bJ9Hb8czs+aswmZ4OcwC7ldEbFClFRxZ7WXLRtDJnVujWf4GJjCgMbQxd8QERj
+         6yUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798439419; x=1799044219;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oH3biAPCyjkQ/T5r17mCA417muDX9CDrVXOkDyqtnUA=;
+        b=EOUAGdinvHYoHC2eZX0Wlp3dP2vNMaNTrplYIjhkHEPMkXbjVeWTiRbWP0JVqohV2K
+         n/RdiIZA1fnhP1jm62aWbSJEsAt00SKsqsueFe+iPQ9bRBKi6mBbTfqTcA86IfIq1W6x
+         rr8LHU4b422EknAw44X+0k3bWwrYUEuxUpXe44yhbuV5zBjfD1sCXMqdysqrPdJxHsnu
+         +Z3BJCi0YD0c5XT5897E3j4k9JsyXC2Z2p1eT/pV2WUB1KMuZUip7I1QKI/wUDnllT+U
+         qJnvAe+hbWLIyP6X/gD3JjnNQlCyTwwChqQzULk+q92tsRdVTVck3B63s2H2mirY62Qg
+         xsOg==
+X-Forwarded-Encrypted: i=1; AL+hErGlyJ3QPfWlQ99t/Ya8koTG3s+1ehirYUWvMXZfZOcix6ZVAZShoY94855Jowa1m9dfjVxAAOlaiI94eM8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcLXOgHuSyhZTdaA9Tqkn/cIJ2g01LM0CxMdJ6SZ/b8AGkq0h2
+	lmVXH1qlThJ8Vp5/INPzpFF/FeEPLft6xY3u8ZoyAygHYckjhoX/sY3WBnVd
+X-Gm-Gg: AZFdTZfiV88Ua+IMFsZLxN2kHgpff9EqBFZK3YKjTm4JZAr+6NIP8vYb2feOO7XPa3Q
+	lCYMiXokraI7AauDqdkTwy+GfDAOtwDdATe1fEqdskp1KwJKcO5abiGbkEQwJFZQo8IPUc2vloF
+	jRrLtpVaY3BFB7pwzZVuOUvJxyK4reeW5g8V6zMOAf9EKxrJZdn4iNxsjcCrCFzS6HrkDUnh0lt
+	OB9ZfPi8ZEkJBVulmCA1JJQ6e1a/nMENkMg9OWMlnMKrJNR8Xn6uikKdYcy7WYmp97qcaJND4fE
+	VXV7GQGWLoTfcGOhQgFzJ5kVrOBF3UsMJKbSzuzga75IbyIPdhY/PNuUL5fXJ6KS9MLBkQ+IGXB
+	PYztJwzuzzYq1bpXlCnvsU/z3SD2xEuhjjotefHKiXLwrpjA9JbQl99vPee6Oew8ScMVmRWZgaZ
+	3/Rn9nAI8rqbFNWoMS2erFfI32dMhJvJNVIaQUZLivgdLVBcGaDLn0BHUHW9QJnBOS0wmTGc3mE
+	SkxPuZ5GgA1D5EvntakRdLzAD2eBZ4VpCPZhdVKmL+j2It0DAjGFC+zorZOBrPFtDaNOyNXewmh
+	9ejIai4WaL4wkdmLaupvcpqAWPsXzEWhIGAnWkNeSE1UjiFwlAy5uQh1n5B7Mt21LZ9lAXgxVJY
+	VUQbp0FVk9rPa
+X-Received: by 2002:a17:90b:51c3:b0:3bb:9904:9a5a with SMTP id 98e67ed59e1d1-3bbbaf8ed88mr14547474a91.4.1798439418998;
+        Sun, 27 Dec 2026 22:30:18 -0800 (PST)
+Received: from MalHyuk.localdomain ([211.201.32.99])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm40459746a91.14.2026.12.27.22.30.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 22:30:18 -0800 (PST)
+From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+To: akpm@linux-foundation.org
+Cc: willy@infradead.org,
+	nickolai@csail.mit.edu,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] xarray: clear the parent slot before freeing the node
+Date: Mon, 28 Dec 2026 15:30:13 +0900
+Message-ID: <20261228063013.1878730-1-malhyuk97@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <01-drm-msm-cover-20261228@163.com>
-References: <01-drm-msm-cover-20261228@163.com>
+In-Reply-To: <20261228060024.1838944-1-malhyuk97@gmail.com>
+References: <20261228060024.1838944-1-malhyuk97@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,67 +102,22 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZr18ur48XFyxXr1kKF1rJFb_yoW5GrW5pF
-	y8Ka10yr98AF9rXa97Za45Ca4rA392q3ZayFnFgF95u3Z8Z348JrWY9a93K34Yy34fKF4j
-	yrWxAFZ8uF1qyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jkeOJUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7A7KzmsyAY4UqwAA3P
 
-From: ShioUmiusi <i@seaslug.moe>
+Hi Andrew,
 
-Two register writes are missing for a three-lane C-PHY link.
+Thank you for writing the test and for the detailed testing on 2/2.
 
-LANE_CFG1 is hardcoded to 0x84, which is a four-lane D-PHY mapping; the
-comment above it admits the value should be calculated. In C-PHY mode the
-bootloader programs 0x04, and with 0x84 only the leftmost part of the panel
-updates. Select by cphy_mode, leaving D-PHY on the existing value. This still
-does not derive the mapping from phy->lanes, but it stops actively breaking
-the mode the rest of the function already branches on.
+I read the test in 1/2 and ran it on a79543c10b20 (gcc, with the ASAN
+and UBSAN flags of the suite). I added one printf for the counter:
 
-PLL_SYSTEM_MUXES is left at whatever the bootloader programmed. For a bonded
-dual-link setup it has to be 0xc0 before the PLL comes out of shutdown, with a
-short settle delay; leaving it alone leaves the bonded PLL unconfigured.
+  without the fix:     2 linked frees, check_free_unlinked() fails
+  leaf half only:      1, fails
+  root half only:      1, fails
+  with the fix:        0, all tests pass (SHIFT=3 and SHIFT=6)
 
-Signed-off-by: ShioUmiusi <i@seaslug.moe>
----
- drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+For 1/2 and 2/2:
 
-diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-index 5d805a797..43f9182a3 100644
---- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-+++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_7nm.c
-@@ -1096,7 +1096,9 @@ static int dsi_7nm_phy_enable(struct msm_dsi_phy *phy,
- 	data = DSI_7nm_PHY_CMN_CTRL_0_DIGTOP_PWRDN_B |
- 	       DSI_7nm_PHY_CMN_CTRL_0_PLL_SHUTDOWNB;
- 	writel(data, base + REG_DSI_7nm_PHY_CMN_CTRL_0);
-+	writel(0xc0, phy->pll_base + REG_DSI_7nm_PHY_PLL_SYSTEM_MUXES);
- 	spin_unlock_irqrestore(&pll->pll_enable_lock, flags);
-+	ndelay(250);
- 
- 	/* Assert PLL core reset */
- 	writel(0x00, base + REG_DSI_7nm_PHY_CMN_PLL_CNTRL);
-@@ -1110,9 +1112,17 @@ static int dsi_7nm_phy_enable(struct msm_dsi_phy *phy,
- 	    (readl(base + REG_DSI_7nm_PHY_CMN_REVISION_ID0) & (0xf0)) == 0x20)
- 		writel(0x04, base + REG_DSI_7nm_PHY_CMN_CTRL_4);
- 
--	/* Configure PHY lane swap (TODO: we need to calculate this) */
-+	/*
-+	 * Configure PHY lane swap (TODO: we need to calculate this)
-+	 *
-+	 * The 0x84 below is a four-lane D-PHY mapping. This controller runs
-+	 * three lanes in C-PHY mode, where the bootloader programs 0x04, and
-+	 * with 0x84 no data reaches the panel. Until the value is actually
-+	 * derived from phy->lanes and phy->cphy_mode, pick it by mode.
-+	 */
- 	writel(0x21, base + REG_DSI_7nm_PHY_CMN_LANE_CFG0);
--	writel(0x84, base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
-+	writel(phy->cphy_mode ? 0x04 : 0x84,
-+	       base + REG_DSI_7nm_PHY_CMN_LANE_CFG1);
- 
- 	if (phy->cphy_mode)
- 		writel(BIT(6), base + REG_DSI_7nm_PHY_CMN_GLBL_CTRL);
--- 
-2.43.0
+Tested-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
 
+Thanks,
+JongHyuk
