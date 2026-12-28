@@ -1,94 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798486448;
-	b=1bs8/atAnQdmqz6SflXRHP2Gtub5Nyx++aZaSSQMt6tK5KcyOBo3jIN4/JRQZ4qoozFo
-	 Wi4Kti+T3AE2etrey7p1XmS4fwiZbv9uhNzr0LKdCsJ8FLwKi6SwLSgDUhZggdDuDHX7I
-	 KkP4hQY5BlwsbGJnfYC6oVvOgtrcDmT18ZMVgiWeAADUo30oQGaAxm7ssZPUgKQtxuZgu
-	 hNrTn9rykwEY8g9FdMHDEonEWsYd198bN72/Hqca3mH9dsN/JAZqVTaY5h4eHKV/XhIhJ
-	 zy0GmywcWFQA5nRbP2DMVocjtlezDYZ3950croVXsu1lMN8PZRqWkCJ2pq10NleSgrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798486448;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VoJC5wfG9m3ozxsFgdD5w+o0W/xTY/oHolvXUB6NQbU=;
-	b=igMRvrADgYzrTzuMFhriRNGvmjQIdp+sR/xtEW0KN1/1XnoPD4f5A+dk28+AF8gv3RGO
-	 MbmPsl4CoSoX6PODubAgJwGow91OtDhz6hF80zmJmZgViMTVKV0FWRU9+YkK72MFPqQJI
-	 Q5d/dz38Rziuf076Zb7+jAhz4hNXzbxu90GZ7YMERLtrDwYX408LoP6qBZ1XQV/3fRCJq
-	 SC0QmqD3aLXsBRnEqyzCTB3yOogw9v6ZgIg/jZxI2K1kTla5AQhpYCo30wTdLi5h0z4yw
-	 rj1o9YlXxi7QKei54Il5ivxpUrfcPNGixlbPLUPuC8tyVEe9oarwS3z8Paqe9BphFhA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=M0n4HUAk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.36
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011036.outbound.protection.outlook.com [52.101.57.36])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798486618;
+	b=MUis4fqeUGTgL9vripTAPxhDqOd6leNkML9ncP2cTaAbj/oXInwMyw1LtEqqpa7mvDyO
+	 UmeISuZuQ1frRAmP+C8SN/DZ98+bJZzG/U5AyFpRyLGQwEcuRtVHpt/H48erD6D9iVNH5
+	 Oo9mPuce+e+9iXSwM2tGR5qM2nHniky2dvQDRhVh3H4nVTFLYukKmprDnW/oUJZdZJ7ui
+	 57RIfY08+FSxseGyLqmWiDln7TjnwBzFHeGcwlNX5XelKaMDy3oR0J/jvDwUQ1udg3j6B
+	 74KLLCudCxqnYLLbCPCNoopEMHG8+iPo76zkfA5P/VT/Dhe1DTfgtAf8qKiq3WIIHMQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798486618;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WgSQFxdIxQj8nMH0LmEr4thdlwvfO0L4ZTschhXK8Pw=;
+	b=5VFmGBeN3g3x/UVKlpm58/ycHHHkMosAtu1SJjcyAKksMBrVFNYrrLqKiVHNBLbb+2Z3
+	 5eY+qr5dce9zGW8r2ce5BVZcKiSdSxcvmTG90rBJOTGcV9Nrx2kdP8f7Uu/cb2mYn8VoM
+	 QpmFKfanBaWF8bZHTTifAOEKc02h4Ln2dBtcD65QN/PhryNeXzNRebQL/sPIw8iHjA2vO
+	 6isJJkokIzmO4LRaLmoslqD8wkLCLA/enw6VzhAcDdzhLGaN4LGkDhRRNDn/fMp9bXf2O
+	 DcedygFleof/+tB/VAN4mQAUCXJz5xym6aJsmuBiWwVvMCiZh6Zm2fNEAOrZBTOh8OQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BaL6uP4x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F05606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:34:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85F05606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576FC606A31F;
+	Mon, 28 Dec 2026 19:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=M0n4HUAk
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tXVEeAomXRKZjl79XWVXoAjkZ6S6LlXJxUYvoe0hkfvtQck+htD9gg1ld+mtbfAU3t+G1r9N6N8i7ICGewedz1YiU0GJCzRsSjTgeuxxUa94G5vMOYo3UKgQneLwVnLWYsBReXuzyvmvfJ6mAVjdrMLdQzv+ku7tJqsXrA4PoUFmEir7sQf1wH2NZ04T3Va4qFv90SDe8JXaJy9z5Kd1XRSgqdHaNOeUo5StSQh4BkFofj1e/n/ybvbFJy4fB+I4KLwkPSJm0jwEMhBnYRlWY/W9T1XNz6d8Rso43fwI0s9auU+wjFgiYSqYqnQfGFAdBDIqdsdCb4sCYQSGzRphEw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VoJC5wfG9m3ozxsFgdD5w+o0W/xTY/oHolvXUB6NQbU=;
- b=yp54hcrvb07mIay6+Cd4z03/YRfHvVv6qyWFIOhi5FRbVVt//+gKAZGM/8Miixg4HF50nwSyX3r3PQxqXcsOQC3g9/mLbX28WhU1Jsde9nHvtRhUBymnI5AWa83HcRfKRMIxgkkkoYH1M8lZ+hNwMw7fe1zhC5bsNloXWAGC7USO0lfNLxwVql65ZJbLLPdqI0pqgj/mBQae6Ve3zNsw1YA9DB0VkD1soWmQ5RdF4INbZ5rkPTCEeQKqS5qDsgpc+txcdXUx9aeKOwbdWxpXL5C+d/zmzWXGPUzWa4zyC+DEBtw0IT2KHzx/PyoBOFlcPPpf9g+HjJicliAPmHLMKw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VoJC5wfG9m3ozxsFgdD5w+o0W/xTY/oHolvXUB6NQbU=;
- b=M0n4HUAkDSNc/fVRdzaq6rkseCLpglCb6iXkXlbHKoaG4r24gTFjH9GL3jquaA2l+TYyzAgeozjot8wFIEnGs4IL3OJX7AwLbexOBr2WdtGFB8JzF/o4JRgiWSTKqKkBjieseHf/TqnvGcQivxDZwgnsdsmlXweoLnCHCN7IgvmzT8beQSceJFha/O/DtIy+aabAfH4j3QTh/yx+2WOfq9vsUm92KDHdn+GduvJArVXRi4uH1NT4/3Fix3XjAgmWxkDXSkcB4kUQekGgGFdt3pUhCmoXwxzosmmFCSgT8iv7+bms8SHLDQtNeTGQCAPPw1BqCT8WPpqwngzJtOEaFQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by CY5PR12MB6549.namprd12.prod.outlook.com (2603:10b6:930:43::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 19:34:03 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 19:34:03 +0000
-Date: Mon, 28 Dec 2026 20:33:55 +0100
-From: Andrea Righi <arighi@nvidia.com>
-To: Changwoo Min <changwoo@igalia.com>
-Cc: tj@kernel.org, void@manifault.com, david.dai@linux.dev,
-	Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com,
-	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 1/2] sched_ext: Check the owner of p->scx.bpf_priv in
- scx_bpf_task_priv()
-Message-ID: <azK5oxjfPBXWoO75@gpd4>
-References: <20261228144751.613288-1-changwoo@igalia.com>
- <20261228144751.613288-2-changwoo@igalia.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228144751.613288-2-changwoo@igalia.com>
-X-ClientProxiedBy: MI1PEPF000015B7.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::658) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BaL6uP4x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0731F000D9;
+	Mon, 28 Dec 2026 19:36:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798486618;
+	bh=WgSQFxdIxQj8nMH0LmEr4thdlwvfO0L4ZTschhXK8Pw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=BaL6uP4xyX1vh/T3Oa+PlD3dwJP7eVru2dxUFPWGqHVUthYWR2c7r3BMZkSLTCdbR
+	 PdXYRVCFcADOp43PexFEQlisROTLgf9llW6j84VlBgXetZXdXZ1dRT3ig6aL2NbBCK
+	 UzXmLP4v2DyXwL9YHyxcbVcOEYf+CPb5dl+3ewRx3SmitqduhiTpUoeTb2CCQ2Crbr
+	 h/asK+TRXjZcjARqqozUzfpOyaPZiognB96dlCRkGmBEkpMRaV97B9XcrVp52D/fxz
+	 8fA42H59JPsz1MFw8fBRX1W56lggRHt4KNNCtoOxl2PW69aW23VDE0Q1PEftyqzKG3
+	 RqkuigNmCHhTg==
+Message-ID: <b92b6bf7-a4ad-4c72-82ba-d96a84f2b38a@kernel.org>
+Date: Mon, 28 Dec 2026 20:36:54 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,309 +51,241 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|CY5PR12MB6549:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0a97df48-95d9-450e-0255-08df651987a8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|261223233116899003|22082099003|18002099003|10067099003|261021135927099003|261021123027099003|261021121427099003|261026121527099003|261022075727099003|261009223027099003|261026140227099003|261102123227099003|261028144727099003|261022105027099003|6133799003|4143699003|11063799006|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	WbsCwEX0gp+o3XJEZr+ul55mT2t/tRq7ELiiE19jjznr+FbWEtzdGZW/tioRieTUbcfpND8UK/NBaxMmkTD1VVvsHZCKJ/WovJCu5L61m6baH170R+09vaeRgWEds5e9jHK+rWiKmdaCq0SvGHolbHFHA8e6Mpj9wAqMKLka6+4wtP7qqPAL2OmqcGFSH9++M31JHnYc3q0mSLO9TED0NLH32mXH2pXwuK/CLbfU78AbjBtDA3rc42LmtprCA4wLICDIXxFB3Oe/QFBzuQTpvdLyvpt/OqRCIgOBCbP4yvgS+WayuikVD3Xv4DzQVjKnybdeXA6qLFoemD+5r1rsh/UcVLnXxnN/J4EbPtEv3ElICevH/PUoPLcFHvLAu7berjUxjsJFweubkAYsGe5u3TIYRrTj/txuBxtQ259p1UDGjmv1SY1gjhtN/YM47psOsS+YNxGd/9oUxdrA2nkXBsy20UDeSOmBoS7O1tsmbF3wACkAs/tRpGnPQdY6zMJ/wk1y+aPCSuGImGid/7YjsHzbNLzzn4zXi6tOLZm1OorG/Tn2djPnOgbujZLOsIMwYbEXO8UVxiB6UEGrdjIeF7wqHAK2HsyG9/XzfUrYUEKF3kXL/jyafkaK2qIUNuv0epn99EbvtxqlaMkeae2swrZNchqhgM0yODpeRw5+8yA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(261223233116899003)(22082099003)(18002099003)(10067099003)(261021135927099003)(261021123027099003)(261021121427099003)(261026121527099003)(261022075727099003)(261009223027099003)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(6133799003)(4143699003)(11063799006)(56012099006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?hRLPAG7kDWSdKNcliU+jOyo6TkXYVVh+aWrCfaszbp1WiR3hnkQEvtSAWFO2?=
- =?us-ascii?Q?Zm54vpTBbrncs80fQDRkYe6FWO/I1JUJJoViOqyw3dUisDIRJUsW+SWllM+O?=
- =?us-ascii?Q?36aNgoq55k7bt8gvoviMtHfuegzWGyiTaGnTo0z6prIHp+V6DrecQZdKtMaj?=
- =?us-ascii?Q?2X4q0J93tuzHJN3TVkqB3yHFds9JXxJCZujyJmW5y3qctQE/ltgX3/VpZZgW?=
- =?us-ascii?Q?ATjNj5DqWSlmicJmxYI08solFvDtZVNUiao7axUtvI40gyqhfWNbe3yXbqNu?=
- =?us-ascii?Q?lHpDYz29a0BS6cBx+u6DPxwpES8904C+0lfIqKGzoPw954/nOD2VbZcsBqqA?=
- =?us-ascii?Q?+Pzqr4ukc1FJlzJL6+TXkgqamCWJmn7UnM777YsX7fE6oGbjrWJAz+wTng7y?=
- =?us-ascii?Q?yQ45iXD2cg7r0oqeEQymLWcGJjjXLW2Xy4a+cp8ruxzKbRFask7BnwIGL9lC?=
- =?us-ascii?Q?UPF/43mTG4e+oJpPC3yIvFH2tmucXY34jKruMChDROpzX6CryrXI6FlTyTTo?=
- =?us-ascii?Q?7a1l+Rm++3YxoSg57RydwhRBgsbNiJ67euCyoaIbC+RHrKdMlNk6Gc6YBTuz?=
- =?us-ascii?Q?HQcXFVKzENYrKuxq/6Y5SkUxPDlNju3TtyXLmoEC7+1BucCDcu8xyixFj/ua?=
- =?us-ascii?Q?sT6ljYo3JzCxBIJib7amdIsGbWW6U3nFEI7xWzyTHxPklr9BKThol9h2fOSM?=
- =?us-ascii?Q?qivQGaMKkdktAw663sV8GbeWSA+5GHc/tpHQsOaAn8eFejK8sBVpExh/IXn8?=
- =?us-ascii?Q?i7kem/T8VRTYt7L+MNEsDT3FzFAGVJ966fGqLqImUNjiH91Poz9MBZ56uLtW?=
- =?us-ascii?Q?8wYSyUh7Icqdt3/GqVWA3MqkKxKYqLKNgHzZZ0uqlhXD6WTIht0eaf4pfTjP?=
- =?us-ascii?Q?3Ernx9aB6W7DrXw7SQaN+COOVJFVUr0yLpkctGHn15mhnN95c57V3hXzSi8+?=
- =?us-ascii?Q?WHBqHI6pjsdsIKCaexxzKBifoTffD4tQQQBUpLTgyYY5y12y2bKd7fRjSwb1?=
- =?us-ascii?Q?spKg2nBROaqyT/fcKVKeBh//bfwcSOeJNso9KsplHjp2uDXA7LygRnvlTirT?=
- =?us-ascii?Q?PQbrTCDc391RIhkvpCIhPuUW3nvVp2PqfzrX3W3uy8THm0pQNV04mtsJzbcj?=
- =?us-ascii?Q?4QfxzPas2Rjh8icBIWhwQ8Fo+ljGxr+o1J63cxVRM6n8K3NG/kAx6GGDU4Le?=
- =?us-ascii?Q?rVW9zviJZtXGgYLp9Y0E+ZzRMn82nqx1JmYYepKVL1FB/k1tGKePcIMrwhtx?=
- =?us-ascii?Q?74uFedNyHAITxFRNGyHn28CUrJyGO6A2g3p+jahJGNdceegAfCD6vCrDxCtg?=
- =?us-ascii?Q?ICPFhLZ2G/Aw42Hshr4z3pvm+WoPE6p7rsocAWcTZ2Bo59kOlmQ5a6LfNWJh?=
- =?us-ascii?Q?x2Gp/N7tFe/YFyYxFjPrQQHSiod8Xbg7X4IyreRHh6HQ5DK1opeQ21jnzujG?=
- =?us-ascii?Q?XIyZBK+KGO+0k3r0VKwdXzRfFjbrTW8Ff0bvezAxTqNsWgTc71KGxHbuJOoM?=
- =?us-ascii?Q?Bsp8hCareSpeEVyhkDOG5INLJYr7xOzkYLnFum/kaJz8KCAmhdIlhPjId3Hi?=
- =?us-ascii?Q?o2SVC2EcNcY1hm8zBC/DkD9GniaALUkNqLxoAMKY6whGlsdO/YqOnRrslMyX?=
- =?us-ascii?Q?bcCjKBjq7021u2ru9qWadjs7yLuMCAqVSaR39in5j9kV3WkuQPoPpYV0P0OV?=
- =?us-ascii?Q?Y+n+GqNBS+deTgQMaBcmDLqOI4IMI40zrchesjLQXZxLj0YjDqTVU2JFQtm1?=
- =?us-ascii?Q?I2qMoDsVhA=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0a97df48-95d9-450e-0255-08df651987a8
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 19:34:03.6516
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: n+vK1Q3YiUrLSBsM7Se3PXusd3VWoEwF0TTSTMZqTDGldI4TIVQlOGvccjmUb24IRFPwtXg7Ft/CQW8qtZ0ckw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6549
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 3/3] platform/x86: lenovo: Supply Yoga Book actuator
+ properties before probe
+To: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com, i@rong.moe,
+ linux-input@vger.kernel.org, ilpo.jarvinen@linux.intel.com,
+ dmitry.torokhov@gmail.com, platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261224232935.572695-1-mauriziocasciano7@gmail.com>
+ <20261224232935.572695-4-mauriziocasciano7@gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261224232935.572695-4-mauriziocasciano7@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Changwoo,
+Hi Maurizio,
 
-On Mon, Dec 28, 2026 at 11:47:50PM +0900, Changwoo Min wrote:
-> Commit b07817f20c61 ("sched_ext: Add p->scx.bpf_priv for O(1) task
-> context lookup") leaves it to the scheduler to check that the value is
-> its own. With sub-schedulers, a task can move to another scheduler
-> whenever its rq lock isn't held, even in the middle of an op that drops
-> the lock. This is too easy to get wrong.
+On 25-Dec-26 00:29, Maurizio Casciano wrote:
+> The YB1-X91F/L firmware enumerates two DRV2604 devices but omits
+> their mode, library, rated voltage and enable GPIOs. Register an
+> I2C bus notifier before ACPI enumeration and provide the missing
+> properties on client addition. This covers late adapters and
+> driver rebinds without detaching a working driver.
 > 
-> Record the owner's id and a sequence count next to the value, updated
-> under the task's rq lock as with a seqcount. scx_bpf_task_priv() returns
-> the value only if the count is even and stable and the id is the
-> caller's. The count catches a task that moves away and back. Like
-> p->scx.slice_oob, keep only the low 32 bits of the id, so the three
-> fields are compact and, where the layout allows, are read from a single
-> cacheline.
+> Keep the GPIO provider referenced until the client is removed.
+> The bus removes its name symlink before the final removal notice.
+> Key each borrowed provider reference by the client address so a
+> replacement with the same name cannot take over the old slot.
+> The I2C core removes the software node before the final notifier.
 > 
-> The reader orders its loads with read barriers. The verifier rejects
-> load_acquire on a task pointer that is trusted on one path and RCU on
-> another, as in a subprogram called with both.
+> With the default voltage settings, both DRV2604L controllers on
+> the YB1-X91L report failed auto-calibration even though the keys
+> vibrate. For the 205 Hz AAC ELV1030A actuators listed in the
+> maintenance manual, the default 0x90 rated voltage code requests
+> 3.56 V RMS at the default 300 us sample time. The 0x90 overdrive
+> clamp limits the peak to 3.06 V (TI SLOS866F, equations 5 and 9).
 > 
-> Suggested-by: Tejun Heo <tj@kernel.org>
-> Signed-off-by: Changwoo Min <changwoo@igalia.com>
+> The drv260x conversion maps 1800 mV to 0x51, one step below the
+> 0x52 in Lenovo's vibrator driver. This targets about 2 V RMS on
+> the DRV2604L without raising the clamp.
+> 
+> Dmitry Torokhov requested keeping these quirks in board code.
+> Sashiko flagged the borrowed GPIO reference. OpenAI Codex assisted
+> with implementation, testing and the commit message.
+> 
+> Link: https://lore.kernel.org/r/ayys1-Mdc1o_huii@google.com/
+> Link: https://www.ti.com/lit/ds/symlink/drv2604l.pdf
+> Link: https://pcsupport.lenovo.com/us/en/products/tablets/yoga-series/yoga-book/downloads/ds119813
+> Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
+
+I agree with that the others have said, this is much too hacky.
+
+I believe that the solution Dmitry gave to suppress the drv2604
+ACPI enumeration completely using the drivers/acpi/x86/utils.c
+mechanism for this and then just fully enumerate them as classic
+I2C clients is the best.
+
+There also is an Android YB1-X90F/L where manual enumeration
+of the drv2604 will be necessary anyways because of broken ACPI
+tables there, so we will need manual enumeration anyways for
+the X90 models.
+
+I actually have both an X91F and a X90F (or maybe one of them
+is the 'L' model) myself. So if your interested in helping out
+with supporting the Android model better I can help.
+
+I believe the HW is 100% identical and they just have different
+BIOSes.
+
+Regards,
+
+Hans
+
+
+
 > ---
->  include/linux/sched/ext.h                | 22 ++++---
->  kernel/sched/ext/ext.c                   |  2 +-
->  kernel/sched/ext/sub.h                   | 26 ++++++++-
->  tools/sched_ext/include/scx/compat.bpf.h | 73 ++++++++++++++++++++++--
->  4 files changed, 105 insertions(+), 18 deletions(-)
+>  drivers/platform/x86/lenovo/Kconfig           |  11 ++
+>  drivers/platform/x86/lenovo/Makefile          |   1 +
+>  .../platform/x86/lenovo/yogabook-haptics.c    | 114 ++++++++++++++++++
+>  3 files changed, 126 insertions(+)
+>  create mode 100644 drivers/platform/x86/lenovo/yogabook-haptics.c
 > 
-> diff --git a/include/linux/sched/ext.h b/include/linux/sched/ext.h
-> index 185cd0d47394..ecedab84059c 100644
-> --- a/include/linux/sched/ext.h
-> +++ b/include/linux/sched/ext.h
-> @@ -282,17 +282,23 @@ struct sched_ext_entity {
->  	 * scheduler's ops.init_task() sets it in scx_init_task_args. It's kept
->  	 * in @bpf_priv_oob until @p switches to the scheduler, and handed back
->  	 * in scx_exit_task_args, also when @p never switched. Cleared before
-> -	 * ops.exit_task(). Any BPF program can read it, so a tracing program
-> -	 * can reach the context of the current task with a single load. A
-> -	 * lockless reader can race with ops.exit_task() and see a context
-> -	 * being freed or reused, as with any arena object.
-> +	 * ops.exit_task().
->  	 *
-> -	 * With sub-schedulers, @p may be on another scheduler. A reader
-> -	 * holding @p's locks compares scx_task_sched_id() with its
-> -	 * scx_bpf_sched_id(). The value and @p's scheduler change in separate
-> -	 * stores, so a lockless reader tags the value with its own id instead.
-> +	 * @bpf_priv_sched_id is the low 32 bits of the id of the scheduler
-> +	 * @bpf_priv belongs to, see scx_bpf_sched_id(). As with @slice_oob,
-> +	 * the id is truncated to keep the fields compact. @bpf_priv_seq counts
-> +	 * their updates and is odd while one is in progress, as with a
-> +	 * seqcount. Any BPF program can read the three. @p may move to another
-> +	 * scheduler whenever its rq lock isn't held, so a reader checks that
-> +	 * @bpf_priv_seq is even and stays the same across the reads, and that
-> +	 * @bpf_priv_sched_id is its own, as scx_bpf_task_priv() in
-> +	 * compat.bpf.h does. A lockless reader can still race with
-> +	 * ops.exit_task() and see a context being freed or reused, as with any
-> +	 * arena object.
->  	 */
->  	u64			bpf_priv;
-> +	u32			bpf_priv_seq;
-> +	u32			bpf_priv_sched_id;
->  	u64			bpf_priv_oob;
->  #endif
+> diff --git a/drivers/platform/x86/lenovo/Kconfig b/drivers/platform/x86/lenovo/Kconfig
+> index d0bfa6673bcd1..8ff8f31414651 100644
+> --- a/drivers/platform/x86/lenovo/Kconfig
+> +++ b/drivers/platform/x86/lenovo/Kconfig
+> @@ -242,6 +242,17 @@ config YOGABOOK
+>  	  To compile this driver as a module, choose M here: the module will
+>  	  be called lenovo-yogabook.
 >  
-> diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-> index d690cca8dec8..c051714fd31b 100644
-> --- a/kernel/sched/ext/ext.c
-> +++ b/kernel/sched/ext/ext.c
-> @@ -4852,7 +4852,7 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
->  	 * readers can't find it once ops.exit_task() frees what it points to.
->  	 */
->  	args.bpf_priv = p->scx.bpf_priv;
-> -	WRITE_ONCE(p->scx.bpf_priv, 0);
-> +	scx_set_task_bpf_priv(p, 0, 0);
->  #endif
->  
->  	if (SCX_HAS_OP(sch, exit_task))
-> diff --git a/kernel/sched/ext/sub.h b/kernel/sched/ext/sub.h
-> index 8de707c41626..b79e24e2ce1a 100644
-> --- a/kernel/sched/ext/sub.h
-> +++ b/kernel/sched/ext/sub.h
-> @@ -12,6 +12,27 @@
->  
->  #include "internal.h"
->  
-> +/*
-> + * Follows the seqcount write protocol. Writers hold @p's rq lock, or @p isn't
-> + * visible yet. See sched_ext_entity's @bpf_priv for the read side.
-> + */
-> +static inline void scx_set_task_bpf_priv(struct task_struct *p, u64 priv,
-> +					 u64 sched_id)
-> +{
-> +#ifdef CONFIG_64BIT
-> +	u32 seq = p->scx.bpf_priv_seq;
+> +config YOGABOOK_HAPTICS
+> +	bool "Lenovo Yoga Book YB1-X91F/L actuator configuration"
+> +	depends on ACPI && DMI && I2C=y && GPIOLIB
+> +	depends on INPUT_DRV260X_HAPTICS
+> +	default y if YOGABOOK || X86_ANDROID_TABLETS
+> +	help
+> +	  Provide the missing firmware properties of the DRV2604 haptic
+> +	  actuators before their I2C clients probe. The actuator driver
+> +	  itself can still be a module. Enable this for the Windows models
+> +	  of the first generation Lenovo Yoga Book.
 > +
-> +	WRITE_ONCE(p->scx.bpf_priv_seq, seq + 1);
-> +	/* Also orders what ops.init_task() stored to what @priv points to */
-> +	smp_wmb();
-> +	WRITE_ONCE(p->scx.bpf_priv, priv);
-> +	WRITE_ONCE(p->scx.bpf_priv_sched_id, (u32)sched_id);
-> +	/* Readers that see the even count see the new value and id */
-> +	smp_wmb();
-> +	WRITE_ONCE(p->scx.bpf_priv_seq, seq + 2);
-> +#endif
+>  config YT2_1380
+>  	tristate "Lenovo Yoga Tablet 2 1380 fast charge driver"
+>  	depends on SERIAL_DEV_BUS
+> diff --git a/drivers/platform/x86/lenovo/Makefile b/drivers/platform/x86/lenovo/Makefile
+> index 12816d8d5e24a..fa962b12e85bb 100644
+> --- a/drivers/platform/x86/lenovo/Makefile
+> +++ b/drivers/platform/x86/lenovo/Makefile
+> @@ -11,6 +11,7 @@ lenovo-target-$(CONFIG_LENOVO_WMI_HOTKEY_UTILITIES)	+= wmi-hotkey-utilities.o
+>  lenovo-target-$(CONFIG_LENOVO_YB9_KBDOCK)	+= yb9-kbdock.o
+>  lenovo-target-$(CONFIG_LENOVO_YMC)	+= ymc.o
+>  lenovo-target-$(CONFIG_YOGABOOK)	+= yogabook.o
+> +lenovo-target-$(CONFIG_YOGABOOK_HAPTICS)	+= yogabook-haptics.o
+>  lenovo-target-$(CONFIG_YT2_1380)	+= yoga-tab2-pro-1380-fastcharger.o
+>  lenovo-target-$(CONFIG_LENOVO_WMI_CAMERA)	+= wmi-camera.o
+>  lenovo-target-$(CONFIG_LENOVO_WMI_CAPDATA)	+= wmi-capdata.o
+> diff --git a/drivers/platform/x86/lenovo/yogabook-haptics.c b/drivers/platform/x86/lenovo/yogabook-haptics.c
+> new file mode 100644
+> index 0000000000000..35bd67fa61874
+> --- /dev/null
+> +++ b/drivers/platform/x86/lenovo/yogabook-haptics.c
+> @@ -0,0 +1,114 @@
+> +// SPDX-License-Identifier: GPL-2.0-or-later
+> +/* Missing actuator properties on the Windows Lenovo Yoga Book. */
+> +
+> +#include <linux/acpi.h>
+> +#include <linux/device.h>
+> +#include <linux/dmi.h>
+> +#include <linux/gpio/machine.h>
+> +#include <linux/gpio/property.h>
+> +#include <linux/i2c.h>
+> +#include <linux/init.h>
+> +#include <linux/property.h>
+> +#include <linux/xarray.h>
+> +
+> +#include <dt-bindings/input/ti-drv260x.h>
+> +
+> +struct yb1_actuator {
+> +	const char *name;
+> +	const char *controller;
+> +	unsigned int pin;
+> +};
+> +
+> +/* A replacement client can reuse the name before the old removal completes. */
+> +static DEFINE_XARRAY(yb1_providers);
+> +
+> +static const struct yb1_actuator yb1_actuators[] = {
+> +	{ "i2c-DRV2604:00", "INT33FF:00", 79 },
+> +	{ "i2c-DRV2604:01", "INT33FF:01", 47 },
+> +};
+> +
+> +static int yb1_add_properties(struct device *dev, struct fwnode_handle *gpio,
+> +			      unsigned int pin)
+> +{
+> +	const struct property_entry props[] = {
+> +		PROPERTY_ENTRY_U32("mode", DRV260X_LRA_MODE),
+> +		PROPERTY_ENTRY_U32("library-sel", DRV260X_LIB_EMPTY),
+> +		/* Keep the 205 Hz AAC ELV1030A below the overdrive clamp. */
+> +		PROPERTY_ENTRY_U32("vib-rated-mv", 1800),
+> +		PROPERTY_ENTRY_GPIO("enable-gpios", gpio, pin, GPIO_ACTIVE_HIGH),
+> +		{ }
+> +	};
+> +	struct fwnode_handle *node __free(fwnode_handle) =
+> +		fwnode_create_software_node(props, NULL);
+> +
+> +	if (IS_ERR(node))
+> +		return PTR_ERR(node);
+> +
+> +	/* i2c_unregister_device() removes the client's software node. */
+> +	return device_add_software_node(dev, to_software_node(node));
 > +}
 > +
->  /*
->   * Also without sub-scheds, as BPF's scx_task_sched_id() reads it. @p's value
->   * for its old sched never reaches @sch, which gets what its ops.init_task()
-> @@ -21,11 +42,10 @@ static inline void scx_set_task_sched(struct task_struct *p, struct scx_sched *s
->  {
->  #ifdef CONFIG_64BIT	/* only set from ops.init_task(), see there */
->  	if (sch) {
-> -		/* Lockless readers may dereference the value */
-> -		smp_store_release(&p->scx.bpf_priv, p->scx.bpf_priv_oob);
-> +		scx_set_task_bpf_priv(p, p->scx.bpf_priv_oob, sch->id);
->  		p->scx.bpf_priv_oob = 0;
->  	} else {
-> -		WRITE_ONCE(p->scx.bpf_priv, 0);
-> +		scx_set_task_bpf_priv(p, 0, 0);
->  	}
->  #endif
->  	rcu_assign_pointer(p->scx.sched, sch);
-> diff --git a/tools/sched_ext/include/scx/compat.bpf.h b/tools/sched_ext/include/scx/compat.bpf.h
-> index 83d37e51572e..90aa96c9e2bc 100644
-> --- a/tools/sched_ext/include/scx/compat.bpf.h
-> +++ b/tools/sched_ext/include/scx/compat.bpf.h
-> @@ -524,24 +524,85 @@ scx_exit_task_args_priv(const struct scx_exit_task_args *args)
->  
->  struct sched_ext_entity___bpf_priv {
->  	u64 bpf_priv;
-> +	u32 bpf_priv_seq;
-> +	u32 bpf_priv_sched_id;
->  } __attribute__((preserve_access_index));
->  
-> -/* p->scx.bpf_priv, or 0 on kernels without it */
-> +u64 scx_bpf_sched_id___new(void) __ksym __weak;
-> +
-> +/*
-> + * Orders the loads before it against those after it. x86 and s390 don't
-> + * reorder loads. Elsewhere a fetching atomic, which BPF JITs emit fully
-> + * ordered, does.
-> + * load_acquire can't be used, as the verifier rejects it on a task pointer
-> + * that is trusted on one path and RCU on another.
-> + */
-> +static __always_inline void __scx_smp_rmb(void)
+> +static int yb1_i2c_notify(struct notifier_block *nb, unsigned long action, void *data)
 > +{
-> +#if defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_s390)
-> +	barrier();
-> +#else
-> +	volatile u64 v = 0;
-> +	u64 r;
+> +	struct device *dev = data;
+> +	struct device *provider;
+> +	const struct yb1_actuator *act;
+> +	int ret;
 > +
-> +	/* Use the result, or clang may emit the unordered non-fetching add */
-> +	r = __sync_fetch_and_add(&v, 0);
-> +	asm volatile("" :: "r"(r));
-> +#endif
-
-As Sashiko already pointed out, on arm64 each successful lookup now does
-two fully ordered atomics, just to order a few loads.
-
-As a potential follow-up, I think we can make load_acquire work here:
-check_atomic_load() can pass allow_trust_mismatch=false to
-check_load_mem(), while plain loads pass true. Pointers that may fault
-are already rejected by is_load_acq_unsafe(), so it should be safe to
-pass true there as well.
-
-But this would need to go through bpf-next as a follow-up, so it's not a
-blocker for this series.
-
-> +}
+> +	if (action != BUS_NOTIFY_ADD_DEVICE && action != BUS_NOTIFY_REMOVED_DEVICE)
+> +		return NOTIFY_DONE;
 > +
-> +/*
-> + * p->scx.bpf_priv if it belongs to the calling scheduler, 0 otherwise or on
-> + * kernels without it. The kernel updates the value, the low 32 bits of its
-> + * owner's id and a sequence count together. Read them all with the count even
-> + * and unchanged.
-> + *
-> + * The caller's id is cached in a static shared by all programs in the BPF
-> + * object, so the object must not attach more than one scheduler at a time.
-> + * Like scx_bpf_sched_id(), only programs that can call scx kfuncs may use it.
-> + */
->  static __always_inline u64 scx_bpf_task_priv(const struct task_struct *p)
->  {
->  	struct sched_ext_entity___bpf_priv *scx = (void *)&p->scx;
-> +	static u64 own_id;
-> +	u32 seq, id;
-> +	u64 priv;
->  
-> -	if (bpf_core_field_exists(scx->bpf_priv))
-> -		return READ_ONCE(scx->bpf_priv);
-> -	return 0;
-> +	if (!bpf_core_field_exists(scx->bpf_priv_seq) ||
-> +	    !bpf_ksym_exists(scx_bpf_sched_id___new))
-> +		return 0;
+> +	if (!i2c_verify_client(dev))
+> +		return NOTIFY_DONE;
 > +
-> +	seq = READ_ONCE(scx->bpf_priv_seq);
-> +	if (seq & 1)
-> +		return 0;
-> +	__scx_smp_rmb();
-> +	id = READ_ONCE(scx->bpf_priv_sched_id);
-> +	if (unlikely(id != (u32)own_id)) {
-> +		u64 cur;
+> +	for (act = yb1_actuators; act < yb1_actuators + ARRAY_SIZE(yb1_actuators); act++)
+> +		if (!strcmp(dev_name(dev), act->name))
+> +			break;
+> +	if (act == yb1_actuators + ARRAY_SIZE(yb1_actuators))
+> +		return NOTIFY_DONE;
 > +
-> +		if (!id)
-> +			return 0;
-> +		/*
-> +		 * Unset on first use, stale if this object is detached and
-> +		 * attached again
-> +		 */
-> +		cur = scx_bpf_sched_id___new();
-
-scx_bpf_sched_id() is not KF_SPINLOCK_SAFE, so scx_bpf_task_priv() can't
-be used while holding a BPF spin lock anymore. I tried to call it with a
-bpf_res_spin_lock held and the verifier rejects the program:
-
-  function calls are not allowed while holding a lock
-
-The previous version was a plain load, so it didn't have this
-restriction. Should we mark scx_bpf_sched_id() as KF_SPINLOCK_SAFE? It
-only does an RCU lookup and returns the id, so it should be safe.
-
-Thanks,
--Andrea
-
-> +		if (cur != own_id)
-> +			own_id = cur;
-> +		if (id != (u32)cur)
-> +			return 0;
+> +	if (action == BUS_NOTIFY_REMOVED_DEVICE) {
+> +		put_device(xa_erase(&yb1_providers, (unsigned long)dev));
+> +		return NOTIFY_DONE;
 > +	}
-> +	priv = READ_ONCE(scx->bpf_priv);
-> +	__scx_smp_rmb();
-> +	if (READ_ONCE(scx->bpf_priv_seq) != seq)
+> +
+> +	if (!has_acpi_companion(dev) || device_property_present(dev, "mode"))
+> +		return NOTIFY_DONE;
+> +
+> +	provider = acpi_bus_find_device_by_name(act->controller);
+> +	if (!provider) {
+> +		dev_err(dev, "missing GPIO controller %s\n", act->controller);
+> +		return NOTIFY_DONE;
+> +	}
+> +
+> +	/* Keep the borrowed GPIO reference alive for this particular client. */
+> +	ret = xa_insert(&yb1_providers, (unsigned long)dev, provider, GFP_KERNEL);
+> +	if (!ret) {
+> +		ret = yb1_add_properties(dev, acpi_fwnode_handle(to_acpi_device(provider)),
+> +					 act->pin);
+> +		if (ret)
+> +			xa_erase(&yb1_providers, (unsigned long)dev);
+> +	}
+> +	if (ret) {
+> +		put_device(provider);
+> +		dev_err(dev, "failed to add actuator properties: %d\n", ret);
+> +	}
+> +
+> +	return NOTIFY_DONE;
+> +}
+> +
+> +static struct notifier_block yb1_i2c_notifier = {
+> +	.notifier_call = yb1_i2c_notify,
+> +};
+> +
+> +static int __init yb1_haptics_init(void)
+> +{
+> +	if (!dmi_match(DMI_PRODUCT_NAME, "Lenovo YB1-X91L") &&
+> +	    !dmi_match(DMI_PRODUCT_NAME, "Lenovo YB1-X91F"))
 > +		return 0;
-> +	return priv;
->  }
->  
->  /*
->   * v7.5: Add scx_bpf_sched_id(). Ids start at 1, increase monotonically and are
->   * never reused. 0 means no scheduler, including on kernels without the kfunc.
->   */
-> -u64 scx_bpf_sched_id___new(void) __ksym __weak;
-> -
->  static inline u64 scx_bpf_sched_id(void)
->  {
->  	if (bpf_ksym_exists(scx_bpf_sched_id___new))
-> -- 
-> 2.98.0
-> 
+> +
+> +	return bus_register_notifier(&i2c_bus_type, &yb1_i2c_notifier);
+> +}
+> +
+> +/* After I2C core initialization and before ACPI enumerates the adapters. */
+> +arch_initcall(yb1_haptics_init);
+
