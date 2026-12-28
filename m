@@ -1,91 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475142;
-	b=Mqkv14oltC8mvBzpxy8sWrTxAFyEhhS0vLDcOjKUAIJ3vgzL1Z8ckP7H3QBT2PsC4bny
-	 KSXoqoW33dvqPzu185iY/S8MG0kHh9N2UiLIDiSVp/ofs40derKuFwSs9G1rdtwqHlRPh
-	 mss7k+RDef8UBHX2eJycx5pVW2tKBloE0Qz7a1eH86QnBfiP2pXtZhDSTxhILmMd7iVAh
-	 Qr7hMLtNXaSiez6yGwZQb8h+67RZ/32ewEVZJVh95MjEA2T18gbafZ1ND27xZ9Uut2uxB
-	 yyhBSmqCcGccSBsjag3QHC2ZhSgEvGefWRcx7zEbQ/mN5SAWA8QapjzgW4HyenavVEw==
+	t=1798475171;
+	b=TfEXLiF8/unTLcLCHA3PXCl/vjqWE3ct0l9LvllOv3OedcOXvMVLu4RO0/NlpbvE7PVS
+	 9wsoosfF4BcQ4xyDjC2O6jRsRNTnmiCWLMbOzBEKWkQDCm5BZ5wi24CkQuQDgGhfZGCoT
+	 6jcxUvj8u8XWM3UH4Py79JUWLm4AkrSHEDqws8siLt9Fk6Lj/Z32tRa2DSbh39P/s+fnt
+	 OGAvGPo4dEvAqt1zFlRHjGhoPPCFzNYltr/q3lbsAvBG/maG9cxF+2rZScBb7VLPOs17M
+	 htr0r9koSDTuFh+RXy4vg7Ig2PPXl3/vLn5XLrWjewcYVnK5DKoJQ+u3m2qoVNYbcJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475142;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475171;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=nAshybuBXg4KSTXl/8UWekgfAtUJqSz1O0bCV+gQuRY=;
-	b=Dl67HLftdA6aQILFd89mnhGr8GbVn5QYuzOm795g3SpDdI/esHlHA73f/U0cRVkub2fD
-	 8PfBFOrsSWWWtJcXOfkLrpeATA+y1YG77mjg9A/8TWrlsjBxxRgogLh7kdjzEXUeJdPO2
-	 rlDvZwKKIi0fdsIfxfVt/wD/djWAUOOr71lzJUTg8/UPOab84rHEAVugC8k351lSGbmfZ
-	 VSgB/14ikzzPhsoTg7oMpA4OVPU8z1kKKTMI9tbbBT7fOhswy36hWEJ/QAiYKwuijZHl4
-	 Ya9zDuM6EKCFWEYKjfbo81moUJwrpaf8/9PKneZcMmeF6+Vyj15H3Bnk5SCQqYEOLpA==
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=y5qrLxYOU5YyM/+l6NPdtscKviqnzeU/zOb6oxA1o4A=;
+	b=IPozRemkJR7RtJpHc04mQVH+J7FH+xXpq5K8Sl0BRrme0+89Sclde5Yl4lfeJFh/gcBE
+	 ojjn+8I1PsI5S8Xe+Y7MNO41hc/u2d3dyeRGm48PK/fhPg8VlSQMPkEiV6vAxHeeiqLLy
+	 NHyFGJCHI8mvs3qF4I3PRkNoPe908l1fcQCwzd5nRSNj43MhmHuYNV6StLZbvUU5XBgU1
+	 rhc2gzg4AnSkgSwLN3KPAFudj4isCt6IU/mWykDIrbX2pfIvdpdF+jC9uew9/WgX9RvfI
+	 RY7cZTWx/Lnsso5hzE1XwEzzn3HX2OB9zapGIH/jWigH2AlkrQrN/o4vZ4hWEf7ulVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=LlL4MHdW;
-	arc=none smtp.remote-ip=195.10.208.40
-Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="jnv6u/B5";
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A551A606A31F;
-	Mon, 28 Dec 2026 16:25:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A551A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A03606A31F;
+	Mon, 28 Dec 2026 16:26:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3A03606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=LlL4MHdW
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jyhXD3kCFzFr1T;
-	Mon, 28 Dec 2026 17:25:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1798475132;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nAshybuBXg4KSTXl/8UWekgfAtUJqSz1O0bCV+gQuRY=;
-	b=LlL4MHdW7lukUX1qKRKv62qsrumezVebhTjAHEhTbMg/pvGrRdqw83CN1LW8I9dMPtwqRi
-	cuYusOsZY0w/KUZwKVh4noqz4sYTvFqyfg2b2rKAqLYhsvCJakW9ayDWPuLuN2CNXC2/Vm
-	5j9D+QGoSJdC7T0IvZXmqkfFbOY7aDiqzZ68ZE82fcYXWBKm15J2ffS9pGdgRcrUXtiacq
-	eslrY/NA9mO98ZPduNC1t6h3vSEU9VeBhVD0tPsNibdLG+7IDf+CKlI9bMpT/jXmYguVKa
-	c+BiyY2NnPArIZdvNhnqzMsconObRotfdFr/EL5YFY23PhCrjk17jWkO2Ghn2g==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Goetz Goerisch <goetz@goerisch.eu>
-Cc: netdev@vger.kernel.org,
-	netfilter-devel@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	coreteam@netfilter.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
-	Beniamino Galvani <bgalvani@redhat.com>,
-	=?UTF-8?q?Daniel=20Gr=C3=B6ber?= <dxld@darkboxed.org>,
-	Antonio Quartulli <antonio@mandelbit.com>,
-	Xavier Hsinyuan <XavierHsinyuan@outlook.com>,
-	=?UTF-8?q?David=20H=C3=A4rdeman?= <david@hardeman.nu>,
-	Alberto Leiva Popper <ydahhrk@gmail.com>,
-	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
-	ipv6@lists.monostack.org
-Subject: Re: [RFC net-next v3 15/15] docs: networking: add ipxlat guide
-Date: Mon, 28 Dec 2026 17:25:21 +0100
-Message-ID: <20261228162521.802059-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <5db2e431-4f63-4aeb-ab00-3d7d16010a29@goerisch.eu>
-References: <cover.1796635693.git.ralf@mandelbit.com> <023c678a7edc75fc3fbea2fb253f193e1b99e11f.1796635693.git.ralf@mandelbit.com> <31c3a87e-d061-4ea6-bf7e-f2b510dc0d11@goerisch.eu> <20261227131114.296414-1-ralf@mandelbit.com> <5db2e431-4f63-4aeb-ab00-3d7d16010a29@goerisch.eu>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jnv6u/B5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=y5
+	qrLxYOU5YyM/+l6NPdtscKviqnzeU/zOb6oxA1o4A=; b=jnv6u/B5eUOX3A/koW
+	EZLo4X45aHGyattS35bDAH4aUlyskZ/T/Z/bdeAgnNUD9d4dWefIpcRDzm4anZCv
+	s3Tucet4OaT1Zta70Qu95sW5acA9djystCmr3spLbZSEzIavchFzu8oEkUadO4ET
+	+GWZVQvHHmJ7K2wW0LUYJatH8=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD311R0jTJr4byLTA--.33856S2;
+	Tue, 29 Dec 2026 00:25:24 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: mchehab@kernel.org
+Cc: j@metarealtyinc.ca,
+	gregkh@linuxfoundation.org,
+	hverkuil+cisco@kernel.org,
+	arpith99@gmail.com,
+	sakari.ailus@linux.intel.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v2 2/3] media: i2c: y700-camera: add GT9768 VCM power and focus
+Date: Tue, 29 Dec 2026 00:25:23 +0800
+Message-ID: <20261228162523.6642-1-riverzhou2000@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <river-v2-09-media-camera-cover-20261228@163.com>
+References: <river-v2-09-media-camera-cover-20261228@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,37 +69,201 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jyhXD3kCFzFr1T
+X-CM-TRANSID:_____wD311R0jTJr4byLTA--.33856S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3JryUCr13Aw1fXw47JF4kCrg_yoW7XF1Upa
+	1UJryYkr40qFWfWFsrAr4qyF1fWws2qFyxt3yxW3Zavr13Kr1UGFyxKFyF9Fn3Cr97GFW2
+	vrs0yF4xuF1jkr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UKdgAUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BTn62syjXScTgAA3G
 
-On Mon, 28 Dec 2026 15:01:51 +0100, Goetz Goerisch <goetz@goerisch.eu> wrote:
-> [2] updates WKP prefix handling to:
->
-> - CLAT MUST translate non-global IPv4 addresses using WKP unless there 
-> is a configuration option.
->
-> - PLAT MUST translate unless disabled by configuration option.
->
-> Having the filtering separate from ipxlat for PLAT use case, is fine for 
-> me, as long as for the CLAT use case it is always translated.
+Signed-off-by: River Zhou <riverzhou2000@163.com>
 
-Yes, that's precisely what I was thinking. With the check removed,
-ipxlat translates non-global IPv4 addressed under the WKP like any
-other, so a CLAT gets that without any configuration, and only a ruleset
-that adds the drop changes it.
+---
+ drivers/media/i2c/y700-camera.c | 103 +++++++++++++++++++++++++++++++-
+ 1 file changed, 102 insertions(+), 1 deletion(-)
 
-> Please note that an update [4] to RFC7915 is also underway.
->
-> >> [1] https://datatracker.ietf.org/doc/draft-ietf-v6ops-claton/
-> >> [2] https://datatracker.ietf.org/doc/draft-ietf-v6ops-nat64-wkp-1918/
-> >> [3] https://datatracker.ietf.org/doc/draft-ietf-v6ops-6mops/
-> [4] https://datatracker.ietf.org/doc/draft-ietf-v6ops-rfc7915-bis/
-
-Thanks for the pointer, I'll go through it for v4. The Node
-Identification extension it adopts for errors from IPv6-only sources
-looks relevant to the dummy source limitation in the guide.
-
-Cheers!
-
+diff --git a/drivers/media/i2c/y700-camera.c b/drivers/media/i2c/y700-camera.c
+index cb7df6f02..95c9b3221 100644
+--- a/drivers/media/i2c/y700-camera.c
++++ b/drivers/media/i2c/y700-camera.c
+@@ -107,6 +107,7 @@ struct y700_sensor {
+ 	struct clk *mclk;
+ 	struct gpio_desc *reset;
+ 	struct regulator_bulk_data supplies[3];
++	struct regulator *vaf;		/* rear GT9768 VCM, PM8150A L7 */
+ 
+ 	struct v4l2_subdev sd;
+ 	struct media_pad pad;
+@@ -115,6 +116,7 @@ struct y700_sensor {
+ 	struct v4l2_ctrl *pixel_rate;
+ 	struct v4l2_ctrl *exposure;
+ 	struct v4l2_ctrl *analog_gain;
++	struct v4l2_ctrl *focus;
+ 	s64 link_freq_menu[1];
+ 	struct mutex lock;
+ };
+@@ -172,6 +174,59 @@ static int y700_write(struct y700_sensor *s, u16 reg, u8 value)
+ 	return 0;
+ }
+ 
++/* 1-byte register address devices on the same CCI bus (GT9768 VCM). */
++static int y700_write_addr(struct y700_sensor *s, u16 addr, u8 reg, u8 value)
++{
++	struct i2c_client *client = s->client;
++	u8 buf[2] = { reg, value };
++	struct i2c_msg msg = {
++		.addr = addr,
++		.flags = 0,
++		.len = sizeof(buf),
++		.buf = buf,
++	};
++	int ret;
++
++	ret = i2c_transfer(client->adapter, &msg, 1);
++	if (ret < 0)
++		return ret;
++	return ret == 1 ? 0 : -EIO;
++}
++
++/* GT9768 initSetting from TXD_ov13b10.bin (actuatorDriver regSetting). */
++static const struct y700_reg gt9768_init[] = {
++	{ 0x02, 0x00 },
++	{ 0x03, 0x00 },
++	{ 0x04, 0x00 },
++	{ 0x06, 0x00 },
++	{ 0x07, 0x01 },
++	{ 0x08, 0x20 },
++	{ 0x09, 0x00 },
++	{ 0x0a, 0x00 },
++};
++
++#define GT9768_I2C_ADDR	0x0c
++
++static int y700_vcm_init(struct y700_sensor *s)
++{
++	unsigned int i;
++	int ret;
++
++	/* VAF is already enabled by the OV13B10 power sequence. */
++	for (i = 0; i < ARRAY_SIZE(gt9768_init); i++) {
++		ret = y700_write_addr(s, GT9768_I2C_ADDR, gt9768_init[i].addr,
++				      gt9768_init[i].val);
++		if (ret) {
++			dev_err(s->dev, "GT9768 init write %02x failed: %d\n",
++				gt9768_init[i].addr, ret);
++			return ret;
++		}
++		usleep_range(100, 150);
++	}
++
++	return 0;
++}
++
+ static int y700_write_table(struct y700_sensor *s, const struct y700_reg *regs,
+ 			    unsigned int num)
+ {
+@@ -218,11 +273,24 @@ static int y700_power_on(struct device *dev)
+ 		if (ret)
+ 			goto ov_err_vio;
+ 
++		/*
++		 * OV13B10 stock power-up sequence enables VAF after MCLK and
++		 * before releasing reset (the VCM and sensor share the I2C
++		 * bus).  The rail range comes from DTBO qcom,actuator0:
++		 * 2,856,000..3,104,000 uV, matching vreg_l7c_2p85.
++		 */
++		if (s->vaf) {
++			ret = regulator_enable(s->vaf);
++			if (ret)
++				goto ov_err_clk;
++		}
+ 		usleep_range(10000, 10500);
+ 		gpiod_set_value_cansleep(s->reset, 0);
+ 		usleep_range(2000, 2500);
+ 		return 0;
+ 
++ov_err_clk:
++		clk_disable_unprepare(s->mclk);
+ ov_err_vio:
+ 		regulator_disable(s->supplies[2].consumer);
+ ov_err_vdig:
+@@ -272,6 +340,8 @@ static int y700_power_off(struct device *dev)
+ 		gpiod_set_value_cansleep(s->reset, 1);
+ 		usleep_range(2000, 2500);
+ 		clk_disable_unprepare(s->mclk);
++		if (s->vaf)
++			regulator_disable(s->vaf);
+ 		regulator_disable(s->supplies[2].consumer);
+ 		regulator_disable(s->supplies[1].consumer);
+ 		regulator_disable(s->supplies[0].consumer);
+@@ -361,6 +431,19 @@ static int y700_apply_controls(struct y700_sensor *s)
+ 			return ret;
+ 	}
+ 
++	if (s->variant->id == Y700_OV13B10 && s->focus) {
++		u16 dac = clamp_t(u16, s->focus->val, 0, 1023);
++
++		ret = y700_write_addr(s, GT9768_I2C_ADDR, 0x03, dac >> 8);
++		if (ret)
++			return ret;
++		usleep_range(100, 150);
++		ret = y700_write_addr(s, GT9768_I2C_ADDR, 0x04, dac & 0xff);
++		if (ret)
++			return ret;
++		usleep_range(100, 150);
++	}
++
+ 	return 0;
+ }
+ 
+@@ -378,6 +461,12 @@ static int y700_start_streaming(struct y700_sensor *s)
+ 		return ret;
+ 	usleep_range(10000, 10500);
+ 
++	if (s->variant->id == Y700_OV13B10) {
++		ret = y700_vcm_init(s);
++		if (ret)
++			return ret;
++	}
++
+ 	ret = y700_apply_controls(s);
+ 	if (ret)
+ 		return ret;
+@@ -548,7 +637,7 @@ static int y700_init_controls(struct y700_sensor *s)
+ 
+ 	s->link_freq_menu[0] = s->mode->link_freq;
+ 
+-	v4l2_ctrl_handler_init(hdl, 4);
++	v4l2_ctrl_handler_init(hdl, 5);
+ 	s->link_freq = v4l2_ctrl_new_int_menu(hdl, &y700_ctrl_ops,
+ 					      V4L2_CID_LINK_FREQ, 0, 0,
+ 					      s->link_freq_menu);
+@@ -573,6 +662,9 @@ static int y700_init_controls(struct y700_sensor *s)
+ 		s->analog_gain = v4l2_ctrl_new_std(hdl, &y700_ctrl_ops,
+ 						   V4L2_CID_ANALOGUE_GAIN,
+ 						   0x80, 0x7c0, 1, 0x3e0);
++		s->focus = v4l2_ctrl_new_std(hdl, &y700_ctrl_ops,
++					     V4L2_CID_FOCUS_ABSOLUTE,
++					     0, 1023, 1, 0x200);
+ 	}
+ 
+ 	ret = hdl->error;
+@@ -656,6 +748,15 @@ static int y700_get_resources(struct y700_sensor *s)
+ 	if (ret)
+ 		return dev_err_probe(s->dev, ret, "failed to get regulators\n");
+ 
++	if (s->variant->id == Y700_OV13B10) {
++		s->vaf = devm_regulator_get(s->dev, "vaf");
++		if (IS_ERR(s->vaf))
++			return dev_err_probe(s->dev, PTR_ERR(s->vaf),
++					     "failed to get VAF regulator\n");
++		dev_info(s->dev, "VAF supply ready (boot voltage %d uV)\n",
++			 regulator_get_voltage(s->vaf));
++	}
++
+ 	return 0;
+ }
+ 
 -- 
-Ralf Lici
-Mandelbit Srl
+2.43.0
+
