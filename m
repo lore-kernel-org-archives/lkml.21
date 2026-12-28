@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798496616;
-	b=uQMGvCs6/j+U91q1aeyM3xCa28uQRz26+tC7gDfujLuCkRDVh6CSYgt+oFnHN2Apikup
-	 As8fJkz0noWczVntJqufzznT8S+N8IQLyx8kVnUe1NWrPbuoRY6L4XtD7ABpBMyrd6wGU
-	 Syd8FPJ4+kOxgy4gFaNseow62SdZQh7mDqgtETHHuAUQazWBeEEAsRw20zMfYsJNiVqYU
-	 TCVJv1F4y70L3nqo//dIjJkXF2xK1vtkKpWkFaeJ3xf+NB5gPuLJD331GIHw2ZpNbgNrc
-	 hGO9h2D9D+a23EZoiMlVuNsRImT+c/l6ZkluIcG78n2YXgOOUWTI/ygf9N0UTZBVS+g==
+	t=1798496699;
+	b=sfo7Ar9bWMHQFTWg0enrDlBe9b3k2nCez0m2H3xdXRgRiv1EiYPCTJ4jd53IprLS3Jwj
+	 /EYiREnHqpGR0xmsEUJvq0mOTweT0000gjt1y15JksakUfi9IIpsWAdefD5YAah3b0odH
+	 Z8z4SvIlNzAgr8qskTLT8fqEHwxskmaOBu2kDbndBh8lAuCfaTknwWpuYWZBPjVtwGHCE
+	 PPhNGnLGo855hYQmz+yOdClBKj/Ob06f4PMO//BxX/aXiC5j5Q/FxVQ1R2aPBYvUpABFS
+	 0YdxZTIeVYXBZOEuPO3ezCge2q/n/O3HjdtJKjRywSko9/rbHlsUYeONjkea9bzfb/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798496616;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=w4OFQJ8R/3NM55lClpFWzgkaoAhkraAfq2vR8R5dV+s=;
-	b=iRfOdFhpUX+47/UqHYVWb9nF/zi0/rBXMi6TP+rvyV3mvUtEsMDj6iJasuEgYm5egZV+
-	 u1qQx4M+dvLSFu8rpFJFdUoHvaBlG2+v1zXN4Q0H8+VPT4NcFGazfrCddikC7hyhpZcwO
-	 Ih2GI/60vAhOKvhMbC8lCqhVqah5Em3p8L97eSkcfsSX14PYv4ZTEkrLGt0ghEZ91xYm3
-	 k5z3x0boSf4GuNspidA3LDxLsaoQBqGqV+jqMYjx9BMLi/GZ9IBCQNMuRN1MqCY4y92Tt
-	 YX7Cy6SkLar8VKzCjsf4oMT/oy8UxhCHf/nRREOY2tQxwo0uT0LBa1CYgphwZ88nqNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798496699;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0ARmUH1eQ6cCqVIJ74kclxsPi7CQXM2AYE3owpy86xo=;
+	b=ccLdLs3ItkIeyLtVOK+2I8A6hyJpO8ABFhyfBb0HlxJEkZannUbalRiFpBw9ZXdtSBow
+	 9UoZWWys20RtDLPhlksBd3yNSKzmV9l3mCUe4hFn9gN1aVxYnc4C1+mm7QWVv2OzeaIRM
+	 mTQBBGmy0oD1TWI9Mpj8sCt1OPG+JBpwN3SP68fJ9kLHWS3IuYzOLJkJo1IvsBD3BMPJt
+	 f4Hd3FMy0UmoRKgE8gey+4xJBhBSa5YduRVwuNufbW2VSmpPiTQ/6h4Hxbro4BNGaZFQQ
+	 Dzrm5Oj6I/v6o8lQTP3UzL8THILtjac1AQ9h5JrED+s98NsrRidVvqFz/upwBWhD4ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk+wMHfv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lRBT3Pex;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D8D9606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:23:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AF7606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:24:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47AF7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk+wMHfv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19B251F000D9
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:23:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496616;
-	bh=w4OFQJ8R/3NM55lClpFWzgkaoAhkraAfq2vR8R5dV+s=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Uk+wMHfv38GAF0tigLYBeM7WZXQlizFej8yUNCfa57LAL/+XXTjkyM4024eLMBi6x
-	 dbBeBKkss6jAG7P1LY1JtSAX1p8rE7CT4v7imBz4cWmvH09PCxFs3YfI3by2OgHphW
-	 Q/OUQM+0ecbw18hEk9mPyIa7hbVWyrWVuP9Lf8JUhFWzWmMDTmLo1E+6m0fn7iy2T/
-	 xXRTfEDQrF+ameWL3Y/mUkbfcBIidPok8+F+JuadGCML2vssgeb/5NLv/Sdqh8e38L
-	 /3nCdZFt8Wi2kHlcjhzI0rRukfO1+4TJ+6RSqev8bfljDSYf7wKl6xDsy4SFApcdTI
-	 3B+HGBlAO4thw==
-Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-95284f2cf2aso578952685a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:23:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHTGr21UhXF+U8NHKmet/FX7m0ta1oNjJBnSj6wgmXB9R5HVNtN+0HX9mv44rm1iaq96WBoWN/C7bls14Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjSWXp/joty/e1UESXrV6Wbc3PiHPnC4j7VtLmX1WVir/0iCC0
-	/JBmNDJJ6W2IyN6LVv98upyxiyCBgshjijdmKVycH6WW3meyg+uqqKC67+O5+meLbNA1CG6OG58
-	t+90q/OFL19N0EzpLeMHDUrQM6JQKytA=
-X-Received: by 2002:a05:620a:2981:b0:93e:c12c:9b6d with SMTP id
- af79cd13be357-9562cf9191cmr3900392785a.72.1798496615090; Mon, 28 Dec 2026
- 14:23:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lRBT3Pex
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f1507310a7so2059470f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:24:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798496697; x=1799101497; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0ARmUH1eQ6cCqVIJ74kclxsPi7CQXM2AYE3owpy86xo=;
+        b=lRBT3Pex631OZwwr4NBLN+d1+x4YU5KRtoLurujkfU/bs2jdFhoyVR+Pmlz9zkrp6B
+         vuPAAKccm44mRuc1P894erLQ4wGV1nYLFwn5Ch4wmQ6Ie11PV8bH0BEVna2e7Jq3eQYX
+         UPxoKBXbSlIBQwePWk/n6ZBTkCXYfG6YZi7KbaFRVR1yAwsdrXiPpDow20CvVx2AvbUE
+         0qGoLnJKLmUSl3rpRnSQMQgUwNbD35RttHw+Pc/YO7CLNdTOft1EQiGJGz/FCV2sea0K
+         LsTognJVs+xM1r3C2WOtf5AQ/338lSaTsSu7kcFNMAn/zwyfluSBhw7HD9MA/JFXd0VJ
+         tCpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798496697; x=1799101497;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0ARmUH1eQ6cCqVIJ74kclxsPi7CQXM2AYE3owpy86xo=;
+        b=vbrBTZehssiS1g9xuHR7drPsK09h/0hQ+Tav8gik/jsuiif2vnLC6vXkdo8fIoTGs0
+         I4+O8TEOfnG0VYlqYSgb2SvsogJGPFFscesyog6ZAXZDZdihI0vMvsKWwXVOgLqAQv+9
+         +icUJH1RYZ4jY2Uva87DaAe6T0evRxgkoCC+7rUjUh2oY0vzEesERjkQfUvgTKypJvuu
+         pC+RjMOWVV8+aUghUvNcFAU8B7S402OAyduxhg2BNVOm8EWhvinMNMAXQNBAoLHcNeOL
+         s9WZh6cLdDAZL+eJxFJ/66zB8B6HeTMZZAPYNHO4VpSPuOiv1KOqVW3paXvPaHiw+h60
+         lHsw==
+X-Forwarded-Encrypted: i=1; AL+hErE5kjaIJdVr+y8INtrZi9hwmOFiLosvUVIltjuj7DHmEjbJGAHG711J38SY5QLjialDZvM3ssmu7Z+BqgA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3EJlxEUVYFhSLvUjFJ1KlHd8zYQ1rvtGaCE81zXfabulDKM0t
+	M7m6fkZ5LRov1+QmyIe064hlwaby9dXscN1BHzlKwKDGbjm8b6K+vXks
+X-Gm-Gg: AZFdTZfnGzpWsuvCavQ5vRRonfgoNKB0TgbQGq+zGABoLEBHhyAxzfgKdfQ8SNsealU
+	BOeJszpwdjmMCqtF1APlXYrGBroey96URbQp52Bb3FMgwlAS+gDne140tPgspEthNygPYe2XBtu
+	1N84gKr+QY/QOuZFWGBDD90hwJxUjJgi1CWCbanVPGmWbID1nwd/YZvFLII/rczQusRe6UjwVbF
+	BW5uCF9Y2d/U5TfxDNAQf0o/Tk3AoLVWbN73VnkCSd+nJ07ODFDAlwSbVNtSQ684TBf1RygHvqp
+	FP1PsuY0bGVpxJ5O6qYzlM1Bc2qJA1qXw7KOEHuKL58ncK2a2cY7UhmUgs+yaj55jv2Z87rNBTc
+	CVsllLcwoVMGgXGw3TK0ArjvCrBTKLfWWXFnFJlAihLTuPERj6u8IZ2shD9QB1mYgr0sbqYSut4
+	K21IAybJ/DKATHlKqnDxxaorsuNxgqHBvf//Ii3/a88WIvkgwAhNa+KVrBOQv0vFB3EGOvKyBvS
+	HjrdijnfXRx1EUPyZ3FAFIo3q0sYfE7JYSSw6LJiq/TQtcIhzXFf4p43MNMhtuRu/oIpmvzUxHG
+	JsQAelPy2vSafe4Sf/j7WBrNTLF/BL04fhId9kGNazazVnFzd9EQe3+MmlqNcUgffMDqvrbc
+X-Received: by 2002:a05:6000:200c:b0:4ef:ecf4:f6d4 with SMTP id ffacd0b85a97d-4effe8b98camr41402024f8f.7.1798496696753;
+        Mon, 28 Dec 2026 14:24:56 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm62304755f8f.44.2026.12.28.14.24.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 14:24:55 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Thomas Zimmermann <tzimmermann@suse.de>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>
+Cc: David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Kamlesh Gurudasani <kamlesh.gurudasani@gmail.com>,
+	David Lechner <david@lechnology.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH v3 0/4] drm/mipi-dbi: Send the damaged areas separately
+Date: Mon, 28 Dec 2026 23:24:49 +0100
+Message-ID: <20261228222453.624081-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,98 +101,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227122107.169580-1-matthias.goergens@gmail.com> <20261227122107.169580-2-matthias.goergens@gmail.com>
-In-Reply-To: <20261227122107.169580-2-matthias.goergens@gmail.com>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 29 Dec 2026 06:23:24 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
-X-Gm-Features: Aa3M54oZkw2i-CkO-Es6DjnJn2Wt5Agwquj-z8CP9fh6V8SbMMv7_ekEsvrfmb4
-Message-ID: <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
-Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before
- giving up on reclaim
-To: Matthias Goergens <matthias.goergens@gmail.com>
-Cc: akpm@linux-foundation.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Kairui Song <kasong@tencent.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Minchan Kim <minchan@kernel.org>, 
-	Oleksandr Natalenko <oleksandr@natalenko.name>, Brian Geffon <bgeffon@google.com>, 
-	Steven Barrett <steven@liquorix.net>, Suleiman Souhlal <suleiman@google.com>, Yu Zhao <yuzhao@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 8:21=E2=80=AFPM Matthias Goergens
-<matthias.goergens@gmail.com> wrote:
->
-> folio_check_references() keeps a folio if its rmap lock is contended. All
-> anonymous memory of a process can share one anon_vma, and split_folio()
-> holds its lock for writing. So while one CPU splits a huge page, the othe=
-r
-> CPUs in reclaim may find the lock contended for every folio they look at.
-> They put them all back and declare OOM after 16 rounds without progress.
->
-> This happens with a swap file, which can't take a huge page in one piece
-> like a swap partition can. It also needs the splitting CPU to be delayed,
-> for example because it's a vCPU that got preempted by the host, or becaus=
-e
-> it's waiting for such a vCPU to flush its TLB.
->
-> KVM guests with 4 vCPUs on one host CPU, 768 MB of RAM and a 2.5 GB swap
-> file on ext4 panicked with "System is deadlocked on memory" and most swap
-> free in 42 of 60 runs with host time slices of 20 or 100 ms, and in 3 of
-> 45 with the default of about 3 ms. In most of these panics, the lock was
-> contended for the folios that the failing task had put back. With 100 ms
-> slices, 28 of 30 runs still panicked with only the next patch, which fixe=
-s
-> another cause, and 0 of 30 with this one as well.
->
-> Keep using trylock at first, to keep latency down, but wait for the lock =
-at
-> the last three priorities, where the alternative is to give up. This
-> doesn't add a new deadlock: try_to_unmap() already waits for the same loc=
-k
-> later in shrink_folio_list(), with the same folios locked.
->
-> In the test above, this also cuts CPU time by about a third (0.67 of the
-> unpatched kernel, 95% confidence interval 0.57-0.79), because reclaim no
-> longer keeps rescanning folios whose rmap lock is held by a huge page
-> split. With the 4 vCPUs on 4 host CPUs, there was no measurable differenc=
-e
-> (1.01, 0.97-1.10).
->
-> Fixes: 6d4675e60135 ("mm: don't be stuck to rmap lock on reclaim path")
-> Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
+The MIPI DBI helpers send one rectangle around all the damage clips. On
+a slow SPI bus this is expensive: two small changes at two corners send
+the whole screen. Patch 4 sends the clips separately when this is
+cheaper.
+
+Patches 1 and 2 fix old bugs:
+- patch 1: wrong colors on ili9486 with updates of 16 pixels or less,
+  which are more frequent with patch 4;
+- patch 2: a buffer overflow on displays without a D/C gpio.
+
+Patch 3 moves the CPU access out of the copy, so that several clips need
+only one.
+
+Tested on 7.4-rc7 with an ILI9486 display on an Allwinner T113-S3 board.
+Compile-tested on drm-misc-next. The ili9225 change is only
+compile-tested. I have no display without a D/C gpio: I tested the loop
+of patch 2 in a user space program, with the address sanitizer.
+
+Changes in v3:
+- New patch 2, for the buffer overflow [Sashiko]
+- Patch 3 (was 2): don't start the CPU access when there is no damage
+  [Sashiko]
+- Patch 3 (was 2): log when the CPU access fails, as before
+- Patch 4 (was 3): calculate the cost of a clip from the bus speed and the
+  pixel size. The fixed cost of v2 was too low on a fast bus. Without a
+  known bus speed, or not on SPI, send one rectangle
+
+Changes in v2:
+- New patch, for the small pixel writes [Sashiko]
+- New patch, for one CPU access per update [Sashiko]
+- Send one rectangle when the clips cost more. This also limits the work
+  for many clips [Sashiko]
+
+Angelo Compagnucci (4):
+  drm/ili9486: Don't widen small pixel writes
+  drm/mipi-dbi: Fix buffer overflow in 9-bit SPI writes
+  drm/mipi-dbi: Move the CPU access out of mipi_dbi_buf_copy()
+  drm/mipi-dbi: Send the damaged areas separately
+
+ drivers/gpu/drm/drm_mipi_dbi.c | 79 ++++++++++++++++++++++++++++------
+ drivers/gpu/drm/tiny/ili9225.c |  4 ++
+ drivers/gpu/drm/tiny/ili9486.c |  2 +-
+ 3 files changed, 72 insertions(+), 13 deletions(-)
 
 
-Hi Matthias,
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+-- 
+2.53.0
 
-Did you reproduce this with CLRU or MGLRU?
-
-MGLRU would at least promote a contended folio by one generation to
-avoid repeatedly scanning it, whereas CLRU simply puts it back on
-the inactive list, so we may encounter the same folio again shortly
-afterwards.
-
-Also, in CLRU, delayed stats updates due to
-mem_cgroup_flush_stats_ratelimited() may delay the invocation of
-shrink_active_list(). As a result, even when the inactive list is
-very short and dominated by contended folios, we may fail to
-replenish it with uncontended folios from the active list that
-could otherwise be reclaimed.
-
-With the latest MGLRU code in mainline, I think the issue you reproduced
-is very unlikely to occur, as reclaim can reach progressively younger
-generations as sc->priority decreases, unless we hit the extreme case
-where almost all folios across all generations are subject to rmap lock
-contention.
-
-Could you provide more details about the kernel version you tested,
-whether you used CLRU or MGLRU, and whether almost all reclaimable
-folios were subject to rmap lock contention?
-
-Thanks,
-Barry
