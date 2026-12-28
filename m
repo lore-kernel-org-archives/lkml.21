@@ -1,102 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.69
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798463052;
-	b=mHDnyVq5g0AYCOMbncN08owjvMhw11tN47/YUPQ1B+b5dCWaQFoZfH6JbTxmzIbAAmXW
-	 r4hZ2AQtDGYIgGR34jAW7a+eedB1WNbfBUox/G6z6idWpp/26NBLBct5lpOgxXjIRnIsh
-	 8z+IH16YsyQAzeDcSTOwYd4Wrp1JTh0JnfsbpW95FlCKziwFO1Brc/V6oyA9Y8Cgqqaa4
-	 xRnfjW+pBtPJw6fHh4lEH56gWLe7rtSJ6E/oVFTouZCCO+lG+uhBfpdmegh1pl3S0mLa5
-	 osK8jDzg/VWJUT49X1aklKGxTJIghG+/PQi3DmKttlZ6duIEnEBz0JCRtk3VJmaclxw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463052;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Mailer:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=7xYZAN8+Dgp7rPAz1wvMxghyZmCWhYN3+8D0rMiOQJg=;
-	b=M+h0i2gOi5Ws4PfNLUOrSJoi6sUAqo+Vln8dhnS3Ks4alAbUGpsfPsJv6R02hAXKf0Xk
-	 ttJY9+moPngXuOdZc6K3LjhYcoJjaYzMWVIyYd6jgqh6K0LEewjHt0VdAcarJ4dy6V6pe
-	 PoQYXVLanjy3HHD2BABhdqYHs1qAIgwbzO106pTtXjyM7CK7QmV4XQ4TzwP4JtMlsvXlj
-	 LYMApbtg1PBl0kaUL1VypGEbKPRA6T8b377EnYXqDqB2HBmIcek9hIHPDvsnpnVsVI2+I
-	 9vi85uGv5ORfM9XU3sejgK3U0Efsoq4K6gmF6o1GYiBz06MLCIepAZS1Yg5hKOxZKpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uxag1F9f;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.69
-Received: from mail-lr2-f5.google.com (mail-lr2-f5.google.com [74.125.230.69])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.154
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798463053;
+	b=4S6JLHJuOF8w7K7UYI7Qraa5n6FnkIfTE4BvNDs2fJiwfgMNTuKK2Tct7rJqLLlf5vtz
+	 xvRujOlqjsugbUekBKexTlPQKw45r5nuHFXyf89YFSt91cPLtQfejzjEC8d3/qvzgWziK
+	 aOUHalF6X0sg1wzdyjZUjslV+Jnij0j4VDc6dfFOxOA1idHryq2bDhlpoPwTaLLj200Gw
+	 9/NBJYGeogKuqMak8YYiYqiKDRjXQpM82ILiyN4gYF2hPC2VyZecjXWe38//Ympzw3vQW
+	 7rQih0gh515KdERdgaFsD9pUKBGp1r2sq57zo/ZWb0OVzTrAvP4yHdj+GTUXL7w8wvA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463053;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=4HSQ2lbnsBtw3UftEnVQbKmbzXeLW9sfFEzEUuRMgqc=;
+	b=KfnQyQt39GZoDb2idMjErUMA8p82UMxLcUKFdbDHdWXqIw1Hc8jVQlZtA4PYdRb4H0FA
+	 D/9dpFJIYU28AZF39zji2LztQAyCjbJNBBQIbdnRJveehCrIqTaGnxcdJ+v5miOtu77ay
+	 bHyYuy4Uv1R6eZfEsMaodf4OAVayM4qtqMwLAZqXgnBKw34diMXxfsKsm0WcdzaWz29DW
+	 ucdUDvNnDPcAGmU35dzPk0DXVo+Vk5L+DN4RvN7oy6wLkA0qcK6tqhVP0rKELU4PId7Bs
+	 J1bW5ZQP7y9zKzOw9K8UbAsm8tT+dk0MJ1gCxnhma3VebLcIQmue6ZBLjEtj4cDsWgQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Lz8zauE8;
+	arc=none smtp.remote-ip=91.218.175.154
+Received: from out-154.mta0.migadu.com (out-154.mta0.migadu.com [91.218.175.154])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E0D606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:04:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90E0D606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9277E606A686
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:04:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9277E606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uxag1F9f
-Received: by mail-lr2-f5.google.com with SMTP id 38308e7fff4ca-3c81b62f0e4so9984631fa.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:04:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798463050; cv=none;
-        d=google.com; s=arc-20260327;
-        b=la/KhEjk888qweEQlaUYny+a+s2OGvceWP56gE0xcHlMaISfR6/NS3zOE+cGgigh7b
-         n5tI+mLsFjZaBkR6yzLR5KmyHIbV7UX1MKacSj7yWHikL4Beqpn3vbOiNrp9e8IZp33R
-         A/exnHH0XDdWgAG+fZWHK9wo7vtCdfjw9rhvUksV2sfupuxPfAw5aZ2dH5m7DVx+DYoR
-         xcrdO4QBPd/97g46RZ4ZtkKnQI0pfjLwveFoEdvSEtDauBYKBhk5yDQ1X2pwKl12ZeKS
-         8XSEY+lMlFF5pXwQGtRFzESt++x5+NOuNeLTm9BC7RWN14txGSx4uTsINErjsioyIOq0
-         SNDw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=7xYZAN8+Dgp7rPAz1wvMxghyZmCWhYN3+8D0rMiOQJg=;
-        fh=7eYgGi/N+jsvBZXMXKeyOBS5nY2kR4MF2cSTjg5YhCM=;
-        b=Y7I0l98lmYfn2DYl5lRqzSveLazTHbx2E1F5uMAp/5C4tuu5Pgh3svbiBxHKbeBweQ
-         6RcKv4k3cbTUtADCE1jM36X5dVqxoWg7lDXZ82P/QQabsSDszXvo3FQh+JITpPgE/y0I
-         E42Sb9LwXvQH2nnfOYbbkOUckdHiAUVL+XmjxCyZQvxqtBdoQbtGKZJVl0OWsBACDYOo
-         F5y6XvWmwhJ6vVrOPP2yk2snUgdG03GFNOnH8rtqdeTEXLVJVcqutmPGely9bt3kbSVP
-         lugAL/Wu9Ik0LPIAXA5kKGO1eeWP2Q+Ey97PKegjxKOY3T2/miBlXzCxSlUp5pohKfB3
-         LkTA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798463050; x=1799067850; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7xYZAN8+Dgp7rPAz1wvMxghyZmCWhYN3+8D0rMiOQJg=;
-        b=Uxag1F9fSoNyY25ucq3lQH2AN8h7ToPXfTWRzRN116mHZHA4LdJBTPtKVll6ZyETHb
-         jB3d5oBaxU6CfBepmewQ95abteccHDjQsxPXNQhEeAakby7E4MK3tcJ74E5014tEf9QI
-         c6nk8iOamZfVUB15zSaGbnwL1/hXa4jXSRJZsS3hT4hKbGLSExIoctz7yb1ZjcUIlH8K
-         yNx87fLyrbYMhet/UJMgJGdgMEKYpefQyN262J5hvW6inRF05kZWunccywax3DFofYQQ
-         Ev2/lDv0Lnd6iWV9VhOskwK873a7srCstoxE2rQFhfBDP2V1B5HdA19HJ/LrHVciuZwj
-         zBaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798463050; x=1799067850;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7xYZAN8+Dgp7rPAz1wvMxghyZmCWhYN3+8D0rMiOQJg=;
-        b=X+H7E/s1/5+gn7Up8pXUbfv9PN2XXUjIg255GO5cPkWab/u9+SdgZiQNfEidDPRaYU
-         lmeuUEtbXTlvGlBX+WDA52oZMnZCjS/M3HYfBt7i1ZkOD3ajL9pMVat8SH4VBpmj105w
-         OSMfSGeq1iMhO16FwOTj+oiv9/d7LHDEiQclaxPF04XiEeGCTDi4FvzK8YsLYqIxNo8o
-         ZKhYOJo0/jvU89vePFRnSIHb2pg7qQQBMezdll5qGC2aZZy0tn8Y1fHpPhl4asV1/uf4
-         mRedwmDVZq7beWr+R9uz4zLaa7egGF570dmVS462EH3XsLJ5bnYmFUyVpEBK7bLwUHld
-         O4mg==
-X-Forwarded-Encrypted: i=1; AL+hErF4XAYEnKtUSt1CgZJELbtuaOPjhRWY1FEiuOMowcsmj22a0I5Pq5+O44zoJEJvIwhOeJXsZlp03vikZrw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkmbXqdsnmBZezXBumW+f8oA/btF9UJ5cPObjgDr5DpZHBoYPp
-	N/1M8RWXku9yGw/3PqT5mrvaFqaMxBYfluX95WT0Lv4oOMFTSep3bshwyYQ7y3aWFfpLzIizWQ9
-	R3IoodH03zYF+mgAbg5r3HhUP7n+GahA=
-X-Gm-Gg: AZFdTZcYvgzqS3QVum22pW6XkBhuEoPxRzkMpNTpRE8Jyx6ndlkCI/HrrrMzrvudeS1
-	lPvlxY70MFR3w62noxHa+KjhezO9ufW2El8oQyfFcl9PzKEO3o4rZ9m9SfLh252AS9gl/i545hb
-	UFrTX2fqiYD6ERWEBSKfDwhypcvJc3EHH71IkjxcjbvTim22qHHTpwwvzpyJ5TVBaCOtMb4z2Kw
-	8n70g8Z+hA/yCSzYN3bm4TTkVKIAQYrHrQCLHF79KBUCuCYsJjI9HaTIgCUNi1dnD3cyUdHL8qC
-	ra08A2dwhIKaVGLSkDqzSBv9vgO9/q9oHUNVLcgT0mlTMAvvlkbN0NvHiXdYgKsDsoexL8ORjlZ
-	wKqQBqjM6MDPQLbYBD3zsEdgaG9ZL3jcrDlQrC1/BP1vKHzA7BaEmjTGMw2W5Msky/qIxGYP2hI
-	4MQy6p+7+upJNep+igTKUIo/6ZfYrvwsCZ9cQ=
-X-Received: by 2002:a05:6512:10d1:b0:5c1:7da5:7171 with SMTP id
- 2adb3069b0e04-5c5a40135b5mr5113080e87.56.1798463049373; Mon, 28 Dec 2026
- 05:04:09 -0800 (PST)
-Received: from 406964657835 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 28 Dec 2026 05:04:07 -0800
-From: Bingxian Yan <yanbingxian86@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Lz8zauE8
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=FOemhzTqrPjsunq/gbgz238RDcM34bBA3r/aNLe8YCE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798463050; v=1; x=1799067850;
+ b=Lz8zauE845Af8TiCAchIZ5sbKowtcI1Vg/s5vgnrkguM/5N+yrtPcTPfkO3jk9Cl7KMDNyQy
+ SqjO4A2VyyVlbnR65YX6/aCCNaWZhhQ4wgz8nw6F349kOdXQUUG7QkAJa8IdlSBFeoDvYEWazNu
+ RmLHYuVE7cYKWyIzfYUApNOk=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 6ce574e725fb46f3;
+	Mon, 28 Dec 2026 13:04:10 +0000
+X-Mizu-Trace-ID: 6ce574e725fb46f3
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 28 Dec 2026 21:04:03 +0800
+From: Weijie Yuan <weijie.yuan@linux.dev>
+To: Alex Shi <alexs@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Dongliang Mu <dzm91@hust.edu.cn>,
+	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 23/38] docs/zh_TW: process: sync stable-api-nonsense.rst with
+ the English original
+Message-ID: <d452db9d608ea5dcdbae3faa320f0139bb6daea8.1798459083.git.wy@wyuan.org>
+References: <cover.1798459083.git.wy@wyuan.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,58 +66,316 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 05:04:07 -0800
-X-Gm-Features: Aa3M54pcHb4-V6rttI9ApcBQbZUFJ8ORbWlL06S4FCbjvDab3nIyPIablqXFe34
-Message-ID: <CAKoTxXOsAVPh6jnQ47y80PZJzS4-PxOos+NWfPuzf-OFsfSHPw@mail.gmail.com>
-Subject: [PATCH] drm/mxsfb: use clipped framebuffer address
-To: Marek Vasut <marex@denx.de>, Stefan Agner <stefan@agner.ch>
-Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, imx@lists.linux.dev, 
-	dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <cover.1798459083.git.wy@wyuan.org>
 
-Use drm_fb_dma_get_gem_clipped_addr() for the primary and overlay planes,
-so scanout starts at the clipped source rectangle when the requested
-plane extends beyond the CRTC.
+From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-Signed-off-by: Bingxian Yan <yanbingxian86@gmail.com>
+The translation carries no "update to commit" marker, and a comparison
+against the current English text shows it still follows the original
+2016 version:
+
+- drop the "<insert link to leech comment from Andrew and Linus here>"
+  placeholder removed by commit 1d2375f048b7 ("doc:process: remove note
+  from 'stable api nonsense'")
+- say "drivers released under a GPL-compatible license" instead of
+  "GPL released drivers", following commit 8f7e6d134bda ("doc: process:
+  GPL -> GPL-compatible")
+- add the subtitle, restore the note block and the emphasis of the
+  introduction, and split the merged paragraphs of "Stable Kernel Source
+  Interfaces" and "What to do" as in the original
+- use a transition instead of the "感謝" section title that the original
+  does not have
+
+Also retranslate the whole text from the English: the old text
+paraphrased several sentences loosely (the "much more volatile" topic
+rendered as an endless one, structure padding, a single build multiplied
+by the number of distributions and releases, Greg's "you will go insane
+over time") and used mainland terminology throughout (內核→核心,
+代碼→程式碼, 操作系統→作業系統, 內存→記憶體, 數據→資料, 體系結構→架構,
+二進制→二進位, 分配→配置, 死鎖→死結, ...).
+
+update to commit 8f7e6d134bda ("doc: process: GPL -> GPL-compatible")
+
+Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
+[Weijie Yuan: restore Greg Kroah-Hartman's byline]
+Signed-off-by: Weijie Yuan <wy@wyuan.org>
 ---
- drivers/gpu/drm/mxsfb/mxsfb_kms.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../zh_TW/process/stable-api-nonsense.rst     | 229 +++++++++---------
+ 1 file changed, 121 insertions(+), 108 deletions(-)
 
-diff --git a/drivers/gpu/drm/mxsfb/mxsfb_kms.c
-b/drivers/gpu/drm/mxsfb/mxsfb_kms.c
-index bbc2a2df9f16..166d873419ec 100644
---- a/drivers/gpu/drm/mxsfb/mxsfb_kms.c
-+++ b/drivers/gpu/drm/mxsfb/mxsfb_kms.c
-@@ -401,7 +401,7 @@ static void mxsfb_crtc_atomic_enable(struct drm_crtc *crtc,
- 	mxsfb_crtc_mode_set_nofb(mxsfb, bridge_state, bus_format);
-
- 	/* Write cur_buf as well to avoid an initial corrupt frame */
--	dma_addr = drm_fb_dma_get_gem_addr(new_pstate->fb, new_pstate, 0);
-+	dma_addr = drm_fb_dma_get_gem_clipped_addr(new_pstate->fb, new_pstate, 0);
- 	if (dma_addr) {
- 		writel(dma_addr, mxsfb->base + mxsfb->devdata->cur_buf);
- 		writel(dma_addr, mxsfb->base + mxsfb->devdata->next_buf);
-@@ -556,7 +556,7 @@ static void
-mxsfb_plane_primary_atomic_update(struct drm_plane *plane,
- 									    plane);
- 	dma_addr_t dma_addr;
-
--	dma_addr = drm_fb_dma_get_gem_addr(new_pstate->fb, new_pstate, 0);
-+	dma_addr = drm_fb_dma_get_gem_clipped_addr(new_pstate->fb, new_pstate, 0);
- 	if (dma_addr)
- 		writel(dma_addr, mxsfb->base + mxsfb->devdata->next_buf);
- }
-@@ -572,7 +572,7 @@ static void
-mxsfb_plane_overlay_atomic_update(struct drm_plane *plane,
- 	dma_addr_t dma_addr;
- 	u32 ctrl;
-
--	dma_addr = drm_fb_dma_get_gem_addr(new_pstate->fb, new_pstate, 0);
-+	dma_addr = drm_fb_dma_get_gem_clipped_addr(new_pstate->fb, new_pstate, 0);
- 	if (!dma_addr) {
- 		writel(0, mxsfb->base + LCDC_AS_CTRL);
- 		return;
+diff --git a/Documentation/translations/zh_TW/process/stable-api-nonsense.rst b/Documentation/translations/zh_TW/process/stable-api-nonsense.rst
+index 94748429c182..49cb895200f8 100644
+--- a/Documentation/translations/zh_TW/process/stable-api-nonsense.rst
++++ b/Documentation/translations/zh_TW/process/stable-api-nonsense.rst
+@@ -7,143 +7,156 @@
+ :Original: :ref:`Documentation/process/stable-api-nonsense.rst
+            <stable_api_nonsense>`
+ 
+-Linux 內核驅動介面
+-==================
++Linux 核心驅動程式介面
++========================
+ 
+-寫作本文檔的目的，是爲了解釋爲什麼Linux既沒有二進制內核介面，也沒有穩定
+-的內核介面。這裏所說的內核介面，是指內核裏的介面，而不是內核和用戶空間
+-的介面。內核到用戶空間的介面，是提供給應用程序使用的系統調用，系統調用
+-在歷史上幾乎沒有過變化，將來也不會有變化。我有一些老應用程序是在0.9版本
+-或者更早版本的內核上編譯的，在使用2.6版本內核的Linux發佈上依然用得很好
+-。用戶和應用程序作者可以將這個介面看成是穩定的。
++（你所有的問題在這裡都有解答，而且還不只這些）
++
++Greg Kroah-Hartman <greg@kroah.com>
++
++本文試圖解釋為什麼 Linux **既沒有二進位核心介面，也沒有穩定的核心介面**。
++
++.. note::
++
++  請注意，本文描述的是 **核心內部** 的介面，而不是核心與使用者空間之間
++  的介面。
++
++  核心與使用者空間之間的介面，是應用程式所使用的介面，也就是系統呼叫
++  （syscall）介面。這個介面長久以來都 **非常** 穩定，也不會被破壞。我有
++  一些在 0.9 之前某個版本的核心上建置的舊程式，到現在依然可以在最新的
++  2.6 核心版本上正常執行。使用者和應用程式開發者可以放心地把這個介面當成
++  穩定的介面。
+ 
+ 
+-執行綱要
+---------
+-
+-你也許以爲自己想要穩定的內核介面，但是你不清楚你要的實際上不是它。你需
+-要的其實是穩定的驅動程序，而你只有將驅動程序放到公版內核的源代碼樹裏，
+-纔有可能達到這個目的。而且這樣做還有很多其它好處，正是因爲這些好處使得
+-Linux能成爲強壯，穩定，成熟的操作系統，這也是你最開始選擇Linux的原因。
++摘要
++----
++你以為自己想要穩定的核心介面，但其實你並不想要，只是你自己還不知道而已。
++你真正想要的是一個能穩定執行的驅動程式，而只有當你的驅動程式在核心主線
++樹裡，你才能得到這一點。驅動程式放進核心主線樹，你還會得到很多其他好處，
++正是這些好處讓 Linux 成為如此強壯、穩定、成熟的作業系統，而這也是你當初
++選擇使用它的原因。
+ 
+ 
+-入門
+------
++前言
++----
+ 
+-只有那些寫驅動程序的“怪人”纔會擔心內核介面的改變，對廣大用戶來說，既
+-看不到內核介面，也不需要去關心它。
++只有少數想要撰寫核心驅動程式的人，才需要擔心核心內部介面的改變。世界上
++大多數的人既看不到這個介面，也完全不在乎它。
+ 
+-首先，我不打算討論關於任何非GPL許可的內核驅動的法律問題，這些非GPL許可
+-的驅動程序包括不公開源代碼，隱藏源代碼，二進制或者是用源代碼包裝，或者
+-是其它任何形式的不能以GPL許可公開源代碼的驅動程序。如果有法律問題，請諮
+-詢律師，我只是一個程序員，所以我只打算探討技術問題（不是小看法律問題，
+-法律問題很實際，並且需要一直關注）。
++首先，我 **不會** 討論任何關於封閉原始碼、隱藏原始碼、二進位 blob、原始碼
++包裝器（source wrapper），或其他任何用來描述未以 GPL 釋出原始碼的核心
++驅動程式的用語所牽涉的法律問題。如果你有任何法律問題，請諮詢律師。我是
++程式設計師，所以在這裡只會描述技術問題（這並不是要輕忽法律問題，法律問題
++是真實存在的，你也必須時時留意）。
+ 
+-既然只談技術問題，我們就有了下面兩個主題：二進制內核介面和穩定的內核源
+-代碼介面。這兩個問題是互相關聯的，讓我們先解決掉二進制介面的問題。
++所以，這裡有兩個主要的主題：二進位核心介面，以及穩定的核心原始碼介面。
++這兩者互相依賴，不過我們先討論二進位的部分，把它解決掉。
+ 
+ 
+-二進制內核介面
++二進位核心介面
+ --------------
+-假如我們有一個穩定的內核源代碼介面，那麼自然而然的，我們就擁有了穩定的
+-二進制介面，是這樣的嗎？錯。讓我們看看關於Linux內核的幾點事實：
++假設核心有穩定的原始碼介面，那麼自然也會有穩定的二進位介面，對吧？錯。
++請考慮以下關於 Linux 核心的事實：
+ 
+-    - 取決於所用的C編譯器的版本，不同的內核數據結構裏的結構體的對齊方
+-      式會有差別，代碼中不同函數的表現形式也不一樣（函數是不是被inline
+-      編譯取決於編譯器行爲）。不同的函數的表現形式並不重要，但是數據
+-      結構內部的對齊方式很關鍵。
++  - 取決於你使用的 C 編譯器版本，不同的核心資料結構會有不同的結構對齊
++    方式，而且可能以不同的方式包含不同的函式（函式是否被 inline）。個別
++    函式的組織方式並沒有那麼重要，但資料結構填充（padding）的差異就非常
++    重要。
+ 
+-    - 取決於內核的配置選項，不同的選項會讓內核的很多東西發生改變：
++  - 取決於你選擇的核心建置選項，核心可能會有各式各樣不同的假設：
+ 
+-      - 同一個結構體可能包含不同的成員變量
+-      - 有的函數可能根本不會被實現（比如編譯的時候沒有選擇SMP支持
+-        一些鎖函數就會被定義成空函數）。
+-      - 內核使用的內存會以不同的方式對齊，這取決於不同的內核配置選
+-        項。
++      - 不同的結構可能包含不同的欄位
++      - 有些函式可能根本不會被實作（例如在非 SMP 的建置中，有些鎖會被
++        編譯成什麼都沒有）。
++      - 核心內的記憶體可能會以不同的方式對齊，這取決於建置選項。
+ 
+-    - Linux可以在很多的不同體系結構的處理器上運行。在某個體系結構上編
+-      譯好的二進制驅動程序，不可能在另外一個體繫結構上正確的運行。
++  - Linux 可以在許多不同的處理器架構上執行。某個架構的二進位驅動程式，
++    不可能在另一個架構上正確執行。
+ 
+-對於一個特定的內核，滿足這些條件並不難，使用同一個C編譯器和同樣的內核配
+-置選項來編譯驅動程序模塊就可以了。這對於給一個特定Linux發佈的特定版本提
+-供驅動程序，是完全可以滿足需求的。但是如果你要給不同發佈的不同版本都發
+-佈一個驅動程序，就需要在每個發佈上用不同的內核設置參數都編譯一次內核，
+-這簡直跟噩夢一樣。而且還要注意到，每個Linux發佈還提供不同的Linux內核，
+-這些內核都針對不同的硬件類型進行了優化（有很多種不同的處理器，還有不同
+-的內核設置選項）。所以每發佈一次驅動程序，都需要提供很多不同版本的內核
+-模塊。
++其中有許多問題，只要針對確切的核心設定，使用與建置核心時完全相同的 C
++編譯器來編譯你的模組，就可以解決。如果你只想為某個特定 Linux 發行版的
++某個特定版本提供模組，這樣就足夠了。但是把這一次建置，乘上不同 Linux
++發行版的數量，再乘上每個發行版所支援的不同版本數量，很快你就會陷入不同
++版本、不同建置選項的惡夢。還要注意，每個 Linux 發行版的版本都包含多個
++不同的核心，各自針對不同的硬體類型調校（不同的處理器類型和不同的選項），
++所以就算只針對單一版本，你也需要建立多個版本的模組。
+ 
+-相信我，如果你真的要採取這種發佈方式，一定會慢慢瘋掉，我很久以前就有過
+-深刻的教訓...
++相信我，如果你試圖支援這種發布方式，久了一定會發瘋，我很久以前就吃過這
++個苦頭了……
+ 
+ 
+-穩定的內核源代碼介面
++穩定的核心原始碼介面
+ --------------------
+ 
+-如果有人不將他的內核驅動程序，放入公版內核的源代碼樹，而又想讓驅動程序
+-一直保持在最新的內核中可用，那麼這個話題將會變得沒完沒了。
+-內核開發是持續而且快節奏的，從來都不會慢下來。內核開發人員在當前介面中
+-找到bug，或者找到更好的實現方式。一旦發現這些，他們就很快會去修改當前的
+-介面。修改介面意味着，函數名可能會改變，結構體可能被擴充或者刪減，函數
+-的參數也可能發生改變。一旦介面被修改，內核中使用這些介面的地方需要同時
+-修正，這樣才能保證所有的東西繼續工作。
++如果你去問那些試圖讓不在核心主線樹裡的 Linux 核心驅動程式長期保持更新
++的人，這是個「火藥味」重得多的話題。
+ 
+-舉一個例子，內核的USB驅動程序介面在USB子系統的整個生命週期中，至少經歷
+-了三次重寫。這些重寫解決以下問題：
++Linux 核心的開發是持續且快速的，從來不會停下來放慢腳步。因此，核心開發者
++會在現有的介面中發現 bug，或是想出更好的做法。一旦如此，他們就會修改現有
++的介面，讓它運作得更好。這時函式名稱可能會改變，結構可能會變大或縮小，
++函式的參數也可能被重新設計。一旦發生這種情況，核心中所有使用這個介面的
++地方都會同時被修正，確保一切都能繼續正常運作。
+ 
+-    - 把數據流從同步模式改成非同步模式，這個改動減少了一些驅動程序的
+-      複雜度，提高了所有USB驅動程序的吞吐率，這樣幾乎所有的USB設備都
+-      能以最大速率工作了。
+-    - 修改了USB核心代碼中爲USB驅動分配數據包內存的方式，所有的驅動都
+-      需要提供更多的參數給USB核心，以修正了很多已經被記錄在案的死鎖。
++舉個具體的例子，核心內部的 USB 介面在這個子系統的生命週期中，至少經歷過
++三次不同的重寫。這些重寫是為了解決許多不同的問題：
+ 
+-這和一些封閉源代碼的操作系統形成鮮明的對比，在那些操作系統上，不得不額
+-外的維護舊的USB介面。這導致了一個可能性，新的開發者依然會不小心使用舊的
+-介面，以不恰當的方式編寫代碼，進而影響到操作系統的穩定性。
+-在上面的例子中，所有的開發者都同意這些重要的改動，在這樣的情況下修改代
+-價很低。如果Linux保持一個穩定的內核源代碼介面，那麼就得創建一個新的介面
+-；舊的，有問題的介面必須一直維護，給Linux USB開發者帶來額外的工作。既然
+-所有的Linux USB驅動的作者都是利用自己的時間工作，那麼要求他們去做毫無意
+-義的免費額外工作，是不可能的。
+-安全問題對Linux來說十分重要。一個安全問題被發現，就會在短時間內得到修
+-正。在很多情況下，這將導致Linux內核中的一些介面被重寫，以從根本上避免安
+-全問題。一旦介面被重寫，所有使用這些介面的驅動程序，必須同時得到修正，
+-以確定安全問題已經得到修復並且不可能在未來還有同樣的安全問題。如果內核
+-內部介面不允許改變，那麼就不可能修復這樣的安全問題，也不可能確認這樣的
+-安全問題以後不會發生。
+-開發者一直在清理內核介面。如果一個介面沒有人在使用了，它就會被刪除。這
+-樣可以確保內核儘可能的小，而且所有潛在的介面都會得到儘可能完整的測試
+-（沒有人使用的介面是不可能得到良好的測試的）。
++  - 把資料串流從同步模型改成非同步模型。這降低了許多驅動程式的複雜度，
++    並提高了所有 USB 驅動程式的傳輸量，讓我們現在幾乎可以讓所有 USB 裝置
++    以它們可能的最高速度運作。
++  - 改變了 USB 驅動程式從 USB 核心配置資料封包的方式，所有驅動程式現在都
++    需要提供更多資訊給 USB 核心，以修正許多已記錄在案的死結。
++
++這和許多封閉原始碼的作業系統形成鮮明對比，它們必須長期維護舊的 USB 介面。
++這讓新的開發者有可能不小心使用舊介面，以不恰當的方式做事，導致作業系統的
++穩定性受損。
++
++在這兩個例子中，所有開發者都同意這些是必要的重要改動，而這些改動也都以
++相對很小的代價完成了。如果 Linux 必須確保保留穩定的原始碼介面，那就得
++建立一個新介面，而舊的、有問題的介面也必須長期維護，給 USB 開發者帶來
++額外的工作。既然所有 Linux USB 開發者都是用自己的時間在工作，要求程式設計
++師無償地做毫無收穫的額外工作，是不可能的。
++
++安全性問題對 Linux 來說也非常重要。一旦發現安全性問題，它會在很短的時間
++內被修正。有好幾次，這導致核心內部介面被重寫，以防止安全性問題發生。
++一旦發生這種情況，所有使用這些介面的驅動程式也會同時被修正，確保安全性
++問題已經被修正，而且未來不會意外地再次出現。如果核心內部介面不允許改變，
++就不可能修正這類安全性問題，也無法確保它不會再次發生。
++
++核心介面會隨著時間被清理。如果某個現有介面沒有人在使用，它就會被刪除。
++這確保了核心盡可能地小，並且所有可能的介面都盡可能地得到測試（沒有人使用
++的介面幾乎不可能測試其正確性）。
+ 
+ 
+-要做什麼
++該怎麼做
+ --------
+ 
+-如果你寫了一個Linux內核驅動，但是它還不在Linux源代碼樹裏，作爲一個開發
+-者，你應該怎麼做？爲每個發佈的每個版本提供一個二進制驅動，那簡直是一個
+-噩夢，要跟上永遠處於變化之中的內核介面，也是一件辛苦活。
+-很簡單，讓你的驅動進入內核源代碼樹（要記得我們在談論的是以GPL許可發行
+-的驅動，如果你的代碼不符合GPL，那麼祝你好運，你只能自己解決這個問題了，
+-你這個吸血鬼<把Andrew和Linus對吸血鬼的定義鏈接到這裏>）。當你的代碼加入
+-公版內核源代碼樹之後，如果一個內核介面改變，你的驅動會直接被修改介面的
+-那個人修改。保證你的驅動永遠都可以編譯通過，並且一直工作，你幾乎不需要
+-做什麼事情。
++那麼，如果你有一個不在核心主線樹裡的 Linux 核心驅動程式，身為開發者的你
++該怎麼做？為每個發行版的每個不同核心版本釋出二進位驅動程式是一場惡夢，
++而要跟上不斷變動的核心介面也是件苦差事。
+ 
+-把驅動放到內核源代碼樹裏會有很多的好處：
++很簡單，讓你的核心驅動程式進入核心主線樹（記住，我們這裡談的是以與 GPL
++相容的授權釋出的驅動程式；如果你的程式碼不屬於這一類，那就祝你好運，你
++只能靠自己了，你這個吸血鬼）。如果你的驅動程式在核心樹裡，當核心介面改變
++時，它會由當初做出這項核心修改的人負責修正。這確保了你的驅動程式隨時都能
++建置，並且長期正常運作，而你幾乎不需要付出什麼心力。
+ 
+-    - 驅動的質量會提升，而維護成本（對原始作者來說）會下降。
+-    - 其他人會給驅動添加新特性。
+-    - 其他人會找到驅動中的bug並修復。
+-    - 其他人會在驅動中找到性能優化的機會。
+-    - 當外部的介面的改變需要修改驅動程序的時候，其他人會修改驅動程序
+-    - 不需要聯繫任何發行商，這個驅動會自動的隨着所有的Linux發佈一起發
+-      布。
++把驅動程式放進核心主線樹裡，會帶來以下非常好的附帶效果：
+ 
+-和別的操作系統相比，Linux爲更多不同的設備提供現成的驅動，而且能在更多不
+-同體繫結構的處理器上支持這些設備。這個經過考驗的開發模式，必然是錯不了
+-的 :)
++  - 驅動程式的品質會提升，而（原始開發者的）維護成本會下降。
++  - 其他開發者會為你的驅動程式加入新功能。
++  - 其他人會找出並修正你的驅動程式中的 bug。
++  - 其他人會在你的驅動程式中找到調校效能的機會。
++  - 當外部介面的改變需要修改驅動程式時，其他人會幫你更新驅動程式。
++  - 驅動程式會自動隨著所有 Linux 發行版一起發布，不需要去請求發行版
++    加入它。
+ 
+-感謝
+-----
+-感謝 Randy Dunlap, Andrew Morton, David Brownell, Hanna Linder,
+-Robert Love, and Nishanth Aravamudan 對於本文檔早期版本的評審和建議。
++Linux「開箱即用」所支援的裝置比其他任何作業系統都多，而且能在比其他任何
++作業系統更多的處理器架構上支援這些裝置，這種經過驗證的開發模式一定有它
++做對的地方 :)
++
++
++
++------
++
++感謝 Randy Dunlap、Andrew Morton、David Brownell、Hanna Linder、
++Robert Love 和 Nishanth Aravamudan 對本文早期草稿的審閱與意見。
 -- 
-2.98.0
+2.98.0.224.gaa1675211e
+
