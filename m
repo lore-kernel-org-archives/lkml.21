@@ -1,81 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798446992;
-	b=lNk+hQj/OLGhCoMhYRld4ocKBFnFhuBKQJbZcQF4rsV493SieBvXEI1p5Wj6Xi9cBq8h
-	 5SR4GJML/nNFVOGeC7VJyEbS54PFluMKz7ptwXD/BYSxQ/y2ODVattmiET3OjLPZoHgeH
-	 4HFaKPyYDmzFA85etPiDJDl9ThcD/zw7tWS8L/QtoDaA6A3+Wwnmb+rfwG54iCsBMLEkX
-	 dC4EzFE66Z6w/1uYYXud5KdxtnB0XXoAe3LLyc0Sps95OM1xrQiODYJ99jUGkT30uIFY6
-	 LeOy4YyTcCmE8JV/W+ZhyNX2xNXnq34ajeP3BoABDjjV59v3CEEGKeRt8F2x/4tK9FQ==
+	b=EB6IVFeNxIugxNvFrkRk3ZtMkfps/M1tV3fmB1HU5p5rn6qUdiNOV0j2gxRXuMmKNSR0
+	 rxpx0yI5Dr2yl3f9Fzyjleap9B9wxBkoYoFZB6qLxwfePIgM2C/nzMKV+Sx101/BOGMLT
+	 PelJuNUexSqPRvU28prnw+El3evzKXgS5jiC0tLNbVndfFbP9lSUNNZXT+VeHdW3fGeHX
+	 CSDnsLwyHeXgLxTOUWjYwljFn0klWGRe72KhqQVTT6/s49fDNJsYJ0U71iAj/jrYHhOHM
+	 wMUZBPYYdnFTe2RXwrJ+5/6DzLqmluSeUeUQLcS8OVpPOTgk3Fbx1Ja2+BGw97ku7XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798446992;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=pqYDJFK6C/vYThMEWMSk3ZusTP4wnDfY3ZbcymQMV/k=;
-	b=ZkN1BwhZh+IjaT30Zxti+2st2AI6QkUKrg+9JqsDUNaPCQFRvXGxBz/cHljJvGSPO5hC
-	 WIVyiO5XaVa/KZz0PRSqjOMvTs/EkOMjHIGiYdOOk9Xmu5u3xTEX25c3H7hXd8GIBt/I3
-	 LpYV2DJ182vzJw6hci9FmokNFiNBcbPHKA8E3Os5j7hmBKqCgEtiVN+lfV+Q2npZLumDs
-	 wWcm98+mP1GV59K/VX/calyX/IQWwk3kAY/SuwxKXD4kA/N70Jwtl/ueqTJy+81pFNlXl
-	 tCP25rZw1gvcJg97i054dw8FM1AJKY+urvcMnRYk+OWR+ZdQvwzQpdmb76lWLaWHv/A==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CgfjJEwIVVh/BAf2qNW3W4b74xE4409P0B2z9oVSQ+k=;
+	b=kndTn1ooXcoh80O/v3Hr2nVQ1n0nWC6X3Q4ImiIFM/lODrNaSkOQIPAHnGXJlXkdCA/i
+	 Wqytwj/OpTrDZnJXJZbAhaufuSNbI06fT5uofRNxBLTlcqjvHLTi5LwHgsnnqBF/Yf+1I
+	 3q3Zu40ZgjBBQ9DX+3FDZzZI/UUa9FaUxB32GA0TjmpLD3W16huMKSgPjC4v24fMG1mZ+
+	 IlOYUMjuMFzhV4wDPn5LaAjX92udVpj/juzsp6yq182cjr3bSpJvppp4/EAmnxrDcIDhs
+	 VgQLA9JYN0SoXxFgADi4QlEwpJlFtWDQR8Uiq4D95crtNaowVUGEWDI6sl8KPyMpn8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QWdPsrs5;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=LlLNwUJu;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C59606A683;
-	Mon, 28 Dec 2026 08:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C59606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 479AE606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 479AE606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QWdPsrs5
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS80FUB351607;
-	Mon, 28 Dec 2026 08:35:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=pqYDJF
-	K6C/vYThMEWMSk3ZusTP4wnDfY3ZbcymQMV/k=; b=QWdPsrs5H/WdnAhCT72v9C
-	9Leh/g3d2eMJ+CcP2nwv6X9dSySw1ANpyGLnvS0u3Bg1aPTJJ3B2r+r89/Q0ICz+
-	GLaF5rvJ648hVnSHcRjQw0I/qfh2/vmmJsGV0DSpjfFo7QMBdLecD6iNrNODCmAt
-	XmJXIT1Df41E9Wp91GiAWqOR0qydMZ0z2uusfg6sSl3g30eursytQGRk27nL0aPc
-	SKHqihMTbq/JOb30QZ+BZjZKazqw1/XScECAoA+b3LNTMFcIkiRlbSCtETU2tEkA
-	4lM25nMdv6dFKsQEmPeGFVxCYi9t1ReGeV1qssQTa6v+bES2qcWHWXz+mBwtP9Xw
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt57unvfq-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 08:35:53 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7oFPi400939;
-	Mon, 28 Dec 2026 08:35:52 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtr9w3xnk-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 08:35:52 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BS8ZoWt26804772
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 28 Dec 2026 08:35:51 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id AD71D5805B;
-	Mon, 28 Dec 2026 08:35:50 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B2A6058059;
-	Mon, 28 Dec 2026 08:35:43 +0000 (GMT)
-Received: from [9.68.17.252] (unknown [9.68.17.252])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 28 Dec 2026 08:35:43 +0000 (GMT)
-Message-ID: <42409ac4-dbf5-4305-9876-274c1533b1f9@linux.ibm.com>
-Date: Mon, 28 Dec 2026 09:35:42 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=LlLNwUJu
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b9c0600071so3235792a91.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:36:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1798446990; x=1799051790; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CgfjJEwIVVh/BAf2qNW3W4b74xE4409P0B2z9oVSQ+k=;
+        b=LlLNwUJuGqg+Y3rQjIKV266T5vkohrd5UoLuS1HGAj15Oq5jZXhFpFilWo7SMF6AXC
+         2f/Zg8+iHjl54calQobuNaIwoIw1IpXg1tkBPKmQBysZL3Dx1wg69FYKWxFtZh4lavxx
+         EuT1C+fpMkLDXrxPrGeXtZpM7Cok4XAef/I00=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798446990; x=1799051790;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CgfjJEwIVVh/BAf2qNW3W4b74xE4409P0B2z9oVSQ+k=;
+        b=gGtHfyb4UXlALd2s8yuzsWj8ladTo3M5IWM/pR2zKyoEQxVVMYNgaVnyHm3JWlvWY8
+         WrOHB2ngnw6tuUm7nPWa8W7oh+QGnMkX13BCrkCyjkmRbbKEneIX10i2HTkyzJ8ZX8XG
+         Xjlj+VT6/Fw+94ryQ1P1vD8ceEOsX1GMf+ECUZD7lzTVq0zIupmVrIGYRYvCxMgTu3OP
+         Wp1sHLAn+2Pzgo0OJ+Ss/E3wlQf4/yKVqa3RlvZ3ONe48nHFKspFgFCiZlHHhvSaq+XA
+         hxqImpc9qMcxeMTBWfricxUs0mwVAGL1+xAqYKHQJFH/XukPQahNCO+bO+uftKlG2qqC
+         CBTg==
+X-Forwarded-Encrypted: i=1; AL+hErH+BfMGgEfM0oNte6vGe0VLS3Sv5/fP6tdHd6NsS9BhJjKrZXie/iy+rclCGVrQ/d1AQGE3uMmo0LLilGI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2vMeWlanafvkU2sjHMrWlnZAKPVgjT/Zf9eQH0887FSEYw1/w
+	N1LwOheZkCdC8hrlz0pw2KuzX0kmbUym5Cs1MKwce/t9w/leL2M9sBrXFe56JkgA6k4=
+X-Gm-Gg: AZFdTZcjmjHHQLv7i7Foc4p6Hern84iEAQMTZ57Or+msGIXMM63W6K+45QO5Gy8HVtM
+	7YkNOD2fzuEyitwhnOmXqLEe5dGYgDgrTXQDah6aUqVjz0bwcX/T7zgr1razW4gG785GAJXZK6L
+	UVa5nfkfxClBkq8SXLm21A6GOsTMosa1a6Og4gF+gU3g0t9yMZdhL5ij+dqyr2sr3AUaUI+RnEm
+	KfRnAOsbRWJkkgvyTGTiw5lkhltRCUQRyHcwy5i38fLcvUWhL0zf5XqPkIAHqwLTFlc5JKlcQ3E
+	Ms/YMfjIuMasYbvOcDpnTX94XanoG4BhPRM9FFzRyAZKQzzo6StZJQkjS15DhgbA1DkOnGOo26x
+	fz7wxmdTM0GM04s6wfmAp2jmehAasJczKruSH1vbuTrEQfEpP4hyuiRAmvv+86m9RhdbUKv9XPP
+	+Kz2CxuBDaztOUYL9R6uqzXpEztkjoBETbnZf8DMF6JAl6A7/6a1GYn76PXOttI8Q3UHlR0q1jp
+	lqb4aRLmRdhUzDzipcUe2z8JOTr9w5yfa7en5V1znnT3t8lN5PLnUWvjoTqAxUZ+6SuOZuVok96
+	xBk3Iwt6iyYY67FwVILbHmOFhpTwwhVNl5q5Xcl6jb10eVpiEaKSN1M4DGhTkR5iLh8EqKSE2s0
+	LkjJNuJfD
+X-Received: by 2002:a17:90a:d88b:b0:3bb:b46f:3421 with SMTP id 98e67ed59e1d1-3bbbb7c3679mr15863653a91.36.1798446990542;
+        Mon, 28 Dec 2026 00:36:30 -0800 (PST)
+Received: from fedora-up-w-life ([146.196.32.77])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm20139921b3a.37.2026.12.28.00.36.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 00:36:30 -0800 (PST)
+From: Kanishk Rathoria <kanishk25249@iiitd.ac.in>
+To: Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Cc: Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Mina Almasry <almasrymina@google.com>,
+	Alexander Potapenko <glider@google.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	kasan-dev@googlegroups.com,
+	syzbot+0be490756ab5ac6cbbb2@syzkaller.appspotmail.com,
+	Kanishk Rathoria <kanishk25249@iiitd.ac.in>
+Subject: [PATCH net] page_pool: fix wrong KMSAN warning for new pages
+Date: Mon, 28 Dec 2026 14:05:32 +0530
+Message-ID: <20261228083532.666909-1-kanishk25249@iiitd.ac.in>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,159 +104,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/6] cpumask: add reset_preferred_cpumask() helper
-To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
-        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-        Juri Lelli <juri.lelli@redhat.com>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Yury Norov <yury.norov@gmail.com>,
-        "Rafael J. Wysocki"
- <rafael@kernel.org>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Dietmar Eggemann <dietmar.eggemann@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Heiko Carstens <hca@linux.ibm.com>,
-        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        K Prateek Nayak <kprateek.nayak@amd.com>,
-        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-        Mel Gorman <mgorman@suse.de>, Randy Dunlap <rdunlap@infradead.org>,
-        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Steven Rostedt
- <rostedt@goodmis.org>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Valentin Schneider <vschneid@redhat.com>,
-        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
-References: <20261215022449.1757605-1-ynorov@nvidia.com>
- <20261215022449.1757605-2-ynorov@nvidia.com>
-Content-Language: en-US
-From: Mete Durlu <meted@linux.ibm.com>
-In-Reply-To: <20261215022449.1757605-2-ynorov@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: uaX4UmR7It0Gm7m-Wsoz5AsaAZhwoU13
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfX5Ai010lYKKlW
- jiiXrl7jRst9P0OVj7/wzbabrQGxE1fw0rD4zKpYMAyu+LLchq3VY7h+p0Gbg8GLy6jWIh5TUz0
- cAgWvJNFkRcKBt/mluG981plSJSuMSk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzMiBTYWx0ZWRfXw2z8qydk3m/K
- boLpIlC0kNROf7Kk9rrYwWPkVHlR7bP/xezBg6KP8vKIFcRxJoiXHGC2A2fgygiSKrX1ytumFRh
- UUyjH/tXRPpq6ZX16FKZMv7n1wUqRO7pp6g0TTxf3+LUTNjjNtqXdPS7n+Gxdz7vYhISimlj2Jj
- 2k9f3pr5MyWHGDF1Rp/u1QV5gmjd1YFMGg9vcstsbL9MNkVyVza5w/dUZqtBzaGdrjrcDhRpFzf
- RewmT3yXjWuZ70unLcYdRpaDLPtDVnjcpf7xU1fdWqeBKCqq9J3MZeU5mQLBhI+mkV2Mb1odN1H
- cspEXlF25iwQde2cz5b1ChUN0+McelZp4weRixyP6+eHopw6xW3UuH4srxgc63Um1i30u0pw206
- zBwKEWDYJiB8kvUol3faF43A3fIUSf9kDvKLN79IWV92/7AwLuyebBYx8X03BFd71QIj+JkGZKu
- pHswPVpGUAnIkj5RcLQ==
-X-Authority-Analysis: v=2.4 cv=bvTZl0ai c=1 sm=1 tr=0 ts=6b321f69 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
- a=i5b0B0EseE9bn2p6R5MA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: RN5UhHyUvkFF8CmgXhuFp26KODkXoaL7
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 impostorscore=0
- spamscore=0 clxscore=1011 malwarescore=0 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280032
+Content-Transfer-Encoding: 8bit
 
-On 15/12/2026 03:24, Yury Norov wrote:
-> The scheduler needs to restore the preferred CPU mask when CPU hotplug
-> removes the last preferred CPU. Move the steal governor's reset helper
-> into cpumask.h so the scheduler can use it in the following patch.
-> 
-> Rename it to reset_preferred_cpumask() and copy cpu_active_mask directly
-> to restore all active CPUs as preferred.
-> 
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> ---
->   drivers/virt/steal_governor.c | 16 +++++-----------
->   include/linux/cpumask.h       | 13 +++++++++++++
->   2 files changed, 18 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
-> index 81e5089ba824..99bebd3dee8c 100644
-> --- a/drivers/virt/steal_governor.c
-> +++ b/drivers/virt/steal_governor.c
-> @@ -50,15 +50,6 @@ static struct steal_governor sg_ctx = {
->   	.low_threshold	=	200,	/* 2% */
->   };
->   
-> -static void restore_preferred_to_active(void)
-> -{
-> -	int cpu;
-> -
-> -	guard(cpus_read_lock)();
-> -	for_each_cpu(cpu, cpu_active_mask)
-> -		set_cpu_preferred(cpu, true);
-> -}
-> -
->   static int param_set_interval_ms(const char *val, const struct kernel_param *kp)
->   {
->   	unsigned int interval;
-> @@ -252,7 +243,9 @@ static void steal_governor_loop(struct work_struct *work)
->   	 * module restores to active if CPU hotplug breaks those assumptions.
->   	 */
->   	if (!preferred_cpus_valid()) {
-> -		restore_preferred_to_active();
-> +		guard(cpus_read_lock)();
-> +
-^
-Stray new line here and you remove it with patch 3.
+page_pool maps new pages while they are still blank. For
+DMA_BIDIRECTIONAL mappings, KMSAN checks them and warns, although
+their contents are not being sent to the device.
 
-> +		reset_preferred_cpumask();
->   		return;
->   	}
->   
-> @@ -288,7 +281,8 @@ static int __init steal_governor_init(void)
->   static void __exit steal_governor_exit(void)
->   {
->   	disable_delayed_work_sync(&sg_ctx.work);
-> -	restore_preferred_to_active();
-> +	guard(cpus_read_lock)();
-> +	reset_preferred_cpumask();
->   	pr_info("disabled\n");
->   }
->   
-> diff --git a/include/linux/cpumask.h b/include/linux/cpumask.h
-> index bf89bb3f30f6..b13d099474bc 100644
-> --- a/include/linux/cpumask.h
-> +++ b/include/linux/cpumask.h
-> @@ -1195,6 +1195,19 @@ void init_cpu_possible(const struct cpumask *src);
->   #define set_cpu_preferred(cpu, preferred) do { } while (0)
->   #endif
->   
-> +/**
-> + * reset_preferred_cpumask - reset preferred CPUs to the active mask.
-> + *
-> + * Callers must serialize against CPU hotplug and other preferred cpumask
-> + * writers.
-> + */
-> +static inline void reset_preferred_cpumask(void)
-> +{
-> +#ifdef CONFIG_PREFERRED_CPU
-> +	cpumask_copy(&__cpu_preferred_mask, cpu_active_mask);
-> +#endif
-> +}
-> +
-I agree with Shrikanth here, maybe it is better to keep it as
-a loop.
+Mark the pages initialized before mapping them. KMSAN already does
+this after its check, so only the warning goes away.
 
-Would it make sense to merge patch 1 and 2? Patch 2 has a "Fixes"
-tag, but it is not possible to directly pick it and have a compiling
-tree as patch 2 depends on patch 1. Just a thought for backports and
-such.
+Tested with netdevsim pp_hold on a KMSAN kernel.
 
-Thanks!
--Mete
+This change was developed with help from an AI assistant (Claude).
+
+Reported-by: syzbot+0be490756ab5ac6cbbb2@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0be490756ab5ac6cbbb2
+Fixes: c153da399354 ("netdevsim: support devmem RX and TX bindings")
+Signed-off-by: Kanishk Rathoria <kanishk25249@iiitd.ac.in>
+---
+ net/core/page_pool.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/net/core/page_pool.c b/net/core/page_pool.c
+index 1d97e1028..8827a4ca6 100644
+--- a/net/core/page_pool.c
++++ b/net/core/page_pool.c
+@@ -19,6 +19,7 @@
+ 
+ #include <linux/dma-direction.h>
+ #include <linux/dma-mapping.h>
++#include <linux/kmsan-checks.h>
+ #include <linux/page-flags.h>
+ #include <linux/mm.h> /* for put_page() */
+ #include <linux/poison.h>
+@@ -553,6 +554,11 @@ static bool page_pool_dma_map(struct page_pool *pool, netmem_ref netmem, gfp_t g
+ 	 * into page private data (i.e 32bit cpu with 64bit DMA caps)
+ 	 * This mapping is kept for lifetime of page, until leaving pool.
+ 	 */
++
++	/* New pages are blank on purpose: the device fills them later. */
++	kmsan_unpoison_memory(page_address(netmem_to_page(netmem)),
++			      PAGE_SIZE << pool->p.order);
++
+ 	dma = dma_map_page_attrs(pool->p.dev, netmem_to_page(netmem), 0,
+ 				 (PAGE_SIZE << pool->p.order), pool->p.dma_dir,
+ 				 DMA_ATTR_SKIP_CPU_SYNC |
+-- 
+2.56.1
+
