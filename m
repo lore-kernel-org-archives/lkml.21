@@ -1,102 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798446646;
-	b=Gv4cXHJ9nDnAYAocaLhKkI2UMrrzsjVOT26jIdSLkgJ3tCzB1y2lugvZJI5y6ALTu3uR
-	 xuUufPvqgueyIENHj1p7DrXIx5yapg3ADSRTwYXzulb2JUBl8fovVe7Wc1CpHIrZf4kpK
-	 jfeBr/6jwGGdYRkVwdPaaYLld9GpNutQBIdL56S39LQsQzaZ/by0O7CBH17K+Hf7N6kIs
-	 nuwXLQXWjl9ucB9Kg7MjYznVBO+VMBZU+UPIFtmHnvry4WcQuwzVlSDTEelR+HFGfQuhh
-	 vfe8f2OfBG73BhitcE8EgWD8TtUA/bpraqvejZIJDqs32znxL8nb/pXw8iP52yYqZhw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446646;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dfMa0YD4+N+epW+swEV4oHQwz0fBzgr0b0O/TXaRXgc=;
-	b=YfvttOe+NRDoNzCBZmEmk3HXB9jqWNtiDPtyjVgEs7WsvxfCsE19xD6cOH/bYtmc65UR
-	 1lwy2xazg3Xw+UdXDW1FNmaO7BNgxpyS5WVOEAMngxcirULs4IOfTYE2UnGZGXk/MuUDs
-	 jwCxOPPi84kkl3dyH9282H5N/BZPytfYrWe1oxb98HZsWsAY96ducNhpq6hs+pNLsXL4P
-	 fkcNBaEJ9f80UxBr9jXezplgSaKgXuzYY7/ixnA0PPlXQuNuS8+vqfLHRxkJL5QHikBsV
-	 Qc3fdPXPwhzCOR1TFMQS49U8mZcHywdLPYBJwr8yE8ibDmjnjOo5lqO7q0CuhI/m0aQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qt5yFbIC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798446707;
+	b=DOtkzlx5XvkBPTzo+uMV89x9OOS3eRaTQF5nxP1kKcLUrKuCQwuU+7XkfnQaI+N/lMVl
+	 WPwPqX0STY6VFBFF09rZl4wqVSXA/aZvI5gHyG8H7S0h0V535doDDiLBeU3P4dyUHqdLT
+	 Qm1TY4DwjBOo8Gorc7uN7tf2dh+96I5vneD7kPKSEcTo3MMYM9ZLx26qBZg2RQSPfZNHl
+	 dyiYKhdd0AjZYRv+k9Gd+Z2AdpSPM/Z/drg7VvR1wDPDhTBkgWNRJQWpgwtlUSQBUB8OY
+	 6dZowYiGybQihefUzNX6nQgG6y+KkMdiU3vwMNHTWXMAGx+upEaCbsFEVmvXB4Ky5Vg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446707;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=qawL7LBI8yW1rrx69qre9Uvt9eAz0HJyYSxppMINk6Y=;
+	b=OeMILsi2VUDBtSTipEMFTeWiZSQRLhR3lsQmeZ2tAY1DuWnWYeV3YylsOqGm5NgtPEdH
+	 TGqMr9TqNRzVkWctgp0by/fR3UmvuB3K2fRI6dlXvOOwUl0fWQLpA8R0EBVLAtXtu/xkD
+	 wyttIMAbeu3JDDzRdSM2ykzowzIhL6YszXCsScHSegsv49KuLseQzYbagjTXjv91BjvFJ
+	 5Egto5ELyAD2vJ99ugkcSPyj0XL9jZ/eovfPq/wewSz85hUgHrAsWy02+OcI37F2fS7zE
+	 hBDeKPssCno3Qx9oI4oyz3r6f5v2FNWa5fIF5AokDeOlLj70Noz4PXsGCczWmk8S0QQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ghi4CWAz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23335606A686
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:30:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23335606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F88606A31F;
+	Mon, 28 Dec 2026 08:31:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qt5yFbIC
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a2a394335so6721956eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:30:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798446645; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pjS8Ck5XTHRf/ILiEUzLQsLiWv3h40Lg2PNxydp7T5+E/BwEo0VdXMdC9xL0UzylKT
-         ejxID2skNfDGUuoYDZStudiVNnhfhnY/AjOX97vbwM5s09sJhwhL8jF+UvzGgnOAJvEt
-         PP0OEdcAypjEknWFv3XlB59Qc2FzHpdOYAki0PYZN8udZXhQgWLQt554SiZYkVz+f5nr
-         IioRKsWri5N89PpRLN7fdfcD0HUba/VKGhJkOpPVBv9gRoDhLD4cvoXeFTxJdDE1nJHH
-         insJaq0XIxAj7KlidzAHTyTnf8EWyKQTVuyXRyCcRvvecdecmShhktWphh5t+cklrK/c
-         ZbYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dfMa0YD4+N+epW+swEV4oHQwz0fBzgr0b0O/TXaRXgc=;
-        fh=qBWUpPF8Tv4FgykrPmQbqTUKtiblStpjm/4jrrjn2LY=;
-        b=Vvx19akXympA+V7vJIRU6XES70GD4ChJu5cuwQuAh1PVZC68QxWlLB+KiQaHSFt+Ti
-         NrEIogRLvlHomcYBwcIvLctOIbT1qDIh1HkDdtl3KWPhubRMnHQrN63V43OBS2QTP4Np
-         l27ghburEXeLaiw8BYARMGiO82NIsuLyHhqP/+pe7d3Ym9bIVbbOcUjP+xAaRSmqLLqe
-         3R1L2q0afhKm69ugesIcU4/zGBl/FwOYuXhxxGJTI4c8ssfHo/pCo+i5YILFtnbtQjFt
-         WHDwlgBGAkvMFT+pAZXnA5X286qPD+AVvLYQdGC/Z7I6B6Wcv0OEUqtl5KyKW8FJH9PI
-         ajlA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798446645; x=1799051445; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dfMa0YD4+N+epW+swEV4oHQwz0fBzgr0b0O/TXaRXgc=;
-        b=Qt5yFbIC8Cpidiuojni0nBcEse34zp5s9tX6kM5QxNQrVgS1HqpXHbInbGlsSZix2m
-         13NuiBnyN3jW8xkfjxq//Fsaji7fHdrgyRGvcIGe/+YNiJQ+K0/R7JKqeCTw+BW03PQf
-         b/gGM2Z+H0UG6KxGOl1oOeIu8dWYrhfN6xU3jtCVFhD4RpVNMX8B0dHU79/4jToqO3NF
-         /xygDdxY0+W56sTFTrfa6vsVCJDE3559rLB6RPgpxsSKX0NjcKXHdRAMmDW5DCZQ303W
-         CPNunzAmG9IouCb3ja4W0OU3SbnqCTAID1OajDfzUjs/AvuNyPvRypZlLFwlDcpcJ3/F
-         oGag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798446645; x=1799051445;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dfMa0YD4+N+epW+swEV4oHQwz0fBzgr0b0O/TXaRXgc=;
-        b=iIMoLVAxvIhx7KonTUEfprNaRdyoAOi1SdaZqe2Iuiw28TBX1Sxgb7e26b1kM6OVM6
-         CS0wvNkFcgNGW/wWVSL43wqIdiXEkkkVMnGVOvgS3Vzg9OjDynNaHsqWzu5UZp4pD337
-         nm5YQ7kmSMbA3/hxg54sYBBqq3PF+s0YO2MmCs3Jz8o8sZucWMnEdoUSs9QB2rBBmkYc
-         yaB18G+9nHOMFeqm4ZfTfxuLtSocxmz1DTN38UONZP9E6KWdPSzwqmSlR+1icYQglhXc
-         SLHMaNDManCAnRBcBVn5kxcHT0SHl7055zJV8NwAmp13qRacsZq+aSkL7QtUlL8+yF5u
-         C67Q==
-X-Forwarded-Encrypted: i=1; AL+hErEISh417Ch0YtEcTtVcs5BrFzWEZBy+A4wDi5LqvmlaumFSDhFBmpdmYR7HTFSCfm07n8QvUc6GTa78+Hw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgsLXYSzDLAY6h/ZWybeAnJZzYRjm9cPq/NoQz1/FnnmdWoCuP
-	tcEDCZZ8Ycp08tAwcFq+OBkupys5quMzjXQtaRMKQTIoJI8o6M/lIrIwL9wgW401IcEXZwwn2k1
-	OQTBfvAP65fV0TsfY6U8BKhsw5AI+s1k=
-X-Gm-Gg: AZFdTZd2hnLsGovpfujcub+smbiP7M9ynOXFoHZ+FG1AOMJH9MELqbq0undkag7qkkr
-	Y98HHrtXL7Lh6Nd+fKU5EgNu2RKEKffQgwAIB89nnprTxy/cQXuqM1SmWuIOWLGJEuWuXyiiaoO
-	W3ZcWCxQ+Z0dD2J9E8/txDmdhxPlgC7/WuZaGIjpjF5P8lyHDVyB8L59wUsh7/9B7gUmUEve1I1
-	vu/bofslMExB6Y2+haLWA0d1de9MKnjkotOvvl05l40Rt+Jr1Sosk5n3o90VftoRotg7vtNaz+V
-	l4pMcAiyedsMDjmtiJ2V7q6mbAxRgYDu1AmQF7q2rA1WphYbNc7RU6DVWNXJ6sm6oPOavnOD0t9
-	+6u52brZkQOMW1xGtu5B0x5pSQLPd58AO7H1tzOA1/xcR0NcrHzTVqwBg+BWGG3zcapKKFoowN8
-	UoHggnXok8o7VJOjlxMd3QuRsEeKFWk9Grx5PlpVl0Rm6xleEJrjp/OQp+PpVNF5/tGSIOxwep+
-	G5ZPV/5AIQQKD/dw1fX04I=
-X-Received: by 2002:a05:7301:4195:b0:38a:3cd6:10ee with SMTP id
- 5a478bee46e88-38b148103e0mr32094148eec.4.1798446645064; Mon, 28 Dec 2026
- 00:30:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ghi4CWAz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93F901F000D9;
+	Mon, 28 Dec 2026 08:31:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798446706;
+	bh=qawL7LBI8yW1rrx69qre9Uvt9eAz0HJyYSxppMINk6Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ghi4CWAzUaKNfcgFDWwZZgzJMF4xkl5T6TsqYLDNYiPkGZCSPAyU4W6MjOUbHS+Ov
+	 izdjn8+DKUrZ7aWK8deqKMvtmpw3tYzxlpp09AJhGw5raH1wefRI4KKvyAGmmXULnh
+	 nlzwp6oLxhghOidcL3h9NFUVnIDwx18Ok+jJpAaSKZJlAK53g4Es/vSpiWMFHDNSLZ
+	 SF+B0zSp5sXZ6lIfC5cb6SCgZfcSoZGs4mBPwYqXIW0akyTLVr2rtNapNm8lJ51NNJ
+	 iorJx3DQfKwhQhMR4Y4p+YwDb5JvSObc/W1IMxP0P9ZWewYRy54VOK2v6pLcHNaucX
+	 LqjOT8JY06kzQ==
+Date: Mon, 28 Dec 2026 09:31:42 +0100
+From: Carlos Maiolino <cem@kernel.org>
+To: =?utf-8?B?6IOh54Sc?= <huk23@m.fudan.edu.cn>
+Cc: linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [BUG] xfs: slab-out-of-bounds read in
+ xfs_btree_lookup_get_block()
+Message-ID: <azIebjOYOZAJtHpq@cronus.toxiclabs.cc>
+References: <41033B0C-C61B-424C-837D-03CC3D12D178@m.fudan.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,82 +57,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227204019.830523-1-alan241093@gmail.com> <1d88a02a00a64f9aa3204a92aaa0612b@realtek.com>
-In-Reply-To: <1d88a02a00a64f9aa3204a92aaa0612b@realtek.com>
-From: Alan Almeida <alan241093@gmail.com>
-Date: Mon, 28 Dec 2026 14:00:34 +0530
-X-Gm-Features: Aa3M54qzewudjYZ_YYPwDDsFREgeqyxomO3QrzGtGhqwCszCYSLm6fNIiAnM4EQ
-Message-ID: <CACfKefBM_x95t+ghn7kJyseMvNvqaEL-Oyt9P3KpC3ELjrLZiA@mail.gmail.com>
-Subject: Re: [PATCH rtw-next] wifi: rtl8xxxu: keep the group key slot when
- another key is removed
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Jes Sorensen <Jes.Sorensen@gmail.com>, 
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	Martin Kaistra <martin.kaistra@linutronix.de>, 
-	=?UTF-8?Q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>, 
-	Mehmet Fide <mehmet.fide@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <41033B0C-C61B-424C-837D-03CC3D12D178@m.fudan.edu.cn>
 
-Ping-Ke Shih <pkshih@realtek.com> wrote:
-> The [2] doesn't present. What is wrong?
-> Also, prefer lore.kernel.org links.
+On Sat, Dec 19, 2026 at 09:00:02PM +0800, 胡焜 wrote:
+> Hi Carlos,
+> 
+> Mounting a crafted XFS image triggers an 8-byte slab-out-of-bounds read
+> in xfs_btree_lookup_get_block() during mount-time CoW leftover recovery
+> on next-20261217 (4ec6bc80cce1).
+> 
+> During xfs_mountfs -> xfs_log_mount_finish -> xlog_recover_finish ->
+> xfs_reflink_recover_cow -> xfs_refcount_recover_cow_leftovers,
+> xfs_refcountbt_init_cursor() allocates a 216-byte cursor from
+> xfs_refcbt_cur. When xfs_btree_lookup() descends via
+> xfs_btree_lookup_get_block(), reading cur->bc_levels[level].bp at
+> fs/xfs/libxfs/xfs_btree.c:1898 accesses 8 bytes right past the end of
+> the allocated cursor object.
+> 
+> Tested on:
+>   linux-next next-20261217 (4ec6bc80cce1534fe02ad10f031a47952b7affa7)
+>   x86_64 QEMU, gcc 11.5.0
 
-The link was wrong: I used the patchwork ID, but the URL needs the
-message ID. This is the patch:
-https://lore.kernel.org/linux-wireless/20261220-rtw-next-v2-1-cd1e04506a1b@=
-gmail.com/
+Did you try older versions?
 
-I sent a v2 with the notes, lore links and LLM disclosure changed as you as=
-ked.
-
-On Mon, Dec 28, 2026 at 1:01=E2=80=AFPM Ping-Ke Shih <pkshih@realtek.com> w=
-rote:
->
-> Alan Almeida <alan241093@gmail.com> wrote:
-> > In AP mode, broadcast and multicast frames are sent with the security C=
-AM
-> > entry in rtlvif->hw_key_idx, which is set when mac80211 installs the
-> > group key. DISABLE_KEY resets it for every key, so removing the pairwis=
-e
-> > key of a station that leaves also drops the group key entry. From then =
-on
-> > group addressed frames are sent without a valid entry, and the remainin=
-g
-> > stations receive none of them until a new group key is installed.
-> >
-> > Only reset hw_key_idx when the key being removed is the one it refers t=
-o.
-> >
-> > Tested on RTL8188EUS (TL-WN722N v2/v3) with the pending AP mode series
-> > [1] and group key fix [2] applied. A station joins, leaves and joins
-> > again, then the AP sends 40 broadcast frames: 0 of 40 are received befo=
-re
-> > this change, 40 of 40 after it.
-> >
-> > [1] https://patchwork.kernel.org/project/linux-wireless/list/?series=3D=
-1244196
-> > [2] https://patchwork.kernel.org/project/linux-wireless/patch/15113361/
->
-> Put these as notes after your s-o-b with --- delimiter.
->
-> The [2] doesn't present. What is wrong?
-> Also, prefer lore.kernel.org links.
->
-> >
-> > Fixes: b837f78fbffa ("wifi: rtl8xxxu: add hw crypto support for AP mode=
-")
-> > Assisted-by: Claude:claude-opus-5-6
->
-> No need this tag.
->
-> To disclose LLM, add to commit message, or just add them to notes (I pref=
-er this).
->
-> > Signed-off-by: Alan Almeida <alan241093@gmail.com>
->
-> Acked-by: Ping-Ke Shih <pkshih@realtek.com>
->
-> pw-bot: cr
->
+> 
+> Config & reproducer:
+>   https://raw.githubusercontent.com/pghk13/poc/main/configs/linux-next-20261217.config
+>   https://raw.githubusercontent.com/pghk13/poc/main/xfs-xfs_btree_lookup_get_block/repro.c
+> 
+>   gcc -O2 -pthread repro.c -o repro && ./repro
+> 
+> KASAN report:
+> 
+> BUG: KASAN: slab-out-of-bounds in xfs_btree_lookup_get_block.part.0 (fs/xfs/libxfs/xfs_btree.c:1898)
+> Read of size 8 at addr ffff888101f2adf8 by task poc/255
+> 
+> CPU: 0 UID: 0 PID: 255 Comm: poc Not tainted 7.4.0-rc7-next-20261217 #1 PREEMPT(lazy)
+> Call Trace:
+> <TASK>
+> dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+> print_address_description.constprop.0 (mm/kasan/report.c:378)
+> print_report (mm/kasan/report.c:482)
+> kasan_report (mm/kasan/report.c:595)
+> __asan_report_load8_noabort (mm/kasan/report_generic.c:381)
+> xfs_btree_lookup_get_block.part.0 (fs/xfs/libxfs/xfs_btree.c:1898)
+> xfs_btree_lookup (fs/xfs/libxfs/xfs_btree.c:2058 fs/xfs/libxfs/xfs_btree.c:2018)
+> xfs_btree_simple_query_range (fs/xfs/libxfs/xfs_btree.c:5056)
+> xfs_btree_query_range (fs/xfs/libxfs/xfs_btree.c:5296)
+> xfs_refcount_recover_cow_leftovers (fs/xfs/libxfs/xfs_refcount.c:2049)
+> xfs_reflink_recover_cow (fs/xfs/xfs_reflink.c:1118)
+> xlog_recover_finish (fs/xfs/xfs_log_recover.c:3562)
+> xfs_log_mount_finish (fs/xfs/xfs_log.c:700)
+> xfs_mountfs (fs/xfs/xfs_mount.c:1178)
+> xfs_fs_fill_super (fs/xfs/xfs_super.c:1999)
+> get_tree_bdev_flags (fs/super.c:2111)
+> get_tree_bdev (fs/super.c:2134)
+> xfs_fs_get_tree (fs/xfs/xfs_super.c:2046)
+> vfs_get_tree (fs/super.c:2171)
+> fc_mount (fs/namespace.c:1295)
+> do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
+> path_mount (fs/namespace.c:4508)
+> __x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 fs/namespace.c:4725 fs/namespace.c:4725)
+> </TASK>
+> 
+> Allocated by task 255:
+>  __kasan_slab_alloc (mm/kasan/common.c:354 mm/kasan/common.c:380)
+>  kmem_cache_alloc_noprof (include/linux/kasan.h:258 mm/slub.c:4769 mm/slub.c:5093 mm/slub.c:5107)
+>  xfs_refcountbt_init_cursor (fs/xfs/libxfs/xfs_btree.h:688 fs/xfs/libxfs/xfs_refcount_btree.c:366)
+>  xfs_refcount_recover_cow_leftovers (fs/xfs/libxfs/xfs_refcount.c:2045)
+>  xfs_reflink_recover_cow (fs/xfs/xfs_reflink.c:1118)
+>  xlog_recover_finish (fs/xfs/xfs_log_recover.c:3562)
+>  xfs_log_mount_finish (fs/xfs/xfs_log.c:700)
+>  xfs_mountfs (fs/xfs/xfs_mount.c:1178)
+>  xfs_fs_fill_super (fs/xfs/xfs_super.c:1999)
+>  get_tree_bdev_flags (fs/super.c:2111)
+>  get_tree_bdev (fs/super.c:2134)
+>  xfs_fs_get_tree (fs/xfs/xfs_super.c:2046)
+>  vfs_get_tree (fs/super.c:2171)
+>  fc_mount (fs/namespace.c:1295)
+>  do_new_mount (fs/namespace.c:4081 fs/namespace.c:4157)
+>  path_mount (fs/namespace.c:4508)
+>  __x64_sys_mount (fs/namespace.c:4521 fs/namespace.c:4748 fs/namespace.c:4725 fs/namespace.c:4725)
+> 
+> The buggy address belongs to the object at ffff888101f2ad20
+> which belongs to the cache xfs_refcbt_cur of size 216
+> The buggy address is located 0 bytes to the right of
+> allocated 216-byte region [ffff888101f2ad20, ffff888101f2adf8)
+> 
+> The buggy address belongs to the physical page:
+> page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x101f2a
+> 
+> Memory state around the buggy address:
+>  ffff888101f2ac80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+>  ffff888101f2ad00: fc fc fc fc 00 00 00 00 00 00 00 00 00 00 00 00
+> >ffff888101f2ad80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 fc
+>                                                                 ^
+>  ffff888101f2ae00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+>  ffff888101f2ae80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+> 
+> Thanks,
+> Kun
