@@ -1,101 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798491603;
-	b=NE9zOYBMvY+XltPjhHLO+lwMRMyoHqsBf+EA3duqxOK133YNPcOr2Hudq1zzaokF4Mgg
-	 1sm3zrT/ToX6PtzF1YBvdnjlsKcd+YMK6G0G9Ek+WGlRz58hRkdfWhXvcuy3eevhREvMd
-	 Mp3GtEki3xs183MRk7k344fhR+uVuVueVIOZntX/No2lQuyH+aFUUC3m/rQvfN14FREGa
-	 sU7b/vazkv5xj++5ZMQOLBvBzjsedgWDdQtqKSS1b0+nm/VqV4W4ZmB1VLmacMTSvL91V
-	 0o2hQCBjgZIUWkTsOCKIwNWGE/+C+XhqVMawqciTo5YsGFfR+AFVyFNd6XQcMBkJ55Q==
+	t=1798491687;
+	b=Q+m3F1bEi9PXDfFk5MV0Da3uT8UFMPZQJs/b6Hxg9Mn6YPAeGxtOtk17gWSg9ZJTVy/p
+	 uYoUSJxaWtH9z0h6LUhjCVbyDZ2JfZpUPnKNvV6/SLNML/WeOU7rxdTaCBNMVgnpvWMjb
+	 kPhhcJZlzTuE29jz3wyYFZLw43Li4FtMFlHUWfzytn0fSmzXCBBh6Kicz7ZnehF6OS5Kj
+	 BmYB4fTF711VJfvOxLLH7R/g0jLrSdJVAEdzEuJmS2BW5f1cVS2qZ4pMqhlN+i4fBQ2AV
+	 OQB+KCyvuDLTHrkOI4Wa/15rTtl+7yG31XfVCshG2UTdv6wlO7pYWItVL7JyplAhkRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491687;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OTEusX3QKLfCzHVg3fGrOxf7Ap5vAuxA/SFHe0T6zWk=;
-	b=KwXJ1f139TcZ27PHrIuklpqxqVpPQSpU0VCLeJJn+vu+V4KuMNrVKkY4cw3SaxYkcA0M
-	 mNeI04bSEQ7gTo2UyP0DTDFFCa9JNOaW4FhOcfJddW6QY980ZwVJ+zAU1bssrQRL5RyB9
-	 XxhvDY9vAzv2YI9N4DKBP7Vep6xs+oGidJW3LoZKjUCowiPB7RndoWODRoAGagoptLZ7F
-	 yosy4QaouVYkQJ15RHyqwDdQURuQsBeqPrgXiTkcolFDCeSUfSbSgTGDg/5t830pW3pgy
-	 sU5Vwq18Xa8SvTXAhwfHnotoytCCQf1t567Wan99yGkeFkztAIdMXPRte6zGSCLZ7fg==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=OtSS8/QQGiN8MC+D5LAE+MJ7YdSbPY/tolophoGQzBg=;
+	b=miYoc76RUSlPYEmtoR6vF5qvmAbMD2cuGe6Va+z9yHi6HGKx2dIdzlg171f4aWAOxdGV
+	 vD3PYXF38qsaR02yQu4GeET/zuqvIP9t/xYosTKvLlZ/UWAWQ5jbTR40NsQWSrNd9MH4L
+	 Xw0lqXJWxFSHUAe0wtaovNC3Jzn/43eInWhsuxp+dauHDf5b6j3nm3IZT2pkKdvFUGrLY
+	 CtgKjkAcu61iOrqbDjI+2C3AngyzkDlKPl8P8GOsZDf0tYaZE9L8AMpTVlaBnXlT+s+XC
+	 awzv8VISDAJbUEc+aVWCaRQjqTHezsxf8MPtQLBX3BkrCVIuQfO6+WCPJIU9D+5rC4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQqy7Zgh;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBQdBVRO;
+	arc=none smtp.remote-ip=209.85.161.46
+Received: from mail-oo1-f46.google.com (mail-oo1-f46.google.com [209.85.161.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE33606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:00:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDE33606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84E0F606A335
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:01:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84E0F606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQqy7Zgh
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f242854902so3900197b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:00:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBQdBVRO
+Received: by mail-oo1-f46.google.com with SMTP id 006d021491bc7-71e022635e7so2851236eaf.2
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:01:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798491602; x=1799096402; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OTEusX3QKLfCzHVg3fGrOxf7Ap5vAuxA/SFHe0T6zWk=;
-        b=iQqy7ZghuFCDI7s0f5VlEkQVllCcEOMqfDmiGN6Jog4sq7NDk1ZEYoqEDIoTS3TqcK
-         E8pAbjf+AZja0jV7CyIBBr5k+zST7yxtQ4S/iTzcF08tbr9HaYxC/WVhHjlTr5roxnAf
-         jli/qzqgTPeZrCIprQN6vGxL1nEFlVCf6yZF3znjVQ5zKKPwxPUyBIZuss6cl24Bohpz
-         VEx5edC7d6aiOtDiJonhqxpKG1pJ8rSLUDblOUgGxVLQuXwSy/xtHyFdv1n/Z5/p6CCM
-         aR2oiSCqlhSzfIMAWVIUSIBYrrMn6Ub0DlWMhYbsz+/LvGfHP9bnl31G82uce4NDxGHA
-         M3wg==
+        d=gmail.com; s=20260707; t=1798491686; x=1799096486; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=OtSS8/QQGiN8MC+D5LAE+MJ7YdSbPY/tolophoGQzBg=;
+        b=kBQdBVROL0GJD6eTYdiI1K0zfpi2qa/dHgOjuP33plA97xWM/XOMvWdtNaxRWQ4WKl
+         DJF1w+V1tqhUZ7D0eOLFdXDWKGgZRmF8MW23+lyhgEK3oIoDcc80I87NUQVQmwn2tvMD
+         tttPSRferBbLnr8eMENNrBUkvLuKdLLqLL7wuU2Zu968nT5ieoVOhHEwu14i97chsKWE
+         TwPtrNOLsm3ORLwDGp1iyoIQIFmXITWvljbeZsyCazKBon30GRxhKUTb5bW7cD5wz7Mm
+         xB9Ez16XdEbx7Cm+8crQax+xUY0JbF6190B7sN8gG45YvXCsPSv96tKqGvwL6u4yzDCr
+         jgbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798491602; x=1799096402;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OTEusX3QKLfCzHVg3fGrOxf7Ap5vAuxA/SFHe0T6zWk=;
-        b=V6rMqEHwFOVBnrdUUxucr8IK20O2qzPP78wpxKo5lltOoIUcHglF778VntHBZBxmyV
-         SuEdQu/qq+AtRLhqLVNlvBWbzgeu/R4U3eioNOKyRBQeC3hcu1x5yDoGQYB33xD8CrLt
-         rYYZusb0NAlKIJXr9FnqXy0WgrgeY8N5GaLqOj6qGJ2UflWL1Q6QZxPbFxzmz+VPmq4Z
-         PnAelkSq6Ee+zdaurgcQuDZVutMtblqVtZue5ZrZEG8AREEqk9g34VJje0z2dqkokokE
-         W+h21TDXY3/n3WtNMVSv/A+4RRybvzl25Lx2Mrw5QdKiTSYepT2W6B3FGbYqe/EFugy5
-         vpGw==
-X-Forwarded-Encrypted: i=1; AL+hErHRXCJ5B4T4wVryrJGXUxDdBrU4V0PTNelCJl26SH35AbX4aVpRSk4H1b5o4Yn2QJCWWIwN69t7BhESeYs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEakRdCtYMjiim5L/9+w9r9z60q1f8f8GiX+zo4dITYX3l9B4uL
-	n8NkD2+tgtMpwTya17mO1SU1PmtZBTXUwWZD9qaglJDoFC+U7K0B9cr1
-X-Gm-Gg: AZFdTZeP1d8z1LfM/ZT/5J+LZs24LZk57XVTgEUJ+KpVNsxEbpJItXcCPOOiu5KG9di
-	L2NO8n9RhJYYhilgjtG1Og7GmzRFOHqDpZTvMIQnnriCsS6m6UfEodiRCnWcMO+WF/F7msLykS9
-	QGHfoxC8v1y+GEjiNfn1lWIusomXCvQHWQSUNV4g9AoVkBEjlGFODIl5BL2XGvx9AlbbVW/Nz0a
-	6UBKN6dpw5BFj3E3TmrOFNiP7UGpkGXrMT9QOvLnGDEd2jPSvVuUcs8fBQfWG/mKLA+ZhnEYf9i
-	R9vOKu3ExiLp68T3ghDeHbg19UdKLXhFeczNA24xhtVM47S5ClQ5ItUZRrDlhqnt143xSDqdDt4
-	qUEQAtxqF+y2sCB8x3LdWz2IBXJhVKzdNcRDdJa3CzeKSMw4lRVcTr29qPgoxBcqI+E/ydUHIWT
-	1SAfFsRK/S0aOjynFM+GEpAPSxM2OjJmbizmpFgQ8JjNL0NQ99fLsyuWCN6ZDt2JftgbbVGDjSp
-	LHzkfBmPGbBupcGBYoyw1QJLbmGirXoWRXoNEeLjTg6y6ZJ735J27IvE6sh9Ut+iUmCnEB+UC7C
-	ChH79B89ieP6mJjFZWmgf5UIZVerBglbvyy0T/+E/lalOLioqZ6sLpc=
-X-Received: by 2002:a05:6a00:600b:b0:8c9:4ad:abec with SMTP id d2e1a72fcca58-8f274d79adamr17577031b3a.29.1798491602108;
-        Mon, 28 Dec 2026 13:00:02 -0800 (PST)
-Received: from fedora ([2409:40e3:4e:ea22:8249:a55f:bfb0:d4cf])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cba8sm21346986b3a.35.2026.12.28.12.59.58
+        d=1e100.net; s=20260707; t=1798491686; x=1799096486;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=OtSS8/QQGiN8MC+D5LAE+MJ7YdSbPY/tolophoGQzBg=;
+        b=AiiMlbGKjLmyVXzdZWyLHxKEPHISYdLKLOT0EANAId9OQSXif7W4Ps66Vuk/sFuZD7
+         2yt1aCr+3AzhEozuQtwd9t4W/7x5DcO/nz7Y0HqPrT/FQLxSoJz5Ftjyn9wLIDtjP5w4
+         ER842rb6U0JwYzBUTPKsL5XLJZC+2peLckqDzOxl+9qCctriA5wOacLQqCdmY1xsDJQI
+         a35rv/oRFZDfb1iqxPYDfjBUFvQWsCgwXkYXhziMWIjAY/TiEo5noCAuMp01cR3HQtyR
+         JW+PpPyrDPvxT+yCKItgcESkV0h97MfQI0wva7mFvdCrwXrX7lS7XuH+KjRGazuLAptC
+         biZA==
+X-Forwarded-Encrypted: i=1; AL+hErFcWL5FbtLvU+JL+fcMiqQrpeMkkNtOc2AXOR1a/HJ8Z0X4h7i8fAHY04lYmMx9eUheB8vUk1e+bZk0SfQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvx2abMnYyQSafPv1vqxC4/oNTsyw31arIfPUyATUo+/Jo3aif
+	y1sylZF0Z+6g5qUBO6S1aMiSSX0gGmSeapKAyVXAk2dCYKJWjKcwE3eM
+X-Gm-Gg: AZFdTZd4/f2vngqAXe6vVFrwRfMhRNdyh+g8KFIFLMvEGc3KQ019EfrMB4VLy/yuU5s
+	/1USZQJxAlSj+X379WxnF/msQHBdDJm/auZTiK1APVQfMVoo6naqCiOxd+TQSxiykYca3NXFudb
+	bvhjFAKzM2QbwJiRYj/nJVE4zJnhmwNQ/yJUxVOYbcK0kIMyapLxfogj11P2BvmA7EpNQSxLOOb
+	agGggbmrGb3BT6XWgwwLWsAcbnWNIl08FxGWodLTtE8KrffE7EhxqjA+3GBpWQAi7u/dNaXGxl3
+	yhaRfnKwmaXdSpJmvukQKQgHNJJnvRZtAJlniuXsUf289cFO7jeVwagNPJUvNd/6d0hjbv6vR/Q
+	Qerd9VO1Wc/GHc1+fNo5vHsQPKiyLdLUY2SRdpZzCEw6k9Zu7MURWf6eQegkce6ed6TcoV+CvQ4
+	aapb3jaJh4ywSAfqMBFbLrOgNNv+PdBOKVfezNwuir/m8SPce9susCUMNy5bykCyhVncHcYSYh6
+	ZhtbND31Dlos5LQVNCtZinbLfGGvKQBo1AGYCbi/8y503YYg+MwfnObHdb6oKN9EcSLxuF37PEi
+	wa+9uf0KN9/5MdDOoJkktBatFiEEN4F508QY/7P38b/isCj0r5g1fNhxaamWzKY9RA6Q7UnxYAd
+	90G9jodn8P1VblyxjyfXlPQxBXohPYEgQ2W1DRohcdkqxfYPKJitmZ5mBL7lTOLiqssOR642f2H
+	Fd29J7cnK/fU/cn49X842STzDJmhSY8dbsHY2BTtWBl6CaPOq+RBXZGrDyjuaRd6qeozCDejPgV
+	gWe
+X-Received: by 2002:a05:6820:809:b0:71b:bfdc:456e with SMTP id 006d021491bc7-73ac8738cf9mr15792112eaf.85.1798491686350;
+        Mon, 28 Dec 2026 13:01:26 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-732d3ee8ac4sm18888364eaf.8.2026.12.28.13.01.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:00:01 -0800 (PST)
-From: Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>
-To: Mario Limonciello <mario.limonciello@amd.com>,
-	Huang Rui <ray.huang@amd.com>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>
-Cc: Perry Yuan <perry.yuan@amd.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] cpufreq/amd-pstate: Ignore MIN_PERF at or above the highest performance
-Date: Tue, 29 Dec 2026 02:29:05 +0530
-Message-ID: <20261228205905.23305-3-farrukh13hasan31@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261228205905.23305-1-farrukh13hasan31@gmail.com>
-References: <20261203130758.38506-1-farrukh13hasan31@gmail.com>
- <20261228205905.23305-1-farrukh13hasan31@gmail.com>
+        Mon, 28 Dec 2026 13:01:25 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH v6 0/8] dmaengine: sun4i: fix callback lifetime and IRQ
+ ownership
+Date: Mon, 28 Dec 2026 14:00:56 -0700
+Message-Id: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-0-1d58e487b30a@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,69 +95,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XOzUrEMBQF4FcZsjaS/zSz8j3ERX5uZq42rbS1K
+ EPf3XRcWLuqEAgHLt85NzLCgDCS8+lGBphxxL6rwTycSLz67gIUU81EMGE4Z5KOH6HgVL9OIU3
+ F0+jbNvj4RlvMMGEBOnMaDHeCGRasyaRa7wNk/Lz3PL/85Aq9QpxWfL244jj1w9d9yMzXu/921
+ sepitozoyVnKj9disf2MfaFrJ2z2KhcH1UFZTQHm4RuLBO52atyq7qjqqyqdFJ7yLpJwe1V9au
+ K41tVVcFyr0H7xjm1V/VWPbxVV9VmY5NzRij2Z+uyLN/Afb7jRAIAAA==
+X-Change-ID: 20261103-submit-sun4i-dma-callback-lifetime-v1-b6192060b76f
+To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Emilio_L=C3=B3pez?= <emilio@elopez.com.ar>, 
+ Maxime Ripard <mripard@kernel.org>
+Cc: dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>
+X-Mailer: b4 0.17-dev
 
-Since commit 0e850278016e ("cpufreq/amd-pstate: Remove the defensive
-check for bios_min_perf"), msr_init_perf() reads MIN_PERF from
-MSR_AMD_CPPC_REQ without a condition and stores it as bios_min_perf.
+On Allwinner sun4i DMA controllers, a cyclic callback can still be
+running when the driver frees its descriptor. Reusing a physical
+channel can let an interrupt from the previous transfer complete a new
+one or disable its interrupts. Queued-transfer residue can also include
+the active transfer's hardware byte count. Terminating one transfer can
+leave another virtual channel waiting for a physical channel idle.
 
-On an ASUS TUF Gaming A17 FA706IC (BIOS FA706IC.302, Ryzen 7 4800H)
-the firmware leaves MSR_AMD_CPPC_REQ at 0xffff on a cold boot, so
-MIN_PERF is equal to the highest performance.  amd-pstate accepts this
-value as a BIOS request for a minimum performance and sets policy->min
-to the highest frequency on all CPUs:
+Patch 1 adds a virt-dma helper for callback-safe descriptor retirement.
+Patch 2 marks the lockless physical-channel owner lookup. Patches 3
+and 4 correct queued-transfer residue and keep cyclic position queries
+short under the channel lock. Patch 5 serializes interrupt handling with
+termination. Patch 6 drains cyclic callbacks before reclaiming their
+descriptors. Patch 7 retires interrupt state before channel reuse.
+Patch 8 limits IRQ redispatch and wakes waiters after termination.
 
-  amd_pstate: Found Requested CPU Min Frequency of 4300902KHz on CPU0
-  scaling_min_freq: 4300902
-  scaling_max_freq: 4300902
-
-The CPU then stays at its highest frequency, also when it is idle.
-This BIOS has no "Requested CPU Min frequency" option, thus the value
-is not a request from the user.
-
-A MIN_PERF value at or above the highest performance is not a valid
-minimum.  Ignore it.  A MIN_PERF value below the highest performance
-continues to set bios_min_perf, as before, including a value that the
-previous kernel left in the MSR on kexec.
-
-Fixes: 0e850278016e ("cpufreq/amd-pstate: Remove the defensive check for bios_min_perf")
-Signed-off-by: Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20261203130758.38506-1-farrukh13hasan31@gmail.com
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 
 ---
+Changes in v6:
+- Ignore stale half-transfer status for contracts without half interrupts.
+- Dispatch channels waiting on a physical slot freed by termination.
+- Link to v5: https://patch.msgid.link/20261219-submit-sun4i-dma-callback-lifetime-v1-v5-0-7f67d9962409@gmail.com
+
+Changes in v5:
+- Document the retained descriptor's list requirement.
+- Ignore masked IRQ status on both interrupt passes.
+- Retry waiters only after a channel in their pool becomes available.
+- Link to v4: https://patch.msgid.link/20261215-submit-sun4i-dma-callback-lifetime-v1-v4-0-e71a5e5a8994@gmail.com
+
+Changes in v4:
+- Correct queued-transfer residue and cache cyclic residue before
+  adding the interrupt-side virtual-channel lock.
+- Batch completed-channel retirement and avoid claiming idle channels
+  during redispatch.
+- Track waiting channels so the IRQ handler can skip unrelated virtual
+  channel locks.
+- Reclaim non-cyclic descriptors at termination; defer only the active
+  cyclic descriptor to avoid accumulation across repeated aborts.
+- Rename the helper to vchan_terminate_engine_owned_descriptors()
+  to describe which descriptors it retires (Frank Li).
+- Split the READ_ONCE()/WRITE_ONCE() changes and the IRQ locking
+  changes into separate patches (Frank Li).
+- Rebase on dmaengine/fixes.
+- Link to v3: https://patch.msgid.link/20261119-submit-sun4i-dma-callback-lifetime-v1-v3-0-3935aef58db9@gmail.com
+
+Changes in v3:
+- Leave prepared descriptors with the client during termination so they
+  can still be submitted after synchronization, following Frank's review:
+  https://lore.kernel.org/r/av8mu_ZFxNKSgFTK@SMW015318/
+- Link to v2: https://patch.msgid.link/20261115-submit-sun4i-dma-callback-lifetime-v1-v2-0-fb7d258702f8@gmail.com
+
 Changes in v2:
-- Reject MIN_PERF >= highest_perf in msr_init_perf() instead of
-  ignoring a populated CPPC_REQ.  v1 broke kexec because
-  amd_pstate_suspend() leaves MAX_PERF and DES_PERF non-zero.
-- Link to v1: https://lore.kernel.org/r/20261203130758.38506-1-farrukh13hasan31@gmail.com
----
- drivers/cpufreq/amd-pstate.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+- Add a shared virt-dma descriptor-retirement helper before the sun4i
+  fix, following Frank's review.
+- Retain all collected descriptors until synchronization, avoiding
+  provider-specific cyclic checks and preserving repeated termination.
+- Retire pending IRQ state before physical-channel reuse and acknowledge
+  events under the owning virtual channel's lock in a separate fix.
+- Link to v1: https://patch.msgid.link/20261103-submit-sun4i-dma-callback-lifetime-v1-v1-1-4c5a0653104f@gmail.com
 
-diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
-index d2d7c11..71362c5 100644
---- a/drivers/cpufreq/amd-pstate.c
-+++ b/drivers/cpufreq/amd-pstate.c
-@@ -508,7 +508,7 @@ static inline int amd_pstate_cppc_enable(struct cpufreq_policy *policy)
- static int msr_init_perf(struct amd_cpudata *cpudata)
- {
- 	union perf_cached perf = READ_ONCE(cpudata->perf);
--	u64 cap1, numerator, cppc_req;
-+	u64 cap1, numerator, cppc_req, min_perf;
- 
- 	int ret = rdmsrq_safe_on_cpu(cpudata->cpu, MSR_AMD_CPPC_CAP1,
- 				     &cap1);
-@@ -533,7 +533,8 @@ static int msr_init_perf(struct amd_cpudata *cpudata)
- 	perf.nominal_perf = FIELD_GET(AMD_CPPC_NOMINAL_PERF_MASK, cap1);
- 	perf.lowest_nonlinear_perf = FIELD_GET(AMD_CPPC_LOWNONLIN_PERF_MASK, cap1);
- 	perf.lowest_perf = FIELD_GET(AMD_CPPC_LOWEST_PERF_MASK, cap1);
--	perf.bios_min_perf = FIELD_GET(AMD_CPPC_MIN_PERF_MASK, cppc_req);
-+	min_perf = FIELD_GET(AMD_CPPC_MIN_PERF_MASK, cppc_req);
-+	perf.bios_min_perf = min_perf < perf.highest_perf ? min_perf : 0;
- 	WRITE_ONCE(cpudata->perf, perf);
- 	WRITE_ONCE(cpudata->prefcore_ranking, FIELD_GET(AMD_CPPC_HIGHEST_PERF_MASK, cap1));
- 	WRITE_ONCE(cpudata->floor_perf_cnt, FIELD_GET(AMD_CPPC_FLOOR_PERF_CNT_MASK, cap1));
--- 
-2.98.0
+---
+James Hilliard (8):
+      dmaengine: virt-dma: share callback-safe descriptor retirement
+      dmaengine: sun4i: mark lockless accesses to the physical channel owner
+      dmaengine: sun4i: keep active byte count out of queued residue
+      dmaengine: sun4i: cache cyclic residue outside the channel lock
+      dmaengine: sun4i: serialize IRQ handling with channel termination
+      dmaengine: sun4i: retain cyclic descriptors until callbacks drain
+      dmaengine: sun4i: retire interrupt state before channel reuse
+      dmaengine: sun4i: limit IRQ redispatch to channels needing service
+
+ drivers/dma/sun4i-dma.c | 274 ++++++++++++++++++++++++++++--------------------
+ drivers/dma/virt-dma.h  |  30 +++++-
+ 2 files changed, 187 insertions(+), 117 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/vkoul/dmaengine.git fixes
+change-id: 20261103-submit-sun4i-dma-callback-lifetime-v1-b6192060b76f
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
