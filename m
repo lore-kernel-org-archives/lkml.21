@@ -1,106 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467826;
-	b=XJTXEod4MMzn74+IjCN9/ECSzgLdfM/aZnyBUdyBxN91tAy5YHIwD3n9UwtF/ogjp9RG
-	 Hdz7TleVH6fvIILiGIkZDl5Y1H6lyUh1LCf8pq/2PQLarRzgiRrXFP0IJ/gaWa0+kcvrR
-	 EdCLHeCdoX+Z7HJ+9JJXB4+i/SUNh1YKZl/bwxxloctBmLEiiy6kodQXfPlz53YzJAl5d
-	 GyxSYSid5FNsKEeAOEMQoIDrJTU1Hx403RLoBDXZ//DdB80f8CtiJHeH68aALOiC5yCe8
-	 tOFfgYkbI7o7UiMHJ+E0hVJXCV+G0rvP1LwHgiGsFSXsYtOupOE0J+pc2s8SMltskPw==
+	t=1798467831;
+	b=o8FZsrPFgKR2bmhdPLkqrwBEufWWXtDLXesU2iHkkLCr7NInvlyfLGKdc3/9ZDONUQSx
+	 Hi+fny703NWrXJFAxXFWk44WXWCoRWO5TQ/8FfgmbOSnv6i8Jcmb/9ROAPS/xCvLAcdCC
+	 VwdMojxGu/QxbRoxx1e5XT4ky5TAaLqOkl5L05jL88ba7B7qGnMllw61wXRzTrs01lEAl
+	 CvzrjK/1WNz8co38tvtfDMOvtOevpWC2TA6mzAjKHw/tOmNVLqrQ7ZLk+EoIWwUhLcCkY
+	 wE716U+KUYL16RAuEqDAxVLwaTpfeC0LmFylLiZ+BJB3TKIe9naB9UMutfBep4IxwBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467826;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=T7VQzYA0KyFijIcZnOFK0XuLp4ioqLH2vy/z/4rM8wg=;
-	b=NhJR1SYZAVx/YesXbScYRK7aJ+QYb8zC11r67BWkUKFvRdvzqZn+oBUgbtBD5swHzNjv
-	 Oe6tx31X3PI+NnDhbWMuBlH+CnAsMv05U3LrZK1D1jrD4Aqrf8sKxVU5j/5ZWSBytAnB9
-	 114NXICa3IFtHMMYtmqgoVwZ9rxIO7qwFL3ciXZHjqwrfPDfZY1LkghYiFqr2Z19pOzJZ
-	 z5YYPgJ5tI20WdWwlhAlBhGarzUxssQqGHR0m0XhnpgXyrLF4tnqH9SVMeoVBuea1ISjp
-	 klOCKsz+wMKKSuysokPEUEzT943tFzescrrFLQQWR/Gcu8kYHni7JwU+mdoQwW/K5pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467831;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Scanned-By;
+	bh=md7hNrohXx9HyZQNCy2ZMDipw6hWz/xmuDoo1mH5/0o=;
+	b=tkXjacK3E3q04sMsoW2dcgmTwR8+ReLk3+ncxEStcihoHIZZ0qNI6MVJKaK0kQ47d0Zr
+	 MURvoFUoGy0mwqzUIYXpsIG5u5FcIMONDf6DAWZ5XJ5rtCMzI/Kxw2Mv5hagU5LbDNYvh
+	 kYraGgdwPgos9YngIZeD741GRxtLhy709JeFuSUQVGaGdzZh568ir9yKXEJGKqWpqYM8z
+	 pSwUfl5IEjKrbA7LvIs1S1CuaUCYSRkTlzlbLrymrEA3Ti1YFPgAfZleR3zK97gSVgHtb
+	 9AQ2/SOZ9qEPxjokN9FkbBQGMM77VJp/G5vtJrL0M5LmmEPkYvZwQFNpdsiy2HxsBsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cpuLv5Ke;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ACEsboyR;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 233CC606A68B
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 233CC606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74B3606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:23:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A74B3606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cpuLv5Ke
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c59f8a10782so570176966b.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:23:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798467824; x=1799072624; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T7VQzYA0KyFijIcZnOFK0XuLp4ioqLH2vy/z/4rM8wg=;
-        b=cpuLv5KeeltUp5wCRd2UR0LxtN9rheihGa7Rf9YsIHcrFvSkx3Xo3lFLyR3tJxHk7B
-         6kJcZPEXHXUH0bbXL87v9StnvAvGYRBgiKClGGI7O2KEXYqfwjQ56kPXj752bzA2tOua
-         6D0npb68vyuupKczKWZpnw2hfww23LnkwlwgkWB/viLOAGNxqVG1g4kkqqLWC8W4BycO
-         xGX5HxxXdZ4xa9UY4wJiVBMW1DXkttvEE5MwLNYtDN8cFYcAQR6kLYrFZDEKa4o6mtmb
-         UCivZRr5NNbhWGYF2jMUcwAeflnOfuB1jsqepBE94MGw5fL4fqI/5V8kqyCQ9nPMQtzj
-         H1Aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798467824; x=1799072624;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T7VQzYA0KyFijIcZnOFK0XuLp4ioqLH2vy/z/4rM8wg=;
-        b=VzV7ZWjRJovNiXois/+XYPrTOXDWp0oFKXoE5nF/03J/ZABQFecH8WP+IyhLxZf+Es
-         UQU9tMWJsLTuMOYg0YUj9FpETa2ocyt14QWXZwZq8g82laM62fwXBc2lkxBwn53Nousa
-         GotPD79fHezuysPssOw9U0vveo5F9T5r2X2++ZsESi/RTk0WFF/rDH18ICruw71nwABW
-         ANr7+bE3dUAx56n5mPJAGg4PxDrUwYfpoROdTNNaNZHw9QHabUz1VKvJRI8BI4Atw8Ab
-         8QwxNdu/YVE6L4ArVuxsp7MdKRKKumLelYZEz+o0FVap4ZfPEfDXpB7vxxP9byxELe2f
-         gEdA==
-X-Forwarded-Encrypted: i=1; AL+hErElqrUhLW1pI2OYbRKQkEJooHm4aB9vssvZUUKZ7Wz3gfDzwz2EN6WT40MRntfWvRKZpFkP/OBnHl/CvMI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGPr8ADdtLJNfDcTHDVCLDyILRgYEOcxyC0jmgzUNVzMxppR4/4
-	Xgtol8fqw6B+L/RZq+Cnin+pHDOA3ZWzndFYaEc8pZNt3L9cOejHvvVZssTZXqai/w==
-X-Gm-Gg: AZFdTZeuy6hysJWmAyGK6M1NOk0Qw87Qx6sOJwCuukBI7mzV+jwSH9BjHHx082yV+xG
-	AtKq1EOGKm2YFO/tHjZy5yRCt/JdjYyPgW78xM3eSaH6Hql8bRGGYdeI01Y4qWSPdP9rr4V8pjf
-	zoOLC0i5gMSjYKj+klDg9pZAqGaxYqMvKY6GIUK/r74K+VKRwnQ9ReC0yXOP6LWmxQFDXiNX36o
-	o8nlwSn2gEnBL6mRtoQa4dRAwN0fy1XX4Syu3kaDZgaclkagSb4LkowqxhWzx1N1sqf8jdcxTG+
-	nzpenrvk1kf/sbtjBQNVxi8PdapZuh5VFtbujRF9MU7hcK2VmbLgt9jxczuNzsv3GXd3E60jgUI
-	RWuyXBDeUQBPxB4S9EGBF6hzD9Qy9uN20QE4js+bWCbjV6SRsH5PaWhZYaCNWN1hyBacP7LDSOA
-	QV4H3v3IDGdBqRlX+pAIuEhuDl8YYChmGeYx9wkJ2UsVzHfndf8sjb7FJWU4vI8+YA+k1/gUDvi
-	MEN4xkB6xSCaHwpG0jZ69ylRyZL8LBkdjR7X3IuRVzj5JR12rx081WivqeM7cNOMiGfFLa5jCPn
-	h05TA2T/56xOo24Ia2MnTHqNMCOXKwk39lg4CEtc4gDUD1WYJUzpPYiLhtkBFv/IJ4r+mdIHZxf
-	mvGbKg9xPToaJlkg3ULE5ILW328u+Z1msQAyUlAN6LAZ+Jb6Fq0vPcHJ0HUkvBGto35ecnJ0t9W
-	XNkk2ZvIducTu74kKbqGbV927w60d8OxhqMs/y/vYpR3c9hlMpfbjlQC58aRRxoZ2qNqvIolZOf
-	5OnTEj6FMMUK1d9MuMMf7tqj6JuhUsxItcwbWzHNWC2k2OmgDB6qRvj+KAWkigdiQYnRWUHLy6X
-	sw/6p1WUaKf/MhSP9qgkU+5JsHzNIs6rBV7LUNv8gCTrUmAWLfMRume/N0g4YlA=
-X-Received: by 2002:a17:907:96aa:b0:c3f:153a:865f with SMTP id a640c23a62f3a-c59ea826446mr1216854866b.40.1798467824516;
-        Mon, 28 Dec 2026 06:23:44 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (p54aff347.dip0.t-ipconnect.de. [84.175.243.71])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ec44sm764465866b.80.2026.12.28.06.23.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:23:44 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: christophergriffin05@gmail.com
-Cc: jjohnson@kernel.org,
-	linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	baochen.qiang@oss.qualcomm.com,
-	rameshkumar.sundaram@oss.qualcomm.com,
-	tamizh.raja@oss.qualcomm.com,
-	nico.escande@gmail.com,
-	john@phrozen.org,
-	kvalo@kernel.org
-Subject: Re: [PATCH ath-next v2] wifi: ath11k: report TX retries in station statistics
-Date: Mon, 28 Dec 2026 15:23:42 +0100
-Message-ID: <20261228142342.1262144-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAKobHXD0bAM_Wt9-YH05_P=QAzsD2KNWP9zrimkm2M7HWZ6ZLA@mail.gmail.com>
-References: <20261222201106.1923711-1-julius@bairaktaris.de> <CAKobHXD0bAM_Wt9-YH05_P=QAzsD2KNWP9zrimkm2M7HWZ6ZLA@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=ACEsboyR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798467829;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=md7hNrohXx9HyZQNCy2ZMDipw6hWz/xmuDoo1mH5/0o=;
+	b=ACEsboyRpvPVpUgJGt7Q+ooQvLf0csr6ZhORVwKkencbiP74U+iw6JnWsVZBh0GvegMmwP
+	Ng/O8s4BcfRUnNYcnIf+KKJ3oQklcFsx2muobX66diGoX8DRJIJhyFIIv0BbgqZokc+LxC
+	5aFMA+CILa5cqQ6T4gQsDOnw4ZyYBlQ=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-592-MlaeJ7gLOhKXCjxIXcZQpA-1; Mon,
+ 28 Dec 2026 14:23:43 +0000
+X-MC-Unique: MlaeJ7gLOhKXCjxIXcZQpA-1
+X-Mimecast-MFC-AGG-ID: MlaeJ7gLOhKXCjxIXcZQpA_1798467821
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 903FD19560AA;
+	Mon, 28 Dec 2026 14:23:40 +0000 (UTC)
+Received: from ipedrosa-thinkpadx1carbongen12.rmtes.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CCE4B1956088;
+	Mon, 28 Dec 2026 14:23:35 +0000 (UTC)
+From: Iker Pedrosa <ipedrosa@redhat.com>
+Date: Mon, 28 Dec 2026 15:23:13 +0100
+Subject: [PATCH 2/5] phy: spacemit: export USB3 port init helper
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,34 +73,92 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261228-usb3-phy-driver-v1-2-afedf9d632da@redhat.com>
+References: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
+In-Reply-To: <20261228-usb3-phy-driver-v1-0-afedf9d632da@redhat.com>
+To: Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
+Cc: Inochi Amaoto <inochiama@gmail.com>, 
+ Junzhong Pan <junzhong.pan@spacemit.com>, 
+ Chunyan Zhang <chunyan.zhang@linux.spacemit.com>, 
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Iker Pedrosa <ipedrosa@redhat.com>
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-Christopher Griffin wrote:
-> On the IPQ8074 (40 MHz) v2 counts too many under a full TCP load:
+Rename the static k3_usb3phy_init_single() to
+k3_usb3phy_init_port(), make it take a struct device for logging instead
+of deriving it from the lane group and export it.
 
-It does on my IPQ8074 with the same firmware too, by less: up to 336 in
-24 runs of 12 s with 545 to 173194 retries, to a VHT80 1x1 station. The
-largest gap came in a run to a station that had gone away: v2 counted
-5523 retries and mpdu_requeued did not move.
+The dedicated USB Port A PHY driver has two separate register regions
+instead of one lane group, so it cannot reuse k3_usb3_phy_ops directly
+and needs to run the same register sequence per region.
 
-> I don't know why the IPQ8074 firmware reports them differently
+Signed-off-by: Iker Pedrosa <ipedrosa@redhat.com>
+---
+ drivers/phy/spacemit/phy-k3-common.c | 9 +++++----
+ drivers/phy/spacemit/phy-k3-common.h | 1 +
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-Here the difference is about the number of PPDUs that wait for a CTS
-(response type 5 in the flags of the completion TLV) or an uplink MU
-response (type 4) instead of a block ack: 5520 MPDUs and 5528 such PPDUs
-in the run above, 340 and 340 in the load run with the largest
-difference. In both, every PPDU where the TLVs differ has mpdu_success 0
-and an ack_ba count of 1.
+diff --git a/drivers/phy/spacemit/phy-k3-common.c b/drivers/phy/spacemit/phy-k3-common.c
+index 0b289e63db99..0dbb55982aa5 100644
+--- a/drivers/phy/spacemit/phy-k3-common.c
++++ b/drivers/phy/spacemit/phy-k3-common.c
+@@ -135,9 +135,8 @@
+ #define PCIE_PLL_TIMEOUT		500000
+ #define PCIE_POLL_DELAY			500
+ 
+-static int k3_usb3phy_init_single(struct k3_lane_group *lg, void __iomem *base)
++int k3_usb3phy_init_port(struct device *dev, void __iomem *base)
+ {
+-	struct phy *phy = lg->phy;
+ 	u32 val, tmp;
+ 	int ret;
+ 
+@@ -215,12 +214,13 @@ static int k3_usb3phy_init_single(struct k3_lane_group *lg, void __iomem *base)
+ 				 (val & PHY_CLK_PLL_READY),
+ 				 PCIE_POLL_DELAY, PCIE_PLL_TIMEOUT);
+ 	if (ret) {
+-		dev_err(&phy->dev, "PHY PLL polling timeout\n");
++		dev_err(dev, "PHY PLL polling timeout\n");
+ 		return ret;
+ 	}
+ 
+ 	return 0;
+ }
++EXPORT_SYMBOL_GPL(k3_usb3phy_init_port);
+ 
+ static int k3_usb3phy_init(struct phy *phy)
+ {
+@@ -228,7 +228,8 @@ static int k3_usb3phy_init(struct phy *phy)
+ 	int ret, i;
+ 
+ 	for (i = 0; i < lg->data->lanes; i++) {
+-		ret = k3_usb3phy_init_single(lg, lg->base + lg->data->offsets[i]);
++		ret = k3_usb3phy_init_port(&lg->phy->dev,
++					   lg->base + lg->data->offsets[i]);
+ 		if (ret < 0)
+ 			return ret;
+ 	}
+diff --git a/drivers/phy/spacemit/phy-k3-common.h b/drivers/phy/spacemit/phy-k3-common.h
+index 49009c3c313a..ae0de39e8134 100644
+--- a/drivers/phy/spacemit/phy-k3-common.h
++++ b/drivers/phy/spacemit/phy-k3-common.h
+@@ -23,5 +23,6 @@ extern const struct phy_ops k3_pcie_phy_ops;
+ extern const struct phy_ops k3_usb3_phy_ops;
+ 
+ int k3_phy_calibrate(struct regmap *apb_spare);
++int k3_usb3phy_init_port(struct device *dev, void __iomem *base);
+ 
+ #endif
 
-> Taking the larger of the two fixes it here:
+-- 
+2.56.1
 
-It is right here as well. With it iw stays within 13 of mpdu_requeued in
-the 24 runs, and shows 3 retries for the station that was gone.
-
-> No PPDU had more MPDUs acked than tried, so the "if" doesn't change
-> these numbers.
-
-Two of my runs had one such PPDU each, and without the "if" the counter
-goes back there.
-
-Julius
