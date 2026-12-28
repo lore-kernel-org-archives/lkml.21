@@ -1,100 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798447779;
-	b=u1ZqgWuZFV4daiN7Im8oRNt8GAnX/Bsn2lPMcC1wIWhG5db+GyC5FM27lgFOh3chOqSu
-	 3UywlWdb212RlfTuUyjFfdBJg2PBRcCP5KdFzqCvGD427ffvNvMTrCyzgoparoDPI5xlO
-	 tpvDisqlJ2kuz5t7dTbJEXDhY7M2H8ok/68MEE39IjgKYz2kzE92Dq/94BKlU8gPsdf5S
-	 TZW4j89mc0urh1S5A0VeFfqcCoV84EkxIsFCW9wphb5o7mmmgPeps4WEfLZ84/A1oybwc
-	 47wWeNucQHaHorU5oYTz9EfaEWMiHa0EWvxhCOhyAQCGm7/mXHs529p499kL7IXVNOA==
+	t=1798447832;
+	b=1b8m3U+WhOz634Ae0zFPXSbG5XoYNtwf63ylBQ/ejapU6S7RcqlXKyKWTKYcqO3ziE51
+	 HUkkZhfD3AgBiWhQBtWsjzPUUDq73eyvgKFGn4+B/kedtwrAK8lSeFGBnTKLE7eVGYvfY
+	 LPl/AuPejxtwMcVTPgjowW+/XMjwm/2wR1YtMYaJqXKt5G1gFjTddA+cvtqA5ItD1J0KN
+	 kY0GFN0N1DXqd93e4x+Jm3F1FJcuJbgENfpHj8HhNbtuJtKENjrAWDWaQ2woHJGuBmYwI
+	 6yFPIOCU0yxmcAfXzZ8HqyoDTqgsE0ESpDr//ZV65MV1dR2qH1gtCOpctxIbNVAdYEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447832;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=x6sSeY0v7FVkzY8R2X5EJYPznywszx8ILrd7a7tiS08=;
-	b=FDIkoVQuXZo8xfS+jJqMZi0ifyMf9VqOH8gioSc+PN3izv+wLxofh30Yh72AmEJ/eBIq
-	 rMyoY8NntTcm4oSbWrHqBdWolUypBM9EcVx43WB978eL0RC2R/CdN16UetcUdx/pUd2h2
-	 BPHMTirQPbG9ttL2i9EXQALrWNhxqilHdG1+cKij2xDdSOQq/2DDPZvQS52s0daxkTBx7
-	 sTeMI835WSe+Y0qDBJQodCWUPKVhmjniVat8zQWUg7YfBnd8rAl07xBXGdzwaOYHth4vl
-	 LzjSzsH+RXZplzoJMtS8mNJci4Lx/E9gilRCr0BJwSjO8Wq50CSNICKT/av14x+NyrQ==
+	bh=Sjj/k0tNfJUUXRIFlvY41S9JUzV7owYbBsr9NdsGtws=;
+	b=GBYIn7llYhDaCsKRHJGVMuctzA6Rp9mJ9yCJZGbSW2zHtiRpGqoKdjzV5tDk1wDgvY2V
+	 w5ES0N2yzYET9rG96zB4iyAd2NStnlLePDcyX5lOCz9TLGi9N9CPrQJ1C0bYXcUCr2fKw
+	 aF3zca1k5KakvCNiG3id66HGQt3V6UbarTxlJ/YCbNIVhvuwkhAHCsDPG0kvhLa25p9Dc
+	 M3nuFvvK1wfSngHRwLwB6lbII4vZWCH8TI8YtGnYk/F5hagDzbC2rr42GWFOFAvU6kvOo
+	 AICpNpTxVr6m3XKgs2lm5CgxqEufvGcGiBtRpj7KwjDee/1cxKx1IBVb0Z7ZgngXdtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cbcicada.com;
-	spf=pass smtp.mailfrom=cbcicada.com;
-	dkim=pass header.d=cbcicada.com header.i=@cbcicada.com header.a=rsa-sha256 header.s=google header.b=KqdJgTYO;
-	arc=none smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=boXBWNH4;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E6C8606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:49:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E6C8606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cbcicada.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbcicada.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2185A606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:50:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2185A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cbcicada.com header.i=@cbcicada.com header.a=rsa-sha256 header.s=google header.b=KqdJgTYO
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-86621a2b4b8so2484772a34.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:49:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=boXBWNH4
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce46f965939so575857a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:50:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cbcicada.com; s=google; t=1798447777; x=1799052577; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1798447830; x=1799052630; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x6sSeY0v7FVkzY8R2X5EJYPznywszx8ILrd7a7tiS08=;
-        b=KqdJgTYOt5R8gIbYnpdA7YC+lLFuwpkyLi4fTBqkPiTUE+JrdAMVxf+hPsRgOIqTym
-         ZszhO9t8hTNov6hHjWWvlD0juSiSrfPALy99EqG128BkfTZ6s3ZQqsx43OLY95Cu36VO
-         Gm9NxZGZqIVyQUwN5bzipW0hu9I5w/WT05r36KByVvThojdqfg6LACQtGuKATs6E4cyD
-         se05PvwxxFNtF1TOefIlgm9axJ/221HxCF3E3vpTHgxVCjZuLeyS7dLs8cmT/ek2Rwmz
-         lMb+HrM8TbtEFPGZbZSGfxVep3X0bgksDmRAH6Q/aqdSwqpTlXXAkt4/eaNpkjsLVlOh
-         8fGg==
+        bh=Sjj/k0tNfJUUXRIFlvY41S9JUzV7owYbBsr9NdsGtws=;
+        b=boXBWNH4L85UByQEzbI4Oi+Qpix7KPFDBZm4UOnHrZ4roHitgdXUvVwHoYVyzhFGgz
+         je26fblxi/iWNojGmcfh3sjCMgYWjY+bo+DdfV4N+unG95XyWSRnI3izKMjJa1EBTTmv
+         GHERM2F6qeoRP7icyI1RmKnI1ebiJf1OqWgA8AVP17OyeoYT06OvjcBkzd5OidVkrBi1
+         cMoeOrmxQ+JdTkQPjZGxTm7+MI9TiBdIpo7Uc40Hr/8mf61y6pFqk92MxKwP/k4dOFbV
+         zwnuRAYS3fTqtK0gWUBWXWuYLKuemQZ2ax6zCq2AJFQrOMfF1npGcijbncx3IKBhE319
+         RPlw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798447777; x=1799052577;
+        d=1e100.net; s=20260707; t=1798447830; x=1799052630;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=x6sSeY0v7FVkzY8R2X5EJYPznywszx8ILrd7a7tiS08=;
-        b=YP/ZLJ7a99xVVmfAcETdXBZv4PlDjXGVZDZQS8m4NI2dhg3dmKHEh+5mzXlMqEPO82
-         C5IVH9zHuZ9ztBCatsoFGjzUWS0N76tw6S70SWz2sMrhlLAQEY20ifEa/QikHTLgCZ/X
-         4XDeCxaT8CEylRiajXgT9zr7J8+7kGy6kYWaEDUqEzeDODMzhXxysDh4hRIz+3SoIBe2
-         m72gXoKuDgeBj/OnZaagfuwgTfeP0MwqOzPUE/DMh4xaH2y/X18UmDg4VM43UtU32aTi
-         2ZsSzqCLUGwbhX0wsamiqu9cto1c5Mu4tVPaf0P128HB67oEc0Un7oCyo2/aCvKId1Yz
-         epMg==
-X-Forwarded-Encrypted: i=1; AL+hErER3BR0DZIiw5lGHYGYNM23v76eOiPGNGuoV4l1ip7JDUhBBqB3ospSTDOm3OEVHmeEyzCgzpvTfWohISQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhjqz5JHOXbLHbuAtk9kVUQOKv94dmSC/NZQIiJ9zvZ/U8KqB8
-	0Ol1f61FXH+4Pgdzab3Vi6kYjSqIAl1y+H/jFKEeOBLz8yiRp/w4Pb4SV4k3UqqQHpaZ
-X-Gm-Gg: AZFdTZdniqWeoLqFEm0k3I155humJKVGMOJ8ZPWR5C4m+FvxNjawKO5SudXRNPkm1i2
-	TvDkP4sjPwQDU+9gw+sLD83am6OMPyyUxSK2EFZOWR9gFYgioMRvbjJzGr2CydG3n2gX24QQNbJ
-	q7tq9/y8szF4hc9vk/Iw28Ur84i2P1mUEmgiZ2Nj9knsHSenICPT6JXx4h/f+33i5Y0HOSfTSuG
-	TX9wu+9yChI0hCPOdG6SErGwgRPH8Y5RHTQzPE6Eg67OUTu2NRsaIWN9H50EFY3Ys2+xvi0Yi3L
-	Tqe1c9lPOAsZQ8VWu750Xjj32x1XMd2YymbAdr6wAGearvEeGWxQWZnlV6xEANKiyn7w86aJef/
-	I1w5zKtsSzO/XdSGWhbqJU6eAJ+F8Qe26AA9sjVbjRQSbGW9/VoDOZ2zRRgYHXk4J0lGSANJJxP
-	uHWQ/+PhsGWwA74IOPAcZRPIltiK3/m3PDoB9b0iStNS9+Jn4+MLmx/wLIhNk2sjsG7PlTvM6oc
-	yE2sxSRJruTMTD3N03TDS6YB5GPvdmXjys6QXK4ZupF2x2mmcXAzTruzKRnASeT0BvYJfjP7ihK
-	W8u+fj4IqvtrKWLqLBK8z3AD7VLIyGYzv/KrUN4nWXljoGJ6TEUNj6iRMJ8YSvwdE9ZfMTRD9L7
-	rpAo=
-X-Received: by 2002:a05:6830:2707:b0:85e:f43c:48ac with SMTP id 46e09a7af769-86684074522mr17083171a34.17.1798447777198;
-        Mon, 28 Dec 2026 00:49:37 -0800 (PST)
-Received: from fedora (sigpwny-purple3.acm.illinois.edu. [192.17.239.79])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8685088346bsm4430779a34.25.2026.12.28.00.49.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 00:49:36 -0800 (PST)
-From: Henry Qiu <linux@cbcicada.com>
-To: linux-integrity@vger.kernel.org
-Cc: linux@cbcicada.com,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
+        bh=Sjj/k0tNfJUUXRIFlvY41S9JUzV7owYbBsr9NdsGtws=;
+        b=it2s5hvrHjCsKc/qZRvk4P+rP1GsHzKwNqgb6dohKTTOClNruut9TQzWzJLXN+7be8
+         I5LpPynj5bcAnUNFyvQQ+QnTF4bqAouhnqNWB6nUvDe9ZZNJKHqTmsG2mO8hUDDuEkt2
+         dnMaNAligMIj37vtbzIaP4QFZESPEpK9oeUR1Y2w6exhLkN40POthYtGfriXwzWC2V3k
+         BmsccB8KR0z2tAilCIHymQo4uGheke5v2ZAdKI4j3bwYmxysqxx7u/MQmfdAMxwlG/gu
+         KVNqFM4uQUVKT1VS/7qVgkndpo2NSvb6aqLpawY7fEGQCpZHTCvEgLojBApRKjX2JlHl
+         OU5w==
+X-Forwarded-Encrypted: i=1; AL+hErEjyTqivlCpnTQsAnBpBgRBhhM7CTKtT7eohHl73HIv0OHM0xoQ1qPCrhpHOjnxQy/TPpioy/o4h2DIF/c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtlL6m7vJenBdTHNRh84ZTvJLm62mR7Oeu2xcxVyeX8m9UBAiU
+	rEJ5JlGHERJ1bIHkzLSd57bqLFe+q7b0U2gCd8PQLsLyK9pfpiauObzWjwAGfRw3dj8yNNgP1w0
+	gg/1r
+X-Gm-Gg: AZFdTZfw9bijgfO5I+19Qx2ol/YDD93XO8pvN7TGAAhbvPKRs55ITSpjHICh2NJCMOW
+	9FjWO5sxIDReCraoNGgN5lYtI5v+CRq59bKfgCN5BrDn5gt06k4Tc4fIR9zc82cx070riduxKpd
+	1AtIAqOVunUjnDbACCVbSMMpiAp4prCPOGhYTlobWCdGaL57v56crRxlFOsVmx9Ro74MGVCJAP3
+	Ag1XW5LDAQgPKR7CT6iSahDmcg0TTwfqf9r4QDlb/MYMum6zYi1zkZUDuPjdPWYx1uL0eL3IPfO
+	bdJ+5PgJTWSHy6uWG+GAm4SL9um+TblVjD7g7gMS6yroQPswUIKBQJQx99D4BOpnOSgJtP55e0b
+	78ktnmJz1jQnCF5Kuv4LEFv87PQa9zVp6GvGrjvkM17fG5pm3KpfydDube461EjQC1NdnJxGkTz
+	KwXFAo4kem3Yk91H7iNiUQPhwuVkKNVZB5KkEB0scWC7J6Wl9Khf3RbKtz9ue1KkWw+nc4McmfO
+	CU4iBA8i82RPy1RkZ8ztRyGxmHu63T0eQJRqF8TyN2ablXplysdoGgOc4EkB9GSppXJYnRlFAD6
+	bbPXhqPO6a/YySLTdkwjP2qfUga03Ql2uFVOHZO5a4tXN0RaL4uejeK0CREjdSSRjWkUA8KUFAc
+	0SZuaF/WP3P7af7XL1b8nG1Ea2w==
+X-Received: by 2002:a05:6300:210b:b0:42d:9fd6:6e84 with SMTP id adf61e73a8af0-430dd41b95cmr17248708637.50.1798447830290;
+        Mon, 28 Dec 2026 00:50:30 -0800 (PST)
+Received: from FJ7FR2JRQ3.ramaxel.com ([63.216.146.178])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4533f8d57sm10190731a12.25.2026.12.28.00.50.24
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 28 Dec 2026 00:50:29 -0800 (PST)
+From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+To: linux-crypto@vger.kernel.org,
+	ebiggers@kernel.org,
+	Jason@zx2c4.com,
+	ardb@kernel.org
+Cc: linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: [RFC PATCH] ima: measure BPF program load attempts as critical data
-Date: Mon, 28 Dec 2026 02:48:16 -0600
-Message-ID: <20261228084816.60894-1-linux@cbcicada.com>
-X-Mailer: git-send-email 2.98.0
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	tytso@mit.edu,
+	herbert@gondor.apana.org.au,
+	yuanzhu@bytedance.com,
+	cuiyunhui@bytedance.com,
+	davem@davemloft.net
+Subject: [RFC PATCH 0/5] riscv: Use Zbb and carry-less multiply in scalar crypto paths
+Date: Mon, 28 Dec 2026 16:50:17 +0800
+Message-ID: <20261228085016.2822-7-zhangzhanpeng.jasper@bytedance.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,274 +110,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-BPF programs can change kernel behavior at runtime, yet the IMA
-measurement list contains no record of BPF program load attempts.
-An attestation verifier cannot tell from the list which instructions
-were submitted or whether BPF verified a signature for them.
+Motivation
+----------
 
-This patch records the instruction digest and signature verdict at the
-existing security_bpf_prog_load() hook. The digest uses IMA's configured
-hash algorithm. Loads rejected before this hook, including those that fail
-signature verification, are not recorded. The hook runs before the BPF
-safety verifier, so the verifier can still reject a program after IMA
-records the load attempt. The measurement uses only data already
-available at this hook so that no changes to BPF are needed.
+RV64 CPUs can support the vector extension without providing the
+vector crypto instructions for GHASH or SHA-256. RVA23, for example,
+requires V but leaves those instructions optional. Without them,
+the kernel falls back to generic code even on CPUs that can perform
+carry-less multiplication or word rotates in scalar registers.
 
-Hashing the instructions directly would make the digest depend on
-transient FD numbers for some programs, as two loads of the same
-program can refer to the same map or BTF object through different FDs.
-bpf_prog_calc_tag() already clears map FDs when computing the program
-tag. IMA applies the same principle when measuring instructions: it
-hashes a copy with direct map FDs set to zero. For BTF references, zero
-is reserved for vmlinux, so IMA preserves zero and sets every nonzero
-BTF FD to one. All other instruction bytes, including map-value offsets
-and FD-array indices, are unchanged.
+The RV64 defconfig also uses these generic paths. Both vector
+implementations require a build that assumes fast unaligned vector
+accesses. The default configuration probes their speed at boot and
+omits both implementations.
 
-When the hook runs, IMA records the event as "bpf_load" if the policy
-selects it for measurement. Since BPF events are critical data, the rule
-"measure func=CRITICAL_DATA" covers them, as does the
-ima_policy=critical_data boot option. To select only BPF events, use
-"measure func=CRITICAL_DATA label=bpf".
+Scalar instructions can also help where the vector code never runs.
+For example, the vDSO and the kernel RNG each use a ChaCha20 helper
+that bypasses the stream cipher implementation.
 
-For example, the most recent bpf_load payload can be decoded with:
+Implementation
+--------------
 
-  log=/sys/kernel/security/integrity/ima/ascii_runtime_measurements
-  grep ' bpf_load ' "$log" | tail -n 1 | cut -d' ' -f6 | xxd -r -p; echo
+Patch 1 uses roriw in the vDSO getrandom() loop and can be taken
+independently. Patch 2 uses Zbb in chacha20_block(), which the
+kernel RNG calls even when the ChaCha stream cipher is disabled.
 
-For a cgroup egress program whose signature was verified using a key
-in the .bpf keyring, the decoded version 1 ima-buf payload is:
+Patch 3 uses clmul and clmulh for the field products shared by GHASH
+and POLYVAL in AES-GCM and HCTR2. Patches 4 and 5 use Zbb in Keccak-f
+and SHA-256 compression. The Zbb variants reuse the existing C sources
+and share the SHA round constant tables with the generic code.
 
-  version=1;name=egress_filter;prog_type=8;expected_attach_type=1;
-  insn_digest=sha256:<hex>;sig=verified;keyring=bpf;
+The series adds two internal Kconfig symbols and no new menu options.
 
-Program and expected attach types are recorded as numeric UAPI values.
-For a caller-supplied key or keyring, the record includes its resolved
-serial:
+  CONFIG_CRYPTO_LIB_RISCV_ZBB (patch 2)
+    Build the RNG block variant and, when the corresponding libraries
+    are enabled, the Keccak-f and SHA-256 variants. This requires RV64,
+    RISCV_ISA_ZBB, TOOLCHAIN_HAS_ZBB and !KMSAN. The vDSO uses the
+    existing arch and toolchain checks independently.
 
-  sig=verified;keyring=user;keyring_serial=12345;
+  CONFIG_CRYPTO_LIB_RISCV_VECTOR (patch 3)
+    Share the existing RV64 build requirements for vector crypto
+    across AES, ChaCha, GF128HASH, SHA-256, SHA-512 and SM3. These
+    require TOOLCHAIN_HAS_VECTOR_CRYPTO and
+    RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS. Scalar builds can omit
+    the vector objects and the extra raw GHASH key.
 
-To generate a reference value for the insn_digest field shown above, use
-the instruction array the loader is about to submit via the bpf()
-syscall with the BPF_PROG_LOAD command, after any relocations.
-Normalize its FD operands as described above, then hash the array with
-IMA's configured algorithm.
+For each enabled library on RV64, the second column gives the new
+scalar build condition for the existing architecture backend.
 
-Two limitations are worth noting for signed BPF loaders. First, the
-signature verdict applies only to the program being loaded. If a signed
-loader submits a child without its own signature, the child is recorded
-as sig=unsigned.
+  CRYPTO_LIB_GF128HASH_ARCH    RISCV_ISA_ZBC
+  CRYPTO_LIB_SHA3_ARCH         CRYPTO_LIB_RISCV_ZBB
+  CRYPTO_LIB_SHA256_ARCH       CRYPTO_LIB_RISCV_ZBB
 
-Second, the instruction digest does not cover map contents. When a
-signed BPF program binds frozen, exclusive array maps through fd_array,
-its signature also covers their value bytes, but the existing hook does
-not expose those bytes to IMA.
-A future BPF change could expose their digest so that measurements could
-distinguish programs with identical instructions but different signed
-map data.
+At runtime GHASH and SHA-256 still prefer the vector path when the
+caller can use it. The new scalar paths require Zkt plus Zbb for
+rotates or Zkt plus either Zbc or Zbkc for field products. All paths
+retain their generic fallbacks. Zkt covers individual instructions.
+It excludes loads, stores and conditional branches and does not
+guarantee constant time for a whole function.
 
-The broader IMA-BPF prototype, including appraisal and revocation, was
-presented at the 2026 Linux Plumbers Conference.
+Evaluation
+----------
 
-Link: https://lpc.events/event/20/contributions/2591/
-Signed-off-by: Henry Qiu <linux@cbcicada.com>
----
- security/integrity/ima/Makefile   |   1 +
- security/integrity/ima/ima.h      |   8 ++
- security/integrity/ima/ima_bpf.c  | 141 ++++++++++++++++++++++++++++++
- security/integrity/ima/ima_main.c |   1 +
- 4 files changed, 151 insertions(+)
- create mode 100644 security/integrity/ima/ima_bpf.c
+On an RV64 board with Zbb, Zbc and Zkt, userspace prototypes achieved
+2.45x the baseline throughput for GHASH and 2.79x for POLYVAL at
+4 KiB. AES-256-GCM and AES-256-HCTR2 reached 1.19x and 1.34x,
+respectively. Measurements of getrandom() and the kernel Crypto API
+on hardware are still pending.
 
-diff --git a/security/integrity/ima/Makefile b/security/integrity/ima/Makefile
-index b376d38b4ee6..6d4585ecabb8 100644
---- a/security/integrity/ima/Makefile
-+++ b/security/integrity/ima/Makefile
-@@ -8,6 +8,7 @@ obj-$(CONFIG_IMA) += ima.o ima_iint.o
- 
- ima-y := ima_fs.o ima_queue.o ima_init.o ima_main.o ima_crypto.o ima_api.o \
- 	 ima_policy.o ima_template.o ima_template_lib.o
-+ima-$(CONFIG_BPF_SYSCALL) += ima_bpf.o
- ima-$(CONFIG_IMA_APPRAISE) += ima_appraise.o
- ima-$(CONFIG_IMA_APPRAISE_MODSIG) += ima_modsig.o
- ima-$(CONFIG_HAVE_IMA_KEXEC) += ima_kexec.o
-diff --git a/security/integrity/ima/ima.h b/security/integrity/ima/ima.h
-index b502854f28ee..1aa22d3b92f1 100644
---- a/security/integrity/ima/ima.h
-+++ b/security/integrity/ima/ima.h
-@@ -278,6 +278,14 @@ void ima_load_kexec_buffer(void);
- static inline void ima_load_kexec_buffer(void) {}
- #endif /* CONFIG_HAVE_IMA_KEXEC */
- 
-+#ifdef CONFIG_BPF_SYSCALL
-+void __init init_ima_bpf_lsm(const struct lsm_id *lsmid);
-+#else
-+static inline void __init init_ima_bpf_lsm(const struct lsm_id *lsmid)
-+{
-+}
-+#endif
-+
- #ifdef CONFIG_IMA_MEASURE_ASYMMETRIC_KEYS
- void ima_post_key_create_or_update(struct key *keyring, struct key *key,
- 				   const void *payload, size_t plen,
-diff --git a/security/integrity/ima/ima_bpf.c b/security/integrity/ima/ima_bpf.c
-new file mode 100644
-index 000000000000..836b7ee4b0a0
---- /dev/null
-+++ b/security/integrity/ima/ima_bpf.c
-@@ -0,0 +1,141 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <linux/filter.h>
-+#include <linux/ima.h>
-+#include <linux/lsm_hooks.h>
-+#include <linux/seq_buf.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+
-+#include "ima.h"
-+
-+#define IMA_BPF_RECORD_VERSION 1U
-+
-+static const char *ima_bpf_keyring_name(enum bpf_sig_keyring keyring)
-+{
-+	switch (keyring) {
-+	case BPF_SIG_KEYRING_BUILTIN:
-+		return "builtin";
-+	case BPF_SIG_KEYRING_SECONDARY:
-+		return "secondary";
-+	case BPF_SIG_KEYRING_PLATFORM:
-+		return "platform";
-+	case BPF_SIG_KEYRING_BPF:
-+		return "bpf";
-+	case BPF_SIG_KEYRING_USER:
-+		return "user";
-+	default:
-+		return "unknown";
-+	}
-+}
-+
-+static struct bpf_insn *ima_bpf_normalized_copy(const struct bpf_prog *prog)
-+{
-+	struct bpf_insn *copy;
-+	unsigned int i;
-+
-+	copy = kvmemdup(prog->insnsi, bpf_prog_insn_size(prog),
-+			GFP_KERNEL_ACCOUNT);
-+	if (!copy)
-+		return NULL;
-+
-+	for (i = 0; i + 1 < prog->len; i++) {
-+		struct bpf_insn *insn = &copy[i];
-+
-+		if (insn->code != (BPF_LD | BPF_IMM | BPF_DW) ||
-+		    insn[1].code || insn[1].dst_reg || insn[1].src_reg ||
-+		    insn[1].off)
-+			continue;
-+
-+		switch (insn->src_reg) {
-+		case BPF_PSEUDO_MAP_FD:
-+		case BPF_PSEUDO_MAP_VALUE:
-+			insn->imm = 0;
-+			break;
-+		case BPF_PSEUDO_BTF_ID:
-+			/* Keep zero for vmlinux; set any supplied FD to one. */
-+			if (insn[1].imm != 0)
-+				insn[1].imm = 1;
-+			break;
-+		}
-+	}
-+
-+	return copy;
-+}
-+
-+/**
-+ * ima_bpf_prog_load() - Measure a BPF program load attempt as critical data
-+ * @prog: BPF program being loaded
-+ * @attr: BPF load attributes
-+ * @token: BPF token used for the load, or NULL
-+ * @kernel: true if the load originated in the kernel
-+ *
-+ * If selected by IMA policy, record the FD-normalized instruction digest and
-+ * the BPF signature verdict. The verifier can still reject the program.
-+ *
-+ * Return: Always 0.
-+ */
-+static int ima_bpf_prog_load(struct bpf_prog *prog, union bpf_attr *attr,
-+			     struct bpf_token *token, bool kernel)
-+{
-+	/* Allow 256 bytes for the other fields and the algorithm name. */
-+	DECLARE_SEQ_BUF(data, 256 + 2 * IMA_MAX_DIGEST_SIZE);
-+	const struct bpf_prog_aux *aux = prog->aux;
-+	struct ima_max_digest_data hash;
-+	struct ima_digest_data *hash_hdr =
-+		container_of(&hash.hdr, struct ima_digest_data, hdr);
-+	struct bpf_insn *copy;
-+	int rc;
-+
-+	/* IMA initializes hashing before activating its policy. */
-+	if (!ima_policy_flag)
-+		return 0;
-+
-+	copy = ima_bpf_normalized_copy(prog);
-+	if (!copy)
-+		return 0;
-+
-+	hash_hdr->algo = ima_hash_algo;
-+	rc = ima_calc_buffer_hash(copy, bpf_prog_insn_size(prog), hash_hdr);
-+	kvfree(copy);
-+	/* On a hash error, skip measurement without denying the load. */
-+	if (rc)
-+		return 0;
-+
-+	/* Construct the bpf_load measurement payload. */
-+	seq_buf_printf(&data, "version=%u;", IMA_BPF_RECORD_VERSION);
-+	seq_buf_printf(&data, "name=%s;prog_type=%u;expected_attach_type=%u;",
-+		       aux->name, prog->type, prog->expected_attach_type);
-+	seq_buf_printf(&data, "insn_digest=%s:%*phN;",
-+		       hash_algo_name[hash_hdr->algo], hash_hdr->length,
-+		       hash_hdr->digest);
-+	switch (aux->sig.verdict) {
-+	case BPF_SIG_UNSIGNED:
-+		seq_buf_puts(&data, "sig=unsigned;");
-+		break;
-+	case BPF_SIG_VERIFIED:
-+		seq_buf_printf(&data, "sig=verified;keyring=%s;",
-+			       ima_bpf_keyring_name(aux->sig.keyring_type));
-+		if (aux->sig.keyring_type == BPF_SIG_KEYRING_USER)
-+			seq_buf_printf(&data, "keyring_serial=%d;",
-+				       aux->sig.keyring_serial);
-+		break;
-+	default:
-+		seq_buf_puts(&data, "sig=unknown;");
-+	}
-+
-+	if (WARN_ON(seq_buf_has_overflowed(&data)))
-+		return 0;
-+
-+	ima_measure_critical_data("bpf", "bpf_load", data.buffer,
-+				  seq_buf_used(&data), false, NULL, 0);
-+	return 0;
-+}
-+
-+static struct security_hook_list ima_bpf_hooks[] __ro_after_init = {
-+	LSM_HOOK_INIT(bpf_prog_load, ima_bpf_prog_load),
-+};
-+
-+void __init init_ima_bpf_lsm(const struct lsm_id *lsmid)
-+{
-+	security_add_hooks(ima_bpf_hooks, ARRAY_SIZE(ima_bpf_hooks), lsmid);
-+}
-diff --git a/security/integrity/ima/ima_main.c b/security/integrity/ima/ima_main.c
-index fed80da3ee09..74034469f5f9 100644
---- a/security/integrity/ima/ima_main.c
-+++ b/security/integrity/ima/ima_main.c
-@@ -1386,6 +1386,7 @@ static int __init init_ima_lsm(void)
- 	ima_iintcache_init();
- 	security_add_hooks(ima_hooks, ARRAY_SIZE(ima_hooks), &ima_lsmid);
- 	init_ima_appraise_lsm(&ima_lsmid);
-+	init_ima_bpf_lsm(&ima_lsmid);
- 	return 0;
- }
- 
--- 
-2.98.0
+Each run used one thread pinned to one of two cores. Ratios compare
+median baseline time with median optimized time across 20 trials
+in total, or 40 for the vDSO helper.
 
+  Operation                     Bytes    Baseline    Variant    Ratio
+  ChaCha20 vDSO helper              64    136.5 ns    86.8 ns   1.57x
+  ChaCha20 C block                  64    165.2 ns   119.1 ns   1.39x
+
+  Throughput in MiB/s
+  GHASH                           4096      313.7      768.0    2.45x
+  POLYVAL                         4096      338.2      942.9    2.79x
+  AES-256-GCM encryption          4096       82.5       97.8    1.19x
+  AES-256-HCTR2                   4096       67.2       89.8    1.34x
+  SHA3-256                        4096      240.6      366.3    1.52x
+  SHA-256                         4096      192.2      253.4    1.32x
+
+The vDSO test called the extracted block helper directly with the
+alternative sites set before execution. The C tests used GCC 14.2
+and extracted code or prototypes. The ChaCha20 C test compared ISA
+flags on the generic block code. Both SHA3-256 builds inlined the
+Keccak round. Both field multiply tests kept rev8 and the same
+reduction code. The GCM test used empty associated data. The HCTR2
+prototype used contiguous buffers in place of scatterlists.
+
+The scalar vDSO grew by 512 bytes and still fits in two 4 KiB pages.
+GCC 14.2 built both RV64 kernels. Clang 19 built the affected code.
+All eight QEMU configurations passed 84 KUnit tests and three vDSO
+selftests each. Hardware timing remains unverified.
+
+I would appreciate feedback on the Zkt requirement and on building
+the scalar variants from shared C sources with separate ISA flags.
+
+Zhanpeng Zhang (5):
+  riscv: vdso: Use Zbb rotates in the getrandom() ChaCha20 loop
+  lib/crypto: riscv/chacha: Use Zbb for single-block ChaCha20
+  lib/crypto: riscv/gf128hash: Use clmul for GHASH and POLYVAL
+  lib/crypto: riscv/sha3: Use Zbb for the Keccak-f permutation
+  lib/crypto: riscv/sha256: Use Zbb when vector SHA-2 is unavailable
+
+ arch/riscv/kernel/vdso/vgetrandom-chacha.S | 47 ++++++++++++----
+ include/crypto/chacha.h                    |  5 ++
+ include/crypto/gf128hash.h                 |  2 +-
+ lib/crypto/Kconfig                         | 27 +++++----
+ lib/crypto/Makefile                        | 19 ++++++-
+ lib/crypto/chacha-block-generic.c          | 51 +++++++++++++----
+ lib/crypto/gf128hash.c                     | 19 +++++--
+ lib/crypto/riscv/gf128hash.h               | 65 +++++++++++++++++++++-
+ lib/crypto/riscv/sha256.h                  | 20 ++++++-
+ lib/crypto/riscv/sha3.h                    | 25 +++++++++
+ lib/crypto/riscv/zbb.h                     | 22 ++++++++
+ lib/crypto/sha256.c                        | 29 ++++++++--
+ lib/crypto/sha3.c                          | 29 ++++++++--
+ lib/crypto/tests/chacha_kunit.c            | 19 +++++++
+ 14 files changed, 319 insertions(+), 60 deletions(-)
+ create mode 100644 lib/crypto/riscv/sha3.h
+ create mode 100644 lib/crypto/riscv/zbb.h
+
+
+base-commit: 902b6b938e50b59e47d86d701f9ad36f24d57a48
