@@ -1,102 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798437031;
-	b=Ehf+D+YkgJ4v7ughxFE1pfxVJkk9lHdpqLkUwGD9shaLlY5zbiiulSy93dU2MhAlTGot
-	 6xZvdPgEjFynixFTfa4FpWAQ47QzFFiWqsYXtwQz4uEpX+YzALDjnGp1VxHa1hCPsrbiq
-	 AchgZhcDUshR9AT70lnfxI8/wjAEK4LEuNw75tXhUbI/EEsaCgYuMZajQrXW7sK2ZQnOf
-	 PliDdrS2RE0V6BP3fOdAH/jQMH4Qdh5xPAvPOFjH7BmlxskL8KKBXB8Or/NSKTOuqgBLA
-	 7mcvc+iHCMrpbumOOGfI6cYDhADMCgkiQipqfvsT1GrjStdA6QSHLZOv0i8hNn/4ktQ==
+	t=1798437232;
+	b=Y6vpUU638JY3VJHkW6btksgyvo+hwbv06tRC4hzHbxXONkxZ2aTdtsIPNaouyUtiJV0l
+	 Iorflhj24pGj2jwqa3EH5qFQ8Ufu2fIBUocvzNe1M7/EmrYTpyr5THG8djbOZATEnNQm6
+	 bDzrOMSUVx1kEOtfJl4CmGu8B7/wjfauzI1n4hzjXO7h3WVL5e/XNzDa9iD17A3WIhO8C
+	 RD7wQxFBSNKWTu/7eUE8hV8rdvW7mOq+j1VsWBdX4nuY7iGk0NKA4VjeAjA5OYgEcDuyE
+	 evrknoVrO5/Xkv3HqOIThoPNvM/fbKYoSMKioe95TYgT3HXvb1SPwiCzqFxOOh8S/AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798437031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798437232;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2yqXjSB8d1gSOjBOuFg2Yz4Sb8YjkE0mQoLeKZhkMT0=;
-	b=1UtK6iuJA6JQ9xC+Uhts/IBQO+QSq9FvdRgrmGVm2tYuxIlFI6cABlx2fAU5J7sHbCwe
-	 gXXMcwgyGctOgYcPDOXwMyTAWgy+Oht8Y64aPfQMU5zK1ASQc6TV16/wTbnN/GrfMkefO
-	 XOH36GjRJsa0x+BuPpMlemcRrJuCeNy0KjQDyhRUXyWvyijmpXFKCghHarVcsjYzP961D
-	 Dp83DdfgFeXQ0dLJ9SeuPCaPaco3Y72H+hjf4QzbgN6oVAjn+RXB/vfw/DGNUbjRljXgd
-	 8o2+EpBM6TiQWNLwx7xWidqpOmr1O0DwcWavhM9GjSHYfXBiUQs9LN8qa4rV3azSPIg==
+	bh=AXJOF81Vyc0gUqULkYJq3kPJWktzgSSmCAyf2dLD2Po=;
+	b=I4UTiaU/QCsko+Gw15ySVuE6Ib5PDGrbMtc0YYJ5cJ3hFEYi7Jv0F0IbAJSn4Q9JAUnr
+	 p75p1+Hm07LLW/9dBPSicFW44fKTyemp627MElPhNsSN6OiAdCj0o6Fjd0Ghfbb7sqPMj
+	 69Z0uA3j0A7CgoJ4qK9YgBpqI7G4k/kaySzwlqzZd/n4a+y5nVDnevrMVc6zixKdbyQho
+	 P6wYG9cKX0cFRyf7ldFImq4YTySwCr8iwWKoRM8xGnD2U+FDil47orH2ArJ/9VbHFYESB
+	 VJQ2DftK7abBqJDXhQP/7w/hq84+pV1fjDvC8xGjw+BF6XmO86qqrjZ8ETFHZbAIoHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZgcHm4ij;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNkue+89;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F07F4606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:50:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F07F4606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A566F606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:53:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A566F606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZgcHm4ij
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bb88bc379dso2259608a91.3
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 21:50:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sNkue+89
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-387486ad5abso9320407eec.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 21:53:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798437030; x=1799041830; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798437231; x=1799042031; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2yqXjSB8d1gSOjBOuFg2Yz4Sb8YjkE0mQoLeKZhkMT0=;
-        b=ZgcHm4ijyjok82wcKAZDrx5fs/6yt6XPqLaRtErxJwMmVPt1jG1eBtb4SA/puxwvp0
-         uP+GcIO3t+r0Naa1u/PwPytx5wq8eRXqqNvy3wHGNtCS7v2bJXWU1QWcjswZoGgDivzJ
-         bOhB2wP0PFQJMef53XOdaiukonDE3+qM8kuYLLQiiafAklg+cuiyaglkGYpoZaIe2Z1r
-         QqunF8dYwcInunkfDU8AObeyG5Zz6QjBYJoBaY9F9jpmwLVziqQowpn6y85GVxHaVW8y
-         /MQod5Sq8NUeDoTEccbg4JJapWUC0+SCwDKz9aCepEH5mII8bb1YklTrZlUPLybJeKsV
-         CD9Q==
+        bh=AXJOF81Vyc0gUqULkYJq3kPJWktzgSSmCAyf2dLD2Po=;
+        b=sNkue+89ZGpD2Q6aLS0RSaU6TMpGISfyzzCI8WNY2PvXYY2Kg/N9El2zMKp5OqDSiV
+         OTTrD2aRDopcH0W+PYf964/Iz3BM9Oi5cIYIC3VCQv43vxYN6Rqajaa5WMqe5RdUXf7u
+         S+wQZrfY6pHJx8JkX+AIUoP4NzzHEu8xJcR/XP4Lt6jpyDHHIdxqnMwShSiwJUwpotsY
+         elizNeFYghx9brg/R9z4X7O8RhzttY7ZIvEUP209q78cNJc8rz/YUBDHma6fkIojtnkb
+         b93nPlaWF0W4Lat0DQvF2g3rK/d1HTUlTxBBJm2Dcyz9Vyj49q0h+jHeWaBGQVnIlesN
+         YkFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798437030; x=1799041830;
+        d=1e100.net; s=20260707; t=1798437231; x=1799042031;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2yqXjSB8d1gSOjBOuFg2Yz4Sb8YjkE0mQoLeKZhkMT0=;
-        b=UbTtozWuHbdQVuTMlnX9+2whyCcXq63TOY6+pe5boh3pL81TYOBo9FOwoMZ8YEInP8
-         X8Wlu9bqp6tewcw5scMak84BrlTQADBtgxRSNncuRGX5mV+GdaPnKR7SgL76VLPetQuU
-         5FHwt290rxcLvTm1EeV3Q5s3J8uPZ33zwulezZi4eGnD2RAvYGlL4vM63GZnnogPz8J3
-         f2KnEvzsNU3c0q3gV3PBRSHoGORs+RaWUGONTOC1LZpfJXso6dj+CYWpjlvp4q/u08xX
-         kkk38maD33S5fluNyCDXGL5MvJWoCUxS/ExniH7pu4IfoNXO+aYu8YotKUgRl06mdVck
-         qlTA==
-X-Forwarded-Encrypted: i=1; AL+hErEyth8ukcpg3KNk0H5rMT0nQpZePkZRwE0M/ix0BtvDz1y7mBKwEKnV2lU7p1yJm1b7sHGYh1a1+Z/Ku3g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzE/m4Hxc5WBdujlUuxKizu2mpKAN+S4BwwPae51EEiGAlIhLX
-	jUJTQptLsWwxtId3p+3/Qu9BOsuSOSzBOn4+KAFzxfMXC318gstMx+a0
-X-Gm-Gg: AZFdTZejlYJSMDcu815qDCzQjilpdv9YS2KQggw7kxZnkmb7D5GSkNqzduvKaUm4HHZ
-	HgpeEcqLUFnkmxhj+gLLp6a+STvvmn7khj4csJfdnw5voO+27+iPbqUr7+WaZtB0YkxqikusDzY
-	QuNOHqop9/ZCe1ZCm+zRvVPLxLiT6Y8sj0KZW8W1zxjYyoc41+KwkMTEDxmu2or4D5PfNZOAp0c
-	pfd0nRbdQm3Zw6n7lehgk8S9Db0+IMHOx1qmgypqE47hPpMqusAh/OUhWtsSTC7hg91PPxoez11
-	tZasT0XbYG1gjb/xRRkBW3Iy4FrB2ymBOD5dEvtdXdE/CuDEVrJFky9jyYg6ezDfYxxi9JLzsDw
-	VENyWSRTa8/HfFdpDzVXw5lYxam8CPyR193tIkdmYmbM6v0bzv0ZVZIU3OskXTeszMM8l08cUtD
-	Jx9DHxyUCe33ptPVwIJ+0NdPvFEgB6qOZACWTjkmYiBLpoiCGh06BvUuneeK3ztXRX4AtFUT4Er
-	VUPgwSf0g4cggPY/h71tzvo1pkTIvfdFPpgkkY3+kjT/Sv+BCy5KmAZ4p0CjFpj6k6E6FSR/V7j
-	VETlZ2BMNA8KtW5JhUEx0pYGLLlv7hiEH0O1cFxFZbNiYdMmufAHfo1K4CiHzKrjMgYto2ygRPc
-	hGuDY9UqYcD8p4p3U+pjh
-X-Received: by 2002:a17:90b:58eb:b0:3b9:b404:bb91 with SMTP id 98e67ed59e1d1-3bbbb6bc280mr14045396a91.49.1798437030239;
-        Sun, 27 Dec 2026 21:50:30 -0800 (PST)
-Received: from cosmo-ubuntu-2404.. (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbe762eb75sm12446141a91.3.2026.12.27.21.50.27
+        bh=AXJOF81Vyc0gUqULkYJq3kPJWktzgSSmCAyf2dLD2Po=;
+        b=gF5zIxNn7d3CWlkXli6OCz5WadFzxdVZxxhzikG/XVwpPpsO8g3IK8ug3kXsLSoebL
+         9mivFIREIZshJE++bLlWCl+iKbKHbBg67SghQZK0m2pMRRPNtRxU9ZuuSmAUWr8osHMI
+         Llhg6RL29/R7Go42I+rMrn54yosXbToUe6fpQjU7Qyjgb9daZifk1A7vHlTUQzq4W8qy
+         fDzXH5hBgcfV7vtr0c+vxwYpC69fduWxggznOgQ1wO4PgAxLEvAhlv73i/+Wf6DvoAe5
+         fhp5y8E5UgAEdGLT9u5c0MJO3xPIxkkUXucJylJN6iS5IGJnozXryV2gB6WchBarru6s
+         6BlA==
+X-Forwarded-Encrypted: i=1; AL+hErGikd0whbYtP0eJBGPInDNPc0sQAFzHf9xSq8BCr9lZ4g1h3DY5GKerLLVoLTuaIhGoefOg+HL5JEiNhY4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbOsqrXVI5kGZnnqWl610OCa1FyzgaKAGJQUY6OYLYjdm58zMT
+	8Rw1xZm6qnBJaPWZ75N9YrtbDWpwSjQ5gXTrtnTYZ0U0PtML2V1W15mE
+X-Gm-Gg: AZFdTZfc5LLVQLcsvUFOZRdZEIUsDMOJ6fqoGP4JZkWHwIcUDgVGjSfQfO5Ad74h2/S
+	TNInjd4AamNHAr9tPPJuikDfNx79iMwgTYG8rqbwNSGFK8nei43Z5BPBmK/8AxKt2Nqj6BYmlBZ
+	nKyqdCAG+ors7jm5QQKepduBhTfWn9diC7IOoD7BE63V/3p1s+YONbcL+y6C4wqXFPelxnqsq2i
+	wO5Sb4rjmcG320PDYqC8JuMQyyHoGbFyZZpyuYYr5KfRA1DzBc3tz1Vahosq5h+71Ah0pKVyDOd
+	B1c97QxTrQV4SkSnjYQeDeKYlEWMpr0bDwv2rMyPPEic0yrOq3i4y83n3zus4uSzfXZdXOlKpvL
+	jzNHNggEUiMx7DgWzq2nGycJke4FIt6RAnHD3XpEcqBNZ8v7bv8i9IZxlZS0TzKwwkksIs33VS9
+	nipmNZeIyzOJF9xsEtMQ6834Dsldyjdlmtuq6ovjG4t4uIsSd6nZzr3siN6VzOXbbKMikfXOVqZ
+	FqZvcrfzSGAGAPiOGsN3HVnz/Z+SzI7Ih1+am81ropnN1+x1FF2IV/ikqu1UwoFcDfESt15tmV1
+	b/ZAUOpZ555mezhK7jUqpm43uai5uSAlolByxRtyjEgDFzQWRXQ9wcax52X+cgNbytSi9MKB1bC
+	fdWT7FhN4D01d
+X-Received: by 2002:a05:7300:8c2c:b0:38a:c617:8fdc with SMTP id 5a478bee46e88-38b142f9cd2mr27226621eec.0.1798437230536;
+        Sun, 27 Dec 2026 21:53:50 -0800 (PST)
+Received: from anon-laptop ([2401:4900:8903:521b:2e71:6672:3c24:e06a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm41476312eec.11.2026.12.27.21.53.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 21:50:29 -0800 (PST)
-From: Cosmo Chou <chou.cosmo@gmail.com>
-To: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	joel@jms.id.au,
-	andrew@codeconstruct.com.au
-Cc: ryan_chen@aspeedtech.com,
-	billy_tsai@aspeedtech.com,
-	tan.siewert@9elements.com,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-aspeed@lists.ozlabs.org,
+        Sun, 27 Dec 2026 21:53:50 -0800 (PST)
+From: Wahid Khan <wahidzk0091@gmail.com>
+To: linkinjeon@kernel.org
+Cc: hyc.lee@gmail.com,
+	liubaolin12138@163.com,
+	ntfs@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	cosmo.chou@quantatw.com,
-	Cosmo Chou <chou.cosmo@gmail.com>
-Subject: [PATCH v2] ARM: dts: aspeed: bletchley: enable PWM and TACH support
-Date: Mon, 28 Dec 2026 13:50:21 +0800
-Message-ID: <20261228055021.24152-1-chou.cosmo@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Wahid Khan <wahidzk0091@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ntfs: don't pin $DATA attribute inodes in ntfs_writepages()
+Date: Mon, 28 Dec 2026 11:23:43 +0530
+Message-ID: <20261228055344.2084116-1-wahidzk0091@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,102 +101,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable the PWM/TACH controller for the four dual-rotor fan modules and
-add the corresponding pwm-fan nodes (PWM0-PWM3 at 25 kHz). Each fan
-module is driven by one PWM output and reports its two rotors on a pair
-of tach channels (TACH0-TACH7).
+ntfs_writepages() holds an extra inode reference while it submits bios,
+so that the final iput() of an unlinked inode cannot wait for writeback
+from inside that writeback.
 
-PWM8 to PWM13 are not fan outputs; they provide the step clock to each
-of the six sleds' stepper motor drivers, so only their pins are muxed.
-Drop the unused GPIO line names for these pins (GPIOF0-GPIOF5).
+A named stream inode is unhashed when the stream is removed. If that
+happens while the flusher writes the stream back, the iput() in
+ntfs_writepages() can be the last one. ntfs_drop_big_inode() does not
+keep an unhashed inode under I_SYNC, so it is evicted, and evict() waits
+for the writeback that this worker is running:
 
-Signed-off-by: Cosmo Chou <chou.cosmo@gmail.com>
+  INFO: task kworker/u16:1:48 blocked for more than 20 seconds.
+  Workqueue: writeback wb_workfn (flush-7:0)
+  Call Trace:
+   inode_wait_for_writeback+0x219/0x320
+   evict+0x2e1/0xa00
+   iput+0x680/0xb20
+   ntfs_writepages+0x2bf/0x350
+   do_writepages+0x234/0x560
+   __writeback_single_inode+0x128/0x1760
+   writeback_sb_inodes+0x6ce/0x18d0
+   wb_writeback+0x224/0x9c0
+   wb_workfn+0x126/0xc80
+
+The flusher never returns and later sync() calls block behind it. An
+unprivileged user with write access to one file can trigger this with the
+default mount options by writing a stream with NTFS_IOC_STREAM_WRITE,
+calling sync() and removing it with NTFS_IOC_STREAM_REMOVE, in a loop.
+
+Don't take the extra reference for $DATA attribute inodes. If the remover
+drops the last reference, evict() now waits in the remover's context and
+the flusher finishes the writeback. Base inodes and index allocation
+inodes keep the reference. A stream inode holds a reference on its base
+inode, so the base inode cannot lose its last one during stream writeback.
+
+Tested on ntfs-next with KASAN and lockdep: the reproducer hangs within a
+minute without the patch and ran three times for 120 seconds with it, and
+once more with a 500 ms delay added after iomap_writepages(). A stress run
+mixing stream removal with create, write and unlink of plain files was
+clean. The hang also reproduces on v7.4.
+
+Fixes: 48996054b706 ("ntfs: add named stream ioctls support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
 ---
-Changes in v2:
-- Drop the unused GPIOF0-GPIOF5 line names, these pins are used as PWM
-- Link to v1: https://lore.kernel.org/all/20261223125527.1800305-1-chou.cosmo@gmail.com/
+v2: correct the Fixes tag (Hyunchul Lee).
 
- .../aspeed/aspeed-bmc-facebook-bletchley.dts  | 56 +++++++++++++++++--
- 1 file changed, 52 insertions(+), 4 deletions(-)
+ fs/ntfs/aops.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
-index aaf7450f57ed..2b7369787741 100644
---- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
-+++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
-@@ -205,6 +205,26 @@ iio-hwmon {
- 			      <&adc1 4>, <&adc1 5>, <&adc1 6>, <&adc1 7>;
- 	};
+diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
+index 9705cf18215..b03d5f647e1 100644
+--- a/fs/ntfs/aops.c
++++ b/fs/ntfs/aops.c
+@@ -283,8 +283,13 @@ static int ntfs_writepages(struct address_space *mapping,
+ 	/*
+ 	 * Prevent eviction in writeback to avoid deadlock in
+ 	 * ntfs_drop_big_inode().
++	 *
++	 * Not for a $DATA attribute inode: it can be unhashed while under
++	 * writeback, and then our iput() would evict it and wait for the
++	 * writeback we are running.
+ 	 */
+-	if ((ni->type == AT_DATA || ni->type == AT_INDEX_ALLOCATION) &&
++	if (((ni->type == AT_DATA && !NInoAttr(ni)) ||
++	     ni->type == AT_INDEX_ALLOCATION) &&
+ 	    igrab(inode))
+ 		need_iput = true;
  
-+	pwm-fan0 {
-+		compatible = "pwm-fan";
-+		pwms = <&pwm_tach 0 40000 0>;	/* 25 kHz */
-+	};
-+
-+	pwm-fan1 {
-+		compatible = "pwm-fan";
-+		pwms = <&pwm_tach 1 40000 0>;	/* 25 kHz */
-+	};
-+
-+	pwm-fan2 {
-+		compatible = "pwm-fan";
-+		pwms = <&pwm_tach 2 40000 0>;	/* 25 kHz */
-+	};
-+
-+	pwm-fan3 {
-+		compatible = "pwm-fan";
-+		pwms = <&pwm_tach 3 40000 0>;	/* 25 kHz */
-+	};
-+
- 	sled1_gpio_leds {
- 		compatible = "gpio-leds";
- 
-@@ -1471,10 +1491,7 @@ &gpio0 {
- 	/*C0-C7*/	"","","","","","","","",
- 	/*D0-D7*/	"","","","","","","","",
- 	/*E0-E7*/	"","","","","","","","",
--	/*F0-F7*/	"BMC_SLED1_STCK","BMC_SLED2_STCK",
--			"BMC_SLED3_STCK","BMC_SLED4_STCK",
--			"BMC_SLED5_STCK","BMC_SLED6_STCK",
--			"","",
-+	/*F0-F7*/	"","","","","","","","",
- 	/*G0-G7*/	"BSM_FRU_WP","SWITCH_FRU_MUX","","FM_SOL_UART_CH_SEL",
- 			"PWRGD_P1V05_VDDCORE","PWRGD_P1V5_VDD","","",
- 	/*H0-H7*/	"presence-riser1","presence-riser2",
-@@ -1582,3 +1599,34 @@ &wdt1 {
- 
- 	status = "okay";
- };
-+
-+&pwm_tach {
-+	pinctrl-0 = <&pinctrl_pwm0_default &pinctrl_pwm1_default
-+		     &pinctrl_pwm2_default &pinctrl_pwm3_default
-+		     &pinctrl_pwm8g0_default &pinctrl_pwm9g0_default
-+		     &pinctrl_pwm10g0_default &pinctrl_pwm11g0_default
-+		     &pinctrl_pwm12g0_default &pinctrl_pwm13g0_default
-+		     &pinctrl_tach0_default &pinctrl_tach1_default
-+		     &pinctrl_tach2_default &pinctrl_tach3_default
-+		     &pinctrl_tach4_default &pinctrl_tach5_default
-+		     &pinctrl_tach6_default &pinctrl_tach7_default>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+
-+	fan-0 {
-+		tach-ch = /bits/ 8 <0x00 0x01>;
-+	};
-+
-+	fan-1 {
-+		tach-ch = /bits/ 8 <0x02 0x03>;
-+	};
-+
-+	fan-2 {
-+		tach-ch = /bits/ 8 <0x04 0x05>;
-+	};
-+
-+	fan-3 {
-+		tach-ch = /bits/ 8 <0x06 0x07>;
-+	};
-+};
 -- 
-2.43.0
+2.53.0
 
