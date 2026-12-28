@@ -1,58 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475491;
-	b=ClnNFPfiwzqIa8jewQXajS4+gONqx/6hZvW4aBUJCk7pdNa+EoDQCLAxe6bedDOdlXsj
-	 tWZ9hk8EzPuWAyvFnj22Q0ffgVicBlGsmFdDH4zpvswvstdh2tLjKdWt+Q7DtqMEEEe3N
-	 4zoQMbSKwuadhhD+Hu1jyZZmZ3+nXvSj9+nZoW20y3F8aaHqVUd/6L7nsPhzFNJczpm0/
-	 i2mN8pfF4IfF8OpgIgVKKFhTuuO7k4tiBVtRAmwtYT3fHSZknuo55s03uW1i8zxAS9E1Y
-	 79hefmg5aq7OcAJrEUegZONlceub4Lmi1RS2BU/MrFO05UVli5zoSR7T+mzhzhxX3iQ==
+	t=1798475520;
+	b=4gBrsinR4JEpANQb1L9fnSqNBEhWJWwLRDLBK3sVkAv1e9BCWtEaQjhleTZXWff0CIX5
+	 vot4/E9a6rQ6/xATQUtPVl0AN2Dmd/7zsFxwIN6JV5BWx+4cXH3+9VeSxMOye435YKgbl
+	 YxR4oi8xunir5RIftPD4ixl0uw+TpeqBeB5Vo2kEwJzjyDjsSqQxW3F7Nshfs07h5V3is
+	 mKagIJl1C4aI6F8napmHb0t68r9RfU/rMNvcg6zOTNFGOj2qKrJnRihz4hCVOgPPteNwq
+	 KfJXtE4CA5nuJ2zxf9+FPeSKx4JF70ZqTa6dXFABd8UUANCpjURbEGSeWhoTeW201+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475491;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wyeLZ4grPUzuWFVugjElG3eGfM8ZrMLeKUWrz95zwCM=;
-	b=DuaQ8Njvb27GcKmGd92NUJqGwKGS3CKq9ywQGi20eju/qXN9R0MFTGYhaEx7Men3dpsW
-	 OjAzPeTdIWml9zEW/GMt/enaMUG+h9TEaLxRBtNgl9VtT52x/qNRUTDNkbF4LPo2fD4dt
-	 sRA/G/vuLN+j+MufsdnIbVa2tl5VaA2huZUB/vlHYBsRbzsWGyak+23P3/CAoL7wn97Si
-	 fKV/32o94ta3DCrpDPEiCm5LeRrqYPbnne/FiW5YGhPGJwfAmQ0wl8LVCkv8k936o/c89
-	 xDXENJFS0w4uhKSG0akh8oY3vpUlZ2x/lZOl2FRHJppbfJc8P99BYwWxIZUGw2h4RUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475520;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=ERMQrt2YgHeZ3xyfG7aSw8rctO3WRUuFEoC54otMydI=;
+	b=XO1CzP6ndZ/1h5QxDz5ovxnq2JDf3oGxuWuPYKofnJjQyj827w/T+DBVvkslYFjmOVfL
+	 p2WGC/z7MZgzWYKDu6bHOeaxwZPht2wsFZWoiVwu3WmN3AnvH76kuVl/qVIbzLTfhmhz3
+	 5fiogQv5Tg6Xh0iuFIxWCaUxdRj/ekTG15/2SW3j1ff6TccSHlhB4iBQxTCun6FB66YZJ
+	 6X802oHABSYJiBv+ak67t6eWtF12ypO2VkPO9+0m0HGYmdFSqxyaiAjqulpj+6Win9Vk+
+	 PN8VHcTAfNi9UG0qXjY0Nri5xsAisGoNSRgflZ0zTUb/UfFdhKNKH5SlKARHINg7VTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b="TT/alqUK";
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8BCE3606A689;
-	Mon, 28 Dec 2026 16:31:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BCE3606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=PgVTFye0;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17526606A31F;
+	Mon, 28 Dec 2026 16:31:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=TT/alqUK
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id D2952C9358; Tue, 29 Dec 2026 01:31:29 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798475489;
-	bh=051YZK0cGV7+092gXw2wYk/2hJ5CqkHDxwT4z3m7hKY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=TT/alqUKkc5nMPLiilEel4E3Hv48FEzDYIunIAzmsQl7jBSQcq4oBQcB9DwcY0zhG
-	 1zZ+zL1PRvnUvXIyspxAHbHeW765hjQhn33Em2bcBErOrgDMtJe8RiTyq/lgs0FODW
-	 jLxcsH+qJfBjlg4U8DQtYvchvbF5V0NL7TTed+gVBroru5Eatu1s93sBYGhXroi5eW
-	 1nZ9uDT2tkhWUauxh5/U1JbyEq8vYrdbpY2lAWAjIUpmK9CCSHqRhdFKEVXm2bMJIw
-	 7epkDt6QfZHYV/mq2UFBW6OAdY6L8kIY4ONMZ0cyqYP7I8lkH4EOblu/coQ5XajhnF
-	 DvOS+bCzEAiQQ==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, shaos <shawnq1@163.com>,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH v2 10/13] fs/ntfs3: read ACLs of more than PATH_MAX bytes
-Date: Tue, 29 Dec 2026 01:30:58 +0900
-Message-ID: <20261229-ntfs3-stream-names-v2-10@snowrabbit.org>
-In-Reply-To: <20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
-References: <20261227-ntfs3-stream-names-0@snowrabbit.org>
-	<20261229-ntfs3-stream-names-v2-0@snowrabbit.org>
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=PgVTFye0
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=ERMQrt2YgHeZ3xyfG7aSw8rctO3WRUuFEoC54otMydI=;
+	t=1798475519; x=1799685119; b=PgVTFye0a/OvnKVnL5f/6RoRHdTnRxnh46iPrqoaUqm/UQJ
+	4XeOh9d/BEEbW1EhTz3ol6yL4+eKdJXZnRS46DONI+svnIgrYt4tfsjJrtvFqGQnOY6F270P9MBgw
+	C6kCWQis+15VY4XQB+Ew09acPZyoERClMeIl+HkouD4j2pZfTTpMU8E1vbLsr1lCU8b4JWFDP75Oh
+	2BdBkYLntnjnbG0SvF1XU2EepFkcjOj/JD0zrWHFcWEjCuUIBlQIpE6UXMmVb2DqlwxmVbSqJcvEE
+	R1LLkcUSCzIFLvgfgQ4Rd0JZlTth2F7kGDPSPCuyDOuPAD7YE+LJnXRiFHl2x9rw==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xiDdd-0000000DO56-2lls;
+	Mon, 28 Dec 2026 17:31:57 +0100
+Message-ID: <24f5c3762d49ba71b43e6ee45498f72b7228dabf.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless] wifi: mac80211: don't build A-MSDUs on
+ slow-path frames
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Jhong-Ken Chen <kenny.kuo.fs@gmail.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 17:31:56 +0100
+In-Reply-To: <20261225082144.553604-1-kenny.kuo.fs@gmail.com> (sfid-20261225_092218_390939_85947E4F)
+References: <20261225082144.553604-1-kenny.kuo.fs@gmail.com>
+	 (sfid-20261225_092218_390939_85947E4F)
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,54 +70,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+X-malware-bazaar: not-scanned
 
-ntfs_get_acl() reads the ACL into a buffer of PATH_MAX bytes. An ACL of
-520 users can be set, but after a new mount getfacl fails with ERANGE.
+On Fri, 2026-12-25 at 16:21 +0800, Jhong-Ken Chen wrote:
+> ieee80211_amsdu_aggregate() appends to the last queued frame of a flow
+> and assumes that the header of that frame has the length given by
+> fast_tx->hdr_len. This isn't true if the frame was queued by the slow
+> path: fast_tx->hdr_len includes the space for the IV, but on the slow
+> path the IV is only inserted by the encrypt handler after dequeue.
+>=20
+> Both kinds of frames can meet in one flow queue when a station leaves
+> powersave. fast_tx is cleared while it sleeps, so its frames are queued
+> by the slow path, and further data can arrive on the fast path after it
+> wakes up, but before the driver has emptied the queue.
+>=20
+> ieee80211_amsdu_prepare_head() then puts the first subframe header 8
+> bytes too far (with CCMP), behind the LLC/SNAP header. The receiver
+> takes the SNAP header for the DA, and the last two bytes of the real DA
+> for the subframe length.
+>=20
+> This was seen with rtw88 (RTL8822BE) in AP mode. A Pixel 6a acknowledges
+> such frames and drops them, so their data is lost. A Pixel 10 that gets a
+> large one (2296 bytes; 1504 bytes did no harm) stops receiving anything,
+> including beacons, although it still acknowledges frames. It typically
+> loses its connection about 50 seconds later.
+>=20
+> Only aggregate onto frames that were queued by the fast path.
+>=20
+> The cause was found and the patch and this description were written with
+> Claude Opus 5.6, from a capture of the transmitted frames taken during a
+> stall.
+>=20
+> Fixes: bb42f2d13ffc ("mac80211: Move reorder-sensitive TX handlers to aft=
+er TXQ dequeue")
+> Cc: stable@vger.kernel.org
 
-Try again with a buffer of the size that ntfs_get_ea() asks for. The next
-patch reads the ACL in permission checks too, where the same error would
-keep everybody except the owner from opening the file.
+My whole TXQ rework fixes this bug and I'm not going to take such a
+long-standing issue through the wireless/stable channels myself. If you
+want it in stable eventually, you'll have to organise that yourself.
 
-Fixes: be71b5cba2e6 ("fs/ntfs3: Add attrib operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
-v2: before the patch that reads ACLs in permission checks, not after it.
-Start with the PATH_MAX buffer and allocate more only when it is
-needed.
-
- fs/ntfs3/xattr.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ntfs3/xattr.c b/fs/ntfs3/xattr.c
-index f5e18ddf..cc14e24b 100644
---- a/fs/ntfs3/xattr.c
-+++ b/fs/ntfs3/xattr.c
-@@ -578,6 +578,13 @@ struct posix_acl *ntfs_get_acl(const struct mnt_idmap *idmap,
- 	ni_lock(ni);
- 
- 	err = ntfs_get_ea(inode, name, name_len, buf, PATH_MAX, &req);
-+	if (err == -ERANGE) {
-+		/* One of more than 500 entries. */
-+		kfree(buf);
-+		buf = kvmalloc(req, GFP_NOFS);
-+		err = buf ? ntfs_get_ea(inode, name, name_len, buf, req, &req) :
-+			    -ENOMEM;
-+	}
- 
- 	ni_unlock(ni);
- 
-@@ -593,7 +600,7 @@ struct posix_acl *ntfs_get_acl(const struct mnt_idmap *idmap,
- 	if (!IS_ERR(acl))
- 		set_cached_acl(inode, type, acl);
- 
--	kfree(buf);
-+	kvfree(buf);
- 
- 	return acl;
- }
--- 
-2.54.0 (Apple Git-157)
-
+pw-bot: rejected
