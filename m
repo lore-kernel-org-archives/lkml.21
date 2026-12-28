@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469538;
-	b=FLxalpEgCg86HzRlzVK8W1lYu+npbvp1EFXaQ733e+3z2O0Ebf7KVH3t/Sq6nA2ETNx3
-	 ss5561a8lXsIhchkhx/gM3j0EweSvfvap7cosW6oWBVicO4vCmFwtrF2XFT/klf9rfQnq
-	 7eejNhkwW2mbyCcJWgWe/E8X8RZV2bPkz073XgVjA77IL1rWN8Mn6f/rog054fsubhWJj
-	 iTa00XBWvOSp6AAsoniNiW6SFTjs2uLBZ0FIclJAb6ZRI+6GDRAMTZxvleBjZo7s+JB/G
-	 fQRQELrW2YAecSQJq9mKnzBqwHS4N7+jV2+0W1bN1GMSRrWs1Xs/EguP0AtyuU9kcfw==
+	t=1798469529;
+	b=R/ZZU1HMxT4YzfesPVBUzIkfmK3M3cIlPwDInrB3Hk/AaO2h5Yl6iE9ClQbBOgF//yxw
+	 JrnecgRPIeT5WTLAett0snC9IQY9Yd9Qg77A6WdUCpiJvO3fnc2+otGSzzxP7FbcAD3t3
+	 7s0013609696nHb4lLPoWCgIN+dsQqAUwiTxn7oYycEwIGS1REEbjfAAO7bKqEvimVG1v
+	 KxuiPW7BkKUZDmlAsF2t328ehgu1Q3m9BjihjVxgB64OlkTwLFh9NydvbhViqEvbmAHFL
+	 RZ8W9D21pnU3IRBNJ6DkpQY7e8u47kCbAs9wyAZ8Cn4v211XGz8NTuXTAl7OsVFOz9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469529;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=OTq3p2n1V8Gt+1Sf4ciY2Jrgh0I65YmUqBb+Ol+ptaU=;
-	b=fLXv3KHZ68byEJNN68SHzFH9/d551QVDHnJrasb4+qnAtPcD8NigrHXEOahK3LZYf482
-	 MOsLteXpqVlL1Bl/msvjaGRjwXQwBDchpvPVr5dH8P7xQrq1S0dSmMN+SnOFPFA9yQahk
-	 VeLuNW5i699TySCV1l1OFIOM6/K/prg5T9cMRnrniID6BgbBXXo6ksJWDVWxFlWaref6I
-	 VXPJYDQP31x6RxrN3ayvN8qXaH9UfoilkE05gr0FFduSkcgF4KpQuoDnFwCHt/nDGM2wi
-	 VJ2oWVQwpnJG8dIFPW0vxDVoctzRB4Uj9nRihQ1O+AbRAG39o2mrgPCDHP8npSmba9A==
+	bh=3SGOOQrxruvJukR5IJtYNzNZnBdAdp3MABO42EINNHw=;
+	b=pl+PkWbVhvJOk2OJ27IhRkBDbej+X2583QI1M9kzFadZe9YLJmvzOdghMMYAEcLFVuAn
+	 LqmCPaMGMakbxjYYc+b6Z78iBVn2Sh4Qd9dSmPG2EmbywBKsvMwRZRF2PTiSVk8V4HCrh
+	 rQnqvz1Bt5ZGxZJA1lLxTzfgU3jBhddqdgI9WcGKDCbc10a9/WfxYrJ9j44bUx0wqajIV
+	 j0HOJeO0CwPEHdv2+T1F9Y6btcOKJdNT0V50Q1lpCM6+jtM/7CBxV/XbVVdBRGBSLMZHt
+	 GfnQl1CUQVoLG1qftrnAZcd6CloTXF/5WO8d7MOzwEaEVINByNvPZYAmwbGyhFUC99Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RRva5gi7;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rZH9LXNa;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E369606A6A1
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E369606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D346606A68A
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:52:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D346606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RRva5gi7
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso34699765e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:52:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rZH9LXNa
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso45227185e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:52:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798469536; x=1799074336; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798469528; x=1799074328; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OTq3p2n1V8Gt+1Sf4ciY2Jrgh0I65YmUqBb+Ol+ptaU=;
-        b=RRva5gi7rNDwIpOGRdK+M3L3MdS6N1OA8DEtqsfCSOsewuLgcI9LZcI8ihKk1CVY6/
-         i5vFr0gJ8zDzOxSqoGtJA1D7kKSj8gnuH59PkMkWNvbyrhrUDI8taVghDKdl5GbZwC+L
-         NRf0SAHT+kVMlH7r+VUe/5wrs7Y9QMHdTong5YgFUZrTk4oyvX/F3bBcgyPcbokUEoGB
-         kO9NU7eiySN5caSV49U0kezS+OxCvO868EI8/JOyvE922st1vqrco9Ox/AS5+va3e7sJ
-         TISQV6etv9z8BRkeBEGU9tCs93AbsfmDfTuZMA0irMP8S9r1wIXo4U3Dke9EtMvfKnDc
-         yIDQ==
+        bh=3SGOOQrxruvJukR5IJtYNzNZnBdAdp3MABO42EINNHw=;
+        b=rZH9LXNak44eC+dwjKT9dntzwa6nlU4IOYksgjujJ1sd5F0kP87F0wH45NU98D2fmV
+         rBYqd8d7CNnW2ZkArhPouL9DQtsG1SCYkIIapxrFS1tc8FTxNkJOdQM16FbinArE9ej1
+         hW2tfX8HUba27ZXmavYCpqkbTj+ZwvsKhG85vbWo1Z1cQPR1tmZl6kR//AxFPcBCdXmY
+         +ELa7b7tuyqBv8ic7oOR5ULUqYArdmLSl/VJHphBHX4HsAsu+uuDfDwvEEo9Pf8e0ZNi
+         1f/pbtAcGUh/VAFs+6ZLAW2G/7J9Kgo+mbWaau1MexEIg8mQYJfEgYZDxg2QXE9DSClv
+         eYsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798469536; x=1799074336;
+        d=1e100.net; s=20260707; t=1798469528; x=1799074328;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OTq3p2n1V8Gt+1Sf4ciY2Jrgh0I65YmUqBb+Ol+ptaU=;
-        b=SxM1KftaJ/o0noKk0+6LaUxujG7uwQ51/wWedqpjvJb44t2bv3SeLdEHJGaXJo8gGo
-         xBmerIRLwXEwYFMPwPnWq9eYUUQAtla2hFjeBfzgFRA6GIqEfqkW5F2bGlzC415UCqbQ
-         /pL4Fuo6X6E1ngzJjR5JlzObq3IDenxmXotLDmma5bEFc7yE5ubk8j2afq+1+NmC1NWw
-         qCoXruQKzu4eH62/1U0rPaSO4JlYAAWlg2XaNGwIaQqJL8JC8hMKYzhygFWL6DNXc+wK
-         FPNH1R8NGSP/tb/TscJmLb4LAy0o7cDR81E48Z2A0blv7b6u/CY2ssAjUFll4muTndRg
-         F9Fg==
-X-Forwarded-Encrypted: i=1; AL+hErGTxgIsB8ZOlH3ZZw1OhLPH1Cg4vu1XG1jfVZGCBFWa/cmrsb6QCasxn83YYpCCXDZU1xtfy7GvHmB0Yj8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhXxOn7I/lVqtf4hEsSWkQyNfYnQKKl5xi6PwqqRe4JOGLdJDL
-	fOiwAqdslRYnwOddeea3pN0Y1k25gc0GgC1gLvdW8rWQGdMdbf895S7wRjMxvsQIj1U=
-X-Gm-Gg: AZFdTZdN2Cp3oLUyQUrYxucPdDO7T18d/kQNEFCg1VyeVG8wCsrVaCpujFY0e3v4Vp1
-	ljFC6kdEv6dTGr6a+B4UmPUBpPpH+2TJs/SxcdvxSgcp5q4q+owjy8vYkXplJObkLQG3OFuh/3S
-	lDkQuKRZMXatoto7WWW8fS96tunuRP6qnGE0XAJOcHPB0HVABndUa+kzDHfdViaef6P8PE39h93
-	LqEhWn/2YQOsfwmYFs/pewJ6C5bvQMNnixwrmF54E4A5sdZuJ9YJT8aZBwbROwd2+8wPl9oeIfm
-	rlON+nAZL0fUuW+EpzLpK+QyijgN1Mq9aGw+/mxhLriookyaV01vdX3P8bIzXdfbQ7bjKoIGy5f
-	Hz80qpCJe42vD+0LPMp+LlB+IiOUpDMT501QBVkdomNkYqYjXvoVhWQ0tb7VMTAWLzp9gIFbg8g
-	uTJkb1820nf6Nv1jIF5Ftdgs9bmwWgP/HuPKNsfzc6ZeFbIS6gXNjOQ0YqaJTpJfDsw0Dy6O016
-	JKBOlzlZsO8gUidSTvbhhM5KMGO3JglA8UNsNAZ5VRYBX16NhCXCKUVUcK2ZGAqhGArQJfKXKCk
-	gCfkzdetDVIqHGMZjNzKTkPajlWRVLpzzke9dMD3aGshP0bksNmj9ujmfua/
-X-Received: by 2002:a05:600c:34c6:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bdcf8e36d6mr294832675e9.31.1798469536436;
-        Mon, 28 Dec 2026 06:52:16 -0800 (PST)
+        bh=3SGOOQrxruvJukR5IJtYNzNZnBdAdp3MABO42EINNHw=;
+        b=u2H8keRvg1hsu7ksRBTvc1ngZijbU6e4QkIZ70EcrYawH35Ssjca+VeEjJz0jg7Gx0
+         5ia0/1muaOGHS5b9zulImScbs7eZ4pBQuQ6xjaPlSoIBqprok0Wlo13dZdcCFsl/h2sQ
+         alIiJ0BzAJFgeECNSgwNIiwWIEui5j/Y1fJXfj12RK82aA6HXYJrovJLO4RSvHRdxrDr
+         IJXP+uO/i98f3M9dFfY9ChTvhYEw58JO/7q69UASLfHg+8xjoRYnApS1WLMXD0EIIkz1
+         gk4rRTM66qDErluX+HhAk7XpxezZwPaimgyL9fuwvTm6gCd6IWTo5F+R9EpCCvW2X/jW
+         ewKQ==
+X-Forwarded-Encrypted: i=1; AL+hErHvQH6UV2AjgYblxrOx6J3j2NN2civNU3LPqHiwQSpyk67hnkJWmGJZqfSP10Yx67yXFelfKguQSox9/mo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/+CXuM/EuayMwAlP6EK02fdQj2KprxKgXqHUyaobaXRlR9Fdb
+	LbT8uOoE4Vxtj8crJQ0MFNh3ai+SaTwYEB/odoXRNRYAhEmqzmpT5no5rL69eBNl27E=
+X-Gm-Gg: AZFdTZfbexjdRUOusGM515g/Xm089ArPE0PrTJPMpVM66YCI2VZbmipwnotyuNywu8f
+	kkf1tJnK0jqj7xkLdLEliyaaZD9ZlyAraE0a3g6RUKWg9/KPdiUAyFkxd1O27wvb8H8O2EVxmVz
+	OWy8E9nWWDEUI5B0oHOnXVw7IjNRNib5fhgmirPI9bO1iiL7HlDYFwlZzNiBcG7n4NCXpwYhyVN
+	WMJsIBNQn9i/3GFB3wFxkH8Ln5fCX+JkBlCzC7S8ZTANAvmnyx+H8s1z5DuXtpiA1rmuADtggRv
+	bzdGWox26jga2z5Af9AT311M+FDimXiIKZvruEpwwQiUaVH4TykkNy0yQtH273N/G/ul/tESIpA
+	tT8m1bAcCX4o5skD4q538PKBh6TH3KIfh4+WyFjEs/QKPCE5hjXWRxyB+rMyhx+Xq20VKrcuErs
+	w0+jTG0cSO30hJakjlNaMMyMHHNy5tlqj8rWd2URAKLJMiBa2GQx4Bgdtfz2Cq2ifhJ095cJwOZ
+	L1SvBJJNu4UafoA/mBSPy9jUsk0bKM1ffawNtoc7Xn2xqlWGT9FIq7r+yW+sZsHSt5CboZ5Q3Os
+	daMzarC4sgCgYDkfJBLEHQ7uzwyuy3pnOvc1kQMWxEe8AJX/GrizfcIHv+mN
+X-Received: by 2002:a05:600c:620b:b0:4bd:895e:519d with SMTP id 5b1f17b1804b1-4bdcf8b5e12mr302025975e9.17.1798469527632;
+        Mon, 28 Dec 2026 06:52:07 -0800 (PST)
 Received: from [127.0.0.2] ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3635415sm364823625e9.0.2026.12.28.06.52.13
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3635415sm364823625e9.0.2026.12.28.06.52.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:52:15 -0800 (PST)
+        Mon, 28 Dec 2026 06:52:07 -0800 (PST)
 From: Stephan Gerhold <stephan.gerhold@linaro.org>
-Date: Mon, 28 Dec 2026 15:51:54 +0100
-Subject: [PATCH 6/7] ASoC: dt-bindings: qcom,apq8016-sbc-sndcard: Add
- MDM9607
+Date: Mon, 28 Dec 2026 15:51:49 +0100
+Subject: [PATCH 1/7] ASoC: dt-bindings: qcom,q6dsp-lpass-ports: Add PCM
+ port and clock IDs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-qdsp6-pcm-v1-6-27884c52e380@linaro.org>
+Message-Id: <20261228-qdsp6-pcm-v1-1-27884c52e380@linaro.org>
 References: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
 In-Reply-To: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
 To: Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>
@@ -106,170 +106,50 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-The audio subsystem on MDM9607 is similar to MSM8916 with QDSP6, but
-requires additional registers to select the interface mode. Describe the
-I/O mux registers as a single register region.
-
-Add a compatible for MDM9607 boards, such as the Waveshare SIM7600G-H 4G
-HAT. The NAU8810 codec on this board uses the PCM bit clock as its master
-clock and needs at least 256 clocks per frame. Describe the frame and
-the active slots on each PCM link using the standard TDM slot properties.
-The CPU transmits on the AFE RX port and receives on the AFE TX port.
+Add DAI IDs for the primary through senary PCM interfaces supported by
+Q6AFE. Each interface has separate RX and TX ports, similar to MI2S and
+TDM. The binding already defines bit clock IDs for the first five PCM
+interfaces. Add IDs for the internal and external bit clocks of the senary
+interface so DT consumers can request them as well.
 
 Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
 ---
- .../bindings/sound/qcom,apq8016-sbc-sndcard.yaml   | 95 ++++++++++++++++++++--
- 1 file changed, 89 insertions(+), 6 deletions(-)
+ include/dt-bindings/sound/qcom,q6dsp-lpass-ports.h | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/sound/qcom,apq8016-sbc-sndcard.yaml b/Documentation/devicetree/bindings/sound/qcom,apq8016-sbc-sndcard.yaml
-index 6ad451549036..4dcdd4cd38bf 100644
---- a/Documentation/devicetree/bindings/sound/qcom,apq8016-sbc-sndcard.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,apq8016-sbc-sndcard.yaml
-@@ -14,17 +14,16 @@ properties:
-   compatible:
-     enum:
-       - qcom,apq8016-sbc-sndcard
-+      - qcom,mdm9607-sndcard
-       - qcom,msm8916-qdsp6-sndcard
+diff --git a/include/dt-bindings/sound/qcom,q6dsp-lpass-ports.h b/include/dt-bindings/sound/qcom,q6dsp-lpass-ports.h
+index e6c792d9312f..c690941125d2 100644
+--- a/include/dt-bindings/sound/qcom,q6dsp-lpass-ports.h
++++ b/include/dt-bindings/sound/qcom,q6dsp-lpass-ports.h
+@@ -208,6 +208,18 @@
+ #define AIF_TDM_TX_11		202
+ #define AIF_TDM_RX_12		203
+ #define AIF_TDM_TX_12		204
++#define PRIMARY_PCM_RX		205
++#define PRIMARY_PCM_TX		206
++#define SECONDARY_PCM_RX	207
++#define SECONDARY_PCM_TX	208
++#define TERTIARY_PCM_RX		209
++#define TERTIARY_PCM_TX		210
++#define QUATERNARY_PCM_RX	211
++#define QUATERNARY_PCM_TX	212
++#define QUINARY_PCM_RX		213
++#define QUINARY_PCM_TX		214
++#define SENARY_PCM_RX		215
++#define SENARY_PCM_TX		216
  
-   reg:
--    items:
--      - description: Microphone I/O mux register address
--      - description: Speaker I/O mux register address
-+    minItems: 1
-+    maxItems: 2
+ #define LPASS_CLK_ID_PRI_MI2S_IBIT	1
+ #define LPASS_CLK_ID_PRI_MI2S_EBIT	2
+@@ -318,6 +330,9 @@
+ #define LPASS_CLK_ID_VA_QAIF_IF0_IBIT	97
+ #define LPASS_CLK_ID_VA_QAIF_IF0_EBIT	98
  
-   reg-names:
--    items:
--      - const: mic-iomux
--      - const: spkr-iomux
-+    minItems: 1
-+    maxItems: 2
- 
-   audio-routing:
-     $ref: /schemas/types.yaml#/definitions/non-unique-string-array
-@@ -69,12 +68,24 @@ patternProperties:
-       cpu:
-         description: Holds subnode which indicates cpu dai.
-         type: object
-+        $ref: tdm-slot.yaml#
-         additionalProperties: false
- 
-         properties:
-           sound-dai:
-             maxItems: 1
- 
-+          dai-tdm-slot-num:
-+            enum: [1, 2, 4, 8, 16]
++#define LPASS_CLK_ID_SEN_PCM_IBIT	99
++#define LPASS_CLK_ID_SEN_PCM_EBIT	100
 +
-+          dai-tdm-slot-width:
-+            const: 16
-+
-+        patternProperties:
-+          '^dai-tdm-slot-[rt]x-mask$':
-+            minItems: 1
-+            maxItems: 16
-+
-       platform:
-         description: Holds subnode which indicates platform dai.
-         type: object
-@@ -87,6 +98,7 @@ patternProperties:
-       codec:
-         description: Holds subnode which indicates codec dai.
-         type: object
-+        $ref: tdm-slot.yaml#
-         additionalProperties: false
- 
-         properties:
-@@ -94,6 +106,11 @@ patternProperties:
-             minItems: 1
-             maxItems: 8
- 
-+        patternProperties:
-+          '^dai-tdm-slot-[rt]x-mask$':
-+            minItems: 1
-+            maxItems: 16
-+
-     required:
-       - link-name
-       - cpu
-@@ -106,6 +123,36 @@ required:
-   - reg-names
-   - model
- 
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          const: qcom,mdm9607-sndcard
-+    then:
-+      properties:
-+        reg:
-+          items:
-+            - description: I/O mux registers
-+        reg-names:
-+          items:
-+            - const: iomux
-+    else:
-+      patternProperties:
-+        ".*-dai-link$":
-+          patternProperties:
-+            '^(cpu|codec)$':
-+              patternProperties:
-+                '^dai-tdm-slot-': false
-+      properties:
-+        reg:
-+          items:
-+            - description: Microphone I/O mux register address
-+            - description: Speaker I/O mux register address
-+        reg-names:
-+          items:
-+            - const: mic-iomux
-+            - const: spkr-iomux
-+
- additionalProperties: false
- 
- examples:
-@@ -203,3 +250,39 @@ examples:
-             };
-         };
-     };
-+
-+  - |
-+    #include <dt-bindings/sound/qcom,q6dsp-lpass-ports.h>
-+    #include <dt-bindings/sound/qcom,q6asm.h>
-+    sound@7702000 {
-+        compatible = "qcom,mdm9607-sndcard";
-+        reg = <0x07702000 0x18>;
-+        reg-names = "iomux";
-+
-+        model = "SIM7600-NAU8810";
-+
-+        multimedia1-dai-link {
-+            link-name = "MultiMedia1";
-+            cpu {
-+                sound-dai = <&q6asmdai MSM_FRONTEND_DAI_MULTIMEDIA1>;
-+            };
-+        };
-+
-+        primary-dai-link {
-+            link-name = "Primary PCM RX";
-+            cpu {
-+                sound-dai = <&q6afedai PRIMARY_PCM_RX>;
-+                dai-tdm-slot-num = <16>;
-+                dai-tdm-slot-width = <16>;
-+                dai-tdm-slot-tx-mask = <1>;
-+            };
-+            platform {
-+                sound-dai = <&q6routing>;
-+            };
-+            codec {
-+                sound-dai = <&nau8810>;
-+                dai-tdm-slot-tx-mask = <1>;
-+                dai-tdm-slot-rx-mask = <1>;
-+            };
-+        };
-+    };
+ #define LPASS_HW_AVTIMER_VOTE		101
+ #define LPASS_HW_MACRO_VOTE		102
+ #define LPASS_HW_DCODEC_VOTE		103
 
 -- 
 2.56.1
