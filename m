@@ -1,98 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454441;
-	b=SoiuApSFE4ch9QfTFqK3oiX1P4f3RNSJCzmE3HJDwRtCPiAtVFl1bslSZvPhj8bUpcmA
-	 K729Wk5xNBXc3/MfEHC5WpIYzz7/4170XYUONHOlC0qwgLTklrQ9cwsbl6FbZfzzq4n4p
-	 Uc6JD3GG03x/Fc/ISYUDrFQgiOz71y3Jh/E8ECwEWDFhnL9KBOF+syNQjb8z3WJlr1bSg
-	 akHBeuYmOGuwOFXtNNpUFD0FEGI7p0jEfvS2SOr0wrOZs5RGI0v7A/HTKEQj0rXd+1ysV
-	 swVf0pH7rUMIYJs2vHqiLicg+Bbig/A8/PlqFwf8r+39qguH6zPJh3wprGcX+op4Vog==
+	t=1798454450;
+	b=nPaFWSVSSd0BuV3dnMO2PPKFxM9iQD2tndAZ7wSoAOLcLM2/YNfHso9fKCZl4V8pVSfB
+	 IIlbmKQtIW9zczQAcaeTEQ2wWwkEDo4Oo/MDI/3egTULovWmKRmIENMdW8AdImNBE7Jmz
+	 4KjTUltsnRxZDvx7+lVDyoOhTOrCxQHWr/48y9yjt0O1uBtzy0/Q0Ien15jeZyi0i2Ssk
+	 GXOXSRi/2Mk9mk+0FP7x2YDVVIV48gB8eG8TfV1BqcYU9FGY7Yqw8g2YtN3t6CKRBqsnG
+	 QUjM66+/nELu1lNx9KIo26AA83UES1fhLprGlbhOSYK+OaSASFOzaYGNUayXYLGJJwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454441;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZaPQei97DffNCtrwvpb/z3RhK2PKs7Wzv5A8wfvrwtw=;
-	b=1wNi/xVmdEjhKbsEWFeXf7Fsteo2GNJJQaq5Zz3coQxxqXfxiIiWhQH9v/7wshGP4/LT
-	 m0W5snyF4qbmrcP+Jp1K0vusUIfm7XSm6N+Bit3oKR9j4cGVqP0b0xG7Q1VdQo8+s1rmQ
-	 wNLkZamVKAV2JOtIbhNuwBin9N8W1ZrdtL7X2S58a1z85QDAx4J3lQSv9xmqpK+QCTNf7
-	 jRf/lR5Rg9aCleKRn20qQgr9PYIWeT0KVvlGTLUNXJm20M2M6cD+oVdODhL4FIJwEbI73
-	 AYPeCv1yR5Y0WPx+iayA9eGVAVrNbzH+r5qtB61YjiokqzBeB0OfPezbSjnuXQn+QIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454450;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=bw22fJcFo476yigkSSfPWWTnlFlN1OrJ7h0G2Y3u19k=;
+	b=5L1V3h+CEtxTqoQv/lLNzdQdoxShm1yoEDQJbe6pM7ZoUNeEz7y5FGcWz3emp8rG06y1
+	 NXcJx/Q7vXTT84c0AHO7CB5lRJIAsGo6cx10UJWAAxgXNbVIiVogtTzxXL85eSBJUk8G1
+	 rjaVm2rYQqTP4hFyeh0sRPsmCjh1AAlTjEyl9reYbU2mQ5JGqRUAr5mdoDLpaY9kTa9Jk
+	 Okn8eJO3ZR6hj0pQoZRjqAcVf2K+ilBs2X06D35zdUbpdxCd5FeIBdui8QLzsh6HsaIq0
+	 DSx0KQcUj7I2GEbjVFVbmNtH2kZpiurfxo+OGE10nuxp1HbbgO633+/xZV+gIL06mZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oi3X3BLk;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BR02Wyiy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 475A3606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:40:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 475A3606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9120E606A31F;
+	Mon, 28 Dec 2026 10:40:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oi3X3BLk
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c59f95a796eso600152966b.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:40:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798454439; x=1799059239; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZaPQei97DffNCtrwvpb/z3RhK2PKs7Wzv5A8wfvrwtw=;
-        b=Oi3X3BLkMKv9tl3HZItEaUfgbCspHMaUgb2aOBHpOIQfNfvQO1BrNMwODVFG+sZTXp
-         erThirtXpEaMer767/JZaxG/l+R/l102byZUP84KSmaw2UIiJygEO6UDe1G7+5ZbiO3J
-         ul/eB6DuhUZ7lMELNhgImaqqGOCOZNnwljGb5leQYZYvZcy+etnUZBA4N1B8Q7940SvX
-         SulyGyZnRg1I+Wmnfke/INodr1Inrmg+zKouYRw/VU2YWtImvD89nKwIfPUtXDOg12Gv
-         H2BbKoE/43blKaY3/WKrn3AbpHYAKrDs6kER17ir4gRljXWmNOms3qgnVlyPfjfIMoMH
-         N5qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798454439; x=1799059239;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZaPQei97DffNCtrwvpb/z3RhK2PKs7Wzv5A8wfvrwtw=;
-        b=F+eJwOSfRQVT8I3na2547NdprhLavazLPsuxFsXynA0P6KZyNCFNMfi1O+gYje8mIy
-         K1tIn188jI3uUsKuYPfDuSYQyghSvLnABxU8J1DOaAg3tiUi5gqW6NiqknGXIjmoWwCf
-         GUI3HvRZi91vsQfmQLAhT/kTnrYurJhAfnWAbgkZHWTbP/kCjP0pdRtlXr2eedGmemd3
-         GhLhBO6Nrabx6UPTM3vQMadSiWyehPlMb2W11LFc77J2KfhRkA5EUvry3X9Ry1JcWGy7
-         w4R4pVzBBE13whB9p+ltNnstybu9jhsx5k/wB3f4NaI1gYhcBwhpUoDqNGASpF1y/rUM
-         RPug==
-X-Forwarded-Encrypted: i=1; AL+hErE4XCVDtZM2jhOxkHiDhYCA1Plj1OSc7eQJCSoIkwscBiDX7mp1P0F4Y/yVddw25AL8O3EYRIS2VxtJ7Yo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQNrOMvILDAlk7/r49JYf5Nx0igG6FBlft9V/g403sj4vtJO3W
-	69Xhc7n6vaSYgNImJGq+TzGdtL4Y+c3T0ylZEilgm6YfF4DXCDsJpoKY
-X-Gm-Gg: AZFdTZfuEpibnXTZc1CWYSpSC/d41o5xKR8gsZtEeZidmvpY9yKYguoyEoJdoDPRRM6
-	o4DkIgyzZaOhfIn3j5XczGiHFlSxWx4JF/ClLg7bcCobHjoqC6Zaz4pO+OaBegHF/7IntIpu7Mz
-	CGSBum/XINvQ3wti0e6s016/waDlr5HOdfoQXtE1QATNKW6241WgJFwEQIdQii6afj9HuquGi9v
-	aU9ocm/0Svx8VQf/28HTl6be3ijTkQXEkNuqMuJcn2PXDOnO4DHkiD4DAc7OvBhQ7sakFdU7R6E
-	j9LFUHMoh1uevI/racKKQxosL80XWt47IsyTuSvrAPJA4UJWHapbe5AORbE/SB//YZvhfijJykq
-	Pm0wZdbpAgJhE3sANSMEDrHo09/sjJVob1ytUGJgFDlx/Xx7qhGlBTw/7L3ZixtKYFWoN21dWMf
-	MB0dnZbpzNU+slMo7dGuk1EVVVb7uRrqqq6zQ9JhlGu15bbAwwLYmRwuKiAUyum/oSex2gWVEto
-	WtNzUWozNg0mFb4jSN+x2osA51vrClcuGAcBZvP1oXtimaPLhlUoEgaLMFF7/L/bUKLVvdc4ddP
-	Ym+tCwMRH8KMLo8dqzP1vLp65T2SH/BB7JQnrDNgMEVQUNh/vKSiXjeiMXQf3d4H8LePNRE=
-X-Received: by 2002:a17:907:3e1c:b0:c55:4202:adee with SMTP id a640c23a62f3a-c59ea812982mr1026321166b.21.1798454439266;
-        Mon, 28 Dec 2026 02:40:39 -0800 (PST)
-Received: from localhost ([2a01:599:10d:f11d:bfdc:d569:ceb:99e5])
-        by smtp.gmail.com with UTF8SMTPSA id a640c23a62f3a-c599a5f57c5sm744768366b.47.2026.12.28.02.40.37
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 02:40:38 -0800 (PST)
-From: Jared Frazier <cscidev001@gmail.com>
-To: jic23@kernel.org
-Cc: Jared Frazier <cscidev001@gmail.com>,
-	David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-iio@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] docs: iio: Link to the hwmon documentation
-Date: Mon, 28 Dec 2026 11:40:33 +0100
-Message-ID: <20261228104033.49320-1-cscidev001@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BR02Wyiy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 399DC1F000D9;
+	Mon, 28 Dec 2026 10:40:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798454450;
+	bh=bw22fJcFo476yigkSSfPWWTnlFlN1OrJ7h0G2Y3u19k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BR02Wyiy/vrWSJDcJ8fdJPaxZZo0n8/1+4eZ183Zdhodb0qFDI/g9nckqOCBmCyQG
+	 M+ztMf1Yyi6AKSnINfhEAMgHkCKWAay4OXhFxDHUn77G+O2qI6lGKjelGzAnVKhDaA
+	 kIDy/Siw3Rw4RTbZQhwkMs1R4bBU3uDMnBEPR0USOFoA/UskWT7Y6XmLOf8VFZvpTb
+	 1t7xOzyu0ArFu7l5pBG1sWOw6EAJMwYkkXRk3+joRVFy+JKCfTAcJk5XTKnWWFo7XZ
+	 47gxfr8kIdr5wHOuOEVMto1IeHq5SK1LnrNw7JCZ2enW62C77NdTIoNjWb2KF+PR9e
+	 3JvbWuTOXyW6g==
+Date: Mon, 28 Dec 2026 11:40:45 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: Ulf Hansson <ulfh@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	Alexey Klimov <alexey.klimov@linaro.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH v9 8/9] pmdomain: samsung: implement domain-supply
+ regulator
+Message-ID: <20261228-burrowing-origami-rhino-aebb6e@quoll>
+References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
+ <20261226-gs101-pd-v9-8-82aed26e3e52@linaro.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,50 +65,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261226-gs101-pd-v9-8-82aed26e3e52@linaro.org>
 
-The IIO introduction links to the input documentation but not to the
-hwmon documentation. Use full documentation paths for both subsystems
-so Sphinx uses their page titles as link text. Adjust the wording to
-fit those titles and rewrap the paragraph. Reduce verbose wording
-like "as its name suggests".
+On Sat, Dec 26, 2026 at 08:29:01AM +0000, Andr=C3=A9 Draszik wrote:
+> Some power domains on Exynos are fed by a regulator rail and need
+> regulator control during power domain transitions. On Google GS101,
+> HSI0 (USB) is one example of such a power domain.
+>=20
+> Fetch the optional domain-supply regulator during probe and enable it
+> before powering on, and disable it after powering off (including when
+> exynos_pd_power_off() finds the hardware already off). If a domain is
+> already powered on at probe time, enable the supply after parsing the
+> DT access-controller resource and before issuing the probe SMC, so the
+> regulator reference count stays balanced across
+> regulator_late_cleanup() and the first power-off while DT validation
+> errors cannot toggle the rail.
+>=20
+> Track whether the supply is currently enabled by this driver so that:
+> - if restoring a domain off fails during exynos_pd_power_on() rollback,
+>   the supply is left enabled with a warning rather than cutting power
+>   to a domain that may still be on, without double-enabling on retry,
 
-Signed-off-by: Jared Frazier <cscidev001@gmail.com>
----
- Changes in v2:
- - Use full documentation paths for the hwmon and input links.
- - Reword the comparison to accommodate the rendered page titles.
+Driver should not handle the supply differently than standard usage. It
+seems you add now own counting just to work around the issue your code
+introduced in the first place - you handle callbacks non-atomically,
+thus now need to implement own reference counting.
 
- v1 discussion: https://lore.kernel.org/r/20261223112013.46640-1-cscidev001@gmail.com
 
- I used an LLM to interpret the kernel submission guidelines, suggest
- the link syntax, revise the comparison, and draft the commit message.
+> - on driver removal after pm_genpd_remove() succeeds, a non-always-on
+>   domain with an active supply vote is powered off via
+>   exynos_pd_power_off() so the supply is released cleanly before
+>   devm_regulator_release() calls regulator_put() without cutting the
+>   rail under a live block (always-on domains or failed power-offs keep
+>   the rail enabled).
 
- Documentation/driver-api/iio/intro.rst | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/Documentation/driver-api/iio/intro.rst b/Documentation/driver-api/iio/intro.rst
-index 3653fbd57069..194f6a35cd3c 100644
---- a/Documentation/driver-api/iio/intro.rst
-+++ b/Documentation/driver-api/iio/intro.rst
-@@ -7,11 +7,12 @@ Introduction
- The main purpose of the Industrial I/O subsystem (IIO) is to provide support
- for devices that in some sense perform either
- analog-to-digital conversion (ADC) or digital-to-analog conversion (DAC)
--or both. The aim is to fill the gap between the somewhat similar hwmon and
--:doc:`input <../input>` subsystems. Hwmon is directed at low sample rate
--sensors used to monitor and control the system itself, like fan speed control
--or temperature measurement. :doc:`Input <../input>` is, as its name suggests,
--focused on human interaction input devices (keyboard, mouse, touchscreen).
-+or both. IIO fills the gap between two related subsystems:
-+Documentation/hwmon/index.rst and Documentation/driver-api/input.rst.
-+Documentation/hwmon/index.rst is directed at low sample rate sensors used to
-+monitor and control the system itself, like fan speed control or temperature
-+measurement. The Documentation/driver-api/input.rst handles input from devices
-+such as keyboards, mice, and touchscreens.
- In some cases there is considerable overlap between these and IIO.
- 
- Devices that fall into this category include:
--- 
-2.53.0
+Best regards,
+Krzysztof
 
