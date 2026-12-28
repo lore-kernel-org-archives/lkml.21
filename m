@@ -1,59 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798442524;
-	b=47zAL5mdhg0LUQMaJYOG1lmLyU88bRZMaVTZFmMVDNmmqx9i0Uj44/PdlMc7mEAKOVhH
-	 ukwjVLs/53vET3R9R7/xCQ87keok02rY4ZXIa1YlAY3yeeK3WmYzgb6DdI63r1XinDwpZ
-	 iWF0iluASlvNZ7kO3LvY5I7A26Kt6yE7lCIJknF4C4ImiopRt65Vruxm3EBtmfuCCZDu2
-	 +f51FFU5J1Qn8uPvWjIdArR2SlMGYBXKiYKQX3wBYJ6X2DeDXS0yCgz7l2AJ/zuBTu+B8
-	 kL+ltn3eM14irJ5QsymNgQ5eDKz4W19nbmsy944ZYTwyTX0j8Nkgslb1W3p42w1t7+Q==
+	t=1798442528;
+	b=jStWG5GPpmI7Aai8qyhOo9icMETafv+MLxo+BjWlJmrTXdSqg2+aoluEsVXlOiGJVdEB
+	 jcJjRlbRQfna1wRpMeCNJkAyNO4TTuCa9Dlb0nixDnNgOQqCvNB2ni1jjQ2nytAevEJ+s
+	 HMwXk2zzQyj34yX/wdwF8Jbcjywqwrnxt0+OXo6oFh8HN4l2xx41oIFbt5NevC0q4PExS
+	 mqGWWD3KdZggH+qbH2w8gjdDmqk9X7xYU+yw38RQgQgU+haybd6H4UCqFIN+KvPglWV1q
+	 On7HnL08tsFY/h9FxZWN6k3/bG3wNNrwAR2/YHbCn4PfE+iqtgeNyI6p5VluzyZkVxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798442524;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=2soFUO/3q0FaI/3R71ZPFOyf9KvmlD8HWTZmURrrQTA=;
-	b=IWb7qhIHQ5Ph5K6SZ7Dti9eRwswZEI9fJ0uxLLg/zTrHtbJgoFCk0UN3f20U8YtPFHTa
-	 cp0QM/25/MgwpgbpzBCARzZFM8CJi+/M/ugjx3tuT1Tk7Btv/tXoWSo8NXPZqO2K4U079
-	 5CiOYBlMa66eZ8VVYCLgH3YLZlJMNq9oHJisLc/Lj2v4U5fW6XHNWjfk+CRSRe3QIbmS8
-	 zVlh/OX98Se6MEdk4msf/wbcOJlVp/6B3FMejXgJWf24s7wh1JTkjhSo/4F2Xj/GofbRD
-	 SkzxVJXZ82cgVWXiGg6iGRceOtF4LDWGWsSvKY8arW/Jb8pK7ADkjOfyTyHe6PyI9tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442528;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qseIrDHEKE/4E74KD6x3KHKMVn6nmsu0BCPHfBmQ2VQ=;
+	b=5W0W8KBXhHFHJYKKvdnfIc9M1B8I47Q/VvsZwwFo5sQGkrc6Rq7qqzOTMNStQ+Mxii4q
+	 lTDTEMFWMDCFkMdpvO1zvnT76gc1uJ7J/VhofT+7vBQaLOTBvwF3ljwV2U25LW/LMQ6Fa
+	 hgVnSq6U9aUUwNPWET5VRrwAQeoTKQbQ8SARG3JaOSrwm/JHDE5MwdOGkCAapxkqDJClP
+	 oXAnjV4MH0j35ZeAsig3GXgus7M5Adzf2XNIwVgpGxrLk0E+NTfEv0n4km2pjR+ui4c60
+	 rlM+imBz3ExFc4dBVXH7QfIPYUJU1FSjuoYfqJFp/5QI9uo63QmipQ85ad1a84savWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+eSNlJ5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ioF93p/0";
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FBA606A682;
-	Mon, 28 Dec 2026 07:22:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B78606A68C
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73B78606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+eSNlJ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5EDF1F000D9;
-	Mon, 28 Dec 2026 07:22:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798442524;
-	bh=2soFUO/3q0FaI/3R71ZPFOyf9KvmlD8HWTZmURrrQTA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Y+eSNlJ5YLzwq+xZr4TtEF+tZxoP59R7qUUxrcPfsX7I4y7vfGGvdjHC0bXGrSd6v
-	 0slUToK6+R1HsTQk5J3o8aftQ94lSaVvLUFsbYSh5K5OGAzNTwjrvgeDhHjqPCSR7s
-	 RIELPfxsOB3usGpS/yuWW/dKXl+zOBqRNYX5W+BCm35CD93/X/hMAbemq6A2MZ4Yl0
-	 DLGInXYR9ozSCmhNWsJFxiKWmzA5ZSQctaRunzdAFfVF4y4pW4O5gZZymCU9HnoBMz
-	 x3iPqlWVyc+mJZ3k8EfEF1agf9fHgE+4VrEWKfpnB6uNwQS6n7UKXFnPK1/kiG7iTp
-	 jV50GHQrsa9cA==
-Date: Mon, 28 Dec 2026 08:21:58 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
-Cc: emcp@enser.io, Sebastian Reichel <sre@kernel.org>, 
-	Hans de Goede <hansg@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, Purism Kernel Team <kernel@puri.sm>, 
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 4/6] dt-bindings: power: supply: max17042: Add a
- temperature io-channel
-Message-ID: <20261228-ordinary-prawn-of-luck-6a8e7d@quoll>
-References: <20261224-b4-max17042-v2-0-56e1d576995b@enser.io>
- <20261224-b4-max17042-v2-4-56e1d576995b@enser.io>
- <796e7bed2f9c5e241c887526f1bc05f277be5453.camel@linaro.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ioF93p/0
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-92661384fa1so29720266d6.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:22:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798442526; x=1799047326; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qseIrDHEKE/4E74KD6x3KHKMVn6nmsu0BCPHfBmQ2VQ=;
+        b=ioF93p/0qMR3TDN/sMMzjcXjRHyi4ICQOvAFhMCJANwnEHPZrfXe4k0n/Y713XHytJ
+         DUccOjHB3YxmSEkJY++wwXMhi9Ls9NQA5K7b6sCBfGtlgJobMWbH7Z1TcKU7Wf1igc9F
+         dKhKQKaAIw6OMfGAmY72be2MSMBIseBMBYqoSsssE0LfBFcXyxLLZlRFPBuYtxbnSloi
+         0ChLYrJn1/y7uF1ewRM9JhkHRfHRLp1lHn05mq8tMJvZ3NfLfGnoicY9bupE/06mMY0w
+         jg+WoQ7yaveMPw9SRXHHR/exE8aclSTOWe6clijwydxgx48YL96i/lqPBl3B2RvGaNud
+         B7tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798442526; x=1799047326;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qseIrDHEKE/4E74KD6x3KHKMVn6nmsu0BCPHfBmQ2VQ=;
+        b=gkyHQsLLg3QlwyWR9phq69UoKJusionvBDQVZkdW6UjSM87Co8lpCADsafW8QbEEsk
+         iB/SPioswOm571c8KoD2KFpPZcYn5mQ9hCgcNIbj6lw55hOerQGYkTvZSK1uZX8ko5bd
+         SNxFj1LCdRz8+HhoYpI+F5TCY0/JXdHKAlv1Oi1fakJr2F2Or/XzVQPZyilgOfOGgft7
+         wy/2vZHxhhUza1PaPu8//vdLDPDbNyn+Ko8E3bq49h0ZpXSKUw0GuBaTZA1C6pqjKWJC
+         RTGiCEOgXgu6LhWljztS9Rvh9HIUomtDZ9/mFhX4UHKVuHEqUz0Ovd1jHCjj29UI9eOq
+         6toQ==
+X-Forwarded-Encrypted: i=1; AL+hErFmVo5Evt80UEGWnQy/uhmdhQ4HGnwZMbIqvO4p8ZQAK9Cp/M5DtRMvPtytaY/THrhv8M3ooF0+y86bKog=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFp1uFHfL2BjhrL4FdIBfhxCEa9MdNkQCefFdbgGYBx8ghG+TUA
+	2BwIjZUVgi3cFq2TeNonrkDrET/WfgVj+3LgNaRkY0PVP+rKswbmSmAGDiWZinkc
+X-Gm-Gg: AZFdTZex3cwIwV39ZIdXQB+FDgp0JOd/hxdpv719zNKz/UAyb78FeXNKU/T1O7Gkogo
+	HQOBp770JYKcECYzsQCnnGwldU5OgsjmGXMZcmSB43a45k1SthxWnZM5F1xeCNQd+HI32+mVoh6
+	Kbw6Z6A94+0tnJch5r1G5xcbg0w6Bj3Wv7OEg5xlrjQzTK0ykIzcu3bXmwLnYebIgabnHZg/BW3
+	xm5P2FV8FwH9RIucHe/bNXQynfxNcLbLlzYP3it+KGwx433BuLsdfTMSUSdXzqOhuWxUPjVsNWy
+	2sVRvziwi1fOFDDpReUgeCPcw00lBQP+V7kdsTFP7oNZXoNaSXVbIuJZ2QUZ9j7qwThjejG5GGE
+	b4JsDG7JIqKS1G/fvgHWQ4TVZkVOfPPdsx0FvjRaqfVM3b4nrx1MoUl4spwhm/Xqbg/khkAnXwW
+	ZWh/7ZtgpGh7oAUSJY29AbxEcQxtvWqY7c0SHXwd0ir8yJnURoDfJh+s59EMKCDQIR1RNe1JUDd
+	gAbJX2/JTAG4JSo9/GroqKJUDkKR5r9cFAH2ysJK7bd674sKB4DRvUFEat7/wuUqE2FXRlQLUMQ
+	JYdOmk3IVCsq/LMgObGrLT2iH69CqXYYo6TnDRhjbsnsKkESLtTaEApQa4SaKhwQ/WQnzP4/NmA
+	LGT1aAsrMnU1EuWWEeOyNSY9Pypuu
+X-Received: by 2002:ad4:5ccb:0:b0:926:4fa4:b2dd with SMTP id 6a1803df08f44-9264fa4b49emr271299676d6.8.1798442526357;
+        Sun, 27 Dec 2026 23:22:06 -0800 (PST)
+Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc5b2bsm225052076d6.3.2026.12.27.23.22.03
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 23:22:05 -0800 (PST)
+From: Jingbo Fan <fanjingbo1@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Beau Belgrave <beaub@linux.microsoft.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] tracing/user_events: Propagate copy errors in user_unreg_get()
+Date: Mon, 28 Dec 2026 15:21:54 +0800
+Message-Id: <20261228072154.43559-1-fanjingbo1@gmail.com>
+X-Mailer: git-send-email 2.40.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,56 +98,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <796e7bed2f9c5e241c887526f1bc05f277be5453.camel@linaro.org>
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 26, 2026 at 07:37:34AM +0000, Andr=C3=A9 Draszik wrote:
-> On Thu, 2026-12-24 at 03:28 +0000, Erik Peterson via B4 Relay wrote:
-> > diff --git a/Documentation/devicetree/bindings/power/supply/maxim,max17=
-042.yaml
-> > b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
-> > index 2d9bad1c658c..44ae3bc07844 100644
-> > --- a/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
-> > +++ b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
-> > @@ -43,6 +43,15 @@ properties:
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Resistance of rsns resistor in mic=
-ro Ohms (datasheet-recommended value is 10000).
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Defining this property enables cur=
-rent-sense functionality.
-> > =C2=A0
-> > +=C2=A0 io-channels:
-> > +=C2=A0=C2=A0=C2=A0 maxItems: 1
-> > +=C2=A0=C2=A0=C2=A0 description:
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ADC channel that measures the battery's=
- thermistor, on boards that
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 wire the thermistor to an ADC instead o=
-f the gauge.
-> > +
-> > +=C2=A0 io-channel-names:
-> > +=C2=A0=C2=A0=C2=A0 const: temp
-> > +
-> > =C2=A0=C2=A0 maxim,cold-temp:
-> > =C2=A0=C2=A0=C2=A0=C2=A0 $ref: /schemas/types.yaml#/definitions/int32
-> > =C2=A0=C2=A0=C2=A0=C2=A0 description:
-> > @@ -67,6 +76,9 @@ properties:
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Voltage threshold to report batter=
-y as over voltage (in mV).
-> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Default is not to report over-volt=
-age events.
-> > =C2=A0
-> > +dependentRequired:
-> > +=C2=A0 io-channels: [ io-channel-names ]
-> > +
->=20
-> Adding the reverse (io-channel-names: [ io-channels ]) as well would reje=
-ct
-> a stray io-channel-names without io-channels (similar to e.g.
-> maxim,max8903.yaml)
+user_unreg_get() checks the reserved fields of struct user_unreg
+before checking the return value of copy_struct_from_user().
 
-It's already done, no bindings need that.
+When validating an oversized structure (sizeof(*kreg) < size <=
+PAGE_SIZE), copy_struct_from_user() can return -E2BIG or -EFAULT
+before copying anything into the destination. Without automatic
+stack initialization, the reserved field check can then read
+uninitialized data and turn -E2BIG or -EFAULT into -EINVAL.
 
-Best regards,
-Krzysztof
+A short copy can also leave a non-zero reserved field in the
+copied portion of the structure. Since copy_from_user() zeroes
+only the uncopied remainder, the reserved field check can mask
+-EFAULT with -EINVAL.
+
+Return the copy error before examining any fields, matching
+user_reg_get().
+
+Fixes: dcb8177c1395 ("tracing/user_events: Add ioctl for disabling addresses")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+---
+Tested on x86-64 QEMU with GCC 15.2 and Clang 21.1.8 + KMSAN.
+The partial-copy test returned EINVAL in all 64 runs before the
+fix and EFAULT in all 64 runs afterwards with both kernels.
+All seven user_events ABI selftests passed before and after.
+
+ kernel/trace/trace_events_user.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/trace/trace_events_user.c b/kernel/trace/trace_events_user.c
+index ed6944bf7..ec55d35c7 100644
+--- a/kernel/trace/trace_events_user.c
++++ b/kernel/trace/trace_events_user.c
+@@ -2659,11 +2659,14 @@ static long user_unreg_get(struct user_unreg __user *ureg,
+ 
+ 	ret = copy_struct_from_user(kreg, sizeof(*kreg), ureg, size);
+ 
++	if (ret)
++		return ret;
++
+ 	/* Ensure no reserved values, since we don't support any yet */
+ 	if (kreg->__reserved || kreg->__reserved2)
+ 		return -EINVAL;
+ 
+-	return ret;
++	return 0;
+ }
+ 
+ static int user_event_mm_clear_bit(struct user_event_mm *user_mm,
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.53.0
 
