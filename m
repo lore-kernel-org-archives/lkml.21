@@ -1,78 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439418;
-	b=162iBU8Wkh0Jz75yH2/6apuN0sBGHK2k3qLxnPDNZlzbKIOPZa3pey9S/P5EYGEiusXj
-	 bbQxjO/s2PRvJnmNtTU7L2Z4fRZYALgCtBLL4O+8EJ1ylpJTwvYF0kUqH1aUADDrWzbmd
-	 XRLjZP/oFtlNTul6WzZVG1YZh9607QrZPPzYj3lNXSkEB/+xYxZrOTHr/acfkPT6G4O+h
-	 MBp48Bi3lUvOtAnqAi2dUS8m6MkP3Auq3AObKi6knuUohJUYFz00OZzSjZJZFN/z99Xfa
-	 LphJkVd/xWSaMeZnwcpCTp+mDvlTzeYtcmHQ2f55OtVcCR8dUHv5ZjVeAn7Y5p1xa8g==
+	t=1798439430;
+	b=JgM6x3afXomKR27F8h61hB7tTQf+a1pbi1rYdbs828Z6EZl1VveOgnZlmaXNR09yEpus
+	 f7AmqqueqAgNrmUHCqfP7+DBkY/TWFkfwd7CY12h+dSlJvCgdV52aWZSn4M4Tze/r5SPY
+	 q/yC7tK4BL9nvorILVIPMJcOjJvclcfk8cAEOnzQQOTxHFBPPCglVQ/f+Gzop7IVCPhzB
+	 XDuTVbchdqX1yY6P1w8kuXHsO0vuRqgnUIwMSF5kB4VnpoEmM/BQyqterUGjEkjL12c/Y
+	 xzw/2/SYfHpU/2aTuP2kkI60Z/JW1OMKmWM+u+ZIYnK4NmLyHZHeVATA66YenJwqePw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439430;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=t5z1T6A/2FkxtlXf0JYXKbe+rH1DR9uIDf/vLEBwauo=;
-	b=NnB5YmCp/yb8J0koiGMiO5ECDtnbUmD5mBXDVpRX/jeS1P2fJWw3y3NIEJ5C9hCJhasB
-	 7nhNBVnkhEdjyyRkBWik6OglObX1KTEVc7+yb8dZXdPBq/abioVbvICwwqndmJQUYF+31
-	 I3qVlC2Dd2KW1bjae2oG9lLsMgKR/zCET9uDFnn4kg2AjgKHXskollfrFCjUlPL5BJV8H
-	 HrXgdodswS05nKioWNASYJ8bD4jipogtB9yFbTuvX10vYKWZnpH5eu/hPLuasxKISpdUL
-	 Kg+rgqhs+yTeEPvOZ1HhEj8pv/jGvZRABETVFJxcyK+DxTNNrXxx3dZrqMl2uTSFWQA==
+	bh=KzNTIY1RjuDwj9jxu8bxmZKYgVn19pjNB+Q3ej2trTo=;
+	b=NxJcP3cCc8yHsfAxuDdsL2sPZzLovolqeYEAxUUnGtdc/bloTQEBw2znAUwDojfzTbb/
+	 yz9xRBk8RWetD6N8sVTniTsbYaRvEZp+Ks6vsVBAm8HyaKaayytVBfqxE/Hm728iz38DX
+	 UFlOEcDf+UxXb/Eod3qlynwenHh/KXeO413qVnQI3ORSE4KEs49jZ/QHMF1AQbLgjHTYc
+	 SUPoFX9NkwDC/G6S21aZnQnmB227E8w7mbDbdwaUGzOLaWo5t6yCQWzKWDpsEun/PuQmX
+	 az13SwqYiPO69LvJFM1vQZOIG2eCy3ADdQ5li5b2qe42FNp5cA7HwwIviha5AZWmORA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="XykK8gd/";
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=asaFXA7f;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C44EF606A695;
-	Mon, 28 Dec 2026 06:30:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C44EF606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D3760A3832;
+	Mon, 28 Dec 2026 06:30:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0D3760A3832
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XykK8gd/
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=asaFXA7f
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=t5
-	z1T6A/2FkxtlXf0JYXKbe+rH1DR9uIDf/vLEBwauo=; b=XykK8gd/F1cjtsr/Ys
-	K52MRoC0BFk7gnWqJQUCb8YUISEwt9ctXPbkpUpRmHAw7i48RY5FKqvkawUCJW1o
-	3raFjxQ9UQXTgTLmDfzSGQ6z6sulO4XElZWKBQbq7oOZSMm9EcS1cALhkrwxKDX2
-	gTUQ/qMfsa23WHtYJ15pf/3Mo=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Kz
+	NTIY1RjuDwj9jxu8bxmZKYgVn19pjNB+Q3ej2trTo=; b=asaFXA7fxUEhlfYzjc
+	pO40Zq4ezqpoTCBLMpS7PFIX6zXC4tBRfBEXN1azuhU3vEkltDIRwKD8HY6TZ72t
+	UT/0jjqDv0FoXdPNbb78dz1O0+rxx/QfZb8lk0AwbP2g8fJ21p9lv+6C3qc5wad/
+	4139j6bc69iIsSLMfm6/75a/w=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAniaCMATJrY0hnOQ--.52210S7;
-	Mon, 28 Dec 2026 14:28:35 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wA3FRHQATJrxSJlRw--.7318S2;
+	Mon, 28 Dec 2026 14:29:36 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: maarten.lankhorst@linux.intel.com
-Cc: mripard@kernel.org,
+To: lujianhua000@gmail.com
+Cc: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
 	tzimmermann@suse.de,
 	airlied@gmail.com,
 	simona@ffwll.ch,
-	robin.clark@oss.qualcomm.com,
-	lumag@kernel.org,
-	abhinav.kumar@linux.dev,
-	jesszhan0024@gmail.com,
-	sean@poorly.run,
-	marijn.suijten@somainline.org,
-	arpith99@gmail.com,
-	hverkuil+cisco@kernel.org,
-	gregkh@linuxfoundation.org,
-	sakari.ailus@linux.intel.com,
-	j@metarealtyinc.ca,
-	i@seaslug.moe,
-	arpit.saini@oss.qualcomm.com,
 	linux-arm-msm@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 5/13] drm/msm/dsi: keep the video engine down across a controller reset
-Date: Mon, 28 Dec 2026 14:28:17 +0800
-Message-ID: <20261228062827.1604-5-riverzhou2000@163.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 2/4] drm/panel: novatek-nt36523: support the additional supply rails
+Date: Mon, 28 Dec 2026 14:29:33 +0800
+Message-ID: <20261228062933.1718-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <01-drm-msm-cover-20261228@163.com>
-References: <01-drm-msm-cover-20261228@163.com>
+In-Reply-To: <02-drm-panel-cover-20261228@163.com>
+References: <02-drm-panel-cover-20261228@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,95 +71,160 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAniaCMATJrY0hnOQ--.52210S7
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGrW7JFy5KFW7uFWfAFy7Wrg_yoW5ur1xpF
-	WaqryDtr4kAF1akwsxZF1UAw1Fk3Zaqayxt34DGw1xXa45X34UXrnFkFyjgFy7ta4xW3ya
-	kFsFka45WF92gFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jkR6wUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BPLz2syAZMVWgAA3-
+X-CM-TRANSID:_____wA3FRHQATJrxSJlRw--.7318S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw48GF1fCF1UWr4fGw4kWFg_yoWrtw15pF
+	4xXF9IyrZ5JFyIkrZrCFWIy3W5XF4xKa4fKrs7G3yrA3W5tFWUWr1kJFWrZF1Fyrn5JF1a
+	yFWIyF18CF4DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2mhwUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xHb32syAdHqLAAA3x
 
 From: ShioUmiusi <i@seaslug.moe>
 
-dsi_sw_reset() reads DSI_CTRL, toggles the reset, then writes the value it
-read straight back. When Linux takes over a display the bootloader already
-started, that value has VID_MODE_EN set, so the write immediately restarts
-the video stream the reset was meant to stop, and the command engine stays
-blocked behind it.
+Panels in this family are not all powered from vddio alone. The vendor
+dsi_panel_pwr_supply entries for the NT36523 describe four rails - vddio,
+vdd, lab and ibb - enabled in that order, with a 20 ms settle after vddio
+and after ibb. Enabling them in the wrong order, or leaving lab and ibb
+unpowered, makes the panel stop answering DCS and the init sequence times
+out with -110.
 
-Re-enable the controller with VID_MODE_EN cleared, but only for the callers
-that are about to reconfigure the pipe (msm_dsi_host_power_on() and
-msm_dsi_host_disable()). The error recovery path (dsi_err_worker() on a FIFO
-underflow) must restore the engine it found: clearing VID_MODE_EN there
-would leave the panel showing its last frame permanently, because nothing
-re-enables the video path until the next mode set.
+Add the three optional rails, enable them in the documented order, and tear
+them down in reverse on disable and on a failed prepare. Existing DTs that
+only describe vddio keep working: the new rails are optional.
 
 Signed-off-by: ShioUmiusi <i@seaslug.moe>
 ---
- drivers/gpu/drm/msm/dsi/dsi_host.c | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/panel/panel-novatek-nt36523.c | 83 ++++++++++++++++++-
+ 1 file changed, 81 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/dsi/dsi_host.c b/drivers/gpu/drm/msm/dsi/dsi_host.c
-index 0245843c2..20b1295f1 100644
---- a/drivers/gpu/drm/msm/dsi/dsi_host.c
-+++ b/drivers/gpu/drm/msm/dsi/dsi_host.c
-@@ -1135,7 +1135,13 @@ static void dsi_timing_setup(struct msm_dsi_host *msm_host, bool is_bonded_dsi)
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36523.c b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+index 23a2ae0f1..4a168dd35 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
+@@ -33,6 +33,9 @@ struct panel_info {
+ 	struct gpio_desc *reset_gpio;
+ 	struct backlight_device *backlight;
+ 	struct regulator *vddio;
++	struct regulator *vdd;
++	struct regulator *lab;
++	struct regulator *ibb;
+ };
+ 
+ struct panel_desc {
+@@ -1006,22 +1009,66 @@ static int nt36523_prepare(struct drm_panel *panel)
+ 	struct panel_info *pinfo = to_panel_info(panel);
+ 	int ret;
+ 
++	/*
++	 * Power-up order and delays copied from the vendor dsi_panel_pwr_supply:
++	 * vddio (+20 ms), vdd, lab, ibb (+20 ms). The panel does not answer
++	 * DCS if the order is wrong; the symptom is the init sequence timing
++	 * out with -110.
++	 */
+ 	ret = regulator_enable(pinfo->vddio);
+ 	if (ret) {
+ 		dev_err(panel->dev, "failed to enable vddio regulator: %d\n", ret);
+ 		return ret;
  	}
- }
++	msleep(20);
++
++	if (pinfo->vdd) {
++		ret = regulator_enable(pinfo->vdd);
++		if (ret) {
++			dev_err(panel->dev, "failed to enable vdd regulator: %d\n", ret);
++			goto err_vddio;
++		}
++	}
++
++	if (pinfo->lab) {
++		ret = regulator_enable(pinfo->lab);
++		if (ret) {
++			dev_err(panel->dev, "failed to enable lab regulator: %d\n", ret);
++			goto err_vdd;
++		}
++	}
++
++	if (pinfo->ibb) {
++		ret = regulator_enable(pinfo->ibb);
++		if (ret) {
++			dev_err(panel->dev, "failed to enable ibb regulator: %d\n", ret);
++			goto err_lab;
++		}
++		msleep(20);
++	}
  
--static void dsi_sw_reset(struct msm_dsi_host *msm_host)
-+/*
-+ * stop_video: leave the video engine off after the reset. Set it when the
-+ * caller is about to reconfigure the pipe (power on, or disabling the host);
-+ * the error recovery path must restore the engine it found, or a FIFO
-+ * underflow would leave the panel showing its last frame for good.
-+ */
-+static void dsi_sw_reset(struct msm_dsi_host *msm_host, bool stop_video)
- {
- 	u32 ctrl;
+ 	nt36523_reset(pinfo);
  
-@@ -1160,6 +1166,15 @@ static void dsi_sw_reset(struct msm_dsi_host *msm_host)
- 	wmb(); /* controller out of reset */
- 
- 	if (ctrl & DSI_CTRL_ENABLE) {
-+		/*
-+		 * The value read above can come from the bootloader, which
-+		 * leaves ENABLE|VID_MODE_EN|CMD_MODE_EN|LANE0/1/2 set; writing
-+		 * it back restarts the video stream the reset was supposed to
-+		 * stop, and the command engine stays blocked. The video path is
-+		 * started later by dsi_op_mode_config().
-+		 */
-+		if (stop_video)
-+			ctrl &= ~DSI_CTRL_VID_MODE_EN;
- 		dsi_write(msm_host, REG_DSI_CTRL, ctrl);
- 		wmb();	/* make sure dsi controller enabled again */
+ 	ret = pinfo->desc->init_sequence(pinfo);
+ 	if (ret < 0) {
+-		regulator_disable(pinfo->vddio);
+ 		dev_err(panel->dev, "failed to initialize panel: %d\n", ret);
+-		return ret;
++		goto err_ibb;
  	}
-@@ -1584,7 +1599,7 @@ static void dsi_err_worker(struct work_struct *work)
- 
- 	pr_err_ratelimited("%s: status=%x\n", __func__, status);
- 	if (status & DSI_ERR_STATE_MDP_FIFO_UNDERFLOW)
--		dsi_sw_reset(msm_host);
-+		dsi_sw_reset(msm_host, false);
- 
- 	/* It is safe to clear here because error irq is disabled. */
- 	msm_host->err_work_state = 0;
-@@ -2476,7 +2491,7 @@ int msm_dsi_host_disable(struct mipi_dsi_host *host)
- 	 * the cmd engine will be blocked.
- 	 * Reset to disable video engine so that we can send off cmd.
- 	 */
--	dsi_sw_reset(msm_host);
-+	dsi_sw_reset(msm_host, true);
  
  	return 0;
++
++err_ibb:
++	if (pinfo->ibb)
++		regulator_disable(pinfo->ibb);
++err_lab:
++	if (pinfo->lab)
++		regulator_disable(pinfo->lab);
++err_vdd:
++	if (pinfo->vdd)
++		regulator_disable(pinfo->vdd);
++err_vddio:
++	regulator_disable(pinfo->vddio);
++	return ret;
  }
-@@ -2539,7 +2554,7 @@ int msm_dsi_host_power_on(struct mipi_dsi_host *host,
- 	}
  
- 	dsi_timing_setup(msm_host, is_bonded_dsi);
--	dsi_sw_reset(msm_host);
-+	dsi_sw_reset(msm_host, true);
- 	dsi_ctrl_enable(msm_host, phy_shared_timings, phy);
+ static int nt36523_disable(struct drm_panel *panel)
+@@ -1051,6 +1098,14 @@ static int nt36523_unprepare(struct drm_panel *panel)
+ 	struct panel_info *pinfo = to_panel_info(panel);
  
- 	msm_host->power_on = true;
+ 	gpiod_set_value_cansleep(pinfo->reset_gpio, 1);
++
++	/* Tear down in reverse order */
++	if (pinfo->ibb)
++		regulator_disable(pinfo->ibb);
++	if (pinfo->lab)
++		regulator_disable(pinfo->lab);
++	if (pinfo->vdd)
++		regulator_disable(pinfo->vdd);
+ 	regulator_disable(pinfo->vddio);
+ 
+ 	return 0;
+@@ -1182,6 +1237,30 @@ static int nt36523_probe(struct mipi_dsi_device *dsi)
+ 	if (IS_ERR(pinfo->vddio))
+ 		return dev_err_probe(dev, PTR_ERR(pinfo->vddio), "failed to get vddio regulator\n");
+ 
++	/*
++	 * vdd / lab / ibb are entries 1..3 of the vendor dsi_panel_pwr_supply.
++	 * They are optional so that a DT which only describes vddio still
++	 * probes instead of failing outright.
++	 */
++	pinfo->vdd = devm_regulator_get_optional(dev, "vdd");
++	if (IS_ERR(pinfo->vdd)) {
++		if (PTR_ERR(pinfo->vdd) != -ENODEV)
++			return dev_err_probe(dev, PTR_ERR(pinfo->vdd), "failed to get vdd regulator\n");
++		pinfo->vdd = NULL;
++	}
++	pinfo->lab = devm_regulator_get_optional(dev, "lab");
++	if (IS_ERR(pinfo->lab)) {
++		if (PTR_ERR(pinfo->lab) != -ENODEV)
++			return dev_err_probe(dev, PTR_ERR(pinfo->lab), "failed to get lab regulator\n");
++		pinfo->lab = NULL;
++	}
++	pinfo->ibb = devm_regulator_get_optional(dev, "ibb");
++	if (IS_ERR(pinfo->ibb)) {
++		if (PTR_ERR(pinfo->ibb) != -ENODEV)
++			return dev_err_probe(dev, PTR_ERR(pinfo->ibb), "failed to get ibb regulator\n");
++		pinfo->ibb = NULL;
++	}
++
+ 	pinfo->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(pinfo->reset_gpio))
+ 		return dev_err_probe(dev, PTR_ERR(pinfo->reset_gpio), "failed to get reset gpio\n");
 -- 
 2.43.0
 
