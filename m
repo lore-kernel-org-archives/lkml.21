@@ -1,134 +1,144 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498403;
-	b=qDVg9O4GwhFHutc68z/lX4c/ZGr75aVNOlykZeS+kCgNqFvEH70WGqThyYWLlsR2GQyP
-	 02X1qwkkxe3T3V7gaOkKrqdoqHDPrWBqUqrHvRGTiriZgN3Upo6Ltj0tYxhxL6q6H1pYP
-	 oyfGlgmOpqSLrsJZBYZikXPqTdP9+8QwtQrsQSTyiwsuudmg4G35Hl5Bz1ndUmu1dtu/b
-	 uhBdHTcVkFptJAKzQoALSSDE84vdS+irEymETEn8OhBWAAXd+jR90bwohcM1eATNZgS10
-	 w+Ma83itjb9eeaoliF7g6RgIY3S9Y5kh46WvkSufLN7IqAPo9rIWEwGvZK/bwIl7kRw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498403;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=puCsvY6a+n/rBIwNZKHSGOB0BjHaNBARHhR2kQQUVKE=;
-	b=05fLkMuWZVtgMWuUcgPUR3GNsAB9To31WxmxKRjWrVusMuW4mWzbnM0ybebqHJyHbnW/
-	 6ieCT9R2miNQHpIU0PhabVFgMIRN7DavbMrW7ZBLWlpVWHLTIf9piek/Nm234xrYPlFYs
-	 mi+jQnS7Hg+s4rWJweM1ZJQ3YMsTihUgM1jth5T0CdqrpEypycFWTFSdtaKv2jhu4Guhs
-	 fnjtvaxgQi/alGc4gTubFjjB8CxKPJuYR9Q8NEl5IAeI/MyU+Tkdlt565Y4eCpRw0abBW
-	 kLiQJgL6SN3rZ0nuZWzZBKlZ4seu6ima7ZXDlQhzvr4JATha7UBTUN03UM0Te6GMq1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mi6HDbKY;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.188.102
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798498393;
+	b=DzGBeE4p9Ih+DZP+w+Ed2BJcdxI/5yR/G/AD/apPrMCqMrd0hqkvueyEhCsUh+H2nhJI
+	 KwD3bXTL+agPbcjo3wuapXK69q9iuiVPEc9/nAk08fI/B5e+RoaSpIxKR5z/9hVbkw/qF
+	 HZ3e9hCHCXGZzwDSB7rjwPiJJJ4X1+RwXRLuo3ybtXM+Bw4p0DNK+fQeJMeKKrWE5aSGW
+	 YlwCPaFXr7lcN4O/J0tgLffJmV04jyXajH+ocJWs8u/Iiu59Juky8eApMsaXA8IWqevd+
+	 YwgrfuwacuizgW7u9MkdWB7Z51++LHOdq4MmRDI4axjWFxYfRMjG7zkcQKY9JNysLbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498393;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 Authentication-Results-Original:Received:DKIM-Signature:
+	 Authentication-Results-Original:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=SwkUQrYjtkuboBS9kdVYjibQ4y24KzADI+d60S5tf1E=;
+	b=RVfxFh+Hr6KKjDJN7EMaD8JEeDdwZwCc/2qSOAQuL2z8SvpjJY7O/kncKUjdaxNFLUDh
+	 qM8vlBig3oUw1+4TAon9ZpzChbNvUJ1hmm613bVNGa2TofSGWkbhmPUbvpa0tkq0+sWDO
+	 BJHXouHJ2CcMelvwwq4tPpy/CN0guYY541MPojtaX008hSPIG4TiCppWOUwOdd/uY6Nlf
+	 8dj8ikhEhO0fBEtSST8x79lJNZ/1GBwqex3FblLvEhkj69fKqTcDAw5omjvgLQzY8pb36
+	 J/fssaE3Us7cBqwt+xJgklqeqbcouaXaG/uOszSKFFBPZKoV9FmBeEtV9QQSt2CY6MA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cern.ch;
+	spf=pass smtp.mailfrom=cern.ch;
+	dkim=pass header.d=cern.ch header.i=@cern.ch header.a=rsa-sha256 header.s=selector1 header.b=W4+8BIXy;
+	dkim=pass header.d=cern.ch header.i=@cern.ch header.a=rsa-sha256 header.s=selector1 header.b=W4+8BIXy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.188.102
+Received: from GVAP278CU002.outbound.protection.outlook.com (mail-switzerlandwestazon11020102.outbound.protection.outlook.com [52.101.188.102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A98606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:53:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6A98606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8159E606A685;
+	Mon, 28 Dec 2026 22:53:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8159E606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cern.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cern.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mi6HDbKY
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b589050416so3906206c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:53:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798498402; x=1799103202; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=puCsvY6a+n/rBIwNZKHSGOB0BjHaNBARHhR2kQQUVKE=;
-        b=mi6HDbKYs2zGZ1BpaxYN2fzhgcjOOlYRihsNT7h3u+0Sku8LtN+V6PiofLBIOG5Ktx
-         RqSV278ZAW8trn9DJMvysi2FpnwX1YY0/b8AwypmB9myH+r3yxzIrN0s/tCDtafNUBBJ
-         LQCPthQkBWL/YkMs/K71rXwjP0aH2EF1kAQ/nigawnG7EDP1/Q062tHx+scX7Xr5nMcc
-         x8FgJoBAjc8FotxmNIZVlsa7UfVq+HD6904JFpjwoUr1AA/9/feueCQtTb2MGC8x4DZB
-         t0Jqjpsl4JYt7nHpWQEAYQpGPiu+iuzgh7xnvAEtyU8u+0LjRDDKcJdk7qhF8rwQRGjA
-         Twrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798498402; x=1799103202;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=puCsvY6a+n/rBIwNZKHSGOB0BjHaNBARHhR2kQQUVKE=;
-        b=KU7zxFUxMsRxgoe0Ixqhd0HvInU+dqVqHLAGq46jkASGT9Ld11spsSWskNltGJ2jf6
-         kxQypLZz3ragQw9GCnVcCdCCcUZDMRbJJLJkb3HOUhXaohLdMY+HZfbXVbu/StADMs4G
-         4UmXKdjIhworCxsKU6OCk9v5FoU+GQXXElLcWfqQ/GaDtdj0DDO4+DuKAYMP0E6OUPv4
-         kzmE0bg9mkpqh5N+NWZVsEEEu1IZnlrGarR90O48TE5QubC6CRaL9J1tzImHbEGLnZ7K
-         Ux2qyEqiLBQuUwL/wXuiQ9Z6U9OjZD7tXUlNXxKyvaR4mZKgXPA8tc3pKRekjGnPa/cY
-         AbJw==
-X-Forwarded-Encrypted: i=1; AL+hErEj75vqG6MEm/Wl1C+ZsTDDx7LI+oT6Egrc/lHhGe9G6o5w2CDw+dGwapapv5zcswj/5YtmaJbBoPIKYvo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYbflQKj7jBsXV+2NiYvf1FfilPjImLGWPSzt0q6fXV4ENqqM2
-	rC6fT1bii7t6aDmg1jYOZtl+JBcuePW0SgrgBm0Y0KWVZBNrj9+Dsl/a
-X-Gm-Gg: AZFdTZf9+r8AqdChrVqFTLa7JCOr/lAVF06R798DBa7khP+iK+dQPcGnlrH2uVVendR
-	MRHTcolhJI8wmaZ+3i0UZFw9tvnczAhGWupNwoOotQtgu25tN1esZNj6xQ8lOQ80yjurHz39TJC
-	Bc4hHgxJtZh/2e1W5884stC2bSTJlkRp8MD+ol6Va2jbPDM/41aOQG+ofFhmR7lTefQfEw4cuoQ
-	O1+ew/Nc+ZKvHLK0lrTWjPhi+u8zNjd/uv2To7gKDCT4LyJMbnrhWVG7N8V0pl0LHjci62Dt84Y
-	/qanlnPe/ZXG6z/xWvsaZn+GJAsjVde8GwyfWkHyqNeUdwS6sVxBwEBgMYir6snFWzzqVCG9icg
-	UO3HXh5lQfwD4YoVMF4LLobJoDcqPtJxoH0M2zRuk9xpIXZsxfbnYQQoOfnDFKL4zj7071Lwj3J
-	rTsuvds3kDnTPsClV253V9KZdou6bZGZCemoe3q4rHVpAIAX5zJpJRp4v2kTahlUrQSp0Ojz2Ug
-	qMVeR17yq1Wzd8mXQpgxPgdXpo5lqvz7v3afdU6cTQtnbVqwX69czsiuzkMo3euXKf7ZiGiyexE
-	y9mR9ORjNdUwirlx40DO+O5hvaXlWK5zMzGIxLeH2QXbrH6j5cMB1fvFReFouUCNm5vC4QsODxn
-	+a5LVW2AUe0S0xvkwgAbjbzt3LnkBPLFzKPAUw8tpTA9oprZIjvSKwqQdpEV9+cGweKlSmrY79r
-	81
-X-Received: by 2002:a05:701a:8155:20b0:1b7:7abc:76f9 with SMTP id a92af1059eb24-1c9b6b6c45cmr20033720c88.12.1798498401709;
-        Mon, 28 Dec 2026 14:53:21 -0800 (PST)
-Received: from localhost.localdomain ([177.37.182.76])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm85607251c88.7.2026.12.28.14.53.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 14:53:21 -0800 (PST)
-From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
-To: Brian Masney <bmasney@redhat.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Artur =?utf-8?q?=C5=9Awigo=C5=84?= <a.swigon@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>
-Cc: linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	driver-core@lists.linux.dev,
+	dkim=pass (1024-bit key, unprotected) header.d=cern.ch header.i=@cern.ch header.a=rsa-sha256 header.s=selector1 header.b=W4+8BIXy;
+	dkim=pass (1024-bit key) header.d=cern.ch header.i=@cern.ch header.a=rsa-sha256 header.s=selector1 header.b=W4+8BIXy
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vcgy06+xUlkoRwgKauUqnetXCypo5WEv7tvaVxOQPYuoR+asJbBSeOT9oqv6nr1EyVilVVzXHFLlMU+Ji3DzSpM49Oc0P1XEeC1TKm6BprVF4Nmn4z2IGqvXWpc2GXXdgJj5jVbZpjhqGHOZoD7ruDJFJpmPvFO+bsObZfy7MlQzW0MZbNQ5kq/NtDVfjQzPrn8lRPTw+d4k4JXnQ6G3gRP6WBPWmzUWekrfPfKvzjMLaf/AOfiWSsB7G2qE3zKja5xOv6hrbHLJfsbQZ1FK6JeYERp3Tu980eOiy23d7IafyGMUzsEEN2OTcvn1BV524DGYCGOpx9uXeu47ihATrg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=SwkUQrYjtkuboBS9kdVYjibQ4y24KzADI+d60S5tf1E=;
+ b=QJ2WDp39kpJTaxTN0t6ZKo5FdjlpcJ4rERw9O3UeMAxW1S90HcgUfYtOost4K0UBFD+UF9hTCiyD47wJyDlHV2sHr08/DLImqIk9/pK6cgwdh/SkQy4a2yqUiLmExnLzmKMCiS+rU4zYoFl2IKZooa/f/AwkFGInCFH8gjDVBgpE2C48O2Ql4AlqIUmNibCQytBjE1v8Wzn4TWeoqOIKMQx8nGq3veK/9wcHsE6dUfB4UzCpjcs9dt7i9HRlccgNw6cLpCVLzUwHFpp1jm8S6YHyaKcRGT2Fv1B719VacqbaZpCXb8UsGDTJ9ETYR8Kle5IpO6Jwu+Eebej0SRWnMg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 51.107.2.244) smtp.rcpttodomain=antheas.dev smtp.mailfrom=cern.ch; dmarc=pass
+ (p=quarantine sp=none pct=100) action=none header.from=cern.ch; dkim=pass
+ (signature was verified) header.d=cern.ch; arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cern.ch; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=SwkUQrYjtkuboBS9kdVYjibQ4y24KzADI+d60S5tf1E=;
+ b=W4+8BIXy1d4NJXyuXSnPNRdL4pNMY/OCD5wpbzFv2XW6KOdWD4pKUafuAg6vFuDnq20/sctmeABH/EHtHBxd3ggg34S3bmyxb/OY7+I9q0AuOwXfliOLCYUJHArR/pijWE5Zb0FAG6MtLvFEZgVL8ICOBTw9AJ+bCwmF0XD6+NA=
+Received: from AM0PR10CA0049.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:150::29)
+ by GV0P278MB1048.CHEP278.PROD.OUTLOOK.COM (2603:10a6:710:4f::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 22:53:08 +0000
+Received: from AM1PEPF000C1AD7.eurprd02.prod.outlook.com
+ (2603:10a6:20b:150:cafe::49) by AM0PR10CA0049.outlook.office365.com
+ (2603:10a6:20b:150::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
+ 28 Dec 2026 22:53:08 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 51.107.2.244) smtp.mailfrom=cern.ch; dkim=pass (signature was verified)
+ header.d=cern.ch;dmarc=pass action=none header.from=cern.ch;
+Received-SPF: Pass (protection.outlook.com: domain of cern.ch designates
+ 51.107.2.244 as permitted sender) receiver=protection.outlook.com;
+ client-ip=51.107.2.244; helo=mx2.crn.activeguard.cloud; pr=C
+Received: from mx2.crn.activeguard.cloud (51.107.2.244) by
+ AM1PEPF000C1AD7.mail.protection.outlook.com (10.167.242.102) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.7
+ via Frontend Transport; Mon, 28 Dec 2026 22:53:07 +0000
+Authentication-Results-Original: auth.opendkim.xorlab.com;	dkim=pass (1024-bit
+ key; unprotected) header.d=cern.ch header.i=@cern.ch header.a=rsa-sha256
+ header.s=selector1 header.b=W4+8BIXy
+Received: from ZR1P278CU001.outbound.protection.outlook.com (mail-switzerlandnorthazlp17012050.outbound.protection.outlook.com [40.93.85.50])
+	by mx2.crn.activeguard.cloud (Postfix) with ESMTPS id 4480A7E102;
+	Mon, 28 Dec 2026 23:53:06 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cern.ch; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=SwkUQrYjtkuboBS9kdVYjibQ4y24KzADI+d60S5tf1E=;
+ b=W4+8BIXy1d4NJXyuXSnPNRdL4pNMY/OCD5wpbzFv2XW6KOdWD4pKUafuAg6vFuDnq20/sctmeABH/EHtHBxd3ggg34S3bmyxb/OY7+I9q0AuOwXfliOLCYUJHArR/pijWE5Zb0FAG6MtLvFEZgVL8ICOBTw9AJ+bCwmF0XD6+NA=
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=cern.ch;
+Received: from GVAP278MB0007.CHEP278.PROD.OUTLOOK.COM (2603:10a6:710:22::8) by
+ ZR1P278MB2200.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:be::13) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.14; Mon, 28 Dec 2026 22:53:05 +0000
+Received: from GVAP278MB0007.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::29de:97bf:5b0:49f8]) by GVAP278MB0007.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::29de:97bf:5b0:49f8%6]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 22:53:05 +0000
+From: Maxim Storetvedt <mstoretv@cern.ch>
+To: andersson@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: lkml@antheas.dev,
+	marcus@nazgul.ch,
+	marijn.suijten@somainline.org,
 	linux-arm-msm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	Alexandre Mergnat <amergnat@baylibre.com>,
-	Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Xuyang Dong <dongxuyang@eswincomputing.com>,
-	linux-sunxi@lists.linux.dev
-Subject: Re: [PATCH v4 1/9] clk: implement sync_state support
-Date: Mon, 28 Dec 2026 19:53:08 -0300
-Message-ID: <20261228225308.14967-1-paulojjj@gmail.com>
-X-Mailer: git-send-email 2.54.1
-In-Reply-To: <20261206-clk-sync-state-v4-1-5990a685ecc6@redhat.com>
-References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com> <20261206-clk-sync-state-v4-1-5990a685ecc6@redhat.com>
-Content-Type: text/plain; charset="utf-8"
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	abel.vesa@oss.qualcomm.com,
+	johan@kernel.org,
+	konradybcio@kernel.org,
+	kirill@korins.ky
+Subject: [PATCH v10 1/2] dt-bindings: display: panel: samsung,atna33xc20: Document ATNA40CU07 and ATNA60CL07
+Date: Mon, 28 Dec 2026 23:52:50 +0100
+Message-ID: <20261228225255.16660-2-mstoretv@cern.ch>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261228225255.16660-1-mstoretv@cern.ch>
+References: <20261228225255.16660-1-mstoretv@cern.ch>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: OS6P279CA0027.NORP279.PROD.OUTLOOK.COM
+ (2603:10a6:e10:33::12) To GVAP278MB0007.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:710:22::8)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -138,47 +148,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic:
+	GVAP278MB0007:EE_|ZR1P278MB2200:EE_|AM1PEPF000C1AD7:EE_|GV0P278MB1048:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0ce5dcf1-7c00-43d5-b08b-08df6535571c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|786006|261223233116899003|376014|7416014|23010399003|366016|19092799006|1800799024|22082099003|18002099003|10067099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info-Original:
+ eVSlCWR64nBNZpv9aeaycnwVUbK/iVQ+hdsrAx2ihq9NSigxfYycGJqCRi1SpbeHCJT9zLJLTfIaXJ14jgRlwkD0qtxfRhJLioapftrL/Ic0VRanDLBZ1pxB7UIGDFoz0qz+LNg0P/6m/YFoCy6EZoeyjLyixxoaeKrNoKG4cd0CzG5XyLidjftNJs9NaHCjSmi6pQcO1V2/P0uKSsfWwHnNFTsOVFQFS7E9wUZf8ar4jz5IaWQkrgmij5AMvQDwzpBSlWNeHtJwvHAwQqdpCY2DVLSQtigGs8OBqpEicY7Wol4ANdPZMWk5syMJRDrnF7h7TFxPg8HCu3p/x6+Xmve9ZAwTn991+b9Na6vXGKel1liUeQ1+YlC+aqdykrdgOYqzY8kXRw4lrT7RTcj0MKseF6GsN8vOY+lAmmp/RyOoGRjPfhkqh9lW2GFgSbx0kezQeG3rgJ784XDuL37UjGhBGciHB3y9LCBd1guJc9r5D6YhYNaJ0FsQZxSqqHEoJIKm1/5NuoMN1mxDBr76jn25UHfJ+Sj76qncc7dDlhM+1WrmmUpRfoHx84LpjtKBpfReLhExAnvUEG8CtkWV86LRi4XgTVvm479n2c376gGdiPxzqMDRzvsHCcXMF/nC9M0sRgEo202Hb7wy+n5TYChX0E/iVXe+aO68de7LB7Y=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:GVAP278MB0007.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(786006)(261223233116899003)(376014)(7416014)(23010399003)(366016)(19092799006)(1800799024)(22082099003)(18002099003)(10067099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1102;
+X-Exchange-RoutingPolicyChecked:
+ HJv/0VohvbvE12kd5GTrfSMvlDSV5y/syP+/TR5a8Sqged3IERw9b2pGgbBA8Xn/OL6kl3nSBDq6pJ2WTJCFgL7ahZnK1SCGZ6jpPp3iLpxhVq72wEBUf+CDp4ukIzDoTM6OXNoa1LTQIlaVqIkfPuk3cDpJ1nlejta/ycHGCZjsFWRwFmTI4yIswdLxhRzpvpBv41UDPjOwF6oKwMt1kP4mwnL06cWOPQT7CECieAPwrIcsz9zLsqtVYgMX9zE60lfLr1CIbFFNf3qMrVWzglgSbc1GUPcvr2kdfURkdKCkg0p88aiDhn0fFjoYyMjokmAWynA/yuiszFA/D2kGAw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR1P278MB2200
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ AM1PEPF000C1AD7.eurprd02.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	7704414e-15be-4e32-5b4b-08df65355587
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|261223233116899003|23010399003|376014|7416014|35042699022|82310400026|1800799024|36860700016|30052699003|19092799006|786006|14060799003|11063799006|56012099006|18002099003|22082099003|261021121427099003|261102123227099003|261026121527099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	rAGPZOu3MqyecUSZgp5rDHNGrimp9+2UyNQx1TeP6JBfOltBB15A5Hjl9daR1mHHajosmlxPViRaMlsKtrt9gE6jTHYmkdzVUD5KRs87gJL9MVPgkKWwmjCKildfRM9ybEGg4m05SlC4IW+vQUUhPVp8QybXfSdae7QoaYpcwnmMcfd7+UsYfFYVCQdIGK/pQvj8Ioh6YfzriE5CQ4wOvfjHPlBE7IrnDagzYWjzM5uql0MeT69v1vjo/OyuFHSL5I8RLhMbBt+zQk2RuwsvDiyPDoxT2KrGw7Wx3VsqygJ2js3pVuIIe8SGyfp/6f2acGbBBYfy9hfWuqSO1MKV1nnKaZq7nJNdwuPXbqAopSXwlnGNEjynxDZmOeyzt9PKGdBF2gA4hRDbxIBA5nJiwJDOkxzoL/aLWay6gsNmGv//aBRGCxdiB2GeaJjABt8UyFqzRhj1ryvz0veMnmsvt9ZUZUpVS8DfvtbMKJN9Tlo0ol7UXq51jsAZWuqAZPIszF2jdrXr72xmOsv6gv4XZu59YkwRrTqP1E4DgwP6eJ5ywopccoyyqa5Xt9SaOngqr8Q6w6RPilKmxCkAqnXX+VkGE9y1gupeESGVKVRD9K4IJZ4uebAIHyBphZ5k5zDY220fHkxe1ybkX51z1PqQd/J98aBQulvykNIuJJI7Kz/Qv0PSPnyT3+kLg4UOBlyx168xUmOdM3rJUPk6cIcepQ==
+X-Forefront-Antispam-Report:
+	CIP:51.107.2.244;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:mx2.crn.activeguard.cloud;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(376014)(7416014)(35042699022)(82310400026)(1800799024)(36860700016)(30052699003)(19092799006)(786006)(14060799003)(11063799006)(56012099006)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261026121527099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	VDaPlCiXBYbaYEH5lDfAHu8vd0L6xIPrUr3DflFcQD3WGTWQ/VN9f/fV6cJ8XtysjdQEh0a64EPhLuxcV85szOSln8wTErXp2iqCRTD63h1otYwimZRGm/1/GarVsugMQ+69HqYZr86MwXqnWptblPfHGjekNT4wytVtKbVNrF5S1zSPI+OhqAHg/WHVyKdMF99MD4jm8e5LUWYHmzCfYXTB1D/84i+GVCTsTjUXzwYeMnKKaBExPH+80GH7r2IPwXu7nymXoFCY0rVasIAekoVu8ztij7Y2fTfFJWlSkEoTisfsNauBBFAdT/goOrsLEPtoAm6TAqa3J0qKhhc+Wnw3QeWveByk+TFxJbIuttA0XPOVVR49lWGqSJ39rriptzuCAVH3l89OLZojXmz+CgDmNg9tU+jdf1v5jfw4izqhDBWdg5CA8+5hFuHHcMqJ
+X-OriginatorOrg: cern.ch
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 22:53:07.8206
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0ce5dcf1-7c00-43d5-b08b-08df6535571c
+X-MS-Exchange-CrossTenant-Id: c80d3499-4a40-4a8c-986e-abce017d6b19
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=c80d3499-4a40-4a8c-986e-abce017d6b19;Ip=[51.107.2.244];Helo=[mx2.crn.activeguard.cloud]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AM1PEPF000C1AD7.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV0P278MB1048
 
-Hi Brian,
+Panels are 2880x1800p eDP panels used by the 14inch Samsung Galaxy
+Book4 Edge (ATNA40CU07) and the 16inch Samsung Galaxy Book4 Edge (ATNA60CL07)
 
-On Sun, 06 Dec 2026 20:49:34 -0500, Brian Masney wrote:
-> - The sync_state callback will be invoked for each clk provider once all
->   consumers have probed.
+Signed-off-by: Maxim Storetvedt <mstoretv@cern.ch>
+---
+ .../devicetree/bindings/display/panel/samsung,atna33xc20.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Thank you for this series. It fixes a boot hang that I can force on my
-Radxa Cubie A7Z (Allwinner A733, sunxi-ng clock driver).
+diff --git a/Documentation/devicetree/bindings/display/panel/samsung,atna33xc20.yaml b/Documentation/devicetree/bindings/display/panel/samsung,atna33xc20.yaml
+index 27536eeae..506b07bd3 100644
+--- a/Documentation/devicetree/bindings/display/panel/samsung,atna33xc20.yaml
++++ b/Documentation/devicetree/bindings/display/panel/samsung,atna33xc20.yaml
+@@ -24,6 +24,8 @@ properties:
+               # Samsung 14" FHD+ (1920x1200 pixels) eDP AMOLED panel
+               - samsung,atna40ct06
+               # Samsung 14" WQXGA+ (2880x1800 pixels) eDP AMOLED panel
++              - samsung,atna40cu07
++              # Samsung 14" WQXGA+ (2880x1800 pixels) eDP AMOLED panel
+               - samsung,atna40cu11
+               # Samsung 14" WQXGA+ (2880x1800 pixels) eDP AMOLED panel
+               - samsung,atna40hq08
+@@ -36,6 +38,8 @@ properties:
+               # Samsung 15.6" 3K (2880x1620 pixels) eDP AMOLED panel
+               - samsung,atna56ac03
+               # Samsung 16.0" 3K (2880x1800 pixels) eDP AMOLED panel
++              - samsung,atna60cl07
++              # Samsung 16.0" 3K (2880x1800 pixels) eDP AMOLED panel
+               - samsung,atna60cl08
+           - const: samsung,atna33xc20
+ 
+-- 
+2.43.0
 
-earlycon does not hold the clock of its UART. If the UART driver has not
-probed when the unused clocks are disabled, that clock goes off while
-earlycon is still printing, and the board hangs. To force this, I kept
-8250_dw from probing with initcall_blacklist=dw8250_platform_driver_init
-and booted with "earlycon keep_bootcon":
-
-  without the series:                      hangs (1 boot)
-  without the series, clk_ignore_unused:   boots (1 boot)
-  with the series:                         boots (3 boots)
-
-With the series, the clocks of the main clock controller are kept, as
-the log shows:
-
-  sun60i-a733-ccu 2002000.clock-controller: sync_state() pending due to 2500000.serial
-
-In a normal boot, one clk_summary capture of each kernel shows the same
-hardware state with and without the series, so I saw no unused clock
-left on by it. The only differences are mmc0, bus-mmc0 and their parent
-ahb-store, which go on and off at run time with the SD card.
-
-The kernel is v7.4 plus Allwinner patches from the lists (the A733 clock
-driver among them, now in mainline) and local ones, one of which adds
-the CPU PLL clocks to the clock code. Both kernels have the same patches
-and configuration, apart from this series. CONFIG_INTERCONNECT is off,
-and I did not check the power domain part beyond booting.
-
-The whole series was applied, but this tag is only for the clock path:
-patch 1 here, and also patches 4 and 5 if you want to add it there.
-
-Tested-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com> # Radxa Cubie A7Z
-
-Best regards,
-Paulo
