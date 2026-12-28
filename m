@@ -1,98 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.72.71
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798450884;
-	b=nC5OBCmx6U4OhVQCZ3j6ZQ/r9JwgsqMZrRLpQ1nNdVx0VQX5Awrjin8ysWaOdUKx8Z1z
-	 zTA0pwOF8kqjWquGLMzmB5gRLrF8+MEQUu825Rg5xcBUnFudgxv4kZnqxCVx3usxLpGB8
-	 Ts4mExOq8nIk5WYG1lHYROiLLmhSbBIIhIMy4vzrRZkCzhIYKsPAfakEkB/ny3RR+t0Z6
-	 y1/UDnb2ut+d0cXEK5Ixgt/1VX4grmk8DiSxV9ceCyINVvCVNQRMo8fAgniYeREW699Ey
-	 n8E8jUL5bOUSbMtFUy5KkCPme6tN7c0WdxOG5HARMk8Wt9474tQ1qKQLtPzSatVCN3g==
+	t=1798450881;
+	b=gd9pMf0n8vK2yAHDcx0nM4iudQF+h6tiokEGm3e5gw9bhZ3oNqXlY9bMPvmtgVO2MIOA
+	 ZE1OFXDZx/xxQDPGHUS74r3aOnftc8ivnQ5jleWqBEkEwPGzbFAzmpY+7g4gXwjduR+7J
+	 jUrqSHBPNHrd0fxX7472eZ1pjdCPE9hZBM98N72TdSzg0FNwT7964Fmy4zy3DWRncCzFm
+	 EA/WRdge8tDFLGroPlDNPZ7Y61VYNt1zwjPMH0Wfhdz7pSmJNqjPCTAzLoFoNykcnirAS
+	 +UhlBIyE5ygSaHnbemIEHgFzZlzP7OX5bBtWe3pqKcJn+6KPGYiqSUApZplXOcpsREQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798450884;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=iSOPlTWALI03ozvBbBNHZPLuBinqZxMPVospReajtHc=;
-	b=l07jFbIUmgKfHuwzofaKPKbnCZFlsv7wxM7jLqWNJrrzgUT6Z9/5PNqZfokyCeoBs3yT
-	 gg/O9MrDz1vv1aQme5Zn2q96CPzSAKfCypHw+yAUanm4qwS9VgYDF3rzLkpdljF1XjT27
-	 J4UcGRJfx0eN9Y0/i3Br8s4WrqDTXn+gOyYwXtLtSfzYZSwGKbqgEqItcb25d8W4HNh0U
-	 4KXojfAAoc13ww09ikYWtzolZPK8jRJW9zgq8PhO2qIGDWGhmKkYPOcrtCXN1Uob4lr2P
-	 BxkWJFcguOt+V8OtW6sBcgyk9ZlpncgWbGHweyanWoPUU8jPCaW9EV5/1XZIZ9LxfLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798450881;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
+	b=RJBeHc9D4dlQ6ZSMzWyiox5e6PxeE9eq+dUpd5PLi5YFhNAxIonEyEeDP2gOX8GKmuY8
+	 cR1U7FbPdosPmeZ1b2ilzJuVVYmc880ZNgYKh60GfVjSk+TObCc2Jj1e3kN9FXl9dPeeE
+	 7CHFa2sZ34A3rPJ9vXMcibNm/RvxSqbfFn2qadNXKqA/14Eti3Gu/92oEDEU+r04WNQka
+	 KIcLaj+MMIsdF+pSfdEO1Nfts6R/A7D6Q9whNpMlOd5qW6exRRFVdFNIumQ9z0DkX87lP
+	 MfejoOMaaH4LZje1oOdVC0c8nJL3MRI16jVy76vg6trYeNXEy/Idvc5DRj81Dy6VCXQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=dNWq6WZy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.72.71
-Received: from SY5PR01CU010.outbound.protection.outlook.com (mail-australiaeastazolkn19012071.outbound.protection.outlook.com [52.103.72.71])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHxqNFCp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16CDF606A31F;
-	Mon, 28 Dec 2026 09:41:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16CDF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A03DE606A69B
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:41:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A03DE606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=dNWq6WZy
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ilAWDdTFYsvUo5amKqWdqCw7rudwff7w1/TcqfdLo28/rD/VLUgOorQJ5h8IYEgqRqamUk9dnRUVkXJgXWReC/oZassDvuqvFH/dQxe1/HJ/NOB5go9jGjXbxBFEqzJ51uoJg9i4Sm1vYDHoUqtkc5ALtnSHIwVMbEJYFqsyfRLWKDUFdUC+4e7Y+uaNfSBrVcrIwMFYv0HW8EHwkspc0qTq7ld8JOZIKCirOfFagwcsyAsaqfeUDYZ3oZKgDrmCLCcxGOwCjEXZEyj1cwV+MOoreUSkq15bxOFHLq6dBKKO3zUwkHFulu2hd2bUVN9mEf7gLNpOxue1X4nd4og5AA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iSOPlTWALI03ozvBbBNHZPLuBinqZxMPVospReajtHc=;
- b=GnVl6YKADijsuZD3gqZqvw4+H1AFOLD+hQ5cFln0c8kB+k0xHrASDB3kUbRNp0ht45Pnc3VlpbkJChN8a6zD5080AsereL+ulE4IcDU3NJ1BLibJYkF7Uu2c6uuLYZRj+fxBRWDEoAu8k6DO4YgEkRbQXHXzq6eslt4NU92hb5Ltxqw5DrSN/LTN7XGwmbiRPPdpxzXcFLWBUmhrdV6OJf8oBpNyY3FTQDN2wFg1/PZGmgp4D5x8pxZu++Vsj6KKEXNiR9xEQ9skwCAwDJFPOHMRxrd9WCI7YTMgf0bZ+Q3Jow/xBOJGUv9pdn3KAXGYYfGjc1O82THm79dsMjQn9w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iSOPlTWALI03ozvBbBNHZPLuBinqZxMPVospReajtHc=;
- b=dNWq6WZyYoskTgu/CLsHCydlESPREIdV5Vflhpq0XsXokQg1Zclhwsa9OEWt/A1BfL3UvAnsPmggkuxEBROwKvD2nUv0NKW3oKA97bJwlde9EMv7t42fdJlh/xooqoQT0fURZzaXoGOdVmhLIEqpWRU0pzbaGAspt+IjeJjC3tQ4G4cddqQpJfd8YtOmJUd9pjBS5lpMZZpcMkJbnwRIaSP4/XosvRhPwhXTIOH7gy2LpienS4C0G/OaxWFhf9pSsPLEfJTALBFB52GXP5K0R64e/C+hnr/vJ/ZNdbHp6rH7F1zds+tzJmDpjImTPmsutwH5cuzC7VMmV/O2izrP0w==
-Received: from ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM (2603:10c6:220:22c::12)
- by SY0P300MB0483.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:280::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 09:41:19 +0000
-Received: from ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM
- ([fe80::40c:1bbb:6484:38c]) by ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM
- ([fe80::40c:1bbb:6484:38c%4]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 09:41:19 +0000
-From: Mingyu Liu <Edwardliu0214@outlook.com>
-To: David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Mingyu Liu <Edwardliu0214@outlook.com>,
-	keyrings@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Eric Biggers <ebiggers@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: [PATCH v3 2/2] keys: Add KUnit coverage for KEYCTL_MOVE keep guard
-Date: Mon, 28 Dec 2026 04:39:04 -0500
-Message-ID:
- <ME0P300MB06184CE17E7E9692D2042757AA22A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <ME0P300MB0618DBEDFE7B0DB35A09285DAA22A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
-References: <ME0P300MB0618DBEDFE7B0DB35A09285DAA22A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MW4PR02CA0019.namprd02.prod.outlook.com
- (2603:10b6:303:16d::23) To ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM
- (2603:10c6:220:22c::12)
-X-Microsoft-Original-Message-ID:
- <20261228094018.38109-3-Edwardliu0214@outlook.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHxqNFCp
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-682570df1feso954634d50.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 01:41:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798450880; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pyA4znP9t4bnyxxcrdcgKNGuMQboasm6+aCrKNM+Gxc1+U+0Be+cU3MYakE3e+UdS6
+         ZKFLveyrs/pVGEiN4TjhCh2F3Q+ONvh9WwItboSJ9ib6+gCDOB/BS+SPd+VG7Xnle1nZ
+         uVzDe0LNxjViTuq9BJMQX9yMQbWZ4kyPdLpM6CAjmLGIqRKo1iHUIjl+Sgz+zt1PdYXO
+         SbILi1/Sk26K76EEfst8iAs4OAaTfhTrcEmbyDnkMg0pvEwlkg8IHIKDb4gOSf3zgDYN
+         dBZ6500D849LIOl4piHQ9sN5Wyb6k/lcDJqKLnKU3oYwZe6okhtGBTK0kgYQxmWHKUp7
+         nhbw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
+        fh=2LFAu04xtyIyFGK5MUNuXNbRbjOmhwooGiU2fGPaC0k=;
+        b=Jq5LGBGwRdwikaGFyVbCXYpjKr3XXN5/mr84gjwlnVLqcj7QazCCMAcVHxlFmK/euY
+         JUfI6djI0mHRw/fwroBzSBBjHQLixnlvoOKZ+7Ro4f6zqlTp6tfbm7veXIPBXRMmZDw9
+         waM5Stlg8MOVnAwzwit2Jke6VCaO2kN4oll6SRmgBS0dSeHCcyqfnVboq+rSjFiWrALc
+         QLK4BEfvyByLChIPMDQo6ZZ5neCQLF6VR9Q68w/jNIqNbr2g8FMRDro49NLB9vG7/9f0
+         dFSE4qAKkJL3OY4Zvxgw/5imTnrf33TyZ3cf69IcT8BeRDyCGR1JS2va6yfEWkeMTW7O
+         VQSA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798450880; x=1799055680; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
+        b=LHxqNFCp9JcgCcpXwb31bsPjiOQt+B4KiREq09Lz3ggloz1OVTqWeevZ8tlBUYBZVm
+         gcg9OFgmzfKs74sJXHKW3Rf238VlFLHljZ8VkskaeFWM9s+GyWiz08cK6I3uBsXJaLmm
+         aQ7TLbTS5/nm7MaMfM2L5N8v7MDyX3cnBj2iO455ViLaZ9OOA/6v0OhsgERFHWBJgXv7
+         1jtFrY289BY3LQUox4s1YKBYvU2JxjB86oYQnbBKvOx+Mcj7iK5zpR3IvaxVucrE1XNC
+         SXvZko9hmXdwY2JqjIw6Lx08bL74hTVeSDSZ6QQUzfaxXz7eogRUPYhxFgbi09wdy/VJ
+         iBvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798450880; x=1799055680;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
+        b=pclz2fY9vgm75g7dIqnmsdC5UVVCxviffRLzAwuuq5Fffr4Ruh4oJMZtfiAuD4gGGz
+         +/9yT6lL63So0AwJFw2z9QBkoMu/m9kjB57nUksX+zcbjMMMYm5/y0RnL89hOJvchlrw
+         xWFrhytXpB0q3E5aZECglkRDFE59Af/UvEygZXaDQ+r0bRwHZqUGk41fx6ekxmLg/EJb
+         l78OBrAWeQLwWmYXr24J7fpvJBGOO9HarGlMO7ySrxmaxaFn0rXyvVaIdRew0rFquev9
+         QyTQ0v0YpzoEXX5rsp0biidWmYCHfq43DLrhiXHCHWTCWuqAzmtcSCBnB6bTAdOw0MPm
+         3s0Q==
+X-Forwarded-Encrypted: i=1; AL+hErF1ULg4dDyN8hCRSR2JpdaPD4iEy3qwWW6NpZfSSKgrSnwgoS5t8eU09TATBUUuessj7BFIjGcjm/tFSpQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5f3rKbZhb4J93HbsW8Uowwrm4X4WmsLwCdF2ZMxvPIibGx/YO
+	Ruw0VVQTJCQZXXxkR5CukEiMioDiz0phJ6zwP4dcc48tWRNZovC/ro7P7FRjVygCsu/nE82w8Nu
+	Ga58wGqaIVIMjB48TpA0f1y8rXGXWTOo=
+X-Gm-Gg: AZFdTZerDXKJqJxBK/d4Ejkfim+V8lTIIrIfqW1jL82Z47NiMTA3ikquPgfn51QJvAl
+	hpVgL4Vs54GODJJ7de1WZ2xrFziLfbMuF/9lJWysvgx339bTLiyQcgBaT01MT9Xske17VPnTosN
+	G4Wwx3uO0j0u2e8xfYVL00UeQDa53ll9UIfRt+rZj3RzGjTptdnQMnAIfdYL+hgj1QQRUb2H/Hg
+	XJJYD7Vef2jxMWhS/Xt1Ak4HzoiFY4bK2m6AXV37dFnXz/yLeLzeBZl97N+gyfiN40HeKMsIh9x
+	rKG0xtPcnbOrs2NiCIf2ZuPN2QKERp5+3yuVe045Eoc+HKlP703Feu1ajpvvDzZuex4tbZQO5xN
+	avon7jilkAJU5bO/5ANc7aFpegE90L4BCge9OtEsMqr02/CVOMCL7b6r5fnddpvNKlN3m/oiQy1
+	/yaF1GKdHW0ke8zC3UcwKEyL1a7Ts1lh84zQa4b4rGeICQpz10s0BW/j+A1A9vCE9IVMfTNZxHS
+	IWQXl9DfH5Y5oCywsZjG1NZyjF5i05qvZaG697NvwWDqI9ZwzZRjZnTZL9ljw==
+X-Received: by 2002:a05:690e:1201:b0:682:5676:52be with SMTP id
+ 956f58d0204a3-68256766245mr1598495d50.0.1798450879684; Mon, 28 Dec 2026
+ 01:41:19 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,245 +106,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ME0P300MB0618:EE_|SY0P300MB0483:EE_
-X-MS-Office365-Filtering-Correlation-Id: 66989417-3a9d-42ee-a88c-08df64c6b952
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|23021999003|15080799012|5072599009|41001999006|261223233016899003|51005399006|260925184616899003|24021099003|25010399006|19110799012|8060799015|3412199025|440099028|40105399003|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?O6c5plQvLwzKa0STKnXDCu7QxOzeQk6u7JL+u81b998GJJO3WQTMwU7hcVj3?=
- =?us-ascii?Q?gH985oMgDiDeSivne8blMs9/xPG7fQJCQ9yMfUma3WaLHK1JtDrrdAow1x0p?=
- =?us-ascii?Q?RHMOXN45XP52kD9fFtvEppi73CFF8Fl8JT1R3brPrmjn6ISXiJ/fBCim+qwG?=
- =?us-ascii?Q?8EFrLtbUYd8A9VD3Yq4fzOm6aiBRdLV+sRqTpuqrTdfuqqJctt7hmGdk9n7S?=
- =?us-ascii?Q?NANAiNxXugHzxoNyOiw77mHwxrdWNjfxzyZ2ZlJesPdwvYxcHXSQs38/4ex0?=
- =?us-ascii?Q?Ub1tbriMw3v5Zsrn7f18lqUXuRQPwy8xMKtQp2PwuNxXRnhCPeZ/v7KClKKm?=
- =?us-ascii?Q?48OcHPz75U42PAFWsI3Q1obWf5nnTzbSNHVw9pMRTJk7gyX+Qoh+4wURUxtl?=
- =?us-ascii?Q?aEjHrtMUmJvjIcYphxK/Cjx9VHLGJj/gkrM/Q2ij7VdgjPdxCnujY6+gumsw?=
- =?us-ascii?Q?ucVtJQX70yXaZkqOEwwfYceUKUcczwQ/IpvHlo4b2dSNW2C4L6qhva0fRsaI?=
- =?us-ascii?Q?qGWul3ScfDD92XxuM25MQ6lSsXoBEMFDH5O86Kk9ehNlovzOgt49BQUxUSF8?=
- =?us-ascii?Q?iFGJVgjk/R5Pr+i/hUWn/VasZaU+0Yqo9zSDkDaNEWyV6D5g5n54pPEMpVw6?=
- =?us-ascii?Q?/kYV+ssuwe/S/+L7rmZVA9WzZVct8/UsUcEymnolDkPXyCGt30UnAADrfGYs?=
- =?us-ascii?Q?5HQB6uwg9UnpUL9215l5ZZrioRBWPFdyynYH1HbJ5/u+l3E9VC/uRfjwoyzx?=
- =?us-ascii?Q?1f96xlM6hNmgItwhaxXvD/zzbUrAm08T+0IrbnI+xptUpta0ZOaDlkTaF9Oq?=
- =?us-ascii?Q?Bp53FoMGehWWNwO08e/WMB4tQVPNV/d9ngSZCpeV5O+A9Xa2HYA6DYHLqDvO?=
- =?us-ascii?Q?lpWW0rQJ6svlwLhhrxbjkfuTGD1o83hNRk+c1YiMFy8WjiukLleI0UAxKV7W?=
- =?us-ascii?Q?aRvuyIE7H7bPu5AeiWuc3lAAWapIJK4ybdxx8oiGEIjQH4RBdCu9878mnW7A?=
- =?us-ascii?Q?VHUT?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?HA+7tiLlh41b8piUZT3MvuzBmGuXolfZiArcy81BtjIXquswES4bu8RYNgLY?=
- =?us-ascii?Q?oR3M7Q/7iiP+6WAjULKrfq+aQVgEqYb3xQPsasJ94MW4ZD99vQD5R+oyFH9U?=
- =?us-ascii?Q?xP1HkjwBbloIPlMIG5SBVwWcUexdfNg/EovCa3fqgomCSWGWYQon7S3wiM8G?=
- =?us-ascii?Q?xtdIaEGGqziM/wjx8tRF5TLDBFwUeZ2TaN+3KrjDtAx0yUXxS8lU3ACQkmH2?=
- =?us-ascii?Q?z3IfqILuBU/naZxNsA0WnNXe7f59zWf6f2tNWpyL+HGy+kavjC8PSl/BrPmh?=
- =?us-ascii?Q?hkTpk4IkNfOiXdhgwj/xKbVRPHKu5421hQSH3WkziYOfu6fl1lDrF4EdO4TD?=
- =?us-ascii?Q?ZAl5JjXLf4hYreFSDpCsASjAKzwSs2dNKfR7AwCHSN+n26tH+oKf4BrOVosf?=
- =?us-ascii?Q?GsadcvrQKpeXnLsNPKiiKBIrHHfm/ON+zIg+S+ovzfdW0JBUylofl6KhUevh?=
- =?us-ascii?Q?DlxXWmuGP5Cfub8QdnISUi4uAzi7kXp0NybF2cuitNb+uXm+eJ9CGPwhj4qV?=
- =?us-ascii?Q?Wd/fof8vdwDOQXBkwfN22MiKnVHtx6AKmpAX/qt6Lv5p8xRO26s7vqUg7eyp?=
- =?us-ascii?Q?dU7Er5B4p30Gt2B9v7MMYEgwoQ43ODZIehf95trmbkULnCBFetQq8O7bPb6Q?=
- =?us-ascii?Q?MelJU9OHbevpxQLY9+bXooDlxfie/8PuUW6B+ydYM0jROoUqAINjH0rBk/xM?=
- =?us-ascii?Q?oSov0xUBcNz3Cy6iPIds+2rwEDqiAsdn4TskONjxJap+wqNAa4dCal5ghORh?=
- =?us-ascii?Q?9iQ/Og2ba6/JFeUAfZP27IJKinu7a5Lq5qCbVAl9kbr2MQDb0XQLc0kKyDZ9?=
- =?us-ascii?Q?/HLP4NKhaoNLos17GIHHAwwyQVnNXdozB9J3xceAZLX5VQfQa51z3JUf/gyD?=
- =?us-ascii?Q?WkYFp5bEX/dNX5X9R+6lYZzfa1IPEhTtUaPDjMOGYAwzatfb+Lx06SohS5zE?=
- =?us-ascii?Q?qNLhXrwWh7JtYWhn8UBoAjxaz2x2qo6SfyhGy4zm2P6T+sabbgkpH9IHJBkr?=
- =?us-ascii?Q?UkB3fAMObgIEGnDSjgWfPZUI7YoVmeVMxD1wEDM7HVjK6VDdGA297+Qki33+?=
- =?us-ascii?Q?8k6ACBORTrNsNzNNmeCeG6Wvj5GcH5FXMpgzBFZxmKQztHa7NqJn/i7SxLQT?=
- =?us-ascii?Q?Vq6LFMpOJi0WGvJi6DP9aLRWSmilcPhllTxRHG78tI9G3LwgvfLPD695Fd6S?=
- =?us-ascii?Q?kCUdDeELSOwG97XdTPhEeakO3F+8jzsSR9IOvw6ROSQWCIKRseWChq6iW493?=
- =?us-ascii?Q?rY6APRW3m64mzQz1w8KkcdOPy07S5BEw04ovUIx4bUh0fa3c19iy9OGFM4FV?=
- =?us-ascii?Q?ZZuN30It1Nyti/FSFG5Xf1anpar9rNYGLr5KDyMeJO0KRQMf8tetuMvbTdoJ?=
- =?us-ascii?Q?weaodKIXElYq8ph4i29w/oVcSvYpTABNgHXEIA2ClL1hdCrQIw=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 66989417-3a9d-42ee-a88c-08df64c6b952
-X-MS-Exchange-CrossTenant-AuthSource: ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 09:41:19.0992
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY0P300MB0483
+References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
+In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
+From: Jonas Gorski <jonas.gorski@gmail.com>
+Date: Mon, 28 Dec 2026 10:41:08 +0100
+X-Gm-Features: Aa3M54oP9eXWkfPrjM6pDlfEqyWbMYdC6mL6Y56Lc8VXCAy8v5idQqP1l4_ipb0
+Message-ID: <CAOiHx=nqp=z7capdjDJD38A5ZpA+XfOP6+0E+NpY2eFW2A4Kgg@mail.gmail.com>
+Subject: Re: [PATCH v2 00/33] MIPS: add PREEMPT_RT support
+To: =?UTF-8?B?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
+Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, John Crispin <john@phrozen.org>, 
+	Jiaxun Yang <jiaxun.yang@flygoat.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Paul Cercueil <paul@crapouillou.net>, 
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Linus Walleij <linusw@kernel.org>, 
+	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, kvm@vger.kernel.org, 
+	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+	Gregory CLEMENT <gregory.clement@bootlin.com>, =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
+	Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Paul Burton <paulburton@kernel.org>, 
+	Kevin Cernekee <cernekee@gmail.com>, stable+noautosel@kernel.org, 
+	Petr Cvek <petrcvekcz@gmail.com>, Sashiko <sashiko-bot@kernel.org>, 
+	Florian Fainelli <f.fainelli@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+	Justin Chen <justin.chen@broadcom.com>, Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
+	Lars-Peter Clausen <lars@metafoo.de>, Matthew Wilcox <willy@infradead.org>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Kevin Brodsky <kevin.brodsky@arm.com>, 
+	James Hogan <jhogan@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add keyring KUnit tests that exercise successful key_move(), rejection
-of moving a protected key out of a protected source keyring, and the
-same-keyring no-op path.
+Hi, nice work!
 
-Keep the test-only infrastructure separate from the KEYCTL_MOVE fix so
-the fix can be backported without pulling in the KUnit module.
+On Thu, Dec 24, 2026 at 7:45=E2=80=AFPM Th=C3=A9o Lebrun <theo.lebrun@bootl=
+in.com> wrote:
+>
+> Hello all,
+>
+> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
+> They have clocked a few hours~days each, running part time with runtime
+> checks (to detect bugs) and part time without (to measure latency).
+>
+> Cyclictest worst latency numbers are good, going from 12ms to 115=C2=B5s
+> worst case on EyeQ5. EyeQ6H goes from 35ms to 190=C2=B5s. System workload
+> was a mix of idle / hackbench / mbw / iperf3 both ways.
+>
+>    # cyclictest -m -S -p90 -i200 -h400 -q -D600
+>
+> Please note that a good chunk of this series is not strictly required
+> for *my usecase*. The goal was to make a read-through arch/mips/ and
+> fix glaring issues. Hopefully others can test and report back; I can
+> give pointers to anyone unfamiliar if needed.
+>
+> Below is a list of patches. A star means it is code I can run on my
+> targets. The rest is all theoretical (because platform-specific code).
+>
+>    # Raw spinlocks
+>    mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw spinlocks       *
+>    MIPS: module: make dbe_lock a raw spinlock                           *
+>    MIPS: sysrq: make show_lock a raw spinlock                           *
+>    MIPS: perf: convert pmuint_rwlock to a raw spinlock
+>    MIPS: BMIPS: make ipi_lock a raw spinlock
+>    MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
+>    MIPS: lantiq: irq: fix irq_set_handler API misuse
+>    MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
+>    MIPS: lantiq: irq: fix trigger type handling of external interrupts
+>    MIPS: Loongson2EF: lemote-2f: make the EC locks raw spinlocks
+>    MIPS: Alchemy: make the BCSR locks raw spinlocks
+>    irqchip/ingenic-tcu: Use a raw spinlock for the shared TCU regmap
+>    pinctrl: ingenic: Use a raw spinlock for GPIO interrupt registers
+>
+>    # Atomic context fixes
+>    MIPS: traps: enable interrupts before sending SIGBUS on bus error    *
+>    MIPS: send the ptrace FCSR SIGFPE on return to user mode             *
+>    MIPS: enable interrupts after TRACE_IRQS_ON in syscall_exit_work     *
+>    MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
+>    MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes *
+>    MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks       *
+>    MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
+>
+>    # IRQ threading fixes
+>    MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO_THREA=
+D
+>    MIPS: SNI: fix the ISA cascade interrupts with forced threading
+>    MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
+>    MIPS: SGI-IP32: mark the CRIME error interrupts IRQF_NO_THREAD
+>    MIPS: Loongson2EF: mark the bonito dma_timeout interrupt IRQF_NO_THREA=
+D
+>    MIPS: ath25: mark the AHB error interrupts IRQF_NO_THREAD
+>    irqchip/ingenic: mark the INTC cascade interrupt IRQF_NO_THREAD
+>
+>    # KVM
+>    MIPS: KVM: free GPA page tables with free_page()
+>    MIPS: KVM: make the CP0_Count hrtimer expire in hard interrupt context
+>    MIPS: KVM: handle pending work before entering the guest
+>    MIPS: KVM: allocate the wired guest TLB array at vCPU creation
+>
+>    # Config
+>    MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK                         *
+>    MIPS: Allow to enable PREEMPT_RT                                     *
+>
+> Note about the first patch: it comes from Vladimir Kondratiev's
+> series [0]. It is here to make sure the series is standalone and we can
+> discuss patches needed for PREEMPT_RT easily, as this one is key.
+>
+> My testing was done with more patches than that:
+>  - some fixes on gpio-nomadik [1], the platform's GPIO controller.
+>  - MIPS hotplug fixes, to be sent soon.
+>  - MACB patches to improve IRQ management, to be sent soon.
+>
+> [0]: https://lore.kernel.org/lkml/20261123-i6500-cm3-pmu-v4-1-5a9f5351688=
+f@mobileye.com/
+> [1]: https://lore.kernel.org/all/20261218-rt-gpio-nomadik-v1-0-20f2845369=
+c3@bootlin.com/
+>
+> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
 
-Signed-off-by: Mingyu Liu <Edwardliu0214@outlook.com>
----
- security/keys/Kconfig        |  13 ++++
- security/keys/Makefile       |   1 +
- security/keys/keyring_test.c | 121 +++++++++++++++++++++++++++++++++++
- 3 files changed, 135 insertions(+)
- create mode 100644 security/keys/keyring_test.c
+I have one fix for PREEMPT=3Dy I did while testing BMIPS, which I didn't
+submit because I never got it fully working:
+https://github.com/KanjiMonster/linux/commit/98098aabd43a3a05e192de4908ceb8=
+ebd6505389
+("MIPS: r4kcache: use raw_current_cpu_data instead of
+current_cpu_data").
 
-diff --git a/security/keys/Kconfig b/security/keys/Kconfig
-index 3f64d60d0..f5b960c69 100644
---- a/security/keys/Kconfig
-+++ b/security/keys/Kconfig
-@@ -127,4 +127,17 @@ config KEY_NOTIFICATIONS
- 	  This makes use of pipes to handle the notification buffer and
- 	  provides KEYCTL_WATCH_KEY to enable/disable watches.
- 
-+config KEYS_KUNIT_TEST
-+	tristate "KUnit tests for keyrings" if !KUNIT_ALL_TESTS
-+	depends on KUNIT
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Build KUnit tests for keyring operations.
-+	  These tests exercise keyring link and move behavior, including
-+	  protection of KEY_FLAG_KEEP entries.
-+	  They are intended for KUnit runs on developer kernels and are not
-+	  needed for normal systems.
-+
-+	  If you are unsure how to answer this question, answer N.
-+
- endif # KEYS
-diff --git a/security/keys/Makefile b/security/keys/Makefile
-index 5f40807f0..fa583a4ea 100644
---- a/security/keys/Makefile
-+++ b/security/keys/Makefile
-@@ -23,6 +23,7 @@ obj-$(CONFIG_SYSCTL) += sysctl.o
- obj-$(CONFIG_PERSISTENT_KEYRINGS) += persistent.o
- obj-$(CONFIG_KEY_DH_OPERATIONS) += dh.o
- obj-$(CONFIG_ASYMMETRIC_KEY_TYPE) += keyctl_pkey.o
-+obj-$(CONFIG_KEYS_KUNIT_TEST) += keyring_test.o
- 
- #
- # Key types
-diff --git a/security/keys/keyring_test.c b/security/keys/keyring_test.c
-new file mode 100644
-index 000000000..0055b5022
---- /dev/null
-+++ b/security/keys/keyring_test.c
-@@ -0,0 +1,121 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * KUnit tests for keyring operations.
-+ */
-+
-+#include <keys/user-type.h>
-+#include <kunit/test.h>
-+#include <linux/cred.h>
-+#include <linux/err.h>
-+#include <linux/key.h>
-+#include <linux/key-type.h>
-+#include <linux/keyctl.h>
-+#include <linux/module.h>
-+#include <linux/uidgid.h>
-+
-+static void keyring_test_key_put(void *data)
-+{
-+	key_put(data);
-+}
-+
-+static struct key *test_keyring_alloc(struct kunit *test, const char *desc,
-+				      unsigned long flags)
-+{
-+	struct key *keyring;
-+
-+	keyring = keyring_alloc(desc, GLOBAL_ROOT_UID, GLOBAL_ROOT_GID,
-+				current_cred(), KEY_POS_ALL | KEY_USR_ALL,
-+				KEY_ALLOC_NOT_IN_QUOTA | flags, NULL, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, keyring);
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test,
-+							keyring_test_key_put,
-+							keyring), 0);
-+
-+	return keyring;
-+}
-+
-+static struct key *test_user_key_alloc(struct kunit *test, const char *desc,
-+				       struct key *keyring,
-+				       unsigned long flags)
-+{
-+	static const char payload[] = "payload";
-+	struct key *key;
-+	int ret;
-+
-+	key = key_alloc(&key_type_user, desc, GLOBAL_ROOT_UID, GLOBAL_ROOT_GID,
-+			current_cred(), KEY_POS_ALL | KEY_USR_ALL,
-+			KEY_ALLOC_NOT_IN_QUOTA | flags, NULL);
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, key);
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test,
-+							keyring_test_key_put,
-+							key), 0);
-+
-+	ret = key_instantiate_and_link(key, payload, sizeof(payload),
-+				       keyring, NULL);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	return key;
-+}
-+
-+static void keyring_move_user_key(struct kunit *test)
-+{
-+	struct key *from, *to, *key;
-+	int ret;
-+
-+	from = test_keyring_alloc(test, "move-from", 0);
-+	to = test_keyring_alloc(test, "move-to", 0);
-+	key = test_user_key_alloc(test, "move-key", from, 0);
-+
-+	ret = key_move(key, from, to, 0);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+
-+	ret = key_move(key, to, from, 0);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+}
-+
-+static void keyring_move_keep_key_fails(struct kunit *test)
-+{
-+	struct key *from, *to, *key;
-+	int ret;
-+
-+	from = test_keyring_alloc(test, "keep-from", KEY_ALLOC_SET_KEEP);
-+	to = test_keyring_alloc(test, "keep-to", 0);
-+	key = test_user_key_alloc(test, "keep-key", from, 0);
-+
-+	KUNIT_ASSERT_TRUE(test, test_bit(KEY_FLAG_KEEP, &from->flags));
-+	KUNIT_ASSERT_TRUE(test, test_bit(KEY_FLAG_KEEP, &key->flags));
-+
-+	ret = key_move(key, from, to, 0);
-+	KUNIT_EXPECT_EQ(test, ret, -EPERM);
-+
-+	ret = key_move(key, to, from, 0);
-+	KUNIT_EXPECT_EQ(test, ret, -ENOENT);
-+}
-+
-+static void keyring_move_keep_same_keyring(struct kunit *test)
-+{
-+	struct key *keyring, *key;
-+	int ret;
-+
-+	keyring = test_keyring_alloc(test, "keep-same", KEY_ALLOC_SET_KEEP);
-+	key = test_user_key_alloc(test, "keep-same-key", keyring, 0);
-+
-+	ret = key_move(key, keyring, keyring, 0);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+}
-+
-+static struct kunit_case keyring_test_cases[] = {
-+	KUNIT_CASE(keyring_move_user_key),
-+	KUNIT_CASE(keyring_move_keep_key_fails),
-+	KUNIT_CASE(keyring_move_keep_same_keyring),
-+	{}
-+};
-+
-+static struct kunit_suite keyring_test_suite = {
-+	.name = "keyring",
-+	.test_cases = keyring_test_cases,
-+};
-+
-+kunit_test_suite(keyring_test_suite);
-+
-+MODULE_LICENSE("GPL");
--- 
-2.43.0
+Disclamer: I didn't check if this is the correct fix, just that it
+makes the errors go away from the kernel output.
 
+I'll give the series a test later to check if BMIPS now works stable
+with PREEMPT (it used to start to log "scheduling while atomic"
+warnings, then eventually bug out and reset after a few minutes).
+
+Best regards,
+Jonas
