@@ -1,62 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462815;
-	b=SbkF6OjbC2vbRxySM/SiFaUbVGMgTY/6up6T6tBIwfUyZFSCrsXwKN4SbjmRSxKm9oE3
-	 9UCMRazhGBEavR53EvMfNE3/Xvp3jimKyLU5Sbw5NuN1SMJT7RoD0hoesVXGgpshShFsc
-	 zIum7KTFsEKgILBExMHEvFrJyJMW9GIaZDfxCA/6TVE8FfQRZwQT5DkKGOK5lwNqmZCgD
-	 JA2Xog2kyMg3vCnI7TpWm99Zu4qbNPp8VPvIthtf3+rHBCaVoBE7JXMxGJ2OWZa+HyX7u
-	 HzNtVKG5Dv60zpVkKDQSUgSZOXM9FB1fuK9nV7YFzrlluKyBzndJWw3UxJr+r+AHlYA==
+	t=1798462854;
+	b=jglVshQUEYg1sHwppCj7Tgb/gO50Ynqjq72AEJCXoEOK/8QUiQq8B6EhqGJl+MZ+zgn5
+	 JizxRhLzFdas9RzDxRnnSTT90Vv8SGNHVZSNlt23apEBgzaRYEbq4dAA36Es+7x1q3maE
+	 vSK+ufFQDNv2pA4nFmPvKAkX6tTqDxYaplgVo+PE3MrCiU8ixMrHpQKW8Hq2SP363w3IR
+	 hGbBL6VwqbKh9ClY84SS/7FABxHuqkAIKsP+bdSy220b2t8vN9jdP2ALMlQTchfYXxJSV
+	 wiZMSr4llYXoBOPWl8dJrFCv1GFvXE/MwpjMTN5BUWrGQP39BfKIRs1brolVkR5EEUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462815;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=vclFGFhmU84Rp44T/HEDqY1NvrchBns0V5A1ugLZ4KU=;
-	b=KEz38vEJI+x4qmvF0IDNgbRu3e5p/vIYbFctnmdk7Ixuzmgg2t5a2LJkXJhvFaz3ZS8J
-	 JatOpFrKJ3Wvqr9OYH+mo9qdSP3cIFBc35+iqeKDNeLmXRrGeaVequajI+3yLihMpi3N8
-	 EduJmIU7YoLh3DcdnCaZSsnQJUlwuUL//QYixHZT20o3U80U21Uy6kfKW2X15gvZI6fLk
-	 VH53wfro+D+TrS6fyG3uwk9/dZ5juYDtDwitoCzNVf26OObii6ikAtk5JLtC3DwOgxInj
-	 Le8JnByde4zaJbBe8ht2S7KxDkGE2DRVkC4cXuRW91gCigmQOD+iptALV+OPiYIy0Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462854;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WMlo/1DHYxaVdt2ZCM79IiT7YGFh4CUF+sTGRJ7/a8I=;
+	b=2OOJsHs9ETLjVjnFqzLJmLysQB4wkcCb06RaJ5fjodUOlzaiDLCOySIszet9LuBoUpLB
+	 ZwHTmb0pIIKkPMs455qd2b/pfxmtJ6Jn1ClPjuQ3jIbhR0dWEjE/cqtQfSaDdOVeKKoeX
+	 kdj6r/CbfGf2pGsPulv+15iVK3FRO/C/suBshTpI/05OtoxxzeyO1ToLrKzfNqRU91wIQ
+	 lOP/4fUC4W800qBL0fXAUkCRIeadgQapb/eW4vU5MC4A9nfrT+BX01ZQoMKn7uvHtuJx6
+	 cjCVoHnkW6/LlW0xpFXcVYFMPgdizHj7/BbreY9xjPtj7OZY1Jt+de+gbidgmPyFFzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qk0Ihwue;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsMzmJoh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC67606A684;
-	Mon, 28 Dec 2026 13:00:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DC67606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DCA606A68A
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:00:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qk0Ihwue
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=vclFGFhmU84Rp44T/HEDqY1NvrchBns0V5A1ugLZ4KU=;
-	b=Qk0IhwuegLhGcMN6+xQnGBitlmhnq6IgxDWWISCN86iCr1+4oCgktqUjb64NE+
-	IPxY3byK2IabyTK+sDkv2SqnorJ4azmW2lhFDLA0Cm7wKN9twyjQBh0k5/VsWuq8
-	rtbgyhbWP04f2ygVyICGQYf5pOwViudpRhjyYDyUjlC2g=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3XztBXTJrY7JrTA--.64886S2;
-	Mon, 28 Dec 2026 20:59:45 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: mchehab@kernel.org
-Cc: j@metarealtyinc.ca,
-	gregkh@linuxfoundation.org,
-	hverkuil+cisco@kernel.org,
-	arpith99@gmail.com,
-	sakari.ailus@linux.intel.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 0/3] [RFC PATCH 0/3] media: i2c: Y700 camera sensors and VCM (RFC)
-Date: Mon, 28 Dec 2026 20:59:41 +0800
-Message-ID: <river-09-media-camera-cover-20261228@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsMzmJoh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52AA81F000DB;
+	Mon, 28 Dec 2026 13:00:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798462853;
+	bh=WMlo/1DHYxaVdt2ZCM79IiT7YGFh4CUF+sTGRJ7/a8I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SsMzmJoh7lb+fHmlRWsAAElv7bN63C2/Q/mUV6ncdvwgndg3URmXlaAWM2jPoOsRL
+	 hdu+H0h8ApvqssR0etAP5x81zavB+DQlRXfCaYmvxJqJqBZGiLeZgdatXmEEWhfE1F
+	 wnO47HTXcjXBfp+oIUOMPcP125wvuCHhIVPQOx6VyJchlvn0kRSTEZKoi4wtfW/J0A
+	 MR6mVe+c4XpdrM+6mowtpQoFJb1EZd4wPuEwLWybw9Ht7SCvY4STzxS50SF4SEvm2G
+	 RsYOJIY9LLtP7MzuY1g7Rhlqk4GI31Q87c719ekiOFcYzMbQ+phT7R5brf1f44PlgW
+	 CIw26NFnT6xNg==
+Date: Mon, 28 Dec 2026 13:00:48 +0000
+From: Daniel Thompson <danielt@kernel.org>
+To: Xionggui Chen <evers_chen@163.com>
+Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Jason Wessel <jason.wessel@windriver.com>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Douglas Anderson <dianders@chromium.org>,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	kgdb-bugreport@lists.sourceforge.net,
+	Xionggui Chen <chenxionggui@lanxincomputing.com>
+Subject: Re: [RFC PATCH 0/2] riscv: kgdb: Coordinate I-cache synchronization
+ on parked CPUs
+Message-ID: <azJdgAZ2z_tkXRKE@aspen.lan>
+References: <20261215120829.744277-1-evers_chen@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,19 +63,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3XztBXTJrY7JrTA--.64886S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUx75rUUUUU
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wLO0msyXULy6AAA3p
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215120829.744277-1-evers_chen@163.com>
 
-This is a corrected series containing only patches authored by River Zhou.
-The earlier mixed-author series was withdrawn.
+On Tue, Dec 15, 2026 at 08:08:27PM +0800, Xionggui Chen wrote:
+> From: Xionggui Chen <chenxionggui@lanxincomputing.com>
+>
+> Hi all,
+>
+> Can KGDB use the debugger wait loop to synchronize instruction caches
+> when a synchronous IPI cannot reach a CPU parked with interrupts off?
+>
+> On RISC-V, the CPU writing a software breakpoint may wait for an IPI
+> to complete while the target waits for the debugger to release it.
+> This is a possible circular wait. I have not established that it
+> caused the original hang.
+>
+> Patch 1 gives KGDB its own flush interface and preserves the default
+> behavior. Patch 2 lets parked CPUs execute a local fence.i and
+> acknowledge a request. It synchronizes the next KDB CPU before a
+> handover and the parked CPUs before release. An incomplete roundup
+> restricts debugger operations that could modify instructions.
+>
+> Two questions for reviewers:
+>
+>   - Is the restricted GDB command set appropriate when some CPUs
+>     have not entered the debugger?
+>   - How should KGDB handle a CPU that stops acknowledging requests
+>     after parking? The wait is currently unbounded. Simply timing
+>     out and resuming could expose stale instructions.
 
-[RFC PATCH 0/3] media: i2c: Y700 camera sensors and VCM (RFC)
+kgdb/kdb are "stop the world" debuggers so I wonder if this problem can
+be solved purely in the RISC-V code. We could avoid the IPI entirely if
+in_dbg_master() providing there is an unconditional fence.i on the
+debug resume path (which is also arch code). This approach is safe since
+kgdb/kdb shouldn't be modifying it's own code.
 
-Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
-with Linux 7.3.11 and the corresponding board support.
----
+Breakpoints are cleared and resumed on each debug enter/exit already so
+it should be fine to make the fence.i unconditional (since it will be
+needed).
 
+
+Daniel.
