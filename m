@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798478175;
-	b=AEKW0CR9LflEVFnkGgTOUlgbq1YEhw6hpjO9lZ11YaPzuTBgDfo/h2MXfkKY7yjD73g/
-	 pZA7RVPdoqBNjItkRUtp9aaBFmsnfHEvRpG57ZHELcL+qohkEKffHzPwJfZ0U+F1fmmYh
-	 CNNuQhUPaNnfKfNGqsqkGdXMVmEENCmFWF9H3+R5k6bznSgIu4fJyXTNGZxvT7PTzF6hM
-	 KpotKUVJGmSf4iPMq+3VnPT8pGBuQoyUWplOM9kc0fwOyFzsW6yVu1j175FShvuP7vb+W
-	 ffsG/PL/yo4o/IqZCAdJ4tagKvKoN7lWgbVrFIKUgmMnP/Dzpq54BV4sYnNnbs1Ai9w==
+	t=1798478177;
+	b=2aE6vG2JVuC1bqIPFMcg0HRY0lrT5hg30IpWJRtvhlf59C0utuyJDC5HBFkjt5RXr9JZ
+	 w1cnkPWoWVuSSpdq9Z7ONRGDA1z/Inm1g3AwiCNvGnpA5b7Whw4fkhcGbHDzYC/ne0LbA
+	 0PW/Tf8Dwo36OC/AaFTnLkPDTPPgU6MqvJvGhkaST+yjpNBNgy8lKO+v6TF4YAW/ogFPG
+	 aokq3+pdGiUOrhAiYtsnK71IDHQ6phUJ0eOHCLB8HwTjQnKDGOIlgnZq9sbbe5kmiHLNR
+	 HIBm//AadSNI4yhLmquFXX9J1qHK6ZhvbRO2W6ctTl41RnPq1SlvnfA80xeogR2i3og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798478175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478177;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=evSD232445caqK0z2OF+87LEPxNfiU5kU9vWkApVajs=;
-	b=Bp/rmMzMBcjoL6Z190G6SVZB8/YxFcGIKQMuQykhJHGLC8rM/vADw+t9/YUW259ULydf
-	 gEHKWP9Z33vGyr72nMwREbef0oKc7OSZNL0+kUszBiJReC3o0/DHeljWtjiGMnznzQVrI
-	 j5GmsJclsv6IfaCUrpLSBlUd4Z/RI0XYo3YirxZCRgUtQIU8uVlrwKZF2Bz3PYU7he8l9
-	 v6DwZsW4R9tgPjR89PHuM9gGpbxA9b5/f9d4HxMuiL+1gBGtrEqwzIl6I8FH/HVb3H9HO
-	 A91eUy8gJGbzyiCaZRbOupUAkCcW+ZS0++gweniC+eYlM8fdXu0cPplwGLdzblkSCBQ==
+	bh=0sdOH+ree5IgSPVQKTOIGghF0UA7yYGr+BoCWpeeYkw=;
+	b=HS3uEoPhoj81LOsZmCWyDZLgIe9HxMQCykYqQFNXv+eaXLEPek2fppdPV6lez2UyxRk6
+	 +So6APd7rv6+82+uSwjFldxO3/sLOlUbpQxxHUMNN+ioEmk9fOnIdIqEHoHYmjNTJlMwA
+	 X1D1ldMkQA8v8DcjjPT3Y3hoXzu55+BddCDK6zRjt+Q7++EHNfn3HXWAtRNU6mAfyn2Sq
+	 vuVWWeC3yTggQ+tfoWVnEEsEkBF0E0Ex2xM1YBBoj+FBQqWHF5mZg6xuruwmDEE2tjQzT
+	 x7qC8cy+2RpRb/Mm2SWqfviyNIkr8zrxvh6YuF9pUYllKHCzBFiqGdqObAoV8lbKAuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDG0fM5j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpO4nr5N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0136606A68B
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6F6606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MDG0fM5j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C28C1F00936;
-	Mon, 28 Dec 2026 17:16:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpO4nr5N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D80261F000DC;
+	Mon, 28 Dec 2026 17:16:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798478175;
-	bh=evSD232445caqK0z2OF+87LEPxNfiU5kU9vWkApVajs=;
+	s=k20260515; t=1798478177;
+	bh=0sdOH+ree5IgSPVQKTOIGghF0UA7yYGr+BoCWpeeYkw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=MDG0fM5jzpJyfKPSuFepGXW/673H9d7iDWM6qQ8FQ4Kr0OcwQzohyBI7XHUvoGCaH
-	 9KKc0voClN/Wgf5YWMdzQ4uBm0KbSpsRLBbbzb4ZMOOkz5Gq9pQCCdGLviwZD8Tqa5
-	 kROzOOyRev+0yiqrmBh9aTfSlaFN6j5UNNPnOggLKulw/AkzqT1csPXsweWUVaJLSB
-	 8OhH3VDxxmHxqb+G9RmD1bqRhaHBIBs6u4YkV2/arwgsa65EbQgvTba3QhfKDdtjk8
-	 r5VLpqIt7jdYdcYz+qCpndeVapul3e6DwqUNFY/MjH2u7bCCD92GfPlH1C00Wvyu1o
-	 bMQJTrxrkSMUQ==
+	b=UpO4nr5NtOKbQPujpkE5O/G6p/vwTF7WCiEWx/6lSLknB6QO2PynmX/8bNchjlx3+
+	 q7PvG1MUQP9A+GRvGJgLacMco9ZMJN6e037Je9PiFbzHqPVMd3JviP/92aGWj8HqPg
+	 bXGnbMBRCn0ksu3E+Yjvb4ziBmA4eh7FFO7+56SdBAXCRxpuyibkV+fjADIy7faGkX
+	 7+4k9P7/5Cc/Riw1sUJDrYtcCKmMhWo+KbvUktiVdn+PIAnlHiGIXraQD3dF51Wc9I
+	 ZZwNMsJwzYDxsk9PUNgYrYU/lwwgfwPHoEDP3FuzYBq2LkBthpbIEMFsAHK9g6HdOB
+	 iOKfs4blSUiEA==
 From: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Date: Mon, 28 Dec 2026 11:15:58 -0600
-Subject: [PATCH v13 03/13] drm/amd/display: Pass up errors reading actual
- brightness
+Date: Mon, 28 Dec 2026 11:15:59 -0600
+Subject: [PATCH v13 04/13] drm/amdgpu: Check bios_scratch_reg_offset in
+ backlight level helper
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-superm1-backlight-property-v13-3-ad85c77ae277@kernel.org>
+Message-Id: <20261228-superm1-backlight-property-v13-4-ad85c77ae277@kernel.org>
 References: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 In-Reply-To: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 To: Maxime Ripard <mripard@kernel.org>, 
@@ -70,107 +70,40 @@ Cc: Mario Limonciello <superm1@kernel.org>,
  Xaver Hugl <xaver.hugl@gmail.com>, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
  intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org, 
- Mario Limonciello <mario.limonciello@amd.com>
+ nouveau@lists.freedesktop.org
 X-Mailer: b4 0.16.0
 
-From: Mario Limonciello <mario.limonciello@amd.com>
+Ensure adev->bios_scratch_reg_offset is non-zero before accessing
+scratch registers in amdgpu_atombios_scratch_regs_set_backlight_level(),
+so they are not accessed when they were never set up, such as in KUnit
+tests.
 
-[Why]
-If the DC API fails to return actual brightness when backlight control
-API requests it, then the wrong value may be returned.
-
-[How]
-Change return type of amdgpu_dm_backlight_get_level() to an integer
-and pass an error code up to the caller.
-
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+Signed-off-by: Mario Limonciello (AMD) <superm1@kernel.org>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c | 13 +++++++++----
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.h |  2 +-
- .../amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c  |  4 ++--
- 3 files changed, 12 insertions(+), 7 deletions(-)
+v11:
+ * Clarify the commit message
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-index cb74b00723fda..0f664c658a127 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.c
-@@ -438,7 +438,7 @@ int amdgpu_dm_backlight_update_status(struct backlight_device *bd)
- EXPORT_IF_KUNIT(amdgpu_dm_backlight_update_status);
- 
- STATIC_IFN_KUNIT
--u32 amdgpu_dm_backlight_get_level(struct amdgpu_display_manager *dm, int bl_idx)
-+int amdgpu_dm_backlight_get_level(struct amdgpu_display_manager *dm, int bl_idx)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c
+index 27c0dc8f6137a..2d8c2ba04e670 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c
+@@ -1622,7 +1622,12 @@ void amdgpu_atombios_scratch_regs_engine_hung(struct amdgpu_device *adev,
+ void amdgpu_atombios_scratch_regs_set_backlight_level(struct amdgpu_device *adev,
+ 						      u32 backlight_level)
  {
- 	int ret;
- 	struct amdgpu_dm_backlight_caps caps;
-@@ -451,14 +451,14 @@ u32 amdgpu_dm_backlight_get_level(struct amdgpu_display_manager *dm, int bl_idx)
- 		u32 avg, peak;
- 
- 		if (!dc_link_get_backlight_level_nits(link, &avg, &peak))
--			return dm->brightness[bl_idx];
-+			return -EINVAL;
- 		return convert_brightness_to_user(&caps, avg);
- 	}
- 
- 	ret = dc_link_get_backlight_level(link);
- 
- 	if (ret == DC_ERROR_UNEXPECTED)
--		return dm->brightness[bl_idx];
-+		return -EINVAL;
- 
- 	return convert_brightness_to_user(&caps, ret);
- }
-@@ -469,8 +469,13 @@ int amdgpu_dm_backlight_get_brightness(struct backlight_device *bd)
- {
- 	struct amdgpu_display_manager *dm = bl_get_data(bd);
- 	int i = amdgpu_dm_backlight_get_device_index(dm, bd);
-+	int ret;
+-	u32 tmp = RREG32(adev->bios_scratch_reg_offset + 2);
++	u32 tmp;
 +
-+	ret = amdgpu_dm_backlight_get_level(dm, i);
-+	if (ret < 0)
-+		return dm->brightness[i];
++	if (!adev->bios_scratch_reg_offset)
++		return;
++
++	tmp = RREG32(adev->bios_scratch_reg_offset + 2);
  
--	return amdgpu_dm_backlight_get_level(dm, i);
-+	return ret;
- }
- EXPORT_IF_KUNIT(amdgpu_dm_backlight_get_brightness);
- 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.h b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.h
-index 9ad888d3ae7b2..891749322191c 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.h
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_backlight.h
-@@ -57,7 +57,7 @@ void amdgpu_dm_validate_backlight_caps(struct amdgpu_display_manager *dm, int bl
- struct dc_stream_state *dm_find_stream_with_link(struct amdgpu_display_manager *dm,
- 						 struct dc_link *link);
- int amdgpu_dm_backlight_update_status(struct backlight_device *bd);
--u32 amdgpu_dm_backlight_get_level(struct amdgpu_display_manager *dm, int bl_idx);
-+int amdgpu_dm_backlight_get_level(struct amdgpu_display_manager *dm, int bl_idx);
- int amdgpu_dm_backlight_get_brightness(struct backlight_device *bd);
- ssize_t panel_power_savings_show(struct device *device,
- 				 struct device_attribute *attr,
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
-index 6e9ee3c939438..913e4ec1ca972 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_backlight_test.c
-@@ -382,7 +382,7 @@ static void dm_test_backlight_get_level_pwm_error(struct kunit *test)
- 	dm->brightness[0] = 4321;
- 	dm->backlight_link[0] = link;
- 
--	KUNIT_EXPECT_EQ(test, amdgpu_dm_backlight_get_level(dm, 0), 4321U);
-+	KUNIT_EXPECT_EQ(test, amdgpu_dm_backlight_get_level(dm, 0), -EINVAL);
- }
- 
- /**
-@@ -424,7 +424,7 @@ static void dm_test_backlight_get_level_aux_error(struct kunit *test)
- 	caps->caps_valid = true;
- 	caps->aux_support = true;
- 
--	KUNIT_EXPECT_EQ(test, amdgpu_dm_backlight_get_level(dm, 0), 6789U);
-+	KUNIT_EXPECT_EQ(test, amdgpu_dm_backlight_get_level(dm, 0), -EINVAL);
- }
- 
- /**
+ 	tmp &= ~ATOM_S2_CURRENT_BL_LEVEL_MASK;
+ 	tmp |= (backlight_level << ATOM_S2_CURRENT_BL_LEVEL_SHIFT) &
 
 -- 
 2.53.0
