@@ -1,106 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469867;
-	b=mp1BN6HTS0mhBKaUIzUlE/xoaSVa98ex9oRYEwkVYAmG7EFh/uu4y3CLE7myBmS1b8e/
-	 AGKIwkABgKxnFLvVWDw+RaK0XUrGspFefUzv4ACF8DY9slk4xmIX3I/y3BvKxLQyRYwqZ
-	 VQxvux1BDKT7m0Gqf/GvBmJa2DpObH//izcSp37WUlQnDKi8+9l+UVsBEji6sEAdjX61K
-	 J3SagtdzVwzGmMGIn87pasqzjU5RBEjKgMSiyABZouakULcN/FucfkOrzdXs+addCbJXg
-	 8x7rSUoSigAgEtoIEqmjgPu0hC7VMPHk/M2+Xfc46fL57qL1MohmTJS5AxwbQF6kp4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469867;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=471DybLhqIPynS8nfePqmdsEh1HE4GzZp8HNTH5RjBc=;
-	b=SO0ekeej78QZ8F2dbSCyqxryvUv4R/+LUv0JHIbcS09ngvqYyhCrEtrTPSkenHoaOrDf
-	 q2Sgti6N8adqnmT3+KYUh2H2151Y3arkDj3ifkXY83itw+zPN9yKOemXoRXJ8oxEZvVbi
-	 oOhUldOWHFxr72ggxH4odB6gcPsN49Gcs6IZQUyU/MdZLqYeQUxGjGnMFX9g3jdgTm1Kw
-	 QsVS8sFdxcuaxAUuwD3Ge45j6Ry87GQYiaiZdTjJ3Wg6CjQRhTbWnTtdcXYXKkVr8MlFX
-	 zL77/hU19DYpzRvOAK+K2JjnT4xUBt9SY+QHKndezC20iih7cTbrnRbVqjIutPf+XfQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aoRxH1ek;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.94
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798469926;
+	b=j+78hSMSaOQVEau7UvWA6vJP0do/9UED/5BtfNRi0HqvUFIWjj2d70fLLs5z+ephQ3wy
+	 ot6y1oX9HsH0sxk1h3Oi/y/3kE58GNxg8Ybx99HbfZKTWdgnoLjy7h6V4Gz2FjfFQqzTr
+	 WdENbLwT0zd8TD2TSXGKxC+eLqJwD0Ho7oiIAUynCGAx4VeoNYzMMaZ1yDDtXg3FHCjye
+	 wDy0T24h9vkKtEuPrrL5C1wtQm9oHJhQwdHwC7TEGe3xnRwyXab+MT4c7/BWsVScwMzyM
+	 ozr9Q1IFP84amhLWNgPA1BQgq5XCKsFlypuvWuvog4YIlsLj4J4e8JsMC0ubFYSYpzw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469926;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:
+	 x-ms-exchange-antispam-messagedata-1:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=JttR8QEhjYUaNrN0QsGvi0KtaiAx1Lm2Pkdy89ZVqXE=;
+	b=AYWTf2+ToLdZ4Q7I0bBK9+zP+gKms+Uml7xwDJh+TkwjDBjbJzfj+16OnvWsVxxh+on+
+	 COIPw+6YEGH5zzqlRCPIV0JebHoF4+0mMSahWMt2hKhhlvrvgnKF4eqcjxrvAIUZTrrte
+	 Lypkq5bU1D+3VrTI6DehJLZdCi2zFlSRjQukxUu4HIg7z/RUbpKGqlFNi1J4bJY+3tDLx
+	 c05fBjpCef8pLgPOZhTWsfHjO2FjHC/m6a7Bsa4ChYWXhHF/J2NFT8B89DTVvICg6SX8T
+	 MdC6rTvKUWw91+FV0iS9K1RL0Ut/Ic+J/H5BnGmunqbM0lRofFFNXSnC445uwNLLtmQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=atlr-engineering.com;
+	spf=pass smtp.mailfrom=atlr-engineering.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.94
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11023094.outbound.protection.outlook.com [40.107.162.94])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57755606A68E
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:57:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57755606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aoRxH1ek
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f7c08fa3bdso13915045ad.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:57:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798469867; x=1799074667; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=471DybLhqIPynS8nfePqmdsEh1HE4GzZp8HNTH5RjBc=;
-        b=aoRxH1ek+3mPcGPq4mZC74Gs1XUUkl76Mb9EKJTB73s2TqHCtxCIiM2YUrKDP+TizP
-         PuTWRneh8oCC/pIrYoEWg/siRHItJ+YQZ+qwk6k/13F/waUK3AUfsPFapSd4GSn36s+j
-         GVRgNXRui6EeVCURF2UijrWW5tXMKqG+duTBb0B48NfVf9rBnHRroTDpn/WtKQIH2fp9
-         ta8HxpFwtCpQmMJvkf08cpy+u6W+KDkdQ/Uyu5THYd1iJZIMn9Onj9PQkxDjGxRRXtrx
-         QetBr2YHrTGa4oKAvrYcYZYpouoMm90+7hlazsfCogDw7GIyUv199mKWDCpLPAyF7R/v
-         Ti4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798469867; x=1799074667;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=471DybLhqIPynS8nfePqmdsEh1HE4GzZp8HNTH5RjBc=;
-        b=V9mjgSHV4dQagckHzmeZy/PaNDqqzkF4MJaC5iNNasclJxnCk6E9L8ryzmSHYaCcby
-         mtiCxjBONTQu9aECkxfdNGkR70b1PRqd6pkbIwhr+6A7ieqTl7s9ZyPfOLUqmnL/+gQK
-         J5zOepK3dWQb7Q5beEIYDhqk5mkOE9GkV15WMvf25DSL3tieBykoVQGpu3Mbvnc1yyST
-         Celhq7UWnjQoLHb7D0kolc+6Ln4vEl60nkr4hUtjreih0fDwMXelErKUXXiXMik8WuFK
-         WlMHx/iOecTrl16JcM1K5L4G2YgmC8wNoerWNAV/pkDGAQYBi7K8wHakI53ubB+VKDlF
-         qXSA==
-X-Forwarded-Encrypted: i=1; AL+hErFXeR9k77xrtWO/Swv8bW6fIguedwcT9hgbLHdvQ+exBQODMGfsbXHUMWyaL7We8mfsNBtGXGv87Zx/pHI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjvYWi3eKrupUdKSM3vjLd/V6rczaf5O3sKrpkGDS81bWV425O
-	I48XOlYKbnVlpPXqN5OUwm7eZObjB4YaGXwpbvUDkYc8I+tQC1jOnLCw
-X-Gm-Gg: AZFdTZeyx4OYUeTkmQEE+xgItvl48eePjNZa8ZzTzZg4YLuWKfoUFNWi0lnwLF88HIj
-	T9b0i3w/j18vUjRmkzFYJrIoX9jt19doxaF5wILPw0gxyI1hWguJhHFpS9P5GUUfMQKphvknsEu
-	s8WQmbLn8oozsVUOhADqHUk6pgbA9cI1Qlulc8VNiq/rJL9kp3owLVcnkwhFo4bhlnmwZbIdWxR
-	UpQ3vlo2bZG9oiM5vbvsaJkfbkk/fbS2LPFd2b2Vqy/PKDxykj7d3zEieX08eh3+afTyqESjchX
-	jelp7D61iqIfMfSFB83PTqPcUpiJywo/E+4wgkZZC6a39qwwxRCB4woWaTAQT7QIIzdG4TyrK4G
-	RzHxRlJksETzAyYIrZDWY46TsWhVUe/37qQtQA5qiboN/1A2n+SYKUnt79dogLTqeB8GDsP4Ixj
-	Q2XthE003ec4XOJvVsWxmJMLxzYcqFXjHTuZZhOiR6It8QGiuIO4rmX8ynWV0HDgAMbDwXKqfPH
-	QNHnm3j9saFiuAym9gkgPiCAE+PzoczVPrl89STvLSbJamShGuDjLJ/77aO9Wh+JjN4bJr5EIyQ
-	RIVA2lXpo3MPAo7o6jdahI5U8QNFFet7b1BWMQAJZVN0Hc4yj/TL+bUG3D+6OZsJ7vFEnV8beIJ
-	sJlcRNVJOLNLk72VpbdSigJXk2277JotQRRfd/l7il4+Bif3sNm0yUC7oRhJk2WMZj+XN/lMvoO
-	65XHq1WjsICsM60+tq+09MJ6Z+146+f+jO68AC6gBoziDmH1ZbJsVUMOlfk9ju/6KBUzYZmlVeR
-	/MeTDcJ7+5Ger+R86fIYXOD5eeLP+BaJgDOMz3up+8uiaE1fETeNC/gKQIQH8dxRcoU+usfx1xe
-	HcEy
-X-Received: by 2002:a17:903:948:b0:2f7:3412:4d53 with SMTP id d9443c01a7336-2f7723720b3mr159111575ad.49.1798469866631;
-        Mon, 28 Dec 2026 06:57:46 -0800 (PST)
-Received: from tokyo ([2001:569:7cd6:8100:ae4d:655:60c0:d094])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f73c617507sm156708485ad.76.2026.12.28.06.57.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:57:46 -0800 (PST)
-From: Atharva Vartak <atharva.a.vartak@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Atharva Vartak <atharva.a.vartak@gmail.com>
-Subject: [PATCH ipsec v2 1/2] xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
-Date: Mon, 28 Dec 2026 09:57:36 -0500
-Message-ID: <20261228145737.204161-2-atharva.a.vartak@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228145737.204161-1-atharva.a.vartak@gmail.com>
-References: <20261228145737.204161-1-atharva.a.vartak@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0FFB606A31F;
+	Mon, 28 Dec 2026 14:58:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0FFB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=atlr-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atlr-engineering.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ezjuwlVEqMd6XvuG8hw9bsWdtBEhPGbXrjsNPqXP35GdNEPcMjFn/T7jXMjv5nzlJmxJwfY6/mUDvf/yjdEUKql+zrS6JjoG+YN7LkSuMaT2w37XfDKGycuLgWAQy3Cnp1T9KkuOfZU8GegTRvmlAexvp8umHKrWxSAkR8qwFzdKN16ftoi5hvUnyLGOO5W9dgv2zXffz1T+3AOuWl2rvlnUOBv20lS1ixDZgrQfMk5MhuKoupTdKm55lThyivRhGctkMmwgyoSet57sDOzHyv4N7OGIYSSUi1Aen0zkEoH8vQTEU6DjToj21ow5N43D2fxBqVc6cOtcTbvK/2LwJA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JttR8QEhjYUaNrN0QsGvi0KtaiAx1Lm2Pkdy89ZVqXE=;
+ b=CD58LPErx3zefcBc6wc+1gNbH9S8o1D+15S4aAkry+6DXYMzJP7M5oTwiWLbkGME3oS4YVWhgKqQQHGnki1TGAaaBf8YF+t1gWHEBarysryOhhoNCjWwi1lY0BcEcXavl828GKUs1djfgi3ADcEBpgP8B9b6HIEN2EbcCK3QADGkhwpdOZebQZ1f3H8IfxLOpUJu8+bHmfznQ8mWykAmv/C7PtgubW2iJgcbMKjOt0sROLqeOjhwvEiJw4cZjH5jx+RksLTzGWAfxqb75MngPPcz3Z1uIAG3W8h+9/ECVNYuURWoiAPQrRFZE8PwE2cNL0QNpB72OpBXb9tHR8VpAQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=atlr-engineering.com; dmarc=pass action=none
+ header.from=atlr-engineering.com; dkim=pass header.d=atlr-engineering.com;
+ arc=none
+Received: from VE1PR06MB7086.eurprd06.prod.outlook.com (2603:10a6:800:1b1::24)
+ by VI6PPF1FAC3F7B7.eurprd06.prod.outlook.com with HTTP via P2P; Mon, 28 Dec
+ 2026 14:58:42 +0000
+Received: from VE1PR06MB7086.eurprd06.prod.outlook.com
+ ([fe80::a84:ce4c:fbd1:4704]) by VE1PR06MB7086.eurprd06.prod.outlook.com
+ ([fe80::a84:ce4c:fbd1:4704%5]) with mapi id 15.21.0755.012; Mon, 28 Dec 2026
+ 14:58:42 +0000
+From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+To: Olivier Pinard <olivierpinard92@gmail.com>
+CC: Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier
+	<mathieu.poirier@linaro.org>, "linux-remoteproc@vger.kernel.org"
+	<linux-remoteproc@vger.kernel.org>, "linux-arm-msm@vger.kernel.org"
+	<linux-arm-msm@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH] rpmsg: qcom_smd: Make the bounce buffer as large as the
+ FIFO
+Thread-Topic: [PATCH] rpmsg: qcom_smd: Make the bounce buffer as large as the
+ FIFO
+Thread-Index: AQHdltu+hJ0jFQ+W8UO9h32YQ7rPCLdyieFa
+Date: Mon, 28 Dec 2026 14:58:42 +0000
+Message-ID:
+ <VE1PR06MB70868763496B331DE1D5835C8522A@VE1PR06MB7086.eurprd06.prod.outlook.com>
+References: <43388c5c-6c23-428d-b14d-012fd629c5c6@gmail.com>
+In-Reply-To: <43388c5c-6c23-428d-b14d-012fd629c5c6@gmail.com>
+Accept-Language: fr-FR, en-US
+Content-Language: fr-FR
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=atlr-engineering.com;
+x-ms-traffictypediagnostic: VE1PR06MB7086:EE_|VI6PPF1FAC3F7B7:EE_
+x-ms-publictraffictype: Email
+client-request-id: 3688babe-21a8-45cb-b459-56b8666054a7
+request-id: 67fadfd3-72fa-4f7e-62cf-08df64f31035
+x-ms-office365-filtering-correlation-id: 67fadfd3-72fa-4f7e-62cf-08df64f31035
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|10070799003|261223233116899003|10067099003|261026140227099003|261022105027099003|261028144727099003|261021121427099003|261102123227099003|38070700021|56012099006|22082099003|18002099003;
+x-microsoft-antispam-message-info:
+ 4uHMWD1OTeLdEvCCBUPMKyLldYpO2sYYeTT6M2sLl6ZM15M3LP8gsZxDwa6Kq+MkjfGq6fFtcHrxT+VO13UFZeHO0eQn5ARjpQKcq1K536KwhEwUnKqqrHH6zo2Xqg2Lmp9shcFml5p+axL6Z7d+Q2L+RnVw4JvUSfHq/AT3c50RgaJy5kWFsUGKhOhAnriyk2Sd2gkaXtE9OpgXv4fQKsynGujFTADoS0PxFv8lECOOBBUFeeguoHNZaIHMGQbwjy3cXR8cPQGyirhp0swcriWKGBav9X37X11F7Os5vqNg/qw9ZL7NQqt8HVSf79sVfaQ8X5EaQF9up2qmlUTmL2Vl7FfM17cEPM4BoRUGIYAhILJa5joFsjSvwooqMBDafrTW6Ux7AF9i+uCcqnQKpIj8DuK5ODV1Rt01P+HtHsKGpkCQbnQel3aycIu0OO+RPWBYmVaQK0ItMjAl/an0xWO13nvaajlzE+LDdJddetmsuzhy3fJTKhtSOIMn/yl4UbWIDaI0PJXGVPhYSrSNEACDQSVQ0dM08lCGvworCdicPPWWh95MSvCzcd8beysgD045W7PL/SGrbhwot5Y13za4LmiQfo6bHrEjeqIFaIpAfQTLbg3cD7C1vfccS0avXXmAin0ut033SPy2AOraBpDYqtDAHl/ahtXH6eZn6KKaTV94RXAUEEvZMvxQDwnsLKiir52CU6yWqzIJdkM86viXKAyPIERT0uREJEYowsQ=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(10070799003)(261223233116899003)(10067099003)(261026140227099003)(261022105027099003)(261028144727099003)(261021121427099003)(261102123227099003)(38070700021)(56012099006)(22082099003)(18002099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?jsmu121/IvvE7GHii0SoXPpsCpPycwkz2Ddtc8YMhn/1CHlFMkUNAdvxaz?=
+ =?iso-8859-1?Q?j++h2/MPRQ2eZpmVOLM5PGrFIvKuhCJt5ZPH6G1kagSO913Snx7nTeWaFa?=
+ =?iso-8859-1?Q?kB3nr5If5CW2QP0w+4f/JFf/EaHzDB0+USlA5qK+8D2TlPjLeeJ4BeNnIJ?=
+ =?iso-8859-1?Q?t+6AtJdNRHrJsxUyE7dXu5BF14p/NKiXGR/FDexKqLx1/6MN5aBhybGmM8?=
+ =?iso-8859-1?Q?IoHpZzp7dKYayWskFn919lhqvlYRxCzTkd7dQpS/puNJOX1toJcgqFOS/I?=
+ =?iso-8859-1?Q?Y0XJskjD+wO57Hk/2qPAthuRezEmsFZDfQIkZchGpu7GLuwpT4ibUrwiXI?=
+ =?iso-8859-1?Q?mm+o5oNZPqk+5PnGk3EtFtbHCDjmz1aj/N6Db9jePDaaJ96VoODjDrGEAf?=
+ =?iso-8859-1?Q?twoGIjBLsP7pzH6+VI8MrWjroXBHn2A2z4n+A2t9sywIPa3wpWX8iXKcVB?=
+ =?iso-8859-1?Q?CP3LE8BGCSzVAYT1jJLW7Fg69UFIKhaivY1oRf+09w7lHPNi+O6eUZ1C07?=
+ =?iso-8859-1?Q?MxZmw3VSQgMkz7m5l+3xkP7rSSTebE0z1dO9nM8yC5LgJDv09zGvmjihQi?=
+ =?iso-8859-1?Q?3r2Fp68WLbzn2NdWppy+6LEUFb1MzRv5zJmLTrkUuRyrZEG/d1daJ7wn8r?=
+ =?iso-8859-1?Q?TapCUyxvDZg2O/8BlgvUEc8sexCwhOFQXGR7RvgaZDhLjyLNpSjaJZOidv?=
+ =?iso-8859-1?Q?JJ4GQq8qQtdkVJAPcS10ezdBj751ELsuqbYmfudDaqInZm/2BordmKmOVo?=
+ =?iso-8859-1?Q?HETosshdWMVwp032wWCC5bKNw1wCfdRTXr29Wyr2lvjGy4bcy15M5SxREd?=
+ =?iso-8859-1?Q?lXN7pnwq/uGEuCL75di9Nov/X+ZO8BevYUnWC8NSqajVPdHFmF6kDk235l?=
+ =?iso-8859-1?Q?myoSai3rpdG680ukXjqT9yNRAUYH0utuxcQqYb7x+ZjDSm9UtvvdC4HUBY?=
+ =?iso-8859-1?Q?zoUoEr9lDwFgrTzbXnyJgl/a78k7BNxakVrFCSfNAFkC+8SoTNfbmOy6Yb?=
+ =?iso-8859-1?Q?T1Zd3ZePCyj5R/o7i2dbefVOY0sJdWcKdq3h1xkfHElZbF8I/84T+WDRuH?=
+ =?iso-8859-1?Q?6iXKXKJ/o3ILRmQe8Awaew+v01JDLCic0bs2yR71pBwV/tBD/UoF2u39/y?=
+ =?iso-8859-1?Q?y3tJKNDuHn2AZ9PM2NelVsuhG9RPcJZKjJHDP/GOB2rJQP/vOrAUKF4si8?=
+ =?iso-8859-1?Q?oNjD+2RLFid/VyuKphedQqP7hMNLv6lnsdf1Ee3XLUtimxSD/jjfFLqYX0?=
+ =?iso-8859-1?Q?8Gl/4Y1TwfgOtotAAU5znwsmxY3RJ3Sw++RNixas9PIrx9d5IN+bsRyNLs?=
+ =?iso-8859-1?Q?aVY0ft+CsvnIR+TeJktb9vlZCqY3bsb1zHUJnIdk9iwfMvNgb0ibzIHoyY?=
+ =?iso-8859-1?Q?4JcllbrtUkwYQEAswqpvk4jZvZBZOvTOfkuIiAxMDNnlkVvZXlaO0aPWAB?=
+ =?iso-8859-1?Q?1zMhXMT0+6gq1pYYxve1YXYP93v70qMb7U64Us0ymqqa0CbkN8/h4J5jhN?=
+ =?iso-8859-1?Q?l6RUpCWRC1wtz7Xe3IkDE5nDZSCNcAP38Gr793uMAZ+c1IY9Ge9tZJHyZY?=
+ =?iso-8859-1?Q?o/R4qQtyNPUb1Ph2f+rRBOXdbL0sucAPpMtY2wK921KA3dK4nOyQKFWEqm?=
+ =?iso-8859-1?Q?PmYydFfgTlU2Qhk7zH589VREZIZLDyn10JglhGioqhr0orWJmwbtBxJC7Z?=
+ =?iso-8859-1?Q?1g402BdVxljGxedEiwUB8vfHI/h79ltdGeYDE5oJVFc6GepL9HNpIcZZvN?=
+ =?iso-8859-1?Q?MafSZ3rOmyD8y5rJAKnC40vrVidvEmh/UMnM9YgqZOgZ21QZf3WEMaFrJT?=
+ =?iso-8859-1?Q?O6z7KO28ylHwmbET3bjoVkky3WX6OUXx/hA+r5NJywyXW9qGWLFcRLhnmC?=
+ =?iso-8859-1?Q?S2?=
+x-ms-exchange-antispam-messagedata-1: Ui6DZu55vr5cBBjuOlDFO0a9vSEF9ocyqoE=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,254 +147,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: atlr-engineering.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: VE1PR06MB7086.eurprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 67fadfd3-72fa-4f7e-62cf-08df64f31035
+X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 14:58:42.1266
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: ba695f87-644d-4185-a9a0-94d2dfd2f6c9
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Uj2yKHrIEGt+wYf31IdUeAxm9BGlPh7lhx1nYzBwMyYDmJSCEWWT8uXzV80dGCVyaURpIvZzL74ExZOopiepl5sA73HS6mEhZjalX4yvsGs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI6PPF1FAC3F7B7
 
-When ESP encryption completes asynchronously, esp_output_done()
-calls xfrm_dev_resume() which uses skb->dev to pick a TX queue and
-transmit.  No reference is held on the device while the packet waits
-in the crypto layer, so if the device is unregistered and freed
-before the crypto completion fires, xfrm_dev_resume() uses a freed
-net_device.
-
-This is reachable from an unprivileged user+net namespace using
-software ESP states with asynchronous crypto (cryptd).  No offload
-hardware is involved.
-
-Fix this in three parts.
-
-Take a device reference in esp_output_tail() / esp6_output_tail()
-right before the AEAD request is submitted for skbs marked
-XFRM_DEV_RESUME, and drop it again if crypto_aead_encrypt() returns
-anything other than -EINPROGRESS.  The reference is therefore held
-exactly when a completion callback is going to run.  It is released
-by xfrm_dev_resume() once the skb has been handed to the driver or
-dropped, or by the error path of esp_output_done() which frees the
-skb without calling xfrm_dev_resume().  Taking the reference here
-rather than in validate_xmit_xfrm() matters because ->xmit() also
-returns -EINPROGRESS when an espintcp skb was consumed synchronously
-by esp_output_tail_tcp(); no completion runs in that case.
-
-The reference only keeps the net_device allocated.  It does not stop
-the device from being closed and torn down while the request is in
-flight, and xfrm_dev_resume() would still call ndo_select_queue() and
-ndo_start_xmit() after ndo_stop() and ndo_uninit().  So check
-netif_running() and IFF_UP under rcu_read_lock() in xfrm_dev_resume()
-and drop the skb if the device is down, like the lockless path of
-__dev_queue_xmit() does with IFF_UP.  unregister_netdevice_many_notify()
-closes the device and calls synchronize_net() before dev_shutdown()
-and ndo_uninit(), so a resume that saw the device running has left
-the driver before it is torn down.  IFF_UP is tested as well because
-__LINK_STATE_START is already set while ndo_open() is still running;
-IFF_UP is only set once ndo_open() has succeeded.
-
-Skbs parked on the per-CPU xfrm_backlog each hold such a reference.
-A packet resumed against a stopped TX queue is re-queued there by
-xfrm_dev_resume() and retried from xfrm_dev_backlog().  If its device
-goes down the retry now drops it (and its reference) via the check
-above, but that only happens the next time the NET_TX softirq runs.
-To make unregistration deterministic rather than relying on a retry,
-flush_backlog() now also drops xfrm_backlog skbs whose device is
-NETREG_UNREGISTERING and releases their reference, and flush_required()
-reports a CPU as needing a flush when its xfrm_backlog is non-empty.
-flush_all_backlogs() already runs after the devices have been closed
-and before synchronize_net() in unregister_netdevice_many_notify(), so
-no reference survives into netdev_wait_allrefs_any().
-
-The receive side already pins the device: xfrm_input() takes
-dev_hold() before the async decrypt call.
-
-Fixes: f53c723902d1 ("net: Add asynchronous callbacks for xfrm on layer 2.")
-Fixes: 95bff4b580e7 ("xfrm: Allow to use the layer2 IPsec GSO codepath for software crypto.")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20261210081220.971668-1-atharva.a.vartak@gmail.com/ # v1
-Signed-off-by: Atharva Vartak <atharva.a.vartak@gmail.com>
----
-Changes in v2 (addresses the three issues raised on v1):
-- Take the device reference in esp_output_tail() / esp6_output_tail()
-  around crypto_aead_encrypt() instead of in validate_xmit_xfrm(), and
-  drop it unless -EINPROGRESS is returned.  v1 leaked a reference when
-  ->xmit() returned -EINPROGRESS for an espintcp skb consumed
-  synchronously by esp_output_tail_tcp().
-- Check netif_running() and IFF_UP in xfrm_dev_resume() and drop the skb
-  if the device is down, so the driver is not entered after ndo_stop()
-  and ndo_uninit().
-- Drop parked xfrm_backlog skbs for an unregistering device in
-  flush_backlog() (releasing their device reference) and report such a
-  CPU from flush_required(), so a held reference cannot stall
-  netdev_wait_allrefs_any() at unregister time.
-- New patch 2/2 migrates xfrm_backlog when a CPU goes offline.
-
- net/core/dev.c         | 23 +++++++++++++++++++++++
- net/ipv4/esp4.c        | 16 ++++++++++++++++
- net/ipv6/esp6.c        | 16 ++++++++++++++++
- net/xfrm/xfrm_device.c | 21 +++++++++++++++++++++
- 4 files changed, 76 insertions(+)
-
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 3c58db732761..d11296224dce 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -6764,6 +6764,26 @@ static void flush_backlog(struct work_struct *work)
- 		}
- 	}
- 	local_unlock_nested_bh(&softnet_data.process_queue_bh_lock);
-+
-+#ifdef CONFIG_XFRM_OFFLOAD
-+	/* xfrm_dev_resume() parks skbs on xfrm_backlog with a reference on
-+	 * skb->dev.  Drop the ones whose device is going away, together with
-+	 * that reference, so it does not block unregistration.
-+	 */
-+	{
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&sd->xfrm_backlog.lock, flags);
-+		skb_queue_walk_safe(&sd->xfrm_backlog, skb, tmp) {
-+			if (READ_ONCE(skb->dev->reg_state) == NETREG_UNREGISTERING) {
-+				__skb_unlink(skb, &sd->xfrm_backlog);
-+				dev_put(skb->dev);
-+				__skb_queue_tail(&list, skb);
-+			}
-+		}
-+		spin_unlock_irqrestore(&sd->xfrm_backlog.lock, flags);
-+	}
-+#endif
- 	local_bh_enable();
- 
- 	__skb_queue_purge_reason(&list, SKB_DROP_REASON_DEV_READY);
-@@ -6782,6 +6802,9 @@ static bool flush_required(int cpu)
- 	 */
- 	do_flush = !skb_queue_empty(&sd->input_pkt_queue) ||
- 		   !skb_queue_empty_lockless(&sd->process_queue);
-+#ifdef CONFIG_XFRM_OFFLOAD
-+	do_flush = do_flush || !skb_queue_empty_lockless(&sd->xfrm_backlog);
-+#endif
- 	backlog_unlock_irq_enable(sd);
- 
- 	return do_flush;
-diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
-index ae701561d9f1..0c4fde9fb08f 100644
---- a/net/ipv4/esp4.c
-+++ b/net/ipv4/esp4.c
-@@ -229,6 +229,7 @@ static void esp_output_done(void *data, int err)
- 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
- 		if (err) {
- 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
-+			dev_put(skb->dev);
- 			kfree_skb(skb);
- 			return;
- 		}
-@@ -515,6 +516,9 @@ int esp_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *
- 	struct aead_request *req;
- 	struct scatterlist *sg, *dsg;
- 	struct esp_output_extra *extra;
-+	struct xfrm_offload *xo = xfrm_offload(skb);
-+	bool resume = xo && (xo->flags & XFRM_DEV_RESUME);
-+	struct net_device *dev = skb->dev;
- 	int err = -ENOMEM;
- 
- 	assoclen = sizeof(struct ip_esp_hdr);
-@@ -597,7 +601,19 @@ int esp_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *
- 	       min(ivlen, 8));
- 
- 	ESP_SKB_CB(skb)->tmp = tmp;
-+
-+	/* xfrm_dev_resume() uses skb->dev from the async completion, which
-+	 * may run after the device has been unregistered.  Pin the device
-+	 * before the request is submitted, as the completion can run before
-+	 * crypto_aead_encrypt() returns.  The reference is dropped here if
-+	 * no completion is coming, otherwise by esp_output_done() or
-+	 * xfrm_dev_resume().
-+	 */
-+	if (resume)
-+		dev_hold(dev);
- 	err = crypto_aead_encrypt(req);
-+	if (resume && err != -EINPROGRESS)
-+		dev_put(dev);
- 
- 	switch (err) {
- 	case -EINPROGRESS:
-diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
-index d654f0f44238..af1531ca1b0a 100644
---- a/net/ipv6/esp6.c
-+++ b/net/ipv6/esp6.c
-@@ -266,6 +266,7 @@ static void esp_output_done(void *data, int err)
- 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
- 		if (err) {
- 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
-+			dev_put(skb->dev);
- 			kfree_skb(skb);
- 			return;
- 		}
-@@ -547,6 +548,9 @@ int esp6_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info
- 	struct crypto_aead *aead;
- 	struct scatterlist *sg, *dsg;
- 	struct esp_output_extra *extra;
-+	struct xfrm_offload *xo = xfrm_offload(skb);
-+	bool resume = xo && (xo->flags & XFRM_DEV_RESUME);
-+	struct net_device *dev = skb->dev;
- 	int err = -ENOMEM;
- 
- 	assoclen = sizeof(struct ip_esp_hdr);
-@@ -629,7 +633,19 @@ int esp6_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info
- 	       min(ivlen, 8));
- 
- 	ESP_SKB_CB(skb)->tmp = tmp;
-+
-+	/* xfrm_dev_resume() uses skb->dev from the async completion, which
-+	 * may run after the device has been unregistered.  Pin the device
-+	 * before the request is submitted, as the completion can run before
-+	 * crypto_aead_encrypt() returns.  The reference is dropped here if
-+	 * no completion is coming, otherwise by esp_output_done() or
-+	 * xfrm_dev_resume().
-+	 */
-+	if (resume)
-+		dev_hold(dev);
- 	err = crypto_aead_encrypt(req);
-+	if (resume && err != -EINPROGRESS)
-+		dev_put(dev);
- 
- 	switch (err) {
- 	case -EINPROGRESS:
-diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
-index f153bf695b9d..3821ae9e752a 100644
---- a/net/xfrm/xfrm_device.c
-+++ b/net/xfrm/xfrm_device.c
-@@ -482,6 +482,24 @@ void xfrm_dev_resume(struct sk_buff *skb)
- 	unsigned long flags;
- 
- 	rcu_read_lock();
-+
-+	/* The caller holds a reference on dev, taken before the async crypto
-+	 * request was submitted.  That keeps the net_device allocated, but
-+	 * the device may have been closed or unregistered in the meantime.
-+	 * Like the lockless path of __dev_queue_xmit(), only call into the
-+	 * driver while the device is up: unregistration clears
-+	 * __LINK_STATE_START and waits for RCU readers before dev_shutdown()
-+	 * and ndo_uninit().  __LINK_STATE_START is set before ndo_open() is
-+	 * called, so also require IFF_UP, which is only set once ndo_open()
-+	 * has succeeded.
-+	 */
-+	if (unlikely(!netif_running(dev) || !(dev->flags & IFF_UP))) {
-+		dev_core_stats_tx_dropped_inc(dev);
-+		kfree_skb(skb);
-+		dev_put(dev);
-+		goto out;
-+	}
-+
- 	txq = netdev_core_pick_tx(dev, skb, NULL);
- 
- 	HARD_TX_LOCK(dev, txq, smp_processor_id());
-@@ -495,7 +513,10 @@ void xfrm_dev_resume(struct sk_buff *skb)
- 		skb_queue_tail(&sd->xfrm_backlog, skb);
- 		raise_softirq_irqoff(NET_TX_SOFTIRQ);
- 		local_irq_restore(flags);
-+	} else {
-+		dev_put(dev);
- 	}
-+out:
- 	rcu_read_unlock();
- }
- EXPORT_SYMBOL_GPL(xfrm_dev_resume);
--- 
-2.56.1
-
+> the audio and modem channels came up as before. I haven't captured a cras=
+h=0A=
+> or a KASAN report from the old code.=0A=
+=0A=
+I have one, from a Fairphone 2 (msm8974) on next-20261221 with SLUB=0A=
+debug. The modem sends QRTR messages of 2000 to 8000 bytes on IPCRTR,=0A=
+which also has an 8 KB fifo:=0A=
+=0A=
+  BUG kmalloc-4k (Tainted: G    B   W           ): Object corrupt=0A=
+  [kmalloc Redzone overwritten] 0xc7379000-0xc7379fff @offset=3D4096. First=
+ byte 0x1 instead of 0xcc=0A=
+=0A=
+With your patch the same test runs three times without a report, and all=0A=
+messages arrive intact.=0A=
+=0A=
+Tested-by: Alexandre Rapaille <arapaille@atlr-engineering.com> # Fairphone =
+2=0A=
