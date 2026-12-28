@@ -1,53 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798465028;
-	b=GHQt92GAXpkU6fK8OnrD9jkA1iam5zpDP5MN6LDS1/0Ng3gKM87Uw7CDkEH276qUtQGc
-	 GxTPuTYqv+W+WNy229RDKcNXpLuh7nLwPyThUUAWgejSK8pOZWcGCql61AmJFprZZYBg6
-	 j0tI4xar5X49yVN6uQa8b4Imp/YL9ZFgD5QISIJ9XDXP+01yLdUIIxD226x6e0IGwB9ue
-	 4qPh8a5jOhTqkPJXYnscfsrLxI/x+GVh+6+pEA8n2HOeJxfuS5rSxA0pMGthomvVO6m8C
-	 M6lvGVBTp4Pmy4tdnCceGd8weJeisLPLcpj0c3GC5hSdeycmr+YOVckwYpRkHeKNyrA==
+	t=1798465197;
+	b=T9ys/n+CQqs4MHgDsQLzrdusatjohYuXc8A3XDa0HRlfvWKyesV8ouUMTs+8/lh+V3QQ
+	 uHtR1K+YtGI7AaaxZClzBSjBH8LeCXvA0UYgZENdBcj/rR6CQ6GfPqEHW8X1kxNvCPoho
+	 UOaGX51+RmM01BctWcotyNcAvsnnjiMiwxmLQq/wDVeeNiM/CWuYzOtba34WU9dTvYwDA
+	 q9575Qbq8wniMEQAxH9YEabifPdixfkJ9khleaxmCs49tL2Vwx0jG9WOTlroeQaXikUch
+	 eYqaxFZjCJBG7UMQWHNcM54SQeBPU9HQanB1+HKTPTdnarRMokBTNdaCWF22j2W8yIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798465028;
-	h=DMARC-Filter:DKIM-Signature:Cc:Date:Message-Id:Mime-Version:X-Mailer:
-	 Content-Type:To:From:X-Original-From:X-Lms-Return-Path:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798465197;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gXzVMU1fVROhVjqtpDSai+sMZhPCvdVH4NbG0MOPvE4=;
-	b=2cpee0IxPaqFDS553W7Em8uQHLf4PfGlmX8MF1LJdyblNqEQrPHD19j9SShBuFmagpP2
-	 1hgVS3j1775IX4ZSLdBM0sXHrBhn8Wj2NNHsLm4SdSY9/v3durxem5A1hCi70zf4mLuUP
-	 lb1FSqutD8AcWNBCih+D5tBF2IWVXEpVPNHK7M9j+7K55TsGbgdlAA/VSZOZCdK8kqe0l
-	 9jdeDlQGf86v/DSXX4x+vxwh32Zra0N0hpCdRf6ln1yRaxsX3J+uQJcKwT/2+PtsqqmSQ
-	 Pb/4dDKLqGFPqT1O4ka2sxU5tFJxgW9DPRxJGS9LKGOc+EVcSu6v1fVlqALkfhj6C6g==
+	bh=rpSUwQM/P6K+V90oGWZKu9soZH1m+33C/8Sl0F8Hx0U=;
+	b=UwSggny0lmEtr/4gcgXeNcDVs6VUHvefQX1XKkTUIj1K9IHYjObb81CKcrigUieWZmp4
+	 yEpS0E3VvkWcslTv3wmbDkyOADuo7wRjfSByttWlwviQIcs4cdSIIhPhVDHZwdsko60IB
+	 OgRzuGX05iz0UEjafezSyv/Se12S/fe1+adsfvQL4xvH0p4w0hCBYvgt08goHWvDF6Q4p
+	 MC6Rdw4qqNHRJXXYpcg+soCa4Z8lKixvA2BZx6FYxSzvbEIWdK+WiqesMfsAA6SSeWPU/
+	 UEteVj+ds+4AfwUG8Ut/i7TUP1J7PbZpn7g5ySmqyHRgzMZqFDkS4gVOZ0CqOgy3FeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FLa2Zn95;
-	arc=none smtp.remote-ip=209.127.230.113
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=xK5TMwwX;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3963606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:37:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3963606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046AA606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:39:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 046AA606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=FLa2Zn95
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1798465023; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=gXzVMU1fVROhVjqtpDSai+sMZhPCvdVH4NbG0MOPvE4=;
- b=FLa2Zn95YgtTQ7WeZ99u94Adt/bZEYB5lwfy13ZSWjeboyzq8jpwZynE8zQJUKvxkFvi0M
- bwLg46HKDX6ytoy/EOrtgj0RssaUBIDPkeIQ5ln4ctmupkrHHj03HQ6VXk+tVlJLkRW7Pa
- NQPTYwmx8Vq+R+ObtCjkw9GBI822FLnDbA1Vd1kkG9LlEa+eRNHP/BwYqLAhlUd0FnWqEI
- qFifxIB7hb7C7S4riPpiBdDDIMvBs+qP52n09QPHSPO9Tzg3XGgm6UwCQkPNQ7P/tafR/u
- u4oWi8GAtQI9iBHFEwbn9Z3zORBWd83kQgvXY8qNYIxHil8WwLrBrI5bbaZdxA==
-Cc: "Laurence Oberman" <loberman@redhat.com>, 
-	<MPT-FusionLinux.pdl@broadcom.com>, <linux-scsi@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, "Jia Zhu" <zhujia.zj@bytedance.com>
-Date: Mon, 28 Dec 2026 21:36:58 +0800
-Message-Id: <20261228133658.33904-1-zhujia.zj@bytedance.com>
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=xK5TMwwX
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6de3e5774a8so521767a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:39:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1798465195; x=1799069995; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rpSUwQM/P6K+V90oGWZKu9soZH1m+33C/8Sl0F8Hx0U=;
+        b=xK5TMwwXdJh8G8JIO1hUW08Q6lTaB8SwBMVh/5CqeWXP/zJglQeYC4ebhBezyfUNSS
+         3yRM53QM/ocEYeKHnbXytrEbTkaDlJV+9s7LTkDSeXHVmjxx+88hqEqlFA0wzh3wNqdG
+         xALM5b/yXlgfmAdNZrouhyAuRk3LzCPgEeNcMLGJvUx2FTlgv1ygR34Dnnvxv7m+Z8vo
+         pKxXu80gCViuTerwZ27hk3x1Efq1UoDMQZREJqor8ms43J3OikjY3PPUPRzwx/bFlegz
+         1Lauogo1QJc4L/36JtXhnSjO4qy2+MzrLCIOgV+VDBOqXNBgW0GpxOlL8vEWlMoZaHDH
+         Hh0A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798465195; x=1799069995;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rpSUwQM/P6K+V90oGWZKu9soZH1m+33C/8Sl0F8Hx0U=;
+        b=gt6wHtIFpGlX+E3ag1OQasT1k/eDy5Kku6OwEPYnNOwRzFcvpxfyFHvUFvzyfH5oSr
+         eKzYBAF1uwz57Fwn4MGydA0GQ9z753i2SLUy0c9PglIkjKlNugvpVemlmE4VviSiyT0X
+         0fRC+IsUSULvQYwSBZpcrf23qsskISeQvFDe4KGsTH2BBVuNUhXGndtEvCLJtQanW9up
+         lf1k2kX2wwhkvXIuFrMAxxmRT7OqJs5HOD8wNLSXaQ+XokoJECJMWMQ09m1685q2dhLB
+         xWKyYePZxhJF4PCruxtCvxy9t9ZlR4UJ9Cn9TRTQxcFRak+/Iep09jIAwC96fd/R70ns
+         n+Sg==
+X-Forwarded-Encrypted: i=1; AL+hErHE6C2kVwZm8ZKn13F8+/cTL/HRafKEDh8oA2szeALvykNtukkdLj7qk25S33avUrECgUfHnhohMv4Jm1U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRNkcKyp2MCK7bbPpd4uCUFFqZD5arBdgAkcyJ6yyEf8KBqtqK
+	RK232qR18lsbsZ+djvwuAB/7o7ABP1skMJSOEozsmgNUy0WGfvHvSnppOP7gV+q1OQ==
+X-Gm-Gg: AZFdTZenQ8awByZyHv+oxjFZre3ZPfkrCrx7H3I1nCJcy/2H0BI3CZGD4iuIu8v0YpG
+	BmdfgBDeg5/jEc/cxRwsnKDZ12mNzgvVSEK74/LBdjd5gPe5J61gNFiWvKP1rxjVsO1sm5aB605
+	ZwY1ywk2lHEvwFfSKQZAh5yiq48zL52GvDVbkb9EwqqfaX++NKWPmPwnlhEHmGdNpD5p5eRRef/
+	MjBtTGhg8o5Awf4h00trYjqPSWg9SI1ogmFBogmrlNr+/GoN8+kBEbzMlUuLnd8r6DaLbpLK5zD
+	kbRJv3OgniZPFbJqjfzLrT4j6qNNhpyPA8/K2WrbxUHcsOsA0GB7iYqoR9VIsHVV+cq7n687RWd
+	7xD9iviTn9xZLIHo5ReXYjJdqo0b1/ZzChfGRnxwUwoBx8TPNa0BdfA4bNuX98KWKS60alno/wT
+	SEj/FK3yF2yl1GXN1kmMuuxPmBL0OMo1Kk99IxuokeUA6C8++Z7Jo/QNWnTHZshwwP6urdOJKDa
+	WKt2ILahGnwiFdP7cydrjhX4mJqC99D8Pv0SPEFiJyoi4KhVvHgRQJM3D+S6EW3EkfAS/TxyZk2
+	k0GBZoMhEqhn9b/RqMuE5INuTx4a4h5vY7cs+qU/jkAuDxe3FZGttxRtLFOfdKABmsAgh2nbnR4
+	eyh5cZ78NzaPWjALEs7/QZQt9UTAYH4FPyPk/9fZ//TERlNRSuTyJvnETCNOLLAMBDajkPkYAm2
+	oFJh1egcpgOorND0187Ce+u0BF2lDyktTG06G9GmbGa0GGqbrBSLHZAFe+aVBN4gcpZIkwv7yAF
+	nyyDOQZ4gnkXKdu/hGDHi7VC1KDu99AyYx8oDXFwle7mej7O+9bIx1sPJ2fNvRRLmQRKRCpMmbm
+	YzaL5FywUC0zRXCZbYqiV5sYX5oqfiD0xhJaSaFNl6a3uaTVOFln34jb95li2RZ/cmxcFv9TRfX
+	Dx3F+4un/
+X-Received: by 2002:a05:6402:916:b0:6d2:398c:34e7 with SMTP id 4fb4d7f45d1cf-6d2fef25edfmr10762872a12.15.1798465195360;
+        Mon, 28 Dec 2026 05:39:55 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd9513ab7.dip0.t-ipconnect.de. [217.81.58.183])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2bf3afd00sm6115023a12.4.2026.12.28.05.39.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 05:39:53 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: Benjamin Berg <benjamin.berg@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Ben Greear <greearb@candelatech.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH wireless-next v2 0/2] wifi: mac80211: debugfs fixes
+Date: Mon, 28 Dec 2026 14:39:49 +0100
+Message-ID: <cover.1798465182.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,174 +101,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Type: text/plain; charset=UTF-8
-To: "Sathya Prakash" <sathya.prakash@broadcom.com>, 
-	"Sreekanth Reddy" <sreekanth.reddy@broadcom.com>, 
-	"Suganath Prabu Subramani" <suganath-prabu.subramani@broadcom.com>, 
-	"Ranjan Kumar" <ranjan.kumar@broadcom.com>, 
-	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K . Petersen" <mkp@kernel.org>
-From: "Jia Zhu" <zhujia.zj@bytedance.com>
-X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
-X-Lms-Return-Path: <lba+26b3265fd+4d2a40+vger.kernel.org+zhujia.zj@bytedance.com>
-Subject: [PATCH] scsi: mpt3sas: Skip commands and resets on absent HBA teardown
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-When an HBA is hot-unplugged or its PCIe link goes down, scsih_remove()
-detects !pci_device_is_present(pdev) and flushes running I/O, but keeps
-issuing commands and resets to the dead card under pci_rescan_remove_lock:
+Two fixes for when the debugfs directory of an interface is recreated.
 
-  pci_stop_and_remove_bus_device()   /* holds pci_rescan_remove_lock */
-    scsih_remove()
-      !pci_device_is_present(pdev)   /* flushes running I/O */
-      mpt3sas_config_set_ioc_pg1()   /* 15s in mpt3sas_wait_for_ioc() */
-      _scsih_ir_shutdown()
-      sas_remove_host()
-        sd_shutdown()                /* 4 x 60s SYNCHRONIZE_CACHE */
-      mpt3sas_base_detach()
-        mpt3sas_base_make_ioc_ready()
-          _base_diag_reset()         /* 0xffffffff & MPI2_DOORBELL_USED */
+Patch 1 is new. The review of v1 by Sashiko pointed at the error path.
+With an hwsim changed to reject the first link of an AP, txpower,
+user_power_level, ap_power_level and the driver's skip_beacons were gone
+afterwards. With the patch they are still there.
 
-Because _scsih_allow_scmd_to_device() still permits SYNCHRONIZE_CACHE
-and START_STOP when remove_host is set, each write-cached disk stalls
-sd_shutdown() for ~4 minutes, blocking PCIe hotplug and sysfs rescan or
-remove across the system. scsih_shutdown() hits the same firmware waits
-and reset path when the device is already gone.
+I found the use-after-free in patch 2 while testing hardware restarts
+with mac80211_hwsim and KASAN. These crash without the patch and are fine
+with it: suspend with an AP MLD and then remove a link; a restart that
+fails (I made hwsim do that) with a station connected; and the debugfs
+"reset" file with a WPA2 AP, for the group key.
 
-Record pci_device_absent when !pci_device_is_present(pdev) on remove or
-shutdown to reject teardown SCSI commands and skip firmware requests,
-IOC waits, and (while Doorbell still reads MPI2_IOC_STATE_MASK)
-controller reset.
+Ben Greear posted patches that clear the link and station pointers [1],
+[2]. Patch 2 also covers the keys and stations that moved to a VLAN, and
+the link directories and default key symlinks are still there after
+resume.
 
-Fixes: 9029a72500b9 ("scsi: mpt3sas: Fix Sync cache command failure during driver unload")
-Fixes: cc41f11a21a5 ("scsi: mpt3sas: Fix kernel panic observed on soft HBA unplug")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
----
-Tested in QEMU with a virtual SAS3916 (Aero) and a write-cached SCSI
-disk, returning 0xffffffff from config space and MMIO on unplug:
-scsih_remove() drops from 260s (15s IOC wait + 4 x 60s SYNCHRONIZE_CACHE
-timeouts + diag reset) to 70ms, while normal removal still flushes the
-cache and resets the IOC.
+I used Claude (Anthropic) to help write these patches.
 
- drivers/scsi/mpt3sas/mpt3sas_base.c  |  6 ++++++
- drivers/scsi/mpt3sas/mpt3sas_base.h  |  2 ++
- drivers/scsi/mpt3sas/mpt3sas_scsih.c | 28 ++++++++++++++++++----------
- 3 files changed, 26 insertions(+), 10 deletions(-)
+v2:
+ - patch 1: new
+ - patch 2: add the default key symlinks again (Johannes)
 
-diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.c b/drivers/scsi/mpt3sas/mpt3sas_base.c
-index 7d63511450b46..eab5cb4c83779 100644
---- a/drivers/scsi/mpt3sas/mpt3sas_base.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_base.c
-@@ -7018,6 +7018,9 @@ mpt3sas_wait_for_ioc(struct MPT3SAS_ADAPTER *ioc, int timeout)
- 	u32 ioc_state;
- 
- 	do {
-+		if (ioc->pci_device_absent)
-+			return -EFAULT;
-+
- 		ioc_state = mpt3sas_base_get_iocstate(ioc, 1);
- 		if (ioc_state == MPI2_IOC_STATE_OPERATIONAL)
- 			break;
-@@ -8134,6 +8137,9 @@ mpt3sas_base_make_ioc_ready(struct MPT3SAS_ADAPTER *ioc, enum reset_type type)
- 		return 0;
- 
- 	ioc_state = mpt3sas_base_get_iocstate(ioc, 0);
-+	if (ioc->pci_device_absent &&
-+	    (ioc_state & MPI2_IOC_STATE_MASK) == MPI2_IOC_STATE_MASK)
-+		return -EFAULT;
- 	dhsprintk(ioc,
- 		  ioc_info(ioc, "%s: ioc_state(0x%08x)\n",
- 			   __func__, ioc_state));
-diff --git a/drivers/scsi/mpt3sas/mpt3sas_base.h b/drivers/scsi/mpt3sas/mpt3sas_base.h
-index 47255bf9cdda1..79a6035522245 100644
---- a/drivers/scsi/mpt3sas/mpt3sas_base.h
-+++ b/drivers/scsi/mpt3sas/mpt3sas_base.h
-@@ -1178,6 +1178,7 @@ typedef void (*MPT3SAS_FLUSH_RUNNING_CMDS)(struct MPT3SAS_ADAPTER *ioc);
-  * @ignore_loginfos: ignore loginfos during task management
-  * @remove_host: flag for when driver unloads, to avoid sending dev resets
-  * @pci_error_recovery: flag to prevent ioc access until slot reset completes
-+ * @pci_device_absent: flag set when PCI device is absent during remove/shutdown
-  * @wait_for_discovery_to_complete: flag set at driver load time when
-  *                                               waiting on reporting devices
-  * @is_driver_loading: flag set at driver load time
-@@ -1373,6 +1374,7 @@ struct MPT3SAS_ADAPTER {
- 	u8		ignore_loginfos;
- 	u8		remove_host;
- 	u8		pci_error_recovery;
-+	u8		pci_device_absent;
- 	u8		wait_for_discovery_to_complete;
- 	u8		is_driver_loading;
- 	u8		port_enable_failed;
-diff --git a/drivers/scsi/mpt3sas/mpt3sas_scsih.c b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-index 04255286a2a69..2e47f50c8dd88 100644
---- a/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_scsih.c
-@@ -4641,6 +4641,8 @@ inline bool _scsih_allow_scmd_to_device(struct MPT3SAS_ADAPTER *ioc,
- 	}
- 
- 	if (ioc->remove_host) {
-+		if (ioc->pci_device_absent)
-+			return false;
- 
- 		switch (scmd->cmnd[0]) {
- 		case SYNCHRONIZE_CACHE:
-@@ -12561,6 +12563,7 @@ static void scsih_remove(struct pci_dev *pdev)
- 	ioc->remove_host = 1;
- 
- 	if (!pci_device_is_present(pdev)) {
-+		ioc->pci_device_absent = 1;
- 		mpt3sas_base_pause_mq_polling(ioc);
- 		_scsih_flush_running_cmds(ioc);
- 	}
-@@ -12577,11 +12580,13 @@ static void scsih_remove(struct pci_dev *pdev)
- 	 * Copy back the unmodified ioc page1. so that on next driver load,
- 	 * current modified changes on ioc page1 won't take effect.
- 	 */
--	if (ioc->is_aero_ioc)
--		mpt3sas_config_set_ioc_pg1(ioc, &mpi_reply,
--				&ioc->ioc_pg1_copy);
--	/* release all the volumes */
--	_scsih_ir_shutdown(ioc);
-+	if (!ioc->pci_device_absent) {
-+		if (ioc->is_aero_ioc)
-+			mpt3sas_config_set_ioc_pg1(ioc, &mpi_reply,
-+						   &ioc->ioc_pg1_copy);
-+		/* release all the volumes */
-+		_scsih_ir_shutdown(ioc);
-+	}
- 	mpt3sas_destroy_debugfs(ioc);
- 	mpt3sas_hwmon_unregister(ioc);
- 	sas_remove_host(shost);
-@@ -12661,6 +12666,7 @@ scsih_shutdown(struct pci_dev *pdev)
- 	ioc->remove_host = 1;
- 
- 	if (!pci_device_is_present(pdev)) {
-+		ioc->pci_device_absent = 1;
- 		mpt3sas_base_pause_mq_polling(ioc);
- 		_scsih_flush_running_cmds(ioc);
- 	}
-@@ -12677,12 +12683,14 @@ scsih_shutdown(struct pci_dev *pdev)
- 	 * Copy back the unmodified ioc page1 so that on next driver load,
- 	 * current modified changes on ioc page1 won't take effect.
- 	 */
--	if (ioc->is_aero_ioc)
--		mpt3sas_config_set_ioc_pg1(ioc, &mpi_reply,
--				&ioc->ioc_pg1_copy);
-+	if (!ioc->pci_device_absent) {
-+		if (ioc->is_aero_ioc)
-+			mpt3sas_config_set_ioc_pg1(ioc, &mpi_reply,
-+						   &ioc->ioc_pg1_copy);
- 
--	_scsih_ir_shutdown(ioc);
--	_scsih_nvme_shutdown(ioc);
-+		_scsih_ir_shutdown(ioc);
-+		_scsih_nvme_shutdown(ioc);
-+	}
- 	mpt3sas_base_mask_interrupts(ioc);
- 	mpt3sas_base_stop_watchdog(ioc);
- 	ioc->shost_recovery = 1;
+v1: https://lore.kernel.org/r/20261222225302.1830374-1-julius@bairaktaris.de
+
+[1] https://lore.kernel.org/r/20260312170026.285494-8-greearb@candelatech.com
+[2] https://lore.kernel.org/r/20260312170026.285494-11-greearb@candelatech.com
+
+Julius Bairaktaris (2):
+  wifi: mac80211: restore debugfs files when adding links fails
+  wifi: mac80211: fix debugfs use-after-free after interface removal
+
+ net/mac80211/debugfs_netdev.c | 41 +++++++++++++++++++++++++++++++----
+ net/mac80211/debugfs_sta.c    |  4 ++--
+ net/mac80211/driver-ops.c     |  5 +++--
+ net/mac80211/link.c           |  2 ++
+ 4 files changed, 44 insertions(+), 8 deletions(-)
+
+
+base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
 -- 
-2.39.5 (Apple Git-154)
+2.53.0
+
