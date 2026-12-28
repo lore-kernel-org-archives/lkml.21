@@ -1,114 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492685;
-	b=K5AyYJ0du/03wjH76aMxcy6Aa5bt6v0PyhYghdyzAZmhziVsq7IlJcLYf9HXgrA++giQ
-	 htLHYXE/vcIRV/MIryTIw7YVP9w9u5mmx2FvgHM5ZoGO9qcgnoDY/rEMGPz9Yyao9vaCZ
-	 nPvZxq4OQ7SsVvvvsKoGNsi4I9R8BbxmAdIqsaXtazODirQl4+Sx3RWfvRPHHpD4f96yy
-	 bLABtU7NiiO07NQ0tNTGNxzJd4g2g3r0iDVQQMR/rLOKKmVj6z/NcFbVhqvcIf9JBG8wo
-	 hm+I31W/wB+nShip6SnlJ7CidMp7oSesrs6V15Yqj9WZroE7hQhEWUd+tjPEvGXcnqg==
+	t=1798492688;
+	b=OKqN4eAkhp8XVBU9U2cjO1j3V/SzGFiDxrAeWcn1bR2/UkbV93aoiKdkBmqZ0ml92Ygu
+	 jDnWU2Pfq51KhUkq6zsDcTqJIwEUJfv8ZmbAh9/81M8FttM03RkurotMDX7/LLpun0iTr
+	 4n8d2+2JvaaTCc3eRhQ3n/3Zz2G6hIv3Udj1Ax9aDOdqzOxYc/HE5DGo0aM28WKIRto+S
+	 zvL58CB0CkkZWTtyBKUL+QWgRDtKA3Oso78rsa5ksv3Uw9PWM3SLIL7ifEBbUXVSj+VKG
+	 YWh8eG7xXfQkI9lcLvgBBXoFESml6D9X7Rd7yg/OmLxQwjAzvH5Muv68eke3JF7ah3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492685;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492688;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VRMrkDAp+z4/R81cFHQJ3IXlltfQLlgvlnokBGsHQJM=;
-	b=cacn3eRsb+DfcjSJozaUdOUlUDpe1RMoi9l7nLZgh8H4eMnlGJ1jojeIELt6Gy5N8yqS
-	 ESZQpdhjKfnXyCIl5FeVapyw97yEkEMy8CoXkAyMEbpX0lmt2sZwdHhBe+FoQzNocXTAc
-	 i+ujk7uXsV42MaB049aCYDfsFKgjDn2LaIfZx4SWzLmaznhmGbEcwUwFHNYOCUFnUCkgv
-	 6lImL+WdpATpxlWHt2SLc7Fzez9V+mPBQABQTYF9NakGudTg7vWP/EpcLRCgFiR2P/LwS
-	 s4zIC/79B47WvYYw+jpZ+zRhgXY0Ks3zWjp4k5mp87Itqm7zxQ8JLvytTOc+bI7B13g==
+	bh=qhSD14/DGmxiZq9MjO42PUBA+TZD3RBMBP+9C30oKoM=;
+	b=LuRDqzqZahH6vJsK31650BskI4jTlyfD1fbj/onk1pmoxX4uFfFpoBlC2BUEajKAgGAs
+	 kl4GAXltgbBvfH+q7YIZ1AHIBtDvJ4u7EIHUqTKhonUs83xFtFovrFtz4TEozJup8G0u5
+	 k4LipxyQGb7IgQkxA5Y7RlJCeXy/Yzc+I4xxAQldX5pH9bgARpERTc8WRyz+/Y8V4Ocj6
+	 N+banbKq8VacLpPTlBLor9seXiDkaemLZ/8eUQjZlh6Z1tX7znDpSzPQHxNPsxmJT097k
+	 FL+173GQoNa+3IY+qFv6sC2+R2Awa2mS5fSgrdt4tC0SPh1CWcB/EhHDjBLLJ6nBVEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hWHE+4gA;
-	arc=none smtp.remote-ip=74.125.225.137
-Received: from mail-wm2-f9.google.com (mail-wm2-f9.google.com [74.125.225.137])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zWIfEIY2;
+	arc=none smtp.remote-ip=74.125.225.138
+Received: from mail-wm2-f10.google.com (mail-wm2-f10.google.com [74.125.225.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48D6606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C48D6606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97146606A698
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:18:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97146606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hWHE+4gA
-Received: by mail-wm2-f9.google.com with SMTP id 5b1f17b1804b1-4bdd39802fbso13472715e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:18:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zWIfEIY2
+Received: by mail-wm2-f10.google.com with SMTP id 5b1f17b1804b1-4bf3caf1d6bso766905e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:18:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492683; x=1799097483; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798492686; x=1799097486; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VRMrkDAp+z4/R81cFHQJ3IXlltfQLlgvlnokBGsHQJM=;
-        b=hWHE+4gAqfb43athrVRb/VKVKUrF/TEzBvO405fonau9dL2Mn2zEgeJulur8COE4/o
-         u+66i2k78c3Qrhehs2aHZvWW7z+LBxft9F41WuHMHULHgaVFcsogvhxYrXK0ZQyxRyUr
-         g65YKrVnAvq1Di55AdBc/rTUan7DV1wDCLd5bPaJ80JZM7foEJ/LFvVLRIcDrHqLb4QA
-         O3qFuo4oZ8YSdyUBeXyNHo5Kzj9DVeETqJhTIAZafvmezBxrvjDEZQg8Egb5oU9wHPVB
-         zUHLl74YRoARr+iWD28K4cCXRweD3DmAstoIb2ssW+B+tjrWIz3t1IA8H7tkqcoDoXM2
-         bvgg==
+        bh=qhSD14/DGmxiZq9MjO42PUBA+TZD3RBMBP+9C30oKoM=;
+        b=zWIfEIY2M1YWVXtU9KbcNgaK9sVIFvdzplNslv5NEykmUNHRKb3oU2yDkFzTar6BX+
+         DDADZiOtxkLDfORurHFsVNpXxsAA/a7sFue76F7ycbcrNcZPylLHwOx9wFt74KIdEXp6
+         ioOXFsEa9dMjei+b+3A/Gh4YbIjKBAKtRT0HMNNkl4GmxIykVNOfektgvlmAWKrhuhpQ
+         tBXSSdE9RFXyIiXme0IFkBtgGzSPL1Yfsfu2NykdLvlx9HEI7Dnmk9I6YnbZ7c6Gx6bQ
+         FSCt/SHXcSawrd5kJ23+K0KOxqyKD5uco3WM2WSVpWcSDr9ic+z92R/OQhgpgdSxNVVQ
+         DV1Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492683; x=1799097483;
+        d=1e100.net; s=20260707; t=1798492686; x=1799097486;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VRMrkDAp+z4/R81cFHQJ3IXlltfQLlgvlnokBGsHQJM=;
-        b=uyCQ7jB5n4UGO7rjx7SpG8ZKKelyJ3dN2TzwJTD6FUgKJX/gbh+9FOUOALIlbKlLYF
-         81iE5q7U0z//6sVD6g5OgixlmKeYPGg2h84iihSsKHO4yuxQKgOlTox3DffzIiEXhTgZ
-         I08L39hYegoV9NAonLrCmIRgAOsctIX077U384WprWSZdEnzd4rzlEvoJXtDOhgGA/gh
-         4thV5SfdeoiPJ7d+xwjQ3h+j9myz+NXuOBlillY5oNFa3yrHnjD5Xq93YbWKxanZMQyl
-         xWWjdavItgVBUkqH3j5Ob3G6q5CsOUXTwGDsWt4qHQAQDXhK0Pq3Nua+FpboVgMQPHc+
-         1uBQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCj1Is2fdvazj4XRtt6E8DwyB5snE6ezwEmgfoicg2lDnDM9VQkBTEYF98/Gj1dx+TJ+h8Rfbf3ubjUpQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFax0s/8P64HrzLZBtKhKJPC68WQ5ENk+KQa+MxCRojnSowUtH9
-	pFjTyJ6EJ8Jjqx+SHbUKLtM17w9iCERgD4f6w+J9OhEoU9ySvdxacYLH
-X-Gm-Gg: AZFdTZeJQJJazq1CYxN1Hz++PRyaEg26t8MD3dzVitUoe4R6zbVvphLjg2+r3gbfD8s
-	+KG5WhK/yCCN0uy4nQc21GHy4xLGXTaXu1iwKN3aX+mVccnmi3DDt2WibcTm2ZGKiSrJ1DTxyaC
-	wqQFjOMFTBBAg8ICrvsevUFPjxeeEEQfunXghQiZf89zDGpzrcQTxYiOC0C759kjgsq8R0/oF7R
-	csvHo2J95ofYpbhCZI37Bv7Z3gykGo+HCNo6zfRMrcj8/OPnXnGYv0Z0Rh7TczZNFgqN1i7aN3O
-	mYz4qn+MDKTrNwd17sSnZS3zQpNtsxwU/+6QNkfltluw8mS+03r/bRbdAgRU0+vgWlXpoGfIoG5
-	BGgDqc7sFd7G0zbfmo2+kIJpUySnTVGuvB8w0y//kQowriRDT43nt7dYSxcJrnTmjV9Jngv+nkF
-	eLoTAfVozS2gfr1g20K5VAr21kjQ0Cyjg/yflmk9OTyncXI3cJjTlFe4aeZAbjCoyANF76zaZR2
-	QtkfJ1MNeYpHgC8ZGwiqAofDxfSnfemqPms1XCR+lfhA8i1CxeKFssQSEuvvqmDluuxlxiHhSPO
-	4GYM2bkxHaFa6yOb0yUQUjdj1yaacsqeLdBDbvdJw3S1J2z0v1kG2STiZs2mV+fOZe13jYuvrPY
-	Nf+hmB4Kyjj2hxoEQ2kkv8GH4pNnGZABBm6aiX1OwRCsa12fSkpnt7w==
-X-Received: by 2002:a05:600c:6610:b0:4bd:c1d2:ef1c with SMTP id 5b1f17b1804b1-4bdcf8c0573mr310945735e9.32.1798492683080;
-        Mon, 28 Dec 2026 13:18:03 -0800 (PST)
+        bh=qhSD14/DGmxiZq9MjO42PUBA+TZD3RBMBP+9C30oKoM=;
+        b=ypu4WXSAl09IwOiij2kIVzmuPd0v/b3QPzHaSD5t/u66bYY2ShuhnqOJf8LQs1fJEu
+         PRgvNZe2MpV4k08XX9gzC6eaiu6gXoT4OS93/grOXLccbdw0CqteVxlDGrAQh8+cIe21
+         W+4GbsdCOrdbKdHgW8GOHy/TdyJv/rfvhQO7oMSXx6R6f6V0A7r0LvSogi4wFclEogvi
+         ddHbycYKcQUVUjkr77KapU7nYPLSQ5R23cPR4Fg8fMUgsfwAqJasd4XfxHBu9jvpgI1R
+         QV0Fpxc6uYRP8tfdlg5ArWeq6Ue7zEA9t8Qk5NeYPKyMaFeYjydprW6smFwtFoCliM4a
+         Psiw==
+X-Forwarded-Encrypted: i=1; AL+hErHCLMYDfvFzZdrvdIQzyPdw5tNxJCeRa3GY333zPq4eHVB5PDcF46wTXIeQCzG+sDUfN5RPDu2ydoYGdyo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMswD36/MIVyuQH/y9XmNhNEaP0L5hUj5lUirUkJVzNn7M/+q4
+	cqTYTnAxrNaOA6AaTYHj4zCaRIMFb8AqC6w8oCsHp+/1c3q9pNGhlkEy
+X-Gm-Gg: AZFdTZdN2/VYzjtsunc45M2s4L2WWR9QXOcUshpDOJkLZBYzcEV29EpCPMk6+UdXeyo
+	kPSqUmgsedaNg1mf5LcfZIDZbp1ZVbxlrviMyELFye4bs9UH9UtIN6pJeXkwH6Lpq+kPwQFMR+H
+	Wt8bVhiCl/ogYxs2FEdI6Cfb7SpThIL/p8En3FgPl47FOFrkDnk9urFO1G0r7WPFblZV1HrJT+o
+	tThKYtkQdyVBQuqC5pFpLezNvzRGHZk4+1v6q8W4dydqiSVs/qYSlXoBlXs5T6zg33uFYE8AX5K
+	+ae2sHmyEEmVeV7mmFB+QEsyFNTxE4rtb0lOOqXpYI9Qdxmx9DQyeEo/SytJsbBMXwjpdEmaNjC
+	3hTQQBn/OM0m6MzhCe0GmwFjJvqBIT8Bp/CTOebVCHa4Iku5HPy2gQKNUmsDHbu32Vju7F7p0qu
+	yIzVQqvlanJ4iETpb6JkC3bTommA1nyf/93umgHVQcjxkSEgNKyx9sOCxr3dMzks2OMj4GpV1E5
+	WZx5ZtAx1yUXYSdMpYrtEN+se69KTQfGp5IDDwyL1QvCkztrxTzpedzfG1HzFjfVOceqpCo0W4n
+	jxjMgE6HZbbvmo0l4F8SkEQkvPiGjfX8m3iUxFi34CAmCeEL65BUu/oAUiRpMzoRObAvma0D/wp
+	ul5IPmVWtjskyncSkC29kRQs0jCpBuJI74bJ+GbUt63KKFAPVIMNVIw==
+X-Received: by 2002:a05:600c:3e85:b0:4bd:86e1:712c with SMTP id 5b1f17b1804b1-4bdcf8dc30bmr336332745e9.27.1798492685986;
+        Mon, 28 Dec 2026 13:18:05 -0800 (PST)
 Received: from lenovo-5-pro ([188.25.171.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm394346515e9.4.2026.12.28.13.18.00
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm575783645e9.1.2026.12.28.13.18.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:18:02 -0800 (PST)
+        Mon, 28 Dec 2026 13:18:05 -0800 (PST)
 From: Alexander Grec <alex092lap@gmail.com>
-To: tien.nguyenminh@embeddedlinux.blog
-Cc: wilken.gottwalt@posteo.net,
-	andersson@kernel.org,
-	baolin.wang@linux.alibaba.com,
+To: alastair@d-silva.org
+Cc: wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	sboyd@kernel.org,
+	ulfh@kernel.org,
 	robh@kernel.org,
 	krzk+dt@kernel.org,
 	conor+dt@kernel.org,
-	wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	jbrunet@baylibre.com,
 	p.zabel@pengutronix.de,
+	junhui.liu@pigmoral.tech,
 	andre.przywara@arm.com,
-	bage@debian.org,
-	linux-remoteproc@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] hwspinlock: sun6i: Get the clock and the reset without names
-Date: Mon, 28 Dec 2026 23:17:59 +0200
-Message-ID: <20261228211759.467573-1-alex092lap@gmail.com>
+Subject: Re: [PATCH 4/4] arm64: dts: allwinner: sun60i-a733: Add MSI-Lite power domain nodes
+Date: Mon, 28 Dec 2026 23:18:03 +0200
+Message-ID: <20261228211803.467648-1-alex092lap@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260927025626.69614-2-tien.nguyenminh@embeddedlinux.blog>
-References: <20260927025626.69614-2-tien.nguyenminh@embeddedlinux.blog>
+In-Reply-To: <20261220222937.3460442-5-alastair@d-silva.org>
+References: <20261220222937.3460442-5-alastair@d-silva.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,20 +118,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Hi Alastair,
 
-this is needed and works on the Allwinner A733 too (Orange Pi 4 Pro). I had
-made the same two-line change there, the patch id is identical to yours. The
-node is in my local device tree, the A733 isn't described in mainline yet.
+I tried the series on an Orange Pi 4 Pro (8 GB, Rev B). The domains and
+the clock tree work, but it's worth knowing that anything behind
+MSI-Lite0 has to reference the domain, otherwise it stops working.
+mbus-msi-lite0 is only turned on by the domain now, and it ends up gated
+after boot.
 
-The driver probes and finds 32 locks. On each of them a lock taken through the
-hwspinlock API reads back as taken and shows up in the status register, and one
-taken directly in the register is refused by hwspin_trylock().
+With Jerome's DMA patch (dma0 node as posted, no power-domains) on top:
 
-The API also takes a software lock, so for contention I used the lock register
-directly: all eight cores (A55 and A76) added 1 to a shared counter 200000
-times each. With the lock the total was exact, without it over 80% of the
-updates were lost. I didn't test against the other processors on the chip.
+  0x020025e0 = 0x40000000
+  dmatest: dma0chan0-copy0: summary 20 tests, 20 failures
+
+Same kernel, with only bit 29 of that register set by hand first:
+
+  dmatest: dma0chan0-copy0: summary 20 tests, 0 failures
+
+And with this in the dma0 node instead:
+
+  power-domains = <&msi_lite0>;
+
+the domain comes up on its own and it's again 20 tests, 0 failures. So
+the DMA node needs that line. I think the DMA binding also needs
+power-domains added for it.
+
+Ethernet is similar. With Jerome's v3 driver and a gmac0 node of my own,
+opening the interface fails with "Failed to reset the dma". With
+power-domains in that node it comes up and links at 1 Gbps. I don't get
+any received packets on this linux-next build, also with
+clk_ignore_unused, so that's something else that I haven't tracked down.
+
+This is next-20261218 plus posted A733 patches. I haven't run it without
+your series, but from the code mbus-msi-lite0 isn't critical there
+either. I only tried memcpy on one DMA channel, nothing with SPI or the
+crypto engine. SD card reads were fine.
+
+For the series:
 
 Tested-by: Alexander Grec <alex092lap@gmail.com> # Orange Pi 4 Pro
 
