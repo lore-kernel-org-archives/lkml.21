@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798416210;
-	b=M0UJN/cYx3sszj45zW9z9nNHL4a3SCNxoX93sPjN5KpuGnN8KyerbT/b36fwoV0gu+5f
-	 sPLgfXPnISICiuRbtz+IIopmhDnlGFqshCEo+1Iapb34W5hQhmoYgLAZJDLYxzSPU34Th
-	 eQd9yAkNp1B3u9436LCJmGTFWCSIPWsf39056F792PuEv6qH0YZ5r3HpWMe1Us4nE0Pua
-	 Gv5mnk5A4Xi6gFgQHNZMrsZDI5j+yyYvt+FNuhFmkx5TER2/IJs3+nClCCyAwbJm/aVm2
-	 kAHucrEhzILEL+G3ZLIN07LUzg2eyXUV7APDzbklCiWbz/ihPk3fzSIZoK03G36RMYA==
+	t=1798416214;
+	b=pCauLN2ibz1UpCNINqXIJBq5ZVrKDAOuefyrCvX8Rm9TVfaJib89Tk5EpjGX4AtJasYC
+	 b8wPsVHJmL3VLNHTN3n7+0AgMsZ6UxjkB5cMsZOqbRkqtzex4U9yM7j9FpOorpvsA8yeC
+	 5ciM96HqH3IlfHTxbMJQF5scMXP44RY2I+FGwdKDPkAmpQU5XP/ehVIA2DVWAXpxJ996F
+	 8g1gfAsRJrBgIcdzcupAPmxWHHrVSZ+4kE8jviLz2QUOJX0WvTOltV81kkBPHSdzLJQGA
+	 JnOdIQbsApdT/sjw257Z7H1nXgeuHqw+axK2fkETaDE3a18ivjBdbF+cyPh1sC29hVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798416210;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798416214;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=O+n01MnaorAhZw5GdujYTh5a2ehx7PHS6riOYE7QLJM=;
-	b=nJodZ7DpaJXoi3q4qON1h2fNZr95yGn0Dzd+h7knIy5LnEyeaQEEbUv7we6zmFr1NOqX
-	 5LsxdDylmXPT/HzuJ5pCtokK0RhaCtDLuRhKcpPGrBu2gBvaWnYIklzUu++dpKQ3zKGNu
-	 y2Ybl+yj8+015fmLF/LpRQZaovaeDbTRASPNQcfI+EoXR/1PPsqexrfW6udTrZQ9hydsY
-	 w79/UyHCOYF3hUyZ3Yk34aWZKEH4l8a+BBQ81hvF6Jff/vveaFVsgTyEw4sViMrgFn2+f
-	 u1n5W0Yb1S+5uqpyukehkdZG0SYc8VaO3UQr0VOZugIoAz0GjG15pJ4guB5TMcTa2Fg==
+	bh=djjf0oyICTwuinnmp56xrqAUSSllj35cnw4h//+TyrM=;
+	b=cvdL6/Ej8XEOg4uCPOlzXo84xXa5EcCM6LtfHDw2Sotu445dJy81J/OHH3nNAc3nKwze
+	 nh+w4kxtgHJ7hFZcxKBInf6J8h4oakcU886zbizyZq0UM8OwU+9vMegZPYdTt8K0hOXOR
+	 QdgmBnl9mDo6PpqgQ+Q1vO2xfmNkiYRSsC6cjgQCFQNqWtiJqyQn8Wkae3u1l4bm/ntrb
+	 BI5jqyXMA6Ej53yLb05Rbf09JhFEsgjCvmUyPYIUsB+EekI0ZD6OYj7pk9NAJgORM5zqZ
+	 HcI1FBTw5E2HjW3Y8MEVvdW7vYE0TkQb8zjVbviN9czhfEbtip/tbIvB8Adh9AgggrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GsuHF3CL;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bVDBIRiV;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1E3606A334
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:03:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E1E3606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3074606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:03:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3074606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GsuHF3CL
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f402a8ae66so8679545ad.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:03:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bVDBIRiV
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bb7a9e2d1bso905870a91.2
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:03:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798416209; x=1799021009; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798416213; x=1799021013; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=O+n01MnaorAhZw5GdujYTh5a2ehx7PHS6riOYE7QLJM=;
-        b=GsuHF3CL2MPn6XfH+2Xrj8CGme7eoBqqDXox0iQl1Y8/dmC8M979HUqB28ZAtDQdrT
-         L5qDQ+BtrPayu/om7lhqV01jh7S9Q5ktRiFJZZM6kDxHRfTGaaBtRoZRAyVsuZYaLF9y
-         8NFh/ll/UaGRPFzttSMig/QMsV61eLQTm2cLct5G+SVXndovDlNFPTyAyqpAP3acW6DF
-         TvLCG5Dpe6y3fAJqRYAUAzJhQMAlVgb+WQquBWhkwkhtuJ8MsEkSA4vS+tn3zX+UiyDN
-         f3Wp5unHfzdPzz4KfAGoYbr6+UMUY6Ag4S3x+XIaSiq5JaCYKHowK/QzkOu5cWWtcEzR
-         Eaag==
+        bh=djjf0oyICTwuinnmp56xrqAUSSllj35cnw4h//+TyrM=;
+        b=bVDBIRiVDWyrMm+QOpPDyl6Q2VGSd3fJKJIPW0s9RtoGeEpbp5JjJQGJV+Zj9MKpgt
+         WlofLEngb6zUnwodA1E6L1A+C2NluYBOujCHLTJEAhhximhFd8sldkwJ1anaaX608CBE
+         nM+aQXO3ow1hgP2F4HmRzZk1xt0rymZ9xj5vPLFHiWGipAV7YzH0ih/cYXIs6wJ4MO81
+         xe3m0xxOEge6IbGFvfW89j1FOJDRAJSWMP+hvXU9B8UE6zZ3p1GRRzwtTW5pVvJWGYz5
+         NR1p+Sj3Mq7ZN4eHzsRVXSf98J/gg9cfKgIyAreBnMeIM6axkmZNLXCFvtcX93HiYjfU
+         I5ZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798416209; x=1799021009;
+        d=1e100.net; s=20260707; t=1798416213; x=1799021013;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=O+n01MnaorAhZw5GdujYTh5a2ehx7PHS6riOYE7QLJM=;
-        b=dBGhjTZPpSEqIIYv+b+PuBvRVEPMiAN8LArbw8QFp7m2ZO+XRgI9jUMdy1XnJI7MEO
-         opG4LxinbanVzACJjyhe2hgitn9hy5iQFDSdSbQEyJTb+3+nCGpnlFHXu5+Sjv48WuxI
-         OqjrNMk0V/MrhXX5TVPtzRVsRMn4LeHJyqm6R2rayCFoOWnl0ChSQ/+ijv46D8yBsodc
-         qQSeoFv/BM1F4KwMHSN01YA3ZnJmAejfknHqfNDrGbP1yQ2KeX8LB0HnEHGjy05/CRgi
-         BA4IM+oyTpK9JQpyPdnt7TqyRQWlvC+VMMMEErVZ1cGClzgkLt2R8/bXVZFfSDby/yxi
-         rKAA==
-X-Forwarded-Encrypted: i=1; AL+hErHLzESe0n4tafF28dWmWUI7mjZQTMjWCze9x2uhW0VPKl80PjUQ4EuiRZUq0klP7Xr1rVvjEeSbtLLl9Uo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEolNHcIoA3JquI9iKF0+CBxKtzlOCgLz+R2Sl8Ths5wlufh/OM
-	7+up/T+7eQTHtP3XVNW4fRkiT3NB+9buqaFenWLrl4w9b2uiDfRSUd+7
-X-Gm-Gg: AZFdTZfx6VC5zms+2RQXeMF2fdedktEtXPIVi/aLqzpUmo+4zvm6jasp/1MCDYxkDZo
-	ZEdYx1+8uYUTVFdv6T0FTGSgtf3pwfMtCBGGKzA74rCo33rXj14MuR6+munJB4lHKxEZppMYUn5
-	VbpS3c5nGcjOysKyjrqGM+oUujaM5bcWUMwLR7dNJ9tUafBNIrVn8/ovFQV09BgH7E2ZIF+xhwR
-	Bvw9W6kyOwyhBhuFqIUYGeZko3AOpzdFKyoubQ5diRvX8LuJ4kwOWSPxUjZnusp6NSqXbJ4t8tg
-	jQazkL1tcKKExJ1mQu/Ml/gz/bFIhHsCnzTB5u4Ia1gxjuIDAhnqlxIDVzMA1F5+8TjyI0jVh5M
-	1qJPD80OLl7qiRsg0PC4BUEE8dsPxmTFXywEad/gXrltyNtx7KTR98MO55yZq8CBxAl6YwSiCdR
-	U8CXSANpFpd83sf2GeZKFZVXyQHnEMJFFyL+/pB+kPGtmAMM/t2mX1GSBpD4jyoIp5CSnlc6P/H
-	E8mh8tSi5OOp7g+t3XXMk3NITLnN5lDhK93L21zUknf4bArPPZyVsVKeH+vND6+4iJFEJKvlgnK
-	CurFKRrK+JOE5xu6GaWqHZOUBNfdjTHiJQNdDRcifJ4emILRwl2yq+se5swpGxAlnPOATvQ8hhp
-	m6e4pc2qEVG+z7MEALpsKMWBYQdfj1GOs7ubXXksHKRMciN0zUx4lqDG4KCQs7rS9WliX385PRP
-	6jrJ8W
-X-Received: by 2002:a17:90b:4a01:b0:3b9:7f98:ba06 with SMTP id 98e67ed59e1d1-3bbbb47ccccmr25424685a91.3.1798416208848;
-        Sun, 27 Dec 2026 16:03:28 -0800 (PST)
+        bh=djjf0oyICTwuinnmp56xrqAUSSllj35cnw4h//+TyrM=;
+        b=AhFxk4RcwQKPLhNDJyk32MNEVCNePAtLtVf8zrbOHgMX+XrytnRT3vSKQ9x4yoMeVG
+         ZibJ500HopeHtCZwXlZCct2pwFXlCxa/leSlE3nr8BXBp4umTt/ntL38U5NUBEsaA4xg
+         ekmNLDAYLRqfxJhp316JU1r8qGmAawl4PZ5t4hbaGXXpWGr6XYN7Ai8nlZOtNkN55GN3
+         c268exe+LGFvlW2hKPD27vYVtVUG8E3T3gX/kk0hrnOoemfSfxWIcb9XicbfzrxPYJUq
+         42imujjnbVIGhyToytIDlCic5HE48ZhayXphb8Y+55695M0sARP3owUZzOwbA7qHq3oR
+         Hkgw==
+X-Forwarded-Encrypted: i=1; AL+hErG3d1sVj1SNH3emF53dS92G+jgPkMHHHs7aYfQ5y2TH6I42TEJVQ0yutTdEDq2YETX8jfl0g4ft2J8EbT8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7U4X/XSKzr5hkvYLicpbOupQcmu6NfueqU4Caxm9VZpRBkecv
+	hmxrmDOJcACyc7WAjeeXYiNX/RyJP4H8GUB1zKj/KTHlmqJjUTrsGQyr
+X-Gm-Gg: AZFdTZezfWBr1IaCuejjTYie0kcFY7+Fm4am2LLScFkIconmX2ABXGTSNSok66sWXLc
+	AzuCGXmwewh4lRCZlxWkXKtLlmOGMlj/7UGS62VpY+Md3JCTVnhH4m0kfF6EQEv7QWSQb1ZDxyf
+	ZSZwnhVTo0EcSeluCxsClyLyS8h8thi8B0Z6YU+zY49ltCSis+W5AHDf26WWoodocPxpzo5KnNE
+	bgE5t3V8di0dlMKIiO9EG7PFGrykFSB2GDtRgdi01tzI8ODbgneYkDMWC8OCLAWv4lL86tlTtNo
+	cFCMOfuykc92vQVNtmH+V61m1VP0ZdVpa5Vw/jTqRSHx7/cqDM2WcdU6Pjz9uCWgbtCOZ+rtXwX
+	qDA4lDbrnJ9OOcmB24l4YnEm1NsCS/5VSWKWk8ZX7INGh4rnnH2r0XUfNn6sbAQrDzPBAjnZ0C4
+	1GT2FREBt6IoozB0uPpSdaSC5KQ6hiqigjPBaFr85BFwOizq2n06HW9ZCbMnLMVL5qJnbv/5vg6
+	O6Zy3xxdv0bY+pjBydzIAj6UoDAQRJUajPzS95Yb53pPVVtD7jppXh6Jq0ug51Mo6aw7LHzBcR3
+	GxEp6Vm6K7KdEYQFfIyT7B7xDfsBSZvawRbonuBPvIh4ezJ/ao1S6ZuxEi7XkDiZtLHm2fZLamY
+	0WrnhonipHBrpdoF5KGOQHYQ8I3ndNxFuM2b0j0e7ayOubOigzf6w3iICylrhcNoXX4P4WRvbUa
+	g9dBt2
+X-Received: by 2002:a17:90b:4b0d:b0:3bb:885b:cdde with SMTP id 98e67ed59e1d1-3bbbb459400mr24532023a91.4.1798416212520;
+        Sun, 27 Dec 2026 16:03:32 -0800 (PST)
 Received: from chenyou.. (112-104-168-131.adsl.dynamic.seed.net.tw. [112.104.168.131])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm39834478a91.17.2026.12.27.16.03.25
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm39834478a91.17.2026.12.27.16.03.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 16:03:28 -0800 (PST)
+        Sun, 27 Dec 2026 16:03:31 -0800 (PST)
 From: Chen-Yu Yeh <chenyou910331@gmail.com>
 To: alexs@kernel.org,
 	corbet@lwn.net
@@ -90,9 +90,9 @@ Cc: wy@wyuan.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Chen-Yu Yeh <chenyou910331@gmail.com>
-Subject: [PATCH 4/7] docs/zh_TW: process: add userspace_debugging_guide.rst translation
-Date: Mon, 28 Dec 2026 08:02:56 +0800
-Message-ID: <20261228000300.3179771-5-chenyou910331@gmail.com>
+Subject: [PATCH 5/7] docs/zh_TW: process: add driver_development_debugging_guide.rst translation
+Date: Mon, 28 Dec 2026 08:02:57 +0800
+Message-ID: <20261228000300.3179771-6-chenyou910331@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261228000300.3179771-1-chenyou910331@gmail.com>
 References: <20261228000300.3179771-1-chenyou910331@gmail.com>
@@ -108,77 +108,54 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Translate Documentation/process/debugging/userspace_debugging_guide.rst
+Translate
+Documentation/process/debugging/driver_development_debugging_guide.rst
 into Traditional Chinese from the current English text.  There is no
 zh_CN translation of this file to consult.
 
-The driver development guide is not translated yet, so link to the
-English original for now.
+Differences from the English original:
+
+ - The kernel-doc directives for devcoredump are replaced by the names
+   of the source files, since repeating them would declare the same
+   functions twice.
+ - The DebugFS prerequisite has unbalanced backquotes in the English
+   text, which render as one broken literal.  Write it as two literals.
 
 List the new file in the toctree of process/debugging/index.rst as in
-the English index, drop it from the TODOList, and point the reference
-in the index text to the translation.
+the English index, drop it from the TODOList, and point the references
+in the index and in userspace_debugging_guide.rst to the translation.
 
-update to commit a037699da0a1 ("docs: Add debugging section to process")
+update to commit e99efa8ac8fd ("docs: debugfs: do not recommend
+debugfs_remove_recursive")
 
 Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 ---
- .../zh_TW/process/debugging/index.rst         |   8 +-
- .../debugging/userspace_debugging_guide.rst   | 259 ++++++++++++++++++
- 2 files changed, 263 insertions(+), 4 deletions(-)
- create mode 100644 Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
+ .../driver_development_debugging_guide.rst    | 213 ++++++++++++++++++
+ .../zh_TW/process/debugging/index.rst         |   5 +-
+ .../debugging/userspace_debugging_guide.rst   |   7 +-
+ 3 files changed, 220 insertions(+), 5 deletions(-)
+ create mode 100644 Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst
 
-diff --git a/Documentation/translations/zh_TW/process/debugging/index.rst b/Documentation/translations/zh_TW/process/debugging/index.rst
-index 4440aa6a97e2..8edf23ac54f9 100644
---- a/Documentation/translations/zh_TW/process/debugging/index.rst
-+++ b/Documentation/translations/zh_TW/process/debugging/index.rst
-@@ -15,12 +15,12 @@
-    :maxdepth: 1
- 
-    gdb-kernel-debugging
-+   userspace_debugging_guide
- 
- TODOList:
- 
- * driver_development_debugging_guide
- * kgdb
--* userspace_debugging_guide
- 
- 特定子系統指南
- --------------
-@@ -43,9 +43,9 @@ TODOList:
- 你對機器的存取是否受到限制，或是無法中斷正在進行的執行？
- 
- 在這種情況下，你的除錯能力取決於發行版所提供的核心內建的除錯支援。
--Documentation/process/debugging/userspace_debugging_guide.rst 簡要介紹了在
--這種情況下可用的各種除錯工具。在大多數情況下，你可以查看/boot目錄中的
--設定檔，來確認你的核心具備哪些功能。
-+Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
-+簡要介紹了在這種情況下可用的各種除錯工具。在大多數情況下，你可以查看/boot
-+目錄中的設定檔，來確認你的核心具備哪些功能。
- 
- 我是否擁有系統的root存取權限？
- ------------------------------
-diff --git a/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst b/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
+diff --git a/Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst b/Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst
 new file mode 100644
-index 000000000000..581907a0744d
+index 000000000000..c6f0b26aabe5
 --- /dev/null
-+++ b/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
-@@ -0,0 +1,259 @@
++++ b/Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst
+@@ -0,0 +1,213 @@
 +.. SPDX-License-Identifier: GPL-2.0
 +
 +.. include:: ../../disclaimer-zh_TW.rst
 +
-+:Original: Documentation/process/debugging/userspace_debugging_guide.rst
++:Original: Documentation/process/debugging/driver_development_debugging_guide.rst
 +
-+==================
-+使用者空間除錯建議
-+==================
++======================
++驅動程式開發的除錯建議
++======================
 +
-+本文件簡要介紹從使用者空間對 Linux 核心除錯的常用工具。
-+針對驅動程式開發者的除錯建議，請見
-+Documentation/process/debugging/driver_development_debugging_guide.rst
-+一文。
++本文件是對裝置驅動程式除錯的一般起點和查閱資料。
++本指南著重於需要重新編譯模組或核心的除錯方式，而
++Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
++則會帶你了解動態除錯、ftrace 等工具，以及其他有助於對問題和行為除錯的工具。
 +一般除錯建議請見 Documentation/translations/zh_TW/process/debugging/index.rst 。
 +
 +.. contents::
@@ -186,244 +163,251 @@ index 000000000000..581907a0744d
 +
 +以下各節介紹你可以使用的工具。
 +
-+動態除錯
-+--------
++printk() 及其相關函式
++---------------------
 +
-+藉由停用或啟用日誌訊息，篩選哪些內容會進入核心日誌的機制。
++這些是 printf() 的衍生函式，它們的輸出目的地各不相同，有些支援動態開啟或關閉，
++有些則不支援。
 +
-+先決條件：``CONFIG_DYNAMIC_DEBUG``
++簡單的 printk()
++~~~~~~~~~~~~~~~
 +
-+動態除錯只能針對：
++經典的方法，對於快速而粗略地開發新模組，或是擷取疑難排解所需的任意資料，都非常
++有效。
 +
-+- pr_debug()
-+- dev_dbg()
-+- print_hex_dump_debug()
-+- print_hex_dump_bytes()
++先決條件：``CONFIG_PRINTK`` （通常預設啟用）
 +
-+因此，這個工具目前的可用性相當有限，因為在程式碼庫中加入除錯列印並沒有統一的規
-+則，導致這些列印有各式各樣的實作方式。
++**優點**：
 +
-+另外請注意，大多數除錯敘述是以 dprintk() 的某種變體實作的，必須透過各模組中的
-+參數來啟用，動態除錯無法替你完成這個步驟。
++- 不需要學習任何東西，使用簡單
++- 容易依你的需求精確修改（例如資料的格式化，請見
++  :doc:`/core-api/printk-formats`，以及在日誌中的可見度）
++- 可能造成程式碼執行延遲（有助於確認時序是否是影響因素）
 +
-+以下是一個範例，它會啟用該檔案中所有可用的 pr_debug()::
++**缺點**：
 +
-+  $ alias ddcmd='echo $* > /proc/dynamic_debug/control'
-+  $ ddcmd '-p; file v4l2-h264.c +p'
-+  $ grep =p /proc/dynamic_debug/control
-+   drivers/media/v4l2-core/v4l2-h264.c:372 [v4l2_h264]print_ref_list_b =p
-+   "ref_pic_list_b%u (cur_poc %u%c) %s"
-+   drivers/media/v4l2-core/v4l2-h264.c:333 [v4l2_h264]print_ref_list_p =p
-+   "ref_pic_list_p (cur_poc %u%c) %s\n"
++- 需要重新建置核心或模組
++- 可能造成程式碼執行延遲（這可能導致問題無法重現）
 +
-+**什麼時候應該用它而不是 Ftrace？**
++完整文件請見 :doc:`/core-api/printk-basics`
 +
-+- 當程式碼中含有上述有效的列印敘述之一，或者你在開發期間加入了多個 pr_debug()
-+  敘述時
-+- 當時序不是問題時，也就是程式碼中的多個 pr_debug() 敘述不會造成延遲時
-+- 當你更在意收到特定的日誌訊息，而不是追蹤函式被呼叫的模式時
++Trace_printk
++~~~~~~~~~~~~
 +
-+完整文件請見 :doc:`/admin-guide/dynamic-debug-howto`
++先決條件：``CONFIG_DYNAMIC_FTRACE`` 和 ``#include <linux/ftrace.h>``
++
++它使用起來比 printk() 稍微不方便一點，因為你必須從追蹤檔案而不是核心日誌中讀取
++訊息（請見 :ref:`tw_read_ftrace_log`），但當 printk() 為程式碼執行增加了不想
++要的延遲，導致問題時有時無或被隱藏時，它就非常有用。
++
++如果這樣的處理仍然造成時序問題，你可以試試 trace_puts()。
++
++完整文件請見 trace_printk()
++
++dev_dbg
++~~~~~~~
++
++列印敘述，可以用動態除錯（請見
++Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
++的「動態除錯」一節）來控制，並包含在該情境中所使用的裝置的額外資訊。
++
++**什麼時候適合把除錯列印留在程式碼中？**
++
++永久保留的除錯敘述，必須對開發者排解驅動程式的異常行為有所幫助。判斷這一點與其
++說是科學，不如說是一門藝術，不過
++Documentation/translations/zh_TW/process/coding-style.rst 的「13) 列印核心訊
++息」一節提供了一些準則。幾乎在所有情況下，除錯敘述都不應送進上游，因為正常運作
++的驅動程式應該是安靜的。
++
++自訂 printk
++~~~~~~~~~~~
++
++範例::
++
++  #define core_dbg(fmt, arg...) do { \
++	  if (core_debug) \
++		  printk(KERN_DEBUG pr_fmt("core: " fmt), ## arg); \
++	  } while (0)
++
++**什麼時候應該這麼做？**
++
++最好直接使用 pr_debug()，之後可以用動態除錯來開啟或關閉。此外，許多驅動程式會
++透過由模組參數設定的變數（例如 ``core_debug``）來啟用這些列印。不過，模組參數
++`已經不再建議使用 <https://lore.kernel.org/all/2024032757-surcharge-grime-d3dd@gregkh>`_。
 +
 +Ftrace
 +------
 +
-+先決條件：``CONFIG_DYNAMIC_FTRACE``
++建立自訂的 Ftrace 追蹤點
++~~~~~~~~~~~~~~~~~~~~~~~~
 +
-+這個工具使用 tracefs 檔案系統來存放控制檔和輸出檔。該檔案系統會掛載為
-+``tracing`` 目錄，可以在 ``/sys/kernel/`` 或 ``/sys/debug/kernel/`` 中找到。
++追蹤點會在你的程式碼中加入一個掛鉤（hook），當該追蹤點啟用時，這個掛鉤就會被呼
++叫並記錄下來。例如，在除錯過程中，它可以用來追蹤是否執行到某個條件分支，或是在
++程式碼流程的特定位置傾印內部狀態。
 +
-+除錯時最重要的一些操作包括：
++這裡有一份關於 :ref:`如何實作新的追蹤點 <trace/tracepoints:usage>` 的基本說明。
 +
-+- 你可以把函式名稱加入 ``set_ftrace_filter`` 檔案來進行函式追蹤（它接受
-+  ``available_filter_functions`` 檔案中的任何函式名稱），也可以把函式名稱加入
-+  ``set_ftrace_notrace`` 檔案，明確停用某些函式（更多資訊請見
-+  :ref:`trace/ftrace:dynamic ftrace`）。
-+- 為了找出呼叫來自哪裡，你可以啟用 ``options/func_stack_trace`` 下的
-+  ``func_stack_trace`` 選項。
-+- 把想要的函式加入 ``set_graph_function`` 檔案，就可以追蹤函式呼叫的子呼叫並顯
-+  示回傳值（需要設定 ``FUNCTION_GRAPH_RETVAL``）；更多資訊請見
-+  :ref:`trace/ftrace:dynamic ftrace with the function graph tracer`。
++完整的事件追蹤文件請見 :doc:`/trace/events`
 +
 +完整的 Ftrace 文件請見 :doc:`/trace/ftrace`
 +
-+你也可以追蹤特定的事件，方法請見
-+:ref:`使用事件追蹤 <trace/events:2. using event tracing>`。事件可以依照這裡的
-+說明來定義：:ref:`建立自訂的 Ftrace 追蹤點
-+<process/debugging/driver_development_debugging_guide:ftrace>`。
++DebugFS
++-------
 +
-+完整的 Ftrace 事件追蹤文件請見 :doc:`/trace/events`
++先決條件：``CONFIG_DEBUG_FS`` 和 ``#include <linux/debugfs.h>``
 +
-+.. _tw_read_ftrace_log:
++DebugFS 與其他除錯方法不同，它不會把訊息寫入核心日誌，也不會在程式碼中加入追
++蹤。相反地，它讓開發者可以操作一組檔案。你可以用這些檔案儲存變數的值，或產生暫
++存器或記憶體的傾印；你也可以讓這些檔案可寫入，用來修改驅動程式中的值或設定。
 +
-+讀取 ftrace 日誌
-+~~~~~~~~~~~~~~~~
++可能的使用情境包括：
 +
-+``trace`` 檔案可以像任何其他檔案一樣讀取（``cat``、``tail``、``head``、``vim``
-+等），檔案大小受 ``buffer_size_kb`` 限制
-+（``echo 1000 > buffer_size_kb``）。:ref:`trace/ftrace:trace_pipe` 的行為與
-+``trace`` 檔案類似，但每當你從該檔案讀取時，內容就會被消耗掉。
++- 儲存暫存器的值
++- 追蹤變數
++- 儲存錯誤
++- 儲存設定
++- 切換某項設定，例如開啟或關閉除錯
++- 錯誤注入
 +
-+Kernelshark
-+~~~~~~~~~~~
++當資料傾印的大小難以在一般核心日誌中消化時（例如傾印原始位元流資料時），或者當
++你不需要隨時關注所有的值、但希望能夠檢視它們時，這特別有用。
 +
-+一個 GUI 介面，可以把 `trace-cmd
-+<https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/>`__
-+應用程式輸出的追蹤紀錄，以圖形和清單檢視的方式視覺化。
++一般的做法是：
 +
-+完整文件請見 `<https://kernelshark.org/Documentation.html>`__
++- 在 probe 期間建立目錄（``struct dentry *parent =
++  debugfs_create_dir("my_driver", NULL);``）
++- 建立檔案（``debugfs_create_u32("my_value", 444, parent, &my_variable);``）
 +
-+Perf 與替代工具
-+---------------
++  - 在這個範例中，該檔案位於 ``/sys/kernel/debug/my_driver/my_value`` （使用
++    者、群組和所有人都具有讀取權限）
++  - 對該檔案的任何讀取，都會回傳變數 ``my_variable`` 目前的內容
 +
-+上述工具提供了檢查核心程式碼、結果、變數值等的方法。有時候，你必須先找出該從哪
-+裡看起，在這種情況下，一整套效能追蹤工具可以幫助你界定問題。
++- 移除裝置時清理目錄（``debugfs_remove(parent);``）
 +
-+為什麼應該進行效能分析？
-+~~~~~~~~~~~~~~~~~~~~~~~~
++完整文件請見 :doc:`/filesystems/debugfs`。
 +
-+在下列（以及其他）情況下，效能分析是很好的第一步：
++KASAN、UBSAN、lockdep 與其他錯誤檢查工具
++----------------------------------------
 +
-+- 你無法界定問題
-+- 你不知道問題發生在哪裡
-+- 不應中斷正在執行的系統，或者它是一個遠端系統，你無法在上面安裝新的模組或核心
-+
-+如何用 Linux 工具進行簡單的分析？
++KASAN（Kernel Address Sanitizer）
 +~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +
-+開始進行效能分析時，可以先使用常見的工具，例如：
++先決條件：``CONFIG_KASAN``
 +
-+- ``top`` / ``htop`` / ``atop`` （*概覽系統負載，查看特定行程的尖峰*）
-+- ``mpstat -P ALL`` （*查看 CPU 之間的負載分布*）
-+- ``iostat -x`` （*觀察輸入與輸出裝置的使用率和效能*）
-+- ``vmstat`` （*系統記憶體使用情況的概覽*）
-+- ``pidstat`` （*類似* ``vmstat`` *，但以行程為單位，可以縮小到目標行程*）
-+- ``strace -tp $PID`` （*知道是哪個行程之後，就可以弄清楚它如何與核心溝通*）
++KASAN 是一個動態記憶體錯誤偵測工具，有助於找出釋放後使用（use-after-free）和越
++界（out-of-bounds）的缺陷。它使用編譯期插樁（instrumentation）來檢查每一次記憶
++體存取。
 +
-+這些工具應該足以縮小需要查看的範圍。
++完整文件請見 :doc:`/dev-tools/kasan`。
 +
-+用 perf 深入探究
++UBSAN（Undefined Behavior Sanitizer）
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++先決條件：``CONFIG_UBSAN``
++
++UBSAN 依靠編譯器插樁和執行期檢查來偵測未定義行為。它的設計目標是找出各式各樣的
++問題，包括有號整數溢位、陣列索引越界等。
++
++完整文件請見 :doc:`/dev-tools/ubsan`
++
++lockdep（Lock Dependency Validator）
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++先決條件：``CONFIG_DEBUG_LOCKDEP``
++
++lockdep 是一個執行期的鎖相依性驗證工具，可以偵測核心中潛在的死結，以及其他與上
++鎖相關的問題。它會追蹤鎖的取得與釋放，建立相依關係圖，並分析其中是否有潛在的死
++結。lockdep 對於驗證核心中取鎖順序的正確性特別有用。
++
++PSI（Pressure stall information tracking）
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++先決條件：``CONFIG_PSI``
++
++PSI 是一種測量工具，用來找出硬體資源過度超額使用（overcommit）的情況；這種情況
++可能造成效能中斷，甚至導致 OOM 終止行程。
++
++裝置 coredump
++-------------
++
++先決條件：``CONFIG_DEV_COREDUMP`` 和 ``#include <linux/devcoredump.h>``
++
++提供基礎設施，讓驅動程式能把任意資料提供給使用者空間。它最常與 udev 或類似的使
++用者空間應用程式搭配使用，由這些程式監聽表示傾印已就緒的核心 uevent。Udev 有規
++則可以把該檔案複製到某處，以供長期儲存和分析，因為在預設情況下，傾印的資料會在
++預設的 5 分鐘後自動清理。這些資料可以用驅動程式專屬的工具或 GDB 來分析。
++
++裝置 coredump 可以用 vmalloc 區域、讀取與釋放方法，或是 scatter/gather 清單來
++建立。
++
++你可以在下列位置找到實作範例：
++`drivers/media/platform/qcom/venus/core.c
++<https://elixir.bootlin.com/linux/v6.11.6/source/drivers/media/platform/qcom/venus/core.c#L30>`__、
++藍牙 HCI 層、幾個無線驅動程式，以及幾個 DRM 驅動程式。
++
++devcoredump 介面
 +~~~~~~~~~~~~~~~~
 +
-+**perf** 工具提供了一系列指標和事件，可以進一步縮小問題範圍。
++該 API 在以下核心程式碼中：
 +
-+先決條件：在你的系統上建置或安裝 perf
++include/linux/devcoredump.h
 +
-+收集在 ``/usr`` 中尋找所有以 ``gcc`` 開頭之檔案的統計資料::
-+
-+  # perf stat -d find /usr -name 'gcc*' | wc -l
-+
-+   Performance counter stats for 'find /usr -name gcc*':
-+
-+     1277.81 msec    task-clock             #    0.997 CPUs utilized
-+     9               context-switches       #    7.043 /sec
-+     1               cpu-migrations         #    0.783 /sec
-+     704             page-faults            #  550.943 /sec
-+     766548897       cycles                 #    0.600 GHz                         (97.15%)
-+     798285467       instructions           #    1.04  insn per cycle              (97.15%)
-+     57582731        branches               #   45.064 M/sec                       (2.85%)
-+     3842573         branch-misses          #    6.67% of all branches             (97.15%)
-+     281616097       L1-dcache-loads        #  220.390 M/sec                       (97.15%)
-+     4220975         L1-dcache-load-misses  #    1.50% of all L1-dcache accesses   (97.15%)
-+     <not supported> LLC-loads
-+     <not supported> LLC-load-misses
-+
-+   1.281746009 seconds time elapsed
-+
-+   0.508796000 seconds user
-+   0.773209000 seconds sys
-+
-+
-+  52
-+
-+可用的事件和指標取決於你所執行的系統。
-+
-+完整文件請見 `<https://perf.wiki.kernel.org/index.php/Main_Page>`__
-+
-+Perfetto
-+~~~~~~~~
-+
-+一套用來測量和分析應用程式與系統執行效能的工具。你可以用它來：
-+
-+* 找出瓶頸
-+* 最佳化程式碼
-+* 讓軟體執行得更快、更有效率。
-+
-+**perfetto 和 perf 有什麼不同？**
-+
-+* perf 是 Linux 核心的一部分，專門用於 Linux 核心，具有 CLI 使用者介面。
-+* perfetto 是跨平台的效能分析堆疊，功能延伸到使用者空間，並提供 WEB 使用者介面。
-+
-+完整文件請見 `<https://perfetto.dev/docs/>`__
-+
-+核心 panic 分析工具
-+-------------------
-+
-+  要擷取當機傾印，請使用 ``Kdump`` 和 ``Kexec``。以下是一些分析資料的建議。
-+
-+  完整文件請見 :doc:`/admin-guide/kdump/kdump`
-+
-+  為了找到程式碼中對應的行，你可以使用 `faddr2line
-+  <https://elixir.bootlin.com/linux/v6.11.6/source/scripts/faddr2line>`__；
-+  請注意，你需要啟用 ``CONFIG_DEBUG_INFO`` 才能讓它運作。
-+
-+  除了使用 ``faddr2line`` 以外，另一種選擇是使用 ``objdump`` （以及它在不同平台
-+  上的衍生版本，例如 ``aarch64-linux-gnu-objdump``）。以這一行為例：
-+
-+  ``[  +0.000240]  rkvdec_device_run+0x50/0x138 [rockchip_vdec]``。
-+
-+  我們可以執行下列命令，找到對應的程式碼行::
-+
-+    aarch64-linux-gnu-objdump -dS drivers/staging/media/rkvdec/rockchip-vdec.ko | grep rkvdec_device_run\>: -A 40
-+    0000000000000ac8 <rkvdec_device_run>:
-+     ac8:	d503201f 	nop
-+     acc:	d503201f 	nop
-+    {
-+     ad0:	d503233f 	paciasp
-+     ad4:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
-+     ad8:	910003fd 	mov	x29, sp
-+     adc:	a90153f3 	stp	x19, x20, [sp, #16]
-+     ae0:	a9025bf5 	stp	x21, x22, [sp, #32]
-+        const struct rkvdec_coded_fmt_desc *desc = ctx->coded_fmt_desc;
-+     ae4:	f9411814 	ldr	x20, [x0, #560]
-+        struct rkvdec_dev *rkvdec = ctx->dev;
-+     ae8:	f9418015 	ldr	x21, [x0, #768]
-+        if (WARN_ON(!desc))
-+     aec:	b4000654 	cbz	x20, bb4 <rkvdec_device_run+0xec>
-+        ret = pm_runtime_resume_and_get(rkvdec->dev);
-+     af0:	f943d2b6 	ldr	x22, [x21, #1952]
-+        ret = __pm_runtime_resume(dev, RPM_GET_PUT);
-+     af4:	aa0003f3 	mov	x19, x0
-+     af8:	52800081 	mov	w1, #0x4                   	// #4
-+     afc:	aa1603e0 	mov	x0, x22
-+     b00:	94000000 	bl	0 <__pm_runtime_resume>
-+        if (ret < 0) {
-+     b04:	37f80340 	tbnz	w0, #31, b6c <rkvdec_device_run+0xa4>
-+        dev_warn(rkvdec->dev, "Not good\n");
-+     b08:	f943d2a0 	ldr	x0, [x21, #1952]
-+     b0c:	90000001 	adrp	x1, 0 <rkvdec_try_ctrl-0x8>
-+     b10:	91000021 	add	x1, x1, #0x0
-+     b14:	94000000 	bl	0 <_dev_warn>
-+        *bad = 1;
-+     b18:	d2800001 	mov	x1, #0x0                   	// #0
-+     ...
-+
-+  也就是說，在當機傾印的這一行中::
-+
-+    [  +0.000240]  rkvdec_device_run+0x50/0x138 [rockchip_vdec]
-+
-+  我可以把 ``0x50`` 當作偏移量，把它加到對應函式的基底位址上，而基底位址可以在
-+  這一行中找到::
-+
-+    0000000000000ac8 <rkvdec_device_run>:
-+
-+  計算結果為 ``0xac8 + 0x50 = 0xb18``
-+  當我在該函式中搜尋這個位址時，就會得到下面這一行::
-+
-+    *bad = 1;
-+    b18:      d2800001        mov     x1, #0x0
++drivers/base/devcoredump.c
 +
 +**Copyright** ©2024 : Collabora
+diff --git a/Documentation/translations/zh_TW/process/debugging/index.rst b/Documentation/translations/zh_TW/process/debugging/index.rst
+index 8edf23ac54f9..ea597c2a1081 100644
+--- a/Documentation/translations/zh_TW/process/debugging/index.rst
++++ b/Documentation/translations/zh_TW/process/debugging/index.rst
+@@ -14,12 +14,12 @@
+ .. toctree::
+    :maxdepth: 1
+ 
++   driver_development_debugging_guide
+    gdb-kernel-debugging
+    userspace_debugging_guide
+ 
+ TODOList:
+ 
+-* driver_development_debugging_guide
+ * kgdb
+ 
+ 特定子系統指南
+@@ -53,7 +53,8 @@ Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
+ 你能否輕易地替換有問題的模組，或安裝新的核心？
+ 
+ 若是如此，你可用的工具就多得多，相關工具請參見
+-Documentation/process/debugging/driver_development_debugging_guide.rst 。
++Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst
++一文。
+ 
+ 時序是否是影響因素？
+ --------------------
+diff --git a/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst b/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
+index 581907a0744d..5e1493f2c88a 100644
+--- a/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
++++ b/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
+@@ -10,7 +10,7 @@
+ 
+ 本文件簡要介紹從使用者空間對 Linux 核心除錯的常用工具。
+ 針對驅動程式開發者的除錯建議，請見
+-Documentation/process/debugging/driver_development_debugging_guide.rst
++Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst
+ 一文。
+ 一般除錯建議請見 Documentation/translations/zh_TW/process/debugging/index.rst 。
+ 
+@@ -82,8 +82,9 @@ Ftrace
+ 
+ 你也可以追蹤特定的事件，方法請見
+ :ref:`使用事件追蹤 <trace/events:2. using event tracing>`。事件可以依照這裡的
+-說明來定義：:ref:`建立自訂的 Ftrace 追蹤點
+-<process/debugging/driver_development_debugging_guide:ftrace>`。
++說明來定義：
++Documentation/translations/zh_TW/process/debugging/driver_development_debugging_guide.rst
++的「建立自訂的 Ftrace 追蹤點」一節。
+ 
+ 完整的 Ftrace 事件追蹤文件請見 :doc:`/trace/events`
+ 
 -- 
 2.43.0
 
