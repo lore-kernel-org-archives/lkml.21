@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798464596;
-	b=j0jK31YeF+Q00Uwx/R2qDOKrEf3oYXlotuUCW4jAbBI4g5nVsUbPPord+ukgSpUBriiP
-	 51mBHV1ITePMOVbeBQWQs/6tYs9SXWrBDT9lviyV74Y6OlBPGnx9RzWO7ZUZdjxXzwhh0
-	 Y6sSN12pnYK/9SYFPRfgyfqAZGfepBTWC+CZLHyr2M7C1SLZaDUw+04Q/nQmDorSyhqLk
-	 M7GbtDUiKkIDBx7Lgtce2YVboTDve+fiEAO8+Z+Np/DzmhHdmOXwAkpjCrQbHFQn4uoWU
-	 Rb1Kv3jSogdSbFKTzvrjIgPDmWGyiNxK6jrgovW9gI8027qjkBlhee8vQtyd9aefRFw==
+	t=1798464640;
+	b=Y33+6RqK/TsZt4yTXA2JV8QhhEGJKsfyy2+URd3mXVeXhGXBoCWIkNSUACpCF3kmO2RQ
+	 Bm4wWqz4o0ObiTJuCplrsB0NQMXXc0lI7j75VRpL6hurLuQDQ8WltaP0wp8OKWPa89oGp
+	 U0StpOazPsbpKvHvQGH3URSMMf5TfHtpNdUd88NvsRD6sfrMaImICgP6qhOO1P/QI58qa
+	 TTrrKH9LIfE8nZbrD4UtXJ73O2rXFGLTJoFtxSaU4RhKxSfh9h6Y6JRm0BSRnSz85dter
+	 6/CHQB/qyoEwc1PrdWU1hIbnt2UFpqBRb/pOTMOqEoQD8j9DiTZB/5MnOJF8OFXGPRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798464596;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=JcYuXegByZ93XaYtX/phTFc1cLH0RFZm/K9GAN+kR78=;
-	b=3o7a07d+zQjgzdUMjYf13USND1it8KINUT71qjKSQztakXrLmZUjkcSvhAMnT6lQEV+G
-	 Y+1cgsJNGua9bSdleKky2bbrZV60Obdkp86G2PG+95anSy2RMH4RbUQv8LJtM00OTKpW4
-	 QDXOVa7vtryyXP+aPJyjuw+Smnf9SZo7LXgqJxLN7dV5t7lCarleGTgTO/pZ1A8wc1iN/
-	 nh7ve+5aNfl12aklFmj7yYnkE8DfbQpNA1vkBkIThXbR8ths/YtwsyrELV+kuW4w1pv6E
-	 lFDyfjgK1ym4q8dkOPURx41Ohrv3lxH3qmZW6hDbRhIK9S62COFvneyTkZAyRMkV5hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798464640;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sjCf/bCEcJZncv2w69cgl/zP/6qSfTGE2THiZwat/5Y=;
+	b=e0Plsmh6ohwG1Q3shzimiWsmYHFHgQ6H7B6O5OztHcBa25iNo7n/O2dYp3rcv1Cq0Nl5
+	 RoIB8xxQtWscRIWJ2qrAMecEXY8zR/FP9DpcPe5nhLqKRoVcop348McIntxTlHmQrYGU5
+	 i18/hc1aPcv2AnPkqZEjnfg2jZKCgsWsI3AUs3IoF2CvnlO8AzHyQ4uKvUVhWl7QiSsMQ
+	 +/YFmyR614c9PmoLqDtD1AZf/ohOv0y5inxTniBe7VmXbXzsQYkieMsIY/SjSwjWTwOPc
+	 gemfRl+MorAb72VZeabZ8vAOo0WRFfxJCz+FspesMSXCgL2n+edblaUdak+Uj4Eta6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FLO7rIBV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B147606A31F;
-	Mon, 28 Dec 2026 13:29:56 +0000 (UTC)
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=acopDSbd;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74F77606A31F;
+	Mon, 28 Dec 2026 13:30:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74F77606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FLO7rIBV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 957121F000D9;
-	Mon, 28 Dec 2026 13:29:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798464596;
-	bh=JcYuXegByZ93XaYtX/phTFc1cLH0RFZm/K9GAN+kR78=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FLO7rIBV/UZAoVkW2zlY5ZFP8PBbhfqh+yKGEE0CR2qmSQ1/dLExWinqCfE2XUNkc
-	 sraWTxIjLlrf0NPXXg5T9r02VGvkJXWEwz2iZwed1IYPGcTrPRmq6EDJnqwVHWd+h2
-	 cEdMp2Rmok+3vUhkoKCFUjK06aD40ZlMlSh3Fd98=
-Date: Mon, 28 Dec 2026 14:30:29 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, linux-kernel@vger.kernel.org,
-	linux-usb@vger.kernel.org
-Subject: Re: [GIT PULL] USB/thunderbolt driver updates for 7.5-rc1
-Message-ID: <2026122811-racing-defiling-a29f@gregkh>
-References: <azJjrTkZsC-gsciS@kroah.com>
+	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=acopDSbd
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id E5DF4C92FC; Mon, 28 Dec 2026 22:30:37 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798464637;
+	bh=2ZpKiVCZr7K4rtwqzCud4IOx+ok8DLI20Q02gtZT6kA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=acopDSbddNHzThX0Kq0eapNY2m1ucVHTsjw9BMMr8POwOdwvTJffjhN7GSFEVRXkG
+	 mr8CKHkxCXcEv9HCKhNP5Qc9sWPPIuMCQCA3hYQPb4shkZ9Hfu/Dx6M36KqNBNvM1c
+	 BkTGvxlpYoMGDccr+Me2nEutasM3TI+oHsbVdN4+pWxAxdIZzbQ/+m/QgdAYVU5KnU
+	 AbgaAAIBF3kkr5tDRYBY3QXLGz6zFoGcXneM6DUKZVV0nX0H8SX/WWlLz6VbP19zFe
+	 oEuCBOkLJQp+vNSWrB/lObbjuHoOXe2cEl184Q7G/RrBk3r93gAH2FQ5041UF5pGlW
+	 L7qM4MikIbMDw==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>, Ali Ahmet Memis <ali@iusegentoo.com>, linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH] ufs: make FreeBSD check a filesystem with soft updates after a crash
+Date: Mon, 28 Dec 2026 22:25:45 +0900
+Message-ID: <20261228-ufs-needsfsck-1@snowrabbit.org>
+In-Reply-To: <20261228-ufs-suj-0-v4@snowrabbit.org>
+References: <20261228-ufs-suj-0-v4@snowrabbit.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,102 +60,187 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <azJjrTkZsC-gsciS@kroah.com>
+Content-Transfer-Encoding: 7bit
 
-On Mon, Dec 28, 2026 at 02:27:09PM +0100, Greg KH wrote:
-> All of these have been in linux-next for a while, with merge conflicts
-> only, which I'll send separately from this pull request to help with the
-> resolutions.
+With soft updates FreeBSD orders its writes so that after a crash the
+only damage is blocks and inodes that are free but not marked so.  When
+fs_clean is 0 it mounts such a filesystem read-write all the same, and
+leaves the check to the background fsck.  With gjournal fsck_ffs -p only
+looks for unlinked files, and marks the filesystem clean.
 
-There are a number of tiny merge conflicts with your current tree here,
-that linux-next has turned up over the past weeks.  Here's the links to
-the threads about this:
+ufs does not write in that order.  After a crash of Linux the first
+writes of FreeBSD can go to blocks that belong to files.
 
-  - This is the "biggest" conflict, with the acpi tree:
-	https://lore.kernel.org/r/axbjAoMbHVuGtNJS@sirena.org.uk
+FreeBSD has a flag for a filesystem that needs the full check before it
+is mounted read-write.  The background fsck sets FS_NEEDSFSCK when it
+finds something that soft updates do not leave behind, and gjournal sets
+it together with fs_clean 0 when its journal cannot be used.  Do the
+same: set it with the write that sets fs_clean to 0, before anything
+else changes on the disk, and take it away with the one that sets
+fs_clean to 1.  When fs_clean stays at 0, after an error or because it
+was 0 to begin with, leave the flag as well, and set it again when an
+error during a remount to read-only takes the 1 back.  Leave it alone if
+somebody else has set it.
 
-  - Here is the conflict with the qcom tree:
-	https://lore.kernel.org/r/axbi8Z2liwL0t9Y9@sirena.org.uk
+Set it only with soft updates or gjournal.  NetBSD does not know the
+flag, and refuses to mount a filesystem that has it.
 
-  - Here is the conflict with the devicetree tree:
-	https://lore.kernel.org/r/awXPxgFucDwZGns_@sirena.org.uk
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
+---
+This goes on top of v4 of "ufs: fs_clean and fs_mtime of a 44bsd
+filesystem that is read-write", which is where fs_clean gets the 0.
 
+I copied disks while Linux was writing to them and gave the copies to
+FreeBSD 15.0: 18 copies of UFS1 and UFS2 with soft updates or gjournal,
+six of them from a real gjournal provider.  The UFS2 ones had their
+check hashes turned off, as ufs does not keep them up to date.  With v4
+alone it mounted all of them read-write.  Nine times it then panicked
+with "ffs_valloc: dup alloc" while making new files, and on four of the
+others files that were there before had changed.  With this patch it
+refuses all 18, and mounts them after fsck_ffs -y.  I ran it with KASAN
+and lockdep on x86_64, and without KASAN on i386 and s390x.
 
-And here's the whole merge resolution all at once, if you don't want to
-go and dig through those lore links to try to figure it all out.  If you
-want me to provide a merge point with this fixed up, I'll be glad to do
-so:
+Two things to know about it.  After a crash of Linux, NetBSD refuses to
+mount a filesystem from FreeBSD with soft updates until fsck_ffs -y has
+run there.  And with gjournal the fsck_ffs -p of FreeBSD 15.0 crashes
+when it sees the flag.  It writes nothing then and the filesystem stays
+marked, so the boot stops and fsck_ffs -y has to be run by hand.  That
+is a bug there.
 
+ fs/ufs/super.c  | 47 +++++++++++++++++++++++++++++++++++++++++++++++
+ fs/ufs/ufs.h    |  1 +
+ fs/ufs/ufs_fs.h |  6 ++++--
+ 3 files changed, 52 insertions(+), 2 deletions(-)
 
-diff --cc Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml
-index 9158d04621c3,90dc104e4475..000000000000
---- a/Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml
-+++ b/Documentation/devicetree/bindings/soc/qcom/qcom,eud.yaml
-@@@ -144,19 -132,6 +144,17 @@@ allOf
-          - '#size-cells'
-        properties:
-          ports: false
-- 
-- allOf:
- +  - if:
- +      properties:
- +        compatible:
- +          contains:
- +            const: qcom,qcm2290-eud
- +    then:
- +      required:
- +        - qcom,tcsr-reg
- +    else:
- +      properties:
- +        qcom,tcsr-reg: false
-  
-  additionalProperties: false
-  
-diff --cc Documentation/devicetree/bindings/usb/ti,usb8041.yaml
-index 74021d13a43a,a7ce487090a2..000000000000
---- a/Documentation/devicetree/bindings/usb/ti,usb8041.yaml
-+++ b/Documentation/devicetree/bindings/usb/ti,usb8041.yaml
-@@@ -17,8 -16,10 +17,12 @@@ allOf
-  properties:
-    compatible:
-      enum:
- +      - usb451,8025
- +      - usb451,8027
-+       - usb451,8040
-+       - usb451,8041
-+       - usb451,8042
-+       - usb451,8043
-        - usb451,8140
-        - usb451,8142
-        - usb451,8440
-diff --cc drivers/usb/core/usb-acpi.c
-index d12eda176034,f1462327334b..000000000000
---- a/drivers/usb/core/usb-acpi.c
-+++ b/drivers/usb/core/usb-acpi.c
-@@@ -326,18 -462,8 +462,24 @@@ static struct acpi_device *usb_acpi_fin
-  	return usb_acpi_get_companion_for_port(port_dev);
-  }
-  
- -static struct acpi_device *usb_acpi_find_companion(struct device *dev)
- +static struct acpi_dev_type usb_dev_acpi_dev_type = {
- +	.dev_type = &usb_device_type,
- +	.find_companion = usb_acpi_find_companion_for_device,
- +};
- +
- +static struct acpi_dev_type usb_port_acpi_dev_type = {
- +	.dev_type = &usb_port_device_type,
- +	.find_companion = usb_acpi_find_companion_for_port,
- +};
- +
- +void usb_acpi_register(void)
-  {
-++	acpi_handle xhc1;
-++
-++	if (x86_apple_machine &&
-++	    ACPI_SUCCESS(acpi_get_handle(NULL, "\\_SB.PCI0.XHC1", &xhc1)))
-++		usb_acpi_apple_detect_ssp(xhc1);
-++
-  	/*
-  	 * The USB hierarchy like following:
-  	 *
+diff --git a/fs/ufs/super.c b/fs/ufs/super.c
+index 365f46310..49c0325ca 100644
+--- a/fs/ufs/super.c
++++ b/fs/ufs/super.c
+@@ -269,6 +269,45 @@ static void ufs_print_cylinder_stuff(struct super_block *sb,
+ 
+ static const struct super_operations ufs_super_ops;
+ 
++/*
++ * With soft updates FreeBSD mounts a filesystem that has fs_clean 0 read-write
++ * and leaves the check to the background, as all it expects are blocks and
++ * inodes that are not marked free.  With gjournal its fsck -p only looks for
++ * unlinked files.  Writes from here follow neither order.  UFS_NEEDSFSCK asks
++ * for the full check first.  Do not set it on others, NetBSD refuses to mount
++ * a filesystem with it.
++ */
++static bool ufs_44bsd_set_needsfsck(struct super_block *sb)
++{
++	struct ufs_sb_info *sbi = UFS_SB(sb);
++	struct ufs_super_block_first *usb1 = ubh_get_usb_first(sbi->s_uspi);
++	struct ufs_super_block_third *usb3 = ubh_get_usb_third(sbi->s_uspi);
++	u32 flags;
++
++	/* Without this the flags are still in the old place. */
++	if (!(usb1->fs_flags & UFS_FLAGS_UPDATED))
++		return false;
++	flags = fs32_to_cpu(sb, usb3->fs_un2.fs_44.fs_flags);
++	if (!(flags & (UFS_DOSOFTDEP | UFS_GJOURNAL)) ||
++	    (flags & UFS_NEEDSFSCK))
++		return false;
++	usb3->fs_un2.fs_44.fs_flags = cpu_to_fs32(sb, flags | UFS_NEEDSFSCK);
++	sbi->s_needsfsck = true;
++	return true;
++}
++
++/* Leave it alone if it was there before. */
++static void ufs_44bsd_clear_needsfsck(struct super_block *sb)
++{
++	struct ufs_sb_info *sbi = UFS_SB(sb);
++	struct ufs_super_block_third *usb3 = ubh_get_usb_third(sbi->s_uspi);
++
++	if (!sbi->s_needsfsck)
++		return;
++	usb3->fs_un2.fs_44.fs_flags &= ~cpu_to_fs32(sb, UFS_NEEDSFSCK);
++	sbi->s_needsfsck = false;
++}
++
+ /*
+  * SB_RDONLY needs s_umount, see sb_set_emergency_ro(). The superblock
+  * marked bad goes out with the block device.
+@@ -289,6 +328,9 @@ static void ufs_set_bad(struct super_block *sb)
+ 	spin_lock(&sbi->s_clean_lock);
+ 	if (!sb_rdonly(sb) && sb_set_emergency_ro(sb)) {
+ 		usb1->fs_clean = bad;
++		/* The remount can have marked it clean already. */
++		if ((sbi->s_flags & UFS_ST_MASK) == UFS_ST_44BSD)
++			ufs_44bsd_set_needsfsck(sb);
+ 		ubh_mark_buffer_dirty(USPI_UBH(sbi->s_uspi));
+ 	}
+ 	spin_unlock(&sbi->s_clean_lock);
+@@ -640,6 +682,7 @@ static int ufs_44bsd_set_active(struct super_block *sb)
+ 	struct ufs_super_block_third *usb3 = ubh_get_usb_third(sbi->s_uspi);
+ 	__s8 clean = usb1->fs_clean;
+ 	__fs32 mtime[2];
++	bool needsfsck;
+ 	int err;
+ 
+ 	if ((sbi->s_flags & UFS_ST_MASK) != UFS_ST_44BSD)
+@@ -651,6 +694,7 @@ static int ufs_44bsd_set_active(struct super_block *sb)
+ 	usb1->fs_clean = UFS_FSACTIVE;
+ 	memcpy(mtime, usb3->fs_un2.fs_44.fs_mtime, sizeof(mtime));
+ 	ufs_44bsd_set_mtime(sb);
++	needsfsck = ufs_44bsd_set_needsfsck(sb);
+ 	ubh_mark_buffer_dirty(USPI_UBH(sbi->s_uspi));
+ 	err = ubh_sync_block(USPI_UBH(sbi->s_uspi));
+ 	/* This has to be on the disk before anything else changes there. */
+@@ -661,6 +705,8 @@ static int ufs_44bsd_set_active(struct super_block *sb)
+ 		       sb->s_id, err);
+ 		usb1->fs_clean = clean;
+ 		memcpy(usb3->fs_un2.fs_44.fs_mtime, mtime, sizeof(mtime));
++		if (needsfsck)
++			ufs_44bsd_clear_needsfsck(sb);
+ 	}
+ 	return err;
+ }
+@@ -698,6 +744,7 @@ static void ufs_44bsd_set_clean(struct super_block *sb)
+ 	spin_lock(&sbi->s_clean_lock);
+ 	if (READ_ONCE(sbi->s_was_clean) && !sb_emergency_ro(sb)) {
+ 		usb1->fs_clean = UFS_FSCLEAN;
++		ufs_44bsd_clear_needsfsck(sb);
+ 		ubh_mark_buffer_dirty(USPI_UBH(sbi->s_uspi));
+ 	}
+ 	spin_unlock(&sbi->s_clean_lock);
+diff --git a/fs/ufs/ufs.h b/fs/ufs/ufs.h
+index 246baa298..26d2ae706 100644
+--- a/fs/ufs/ufs.h
++++ b/fs/ufs/ufs.h
+@@ -27,6 +27,7 @@ struct ufs_sb_info {
+ 	unsigned s_flavour;
+ 	unsigned s_on_err;
+ 	bool s_was_clean;	/* 44bsd: mark it clean when it gets read-only */
++	bool s_needsfsck;	/* 44bsd: UFS_NEEDSFSCK is from here */
+ 	errseq_t s_bdev_wb_err;	/* 44bsd: wb_err of s_bdev at that time */
+ 	spinlock_t s_clean_lock; /* fs_clean, ufs_error() against a remount */
+ 	struct super_block *sb;
+diff --git a/fs/ufs/ufs_fs.h b/fs/ufs/ufs_fs.h
+index c5e9c6aab..9ae75f297 100644
+--- a/fs/ufs/ufs_fs.h
++++ b/fs/ufs/ufs_fs.h
+@@ -329,10 +329,11 @@ struct ufs_csum_core {
+  */
+ #define UFS_UNCLEAN      0x01    /* file system not clean at mount (unused) */
+ #define UFS_DOSOFTDEP    0x02    /* file system using soft dependencies */
+-#define UFS_NEEDSFSCK    0x04    /* needs sync fsck (FreeBSD compat, unused) */
++#define UFS_NEEDSFSCK    0x04    /* FreeBSD: needs sync fsck before mount */
+ #define UFS_INDEXDIRS    0x08    /* kernel supports indexed directories */
+ #define UFS_ACLS         0x10    /* file system has ACLs enabled */
+ #define UFS_MULTILABEL   0x20    /* file system is MAC multi-label */
++#define UFS_GJOURNAL     0x40    /* FreeBSD: gjournaled file system */
+ #define UFS_FLAGS_UPDATED 0x80   /* flags have been moved to new location */
+ 
+ #if 0
+@@ -939,7 +940,8 @@ struct ufs_super_block_third {
+ 		struct {
+ 			__fs32	fs_sparecon[23];/* reserved for future constants */
+ 			__fs32	fs_mtime[2];	/* last mount or fsck time */
+-			__fs32	fs_sparecon2[25];/* reserved for future constants */
++			__fs32	fs_sparecon2[24];/* reserved for future constants */
++			__fs32	fs_flags;	/* see UFS_FLAGS_UPDATED */
+ 			__fs32	fs_contigsumsize;/* size of cluster summary array */
+ 			__fs32	fs_maxsymlinklen;/* max length of an internal symlink */
+ 			__fs32	fs_inodefmt;	/* format of on-disk inodes */
