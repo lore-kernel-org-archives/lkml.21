@@ -1,91 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798458923;
-	b=Op8nmlwUaoPZmfeoXcaZcuhPw2YWZ4xGmMOjq6i2OMG6aCJ0J4LfXekFb2TthyNoXRnz
-	 ywx1Gvu3wjjVCE2wW9MvCQFBEoO0RVnz5xcP9YsyIEimr/yvbq3M8CgSFHy1z9H3Pnymv
-	 1y2TmFHZtCATopfUUt0lIg7rzToAeNcSHxZe2kQif+2uyXOEfzPQNdexbBb4fGVNecHDn
-	 W+iio3IZcjjKdshGUnsFAw1C0LQpy04XeC1IvIPTOeAQdf71+Y5j1BUGHGD+be2+zWSCa
-	 PepE/juSWFZVDCgeX7vum5xWmuAbna9SiGhXMZ58WyGrGHHDHjdprGxRXGzTgV/dPGw==
+	t=1798459182;
+	b=WUMrldMIEXTgMF8+4JTa7nkIQHAxjyziejgz9iQ2AcKN8mwBhegLBoZ9F7nnBd3gQmu3
+	 a33FpzY4Bz1xBig0Q1GEPFocLtYcp1gYTqsZFibJft+l6CVLnSXKtIjZpYnsb+76JkoUF
+	 de+nJMh0lic4K3RX5ClFk4OPU6kUuZfziTNAhxNgHbwRoYANmqAnftATgJScz6MCmqI0c
+	 ZyorkNNg26HddscC6+mzQMgI0ev9BitzWt9lLyA6qlVA1BB1kkvINSAamS55sihCgAA79
+	 HblbzJvvo1YhO6cyu6oSwIt/1moxRWcSi35iXIK8BvaCVE/DzBu1gHHT3kxEm1H4hKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798458923;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798459182;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=wp78yqxosyTG2fkMmkqTZHUcIxWKB0HwCrZjt3QwgVs=;
-	b=r1bf3aeAXZnBpGksiudP3uyxQnXelGnC+FGMQD0WKHuchOiasQ0Y5AP0Gt3UygRbil0l
-	 /Q9oBbPy6azVQVvzbltm6qpNYT0GyYGojg1LB/tV4iUq3KyUNeSPUtIHUJqc6uVYfzOUv
-	 MnFjaGB+voWwow067o0lPjNXQjPAccRcQz34WJKhFSZFf4nw4NAxei9AH6I224xoSkMHc
-	 9msFTm/L7MJw5wZjXtkMlTFwDVgJHZEbe/0meiTacQmWPh7KarjUHmaXtW+Mms542QCmX
-	 z6wf3QzdwwMNjrO84SX0TRFmaJ9L5HVscfQXLbugp0zeZcjhIj4mXf6sC9/OMwOMYZA==
+	bh=WF4TRmX1rkSZj7F1+GsP5vkV34GLXGyED6lCCA3fQlA=;
+	b=y/6hRiURSGyqjond4PypnHzScSKKnPNCJKi20ymCZCkjdYeG45HdeuOukuQlqpqUcCh/
+	 KiPn+3khDwFfF2bG5ZIjMVYyeR9zH71593eNaKyz7g3Z7hs8fep6QrjErR4prmDcTc1Xh
+	 jJtWrhCA+yuBznoAe5bcLKgnKuLl3S9usr8cjMkSSvFvBfFjkZuDJU0lc3voRW6TMl0wz
+	 dDWDwJr8/V0gAHy2KqoogeeQHuKJ1Vl1Js8vltk2SoyXpz9kGpnkBTCVIdqKXhSFKpAS0
+	 TTt/Jkt3fbTJvJxKmpcJiDBzg2mSpZsxgsmTGJJjvOOWm8be+Ql5Y+3SVP5EnbkcL3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wz3uD19o;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Id5q6GtI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C849606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:55:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C849606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C0E606A31F;
+	Mon, 28 Dec 2026 11:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wz3uD19o
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so36173235e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:55:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798458921; x=1799063721; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wp78yqxosyTG2fkMmkqTZHUcIxWKB0HwCrZjt3QwgVs=;
-        b=Wz3uD19o9FHxr4pLhbg7qQ3OJ69vcB/1+qQrI0Vt41t5oMvDB5RsqcWsxUJbxyk9o9
-         D3pKOwJbWsoLL4gu/LeyuuXoyjIoTJgcmGddCqpcT6h53sLTdzQkdqMLCPHuI4du6Dux
-         x/n3zcxlOhI4famOkC36GrGRlQt4UNfnFrJYj6d/6Vnd80B4rSWrUnMuNvtdGCkeUiK+
-         kuVqgk8OT4GUamF8MB0/ecDk1ice+0ndqjZzwLRga8u4jvbS671F0Xtd0H3KZwEiGl3Q
-         wN4gG+MygnAtE1gyyQ/ZEdGuubCQzhUN2NQ7zmV/9iwnJX6aBDDY7/JhnQpRP8AdhlT0
-         3U5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798458921; x=1799063721;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wp78yqxosyTG2fkMmkqTZHUcIxWKB0HwCrZjt3QwgVs=;
-        b=jaQdQ9ETG90FJUx0ihenpL2LvXM2nCDvlj2u9NOFdcqOTYBUyFyVW1vsVABKPBuFs2
-         2Sa4prHwBYpYSDukJFhNhSm6Bxhh+cPjj/2KzGcG3V99CsdCB3VltDBz72Q/TOXvPHW+
-         B3JAgDb57BQbd3rtGUF7unODJ/O89Sfijm/PZ0CidAYGP71/jwRX2wW7LrXGJ2ZTWiK6
-         gId5TKVgMXV77Yro+uU6geYeIjd2eOVTK6YLp4fxk/MR9Ncpc/5tCXft8d+Q5aR6oKkL
-         XtED6xJjMlOuDwjrYrTUx9YPN6FsXecjIyKrNQawgAkXY2bDR06duWLW5BGwsn+VDRgV
-         DMCA==
-X-Forwarded-Encrypted: i=1; AL+hErHgO6t1YeTXC/BVUtYUGL/zDg5Nq4ua1beZzQG3ZLaW+oRNCYhAhbEOya/E2BqWaml3P5k2Omf7As2Dc8I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEtgFdgyOL+0j012Pfe/c5e1Zu04dLV36ixSp1mTsQwZ0gQKYjo
-	9LhYsxTp0BAyChJxje+MCSqzIbeemmqcEuHMeg3Tue8Q0e53kP5SGbQ+
-X-Gm-Gg: AZFdTZdZKEvAZxk9LMGUDH870Su8zV7KyWM0cJuv5jY1euspLL/JYyzE7ubTs3+QHdK
-	n3Vcoip5yV7tSnSNBsVBWxwFyAhZBGJWCCFIHAD3gOQ1rXwXIv8fdEVBeMpvAy6Q5jfq76YnI+p
-	WN5279wfjLko52JPS3RAXXvV0s7vhDhRL10oBV7VPKQEqOFJelr1j8zVQotdR8SmhVwWS5+n/Ef
-	AB9cTlRIo1qtC/jkP3dtd50rs0kE10OBhcm5Ec9YvyrpaeMOlBe/sCNYrlMBzn0tu5593jkVbkw
-	T/9/ZMz/UJiz2g2ESQxYjjUvzWEm6hqfMKD4fFX4e7PntVwYHPc7Lr1vplfp5EoR4JgfyrR9wPl
-	dc6F63rPlTuuhbogOZoWvNtg/0JqeSPM1pXfVgkzatgULv10VKOGjgPWfbQvyIvepHe+k/PyyQt
-	Jk78iY/t877l1C6j0J+VzrbwX0WTwUq9UXhxuQ9JvVOwVaI+OKeH5MMOruEol86fvqDhLehkqR8
-	ElvEeF7GZVMNORQq5aehSBQkg7MR9dOr5AVdXu3scyZDf61MazGbImMpLH5OpjX1FhXYCCXjl56
-	8WkZHMiCgOMeawfeYT+zBaGTiYGoKTNsDjC3ALizYCqokp7yHnT9r4zEoHLPng1GjPLy/Uthy7z
-	m1TB5wTImP5Y9
-X-Received: by 2002:a05:600c:3e0e:b0:4bd:d23e:5aa3 with SMTP id 5b1f17b1804b1-4bdd23e5ed3mr298962505e9.15.1798458921310;
-        Mon, 28 Dec 2026 03:55:21 -0800 (PST)
-Received: from localhost ([185.169.100.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm490808365e9.1.2026.12.28.03.55.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:55:20 -0800 (PST)
-From: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 rtw-next] wifi: rtlwifi: rtl8192ee: read the frequency offset as a signed value
-Date: Mon, 28 Dec 2026 14:55:17 +0300
-Message-ID: <20261228115517.667-1-i.t.akhmetshin@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Id5q6GtI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F0C61F000DA;
+	Mon, 28 Dec 2026 11:59:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798459182;
+	bh=WF4TRmX1rkSZj7F1+GsP5vkV34GLXGyED6lCCA3fQlA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Id5q6GtIo0K+eURwe6hXg49Syayh+kpB0EWNbR5AYDQXtSM2Z5H2NxXaVXanKSYEz
+	 SBd+0o8bXnV74cUZswKkONEct80ZjoRjoKJ8UNmQOi6wp9PQvH4k5r4tua+SgE+N/V
+	 BctaX2gJkPrmbOJ6jx0hkBXUvPP+0KZ74GiigWgj97f1piQ8mQwRgHlOs3jNxYXb0I
+	 UYjS92gLPkmiBdLNcfRlb+m+uSVk7rt7JmStzs6FdHilTKQ6B4oKsEmNITKY6LXHSe
+	 ItwnZTlvKwYOWuiP/eerITSyU5OmUMVEhT4seVo4CJqGSu2pun3Q1+/bOGn+5lyXu+
+	 pc7wx2JY9KUgA==
+Date: Mon, 28 Dec 2026 11:59:16 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC 14/48] thermal: qcom: temp-alarm: Support devices
+ created by the PMIC driver
+Message-ID: <20261228115916.3761020c@jic23-hlaptop>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-14-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+	<20261227-b4-spmi-pmic-flat-v1-14-b3488aad9392@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,62 +90,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The PHY status reports the carrier frequency offset of each path as a
-signed byte, but path_cfotail[] is declared as u8. A small negative offset
-therefore turns into a large positive one: -3 (about -7 kHz) is read as 253
-(about +617 kHz).
+On Sun, 27 Dec 2026 05:55:18 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-rtl92ee_dm_dynamic_atc_switch() trusts this value in station mode and moves
-the crystal trim to its maximum, away from the frequency of the AP.
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> The driver depends on the device node of the function for the register
+> base and the interrupt. This prevents it from being used by the PMICs
+> which describe all their functions with a single device node, like
+> PM8008. The temperature alarm is created by the PMIC driver there and
+> has neither reg nor compatible properties.
+> 
+> Get the base from the platform device resource if there is one and
+> replace the module alias with a platform device ID table.
+> 
+> There is also nothing to specify the trigger type of the interrupt for
+> such devices, in which case it is enabled without selecting any of the
+> edges and never fires. Use both edges by default, as most of the device
+> trees do. The type specified in the device tree still has a priority.
 
-Declare path_cfotail[] as s8, as rtl8723be does. Change rtl8188ee too to
-keep the drivers consistent; it does not read the field.
+This seems very odd..  If it is a fundamental characteristic of the device
+that both edges is correct, then fair enough but I'd probably expect
+to see a bunch of fixes to DT to first bring all trees inline with that.
+If not, then there is a reason to set it and in your conversions you
+are going to run into that.  Therefore a way to provide that info is
+a necessary precursor to this series.
 
-Found by reading the code.
+Mind you, I'm not immediately seeing why you can't just wire it through
+in the IO_RESOURCE_IRQ magic bits for trigger type. Is the point
+here that the mfd parent is irq chip so there is no firmware anywhere
+and you have decided to fill in the details here rather than in the
+mfd? I think I'd do it when adding the resource (so in the mfd)
+mostly to bring those inline with what happens if there is firmware.
 
-Fixes: b1a3bfc97cd9 ("rtlwifi: rtl8192ee: Move driver from staging to the regular tree")
-Signed-off-by: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
----
-v2:
- - change the type of path_cfotail[] to s8 instead of a cast, in rtl8188ee
-   too (Ping-Ke)
- - drop the Assisted-by tag (Ping-Ke)
+Jonathan
 
-v1 gives the same value and was tested on a router with an RTL8192EE
-(big-endian MIPS, Linux 6.18) as a station, together with other rtlwifi
-fixes: the connection is stable. v2 is only compile-tested.
 
-v1: https://lore.kernel.org/linux-wireless/20261227205916.6023-1-i.t.akhmetshin@gmail.com/
 
- drivers/net/wireless/realtek/rtlwifi/rtl8188ee/trx.h | 2 +-
- drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+> 
+> The interrupt is named after the device node, which now can be the PMIC
+> itself. Use a fixed name, matching the node name required by the
+> bindings.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  drivers/thermal/qcom/qcom-spmi-temp-alarm.c | 35 ++++++++++++++++++++---------
+>  1 file changed, 24 insertions(+), 11 deletions(-)
+> 
+> diff --git a/drivers/thermal/qcom/qcom-spmi-temp-alarm.c b/drivers/thermal/qcom/qcom-spmi-temp-alarm.c
+> index 9fb63fa36fa7..4b047587fe30 100644
+> --- a/drivers/thermal/qcom/qcom-spmi-temp-alarm.c
+> +++ b/drivers/thermal/qcom/qcom-spmi-temp-alarm.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/err.h>
+>  #include <linux/iio/consumer.h>
+>  #include <linux/interrupt.h>
+> +#include <linux/irq.h>
+>  #include <linux/module.h>
+>  #include <linux/of.h>
+>  #include <linux/platform_device.h>
+> @@ -758,13 +759,12 @@ static int qpnp_tm_init(struct qpnp_tm_chip *chip)
+>  static int qpnp_tm_probe(struct platform_device *pdev)
+>  {
+>  	struct qpnp_tm_chip *chip;
+> -	struct device_node *node;
+> +	struct resource *res;
+>  	u8 type, subtype, dig_major, dig_minor;
+> -	u32 res, dig_revision;
+> +	unsigned long irq_flags = IRQF_ONESHOT;
+> +	u32 dig_revision;
+>  	int ret, irq;
+>  
+> -	node = pdev->dev.of_node;
+> -
+>  	chip = devm_kzalloc_obj(&pdev->dev, *chip);
+>  	if (!chip)
+>  		return -ENOMEM;
+> @@ -777,9 +777,14 @@ static int qpnp_tm_probe(struct platform_device *pdev)
+>  	if (!chip->map)
+>  		return -ENXIO;
+>  
+> -	ret = of_property_read_u32(node, "reg", &res);
+> -	if (ret < 0)
+> -		return ret;
+> +	res = platform_get_resource(pdev, IORESOURCE_REG, 0);
+> +	if (res) {
+> +		chip->base = res->start;
+> +	} else {
+> +		ret = of_property_read_u32(pdev->dev.of_node, "reg", &chip->base);
+> +		if (ret < 0)
+> +			return ret;
+> +	}
+>  
+>  	irq = platform_get_irq(pdev, 0);
+>  	if (irq < 0)
+> @@ -794,8 +799,6 @@ static int qpnp_tm_probe(struct platform_device *pdev)
+>  			return ret;
+>  	}
+>  
+> -	chip->base = res;
+> -
+>  	ret = qpnp_tm_read(chip, QPNP_TM_REG_TYPE, &type);
+>  	if (ret < 0)
+>  		return dev_err_probe(&pdev->dev, ret,
+> @@ -876,8 +879,12 @@ static int qpnp_tm_probe(struct platform_device *pdev)
+>  
+>  	devm_thermal_add_hwmon_sysfs(&pdev->dev, chip->tz_dev);
+>  
+> +	/* MFD cells do not specify the trigger type */
+> +	if (irq_get_trigger_type(irq) == IRQ_TYPE_NONE)
+> +		irq_flags |= IRQF_TRIGGER_RISING | IRQF_TRIGGER_FALLING;
+> +
+>  	ret = devm_request_threaded_irq(&pdev->dev, irq, NULL, qpnp_tm_isr,
+> -					IRQF_ONESHOT, node->name, chip);
+> +					irq_flags, "temp-alarm", chip);
+>  	if (ret < 0)
+>  		return ret;
+>  
+> @@ -892,7 +899,14 @@ static const struct of_device_id qpnp_tm_match_table[] = {
+>  };
+>  MODULE_DEVICE_TABLE(of, qpnp_tm_match_table);
+>  
+> +static const struct platform_device_id qpnp_tm_id_table[] = {
+> +	{ .name = "spmi-temp-alarm" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(platform, qpnp_tm_id_table);
+> +
+>  static struct platform_driver qpnp_tm_driver = {
+> +	.id_table = qpnp_tm_id_table,
+>  	.driver = {
+>  		.name = "spmi-temp-alarm",
+>  		.of_match_table = qpnp_tm_match_table,
+> @@ -901,7 +915,6 @@ static struct platform_driver qpnp_tm_driver = {
+>  };
+>  module_platform_driver(qpnp_tm_driver);
+>  
+> -MODULE_ALIAS("platform:spmi-temp-alarm");
+>  MODULE_DESCRIPTION("QPNP PMIC Temperature Alarm driver");
+>  MODULE_LICENSE("GPL v2");
+>  MODULE_IMPORT_NS("IIO_CONSUMER");
+> 
 
-diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8188ee/trx.h b/drivers/net/wireless/realtek/rtlwifi/rtl8188ee/trx.h
-index aae654b..0517bf5 100644
---- a/drivers/net/wireless/realtek/rtlwifi/rtl8188ee/trx.h
-+++ b/drivers/net/wireless/realtek/rtlwifi/rtl8188ee/trx.h
-@@ -568,7 +568,7 @@ struct phy_status_rpt {
- 	u8	cck_rpt_b_ofdm_cfosho_b;
- 	u8	rsvd_1;/* ch_corr_msb; */
- 	u8	noise_power_db_msb;
--	u8	path_cfotail[2];
-+	s8	path_cfotail[2];
- 	u8	pcts_mask[2];
- 	u8	stream_rxevm[2];
- 	u8	path_rxsnr[2];
-diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h
-index 4c6cf4f..2f070a7 100644
---- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h
-+++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h
-@@ -504,7 +504,7 @@ struct phy_status_rpt {
- 	u8 cck_rpt_b_ofdm_cfosho_b;
- 	u8 rsvd_1;
- 	u8 noise_power_db_msb;
--	u8 path_cfotail[2];
-+	s8 path_cfotail[2];
- 	u8 pcts_mask[2];
- 	u8 stream_rxevm[2];
- 	u8 path_rxsnr[2];
