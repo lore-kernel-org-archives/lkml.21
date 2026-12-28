@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798487538;
-	b=Gjk8jNm1jY3cWk2D5tBN43JUS82+6KXv95kG+OjfYXQ/xDq7oIk0C9gbL7cyi9JcQPWv
-	 pZ6+mDsoUdYmr/sxh7vtSCqqTJK5M1bW4EOdf/AD17SFJgzF5Rokt/EdbtumPxFV785oQ
-	 gMnIUWyZ/LUgWB2pTaKfhxdn2leeQ2WaUU5yfX09fgrSrwj0Z7qtG/m7yVbxlhlStypo1
-	 cdm3VxUT+TTXrDDFWT6G2VSQLSUafvyV/cjyaGBzGP9wMygVgiiJGzBrUofiZVGphLuGc
-	 HB9Fusjq8oFaVenZSb+C+Wj0piGUx3nZc5nwjxl1ycyfIuzJzoAR3zEtEneAMZIK6RQ==
+	t=1798487565;
+	b=ILuPMC/SNNWDBAEvvepuhhelKIlurop+ATwr6fUfI+EvKdABpXkmdJneqYMv5r0vN4g1
+	 SC8EIC2UV3HYGH1rjAO+QfiHvv0PRMlBKu4UPy/Ur2ABFjN723bdMe8ItHeomIQkih/89
+	 hePpInhzKeyDFrE7/WTjkAd7dQ/GwZ5wvw/UP+0JAScas9N5V7czFP1gigPHNwactNkXA
+	 JMaIVirWGd5U/V6iLCchIlT63dD4UlJpLNBnUkapA1O0YI4ovFvVTpEXJ9SmgR/AX8YnJ
+	 pxcRqEmHlV627mcQkskYhVi5P8xzLE8hgFnt8WHh62w7dbg7NGeM8xf7+GObosGRigA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798487538;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/WzOEsUv5N/PRM8JSHHYfXuv90eqV1UVl6HFpAynEEw=;
-	b=Q/hD0LXBeDar5ax65WWldbVkVjQciZRkfwPcs5p9nEAGno0uOErDrFYVknDjz1RenYzM
-	 bXsP8SaDW/LwF+J1BAgtRZu87Z+G2KCtQ29DSGpfHD1u27iZ9Q0kf4gXw5V3JMkNZYQ8A
-	 1aeN6EKWCBhshmLHFoAv9cQ1Hw99fnG1CNxkjGAh8gSLIA65BoxGsUJhNCnfWKySB3cUa
-	 pV4Hd1k7fsrYnxRcokZrFb9kaDpGdI/QcHeaiW0ub4lLH7jZ79AWNHGHPmSNR0aBwlkzh
-	 ud1qYfBa1S4sL0SPi/a6w53K/KXMUm8syM0682O40+gao1+zKi+XcY6zfVh+lDeLWVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798487565;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=D6Y0lnz2hNKadU8Gqzf+Y0gWofGNNiwljNkFxl9cPtI=;
+	b=X27LE54zmfXm+i21HtRrNbO4Ji2JFMS069i1mGhPFV/G/JYfbl9/g7BtVeeOuJXsQdSG
+	 98G8eYik7srNfDt8tQLJ9nxdF1OUyguW+h5BXDJeFlrdAuDzCREQBd9kHOFwuaIgfp7EN
+	 PUcftl2eVjexnIrRvPaxs6pdprCKyAtHsx5hHY/yvGPk6RLYUOhjHp1Zz692/r2/OIo1c
+	 Ng2pOTJi9t+u0Wim89aHk1Axwy8vFwS5xpT9v6aE1kAalGoONRqgUsODZn+Hi5fG0flJC
+	 QZ03Vrj1omPpcI4hDdntNoTr4RSgZypaVDWD5BfkrbOxaf0WV6seffvivbCr1N4V8vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0kI96FPs;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6896F606A683;
-	Mon, 28 Dec 2026 19:52:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6896F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2pn5wSxi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E67606A31F;
+	Mon, 28 Dec 2026 19:52:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=0kI96FPs
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id CA31DC9314; Tue, 29 Dec 2026 04:52:15 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798487535;
-	bh=BX2r/lQOAd92aR6n7MjUuop9+Jr5tepLulIW2gNdF1Q=;
-	h=From:To:Cc:Subject:Date:From;
-	b=0kI96FPsmPPXplpUeDyvVeRYE4RC5u+w+MiVyG2vXoZdacHOwly6doyHBqzi7GoxQ
-	 RmM8eFAwm4eEqcV/7c7oxFi69d8HyVSdtiXLieensXvFo/0U3FufRGH20NoBVLc73s
-	 2OZG5wv2hwQHbwX9XePsOIsDwOQbUK6NHLv4vw7kML62cXSGc1NdOrqj0tsAfEzvcg
-	 eB27GPpyxKyueX0uVlFFj0aW0tlQByHlJanBFTbdHir17R9g4wNsZ/kX139SmN4X7q
-	 +q6FF1JlVMOGsBhOSHKnmSv/ddPsxhkcQB5xNpwgRkGRirj/weYHZ9Ij2lHyzhQdxC
-	 XNHtQxw+xs74w==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH] fs/ntfs3: refuse a hard link to a symlink or junction to a directory
-Date: Tue, 29 Dec 2026 02:45:39 +0900
-Message-ID: <20261229-ntfs3-link-dir-1@snowrabbit.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2pn5wSxi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02B3C1F000DA;
+	Mon, 28 Dec 2026 19:52:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798487565;
+	bh=D6Y0lnz2hNKadU8Gqzf+Y0gWofGNNiwljNkFxl9cPtI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=2pn5wSxiPE/lAhXsi/fLpO+elfbrldI+9ScFJTO/Qv3EEZ48B1DDdD4QrzilEJlbg
+	 MqCmKY/I5awbGG9o2snRVgA9EZEiMsYEnr+hfQw6DyXVH6joxXLQpe8RO7W7i1Ikmb
+	 HcaXt6+94IhFO9Mz9iqqCX24xxIctwVP4jHr0dtg=
+Date: Mon, 28 Dec 2026 11:52:44 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Cc: shuah@kernel.org, kees@kernel.org, linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Aleksei Oladko
+ <aleksey.oladko@virtuozzo.com>
+Subject: Re: [PATCH v2] selftests: do not override CFLAGS set by the build
+ environment
+Message-Id: <20261228115244.44217272e6920de87e680ce9@linux-foundation.org>
+In-Reply-To: <20261228103937.3796930-1-eva.kurchatova@virtuozzo.com>
+References: <20261228103937.3796930-1-eva.kurchatova@virtuozzo.com>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,65 +57,20 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Windows keeps a symbolic link to a directory, and a junction, in an MFT
-record that is a directory with a reparse point.  ntfs3 shows it as a
-symlink, so the S_ISDIR() test in ntfs_link() lets it pass, and link()
-gives a directory record a second name.
+On Mon, 28 Dec 2026 12:39:36 +0200 Eva Kurchatova <eva.kurchatova@virtuozzo.com> wrote:
 
-I made such hard links on a volume from Windows Server 2025, for two
-symbolic links to a directory and two junctions.  Back on Windows, one of
-the two names of each could not be opened any more, "The disk structure is
-corrupted and unreadable", while the other name still worked.  It was the
-same names in each of three runs.  chkdsk found no problems, so it does
-not repair them.
+> Some kselftests Makefiles assign CFLAGS using 'CFLAGS=...'
+> which overrides any CFLAGS provided by the build environment.
+> 
+> If the environment set flags, overriding CFLAGS may result in
+> inconsistent compiler and linker options and cause build failures,
+> for example when building PIE binaries:
 
-Windows does not make such a link itself: "mklink /H" with a directory as
-the target fails with "Access is denied".
+Thanks.  Sashiko reported a couple of significant-sounding things but
+for some reason it doesn't appear to have sent out an email:
 
-Return -EPERM as for a directory.  Look at the record of the file: with
-"ads", link() on a stream of such a link adds the name to that record
-too, and Windows then fails to open the junction in the same way.  A
-hard link to a symlink to a file, which is a file record, works as
-before, and so does one to a stream of a file.
-
-"cp -al" of a directory with such links now gets "Operation not
-permitted" for them and copies the rest.  Until now it made the links.
-
-Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
-Cc: <stable@vger.kernel.org> # 7.3.x
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
-Before 7.3 there is no ni->base and no inode for a stream, and the test
-is "ni->mi.mrec->flags & RECORD_FLAG_DIR" there.
-
- fs/ntfs3/namei.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/fs/ntfs3/namei.c b/fs/ntfs3/namei.c
-index 41a19b0e5..0eb126e64 100644
---- a/fs/ntfs3/namei.c
-+++ b/fs/ntfs3/namei.c
-@@ -143,6 +143,14 @@ static int ntfs_link(struct dentry *ode, struct inode *dir, struct dentry *de)
- 	if (S_ISDIR(inode->i_mode))
- 		return -EPERM;
- 
-+	/*
-+	 * A symlink or junction to a directory is a directory record.
-+	 * The new name goes into the record of the file, for a stream too,
-+	 * and a stream has no record of its own.
-+	 */
-+	if (ni->base->mi.mrec->flags & RECORD_FLAG_DIR)
-+		return -EPERM;
-+
- 	if (inode->i_nlink >= NTFS_LINK_MAX)
- 		return -EMLINK;
- 
-
-base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
--- 
-2.54.0 (Apple Git-157)
-
+	https://sashiko.dev/#/patchset/20261228103937.3796930-1-eva.kurchatova@virtuozzo.com
