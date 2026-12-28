@@ -1,78 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798429264;
-	b=aWt0qd9oanFifUFfWEFsnPPRgLFUYOvdNti7xPmPllDujKwXPg7cBWb1F4XFt111lRB0
-	 0qmNScLC/3eePKZtSvvzIowFhBeXNKfsM5qaO+EgLaDFjrU5WFTB0a9SwGDe99WEdo1bD
-	 LjWfVQLy8tpgJxHPU8UcHyngf3pb6sN6wnJmXkh7/CIsXwkgdCNroBqgrBFvPLR6SFXfs
-	 Z5vTHvVOXg1jVStsxz6Qt4lqKxSZPuf4FWViwF7N2Obf8yxd04q30b/WS30TNvQVjRbyg
-	 UP9hnzWtq1ScCfoHUjRvRiq6fNiCZlcwbGl3V4rt3UiZ/IK+CRXWv0Ht7FIHJyLc6kg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798429264;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=j3sJ7+0Gey9mpFb7fXXW/APZw+uLhQHowHy0Smr1c0g=;
-	b=3vnFAko+t8jPrQFmsmjsb+PdKaDrYe353V7k5Szq8XS/dbED6zii9v5I3eCHwH9IB64S
-	 3wRKEPp2L8wj+N8WBYvpApF3x+GsS2Zb+68Z2wK/MPfyQ62flowRWxdiIGLYkYEECPG7v
-	 vQSj6iM33pIImPyCAQHV458Mwz0sqwZTP8JKJlxlRqnkX+EWV8tzIl9RBZpO/6Vbx2+z8
-	 O7z49s38T73COWxJUBokuoScBqSdhVuJ1LslW3BLA2+ecWqKFYP4Jmb5J0kS+tf9FBee2
-	 v5pAmnhorGTQlyo/zKZyTJzU+OV0D9DDmdqYkHUNaJQPpJbTWFnLu1aOeMQXJ65CUMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGwfTRb0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798429265;
+	b=tgsE2Ksm/rDnIeq5tJqrRsG7HdxgARYNohoip+iKhCzfkSo3LUk85WZIdHmymT2QSqjY
+	 muCfSEyzDfzRx5DCpSIBWJqdmBmjGdvZjWEpfV5jWbEImo1N4JKHJosnuXTiWKsIClg3n
+	 aFSUsNX/osUgxfA5/r2mF3mQyEmLFBhwUBtR4ZlrgEZtdCk35hKbXMS66/pAO70YyA9Yo
+	 YjswogFtkW1YsCUX4uHGQ73wgOMIhn+SBTRAeYvSHRAMc2RZZJ78T0DRKz35MGSNwdRye
+	 tu5W5TQolT6jf/Y4ZefyCTJZz0p6xXkoejwZHOVDCGqRxNFHdUXSWA9s4xgmqu1P5iw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798429265;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ldwT9aesmQZJ/VyjU6pZxxU9cAz24FsxhS76isiyB/o=;
+	b=Y4kbIq9rq2Ik8xRRaIM1dFexqMXwg9UELiv18RgZxKTvdeOyXUqqNxiYdBNKsGFHoh1K
+	 KogF8bpHQfIF7ikJ5V5nyU15+UFvjs+b3ckw94B8SqB/5wJr3fhMyuJPIcV1T1O8etbmY
+	 oWIpAAnbtUzrxZifRG6MDVcu4cQwh+Ll1Xx8sdvQUH0dxDl30nOFKigTmgzExtd2/oVx0
+	 7SjU7erAcsXWh+/tB+VFkYxB9E2CtUp3uOYo80a9XpUD7/fau65OM5xkUaNYIRCACDmxD
+	 2Bro+uIKWXGcXe/tyUsen7LzrxmcQsxsqR89O8QzidIJILm7kKOCGZo9UEvCqosydCA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sifive.com;
+	spf=pass smtp.mailfrom=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=FIrMxy0A;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBE9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63CC606A684
 	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:41:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C63CC606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGwfTRb0
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798429264;
-	b=v/gY2AtZK0mitS4XyPs2VSGRHa9bqArLhGlV+q+E898TzI60BGG9FOOZruAs4Hwf8zxW
-	 sPBXqWzkJQoApWzXTJ6OL/77eATJVXeAnb8YauZ9H5XEoZ1QeJpd3l4EkDRn+DDLrd+4P
-	 OkwprqZ7+Ko3KKoHoQNfuU3Pg9ETx+rjt2gskJ0OAbq4/Ed6PHS9MeIU8JBe+fSVf6ntz
-	 XTXQCnVHzYTXgJbPXKE5fBxSsWlLd7ADHTyNt4FPMi1xvzfSwssgu3aRSL0S+ohoH6Wqi
-	 c5nOuPTyc/NYW9gTT3euvZUTERZhNnbC91bBKLowl+izFrB5WP4JrPErdlox075LXhA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798429264;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=j3sJ7+0Gey9mpFb7fXXW/APZw+uLhQHowHy0Smr1c0g=;
-	b=S5IugZJ79M3BpjtLGIr+b+o4yQci/UM3uB7LXdqgJ/8VF+ZT+ocIPmzuIM7BXEpg5qsg
-	 7w2hwkH5t9mZizw+5LiOJt03rR20iOE2xaQEED17F0s62NuoKfVit4Oelzgjfb+gXbXwK
-	 CQkbyw2SyDeBta4+hnvl/d7tJas6sckJ4dAoWSW3l+5X/36I4wYvbmtI3Rydx3mHBgFVv
-	 yX7CNEXkzmvPj+azOaqUk0NuGgfm5e4F1sr9xJuPMIm8m2cC4aGwdHGR2naShen86Pa0h
-	 e/UggOoPLtuIzoxMAj2dYn90QDKL7oKqHQlZ6tCxxnHzOcZDF559d2uWA1UG0NqpSYQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 439041F000DA;
-	Mon, 28 Dec 2026 03:41:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798429264;
-	bh=j3sJ7+0Gey9mpFb7fXXW/APZw+uLhQHowHy0Smr1c0g=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=EGwfTRb0HqwkhLB34spElbKx/IsxUbBlY3Gkct3jtu3wrMtw62OxKj/5WkdFS2fcW
-	 zl+ZmMyDPeQxwsgMVFmH0IIGbB/ZZz4I9HbLDkP1EKYsiJZv1VJjHStL36Lje3gUNO
-	 xK64+31eVX0cp90Hlndntvog47kvplzggryhnrw/oJV35aRDyWZfrgziGdwvLZtOZE
-	 uXV/jnsaeNzpDPF15f7VLWf151XkSOFWA4NObzT0UpsCpG0i5+oIIBI/BeAbnJI+Hm
-	 TEAkb5dJqweiW5Pcu6ZrkSQoZbbubxTTQDCtCJkhNxjqpV3kkHh56kPtZMmQqggTO2
-	 NWQ9oxc62EEdg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8F36F58267;
-	Mon, 28 Dec 2026 03:41:02 +0000 (UTC)
-From: Ram Jhydell Balala via B4 Relay <devnull+rjbalala.thefrontier.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 11:40:01 +0800
-Subject: [PATCH] lib/tests: convert test_memcat_p to KUnit
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=FIrMxy0A
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1cd844d8719so888604c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 19:41:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1798429264; x=1799034064; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ldwT9aesmQZJ/VyjU6pZxxU9cAz24FsxhS76isiyB/o=;
+        b=FIrMxy0A/HZHKx05X5hZ/Np1MQbxHUl7g4k6nIYHwKhy2OA+jpBpd70iNhffOSnKsG
+         YF3obzLzAH55rZpiKbAEOJAKrP0HCn3Xyxr29Twioh/7Hx3c6tlzSz9N+YL+BwVsseyn
+         xgPKz5F/gd9KsnVkwlRMbZ4WZS6tl3rnIW5Pq/m4Ty00hOk8Z4gJAD85woFpiamKVhbB
+         tGl2GugTLhBQNEwNRqLAH+h7UG1t5dP2dqvp23We4GpzN3oQIJHlfEs6nqDrJXifWZxH
+         PM5IpIesXrb9Y3vhGrnYaQYwQislFl8NZHb1RPrbiueuv8DQ5Aa36dVgoZaZlScE+Zou
+         wKlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798429264; x=1799034064;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ldwT9aesmQZJ/VyjU6pZxxU9cAz24FsxhS76isiyB/o=;
+        b=na/hsgg9pTjMOmW0J6i7rmJj4CQE8qhlkwote4J7fxFJFWNTidGjjb1NiLb6tVX6mX
+         WTsrbuS0X/5eCu733Pb5MyQWIq+6L2HVRmyZY0hi8QhVAwTLjhaTUVk4JjENGFHKbYGZ
+         2P2D/aZgl08GG13vZc8VrqNmqEkWsa7i6zWfNtS8UhIa5U0EVp9fBI1TaivTtB/2q2QR
+         eCuUtsZIQQjtVmR0ydohEbrlJ7ze0FAr0b+v95zXNYGnvJkj0uxKnpnkBKLMDw6f6b+4
+         VuGWxRVpsrA1uBoQKcnvLK5NfgZFIcKelvPsuQSMkmIDOiJARi3SvX0fXJJjy9HFBWdM
+         9Rrw==
+X-Forwarded-Encrypted: i=1; AL+hErFfrfeg2gJfgoOqSL5cLA/2KXMAcOwz/1sijKdRmnqQ5ZW8kRfqmtj3p1BnX29CXg9SZ7jPhPyVUB6UXnw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZ6MjNZVc4Jr85OxCxjDE2tk4uYgXM3FRoQ/LRcw1lE77R8Bmz
+	koPxCRMsu2trsqOm+pfwJqkZ6zBgAJ1OZvUJ/E9dWXRhq8QTalHLJWg4pFjA4EWpbp4=
+X-Gm-Gg: AZFdTZdYLHjydVVIFbD/PCIeHoIIVUxra1FXjC4v6a3uBx/5U/ch0BVoTo1SzXjeUFa
+	L7DW5ESQmgVsj02LWGWMD5aLndVwHSL34sRBCEwsXhQhcrvS4LGr2vS6mfqHZNs0xf+JFzqpno5
+	8c/Z7CGvKhtR0og+AR9rJE9VscaR0Cv5n8/SToGH1Fm7soPybh/VZu83E82B96skEmtOjghy96v
+	2ZLByE330Frq8fHKlSRMrkaWOimlquuzXrtJKE2J5ePxn4mqhdiR7o3mUX60egkJQOXxxBDTpf9
+	dElRoJx6lG/DryhZho6F68BMyByuk9xHKxygu/6Qb3b//oTWuNSXLWBtFSYDxjY+39fIRj0kbLe
+	c87T4QNQThFkgNVxp6q58EAeBYvFhhBeqkq9BzcXc3JqLP/TtX9e3NVw2FtNp2md7K/o9SIMYfv
+	ObomDZw59r3N+xqRinTnFWQm65+xOYfCUoC0Y1Z44A4KD3sYpdUBSWrRArn7DEa9IFKI9q04/jL
+	zOnyrDROcEwikKC6JHv9FNso154e9b2RXLK93Z7jjFMb4lvj4R7SverEXVEcfQOa1m+HMLXPVL7
+	SwkhXdyaZvTsv8S+ygTIu/QNs4NEVRZHoUPW4zONtm83BdwFruG53B8QAz4ONII=
+X-Received: by 2002:a05:701b:4186:10b0:1bc:64fe:a247 with SMTP id a92af1059eb24-1c9b731bd69mr18361121c88.25.1798429263782;
+        Sun, 27 Dec 2026 19:41:03 -0800 (PST)
+Received: from sw04.internal.sifive.com ([4.53.31.132])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm68811164c88.2.2026.12.27.19.41.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 19:41:03 -0800 (PST)
+From: Zong Li <zong.li@sifive.com>
+To: tomasz.jeznach@linux.dev,
+	joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	mark.rutland@arm.com,
+	andrew.jones@oss.qualcomm.com,
+	guoren@kernel.org,
+	david.laight.linux@gmail.com,
+	zhangzhanpeng.jasper@bytedance.com,
+	yang.yicong@picoheart.com,
+	nutty.liu@hotmail.com,
+	iommu@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org
+Cc: Zong Li <zong.li@sifive.com>
+Subject: [PATCH v19 0/2] RISC-V IOMMU HPM support
+Date: Sun, 27 Dec 2026 19:40:57 -0800
+Message-ID: <20261228034100.3734698-1-zong.li@sifive.com>
+X-Mailer: git-send-email @GIT_VERSION@
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,347 +111,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-memcat-p-kunit-v1-1-1826184aaa8d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+1AnBqVXKV0IWaqg5hKYkUQ7
- 17oO8C7UDSbFgS6kPWwYp+EQHVFGOchTcoWEQjipK1Fel51HYedN16+yXaOXePFP/rGuRYVYcv
- 6tvMfPl/3/QMkNORWYAAAAA==
-X-Change-ID: 20261228-memcat-p-kunit-d74525384006
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, kunit-dev@googlegroups.com, 
- Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798429261; l=8935;
- i=rjbalala.thefrontier@gmail.com; s=20261226; h=from:subject:message-id;
- bh=0U6Wa9aYdUwjYzsNitj92SEr7a3N3XyKbNjyc+3gsbQ=;
- b=mTR4m0HPegowhMyleC24UYV8FTc5RXBM7gaEOx5SKcih61Xho/3s2DWozY5yv+YRIdq4BZoR0
- OuZLmSu/6t0DGbYplk8A/v7a9klqQCBekMWRPj/CN3stVSEIpNN2att
-X-Developer-Key: i=rjbalala.thefrontier@gmail.com; a=ed25519;
- pk=s3HXxlLBzG3qmaiRTitDiqOwxXR3yGnMA9nGlBePHxY=
-X-Endpoint-Received: by B4 Relay for
- rjbalala.thefrontier@gmail.com/20261226 with auth_id=1996
-X-Original-From: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
-Reply-To: rjbalala.thefrontier@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
+This series implements support for the RISC-V IOMMU hardware performance
+monitor.
 
-Convert the legacy runtime test module lib/test_memcat_p.c into a KUnit
-test suite at lib/tests/memcat_p_kunit.c.
+The RISC-V IOMMU PMU driver is implemented as an auxiliary device driver
+created by the parent RISC-V IOMMU driver. Therefore, the child driver
+can obtain resources and information from the parent device, such as
+the MMIO base address and IRQ number.
 
-Replace manual error-path kfree() cleanup with KUnit managed
-allocations (kunit_kcalloc/kunit_kmalloc), replace pr_err() checks with
-KUNIT_EXPECT_* assertions, and add edge-case coverage for concatenating
-empty pointer arrays.
+Changed in v18:
+- Update on_cpu before migrating the perf context
+- Use a per-CPU irq_work, so that a work never runs on two CPUs at once
+- Add a .shutdown callback to the PMU driver (hardening)
+- Quiesce the HPM counters and clear ipsr.pmip on every IOMMU probe
+All of the above reported by sashiko-bot.
 
-Signed-off-by: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
----
- lib/Kconfig.debug          |  12 +++--
- lib/Makefile               |   1 -
- lib/test_memcat_p.c        | 116 ---------------------------------------------
- lib/tests/Makefile         |   1 +
- lib/tests/memcat_p_kunit.c | 116 +++++++++++++++++++++++++++++++++++++++++++++
- 5 files changed, 125 insertions(+), 121 deletions(-)
+Changed in v17:
+- Rebased onto v7.4
+- Request the PMU interrupt with IRQF_NO_THREAD
+- Select AUXILIARY_BUS from RISCV_IOMMU_PMU
+- Defer the overflow update to the CPU the event was added on rather than
+  on_cpu
+- Fall back to the closest online CPU when irq_set_affinity() fails
+  (e.g. !CONFIG_SMP), and avoid rescanning CPUs on every online callback
+- Inhibit the counter while reprogramming it on overflow
+- Fix counts lost by ->stop() without PERF_EF_UPDATE
+- Skip ->read() when no counter is assigned or the count is up to date
+- Clear stale overflow pending bits in ->start() and ->del()
+- Reset counters, OF bits and ipsr.pmip on probe and on teardown
+- Reject config bit 63, and hardware without IOCOUNTINH.CY
+- Initialise on_cpu before requesting the irq and read it with READ_ONCE()
+- Fix IDA id leak when the HPM auxiliary device cannot be created
+- Quiesce the HPM counters and clear ipsr.pmip in riscv_iommu_disable()
+All of the above reported by sashiko-bot unless stated otherwise.
 
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index ad803ac4bd3a..ff6d6f2e777f 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -3424,11 +3424,15 @@ config TEST_DEBUG_VIRTUAL
- 
- 	  If unsure, say N.
- 
--config TEST_MEMCAT_P
--	tristate "Test memcat_p() helper function"
-+config MEMCAT_P_KUNIT_TEST
-+	tristate "KUnit test for memcat_p() helper function" if !KUNIT_ALL_TESTS
-+	depends on KUNIT
-+	default KUNIT_ALL_TESTS
- 	help
--	  Test the memcat_p() helper for correctly merging two
--	  pointer arrays together.
-+	  Enable this option to run KUnit tests for the memcat_p() helper
-+	  function, verifying that two NULL-terminated pointer arrays are
-+	  merged in order into a newly allocated NULL-terminated array,
-+	  including edge cases with empty input arrays.
- 
- 	  If unsure, say N.
- 
-diff --git a/lib/Makefile b/lib/Makefile
-index 3cccf03b443b..d40a7aa2dc36 100644
---- a/lib/Makefile
-+++ b/lib/Makefile
-@@ -96,7 +96,6 @@ obj-$(CONFIG_TEST_MAPLE_TREE) += test_maple_tree.o
- obj-$(CONFIG_TEST_PARMAN) += test_parman.o
- obj-$(CONFIG_TEST_KMOD) += test_kmod.o
- obj-$(CONFIG_TEST_DEBUG_VIRTUAL) += test_debug_virtual.o
--obj-$(CONFIG_TEST_MEMCAT_P) += test_memcat_p.o
- obj-$(CONFIG_TEST_OBJAGG) += test_objagg.o
- obj-$(CONFIG_TEST_MEMINIT) += test_meminit.o
- obj-$(CONFIG_TEST_CSD_LOCK) += test_csd_lock.o
-diff --git a/lib/test_memcat_p.c b/lib/test_memcat_p.c
-deleted file mode 100644
-index 62f1633b30f8..000000000000
---- a/lib/test_memcat_p.c
-+++ /dev/null
-@@ -1,116 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--/*
-- * Test cases for memcat_p() in lib/memcat_p.c
-- */
--#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
--
--#include <linux/string.h>
--#include <linux/slab.h>
--#include <linux/module.h>
--
--struct test_struct {
--	int		num;
--	unsigned int	magic;
--};
--
--#define MAGIC		0xf00ff00f
--/* Size of each of the NULL-terminated input arrays */
--#define INPUT_MAX	128
--/* Expected number of non-NULL elements in the output array */
--#define EXPECT		(INPUT_MAX * 2 - 2)
--
--static int __init test_memcat_p_init(void)
--{
--	struct test_struct **in0, **in1, **out, **p;
--	int err = -ENOMEM, i, r, total = 0;
--
--	in0 = kzalloc_objs(*in0, INPUT_MAX);
--	if (!in0)
--		return err;
--
--	in1 = kzalloc_objs(*in1, INPUT_MAX);
--	if (!in1)
--		goto err_free_in0;
--
--	for (i = 0, r = 1; i < INPUT_MAX - 1; i++) {
--		in0[i] = kmalloc_obj(**in0);
--		if (!in0[i])
--			goto err_free_elements;
--
--		in1[i] = kmalloc_obj(**in1);
--		if (!in1[i]) {
--			kfree(in0[i]);
--			goto err_free_elements;
--		}
--
--		/* lifted from test_sort.c */
--		r = (r * 725861) % 6599;
--		in0[i]->num = r;
--		in1[i]->num = -r;
--		in0[i]->magic = MAGIC;
--		in1[i]->magic = MAGIC;
--	}
--
--	in0[i] = in1[i] = NULL;
--
--	out = memcat_p(in0, in1);
--	if (!out)
--		goto err_free_all_elements;
--
--	err = -EINVAL;
--	for (i = 0, p = out; *p && (i < INPUT_MAX * 2 - 1); p++, i++) {
--		total += (*p)->num;
--
--		if ((*p)->magic != MAGIC) {
--			pr_err("test failed: wrong magic at %d: %u\n", i,
--			       (*p)->magic);
--			goto err_free_out;
--		}
--	}
--
--	if (total) {
--		pr_err("test failed: expected zero total, got %d\n", total);
--		goto err_free_out;
--	}
--
--	if (i != EXPECT) {
--		pr_err("test failed: expected output size %d, got %d\n",
--		       EXPECT, i);
--		goto err_free_out;
--	}
--
--	for (i = 0; i < INPUT_MAX - 1; i++)
--		if (out[i] != in0[i] || out[i + INPUT_MAX - 1] != in1[i]) {
--			pr_err("test failed: wrong element order at %d\n", i);
--			goto err_free_out;
--		}
--
--	err = 0;
--	pr_info("test passed\n");
--
--err_free_out:
--	kfree(out);
--err_free_all_elements:
--	i = INPUT_MAX;
--err_free_elements:
--	for (i--; i >= 0; i--) {
--		kfree(in1[i]);
--		kfree(in0[i]);
--	}
--
--	kfree(in1);
--err_free_in0:
--	kfree(in0);
--
--	return err;
--}
--
--static void __exit test_memcat_p_exit(void)
--{
--}
--
--module_init(test_memcat_p_init);
--module_exit(test_memcat_p_exit);
--
--MODULE_DESCRIPTION("Test cases for memcat_p() in lib/memcat_p.c");
--MODULE_LICENSE("GPL");
-diff --git a/lib/tests/Makefile b/lib/tests/Makefile
-index 65bab6f6542e..159030bf287b 100644
---- a/lib/tests/Makefile
-+++ b/lib/tests/Makefile
-@@ -47,6 +47,7 @@ CFLAGS_lineinfo_kunit.o += $(call cc-option,-fno-inline-functions-called-once)
- obj-$(CONFIG_LINEINFO_KUNIT_TEST) += lineinfo_kunit_test.o
- lineinfo_kunit_test-y := lineinfo_kunit.o lineinfo_kunit_second.o
- 
-+obj-$(CONFIG_MEMCAT_P_KUNIT_TEST) += memcat_p_kunit.o
- obj-$(CONFIG_MEMCPY_KUNIT_TEST) += memcpy_kunit.o
- obj-$(CONFIG_MIN_HEAP_KUNIT_TEST) += min_heap_kunit.o
- CFLAGS_overflow_kunit.o = $(call cc-disable-warning, tautological-constant-out-of-range-compare)
-diff --git a/lib/tests/memcat_p_kunit.c b/lib/tests/memcat_p_kunit.c
-new file mode 100644
-index 000000000000..e3b5e55d9935
---- /dev/null
-+++ b/lib/tests/memcat_p_kunit.c
-@@ -0,0 +1,116 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * KUnit tests for memcat_p() in lib/memcat_p.c
-+ */
-+#include <kunit/test.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+
-+struct test_struct {
-+	int		num;
-+	unsigned int	magic;
-+};
-+
-+#define MAGIC		0xf00ff00f
-+/* Size of each of the NULL-terminated input arrays */
-+#define INPUT_MAX	128
-+/* Expected number of non-NULL elements in the output array */
-+#define EXPECT		(INPUT_MAX * 2 - 2)
-+
-+static void memcat_p_test_merge(struct kunit *test)
-+{
-+	struct test_struct **in0, **in1, **out, **p;
-+	int i, r, total = 0;
-+
-+	in0 = kunit_kcalloc(test, INPUT_MAX, sizeof(*in0), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, in0);
-+
-+	in1 = kunit_kcalloc(test, INPUT_MAX, sizeof(*in1), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, in1);
-+
-+	for (i = 0, r = 1; i < INPUT_MAX - 1; i++) {
-+		in0[i] = kunit_kmalloc(test, sizeof(**in0), GFP_KERNEL);
-+		KUNIT_ASSERT_NOT_NULL(test, in0[i]);
-+
-+		in1[i] = kunit_kmalloc(test, sizeof(**in1), GFP_KERNEL);
-+		KUNIT_ASSERT_NOT_NULL(test, in1[i]);
-+
-+		/* lifted from test_sort.c */
-+		r = (r * 725861) % 6599;
-+		in0[i]->num = r;
-+		in1[i]->num = -r;
-+		in0[i]->magic = MAGIC;
-+		in1[i]->magic = MAGIC;
-+	}
-+
-+	in0[i] = NULL;
-+	in1[i] = NULL;
-+
-+	out = memcat_p(in0, in1);
-+	KUNIT_ASSERT_NOT_NULL(test, out);
-+
-+	for (i = 0, p = out; *p && (i < INPUT_MAX * 2 - 1); p++, i++) {
-+		total += (*p)->num;
-+		KUNIT_EXPECT_EQ_MSG(test, (*p)->magic, MAGIC,
-+				    "wrong magic at %d", i);
-+	}
-+
-+	KUNIT_EXPECT_EQ(test, total, 0);
-+	KUNIT_EXPECT_EQ(test, i, EXPECT);
-+
-+	for (i = 0; i < INPUT_MAX - 1; i++) {
-+		KUNIT_EXPECT_PTR_EQ_MSG(test, out[i], in0[i],
-+					"wrong element order at %d", i);
-+		KUNIT_EXPECT_PTR_EQ_MSG(test, out[i + INPUT_MAX - 1], in1[i],
-+					"wrong element order at %d",
-+					i + INPUT_MAX - 1);
-+	}
-+
-+	kfree(out);
-+}
-+
-+static void memcat_p_test_empty(struct kunit *test)
-+{
-+	int a = 1, b = 2;
-+	int *non_empty[] = { &a, &b, NULL };
-+	int *empty[] = { NULL };
-+	int **out;
-+
-+	/* Empty first array */
-+	out = memcat_p(empty, non_empty);
-+	KUNIT_ASSERT_NOT_NULL(test, out);
-+	KUNIT_EXPECT_PTR_EQ(test, out[0], &a);
-+	KUNIT_EXPECT_PTR_EQ(test, out[1], &b);
-+	KUNIT_EXPECT_NULL(test, out[2]);
-+	kfree(out);
-+
-+	/* Empty second array */
-+	out = memcat_p(non_empty, empty);
-+	KUNIT_ASSERT_NOT_NULL(test, out);
-+	KUNIT_EXPECT_PTR_EQ(test, out[0], &a);
-+	KUNIT_EXPECT_PTR_EQ(test, out[1], &b);
-+	KUNIT_EXPECT_NULL(test, out[2]);
-+	kfree(out);
-+
-+	/* Both arrays empty */
-+	out = memcat_p(empty, empty);
-+	KUNIT_ASSERT_NOT_NULL(test, out);
-+	KUNIT_EXPECT_NULL(test, out[0]);
-+	kfree(out);
-+}
-+
-+static struct kunit_case memcat_p_test_cases[] = {
-+	KUNIT_CASE(memcat_p_test_merge),
-+	KUNIT_CASE(memcat_p_test_empty),
-+	{}
-+};
-+
-+static struct kunit_suite memcat_p_test_suite = {
-+	.name = "memcat_p",
-+	.test_cases = memcat_p_test_cases,
-+};
-+
-+kunit_test_suite(memcat_p_test_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for memcat_p() in lib/memcat_p.c");
-+MODULE_LICENSE("GPL");
+Changed in v16:
+- Rebased onto v7.4-rc7
+- Add irq_work mechanism for IRQCHIP_MOVE_DEFERRED
 
----
-base-commit: f25f1bf7666d8caa94132a39f4d7508745176405
-change-id: 20261228-memcat-p-kunit-d74525384006
+Changed in v15:
+- Rebasd onto v7.3-rc6
+- Use devm_add_action() instead of devm_add_action_or_reset() for pmu
+  unregister. Reported by sashiko-bot
+- Move local64_set() before riscv_iommu_pmu_set_counter() in
+  set_period(). Reported by sashiko-bot
 
-Best regards,
+Changed in v14:
+- Rebased onto v7.3-rc5
+- Support sparse counters and the different width of each counter
+- Accecpt custom event ranges
+- Verify IDT supported in event
+- Add warning message if riscv_iommu_hpm_enable is failure
+- Remove raw_spin_lock for ->read() flow
+
+Changed in v13:
+- Reorder the registration of cpuhp action
+
+Changed in v12:
+- Rebased onto v7.3-rc4
+- Add raw_spin_trylock_irqsave for ->read() flow
+
+Changed in v11:
+- Rebased onto v7.3-rc3
+- Add riscv_iommu_hpm_disaable to destroy aux dev before MSI is freed
+- Fix CPU hotplug race risks reported by sashiko-bot as follows
+- Re-validate pre_count after reading hw counter
+- Move hwc-state into atomic critical section (pmu->lock)
+
+Changed in v10:
+- Optimize hi-lo-hi by do while for hypervisor case
+- Add raw spinlock for cpu hotplug race and IRQCHIP_MOVE_DEFERRED
+- Remove irq work mechanism for IRQCHIP_MOVE_DEFERRED
+
+Changed in v9:
+- Clear PMIP in irq handler on wrong CPU for re-triggering IRQ
+- Add a lock in offline_cpu to avoid cpu hotplug race condition
+
+Changed in v8:
+- Rebased onto v7.3-rc2
+- Add irq work mechanism for IRQCHIP_MOVE_DEFERRED case
+- Filter multiple cycle event case
+
+Changed in v7:
+- Rebased onto the v7.3-rc1
+- Remove raw spinlock
+- Check CPU matching at the beginning of irq handler
+- Add PERF_HES_STOPPED check before overflow handling
+
+Changed in v6:
+- Rebased onto the latest v7.3-rc
+- Use sysfs_emit instead of cpumap_print_to_pagebuf
+- Set up on_cpu and irq affinity by cpuhp callbacks
+- Change type of on_cpu from unsigned int to int
+- Reject filter operands of cycle event in event_init
+- Check return value of counter number and  masks in probe
+- Add raw spinlock for race condition (third commit)
+
+Changed in v5:
+- Pick up suggestions from sashiko-bot as follows
+- Fix event group validation for sw event
+- Bind IRQ to aux PMU dev instead of parent IOMMU dev
+- Clear OF bit when event is NULL
+- Improve hi-lo-hi patten
+- Add back IRQF_SHARED flag due to mismatch
+- Manage cpuhp and pmu register by devre
+
+Changed in v4:
+- Rebased onto v7.3-rc
+- Use is_sampling_event() instead of accessing vairable directly
+- Rename the matching name from "iommu.pmu" to "riscv-iommu.pmu"
+- Change the naming of PMU device for avoid ":" in PCIe case
+- Add suppress_bind_attrs attribute
+- Remove IRQF_SHARED flag
+- Set irq affinity to local CPU of IOMMU
+- Allocate ID by IDA for auxiliary device
+- Pick up suggestions from sashiko-bot
+
+Changed in v3:
+- Rebased onto v7.2-rc3
+- Use hi_lo_writeq/readq to access register
+- Pick comments from sashiko-bot as follows
+- Set IRQ CPU affinity
+- Remove IRQF_ONESHOT flag when request irq
+- Adjust cycle event check by checking event_id field only
+- Fix bug for group events verificaiton
+- Fix KASAN issue about casting 32-bit variable to unsigned long pointer
+- Clear IPSR pending bit before starting counter
+- Clear OF bit in event selector register in irq handler
+- Release irq by devm instead of explicit free_irq
+
+Changed in v2:
+- Rebased onto v7.2-rc1
+- Use hi-lo-hi mechanism to read counter.
+  Suggested by Guo Ren and David Laight
+
+Changed in v1:
+- Rebased onto v6.19-rc8
+- Pick all suggestions and feedbacks from v1 series
+- Add cpu hotplug implementation to avoid race enablement
+- Move PMU-related definition from header to c file
+- Change PMU driver to auxiliary device driver
+
+Changed in RFC:
+- Rebase onto v6.13-rc7
+- Clear interrupt pending before handling interrupt
+- Fix the counter value issue caused by OF bit in the cycle counter.
+- Invoke riscv_iommu_hpm_disable() instead of riscv_iommu_pmu_uninit()
+  in riscv_iommu_remove()
+
+Zong Li (2):
+  drivers/perf: riscv-iommu: add risc-v iommu pmu driver
+  iommu/riscv: create a auxiliary device for HPM
+
+ drivers/iommu/riscv/Kconfig      |    1 +
+ drivers/iommu/riscv/iommu-bits.h |   63 +-
+ drivers/iommu/riscv/iommu.c      |   80 ++
+ drivers/iommu/riscv/iommu.h      |    4 +
+ drivers/perf/Kconfig             |   13 +
+ drivers/perf/Makefile            |    1 +
+ drivers/perf/riscv_iommu_pmu.c   | 1344 ++++++++++++++++++++++++++++++
+ 7 files changed, 1448 insertions(+), 58 deletions(-)
+ create mode 100644 drivers/perf/riscv_iommu_pmu.c
+
 -- 
-Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
-
+2.43.7
 
