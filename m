@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798426532;
-	b=QNaoh0OuHb9VTyfBPHLK/FdS2VGWRfWWeUJ7eXkmmiyBEHhkx2FuEBWq43EDhzgo3RXU
-	 uWQAfwf7FPlc43hTx1Si27/eiRH25Ym4AgNb1gvemFnnw9NEGFEPfBTk1t4q16p/6bLfw
-	 eWIBTOL+owFGbHTxmBYemyg1rpbpOE22lDjfSgfQ58tJYI38r2FjOoJvaBomyivSreT9O
-	 L7qh/q3v7EwFxrthuIMKHdT0f63qtWCpTpds6jOwmqadqCEepAlgDr8Bhq2/EtA4f/RCh
-	 Cylaf2JmWqYKrxJiCcQjIzcMp/Ib9pv+cySK9wkh7DYDiTb7LhA9dM2odNdyH6/EWrg==
+	t=1798426546;
+	b=5U/egzX0gUWVB0BUsyPFZGzLj1IxNnAFgDXzbmqYD7syB8qRw6nibTiKPIuP+m3DXS+j
+	 1re2xV1N1U4UU4NkwjGDu/2qkALPw8OiYgqcwys+wzI7SgGg/0/Tah2IBfQl8jEhOPKEj
+	 gChh56odlJxvYSPfIp+OZYJXnOHN27ifQJWNV1Dc8b7QYPuCtweknXvBtXRsM0hfId8jH
+	 A7fmOp3tOXXGkn3LQnsq5uw/3lPOpaJhzm0sucsCGlKhpCU6xsyUcJwPfx/njTBcBFXj0
+	 QOYdjAKWPsJXqpJ+I99JsoPCFU09OEpOZKr+gh7NXKHCFZgqaxNo3IDesRi7hrhgj4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798426532;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=M//Dna/BvznXAspPOR159XX5BYrJgQz9QT/jCO596gk=;
-	b=AsuumB4UfXVVRtn3aBajruMSw82pMSsJwn+93P8ezomP/Q2P+qG8GviCIzjrOWkt1IAK
-	 wijbMfZzqVMVGew1d6ykjVGh8K6xBwLKkmThVPqttS1u37vobE8/FuzVGSoAYp3CsEEAT
-	 jsGbe9jR6+QUZ0rBbrcT3KTWO315apF52m4eRV8D6SfxfQz2nyiOgeQFrraDuMx4gXjLh
-	 Yaf8VCm1ZZqp4uXxSpBWIlmUP5S1iwH/uwmDnLQQxAdN16Nd7DSVu8pEzELHbeRPsScOa
-	 fyJiSIsvhwRk+I5VzxzAanNGnVDdoAFW0duajrE/7LWTVdzOYT+Flju0zwtGX0cll2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426546;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5ix1rYswSUKEgEupVx/I1n3Wynr0IMJKAjDGTC5v6lY=;
+	b=oSLa/c+VtKaGYWInKGTXw7u1DoC0exk3yIWXS6h2os/jOBG8C1QGVF77puIgk4CuJiQz
+	 x6h5Qpj5fx6m5wPoIjjrDyhlj2JGK+widdG9KfLD/MKdYZr/F9cFUYXjvWrJqcZYGjoXz
+	 OliKmk93Yzz0bUZoe1wFLTTrW6hGwbja+EH83xDXrawOk3eMtYEvfunlPe5dUwbn2mCfk
+	 Dl/yNdDiA0QOcrEApZbEimPH0i2db/RWFGAR6hkslDr8FUwjrWLLl800Fwd8COAoCQy8I
+	 cRPVkOJ5/NOurjky3aYJhD6522fSpVwClRNbdjNpmOqAByyFdCvhh8Axo+UNNhDhUIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="syHs/q9X";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZcGrnINo;
+	arc=none smtp.remote-ip=91.218.175.36
+Received: from out-36.mta0.migadu.com (out-36.mta0.migadu.com [91.218.175.36])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF08606A31F;
-	Mon, 28 Dec 2026 02:55:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968B8606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:55:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 968B8606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=syHs/q9X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E8351F000D9;
-	Mon, 28 Dec 2026 02:55:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798426532;
-	bh=M//Dna/BvznXAspPOR159XX5BYrJgQz9QT/jCO596gk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=syHs/q9X1U5NF7uhlQ2LVHT7TNEv41k2fJLiNtzRoGlWHUGYz1bQb+1FwFljs/knO
-	 PBqLZnkrzfOGB6EvGp8P9DvDG3LU/0lj1kXY6nH9z0dI5VQ70VrEpOhSPfRXI2xe5A
-	 FbiM73jdh2wm7ZJ2pLkkF+17b7fddFfgC2/GLW6I=
-Date: Sun, 27 Dec 2026 18:55:31 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Jan Kara <jack@suse.cz>
-Cc: Joseph Qi <joseph.qi@linux.alibaba.com>, Theodore Ts'o <tytso@mit.edu>,
- Heming Zhao <heming.zhao@suse.com>, Mark Fasheh <mark@fasheh.com>, Joel
- Becker <jlbec@evilplan.org>, linux-ext4@vger.kernel.org,
- ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org, Kun Hu
- <huk23@m.fudan.edu.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH] jbd2: guard j_sb_buffer in
- jbd2_journal_update_sb_errno()
-Message-Id: <20261227185531.db33e70d36d8ff4c246c144f@linux-foundation.org>
-In-Reply-To: <a7iwna3c5e55ym45huocja3ppkirkxb7norybk2uhloak7mxyd@l3e4353savv5>
-References: <20261219024256.504843-1-joseph.qi@linux.alibaba.com>
-	<a7iwna3c5e55ym45huocja3ppkirkxb7norybk2uhloak7mxyd@l3e4353savv5>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZcGrnINo
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7mWL7r7dcXLQnJtJv5Un5xyjtpIMeVT104EEaJe6KlE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798426542; v=1; x=1799031342;
+ b=ZcGrnINoe1tncd/iizL1HPZomNumVOpvvjxdZ/Np/3VKj2tDL2dRQHJJzXG8GanJ9O2RS0TK
+ lZ4mSzA7w0G8apYK9BTtptkuTzED11MG1gzQMnkr3CQDJYA+X9AATa7BR3jvP18SCtOFyS1Of9V
+ NGeE8LMCpHQTcwH0/c3lszSw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id efeff3d95529ebe8;
+	Mon, 28 Dec 2026 02:55:37 +0000
+X-Mizu-Trace-ID: efeff3d95529ebe8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <a96ea3cd-1d73-4da0-8fb3-d3c34059638f@linux.dev>
+Date: Mon, 28 Dec 2026 10:55:33 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,26 +57,123 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] module: load codetags before parsing parameters
+To: desmitry@gmail.com
+Cc: Kent Overstreet <kent.overstreet@linux.dev>, linux-mm@kvack.org,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Luis Chamberlain <mcgrof@kernel.org>,
+ Petr Pavlu <petr.pavlu@suse.com>, Sami Tolvanen <samitolvanen@google.com>,
+ Daniel Gomez <da.gomez@kernel.org>, Aaron Tomlin <atomlin@atomlin.com>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+References: <20261227-module-codetag-params-v1-1-f1d036a153fc@gmail.com>
+Content-Language: en-US
+From: Hao Ge <hao.ge@linux.dev>
+In-Reply-To: <20261227-module-codetag-params-v1-1-f1d036a153fc@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Mon, 21 Dec 2026 15:13:18 +0100 Jan Kara <jack@suse.cz> wrote:
 
-> > Return early from jbd2_journal_update_sb_errno() when j_sb_buffer is NULL;
-> > there is no superblock buffer to update in that case.  This also covers the
-> > ext4 caller.
-> > 
-> > Reported-by: Kun Hu <huk23@m.fudan.edu.cn>
-> > Link: https://lore.kernel.org/ocfs2-devel/0FA09DCE-DC1E-4E56-A460-4E540C82A3AE@m.fudan.edu.cn/
-> > Fixes: f6f50e28f0cb ("jbd2: Fail to load a journal if it is too short")
-> > Cc: <stable@vger.kernel.org>
-> > Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+
+On 2026/12/27 13:59, Dmitry Bakhmatov via B4 Relay wrote:
+> From: Dmitry Bakhmatov <desmitry@gmail.com>
 > 
-> This is OK as a quick fix for stable so feel free to add:
+> The callback of a module parameter may allocate memory. With memory
+> allocation profiling enabled, the allocation is accounted to a tag of the
+> module, but load_module() calls parse_args() before codetag_load_module()
+> allocates the per-CPU counters of the tags. The kernel then writes through
+> a NULL per-CPU pointer:
 > 
-> Reviewed-by: Jan Kara <jack@suse.cz>
+>   BUG: unable to handle page fault for address: ffff88809db24008
+>   RIP: 0010:__alloc_tagging_slab_alloc_hook+0xf7/0x130
+>   Call Trace:
+>    __kmalloc_noprof+0x17c/0x190
+>    quirks_param_set+0xd7/0x340 [nvme]
+>    parse_args+0x12c/0x260
+>    load_module+0x168a/0x1890
+> 
+> This one is nvme.quirks= with nvme built as a module. When it happens in
+> the initramfs, the machine doesn't find its root disk.
+> 
+> Load the codetags right before parse_args(). Unload them when one of the
+> steps that follow fails; that wasn't needed as long as
+> codetag_load_module() came last.
+> 
+> Fixes: 12ca42c23775 ("alloc_tag: allocate percpu counters for module tags dynamically")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Claude:claude-opus-5-6
+> Signed-off-by: Dmitry Bakhmatov <desmitry@gmail.com>
 
-Thanks.  I believed Sashiko and switched the Fixes: to
+Reviewed-by: Hao Ge <hao.ge@linux.dev>
 
-Fixes: 62ec1707cb07 ("jbd2: replace journal state flag by checking errseq")
+> ---
+> Tested with 7.4.0 in QEMU, before and after: nvme.quirks=, and a small
+> module with a parameter that allocates. Loading, a bad second parameter,
+> a failing init function, loading again and unloading all work now.
+> 
+> A callback that frees its memory in .free is still reported as "has N
+> allocated at module unload", because free_module() unloads the codetags
+> before it calls module_destroy_params(). The same happens today when such a
+> parameter is written through sysfs, so I left that alone.
+> 
+> Found when a laptop didn't boot with nvme.quirks=. Investigated and written
+> with the help of Claude Code (Opus 5.6 Max).
+> ---
+>  kernel/module/main.c | 13 ++++++-------
+>  1 file changed, 6 insertions(+), 7 deletions(-)
+> 
+> diff --git a/kernel/module/main.c b/kernel/module/main.c
+> index 3fda27a55a..367f4a75fd 100644
+> --- a/kernel/module/main.c
+> +++ b/kernel/module/main.c
+> @@ -3616,6 +3616,11 @@ static int load_module(struct load_info *info, const char __user *uargs,
+>  	if (err)
+>  		goto bug_cleanup;
+>  
+> +	/* Parsing args may allocate memory in the module, so do this first. */
+> +	err = codetag_load_module(mod);
+> +	if (err)
+> +		goto coming_cleanup;
+> +
+>  	mod->async_probe_requested = async_probe;
+>  
+>  	/* Module is ready to execute: parsing args may do that. */
+> @@ -3643,10 +3648,6 @@ static int load_module(struct load_info *info, const char __user *uargs,
+>  			goto sysfs_cleanup;
+>  	}
+>  
+> -	err = codetag_load_module(mod);
+> -	if (err)
+> -		goto livepatch_cleanup;
+> -
+>  	/* Get rid of temporary copy. */
+>  	free_copy(info, flags);
+>  
+> @@ -3655,14 +3656,12 @@ static int load_module(struct load_info *info, const char __user *uargs,
+>  
+>  	return do_init_module(mod);
+>  
+> - livepatch_cleanup:
+> -	if (is_livepatch_module(mod))
+> -		free_module_elf(mod);
+>   sysfs_cleanup:
+>  	mod_sysfs_teardown(mod);
+>   coming_cleanup:
+>  	mod->state = MODULE_STATE_GOING;
+>  	module_destroy_params(mod->kp, mod->num_kp);
+> +	codetag_unload_module(mod);
+>  	blocking_notifier_call_chain(&module_notify_list,
+>  				     MODULE_STATE_GOING, mod);
+>  	klp_module_going(mod);
+> 
+> ---
+> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+> change-id: 20261227-module-codetag-params-4a629572dccb
+> 
+> Best regards,
+> --  
+> Dmitry Bakhmatov <desmitry@gmail.com>
+> 
+> 
