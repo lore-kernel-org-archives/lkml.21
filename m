@@ -1,65 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500513;
-	b=hMEy+z9P8kaYF3m7awQxmAPAG8dsOo+hdcz2djMufetFwV2GaXXZq0ni7lI64blMwOyf
-	 Ygn+beDEvWl8alIvysFTmF2RFOdV4uPFTLfD8B3Ir0wPvdduamPCX+BSKT5YU0PwP7izZ
-	 Yej8aOZnPq3fhFDgOeRHpwBoq1BYcDvBCt2CSDfaZABlnuxF3th880yTEiaxzoxKIfGRi
-	 holjqdE9FLga9XdZje2hGkQ/I2yX0rNKwB6mBE+V75UdaP3AQeUmeZhzK1U8Tgws4zlge
-	 471YxRZNX5noE+nITKJ6DUEIxWM84B0azF5gld1ZZWD9gfbdGQgJYj8FaZOM9ziUtWQ==
+	t=1798500552;
+	b=CYBvlU6MY3e3qjwzXVlROLkKFs+93WYGSzgXf8izw7PNjP68Irk3UVE/WCXurbmYRU4o
+	 Yr73zQxVTWUQyzQBB2qseN6Re+hQT/0P+qyktNJCBS5I1aUkxgTJdBYgsD9P2sKJkrD9L
+	 kqJYefUf822Hw+Gfe+SrcJHDiVpEU0g30SwlyPNCsY+TdRnrvkC+cdF726Myx7OQmlN49
+	 lNp31QtUba1Se0Se1BUxbMqtsomnUdjMk6GQFy0queJRUzc+Wbw0Gz6DlZVXjnae6Rsqz
+	 KIJlLWgKFdky9ZnOdq9jewdmf1SaM1GQEvx8PeZxoGhY0qVHU4L9Pz385OKZKV8kckw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500513;
-	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=x5Ys65EHvdFsvFjjMdUBujDc+8XR2k1FJaT9fM4k7ZI=;
-	b=lliOve6KCVg5zgRP6mWbYL8LqsogqEVnLALTTlfZXG8/zge0gtpSlLS0ZcphT+UQL5kA
-	 VzeZmJB427ldYhAjMhO8P7mZ2vfjHG3tyQ4b3ThdhF4gYf5cgo9GMS2oRBnwUFmMB6r4E
-	 +M7X+2PUygES7yF2q0F8oI8vmyWN40QkHXqWgZKpn/vGMrTsosfheZpkSq/6wY7K9mB0j
-	 qs2+DCepe7UXVLrXjAoDQeF4SZ2poaYx+xtBv7TVA2i3rkNg34CHVfzs1mFypqjV65lUD
-	 CwPz+coz3f2W3954EwJbWtGwLHBrPLXe/fON39AxKPTWkoYrJ+BHn75L/pYOH9RHxiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500552;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=P/RAy1NR5ySeAOlJ1DZi951UQ0PuUzEQcqd9GiNzsBk=;
+	b=0IVwiP9L0dkwwydgQsosD/q2cUBIwHFuHP5QOE7i+D/hoN0w/cQPs0hXQTr/E3vhWfD4
+	 5jZWwaEcE9ZAER66Ifj5hNn60/c+jj0ALeiLvtt8HfE3IEHx7Xs8/M7kBNAKM7DaNg63l
+	 /gJs6a76m9OweQr5BAV8Y+K6sRTU0pugR512WSKKLi98FIVQmWmggdp2oKiiDTo92CXSC
+	 xnbotJbYyU4+VlgPHKmlas8WhZuDcBQRGZXZfdfbaIDqIQ0H4sTbDtVvujpBRpxHsh+6+
+	 LEDafC4Cz8M1pLUMK5KlAepEAVHaElyCiIA6Af0I2covv0rQd/0LYeUtNg8m+UK+htw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=permerror header.from=sipsolutions.net;
-	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=gO1J6+lu;
-	arc=none smtp.remote-ip=168.119.38.16
-Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBaI1pjI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48D22606A31F;
-	Mon, 28 Dec 2026 23:28:33 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3966606A335;
+	Mon, 28 Dec 2026 23:29:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=gO1J6+lu
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
-	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=x5Ys65EHvdFsvFjjMdUBujDc+8XR2k1FJaT9fM4k7ZI=;
-	t=1798500512; x=1799710112; b=gO1J6+lugXIe8lFZEl5xheitwSVuSPtpAyD8QLWOMOOkVDE
-	YE3q1M7Lo5u+/DDPsraLgZ0DuMr/nSMAEpIgsQdEmP14GrpgWd2h5/payQPUe5q1UfiEDUgb/tzey
-	pdU+zut3sZj2Y9+JIREnFuOlOubMKKlfImWO5pCymbpj9tbf2kBcoqCoZcRpXHneiNxDp2hL26n0P
-	KaPLot64eOJLQU0rGnXuM0UIbatxWUkaTfEuL6w4omdgqxb1achfLF6Xs+MddDPDjaY6bkfDzTbBz
-	678PcHmDxdeeCnAqV61L67v9r6NQZmc+WJMBgtSO7vQ+/wJDl2DACblL8+mXgW1g==;
-Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
-	(Exim 4.98.2)
-	(envelope-from <johannes@sipsolutions.net>)
-	id 1xiK8j-0000000G0cg-2Mwh;
-	Tue, 29 Dec 2026 00:28:29 +0100
-Message-ID: <21fb49041b819fd707ed4acd7960e4ead0f27e4e.camel@sipsolutions.net>
-Subject: Re: [PATCH wireless-next v5 10/19] wifi: nl80211/cfg80211: add
- support for querying ST context for target AP MLD
-From: Johannes Berg <johannes@sipsolutions.net>
-To: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 29 Dec 2026 00:28:28 +0100
-In-Reply-To: <20261202-smd-v5-10-1b020be65c7c@oss.qualcomm.com>
-References: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
-	 <20261202-smd-v5-10-1b020be65c7c@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBaI1pjI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D3B51F000DC;
+	Mon, 28 Dec 2026 23:29:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798500552;
+	bh=P/RAy1NR5ySeAOlJ1DZi951UQ0PuUzEQcqd9GiNzsBk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TBaI1pjIaPvyHk2u6bjz3g6GZgbmY15WWZDzswPVQ8+eUMs1E+MP8yMNohJX9FxE8
+	 W9yCFvfVj3tcTGHZ1kQfyXCrW7nv3FvrIOtZFmk8GrMdwDYmrGKwM40PZ8b218hjkG
+	 bwSMjsupqptESN+cKEcjxvL8Sa0ugO57qSEzsfyqeMgsR3mSKpCjl772E7/h14mz3K
+	 P0sIbJv2Dn89x09y+C3ISPzqcSf6vot1mNlL1J8CYREs2Jp0gleuCwb4g/e+jfNhcf
+	 L2Vzu3xmwBW+ZB3+Dr2sPHHOgO058eFieMYF5e78Nm7+1YnmpmoNWGmtpWwSiLPods
+	 Kt8HG4K44iVmA==
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 7021F198003A;
+	Mon, 28 Dec 2026 18:29:07 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Mon, 28 Dec 2026 18:29:09 -0500
+X-ME-Sender: <xms:wvAya_3VF5l5yENQwgB0zxqH9FwsvVpacixFcQkcC7msKPfOrEMi5w>
+    <xme:wvAya7kac3TKh2AlLGJqAODXfSpOw9yWYG2oHL7klTN8sFMCnFOWnuaAKttixz9Eq
+    BNDN2NrnrWeAqxz-Njm_XX0e0WaONh8gZP1sfNFXAgVyhVGK9vEUrU>
+X-ME-Received: <xmr:wvAya7-sBRp3JEWrGnKEdithRDq9wTgm1F4bWmsY22iROaFVyYFHbXg66Q>
+X-ME-Proxy-Cause: dmFkZTEepQDmn/p0jQGM8AdYwTOKHQgMBL2/xkdmgGj6AVSaTFO8cBQvFPJKKI48xof3p5
+    C0w4Zbe6lBs45Qqt+UDWOjLcncv0vywxmyaP6iR+VV2ROnnNOUg2SWZmwvrIazmox27fD0
+    AdcebtXc0TMYivsCU53eVEFs1wbRDMJXjmpcCRfdvJaU2rAUhvJIlZWBdz6IyflX8YcyIV
+    R2da0TipEQeUibSeM1t3XkpCzfF4cQsFJKwk1aywwdxHeBKE6mxFQ25ZVexvVn6d1VqPML
+    I7Fs0KLbhGpBlRCFxqAY+bteYpHqQO1UyHu+r9pmjONUlc6KCVWsiBq1tgPMvDpCLjk/O6
+    xZmO6qC2Ne5dqMdvjf8edaMl23TjMphVWQ4D0I7CPoIV+Z+TqfNM7/B9Mz820v4pclxrpn
+    DgQGHEVfjKx/L8WB/ysBGiTJn9wEmcq2GOy/yPBvisvzT7vLshOhRB2yyW2ncsuOQSlO8F
+    R2yyvspK0ez3ZLBO+MiYixR6F051/iUa+nC7Z9hykmh+OGj9pvy4RoRln24ZsL+qKMTGSi
+    oIAbPhcOq/E6Z7j/wQxyw+TlcgEbsC2qEQujx1rkdla1hAmPjMLPJpKD1GDEE6nEcDej5l
+    O28xa2J9pWuilL+BZLxEOYaaTgkBBdBTzGreL+Khmni3tDUdgJxuO2APaNaA
+X-ME-Proxy: <xmx:wvAyayEPI66DpqnNwmR7r2uywiVRNFeb5cxCpcjeAG0kvE4dXkVkXg>
+    <xmx:wvAya0mYytD_JYxKNzAlw9TSx1pw6MEEOIFFWV8RL_SLXjmlPFXQiw>
+    <xmx:wvAyaxcoAOqld9skpxcx3xJP299YJpi_Xxrv1jlRVEQ3rG0BIinnWQ>
+    <xmx:wvAya6BNgnwvi76zgJeLH87vI4KYtyjufEfBU6BowZx-OWWtzXejeQ>
+    <xmx:w_Aya4yZ4DaNGwsgxI6ikdaiNnkeeJyjJ6Q0pbT1eVsDrTr6x743obZ0>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 28 Dec 2026 18:29:06 -0500 (EST)
+Date: Mon, 28 Dec 2026 15:29:05 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Chao Gao <chao.gao@intel.com>
+Cc: x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, yilun.xu@linux.intel.com, binbin.wu@linux.intel.com, 
+	tony.lindgren@linux.intel.com, rick.p.edgecombe@intel.com, nik.borisov@suse.com, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, "H. Peter Anvin" <hpa@zytor.com>
+Subject: Re: [PATCH v5 00/11] TDX: Stop auto-generating the global metadata
+ code
+Message-ID: <azLwYytvi7gcgCn3@shutemov.name>
+References: <20261218084334.21974-1-chao.gao@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,21 +89,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-malware-bazaar: not-scanned
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218084334.21974-1-chao.gao@intel.com>
 
+On Fri, Dec 18, 2026 at 12:43:04AM -0800, Chao Gao wrote:
+> This series cleans up the TDX global metadata code.
 
-> +	err =3D rdev_get_st_ctx(rdev, wdev, addr, type);
-> +
-> +	return err;
+Looks sane to me.
 
-You don't need the err variable.
+Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-> +void
-> +cfg80211_notify_get_st_ctx_done(struct wireless_dev *wdev,
-> +				const u8 *sta_addr,
-> +				struct cfg80211_smd_transition_info *st_info)
-> +{
-
-tracing too?
-
-johannes
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
