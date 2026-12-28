@@ -1,68 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462270;
-	b=lc94EXoVK3e4BL+JXe0fJ8jInpKZ4/IPDxD3t94Z0FLaPRrE5vbQUF5slL75E+9ivQXK
-	 vGr7GpyVpY7OdeDMp0QJdZw62S/KQDAbkg8piJS700wOZUTMaz4JPGFYx4nq+q3exu9Qi
-	 QB2unRSZQbgtcsbJk78R0BZMKpll/BEZbnEJj/002HpcmNFg7k7uqehS5MSpbIRnriK+i
-	 W1z0L9rrMvQbjMHu2GEESVx6xjy912j+VbeJXaBenbJ3kncNZW/TjbDctTTY4IA0gQenB
-	 dxEyCqJkmVWcKoZJ3A9s3W5C74dyGMaRj9KLQsQ3tMlisj8L9W8CiVjpqAa0p1hC5QA==
+	t=1798462261;
+	b=Wbq1qj5qpIbwFkotY2JSQZhZHPHExVEQsihz+aeRdn18Do0DQXJgugI1AJpR050JOPPz
+	 oxRRhZhQqtFW5jzFgeteOkndJUfoPbX4FToB92tZpfjyd1voY07/WAzRcrJr08IVxPFH5
+	 HlPBYm+sXqsCS0N7U/AcYwvkLjA0npcN2LQ26FsEXlNI6qExOT5KbTAPm5xpyJw/PTGbx
+	 lh/am7OkiQ9hJchX3Jkamw59PnLG8ozk4wN0GGJnRu1FdNWL3VS+nrFiEXFwWOjMwpazv
+	 QXJyk0/MegyPRaPj6nqu8ZQq6bEcmzyOeGr1ORxlkqu4+YzSssknL57NQwVG5lF6FKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462270;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6ysUnrdCR80x2bbQyZ554KOfq/69mwZrp4rIvnqV3ys=;
-	b=koQQmh9zFKvetTb9GNfSLRJK+4ZaCY940ggvxdMUbaJW8d8JmpeqrWDV2iJnUvExSVn6
-	 KzRQBCW9mNXgbT8VsS7rz3dD4zJrfOVyRTvFSqmjz8DI1ucnPQuxIcn+c8wajCrdSGuqX
-	 cs+6AcJxitYs65NQmUXc7J10Xj3RMNDO9eEvWLLq4S0Qn1Dyh7HOCoyqLvJcZ/559Fa9S
-	 8l+9dN8qhPfu9bCEkPcI30MPXK0kW+zwjLIvt7Lokt5eK262IK4m59dT5FVcMeNu8WAsW
-	 Nr9vGeObhGV4gFf+czgardZ3CCRyO5BZWTJVneS32UbMiwsgSLAblvL2O3WI1jD4wqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462261;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Ui2p4h/Tv6Q+pPO5UtTVUTvnMlH2L+4jO61HHRCpx78=;
+	b=rdhb+mDr/+5kKHgL39EffJQ1bUiHktddFPe6qLKOHbt7s/4nyM/dF/aJkzt16zYZIClw
+	 wFwsHSSTPVLNUPh6D6iuGPByjwBwZ2W2mTq9YhwkFpMnF396a7IcY1LZTreIwvwmcje8n
+	 BL7As055yNDj2N55FRqK5HROJcLBzzW/2d0PFbCyhVs/oOiFYmxQQ5UAWjTTCYjaoE7En
+	 OcWPULw2CdDPxdAKU5ZC4Wds2peiPtvXzetybO8xm9drU6C9Xy59Ob5OMxTmeNkchh3Qi
+	 6vMfABHQopyb8t3ILdb8DY0O4f6OSlaW1s4Hlnl/A8onJqan4vR0IEsvpfJeL+L7QsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KvIAj+fp;
-	arc=none smtp.remote-ip=95.215.58.216
-Received: from out-216.mta1.migadu.com (out-216.mta1.migadu.com [95.215.58.216])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=awEBRPEZ;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932CC606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:51:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932CC606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E317A606A31F;
+	Mon, 28 Dec 2026 12:50:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E317A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KvIAj+fp
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vdvEy/s9r7fUNIhxAdWHa0t0JSa4HBF655vPvDJP/2U=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462267; v=1; x=1799067067;
- b=KvIAj+fpv9UCK7yy1fKD3F7IIwnOTARu0IjY2LbcI7rYc0IWF9rq35170gwDial0L6/DtyQG
- aTiI2IlTUfYEq6WA9yC0jOu67k7P9wGumM1WjcOjje9UL1POOcTfUzKAzM+JcXBsRU+gpHr55G0
- nCw35Jmtt+DB2ddXdeON0J08=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4e036af9e5468d81;
-	Mon, 28 Dec 2026 12:51:07 +0000
-X-Mizu-Trace-ID: 4e036af9e5468d81
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: jpoimboe@kernel.org,
-	puranjay@kernel.org
-Cc: peterz@infradead.org,
-	joe.lawrence@redhat.com,
-	song@kernel.org,
-	mbenes@kernel.org,
-	guodongtai@kylinos.cn,
-	live-patching@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/9] objtool/klp: Skip PFE relocations without a target
-Date: Mon, 28 Dec 2026 04:50:36 -0800
-Message-ID: <20261228125043.92863-3-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228125043.92863-1-dongtai.guo@linux.dev>
-References: <20261228125043.92863-1-dongtai.guo@linux.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=awEBRPEZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=Ui2p4h/Tv6Q+pPO5UtTVUTvnMlH2L+4jO61HHRCpx78=;
+	b=awEBRPEZTrDids9GALWD5gnmRDrOhb6+gjz6DFyjj1hW6SCTXoEcim+ndDcqg3
+	2e774/88nMB61R801PVOf6+NON0EaLwq5n2ECTZ6klA3ZTzQzneeg4rj256oSVBv
+	MOGBsNrwbeJEegPCDCPVhDMhGAVOzvDaaybS+W9l/k7Zk=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgDnj4TLWjJrcV7DMw--.22274S2;
+	Mon, 28 Dec 2026 20:49:16 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	srini@kernel.org,
+	david.rhodes@cirrus.com,
+	rf@opensource.cirrus.com,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	i@seaslug.moe,
+	j@metarealtyinc.ca,
+	gregkh@linuxfoundation.org,
+	arpith99@gmail.com,
+	hverkuil+cisco@kernel.org,
+	sakari.ailus@linux.intel.com,
+	linux-arm-msm@vger.kernel.org,
+	alsa-devel@alsa-project.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 0/4] ASoC: qcom and codec fixes for SM8250/Y700
+Date: Mon, 28 Dec 2026 20:49:11 +0800
+Message-ID: <river-03-audio-cover-20261228@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,81 +78,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgDnj4TLWjJrcV7DMw--.22274S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUstxhDUUUU
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wwxNWsyWsypUwAA3W
 
-From: George Guo <guodongtai@kylinos.cn>
+This is a corrected series containing only patches authored by River Zhou.
+The earlier mixed-author series was withdrawn.
 
-When a linker discards a section, a relocation to it can remain in the
-object.  ld.lld -r turns it into R_NONE, or keeps the relocation type and
-clears the symbol.
+ASoC: qcom and codec fixes for SM8250/Y700
 
-read_pfe_offset() and convert_pfe_reloc() look up the function for every
-__patchable_function_entries (PFE) relocation.  The cleared symbol is in
-section 0, along with the undefined symbols, so the lookup can match an
-undefined function.  With arm64 CALL_OPS, read_pfe_offset() then finds
-offset 0 instead of -8, and klp diff silently drops the prefix and the
-PFE entry of a cloned function.
-
-Skip relocations which are R_NONE or refer to an undefined symbol.  Check
-for both, as R_NONE can also refer to a defined symbol.
-
-This was only reproduced with hand-written PFE entries.  In the
-compiler-generated objects tested, the PFE entries were discarded
-together with their functions.
-
-Fixes: ce2b335e152b ("objtool/klp: Add arm64 support for prefix/PFE detection")
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
+Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
+with Linux 7.3.11 and the corresponding board support.
 ---
- tools/objtool/klp-diff.c | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
-
-diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-index 49442f65ae9d..50667d906aae 100644
---- a/tools/objtool/klp-diff.c
-+++ b/tools/objtool/klp-diff.c
-@@ -261,6 +261,16 @@ static int read_sym_checksums(struct elf *elf)
- 	return 0;
- }
- 
-+/*
-+ * The linker can turn an entry for a discarded section into R_NONE, or keep
-+ * the relocation type and clear the symbol.  Such a symbol must not be looked
-+ * up, as it can match an undefined function.
-+ */
-+static bool pfe_reloc_has_target(struct reloc *reloc)
-+{
-+	return reloc_type(reloc) != R_NONE && !is_undef_sym(reloc->sym);
-+}
-+
- /*
-  * For non-x86, detect the offset from the function entry point to its
-  * __patchable_function_entries (PFE) relocation target.  x86 doesn't need this,
-@@ -297,9 +307,14 @@ static int read_pfe_offset(struct elf *elf)
- 		has_pfe = true;
- 
- 		for_each_reloc(sec->rsec, reloc) {
--			unsigned long target = reloc->sym->offset + reloc_addend(reloc);
-+			unsigned long target;
- 			struct symbol *func;
- 
-+			if (!pfe_reloc_has_target(reloc))
-+				continue;
-+
-+			target = reloc->sym->offset + reloc_addend(reloc);
-+
- 			/* arm64 func */
- 			func = find_func_containing(reloc->sym->sec, target);
- 			if (func) {
-@@ -1444,6 +1459,9 @@ static int convert_pfe_reloc(struct elf *elf, struct reloc *reloc)
- 	unsigned long target = reloc->sym->offset + reloc_addend(reloc);
- 	struct symbol *func;
- 
-+	if (!pfe_reloc_has_target(reloc))
-+		return 1;
-+
- 	func = find_pfe_func(reloc->sym->sec, target, elf->pfe_offset);
- 	if (!func)
- 		return 1;
--- 
-2.53.0
 
