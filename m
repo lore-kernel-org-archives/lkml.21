@@ -1,97 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798439988;
-	b=tyJZHvWnKM9Iw1SIyRfyVWvkaUgeoDoTWWaVvF2/s8OxkIcEG5v1AW/AjlIOgsj1k8Lx
-	 bEN1uhPiPHXXwSsiWE72jErWwHH3+BXe6g5VVF9KIL4QzJXrMK+BCZSxwKTtoXR88PJpF
-	 3oSNMp2xIF46mSVk9efDcTIJuLZFP9bRJIYCHmOBVcKRKewX+A4wmKiqYg3OCBP3ApQtf
-	 PQuAp8NS2Efyr/Y6cgyNEII5V77NgmEzFpdRkqONGE2FX6Sx0+79MC6xDp8LYkv8n3q//
-	 fIC0fy0s5pkGnyQV9twjAopDQjxUIMKjpUxQB9rXVl2Rm19Cd3gVMvT9X7Yt71ya/5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439988;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=RXNcyAn84ZqupHTK5vEnqNEru2n1/FuYuu8p469nmyA=;
-	b=GtEaQurM+0kzQ30I9XOy8QpyKVkuBJq9PxSDWXD5bX8sGjYVGB9trNtXz4x2CNtXulaA
-	 zmhOLkaVuYm6G4sp1d1lU5sJWGv4/PRLS9t9DmvHtI0AFCze8+W18xxTOdTVipu1OL6mj
-	 dwD8xYRlsHyIk9u7jglEDEPiZzWInkrnhzQ5ZzngnosefzvYeIvBBKe3V2hizhWrxji5X
-	 x2JYN9TOcX7gk9Txy4nexzcPQwu2rGocKOxXh1glUm/8a64lyMaCxsr5sbc/Ajiw/JY2N
-	 4FJmARrlPZ/tay48QVMeF3ELjXQq5B0SFVzfL5MxZHBrV+eSFrPx9iWAZRXg8s0Hbzg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iuaHnHM3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798440181;
+	b=ku+qPsALqfmqHn3qXc2QmwHAdl3AXBC8tQWo3wsJvGb0UGyV+HeJTnUm8/bFHP/BbvqT
+	 ybuwIEjEnyHr2qbmAUOdnydk5Htvxt8BUkUmr9YBh6DY0AgkibQ0/f9p/yCRFlfF6EEJh
+	 tyx25qhs0RY1d5ICYRmRh7/KTkiUxC+7K1t7Pn14leNMNrME4yMWFkEKyqX5fN/VOKBma
+	 nYAsnDbNUWQYHkAeRly3Blj3H49BWAXaI/yNkwZPhoDh22bomN4VF9eMMKL6OWr6Wb4yH
+	 f8HjXn5J7tCcFCQhxp9mesCL6q7BblWEr1REtMNWhBbh3Me+065MnxolT/OIOGQsx4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798440181;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=xWHRpqVChOYVvDG9qV6enBkJ3tNEOkddcBCedxEciQM=;
+	b=hZ5BrR29JWTFST8h7JoLgsIdpk7uEcwnjFU82PEUyu955E8GjdYu3738Odjyn0o7JYx4
+	 yyCc9CKY/0rZIIPcS6ZF9p0MiRTraLzcY+SBYHI7J2VVYY8ZG/WWa9u6plsqTKlnwIcfX
+	 ct5Yhpwl9O7KI/CDelwcLFs/XZzEiJI0wHNYEdJh3sWrvpQlZ7xnF2Ke9gh/W2Xwp/x0j
+	 Uie+iRKYngJYqfm4k8V06JLSEWJTgqUU+DOeHr8pLbbkuSvAfT5vJIijnBGg2RzLwfCe+
+	 mNThpEuFCBeCE9EZV70Kmgh/nCn74qOaDpfpN/9Zpjm3XPlghQhZbojPcsqAIXyp1Tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PquWaUXA;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cOf80uw1;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A67D606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:39:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A67D606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA3B606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:43:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CA3B606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iuaHnHM3
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c5ae7750ecso3342416e87.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 22:39:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798439986; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HUtE/SaCZz4dmjOVMKMu8lBZKUAfMsPOuA+J3NmtEGSXYEvIMBv+ST/8tvRNXzzXgg
-         cUxj2GXMURBkQCHLnhZaW8QLxTZa5AklzAwlIxvHxDcAVpFTtR94x7Zv6m/f3+R6KpWD
-         668c3CZImMWakekysft4l8WrHGv2b5dJej9a5jG0pHiNp05Nn0DxBVPmfFeo9DnFEeZF
-         WW9oU59YTHuVzOBMdDCXQvqs+mYPcixSkiiQGdnke+E1KFWvwNbQRNzOpZ6lenYn7kKN
-         G5yeEzjev/UZwx8eF4U7r6YyNZObqRuzlEiDqa7bPv4TU1SyCyWi3hx9FLpw9DDMNGPk
-         Vk8A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=RXNcyAn84ZqupHTK5vEnqNEru2n1/FuYuu8p469nmyA=;
-        fh=E45JN0E+qUTvMxOS0wnROIILSSDU0RQU2EfVRXqNHiY=;
-        b=LkckCvEMsAfXC/FjiTFwt487xsz+11uWbsw1j5sUwQJBXmV9YdFLxRr5ch2NZtgT2l
-         /wO6hUTIBDE7iAHqINBEXjYmsuGmUmaBql09h1rF/jfqTTAyuzWGmgKDFbrUFUgJ463M
-         s8D7FTJibHZJOLhlosrUAR4zB71PxQVgYemQ4COIYYAl79n5fyQl43CETny56iaQSWR5
-         aL5K3yGmVPrk9hSzTrQvZkEoeVeO9CBNBAx4+NIWHzlduXD28zjxoqrQMb7HYPEylqEH
-         Jk+a9zwm9tGx4+QXehYvSsSTS5dro5r9vM9gdpNFKZ3tw2pyAxWneTcpke9vmLNsKkoL
-         lHpA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PquWaUXA;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cOf80uw1
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3p7v73223482
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:42:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=xWHRpqVChOYVvDG9qV6enBkJ
+	3tNEOkddcBCedxEciQM=; b=PquWaUXADT4sLNhOckk3+ahjjAk94Rx1pRGusjtE
+	u4GZ1V34jTcJeoQESL4hoAU+uifpv9ME0YUecUOdR3UfsrOOyZ+zSxAm1KpuhR0S
+	C8GVxAXh+BDlVEWYP17cMc+pXzkkMEDql+PStGBT4wEGbxpNdpNulf+JbKzXZRPi
+	HkK2tkxZ3YeYcQwe2Z00VtgzY2q5vxnYeOfUokY1h3iEdz0NiXhalmqtFbAfqvC0
+	jqklmy8o4kPmmTJoaNsPp6mVdXdeMUcgjsRB1h54l5DYndmGIovEnas5o4xk0FmX
+	muFs06WVd00AEyP+Sh3O/gUdehWf1ZcMarpWyqViTPMVtA==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4wh4827-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:42:59 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f71d93650aso57065025ad.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 22:42:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798439986; x=1799044786; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RXNcyAn84ZqupHTK5vEnqNEru2n1/FuYuu8p469nmyA=;
-        b=iuaHnHM3c5qTGrDPyIWXlA+N6dQ3+lIbfQAm1HHi+pIODl+kEQbXzOA/rrRZEv4w3M
-         CcMJ1yUWncz9aWCmsCUQvaYL6Ukt7n9CyarhysmjJXh/G/FPyLUghvew4qYZpQA6eF2W
-         b152aOYeC1f/mHbLMW29HxflbV/nm+4ktGfp32foMu5SGZ1VGSl9eM3FO1i/y3s4pMkI
-         CrOVO/8afDv7dtpPv1e6Wc0/Fbbz35sh8IP79DpkVcusW2dqeRtRwO3/7mn7CYJnADEm
-         FLeffNFpTofjnCVyEXkyGvPv7DPcLO1WqQZvwknJBnSyjzX4V5ByoWYMJprspiwBVDjd
-         Tntg==
+        d=oss.qualcomm.com; s=google; t=1798440178; x=1799044978; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xWHRpqVChOYVvDG9qV6enBkJ3tNEOkddcBCedxEciQM=;
+        b=cOf80uw1+hIXI7Y4vHYrVEMad8swpWC5w/xU9bvBD3rvgWKh7gRPk/7n8GtYbta+7/
+         9Z3mYeKy78zc1WVg9zlWfz9HDMezLl9Ex4EI9D6F86nOTf6ZOjHd+UXfR9Z/EjDo9TvM
+         hhYms7bkNjIST9iTH3B2FRfGIm6rnlFHYQ/B+3IbNfT74i8ZjV8syddms9oqoLnAlDeO
+         0eolScQuo2UeznAgqqXUzeFkv9pW2wGxS9U4NNAGgIzCmZ9m5nfVtqrgqBSIgERetzBW
+         iuWt6jt/oK49sTVU3Rke2botaxMMSi7UjAWaGa3iGGN6Az+JCQVjTolnAkM3QrwRi3Ji
+         T2Eg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798439986; x=1799044786;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=RXNcyAn84ZqupHTK5vEnqNEru2n1/FuYuu8p469nmyA=;
-        b=NjCB5n4AbV6m8JS0IkqHfDUu24Ul4CCTPgjoAW2ijNurGqyE+siW41YPyYG59Fj2Z1
-         FPv3GbHJ6pcCE7XNil/O1coMDzCyhKg4cypprjF43jxTdLImsnpyzFqJ9z4inxJTPZ/x
-         l4QFnAph2V4tcSUBWmcxgC4E4PeKt/egNsu/ULFOO/Pa4MTpVyx09N4traeaNSKPXPvC
-         ZPGiQ8sI0qEIWDIfe4W8ri5Xf98TjGh1gAKYzHwPMFqpO2bC2SwPyHfyeUsxRfuCSDlr
-         kTlz2vXBW+03EUh095jsVC3LaRls3dH6rdB2zRcqjjNX31BpAkYjHzwR7yyLz6jlp3Iz
-         359A==
-X-Forwarded-Encrypted: i=1; AL+hErFXTAw+S93Cr4cCk9dtuIzCp/znCbDpumIrtj6GVyOoGyuqX8mNF3HfSlQBB4TsF+fyvQQTRrqu6CUnY84=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcTu5fgfmXpOhoy2cStRGAW2LmWJMz/kbL5Vr2Y23nYngCg4jw
-	nZJsNeUHtsARhfUaVkDRG7mRcfU5/7wfTT9DxvZXxDmLOmHGJiX3/RNFcF94ownCLjD9zCHE15h
-	YlGIV1X8hLr0boTf2X/jJEVVaYIxzxY8=
-X-Gm-Gg: AZFdTZdvvvvyaIP+CcxwXTsHdpbgx8R0PwWctc9MzbuAAd2uFsczyq2lM2nuj3dfptD
-	Zk71kGXpZXNEr3EMEuKrnJnVns6UC9JV9Q+IXDU8cblqvWu64qMWimv1d/+v5f7IzO2YdzZ3mjQ
-	aW0cxCuOX/y1eOaEdcfEkcIf2A5VTe22KFATrrB6pUyiRC66izrL6sTY/Pp5SzN/cy8aGiOQMim
-	RzdcY9XRDqKWR3zM61kM3I/hddjQokU0ufuWlwzglBF0Ja8KzLxPUmjkj0H1N5a2kCBpmi/wZE8
-	MWRHff2hOQXF4X6LEYJaAmarrHppuAwU5aUH63owF1Fp9d3D/3/6XAfnGk+8pN4MadRgc48EfmJ
-	OWcgKKO5Q6kqGnvK+q5hYjlVDoDZy+xWYZ6r0eRYYDolFC+DYSdapLCPmJSFD
-X-Received: by 2002:a05:6512:3c95:b0:5c5:cf10:6d25 with SMTP id
- 2adb3069b0e04-5c5cf107879mr2585853e87.44.1798439986319; Sun, 27 Dec 2026
- 22:39:46 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798440178; x=1799044978;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xWHRpqVChOYVvDG9qV6enBkJ3tNEOkddcBCedxEciQM=;
+        b=XADPsqiIHgvhulkee2+OsJRbG4GmMb0u2+ROtWVGYkB9gp2fAvu1+R5K0h44Kw1Htv
+         zcX14I4xAbI4TTYy1brjQyxQXhYheVeeIxOdueWW/dFGmM3Orx0RhQS3bhLpDmJ0UdLC
+         kTg1lQn0scoVxoMNzTjAUMMkU8r28OZkYH1SGKabtz6+4XX4UHnbjpp+x0eYIrVwBX85
+         zEJvzpnG3f7GyxY51MUC7l0F0Tj8+oPy1warmF6vF7DBnLN75nPDsOoVQQyXkYddedqh
+         RqRIHlVpDT52Re1Sie3SmRqfqs95FS0VdcEVgADClUZDjMNAxgy+BXe14lRjY0PU7X3f
+         S8tg==
+X-Forwarded-Encrypted: i=1; AL+hErE1+vl4OzgaMdIHvfg4173CyaBfQw4l4I/b8FDtCVGggNEMUrvrzzOnTRR46PMDYI3M/60M3tbqS6WPNlg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEi/gT88haLEOG/4nZyV8AGLTA/2Ylpg2/tQGH6pevW3Yno/Mu4
+	XvfNi05CAKDbVts1EBuddvARqxantnY9tWyHx0iE4iD4zO0QPZrz442OqVzxAZCTUX5zLglOD1t
+	t3MfIh4kHO07VQBIB6diX+oRDJG4GbR5/xSoAejHJoXQMULe136bRN4H4K6z/tHs7ueY=
+X-Gm-Gg: AZFdTZecRscRxGyOom+owCYIgtvMzyvAAGHKvJfQoU9iHUM/QtSIj1QfaawnSIGsoNO
+	jNiTy5+L+UaWo7rj8cqziiLjdGMEx7u1zUdedrVhmsqiSE8VoWYLCc98e+qR551w1QigDKUeHER
+	8K5qdIl5T7yuhzpUgsi1jLNtm+3kiu7qbvMUwvExhuSQft5XcU6KCKZ8v4OlEOEC2X0LwFQhkDu
+	jyzc0jh51gTELGBE0YNwjAcEr4GrOK9ecWWx0KrNkwD9oXzQgVlrmny4VaK8c6NbZCQN9kdyI70
+	2VJU/+I8Geu6HYp2mh6ydkcYIDBqA6EJ7fOSM5v6zuZrVi8RxGcg5yUGbAHXh1aKa2OmlX7EU8t
+	vUH9ZwJzpJf/8u4+5xrMbtkKuPr/FPpo9UC0Cu9Kb82/JBehxByUZSMLNYq9eDYRqLKD4KtG6mg
+	Vd/aitIKBv8e0lDIvYinb6IeND4s6i8ETTyO+qtws3G9GWGm5pcBzZC1n9McpCvLN8w+0L2SwhN
+	A==
+X-Received: by 2002:a17:902:f687:b0:2f7:495d:e07d with SMTP id d9443c01a7336-2f77237ae3fmr139003265ad.16.1798440178112;
+        Sun, 27 Dec 2026 22:42:58 -0800 (PST)
+X-Received: by 2002:a17:902:f687:b0:2f7:495d:e07d with SMTP id d9443c01a7336-2f77237ae3fmr139003035ad.16.1798440177610;
+        Sun, 27 Dec 2026 22:42:57 -0800 (PST)
+Received: from hu-anancv-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f756f6f561sm140926595ad.20.2026.12.27.22.42.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 22:42:57 -0800 (PST)
+Date: Mon, 28 Dec 2026 12:12:50 +0530
+From: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Cc: Christian Loehle <christian.loehle@arm.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Vincent Guittot <vincent.guittot@linaro.org>,
+        Pierre Gondois <pierre.gondois@arm.com>,
+        Jie Zhan <zhanjie9@hisilicon.com>,
+        Sudeep Holla <sudeep.holla@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+        Lifeng Zheng <zhenglifeng1@huawei.com>,
+        "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+        linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        driver-core@lists.linux.dev, Oleg Keri <okerixx@gmail.com>,
+        Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+Subject: Re: [PATCH v6 3/3] cpufreq: Refresh pressure after CPU capacity
+ normalization
+Message-ID: <azIE6jf65uFXO923@hu-anancv-blr.qualcomm.com>
+References: <20261224-schedutil-boost-frequency-handling-v6-0-25e79e59ffb1@oss.qualcomm.com>
+ <20261224-schedutil-boost-frequency-handling-v6-3-25e79e59ffb1@oss.qualcomm.com>
+ <691adfc7-8ef2-43a3-bdd5-faae826f6aa6@arm.com>
+ <2e7f8842-bb65-4d2e-b636-81f0a243f3ef@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,291 +136,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?6KKB5bSH5p2w?= <ychongjie@gmail.com>
-Date: Mon, 28 Dec 2026 01:39:33 -0500
-X-Gm-Features: Aa3M54r8Y2iH2canUdgYcN1jdo_5sncelyXJKvHV6eKBbFN8PrVq-v7HQHgfTFA
-Message-ID: <CAN9h2y54SuvCw03U_TNb7CQOu2ThQ9hFGmOXnCGKhBX2Gj-8SA@mail.gmail.com>
-Subject: [REGRESSION] epoll: WF_SYNC cuts AF_UNIX proxy throughput by 36% on v7.4
-To: xuewen.yan@unisoc.com, brauner@kernel.org
-Cc: vinicius.gomes@intel.com, krisman@kernel.org, peterz@infradead.org, 
-	vincent.guittot@linaro.org, regressions@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: multipart/mixed; boundary="00000000000088f0c50663abf05f"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2e7f8842-bb65-4d2e-b636-81f0a243f3ef@oss.qualcomm.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyNSBTYWx0ZWRfX0mMKupGzhLnX
+ iiadinopsq4+7MBT7L12uUqRFy6za0K8FW1vyUGYhgzw6Aw0+RllsMpSHf9Mt5xosUm3kXTLL0M
+ BHpXTE8fA3/yWvoX8mQkfAZVWfbsvoNY5OXZAcg3kNtRp8RdeUShvqq5f9ihI1MZCnvoxH2+qOe
+ 5KYP1oUzA3ou6manhIV5LtBvneTyfnmkrjWt969CC4bxRgZTCwcE7WTl6dTp7UXgbB0pp9cGqWx
+ TLxyRW+02G+BOkbLKYkeCHiDuSnES1jpz1ABkWgFPZBtyTIyMgGm9XWOKblqnkW3eTmG7qoIsvV
+ R3QUwRuNvHwxEsl4WmowLWC5pwjR4ooxqmIDPwjUy4irJg+OOSIAWce4bl7oz+4bXRyqPM4sq1r
+ 0q653X21lhyd1dIfSOuh47kepdxKdm+ucxeZqgSMslF7Kua0QdFtWjNamlWSpIlCv0Oo4kfu8au
+ DNqxAdk5grTkSskI/XQ==
+X-Proofpoint-ORIG-GUID: EcBlX5en0Oa4p5_lmvd4kpUSEV-qjp8A
+X-Authority-Analysis: v=2.4 cv=dJkzC+Zb c=1 sm=1 tr=0 ts=6b3204f3 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=7CQSdrXTAAAA:8 a=Uj37M8ybHeN1t948rDIA:9
+ a=CjuIK1q_8ugA:10 a=uG9DUKGECoFWVXl0Dc02:22 a=a-qgeE7W1pNrGK8U0ZQC:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyNSBTYWx0ZWRfX5RPwZX24FpoC
+ YhqrYfAlzHDsdIZQI3ymkgSoNhcZBJ0z3LzZ/D/kcTbO0KKbGgxfw+xlUsGil+zx8G/1N6Y+ZNI
+ IQgZ+3ZfjcgO1VCG82+YgHfTSmouAjs=
+X-Proofpoint-GUID: EcBlX5en0Oa4p5_lmvd4kpUSEV-qjp8A
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 lowpriorityscore=0 clxscore=1015 spamscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 impostorscore=0 suspectscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280025
 
---00000000000088f0c50663abf05f
-Content-Type: text/plain; charset="UTF-8"
+Hi Zhongqiu and Christian,
 
-Hi,
+On Sat, Dec 26, 2026 at 09:58:45PM +0800, Zhongqiu Han wrote:
+> On 12/24/2026 8:23 PM, Christian Loehle wrote:
+> > On 12/24/26 09:03, Ananthu C V wrote:
+> > > On DT systems, CPU capacities are normalized again once all cpufreq
+> > > policies have supplied their frequency references. Policies initialized
+> > > before this final normalization have already computed their cpufreq
+> > > pressure using the previous CPU capacities. Normalizing the capacities
+> > > does not refresh that pressure, so the scheduler can continue to see a
+> > > capacity reduction calculated with stale values until policy limits are
+> > > updated.
+> > > 
+> > > This matters when a policy's maximum frequency is below its frequency
+> > > reference, for example when the reference includes boost frequencies but
+> > > boost is disabled. The resulting nonzero pressure depends on the CPU
+> > > capacity and must be recomputed after normalization.
+> > > 
+> > > Update cpufreq pressure for all active CPUs after CPU capacity
+> > > normalization so that it reflects the final normalized capacities.
+> > > 
+> > > Suggested-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+> > > Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+> > > ---
+> > >   drivers/base/arch_topology.c |  7 +++++++
+> > >   drivers/cpufreq/cpufreq.c    | 24 ++++++++++++++++++++++++
+> > >   include/linux/cpufreq.h      |  1 +
+> > >   3 files changed, 32 insertions(+)
+> > > 
+> > > diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
+> > > index dd5bd1b73c43..d88f00943ebd 100644
+> > > --- a/drivers/base/arch_topology.c
+> > > +++ b/drivers/base/arch_topology.c
+> > > @@ -456,6 +456,13 @@ static void parsing_done_workfn(struct work_struct *work)
+> > >   	cpufreq_unregister_notifier(&init_cpu_capacity_notifier,
+> > >   					 CPUFREQ_POLICY_NOTIFIER);
+> > >   	free_cpumask_var(cpus_to_visit);
+> > > +
+> > > +	/*
+> > > +	 * The cpufreq pressure of all policies but the last one has been
+> > > +	 * computed before topology_normalize_cpu_scale(), so update it now
+> > > +	 * that cpu_scale is final.
+> > > +	 */
+> > > +	cpufreq_refresh_pressure_all();
+> > >   }
+> > >   #else
+> > > diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+> > > index 994888e16708..fd565b7b8fef 100644
+> > > --- a/drivers/cpufreq/cpufreq.c
+> > > +++ b/drivers/cpufreq/cpufreq.c
+> > > @@ -2673,6 +2673,30 @@ static void cpufreq_update_pressure(struct cpufreq_policy *policy)
+> > >   		WRITE_ONCE(per_cpu(cpufreq_pressure, cpu), pressure);
+> > >   }
+> > > +/**
+> > > + * cpufreq_refresh_pressure_all() - Recompute cpufreq pressure for all active policies.
+> > > + *
+> > > + * To be called when arch_scale_cpu_capacity() has changed while the limits of
+> > > + * the policies have not.
+> > > + */
+> > > +void cpufreq_refresh_pressure_all(void)
+> > > +{
+> > > +	unsigned int cpu;
+> > > +
+> > > +	for_each_possible_cpu(cpu) {
+> > > +		struct cpufreq_policy *policy __free(put_cpufreq_policy) =
+> > > +			cpufreq_cpu_get(cpu);
+> > > +
+> > > +		if (!policy)
+> > > +			continue;
+> > > +
+> > > +		guard(cpufreq_policy_write)(policy);
+> > > +
+> > > +		if (!policy_is_inactive(policy))
+> > > +			cpufreq_update_pressure(policy);
+> > 
+> > Nit:
+> > Doing this more than once for the same policy is redundant, right?
+> 
+> Hi Ananthu,
+> 
+> This refreshes a shared policy once per CPU. The "cpu != policy->cpu"
+> skip I suggested in the v3 sketch [1] avoids that. Could you consider
+> it?
+> 
+> Also, it might be worth holding cpus_read_lock() around the loop, like
+> cpufreq_boost_trigger_state() does. Otherwise it seems hotplug could
+> move policy->cpu behind the loop and that policy would be missed.
+> 
+> [1] https://lore.kernel.org/all/fbd7fe35-5e14-4589-a072-909e49a92e76@oss.qualcomm.com/
 
-Resending as plain text because the lists reject HTML mail. Sorry for the
-duplicate.
+I will add something along the lines of that (or that ;p). Thanks for
+the reviews and suggestions :)
 
-Peak HTTP throughput on an nginx-based proxy is about 13% lower on a
-distro 6.8 kernel carrying a backport of 900bbaae67e9 ("epoll: Add
-synchronous wakeup support for ep_poll_callback") than on the same
-kernel with only that backport reverted.
+> > > +	}
+> > > +}
+> > > +
+> > >   /**
+> > >    * cpufreq_set_policy - Modify cpufreq policy parameters.
+> > >    * @policy: Policy object to modify.
+> > > diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
+> > > index 67629bcab646..62b446daaa3d 100644
+> > > --- a/include/linux/cpufreq.h
+> > > +++ b/include/linux/cpufreq.h
+> > > @@ -254,6 +254,7 @@ u64 get_cpu_idle_time(unsigned int cpu, u64 *wall, int io_busy);
+> > >   void refresh_frequency_limits(struct cpufreq_policy *policy);
+> > >   void cpufreq_update_policy(unsigned int cpu);
+> > >   void cpufreq_update_limits(unsigned int cpu);
+> > > +void cpufreq_refresh_pressure_all(void);
+> > >   bool have_governor_per_policy(void);
+> > >   bool cpufreq_supports_freq_invariance(void);
+> > >   struct kobject *get_governor_parent_kobj(struct cpufreq_policy *policy);
+> > > 
+> > 
+> > Reviewed-by: Christian Loehle <christian.loehle@arm.com>
 
-The attached AF_UNIX reproducer shows a 36% throughput loss on vanilla
-v7.4 (68.4k vs 106.4k req/s). For comparison, I built a second v7.4
-kernel with just one change in ep_poll_callback(). I replaced
-wake_up_sync(&ep->wq) with wake_up(&ep->wq). The commit first appeared
-in v6.13 and the code is unchanged in current mainline.
+I suppose I won't be picking this one up, since there will be (some) changes.
+But thanks nonetheless, Christian :)
 
-This may be related to the OpenResty regression described in Vinicius
-Costa Gomes' RFC [1] and the localhost TCP database regression
-described by Gabriel Krisman Bertazi [2]. I also tested the scheduler
-change from [1] on v7.4. It recovers about half of the loss (87.6k
-req/s).
+> -- 
+> Thx and BRs,
+> Zhongqiu Han
 
-The reproducer needs no NIC or external traffic.
 
-  gcc -O2 -pthread -o epoll-sync-repro epoll-sync-repro.c
-  ./epoll-sync-repro
-
-By default, 24 proxy threads use epoll_pwait2() and 24 backend threads
-use epoll_wait(). Each of 200 AF_UNIX stream connections carries one
-request at a time. A request takes three round trips. The next request
-on that connection is due 1.2 ms after the previous one completes.
-
-I alternated boots A-B-C-A-B-C on one dual-socket Xeon Silver 4214
-system (24 cores, 48 logical CPUs, 2 NUMA nodes). All builds used the
-same config and default boot options. Each layout ran three times per
-boot (six runs per kernel), with 1 s of warm-up and 5 s of measurement.
-Throughput is the mean. The other rows are ranges over all layouts.
-
-                              A: v7.4       B: wake_up()  C: v7.4 + [1]
-  req/s, one process (-p 0)   68.1k         106.5k        86.8k
-  req/s, two processes (-p 1) 68.5k         106.3k        88.4k
-  req/s, process/proxy (-p 2) 68.5k         106.5k        87.6k
-  p50 request latency (us)    1545-1695     660-670       865-960
-  p99 request latency (us)    3685-3780     1020-1250     2645-3150
-  Proxy runqueue delay
-    per switch-in (us)        129-148       0.6-2.0       41-59
-  Overall CPU utilization     49-51%        78-79%        61-65%
-
-Latency includes any delay between the scheduled start and the proxy
-actually starting the request. Runqueue delay is the sum of the proxy
-threads' run_delay deltas divided by the sum of their pcount deltas
-from /proc/<tid>/schedstat.
-
-With 150 connections (-c 150, one run per layout per boot), throughput
-was 61.9k, 85.0k and 73.4k req/s respectively.
-
-About half of the CPU time is idle on A, yet proxy threads wait more
-than 100 us per switch-in. The load was also uneven across the two
-nodes on A. One 2 s sample per boot showed 27%/71% and 40%/58% busy,
-compared with 78%/79% and 81%/76% on B.
-
-In separate -p 0 runs, I traced select_task_rq_fair() with kprobes for
-0.4 s per boot. These figures are system-wide and include unrelated
-tasks.
-
-                              A: v7.4       B: wake_up()  C: v7.4 + [1]
-  Wakeups with WF_SYNC        85-89%        0%            87-88%
-  Waker's CPU selected        39%           11%           14-16%
-
-On C, sched_llc_over_commited() returned true in about 3% of its calls.
-
-On this path, sock_def_readable() uses a synchronous wakeup and
-ep_poll_callback() propagates the hint. A proxy can still have several
-other connections to service before it blocks. I suspect that placing
-the wakee on the waker's CPU contributes to the longer runqueue delays.
-I haven't isolated the effects of CPU selection and wakeup preemption.
-
-An earlier build of the reproducer lost only about 9% on Ubuntu
-6.8.0-151, where I cleared the hint at runtime with a kprobe. I haven't
-looked into why v7.4 is affected more.
-
-I understand that the commit helps other workloads, so a plain revert
-may not be the right answer. Is [1] the preferred direction, or should
-the hint be dropped earlier for this kind of wakeup? I can test patches
-on this machine.
-
-I ran olddefconfig and localmodconfig starting from Ubuntu's 6.8
-config. All builds had CONFIG_HZ=1000, CONFIG_PREEMPT_LAZY=y and
-CONFIG_SCHED_CACHE=y. I can share the full config.
-
-[1] https://lore.kernel.org/all/20260804-epoll-wasync-fix-v1-v1-1-a83b4c8e08ba@intel.com/
-[2] https://ratatoskr.run/linux-doc/2026/04/347598
-    ("[PATCH] eventpoll: Add sysctl quirk to avoid synchronous wakeup")
-
-#regzbot introduced: 900bbaae67e9
-
-Thanks,
-Chongjie Yuan
-
---00000000000088f0c50663abf05f
-Content-Type: text/plain; charset="US-ASCII"; name="epoll-sync-repro.c.txt"
-Content-Disposition: attachment; filename="epoll-sync-repro.c.txt"
-Content-Transfer-Encoding: base64
-Content-ID: <f_my6wq1px0>
-X-Attachment-Id: f_my6wq1px0
-
-Ly8gU1BEWC1MaWNlbnNlLUlkZW50aWZpZXI6IEdQTC0yLjAKLyoKICogZXBvbGwtc3luYy1yZXBy
-bzogZXZlbnQtbG9vcCBwcm94eSB0aHJlYWRzIHRhbGtpbmcgdG8gYSBwb29sIG9mIGJhY2tlbmQK
-ICogdGhyZWFkcyBvdmVyIEFGX1VOSVggc3RyZWFtIHNvY2tldHMuIFByb3hpZXMgdXNlIGVwb2xs
-X3B3YWl0MigpIGZvcgogKiByZXF1ZXN0IGRlYWRsaW5lcyBhbmQgcmVwbGllcy4gQmFja2VuZHMg
-dXNlIGVwb2xsX3dhaXQoKS4KICoKICogU2luY2UgOTAwYmJhYWU2N2U5IGVwb2xsIGZvcndhcmRz
-IFdGX1NZTkMgb24gdGhpcyBwYXRoLiBBIHByb3h5IG1heQogKiBzdGlsbCBoYXZlIG90aGVyIHJl
-cXVlc3RzIHRvIHNlcnZpY2UgYmVmb3JlIGl0IGJsb2NrcyBhZ2Fpbi4KICoKICogTG9hZCBpcyBh
-IGNsb3NlZCBsb29wOiBlYWNoIGNvbm5lY3Rpb24gd2FpdHMgInRoaW5rIiB1cyAoY2xpZW50ICsg
-bmV0d29yayksCiAqIHRoZW4gbmVlZHMgInJvdW5kcyIgcmVxdWVzdC9yZXBseSBleGNoYW5nZXMg
-d2l0aCBhIGJhY2tlbmQuIE5vIG5ldHdvcmsgSS9PLgogKgogKiAtcCAwIHJ1bnMgZXZlcnl0aGlu
-ZyBhcyB0aHJlYWRzIG9mIG9uZSBwcm9jZXNzLCAtcCAxIHB1dHMgcHJveGllcyBhbmQKICogYmFj
-a2VuZHMgaW4gdHdvIHByb2Nlc3NlcywgLXAgMiBnaXZlcyBlYWNoIHByb3h5IGl0cyBvd24gcHJv
-Y2Vzcy4KICoKICogQnVpbGQ6IGdjYyAtTzIgLXB0aHJlYWQgLW8gZXBvbGwtc3luYy1yZXBybyBl
-cG9sbC1zeW5jLXJlcHJvLmMKICovCiNkZWZpbmUgX0dOVV9TT1VSQ0UKI2luY2x1ZGUgPGVycm5v
-Lmg+CiNpbmNsdWRlIDxnZXRvcHQuaD4KI2luY2x1ZGUgPGxpbWl0cy5oPgojaW5jbHVkZSA8cHRo
-cmVhZC5oPgojaW5jbHVkZSA8c3RkYXRvbWljLmg+CiNpbmNsdWRlIDxzdGRpbnQuaD4KI2luY2x1
-ZGUgPHN0ZGlvLmg+CiNpbmNsdWRlIDxzdGRsaWIuaD4KI2luY2x1ZGUgPHN5cy9lcG9sbC5oPgoj
-aW5jbHVkZSA8c3lzL21tYW4uaD4KI2luY2x1ZGUgPHN5cy9zb2NrZXQuaD4KI2luY2x1ZGUgPHN5
-cy9zeXNjYWxsLmg+CiNpbmNsdWRlIDxzeXMvd2FpdC5oPgojaW5jbHVkZSA8dGltZS5oPgojaW5j
-bHVkZSA8dW5pc3RkLmg+CgojZGVmaW5lIE1TRyA1MTIKI2RlZmluZSBIQiAyMDAwMAkJLyogbGF0
-ZW5jeSBoaXN0b2dyYW06IDV1cyBidWNrZXRzIHVwIHRvIDEwMG1zICovCgpzdHJ1Y3QgY29ubiB7
-CglpbnQgZmQsIHJvdW5kOwoJdWludDY0X3QgZHVlOwoJc3RydWN0IGNvbm4gKm5leHQ7Cn07Cgpz
-dHJ1Y3QgdGhyIHsKCXB0aHJlYWRfdCB0OwoJaW50IGVwOwoJYXRvbWljX2ludCB0aWQ7CglzdHJ1
-Y3QgY29ubiAqaGVhZCwgKnRhaWw7CS8qIEZJRk86IHRoaW5rIHRpbWUgaXMgY29uc3RhbnQgKi8K
-CXVpbnQ2NF90IGRvbmU7Cgl1aW50MzJfdCAqaGlzdDsKfTsKCnN0YXRpYyBpbnQgbmZyb250ID0g
-MjQsIG5iYWNrID0gMjQsIG5jb25uID0gMjAwLCByb3VuZHMgPSAzLCBzZWNzID0gNTsKc3RhdGlj
-IGludCBwcm9jczsKc3RhdGljIGludCB0aGlua191cyA9IDEyMDAsIGZyb250X3VzID0gMzAsIGJh
-Y2tfdXMgPSA2MDsKc3RhdGljIGRvdWJsZSBsb29wc19wZXJfdXM7CnN0YXRpYyBhdG9taWNfaW50
-ICpwaGFzZTsJLyogMCB3YXJtIHVwLCAxIG1lYXN1cmUsIDIgc3RvcCwgMyBkcmFpbiAqLwoKc3Rh
-dGljIHVpbnQ2NF90IG5vdyh2b2lkKQp7CglzdHJ1Y3QgdGltZXNwZWMgdHM7CgoJY2xvY2tfZ2V0
-dGltZShDTE9DS19NT05PVE9OSUMsICZ0cyk7CglyZXR1cm4gdHMudHZfc2VjICogMTAwMDAwMDAw
-MHVsbCArIHRzLnR2X25zZWM7Cn0KCi8qCiAqIEtlZXAgb25lIGFsaWduZWQgY29weTogaW5saW5l
-ZCBjb3BpZXMgY2FuIHJ1biBhdCBhIGRpZmZlcmVudCBzcGVlZCB0aGFuIHRoZQogKiBjYWxpYnJh
-dGVkIG9uZSwgd2hpY2ggY2hhbmdlcyB0aGUgc2ltdWxhdGVkIHdvcmsgYmV0d2VlbiBidWlsZHMu
-CiAqLwpzdGF0aWMgX19hdHRyaWJ1dGVfXygobm9pbmxpbmUsIGFsaWduZWQoNjQpKSkgdWludDY0
-X3Qgc3Bpbih1aW50NjRfdCBuKQp7Cgl1aW50NjRfdCB4ID0gbiB8IDE7CgoJd2hpbGUgKG4tLSkg
-ewoJCXggXj0geCA8PCAxMzsKCQl4IF49IHggPj4gNzsKCQl4IF49IHggPDwgMTc7CgkJYXNtIHZv
-bGF0aWxlKCIiIDogIityIih4KSk7Cgl9CglyZXR1cm4geDsKfQoKc3RhdGljIHZvaWQgd29yayhp
-bnQgdXMpCnsKCXNwaW4odXMgKiBsb29wc19wZXJfdXMpOwp9CgpzdGF0aWMgdm9pZCBkaWUoY29u
-c3QgY2hhciAqcykKewoJcGVycm9yKHMpOwoJZXhpdCgxKTsKfQoKc3RhdGljIHZvaWQgKnNoYXJl
-ZChzaXplX3QgbikKewoJdm9pZCAqcCA9IG1tYXAoTlVMTCwgbiwgUFJPVF9SRUFEIHwgUFJPVF9X
-UklURSwgTUFQX1NIQVJFRCB8IE1BUF9BTk9OWU1PVVMsIC0xLCAwKTsKCglpZiAocCA9PSBNQVBf
-RkFJTEVEKQoJCWRpZSgibW1hcCIpOwoJcmV0dXJuIHA7Cn0KCnN0YXRpYyB2b2lkIHhyZWFkKGlu
-dCBmZCwgY2hhciAqYikKewoJaW50IG4gPSAwLCByOwoKCXdoaWxlIChuIDwgTVNHKSB7CgkJciA9
-IHJlYWQoZmQsIGIgKyBuLCBNU0cgLSBuKTsKCQlpZiAociA8PSAwKSB7CgkJCWlmIChyIDwgMCAm
-JiBlcnJubyA9PSBFQUdBSU4pCgkJCQljb250aW51ZTsKCQkJZGllKCJyZWFkIik7CgkJfQoJCW4g
-Kz0gcjsKCX0KfQoKc3RhdGljIHZvaWQgKmJhY2tlbmQodm9pZCAqYXJnKQp7CglzdHJ1Y3QgdGhy
-ICp0ID0gYXJnOwoJc3RydWN0IGVwb2xsX2V2ZW50IGV2WzY0XTsKCWNoYXIgYltNU0ddOwoJaW50
-IGksIG47CgoJYXRvbWljX3N0b3JlKCZ0LT50aWQsIHN5c2NhbGwoU1lTX2dldHRpZCkpOwoJd2hp
-bGUgKGF0b21pY19sb2FkKHBoYXNlKSAhPSAyKSB7CgkJbiA9IGVwb2xsX3dhaXQodC0+ZXAsIGV2
-LCA2NCwgMTAwKTsKCQlpZiAobiA8IDAgJiYgZXJybm8gIT0gRUlOVFIpCgkJCWRpZSgiZXBvbGxf
-d2FpdCIpOwoJCWZvciAoaSA9IDA7IGkgPCBuOyBpKyspIHsKCQkJeHJlYWQoZXZbaV0uZGF0YS5m
-ZCwgYik7CgkJCXdvcmsoYmFja191cyk7CgkJCWlmICh3cml0ZShldltpXS5kYXRhLmZkLCBiLCBN
-U0cpICE9IE1TRykKCQkJCWRpZSgid3JpdGUiKTsKCQl9Cgl9CglyZXR1cm4gTlVMTDsKfQoKc3Rh
-dGljIHZvaWQgcGFyayhzdHJ1Y3QgdGhyICp0LCBzdHJ1Y3QgY29ubiAqYywgdWludDY0X3QgZHVl
-KQp7CgljLT5kdWUgPSBkdWU7CgljLT5uZXh0ID0gTlVMTDsKCWlmICh0LT5oZWFkKQoJCXQtPnRh
-aWwtPm5leHQgPSBjOwoJZWxzZQoJCXQtPmhlYWQgPSBjOwoJdC0+dGFpbCA9IGM7Cn0KCnN0YXRp
-YyB2b2lkICpmcm9udCh2b2lkICphcmcpCnsKCXN0cnVjdCB0aHIgKnQgPSBhcmc7CglzdHJ1Y3Qg
-ZXBvbGxfZXZlbnQgZXZbNjRdOwoJY2hhciBiW01TR10gPSB7IDAgfTsKCWludCBpLCBuOwoKCWF0
-b21pY19zdG9yZSgmdC0+dGlkLCBzeXNjYWxsKFNZU19nZXR0aWQpKTsKCXdoaWxlIChhdG9taWNf
-bG9hZChwaGFzZSkgIT0gMikgewoJCXN0cnVjdCB0aW1lc3BlYyB0byA9IHsgMCwgMTAwMDAwMDAw
-IH07CgkJdWludDY0X3QgdHMgPSBub3coKTsKCgkJaWYgKHQtPmhlYWQpIHsKCQkJaW50NjRfdCBk
-ID0gdC0+aGVhZC0+ZHVlIC0gdHM7CgoJCQl0by50dl9uc2VjID0gZCA8PSAwID8gMCA6IGQgPCB0
-by50dl9uc2VjID8gZCA6IHRvLnR2X25zZWM7CgkJfQoJCW4gPSBzeXNjYWxsKFNZU19lcG9sbF9w
-d2FpdDIsIHQtPmVwLCBldiwgNjQsICZ0bywgTlVMTCwgMCk7CgkJaWYgKG4gPCAwICYmIGVycm5v
-ICE9IEVJTlRSKQoJCQlkaWUoImVwb2xsX3B3YWl0MiAobmVlZHMgTGludXggNS4xMSspIik7CgkJ
-Zm9yIChpID0gMDsgaSA8IG47IGkrKykgewoJCQlzdHJ1Y3QgY29ubiAqYyA9IGV2W2ldLmRhdGEu
-cHRyOwoKCQkJeHJlYWQoYy0+ZmQsIGIpOwoJCQl3b3JrKGZyb250X3VzKTsKCQkJaWYgKCsrYy0+
-cm91bmQgPCByb3VuZHMpIHsKCQkJCWlmICh3cml0ZShjLT5mZCwgYiwgTVNHKSAhPSBNU0cpCgkJ
-CQkJZGllKCJ3cml0ZSIpOwoJCQkJY29udGludWU7CgkJCX0KCQkJdHMgPSBub3coKTsKCQkJaWYg
-KGF0b21pY19sb2FkKHBoYXNlKSA9PSAxKSB7CgkJCQl1aW50NjRfdCBrID0gKHRzIC0gYy0+ZHVl
-KSAvIDUwMDA7CgoJCQkJdC0+ZG9uZSsrOwoJCQkJdC0+aGlzdFtrIDwgSEIgPyBrIDogSEIgLSAx
-XSsrOwoJCQl9CgkJCXBhcmsodCwgYywgdHMgKyB0aGlua191cyAqIDEwMDB1bGwpOwoJCX0KCQl0
-cyA9IG5vdygpOwoJCXdoaWxlICh0LT5oZWFkICYmIHQtPmhlYWQtPmR1ZSA8PSB0cykgewoJCQlz
-dHJ1Y3QgY29ubiAqYyA9IHQtPmhlYWQ7CgoJCQl0LT5oZWFkID0gYy0+bmV4dDsKCQkJYy0+cm91
-bmQgPSAwOwoJCQl3b3JrKGZyb250X3VzKTsKCQkJaWYgKHdyaXRlKGMtPmZkLCBiLCBNU0cpICE9
-IE1TRykKCQkJCWRpZSgid3JpdGUiKTsKCQl9Cgl9CglyZXR1cm4gTlVMTDsKfQoKc3RhdGljIHZv
-aWQgc3Bhd24oc3RydWN0IHRociAqdCwgaW50IG4sIHZvaWQgKigqZm4pKHZvaWQgKiksIGludCBv
-d24pCnsKCWludCBpOwoKCWlmIChvd24pIHsKCQlwaWRfdCBwaWQgPSBmb3JrKCk7CgoJCWlmIChw
-aWQgPCAwKSB7CgkJCWF0b21pY19zdG9yZShwaGFzZSwgMik7CgkJCWRpZSgiZm9yayIpOwoJCX0K
-CQlpZiAocGlkKQoJCQlyZXR1cm47Cgl9Cglmb3IgKGkgPSAwOyBpIDwgbjsgaSsrKQoJCWlmICgo
-ZXJybm8gPSBwdGhyZWFkX2NyZWF0ZSgmdFtpXS50LCBOVUxMLCBmbiwgJnRbaV0pKSkKCQkJZGll
-KCJwdGhyZWFkX2NyZWF0ZSIpOwoJaWYgKCFvd24pCgkJcmV0dXJuOwoJZm9yIChpID0gMDsgaSA8
-IG47IGkrKykKCQlwdGhyZWFkX2pvaW4odFtpXS50LCBOVUxMKTsKCV9leGl0KDApOwp9CgpzdHJ1
-Y3Qgc3MgeyB1aW50NjRfdCBydW4sIHdhaXQsIG47IH07CgpzdGF0aWMgc3RydWN0IHNzIHNjaGVk
-KHN0cnVjdCB0aHIgKnQsIGludCBuKQp7CglzdHJ1Y3Qgc3MgcyA9IHsgMCB9OwoJaW50IGk7CgoJ
-Zm9yIChpID0gMDsgaSA8IG47IGkrKykgewoJCWNoYXIgcFs2NF07CgkJdW5zaWduZWQgbG9uZyBs
-b25nIGEsIGIsIGM7CgkJRklMRSAqZjsKCgkJc25wcmludGYocCwgc2l6ZW9mKHApLCAiL3Byb2Mv
-JWQvc2NoZWRzdGF0IiwgYXRvbWljX2xvYWQoJnRbaV0udGlkKSk7CgkJZiA9IGZvcGVuKHAsICJy
-Iik7CgkJaWYgKCFmKQoJCQlyZXR1cm4gKHN0cnVjdCBzcyl7IDAgfTsKCQlpZiAoZnNjYW5mKGYs
-ICIlbGx1ICVsbHUgJWxsdSIsICZhLCAmYiwgJmMpICE9IDMgfHwgIWMpIHsKCQkJZmNsb3NlKGYp
-OwoJCQlyZXR1cm4gKHN0cnVjdCBzcyl7IDAgfTsKCQl9CgkJZmNsb3NlKGYpOwoJCXMucnVuICs9
-IGE7CgkJcy53YWl0ICs9IGI7CgkJcy5uICs9IGM7Cgl9CglyZXR1cm4gczsKfQoKc3RhdGljIHZv
-aWQgY3B1KGRvdWJsZSAqYnVzeSwgZG91YmxlICp0b3QpCnsKCXVuc2lnbmVkIGxvbmcgbG9uZyB2
-WzhdID0geyAwIH07CglGSUxFICpmID0gZm9wZW4oIi9wcm9jL3N0YXQiLCAiciIpOwoJaW50IGk7
-CgoJaWYgKCFmIHx8IGZzY2FuZihmLCAiY3B1ICVsbHUgJWxsdSAlbGx1ICVsbHUgJWxsdSAlbGx1
-ICVsbHUgJWxsdSIsIHYsIHYgKyAxLAoJCQkgdiArIDIsIHYgKyAzLCB2ICsgNCwgdiArIDUsIHYg
-KyA2LCB2ICsgNykgIT0gOCkKCQlkaWUoIi9wcm9jL3N0YXQiKTsKCWZjbG9zZShmKTsKCWZvciAo
-KnRvdCA9IGkgPSAwOyBpIDwgODsgaSsrKQoJCSp0b3QgKz0gdltpXTsKCSpidXN5ID0gKnRvdCAt
-IHZbM10gLSB2WzRdOwp9CgpzdGF0aWMgdm9pZCBzaG93KGNvbnN0IGNoYXIgKm4sIHN0cnVjdCBz
-cyBhLCBzdHJ1Y3Qgc3MgYiwgZG91YmxlIHMpCnsKCWlmICghYS5uIHx8IGIubiA8PSBhLm4gfHwg
-Yi53YWl0IDwgYS53YWl0IHx8IGIucnVuIDwgYS5ydW4pIHsKCQlwcmludGYoIiAgJS04cyBzY2hl
-ZHN0YXQgdW5hdmFpbGFibGVcbiIsIG4pOwoJCXJldHVybjsKCX0KCXByaW50ZigiICAlLThzIHJ1
-biAlNS4xZiBjcHVzICBydW5xdWV1ZSB3YWl0ICU1LjJmIGNwdXMgICU2LjFmIHVzL3N3aXRjaC1p
-blxuIiwgbiwKCSAgICAgICAoYi5ydW4gLSBhLnJ1bikgLyBzIC8gMWU5LCAoYi53YWl0IC0gYS53
-YWl0KSAvIHMgLyAxZTksCgkgICAgICAgKGIud2FpdCAtIGEud2FpdCkgLyAxZTMgLyAoYi5uIC0g
-YS5uKSk7Cn0KCmludCBtYWluKGludCBhcmdjLCBjaGFyICoqYXJndikKewoJc3RydWN0IHRociAq
-ZiwgKmI7CglzdHJ1Y3Qgc3MgZjAsIGYxLCBiMCwgYjE7Cglkb3VibGUgdTAsIHUxLCB0MCwgdDEs
-IHM7Cgl1aW50NjRfdCBzdCwgdG90ID0gMCwgYWNjID0gMDsKCWludCBpLCBrLCBvLCBwNTAgPSAt
-MSwgcDk5ID0gLTE7CgoJd2hpbGUgKChvID0gZ2V0b3B0KGFyZ2MsIGFyZ3YsICJmOmI6YzpyOnQ6
-RjpCOmQ6cDoiKSkgIT0gLTEpIHsKCQljaGFyICplbmQ7CgkJbG9uZyB2OwoKCQlpZiAoIW9wdGFy
-ZykKCQkJZ290byB1c2FnZTsKCQllcnJubyA9IDA7CgkJdiA9IHN0cnRvbChvcHRhcmcsICZlbmQs
-IDEwKTsKCQlpZiAoZXJybm8gfHwgZW5kID09IG9wdGFyZyB8fCAqZW5kIHx8IHYgPCAwIHx8IHYg
-PiBJTlRfTUFYKQoJCQlnb3RvIHVzYWdlOwoKCQlzd2l0Y2ggKG8pIHsKCQljYXNlICdmJzogbmZy
-b250ID0gdjsgYnJlYWs7CgkJY2FzZSAnYic6IG5iYWNrID0gdjsgYnJlYWs7CgkJY2FzZSAnYyc6
-IG5jb25uID0gdjsgYnJlYWs7CgkJY2FzZSAncic6IHJvdW5kcyA9IHY7IGJyZWFrOwoJCWNhc2Ug
-J3QnOiB0aGlua191cyA9IHY7IGJyZWFrOwoJCWNhc2UgJ0YnOiBmcm9udF91cyA9IHY7IGJyZWFr
-OwoJCWNhc2UgJ0InOiBiYWNrX3VzID0gdjsgYnJlYWs7CgkJY2FzZSAnZCc6IHNlY3MgPSB2OyBi
-cmVhazsKCQljYXNlICdwJzogcHJvY3MgPSB2OyBicmVhazsKCQlkZWZhdWx0OiBnb3RvIHVzYWdl
-OwoJCX0KCX0KCWlmIChvcHRpbmQgIT0gYXJnYyB8fCAhbmZyb250IHx8ICFuYmFjayB8fCAhbmNv
-bm4gfHwgIXJvdW5kcyB8fCAhc2VjcyB8fCBwcm9jcyA+IDIpCgkJZ290byB1c2FnZTsKCXNwaW4o
-MjAwMDAwMDApOwoJc3QgPSBub3coKTsKCXNwaW4oNTAwMDAwMDApOwoJbG9vcHNfcGVyX3VzID0g
-NTAwMDAwMDAuMCAvICgobm93KCkgLSBzdCkgLyAxZTMpOwoKCXBoYXNlID0gc2hhcmVkKHNpemVv
-ZigqcGhhc2UpKTsKCWYgPSBzaGFyZWQobmZyb250ICogc2l6ZW9mKCpmKSk7CgliID0gc2hhcmVk
-KG5iYWNrICogc2l6ZW9mKCpiKSk7Cglmb3IgKGkgPSAwOyBpIDwgbmJhY2s7IGkrKykKCQlpZiAo
-KGJbaV0uZXAgPSBlcG9sbF9jcmVhdGUxKDApKSA8IDApCgkJCWRpZSgiZXBvbGxfY3JlYXRlMSIp
-OwoJZm9yIChpID0gMDsgaSA8IG5mcm9udDsgaSsrKSB7CgkJZltpXS5lcCA9IGVwb2xsX2NyZWF0
-ZTEoMCk7CgkJaWYgKGZbaV0uZXAgPCAwKQoJCQlkaWUoImVwb2xsX2NyZWF0ZTEiKTsKCQlmW2ld
-Lmhpc3QgPSBzaGFyZWQoSEIgKiBzaXplb2YodWludDMyX3QpKTsKCX0KCXN0ID0gbm93KCk7Cglm
-b3IgKGkgPSAwOyBpIDwgbmNvbm47IGkrKykgewoJCXN0cnVjdCBlcG9sbF9ldmVudCBlID0geyAu
-ZXZlbnRzID0gRVBPTExJTiB9OwoJCXN0cnVjdCBjb25uICpjID0gY2FsbG9jKDEsIHNpemVvZigq
-YykpOwoJCWludCBzdlsyXTsKCgkJaWYgKCFjKQoJCQlkaWUoImNhbGxvYyIpOwoJCWlmIChzb2Nr
-ZXRwYWlyKEFGX1VOSVgsIFNPQ0tfU1RSRUFNIHwgU09DS19OT05CTE9DSywgMCwgc3YpKQoJCQlk
-aWUoInNvY2tldHBhaXIiKTsKCQljLT5mZCA9IHN2WzBdOwoJCWUuZGF0YS5wdHIgPSBjOwoJCWlm
-IChlcG9sbF9jdGwoZltpICUgbmZyb250XS5lcCwgRVBPTExfQ1RMX0FERCwgc3ZbMF0sICZlKSkK
-CQkJZGllKCJlcG9sbF9jdGwiKTsKCQllLmRhdGEuZmQgPSBzdlsxXTsKCQlpZiAoZXBvbGxfY3Rs
-KGJbKGkgLyBuZnJvbnQgKyBpKSAlIG5iYWNrXS5lcCwgRVBPTExfQ1RMX0FERCwgc3ZbMV0sICZl
-KSkKCQkJZGllKCJlcG9sbF9jdGwiKTsKCQlwYXJrKCZmW2kgJSBuZnJvbnRdLCBjLCBzdCArICh1
-aW50NjRfdCl0aGlua191cyAqIDEwMDAgKiBpIC8gbmNvbm4pOwoJfQoJc3Bhd24oYiwgbmJhY2ss
-IGJhY2tlbmQsIHByb2NzID4gMCk7CglpZiAocHJvY3MgPT0gMikKCQlmb3IgKGkgPSAwOyBpIDwg
-bmZyb250OyBpKyspCgkJCXNwYXduKCZmW2ldLCAxLCBmcm9udCwgMSk7CgllbHNlCgkJc3Bhd24o
-ZiwgbmZyb250LCBmcm9udCwgcHJvY3MgPiAwKTsKCXNsZWVwKDEpOwoJZjAgPSBzY2hlZChmLCBu
-ZnJvbnQpLCBiMCA9IHNjaGVkKGIsIG5iYWNrKSwgY3B1KCZ1MCwgJnQwKTsKCXN0ID0gbm93KCk7
-CglhdG9taWNfc3RvcmUocGhhc2UsIDEpOwoJc2xlZXAoc2Vjcyk7CglhdG9taWNfc3RvcmUocGhh
-c2UsIDMpOwoJcyA9IChub3coKSAtIHN0KSAvIDFlOTsKCWYxID0gc2NoZWQoZiwgbmZyb250KSwg
-YjEgPSBzY2hlZChiLCBuYmFjayksIGNwdSgmdTEsICZ0MSk7CglhdG9taWNfc3RvcmUocGhhc2Us
-IDIpOwoJZm9yIChpID0gMDsgIXByb2NzICYmIGkgPCBuZnJvbnQ7IGkrKykKCQlwdGhyZWFkX2pv
-aW4oZltpXS50LCBOVUxMKTsKCWZvciAoaSA9IDA7ICFwcm9jcyAmJiBpIDwgbmJhY2s7IGkrKykK
-CQlwdGhyZWFkX2pvaW4oYltpXS50LCBOVUxMKTsKCXdoaWxlIChwcm9jcykgewoJCWludCBzdGF0
-dXM7CgoJCWlmICh3YWl0KCZzdGF0dXMpIDwgMCkgewoJCQlpZiAoZXJybm8gPT0gRUlOVFIpCgkJ
-CQljb250aW51ZTsKCQkJaWYgKGVycm5vID09IEVDSElMRCkKCQkJCWJyZWFrOwoJCQlkaWUoIndh
-aXQiKTsKCQl9CgkJaWYgKCFXSUZFWElURUQoc3RhdHVzKSB8fCBXRVhJVFNUQVRVUyhzdGF0dXMp
-KSB7CgkJCWZwcmludGYoc3RkZXJyLCAiV29ya2VyIHByb2Nlc3MgZmFpbGVkLCBkaXNjYXJkaW5n
-IHJlc3VsdHNcbiIpOwoJCQlyZXR1cm4gMTsKCQl9Cgl9Cglmb3IgKGkgPSAwOyBpIDwgbmZyb250
-OyBpKyspCgkJdG90ICs9IGZbaV0uZG9uZTsKCWlmICghdG90KSB7CgkJZnByaW50ZihzdGRlcnIs
-ICJObyByZXF1ZXN0cyBjb21wbGV0ZWQgZHVyaW5nIG1lYXN1cmVtZW50XG4iKTsKCQlyZXR1cm4g
-MTsKCX0KCWZvciAoayA9IDA7IGsgPCBIQjsgaysrKSB7CgkJZm9yIChpID0gMDsgaSA8IG5mcm9u
-dDsgaSsrKQoJCQlhY2MgKz0gZltpXS5oaXN0W2tdOwoJCWlmIChwNTAgPCAwICYmIGFjYyAqIDIg
-Pj0gdG90KQoJCQlwNTAgPSBrICogNTsKCQlpZiAocDk5IDwgMCAmJiBhY2MgKiAxMDAgPj0gdG90
-ICogOTkpCgkJCXA5OSA9IGsgKiA1OwoJfQoJcHJpbnRmKCIlLjBmIHJlcS9zICBwNTAgJWQgdXMg
-IHA5OSAlZCB1cyAgb3ZlcmFsbCBDUFUgJS4wZiUlICAoJS4wZiBsb29wcy91cylcbiIsCgkgICAg
-ICAgdG90IC8gcywgcDUwLCBwOTksICh1MSAtIHUwKSAqIDEwMCAvICh0MSAtIHQwKSwgbG9vcHNf
-cGVyX3VzKTsKCXNob3coInByb3h5IiwgZjAsIGYxLCBzKTsKCXNob3coImJhY2tlbmQiLCBiMCwg
-YjEsIHMpOwoJcmV0dXJuIDA7Cgp1c2FnZToKCWZwcmludGYoc3RkZXJyLCAidXNhZ2U6ICVzIFst
-ZiBwcm94aWVzXSBbLWIgYmFja2VuZHNdIFstYyBjb25uc10gWy1yIHJvdW5kc11cbiIKCQkiICBb
-LXQgdGhpbmtfdXNdIFstRiBwcm94eV91c10gWy1CIGJhY2tlbmRfdXNdIFstZCBzZWNzXSBbLXAg
-MHwxfDJdXG4iLCBhcmd2WzBdKTsKCXJldHVybiAxOwp9Cg==
---00000000000088f0c50663abf05f--
+Best,
+Ananthu
