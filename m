@@ -1,97 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462343;
-	b=zsoDs6fd7ExmIFA7gYSi0+5D0xtR6j0yobYwam6sq8uu1xswmqDEThZxEN7YS+WqZhtC
-	 D/owVDjstOVfepuLJmxe+iotVGn0iYMBpfOYc6t6KyzfdNeNCtuu/9syq8nOkayBcqWWz
-	 6h6N87RSGyKEHaw5gCWp+FndQWpccWW6vO250L/BAbYyUrnsFcDODR0nd/GdSDqzFyzga
-	 6txItmbVZt7CzipoJP6cHW2YIPMQ4Vm6qlmj50vfj6Oqs3cMFtXtUWzPRyur9gyjDWgW2
-	 LX525LF13EROeExxZ0hxymHXSOgQjEvP0Gg+9ViMtpbw/0Ck1xMvXCGs5sWO4NI/Fvw==
+	t=1798462346;
+	b=JXeD8WySakyBnwiYnw0y9/1mgcU6nGzfS6IY4ypAPfSBKzh7PVExFXuwC2+jnYEPUmIf
+	 njh6/yNiNKUdMP2DRDuyIIEtOQf7Jhm7evroBKqU/bfepohJOJGkWjicUb8c4L1bsAlGT
+	 d1bdf+GPi2UvtFZZ163C6jCL41wKEDj8iMIFUtq80r3V6doH32KFIIWRHhcerENvZtR+O
+	 Ug+5akgnsY6U0bPoMlehQRdM6mgeP8//NU9pQDxuyfH+f8rtRWkMaWhxH7r9bvXIYfzcf
+	 k/5Z9LARe1/pWBwsM94wDR9msW9GDSHi3ulKkoOBoWklCtan3pycK83Ff+4kNAsL7Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462343;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2IdtD2GJOACptRS+XZeQu/GsC2xYurkfaZ4703WMleU=;
-	b=bGmRsltkL3H2QHABEkhjdqeS/AMwjarBZJpAzHKRRIKbi4M0JisKPBjmK8n1EAyfxWr1
-	 uV7W+I1V1sjdVrFzUcjCFguXryYHcU0hoBjN2pJP/cfjgbG3fRl5VdVd44hAsQGDaLXFl
-	 F3OaIOoGZRqtbYZfMSJE6He1NsE0yX1jLrLkSIJc/wsTij9cMnTwWtG3yFyPhZ2s1Wwf5
-	 9DmtljB/oyVTMW855V184yRzlFpIgxKhIBWFeN+5F1tEmfm0OwzlPw9loCQO9WIwWWXmG
-	 RoNHVnh0QPY/+Gv374Ot1Qjv1cm+yBHuDLCiFe2iroiwUMKfzw+LxA9aGZfZvK0V6JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462346;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZLnpd855tOTrWKZPmwCzEsxe2REerXM0pCbg7oZJeI8=;
+	b=LvVaqHlSj5kmygSFCeEmfU/zuoqGzJzl+cjRm5dFkORp0CSkRDPYq6rfFLCh+iaYBtD/
+	 SP8KRX0mLuLm6KswyPX6BWZA8bEsAGKwFn63WaZdwEmQD2jP8wmH80dgtKFpSE9JW2GkH
+	 KCA5nEHwlS9Ks+V5OtC4SVms908kSL9fAMQRl+Rqm1IApR/jQyKNjx04OULYZmdCQza01
+	 4wu5ZW+geZE/n8vz0Acoha10QWxrkKMIE3GIWTO9qiPz8cP/jW4oRj6Q3rJtzq5eY84yX
+	 O8shCMvYZp0AGTjS0C73Lc7VlCkmehsr59Zp9B1AXFJpdHX9Z9AO6tXUy26YrN5yBBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YMEFJ1QN;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pObjJ39O;
+	arc=none smtp.remote-ip=91.218.175.149
+Received: from out-149.mta0.migadu.com (out-149.mta0.migadu.com [91.218.175.149])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0250606A68C
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:52:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0250606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83D8606A6A6
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:52:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83D8606A6A6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YMEFJ1QN
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-38d0bb7e38dso825973eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 04:52:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798462342; x=1799067142; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2IdtD2GJOACptRS+XZeQu/GsC2xYurkfaZ4703WMleU=;
-        b=YMEFJ1QN2agCCWCYK7m5J0bvtj7aQbd0JJr05zdeKiHF/AF9xTFmItzrrun8O/le8Z
-         /ojX07YCEX4msJ3t/iuoS2THAg4Qh636bbx2IEd+mj54j5RTTgMlh0+Efq2NRv5F/M4k
-         xyt4bVxfHHTRDEdJGkf6dwAo3ZG7NmcDdRP2QspVtCUfWTm80D2nuZfbrCVKXmIusJTK
-         9j6cpYRkq5H1Sysarpulmmk2VpdPL2gt+8NtVjgnYJUz8I9FzEylutxw4SouysEPqrib
-         RmTI2ZX2tZHdP62tplPHzvLwEq0HKkHjBUKz1fjrGjzuAJrsVNmg2DTjmB60ZUKMJKZv
-         0zAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798462342; x=1799067142;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2IdtD2GJOACptRS+XZeQu/GsC2xYurkfaZ4703WMleU=;
-        b=ThBOqFp9Oc3ad3QA7zSWpGw4O62r0va9xTr9gWQQPR8KodVOUcuc5fCQM2p2SmGRWv
-         RMscijs8J+18on5dh/nlptLrA0+rdb7ctUlGNJHxtucgveGbe7TCZPThYw/AH+viRJVo
-         X7GQI1VKJtznllRGWyDfYe3x2c+UQfRIgYeIU+pBxIWvnioHK1CCmkVFxTTNsFLhnmHP
-         +9d0mTLqyGsQA1d2H8PWLVdMUwiYRz4+X8Ez2SW6U+b21hZh/lUiXaEDV5eK8KvNxfvE
-         aUjeunN1HPIRXMiQ3FppGsnQnzWSpFOEW+kv4lBGVg/3MB2CepEBRs9mUysfA9TgI8/9
-         Y2Ng==
-X-Forwarded-Encrypted: i=1; AL+hErEzBi+6skZ+NFcrCQk5roPCg11D/F0WdNc6FEFj5FEz2QSURgTCEpuEULzWfDg6+bikYFhBStiRs1A3cqI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYZJYJ+9bVbszut+6hY5pdbaQ4F2Lc1ZZEYwo+CMeT81uZdI4x
-	dAEIOSWSzf1xLUDa4OgyVoym+Zt6d5Nk/TyMPWiDG8EGRQyu84YvSy41
-X-Gm-Gg: AZFdTZec7lhQAc2WEBjYlZs5xq5N1qlwE5PHlH411PGw60hdiYsecR+9+HTUfEm8zvz
-	j9dpsuP60Y/dERRtP33eyXndKtQP6zKg6w4l5mfENTksFd87JZc2TQvfwV7bPl/XomvY/y+UHkv
-	cgjv41hYEa7p4wfMOrjymSZDjLt1DiXKcQghxasKUZBImv+j9G8fbtTcnOCmHPCPyxSKW8s1WYY
-	klgeRA541vh5wzvADkIh1R+wSPUFI3G7ldGeRBWsmKviFr0XqprftM0pX4AsFJTVGPGc1iBAts1
-	3LsCbLvovhdV1Jq5B03dX0FKcrx94bqfaukTPx9L/PJj6TtsCwfF132loPCsTT/71PBo8/D8WJD
-	hPkim1lWXc+kTgC2WlGv6LRbvrI4hSPKCxlMNDwOmYST7hj7IE6nd/RWipb1HiQbkb1zJ0biCEu
-	I8D4c7IEAqm7ZyXMtOvcDAKeIOHnpUKIiUW7ytx28pXFZ+bb8rWyFiO2UTxj2o15Efy4aycNmkH
-	njzCiQ3pzSTPneIIRNa6EPYISXjMZyp9Kc/LilpmfKoZC2aJv2DkePkshy0s3tmQe9QxaAju7f3
-	jKyfayFEem/D37los8fIIMCZpXNeHPu1RIzm9w1jdhiR5dVDlSoJ3Ba3PQ==
-X-Received: by 2002:a05:7300:d0c:b0:36c:a154:db1d with SMTP id 5a478bee46e88-38b181e7639mr29336847eec.4.1798462341772;
-        Mon, 28 Dec 2026 04:52:21 -0800 (PST)
-Received: from fedora ([103.120.31.122])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm22321115eec.17.2026.12.28.04.52.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 04:52:21 -0800 (PST)
-From: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-To: Andy Shevchenko <andy.shevchenko@gmail.com>
-Cc: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] auxdisplay: hd44780: reinitialize display on font and line changes
-Date: Mon, 28 Dec 2026 18:21:51 +0530
-Message-ID: <20261228125157.162199-1-ankitkhushwaha.linux@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CAHp75VdPgQqKiLmwqDPR+Puoy+E68LD==31n6O+ANzWGs1VThA@mail.gmail.com>
-References: 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pObjJ39O
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=97FQqc6BqWLBjW5lequhQEL6pxHd7N2POjHKqRtPIso=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798462343; v=1; x=1799067143;
+ b=pObjJ39Oj1FgfrDsvS9706Oaim2UtBxxzO4YOIvy6rHgF7D1oAf6Idc1dHR3U9ERQ5GrkBdn
+ oE0Eyu0I3yqajrOR9PowOLde4yfaSl4VLdYGhGg1qHzrn979Gy0BGtNcbO1/Nr6fBCMfdDCdKB0
+ +exmrJY87sOzPiX9IE/1dLOQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b43cfed080bc0b97;
+	Mon, 28 Dec 2026 12:52:23 +0000
+X-Mizu-Trace-ID: b43cfed080bc0b97
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
+Date: Mon, 28 Dec 2026 20:52:16 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,47 +58,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
+ since d59fc95be9d0
+To: James Sawyer <jamessawyer@outlook.com>, Eric Dumazet <edumazet@kernel.org>
+Cc: Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
+ <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, 28 Dec 2026 14:05:44 +0200 Andy Shevchenko <andy.shevchenko@gmail.com> wrote:
 
-> Slow down. You sent v1 4 hours ago!!!
->
 
-Hi Andy,
-apologies for sending patches too fast ;)
- 
-> ...
+On 12/26/26 6:47 PM, James Sawyer wrote:
+> Hi Eric,
 > 
-> Since it feels like an AI assisted contribution (otherwise I can't
-> explain this rush), I won't even bother to look into that. If you want
-> to get this in, take your time to fix all issues you found with help
-> of AI before sending a final version that you think is okay for
-> review. So, I will wait for v3 sometime like next Monday, don't send a
-> new version too soon.
+> Since v6.16, a loopback TCP receiver that uses small reads is much
+> slower with the default tcp_rmem. I bisected it to
 > 
+>   d59fc95be9d0 ("tcp: remove zero TCP TS samples for autotuning")
+> 
+> This is that commit against its parent ea33537d8292, with the same
+> config, in a KVM guest on a Xeon E5-2698 v3. One sender does 1 MB
+> writes, one receiver does fixed-size reads, each pinned to its own CPU.
+> Median Gbit/s of 20 runs over two boots, and median final sk_rcvbuf:
+> 
+>   read size                    parent         d59fc95be9d0
+>   4K                           30.9  1365K    19.3   331K
+>   16K                          39.0  4015K    25.8   419K
+>   64K                          38.9  7411K    34.1   582K
+>   4K, tcp_rmem[1] = 1 MB       30.9  1260K    30.7  1061K
+>   4K, tcp_timestamps = 0       17.4   329K    21.8   395K
+> 
+> On the slow kernel the 4K reader is only 74% busy and sleeps about 1.2
+> times per MB. On the parent it is 100% busy and almost never sleeps.
+> 
+> Mainline is still affected. In an arm64 guest, 4K reads, 10 runs each:
+> 
+>   ea33537d8292                                   116.8 Gbit/s
+>   d59fc95be9d0                                    70.5
+>   a79543c10b20 (mainline, 24 Dec)                 75.2
+>   a79543c10b20, zero TS delta counted as 1 ms    121.5
+> 
+> What I think happens: before the commit, a zero timestamp delta gave a
+> 1 ms RTT sample, so tcp_rcv_space_adjust() looked at about 1 ms worth of
+> copied data. Now it uses the window based estimate, about 3 us here.
+> In a trace of 12000 decisions on mainline, copied - inq never exceeded
+> rcvq_space.space, so sk_rcvbuf stayed at 128K. The parent is just as
+> slow with timestamps off, which fits: it has no 1 ms sample then.
+> 
+> So loopback was fast because of a wrong RTT sample, and I am not asking
+> for a revert. The smaller buffers are clearly intended, and with a
+> receiver that does heavy work per read, a larger buffer gained nothing
+> in my tests. But here the receiver drains the queue and then sleeps, and
+> the buffer still does not grow.
+> 
+> netperf shows it as well:
+> 
+>   netperf -H 127.0.0.1 -t TCP_STREAM -l 2 -T 1,2 -- -m 1M -M 4K
+> 
+> On a 7.0.14 arm64 guest, six runs each, this gives 57 to 84 Gbit/s with
+> the default tcp_rmem and 84 to 96 with tcp_rmem[1] = 1 MB.
+> 
+> It is not only a VM effect. On the same Xeon without a VM, running a
+> patched 7.3.10 (xanmod), 4K reads get 6.9 Gbit/s with tcp_rmem[1] at
+> 128K and 19.6 with 1 MB. I have no before/after numbers without a VM.
+> 
+> A veth pair between two namespaces does not show it: on the 7.0.14
+> guest, 4K reads give 80.5 Gbit/s with the default tcp_rmem and 82.2 with
+> 1 MB, against 71.5 and 85.3 on loopback in the same run (medians of six
+> 1 second runs).
+> 
+> I only tested single flows, and no real NIC. The commit was also
+> backported to v6.12.35 and v6.15.4, which I have not tested.
+> 
+> Is this an acceptable cost for loopback, or should the receive buffer
+> still grow when the reader keeps emptying the queue? I can test patches
+> and send my test program.
+> 
+> #regzbot introduced: d59fc95be9d0
+> 
+> I used an AI assistant (Claude) for the bisection, the testing, the
+> analysis and this mail.
+> 
+> Thanks,
+> James
 
-I was trying to fix the issue suggested by sashiko[1]. I found this mode set
-issue while i was writing driver for jhd162a lcd, see[2]. So i thought to patch
-the changes upstream.
 
-i have some doubts also,
-charlcd_open() is guarded by atomic variable `charlcd_available`. but the 
-charlcd_write() wasn't guarded by some locking. which can result in corrupted
-LCD state. Is it intentional?
+possible solution is that we ignore one mss in inq.
 
-also dt-binding `hit,hd44780.yaml` described height of display from 1-4
-lines, and hd44780_common_lines() uses takes input of CHARLCD_LINES_1,2.
-So can we assume in hd44780_common.c file lcd->height is restricted to
-max height 2. this part was confusing to me so that's why i removed patch 3
-from v1.
 
-also i think that we should mention in hd44780_common_set_function()
-explaining hardware behaviour, such as choosing 2 lines with large font
-will result in 2 lines and small font.
-
-Thanks
-- ankit
-
-[1] - https://sashiko.dev/#/patchset/20261228074547.81959-1-ankitkhushwaha.linux%40gmail.com
-[2] - https://github.com/ankitkhushwaha/linux-temp-display-driver/commit/4793e2b10a4f
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index ac236ec958a8..e21f5fc22f9e 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -1021,6 +1021,7 @@ void tcp_rcv_space_adjust(struct sock *sk)
+        copied = tp->copied_seq - tp->rcvq_space.seq;
+        /* Number of bytes in receive queue. */
+        inq = tp->rcv_nxt - tp->copied_seq;
++       inq -= min_t(int, inq, inet_csk(sk)->icsk_ack.rcv_mss);
+        copied -= inq;
+        if (copied <= tp->rcvq_space.space)
+                goto new_measure;
