@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.247
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462301;
-	b=AujHKwNbbQehoNloRt586xPOBt2fpwfEWbOsPKtEn522/wQcsM+8qRLmrQEFJYrX6dCe
-	 rvaZ5eXcOQoaGpvoqyY35PDADz6VyMJRhzaOX6SbCzYRfSqvHRClwGNKDQKU4E4U3Sq2p
-	 eeZuAfzgMq7UPkVRvVOZYtTodGJqyKByVld9GCwdWV9rNxvducIwRGrBJtqSACJMcPzRS
-	 kQgTMfkFoCk+fjtVFtoibeRLjm+xF7Q+p9/+dRPoP7f78gR0DicVVv8yhx9I5P+Acv2Tc
-	 Ni044kSOAKNS5KsHKu7/WT1X38uAOoxVFY2WzzEFgX26Qhdc18fJBHDG7aRrXzltCMw==
+	t=1798462307;
+	b=KTojjsGZ6pxZ7aQpKPYbA1W/7hvE+rM2mIqxLuEA3toh/BNaDdN4LjGaVNUdkQghnhud
+	 /Hja9p3lERSqqSY4e/SaZZpJgCgnS7HNU/u+fQ33EcvhfE9A8AT9MpDhq029J4AJeZhK4
+	 k3eiZdHSj4X08F4Ur7yB5jDs+EKonYK5YG67HxwHik4VQYUjllyzuII4mrYluYU1Z3WGR
+	 LRMC/yXu5gAe/zXeR+nx0GZWtnFrRnUTv10pIUGigirbrCN3nJQ9CB8+Ejw3dM+ygckx4
+	 vPNP9njjM5/PyG8R2tFrCt6plkvUPJz4QlSMJ8urdx3KI5kn1sMVmhELUQGYypg0TUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462307;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=t79tR03IPKjyJEjFAt+KOFYmpGkdXVMNuTadqYSSp0w=;
-	b=tMJIKQ4531M4TgmwjsO7Qc4KQXWFva4DlutzxSlms2VTfznvvK1i490nGS5iwJaH6Wsq
-	 GKRlApwwzznclMOcCMOndCrqIz6FnF5YBAlqGyP9np0/EOzeAUQ/z8PeyFraPIbLzLv8Z
-	 IFwj3U5+uPtpSv9ipFv9B2GZ7khXUA8Xqs9U2ByRJEkxeFfQSe0te59fB1zHJzanCPb24
-	 /nEzLbslsYMHRlJD52MxzzyQqt6KzJfecLyFTvg27/0SAGdx6nG8pFQPTcBMyFROf8SjJ
-	 yTOEBbAQadOn988FseiUKRSmQXJOhVs5bctAqTgUuicsr9feUEZOBxeQXaFkJMvzvLw==
+	bh=8AZdwkeuNjmy6QS8tsCiSEmIJzk5hi9g6zecw6QlwII=;
+	b=2phJVuAGh2iU5TN13GY18MWqjeJW5aQT/4wBTNJkuNA1ewkx0QfrY72IDnjdevNntE2E
+	 QRePwqkd3qO6i8YHYx44jyp4+MDRgBbRXQqdGRakZwTbZpAAmZjhG56M/qZzgIJrPFYtI
+	 4a3xSAfM3Qds0yIIyFyAbds1KW+RbUc3FDSTkXb1ElP7LnUsbTFBG2t95i7pep8nWZvd1
+	 4pAb2XJbdt5UI4GU58nY4XiU6L8pw8/lJFjNbtoN1HY9Jo3r3dYNS7G0IHgQQbdgiToOS
+	 3fNAR4CbbR0bIyfV29sQAo9efSAAReFkKBtfEePm3KCgs63V39rCRpAFm40ULLcHgGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KrphcL2u;
-	arc=none smtp.remote-ip=91.218.175.125
-Received: from out-125.mta0.migadu.com (out-125.mta0.migadu.com [91.218.175.125])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eNK7T2JB;
+	arc=none smtp.remote-ip=95.215.58.247
+Received: from out-247.mta1.migadu.com (out-247.mta1.migadu.com [95.215.58.247])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB9E7606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:51:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB9E7606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A06B606A685
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:51:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A06B606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KrphcL2u
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eNK7T2JB
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DwiOAF0VjnbClZFzovYW4JYcbQk1MMAQPewLlNqPW+I=;
+DKIM-Signature: a=rsa-sha256; bh=DmuApgNg5wMXU7vZBvpsBslQ6haIVqk/CWbmCs0J/gc=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462298; v=1; x=1799067098;
- b=KrphcL2uMNx58QGuU0PXWAXRacF1LYjh/lgqfAvr90vxwLRfSBzyz5eVwiwRthT0UCbfh8G3
- 5wiAzrO8Tyf0BF9fRIT0uenStgCL0LVzFEuxhibnxxkKgOYzjVT1ur/HOowT6mEmjhPiLgybWG3
- /mSsofcs3YRVghY5mVLD0kjM=
+ t=1798462304; v=1; x=1799067104;
+ b=eNK7T2JB32YhajaXNV2wQaTLXTFbnM0ubheN96QKAgw+qFPf0RJmsC/jQqVifo/v5nxSxq4c
+ TEs3DkOqnWy/nim+6snUL2i8gi4b90RJv8g3PqVVqOjU51wr6K1/8IRUF6t3G3KwvtqQ2v17PM/
+ q306dCvpTf4aCgjuE/+vHUVM=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 49671ebe10d44d3e;
-	Mon, 28 Dec 2026 12:51:38 +0000
-X-Mizu-Trace-ID: 49671ebe10d44d3e
+Received: by smtp.migadu.com with ESMTPS id 21e6d27651ceef4b;
+	Mon, 28 Dec 2026 12:51:44 +0000
+X-Mizu-Trace-ID: 21e6d27651ceef4b
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: jpoimboe@kernel.org,
@@ -57,9 +57,9 @@ Cc: peterz@infradead.org,
 	guodongtai@kylinos.cn,
 	live-patching@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 7/9] objtool/klp: Add test for a function made notrace on arm64
-Date: Mon, 28 Dec 2026 04:50:41 -0800
-Message-ID: <20261228125043.92863-8-dongtai.guo@linux.dev>
+Subject: [PATCH v4 8/9] objtool/klp: Add test for arm64 objects with only orphan PFE entries
+Date: Mon, 28 Dec 2026 04:50:42 -0800
+Message-ID: <20261228125043.92863-9-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261228125043.92863-1-dongtai.guo@linux.dev>
 References: <20261228125043.92863-1-dongtai.guo@linux.dev>
@@ -76,38 +76,81 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-With CALL_OPS, the PFE entry is 8 bytes before the function.  Making the
-only function in an object notrace leaves the patched object without any
-PFE entries, so the offset has to come from the original object.
+An overridden weak definition can leave a PFE entry without a
+corresponding function symbol.  If an object contains only such entries,
+klp diff can't determine the PFE layout from it.
 
-Check that klp diff still finds the original function's call site and
-accepts the change.
+Check that unrelated orphan entries don't prevent klp diff from adding a
+traceable function, making the only traceable function notrace, or
+adding a notrace function.
 
-Verified that skipping read_pfe_offset() on the original object makes the
-test fail with "no ftrace call site, can't patch".
+Also check that changing an existing notrace function is rejected with a
+missing ftrace call site error.
+
+Verified that making read_pfe_offset() fail on objects containing only
+orphan PFE entries breaks all four test cases.
 
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- .../tests/arm64/fixtures/pfe_notrace.c        | 17 +++++++++++
- tools/objtool/tests/arm64/test-pfe-notrace.sh | 29 +++++++++++++++++++
- 2 files changed, 46 insertions(+)
- create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_notrace.c
- create mode 100755 tools/objtool/tests/arm64/test-pfe-notrace.sh
+ .../objtool/tests/arm64/fixtures/pfe_orphan.c | 56 +++++++++++++
+ tools/objtool/tests/arm64/pfe.sh              | 14 ++++
+ tools/objtool/tests/arm64/test-pfe-orphan.sh  | 82 +++++++++++++++++++
+ 3 files changed, 152 insertions(+)
+ create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_orphan.c
+ create mode 100644 tools/objtool/tests/arm64/pfe.sh
+ create mode 100755 tools/objtool/tests/arm64/test-pfe-orphan.sh
 
-diff --git a/tools/objtool/tests/arm64/fixtures/pfe_notrace.c b/tools/objtool/tests/arm64/fixtures/pfe_notrace.c
+diff --git a/tools/objtool/tests/arm64/fixtures/pfe_orphan.c b/tools/objtool/tests/arm64/fixtures/pfe_orphan.c
 new file mode 100644
-index 000000000000..318cf9ac58b2
+index 000000000000..76dcf9803a77
 --- /dev/null
-+++ b/tools/objtool/tests/arm64/fixtures/pfe_notrace.c
-@@ -0,0 +1,17 @@
++++ b/tools/objtool/tests/arm64/fixtures/pfe_orphan.c
+@@ -0,0 +1,56 @@
 +// SPDX-License-Identifier: GPL-2.0
 +
 +static const char __modinfo[]
 +	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=vmlinux";
 +
 +/* Match notrace with CC_USING_PATCHABLE_FUNCTION_ENTRY. */
++#define notrace __attribute__((patchable_function_entry(0, 0)))
++
++/*
++ * A PFE entry with no function symbol at its target.  Written by hand because
++ * the compiler gives every function it emits a symbol.
++ */
++#if !defined(NEW_ORPHAN) || defined(PATCHED)
++asm(".pushsection .text.orphan, \"ax\", %progbits\n"
++    "	nop\n"
++    "	nop\n"
++    "	ret\n"
++    ".popsection\n"
++    ".pushsection __patchable_function_entries, \"awo\", %progbits, .text.orphan\n"
++    "	.balign 8\n"
++    "	.quad .text.orphan\n"
++    ".popsection\n");
++#endif
++
++#ifdef ADD_FUNCTION
++
++notrace int unchanged(int x)
++{
++	return x + 1;
++}
++
 +#ifdef PATCHED
-+__attribute__((patchable_function_entry(0, 0)))
++#ifdef NEW_ORPHAN
++notrace
++#endif
++int added(int x)
++{
++	return x * 3;
++}
++#endif
++
++#else /* !ADD_FUNCTION */
++
++#if defined(PATCHED) || defined(CHANGE_NOTRACE)
++notrace
 +#endif
 +int target(int x)
 +{
@@ -117,41 +160,116 @@ index 000000000000..318cf9ac58b2
 +	return x + 1;
 +#endif
 +}
-diff --git a/tools/objtool/tests/arm64/test-pfe-notrace.sh b/tools/objtool/tests/arm64/test-pfe-notrace.sh
-new file mode 100755
-index 000000000000..156a898bb2cb
++
++#endif
+diff --git a/tools/objtool/tests/arm64/pfe.sh b/tools/objtool/tests/arm64/pfe.sh
+new file mode 100644
+index 000000000000..3fe47d781fca
 --- /dev/null
-+++ b/tools/objtool/tests/arm64/test-pfe-notrace.sh
-@@ -0,0 +1,29 @@
++++ b/tools/objtool/tests/arm64/pfe.sh
+@@ -0,0 +1,14 @@
++# SPDX-License-Identifier: GPL-2.0
++# Print the offset of a section-relative PFE from its function symbol.
++pfe_offset()
++{
++	local obj="$1" name="$2" entry start
++
++	entry="$(in_relocs "$obj" | awk -v s=".text.$name" '
++		/\.rela__patchable_function_entries/,/^$/ {
++			if ($3 == "R_AARCH64_ABS64" && $5 == s && $6 == "+") print $7
++		}')"
++	start="$(in_symbols "$obj" | awk -v f="$name" '$4 == "FUNC" && $8 == f { print $2 }')"
++	[[ $entry =~ ^[[:xdigit:]]+$ && $start =~ ^[[:xdigit:]]+$ ]] || return 1
++	echo "$((16#$entry - 16#$start))"
++}
+diff --git a/tools/objtool/tests/arm64/test-pfe-orphan.sh b/tools/objtool/tests/arm64/test-pfe-orphan.sh
+new file mode 100755
+index 000000000000..7ff1527474dd
+--- /dev/null
++++ b/tools/objtool/tests/arm64/test-pfe-orphan.sh
+@@ -0,0 +1,82 @@
 +#!/bin/bash
 +# SPDX-License-Identifier: GPL-2.0
 +#
-+# CONFIG_DYNAMIC_FTRACE_WITH_CALL_OPS puts the original PFE entry eight
-+# bytes before target.  Making the only function notrace leaves no PFE
-+# entry in patched.o from which to infer that offset.  The original
-+# function still has a call site for livepatch to redirect.
++# Some PFE entries have no function symbol.  If one object has only such
++# entries, klp diff can't tell the PFE layout from it, but must still accept
++# the patch when the other object shows the layout.
 +
 +. "$(dirname "$0")/../lib.sh"
++. "$(dirname "$0")/pfe.sh"
 +
++# pfe_syms <object>: the symbols its PFE relocations refer to.
++pfe_syms()
++{
++	in_relocs "$1" | awk '/\.rela__patchable_function_entries/,/^$/ {
++		if ($3 == "R_AARCH64_ABS64") print $5
++	}' | sort | xargs
++}
++
++# check_input <object> <expected symbols>
++check_input()
++{
++	local syms
++
++	syms="$(pfe_syms "$1")"
++	[ "$syms" = "$2" ] ||
++		fail "expected PFE entries for '$2' in $1, found '$syms'"
++}
++
++# Only the patched object shows the layout.
 +setup
-+build_pair pfe_notrace.c -fpatchable-function-entry=4,2
++build_pair pfe_orphan.c -DADD_FUNCTION
++check_input "$orig_obj" ".text.orphan"
++check_input "$patched_obj" ".text.added .text.orphan"
++run_diff
++assert_patched added
++assert_not_patched unchanged
++assert_reloc_count __patchable_function_entries 1
++# In this fixture the input entry is relative to .text.added and the
++# output entry is relative to added.  Check the resulting target.
++offset="$(pfe_offset "$patched_obj" added)" || fail "missing input PFE for added"
++case "$offset" in
++-8) expected="- 8" ;;
++0|4) expected="+ $offset" ;;
++*) fail "unexpected input PFE offset $offset" ;;
++esac
++section_relocs __patchable_function_entries |
++	awk -v e="$expected" '$3 == "R_AARCH64_ABS64" && $5 == "added" && $6 " " $7 == e' |
++	grep -q . || fail "expected a PFE relocation to added $expected"
++cleanup
 +
-+assert_input_symbol target
-+in_symbols "$orig_obj" |
-+	awk '$4 == "FUNC" && $8 == "target" && $2 ~ /^0*8$/' | grep -q . ||
-+	fail "original target does not start at offset 8"
-+in_relocs "$orig_obj" | awk '/\.rela__patchable_function_entries/,/^$/ {
-+	if ($3 == "R_AARCH64_ABS64" && $5 == ".text.target" && $7 == "0") print
-+}' | grep -q . || fail "missing PFE entry at .text.target + 0"
-+has_input_section "$patched_obj" __patchable_function_entries &&
-+	fail "patched object still has a PFE section"
-+
++# Only the original object shows the layout.
++setup
++build_pair pfe_orphan.c
++check_input "$orig_obj" ".text.orphan .text.target"
++check_input "$patched_obj" ".text.orphan"
 +assert_checksum_differs target
 +run_diff
 +assert_patched target
 +assert_no_section __patchable_function_entries
++cleanup
 +
-+pass "original CALL_OPS function can be replaced by a notrace function"
++# Without a valid PFE, reject a changed notrace target by name.
++setup
++build_pair pfe_orphan.c -DCHANGE_NOTRACE
++check_input "$orig_obj" ".text.orphan"
++check_input "$patched_obj" ".text.orphan"
++assert_checksum_differs target
++run_diff 255
++assert_diff_log "target: no ftrace call site, can't patch"
++cleanup
++
++# A new notrace function needs no PFE from the unrelated orphan section.
++setup
++build_pair pfe_orphan.c -DADD_FUNCTION -DNEW_ORPHAN
++check_input "$orig_obj" ""
++check_input "$patched_obj" ".text.orphan"
++run_diff
++assert_patched added
++assert_no_section __patchable_function_entries
++cleanup
++
++pass "orphan PFE entries do not affect unrelated functions"
 -- 
 2.53.0
 
