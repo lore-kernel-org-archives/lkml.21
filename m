@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798482971;
-	b=p+9ArhzHC7di5ODkqoPJ/dWRE3Mx90eLE87zk37VJLJEuT4AoXEmCiebRI/LPwF28vGQ
-	 f/An59BhYByaQHjFtkt08ze7AGI2t3Kd/xHQuno6Ao1R8AdSromSxJLLO4e2AokP9lS4S
-	 I7psC6RV6IPUpK2EWBt4GNaMv2YHXfYPRqWEk19VgyI0DSNSRtI3zTSBf2CCe6NRmiOKY
-	 pjDRd8tI6xoijhu1di07gsTzSLLXBlZR4QzF7hKiArEq/duSczyhG//tAixOumRXc9aSE
-	 zFuhEId6tONLHQlJ+u/3XQlNWvHvwGElrSFe8bpGuFzd+ibZTikB/Ryftbbt8m/ilYQ==
+	t=1798483255;
+	b=m+tf8sKEvHx2G0qtdYEc2qN05RJzh97gU+Z0Mg4L9hlEP8nIxlaL0KUM9JTTmdQJMibr
+	 a++krFYQgog11Dm5T54xL6LFgXGX8Bcva3TlAMDsS8QAyMjZ49nhA294mQn4pMqL2KMEd
+	 LyQ9ijWYwBISd3BFhBKvrUERIRIucqFLRDwBB44wkdXUvyhvCpP5Rm98lxpcZ0AT2g42d
+	 OPWpzp+BmtoMMhOA3qzWO9+GSTq1rmKe8Tuie3XFcFrnyN6MzXLHAFf6TwPloxDej5uE9
+	 voQewmGHWww8tiPZY99TUvNZo6yufRAB3zAxfFFuSaXA6OmvQCwcvoFOamIFlGquMbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798482971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798483255;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=gv5LPffEzLMvh4ku6BYdrljP4DffbreoLJx7bLVL3dA=;
-	b=wuce2rcnolk+I6Mmqf14cVrvwtd26qHCA7YW85BNFh2rMlOfbFwAfkrBQrkHOKK/CoPl
-	 RnAOSMoTBSJU+Zmv6Iu8hctM975xeVsjR+2YsWKIp2WbYdWRdF9kC08Fe3u4aDoIyRENp
-	 mR4NBJU/rX71PR8TtpvUEk9bfFwO5KObtOFC3jCY3E/Vh0gA0NKslFsKbbiMKkvednXMK
-	 ZrNpVY/mzj+xuiClLFhGrnuyKdDr2OczIxJFps7PUnCUOw12d+N2+HIRyEtfv3qih5lOn
-	 ZJxNsGA6mrn4DVfj4kZLOcOFbQfb0WnXVcgJTANH8yb8P5r1hpyZwVATej05yFp2jlA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=a9ySXWtc9Y394amu4fLO2viZ0P27b+kUXIkOChU3SOI=;
+	b=WBTdw4BZGA64yvQ4LvpPSP2lH3cyhCe+IHjLTPLI1dW8VTbnPIosr7cAYnQI5a53WqA8
+	 hyWbka9s9Xvk5Pkf3LXUr/hV4TKslagn+g+pl+HL3GmAy9BbsUoCvMoLLMRGU8O41c2xi
+	 7iGVlCoEIVq78gui+IYZOU+eEy5v+NGsdzu+hXfSrMxblmrEAJenumSkGPD2NXv+g+ice
+	 hV+xoWtfUd1s3qVKVTOWMOuGNZwXMbPta5w+HlX65nAYZM/NVASxmXTJ3w1NdE0FZTv0R
+	 v8LRUrX7HQJOIJw6IE7jTviVlQbOKS7WZ6cprJPTq8p8bR2S8hMHxK1IS3STPTVfhMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPrUStH6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwhEsSRj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AD7606A31F;
-	Mon, 28 Dec 2026 18:36:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 995DB606A31F;
+	Mon, 28 Dec 2026 18:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPrUStH6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 580171F000D9;
-	Mon, 28 Dec 2026 18:36:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwhEsSRj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3F661F000D9;
+	Mon, 28 Dec 2026 18:40:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798482970;
-	bh=gv5LPffEzLMvh4ku6BYdrljP4DffbreoLJx7bLVL3dA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SPrUStH6lDx5F+m/L6TkgVHhgi/AxEc52UHSE83NHgxUUPVR5NHq6owsnwb3lHTD4
-	 XvVeFk8aF4MOw7jr1je+/glDvRP0uFwKXJ+ul2V81B8qesxXSXw6AwSMKVlcqcdye6
-	 2Unv1gU7RrwHxuT4sUDJIQn13X8IeYmudUIDO3a7KSulHc8FBv0IejRfN0Gp7qDyrw
-	 GN7xg1/7FXEqY0TQ3lOD4DYJMgsz6s0svAJ0uJpMVEdFt6qHVRcTvhsH1VHj06jTX7
-	 BDVJQB/XH22ychE+oiirTbRIr1Yp+VAHqPXgpQaua+JNv2v5lzI6dPXd850cpkTkek
-	 7uJIx/a6fJv4A==
-Date: Mon, 28 Dec 2026 18:36:00 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Michal Simek
- <michal.simek@amd.com>, Conall O'Griofa <conall.ogriofa@amd.com>,
- <linux-iio@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <git@amd.com>, Sai Krishna Potthuri
- <sai.krishna.potthuri@amd.com>
-Subject: Re: [PATCH v7 1/4] iio: adc: xilinx-xadc: Add helper functions for
- the device setup
-Message-ID: <20261228183600.46875319@jic23-hlaptop>
-In-Reply-To: <20261221-togreg-v7-1-543f4ae2a589@amd.com>
-References: <20261221-togreg-v7-0-543f4ae2a589@amd.com>
-	<20261221-togreg-v7-1-543f4ae2a589@amd.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798483255;
+	bh=a9ySXWtc9Y394amu4fLO2viZ0P27b+kUXIkOChU3SOI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FwhEsSRjuckcuaieP6ieownIN+pJ+r3IvY+hyCvzlDXnwroTIBrGYYjGfLNsLYKae
+	 8SFCiQxBEW9/wQ7qFUr3mYyn2D7SPztU/JuWNMxEfwdJSQqUNcUGwhyRnB1BvO30rC
+	 iXRap+5lttP8ezaGq4KMJtIEvRjQIgF/LFtDxtJH+4azbo8HaiCTfCroa7i2je8k5n
+	 1fkTo8S/JCpivP1A9rFlFGjd3iPVUaJhCfxq+Dm5OGitduQrAeo0zbhGA7dwT2d3d3
+	 OY9HpursJIfRgqcgiXUtVu6DWIsC36Z1Sa4OQu6/K/fKyilDC9Uv9zfSMreZ6EUD6R
+	 yJVgiI1JvPidw==
+Date: Mon, 28 Dec 2026 10:40:53 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+Cc: linux-crypto@vger.kernel.org, Jason@zx2c4.com, ardb@kernel.org,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, tytso@mit.edu, herbert@gondor.apana.org.au,
+	yuanzhu@bytedance.com, cuiyunhui@bytedance.com, davem@davemloft.net
+Subject: Re: [RFC PATCH 2/5] lib/crypto: riscv/chacha: Use Zbb for
+ single-block ChaCha20
+Message-ID: <20261228184053.GG2550@sol>
+References: <20261228085016.2822-7-zhangzhanpeng.jasper@bytedance.com>
+ <20261228085016.2822-9-zhangzhanpeng.jasper@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,66 +61,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228085016.2822-9-zhangzhanpeng.jasper@bytedance.com>
 
-On Tue, 22 Dec 2026 11:56:51 +0530
-Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com> wrote:
-
-> Refactor the platform driver probe function by extracting device
-> setup and configuration logic into reusable helper functions:
-> xadc_device_setup(): handles IIO device allocation and basic setup
-> xadc_device_configure(): handles device tree parsing and bipolar mask
-> configuration
+On Mon, Dec 28, 2026 at 04:50:19PM +0800, Zhanpeng Zhang wrote:
+> The kernel RNG calls chacha20_block() directly.  It bypasses the
+> stream cipher implementation and needs the block function built in
+> even when CRYPTO_LIB_CHACHA is disabled or built as a module.
 > 
-> Move the bipolar channel mask calculation immediately after
-> xadc_parse_dt(), as the channel information used to build
-> the mask is populated there and remains unchanged before it is consumed.
+> Add CRYPTO_LIB_RISCV_ZBB as a hidden build condition independent of
+> the stream cipher.  Enable it on RV64 when RISCV_ISA_ZBB and
+> TOOLCHAIN_HAS_ZBB are set and KMSAN is disabled.
 > 
-> This refactoring reduces code duplication and prepares for sharing the
-> common setup logic between platform and I2C drivers.
+> Compile the existing block code a second time with Zbb and a fixed
+> count of 20 rounds so the compiler can use roriw.  Exclude this
+> object from LTO and keep the dispatcher in the generic object.
+> Use the generic path until alternatives enable both Zbb and Zkt.
 > 
-> Co-developed-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
-> Signed-off-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
-> Signed-off-by: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
+> Add a KUnit test that compares the output and final state with
+> chacha_block_generic(), including counter wrap.  Offset the output
+> by one byte from a four-byte boundary to exercise unaligned stores.
+> 
+> Signed-off-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
 
->  static void xadc_cancel_delayed_work(void *data)
->  {
->  	struct delayed_work *work = data;
-> @@ -1293,15 +1355,19 @@ static int xadc_probe(struct platform_device *pdev)
->  
->  	ops = device_get_match_data(dev);
->  	if (!ops)
-> -		return -EINVAL;
-> +		return -ENODEV;
-> +
-> +	indio_dev = xadc_device_setup(dev, sizeof(*xadc), ops->type);
-> +	if (IS_ERR(indio_dev))
-> +		return PTR_ERR(indio_dev);
->  
->  	irq = platform_get_irq_optional(pdev, 0);
-> -	if (irq < 0 && (irq != -ENXIO || !(ops->flags & XADC_FLAGS_IRQ_OPTIONAL)))
-> +	if (irq == -EPROBE_DEFER)
->  		return irq;
-I didn't notice, but sashiko did.  This path is needed as it's negative and definitely
-not ENXIO so will return anyway in the next condition. 
+None of the other architecture-optimized ChaCha20 code is wired up to
+this function, so this feels out of place.
 
-https://sashiko.dev/#/patchset/20261221-togreg-v7-0-543f4ae2a589%40amd.com
-
-It also points out an issue with owners in the next patch and some other stuff
-that needs cleaning up around headers.  I didn't check all of them but definitely
-some good feedback in there.
-
-
->  
-> -	indio_dev = devm_iio_device_alloc(dev, sizeof(*xadc));
-> -	if (!indio_dev)
-> -		return -ENOMEM;
-> +	if (irq < 0)
-> +		if (irq != -ENXIO || !(ops->flags & XADC_FLAGS_IRQ_OPTIONAL))
-> +			return irq;
->  
->  	xadc = iio_priv(indio_dev);
->  	xadc->ops = ops;
->
-
+- Eric
