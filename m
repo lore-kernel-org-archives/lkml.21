@@ -1,20 +1,19 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.66
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.57.106
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798444329;
-	b=Dj3vkxjEKYAyQyf/egyiTT1gFPgKAogi2IV1BPnWVb8mLJL2FF4ROCM2LcWfOG6ZLIHN
-	 y6qkjiTBZ2gtlaEGccjYsFmHqeyEbbYUM3uAG00fhR2H9/jFMDbEe+4V5l0y+80oe4JPL
-	 riyI3386LJV1x8rqodl61yYKwfzWbfY6gqg1N6hO2ndyAgsQog3p2nfzG4ivQ68vhn+lI
-	 b36F5KglHZHy6LgOoqJyO+Axvj5rXqto0KcZ4b3lCJnmkIKPTzfpY5qVA3RnmwSPEub+b
-	 as8VvM46Z6WrIL/x88jT9pDQoxMJgrhnB5w3gLGhGcn684SmRe/QItK0HJp2/ZR+QSA==
+	t=1798444482;
+	b=GFMW8PT+l9cmwfw8lIyn056L4LKCfWRhLAsvkOilR+U7FHQO3K0OCsAQIVYuDueAEDGw
+	 cCmM9oucdi09q7ze8shNGpSTVlkH0wobJqWovugElbgjsWbtyTpWUtYa+IR4VSOGxHgLE
+	 dyIEYNRdwZczk2T1pyU469K8bEh5xbhkGBY/o6cQCv46KuZBCLkfLcFAefoSrY9GZLq5I
+	 tvdcH/1npnyJe6UxHDhZVk6Jm4vZfswwzpeqnlA7nSqQsJLCkXvfk0apRWRZkOyJ8b7jN
+	 6IDbcAffbjYsQwoGFlZL6p1i6vPZwFNCNbwQ/ORw6Hb5b+e9xHk5dLuTJ/6iGck3L9Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798444329;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798444482;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -24,74 +23,78 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LZd3eN9KVd+qhbDFVXENsFOmTwwLR6qj7KVG2e0hCi4=;
-	b=UHnkkMFDZNwxkJYqClDr4p3XviRyiese7FlXVTm6aqfniGTbikS+2e3MG9qH/CGG7xCk
-	 VdbjMa3LnyE5NXBWKszsUNOmPoeWKm03dJ3R4ee3PGq5rRvi6X8LnQbTbw8BhJCYQ8raY
-	 nxu6jtct/UMCZ3o1PKC7MBk0DHELknm50RwttlXGT8zISNGc2ClvB7iTpo6Iy4lV2urbz
-	 OjI286LhfsKlgj/9D+Vbf1Cryvmau507mdJW86W+C0CQRssgD9hxLgYMBhrzbYK8j7JVR
-	 D1v0KU8p11+e2Q0V3GLcZ6Dw3rbIFKlHLDcOrZ+a1hDpGkOZqnLGB6kxvzr4dAkFR/g==
+	bh=6Kus8JWmaflVx4hXe7E3wjbrRMnEwJP6gHmsD9pkAiU=;
+	b=Q3RL6ZnYApg5tEjt2A0wp1738ARaBJFm9bm4a/VhBjY9DfgVsJLujylCH58PX41KWfbH
+	 HrylQvRq+ZJTtyFq+GRf7FYydWSx8pzQCVfzJq42LY65YeXtdhUG2NB+NQUOroO4+EmUE
+	 R4FcyIxi9SbANcA5WWzDdbj72d65Vtk1qNkHwP83/RN50XBKniOF1NIUNOLoMn0WNsZIX
+	 GSZUy3H7YfMxj8Rfl/4K3hs0yjjQ2aDWBGPmN5O2RN9MkrtieMA9RCTeRiMBIJ25SddOG
+	 vs+h4ZoxoB+cRIOwbAjrDNRHgCVLYwrxBIZqBJnzr3OWnKiU4gS72jBTCh796DeBtPg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GmikiQzR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.66
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011066.outbound.protection.outlook.com [52.101.52.66])
+	dmarc=pass header.from=siliconsignals.io;
+	spf=pass smtp.mailfrom=siliconsignals.io;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.57.106
+Received: from MA0PR01CU012.outbound.protection.outlook.com (mail-southindiaazon11021106.outbound.protection.outlook.com [40.107.57.106])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB995606A31F;
-	Mon, 28 Dec 2026 07:52:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB995606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GmikiQzR
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0C6606A31F;
+	Mon, 28 Dec 2026 07:54:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F0C6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=siliconsignals.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siliconsignals.io
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=he0KrJL9Ka+i3qISTPVS+OZoNgGPikGjLvMcqdcGYmQGRispX9QsmsnVkgACcGzAk1yWJeKxK4pB6AdPQvvyKM9H+G4dCq7e6woaoKravdEtQva+jEkTy1h8lfH7A/yW2J+j5uIPiOUqxZ3N/ENNkb3tWe5Ef1boIGRtXuRVuR/AU5PQ+1ocwi5Qj0k6j/z1mmOjJtK2OIFqrgf1OuVom8C36bhMR9lwc/yGe9waTGb0XtbHXKsGItybS31q+x41LFXtyBy13vP6y/yXq6s3kBGePvwKadTZe53bcIshlLuruhS76XPDGFFPjoHdSpQRzv5ONW+6e4nOdHhCRzw3Lg==
+ b=rqR/5SwFMXt6trR7kN/dpuGytJmpftieoRAofg4ko3S0xs2zg+G4f7A+GC4jTn3Xo7TuaZkCDFQ7hqZlilA4LLD7UcmxD9Wz7ZwryWWFt2SDDGxWQ44peJ37VYDT5M2aqXivEb5wOi7pQqt14rdvnd5FzyBLnXnlIWR6W0PlPwuoBTbDDzDqqQXA8Jw1HNQ3B+UiB8aDNV1I7Bpxf9EtxGOVqypvNOE0/gOj0rNLHtBuVseu6sAmtOZFlh8yCAKBbguU2uuzopY8xdhgYktutHivKpeFXBdS9Jr/rXATcg6eVPMULJMIsYu19AT3H+Nn8CmVQUZc4EK/16bjbuVIsA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LZd3eN9KVd+qhbDFVXENsFOmTwwLR6qj7KVG2e0hCi4=;
- b=uQJYAQyh+OdTl/D4TD9pHXpYaKxddlB+bkQXksNHzt6Dq9/og1Xg8F5XWUY5J8wpNxC0i2q3G4s3aANdSYUB105ZrRi/HQ6MCq9mqY7n1MoEfAfADrDP4JBpaGHjwpjqUjz+H9FWGNl+OupcB7WyMiM28kvuYX/Cskd5Tus1/+3Q2wb1TJV2DxY4qPBJ/Agg130I9B+VjI58sFtdqB2eiVhzTvYBMdbcGzj50RWXdYpcmRzbn/sU2vJPQcTQUKLHaaS8Xk2fWTS/jO7kjAc5SsPqLn3ndk/+1RW+nwritXH1lpRZ8vXkhbP3lhjvwSiChKZeH/q4nMh6BYNEd1d3fA==
+ bh=6Kus8JWmaflVx4hXe7E3wjbrRMnEwJP6gHmsD9pkAiU=;
+ b=vy2IoDDm5D49EpkDuQYuU/rvLUNYs4HRdUE3DLpJICYozhEMojH3YdVK5HID7mzODEdRR0BZTXQI9yqBpofmbfrjzrkfVJzuFuOhlAwWWmLsBf+XF0omzC6ls53xwrifhchDwcXSg23hO+P+0bosWmnnx5zxDdBEQs1/zILbLV98OdPFmt87raVWt9UVY/d46DhL3fAGxFenx889OfJbgG4ojFLThzbayIDA818rMlisBVRbqPskGpdb+tJ+xeKMn9Xm0TWECMyJEp61m+Kz4KhXXQbx66e5c6SdvuMXC780DPHl5dgekpJA5Ibswe+zyeQCbXvWPMgM/XT+cjv/JQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LZd3eN9KVd+qhbDFVXENsFOmTwwLR6qj7KVG2e0hCi4=;
- b=GmikiQzRp4ZWbkVPXqO0YZSrLCjHvNJHs2A/TnAQuRXogV8rzGmxf6oMmC1k+TT5M6m+afGkTuZST6NhXtLOmQnVXy3nlZV2AQUyBhw+A6Gk6ovn1/LiBL8/dbH0pbQ8kWXEZILnuFTY83UO8Wjl8yzfB9V2gYJZVGTn931dGwRvW5JXtlo3cmetdHLInxaaCunvEX8tcfQVNVdCfpLXlSXK9+VJRu/Ne/XLf22ksRvuuJ1Ir0/7pTBn7JrXG75OO/AzfmCnCIAbpQ0tA13x5ftCR7IVkcmXVwQ1srwnz9ErFjyZuHctGUxoIEyZ9p66PIu/uCuPnPaDSvwEoI9g+w==
+ smtp.mailfrom=siliconsignals.io; dmarc=pass action=none
+ header.from=siliconsignals.io; dkim=pass header.d=siliconsignals.io; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by SN7PR12MB7882.namprd12.prod.outlook.com (2603:10b6:806:348::16) with
+ header.d=none;dmarc=none action=none header.from=siliconsignals.io;
+Received: from MAUP287MB4874.INDP287.PROD.OUTLOOK.COM (2603:1096:a01:17f::5)
+ by PN6P287MB4932.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:300::11) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 07:51:03 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 07:51:03 +0000
-Date: Mon, 28 Dec 2026 09:50:55 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Keqin Zhang <2024302183046@whu.edu.cn>
-Cc: Petr Machata <petrm@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2] mlxsw: core_linecards: avoid deadlock cancelling
- status timeout work
-Message-ID: <20261228075055.GA82767@shredder>
-References: <179789223514.243262.1642745619989457677@whu.edu.cn>
- <20261225113548.GA2952904@shredder>
- <179843642454.7781.11989316987822387281@whu.edu.cn>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179843642454.7781.11989316987822387281@whu.edu.cn>
-X-ClientProxiedBy: TL2P290CA0023.ISRP290.PROD.OUTLOOK.COM
- (2603:1096:950:3::12) To LV8PR12MB9407.namprd12.prod.outlook.com
- (2603:10b6:408:1f9::13)
+ 2026 07:54:38 +0000
+Received: from MAUP287MB4874.INDP287.PROD.OUTLOOK.COM
+ ([fe80::3851:7fee:ea1:3341]) by MAUP287MB4874.INDP287.PROD.OUTLOOK.COM
+ ([fe80::3851:7fee:ea1:3341%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 07:54:38 +0000
+From: Bhavin Sharma <bhavin.sharma@siliconsignals.io>
+To: sakari.ailus@linux.intel.com,
+	krzk+dt@kernel.org,
+	tarang.raval@siliconsignals.io
+Cc: Bhavin Sharma <bhavin.sharma@siliconsignals.io>,
+	Himanshu Bhavani <himanshu.bhavani@siliconsignals.io>,
+	Elgin Perumbilly <elgin.perumbilly@siliconsignals.io>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+	Cosmin Tanislav <demonsingur@gmail.com>,
+	Xiaolei Wang <xiaolei.wang@windriver.com>,
+	Kate Hsuan <hpa@redhat.com>,
+	Hermes Wu <Hermes.wu@ite.com.tw>,
+	Walter Werner Schneider <contact@schnwalter.eu>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Hao Yao <hao.yao@intel.com>,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/2] media: i2c: Add os05e10 camera sensor driver
+Date: Mon, 28 Dec 2026 13:21:45 +0530
+Message-Id: <20261228075155.26506-1-bhavin.sharma@siliconsignals.io>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: PN2PR01CA0059.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:c01:22::34) To MAUP287MB4874.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:17f::5)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,91 +105,180 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|SN7PR12MB7882:EE_
-X-MS-Office365-Filtering-Correlation-Id: f0e6c7b3-3bf9-4fc8-7f4a-08df64b7522a
+X-MS-TrafficTypeDiagnostic: MAUP287MB4874:EE_|PN6P287MB4932:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7d1a765f-5c63-49f1-99d0-08df64b7d25a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|261223233116899003|22082099003|18002099003|10067099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261021123027099003|261009223327099003|261009223027099003|261009221727099003|261009221227099003|261009220027099003|11063799006|4143699003|56012099006;
+	BCL:0;ARA:13230040|261223233116899003|1800799024|23010399003|366016|7416014|52116014|376014|18002099003|38350700014|10067099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|261102123227099003|261026121527099003|261026140227099003|261022115727099003|261028144727099003|261022113327099003|6133799003|5023799004|56012099006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	zcG9SQO3lIwslcEXjx5F5kuV1NLbyymmwAoJFZDvJQbQ7jrNIcds32uxAJ/WPnqyoLpZZ2OG6oD5/sNYGzS9i2tnWaHVUTIuVxDWPegzmrqbtClWHk/XGt5LO9ZDJe0xbTmj1YeOLvmSg4CCbUZITBiU4XjZZRNEi62SLSQJJZpiyqHa1r+b0NXqG3jqIS1SbH85IjThvmTxUFl/hIWjQfWVp/RdJHlsKOlElwqSsu279ysfU2oirehiKgWRQJ+Z/f6G+r2lO6nCcrBvsFjfL264gmp1ncRO6TiK1TR9djubMUvX+oqwHltGwhOLda38g17K8d8Oo8SoA3xM58KfD9D76SwTVaFx7TQd1E5m8qytoREUsEL7h4EjPLtrc+Dc/te35E8F/gtLspWni6Mv94NV58NGfo2h73Cz7fxPLtckcQEs9gOZimHtD95TeBkiSVO/hFiueA+l6IaPEl7ZzSuCYGP/bCUMXC+AOtgj61GlawYAyrM8a/aB1HHfDfrrtpaN5w/WRlq6ySpBTdAxIm82fbaCXo3jhkL+rFVM8kk1wdKJprDIoDi09vAD3yY6xthw8FRzC66EqbeKLtnMCOyLLWm3OHzp+lHdlNtVvZwEntWjT4cZB9n6efkUu+XzwLp6OX6kKurGwhRCkmnnEHy3qxlOokBWhKkNeilnpbU=
+	fWGtLW6/BU2IPQWMVW0pKNCphcAC2LpqNrRUO2WvXjPqSbFl55tpGVRvkksnIzKB840tYXyQ5QMmH/89cp0i4JpmSuZGTQcbBtxb9Z6hV4KrZ9h+i0rqPhyIskhZNqbl7R9uJWM4fFTakFH3l0pokWypOet6eW1xGrI/mmEDHvtLEwxVu6LjHJrjjOn/2s7chpMhg8cYs3d6n87F2sjUgkUJDQQXjJrzITEYoNQZou24GlbARhYV19Eu9TQiMowFK4sZQ7YlUri4v5oCMZRmOJCYcKZ17DEISbJdrsMKEYjb9eO8+wxe58Rpz+Narqdc1FmuCSTDNVkrerXl0xXc+V0wks29RQHFMI4wxLrV/8SdnZBEvBo91PhXM8J0Gy4Bsb9FM3EISqNkwPvUONLUByHeRvGiOWDLXMTd7HYTk/B60dSyjm154o6iF9ptW26hVxgWG+ioLXDWXTDQJVIDQ8/zVmNh384K1LFQA9zmfvXvMh+7hNMc1a6i3KiXJaMruSYuuxVWLNw48uLWsQBROZ/APltnYSMY1zFR/IfzZh4BzVxQPilm0px5dQe3L2F2WNZZPkXNMJ0ksDNIA1ztgOfvMOw7B7OoVhMlGsy0vGqAzVgFcgJl7Y3qCuyQacY3KYA3a2tFMVjzDJeUfPGPN6lL552UKuKD7Ngvg8Tp2DCJvoIVZw8s2CqPPTl52p/NPuJVW9XwAV7GyP3eYCp52GtYxa0euXwc0rR5VIbb6Gg=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(261223233116899003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261021123027099003)(261009223327099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009220027099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MAUP287MB4874.INDP287.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(1800799024)(23010399003)(366016)(7416014)(52116014)(376014)(18002099003)(38350700014)(10067099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261022115727099003)(261028144727099003)(261022113327099003)(6133799003)(5023799004)(56012099006)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?y6KqCfNDWJTYubJ02my84lbviVbS2SQwlNqBRPoAZwfilXgNbJvD1ShTy0a4?=
- =?us-ascii?Q?HFjUh5JNysE1tbM020C9Cdy7JZ/WKAivjfifl2loebmTMpFafCnFKwI2KWpS?=
- =?us-ascii?Q?yVIGHF03X5VAYsbA236BWxAIoZGuJCU2Rgx9HGlZOup7VgvaIOp5zikTXbp/?=
- =?us-ascii?Q?jtJfTEGKGkmHeO3YLj/B8i6q8t+cWoaNyLNxvBgJUXz6PGHNs1hOvnsWheUw?=
- =?us-ascii?Q?u24fIR06HCiDkjVSr0k8ZGR2UBw6dZN9y4v3eW5ZK4GCxQUMK2eXZzlW2PC9?=
- =?us-ascii?Q?CieqdJtqwH/oQx1DM2Ap81YMeke7UttmKl8BYjPCQ8gIgg6wTQzaHlR1OFq/?=
- =?us-ascii?Q?dFFBHPGVr+xMZUmqcV0ErQSPQzwQ4iQ/vdDyruAPY9kiLsLaEtxDN2GzTgp9?=
- =?us-ascii?Q?LY3aab91Eovl/fQhlR2XSmrK5tqF/MdJ7mdQ1UDVGRdpUOgbIpNvZ2BprqBB?=
- =?us-ascii?Q?2rX9MOOCbv4aJenrh8uMCkiG7Z1jhNk1oTw5QUOER/aHGo/dypHyNE5yrBh2?=
- =?us-ascii?Q?0/syyqGtZ3E96qRl6SErczV0S5xSUZLx0usQJLjLoTr7yP7XvQHRfeH1PEGT?=
- =?us-ascii?Q?yoFr+tNSMVWTCc7BBMtoRBHoVjNOCkH1jyoyEOvaF/OdooMvGEV0PGr4ednh?=
- =?us-ascii?Q?0k0ePcw56dm/68veS1sX0WSOIEFCs3utU9dVXGb34GC3WPoyN401YdN1smZh?=
- =?us-ascii?Q?N799+EcnVmH7QrGDCboER9n/JcUbbc2VRt6NYGOrUpbbXNOHbWhwakE/xyRZ?=
- =?us-ascii?Q?rf8liFIh09gzzncV60MOX38wlWxjuXtMjGcRw7xQ9g+Q6QCkYUwONfhJz+Cd?=
- =?us-ascii?Q?gxoAigFti8OMYsPnRdOyGnYgVaOjY5FfVjnU1meX1pO3pmLFSw9bTpwlZ15a?=
- =?us-ascii?Q?nWUTzonsKLxJ6dUX6e4a3iCGIWU94AxxF2d+wzXiCM05LbAclJXpgNuI3VFo?=
- =?us-ascii?Q?7Uc/Z25dTjKBrY9WIis7p3Rdbo6r797mdYHI0yaddCv7wbxZHlnykmEZlG18?=
- =?us-ascii?Q?m58+8r3FiAGkKe+OSGX9555qA9nX0Hk9xtiugegdQb5Q7z8iJ0PK9xF3UXGZ?=
- =?us-ascii?Q?s9rJcfO4cq/UclilRltRaz2OEQGdQ3oQ513YvhFqB3Pq8EnrQWrUoHTdaKkH?=
- =?us-ascii?Q?CsDWz5KZsXa+lLZ1u96nfs1WX/OiGFI1QqqDn4QHcWqUwQMG2tH9EnXOcLtl?=
- =?us-ascii?Q?c56LImKK2Fa22x0pxPN8sUcaoidQICkZ3+WS4ASUJ6BQsJEPraLpajG4Jd2b?=
- =?us-ascii?Q?PrKKUxhSqy8uM7SzHs9lya/YWZi8CEyQFfgerr0MvqPU7rweu9jId7R+Bke8?=
- =?us-ascii?Q?Fl/CBgn+YqQdeNLUVPuuwEsrexvQkP4SNCmwr0yKRn7E7XFQWgKsu3dovyuK?=
- =?us-ascii?Q?nrzTxU65QrBtSt7Yp7G4/tP7Cf4huEQIDv5KepUCgdp8KqlhdPwHEoZQNdDg?=
- =?us-ascii?Q?qPQ3tMOUbfJbc9r3iIWguomuDlsZsK2WhCe7EBCULbGsuKvmcxPqB6chtD4X?=
- =?us-ascii?Q?LSyDm3/eDleDKlPCGygSmAuPGSK5qog7AdhUSC/YR4DCfIVYiuz1bSCp456X?=
- =?us-ascii?Q?ZFp3uR6Ood79lAsjiPGhr01wT/SvSvIBamT3zVuoM6vj66udFo2VraIiaqpl?=
- =?us-ascii?Q?uyzRSuIE7NavnIgF23nlAxleAnpGSIXi/iHZZkXHNGZB5tiXcMWH8te5Q7hJ?=
- =?us-ascii?Q?FVoV7JZtFt9teBRZFKM4ldsrPQIe7whl3TvFBqOS+eCAzms4?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f0e6c7b3-3bf9-4fc8-7f4a-08df64b7522a
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+	=?us-ascii?Q?Qwj5bZ8mC2BlDte/8xNNg1YvYBq4ut/pUKyIOgyNxpuhuQjvC4DC4Gxwd4iK?=
+ =?us-ascii?Q?vJ9Aa9oppY/iEuS7aGs4ZTbEJBMUGLs4s651Feojr+emqyGnWKQcnkjPI9Y8?=
+ =?us-ascii?Q?+PojfqOhEL0vWxtv6W1LMYXnLZv+jv1tBApFwXvcv8HeWfmz8G3vqmbotOJ2?=
+ =?us-ascii?Q?RBdRBbOlNNLDim7HLWi7t0JYNIJYUSqX2d2kWcHGvhRUmGitjqa2jv5E8KxN?=
+ =?us-ascii?Q?yBMgk8TpX0DCMMZf5Dk0mX4aNGBqSlVvEzfUz6QxfchnCvHcrqYKQ0pta4ZV?=
+ =?us-ascii?Q?YZ5DliwXkO5tVoz2BFVnDto/pskDkoAQQ/Kpp5txbS7rM0OHV6wGoqxiE3g+?=
+ =?us-ascii?Q?aEsSfhsuyRI4UlZGyj5puZz1bNnqmVnmerQ3MWHzSvHMJ7CA3MxVO04VR6aO?=
+ =?us-ascii?Q?7O2GEGbx5H8whlNr0kRD7ZF2KHvY0Z1pPc88ZNfSLF9FjpHFaZWTyISWaPDL?=
+ =?us-ascii?Q?gE3oyMWTWip4qoATXgowu3OUsmLh4NyNSAaHxh2LAh55epv9z3OmQUMMlwJg?=
+ =?us-ascii?Q?/lccQfnQtYYTp5r55xlA+08VMdWamJIRMaCginTujCYwKOp8E0wu17alk+Ll?=
+ =?us-ascii?Q?J/O4/2Rqr1x3mQatObeimO918QR3fNsV/haJZFL8DMF5NVle8BlfBQ4z0mst?=
+ =?us-ascii?Q?MegFsqkAgb3H4t+/gDCrNsedG9MzQWRpbW/KXmG3PQE0Z1CAd1TLo73c5YVA?=
+ =?us-ascii?Q?feKei2VGied10Ea8aTYeoCimb/QKueJH8A+bGVeZ3P3KcittIwvgeCr4cZKL?=
+ =?us-ascii?Q?XxF8bJffSSUSYxlj1Zpjl1bX0tU2Vj2LPuyFh7k6BKYig4jSp2K1prhvBv3v?=
+ =?us-ascii?Q?Xr2wPwHd29qjpmf6YyPv+cvckRAiP4carzdaRc7aZwr3JofJ826nGlp3uGWh?=
+ =?us-ascii?Q?oGnD89Rs4QypdalfVUzoCJEfcT2QoRRw+R9Xh8IuC3KXpzyRtaDODWdCEGZP?=
+ =?us-ascii?Q?JSDcYuoVbSt/bXl44jsBIVH/61xCXvZMZxHSF7ybgJDdPOxlAT1hoPK2U4og?=
+ =?us-ascii?Q?FMF7SovL412osHIQ7jpaliMbfjWQITo/dYBl7T+zkDYzVNQZeR0GyrV50zmr?=
+ =?us-ascii?Q?CVZr00FPgm1swhyewkHt4G5WSp0GzG6Oqash6Q3rG3Ir1+QeXYRqb6jIhCZa?=
+ =?us-ascii?Q?CNP1XPswTcWrC5iyVFkzLuWCWI+fALiSNzP4lON1WPMDOhCLa0Jvac9uB0XX?=
+ =?us-ascii?Q?jESRfq5/zZmeSI3RBhF6fmja1eNzCQKq6/+jhWvdWriVbpMaVIN+JLftqlH3?=
+ =?us-ascii?Q?UE0ykaLEKDwFpuH2GSQt+uSExsN4O9MWlD98lxY4fvrVQJBiyGr05W5gOrRz?=
+ =?us-ascii?Q?8JimVxbE8iF7iIpqYzSWY80ywCxe+ClCKqIEQHZ9opU/0QXdxM7MbrC6j3Ew?=
+ =?us-ascii?Q?xJMZ39CwQCTk6SodjoKadz0G2YcY1LaCtDM3xaCOEgiG0fEoKm3KgfQIl5j7?=
+ =?us-ascii?Q?qrm80jbRHhJGmduGqm8xmzJ/ul70S3KFFfk36t37sEtZ6cnMRr1aw2g9sz6W?=
+ =?us-ascii?Q?0+fAUtWNFNvxuJvr1pHPrqe7nlDSHvwO4qiatuw/kP5mUapsGyus02KyvI6O?=
+ =?us-ascii?Q?5RUaTm/0xkJJ3GT0WWNJqMI+/AwcZVU4Ou5LffEYxLtB2+Libl2q3VbIJY39?=
+ =?us-ascii?Q?Z2u41p5mdiED5fACQQJw6ug9vVVLZM3l5i4MYeLDz4cZUybtsiBVhlJRMe8k?=
+ =?us-ascii?Q?dQ848UltgsYfa6lXz6jeUYA86CgK3qLXekKTKVE2zajdjdLxGhWl/RK1dObg?=
+ =?us-ascii?Q?cX9oLakKpASD0ZTwjpLLI0pu4p7bPSQ=3D?=
+X-OriginatorOrg: siliconsignals.io
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7d1a765f-5c63-49f1-99d0-08df64b7d25a
+X-MS-Exchange-CrossTenant-AuthSource: MAUP287MB4874.INDP287.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 07:51:03.2227
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 07:54:38.2130
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-Id: 7ec5089e-a433-4bd1-a638-82ee62e21d37
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: cWyr4GtmFGoiHGyMb1XFPN0kEOl7rh3SxX3e+W2EG1QK0ITQvI6GJhtk7CAF487xgqeSHPBLVfweFHUtgqaZkw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7882
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1JhKTIdwZQCsudcN1T5YpACBPCMZux99H7/C5cPdmOadU5u3lOYaUJqb1Zu8pGfpSvn1bjnwwa5SqRG+Rs6/1CHvikhqDgQBmQ7PTDdBuHQ=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN6P287MB4932
 
-On Mon, Dec 28, 2026 at 01:40:24PM +0800, Keqin Zhang wrote:
-> mlxsw_linecard_status_event_to_schedule() and
-> mlxsw_linecard_status_event_done() call cancel_delayed_work_sync() on
-> linecard->status_event_to_dw while holding linecard->lock (called from
-> mlxsw_linecard_provision(), mlxsw_linecard_unprovision(), and
-> mlxsw_linecard_status_process()).  Meanwhile,
-> mlxsw_linecard_status_event_to_work() acquires linecard->lock, causing a
-> deadlock if the timeout worker runs concurrently.
-> 
-> Use mutex_trylock(&linecard->lock) in
-> mlxsw_linecard_status_event_to_work() and reschedule the delayed work if
-> the lock is already held.  This allows an ongoing
-> cancel_delayed_work_sync() under linecard->lock to complete without
-> deadlocking, as cancel_delayed_work_sync() safely handles self-requeuing
-> work items.
-> 
-> Found by code inspection and compile-tested only (no mlxsw hardware
-> available).
-> 
-> Fixes: b217127e5e4e ("mlxsw: core_linecards: Add line card objects and implement provisioning")
-> Suggested-by: Ido Schimmel <idosch@nvidia.com>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+The following features are supported:
+- Manual exposure an gain control support.
+- vblank control support.
+- mode support 2592 x 1944 @ 60 fps, SBGGR10
 
-The review bot will likely complain about the 1 jiffy delay. I don't
-think it's interesting given that it only happens if the 10s timeout
-expires when the lock is held.
+The driver is tested on mainline branch v7.3.0-rc6 on IMX8MP Verdin Toradex.
 
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+root@verdin-imx8mp-15445880:~# v4l2-compliance -d /dev/v4l-subdev3
+v4l2-compliance 1.26.1-5142, 64 bits, 64-bit time_t
+v4l2-compliance SHA: 4aee01a02792 2023-12-12 21:40:38
 
-For future submissions, note that each version should be posted as a new
-thread, not as a reply to the previous version, with a link to the
-previous version in the changelog:
+Compliance test for device /dev/v4l-subdev3:
 
-https://docs.kernel.org/next/process/maintainer-netdev.html#resending-after-review
+Driver Info:
+	Driver version   : 7.3.0
+	Capabilities     : 0x00000000
+
+Required ioctls:
+	test VIDIOC_SUDBEV_QUERYCAP: OK
+	test invalid ioctls: OK
+
+Allow for multiple opens:
+	test second /dev/v4l-subdev3 open: OK
+	test VIDIOC_SUBDEV_QUERYCAP: OK
+	test for unlimited opens: OK
+
+Debug ioctls:
+	test VIDIOC_LOG_STATUS: OK (Not Supported)
+
+Input ioctls:
+	test VIDIOC_G/S_TUNER/ENUM_FREQ_BANDS: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_S_HW_FREQ_SEEK: OK (Not Supported)
+	test VIDIOC_ENUMAUDIO: OK (Not Supported)
+	test VIDIOC_G/S/ENUMINPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDIO: OK (Not Supported)
+	Inputs: 0 Audio Inputs: 0 Tuners: 0
+
+Output ioctls:
+	test VIDIOC_G/S_MODULATOR: OK (Not Supported)
+	test VIDIOC_G/S_FREQUENCY: OK (Not Supported)
+	test VIDIOC_ENUMAUDOUT: OK (Not Supported)
+	test VIDIOC_G/S/ENUMOUTPUT: OK (Not Supported)
+	test VIDIOC_G/S_AUDOUT: OK (Not Supported)
+	Outputs: 0 Audio Outputs: 0 Modulators: 0
+
+Input/Output configuration ioctls:
+	test VIDIOC_ENUM/G/S/QUERY_STD: OK (Not Supported)
+	test VIDIOC_ENUM/G/S/QUERY_DV_TIMINGS: OK (Not Supported)
+	test VIDIOC_DV_TIMINGS_CAP: OK (Not Supported)
+	test VIDIOC_G/S_EDID: OK (Not Supported)
+
+Control ioctls:
+	test VIDIOC_QUERY_EXT_CTRL/QUERYMENU: OK
+	test VIDIOC_QUERYCTRL: OK
+	test VIDIOC_G/S_CTRL: OK
+	test VIDIOC_G/S/TRY_EXT_CTRLS: OK
+	test VIDIOC_(UN)SUBSCRIBE_EVENT/DQEVENT: OK
+	test VIDIOC_G/S_JPEGCOMP: OK (Not Supported)
+	Standard Controls: 9 Private Controls: 0
+
+Format ioctls:
+	test VIDIOC_ENUM_FMT/FRAMESIZES/FRAMEINTERVALS: OK (Not Supported)
+	test VIDIOC_G/S_PARM: OK (Not Supported)
+	test VIDIOC_G_FBUF: OK (Not Supported)
+	test VIDIOC_G_FMT: OK (Not Supported)
+	test VIDIOC_TRY_FMT: OK (Not Supported)
+	test VIDIOC_S_FMT: OK (Not Supported)
+	test VIDIOC_G_SLICED_VBI_CAP: OK (Not Supported)
+	test Cropping: OK (Not Supported)
+	test Composing: OK (Not Supported)
+	test Scaling: OK (Not Supported)
+
+Codec ioctls:
+	test VIDIOC_(TRY_)ENCODER_CMD: OK (Not Supported)
+	test VIDIOC_G_ENC_INDEX: OK (Not Supported)
+	test VIDIOC_(TRY_)DECODER_CMD: OK (Not Supported)
+
+Buffer ioctls:
+	test VIDIOC_REQBUFS/CREATE_BUFS/QUERYBUF: OK (Not Supported)
+	test CREATE_BUFS maximum buffers: OK
+	test VIDIOC_EXPBUF: OK (Not Supported)
+	test Requests: OK (Not Supported)
+
+Total for device /dev/v4l-subdev3: 44, Succeeded: 44, Failed: 0, Warnings: 0
+
+v3 -> v4
+
+In Patch 1/2:
+- removed redundant "bindings" from commit
+- Added in description that why both sensors are incompatible.
+
+v2 -> v3
+
+- Dropped the separate OS05E10 binding patch.
+- Added a patch to merge OS05E10 into os05b10.yaml.
+
+v1 -> v2
+
+In Patch 2/2:
+- Fixed the v4l2_ctrl_handler_free handling in init_controls.
+- removed the repeated registers
+- Fixed an typo in commit message
+- Added lane checking validation.
+
+
+Bhavin Sharma (1):
+  media: i2c: add os05e10 image sensor driver
+
+Elgin Perumbilly (1):
+  dt-bindings: media: i2c: Merge os05e10 into os05b10
+
+ .../bindings/media/i2c/ovti,os05b10.yaml      |  17 +-
+ MAINTAINERS                                   |   7 +
+ drivers/media/i2c/Kconfig                     |  10 +
+ drivers/media/i2c/Makefile                    |   1 +
+ drivers/media/i2c/os05e10.c                   | 967 ++++++++++++++++++
+ 5 files changed, 997 insertions(+), 5 deletions(-)
+ create mode 100644 drivers/media/i2c/os05e10.c
+
+--
+2.34.1
+
