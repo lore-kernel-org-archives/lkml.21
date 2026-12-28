@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798463098;
-	b=o/Y8llkHMmxdQV2IYhEpSozb97zy2KEmxcTxj2H7ZiNrXFKeC6DR1E/0HeySzb04MsZO
-	 aHJRXM2QIZB6lEYDRsT2bml1O/aDF95KHX2QmtBHbExqjdUOQxSWJOQe3iq5rAua/GE/m
-	 FGE17razspQA9SdYmTYqoqUmeCs1RrRmbsk5sXU6Q+OYHKo5G2eohfnYiJtNOURfR8fnN
-	 UK9inWp33zgHdD4EfvTpdKZM6JYo1I6WMExlu9/OKTFSRz4o7zn2mnnD9gYWR2ReeiAoC
-	 1kXTZFivMC6m30I0xbG69pgbnaKkjT2W7Xgg1R84A4j/tyxKDbHhX0CuKu+utbk1Guw==
+	t=1798463115;
+	b=3jDCjplPHEN3HxmJlk+SRWq/00nsj6oAamRkGzVMr1phuXiI06ktoYYw1uX2o0Zr3oGH
+	 C3bY20KgJl74B/MdtghWLBxbyi7gUkx0blB3ArIy94CWkFV1gi2jCAW+OndxpqLeMYbV8
+	 L9v9AemtP3ycKgYVorpk5YfIik0rr2vaW00FVlOQm9dAzFD/rSUQIyh/O3PlOC2BCiDr6
+	 4GFEXcAqWBqVe1HpBrRGeWmE3p3NeW5MNGHppIT6HwYXf5C//Nd1V2CwYUzb+ZoVO0Q8r
+	 DveciELP2vPpItcnwndQN4xR1zLorglgzJ+lrvmID2u5kV3XkKRo0O8FuhpEzsWDGPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463115;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=K04DTHvgHVgz7twWGBR2nZV+FLSyXpJ1s3I3eRWToJw=;
-	b=4ZA0IxElCtNK5tXuQ8FIWm5BKPkLR03Tobq+fAtmPR8100HFIvkVjhPMJ0BwVxKf68YH
-	 /GJwSSqsIgpp+ZD8A31MeKw6kI2EFxES/BGtKXMSWGP4idDyXChMsWPuS/Xrwl9cZ5vCr
-	 XsL67C+bH8fePetVSKp+9Br7H4VJyQ6TZ23mnAiUy9ykH0zyXAX8NkvYT5KIgKVTvaGvL
-	 +jjpuvgnByT59wU8A/O7ltcUafSey8CfIdvspZc47/L00A3j9x7+Uawkhvi4uo9233XBr
-	 otEXRn4dL4FaG8aduoKQuO+jbPaHKgnXn9tUDITUyj8Qe5/V57BLxkih1a+aPbfWGtQ==
+	bh=AptM/daRyb2vMaXjAWXm5fGVTA2xQ3T7vAjOAPZEMd8=;
+	b=dMhd8bAjQpnteDesSbIyaXx3qmDK4MfHAzPIPwgNK81YAFs/QYjLg/0abe1F7InDEs8b
+	 rT/nsqY9tHP12dSTz+5hAeLehrQg2+dMsvK4M+pNxJzfihxeuIgB/LLaI6BdvL6zjigwD
+	 gmD6+oM8tgHufnM7/E0RnlB/WtZMYRrR+01AcfbbhIUUizfdwAsvSDO/BPW23YFy7CJQN
+	 w3pRNtyrtMwHFFPTICgxaFI59QOK7bqKIUxig2s5dTUyOn7YCceHFWZXd0pRuKqEoaNGs
+	 UhO1Ga/8YZ6swZBVpN8Fnl6XLTOElUowbDuQOyRPqN9QnTnsTVybLWEePL4fgCdTL0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mbNayfT+;
-	arc=none smtp.remote-ip=91.218.175.172
-Received: from out-172.mta0.migadu.com (out-172.mta0.migadu.com [91.218.175.172])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s1wxVdBU;
+	arc=none smtp.remote-ip=95.215.58.21
+Received: from out-21.mta1.migadu.com (out-21.mta1.migadu.com [95.215.58.21])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAC67606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:04:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAC67606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2DF7606A685
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:05:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2DF7606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mbNayfT+
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s1wxVdBU
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=yNyROi7gTDciIO4ligZiqBSyjmla97myGw87OTPWoy4=;
+DKIM-Signature: a=rsa-sha256; bh=hhhO6LlarwjJECdN8jKySVXa8L/Qn0KIUXN9Z+FN62w=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798463095; v=1; x=1799067895;
- b=mbNayfT+Bmb1dKRxZJTDt1kBo+m3g5/ZkRCf0MsQKS4OiUV0PlBX+OFZkVsIF4+989Fhjop4
- hGElKMBFis76o7Agiyonv1pAdI/hbExx587jUj5jhuvr5agmGjLbaUbFETy7gpN6F99l6Wl9rj0
- rE9oYsihqzesOaypLQ/FTI9M=
+ t=1798463112; v=1; x=1799067912;
+ b=s1wxVdBU5TFhM5yn+EpEFgx/PbgQ5xxf6pBIkKJLJ9PAgy/ml03gP2gT8vMuBQhiBJjL/7vp
+ atH6tTm+x9WLYEC0ktiHthLu+kRwNT/qhuLdx1+TdripAL6MgK8o7p5ibQC2dHgXD+kQvxmMBx+
+ WM9MVdPMnz+yqvBLn+867bpo=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id cffa87a8be08384a;
-	Mon, 28 Dec 2026 13:04:55 +0000
-X-Mizu-Trace-ID: cffa87a8be08384a
+Received: by smtp.migadu.com with ESMTPS id 8fb6c93307793682;
+	Mon, 28 Dec 2026 13:05:11 +0000
+X-Mizu-Trace-ID: 8fb6c93307793682
 X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 21:04:52 +0800
+Date: Mon, 28 Dec 2026 21:05:05 +0800
 From: Weijie Yuan <weijie.yuan@linux.dev>
 To: Alex Shi <alexs@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
 	Dongliang Mu <dzm91@hust.edu.cn>,
 	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>
 Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 26/38] docs/zh_TW: process: add researcher-guidelines.rst
- translation
-Message-ID: <d161627804f909277ccee1a4d6c1387b88ccd7f7.1798459083.git.wy@wyuan.org>
+Subject: [PATCH 27/38] docs/zh_TW: process: add cve.rst translation
+Message-ID: <34de416e2b95d9e6bba11a704cc71f740bb86810.1798459083.git.wy@wyuan.org>
 References: <cover.1798459083.git.wy@wyuan.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -73,189 +72,155 @@ In-Reply-To: <cover.1798459083.git.wy@wyuan.org>
 
 From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-Translate Documentation/process/researcher-guidelines.rst into
-Traditional Chinese from the current English text, including the
-"Surveys" section from commit ad93f083bdb7 ("docs: Add a section on
-surveys to the researcher guidelines") and the tech-board list address
-from commit 27103dddc2da ("Documentation: update mailing list
-addresses").  The zh_CN translation was consulted for wording only.
-
-Keep the three reference link titles and the example commit log in
-English, as in the original.
+Translate Documentation/process/cve.rst into Traditional Chinese from
+the current English text.  The zh_CN translation was consulted for
+wording only.
 
 List the new file in the toctree of process/index.rst, after
-management-style as in the English index, and drop it from the
-TODOList.
+security-bugs as in the English index, and drop it from the TODOList.
 
-update to commit 27103dddc2da ("Documentation: update mailing list
-addresses")
+update to commit 5928d411557e ("Documentation: Document the Linux
+Kernel CVE process")
 
 Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 Reviewed-by: Weijie Yuan <wy@wyuan.org>
+[Weijie Yuan: link the security guide to the new zh_TW CVE translation]
 Signed-off-by: Weijie Yuan <wy@wyuan.org>
 ---
- .../translations/zh_TW/process/index.rst      |   2 +-
- .../zh_TW/process/researcher-guidelines.rst   | 134 ++++++++++++++++++
- 2 files changed, 135 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/translations/zh_TW/process/researcher-guidelines.rst
+ .../translations/zh_TW/process/cve.rst        | 90 +++++++++++++++++++
+ .../translations/zh_TW/process/index.rst      |  2 +-
+ .../zh_TW/process/security-bugs.rst           |  2 +-
+ 3 files changed, 92 insertions(+), 2 deletions(-)
+ create mode 100644 Documentation/translations/zh_TW/process/cve.rst
 
-diff --git a/Documentation/translations/zh_TW/process/index.rst b/Documentation/translations/zh_TW/process/index.rst
-index bd638264bbe4..fd53103aeb33 100644
---- a/Documentation/translations/zh_TW/process/index.rst
-+++ b/Documentation/translations/zh_TW/process/index.rst
-@@ -70,11 +70,11 @@ TODOList:
-    stable-api-nonsense
-    stable-kernel-rules
-    management-style
-+   researcher-guidelines
- 
- TODOList:
- 
- * contribution-maturity-model
--* researcher-guidelines
- * generated-content
- * coding-assistants
- * conclave
-diff --git a/Documentation/translations/zh_TW/process/researcher-guidelines.rst b/Documentation/translations/zh_TW/process/researcher-guidelines.rst
+diff --git a/Documentation/translations/zh_TW/process/cve.rst b/Documentation/translations/zh_TW/process/cve.rst
 new file mode 100644
-index 000000000000..f1b71e4f5899
+index 000000000000..186cd47f5474
 --- /dev/null
-+++ b/Documentation/translations/zh_TW/process/researcher-guidelines.rst
-@@ -0,0 +1,134 @@
++++ b/Documentation/translations/zh_TW/process/cve.rst
+@@ -0,0 +1,90 @@
 +.. SPDX-License-Identifier: GPL-2.0
 +
 +.. include:: ../disclaimer-zh_TW.rst
 +
-+:Original: Documentation/process/researcher-guidelines.rst
++:Original: Documentation/process/cve.rst
 +
-+研究人員指南
-+++++++++++++
-+
-+Linux 核心社群歡迎對 Linux 核心、產生核心所涉及的活動，以及其開發過程中的
-+任何其他副產品進行透明的研究。Linux 從這類研究中獲益良多，而 Linux 的大多
-+數面向也都以某種形式受到研究的推動。
-+
-+社群非常感謝研究人員在公開研究結果之前先分享初步發現，特別是涉及安全性的
-+研究。及早參與既有助於提升研究的品質，也有助於 Linux 從研究中獲得改進。無
-+論如何，都建議與社群分享已發表研究的開放取用（open access）版本。
-+
-+本文件旨在說明 Linux 核心社群在進行這類研究時，認為哪些做法可以接受、哪些
-+不可接受。這類研究及相關活動至少應遵循標準的研究倫理規範。關於一般的研究
-+倫理、科技倫理，特別是針對開發者社群之研究的更多背景資訊，請參閱：
-+
-+* `History of Research Ethics <https://www.unlv.edu/research/ORI-HSR/history-ethics>`_
-+* `IEEE Ethics <https://www.ieee.org/about/ethics/index.html>`_
-+* `Developer and Researcher Views on the Ethics of Experiments on Open-Source Projects <https://arxiv.org/pdf/2112.13217.pdf>`_
-+
-+Linux 核心社群期望每一位與本專案互動的人，都是本著善意參與，為了讓 Linux
-+變得更好。歡迎對 Linux 核心社群產出的任何公開成果（包括但不限於原始程式碼）
-+進行研究，但以開發者為對象的研究必須明確採取選擇加入（opt-in）的方式。
-+
-+完全基於公開來源（包括公開郵件列表上的貼文，以及公開儲存庫中的提交）的被
-+動研究，顯然是允許的。不過，如同任何研究一樣，仍然必須遵循標準的倫理規範。
-+
-+然而，針對開發者行為的主動研究，必須在取得相關開發者個人的明確同意，並向
-+他們完整揭露的情況下進行。未經同意，不得與開發者互動或對他們進行實驗；這
-+同樣是標準的研究倫理。
-+
-+問卷調查
-+========
-+
-+研究經常採取向維護者或貢獻者發送問卷調查的形式。不過，一般而言，核心社群
-+從這些問卷調查中獲得的價值很少。核心開發流程之所以能夠運作，是因為每位開
-+發者都能從自己的參與中受益，即使是與目標不同的其他人一起工作也是如此。然
-+而，回覆問卷調查是加諸在忙碌開發者身上的單向要求，對他們自己或整個核心社
-+群都沒有相對應的好處。因此，我們不鼓勵這種研究方法。
-+
-+核心社群成員收到的電子郵件已經太多了，很可能會把問卷調查的請求視為又一項
-+占用他們時間的要求。發送這類請求會剝奪社群寶貴的貢獻者時間，而且不太可能
-+得到具有統計意義的回應。
-+
-+作為替代方案，研究人員應該考慮參加開發者活動，舉辦說明研究專案及其對參與
-+者之好處的場次，並在那裡直接與社群互動。這樣獲得的資訊會比電子郵件問卷調
-+查豐富得多，而社群也能從你的見解中學習並因此受益。
-+
-+補丁
++====
++CVEs
 +====
 +
-+說明一下：向開發者發送補丁 *確實是* 與他們互動，但他們已經同意接收
-+*善意的貢獻*。他們並未同意接收刻意帶有缺陷或漏洞的補丁，也未同意在討論中
-+被提供誤導性的資訊。這類交流可能對開發者造成傷害（例如耗費時間、精力和士
-+氣），也會損害專案：它會侵蝕整個開發者社群對該貢獻者（以及該貢獻者所屬組
-+織整體）的信任，破壞為貢獻者提供建設性回饋的努力，並使終端使用者暴露於軟
-+體缺陷的風險之中。
++Common Vulnerabilities and Exposure（CVE®）編號的設計初衷，是提供一種
++明確的方式，來識別、定義與編錄公開披露的安全漏洞。隨著時間推移，CVE 編號
++對核心專案的用處逐漸降低，而且經常以不恰當的方式、出於不恰當的理由被分配。
++因此，核心開發社群一向傾向迴避它們。然而，要求分配 CVE 及其他形式安全識別
++碼的壓力持續不斷，加上核心社群以外的個人與公司持續濫用，已經清楚顯示核心
++社群應該掌控這些分配。
 +
-+研究人員參與 Linux 本身的開發，與其他任何人一樣，都是受到歡迎與鼓勵的。研
-+究 Linux 程式碼是常見的做法，尤其是在開發或執行能產生具體可行結果的分析工
-+具時。
++Linux 核心開發團隊確實有能力為潛在的 Linux 核心安全問題分配 CVE。這項分配
++獨立於 :doc:`一般的 Linux 核心安全缺陷回報流程 <../process/security-bugs>`。
 +
-+在與開發者社群互動時，發送補丁向來是發揮影響力的最佳方式。Linux 已知的缺
-+陷已經夠多了——更有幫助的是經過審查的修復。在貢獻之前，請仔細閱讀相關文件：
++所有已分配給 Linux 核心的 CVE 列表，可以在 linux-cve 郵件列表的存檔中找到，
++見 https://lore.kernel.org/linux-cve-announce/ 。若要收到已分配 CVE 的
++通知，請 `訂閱 <https://subspace.kernel.org/subscribing.html>`_ 該郵件列表。
 +
-+* Documentation/process/development-process.rst
-+* Documentation/process/submitting-patches.rst
-+* Documentation/admin-guide/reporting-issues.rst
-+* Documentation/process/security-bugs.rst
++流程
++====
 +
-+然後發送補丁（包括附有下列所有細節的提交日誌），並跟進其他開發者的任何回饋。
++作為一般穩定版發布流程的一部分，可能構成安全問題的核心變更，會由負責 CVE
++編號分配的開發者辨識出來，並自動為其分配 CVE 編號。這些分配會以公告的形式，
++頻繁地發布在 linux-cve-announce 郵件列表上。
 +
-+發送由研究產生的補丁時，提交日誌至少應包含以下細節，讓開發者有適當的背景
-+來理解這項貢獻。請回答：
++注意，由於 Linux 核心在系統中所處的層級，幾乎任何缺陷都可能被利用來危害
++核心的安全性，但在修復缺陷時，被利用的可能性往往並不明顯。因此，CVE 分配
++團隊採取過度謹慎的做法，會為他們辨識出的任何缺陷修復分配 CVE 編號。這也
++說明了為什麼 Linux 核心團隊發布的 CVE 數量看起來如此之多。
 +
-+* 發現的具體問題是什麼？
-+* 在執行中的系統上，如何觸發這個問題？
-+* 遇到這個問題會對系統造成什麼影響？
-+* 問題是如何發現的？請具體說明所使用的任何測試、靜態或動態分析程式，以及
-+  用於完成這項工作的任何其他工具或方法的細節。
-+* 問題是在哪個 Linux 版本上發現的？強烈建議使用最新的發布版本或近期的
-+  linux-next 分支（請參閱 Documentation/process/howto.rst）。
-+* 為了修復問題做了哪些修改？為什麼認為這些修改是正確的？
-+* 這項修改是如何進行建置測試和執行期測試的？
-+* 這項修改修復的是之前的哪一個提交？如文件所述，這應該寫在 "Fixes:" 標籤中。
-+* 還有誰審查過這個補丁？這應該寫在適當的 "Reviewed-by:" 標籤中；請見下文。
++如果 CVE 分配團隊漏掉了某個特定的修復，而任何使用者認為它應該被分配 CVE，
++請寄送電子郵件至 <cve@kernel.org>，那裡的團隊會與你一起處理。請注意，任何
++潛在的安全問題都不應寄到這個信箱，它「僅」用於為已經進入已發布核心樹的修復
++分配 CVE。如果你認為自己發現了一個尚未修復的安全問題，請依照
++:doc:`一般的 Linux 核心安全缺陷回報流程 <../process/security-bugs>` 處理。
 +
-+例如::
++Linux 核心中尚未修復的安全問題不會被自動分配 CVE；只有在修復已經可用並套用
++到穩定核心樹之後，才會自動進行分配，並以原始修復的 git commit id 來追蹤。
++如果有人希望在問題透過提交解決之前就分配 CVE，請聯絡核心 CVE 分配團隊
++<cve@kernel.org>，從他們保留的一批識別碼中取得一個。
 +
-+  From: Author <author@email>
-+  Subject: [PATCH] drivers/foo_bar: Add missing kfree()
++對於 Stable/LTS 核心團隊目前未積極支援的核心版本中發現的任何問題，都不會
++分配 CVE。目前支援的核心分支列表可在 https://kernel.org/releases.html 找到。
 +
-+  The error path in foo_bar driver does not correctly free the allocated
-+  struct foo_bar_info. This can happen if the attached foo_bar device
-+  rejects the initialization packets sent during foo_bar_probe(). This
-+  would result in a 64 byte slab memory leak once per device attach,
-+  wasting memory resources over time.
++對已分配 CVE 的爭議
++===================
 +
-+  This flaw was found using an experimental static analysis tool we are
-+  developing, LeakMagic[1], which reported the following warning when
-+  analyzing the v5.15 kernel release:
++對特定核心變更所分配的 CVE 提出爭議或加以修改的權限，僅屬於受影響的相關
++子系統的維護者。這項原則確保了漏洞回報的高度準確性與可問責性。只有對該子
++系統具備深厚專業知識與深入了解的人，才能有效評估所回報漏洞的有效性與範圍，
++並判定其適當的 CVE 認定。任何在此指定權限之外修改或爭議 CVE 的嘗試，都可
++能導致混亂、不準確的回報，最終危及系統。
 +
-+   path/to/foo_bar.c:187: missing kfree() call?
++無效的 CVE
++==========
 +
-+  Add the missing kfree() to the error path. No other references to
-+  this memory exist outside the probe function, so this is the only
-+  place it can be freed.
++如果某個安全問題出現在僅由某個 Linux 發行版支援的 Linux 核心中，原因是該
++發行版所做的變更，或是該發行版支援的核心版本已不再屬於 kernel.org 支援的
++版本之一，那麼 Linux 核心 CVE 團隊無法分配 CVE，必須向該 Linux 發行版本身
++申請。
 +
-+  x86_64 and arm64 defconfig builds with CONFIG_FOO_BAR=y using GCC
-+  11.2 show no new warnings, and LeakMagic no longer warns about this
-+  code path. As we don't have a FooBar device to test with, no runtime
-+  testing was able to be performed.
++任何由核心 CVE 分配團隊以外的團體，針對積極支援中的核心版本分配給 Linux
++核心的 CVE，都不應被視為有效的 CVE。請通知核心 CVE 分配團隊
++<cve@kernel.org>，讓他們能透過 CNA 補救流程使這類條目失效。
 +
-+  [1] https://url/to/leakmagic/details
++特定 CVE 的適用性
++=================
 +
-+  Reported-by: Researcher <researcher@email>
-+  Fixes: aaaabbbbccccdddd ("Introduce support for FooBar")
-+  Signed-off-by: Author <author@email>
-+  Reviewed-by: Reviewer <reviewer@email>
++由於 Linux 核心可以用許多不同的方式使用，外部使用者存取它的方式也有很多種，
++甚至完全無法存取，因此任何特定 CVE 的適用性應由 Linux 的使用者自行判斷，
++而不是由 CVE 分配團隊決定。請不要聯絡我們，試圖確認任何特定 CVE 的適用性。
 +
-+如果你是第一次貢獻，建議在把補丁發布到公開列表之前，先私下請其他人審查補
-+丁本身。（如果有人明確告訴過你，你的補丁需要更仔細的內部審查，這就是必要
-+的。）最終的補丁中應包含這些人的 "Reviewed-by" 標籤。找一位熟悉 Linux 貢獻
-+流程的開發者，尤其是你所屬組織內部的人，請他們在補丁發送到公開郵件列表之
-+前協助審查，往往能顯著提升最終補丁的品質，從而減輕其他開發者的負擔。
++此外，由於原始程式碼樹非常龐大，而任何一個系統都只會使用其中一小部分，所有
++Linux 使用者都應該了解，大量已分配的 CVE 與他們的系統並不相關。
 +
-+如果找不到人在內部審查補丁，而你需要協助尋找這樣的人，或者你對本文件以及
-+開發者社群的期望有任何其他問題，請聯絡技術諮詢委員會（Technical Advisory
-+Board）的私人郵件列表：<tech-board@groups.linuxfoundation.org>。
++簡而言之，我們不知道你的使用情境，也不知道你使用了核心的哪些部分，因此我們
++無從判斷特定的 CVE 是否與你的系統相關。
++
++一如既往，最好採用所有已發布的核心變更，因為它們是由許多社群成員作為一個
++統一的整體一起測試過的，而不是一個個單獨挑選（cherry-pick）出來的變更。
++另外也請注意，對於許多缺陷來說，整體問題的解決方案並不在單一變更中，而是
++由許多層層疊加的修復共同構成。理想情況下，所有問題的所有修復都會被分配
++CVE，但有時我們會沒有注意到某些修復，因此請假設某些沒有分配 CVE 的變更
++也可能值得採用。
+diff --git a/Documentation/translations/zh_TW/process/index.rst b/Documentation/translations/zh_TW/process/index.rst
+index fd53103aeb33..80fff2203e55 100644
+--- a/Documentation/translations/zh_TW/process/index.rst
++++ b/Documentation/translations/zh_TW/process/index.rst
+@@ -90,13 +90,13 @@ TODOList:
+ 
+    debugging/index
+    security-bugs
++   cve
+    embargoed-hardware-issues
+ 
+ TODOList:
+ 
+ * handling-regressions
+ * threat-model
+-* cve
+ 
+ 維護者資訊
+ ----------
+diff --git a/Documentation/translations/zh_TW/process/security-bugs.rst b/Documentation/translations/zh_TW/process/security-bugs.rst
+index 15c0eb849658..bde013b2d1d6 100644
+--- a/Documentation/translations/zh_TW/process/security-bugs.rst
++++ b/Documentation/translations/zh_TW/process/security-bugs.rst
+@@ -268,7 +268,7 @@ CVE 分配
+ 
+ 安全團隊不分配 CVE，也不要求報告或修復必須有 CVE，因為這可能讓流程變得不必要地
+ 複雜，並可能延誤缺陷的處理。如果報告者希望為已確認的問題分配 CVE 識別碼，可以
+-聯絡核心 CVE 分配團隊取得（請參閱 Documentation/process/cve.rst）。
++聯絡核心 CVE 分配團隊取得（請參閱 Documentation/translations/zh_TW/process/cve.rst）。
+ 
+ 保密協議
+ --------
 -- 
 2.98.0.224.gaa1675211e
 
