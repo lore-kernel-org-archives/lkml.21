@@ -1,79 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798456014;
-	b=e5pnipEFvZcS3dbB3vsZheDVZ+jcIUYtEQpxzsBVC4/+CwUToN74jgyQM48WukbRB+56
-	 5UC85UlIJ/bNfPnTjWfd/Zu6CxI0uQqGvn9qECO6a/PArC67kmJ9XRbAyIY7d4+bWj3hn
-	 pPFPadjPsxgK9AqMY75sGYV8AJWkI6SMFutImSIX60+fxxabtDCtBQYnZIPul8e785ARh
-	 GuOnTVUuQxpKGQ9xBCsRGdRJuNBKqxZPb7hAkW7pNfconAXj142fIYJ4rlm3Dr0CFnLZo
-	 CuIoVJ9P1mPAqQHbSDUwIZ+BOKRZbCqvdoPyTYh2xrodNS86AmXIxhnV5v1j/MxpfYw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456014;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=t+Ww9bTSEixWKpl97wNKHHwf+jxg8FhZgW52XNCOjGM=;
-	b=ADtS4PJPavXfStGDOvHECd93h0CiElGmMrPczi9SlasI321CHXnD3LcCKxn7XQBCn4F/
-	 cpzEvqq4leRSCBVe1avh1bwOi/+5QRrnMpUMFz2I+PbuVqVXpSPLGazB2SP8Nzknnxc13
-	 ttO3+JTaKWthqsWeO6Wa7OT/pLTfRY6tCeow9zexLQR6/OF6tnwrfHTHdRA3cgCK7xUGi
-	 c+QwJSIe/FYp5rdzhHhy+ZrQZ827s6zP73QnLkxJynz8FMktnZrhtOAr3+ZD2zp1W+ZSJ
-	 +7CaBJPRkteQOEkZsZdIXoRaqH4wXoGU0dECbZC+TKlaQQPg6dSsOSpxAi3J7gA6lqg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paragon-software.com;
-	spf=pass smtp.mailfrom=paragon-software.com;
-	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=AI+N1+V9;
-	arc=none smtp.remote-ip=35.157.23.187
-Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798456129;
+	b=JzZDy0xo96yXGiNOMQdfHs8phM/3UAA3cupv7kCzn+IMZGSEZ2STyWzd00QIQDPmdZGi
+	 jzODvUnje63oMuMJr6M0Bz1TSWDcupRCDInQPSEmmXxqmJFfK5Ru0t3+otUj1XuE6eMj7
+	 06ORcYUF12hgCn9eSPeR5JcLANmQkJTUODp9nLwfKdOnxhQuqq5tWJ5pLbNi054IIkfnY
+	 RNzfaTWvYdVYm2IUxloqol5eIJ6q3Rk8pgWVk3mADLmCp6hv71scWDrU9qmdnQHprivuk
+	 sIbYv3VNVsXgXV2n/I5bihYadWJVNzsNXr+gEg0ZX20jCXRspJc/yaQJWhWAaYsnw8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456129;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jZV2BPqCodElJcJ0iDN01kKIILbyL+fezUYiGWaNimI=;
+	b=synop3UIIqYePgdYj9GKT9BqkLzX0XPkst3NKVOsF23yCqz0KA6JsmpSAVBLtZhATMtd
+	 6uX5FJEuyu8nKuvJtoA+IpBIdani1EGikKV7AV5FT6WO4UolJBho2ry9DFvBG8AV8yBuV
+	 +ctz9HybdE6dAwYQORpswk4h7JsYlRYDJbVXnkMXSAsDZ2cxOY1DX+wUi6Juag+ewqmsJ
+	 oZwW1E6a3Wbyf2Mip5nth46ygfQ1YrBex5lsjiagCVkqZakoRsZmdYnwtxU6ZcK+ZRmDi
+	 G4RMNxaMGi5lC8S5tqIaFqDgr8d8wpA7l5BoCb2yqmlWf/mkMUH+L0S/lTe8M2ZX2hw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DFeowkMA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.10
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012010.outbound.protection.outlook.com [40.93.195.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E2C606A682;
-	Mon, 28 Dec 2026 11:06:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2E2C606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11DA0606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:08:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11DA0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=AI+N1+V9
-Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
-	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id 73AE42C7;
-	Mon, 28 Dec 2026 11:07:27 +0000 (UTC)
-Authentication-Results: relayaws-01.paragon-software.com;
-	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=AI+N1+V9;
-	dkim-atps=neutral
-Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
-	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id D4B8C32D;
-	Mon, 28 Dec 2026 11:06:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=paragon-software.com; s=mail; t=1798456011;
-	bh=t+Ww9bTSEixWKpl97wNKHHwf+jxg8FhZgW52XNCOjGM=;
-	h=From:To:CC:Subject:Date;
-	b=AI+N1+V9WJ/P1p15MsJpCjJBMrjqyMNZF98dRmsFf5gtoikGzeYMe1dGI8Yq+wCeY
-	 CgOE615Wuvi+hB7bpf9sUK3GjFP4NdXgMEax90CPf7zPBJjGNn72KOOa4KF4CAQAw4
-	 tHsGyIUYQjIXiqa4/PWcHHVOZVD4+alCiyCpjbsE=
-Received: from localhost.localdomain (172.30.20.198) by
- vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2375.7; Mon, 28 Dec 2026 14:06:44 +0300
-From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-To: <torvalds@linux-foundation.org>
-CC: <ntfs3@lists.linux.dev>, <linux-fsdevel@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Aljo Joby <aljojobypls@gmail.com>, Alon
- Shakevsky <shakevsky@berkeley.edu>, Andrey Misiurov
-	<amisiurov@cloudlinux.com>, Andrey Misiurov <andrey.misyrov@gmail.com>,
-	Baolin Liu <liubaolin@kylinos.cn>, Cen Zhang <blbllhy@gmail.com>, Cen Zhang
-	<cenzhang@linux.microsoft.com>, Edward Adam Davis <eadavis@sina.com>,
-	Hongling Zeng <zenghongling@kylinos.cn>, Hungyu Lin <dennylin0707@gmail.com>,
-	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, koraynilay
-	<koray.fra@gmail.com>, Leonardo Pellizzari <kernel@leonardo-pellizzari.at>,
-	Mar Dominguez <mar@talkjune.com>, Piyus Kedia <piyus@iiitd.ac.in>, Stanley
- Shen <stanleyshen1886@gmail.com>, sungbyeongchan <tjdqudcks0424@naver.com>,
-	Tabriz Hasanli <cybersec467@gmail.com>, Xue Boyang <fuchen.dust@gmail.com>,
-	Yunpeng Tian <shionthanatos@gmail.com>, Zhan Xusheng
-	<zhanxusheng1024@gmail.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, Zhenyan
- Wang <maximwang110@gmail.com>, Zijie Zhao <zzjas98@gmail.com>
-Subject: [GIT PULL] ntfs3 changes for 7.5-rc1
-Date: Mon, 28 Dec 2026 12:06:29 +0100
-Message-ID: <20261228110629.11144-1-almaz.alexandrovich@paragon-software.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=DFeowkMA
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FKB/yePRAycFq2TLBixqNI8dgnSPzj6/kQRbfS+0Pia8DAw0AHzLaGH30NBKp851M2JKsaIlDZ45hrZvxAZYhCmiNGaEUaLMJPToYWHPA0tZVworuU+a1urpcFiSbbpglPE0j4EaA3wW+Ly9SdvRztJGnr9UwYSOtj/ygAg95xaM3st98MjTFgxmVpfO6ZvOhI1hpfFiN1hNyod2NPsykyd/17B8rU5aFz2/DGyPJ9BpdZUUQ/l6p2G4gKamHzdlkSQmJw+R5fB1b2JVhc07T+gVKsNnq6Er/68GXeskiTeDNSNTqbMxtyN6sJfiK53pPxi6crLfiBgWw01Mi1DM4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jZV2BPqCodElJcJ0iDN01kKIILbyL+fezUYiGWaNimI=;
+ b=oPEWIcUpzoI+RYkwqDjpsBM1MqeWpi/zQXN4awPtewhshbJmsMa5vgCDjP253Vix243RcOlSpeoj6Tv4ttW0rVb4Ei+LowN44MtLFsmXHYFPSewWrtWS7hIPPnvLvw66EgSOPdexPfjf4QrlGPvMNui9poawV5fXCAK6+XUGKqUhEOYwOgJXTkDF9IwoUA70TSOnLzFbWZFD1d7dtxi6BXNQoRI7888s3+nxcDgdwXKQjFbezBwJZGyI9zGU/DqbHHn53Gbd0fJM6/geq3MtSygwsCHK7uhOL+sAG9iwPao3loWpb4827SIC4S6QYhqFPs4fgIBtMKEXRD0U33zD6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jZV2BPqCodElJcJ0iDN01kKIILbyL+fezUYiGWaNimI=;
+ b=DFeowkMAjwNbyddJ0suikVhedy4OCGtLDN2aPzNDvqLcy3PR86JIyDSILiqPtkeq5N1mR6iIlNDtVvC1bJXai6roz2WJfuTi8RPBLgI2rFsAEEaIFOYabJItF1DEX/ayLwyfqsjJYAI9OB9bNHy1/1fSnCN5XM0zzQW33V8HCLjdX29q1iyuilJ0iSG6rbRYuE4OQNjK4rBBScOBULalTFgKAXa4BSMHltvI4Suz6nyh/X8hEpvCCK9xF/8oBOYLevQzAUMDql6glF4976RGXcG2qETsejgqO0Ajm3Kp4NpojeLSNbbeHKcg6OPaHp7cjC8vVEHqjjFgMLCU2LydKw==
+Received: from BN0PR04CA0197.namprd04.prod.outlook.com (2603:10b6:408:e9::22)
+ by PH7PR12MB6417.namprd12.prod.outlook.com (2603:10b6:510:1ff::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 11:08:44 +0000
+Received: from LV8PEPF00000060.namprd02.prod.outlook.com
+ (2603:10b6:408:e9:cafe::92) by BN0PR04CA0197.outlook.office365.com
+ (2603:10b6:408:e9::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
+ 28 Dec 2026 11:08:44 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ LV8PEPF00000060.mail.protection.outlook.com (10.167.245.139) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 11:08:44 +0000
+Received: from rnnvmail203.nvidia.com (10.129.68.9) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 28 Dec
+ 2026 03:08:27 -0800
+Received: from rnnvmail203.nvidia.com (10.129.68.9) by rnnvmail203.nvidia.com
+ (10.129.68.9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 28 Dec
+ 2026 03:08:26 -0800
+Received: from inno-dell.home (10.127.8.9) by mail.nvidia.com (10.129.68.9)
+ with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Mon, 28
+ Dec 2026 03:08:21 -0800
+From: Zhi Wang <zhiw@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>
+CC: <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+	<alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+	<bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+	<aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+	<ecourtney@nvidia.com>, <apopple@nvidia.com>, <nova-gpu@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, Zhi Wang
+	<zhiw@nvidia.com>
+Subject: [PATCH 0/4] gpu: nova-core: FWSEC firmware path cleanups
+Date: Mon, 28 Dec 2026 13:08:14 +0200
+Message-ID: <20261228110818.3098203-1-zhiw@nvidia.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,174 +117,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: vobn-exch-01.paragon-software.com (172.30.72.13) To
- vdlg-exch-02.paragon-software.com (172.30.1.105)
+Content-Type: text/plain
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PEPF00000060:EE_|PH7PR12MB6417:EE_
+X-MS-Office365-Filtering-Correlation-Id: b85770c5-19a2-40c2-e96d-08df64d2f00a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|376014|7416014|261223233116899003|82310400026|23010399003|1800799024|18002099003|10067099003|260925022911599003|260925021911599003|260925021311599003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	V4rxEhLQjc+OhkLzMM1475vqiLxd0J6KO2Q23ukDpoSIdzUICQPwTaLzFZ79rZ9Gm0+VZRKwUyIq2iL2ioNdPWjYoVAwyCkiFBwcNNxEfY5NB5zldYrq/5ptAv4ERR+WPLr2SYhfoqIX/Nke/naJuCUlnrG1JK6fGTB6sPMMqpINyx2bVDlMOZUOS6SCBi2Xm9tPN/LtClyKodiG3IrjG4GNXHANB1VhYUeOxNjJSWTFl142l10Ohy3IeewXOCgNKAmhvK2S7ZwdQn2OjkwkCoytuR9Zqw94pFBz6Bkps4hnqYuEtqmEpwNB2+gZXsSadUxes5odWaKKxjZxUtUWcAItsH0mSJ882mkpxOdebhkQvc/ENL0p9Fix8hP1oUEgF9c071XhVuHd6F68xZMhSsvmTbXwE0/tJsZWJJt8vO+dxmdP+fwCgjxSangMJahWPW/zD7ZYjT5E56OsB8eRKIwh+kDhZeJ8jsaEvddkHZIs/vK8yUk5Bf7FyOABxT4G6LFAH7MJopJ3s3guR3zbVpTbaOi6g9qV0xX2y74aN/xS15XHpdNuZg1ob1YZzf/wh/x6Gv+g3XM/2r7B0WhPZKkLBZ5Rn7Pyh+DcaE7PWHe3183O27Yt27S1+AfWUTCINRV655x89JgAIgSXjc/F3ImbWLre4IQ0sCTKAtVdNoS0PALLiYOIYZ6ap+MAeGl/TxuSEPFJwHd8gamoicPmbg==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(36860700016)(376014)(7416014)(261223233116899003)(82310400026)(23010399003)(1800799024)(18002099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	qJgIaTOh67/m5aKVXfthSyMHZX1NW7ISEz72LpMMb3T//66Dq0UlcnSyuo1v2m4c3uFosW5k+eqUy4q4Hyh/H7zYQqm2XTpdoMkzDjW9b1qWjL++OUAGNeMphmA7SNHjK0bx7HgOLP0yokdHxeSMh9KOpF8RmazNt3LxOt9DVgWnrCAyPVrnkHXFVi3JeH8W/tMjHwl6DKyt/GYng+zwfYWOBV/ieBqM9ZJu2AomsjT41NjiD4Mw5rtevF6KIHRtYvkak26w/YRJ/eOlc/tNb0UBcvTDwCo05J/oDTXfOV+OtFO2JXt+kuDMn6FpfdHeAQ0Ovr0ZdkSGyXu/wEKwg4ckUvs1vFw0uZPqEe5FMUu9NNFusV9N5YKjQnBpppgwXag5qHD0yWI6r0cD+3+Sf/hmYr651+t5SqDayNFrvtm92eoIpnomU8l0n7QYGpqO
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 11:08:44.1261
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: b85770c5-19a2-40c2-e96d-08df64d2f00a
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	LV8PEPF00000060.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6417
 
-Hello,
+Some cleanups on FWSEC/firmware path. No functional change is intended.
 
-Please pull the ntfs3 changes for 7.5-rc1.
+Based on drm-rust-next and tested on TU102 with Alex's R620 v1 patches [1].
 
-Regards,
-Konstantin
+[1] https://lore.kernel.org/nova-gpu/20261225-nova-r620-v1-0-868a276c4c1d@nvidia.com/
 
-----------------------------------------------------------------
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Zhi Wang (4):
+  gpu: nova-core: fwsec: rename ucode_dma to ucode
+  gpu: nova-core: fwsec: parse the microcode descriptor once
+  gpu: nova-core: fwsec: check command descriptor sizes at build time
+  gpu: nova-core: firmware: factor out FirmwareObject::from_slice()
 
-are available in the Git repository at:
+ drivers/gpu/nova-core/firmware.rs        |  7 ++++++
+ drivers/gpu/nova-core/firmware/booter.rs | 18 ++--------------
+ drivers/gpu/nova-core/firmware/fwsec.rs  | 27 +++++++++++-------------
+ 3 files changed, 21 insertions(+), 31 deletions(-)
 
-  https://github.com/Paragon-Software-Group/linux-ntfs3.git tags/ntfs3_for_7.5
 
-for you to fetch changes up to 1d02cfd3728388f8a2faf25e251e4bb7ac664898:
+base-commit: 4c6c8016103647fb3e65f99e79c089ada317940a
+-- 
+2.56.1
 
-  fs/ntfs3: initialize step before the run lookup (2026-12-28 11:34:49 +0100)
-
-----------------------------------------------------------------
-Changes for 7.5-rc1
-
-The largest group of fixes is in $LogFile replay. NTFS3 now checks
-restart table entries, bitmap ranges and directory index entries more
-carefully before applying updates. These checks prevent out-of-bounds
-reads and writes when mounting a damaged volume. Replay also handles
-records where NTFS omits a zero-filled redo or undo buffer.
-
-The cluster allocator now accounts for space reserved by delayed
-writes. Concurrent writers could reserve the same space twice, and
-other allocations could consume it before writeback. Either could
-cause writeback to fail with ENOSPC after write() had succeeded.
-
-Writeback now refreshes the block mapping before submitting I/O.
-A concurrent truncate or hole punch could otherwise redirect a write
-to a cluster that had been reassigned to another file. NTFS3 also
-restores the valid data length after a failed direct write so that
-reads cannot expose stale disk data.
-
-Three mount options affect existing setups.
-
-- The new 'permissions' option lets trusted WSL volumes supply file
-  types, device numbers and special mode bits. By default, NTFS3
-  takes only the uid, gid and rwx bits from WSL metadata.
-- Alternate data streams now require 'ads', so names containing a
-  colon work again by default.
-- The 'prealloc' option has been removed. Use 'delalloc' to reduce
-  fragmentation when growing files.
-
-FIEMAP now works on compressed files and marks compressed extents
-with FIEMAP_EXTENT_ENCODED. Other fixes cover INSERT_RANGE on
-resident data, permission checks for NTFS system attributes, statx
-reporting and compiler warnings.
-
-----------------------------------------------------------------
-Aljo Joby (1):
-      ntfs3: do not trust setuid and device nodes from WSL metadata
-
-Alon Shakevsky (1):
-      ntfs3: fix INSERT_RANGE for resident data
-
-Andrey Misiurov (2):
-      fs/ntfs3: check the next index entry header in check_index_header()
-      ntfs3: check split point bounds before copying the split entry
-
-Baolin Liu (1):
-      fs/ntfs3: check wnd_set_used() in ntfs_look_free_mft()
-
-Cen Zhang (Microsoft Security FORGE Labs) (1):
-      fs/ntfs3: fix slab-out-of-bounds write in ntfs_create_inode
-
-Cen Zhang (Microsoft) (1):
-      fs/ntfs3: prevent attribute-list pointer underflow
-
-Edward Adam Davis (1):
-      fs/ntfs3: Refine the ni cleanup
-
-Hongling Zeng (2):
-      ntfs3: fix buffer overflow in CreateAttribute validation
-      ntfs3: add permission checks for NTFS system attributes
-
-Hungyu Lin (2):
-      fs/ntfs3: advertise nodump in the statx attributes mask
-      fs/ntfs3: disable the 'ads' mount option by default
-
-Jérémy Jean (1):
-      fs/ntfs3: validate log replay bitmap buffer spans
-
-Konstantin Komarov (14):
-      fs/ntfs3: fix -Wmaybe-uninitialized warning in ntfs_ioctl_fitrim
-      fs/ntfs3: reject short restart table entries
-      fs/ntfs3: remove the prealloc mount option
-      fs/ntfs3: make ntfs_set_shared() and ntfs_put_shared() static
-      fs/ntfs3: call generic_fillattr() before setting ntfs3-specific fields
-      fs/ntfs3: support fiemap for compressed files
-      fs/ntfs3: mi_pack_runs: check available space before moving the tail
-      fs/ntfs3: simplify ni_seek_data_or_hole() for compressed files
-      fs/ntfs3: restore valid size after a failed direct write
-      fs/ntfs3: fix code formatting and comments
-      fs/ntfs3: account for delayed reservations in the cluster allocator
-      fs/ntfs3: handle zero-filled redo and undo data during log replay
-      fs/ntfs3: decode resident data size as a 32-bit value
-      fs/ntfs3: initialize step before the run lookup
-
-Leonardo Pellizzari (1):
-      fs/ntfs3: refresh iomap before writeback submission
-
-Mar Dominguez (1):
-      fs/ntfs3: read DeleteIndexEntryAllocation entry size after validation
-
-Piyus Kedia (1):
-      fs/ntfs3: clear an open attribute's name_len when it has no name
-
-Stanley Shen (1):
-      fs/ntfs3: fix out-of-bounds read in the index root ops of do_action()
-
-Tabriz Hasanli (1):
-      fs/ntfs3: validate target index entry in check_if_alloc_index/check_if_root_index
-
-Xue Boyang (1):
-      fs/ntfs3: fix slab-out-of-bounds write in index buffer replay
-
-Yunpeng Tian (4):
-      fs/ntfs3: validate open attribute table entry size in log_replay
-      fs/ntfs3: require restart-table free-list offsets to be entry aligned
-      fs/ntfs3: require a FILE_NAME key before the UpdateFileName* replay copy
-      fs/ntfs3: bound the root-index replay offset by the used index area
-
-Zhan Xusheng (2):
-      fs/ntfs3: bound asize by SIZEOF_NONRESIDENT in check_attr()
-      fs/ntfs3: fix cluster over-free on allocation failure
-
-Zhenyan Wang (1):
-      fs/ntfs3: clear FILE_ATTRIBUTE_READONLY bit when argument 'mode' contains write permission
-
-Zijie Zhao (1):
-      fs/ntfs3: drop reachable __builtin_unreachable() in ni_read_frame()
-
-aljojobypls@gmail.com (1):
-      ntfs3: update iomap folio state when marking folios uptodate
-
-koraynilay (1):
-      ntfs3: set .getattr in ntfs_link_inode_operations
-
-sungbyeongchan (2):
-      fs/ntfs3: reject overflowing replay bitmap ranges
-      fs/ntfs3: validate filename replay destination size
-
- Documentation/filesystems/ntfs3.rst |   9 +
- fs/ntfs3/attrib.c                   | 536 ++++++++++++++++++------------------
- fs/ntfs3/dir.c                      |   6 +-
- fs/ntfs3/file.c                     | 151 ++++++----
- fs/ntfs3/frecord.c                  |  57 +---
- fs/ntfs3/fslog.c                    | 472 ++++++++++++++++++++++++-------
- fs/ntfs3/fsntfs.c                   | 261 +++++++++++-------
- fs/ntfs3/index.c                    |  26 +-
- fs/ntfs3/inode.c                    | 105 ++++---
- fs/ntfs3/namei.c                    |   5 +-
- fs/ntfs3/ntfs.h                     |   3 +-
- fs/ntfs3/ntfs_fs.h                  |  59 ++--
- fs/ntfs3/record.c                   |  24 +-
- fs/ntfs3/run.c                      |  80 ++++++
- fs/ntfs3/super.c                    |  35 +--
- fs/ntfs3/xattr.c                    |  62 ++++-
- 16 files changed, 1184 insertions(+), 707 deletions(-)
