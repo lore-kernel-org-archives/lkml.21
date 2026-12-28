@@ -1,102 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798462299;
-	b=Kv1rJ81/FNj1lxkCGKrpZlYRX+9dDn61wSdd2REW4/XgS6+O3StQIfqYIMhIiiebrQV0
-	 +n/HH5um3X9nexy0dqf4e3Bl6BGBl7InQv8dqyBmnRq6LQxuiTJukm0K8fUWjH16ybVGl
-	 H6cmzaFL1U+JMZob0Z6ZtYzkedIVP0PB/lDc2Xsv6iEDIwBTCTdeYNHf6VMHbwiZXuc6J
-	 xkADnj9r4VuwH56ivI+VjVJivuaYBE+3Lv28kUozZn8Jaj9mco7qhtjhidtcg9tonqyvs
-	 mUTuZ+iiVi1bsNGH60ir+H8SjjPF3M9bF38SkpmrwbdqWwznOD4IhL0HOlbY3DOpBIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462299;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Mailer:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=UlM1VoKxm2gTuOvoZ7xfH4ppFsGcwEMr9Z/ZgvGgBls=;
-	b=4MMgRChv7oFTcvgNsburCsod/i6Gt5EqxdiJTjbpPlaVUhfKb5W0Jz14FKdMfQe5/hdM
-	 db0OgXzqAQoto2JH42aVsCrbY0jGTD6E9uL2nE/4bYKbh/Dhrl0jUDs7+AGE4Mnt7Zwqu
-	 wyfQc2Ba6AnmphguL/9q3BC4FaRtfYRHajCwhnCAgGFJuQBsWbgMRBfPqeH8IPwv0geA0
-	 89GtdJmDq4H8OWA5Ctdn/a1jwyjnKokfKH2Wh2nezhxwEqsbQ6kJVah2dWHDpZfBYjMhy
-	 e1rlE1qAUOhxkfAAg3Dw7B4+B2ZrZ0XY2+JhCpYsYlCcjFm5n6IOahUYTCBVxTCDYTQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b4AJHpjx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.66
-Received: from mail-lr2-f2.google.com (mail-lr2-f2.google.com [74.125.230.66])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.125
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798462301;
+	b=AujHKwNbbQehoNloRt586xPOBt2fpwfEWbOsPKtEn522/wQcsM+8qRLmrQEFJYrX6dCe
+	 rvaZ5eXcOQoaGpvoqyY35PDADz6VyMJRhzaOX6SbCzYRfSqvHRClwGNKDQKU4E4U3Sq2p
+	 eeZuAfzgMq7UPkVRvVOZYtTodGJqyKByVld9GCwdWV9rNxvducIwRGrBJtqSACJMcPzRS
+	 kQgTMfkFoCk+fjtVFtoibeRLjm+xF7Q+p9/+dRPoP7f78gR0DicVVv8yhx9I5P+Acv2Tc
+	 Ni044kSOAKNS5KsHKu7/WT1X38uAOoxVFY2WzzEFgX26Qhdc18fJBHDG7aRrXzltCMw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462301;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=t79tR03IPKjyJEjFAt+KOFYmpGkdXVMNuTadqYSSp0w=;
+	b=tMJIKQ4531M4TgmwjsO7Qc4KQXWFva4DlutzxSlms2VTfznvvK1i490nGS5iwJaH6Wsq
+	 GKRlApwwzznclMOcCMOndCrqIz6FnF5YBAlqGyP9np0/EOzeAUQ/z8PeyFraPIbLzLv8Z
+	 IFwj3U5+uPtpSv9ipFv9B2GZ7khXUA8Xqs9U2ByRJEkxeFfQSe0te59fB1zHJzanCPb24
+	 /nEzLbslsYMHRlJD52MxzzyQqt6KzJfecLyFTvg27/0SAGdx6nG8pFQPTcBMyFROf8SjJ
+	 yTOEBbAQadOn988FseiUKRSmQXJOhVs5bctAqTgUuicsr9feUEZOBxeQXaFkJMvzvLw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KrphcL2u;
+	arc=none smtp.remote-ip=91.218.175.125
+Received: from out-125.mta0.migadu.com (out-125.mta0.migadu.com [91.218.175.125])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E615606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:51:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E615606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB9E7606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB9E7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b4AJHpjx
-Received: by mail-lr2-f2.google.com with SMTP id 38308e7fff4ca-3b01baa85f2so37284091fa.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 04:51:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798462297; cv=none;
-        d=google.com; s=arc-20260327;
-        b=I7WpkjUSY6V9pB303gDWije22YYSm6WIs4t6f+J2m/fVGtLNscDnHtKdLuHvmLu9TI
-         iy+9KqDNYTNzpBNZ3zKUM5bjdC/V6k2Nzwm+HUKTF4qxowptbpldYzcqzs3ptBZSvWg3
-         tzJpZx5s3MF7OGSxbMoWb3bXFMrKIBXjv9A5u9y1cksqrs9tLBrup9H9BfDP0C+S6CsY
-         TyvrB/RHASt75V/AqRsRYTp6KHC/0G4hd0F1SXF7CqwTKnPN75b8vooMhRz9v3PUyID+
-         GXkud4/v9XkS5INH7vuUAso861/duhuD7PmlunOsV12eghKkPItWce5O3jHID7n4VrnY
-         I+ew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=UlM1VoKxm2gTuOvoZ7xfH4ppFsGcwEMr9Z/ZgvGgBls=;
-        fh=pZoowg0Fr28I3s7zc61BvwQFiOSyhSD9kJVq8LVchIc=;
-        b=gziLIDod7LaiO0I32Yq+pjiCO71ynqjQ1IpkL66xHdEigvLoQWEaa3ab0tWJhW/5qD
-         HH+CgsV67Owob+cSNT+rGgOpbrHbLA29mgTbK0qaa1K5TuApv3ZK+sG/bpUUxhxE8QZZ
-         ok9CjHeLbNd2BXL35wOMhdOj56kHC2cxNBlpersDSlyjplX/Sut3Hy2dy9miijfOCsrn
-         KJL6XfQ8JaDgQMe26eUb6ScPLQYyoV0DnCAGTs896M+ph5jZxG92J7g57ClnbEqPm4JR
-         uNNcpk1Zesc5qESVmchNI7cK4QdiYBClxMxarxL4pnKX6YBxHokbvQedUACENjiINUmw
-         nTkg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798462297; x=1799067097; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UlM1VoKxm2gTuOvoZ7xfH4ppFsGcwEMr9Z/ZgvGgBls=;
-        b=b4AJHpjxL5I2XX/1ZCQm5QWHFWhdJwc9FNltLE/KTtwQZgQTT2F7cW5FKG0truZqJR
-         +lya5ZeqoZEt3gnfItHVBT5t8Bal0AbfP8pmVAVz5yZkQ/J/l5MBjdj8MQQs+axgNIrq
-         m3wPUAiu5+aGoSeQL0Oo9n9dM69dFAYIiuiuvUeSq/870kJ5QaMr9rhMjhHDy5YplFuU
-         x+4UIBYygzeGfkNK2aA7O4p9DUsGlNKI04ZgBinRwBpI0ri57XiPDm/LVkbuL6+O1nck
-         0w9nWfqf3pUGWEAIseNtGLbHMlYllE8dsAUdinIuzDFScHnlHECgkzIarXXuiW0T/lZs
-         Nnzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798462297; x=1799067097;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=UlM1VoKxm2gTuOvoZ7xfH4ppFsGcwEMr9Z/ZgvGgBls=;
-        b=FkDUNNVfmRLTS0VJ/GDYeZzzn8Io4DfA5WzhRjx0m/KImMJtEqPLEXLXHfZkCoDRaX
-         CV7uy/VtXhGsaYVeVWlAD2B8kXZCp/jXyFUq6WnCvj1kIwK/mk5I30ORgvXfMB9Nkqhq
-         Qm5zrVjEZR8Pljk/+xr86BwKLRU46OOfzrcHXVMivQflpPz68QcX4s6skWXtpbeOZiyh
-         au2UYBGuaij7bHA5kgptaENemTijbJtcohw+5bdYtNXZBvpUoHoHP3ID7vAspM8RssWq
-         cJ7hsnGvQvCdQvCrasnw0YMkPkxOBQkQNpAhZ0MuFapiocdmnISm/TK4AmE6Qx52adQZ
-         puSw==
-X-Forwarded-Encrypted: i=1; AL+hErH7ebOEPzP0JrFRa7/qFx7qxEVKPNJfS3EBt+Bc/uxUNHMkEOZVBwHURtxPwUkD5RRaGoT7riNornpbn3s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyglUE8McmRM/XbfIo4XAzEPIy0NBdnwVNJn8dvrIjMf+vnoPF
-	u0W16i1uO21WO08jMjiEhoDKX49mmcbrZQuP6+THd8KPdKjcOUwxKH3rcprE4hLFVotGAOyS2oQ
-	r47Lev3cJELX4lTr1n2aZ0/7m9di2VE6q/1TSiSXpxeDK0Kk=
-X-Gm-Gg: AZFdTZeLUm72WqyjQUDiOOeoMrPadjKrZqBprleF5EfLJ+t/a4trdS9aRuyMO18MrM9
-	PqilNt9jnkWtp5W2j4iMyDRiP6/7mE45M+LrBGZcc0jxgsucj4QtX/VQzqDaxULySRIRfgWTXiw
-	RtqMyOg845PPL+rozT6IINkX0r/FMxH/LWs0af21ydrBUr0R5QjON+ed91XwZ3KejLY1MMlNgLm
-	HpNLtgjN5whHkI1BVss5rZmQKRZMdrWI67xv2xxA5kBgp5WAqmoUv4BUylPvMOqREuySvRz4gjv
-	yv7iNEnwg6R2gCMUjVEFGBM5eukTHs/0oZUvrEC5vc6KH/EoWbV2ofvBrvjJbqTyY5UGd0XMbpR
-	0W5iRAHIyO1OqpzDby1fytZcN+12/IHgdTJJ3OZp2QLs518Hrs4UkBlnE/Adl66BU8L2PR7mF74
-	n2lMV/I+FFbaBoow==
-X-Received: by 2002:a05:6512:3b08:b0:5c5:76b7:da0c with SMTP id
- 2adb3069b0e04-5c5a3d2c499mr4055169e87.47.1798462297371; Mon, 28 Dec 2026
- 04:51:37 -0800 (PST)
-Received: from 406964657835 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 28 Dec 2026 04:51:37 -0800
-From: Bingxian Yan <yanbingxian86@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KrphcL2u
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DwiOAF0VjnbClZFzovYW4JYcbQk1MMAQPewLlNqPW+I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798462298; v=1; x=1799067098;
+ b=KrphcL2uMNx58QGuU0PXWAXRacF1LYjh/lgqfAvr90vxwLRfSBzyz5eVwiwRthT0UCbfh8G3
+ 5wiAzrO8Tyf0BF9fRIT0uenStgCL0LVzFEuxhibnxxkKgOYzjVT1ur/HOowT6mEmjhPiLgybWG3
+ /mSsofcs3YRVghY5mVLD0kjM=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 49671ebe10d44d3e;
+	Mon, 28 Dec 2026 12:51:38 +0000
+X-Mizu-Trace-ID: 49671ebe10d44d3e
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: jpoimboe@kernel.org,
+	puranjay@kernel.org
+Cc: peterz@infradead.org,
+	joe.lawrence@redhat.com,
+	song@kernel.org,
+	mbenes@kernel.org,
+	guodongtai@kylinos.cn,
+	live-patching@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 7/9] objtool/klp: Add test for a function made notrace on arm64
+Date: Mon, 28 Dec 2026 04:50:41 -0800
+Message-ID: <20261228125043.92863-8-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261228125043.92863-1-dongtai.guo@linux.dev>
+References: <20261228125043.92863-1-dongtai.guo@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,47 +72,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 04:51:37 -0800
-X-Gm-Features: Aa3M54rYHe8PPWyOOPG6uPnH89cxz1saReg9Me5uT6u8Y6Q8GRYTHJv6VBvbdaU
-Message-ID: <CAKoTxXN0ms7V5uR1ML8WhAOfX=L2Cz-N8s46pSKa5-pGEnKeZQ@mail.gmail.com>
-Subject: [PATCH] drm/lcdif: use clipped framebuffer address
-To: Marek Vasut <marex@denx.de>, Stefan Agner <stefan@agner.ch>
-Cc: Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, imx@lists.linux.dev, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Use drm_fb_dma_get_gem_clipped_addr() for the initial and subsequent
-framebuffer addresses so the address matches the source rectangle clipped
-by drm_atomic_helper_check_plane_state().
+From: George Guo <guodongtai@kylinos.cn>
 
-Signed-off-by: Bingxian Yan <yanbingxian86@gmail.com>
+With CALL_OPS, the PFE entry is 8 bytes before the function.  Making the
+only function in an object notrace leaves the patched object without any
+PFE entries, so the offset has to come from the original object.
+
+Check that klp diff still finds the original function's call site and
+accepts the change.
+
+Verified that skipping read_pfe_offset() on the original object makes the
+test fail with "no ftrace call site, can't patch".
+
+Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- drivers/gpu/drm/mxsfb/lcdif_kms.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tests/arm64/fixtures/pfe_notrace.c        | 17 +++++++++++
+ tools/objtool/tests/arm64/test-pfe-notrace.sh | 29 +++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_notrace.c
+ create mode 100755 tools/objtool/tests/arm64/test-pfe-notrace.sh
 
-diff --git a/drivers/gpu/drm/mxsfb/lcdif_kms.c
-b/drivers/gpu/drm/mxsfb/lcdif_kms.c
-index c67f58a408d0..b43049f1697a 100644
---- a/drivers/gpu/drm/mxsfb/lcdif_kms.c
-+++ b/drivers/gpu/drm/mxsfb/lcdif_kms.c
-@@ -555,7 +555,7 @@ static void lcdif_crtc_atomic_enable(struct drm_crtc *crtc,
- 	lcdif_crtc_mode_set_nofb(new_cstate, new_pstate);
-
- 	/* Write cur_buf as well to avoid an initial corrupt frame */
--	paddr = drm_fb_dma_get_gem_addr(new_pstate->fb, new_pstate, 0);
-+	paddr = drm_fb_dma_get_gem_clipped_addr(new_pstate->fb, new_pstate, 0);
- 	if (paddr) {
- 		writel(lower_32_bits(paddr),
- 		       lcdif->base + LCDC_V8_CTRLDESCL_LOW0_4);
-@@ -697,7 +697,7 @@ static void
-lcdif_plane_primary_atomic_update(struct drm_plane *plane,
- 									    plane);
- 	dma_addr_t paddr;
-
--	paddr = drm_fb_dma_get_gem_addr(new_pstate->fb, new_pstate, 0);
-+	paddr = drm_fb_dma_get_gem_clipped_addr(new_pstate->fb, new_pstate, 0);
- 	if (paddr) {
- 		writel(lower_32_bits(paddr),
- 		       lcdif->base + LCDC_V8_CTRLDESCL_LOW0_4);
+diff --git a/tools/objtool/tests/arm64/fixtures/pfe_notrace.c b/tools/objtool/tests/arm64/fixtures/pfe_notrace.c
+new file mode 100644
+index 000000000000..318cf9ac58b2
+--- /dev/null
++++ b/tools/objtool/tests/arm64/fixtures/pfe_notrace.c
+@@ -0,0 +1,17 @@
++// SPDX-License-Identifier: GPL-2.0
++
++static const char __modinfo[]
++	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=vmlinux";
++
++/* Match notrace with CC_USING_PATCHABLE_FUNCTION_ENTRY. */
++#ifdef PATCHED
++__attribute__((patchable_function_entry(0, 0)))
++#endif
++int target(int x)
++{
++#ifdef PATCHED
++	return x + 2;
++#else
++	return x + 1;
++#endif
++}
+diff --git a/tools/objtool/tests/arm64/test-pfe-notrace.sh b/tools/objtool/tests/arm64/test-pfe-notrace.sh
+new file mode 100755
+index 000000000000..156a898bb2cb
+--- /dev/null
++++ b/tools/objtool/tests/arm64/test-pfe-notrace.sh
+@@ -0,0 +1,29 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++#
++# CONFIG_DYNAMIC_FTRACE_WITH_CALL_OPS puts the original PFE entry eight
++# bytes before target.  Making the only function notrace leaves no PFE
++# entry in patched.o from which to infer that offset.  The original
++# function still has a call site for livepatch to redirect.
++
++. "$(dirname "$0")/../lib.sh"
++
++setup
++build_pair pfe_notrace.c -fpatchable-function-entry=4,2
++
++assert_input_symbol target
++in_symbols "$orig_obj" |
++	awk '$4 == "FUNC" && $8 == "target" && $2 ~ /^0*8$/' | grep -q . ||
++	fail "original target does not start at offset 8"
++in_relocs "$orig_obj" | awk '/\.rela__patchable_function_entries/,/^$/ {
++	if ($3 == "R_AARCH64_ABS64" && $5 == ".text.target" && $7 == "0") print
++}' | grep -q . || fail "missing PFE entry at .text.target + 0"
++has_input_section "$patched_obj" __patchable_function_entries &&
++	fail "patched object still has a PFE section"
++
++assert_checksum_differs target
++run_diff
++assert_patched target
++assert_no_section __patchable_function_entries
++
++pass "original CALL_OPS function can be replaced by a notrace function"
 -- 
-2.98.0
+2.53.0
+
