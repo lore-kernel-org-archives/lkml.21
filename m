@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798426015;
-	b=gl0bYxPnpMGaAMBChLB7rWs9ooSSWZL2RyHgk+kOPlDoT4sMcRa+VXEuF5eCr2HE/r19
-	 WdYNzBQKRclYd865467vdLWvbFXVOvWHPhxO/mqYyqaBTOWjKQz/8lEiFQGlDQzgLLmcp
-	 SZYxfPLle7vnUTRgYtfUerG7v5ynuNxVvwMnlbAkwpstsUFKD+xaykkwZ0qxrD3ozjdFl
-	 52tXzjiIuRqJMp+VRM1DPRJA2WlXQKhJK4fRbI3kAzzU1eZDv6APsnmGWuTwf2mgDf00M
-	 zshRNAju1GJG9OVcJ03/OGgWgEGNADjpZhaAH42d13c9qxmG+OT93liMJx8hAk6Jecg==
+	t=1798426010;
+	b=MYj6h3UGv0EN1oRrijdByLdkl8AvYDkwM0QHwe2UNvtAVHKrOtQoRGAHIxu7fGNejnhl
+	 hI8R6neGRjSKsUlJBzdvu4hjTSZpxJt6z239PcNwD362z66RozVj2yMXMV4rYbmQBnpq2
+	 d+5waLhDpjuNfFsJeTMuu3ayqnbjLs+nWGDF9nfGuPoi8EJMMod7SLVeWnff4JgVCq9ch
+	 SmL9UPuSLAeGaNKQJEI0o9Ex3vmDZBzLTZtXvalopxIQcmOPdBzrn4Icj3UWC3kPtqWRO
+	 3dqsZOU0wlkjjsm3wWRLHj0DRFSps5JGqtq7im2CSroQYc03ve6veSweTMNR844XjYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798426015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426010;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=R106GEv/j4DuaJ7UXYJQpRsW2mVkUOwniWkk/eGDsVk=;
-	b=k5+2GDRurJ32l66xDp/qUbe4kb2I5RbxWwRkdW3D74UJmsVPP2EBs98lPYJ/KxfRQ6wn
-	 teIaeG4O2pC3T683ylT5KPU3rVU0QW46t7HZvpNp1BrcFjqzMER6+MK4z1EcYfCnCW7Ew
-	 MwK0AOx1rokyKVYsUlH1cjH762e2liFErubGZ5ix/Ey9fQcT8J9oTIYB9La1j1wPzqfiq
-	 1FjBldvy3uX8gET9VJ7AEX29OAn7YBT6hSUrv491fY2f0nxU7bjywpI9ZVGTabm+lvQEL
-	 V/4RXujTFZJxH2v4NXBdxFOqc5kQh714ONM+kx1QMQWsG4QGrVAW0+fXGKYi1WwOdjQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2UcxhUx/HI6XVgbgB5poa5XYHZFsmEyulcycGyJWpNY=;
+	b=z8CnmDVJPpsRam2ZBZeB2OPFQvDGjM64f6k3lIIETqq2LuYVrZDNyPI0G41/mIilx6LD
+	 eHE/ZDuDBJptqZ2bIci4U5hbZhqyweIG2+w7SdhF1LWayWGLIAP1V7Ttqc475UeCsGWn5
+	 VBdMghAl/LLAJkxkLhf/0IdQGRBWFOOkpII9aWt146fjShv8+spvlPrHx6f9Vkb/cTPRx
+	 PDHr8ST9jHzH6KOq5F1zkyl/rKRmLgAY9Zs8RQlG/UTMV53WWx8OeLGlHmT3J9ta8t+Ks
+	 Xz0XjsWWS/EDNdv3xNiyfZsTLXJ+rS5VsPjUpjQtr1sKa51GqgXoGG4xI8uYvplfYhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=ZDAviLXG;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=MkqdyY0Q;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BBF606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:46:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01BBF606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71FF606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:46:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D71FF606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=ZDAviLXG
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f738ca2b60so25229535ad.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:46:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=MkqdyY0Q
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f717c964faso39103215ad.2
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:46:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798426014; x=1799030814; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=R106GEv/j4DuaJ7UXYJQpRsW2mVkUOwniWkk/eGDsVk=;
-        b=ZDAviLXGY2DIP5jpIpVx4tkfAUHrB/vE35LEtncnrj0IQdYlwnDR7+wVBV4n7a1v++
-         u43h3i2sve5cMLJjm8pjXk9AiJmGBYZInl8GROSVXAEnf6JWXoL/kerU/Nd1zAADGqTp
-         Y/5Fg2yrGbgzWhNmB6pghaHDT0/XktjVG204hFi8mUYohGfL3yn/bkRKQ5M7Y9E/2fH1
-         SR0d3H2Izfu1bXJlyrE0yigDLHhYdzcOb8CphgAzez6ZIzF3qY+7dV09mRNj/V/oJ065
-         YfE09Z7VGaQyqTaBroWusxvsCaOAiPcyerBcYTHGZ37x+JDTgGVdDM2Ocy7UgKiyK/9S
-         2rtg==
+        d=bytedance.com; s=google; t=1798426009; x=1799030809; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2UcxhUx/HI6XVgbgB5poa5XYHZFsmEyulcycGyJWpNY=;
+        b=MkqdyY0Qo5Mi09ErUxZqJcApWC+h4zGTM4bSgJu4zFIHmmoOOOeOguGv2V/5Hij8tl
+         WhE425tRk1B2aE83VxOKVmP7BosNiB7Snj0bZGul09qGdZGtxGYXZotd/5/rcF+s8ZM1
+         0nDi+++O0qtp1yTMGaF0lK9Zw/hLicq6wy+ZK1qTN7Gv9Z/IM4nUo7VtcC9LjcYccaX2
+         ZO8W5KfYWYIdcBh6m2AAiK71RNgzKUnZ9ViSXM2dNIDVlD2r4Xfa92U768erd19AXR/A
+         CkwWUnZzAUsmcvbhrKOXytJDzJLS6GTLdF91KX3O3QS1JjS4JTYt+/Y5kSiyDdDR6TR3
+         ht6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798426014; x=1799030814;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R106GEv/j4DuaJ7UXYJQpRsW2mVkUOwniWkk/eGDsVk=;
-        b=J6aDfVaQ7gObeaUNbb8bSxR2JhJarmh+8UGqmnGWHsdT1rrg2COJKYqylYxMybfljY
-         fjITNFQZgP+7Nmd5fmWAZSw4MRoYnjvznvcHDMv5SevKPuuaNlTPck4CpSCrTkMVBgIo
-         f15YxV+LcaZVTHM3ltB2cwt8Wd2aK4ikrFOSrysvb/FLlsRjP2LoRnIHedRv90bJfyq/
-         F5VQwqlUXkY1/nS7KRW8C+dqSvJz5n0rzVTi2MEvU8tms+uZU5JbXuO5FI0j0Q231zOD
-         5075JParGWbmfdUYw7V0T3VnDl0xNiNnMac3g5WpiWq5VIMrhkeVBKShdy85k3T8M5Wa
-         N5fA==
-X-Forwarded-Encrypted: i=1; AL+hErHRIUvY7eJG42XffFdOW46YKxcvXhQwGWtemf9Y7achizc4WxM6gXS46tP6SChJQAwxnCVt9PI3dQXjmto=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpF37Y4ivzhXpGaAsLh/toAKVne3Hhc6UrRxJqSbqx7vnIJzhW
-	+Hn7vmRVkF2icKULfJL7QzvEVdChNpLu59hZcqfYdTBiVBoO+H4DLRPU+tPGBWHFQpY=
-X-Gm-Gg: AZFdTZc1PWkrSMb9kslC+1s5QPaB4Rm0GjWTFJh6ODcs4mNqnWH/y/139h+JxY78/wG
-	GL2ix/oFn9BsDJ8TB5DJHqS6gCVmySi1EjXEtXzCPSAKLEe1kayVmcEBEGbKAyAOSPPJIXBE/xO
-	mM23/WsvwMEsvQi00ZXgAH25lJUJ+JBt0BadRFMfvEDXXAIOb5TIDDCZEANqYnTZIHHL4AETgSi
-	IkQYIO1CCt0uFTsFlhyn6M/bMlRdOrcpLhVWom4majL6ZDI5bJdkt6o22D9gWO9NDfMPDY8tBo6
-	afo/JG88UwRgCetSRbhp1us7kznzW+2bKNYWoZdHTW0a/fir2+y4nm+cWUUZp1eHgVIPA1UJKq2
-	KNq1QcoMCgWVn2J/gCokdDMgN2TOJaBPelPm9S/8JgFytZpQDtZUhMIB42+JFbsuitOb9JABs3A
-	KHcLqpw5XlJmnc+8XGSbzPfqQLqq3ZLk4XJ0oVpucmSiIycRowkfByjCKT25+Br1u9EvclsxIsv
-	VQp7/vB6u50etFocK6Q/cYVoxlnK+4wOzwZX+5slIWmWvR/FVd5c6awSJvv05fVTjjgiFC8BDIv
-	PcsH6tWo71GHhpWZFVo9BH1K3rRJEKVdQpYk7L14dfOhvHU/7XrYh4zgCpCeXsD7Q5D+MQnCuOo
-	nSLwKqZ4pka+Mag==
-X-Received: by 2002:a17:903:46c8:b0:2f5:9823:8577 with SMTP id d9443c01a7336-2f7723d951fmr144437335ad.59.1798426014284;
-        Sun, 27 Dec 2026 18:46:54 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798426009; x=1799030809;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2UcxhUx/HI6XVgbgB5poa5XYHZFsmEyulcycGyJWpNY=;
+        b=kcPyuplttXDkQ8OBvsRqQubeBsfi8cPl6tcXB76UvJb3ArpYndbdtEWBLfMXUlTEAc
+         hVnIdleUIbX9g1BgU5zw+LOpcoNRwID1qD9jYUqF/Qj70xT56knIkva9i59OMU/7999H
+         v2K+d1E2WAyYW3M13MAqU9CW0MPFG+RnpYKPF0NHjTo5U27SjGs+f/KWBfvkUDHI1CoC
+         f6/IoU69hUo2Hw1Z2324i6BzsPS+WMRBN9N966SfgTG0NUkkpUdTbb4MeP65skMhuQQ7
+         LCNwqs4wolimjgyGk4RLEYb5fe+SpHdOEY+iZgUOLSHH+8oHQyWYd1RTXLElgSiF+TGw
+         8hrQ==
+X-Forwarded-Encrypted: i=1; AL+hErFaoSNCU3Z9HARDM5QcORU0aYvtIWkTmm+izBKPhi18c8jgASYSBUh/QT1DnG/k7TZIkRc91e8Qw4hMyEU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxOCi7p3JxB2CE6FD5VOomZQllteEHFMeiEQgSixyaBTOT56HM
+	WIfsmvN6Df4cCeoDBithuh6sQrCIkfDrO/g9ewhkbw/jN1EHHphlv9mZyVtQHEROgRs=
+X-Gm-Gg: AZFdTZfGGjvlPjY3jb+Q2EAmMR91WnFsGhte3mF2TbTSXnT38B4oS+6NuWVKCVX1cuw
+	CYPh54vxysxdtByBWrbFOHzpOq3Ks8OhA0EeSNYrnv//+0Se5BExE1xdLp6N/idXt0pongTYGu7
+	ydW9CtrmRoMbQ2ekiW1fgrn5mxK49lGJu/rJkLyWbyr+bsp/+D6n+/hEZlay0Xyrwvu1Oiz3fMk
+	eJFWBI9hEPQ0uxy3k6cSnXBPF4fnXcLDn6brGhqE/Ktk7VqTtvk7ZU+RAd6tlBDRXFSnhRXinES
+	H24rYlGcGzkt7h5bhW4Q3NX4z8FYhYbX/AcYGsljBSBEvyabgs8Dg9GzATDaWd+UTpq4vNWgbNk
+	YYwJLXpzjTZ06IX+23xdvgnHXrUVjAI2i5Lfnr+hsDKNvmWwqcnuFHVPsurNfDMneSt8C0o+XLB
+	CBCe5MM5qJv3CEvqvR8uRR79PDEOROxQ0hE3Mta1xzv1eIzt/A5yUFLaCfCimoMZHyv6NxmmlSU
+	kzneGvkh6fCYkzTKcqAuIrU0Cqat9TwxX+zDCzNYI//Bnar1smiTy84XQW9kKG/20GABT2n/YAg
+	xs6v4pgsxlRLwcaDkGSQ7B5dSWH/BbE2ZJgmZLMzAf8huzJUuJFVi2H8hJV7LVKx3tRiRNcjqw0
+	R1JuGeCg6PkzHnQ==
+X-Received: by 2002:a17:902:c40c:b0:2f7:7250:3762 with SMTP id d9443c01a7336-2f772503e2emr151596715ad.34.1798426009023;
+        Sun, 27 Dec 2026 18:46:49 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.254])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7882f4b09sm99686275ad.33.2026.12.27.18.46.49
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7882f4b09sm99686275ad.33.2026.12.27.18.46.44
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 18:46:53 -0800 (PST)
+        Sun, 27 Dec 2026 18:46:48 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: pjw@kernel.org,
 	palmer@dabbelt.com,
@@ -92,12 +91,10 @@ Cc: alex@ghiti.fr,
 	kvm@vger.kernel.org,
 	kvm-riscv@lists.infradead.org,
 	Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [PATCH 1/5] riscv: fpu: Split FP state save and restore into macros
-Date: Mon, 28 Dec 2026 10:46:29 +0800
-Message-Id: <20261228024633.96310-2-cuiyunhui@bytedance.com>
+Subject: [PATCH 0/5] riscv: fpu: Reduce FP save and restore overhead
+Date: Mon, 28 Dec 2026 10:46:28 +0800
+Message-Id: <20261228024633.96310-1-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261228024633.96310-1-cuiyunhui@bytedance.com>
-References: <20261228024633.96310-1-cuiyunhui@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,80 +106,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use assembly macros for saving and restoring FP registers and fcsr so
-callers can reuse the sequences with FS already enabled.
+Changes
+-------
 
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
----
- arch/riscv/kernel/fpu.S | 40 ++++++++++++++++++++++++++--------------
- 1 file changed, 26 insertions(+), 14 deletions(-)
+An FP task can leave its state in the registers when it switches to
+idle or another task with FS off. Reuse the state if the task returns
+to the same CPU and still owns the registers.
 
-diff --git a/arch/riscv/kernel/fpu.S b/arch/riscv/kernel/fpu.S
-index f74f6b60e347f..ae82214ac7a15 100644
---- a/arch/riscv/kernel/fpu.S
-+++ b/arch/riscv/kernel/fpu.S
-@@ -19,11 +19,7 @@
- #include <asm/csr.h>
- #include <asm/asm-offsets.h>
- 
--SYM_FUNC_START(__fstate_save)
--	li  a2,  TASK_THREAD_F0
--	add a0, a0, a2
--	li t1, SR_FS
--	csrs CSR_STATUS, t1
-+.macro fstate_save_regs
- 	frcsr t0
- 	fsd f0,  TASK_THREAD_F0_F0(a0)
- 	fsd f1,  TASK_THREAD_F1_F0(a0)
-@@ -58,16 +54,9 @@ SYM_FUNC_START(__fstate_save)
- 	fsd f30, TASK_THREAD_F30_F0(a0)
- 	fsd f31, TASK_THREAD_F31_F0(a0)
- 	sw t0, TASK_THREAD_FCSR_F0(a0)
--	csrc CSR_STATUS, t1
--	ret
--SYM_FUNC_END(__fstate_save)
-+.endm
- 
--SYM_FUNC_START(__fstate_restore)
--	li  a2,  TASK_THREAD_F0
--	add a0, a0, a2
--	li t1, SR_FS
--	lw t0, TASK_THREAD_FCSR_F0(a0)
--	csrs CSR_STATUS, t1
-+.macro fstate_restore_regs
- 	fld f0,  TASK_THREAD_F0_F0(a0)
- 	fld f1,  TASK_THREAD_F1_F0(a0)
- 	fld f2,  TASK_THREAD_F2_F0(a0)
-@@ -101,6 +90,29 @@ SYM_FUNC_START(__fstate_restore)
- 	fld f30, TASK_THREAD_F30_F0(a0)
- 	fld f31, TASK_THREAD_F31_F0(a0)
- 	fscsr t0
-+.endm
-+
-+SYM_FUNC_START(__fstate_save)
-+	li  a2,  TASK_THREAD_F0
-+	add a0, a0, a2
-+	li t1, SR_FS
-+	csrs CSR_STATUS, t1
-+	fstate_save_regs
-+	csrc CSR_STATUS, t1
-+	ret
-+SYM_FUNC_END(__fstate_save)
-+
-+SYM_FUNC_START(__fstate_restore)
-+	li  a2,  TASK_THREAD_F0
-+	add a0, a0, a2
-+	li t1, SR_FS
-+	/*
-+	 * Keep the saved fcsr load ahead of the FS write so it can issue
-+	 * without waiting for the CSR update.
-+	 */
-+	lw t0, TASK_THREAD_FCSR_F0(a0)
-+	csrs CSR_STATUS, t1
-+	fstate_restore_regs
- 	csrc CSR_STATUS, t1
- 	ret
- SYM_FUNC_END(__fstate_restore)
+Keep FS enabled across the save and restore when a context switch
+needs both, cutting FS writes from four to two. Keeping FS enabled
+from kernel_fpu_begin() to kernel_fpu_end() cuts writes from six to
+two with dirty user FP state and from four to two with clean state.
+
+Performance
+-----------
+
+For 4 KiB random direct reads (psync, depth 1), register reuse reduced
+FP restores on switches from idle to the fio worker from about 782 to
+1 per 1,000 completed reads.
+
+On an RV64 system, the five optimization patches reduced fio task
+CPU time per read by 1.21%. A futex ping-pong test where both tasks
+modify FP state before each handoff took 2.02% less time. Both metrics
+improved in all six pairs, and the percentages are paired medians.
+Elapsed time in perf bench sched pipe was essentially unchanged.
+
+Deferred restore
+----------------
+
+Deferral can skip a restore if the task switches out again before
+reaching userspace. In a separate perf bench sched pipe comparison
+(300,000 loops), deferral performed about as many restores per switch
+and cut runqueue lock hold time by about 26 ns per switch. Elapsed time
+rose by a paired median of 1.11%. The extra amoor.d and amoand.d used to
+set and clear the pending bit may account for part of the increase.
+The series therefore keeps the remaining restores in the switch path.
+
+Yunhui Cui (5):
+  riscv: fpu: Split FP state save and restore into macros
+  riscv: fpu: Avoid extra FS writes in kernel_fpu_begin/end()
+  riscv: fpu: Avoid extra FS writes in __switch_to_fpu()
+  riscv: fpu: Record and invalidate the FP register owner
+  riscv: fpu: Skip FP restore when the task still owns the registers
+
+ 9 files changed, 188 insertions(+), 22 deletions(-)
+
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
 2.39.2 (Apple Git-143)
 
