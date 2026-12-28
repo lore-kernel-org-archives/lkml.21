@@ -1,62 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439498;
-	b=e+/N9kEIaMAxQd7oYL5ox0UYQG+w1xYXZmLKkPqJcZXWhJH2WapobZm/yPdg8fexqNLr
-	 dawm+yAZ0OGCdii1UoEwBQAq+TzUPraCKppZE8Q9oZWluU/8GDL3nvuE8XX4mRKZf5ngj
-	 ECRRfHuvZOC/8uTT72bRi7FTJiJ39KRoOuDm9TxCDA8y2MIkulcTb1fexiYMWogpoeQfh
-	 5+T9JRCi+HpvNV3U3+8pdeymxrVwqC9rmGFRhwjUiHQ20sLaOddHT2kJmkisIi8OZCYy+
-	 /WWllmeuCPlITbfQsOZldfJ3mBtMAjHZhBZh1gMKwb33J+lawkND3I8Okv0Niw1nB1w==
+	t=1798439501;
+	b=Khy5CA8fWpwK8KLPP2jPP3FvRiE4VI+xNwLP2OKAr+91cHOCogl/H9dhmAv5Pd+ctfPz
+	 3GtTsEZHaDg4fOAxjelgJ224VcrvQmopN3bGUKwo1+5kOmVA517q/hU1jbVPE3lVUW2Xq
+	 jta1ogTupOJ3HPhmhMTjm6dIpvKeCSPktnF35EnQ+bYvD7jgpBXcEK6WbryBTyNtEmPfl
+	 Dl/MmGFvO61E0KAAxbVeiWb+MDGG7+l/XC6Z7fuOIYFOOYD07g+yULvAsVtLXxHhva3Qc
+	 UDE+GQk7e1sGcuMTxt2I9V2zQU/aOeouuZJ6AOwkhucY68cavprSQ+ErYfLRBxJ0OBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439498;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=bDVSZ5ih5/mKBCx+QVGuVarTzKCyWjEX2f912SsW5FY=;
-	b=xP/PT8DgGCl8WERNPuzmBYqIUoD8Yu4YKKxui9KhBB3lroCHR4DJJhMNHc7Bk4FT38a8
-	 gHBvME6j4ubWas/KMhXdjhfAErkHHvddHRRW3x6avOuxDPtZ/KRIMszC25i5cb2Y8Dtwe
-	 y/iM2GBNa3WVRV2buMDjvpfUIlrhvbG9Q6XIEQbH/7JZNo7HOrEZgm8gLxYbSDmar+6xi
-	 wy4ZagtqYSgDVw1pIqX+5sF5e9vmNcEZAZDZFToiQ1WtDwuVTGW9qUV1wc8CfnXwuGaiq
-	 LKsVODs4x1sKiX73rsYUX98POms/wH7S85Nxu+6iOp5v2uOl3m8EbvusyaADdyxElzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439501;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=MfJKq1bjBgD/WNXCn5ZlA1YNwAM5hf0Lj69Iy+XP0D4=;
+	b=dqfBlWI0RthmmialT3YrjLEi/unvVFyY9aO3qnG7CzZNWi+RsPDpe7wwVoui50KzqHFa
+	 mlY1vkndXLNimNZH1eXRp60hf4HH7uVC3uKNsWIgR3y7LIoBmN2GLJFI3t4Rryt1VFtsG
+	 IiWi0cr8LdEB48eouw+Lb0Dt//5+O++Z81aOOjHl7O0qPJKKyjU3XSEhc3cvCukFPXb1s
+	 G6dhr4+X3WeWkXr98Q/NasgtdybjNAWOCrcsBJ6gOEtkPgr4HlT6rB077eXb3Wry8BI41
+	 PQeBsHV9NaXIpUGqOlYXbYM72SVlAkBMA0wGUKBBduUo68SHcc4+lBspMg+10ncW/hQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ADP/fnOP";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lle+PxST;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E01A606A31F;
-	Mon, 28 Dec 2026 06:31:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F57E606A695;
+	Mon, 28 Dec 2026 06:31:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F57E606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADP/fnOP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1534D1F000D9;
-	Mon, 28 Dec 2026 06:31:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798439497;
-	bh=bDVSZ5ih5/mKBCx+QVGuVarTzKCyWjEX2f912SsW5FY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ADP/fnOPrnpdE/jMIi0muN1dHIkYPZ/1f4UbXSkxSI1Tlwdfqr4F+sQOrSh0B5Os3
-	 bfKAH0Qi9h4JIZalqjtqfnr7/j4n+l2ttLtEMocpRiX6gDlcMrnzoZ2R2Pt9F/mICy
-	 BmU1DD8I+MNBInknq+qCwCIdVlrUUxsCxiN5fYVLdasJo/+m1sy0dcooin59Fe4+Ij
-	 JyO88PFeWwPqe637G5lwRHSy6In4tjnKhovWOWcYhAscKSHon0Sbkz/Wf13SGI596N
-	 GdG0b4ADCJG8QeUHqyftSCQTLApmIqp9BcMZ+tA9Sbry7C2PGlkoPY67WpWfOQfbf/
-	 sQ3jEVcpsD6yg==
-Date: Mon, 28 Dec 2026 12:01:24 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Kai-Heng Feng <kaihengf@nvidia.com>
-Cc: Jonathan Corbet <corbet@lwn.net>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Marek Vasut <marek.vasut+renesas@mailbox.org>, 
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, Geert Uytterhoeven <geert+renesas@glider.be>, 
-	Magnus Damm <magnus.damm@gmail.com>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, "H. Peter Anvin" <hpa@zytor.com>, Rob Herring <robh@kernel.org>, 
-	Jon Mason <mason@myri.com>, Jesse Barnes <jbarnes@virtuousgeek.org>, 
-	Benjamin Herrenschmidt <benh@kernel.crashing.org>, linux-doc@vger.kernel.org, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, mochs@nvidia.com
-Subject: Re: [PATCH v2 1/4] PCI: Honor hardware MRRS limits during
- performance tuning
-Message-ID: <azIBG1WMZmoMe7YE@debian>
-References: <20261222081254.35582-1-kaihengf@nvidia.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lle+PxST
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Mf
+	JKq1bjBgD/WNXCn5ZlA1YNwAM5hf0Lj69Iy+XP0D4=; b=lle+PxSTzKeML7rLIn
+	myALqQRmoiYK58yM4YX62b41ZKOx74Yxv31RZu+K5JvYLS5XnqNPCNjNtXecWR9D
+	N8sO/l2EGf9pRStyz3GtJXJ9sFbcEY3AyAfnLhZKQh0Kdv37ae4z3KVnCk74+63t
+	x6KA+DOdp5vaiK7UrD072zrf8=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3X9jhATJrKcVZRg--.2115S2;
+	Mon, 28 Dec 2026 14:29:54 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	srini@kernel.org,
+	david.rhodes@cirrus.com,
+	rf@opensource.cirrus.com,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	i@seaslug.moe,
+	j@metarealtyinc.ca,
+	gregkh@linuxfoundation.org,
+	arpith99@gmail.com,
+	hverkuil+cisco@kernel.org,
+	sakari.ailus@linux.intel.com,
+	linux-arm-msm@vger.kernel.org,
+	alsa-devel@alsa-project.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 6/17] ASoC: codecs: wcd-clsh-v2: track active states as bitmask and guard v3 transitions
+Date: Mon, 28 Dec 2026 14:29:50 +0800
+Message-ID: <20261228062950.1842-1-riverzhou2000@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <03-audio-cover-20261228@163.com>
+References: <03-audio-cover-20261228@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,24 +80,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261222081254.35582-1-kaihengf@nvidia.com>
+X-CM-TRANSID:_____wD3X9jhATJrKcVZRg--.2115S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXFy8Jw45Wr17XF15Wr17Jrb_yoW5ArWDpr
+	s5Gr4Ska4UJ3s5KF13Xr18Xas0kws7Xw4UtFyY934fCa45JryFyF9xK347KFsxAry8Xrnr
+	Ka1Uur4DZa10qF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jd5rcUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wLf42syAeLs6wAA3o
 
-On Tue, Dec 22, 2026 at 04:12:51PM +0800, Kai-Heng Feng wrote:
-> With pci=pcie_bus_perf, enumeration can program an MRRS above a
-> controller limit before the enable fixup runs. A subsequent driver
-> call to pcie_set_readrq() can also undo the fixup.
-> 
-> Record the existing Keystone, AM654 PG1, R-Car Gen4 and Xeon x2
-> limits on the host bridge.
+From: Jiekai He <i@seaslug.moe>
 
-Sorry no. MRRS limit is a Root Port specific limitation, not Host Bridge. So
-recording the limitation in 'pci_host_bridge' struct is wrong. It should
-belong to 'pci_dev', since we do not have a Root Port specific structure.
+wcd_clsh_ctrl_set_state() overwrites ctrl->state with the single
+requested state on both enable and disable instead of updating it as a
+bitmask, breaking callers such as wcd9335 that query
+wcd_clsh_ctrl_get_state() with bitmask tests.
 
-- Mani
+On Class-H v3 codecs (WCD937x/WCD938x/WCD939x), unconditionally invoking
+_wcd_clsh_ctrl_set_state() on every channel also causes stereo playback
+to re-run wcd_clsh_v3_force_iq_ctl(enable=true) on the second channel
+(writing CLASSH_MODE_2=0x1C and CLASSH_MODE_3=0x02) while
+wcd_clsh_v3_buck_ctrl() skips releasing force_iq because ++buck_users is
+already 2, leaving Class-H dynamic tracking stuck in startup force_iq
+mode throughout stereo playback. Asymmetric single-channel teardown
+likewise resets shared HPH/flyback/buck mode registers to CLS_H_NORMAL
+while the remaining channel is still active.
 
+Track active endpoints in ctrl->state using bitmask set/clear. Keep
+per-call dispatch for v2 codecs (< WCD937X), where multiple lineout
+widgets share WCD_CLSH_STATE_LO, and for v3 codecs (>= WCD937X) invoke
+_wcd_clsh_ctrl_set_state() only on IDLE -> active and last active ->
+IDLE transitions.
+
+Fixes: cc2e324d39b2 ("ASoC: wcd9335: add CLASS-H Controller support")
+Fixes: 19c5d1f6a0c3 ("ASoC: codecs: wcd-clsh: add new version support")
+Signed-off-by: Jiekai He <i@seaslug.moe>
+---
+ sound/soc/codecs/wcd-clsh-v2.c | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/sound/soc/codecs/wcd-clsh-v2.c b/sound/soc/codecs/wcd-clsh-v2.c
+index 62ca22ea0..0c36f3213 100644
+--- a/sound/soc/codecs/wcd-clsh-v2.c
++++ b/sound/soc/codecs/wcd-clsh-v2.c
+@@ -847,6 +847,8 @@ int wcd_clsh_ctrl_set_state(struct wcd_clsh_ctrl *ctrl,
+ 			    enum wcd_clsh_mode mode)
+ {
+ 	struct snd_soc_component *comp = ctrl->comp;
++	int old_state = ctrl->state;
++	int new_state;
+ 
+ 	if (!wcd_clsh_is_state_valid(nstate)) {
+ 		dev_err(comp->dev, "Class-H not a valid new state:\n");
+@@ -855,14 +857,20 @@ int wcd_clsh_ctrl_set_state(struct wcd_clsh_ctrl *ctrl,
+ 
+ 	switch (clsh_event) {
+ 	case WCD_CLSH_EVENT_PRE_DAC:
+-		_wcd_clsh_ctrl_set_state(ctrl, nstate, CLSH_REQ_ENABLE, mode);
++		new_state = old_state | nstate;
++		ctrl->state = new_state;
++		if (ctrl->codec_version < WCD937X ||
++		    (old_state == WCD_CLSH_STATE_IDLE && new_state != old_state))
++			_wcd_clsh_ctrl_set_state(ctrl, nstate, CLSH_REQ_ENABLE, mode);
+ 		break;
+ 	case WCD_CLSH_EVENT_POST_PA:
+-		_wcd_clsh_ctrl_set_state(ctrl, nstate, CLSH_REQ_DISABLE, mode);
++		new_state = old_state & ~nstate;
++		ctrl->state = new_state;
++		if (ctrl->codec_version < WCD937X ||
++		    (new_state == WCD_CLSH_STATE_IDLE && new_state != old_state))
++			_wcd_clsh_ctrl_set_state(ctrl, nstate, CLSH_REQ_DISABLE, mode);
+ 		break;
+ 	}
+-
+-	ctrl->state = nstate;
+ 	ctrl->mode = mode;
+ 
+ 	return 0;
 -- 
-மணிவண்ணன் சதாசிவம்
+2.43.0
+
