@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798432732;
-	b=Qdc/KRi78si0VQMyLxaC60FVUpicGo1S3HkfmRk1FQiWQEiJYCUwU03bHYJBeIoeSJ2a
-	 ILOebH7j1NhHJVlB1o29l6WYstcanPxmJKApBlF3h3+NrveH1LR8WlqCvPPBe7+kkVpts
-	 I3ZRT28ID6hTfwnYnDJYfVdLX+WyUwev+M9sgIh7a4Z62/UzusQFtX2O33f3q91frQsZ0
-	 P0OQX20h5GXH4Ki7GAxloRO2rPwU2kvSAfY4OrX9EXoUaJiiCIjqOQ8Lv8MvWAoOXbNRe
-	 FEczIcyNw8aSAbQLDD9070g+ByDY36OoqSLTD2vDXp/tocnf6bc0sG2wPpfvVoSSKnA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798432732;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Y1IjV02gGOUvY7fcskdtWMdz5EhiUuECFJfataONq34=;
-	b=klfZy+1x4v9nL5RXg+eNF8mRQlN/YXovyZV5ki8gna56da5W8zi572awgpvFkMavT6Aw
-	 W9YOSlzVX//G5zvheAVIiGoSC0kOfVSwav1EEFT3QW69ySj++wOPxU6kugt3HEGgRSlx9
-	 NsNX4UwvfY7lkhD7QolmB3qtfOv4ND7neavSSsxPcSuFcn4WKGd27pA5ttvlNywF5kKVI
-	 RLLJJ0LdlXFh46cSdzKvPgQgMoE9ryBRlelb3MlfHZnMCTe8VcvvGpdGB6Xn3fG2LzyFD
-	 emAqgfWFVrfoolr9WLhGCrgnluJXjVvsFr0LMPN/WXHPe0YnuUN5G+pxFKWbYuk0MhQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNY91zAK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F85606A693;
-	Mon, 28 Dec 2026 04:38:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KNY91zAK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798432732;
-	b=Y4VtbWFobdVAWt1LvHaTeN91hPhPG+VCssqfo9kdO03KK9FrpWZCQsWE3Pa6AAMdCMt7
-	 /bvplBxHhKZ4LHIa2ANLD9p3TM+5EmvvNpWfXGYmClHDaqW+oR2qx8sNXE8P014xyKD5a
-	 p72gQIshSpnmQe2vBTMcCF3M1rKUBCJvodElumqrYE+j7ZmtgQfystqHkeIrR6eHqRUoX
-	 aG4D26gC9Aq2AJhLhHRDftnnVTDupFmR+Py+YM7b4yRRcaa3N46w2xspZS6+z2Ff+86n7
-	 XkaBgmTHZWelOf57jkcn48/2LDRHWOZVfp4e3yaLWFjKc1iZocRqRKHBrobc8upBu0A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798432732;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Y1IjV02gGOUvY7fcskdtWMdz5EhiUuECFJfataONq34=;
-	b=lSTDyGxaqOwuCOoSKEQVPQtsmTzrpsB54T4pZCSSHKvyPLAUMFnuWjzyrK2JOn0w1Dcm
-	 Lk29248boDpH386nP9eIPsJchqvm9WC3ZgeoxY84qYvjQ5Q3Oziq0iMoNPq1MRGlRNhJ5
-	 ue+wxDXUGxqPFr4EN2cqWV2Kc5apwqtaTiZeOwxENFVuRMpug2tBPDnwUcG4Ij8G8th1D
-	 Y+jDKx/y9huvpUThzXTqM0JEBNjenpiw6zX72/H5Nwt5XhlvIknHN+osTIXAwyDcGsBdd
-	 jgAiRISQOL8eyVfAX+dlmzUfuF21ri1sbAgFZrXuSnzwQXvUr8K4yf//7DLazJkDOVQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.222
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798433242;
+	b=eGR90pg/Q4/UYyNBjWaMNOw52+ze7GfSxWh+PFfEQAhOGQdX/UcROatAnaqilLRVRZlA
+	 xJ2Md38RRImj7Rg68rTke4iCGEaU3w+PnrQjdcx5PIePp5DCgkRGFZG1se9d5doKguDGq
+	 QlVYHkMDSU2h0ISiKUTrtgtY9oAeVoStxF5ryGRWiY5HxBql9ta507Dvy3Nbij9z/0g1y
+	 WTo5SOSGcdE7hh05SuFosOiRW2uBNtEu6zCZg08XC5G9VcjsvwCFTQXEAPQXmkevcPXlJ
+	 3reL10++EqxRT8a0uUhiHXw2kw76+Aab+zNHZGpRLh7XBSIDLWFMpsIItyW4zaQMyJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798433242;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=kQbTpgqDE0bqRJXwADJhUAABvOh5P+MVil7oC0NgEDk=;
+	b=kcyCyZvRk5Ai0QE7RHlwY9ToS6DEm1Km0A2Gx85trS7uhNfJzw1qlJW3zkx1Ll8VyBrW
+	 UDOxaGHunLkg294EJYLQ/sPryYys95/HdPvyZCc/gThv8tKcTU1eTTODgqc+NO4AykH7k
+	 H5yHF1Yim9NtFU5iq92yk2QkUWN0nRSBc+8k4q+GBVL3vGyWVrtHp/WbgYgtLrHYq7tSa
+	 HzPZ8AZcbSuUtmoCUawAbjma3kMvXLiCaH8y386pvHdUlCe4Iksbgl4dnpfQicvgMboYX
+	 RM+Ugnyt6eNKZfUgqPGREY3v9NwwVb8EP8E6bJ+YfuhH1Udp5xe1IwaZQftk7N0r1Yw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=JoID2UbC;
+	arc=none smtp.remote-ip=113.46.200.222
+Received: from canpmsgout07.his.huawei.com (canpmsgout07.his.huawei.com [113.46.200.222])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BC57C1F00ACA;
-	Mon, 28 Dec 2026 04:38:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798432732;
-	bh=Y1IjV02gGOUvY7fcskdtWMdz5EhiUuECFJfataONq34=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=KNY91zAK1ZMlon7TyUes5UyNA6E/MP3mhmrgY9w7WD4izsZDS575wATfsQXq57aYO
-	 I5anFNl504sWQF/JLp9AziEx0lbdi79YhvD5kew/z3SqOCqYkRDAtTk/y45uO9Wm03
-	 HeQsBrAzTx0ec9LrNxUSsvdWp7IpDC7STaEJ/BX5EJu0sy140xB7X7TDfSKVpVf5J9
-	 a7HyDRKhn954U9z30hrgpapCCAll9quXeg/XlyWIqMLe2nJmDDX88SirbwG2KYNtvs
-	 H+5eVt/2NnEjUXrZWVI14Fi2woBqo/Cm+m4HkRxSPUBqzgRJbnAxMHTsm7kdcmP62X
-	 6qUsmhqZbMA8Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4C7405828D;
-	Mon, 28 Dec 2026 04:38:51 +0000 (UTC)
-From: Xingjian Du via B4 Relay <devnull+xingjian.du97.gmail.com@kernel.org>
-Subject: [PATCH 0/2] regulator: isl6271a: add DT support and register fixes
-Date: Sun, 27 Dec 2026 23:38:51 -0500
-Message-Id: <20261227-b4-series-2-isl6271a-v1-0-5854436b4ab5@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0217606A31F;
+	Mon, 28 Dec 2026 04:47:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0217606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=JoID2UbC
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=kQbTpgqDE0bqRJXwADJhUAABvOh5P+MVil7oC0NgEDk=;
+	b=JoID2UbC5A6ewacXqNX5/7pt0dQc3W1lL30z1m88eGLr0GJ+VjeJA8oVQxYc0tKFMpyJxcfot
+	DoDfq4xun6DgaTcdTmtsZPCVV/cxhhRx5DCEpK3RktP0csTFE66Qvhltv+oDgDvigz9xxVYGf1z
+	hYQWMKF5b2tn0Ms2Q4ZinXM=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jyP0N6d6MzLlSW;
+	Mon, 28 Dec 2026 12:45:24 +0800 (CST)
+Received: from dggpemr200001.china.huawei.com (unknown [7.185.36.96])
+	by mail.maildlp.com (Postfix) with ESMTPS id 1D86240586;
+	Mon, 28 Dec 2026 12:47:11 +0800 (CST)
+Received: from whupemq100015.china.huawei.com (7.152.185.230) by
+ dggpemr200001.china.huawei.com (7.185.36.96) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 28 Dec 2026 12:47:10 +0800
+Received: from [10.174.177.171] (10.174.177.171) by
+ whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 28 Dec 2026 12:47:09 +0800
+Message-ID: <6b8ec718-3e69-4e26-9188-7d3ee7fdc5cd@huawei.com>
+Date: Mon, 28 Dec 2026 12:47:08 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,71 +66,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIANvnMWsC/yXMQQ5EQBBA0atIrVWii3SLq4gFrVAiSBeTScTd9
- YzlW/x/gXIQVqiSCwJ/RGVbI0yagJ/adWSUPhooI2uIHHYFvgkSii6WnGnR2TLLPQ9EXEJM98C
- DfP/bunmtZzezP34vuO8HU+y4O3gAAAA=
-X-Change-ID: 20261227-b4-series-2-isl6271a-76803cef22e8
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Xingjian Du <xingjian.du97@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798432731; l=2058;
- i=xingjian.du97@gmail.com; s=20261228; h=from:subject:message-id;
- bh=fewqlfX+wPm96yU32YMwsb2FJmXnITi0emhu7DiCfEc=;
- b=XDelfbavxWop3GSRs3SyoXoeBpFXa5SM6TcviXnYOwuTZXRYJrTgh7aFZqu1ORbOIeGAQyYnh
- RjFuUpvcqrtAJEbs4Rl+UcbS85I1hNvKcW1TDNqq5LLk01D+aixD+eh
-X-Developer-Key: i=xingjian.du97@gmail.com; a=ed25519;
- pk=GpFy4vAWEcPF9KpjB4bG0NmCI97UaWCgbQow8i5E0gc=
-X-Endpoint-Received: by B4 Relay for xingjian.du97@gmail.com/20261228 with
- auth_id=2024
-X-Original-From: Xingjian Du <xingjian.du97@gmail.com>
-Reply-To: xingjian.du97@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] ubi: fix out-of-range pread()/pwrite() in volume cdev
+To: Ziheng Wei <zihengw03@163.com>, Richard Weinberger <richard@nod.at>,
+	Miquel Raynal <miquel.raynal@bootlin.com>, Vignesh Raghavendra
+	<vigneshr@ti.com>
+CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261227144504.2042860-1-zihengw03@163.com>
+From: Zhihao Cheng <chengzhihao1@huawei.com>
+In-Reply-To: <20261227144504.2042860-1-zihengw03@163.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
+ whupemq100015.china.huawei.com (7.152.185.230)
 
-This two-patch series enables Device Tree support for the Intersil
-ISL6271A I2C voltage regulator and fixes its register read/write
-handling so it can safely drive CPU core voltage scaling (DVFS) on
-PXA27x devices such as the Sharp Zaurus SL-C3200.
 
-- Patch 1 adds the YAML Device Tree binding schema (isil,isl6271a.yaml)
-  describing the I2C PMIC node and its three outputs (core-buck, ldo1,
-  and ldo2), along with a MAINTAINERS entry.
-- Patch 2 adds OF matching to isl6271a-regulator.c and fixes three
-  issues encountered when pairing it with cpufreq-dt on Zaurus hardware:
-  1. Masking out the slew-rate bits (D5:D4) when reading back the
-     voltage code (the chip returns the full command byte such as 0x1a,
-     which previously exceeded n_voltages = 16 and failed).
-  2. Preserving the default 1 mV/us slew rate (D5:D4 = 01) on writes
-     and declaring a conservative 500 uV/us ramp_delay so voltage
-     transitions finish settling before the CPU clock speeds up.
-  3. Verifying that the chip responds over I2C during probe and avoiding
-     a NULL i2c_device_id dereference on Device Tree probes.
 
-Testing:
-Both patches pass make ARCH=arm dt_binding_check,
-scripts/checkpatch.pl --strict, and ARMv5 W=1 compilation with zero
-warnings. Runtime probing and cpufreq-dt voltage scaling were verified
-in QEMU's terrier machine (with an emulated ISL6271A returning 0x1a at
-reset); physical SL-C3200 hardware testing is pending.
+在 2026/12/27 22:45, Ziheng Wei 写道:
+> vol_cdev_read() treats only *offp == vol->used_bytes as EOF, and
+> vol_cdev_direct_write() does not check *offp >= vol->used_bytes at all.
+> vol_cdev_llseek() uses fixed_size_llseek(), but pread64()/pwrite64()
+> can pass *offp > vol->used_bytes. The following clamp then underflows
+> count because count is size_t:
+> 
+> 	if (*offp + count > vol->used_bytes)
+> 		count = vol->used_bytes - *offp;
+Hi Ziheng,
+How does the underflow happen if '*offp >= vol->used_bytes' has been 
+checked pass?
 
----
-Xingjian Du (2):
-      dt-bindings: regulator: add Intersil ISL6271A
-      regulator: isl6271a: add DT support, mask readback, keep slew rate
-
- .../bindings/regulator/isil,isl6271a.yaml          | 74 ++++++++++++++++++++++
- MAINTAINERS                                        |  7 ++
- drivers/regulator/isl6271a-regulator.c             | 44 ++++++++++---
- 3 files changed, 117 insertions(+), 8 deletions(-)
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261227-b4-series-2-isl6271a-76803cef22e8
-
-Best regards,
---  
-Xingjian Du <xingjian.du97@gmail.com>
-
+> 
+> The oversized read or write walks past the volume, and
+> ubi_eba_read_leb()/ubi_eba_write_leb() index
+> vol->eba_tbl->entries[lnum] with an out-of-range lnum.
+> 
+> Treat *offp >= vol->used_bytes as EOF (returning 0) in vol_cdev_read().
+> In vol_cdev_direct_write(), return 0 for count == 0 and -ENOSPC for
+> non-zero writes when *offp >= vol->used_bytes, matching mtdchar_write()
+> and blkdev_write_iter(). Clamp with count > vol->used_bytes - *offp so
+> the subtraction cannot underflow.
+> 
+> Found by LLM-assisted static analysis.
+> Compile-tested with W=1 on x86_64 and tested in QEMU with KASAN and
+> lockdep using nandsim and UBI_VOL_PROP_DIRECT_WRITE; not tested on real
+> hardware.
+> 
+> Fixes: 801c135ce73d ("UBI: Unsorted Block Images")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+> ---
+> v1 -> v2:
+> - In vol_cdev_direct_write(), return -ENOSPC (instead of 0) for
+>    non-zero writes at or past vol->used_bytes, while keeping return 0
+>    for count == 0 (reported by Sashiko AI review).
+> - v1: https://lore.kernel.org/r/20261227095120.1925434-1-zihengw03@163.com
+> 
+>   drivers/mtd/ubi/cdev.c | 9 +++++++--
+>   1 file changed, 7 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/mtd/ubi/cdev.c b/drivers/mtd/ubi/cdev.c
+> index 8dd005ef376b..0be308e6d8df 100644
+> --- a/drivers/mtd/ubi/cdev.c
+> +++ b/drivers/mtd/ubi/cdev.c
+> @@ -189,13 +189,13 @@ static ssize_t vol_cdev_read(struct file *file, __user char *buf, size_t count,
+>   		ubi_err(vol->ubi, "damaged volume, update marker is set");
+>   		return -EBADF;
+>   	}
+> -	if (*offp == vol->used_bytes || count == 0)
+> +	if (*offp >= vol->used_bytes || count == 0)
+>   		return 0;
+>   
+>   	if (vol->corrupted)
+>   		dbg_gen("read from corrupted volume %d", vol->vol_id);
+>   
+> -	if (*offp + count > vol->used_bytes)
+> +	if (count > vol->used_bytes - *offp)
+>   		count_save = count = vol->used_bytes - *offp;
+>   
+>   	tbuf_size = vol->usable_leb_size;
+> @@ -264,13 +264,18 @@ static ssize_t vol_cdev_direct_write(struct file *file, const char __user *buf,
+>   	if (vol->vol_type == UBI_STATIC_VOLUME)
+>   		return -EROFS;
+>   
+> +	if (count == 0)
+> +		return 0;
+> +	if (*offp >= vol->used_bytes)
+> +		return -ENOSPC;
+> +
+>   	lnum = div_u64_rem(*offp, vol->usable_leb_size, &off);
+>   	if (off & (ubi->min_io_size - 1)) {
+>   		ubi_err(ubi, "unaligned position");
+>   		return -EINVAL;
+>   	}
+>   
+> -	if (*offp + count > vol->used_bytes)
+> +	if (count > vol->used_bytes - *offp)
+>   		count_save = count = vol->used_bytes - *offp;
+>   
+>   	/* We can write only in fractions of the minimum I/O unit */
+> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 
