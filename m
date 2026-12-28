@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474621;
-	b=vjq4LJw8TnOm8TWfCxkVNfMMFY1sR82GuF9RrMH6Ca4RIZuB67nhQSBEIr1HspFJYQRD
-	 zauy146xRmUwF8wcAw6iQ0Ht6XZ0RQquj+ijzPfzkTBOUfxKsdiM8z76S0lrWYCtBTEG3
-	 p0MhykWKdIbFGsjslphfhTvCbu9mMz8QJIgVQaf/tLh3jnkr7OQeFj119vrvZ9rIzYZX6
-	 RSjP+GpEYL2EX2bt+4ds1sLZYuyd4eiOjKAPHw4BiAdnzX9zljAVRpbY9CbI9XuXTlbOG
-	 26AQMCywPh+Cw9w723Xp8o/4RLGiH+uveZriMp76bpdQG1zmcvc8su7H4aWXcG8bw/A==
+	t=1798474636;
+	b=Cm0Pm6IsgRimMkFUtV/EQCRmPsMzcRbVof64gwv8IcjzDS1eO862NuUO+DjVvOCek+UL
+	 WK65DI1Gss71Q4IkR+P0OxoZdfrMCabte/0GC63pnrf+gsP3kHU/mzrmE6lbkFb0XM2sh
+	 g6Tg+6hDHiEvAV6zTIuurwIyOUofqYAnJ2SEQwJpw+7mC29pI1NO0UCX5Q/DxEaCWYFcc
+	 9uC3jdxF1ra8X4xG9O0q9Ed6YFlUzbmfKXrcTTHzsoriHYWgC9tHHQJLkfX/yNT+FtVij
+	 FkdPu/YIMUTpdEOreA0LcR5SbrJZE4sO2rjC7yNXNxw+GR6HfB3QqQmMEhyb7jlmuYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474636;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=/B/UEMNX90iqebqjDKk6fC9omFPMqic5BIr9hIjFGmw=;
-	b=T12HoD3otGVI9DEHTo0zeBAioEu4r8W/m9xV4dl1PC8DhUC/M9XqzV6kk1PaH/Hhghsx
-	 kVPtcuBJCYGKbvDCnW5Ny+RT2a7exeOk0lSPUtbI9E4hWW/oJd/yj8drd643daDSatTGF
-	 g53PqyEx3yG3mKbtnolRKF03qHaFtna+qovkFwsTH0WrFo0dmP7sFCQ1KWEgCzPzLuk3V
-	 0spmcgBfcUW5kbksipmPdzsE0C+V7NImWqq8xOKv0MRxjOVJwyBluz4JPmFB6BKw17zVc
-	 0sVGbU9R6iN6O3VUFwICx2sH7OTabR+gzbv21Jbmw14njPqUzyxV22wluRp/R10e6dQ==
+	bh=XBvHyd6AWjDAZvD7OGWCHOJZuXqHY+7crMHYNiRxntw=;
+	b=4oczm+6okMHLrwqRWnlv9GA9hdD2SQRv6JyjQ/9MJl+2FwNnMNyEz3U1QWLwLAgLudNa
+	 sTofDSAQDFLMw+m+cGVBNRNoeeBh4mBILFanNjgwr2jpx38A+A9goAMwrZaSSEDb80s1T
+	 KhnbcJw/gfR2WdVGfijONtJ3QD8KJG6WtkvguEuZNg9pesPfonn1OrFdmFGZOFqziJpUs
+	 y3/gtxHa0yrXz9fm0A8kcITUImkZPQnTNEOqhixkjM4DoxEhW7XhH7vjcJgpyv8FQUWuA
+	 5OXk0GyJXFWV0STxSExWemrFr0lDiGOybh6c6OXpgsXZW7MvCag+vUtnkgUSR/6VGwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ezbYVZ0K;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EfULHykO;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234F8606A31F;
-	Mon, 28 Dec 2026 16:16:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 234F8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA127606A31F;
+	Mon, 28 Dec 2026 16:17:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA127606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ezbYVZ0K
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EfULHykO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/B
-	/UEMNX90iqebqjDKk6fC9omFPMqic5BIr9hIjFGmw=; b=ezbYVZ0KHVJyBorWVm
-	vXBNQWWRE9C6T42ykuwEJuLCS7bO5botmpAhvBfGUidEYQst8fNmjZkGhXPXNi5K
-	gE0MIxoobJlIuNmyLz7DlUG2yheWA3xHNyJ5EKVmCyO5eBjZTmnSB5TBnBmkqo+X
-	tWugomLg3TG+SjPJL+iOmkF9Q=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XB
+	vHyd6AWjDAZvD7OGWCHOJZuXqHY+7crMHYNiRxntw=; b=EfULHykOaAnMP2Vt3X
+	PsSKo7ojGWUvS6DR8wre/9eZSH2vMS3ZErBRE1yUFJEysDgMgZRrO/1v1KPZxknl
+	AaGr4jBuz4TMESM88vsRP3Gg2OFvDtuDjP0C0Zna5iTNfq/9P7grTDBCbq3THn9M
+	SnJxh57CF4SopC+BehkmPVpn0=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD332v6ijJrb5dZSQ--.13474S2;
-	Tue, 29 Dec 2026 00:14:51 +0800 (CST)
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wAnFzl9izJrM1fkSA--.62124S2;
+	Tue, 29 Dec 2026 00:17:01 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com,
-	pierre-louis.bossart@linux.dev,
-	srini@kernel.org,
-	david.rhodes@cirrus.com,
-	rf@opensource.cirrus.com,
+To: sre@kernel.org
+Cc: pali@kernel.org,
+	casey.connolly@linaro.org,
 	linux-arm-msm@vger.kernel.org,
-	alsa-devel@alsa-project.org,
-	linux-sound@vger.kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/4] ASoC: qcom: q6asm: expose MSB-aligned 24-bit capture as S32_LE
-Date: Tue, 29 Dec 2026 00:14:49 +0800
-Message-ID: <20261228161449.5038-1-riverzhou2000@163.com>
+Subject: [PATCH v2 1/2] power: supply: bq27xxx: expose the gauge charge voltage
+Date: Tue, 29 Dec 2026 00:17:00 +0800
+Message-ID: <20261228161700.6363-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <river-v2-03-audio-cover-20261228@163.com>
-References: <river-v2-03-audio-cover-20261228@163.com>
+In-Reply-To: <river-v2-05-power-cover-20261228@163.com>
+References: <river-v2-05-power-cover-20261228@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,82 +67,98 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD332v6ijJrb5dZSQ--.13474S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWr47Cr4fCFWDAF1xCr47XFb_yoW5CrWDpa
-	97WwsrKryrAFyfAF1UGr48WF1fA3y8AF9xKr1DZ340yw1YkF95XF12kr1qgr45K3y5GrWx
-	XrsFq3yrurs3G37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U_3kZUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BtITGsyivtW4wAA3u
+X-CM-TRANSID:_____wAnFzl9izJrM1fkSA--.62124S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJFy5Ar1xXFykur1rtr1UWrg_yoW5ur4rpF
+	Z8CrnrCw40vFyUAFyDKF4293y2g3yqgrW0k34xG342y3W7Jryvgas0qrykKry8Jr4ruF4I
+	ga43t39rCF17Gr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jIQ6LUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6x1pbWsyi3009wAA3e
 
-The ADSP linear-PCM capture with bits_per_sample=24 writes each 24-bit
-sample MSB-aligned in a 32-bit word (low 8 bits zero).  ALSA S24_LE
-expects the valid bits in the low 24 bits, so requesting S24_LE produces
-8-bit-shifted samples - the q6asm capture S24_LE misalignment that forced
-WirePlumber to pin the microphone at S16LE.
+bq27z561 reports its charge voltage in register 0x30.  Add
+BQ27XXX_REG_CHGVOLT to the bq27z561 register map, cache the value and
+expose it as POWER_SUPPLY_PROP_GAUGE_VOLTAGE.
 
-Offer S32_LE instead of S24_LE for capture.  q6asm_dai_hw_params() already
-maps S32_LE to bits_per_sample=24, and q6afe TX CODEC DMA port only
-accepts 16/24-bit widths (bit_width=32 is rejected by the AFE with
--EINVAL), so pass 24 valid bits in q6dma_hw_params() for S32_LE capture.
-The ALSA buffer is then a normal signed 32-bit word carrying 24 valid
-bits: 24-bit ADC resolution in a 32-bit container.
-
-Verified on Lenovo Legion Y700 (TB-9707F, SM8250), kernel build #62:
-PipeWire with audio.format=S32LE on the microphone shows S32_LE in
-hw_params and captures 24-bit data.
+The Y700 charger policy uses it to select the Lenovo EXFG
+battery-maintenance FV/recharge step.
 Signed-off-by: River Zhou <riverzhou2000@163.com>
 
 ---
- sound/soc/qcom/qdsp6/q6afe-dai.c | 13 ++++++++++++-
- sound/soc/qcom/qdsp6/q6asm-dai.c |  4 ++--
- 2 files changed, 14 insertions(+), 3 deletions(-)
+ drivers/power/supply/bq27xxx_battery.c | 8 ++++++++
+ include/linux/power/bq27xxx_battery.h  | 1 +
+ include/linux/power_supply.h           | 1 +
+ 3 files changed, 10 insertions(+)
 
-diff --git a/sound/soc/qcom/qdsp6/q6afe-dai.c b/sound/soc/qcom/qdsp6/q6afe-dai.c
-index ce7e9ebcd..c6348ac5a 100644
---- a/sound/soc/qcom/qdsp6/q6afe-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6afe-dai.c
-@@ -484,7 +484,18 @@ static int q6dma_hw_params(struct snd_pcm_substream *substream,
- 	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
- 	struct q6afe_cdc_dma_cfg *cfg = &dai_data->port_config[dai->id].dma_cfg;
+diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
+index 3f5e21246..0e9ee328b 100644
+--- a/drivers/power/supply/bq27xxx_battery.c
++++ b/drivers/power/supply/bq27xxx_battery.c
+@@ -126,6 +126,7 @@ enum bq27xxx_reg_index {
+ 	BQ27XXX_DM_CKSUM,	/* Block Data Checksum */
+ 	BQ27XXX_REG_SEDVF,	/* End-of-discharge Voltage */
+ 	BQ27XXX_REG_PKCFG,	/* Pack Configuration */
++	BQ27XXX_REG_CHGVOLT,	/* Charge Voltage */
+ 	BQ27XXX_REG_MAX,	/* sentinel */
+ };
  
--	cfg->bit_width = params_width(params);
-+	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE &&
-+	    params_width(params) == 32) {
-+		/*
-+		 * S32_LE capture means 24 valid bits in a 32-bit container:
-+		 * q6asm-dai configures ASM with bits_per_sample=24. The TX
-+		 * CODEC DMA port rejects bit_width 32 (AFE returns EINVAL),
-+		 * so tell AFE the same 24 valid bits it gets for S24_LE.
-+		 */
-+		cfg->bit_width = 24;
-+	} else {
-+		cfg->bit_width = params_width(params);
-+	}
- 	cfg->sample_rate = params_rate(params);
- 	cfg->num_channels = params_channels(params);
+@@ -500,6 +501,7 @@ static u8
+ 		[BQ27XXX_REG_SOC] = 0x2c,
+ 		[BQ27XXX_REG_DCAP] = 0x3c,
+ 		[BQ27XXX_REG_AP] = 0x22,
++		[BQ27XXX_REG_CHGVOLT] = 0x30,
+ 		BQ27XXX_DM_REG_ROWS,
+ 	},
+ 	bq28z610_regs[BQ27XXX_REG_MAX] = {
+@@ -835,6 +837,7 @@ static enum power_supply_property bq27z561_props[] = {
+ 	POWER_SUPPLY_PROP_POWER_AVG,
+ 	POWER_SUPPLY_PROP_HEALTH,
+ 	POWER_SUPPLY_PROP_MANUFACTURER,
++	POWER_SUPPLY_PROP_GAUGE_VOLTAGE,
+ };
  
-diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-dai.c
-index 2055a7b36..44a047f82 100644
---- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-@@ -97,7 +97,7 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_capture = {
- 				SNDRV_PCM_INFO_INTERLEAVED |
- 				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
- 	.formats =              (SNDRV_PCM_FMTBIT_S16_LE |
--				SNDRV_PCM_FMTBIT_S24_LE),
-+				SNDRV_PCM_FMTBIT_S32_LE),
- 	.rates =                SNDRV_PCM_RATE_8000_48000,
- 	.rate_min =             8000,
- 	.rate_max =             48000,
-@@ -166,7 +166,7 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_playback = {
- 				  SNDRV_PCM_RATE_176400 |		\
- 				  SNDRV_PCM_RATE_192000),		\
- 			.formats = (SNDRV_PCM_FMTBIT_S16_LE |		\
--				    SNDRV_PCM_FMTBIT_S24_LE),		\
-+				    SNDRV_PCM_FMTBIT_S32_LE),		\
- 			.channels_min = 1,				\
- 			.channels_max = 4,				\
- 			.rate_min =     8000,				\
+ static enum power_supply_property bq28z610_props[] = {
+@@ -1925,6 +1928,8 @@ static void bq27xxx_battery_update_unlocked(struct bq27xxx_device_info *di)
+ 		cache.flags = -ENODEV; /* bq27000 hdq read error */
+ 	if (cache.flags >= 0) {
+ 		cache.capacity = bq27xxx_battery_read_soc(di);
++		if (di->regs[BQ27XXX_REG_CHGVOLT] != INVALID_REG_ADDR)
++			cache.charge_voltage = bq27xxx_read(di, BQ27XXX_REG_CHGVOLT, false);
+ 
+ 		/*
+ 		 * On gauges with signed current reporting the current must be
+@@ -2211,6 +2216,9 @@ static int bq27xxx_battery_get_property(struct power_supply *psy,
+ 	case POWER_SUPPLY_PROP_MANUFACTURER:
+ 		val->strval = BQ27XXX_MANUFACTURER;
+ 		break;
++	case POWER_SUPPLY_PROP_GAUGE_VOLTAGE:
++		val->intval = di->cache.charge_voltage;
++		break;
+ 	default:
+ 		return -EINVAL;
+ 	}
+diff --git a/include/linux/power/bq27xxx_battery.h b/include/linux/power/bq27xxx_battery.h
+index d56e1276a..235e762ad 100644
+--- a/include/linux/power/bq27xxx_battery.h
++++ b/include/linux/power/bq27xxx_battery.h
+@@ -49,6 +49,7 @@ struct bq27xxx_access_methods {
+ struct bq27xxx_reg_cache {
+ 	int capacity;
+ 	int flags;
++	int charge_voltage;
+ };
+ 
+ struct bq27xxx_device_info {
+diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
+index 623360c1b..0da5946f6 100644
+--- a/include/linux/power_supply.h
++++ b/include/linux/power_supply.h
+@@ -182,6 +182,7 @@ enum power_supply_property {
+ 	POWER_SUPPLY_PROP_MANUFACTURE_DAY,
+ 	POWER_SUPPLY_PROP_INTERNAL_RESISTANCE,
+ 	POWER_SUPPLY_PROP_STATE_OF_HEALTH,
++	POWER_SUPPLY_PROP_GAUGE_VOLTAGE, /* bq27xxx: gauge Charge Voltage (mV) */
+ 	/* Properties of type `const char *' */
+ 	POWER_SUPPLY_PROP_MODEL_NAME,
+ 	POWER_SUPPLY_PROP_MANUFACTURER,
 -- 
 2.43.0
 
