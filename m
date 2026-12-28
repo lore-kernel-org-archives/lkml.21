@@ -1,73 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470103;
-	b=IBUGsVrhHX1JLIvhXYd9NvGJT4EIQpz0KDjLJqtVZE+b7QbGrGtvHXLppvZQm3gfT+YN
-	 WKSJ49Y/JfS4XvlE4+6VbqERVLkEOW42Rjd9iOrJFi9r/3kXgONHqjJN966aCpxmkSEMA
-	 Rx5uft20Hv8zmntkMyfxeGjAXe2MxQVBEoCVMV7iV5vlqfK/wiNdOIzFPLQR3DARaRo8R
-	 fLObA2BwM7WxF2UjFBm290A1M2Cz+lNalUcKB6XAlyCM1oRgZJHYtBZe44ODj9ae1L2Uv
-	 pJC6XbfuBDjzoI91//iX9mBHEnMRtJOyws9KMwxnoV4YfCpcXSPadkxrw4ZVR2zBcvQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470103;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=NJeqToMmw9q8q4Jrhy1jlajN1j9lcoDc3r/OM+F6L6M=;
-	b=W8gONIC4ZklEzfmePQ9HqbM8LRCcSz2K9eBmUfq/6JrzLGTUvtQrRsBuxOdl/JVvl2XL
-	 F+lej42Agcz2ghzDPNSCtNwUzk1jH/ORleEP2IGNHSpLmpjJeGa91/IBSF5E66H7GLfrI
-	 zDs1gzjcMHo3pBgXKtOdJHJkPTSlsMwKCVFUcRJN6yU1oUOWzSLJ6oHaD/FMQ8Pa6zKv4
-	 ZWvL/2q8HTxRi5HnVb69TRy4xHz/jwrRagpDe2xTdB166CVKL3nuwiTi05Leg0W94huYp
-	 6yUQBKe+BmZ0iZe1BTOrRs/Ei0PswYhSSkCJUb1b3W9c51XaARZPu7Os6lPUYo6mV2g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=f8rxY9Xs;
-	arc=none smtp.remote-ip=162.62.57.210
-Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798470206;
+	b=p6mrTJoEfTi4Dcc4DjpJ1Rs7Hi2igGo066dNu2SQF5NobSTj4gGjrzoZl9+6+KPosGpn
+	 NTdimeRezLxXMNE5yrlw7apfOO5vUG0Kx81Xlf9ahtMXYJHP2/lfhitUntx7wB7Ot15mA
+	 RlJtKV9rt4FQMda3ZFeliYIdEWpWwBVfy+pcJs9acEltQkLTBxK0Ab4Lt3G/Ksqt8iMpE
+	 Y1oxbewJ4O5D0+Ua3z+cc4UFtNL+HIfvkgQQajDipS4xOW7OS6uYIdZL7w0OEDjPDHDwQ
+	 suGPLRHQB1FTF4PMQrLJb/zSTL++YnARN1vDPBEcQh6pBqei6nHXyYRO/K4OMoutVUg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470206;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=762ARrv0m5mahiLy1U+SPeT3vIoQUGiFUDte40I923s=;
+	b=Z2Z8icW0Mbkn/FrAbwptdGLwUk76cS1ivMebuIJjpmydOBzLuR+qGuqp+vDCdqjcghra
+	 evgPLj+Ufz0UZAsK8GgcvxcSWvk+x9zrwAK0DpivR5/DMQzBWNK0K02vlv8MFXCfHo26E
+	 cKB+S5845Z0JGyMlMTGj4G0ECuWzsKCMoBsj8PDsXhP5E+sjtYDJ4Ppbz5pE4IwIOIGpz
+	 i+wkSSwLJPD20fJdHOo9lh4jC8PN0vKrHnxwKebDhBx+8UnJwqP7IwQnCfzIvLzioqQFg
+	 nPR3yDJcDmE9bwFYIlGXDv5ycOoErypnnwIDl4PnUbUyKBTXfxvknphq44RsI9dYDMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UW5w837D;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47117606A31F;
-	Mon, 28 Dec 2026 15:01:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47117606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DD4606A31F;
+	Mon, 28 Dec 2026 15:03:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=f8rxY9Xs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798470091; bh=NJeqToMmw9q8q4Jrhy1jlajN1j9lcoDc3r/OM+F6L6M=;
-	h=From:To:Cc:Subject:Date;
-	b=f8rxY9XsWoxhatcOsdI2epNoWdmdx6mLhn488Od9mnmpVKmM6arTmsjj/CGhPQkoQ
-	 WZ62SucTSHmSlHlHl3BO8Ei1SnbMjnl8ddwq6993Sx9h+2vvPSQqvcNG68HMr0+eFl
-	 whBtKzNYNOgtJ45qg8gEIQS0Dro3PDaPhKS6Cvbc=
-Received: from ubuntu-embedded ([223.160.129.165])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 488E095; Mon, 28 Dec 2026 23:01:08 +0800
-X-QQ-mid: xmsmtpt1798470068tl08zdrvq
-Message-ID: <tencent_AF3837DA06F677BD13437A5DAA55792C1A05@qq.com>
-X-QQ-XMAILINFO: MqswyhUqVe0CR73dzLsDtBXDr1AmwZMvPFqPyrewDzWdC7tHa17NvwSOf6YM2w
-	 LcFdbwsF6+B0iWDhwzARYUZ3KPDpOX+vwZf0908S5FUvqk035zxI5OlBriUZQ/xf9Nn0FfIGXhNY
-	 IUg5pbBJs0QAp+zMynJPbElygu47mXTlB826HuTqLj/H3y/S6fD2D4lA3Cb0dERQd1SRvZubnGgi
-	 UqxrtE4UXXPGUojYqX50s32ZxQhcU5YQmktkTVgmItDDhpwLlTej1FMFsmNTH8j/vrW2yjErlWoO
-	 0f/5xuh/ym6094Su6YTNSbK4PbiUNsuKI5f2wi60YvIsLsEVaNrYM+r+M169sJBEGEk/YCNZhvYf
-	 6Biu7ECoMrl8mMAJkidB13vef+/FA9qdXUFAKMSxcJeOPhUBsTKx4H3XGwoKIG2dBXUwegka2SD9
-	 l3v+dcwIixStj9MQQsLzBbuWV0Cw+l2qdCm6GFN1iYiecZFdzR/U6DCUkpwzwG2UDgWiwqWrFQZB
-	 Z80xGa+Wi4hYx168txrgD+Afz8GpKk2I1zgaHRT59PtSnHZnlTUgQ6f4c9Hq2XR1rWepp+HtNYge
-	 BvxMwZKHIUckNCy6CwundlUuptyLmcclwNqBkSZ2D4rPYqWsfIs6hLvZ4py/cQfSUxS0pcM8HbED
-	 jGWAfIDaRTzMa5St6mFrwVaZxCxXN8nmTTyy7e4ugYhGmEN5H+CN+h0vRg9zzjPVYbwv9SrJMq0N
-	 YXIDo86J93aXRiPCHESz76L0JyA/oB5ELi7ZMNMkUXvncmJqqhi5SMqjwl+K1WOKhz+aLRMPmXhN
-	 E3Oa+YWMGM5Hn+4Kb6+sHMn8N6q6kFc7SydpBPwCJXAXCJM/Q9I4c4IjaVpVIkcm/KTM6Q8Qijpb
-	 zgNsWcRUq/Mboli/xvrSZl9WsQyWI32Z31cdSbWUDAmIVdDeCa71tC6GAxpd5kFw5ny4T/TmqNYH
-	 tNwFIaSn/sNBVHl7dh0MX2SPnue7TwKAez1VelGP2xLXftMQzNArNQ4ZSZHAfdfQv6Kf2Y1U9KBk
-	 6cGM7LeAU3lCa9MvrAr9fnPQvQGf0zKcKrYY1BWw==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: huangnv <2453323231@qq.com>
-To: linux-media@vger.kernel.org
-Cc: hverkuil@kernel.org,
-	mchehab@kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: Documentation: vivid.rst: Correct metadata output requirements
-Date: Mon, 28 Dec 2026 23:00:59 +0800
-X-OQ-MSGID: <20261228150059.20463-1-2453323231@qq.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UW5w837D
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798470206;
+	b=sP6B6n5Jo5+A1APG/CSwM5Ct4J6Wk8igpSeAc2in1OoZuLej5hUcNvH6Mo6uFuAdlokn
+	 m58wiuboniJ/PhUuLxrMRoehUwTdV+hwdOA02CgOBq2XXeUpyAe8dgRMLVga3wNvlT2Hm
+	 EmwJjGNwYFkWNOdwbXO1ab6QhwIHCnuWCo6vK3F340Qqql3Dd7zuKus5sZmiyS37d7QGw
+	 GBW1opFWKq0DBo2CzLD9XFHKIfT8H8U69LSkC02yRW0PM534/t+WCBXon2nG6mbv5ADup
+	 zBxdcmIJC0Ch92k8NbQuOKrvx2+6vbTSh85Pt2G6khK6bdUoCBZmfXl6CPlaJPKrNfg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798470206;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=762ARrv0m5mahiLy1U+SPeT3vIoQUGiFUDte40I923s=;
+	b=qCaYCSAok5gugs+NVd2LJvpertGHXnwp/qqbHttrBBZHRoQHm7X5ghcvHrYbAUfHqZ7Z
+	 JaVDsjMs4jJUW9USCkSX3aXJXb7AI0sS5hXSvpTAKQpukdsf4NmJvOjkTqpLAf2qnsTLN
+	 Re6Dhn+VYPHDGM0fQL0LiGdPqHNmWiye6+y8ZKKyF8xXViK3La0AgXF0ydgMIOjxxvDHj
+	 uw/K9i1fCmXvxBwtk33xU1x7oajW6jtm4QOvUWZwBG5mWQCNmI1wfz7dX1nvRxmU5baYv
+	 L5GsqFUkI++1pHBdutDW74N8YM8O4UQifHnBq6Oo+wwGwyOROKpSCkWj0plTnrkwgvA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E18181F000DA;
+	Mon, 28 Dec 2026 15:03:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798470206;
+	bh=762ARrv0m5mahiLy1U+SPeT3vIoQUGiFUDte40I923s=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=UW5w837DhQ5hJzQ6SRdTuF6fics5IYxPw1JAkr8BIqT1XGzVoWhtRSPyhR08KVWMx
+	 6qjJ7WHTSENsXKItMQI9BlXHwVIkiASTSVVOpGxC/BnXsPebAI8dbWjYXocd6TuleU
+	 bGJNsM8HfwrbGnolGZJ11diiXGzhxWAksXDISJvfqZmVK7Wiq/Qrc9E5peEYJF4Plb
+	 d7hv9otoUavtsgPnhjizFTAMY1YLqDI+5GnQqzQdvpblojDk4VMl+MO1+U7wPW7VpW
+	 1BL4lifzMUYiI0lEy0Aim2ZScW+2auNcjH/EY5a85LgVCnDtuOALI2mnx2MFtl6+cR
+	 tumrrGKDYZmjg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3F27D58396;
+	Mon, 28 Dec 2026 15:03:25 +0000 (UTC)
+From: Tom Fitzhenry via B4 Relay <devnull+tom.tom-fitzhenry.me.uk@kernel.org>
+Date: Tue, 29 Dec 2026 01:58:36 +1100
+Subject: [PATCH] Input: adc-joystick - invert using axis code, not channel
+ index
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,49 +83,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-adc-joystick-invert-v1-1-4c5d87556c34@tom-fitzhenry.me.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDuQBBT1KtKFTsZ2FGLJRGkR7
+ 26sy7f4fwflKKzQFjtE3kRlCRn2UQC9+/BiFJ8NzrjKOldj7wmn5adJaEYJG8eE1jOZemjKpjK
+ Qy0/kUb7/a/e8reswMaVrBcdxAslEwTR3AAAA
+X-Change-ID: 20261228-adc-joystick-invert-1dec08b95960
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Artur Rojek <contact@artur-rojek.eu>, 
+ Chris Morgan <macromorgan@hotmail.com>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798470190; l=1757;
+ i=tom@tom-fitzhenry.me.uk; h=from:subject:message-id;
+ bh=YLn+gUED5rToNKEogJ9Nb9a6fzG1RKjVkeWek7tp2sQ=;
+ b=U1NIU0lHAAAAAQAAAEoAAAAac2stc3NoLWVkMjU1MTlAb3BlbnNzaC5jb20AAAAgDXehCuTKA
+ LHgb0dV4iN0i0u2llSZLYgKMx+YPQY94aMAAAAEc3NoOgAAAAZwYXRhdHQAAAAAAAAABnNoYTUx
+ MgAAAGcAAAAac2stc3NoLWVkMjU1MTlAb3BlbnNzaC5jb20AAABAcleZ40gaX+80DWrV0W5qPYK
+ +w+qXIGWot2+bXkRmStqM+XhBKNl8upyYkLLrERdGNysLpfQxcZnksn9xpt/tDgEAAPMF
+X-Developer-Key: i=tom@tom-fitzhenry.me.uk; a=openssh;
+ fpr=SHA256:iW7ZhkItpYkdkVqq2vhEns5lEAcinyFe0f7Wyyt9NdA
+X-Endpoint-Received: by B4 Relay for tom@tom-fitzhenry.me.uk/default with
+ auth_id=2025
+X-Original-From: Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
+Reply-To: tom@tom-fitzhenry.me.uk
+Content-Transfer-Encoding: 7bit
 
-The vivid documentation states that metadata output only works
-with a webcam output. However, vivid only supports S-Video and
-HDMI as video outputs. A webcam is a video input, not a video
-output.
+From: Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
 
-The original driver implementation required a webcam input for
-metadata output, but the documentation incorrectly described
-this requirement as a webcam output.
+adc_joystick_poll() and adc_joystick_handle() pass the channel index i
+to adc_joystick_invert(), which looks up min/max via
+input_abs_get_min() and input_abs_get_max(). Those are indexed by the
+evdev axis code, not the channel number.
 
-Commit 6eac7371089f ("media: vivid: always allow meta output
-streaming") removed the webcam input requirement for metadata
-output. This restriction now applies only to metadata capture.
+Pass joy->axes[i].code instead, matching input_report_abs().
 
-Update the documentation to reflect the current driver behavior
-and clarify when the metadata device applies these settings.
-
-OpenAI Codex compared the guide with the driver, identified the
-discrepancy, drafted the text and commit message, and checked the
-rendered HTML after rebuilding the media guide.
-
-Fixes: 6eac7371089f ("media: vivid: always allow meta output streaming")
-Signed-off-by: huangnv <2453323231@qq.com>
+Fixes: 6560cfcfb465 ("Input: adc-joystick - handle inverted axes")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
 ---
- Documentation/admin-guide/media/vivid.rst | 4 ++--
+Diagnosed and drafted with an LLM while bringing up Linux on an Anbernic
+RG40XX-H; reviewed and tested on that hardware.
+---
+ drivers/input/joystick/adc-joystick.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/admin-guide/media/vivid.rst b/Documentation/admin-guide/media/vivid.rst
-index 6741f252..2726c4e0 100644
---- a/Documentation/admin-guide/media/vivid.rst
-+++ b/Documentation/admin-guide/media/vivid.rst
-@@ -600,8 +600,8 @@ Metadata Output
+diff --git a/drivers/input/joystick/adc-joystick.c b/drivers/input/joystick/adc-joystick.c
+index 71aa1f07bc44..2bf56ed6e35e 100644
+--- a/drivers/input/joystick/adc-joystick.c
++++ b/drivers/input/joystick/adc-joystick.c
+@@ -45,7 +45,7 @@ static void adc_joystick_poll(struct input_dev *input)
+ 		if (ret < 0)
+ 			return;
+ 		if (joy->axes[i].inverted)
+-			val = adc_joystick_invert(input, i, val);
++			val = adc_joystick_invert(input, joy->axes[i].code, val);
+ 		input_report_abs(input, joy->axes[i].code, val);
+ 	}
+ 	input_sync(input);
+@@ -95,7 +95,7 @@ static int adc_joystick_handle(const void *data, void *private)
+ 		else
+ 			val &= GENMASK(msb, 0);
+ 		if (joy->axes[i].inverted)
+-			val = adc_joystick_invert(joy->input, i, val);
++			val = adc_joystick_invert(joy->input, joy->axes[i].code, val);
+ 		input_report_abs(joy->input, joy->axes[i].code, val);
+ 	}
  
- The Metadata output can be used to set brightness, contrast, saturation and hue.
- 
--The Metadata device will only work for the Webcam output, it will give
--back an error for all other outputs.
-+The Metadata device will only apply these settings if the vivid instance
-+has a video capture node.
- 
- 
- Touch Capture
--- 
-2.53.0
+
+---
+base-commit: 046d10ff7e3fb7ba190c4bd99e6af7b6c202b2b3
+change-id: 20261228-adc-joystick-invert-1dec08b95960
+
+Best regards,
+--  
+Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
+
 
