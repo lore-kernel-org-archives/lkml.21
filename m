@@ -1,58 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798491104;
-	b=Nxj/yLqsUGsAkn6i3RrGv1UncJs8ucUzkCKnk7QG4OgFmERPaTT1RDxQlWsQOVolUaId
-	 Yw299c0vLx0fEFnudqxD3wvHST/I/BoytXsqgZkQqSpYaMpDkVSdqOevOm+6btZOzTF1g
-	 F9wXrNOSLsLivdqQR3+6D/HaLKRqjNTRB2COExnRWjO1CiHTJhaFsuzLJDvE9P9On+46A
-	 8SW5O0aV+PaGBE9ArfcbLprBcnFHgc2lixBoKBPiXL0NmmXsjyTmRITNykBKFHD0I14Yq
-	 C/PRbOIudLKTRmLV5X+UO2V699ZxXK2TIqcrucPB2uUYCDw16y80WI7XZVuOCEzaaew==
+	t=1798491125;
+	b=FFepKtvhDd2AAub9XcGWmtmF9AShk2ckJkdCpKxTNUFXRtU4+T2NXnuy4MGLelz+fFuT
+	 om/3oxSoRY/UZJAfpDUwsxX/1pu19zw0oazwG2YlZ2DufMYeP1boixu0rJKtINJFjfwXn
+	 6GYNsjpHNbUovnNM6ETidusbi92fRmDfTwNvDU37rO1tQxiH7cu6rkVgZXf3CZQNvmVCI
+	 b5jNIW17LSWuqUiEBhmQcinCPvHrBCoiDh7rpfJAIugBX601HeAvYy6LwOULE4Ac/IkoC
+	 qXh90/5eBeSaxZB8hOZy8yJyTo9+FS8tCXTAIwAyoHoMlKtUHSkZYPTO87KMZ7+uRfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491125;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=J9XM8TLJx0C370MtpOWSxW9vLqpbrE2IUCl4Pn83Z88=;
-	b=bpIG+M72pc0Fwjyj6HhijPSIha6zpULIsbGxUZA09m1WMqPnNdsFq27bxxZzVklJdFK+
-	 0/6HzjUgAaw7gb2CJxy6GeEi/685NKEsSXCjVf2ODoOvd7iZxbYO6WrF092LbphQGa+Ku
-	 vRsnkIOYVpP2L5imfcrq8pcrglUfEAmsolhGvGaKtnGc/rFMHRk/1yi6P1/rdANRovfxu
-	 sFeig9HdvsM9QqmE8fX9rsRMirnkSm8HwROyb4sXWhncjYevuh/APg62ui43754tyJgri
-	 1AW92vjiqBhbfPj7EZL/zVLj7Ki+ajMYCw8HYdv9tekM14MTC1efEyyNJe8Ecwspdtw==
+	bh=cGU16A/U/9HeHYbKSEyXeSgHnM4oPhPiSonVSePqACg=;
+	b=BzErUpRI8KPgBY4hhn641v487gUIWu1xU5YWojaoeEuS+s9bfe1B80kolKnL8cQXGQhK
+	 qXex+MZJN++Gra6nDHCjx37g/YPtGNLUffYe+zLZJkjiJbp1lh+GU6ZkK/qcexA9pZ2o/
+	 3/qRkW94Un5xcnYbxCCWSMa9XyuwvwGJrnQY6qfOoX3Vs2RMLZ0tHD+PPzC0+imFNMiko
+	 72DGQGh16CcJ5C4VIhrNXWf6d34ohTjNDk867lYydBmCYEMh0Q3XgKa8ZXFc30eMb4f0B
+	 RoeVKGjVxcYVapvdMXzzN33x1BXlGxMK49SSS9Zq92MIgPgC2asdej7DXoAUzpvVztg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=m3PKDKfj;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 54DEB606A31F;
-	Mon, 28 Dec 2026 20:51:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54DEB606A31F
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b="As/juIVq";
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69B5B606A31F;
+	Mon, 28 Dec 2026 20:52:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B5B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=m3PKDKfj
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=As/juIVq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=J9XM8
-	TLJx0C370MtpOWSxW9vLqpbrE2IUCl4Pn83Z88=; b=m3PKDKfjRUsGZZ5RhjiY7
-	d0UNtadoqjJ35zr795OthvwM9eIDGLp/w8w5DBFIr0Au7oBm+H8EqwE0nkjSPV7x
-	NPlQ3LvBPiioLZXjsBLEKlyXWOmivnV++AIaAFxNjSmkFyoyIVgzfpmwujIK8mMH
-	B9N2PmEZPykcWRLPd+T7vE=
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=cGU16
+	A/U/9HeHYbKSEyXeSgHnM4oPhPiSonVSePqACg=; b=As/juIVqwn86fKfDkc+HV
+	qGOBntqoatsqOOmt/mFthLkXnXaWBvKAEgHewD9nv3qXRysUxQQTpIeq5SKB/ZlC
+	Hx2k5Xh834O1j4l7L8m4oqu6rkJg6t0vYNOnzE0wI2IovosWMcHBo36goG1NFJya
+	ACgdU+CJsP36ZvdkUvh2kw=
 Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web4 (Coremail) with UTF8SMTPA id ywQGZQC3iDzWyzJr_D1EAA--.33222S2;
-	Tue, 29 Dec 2026 04:51:35 +0800 (CST)
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQAXnLfxyzJraA9TAA--.37221S2;
+	Tue, 29 Dec 2026 04:52:01 +0800 (CST)
 From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Cc: Felix Fietkau <nbd@nbd.name>,
+	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] ASoC: codecs: wcd-mbhc-v2: Cancel plug detect work outside mbhc->lock
-Date: Tue, 29 Dec 2026 04:51:19 +0800
-Message-ID: <20261228205119.69504-1-wang-p23@mails.tsinghua.edu.cn>
+Subject: [PATCH] wifi: ath9k: Avoid waiting for the no-stomp timer under sc_pm_lock
+Date: Tue, 29 Dec 2026 04:51:50 +0800
+Message-ID: <20261228205150.69552-1-wang-p23@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -64,56 +59,55 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQC3iDzWyzJr_D1EAA--.33222S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxJr13Gw48tFWDuF1fZFyrWFg_yoW8GFWxpw
-	sxX34qyay8Ary0vrn0vFyDGay8Crs5u3s8CFW8Ga9xtwn3GF1UX3y8GF1q9F1UArZ7WF9I
-	9r4qvry5CF1rA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+X-CM-TRANSID:yAQGZQAXnLfxyzJraA9TAA--.37221S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ww17WFyxAw4kKr4rKw47XFb_yoW8Xr45pr
+	Wrua13Kr4UXw48JrWIvrs7CFyrJan3Xry5CF18t3y3urs5WFyFyFWfGFyqgFZFkF4xWF9I
+	vw4Utw45JFZY9rJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvab7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
 	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
 	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
 	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
 	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6r
 	W5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6F1l42xK82IYc2Ij64vIr41l4I8I3I
-	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
-	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
-	0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0
-	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJbIYCTnIWIevJa73UjIFyTuYvjxUsqXdUUUUU
+	r41lc2xSY4AK67AK6F1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2
+	IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v2
+	6r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2
+	IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv
+	67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyT
+	uYvjxUVH7KDUUUU
 X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/
 
-wcd_mbhc_deinit() calls cancel_work_sync(&mbhc->mbhc_plug_detect_work)
-while holding mbhc->lock, whereas mbhc_plug_detect_fn() acquires
-mbhc->lock on entry. If the worker has already started and is waiting
-for mbhc->lock, neither teardown nor the worker can progress.
+When the last power-save user releases its reference and the device
+can enter network sleep with Bluetooth coexistence enabled,
+ath9k_ps_restore() stops the no-stomp timer under sc_pm_lock.
 
-After freeing the MBHC IRQs, drain mbhc_plug_detect_work before taking
-mbhc->lock. Cancelling it before wcd_mbhc_cancel_pending_work() also
-prevents an in-flight plug worker from re-queueing correct_plug_swch.
+The timer callback takes the same lock in ath9k_ps_wakeup() and
+ath9k_ps_restore(). Waiting for it under the lock can deadlock
+against a callback on another CPU. The callback can also end up
+waiting for itself if its own restore enters network sleep.
 
-Fixes: 0c105997eefd ("ASoC: codec: wcd-mbhc-v2: add support when connected behind an USB-C audio mux")
+Use timer_delete() in this path. An in-flight callback balances its
+own power reference and does not rearm itself. The pause path still
+drains the periodic timer and the no-stomp timer synchronously.
+
+Fixes: 168c6f89a27b ("ath9k_hw: use a software timer for btcoex no_stomp_timer")
 Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
 ---
- sound/soc/codecs/wcd-mbhc-v2.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath9k/gpio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
-index 6bd7cf1f2..2235c139e 100644
---- a/sound/soc/codecs/wcd-mbhc-v2.c
-+++ b/sound/soc/codecs/wcd-mbhc-v2.c
-@@ -1622,9 +1622,10 @@ void wcd_mbhc_deinit(struct wcd_mbhc *mbhc)
- 	free_irq(mbhc->intr_ids->mbhc_btn_press_intr, mbhc);
- 	free_irq(mbhc->intr_ids->mbhc_sw_intr, mbhc);
+diff --git a/drivers/net/wireless/ath/ath9k/gpio.c b/drivers/net/wireless/ath/ath9k/gpio.c
+index d525d8ef9369..949d97b19ce6 100644
+--- a/drivers/net/wireless/ath/ath9k/gpio.c
++++ b/drivers/net/wireless/ath/ath9k/gpio.c
+@@ -336,7 +336,7 @@ void ath9k_btcoex_stop_gen_timer(struct ath_softc *sc)
+ {
+ 	struct ath_btcoex *btcoex = &sc->btcoex;
  
-+	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
-+
- 	mutex_lock(&mbhc->lock);
- 	wcd_mbhc_cancel_pending_work(mbhc);
--	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
- 	mutex_unlock(&mbhc->lock);
+-	timer_delete_sync(&btcoex->no_stomp_timer);
++	timer_delete(&btcoex->no_stomp_timer);
+ }
  
- 	kfree(mbhc);
--- 
-2.25.1
+ u16 ath9k_btcoex_aggr_limit(struct ath_softc *sc, u32 max_4ms_framelen)
 
