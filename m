@@ -1,49 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467056;
-	b=iQIOH48IxALBwT58mN47xtg0b4Ph92QMfgE9WSOK4ThuL3aIgMskx09LD/kD35m0bxNv
-	 P7NnFE3ptjXnUDU5GlMVZvBnVzLJUOmTcs4vl6QYM6SlCWJP1lgeKY8X/03lKm02Tqkkx
-	 8MRAOZZtL5kUDIQ1W320LoP0qngmfmssxW939VJvP0WbytcJqOboa9+avsPgyqAurUcih
-	 0tqVmdJUKa6NBruCdzSe2+SWfx7f4At+cAaXIV54QNPfCHGHiIbqEdASZOwn21A48CAPS
-	 hdbKy1SDpGY4xVGq68RvO2qGJOlk5IYf0XhgZ3TIsVC8lTyv46NHfd66/iDpsawIdZg==
+	t=1798467138;
+	b=nEtfGr/laRIx/L+4fE63sn2oqckJ3iJTGnM+WO7g+d84+QjroWIvPKF23e45aMB++HVg
+	 hrJLmg9D0c09K602F+g6T4DhiWWqzr0qm62pJcxazM/RUil5VfjaPaTU4IkH8C8eXfGYF
+	 seiSfEuRF2i3IdZtDLm3FPTTizsLLGNXfW/nG3523zBS4LevYk7X+UDh989yNr9O7a01I
+	 rXVRSXE6vLvRx+mWMKghZ6Bn1nG9mWDRmY5MbpbTmq+LwWqxZEUZ5cEv9d03So0G71iqv
+	 +V/bBQ0w01220d5v3PVP+pjSbAeUe+X7b/W9TfSVCKys6x3OGXEpqKRSqYl8zmSdx+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467138;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qUHI68Gbbv4V7nnSqa9a0+3CzkebSd1Kpln/O1GwCOo=;
-	b=dXAEDS7g2RjXvhiN77JaYMDFrt7G+OeCfQTpxByYSAshMrUNFBugFHsnYLU2WIVIpEFS
-	 cwA2NogsZw/HE7o0viN4Sw67bszqLMXejGqErajZcGwBuxjvwCaPgw0s6VkIJIBzQ0BW3
-	 6MzcwBn4CE4bBJMzBc/hCbhsWSDf26HUGbn2iOUyKNDzagfG8/d0H3RGos0ajlRSHoPrt
-	 xMTwRJjwsdlHrxAVfAtjD+Adl/FqoEvLjkvUDTybMnhStfakmOJkz0fzvJRFoz43lpxOF
-	 LJGmkY2vA/VoRLs55YQRp1W4dexk5wLMi59rd2Pz93L76AylKZUwiaSuhMnLfthJvgQ==
+	bh=or/rw1Rrgs0EtlK4WCsYVPNvasz8QqBwJOd9M1c+CLQ=;
+	b=SfV9PWZmoqrfndxJr9DJl4lAFNStxBxGqUjuZKXffIvTVtSr1MRlT+irKHzMy2YQgAQw
+	 zxcNTgzzln99aodyDotRLeibrJGC5PM8i3cWGniFDF1frBPiVUA/rGWQatQ+gsN+fCFgY
+	 yF/G0Z/0IU/pehND+uHbemVSTNGkbCt5Otfjzr51iAYBcaORw7LOfG+OuOrGRXZd2VMsr
+	 g9+XJTBiaafDso4T4weAZqYqowLuoSESRK1URfxLJDWr6YcdbHo9FL0w4Ujl40XHx/1H0
+	 x/EkaU/dEoilr51+N68Un0YLfiMVL0Ws8oj6mZxYLpJNW0mFiv8fMcrs1NTA0lMx/TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oEwbyZb1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EG6OHSkt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA93606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:10:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8941606A31F;
+	Mon, 28 Dec 2026 14:12:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oEwbyZb1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569971F000D9;
-	Mon, 28 Dec 2026 14:10:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EG6OHSkt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23BC1F000DA;
+	Mon, 28 Dec 2026 14:12:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798467055;
-	bh=qUHI68Gbbv4V7nnSqa9a0+3CzkebSd1Kpln/O1GwCOo=;
+	s=korg; t=1798467138;
+	bh=or/rw1Rrgs0EtlK4WCsYVPNvasz8QqBwJOd9M1c+CLQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oEwbyZb1LX7H19ks8jybPpC9eHVeV5TQKA4fh3j3SQxJPEU3vxcgoooYv0pS2H3gf
-	 vHDp2qsBMZuab6C3HpnAuddL6LO17OEbavRbJElm6ZEidfkwqmIkI5fmi2LL4UyIgq
-	 l4kz/GtwioPAESCxfIQ0tkUDlMBjF+p6LRwII9nU=
-Date: Mon, 28 Dec 2026 15:11:29 +0100
+	b=EG6OHSktWSTVeqh+4Kwh//GQnSSpoKz6Mw/KM396II/eK51dhkT1uqKLQXShFhP6V
+	 4PTvTYGb3C/Rd+oG6OG/50s+3zDY0yGVjSaRgdaIBCTbiy8WjliFVNEBSlLbViyLCa
+	 ldgqN4+e334m3NaU9t2saNcHSW5VrPRYOFlMMn3k=
+Date: Mon, 28 Dec 2026 15:12:52 +0100
 From: Greg KH <gregkh@linuxfoundation.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org
-Subject: Re: [GIT PULL] Char/Misc/IIO driver changes for 7.5-rc1
-Message-ID: <2026122832-uptake-undertone-45bc@gregkh>
-References: <azJhO2yF7pV5nz-l@kroah.com>
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: Sasha Levin <sashal@kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	robin.clark@oss.qualcomm.com, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Liviu Nicoara <lnicoara@thinkoid.org>,
+	Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev, Burke Cates <burke.cates@gmail.com>
+Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
+Message-ID: <2026122845-coconut-slip-f121@gregkh>
+References: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
+ <20261225122724.9187-1-lnicoara@thinkoid.org>
+ <f89f9ecc-bc60-4b5f-8c2e-d246bc64951b@leemhuis.info>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,52 +70,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <azJhO2yF7pV5nz-l@kroah.com>
+In-Reply-To: <f89f9ecc-bc60-4b5f-8c2e-d246bc64951b@leemhuis.info>
 
-On Mon, Dec 28, 2026 at 02:16:43PM +0100, Greg KH wrote:
-> The following changes since commit c283b6cbdd9cc1c8e658d629297abf7a8a309273:
+On Sun, Dec 27, 2026 at 08:14:02AM +0100, Thorsten Leemhuis wrote:
+> On 25.12.26 13:27, Liviu Nicoara wrote:
+> > On Fri, 25 Dec 2026, Thorsten Leemhuis wrote:
+> >> Sadly this missed 7.4 final. Wondering how many people will be affected
+> >> by this -- and if the answer is "likely quite a few or many" I wonder if
+> >> we should we ask the stable team to pick this up rather sooner that later.
+> >>
+> >> Burke, Liviu, what do you think?
+> > 
+> > Yes, please -- it is well worth getting into 7.4.y stable sooner rather
+> > than later.
 > 
->   Merge tag 'char-misc-7.4-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc (2026-12-11 08:53:59 -0800)
+> Greg, Sasha, could you please pick up the following commit for 7.4.y:
 > 
-> are available in the Git repository at:
+> 190629f1cdcd98 ("drm/msm/dp: skip the link teardown after a failed enable")
 > 
->   git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc.git tags/char-misc-7.5-rc1
-> 
-> for you to fetch changes up to 56eb0eec6fcfae309096f144903b85a7923352bd:
-> 
->   misc: microchip: pci1xxxx: use a raw spinlock for GPIO IRQs (2026-12-18 08:45:00 +0100)
-> 
-> ----------------------------------------------------------------
-> Char/Misc/IIO and other driver subsystem updates for 7.5-rc1
-> 
-> Here is the big set of char, misc, iio, interconnect, and other small
-> driver subsystem updates for 7.5-rc1.  Lots of little stuff in here,
-> highlights are:
->   - Usual huge set of IIO driver updates, fixes, and device tree
->     additions
->   - interconnect driver updates
->   - issei driver updates
->   - mei driver updates
->   - fastrpc driver updates (hopefully this one will go away "soon" with
->     the rewrite to the accel subsystem api instead)
->   - nvmem driver updates
->   - spmi driver updates
->   - huge set of nitro enclaves driver updates and changes.  Might have
->     some conflicts with the -mm tree but everything seems to build
->     properly here so far for me
->   - w1 driver updates and fixes
->   - zlib maintainership and start to sync with upstream changes, more to
->     come in the next kernel release, but this is a good start.
->   - lots of other minor driver fixes and updates as well
-> 
-> All of these have been in linux-next for a while with no reported issues
+> For the reasoning see the quote below or earlier messages in this thread.
 
-Oops, nope, there is a -mm merge issue as pointed out here:
-	https://lore.kernel.org/r/aylRLzGVXHE_k7th@sirena.org.uk
-So when merging that tree (or this one), something will break, it should
-be a pretty simple nitro driver update as Mark points out in that
-thread.
-
-thanks,
+Now queued up, thanks.
 
 greg k-h
