@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798482468;
-	b=dYu5qIckmDL86xeEHot+805SuobjP/n8kvcI/fZFG+Gv9RgoDENG8htKmA3bKFP9vcp3
-	 Cvni+iGFqQqsKabzPO6J/MvQdbv/5vB8qrBnR6AXbDYKdaaDE5kJgOBTzBMiW4+azLCvH
-	 SudbQ9QrewdOASX6KLl6pGRsGmjshbaDfycz1qOhkraQdJkGKu5QV0i0VsJ/d7JBZYw7e
-	 HPii3q299LBKBxAFCynkYDQLxG+6Gz9Ol58rbc+LC+Pr3PbFQWdXhhp7twqtUZpZLajDR
-	 BSxasiQHGkrU1rlumUntYw7J51jY2SBsHk6mGtCTJibNbO72XubrcZEqsKStBE+t/EQ==
+	t=1798482561;
+	b=23xmdRCkCMWqq//rBIUcH81Cg6g9ufHrO2Fd73di5FIlJ/PjyPj42s+xYxw0YafGsUfQ
+	 SbGzDOmAGwJWRg2CCnyCK5mS70+EsQ5sOKQwJSktfVElZtXrlmBZ6nJdjD2xaxwLfi8Lr
+	 eopOzynE7UIMDTV29nilYxBxTyV+/bIkTfufhgodgTd0GpqSckhRc2mQX05DQvn4TY28w
+	 JHA1+Tx6NrxgbXkakf8nX4h/IOnfaPe1SpS7ulF1jQdAAM4Tf8bs18SLHK11UlcCdvrUC
+	 mzQlpI2KE0oFchuyt2lfSySgDhv5pmPGMPxoSlcsE7jpl0jq1xefNRkzWvWB5n2EY8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798482468;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=+US8OkAPHhhtJnrUAZ5shWSPxAhx5udq/mc7bMUvAtY=;
-	b=MaeTXJqnH8lTGIYBCqgVWg5fzI/4wxosX44dHrdEUjhJ7OiB9HJcVf0FRdKPjOdQ04Kq
-	 VE4hms0aSmX7L5EcjUdLetPaRGFgivrTjWaqExbFNO0xHivDiuNJsODi6PRhQv5OF54SQ
-	 hbJsWt6S6Az45vYecQh0zOORvNsylZ5brqx3+wZs46nbPgdXEuXgrKEvn3KW9tb02pfgY
-	 uKJiM5v+C3fIQ/dscMHjoO+qkwZLl2hCOE8vo0Rh1U9HDfj6MwKbU9oVSTOFr8jbMMnt5
-	 GEFzq+7IyuLF3ipJlEVZ7UTd8WS3PTrZXKMsBAG5pyDfXo/Fyq1lsNiXeIxrp+yriGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482561;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mCXrFRebpVXrSpM+hR+/WAfAatg9JOEl3wbPoWfc2go=;
+	b=vsPPn2q+ONrUxcYWLjpNQNCM6gekkErUCf++iV7r0rQEv0Olhsv9kdHZM1FEvcv+0cjQ
+	 ue+UPZpeGxq6hnuvUmiL2E65ZrkUmF5eVTblp1grGxSiZ3muVdkuIMKGpzDefr+ehxWV9
+	 zH5JLmLncnah752ht3/JgwQHUEN8s2Qtk3EHx5MKpa5sTxzG9Xfb12W+rv/5AojVtoYE0
+	 flXNi4MgPbwrDywGD8R0LgrnpK5SNM810Iy/SFNbqLo9I0IwH4zV69mvrOw3bS6HKo6Ms
+	 QOgYxYWFvYSdZIlNxRXNV/DNuGLynL7foqH5xr7C/ivBIy7ROXL+r1KE5ELC3hgYRjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwW7jlCr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E540606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 18:27:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E540606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-58c1a07f9e7so2658513b6e.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:27:47 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798482467; x=1799087267;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=+US8OkAPHhhtJnrUAZ5shWSPxAhx5udq/mc7bMUvAtY=;
-        b=Z3lq0gpIXzxBDCnQtBLrYUPL2gfkPyd6pOUUBZGiFCeSq+LYOeav1c/Ap0BQzcOdQx
-         u5BJQzJ9faYc9AUaqLJy7ugU2Uta4MewZGEuRpCk7blvDYWe7+It43wcrqiY6tGYUypS
-         Qf9EZNFJ7nUhvrfuFPqsPtH//geKZlivQP1cwtMIO84wnwDXdliIUlmHoazn3jDnWVdn
-         6NheHpNotrKOLTeo39cfAOywUZhVHPGp1bDOa8aIJV53OYtfO+tnY9VEuoVa6oIGy2rT
-         7BBzvv6ckg+RX1VuMuAu/jrmuj6d9LNr2Jhaly97RZqOIvvKk+YtnVWVe/vCFZHwlGRP
-         rs+Q==
-X-Forwarded-Encrypted: i=1; AL+hErH5qzDYCJyKSKNDn2d3bBZ0TgxsiC5WnUTA8tZsPLhoGKg1IlVmBhOpvz48vqyG6ZYAaL2YmyFHHSAIxc8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGAnuv1sUK3olcNIpK3WhUPIHwA8cNwbpvqd0dw5RGcVgEBNrqU
-	/SOPOWaUIC27l0lGW6Dt3KoSFBtK7mmthi7RNkY8eRvN2aC2DlZdmEPV6OYpUGpgPEqc4rJIWCj
-	ZHM80Ul3qwYV0Kf60JPeZtZaU4Ai06I1RFQQPpXM48a/TCE4QBYS2Jv8TPN8=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F4B606A31F;
+	Mon, 28 Dec 2026 18:29:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TwW7jlCr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 481441F000DB;
+	Mon, 28 Dec 2026 18:29:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798482561;
+	bh=mCXrFRebpVXrSpM+hR+/WAfAatg9JOEl3wbPoWfc2go=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=TwW7jlCrje3EU6ZucJRoLNl7a3fkFpWuEv7TOiMRKH9bn1VXogN3cKpGfPCj6FsFM
+	 gde1V6Tl8rHDviFiuW6x4Y1pzbDJJmKKdwD8kRLN+8aYLEJclwthjKaA5jdElwVSJj
+	 AMSJOkkeDicrzpb1AuoZaZbaHpam6Dx5/R3TeaH0kFpGv8Ex4H2paStiYNJ11Dj9ev
+	 6jdeF/6EPXJj7ANCExZWmarfWYxQRrbnovOn+y2aOeUi2BKNolOt7w9M/vuB6DzvG3
+	 rBirip8kX/mkcY/nbgpuT15m742xDGVgOLdCngP4HNE4KfNbJntCeSxbQgkuUEyTHU
+	 eZxWQ+Br/031g==
+Date: Mon, 28 Dec 2026 18:29:11 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Stefan Popa <stefan.popa@analog.com>
+Cc: <dlechner@baylibre.com>, <nuno.sa@analog.com>, <andy@kernel.org>,
+ <ciprian.hegbeli@analog.com>, <linux-iio@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v2] iio: adc: max40080: disable the unused alert sources
+Message-ID: <20261228182911.3a654537@jic23-hlaptop>
+In-Reply-To: <20261222075159.294244-1-stefan.popa@analog.com>
+References: <20261222075159.294244-1-stefan.popa@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,90 +60,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4f54:b0:586:bb78:34de with SMTP id
- 5614622812f47-5899e1b9cbamr16836951b6e.47.1798482467000; Mon, 28 Dec 2026
- 10:27:47 -0800 (PST)
-Date: Mon, 28 Dec 2026 10:27:46 -0800
-In-Reply-To: <179848246548.985.15812005979096025130@gmail.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b32aa22.be6d0952.1f44bd.0015.GAE@google.com>
-Subject: Re: general protection fault in jfs_flush_journal
-From: syzbot <syzbot+194bfe3476f96782c0b6@syzkaller.appspotmail.com>
-To: engineerahmedmansouri@gmail.com
-Cc: engineerahmedmansouri@gmail.com, linux-kernel@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-> #syz test
+On Tue, 22 Dec 2026 09:51:59 +0200
+Stefan Popa <stefan.popa@analog.com> wrote:
 
-Patch testing via #syz test is temporarily disabled.
-See https://github.com/google/syzkaller/issues/8122 for details.
+> The driver does not use the ALERT_ output, but it leaves the interrupt
+> enable register at its power-on value, which enables every alert source.
+> According to the datasheet these include the conversion ready flag of
+> the single-measurement mode the driver uses, and ALERT_ stays asserted
+> until the flag is cleared by a write to the status register, which the
+> driver never does.
+> 
+> This matters in two cases:
+> 
+> - A chip with ALERT_ asserted acknowledges the SMBus Alert Response
+>   Address (0x0c). If another device on the bus has that address,
+>   transfers to that device can fail.
+> 
+> - If ALERT_ is wired to a shared SMBALERT# line or to an interrupt
+>   input, the line stays asserted.
+> 
+> Write 0 to the interrupt enable register at init.
+> 
+> Fixes: 309bd0104163 ("iio: adc: add MAX40080 current-sense amplifier driver")
+> Signed-off-by: Stefan Popa <stefan.popa@analog.com>
+There was some fuzz on this, so please check the result.
+Applied to the fixes-togreg-for-7.5 branch of iio.git.
 
->
-> Candidate fix for this bug. The request is to test it; it is not a claim that
-> the fix has been verified.
->
-> Root cause: jfs_flush_journal() walks log->sb_list through
-> write_special_inodes() without holding LOG_LOCK, while list_add() in
-> lmLogInit()/open_dummy_log() and list_del() in lmLogClose() all take it. With
-> no-integrity mounts the log is the shared global dummy_log, so one umount can
-> walk a node another umount has just deleted, follow LIST_POISON1 and
-> dereference a bogus struct jfs_sb_info.
->
-> Reproduced on v7.4 with this bug's C reproducer: six processes mounting and
-> unmounting no-integrity images on their own loop devices, PREEMPT full, KASAN
-> enabled. RIP in jfs_flush_journal reached from jfs_put_super -> jfs_umount,
-> with R15 = 0xdead000000000100 (LIST_POISON1) and R12 = 0xdead0000000000d8.
->
-> jfs: hold LOG_LOCK while walking the log's superblock list
->
-> jfs_flush_journal() calls write_special_inodes() to push dirty metadata out
-> of every file system sharing the log.  That walk of log->sb_list runs with
-> no lock held, while both list_add() in lmLogInit()/open_dummy_log() and
-> list_del() in lmLogClose() do take LOG_LOCK().
->
-> With several no-integrity mounts the log is the shared dummy_log, so the
-> unlocked walk in one umount can race with the list_del() and the following
-> kfree() of another umount.  list_for_each_entry() caches the next pointer,
-> so a node deleted underneath it leaves the walk following LIST_POISON1 and
-> dereferencing a bogus struct jfs_sb_info:
->
->   general protection fault, probably for non-canonical address 0xdffffc0000000006
->   KASAN: null-ptr-deref in range [0x0000000000000030-0x0000000000000037]
->   RIP: write_special_inodes fs/jfs/jfs_logmgr.c:208 [inline]
->   RIP: jfs_flush_journal+0x7f8/0xed0 fs/jfs/jfs_logmgr.c:1572
->
-> Take LOG_LOCK() around each walk, which is what lmLogSync() already does.
-> The lock is dropped between walks so the retry loop can still sleep.
->
-> Reported-by: syzbot+194bfe3476f96782c0b6@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=194bfe3476f96782c0b6
-> Signed-off-by: Ahmed Al-Mansouri <engineerahmedmansouri@gmail.com>
+Thanks,
+
+Jonathan
+
 > ---
->  fs/jfs/jfs_logmgr.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/fs/jfs/jfs_logmgr.c b/fs/jfs/jfs_logmgr.c
-> --- a/fs/jfs/jfs_logmgr.c
-> +++ b/fs/jfs/jfs_logmgr.c
-> @@ -1567,7 +1567,9 @@ void jfs_flush_journal(struct jfs_log *log, int wait)
->  	if (wait < 2)
->  		return;
+> Changes in v2:
+> - Check in probe() that the adapter supports the SMBus byte write used
+>   for the interrupt enable register (found by Sashiko, pointed out by
+>   Jonathan).
+> - Commit message: drop "which also covers resume", the driver has no
+>   resume code.
+> - Compile tested only since v1.
+> 
+> Link: https://lore.kernel.org/linux-iio/20261210124656.451705-1-stefan.popa@analog.com/ [v1]
+> 
+>  drivers/iio/adc/max40080.c | 18 ++++++++++++++++--
+>  1 file changed, 16 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/max40080.c b/drivers/iio/adc/max40080.c
+> index c6946eb6ff5b..e54ef5d95291 100644
+> --- a/drivers/iio/adc/max40080.c
+> +++ b/drivers/iio/adc/max40080.c
+> @@ -41,6 +41,8 @@
+>  #define  MAX40080_IV_V_MAG_MSK		GENMASK(27, 16)
+>  #define  MAX40080_IV_VALID_MSK		BIT(31)
 >  
-> +	LOG_LOCK(log);
->  	write_special_inodes(log, filemap_fdatawrite);
-> +	LOG_UNLOCK(log);
+> +#define MAX40080_REG_INT_EN		0x14
+> +
+>  /* CFG.mode field values. */
+>  #define MAX40080_CFG_MODE_STDBY		0x00
+>  #define MAX40080_CFG_MODE_SINGLE	0x02
+> @@ -473,6 +475,16 @@ static int max40080_init(struct max40080_state *st)
+>  	if (ret)
+>  		return ret;
 >  
+> +	/*
+> +	 * The driver does not use the ALERT_ output. Mask every alert source
+> +	 * (they are enabled at power-on): a chip with ALERT_ asserted answers
+> +	 * the SMBus Alert Response Address (0x0c), which can be another
+> +	 * device's address on the same bus.
+> +	 */
+> +	ret = i2c_smbus_write_byte_data(st->client, MAX40080_REG_INT_EN, 0);
+> +	if (ret)
+> +		return ret;
+> +
 >  	/*
->  	 * If there was recent activity, we may need to wait
-> @@ -1576,7 +1578,9 @@ void jfs_flush_journal(struct jfs_log *log, int wait)
->  	if ((!list_empty(&log->cqueue)) || !list_empty(&log->synclist)) {
->  		for (i = 0; i < 200; i++) {	/* Too much? */
->  			msleep(250);
-> +			LOG_LOCK(log);
->  			write_special_inodes(log, filemap_fdatawrite);
-> +			LOG_UNLOCK(log);
->  			if (list_empty(&log->cqueue) &&
->  			    list_empty(&log->synclist))
->  				break;
+>  	 * Use single-measurement mode: the device stays idle and converts once
+>  	 * per SMBus Quick Command (see max40080_trigger_measurement()), so each
+> @@ -497,11 +509,13 @@ static int max40080_probe(struct i2c_client *client)
+>  	/*
+>  	 * The device powers up with PEC enabled (CFG POR = 0x0060) and rejects
+>  	 * unprotected transactions, so PEC support is mandatory, along with
+> -	 * word access, the I2C block read used for the current/voltage pair,
+> -	 * and the Quick Command used to trigger a conversion.
+> +	 * word access, the byte write used for the interrupt enable register,
+> +	 * the I2C block read used for the current/voltage pair, and the Quick
+> +	 * Command used to trigger a conversion.
+>  	 */
+>  	if (!i2c_check_functionality(client->adapter,
+>  				     I2C_FUNC_SMBUS_WORD_DATA |
+> +				     I2C_FUNC_SMBUS_WRITE_BYTE_DATA |
+>  				     I2C_FUNC_SMBUS_I2C_BLOCK |
+>  				     I2C_FUNC_SMBUS_QUICK |
+>  				     I2C_FUNC_SMBUS_PEC))
+> 
+> base-commit: 23c47e17ad8c18057f17be2a5beeccde9b5ca112
+
