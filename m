@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798418276;
-	b=hUzqQ3vj2IVv2TwLrZrtXx0dPlYwLI/EzC8RThm6u5KkNvZRVWEAGjtgqd6EMk/bE9OW
-	 OVPtwKNDit28v0/876fQB//dX5ZL/kNVYRbAPXew/54iyzVkvG4zLz2kuJTms0Ukq6edw
-	 CIOHh5PkREXOnvb9IJb+atU6uC5jnKCXfgYiL9uNUC8JgG8BWXsaEz9/qCNonVWo61JmG
-	 F2vbdWCafKF+PLWTjxwcO8kV6lpYhTwfFQG5MAs0FwsjxIiGr+CnQ86X1ny74LAOoqh8m
-	 LZE1+L83lzk3AzXEwyew4PxcCjxS3CJ6x9S/3IAXnoF30YkjBQSjoujdLTasdRSExpA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798418276;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GRKNrg3P9mWZUtCJQzenyYnwca3jYVXtOfV/vxmzoTw=;
-	b=P+QRj0bFYT+CaGB1SOrzhF4lZc36riylK3JUI323+Tds0/IaHRCvSrOGY7vPp0QHwM5r
-	 a9A+FiXuiE6S+hRun6pdnHwv3i6enRs21rbr1ARDAl4xiQfqMxpTNuCZQueBICu+eUhP6
-	 K7JNW6Ow6mUYIwKpnQliZIPYWW7cAmlRgdb/gppC3wS7+rf9fiRTFVRzzHTrDUsfZJf4R
-	 0LorGjPb+NqgzGc0Cl6d1wGtgcXyeG1uZujh0X4/MBtmzpcPVSX4jFDAjqcsnjW0LuEaO
-	 Ttcds84JfWeobHbJkIySzTcf3UW8P3UT1qEbNauRYjTZmO42zFjjrBuV/pX+oVRmxxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTgJot0P;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798418512;
+	b=VvfLXmYYbTjuxeHuKPiU7typ5Kd3cCohQBsh7IgaQvVyjFMII6aEv4eDnWlG386oh8go
+	 sysOqxH7iOwyuRAdJmacteEg4Ra85EAVTWFkxq0mFxviAA285Z+rUsZclKnWoHwRE61oh
+	 8xN2nnTqXAO0hiRjyoFmbbsuH4IyPCWh/+KEbVq9YILw/V2pdqiHqlCD5LciN2U2G7R5G
+	 nnzwGTc8Skazh/UNX1QVyxyd1xON4fJtU3MBQEFP63CV0LE5t6dkOhF97c9kIjDMhftjB
+	 ECuMptGgZZE1HEjP55H9VxKB/domltL2rS9S4aMKmwrpHpqE65se3hNdvyUzYIPKFHA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798418512;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=4UJ1uJvFVyWtVDUCyN6SoJ9Z5EI9Edg0BdSZyRm/3MY=;
+	b=htMAVJypkeLNzBGhDJKLfAn9N/+qs3enmddm4NFSJe8wO73a276nYgwDASFN0R1ekLRL
+	 dXTw+nl7Oeh0KDobZDUPEhIwb84ysb/6vQOYawAVg55z59DQUM2h0gswdrK7iEK3ljF1v
+	 eaIi4h9CkM1Vyts84BNmVo8GTImxBLytH13jEYbrEMC1j+TcASAdOy60o1wHCgNbMWG4W
+	 l9x2hdG1uzTUe/mGYZZBR/ecAz+4eS3xIRXymM+/Uqh8D+BA6ZyjS5682y7GC5C8NePLg
+	 Y03Lcbm9TRLsnqQT+bHWWiCerlpghkzUAXmF41cdpy0iFGAc6UsemH5e/yQO9srOC0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ai/0jlez";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B90E606A33B;
-	Mon, 28 Dec 2026 00:37:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED13606A31F;
+	Mon, 28 Dec 2026 00:41:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZTgJot0P
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798418276;
-	b=dUVvUIIg92b1aAoN5wHhnrvP7f1YQTAO8RDKQzY5zQZKnpMuGQ6oloqz+6j7tUSs8WVz
-	 NwZ3DMQKrJA4Dn9b08E+ovd88K5D+GdH7asTse+ickpVfrbAwdnkI1woGumK17wsK9pmY
-	 qsBCo+MGk1ASaPZ5IbrsOsV/aHAyr97EnD+KHOCTQV+S5HQQG8aklApwW3nUmR7UGMrGJ
-	 rvWKJbM7YhM0zM0yB0xKidKM4wKzj1je2lmyZvfELIejnZivv4ZSd2m1ejjsG6I4zsnTi
-	 i7W8Yaoy28L1R4Exk7nc5Bb2xh4AXRLffksq96GJsOXjamyKOBbA0rarH2e9YNjTGwQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798418276;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GRKNrg3P9mWZUtCJQzenyYnwca3jYVXtOfV/vxmzoTw=;
-	b=Hdo3T1f6srhRJUxNLH54xWq7vhVr/5f0lFfK/LE31q8of80ablj6P8in/ARFvbm05rOB
-	 jEsCSFcsmPjdjiG8q/d/fjhjR1ORlEulIT9LOdOnFALL3jYZPhbZgAbuwKSZaukD4jmcX
-	 Sbb17j1R6/1Iw1ZGC6w7+YZqFd1A8ykZUpE2aym5Z/uaBjmKj1hkAZI9niRI0dSQ7OD0m
-	 wnzArJNGSEJWpryLxxdOInUfvcWbmxj/QAsz6AnUv8mROyyKdQL5KqUDcvmf3lUBNtTQ3
-	 BnPPu4+lNWpLGIQ7rddMNRfUzDTvN/5tyudjJoxLM2+9+KRQIb1tY5xunqtxIzrXaHw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ABC331F000DA;
-	Mon, 28 Dec 2026 00:37:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ai/0jlez
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEAB71F000D9;
+	Mon, 28 Dec 2026 00:41:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798418276;
-	bh=GRKNrg3P9mWZUtCJQzenyYnwca3jYVXtOfV/vxmzoTw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZTgJot0PMnnRcaYG+fc5TM6opRgk7SvAGB+d8rSwI/AyJ36AaWj/ifa1JJMM23D54
-	 9ayR6QaL68OkvvxOEHdTVmri5BqBaEHzestnQXiCLV9aTkpwg1S8VeYOR69IM8vCk9
-	 GGxj/OLaLINm7PyhpU6xU+0BXcyVhhMzRo0dzZq20RnDgd2P/n049//RX3ZXZYpmcU
-	 eNBHm3Mo7+ODqbSYlkeTnG9By+jmdx/yEtcRTEDNIWr9/3lajOCr2EWsp8P+bRK3Iy
-	 jzIhVeLtHFvV43qjaVcoyuV3fTZCq4f99mSWmkUnvUUTFA2gi68N6/T+M9AXKTw2AL
-	 Xkj2ouF1GglcA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 39DE55822D;
-	Mon, 28 Dec 2026 00:37:55 +0000 (UTC)
-From: Matt Cabrices via B4 Relay <devnull+mattcabrices.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 19:37:58 -0500
-Subject: [PATCH bluetooth-next 3/3] Bluetooth: L2CAP: Fix length of frames
- whose length field is split
+	s=k20260515; t=1798418512;
+	bh=4UJ1uJvFVyWtVDUCyN6SoJ9Z5EI9Edg0BdSZyRm/3MY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ai/0jlez1+RhBi6BybmQcUG2dzYQ4RHp0HgIYmVEmmwH23lN6sgK72F801ZI3s7oh
+	 KZ7jqlLVc/DtSMCc+RqE7ksiSSAitvBzGFfdr5Y0fKGvrCiavysgzgCeejoCcYTyQx
+	 eYfsugzGa1P8w+YfNr3emp3kglBFA+qrh6SCtwmyNPUOioVDOFJmT1KfL8uc8pid2e
+	 hdmAaHvdCySDo2vjtay5gc1+8tniPPAD3GjuC8J3WOy2Bsq0o3YPmnKDUURc8dLQVj
+	 9Bo8nKO4HeRe9rsQxyzfKV6NzXpYumgMyobx1GZhN3S2IpuE2vZReZk3NLBBLmWTdu
+	 sez9zy0oJVXtA==
+Subject:
+ Re: [PATCH net] net: gso: fall back to skb_segment for a misplaced csum_start
+From: netdev-bot+sashiko@kernel.org
+To: xmei5@asu.edu
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, nbd@nbd.name,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ co+827bbd373380a2af@bugs.sh, stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 00:41:51 +0000
+Message-ID: <179841851127.179043.14660182369014960443@kernel.org>
+In-Reply-To: <20261224002314.3266624-1-xmei5@asu.edu>
+References: <20261224002314.3266624-1-xmei5@asu.edu>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,71 +64,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-bluetooth-l2cap-reassembly-v1-3-d57f96131c07@gmail.com>
-References: <20261227-bluetooth-l2cap-reassembly-v1-0-d57f96131c07@gmail.com>
-In-Reply-To: <20261227-bluetooth-l2cap-reassembly-v1-0-d57f96131c07@gmail.com>
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Haipeng Lin <jimmie.lin@gmail.com>, Matt Cabrices <mattcabrices@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798418275; l=1661;
- i=mattcabrices@gmail.com; s=20261227; h=from:subject:message-id;
- bh=Je2awZX/cL3svrJ3JSDT0yXhquTjf1vYEC8BeEuMbnY=;
- b=BB7Qb/Sm/4fFr0JocKS9Jb0dgRhShe/YiPDR55RSVscmNV6IieBO59hu0vdM6gbwvqFsrmf3c
- kzk17D0ERMED5syCsZfhTIVoOf4bBAS9Hjlo2IpchZp29ExkRO3h6ZX
-X-Developer-Key: i=mattcabrices@gmail.com; a=ed25519;
- pk=O3EYwFJ6RGuQV3rCuhEBLpdFyMKFDsZy/HLXUaj1LU8=
-X-Endpoint-Received: by B4 Relay for mattcabrices@gmail.com/20261227 with
- auth_id=2005
-X-Original-From: Matt Cabrices <mattcabrices@gmail.com>
-Reply-To: mattcabrices@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Matt Cabrices <mattcabrices@gmail.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-If the first fragment of a frame has only one of the two bytes of the
-length field, l2cap_recv_len() reads the rest from the next one. If the
-frame does not fit into the buffer, it allocates a larger one and copies
-the length field, but the size that it asks for leaves these two bytes
-out. So conn->rx_len is two bytes too short, the last fragment is "too
-long", and the frame is lost.
+Critical: 0 · High: 3 · Medium: 0 · Low: 1
 
-Ask for the whole frame, with the complete header.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Tested in QEMU and on an MT6835 tablet, with a virtual controller and
-frames of 3000 and 65531 to 65535 bytes on the signaling channel, which
-have to be answered with a command reject. Without
-this patch the answer is missing if the length field is split, and only
-then.
+- [High] The fix is incomplete because the new test in
+  skb_gso_fraglist_ok() (include/net/gso.h:72-74) validates only…
+- [High] The new false return in skb_gso_fraglist_ok()
+  (include/net/gso.h:72-74) treats every CHECKSUM_PARTIAL head whose…
+- [High] The new test checks csum_start against the transport header on
+  the head skb only, but skb_segment_list() can make the two diverge on…
+- [Low] net: gso: inaccurate Fixes trailer citing 89add40066f9
 
-Found by Gemini 4 Neon (Google) in a review. Patch, test and changelog
-written with Claude (Anthropic).
+--
 
-Fixes: 4d7ea8ee90e4 ("Bluetooth: L2CAP: Fix handling fragmented length")
-Cc: Haipeng Lin <jimmie.lin@gmail.com>
-Signed-off-by: Matt Cabrices <mattcabrices@gmail.com>
----
- net/bluetooth/l2cap_core.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+net: gso: fall back to skb_segment for a misplaced csum_start
 
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 70c82717c..d1773393a 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -8607,8 +8607,7 @@ static int l2cap_recv_len(struct l2cap_conn *conn, struct sk_buff *skb)
- 	conn->rx_skb = NULL;
- 
- 	/* Reallocates rx_skb using the exact expected length */
--	len = l2cap_recv_frag(conn, rx_skb,
--			      len + (L2CAP_HDR_SIZE - L2CAP_LEN_SIZE));
-+	len = l2cap_recv_frag(conn, rx_skb, len + L2CAP_HDR_SIZE);
- 	kfree_skb(rx_skb);
- 
- 	return len;
+This commit adds a test to skb_gso_fraglist_ok() so that a CHECKSUM_PARTIAL
+fraglist skb whose csum_start does not point at the transport header is no
+longer passed to skb_segment_list(). Such skbs take the skb_segment()
+fallback instead. The goal is to stop lco_csum() from reading out of bounds
+on frag_list members that inherited a bad csum_start from the head.
+
+> diff --git a/include/net/gso.h b/include/net/gso.h
+> index 6cf6a6dee234c..df7f20e0af92d 100644
+> --- a/include/net/gso.h
+> +++ b/include/net/gso.h
+> @@ -69,6 +69,10 @@ static inline bool skb_gso_fraglist_ok(const struct sk_buff *skb,
+>  	    !can_checksum_protocol(features, proto))
+>  		return false;
+>  
+> +	if (skb->ip_summed == CHECKSUM_PARTIAL &&
+> +	    skb_checksum_start(skb) != skb_transport_header(skb))
+
+[Severity: Low]
+This isn't a bug in the code, but is the first Fixes: tag accurate?
+
+    Fixes: 89add40066f9 ("net: drop bad gso csum_start and offset in
+    virtio_net_hdr")
+
+That commit added the csum_start versus transport header tests to
+tcp_gso_segment() and __udp_gso_segment(), and the csum_offset
+validation for GSO packets in virtio_net_hdr_to_skb(). It did not touch
+tcp4_gso_segment(), tcp6_gso_segment() or skb_segment_list(), so it does
+not appear to have introduced the fraglist problem described in the
+commit message.
+
+The unchecked fraglist paths look older than that:
+
+  - For TCP, the early return into __tcp4_gso_segment_list() and
+    __tcp6_gso_segment_list() came with bee88cd5bd83 ("net: add support
+    for segmenting TCP fraglist GSO packets").
+
+  - For UDP, CHECKSUM_PARTIAL has been preserved on fraglist GRO skbs
+    since f0b8c3034556 ("udp: do not transition UDP GRO fraglist partial
+    checksums to unnecessary"), on top of 9fd1ff5d2ac7 ("udp: Support
+    UDP fraglist GRO/GSO."). b128ed5ab273, which is already cited, then
+    exempted SKB_GSO_FRAGLIST from the __udp_gso_segment() test.
+
+The sibling test in skb_gso_fraglist_ok() from ab5b219a7340 ("net: gso:
+fall back to skb_segment when fraglist cannot satisfy checksum") cited
+9fd1ff5d2ac7 and bee88cd5bd83.
+
+Since this is also marked for stable, a tag pointing at the wrong commit
+can mislead the tooling and people deciding which trees need the
+backport.
+
+Would it make sense to replace the 89add40066f9 tag with bee88cd5bd83
+for the TCP side, and to add f0b8c3034556 next to b128ed5ab273 for the
+UDP side? If 89add40066f9 was cited on purpose, could the commit message
+explain how it contributes to the fraglist case?
+
+[Severity: High]
+Should this test in skb_gso_fraglist_ok() also validate csum_offset? It is
+controlled by the source in the same way as csum_start, and
+skb_segment_list() copies it from the head to every frag_list member through
+__copy_skb_header().
+
+For a packet with VIRTIO_NET_HDR_GSO_NONE and NEEDS_CSUM,
+__virtio_net_hdr_to_skb() only relies on skb_partial_csum_set(), which bounds
+the offset against that packet's own linear length:
+
+net/core/skbuff.c:skb_partial_csum_set() {
+    ...
+	if (unlikely(csum_start >= U16_MAX || csum_end > skb_headlen(skb))) {
+    ...
+}
+
+udp_gro_receive_segment() and tcp_gro_receive() then compare ip_summed and
+csum_level when merging a shorter last packet, but not csum_offset.
+
+Take a head of about 1450 linear bytes with csum_start equal to its transport
+header and csum_offset around 1400. It passes the new test, and a much
+shorter last member inherits the same csum_offset.
+
+If that member goes out through a GRE device with checksums enabled that
+segments before xmit, can this still read past the end of the member's skb
+head?
+
+gre_build_header()
+  lco_csum()
+	partial = ~csum_unfold(*(__force __sum16 *)(csum_start +
+						    skb->csum_offset));
+
+This looks like the same dereference as in the KASAN report, reached through
+a different virtio_net_hdr field. The two bytes read are also folded into the
+transmitted outer GRE checksum.
+
+Could the gate also require csum_offset to match
+offsetof(struct udphdr, check) or offsetof(struct tcphdr, check), depending
+on gso_type? The UDP and TCP fallbacks already rewrite csum_offset.
+
+[Severity: High]
+Is checking only the head skb in skb_gso_fraglist_ok() enough here?
+skb_segment_list() can make csum_start and transport_header diverge on each
+member even when they are equal on the head:
+
+net/core/skbuff.c:skb_segment_list() {
+    ...
+		len_diff = skb_network_header_len(nskb) - skb_network_header_len(skb);
+		__copy_skb_header(nskb, skb);
+
+		skb_headers_offset_update(nskb, skb_headroom(nskb) - skb_headroom(skb));
+		nskb->transport_header += len_diff;
+    ...
+}
+
+len_diff is applied to transport_header but not to csum_start.
+
+If the head's IPv6 header chain grew after GRO, len_diff is negative. This
+can happen with inline SRv6 insertion in __seg6_do_srh_inline() or IOAM6
+insertion in ioam6_do_inline(). Both push the new header on the head only,
+and neither sets SKB_GSO_DODGY or skb->encapsulation, so the head still
+passes every test in this function.
+
+Each member then ends up with:
+
+    csum_start = transport_header + inserted header length
+
+On a GRE device with checksums enabled that segments before xmit, would
+lco_csum() then read the checksum field from the wrong place and run
+csum_partial() up to the wrong csum_start?
+
+For a short member that goes past the packet data, and with a large enough
+inserted header it could go past the slab object. On other checksum offload
+devices, the checksum would be computed from and stored at the wrong offset.
+No malformed csum_start from the source is needed for this.
+
+Could skb_segment_list() re-derive csum_start from the member's final
+transport_header? Alternatively, could the gate reject skbs whose head and
+frag_list network header lengths differ? The second option would also cover
+the members not receiving the inserted extension header.
+
+> +		return false;
+
+[Severity: High]
+Can this return false cause a regression for valid UDP tunnel traffic, where
+csum_start points at an inner L4 header?
+
+A virtio guest sending VXLAN or Geneve with inner checksum offload exports
+the inner csum_start through virtio_net_hdr_from_skb(). On the host, a
+packet without a tunnel GSO type keeps skb->encapsulation at 0, so this
+guard in udp_gro_receive() does not stop it from being aggregated:
+
+	if (skb->encapsulation)
+		goto out;
+
+With rx-gro-list enabled, no local tunnel socket and a non-zero outer UDP
+checksum, equal-sized packets are merged into a fraglist skb. At GSO time
+csum_start is not the outer transport header, so the new test sends the skb
+to the fallback:
+
+net/ipv4/udp_offload.c:__udp_gso_segment() {
+    ...
+		gso_skb->csum_start = skb_transport_header(gso_skb) - gso_skb->head;
+		gso_skb->csum_offset = offsetof(struct udphdr, check);
+		gso_skb->ip_summed = CHECKSUM_PARTIAL;
+    ...
+}
+
+This replaces the pending inner checksum request without resolving it first.
+
+Would each segment then be sent with only the pseudo-header seed in its inner
+checksum field, under a valid outer UDP checksum, so that the receiver drops
+the inner packet?
+
+Before this patch, on an egress device that passes can_checksum_protocol(),
+skb_segment_list() kept the inner csum_start and csum_offset on each member
+and the checksum was completed later.
+
+The commit message says:
+
+> Returning false rather than -EINVAL keeps the packet: every fallback
+> path re-derives csum_start before anything reads it
+
+In this case, doesn't re-deriving csum_start discard the checksum the source
+asked for?
+
+Could the pending checksum be resolved per member before the fallback, for
+example with skb_checksum_help(), or could such packets be kept out of
+fraglist aggregation in GRO?
+
+> +
+>  	return true;
+>  }
+>
 
 -- 
-2.98.0
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224002314.3266624-1-xmei5%40asu.edu
