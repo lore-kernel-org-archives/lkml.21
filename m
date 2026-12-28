@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798491023;
-	b=AU7sfi9jLcPckRvQpyUsVuMj0eq74tO2aJKr1xP/gevJMnHXvrq8Rn/BYZLVcU6vPLU/
-	 2QiCtwd57rOw/yUwW9tETHRuyRHHTm8smvaE8NOys9YYISuOn191yyzcqGG4EZE6KporF
-	 xCqf4yI30ZFFi6HrZJ0YQ1c1mxb13qv34EmbHjHZKRn7vrFGDHScV9I9XPUoSv9sjB7Hu
-	 tY9CoJfvEGa07rfYe3OskIbCXbUo/VA47aZiJeqUhd/933d8wsSWjrrtuKEc6SBuC8KeE
-	 bmdEROGF/4C1rkOWag1/z2X9TsluBkP9za91rkVzvPlFSEUC6cmscvHFHUqdo5oSQlw==
+	t=1798491055;
+	b=eaqjiL6H+Rnw3EwxkXTed3kUpabOH8iGoTyp3dXXmbi++oDaTzavIJxs2FqEjFlW6Tej
+	 KR0wIi/SzbNPvjOijbfu+vXbqz/TkAbFn4toa8qS6oFvfgloRX592+IXWmPHaaolXOyWq
+	 Bs+BpjDIS0lAXVmDxr5xd5wasM0nhdDhx2zj903/VpGpn3dVk9NsoPeGV5H9qqDOKnn/x
+	 9xjlR2BNOt1EvqJ9kpAMWUYMsWSBJbIzdjcH4xsZF+ONJuNiUkmaFYzVLUoevlc23XiOb
+	 8gelUhokQgoMLztulxQEr/03zF6BJvTvMDVz2fRzaRPoC/E5xi5727sZNVJYjxektlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491055;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=DdR+ynoTUCADhPWH90sXD37+h4GI6Awkkq4Bv3c26gs=;
-	b=E+mrHkOTjJnlygPGqqzFBEDU1G4OLz5oWvkgWNMFkI5DYcwjwJBP30nMZAPHFSSmI0WU
-	 e4IxU0rZW5p8h+ttjk6Fvbf5CI+QYJGu496qTch+pG9MWXxJAjHRF/PwEfxg9uhBqbjEH
-	 +8fX5u592A8d5ewVDjlcrEt42slepgnU9C+LmQImaOKCnCkSEgpDarWiY9sM30kavAcL7
-	 Qb3ko+SMgXQkLBwldAbQvtj1WCxn/FNRrKBf4bYnZ7L1BqShK1ZxlId1Ic7HKny45eTWS
-	 CjZZIqgqhVnPiFBoE3uGa9tcIECXlNgTcKT8lrlndEU/6G1DiSuBvhCv8sVZX0ZBvvg==
+	bh=19KVq9Z5CbjyVOz5R4kiF02DnOtwe+UorSg2A4wPI2c=;
+	b=1b1bM16uVgNp0KiVNrIbY4tmxeklHe0c/VGS06aDAoHWGKL8SUvEG7ntG1p8y4WevHcc
+	 ckvjNTtaoqWKU/V1go12oJuunfwqsRQI8cJp8tjw/AEc5n7D9cHtTnI2Ef/SnD5YjzNPc
+	 lNnjXojiFRBXpFDug+3n9G6zDCyrXoFxfy7ryCErZMCYr0ZJJ3RoMLr+Pt8zzmsiLMljG
+	 1VC5nAWJ3jjRlXxPrW5532JlURrelqTBLfEObAl4Ffr48q6bx9XpneCtRJwgMm7YQQciF
+	 eODAPuc9JnKvranCMsCJsIRJnBI+sTvVlX1z0o6Yq5YEmiXsvvw7eKq+hEQoeUam7Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=BeoN8Xew;
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 738AA606A31F;
-	Mon, 28 Dec 2026 20:50:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 738AA606A31F
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=p36rxs0n;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF54A606A31F;
+	Mon, 28 Dec 2026 20:50:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF54A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=BeoN8Xew
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=p36rxs0n
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=DdR+y
-	noTUCADhPWH90sXD37+h4GI6Awkkq4Bv3c26gs=; b=BeoN8XewQV+a+KPCBmncZ
-	lDBBIdsWLueZzuG76hItAH9er2hk+Vz4JGvZt0B/Y2wTVDVvbcCBz7AhYpIMiZE7
-	PHq+a+3S+2gkP+MFcoDAMUfdS51858mDTmQe/J50L/CZSJUHAKO7umTKgMslCHDU
-	i8rgzwrRVbqbMfzLbMUiQY=
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=19KVq
+	9Z5CbjyVOz5R4kiF02DnOtwe+UorSg2A4wPI2c=; b=p36rxs0nnOhVW5u0MIHt6
+	r9tl++b5uUSSe31QZrJaZy2cNMBdiUhpyRxz+UFiqNxkbHdwYEqULyVi3fjtFqNI
+	9amxykgSDoh1FsJE0ktYhQv/1Ul+z67pxKcWMXh3vIfX8KbWyPGuypVHG/NARxGf
+	wGeWPRA1dHsvqzMr3ihKxg=
 Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web2 (Coremail) with UTF8SMTPA id yQQGZQDHILaGyzJr78gqAA--.20199S2;
-	Tue, 29 Dec 2026 04:50:14 +0800 (CST)
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQD3e7edyzJrxw1TAA--.37690S2;
+	Tue, 29 Dec 2026 04:50:37 +0800 (CST)
 From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Nihar Panda <niharp@linux.ibm.com>,
-	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	linux-s390@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
+To: Chris Snook <chris.snook@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Zekun Shen <bruceshenzk@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] scsi: zfcp: Take erp_lock before port_list_lock on incoming events
-Date: Tue, 29 Dec 2026 04:50:07 +0800
-Message-ID: <20261228205007.69372-1-wang-p23@mails.tsinghua.edu.cn>
+Subject: [PATCH net] net: alx: Cancel link and reset work after dropping the mutex
+Date: Tue, 29 Dec 2026 04:50:33 +0800
+Message-ID: <20261228205033.69420-1-wang-p23@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,10 +65,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yQQGZQDHILaGyzJr78gqAA--.20199S2
-X-Coremail-Antispam: 1UD129KBjvJXoW3Ww4xCw1fKr47XFykCrW5GFg_yoW7uF1UpF
-	s3tFyay3yjvay09r43AFWDCr4Fgw4F93y0yayjkw1S9FyUJF1avr9rJasa9F90yr1DW3sr
-	AFZ0q3WDAFnrJrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:yAQGZQD3e7edyzJrxw1TAA--.37690S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxuFy5tr4fKrWUXr1DCF1UGFg_yoW5Gr4kpF
+	sxG3yUtrW0qrW0qw1DKr4kZFySgw43ta9rCryxGa95u3Z3JF4jkrWUtF409rW5K3yvvr4a
+	yF45Z347Zrn8JaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUBCb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
 	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
@@ -85,148 +84,80 @@ X-Coremail-Antispam: 1UD129KBjvJXoW3Ww4xCw1fKr47XFykCrW5GFg_yoW7uF1UpF
 	IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUVqg4UUUUU
 X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/
 
-The RSCN, WWPN and port-closed handlers can request port recovery
-while holding port_list_lock for reading. The recovery helpers take
-erp_lock for writing, reversing the order used by adapter recovery.
+Commit e89df5c4322c ("net: alx: fix race condition in alx_remove")
+moved synchronous work cancellation into __alx_stop() to keep the
+workers from using freed NAPI queues. Both stop and suspend now call
+__alx_stop() with alx->mtx held. A worker waiting for that mutex
+cannot finish while the caller waits in cancel_work_sync().
 
-For example, commit 242ec1455151 ("scsi: zfcp: fix scsi_eh host reset
-with port_forced ERP for non-NPIV FCP devices") added a path where
-the SCSI error handler holds erp_lock and tries to read the port
-list. On s390 this process-context reader can queue behind a writer
-such as zfcp_sysfs_port_remove_store(). The writer waits for the
-incoming event handler, which in turn waits for erp_lock.
+Keep teardown under the mutex. Once alx_free_napis() clears
+qnapi[0], a worker acquiring the mutex can tell that the queues
+are gone and skip the link check or reset. Drain both work items
+after releasing the mutex in the stop and suspend paths.
 
-For an RSCN, take erp_lock before walking the list and use the
-internal port reopen helper. For individual ports, hold a device
-reference across the recovery request and release port_list_lock
-before taking erp_lock.
+Kernels predating commit 4a5fe57e7751 ("alx: use fine-grained locking
+instead of RTNL") need a different backport as the workers there
+take RTNL.
 
-Fixes: ecf0c7721b10 ("[SCSI] zfcp: Replace global config_lock with local list locks")
+Fixes: e89df5c4322c ("net: alx: fix race condition in alx_remove")
 Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
 ---
- drivers/s390/scsi/zfcp_erp.c | 17 +++++++++++++++++
- drivers/s390/scsi/zfcp_ext.h |  2 ++
- drivers/s390/scsi/zfcp_fc.c  | 28 ++++++++--------------------
- drivers/s390/scsi/zfcp_fsf.c | 10 ++++++++--
- 4 files changed, 35 insertions(+), 22 deletions(-)
+ drivers/net/ethernet/atheros/alx/main.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/s390/scsi/zfcp_erp.c b/drivers/s390/scsi/zfcp_erp.c
-index adfe15f5cb42..9b646d51646b 100644
---- a/drivers/s390/scsi/zfcp_erp.c
-+++ b/drivers/s390/scsi/zfcp_erp.c
-@@ -654,6 +654,23 @@ void zfcp_erp_port_forced_reopen_all(struct zfcp_adapter *adapter,
- 	write_unlock_irqrestore(&adapter->erp_lock, flags);
- }
+diff --git a/drivers/net/ethernet/atheros/alx/main.c b/drivers/net/ethernet/atheros/alx/main.c
+index 3ca69fd14a5c..efdc0a5f9b20 100644
+--- a/drivers/net/ethernet/atheros/alx/main.c
++++ b/drivers/net/ethernet/atheros/alx/main.c
+@@ -1259,10 +1259,6 @@ static void __alx_stop(struct alx_priv *alx)
+ 	lockdep_assert_held(&alx->mtx);
  
-+void zfcp_erp_port_reopen_disconnected(struct zfcp_adapter *adapter,
-+				       int clear, char *dbftag)
-+{
-+	unsigned long flags;
-+	struct zfcp_port *port;
-+
-+	write_lock_irqsave(&adapter->erp_lock, flags);
-+	read_lock(&adapter->port_list_lock);
-+	list_for_each_entry(port, &adapter->port_list, list) {
-+		if (port->d_id)
-+			continue;
-+		_zfcp_erp_port_reopen(port, clear, dbftag);
-+	}
-+	read_unlock(&adapter->port_list_lock);
-+	write_unlock_irqrestore(&adapter->erp_lock, flags);
-+}
-+
- static void _zfcp_erp_port_reopen_all(struct zfcp_adapter *adapter,
- 				      int clear, char *dbftag)
- {
-diff --git a/drivers/s390/scsi/zfcp_ext.h b/drivers/s390/scsi/zfcp_ext.h
-index cafdeaf29195..627caab2c003 100644
---- a/drivers/s390/scsi/zfcp_ext.h
-+++ b/drivers/s390/scsi/zfcp_ext.h
-@@ -78,6 +78,8 @@ extern void zfcp_erp_port_shutdown(struct zfcp_port *, int, char *);
- extern void zfcp_erp_port_forced_reopen(struct zfcp_port *, int, char *);
- extern void zfcp_erp_port_forced_reopen_all(struct zfcp_adapter *adapter,
- 					    int clear, char *dbftag);
-+void zfcp_erp_port_reopen_disconnected(struct zfcp_adapter *adapter,
-+				       int clear, char *dbftag);
- extern void zfcp_erp_set_lun_status(struct scsi_device *, u32);
- extern void zfcp_erp_clear_lun_status(struct scsi_device *, u32);
- extern void zfcp_erp_lun_reopen(struct scsi_device *, int, char *);
-diff --git a/drivers/s390/scsi/zfcp_fc.c b/drivers/s390/scsi/zfcp_fc.c
-index 05d081297879..12ec54fa9ebd 100644
---- a/drivers/s390/scsi/zfcp_fc.c
-+++ b/drivers/s390/scsi/zfcp_fc.c
-@@ -272,18 +272,9 @@ static void zfcp_fc_incoming_rscn(struct zfcp_fsf_req *fsf_req)
- 
- 	if (no_entries > 1) {
- 		/* handle failed ports */
--		unsigned long flags;
--		struct zfcp_port *port;
+ 	alx_free_irq(alx);
 -
--		read_lock_irqsave(&adapter->port_list_lock, flags);
--		list_for_each_entry(port, &adapter->port_list, list) {
--			if (port->d_id)
--				continue;
--			zfcp_erp_port_reopen(port,
--					     ZFCP_STATUS_COMMON_ERP_FAILED,
--					     "fcrscn1");
--		}
--		read_unlock_irqrestore(&adapter->port_list_lock, flags);
-+		zfcp_erp_port_reopen_disconnected(adapter,
-+						  ZFCP_STATUS_COMMON_ERP_FAILED,
-+						  "fcrscn1");
- 	}
+-	cancel_work_sync(&alx->link_check_wk);
+-	cancel_work_sync(&alx->reset_wk);
+-
+ 	alx_halt(alx);
+ 	alx_free_rings(alx);
+ 	alx_free_napis(alx);
+@@ -1367,6 +1363,9 @@ static int alx_stop(struct net_device *netdev)
+ 	__alx_stop(alx);
+ 	mutex_unlock(&alx->mtx);
  
- 	for (i = 1; i < no_entries; i++) {
-@@ -300,17 +291,14 @@ static void zfcp_fc_incoming_rscn(struct zfcp_fsf_req *fsf_req)
- 
- static void zfcp_fc_incoming_wwpn(struct zfcp_fsf_req *req, u64 wwpn)
- {
--	unsigned long flags;
- 	struct zfcp_adapter *adapter = req->adapter;
- 	struct zfcp_port *port;
- 
--	read_lock_irqsave(&adapter->port_list_lock, flags);
--	list_for_each_entry(port, &adapter->port_list, list)
--		if (port->wwpn == wwpn) {
--			zfcp_erp_port_forced_reopen(port, 0, "fciwwp1");
--			break;
--		}
--	read_unlock_irqrestore(&adapter->port_list_lock, flags);
-+	port = zfcp_get_port_by_wwpn(adapter, wwpn);
-+	if (port) {
-+		zfcp_erp_port_forced_reopen(port, 0, "fciwwp1");
-+		put_device(&port->dev); /* undo zfcp_get_port_by_wwpn() */
-+	}
- }
- 
- static void zfcp_fc_incoming_plogi(struct zfcp_fsf_req *req)
-diff --git a/drivers/s390/scsi/zfcp_fsf.c b/drivers/s390/scsi/zfcp_fsf.c
-index 1ea6ab720fc0..2b52224edd79 100644
---- a/drivers/s390/scsi/zfcp_fsf.c
-+++ b/drivers/s390/scsi/zfcp_fsf.c
-@@ -107,16 +107,22 @@ static void zfcp_fsf_status_read_port_closed(struct zfcp_fsf_req *req)
- 	unsigned long flags;
- 	struct fsf_status_read_buffer *sr_buf = req->data;
- 	struct zfcp_adapter *adapter = req->adapter;
--	struct zfcp_port *port;
-+	struct zfcp_port *port, *found = NULL;
- 	int d_id = ntoh24(sr_buf->d_id);
- 
- 	read_lock_irqsave(&adapter->port_list_lock, flags);
- 	list_for_each_entry(port, &adapter->port_list, list)
- 		if (port->d_id == d_id) {
--			zfcp_erp_port_reopen(port, 0, "fssrpc1");
-+			if (get_device(&port->dev))
-+				found = port;
- 			break;
- 		}
- 	read_unlock_irqrestore(&adapter->port_list_lock, flags);
++	cancel_work_sync(&alx->link_check_wk);
++	cancel_work_sync(&alx->reset_wk);
 +
-+	if (found) {
-+		zfcp_erp_port_reopen(found, 0, "fssrpc1");
-+		put_device(&found->dev);
-+	}
+ 	return 0;
  }
  
- void zfcp_fsf_fc_host_link_down(struct zfcp_adapter *adapter)
+@@ -1377,7 +1376,8 @@ static void alx_link_check(struct work_struct *work)
+ 	alx = container_of(work, struct alx_priv, link_check_wk);
+ 
+ 	mutex_lock(&alx->mtx);
+-	alx_check_link(alx);
++	if (alx->qnapi[0])
++		alx_check_link(alx);
+ 	mutex_unlock(&alx->mtx);
+ }
+ 
+@@ -1386,7 +1386,8 @@ static void alx_reset(struct work_struct *work)
+ 	struct alx_priv *alx = container_of(work, struct alx_priv, reset_wk);
+ 
+ 	mutex_lock(&alx->mtx);
+-	alx_reinit(alx);
++	if (alx->qnapi[0])
++		alx_reinit(alx);
+ 	mutex_unlock(&alx->mtx);
+ }
+ 
+@@ -1911,6 +1912,9 @@ static int alx_suspend(struct device *dev)
+ 	mutex_lock(&alx->mtx);
+ 	__alx_stop(alx);
+ 	mutex_unlock(&alx->mtx);
++
++	cancel_work_sync(&alx->link_check_wk);
++	cancel_work_sync(&alx->reset_wk);
+ 	rtnl_unlock();
+ 
+ 	return 0;
 
