@@ -1,64 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462775;
-	b=FERGdzDq4Xp235kJY2j+CkIYoc+/eO4t/nTKLEw4giITAaBkbs1ha7JLKNMD5phNKtsB
-	 Ep/9Kk+IN4bRccSG0W42feyBDCeB48cbM5jmcmIX/6kx9fHBbRtgmHb0JZxFi0GA07h3e
-	 rLL1C6u0yJuNf8wMTxLxFTVhSXQNCcoZhk1umRidwM20KgFbp4RrKCyj21+tygR0CdEJD
-	 G7DbANkuaJJ4IeF4MmZrndIcifk2X7d/ujf4nik1AHh0Ld0NEpSNMGsLN5VKQkPPGxfE8
-	 faf7eXkhmCWtPuBiSJ7kKTeJGAW0ELKCVkAZ8rhxpPUmGEdzMlumeN+j750V654iBTA==
+	t=1798462801;
+	b=5PUcUyGbVPuc4Xt8PSvYWNr0PQJ2L/2ESZh7BViaS4+PPMuLgM0zQxvieDyuBRrxiOfV
+	 FtBrQ2u+QMMDu7gVIdo1vVlYyzVstngfr0op5diWIJclTXW0jv2fGIJZ+tisS9aCN7F5j
+	 /Qym/Y5FMDNmnoC2wUo6g5Zw6aTo+7VdG8se4zwKAWVyBv2yJvjd1zCHy1U1QjPf0z3Ij
+	 LGa8XwFBjnZ2fUEaMP27QZ4qt36fRNCP4OMbH1yswP5sPd7szdE+/j5TCVN2H2wvjdOHu
+	 v5wOXzglTmlTGipyDjtEf+Xp4iw6KhnaJH5VRFKeEqfSW/ngIktRXTFmamzqr+Afdyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462775;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=If1o1Jvuzs5DdIwzb4C+TVCuK9IN+E6D1LCWGqwyFGo=;
-	b=YZJyHX0SKWgMDIYexZCqx+9/b3G4XN6SGIMVFrSeTcu2nz4A4jPqiphpE+THrW8NKQlE
-	 2LCji5girbiJixQeXhbEkpoxPqOmWc8L5flOcVBwTdS5YSkjswfAcZcIdpyvVbWyFIFol
-	 2KrbCXmkrwERDT6z49Lb3RHHbiIMV0fBA4pG9l2IChcmWIPz7syIIeH8TdY1aZbI70OaS
-	 3+lc2oTjPRlTp17gK+cxayaa70Q51a9IHTTEJJuedRoE1J9bA+yx+D3rbBmcE+zfWi3/t
-	 NZsTj+lgjqtRicqFrhXKcZR7932V+h1p28rMO6m3jtqmiG3Sj94xdB+wrmLSEiV6Osg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462801;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=gOeKprM+1rdAPrPi9twRbH411/ypdoZqOrj9DFs/nkg=;
+	b=E3ilaBAe5zLHbjeSjz/E7XNLRvsC3eVfqK73iVUTzAIMu7yXuH/6o5joYfIridY3ElXP
+	 Cpxyy1CyNcGdFghvnW3Mjy8DTN/0KhKr0DwEdCDkda7lJ76nBIgn19DNGJ472K+1WqvX5
+	 siJjaVBSaQiXOLHqQiYNVjAC5RpzBlwvtj7MLLgLOS5qX8Tdst0eSwukSiGXMN6Ytb3eS
+	 ZLGINDpDhs8AQe/UCcfJq8cjKWSS+l4x8t9XJQZF4tdLGN3hKpZAfrnxrt5FaNzMMqON/
+	 /6lnknBZxf1smWqjqmbPTNrPO8loo/4i5c8RJ8j8FzIhWwLBOtY+cLjTSDr45TBLHmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Zm5WAAAR;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nie0rNRB;
+	arc=none smtp.remote-ip=95.215.58.145
+Received: from out-145.mta1.migadu.com (out-145.mta1.migadu.com [95.215.58.145])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7787606A682;
-	Mon, 28 Dec 2026 12:59:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7787606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2419606A687
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:00:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2419606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Zm5WAAAR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=If
-	1o1Jvuzs5DdIwzb4C+TVCuK9IN+E6D1LCWGqwyFGo=; b=Zm5WAAAR5/e7R52L0i
-	0kVIL5tjiYvSbEww60+soKsyKLCsw8Bm/ylnWnd2KyYGDVwR2fuvXo7vZW1+pQGN
-	aHVWqHe69oDvHv1iSlJ7cmILnM2JMzhD80CjTP9inVjiCzE+DngeJK1opEbm99zC
-	9VWzfzLHx7Lj1HHQpPqxhLfgc=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3X9YiXTJrFRKgRg--.64863S2;
-	Mon, 28 Dec 2026 20:59:14 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: vikash.garodia@oss.qualcomm.com
-Cc: dikshita.agarwal@oss.qualcomm.com,
-	abhinav.kumar@linux.dev,
-	bod@kernel.org,
-	mchehab@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/1] media: iris: fix SM8250 HFI Gen1 decode EOS and add VA-API support
-Date: Mon, 28 Dec 2026 20:59:10 +0800
-Message-ID: <20261228125910.4171-1-riverzhou2000@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <river-08-media-cover-20261228@163.com>
-References: <river-08-media-cover-20261228@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Nie0rNRB
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=XBwk5Vzudi9SIY6uUl/BLpgLN8LeBRa26KN0Tzdyruo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798462799; v=1; x=1799067599;
+ b=Nie0rNRBFbyoBB+ZbRE/EwcmO49AbnBcvesg/Fu2c4o1Oy6lKCf1kfHoG5HdBpCwfE1Oum63
+ hsfFHAVwMVJauvxR4iL/NUNvWy6xGnz8zb5MtDx1NWUiKk13kA4BF5jDY9SYMP0X9eSD8Ch32/9
+ Q/yJWuEyjY+8WDVhUOtTMIDM=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id daf9deb9c080ea18;
+	Mon, 28 Dec 2026 12:59:59 +0000
+X-Mizu-Trace-ID: daf9deb9c080ea18
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 28 Dec 2026 20:59:50 +0800
+From: Weijie Yuan <weijie.yuan@linux.dev>
+To: Alex Shi <alexs@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Dongliang Mu <dzm91@hust.edu.cn>,
+	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 09/38] docs/zh_TW: process: sync code-of-conduct.rst with the
+ English original
+Message-ID: <0c53c7f052e2c9befc5ed83a9090e29d10f61526.1798459083.git.wy@wyuan.org>
+References: <cover.1798459083.git.wy@wyuan.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,307 +66,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X9YiXTJrFRKgRg--.64863S2
-X-Coremail-Antispam: 1Uf129KBjvAXoW3CF15tryfJrWfKr4rKrWUXFb_yoW8JFyUto
-	W3XF4FvayrGr47Ga4Utr1kJFWaqwnYg3yfJ3yS9F98AFs7XrsakayUKwsruF4Fkr1rCasr
-	ZF4UZr10qa1kXa4rn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUwMKuUUUUU
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wLGymsyXSLvOgAA3W
+In-Reply-To: <cover.1798459083.git.wy@wyuan.org>
 
-The Lenovo Y700 SM8250 Venus firmware needs a NULL EOS input address for H.264/HEVC, tolerates the separate drain marker, and can emit a duplicate zero-length capture completion after LAST. Handle those without moving the session to ERROR.
+From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-Add the DISPLAY_DELAY controls, HFI output-order property and larger capture pool required by qcom-va-driver. Also teach the Gen1 decoder the 0x20002 bit-depth value and P010/TP10 buffer formats so HEVC Main10 and VP9 profile 2 decode correctly.
+The translation carried no "update to commit" marker.  A
+section-by-section comparison against the current English text shows
+that every section is present, including the conduct@kernel.org contact
+from commit f3f76d640141 ("Code of Conduct: Change the contact email
+address") and the Interpretation section from commit f7e585843217 ("Code
+of Conduct: Provide links between the two documents"), but the text was
+still a mechanical conversion of zh_CN:
+
+- fix leftover mainland terms (內核, 社區, 項目, 代碼, 信息, 文檔, 通過,
+  在線/離線, 帳戶) and use 為 instead of 爲
+- retranslate items whose meaning had drifted: "commits" (承諾),
+  "ethnicity" (rendered as 種族 like "race"), "socio-economic status"
+  (split into two items), "empathy", "unwelcome sexual attention or
+  advances", "physical address", "official" project e-mail address and
+  social media account, and "online or offline event"
+- restore "appropriate to the circumstances" in the Enforcement section
+- restructure the Responsibilities sentence so that "inappropriate,
+  threatening, offensive, or harmful" qualifies the behaviors for which
+  a contributor may be banned
+
+update to commit f3f76d640141 ("Code of Conduct: Change the contact
+email address")
+
+Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
+Signed-off-by: Weijie Yuan <wy@wyuan.org>
 ---
- drivers/media/platform/qcom/iris/iris_ctrls.c |  8 ++++
- .../media/platform/qcom/iris/iris_hfi_gen1.c  | 10 ++++
- .../qcom/iris/iris_hfi_gen1_command.c         | 47 ++++++++++++++++---
- .../qcom/iris/iris_hfi_gen1_defines.h         |  5 ++
- .../qcom/iris/iris_hfi_gen1_response.c        | 35 ++++++++++++--
- .../platform/qcom/iris/iris_platform_common.h |  2 +
- drivers/media/platform/qcom/iris/iris_vidc.c  |  2 +
- 7 files changed, 99 insertions(+), 10 deletions(-)
+ .../zh_TW/process/code-of-conduct.rst         | 54 +++++++++----------
+ 1 file changed, 27 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/iris/iris_ctrls.c b/drivers/media/platform/qcom/iris/iris_ctrls.c
-index 232be0cb7..a08e93f71 100644
---- a/drivers/media/platform/qcom/iris/iris_ctrls.c
-+++ b/drivers/media/platform/qcom/iris/iris_ctrls.c
-@@ -156,6 +156,10 @@ static enum platform_inst_fw_cap_type iris_get_cap_id(u32 id)
- 		return LAYER5_BITRATE_HEVC;
- 	case V4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME:
- 		return REQUEST_SYNC_FRAME;
-+	case V4L2_CID_MPEG_VIDEO_DEC_DISPLAY_DELAY:
-+		return DISPLAY_DELAY;
-+	case V4L2_CID_MPEG_VIDEO_DEC_DISPLAY_DELAY_ENABLE:
-+		return DISPLAY_DELAY_ENABLE;
- 	default:
- 		return INST_FW_CAP_MAX;
- 	}
-@@ -301,6 +305,10 @@ static u32 iris_get_v4l2_id(enum platform_inst_fw_cap_type cap_id)
- 		return V4L2_CID_MPEG_VIDEO_HEVC_HIER_CODING_L5_BR;
- 	case REQUEST_SYNC_FRAME:
- 		return V4L2_CID_MPEG_VIDEO_FORCE_KEY_FRAME;
-+	case DISPLAY_DELAY:
-+		return V4L2_CID_MPEG_VIDEO_DEC_DISPLAY_DELAY;
-+	case DISPLAY_DELAY_ENABLE:
-+		return V4L2_CID_MPEG_VIDEO_DEC_DISPLAY_DELAY_ENABLE;
- 	default:
- 		return 0;
- 	}
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
-index 0f7e7d6b2..b3d320b69 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1.c
-@@ -14,6 +14,16 @@
- #define BITRATE_STEP		100
+diff --git a/Documentation/translations/zh_TW/process/code-of-conduct.rst b/Documentation/translations/zh_TW/process/code-of-conduct.rst
+index 0266cd74a0b1..d6b253d3bac6 100644
+--- a/Documentation/translations/zh_TW/process/code-of-conduct.rst
++++ b/Documentation/translations/zh_TW/process/code-of-conduct.rst
+@@ -6,69 +6,69 @@
  
- static struct platform_inst_fw_cap inst_fw_cap_sm8250_dec[] = {
-+	{
-+		.cap_id = DISPLAY_DELAY_ENABLE,
-+		.min = 0, .max = 1, .step_or_mask = 1, .value = 0,
-+		.flags = CAP_FLAG_INPUT_PORT,
-+	},
-+	{
-+		.cap_id = DISPLAY_DELAY,
-+		.min = 0, .max = 0, .step_or_mask = 1, .value = 0,
-+		.flags = CAP_FLAG_INPUT_PORT,
-+	},
- 	{
- 		.cap_id = PIPE,
- 		/* .max, .min and .value are set via platform data */
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-index f6e9cbfcc..2a56a59fc 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-@@ -3,6 +3,9 @@
-  * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reserved.
-  */
+ .. _tw_code_of_conduct:
  
-+#include <linux/moduleparam.h>
-+#include <linux/of.h>
-+
- #include "iris_hfi_gen1.h"
- #include "iris_hfi_gen1_defines.h"
- #include "iris_instance.h"
-@@ -450,6 +453,13 @@ static int iris_hfi_gen1_session_unset_buffers(struct iris_inst *inst, struct ir
- 	return ret;
- }
+-貢獻者契約行爲準則
++貢獻者契約行為準則
+ ++++++++++++++++++
  
-+/* Lab-only A/B for the SM8250 decoder drain address. */
-+static bool iris_gen1_sm8250_null_decoder_eos = true;
-+module_param_named(sm8250_null_decoder_eos,
-+                   iris_gen1_sm8250_null_decoder_eos, bool, 0400);
-+MODULE_PARM_DESC(sm8250_null_decoder_eos,
-+                 "Lab: send a NULL HFI Gen1 EOS input address for SM8250 decode");
-+
- static int iris_hfi_gen1_session_drain(struct iris_inst *inst, u32 plane)
- {
- 	if (inst->domain == DECODER) {
-@@ -460,6 +470,11 @@ static int iris_hfi_gen1_session_drain(struct iris_inst *inst, u32 plane)
- 		ip_pkt.shdr.session_id = inst->session_id;
- 		ip_pkt.flags = HFI_BUFFERFLAG_EOS;
- 		ip_pkt.packet_buffer = 0xdeadb000;
-+		if (iris_gen1_sm8250_null_decoder_eos &&
-+		    inst->codec != V4L2_PIX_FMT_VP9 &&
-+		    of_device_is_compatible(inst->core->dev->of_node,
-+					    "qcom,sm8250-venus"))
-+			ip_pkt.packet_buffer = 0;
+ 我們的誓言
+ ==========
  
- 		return iris_hfi_queue_cmd_write(inst->core, &ip_pkt, ip_pkt.shdr.hdr.size);
- 	}
-@@ -492,6 +507,10 @@ iris_hfi_gen1_packet_session_set_property(struct hfi_session_set_property_pkt *p
- 	packet->data[0] = ptype;
+-爲了營造一個開放、友好的環境，我們作爲貢獻者和維護人承諾，讓我們的社區和參
+-與者，擁有一個無騷擾的體驗，無論年齡、體型、殘疾、種族、性別特徵、性別認同
+-和表達、經驗水平、教育程度、社會狀況，經濟地位、國籍、個人外貌、種族、宗教
+-或性身份和取向。
++為了營造一個開放、友好的環境，我們作為貢獻者和維護人員承諾，讓參與我們的專案
++和社群成為每個人都不受騷擾的體驗，無論年齡、體型、身心障礙、族裔、性別特徵、
++性別認同和表達、經驗水平、教育程度、社會經濟地位、國籍、個人外貌、種族、宗教
++或性認同和性取向。
  
- 	switch (ptype) {
-+	case HFI_PROPERTY_PARAM_VDEC_OUTPUT_ORDER:
-+		packet->data[1] = *(u32 *)pdata;
-+		packet->shdr.hdr.size += sizeof(u32);
-+		break;
- 	case HFI_PROPERTY_PARAM_FRAME_SIZE: {
- 		struct hfi_framesize *in = pdata, *fsize = prop_data;
+ 我們的標準
+ ==========
  
-@@ -833,21 +852,24 @@ static int iris_hfi_gen1_set_raw_format(struct iris_inst *inst, u32 plane)
- 		pixelformat = inst->fmt_dst->fmt.pix_mp.pixelformat;
- 		if (iris_split_mode_enabled(inst)) {
- 			fmt.buffer_type = HFI_BUFFER_OUTPUT;
--			fmt.format = HFI_COLOR_FORMAT_NV12_UBWC;
-+			fmt.format = pixelformat == V4L2_PIX_FMT_P010 ?
-+				HFI_COLOR_FORMAT_TP10_UBWC : HFI_COLOR_FORMAT_NV12_UBWC;
+-有助於創造積極環境的行爲包括：
++有助於創造積極環境的行為包括：
  
- 			ret = hfi_gen1_set_property(inst, ptype, &fmt, sizeof(fmt));
- 			if (ret)
- 				return ret;
+ * 使用歡迎和包容的語言
+ * 尊重不同的觀點和經驗
+ * 優雅地接受建設性的批評
+-* 關注什麼對社區最有利
+-* 對其他社區成員表示同情
++* 關注什麼對社群最有利
++* 對其他社群成員展現同理心
  
- 			fmt.buffer_type = HFI_BUFFER_OUTPUT2;
--			fmt.format = pixelformat == V4L2_PIX_FMT_NV12 ?
--				HFI_COLOR_FORMAT_NV12 : HFI_COLOR_FORMAT_NV12_UBWC;
-+			fmt.format = pixelformat == V4L2_PIX_FMT_P010 ? HFI_COLOR_FORMAT_P010 :
-+				(pixelformat == V4L2_PIX_FMT_NV12 ?
-+				 HFI_COLOR_FORMAT_NV12 : HFI_COLOR_FORMAT_NV12_UBWC);
+-參與者的不可接受行爲包括：
++參與者的不可接受行為包括：
  
- 			ret = hfi_gen1_set_property(inst, ptype, &fmt, sizeof(fmt));
- 		} else {
- 			fmt.buffer_type = HFI_BUFFER_OUTPUT;
--			fmt.format = pixelformat == V4L2_PIX_FMT_NV12 ?
--				HFI_COLOR_FORMAT_NV12 : HFI_COLOR_FORMAT_NV12_UBWC;
-+			fmt.format = pixelformat == V4L2_PIX_FMT_P010 ? HFI_COLOR_FORMAT_P010 :
-+				(pixelformat == V4L2_PIX_FMT_NV12 ?
-+				 HFI_COLOR_FORMAT_NV12 : HFI_COLOR_FORMAT_NV12_UBWC);
+-* 使用性意味的語言或意象以及不受歡迎的性注意或者更過分的行爲
+-* 煽動、侮辱/貶損評論以及個人或政治攻擊
++* 使用帶有性意味的語言或圖像，以及不受歡迎的性關注或性挑逗
++* 惡意挑釁、侮辱/貶損的評論以及人身或政治攻擊
+ * 公開或私下騷擾
+-* 未經明確許可，發佈他人的私人信息，如物理或電子地址。
+-* 在專業場合被合理認爲不適當的其他行爲
++* 未經明確許可，公開他人的私人資訊，如實體或電子地址
++* 在專業場合中可被合理認為不適當的其他行為
  
- 			ret = hfi_gen1_set_property(inst, ptype, &fmt, sizeof(fmt));
- 		}
-@@ -872,12 +894,14 @@ static int iris_hfi_gen1_set_format_constraints(struct iris_inst *inst, u32 plan
+ 我們的責任
+ ==========
  
- 	pconstraint.buffer_type = HFI_BUFFER_OUTPUT2;
- 	pconstraint.num_planes = 2;
--	pconstraint.plane_format[0].stride_multiples = 128;
-+	pconstraint.plane_format[0].stride_multiples =
-+		inst->fmt_dst->fmt.pix_mp.pixelformat == V4L2_PIX_FMT_P010 ? 256 : 128;
- 	pconstraint.plane_format[0].max_stride = 8192;
- 	pconstraint.plane_format[0].min_plane_buffer_height_multiple = 32;
- 	pconstraint.plane_format[0].buffer_alignment = 256;
+-維護人員負責澄清可接受行爲的標準，並應針對任何不可接受行爲採取適當和公平的
++維護人員負責澄清可接受行為的標準，並應針對任何不可接受行為採取適當和公平的
+ 糾正措施。
  
--	pconstraint.plane_format[1].stride_multiples = 128;
-+	pconstraint.plane_format[1].stride_multiples =
-+		inst->fmt_dst->fmt.pix_mp.pixelformat == V4L2_PIX_FMT_P010 ? 256 : 128;
- 	pconstraint.plane_format[1].max_stride = 8192;
- 	pconstraint.plane_format[1].min_plane_buffer_height_multiple = 16;
- 	pconstraint.plane_format[1].buffer_alignment = 256;
-@@ -1117,6 +1141,15 @@ static int iris_hfi_gen1_session_set_config_params(struct iris_inst *inst, u32 p
- 		}
- 	}
+-維護人員有權和責任刪除、編輯或拒絕與本行爲準則不一致的評論、承諾、代碼、
+-wiki編輯、問題和其他貢獻，或暫時或永久禁止任何貢獻者從事他們認爲不適當、
+-威脅、冒犯或有害的其他行爲。
++維護人員有權利和責任刪除、編輯或拒絕與本行為準則不一致的評論、提交、程式碼、
++wiki 編輯、問題和其他貢獻，或暫時或永久禁止任何從事他們認為不適當、威脅、
++冒犯或有害之其他行為的貢獻者。
  
-+	if (inst->domain == DECODER && V4L2_TYPE_IS_OUTPUT(plane) &&
-+	    (inst->fw_caps[DISPLAY_DELAY_ENABLE].flags & CAP_FLAG_CLIENT_SET)) {
-+		u32 order = inst->fw_caps[DISPLAY_DELAY_ENABLE].value ?
-+			    HFI_OUTPUT_ORDER_DECODE : HFI_OUTPUT_ORDER_DISPLAY;
-+
-+		return hfi_gen1_set_property(inst, HFI_PROPERTY_PARAM_VDEC_OUTPUT_ORDER,
-+					    &order, sizeof(order));
-+	}
-+
- 	return 0;
- }
+ 範圍
+ ====
  
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h b/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
-index 275f3fea3..3662d265d 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_defines.h
-@@ -81,6 +81,9 @@
- #define HFI_BUFFER_INTERNAL_SCRATCH_2			0x8
+-當個人代表項目或其社區時，本行爲準則既適用於項目空間，也適用於公共空間。
+-代表一個項目或社區的例子包括使用一個正式的項目電子郵件地址，通過一個正式
+-的社交媒體帳戶發佈，或者在在線或離線事件中擔任指定的代表。項目維護人員可以
+-進一步定義和澄清項目的表示。
++當個人代表專案或其社群時，本行為準則既適用於專案空間，也適用於公共空間。
++代表一個專案或社群的例子包括使用專案的官方電子郵件地址、透過官方社群媒體帳號
++發佈內容，或者在線上或線下活動中擔任指定的代表。專案維護人員可以進一步定義和
++澄清專案的代表方式。
  
- #define HFI_PROPERTY_SYS_CODEC_POWER_PLANE_CTRL		0x5
-+#define HFI_PROPERTY_PARAM_VDEC_OUTPUT_ORDER		0x1203005
-+#define HFI_OUTPUT_ORDER_DISPLAY			0x1000001
-+#define HFI_OUTPUT_ORDER_DECODE			0x1000002
- #define HFI_PROPERTY_SYS_IMAGE_VERSION			0x6
+ 執行
+ ====
  
- #define HFI_PROPERTY_PARAM_FRAME_SIZE			0x1001
-@@ -99,6 +102,8 @@
- #define HFI_CORE_ID_1					1
- #define HFI_COLOR_FORMAT_NV12				0x02
- #define HFI_COLOR_FORMAT_NV12_UBWC			0x8002
-+#define HFI_COLOR_FORMAT_P010				0x4003
-+#define HFI_COLOR_FORMAT_TP10_UBWC			0xc002
+-如有濫用、騷擾或其他不可接受的行爲，可聯繫行爲準則委員會<conduct@kernel.org>。
+-所有投訴都將接受審查和調查，並將得到必要和適當的答覆。行爲準則委員會有義務
+-對事件報告人保密。具體執行政策的進一步細節可單獨公佈。
++如有濫用、騷擾或其他不可接受的行為，可聯繫行為準則委員會 <conduct@kernel.org>。
++所有投訴都將接受審查和調查，並將得到視情況認為必要和適當的回應。行為準則委員會
++有義務對事件報告人保密。具體執行政策的進一步細節可另行公佈。
  
- #define HFI_MSG_SYS_INIT				0x20001
- #define HFI_MSG_SYS_SESSION_INIT			0x20006
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-index e2b95c22f..be6741241 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-@@ -6,6 +6,8 @@
- #include <linux/bitfield.h>
- #include <media/v4l2-mem2mem.h>
+ 歸屬
+ ====
  
-+#include <linux/of.h>
-+
- #include "iris_hfi_gen1.h"
- #include "iris_hfi_gen1_defines.h"
- #include "iris_instance.h"
-@@ -106,9 +108,21 @@ static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
- 	pixmp_ip->width = event.width;
- 	pixmp_ip->height = event.height;
+-本行爲準則改編自《貢獻者契約》，版本1.4，可從
++本行為準則改編自《貢獻者契約》，版本 1.4，可從
+ https://www.contributor-covenant.org/version/1/4/code-of-conduct.html 獲取。
  
-+	/* Gen1 reports 10-bit as 2 per component, unlike Gen2's 10. */
-+	if (event.bit_depth == 0x20002) {
-+		inst->fw_caps[BIT_DEPTH].value = BIT_DEPTH_10;
-+		pixmp_op->pixelformat = V4L2_PIX_FMT_P010;
-+	} else if (!event.bit_depth) {
-+		inst->fw_caps[BIT_DEPTH].value = BIT_DEPTH_8;
-+		if (pixmp_op->pixelformat == V4L2_PIX_FMT_P010)
-+			pixmp_op->pixelformat = V4L2_PIX_FMT_NV12;
-+	}
-+
- 	pixmp_op->width = ALIGN(event.width, 128);
- 	pixmp_op->height = ALIGN(event.height, 32);
--	pixmp_op->plane_fmt[0].bytesperline = ALIGN(event.width, 128);
-+	pixmp_op->plane_fmt[0].bytesperline =
-+		pixmp_op->pixelformat == V4L2_PIX_FMT_P010 ?
-+		ALIGN(event.width * 2, 256) : ALIGN(event.width, 128);
- 	pixmp_op->plane_fmt[0].sizeimage = iris_get_buffer_size(inst, BUF_OUTPUT);
+ 解釋
+ ====
  
- 	matrix_coeff =  FIELD_GET(GENMASK(7, 0), event.colour_space);
-@@ -165,7 +179,9 @@ static void iris_hfi_gen1_read_changed_params(struct iris_inst *inst,
- 	dst_q = v4l2_m2m_get_dst_vq(inst->m2m_ctx);
- 	dst_q->min_reqbufs_allocation = inst->buffers[BUF_OUTPUT].min_count;
- 
--	if (event.bit_depth || !event.pic_struct) {
-+	if ((event.bit_depth &&
-+	     !(event.bit_depth == 0x20002 && pixmp_op->pixelformat == V4L2_PIX_FMT_P010)) ||
-+	    !event.pic_struct) {
- 		dev_err(core->dev, "unsupported content, bit depth: %x, pic_struct = %x\n",
- 			event.bit_depth, event.pic_struct);
- 		iris_inst_change_state(inst, IRIS_INST_ERROR);
-@@ -469,8 +485,21 @@ static void iris_hfi_gen1_session_ftb_done(struct iris_inst *inst, void *packet)
- 				break;
- 		}
- 	}
--	if (!found)
-+	if (!found) {
-+		/*
-+		 * Some SM8250 firmware reports drain EOS separately from
-+		 * an actual capture buffer. Await the queued buffer returns
-+		 * from the output flush above instead of failing the session.
-+		 */
-+		if (inst->domain == DECODER && uncom_pkt->stream_id == 1 &&
-+		    !filled_len && !output_tag && !offset &&
-+		    ((hfi_flags & HFI_BUFFERFLAG_EOS) || inst->last_buffer_dequeued) &&
-+		    iris_drain_pending(inst) &&
-+		    of_device_is_compatible(core->dev->of_node, "qcom,sm8250-venus"))
-+			return;
-+
- 		goto error;
-+	}
- 
- 	buf->data_offset = offset;
- 	buf->data_size = filled_len;
-diff --git a/drivers/media/platform/qcom/iris/iris_platform_common.h b/drivers/media/platform/qcom/iris/iris_platform_common.h
-index a9453d539..6b09fbe30 100644
---- a/drivers/media/platform/qcom/iris/iris_platform_common.h
-+++ b/drivers/media/platform/qcom/iris/iris_platform_common.h
-@@ -186,6 +186,8 @@ enum platform_inst_fw_cap_type {
- 	LAYER5_BITRATE_HEVC,
- 	REQUEST_SYNC_FRAME,
- 	TIME_DELTA_BASED_RC,
-+	DISPLAY_DELAY,
-+	DISPLAY_DELAY_ENABLE,
- 	INST_FW_CAP_MAX,
- };
- 
-diff --git a/drivers/media/platform/qcom/iris/iris_vidc.c b/drivers/media/platform/qcom/iris/iris_vidc.c
-index 63c1611af..1f9240a01 100644
---- a/drivers/media/platform/qcom/iris/iris_vidc.c
-+++ b/drivers/media/platform/qcom/iris/iris_vidc.c
-@@ -139,6 +139,8 @@ iris_m2m_queue_init(void *priv, struct vb2_queue *src_vq, struct vb2_queue *dst_
- 	dst_vq->drv_priv = inst;
- 	dst_vq->buf_struct_size = sizeof(struct iris_buffer);
- 	dst_vq->min_reqbufs_allocation = MIN_BUFFERS;
-+	if (inst->domain == DECODER)
-+		dst_vq->max_num_buffers = 64;
- 	dst_vq->dev = inst->core->dev;
- 	dst_vq->lock = &inst->ctx_q_lock;
- 
+-有關Linux內核社區如何解釋此文檔，請參閱 :ref:`tw_code_of_conduct_interpretation`
+-
++有關 Linux 核心社群將如何解釋此文件，請參閱
++:ref:`tw_code_of_conduct_interpretation` 。
 -- 
-2.43.0
+2.98.0.224.gaa1675211e
 
