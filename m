@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439412;
-	b=5RqB0lP5B536EVnNFD+e/s8I4MJKQEi79kp9EKLyvXclaW+X9GYeNjeTdHYaoyd77HBS
-	 MDJMeE2savO2mBSHKgWOGmsth2rbOXssgNFr/7ZtmfUyvrSX7WSzzwQg0vjiexFdStRac
-	 RdP4UitWhP4WDEzsT8vYA04MdI6uKTqH7VVGCWCzEgy73JjIEm7zNkZwvsTWNaMZh/qmQ
-	 7kZMBPl2D2baMLqEofQYLOB6Y1NawZEZmZLFVMObo1jhoZqZo2SRNg5xrbV/Kba0N3RDT
-	 KsvcHpgoCEYRYQ/S+GZuqiU68GEoR/vr8Rrm8tLwGd2L2GqS0Oks8t6CeBQjtpzB+Lg==
+	t=1798439416;
+	b=vznir+xhF+Nk/xr5Qsm24CympU5EqGKsD6XoeWKp+2364VXJniMAj1HhzY4gRB6Hi+n0
+	 k0J1/JEMGu+HMN4blOJYFACbMC1mwMyFN7VKsBB7K4KzlSInltVXmXcrNRNzQkJQqEyQE
+	 osyGZioRScEgJM6qUDDK69m/W/ChWHw3tqPam7MnmFWKZFMnWMxzcTjDJKV89mMdgCxAH
+	 s/807rTklTucTEvyYoP0LCl0SqBY1BK155ato1/FEqXCuunUkAt+tihfB2R8bXkNDvNCX
+	 +vdT5wfnufcg0of0iq3yx8iPGGEcDk2CAFpX2d75FIJjBfqNPjnRyUFf8VKOCDSDRIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439416;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=uzVk/Kw3AMlorMTJusLVQUShBAbecRQOmeEqljOaGOE=;
-	b=bcEm8cby6K6POk5ZyZQpRO/TiQRp82+e2a+m7iYH3wdYwlz3CU6xbDRAkystHP7SHURg
-	 +mnNDDPDBHPzW/lQaeO9g7nlnVoz3h1y0+7TJWxvblvl0snPb1pTf9nrH9gYq0RXo+vt6
-	 p6m9E30NSGuJrMWxpO8VgJhpUFF0u6PnWnA8RCLIOjfm15176QBoyVEeQ43eGrcY01CcN
-	 eS0X8HyGsBFnpIlDBhsLIAuh8NDEkt11TeTSGMErnDkZmDiBHqfZDkaNAY187FMyDFi/u
-	 7DYXl5hS/K8YTUxkO8qvhn5O+OZ4ud+PZ6wYD7VHEJ//JTM8miYcabyQost3YM62pQA==
+	bh=KW+D7m4q3KcPLS3WWj1Vek4BQVCH+bl8MMXCzpaaV0U=;
+	b=Z6lDk95Mi7KQ70XWtWrtF1i5VmZpcaMK4XKqWDsfoP9kea70sGKhjQIQt1ZqFPJEjoLt
+	 9xK+ZCSPjJ0rUetU56KG5XYq+c+XuugXt9yCwEzGlRlxSGA4mX7JcB9WfYiK8e5EKuaLK
+	 DNzuRL0RvW3vpNaaQrtvsx+WJ/mTGqo2Cy3T5o2DjwtFSq6he5pSTVhKC5YFQCM3xf0iI
+	 a2V+w1oWmWM95qxKjm30MlnQlMJTqPLBu0oPWxZuvgmA20D0XX7oqx1B4NgNfzKLKP+5h
+	 UlXji9jmcAbUOSdbgX8hb3D7IsHjYz9oR1Qs8lQ/M7JK4+wxiBP8htnUrpVCkRxY3/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JxGBtBB5;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JsgT9kUp;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 394DF606A685;
-	Mon, 28 Dec 2026 06:30:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 394DF606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E45606A6A4;
+	Mon, 28 Dec 2026 06:30:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E45606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JxGBtBB5
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JsgT9kUp
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=uz
-	Vk/Kw3AMlorMTJusLVQUShBAbecRQOmeEqljOaGOE=; b=JxGBtBB5inU74Db9di
-	VtdNotbHikfzFRiqKO/ukfkvEiVybmyYPx7hVihEvi84EZwTBA8DcISxA3s60CAC
-	76AoIxVCv6UQnK/PU2iwGX/hmx8LPDpcSxXK56uq3AkCYNyvmD6HLJppg5awD+5A
-	SZoyr/Xbw33NSDVddFd6e5JUg=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=KW
+	+D7m4q3KcPLS3WWj1Vek4BQVCH+bl8MMXCzpaaV0U=; b=JsgT9kUpPYsuII71xV
+	4QteIiTyuKpCOuHBlxDXqYgZmTvpKkDn5CCfQew6AnB5MRRzuO9V0813WaOhzGrC
+	j4ilX6LFTSjzHDhtXZW6zkMfBwQO0kSNQurg8C/c2jT4ng3uOlkGRrHNzTG5dV7E
+	7saKmGl0wIUeDSnfg7YTYAz5A=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgBnbpvOATJrnXVnOQ--.46126S2;
-	Mon, 28 Dec 2026 14:29:35 +0800 (CST)
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnP_7RATJrSocgTA--.62522S2;
+	Mon, 28 Dec 2026 14:29:38 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: lujianhua000@gmail.com
 Cc: neil.armstrong@linaro.org,
@@ -55,9 +55,9 @@ Cc: neil.armstrong@linaro.org,
 	linux-arm-msm@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/4] drm/panel: novatek-nt36523: match the documented reset sequence
-Date: Mon, 28 Dec 2026 14:29:31 +0800
-Message-ID: <20261228062931.1704-1-riverzhou2000@163.com>
+Subject: [PATCH 3/4] drm/panel: novatek-nt36523: add the Lenovo Legion Y700 panel
+Date: Mon, 28 Dec 2026 14:29:35 +0800
+Message-ID: <20261228062935.1732-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <02-drm-panel-cover-20261228@163.com>
 References: <02-drm-panel-cover-20261228@163.com>
@@ -71,65 +71,150 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgBnbpvOATJrnXVnOQ--.46126S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF4ftF1kuFW7GF43Xr48Xrb_yoW8tF1rpr
-	15GrZ8Ary8XF9IvrWkAFWxAF1rA3Z3tFWFkFnrG395uws8JrWUWr1ktFWavF90vrZ5Jrya
-	vF42kw4I9a1jk3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2mhwUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7A-a3msyAc8fEwAA38
+X-CM-TRANSID:_____wDnP_7RATJrSocgTA--.62522S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtw13Zr1xtr1UCw4kWFWxWFg_yoWfXrWrp3
+	ZrXr1qqrWkZrZxAayUAa92vF1kZFs3Ja4IqanxAa4xurs2vwsrJFyUtr17J3ZFq39aqa1r
+	Wrs0vFyxXan3ZaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j8nYwUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xLb32syAdLqegAA3n
 
 From: ShioUmiusi <i@seaslug.moe>
 
-nt36523_reset() drives two reset pulses (assert, release, assert, release) and
-settles for 12 ms. The vendor DT for the panels this driver binds to specifies
-a five-pulse sequence,
+The Y700 Gen1 carries an NT36523 driven over two DSI links, three C-PHY
+lanes each, 1600x2560 at 120 Hz in burst video mode with a non-continuous
+clock.
 
-    <1 10><0 10><1 10><0 10><1 20>
-
-that is, five level changes at 10/10/10/10/20 ms, ending released. Program
-that sequence instead, with the timings taken from the vendor value rather
-than from the existing 12 ms constant.
+Add the mode, the vendor init sequence and the panel descriptor. The init
+sequence is sent to both links; the DDIC is a single chip behind two ports,
+so both halves get the same register writes.
 
 Signed-off-by: ShioUmiusi <i@seaslug.moe>
 ---
- drivers/gpu/drm/panel/panel-novatek-nt36523.c | 24 ++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/panel/panel-novatek-nt36523.c | 525 ++++++++++++++++++
+ 1 file changed, 525 insertions(+)
 
 diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36523.c b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-index 34b9123d3..23a2ae0f1 100644
+index 4a168dd35..01e7bd278 100644
 --- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
 +++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-@@ -983,14 +983,22 @@ static const struct panel_desc j606f_boe_desc = {
- 
- static void nt36523_reset(struct panel_info *pinfo)
- {
--	gpiod_set_value_cansleep(pinfo->reset_gpio, 1);
--	usleep_range(12000, 13000);
--	gpiod_set_value_cansleep(pinfo->reset_gpio, 0);
--	usleep_range(12000, 13000);
--	gpiod_set_value_cansleep(pinfo->reset_gpio, 1);
--	usleep_range(12000, 13000);
--	gpiod_set_value_cansleep(pinfo->reset_gpio, 0);
--	usleep_range(12000, 13000);
-+	/*
-+	 * Matches the vendor reset sequence <1 10><0 10><1 10><0 10><1 20>.
-+	 * The level there is the physical line state; reset-gpios is
-+	 * GPIO_ACTIVE_LOW, so logical 0 drives the line high (out of reset)
-+	 * and 1 drives it low.
-+	 */
-+	gpiod_set_value_cansleep(pinfo->reset_gpio, 0);	/* high, out of reset */
-+	usleep_range(10000, 11000);
-+	gpiod_set_value_cansleep(pinfo->reset_gpio, 1);	/* low, assert */
-+	usleep_range(10000, 11000);
-+	gpiod_set_value_cansleep(pinfo->reset_gpio, 0);	/* high */
-+	usleep_range(10000, 11000);
-+	gpiod_set_value_cansleep(pinfo->reset_gpio, 1);	/* low, assert */
-+	usleep_range(10000, 11000);
-+	gpiod_set_value_cansleep(pinfo->reset_gpio, 0);	/* high, settled */
-+	usleep_range(20000, 21000);
+@@ -1328,7 +1328,532 @@ static int nt36523_probe(struct mipi_dsi_device *dsi)
+ 	return 0;
  }
  
- static int nt36523_prepare(struct drm_panel *panel)
--- 
-2.43.0
++/* Lenovo Legion Y700 (TB-9707F): Novatek NT36523, dual DSI, 1600x2560@120 */
++
++static const struct drm_display_mode y700_modes[] = {
++	{
++		.clock = 570575,
++		.hdisplay = 1600,
++		.hsync_start = 1644,
++		.hsync_end = 1684,
++		.htotal = 1724,
++		.vdisplay = 2560,
++		.vsync_start = 2586,
++		.vsync_end = 2590,
++		.vtotal = 2758,
++		.width_mm = 118,
++		.height_mm = 190,
++	},
++};
++
++static int y700_init_sequence(struct panel_info *pinfo)
++{
++	struct mipi_dsi_device *dsi0 = pinfo->dsi[0];
++	struct mipi_dsi_device *dsi1 = pinfo->dsi[1];
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = NULL };
++
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0x10);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xb9, 0x05);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0x20);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x18, 0x40);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0x10);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xb9, 0x02);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0xd0);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x00, 0x30);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x09, 0xee);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1c, 0x88);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1d, 0x08);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0xf0);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x3a, 0x08);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0xe0);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x4f, 0x02);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0x20);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x05, 0x09);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x06, 0xc0);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x07, 0x3a);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x08, 0x1e);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0d, 0x23);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0e, 0x55);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0f, 0x37);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x30, 0x10);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x31, 0x02);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x32, 0x42);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x58, 0x40);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x60, 0xbb);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x62, 0x36);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x63, 0xa6);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x69, 0x98);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x6d, 0x66);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x75, 0xc4);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x77, 0x3b);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x8b, 0x25);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x8c, 0x25);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x94, 0x00);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x95, 0xd7);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x96, 0xd7);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xff, 0x24);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0xfb, 0x01);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x00, 0x23);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x01, 0x03);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x02, 0x22);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x03, 0x22);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x04, 0x03);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x05, 0x13);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x06, 0x12);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x07, 0x11);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x08, 0x10);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x09, 0x0f);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0a, 0x0e);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0b, 0x0d);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0c, 0x0c);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0d, 0x03);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0e, 0x04);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x0f, 0x28);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x10, 0x00);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x11, 0x03);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x12, 0x26);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x13, 0x03);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x14, 0x27);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x15, 0x27);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x16, 0x23);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x17, 0x03);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x18, 0x22);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x19, 0x22);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1a, 0x03);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1b, 0x13);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1c, 0x12);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1d, 0x11);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1e, 0x10);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x1f, 0x0f);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x20, 0x0e);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x21, 0x0d);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x22, 0x0c);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x23, 0x03);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x24, 0x04);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x25, 0x28);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x26, 0x00);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x27, 0x03);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x28, 0x26);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x29, 0x03);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x2a, 0x27);
++	mipi_dsi_dual_dcs_write_seq_multi(&dsi_ctx, dsi0, dsi1, 0x2b, 0x
 
