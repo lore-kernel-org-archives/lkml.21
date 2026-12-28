@@ -1,99 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798446431;
-	b=BZaykCF9MdO90I3WgVRUiG++ayi29ggbsefp2wutBgGa6kAKZW4J1T6AQod5dZ9CMunG
-	 Xl+ac8sH81N2DGJrB4CoUqOEauHRBoUjPM6Aa68OGRuZOdOzPinnr7uGH4bbOuhLPFf0k
-	 KegSkwXd3iblvaiBWE5H8vdRPQvbfH/orpm/reLKaSU96LG++qQxLbP2VxkP6zyKOdV4m
-	 pitUMOjigU1cvuDPxYttdwumqMN5fVIxbBbu+PSjhiEX6EaPNhu6DAaFwWIgMfzQ8xrMk
-	 oVXDYaSKWnVB6RHgNPTdtNB3ropks6XOHXtb4r6d36e9GjzsAZ4ZSfmpAuXWdLYqB1A==
+	t=1798446470;
+	b=rN6kQxdPi2QxMlQi2D8L3dMhiYgAlGJ9KiYIG6kr3Xz4s5xPxOH9WqV+0Hqlgh0VIydF
+	 WALt1zZW1QGUgoofIXB5NLLq5nIHKIP77LP5gtOqXZfo1ghDledCvhlyDMhOcpCIDctOe
+	 M2/VkOyWtZzaTZg3KOxu/lHCOd/jbRAIZWZyORQAQSvUZwf8RsW5FtrPbmWKczDDaBQFo
+	 tG286W93pb1/TAGUIbrTJMe3hutyi12+5apDlkr/Vf04B90FmY8k5RGQeU4fNtIf21HgO
+	 FpFKgnAXPvn9M3F0WRNIQ+MAGO5+gpe807EtyA9i82/pOdXJHK94uMJGJ2mE19fXCRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446470;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Q2DQjOvtj5J/pmK2oRk9e4l8WaN+cijYE/zMixmG3BY=;
-	b=Wlil/HcSrxJZx5rgfHMEc6NZuRKqwIqCkzrQk9nath4+gk79YXAeQ37ODy/8J8O1+1RP
-	 e3FR65w3QTIm0z9SvCD13kYNAmoPte4VB26shrVXnY72frMNpuKv161mCdNACmGA5xAKq
-	 o0zaXkATrkmf5/WhqNKbk4IIVjeXZfEIkegISSuMiwOY/yUrO84faRXJdCxuezG0+emG+
-	 +F6JMfYvOSeUUEet9pXTck9RQ/eEtcizZnAxaK0kkzShd/6tjuXd3NuRrRzyD7qaxqGm4
-	 zf/3UjQm3JzLRh5S15hjbuBbV2lszckYRUkcocCj0j5ag3WSYZPMnGrgKV4vC1qRFpQ==
+	bh=JRmX9poVxItQgZtFt7GkUvTNSzIo/Tcg77jkLGFvUr8=;
+	b=y+p+aKE7io6JnSsTCtZcck8U12TdjFs3/Nci/MPolv2Zahz0e1xAA1Puf6DNCv/Im/7f
+	 6YznuAdwcFHthLNT+5UfNbX5WUK9VvSs3U0825K/XPNJRtzBzYdm1DIeVFbcKxD+I0E2g
+	 5dbC0HM2IF3SActUg2Iclb6kEhHcoWQJ0PtcBUS64VQnO0y2rEUmxZrVn7SFtG4hb3/+x
+	 CgBAIVe57NqdBJqsDyavtKAJJmXuv7phdzjWUAy7S4cN68JT1WEA9By27IcnmlyGnodZH
+	 q50VdjzVnLRlxt6wv3+xSTTYMll7eTbcIeIbajAv6qMpOEe6RAnGdvRNJgruvb6Jrtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BaXhv9+F;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iaG8FHbl;
+	arc=none smtp.remote-ip=74.125.82.48
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DA26606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:27:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DA26606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB37E606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:27:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB37E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BaXhv9+F
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f7726a6457so23611465ad.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:27:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iaG8FHbl
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so2805584c88.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:27:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798446429; x=1799051229; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798446469; x=1799051269; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q2DQjOvtj5J/pmK2oRk9e4l8WaN+cijYE/zMixmG3BY=;
-        b=BaXhv9+F2catDrdhKu+DxdP7iblylUTARa8svAwKvMAmdxQ2w/SALayP0nbm97/6mD
-         O7ao6moQLJpd2VDrL2hbbcPE2J6Y9bUwzMDHifBG6WwDA2W/QokqJS5HHW1LamkMPhCC
-         qMuI64i6pqUd4QBKdr74021taMDV3V7Kfn3XrsM/9hILE6dfh7rzFiE2gsZU5c9NxLg+
-         9S5GX/lfavkgAJEQx1E1yN6kkF6zfE6xVYldwcAat2vjHL44BT4JJeQ/IoFUvFNXiNHU
-         Ua9al4vRyLwAZuYFvDHXVFw4mDguO4sQziRS9PCOM6+zRU9mzNpCMlc30GMYiEjKY+ai
-         x6qA==
+        bh=JRmX9poVxItQgZtFt7GkUvTNSzIo/Tcg77jkLGFvUr8=;
+        b=iaG8FHbl5YyjZ0MRkKB4/RCm5N47t9IbfyvLlx9QDvBdxGtnkbrZzaBsmslB7aPFQ7
+         zjlQOtdtli1OWxNYN/dtFOF0yb3h4icEux9w9w9z1TTzywlrDj/VFPNmZc3ssvL+uTiL
+         BQIpxZNIrChBC1dcAWt9ar9GCzPWkm5EeNod3bkv9N7Nf98OKci0Ic7nUEKWjqQ8/J0L
+         hJSrJa92jv+lF17YEM4epGqjYQyiqxBmrLUDxkXZXCXT4WWZcABCqFHBKdLGNGv2UYZN
+         16l0XgxIkjvvuDZ9gXLeR6JWlaXudZYmfrxMp0ilxNGz6pLh2LCbnpz6Qm1CwQ4R6Dev
+         T6mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798446429; x=1799051229;
+        d=1e100.net; s=20260707; t=1798446469; x=1799051269;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Q2DQjOvtj5J/pmK2oRk9e4l8WaN+cijYE/zMixmG3BY=;
-        b=r9l2Br1+4z07Ut+/vSyUtgT+wvz3J28b1hWlvR8fsmSv5Evlr4zddbhAti435Q+1hl
-         MKbNiRAcwnzGVW1tpsUdp5UDUut/vl16+rARYASnySHcA87AUgj9JnFz99e15rARUESf
-         igT42Qp5hKMflg15oZQ9yxISRB+Fgv7pHy+GJslrHz/gccKqbCRmFYjXRmLiSNNWjz+q
-         HksQJ07FL0kGZRCQZVfYwkoc2WAtXLkyEAAjMItUt9UX4IHw85lXRAbYhC7NtMXNRyCa
-         8tpidOdh626ZhIG4U3kJj6/IwR1n+kEKwDspZvVCUyyBjOrqrYTcO7oikPwOWZy99OHu
-         BwNQ==
-X-Forwarded-Encrypted: i=1; AL+hErH7c/qCH2jMt6wODVLoQj0mUnp34UpKXNWQxtz6/n8cV+Uv7CEiC/WTHOEL7McXtR43Mu8blGnxhOh7vdY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEM77xLlvFdMQBELEOijwikwUEtbtxGneoIk0QVpq5Ly/avwWwl
-	J3hP1VUmcvfC6JACXSc0vbNY/cY24McwkEPMzbhRszLQjT/Sqi5JMEAI
-X-Gm-Gg: AZFdTZfbYDv+DK4K2T+kNrDdBCdJEzM7pRfmlrlVOcndJ1zUc1WnetruNOXkx3IZ2Gb
-	FLpXDSQ16o9cYeZPE/tAEjxUfqKxZ//+MlXUdFE50DL6YG0LACq2Zov/YtigLWkDvwbVFKmyP1e
-	EPLlReeL2cne/vKghBoQVG29yvM0sd6kCoMFNXaBSYgfEQ1cQ2im38ZFfsNQYhw5eI96TIwJTDb
-	1ivp5/BEnA7vMNIljGqkCHMmwMspmiNqtVm3aTg6OGeZscD8YUDp9GDKsI27FeOSUWtd6PBGHSd
-	HEDZhAMAghCf6BtEodWqaIbLnqXvLbKggVscFYYhxy9WzDq7U1kMFpItgtNnrp7Qd1HcZSyE99C
-	JyebuP8wtiDuo9iP+7YrK6vmAA0Uvq4UEsFAAxodyRkNm6+9D/kMwNtoLmvhR1aH7eMuDsGvqud
-	Z7cVfKm44/wrFhl2KkQ6GvMZm4dn++BN7rMfM8V9cR1j2mQ/oryECPW00wLDgG5xYEebR+6zLrp
-	GYJES4YR0YBaVFQMl3BaXuWnVL+/HH/bft7M3NxqOyuhiUrUXIWzimU1ORPlX7FXU+FgxlJh/xU
-	tsmEjBZ37qT+7Mk78SFYzGvQ+5O9OTxFq0Q6kUJ0C9Y3bA==
-X-Received: by 2002:a17:903:94b:b0:2f7:6079:d5f4 with SMTP id d9443c01a7336-2f7722ca8d0mr149680135ad.25.1798446429324;
-        Mon, 28 Dec 2026 00:27:09 -0800 (PST)
-Received: from libra05.. ([143.248.188.128])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a511353sm177304305ad.54.2026.12.28.00.27.05
+        bh=JRmX9poVxItQgZtFt7GkUvTNSzIo/Tcg77jkLGFvUr8=;
+        b=iVOpFmow85Mx38DY1t16QQWYyYMd0THTMUQCGT1MvAzHbmrERF34upcSCc4s+c8zqb
+         X8yuWXtXAvTUK+e1Mz5ML9ugm7eZHEB4zqDc86oCWCyskF8229SsXU1kLXWOw7n9gb4W
+         ioXA9MnyC2DLv1JWwQoRCQPcmBjB9KpGyykAKzNWe4ivNKrIUw6aJGg5p4YXtNhc8fh9
+         lYIKHgaK2gOl5BOd8AYcD1Gh9ZQNpHfefYtWdAOJogDqjP8xzrthDuItwahRUjaM68Xu
+         aQZiypskELvghxLlL++GQen7zI24/w4sM0CZF439qRv2EJYPSKL+wt2+vJ8qO3BaT+sA
+         +efw==
+X-Forwarded-Encrypted: i=1; AL+hErEQbju5O9iNwACBgeswFEy7NeuPMAU8RTYq2Dn/JD/zfldC04z1feRarHoKwLk48SoHcm02xFn3QqWaxXg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmjUvfjR07FqiHes5t5GSg1VqSfMZhk+NRa5dZuXL8EFBJiE8h
+	4S2SO6EVwTnant8d3cETAW7Vcqi8yQTPoGZZGyskqPMFdYTFcFVEdakj
+X-Gm-Gg: AZFdTZeTu6DElPdn5DBKYrBCyswIKiEbCQ//1vMacBJzkNlDAXr5671DyKtF736qiHR
+	OemV02T7rmzBDizlcKEVOr9J1KCsc5KUsXRymlpHeDmgM+y293upwgojR8GK2n/nV5NEyEkbVd8
+	wSaSux2DaAAkSX5DMIZyeXpsVK4O/ykSV7O/J89YqgI//YW1LcWNULOxC80WSHX1EfPzRgZi2uz
+	NWTOznQnDXf5w0gF+0B0agwWb7hTquZLW6vitCzEUxCUpwAwMk5FBK7qsbwwXNsawld4x6i0Hfr
+	XssAPdtiMxJmJlh1UPsPzPprs8tr2en9rAVaQmvbtFgPX+XrNlh3qTqMpTEhocgxVWa/kwmvks2
+	K2xixi1lL5frQwVIaXPou3j5jFazSDGtk0JQsJIhBZvR83/S1jqaDj2AamBG41j3segAN5uY/Zb
+	F3RILi42SbOPJPLXFngps4qy+rbOGnlnyKyHT6aU3O7L5uz/s6dRP2q0VJdIGBeukbyQ04jD8dJ
+	kUEEMx4KDYGE9zvP2EevdfIf50sSTAdCRM3l81/542n5Ue52jcWjBGAUY5SUFMOxYmQjAJmXH8m
+	L+oLZDGH/wWY2SVBtqcCaa7cUt5hn3Xieyi31D+h2Tdk0E0kT4KMJDLfuj6xqe7vxyDZ8fFKwAV
+	N+iXJSr6Cv7NyGDmDIa6NgjdY3UZyOA==
+X-Received: by 2002:a05:701b:2304:b0:1c4:b62b:d6c4 with SMTP id a92af1059eb24-1c9b8b325f9mr21459717c88.25.1798446468688;
+        Mon, 28 Dec 2026 00:27:48 -0800 (PST)
+Received: from tofu.. ([2407:8700:0:53ab:15a4:6025:1837:c459])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm78889684c88.12.2026.12.28.00.27.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 00:27:08 -0800 (PST)
-From: Yewon Choi <woni9911@gmail.com>
-To: Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
+        Mon, 28 Dec 2026 00:27:48 -0800 (PST)
+From: Alan Almeida <alan241093@gmail.com>
+To: Jes Sorensen <Jes.Sorensen@gmail.com>,
+	Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yewon Choi <woni9911@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] sched/core: Clear rq->core_pick when core scheduling is flipped
-Date: Mon, 28 Dec 2026 17:26:20 +0900
-Message-ID: <20261228082620.2296713-1-woni9911@gmail.com>
+	Martin Kaistra <martin.kaistra@linutronix.de>,
+	=?UTF-8?q?Krzysztof=20Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>,
+	Mehmet Fide <mehmet.fide@gmail.com>
+Subject: [PATCH rtw-next v2] wifi: rtl8xxxu: keep the group key slot when another key is removed
+Date: Mon, 28 Dec 2026 13:57:14 +0530
+Message-ID: <20261228082714.5882-1-alan241093@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -106,66 +101,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A core-wide selection leaves the task chosen for each sibling in
-rq->core_pick, consumed by that sibling's next pick_next_task() through
-the fast path when core_pick_seq == core_task_seq.
+In AP mode, broadcast and multicast frames are sent with the security CAM
+entry in rtlvif->hw_key_idx, which is set when mac80211 installs the
+group key. DISABLE_KEY resets it for every key, so removing the pairwise
+key of a station that leaves also drops the group key entry. From then on
+group addressed frames are sent without a valid entry, and the remaining
+stations receive none of them until a new group key is installed.
 
-That fast path is kept valid by sched_core_enqueue()/sched_core_dequeue()
-(which bump core_task_seq and, since commit b704f052aa94 ("sched/core:
-Clear a stale rq->core_pick after dequeue"), clear a dequeued pick), but
-enqueue_task()/dequeue_task() only call them while sched_core_enabled(rq).
-__sched_core_flip() toggles core_enabled for every sibling and resets
-neither rq->core_pick nor the sequence counters, so:
+Only reset hw_key_idx when the key being removed is the one it refers to.
 
-  1. cpu0 does a core-wide selection and stores task P in cpu1's
-     rq->core_pick; cpu1 has not rescheduled yet.
-  2. The last cookie reference is dropped and the deferred
-     __sched_core_put() runs __sched_core_flip(false).
-  3. P is dequeued and exits. sched_core_dequeue() is not called, so
-     core_pick is not cleared and core_task_seq is not advanced; P's
-     task_struct is freed after the RCU grace period.
-  4. Core scheduling is enabled again.
-  5. cpu1 takes the fast path (sequences still match, core_pick
-     non-NULL) and schedules the freed task.
-
-Core scheduling being off is the one window in which the bookkeeping
-that keeps core_pick valid does not run, and nothing invalidates the
-pick when the window opens or closes. An unprivileged task can hit
-this on an SMT system with core scheduling enabled and get a
-use-after-free of task_struct.
-
-Drop the per-sibling pick whenever core scheduling is flipped.
-
-Fixes: 539f65125d20 ("sched: Add core wide task selection and scheduling")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude Code:claude-opus-4-8
-Signed-off-by: Yewon Choi <woni9911@gmail.com>
+Fixes: b837f78fbffa ("wifi: rtl8xxxu: add hw crypto support for AP mode")
+Signed-off-by: Alan Almeida <alan241093@gmail.com>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 ---
- kernel/sched/core.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+v2:
+ - no code change
+ - move the test details and links from the commit message to these notes
+ - use lore links, the patchwork link to [2] was wrong
+ - drop the Assisted-by tag and disclose the LLM use here instead
+ - add Acked-by from Ping-Ke
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 0547007085be..b49423b4b135 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -480,8 +480,16 @@ static void __sched_core_flip(bool enabled)
- 			sched_core_lock(cpu, &flags);
- 		}
- 
--		for_each_cpu(t, smt_mask)
-+		for_each_cpu(t, smt_mask) {
- 			cpu_rq(t)->core_enabled = enabled;
-+			/*
-+			 * core_pick is only maintained while core
-+			 * scheduling is enabled; drop a pick left for a
-+			 * sibling so it cannot be used after a flip.
-+			 */
-+			cpu_rq(t)->core_pick = NULL;
-+			cpu_rq(t)->core_dl_server = NULL;
-+		}
- 
- 		cpu_rq(cpu)->core->core_forceidle_start = 0;
- 
+v1: https://lore.kernel.org/linux-wireless/20261227204019.830523-1-alan241093@gmail.com/
+
+Tested on RTL8188EUS (TL-WN722N v2/v3) with the pending AP mode series [1]
+and group key fix [2] applied. A station joins, leaves and joins again,
+then the AP sends 40 broadcast frames: 0 of 40 are received before this
+change, 40 of 40 after it.
+
+[1] https://lore.kernel.org/linux-wireless/20261215125548.2635981-1-mehmet.fide@gmail.com/
+[2] https://lore.kernel.org/linux-wireless/20261220-rtw-next-v2-1-cd1e04506a1b@gmail.com/
+
+LLM disclosure: Claude (claude-opus-5-6) was used to find the bug and to
+write the patch, the commit message and the test scripts. I ran the tests
+on my own hardware.
+
+ core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/core.c b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+index b332d28..9b13fbf 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/core.c
++++ b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+@@ -7258,7 +7258,8 @@ static int rtl8xxxu_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+ 		val32 = CAM_CMD_POLLING | CAM_CMD_WRITE |
+ 			key->hw_key_idx << CAM_CMD_KEY_SHIFT;
+ 		rtl8xxxu_write32(priv, REG_CAM_CMD, val32);
+-		rtlvif->hw_key_idx = 0xff;
++		if (rtlvif->hw_key_idx == key->hw_key_idx)
++			rtlvif->hw_key_idx = 0xff;
+ 		clear_bit(key->hw_key_idx, priv->cam_map);
+ 		retval = 0;
+ 		break;
 -- 
 2.43.0
 
