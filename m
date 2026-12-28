@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466980;
-	b=nmD3EAMW/y9FITNpaNKaAGooZnuwaZ3d/zfCdwMHmzKwnBubE7Y91ohIEFjYVtC/P2Lm
-	 3UH1ytEPslcVunxlZFuLl0Cxy1oFJfKy1ZUniFNy9I25nGBs74at+fX2rPMtgKcJxp1vr
-	 jhJ70aOLFCsM44mNZZi947NDY7OMnSE4JXlfFLnNPt26K0KMbK/Vtt+18HvWcKbraScx9
-	 cZaP8pv3s7grcLqDlVW5eF87hd9pdX4FcN/6XHrpqvOmmK64K6jtigCYi6l/NguW71tPB
-	 D8E9hF7IcVoKhIjTwZGSNX7aOqL7BUtc8AefdNbXifEdA9UHI6q66aChDWZn9aDz01w==
+	t=1798467056;
+	b=iQIOH48IxALBwT58mN47xtg0b4Ph92QMfgE9WSOK4ThuL3aIgMskx09LD/kD35m0bxNv
+	 P7NnFE3ptjXnUDU5GlMVZvBnVzLJUOmTcs4vl6QYM6SlCWJP1lgeKY8X/03lKm02Tqkkx
+	 8MRAOZZtL5kUDIQ1W320LoP0qngmfmssxW939VJvP0WbytcJqOboa9+avsPgyqAurUcih
+	 0tqVmdJUKa6NBruCdzSe2+SWfx7f4At+cAaXIV54QNPfCHGHiIbqEdASZOwn21A48CAPS
+	 hdbKy1SDpGY4xVGq68RvO2qGJOlk5IYf0XhgZ3TIsVC8lTyv46NHfd66/iDpsawIdZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466980;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=z52rKOiZLWtqmR45yeuuDC4CXwMIj+9ApbnxjfaHhLk=;
-	b=NjxEVGGcEdSnLRFKb5o7lPXNqolOamnA2HDBTYzMDyew8xEW+toHnEtH+RbAZzUikU7z
-	 7wRFqWaEIOwD2tL5XFcGdax8OKlDe/zzJPCZdZOJhsmVQ2b//UxNIYPG7ZZZgKPv4BJbo
-	 Hjg5FSeiiMm3+fX0XjJGaMX5+ljZ9Lo3+H9ccRXu+k9nlhugeFJed9hHUxht7UXNmw6q7
-	 IHHNs53mAPyMY6tHxw1lqGO/klRmY1IGX1dK6IUMN7i4iusyvTuyDJICKSAwChVeb4mnv
-	 CP/WSmrujSCv4ZKQobXqGLFgeAuJ4qa2I2HGCEsv3nV09eKtui0pgiAHYdpQdkbo1Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467056;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qUHI68Gbbv4V7nnSqa9a0+3CzkebSd1Kpln/O1GwCOo=;
+	b=dXAEDS7g2RjXvhiN77JaYMDFrt7G+OeCfQTpxByYSAshMrUNFBugFHsnYLU2WIVIpEFS
+	 cwA2NogsZw/HE7o0viN4Sw67bszqLMXejGqErajZcGwBuxjvwCaPgw0s6VkIJIBzQ0BW3
+	 6MzcwBn4CE4bBJMzBc/hCbhsWSDf26HUGbn2iOUyKNDzagfG8/d0H3RGos0ajlRSHoPrt
+	 xMTwRJjwsdlHrxAVfAtjD+Adl/FqoEvLjkvUDTybMnhStfakmOJkz0fzvJRFoz43lpxOF
+	 LJGmkY2vA/VoRLs55YQRp1W4dexk5wLMi59rd2Pz93L76AylKZUwiaSuhMnLfthJvgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=raidlab.org;
-	spf=pass smtp.mailfrom=raidlab.org;
-	dkim=pass header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=GsUj9pvG;
-	arc=none smtp.remote-ip=109.224.244.118
-Received: from mail-244118.protonmail.ch (mail-244118.protonmail.ch [109.224.244.118])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oEwbyZb1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BCFF606A683;
-	Mon, 28 Dec 2026 14:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BCFF606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=raidlab.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=raidlab.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA93606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:10:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=raidlab.org header.i=@raidlab.org header.a=rsa-sha256 header.s=protonmail header.b=GsUj9pvG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=raidlab.org;
-	s=protonmail; t=1798466976; x=1798726176;
-	bh=z52rKOiZLWtqmR45yeuuDC4CXwMIj+9ApbnxjfaHhLk=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=GsUj9pvGyXa4Th0OFjjkWx8DBb6bopV8/vZx3FL6Zh9Akyo3NuNEba4q3cL1UXjrZ
-	 ZcY6PCqirZpgLGE+XPTSbWClw4KA13JDX9oxStTKahGG2MKJXwEsZUx6jiwxxDYbqs
-	 k8ajHMZDqIXdbhKXDDzEy2s3ztoZ5TU54tinkMri0dv1bpWALYL3SSdhdWDdEq7MbA
-	 c8DDx+dcSvLxDLv7lUh5s9mBfBBVjEw0sUw6OzMF+kWOEHcSD6XzR0Bee9j/zhyLKa
-	 uSsibPOUC/aIsErBNTuHm19BXOY8ahROQUXDIjNu0ZVfmdfA88nRYUo58OPLplBJLg
-	 inBzA5/LDOGUw==
-Date: Mon, 28 Dec 2026 14:09:31 +0000
-To: Showta Ishizaki <zakinko@snowrabbit.org>
-From: Miroslav Cimerman <mc@raidlab.org>
-Cc: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>, Ni Xiao <nixiao@fygo.io>, linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] md: check for a reshape before a resync
-Message-ID: <07rmViCHmAqjg1FMW8sz7Tg0OQZLIbKhTW7I0m29eD1Z78PLsDXDbACbgCYeCLLLxhY5WIBPOUlTLSZrDLSSDG3R32xGJxHNghnk_rW-370=@raidlab.org>
-In-Reply-To: <20261228-md-reshape-check-reply@snowrabbit.org>
-References: <20261228041134.2734962-1-mc@raidlab.org> <20261228-md-reshape-check-reply@snowrabbit.org>
-Feedback-ID: 232820807:user:proton
-X-Pm-Message-ID: 3227066c24c3cb085d572e8da359f7c55631add7
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oEwbyZb1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569971F000D9;
+	Mon, 28 Dec 2026 14:10:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798467055;
+	bh=qUHI68Gbbv4V7nnSqa9a0+3CzkebSd1Kpln/O1GwCOo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oEwbyZb1LX7H19ks8jybPpC9eHVeV5TQKA4fh3j3SQxJPEU3vxcgoooYv0pS2H3gf
+	 vHDp2qsBMZuab6C3HpnAuddL6LO17OEbavRbJElm6ZEidfkwqmIkI5fmi2LL4UyIgq
+	 l4kz/GtwioPAESCxfIQ0tkUDlMBjF+p6LRwII9nU=
+Date: Mon, 28 Dec 2026 15:11:29 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Arnd Bergmann <arnd@arndb.de>, linux-kernel@vger.kernel.org
+Subject: Re: [GIT PULL] Char/Misc/IIO driver changes for 7.5-rc1
+Message-ID: <2026122832-uptake-undertone-45bc@gregkh>
+References: <azJhO2yF7pV5nz-l@kroah.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,13 +53,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <azJhO2yF7pV5nz-l@kroah.com>
 
-Hi Showta,
+On Mon, Dec 28, 2026 at 02:16:43PM +0100, Greg KH wrote:
+> The following changes since commit c283b6cbdd9cc1c8e658d629297abf7a8a309273:
+> 
+>   Merge tag 'char-misc-7.4-rc7' of git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc (2026-12-11 08:53:59 -0800)
+> 
+> are available in the Git repository at:
+> 
+>   git://git.kernel.org/pub/scm/linux/kernel/git/gregkh/char-misc.git tags/char-misc-7.5-rc1
+> 
+> for you to fetch changes up to 56eb0eec6fcfae309096f144903b85a7923352bd:
+> 
+>   misc: microchip: pci1xxxx: use a raw spinlock for GPIO IRQs (2026-12-18 08:45:00 +0100)
+> 
+> ----------------------------------------------------------------
+> Char/Misc/IIO and other driver subsystem updates for 7.5-rc1
+> 
+> Here is the big set of char, misc, iio, interconnect, and other small
+> driver subsystem updates for 7.5-rc1.  Lots of little stuff in here,
+> highlights are:
+>   - Usual huge set of IIO driver updates, fixes, and device tree
+>     additions
+>   - interconnect driver updates
+>   - issei driver updates
+>   - mei driver updates
+>   - fastrpc driver updates (hopefully this one will go away "soon" with
+>     the rewrite to the accel subsystem api instead)
+>   - nvmem driver updates
+>   - spmi driver updates
+>   - huge set of nitro enclaves driver updates and changes.  Might have
+>     some conflicts with the -mm tree but everything seems to build
+>     properly here so far for me
+>   - w1 driver updates and fixes
+>   - zlib maintainership and start to sync with upstream changes, more to
+>     come in the next kernel release, but this is a good start.
+>   - lots of other minor driver fixes and updates as well
+> 
+> All of these have been in linux-next for a while with no reported issues
 
-thank you for testing it. I also tested some of your recent md patches
-and will reply in their threads.
+Oops, nope, there is a -mm merge issue as pointed out here:
+	https://lore.kernel.org/r/aylRLzGVXHE_k7th@sirena.org.uk
+So when merging that tree (or this one), something will break, it should
+be a pretty simple nitro driver update as Mark points out in that
+thread.
 
-Thanks,
-Miroslav
+thanks,
+
+greg k-h
