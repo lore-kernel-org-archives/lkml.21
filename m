@@ -1,47 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798445814;
-	b=pnPpsbNllbQIhJWQlW/bNSWdCbL6keHBBFLyiEeSgIIxYCvKdq93XuE2sOJtq9JG5omG
-	 uH+kozGVSxY8Bei0RE4beI8jqOMWuXQN5/NZ5wmN0AN+kqwKUTNj48+OncvUplNRBDsFA
-	 4MFNZ0Vn+WzwgaoePAcCacyiz9wfGayjcVatNwXCBpb6Mo2yoMwgqXgw7cI3XPeqLIjsn
-	 D+taiTfgzc+n7kwTwh43914Up+yqA8OpaqksW0I6rd7X/Ec96M1ZTxNS5V2JtyUBjCHuB
-	 +hm1AG4j2PTl6gwiG5qFh2RtLqIVjFuxLi0+BjrATnvHFbXFu/n7d3aDeVyBke1lKIA==
+	t=1798445837;
+	b=B/hJmnIptxZKaAoBhv6KL29B/nTsG0tC/VYhurVj3cGeHDS1zVtUChyedQth+1ENO0b+
+	 XGz2zD3hQ25zj2Lpc4g3m5W6guX3CHKDKxad18pEucO9i48iTCeoP45T9Y4ZgmZpN4riP
+	 LFQ6h2Gvfhz15wInghl/UAl7ECwnU3DWfSTd8PO3WVlFFxxrvvUd94NUNslNYScNWzvH9
+	 WIRAslBSiybuMIuGZmhTUaPq3E2DKm4BlHfS6UFyRODhVb5ZxxxvXRsga2iRDnYvtn3Ha
+	 NG6p9isXtN0k6IQId1H7XMBb50Yl1ouHeTtbGGtxckHhk+wuBzVxHgSixwullHDaW2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798445814;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BwOH02qDpxeHQIgft6wZeSVA3usnsxoYp9BF8pcDuqc=;
-	b=TAu2IYi06QO3ZtykgarMOMjllN+0FWVPJKW6oZpP3+fPS+7YYMfNCtu2S3Epmaba3WOJ
-	 SBEQ4LV3ne/1PDVyUWgMj9QLZ8y/sa1kOcqxhWMRbTx10Dr2/uR12/XazE2nuQ2VB4qog
-	 3ThAMG/OG2kQrHr5iRF87xZ+s+n1riVsFbAxqrz33BMbQWlphRQ73JXF8u6k4+xATaxJ3
-	 kRQmkk08l9vY9cs3MiZlZN1uOn7SKMOWSnsa0hORpQ1vfEKDRRMWZFkWnv0ukrRZQMD9V
-	 H0L4mC/6NvTKKYFOZu3UvyldXrHt6S5+zWOKxsVWfFZSBM0jG8UudBMRYGc1W0sZmLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798445837;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=pNVZvtGMhQuMUkMaOh/xiCUI8tJSuQgNd2Gk0+SNFLY=;
+	b=cuQgWuju0RMDRTRaluuGt9Dfqk7o0n6ldIXPFS62ghlD9FrnLEee+BfkEOCaC+ARgDWb
+	 NOoKxw0SSFk+zl33NY87K/BmICD+lf8GdhgiZO+3LWj++7Af9uUyIGXqpQ/umo1Ta6JsO
+	 GRq8v3BXwApsVXakGiH3uPNFHahqoJuVuC+zFLK/fbdIdS9ltz9pBugmKF6nUyJLkJnlz
+	 MsAT9q4mlNUZFaH6yZJ38Xy9RGWgpAnJdA6eD8AdfxSRRVzq+qZtUMX+eBfZWA88CWX9g
+	 DZmYx3bmdx+UB5fH1ZTR7MnVtfOEXKw9fQJ6AuCVW7ydqKccEZadBxfdwq0IHQNc9vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTsRuyaV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Ml7ULg0M;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F919606A31F;
-	Mon, 28 Dec 2026 08:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565DB606A31F;
+	Mon, 28 Dec 2026 08:17:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 565DB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iTsRuyaV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1CB1F000DC;
-	Mon, 28 Dec 2026 08:16:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798445813;
-	bh=BwOH02qDpxeHQIgft6wZeSVA3usnsxoYp9BF8pcDuqc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=iTsRuyaVkuY2UsNl/1L3vOenbYXIXX92VOjaTcAyhRmhXEVeKwVkj3ExnpzoZm9I4
-	 SyOS0nw2KlATAIbTK0qKjvYz6wYcr8czM2qAc/hsYsryOVnugCLP/fk07h6CgHwraa
-	 IHIcxoZmV00VUqRvtA5BVExT45jXHjxrS5lUjqpLcZOUcyMt84dpUdbfpG36XZhUKg
-	 Ps1jZbUkuvz5s47H2yUQuk8mMQK1sXbwZKdjL4+/vN7ejZ0pAdobR8e7O4MdxMWyiS
-	 Sc4D8T4Ayu0odoZ11SiwQsqBQOwl1A2ZR8tN+SiKEqqoBFwogKTOP28sbqAaUIowi7
-	 hjF4c2IhapTIA==
-Message-ID: <026d185b-fbc0-4ddc-bd0c-73a364b91156@kernel.org>
-Date: Mon, 28 Dec 2026 09:16:44 +0100
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Ml7ULg0M
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 37D8F40E02CF;
+	Mon, 28 Dec 2026 08:17:14 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id yl_9heKLcNIx; Mon, 28 Dec 2026 08:17:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1798445831; bh=pNVZvtGMhQuMUkMaOh/xiCUI8tJSuQgNd2Gk0+SNFLY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Ml7ULg0MREJQy0KKonKvm/N6j3i5EuzlRj/dEqL2C5FA8ZvQom6fNkxl9giyGsL2Q
+	 dx9ooOVPGVClvU2kjoe+eKOidjvehAC9AgjXKiPZcZrH8AdqVx+Y/yBBoO6DwEwpil
+	 Sp7tx/txDp0VJVjSnrP6EuegnH4I27fPuP1FzLTIkgF88PBSafYh8y15/tUUaIAY7Q
+	 qgOBLTpKiceGiYC9xR0Y2e+bfhTPnQyIlDd97TYX+tR/uZFmbvusuVJcOTwxPX24/8
+	 v5KuIzWxJZ37uSoqHpbdi16DWRkorc67wKIAUyTQU0jIFjPxsbtiwt3RO21zvlV9CD
+	 HQUwSvs0ciZOUMg7wM4u/er9Kf/mdbMGTCfwI5nsTysynRnei0jZhCzTYojwAOWSkj
+	 qhgoWHPxQ6krwpQLaSQPR41irlElUKmu5AtwyQPBi2LtkKeX8h6Y3LSEoY6sSYR4g1
+	 f5Jc3FzyXDZh7YuNWFxJie9P0xEfqO+OJ5thipDBHKu8IX+enHEzWcQHaqhARcvAmm
+	 PoDlIGzY5Vi7APWiWqFx8a5Ljt65LXaUYmqpsGUF/bjzW0wAsDY7/lWuKlaiEBXLaV
+	 mpOSZh/IjqRO+i4Lm3FYhbB8OlGOKrkxjkVZsh09ZkTM7M0WIranAo6pjGY4awu/a9
+	 DvOVOUQzA9K+KnU7i7IrC02M=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5956440E015F;
+	Mon, 28 Dec 2026 08:16:57 +0000 (UTC)
+Date: Mon, 28 Dec 2026 00:16:52 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Rama devi Veggalam <rama.devi.veggalam@amd.com>
+Cc: tony.luck@intel.com, michal.simek@amd.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org,
+	linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org,
+	devicetree@vger.kernel.org, james.morse@arm.com, mchehab@kernel.org,
+	rric@kernel.org, git@amd.com
+Subject: Re: [PATCH v7 0/3] EDAC: Add Xilinx XilSEM error monitoring driver
+Message-ID: <20261228081652.GBazIa9Lr3uJ_vlxui@fat_crate.local>
+References: <1798443135-2867654-1-git-send-email-rama.devi.veggalam@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,76 +82,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] dt-bindings: ufs: samsung,exynos-ufs: Add
- samsung,exynos7420-ufs
-To: jiangtianyou189@gmail.com, krzk+dt@kernel.org, robh@kernel.org,
- James.Bottomley@HansenPartnership.com, mkp@kernel.org, conor+dt@kernel.org,
- peter.griffin@linaro.org, alim.akhtar@samsung.com
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-samsung-soc@vger.kernel.org, beanhuo@micron.com,
- stanleyjhu@google.com, devicetree@vger.kernel.org, bvanassche@acm.org
-References: <20261226-scsi-ufs-exynos7420-v1-0-558d7df577f3@gmail.com>
- <20261226-scsi-ufs-exynos7420-v1-1-558d7df577f3@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261226-scsi-ufs-exynos7420-v1-1-558d7df577f3@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <1798443135-2867654-1-git-send-email-rama.devi.veggalam@amd.com>
 
-On 26/12/2026 12:47, Jiang Tianyou via B4 Relay wrote:
-> From: Jiang Tianyou <jiangtianyou189@gmail.com>
+On Mon, Dec 28, 2026 at 01:02:12PM +0530, Rama devi Veggalam wrote:
+> Add a driver for XilSEM (Xilinx Soft Error Mitigation) on Versal and
+> Versal NET devices. XilSEM runs as part of the Platform Loader and
+> Manager (PLM) on the PMC and monitors the Configuration RAM (CRAM) and
+> the NoC Programming Interface (NPI) for correctable (CE) and
+> uncorrectable (UE) errors. The driver reports these errors to the EDAC
+> core and provides sysfs attributes to control scans, inject CRAM errors
+> and read status.
 > 
-> Add compatible string for the Samsung Exynos7420 UFS host controller.
-> 
-> On Exynos7420, the UFS protector (UFSP) register block is owned by
-> firmware and must be configured via Exynos SIP SMC calls rather than
+> It is a separate driver, matched through the SoC specific compatibles
+> "xlnx,versal-xilsem" and "xlnx,versal-net-xilsem". Only monolithic
+> (single-SLR) devices are supported.
 
-Maybe Alim can clarify that, but I have doubts that is Exynos7420
-specific, especially that Exynos7 is some sort of pre-Exytnos7420.
+You have that text boilerplated to every patch. Drop all that redundant
+regurgitating.
 
-Best regards,
-Krzysztof
+I have a versal_edac and a versalnet_edac drivers. Now there's a whole bucket
+of abbreviations above here and nothing explains to me in plain English what
+this is.
+
+Apparently there's configuration RAM and that can generate errors.
+
+And that RAM can be on versal and versalnet devices so it needs to be
+a separate compilation unit.
+
+And this is all I can decipher.
+
+So please sit down and explain what this is supposed to be. And why this needs
+to be a separate compilation unit.
+
+And while you're at it, you can also explain why all that sysfs crap should be
+used in production, and especially:
+
+	/sys/devices/system/edac/xilsem/xsem_cram_injecterr
+
+How are you envisioning injecting errors in production won't interfere with
+normal operation?
+
+And the others don't read like production nodes either...
+
+In any case, I don't want to see bug reports after someone has been injecting
+errors in the hardware, no matter how reliable this is supposed to work.
+Especially if firmware is involved - then those better be behind debugfs or
+not even in the driver at all. But we'll see.
+
+Then, all your static functions in the EDAC driver do not need the "xsem_"
+prefix. In fact, they don't need any prefix, so drop it.
+
+That should be enough for a first review smoketest.
+
+Thx.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
