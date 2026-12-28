@@ -1,107 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798443945;
-	b=HSQWSzeT28KnF9bVqIxYyM8TxZWGf8Sy0/37/Q0H81jL0tWOEdC5v5xLp/RlMDTpQuD5
-	 kmjmlWzjuD5O8ASCVFT3eyp86OFjfyDFAniTh8emL72O5v0o3IvMnE27Ir0FfULEiCWvg
-	 3HBO3Y1ylad7yNMRAEkDmsJBSr466pRYZgvLArKdSsfiB8X/yhkCmqCFvahJ5GKdv5exM
-	 eDdgWP11natlnJqZBry2C5F029qaiBxsfxKcZ1izWNDNKfJRbiYAYkYArWENhvzY7Pz8Q
-	 cY1CNGblpOKy4yQllDQObgkHHyU7YCEEpPStccCWAYfjmcctj5PRJWsuhlDqVMU7ZDg==
+	b=hGx1UQ31mtCK5N6wl9mD/4sjU4oGlqVWCl1T+cglsNmsGTWJc1RbwrT5g9AlYrO1gy7w
+	 rzFT9wVBe2KaLVpnpYtCl+1/mhexOiYUb3Rf6tC9sheDhhrRMZeRVffpEbUZ5UldgaiLl
+	 riuFUaFCdQZf98RZywfOAUuBvxZyHRkxfYJ1AtyNOExDicVGO7vv6RxH2oYIQPx1nqqjn
+	 UmY5IUePtRrZM4gK33kMWWNWvQv8qdyGMFCqN+mu1gQLf/TsU/jGDaW2Q8FT3sg6DIk9Z
+	 tMl5RtNsiBmp+gwIIxqwlyll1ZzJaVmPOxDprSKHvrhDUjoC9fwUk4Sk7+t8j4g5OqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798443945;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0MA2ZZhvcuNwttyIArknkzSd2yGC7hy4lK9/Xz0EsQg=;
-	b=Xz7qHyoVMGJOtUHKQF0rAMuraE22lbAMu6QsG4X4zT3+JHfOs5fcHbylm1WqgeH/jbI5
-	 rA6yVUPXfI03HWh3R0SFczYpIwLTY45xl+9lrOi6HJmjkWGFjJXlEZGOcfsxb7yU8TAoD
-	 bZULca8guCwc5tKOo4JfCXIAEu0z8w2xaGIgP41bGDF42DNdvwkbVrVA9yNTAscFGlZ3V
-	 OjiVpx9l1neLTeGNEw+PV02veqG1uOU5PbLM8pxx6vxHuiKdm55SpSGbPLh5CwxR5ALgt
-	 ij22CorWyhLeFcQKmMVT48UryGExxwOav4zYAruDaqiQ6oqSJDPEvP5pxZnKiDkfzHw==
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=pBPCSvO70ljTPJAl0iQG5xxJ8HVrMcKJLsQic9TGuTI=;
+	b=c+diRzh8OF7ip+TdsCNPFXAKDXWjUpPVgBIboC9geJh881Fb+tDQ7FCfo2kmYnbVKE8Q
+	 cDxk+IV1vz1bK+AqDW/yU+VvRYDdSqKeLyGIgFkeC9q+zGjOsOzJzMcMJgbjygi5qG98Z
+	 VIaUqjwngJCd8LMM+rKtY6EwyOISRmFcG/jyPbBGCb+/ng1lI9sZPKuxW21p1eGqoZB07
+	 wfV5BRAivIdYZgyKGFkA7V+VXDGR0qmp2/Lph0S7/qFVor4jG2saDjVZ7pbWgPOY3KE4r
+	 oPon1hl+N274nArO1lZDY8QeLp3PNpyoFFuKEIju/iiu48gouHUMP2NUK0fINL2qk3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=presceralabs.ai;
-	spf=pass smtp.mailfrom=presceralabs.ai;
-	dkim=pass header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=sknnfXNw;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQ17fSnk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E52606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:45:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03E52606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=presceralabs.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=presceralabs.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E40606A68D;
+	Mon, 28 Dec 2026 07:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=sknnfXNw
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8e647b688a3so2817039b3a.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:45:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=presceralabs.ai; s=google; t=1798443944; x=1799048744; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0MA2ZZhvcuNwttyIArknkzSd2yGC7hy4lK9/Xz0EsQg=;
-        b=sknnfXNwp/t5fNEeuBBHmViMR74cOMDw+T6P9w5rDkSoZRzrZhllWSmalxRn8enOqG
-         ZdgrKQLITbqfT0xP4VVtZalpdPHVfJYnDfkN5Q0HOS308x7OhsdTuGF8nNFd+Jo7gT4s
-         vZjDeJ102f9j5BGXU5mnUsjNxR80ynW+G/s+Nc4P00QWfqh1htemoVh1AA9hn6ImUZ7F
-         LhSJ5JwLZoLcKuaJLHyQY+aL7AESL9Uc1p9CCh4oUeuA4Sr1AwEYe4iLnWo8sQlzJG0g
-         OTVKFuwlbBzUlyGACTYkLvZZcqPS5Ijz+CGekmD6h3TdPPQVipYmb32NUdwTRMoA7kPP
-         c8HA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798443944; x=1799048744;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0MA2ZZhvcuNwttyIArknkzSd2yGC7hy4lK9/Xz0EsQg=;
-        b=BBQyAPJS+JFPZwUNn5NvgRLEZZh2JlsQ7WDz5eJlFurV6ZC97EH5ymDfHhhs9yAuNR
-         0MSMhKEvr1Zr6uYQp/NpSnjvHZZCKdS/l+4aRpdLgHPRhzLZ6bIWVyjBGWUIJXogEDsu
-         ZD7y8HKCMUwO0Ujt5GWSVdla16VYSFnn9n6HsEf/bnMsY2yibT7cIxQzWjTMUUw6xCiE
-         5xPi2EVOOzilPIaB14ofxMiaxzlCZSF1W/ysj+v5fNrgczbQcamK81nWXscgS22TzSGl
-         g//ZJzWc3pjr2D55PNzBXOiWFX+a1uc7ZFiXRYxisPhuWfr2WXcwT5rkI8ef3eOcovkV
-         U2iw==
-X-Forwarded-Encrypted: i=1; AL+hErHZcxAMh3onUHXvCo0kf2sAGJpgTa/Q26bS+dkTnxXc3016L27pS7iKncuUcirnPpxe4BU5bm03DMWbEEY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFj7YThyPuQDPdmQL7dcQ1mSvsaS1KY8sbHusRPgXfnjiL9mFSi
-	Hk19+9w5U26Ln56jbXfcE8V26mdVaFaMH4gUpI3+OfliO8Ua8KNdsOq2hO+qIhntTMFD
-X-Gm-Gg: AZFdTZcCHdSDdRl1YAzf25x+0uwA0iqsDgb/RlLZ7BDFD1X0Oa/jkVnttLxEJnOwWiW
-	XfSUGNE4Ps+uwkGDETt4k6wufx05Tvw30Pkw69+t3/DgQASSY4zMG+W5VAVXVT2LNNuq9Tzjhfs
-	ZN+YmYfsLgA6bC81/z7bBYUBmsWcK7WOioyBbBz3NawXGHrVyASK4MqcIak/jhl2az++YQZ0FV/
-	NG4FJ1rlpnSDkeaZMwesIlJ1biWcDWli9Y7JHEwW+vENLjysYowe539J66Z+sCOliq5TqyMOU1h
-	Iefrjtpn6YFRvddQuujowA/znn5R0MJv1jVv2100NXMlJGhyi0/HJGL19vM++pVUbAZEgRm+B2f
-	2m7L2GlMT0gHlFDz+I6Osn0TSjmlBxzCTNyLDGA9+FGmQCPlBN2bgLI/Ky3hIPdQiEsqZXHqvnC
-	xnIwUF9RcTW0I6M/QcsTMkOvq1eV6soyWY+uGOT9D4RSRrYJzsncIGwnQEZa55jBhL15fy+ygBa
-	6+bgNRIj/ThubceKmWxKPsd8049zyeB2nCLbH4ZnNH+getu8KwYJsS1xS4lJU47FyPvJ8fUyj45
-	549QYYVUMKiriNkkE+1Ny5WC8I5qDIZ42VZUxJPyVZqC2ZA=
-X-Received: by 2002:a17:90a:e642:b0:3bb:eabd:ec8d with SMTP id 98e67ed59e1d1-3bbeabdfc4emr7373241a91.40.1798443944407;
-        Sun, 27 Dec 2026 23:45:44 -0800 (PST)
-Received: from sparc01 ([106.51.126.61])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462530e6sm19848622b3a.26.2026.12.27.23.45.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 23:45:44 -0800 (PST)
-From: Piyus Kedia <piyus@presceralabs.ai>
-To: sashiko-reviews@lists.linux.dev,
-	Allison Henderson <achender@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	rds-devel@oss.oracle.com,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Avinash Repaka <avinash.repaka@oracle.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: Re: [PATCH net v7] net/rds: fix FRMR use-after-free of the QP and cm_id at shutdown
-Date: Mon, 28 Dec 2026 07:45:37 +0000
-Message-ID: <20261228074537.3194725-1-piyus@presceralabs.ai>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179838587471.179043.1913617289223448032@kernel.org>
-References: <20261223152349.2630576-1-piyus@presceralabs.ai> <179838587471.179043.1913617289223448032@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQ17fSnk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D7AC1F000DA;
+	Mon, 28 Dec 2026 07:45:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798443945;
+	bh=pBPCSvO70ljTPJAl0iQG5xxJ8HVrMcKJLsQic9TGuTI=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=IQ17fSnkairlTXleZVIbrAfI6BkcNp3lkqWlxcD/O8EVWAPFcE3nbpgPKvXhBituU
+	 u0pSXqEfbqEZi1ZMENtChHZy4xnkruNbKTjulEDGHj7KsTGVo7VThNvuWC22Nsgiqy
+	 5WA56TJqyDb35Jdf6NHoNGvGoZlxccpZV8ohUFjJep2y9lwuxRX3irnWviXW7YC/F3
+	 f6o8nQmuvVYahLMOqaAP+WJTnJSKyai2euFQQUUxDiXZSBhmSed+cA+N/6U0YJS+tB
+	 1h8i0+LwBwwCyjSSeG20o7AvucyXFWjHggztFthG5OadmZkEUZnfK1NUQGFjSeCR4T
+	 82IdEoq2T6EIQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,45 +49,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/2] dt-bindings: regulator: add Intersil ISL6271A
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Xingjian Du <xingjian.du97@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261227-b4-series-2-isl6271a-v1-1-5854436b4ab5@gmail.com>
+References: <20261227-b4-series-2-isl6271a-v1-0-5854436b4ab5@gmail.com>
+ <20261227-b4-series-2-isl6271a-v1-1-5854436b4ab5@gmail.com>
+Date: Mon, 28 Dec 2026 08:45:39 +0100
+Message-Id: <179844393957.57310.2559403621799116898.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Sun, Dec 27, 2026 at 03:37:54PM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Can this queue_work() in rds_ib_conn_path_shutdown() (net/rds/ib_cm.c) lead to
-> a NULL pointer dereference when the send CQ was never created?
+On 2026-12-27 23:38 -0500, Xingjian Du wrote:
+> Add a YAML Device Tree binding schema for the Intersil ISL6271A I2C
 
-Yes.  With a debug delay after the increment and a first connection to an
-address that does not answer, v7 crashes in poll_scq().  v8 queues the
-work only if there is a send CQ.
+Yuo hit combo... all possible name redundancies. Just "Add a binding for
+for the Intersil...".
 
-> Would reading ibmr->ic before the cmpxchg(), or passing in the ic that the CQE
-> handler already has, avoid this?
+> voltage regulator used with Intel/Marvell PXA27x SoCs.
+> 
+> The chip provides one programmable core buck converter (core-buck,
+> 0.85 V to 1.60 V in 50 mV steps) and two fixed LDO outputs (ldo1 at
+> 1.1 V and ldo2 at 1.3 V). Also add a MAINTAINERS entry covering the
+> binding and driver.
 
-Yes, v8 reads it before.  With that window widened, v7 ended with one
-connection's count at 1 and the other's at -1, and neither came back.
-The same test does not do this on v8.
+Drop last sentence, pretty pointless to explain what you did here.
+Especially if it is not correct - you should not add here maintainer
+entry for driver because driver does not even exist.
 
-> Would it make sense to also check cp_state before the atomic_inc(), and
-> fail with -ENODEV without touching the count if the path is not up?
 
-Yes, v8 does that and keeps the check after the barrier.  With eight tasks
-retrying and a 100 ms debug delay after the increment, the shutdown waited
-21 seconds on v7, until the tasks were killed, and 90 ms on v8.
+> 
+> Signed-off-by: Xingjian Du <xingjian.du97@gmail.com>
+> ---
+>  .../bindings/regulator/isil,isl6271a.yaml          | 74 ++++++++++++++++++++++
+>  MAINTAINERS                                        |  7 ++
+>  2 files changed, 81 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/regulator/isil,isl6271a.yaml b/Documentation/devicetree/bindings/regulator/isil,isl6271a.yaml
+> new file mode 100644
+> index 000000000..9f344a7f1
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/regulator/isil,isl6271a.yaml
+> @@ -0,0 +1,74 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/regulator/isil,isl6271a.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Intersil ISL6271A Voltage Regulator
+> +
+> +maintainers:
+> +  - Xingjian Du <xingjian.du97@gmail.com>
+> +
+> +description: |
 
-> Should this loop retry the QP transition, or at
-> least warn or have a way out?
+Do not need '|' unless you need to preserve formatting.
 
-Not in this patch.  The stuck REG_MR also keeps its i_fastreg_wrs slot, so
-without this patch the ring wait below never ends either in that case.
-And leaving the wait early would free the QP while the request may still
-be using it.  This is from reading the code; I have not tested it.
+> +  The Intersil ISL6271A is a single-phase buck regulator with two fixed LDOs
+> +  intended for Intel XScale PXA27x core voltage scaling over I2C.
+> +
+> +properties:
+> +  compatible:
+> +    const: isil,isl6271a
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  regulators:
+> +    type: object
+> +    additionalProperties: false
+> +
+> +    properties:
+> +      core-buck:
+> +        type: object
+> +        $ref: regulator.yaml#
+> +        unevaluatedProperties: false
+> +        description: Core buck converter (0.85 V to 1.60 V in 50 mV steps).
+> +
+> +      ldo1:
+> +        type: object
+> +        $ref: regulator.yaml#
+> +        unevaluatedProperties: false
+> +        description: Fixed 1.1 V LDO regulator.
+> +
+> +      ldo2:
+> +        type: object
+> +        $ref: regulator.yaml#
+> +        unevaluatedProperties: false
+> +        description: Fixed 1.3 V LDO regulator.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - regulators
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        pmic@c {
+> +            compatible = "isil,isl6271a";
+> +            reg = <0x0c>;
+> +
+> +            regulators {
+> +                core-buck {
+> +                    regulator-name = "vcc_core";
+> +                    regulator-min-microvolt = <850000>;
+> +                    regulator-max-microvolt = <1600000>;
+> +                    regulator-always-on;
+> +                    regulator-boot-on;
+> +                };
+> +            };
+> +        };
+> +    };
+> +...
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index f5e41ccac..5c80195c8 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -14101,6 +14101,13 @@ L:	linux-iio@vger.kernel.org
+>  F:	Documentation/devicetree/bindings/counter/interrupt-counter.yaml
+>  F:	drivers/counter/interrupt-cnt.c
+>  
+> +INTERSIL ISL6271A VOLTAGE REGULATOR
+> +M:	Xingjian Du <xingjian.du97@gmail.com>
+> +L:	linux-kernel@vger.kernel.org
 
-The other points are older than this patch and v8 does not change them.
-The use of the MR in rds_ib_mr_cqe_handler() after the state change, and
-the map that succeeds after a flushed REG_MR, need their own fixes, as I
-said for v6.  The ring wait that does not end while an MR is held also
-shows up in our stress runs, with and without this patch.  I have not
-looked into the stale MR unmap order or the ODP device reference yet.
+No need to mention LKML. That's completely redundant.
 
-v8: https://lore.kernel.org/all/20261228074504.3189928-1-piyus@presceralabs.ai/
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/regulator/isil,isl6271a.yaml
+> +F:	drivers/regulator/isl6271a-regulator.c
 
-pw-bot: cr
+Path does not exist.
+
+
+Best regards,
+Krzysztof
+
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
