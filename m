@@ -1,107 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498547;
-	b=ICzH3Mc60dktGziQ1KiqivlIt7vLwRdTbnlKSA/D11lyNsDAehp9CMYASf2uiYzttNXL
-	 vlyuCu6n+5RuVeGzvyHZqiymtPj3FHLxuJyCzjNztN1GpCIlVCxuaKatmq9sJR9XY8FQB
-	 aFePN5D2RQRNz+52YOHweWHWpPEFXcww/ULSgHvjXTspduT/PsZ59cSNFXje+iyOsykTK
-	 0ojjhtJoF1ZH+3hq60G03NWmRsrj8pTUWrtlijQmJscHgr1max6jeFCwf8zHN4ykJ6q7d
-	 A9/g47N2HyVCmKe+zWKl531SVAGmOYktgBlWcXRAJYdrbzdYU0MQ9qTr7qj6f8GfjGg==
+	t=1798498548;
+	b=rmtNv/jc5HKJjcovxdmL7ARTtzW9Yypv9xe4dhmufWooxFvpCaBVzVZJ1rAc8sb7hX9q
+	 ZnUggxNFMdYYiV+UEJDS8/QmabebpiU79RylShOAcdQQRCAcy/nHeG/AjZtM/iBh5GTcq
+	 V87z/cW2Mi+tMEs6QxanKkPvB6YANwWC+K/r0y69RfB7/lpmUjkIEVKhyVg5dS2ZbxYyO
+	 otz2f1pdao1vXAISNWjIAJL+EVJLJQnP0JZVozHL7VCJImgqGmD4QiYAwFFJAeUizFGro
+	 3ZwFlF6T2lRMQERkdWyBdCIdQyK0zG3NqN8zIB/p5ynJL0oRDJZBYgx5ccBYiTkgvcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498547;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cymf14knGa+tA5Je3LLPnhf9C+0BRU+1pnVfPh0/Zbk=;
-	b=eUZjgyT+SgY5/l4EoZbpmiFrEir0xVGU8gVYklnYH9a/iub1zJc+Di3I1IbEy3+4l5lE
-	 0J5Ax66l6GdohyOHykgg0LITsSKcWjcCGn9ghaim2Nb9ggV4rD2SY0d8zUkGGNB1wVwYb
-	 YLy0K0AMSBephhKPSk4hjeruyWFiJnenJ9ZWyZ05Pn+FFbsoACBKRQctpWU+GDn+a/Hk4
-	 wxMWG2NqtdtElAKLdjh4+8PaJx4xRt+pVjKnb+tB1cYHLKdCFwhZCEOQ3BW8JgCNr5Dgc
-	 H2XhfkR9qdBwY1lyLPSmhS+uawU6Yu7nCK6Qi8t0jFjeCHa1QVptpV4LflnhjOwi8cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498548;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=D349N3HlwqB/KOYutZv66kzUX4qe70YiPaInkfORY3s=;
+	b=p/pBGsaMuUCzxCjCd2OnqZlIgF8b4nourHkkPDks+dRamzjTCQgNYcHyiao/e3fvHsXj
+	 c4GtslGw3Bbpk/EjGuK7sytZ2UyIfeCy5PF0+DwAlx94M8F9ocIVsjkRoOfVZa5db3VDt
+	 PdcF33Df+rUHgxQbp1qCzr//WNGMdU3MOnR/tqX1k/uf+moYqGSJVHRDE67jWVkLdF4SD
+	 nh+AAyGT5v/M7P9oVHTRChK4FJYXGRDDicU5taG+yB9SC5ZPTuLCR40iBUrX6n5WgorXC
+	 j3LQ3CxTyU6vIWP8tSaVjeDr21PDKsfEdevKSeQ0PZPT6/KB3IqsBG4Q8vDyD1AeybQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=JB+ClhhG;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59CCE606A684
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:55:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59CCE606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f776e574d7so54536325ad.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:55:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798498546; x=1799103346;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cymf14knGa+tA5Je3LLPnhf9C+0BRU+1pnVfPh0/Zbk=;
-        b=VJjGlTPDvbbKKCa0TzH8ifY99PWKYKAHpKU2U/wEgoBQ5o4RBH5iw7/nAYw/SkGMsn
-         0CKWMgVG67vEItD3E6D/GTKc0mwpWis9biUX47oRfmjPj7cHkf+sOuMWlzSa7GidiRFp
-         9r5g1pLZCNZ2uVVQ87bfssgvWKkuK9Y+t6MiYoBJotair5g/+Eo5O+OFiyPKfQtwIxpX
-         aDNXd0gSgB3ehCuXF+Ay6kKY8s5awB6KgbIDc6O0jmf69iLfVfQ2UFDLUVxF7TOXsfPq
-         S5OGleiX88jOBC5HCnCJrSSAwG8v+aFT1GqnAhT3jLwgFvyanJxdDJPYJC/irRj76CVW
-         GGbQ==
-X-Forwarded-Encrypted: i=1; AL+hErEUIuw6RsKDLPsmi3cElHSyJkEIbhQDDWHoxRvklPe8SOD52zj/CdBqsNpNHqZ5RbAyyWQFkp61YEKfgJs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3hSKteO6QGnbd10pjNVlq34OlDYorot4J+K7AlgTe4rs06QbS
-	BJrYPXMIyVKb8H+S5qigx72mXBGbeH3DOSgsgh7/uDhLb5aWBzIAi3p+
-X-Gm-Gg: AZFdTZfYvFlsXck3k6N4Ojf/nmA56kKOgQtUogVqYBDuHClHX+DwdSzYAszV950QvBv
-	Fq5C+CLz2mVOQHJEBiXEkq2O7q+AcTUn21jeLwVbITYHmnIJrp3l3s62cK1WbgvWyELuCCykLST
-	SzqkmCq6VyPkKfuvQdnoaDwVxond2SBl1z3bfRXrWQ28lxbNVYRxQErbQxQh1RYEL9r82tTF4yR
-	BTjQoydXiFmRoSQzdbV+bSYmoelELL21Jxf28fPXWj2Q3gqw7I9aMLKuUVlM1uFfCHJuMhgx7Qu
-	Rhtyhl0GYXzqS5E3euxeoCPb9WWRZFsjfDwJT74HvNpg6dkqbDq5Gsp7hS0WgdFtebziOad1I1c
-	rSzTD/Izle8CSwp+8a378IjAwe2wXpiuGConH2QJ0nhLKC2glFiHxNqBv6ce6v/8tGghfOH17WP
-	eP2rYaHiON6nhrDaSQ+EX61bVtWQARqO7c7yTeJsNPnfMcaj32J8qCqkFqqDAbHEdLNYFvGaM1A
-	WahTk2XEFScMTODYg+zQkuc486RPy8NzOxPGZHRnDV1yNAFTc2gWWfl9EQmd64o0WBFVD/Ax7/1
-	R77Psks8LvMEfog08KpEm8jyFD7/29HtU8QnGqJ/0cN4n0PDARw2X1aVpIk1WGPMfhkvnNTPmNc
-	w
-X-Received: by 2002:a17:903:228e:b0:2f1:950d:f7de with SMTP id d9443c01a7336-2f771d4aa39mr181822715ad.3.1798498545350;
-        Mon, 28 Dec 2026 14:55:45 -0800 (PST)
-Received: from localhost.localdomain ([134.195.101.30])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm178314165ad.53.2026.12.28.14.55.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 14:55:45 -0800 (PST)
-From: Hongyu Xie <xiehongyu1@kylinos.cn>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Juergen Gross <jgross@suse.com>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org,
-	kvmarm@lists.linux.dev,
-	virtualization@lists.linux.dev,
-	linux-perf-users@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hongyu Xie <xiehongyu1@kylinos.cn>
-Subject: [PATCH v3 2/7] arm64: paravirt: implement kvm_check_and_clear_guest_paused() via PV_TIME_ST
-Date: Tue, 29 Dec 2026 06:55:07 +0800
-Message-Id: <20261228225512.92926-3-xiehongyu1@kylinos.cn>
-X-Mailer: git-send-email 2.32.0
-In-Reply-To: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
-References: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B04C606A693;
+	Mon, 28 Dec 2026 22:55:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=JB+ClhhG
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=D349N3HlwqB/KOYutZv66kzUX4qe70YiPaInkfORY3s=;
+	t=1798498547; x=1799708147; b=JB+ClhhGmZ1kkygpC1OM4Ph5RIedT5ijVXI59qLpxkb2oHO
+	XJQuEnfVMRrNdBdLnETUbscLi9yCs2sfHDwM8Iq+eBRL2ZWhRLfN4wZ4gAjSO6gsT/e1qNE3LXjyI
+	def7lcFoLD74NuSF1ldLEHHOahPdvruGi07uzZfSbFvaIBJlyhG6yNPZJIQ4Y9TH5gAUVVE0Xcus2
+	fJjN9XMLRX9rbnx44bPRMEJKWN4cXVxOcCJYnj1LfKkSO4Q+7SQvizSk4H6fYcQDCLLtzeKl4ClzF
+	DqYqITkC2JaMaS3H4tbDl8N1L5oIV4e4h+2D3yfUAqq0CZs7h5X2VL1f0wC19hzQ==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xiJd1-0000000Fm7l-3jZ6;
+	Mon, 28 Dec 2026 23:55:44 +0100
+Message-ID: <fe28363107566897756d1cf35dada083aacb7e22.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next v5 10/19] wifi: nl80211/cfg80211: add
+ support for querying ST context for target AP MLD
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 23:55:43 +0100
+In-Reply-To: <20261202-smd-v5-10-1b020be65c7c@oss.qualcomm.com>
+References: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
+	 <20261202-smd-v5-10-1b020be65c7c@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,374 +69,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-malware-bazaar: not-scanned
 
-On arm64 virtualized guests, arch/arm64 falls back to
-asm-generic/kvm_para.h where kvm_check_and_clear_guest_paused() always
-returns false. When a vCPU experiences severe host CPU starvation or
-preemption steal bursts, guest stall detectors that consult
-kvm_check_and_clear_guest_paused() can emit false-positive softlockup,
-RCU CPU stall, or workqueue stall warnings upon resume.
+On Wed, 2026-12-02 at 15:58 +0530, Pooventhiran G wrote:
+>=20
+> +static int nl80211_get_st_ctx(struct sk_buff *skb, struct genl_info *inf=
+o)
+> +{
+> +	struct cfg80211_registered_device *rdev =3D info->user_ptr[0];
+> +	struct net_device *dev =3D info->user_ptr[1];
+> +	struct wireless_dev *wdev =3D dev->ieee80211_ptr;
+> +	enum nl80211_st_ctx_type type;
+> +	const u8 *addr =3D NULL;
+> +	int err;
+> +
+> +	if (!rdev->ops->get_st_ctx)
+> +		return -EOPNOTSUPP;
+>=20
 
-Provide a standalone arch/arm64/include/uapi/asm/kvm_para.h and
-arch/arm64/include/asm/kvm_para.h, and implement
-kvm_check_and_clear_guest_paused() in arch/arm64/kernel/paravirt.c
-under CONFIG_PARAVIRT when SMCCC PV_TIME_ST is active (pv_time_active).
-Initialize per-CPU stolen-time baselines before publishing reg->kaddr
-under local_irq_save() during CPU online (and clear reg->kaddr before
-resetting state on teardown) so hotplug IRQs cannot poison the
-baseline. Detect pause bursts when a single interval loses at least
-thresh_ns of steal time with less than thresh_ns of run time, or when
-consecutive intervals sustain >75% steal up to thresh_ns, while
-rejecting sustained moderate overcommit. Touch local per-CPU watchdog
-state (softlockup, workqueue, and NMI touch) and call
-rcu_cpu_stall_reset() to satisfy check_cpu_stall()'s pre-call
-jiffies_stall cmpxchg contract and cross-caller steal-delta consumption
-while avoiding unrelated global clocksource and hung-task resets. On
-bare metal or hypervisors without PV_TIME_ST,
-static_branch_unlikely(&paravirt_steal_enabled) and pv_time_active
-short-circuit with zero hot-path overhead. (Host-stopped pauses such as
-QMP stop or SIGSTOP where PV_TIME_ST does not advance require separate
-hypervisor pause-time signaling.)
+This doesn't do much for mac80211 drivers, should check the feature
+flag? Same for other APIs I guess.
 
-Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
----
- arch/arm64/include/asm/kvm_para.h      |  32 +++++
- arch/arm64/include/asm/paravirt.h      |   9 ++
- arch/arm64/include/uapi/asm/Kbuild     |   2 -
- arch/arm64/include/uapi/asm/kvm_para.h |  11 ++
- arch/arm64/kernel/paravirt.c           | 168 +++++++++++++++++++++++--
- 5 files changed, 212 insertions(+), 10 deletions(-)
- create mode 100644 arch/arm64/include/asm/kvm_para.h
- create mode 100644 arch/arm64/include/uapi/asm/kvm_para.h
-
-diff --git a/arch/arm64/include/asm/kvm_para.h b/arch/arm64/include/asm/kvm_para.h
-new file mode 100644
-index 000000000000..deeba755d013
---- /dev/null
-+++ b/arch/arm64/include/asm/kvm_para.h
-@@ -0,0 +1,32 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+#ifndef _ASM_ARM64_KVM_PARA_H
-+#define _ASM_ARM64_KVM_PARA_H
-+
-+#include <linux/types.h>
-+#include <uapi/asm/kvm_para.h>
-+
-+#ifdef CONFIG_PARAVIRT
-+bool kvm_check_and_clear_guest_paused(void);
-+#else
-+static inline bool kvm_check_and_clear_guest_paused(void)
-+{
-+	return false;
-+}
-+#endif
-+
-+static inline unsigned int kvm_arch_para_features(void)
-+{
-+	return 0;
-+}
-+
-+static inline unsigned int kvm_arch_para_hints(void)
-+{
-+	return 0;
-+}
-+
-+static inline bool kvm_para_available(void)
-+{
-+	return false;
-+}
-+
-+#endif /* _ASM_ARM64_KVM_PARA_H */
-diff --git a/arch/arm64/include/asm/paravirt.h b/arch/arm64/include/asm/paravirt.h
-index cb037e742372..ea2b44ce5a0b 100644
---- a/arch/arm64/include/asm/paravirt.h
-+++ b/arch/arm64/include/asm/paravirt.h
-@@ -4,8 +4,17 @@
- 
- #ifdef CONFIG_PARAVIRT
- 
-+#include <linux/types.h>
-+
- int __init pv_time_init(void);
- 
-+#if IS_ENABLED(CONFIG_KUNIT)
-+u64 arm64_pv_steal_thresh_ns(unsigned int thresh_sec);
-+bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_mono,
-+				u64 *last_steal, u64 *last_mono,
-+				u64 *accum_ns, bool *inited, u64 thresh_ns);
-+#endif
-+
- #else
- 
- #define pv_time_init() do {} while (0)
-diff --git a/arch/arm64/include/uapi/asm/Kbuild b/arch/arm64/include/uapi/asm/Kbuild
-index c6d141d7b7d7..517761419999 100644
---- a/arch/arm64/include/uapi/asm/Kbuild
-+++ b/arch/arm64/include/uapi/asm/Kbuild
-@@ -1,4 +1,2 @@
- # SPDX-License-Identifier: GPL-2.0
- syscall-y += unistd_64.h
--
--generic-y += kvm_para.h
-diff --git a/arch/arm64/include/uapi/asm/kvm_para.h b/arch/arm64/include/uapi/asm/kvm_para.h
-new file mode 100644
-index 000000000000..e6007867d3dc
---- /dev/null
-+++ b/arch/arm64/include/uapi/asm/kvm_para.h
-@@ -0,0 +1,11 @@
-+/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
-+#ifndef _UAPI__ARM64_KVM_PARA_H
-+#define _UAPI__ARM64_KVM_PARA_H
-+
-+/*
-+ * arm64 currently defines no paravirtualization UAPI constants; keep this
-+ * standalone header so <uapi/asm/kvm_para.h> never collides with the kernel
-+ * private <asm-generic/kvm_para.h> under LINUXINCLUDE.
-+ */
-+
-+#endif /* _UAPI__ARM64_KVM_PARA_H */
-diff --git a/arch/arm64/kernel/paravirt.c b/arch/arm64/kernel/paravirt.c
-index ef77fcab7f61..0548ec961ff9 100644
---- a/arch/arm64/kernel/paravirt.c
-+++ b/arch/arm64/kernel/paravirt.c
-@@ -10,9 +10,15 @@
- 
- #include <linux/arm-smccc.h>
- #include <linux/cpuhotplug.h>
-+#include <linux/cpumask.h>
-+#include <linux/irqflags.h>
-+#include <linux/ktime.h>
-+#include <linux/rcupdate.h>
- #include <linux/export.h>
- #include <linux/io.h>
- #include <linux/jump_label.h>
-+#include <linux/kvm_para.h>
-+#include <linux/nmi.h>
- #include <linux/printk.h>
- #include <linux/psci.h>
- #include <linux/reboot.h>
-@@ -20,6 +26,8 @@
- #include <linux/types.h>
- #include <linux/static_call.h>
- #include <linux/sched/cputime.h>
-+#include <linux/workqueue.h>
-+#include <kunit/visibility.h>
- 
- #include <asm/paravirt.h>
- #include <asm/pvclock-abi.h>
-@@ -30,6 +38,11 @@ struct pv_time_stolen_time_region {
- };
- 
- static DEFINE_PER_CPU(struct pv_time_stolen_time_region, stolen_time_region);
-+static DEFINE_PER_CPU(u64, pv_last_steal_ns);
-+static DEFINE_PER_CPU(u64, pv_last_mono_ns);
-+static DEFINE_PER_CPU(u64, pv_pause_accum_ns);
-+static DEFINE_PER_CPU(bool, pv_steal_inited);
-+static bool pv_time_active __ro_after_init;
- 
- static bool steal_acc __initdata = true;
- static int __init parse_no_stealacc(char *arg)
-@@ -70,14 +83,19 @@ static int stolen_time_cpu_down_prepare(unsigned int cpu)
- {
- 	struct pvclock_vcpu_stolen_time *kaddr = NULL;
- 	struct pv_time_stolen_time_region *reg;
-+	unsigned long flags;
- 
- 	reg = this_cpu_ptr(&stolen_time_region);
--	if (!reg->kaddr)
--		return 0;
-+	if (reg->kaddr) {
-+		kaddr = rcu_replace_pointer(reg->kaddr, NULL, true);
-+		synchronize_rcu();
-+		memunmap(kaddr);
-+	}
- 
--	kaddr = rcu_replace_pointer(reg->kaddr, NULL, true);
--	synchronize_rcu();
--	memunmap(kaddr);
-+	local_irq_save(flags);
-+	this_cpu_write(pv_pause_accum_ns, 0);
-+	this_cpu_write(pv_steal_inited, false);
-+	local_irq_restore(flags);
- 
- 	return 0;
- }
-@@ -87,6 +105,7 @@ static int stolen_time_cpu_online(unsigned int cpu)
- 	struct pvclock_vcpu_stolen_time *kaddr = NULL;
- 	struct pv_time_stolen_time_region *reg;
- 	struct arm_smccc_res res;
-+	unsigned long flags;
- 
- 	reg = this_cpu_ptr(&stolen_time_region);
- 
-@@ -99,9 +118,7 @@ static int stolen_time_cpu_online(unsigned int cpu)
- 			      sizeof(struct pvclock_vcpu_stolen_time),
- 			      MEMREMAP_WB);
- 
--	rcu_assign_pointer(reg->kaddr, kaddr);
--
--	if (!reg->kaddr) {
-+	if (!kaddr) {
- 		pr_warn("Failed to map stolen time data structure\n");
- 		return -ENOMEM;
- 	}
-@@ -109,9 +126,24 @@ static int stolen_time_cpu_online(unsigned int cpu)
- 	if (le32_to_cpu(kaddr->revision) != 0 ||
- 	    le32_to_cpu(kaddr->attributes) != 0) {
- 		pr_warn_once("Unexpected revision or attributes in stolen time data\n");
-+		memunmap(kaddr);
- 		return -ENXIO;
- 	}
- 
-+	/*
-+	 * Initialize per-CPU pause tracking before publishing reg->kaddr
-+	 * with IRQs disabled so a hardirq cannot observe lifetime stolen_time
-+	 * against a stale zero baseline.
-+	 */
-+	local_irq_save(flags);
-+	this_cpu_write(pv_last_steal_ns,
-+		       le64_to_cpu(READ_ONCE(kaddr->stolen_time)));
-+	this_cpu_write(pv_last_mono_ns, ktime_get_mono_fast_ns());
-+	this_cpu_write(pv_pause_accum_ns, 0);
-+	this_cpu_write(pv_steal_inited, true);
-+	rcu_assign_pointer(reg->kaddr, kaddr);
-+	local_irq_restore(flags);
-+
- 	return 0;
- }
- 
-@@ -155,6 +187,7 @@ int __init pv_time_init(void)
- 	if (ret)
- 		return ret;
- 
-+	pv_time_active = true;
- 	static_call_update(pv_steal_clock, para_steal_clock);
- 
- 	static_branch_inc(&paravirt_steal_enabled);
-@@ -165,3 +198,122 @@ int __init pv_time_init(void)
- 
- 	return 0;
- }
-+
-+VISIBLE_IF_KUNIT u64 arm64_pv_steal_thresh_ns(unsigned int thresh_sec)
-+{
-+	/*
-+	 * Match one watchdog sample_period (2 * watchdog_thresh / 5, 4s at
-+	 * default 10s) with a 1s floor so any host pause lasting at least
-+	 * one watchdog hrtimer period is caught within a single interval.
-+	 */
-+	return max_t(u64, (u64)thresh_sec * NSEC_PER_SEC * 2 / 5, NSEC_PER_SEC);
-+}
-+EXPORT_SYMBOL_IF_KUNIT(arm64_pv_steal_thresh_ns);
-+
-+VISIBLE_IF_KUNIT bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_mono,
-+						 u64 *last_steal,
-+						 u64 *last_mono,
-+						 u64 *accum_ns,
-+						 bool *inited, u64 thresh_ns)
-+{
-+	u64 dt_steal, dt_mono, dt_run, accum;
-+
-+	if (!*inited || now_steal < *last_steal || now_mono < *last_mono) {
-+		*last_steal = now_steal;
-+		*last_mono = now_mono;
-+		*accum_ns = 0;
-+		*inited = true;
-+		return false;
-+	}
-+
-+	dt_steal = now_steal - *last_steal;
-+	dt_mono = now_mono - *last_mono;
-+	dt_run = (dt_mono > dt_steal) ? (dt_mono - dt_steal) : 0;
-+	*last_steal = now_steal;
-+	*last_mono = now_mono;
-+
-+	/*
-+	 * Detect a host pause burst either when a single interval loses at
-+	 * least thresh_ns of steal time while getting less than thresh_ns of
-+	 * actual run time (catches e.g. 1s run + 4s freeze), or when consecutive
-+	 * intervals sustain >75% steal and accumulate to thresh_ns (decayed by
-+	 * dt_run). Sustained moderate host overcommit (~50%) fails both checks
-+	 * and cannot mask genuine stalls.
-+	 */
-+	if (dt_steal >= thresh_ns && dt_run < thresh_ns) {
-+		*accum_ns = 0;
-+		return true;
-+	}
-+
-+	if (dt_steal > dt_mono - dt_mono / 4) {
-+		accum = (*accum_ns > dt_run) ? (*accum_ns - dt_run) : 0;
-+		accum += dt_steal;
-+	} else {
-+		accum = (*accum_ns > dt_run) ? (*accum_ns - dt_run) : 0;
-+	}
-+	if (accum >= thresh_ns) {
-+		*accum_ns = 0;
-+		return true;
-+	}
-+
-+	*accum_ns = accum;
-+	return false;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(arm64_pv_steal_check_pause);
-+
-+bool kvm_check_and_clear_guest_paused(void)
-+{
-+	u64 now_steal, now_mono, thresh_ns;
-+	unsigned int thresh_sec = 10;
-+	unsigned long flags;
-+	bool paused;
-+	int cpu;
-+
-+	if (!static_branch_unlikely(&paravirt_steal_enabled) || !pv_time_active)
-+		return false;
-+
-+#ifdef CONFIG_LOCKUP_DETECTOR
-+	{
-+		int wthresh = READ_ONCE(watchdog_thresh);
-+
-+		if (wthresh > 0)
-+			thresh_sec = wthresh;
-+	}
-+#endif
-+	thresh_ns = arm64_pv_steal_thresh_ns(thresh_sec);
-+
-+	local_irq_save(flags);
-+	if (!rcu_access_pointer(this_cpu_ptr(&stolen_time_region)->kaddr)) {
-+		local_irq_restore(flags);
-+		return false;
-+	}
-+	cpu = smp_processor_id();
-+	now_mono = ktime_get_mono_fast_ns();
-+	now_steal = paravirt_steal_clock(cpu);
-+	paused = arm64_pv_steal_check_pause(now_steal, now_mono,
-+					    this_cpu_ptr(&pv_last_steal_ns),
-+					    this_cpu_ptr(&pv_last_mono_ns),
-+					    this_cpu_ptr(&pv_pause_accum_ns),
-+					    this_cpu_ptr(&pv_steal_inited),
-+					    thresh_ns);
-+	/*
-+	 * PV_TIME_ST tracks per-vCPU run_delay rather than a VM-wide stop,
-+	 * so omit global clocksource and hung-task resets. However, we must
-+	 * call rcu_cpu_stall_reset() alongside local per-CPU watchdog touches:
-+	 * check_cpu_stall() parks rcu_state.jiffies_stall at jiffies +
-+	 * ULONG_MAX / 2 before calling us and returns early on true, relying
-+	 * on rcu_cpu_stall_reset() so rcu_gp_fqs() re-arms jiffies_stall
-+	 * after 3 FQS loops (and protecting check_cpu_stall() when
-+	 * watchdog_timer_fn() consumes the steal delta earlier in the tick).
-+	 */
-+	if (paused) {
-+		touch_softlockup_watchdog_sync();
-+		wq_watchdog_touch(cpu);
-+		touch_nmi_watchdog();
-+		rcu_cpu_stall_reset();
-+	}
-+	local_irq_restore(flags);
-+
-+	return paused;
-+}
-+EXPORT_SYMBOL_GPL(kvm_check_and_clear_guest_paused);
--- 
-2.32.0
-
+johannes
