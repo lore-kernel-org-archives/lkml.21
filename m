@@ -1,84 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798490834;
-	b=inEtKgg1Uw1UA+aXxPBtmqMcxerIbUacTgyLbQrQphuEP0NYlgTQD7O2uTmufxKvNV1T
-	 eb70XT1ITxnbfwE/aC+SqGmvo1NgrcIo88BJmMc0Jm7wbOPSol+hXa1tU+6lCmnvpvi/q
-	 VFo++2UJudMuAL8z4oclvxrIKsjZLVFp4uOSGtPCOUd9VinTGmJWEQy9AaYKXSnJV3hT6
-	 2lmqSS8ELg4hAVknNk/u5J1mGTDn4l5LW92pJkWthyjn9XIFEtAHzNo5qF0pncd4dpniz
-	 hxaWi56JfiyJbijhnJtfMpuzdHy0XCrJrnNQWScVzYzfOBoMhwNC0BQvMKA0zgklcoA==
+	t=1798490871;
+	b=tqYRD9xayr1n5DxLhpBf8ADBSY7L77jQUnkXCTPELfS4yR0tQbXSnZzZ0xqxJC82laIk
+	 wG8lCiqRIF32FEKXb2VSBk9zEGxQZjAHCcWY9wdGSLJrqeQABnSGtEdcDQcD9iFmctjtl
+	 bjBh8lssMV4cXq+oCOVUm0B65r3KHHbbdC8Hs+tJe6Djs+DGJVI15cb5KP2sdOG44DGTQ
+	 KYhhSZdRvr9O2tYGY7d0bJzj5Udy7nT9401mL/KfbM5JcDDuPCIP9t2wYRdy1cWNieaum
+	 NWrZbqtuaQxzqAXncz5ELBOBtRypWkAYcSnh0arQiY7HWLkkHH2T8WWIAC5mLZv/HWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798490834;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iHtnIGyxa/loFuFV6ahAjlJ09nqEUE6OxEOC9f478jg=;
-	b=d8qCybz9r8KGQ22u8gsN+RO5RzoI9RIqTGEQzsFEbklFaeyXQjoxK5FQ9Z6hTNtGgfgH
-	 vi56aGY5txsrzrQHUkK7LF8YeA8/iF1F2zUQwxWb+i6IYJg2TfO+Gfthr9koGKUG3GvcS
-	 c0+B/HCfWz4/k89KCIMabdv5C09KuqdD6oFqgPY7G5b9lRcN5SproOAh37xDoqoEyDPWK
-	 ExZ5M2i5ArA9mmk6dMc2AW4yr4RwIi8aKtI6TsXZEaM+eqpLrbdiN7X2sHyed8mw9gs23
-	 nnMSm1ynRDOP9viqXwR5wO1YA0dfGzpj/tgZyR2QqQkWo15eOEzDVTrTgn0nn4dBTKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798490871;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=1jgpiTQvAw1gWPs+6gZTvham2J8xVf1xvJxcRQNTwr4=;
+	b=5YqFNTMMI5dvQXPiuPu3F9CqcIM0JxdlcnwFRDtLtswyf/dwh+8VJyr44YshzbloaT5Q
+	 IC5fPYUEsqGzs8TpsJWCScGekZdDKzTUG/QOfRHdNMdBnG3Wwll3LCDgAZhnpkqIqmp8N
+	 L3ZbVg2xx3znJSKblZ3fsVhYIEtZae9Q0k0qL1lRwBhYTgYWvUh5ildFq4ySiKyWAzk8Y
+	 qCnRAjC8TL9hm4vIw0XBxOEDHmZiw7ikm+t9l8TG0grQX9AcxAQIqXpqI4cIWZhUkF/td
+	 SJDjoDsMurvHdkwrF6yHmK7XNkuWlxWGaGs2WfDboNmuqckkzEoPVM6ZWhYFpxq0Ttw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QyCNcuS1;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C639606A683;
-	Mon, 28 Dec 2026 20:47:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C639606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b="NM6/dwka";
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 95B3E606A31F;
+	Mon, 28 Dec 2026 20:47:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95B3E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QyCNcuS1
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=NM6/dwka
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798490834; x=1830026834;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=iHtnIGyxa/loFuFV6ahAjlJ09nqEUE6OxEOC9f478jg=;
-  b=QyCNcuS1LC4H42z3c2a2NrXOsRiHYWpkq8Rz/iXnZPwzbaPJVFag9GH5
-   ma6P8CyYWHA7GkzWNp/2xCT3tNh4A7ZpZfUSLBFmjL3zhuiscZOH0mi4U
-   2P2hiQf4Zbon12WEG/7n8rUuOUbjLRPnmP2lsdKdRfbXI1TPe+Dq4nvvx
-   +Tmt4STkspwvmv8kgwdFRUBFt8c3NHuKEG7xhKd1dKVX/4HPxr/v8kxT5
-   NebnWIeEQvQPzIQhZTqAdKYpy21vawug0Mxxe65Q7UpxYC6p2oPYi19nx
-   m8VEZwz7Q8kKgWHzz0jvGSCpsr+X+Zb4AhF3nhCp1qu1wwF9eSfyYYYJn
-   g==;
-X-CSE-ConnectionGUID: 4BHhlLeEQrCulj+ZPRDd3A==
-X-CSE-MsgGUID: VWELSXXrStCcE84NOlL38Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7396566"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7396566"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:42:58 -0800
-X-CSE-ConnectionGUID: HgC27iHeSaWc0g+3yp8/NA==
-X-CSE-MsgGUID: zA8fqWHmQAC/SSng/dbqog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="20179429"
-Received: from ubuntu.igk.intel.com ([10.102.114.174])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:42:55 -0800
-From: Szymon Durawa <szymon.durawa@linux.intel.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>
-Cc: Len Brown <lenb@kernel.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Nirmal Patel <nirmal.patel@linux.intel.com>,
-	linux-acpi@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	linux-nvme@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Szymon Durawa <szymon.durawa@linux.intel.com>
-Subject: [PATCH 2/2] ACPI: PM: Honour StorageD3Enable of the DMA device for devices below VMD
-Date: Mon, 28 Dec 2026 23:11:33 +0000
-Message-ID: <20261228231133.337933-3-szymon.durawa@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261228231133.337933-1-szymon.durawa@linux.intel.com>
-References: <20261228231133.337933-1-szymon.durawa@linux.intel.com>
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=1jgpi
+	TQvAw1gWPs+6gZTvham2J8xVf1xvJxcRQNTwr4=; b=NM6/dwkacFg39fxmpoxJK
+	jGJyRNDz61gNIowwT80c4PlVqgJyNXma2R3oFVlFYF4cOwhjtrLg/40ibFJmDs21
+	jSbRQVOFpodONte+1pLohluqncA5BKRTNQgvEON0lOve7QZX8KltjYQx9nHrnH22
+	TpI9+rAe+kkq9i+qJYY1cA=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web2 (Coremail) with UTF8SMTPA id yQQGZQA3krfwyjJrCcgqAA--.20364S2;
+	Tue, 29 Dec 2026 04:47:44 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: David Mosberger <davidm@egauge.net>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] usb: host: max3421-hcd: Stop the SPI thread outside the spinlock
+Date: Tue, 29 Dec 2026 04:47:36 +0800
+Message-ID: <20261228204736.69200-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,66 +59,62 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yQQGZQA3krfwyjJrCcgqAA--.20364S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Kr13AF4DGFWDGrWkJryxKrg_yoW8Gry8pa
+	yDW34UGrW8CrWjqrn5Wa18XFy8K34kWryUWFyxGw1rZ3y5uan5Xry8Cas3ZF15WrnIga1a
+	qFy7XrZ8CFsrtF7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Sb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6r
+	W5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6F1l42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r
+	4UYxBIdaVFxhVjvjDU0xZFpf9x07jqVbkUUUUU=
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/
 
-Storage devices below Intel VMD have no ACPI companion of their own (at
-most the root ports below VMD have one, see vmd_acpi_find_companion()).
-Firmware declares StorageD3Enable once on the VMD controller instead
-(e.g. \_SB.PC00.VMD0._DSD), so acpi_storage_d3() returns false for them
-and the nvme driver keeps the drives in D0 during suspend-to-idle. On
-Nova Lake-S desktops with VMD and Modern Standby, this keeps PS_ON#
-asserted in s2idle.
+max3421_remove() calls kthread_stop() with interrupts disabled and
+max3421_hcd->lock held. Waiting for the thread to exit can sleep.
+It can also deadlock if the thread needs the lock to finish an URB
+or select another one before checking kthread_should_stop().
 
-For PCI devices, read StorageD3Enable from the companion of
-pci_real_dma_dev(), which is the VMD controller for devices below VMD
-and the device itself otherwise. Non-PCI devices (e.g. AHCI controllers
-bound by ahci_platform) keep using their own companion.
+The locked region contains only kthread_stop(). Drop the lock
+around it, as in the probe error path, and keep the existing order
+of HCD removal, thread shutdown and IRQ release.
 
-Tested by the reporter on Nova Lake-S (the drive enters D3hot and PS_ON#
-de-asserts in s2idle) and on Arrow Lake-S (drives below VMD enter D3 and
-resume correctly).
-
-Signed-off-by: Szymon Durawa <szymon.durawa@linux.intel.com>
+Fixes: 2d53139f3162 ("Add support for using a MAX3421E chip as a host driver.")
+Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
 ---
- drivers/acpi/device_pm.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/usb/host/max3421-hcd.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/drivers/acpi/device_pm.c b/drivers/acpi/device_pm.c
-index d975700936e8..43164b6b9133 100644
---- a/drivers/acpi/device_pm.c
-+++ b/drivers/acpi/device_pm.c
-@@ -15,6 +15,7 @@
- #include <linux/acpi.h>
- #include <linux/export.h>
- #include <linux/mutex.h>
-+#include <linux/pci.h>
- #include <linux/pm_qos.h>
- #include <linux/pm_domain.h>
- #include <linux/pm_runtime.h>
-@@ -1526,15 +1527,23 @@ EXPORT_SYMBOL_GPL(acpi_dev_pm_attach);
-  * Although the property has storage in the name it actually is
-  * applied to the PCIe slot and plugging in a non-storage device the
-  * same platform restrictions will likely apply.
-+ *
-+ * For a PCI device, the property is read from the ACPI companion of
-+ * pci_real_dma_dev(), which is the device itself unless its DMA is handled
-+ * by another PCI device (e.g. an Intel VMD controller, on which firmware
-+ * describes the policy for all devices below it).
-  */
- bool acpi_storage_d3(struct device *dev)
+diff --git a/drivers/usb/host/max3421-hcd.c b/drivers/usb/host/max3421-hcd.c
+index 11c0d0e1f48d..dd9109dee289 100644
+--- a/drivers/usb/host/max3421-hcd.c
++++ b/drivers/usb/host/max3421-hcd.c
+@@ -1936,19 +1936,14 @@ max3421_remove(struct spi_device *spi)
  {
--	struct acpi_device *adev = ACPI_COMPANION(dev);
-+	struct acpi_device *adev;
- 	u8 val;
+ 	struct max3421_hcd *max3421_hcd;
+ 	struct usb_hcd *hcd;
+-	unsigned long flags;
  
- 	if (force_storage_d3())
- 		return true;
+ 	max3421_hcd = spi_get_drvdata(spi);
+ 	hcd = max3421_to_hcd(max3421_hcd);
  
-+	if (dev_is_pci(dev))
-+		dev = &pci_real_dma_dev(to_pci_dev(dev))->dev;
-+	adev = ACPI_COMPANION(dev);
- 	if (!adev)
- 		return false;
- 	if (fwnode_property_read_u8(acpi_fwnode_handle(adev), "StorageD3Enable",
--- 
-2.43.0
+ 	usb_remove_hcd(hcd);
+ 
+-	spin_lock_irqsave(&max3421_hcd->lock, flags);
+-
+ 	kthread_stop(max3421_hcd->spi_thread);
+ 
+-	spin_unlock_irqrestore(&max3421_hcd->lock, flags);
+-
+ 	free_irq(spi->irq, hcd);
+ 
+ 	usb_put_hcd(hcd);
 
