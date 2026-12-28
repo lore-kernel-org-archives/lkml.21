@@ -1,61 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798456469;
-	b=WADlWe9hvJbLNwsTyUYXG18MJB5OZXCuPqoQb8C3p2y84LqqIp2oyQO7Y1Qbu99smtnw
-	 IzdJpTgojyE1mqcR5uausyzb8Ub7xjUiEE4I++dqXilegtUOf1hoR08ozONWxf9poWzu2
-	 YY1lKdrg7P1kKlZ9cYJbukyBrQMnQ6NOMZ/Z47aObiZ+4/FdxYEzzz5Ek6smiy6uzxQQK
-	 cY+3irCBHZYFWRu9d8x88txMppxYT/dOQ2qLL5H+lfHA1JlKxe9u+Ik7QBSWgWh6rqaES
-	 pOXcoUr3Krs1afY61hjHkbYs0j3RcHhd9IqFPyGV+a/QSaDVZn5+Tnqt081uKstn8aQ==
+	t=1798456842;
+	b=oj2RdA90sc1+VDDD4yIoOi+mfZHFvhlG0dLDix6WPEvvvmK8QyLH/d2ugEUQLS5SD2C3
+	 6RYPxHHg/hrehzZSm73nClU08Gc/3MLFm8wZoQaXeGGm02TVEZhxbUGfdP1oN0FJiZxGd
+	 hX+p9XdjeN13zSu/SL88u1khybV4ydQVcirJG3acqbFK6bR5FRyioC6yjycVwtBD7pY7o
+	 Pb2rcClN1nweC9rAG0cdw5BA8Gc6qskHl2pDcfUMkfoeigAJvfZF0oSv4Q5TzVGc7Xumw
+	 p3KlGbTs95fytoXzdk5owgJqhGnMHoZ4rsVmaX9PNGqxJwsZW1BmF2gHyKJvYAsVIGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456469;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456842;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2CAngB7N4fHHsNbwGoKOlT1ZJRh+uCd0U4YDLDcj4hE=;
-	b=KofT04vEY/+tAQeY+ujel3Hk3IqiWdphIRnpflHtgDIz+nGbwRmHFdj17Plbl9ClqCux
-	 lVpPnJmN59cbUFQkRUwWYgbwSe3E8m8pXbnjNLPGqYW8/hMV6QAXEQxmKP0XLHttbMad3
-	 cJP28r5xnHu6CEDgBwODosBPSaSGBnPkgLW+SVBazjpIjFWWlfS4YKCBmJYQairyf8mG8
-	 t++2SpIPpkEadTykO5gCEigpETBfXXWDaum2c4hQEXR2KvmoKXP92WWsBgb3DCZ6fxfqz
-	 GuVZvR4ZU5mWEo/Y5fvfOf/dUwS1E/aOPhTmmUgvTY+AbsW7ZA3JUs+L/3q7uhDlfVg==
+	bh=Iu25Z//mZq5SJqoFq+p1VQj4OOXpsRy7evI1xGknuLI=;
+	b=u38NjNHKBAsddSLD5FGtJYa8Z+AnIeeGipsTsVNmqHyNQnQ5kVEcbNppZWhMaDMPyurY
+	 06CcBSYEEeiEQfkvVyAtnHoeer7MoGCCdi3LdOUBR4R0BfouiJRa59CoAWHL3Ki5uRjxC
+	 MihJwt6BZ52eNV+x7RmqwYeqOwbWXEp8I4do/n2G66JO5AjO94i/hBBPb9P7pwPizeWED
+	 jJ2m3wwdDkF761dEthPwK/MsimvRFxqPUCGIkbz2psoseWDb82GG4TP6nSDx9fFR3RE8y
+	 CwA+P6V6iV4vYUdXF9uSNV9c2ubtzdF9wjYbRFHg90NGPT+KjHtgzNhRqLCsT8Udb5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IP875w52;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9aqjrY8;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C72EF606A31F;
-	Mon, 28 Dec 2026 11:14:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C72EF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AF1606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5AF1606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=IP875w52
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798456460; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=2CAngB7N4fHHsNbwGoKOlT1ZJRh+uCd0U4YDLDcj4hE=;
-	b=IP875w52dSNAQ1OxPdSAUCJPv1R44SH/pZrcw98auIzOWKoefGFbGMG80hCtWNzYJM3lEmbHOQQOv58L9al9SpAYe9jPqf5PR8htCvYixGPwUr880bM85lJ0Cr5SAOyCgF+yNAGE/LlXwQsYcMYlpC/8gEywoE1CVb1sXIm/n5A=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=9;SR=0;TI=SMTPD_---0XIur0oT_1798456458;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XIur0oT_1798456458 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 28 Dec 2026 19:14:19 +0800
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Heming Zhao <heming.zhao@suse.com>
-Cc: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	ocfs2-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Yifan Deng <cucdylandeng@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ocfs2: fix inline xattr space accounting for fast symlinks
-Date: Mon, 28 Dec 2026 19:14:12 +0800
-Message-Id: <20261228111412.3681598-1-joseph.qi@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.3
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K9aqjrY8
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-89d6bd67045so2746614b3a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:20:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798456841; x=1799061641; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Iu25Z//mZq5SJqoFq+p1VQj4OOXpsRy7evI1xGknuLI=;
+        b=K9aqjrY8U8N62Xc5hrimTj6A+HFFFubTUN38rjg6bR6I1D5Jb9Ys+A2t71BWmV0OLG
+         2W6BEzW/nE++PDkkHmn/kGkGB6nsR0Ie+C1c4hfwMB9eZEkaZVHUkpNiPiEwMVLr1H+T
+         KMhYbWVHXqZ5EeLMUqATy3sULPbk1zq5ljMdcpnqHedCNDGphpZ2kO4VrdcYIeTpE+WM
+         DF/hTahvFXko6+WI1GKrQUJx8LJGyS16Vzs+zD7CNpJbdYNlL8SuOx43oG7cOJRNLpgG
+         ozEb9GMleaRvPtB/Mq4mGc7COUDahBEp9Idbo1E9tYXRcn9qhtMSS9NezWz0fBRs+tmC
+         7n7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798456841; x=1799061641;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Iu25Z//mZq5SJqoFq+p1VQj4OOXpsRy7evI1xGknuLI=;
+        b=qtxeGrq7+LpGXdc9MTkzKFCA3qRVDOuQATK+ckol33YqvRmfmKv5K6TG/Ul4Kd81VS
+         3gQ25wKsfrfuT+57UY41u55nIZSzFDujsMdC1EFeUGnvyte/uI054FwPAc0grsvyzdJW
+         qQu1RCjlKq83VOtUW3uuH/isM3+/N9et1xw9s3QMJuhAVSzI7pEKSEGZ54Fv+uiEDAPy
+         nRli5+XXBkpuQbl8VfQtrSABpz6o+HcCVIhUM5oLClj4JyqkMfQGgmKu/9esO7tJKGDv
+         p9O/lD8T9AKrsx9uscCTKneP4xSJwVEEeD7/SjIeOXqwI7XcarPWOSdACjXKAbTY/deK
+         Gmlg==
+X-Forwarded-Encrypted: i=1; AL+hErHh5ziKcw9vjFs94OZ4GItGDXXj9dAzRwYrwLgoK7VvMqDn8o+BStnAHz9/OTVbRbYVbQBd11XzO0QqeXc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGO6jqEIi08Fg2DNItZeZRbPmPdWzhrBdVJSQSzFplvS3QREqYh
+	oaw2hpZx/88jpW5DUI3G05+gGpVuTzuj8NNyyY6HtQvoLLnbVDwO1dxp
+X-Gm-Gg: AZFdTZcG9fh3c9EveR/TwqXIAjUVhAVvMgGyN0vGMZKtVSmcSH6m7shRFwQPUTyMDa6
+	FGOqFE7ibMx49vitnzv9fw8kvtdheFsv/9XAr3RgE3f2cMK7MOxieqO9Xibf3N3ByQfWJP9jJay
+	KM3SyoydSpW3HkbASxsWH32bt8+4k7jNMiWab9uiHe1ODTi8O/R+3hLDpJjtWS5foQjLcH1R/n2
+	hKU0qvZw7tomNJJcagenGFT7QDcf1CdWdWFXNYfUI+yzUGG21PefZlohDpolhT1Ko24EVfLrVLr
+	IFuuGf3TqUWJ58N+UuVMnV3IpyTgpb5ZqzROfUIA4+0qleTOxDFzgssW9wqrCwvRVfB5P1Wb0tT
+	y4DAoW0sjgl6DohEdkhzFnhVAmghe/+REvdNalytTMJizNAeOn0j8M9fS8iykqmf5OSrLMwbRXc
+	FgCaEGUpvPZSbdVPbTSOnFWOAvqTIc7gEbKOrq8G8wEbolu9Qq+xShAJ80Rkjc7pdf9vRZc5FNH
+	wAp17KoIJywumjpri6S7/A7fSUtlJyMMFCDITLt+12Yo+WTDZzz9oTcxYVD5bvHG/D9sllAoE4C
+	lR/UEhWfrZ8M3Lk6K65HI2yj0b/kurdD3MaB/SXD0Ts0I90=
+X-Received: by 2002:a05:6a00:2d89:b0:8df:49d8:9c9 with SMTP id d2e1a72fcca58-8f26fc37df0mr11800961b3a.31.1798456841038;
+        Mon, 28 Dec 2026 03:20:41 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460987basm19725596b3a.3.2026.12.28.03.20.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 03:20:40 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] Bluetooth: 6lowpan: Flush delete_netdev work on module exit
+Date: Mon, 28 Dec 2026 18:20:34 +0700
+Message-Id: <20261228112034.4114365-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,174 +97,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A fast symlink stores its target in id2.i_symlink, which is the same
-inline area that inline xattrs use, and it stores the terminating NUL as
-well.  The target therefore occupies i_size + 1 bytes, but
-ocfs2_xattr_has_space_inline() computes the free space as
-ocfs2_fast_symlink_chars() - i_size, one byte too many.
+Both chan_ready_cb() (on add_peer_chan() error) and chan_close_cb()
+(via peer_del()) drop the module reference with module_put(THIS_MODULE)
+and remove the device from bt_6lowpan_devices while scheduling
+delete_netdev on system_wq.
 
-With 4096-byte blocks and the default 256-byte s_xattr_inline_size,
-ocfs2_fast_symlink_chars() is 3904 and the inline xattr header starts at
-dinode offset 3840.  For a 3648-byte target ocfs2_symlink() copies 3649
-bytes, so the NUL lands exactly on 3840, yet the free space is computed
-as 256 and inline xattrs are still allowed.  ocfs2_xattr_ibody_init()
-shrinks nothing for a fast symlink, so writing the first entry sets
-xh_count, whose low byte overwrites the NUL.  After a remount
-ocfs2_dinode_has_unterminated_fast_symlink() then rejects the inode:
+Because bt_6lowpan_exit() only disconnects devices still on
+bt_6lowpan_devices and never flushes pending delete_netdev works, a
+racing module unload can unmap the module while delete_netdev() is still
+pending or executing, causing a use-after-free.
 
-  strnlen((char *)di->id2.i_symlink, i_size + 1) != i_size
+Allocate a dedicated bt_6lowpan_wq workqueue in bt_6lowpan_init(),
+queue delete_netdev works onto it, and call
+destroy_workqueue(bt_6lowpan_wq) in bt_6lowpan_exit() before
+unregistering the netdevice notifier (and on init error unwind).
 
-For longer targets the free space does drop below s_xattr_inline_size,
-but ocfs2_calc_security_init() never learns the target length: it
-predicts inline space from the parent directory's blocksize and the
-xattr entry sizes alone.  So it reserves no external xattr block, while
-ocfs2_xattr_ibody_init() returns -ENOSPC and __ocfs2_xattr_set_handle()
-falls back to creating one with the allocation context that was never
-reserved:
-
-  kernel BUG at fs/ocfs2/suballoc.c:2213!
-  BUG_ON(!ac)
-  ocfs2_claim_metadata
-  ocfs2_create_xattr_block
-  ocfs2_xattr_block_set
-  __ocfs2_xattr_set_handle
-  ocfs2_xattr_set_handle
-  ocfs2_init_security_set
-  ocfs2_symlink
-
-Both need an actively labeling LSM (Smack or SELinux).  The NUL is
-overwritten at a target length of exactly ocfs2_fast_symlink_chars() -
-s_xattr_inline_size, and the BUG_ON triggers from one byte above that up
-to ocfs2_fast_symlink_chars() - 1.  With 4096-byte blocks and the default
-256-byte inline size those are 3648 and 3649..3903 respectively.
-512-byte blocks already reserve the block unconditionally, and a slow
-symlink uses an extent list which leaves plenty of inline space, so
-neither is affected.
-
-Count the NUL in ocfs2_xattr_has_space_inline(), and pass the target
-length that will become i_size into ocfs2_calc_security_init() so that it
-reserves using the same expression.  Reserving the metadata block alone
-would not be enough, because the set path would still prefer the inline
-area and overwrite the NUL.  The reservation takes the existing branch,
-so the block and OCFS2_XATTR_BLOCK_CREATE_CREDITS are reserved together
-and the fallback no longer runs with a NULL context or on an unextended
-handle.  ocfs2_symlink() already frees xattr_ac on both the success and
-error paths.
-
-The runtime setxattr path does not have the reservation problem because
-ocfs2_calc_xattr_set_need() conservatively reserves a metadata block
-whenever the inode has no xattr block yet, and ocfs2_calc_xattr_init()
-likewise forces an external block for a new inline-data directory.
-
-Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-Closes: https://lore.kernel.org/ocfs2-devel/20261226064408.564922-1-cucdylandeng@gmail.com/
-Fixes: cf1d6c763fbc ("ocfs2: Add extended attribute support")
-Fixes: 534eadddc1de ("ocfs2: add ocfs2_init_security in during file create")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Fixes: 18722c247023 ("Bluetooth: Enable 6LoWPAN support for BT LE devices")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- fs/ocfs2/namei.c |  3 ++-
- fs/ocfs2/xattr.c | 32 +++++++++++++++++++++++++++++---
- fs/ocfs2/xattr.h |  3 ++-
- 3 files changed, 33 insertions(+), 5 deletions(-)
+ net/bluetooth/6lowpan.c | 22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
 
-diff --git a/fs/ocfs2/namei.c b/fs/ocfs2/namei.c
-index f3ec348eb709..d6f324c79ee6 100644
---- a/fs/ocfs2/namei.c
-+++ b/fs/ocfs2/namei.c
-@@ -1917,7 +1917,8 @@ static int ocfs2_symlink(const struct mnt_idmap *idmap,
+diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
+index ed6dd85e1b4a..317c1d6126c7 100644
+--- a/net/bluetooth/6lowpan.c
++++ b/net/bluetooth/6lowpan.c
+@@ -44,6 +44,7 @@ struct skb_cb {
+  * The list contains struct lowpan_dev elements.
+  */
+ static LIST_HEAD(bt_6lowpan_devices);
++static struct workqueue_struct *bt_6lowpan_wq;
+ static DEFINE_SPINLOCK(devices_lock);
  
- 	/* calculate meta data/clusters for setting security xattr */
- 	if (si.enable) {
--		status = ocfs2_calc_security_init(dir, &si, &want_clusters,
-+		status = ocfs2_calc_security_init(dir, &si, l - 1,
-+						  &want_clusters,
- 						  &xattr_credits, &xattr_ac);
- 		if (status < 0) {
- 			mlog_errno(status);
-diff --git a/fs/ocfs2/xattr.c b/fs/ocfs2/xattr.c
-index 6019744df719..92e7b2779f26 100644
---- a/fs/ocfs2/xattr.c
-+++ b/fs/ocfs2/xattr.c
-@@ -683,6 +683,7 @@ static int ocfs2_xe_entry_usage(struct ocfs2_xattr_entry *xe)
+ static bool enable_6lowpan;
+@@ -792,7 +793,7 @@ static inline void chan_ready_cb(struct l2cap_chan *chan)
+ 				dev->closing = true;
+ 				list_del_rcu(&dev->list);
+ 				spin_unlock(&devices_lock);
+-				schedule_work(&dev->delete_netdev);
++				queue_work(bt_6lowpan_wq, &dev->delete_netdev);
+ 			} else {
+ 				spin_unlock(&devices_lock);
+ 			}
+@@ -876,7 +877,7 @@ static void chan_close_cb(struct l2cap_chan *chan)
  
- int ocfs2_calc_security_init(struct inode *dir,
- 			     struct ocfs2_security_xattr_info *si,
-+			     unsigned int symlink_len,
- 			     int *want_clusters,
- 			     int *xattr_credits,
- 			     struct ocfs2_alloc_context **xattr_ac)
-@@ -691,19 +692,39 @@ int ocfs2_calc_security_init(struct inode *dir,
- 	int ret = 0;
- 	struct ocfs2_super *osb = OCFS2_SB(dir->i_sb);
- 	int s_size = 0;
-+	unsigned int fast_chars = ocfs2_fast_symlink_chars(dir->i_sb);
-+	bool want_meta;
+ 		ifdown(dev->netdev);
  
- 	for (i = 0; i < si->count; i++)
- 		s_size += ocfs2_xattr_entry_real_size(
- 				strlen(si->xattrs[i].name),
- 				si->xattrs[i].value_len);
- 
-+	want_meta = dir->i_sb->s_blocksize == OCFS2_MIN_BLOCKSIZE ||
-+		    s_size > OCFS2_XATTR_FREE_IN_IBODY;
-+
-+	/*
-+	 * A fast symlink keeps its target, including the terminating NUL, in
-+	 * the same inline area that inline xattrs use, so a long target leaves
-+	 * less than s_xattr_inline_size bytes free there.
-+	 * ocfs2_xattr_has_space_inline() then refuses the inline area and the
-+	 * security xattr has to go into an external block, which the set path
-+	 * cannot create without a context reserved here.  symlink_len is the
-+	 * target length that will become i_size, and the free space computed
-+	 * below must match ocfs2_xattr_has_space_inline() exactly, NUL
-+	 * included.  A slow symlink uses an extent list instead and has plenty
-+	 * of inline space left.
-+	 */
-+	if (symlink_len < fast_chars &&
-+	    fast_chars - symlink_len - 1 < osb->s_xattr_inline_size)
-+		want_meta = true;
-+
- 	/*
- 	 * The max space of security xattr taken inline is
- 	 * 256(name) + 80(value) + 16(entry) = 352 bytes,
- 	 * So reserve one metadata block for it is ok.
- 	 */
--	if (dir->i_sb->s_blocksize == OCFS2_MIN_BLOCKSIZE ||
--	    s_size > OCFS2_XATTR_FREE_IN_IBODY) {
-+	if (want_meta) {
- 		ret = ocfs2_reserve_new_metadata_blocks(osb, 1, xattr_ac);
- 		if (ret) {
- 			mlog_errno(ret);
-@@ -3036,8 +3057,13 @@ static int ocfs2_xattr_has_space_inline(struct inode *inode,
- 		struct ocfs2_inline_data *idata = &di->id2.i_data;
- 		free = le16_to_cpu(idata->id_count) - le64_to_cpu(di->i_size);
- 	} else if (ocfs2_inode_is_fast_symlink(inode)) {
-+		/*
-+		 * The target is stored with its terminating NUL, so it takes
-+		 * i_size + 1 bytes.  Counting only i_size would let the inline
-+		 * xattr header start on the NUL and overwrite it.
-+		 */
- 		free = ocfs2_fast_symlink_chars(inode->i_sb) -
--			le64_to_cpu(di->i_size);
-+			le64_to_cpu(di->i_size) - 1;
+-		schedule_work(&entry->delete_netdev);
++		queue_work(bt_6lowpan_wq, &entry->delete_netdev);
  	} else {
- 		struct ocfs2_extent_list *el = &di->id2.i_list;
- 		free = (le16_to_cpu(el->l_count) -
-diff --git a/fs/ocfs2/xattr.h b/fs/ocfs2/xattr.h
-index 1dd08f979e3c..63751cd20a0f 100644
---- a/fs/ocfs2/xattr.h
-+++ b/fs/ocfs2/xattr.h
-@@ -62,7 +62,8 @@ int ocfs2_init_security_set(handle_t *, struct inode *,
- 			    struct ocfs2_alloc_context *);
- int ocfs2_calc_security_init(struct inode *,
- 			     struct ocfs2_security_xattr_info *,
--			     int *, int *, struct ocfs2_alloc_context **);
-+			     unsigned int, int *, int *,
-+			     struct ocfs2_alloc_context **);
+ 		spin_unlock(&devices_lock);
+ 	}
+@@ -1343,6 +1344,12 @@ static struct notifier_block bt_6lowpan_dev_notifier = {
  
- struct ocfs2_acl_state;
- void ocfs2_calc_xattr_init(struct inode *dir, umode_t mode,
+ static int __init bt_6lowpan_init(void)
+ {
++	int err;
++
++	bt_6lowpan_wq = alloc_workqueue("bt_6lowpan", 0, 0);
++	if (!bt_6lowpan_wq)
++		return -ENOMEM;
++
+ 	lowpan_enable_debugfs = debugfs_create_file_unsafe("6lowpan_enable",
+ 							   0644, bt_debugfs,
+ 							   NULL,
+@@ -1351,7 +1358,15 @@ static int __init bt_6lowpan_init(void)
+ 						     bt_debugfs, NULL,
+ 						     &lowpan_control_fops);
+ 
+-	return register_netdevice_notifier(&bt_6lowpan_dev_notifier);
++	err = register_netdevice_notifier(&bt_6lowpan_dev_notifier);
++	if (err) {
++		debugfs_remove(lowpan_enable_debugfs);
++		debugfs_remove(lowpan_control_debugfs);
++		destroy_workqueue(bt_6lowpan_wq);
++		return err;
++	}
++
++	return 0;
+ }
+ 
+ static void __exit bt_6lowpan_exit(void)
+@@ -1366,6 +1381,7 @@ static void __exit bt_6lowpan_exit(void)
+ 	}
+ 
+ 	disconnect_devices();
++	destroy_workqueue(bt_6lowpan_wq);
+ 
+ 	unregister_netdevice_notifier(&bt_6lowpan_dev_notifier);
+ }
 -- 
-2.39.3
+2.25.1
 
