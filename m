@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798425014;
-	b=i91mSZuiTld0P6qEj5BDsk50JvEx2l/4hxIzR5v8CD5bas6yIkBLaZIIQr91fJFswp8a
-	 i2X7cj7xPLewZXI4qgQuJSK3v2honyXLyo5j5/+6JNXT2JT0iT6/geN0VLnCcE/ZzGqxR
-	 cuhyAAkjp+ZDntDINKaCvPEhh87E4ne0kGu+yaRlqknKLTOZSFXdABZNz8n9iEkUmnMdh
-	 ncy4O/dnaKDrvERrRlrL0/EVFtyhbPga+XHcW3RHhg8hvY/xxt976fczpeHnzWOUbl7IS
-	 rwWtw/n9Hvtf2YubBRGmzZ5qYVXHj7i9bSTAdiv7P7AgwFlNHnAY6YwWdN0kjSSjIuQ==
+	t=1798425056;
+	b=L40HlJ5Atrt7RmtPUlbc6XnFr0zFUq32fjSYyCyZNK3P0+0UNsEs4E+RRwZm1YH4iVgP
+	 t50zUdqy7/FdJyWjK4/GvugZUaVB//umW08CzkEqrWatzMC5KkW7AZ7FeqACdWVSP1V/N
+	 eNB5fm/EoxzQGelnyyGM79wufcrYtJqolbvjVaV05+T/C4AkqtPsNQaYdgL1NLgvkrV9m
+	 KkpJsvxVG75qYJxugIbp0q4/Uqh/B7qvlZI52aEacSXHCnhzKKsyZYFdKXtWZW89PGmHH
+	 cOgzDHYcWdlDRYiBPVX+pPY3AhWE4iySC9+NDWlAQEg6qrrfzNsfl59mkHqSx6YWCfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798425014;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=5tLXicASp0cjmWXo1eKRUvgSGxwl7Vpm3gHdExz8wKE=;
-	b=AOQUMVgn95V+hwxJAOUCe2wlOfe4NWkveZBKIJqz14/5/2HCxTehED7eCGeJCLaUtZOw
-	 h4RwD9gO+wun4DnaA5CauKkLkbjswmQ6kpT5DDnrCbuCb/47GQgtniFMn2QpDIYtKzJnx
-	 JfBUceVDgeWsoEK2Z84UFF5ZvcPCiF/QR1yGcPyoEOcuZ6ZTeVSow7tH5oNsBe+J2Mnie
-	 JFqUCetpXpg1fqY0lUJlCX7FfgNo4HB5bcVD0EjdqPE0nCfSIbnrAtHvBYnn7cQUqAPzT
-	 jzlRK13go/JKXVow3LTQrjwZfHh/G4frDbY/Nd0yQCpfLIg686C55Zr+E1O1MaNr9AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798425056;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oZ6Owb4mclR9OllzdOzy+UGUU3dFTQdTYjT1RgEAVI4=;
+	b=N10bYjJW2UX9lh2mlLPoUU6CmbaCxjGCA0v6lH8xwIU6TRw4qY03gExramECw8PNG+P7
+	 W0LCkIAfZYfv9v7TXtiJC0IOMezFBjdJHmUaHN8GTZzLgj1YPnTDMarK3bAjUcFy5Ww3Z
+	 kClMd0MxYWMJECbRh3q7Ksgs/G2IlhVE5ZlSAUy7x5la81aC8+v3MhOJE0T/Ny9KN9eb7
+	 X6L8t+9tFBwgTlogHqw7xf2xnOVv5k/IbplVMDbU1NS0vGt226o4LMOvM4Art5iBh03iT
+	 lNygCYy0Hbic+J8KBW22HSml5XNZk1r6y5UyS8aQinCpxFB5AuMjFD+9dUOyYmgDrZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MwrKnB51;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="awgf/Abz";
+	arc=none smtp.remote-ip=95.215.58.2
+Received: from out-2.mta1.migadu.com (out-2.mta1.migadu.com [95.215.58.2])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BD2606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:30:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0BD2606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4749E606A685
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:30:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4749E606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MwrKnB51
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798425014; x=1829961014;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=5tLXicASp0cjmWXo1eKRUvgSGxwl7Vpm3gHdExz8wKE=;
-  b=MwrKnB51hK5FvRPIlGFiUHKESqgic+a6Qao0XnS6wnHxqW6jJzw8BmKl
-   k+ypd9VK/QQwpWqNBcxMpnNgrUz1iYo4pz67PV9E/IQLpM9e4vUS5j3hH
-   1FJcu/8VNxcgOvfyKCZf37WNi81oqm4IXC6pfKXUL/29oBirJztVgDgLX
-   5nlGjhxaRvQsD7V0HJmika4uya5JGFBeL31Cs+/TBXZugXZRZzKYgkMoX
-   ZDpwnhdTTjfOcsb1UaPxkL56BA7/QZUe8yzJ3nPGXlAXaTQzSvQkIUSII
-   4xWH+iv1yb58CEBvyjeTjvOlIJFKLRljw+9g+jq6bMtHqOjI3VqVloB0q
-   g==;
-X-CSE-ConnectionGUID: pve7wTgXSuKwC4SQE1EWQA==
-X-CSE-MsgGUID: T5K4WLc2RWiGDvV3Fq025A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7253083"
-X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
-   d="scan'208";a="7253083"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 18:30:14 -0800
-X-CSE-ConnectionGUID: ANNOPCUvTleESdkPJWuHYA==
-X-CSE-MsgGUID: 3AJMrpUwRq2+NB1nkykV3g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
-   d="scan'208";a="20215538"
-Received: from allen-box.sh.intel.com ([10.239.48.101])
-  by orviesa002.jf.intel.com with ESMTP; 27 Dec 2026 18:30:11 -0800
-From: Lu Baolu <baolu.lu@linux.intel.com>
-To: Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>
-Cc: iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Lu Baolu <baolu.lu@linux.intel.com>
-Subject: [PATCH 1/1] iommu/vt-d: Clear stale PMU overflow status on unregister
-Date: Mon, 28 Dec 2026 10:17:01 +0800
-Message-ID: <20261228021701.3458149-1-baolu.lu@linux.intel.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=awgf/Abz
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=aHgu0P2gsAOTADPWEQ0Rk1u5XmQfuR/D87fyJos4aD4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798425053; v=1; x=1799029853;
+ b=awgf/Abzc0doA8IINByejWQLJSQUgVOuta+HnZBrFxbqHJ39KIm0nG0fdZ8fIxLBbrzrsyzS
+ Anhc93b5OoIHG7YY3B33uKUJPLaKlePBXgE2CizcwekxTJKhoQIyVL1Einy7oHMps56EQiMHJ/c
+ f+8W088CTV9rnF0b9lzX/86s=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9656ad7eb9976598;
+	Mon, 28 Dec 2026 02:30:53 +0000
+X-Mizu-Trace-ID: 9656ad7eb9976598
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <19bdc258-790c-424c-a591-18d4f7956038@linux.dev>
+Date: Mon, 28 Dec 2026 10:30:44 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,47 +58,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
+To: Xiang Liu <liuxiang.277@bytedance.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Ridong Chen <ridong.chen@linux.dev>, Johannes Weiner
+ <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Barry Song <baohua@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Kairui Song <kasong@tencent.com>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261227101357.990838-1-liuxiang.277@bytedance.com>
+From: Qi Zheng <qi.zheng@linux.dev>
+In-Reply-To: <20261227101357.990838-1-liuxiang.277@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-iommu_pmu_unregister() frees the overflow interrupt before
-perf_pmu_unregister() stops the active events, so a counter can still
-overflow after the interrupt has been torn down. This sets bits in the
-Performance Monitoring Overflow Status Register (PERFOVFSTS_REG) and the
-Pending Interrupt Status (PIS) bit in the Performance Monitoring
-Interrupt Status Register (PERFINTRSTS_REG).
 
-Both are Write-1-to-Clear, and nothing clears them once the interrupt is
-gone, so the status stays latched in hardware. If a PMU is registered
-on the same IOMMU later, for example when the same DMAR unit is hot-added
-again after being hot-removed, the stale status raises an interrupt as
-soon as the new handler is installed. The handler finds no event
-assigned to the counter and warns.
 
-Freeing the interrupt first is intentional: it mirrors the registration
-order and keeps the handler from racing with the event teardown in
-perf_pmu_unregister(). Instead, clear PERFOVFSTS_REG and PIS once
-perf_pmu_unregister() has stopped all events, so that no new overflow
-can be latched afterwards.
+On 12/27/26 6:13 PM, Xiang Liu wrote:
+> Commit 664208a30604 ("mm: vmscan: put rotation-missed folios at the LRU
+> tail") restores tail placement for folios that may have missed
+> folio_rotate_reclaimable() while isolated: when do_rotate is set,
+> move_folios_to_lru() adds a folio to the LRU tail if it is inactive,
+> unmapped, clean, not under writeback, unreferenced, and has no
+> unexpected extra references.
+> 
+> However, move_folios_to_lru() does not check folio_test_locked(folio),
+> unlike folio_rotate_reclaimable() which explicitly skips locked folios.
+> This was noticed while testing that commit under asynchronous I/O
+> workloads (concurrent async swap and file reads), where
+> move_folios_to_lru() placed orders of magnitude more folios at the LRU
+> tail than had actually missed folio_rotate_reclaimable().
+> 
+> Specifically, both file readahead (readahead_folio()) and swap-in
+> readahead (swap_cluster_readahead() and swap_vma_readahead()) drop
+> their temporary folio reference after queuing asynchronous read I/O
+> while keeping the folio locked until I/O completes.  Such an in-flight
+> folio is inactive, unmapped, clean, not under writeback, unreferenced,
+> and satisfies folio_ref_count(folio) == folio_expected_ref_count(folio).
+> 
+> When shrink_folio_list() encounters such a folio, folio_trylock() fails
+> and leaves it on the put-back list.  move_folios_to_lru() then puts the
+> still-locked folio back at the tail of the inactive LRU list instead of
+> the head, so subsequent reclaim scans immediately re-isolate the same
+> locked folio and repeatedly fail folio_trylock() until the read I/O
+> completes.  Just like a folio with an unexpected reference, a locked
+> folio cannot be reclaimed yet anyway.
+> 
+> Skip tail rotation when folio_test_locked(folio) is true in
+> move_folios_to_lru(), matching folio_rotate_reclaimable().
+> 
+> Verified in an 8-vCPU / 12 GiB KVM guest (traditional LRU, MGLRU
+> disabled) under cgroup v2 memory pressure:
+> 
+> 1. Root-cause instrumentation (sampling PG_locked and PG_uptodate right
+>     before lruvec_add_folio_tail() in move_folios_to_lru()):
+> 
+>     - Mixed anonymous swap + concurrent ext4 file reads (128 MiB memcg,
+>       NVMe via virtio-blk): locked tail placements dropped from
+>       7,162,589 to 0 (100% were !uptodate file cache folios).
+>     - Mixed anonymous swap + concurrent ext4 file reads (256 MiB memcg,
+>       null_blk 20us): locked tail placements dropped from 548,649 to 0
+>       (100% were !uptodate file cache folios).
+>     - Pure swap-in readahead (256 MiB memcg, null_blk 200us, no file
+>       reads): locked tail placements dropped from 108 to 0 (100% were
+>       !uptodate swapcache folios).
+> 
+> 2. Uninstrumented 5-round alternating runs (before vs after):
+> 
+>     - Mixed anonymous swap + concurrent ext4 file reads (256 MiB memcg,
+>       NVMe): median pgrotate_file dropped by 21.7% (5,407,206 ->
+>       4,233,755).
+>     - Pure anonymous streaming swap-out (512 MiB memcg, NVMe, regression
+>       check for the original fix): median pgscan_anon (-0.002%),
+>       pswpout (+0.002%), and steady-state SwapUsed (-0.004%) were
+>       unchanged, with SwapCached staying low (~500 KiB), confirming
+>       that the original writeback tail rotation is preserved.
+> 
+> Compiled with W=1 for both CONFIG_LRU_GEN=y and CONFIG_LRU_GEN=n, and
+> tested under CONFIG_DEBUG_VM with zero warnings.
+> 
+> Fixes: 664208a30604 ("mm: vmscan: put rotation-missed folios at the LRU tail")
+> Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
+> ---
+>   mm/vmscan.c | 8 ++++----
+>   1 file changed, 4 insertions(+), 4 deletions(-)
 
-Fixes: 4a0d4265659b ("iommu/vt-d: Add IOMMU perfmon overflow handler support")
-Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
----
- drivers/iommu/intel/perfmon.c | 4 ++++
- 1 file changed, 4 insertions(+)
+LGTM, so:
 
-diff --git a/drivers/iommu/intel/perfmon.c b/drivers/iommu/intel/perfmon.c
-index 949780e7218a..2698499de22e 100644
---- a/drivers/iommu/intel/perfmon.c
-+++ b/drivers/iommu/intel/perfmon.c
-@@ -792,4 +792,8 @@ void iommu_pmu_unregister(struct intel_iommu *iommu)
- 
- 	iommu_pmu_unset_interrupt(iommu);
- 	perf_pmu_unregister(&iommu_pmu->pmu);
-+
-+	/* Drop overflows latched after the IRQ was freed. */
-+	writeq(readq(iommu_pmu->overflow), iommu_pmu->overflow);
-+	writel(DMA_PERFINTRSTS_PIS, iommu->reg + DMAR_PERFINTRSTS_REG);
- }
--- 
-2.53.0
+Reviewed-by: Qi Zheng <qi.zheng@linux.dev>
+
+Thanks,
+Qi
+
+> 
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 3db55735b862..63f5506d575b 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -2223,13 +2223,13 @@ static unsigned int move_folios_to_lru(struct list_head *list, unsigned long seq
+>   		}
+>   
+>   		/*
+> -		 * Put clean, unreferenced and unpinned folios that may have
+> -		 * missed folio_rotate_reclaimable() at the tail to avoid
+> -		 * cold/hot inversion.
+> +		 * Put clean, unlocked, unreferenced and unpinned folios that
+> +		 * may have missed folio_rotate_reclaimable() at the tail to
+> +		 * avoid cold/hot inversion.
+>   		 */
+>   		if (do_rotate && !folio_test_active(folio) && !folio_mapped(folio) &&
+>   		    !folio_test_dirty(folio) && !folio_test_writeback(folio) &&
+> -		    !folio_test_referenced(folio) &&
+> +		    !folio_test_locked(folio) && !folio_test_referenced(folio) &&
+>   		    folio_ref_count(folio) == folio_expected_ref_count(folio))
+>   			lruvec_add_folio_tail(lruvec, folio);
+>   		else if (seq == -1UL ||
+> 
+> base-commit: edb1ba61d5cb8543fbb3f23d745a5a87c0530ba3
 
