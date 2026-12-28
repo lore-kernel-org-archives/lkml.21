@@ -1,99 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798475716;
-	b=HGZ4VWtwsGT17KuF6ElrELo0Ap/TbvnEA6x74+fyugqb32YYij4cr71Bn3axeg9DRQjp
-	 M4NpENWuz4aL0U9eWBkvTFrhnkROXzVELhqn634RicwFWtBTNA86hDkqTubZXc0QXRYWE
-	 4cCLEqSwYiVTwXvwB7iVYL9br9s9xWAPTAG4qbUUrEKeQNz+qZR0vQeu9iahI2mZRnSZE
-	 eHGXcDF118nn34evjYqca7nbyiZh/sZGbazH9KwWiA2Q5ZEboHyQNslfuAa1vlKOcBjUz
-	 1xBblJl618vms1esnpaqALX8uK+NbM0uHtOlrkW3wQktfPnHhFTg1lP6rukvLlXS9ow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475716;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=nAoFyR9Vi4w9khgYbB8sJuSp7yR9gDXRDj/Kx6n2XKA=;
-	b=jALc+QB59w5VpyVsmVJxiaMkIjUkiHXtfE2x/dthy3Uc/Rzx60/usufY+z9Q8ZpFXSEO
-	 ZomqPGvvyCYUCgGnSWMHfwYkCIqvNViG7x/iU74KYhkZZYDqEq44/kt6h/MR9G2RF5ep6
-	 gMfW7qWB6smdjvSRUhAnO7EBLTggydAjWDlsQ8UIqBGvTbPPAAIQYWmZwoQ3ZV9DABtw5
-	 xAAVSMEY+Z8JpepukzKJcgHbzeCWjwEWaqF1psGKkZi2q46epWnicWzDg1J6rqzY0dob0
-	 wGXWI9+qS3Xq3zBo6qsig8NtAjnKZIBugu1eugSpncm/onV/GaImF9eq/UV70qS53Lg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wYw60MA+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798475728;
+	b=lwqD1A7AGCtiwafQ2ghtWb09GHI9Xzxo65kdf86GmYZLVuo+Bz/atkESmGCpsU0SeO1U
+	 ACKPCDon0O8s6+N3fFM2Rb98y1kp1qSy9KN4BMTgq46OSovC3ZHbgTXb0g57cW8BwizuJ
+	 GyT3WovLBoi0Xvsu2Qqs2CF/lpy6mWhPmNOFuH0abiSyHWdqmiqgBn4S8PLLbQ8TjRn+M
+	 fJagHRpmN+Yql4AhlB2zEED1Ww8ZSuyG9FFEEk8d+kxkP3tjuoeBifCJoof/ngUUcKIsQ
+	 Mx/b9xOfH6F7Ux1ar660Zzg9WOHIB+Tmi0dlXWR3t/ESKskpGmllkSKc1tzj6GIF1Lg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475728;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1TGmeI+kCH1Qni8H1PriZdcX84euv7i4PtmPijiEuik=;
+	b=NtYQDg/1EH4UuBHQUqc+0Byy7AsFr0r5nnc/pESVX3GrQ9pxHNIH3BBGqxd536dcObPZ
+	 /FMhbTY8YVxzBTYKVCm6L9edwdwDwzJpRfi0euWWbpDrcoo69/KHdYqvq5RGFgR1ZcSJ1
+	 pV6GaezyJj/5bjDMCWve8e9wntBV4n5IcJOy4MdzcO77VDfRTYSaqmC8NxEAuf5XV4ZAt
+	 1YTU4DW8A1nPav8ezsGC++453emA3pVvr+cZsMi2DDa51GxD/qK7a9D4ME7vJnCbenwkM
+	 InT3PTobLpvQLfojvEBTN5YfzaOimB+BYDWZK+pqL8ztVaj66fYnmpeoq9VNpcw0qlw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Olxm1tlg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E86606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 16:35:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8E86606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E3B4606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 16:35:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wYw60MA+
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-8664d69383eso3903666a34.3
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:35:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798475715; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nyo20YQG0mcXQRK0Fr+x2/lqNnDAvGWnPHv67Dm7jV2LDkxbJnbDbigWUdmNlMMdVl
-         Vg/dAKr5hgyR5I+urMhpca5kriQwsEZEqUp7lKvAgvlK+IZrEyF07IQSiJGwFg9TDBE3
-         RNcsV92PH6FC7fFopKPoVKwrwReocpX4USA16WULBfwBIQpGvbCQ4n43hqFwqHRX+q8s
-         w8TBqg27ACGfiROfkyiTKefC2A8xrmCyv0gxl0kwcZiZoEwUzF80/aScXNeFwHuWdtwl
-         mtmtPiE3vSgnstLPm3VJ1BF8K4XisaDl2HW8xlOelqvJxs4b+YGWwvFsa7CDvGICINLl
-         zAbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=nAoFyR9Vi4w9khgYbB8sJuSp7yR9gDXRDj/Kx6n2XKA=;
-        fh=VDhimISuYYRT5XK6dcwehl2y5FZOtPJle3REOjyzpsE=;
-        b=JVa5pLpo8z6Wvi73DfNzfH1tyLLiaOj6lSM4zD87ucBmQdWcKNnxsj9m04GA+yHBJw
-         a7Pa5GjD/4FLpUMGZdtBcK2DOs2TbNS336+0McCunJIpVltHze+dveFkL8rOflIRCWOF
-         u0PR0blGmRh/FXps9/7TemyQQWipcfBafpFPWLATbIVvZgu/7MSmzkOSNny8IzjQhIEa
-         /Gs77tUgyE+N2/UK9k4y00hoLmEnZr7GmWelbRQsE99a8Nz24b8fdAC5G38mbESqJd3l
-         LBalApoH7GeAOYEDuRahPlDLMnVGp2WLb5Uygl/AfkoCsU6GH5Gx7BTO1lPyRF3ClQW8
-         1t3w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798475715; x=1799080515; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nAoFyR9Vi4w9khgYbB8sJuSp7yR9gDXRDj/Kx6n2XKA=;
-        b=wYw60MA+giacNl/A2PILORRKSSWSo1LBAjvaeHQzD+9U9ewpueckd43ekZddxOFelc
-         H02xRRAYSLeRvvAD1cg+ijET1ASc7+4yUhUbcPoYyXOFOs3Uci8Itm/u/uNvgUzZJZ6A
-         SNHIPYjUoCP9oOjlkGh/Aewze41buj+lmurZ2A2ffgTYPSOA2UGd9dSKq0B3m00zg6qE
-         3/9v1zoueNogAImHlZTtmY0vsv2s5zM1RCOaS38cOTviae41F8lJ/TB+QpDEj4pTgblT
-         sbZ6isCK/xZ6dYth0Puqs8wz2OVJHp6BIMqptJbjn0APl3MyjNlVvy+DUCCRAxaxUqCc
-         rtvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798475715; x=1799080515;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=nAoFyR9Vi4w9khgYbB8sJuSp7yR9gDXRDj/Kx6n2XKA=;
-        b=OaDdts0L64Ut+pnBrkrIqdkMB3AoXMxRJ03Z5wEanaxSMmmSJTQaptBdqwRChfscEI
-         TwywEV02HVATWwgZBPkHdkx5kyJMHBNOu7gl4rq4/A/O+6HXOZ687g89jtEJKzXKtv6r
-         MEsMXBspl8Zlz51e2Pl/csgxdOjG0o5Mu0AoXOb9A2ca4yR0ufrphfZzrXQZtBNYgiNv
-         M1gJ3siW8c4nzEEqRP8F8zR6Ot5oFuwpyYSnHR0Ok3/XYZAXMRlM6LfOmsJh6Kqlj2Eh
-         OngWWQA3a8679vc//1Esep9XdkGA0ntX2uZEcCqUbmWLnRXRhJjiZjYCSAAN0Rw6pt7F
-         oRng==
-X-Forwarded-Encrypted: i=1; AL+hErHouvMbCvQbUzpLl9LabKXAJnA13HlSu9IbdaqJYGKBZjDfZbw3lbxReqni4tvz8HHV0+RfJMuyxPPd1oU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG29xQvcISyckFAbAxH5Pc2phlkAqEsaoFOECNod0ZcO7+KKy3A
-	uxrlxz3NGniu3l/JQ6DMV/6n9hBDNgCHPyA4KmPweMUNVoEiIHrsB9ByrEtkUnJduGguFFfF3gO
-	webHLngWsv1tlRhBByQvsUH5Bxfcb84s=
-X-Gm-Gg: AZFdTZeSU0mH5cj6SFq+O5Poe0NYwFV+HMHVgY53itvR0P1s0EPg9442I/29M6KmF5q
-	7i/8ZTJhfYtdnW7yweFaCxmMjNaHhNxuNGAbil1e1ebMjsmpRXfd80ld+66AfnK6Xrys21jY1WP
-	sAwCGsBSt4/a1avbWnGlRdhYsGNAPrL0s47q477lzjMlOw7gbrSaJAg0ckAazf8v74Xbb/EuqIb
-	M5v0CDhjnLumaT10ZYAt5HN9N4H3jsGBpmLjoIvuVZPcADTLJAW/ZCHpMkrKmyuoKT/13+eup7S
-	yKQQngncY493rAqkOAoJsc8sz9AY1x+e6//uxztaklD/KsmdLZO4J8XHxd3AKV1iyxXMvx6w7CM
-	xRCifN76bWiEgZW4FmGdrBWG1/wuQsUscC8LsEJK8ItdA7DBWR5q6U6/c
-X-Received: by 2002:a05:6830:7199:b0:866:61fa:ec0e with SMTP id
- 46e09a7af769-86683ee2b4amr17234015a34.2.1798475714668; Mon, 28 Dec 2026
- 08:35:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Olxm1tlg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD2BF1F000DA;
+	Mon, 28 Dec 2026 16:35:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798475727;
+	bh=1TGmeI+kCH1Qni8H1PriZdcX84euv7i4PtmPijiEuik=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Olxm1tlghjurtqRFVlVslM2Pnt365tUWXhx4+S5KsSwFnizfXmrnfUO8UK/qbSQSs
+	 eH9voXNXOPi26sePmAN31Zd3xp6EWonAs9Axu+BtJOxXR8YfxHnwBV35n7PFH2TgOy
+	 gFz6/G+RbbWQ771Jd0aq35mGbXXMhW2w9lgeM9BeqCyXh0prSif/GNqvZf0QB2VYpw
+	 fcAbX9PE4+sESGnYZycAxafUQRVplq2Tq0ejMHcFWQcKf4VDpEBKnEVGa7BXmGOHue
+	 2n2G9aYoadxv7NP8SRc+fZKqJ/35FsFcC8YJnl+BltXUx/lcVNNA5Y/Tu1fwuE9P+R
+	 1bLg/kOprHf6Q==
+Date: Mon, 28 Dec 2026 09:35:23 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	Willy Tarreau <w@1wt.eu>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] tools/nolibc: fix the multiplication overflow check in
+ strol()
+Message-ID: <20261228163523.GA1723001@ax162>
+References: <20261219-nolibc-strtox-overflow-v1-1-14f1460799bd@weissschuh.net>
+ <20261220075925.47b4482f@pumpkin>
+ <f8a2e0ca-49da-45b0-bed5-be453e14a4ae@message-id.t-8ch.de>
+ <20261227145240.10a197ca@pumpkin>
+ <87fb5240-b099-4a70-b3f9-85b2ad8c8696@message-id.t-8ch.de>
+ <20261227180931.34a4f8b2@pumpkin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,78 +62,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261226014629.440806-1-leow149@lucidmail.xyz>
-In-Reply-To: <20261226014629.440806-1-leow149@lucidmail.xyz>
-From: Marc Taylor <marctaylor700@gmail.com>
-Date: Mon, 28 Dec 2026 09:34:38 -0700
-X-Gm-Features: Aa3M54rdht3U8Yg5nWGD6bNbr7rYbs_VCC-XbUn0wfRqzqoIL5NWNc1gyV2Wxv8
-Message-ID: <CAKNLDZNU=bFAip=qrxFgoOLF1PnaO0sec6-uvMm6JpcRCY3k3w@mail.gmail.com>
-Subject: Re: [PATCH] mmc: pwrseq_simple: Fall back to GPIOs when no reset
- controller can be made
-To: Leonard Widler <leow149@lucidmail.xyz>
-Cc: Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261227180931.34a4f8b2@pumpkin>
 
-thanks leonard, appreciate you picking this up. i've got the rg35xx
-plus (h700) here and can test on the actual hardware, just say the
-word. happy to add a tested-by once i've run it.
+On Sun, Dec 27, 2026 at 06:09:31PM +0000, David Laight wrote:
+> Hmmm... godbolt doesn't have a clang sparc compiler and I've not got the
+> cross compiler downloaded.
 
+You can use an x86_64 clang with '--target=sparc64-linux-gnu' in the
+command line to generate sparc code on Godbolt. I don't even use the
+architecture specific variants, I just use x86_64 + '--target=' when
+needed.
 
-On Sat, 26 Dec 2026 02:46:29 +0100, Leonard Widler
-<leow149@lucidmail.xyz> wrote:
-> Since pwrseq_simple asks the reset core for a reset control when there is
-> a single reset GPIO, the probe fails on boards whose GPIO controller does
-> not use two-cell specifiers: the reset-gpio helper only handles
-> two-cell GPIO specifiers and returns -ENOENT for anything else. All
-> Allwinner pin controllers use three cells, and arm64 defconfig has
-> CONFIG_RESET_GPIO=m, so an mmc-pwrseq-simple with one reset GPIO, the
-> usual SDIO Wi-Fi setup, no longer probes on them.
->
-> Treat -ENOENT as "no reset controller" and drive the GPIO directly, as the
-> driver does without CONFIG_RESET_GPIO. With a single reset GPIO and
-> CONFIG_RESET_GPIO enabled, -ENOENT only comes from
-> __reset_add_reset_gpio_device() refusing a specifier that is not two
-> cells; a missing property or CONFIG_RESET_GPIO=n already give NULL.
->
-> The same failure was reported on the Anbernic RG35XX Plus (H700) [1], in a
-> thread about teaching the reset core three-cell specifiers. That is the
-> larger change; this one restores the previous behaviour and is small enough
-> for the stable kernels.
->
-> [1] https://lore.kernel.org/r/CAKNLDZPXzah6h_rj3YmZtf+WvAbFRNVxr2XGnRnuUpfMH-PB0A@mail.gmail.com
->
-> The code and this description were written with Claude Opus 5.5, an AI
-> coding assistant.
->
-> Fixes: 73bf4b7381f7 ("mmc: pwrseq_simple: add support for one reset control")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
-> ---
->  drivers/mmc/core/pwrseq_simple.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/mmc/core/pwrseq_simple.c b/drivers/mmc/core/pwrseq_simple.c
-> index c95cf1662..acc49906c 100644
-> --- a/drivers/mmc/core/pwrseq_simple.c
-> +++ b/drivers/mmc/core/pwrseq_simple.c
-> @@ -137,7 +137,13 @@ static int mmc_pwrseq_simple_probe(struct platform_device *pdev)
->       ngpio = of_count_phandle_with_args(dev->of_node, "reset-gpios", "#gpio-cells");
->       if (ngpio == 1) {
->               pwrseq->reset_ctrl = devm_reset_control_get_optional_shared(dev, NULL);
-> -             if (IS_ERR(pwrseq->reset_ctrl))
-> +             /*
-> +              * -ENOENT: the GPIO cannot be wrapped as a reset controller
-> +              * (e.g. #gpio-cells = <3>), drive it directly below.
-> +              */
-> +             if (PTR_ERR(pwrseq->reset_ctrl) == -ENOENT)
-> +                     pwrseq->reset_ctrl = NULL;
-> +             else if (IS_ERR(pwrseq->reset_ctrl))
->                       return dev_err_probe(dev, PTR_ERR(pwrseq->reset_ctrl),
->                                            "reset control not ready\n");
->       }
->
-> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-> --
-> 2.98.0
->
+-- 
+Cheers,
+Nathan
