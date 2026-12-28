@@ -1,120 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798480614;
-	b=PhfAjOFkzivrHk5G1RilUJ2frtPHTU+79RcYTgp8KJv2lrz/nB5TqCsnfoSYP80ITQh8
-	 21wgnNU1v/xqicFehA8xeVwOYmbnK+jCSNZ3kkp5c8HxkhpyTnSywJNU3O13zRJMZQC1m
-	 1qxxdk9Jdk9TEx++OEujyGl81+dmDjoVoe57JE167KaPyzZ7efxSi3G52pU6Jiw1bT2Ro
-	 1l0RAnRJoetcvJwOPfoC/uwtFD0vkj53+7LCyj7eymh3cM1s3QyrSJcZdwFiKdV2pI1N5
-	 BFcUa57xMguReDP14L94gTcT4w6QYDvreZsRWuTsNVrCe9FJTcDglvybC2usK3C0PpQ==
+	t=1798480816;
+	b=nXGpZISNvWVjTm/fCCLolsy8cDrKyobl+CP6gpuhUdkqmOzL9k8dAKa76jgDUzTs3ne3
+	 DEWKcWuwL6MjJqeSJsC6DBz9mj+K86QhXokW4ls6r/HeYSQ+K1uV0ZRDRHs3YhfUUjMtk
+	 FdPu+nEdSfGHh2Bvc7+H+1efEKni1EnWjvP+GSst8zsRIjOlyl24XLWaZNnT1skSX2dcl
+	 ZDIPqsQukYA7Oo3mtgodCQ1hyPpuMdbRk3+/+Oy7RdoJMwLg93vn8g4DMYMHdEvuqdqAy
+	 RJ5iaCQhhMxgR7UOs0eetaX82vAV9M38gK1UfAS1z1bjVEb71fJszvSj4wJ9xwPf2Rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798480614;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=zI7/0avjpLfjDtqEugw48oJYacSZNGa91EIeGOt1+4o=;
-	b=jeSXZQL99NpRbr3T5hArZ26Xr4a73ReWDw4cBpWupQHDIRpjeDDFhGHt5p8w8WugDV3S
-	 JhpzDp19Gf9/NF8+B3UGB5GlFHvZ5+6Ii0nRagEQeMSoKsBqcD4DhVdgB/Mlk2QBP9+Rn
-	 ZxoH3wtxte66Is+vEdmw2jJHu8li2zsip90OC8r/fMVVxXyfllrTjfFRmxNnuL67JDpC7
-	 kUFOj59WZxQOCj7FfwwQdBbZHTIPqCGBORC8cRMX3WwTetQOgSSQqD2599WHkSsFCjZ58
-	 LZHpRr+ZUhUmc2Ihvv/2haEUIDqza7PMRhwotUXGUtTTWpAZfa1l6qUPZQd8vPTzuyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798480816;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=y/12x//+iDdmGtJDOhzdDmov+Kiw9qi6V/cbqvHReqA=;
+	b=goFfV8JTcHz5zr0VHxtdiIMRUXX6eCCLHzYIc1vaeWLHIhkODJq6yhjpe0tsDSxzdNnk
+	 u6/pvtobNOvnOOwda+wLKVV3UoP05S3ELGev1i9rTryR4ASHPxAPSnK01/nIVN6SJiVJu
+	 EELTQeJ8E9M1eaRSwT+lpkLXR9um5/U0DdTl/7FbggGTbIWo4tYlRi/WZ7ycErI+xH/3b
+	 D4n9g2ztaEgzsU/QI7SG2prNBAYC9YuFxVYm3g8/Y9DIjQiCzrLda0dRI6wLKDBmujIwC
+	 pTzysmy6CFGpf+HHXMLZs1ek2lVVV6s96y4h1UH/qjbxBVoeqQ0J8yrPmD2YWsoHlYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="l368dA/4";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="BMODf/oO";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bn4tmCwV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED712606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:56:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED712606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12703606A31F;
+	Mon, 28 Dec 2026 18:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l368dA/4;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BMODf/oO
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BSH6rUL2602626
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:56:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=zI7/0avjpLfjDtqEugw48oJY
-	acSZNGa91EIeGOt1+4o=; b=l368dA/4sDICaqnhMFPWmV2j9qW5sRLj0mPg2u6T
-	COyHj6ytVzpCVA8F2rGlb1DH1qukC6Xhzzcu6rEtXZ/55STb1OTCD1SKJlksu2hI
-	HhTelVh4sXxwKoEue+K2FTWpYFNd3O5RbA2j6n1qd1GWUws/V0PsijjKflOnCD5b
-	x7Ie042YnzvvZI7QEdUjr/FrjpORgDLRDSMgmjP0IlBJ+RH0tXXFC5S1lvN30DlU
-	+Co4ehTMrCjlOLcP5sCT7eO1d89ZNMX+5kP55NR2uPKY7CREBVgkRWHy+n6Osx2j
-	ooqs149odfyjaT839LFQoaEaiHZBb3OF+tI1gASbUey/rA==
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juuvs04pw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:56:52 +0000 (GMT)
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9308eafb465so181384385a.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:56:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798480611; x=1799085411; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zI7/0avjpLfjDtqEugw48oJYacSZNGa91EIeGOt1+4o=;
-        b=BMODf/oOpBMKU9B1/macTxlkxad1g7iX6QBP8FlDCpr+ZyOe9GWsAGmsEh8KHt4p9+
-         +Nv+jT4lcN0FiSnnkP9A5smPoMjReg40ZkBxO2uAWdgak4/kZZHxNuWeQ6UBMH+IXULy
-         FqeIT8p/F/xZCnI6owBhCmfKMF0BF0t10rX+mLi4BK8qxbEMyH6QKXC3oDlXtYmDl7T3
-         7ZkkVI+CnsnHbth4U4fHUOnMkBlEKX0UsVUVjiqXi6zIRCnNv02uZ3fZF4d2qzPPfj7f
-         4gkDqQAYHZkcH/al7ERoKtK9oQefgCP0TIY4pVQpRjnW3ieNA3UZXQAhfK2/MOf+6Ahw
-         vdig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798480611; x=1799085411;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zI7/0avjpLfjDtqEugw48oJYacSZNGa91EIeGOt1+4o=;
-        b=FP+OzwVs2pIa2eVlrh/mwzxAG+1XCRH+oBk6JeKdkTH6zDmTdLSbHiE7hmg3DoIkYv
-         FBTwydI15N2Kr4fU40Qdbdh7txCnyCYYANEli9os5YTt8RUvFL8t9qULzNe4jJnqZYeL
-         ZG7drRQP+LIhF7wn+KgjLnuiif5qqx3Lp19nQmTfIOzSDVyudQ+QzrzU7OydaVMzFkuS
-         zjtJzkXG0+wa6VFLsRC6bqPBYzsNONPgvoa/2+GShw2sF+3Hj0INPlte9haNeCE0onTl
-         jQrOWUgz0FH+nQZRExlHdJ27NYuLA9w8n7vq3fSSK5dPo8+HuqTwasMcVcfsPI/8DYjs
-         veow==
-X-Forwarded-Encrypted: i=1; AL+hErE0LSm1LRfy5ccM2vMqCRwS9ulf89yR/CpawI01MDPHeqt2fDXyFxsbiqitKmNwmeBVf5JIAcOrd8ujL/A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOOenoFT3ouYY5BdMprqgYk8Vk6+/yZ/Xy1UoAxksF3dX2Vc7E
-	zjHM8O0b1UbQD/2I2hUx9dfX/ZkDebu6DT9XVlUM0AcHbU/Q+TRKdx/AQQZuaXs1kCIOFYev4Ni
-	8xurtRAaGnqCtCJeNRvulN3Bmj7tvD45To8IvXkro+lM9SG8J6cVh7+yh4S6CCm4MAshrl/4vVJ
-	MPzg==
-X-Gm-Gg: AZFdTZerigzn/z8SbTgSa1w9c3KAkcIFHAbJ481FsWSgRVqAXZ/LbG0Ko+ZhRpFprfs
-	GMomnmb69euTGOtoVcDJmugf4MZ5LUCqsYT5rESN4vAfg3P6Y8yle3TNco+9Pq1zh6LGvzLUypv
-	Sb3ilLRMqfFicg1XvELpAhZx0GkkXpon0qQD/nttE5EBKX0RKRtFctXB2EUt7s1tRXGMIkwBoyc
-	D/UJeHIiepa4lhnY00dsW8c4aPkIhqnEiNBkl0goNYE23XWC3l69I32OwjufUPHsHaycoJR+Yje
-	zeHrrvlzlTXDpZhxUvfXRqoSaxleV7fxmoRqVwuxjL7RCHOKIgvjHFS/K1QE5qgfnyKbUaahVKm
-	8fJM3y5RTfVKU14+5Nk8JRQRt5nAVDI/phXMuR01WU6VJDrxJg6nWN3mtpayPX1t/LHgeFaULg5
-	FK6/kVQD2gS9z6i9pDBu0TfhIlKBx/6OesF43PwXNBh6e+PDpIrY4aQ5gILHwKjRl35Uel8waf
-X-Received: by 2002:a05:620a:2688:b0:94d:9170:ab5 with SMTP id af79cd13be357-9562c6cca07mr4054187285a.64.1798480611117;
-        Mon, 28 Dec 2026 09:56:51 -0800 (PST)
-X-Received: by 2002:a05:620a:2688:b0:94d:9170:ab5 with SMTP id af79cd13be357-9562c6cca07mr4054183685a.64.1798480610593;
-        Mon, 28 Dec 2026 09:56:50 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c51c15dba7sm36994431fa.9.2026.12.28.09.56.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:56:49 -0800 (PST)
-Date: Mon, 28 Dec 2026 19:56:46 +0200
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: River Zhou <riverzhou2000@163.com>
-Cc: dmitry.torokhov@gmail.com, hverkuil+cisco@kernel.org, j@metarealtyinc.ca,
-        sakari.ailus@linux.intel.com, i@seaslug.moe,
-        gregkh@linuxfoundation.org, linux-arm-msm@vger.kernel.org,
-        linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 4/9] input: touchscreen: nt36523: always re-upload
- firmware on
-Message-ID: <rwqgsq2zyqtnk3ij5hkvjaguvdbsw3vbhdkuc4g77fum7setiq@puvsz4m4ic7p>
-References: <river-v2-07-input-cover-20261228@163.com>
- <20261228162012.6506-1-riverzhou2000@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bn4tmCwV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74511F000D9;
+	Mon, 28 Dec 2026 18:00:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798480815;
+	bh=y/12x//+iDdmGtJDOhzdDmov+Kiw9qi6V/cbqvHReqA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bn4tmCwVf1CDZe1o1IiH1FchzOdfKMbFHmxIopTHsRbBDWiToBtNnwaoPh9O+xAIN
+	 k29lN5/2/jun8hSyjqmitMtDA352JU50l2zs/8ZnN4KB1Gzr1zqYOX6rRCS9JfhJt9
+	 ZVlICPuW9wk6dTzFyOyQcxeMcDm0vUyJAoaJXceVko4sEm/m/7vCGiOjto1QS2PG0V
+	 91tvghviXzrrtaV2H187PXyUutjSQnlhcGfnlTL4S2fZuKusDgKweDTlhCcph2aZNJ
+	 QOdssSFidUTDar9lgLftuJijLsZRkpD6KepCT5J93myRjoGOEgHKJ18XtB295om+4m
+	 EkCos61I11yaA==
+Subject: Re: [PATCH net] net: airoha: ppe: filter shared GDM port MTU by PPE
+From: netdev-bot+sashiko@kernel.org
+To: yyh94306@gmail.com
+Cc: lorenzo@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 18:00:14 +0000
+Message-ID: <179848081444.179043.8055272419892769938@kernel.org>
+In-Reply-To: <20261225025717.103336-1-yyh94306@gmail.com>
+References: <20261225025717.103336-1-yyh94306@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,46 +63,251 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228162012.6506-1-riverzhou2000@163.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA3MCBTYWx0ZWRfX33JxWL5jD3Qt
- s83TK59KKcOsSjrWeaIXEHhVK73lG9WHT2atB8xOMrg0TbHHl5uba7I5bqO6QOz/FjDZazbgjUH
- 2mW0PolrBbt269iD2RP2GcipgExDCnI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA3MCBTYWx0ZWRfX/6olLzumC3MS
- YNna3HOT78SHIIP1cWAbeKbFSMXiT4h2excy3aua3n+w7VyTxDPd/n2Bpbfr97QQ+Fmuvzx1v+/
- EO2zWJnqoBvoSr/rLqbZQtmrwoALadN75l0IBb4ZNMZ6trShAUs7UQ8r0FF4+K7ettq4/kkwI8w
- cNNMbkQGTBQQ9eHLhoV/scXgGO693Kltlr0PK7q8OAaYTJdWpbLeKAL8AUyq0vCs00h0huo/84Y
- 10Xn/3M18IyBkbaDwG3m8pmi5EQJ6tmvB721x61ThurHJnTAU9KlPSp+oqLOm9dl3ZuLLsUMyV5
- grU7dun6OHxWIwtjJDlKwORGna3eIvRQ6dDRgTeiGoobpIdY16w3llfNzzqVyNoh7tgov2qtK9W
- D+yyGR+unFeutYLOHcjRVfyFYxQ4ToOzMXf+qpHhqqsQPHLKx3+y3w0UiYR4NI37J/MDHj7KpHA
- AiwarPyiQdxs953B8lQ==
-X-Proofpoint-GUID: zEGAnk2ryRi_DK42k8J2pMSh8571w8Yg
-X-Authority-Analysis: v=2.4 cv=fYM4WEQF c=1 sm=1 tr=0 ts=6b32a2e4 cx=c_pps
- a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=Byx-y9mGAAAA:8
- a=QacANNmYWxhPPeJ2saIA:9 a=CjuIK1q_8ugA:10 a=PEH46H7Ffwr30OY-TuGO:22
-X-Proofpoint-ORIG-GUID: zEGAnk2ryRi_DK42k8J2pMSh8571w8Yg
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 impostorscore=0 malwarescore=0 phishscore=0
- spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280070
 
-On Tue, Dec 29, 2026 at 12:20:12AM +0800, River Zhou wrote:
-> Signed-off-by: River Zhou <riverzhou2000@163.com>
-> 
-> ---
->  drivers/input/touchscreen/nt36523/nt36xxx.c | 32 ++-------------------
->  1 file changed, 3 insertions(+), 29 deletions(-)
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Please always write commit messages when sending patches upstream (yes,
-even the RFCs).
+Critical: 0 · High: 2 · Medium: 1 (1) · Low: 0
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] airoha_ppe_set_xmit_frame_size() buckets each device's MTU by
+  that egress device's own LAN/WAN role, then writes every enabled PPE…
+- [High] The patch assumes that on a GDM port shared by LAN and WAN
+  net_devices, 'LAN devices use PPE0 while WAN devices use PPE1'.
+- [Medium] The commit message does not describe the patch's full effect,
+  and its test evidence does not support the claimed fix.
+
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but
+  airoha_ppe_set_xmit_frame_size() has no lock common to all its callers.
+
+--
+
+net: airoha: ppe: filter shared GDM port MTU by PPE
+
+This commit changes airoha_ppe_set_xmit_frame_size() to track the maximum
+running MTU separately for each PPE instance, based on the LAN/WAN role of
+each net_device on the GDM port. It then writes the MTU register of every
+enabled PPE instance for that port, instead of only the instance mapped to
+the calling device.
+
+> When a single GDM
+> port hosts both LAN and WAN net_devices and PPE1 is enabled, LAN
+> devices use PPE0 while WAN devices use PPE1, so aggregating across all
+> port->devs[] leaks a WAN interface's MTU into PPE0 (or vice versa)
+
+[ ... ]
+
+> hardware-verified on an Airoha AN7581 board (Gemtek XR1710G, Linux
+> 6.18.68) by reading REG_PPE_MTU(0/1, index) across GDM1/GDM2/GDM4 MTU
+> updates, confirming both PPE0 and PPE1 registers stay initialized and
+> isolated.
+
+[Severity: Medium]
+Could the commit message describe the effect on ports that are not shared?
+
+With PPE1 enabled, airoha_ppe_set_xmit_frame_size() in
+drivers/net/ethernet/airoha/airoha_ppe.c now also writes the other PPE
+instance's entry for a LAN-only GDM1 or a WAN-only GDM2. That entry becomes
+0 + VLAN_ETH_HLEN, which is 18 bytes. Before this patch it was left
+untouched.
+
+An entry holding 18 would also read back as "initialized and isolated".
+What values were observed in the registers?
+
+Could the tested setup reach the case being fixed? The message lists GDM2
+MTU updates. If GDM2 has a netdev, airoha_dev_init() in
+drivers/net/ethernet/airoha/airoha_eth.c always makes it the WAN device, and
+GDM3/GDM4 devices stay LAN:
+
+	case AIROHA_GDM3_IDX:
+	case AIROHA_GDM4_IDX:
+		if (airoha_get_wan_gdm_dev(dev->eth))
+			break;
+		fallthrough;
+	case AIROHA_GDM2_IDX:
+		/* GDM2 is always used as wan */
+		set_bit(AIROHA_DEV_F_WAN, &dev->flags);
+
+airoha_enable_qos_for_gdm34() then rejects the role swap with -EBUSY when
+the WAN device is on GDM2, so no port would host both roles.
+
+The test ran on 6.18.68, while the patch was only compile-tested against
+net. The port->devs[] and port->users code dates from June 2026. Which
+backports did the tested tree contain?
+
+The patch has a Fixes: tag and targets net, but the message does not name a
+user-visible symptom or say why a port-wide maximum is wrong for the
+hardware.
+
+Could the message include the user-visible impact, register values before
+and after, the tested tree and topology, and full-MTU LAN->WAN and WAN->LAN
+offload results?
+
+> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ethernet/airoha/airoha_ppe.c
+> index e1f7a90ec5607..f055df7337e83 100644
+> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
+> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+
+[ ... ]
+
+> @@ -115,16 +117,18 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
+>  			continue;
+>  
+>  		netdev = netdev_from_priv(d);
+> -		if (netif_running(netdev))
+> -			len = max_t(u32, len, netdev->mtu);
+> +		if (!netif_running(netdev))
+> +			continue;
+> +
+> +		ppe_id = !airoha_is_lan_gdm_dev(d) && ppe1_en;
+> +		len[ppe_id] = max_t(u32, len[ppe_id], netdev->mtu);
+
+[Severity: High]
+Does this per-device mapping match how the driver steers traffic on a shared
+port?
+
+The ingress PPE is selected by REG_GDM_FWD_CFG(port->id), which is one
+register per GDM port with no per-net_device selector. In
+drivers/net/ethernet/airoha/airoha_eth.c, airoha_dev_open(),
+airoha_enable_qos_for_gdm34() and airoha_disable_qos_for_gdm34() each
+overwrite it for the whole port:
+
+	airoha_set_gdm_port_fwd_cfg(qdma->eth, REG_GDM_FWD_CFG(port->id),
+				    pse_port);
+
+So the last writer appears to decide the PPE for both the LAN and the WAN
+device.
+
+Can this also regress the stop path? With PPE1 enabled and no GDM2 netdev
+registered, take a GDM3 or GDM4 port with one LAN and one WAN device:
+
+  open LAN device, MTU 1500
+  open WAN device             port now forwards to FE_PSE_PORT_PPE2
+  close WAN device            port->users is still non-zero
+
+airoha_dev_stop() then only recomputes the MTUs and leaves the forward
+configuration alone:
+
+	if (--port->users)
+		airoha_ppe_set_xmit_frame_size(dev);
+	else
+		airoha_set_gdm_port_fwd_cfg(dev->eth,
+					    REG_GDM_FWD_CFG(port->id),
+					    FE_PSE_PORT_DROP);
+
+The closing WAN device is no longer running, so len[1] stays 0. PPE0 gets
+1518 and PPE1 gets 18, while the port still points at PPE1. The old code
+wrote the remaining LAN device's 1518 to PPE1 here, because the closing WAN
+device was the caller.
+
+Should the MTU programming follow the per-port forward configuration, or use
+a port-wide maximum in every enabled PPE?
+
+>  	}
+> -	len += VLAN_ETH_HLEN;
+>  
+> -	ppe_id = !airoha_is_lan_gdm_dev(dev) && airoha_ppe_is_enabled(eth, 1);
+> -	index = port->id == AIROHA_GDM4_IDX ? 7 : port->id;
+> -	airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
+> -		      FP_EGRESS_MTU_MASK(index),
+> -		      __field_prep(FP_EGRESS_MTU_MASK(index), len));
+> +	for (ppe_id = 0; ppe_id <= ppe1_en; ppe_id++)
+> +		airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
+> +			      FP_EGRESS_MTU_MASK(index),
+> +			      __field_prep(FP_EGRESS_MTU_MASK(index),
+> +					   len[ppe_id] + VLAN_ETH_HLEN));
+
+[Severity: High]
+Can this loop in airoha_ppe_set_xmit_frame_size()
+(drivers/net/ethernet/airoha/airoha_ppe.c) program an 18-byte egress limit
+for routed LAN<->WAN traffic?
+
+len[] starts at 0 and nothing checks whether a running device contributed to
+an entry. When PPE1 is enabled and the port has no running device of the
+matching role, the value written is 0 + VLAN_ETH_HLEN.
+
+With GDM1 LAN-only and GDM2 WAN-only, both at MTU 1500, the result is:
+
+  PPE0, port 1: 1518        PPE1, port 1: 18
+  PPE0, port 2: 18          PPE1, port 2: 1518
+
+The PPE that handles a frame is chosen by the ingress GDM port, through
+REG_GDM_FWD_CFG in airoha_dev_open(). The register field name,
+FP_EGRESS_MTU_MASK, suggests that the limit is indexed by the egress forward
+port, and airoha_ppe_foe_entry_prepare() takes that port from the
+destination netdev:
+
+	if (dsa_port >= 0 || airoha_is_lan_gdm_dev(dev))
+		pse_port = port->id == 4 ? FE_PSE_PORT_GDM4
+					 : port->id;
+	else
+		pse_port = 2; /* uplink relies on GDM2
+			       * loopback
+			       */
+
+If that reading is right, the flows use these entries:
+
+  LAN->WAN: ingress PPE0, egress port 2, limit 18
+  WAN->LAN: ingress PPE1, egress port 1, limit 18
+
+Would hardware forwarding then drop these frames or punt them to the CPU?
+
+airoha_ppe_hw_init() calls this helper for every device when the first flow
+is offloaded, so these values would be written during normal bring-up.
+Before a7c6debfec17, airoha_ppe_hw_init() programmed AIROHA_MAX_MTU for all
+ports in every PPE instance.
+
+Could the maximum MTU of all running devices on the GDM port be written to
+every enabled PPE instance instead? At minimum, could the 18-byte value be
+avoided for an instance with no contributing device?
+
+[Severity: Medium]
+This is a pre-existing issue, not introduced by this patch, but can this
+airoha_fe_rmw() in airoha_ppe_set_xmit_frame_size()
+(drivers/net/ethernet/airoha/airoha_ppe.c) race with another caller?
+
+There is no lock common to all the callers:
+
+  RTNL, without flow_offload_mutex:
+    airoha_dev_open()
+    airoha_dev_stop()
+    airoha_dev_change_mtu()
+
+  flow_offload_mutex, without RTNL (flowtable offload worker):
+    airoha_ppe_setup_tc_block_cb()
+      airoha_ppe_offload_setup()
+        airoha_ppe_hw_init()
+          airoha_ppe_set_xmit_frame_size()
+
+airoha_rmw() is a plain read, modify and write:
+
+	val |= (airoha_rr(base, offset) & ~mask);
+	airoha_wr(base, offset, val);
+
+Ports 2 and 3 share one REG_PPE_MTU register. If a GDM2 MTU change overlaps
+the worker's update for GDM3, can the GDM2 value be lost?
+
+The worker can also read the old netdev->mtu, and then write the old limit
+back after airoha_dev_change_mtu() has written the new one. In both cases
+the register stays wrong until the next open, stop or MTU change that
+recomputes that port.
+
+The patch does widen the exposure. With PPE1 enabled, a WAN GDM2 previously
+wrote only PPE1 and a LAN GDM3 wrote only PPE0, while now every call writes
+both instances. The ppe1_en snapshot could also go stale if PPE1 is enabled
+concurrently during NPU initialisation.
+
+Would taking flow_offload_mutex around the helper in the RTNL-only callers
+close this? airoha_enable_qos_for_gdm34() already nests flow_offload_mutex
+inside RTNL.
+
+>  }
 
 -- 
-With best wishes
-Dmitry
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225025717.103336-1-yyh94306%40gmail.com
