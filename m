@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798416207;
-	b=312sKj7IxOztP9HEfuz3k+b/5muetbPP/05dQu19aC9HJLRxDFqQqsK+pJuQyWWJ7Xtl
-	 PRf15CfuSwn2uxPl6DMc0CV/8tnwRHVHN6VMiW+Gf5VIk7ine31cF7fCY1pyjGIRt0OtO
-	 sW1NQT7d8fshnrDw9fQRTGxD8SFPcaP0WZQUABn3VuJiXmbmGzrQ3g5CdULBSzEgukSsN
-	 WNFk20OJVHb9ic5K7zmibIzxvd8fXPOTGvmeH8xacsndPAXR1vJlFupa/8QY5aZ/6W/TK
-	 kOqkP+qYTL8OJ1c3ZD94a2mSw629jk2Rg5YjoMCjyUISP6ko9EqZAJSz1MjJgnmWs9g==
+	t=1798416210;
+	b=M0UJN/cYx3sszj45zW9z9nNHL4a3SCNxoX93sPjN5KpuGnN8KyerbT/b36fwoV0gu+5f
+	 sPLgfXPnISICiuRbtz+IIopmhDnlGFqshCEo+1Iapb34W5hQhmoYgLAZJDLYxzSPU34Th
+	 eQd9yAkNp1B3u9436LCJmGTFWCSIPWsf39056F792PuEv6qH0YZ5r3HpWMe1Us4nE0Pua
+	 Gv5mnk5A4Xi6gFgQHNZMrsZDI5j+yyYvt+FNuhFmkx5TER2/IJs3+nClCCyAwbJm/aVm2
+	 kAHucrEhzILEL+G3ZLIN07LUzg2eyXUV7APDzbklCiWbz/ihPk3fzSIZoK03G36RMYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798416207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798416210;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SID5xjqcsBWJBN2kjGMa4ribLnS93JONPGSeEpVenJI=;
-	b=G5z6671c1gjDJSXR23C74OQwgdfrLnEkipN+nIhVylbeMiVT79LStCESV0N/vSnC0YUs
-	 hFMiOvWP1KTprTKmbAlYYzXnux2AuCe6Hy0FQwgRh18/CTHC8WWs56eSJb0XlMfsbW6JN
-	 +HYcSw5j7F5sA5lnaLpiAyx2lZ0cnQdwJ1pRj4YIkgA8KhHLPoD2KiYauFCs+S8xQthZZ
-	 P7seg9yDDiqCjddFYynPCTXYxybBnMTtYJosy3mtEkTKCFs64Wa/q1qkPuv6r1Qd+unSs
-	 vhIBRZw9rODLeyX22fAdyt6NoHnwwZjXNp/vEaBwzN55bt8gpkWMtZA18faVAehC4dg==
+	bh=O+n01MnaorAhZw5GdujYTh5a2ehx7PHS6riOYE7QLJM=;
+	b=nJodZ7DpaJXoi3q4qON1h2fNZr95yGn0Dzd+h7knIy5LnEyeaQEEbUv7we6zmFr1NOqX
+	 5LsxdDylmXPT/HzuJ5pCtokK0RhaCtDLuRhKcpPGrBu2gBvaWnYIklzUu++dpKQ3zKGNu
+	 y2Ybl+yj8+015fmLF/LpRQZaovaeDbTRASPNQcfI+EoXR/1PPsqexrfW6udTrZQ9hydsY
+	 w79/UyHCOYF3hUyZ3Yk34aWZKEH4l8a+BBQ81hvF6Jff/vveaFVsgTyEw4sViMrgFn2+f
+	 u1n5W0Yb1S+5uqpyukehkdZG0SYc8VaO3UQr0VOZugIoAz0GjG15pJ4guB5TMcTa2Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xYRN+FmT;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GsuHF3CL;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E43606A32C
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96E43606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E1E3606A334
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:03:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E1E3606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xYRN+FmT
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bc686a79fcso335709a91.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:03:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GsuHF3CL
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f402a8ae66so8679545ad.2
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:03:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798416206; x=1799021006; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798416209; x=1799021009; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=SID5xjqcsBWJBN2kjGMa4ribLnS93JONPGSeEpVenJI=;
-        b=xYRN+FmTE0A636uQjeol7kU4JfyNsCzLJvVh7J0w6EZq3s7xdz8oIBYMsV0eqqmUbf
-         Yaqq+0exaqLnMq02mF7Ff54TRO7cz0qFYjPPtRnvcZTooSSPyxXhzVw+s7kMA5jrTRD0
-         DfbqJnAbT9m5WSerfVSB8RN7+AKOUetleFLx0NAn8cK4l3T1fwshk8cImncvDvQBtV9Y
-         7pO0kDcukrK/bPXJXej6lGUcB71WSDgVfwJxMjXbb9IU/1ybCfldxkV0hFAsTr4alEuq
-         dDjfrMNc7twlgLPnblJrF814uf6GOcI4sDufvlM7zKG4GHsQ0yVfOgtHBWe7cCFbofik
-         qSuA==
+        bh=O+n01MnaorAhZw5GdujYTh5a2ehx7PHS6riOYE7QLJM=;
+        b=GsuHF3CL2MPn6XfH+2Xrj8CGme7eoBqqDXox0iQl1Y8/dmC8M979HUqB28ZAtDQdrT
+         L5qDQ+BtrPayu/om7lhqV01jh7S9Q5ktRiFJZZM6kDxHRfTGaaBtRoZRAyVsuZYaLF9y
+         8NFh/ll/UaGRPFzttSMig/QMsV61eLQTm2cLct5G+SVXndovDlNFPTyAyqpAP3acW6DF
+         TvLCG5Dpe6y3fAJqRYAUAzJhQMAlVgb+WQquBWhkwkhtuJ8MsEkSA4vS+tn3zX+UiyDN
+         f3Wp5unHfzdPzz4KfAGoYbr6+UMUY6Ag4S3x+XIaSiq5JaCYKHowK/QzkOu5cWWtcEzR
+         Eaag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798416206; x=1799021006;
+        d=1e100.net; s=20260707; t=1798416209; x=1799021009;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SID5xjqcsBWJBN2kjGMa4ribLnS93JONPGSeEpVenJI=;
-        b=lDL0zLlFDxInyg+BSCAjAq3fHBez1kgyPyuWab6NE87XRgv1xBkU1L6Gig7ucs/YgA
-         wJJ5lhD4zGMMidzq+1IcG6SlpQ/J+3cUGgNgthUs1egiwTnPfDFkV9BILYMHsmSd8WBe
-         VMdNVsiYh8YNCEm2InhyVpiV7wqIMy1Ingn4nIeXZ0VSLbgTVofdyhvUXDOrZ3nq2FRX
-         4WKsXOckRi7GFbCYAeLSpxkfzzDAmBmRo3THPs7/9aPrk+NsNAKQAG3vD0PhIU2LQLhK
-         HDLyFVed2gRmAFnDjSOu9VS/Eucpxoh1duxmi+2vU6YgaXcrTe/Ma/20DmwGv4rWHFTH
-         PHVQ==
-X-Forwarded-Encrypted: i=1; AL+hErEui81DqGmwxJTQxU7MXhGyyL80EnZu7MSvsq19x9PigniBVkpJ0C/XOPuRjC3427wgMgx4zPoSmAWCtNc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdL5R7B+E8K3111699TijtNs3Ko+Jdf5SvPc0oMg9H4A4M82hF
-	x3uyY/aU2zvLlJNbvJSc7AkywiYMVsGu3n3/PBP6RbvTaw5/k8BxwhGK
-X-Gm-Gg: AZFdTZdbCkRF3H7iMBNg2BeT4ZQNQKllEatCQHW5MrcXx8RUnelz1bJNN0/PJOnCfbG
-	lr15U3xBzlCUIzMOQjpG8UyHut3cpbABLJtypOgfJkBs2epzVYO9Hcm33mzLc2gPO71VYzAJFSV
-	maH20Q1lWKThN4hH3D5Nz3B5KcpowXnTGleAJqm4RROYyUBX+72vmyFQBUcO2gd6EDchA/CPFzK
-	VZUdkVJCheFs1QWv7nSeX/MtEJesc0Sb7t3oVH9dP/X/q/5iM+UKAjhA2IEhQoHYSAq0tn5pyC6
-	tGDauysIAjuSZl7/wsEIEDbkVs3dhP4/0JU+hitu6z0fjT6tRNeXrujW9Q2njnP5IGpQBUKgYci
-	aTJ7pCV8T/TSq3/fArhVraLMhWPnsE86xfrIHLxc+LOTPkgUcIM3iFnijjYfmlO9zAQ9WiFSLXR
-	rP/27tJq0FNhGK4YmQPrHv1HjHyN6ooLsaPeiG29Z1riYNwtUgIrGqOpe5ueDWh4UufPRg/I2gi
-	GUncUHGxYCvbDkz0OS96VRcZpIaE2u/z188mLtVMFhw9QhVq1PfGlrl2hDswIH9tLcv95B6ocik
-	JWv3NBrjNCvjAu3WrlyN8aYMnLlY0LtuPgsQdNKPX8LEsLmmLRyEBKwNgtT8bYgXa9XAWn9Dw7B
-	Fbw0cvb9MeKXMK/SnGeJM12IIq+dE9f/eHRnCxClbgV5cPXxHrivfb7PBpVN5twxeQSA5H+FiX4
-	YbxK6k
-X-Received: by 2002:a17:90a:a90:b0:3bb:a42b:15a2 with SMTP id 98e67ed59e1d1-3bbbb6bf317mr13401293a91.3.1798416205155;
-        Sun, 27 Dec 2026 16:03:25 -0800 (PST)
+        bh=O+n01MnaorAhZw5GdujYTh5a2ehx7PHS6riOYE7QLJM=;
+        b=dBGhjTZPpSEqIIYv+b+PuBvRVEPMiAN8LArbw8QFp7m2ZO+XRgI9jUMdy1XnJI7MEO
+         opG4LxinbanVzACJjyhe2hgitn9hy5iQFDSdSbQEyJTb+3+nCGpnlFHXu5+Sjv48WuxI
+         OqjrNMk0V/MrhXX5TVPtzRVsRMn4LeHJyqm6R2rayCFoOWnl0ChSQ/+ijv46D8yBsodc
+         qQSeoFv/BM1F4KwMHSN01YA3ZnJmAejfknHqfNDrGbP1yQ2KeX8LB0HnEHGjy05/CRgi
+         BA4IM+oyTpK9JQpyPdnt7TqyRQWlvC+VMMMEErVZ1cGClzgkLt2R8/bXVZFfSDby/yxi
+         rKAA==
+X-Forwarded-Encrypted: i=1; AL+hErHLzESe0n4tafF28dWmWUI7mjZQTMjWCze9x2uhW0VPKl80PjUQ4EuiRZUq0klP7Xr1rVvjEeSbtLLl9Uo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEolNHcIoA3JquI9iKF0+CBxKtzlOCgLz+R2Sl8Ths5wlufh/OM
+	7+up/T+7eQTHtP3XVNW4fRkiT3NB+9buqaFenWLrl4w9b2uiDfRSUd+7
+X-Gm-Gg: AZFdTZfx6VC5zms+2RQXeMF2fdedktEtXPIVi/aLqzpUmo+4zvm6jasp/1MCDYxkDZo
+	ZEdYx1+8uYUTVFdv6T0FTGSgtf3pwfMtCBGGKzA74rCo33rXj14MuR6+munJB4lHKxEZppMYUn5
+	VbpS3c5nGcjOysKyjrqGM+oUujaM5bcWUMwLR7dNJ9tUafBNIrVn8/ovFQV09BgH7E2ZIF+xhwR
+	Bvw9W6kyOwyhBhuFqIUYGeZko3AOpzdFKyoubQ5diRvX8LuJ4kwOWSPxUjZnusp6NSqXbJ4t8tg
+	jQazkL1tcKKExJ1mQu/Ml/gz/bFIhHsCnzTB5u4Ia1gxjuIDAhnqlxIDVzMA1F5+8TjyI0jVh5M
+	1qJPD80OLl7qiRsg0PC4BUEE8dsPxmTFXywEad/gXrltyNtx7KTR98MO55yZq8CBxAl6YwSiCdR
+	U8CXSANpFpd83sf2GeZKFZVXyQHnEMJFFyL+/pB+kPGtmAMM/t2mX1GSBpD4jyoIp5CSnlc6P/H
+	E8mh8tSi5OOp7g+t3XXMk3NITLnN5lDhK93L21zUknf4bArPPZyVsVKeH+vND6+4iJFEJKvlgnK
+	CurFKRrK+JOE5xu6GaWqHZOUBNfdjTHiJQNdDRcifJ4emILRwl2yq+se5swpGxAlnPOATvQ8hhp
+	m6e4pc2qEVG+z7MEALpsKMWBYQdfj1GOs7ubXXksHKRMciN0zUx4lqDG4KCQs7rS9WliX385PRP
+	6jrJ8W
+X-Received: by 2002:a17:90b:4a01:b0:3b9:7f98:ba06 with SMTP id 98e67ed59e1d1-3bbbb47ccccmr25424685a91.3.1798416208848;
+        Sun, 27 Dec 2026 16:03:28 -0800 (PST)
 Received: from chenyou.. (112-104-168-131.adsl.dynamic.seed.net.tw. [112.104.168.131])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm39834478a91.17.2026.12.27.16.03.20
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm39834478a91.17.2026.12.27.16.03.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 16:03:23 -0800 (PST)
+        Sun, 27 Dec 2026 16:03:28 -0800 (PST)
 From: Chen-Yu Yeh <chenyou910331@gmail.com>
 To: alexs@kernel.org,
 	corbet@lwn.net
@@ -90,9 +90,9 @@ Cc: wy@wyuan.org,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Chen-Yu Yeh <chenyou910331@gmail.com>
-Subject: [PATCH 3/7] docs/zh_TW: process: add backporting.rst translation
-Date: Mon, 28 Dec 2026 08:02:55 +0800
-Message-ID: <20261228000300.3179771-4-chenyou910331@gmail.com>
+Subject: [PATCH 4/7] docs/zh_TW: process: add userspace_debugging_guide.rst translation
+Date: Mon, 28 Dec 2026 08:02:56 +0800
+Message-ID: <20261228000300.3179771-5-chenyou910331@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261228000300.3179771-1-chenyou910331@gmail.com>
 References: <20261228000300.3179771-1-chenyou910331@gmail.com>
@@ -108,534 +108,322 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Translate Documentation/process/backporting.rst into Traditional Chinese
-from the current English text.  There is no zh_CN translation of this
-file to consult.
+Translate Documentation/process/debugging/userspace_debugging_guide.rst
+into Traditional Chinese from the current English text.  There is no
+zh_CN translation of this file to consult.
 
-List the new file in the toctree of process/index.rst, after
-applying-patches as in the English index, and drop it from the TODOList,
-which is now empty and goes away.
+The driver development guide is not translated yet, so link to the
+English original for now.
 
-update to commit 4a0be1a25d98 ("Documentation: process: Capitalize Git,
-Quilt, and Mercurial consistently")
+List the new file in the toctree of process/debugging/index.rst as in
+the English index, drop it from the TODOList, and point the reference
+in the index text to the translation.
+
+update to commit a037699da0a1 ("docs: Add debugging section to process")
 
 Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 ---
- .../zh_TW/process/backporting.rst             | 484 ++++++++++++++++++
- .../translations/zh_TW/process/index.rst      |   5 +-
- 2 files changed, 485 insertions(+), 4 deletions(-)
- create mode 100644 Documentation/translations/zh_TW/process/backporting.rst
+ .../zh_TW/process/debugging/index.rst         |   8 +-
+ .../debugging/userspace_debugging_guide.rst   | 259 ++++++++++++++++++
+ 2 files changed, 263 insertions(+), 4 deletions(-)
+ create mode 100644 Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
 
-diff --git a/Documentation/translations/zh_TW/process/backporting.rst b/Documentation/translations/zh_TW/process/backporting.rst
+diff --git a/Documentation/translations/zh_TW/process/debugging/index.rst b/Documentation/translations/zh_TW/process/debugging/index.rst
+index 4440aa6a97e2..8edf23ac54f9 100644
+--- a/Documentation/translations/zh_TW/process/debugging/index.rst
++++ b/Documentation/translations/zh_TW/process/debugging/index.rst
+@@ -15,12 +15,12 @@
+    :maxdepth: 1
+ 
+    gdb-kernel-debugging
++   userspace_debugging_guide
+ 
+ TODOList:
+ 
+ * driver_development_debugging_guide
+ * kgdb
+-* userspace_debugging_guide
+ 
+ 特定子系統指南
+ --------------
+@@ -43,9 +43,9 @@ TODOList:
+ 你對機器的存取是否受到限制，或是無法中斷正在進行的執行？
+ 
+ 在這種情況下，你的除錯能力取決於發行版所提供的核心內建的除錯支援。
+-Documentation/process/debugging/userspace_debugging_guide.rst 簡要介紹了在
+-這種情況下可用的各種除錯工具。在大多數情況下，你可以查看/boot目錄中的
+-設定檔，來確認你的核心具備哪些功能。
++Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
++簡要介紹了在這種情況下可用的各種除錯工具。在大多數情況下，你可以查看/boot
++目錄中的設定檔，來確認你的核心具備哪些功能。
+ 
+ 我是否擁有系統的root存取權限？
+ ------------------------------
+diff --git a/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst b/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
 new file mode 100644
-index 000000000000..1c12449485be
+index 000000000000..581907a0744d
 --- /dev/null
-+++ b/Documentation/translations/zh_TW/process/backporting.rst
-@@ -0,0 +1,484 @@
++++ b/Documentation/translations/zh_TW/process/debugging/userspace_debugging_guide.rst
+@@ -0,0 +1,259 @@
 +.. SPDX-License-Identifier: GPL-2.0
 +
-+.. include:: ../disclaimer-zh_TW.rst
++.. include:: ../../disclaimer-zh_TW.rst
 +
-+:Original: Documentation/process/backporting.rst
++:Original: Documentation/process/debugging/userspace_debugging_guide.rst
 +
-+====================
-+向後移植與解決衝突
-+====================
++==================
++使用者空間除錯建議
++==================
 +
-+:作者: Vegard Nossum <vegard.nossum@oracle.com>
++本文件簡要介紹從使用者空間對 Linux 核心除錯的常用工具。
++針對驅動程式開發者的除錯建議，請見
++Documentation/process/debugging/driver_development_debugging_guide.rst
++一文。
++一般除錯建議請見 Documentation/translations/zh_TW/process/debugging/index.rst 。
 +
 +.. contents::
-+    :local:
 +    :depth: 3
-+    :backlinks: none
 +
-+簡介
-+====
++以下各節介紹你可以使用的工具。
 +
-+有些開發者在日常工作中，可能從來不需要真正處理向後移植修補程式、合併分支或解決
-+衝突，所以當合併衝突突然出現時，可能會令人望而生畏。幸好，解決衝突和其他技能一
-+樣是可以學會的，而且有許多有用的技巧，可以讓過程更順利，並提高你對結果的信心。
-+
-+本文件的目標是成為一份全面、循序漸進的向後移植與解決衝突指南。
-+
-+把修補程式套用到某個樹
-+======================
-+
-+有時候，你要向後移植的修補程式已經是一個 git 提交，這種情況下只要用
-+``git cherry-pick`` 直接 cherry-pick 它即可。不過，如果修補程式來自電子郵件
-+（Linux 核心經常如此），你就需要用 ``git am`` 把它套用到某個樹上。
-+
-+如果你用過 ``git am``，大概已經知道它相當挑剔，要求修補程式必須能完美地套用到
-+你的原始碼樹上。事實上，你大概做過關於 ``.rej`` 檔案、以及試圖編輯修補程式好讓
-+它能套用的惡夢。
-+
-+強烈建議改為先找到一個能讓修補程式乾淨套用的適當基底版本， *然後* 再把它
-+cherry-pick 到你的目標樹，因為這樣 Git 會輸出衝突標記，讓你能借助 Git 以及任何
-+你偏好的其他衝突解決工具來解決衝突。例如，如果你想把剛送到 LKML 的修補程式套用
-+到較舊的穩定版核心，可以先把它套用到最新的主線核心，再 cherry-pick 到你較舊的
-+穩定版分支。
-+
-+一般來說，最好使用與產生該修補程式時完全相同的基底，但只要它能乾淨套用，而且離
-+原本的基底不太遠，其實沒那麼重要。把修補程式套用到「錯誤」的基底，唯一的問題是
-+在 cherry-pick 到較舊的分支時，可能會在 diff 的上下文中帶進更多不相關的變更。
-+
-+偏好 ``git cherry-pick`` 而不是 ``git am`` 的一個好理由是，Git 知道既有提交的
-+確切歷史，所以當程式碼被搬動、行號改變時，它會知道；這也讓修補程式比較不會套用
-+到錯誤的地方（那可能造成無聲的錯誤或一團混亂的衝突）。
-+
-+如果你使用 `b4`_，而且是直接從電子郵件套用修補程式，可以用 ``b4 am`` 搭配選項
-+``-g``/``--guess-base`` 和 ``-3``/``--prep-3way``，自動完成其中一部分工作（更
-+多資訊請見 `b4 簡報`_）。不過，本文其餘部分假設你使用的是單純的
-+``git cherry-pick``。
-+
-+.. _b4: https://people.kernel.org/monsieuricon/introducing-b4-and-patch-attestation
-+.. _b4 簡報: https://youtu.be/mF10hgVIx9o?t=2996
-+
-+一旦修補程式進到 Git 裡，你就可以把它 cherry-pick 到你的原始碼樹。如果你想留下
-+修補程式來源的書面紀錄，別忘了在 cherry-pick 時加上 ``-x``！
-+
-+請注意，如果你是要把修補程式提交到穩定版，格式會稍有不同；主旨行之後的第一行必
-+須是::
-+
-+    commit <upstream commit> upstream
-+
-+或是::
-+
-+    [ Upstream commit <upstream commit> ]
-+
-+解決衝突
-+========
-+
-+糟糕；cherry-pick 失敗了，還附上一則隱約帶點威脅的訊息::
-+
-+    CONFLICT (content): Merge conflict
-+
-+現在該怎麼辦？
-+
-+一般來說，當修補程式的上下文（也就是被更改的行，和／或圍繞在變更周圍的行）與你
-+試圖把修補程式套用 *上去* 的樹裡的內容不相符時，就會出現衝突。
-+
-+就向後移植而言，很可能是你的移植來源分支包含了移植目標分支所沒有的修補程式。不
-+過，反過來也是有可能的。無論如何，結果都是一個需要解決的衝突。
-+
-+如果你嘗試的 cherry-pick 因衝突而失敗，Git 會自動編輯檔案，加入所謂的衝突標
-+記，顯示衝突在哪裡，以及兩個分支是如何分歧的。解決衝突通常表示要編輯最終結果，
-+把這些其他的提交也考慮進去。
-+
-+解決衝突可以在一般的文字編輯器中手動進行，也可以使用專用的衝突解決工具。
-+
-+許多人偏好使用平常的文字編輯器直接編輯衝突，因為這樣可能更容易理解自己在做什
-+麼，也更容易掌控最終結果。每種方法肯定各有利弊，有時兩者並用也有其價值。
-+
-+除了提供一些你可以使用的各種工具的連結以外，我們不會在這裡介紹專用合併工具的用
-+法：
-+
-+-  `Emacs Ediff mode <https://www.emacswiki.org/emacs/EdiffMode>`__
-+-  `vimdiff/gvimdiff <https://linux.die.net/man/1/vimdiff>`__
-+-  `KDiff3 <http://kdiff3.sourceforge.net/>`__
-+-  `TortoiseMerge <https://tortoisesvn.net/TortoiseMerge.html>`__
-+-  `Meld <https://meldmerge.org/help/>`__
-+-  `P4Merge <https://www.perforce.com/products/helix-core-apps/merge-diff-tool-p4merge>`__
-+-  `Beyond Compare <https://www.scootersoftware.com/>`__
-+-  `IntelliJ <https://www.jetbrains.com/help/idea/resolve-conflicts.html>`__
-+-  `VSCode <https://code.visualstudio.com/docs/editor/versioncontrol>`__
-+
-+要設定 Git 搭配這些工具使用，請見 ``git mergetool --help`` 或官方的
-+`git-mergetool 文件`_。
-+
-+.. _git-mergetool 文件: https://git-scm.com/docs/git-mergetool
-+
-+前置修補程式
-+------------
-+
-+大多數衝突之所以發生，是因為移植目標分支與移植 *來源* 分支相比，缺少了某些修
-+補程式。在更一般的情況下（例如合併兩個獨立的分支），開發可能在任一個分支上進行
-+過，或者兩個分支就只是單純地分歧了——也許你較舊的分支上套用過其他向後移植，而那
-+些向後移植本身也需要解決衝突，因而造成分歧。
-+
-+一定要找出造成衝突的那一個或那幾個提交，這一點很重要，否則你無法確信自己的解決
-+方式是正確的。額外的好處是，特別是當修補程式屬於你不那麼熟悉的領域時，這些提交
-+的變更日誌往往能提供背景資訊，幫助你理解程式碼，以及你的衝突解決方式可能有的問
-+題或陷阱。
-+
-+git log
-+~~~~~~~
-+
-+不錯的第一步是查看發生衝突的檔案的 ``git log``——當該檔案的修補程式不多時，這通
-+常就夠了，但如果檔案很大而且經常被修補，可能就會讓人困惑。你應該在目前簽出的分
-+支（``HEAD``）與你要挑選的修補程式的父提交（``<commit>``）之間的提交範圍上執行
-+``git log``，也就是::
-+
-+    git log HEAD..<commit>^ -- <path>
-+
-+更好的做法是，如果你想把輸出限制在單一函式（因為衝突就出現在那裡），可以使用下
-+列語法::
-+
-+    git log -L:'\<function\>':<path> HEAD..<commit>^
-+
-+.. note::
-+     函式名稱前後的 ``\<`` 和 ``\>`` 可以確保比對會錨定在單字邊界上。這一點很
-+     重要，因為這個部分其實是正規表示式，而 git 只會採用第一個符合的結果；所以
-+     如果你使用 ``-L:thread_stack:kernel/fork.c``，可能只會得到函式
-+     ``try_release_thread_stack_to_cache`` 的結果，儘管該檔案中還有許多其他函
-+     式的名稱也含有字串 ``thread_stack``。
-+
-+``git log`` 的另一個有用選項是 ``-G``，它讓你可以依據所列提交的 diff 中出現的
-+特定字串來過濾::
-+
-+    git log -G'regex' HEAD..<commit>^ -- <path>
-+
-+這也是個方便的方法，可以快速找出某個東西（例如函式呼叫或變數）是什麼時候被更
-+改、加入或移除的。搜尋字串是正規表示式，這表示你可以搜尋更具體的東西，例如對特
-+定結構成員的指派::
-+
-+    git log -G'\->index\>.*='
-+
-+git blame
-+~~~~~~~~~
-+
-+另一種尋找前置提交的方法（不過對於給定的衝突，只能找到最近的一個）是執行
-+``git blame``。這種情況下，你需要針對你要 cherry-pick 的修補程式的父提交，以及
-+出現衝突的檔案來執行，也就是::
-+
-+    git blame <commit>^ -- <path>
-+
-+這個命令也接受 ``-L`` 參數（用來把輸出限制在單一函式），但這種情況下，檔名要像
-+平常一樣放在命令的最後::
-+
-+    git blame -L:'\<function\>' <commit>^ -- <path>
-+
-+找到發生衝突的地方。blame 輸出的第一欄，是加入該行程式碼的修補程式的提交 ID。
-+
-+用 ``git show`` 看看這些提交，判斷它們是否像是衝突的來源，可能是個好主意。有時
-+候這樣的提交不只一個，可能是因為多個提交更改了同一個衝突區域中的不同行，\
-+*或者* 因為後續的多個修補程式多次更改了同一行（或同幾行）。在後一種情況下，你
-+可能需要再次執行 ``git blame``，並指定要查看的檔案的較舊版本，以便更深入地挖掘
-+該檔案的歷史。
-+
-+前置修補程式與附帶修補程式
-+~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+找到造成衝突的修補程式之後，你需要判斷它是你要向後移植的修補程式的前置條件，還
-+是只是附帶的、可以略過。附帶修補程式是指與你要向後移植的修補程式觸及相同程式
-+碼，但沒有以任何實質方式改變程式碼語意的修補程式。例如，清理空白字元的修補程式
-+完全是附帶的——同樣地，只是重新命名函式或變數的修補程式也是附帶的。另一方面，如
-+果被更改的函式在你目前的分支中根本不存在，那就完全不是附帶的，你需要仔細考慮是
-+否應該先 cherry-pick 加入該函式的修補程式。
-+
-+如果你發現有必要的前置修補程式，就需要停下來，改為 cherry-pick 那個修補程式。
-+如果你已經在另一個檔案中解決了一些衝突，不想再做一次，可以為該檔案建立一份暫時
-+的副本。
-+
-+要中止目前的 cherry-pick，請執行 ``git cherry-pick --abort``，然後改用前置修補
-+程式的提交 ID 重新開始 cherry-pick 的過程。
-+
-+理解衝突標記
-+------------
-+
-+組合差異
-+~~~~~~~~
-+
-+假設你決定不挑選（或還原）額外的修補程式，只想解決衝突。Git 會在你的檔案中插入
-+衝突標記。預設情況下，看起來會像這樣::
-+
-+    <<<<<<< HEAD
-+    this is what's in your current tree before cherry-picking
-+    =======
-+    this is what the patch wants it to be after cherry-picking
-+    >>>>>>> <commit>... title
-+
-+這是你在編輯器中開啟檔案時會看到的內容。不過，如果你不加任何參數執行
-+``git diff``，輸出會像這樣::
-+
-+    $ git diff
-+    [...]
-+    ++<<<<<<<< HEAD
-+     +this is what's in your current tree before cherry-picking
-+    ++========
-+    + this is what the patch wants it to be after cherry-picking
-+    ++>>>>>>>> <commit>... title
-+
-+在你解決衝突的期間，``git diff`` 的行為和平常不同。請注意，這裡的 diff 標記有
-+兩欄，而不是平常的一欄；這就是所謂的「`組合差異（combined diff）`_」，在這裡顯
-+示的是下列兩者之間的三方差異（或者說差異的差異）：
-+
-+#. 目前的分支（cherry-pick 之前）與目前的工作目錄，以及
-+#. 目前的分支（cherry-pick 之前）與套用原始修補程式之後的檔案樣貌。
-+
-+.. _組合差異（combined diff）: https://git-scm.com/docs/diff-format#_combined_diff_format
-+
-+
-+更好的差異
-+~~~~~~~~~~
-+
-+三方組合差異包含了在你目前的分支與你 cherry-pick 的來源分支之間，該檔案發生的
-+所有其他變更。雖然這有助於發現你需要納入考量的其他變更，但也讓 ``git diff`` 的
-+輸出有點嚇人、難以閱讀。你可能會偏好改為執行 ``git diff HEAD`` （或
-+``git diff --ours``），它只顯示 cherry-pick 之前的目前分支與目前工作目錄之間的
-+差異。看起來像這樣::
-+
-+    $ git diff HEAD
-+    [...]
-+    +<<<<<<<< HEAD
-+     this is what's in your current tree before cherry-picking
-+    +========
-+    +this is what the patch wants it to be after cherry-picking
-+    +>>>>>>>> <commit>... title
-+
-+如你所見，這讀起來就像任何其他 diff 一樣，並且清楚顯示哪些行在目前的分支中，哪
-+些行是因為屬於合併衝突或正在 cherry-pick 的修補程式而加入的。
-+
-+合併樣式與 diff3
-+~~~~~~~~~~~~~~~~
-+
-+上面顯示的預設衝突標記樣式稱為 ``merge`` 樣式。另外還有一種樣式稱為 ``diff3``
-+樣式，看起來像這樣::
-+
-+    <<<<<<< HEAD
-+    this is what is in your current tree before cherry-picking
-+    ||||||| parent of <commit> (title)
-+    this is what the patch expected to find there
-+    =======
-+    this is what the patch wants it to be after being applied
-+    >>>>>>> <commit> (title)
-+
-+如你所見，它有 3 個部分而不是 2 個，其中包含 Git 預期會在那裡找到、但沒有找到
-+的內容。 *強烈建議* 使用這種衝突樣式，因為它能更清楚地顯示修補程式實際更改了
-+什麼；也就是說，它讓你能比較你正在 cherry-pick 的提交更改前後的檔案版本。這讓
-+你在解決衝突時能做出更好的決定。
-+
-+要更改衝突標記樣式，可以使用下列命令::
-+
-+    git config merge.conflictStyle diff3
-+
-+還有第三個選項 ``zdiff3``，在 `Git 2.35`_ 中引入，它和 ``diff3`` 一樣有 3 個區
-+段，但會修剪掉共同的行，在某些情況下可以縮小衝突區域。
-+
-+.. _Git 2.35: https://github.blog/2022-01-24-highlights-from-git-2-35/
-+
-+反覆改進衝突的解決方式
-+----------------------
-+
-+任何衝突解決過程的第一步，都是理解你要向後移植的修補程式。對 Linux 核心來說，
-+這尤其重要，因為不正確的變更可能導致整個系統當機——或者更糟，造成未被發現的安全
-+漏洞。
-+
-+理解修補程式可能很容易，也可能很困難，取決於修補程式本身、變更日誌，以及你對被
-+更改的程式碼的熟悉程度。不過，對每一個變更（或修補程式中的每一個區塊（hunk））
-+來說，一個好問題可能是：「為什麼這個區塊會出現在修補程式中？」這些問題的答案會
-+為你的衝突解決提供依據。
-+
-+解決過程
-+~~~~~~~~
-+
-+有時候最簡單的做法，是移除衝突中除第一部分以外的所有內容，讓檔案基本上保持不
-+變，然後手動套用變更。也許修補程式是把某個函式呼叫的參數從 ``0`` 改成 ``1``，
-+而一個與之衝突的變更則在參數列的尾端加入了全新（而且無關緊要）的參數；這種情況
-+下，手動把參數從 ``0`` 改成 ``1``，其餘參數保持不動，就很容易了。如果衝突帶進
-+了許多你其實不需要在意的不相關上下文，這種手動套用變更的技巧最有用。
-+
-+對於有許多衝突標記、特別棘手的衝突，你可以使用 ``git add`` 或 ``git add -i``
-+選擇性地暫存你的解決結果，先把它們處理掉；這也讓你能用 ``git diff HEAD`` 隨時
-+查看還有哪些尚待解決，或用 ``git diff --cached`` 查看你的修補程式到目前為止的
-+樣子。
-+
-+處理檔案重新命名
-+~~~~~~~~~~~~~~~~
-+
-+向後移植修補程式時，最惱人的事情之一，就是發現要修補的檔案之一已經重新命名，因
-+為這通常表示 Git 甚至不會放入衝突標記，而只會兩手一攤說（大意如此）：「路徑未
-+合併！你自己來吧……」
-+
-+一般有幾種方法可以處理這種情況。如果對已重新命名檔案的修補程式很小，例如只改一
-+行，最簡單的做法就是直接手動套用變更，然後就完事了。另一方面，如果變更很大或很
-+複雜，你絕對不會想手動處理。
-+
-+第一步，你可以試試像下面這樣的做法，它會把重新命名偵測的門檻降低到 30%（Git 預
-+設使用 50%，表示兩個檔案至少要有 50% 的內容相同，Git 才會把一組新增與刪除視為
-+可能的重新命名）::
-+
-+  git cherry-pick -strategy=recursive -Xrename-threshold=30
-+
-+有時候，正確的做法是把執行重新命名的修補程式也一併向後移植，但這絕對不是最常見
-+的情況。你可以改為在移植目標分支中暫時重新命名該檔案（使用 ``git mv`` 並提交結
-+果），重新嘗試 cherry-pick 該修補程式，再把檔案改回原名（``git mv`` 並再次提
-+交），最後用 ``git rebase -i`` 壓合（squash）結果（請見 `rebase 教學`_），這樣
-+完成後就會呈現為單一提交。
-+
-+.. _rebase 教學: https://medium.com/@slamflipstrom/a-beginners-guide-to-squashing-commits-with-git-rebase-8185cf6e62ec
-+
-+容易出錯的地方
-+--------------
-+
-+函式參數
-+~~~~~~~~
-+
-+請留意函式參數的變更！人很容易忽略細節，以為兩行是一樣的，但其實它們在某個小細
-+節上有差異，例如傳入的是哪一個變數（特別是當兩個變數都是看起來一樣的單一字元
-+時，例如 i 和 j）。
-+
-+錯誤處理
-+~~~~~~~~
-+
-+如果你 cherry-pick 的修補程式包含 ``goto`` 敘述（通常用於錯誤處理），就絕對必
-+須再次確認目標標籤在移植目標分支中仍然正確。新增的 ``return``、``break`` 和
-+``continue`` 敘述也是如此。
-+
-+錯誤處理通常位於函式的底部，所以即使它可能已經被其他修補程式更改過，也可能不在
-+衝突的範圍內。
-+
-+要確保你有審閱到錯誤路徑，一個好方法是在檢查你的變更時，一律使用
-+``git diff -W`` 和 ``git show -W`` （也就是 ``--function-context``）。對於 C 程
-+式碼，這會顯示修補程式所更改的整個函式。向後移植期間經常出錯的事情之一，是函式
-+中的其他東西在移植來源或移植目標分支上有所改變。把整個函式包含在 diff 中，你可
-+以得到更多上下文，也更容易發現原本可能不會注意到的問題。
-+
-+重構過的程式碼
-+~~~~~~~~~~~~~~
-+
-+經常發生的一種情況是，程式碼經過重構，把共同的程式碼序列或模式「抽取」成輔助函
-+式。當你把修補程式向後移植到發生過這類重構的區域時，實際上需要反過來做：針對單
-+一位置的修補程式，在向後移植的版本中可能需要套用到多個位置。（這種情況的一個跡
-+象是函式被重新命名——但並非總是如此。）
-+
-+為了避免不完整的向後移植，值得試著弄清楚該修補程式所修正的缺陷是否出現在不只一
-+個地方。一種方法是使用 ``git grep``。（其實一般而言這都是個好主意，不僅限於向
-+後移植。）如果你確實發現同類的修正也適用於其他地方，也值得看看那些地方在上游是
-+否存在——如果不存在，修補程式很可能需要調整。要弄清楚這些區域發生了什麼事，
-+``git log`` 是你的好朋友，因為 ``git blame`` 不會顯示已經被移除的程式碼。
-+
-+如果你確實在上游樹中發現同一模式的其他實例，但不確定它是不是也是缺陷，可能值得
-+詢問修補程式的作者。在向後移植期間發現新的缺陷並不罕見！
-+
-+驗證結果
-+========
-+
-+colordiff
-+---------
-+
-+提交了沒有衝突的新修補程式之後，你現在可以把你的修補程式與原始修補程式進行比
-+較。強烈建議使用 `colordiff`_ 這類工具，它可以並排顯示兩個檔案，並依據它們之間
-+的變更上色::
-+
-+    colordiff -yw -W 200 <(git diff -W <upstream commit>^-) <(git diff -W HEAD^-) | less -SR
-+
-+.. _colordiff: https://www.colordiff.org/
-+
-+這裡的 ``-y`` 表示進行並排比較；``-w`` 會忽略空白字元，而 ``-W 200`` 則設定輸
-+出的寬度（否則預設會使用 130，往往有點不夠）。
-+
-+``rev^-`` 語法是 ``rev^..rev`` 的方便簡寫，基本上就是只給你該單一提交的 diff；
-+另請見官方的 `git rev-parse 文件`_。
-+
-+.. _git rev-parse 文件: https://git-scm.com/docs/git-rev-parse#_other_rev_parent_shorthand_notations
-+
-+再次請注意，``git diff`` 加上了 ``-W``；這可以確保對任何有更改的函式，你都會看
-+到完整的函式。
-+
-+colordiff 所做的一件極其重要的事，是醒目標示出不同的行。例如，如果錯誤處理的
-+``goto`` 在原始修補程式與向後移植的修補程式之間更改了標籤，colordiff 會把它們
-+並排顯示，但以不同的顏色醒目標示。因此，很容易看出這兩個 ``goto`` 敘述跳到了不
-+同的標籤。同樣地，兩個修補程式都沒有修改、但上下文有所不同的行，也會被醒目標
-+示，因而在人工檢查時突顯出來。
-+
-+當然，這只是目視檢查；真正的考驗是建置並執行修補過的核心（或程式）。
-+
-+建置測試
++動態除錯
 +--------
 +
-+我們不會在這裡介紹執行期測試，但只建置修補程式所觸及的檔案，作為快速的健全性檢
-+查，可能是個好主意。對於 Linux 核心，假設你已經正確設定好 ``.config`` 和建置環
-+境，可以像這樣建置單一檔案::
++藉由停用或啟用日誌訊息，篩選哪些內容會進入核心日誌的機制。
 +
-+    make path/to/file.o
++先決條件：``CONFIG_DYNAMIC_DEBUG``
 +
-+請注意，這不會發現連結器錯誤，所以在確認單一檔案可以編譯之後，你仍然應該進行完
-+整建置。先編譯單一檔案，可以避免 *萬一* 你更改過的任何檔案中有編譯器錯誤時，
-+還得等待完整建置。
++動態除錯只能針對：
 +
-+執行期測試
-+----------
++- pr_debug()
++- dev_dbg()
++- print_hex_dump_debug()
++- print_hex_dump_bytes()
 +
-+即使建置或開機測試成功，也不一定足以排除某處缺少相依項的可能。儘管機率很小，但
-+仍可能有這樣的程式碼變更：對同一個檔案的兩個獨立變更，沒有造成衝突，也沒有編譯
-+期錯誤，只在特殊情況下才出現執行期錯誤。
++因此，這個工具目前的可用性相當有限，因為在程式碼庫中加入除錯列印並沒有統一的規
++則，導致這些列印有各式各樣的實作方式。
 +
-+一個具體的例子，是針對系統呼叫進入點程式碼的一對修補程式，第一個修補程式會儲存
-+並還原某個暫存器，而後來的修補程式則在這段程序的中間某處使用了同一個暫存器。由
-+於兩個變更之間沒有重疊，可能有人 cherry-pick 了第二個修補程式，沒有遇到衝突，
-+並相信一切都沒問題，但其實程式碼這時正在亂寫一個未儲存的暫存器。
++另外請注意，大多數除錯敘述是以 dprintk() 的某種變體實作的，必須透過各模組中的
++參數來啟用，動態除錯無法替你完成這個步驟。
 +
-+雖然絕大多數的錯誤會在編譯期間、或在粗略地執行過程式碼時被發現，但要 *真正*\
-+驗證向後移植，唯一的方法就是以你對任何其他修補程式所會採取（或應該採取）的同等
-+嚴謹程度，審閱最終的修補程式。擁有單元測試、迴歸測試或其他類型的自動化測試，有
-+助於提高對向後移植正確性的信心。
++以下是一個範例，它會啟用該檔案中所有可用的 pr_debug()::
 +
-+把向後移植提交到穩定版
-+======================
++  $ alias ddcmd='echo $* > /proc/dynamic_debug/control'
++  $ ddcmd '-p; file v4l2-h264.c +p'
++  $ grep =p /proc/dynamic_debug/control
++   drivers/media/v4l2-core/v4l2-h264.c:372 [v4l2_h264]print_ref_list_b =p
++   "ref_pic_list_b%u (cur_poc %u%c) %s"
++   drivers/media/v4l2-core/v4l2-h264.c:333 [v4l2_h264]print_ref_list_p =p
++   "ref_pic_list_p (cur_poc %u%c) %s\n"
 +
-+當穩定版維護者試圖把主線的修正 cherry-pick 到他們的穩定版核心時，如果遇到衝
-+突，可能會發送電子郵件請求提供向後移植，例如請見
-+<https://lore.kernel.org/stable/2023101528-jawed-shelving-071a@gregkh/>。這些
-+電子郵件通常包含把修補程式 cherry-pick 到正確的樹並提交該修補程式所需的確切步
-+驟。
++**什麼時候應該用它而不是 Ftrace？**
 +
-+需要確認的一件事，是你的變更日誌符合預期的格式::
++- 當程式碼中含有上述有效的列印敘述之一，或者你在開發期間加入了多個 pr_debug()
++  敘述時
++- 當時序不是問題時，也就是程式碼中的多個 pr_debug() 敘述不會造成延遲時
++- 當你更在意收到特定的日誌訊息，而不是追蹤函式被呼叫的模式時
 +
-+  <original patch title>
++完整文件請見 :doc:`/admin-guide/dynamic-debug-howto`
 +
-+  [ Upstream commit <mainline rev> ]
++Ftrace
++------
 +
-+  <rest of the original changelog>
-+  [ <summary of the conflicts and their resolutions> ]
-+  Signed-off-by: <your name and email>
++先決條件：``CONFIG_DYNAMIC_FTRACE``
 +
-+依穩定版的版本而定，「Upstream commit」那一行有時會稍有不同。較舊的版本使用這
-+種格式::
++這個工具使用 tracefs 檔案系統來存放控制檔和輸出檔。該檔案系統會掛載為
++``tracing`` 目錄，可以在 ``/sys/kernel/`` 或 ``/sys/debug/kernel/`` 中找到。
 +
-+  commit <mainline rev> upstream.
++除錯時最重要的一些操作包括：
 +
-+最常見的做法是在電子郵件主旨行中標明該修補程式適用的核心版本（例如使用
-+``git send-email --subject-prefix='PATCH 6.1.y'``），但你也可以把它放在
-+Signed-off-by: 區域或 ``---`` 行之下。
++- 你可以把函式名稱加入 ``set_ftrace_filter`` 檔案來進行函式追蹤（它接受
++  ``available_filter_functions`` 檔案中的任何函式名稱），也可以把函式名稱加入
++  ``set_ftrace_notrace`` 檔案，明確停用某些函式（更多資訊請見
++  :ref:`trace/ftrace:dynamic ftrace`）。
++- 為了找出呼叫來自哪裡，你可以啟用 ``options/func_stack_trace`` 下的
++  ``func_stack_trace`` 選項。
++- 把想要的函式加入 ``set_graph_function`` 檔案，就可以追蹤函式呼叫的子呼叫並顯
++  示回傳值（需要設定 ``FUNCTION_GRAPH_RETVAL``）；更多資訊請見
++  :ref:`trace/ftrace:dynamic ftrace with the function graph tracer`。
 +
-+穩定版維護者期望針對每個活躍的穩定版版本分別提交，而且每次提交也應該分別測試。
++完整的 Ftrace 文件請見 :doc:`/trace/ftrace`
 +
-+最後的幾點建議
-+==============
++你也可以追蹤特定的事件，方法請見
++:ref:`使用事件追蹤 <trace/events:2. using event tracing>`。事件可以依照這裡的
++說明來定義：:ref:`建立自訂的 Ftrace 追蹤點
++<process/debugging/driver_development_debugging_guide:ftrace>`。
 +
-+1) 以謙遜的態度面對向後移植的過程。
-+2) 理解你要向後移植的修補程式；這表示要同時閱讀變更日誌和程式碼。
-+3) 提交修補程式時，誠實說明你對結果的信心程度。
-+4) 請相關維護者給予明確的 ack。
++完整的 Ftrace 事件追蹤文件請見 :doc:`/trace/events`
 +
-+範例
-+====
++.. _tw_read_ftrace_log:
 +
-+以上大致展示了向後移植修補程式的理想化過程。更具體的範例，請見這部影片教學，其
-+中把兩個修補程式從主線向後移植到穩定版：`Backporting Linux Kernel Patches`_。
++讀取 ftrace 日誌
++~~~~~~~~~~~~~~~~
 +
-+.. _Backporting Linux Kernel Patches: https://youtu.be/sBR7R1V2FeA
-diff --git a/Documentation/translations/zh_TW/process/index.rst b/Documentation/translations/zh_TW/process/index.rst
-index 2bf4831812e2..d1a037494f74 100644
---- a/Documentation/translations/zh_TW/process/index.rst
-+++ b/Documentation/translations/zh_TW/process/index.rst
-@@ -46,14 +46,11 @@
-    maintainer-pgp-guide
-    email-clients
-    applying-patches
-+   backporting
-    adding-syscalls
-    volatile-considered-harmful
-    botching-up-ioctls
- 
--TODOList:
--
--* backporting
--
- 政策指南與開發者聲明
- --------------------
- 
++``trace`` 檔案可以像任何其他檔案一樣讀取（``cat``、``tail``、``head``、``vim``
++等），檔案大小受 ``buffer_size_kb`` 限制
++（``echo 1000 > buffer_size_kb``）。:ref:`trace/ftrace:trace_pipe` 的行為與
++``trace`` 檔案類似，但每當你從該檔案讀取時，內容就會被消耗掉。
++
++Kernelshark
++~~~~~~~~~~~
++
++一個 GUI 介面，可以把 `trace-cmd
++<https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/>`__
++應用程式輸出的追蹤紀錄，以圖形和清單檢視的方式視覺化。
++
++完整文件請見 `<https://kernelshark.org/Documentation.html>`__
++
++Perf 與替代工具
++---------------
++
++上述工具提供了檢查核心程式碼、結果、變數值等的方法。有時候，你必須先找出該從哪
++裡看起，在這種情況下，一整套效能追蹤工具可以幫助你界定問題。
++
++為什麼應該進行效能分析？
++~~~~~~~~~~~~~~~~~~~~~~~~
++
++在下列（以及其他）情況下，效能分析是很好的第一步：
++
++- 你無法界定問題
++- 你不知道問題發生在哪裡
++- 不應中斷正在執行的系統，或者它是一個遠端系統，你無法在上面安裝新的模組或核心
++
++如何用 Linux 工具進行簡單的分析？
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++開始進行效能分析時，可以先使用常見的工具，例如：
++
++- ``top`` / ``htop`` / ``atop`` （*概覽系統負載，查看特定行程的尖峰*）
++- ``mpstat -P ALL`` （*查看 CPU 之間的負載分布*）
++- ``iostat -x`` （*觀察輸入與輸出裝置的使用率和效能*）
++- ``vmstat`` （*系統記憶體使用情況的概覽*）
++- ``pidstat`` （*類似* ``vmstat`` *，但以行程為單位，可以縮小到目標行程*）
++- ``strace -tp $PID`` （*知道是哪個行程之後，就可以弄清楚它如何與核心溝通*）
++
++這些工具應該足以縮小需要查看的範圍。
++
++用 perf 深入探究
++~~~~~~~~~~~~~~~~
++
++**perf** 工具提供了一系列指標和事件，可以進一步縮小問題範圍。
++
++先決條件：在你的系統上建置或安裝 perf
++
++收集在 ``/usr`` 中尋找所有以 ``gcc`` 開頭之檔案的統計資料::
++
++  # perf stat -d find /usr -name 'gcc*' | wc -l
++
++   Performance counter stats for 'find /usr -name gcc*':
++
++     1277.81 msec    task-clock             #    0.997 CPUs utilized
++     9               context-switches       #    7.043 /sec
++     1               cpu-migrations         #    0.783 /sec
++     704             page-faults            #  550.943 /sec
++     766548897       cycles                 #    0.600 GHz                         (97.15%)
++     798285467       instructions           #    1.04  insn per cycle              (97.15%)
++     57582731        branches               #   45.064 M/sec                       (2.85%)
++     3842573         branch-misses          #    6.67% of all branches             (97.15%)
++     281616097       L1-dcache-loads        #  220.390 M/sec                       (97.15%)
++     4220975         L1-dcache-load-misses  #    1.50% of all L1-dcache accesses   (97.15%)
++     <not supported> LLC-loads
++     <not supported> LLC-load-misses
++
++   1.281746009 seconds time elapsed
++
++   0.508796000 seconds user
++   0.773209000 seconds sys
++
++
++  52
++
++可用的事件和指標取決於你所執行的系統。
++
++完整文件請見 `<https://perf.wiki.kernel.org/index.php/Main_Page>`__
++
++Perfetto
++~~~~~~~~
++
++一套用來測量和分析應用程式與系統執行效能的工具。你可以用它來：
++
++* 找出瓶頸
++* 最佳化程式碼
++* 讓軟體執行得更快、更有效率。
++
++**perfetto 和 perf 有什麼不同？**
++
++* perf 是 Linux 核心的一部分，專門用於 Linux 核心，具有 CLI 使用者介面。
++* perfetto 是跨平台的效能分析堆疊，功能延伸到使用者空間，並提供 WEB 使用者介面。
++
++完整文件請見 `<https://perfetto.dev/docs/>`__
++
++核心 panic 分析工具
++-------------------
++
++  要擷取當機傾印，請使用 ``Kdump`` 和 ``Kexec``。以下是一些分析資料的建議。
++
++  完整文件請見 :doc:`/admin-guide/kdump/kdump`
++
++  為了找到程式碼中對應的行，你可以使用 `faddr2line
++  <https://elixir.bootlin.com/linux/v6.11.6/source/scripts/faddr2line>`__；
++  請注意，你需要啟用 ``CONFIG_DEBUG_INFO`` 才能讓它運作。
++
++  除了使用 ``faddr2line`` 以外，另一種選擇是使用 ``objdump`` （以及它在不同平台
++  上的衍生版本，例如 ``aarch64-linux-gnu-objdump``）。以這一行為例：
++
++  ``[  +0.000240]  rkvdec_device_run+0x50/0x138 [rockchip_vdec]``。
++
++  我們可以執行下列命令，找到對應的程式碼行::
++
++    aarch64-linux-gnu-objdump -dS drivers/staging/media/rkvdec/rockchip-vdec.ko | grep rkvdec_device_run\>: -A 40
++    0000000000000ac8 <rkvdec_device_run>:
++     ac8:	d503201f 	nop
++     acc:	d503201f 	nop
++    {
++     ad0:	d503233f 	paciasp
++     ad4:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
++     ad8:	910003fd 	mov	x29, sp
++     adc:	a90153f3 	stp	x19, x20, [sp, #16]
++     ae0:	a9025bf5 	stp	x21, x22, [sp, #32]
++        const struct rkvdec_coded_fmt_desc *desc = ctx->coded_fmt_desc;
++     ae4:	f9411814 	ldr	x20, [x0, #560]
++        struct rkvdec_dev *rkvdec = ctx->dev;
++     ae8:	f9418015 	ldr	x21, [x0, #768]
++        if (WARN_ON(!desc))
++     aec:	b4000654 	cbz	x20, bb4 <rkvdec_device_run+0xec>
++        ret = pm_runtime_resume_and_get(rkvdec->dev);
++     af0:	f943d2b6 	ldr	x22, [x21, #1952]
++        ret = __pm_runtime_resume(dev, RPM_GET_PUT);
++     af4:	aa0003f3 	mov	x19, x0
++     af8:	52800081 	mov	w1, #0x4                   	// #4
++     afc:	aa1603e0 	mov	x0, x22
++     b00:	94000000 	bl	0 <__pm_runtime_resume>
++        if (ret < 0) {
++     b04:	37f80340 	tbnz	w0, #31, b6c <rkvdec_device_run+0xa4>
++        dev_warn(rkvdec->dev, "Not good\n");
++     b08:	f943d2a0 	ldr	x0, [x21, #1952]
++     b0c:	90000001 	adrp	x1, 0 <rkvdec_try_ctrl-0x8>
++     b10:	91000021 	add	x1, x1, #0x0
++     b14:	94000000 	bl	0 <_dev_warn>
++        *bad = 1;
++     b18:	d2800001 	mov	x1, #0x0                   	// #0
++     ...
++
++  也就是說，在當機傾印的這一行中::
++
++    [  +0.000240]  rkvdec_device_run+0x50/0x138 [rockchip_vdec]
++
++  我可以把 ``0x50`` 當作偏移量，把它加到對應函式的基底位址上，而基底位址可以在
++  這一行中找到::
++
++    0000000000000ac8 <rkvdec_device_run>:
++
++  計算結果為 ``0xac8 + 0x50 = 0xb18``
++  當我在該函式中搜尋這個位址時，就會得到下面這一行::
++
++    *bad = 1;
++    b18:      d2800001        mov     x1, #0x0
++
++**Copyright** ©2024 : Collabora
 -- 
 2.43.0
 
