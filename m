@@ -1,108 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798457463;
-	b=T8qYZJL5YYsU0m8b0fEvZF7d2Z+uINmyinT+AYRpglnHfb9cBDspZPjDqWBJDdYUgAvg
-	 jEv3r51FBPQtNaxUYUaurF9gnc+y8zGV+AgjI+kGQ69+41Ty19ErbiztjIkE4g0HU5aUy
-	 Usl2obIZCR5eVE4hlb3bDIE9HpDjISii7nyoaRJvraCoctiZ96IhvBv6AU5vuVUxOyI7K
-	 IxawN8mN7zowb/lOerbzEPxlVdIoUX2MCJt3oxsC+bRXnt4EL7zekI0qYO4YbN2wTW0F2
-	 zxvzspFkkXxnwzjs/iD1CNa+yfCtUwOqJV/lOVw1N9x9KlKR4YATbqtnwDl6XTm8C7A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457463;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=OS2c9lZrCyW3LOvd4hmsZiAStGLNsFoYWtj2ghlPgfM=;
-	b=kh55EUd/a+iZ8LECnh6RfkUNwnwHW189yOGuxvOWwp5cmSLH6nWaqzefMetLBJHNvOUN
-	 hyK2G4Bje3Uk/U/Yq03STRJ3aP5rDEufWnr9Yt6jkSfw+o/6DTyIfS5BrN7OIYXL8pExw
-	 sm5m0L/F8tY0jV8L+1Yd9GJGb/8BAnlWqhU8hizzUcLvZytoYsJztQSVM1KzbUgcykT43
-	 tcny0VGJUPwJq+Oo4A2fxWeBtChzEVlH1CUKG+6GNgLy932qBSLfU1xWrw3+pxWn21Nwq
-	 lJHEjIIsF8xnUYPzdAzvSNwdrKfFKWNoc9xzWWALEdcjOMFRcoofxqDCUQIZL145OvA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PThUiye1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.47
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011047.outbound.protection.outlook.com [52.101.62.47])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798457500;
+	b=bZbvxl1EW8dgpCIYP24PAil+yhQI0nGSdujkUQIRJ+z3ABjWPo2mhpSG/T5Mn5rEc0fT
+	 lEAQ07JLUj3a1bUgWs02dvzD+61Z1SJgz6yylJW5k2W4eRDmtwxVFLefRztHQXfQJZuXa
+	 sDiQawdgNYHCrJ+xVZaLyVF0atkNr5Sx4rwXGcSg8ov2tXazgpekeJmGgG6YB1s0PKw6p
+	 E5Axmev7K4ha0wKbGSi21n/ocUqZwo4grygudqHmRVMCXdve5a/RNAtBlglIKUxoRtSye
+	 Xevzy2JmQjbkj4XNd/4D+LgEy7gsWyUtVrC36KXnEy47CsGAr6l0SxxQCYYk/jkmggw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457500;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=McmdDkKIfzQ0mb617T3ZXDrUStJRCpGwTbwl+TL7XQY=;
+	b=HvuY2ZQcswJ1VRbh4amqRexLgQ4CeXKTnqRBzCRbYLi2xkF4BMQZ6uRZ5bs1c9LqDmKk
+	 1sNMlVIDF/dVvB6LudvuISxLwcS4Yu84J+9EkE4+rLzi3wTbM4XmtfFdLEioydbTNGkEc
+	 39GC+niBj86N0n1qvuCAGS559xJhVc3qFTye5COe6KwpXB7exfoG55RJS1r4h6uesztwJ
+	 bJ+s2QsIIkfcfeoK77+mlhF2orDOsTd48JeJeaYdcjUL1cu6BLynzuTO/IDW2cFedTVkC
+	 MX0qekji+COknLoaDdsE4qf434bDrUilGW/DNsbQD5XTw5SQQ8WSidW3nSimKNfR+HQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A44606A686;
-	Mon, 28 Dec 2026 11:31:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75A44606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PThUiye1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=x0WmK/P4ElKTBRk3POuAa/ZOtEIfhEZ3QBa1E+Fw89AS13B2lQbupa+3prIhTZlMHmDcDt+ejSYwPTYU7daL5NrFL940u0e4N0evoH04u4H5Gkm3xX80Xku68BPHa3fpk3eZycWO3oYc793ud6n6VxiaiQ1TGciCQQclhLkGEY4dbT6BoG4o8FzXNE2HQofV7BIxbaXBNGOwGzZACLO8ct7JUIX94/ajbbPJm1ltuP7rHQWYYVrGFYeQT7uBP/MakW5f7udh6PKjdU8LPxsxwVQZXTHEwSP/vesoi/RhRBSGPseDldhNkC+rjSB9v0Zaik24k6lizFfsc2BNJz/0lw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=OS2c9lZrCyW3LOvd4hmsZiAStGLNsFoYWtj2ghlPgfM=;
- b=s+Kpw1VOLRFYo9l/UY9VJGjcj+ryLRlalmX8yzXlm0eX7jIxy2Ehp4JX9qWdzJ0xe6RbFRBIbVxOae24CFvecIxSxeDfiiDXbAzKTplUoAiEMXRcL+vioHpUYdGzXG7Oavv+Cc1IfkWr03aXGpczxaS+PDS3gh7pmyR6WclF1ywQamcCSBklUPs/Wr6zVmirpKUl2UfMgWYoLMs4sogpBc/98RweF1gVmTmu0fz8YNMGg51fSIp0HwJlBiLaj7UnCC2jpLA0ksf5P58GSCLLw8n8Q5S9hAsZ0uHu5N9E7+LKOY+Il2tzGpZjvaA0wwxhT+Jwkp979iCYdjBGnHTIww==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OS2c9lZrCyW3LOvd4hmsZiAStGLNsFoYWtj2ghlPgfM=;
- b=PThUiye1rGWNhL2pR0RVP6OKZ+s4lgyEMYn6xTRMFVmDNaLqoDxP13zBb7YdQPSq0hLzb1wYED7yAOVs+V81g0aQ03+yiMLydWVoKT9QtSaZQAMGLUpFZHR/FHmA0h/pN5LE8S4bOiv6AoJSdDu5iy1FDHsOgSZGWH30Myvz2nwUQbRC606j5cBYjPxczht+aHLZ5jFiM1jgwbWK8rrJj3iKQUhQAz/FGiSzUteco+aoouP2Es7n6IVXSoBphBSIMKkhi4WOMBkbt7bULz2Lbaqb4bZCpJHd9dVowxxYd0PTptxrwdwpDjT8blEIbdVnwiaE+lfmXnkMUh+3S/c8qw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by DS0PR12MB6487.namprd12.prod.outlook.com (2603:10b6:8:c4::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 11:30:23 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 11:30:23 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 28 Dec 2026 20:30:20 +0900
-Message-Id: <DNWBY52ZA5Q7.2GACMIQ60RVUU@nvidia.com>
-Subject: Re: [PATCH v8 02/32] gpu: nova-core: vgpu: decouple boot state from
- the manager
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Alok Kumar" <alkumar@nvidia.com>
-Cc: <dakr@kernel.org>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
- <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
- <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
- <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
- <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
- <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
- <peter@colberg.org>, <xinmengs@nvidia.com>
-References: <cover.1797530386.git.alkumar@nvidia.com>
- <96a94fc7aedc35bfd097409ed5d80b49f235e2d9.1797530386.git.alkumar@nvidia.com>
-In-Reply-To: <96a94fc7aedc35bfd097409ed5d80b49f235e2d9.1797530386.git.alkumar@nvidia.com>
-X-ClientProxiedBy: TYCP286CA0280.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:3c9::8) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA6C4606A692
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:31:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA6C4606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4fb73e868aaso5595581b6e.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:31:39 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798457498; x=1799062298;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=McmdDkKIfzQ0mb617T3ZXDrUStJRCpGwTbwl+TL7XQY=;
+        b=IZDkP5JNTDamse3FxUf6p0vKp9JNoz6s3Sl47RyLCKW/c+8Qr8z1j7WtjAtfR80uMA
+         z3cvxLTKnmORlqnzN6EVz8gB3WA85AenlgVmFLzj5w2MxRvelL4oUEwkJvOOGpCE8ovG
+         4L9X3H+I9PS+G2YLZ06J2VQAMKQTwdQa8uwCKqKreLvgPWCL7VOgTFeJHHX9rRCGDFgJ
+         tioHDOqMXd2nJ2LFwqdAH9TGTdUmU1vVWDkZtOoce2VIUbqg0zajeBUwX8I2vs9rXWg6
+         f51LYuF9ZFqOSy0KAYpgMYbXzoLEHFMnxiuSYjRo/RtG3JLIyt1SC1oyErUKRso2rX5w
+         cyrQ==
+X-Forwarded-Encrypted: i=1; AL+hErFm21QPpwrJ1PugTNbF5YNPvPURVfcGoM86OvbTW5NP8v4NBLsMp5fou4HgmeDYcJUigcu6zNTxmjDyiAo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHt554LXP7/Lpz8CubT+v1oyTQui7ntpr5IQ9RQNCroy74FyiNH
+	oFf9nZ3ARs7YrGoqzD3IN8wLLhZMCA8Hg6ULFsoBcV+xFV8dE71BBGRSc/J0rV/SYyyZkQNCN7c
+	6KLHe/QvYofrPjhsRrJdDx12JvxYOF6gKcE5mJnF/B3vRjO/CVGRLQBNb838=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,90 +58,299 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|DS0PR12MB6487:EE_
-X-MS-Office365-Filtering-Correlation-Id: 02486df2-6a8e-4662-3421-08df64d5f666
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|10070799003|261223233116899003|23010399003|366016|1800799024|11063799006|4143699003|56012099006|18002099003|22082099003|261022105027099003|261028144727099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	pYgEsjR4D/7vVsQUiAzErF9Mu7Fm/XSmnhFTOok9Akzo5D5Ya0EiNGFC9DbIsGYOiG7wH+ItiDblUXP88XzOknOvKMQ26cyuy/9kXC6AsdqqBr2BRzBy0YK8MYuNx4hfgeWenD7P0w9iO/o7dbG4/UHJs0uSJBngAzLFQ4dNW1C59m7QTulwMjmzec5YAgndf4RP7sUfDvBNeWZUrulTuIdFNTWOoH0bRGIj60H8Op4YJnJZwyl5jpGwWixlM4n3tg0AEURMrRLpEsKpjGiaJkL1587YQ/NZR6FOwTpIxrW3ZgrTPMDZqjkDg3OLPH9acYlqX+N8ehRhrCmJK58FUc2S8150LKtM7MX/KxQmV6eZ6rp1dZwaM0inbQ1GvIGA1Elu7MDvUHBGNtqHMiswgs+VmG8kU428wskR2C9avEE2iSrgAAuD8kQqqL5kxrbMSPgal2CNMPaksXuys1JLi2qmoxVS4LL+5gH4h7XbdJivpbMDNA6X7XWKqxyO81ON0T1lav176/4rC0V9h31/sep9Fto4hoQG7D3A+uYpvz+Fvvp3NQgW6vXSMkAedRP3G48Jss0zPF6eFrEhEYNakBl+UsUvdcAL1nssFpqxdsjwqtuCvPDcNs6P6i5tJCKRag43sQNHisKXBSuGaO2Sxq0O+2ksjDcDc+R5WYE1uCg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(10070799003)(261223233116899003)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(56012099006)(18002099003)(22082099003)(261022105027099003)(261028144727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?YkNHUXIxc0NFcmpnaG9xeGRJMW9abjk3eHYwR0I2YkYreDlQNUJpY1RHVFg3?=
- =?utf-8?B?NUsyRGkrMUQ2WFlQcFIzUGNzQ25uZEFNMmtYOENBeGJOTVBqbGRSN2NtLzRU?=
- =?utf-8?B?NUJRT1Nab1dGZW01cUF1dTlYQUVoWXpEMkgxMW03Q3BwRU40Ny9LQmtLQUVV?=
- =?utf-8?B?ek9oTlN3VU9LVUIwZUNyM2g5clAxUXhXTDhqUEU0UTB4SnBQVi84YzNHb1Zq?=
- =?utf-8?B?K2VEeXFMRHVPVW9iQWc3L0xYN0JsUTk5V0ZENlpLSTBoY3FiZXN3NlZiWngr?=
- =?utf-8?B?ZnZWaUN3cSswWXB4cTEyaWV5NzNOZisxVDJTL3dXWk9sSU1CTDFCVGZvc2VU?=
- =?utf-8?B?TitNL21jbjdySXRDbk1HelpOWjYyL2poMmpzb0lmKzNxYTV4Ty9BRE1mWkNh?=
- =?utf-8?B?VG9HbTFTVGkwR0RlQ2ZOQlVUMS9QbkZ2cUkvamNCM29TVDdMcisxa3NUN1h0?=
- =?utf-8?B?dTZ3TzFJS2dzamVWQVRveGVRb2ZDNXdlMnE5clJSRVBhdHpOUFZmcWs4RnpC?=
- =?utf-8?B?elhvdEpuaEh6eC84OXZXUGRNdktOUHk3c2s4NGFjeldhL3k0RENvdXJnMFly?=
- =?utf-8?B?RkxmVmU3NHd5RnNEb1gyQnh3Y3lHRm9oZDFJakpNeC9UY3ZnbU4xUldIYWk0?=
- =?utf-8?B?eWJNSlRlWXZuUFovbWMzYTNudnlBYjNROVRBWjZ6WWR6TWN2RU53cUtxM2Ex?=
- =?utf-8?B?VE9nWFJkYmpZajZuUmNkVE9XU0xvWnFaV1JINHB0cWhXU3p4WTJHT0lRRjlr?=
- =?utf-8?B?MktvSnMrMENaVGxSZzdadkFRbnRsL1YvRklteG4zU1pVb0lKd3JQMWY1U0N5?=
- =?utf-8?B?cDVOZ2drNUVJUWxSaFZCcmg1WXBOVXI1Y1VzSnZEazROLzBCZ29nYzEzdUl5?=
- =?utf-8?B?M25TRUt2T251ZzRLNWh6ME9icUpmN3BtN3lTOXpJcHZHSmdnTi9udDlIL1Ez?=
- =?utf-8?B?Ni93MzNNM0tjVjlFdzYzR0I5UEQwWGY5OGdxdm5CZUJQSFprWkQ2NFYvNzds?=
- =?utf-8?B?STZrcTd5a0FXVWNRSGk3ZTZwQ05pMGlpdUpZM0F1RlJyc2cwaU82L1QycHhW?=
- =?utf-8?B?SHlzc09aK1Qxd2pZYVVpNUs4dm9xa2RzMWdvaFA3ZXJmSTY5SUJad2NMTkNq?=
- =?utf-8?B?ZW1XK2ZERW81c00rVVBEYWhMQUw2eDlZQ0VlNlVBVVpqbGtFRGFjYUlsRGhG?=
- =?utf-8?B?UWZGY3ZCMlhxTzFReDZKVElYUXRjZiszM2NHcTJrckIyUTBBMWlERG5MSlJn?=
- =?utf-8?B?a3ltcjdTeFpWMHg2eHlvYVgwSnhJOXlFWHh6U2pLSzdMUVRTSmJyL25ucGRK?=
- =?utf-8?B?WmhMTGs1K2NNSy9kdHZGSWw1c3daQW8zQ2JjSTg4YnJKcjJBcXJ3VjVsdjVQ?=
- =?utf-8?B?OG1vbkkxM2JQQVl6NFJXK1l4QVI4bTZ2S2JpOEkzbkRxV1ZTcmNiQ3c5Sm40?=
- =?utf-8?B?M1dGNW9USVQ1SThrSHByVHZ0Y3FtL1lCdTI0b3M3TGdsV09uMllGU1NBa3NC?=
- =?utf-8?B?TTdkazFBY1UzMDNJdURqQS8wMW9VRDRrVjVITjBXU3hqelAwSDdRd0l5ZjU0?=
- =?utf-8?B?QWwxWUN6U2NpMldQS3RNU2U1dTdmM2xJOHJNc2p1cDh5R2cyM1ZvNVJTOVVR?=
- =?utf-8?B?ajNMRTQ1bGdhaWg2Qi9PeGFySGpST1JZMFNTcVVTRno5Vkw3NUV6ZFVEbW9V?=
- =?utf-8?B?RkhXZzV4ZmJFTWtsTlQ0TlpmNGh4OS9SNVNtWmZvaDExTitpQjNsdUkxMEdk?=
- =?utf-8?B?TWk5MkdrN2VkUUFqS0hsNmx1RE8rSnp5TW12UnhOSUpSRkpSOEVRek5OeU1j?=
- =?utf-8?B?QmZaUnVkV3RpQjYzRmJWdGpabHVQU003VFJnTERNWVdrenNaTy8yM3Noakh5?=
- =?utf-8?B?Uk1nK1luZ1R5b1RRSU5ieDlKSkJjYzdHQUgwWktBZHMvcm1LZ1RDTllrZ2hE?=
- =?utf-8?B?cE8weGlzNUs2ZEREaWJLRjNpWUQ1cVpQUDN0QmxFWFZ5eTFuVTk2dGdyQzJx?=
- =?utf-8?B?blFoUnl3NXFxaGhhOTBacDhyaVcvVHVSV29tVUxsc1RVakFLcWhENzdjRzdp?=
- =?utf-8?B?MmpZYkZwRCs5L1hTbWFyOUJqYU5JSkdlU1NubGEvbEptUFFKVjV4RVJmNFB5?=
- =?utf-8?B?TUw1MGZLU3FJMFNyb3hMRXpZelFUWlNzR3N3U0JlbithMmtTaFNXeTVQWlV6?=
- =?utf-8?B?Tmo2M1B1VzhIcHVIclFPaDNjNGRGek4zcC9VQ3JrZ1JzYUZGdCtnelhvcThL?=
- =?utf-8?B?eklncTFxZE9VRlFQR3V3eUNZN240RlpmTk9zamxlMk8rMkI0eEJUemxsbEpW?=
- =?utf-8?B?WVV1TmNqYjFZcHFNNHEyTTBoVFRYV01SYTVnZkxQbE4wdFl4RkYwN04yYnJO?=
- =?utf-8?Q?SPaa2NItL2SpaahEVMis0AMefuG6Y1SIE5U9kJH+CIIrP?=
-X-MS-Exchange-AntiSpam-MessageData-1: QwVvqG6l94XBKQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 02486df2-6a8e-4662-3421-08df64d5f666
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 11:30:23.6674
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Scn5mW7Ohs7Tl2q6FjA3iHznblHD6ueATniIT6t1kPyJuN4iBDN6ielS7VWzSsWCUZ++9/wmq+juj9WwyDFPqg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB6487
+X-Received: by 2002:a05:6808:3a19:b0:55b:fcf7:61f8 with SMTP id
+ 5614622812f47-589a376ae9bmr16227184b6e.40.1798457498733; Mon, 28 Dec 2026
+ 03:31:38 -0800 (PST)
+Date: Mon, 28 Dec 2026 03:31:38 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b32489a.c835f8c0.2fdb71.0028.GAE@google.com>
+Subject: [syzbot] [atm?] [usb?] KASAN: slab-use-after-free Read in atm_dev_ioctl
+From: syzbot <syzbot+ced2ff35c2533da6f8e2@syzkaller.appspotmail.com>
+To: 3chas3@gmail.com, baldrick@free.fr, davem@davemloft.net, 
+	duncan.sands@math.u-psud.fr, edumazet@kernel.org, gregkh@suse.de, 
+	horms@kernel.org, kuba@kernel.org, linux-atm-general@lists.sourceforge.net, 
+	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org, 
+	netdev@vger.kernel.org, pabeni@redhat.com, syzkaller-bugs@googlegroups.com, 
+	willemb@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Fri Dec 18, 2026 at 3:44 AM JST, Alok Kumar wrote:
-> From: Zhi Wang <zhiw@nvidia.com>
->
-> GSP boot uses the detected vGPU mode to size firmware resources and
-> populate GSP_INIT. The mode must be available before resource allocation,
-> even when vGPU is disabled, but neither boot nor unload needs the runtime
-> manager.
->
-> Move state detection into VgpuState and store the result in GspResources.
-> Copy the state into GspBootContext, removing its dependency on VgpuManage=
-r
-> and keeping the state available throughout the firmware lifecycle.
->
-> No functional change is intended.
->
-> Cc: Alexandre Courbot <acourbot@nvidia.com>
-> Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
-> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+Hello,
 
-Pushed into drm-rust-next, thanks!
+syzbot found the following issue on:
+
+HEAD commit:    742bc5bf1c12 Add linux-next specific files for 20261221
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=14144f73580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=6f08896d5db00402
+dashboard link: https://syzkaller.appspot.com/bug?extid=ced2ff35c2533da6f8e2
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11310d83580000
+
+The issue was bisected by AI to:
+
+commit c59bba75fa500f13ef14215d599ee0d7faa1b954
+Author: Duncan Sands <duncan.sands@math.u-psud.fr>
+Date:   Wed May 11 18:24:03 2005 +0000
+
+    [PATCH] USB ATM: new usbatm core
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=8077e34b-cf97-4d48-98e5-b5a0ccd7fd7b
+
+AI-generated root cause summary:
+In drivers/usb/atm/usbatm.c, usbatm_atm_init() registers an atm_dev via
+atm_dev_register() passing the heap-allocated inline string
+instance->driver_name (offset 16 of struct usbatm_data), which
+net/atm/resources.c:__alloc_atm_dev() stores as a raw pointer in dev->type
+without copying. Because atm_dev_register() exposes the device on the global
+atm_devs list before instance->driver->atm_start() runs, a concurrent
+atm_dev_ioctl() call can look up and hold a reference to atm_dev while
+atm_start() fails. Upon failure, usbatm_atm_init() calls atm_dev_deregister()
+without waiting for external references to drop, and usbatm_usb_probe()
+immediately frees instance with kfree(), leaving dev->type dangling and causing
+a slab-use-after-free in strlen(dev->type) inside atm_dev_ioctl(ATM_GETTYPE).
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ced2ff35c2533da6f8e2
+
+AI patch candidate, your feedback is welcome:
+atm: duplicate type string when allocating atm_dev
+https://lore.kernel.org/all/5ddbf1c8-c76d-4d30-a26d-abef7e2201f7@mail.kernel.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+ced2ff35c2533da6f8e2@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: c59bba75fa50 ("[PATCH] USB ATM: new usbatm core")
+
+==================================================================
+BUG: KASAN: slab-use-after-free in strlen+0x57/0x70 lib/string.c:403
+Read of size 1 at addr ffff88807c57a010 by task syz-executor187/6039
+
+CPU: 1 UID: 0 PID: 6039 Comm: syz-executor187 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_address_description+0x55/0x1e0 mm/kasan/report.c:378
+ print_report+0x58/0x70 mm/kasan/report.c:482
+ kasan_report+0x117/0x150 mm/kasan/report.c:595
+ strlen+0x57/0x70 lib/string.c:403
+ __fortify_strlen include/linux/fortify-string.h:218 [inline]
+ atm_dev_ioctl+0x36f/0x1390 net/atm/resources.c:236
+ sock_do_ioctl+0x101/0x320 net/socket.c:1326
+ sock_ioctl+0x57a/0x7e0 net/socket.c:1447
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x00007f798bf2884b
+Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
+RSP: 002b:00007f79896ec100 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007f79896ec160 RCX: 00007f798bf2884b
+RDX: 00007f79896ec160 RSI: 0000000040106184 RDI: 0000000000000008
+RBP: 0000000000000007 R08: 0000000000000000 R09: 0000000000000000
+R10: 00007f79896ec160 R11: 0000000000000246 R12: 0000000000000008
+R13: 00007f798bfc8ba8 R14: 0000000000000006 R15: 00007ffdcf300278
+ </TASK>
+
+Allocated by task 10:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ poison_kmalloc_redzone mm/kasan/common.c:412 [inline]
+ __kasan_kmalloc+0x93/0xb0 mm/kasan/common.c:429
+ kasan_kmalloc include/linux/kasan.h:268 [inline]
+ __do_kmalloc_node mm/slub.c:5601 [inline]
+ __kmalloc_noprof+0x366/0x720 mm/slub.c:5626
+ _kmalloc_noprof include/linux/slab.h:988 [inline]
+ _kzalloc_noprof include/linux/slab.h:1305 [inline]
+ usbatm_usb_probe+0x75/0x1db0 drivers/usb/atm/usbatm.c:1024
+ cxacru_usb_probe+0x17f/0x220 drivers/usb/atm/cxacru.c:1364
+ usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:400
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x277/0x9c0 drivers/base/dd.c:715
+ __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
+ driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
+ __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
+ bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
+ __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
+ device_initial_probe+0x9c/0x100 drivers/base/dd.c:1201
+ __bus_probe_device+0x126/0x220 drivers/base/bus.c:666
+ device_add+0x7d7/0xb80 drivers/base/core.c:3800
+ usb_set_configuration+0x1bad/0x24c0 drivers/usb/core/message.c:2314
+ usb_generic_driver_probe+0x8d/0x150 drivers/usb/core/generic.c:250
+ usb_probe_device+0x1c3/0x3b0 drivers/usb/core/driver.c:294
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x277/0x9c0 drivers/base/dd.c:715
+ __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
+ driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
+ __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
+ bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
+ __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
+ device_initial_probe+0x9c/0x100 drivers/base/dd.c:1201
+ __bus_probe_device+0x126/0x220 drivers/base/bus.c:666
+ device_add+0x7d7/0xb80 drivers/base/core.c:3800
+ usb_new_device+0x9aa/0x1690 drivers/usb/core/hub.c:2714
+ hub_port_connect drivers/usb/core/hub.c:5586 [inline]
+ hub_port_connect_change drivers/usb/core/hub.c:5739 [inline]
+ port_event drivers/usb/core/hub.c:5903 [inline]
+ hub_event+0x290f/0x4d80 drivers/usb/core/hub.c:5985
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
+ kthread+0x38c/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Freed by task 10:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
+ poison_slab_object mm/kasan/common.c:267 [inline]
+ __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
+ kasan_slab_free include/linux/kasan.h:240 [inline]
+ slab_free_hook mm/slub.c:2807 [inline]
+ slab_free mm/slub.c:6704 [inline]
+ kfree+0x1c7/0x650 mm/slub.c:7014
+ usbatm_usb_probe+0x17e4/0x1db0 drivers/usb/atm/usbatm.c:1202
+ cxacru_usb_probe+0x17f/0x220 drivers/usb/atm/cxacru.c:1364
+ usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:400
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x277/0x9c0 drivers/base/dd.c:715
+ __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
+ driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
+ __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
+ bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
+ __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
+ device_initial_probe+0x9c/0x100 drivers/base/dd.c:1201
+ __bus_probe_device+0x126/0x220 drivers/base/bus.c:666
+ device_add+0x7d7/0xb80 drivers/base/core.c:3800
+ usb_set_configuration+0x1bad/0x24c0 drivers/usb/core/message.c:2314
+ usb_generic_driver_probe+0x8d/0x150 drivers/usb/core/generic.c:250
+ usb_probe_device+0x1c3/0x3b0 drivers/usb/core/driver.c:294
+ call_driver_probe drivers/base/dd.c:-1 [inline]
+ really_probe+0x277/0x9c0 drivers/base/dd.c:715
+ __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
+ driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
+ __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
+ bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
+ __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
+ device_initial_probe+0x9c/0x100 drivers/base/dd.c:1201
+ __bus_probe_device+0x126/0x220 drivers/base/bus.c:666
+ device_add+0x7d7/0xb80 drivers/base/core.c:3800
+ usb_new_device+0x9aa/0x1690 drivers/usb/core/hub.c:2714
+ hub_port_connect drivers/usb/core/hub.c:5586 [inline]
+ hub_port_connect_change drivers/usb/core/hub.c:5739 [inline]
+ port_event drivers/usb/core/hub.c:5903 [inline]
+ hub_event+0x290f/0x4d80 drivers/usb/core/hub.c:5985
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
+ kthread+0x38c/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+The buggy address belongs to the object at ffff88807c57a000
+ which belongs to the cache kmalloc-2k of size 2048
+The buggy address is located 16 bytes inside of
+ freed 2048-byte region [ffff88807c57a000, ffff88807c57a800)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff88807c57b000 pfn:0x7c578
+head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+flags: 0xfff00000000240(workingset|head|node=0|zone=1|lastcpupid=0x7ff)
+page_type: f5(slab)
+raw: 00fff00000000240 ffff88801cc42000 ffffea000094e810 ffffea0000bf2010
+raw: ffff88807c57b000 0000000000080005 00000000f5000000 0000000000000000
+head: 00fff00000000240 ffff88801cc42000 ffffea000094e810 ffffea0000bf2010
+head: ffff88807c57b000 0000000000080005 00000000f5000000 0000000000000000
+head: 00fff00000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
+head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
+page dumped because: kasan: bad access detected
+page_owner tracks the page as allocated
+page last allocated via order 3, migratetype Unmovable, gfp_mask 0xd20c0(__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5671, tgid 5671 (syz-executor), ts 83952089257
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1893
+ prep_new_page+0x22/0xb0 mm/page_alloc.c:1901
+ get_page_from_freelist+0x2529/0x2570 mm/page_alloc.c:4030
+ __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5577
+ alloc_slab_page mm/slub.c:3432 [inline]
+ allocate_slab+0x7d/0x5e0 mm/slub.c:3547
+ new_slab mm/slub.c:3598 [inline]
+ refill_objects+0x339/0x3e0 mm/slub.c:7632
+ refill_sheaf mm/slub.c:2962 [inline]
+ __pcs_replace_empty_main+0x2d2/0x6c0 mm/slub.c:4871
+ alloc_from_pcs mm/slub.c:4947 [inline]
+ slab_alloc_node mm/slub.c:5081 [inline]
+ __kmalloc_cache_noprof+0x39e/0x610 mm/slub.c:5746
+ _kmalloc_noprof include/linux/slab.h:984 [inline]
+ rtnl_newlink+0x147/0x1c30 net/core/rtnetlink.c:4150
+ rtnetlink_rcv_msg+0x802/0xc00 net/core/rtnetlink.c:7208
+ netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2591
+ netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+ netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
+ netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
+ sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
+ __sock_sendmsg net/socket.c:816 [inline]
+ __sys_sendto+0x435/0x5c0 net/socket.c:2281
+ __do_sys_sendto net/socket.c:2288 [inline]
+ __se_sys_sendto net/socket.c:2284 [inline]
+ __x64_sys_sendto+0xde/0x100 net/socket.c:2284
+page last free pid 5638 tgid 5638 ts 63486818666 stack trace:
+ reset_page_owner include/linux/page_owner.h:26 [inline]
+ __free_pages_prepare mm/page_alloc.c:1435 [inline]
+ __free_frozen_pages+0xd1a/0xe10 mm/page_alloc.c:2991
+ __slab_free+0x269/0x2c0 mm/slub.c:5996
+ qlink_free mm/kasan/quarantine.c:163 [inline]
+ qlist_free_all+0x99/0x100 mm/kasan/quarantine.c:179
+ kasan_quarantine_reduce+0x148/0x160 mm/kasan/quarantine.c:286
+ __kasan_slab_alloc+0x22/0x80 mm/kasan/common.c:364
+ kasan_slab_alloc include/linux/kasan.h:258 [inline]
+ slab_post_alloc_hook mm/slub.c:4769 [inline]
+ slab_alloc_node mm/slub.c:5093 [inline]
+ kmem_cache_alloc_noprof+0x2b4/0x600 mm/slub.c:5107
+ alloc_filename fs/namei.c:147 [inline]
+ do_getname+0x2e/0x250 fs/namei.c:187
+ getname include/linux/fs.h:2604 [inline]
+ getname_maybe_null include/linux/fs.h:2611 [inline]
+ class_filename_maybe_null_constructor include/linux/fs.h:2635 [inline]
+ vfs_fstatat+0x45/0x190 fs/stat.c:382
+ __do_sys_newfstatat fs/stat.c:556 [inline]
+ __se_sys_newfstatat+0x118/0x3a0 fs/stat.c:550
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Memory state around the buggy address:
+ ffff88807c579f00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff88807c579f80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+>ffff88807c57a000: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                         ^
+ ffff88807c57a080: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff88807c57a100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+==================================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
