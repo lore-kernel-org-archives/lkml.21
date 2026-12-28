@@ -1,60 +1,155 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798459360;
-	b=5YRDI9nDglXlpAz6Y89iMi++rU3PnrtFVrkXVcfyYlQjg1kseCoc9eSh6i8+hwY5BJKk
-	 Q/2APbQ5mvQssqQYPI+wCEndQ8YxkEpIB+BxRgdcCgweY+0QjWsdRLlpY3RA6qIW0N9cD
-	 6xEUgeBIqI+uavm5n4NcF9jN09w0VmruYK4z+8ox6DMYP9gT9wTpfhjmEZgUtlNXXxvkR
-	 IR99qr8orwGHynvTSFSAFA98V5gRFgkLoyg3CvNLFNSH69mdS5uST10TOaq4T2EaACCPJ
-	 IJ21PUePzOdQrkw6F5GgUGKd9byJZD4i6lQ5Mr4qvZgTnvgNTI6NCq5QyoZl3O53Cqg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798459360;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=e5fMfIo0p+Grorr9jAhyn1yUdZKJlCl2+L5eeECw980=;
-	b=D3cJ12zAIAvXbmXjVK+ZzbjqyHSLZFLYhr9tJpvOrj6Znx+L5/7AulKIuTOIAAF7Lv1J
-	 0fnMHfqN86ncBopfyuYWbqtvs4qaYuEN+GHD+XOTCb9QpXleVXENuQ23jJx8XQOrKL8wL
-	 NrsbyfjmZHq75xc6CQE8D4NlwsPj613YyIGEBYnFkxTSxv855sz4LsEMBlAXJEweFLI/2
-	 fBqntuh89krpnlO10cgmBwOnIVF6l38CwnwUWqfDa4ITZeqGplEpEkOJ64OyEpY37vZ86
-	 D5cpfkbLW+wRYGxTPKDpShrkPfLSe29Vif5z7AA42ycn+d7zVa/Y6Y8rhBUJTCMfIiQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=UkfXi6d2;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.56
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798459390;
+	b=yBgt6asHmMxhaSzFcj/1I8oMPvP0FOPWTxfMosKBw+samjlJj1+HHMGNRNdm1xqN9ghg
+	 d9erIAg4HTWSZvb2VVJFrLc/+a/7Cp8XTMSDMBZL2sjwNRn9PMYz6LOq93cyQFCrijmdT
+	 FdGtbxGhKFx++QH43cvNCv5awxxLQRSWamDLVg3Ht7WEQepuDNEYFV0rJ7lymIO8blcVG
+	 vizur7cnlH4qF9L8QfbJEti/WB0nhJvJOmQzSj+N7mbDHmNu8MnhT62kbjgL4lNnK9L8L
+	 A9td4iaukR2+psKDzeGZzBtjX2yKLkMN65w6ya9zHain50QPqJx95EUyIOwUPInxLsA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798459390;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=aHQY8/e13u7xz4ScahgggU1wFdFNvmxEFiQjBNGzChM=;
+	b=uf3Pf/8yxlMdhsTT6lIp2W1iHWG+HJP/+Jz6KlIwPjXx+8ZBtvHeOX8QGm2zhOCRHu1Z
+	 PvVX3vX6z5KxzQjPVjmx+UVUaTDZ4lg/VHq3Y3kIP4YdUqfmbmioSd5DVhQ4NFqrxgW75
+	 jbClnzZ0X3j/U8Ak3gpcgw6M/HjgjOqGpmU8CG/Urgc9e9COHRkomhqoIeoNw/YfTmxx6
+	 0yGKW22pLoq1nHCRevfnaNQfu7YZZB3IQqrzH2jCR+Gem9pAlIcsK1pZcS2gG26pBmCT+
+	 QT1Kr2HR9zDaxPZllBO0jO3qAKTUEa//DkybalWHFBMy4tfjNpfDkrkMyr5qF1Q8yYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L0aQdsQt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.56
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011056.outbound.protection.outlook.com [52.101.57.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ED84606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ED84606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB06606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:03:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EB06606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=UkfXi6d2
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261228120230euoutp02669a502786af4869c78c0a086f98b933~1aUA1JVl62003020030euoutp02I
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:02:30 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261228120230euoutp02669a502786af4869c78c0a086f98b933~1aUA1JVl62003020030euoutp02I
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798459350;
-	bh=e5fMfIo0p+Grorr9jAhyn1yUdZKJlCl2+L5eeECw980=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=UkfXi6d2mbpDFuGzFI2i68yC5dcLMN4d2n3Wwx5iJ4Jlua9SF1U/wi2RjldEWdvok
-	 LyPi4nHCmRL82osfkWh8jp9wb0536L5fXLEan+paz8If4OMF21m68EbCWvmAyPSHra
-	 u+ORdmoCvGhB8iTqtdKGJZfwHOBEpQLqYlvnDfP0=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261228120230eucas1p20f5f135bcf76dd909dcae51e57e98ca0~1aUAaekgZ2738827388eucas1p2M;
-	Mon, 28 Dec 2026 12:02:30 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261228120229eusmtip1d3832ffeb6c6d6e5af25ab918455c506~1aT-bf0rM0306203062eusmtip1K;
-	Mon, 28 Dec 2026 12:02:29 +0000 (GMT)
-Message-ID: <8c18b015-75e5-4cc1-855b-65c5d65519e7@samsung.com>
-Date: Mon, 28 Dec 2026 13:02:28 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L0aQdsQt
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xsvqtJ17aAZYB3KdwanpGrtazCE1pVZvhx/ktFNtTJhz/89svJUaGLW6gs+he4ZoLpUoLbsG4uH2mpqTbgfgpIEqmcBoP3hMYha2P+yHP6uNWjR6aO53RLWykbQE93c4bVfoYZsa9od8nnFFP8wooKeLyTi1k05XM/C5rlkiGBooohTgYBeboWTFmFAw0Tr8OQKqw9Rn/Kc92ysgcmlp+8oocPKGlI0T31dlwrWXKAVSpx/GMXo0xI6AvAEdMC4ImX8gC3lCXRmD20beGH2kl5AAhkJ9ZxdVqrQghVqhh/p5q2GAMK7ncqc8VpNS7EJlbwVBhO6jdvwc6MJp3tHv/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=aHQY8/e13u7xz4ScahgggU1wFdFNvmxEFiQjBNGzChM=;
+ b=u12MBTBhyPoXsD2IfgQUdMb133m/jIBd/fcLTFN/E34WbtjhOimrW+exvx/lBeGP5pbNM3nzNVdDR2051v8CFhdMgg9aiFn4iEL+S77N1tX2dVHEdXjYO9cPZ1bhjEBR9uZb71wqjbiVpV7vfql3dfRRCYYobNiMA8KAwxZ5LVzEtCPezH1v+iVBTkk+21LCqfAqXIx8Qlo09+sbPLCJ4fiLBqBPyBM8ibLbTbzCnDwlMmIl7Dyn5Xv81RNXoVYfZ1TO+me1nbDvRXrU0Dkbj+IlX7L4FRp2dKebf5Qs9VcN52N87uU1Ci7OVlGdYbaF8SZWPZPqfOx8hAgvW+P7eQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=aHQY8/e13u7xz4ScahgggU1wFdFNvmxEFiQjBNGzChM=;
+ b=L0aQdsQtMuzrZRR4RAyb3cIeqJy6k9DEAOkjwKLB/j3EUNpRR9g/4ozkxkj8IGCBQWqIZd5MJr/7aD08CcG8L8UAoWe2jD2wnpmLktkAUcwrMdyFW89Gg8T4TZypIIyfi/yF0Irgk5itnwbkZ77LjVPkD7z+TUvFguBARlVFpH+tFas99y7pxy+0UvEdN8W9fN5Y9nezJSEBSlWOnpydpM5qm+DDbTmyJvrh9sTN+/NjYWdSFQrNx6X33m0uCcOrNCBT8/gJbkjRZ8tTIkNQX9wYgTp3UA+A65rYQuYR5zgdDpYtTMAQUaquh+InZHiY+m/uKlPArjmpRk8AD4sExA==
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com (2603:10b6:208:1ce::7)
+ by CY8PR12MB7513.namprd12.prod.outlook.com (2603:10b6:930:91::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 12:03:07 +0000
+Received: from BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21]) by BL0PR12MB5505.namprd12.prod.outlook.com
+ ([fe80::9329:96cf:507a:eb21%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 12:03:06 +0000
+From: Shahar Shitrit <shshitrit@nvidia.com>
+To: Stjepan Poljak <stjepan.poljak@gmail.com>
+CC: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowang@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?utf-8?B?RXVnZW5pbyBQw6lyZXo=?=
+	<eperezma@redhat.com>, "virtualization@lists.linux.dev"
+	<virtualization@lists.linux.dev>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH net 2/2] virtio_pci: Access the admin virtqueue only under
+ its lock
+Thread-Topic: [PATCH net 2/2] virtio_pci: Access the admin virtqueue only
+ under its lock
+Thread-Index: AQHdkiqE2Cfi66UD90aOTTe1ANJjHrdvFcAAgANLhvA=
+Date: Mon, 28 Dec 2026 12:03:06 +0000
+Message-ID:
+ <BL0PR12MB55057372AEE9B0438AEE893BDA22A@BL0PR12MB5505.namprd12.prod.outlook.com>
+References: <20261222153907.3967572-1-shshitrit@nvidia.com>
+ <20261222153907.3967572-3-shshitrit@nvidia.com>
+ <20261226094329.1977541-1-stjepan.poljak@gmail.com>
+In-Reply-To: <20261226094329.1977541-1-stjepan.poljak@gmail.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BL0PR12MB5505:EE_|CY8PR12MB7513:EE_
+x-ms-office365-filtering-correlation-id: 627ca768-316c-47ca-48fc-08df64da8897
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|376014|261223233116899003|366016|23010399003|1800799024|11063799006|56012099006|4143699003|261009223027099003|6133799003|38070700021|18002099003|22082099003|261102123227099003|261026121527099003|261021121427099003|10067099003;
+x-microsoft-antispam-message-info:
+ p4FFtSy0qYbDY6AXeBq7hmdIP60+2RkfN2yLYptxg2m0piJkQzChyFONNp5FKMfKe1gu0RZUNLI9sJ+VdMPX14/WRCwSZ7z2edaUIDso822/QaAnlu1Map0nfFAQ6dnmiNjeSlXwSbaCSCiCrIokvUx1tU2+FnWUSIMfeKimykkPShqX2xFOZnfeE1i5OuRXvYwnfprNAR7zY8RS6fMl4WaLIKdbgYG3z0CqCYPZZhArdxuJs5G+NEB+eTKO+MjknffT0Q8Usc9ZTfFUY5+JFRDjRoW8DS3NC6B0ArMQDiOI8qG1c2LnrH7+x3t/pMzbgYXjcNvYMrQFR5jcnUCiOmZNSDQ4Wrxj+DA//LnBQ/s1Xp6hRM18JaZ1HPvq4uvrIxfeHgCSlnVi6mm9KTiHoBEloRnC/2nmWK2tbbqKP2NGjMMwrQk3+fh7nhjE/sUJq5eB3fL32nD0IuKeoW1lXR5h47UaLSMHVzhHwGzXQeGPIoYg8DQOlEukzGFpcNeY2XjAXskR6GokrT3pNrkVQk365jboa52rodFQUJ3Q+Lt9GA3Kf6CLXoYpmqPyKuedzo5kKjLKPObwYQc2Sqn00RZ3DDOQidlPnM0OWXXWhcKCWzR9xHv95gg1Ydr+B7GtZL4na3zgjHem9pvMTON28dgG919UTwfFj66JN7wEQRoVyo8YxkAcfEYjzM4mdWKtrvFLFLPPRo+Kee5t53ooS5lBUZCQuJ0d4jfcCUcAVGA=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL0PR12MB5505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(6133799003)(38070700021)(18002099003)(22082099003)(261102123227099003)(261026121527099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?T0duZnA5cTlacTZLb08ybCtLRUprTUhDMEtNZjNRbHdiSmhhNHczeDFuN2Qx?=
+ =?utf-8?B?ZGpjeHV5N1hqWDJSWUpsQ1ZjcFlEU016WHRlL2d6TDJxTzA4a01VWkhKUS9h?=
+ =?utf-8?B?N3F3Z0RQNEJjeVNVREUxNzZwZVo1UGp1MXR2Y3M3LzFMMk9hMVVsOUtMSjYw?=
+ =?utf-8?B?RVltK0hWanFBVzlVSGlZNmVEL3J4WVJqTk5pcGpJais4czdoVlB3dXErWmJp?=
+ =?utf-8?B?OStvSVVNTW0yOG9DVjV2TENGRTJCVndlSjF0UW5qSHlTQnlpY1pLREUxNzAx?=
+ =?utf-8?B?WmxjTEtON3hVcTA1bTZZeGlIRVdUZzloNzZrakg1ZjB1a3d4a0lMQk4zSWlW?=
+ =?utf-8?B?dURVQjFuYmRLYmlWN0hBa3h3SFEvUURvUkQxdzNHN0djTm1wZXd5bld1UDVs?=
+ =?utf-8?B?SmlveGI4M2x6NVFCQ2xWZDNDcjdUcThBRVFXdmVMUkN5Y1U4d1l0ZW1GK2hT?=
+ =?utf-8?B?b2JCS0NtdkM1UzJrb0lYbS91bHBIYStQZStPbE01aEhDRk52SXNmMEYzeXNN?=
+ =?utf-8?B?YXd6cVdNRDBLeGZneGhHQ2JrRlFVOHhLdlFIYzcrTElycERPeko4R0M2ZE9j?=
+ =?utf-8?B?WE42VkU1N1BreFU2VEhXaC9YeTFSVWI3K2grdXBNUU9lVzVyV3luWHB4aVhK?=
+ =?utf-8?B?dHVITlBhK0RpNVNHQlQ5WGdtYlRBMXVJdTIweVVnRkdwNjZaVmJSajZGQnQ2?=
+ =?utf-8?B?dzZjSUxMSk1WVU5jRXBwbnZld2M5T01SSGJxMVE3S0c2UThnbHN0QStEM1Ew?=
+ =?utf-8?B?SmFMTlZrR2QveUtFTy9kVUxmTkpMR0dZVExSMllFTlBtWnVqYW0zRVBRRWpU?=
+ =?utf-8?B?UGZ3OHZKMXhPUVcrWnIveVRpdEJZdyttc0ZqTXhjS05YM3FYZFc4cm40K1J0?=
+ =?utf-8?B?WXpCTVhYRzcrZnNKRGFTbDZCenViOFR4QTZ3UGxNNVhwUHVjMGl2b0Y4cERQ?=
+ =?utf-8?B?WGtlSWQ5dkszdCtaekxzaTBXc0dnYTZvTmJicDRpUkdPNFM2ejRNZFZFdUUz?=
+ =?utf-8?B?SXprNXpuVEZUTXVuSEY0R2RvR1M1NHphQUd3Q3RPVnJKK05VR1J5QVB0WmZS?=
+ =?utf-8?B?VU1tN0FINEl0dkNOYXJDbmU2VE9QeE1yaHZhalRSODRBMWRNVFFQbVVpbVJk?=
+ =?utf-8?B?NTRQMWpDWWJuWHc1UXM4QlVhSUNKcml4M2RBVFlVUXA5b1E4SlNVNGsyRExJ?=
+ =?utf-8?B?YnA4dVFQY1N2N0l3R1RmSXFTZUxub1ZmQUlRY2VhWnQ4NmNqeGN4OWdrU1No?=
+ =?utf-8?B?em5YWHR0dlFxYTNXOE1xRk4rK29EaWM4TzRqMnZGeXFmemU4L0VTbDIxTUd0?=
+ =?utf-8?B?Z0ZJL1IvQzMxQ2pNSXUzMTAzUWNWVXVidjB3SkoyMHlFaWpSbmxQUEhLNisw?=
+ =?utf-8?B?NWVmUi9zTHAwZWFGSEpWTU1tZzJ4ckZUYVFOYUdLR1dlNnNWNTA0dkoydzd1?=
+ =?utf-8?B?eXgvb1BtNEUrOTRqd1k2SmVRU29LV1lvSGZCbDBIOFJ2QlNEc2FxNlMwNmM1?=
+ =?utf-8?B?Y3RtK0NEWVNOMUkyN2piYk5xVFlTLzdWb0oxbmNVOFZGMFFrS2YzTmtPMkVk?=
+ =?utf-8?B?Y0Zkd0FuRE55TjZaYTBrWGlWTVFoV2FGemp1V1NUckdJRXNIeitGeTJucWhJ?=
+ =?utf-8?B?azQ4bWtxTExRY2VOZksrQ1hTZWxpbFVGNjFnSkV6WTVrYnVjUm1GVFpQQ2lo?=
+ =?utf-8?B?NXVHQ1g4TnRJc1Y2Qk1Na2FLMmRBWUxiUkc0YnQvS2VJWE5FcmhLbTRHd2dX?=
+ =?utf-8?B?NUQxYzE4UW9OV2FmdGErOEFzZTd2TG1sMUpWNDRDNXRCdWNVNmxFb2hxd0pE?=
+ =?utf-8?B?TWxvOVFaYzg0Q3Y2WkVuVkZoakR3VzFpbUJSVk9DbEIxUlVKRmIwYUtIV0xZ?=
+ =?utf-8?B?U25KcHZTUmp3N3IwVkM0TmcyQXdDcUVkOHN1cnJlS0VWOWNXRi9NNmNnM0dl?=
+ =?utf-8?B?cTNLUmJUR0RWejZxTTZpVHdHK3F6R09tUUQvc0Z4d3QyL204L05XdUYrUTZ0?=
+ =?utf-8?B?d1pGSnBSNDFvWGZTYy84YjFCNlNNSjlzMzhoMEJDaUowSG1UTytQS1VPMmlj?=
+ =?utf-8?B?ejZ3ZFlOKy9lUysvSkU4U1E0NjFDNVlCUEhMRFplTzEwVHdEM2h2WjNEdWJL?=
+ =?utf-8?B?aUhDV2pTQks1N25FRTBEM3JSNms0Zm9sNlUrTTBXbGlyS1dPVDNLcmlyaU5h?=
+ =?utf-8?B?alk4UmYya080OFBXN2ZrUzQzdkFqQWJoMlFTeWJKNlZiRGtFNGdiQnUrL3VE?=
+ =?utf-8?B?SlRsaHIybEcraGRNemQyTGJ0aERLUUJxYWYzUU0xb3pRSGJkWktzUXlqYWs0?=
+ =?utf-8?Q?cQzc8hN4Tg0a3P5/GQ?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,225 +159,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 4/5] phy: starfive: Add jh7110-inno-hdmi-phy driver
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
-	<neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, Krzysztof
-	Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Heiko
-	Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, Hal Feng
-	<hal.feng@starfivetech.com>, Dominique Belhachemi <db@domibel.de>, Andy Yan
-	<andyshrk@163.com>, linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
-	linux-riscv@lists.infradead.org, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, Chaoyi
-	Chen <chaoyi.chen@rock-chips.com>, Joshua Peisach <jpeisach@ubuntu.com>,
-	Byron Stanoszek <gandalf@winds.org>, OOHehir <oo.hehir@gmail.com>
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <ayukJZks8nbSOcoB@debian>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261228120230eucas1p20f5f135bcf76dd909dcae51e57e98ca0
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261124095558eucas1p1db26c8f9a467aaeb76446dd73ecaab70
-X-EPHeader: CA
-X-CMS-RootMailID: 20261124095558eucas1p1db26c8f9a467aaeb76446dd73ecaab70
-References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
-	<CGME20261124095558eucas1p1db26c8f9a467aaeb76446dd73ecaab70@eucas1p1.samsung.com>
-	<20261124-jh7110-inno-hdmi-phy-v8-4-5e3008122cba@samsung.com>
-	<ayukJZks8nbSOcoB@debian>
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BL0PR12MB5505.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 627ca768-316c-47ca-48fc-08df64da8897
+X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 12:03:06.6952
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: T4llinFqZstbe5k0nlXEnPLQZzAYmn5wgoT3GMz9btkgrW4FtKCtTR44AsFIro3YVLHfle9pKBpzPhk+HSk3tQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7513
 
-
-Hi Mani,
-On 12/23/26 11:49, Manivannan Sadhasivam wrote:
-> On Tue, Nov 24, 2026 at 10:54:01AM +0100, Michal Wilczynski wrote:
->> Add the HDMI PHY driver for the StarFive JH7110.
->>
-> These details are not relevant in the Kconfig helper text. Please drop them.
-> 
->> +	  It is responsible for two main functions:
->> +	  1. PHY Provider: It provides standard PHY operations (.power_on,
->> +	     .power_off) for the HDMI controller (bridge) driver. This
->> +	     involves configuring the Post-PLL and analog TMDS blocks.
->> +	  2. Clock Provider: It registers as a clock provider to supply the
->> +	     variable pixel clock (hdmi_pclk) to the HDMI controller and
->> +	     the VOUT subsystem, which it generates using the Pre-PLL.
->> +
-> 
-> Same here, but just shorten the text instead of dropping.
-
-Will do
-
-> 
->>  config PHY_STARFIVE_JH7110_PCIE
->>  	tristate "Starfive JH7110 PCIE 2.0/USB 3.0 PHY support"
->>  	depends on HAS_IOMEM
->> diff --git a/drivers/phy/starfive/Makefile b/drivers/phy/starfive/Makefile
->> index eedc4a6fec156320c99ac0a0da609083b6a6a695..e7b13f00880b500f933f21b6037384d5c6884e3e 100644
->> --- a/drivers/phy/starfive/Makefile
->> +++ b/drivers/phy/starfive/Makefile
->> @@ -1,5 +1,6 @@
->>  # SPDX-License-Identifier: GPL-2.0
->>  obj-$(CONFIG_PHY_STARFIVE_JH7110_DPHY_RX)	+= phy-jh7110-dphy-rx.o
->>  obj-$(CONFIG_PHY_STARFIVE_JH7110_DPHY_TX)	+= phy-jh7110-dphy-tx.o
->> +obj-$(CONFIG_PHY_STARFIVE_JH7110_INNO_HDMI)	+= phy-jh7110-inno-hdmi.o
->>  obj-$(CONFIG_PHY_STARFIVE_JH7110_PCIE)		+= phy-jh7110-pcie.o
->>  obj-$(CONFIG_PHY_STARFIVE_JH7110_USB)		+= phy-jh7110-usb.o
->> diff --git a/drivers/phy/starfive/phy-jh7110-inno-hdmi.c b/drivers/phy/starfive/phy-jh7110-inno-hdmi.c
->> new file mode 100644
->> index 0000000000000000000000000000000000000000..dced35c5c884b5348c575799f64ec349901ef371
->> --- /dev/null
->> +++ b/drivers/phy/starfive/phy-jh7110-inno-hdmi.c
->> @@ -0,0 +1,561 @@
->> +// SPDX-License-Identifier: GPL-2.0
->> +/*
->> + * Copyright (c) 2017 Rockchip Electronics Co. Ltd.
->> + * Copyright (c) 2025 Samsung Electronics Co., Ltd.
-> 
-> Don't you need to update the year to 2026? I think by the time this series gets
-> merged it will be 2027.
-
-I think so, this series has been worked on for some time.
-
-> 
->> + *
->> + * Author: Zheng Yang <zhengyang@rock-chips.com>
->> + * Author: Michal Wilczynski <m.wilczynski@samsung.com>
->> + *
->> + * The register layout and programming sequence derive from
->> + * drivers/phy/rockchip/phy-rockchip-inno-hdmi.c; the JH7110 places the
->> + * same Innosilicon PHY block at a 0x100 register offset.
->> + *
->> + * This driver handles the PHY portion of the StarFive Innosilicon HDMI IP,
->> + * which is part of a monolithic HDMI block. It provides the variable pixel
->> + * clock (from the Pre-PLL) and the PHY operations (for the Post-PLL/analog).
->> + */
->> +
->> +#include <linux/array_size.h>
->> +#include <linux/bitfield.h>
->> +#include <linux/bits.h>
->> +#include <linux/clk.h>
->> +#include <linux/clk-provider.h>
->> +#include <linux/delay.h>
->> +#include <linux/io.h>
->> +#include <linux/iopoll.h>
->> +#include <linux/math64.h>
->> +#include <linux/module.h>
->> +#include <linux/of.h>
->> +#include <linux/platform_device.h>
->> +#include <linux/regmap.h>
->> +#include <linux/phy/inno-hdmi-phy.h>
->> +#include <linux/phy/phy.h>
->> +#include <linux/slab.h>
->> +
->> +/*
->> + * StarFive (JH7110) Innosilicon HDMI PHY Register Definitions
->> + */
->> +
->> +/* REG: 0x1aa */
-> 
-> If you do not have definite register names, then there is no need to duplicate
-> the register address in comment.
-
-ok
-
-> 
->> +
->> +struct starfive_hdmi_phy {
->> +	struct device *dev;
->> +	struct regmap *regmap;
->> +	struct phy *phy;
->> +	struct clk *refoclk;
-> 
-> refclk?
-
-sure
-
-> 
->> +
->> +	struct inno_hdmi_phy_pre_pll pre_pll;
->> +
->> +	struct clk_hw hw;
->> +	/* Last rate programmed into the pre-PLL, protected by the clk core. */
->> +	unsigned long pixclock;
->> +};
->> +
->> +static inline void inno_write(struct starfive_hdmi_phy *inno, u32 reg, u8 val)
->> +{
-> 
-> No inline keyword in .c file please. Compiler will inline the function on its
-> own.
-
-ok
-
-> 
->> +	regmap_write(inno->regmap, reg * 4, val);
-> 
-> Is this 4 byte a register stride? Wondering why it is not computed directly in
-> the offset.
-
-Yes. The PHY registers are 8 bits wide, but each one occupies its own
-32-bit word, so register N is at byte offset N * 4 in the parent's
-regmap (e.g. 0x1a2 is at 0x688).
-
-I kept the defines as register indices to match the Rockchip Innosilicon
-PHY driver and the common helper which both take indices and do the
-same conversion. Using byte offsets here would mix two numbering schemes
-in one PHY.
-
-> 
->> +}
->> +
->> +static inline void inno_update_bits(struct starfive_hdmi_phy *inno, u16 reg,
->> +				    u8 mask, u8 val)
->> +{
->> +	regmap_update_bits(inno->regmap, reg * 4, mask, val);
->> +}
->> +
->> +#define inno_poll(inno, reg, val, cond, sleep_us, timeout_us) \
->> +	regmap_read_poll_timeout((inno)->regmap, (reg) * 4, val, cond, \
->> +				 sleep_us, timeout_us)
-> 
-> Drop the macro please. It adds no value.
-
-ok
-
-> 
-
->> +		dev_err(inno->dev, "Failed to find Post-PLL config\n");
->> +		ret = -EINVAL;
->> +		goto err_power_down;
->> +	}
->> +	dev_dbg(inno->dev, "Inno HDMI PHY Power On: tmdsclk %lu\n", tmdsclock);
-> 
-> Driver name should get printed with 'dev' name.
-
-yeah
-
-> 
->> +
->> +	/* The post divider value is written to the register as-is. */
->> +	reg_1ad_value = cfg->post_div_en ? cfg->postdiv : 0x00;
-
->> +
->> +	inno->dev = dev;
->> +
->> +	/* Get the regmap from the parent device */
->> +	regmap = dev_get_regmap(parent, NULL);
->> +	if (!regmap) {
->> +		dev_err(dev, "Failed to get parent regmap\n");
-> 
-> Use dev_err_probe() throughout probe.
-> 
-> - Mani
-> 
-
-Thank you very much for your review. The changes will be applied, and I
-think I will send the v9 in early January after the holiday season and
-merge window closes.
-
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+SGkgU3RqZXBhbiwNCg0KVGhhbmsgeW91IGZvciB0aGUgcmV2aWV3IQ0KDQpJIGRvbuKAmXQgdGhp
+bmsgdGhpcyBjb21tZW50IGlzIG5lY2Vzc2FyeSBhdCB0aGlzIHBvaW50LCBzaW5jZSwgYXMgeW91
+IG5vdGVkLCByZXNldCBhbmQgcmVzaXplIGRvIG5vdCBhcHBseSB0byB0aGUgYWRtaW4gdmlydHF1
+ZXVlLg0KR2l2ZW4gdGhhdCwgZmVlbCBmcmVlIHRvIHBvc3QgeW91ciByZXZpZXdlZC1ieS4NCg0K
+dGhhbmtzLA0KU2hhaGFyDQoNCi0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQpGcm9tOiBTdGpl
+cGFuIFBvbGphayA8c3RqZXBhbi5wb2xqYWtAZ21haWwuY29tPiANClNlbnQ6IFNhdHVyZGF5LCBE
+ZWNlbWJlciAyNiwgMjAyNiAxMTo0MCBBTQ0KVG86IFNoYWhhciBTaGl0cml0IDxzaHNoaXRyaXRA
+bnZpZGlhLmNvbT4NCkNjOiBNaWNoYWVsIFMuIFRzaXJraW4gPG1zdEByZWRoYXQuY29tPjsgSmFz
+b24gV2FuZyA8amFzb3dhbmdAcmVkaGF0LmNvbT47IFh1YW4gWmh1byA8eHVhbnpodW9AbGludXgu
+YWxpYmFiYS5jb20+OyBFdWdlbmlvIFDDqXJleiA8ZXBlcmV6bWFAcmVkaGF0LmNvbT47IHZpcnR1
+YWxpemF0aW9uQGxpc3RzLmxpbnV4LmRldjsgbGludXgta2VybmVsQHZnZXIua2VybmVsLm9yZw0K
+U3ViamVjdDogUmU6IFtQQVRDSCBuZXQgMi8yXSB2aXJ0aW9fcGNpOiBBY2Nlc3MgdGhlIGFkbWlu
+IHZpcnRxdWV1ZSBvbmx5IHVuZGVyIGl0cyBsb2NrDQoNCkhpIFNoYWhhciwNCg0KSSd2ZSB0YWtl
+biBhIGxvb2sgYXQgdGhpcyBwYXRjaCBzZXJpZXMgYW5kIGFmdGVyIGNhcmVmdWwgYW5hbHlzaXMs
+IHRoZSBsb2NraW5nIGFuZCBoYW5kbGluZyBvZiBhZG1pbl92cS5pbmZvIHNlZW0gY29ycmVjdC4N
+Cg0KSSBoYXZlIG9ubHkgb25lIG9ic2VydmF0aW9uOiB2aXJ0cXVldWVfZGV0YWNoX3VudXNlZF9i
+dWYoKSBpcyBub3cgY2FsbGVkIHdpdGggYWRtaW5fdnEubG9jaywgYnV0IG90aGVyIGZ1bmN0aW9u
+cyBsaWtlIHZpcnRxdWV1ZV9yZXNldCgpIGFuZCB2aXJ0cXVldWVfcmVzaXplKCkgcmVhY2ggaXQg
+dGhyb3VnaCB2aXJ0cXVldWVfZGlzYWJsZV9hbmRfcmVjeWNsZSgpIHdpdGhvdXQgYWRtaW5fdnEu
+bG9jay4NCg0KVGhhdCBpcyBmaW5lIGZvciBub3cgYXMgdGhlc2UgZnVuY3Rpb25zIGFyZSBub3Qg
+YXBwbGljYWJsZSB0byB0aGUgYWRtaW4gdmlydHF1ZXVlLiBIb3dldmVyLCBpdCdzIHdvcnRoIGtl
+ZXBpbmcgaW4gbWluZCBpZiBzb21lb25lIGxhdGVyIHdhbnRzIHRvIGFkZCBhZG1pbiB2aXJ0cXVl
+dWUgcmVzZXQgb3IgcmVzaXplIHN1cHBvcnQgKGUuZy4gZm9yIGxpdmUgbWlncmF0aW9uIG9yIGVy
+cm9yIHJlY292ZXJ5KSwgZXNwZWNpYWxseSBhcyB2aXJ0cXVldWUgcmVzZXQgYW5kIHJlc2l6ZSBy
+ZXF1aXJlIHN5bmNocm9uaXphdGlvbiB3aXRoIG90aGVyIHZpcnRxdWV1ZSBvcGVyYXRpb25zIHRo
+ZW1zZWx2ZXMuDQoNCkknbGwgbGVhdmUgaXQgdXAgdG8geW91IHdoZXRoZXIgdGhpcyBzaG91bGQg
+YmUgbGVmdCBpbiBmb3JtIG9mIGEgc2hvcnQgY29tbWVudCBvciBzb21lIG90aGVyIGRvY3VtZW50
+YXRpb24uDQoNClJlZ2FyZHMsDQpTdGplcGFuDQo=
