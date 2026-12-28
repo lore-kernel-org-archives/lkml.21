@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798484298;
-	b=RflFRTKdv4PjieotKlm9xy0boZc9wIBfW0QSmg2VOTKZPBdPcG0qiXfomO6RzRP4UH5S
-	 XdYAP6BWuMeCqZBSMTRo8gIoicpSAR/jgjsAMp+ndhQTBTPJu+oRijmNxL+HEYAtmowfp
-	 BCm4/E6tX2ylAdeXmbp13Vm0bt4dgtOtfn/7YVBNarNTG8LqHtDFh/IfewYzztXV0Z8hK
-	 RD34GhA7xn0VG54BSgA1jsQ4SNDiOt22Qr/6kKc97wfsE64mYJAJTxBOxyHrrHLSp5Lps
-	 N0meMeVih43ww+KFuD43AecJg9njkBwuBN7/q/+eAnXyFbqHLBpCQlBC/n1Qpq4HiWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798484298;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ddt0F2JUqFSjyNsWlcfV4z1ThNuXjUGUh5F9UXqmduA=;
-	b=uKtEGakM7z/9N7ayTLZOvTafAyO1XqyggQnVbEE87RoRWZLpPCLXH4WNrf0gnkGkAbsf
-	 1Ir6mDjl5ybWTh4dCnkaidaGdIv6BETw1cKZ0DUwcw10V2nrOLsVuKQQYNXHeEu7i3uf7
-	 GYhL9plb6mpnG8WZXH7Ee+GQJp6qAlJrDNCeIOTapGi8bB5lC2p0qjFbOeYYeRK7w85RX
-	 LiX8jAepN2B//E59SxHSKHMjHCCyEfRyd8gt+sf++aTM5teCMVgFtiMf1ZcKjI3SwSQIZ
-	 /3Q+f2eC32jxXV0SjoffAF7OOn4LXGUAXPxaAK2HjSJMtQCtkS5ngtZPOuHcquCA7+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpylYGk+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798484383;
+	b=Z8Ij+WzMRkkKsd2kTJa/rI3s4Y0jfq0cY6WVHe3xKLvK76ul1lw8FZm+kwtblA/GkT1m
+	 hdJy0xdneVoFNbVAq54+vVV658F7XRz8pw9ZVcymhr2nFRr0AlfmI2mgG1xE7HnDppxnj
+	 hVOVYxHwMjGrDx4qZN4ZiSmk3oY+09bQWy8LCb6fXpCI2Oe6JQ6aVknIJVGV7IZ1P275r
+	 9lqsD4/6vUWcgJHGQ0GL7H9K/hcGmNUvAlNQDsyETTqTpF6WZJjEID5/QZaCasmNBmF/8
+	 97rVRtDIe2ReRNlHcy6CUGg0sNGNOjK8ybzQssYmi9EadlGNThW3oo6qccZjAmuTLgw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798484383;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1b3eDS7Lga5MzlhoXqUoCgkMKGPUHS0E2WMOrZvgV2k=;
+	b=QRsiUF2KA/JYBZ00tADpPxhWylIj7xIrwHdf0c4Yr21G/m12jOtdUvgUFBMuDFHjuFFE
+	 zMJ9yXDsfPbnfOwlk7KyCczJJs6BDTK9H5JGcdFPxWUfqItlDVRgC9R9cf4uoQ/gRR6pM
+	 RPALAsMR7thMWLDd1xyhzJlatQn3wU47VAqUbfCqS4sTnOfO/KfGb0XY9ByxQW0wCKNX8
+	 9CdwSQCWjfc9P4ohuL24Mds0NzY2NU7NbAu8r8AervnrS/mswzuQ+39LJVNeYvftB25G/
+	 3tzSft2k6bIla4tAZ+HjoUl66EmppAcjztanO2Q3j7RZ9RXUajxfbj09dN/DZpXbV0Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbjgaERQ;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06218606A31F;
-	Mon, 28 Dec 2026 18:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9D04606A31F;
+	Mon, 28 Dec 2026 18:59:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpylYGk+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798484297;
-	b=wExb+swnkdZDWYzsQGZeGhSX9C0GR6ruFfkOd59l19kh/A3GbPC0mRmQSkrohL80P6S3
-	 PC0WOA1B94yqcp1rVdQjO70tOLccsq05v2EOAjxFiemPrdt33gLhn/ZrSVkCNngRgLCGk
-	 rk/IP5y9HyYz7rZ1fl70OAzO5Js1GkJyGDAGp6euzISSrQkW391ttlhqaEJ56SpH5wwif
-	 9TvI/VVMcriKl/nlT+PL6U7Y5D4hPuLnUhw0TJWcjsiez/pWbq8lYGlGLaptwtlt3X4jy
-	 IBQTJFIwNAVULwOED+CpOP3Av/Uz2eAPukMjlIiM195bGNJeWXJmVUGhdrq6+NGJekA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798484297;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ddt0F2JUqFSjyNsWlcfV4z1ThNuXjUGUh5F9UXqmduA=;
-	b=np49FsIstHNBzZWcXaJKxjNXds0HeGlrDkbk7kuq3CI+aT+AgZ4rPT0lKa/ahHy0dByf
-	 bmEWG/4+p24penCv3Zjm7twzl98G4xHGqMaMlJqXmKCyhzzg+ibNLsFibNn6ZjkTZBznA
-	 ymjC6mzeMUocWBlyYeFyOJiqAOMw0kPa0J9qA7171JO5s28FtCI+AcTeUjMlKIJKRAk7d
-	 omPB/lsMDeXzvUxA32GMdMEhnZhUTsRTbmoy1ZGkR9jNs147MyMnIOzn6fUkCk01CV3L5
-	 +iX8xHU9YHRwn0W/GkE80oLhYC6wbyEDHoEOrfTTXNSePnd4LsJ3F2hnmn4DLlGhbuQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 177BF1F000DA;
-	Mon, 28 Dec 2026 18:58:17 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AbjgaERQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D13C1F000D9;
+	Mon, 28 Dec 2026 18:59:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798484297;
-	bh=ddt0F2JUqFSjyNsWlcfV4z1ThNuXjUGUh5F9UXqmduA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RpylYGk+wRvaHOS35PCTSPR5oJ7Ws2qV/r+UlZ5gnp355qa1qjISqsTPzcYabGki1
-	 /3L+tDh9nY6VQJfqU1sKhD2q/mbK4FloP5RHwOt2wlBHZuQFt1fm3VseIrbs2CtlFl
-	 ZRKBTRO41yGU48CMbB4MEwTNUCDf2KJOyHJ+TRgtNoDrRoF2S0F9XNVQsdR5TdRxhY
-	 GG/4+DOAXp77SfH9Hi4kF71pMpo2uD+JYCJadTkGnJcUvWm1mGXO5TZfLBtB3b95aD
-	 9whgvaDoC6aFLG53tmIe11ctuYjFH04Hv5LUZWcBFaY1Ubi1jLHwSifuS0tl75OlLc
-	 z1gdoBz51xe5A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 678EE58456;
-	Mon, 28 Dec 2026 18:58:16 +0000 (UTC)
-From: Charlie Jenkins via B4 Relay <devnull+charjenkins.tesla.com@kernel.org>
-Date: Mon, 28 Dec 2026 10:58:10 -0800
-Subject: [PATCH v2] scsi: ufs: exynos: Access HCI regs only while core_clk
- is enabled
+	s=k20260515; t=1798484383;
+	bh=1b3eDS7Lga5MzlhoXqUoCgkMKGPUHS0E2WMOrZvgV2k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AbjgaERQHZWbjzgksbCR3AcRlbG+xxnU3Da3J8moKlUMfDNlpZsF8mHFT4u0ZxaM5
+	 tfcFOiSqqR3p+GskgojIGKCiO3QIuzD0cuqEuABZMV7VXKb4XDOfH2X+YHB/YgVp1E
+	 A0dMR9jRVHTFwX9sFIrnVrlD5PnP+YkBpMA1EtanJ+GkeE5xlb6cRPly9YpkRfup6G
+	 sjzk0Ta3ItGMVYQ6fdZdhVcmukTJpJRrF0CtdggkGCHSLYyBsY6iTG4QMsABA+rR08
+	 E7+zOaLm4P1+k7NPujTSWIZ/aC75l87kqsh4EeAdHuAbVKOk9IX1emLgJd5FKbBfnU
+	 IhYCZQtQaEhOQ==
+Date: Mon, 28 Dec 2026 10:59:41 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+Cc: linux-crypto@vger.kernel.org, Jason@zx2c4.com, ardb@kernel.org,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu,
+	alex@ghiti.fr, tytso@mit.edu, herbert@gondor.apana.org.au,
+	yuanzhu@bytedance.com, cuiyunhui@bytedance.com, davem@davemloft.net
+Subject: Re: [RFC PATCH 2/5] lib/crypto: riscv/chacha: Use Zbb for
+ single-block ChaCha20
+Message-ID: <20261228185941.GH2550@sol>
+References: <20261228085016.2822-7-zhangzhanpeng.jasper@bytedance.com>
+ <20261228085016.2822-9-zhangzhanpeng.jasper@bytedance.com>
+ <20261228184053.GG2550@sol>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,113 +62,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-ufs_exynos_hci_order-v2-1-74ff7dc024d4@tesla.com>
-X-B4-Tracking: v=1; b=H4sIAEGxMmsC/4WNWw6CMBBFt0Lm25qWt365D0NIKVMZo63pAIEQ9
- i7gAvw8ybnnLsAYCBmu0QIBR2LyboP4FIHptHugoHZjiGWcK6WkGCzXOM3Oc90Zqn1oMQiJ+tK
- UMslsWsA2/QS0NB3Ze/VjHponmn5v7UZH3PswH7+j2r0/F6MSShhMjM1LXaRtduuRX/ps/Buqd
- V2/DfWxocoAAAA=
-X-Change-ID: 20261110-ufs_exynos_hci_order-0ea9b8035f47
-To: Alim Akhtar <alim.akhtar@samsung.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Chanho Park <chanho61.park@samsung.com>
-Cc: linux-samsung-soc@vger.kernel.org, linux-scsi@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Charlie Jenkins <charjenkins@tesla.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798484296; l=2768;
- i=charjenkins@tesla.com; s=20261111; h=from:subject:message-id;
- bh=aZDJAKb3nkDttU5LxxT0e/PnfkdfG3wz3erACL8eWI0=;
- b=qNa4tE52M6/h6A9vSwATsqPniIOf3r7wP+I2pVwKjRdHNVxEUiHx15L4z5SU9PFVmXGxZJCrP
- 3kXm8NGKaeqCPA9HOYOaiJYc14zTF4FGJ1CR9nB6b+7waNo3bpDMr2E
-X-Developer-Key: i=charjenkins@tesla.com; a=ed25519;
- pk=UcHY2MxMlGrG4OWEpbHAPZ2iB7xhVAktL8U7+7y1MhU=
-X-Endpoint-Received: by B4 Relay for charjenkins@tesla.com/20261111 with
- auth_id=1484
-X-Original-From: Charlie Jenkins <charjenkins@tesla.com>
-Reply-To: charjenkins@tesla.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228184053.GG2550@sol>
 
-From: Charlie Jenkins <charjenkins@tesla.com>
+On Mon, Dec 28, 2026 at 10:40:53AM -0800, Eric Biggers wrote:
+> On Mon, Dec 28, 2026 at 04:50:19PM +0800, Zhanpeng Zhang wrote:
+> > The kernel RNG calls chacha20_block() directly.  It bypasses the
+> > stream cipher implementation and needs the block function built in
+> > even when CRYPTO_LIB_CHACHA is disabled or built as a module.
+> > 
+> > Add CRYPTO_LIB_RISCV_ZBB as a hidden build condition independent of
+> > the stream cipher.  Enable it on RV64 when RISCV_ISA_ZBB and
+> > TOOLCHAIN_HAS_ZBB are set and KMSAN is disabled.
+> > 
+> > Compile the existing block code a second time with Zbb and a fixed
+> > count of 20 rounds so the compiler can use roriw.  Exclude this
+> > object from LTO and keep the dispatcher in the generic object.
+> > Use the generic path until alternatives enable both Zbb and Zkt.
+> > 
+> > Add a KUnit test that compares the output and final state with
+> > chacha_block_generic(), including counter wrap.  Offset the output
+> > by one byte from a four-byte boundary to exercise unaligned stores.
+> > 
+> > Signed-off-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+> 
+> None of the other architecture-optimized ChaCha20 code is wired up to
+> this function, so this feels out of place.
+> 
 
-The current clock setup attempts to program the HCI clock-stop registers
-after the core clock has already been brought down. With this ordering
-on a reboot, the HCI bus clock is stopped before the clock-stop
-accesses, triggering an SError on the power-down path.
+Also, this patch (and patches 4 and 5) are entirely because the kernel
+is being compiled for a target that does not have a rotate instruction.
 
-SError Interrupt on CPU5, code 0x00000000bf000002 -- SError
-pc : readl+0x4/0x18
-lr : hci_readl.isra.0+0x14/0x20
-Kernel panic - not syncing: Asynchronous SError Interrupt
-Call trace:
- readl+0x4/0x18
- exynos_ufs_ctrl_clkstop+0x30/0xac
- exynos_ufs_setup_clocks+0x8c/0xa4
- ufshcd_setup_clocks+0x1c8/0x2a0
- ufshcd_suspend+0x4c/0xa8
- ufshcd_wl_shutdown+0x88/0xd4
- device_shutdown+0x158/0x1d8
- kernel_restart_prepare+0x40/0x4c
- kernel_restart+0x20/0x88
- __do_sys_reboot+0x198/0x218
+This makes it broken compared to all the other common architectures.
 
-This is visible on FSD, where the CMU gates are in manual mode so
-disabling core_clk really stops the clock.
+I'm tired of this.  This has been going on for years and still isn't
+fixed.  Same with byte-reverals.
 
-Ungate in POST_CHANGE when turning clocks on and gate in PRE_CHANGE
-when turning them off, so the HCI registers are only accessed while
-core_clk is running.
+There's no excuse anymore.  It isn't a workable approach for the
+kernel's target instruction set to not include Zbb and then expect
+runtime code patching to paper over it.  It provides core functionality
+such as rotations and byte-reversals that are used nearly everywhere.
 
-Fixes: 91c49e7e82d7 ("scsi: ufs: ufs-exynos: Add setup_clocks callback")
-Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
----
-Found on a Tesla FSD board.
----
-Changes in v2:
-- Use exynos_ufs_setup_clocks() instead of recreating the POST_CHANGE
-  branch inline.
-- Link to v1: https://patch.msgid.link/20261110-ufs_exynos_hci_order-v1-1-ce3cf68a74d5@tesla.com
----
- drivers/ufs/host/ufs-exynos.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Provide a kconfig option that makes the kernel run only on processors
+with Zbb, and make that option enable Zbb in the compiler -march flag.
+Then all rotations and byte-reversals in the kernel will use the proper
+instructions, generated automatically by the compiler.  There is no need
+to change all kernel code to work around broken targets.
 
-diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
-index 3bcbc9ebbb283..6e50805b256b1 100644
---- a/drivers/ufs/host/ufs-exynos.c
-+++ b/drivers/ufs/host/ufs-exynos.c
-@@ -1116,11 +1116,11 @@ static int exynos_ufs_setup_clocks(struct ufs_hba *hba, bool on,
- 	if (!ufs)
- 		return 0;
- 
--	if (on && status == PRE_CHANGE) {
-+	if (on && status == POST_CHANGE) {
- 		if (ufs->opts & EXYNOS_UFS_OPT_BROKEN_AUTO_CLK_CTRL)
- 			exynos_ufs_disable_auto_ctrl_hcc(ufs);
- 		exynos_ufs_ungate_clks(ufs);
--	} else if (!on && status == POST_CHANGE) {
-+	} else if (!on && status == PRE_CHANGE) {
- 		exynos_ufs_gate_clks(ufs);
- 		if (ufs->opts & EXYNOS_UFS_OPT_BROKEN_AUTO_CLK_CTRL)
- 			exynos_ufs_enable_auto_ctrl_hcc(ufs);
-@@ -1139,7 +1139,7 @@ static int exynos_ufs_pre_link(struct ufs_hba *hba)
- 	exynos_ufs_config_intr(ufs, DFES_DEF_L4_ERRS, UNIPRO_L4);
- 	exynos_ufs_set_unipro_pclk_div(ufs);
- 
--	exynos_ufs_setup_clocks(hba, true, PRE_CHANGE);
-+	exynos_ufs_setup_clocks(hba, true, POST_CHANGE);
- 
- 	/* unipro */
- 	exynos_ufs_config_unipro(ufs);
-
----
-base-commit: e550f2b2b4aab4c5f12db89d04d8978ce4ed7b4e
-change-id: 20261110-ufs_exynos_hci_order-0ea9b8035f47
-
-Best regards,
---  
-Charlie Jenkins <charjenkins@tesla.com>
-
-
+- Eric
