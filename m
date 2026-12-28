@@ -1,102 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798450881;
-	b=gd9pMf0n8vK2yAHDcx0nM4iudQF+h6tiokEGm3e5gw9bhZ3oNqXlY9bMPvmtgVO2MIOA
-	 ZE1OFXDZx/xxQDPGHUS74r3aOnftc8ivnQ5jleWqBEkEwPGzbFAzmpY+7g4gXwjduR+7J
-	 jUrqSHBPNHrd0fxX7472eZ1pjdCPE9hZBM98N72TdSzg0FNwT7964Fmy4zy3DWRncCzFm
-	 EA/WRdge8tDFLGroPlDNPZ7Y61VYNt1zwjPMH0Wfhdz7pSmJNqjPCTAzLoFoNykcnirAS
-	 +UhlBIyE5ygSaHnbemIEHgFzZlzP7OX5bBtWe3pqKcJn+6KPGYiqSUApZplXOcpsREQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798450881;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798450912;
+	b=Oa0AlTQl3gnTFI9McC5kXTsQ1hz5wpAcFOpkU8kM2FIWivmzDKV4pw4Ne1NoPsrl4JCy
+	 /i1ZeU0EAHPwIYJi0YvL8TMXtCCG1i/CSkZJ2JiIgpHDRXivuT0++DzLU1v1cfDX9bePP
+	 lgQGJW6sDo+2gZD+CoVL+cGCaSb7CFPcyK5iGu/7yYmFqSI907opUpJmWvUo7DIzAotHb
+	 29S+OAe2zYotjeLBuW1IvR8plw29LG73XM5WBPVwR//YK1Ap5FUPakg7VW28BKn9mDd14
+	 BQzB+p5sM6H6D4izLzl26pam1K92E50RkeGnf/iTICOnUl8ycVVLEReFVLa/k1OoUTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798450912;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
-	b=RJBeHc9D4dlQ6ZSMzWyiox5e6PxeE9eq+dUpd5PLi5YFhNAxIonEyEeDP2gOX8GKmuY8
-	 cR1U7FbPdosPmeZ1b2ilzJuVVYmc880ZNgYKh60GfVjSk+TObCc2Jj1e3kN9FXl9dPeeE
-	 7CHFa2sZ34A3rPJ9vXMcibNm/RvxSqbfFn2qadNXKqA/14Eti3Gu/92oEDEU+r04WNQka
-	 KIcLaj+MMIsdF+pSfdEO1Nfts6R/A7D6Q9whNpMlOd5qW6exRRFVdFNIumQ9z0DkX87lP
-	 MfejoOMaaH4LZje1oOdVC0c8nJL3MRI16jVy76vg6trYeNXEy/Idvc5DRj81Dy6VCXQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=B6+/oeAeq5T7JDArSuegWnQgWdoVdbQpdbhcVq2T/MI=;
+	b=W2R0TYEQmKG9HqConUt2Ok5CcROo+FZUfHcFC/9lU2VfLWTIMwU2RmGfYNhDEE5d51gE
+	 V1GrsQQTHy9IKYOa04/DDc6pciCqUcR6GZ82vclzLDBsIv5e5C1iuwepdPVgYlX/sSgjA
+	 spFmhbbhSnCLNskOcv0N8GJ7N1qoaxwmy7tVDjzQBWUJOnuVYa90eHUs/rUBsRtJJY0am
+	 Ax1WaCa2c7PnXB0C6ylsHVjCztMwSF7D13yX8IDtExFnJ4OuBFBfhjWVzC8cvcbErYzdG
+	 e9ECEsFIlYeeQ/IUQ21d+kR6NW+qIxIVk08uo6K7Lvuk+H5Nn0LouoJFLDemV4ZWk+A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHxqNFCp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D2h4LDH5;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A03DE606A69B
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:41:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A03DE606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C68606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:41:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11C68606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LHxqNFCp
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-682570df1feso954634d50.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 01:41:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798450880; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pyA4znP9t4bnyxxcrdcgKNGuMQboasm6+aCrKNM+Gxc1+U+0Be+cU3MYakE3e+UdS6
-         ZKFLveyrs/pVGEiN4TjhCh2F3Q+ONvh9WwItboSJ9ib6+gCDOB/BS+SPd+VG7Xnle1nZ
-         uVzDe0LNxjViTuq9BJMQX9yMQbWZ4kyPdLpM6CAjmLGIqRKo1iHUIjl+Sgz+zt1PdYXO
-         SbILi1/Sk26K76EEfst8iAs4OAaTfhTrcEmbyDnkMg0pvEwlkg8IHIKDb4gOSf3zgDYN
-         dBZ6500D849LIOl4piHQ9sN5Wyb6k/lcDJqKLnKU3oYwZe6okhtGBTK0kgYQxmWHKUp7
-         nhbw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
-        fh=2LFAu04xtyIyFGK5MUNuXNbRbjOmhwooGiU2fGPaC0k=;
-        b=Jq5LGBGwRdwikaGFyVbCXYpjKr3XXN5/mr84gjwlnVLqcj7QazCCMAcVHxlFmK/euY
-         JUfI6djI0mHRw/fwroBzSBBjHQLixnlvoOKZ+7Ro4f6zqlTp6tfbm7veXIPBXRMmZDw9
-         waM5Stlg8MOVnAwzwit2Jke6VCaO2kN4oll6SRmgBS0dSeHCcyqfnVboq+rSjFiWrALc
-         QLK4BEfvyByLChIPMDQo6ZZ5neCQLF6VR9Q68w/jNIqNbr2g8FMRDro49NLB9vG7/9f0
-         dFSE4qAKkJL3OY4Zvxgw/5imTnrf33TyZ3cf69IcT8BeRDyCGR1JS2va6yfEWkeMTW7O
-         VQSA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D2h4LDH5
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so46098525e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 01:41:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798450880; x=1799055680; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798450910; x=1799055710; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
-        b=LHxqNFCp9JcgCcpXwb31bsPjiOQt+B4KiREq09Lz3ggloz1OVTqWeevZ8tlBUYBZVm
-         gcg9OFgmzfKs74sJXHKW3Rf238VlFLHljZ8VkskaeFWM9s+GyWiz08cK6I3uBsXJaLmm
-         aQ7TLbTS5/nm7MaMfM2L5N8v7MDyX3cnBj2iO455ViLaZ9OOA/6v0OhsgERFHWBJgXv7
-         1jtFrY289BY3LQUox4s1YKBYvU2JxjB86oYQnbBKvOx+Mcj7iK5zpR3IvaxVucrE1XNC
-         SXvZko9hmXdwY2JqjIw6Lx08bL74hTVeSDSZ6QQUzfaxXz7eogRUPYhxFgbi09wdy/VJ
-         iBvw==
+        bh=B6+/oeAeq5T7JDArSuegWnQgWdoVdbQpdbhcVq2T/MI=;
+        b=D2h4LDH571yjRevDPqz1NubfnW+Cwo3OS4fpQyfcb5h2PDJ0QoHObKLoGPm0QWcYB6
+         4a55W4F+T9x+BdBPX3V1FLxTdhXtx1igPljEvgR+eavTJ76ltwBT6Si2quEKMwuzZ71n
+         jToPhjxTMNQS9PSFeCYyrGpnyFov5eF2M1w2LsJZ6VlM4ZvHTQp2bsCLiL2KpJ86Ta5y
+         TymzrDwf4t7GL1LPP2Jcdnlwh48P/V1udNqGBRl/a2RsQk1jmnjfYCbCC0G/whnVQF5S
+         avUSampOXwHTc9wqiKWKdE7jf+J/mR325HSMWYKCLI23Y4MgmV0ufGH9fGhle7PLTDgv
+         1puA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798450880; x=1799055680;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1798450910; x=1799055710;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Wi8iVSxVqSnHeEZ+WSPVw/DdR2rPNDpNdp5qT0jbf50=;
-        b=pclz2fY9vgm75g7dIqnmsdC5UVVCxviffRLzAwuuq5Fffr4Ruh4oJMZtfiAuD4gGGz
-         +/9yT6lL63So0AwJFw2z9QBkoMu/m9kjB57nUksX+zcbjMMMYm5/y0RnL89hOJvchlrw
-         xWFrhytXpB0q3E5aZECglkRDFE59Af/UvEygZXaDQ+r0bRwHZqUGk41fx6ekxmLg/EJb
-         l78OBrAWeQLwWmYXr24J7fpvJBGOO9HarGlMO7ySrxmaxaFn0rXyvVaIdRew0rFquev9
-         QyTQ0v0YpzoEXX5rsp0biidWmYCHfq43DLrhiXHCHWTCWuqAzmtcSCBnB6bTAdOw0MPm
-         3s0Q==
-X-Forwarded-Encrypted: i=1; AL+hErF1ULg4dDyN8hCRSR2JpdaPD4iEy3qwWW6NpZfSSKgrSnwgoS5t8eU09TATBUUuessj7BFIjGcjm/tFSpQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5f3rKbZhb4J93HbsW8Uowwrm4X4WmsLwCdF2ZMxvPIibGx/YO
-	Ruw0VVQTJCQZXXxkR5CukEiMioDiz0phJ6zwP4dcc48tWRNZovC/ro7P7FRjVygCsu/nE82w8Nu
-	Ga58wGqaIVIMjB48TpA0f1y8rXGXWTOo=
-X-Gm-Gg: AZFdTZerDXKJqJxBK/d4Ejkfim+V8lTIIrIfqW1jL82Z47NiMTA3ikquPgfn51QJvAl
-	hpVgL4Vs54GODJJ7de1WZ2xrFziLfbMuF/9lJWysvgx339bTLiyQcgBaT01MT9Xske17VPnTosN
-	G4Wwx3uO0j0u2e8xfYVL00UeQDa53ll9UIfRt+rZj3RzGjTptdnQMnAIfdYL+hgj1QQRUb2H/Hg
-	XJJYD7Vef2jxMWhS/Xt1Ak4HzoiFY4bK2m6AXV37dFnXz/yLeLzeBZl97N+gyfiN40HeKMsIh9x
-	rKG0xtPcnbOrs2NiCIf2ZuPN2QKERp5+3yuVe045Eoc+HKlP703Feu1ajpvvDzZuex4tbZQO5xN
-	avon7jilkAJU5bO/5ANc7aFpegE90L4BCge9OtEsMqr02/CVOMCL7b6r5fnddpvNKlN3m/oiQy1
-	/yaF1GKdHW0ke8zC3UcwKEyL1a7Ts1lh84zQa4b4rGeICQpz10s0BW/j+A1A9vCE9IVMfTNZxHS
-	IWQXl9DfH5Y5oCywsZjG1NZyjF5i05qvZaG697NvwWDqI9ZwzZRjZnTZL9ljw==
-X-Received: by 2002:a05:690e:1201:b0:682:5676:52be with SMTP id
- 956f58d0204a3-68256766245mr1598495d50.0.1798450879684; Mon, 28 Dec 2026
- 01:41:19 -0800 (PST)
+        bh=B6+/oeAeq5T7JDArSuegWnQgWdoVdbQpdbhcVq2T/MI=;
+        b=nIkIPfw+mnNf2a6LDZQTXuDG2C9avkFDH9rh/J0M+jWTHER2czAznNcNG0ITNtoPPu
+         AhEy9rBHbn6zzrgYhxzKHTRHrwnhuECFLG2/X9aY6L1ZEdYtt1LclkezHoK2nh6jENiH
+         ejZO1JFtuGUSKwUsQfG8XruhYXg03rIKBdf49WiwCfqgfLSUZvsCQdC9Q4f6k4AQKXpg
+         nW5P2XxyWH6BhikhotclndoLALuVnpIOKx5PHcyoUiBnjIM5DllYnMIhgCxfWeo6gi3K
+         4yYJEQqlJQ557Y+Oms5hzWuSgRqmVTFOyG6pRCTDQcVi1JrrpI6VFhnEJ8LgIzg0683D
+         TsTA==
+X-Forwarded-Encrypted: i=1; AL+hErFOeWJPwNAjSjQ/YPv+pmusQz27+fC0XHGFROI7dqzTQhSmoL6xpVPs/a2iobE4ErdeoGwqg3MrdYQjVik=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEg8m+mYvwY5Li+FbEj4E+hqq+mfGX5jYH+/GQaJ+8X6AjhyIcd
+	RBEsw/HVYiZXqT50i02BeQCqhZJz6X2GMrGAISQ/YMf3k50uXanNd09/
+X-Gm-Gg: AZFdTZfj9Rs9XaFm1J2roqKccZVlZTfrc88upF/oHFkEwgeIRpWZWl/oiqfm3i2ZU0R
+	YGOAsRmQG/2v0DJe1/D80WKiatS/iz+dXctthKJn4mjT4PgqwqEbEJ1RkRVcVlVgevHWmJXHvZW
+	acsBPmbcwZ7i8KXUSSr+bFPbC0qtpjqpnsghIFwNWv/cizdcJ7INDkWynQjA1XPywLLlQV++4Ov
+	1oXX91m0kqaO7Y0lMBfO8SpC9B+AG1Kfg+jwZ4FT9aKS6Tod2D6bsOa8CPB7IxHIMX5MRrKkys4
+	0DA21ddsrp+rWtarMZ9nzIfDVwlw2RapACq8jcFKJ9f/FAOVHKiInmHONMSnrjIfgbZGQbFMOu+
+	7r5P537Fo0un4NcRtNuVIi478DHrpHweja9ZbeoMQJ2YS+jNjqfmDO45SH6Cp9H/NubO6QWvwSf
+	4FRulnhlm2QPzBd6CjymDMwHTLetuVH31sFw0PW4VO2f2juxa+4kbPG/NjQUBNfRMKmmy/dlsYg
+	QnQDf88GJXUc3a3tevIbEMJ55wrJP4sJyG2I77m5dfyyy9GG89rs3r70vjV4hLvDtrDdgc4GujX
+	4jw9m9t9/GlGpiVSadw211tAQI41KYvhFPuXoiS+z4RFYAKJwd7LW9w6dv9A7NmTcfxMl93PoCq
+	rrHSZLmCMqO3p8uFm+CpoP2k/01seieLUU3j1GRo=
+X-Received: by 2002:a05:600c:638f:b0:4bd:cbc9:5205 with SMTP id 5b1f17b1804b1-4bdcf8bea62mr295280775e9.32.1798450910058;
+        Mon, 28 Dec 2026 01:41:50 -0800 (PST)
+Received: from laptop.internal (p5b38bd4f.dip0.t-ipconnect.de. [91.56.189.79])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efc12e8f12sm51680569f8f.37.2026.12.28.01.41.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 01:41:49 -0800 (PST)
+From: Fabian Lippold <fabianlippold1184@gmail.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] media: i2c: Add OmniVision OV08A10 camera sensor driver
+Date: Mon, 28 Dec 2026 10:41:42 +0100
+Message-ID: <20261228094147.157014-1-fabianlippold1184@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <azIsJcWXmPEXmjfS@monoceros>
+References: <20261224071222.29042-1-fabianlippold1184@gmail.com> <azIsJcWXmPEXmjfS@monoceros>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,142 +101,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
-From: Jonas Gorski <jonas.gorski@gmail.com>
-Date: Mon, 28 Dec 2026 10:41:08 +0100
-X-Gm-Features: Aa3M54oP9eXWkfPrjM6pDlfEqyWbMYdC6mL6Y56Lc8VXCAy8v5idQqP1l4_ipb0
-Message-ID: <CAOiHx=nqp=z7capdjDJD38A5ZpA+XfOP6+0E+NpY2eFW2A4Kgg@mail.gmail.com>
-Subject: Re: [PATCH v2 00/33] MIPS: add PREEMPT_RT support
-To: =?UTF-8?B?VGjDqW8gTGVicnVu?= <theo.lebrun@bootlin.com>
-Cc: Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, John Crispin <john@phrozen.org>, 
-	Jiaxun Yang <jiaxun.yang@flygoat.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	Paolo Bonzini <pbonzini@redhat.com>, Paul Cercueil <paul@crapouillou.net>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Linus Walleij <linusw@kernel.org>, 
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org, 
-	linux-gpio@vger.kernel.org, kvm@vger.kernel.org, 
-	Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
-	Gregory CLEMENT <gregory.clement@bootlin.com>, =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>, 
-	Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Paul Burton <paulburton@kernel.org>, 
-	Kevin Cernekee <cernekee@gmail.com>, stable+noautosel@kernel.org, 
-	Petr Cvek <petrcvekcz@gmail.com>, Sashiko <sashiko-bot@kernel.org>, 
-	Florian Fainelli <f.fainelli@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
-	Justin Chen <justin.chen@broadcom.com>, Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
-	Lars-Peter Clausen <lars@metafoo.de>, Matthew Wilcox <willy@infradead.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Kevin Brodsky <kevin.brodsky@arm.com>, 
-	James Hogan <jhogan@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi, nice work!
+On Mon, Dec 28, 2026 at 10:32:47AM +0100, Uwe Kleine-König wrote:
+> On Thu, Dec 24, 2026 at 08:12:17AM +0100, Fabian Lippold wrote:
+> > +#include <linux/i2c.h>
+> > +#include <linux/mod_devicetable.h>
+>
+> Please don't include <linux/mod_devicetable.h>. You're only using
+> acpi_device_id from it and that is already provided by <linux/i2c.h>
+> with introducing less build dependencies.
 
-On Thu, Dec 24, 2026 at 7:45=E2=80=AFPM Th=C3=A9o Lebrun <theo.lebrun@bootl=
-in.com> wrote:
->
-> Hello all,
->
-> Working PREEMPT_RT support has been tested on Mobileye EyeQ5 and EyeQ6H.
-> They have clocked a few hours~days each, running part time with runtime
-> checks (to detect bugs) and part time without (to measure latency).
->
-> Cyclictest worst latency numbers are good, going from 12ms to 115=C2=B5s
-> worst case on EyeQ5. EyeQ6H goes from 35ms to 190=C2=B5s. System workload
-> was a mix of idle / hackbench / mbw / iperf3 both ways.
->
->    # cyclictest -m -S -p90 -i200 -h400 -q -D600
->
-> Please note that a good chunk of this series is not strictly required
-> for *my usecase*. The goal was to make a read-through arch/mips/ and
-> fix glaring issues. Hopefully others can test and report back; I can
-> give pointers to anyone unfamiliar if needed.
->
-> Below is a list of patches. A star means it is code I can run on my
-> targets. The rest is all theoretical (because platform-specific code).
->
->    # Raw spinlocks
->    mips: {cm,cpc}: Make cm_core_lock, cpc_core_lock raw spinlocks       *
->    MIPS: module: make dbe_lock a raw spinlock                           *
->    MIPS: sysrq: make show_lock a raw spinlock                           *
->    MIPS: perf: convert pmuint_rwlock to a raw spinlock
->    MIPS: BMIPS: make ipi_lock a raw spinlock
->    MIPS: BCM63XX: make the interrupt controller locks raw spinlocks
->    MIPS: lantiq: irq: fix irq_set_handler API misuse
->    MIPS: lantiq: irq: make ltq_eiu_lock a raw spinlock
->    MIPS: lantiq: irq: fix trigger type handling of external interrupts
->    MIPS: Loongson2EF: lemote-2f: make the EC locks raw spinlocks
->    MIPS: Alchemy: make the BCSR locks raw spinlocks
->    irqchip/ingenic-tcu: Use a raw spinlock for the shared TCU regmap
->    pinctrl: ingenic: Use a raw spinlock for GPIO interrupt registers
->
->    # Atomic context fixes
->    MIPS: traps: enable interrupts before sending SIGBUS on bus error    *
->    MIPS: send the ptrace FCSR SIGFPE on return to user mode             *
->    MIPS: enable interrupts after TRACE_IRQS_ON in syscall_exit_work     *
->    MIPS: mm: tlb-r4k: do not allocate memory for TLB uniquification
->    MIPS: mm: Read the CPU number with interrupts off in R4K TLB flushes *
->    MIPS: cacheinfo: Use the CPU passed to the cacheinfo callbacks       *
->    MIPS: SGI-IP28: drop the uninitialised spinlock in prom_cleanup()
->
->    # IRQ threading fixes
->    MIPS: Octeon: mark the PCI MSI demultiplexing interrupts IRQF_NO_THREA=
-D
->    MIPS: SNI: fix the ISA cascade interrupts with forced threading
->    MIPS: TXx9: fix the i8259 cascade interrupt with forced threading
->    MIPS: SGI-IP32: mark the CRIME error interrupts IRQF_NO_THREAD
->    MIPS: Loongson2EF: mark the bonito dma_timeout interrupt IRQF_NO_THREA=
-D
->    MIPS: ath25: mark the AHB error interrupts IRQF_NO_THREAD
->    irqchip/ingenic: mark the INTC cascade interrupt IRQF_NO_THREAD
->
->    # KVM
->    MIPS: KVM: free GPA page tables with free_page()
->    MIPS: KVM: make the CP0_Count hrtimer expire in hard interrupt context
->    MIPS: KVM: handle pending work before entering the guest
->    MIPS: KVM: allocate the wired guest TLB array at vCPU creation
->
->    # Config
->    MIPS: select HAVE_POSIX_CPU_TIMERS_TASK_WORK                         *
->    MIPS: Allow to enable PREEMPT_RT                                     *
->
-> Note about the first patch: it comes from Vladimir Kondratiev's
-> series [0]. It is here to make sure the series is standalone and we can
-> discuss patches needed for PREEMPT_RT easily, as this one is key.
->
-> My testing was done with more patches than that:
->  - some fixes on gpio-nomadik [1], the platform's GPIO controller.
->  - MIPS hotplug fixes, to be sent soon.
->  - MACB patches to improve IRQ management, to be sent soon.
->
-> [0]: https://lore.kernel.org/lkml/20261123-i6500-cm3-pmu-v4-1-5a9f5351688=
-f@mobileye.com/
-> [1]: https://lore.kernel.org/all/20261218-rt-gpio-nomadik-v1-0-20f2845369=
-c3@bootlin.com/
->
-> Signed-off-by: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+Thanks, I will drop it in v2.
 
-I have one fix for PREEMPT=3Dy I did while testing BMIPS, which I didn't
-submit because I never got it fully working:
-https://github.com/KanjiMonster/linux/commit/98098aabd43a3a05e192de4908ceb8=
-ebd6505389
-("MIPS: r4kcache: use raw_current_cpu_data instead of
-current_cpu_data").
+> (Orthogonal to that, is it right to not use i2c_device_id in an i2c
+> driver?)
 
-Disclamer: I didn't check if this is the correct fix, just that it
-makes the errors go away from the kernel output.
+I left it out on purpose: the sensor is only enumerated through ACPI
+(OVTI08A1), and the driver needs the clock, the reset GPIO and the
+CSI-2 endpoint from the firmware description, so it could not work
+when instantiated by name. The other ACPI-only sensor drivers (ov2740,
+ov13b10, hi556, ...) do the same. If you prefer to have one I can add
+it.
 
-I'll give the series a test later to check if BMIPS now works stable
-with PREEMPT (it used to start to log "scheduling while atomic"
-warnings, then eventually bug out and reset after a few minutes).
-
-Best regards,
-Jonas
+Regards,
+Fabian
