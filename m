@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438929;
-	b=QPDImisWr3LlR4+4p170GnylZhjbvwj+Z1AKguBQCKwZDSnwSDf5+cdKs/oAMChSjh1J
-	 zJSOQUzpDuoUwbExRotOCo7epn3SDkO3CY+pnMA4b/Ky3fopr2NsjDOSFquzDaZh6RIgs
-	 HbDKo0VG/nN4o7dmejJN4Y6Ow8L0pChOAMezaLugabKhi2tU3bvVjylDUgcUSewkknyD3
-	 mPG8YH7LTMHUtNBKaxE9ukhMsecf1TLg0mEmHjkC0gIrH3zfCQCMS537bWOiu2bXyVuXd
-	 75TcDZAivFdlX9wrJsT2K2Btpq2YjVgPxfeDhVn43fesQbNeFT1uIWKj0SWGbNnREcw==
+	t=1798439132;
+	b=siDBTe1njACvmH+7fcZZrQt0TaG77AL9AGM9OQY0pvULyF6lM54ilC3Eri7C+/cNV4CU
+	 /dpaxwkqVIOxSvS5Qyxkwkv87cFlqu7Ip3bJoKGAZdj8lC6vsl6qwkmAS+mr1K2XzbPte
+	 7k0yOe8thzGZTljria/+rWL+o9/aNEcWlvAklAsLMKAKMdH3ZzNqB/K9kXqjcjK+9p5Dl
+	 BxiWmbTr+FqlY2rPxalW+c1+b9i+yGqgY8/Ahqvl0MR+/MCVfQ/ZGImuiVGW6wyWBvtn3
+	 j4FBgAUWe5olQHcjhUIp5nGR3HhJR84u2bHg0TaiVIDlfEgcmCct0GUZyxNdwFzUcsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438929;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=IdtGXG0Dxu7XMtnPZ4EFNdmHSyDjkCMkqvaUOPXBuYA=;
-	b=vkTUkgnWi4acWMEjuj2/3rLP0EdBlcl4xY8ZRYhqDGK37tMFGhYmE3oCTVi/orfXZ80X
-	 rHjz8HRDN8r2pfci0j9BIOxpK1t409pGJWZx5q7ZhwFTEliJj7ll/czjTTJRwxib0hqFX
-	 PhsQ4AmQPiu2FMibOz2N7dFeW60BqjHGDuOLawTNnwMGTBSVoPOpzRo0CvTtB8TErJS0b
-	 lZTvdsb17pmBWfsoIcOtZCZaZF62tLH6bkYXx3MirrB1YnL/hzxiC9w3isBgO8RXf1oyc
-	 ti13vSwAU0z6+9eoeML/6qMGVVUJdsFrCzYea1sviZl9+dbGe2sg87iC/1FWqXbAECg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439132;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=djPKM28ve80vj/6EaCFn8AUWQecMw5/zjfddGf8hcPg=;
+	b=kK0g7eusx/smcy8TOjmiMYStk8hmILoT/tlbeUK1mGhWJjR+8EFpWdk6FEYaFxsBtPdt
+	 sOHh2hoMXgJY3+AH1XUVqeoek1OYC24o7MzG9t1YDCXCPfXtnd755VFLVQRtlIqKjaxkQ
+	 7jCKiJw3HNlpa2tVSriG4T+4E188FVvpDYfE2ll5MuKzyk8h2sHKjZXNgSkr6AWamQt2+
+	 clzpOy/jqicdvL2MSew+r9w0xJZN6sO9BEvWcMKH0AEHoJ9ZmC8fa41pBRUqowdX4zges
+	 BgRpPUxZ4CfUFTY9pkkHALvhvb7zRzucdkIP2LPRV2Z6EXKIc4nufcC3u2gznE6K3zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381D6606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:22:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 381D6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4dc57e2a3f2so6258222b6e.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 22:22:08 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798438928; x=1799043728;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IdtGXG0Dxu7XMtnPZ4EFNdmHSyDjkCMkqvaUOPXBuYA=;
-        b=A23zhC8l2q/7E7xZ3pZzckFUDcigfo1Lsbvr/eFm1ZKzwoXDcU25eaS/YQY9bO/m2h
-         07M0P0OO+NuQ/iw98RX2+bX2yZ1OXVQaSxBFWIZFFOyR2qHFksQX7/QTXNXQTOU9730x
-         Dg/u33bNPJ9LGi+BubW4ZqsrpUwjg0brtEhWmpN8/sTFqg/ZXg6TOPoVGVJveR1knb0z
-         ANkbRlBEl6lvSP71fGDMt1M6rLYmpSzw1RK3r7VcEe+Mp2CXQdBPQ01VdQpvnbOIgU85
-         xe1gwarFypvNGhjOQJS957K7GAl88oQ2rMQUmazYrp9fAob9dABbkwssLUzl7Rfdb8pK
-         VZfA==
-X-Forwarded-Encrypted: i=1; AL+hErFKb5NgTvC4TiGBJCkb9f9yV1wlTK29yqJc6Zx80zTkG98pBrEgXFavfyaMcttOtufyKJAk3aLKppytFlk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcEYhPfOwrmKRV8OAuSnDHcgi+XY1oqQ5iUGY+3QEGG0BRJYwd
-	nXofvwkQN4a38qtlmUqroB8pS7HTGudZBQ5Bvh6qims/8GnaQpqBym2RDStccVxuevMmRT4Yz7U
-	HQOkLOrSRqHSeKcxi/hDK53N/q/uA3bb5qGbko8Z+BOakQJKt8iai6IV1E1A=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F186E606A31F;
+	Mon, 28 Dec 2026 06:25:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F186E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jyRCf0TgFz1c01f;
+	Mon, 28 Dec 2026 14:25:18 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 139FE4056D;
+	Mon, 28 Dec 2026 14:25:21 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP1 (Coremail) with UTF8SMTPSA id cCh0CgBnUZjPADJroWxLCw--.40271S3;
+	Mon, 28 Dec 2026 14:25:20 +0800 (CST)
+Message-ID: <32f4015c-307f-42a8-9815-69b22174cb3a@huaweicloud.com>
+Date: Mon, 28 Dec 2026 14:25:19 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,242 +51,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1905:b0:4f4:4eef:52cc with SMTP id
- 5614622812f47-5899e5aedfdmr15417911b6e.43.1798438928264; Sun, 27 Dec 2026
- 22:22:08 -0800 (PST)
-Date: Sun, 27 Dec 2026 22:22:08 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b320010.7f7ffe79.20474.0012.GAE@google.com>
-Subject: [syzbot] [driver-core?] possible deadlock in dpm_for_each_dev (2)
-From: syzbot <syzbot+e13826b05132a2315fc4@syzkaller.appspotmail.com>
-To: dakr@kernel.org, driver-core@lists.linux.dev, gregkh@linuxfoundation.org, 
-	johan@kernel.org, lenb@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org, ming.lei@canonical.com, pavel@kernel.org, 
-	rafael@kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ext4: sync pending zeroed EOF block before WRITE_ZEROES
+ extent conversion
+To: Jingbo Fan <fanjingbo1@gmail.com>
+Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+ Jan Kara <jack@suse.cz>, Baokun Li <libaokun@linux.alibaba.com>,
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261226054328.55281-1-fanjingbo1@gmail.com>
+Content-Language: en-US
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <20261226054328.55281-1-fanjingbo1@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:cCh0CgBnUZjPADJroWxLCw--.40271S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxXF47ur1fJr48WryDuFyUWrg_yoW5trWDp3
+	yjkr15Grn7Ga40k3s7XF18KF18u3WrXw4UCrW2gr18ZFZ8Xr1xKF12qFy8uFyvvrs5Ga1j
+	qF4UK393C3W8ArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUylb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x
+	0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG
+	6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFV
+	Cjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAK
+	I48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7
+	xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xII
+	jxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw2
+	0EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x02
+	67AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvjxUF1v3UUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-Hello,
+On 12/26/2026 1:43 PM, Jingbo Fan wrote:
+> In the iomap buffered I/O path, zeroing an unaligned EOF partial block
+> (e.g., via ext4_block_zero_eof() during truncate, fallocate, or zero
+> range) can set EXT4_STATE_DISKSIZE_GROW_PENDING so that
+> ext4_update_inode_size() defers advancing i_disksize until the zeroed
+> EOF block is written back.  Operations that place written extents beyond
+> i_disksize must therefore sync the pending zeroed EOF block first via
+> ext4_iomap_sync_zeroed_eof().
+> 
+> ext4_alloc_file_blocks() misses this synchronization when called with
+> EXT4_GET_BLOCKS_CREATE_ZERO (FALLOC_FL_WRITE_ZEROES) and a non-zero
+> new_size.  In that path, ext4_alloc_file_blocks() zeroes newly allocated
+> (or existing unwritten) blocks beyond i_disksize via
+> ext4_issue_zeroout(), adds the inode to the orphan list, converts those
+> blocks to written extents, calls ext4_update_inode_size(), and then
+> removes a linked inode from the orphan list.  If
+> EXT4_STATE_DISKSIZE_GROW_PENDING is set (either by ext4_block_zero_eof()
+> in the same call, by a prior extending truncate/fallocate, or by the
+> unaligned preallocation pass in ext4_zero_range()),
+> ext4_update_inode_size() leaves i_disksize unchanged (whether or not
+> i_size already covers the range), and ext4_orphan_del() still drops the
+> orphan entry.
+> 
+> If the journal commits before the pending EOF folio writes back and the
+> system crashes, recovery leaves written extents beyond on-disk i_size
+> with no orphan entry, causing e2fsck to report an i_size mismatch.
+> 
+> Sync any pending zeroed EOF block via ext4_iomap_sync_zeroed_eof() in
+> ext4_alloc_file_blocks() when alloc_zero && new_size before entering
+> the allocation and extent-conversion loop.  At that point inode_lock()
+> is held and no journal handle is active.  Writeback-failure recovery of
+> the pending EOF block is outside the scope of this fix.
+> 
+> Discovered and verified with a KVM NVMe Write Zeroes power-cut harness
+> on mainline (e2fsck -fn exit 4 -> exit 0 across 3 trials
+> after kernel journal replay) and GCC/Clang W=1 (=y and =m) builds.
+> 
+> Fixes: ee6539fc9eb0 ("ext4: defer i_disksize update while DISKSIZE_GROW_PENDING is set")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
 
-syzbot found the following issue on:
+Thanks for the fix! I think ext4_iomap_sync_zeroed_eof() should be moved
+into the outer caller along with the preceding ext4_block_zero_eof(),
+but as a standalone fix, this is good enough.
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=1772d1ff980000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=1f067a19bb108964
-dashboard link: https://syzkaller.appspot.com/bug?extid=e13826b05132a2315fc4
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=163f3f73580000
-
-The issue was bisected by AI to:
-
-commit 37276a51f803ef63be988e26293ac85188475556
-Author: Ming Lei <ming.lei@canonical.com>
-Date:   Sat Aug 4 04:01:27 2012 +0000
-
-    firmware: introduce device_cache/uncache_fw_images
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=4817b01a-9ff6-4aa0-8dfb-236b9505dee6
-
-AI-generated root cause summary:
-In drivers/base/firmware_loader/main.c, device_cache_fw_images() iterates over
-devices via dpm_for_each_dev() while holding dpm_list_mtx, and its callback
-dev_cache_fw_image() schedules __async_dev_cache_fw_image() using
-async_schedule_domain(). However, async_schedule_node_domain() falls back to
-executing the callback synchronously when its GFP_ATOMIC async_entry allocation
-fails or pending entries exceed MAX_WORK (32768). When executed synchronously
-under dpm_list_mtx, __async_dev_cache_fw_image() -> cache_firmware() ->
-request_firmware() -> firmware_fallback_sysfs() -> fw_load_from_user_helper()
-acquires umhelper_sem for reading via usermodehelper_read_trylock(), reversing
-the normal umhelper_sem -> dpm_list_mtx lock order seen when sysfs fallback
-calls device_add() -> device_pm_add(). Worse, without lockdep halting execution
-at down_read(&umhelper_sem), fw_load_from_user_helper() immediately proceeds
-into fw_load_sysfs_fallback() -> device_add() -> device_pm_add() and attempts to
-lock dpm_list_mtx recursively, causing a direct self-deadlock.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=e13826b05132a2315fc4
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+e13826b05132a2315fc4@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 37276a51f803 ("firmware: introduce device_cache/uncache_fw_images")
-
-R13: 0000000000000003 R14: 00007f2e08d808ff R15: 00007f2e08d809e9
- </TASK>
-(NULL device *): Direct firmware load for dvb-usb-dib0700-1.20.fw failed with error -2
-(NULL device *): Falling back to sysfs fallback for: dvb-usb-dib0700-1.20.fw
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz-executor277/6055 is trying to acquire lock:
-ffffffff901f3048 (umhelper_sem){++++}-{4:4}, at: usermodehelper_read_trylock+0xfc/0x2b0 kernel/umh.c:212
-
-but task is already holding lock:
-ffffffff90e56160 (dpm_list_mtx){+.+.}-{4:4}, at: device_pm_lock drivers/base/power/main.c:132 [inline]
-ffffffff90e56160 (dpm_list_mtx){+.+.}-{4:4}, at: dpm_for_each_dev+0x29/0xb0 drivers/base/power/main.c:2427
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #1 (dpm_list_mtx){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       device_pm_add+0x7d/0x350 drivers/base/power/main.c:156
-       device_add+0x4eb/0xb80 drivers/base/core.c:3748
-       fw_load_sysfs_fallback drivers/base/firmware_loader/fallback.c:86 [inline]
-       fw_load_from_user_helper drivers/base/firmware_loader/fallback.c:172 [inline]
-       firmware_fallback_sysfs+0x2dd/0xa50 drivers/base/firmware_loader/fallback.c:248
-       _request_firmware+0x1021/0x1750 drivers/base/firmware_loader/main.c:898
-       request_firmware_work_func+0xac/0x2d0 drivers/base/firmware_loader/main.c:1162
-       process_one_work kernel/workqueue.c:3522 [inline]
-       process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
-       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
-       kthread+0x38c/0x480 kernel/kthread.c:436
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #0 (umhelper_sem){++++}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
-       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
-       usermodehelper_read_trylock+0xfc/0x2b0 kernel/umh.c:212
-       fw_load_from_user_helper drivers/base/firmware_loader/fallback.c:157 [inline]
-       firmware_fallback_sysfs+0x16e/0xa50 drivers/base/firmware_loader/fallback.c:248
-       _request_firmware+0x1021/0x1750 drivers/base/firmware_loader/main.c:898
-       request_firmware drivers/base/firmware_loader/main.c:948 [inline]
-       cache_firmware drivers/base/firmware_loader/main.c:1346 [inline]
-       __async_dev_cache_fw_image+0x7e/0x2a0 drivers/base/firmware_loader/main.c:1460
-       async_schedule_node_domain+0xe1/0x120 kernel/async.c:215
-       async_schedule_domain include/linux/async.h:72 [inline]
-       dev_cache_fw_image+0x363/0x3e0 drivers/base/firmware_loader/main.c:1516
-       dpm_for_each_dev+0x56/0xb0 drivers/base/power/main.c:2429
-       device_cache_fw_images drivers/base/firmware_loader/main.c:1568 [inline]
-       fw_pm_notify+0x218/0x2d0 drivers/base/firmware_loader/main.c:1618
-       notifier_call_chain+0x1a5/0x3d0 kernel/notifier.c:86
-       notifier_call_chain_robust kernel/notifier.c:121 [inline]
-       blocking_notifier_call_chain_robust+0x85/0x100 kernel/notifier.c:398
-       pm_notifier_call_chain_robust+0x2c/0x60 kernel/power/main.c:172
-       snapshot_open+0x133/0x2a0 kernel/power/user.c:87
-       misc_open+0x2d5/0x350 drivers/char/misc.c:163
-       chrdev_open+0x4d9/0x600 fs/char_dev.c:413
-       do_dentry_open+0x80e/0x1360 fs/open.c:1010
-       vfs_open_consume+0x4a/0x350 fs/open.c:1141
-       do_open fs/namei.c:4973 [inline]
-       path_openat+0x1755/0x20e0 fs/namei.c:5138
-       do_file_open+0x23e/0x4a0 fs/namei.c:5167
-       do_sys_openat2+0x115/0x200 fs/open.c:1501
-       do_sys_open fs/open.c:1507 [inline]
-       __do_sys_openat fs/open.c:1523 [inline]
-       __se_sys_openat fs/open.c:1518 [inline]
-       __x64_sys_openat+0x138/0x170 fs/open.c:1518
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(dpm_list_mtx);
-                               lock(umhelper_sem);
-                               lock(dpm_list_mtx);
-  rlock(umhelper_sem);
-
- *** DEADLOCK ***
-
-locks held by syz-executor277/6055: 4, on CPU#0:
- #0: ffffffff90cdad40 (misc_mtx){+.+.}-{4:4}, at: misc_open+0x51/0x350 drivers/char/misc.c:125
- #1: ffffffff902012a0 (system_transition_mutex){+.+.}-{4:4}, at: lock_system_sleep+0x49/0x70 kernel/power/main.c:71
- #2: ffffffff9022a608 ((pm_chain_head).rwsem){++++}-{4:4}, at: blocking_notifier_call_chain_robust+0x65/0x100 kernel/notifier.c:397
- #3: ffffffff90e56160 (dpm_list_mtx){+.+.}-{4:4}, at: device_pm_lock drivers/base/power/main.c:132 [inline]
- #3: ffffffff90e56160 (dpm_list_mtx){+.+.}-{4:4}, at: dpm_for_each_dev+0x29/0xb0 drivers/base/power/main.c:2427
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 6055 Comm: syz-executor277 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
- down_read+0x45/0x320 kernel/locking/rwsem.c:1584
- usermodehelper_read_trylock+0xfc/0x2b0 kernel/umh.c:212
- fw_load_from_user_helper drivers/base/firmware_loader/fallback.c:157 [inline]
- firmware_fallback_sysfs+0x16e/0xa50 drivers/base/firmware_loader/fallback.c:248
- _request_firmware+0x1021/0x1750 drivers/base/firmware_loader/main.c:898
- request_firmware drivers/base/firmware_loader/main.c:948 [inline]
- cache_firmware drivers/base/firmware_loader/main.c:1346 [inline]
- __async_dev_cache_fw_image+0x7e/0x2a0 drivers/base/firmware_loader/main.c:1460
- async_schedule_node_domain+0xe1/0x120 kernel/async.c:215
- async_schedule_domain include/linux/async.h:72 [inline]
- dev_cache_fw_image+0x363/0x3e0 drivers/base/firmware_loader/main.c:1516
- dpm_for_each_dev+0x56/0xb0 drivers/base/power/main.c:2429
- device_cache_fw_images drivers/base/firmware_loader/main.c:1568 [inline]
- fw_pm_notify+0x218/0x2d0 drivers/base/firmware_loader/main.c:1618
- notifier_call_chain+0x1a5/0x3d0 kernel/notifier.c:86
- notifier_call_chain_robust kernel/notifier.c:121 [inline]
- blocking_notifier_call_chain_robust+0x85/0x100 kernel/notifier.c:398
- pm_notifier_call_chain_robust+0x2c/0x60 kernel/power/main.c:172
- snapshot_open+0x133/0x2a0 kernel/power/user.c:87
- misc_open+0x2d5/0x350 drivers/char/misc.c:163
- chrdev_open+0x4d9/0x600 fs/char_dev.c:413
- do_dentry_open+0x80e/0x1360 fs/open.c:1010
- vfs_open_consume+0x4a/0x350 fs/open.c:1141
- do_open fs/namei.c:4973 [inline]
- path_openat+0x1755/0x20e0 fs/namei.c:5138
- do_file_open+0x23e/0x4a0 fs/namei.c:5167
- do_sys_openat2+0x115/0x200 fs/open.c:1501
- do_sys_open fs/open.c:1507 [inline]
- __do_sys_openat fs/open.c:1523 [inline]
- __se_sys_openat fs/open.c:1518 [inline]
- __x64_sys_openat+0x138/0x170 fs/open.c:1518
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f2e08d30b5e
-Code: 08 0f 85 f5 e2 ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 90 41 57 41 56 4d 89 c6 41 55 4d 89 cd 41 54 55 53 48 83 ec 08
-RSP: 002b:00007ffce0c03958 EFLAGS: 00000246 ORIG_RAX: 0000000000000101
-RAX: ffffffffffffffda RBX: 0000555594126400 RCX: 00007f2e08d30b5e
-RDX: 0000000000080001 RSI: 00007f2e08d808ff RDI: ffffffffffffff9c
-RBP: 0000000000000002 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffce0c03ac0
-R13: 0000000000000003 R14: 00007f2e08d808ff R15: 00007f2e08d809e9
- </TASK>
+Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+> ---
+>  fs/ext4/extents.c | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
+> 
+> diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+> index b65b0261e..ccc92fa71 100644
+> --- a/fs/ext4/extents.c
+> +++ b/fs/ext4/extents.c
+> @@ -4685,6 +4685,19 @@ static int ext4_alloc_file_blocks(struct file *file, loff_t offset, loff_t len,
+>  			return ret;
+>  	}
+>  
+> +	/*
+> +	 * When zeroing and converting blocks to written extents beyond
+> +	 * i_disksize, ext4_update_inode_size() must be able to advance
+> +	 * i_disksize before removing the inode from the orphan list.
+> +	 * Sync any pending zeroed EOF block first so that
+> +	 * EXT4_STATE_DISKSIZE_GROW_PENDING does not defer the update.
+> +	 */
+> +	if (alloc_zero && new_size) {
+> +		ret = ext4_iomap_sync_zeroed_eof(inode, 0, LLONG_MAX);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  retry:
+>  	while (len_lblk) {
+>  		/*
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
