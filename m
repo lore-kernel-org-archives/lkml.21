@@ -1,68 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469293;
-	b=ieEhnUP1FmMOEoIkJHHPCpWCqruoclt6rsv5ouQqiq4iMYaTE9uFxlPMNuFP4W89tiZL
-	 igijvIcBd2x/hSY5KW/978Otjao4uTkyCseyynp+3LoLRRMavcKCCgDxuXa7ILunpgr9l
-	 Y7hTEjgKx9BCTX8cJ5glEP4gTz0kt3YbylPe+T7o8aEWlPXUr+W4ndwzryChFsNn6Vbfk
-	 7fM4Jv2X7BnFsqL4UGamxOa0Ibt5y3XsagqwKvaXccX+cITZmTHicQlP+VNeHoq+h+XA5
-	 IqzEizlR+0UwKbNyutyjuZtpcy+MPvkSes4HzUnDj6TP7yUJ+7D+ITWXWzrDiVnGsSQ==
+	t=1798469381;
+	b=dWY8b3oYh0knJf2Fdm/5UzfgQ+F3GRB5B5vdGMJxvWT/X5g7xqhn1JettAzTbkUDcuRT
+	 I7Fn/4z+oBWfR88mXVRORml13pDmQ4QxMDeg702R6AxC0kt7ooKJmjn6G68V8dJRJKVoL
+	 uKLN7/VfCm0rO7KW1bFNixCIbYbngyKkNXorWho/eSTRdG0EofXko6ZM15+3m6ucnIZDR
+	 aTUstY4vKqhPKwe7mcJ30hxT5R0HWQD/GUx+KxT079MvX/MPd+H05rWOz8jmPRhDmYU3K
+	 iwgRERMNsZoQy1JlcUo+L9S2CHwYZamKcNWph36KVyZui5N7oq1DybGIYD294dM8T0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469293;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gX0oYgSd8K47njeHnZNdV2lrFgz4VtSaodfG7LrX80I=;
-	b=hDhwWpxnEujqbzWH3fB41cp04O8P4Y18MfEz6IX5dzKOGBbBVxyELNyc9aZXt7po1uhS
-	 lHzSW9z1DHs032RN7IFttVOz6psHlqWaw5tV8LaM5WGG17cCnuA1nA+dom4hh5esgtUUu
-	 942pxJhsAV7qk1SSb8d3AO/nwPBKnewEuAAvMppNBDjP9oJgG3XfkK+g7zraCscjDhWej
-	 EPBugfUSenfN9FvKKTmVwHsmhAs6UJeqYcg7Jh8x5tE6A71SwQPciKxvjaweGhs6XZq8C
-	 ItHMvONRmfy+Es+TWoTdQVU7SxhFQHpi+saJC36bT+mPo4Gxogy0OaN//WR5u6OZaMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469381;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=Pzn30Zsx/i59l2Xm2o/6+QfptyNZ+0LaGvchi412ZaY=;
+	b=URgn5EpDjocAWl634KiY49hYMrgiAKL0Mlp8lc1is4K9I7ogdY2vwoXKR6uLAq+mmt4r
+	 sdS/nISa66O989wDz3oCcJnPTndNFEQZy9GbVl6qqe04sGBOTKrtFIQLIHFtie4/TGPNx
+	 xeRoqMti8XvYWp+QFAisG61W/D1CYV5QYKzJqfDLlXi8hnjbsFOAiDZuEtPHoLH0v0j6z
+	 pSdyPIqstsZPUQiKrQCqJous3OGyslnTKqw7sRDYowm6Y9muerK2jM5/PRImjcp5CHeYB
+	 qwnKy1ZW8LvWKUYevo3XS2SP+7O+Yq8A3yt2XnoKTkXscb2Wm+7uo8e5FSpuosl34dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RV+j680s;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSN7NQ6C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE16A606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:48:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE16A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A892606A31F;
+	Mon, 28 Dec 2026 14:49:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=RV+j680s
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=gX0oYgSd8K47njeHnZNdV2lrFgz4VtSaodfG7LrX80I=;
-	t=1798469292; x=2113829292; b=RV+j680skZeWWgqqGaBXzfr/mZDd1Qba1LO0xlzTvwL+wlx
-	5fccxodCmd6KVhbNMmlnCKrFKiis3dp6T/OQi+8Ibww0OXkOGSV6nwV/IsNduZxdQ9mrI0bnkuZxo
-	G7zsXh7AX87cRr61mFjXoY2PxS2joYaTWcWhB8PjXGviT/M523JbZsebIsnZaVeKUUEeG6yN4UDHF
-	1vX1Qzp/NNf5mySEUd/yd2YOQTEzsB8YgynT2i4kFg9dR9BFBHEFf/exUQuGUGG2EAt8fDcq7VBom
-	WMaGgE5fFglw81eyXZIGEZlGTfN1xpuhGcFr9b2rh4ePwT54Rm2Aj+phu8rXb+WQ==;
-Received: from [58.29.145.179] (helo=localhost)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <changwoo@igalia.com>)
-	id 1xiC19-0000000Akwz-3UlO;
-	Mon, 28 Dec 2026 15:48:08 +0100
-From: Changwoo Min <changwoo@igalia.com>
-To: tj@kernel.org,
-	void@manifault.com,
-	arighi@nvidia.com,
-	changwoo@igalia.com
-Cc: david.dai@linux.dev,
-	Gavin Guo <gavinguo@igalia.com>,
-	kernel-dev@igalia.com,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 2/2] sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
-Date: Mon, 28 Dec 2026 23:47:51 +0900
-Message-ID: <20261228144751.613288-3-changwoo@igalia.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261228144751.613288-1-changwoo@igalia.com>
-References: <20261228144751.613288-1-changwoo@igalia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSN7NQ6C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00B3C1F000D9;
+	Mon, 28 Dec 2026 14:49:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798469380;
+	bh=Pzn30Zsx/i59l2Xm2o/6+QfptyNZ+0LaGvchi412ZaY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iSN7NQ6CkUUxjGVNYay7UNIh2OGbsOv9ptCxRC0h5DaLsoNU/HDvQYSXsyqyOdJBQ
+	 dDXPecMe8BBe5eEUQOJtW9FkzjxE4tHK4BYyQk7aqxNDggURdYBsPkgmT4jUM0hfRd
+	 tvIndMELMz4ON9k30tYY+J1VFwTCwloMMHfsqz1VCenK5uNrc3NBlFUC20z5+iGN17
+	 mn8+NKsIrLhIrTnXnr26o+UCyl7+QLPENRYVet6HpZyYL4taR9uGgVH+EGyZHouWJP
+	 0cO7QXNiuUSFjG7Qf92rEFIzfdRzYZBleN15cXYnEoKVHfo2ItUU2cedtfMv8W8ouQ
+	 mdjzOuST7BKUw==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 8FBE9427A557; Mon, 28 Dec 2026 14:49:27 +0000 (GMT)
+Date: Mon, 28 Dec 2026 14:49:27 +0000
+From: Mark Brown <broonie@kernel.org>
+To: xingjian.du97@gmail.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: regulator: add Intersil ISL6271A
+Message-ID: <8c1d3532-6fe3-408a-a730-11d44c403ba0@sirena.org.uk>
+References: <20261227-b4-series-2-isl6271a-v1-0-5854436b4ab5@gmail.com>
+ <20261227-b4-series-2-isl6271a-v1-1-5854436b4ab5@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,115 +62,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="U8E+KHzIRhII+ok4"
+Content-Disposition: inline
+In-Reply-To: <20261227-b4-series-2-isl6271a-v1-1-5854436b4ab5@gmail.com>
+X-Cookie: Phasers locked on target, Captain.
 
-Show how a scheduler uses p->scx.bpf_priv. lookup_task_ctx() runs in most
-qmap callbacks and costs a task storage lookup each time. qmap_init_task()
-now sets the task_ctx arena pointer in its args, which the kernel installs
-when the task switches to qmap, and lookup_task_ctx() takes it with
-scx_bpf_task_priv(), falling back to task storage otherwise.
 
-scx_bpf_task_priv() returns 0 for a task that isn't on qmap, e.g. one
-that has moved to a sub-sched. So the context lookup_task_ctx() returns
-is always qmap's, also without the task's rq lock. As with task storage,
-a lockless lookup can still race with qmap_exit_task().
+--U8E+KHzIRhII+ok4
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Suggested-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Changwoo Min <changwoo@igalia.com>
-Reviewed-by: Andrea Righi <arighi@nvidia.com>
----
- tools/sched_ext/scx_qmap.bpf.c | 27 ++++++++++++++++++---------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+On Sun, Dec 27, 2026 at 11:38:52PM -0500, Xingjian Du via B4 Relay wrote:
+> From: Xingjian Du <xingjian.du97@gmail.com>
+>=20
+> Add a YAML Device Tree binding schema for the Intersil ISL6271A I2C
+> voltage regulator used with Intel/Marvell PXA27x SoCs.
 
-diff --git a/tools/sched_ext/scx_qmap.bpf.c b/tools/sched_ext/scx_qmap.bpf.c
-index 3951f1f6e3c6..abd6cec42140 100644
---- a/tools/sched_ext/scx_qmap.bpf.c
-+++ b/tools/sched_ext/scx_qmap.bpf.c
-@@ -9,6 +9,7 @@
-  * - BPF arena for scheduler state.
-  * - Core-sched support.
-  * - Hierarchical sub-scheduling: delegating cpus to child cgroup schedulers.
-+ * - Caching the per-task context in p->scx.bpf_priv.
-  *
-  * scx_qmap is often used to exercise sched_ext features as they land. It is
-  * coupled with the kernel it ships with and uses its sched_ext interfaces
-@@ -256,12 +257,22 @@ static s32 pick_direct_dispatch_cid(struct task_struct *p, s32 prev_cid,
-  */
- #define QMAP_TOUCH_ARENA() do { asm volatile("" :: "r"(&arena)); } while (0)
- 
-+/*
-+ * qmap_init_task() caches @p's task_ctx in p->scx.bpf_priv, so that
-+ * lookup_task_ctx() takes a few loads instead of a task storage lookup.
-+ * scx_bpf_task_priv() returns 0 unless @p is on this sched, e.g. when @p has
-+ * moved to a sub-sched, and the lookup then falls back to task storage.
-+ */
- static task_ctx_t *lookup_task_ctx(struct task_struct *p)
- {
- 	struct task_ctx_stor_val *v;
-+	u64 priv = scx_bpf_task_priv(p);
- 
- 	QMAP_TOUCH_ARENA();
- 
-+	if (priv)
-+		return (task_ctx_t *)priv;
-+
- 	v = bpf_task_storage_get(&task_ctx_stor, p, 0, 0);
- 	if (!v || !v->taskc)
- 		return NULL;
-@@ -650,13 +661,12 @@ void BPF_STRUCT_OPS(qmap_dequeue, struct task_struct *p, u64 deq_flags)
- 	}
- }
- 
--static void update_core_sched_head_seq(struct task_struct *p)
-+static void update_core_sched_head_seq(struct task_struct *p,
-+				       task_ctx_t *taskc)
- {
- 	int idx = weight_to_idx(p->scx.weight);
--	task_ctx_t *taskc;
- 
--	if ((taskc = lookup_task_ctx(p)))
--		qa.core_sched_head_seqs[idx] = taskc->core_sched_seq;
-+	qa.core_sched_head_seqs[idx] = taskc->core_sched_seq;
- }
- 
- /*
-@@ -857,7 +867,7 @@ void BPF_STRUCT_OPS(qmap_dispatch, s32 cid, struct task_struct *prev)
- 			if (taskc->highpri)
- 				__sync_fetch_and_sub(&qa.nr_highpri_queued, 1);
- 
--			update_core_sched_head_seq(p);
-+			update_core_sched_head_seq(p, taskc);
- 			__sync_fetch_and_add(&qa.nr_dispatched, 1);
- 
- 			scx_bpf_dsq_insert(p, SHARED_DSQ, slice_ns, 0);
-@@ -1059,6 +1069,7 @@ s32 BPF_STRUCT_OPS_SLEEPABLE(qmap_init_task, struct task_struct *p,
- 		return -ENOMEM;
- 	}
- 	v->taskc = taskc;
-+	scx_init_task_args_set_priv(args, (u64)taskc);
- 	return 0;
- }
- 
-@@ -1124,17 +1135,15 @@ void BPF_STRUCT_OPS(qmap_dump_cid, struct scx_dump_ctx *dctx, s32 cid, bool idle
- 
- void BPF_STRUCT_OPS(qmap_dump_task, struct scx_dump_ctx *dctx, struct task_struct *p)
- {
--	struct task_ctx_stor_val *v;
- 	task_ctx_t *taskc;
- 
- 	QMAP_TOUCH_ARENA();
- 
- 	if (suppress_dump)
- 		return;
--	v = bpf_task_storage_get(&task_ctx_stor, p, NULL, 0);
--	if (!v || !v->taskc)
-+	taskc = lookup_task_ctx(p);
-+	if (!taskc)
- 		return;
--	taskc = v->taskc;
- 
- 	scx_bpf_dump("QMAP: force_local=%d core_sched_seq=%llu",
- 		     taskc->force_local, taskc->core_sched_seq);
--- 
-2.98.0
+Please submit patches using subject lines reflecting the style for the
+subsystem, this makes it easier for people to identify relevant patches.
+Look at what existing commits in the area you're changing are doing and
+make sure your subject lines visually resemble what they're doing.
+There's no need to resubmit to fix this alone.
 
+--U8E+KHzIRhII+ok4
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazJ29wAKCRAv73Ows9A4
+ie2uAQDW7HOWcz4UKjO0XvUNHLNcEpGHk3mbumFq1VjtHMBpLQD9GGPxo68R/JNA
+/2a3D6fAwaHv6GI3yATyZeIRJZMAdwI=
+=uSaD
+-----END PGP SIGNATURE-----
+
+--U8E+KHzIRhII+ok4--
