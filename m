@@ -1,66 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798449246;
-	b=1AGXVnhOR5u64b2EqsDtgIW7XKVrIXBY1R7WrSl9w0rgUJs1OIG2nRKspJiM7poCjy/m
-	 OMJI1l7d7Pmp1PdmMNBkbsU/3b+yeZKF7KgiHk0ClCnirBxcBvmF4Czsd9a5ERtAWmfeB
-	 GTqBDW/qbsJ1g1ABl4kf+ZCcOsJxr/0WMXsfPd3IcoamKs+MN8tgKtZxhC7R4hkYAR0lQ
-	 VaMWZLJHSXdW0QPHmJofWtW6I9aK5nmRkYYvK7SdXZrWmJot/68xPBEbs8KzBAkWqQgFI
-	 xHTsSkEgFQzaHotMiKDRTAkPPlbpbZPUNsMrYSocixkFAT/+AJGOBEwLDcEqvrW9xHw==
+	t=1798449275;
+	b=obKIsmgtLodyo4zjs+wryL3cB+kIYovirYDsyv5PJTiWmjIBTn/uYf0oHb2AwJOLmD+i
+	 BzDYd8OjWxl9pAuyH+JtXopNRrBn2PaqGJEuv086FdBFiEf2zT6XvKIxI0e1f7/Y2WVoS
+	 rnHxDagN4upnBXFMRwxdh5kLzxBzbz57vTL0QbCiEWmA8tBykAjYhySZM09j9HBUjOaL0
+	 H2VZXd0nGToqHh8AwL90V7t0VXVKUaT5hVAgud03kT6ruPv1Cpy9obcfIdqmBwhaykrbb
+	 tlT8QfRQPMANFbW7WKJxDOZ1JGHGMonVR9wT9S1KInRUve5a9V6DpoB1hxXEzMBbF5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798449246;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XBRPlCsMOgNJOUUHJRxHb4zsC9WpztE/ceLPttc081k=;
-	b=k0bDOnYoE2WF9rDMrQ+q2eq2EtWabLs6nnjMU74bUDyhUfHrYOw2b8m8p3f7KDvfQE/4
-	 k6WrVqNkvLOkIxx8xXcDSqgA9bfXIeLl3eUGMuYOhtCYK89HSW6mIheiCTnut7D+rT7SB
-	 u/0WQP8Dz8On9lS31RE9+2WqKISwh8DNdhLH9q4uZ1Wpyx53NZPHLfs4G8efCifE8+bwM
-	 ZZ/vaSeVK9Kh1d2zkDSqIX2iMj+Ldp4MN0iBnBPP7TYbb7n1Zo+TUnpN4MVDFhpbsMaMM
-	 yIY/2XVVF+Z5mvTqe051i5+ChhCP3qCw20NiOByFC5v4u3PRkJ3Ch4Hgat5W6eqLiHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449275;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=c/MyqkeyPqt54dlclOcssIvBJaybF2T4detADYATG64=;
+	b=JEUX2k29PbkQqs1XFsWghVHD01QSngi5NyZO8mtSHL4OpFHfe41lto7lnTqXSo23IsJQ
+	 AOzrOjwL4djrCa7vMhQNsqPxoGDKNXCI7vz0bnwmvzwLqpnsWKjukIPPESxpuZYle4x2c
+	 TyL2A7Ot/wZ0KehrF+WVaDVHDq5TI6Ju8dGwk4M1MiLUKj3p+8HjQyJSukN4jPUa7qL8e
+	 WPDIv6OYgwi/6BHpiYYvHfPILDbXdYJtPw+Fgw2VEEHo17KcdznZiiM+Jwm9L44AOnzkE
+	 OS8HWmsc5gd1SaXzgOcoM6z/18GJRqR4tBF3sgZ7fxdXl+Vjqj2iLrbtyDpawRVVOBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DgtBXVEz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="KWWHKG/T";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A62E7606A31F;
-	Mon, 28 Dec 2026 09:14:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A62E7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 04afd540029f11f29a56ed5b684f684d-20261228
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:8fdc7195-0341-4c28-9e3b-16e0b9e3af00,IP:0,U
-	RL:0,TC:0,Content:0,EDM:-20,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-20
-X-CID-META: VersionHash:7db8b62,CLOUDID:a5b9639d10eb37432f54d64720f08300,BulkI
-	D:nil,BulkQuantity:0,SF:102|850|865|898,TC:nil,Content:0|15|50|99,EDM:1|19
-	|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA
-	:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 04afd540029f11f29a56ed5b684f684d-20261228
-X-User: fuqingshuang@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <fuqingshuang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 239050343; Mon, 28 Dec 2026 17:14:00 +0800
-From: Qingshuang Fu <fuqingshuang@kylinos.cn>
-To: Yu Kuai <yukuai@fygo.io>,
-	Jens Axboe <axboe@kernel.dk>,
-	Paolo Valente <paolo.valente@linaro.org>
-Cc: linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Qingshuang Fu <fuqingshuang@kylinos.cn>
-Subject: [PATCH] block, bfq: fix unit mismatch of bfq_slice_idle in injection condition
-Date: Mon, 28 Dec 2026 17:13:55 +0800
-Message-Id: <20261228091355.69280-1-fuqingshuang@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB630606A685
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:14:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB630606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DgtBXVEz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KWWHKG/T
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS8BGSS197067
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:14:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=c/MyqkeyPqt54dlclOcssI
+	vBJaybF2T4detADYATG64=; b=DgtBXVEzvG2R1Y9KLRGEv/YULtk5XMn+I8ia/W
+	GqcNIJw6v8XtUfY/dp4RaXC35QSizTE9bUM5Egj8Uun+5rXi/nDcO6QqE37TS6Yl
+	ZAZBsviGBmMle8bjlsu2T9Ee2adnX/rYD0MmMeQjoxLelbaD/Wcl4Dc5UW0n0QCO
+	77XGTiJZWX0d+qhBhCuTJxIEDwX8+HRET9bVE10TNLnO4hKEIhwgtQP5xcb5vmVG
+	ahOkvjJeRHEZGpORkcT2SKz+ln8hx4ix2KXD6txEG4o+d302mqLDwvcyhgR/Mb2z
+	8qcaeUCQmJDp6AZpHTTf/JG0whWxbUlozHuNm/ZO33qdvAFQ==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jum1rr62g-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:14:33 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f82255c3ecso10332725ad.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 01:14:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798449272; x=1799054072; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=c/MyqkeyPqt54dlclOcssIvBJaybF2T4detADYATG64=;
+        b=KWWHKG/TmyjS8D0UezHSkopcGQnLHq0NvyYJYZ+UdDexhuH6dA04K8WdaV8dRd/Rh9
+         ZygjsxfxDaJBGjwmN3TXucJqdA/U+Gx+JJAGOuwIFFwCEVTxSwhLodFVR9KTgk0KxTal
+         84t/rpZcOeriBr4I/xK4cHU10PdUgkdpNrHRwUnwWpE1DNYE9Qya70a2T4M7ykLBtU2t
+         BIbVPQMOUa0uKUmO/U86VPDycLHAGjpUxWFfRCRAYiIuFogR+g3xD9n88lCw34izijzs
+         q2JbaRhJuDj45JweJz/LLeQZHi5cv8J03FK07sKSYYz0z4lwCDFeMsiqaohSAcV2qGHh
+         QlQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798449272; x=1799054072;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=c/MyqkeyPqt54dlclOcssIvBJaybF2T4detADYATG64=;
+        b=BLCPBf3GbqUCUFRWkUoipvvG+3gdBcfrBnviqxnnztGqz2iT+A8zrDX+wK71k7pp6b
+         hNvGdA9+2I4sfgiDjq/QW3VA5vag4JWUtSv88GHddF4FTc/vFhPzZRpIfYCDTBlusU0P
+         bs34TI1qqL8cwYbkR63KMtecNo2drhqLeUoEingLTr5Gyuyb1IL9CWkbGERWBxKBAcjP
+         nUnTJlYQkoZgmLjCtwUl8neKeGP112Ld9/6jMFoZGhFJgBP+yixKELNv5yNXdFnAp7YN
+         skj1fS9i3/SBHG4ZH14Nw9i40dG4aD9lgx3bsDmWQT2T3/mdXc9X/SglO3qOWHNuoq6Y
+         cSqQ==
+X-Forwarded-Encrypted: i=1; AL+hErEaE/Clc5rsr4Zqt0sNqDneCu/B/0YfkDb9RKbhIkuO3gcelqxDAirnP7QhJKrxMKFHZ7fpy7N5YMlXY2Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH5XjgAJMs5YqdzbOg1PPLrAu39ZP+BNomBTHHmSikqmnBZzkRL
+	0VoNwsoFOjIT235vojt1rJe4OnYaM+PX5EicgNUJAohm2XKKBXm9Vv1MF6yA/SK3cVVkBU9ecHu
+	9T6Nkd+xCaxvq3q5fb/Q4pN5LgZ8U6moLKjOj6ek/lvV6VN2lK7vMXq3VDcvadt0X+ME=
+X-Gm-Gg: AZFdTZfHDirQTnQ7P13KQLCsPMdZQhYyGJZ73JlkjBIy0uQt8VX77hqg17ZM6oUYhPv
+	Kbpyt5QGGdQw9QwuSG53J5gcJ3q+ugRlatguf5FV6aJI1XSU4p1SekfxBsYV2KmRpAU7jXk4s56
+	6RiBcVVWayVhmJLP5wSOdsrLYfZidyUWZW9uV2uD/BQYsPu7zkvy6an4kO68H6xC56rg8EyZ7Mb
+	s+qlVZUWE0FjXltpyHkenzOmU7imNEd/8+HVKPhFHMW98ccaRi3eCoAPD5yV2a7Mp56ppyir3Qu
+	tpUg6JaFrpY3uoBtNuWPbOxJCepXuAbn2u6KDEPIC93uYspRI5SxaYH+/EthsWybjQoyY50UxVX
+	BegHeaXiDD+jU1nNLb4RgYpyYuLxXA9Z4KUlrqoy9XTWp1kunU+8qUnuXIUtZ0Loa9tVswVfiXz
+	27ZCzV5d8+3m8=
+X-Received: by 2002:a17:902:d489:b0:2f8:28ea:abc9 with SMTP id d9443c01a7336-2f828eaae09mr17759485ad.49.1798449272282;
+        Mon, 28 Dec 2026 01:14:32 -0800 (PST)
+X-Received: by 2002:a17:902:d489:b0:2f8:28ea:abc9 with SMTP id d9443c01a7336-2f828eaae09mr17759255ad.49.1798449271817;
+        Mon, 28 Dec 2026 01:14:31 -0800 (PST)
+Received: from hu-mahap-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f792a6050dsm103755895ad.5.2026.12.28.01.14.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 01:14:31 -0800 (PST)
+From: Mahadevan P <mahadevan.p@oss.qualcomm.com>
+Date: Mon, 28 Dec 2026 14:44:25 +0530
+Subject: [PATCH v2] drm/msm/dpu: program the source split order for split
+ planes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,45 +115,239 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261228-pipe_order-v2-1-c85a42e00663@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAHAoMmsC/03M0QrCIBTG8VcZ5zqHWqR21XvECNOzdqBN05Ji7
+ N2z0UU3B/4Hvt8MGRNhhkMzQ8JCmcJUQ24acIOdrsjI1wbJ5V5wblikiOeQPCamldVbJZR1Owd
+ 1EBP29FqxU1d7oPwI6b3aRXy/P0bwf6YIxpnx+uKl6b3S9hhybu9Pe3NhHNt6oFuW5QPNXCwTq
+ wAAAA==
+X-Change-ID: 20261009-pipe_order-87a83717ac4c
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+        Mahadevan P <mahadevan.p@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798449267; l=7447;
+ i=mahadevan.p@oss.qualcomm.com; s=20250923; h=from:subject:message-id;
+ bh=9kk8jGwnbRhIuWKOYjhe8FztM4+Szk0iNIU0GJAXZ64=;
+ b=E0c8hCF9Ra/6bM++cWcJ+I4fDGwbVWOKgMyAb2ZzmKWaoFV/1hUJrVVWDboNKjSn4NCRrRDLC
+ MXgo+LqI+FKDMPxvlnpDOGZTLx19yCW62ls/3T8FoIEtRqtyyt4j59T
+X-Developer-Key: i=mahadevan.p@oss.qualcomm.com; a=ed25519;
+ pk=wed9wuAek0VbCYfkANx7ujIG4VY0XfCYrffFKPN2p0Y=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzNSBTYWx0ZWRfX9BlnNq1Kbiir
+ ApaZL9uGVf+14X2QRRa99L7gT1wDUUO7oqob25gdSKpW97KBf7bC4sOgF0771s2jpEWNauCQ00M
+ LtUsYat79yOB8dStwvFt+MyT68I3c5r6VGeHbyaej2CijG/RmMQJFtodrmmpIhALO7BBth4JMx2
+ xqobPlFXAUia8oA3X3XW5j2psGXK8IzSVwjuuNYss4C+GBOAg8Kul7vkvWvgvQ+xdUFQER/j5Ne
+ WtSJkRz/YaJOFvBqALO0/ME99APHOdbgzQCGI5gQFxdOszu8+CxlMmrNFMLEJWSjb/jenxklVcB
+ jqfkuzkPpV9ZJanvuG1m4KxGDrmjWglrRg1KU8bh8PbKQTuyASi0K6MqV9M0aKtjXo9q03JOYs/
+ /X1sZRF/gOVqX5q31yDAslyoH9G/IC6BGytfJCy6bH2HHlyie9pjjgmnmmaPDY2+in3UKB/WAiH
+ /9yajhKo67dDUeJCBcw==
+X-Proofpoint-ORIG-GUID: kr-w8cvSgq7PXBxO5mlKbDA7WwgVYZdz
+X-Proofpoint-GUID: kr-w8cvSgq7PXBxO5mlKbDA7WwgVYZdz
+X-Authority-Analysis: v=2.4 cv=c4Q+0h9l c=1 sm=1 tr=0 ts=6b322879 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=XttN6H78xPIpn3cBbjsA:9 a=QEXdDO2ut3YA:10
+ a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzNSBTYWx0ZWRfXz5Li4x2ojmfa
+ 4JE9CywgMwthwK9c00qc84wrY2db7L2xpHNWLBju9f/xVR9ug324QztRE24e5k4PpVSYJh9UuOc
+ y0/wKgpu6oaRpzZPx665f8/pp4Q1fZ8=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 lowpriorityscore=0 priorityscore=1501 impostorscore=0
+ suspectscore=0 bulkscore=0 adultscore=0 spamscore=0 malwarescore=0
+ clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612280035
 
-In bfq_choose_bfqq_for_injection(), the idle-timeout check reads:
+Program SRC_SPLIT_ORDER during mixer setup using the pipe index. Set
+it for the right source at an odd index and clear it for left and
+unsplit sources at even indices.
 
-    time_is_before_eq_jiffies(bfqd->last_idling_start_jiffies +
-                              bfqd->bfq_slice_idle)
+Add the SSPP operation for both the DPU 5.0 through 12.x register
+layout and the DPU 13.x REC0/REC1 banks.
 
-bfqd->last_idling_start_jiffies is in jiffies, but bfqd->bfq_slice_idle
-is in nanoseconds (default: NSEC_PER_SEC / 125, i.e. 8 ms).  Adding a
-nanosecond value directly to a jiffies counter makes the right-hand
-side millions of jiffies in the future, so the comparison is virtually
-always false.  Consequently the "temporarily raise inject limit to one
-request" fallback is dead code, and the drive may waste bandwidth when
-the baseline total service time has not yet been sampled.
-
-Convert bfqd->bfq_slice_idle to jiffies with nsecs_to_jiffies(), as is
-already done elsewhere in the same file (e.g. bfq_bfqq_softrt_next_start).
-
-Fixes: 2341d662e9a2 ("block, bfq: tune service injection basing on request service times")
-Signed-off-by: Qingshuang Fu <fuqingshuang@kylinos.cn>
+Fixes: 8c62a31607f6 ("drm/msm/dpu: allow using two SSPP blocks for a single plane")
+Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
 ---
- block/bfq-iosched.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v2:
+- Drop the pre-DPU-5 SSPP priority patch, which has already been applied.
+- Use the odd pipe index to identify the right source instead of comparing destination
+  rectangles. (Dmitry)
+- Squash the SSPP operation, mixer programming, and DPU 13.x support into one fix. (Dmitry)
+- Link to v1: https://lore.kernel.org/r/20261010-pipe_order-v1-0-9d8bd29fd78a@oss.qualcomm.com
+---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c        |  6 +++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.c     | 35 +++++++++++++++++++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.h     | 11 ++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp_v13.c | 14 ++++++++++
+ 4 files changed, 66 insertions(+)
 
-diff --git a/block/bfq-iosched.c b/block/bfq-iosched.c
-index b21ddba30df1..12b94e4f38bf 100644
---- a/block/bfq-iosched.c
-+++ b/block/bfq-iosched.c
-@@ -4681,7 +4681,7 @@ bfq_choose_bfqq_for_injection(struct bfq_data *bfqd)
- 	if (limit == 0 && in_serv_bfqq->last_serv_time_ns == 0 &&
- 	    bfq_bfqq_wait_request(in_serv_bfqq) &&
- 	    time_is_before_eq_jiffies(bfqd->last_idling_start_jiffies +
--				      bfqd->bfq_slice_idle)
-+				      nsecs_to_jiffies(bfqd->bfq_slice_idle))
- 		)
- 		limit = 1;
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+index b6ef9746c2fb..3d35b6938d95 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+@@ -443,10 +443,13 @@ static void _dpu_crtc_blend_setup_mixer(struct drm_crtc *crtc,
+ 	struct drm_plane_state *state;
+ 	struct dpu_crtc_state *cstate = to_dpu_crtc_state(crtc->state);
+ 	struct dpu_plane_state *pstate = NULL;
++	struct dpu_sw_pipe *pipe;
+ 	const struct msm_format *format;
+ 	struct dpu_hw_ctl *ctl = mixer->lm_ctl;
+ 	u32 lm_idx, stage, i, pipe_idx, head_pipe_in_stage, lms_in_pair;
+ 	bool bg_alpha_enable = false;
++	bool src_split = test_bit(DPU_MIXER_SOURCESPLIT,
++				  &mixer->hw_lm->cap->features);
+ 	DECLARE_BITMAP(active_fetch, SSPP_MAX);
+ 	DECLARE_BITMAP(active_pipes, SSPP_MAX);
  
+@@ -475,6 +478,9 @@ static void _dpu_crtc_blend_setup_mixer(struct drm_crtc *crtc,
+ 				pipe_idx = i + head_pipe_in_stage;
+ 				if (!pstate->pipe[pipe_idx].sspp)
+ 					continue;
++				pipe = &pstate->pipe[pipe_idx];
++				if (src_split && pipe->sspp->ops.setup_src_split_order)
++					pipe->sspp->ops.setup_src_split_order(pipe, pipe_idx & 1);
+ 				lms_in_pair = min(cstate->num_mixers - (stage * PIPES_PER_STAGE),
+ 						  PIPES_PER_STAGE);
+ 				set_bit(pstate->pipe[pipe_idx].sspp->idx, active_fetch);
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.c
+index b5e50fc1916f..f6ec883f9066 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.c
+@@ -84,6 +84,7 @@
+ #define MDSS_MDP_OP_IGC_EN                 BIT(16)
+ #define MDSS_MDP_OP_FLIP_UD                BIT(14)
+ #define MDSS_MDP_OP_FLIP_LR                BIT(13)
++#define MDSS_MDP_OP_SRC_SPLIT_ORDER        BIT(4)
+ #define MDSS_MDP_OP_BWC_EN                 BIT(0)
+ #define MDSS_MDP_OP_PE_OVERRIDE            BIT(31)
+ #define MDSS_MDP_OP_BWC_LOSSLESS           (0 << 1)
+@@ -260,6 +261,38 @@ static void dpu_hw_sspp_setup_format(struct dpu_sw_pipe *pipe,
+ 				 ubwc_ctrl_off, ubwc_error_off);
+ }
+ 
++void dpu_hw_setup_src_split_order_impl(struct dpu_hw_sspp *ctx,
++				       u32 op_mode_off, bool right)
++{
++	u32 opmode;
++
++	opmode = DPU_REG_READ(&ctx->hw, op_mode_off);
++	if (right)
++		opmode |= MDSS_MDP_OP_SRC_SPLIT_ORDER;
++	else
++		opmode &= ~MDSS_MDP_OP_SRC_SPLIT_ORDER;
++
++	DPU_REG_WRITE(&ctx->hw, op_mode_off, opmode);
++}
++
++static void dpu_hw_sspp_setup_src_split_order(struct dpu_sw_pipe *pipe,
++					      bool right)
++{
++	struct dpu_hw_sspp *ctx = pipe->sspp;
++	u32 op_mode_off;
++
++	if (!ctx)
++		return;
++
++	if (pipe->multirect_index == DPU_SSPP_RECT_SOLO ||
++	    pipe->multirect_index == DPU_SSPP_RECT_0)
++		op_mode_off = SSPP_SRC_OP_MODE;
++	else
++		op_mode_off = SSPP_SRC_OP_MODE_REC1;
++
++	dpu_hw_setup_src_split_order_impl(ctx, op_mode_off, right);
++}
++
+ void dpu_hw_setup_format_impl(struct dpu_sw_pipe *pipe, const struct msm_format *fmt,
+ 			      u32 flags, struct dpu_hw_sspp *ctx, u32 op_mode_off,
+ 			      u32 unpack_pat_off, u32 format_off, u32 ubwc_ctrl_off,
+@@ -636,6 +669,8 @@ static void _setup_layer_ops(struct dpu_hw_sspp *c,
+ 	c->ops.setup_sourceaddress = dpu_hw_sspp_setup_sourceaddress;
+ 	c->ops.setup_solidfill = dpu_hw_sspp_setup_solidfill;
+ 	c->ops.setup_pe = dpu_hw_sspp_setup_pe_config;
++	if (mdss_rev->core_major_ver >= 5)
++		c->ops.setup_src_split_order = dpu_hw_sspp_setup_src_split_order;
+ 
+ 	if (test_bit(DPU_SSPP_QOS, &features)) {
+ 		c->ops.setup_qos_lut = dpu_hw_sspp_setup_qos_lut;
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.h
+index 69d68cc916b2..9b9ea2e00a00 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.h
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp.h
+@@ -236,6 +236,14 @@ struct dpu_hw_sspp_ops {
+ 
+ 	void (*setup_multirect)(struct dpu_sw_pipe *pipe);
+ 
++	/**
++	 * @setup_src_split_order: program the position of the pipe within
++	 *                         a source split pair
++	 * @pipe: Pointer to pipe context
++	 * @right: true if the pipe fetches the right half of the pair
++	 */
++	void (*setup_src_split_order)(struct dpu_sw_pipe *pipe, bool right);
++
+ 	/**
+ 	 * @setup_sharpening: setup sharpening
+ 	 * @ctx: Pointer to pipe context
+@@ -349,6 +357,9 @@ void dpu_hw_setup_multirect_impl(struct dpu_sw_pipe *pipe,
+ 				 struct dpu_hw_sspp *ctx,
+ 				 u32 op_mode_off);
+ 
++void dpu_hw_setup_src_split_order_impl(struct dpu_hw_sspp *ctx,
++				       u32 op_mode_off, bool right);
++
+ void dpu_hw_setup_format_impl(struct dpu_sw_pipe *pipe, const struct msm_format *fmt,
+ 			      u32 flags, struct dpu_hw_sspp *ctx,
+ 			      u32 op_mode_off, u32 unpack_pat_off, u32 format_off,
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp_v13.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp_v13.c
+index f8f96ad971d7..bdf1201d8134 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp_v13.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_sspp_v13.c
+@@ -149,6 +149,19 @@ static void dpu_hw_sspp_setup_format_v13(struct dpu_sw_pipe *pipe,
+ 				 unpack_pat_off, format_off, ubwc_ctrl_off, ubwc_err_off);
+ }
+ 
++static void dpu_hw_sspp_setup_src_split_order_v13(struct dpu_sw_pipe *pipe,
++						  bool right)
++{
++	struct dpu_hw_sspp *ctx = pipe->sspp;
++	u32 offset;
++
++	if (!ctx)
++		return;
++
++	offset = dpu_hw_sspp_calculate_rect_off(pipe->multirect_index, ctx);
++	dpu_hw_setup_src_split_order_impl(ctx, offset + SSPP_REC_SRC_OP_MODE, right);
++}
++
+ static void dpu_hw_sspp_setup_pe_config_v13(struct dpu_hw_sspp *ctx,
+ 					    struct dpu_hw_pixel_ext *pe_ext)
+ {
+@@ -299,6 +312,7 @@ void dpu_hw_sspp_init_v13(struct dpu_hw_sspp *c,
+ 	c->ops.setup_sourceaddress = dpu_hw_sspp_setup_sourceaddress_v13;
+ 	c->ops.setup_solidfill = dpu_hw_sspp_setup_solidfill_v13;
+ 	c->ops.setup_pe = dpu_hw_sspp_setup_pe_config_v13;
++	c->ops.setup_src_split_order = dpu_hw_sspp_setup_src_split_order_v13;
+ 
+ 	if (test_bit(DPU_SSPP_QOS, &features)) {
+ 		c->ops.setup_qos_lut = dpu_hw_sspp_setup_qos_lut_v13;
 
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261009-pipe_order-87a83717ac4c
+
+Best regards,
 -- 
-2.25.1
+Mahadevan P <mahadevan.p@oss.qualcomm.com>
 
