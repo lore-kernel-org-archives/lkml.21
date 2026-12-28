@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798472975;
-	b=5YJ2cbQOSpjyy2V2NneHu1k0Sqs9QJ8W1jei5P/rC/xFQnu+OeSPzCNLhlw6Y30WCElU
-	 gYVgjF1k8DyFQKy4kkmxYFHAClQtae54Yui2L7MAf9v6Y6TuDvCX/Arr3IPY8MsCQd7Cl
-	 abf0lidzfziR0n+ZxW0Oi7YZ3rQ9T/uCG7SrtIrDZcVUK+7n7t4PO2G4v2BZpabxWPwrP
-	 xCX5FQheZj/CKBLFApyhngeSdxH0aG4/ibSZ3V9q+y5ze8wlLKGT2/IEDJy9o5X5MaC2t
-	 L7lUm8J8nhxxYcvQExBlehlgufW8Kzr4qn7Bw1FV85W7sOk6lWlAyanO+iWSV2KyxGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798472975;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=4hMqy72u1LLX8E3oOVHYAb5Frx/2e4bHaYKS03oeZiQ=;
-	b=4wqawoA9AA4d7SCQk7vSSrlxOMMWCq6ue7S1IncDvs28zGgyLDmnFNQ7BAFVS0m/zk1o
-	 R7dphQsgRnhQrVUYCR4ve4pTBTWvX+B6zvdDulEr9Y6L00tj9DaygI60EZfMHghoflXlP
-	 iTVY3j4MwoDb0rOtYEhv1N9MAv8jK4dOUlkzyMleI0xVcFP05wIuSbCxKT8XF0q/kLbnP
-	 ScBZpPFmp2ZnylIzCzZcJriW4oaRSiwDsST53tOOMlq0AJ/7JcSRuHMeXr3J9HOu0GbMB
-	 z2HzSplWj5YM4hcudyy6IMa5f+/EAiBaXJAo54Qso3kwR3NyQwBSF4sgSKOy6u9qX9g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MM8j3pxO;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798473380;
+	b=y/JDmzHyQ0wq/Gif34fOnthOP1pV59OTmhe+IUaEyhhcXPKvr5A3ed93xeoMks3ntcgP
+	 +rb2897URuEMQgpsIephreWA2+s6r1QI4GNziXGcSTd8UsvvivgBXkjhJ7NXNW69wXxb5
+	 pByiPBI0alKSxhFsvHgm2fK7FRurVBl2jLlzLshlLhL1SwtmNwGEzVYc4YT5fWWwZPX1K
+	 G9dryJVFIeCTesK3PqIU6xu1baIECwqPK9Bug8zfFhxvRv/o/o0Irymzptn9UfoDK8Bkq
+	 i890XznGUpAY/lum+hM4HWjAFvJKVwKH9GJZIlP5SmWCln7BQf+NBgfdLPc+1ULtR1w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798473380;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yYWmCxDaF1zENtHygh4kP8gBdh1BnXdB7rz4MX58Czg=;
+	b=Zkbe01bor6BTe9Vj5kNKykIIMUj0vgT0KIDBLWYBn1j3J47nC97/iNdkiJ0Y541o6Z1Z
+	 xVXsjbN1pdfesS+DOqkXA6Pc59aSklACy2zQwEPwJyko8PRo8n5Jvbh03vWwAjbG3JF7L
+	 3I9ek7DPr/PJeTlgfWcRbqjtvj/dBtWflbq0UlbzituSjsflkApjSPp0q8vFXM/wf12AE
+	 9jAeI2mzsiVIBldIANEFlOHMBRor3tHSi/Ya/7ehqmf74LUOH16XvY2OtnbDQ3ItkDEbO
+	 yQW20Zr66HQkUY51d8BGCkPLjJh35z+u59ie5+MOUyGtQS7ZADzHvp4oayGqF3ym8gA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZ8qenkt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09FE7606A335;
+	Mon, 28 Dec 2026 15:56:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZ8qenkt
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798473379;
+	b=YqRD+o/IgQ8JG302gfLPAWH7iOnL/kv27gj96+Qzidwp0oTw1Tx1TsHg9b1Vv3Fk+Bat
+	 HYfRYJEkUH5S8zh81gus41Nu5m7sxuJsKhuwZQL+sE41ESZQlXpXGq7L0UjOushCtukjm
+	 OAAJXTJYx+XppvOZqfk/0EWFJ4CiUxBIUaiK/7E3pKbc8wcvnzWaAD5gsGtKBnK97YtG7
+	 hytI8bBxDYiwJaMvrka33u2Z+ty+c+NpkwNfaCTORmWGfioSYYUNcORAx8Uiwav88lbmY
+	 0SXkp1jO0sTk/9EQRVhSPYMkC48geqDdV+PSsF6jHou0XBNE9KHxe75EVCvW+sY7PiA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798473379;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yYWmCxDaF1zENtHygh4kP8gBdh1BnXdB7rz4MX58Czg=;
+	b=TeQsWCchn5bhsa3tPVqxwvGk8f6eDs50Bjh3/UMlNIpquRn3e3L0yZzUkHC2jugOyYKl
+	 q8zToHW1STZ++YBl/l/NhXMzUDPOawA07zow7gYWZOU8fkCgfvPAzOIcC6OswoBAdkP6R
+	 kmET65GnTpav7fj6L0lp2hb10q6gqt1ypMPzmDCbLyo7sWgcAjl84Qxan6HUo0Dn6vurt
+	 r53MdaU1G6PPituowkzaAQ/qEDSDaXKI8+Z/mqk3zRBe+nRHzbc2lV6lDa55DETLa9sNa
+	 BBBcqsaHq4wHVstgO/VovFPUHWBAWiRDFx2q4iZHPo42zNYoyif/9ttlkp73OJJr89w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE0F606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 15:49:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AE0F606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MM8j3pxO
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso5006080f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:49:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798472973; x=1799077773; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4hMqy72u1LLX8E3oOVHYAb5Frx/2e4bHaYKS03oeZiQ=;
-        b=MM8j3pxOC8cPWZJzcyg5hSMvOOP3CY+HxRXcxMaKKrReVk/mW4CyYoH6CZmT1kyRVG
-         zscV+Eq0wYkMC+tJ3Xtb5D7bns4BSCWolkPhquImh5whJU/sj/gn49ET1zq+o/m0v3RQ
-         FK/v1ICUVv1IlI/I2YvLav5BfFhy5VU1UGV9/8/+mZE5cJaaLvHzwXl80q6oEFJzt58E
-         JQZrffUzHb1GX/fAabZxDgvdh3rrk87a53CzLIm4QgrFrTNtfqsE2u024alkFwBBUE+J
-         dX6DEwys4bhyEh2er6/mY+rTPXB2ab1GZRY4C/7RAykmK+dGZHwMjNgsf+oE9vmBmGaG
-         75dA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798472973; x=1799077773;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=4hMqy72u1LLX8E3oOVHYAb5Frx/2e4bHaYKS03oeZiQ=;
-        b=AogHILSpIvw2g51r095Pjw27CiaJLw9LXlDMARXGTR18XYQ8soCd4yFXBNgLx6kTsT
-         eGFAA5fRveXEBZfF0rlcYWAf/BTJcZdPGn+zyrkT/7uLUGWbDXRelcqm/XjzMFDGg9OO
-         2W8wC2Se0dwW3xXivV+uxx9ibOk+VrO8GLKaULcgQbbog0wgE520gE2vqp6zI5wpIzgf
-         6Nc/O2oZkVcYQfgCZm48GbjTMBqLcwLhytp/zzBL+Id5/LbCI0Ta3I+9HlMFdSbuocx8
-         7yEuwAkQxNuohR0hAEPd8i/L+8E+ys5pzISj4aU4su7yffVrq2+BnVJaHxMFsJdIDzs+
-         u0/w==
-X-Forwarded-Encrypted: i=1; AL+hErGTVv0mTrJA4nrQNhYk8RXbsgnXh7TtVj05Hjcn70ersn7fdnckBD4pqCYSwYc8dstmnLzFLIs1ia/mkBk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqgL/Xvfcov3JXbmwv1951QHesvLtGLoy6+RSS9ytOEdcJf0jb
-	7jZWbaf4Dj2sgo4IZGSK4m/rFDVQPQmrG9AkB9lQwQdPjrZd6dMV4K3P
-X-Gm-Gg: AZFdTZc0ht99ZDF08HrSuHpX7SPy1NrCa1QqvAPKUrkZs5PIZNtVDV57mlmXKhwvYzt
-	aWPMfr2I1VQ8EdJmTjBMXcKqC7e9NxdtAYXJ1e+RqyiLHoYoMGHZUbW1q8S+IrgXCRZ63EeWeZw
-	t6XqCpjGBfIbLHcswoZQeKdS69xF0j9k3vXE2Apoi63/29S4I5JiwT7MT14C/FUQq2cfPgO1F/D
-	h0+Ql2wi6z/vsuyR6Kuzp7BiRnpO7/w9DUHckX+4Vn99ax2vhGNdtdTUscXlmxgOEW8TipkLbQK
-	N38y9Lb6ycHMAfj/MQZ5KNyzwMQ3t9isVeqbpaa1hdkN5ni2OmiRpkYtYK587CdjVTGk2LI/BgJ
-	d0f94HHa6wvckTOVWTiDdAftlmkBAIwuHluagfbIpkWZ7GZLrpC/as70NZSDBNGBgfKy5DgWcNW
-	6aux3dD/EuWDPI3akUl+uq1NcjALKbTvGJJpraVF8AQcGSZKS51JDfwimqpaR6KB45h1oO1Pj75
-	ReDMgDWEd8cNcSrap9hcykKmEO2lrxVNjFLfqHjLg6KWCULhR9IyF7gwQE45p5ua3ZhlxIKZlU5
-	TPAVJfyaZg1ubB7mpx7jCh+DXH4jTp3lVyPU5pkRv6hyY9cffk0ozB7jSyX96p6MbUGmVGH1F6f
-	7bxId
-X-Received: by 2002:a05:6000:41d1:b0:4ef:d9c8:f7b2 with SMTP id ffacd0b85a97d-4f00e1d673bmr31853574f8f.49.1798472973265;
-        Mon, 28 Dec 2026 07:49:33 -0800 (PST)
-Received: from [192.168.0.253] (3EC96E3B.catv.pool.telekom.hu. [62.201.110.59])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ef86d7efacsm54301816f8f.38.2026.12.28.07.49.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 07:49:32 -0800 (PST)
-From: Gabor Juhos <j4g8y7@gmail.com>
-Date: Mon, 28 Dec 2026 16:49:26 +0100
-Subject: [PATCH] MIPS: rb532: add early printk support
+	by smtp.kernel.org (Postfix) with ESMTPS id 39A861F000DB;
+	Mon, 28 Dec 2026 15:56:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798473379;
+	bh=yYWmCxDaF1zENtHygh4kP8gBdh1BnXdB7rz4MX58Czg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=oZ8qenktc027eJ+XYeuPGl9NQ2KK51e9uVd4eoUHPnw/Y2DOb0ghqALxXWdJbQIdJ
+	 1cobieo4E6DFSvnSew3V9ZEsr+6ktEEmjh3TXLJjagzFark8V0+eP4836k/AZqDwOp
+	 Eyx1CJXKDFK2XDPEKvbc6kjllIQYnxJJLQ8OOhZhXhud4XrHRD0o12RYz0ag10oyOJ
+	 HYB0L9wCPGcbVdbMOrCLkCdNMh/M9RaV2K5UnXKvNOO8FCAfgme6EYDcMF8IVFkYdd
+	 y9ESIdrIgRguYwo/rI0oDai4UrbBE4e0ZrQLqliPDBCNgDZqe92/KTfM8DqBPL6WKI
+	 jI/BbePEY9Wxw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 85BAA583A4;
+	Mon, 28 Dec 2026 15:56:18 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Date: Mon, 28 Dec 2026 23:55:58 +0800
+Subject: [PATCH v2] iio: adc: qcom-pm8xxx-xoadc: Assign amux_ip_rsv for
+ parsed channels
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,64 +84,110 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-lumia-02-xoadc-rsv-v2-1-52a1544a7177@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAI2GMmsC/22NwQ6CMBAFf4X07Jp2UwE9+R+GQ2kLrAFqWmgwh
+ H+3oEePk7w3s7JgPdnAbtnKvI0UyI0J8JQx3amxtUAmMUOOuUBeQD8PpIAjLE4ZDT5EUDKXiKr
+ URtYsHV/eNrQc0kf15TDXT6un3bQvOgqT8++jGsW++wXwbyAKEMCvF67KQjbG8Hs7KOrP2g2s2
+ rbtA/0mA9XGAAAA
+X-Change-ID: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Andy Shevchenko <andy@kernel.org>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ David Lechner <dlechner@baylibre.com>, linux-arm-msm@vger.kernel.org, 
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798473371; l=3065;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=hjog4UQDYPZjb6mqDlxjXRdIcAm0tRFoGYeApDFN+X4=;
+ b=6qwJOisl0ZFSsWlQem8I234vY29CyGoPqDTi2AQk7Pn0GrSCBbP/fQLsi62Ugqda7NPa97ebH
+ ReAYcfrUZ+jC4hfR9VITt3vZmSyaV1kxdd5bYcyKShWXSnm6lHx4fKu
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-rb532-early-printk-v1-1-c2b735c07bbd@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MwQpAQBCA4VfRnE0xLPIqcsAOJlqalUje3eb4H
- f7/Ac8q7KGOHlA+xcvmAtI4gmHu3MQoNhgooSIlqlB7kxFyp+uNu4o7FiTTFza3Q2kShhDuyqN
- c/7Rp3/cDZJQhf2QAAAA=
-X-Change-ID: 20261228-rb532-early-printk-25b6d4dc750e
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Gabor Juhos <j4g8y7@gmail.com>
-X-Mailer: b4 0.14.3
 
-Enable early printk support on the RB532 platform by utilizing the
-generic 8250 code. Although the platform is quite old, yet having
-early messages can help to debug early boot problems.
+From: Bin Kong <0x200kb@gmail.com>
 
-Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
+pm8xxx_read_channel_rsv() uses ch->amux_ip_rsv to program the
+ADC_ARB_USRP_RSV reference selection bits on variants without
+broken_ratiometric (PM8018, PM8038, and PM8921), and
+pm8xxx_xoadc_parse_channel() validates the optional "qcom,ratiometric"
+property into local variable rsv. However, ch->amux_ip_rsv is never
+assigned anywhere in pm8xxx_xoadc_parse_channel(), leaving it stuck at
+0 (AMUX_RSV0) for every channel instead of the channel table default or
+the device-tree override.
+
+Check for "qcom,ratiometric" with fwnode_property_present(), propagate
+any property read error, and assign ch->amux_ip_rsv to the validated
+override or fall back to hwchan->amux_ip_rsv when absent.
+
+Fixes: 63c3ecd946d4 ("iio: adc: add a driver for Qualcomm PM8xxx HK/XOADC")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
 ---
- arch/mips/Kconfig      | 2 ++
- arch/mips/rb532/prom.c | 2 ++
- 2 files changed, 4 insertions(+)
+Base: linux-next (next-20261221)
 
-diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index 0b5f740518dc..8be642c4fd08 100644
---- a/arch/mips/Kconfig
-+++ b/arch/mips/Kconfig
-@@ -1024,6 +1024,7 @@ config MIKROTIK_RB532
- 	select HAVE_PCI
- 	select IRQ_MIPS_CPU
- 	select SYS_HAS_CPU_MIPS32_R1
-+	select SYS_HAS_EARLY_PRINTK
- 	select SYS_SUPPORTS_32BIT_KERNEL
- 	select SYS_SUPPORTS_LITTLE_ENDIAN
- 	select SWAP_IO_SPACE
-@@ -1031,6 +1032,7 @@ config MIKROTIK_RB532
- 	select GPIOLIB
- 	select GPIOLIB_LEGACY
- 	select MIPS_L1_CACHE_SHIFT_4
-+	select USE_GENERIC_EARLY_PRINTK_8250
- 	help
- 	  Support the Mikrotik(tm) RouterBoard 532 series,
- 	  based on the IDT RC32434 SoC.
-diff --git a/arch/mips/rb532/prom.c b/arch/mips/rb532/prom.c
-index 8c370eb180ef..5dfc82a5c56d 100644
---- a/arch/mips/rb532/prom.c
-+++ b/arch/mips/rb532/prom.c
-@@ -122,4 +122,6 @@ void __init prom_init(void)
- 	/* give all RAM to boot allocator,
- 	 * except for the first 0x400 and the last 0x200 bytes */
- 	memblock_add(ddrbase + 0x400, memsize - 0x600);
+Tool disclosure: an AI coding assistant assisted with investigating the
+PM8921 XOADC miscalibration and drafting this patch. The v1 fix was
+verified on Nokia Lumia 1020 (MSM8960 + PM8921) running Linux 6.12.
+This v2 was compile-tested for ARM.
+---
+Changes in v2:
+- Check for "qcom,ratiometric" with fwnode_property_present(), propagate
+  read errors, and assign the default in the else branch (Jonathan
+  Cameron).
+- Link to v1: https://patch.msgid.link/20261227-lumia-02-xoadc-rsv-v1-1-0950a874fdd0@gmail.com
+---
+ drivers/iio/adc/qcom-pm8xxx-xoadc.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iio/adc/qcom-pm8xxx-xoadc.c b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+index bb86b2f3a..482f4651b 100644
+--- a/drivers/iio/adc/qcom-pm8xxx-xoadc.c
++++ b/drivers/iio/adc/qcom-pm8xxx-xoadc.c
+@@ -742,6 +742,7 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+ 	const char *name = fwnode_get_name(fwnode);
+ 	const struct xoadc_channel *hwchan;
+ 	u32 pre_scale_mux, amux_channel, reg[2];
++	const char *prop_name;
+ 	u32 rsv, dec;
+ 	int ret;
+ 	int chid;
+@@ -781,7 +782,12 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+ 	/* Everyone seems to use default ("type 2") decimation */
+ 	ch->decimation = VADC_DEF_DECIMATION;
+ 
+-	if (!fwnode_property_read_u32(fwnode, "qcom,ratiometric", &rsv)) {
++	prop_name = "qcom,ratiometric";
++	if (fwnode_property_present(fwnode, prop_name)) {
++		ret = fwnode_property_read_u32(fwnode, prop_name, &rsv);
++		if (ret)
++			return ret;
 +
-+	setup_8250_early_printk_port(CKSEG1ADDR(REGBASE + UART0BASE), 2, 0);
- }
+ 		ch->calibration = VADC_CALIB_RATIOMETRIC;
+ 		if (rsv > XOADC_RSV_MAX) {
+ 			dev_err(dev, "%s too large RSV value %d\n", name, rsv);
+@@ -791,6 +797,9 @@ static int pm8xxx_xoadc_parse_channel(struct device *dev,
+ 			dev_err(dev, "%s invalid RSV value %d\n", name, rsv);
+ 			return -EINVAL;
+ 		}
++		ch->amux_ip_rsv = rsv;
++	} else {
++		ch->amux_ip_rsv = hwchan->amux_ip_rsv;
+ 	}
+ 
+ 	/* Optional decimation, if omitted we use the default */
 
 ---
-base-commit: 75a4086856ce8dfda60e09466f28820f7ac1070c
-change-id: 20261228-rb532-early-printk-25b6d4dc750e
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261207-lumia-02-xoadc-rsv-a46422a8cd4b
 
 Best regards,
--- 
-Gabor Juhos <j4g8y7@gmail.com>
+--  
+Bin Kong <0x200kb@gmail.com>
+
 
