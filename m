@@ -1,92 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798423239;
-	b=hSPec0TRssvnpvC/jFySckDc6ZNPXmUwGm/EPC4mNsxpvHEGHPwWHilrtc5zYviqp8if
-	 Dg8M/ENbglVNsZ0PyifYrFbD/CXR/YEJjXzHAegu0XTQ1qasUdgCQPidMjZhABSYpvnM0
-	 ViKAp+OWH3URtXlphEDC5tumop11Y4ZjlCNcdPn5RzMEAYU0xW2Xxgpx7IJWcJIBG0CUC
-	 m9i5/U9rbP4zkfYJ/6oeggCT53u9z35MTUXkQWbnuwFEardzpjYhapSZMXCSUCvVi+HiU
-	 53xhGfBIwFEDYRulX4Xw7TwzZRPJWKomom5VMt/AFwH8DHhZFnyKsoBsd/yK4Kis53A==
+	t=1798423806;
+	b=ZAXQ1b6c50DDdQSrPnXTXt8kQuSrtpU64gT9nTi7A/PNxSN2k1TVuqMYvGkVqNa46xWz
+	 IbHIycMfSDfitV2I4E+c9M1x/rRfq1POgrhBIYCLIKWVypNv2aJhQird7FA4cRiZhMVkI
+	 sXVTgo7tHkr6QHS1BtdZ2guaZp6JeANk/Mb4eD+ShgrWnOAmLr4lPSnHzzEMy5XQYTsRs
+	 FFH5XdEMX/JF3JDp/7Zrs6Uq2JO/VKtGVdZed9+D946WFRfXBkOS2W05M0scIZIicSch8
+	 ECUBQcYd69HVJDIBRLV0gt/GnXWzsDLEap+e4IQaP+NxiYHxunJhlRx+rudzNC+XTSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798423239;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nygDGLk4tM6BxZJx1H8b6rgfd8MClieeMCvoIpxUz2Q=;
-	b=rRvgLiYOr6jdXp3aOJvohhZemMZ/4Oib3xRE1ErfDNHpIEvf6jhqzI9K8vtiWMOkoVhu
-	 NaO1TXFJ5WwrA7AVTEzyxqYIK79zpkslbrcsaNWISl6RoLcZy+jjsXyoR125W9TkZtU1B
-	 q+va1xdJ01H2NswvRZBBF04KAQ0KUGzD3O5zsYqLM1K8qgyEX5w7/wKohOs2eh+IdWHeI
-	 XOHdzbliaItlTQ7vhUhUURmr7P04q6Rjf4DK9AE7cfiPntfcXgcz4aiUgkr2va5oE0k8A
-	 uO33JJ2gjs7/LjZQj9mbpdfK7vVNbHt68ryAPFwVwaO+mn7KA61cEuT7uQ6q2Hk7hLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798423806;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OelJvGZBAig/fcFufPmp62PDnOw1eFtpF13Ge7Wfm9k=;
+	b=ho086Q/Aa1SndZSM6DimEMfAEC8jYvgh5AT/mYsoFB/e4MxO+Pz8Qnyq5nuOiSeoPH2s
+	 Tv5KsrOVtCO3fq3cudHKXkSTDxn9RTuC0ZwlhR44HFDpE72NH2mYVAyX2znQVrW4yfneT
+	 MoFK4thkGuGaf+acgEckmeu/+ISoADD9nVAAlj/Y4FLNjoeLDCPViYZvoWNPaE6qcmDiT
+	 2BrhI1oXpdbpLD3g4m8vsQML7goanHq+uOnbeI+cVRyZYJs422xyuZv4T7DtqiBEkoZ85
+	 ikX3S9dnHe9JFHcgE8pl7zbaZkqV/grtP+v34YcAEl+g95T1E5aD0InO8AraZO8YfJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gt.tech.gov.sg;
-	spf=pass smtp.mailfrom=gt.tech.gov.sg;
-	dkim=pass header.d=gt.tech.gov.sg header.i=@gt.tech.gov.sg header.a=rsa-sha256 header.s=google header.b=IDRZq2eb;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D0F0606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:00:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D0F0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=gt.tech.gov.sg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gt.tech.gov.sg
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t3WxXIpX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5F5A2606A33A;
+	Mon, 28 Dec 2026 02:10:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F5A2606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=gt.tech.gov.sg header.i=@gt.tech.gov.sg header.a=rsa-sha256 header.s=google header.b=IDRZq2eb
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a3a7cb097so9237704eec.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:00:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gt.tech.gov.sg; s=google; t=1798423238; x=1799028038; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nygDGLk4tM6BxZJx1H8b6rgfd8MClieeMCvoIpxUz2Q=;
-        b=IDRZq2ebCXASAHZh1tnt+Q86AWhbDnTGlGjovdZUX+7ApX9PrUOfEokWEeU3S1tW8S
-         zFPYvI3cduXlroiqit+P02ripw+vFryzHw9+/Uk3UM0M8m0zDOOC2+5Ko6kGAg6mVN0v
-         +zHo3OO/oyOIYDC9NiXmuLrnW5PpbfjNAQhXc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798423238; x=1799028038;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nygDGLk4tM6BxZJx1H8b6rgfd8MClieeMCvoIpxUz2Q=;
-        b=Egn2w+l11q8vKRMaAnE2s1QFbiBcb6Jz895SCG0byY95nWgaZZl7ivABc4weF2lGKu
-         b2rTndn4JC/KsB1LA9hja++lmOYANjJcHtzBfljLLgqx4u5hNynDwRJbCHUfXvmiR+/L
-         V3eaqtD7qd1+16ZhDrlTWEe3je4kLDomXqO4WPRom+h9+GWwolsz6/0p8I47OyW3Krw5
-         u1gx9VtPawTrOcDSoV9uJ7syPN/+f48lrUddviPmOSycRjhjW+KmG50dSpnOBhesA0Ay
-         OW6zFsAFcHQufF0iC1X6TMzmEDQZ+CIXsz+Cu0QcBkn0PtK03dpV5cW/yDek5giTVXFa
-         vcoQ==
-X-Forwarded-Encrypted: i=1; AL+hErH16A/X6AIHmItPsDdDi3IDYODTcKhRbSIS4h1S+ghvUJ6muIkbyw4ugx/SNOE6C0fFs5o/YD2QU/nA8EE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFV5eMgZsXFqKaSZ0nOCLYJetp1G2UaHCcscOk9cYphnx/U83mp
-	kzpsXgEIIJe45AT9uZFc1eljtWyq1Op/DYrwUPlOCyFfvV9kkfz7CKCrkdGVo29Kb44=
-X-Gm-Gg: AZFdTZd0G6jPV1NeisRDFQMlw0/rQJoBUet0rYExOEeQ4g5vMAz8CTj/CPtvW+aNJ5Q
-	l/XKidPzG9MZXj/zVgKNn/HRdWM+IjcnQhLK5BLX/KPBtZ4/KcgstHdnNCXO8x9m6bB4eTJX/dw
-	svWmqTcNhRwBPxyfMDaflUe1YiR6HWN69mkEXi17Cz9SqsflOF6Z6Ew11BI+sHq3s73vk0SyA3o
-	Zq6iFj09jf/kEMxXBPEa1XqBWFX/fUzvKFXDM6SCsdzlSwt5nF1hlMQROmZ407fqbYF9YkOeJ9N
-	eRJPVZPmLT55LNFdb5K2MurC05Y5ibFRbf8b9I9RHF2NMzRED9WgfgtdFNL2OmtnXPbt/MXGewv
-	YiYiffbfLksHXT7r4Un2VpPwNSvsKviW1SlVfhff5/w2+rYHpgbThEmN0JFr5czKFEaYZBsX0ZS
-	JHpRSsY/lmfFu+lxnSlea+g9J49Us1aqfdJlh0M14rFU8oV3XtW3T+dg8G7hzHPVJV7mBgD0v3h
-	xUpODVcVJ8YYa/UMgZrCNO035MTIT/t5/Y7Uqfr7hhmdWg7u8mGbp0xfWr4hiKpK8MkWvZbUpkn
-	igbTn9e5KkDZ7p+TdykjuHgWVaMPKrV6CInRbF0pBKqUDFuqwHDefU0kBzTA73YwJM6890aYG18
-	R6Okm
-X-Received: by 2002:a05:7300:4349:b0:38a:ae80:a496 with SMTP id 5a478bee46e88-38b278aff55mr25743654eec.12.1798423237536;
-        Sun, 27 Dec 2026 18:00:37 -0800 (PST)
-Received: from LAPTOP-UUUVNN1I.localdomain ([117.20.149.102])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm62856213eec.15.2026.12.27.18.00.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 18:00:37 -0800 (PST)
-From: Wei Jie Law <law.wei.jie@gt.tech.gov.sg>
-To: Sean Young <sean@mess.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Wei Jie Law <98lawweijie@gmail.com>,
-	Jarod Wilson <jarod@redhat.com>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: rc: imon: fix use-after-free of touch input device in intf1 error path
-Date: Mon, 28 Dec 2026 10:00:19 +0800
-Message-ID: <20261228020019.17916-1-law.wei.jie@gt.tech.gov.sg>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t3WxXIpX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9905C497;
+	Sun, 27 Dec 2026 18:10:01 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 383843F85F;
+	Sun, 27 Dec 2026 18:09:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798423804; bh=wUtk8S1M1nvzd9m2ldiDjgqDz6EnD4WSisCO2w5y1Ow=;
+	h=From:To:Cc:Subject:Date:From;
+	b=t3WxXIpXcbRYAdSoPtr45t/9aNMoeYd6VhYbcK46y6YCT2Nm2/B15GhdTK3EFRESC
+	 bnzXK63DUDinGTyM6qa7vZEw1rbttsfW/EqyrXQ/DdfR4M/MGDn4uhFmpL0vgOsETs
+	 TKf00jM0jJstVbgabD/gJ2TXXsvDDNhd96ZcSqZQ=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: nd@arm.com,
+	WeiLin.Chang@arm.com,
+	Jia He <justin.he@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] KVM: arm64: nv: Fix ICH_ELRSR_EL2 and add MI status selftest
+Date: Mon, 28 Dec 2026 02:09:43 +0000
+Message-Id: <20261228020945.1175235-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,78 +78,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For an IMON_DISPLAY_TYPE_VGA device, imon_init_intf1() stores the
-registered touchscreen input device in ictx->touch. If the interface 1
-rx URB submit then fails, the error path frees it with
-input_unregister_device(ictx->touch) but leaves ictx->touch set.
+KVM reports every invalid list register in ICH_ELRSR_EL2, including
+LRs with HW=0 and EOI=1. Those LRs still have a pending EOI in
+ICH_EISR_EL2. An L1 that picks a free LR from ELRSR before reading
+EISR drops that EOI.
 
-Interface 0 is already probed with its rx URB live, and its completion
-handler keeps dispatching on the freed ictx->touch: imon_incoming_packet()
-calls imon_touch_event(), which dereferences ictx->touch and arms
-ictx->ttimer, whose callback imon_touch_display_timeout() dereferences it
-too. This is a use-after-free driven entirely by the USB device with no
-host privileges, and is usable for local privilege escalation.
+ICH_ELRSR_EL2 is set only when State==00 and (HW==1 or EOI==0)
+(Arm IHI 0069H.c 12.5.6). ICH_MISR_EL2.U counts LRs with State!=00,
+so the empty mask cannot be reused for underflow.
 
-The interface 0 rx path takes only ictx->kc_lock, not ictx->lock, so it
-runs concurrently with the error path. Clear ictx->touch before freeing
-the device; the existing timer_delete_sync() then drains any armed timer.
-Also read ictx->touch once in imon_touch_display_timeout() and return if
-it is NULL.
+The second patch tests ELRSR, EISR and MISR from EL2.
 
-Fixes: 21677cfc562a ("V4L/DVB: ir-core: add imon driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wei Jie Law <law.wei.jie@gt.tech.gov.sg>
----
-Reproduced on 6.12.118 under QEMU with a crafted iMON VGA device: the
-unpatched kernel hits the UAF, the patched kernel holds. The UAF was also
-taken to local privilege escalation on a physical laptop running a
-vulnerable kernel. The code is unchanged through 6.12.123 and present in
-mainline and stable.
+Changes since v2:
+- Iterate over HW=0 (EOI) and HW=1 ([32, 47] and [544, 559] pINTID
+  ranges) independently using 0b00..0b11 state literals (Marc).
+- Reuse the per-LR encodings for the mixed-state test.
+- Cover State=0b11 and HW=1 invalid LRs at the MISR.U boundary.
+- Use local_irq_disable() and public vGIC/vCPU setup helpers.
 
- drivers/media/rc/imon.c | 21 ++++++++++++++++-----
- 1 file changed, 15 insertions(+), 6 deletions(-)
+v2: https://lore.kernel.org/r/20261224080832.2582690-1-justin.he@arm.com/
+v1: https://lore.kernel.org/r/20261223102653.63935-1-justin.he@arm.com/
 
-diff --git a/drivers/media/rc/imon.c b/drivers/media/rc/imon.c
---- a/drivers/media/rc/imon.c
-+++ b/drivers/media/rc/imon.c
-@@ -1083,14 +1083,19 @@
- static void imon_touch_display_timeout(struct timer_list *t)
- {
- 	struct imon_context *ictx = timer_container_of(ictx, t, ttimer);
-+	struct input_dev *touch;
+Testing:
+Same vgic_v3_nested_mi binary on v7.4-rc7 with emulated VHE and NV2:
+- Unpatched: ICH_ELRSR_EL2, 0xf != 0xe.
+- ELRSR fixed, U still taken from elrsr: ICH_MISR_EL2, 0x1 != 0x3.
+- Patched: hello_el2 and vgic_v3_nested_mi pass.
 
- 	if (ictx->display_type != IMON_DISPLAY_TYPE_VGA)
- 		return;
+Jia He (2):
+  KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+  KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
 
--	input_report_abs(ictx->touch, ABS_X, ictx->touch_x);
--	input_report_abs(ictx->touch, ABS_Y, ictx->touch_y);
--	input_report_key(ictx->touch, BTN_TOUCH, 0x00);
--	input_sync(ictx->touch);
-+	touch = ictx->touch;
-+	if (!touch)
-+		return;
-+
-+	input_report_abs(touch, ABS_X, ictx->touch_x);
-+	input_report_abs(touch, ABS_Y, ictx->touch_y);
-+	input_report_key(touch, BTN_TOUCH, 0x00);
-+	input_sync(touch);
- }
+ arch/arm64/kvm/vgic/vgic-v3-nested.c          |  15 +-
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 251 ++++++++++++++++++
+ 3 files changed, 264 insertions(+), 3 deletions(-)
+ create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
 
- /*
-@@ -2358,8 +2363,12 @@
- 	return ictx;
 
- urb_submit_failed:
--	if (ictx->touch)
--		input_unregister_device(ictx->touch);
-+	if (ictx->touch) {
-+		struct input_dev *touch = ictx->touch;
-+
-+		ictx->touch = NULL;
-+		input_unregister_device(touch);
-+	}
- touch_setup_failed:
- find_endpoint_failed:
- 	if (ictx->display_type == IMON_DISPLAY_TYPE_VGA)
---
-2.43.0
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.34.1
+
