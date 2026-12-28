@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798442646;
-	b=wsUWXbYNazeknnphbbqtCZ89S0KRayqXr4n2/3YU9YeF6TUN5Yy1jF8LZMQtF4Kxl2nv
-	 WdxuEdBAM7vIgzlkS7VLKQaGaKqvnSDtUbwmlLBDjh0wrdSICeb3oIFHKD+x66g+g042r
-	 E4wysKTlGvWGapyGQWqs+wBdpVfVNgkZ08CAclgmOgdrSq+rmIsllbRrKDUmKSi6B2NoU
-	 0VMvm0r84S0hCErD0YBAyhvBNFDfl0T7bnLFKUqaWbCYjD4Og5BKUgMHHRFPcYMiawFT0
-	 qbJlIUafzByifMvyYD87P/tvubjdjN+DVCbmQfPLL7N72xS0MahcvfIJMKaVTMLrOZg==
+	t=1798442665;
+	b=RlVV5ID0qK0O3jVIHf2hlr7CZh934CIPBG/XYs7Hx04rUSlaCfNCvnk/w5kyaP9oQq6X
+	 5ShNhGTY0l+SGSIdk8x7XnoUCbHYEOiIepSf60BTrW6TXtPApMG089FP/9plcEZ3zpPWp
+	 0WlRSTYtk/chj6MuKZn5yPEHfyXcPPdLsVLAjkGkcDbADa0mJkaMCJptvr42rZg/+iYiq
+	 yZFxM/xbiSIa0GI+hIafh0CY3dmrBqhaLPVRaLqXCtRHfpNzU1yvludy5q3b0yGwE7D5O
+	 hegl+Oh5Sh3ONAtFhMuSL3pHO+b5SbYICfXKBqS8BRwqvHUDzYv02Yk0+hrniRtePjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798442646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442665;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hurywepDfeAt+Tp1jdzkdAhJVwTSxSvfswpRBByJnJc=;
-	b=wnbcz5w0foC/gF+O60Wx7w+Umy9OGn66NZmYXhJ3YfclO3Tw4awS7Z5Kqq/ahL/6TnIQ
-	 Bda4j/ACd5uGA+yVLY5OleK3nmX7BVOMsVmz3DtWcrHXGPf/cnnVSRfni14U97b8wpnI9
-	 /oHALUS1E3usyE55jt4Thh3GgmXmStix9D2+GTfS2+4dTb0rtTVuLFFyySFPjYmqL/HgS
-	 kr0eoEx5sWmPHGSFHnFBk7rR847tiMM5OL6ifYfkjmYb1wR3nsO41YVto0JNank/newIx
-	 f7JmbVTiSx0ExRi2Woi7/ulcuPa5N+nKN86VuFpRe1Y3qhggdYySeHj0s5fgyp9SA9A==
+	bh=6iBDPclqCmoHIv0uvuvxEZEScGFdKeJBXFO6B47bixE=;
+	b=zES/7RGI6O1WGhEhNpxbGGO4hzO8Bbjv4/yUtTnEaghEvtUYvm1B5IaVktTHZ4b88XEW
+	 kIsBgMURUXDolOrfzwynyaNboqXG9WIQmInpbExsS+ZToRAc7h5sYnGEA0Q2rQiyI7rP1
+	 eRCU0K7/dvkiDnFrSr4VZGEB9u5v5Ng6r+FMCRysIOgMGc0LQn+Y6ZyF9I20j6tu1AKKM
+	 LrGAW6TWOKJBFk2pL6i6ezpWH4k9JnZ7Iv+kWWzPbzUX28GZyyalrdFrcq17MUo2jILvg
+	 Xit8RQrYg9+kBi0ZLJQeL+4T1k2r4lL80qn1963J4eoOJOxzteQU9Umv9vHbJ4MA4nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1oKLtDu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtNulmcu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442E7606A31F;
-	Mon, 28 Dec 2026 07:24:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F247606A695;
+	Mon, 28 Dec 2026 07:24:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m1oKLtDu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86B0A1F000D9;
-	Mon, 28 Dec 2026 07:24:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtNulmcu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFF941F000DB;
+	Mon, 28 Dec 2026 07:24:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798442645;
-	bh=hurywepDfeAt+Tp1jdzkdAhJVwTSxSvfswpRBByJnJc=;
+	s=k20260515; t=1798442665;
+	bh=6iBDPclqCmoHIv0uvuvxEZEScGFdKeJBXFO6B47bixE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m1oKLtDujourZzbfjyBo1In7I4wGT1DNUajXTTsVsXBGqkouMrZy9XcejunxqsKyX
-	 r/KqgDnumZAAostXeb7Wvxgm5MiVVfqC8MZn/FiEJOXCvic5VVHWRaAO/5O8WXVJE3
-	 m0O8xX4jHmihBmsj/Rh4FnU3EemnGhN4t9NweRq+f6Hntgeb5Xeow69L3QpYNUPvuD
-	 2nQaW/rxZ4EnJ0crtlEXKTCbC86vtqqRnbdF39a5tP0YLUKOHp00VA0h3UvV0Bu2F3
-	 RQGLxy+RoRwmDIXbdNZR1xD5P/VDMX0RkVI514NSmzLAcIoTMfnDYKxCI0spZ1S740
-	 Jz1Sfnr4Jzx5g==
-Date: Mon, 28 Dec 2026 08:24:01 +0100
+	b=GtNulmcuKOO1jL0gMqgA6Fz+Ib9sLOVh7DuLC4v2smgeBj2PV49Ga6Z2ys7vi2unc
+	 TWWfV4O9KrtDCBeT++SNX+fqrjssV1aaOrachLQne/E3tJrHPrA0RkyigSTwg5QzN3
+	 02fxjO1ejUR67nhRX92d9ynuEfSxpfswmz2p8QGLwwj59A4NZA8Pge3xVI2b1vApf1
+	 MHJxNsInB2WkwphoNkA32zG8awrz1VxMKxW6TFueQOsqH0k25WrC0N3sb/YT2S0rff
+	 1OqE9RjDkJpmYfgbG9hedcuL9goSGq93BsQsrH5FZaLjHziG5fGHCkDYNLkCixxSXt
+	 LNeAcCXi3qKqQ==
+Date: Mon, 28 Dec 2026 08:24:20 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Nizat Mikayilli <nacht@dxdmail.cc>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Jessica Zhang <jesszhan0024@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: display: panel: anapass,ana38407:
- Drop vddio-supply
-Message-ID: <20261228-international-airborne-oarfish-a45e87@quoll>
-References: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
- <20261225-gts9wifi-enable-display-v2-1-9753842637b4@dxdmail.cc>
+To: Erik Peterson <emcp@enser.io>
+Cc: Conor Dooley <conor+dt@kernel.org>, 
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, Rob Herring <robh@kernel.org>, Hans de Goede <hansg@kernel.org>, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, Purism Kernel Team <kernel@puri.sm>, 
+	linux-pm@vger.kernel.org, Sebastian Reichel <sre@kernel.org>, 
+	=?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>, Marek Szyprowski <m.szyprowski@samsung.com>
+Subject: Re: [PATCH v2 4/6] dt-bindings: power: supply: max17042: Add a
+ temperature io-channel
+Message-ID: <20261228-arboreal-pistachio-crow-5f3a00@quoll>
+References: <20261224-b4-max17042-v2-0-56e1d576995b@enser.io>
+ <20261224-b4-max17042-v2-4-56e1d576995b@enser.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,16 +63,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261225-gts9wifi-enable-display-v2-1-9753842637b4@dxdmail.cc>
+In-Reply-To: <20261224-b4-max17042-v2-4-56e1d576995b@enser.io>
 
-On Fri, Dec 25, 2026 at 01:26:42PM +0100, Nizat Mikayilli wrote:
-> The panel node in the vendor device tree of the Galaxy Tab S9 Wi-Fi lists
-> only one supply, which the binding describes as vci. The panel also works
-> with L12B, the vddio-supply in the example, turned off.
 
-Vendor sources are usually incorrect and incomplete. You need to provide
-reasons in terms of hardware.
+On Thu, 24 Dec 2026 03:28:52 +0000, Erik Peterson wrote:
+> Some boards wire the battery thermistor to an ADC elsewhere, not to the
+> gauge, and set the gauge's CONFIG.TEX bit so that it does not measure
+> temperature itself. The Samsung Galaxy Tab S7+ is one: the thermistor is
+> on AMUX_THM1 of the PM8150L PMIC, and the MAX77705 gauge's Temp register
+> holds only what the vendor firmware wrote to it.
+> 
+> Allow such a board to name the ADC channel, so the driver can report the
+> battery temperature from it. The driver looks the channel up by name,
+> so io-channel-names is required with io-channels.
+> 
+> Signed-off-by: Erik Peterson <emcp@enser.io>
+> ---
+>  .../devicetree/bindings/power/supply/maxim,max17042.yaml     | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+> 
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
