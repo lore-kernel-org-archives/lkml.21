@@ -1,74 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.190
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798448424;
-	b=WhrQY6uZ3p+/Oyt1XZcONKDcRbtNak/OjvllN7zK2PMh2qXeo9o6UGE8zkIKhzfmY5SU
-	 hw6l+LE2Fcnq3+tZWFF9QqI3+/ei28q6Q0b4m/74fAIFUvjZEKOvP56J/qyD7GTLdoc/L
-	 AYZSNKPvEyjTE4zpHqpqWG8XkAEoeaSAIhox4NcNdVN+0M+vE0HhFvGfI4DWt/RsRCQUo
-	 bba4A0hoIW+6rfGSY/f+Z//QZ4A8SZ3wVqT1TkJk1FoVy/ofXlCwEcloZCfJNKllLtWrJ
-	 XhUVAaFfmIKRCshhtwKptas/ezvbEp/f5pelGnhLn8ceFTGBPigKflo6GIMnWlBxjcQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798448424;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=cTSgmsIPdBqOH8owqIx02S8u6qHMHAks7PNxRski104=;
-	b=i06HTSPFSS5xjT8r15ubcQd1r3TlOvxxBX6FOJow93Iwoyp+QPdVPc00pEIZNJHxG6z3
-	 07ZcjGobmh2/cTAZbYAZKpmYTFllc9yvCjKcaJ+ioD/7P6cBhXsIxXAg1F9C2nWG1AAsi
-	 wHPQbXHn50fM/8Z9Qv8ugyrOlGmro7izLIAge5Clu34VOKEBMAVDxyTpKeETlSz3f4Dfj
-	 nLDhbX7Bl5XF72RJsMhBdRBTeVlLqDGlAV4DcASXOoxAQQWJYs6wGPmzoKsc+4bg/pE0l
-	 YW/BAUnewwAnLIuft1rtRJskkd4DM86mOiVbGPL0YGZkFVmKgfpbBbGddirW23UEl/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Dr0LwzQ0;
-	arc=none smtp.remote-ip=203.205.221.190
-Received: from out203-205-221-190.mail.qq.com (out203-205-221-190.mail.qq.com [203.205.221.190])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798448465;
+	b=Wxd1rXv9DW0slqbhiS1H+268ksZxhtd+40mDBGwebeC6DOz8+bdvPKe6wKjZGsIn7hef
+	 AbghIgEYtH2Lp9toMOJokAIF6MrO618b6uyWye6++enPmNhC6UuhvSiFWrLxmx1/2srn/
+	 gLCjOGyb5NpQJw9fmc89wt8+kriPTJUlvWrp+3wM6+UbYSKzH6PAkPvFyeEPEFJvS3J34
+	 /EqTGnqTeXPMGLjPughp0jN82BHrjtFE3Pm0rgp9SkRv+1sZDPqD+E+e4RRqFvnhscnQW
+	 +RL3KcsJLvgzFmuzWwE4SkQiUg1k0nH1PfYx/ZeMBgijMguLZ+SXFLyhoWmrHjzB3/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798448465;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=28zCm1t+ykaIhHlUfpm4jhF3+1hUmNgHN6en05rH35k=;
+	b=qOKX3KI8kJYhx914v23iBC+oxZUuk/erOXxQTMdEpYq9nBOMPvGOWRiJLjIXdWpgoylI
+	 ST4UwMR3MDKVnPqnmoADPOR2vQgIcVk7G2nSjmuUMhUxHn8+TS5xnOyD3DmKRY6F5Fm5p
+	 +eJsRrbSlkumqKy7IdDIBVqMbrmw5my5WNPrSC2yoYzm4L6kRJQe0sb1BfsmxjkcRCgD/
+	 y+dqWcKe0iEgLvuoy/k8+RQ44CGJtZZxGkzEMkHnpU+YkGhxyvfWQsSIWC0JO+47S6vuZ
+	 crbEq4C6PWKKiCbc/Ir/DNR/qZBr/9P3WZNH8W8jGMx3pXzQT7oC7N5oDd8pN29RXPQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="O3ClpyQ/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B33606A31F;
-	Mon, 28 Dec 2026 09:00:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5B33606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3192606A31F;
+	Mon, 28 Dec 2026 09:01:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=Dr0LwzQ0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798448419;
-	bh=cTSgmsIPdBqOH8owqIx02S8u6qHMHAks7PNxRski104=;
-	h=From:To:Cc:Subject:Date;
-	b=Dr0LwzQ0FCn4eTuwr8cSpLZl8m5YlQx9GbiHtHhK2FaBpHNsYarvebSfT0zReZCwa
-	 o5/3BzCIKOTij4HUVbLmkWzszOorS12cvQk00nkDsA3pD4Ji6p1rG0h17gZozJjbR2
-	 VyaV2Suht/sFZRGCm3Ze4/G0RdnzjS4VoSwhgOgQ=
-Received: from [127.0.1.1] ([36.110.14.157])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 108E4AE; Mon, 28 Dec 2026 17:00:16 +0800
-X-QQ-mid: xmsmtpt1798448416t3p21h53n
-Message-ID: <tencent_BA2A4918ED55FFB056326109EB005BAFB10A@qq.com>
-X-QQ-XMAILINFO: MDbayGdXPuoevy8UFEq8kqo+fXbqwiDMbchOWK72fGDQC4xZf6VYYQmGoH1vK/
-	 axTcErJwzU6riq6DurxgoEbmS01E30wcv1n3eoxL5ADuH5oBCLpSCTl0S+wDP6I0KyMxGuCuev2P
-	 BR+hNDNnqL6zsSuUJj4kOXdtcCBv/wOMyD1r4bpDVwAoQcV1QUZmz5a3KLCqEpxwxmgtA2/6xY4T
-	 xuK8Jx431l5HvZh4vtFQYuTrHKBliB1jcAapCpZ3wNqelNt3LirDeY1qyyl7GRYsZnX23sU6pQwJ
-	 ICgBPcAXxVVtio/xQvgymkcRiwh9JTELk2+mwBiJ3S6vtQzQvlGwdJVtBsq73m4dIdazO0qBc0XQ
-	 uwhJXmqu7+dKKYK7g/4TMynlp+vmjBRa5qkge7hvAlmKfbfsRFXKb6KyAqnQ/VHh7uxTCBneQhHx
-	 qYpQotQ+lu46lBmfgJGLohDA2aDoYikJfbeqo9dqoUrS8Ps+ZeINBHnZNuPmke7X8gMSncXJk4Z2
-	 GuKNEF137H3Pz3giy8y6SD1vPEiFYf9z4f/NarofAVCy85gz9BTxhZV77OBe4HCz3unjGeJUl520
-	 MzTGBjQKuq1tx1U1BEBegN8mgzokiIO36ckoP+TI0yj5Q6WZ0lNR8FZmQ9ShsFriUu8zOi3rcv1j
-	 dza7NQYsoqye6M8iddm1TgldMC12zXVK9kSAEcn5wC7Ql8bDCxjsbMc4bFR8iWmt6KOnsfQqnj/S
-	 XvpXtfK/ilGZ1NWMZ7pOpXikAj/t49TGnC+WXCKlJQQMLQbQ+bGVY46bJmeYkXvxMwOIH+qR74io
-	 myD7kwQ4GcivgzALbCxUqYvvlKSnBvqFb4jkggWVfpN6RQ4xs4IZkldmWx1A1iScIagcGgBXZbBn
-	 rEQpPGuDlS2vXjUY0saLYjMqlb0EF1pBckVcOyv5zhcZxnUKdl3wrgwU/H+dk6Ikif8esP9340vz
-	 H00Y8fVYyZbw7rQ1K2hKtAKOUTIvNnk2bWfX7wSvGQovwvO92y2YI17+9dxU/AlLk0vZ4FmLtftY
-	 VYLDVmXDvqomPiVn6nmMAbD6oILfA=
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Wencong Xu <xuwencong2003@foxmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH] usb: gadget: configfs: protect cdev.configs with gi->lock
-Date: Mon, 28 Dec 2026 17:00:14 +0800
-X-OQ-MSGID: <179844841489.3247028.1969957060160509887@foxmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3ClpyQ/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798448465;
+	b=HPGfooRQRqPeZmWj6wdp2FHVxDvj/Bh1k+ek2LlizZEehyPwh2VF/g41yDOFytQLIJ6w
+	 pfgipACx7y4KWhGKW8a5PZldZCODqCYJI56kk2D1SCC4SqPJI9ndABT9rJe/R59e9JE6s
+	 cqQQ2GtPeFNZgK/n426MGV3HTSZOEfLfS7HaxpTCrHuyT6IZ73Td1LuXlTh8aNwMNuFf2
+	 lywTnx0dpVmmSVjn4YrXTEyKM+PZFlo4hTZy4zkqMtVzhOSe+sila6VfxemyZlMWIJzA1
+	 cIde9sMCLSSYg58S7prO+p0K1leYHutMv5TT+z2pbaL7uKgQ5XOCLmYTD85gZ+7cRwQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798448465;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=28zCm1t+ykaIhHlUfpm4jhF3+1hUmNgHN6en05rH35k=;
+	b=T2SvLhXiTJbvSe+KYo4p3pa1mp3yqw4Z/rzJfyVjs70UK2IKn80Fxds/BcN1vvrO7GM3
+	 GBlWn3RhDxoHBm3FHicVgm5ZPbQf/c/6JZ6FnyOVITcKci7bAwkkgQdYtywAk05Aqbznh
+	 8iBnrzUJVlkpfW1VMwEX1iXnkEEomxeN1npELbRtCGoBfLu1RiaPTRGZhev4ZBqkQgxau
+	 z4BzQf7zi/DUGitZ9hlnzn9XC44cLnHxy/7aWP+uNB2BtGu5IbLEM/NW/1VqxZ8X3ePQW
+	 USCkNmStQvqL2u43PSSJrW5FE8nlNZFIvBy+NOtuHUO6DZcG75jALVcR3I4P1z06Y3Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 132F21F000DA;
+	Mon, 28 Dec 2026 09:01:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798448465;
+	bh=28zCm1t+ykaIhHlUfpm4jhF3+1hUmNgHN6en05rH35k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=O3ClpyQ/FHZlxPr8izg+HgqvZir5oTczfJMdoVa4bGbnmEsX7PQPCEjlNNSHMJdv6
+	 8CFd2ty6E9TzQvTKvo7gh7J0cPZvgRas+prumeKJ9b3AFGAvbqYDl93xUYng1GaeXS
+	 H82QWjNn+MNlyBM7YFWMoltiiKjzS3BDA/DbWiTWWq2rAqES7D/d5DekColRmXUR8Y
+	 LdHQvTUz0X9yko9O5nVA7ERNK7t/5lpJ3tq3vxE4Qx8ONaBtxTgdo59b5sUrw7eauj
+	 WyKM4byUzCYVaLvmIxVfc9BSexla/5EyqnLBGK+2t9vufIuEP3RghAJKVa8YaDI6hC
+	 4jsdv5yWOzDGg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 978B9582AE;
+	Mon, 28 Dec 2026 09:01:04 +0000 (UTC)
+From: Liu Yufei via B4 Relay <devnull+lyf98405.gmail.com@kernel.org>
+Date: Mon, 28 Dec 2026 17:01:03 +0800
+Subject: [PATCH 1/2] dt-bindings: i2c: Add HiSilicon Hi3516CV610 I2C
+ controller
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,106 +83,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-b4-hi3516cv610-i2c-v1-1-73099003ab35@gmail.com>
+References: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
+In-Reply-To: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-i2c@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Liu Yufei <lyf98405@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798448463; l=1814;
+ i=lyf98405@gmail.com; s=20261028; h=from:subject:message-id;
+ bh=GQB4me/j133/+4EubEPCbDKV9Qz30foaIGi+T64twc8=;
+ b=fS/Ifqaf8WvtFaQD8vlDHqHRtiIZZGxo8ujYPzy6DuG6lyS8l4cLpLCuvzCPIa+uQ1M3Gwz15
+ cRXahTBwhpHApuEwv2o6iJu69SIfpR7y7N3zRopcnubMXCSYRvM5eUo
+X-Developer-Key: i=lyf98405@gmail.com; a=ed25519;
+ pk=lc+pS6pGKgsSIrWd9Plh5gs4dnZRQT6qkyv+hvAy7hs=
+X-Endpoint-Received: by B4 Relay for lyf98405@gmail.com/20261028 with
+ auth_id=1873
+X-Original-From: Liu Yufei <lyf98405@gmail.com>
+Reply-To: lyf98405@gmail.com
+Content-Transfer-Encoding: 7bit
 
-In drivers/usb/gadget/configfs.c, gadget_dev_desc_UDC_store() acquires
-gi->lock before calling usb_gadget_register_driver() and
-configfs_composite_bind(), which iterates over gi->cdev.configs.
+From: Liu Yufei <lyf98405@gmail.com>
 
-However, configuration directory creation and removal modify
-gi->cdev.configs without holding gi->lock:
+Add Devicetree binding schema for the HiSilicon Hi3516CV610 I2C controller.
 
-1. config_desc_make() calls usb_add_config_only(&gi->cdev, &cfg->c)
-   without taking gi->lock or checking whether the gadget is already
-   bound to a UDC.
-2. config_desc_drop() drops the item reference directly, and
-   gadget_config_attr_release() executes list_del(&cfg->c.list),
-   kfree(cfg->c.label), and kfree(cfg) without holding gi->lock.
-
-When userspace removes a configuration directory (rmdir configs/c.1)
-concurrently with writing to UDC, gadget_config_attr_release() can unlink
-cfg->c.list and free cfg->c.label and cfg while configfs_composite_bind()
-is traversing gi->cdev.configs, triggering a slab-use-after-free in
-string() / vsnprintf() (and unsynchronized list corruption):
-
-  BUG: KASAN: slab-use-after-free in string+0x15c/0x210
-  Read of size 1 at addr ffff888017d3d420 by task fuzz_bin/25705
-  Call Trace:
-   string+0x15c/0x210
-   vsnprintf+0x61d/0xa80
-   _printk+0x7f/0xb0
-   configfs_composite_bind+0xb40/0xbe0
-   gadget_bind_driver+0x1d0/0x5b0
-   usb_gadget_register_driver_owner+0x92/0x1a0
-   gadget_dev_desc_UDC_store+0x15a/0x1f0
-  Allocated by task 25704:
-   kstrdup+0x3e/0xd0
-   config_desc_make+0x1aa/0x410
-   configfs_mkdir+0x321/0x6a0
-
-Follow the same locking pattern used by function_make()/function_drop()
-and config_usb_cfg_unlink():
-
-1. Acquire gi->lock in config_desc_make(), reject adding a new config
-   with -EBUSY while the gadget is bound to a UDC (preventing
-   unsynchronized list modification while composite_setup() may traverse
-   cdev.configs in interrupt context), and protect usb_add_config_only().
-2. Acquire gi->lock in config_desc_drop(), unbind the gadget first if it
-   is still bound, and unlink cfg->c.list before releasing gi->lock and
-   calling config_item_put(item). Remove the now-redundant unlocked
-   list_del() from gadget_config_attr_release().
-
-Fixes: 88af8bbe4ef7 ("usb: gadget: the start of the configfs interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wencong Xu <xuwencong2003@foxmail.com>
+Signed-off-by: Liu Yufei <lyf98405@gmail.com>
 ---
-Tested on Linux 6.18.68 (KASAN + UBSAN + Lockdep): concurrent configfs
-mkdir/rmdir + UDC bind/unbind and fault-injection stress runs cleanly
-with no KASAN, UBSAN, WARN, or lockdep issues, and mkdir under configs/
-while bound returns -EBUSY as expected.
+ .../bindings/i2c/hisilicon,hi3516cv610-i2c.yaml    | 58 ++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
 
- drivers/usb/gadget/configfs.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
---- a/drivers/usb/gadget/configfs.c
-+++ b/drivers/usb/gadget/configfs.c
-@@ -418,7 +418,6 @@ static void gadget_config_attr_release(s
- 	struct config_usb_cfg *cfg = to_config_usb_cfg(item);
- 
- 	WARN_ON(!list_empty(&cfg->c.functions));
--	list_del(&cfg->c.list);
- 	kfree(cfg->c.label);
- 	kfree(cfg);
- }
-@@ -748,7 +747,14 @@ static struct config_group *config_desc_
- 			&gadget_config_name_strings_type);
- 	configfs_add_default_group(&cfg->strings_group, &cfg->group);
- 
-+	mutex_lock(&gi->lock);
-+	if (gi->composite.gadget_driver.udc_name) {
-+		ret = -EBUSY;
-+		mutex_unlock(&gi->lock);
-+		goto err;
-+	}
- 	ret = usb_add_config_only(&gi->cdev, &cfg->c);
-+	mutex_unlock(&gi->lock);
- 	if (ret)
- 		goto err;
- 
-@@ -763,6 +769,15 @@ static void config_desc_drop(
- 		struct config_group *group,
- 		struct config_item *item)
- {
-+	struct config_usb_cfg *cfg = to_config_usb_cfg(item);
-+	struct gadget_info *gi = container_of(group, struct gadget_info,
-+					      configs_group);
+diff --git a/Documentation/devicetree/bindings/i2c/hisilicon,hi3516cv610-i2c.yaml b/Documentation/devicetree/bindings/i2c/hisilicon,hi3516cv610-i2c.yaml
+new file mode 100644
+index 000000000..f5a705031
+--- /dev/null
++++ b/Documentation/devicetree/bindings/i2c/hisilicon,hi3516cv610-i2c.yaml
+@@ -0,0 +1,58 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/i2c/hisilicon,hi3516cv610-i2c.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+	mutex_lock(&gi->lock);
-+	if (gi->composite.gadget_driver.udc_name)
-+		unregister_gadget(gi);
-+	list_del(&cfg->c.list);
-+	mutex_unlock(&gi->lock);
- 	config_item_put(item);
- }
- 
++title: HiSilicon Hi3516CV610 I2C controller
++
++maintainers:
++  - Liu Yufei <lyf98405@gmail.com>
++
++allOf:
++  - $ref: /schemas/i2c/i2c-controller.yaml#
++
++properties:
++  compatible:
++    const: hisilicon,hi3516cv610-i2c
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  clock-frequency:
++    default: 100000
++    maximum: 400000
++
++  resets:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - clocks
++  - resets
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/interrupt-controller/irq.h>
++
++    i2c@11060000 {
++        compatible = "hisilicon,hi3516cv610-i2c";
++        reg = <0x11060000 0x1000>;
++        interrupts = <GIC_SPI 15 IRQ_TYPE_LEVEL_HIGH>;
++        clocks = <&crg 22>;
++        resets = <&crg 16>;
++        clock-frequency = <400000>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++    };
+
+-- 
+2.53.0
+
 
