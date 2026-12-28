@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798433276;
-	b=mq+HeXgoAuGDRN64lJbyUQuTx0+xGdnAj09pAMxidJYC9EL/qwkCffIfRWtS0dY9YNvB
-	 t/fYP3h/nTNlMQzCIcADS49vvPZZI8eBsemRt89eLlK65z7xnDouVEuRCiHSF0URqljaZ
-	 9IGoHcdACK3f98JkVBYEVubvxLXwVTmdIFJ6myGzVTgFK+ESuU+EYKt3gLhr+W83zpmWn
-	 3u7R+1QXVFhMttwTrwgqfymNNiRvzzfcsQTBOl0ddVqGDqgkbyS55mg4w4EM3LMlDmwYA
-	 D3CtRskolH4e3ptaCpEoQI0qlQXIDYefvz/xMQ5POlwsDSvlMeHhxrI/cwsenp7zBCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798433276;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=USflg3bbLPoy+1l3T5g/LItOgbtCGa+cuYZxYzT/z8k=;
-	b=u6A2nyIHTRkpfVhpyq+2Hnc0F2lF6WbPukSxYFjbZi6vSnm8kMAN33trHRG48OAO3e1n
-	 M/jbX1Nd4fLFOx3ZgIb2XUP+KfDqsJnQFp/a8Pq0IIeUtBU7k1hlrxX0LHEoVPMHDmS+K
-	 r8tECW8R+pIhUVZJThAC4h/k5dNkTdA1F4P8FCN6Jovo6vC6pq2eofUzRlDBuD9ImUrwI
-	 Z5LYodvaOm0YiiU3ayLUFkk4lolb72GobvO3ik8R+a0i3XWOOPEEqB6yA82g0rPSC+fLw
-	 iGt3BoKYmK9SvHBUX7MyBJYljLI6uOkr5pegkL3aS9ln0EO5Z231Ggad9pTObrtSSQg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wpv0JILj;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.27
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798433282;
+	b=noPq3CBJL/1kIi49opGHq8RStoQalFfRJyhfSyO15H2JLHSnrLzl3+99/b3ozv/kEI8B
+	 C3b7C8ra0g5RH0F2dp6pesFXEIe4zUnGdEYOYdMhl1XCxlamwq/A3A6DLqlwfIFG/lHAn
+	 eB0t7kezlst/YDAPYlNcgVSg3aAjotTulpyGeDsk9RDFxdMHgIe4mKQtKHG4btuT6XUJK
+	 diOMEQg08e9YAN0hGcxaU0P/CNx83I2kaSWXntWXNp/EydbiO3oZ9dqUuoqOjfEueWrGZ
+	 zT2q4E1Ckp6QwGtgxH7nla6hQUoaRBQBQZbszWmTh6EPeHBxBcwKDsWgYfeg/TjVFxg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798433282;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=C9X/wLE/m6bT3jT0KCHlQcJNm9K2Nwv/7tLBFUe/WwM=;
+	b=UgkyaU2jfSJHYPC8YLvzPxHgn/+5/1nNJAcD+ooBiAxsS1p8ey35e50N9N2S3iImO8vL
+	 CpFBFrODLN8MkTOqAnYHWU71t2rAhH1frbt7+Cy63Y+zjxD6vYSp/pMRW/TPNTJdluxU/
+	 j58Fa/smt9pft0vQH5nLIDN1tYVP5mmh0y+evgKa+yomUG/0YpTLru3K3b2RYimEx7kOt
+	 2qhakMve/bM+UsGTKIJ/klXImD9ih2rq46vfmN7lOqvES9sUgqlKPFn3hOHaytAXw4AjW
+	 3k/tc5yAkU7t9g/QCuAMwhGPey2R/kvawfwTPw4PbGV2Bvo40cbx0imdayaGSdrNqGw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=p7ybSNpU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.27
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010027.outbound.protection.outlook.com [52.101.201.27])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B25F606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 04:47:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B25F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D5D606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 04:48:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D5D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wpv0JILj
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f2ca837d99so283297b3a.3
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 20:47:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798433275; x=1799038075; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=USflg3bbLPoy+1l3T5g/LItOgbtCGa+cuYZxYzT/z8k=;
-        b=wpv0JILjHyD3uFeTkiwnWqX5q4cyoMgZ3DH1Jx8ngloQk7QlDfNp2iE2CWhrHc1kZk
-         Ia3JJJIl88n4J1gR1gMrWar1YqaNYfbPFy5DVFQydXNQBUtY/VHwif9RwCmilw3WBMbM
-         EvjoD4V6JH2LGBzRK1RBXiQEKr6hiVmBBVoWTokSQ7hVL2hVyzQGFIjG+9Kzsw7z3kwS
-         TrrLObdVJgKswehWr3UXoPIm6M7dSYPgaA0Z/z2Jtq6PItjuZOmij3z2TXeetFoaugTe
-         Rbb5TuRCoUsFCKq3JZ3x3hYrTdvyRYuxuxLELH9uU94KhBGtfTkOe9/ZWAlobzQWP+cs
-         ZK3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798433275; x=1799038075;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=USflg3bbLPoy+1l3T5g/LItOgbtCGa+cuYZxYzT/z8k=;
-        b=xERwn3dkiy09QIJS7+2uCuSdX1tptBglP2sj4MQGdOETrMfNfsanLjaS9XZNKSm2Ly
-         i3SD/sFUwbyZXrlYM666YChIcfdciZFB26G0Cg1brwVqFFt2f/N5kYgLBq36Ens3Vnpv
-         KeB3Fo9voVwyPUo26SCSb8dBHbn5GfxpudIGngahGN6zKozuJ0yhG8RLclp60QwqMYvM
-         N8hjGWzVt6B4jLYvtXkdLs9+MU0tRBqt1EvFBrul/s4sa3uK5AnKQLABIeJKSuc9BA7H
-         TniI1ix6aJdS8+3vGkGGiH9vz4aC+CM64L44QdMYC+EMI8Pv6nkA+l/Kx0Bb4HHfQz+O
-         NnUw==
-X-Forwarded-Encrypted: i=1; AL+hErECN86VzvfYM4QHkPes67p4TJ/WYxBwbaoMHxVcBbaO8mIrUR82yToYAmt6dyqI/Es7DSnyul7ntETZBew=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHBJ9R1mcc5z7pBbrhksHUW/YTai+FnkratvyPxg0VWuvE4BVnJ
-	uKJ7jjjA/4TqT/v1DZzzzqxsiWdVPu8sxDEMJXlGq2/LkG87Wmy/BOcM
-X-Gm-Gg: AZFdTZdb1P0fsIhv3Mg4J8vw73jZOcYA0vgQx7fp0DmqVIaYI5mym1K+NHQeQi67Gju
-	6tNjYqBXo3sLsLo1Az2lNix9RsVHhhSwazENYc1vWaxx+JMaMgvWvJRIP+I33nS02XpZT4si9IO
-	0fuBKfjqQ3xu3zmF8ZTwQqzTVoFIIXynmeqUUGvOQR9XLACUh8D83s1NOkR8PBlKwW5MFtAvtM3
-	19oTt4UXulMVa6DDaqD2TV88+CAUD7GdvlFot9TywpMTTK/wMJ+q1BbZgQeSTahN1CqKSnNQlDh
-	0SKz+SItCADPh79Jm6LmfENy5tq7NdnF5UVz/q7faDjXEdBIAFkc6EitQpRgu+Ho1/G7MMLdKJ5
-	bw6atFMCrLKP8OsvuPUstjwuSstpIgWghJNGhT4Sroxi9RyThV70JVy6HFMHVNQ6Y8nfaXqs0Nl
-	1Ry5LLNH4EB/Xd/ii6oFnp4iC3T9v/my+IC8AAt6KZHZoGxrcVH3DD2FS8gljSBmrqy2t15drV6
-	WAyRQEc3UebzsaI51AFea3V9LAP+Fvx9NznTLQ+NlCdJU3Rk3QYxtY+w7q+Mnx5xjKSfXTmfGQa
-	jQvi28N4xdXaymQPdMoRM2WTdm+p2bCO7i1oR9fS6TZ+rJcJR2QFr3WvoFFw1A0=
-X-Received: by 2002:a17:90b:4a46:b0:3ad:ce34:f63c with SMTP id 98e67ed59e1d1-3bbbb48d143mr15928175a91.30.1798433274509;
-        Sun, 27 Dec 2026 20:47:54 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([115.25.44.221])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6afb8aesm45672180a91.3.2026.12.27.20.47.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 20:47:54 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org
-Cc: Nicolas Saenz Julienne <nsaenz@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] usb: xhci: zero immediate data buffer before copying payload
-Date: Mon, 28 Dec 2026 12:47:47 +0800
-Message-ID: <20261228044747.2494494-1-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=p7ybSNpU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vWFdWZncv5jOr1FlsUqUlTSWby4tdlv9pwh6BtsqSKSIL8/dAouPUGxMjXjgpLJRlUSE5Di3ObGIIJ0v/1ccVfBQN++Wlph9HA7bNZKb4nU3zAgt29fLnLDNwXgQhDL2UJD8ZPvseRudEIARjNYGPb0OLCiXiO26qUgs4iXs815jXgP2mznnXiLGcdUpauOIoQ+T6X9DpN1s0F4KXtLnQ0kvoe5gWuipvGnH/fUo0Dgu5YntqIj6BqhbnTx4200zKuAtwVzomGMNZFvMT/4800gFexPzx3a8DSf6IAxKSMD60Z51ZSa4FKALb6OrO9Z1noDkKf6TrTVaR0izVNraCA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=C9X/wLE/m6bT3jT0KCHlQcJNm9K2Nwv/7tLBFUe/WwM=;
+ b=r89OIpP++hwByWoeYQJiTqejkKYVoLT15HhZKNv6VYbyaTJ6LvpVVbX4xQJI4Vd4Jv4LPWbh19lRcymMV4P3J/JnGTLwNPFC4kn9F50uauO84b2DUrI6Wk4Uo2yq3AQqojopLEJNcwY035xsaijMgrRuMdLxj4VSQQBWezfi9QxutGPOXowAk8+3rMJ3UzZ+rHQLB47HuTiIA4VAC0wE97+nbLTzf6xY/vGEdlf5Btv14CvwQtnPcm6hTtGVD0x1kU0GviewZ8pl2Dm5b3rCn3r+6IRexdCEAu3yQRJAppJE7VTwGln/wqQ+teJhEB9+v/WCmDruP0/Rm5GJZrBmSA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=C9X/wLE/m6bT3jT0KCHlQcJNm9K2Nwv/7tLBFUe/WwM=;
+ b=p7ybSNpUV1Geg9UP6mWB5jr/ewkDJRQxfM128JYmrHH9Ub0qZNCzNJ6daRpCe1o7G2bgDUVmowekjGwMlDTn8X9Sux3rgzebFUftG0GAmPi8R5plqZx10IlVmA2orak3VtYDpvgkKJcziLqwfje5JiQAb4XpWn/Va/Qkx+D+HitR9AewDlZSRCTjd/mmCVMmF5i9sxXy4R/2Wggp8dckvhFrYc+vKsx6eORCmxEpzcJa7OWCkB2Vav5ojpy0s1BVXja5LGvmyWrmWmCl3j2clZRxZnieZ6bua2i4S+1JPWjii5OIAuJO1hFn1HeUSqxeCiIhbBSOyMHzO/uL5AWXrw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5705.namprd12.prod.outlook.com (2603:10b6:208:384::5)
+ by DS0PR12MB9424.namprd12.prod.outlook.com (2603:10b6:8:1b4::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 04:47:58 +0000
+Received: from BL1PR12MB5705.namprd12.prod.outlook.com
+ ([fe80::9f7b:f445:12f2:f2b4]) by BL1PR12MB5705.namprd12.prod.outlook.com
+ ([fe80::9f7b:f445:12f2:f2b4%7]) with mapi id 15.21.0755.011; Mon, 28 Dec 2026
+ 04:47:58 +0000
+Date: Sun, 27 Dec 2026 23:47:57 -0500
+From: Yury Norov <ynorov@nvidia.com>
+To: Alessio Maroni <alessiomaroni0@gmail.com>
+Cc: yury.norov@gmail.com, akpm@linux-foundation.org, david@kernel.org,
+	mst@redhat.com, jasowang@redhat.com, eperezma@redhat.com,
+	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev
+Subject: Re: [PATCH v6 0/2] bitmap: add bitmap_empty_from() and
+ bitmap_full_from()
+Message-ID: <azHpuveL0cYUqQ2s@yury>
+References: <20261227180344.65232-1-alessiomaroni0@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261227180344.65232-1-alessiomaroni0@gmail.com>
+X-ClientProxiedBy: BN9PR03CA0274.namprd03.prod.outlook.com
+ (2603:10b6:408:f5::9) To BL1PR12MB5705.namprd12.prod.outlook.com
+ (2603:10b6:208:384::5)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,71 +97,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5705:EE_|DS0PR12MB9424:EE_
+X-MS-Office365-Filtering-Correlation-Id: d8fb091c-b818-42a3-a7ad-08df649dbec3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|261223233116899003|22082099003|18002099003|10067099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	IPqZXCwJB9s25usY3mDClgqFaP4glX5pWDqpA84wW+bRuKrMKxc0bottqLIU2KMH8gxbBDcK5I9PgFHZ14Gz49Uc5GgorkqzDczOdMVNi14Z6Nse/woCEyEwjYSuoZ1jFJvaVFbh8aHmyz87otFvYOpasT7UlrsPYyVrzFI8ewKA4DrlKJcTEZOr04KqjUc1q9/v1AFg9WE70gTOvVU/SnUDi6qSMCBguydAzVrHfpoHqTS0mTR3GxMvsSgWCFsVXa5K8pZQnDCtHb2bi6fYqkK9tTI8pNNPxUnhcLNW1DwF0HzHctzxh2g73LwgoepE+sNmsWeEA3/E27Y/j0SyD5e7NpzDmCBqTJGIEQGnE4g8nm9gIMpcD1zCGOJm5UtpuZNI3gacX7X3/BP77bmMmcz1IoHPIaJg+jfCezvS6ZKmFs/r5o7q022Wuh0R5jGDZs2ZmuRo/Q11gPKgdzgHcjzHxNBsPdDMiRW8KSD8An6XYQePxf/x0xCK8OKbEa6CJ8nks35PLk75Q9QpllwEpS8Xjjf3BveTOAayuzXeHDIflbClCbUSoSHLe4Iybzcd/1wj1dcsxS5c318igW8ZEzUfQ/q5SKg3e1Hjd12E0Pw1Obfm+FBf47lDt2mMAAyu9q/r9OarjDnyR9KKEMZOOhlbbVGt9BIl+TSLvKNlqK0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5705.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(261223233116899003)(22082099003)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?f1ZNGlQlhKz5h+jHBzg1KRR06MJZluK7ehl8DpbxkxdAPag0S/nqmbutQ4VC?=
+ =?us-ascii?Q?iC/juBEYx06cUFk+s3vLW/FIafRF3d25WsOpfnWkD98szpp1JoGEN0CfNOHj?=
+ =?us-ascii?Q?WHJdkVRiJ2x1nMoAptlk+OsUp5l6qean0W9M/zO/urebALlTiLkg5OOODBYi?=
+ =?us-ascii?Q?rNgickNHQH6kLzGf9J/oJ4kBwo0gBL05GBJJL8ACL//gDQMk6M1864w7jgXg?=
+ =?us-ascii?Q?p++W/HfJCkqYrcjglClpt1GxZRvi7ETQswyIAm6Iin230JYcm54VJs1/dKtZ?=
+ =?us-ascii?Q?jC5+YAOn9s7NNXNzdLpIa9UYx53JcPfjokda1/BMA1hE4xG+/X06Ww7rZDX/?=
+ =?us-ascii?Q?1fegFszRUofU4c4bEEI8MUetB+oKuFdY/ZcnpmthbfPYHGstmd9Nc5ngjzSx?=
+ =?us-ascii?Q?30aMS4DDhcCDbJmXnSWGu0kxdxDZmiV8QHHwYcnh7dHR2i5jWcxsp54XRhN8?=
+ =?us-ascii?Q?RqYdtOHJ0+VhkgH7hKBRHVF0ZafBOd+NmP/9rjIHXzVSFuCgduMebVDgEWk2?=
+ =?us-ascii?Q?bP0m6IJRx1xXueZ+26KC4nkXWvOoNA7cmSBHfX3tltoRdDyCEYIuTA9lb4Uj?=
+ =?us-ascii?Q?lqhWSu37PN4F1zjZ6iZKh7CuxP8tEWcZAhllcpDbFoFCK7apguREdQUOni9t?=
+ =?us-ascii?Q?YluiFHPeZNp33GVMTpXCXF69IBqxOpx/ls5lVWFgncKot/O/Sk9Fcy0jMm7t?=
+ =?us-ascii?Q?shw792HqUDJVJnAo8BN3JFcHKyOn/eBXMT6BA0uCHnXeSmayB1l8b0WNqGlb?=
+ =?us-ascii?Q?HVOzmTqXk3cviDkTjlacpMZBJqRX3a6yg3HOK4BHR3JTxsEgIo0kq090OmMU?=
+ =?us-ascii?Q?+Ljtk9TwUf2NK5JSSWz9zbpNytjpdzAv3Ew8GICMKkC+Z1YxjDdrf7ddujB8?=
+ =?us-ascii?Q?Jpl4dfQSxC1yf4feNHUuwyAZNacjgJMU/ddvOJRuHcK8GPj0w/PjKAvLG3ml?=
+ =?us-ascii?Q?jVud9MDAj3npUpiqriCDfxQg7XxAGM2cxdWAtBcjNCnuReqwGYDvmC6xfell?=
+ =?us-ascii?Q?Qs8nmBsMNttT09vP1Yupix5t2q2KnyNbORO5ykdbya/rk6njYpFlwXFmJmO4?=
+ =?us-ascii?Q?JqDnrJfEej+OX8KU+tqc3RMjkQiVOF7KWFUtKAR4pg+slslbN9gZd1CwbmT0?=
+ =?us-ascii?Q?oYomZJ3aWFLDNiHPLhIS31kHLJOS1804dLBBtJ84hl+M0T2Tp4kzVXr4zjT7?=
+ =?us-ascii?Q?t40BPkrM7XWuRZ17b4D/xE4TTKxvUY8iG38jY229KYIuOys9MQmIfVgUNrXq?=
+ =?us-ascii?Q?TAY8d8siDzGho38FuopchBbBkBbT/py2O7I1jrR0rbMDZJ1smUCpkpXsUc39?=
+ =?us-ascii?Q?9bxSX2fLK5ocTLgG33boP6mkH1aZJ/ATxIwdWAzRuVIqrspDVFc2/Q0A73t+?=
+ =?us-ascii?Q?tAOD2xMGLrr79lm3hYF4koBaKOiN31L9YHPGepNAnKuiaBDtXEeoxWaNatb+?=
+ =?us-ascii?Q?oHv0X9zstEkKazwgHvJIaVmK6VPrekzxwB5u41Wye6VM89qPNFf6+chO6sRW?=
+ =?us-ascii?Q?0C93v8+Ul8aaKmZCOuprJPBP00tJJ6cbbdNcKdlHH1b1AN5AGEOENcAQpqTd?=
+ =?us-ascii?Q?OEtnGHP7yi9N6sBLe8nzv3fhLoGNIggvXnkpXK1KejafGYECrLUfW0wcz8gL?=
+ =?us-ascii?Q?oMkt/32w6U2UtumguCuy3z9hOJyJbZ0tUGlH5FH2om4XCWDS9zynJH5QaciQ?=
+ =?us-ascii?Q?uOB+mrI3HkhwSsf/J3/89CB7kAUcKr+80ztFoLqH2pg51t1l0B/ggKkiXjCB?=
+ =?us-ascii?Q?LHdA4Xb1vQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d8fb091c-b818-42a3-a7ad-08df649dbec3
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5705.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 04:47:58.4534
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: LBlNk3J9B7ksjQR29LfdvewGTrQm8YKUjHyeQx2sY90Ufe4ysNA9xbkvy9OZE5Xa26A60DQUS/NQjxklfib7Zg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB9424
 
-For small OUT transfers of up to 8 bytes, the xHCI driver can place the
-payload directly in the TRB's 64-bit buffer pointer field using
-Immediate Data Transfer (IDT).  In xhci_queue_ctrl_tx(), a local
-variable holds that 8-byte value:
+On Sun, Dec 27, 2026 at 07:03:42PM +0100, Alessio Maroni wrote:
+> Add bitmap_empty_from() and bitmap_full_from() to check whether all
+> bits in a bitmap region are clear or set. Use these helpers in
+> virtio-mem to replace open-coded bit-search checks.
 
-	u64 addr;
-
-	if (xhci_urb_suitable_for_idt(urb)) {
-		memcpy(&addr, urb->transfer_buffer,
-		       urb->transfer_buffer_length);
-		le64_to_cpus(&addr);
-		field |= TRB_IDT;
-	}
-
-When transfer_buffer_length is between 1 and 7 bytes, memcpy() fills
-only the leading bytes of addr and leaves the remaining upper bytes
-uninitialized.  Passing lower_32_bits(addr) and upper_32_bits(addr) to
-queue_trb() triggers KMSAN uninit-value reports.  This also leaks up to
-7 bytes of kernel stack memory into the DMA ring and TRB tracepoints.
-
-xhci_queue_bulk_tx() has a similar issue when copying into send_addr,
-which is initialized from urb->transfer_dma.  Since xhci_map_urb_for_dma()
-skips DMA mapping for IDT URBs, a reused URB can carry a stale DMA
-address into the unused upper bytes of send_addr and the queued TRB.
-
-Zero addr in xhci_queue_ctrl_tx() and send_addr in xhci_queue_bulk_tx()
-before copying the IDT payload so unused upper bytes are always zero.
-
-Fixes: 13b82b746310 ("xhci: Fix immediate data transfer if buffer is already DMA mapped")
-Fixes: 33e39350ebd2 ("usb: xhci: add Immediate Data Transfer support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
----
-This patch fixes "KMSAN: uninit-value in xhci_queue_ctrl_tx", which was
-found by our modified syzkaller.  The kernel config, kernel console
-output, and reproducer are available on Google Drive:
-https://drive.google.com/drive/folders/1MVr1AjBZA4N1jBIcqfB95YlB8UGr1NuA?usp=sharing
-
- drivers/usb/host/xhci-ring.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index 7ccd89a4b995..2b7f245e9d45 100644
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -3764,6 +3764,7 @@ int xhci_queue_bulk_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
- 			td->end_trb = ring->enqueue;
- 			td->end_seg = ring->enq_seg;
- 			if (xhci_urb_suitable_for_idt(urb)) {
-+				send_addr = 0;
- 				memcpy(&send_addr, urb->transfer_buffer,
- 				       trb_buff_len);
- 				le64_to_cpus(&send_addr);
-@@ -3924,6 +3925,7 @@ int xhci_queue_ctrl_tx(struct xhci_hcd *xhci, gfp_t mem_flags,
- 		u64 addr;
+Please, if it comes to the next iteration, add link to v6 on
+lore.kernel.org, and any relevant conversations, for example my old
+patch adding bitmap_empty_from().
  
- 		if (xhci_urb_suitable_for_idt(urb)) {
-+			addr = 0;
- 			memcpy(&addr, urb->transfer_buffer,
- 			       urb->transfer_buffer_length);
- 			le64_to_cpus(&addr);
-
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
--- 
-2.43.0
-
+> Changes in v6:
+> - Route start >= end through the find-bit helpers.
+> - Remove tests for empty intervals.
+> 
+> Alessio Maroni (2):
+>   bitmap: add bitmap_empty_from() and bitmap_full_from()
+>   virtio-mem: use bitmap_empty_from() and bitmap_full_from()
+> 
+>  drivers/virtio/virtio_mem.c | 11 +----
+>  include/linux/bitmap.h      | 39 ++++++++++++++++
+>  lib/test_bitmap.c           | 92 +++++++++++++++++++++++++++++++++++++
+>  3 files changed, 133 insertions(+), 9 deletions(-)
+> 
+> -- 
+> 2.98.0
