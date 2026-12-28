@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798491424;
-	b=0ExiNHcd9P5ny4QwJIkC+FPH6WsFkocE0UFesXugcHHpCY1BzoPICikMdCDX2uLL3eOb
-	 ytLgUsiJWjxUO25J+7tIo6Sy1Gm0Hf3V/6/VkMY/cG9smiFMW9/DCIbmioaCgC2nzr53T
-	 3691YzsrqZnhXPamv9YfQJvAm4CGgThxWPdjg+oIFpu2lIWVpf3ECF/frY8+YoD0b2Q35
-	 szXOGj07ctjtUwveZcYKvJYJDM2bYluteWYDtCTa3dMW2Qa96YCtlhyy6aoppt3XP/SBW
-	 HSBDhD9SmgBRni+pyqTnIWb1qOcNuxeCY3+kU6ibD9vHAwhcGdTZ+HiniSpCbXh+YwA==
+	t=1798491470;
+	b=AhtjqFU75KRSpJPJ4iHYj3ImM9y3y+XQYv+MTqfS7ngK6/rZl14GrfaHGbjAj3jhcf0P
+	 PZiKUhvnNUDih8wfEQWR5p5Mv6AyMKXUPm3ymreZPuMtdEBVuTydmOIRvzfRtjkmtth3S
+	 3wE62ob5ehEpLrpUsqGtyVycRkgIQx/v8bza05/0PHz2Bbtgs14AP9KrNpthxb+jlYSl3
+	 s9xVMSxqtd8PlETpkSOWaFSbR60jwF4y899R2o6WluAACZRv5/fEepjqqea22KQJVQmxd
+	 78ltjfDIwnujNBrVkfshkI6sDH99nArmfR+wYb2QfGlR1LUHOK8DvVJKwu30HFzazUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491424;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 DKIM-Signature;
-	bh=BBHBz9i1X/snyRAeUsLoPa5xawvUh/UZRnUondkVDvs=;
-	b=FjZelDrarYT+DwyCvWTjepPiqo2bv7/hAhqFgqa49Fw/4Oo6nAsX843iFd4NsqPSNXzu
-	 XTi/ztAkWwHep5ZY+M/3qWMyYa4+cx9hQ0ky8lnBzIz/zDhNS9mtq1wJRc0EnByo/YsY0
-	 lb5lK0GSOlvkCx4PhQ4l/+XVuEDF2g8d9jHo+xVsutY1m9APsBo1QhAup4HCG0XjYySsC
-	 D4WLaSuU/+rkQIBfqeWg1ecMc+/NhzTTeGqgmKxJZ5hd0CJgCDJyaVnz/3csq6gTC6lmA
-	 ZrJuYugEVujNhShKk6w2sQZAeUzAoN1UQwfWFxiZJdLlboYl8jEvaVDP9BlDHxq4g/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491470;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cZBwkrLoJmskII2PFuQTPXXE2aDzaNcnW8ytx7/fs1c=;
+	b=EqylO7P9lqLaYu+cBfQZQAvF/nWfRru4/EarwJ/YoeAJ7/uuwpVp/5+RzHSGo/UJ1MCG
+	 v44X1uNRA6JZeWUqkPczqCTcAS9Jbjht7nnaajVW2ZSrImV4AWXIINhblTojOC3BkGaYG
+	 S2CPyQncwQ6hMuY6DL4/dY4vj5q6oWsbTGSP+XqeCTxSVIoLRtiu6DZ8/0WNr6qpQ7WEm
+	 T+4NICx+yDpy/ugBRvXmr3+DRl+iaKOv1+XtSED5B7AkYBc54+MtKbBm7RKFXG5+MVzU/
+	 NHkKvOr47IDBUDEdjva5OZX5/JmEFVZw0X7EWEYC4tBuDStoyRClc4+wGhWgbQ9oabQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=F8FW479S;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D567606A31F;
-	Mon, 28 Dec 2026 20:57:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D567606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=F8FW479S
-Received: from abreu (ip-095-090-242-213.vkd79.pools.vodafone-ip.de [95.90.242.213])
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFCF606A31F;
+	Mon, 28 Dec 2026 20:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AFCF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id ED75F4C2F3FFB0;
-	Mon, 28 Dec 2026 21:56:09 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Yunfei Dong <yunfei.dong@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Tiffany Lin <tiffany.lin@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
-	linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] media: mediatek: vcodec: Print error code if encoder debugfs setup fails
-Date: Mon, 28 Dec 2026 21:55:28 +0100
-Message-ID: <20261228205527.445612-4-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261228205527.445612-2-pmenzel@molgen.mpg.de>
-References: <20261228205527.445612-2-pmenzel@molgen.mpg.de>
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id 349BB133;
+	Mon, 28 Dec 2026 21:57:46 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 1B33A6000334; Mon, 28 Dec 2026 21:57:46 +0100 (CET)
+Date: Mon, 28 Dec 2026 21:57:46 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Szymon Durawa <szymon.durawa@linux.intel.com>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Len Brown <lenb@kernel.org>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Nirmal Patel <nirmal.patel@linux.intel.com>,
+	linux-acpi@vger.kernel.org, linux-pci@vger.kernel.org,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] ACPI: PM: Honour StorageD3Enable for devices below
+ VMD
+Message-ID: <azLNSteL5rkusuI1@wunner.de>
+References: <20261228231133.337933-1-szymon.durawa@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,50 +60,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798491370; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=BBHBz9i1X/snyRAeUsLoPa5xawvUh/UZRnUondkVDvs=; 
-	b=F8FW479S/grUkWPZ0mki2WeRXeWoHalnshVREI2Qvb1oXSXQ+e5M5EQruGIBeaPYNDkADhZJ5Ke4
-	frIQ2XNR0BXMoBlCIGlwoE0BFb2T8CgJ/jmE4Xx7uNUGvE0RaNWzaWkr1BfbbuwIq0BHbq3oaBNAcN
-	iW0zysSAbtSi9NwLwZth2/0foDuCeTlqSOm1ZnmM+4C2bgEfGeHOakWztj5muiXsP1dQttfyj0dWIS
-	WelJQPsocmaWvdPfrsZ0+uYdbZXsH67ACsgktzz7GAn/D+7pDEr8cBQa1NHDJc8xDEGBTZTMtrQLyN
-	vylSKwgBUmFChQgr/z0AUSoDbKKZ3dyg==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228231133.337933-1-szymon.durawa@linux.intel.com>
 
-The message prints the result of IS_ERR(), which is always 1 there:
+On Mon, Dec 28, 2026 at 11:11:31PM +0000, Szymon Durawa wrote:
+> Storage devices below Intel VMD have no ACPI companion of their own, so
+> acpi_storage_d3() ignores the StorageD3Enable property that firmware
+> puts on the VMD controller, and the drives stay in D0 in s2idle.
+> 
+> Patch 2 reads the property from the companion of pci_real_dma_dev().
+> Patch 1 adds a !CONFIG_PCI stub for it, so patch 2 needs no #ifdef.
+> Patch 2 depends on patch 1, so it would be easiest to take both through
+> the ACPI tree.
+> 
+> Szymon Durawa (2):
+>   PCI: Add pci_real_dma_dev() stub for CONFIG_PCI=n
+>   ACPI: PM: Honour StorageD3Enable of the DMA device for devices below
+>     VMD
 
-    mtk-vcodec-enc 19002000.vcodec: create venc dir err:1
-
-Print the error itself with %pe, as the decoder already does.
-
-Boot-tested on the Acer Chromebook R13 (elm) as backport on Linux 6.12.123.
-
-Fixes: 5910584b560b ("media: mediatek: vcodec: Change dbgfs interface to support encode")
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
-
-Notes:
-    Written with Claude Code, claude-opus-5-6.
-    
- .../media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
-index 8afefe87a06cc..452c9e6906bc1 100644
---- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
-+++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
-@@ -210,8 +210,8 @@ static void mtk_vcodec_dbgfs_venc_init(struct mtk_vcodec_enc_dev *vcodec_dev)
- 
- 	vcodec_dev->dbgfs.vcodec_root = debugfs_create_dir(name, NULL);
- 	if (IS_ERR(vcodec_dev->dbgfs.vcodec_root))
--		dev_err(&vcodec_dev->plat_dev->dev, "create venc dir err:%d\n",
--			IS_ERR(vcodec_dev->dbgfs.vcodec_root));
-+		dev_err(&vcodec_dev->plat_dev->dev, "create venc dir err:%pe\n",
-+			vcodec_dev->dbgfs.vcodec_root);
- 
- 	vcodec_root = vcodec_dev->dbgfs.vcodec_root;
- 	debugfs_create_x32("mtk_v4l2_dbg_level", 0644, vcodec_root, &mtk_v4l2_dbg_level);
--- 
-2.56.1
-
+Reviewed-by: Lukas Wunner <lukas@wunner.de>
