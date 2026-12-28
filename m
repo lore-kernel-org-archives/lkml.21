@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798425542;
-	b=0W0clK+SZJngZ60guXdMhAdS40qPPd/SO5nIupiR2Dxu12RPV+Nl6XbXpnO9p9mXo69p
-	 1FZ2LSBJMxvfUKLVU50IH+6MK9O4DxbTmCwODPNIeu4n5hZzEb7QvFLCpeSJHNbgnBwfD
-	 LCGv/I6DAFIYSTvm2muCD4XW57HBQgva9BYdi6y3r82OwKBrxvcCuLRNZEYkJ3xXQ1e9i
-	 Xa0cAOKZrUR0OtJpdGP7WuUeXu6Xji7gOQDGlfi686WjJnwioUqd2QpsOYITn5344Lb0u
-	 c/Vq6DFKdWthSBiAiEbVbFd+t1N8kgMw3c2z7bY0J3Uv5WKAJ6HxbeEROC3gO4MYSXQ==
+	t=1798425652;
+	b=RNbrq7fuClGcx1AVPwCABbsA9qj5zIlPM3TFdzZZXOMsLjUB2bQQSw0lsu2nznGhXuhC
+	 dugnKjOx4FXyj/Pw9/hrWAiAbslNu60hosdXTICr6+DAOtZoez9Kxql1pQURNE91MlRsK
+	 tWvIE8DutE1mfteQO7sQsItegLR3TZb2rDl7235Tuv/eUUNiOOA9qpurlUgSJ9bQUYq2l
+	 cyms8ljm/Bw+X7u7McHJf6tOm/GBBrBc3QRt8dahOG9CjKHkwOIUuLHrNeUf05RMKm5d2
+	 4iZQSVY6RMNJ9kwqANhlxxhU35lvd0K9gdYZeZ6rGD+j4xfJFxuT+2f8FagJsMHJNGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798425542;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=T5ZGF4/2WGJfh9Vrx3T18Ww7adrubYg5lDGHNXNRHOA=;
-	b=N8oVZy4xAaTTe9AL3r2XM7JQsYLKVnH1u35pLyr2PRXoedpt9MMgE5MXXOFCVPfMKGeA
-	 5MqHwA7EVunj8N1xkpdnLAoeUfXSjolINifn7sarQoQS/r8GJ1CkD4H43DxeNC7lo6YWf
-	 t3EeC6q8hFg3QLqirTMRGa3BZh6/lSFq8LgTmsQIKHhMsPwCFXzsav2pbV/G2yq3MxMRs
-	 SVMlHatnWtNlnXLfy7wfyoYj/PTE+GC5Zj0kg0VMy2tjUX1XtFo25GeAJFfFejOq5XeRm
-	 qt0pUqDRceLmd9KJItiVen5/KegXK7Z9Ewonv1fW6nVzVnL/4PEFKGRVSGH2Y54krzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798425652;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
+	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
+	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=bRFS+Hm0+3IFk52kO+Y6SR2tpGIIemv3k7q33J1GCCk=;
+	b=kutPsqHHkjZLc1M75r0CFP2usWZiyCfzLhDDyeQGcidPDhdn38fhVJ+aGycWLm8VKMsu
+	 p46S4bfUp4Y8WqBY7k0+P0gzrcrgtg2hJzgSY6tAaEbi1qSWdf/q3o7qpMNxmrB4OMqp2
+	 Sko15xkCBlQbz0x2VYRa8zCIWJh9ZmmLIyHUCG2cDNvcucOnJuOrjYkh9RcdRlgM1BOQ8
+	 IFaWEz5FozJd2zwQRYW7DpCJ2tFT66qNJLd3FOd1si5k1mHXy2cZ0QwTH891E3KDpLXL5
+	 TO/79tfqwLjzWfFOFkmbbQ3BLaJCzUFaY7yoaIaUKzd8C3JJ0qMqj5qhfE4aKrOrZAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H4ifLhhI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=isoftstone.com;
+	spf=pass smtp.mailfrom=isoftstone.com;
+	arc=none smtp.remote-ip=219.143.121.9
+Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C6A606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:39:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H4ifLhhI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25E311F008B4
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:39:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798425542;
-	bh=T5ZGF4/2WGJfh9Vrx3T18Ww7adrubYg5lDGHNXNRHOA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=H4ifLhhIW552UAPuTCTs9iLT1cQT2AAcTE2g5eS3kUYNADiNrFqQNHa3dGSztpdPx
-	 IMlwEuGU5vsJ/MvLVGCGi8v5kP4Z2s+FxKKpRfwetqfwYWGPXQOE8tW2D2JZLt8jXA
-	 0qyBc8Sw4i1SEBRf4p9LW+bCTMN/2pmJhxcPsiUckhK94Y9j8wFvKOxhZKNpb27JbX
-	 G9qMFEK1MMlO40ivG9Wm2+/5BlD3zbcLme7jiwqwbsDiRBEWG44OQfB7OH1PxNJuym
-	 jbLbimDHuYbNgH2NilMbGRdjYXuqwUmuykdC3om5VLqbN3CpIITk0nVFrX4yO/GV3g
-	 6l90UojJyIZ9Q==
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f16b07fb09so274756f8f.3
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:39:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG1bMfPaPvj6n6TCmTRWRRuQLFnSMNCn9UcQdmmKc+ns2XiJ6M7AM6FJvxwGhe2nELOzwdDLdRQ/oYu2JY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMyxjpN5idMs2L5auYxljnSDr/tbXy0L4rszWid09jHF2yr85T
-	7H8/3SJ1oQ4qPwJRtKUKD6cgId1SB/TcIQay5s5Q8loakt56nhch05wQtjkFMAWnjcyFc30ftqb
-	DorO6cWkEsbfbe2p9/rV/rb4zjW82atQ=
-X-Received: by 2002:a05:6000:1889:b0:4ef:b21f:b240 with SMTP id
- ffacd0b85a97d-4effe7bd1fbmr28259664f8f.40.1798425540563; Sun, 27 Dec 2026
- 18:39:00 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40738606A31F;
+	Mon, 28 Dec 2026 02:40:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40738606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
+Received: from ldzh.. (unknown [221.226.109.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dlzhangak@isoftstone.com)
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jyLDb1yvZz4DtY;
+	Mon, 28 Dec 2026 10:40:47 +0800 (CST)
+From: Daolong Zhang <dlzhangak@isoftstone.com>
+To: Xiubo Li <xiubo.li@clyso.com>,
+	Peng Yong <ppyy@pubyun.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Daolong Zhang <dlzhangak@isoftstone.com>
+Subject: Re: [PATCH v2] ceph: refresh stale truncate_seq during writeback after concurrent truncate
+Date: Mon, 28 Dec 2026 10:40:46 +0800
+X-Mailer: git-send-email 2.48.1
+In-Reply-To: <9337ec69-6dea-41c1-9a0d-13749c3e3c77@clyso.com>
+References: <9337ec69-6dea-41c1-9a0d-13749c3e3c77@clyso.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,197 +62,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJF2gTQmcdFODc2Z+6ehR7TEYeKSUX2f37aSqBN1TzPooy38RA@mail.gmail.com>
- <20261226083806.1182153-1-tan.hu@zte.com.cn>
-In-Reply-To: <20261226083806.1182153-1-tan.hu@zte.com.cn>
-From: Guo Ren <guoren@kernel.org>
-Date: Mon, 28 Dec 2026 10:38:48 +0800
-X-Gmail-Original-Message-ID: <CAJF2gTTMYC+9oOWr85SMR8L8E91_3mtfGnEuiEhLdKRRgXCMCw@mail.gmail.com>
-X-Gm-Features: Aa3M54pA9UJv1smXYSvkdrz_HEQdMN61ctcBu9R9sMRtD0XYxMO8F-pWWKU85is
-Message-ID: <CAJF2gTTMYC+9oOWr85SMR8L8E91_3mtfGnEuiEhLdKRRgXCMCw@mail.gmail.com>
-Subject: Re: [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit registers
-To: tan.hu@zte.com.cn
-Cc: alex@ghiti.fr, aou@eecs.berkeley.edu, cuiyunhui@bytedance.com, 
-	dai.hualiang@zte.com.cn, david.laight.linux@gmail.com, he.yilin@zte.com.cn, 
-	iommu@lists.linux.dev, jia.yunxiang@zte.com.cn, jin.qi@zte.com.cn, 
-	joro@8bytes.org, li.hao305@sanechips.com.cn, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, liu.qingtao2@zte.com.cn, 
-	liu.wenhong35@zte.com.cn, lv.yating@zte.com.cn, palmer@dabbelt.com, 
-	pjw@kernel.org, robin.murphy@arm.com, song.yuna@zte.com.cn, 
-	tomasz.jeznach@linux.dev, wangruikang@iscas.ac.cn, will@kernel.org, 
-	wu.yong11@sanechips.com.cn, xue.lei1@zte.com.cn, ye.zhihao1@zte.com.cn, 
-	yuanzhu@bytedance.com, zhang.cheng35@zte.com.cn, 
-	zhangzhanpeng.jasper@bytedance.com, zhu.chaomin@sanechips.com.cn, 
-	zong.li@sifive.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-TLS: YES
+X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
+X-SOURCE-IP: 221.226.109.28 unknown Mon, 28 Dec 2026 10:40:47 +0800
+X-FangMail-Miltered: at fangwg01 with ID 6B31CC2F.002 by FangMail milter!
+X-FangMail-Envelope: 1798425647/4jyLDb1yvZz4DtY/6B31CC2F.002/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
+X-FangMail-Bounce-Flag: 1798425647.6B31CC2F.002
+X-FangMail-Outinfo: 1798425647/6B31CC2F.002/4jyLDb1yvZz4DtY/dlzhangak@isoftstone.com/1
+X-CLEAN: YES
+Message-Id: <1798425647.6B31CC2F.002.4jyLDb1yvZz4DtY@fangwg01>
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B31CC2F.002/4jyLDb1yvZz4DtY
 
-On Sat, Dec 26, 2026 at 4:45=E2=80=AFPM <tan.hu@zte.com.cn> wrote:
->
-> > On Fri, Dec 25, 2026 at 11:26=E2=80=AFAM <zhang.cheng35@zte.com.cn> wro=
-te:
-> > >
-> > > Dear Zhanpeng Zhang
-> > >
-> > > Hi=EF=BC=8C
-> > >
-> > > Why does the patch remove 64-bit access ? We suggest that adding two =
-32-bit
-> > > accesses support as an optional workaround while preserving the exist=
-ing 64-bit
-> > > access, rather than removing them.
-> > >
-> > > 1. In issue [1] ,Ved Shanbhogue pointed out that "Software may access=
- a 64-bit
-> > > register using either a 64-bit access or two 32-bit accesses. This ch=
-oice is available
-> > > to software; it is not an implementation option for hardware. Hardwar=
-e must support
-> > > a naturally aligned 64-bit access to a 64-bit register." However, thi=
-s patch removes
-> > > all 64-bit access , which is inappropriate.
-> > >
-> > > 2. The original RISC-V IOMMU driver uses 64-bit access functions by d=
-efault.The
-> > > two 32-bit accesses should be a KCONFIG option or vendor specific swi=
-tch. ARM
-> > > added a workaround for two 32-bit accesses rather than removing nativ=
-e 64-bit
-> > > access [2] .
-> > >
-> > > Above all=EF=BC=8Cwe suggest that adding two 32-bit accesses support =
-as an optional
-> > > workaround while preserving the existing 64-bit access, rather than r=
-emoving
-> > > them.
-> >
-> > 1. There is no guarantee of single-copy atomicity for 8-byte accesses
-> > in spec. Quite the contrary: the spec explicitly and unconditionally
-> > states that "Whether an 8-byte access to an IOMMU register is
-> > single-copy atomic is UNSPECIFIED" =E2=80=94 with no qualifications, an=
-d no
-> > exceptions attached.
-> >
-> > 2. The phrase "may be accessed" in that sentence does not imply any
-> > requirement that hardware must support 64-bit MMIO access =E2=80=94 it =
-is
-> > permissive language, not mandatory.
-> > Notably, the very next sentence regarding 32-bit MMIO access states:
-> > "Registers that are 32-bit wide must only be accessed using a 32-bit
-> > access." The contrast is telling: when the spec intends to impose a
-> > strict requirement, it uses unambiguous normative terms such as "must
-> > only", which is conspicuously absent in the 64-bit case.
-> >
-> >    MAY   This word, or the adjective "OPTIONAL", mean that an item is
-> >    truly optional.  One vendor may choose to include the item because a
-> >    particular marketplace requires it or because the vendor feels that
-> >    it enhances the product while another vendor may omit the same item.
-> >    An implementation which does not include a particular option MUST be
-> >    prepared to interoperate with another implementation which does
-> >    include the option, though perhaps with reduced functionality. In th=
-e
-> >    same vein an implementation which does include a particular option
-> >    MUST be prepared to interoperate with another implementation which
-> >    does not include the option (except, of course, for the feature the
-> >    option provides.)
-> >
-> > Ref: https://www.rfc-editor.org/rfc/rfc2119.html
-> >
-> > --
-> > Best Regards
-> >  GUO Ren
->
-> Thanks for your reply.  I have the following questions.
->
-> 1. "A 4 byte access to an IOMMU register must be single-copy atomic."
->
-> The atomicity of a single 4-byte access does not automatically make two i=
-ndependent
-> 4-byte accesses equivalent to a single-copy atomic 8-byte access. Therefo=
-re, although
-> 4-byte atomic access is mandatory, it does not follow that an 8-byte acce=
-ss can necessarily
-> be split into two 4-byte accesses by software as the side-effects.
->
-> 2. "The 8-byte IOMMU registers are defined in such a way that software ca=
-n perform
-> two individual 4-byte accesses, or hardware can perform two independent 4=
--byte
-> transactions resulting from an 8-byte access, to the high and low halves =
-of the register,
-> in that order, as long as the register semantics, with regard to side-eff=
-ects, are respected
-> between the two software accesses, or two hardware transactions, respecti=
-vely."
->
-> The specification permits software to operate on a 64-bit register using =
-two 4-byte
-> accesses, provided that the software can ensure that the register's side-=
-effect semantics
-> are respected between the two accesses. However, from the software perspe=
-ctive, I do not
-> think a generic driver can ensure that all hardware implementations neces=
-sarily behave
-> this way. According to the specification, this access pattern is merely o=
-ne way for hardware
-> to implement an 8-byte access, It does NOT mean that hardware MUST ensure=
- the
-> correctness of two 4-byte accesses, especially in cases where the hardwar=
-e has already
-> implemented atomic 8-byte accesses.
->
-> 3. "Whether an 8-byte access to an IOMMU register is single-copy atomic i=
-s UNSPECIFIED"
->
-> I think the atomicity here is with respect to hardware, and software does=
- not care about it;
-> what software needs to care about is only whether the register semantics =
-can be satisfied.
-> Regardless of whether the hardware supports atomic 8-byte accesses, 8-byt=
-e accesses in
-> software should be compliant behavior. This can be substantiated by the w=
-ording of the
-> specification itself and the reply "Any hardware implementation that does=
- not support a
-> aligned 64b access to a 64b register is not compliant" from Ved Shanbhogu=
-e at link [1].
->
-> If the hardware supports 8-byte atomic access, an 8-byte access by softwa=
-re is undoubtedly
-> fine; if the hardware does not support 8-byte atomic access, as in point =
-2 above, it can be
-> implemented as two 4-byte accesses provided correctness is guaranteed. In=
- either case,
-> software using 8-byte accesses is compatible.
->
-> 4. "Registers that are 64-bit wide may be accessed using either a 32-bit =
-or a 64-bit access."
->
-> According to the specification, 4-byte atomic access is mandatory for har=
-dware, but hardware
+Hi Xiubo and Peng Yong,
 
-That's precisely why I would prefer to use 32-bit accesses by default
-in the generic driver. The specification explicitly mandates single-copy
-atomicity for 4-byte accesses, while whether hardware is required to
-support 64-bit MMIO accesses is still under debate.
+Thank you both for the thorough review and testing!
 
-Many existing hardware implementations have been designed without
-64-bit MMIO support based on their interpretation of the specification.
-Regardless of how this debate is eventually resolved, these
-implementations exist and need to be taken into account.
+Xiubo, catching both the snapshot-takeover corruption and the remote
+shrink+extend resurrection while i_truncate_pending is set saved us from
+a serious regression. Peng Yong, thanks as well for spotting the stacked
+truncates case, cyclic should_loop preservation, ranged head->capsnap
+transition, and WB_SYNC_ALL re-tagging edge cases.
 
-While a single 64-bit MMIO access may be faster than two 32-bit
-accesses, I don't see any tangible performance benefit for this
-driver, as the accesses in question are all one-time configuration
-operations and are not on the performance-critical path. The counter
-consistency issue David raised is relevant to the HPM driver, which
-is being discussed in a separate thread.
+I have incorporated all of these into v3 (sent separately in this
+thread):
+- Track i_truncate_done_seq / i_truncate_done_size in ceph_inode_info
+  (synced in ceph_fill_file_size() when !i_truncate_pending and advanced
+  in __ceph_do_pending_vmtruncate() once truncate_pagecache() completes
+  with seq/size unchanged) and use them in get_oldest_context() for
+  head_snapc.
+- Re-pick the writeback context via goto retry on stale i_head_snapc or
+  i_truncate_done_seq before the EOF checks, which also fixes the
+  pre-existing snapshot tail-loss case (documented in the commit
+  message).
+- Preserve should_loop on cyclic stale retry, skip redundant
+  tag_pages_for_writeback() when continuing on the same head_snapc, and
+  reset the range to cover the whole cap_snap on head->capsnap
+  takeover.
+- Added Fixes: fc2744aa12da and Cc: stable@vger.kernel.org.
 
-I have no objection to retaining 64-bit MMIO access support in the
-driver, but I would prefer to make it optional. From a compatibility
-perspective, I believe 32-bit accesses are the more reasonable
-default for the generic driver.
+I verified the v3 logic on a live Ceph cluster (6.8 backport):
+- Original ftruncate + buffered append hole reproducer: 30/30 passed.
+- 64 MiB concurrent snapshot + mid-file truncate stress test (no test
+  hook): 8/25 corrupted on v2 -> 0/25 corrupted on v3.
+- 12 MiB dirty concurrent snapshot + truncate(2M) tail-loss test: 50/50
+  passed.
 
---=20
-Best Regards
- GUO Ren
+Regarding Peng Yong's question (4) on __ceph_finish_cap_snap() copying
+ci->i_truncate_seq / ci->i_truncate_size while i_truncate_pending is
+true: I left fs/ceph/snap.c untouched in v3 so we don't change cap_snap
+semantics without first confirming whether the MDS/cap protocol allows
+that ordering. If you think cap_snap should also use
+i_truncate_done_{seq,size} (or be tested on the two-mount setup), I'd be
+happy to follow up in a separate patch.
+
+Thanks,
+Daolong
