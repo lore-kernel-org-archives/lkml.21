@@ -1,110 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798466057;
-	b=t1KVP5kxz6ZughkV3JY7umDjwdsKHPnnvARjDVZMZUSELZABjT3tEJfqmHfJKRHwphju
-	 ntyhzXDiVUdfAkadFzUuxmMqZqTyBsmTOEXiEiKmSVr0P1EUsqyfwHRx/KGPcGEm4Y6vQ
-	 9EwnvwhJwNXrtguJ20YTBbdk/dm5AiOngmQ4JNeNbPwZWYOdHoBKHvZNs4mPJfN5DEyEp
-	 EqtChaO+7WgWSwAM4DCTz2/pSyPl9kwPKhMdMEpCPip0IPjUsXJGqkMaM40VUKQwHzg+4
-	 3YwYf1IK/63wfq2I4RvU+QUX5Rt0RdDvF6MeJRuCFeKqu1Dbn0Y10pSsH7XCpc9miDA==
+	b=IViX2/yphv3n8gYqsed2yh6pBhC9H6PvpR1EGb5c8uupsa6/j8pgHEjFDueJ4loNjJaD
+	 tn62oB+++yHbpw+K762lmnqFrTJU2sWQsDy/1xwIdA8e2qyxd+/zd9ROR12hd/oIXAIk7
+	 o1nsb+i+69SlXqMCkZWG+jq2fj0qkMBF/AGpdrVLsshSBj9UjOAP3ry/EUNiV+mHR1oeF
+	 2I0MTFOprzYGWG8m6dsQ2iqiLTCB8S/beaUOACAgsmeasMe/JPd4nYakAHJxIOSBPg611
+	 xyUZlWuTlpk6WbaepMXgZrMGXUaVeIWYcWs70CAnnHDS7dke1sjoKMQKkqJF1gAxfqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798466057;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LGXdxXS/DqbbFjKotwt6tSUTiXXLd4Wsg5ekpwtr93w=;
-	b=W+sFOChWCMmIMFapIPMxccLvz+e2svqWoIXdLzRqZYBOVRHqGTsxwSrmrMp7Mq+9I7Dr
-	 IjNR/KLIqoE9L9FWkSKI17FKR+nGtYDn67oQKlJu2+maVajbGAvcQuVPSLng8M/NbIisu
-	 xVZwSw39ukSYmx7H3QH8w2tHJZy6lqDflTc2NVeGJXLc5rlusr7khy/j63NakZNYYX/Fm
-	 4SXk1UEbDHKu+W+G/Ds9b1O9V4+mXp/jDrPuF6zgwyK8zGMubALORDWpD2q9H3iT2T4A8
-	 LU80JsMO6LdD2Os7lzmLChYGTWYK6Rf+BLfR4iNB60AfgU/wufmAaSihEEzXlbmxQMQ==
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=zpHFbDx7jMWuwyfaVRYCAeovAdmDdO5qrU1rjFJCfcQ=;
+	b=B2clvYK8nomOwxq7+u7Wr+DRJyQFhcu7g9Xlx6gldyaxmCwfyn0qP68rVzf1n4/zFhUh
+	 JnQ1TiarYOjWyy8Hfemv3pO/agbGSupKT4rwmqIdSoP+l/h4n9d5XX3I3QTQswEZQENNG
+	 ZJzJcu6aedUUa9UQJpz2dCbLXgfJRwvf3bzaqGkXY3PwFY3P80pEAfZsHD4F7VhNqttdE
+	 +PJwh6n/2wSPt+PZ84gNJ7HcSAePetvKlkekoCno6ReD3UMeHVOT3Ue/lf4VuK8jznLUz
+	 QeOytW6Fx7+UYCwpgOIJ53IjC1Xkna2W7q48rvLdJIgNyTYH67q83S0c6M8N1MqNqbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=M0AZyke7;
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T4qWPf2F;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E540606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A5B606A69A
 	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:54:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E540606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11A5B606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=M0AZyke7
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c56b64846dbso980146466b.1
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T4qWPf2F
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so1206224f8f.0
         for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:54:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798466055; x=1799070855; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LGXdxXS/DqbbFjKotwt6tSUTiXXLd4Wsg5ekpwtr93w=;
-        b=M0AZyke7+PqwxGa22TIaH9H2/0fitRwFyGejXj+WtrVHlPr8CZzsUF0MhZpufq9cHj
-         kEq93Yuu3Q3ZgmrQtv32dBxtpAPVYBQQg8umDZV6lQQa7qsX12A4uVCB93Si3+Opz+lc
-         VmbVqaHYZLA0YfJhZ9UK05/hvV9vtfsjKPZ2DvAEe68FU+7C65PNTy0FAJEqQh1Bo3hc
-         5ly8wom1AWy1ThxtGryVrK44QMIisbFm1Zx6JXUdGbBiz+0DWQzjf2QPxq7gur+I0UVO
-         3zWddbbapg1eMAybjG98yi1HuJ0iclggXq0VVJq07loi3j2h+JngXy7vyNIXsIJdPOtC
-         RfJg==
+        d=linaro.org; s=google; t=1798466055; x=1799070855; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=zpHFbDx7jMWuwyfaVRYCAeovAdmDdO5qrU1rjFJCfcQ=;
+        b=T4qWPf2F7qoJkZnBgtkq8dYQj4izvZT9cYBpOfFNYIRNVq3ERUx/c31uSWRXASYiw9
+         6vtT7ZQB93DkMDjj//duHZZg81r2E34PsUjgVfOi0VjuJlkIv4D0xVQhb5ulaeVCeQtC
+         T/tYAsP3tsKTdNBlAga0pL9rvFH1m03WX4q+lOLYb6ujMn6lSi0UFVDMxexjGca0G86Q
+         F4zVdyyVDD6grp/9/enpcG7wmr4d8eXqcf+pC0/1P7biH8Us7YjoJoO9E1y6nem0BGV2
+         T9sd+2/0jIYmNPHqajEVqEuTnky4w5sZ4aEZdjXrYLsfbznVLCbSVBIiWePzwNuGRml5
+         Cbbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798466055; x=1799070855;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LGXdxXS/DqbbFjKotwt6tSUTiXXLd4Wsg5ekpwtr93w=;
-        b=XLUNhwRIKssEdHKNWQg+g5Nmc+wKTy78YEKk8/lOKyq53JRKT9HWdEpVjzEsOxpvsO
-         OhDcqfazk3/wsQaxFr/S9/kMDCqwwf5rps9lVRpzx5yLQumhlD6nBMXisobdRQsPRLoI
-         4oR7Prbfvz3pyc36zkqZatMtX0Y51jKs9MwqhMKrh8Uw9X4nwdFdQLUBaMyTFr5F/67V
-         sc82eBUyZp8OQ99e7LlmMu1nRuxo0FtI5+idXQwwBQSBosF3S8ncLWu2j8ZnPEX0DtJk
-         FHdoNdLLDOBvTCd1Y/4SfIamqlyP6WRl5vhICwAlnPu9fxZeEsZ/EXVc5iUHZzgnJYSx
-         3l3A==
-X-Forwarded-Encrypted: i=1; AL+hErFC5Z8VsqrEcIteigeCWI90rbgAAU4+DM6oCmA2+0klgyRfO4YIhzGk4GUoX2baFOAY7IoC1mOag7C7FOg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAj4id63tnylJWVHih0W1Duk8577Lb1AFirj+basj94+nO8YmX
-	YZNwJ7yuAbJA0lQH2TbgIynbKlCQKKyIp/fDuYXozAvL2Zri+G/1LqIb5OggPGXuHg==
-X-Gm-Gg: AZFdTZdQIXDDkW7Ck+xLULMbjeJfZ2l3GgA/LhgYvd5QtGPEqbcv/ew/GLRazqY4W+f
-	yivX8dxNN6edUGQFHReHrPIb7pT6qCPG2TribqXqKFqv5CgEpP2gMfrTYUVW/V6A/9ncUeXFXr8
-	SD83CtdIGzVCv6g0enEcDMDU3BDyqGpj3Mb0Ean9581+5wj8Z7MGADR0uFHFInmUtqVFwfd7qq1
-	KVsnTjFsIOIK0mPclplaL0RjaNlmzmBzVgLmWZtAx4O6BH1ziwn+hncwffAHnqRBhpHrH6ZV5Jn
-	kvhbGPtjZUabKrgo04tsW+3oDeYVvWQzPi4UWLdvLYpmemH6icYSE8TWQ+lphIaw+Ygy5vpFbpr
-	ds+bo++Ii93/9BAADyXAPpUhPjjYvuuq/ZjzWpHJGXqcvu2ftvzKuZuJoFgnm4YjQ9oAF5LtAnZ
-	pgEHqC1eRFz7o9uH4/uj/FC16kuwJark9iUSTMI5VkahxwW9h46Ycw3APP5/g5rb82sRPAziIEQ
-	oY94ERVB32u7TW87mPXWPT7wRCJ6ls/M79Ytm9V/IeJas9G/XEpyY79EkItPWWQ+B4uPD5Lfv34
-	BXZ2kFd4YT6WyMpKkh40GBEJqg5qopTosWnYXjmYPXFQ238A5d9Zpf9XuN2ItWxYneIWlvOHaJA
-	d8ftZxN38Q4gDhMG7hgA1faRBHhYldALE77pG3lK/QrNJQrAi/0wsC6vpeD/503nh7GfWywOR9m
-	6Hw3fsxmzWc3kJrqKvXw6owLwjgFNoKpkrMXGBRh98JlWF0pfq5awBoXt/pL4NLjiKgKOtIE9zO
-	XljUR5SM0xO4lWiAOPx3JQZ7GpO4tdGgYMbRgqdtgTh607IjjZD9usGXp3tnT7ZgqS58yCSwepN
-	AK4BQFz6LJZNUdr+Hqx7Ia780xbKhV6fmqUWhApavJCnVe3VNMDmPYUBw7q0PdY=
-X-Received: by 2002:a17:907:d0b:b0:c50:8612:d441 with SMTP id a640c23a62f3a-c59ea8266bdmr1191423266b.21.1798466055443;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zpHFbDx7jMWuwyfaVRYCAeovAdmDdO5qrU1rjFJCfcQ=;
+        b=k/OtlCce5z/7Vj8RkoW77E6+CQwMrqgapU+7jc2olWdS71IWv6piWSgoYHOoDxjzL6
+         ye7zSp/t4k0hjvDrY+5cpJRM0hvVo4qZOTcCpX+AYhZ2iCqNAUINhFV9q5Kpxej81I7Q
+         hMM7Od4aSYqTj4bN6yCt+9XMF976uPFZInlW3zjTo+9Vnjgwt6jioJTNaC+TEWsBMjP1
+         W5YyBNFgR4z1ID9BeIHTDyS7CyzErTSef4DhLyg+/H92oK/2t3BGUKmC+6420Bma2bgX
+         NKgtrF2hsbTLzb2ElC6ZFehFICqOmWJXqdUTQR1yFCF2shmECw/O0FVvC5laPQTduRIm
+         TOwQ==
+X-Forwarded-Encrypted: i=1; AL+hErExDJVqKnqLSdFfB0M9rOk95TbhTTNW1IAKALmZL/zl1GvG4eW9qN7ZMmDgq/pIEVIouYwIBJolGUL/2Bs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEtO2FUwPTPBSvHcIGd0wcNpJ1xdIhLc2rc9i3rMSZYw1tHmVh+
+	ofH6yeO47ga37EZAQDm8kPnsg32c2X/woEO7Caarh1LUE97NgeZiGKLF+XEu4gZ1a3I=
+X-Gm-Gg: AZFdTZdOX5yVoSaolZMPnCFDV7VOy/bk5rTWUFRCzozsDYEjUYRTvbntZ1sy0jq2k4g
+	xlrnAAd5gpuezItEdrGp7XlxATIKRp5ib+VeFYiLHBdsohdRQhM2s5tdFXLgIh9sQbRwcp79Ga9
+	IwydJH3wjQH52VSY7tOxpZTja/NyfhD31Ly7k58BBc32DaBPYQhAZ6t4sDP+wLN7v5vGI1+acya
+	IRQ0mNCydxFYFbNZMKm5g9CQzxpu569RNeM1FBnv02HmCr3oTvdzRdWpvDzN5Ya2X4RvlRWbdPu
+	/HmcymQzF4n3iQMWM1ieL5RVzWd2/CWw+24Sfu7KJYceF7K3UepLfLWIRo3Xlo2hCmYwNrZk8bL
+	dRibNP4TLMePCSG9v1PaaB/pZgFILuxriK3eLyKicxZn6SGKraj/tN7uqo7VbqgTQg3Vt9ACiM2
+	IYkMHQ+P7IZLp89ZIWW/8O1fIZdJvPX1wInkwPgF5eE+GDyZeZhlyGU0owQ3X86S5js+hczTCzR
+	1uqEq3lr9vsH2T24pBVe5Q0iv13Y95MBMRCM911TGg4RqXpjg9U+VvlbJ1+TaySZjsG7ryWZRNU
+	LYJhWrI9TlGdSfchFMOON5ziyzG8o7vXVua1DpVBuzgr+pMPNq5SqtA=
+X-Received: by 2002:a05:6000:2f86:b0:4eb:b9bb:6c48 with SMTP id ffacd0b85a97d-4effe8b8679mr30751330f8f.33.1798466055328;
         Mon, 28 Dec 2026 05:54:15 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd9513ab7.dip0.t-ipconnect.de. [217.81.58.183])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f789sm781973766b.12.2026.12.28.05.54.13
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm5295185f8f.22.2026.12.28.05.54.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:54:15 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	willemb@google.com,
-	willemdebruijn.kernel@gmail.com,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	steffen.klassert@secunet.com,
-	nbd@nbd.name,
-	kuniyu@google.com,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 1/2] net: gso: give every fraglist segment the TTL of the forwarded packet
-Date: Mon, 28 Dec 2026 14:54:09 +0100
-Message-ID: <65e4a0a4ad863a8d0147b5d040fd0ca5b3d505f4.1798465950.git.julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1798465950.git.julius@bairaktaris.de>
-References: <cover.1798465950.git.julius@bairaktaris.de>
+        Mon, 28 Dec 2026 05:54:14 -0800 (PST)
+Message-ID: <c01a73f9d3cc4600983ac14620982d3f0b541b7c.camel@linaro.org>
+Subject: Re: [PATCH v9 5/9] pmdomain: samsung: use dev_err() instead of
+ pr_err()
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Ulf Hansson <ulfh@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,  Liam Girdwood
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Marek Szyprowski	
+ <m.szyprowski@samsung.com>, Peter Griffin <peter.griffin@linaro.org>, Tudor
+ Ambarus <tudor.ambarus@linaro.org>, Alexey Klimov
+ <alexey.klimov@linaro.org>, 	linux-arm-kernel@lists.infradead.org,
+ linux-samsung-soc@vger.kernel.org, 	devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, 	linux-pm@vger.kernel.org
+Date: Mon, 28 Dec 2026 13:55:05 +0000
+In-Reply-To: <20261228-radical-important-badger-830dc6@quoll>
+References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
+	 <20261226-gs101-pd-v9-5-82aed26e3e52@linaro.org>
+	 <20261228-radical-important-badger-830dc6@quoll>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1-4 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,110 +110,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-With rx-gro-list, GRO chains the packets of a flow into one
-SKB_GSO_FRAGLIST packet in which each keeps its own headers. Forwarding
-decrements the TTL or hop limit in the first header only, and
-skb_segment_list() copies the MAC header to the other segments but not
-the network header, so all of them leave with the TTL they arrived with.
-A DSCP or CE mark set on the way is missing from them as well.
+Hi Krzysztof,
 
-Copy TTL, TOS and DF, or hop limit, traffic class and flow label, from
-the first segment to the others in inet_gso_segment() and
-ipv6_gso_segment(), which already rewrite the network header of every
-segment. GRO chains only packets in which these fields are equal.
+Thanks for your review!
 
-Eric Dumazet asked about this in a review. I confirmed it on an IPQ8074
-router that runs OpenWrt (kernel 7.3) and has rx-gro-list on its LAN
-port: of a routed UDP stream of 4000 datagrams, 37 to 78 per run arrived
-with the TTL that the sender had set. With this change none did, over
-IPv4 and IPv6 in 3 runs each. The selftest in the next patch fails on an
-unmodified net kernel and passes with the fix.
+On Mon, 2026-12-28 at 11:35 +0100, Krzysztof Kozlowski wrote:
+> > @@ -50,8 +51,9 @@ static int exynos_pd_power(struct generic_pm_domain *=
+domain, bool power_on)
+> > =C2=A0=09pwr =3D power_on ? pd->local_pwr_cfg : 0;
+> > =C2=A0=09err =3D regmap_write(pd->regmap, pd->configuration_reg, pwr);
+> > =C2=A0=09if (err) {
+> > -=09=09pr_err("Regmap write for power domain %s %sable failed: %d\n",
+> > -=09=09=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 domain->name, power_on ? "e=
+n" : "dis", err);
+> > +=09=09dev_err(pd->dev,
+> > +=09=09=09"Regmap write for power domain %s %sable failed: %d\n",
+> > +=09=09=09domain->name, power_on ? "en" : "dis", err);
+>=20
+> Your patch #2 seems to change it, so that should be squashed there. I
+> wonder why I did not suggest it earlier, maybe the patchset had
+> different layout?
 
-Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
-Fixes: bee88cd5bd83 ("net: add support for segmenting TCP fraglist GSO packets")
-Reported-by: Eric Dumazet <edumazet@kernel.org>
-Closes: https://lore.kernel.org/netdev/CAL4Wiiq+z9rcCXUWyscc1=EJPaDwvHBNbXRbFunSurVy2wiuew@mail.gmail.com/
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-v2:
- - Read SKB_GSO_FRAGLIST at the declaration of the flag. v1 did not apply
-   next to the pending "net: keep the TCP fixed-ID flags on the header
-   they describe" (NIPA).
- - Shorten the comments, and say in the message how the bug was
-   confirmed and the fix tested.
+Patch 2 essentially just moved the existing pr_err message. I'll move
+this patch here to earlier to avoid touching this line twice.
 
- net/ipv4/af_inet.c     | 14 ++++++++++++++
- net/ipv6/ip6_offload.c | 13 +++++++++++++
- 2 files changed, 27 insertions(+)
-
-diff --git a/net/ipv4/af_inet.c b/net/ipv4/af_inet.c
-index 5d03a9149b40f..4dc5041c6656d 100644
---- a/net/ipv4/af_inet.c
-+++ b/net/ipv4/af_inet.c
-@@ -1364,8 +1364,10 @@ void inet_sk_state_store(struct sock *sk, int newstate)
- struct sk_buff *inet_gso_segment(struct sk_buff *skb,
- 				 netdev_features_t features)
- {
-+	bool fraglist = skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST;
- 	bool udpfrag = false, fixedid = false, gso_partial, encap;
- 	struct sk_buff *segs = ERR_PTR(-EINVAL);
-+	const struct iphdr *iph0 = NULL;
- 	const struct net_offload *ops;
- 	unsigned int offset = 0;
- 	struct iphdr *iph;
-@@ -1424,6 +1426,18 @@ struct sk_buff *inet_gso_segment(struct sk_buff *skb,
- 	skb = segs;
- 	do {
- 		iph = (struct iphdr *)(skb_mac_header(skb) + nhoff);
-+		/* Forwarding updated the first header only. GRO required
-+		 * these fields to be equal.
-+		 */
-+		if (fraglist) {
-+			if (iph0) {
-+				iph->tos = iph0->tos;
-+				iph->ttl = iph0->ttl;
-+				iph->frag_off = iph0->frag_off;
-+			} else {
-+				iph0 = iph;
-+			}
-+		}
- 		if (udpfrag) {
- 			iph->frag_off = htons(offset >> 3);
- 			if (skb->next)
-diff --git a/net/ipv6/ip6_offload.c b/net/ipv6/ip6_offload.c
-index 01642900c0fa3..be43e88cd6467 100644
---- a/net/ipv6/ip6_offload.c
-+++ b/net/ipv6/ip6_offload.c
-@@ -100,7 +100,9 @@ static int ipv6_gso_pull_exthdrs(struct sk_buff *skb, int proto)
- static struct sk_buff *ipv6_gso_segment(struct sk_buff *skb,
- 	netdev_features_t features)
- {
-+	bool fraglist = skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST;
- 	struct sk_buff *segs = ERR_PTR(-EINVAL);
-+	const struct ipv6hdr *ipv6h0 = NULL;
- 	struct ipv6hdr *ipv6h;
- 	const struct net_offload *ops;
- 	int proto;
-@@ -156,6 +158,17 @@ static struct sk_buff *ipv6_gso_segment(struct sk_buff *skb,
- 
- 	for (skb = segs; skb; skb = skb->next) {
- 		ipv6h = (struct ipv6hdr *)(skb_mac_header(skb) + nhoff);
-+		/* Forwarding updated the first header only. GRO required
-+		 * these fields to be equal.
-+		 */
-+		if (fraglist) {
-+			if (ipv6h0) {
-+				*(__be32 *)ipv6h = *(const __be32 *)ipv6h0;
-+				ipv6h->hop_limit = ipv6h0->hop_limit;
-+			} else {
-+				ipv6h0 = ipv6h;
-+			}
-+		}
- 		if (gso_partial && skb_is_gso(skb))
- 			payload_len = skb_shinfo(skb)->gso_size +
- 				      SKB_GSO_CB(skb)->data_offset +
--- 
-2.53.0
-
+Cheers,
+A.
