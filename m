@@ -1,44 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454400;
-	b=iDHrTqXDUDt4M947/IsqlbwFF/LsYhskVh2ZHV9PsxeYKlhWXBySJmIm4wbf8aC/wope
-	 XwXEtyoD3LM9FM6W56aB50r0+j1+lJ5gWsuSMr74qhtllldDs25mcAMOo9CvJi2PPeS/E
-	 N1/mUoAmXG/efWrfyL/MKvcyk9/x076o4eVS/UVZk+IToo77yHohOg8QCDzjw/W1In9RN
-	 vH45qsrI+psPSZS2Ueo25xz4vbwn/R+1mumGWz7I88iTO7EpyoCG8t9/ADgnWRGxngijf
-	 LEQ0CGsuMZpFobhYCRmLBKu+AaagXvGoHKrwr507nyMG/em1ZJ2r8D38VKmePwRB7kQ==
+	t=1798454441;
+	b=SoiuApSFE4ch9QfTFqK3oiX1P4f3RNSJCzmE3HJDwRtCPiAtVFl1bslSZvPhj8bUpcmA
+	 K729Wk5xNBXc3/MfEHC5WpIYzz7/4170XYUONHOlC0qwgLTklrQ9cwsbl6FbZfzzq4n4p
+	 Uc6JD3GG03x/Fc/ISYUDrFQgiOz71y3Jh/E8ECwEWDFhnL9KBOF+syNQjb8z3WJlr1bSg
+	 akHBeuYmOGuwOFXtNNpUFD0FEGI7p0jEfvS2SOr0wrOZs5RGI0v7A/HTKEQj0rXd+1ysV
+	 swVf0pH7rUMIYJs2vHqiLicg+Bbig/A8/PlqFwf8r+39qguH6zPJh3wprGcX+op4Vog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454400;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:To:
-	 Subject:Cc:From:X-Mailer:References:In-Reply-To;
-	bh=UKeEBqUZS+Qz8Kf3TH1nbpH/O7PbLkwAu4colb1cRPo=;
-	b=4IlH7oZB3ySJ1moH2SpBWF3HuOmsUs/5OWtL6qR35S8So9+nhlm836HxapNUZ3OtapzP
-	 Z/u/X2kpWfvUm35l882AgVgLSYP8dD0nmBm/pUKypcMubA73VV0YniqWOLuVlJqkEMWI1
-	 9pT3nuEzyIIKpu9x2ruumPS/sVkjyCi7xa1RV2bviRoGmNqoRoy1/DQWUXGxOUD2sApC/
-	 eDUzZvlkbCJY274Kp++Oj4NjsImPNj/ea+qQh3WWYBsBeRmKqta4ceDzb66YMelyhWRCY
-	 Ff4XgdnNxcVs8Vsi2cvpbJz0lB05QtM+6rS8ioPvWxttspX0krsewpuSDnTC1+dI0jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454441;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ZaPQei97DffNCtrwvpb/z3RhK2PKs7Wzv5A8wfvrwtw=;
+	b=1wNi/xVmdEjhKbsEWFeXf7Fsteo2GNJJQaq5Zz3coQxxqXfxiIiWhQH9v/7wshGP4/LT
+	 m0W5snyF4qbmrcP+Jp1K0vusUIfm7XSm6N+Bit3oKR9j4cGVqP0b0xG7Q1VdQo8+s1rmQ
+	 wNLkZamVKAV2JOtIbhNuwBin9N8W1ZrdtL7X2S58a1z85QDAx4J3lQSv9xmqpK+QCTNf7
+	 jRf/lR5Rg9aCleKRn20qQgr9PYIWeT0KVvlGTLUNXJm20M2M6cD+oVdODhL4FIJwEbI73
+	 AYPeCv1yR5Y0WPx+iayA9eGVAVrNbzH+r5qtB61YjiokqzBeB0OfPezbSjnuXQn+QIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlWn44XL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oi3X3BLk;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 7D3A9606A683;
-	Mon, 28 Dec 2026 10:40:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 475A3606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:40:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 475A3606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlWn44XL
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A17451F000E7;
-	Mon, 28 Dec 2026 10:39:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454400;
-	bh=UKeEBqUZS+Qz8Kf3TH1nbpH/O7PbLkwAu4colb1cRPo=;
-	h=Date:To:Subject:Cc:From:References:In-Reply-To;
-	b=QlWn44XLsaOMTThkq7Zmt+kKdOrRiqB9JYsojLL25EbVr+xYZw3wgnhrfVY28MP0B
-	 TWHIgPpMIiUZtP+pgsIsSTeKXLYvTmXA31wYGbSe8r587/or2BvWDmIR+m8wgw6CNI
-	 q03+drPuYxPZok6dwhjuAnJLqfj8kkZMsd414SOB36NEKPnEnA8g9gdYi9P56Ti+2D
-	 gnW2O27YJSJQW0FDMYx5W83Emmhmy5SkDhklKvstJ7VlE8jU/VEHW8C0eJFhhOu3eF
-	 jQtpf1CcTYGKO7pLczlPeXgSxwP5r9icnjIQylOBZ3R6C5B0LNDLm/nqph7lv4vMNL
-	 Km0Rr9xTrxs6Q==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oi3X3BLk
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c59f95a796eso600152966b.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:40:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798454439; x=1799059239; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZaPQei97DffNCtrwvpb/z3RhK2PKs7Wzv5A8wfvrwtw=;
+        b=Oi3X3BLkMKv9tl3HZItEaUfgbCspHMaUgb2aOBHpOIQfNfvQO1BrNMwODVFG+sZTXp
+         erThirtXpEaMer767/JZaxG/l+R/l102byZUP84KSmaw2UIiJygEO6UDe1G7+5ZbiO3J
+         ul/eB6DuhUZ7lMELNhgImaqqGOCOZNnwljGb5leQYZYvZcy+etnUZBA4N1B8Q7940SvX
+         SulyGyZnRg1I+Wmnfke/INodr1Inrmg+zKouYRw/VU2YWtImvD89nKwIfPUtXDOg12Gv
+         H2BbKoE/43blKaY3/WKrn3AbpHYAKrDs6kER17ir4gRljXWmNOms3qgnVlyPfjfIMoMH
+         N5qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798454439; x=1799059239;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZaPQei97DffNCtrwvpb/z3RhK2PKs7Wzv5A8wfvrwtw=;
+        b=F+eJwOSfRQVT8I3na2547NdprhLavazLPsuxFsXynA0P6KZyNCFNMfi1O+gYje8mIy
+         K1tIn188jI3uUsKuYPfDuSYQyghSvLnABxU8J1DOaAg3tiUi5gqW6NiqknGXIjmoWwCf
+         GUI3HvRZi91vsQfmQLAhT/kTnrYurJhAfnWAbgkZHWTbP/kCjP0pdRtlXr2eedGmemd3
+         GhLhBO6Nrabx6UPTM3vQMadSiWyehPlMb2W11LFc77J2KfhRkA5EUvry3X9Ry1JcWGy7
+         w4R4pVzBBE13whB9p+ltNnstybu9jhsx5k/wB3f4NaI1gYhcBwhpUoDqNGASpF1y/rUM
+         RPug==
+X-Forwarded-Encrypted: i=1; AL+hErE4XCVDtZM2jhOxkHiDhYCA1Plj1OSc7eQJCSoIkwscBiDX7mp1P0F4Y/yVddw25AL8O3EYRIS2VxtJ7Yo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQNrOMvILDAlk7/r49JYf5Nx0igG6FBlft9V/g403sj4vtJO3W
+	69Xhc7n6vaSYgNImJGq+TzGdtL4Y+c3T0ylZEilgm6YfF4DXCDsJpoKY
+X-Gm-Gg: AZFdTZfuEpibnXTZc1CWYSpSC/d41o5xKR8gsZtEeZidmvpY9yKYguoyEoJdoDPRRM6
+	o4DkIgyzZaOhfIn3j5XczGiHFlSxWx4JF/ClLg7bcCobHjoqC6Zaz4pO+OaBegHF/7IntIpu7Mz
+	CGSBum/XINvQ3wti0e6s016/waDlr5HOdfoQXtE1QATNKW6241WgJFwEQIdQii6afj9HuquGi9v
+	aU9ocm/0Svx8VQf/28HTl6be3ijTkQXEkNuqMuJcn2PXDOnO4DHkiD4DAc7OvBhQ7sakFdU7R6E
+	j9LFUHMoh1uevI/racKKQxosL80XWt47IsyTuSvrAPJA4UJWHapbe5AORbE/SB//YZvhfijJykq
+	Pm0wZdbpAgJhE3sANSMEDrHo09/sjJVob1ytUGJgFDlx/Xx7qhGlBTw/7L3ZixtKYFWoN21dWMf
+	MB0dnZbpzNU+slMo7dGuk1EVVVb7uRrqqq6zQ9JhlGu15bbAwwLYmRwuKiAUyum/oSex2gWVEto
+	WtNzUWozNg0mFb4jSN+x2osA51vrClcuGAcBZvP1oXtimaPLhlUoEgaLMFF7/L/bUKLVvdc4ddP
+	Ym+tCwMRH8KMLo8dqzP1vLp65T2SH/BB7JQnrDNgMEVQUNh/vKSiXjeiMXQf3d4H8LePNRE=
+X-Received: by 2002:a17:907:3e1c:b0:c55:4202:adee with SMTP id a640c23a62f3a-c59ea812982mr1026321166b.21.1798454439266;
+        Mon, 28 Dec 2026 02:40:39 -0800 (PST)
+Received: from localhost ([2a01:599:10d:f11d:bfdc:d569:ceb:99e5])
+        by smtp.gmail.com with UTF8SMTPSA id a640c23a62f3a-c599a5f57c5sm744768366b.47.2026.12.28.02.40.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 02:40:38 -0800 (PST)
+From: Jared Frazier <cscidev001@gmail.com>
+To: jic23@kernel.org
+Cc: Jared Frazier <cscidev001@gmail.com>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-iio@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] docs: iio: Link to the hwmon documentation
+Date: Mon, 28 Dec 2026 11:40:33 +0100
+Message-ID: <20261228104033.49320-1-cscidev001@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -47,139 +101,51 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 28 Dec 2026 11:39:56 +0100
-Message-Id: <DNWAVK26UXIS.1TPOBWP1H38H6@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
- <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
- <conor.dooley@microchip.com>, "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
- <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
- Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
- "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
- "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
- <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
- <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
- <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
- <linux-riscv@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <openbmc@lists.ozlabs.org>
-From: "Michael Walle" <mwalle@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com> <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com>
-In-Reply-To: <87a4m2bl37.fsf@bootlin.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+The IIO introduction links to the input documentation but not to the
+hwmon documentation. Use full documentation paths for both subsystems
+so Sphinx uses their page titles as link text. Adjust the wording to
+fit those titles and rewrap the paragraph. Reduce verbose wording
+like "as its name suggests".
 
-On Fri Dec 18, 2026 at 5:38 PM CET, Miquel Raynal wrote:
-> Can you show me how to use those mode bits in the fspi driver? If you
-> can give me a diff that can be applied and writes nmodes and ndummy cycle=
-s
-> to the correct fields, I'll have a look. Don't bother about the external
-> details, just assume you get those two u8 variables as part of the
-> op->dummy structure, show me how you would use them.
+Signed-off-by: Jared Frazier <cscidev001@gmail.com>
+---
+ Changes in v2:
+ - Use full documentation paths for the hwmon and input links.
+ - Reword the comparison to accommodate the rendered page titles.
 
-Totally untested/unverified:
+ v1 discussion: https://lore.kernel.org/r/20261223112013.46640-1-cscidev001@gmail.com
 
---snip--
---- a/drivers/spi/spi-nxp-fspi.c
-+++ b/drivers/spi/spi-nxp-fspi.c
-@@ -652,16 +652,43 @@ static void nxp_fspi_prepare_lut(struct nxp_fspi *f,
- 		lutidx++;
- 	}
+ I used an LLM to interpret the kernel submission guidelines, suggest
+ the link syntax, revise the comparison, and draft the commit message.
 
--	/* dummy bytes, if needed */
--	if (op->dummy.nbytes) {
--		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, op->dummy.dtr ? LUT_DUMMY_DDR : =
-LUT_DUMMY,
-+	/* mode bits, if needed */
-+	if (op->mode.nbits) {
-+		u8 lut_op;
-+
-+		switch (op->mode.nbits) {
-+			case 1: lut_op =3D LUT_MODE; break;
-+			case 2: lut_op =3D LUT_MODE2; break;
-+			case 4: lut_op =3D LUT_MODE4; break;
-+			case 8: lut_op =3D LUT_MODE8; break;
-+			default:
-+				/* should of course go into spi_mem_supports_op() */
-+				return -EOPNOTSUPP;
-+		}
-+
-+		if (op->addr.dtr)
-+			lut_op |=3D 0x20; /* translate LUT_MODEx to LUT_MODEx_DDR */
-+
-+
-+		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, lut_op,
-+					      LUT_PAD(op->addr.buswidth),
-+					      op->mode.value);
-+		lutidx++;
-+	}
-+
-+	/* dummy cycles, if needed */
-+	if (op->dummy.ncycles) {
- 		/*
-+		 * Can we always use DUMMY_SDR, even if address phase and data
-+		 * phase is in DDR mode? That would simplify things.  Assuming
-+		 * we can. Otherwise use DUMMY_DDR with ncycles * 2.
-+		 *
- 		 * Due to FlexSPI controller limitation number of PAD for dummy
- 		 * buswidth needs to be programmed as equal to data buswidth.
- 		 */
-+		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, LUT_DUMMY,
- 					      LUT_PAD(op->data.buswidth),
--					      op->dummy.nbytes * 8 /
--					      op->dummy.buswidth);
-+					      op->dummy.ncycles);
- 		lutidx++;
- 	}
---snip--
+ Documentation/driver-api/iio/intro.rst | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-I wouldn't conflate the mode bits with the dummy cycles. The mode
-bits has an actual value, thus it should be counted in bits along
-with the actual value.
+diff --git a/Documentation/driver-api/iio/intro.rst b/Documentation/driver-api/iio/intro.rst
+index 3653fbd57069..194f6a35cd3c 100644
+--- a/Documentation/driver-api/iio/intro.rst
++++ b/Documentation/driver-api/iio/intro.rst
+@@ -7,11 +7,12 @@ Introduction
+ The main purpose of the Industrial I/O subsystem (IIO) is to provide support
+ for devices that in some sense perform either
+ analog-to-digital conversion (ADC) or digital-to-analog conversion (DAC)
+-or both. The aim is to fill the gap between the somewhat similar hwmon and
+-:doc:`input <../input>` subsystems. Hwmon is directed at low sample rate
+-sensors used to monitor and control the system itself, like fan speed control
+-or temperature measurement. :doc:`Input <../input>` is, as its name suggests,
+-focused on human interaction input devices (keyboard, mouse, touchscreen).
++or both. IIO fills the gap between two related subsystems:
++Documentation/hwmon/index.rst and Documentation/driver-api/input.rst.
++Documentation/hwmon/index.rst is directed at low sample rate sensors used to
++monitor and control the system itself, like fan speed control or temperature
++measurement. The Documentation/driver-api/input.rst handles input from devices
++such as keyboards, mice, and touchscreens.
+ In some cases there is considerable overlap between these and IIO.
+ 
+ Devices that fall into this category include:
+-- 
+2.53.0
 
-Dummy cycles are really.. just cycles, no matter if SDR or DDR,
-though some controllers as the fspi one might need to convert it to
-DDR half cycles, if you cannot mix SDR mode cycles with DDR
-address/data phases.
-
--michael
-
---8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI8fRIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/h5EQF/cJfo6NsRRHBQWZqB36kDP9RxzDMC7ysz
-ZX59j7g2CD1rYlkEwuepFwB6xVr3bcrAAX9KsCsCbjcLLpM3xDrii+iRX/6WJlbZ
-6KF7ebD3DIauW9xTZebEJ+gXz4vzAKOVnZI=
-=YFEw
------END PGP SIGNATURE-----
-
---8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c--
