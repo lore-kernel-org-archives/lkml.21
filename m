@@ -1,76 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462267;
-	b=s4DVCYS7rf81Od/RgEJpPnnxEw+xDjswqkTJU9UAEZElHfGjJ1gRCqbZ+4jDI6oJGr5/
-	 vRMzirZ9yIggMq1HFd6OoGFDzeXGaeVo0BqErQccpFGPkXVDpWnu3eQx8f9jtOz9bpz1c
-	 reh/qtY0j8Wk/e6Q0bnz0QY8X8l6jKBpLRz+6xL6ooQZ30Dyqo6lYzmWnI/LjKXuQigrT
-	 HJC4YQYL7oPa4s4VCHxg99jmQb1GKlijBX6R1GZzMuK9sIl2QrieinLev/kt1tB4FLG2a
-	 PtJlFDKhS63pMCXYHjdaYMmcggmky+/EIjibaPk32FwOTYlxT5vMWlMvIKANjt06e1g==
+	t=1798462283;
+	b=1EIUNm9cW6AU6W0Hm5C4xBwNFnuOpRLD14HhcSVmaExvhgApD8I/dbgG/C9/lJxWvmKw
+	 QZIpIpgvS9KEqCplrnlzpzinHS0O7InLWlOLIJGzb99nO6l86NLve0at0vLvrWG7b22fr
+	 LPfOKjMAw8MVJ5j0N+vxJk7Pbic4QsI18MtVD0MD/F3MBXpZMCYrpZ48qh03cv1D8DZKL
+	 VDtMHAhZpE6BJ9UF/DUfcZiGWNrHV3mrRuofXYdosaTBR8NKqstSyI0gdXqit9Ng7sclS
+	 Bu7eyFXiU/qLl9g4cw3zEauf4slfd4tc3SZGO6NpH3Xq5RNEgD7g0HYaYcrjO3ViNYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462267;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=yKwOrfAG4//9v+BjYnZixKhR8OFpqoWmLoIQq9KLpv0=;
-	b=sUDsgpcKkO3m6LsbrLCsgN00fdXC0Fgj7g36CLtHg/toP5UslkL1GlJYW/abegyVGUg5
-	 pNbdol9a0Bi7TGfC+G+qnCoQ5HYHoL8eMtR4ZE3kLfbjZzmej/8Ziv1q1wKOI2ehq7VL9
-	 g0GVQPRAyqNXloya31pZiRUJNvyvdyf7CqMAv17RSIX6+xzpa9v9XKPBVFx5lGKXwCj/Z
-	 UYX5BugB4kodrFMb2d2eXNKjPjpuQg3i3rJDaepPMxbw6ui7xjocnrp6DI/QcRC2eaxkC
-	 +5mEb4vbWoGYzxOGErwE4AxpHLpr9SlwCtmPyQF5iLawuNpkKoRx3E87YsOKD+W46RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462283;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ew3aCE9GTXXMbXeeqWsOl/HT9lWQsI8PDECeRxwJfKU=;
+	b=PC3ajWO5FyPvKAV+gem3Nuam5TuIzTioxw5fAbZx3Fl7az5/lksbk+WLlOPtwZZ3jQIN
+	 3WfxJbjiuGKgmdTJOZ0nSxpgJBl7rYfHHm901gpHG24yjXKJimLuQtbbMcSGJ8UDNyNp6
+	 amjj0bIXJynxasJWXLqEkkYmbH0DDTf+2ON+31l+AeV/iQtiWoxVJ60uTq8BhK8Ixvdin
+	 j89bkKz24DVeuKY+ClUtuyrwEXc/9P1IZBSVwRF6Ks00hEJ4aqKG5vGIyl5k6p7hxeYHP
+	 994V8hQUOJ4LRw1abGTEbO+mH/WGsJay0BJcPlT6gH+bED0qrwYjZIpindyNjJ4aZug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="B+0/3imz";
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DxXj5EBL;
+	arc=none smtp.remote-ip=95.215.58.226
+Received: from out-226.mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B70BF606A68A;
-	Mon, 28 Dec 2026 12:51:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B70BF606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23666606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:51:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23666606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=B+0/3imz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=yK
-	wOrfAG4//9v+BjYnZixKhR8OFpqoWmLoIQq9KLpv0=; b=B+0/3imzf/2tSy1lC0
-	lj736/vsGQw/JqYdRYUmbGH/pdcRKysYiuP4aw1eYt89jRLQKue9pyRNZvSO3mKC
-	tKv1TcbCk082X+QsnEjfXprSmhk6d1PFosC6k0WeGGg7AQKVFHUf2J46GJd2fjVP
-	5kBT90vcgvSOaFQ2RY8i413YQ=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3n6nqWjJrFu86SQ--.4807S2;
-	Mon, 28 Dec 2026 20:49:47 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com,
-	pierre-louis.bossart@linux.dev,
-	srini@kernel.org,
-	david.rhodes@cirrus.com,
-	rf@opensource.cirrus.com,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	i@seaslug.moe,
-	j@metarealtyinc.ca,
-	gregkh@linuxfoundation.org,
-	arpith99@gmail.com,
-	hverkuil+cisco@kernel.org,
-	sakari.ailus@linux.intel.com,
-	linux-arm-msm@vger.kernel.org,
-	alsa-devel@alsa-project.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/4] ASoC: cs35l45: fix boot remap, SYNC and hibernate handling
-Date: Mon, 28 Dec 2026 20:49:42 +0800
-Message-ID: <20261228124942.3927-1-riverzhou2000@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <river-03-audio-cover-20261228@163.com>
-References: <river-03-audio-cover-20261228@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DxXj5EBL
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=QMFErGoDB65trCwtESy/9MNsHtLYf/3w2eO/ZD0nHAU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798462281; v=1; x=1799067081;
+ b=DxXj5EBLibcQv1f7QX6yJylZoTBGBaJNtn+1gM7z/8cW6R4PwoF1TFlErnLOAuJeATHtMyWr
+ yGoL8ivboMTCHoq5gl6F+S84gXa0DIXSHkARcdYWsyf8Ga4y0MEOM2OTwIjSWJETH0h/Y9sB7rT
+ 2mIKBtJEeKxjZpUJSC6PZF70=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b75592f56bf46dff;
+	Mon, 28 Dec 2026 12:51:20 +0000
+X-Mizu-Trace-ID: b75592f56bf46dff
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: jpoimboe@kernel.org,
+	puranjay@kernel.org
+Cc: peterz@infradead.org,
+	joe.lawrence@redhat.com,
+	song@kernel.org,
+	mbenes@kernel.org,
+	guodongtai@kylinos.cn,
+	live-patching@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 4/9] objtool/klp: Find ftrace call sites in __patchable_function_entries
+Date: Mon, 28 Dec 2026 04:50:38 -0800
+Message-ID: <20261228125043.92863-5-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261228125043.92863-1-dongtai.guo@linux.dev>
+References: <20261228125043.92863-1-dongtai.guo@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,170 +73,178 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3n6nqWjJrFu86SQ--.4807S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3ArWDJFy5XFWDtF15tw1xGrg_yoWxAr1rpF
-	sxZayUKFs3Xa4akr1rtr4Uu3WF9ryIvr43Gr1jvwn7JrnrtryUXF1jyF10gF4fWrW0kFy3
-	Ar47K3y3Jr1UtrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3J5rUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6ws4PGsyWuuswgAA3i
 
-- flush the wm_adsp download work before the core reset and follow the
-  vendor sequence (core soft reset, then CCM with PM_REMAP set) so the
-  core starts the firmware instead of the ROM
-- add the SYNC Enable switch used by the stock HAL (amp-to-amp SYNC)
-- add the optional "cirrus,firmware-uid" property so the two Y700
-  amplifiers (spk1/spk2) pick their own firmware
-- skip the wm_adsp hibernate path unless the board allows it
+From: George Guo <guodongtai@kylinos.cn>
+
+Livepatch redirects calls through the original function's ftrace call
+site.  klp diff checks for that site by looking only in __mcount_loc.
+
+On architectures such as arm64 and LoongArch, the compiler can record
+the sites in __patchable_function_entries instead.  The vmlinux linker
+script collects both sections into the same table, but klp diff examines
+the relocatable objects before the final link and rejects traceable
+functions:
+
+  error: objtool: target: no ftrace call site, can't patch
+
+Scan all __patchable_function_entries sections for traceable functions.
+An object can have many sections with that name, typically one per
+function.
+
+Use find_pfe_func() to handle entries before the function symbol and
+functions with and without BTI C.  Read the PFE offset separately from
+each object.  The original offset is needed to identify ftrace sites
+and the patched offset to copy function prefixes and PFE entries.
+
+Making the last traceable function notrace can leave the patched object
+without any PFE entries.  An overridden weak definition can also leave a
+PFE entry without a corresponding function symbol.
+
+Allow either object to have no usable PFE entries.  This also drops the
+check for an unknown PFE layout, as klp diff can't reliably distinguish
+it from orphan entries.  The arm64 kernel currently uses only the
+layouts handled here.
+
+Changed functions are still rejected if no ftrace call site is found in
+the original object.
+
+Skip the PFE sections on x86, where they come from CALL_PADDING rather
+than ftrace.
+
+Fixes: dee7e5a566e7 ("objtool/klp: Reject changed functions without an ftrace call site")
+Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- sound/soc/codecs/cs35l45-tables.c |  2 ++
- sound/soc/codecs/cs35l45.c        | 45 +++++++++++++++++++++++++++++--
- sound/soc/codecs/cs35l45.h        |  3 +++
- 3 files changed, 48 insertions(+), 2 deletions(-)
+ tools/objtool/klp-diff.c | 66 +++++++++++++++++++++++++---------------
+ 1 file changed, 42 insertions(+), 24 deletions(-)
 
-diff --git a/sound/soc/codecs/cs35l45-tables.c b/sound/soc/codecs/cs35l45-tables.c
-index 764dbaa35..9215bb862 100644
---- a/sound/soc/codecs/cs35l45-tables.c
-+++ b/sound/soc/codecs/cs35l45-tables.c
-@@ -196,6 +196,7 @@ static bool cs35l45_readable_reg(struct device *dev, unsigned int reg)
- 	case CS35L45_DSP1_SCRATCH2:
- 	case CS35L45_DSP1_SCRATCH3:
- 	case CS35L45_DSP1_SCRATCH4:
-+	case CS35L45_DSP1_CORE_SOFT_RESET:
- 	case CS35L45_DSP1_CCM_CORE_CONTROL:
- 	case CS35L45_DSP1_XMEM_PACK_0 ... CS35L45_DSP1_XMEM_PACK_4607:
- 	case CS35L45_DSP1_XMEM_UNPACK32_0 ... CS35L45_DSP1_XMEM_UNPACK32_3071:
-@@ -233,6 +234,7 @@ static bool cs35l45_volatile_reg(struct device *dev, unsigned int reg)
- 	case CS35L45_DSP1_SCRATCH2:
- 	case CS35L45_DSP1_SCRATCH3:
- 	case CS35L45_DSP1_SCRATCH4:
-+	case CS35L45_DSP1_CORE_SOFT_RESET:
- 	case CS35L45_DSP1_CCM_CORE_CONTROL:
- 	case CS35L45_DSP1_XMEM_PACK_0 ... CS35L45_DSP1_XMEM_PACK_4607:
- 	case CS35L45_DSP1_XMEM_UNPACK32_0 ... CS35L45_DSP1_XMEM_UNPACK32_3071:
-diff --git a/sound/soc/codecs/cs35l45.c b/sound/soc/codecs/cs35l45.c
-index 167fabf05..f0e560f41 100644
---- a/sound/soc/codecs/cs35l45.c
-+++ b/sound/soc/codecs/cs35l45.c
-@@ -129,9 +129,25 @@ static int cs35l45_dsp_preload_ev(struct snd_soc_dapm_widget *w,
- 		if (cs35l45->dsp.cs_dsp.running)
- 			return 0;
- 
-+		/*
-+		 * PRE_PMU only queued the download (wm_adsp boot_work); the core
-+		 * reset below needs the firmware in place.
-+		 */
-+		flush_work(&cs35l45->dsp.boot_work);
-+
- 		regmap_set_bits(cs35l45->regmap, CS35L45_PWRMGT_CTL,
- 				   CS35L45_MEM_RDY_MASK);
- 
-+		/*
-+		 * As the vendor driver: core soft reset (also clears CCM), then
-+		 * the core stopped with PM_REMAP set before cs_dsp starts it.
-+		 * Without PM_REMAP the core can run the ROM and never initialise
-+		 * the firmware (mailbox commands then fail).
-+		 */
-+		regmap_write(cs35l45->regmap, CS35L45_DSP1_CORE_SOFT_RESET, 1);
-+		regmap_write(cs35l45->regmap, CS35L45_DSP1_CCM_CORE_CONTROL,
-+			     CS35L45_CCM_PM_REMAP_MASK);
-+
- 		return wm_adsp_event(w, kcontrol, event);
- 	case SND_SOC_DAPM_PRE_PMD:
- 		if (cs35l45->dsp.preloaded)
-@@ -605,6 +621,9 @@ static const struct snd_kcontrol_new cs35l45_controls[] = {
- 			 -409, 48,
- 			 (CS35L45_AMP_VOL_PCM_WIDTH - 1) - 1,
- 			 0, cs35l45_dig_pcm_vol_tlv),
-+	/* stock HAL turns this on: amp-to-amp SYNC data used by CSPL */
-+	SOC_SINGLE("SYNC Enable Switch", CS35L45_BLOCK_ENABLES2,
-+		   CS35L45_SYNC_EN_SHIFT, 1, 0),
- 	WM_ADSP2_PRELOAD_SWITCH("DSP1", 1),
- 	WM_ADSP_FW_CONTROL("DSP1", 0),
- };
-@@ -982,7 +1001,8 @@ static int cs35l45_runtime_suspend(struct device *dev)
+diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+index 167bfbc2acc2..64803ce3c802 100644
+--- a/tools/objtool/klp-diff.c
++++ b/tools/objtool/klp-diff.c
+@@ -288,13 +288,12 @@ static bool pfe_reloc_has_target(struct reloc *reloc)
+  *
+  *    CONFIG_DYNAMIC_FTRACE_WITH_ARGS with BTI (arm64)
+  */
+-static int read_pfe_offset(struct elf *elf)
++static void read_pfe_offset(struct elf *elf)
  {
- 	struct cs35l45_private *cs35l45 = dev_get_drvdata(dev);
+-	bool has_pfe = false;
+ 	struct section *sec;
  
--	if (!cs35l45->dsp.preloaded || !cs35l45->dsp.cs_dsp.running)
-+	if (!cs35l45->allow_hibernate ||
-+	    !cs35l45->dsp.preloaded || !cs35l45->dsp.cs_dsp.running)
+ 	if (__is_defined(ARCH_HAS_PREFIX_SYMBOLS))
+-		return 0;
++		return;
+ 
+ 	for_each_sec(elf, sec) {
+ 		struct reloc *reloc;
+@@ -304,8 +303,6 @@ static int read_pfe_offset(struct elf *elf)
+ 		if (!sec->rsec)
+ 			continue;
+ 
+-		has_pfe = true;
+-
+ 		for_each_reloc(sec->rsec, reloc) {
+ 			unsigned long target;
+ 			struct symbol *func;
+@@ -319,24 +316,17 @@ static int read_pfe_offset(struct elf *elf)
+ 			func = find_func_containing(reloc->sym->sec, target);
+ 			if (func) {
+ 				elf->pfe_offset = target - func->offset;
+-				return 0;
++				return;
+ 			}
+ 
+ 			/* arm64 CALL_OPS */
+ 			func = find_func_by_offset(reloc->sym->sec, target + 8);
+ 			if (func) {
+ 				elf->pfe_offset = -8;
+-				return 0;
++				return;
+ 			}
+ 		}
+ 	}
+-
+-	if (has_pfe) {
+-		ERROR("can't find __patchable_function_entries offset");
+-		return -1;
+-	}
+-
+-	return 0;
+ }
+ 
+ /*
+@@ -1273,16 +1263,44 @@ static void mark_traceable_functions(struct elf *elf)
+ 	struct reloc *reloc;
+ 
+ 	sec = find_section_by_name(elf, "__mcount_loc");
+-	if (!sec || !sec->rsec)
++	if (sec && sec->rsec) {
++		for_each_reloc(sec->rsec, reloc) {
++			struct symbol *func;
++
++			func = find_func_containing(reloc->sym->sec,
++						    reloc->sym->offset + reloc_addend(reloc));
++			if (func)
++				func->traceable = 1;
++		}
++	}
++
++	/*
++	 * With FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY the call sites are
++	 * recorded in __patchable_function_entries.  An object can have many
++	 * sections with that name, typically one per function.
++	 *
++	 * On x86 those sections are for CALL_PADDING, not ftrace.
++	 */
++	if (__is_defined(ARCH_HAS_PREFIX_SYMBOLS))
+ 		return;
+ 
+-	for_each_reloc(sec->rsec, reloc) {
+-		struct symbol *func;
++	for_each_sec(elf, sec) {
++		if (strcmp(sec->name, "__patchable_function_entries") || !sec->rsec)
++			continue;
+ 
+-		func = find_func_containing(reloc->sym->sec,
+-					    reloc->sym->offset + reloc_addend(reloc));
+-		if (func)
+-			func->traceable = 1;
++		for_each_reloc(sec->rsec, reloc) {
++			unsigned long target;
++			struct symbol *func;
++
++			if (!pfe_reloc_has_target(reloc))
++				continue;
++
++			target = reloc->sym->offset + reloc_addend(reloc);
++
++			func = find_pfe_func(reloc->sym->sec, target, elf->pfe_offset);
++			if (func)
++				func->traceable = 1;
++		}
+ 	}
+ }
+ 
+@@ -2518,9 +2536,6 @@ int cmd_klp_diff(int argc, const char **argv)
+ 	if (read_sym_checksums(e.patched))
+ 		return -1;
+ 
+-	if (read_pfe_offset(e.patched))
+-		return -1;
+-
+ 	if (correlate_symbols(&e))
+ 		return -1;
+ 
+@@ -2530,6 +2545,9 @@ int cmd_klp_diff(int argc, const char **argv)
+ 	if (ret > 0)
  		return 0;
  
- 	wm_adsp_hibernate(&cs35l45->dsp, true);
-@@ -1001,7 +1021,8 @@ static int cs35l45_runtime_resume(struct device *dev)
- 	struct cs35l45_private *cs35l45 = dev_get_drvdata(dev);
- 	int ret;
- 
--	if (!cs35l45->dsp.preloaded || !cs35l45->dsp.cs_dsp.running)
-+	if (!cs35l45->allow_hibernate ||
-+	    !cs35l45->dsp.preloaded || !cs35l45->dsp.cs_dsp.running)
- 		return 0;
- 
- 	dev_dbg(cs35l45->dev, "Runtime resume\n");
-@@ -1350,8 +1371,19 @@ static const struct cs_dsp_region cs35l45_dsp1_regions[] = {
- static int cs35l45_dsp_init(struct cs35l45_private *cs35l45)
- {
- 	struct wm_adsp *dsp = &cs35l45->dsp;
-+	const char *firmware_uid;
- 	int ret;
- 
-+	/*
-+	 * Optional per-board firmware identity.  The Y700 has two CS35L45
-+	 * amplifiers with separate speaker tuning: spk1 and spk2.  wm_adsp
-+	 * only uses system_name (and its per-component suffix) when it is set;
-+	 * without it both amplifiers request the same un-suffixed firmware.
-+	 */
-+	if (!device_property_read_string(cs35l45->dev, "cirrus,firmware-uid",
-+					 &firmware_uid))
-+		dsp->system_name = firmware_uid;
++	read_pfe_offset(e.orig);
++	read_pfe_offset(e.patched);
 +
- 	dsp->part = "cs35l45";
- 	dsp->fw = 9; /* 9 is WM_ADSP_FW_SPK_PROT in wm_adsp.c */
- 	dsp->toggle_preload = true;
-@@ -1380,6 +1412,15 @@ int cs35l45_probe(struct cs35l45_private *cs35l45)
- 	unsigned long irq_pol = IRQF_ONESHOT | IRQF_SHARED;
- 	int ret, i, irq;
+ 	if (validate_traceable_functions(&e))
+ 		return -1;
  
-+	/*
-+	 * Do not let runtime autosuspend hibernate the protection DSP on the
-+	 * Y700.  Stock does not use this optional property; resuming the
-+	 * hibernated DSP makes the CS35L45 mailbox reject RESUME (cmd 2), so
-+	 * the first playback after boot is silent.  Keep this opt-in so other
-+	 * boards keep the upstream behaviour.
-+	 */
-+	cs35l45->allow_hibernate = device_property_read_bool(dev, "cirrus,allow-hibernate");
-+
- 	cs35l45->vdd_batt = devm_regulator_get(dev, "vdd-batt");
- 	if (IS_ERR(cs35l45->vdd_batt))
- 		return dev_err_probe(dev, PTR_ERR(cs35l45->vdd_batt),
-diff --git a/sound/soc/codecs/cs35l45.h b/sound/soc/codecs/cs35l45.h
-index 7a790d2ac..8944e43ec 100644
---- a/sound/soc/codecs/cs35l45.h
-+++ b/sound/soc/codecs/cs35l45.h
-@@ -144,6 +144,7 @@
- #define CS35L45_DSP1_SCRATCH2			0x02B805C8
- #define CS35L45_DSP1_SCRATCH3			0x02B805D0
- #define CS35L45_DSP1_SCRATCH4			0x02B805D8
-+#define CS35L45_DSP1_CORE_SOFT_RESET		0x02B80010
- #define CS35L45_DSP1_CCM_CORE_CONTROL		0x02BC1000
- #define CS35L45_DSP1_YMEM_PACK_0		0x02C00000
- #define CS35L45_DSP1_YMEM_PACK_1532		0x02C017F0
-@@ -181,6 +182,7 @@
- 
- /* BLOCK_ENABLES2 */
- #define CS35L45_ASP_EN_SHIFT			27
-+#define CS35L45_SYNC_EN_SHIFT			8
- #define CS35L45_AMP_DRE_EN_SHIFT		20
- #define CS35L45_AMP_DRE_EN_MASK		BIT(20)
- #define CS35L45_MEM_RDY_SHIFT			1
-@@ -501,6 +503,7 @@ struct cs35l45_private {
- 	unsigned int i2c_addr;
- 	enum control_bus_type bus_type;
- 	struct regmap_irq_chip_data *irq_data;
-+	bool allow_hibernate;
- };
- 
- extern const struct dev_pm_ops cs35l45_pm_ops;
 -- 
-2.43.0
+2.53.0
 
