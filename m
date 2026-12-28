@@ -1,101 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798442243;
-	b=RcrDMVsIM0bKft5fKf2aFhUg02DMZCosJN4PEb3SpJqYeK3BzGjd8EGFgLzBf7GKoNp8
-	 yUIPYV6hoH+Pp01MRxqVRUq8rNAV0miWYcrRuPdJ2SyYHptYlVFj9m8Ux/b0mx3RB4ktK
-	 yE6NKX/xPaQcqZXPFyB/D+XiGFL/DsSmLPZVjcVLgf4KoXM0bJCuDRYwFvyax9UmOJK2n
-	 V+aN56Iw1LQzS35OMGaXYOSwxPABy1EFS940ksIj61IUT4JuAQfLaLZkwXsipvtf3xU9A
-	 Pm3VmEoV4G9cnyVxORajxf1OYBcvkL31dGqDR4HvdQF2cOjjMZnsfH8cgnjANC6KsBg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798442243;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=wwIaYgQJYyWJg2Pc9kMI2uIKsbKxVyDBzeqhiTQEjvw=;
-	b=Lav1h50xnCCh4W8ZpuFjyDJlvDhRGWiwz8ePTtrzOz5S/+cbiC5e63ML3o2RuQ2M63dV
-	 qLhMfp8TbLLYF9qkhAh8EMvmQOcIu2mRnLsKy2h0rKv4fI9zB9GbTZug8vRmws+ODih9/
-	 NngxXXN3iqHZaf853wYXz/kuCDhzbQ+0UKFv4THurfMmPwZqhRBS6X9UZ7Z/IJXR19jpq
-	 0NLE2TsGPrfGtcpS10lPzCTGkN4iFiibWaHYqrmEkQBtV00JXLdJjN2+gTkK436t4gllJ
-	 d02mh8AdTWLZx1GTTvdYpDTSwBmyijdRzZ0wpg6rPvDSgREcqzx693C8VPrhDSh0uVQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n67S3qR3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798442257;
+	b=X8Bb4jmhERiSDtfaFz2YIe39XdV/5k98+5MevKt4MVrdQL7yJFTyDuxSfp9BHJkyUqY2
+	 OpHr+3DtKMVPmbfBN1IQClfiXgYKeMmAV+SJh1yZn7/JL6xk1e71IwGCvPUavec9sLFEi
+	 sEpxDEZnStUCCm57ICSrpVGOS/PKm2EH0cvrI2gHrxFiNGNyOQC8iqQM8VVXMymceorBy
+	 CEVUPKGmx3x1mPkR7/wIAH8kKKYrhfnUfYzs6RFoe7xd7xPROySgKd7XprzlMs0ZsUqhT
+	 /I08D94gQ7a/4w/HjpR+9ZUPYsuxmZrMfZx3eEOqqwQF8XTXHsY/KHOVPg2HXta4n5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442257;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=gJFarSC+ZNf8GIFT3B5qkX8yfzyuOm+LNJDbOaXzxXc=;
+	b=H5vdxyjp426T7VW+5YDKjyrnK5AaFpSBLDp5cPQ2L5DiPCA1bqB/XgAgJ0iPE/OAGewM
+	 0YmXiwhCpuHAlxLrl4beqMtMLRixbLuhitrLvGPyIir0vbeyLbswqgvujseZgi1scG9ll
+	 4H1neLaxAmFIrHP8zTdx2s5lUduEgJPTr7YjcXmP/oenl/3WktsitcXITxRZlAeQdj2Kh
+	 BvENss0YszgG+ADtao7tAblAAinn/mVcVgeZWzDrjsXDnW4UZClc8kxbm4qMDIkYvJSNy
+	 9VAAXhkoMZfyiv7rKwZR6vBwJU4j5SFwz0fqDD1yfvGJ+Y8uXXcmQjY3d69NycR36cQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZYQjhe6l;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EgpuREWb;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEB5606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:17:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DEB5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3007606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:17:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3007606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n67S3qR3
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-86869a01f0dso26064a34.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:17:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798442241; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AWALLEOXlRqY4MqH0HGxJ646SIJW/8j+VZVMoz/z/0tjvtK5qzt3VhzLBgp4mJfWaU
-         eN+a+Y1A89UNFUJtc1M8xxeFvqlcE8POqlAuqb90MI5uA9K0TehcS3Ft4O16iMDN8Aln
-         B/If/2ipDfD2GjT6TD8fSDFI57OA0Is6kIcLMnpUFz9B+xEk+8X6j62so8hVk34NL3Zg
-         UFt74OMKgAYAD9DPO0spGQ32KzlbsKeh42XpE25lRDbWGnKijrRzBh6sNZVqdKy6FN0o
-         yy3T1BBt8cT3LerrWENMcHao4iDcceIHe/P49lBIjczjNdA2vhbwOOFXACrURxUXKwA2
-         /Hwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=wwIaYgQJYyWJg2Pc9kMI2uIKsbKxVyDBzeqhiTQEjvw=;
-        fh=hC8lYXlQ8SPuUSlaWdyXqQaP1pEn7ApPCs9f2pfpudk=;
-        b=eWXnbaQriCo1Nd5Mz7fKgmx0W2W37sYkVwopwJs0c/irsC3Zx0+Dg8LsMjpTYDVccA
-         a92N6bmsEcjQ/FqwuAtYsHMD/3vPYMj+ExE2SZNoNm1aRCyRur64/pnB1Td6qc26lgVH
-         6xvz1uzs4pNhH5TFnf7HzLXVL36VfYzLGIpQCg90+PHgtagFGiLSOhEKf2x9NGR64o50
-         r+D+eJZuoKJpO8E69oDwri1l6RzJ0UYA8XRYolU+ic2uuYyuQaZiBm0vxDvVnYNA7Jw1
-         2mXs9wpUCzfzZyyDs+pxn5DlRqlrpEFFEpp3V6xpmPAsIn3j6pX4rA0ULdtsYpvRzPqN
-         2gSQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZYQjhe6l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EgpuREWb
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3ow8a4046304
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:17:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=gJFarSC+ZNf8GIFT3B5qkX8yfzyuOm+LNJD
+	bOaXzxXc=; b=ZYQjhe6lTBGVZtKygEiA3J78WMTywFtIQ/5EMyruOk7jtNYetVb
+	ZJL0oQrzctnhHnp1lAOYOJB0WpjKZpnFnSryOJELW2i1Kfwt3kmJ8Tbw7AW2iiqX
+	ueS+gVp8a7IiiYSuX3Zmw12NrCwYANf5V9MiXtL6vBak6mfSOhWgnaxS9lYfsWMW
+	2TObRmwREOaeg9cATTfNcWtkzf2sXC/4QZfARrVU80L4L84e2+aC1xXFQJeg6Rk2
+	GNIUIhiJAJpE0gl3LgwI+atmvHZyk2fufy+oNfvRDSTaQ5K7259hWSQDBhlQxizs
+	bXYD2SaQ4VrZFeMxnaykzDEekwufN3nICbA==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5ns4a82-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:17:35 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41aa2b9a8so3637559a91.3
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 23:17:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798442241; x=1799047041; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=wwIaYgQJYyWJg2Pc9kMI2uIKsbKxVyDBzeqhiTQEjvw=;
-        b=n67S3qR3EZfBAuwF68mFqBZrSglBylf88Wu4WI3X4DZjuCXNBt7LLNTD05565TAG3s
-         4bIt3+3gI2eIyH31+gVoHO0ZhD0nHPrC1UL9Y1Lj0xjIouf9cS9cXCydZ38ZgBYqiC57
-         M2jSjbOebRQyV+25fzN91MYQTIyZtAInZfWFDxhKt6KHf459fVcBVZYjDFEcMlX7//fy
-         RRSiwJANwZdOpnJzrsCLCwBAGFjnBW4xUjqn827CzG7c/YEPu7SJpkfUFjzPlJx2R+/K
-         bbaEA9OIeF+YXIbTAJjuhTOXLUewOqIvKhzipMPf0U2c2gJXm2PlumaUxQksKs9K4lKs
-         rlVw==
+        d=oss.qualcomm.com; s=google; t=1798442254; x=1799047054; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gJFarSC+ZNf8GIFT3B5qkX8yfzyuOm+LNJDbOaXzxXc=;
+        b=EgpuREWb02TziWKgWT3ZMMVh2pukd+4N1FcYFt/orQ9vhI6ItfathKySQO9gmuG6ij
+         fYjPfzza5LARCWskv+5ItmKMvE4TQAVi4iCAulH54OBuc+wNU8brytgVpksTYl03Lbmt
+         65CceYuc7ltMoUVZ+Sq0f5I1OLnepU077m3jbroEPb0Yy5p0++kkE+dRiwyXd1XDhk2M
+         aPNe4F1AObjbqZOXV/2HZayz7M52/J1x0Gy4x0xpEvSRA1jPzm888ASPa8H3kTRFwCqC
+         71VSx9i99rg7UEBY+IDdP+86Gzo9BaDKyEPro/kppWYnvzY54iUB8D4eby9Yeykq20Vj
+         JW3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798442241; x=1799047041;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=wwIaYgQJYyWJg2Pc9kMI2uIKsbKxVyDBzeqhiTQEjvw=;
-        b=0/q5PzVCUxtCx1HegnmVvJ7gWox6EG/+qnOwY46XXqAClbwuYjZcpjUwuWPFOxNOM5
-         ymTHUrGjzP3V3ZThpmRnh7NG+g7wPPZ49dDfj4WFg7aSRqJCrVvFxJ8xZ6sV9hkkl1o/
-         unjI+d/N1Eq0Rg+92wifW2+jsKX7Q3/yCjJTrciTygcVUitsFDmJbeBMJjIOTHbwV5yV
-         g0UhEngAbyghmLS3PFlLAodTNUVy27O+s9TQFBPs2wMlUILNzRXEKVBwa/T/SSR4b+V8
-         nxV2vd5/UFSnK7Z7v1aa3pfLlBijDfsP8hbrYYDip4zJx5PMG7NgCpI8oEwhzVhAnbP8
-         Ehag==
-X-Forwarded-Encrypted: i=1; AL+hErFUp6PQYridDkPvvYqqsx/J7E31xAL+MlXQBD+FpUeqwLtgog8ltrwo4mCL/kZKEPq6DfmDSbuvXCetu9I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEswWZqEB34+kG1qiAtsebeIVTmIXkAY3lY7CyaQA7wTV3xmect
-	n0Quc59CJmzwT80UrkvbuKKOiqOFlh+H+WrJHJLChAJ5AyvUvrlUaJT+smIK6l5JeVSuhuwIsPD
-	AjlPNQtOVG1vBUiZz4jTrb9jeT/BfkH4=
-X-Gm-Gg: AZFdTZdWQtq2eye/PkUPGEa+g43AxrhE8IT0as4Yc/tkRxYNvi09rNYtuujBV1QuSQl
-	MddzarmKtL59Z25uV+7qt1Edg7kAi9dlv7ovweLShm/gdg8OoGhAPDqw2D/i5kDW5+s9HkZeryF
-	Gf8fsRo1YywG/6ZyMxZFzme9FYH61kt+Mjm7jfPSgwTHF1g2Rhs4qGzgc4L+6nKD97SIXtaH1Gv
-	cveMfCh/jRQQgdIC+Ub6oyEOFTifay8goE+cK9BW89JjwdJmZWI68A09z6wNwMffyVtkXXJ2+8I
-	OrsVdy/Kf+amzSSe3YiMvKk2jTBNmrxIYJ2CE2uJ0M/ETxuu3oo7JkXpnLPLcL/Keo0kjxuISXg
-	wQn3UA85W2ond8OmCWlQ/sUv7DNXUVCAIhZjk0C778xAzA/8s91x75JgiTaaNs6Wy/YIJwc0zww
-	EKoTTaTY6P4cavFsfapPfV
-X-Received: by 2002:a05:6830:441e:b0:866:70d1:b92b with SMTP id
- 46e09a7af769-866840931c5mr16568004a34.26.1798442241172; Sun, 27 Dec 2026
- 23:17:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798442254; x=1799047054;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gJFarSC+ZNf8GIFT3B5qkX8yfzyuOm+LNJDbOaXzxXc=;
+        b=ba+oqyVaVeIlcSskeq6oHLGJgLMiGzjJxyWao5RnOKmwXUDqu0xdeILladf4e+fijg
+         vlU7h0CxFrlfXCVZOGGyHh6u9dr30DHspdAiMD3QxuUfqjO7dePcNPGXRscABXOftqiB
+         owgmXpwJUghnenr7Z2rZw5MyQwVzXJXVyLrYmLvxEG2mCXuYZEi+B3izt9IUXHLGjnAr
+         jDemm720e/luXEmMv4tefC4vPw/d2eBMuSbpmbpyM34tbQdM6DfQGlG6HVfxeC2FYoB2
+         PbbENgqBcHmuzBTk3NbZseLXdn/Q7PDEPyGxaYwuvhakHl2+YEaG7/pgvbKr28rHlJx3
+         Pu/w==
+X-Forwarded-Encrypted: i=1; AL+hErFHDjMxqfInKtxA45Rt0Aot2pbnV5AD/IfvZz+YfG1xVRc62B1L0+aVlc7GpZ+khNH5Yry0n0xBDPY7AHY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE1iQtqe1zOCl2t70Dq7X3L5hjWzsNpqsBm8hlvbs3toYRzGhyC
+	LuPe+YIPx70/UOA5ZW1Mp8N4u6kIa6oXFaYrnTobJ01jUX/447CXj5YtgLkOeTXKlhwE1K/Zpy6
+	P4psoUEUElbnVT/eGh+dsNMFqeTdIxKuJWbK34SdDz+bgmu70+4xGTBYN1Y0WOTO376A=
+X-Gm-Gg: AZFdTZf5gaLJeZwvsWGTUeHDkxz/3v20NANkJPcWv7nhjBWud9h7p6VJ8pWDsiVQYPt
+	MmKwKs+wabNaNwSFoCrlDDyxjtLpplBvtrqGFh7MLOoe9NWxfxKJNqA/Rb1I0NHc2JoGjt6IXzP
+	s097NFK6HawAELvP1UL+zEq7/4hxdRuASfCZHXghkjMagRA/PMbbbXh/cNIBTxxlgmiym7TPOLF
+	hWXMNiDDjwxt5ylOPIkcMw1H7YlnXqgqETrNLejWxS/TiFj3wOo8ilnDLgMMWh2GQcJrL8wwznE
+	LBmjzTjbNQnd+HScLK70WrGsjH74w8q8h+emNkujJmL2SGRuDMG2mDvgnWd+m89m1dR3vgRazS0
+	z28vPddpfys0sBcrOApNAhkoYoFbDfrMQC9t6joMh6Ca6cK/iQnShpQpug7+tVyVybXEOQV/w
+X-Received: by 2002:a17:902:e5cd:b0:2f7:13f7:52b5 with SMTP id d9443c01a7336-2f771d443e7mr152650115ad.5.1798442254486;
+        Sun, 27 Dec 2026 23:17:34 -0800 (PST)
+X-Received: by 2002:a17:902:e5cd:b0:2f7:13f7:52b5 with SMTP id d9443c01a7336-2f771d443e7mr152649925ad.5.1798442254003;
+        Sun, 27 Dec 2026 23:17:34 -0800 (PST)
+Received: from perf-sh02-lnx.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f73c617507sm147778495ad.76.2026.12.27.23.17.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 23:17:33 -0800 (PST)
+From: Yingjie Bai <yingjie.bai@oss.qualcomm.com>
+To: Ulf Hansson <ulfh@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>,
+        Mike Tipton <mike.tipton@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] pmdomain: qcom: rpmhpd: don't clamp NSP domains before sync_state
+Date: Mon, 28 Dec 2026 15:17:00 +0800
+Message-ID: <20261228071700.669791-1-yingjie.bai@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,99 +120,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <000401dd92da$3dae1e90$b90a5bb0$@onet.pl>
-In-Reply-To: <000401dd92da$3dae1e90$b90a5bb0$@onet.pl>
-From: Qiang Yu <yuq825@gmail.com>
-Date: Mon, 28 Dec 2026 15:17:08 +0800
-X-Gm-Features: Aa3M54rlezkNRWvYyhBiZd4R-sZhXUVwJGs8SZgvnbpPRZ56tcaa1h_mdfuaPX0
-Message-ID: <CAKGbVbuEqSL3jV4y2Xa3BKhPtQ7niwVtmYSJ3MjT8Ozr2E2dQA@mail.gmail.com>
-Subject: Re: [PATCH] drm/lima: tear down the PP entity before the GP entity
-To: =?UTF-8?Q?=C5=81ukasz_Michalski?= <lukasz.michalski@onet.pl>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	dri-devel@lists.freedesktop.org, lima@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyNyBTYWx0ZWRfXxDtQV+JOQsCr
+ 9bX3fyF6A2Ds/cO5YDcffOy8GqHWhmOotF7wI4yXWDrO5swGgWowlU5zUxMWYxKIy2Oa5JMDbv5
+ OgdH/AGCeIyWfz8eRvOpK8DVocRYvBs=
+X-Authority-Analysis: v=2.4 cv=NIFAaE6g c=1 sm=1 tr=0 ts=6b320d0f cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=hcfyh57a_4aFt2VCkK0A:9 a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-GUID: zqdc-XoSAkwSDXMF0p5n-GfiXzhSaaDy
+X-Proofpoint-ORIG-GUID: zqdc-XoSAkwSDXMF0p5n-GfiXzhSaaDy
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyNyBTYWx0ZWRfX4NcztQN09+gL
+ K5vYocdf8D0jwLaTzr/XqzNW0w//JS9usjcc8041TUu/2OYqo+Cm9Bm1/y7TL/oo/hmIto5u1gn
+ 9gRMnaKJpotNeneqLVLLhxEqNBX2VJC1z/bRCyNvJ/3g2MMaQU+wTug8sE3NYWLVEy7+S+/pvu1
+ pOPSgmlzJlgAXuZaD/2DLozM0c75sYZUKUI5ZrgnExs8CCgvLFh2gV6KQYMxYi454Fap9YGBC1C
+ mg0IelXDkmoFMbQrTizeZSEwpX8+5idU+2MCOeIppqMdw5sGV+EOCEa8r8lJEP3gKOWFm/s8sO4
+ tCLVTcqhnQAz+zGOP6i9Sqrrldf8+pjG8cOLJqXR/tw8dXYVAJ0nVdNXR/B0QD9QZ8hCsvXtxAo
+ zAAVJnxZtpXI8twJ0X/mzgiX6oa2Zq2+4SIhYnP33+HnANPBVPg2KOSzwm/Wfdh3C4lJKWLtgpz
+ 4Dw+2/nKGmjCH2zTlyQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 lowpriorityscore=0 spamscore=0 phishscore=0 priorityscore=1501
+ suspectscore=0 adultscore=0 clxscore=1011 malwarescore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280027
 
-Reviewed-by: Qiang Yu <yuq825@gmail.com>
+Until rpmhpd's sync_state() runs, rpmhpd_aggregate_corner() clamps every
+vote to the highest corner so that rails left active by the bootloader
+keep their required level until their drivers probe.
 
-On Wed, Dec 23, 2026 at 8:36=E2=80=AFPM =C5=81ukasz Michalski
-<lukasz.michalski@onet.pl> wrote:
->
-> From: Lukasz Michalski <lukasz.michalski@onet.pl>
->
-> When a client goes away with work still queued, its contexts are
-> released with the GP entity first and the PP entity second.
->
-> When the process is exiting, drm_sched_entity_destroy() gives the GP
-> entity up to one second to drain and then kills it. That signals the
-> finished fences of all GP jobs that are still queued, with an error but
-> without running them. The PP entity is still alive at this point, so
-> the PP jobs that depend on those fences become ready and get scheduled.
-> They read tile lists that were never written, and each of them ends in
-> an MMU page fault:
->
->   lima f9200000.gpu: ppmmu0 page fault at 0x302b800 from bus id 0 of type=
- read
->   lima f9200000.gpu: ppmmu1 page fault at 0x302b800 from bus id 0 of type=
- read
->   lima f9200000.gpu: pp0 task error 0 int_state=3D0 status=3D1
->
-> It takes a second client that keeps the GPU busy, otherwise the queue
-> usually drains in time. It first showed up on Android, when a client was
-> killed while the launcher was drawing.
->
-> Release the entities in the opposite order. The PP jobs are then
-> cancelled while their GP jobs are still pending, and nothing is left
-> that depends on a GP job when the GP entity is killed.
->
-> With five clients killed while another one was rendering, the
-> gpu_scheduler trace events show 50 PP jobs that ran although their GP
-> job never did, matching the 50 page faults in the log. With this change
-> both numbers are zero.
->
-> The bug was found, analysed and fixed with the help of an AI assistant,
-> which also wrote the reproducer and this changelog.
->
-> Fixes: a1d2a6339961 ("drm/lima: driver for ARM Mali4xx GPUs")
-> Cc: stable@vger.kernel.org
-> Assisted-by: Claude:claude-opus-5-6
-> Signed-off-by: Lukasz Michalski <lukasz.michalski@onet.pl>
-> ---
-> Tested on real hardware (Mali-450 MP2) on v6.18.39. Not tested
-> on mainline, where the code involved is the same. The reproducer needs
-> nothing but EGL and GLES2, I can send it if it is useful.
->
->  drivers/gpu/drm/lima/lima_ctx.c | 7 ++++++-
->  1 file changed, 6 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/gpu/drm/lima/lima_ctx.c b/drivers/gpu/drm/lima/lima_=
-ctx.c
-> index 68ede7a..ac4bc86 100644
-> --- a/drivers/gpu/drm/lima/lima_ctx.c
-> +++ b/drivers/gpu/drm/lima/lima_ctx.c
-> @@ -45,7 +45,12 @@ static void lima_ctx_do_release(struct kref *ref)
->         struct lima_ctx *ctx =3D container_of(ref, struct lima_ctx, refcn=
-t);
->         int i;
->
-> -       for (i =3D 0; i < lima_pipe_num; i++)
-> +       /*
-> +        * Tear down PP before GP: killing the GP entity signals the fenc=
-es
-> +        * of jobs that never ran, and a PP job waiting for one of them w=
-ould
-> +        * then run without its tile lists.
-> +        */
-> +       for (i =3D lima_pipe_num - 1; i >=3D 0; i--)
->                 lima_sched_context_fini(ctx->dev->pipe + i, ctx->context =
-+ i);
->         kfree(ctx);
->  }
->
-> base-commit: e51ed5144bffe60cda785c4f4cf1538450211eda
-> --
-> 2.53.0
->
->
+Nothing the bootloader leaves behind runs on the NSP power domains (nsp,
+nsp0, nsp1, nsp2, nsp3): across all Qualcomm devicetrees they are only
+consumed by CDSP remoteproc nodes as temporary boot proxy votes, and
+CDSP votes its own NSP rail through its dedicated RSC after handover.
+
+When CDSP boots before all other rpmhpd consumers have probed,
+qcom_pas_handover() drops APPS's performance vote and calls
+pm_runtime_put(), whose asynchronous rpmhpd_power_off() requests corner
+0. Because rpmhpd clamps that request back to the highest corner until
+sync_state(), APPS's proxy vote remains held and CDSP stalls in its RSC
+power-collapse sequence, stopping responses to both QMI and GLINK.
+
+During boot this can trigger a deadlock: loading fastrpc synchronously
+waits up to 5 s per unresponsive CDSP for GLINK OPEN_ACK, while
+qcom_sysmon synchronously waits up to 5 s per unresponsive CDSP for QMI
+subsystem event responses. When udev holds a soc@0 child during fastrpc
+probe, remaining rpmhpd consumers are blocked behind it and cannot
+trigger sync_state() until the timeouts expire, after which the delayed
+unfreeze causes CDSP to assert in sleep_statsi.c:600.
+
+Replace the open-coded gfx/gmxc pointer check in
+rpmhpd_aggregate_corner() with a per-domain skip_sync_state_clamp flag
+and set it on gfx, gmxc, and the NSP domains (nsp, nsp0, nsp1, nsp2,
+nsp3) so APPS can drop its NSP proxy vote before sync_state().
+
+Tested on SA8775P (Lemans Ride SX, 5x Before vs 5x After alternating
+boots, 0 failed systemd units): eliminates all fastrpc endpoint
+timeouts, qcom_sysmon timeouts, and CDSP sleep_statsi.c:600 fatals,
+reducing sysinit.target median from 6.35 s (5/5 failing, worst 16.33 s)
+to 2.38 s (5/5 clean) and multi-user.target median from 16.14 s (worst
+26.01 s) to 11.06 s, with all 5 DSPs up in 1.26-1.46 s.
+
+Fixes: 3a39049f88e4 ("soc: qcom: rpmhpd: Use highest corner until sync_state")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yingjie Bai <yingjie.bai@oss.qualcomm.com>
+---
+ drivers/pmdomain/qcom/rpmhpd.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pmdomain/qcom/rpmhpd.c b/drivers/pmdomain/qcom/rpmhpd.c
+index 3f50e7d5dd10..4ed926f1c0df 100644
+--- a/drivers/pmdomain/qcom/rpmhpd.c
++++ b/drivers/pmdomain/qcom/rpmhpd.c
+@@ -41,6 +41,7 @@
+  * @addr:		Resource address as looped up using resource name from
+  *			cmd-db
+  * @state_synced:	Indicator that sync_state has been invoked for the rpmhpd resource
++ * @skip_sync_state_clamp:	Do not clamp to highest corner before sync_state
+  */
+ struct rpmhpd {
+ 	struct device	*dev;
+@@ -48,6 +49,7 @@ struct rpmhpd {
+ 	struct generic_pm_domain *parent;
+ 	struct rpmhpd	*peer;
+ 	const bool	active_only;
++	const bool	skip_sync_state_clamp;
+ 	unsigned int	corner;
+ 	unsigned int	active_corner;
+ 	unsigned int	enable_corner;
+@@ -118,6 +120,7 @@ static struct rpmhpd gbx = {
+ static struct rpmhpd gfx = {
+ 	.pd = { .name = "gfx", },
+ 	.res_name = "gfx.lvl",
++	.skip_sync_state_clamp = true,
+ };
+ 
+ static struct rpmhpd gfx1 = {
+@@ -206,26 +209,31 @@ static struct rpmhpd nmxc = {
+ static struct rpmhpd nsp = {
+ 	.pd = { .name = "nsp", },
+ 	.res_name = "nsp.lvl",
++	.skip_sync_state_clamp = true,
+ };
+ 
+ static struct rpmhpd nsp0 = {
+ 	.pd = { .name = "nsp0", },
+ 	.res_name = "nsp0.lvl",
++	.skip_sync_state_clamp = true,
+ };
+ 
+ static struct rpmhpd nsp1 = {
+ 	.pd = { .name = "nsp1", },
+ 	.res_name = "nsp1.lvl",
++	.skip_sync_state_clamp = true,
+ };
+ 
+ static struct rpmhpd nsp2 = {
+ 	.pd = { .name = "nsp2", },
+ 	.res_name = "nsp2.lvl",
++	.skip_sync_state_clamp = true,
+ };
+ 
+ static struct rpmhpd nsp3 = {
+ 	.pd = { .name = "nsp3", },
+ 	.res_name = "nsp3.lvl",
++	.skip_sync_state_clamp = true,
+ };
+ 
+ static struct rpmhpd qphy = {
+@@ -236,6 +244,7 @@ static struct rpmhpd qphy = {
+ static struct rpmhpd gmxc = {
+ 	.pd = { .name = "gmxc", },
+ 	.res_name = "gmxc.lvl",
++	.skip_sync_state_clamp = true,
+ };
+ 
+ /* Eliza RPMH powerdomains */
+@@ -1006,7 +1015,7 @@ static int rpmhpd_aggregate_corner(struct rpmhpd *pd, unsigned int corner)
+ 	unsigned int peer_active_corner = 0, peer_sleep_corner = 0;
+ 	unsigned int peer_enabled_corner;
+ 
+-	if (pd->state_synced || pd == &gfx || pd == &gmxc) {
++	if (pd->state_synced || pd->skip_sync_state_clamp) {
+ 		to_active_sleep(pd, corner, &this_active_corner, &this_sleep_corner);
+ 	} else {
+ 		/* Clamp to highest corner if sync_state hasn't happened */
+-- 
+2.43.0
+
