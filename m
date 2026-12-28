@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798461084;
-	b=vyY3tTL3h+7Lm3Xk5NXgUCGAWar24Lfz4Sm4Xh2Lv6KjxR/mQXPw1b+KYsW2WMkkIVoh
-	 7f2sYGaIxE2ix1528JNPUjmJQM1uh38wWRffSJHVTTH7IDO/b5CsXXKG+jkb5Cn5RqSag
-	 dqCiYmea9bYQlmFmWxsJpEUfBGodRpetprIAZo902ytGGIl85X4ADDc9ffHhNRq+YGOwE
-	 sB/P1A5FsniBBRZ7934MefcbRdaN8prBVBB1F8Is7wk76Fse0JxRFeZtXWE6gWTaoKfus
-	 NhvgTZGusbcVzRQSN+oYi9msaSeMDvy67PlvoNK/f6WcFP4zZ91lY1/KR9msV8Bm2Og==
+	t=1798461240;
+	b=yU2RhQ954TnSP+ob+p4fRXKjhRDaSXWsYLgvR4ff4hs2+++e37DQPnEMvppdRIMxzKfi
+	 J6+fruYG5ScE5E7t4lkmh6EyfrIS/nPeI/cEonkW2n5EkHw7Z08ZdasAKLtZztQjuHwb2
+	 izHY3piRNUHMtCHQECg0OIOkZ4rqwAbjwoHI4t1SItIVBbaa7MunBBBzi4Ez06/fXjByN
+	 Hx8GKfQap6Iz5nj5ZG8wZiggLGAnI1CHMgQRDErBngpEfsOa44OSZPM8wUjVg86dWxYZJ
+	 srIYwBtig8kRZ6U2mXOcIR/4jdba9ompOJNKl+MUCWN91bdflAMxw+HQ7fGUKfWdVTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798461084;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=F05YNjd5ScvHvzIjFIHpCCRiZ722WbG0ODWFyC+WCoc=;
-	b=yPFeDK9g/bkrJpnfj/QJNRnSAivVtEO7uDkVaG/1du0wZucoDFay66wHsn0Xy01zWIxy
-	 d2vgETfe8ESF39RbWQwde/rncb7mVLzyZZ6ODk/b5Eop6VIk4jR9qB2XhDdbRlkU60pVd
-	 lE17DoweeS6RTf4g387u13bIy+PCXVT69UJFnrZlJZNrnm/3JsbV+PPHOYUAU8jdd0UP9
-	 i7qu29nWVD9KWnErK88jwTSUgzdnjWbUK63Pg/kgGdxZjJVhGDDWz0wAYmt35XhY59j8B
-	 SCgw0ssQPtlqZbTgPfwy2+Ic/ct+xG7Pou7y7bUynzsLVuvjN/yyLnBjT6afP4aA73g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798461240;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=FP4sWpGkF5eP7K8QMKD9y33hSVFHu7M6mMWj731IIBg=;
+	b=OkCtsUF9H55rVJ6QCyMilkKk/K7AaQwiD/wjoFQKGvHevPn8gYC+X0eudnzOFlr+ad2q
+	 +Z8amAh/vhx5/wa/0GOF2U8W45oJaBLLv4kSt1KqLqQMksxH6thfikhwn4DWg4J1wKVuw
+	 m7b6Qqhem5VnZaHUFKh7XezQ//HUNsUp973uc1mBfrEI+/VWoD/AE59bQZT/5MoczfKTy
+	 dsWbKDIGfz8M4jHOzchjRGf0WymyfD83zbms9J75UwkSMapc0lSzuSAXkRG1tz773CQDk
+	 GIsOytwAXfLZ+DSZ4f9wUNo+fm2K4evt19a/pHE6G3+XZAAwTT37ndKcEJ/ev2P0bhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="b7/slu4h";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8A5E606A31F;
-	Mon, 28 Dec 2026 12:31:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b7/slu4h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBA301F000E4;
-	Mon, 28 Dec 2026 12:31:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798461083;
-	bh=F05YNjd5ScvHvzIjFIHpCCRiZ722WbG0ODWFyC+WCoc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b7/slu4hSIISX5Qy5bHDu1P6xri5Mi0dZCi0+ZM0VBV9PgsNuF63Yq2iDuVt3oL9q
-	 fyMmp7oozsfXg+Kuh02HUfPykHbFU6mRPtL5beee/Dg+pJP8XX5FZ3Zkd5ZyZOSuxd
-	 JZE36GjETTrgnjqo3XQkpGJSrXbh7wYRLUFgtQaV/LYDOOoxridZ8FCMedxwQE2nbm
-	 9F0NYWk9DhMHRjzAZaQ7HgLsQ3bJ5ATk3QlsXlsAR29bV3obqJUz63yq6lwbHATuSv
-	 7Eo3n4oHHcchpAOHZMn8vF34jvugjkF4PnbinFGsiNpZjusvlc367BEwkXfX0IdJP/
-	 NRHh9GLIRrYEw==
-Date: Mon, 28 Dec 2026 14:31:19 +0200
-From: Mika Westerberg <westeri@kernel.org>
-To: Michael Walle <mwalle@kernel.org>
-Cc: Carlos Caiza <ccelc7@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
-	linux-mtd@lists.infradead.org, regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [REGRESSION] mtd: spi-nor: 5 s stall on every s2idle resume
- since v7.2
-Message-ID: <20261228123119.GA6652@qnap.lan>
-References: <CAKBaGX3-KW1T0xXXewziRBKPEKuZv3Vb2Jxs=CMfs-M-x9ZvDw@mail.gmail.com>
- <DNWB6BXQ818J.M1Z4U51WV9EI@kernel.org>
- <20261228120732.GA6557@qnap.lan>
- <DNWCXRGMBRNK.1A9IFBPUPJ9BD@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26C9E606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:33:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26C9E606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-57e3f40cc16so3361468b6e.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 04:33:59 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798461239; x=1799066039;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FP4sWpGkF5eP7K8QMKD9y33hSVFHu7M6mMWj731IIBg=;
+        b=2vT0fm9o/hlhLCqNU7ONXY+Gm6DowQYnB3Hw+gYtDhpg4hc3SGSVISZ73p3LSrQBU3
+         lRPmo4CnOS/2eQ1Mc4TU8E5Klcb04AYneIn6FlulpnoVbmONPofhBZCdDfFCpbtjC4cZ
+         lxqQfdgl/36b50btrD8Fs6wtQsnfDSL9RTWY/TkcrSNTG1Jl5mmkqGOZvDodet6rHi9E
+         7NMSgNh76nVZV3gPs+48d/+KjPcvhEtzJEeoHh21u7Kfltbsg4WEJW/hoUVFpf8QawqP
+         JWMoKOBIFjRrpixKLv82aIQXvO+liOkwKNcVhd+BHt/txTROuthARt5Ln2mMBRx/uiJA
+         ++eA==
+X-Forwarded-Encrypted: i=1; AL+hErHX/9A3Ef6ne4xtgoogJGBlLwHHgq5Q+/xKf/QASRSAXn/JFBatCkdkTCIuwd7+GQmFYgGWlZzAZEMZivg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHABfQs265GSKKxPupEybDWHN9rolMyOHt4w+ifrHI8PZSJvj7Z
+	8zS7ONnUNVUepGldZZ2p4+iJP3oB6Kc6wjG57XWgcVR6Q57ZgcnIpXiJ01yHLTiH4y9RKUBx9Xm
+	oxtLL2q+f2F4HDSyQDS8ks6d4s/JAZl6fIvpzs95DAi8oFXP7JQ2F2Sbgbug=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,77 +58,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <DNWCXRGMBRNK.1A9IFBPUPJ9BD@kernel.org>
+X-Received: by 2002:a05:6808:c2cc:b0:588:9171:c765 with SMTP id
+ 5614622812f47-5899eacb070mr15850367b6e.58.1798461239193; Mon, 28 Dec 2026
+ 04:33:59 -0800 (PST)
+Date: Mon, 28 Dec 2026 04:33:59 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b325737.7f7ffe79.20474.0013.GAE@google.com>
+Subject: [syzbot] Monthly gfs2 report (Dec 2026)
+From: syzbot <syzbot+list27634b314d0db74eda24@syzkaller.appspotmail.com>
+To: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 28, 2026 at 01:16:51PM +0100, Michael Walle wrote:
-> On Mon Dec 28, 2026 at 1:07 PM CET, Mika Westerberg wrote:
-> > Hi,
-> >
-> > On Mon, Dec 28, 2026 at 11:54:01AM +0100, Michael Walle wrote:
-> >> Hi Carlos,
-> >> 
-> >> thanks for the report!
-> >> 
-> >> On Sat Dec 26, 2026 at 8:14 AM CET, Carlos Caiza wrote:
-> >> > Since v7.2, my laptop freezes for 5 seconds on every resume from s2idle.
-> >> >
-> >> > The cause is b7b63475903c ("mtd: spi-nor: Create a local SR cache"). It
-> >> > reads the status register in spi_nor_init(), which also runs on resume.
-> >
-> > Hmm, is there any reason why it does this on resume?
-> 
-> I guess, not really. This particular case could be moved. But then
-> again, it's not really the only code accessing the flash, depending
-> on configuration.
-> 
-> >> > By then the driver can't reach the Intel SPI controller: soon after boot,
-> >> > the firmware moves BAR 0 back to its own address (0xfe010000), while the
-> >> > driver keeps using the one the kernel assigned (0x4f800000). The driver
-> >> > reads all ones, takes that for a cycle in progress, and waits for the 5 s
-> >> > INTEL_SPI_TIMEOUT.
-> >> >
-> >> > BAR 0 moves on v7.1 too, but v7.1 didn't read the flash on resume. The
-> >> > move itself looks like a firmware bug, so that would be a separate report
-> >> > for the firmware provider. Also, I could only test this laptop, so I
-> >> > don't know how many other machines are affected.
-> >> >
-> >> > #regzbot introduced: b7b63475903c
-> >> >
-> >> > Tested on mainline kernels.
-> >> >
-> >> >     Stalls:
-> >> >       7.4
-> >> >       7.2-rc7
-> >> >       7.1 with spi-nor as of b7b63475903c
-> >> >
-> >> >     Doesn't stall:
-> >> >       7.1
-> >> >       7.1 with spi-nor as of the commit just before b7b63475903c
-> >> >       7.4 with the read moved to spi_nor_scan()
-> >> >
-> >> > A plain revert isn't possible on v7.4, because later code uses the cache.
-> >> >
-> >> > The read move could be a fix, if the cache doesn't need a refresh on
-> >> > resume.
-> >> 
-> >> I'm not so sure about that one, as there are also other reads on the
-> >> resume path, eg. for locking etc depending on the configuration and
-> >> flash. I don't think this should be fixed in the core.
-> >> 
-> >> Mika, we could do some checking in read code for all-one reads on
-> >> the accessed register (HSFSTS_CTL?) and return EIO. Though this
-> >> looks like an awful hack :( Funny enough there seems to be a macro
-> >> for that: PCI_POSSIBLE_ERROR()
-> >
-> > Typically if a device falls off the PCI bus it returns all ones but
-> > SPI-NOR is part of the host bridge so it should not happen. For this
-> > particular system one option is to fail the probe completely based on
-> > the DMI strings of the machine or something like that. After single
-> > suspend/resume cycle the controller is not usable anyway.
-> 
-> You mean probing the SPI controller?
+Hello gfs2 maintainers/developers,
 
-Yes. Fail to bind the spi-intel driver to that particular controller
-based on the DMI strings this machine has.
+This is a 31-day syzbot report for the gfs2 subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/gfs2
+
+During the period, 1 new issues were detected and 0 were fixed.
+In total, 17 issues are still open and 56 have already been fixed.
+There are also 7 low-priority issues.
+
+Some of the still happening issues:
+
+Ref Crashes Repro Title
+<1> 165     Yes   INFO: task hung in do_uevent
+                  https://syzkaller.appspot.com/bug?extid=b114bbe890d76037877c
+<2> 80      Yes   KASAN: slab-use-after-free Read in folio_evictable (3)
+                  https://syzkaller.appspot.com/bug?extid=4c7590f1cee06597e43a
+<3> 293     No    WARNING in iomap_writepages
+                  https://syzkaller.appspot.com/bug?extid=5e659793378ad9e06387
+<4> 203     Yes   kernel BUG in gfs2_quota_cleanup (3)
+                  https://syzkaller.appspot.com/bug?extid=af4d53576692f8956fd6
+<5> 23      Yes   KASAN: slab-use-after-free Read in move_to_new_folio (4)
+                  https://syzkaller.appspot.com/bug?extid=9f0d09a59e1e92ee7b43
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
+
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
+
+You may send multiple commands in a single email message.
