@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798447832;
-	b=1b8m3U+WhOz634Ae0zFPXSbG5XoYNtwf63ylBQ/ejapU6S7RcqlXKyKWTKYcqO3ziE51
-	 HUkkZhfD3AgBiWhQBtWsjzPUUDq73eyvgKFGn4+B/kedtwrAK8lSeFGBnTKLE7eVGYvfY
-	 LPl/AuPejxtwMcVTPgjowW+/XMjwm/2wR1YtMYaJqXKt5G1gFjTddA+cvtqA5ItD1J0KN
-	 kY0GFN0N1DXqd93e4x+Jm3F1FJcuJbgENfpHj8HhNbtuJtKENjrAWDWaQ2woHJGuBmYwI
-	 6yFPIOCU0yxmcAfXzZ8HqyoDTqgsE0ESpDr//ZV65MV1dR2qH1gtCOpctxIbNVAdYEA==
+	t=1798447837;
+	b=MLP+s05KliHlBbP9vsOwXY/b/whRcure75mEyk6L/tqwQFGATl2E2Va9qDghtZW6wpOn
+	 IEn97Hpd0V1Sh+SvXkz/WXkMTe5GZEKMjYgeEN/FMvfxp6yuACr0XydzvcMjCUnQwhurL
+	 rjHVSw45jSjuO4dWX5Vjn/6hyLIdXZXhfnKXRjj2gccCLCwUlT9t80vTdoSmrsYfylOGb
+	 brMrVJcev7n15/NIj1WEjc87km+k/VJ9LRjulPhVHPTNEmtGvpsNQuaFWp+miuqPNYlKq
+	 0VQQgz5jRJCqiFLnE7JBkmiosZze+f6YeS/AZzM3NA1j6oZUq+DE6jeNL8iRVqPCR4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447837;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Sjj/k0tNfJUUXRIFlvY41S9JUzV7owYbBsr9NdsGtws=;
-	b=GBYIn7llYhDaCsKRHJGVMuctzA6Rp9mJ9yCJZGbSW2zHtiRpGqoKdjzV5tDk1wDgvY2V
-	 w5ES0N2yzYET9rG96zB4iyAd2NStnlLePDcyX5lOCz9TLGi9N9CPrQJ1C0bYXcUCr2fKw
-	 aF3zca1k5KakvCNiG3id66HGQt3V6UbarTxlJ/YCbNIVhvuwkhAHCsDPG0kvhLa25p9Dc
-	 M3nuFvvK1wfSngHRwLwB6lbII4vZWCH8TI8YtGnYk/F5hagDzbC2rr42GWFOFAvU6kvOo
-	 AICpNpTxVr6m3XKgs2lm5CgxqEufvGcGiBtRpj7KwjDee/1cxKx1IBVb0Z7ZgngXdtg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Cr/xJdn456hF4LshlQnSlw8nm8UucpqdzLbKR8h1b1I=;
+	b=SXaQhpOHsxYEFMvC4epKTt3vVXQ2IhqXzbgD01NaURH0bybyezLbr2ULiCgq1Zt28yIA
+	 2sXOSEsEWKyxL94BvJtrqCqpSnQk/0Ouo1UjqGQUemaY5cHOGU4QG9KVQaxc2iSn+vhF1
+	 mi6E2S4x+rt6BKjXJeX/sMFKPhCL+1x5WZtD1+Hz4kr4YNsRjIGxKtxv3RlvESSqnzC8k
+	 gKzZnKgsfAt6JdiGGSHNcWeH1vIoeJSaFMYgMytGlA0utjsLmFXJ3DdVrVuW7LzszNaOG
+	 y+zC7KZZo4O8SO9dgfMkt+fYxpmXJz71Qev9WRwh1wCuEiebJ8XYLvCnENyJuFeivBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=boXBWNH4;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=UXGqtosh;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2185A606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:50:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2185A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3FA1606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:50:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3FA1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=boXBWNH4
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce46f965939so575857a12.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:50:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=UXGqtosh
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so4333885a12.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:50:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798447830; x=1799052630; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Sjj/k0tNfJUUXRIFlvY41S9JUzV7owYbBsr9NdsGtws=;
-        b=boXBWNH4L85UByQEzbI4Oi+Qpix7KPFDBZm4UOnHrZ4roHitgdXUvVwHoYVyzhFGgz
-         je26fblxi/iWNojGmcfh3sjCMgYWjY+bo+DdfV4N+unG95XyWSRnI3izKMjJa1EBTTmv
-         GHERM2F6qeoRP7icyI1RmKnI1ebiJf1OqWgA8AVP17OyeoYT06OvjcBkzd5OidVkrBi1
-         cMoeOrmxQ+JdTkQPjZGxTm7+MI9TiBdIpo7Uc40Hr/8mf61y6pFqk92MxKwP/k4dOFbV
-         zwnuRAYS3fTqtK0gWUBWXWuYLKuemQZ2ax6zCq2AJFQrOMfF1npGcijbncx3IKBhE319
-         RPlw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798447830; x=1799052630;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bytedance.com; s=google; t=1798447836; x=1799052636; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Sjj/k0tNfJUUXRIFlvY41S9JUzV7owYbBsr9NdsGtws=;
-        b=it2s5hvrHjCsKc/qZRvk4P+rP1GsHzKwNqgb6dohKTTOClNruut9TQzWzJLXN+7be8
-         I5LpPynj5bcAnUNFyvQQ+QnTF4bqAouhnqNWB6nUvDe9ZZNJKHqTmsG2mO8hUDDuEkt2
-         dnMaNAligMIj37vtbzIaP4QFZESPEpK9oeUR1Y2w6exhLkN40POthYtGfriXwzWC2V3k
-         BmsccB8KR0z2tAilCIHymQo4uGheke5v2ZAdKI4j3bwYmxysqxx7u/MQmfdAMxwlG/gu
-         KVNqFM4uQUVKT1VS/7qVgkndpo2NSvb6aqLpawY7fEGQCpZHTCvEgLojBApRKjX2JlHl
-         OU5w==
-X-Forwarded-Encrypted: i=1; AL+hErEjyTqivlCpnTQsAnBpBgRBhhM7CTKtT7eohHl73HIv0OHM0xoQ1qPCrhpHOjnxQy/TPpioy/o4h2DIF/c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFtlL6m7vJenBdTHNRh84ZTvJLm62mR7Oeu2xcxVyeX8m9UBAiU
-	rEJ5JlGHERJ1bIHkzLSd57bqLFe+q7b0U2gCd8PQLsLyK9pfpiauObzWjwAGfRw3dj8yNNgP1w0
-	gg/1r
-X-Gm-Gg: AZFdTZfw9bijgfO5I+19Qx2ol/YDD93XO8pvN7TGAAhbvPKRs55ITSpjHICh2NJCMOW
-	9FjWO5sxIDReCraoNGgN5lYtI5v+CRq59bKfgCN5BrDn5gt06k4Tc4fIR9zc82cx070riduxKpd
-	1AtIAqOVunUjnDbACCVbSMMpiAp4prCPOGhYTlobWCdGaL57v56crRxlFOsVmx9Ro74MGVCJAP3
-	Ag1XW5LDAQgPKR7CT6iSahDmcg0TTwfqf9r4QDlb/MYMum6zYi1zkZUDuPjdPWYx1uL0eL3IPfO
-	bdJ+5PgJTWSHy6uWG+GAm4SL9um+TblVjD7g7gMS6yroQPswUIKBQJQx99D4BOpnOSgJtP55e0b
-	78ktnmJz1jQnCF5Kuv4LEFv87PQa9zVp6GvGrjvkM17fG5pm3KpfydDube461EjQC1NdnJxGkTz
-	KwXFAo4kem3Yk91H7iNiUQPhwuVkKNVZB5KkEB0scWC7J6Wl9Khf3RbKtz9ue1KkWw+nc4McmfO
-	CU4iBA8i82RPy1RkZ8ztRyGxmHu63T0eQJRqF8TyN2ablXplysdoGgOc4EkB9GSppXJYnRlFAD6
-	bbPXhqPO6a/YySLTdkwjP2qfUga03Ql2uFVOHZO5a4tXN0RaL4uejeK0CREjdSSRjWkUA8KUFAc
-	0SZuaF/WP3P7af7XL1b8nG1Ea2w==
-X-Received: by 2002:a05:6300:210b:b0:42d:9fd6:6e84 with SMTP id adf61e73a8af0-430dd41b95cmr17248708637.50.1798447830290;
-        Mon, 28 Dec 2026 00:50:30 -0800 (PST)
+        bh=Cr/xJdn456hF4LshlQnSlw8nm8UucpqdzLbKR8h1b1I=;
+        b=UXGqtoshYJillUa2IvVPoy+BEaSsplijimjCLHA7NwRmfQ2oScM42pLgpZth6ZL21t
+         cYiZOTv9+sjkFsUVKk/A2I7l7kQFCSI/iqQsHQKd6kkWo6d310OL/uHEl+lHHVAN0Jos
+         12tTJt1YQTVGEMmEMfDj0SgtD5rqEmHI4sX2iI/XNOyQBRSz0zGMmZWUzcnZfgxbszgQ
+         c4HQvUIzEeBA+FtclaEJ17hlYD7hWK6TnEyr74DPOEZE8Z3Iqg2MmvjVVKodfz+ZDegK
+         S+Mi3u0sYiJRaegQtJtE/6dg4jxo3a9K/jjJUUZumBkhmOl1oaae0cuZFu+SKIj0TE0V
+         sirA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798447836; x=1799052636;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Cr/xJdn456hF4LshlQnSlw8nm8UucpqdzLbKR8h1b1I=;
+        b=ggYSeuCLTjBfuJPKF4q9hVV9k5GIvuobeZV+MgEyAQFSQz+/EefmZ1tvBS9+Wv0nxF
+         4pmz1ALhC0HP03FCYhlWVjUla/H8yHodmkaBbKJ9nJbCxZywDO/ImrXEIJA4gSMfT6qG
+         NOwSnuco4DsgR7nia3dLSGvcOzEEM68mG06jmxw0Eqk9dPBGPhOqHf6D9LHt9SBG13wa
+         j4fc5Egq74YExcKA8ArEeb6AimMtwWyOL9Qb3cAK/knu5uvm0/O671NzLMnisdWc9gOh
+         QP0kh7AYMSob3IGvrAk2ukoO/czjdA//00UxCzULcnn4/fVZiRNT23OFad6uuhi2vuKI
+         Fx4g==
+X-Forwarded-Encrypted: i=1; AL+hErE4jjpGk8KhvQ2QjuSmCy6MsUurXn90PWB3XuesrYBaqpnbPsC3OTGAtBbpw3lMlMxwL5Cl7zqfgYVXux0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiWDZPoKPF607OPGY2DDz/emOvNotT3i33P0aYXXEw1aXm787h
+	1f2Hxc+3P5G7x2BmXnsTr0ytZ9G5eFOX3B9bcwG5ja2ZZ+PpxX7adchHkmE9RCS3DdQ=
+X-Gm-Gg: AZFdTZcqh8yvLBhFKptkYnOPW0BdWc3A53dHdQTD4t8i72dSvsw2N1hx4LbLghJt803
+	ONJDZaY68/YMsFAYplYLxJMcYyzf/8Gvftf5e+CwBejlArFD8+2uW4Xr9lPq7XvJGAcjKNbQstC
+	C6rjl0FfPam1NGrriDPIDInog46Vprlm38plPqz2cl964YYglyYB1j+g4MVGcMguNl0shkMLEn9
+	dtWxU/w6VjNtbJlKYyMGRW2t6r8cMHv8YD2OWnuPCe0GZaqy+3WG0eylCN/ARMdKNhZTrkCt7mJ
+	F03QPNdiMb1CTI3bYBGgmk0jyt9NH/aMA2wbml5ntNttW5K4qwxMOZJTTzJ6bUoUBEZWoUUe5e6
+	sMJM5w2YkMwkKJ7mcWz2/IHxtdoM4gJQxso/PAFAaYa+o+XZPeTmYOcRBzNVPA69JvVfv8WzRgA
+	T+gW4PX0VycoBjuXnBvVta1WwE7PAPsFFqi4lSG784A3n+cuUt0pPqQhkFY3x7afcjAXngeCtyo
+	UnG8leLXa10JTW25/ieHUgRnWil3MF4ioAel8idUEXQ0vc1+lOyahlN1gFArI6BjmxdoTaejmnr
+	INZvGGs1CMLphscK0ZTdI+B2EZ7ju27Fvx5sCzrzPI10zjy/+RPNM7mvgb0c3iJaUayzFoiuCeo
+	7aeEVdK4h+Hpt9P1g3wz/VXgc
+X-Received: by 2002:a05:6a20:7f8f:b0:3e2:8114:12e3 with SMTP id adf61e73a8af0-430dd91cf10mr18010286637.41.1798447836089;
+        Mon, 28 Dec 2026 00:50:36 -0800 (PST)
 Received: from FJ7FR2JRQ3.ramaxel.com ([63.216.146.178])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4533f8d57sm10190731a12.25.2026.12.28.00.50.24
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4533f8d57sm10190731a12.25.2026.12.28.00.50.30
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 28 Dec 2026 00:50:29 -0800 (PST)
+        Mon, 28 Dec 2026 00:50:35 -0800 (PST)
 From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
 To: linux-crypto@vger.kernel.org,
 	ebiggers@kernel.org,
@@ -95,10 +95,12 @@ Cc: linux-riscv@lists.infradead.org,
 	yuanzhu@bytedance.com,
 	cuiyunhui@bytedance.com,
 	davem@davemloft.net
-Subject: [RFC PATCH 0/5] riscv: Use Zbb and carry-less multiply in scalar crypto paths
-Date: Mon, 28 Dec 2026 16:50:17 +0800
-Message-ID: <20261228085016.2822-7-zhangzhanpeng.jasper@bytedance.com>
+Subject: [RFC PATCH 1/5] riscv: vdso: Use Zbb rotates in the getrandom() ChaCha20 loop
+Date: Mon, 28 Dec 2026 16:50:18 +0800
+Message-ID: <20261228085016.2822-8-zhangzhanpeng.jasper@bytedance.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261228085016.2822-7-zhangzhanpeng.jasper@bytedance.com>
+References: <20261228085016.2822-7-zhangzhanpeng.jasper@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,130 +112,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Motivation
-----------
+The vDSO has its own ChaCha20 implementation.  Each double round
+performs 32 word rotates, each using two shifts and an OR.  Zbb
+can do each rotate with a single roriw.
 
-RV64 CPUs can support the vector extension without providing the
-vector crypto instructions for GHASH or SHA-256. RVA23, for example,
-requires V but leaves those instructions optional. Without them,
-the kernel falls back to generic code even on CPUs that can perform
-carry-less multiplication or word rotates in scalar registers.
+Generate both loops from the same macro and use two alternatives
+before the first round.  Enter the roriw loop only when the CPU
+provides both Zbb and Zkt, which guarantees data-independent latency
+for roriw.  Keep the counter update and register cleanup common to
+both loops.
 
-The RV64 defconfig also uses these generic paths. Both vector
-implementations require a build that assumes fast unaligned vector
-accesses. The default configuration probes their speed at boot and
-omits both implementations.
+The extra loop grew the RV64 vDSO file from 5632 to 6144 bytes in a
+test build.  It still fits in two 4 KiB pages.
 
-Scalar instructions can also help where the vector code never runs.
-For example, the vDSO and the kernel RNG each use a ChaCha20 helper
-that bypasses the stream cipher implementation.
+Signed-off-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+---
+ arch/riscv/kernel/vdso/vgetrandom-chacha.S | 47 +++++++++++++++++-----
+ 1 file changed, 36 insertions(+), 11 deletions(-)
 
-Implementation
---------------
-
-Patch 1 uses roriw in the vDSO getrandom() loop and can be taken
-independently. Patch 2 uses Zbb in chacha20_block(), which the
-kernel RNG calls even when the ChaCha stream cipher is disabled.
-
-Patch 3 uses clmul and clmulh for the field products shared by GHASH
-and POLYVAL in AES-GCM and HCTR2. Patches 4 and 5 use Zbb in Keccak-f
-and SHA-256 compression. The Zbb variants reuse the existing C sources
-and share the SHA round constant tables with the generic code.
-
-The series adds two internal Kconfig symbols and no new menu options.
-
-  CONFIG_CRYPTO_LIB_RISCV_ZBB (patch 2)
-    Build the RNG block variant and, when the corresponding libraries
-    are enabled, the Keccak-f and SHA-256 variants. This requires RV64,
-    RISCV_ISA_ZBB, TOOLCHAIN_HAS_ZBB and !KMSAN. The vDSO uses the
-    existing arch and toolchain checks independently.
-
-  CONFIG_CRYPTO_LIB_RISCV_VECTOR (patch 3)
-    Share the existing RV64 build requirements for vector crypto
-    across AES, ChaCha, GF128HASH, SHA-256, SHA-512 and SM3. These
-    require TOOLCHAIN_HAS_VECTOR_CRYPTO and
-    RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS. Scalar builds can omit
-    the vector objects and the extra raw GHASH key.
-
-For each enabled library on RV64, the second column gives the new
-scalar build condition for the existing architecture backend.
-
-  CRYPTO_LIB_GF128HASH_ARCH    RISCV_ISA_ZBC
-  CRYPTO_LIB_SHA3_ARCH         CRYPTO_LIB_RISCV_ZBB
-  CRYPTO_LIB_SHA256_ARCH       CRYPTO_LIB_RISCV_ZBB
-
-At runtime GHASH and SHA-256 still prefer the vector path when the
-caller can use it. The new scalar paths require Zkt plus Zbb for
-rotates or Zkt plus either Zbc or Zbkc for field products. All paths
-retain their generic fallbacks. Zkt covers individual instructions.
-It excludes loads, stores and conditional branches and does not
-guarantee constant time for a whole function.
-
-Evaluation
-----------
-
-On an RV64 board with Zbb, Zbc and Zkt, userspace prototypes achieved
-2.45x the baseline throughput for GHASH and 2.79x for POLYVAL at
-4 KiB. AES-256-GCM and AES-256-HCTR2 reached 1.19x and 1.34x,
-respectively. Measurements of getrandom() and the kernel Crypto API
-on hardware are still pending.
-
-Each run used one thread pinned to one of two cores. Ratios compare
-median baseline time with median optimized time across 20 trials
-in total, or 40 for the vDSO helper.
-
-  Operation                     Bytes    Baseline    Variant    Ratio
-  ChaCha20 vDSO helper              64    136.5 ns    86.8 ns   1.57x
-  ChaCha20 C block                  64    165.2 ns   119.1 ns   1.39x
-
-  Throughput in MiB/s
-  GHASH                           4096      313.7      768.0    2.45x
-  POLYVAL                         4096      338.2      942.9    2.79x
-  AES-256-GCM encryption          4096       82.5       97.8    1.19x
-  AES-256-HCTR2                   4096       67.2       89.8    1.34x
-  SHA3-256                        4096      240.6      366.3    1.52x
-  SHA-256                         4096      192.2      253.4    1.32x
-
-The vDSO test called the extracted block helper directly with the
-alternative sites set before execution. The C tests used GCC 14.2
-and extracted code or prototypes. The ChaCha20 C test compared ISA
-flags on the generic block code. Both SHA3-256 builds inlined the
-Keccak round. Both field multiply tests kept rev8 and the same
-reduction code. The GCM test used empty associated data. The HCTR2
-prototype used contiguous buffers in place of scatterlists.
-
-The scalar vDSO grew by 512 bytes and still fits in two 4 KiB pages.
-GCC 14.2 built both RV64 kernels. Clang 19 built the affected code.
-All eight QEMU configurations passed 84 KUnit tests and three vDSO
-selftests each. Hardware timing remains unverified.
-
-I would appreciate feedback on the Zkt requirement and on building
-the scalar variants from shared C sources with separate ISA flags.
-
-Zhanpeng Zhang (5):
-  riscv: vdso: Use Zbb rotates in the getrandom() ChaCha20 loop
-  lib/crypto: riscv/chacha: Use Zbb for single-block ChaCha20
-  lib/crypto: riscv/gf128hash: Use clmul for GHASH and POLYVAL
-  lib/crypto: riscv/sha3: Use Zbb for the Keccak-f permutation
-  lib/crypto: riscv/sha256: Use Zbb when vector SHA-2 is unavailable
-
- arch/riscv/kernel/vdso/vgetrandom-chacha.S | 47 ++++++++++++----
- include/crypto/chacha.h                    |  5 ++
- include/crypto/gf128hash.h                 |  2 +-
- lib/crypto/Kconfig                         | 27 +++++----
- lib/crypto/Makefile                        | 19 ++++++-
- lib/crypto/chacha-block-generic.c          | 51 +++++++++++++----
- lib/crypto/gf128hash.c                     | 19 +++++--
- lib/crypto/riscv/gf128hash.h               | 65 +++++++++++++++++++++-
- lib/crypto/riscv/sha256.h                  | 20 ++++++-
- lib/crypto/riscv/sha3.h                    | 25 +++++++++
- lib/crypto/riscv/zbb.h                     | 22 ++++++++
- lib/crypto/sha256.c                        | 29 ++++++++--
- lib/crypto/sha3.c                          | 29 ++++++++--
- lib/crypto/tests/chacha_kunit.c            | 19 +++++++
- 14 files changed, 319 insertions(+), 60 deletions(-)
- create mode 100644 lib/crypto/riscv/sha3.h
- create mode 100644 lib/crypto/riscv/zbb.h
-
-
-base-commit: 902b6b938e50b59e47d86d701f9ad36f24d57a48
+diff --git a/arch/riscv/kernel/vdso/vgetrandom-chacha.S b/arch/riscv/kernel/vdso/vgetrandom-chacha.S
+index 916ab30a88f7..78f603fa621c 100644
+--- a/arch/riscv/kernel/vdso/vgetrandom-chacha.S
++++ b/arch/riscv/kernel/vdso/vgetrandom-chacha.S
+@@ -9,6 +9,12 @@
+ #include <linux/linkage.h>
+ #include <asm/assembler.h>
+ 
++#if defined(CONFIG_RISCV_ISA_ZBB) && defined(CONFIG_TOOLCHAIN_HAS_ZBB)
++#include <asm/alternative-macros.h>
++#include <asm/hwcap.h>
++#define VGETRANDOM_ZBB
++#endif
++
+ .text
+ 
+ .macro	ROTRI	rd rs imm
+@@ -75,6 +81,7 @@ SYM_FUNC_START(__arch_chacha20_blocks_nostack)
+ #define _20		20, 20, 20, 20
+ #define _24		24, 24, 24, 24
+ #define _25		25, 25, 25, 25
++
+ 	vdso_lpad
+ 	/*
+ 	 * The ABI requires s0-s9 saved.
+@@ -127,44 +134,62 @@ SYM_FUNC_START(__arch_chacha20_blocks_nostack)
+ 	mv		state14, zero
+ 	mv		state15, zero
+ 
+-	li		i, 10
+-.Lpermute:
++.macro	PERMUTE	rotate
++.Lpermute\@:
+ 	/* odd round */
+ 	OP_4REG	addw	line0, line1
+ 	OP_4REG	xor	line3, line0
+-	OP_4REG	ROTRI	line3, _16
++	OP_4REG	\rotate	line3, _16
+ 
+ 	OP_4REG	addw	line2, line3
+ 	OP_4REG	xor	line1, line2
+-	OP_4REG	ROTRI	line1, _20
++	OP_4REG	\rotate	line1, _20
+ 
+ 	OP_4REG	addw	line0, line1
+ 	OP_4REG	xor	line3, line0
+-	OP_4REG	ROTRI	line3, _24
++	OP_4REG	\rotate	line3, _24
+ 
+ 	OP_4REG	addw	line2, line3
+ 	OP_4REG	xor	line1, line2
+-	OP_4REG	ROTRI	line1, _25
++	OP_4REG	\rotate	line1, _25
+ 
+ 	/* even round */
+ 	OP_4REG	addw	line0, line1_perm
+ 	OP_4REG	xor	line3_perm, line0
+-	OP_4REG	ROTRI	line3_perm, _16
++	OP_4REG	\rotate	line3_perm, _16
+ 
+ 	OP_4REG	addw	line2_perm, line3_perm
+ 	OP_4REG	xor	line1_perm, line2_perm
+-	OP_4REG	ROTRI	line1_perm, _20
++	OP_4REG	\rotate	line1_perm, _20
+ 
+ 	OP_4REG	addw	line0, line1_perm
+ 	OP_4REG	xor	line3_perm, line0
+-	OP_4REG	ROTRI	line3_perm, _24
++	OP_4REG	\rotate	line3_perm, _24
+ 
+ 	OP_4REG	addw	line2_perm, line3_perm
+ 	OP_4REG	xor	line1_perm, line2_perm
+-	OP_4REG	ROTRI	line1_perm, _25
++	OP_4REG	\rotate	line1_perm, _25
+ 
+ 	addi		i, i, -1
+-	bnez		i, .Lpermute
++	bnez		i, .Lpermute\@
++.endm
++
++	li		i, 10
++#ifdef VGETRANDOM_ZBB
++	/* Both alternatives must be applied to reach the Zbb loop. */
++	ALTERNATIVE("j .Lgeneric", "nop", 0, RISCV_ISA_EXT_ZBB, CONFIG_RISCV_ISA_ZBB)
++	ALTERNATIVE("j .Lgeneric", "nop", 0, RISCV_ISA_EXT_ZKT, CONFIG_RISCV_ISA_ZBB)
++	.option	push
++	.option	arch, +zbb
++	PERMUTE	roriw
++	.option	pop
++	j	.Ladd
++.Lgeneric:
++#endif
++	PERMUTE	ROTRI
++#ifdef VGETRANDOM_ZBB
++.Ladd:
++#endif
+ 
+ 	/* output[0,1,2,3] = copy[0,1,2,3] + state[0,1,2,3] */
+ 	OP_4REG	addw	line0, copy
