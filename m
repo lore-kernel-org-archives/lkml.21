@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798476387;
-	b=1fbEpQ1Hg75joKGvPaD4K73Vd8dXEt44x/GmihEnXwjWCtYpz/gzdPI53pzVfvAu/MQT
-	 DDIwqz05Gq5ubtDewfJjKogi8hrxU1qP5fjFyzbKHZ2lsTJjbwaEtfdUqBsulaKtOQNm7
-	 iMAVM//eQl2QD2d7V6nDhXc/+O7TuWv7d5Jo9+4N7ufDVBy/ZeP4+WxikXAGrraxiPQG0
-	 8ST7ShvqJwjFnjOL3XFXSm98H6i/0e7FxFgsa/YLpqcHmx7DoZ2TFJ8/Md/xMKZfDospB
-	 gNYvv6d9orbywc3yPzls49GXw9GlR+zpj5m6UFuPk8pFq0CVyu1KWO4AjB0YKgseZXQ==
+	t=1798476450;
+	b=jPl/T2adqO0HHjdbJfsMVQogzxNtPRHuNx3anetspq2dN3zC38NospSOfdRUY24MWKrl
+	 aRVoeKFzU7oNnnb6pZERK8VgVGTetuf1hsfct85OAvsgQE/N2iXZOC70TG5uI1FBB6J0R
+	 BYN12aBYYvbRlB603IhLA+n5tdOR6vuMDoOsqMFHoSZ/1qyDmBn6xf2eArhWqLtZ8m5UT
+	 ZeTsRsi2gU9Ijt6UCZ5xs/64KexLckXE5VXlcAID5qI1ItggBHJF3yL3ENJrZBu66BCWL
+	 LWSd96Ny+RH9NRQGg/Z4nhPRQrRGc46VJLN5v4rA9RllybkI5hNiy14YgV/mkLyCDxw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798476387;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=s7GyEVnpD6aE3aR7ZOhL5XVTueC0Yph4KCU1vgvt7CU=;
-	b=m2ef0E3SIDCzSpv0s53AFsjoieGQPmZCvAAC4EpCbmiLGzZFfHLUXxMOEtJzoYtTyN5F
-	 jWlavb6W12bQyjxYBkoazEDqWtOGjRft7g6m3JQQ5kzSCpMCu/6WSuLkihn1BFP508NxL
-	 qUYY6/iQNGUtJFx5CpKJxqh6V0LOk/1ePgXSaDf6Z4xQaeFnCX4O+P+Eo1xM5F5xY0K0j
-	 TUcyYDgkDstrsZdpwLpIXN6l/qcogA+AUtMkbhwT/31tnOV1SwtaRE6WwraoqdOevewW6
-	 4SoYr7vHwz+5eWPmfPeWaTmfp4nmhveFQMSbZWrB6OWF2rZ1UUfuTR1sAzCEuPcwO4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798476450;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=1AmThHPOQQOyXpTeoUs/W7CNn4ZyWToWGyoWMarmbnE=;
+	b=M5ngzy8ffH4cgaQ3rdnf8o/gau/LOfmRV9oHAU184R3gYjKqOJAmeztPBqU6sKzHEfE2
+	 UKhdcPPlGuP6TsaQRRs2Qd9nc2Mak8hWvTcXoyO06oFXD7adZGiubbXzrBhfEKHkFV9DM
+	 RCAo9+88QxX/Pbvnbo4IL83DQFunHFqYD+83sp3GRvyaenKJS7MPqINi2D4z1+N9lshvr
+	 NXo30mTVF8lomgiPuMJY4t9UR8kQh97W/VAWa/6FKqiLo+f5Yq5lHT/CilxVmSq54td/u
+	 OMaHVd23siStntrZW7al6WYSkftM0mCw5fjYeZl4uwBUaTJIVTpzdOBtzJ88nMLeHBw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=t4ZRhz6N;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.50
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013050.outbound.protection.outlook.com [40.93.196.50])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4IkdsAQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C724606A31F;
-	Mon, 28 Dec 2026 16:46:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C724606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36D0606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 16:47:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=t4ZRhz6N
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LFncURTAtpOErYHgahkRG33ybjmX1MpijUKbGrve8iavL/cY/02cb1UFB6pG1j+yxhG4H8TRoNAzdLVoyXHP2OKgngdzeCzDELBv/+yQSfjYsxt4gQhbLx0JS1VKpR+KMUby4k4maXb5mqEiy0ANUZ+Hpw5D1Ha5TfzMJlGbPygW07o5H2GjPokkYMAZb5buPgCXm6Ols31QDMIB9Wmkz+ZqMhV4CQ2zjfXIxGw8U80mGX/CEDU2dMxEYoi3Ty5qznE20kCe28DG/oCiNRDIXWkY8fcd42qETdayOYNX4nNImHRHwrlV1C+wcV+gdxtC3ITfiWRfCP8KlJfZgiy+Zg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=s7GyEVnpD6aE3aR7ZOhL5XVTueC0Yph4KCU1vgvt7CU=;
- b=XD8+SWQ5015y0NkT8HRFQyGPHZnocoBUqIYiwQqgxjWrV/GNTUP8YSWndF0IPEkM5DU6S80FHf6QDW1N6OvdO0hXb81KgYLZ2mvJ6un2p+Yo3JEXoCRCWoGUlK6Q9u3R5uRTE9byC/EwdEvg/M30qKvWMm0zCT1DZQoLwYMxyWnFpqP7ynAkoBVXihdvuF9DeboIlg6KA8LqojOfdNN+PB2sla48x6NN9StHfRS+5YXKOxQR/i9oYUcwtVRDQhG3Lss1/wnu1u2Z/nTj+/TfaHWxdvOqZhPgphTvVzMBAL07znc4eE4ua48yY7Pwk5yi6SJGti3ndEtT/IyfYrjdyA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=s7GyEVnpD6aE3aR7ZOhL5XVTueC0Yph4KCU1vgvt7CU=;
- b=t4ZRhz6Ncf2hL32OJveJOXpGgVfxRBzY1KQYiw15aui7oEHtuvPcIOfn554EgWPRXMUfkjrEQ427hmiVZGfjXnIWvWZgm97pcAKdutr59NLm8n658RzAyDOOvlNeoHVcXciiHg97T85cnHl8HwVQs+1HVwBUYq/ROtvj4RP0Rng=
-Received: from BN9P222CA0009.NAMP222.PROD.OUTLOOK.COM (2603:10b6:408:10c::14)
- by IA1PR12MB6257.namprd12.prod.outlook.com (2603:10b6:208:3e7::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 16:46:22 +0000
-Received: from BN3PEPF00022BBF.namprd04.prod.outlook.com
- (2603:10b6:408:10c:cafe::56) by BN9P222CA0009.outlook.office365.com
- (2603:10b6:408:10c::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
- 28 Dec 2026 16:46:22 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- BN3PEPF00022BBF.mail.protection.outlook.com (10.167.248.121) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 16:46:22 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 28 Dec
- 2026 10:46:21 -0600
-Received: from [192.168.0.103] (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 28 Dec 2026 10:46:17 -0600
-Message-ID: <80fe05dc-cbea-4975-a190-b72626fa92c4@amd.com>
-Date: Mon, 28 Dec 2026 22:16:11 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4IkdsAQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798476449;
+	b=eKGqp+0+QjOMHXcB85LgeWRiCqfBcCuLRiTNpC87wvvIv8A8Por/a58YDY+muUFxeot/
+	 ui6/L+Hd3E+E949kCWNUU1OMgxY8aiXRn3xVOQkQHUv2aHvpuS16Eh5f06Bp0PY+kEkub
+	 SlDgiz5ST4/EgREfXQfiEQ2bwZZlKv+S5F00Ajct1tYlakx/3rNPNSIKyj+HBBc7cD+Eq
+	 u31vlScAZ26Qc17Z4tzg5CykcpGWHAK1M2/LkhMyL+/iTwfrF1wO8+oOrQBK11xwSYPXU
+	 V/lz14lfHhOuYCMDlwSQYm6RtSCOERdQap3GP+qoOvIca/EEqd2cbmsZTbTjDeAbvCA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798476449;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=1AmThHPOQQOyXpTeoUs/W7CNn4ZyWToWGyoWMarmbnE=;
+	b=so6IbKIxIAUcS0P0/BcN/CHprtxdW1zIh/MW842fx0Hzs1Q3rq+qa7OdGCoDAOHn4m0d
+	 fIqLrnhrZwPlB4YmqD5/uZ2Rw/Nct0ZrNKKLaq9pBEf+J7D8h2Hj6q6RLdbNqETZtsjJ1
+	 wxGhA6rPR3lAq50bCpdqCEmPID0xdgQ39O8zbC9xY2W6u8vo3v+7QZlh9XdVAYMLX0I+A
+	 CkkV3BGc0NgBv1bo+7mbN4Cx4B05NhfzKVyj8RpEInm2t1ehfoE+23pbF1SGK9r2+qjbq
+	 nfesVVlVoUW7ebgG1VFApOqaDrqIcU/jem5e1hAz6UHGVo92U/31kFxGpioMi8V+PWg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 07AE31F000DA;
+	Mon, 28 Dec 2026 16:47:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798476449;
+	bh=1AmThHPOQQOyXpTeoUs/W7CNn4ZyWToWGyoWMarmbnE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=L4IkdsAQejK++dy2QCmX4iq3E6dAhGBqaAz8sd9hHuTVV+vuL1+JTQ4Qvt1qGJdbv
+	 P0xKkqIUo9NIZ6loTqoJlwLA8AWOqFWxvr/Gp5sZIRinzvMrA4HYQr+5mgvOnjXe1z
+	 fMmYVrfoS7DC3mjCJrI+WWt+HO2A3NWHzGvarPNzz2jdhmW/WaseWrfdzGAjsO5RnH
+	 7+6jNHR+jmsOOvTCqM2jZz5ha3U8iLNrv9SAaWnFMF9gjfqgmNg/wmfENViOJKcpdo
+	 GGWEP2eoAn4o6xLv6//AHzxAVFUlXQzRmBb4d/pQAsUadt4oteFGXaDKwF1myUNspK
+	 NxJls/vV09FxQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5AD75583ED;
+	Mon, 28 Dec 2026 16:47:28 +0000 (UTC)
+From: Angel Gabriel Crispin Valdivia via B4 Relay <devnull+angelcrispinvaldivia.gmail.com@kernel.org>
+Subject: [PATCH v4 0/4] drm: Add Fresco Logic FL2000 USB display driver
+Date: Mon, 28 Dec 2026 11:46:47 -0500
+Message-Id: <20261228-fl2000-upstream-v4-0-57ea7be1f93f@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,144 +83,168 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 0/5] selftests/resctrl: Add MBM and MBA test support
- for AMD
-To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-CC: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <babu.moger@amd.com>,
-	<fenghua.yu@intel.com>, <shuah@kernel.org>, <Dave.Martin@arm.com>,
-	<james.morse@arm.com>, <peternewman@google.com>, <eranian@google.com>,
-	<tan.shaopeng@fujitsu.com>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <x86@kernel.org>
-References: <20261201083426.26730-1-swapnil.sapkal@amd.com>
- <20261219192253.930449-1-hyeonjunhong330@gmail.com>
-Content-Language: en-GB
-From: Swapnil Sapkal <swapnil.sapkal@amd.com>
-In-Reply-To: <20261219192253.930449-1-hyeonjunhong330@gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BBF:EE_|IA1PR12MB6257:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0a44ac44-dcaa-46ee-67d6-08df65021ac9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|376014|261223233116899003|7416014|23010399003|82310400026|18002099003|22082099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261009223027099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|5023799004|11063799006|4143699003|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	nT4X4XaTlMla5oGpGd8RRObtytohr91Lv6FEzVbc+PtZ0g9uB3lTdgN+9zXnYOAQt9n2Pj62Mn/487YTBmVnPvcZ2uAcQFMZeGDeLcxWIqYzHlcTfx8+8zzWOJrGpJaz9qj/Ii7dGltiLzT7dg1974qPxp4sHNsmUSePnf/ohsydgcWOKk+7bfQqITfOas47fIzrMnwe0PdYFZHhM/sfdwu8jQRvNxEs1Nh7yMB+/fFYeO5TBNqFuT92d2s9efu2OE8rsVs05wrNgqNhBfzm0CO05GRb78KHwLT/MNpJ2uz9Q/UiCWlZ5gwbgAYuQubAhpzonC9YNOOUmK5jtNKBYAVcrP+469uLOBYoFm7Glhjb3BhOBuuzm2TUCXvzrzSTsf/3Z6KhgZkatX5gdND5turEs6BlkFDbLyK4zEEH3kDyWKta5anFw8rigmbX+dP6luoJptavyTZ3YA7cwGQVP2tgWt+YJiReoBlCo3DKSmj10zmDS4ULv1zOJHlDvMSrQkeH55kwngg/pO1r3ZyJBIDJ9nqtwiR3vgs+Z+5a6EKFBoZf0WM8rzU7d+bP2y8pRzttyMawx8p+mfzYVbMPHs96nWWiFklq18bfFTrvc+k/WE5S6ByHAl0skjPD8qVbJ2V/QQCFG1dfe8VxIV4cNNbP7IBSL5KuhIQ94125SzO7RWazdk86IK0UWzJL5gPRScC6wVBax0GUTC0hefO9ow==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(261223233116899003)(7416014)(23010399003)(82310400026)(18002099003)(22082099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261009223027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(5023799004)(11063799006)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	wD/ztBSHfOU45f/irqrGcpax0EaWrKAHtzvi/HCOvRElkp2Ib6FP1jiborRn3uikMFMtPHby9Qdjx1lM0Z9y6ThCyHdD52JnNzdYXyy3l6HpuMQL4J9DPSdlaxiC9TKEcevRGGmoTh3AkM5cBy5Dv75BHQ04fB6+8J+g6FF0xzl/Ab5qZS+o5fF1hOvegpbjnZhEspWU3bRuWUhaP9hNM3iBDxxQ8RHcq2VoeoL2kpgnVpqXXoXioyRvnST0c1biqy1oqbOll07+KLp6H8YJPB3aWIECfMSIJBFotGaLC65QWTm5uz4oybPdd2P4cgJa6JzNGiQ0HJ6hn3Lp8FPDf+lAh53S+FN25jRXCVIuAc8OeyKhx30J1HvamM54po0Yme+wZFttmZ5ziYvgxdAtJahM4lj+qp1ogq6LHsFu3QkgBYRbiSHMmnBOO/d0XJrj
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 16:46:22.3211
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0a44ac44-dcaa-46ee-67d6-08df65021ac9
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN3PEPF00022BBF.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6257
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNzQrCMBAE4FcpORvZ3WibevI9xEMTNxrpH0kti
+ vTdbfSgKB4H5pu5i8jBcxSb7C4Cjz76rp3DapEJe6raI0t/mLMgoBwR1tLVBADy0schcNVI5Sw
+ xOoADrcSs+sDOX5+Lu/0rx4s5sx3STGqcfBy6cHtejph6/9dHlCCNwVyxNaSg3B6bytdL2zUir
+ Y/04RF/Pc2eAJ0uCtDWwLdXb0+Q/3qV/tel1lwWWtvi00/T9ACGNBXXQAEAAA==
+X-Change-ID: 20261105-fl2000-upstream-3fc2e1f00d24
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Angel Gabriel Crispin Valdivia <angelcrispinvaldivia@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798476446; l=7120;
+ i=angelcrispinvaldivia@gmail.com; s=20261106; h=from:subject:message-id;
+ bh=dySyTGeJuTLrLn1FrpsjhOQR7jpcMXiU4ssPtDZO8+c=;
+ b=C5HggxZflmV9+ctIYtvR43JQ9hvmHQz4v/3OIHPCePZ5Un/h6iu3B3XIiBGC7zmSlpxqwv3JE
+ 6izuj9Lh5/zDuRu6Fc01XRttElzBunKsezjIWskyNQRp+hsGF3GeR8b
+X-Developer-Key: i=angelcrispinvaldivia@gmail.com; a=ed25519;
+ pk=80bQU/p2R0pLIfdfJaB5I/2obI+RxQHondq5DEM0tbg=
+X-Endpoint-Received: by B4 Relay for
+ angelcrispinvaldivia@gmail.com/20261106 with auth_id=1425
+X-Original-From: Angel Gabriel Crispin Valdivia <angelcrispinvaldivia@gmail.com>
+Reply-To: angelcrispinvaldivia@gmail.com
 
-Hi Hyeonjun,
+Hi,
 
-Thank you for taking the time to run this on real hardware and the report.
+This series adds a DRM driver for the cheap USB 3.0 to HDMI/VGA
+adapters built around the Fresco Logic FL2000DX (USB ID 1d5c:2000),
+which today only work with out-of-tree drivers. The HDMI variants pair
+it with an ITE IT66121 transmitter on the FL2000's I2C bus.
 
-On 20-12-2026 00:52, Hyeonjun Hong wrote:
-> [You don't often get email from hyeonjunhong330@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
-> 
-> Hi Swapnil,
-> 
-> I ran this series on an AMD system without UMC PMUs to see what the
-> tests report there.
-> 
-> Machine: AMD Ryzen 5 PRO 4650U (Zen 2, family 17h), running a 6.8
-> distro kernel. /proc/cpuinfo has mba, cqm_mbm_total and cqm_mbm_local
-> but no perfmon_v2. The selftests were built from kselftest/next with
-> and without v6 applied.
-> 
-> Without the series:
-> 
->    ok 1 # SKIP Hardware does not support MBM
->    ok 2 # SKIP Hardware does not support MBA
-> 
-> With the series:
-> 
->    # Starting MBM test ...
->    # Mounting resctrl to "/sys/fs/resctrl"
->    # Writing benchmark parameters to resctrl FS
->    # Unable to find memory controller counters
->    # Try loading amd_uncore module
->    not ok 1 MBM: test
->    # Starting MBA test ...
->    # Mounting resctrl to "/sys/fs/resctrl"
->    # Writing benchmark parameters to resctrl FS
->    # Unable to find memory controller counters
->    # Try loading amd_uncore module
->    not ok 2 MBA: test
->    # Totals: pass:0 fail:2 xfail:0 xpass:0 skip:0 error:0
-> 
+It started as Artem Mygaiev's out-of-tree fl2000_drm driver (whose
+copyright lines are kept), ported to current kernels, fixed on real
+hardware and cleaned up for submission. I intend to maintain it: patch 1
+adds a MAINTAINERS entry, and I have the hardware to test on.
 
-You are right and this is a regression introduced by the series. I
-reproduced it on an AMD EPYC (Zen3, family 25), which reports
-cqm_mbm_total and cqm_mbm_local but has no perfmon_v2:
+  1. USB driver, FL2000 register access (regmap) and I2C adapter
+  2. IT66121 HDMI transmitter bridge
+  3. frame streaming over bulk URBs
+  4. the KMS pipeline, with HDMI and the analog VGA output
 
-   not ok 1 MBM: test
-   not ok 2 MBA: test
-   # Totals: pass:0 fail:2 xfail:0 xpass:0 skip:0 error:0
+Thomas, v2 to v4 apply everything from your review of v1 (no cursor
+plane, no vblank timer, no EDID cache, XRGB8888 and RGB565 only); I
+would be grateful for another look at patch 4.
 
-Before the series these machines were skipped only as a side effect of
-the ARCH_INTEL vendor gate. Patch 5 extends that gate to AMD, and the
-feature checks only look at the resctrl monitoring files, so nothing
-notices that the perf counters are missing and the tests run and fail.
+One open question: the series has its own small IT66121 bridge instead
+of reusing ite-it66121.c, which needs a device tree (CONFIG_OF,
+of_graph) and a reset GPIO that a USB adapter on a PC does not have.
+Is a private bridge acceptable here, or would you rather see
+ite-it66121 converted to fwnode?
 
-> Loading amd_uncore does not change this. After "modprobe amd_uncore"
-> amd_df and amd_l3 show up under /sys/bus/event_source/devices but no
-> amd_umc_* PMU does, and both tests still fail with the same output.
-> amd_uncore_umc_ctx_scan() returns early when pmu_version < 2, so I
-> think no UMC PMU can be registered on parts without PerfMonV2 and the
-> hint cannot help there.
-> 
+Tested on x86_64 (amdgpu, GNOME Wayland) with a UGREEN HDMI+VGA
+adapter: 1920x1080 on HDMI, 1366x768 on VGA, hot plug, system sleep and
+USB resets, on Linux 7.3.11. Unplug, unbind and module removal also ran
+under KASAN and lockdep against an emulated device. Each patch builds
+with W=1 on drm-misc-next; sparse and checkpatch --strict are clean.
 
-Correct, the early return is there and the UMC PMUs can only be
-registered on parts with PerfMonV2. The hint is not useful on those
-systems.
+Tool use, as described in Documentation/process/generated-content.rst: I
+used an AI coding assistant (Claude Code with Anthropic Claude models)
+extensively while preparing this series, for porting, cleanup,
+debugging and drafting the commit messages and this letter. I reviewed
+the result and tested it on the hardware described above; the
+Signed-off-by lines are mine.
 
-> In the v5 discussion Babu mentioned that the test is not expected to
-> run on older systems without UMC support. With v6 those systems go from
-> SKIP to FAIL. Would it make sense to report SKIP when the vendor is AMD
-> and no amd_umc_* PMU exists, for example from the feature_check
-> callbacks? 
+---
+Changes in v4:
+- Patch 1: EDID blocks above 1 read as zeros instead of failing, so the
+  core keeps blocks 0 and 1; the probe checks it got interface 0, puts
+  it back on altsetting 0 on every error, and sets the chip up before
+  the I2C adapter is registered; 10-bit and out-of-range I2C addresses
+  are rejected; the register cache is dropped after a software reset,
+  and the regmap only covers the registers the driver knows.
+- Patch 2: a mutex serialises the IT66121 register sequences; set-up,
+  interrupt start and mode set return their errors; the AFE is fired
+  after the resets are released; DVI sinks get no packets; every
+  interrupt but HPD is masked; the regmap and the other resources live
+  on the USB interface instead of the I2C client; a .mode_valid keeps
+  HDMI between 25 and 148.5 MHz.
+- Patch 3: host controllers without scatter-gather are refused and the
+  segments are capped to what the controller maps; XRGB8888 is read as
+  little endian; spans are read from 16-byte aligned addresses; a
+  commit's damage is converted as one generation; scoped_guard() in the
+  URB completion.
+- Patch 4: the PLL search tries only the divisors around the ideal one
+  (same results, far fewer divisions); modes whose sync widths do not
+  fit their register fields are rejected; the bandwidth check covers an
+  off-screen plane; suspend and resume error paths fixed; polling is set
+  up before registration; fbdev uses RGB565 on high speed.
+- Every header and file includes what it uses.
 
-I am planning to add a patch in v7 that probes for the
-counters from mbm_feature_check() and mba_feature_check() so that the
-tests are skipped rather than started and failed.
+From the Sashiko review of v3, Jie Feng (includes, regmap, EDID) and
+Markus Elfring (scoped_guard).
 
-Also it will make the check vendor neutral rather than AMD specific: an 
-Intel system that supports resctrl memory bandwidth monitoring but has 
-no uncore_imc PMU (a VM, or PERF_EVENTS_INTEL_UNCORE=n) already fails
-instead of skipping today, so the same check fixes that case as well.
-The patch will be ordered before the AMD enablement so that no commit in 
-the series leaves those systems failing.
+v4 was tested again on the adapter, on Linux 7.3.11: VGA, HDMI, both
+at once, system sleep and USB resets.
 
-I will wait for others to comment on this.
+- Link to v3: https://patch.msgid.link/20261206-fl2000-upstream-v3-0-b5988e9788c7@gmail.com
 
-> I can test a respin on this machine.
-> 
+Changes in v3:
+- A USB reset unbinds and binds the driver again, as for gud, udl and
+  gm12u320. .pre_reset and .post_reset used the suspend and resume
+  helpers, which expect userspace to be frozen: a running compositor
+  could race drm_mode_config_reset(), and an error in .post_reset left
+  the device without a driver.
+- The register helpers return their errors, and the probe, the chip
+  setup and resume check them; the mode set logs them.
+- Log a failed monitor status read before leaving the bridge guard, as
+  the I2C client goes with the USB device.
+- Send whole frames after a mode set that keeps the buffers but changes
+  the geometry, instead of replaying damage of the old one.
+- Report the monitor events that a status read during connector
+  detection took, and acknowledge the IT66121 for them.
+- Patch 2's commit message no longer says that the EDID is kept.
 
-That would be much appreciated. I will send v7 shortly with your
-Reported-by and a Closes: tag pointing at this report.
+These come from the Sashiko review of v2. v3 was tested again on the
+adapter, on Linux 7.3.5: VGA, HDMI, system sleep and USB resets.
 
-> I used an AI assistant (Claude) to help analyse the series and draft
-> this report. I ran the tests myself and checked the results.
-> 
-> Thanks,
-> Hyeonjun Hong
+- Link to v2: https://patch.msgid.link/20261111-fl2000-upstream-v2-0-201f87708cb0@gmail.com
 
---
-Thanks and Regards,
-Swapnil
+Changes in v2:
+- Sent as a regular series: v1 was an RFC.
+- Everything from Thomas Zimmermann's review of v1: no cursor plane, no
+  vblank timer, no EDID cache, XRGB8888 and RGB565 only, mode_fixup, the
+  interrupt endpoint polled only once the device is registered.
+- Bind through interface 0 and claim the other two, with no component
+  framework; the DRM device hangs off the interface.
+- Fixes from the Sashiko review of v1 (IT66121 detection, mode limits,
+  damage per rectangle, unplug paths, and smaller ones).
+- Link to v1: https://patch.msgid.link/20261105-fl2000-upstream-v1-0-bb163ecb2309@gmail.com
+
+---
+Angel Gabriel Crispin Valdivia (4):
+      drm/fl2000: Add USB driver with register and I2C access
+      drm/fl2000: Add ITE IT66121 HDMI transmitter support
+      drm/fl2000: Add frame streaming
+      drm/fl2000: Add KMS display pipeline
+
+ MAINTAINERS                                  |    7 +
+ drivers/gpu/drm/Kconfig                      |    1 +
+ drivers/gpu/drm/Makefile                     |    1 +
+ drivers/gpu/drm/fl2000/Kconfig               |   19 +
+ drivers/gpu/drm/fl2000/Makefile              |   13 +
+ drivers/gpu/drm/fl2000/fl2000.h              |  147 ++++
+ drivers/gpu/drm/fl2000/fl2000_drm.c          | 1031 ++++++++++++++++++++++++++
+ drivers/gpu/drm/fl2000/fl2000_drv.c          |  233 ++++++
+ drivers/gpu/drm/fl2000/fl2000_i2c.c          |  193 +++++
+ drivers/gpu/drm/fl2000/fl2000_interrupt.c    |  249 +++++++
+ drivers/gpu/drm/fl2000/fl2000_it66121.c      | 1010 +++++++++++++++++++++++++
+ drivers/gpu/drm/fl2000/fl2000_it66121.h      |   19 +
+ drivers/gpu/drm/fl2000/fl2000_it66121_regs.h |  284 +++++++
+ drivers/gpu/drm/fl2000/fl2000_registers.c    |  343 +++++++++
+ drivers/gpu/drm/fl2000/fl2000_registers.h    |  276 +++++++
+ drivers/gpu/drm/fl2000/fl2000_streaming.c    |  901 ++++++++++++++++++++++
+ drivers/gpu/drm/fl2000/fl2000_vga.c          |  231 ++++++
+ 17 files changed, 4958 insertions(+)
+---
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+change-id: 20261105-fl2000-upstream-3fc2e1f00d24
+
+Best regards,
+--  
+Angel Gabriel Crispin Valdivia <angelcrispinvaldivia@gmail.com>
+
+
