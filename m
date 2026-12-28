@@ -1,70 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.3.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798440858;
-	b=cex3lpB8Q+g8G7YpycUDT9k3v/kl0+CAhhwETR4Fq+hhYJRc0/yxGH76KabJSc++9Rxj
-	 bFlspbDg9CjOcg6r1KiH13HxPbdHmoUwy5R6E5NcUnPm9vg8MVLYArH7LHMtGhAWxj2cS
-	 TQTS+Y9VIb7Ve/SH3N2F+XFkvrl+9EALHNGAam1RcjyUz2wxzLAXTpWvFsdTvUwu2+vb/
-	 YHbx6gDof956U+ya0WOYtCFN9uSzMRj+HHBZS0Eg0Zslzz1KoZUf5c5Koxx/AMbg3kiQ4
-	 JPzAndM5Fc+fLpV5Q3TpIOmag6v93cOf34OXApG6NdOEpI8DBCNbgPN8LPiHVk05UrQ==
+	t=1798440950;
+	b=Ruu3IPGblu2iARXqNqgSCXFxzlB3GfqJS4haI18QZSGqzzZB7+VwFmUj8d9u6JcNXM4K
+	 IGHVR/2Nx9skopg5TN+zIXblUSIukP1QJeut8qQPdAxTdSae/p0k5be83nbQgqoyX6qk3
+	 wTcyY0DY8hhTZTDe5EACgGGi8QB2KqlY5dd9D3xBOXHEsA2Z7R8yXA7yBd1WzKC4Rp2L7
+	 O85JSvRrip+rNR7A9GUIdULzzejnOCWfR4mwBBHkWL4Jdw7s9MTpfo1yFX+JWB1jikZY6
+	 tcMHlQZ6tvL7lR+4D6gKJwRwTapD3jF3XhpAKc+xmQzYN8QTfsHCSIrvSbXqS8URtJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798440858;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
-	 X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
-	bh=n8aym9Ccfiwfb8+Q3bITyYKfPG8kSx0AQTQxhqmdaQk=;
-	b=0oOn548erw1xeIskrSUlOwGS1f50Ub86Nqt+NRzT3qxpPCNoYvgXqlSC3nuEdICdoAiY
-	 J43YcijWty8djAWS3u9x/YsAyd8EMI9+F8fB7p+B6DwFpHyb6BRxEyF8yyaLLIxp/RNk7
-	 wppFroOwnZZvxvbJWLKHjKVhfh8WfcSb5fF4CDTZ4PfpKAdpZkrDll1j+WWbh9RKzzS+C
-	 O13Zvc9jda5xDdZ95wK0W6RbLlDLXvmn09VelIIGuq/kjRum4ZUh1zngneDkQFwWgYmJZ
-	 ieK39WsJm5F1DWBdOExbr3lDqfk5j2hlqC/biFuPWb2xB+dtaB7vjCaJJLDSkhHtdWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798440950;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
+	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=RT3bju+FxC1sMnoDzo7c0aNd/5k+/d9e18h99FicTf0=;
+	b=2+pcSIF3L2GPkgLnRf7mF3FQ8gnKOdFgqetlb/zc5KBDafdZH3MP5mapSV6ZouTaR6nY
+	 t0TpVwqqRctJgVvwYQxevELyMbDMPqahsKkxIMhz6RLgH0PizpkuzJdAEb3Z1Ldhxy5QU
+	 1x4NT6YOosWjeaOjZErZcpvO3UBXdqUcXQNyXthDQYCNiIRQeXAo6GYZ6dhMvS/q+1I6K
+	 Dm1Q22Qf4vRAsavZ71ziobXpsbRStSgAaCT2os1BECjlyjVICeeKtk5MNrsBwA3D2t2Jk
+	 2qtQTwaAiig5TZ0tpJOdWeFIDMNb6tl4TsFOGxT70WgIdXHRzTZCLu/CEaUM5ae8nrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Bg+aA1FM;
-	arc=none smtp.remote-ip=188.68.63.170
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=faris0x.dev;
+	spf=pass smtp.mailfrom=rsend.faris0x.dev;
+	dkim=pass header.d=faris0x.dev header.i=@faris0x.dev header.a=rsa-sha256 header.s=resend header.b=GLN6sALk;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=K4vjSUZH;
+	arc=none smtp.remote-ip=54.240.3.16
+Received: from a3-16.smtp-out.eu-west-1.amazonses.com (a3-16.smtp-out.eu-west-1.amazonses.com [54.240.3.16])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55348606A682;
-	Mon, 28 Dec 2026 06:54:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55348606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D56606A31F;
+	Mon, 28 Dec 2026 06:55:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8D56606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=faris0x.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.faris0x.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=Bg+aA1FM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1798440014;
-	bh=PrpR2OF4IWFlv6cd4A6/d3nk81QTfWrW1d52T9Pd+p8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Bg+aA1FMVgLcO/CbW2Ax+rmm4JuG6sNuRyp806Nnt1/t02uVVpamjyLd+C+ZAJ2QU
-	 oJylcch8ldhQbaExGZw5RDIMdGlh8WTI/J1wOw9vl6M0JGwG/oKx6wKx/xZ/wHtvDv
-	 xqF2OI8mz+VtxTl0CsUeSpDB99HL2ZoedGDuaqI62OLOIWr7dOgQmbgJ0y1TNIa2WC
-	 D8w6lNRt1PLHO8Mkg9LShNoJ3YY8GvGQefBNX4JUp5pjCcWgbxAtUaQKQvs8rZ1acD
-	 6RZqvcCEPqoDNDbUwwtiAIilgDhP4nyBqIlQiEkH8A9Q6b8vefAr8Imp+si5OZ5dyu
-	 6L52aVePOKmRQ==
-Received: from mors-relay8203.netcup.net (localhost [127.0.0.1])
-	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jyRXt2xhpz8Yrp;
-	Mon, 28 Dec 2026 06:40:14 +0000 (UTC)
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay8203.netcup.net (Postfix) with ESMTPS id 4jxrLV2xw8zCc9y;
-	Sun, 27 Dec 2026 07:14:10 +0000 (UTC)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jxrLS4XKSz8sq4;
-	Sun, 27 Dec 2026 08:14:08 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id D19305F791;
-	Sun, 27 Dec 2026 08:14:02 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <f89f9ecc-bc60-4b5f-8c2e-d246bc64951b@leemhuis.info>
-Date: Sun, 27 Dec 2026 08:14:02 +0100
+	dkim=pass (1024-bit key) header.d=faris0x.dev header.i=@faris0x.dev header.a=rsa-sha256 header.s=resend header.b=GLN6sALk;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=K4vjSUZH
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=faris0x.dev; t=1798440948;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=RY3kopm6uPcUYpqnIQ3fHJddjN/0+VD6Gzz5kVHTwl4=;
+	b=GLN6sALkDqGtDjJrIdKFlbOOmdEvPnjakqFVPExiOQdoB3VKuUoTJ44wuFv2m0nF
+	gx7a5K054o042vYIeuZAc6S/QYCVDDDI1TdwBp3gSySJRZyzh12HiqDDajnkFHXCtcY
+	pCyu3RzoRN144gj8dXKDDHWz8Pv/YwkPTW9vrTmY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1798440948;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=RY3kopm6uPcUYpqnIQ3fHJddjN/0+VD6Gzz5kVHTwl4=;
+	b=K4vjSUZHmRMaLrsaWyQAfS1/PPjQf3EuhDtKzJWbK1a95/M9Fi/1K8mktsAqI/r9
+	GRL+227RPTc5Ak1yutTEa63ZW2Dc5GojTdOkdVnz75F5ZjxITi4wPUxx30PGWJ3DT5m
+	xjfB5F+l79uOjkrC226tRtJtZM0Tz51qdthYrSQY=
+X-Mailer: git-send-email 2.98.0
+From: Faris Alfarhan <alfarhan@faris0x.dev>
+To: apw@canonical.com, joe@perches.com, dwaipayanray1@gmail.com, 
+	lukas.bulwahn@gmail.com
+Cc: ojeda@kernel.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] checkpatch: add warning for panicking Rust methods
+Message-ID: <010201a2bb6f125c-15fd5fa3-3c03-4d54-b23e-1ce52b40df84-000000@eu-west-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 28 Dec 2026 06:55:48 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,58 +68,225 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/msm/dp: skip the link teardown after a failed enable
-To: Greg KH <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- robin.clark@oss.qualcomm.com, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Liviu Nicoara <lnicoara@thinkoid.org>,
- Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Xilin Wu <sophon@radxa.com>,
- Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- regressions@lists.linux.dev, Burke Cates <burke.cates@gmail.com>
-References: <bbf88436-5996-483c-a2fe-4a8d94a962bb@leemhuis.info>
- <20261225122724.9187-1-lnicoara@thinkoid.org>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261225122724.9187-1-lnicoara@thinkoid.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179835564380.1873872.7007362697177969192@mxe9fb.netcup.net>
-X-Rspamd-Queue-Id: D19305F791
-X-Rspamd-Server: rspamd-worker-8403
-X-Rspamd-Action: no action
-X-NC-CID: WMdGuOypJSl98+2CKXQZY5/OCNsEgw7CQ7SvXFFJ6IVGclhj9CA=
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.eu-west-1.DqRHLKijaGMkx+IFVMmt3hrkogvWkP5VTk8ZpHVn0s7vYsmCoNZC0Nnr6UTa5Gx8ibOeK5FaMJCOUZYPFJAJ/ULvApBQ24PbYT191wo90/nz7zwMaAjyu1+l2U50tf8zSKH+cQj37gnFZuf5mMcaehNiTgdHhbVIBDyOlCnwB/U=:1.eu-west-1.xc5b6Z4+0WlftYwtQHAHsTtsfYdZQImSOXWypZD9BdY=:AmazonSES
+X-SES-Outgoing: 2026.12.28-54.240.3.16
 
-On 25.12.26 13:27, Liviu Nicoara wrote:
-> On Fri, 25 Dec 2026, Thorsten Leemhuis wrote:
->> Sadly this missed 7.4 final. Wondering how many people will be affected
->> by this -- and if the answer is "likely quite a few or many" I wonder if
->> we should we ask the stable team to pick this up rather sooner that later.
->>
->> Burke, Liviu, what do you think?
-> 
-> Yes, please -- it is well worth getting into 7.4.y stable sooner rather
-> than later.
+Rust panics currently crash the kernel, so warn about common panicking
+methods such as unwrap() and expect() in patches touching Rust files.
 
-Greg, Sasha, could you please pick up the following commit for 7.4.y:
+Also teach sanitise_line() about Rust raw strings, including multiline
+ones, so calls inside string literals are not reported.
 
-190629f1cdcd98 ("drm/msm/dp: skip the link teardown after a failed enable")
+Suggested-by: Miguel Ojeda <ojeda@kernel.org>
+Link: https://github.=
+com/Rust-for-Linux/linux/issues/1191
+Signed-off-by: Faris Alfarhan =
+<alfarhan@faris0x.dev>
+---
+ Documentation/dev-tools/checkpatch.rst |  7 ++
+ scripts/checkpatch.pl                  | 95 +++++++++++++++++++++++++-
+ 2 files changed, 101 insertions(+), 1 deletion(-)
 
-For the reasoning see the quote below or earlier messages in this thread.
+diff --git a/Documentation/dev-tools/checkpatch.rst =
+b/Documentation/dev-tools/checkpatch.rst
+index 6139a08..270e1c6 100644
+--- a/Documentation/dev-tools/checkpatch.rst
++++ b/Documentation/dev-tools/=
+checkpatch.rst
+@@ -303,6 +303,13 @@ API usage
+=20
+     See: https://www.=
+kernel.org/doc/html/latest/process/deprecated.html#bug-and-bug-on
+=20
++  **AVOID_UNWRAP**
++    unwrap(), expect(), unwrap_err(), and expect_err()=
+ should be avoided in
++    kernel Rust code unless absolutely unavoidable. =
+ A Rust panic crashes the
++    kernel, so prefer proper error handling.  =
+Calls inside comments or string
++    literals, including raw strings, and =
+in userspace or host-side Rust code
++    are ignored.
++
+   **CONSIDER_KSTRTO**
+     The simple_strtol(), simple_strtoll(), =
+simple_strtoul(), and
+     simple_strtoull() functions explicitly ignore =
+overflows, which
+diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
+index 67b0e3c..2c0b20d 100755
+--- a/scripts/checkpatch.pl
++++ b/scripts/checkpatch.pl
+@@ -1604,15 +1604,21 @@ sub line_stats {
+ }
+=20
+ my $sanitise_quote =3D '';
++my $sanitise_comment_depth =3D 0;
++my $sanitise_raw_close;
++my $sanitise_rust =3D 0;
+=20
+ sub sanitise_line_reset {
+ 	my ($in_comment) =3D @_;
+=20
+ 	if ($in_comment) {
+ 		$sanitise_quote =3D '*/';
++		=
+$sanitise_comment_depth =3D 1;
+ 	} else {
+ 		$sanitise_quote =3D '';
++		$sanitise_comment_depth =3D 0;
+ 	}
++	$sanitise_raw_close =3D undef;
+ }
+ sub sanitise_line {
+ 	my ($line) =3D @_;
+@@ -1630,17 +1636,44 @@ sub =
+sanitise_line {
+ 	for ($off =3D 1; $off < length($line); $off++) {
+ 		$c =3D substr($line, $off, 1);
+=20
++		# Inside a Rust raw string.
++		if (defined $sanitise_raw_close) {
++			my $clen =3D =
+length($sanitise_raw_close);
++
++			if (substr($line, $off, $clen) eq =
+$sanitise_raw_close) {
++				substr($res, $off, $clen,
++				       ('X' x ($clen - 1)) . '"');
++				$off +=3D $clen - 1;
++				$sanitise_raw_close =3D undef;
++			} else {
++				substr($res, $off, 1,=
+ $c eq "\t" ? $c : 'X');
++			}
++			next;
++		}
++
+ 		# Comments we are =
+whacking completely including the begin
+ 		# and end, all to $;.
+ 		if ($sanitise_quote eq '' && substr($line, $off, 2) eq '/*') {
+ 			$sanitise_quote =3D '*/';
++			$sanitise_comment_depth =3D 1;
+=20
+ 			substr($res, $off, 2, "$;$;");
+ 			$off++;
+ 			next;
+ 		}
++		if ($sanitise_quote eq '*/' && $sanitise_rust &&
++		    substr($line, $off, 2) eq '/*') {
++			$sanitise_comment_depth++;
++			substr($res, $off, 2, "$;$;");
++			$off++;
++			next;
++		}
+ 		if ($sanitise_quote eq '*/' && substr($line, $off, 2) eq '*/') {
+-			$sanitise_quote =3D '';
++			$sanitise_comment_depth--;
++			if ($sanitise_comment_depth <=3D 0) {
++				$sanitise_comment_depth =3D =
+0;
++				$sanitise_quote =3D '';
++			}
+ 			substr($res, $off, 2, "$;$;");
+ 			$off++;
+ 			next;
+@@ -1653,6 +1686,41 @@ sub sanitise_line {
+ 			next;
+ 		}
+=20
++		# Rust raw strings can contain quotes and span multiple lines.
++		if ($sanitise_rust && $sanitise_quote eq '' && $c eq '"') {
++			my $pos =3D $off - 1;
++			my $hashes =3D '';
++
++			while ($pos >=3D 0 =
+&& substr($line, $pos, 1) eq '#') {
++				$hashes .=3D '#';
++				$pos--;
++			}
++			if ($pos >=3D 0 && substr($line, $pos, 1) eq 'r') {
++				$pos--;
++				if ($pos >=3D 0 &&
++				    (substr($line, $pos, 1) eq 'b' ||
++				     substr($line, $pos, 1) eq 'c')) {
++					$pos--;
++				}
++				if ($pos < 0 ||
++				    substr($line, $pos, 1) !~ /\w/) {
++					$sanitise_raw_close =3D '"' . $hashes;
++					substr($res, $off, 1, =
+$c);
++					next;
++				}
++			}
++		}
++
++		# Rust lifetimes are not char =
+literals.
++		if ($sanitise_rust && $sanitise_quote eq '' && $c eq "'") {
++			my $char =3D substr($line, $off, 16);
++
++			if ($char !~ /\A'(?=
+:\\u\{[0-9a-fA-F]+\}|\\x[0-9a-fA-F]{2}|\\.|[^'\\])'/) {
++				substr($res, $off, 1, $c);
++				next;
++			}
++		}
++
+ 		# A \ in a string means ignore the next character.
+ 		if (($sanitise_quote eq "'" || $sanitise_quote eq '"') &&
+ 		    $c eq "\\") {
+@@ -2768,6 +2836,7 @@ sub process {
+ 			if ($1 =3D~ m@Documentation/admin-guide/kernel-parameters.txt$@) {
+ 				$setup_docs =3D 1;
+ 			}
++			$sanitise_rust =3D ($1 =3D~ /\.rs$/);
+ 			#next;
+ 		}
+ 		if ($rawline =3D~ /^\@\@ -\d+(?:,\d+)? \+(\d+)(,(\d+))? =
+\@\@/) {
+@@ -3986,6 +4055,30 @@ sub process {
+ 			     "Avoid using '.L' =
+prefixed local symbol names for denoting a range of code via =
+'SYM_*_START/END' annotations; see Documentation/core-api/asm-annotations.=
+rst\n" . $herecurr);
+ 		}
+=20
++# check for panicking Rust methods
++		if ($realfile =3D~ /\.rs$/ &&
++		    !is_userspace($realfile) &&
++		    $realfile !~ m@^rust/(?:
++		                        macros |
++		                        pin-init/(?:internal|examples) |
++		                        proc-macro2 |
++		                        quote |
++		                        syn |
++		                        zerocopy-derive
++		                    )/@x &&
++		    $sline =3D~ /^\+\s*.*
++		                (?:
++		                    (?<!\.)\.\s*((?=
+:unwrap|expect)(?:_err)?)\s*\(
++		                |
++		                    ::\s*((?:unwrap|expect)(?:_err)?)\b
++		                )/x) {
++			my $method =3D defined $1 ? $1 : $2;
++
++			WARN("AVOID_UNWRAP",
++			     "Avoid using '$method()' unless it is =
+absolutely unavoidable; " .
++			     "a Rust panic crashes the kernel\n" . =
+$herecurr);
++		}
++
+ # check we are in a valid source file C or perl if not =
+then ignore this hunk
+ 		next if ($realfile !~ /\.(h|c|pl|dtsi|dts)$/);
+=20
+--=20
+2.98.0
 
-> Without it, an otherwise recoverable DisplayPort hotplug hiccup turns
-> into an immediate EL1 synchronous external abort and often leads to an
-> unlogged hard reset. That is supremely annoying when it happens in the
-> middle of work, and on X1E laptops running stock 7.4 external monitor
-> hotplug triggers it easily.
-> 
-> The fix is small, low-risk, and has been tested day in and day out on my
-> daily driver across normal use and 12+ organic -16 hits.
-Ciao, Thorsten
