@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798467771;
-	b=RqFyaG5pJcyiAy/upxFSG9b3LlEbDRmIAvrq5+S8eeVYC9EP9CbAf/cvQn9a1B8/i3y9
-	 0E7dJ8tFJwKLwQezy6re6dm5v67a0ZSTrb0ttoMmEUK7+iGg+GrjFtTvTJPCAGGTaeRob
-	 0TovSi06ZrjbRF5HTLxduhcGAA4dSkvlLvE/NixvYW9fAQ7eX7XNArNP5WZyNUEMhHW4W
-	 jUfAh6fwKT2LWzR+8WdgfWawuyQ/y0C+BMvRj0iE7LmBMMsM5ZrcGxjoXJclgi+r9uIBQ
-	 ySzBX9sy8HtRvFL/abOi/LSEt6DjQ+o8/P39/g53dTgs79i3ISlF+6oXKmhn8+1DQ6w==
+	t=1798467772;
+	b=NmS9C2IS6X7iIqMDg95pwQ/MxnKXe4xd3VKDp3wX147W0GR3dYJM05Fkdovui8NMq9Lt
+	 oBmfHkm9cEfslAjarblIwCAGRDkMYFAm+xkEchHrO4PMF9gF9SXqfkA3EzoddmGZlFq6e
+	 oVMmzm81cjx8CyN2JB0VS3NDVpGeou4NXgko9/la6OsaZhJHK17D6QEl/tpQzRJT2qu3V
+	 M8PRLl45U5bCtXl4hSRalALY3gWEzhy29CxXTh8LOwpcFm8UW3+kCkqMSwBawM8WHj8Wx
+	 z0EMzn3c52a9/osU+T6dMZtJQ86VEQ/Jmjakj5cgxCnbMRfrc8nKxNyJyPpnJOoCq6g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467771;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=WbCtdf8JAakGmrsIEIEMhiv97P16QtwBmqIJcD4D+yQ=;
-	b=XrT6jYFLZy0nnO8T4PdygTGl52AFVmGgmsoaKz3oNllwbEJ5shuEoAimZdn2Jb/MhQns
-	 mPgswdDdecdlvaall+e5Ahb8EP5SLKcrA8HlO3Z1ZdXNMcWWDMitnYg+/xbi+Y0k2bjiL
-	 tJuCwa8oRKM7So9tZJXZZEtcui3CHLrItLDsY97uEaqMgCu66HPAYTW8OyLWlHXaNeAPa
-	 Y6Xea1LJSCX9CGeVTb3utyYHAolgs5mYwryT1V+RYSWd4ljWWh75ZgD3R1/FIAdAyy3+U
-	 jI8zHgPaXGYLXE129pbRElTAERz7m4A3Z0hvDRWnSkqWCRWfoGdfBQIKn084+dW7ANA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467772;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MOOUno0XrVCzHjAg7GWL5FZpiekuKxI3HUcohak1jBM=;
+	b=OOkiRHLIuqTQ29ahfrVB69crhyfuHh7pjbOlvw+m8mZ9ZFNTOB0jLUBeoqEY6RHbZxEY
+	 enW62455WGgYCD5m0xN9sbfQAVhwBKRz7rJEAr5tg9S7njwVBk4/y6qgKRIRT1Gp+4aCg
+	 NuWBBGBdcdiEpFycJDQDsRLRVBt/z0nKlUgNG+cI+WkhDHzw/aXXbN65usroLhEcKEMHx
+	 vM9xWDyuQ1UhhbF+CYGqrOJAZR7/hEmObp/ohzNJuWEyrrxxlCUoKWbvuUQJ6Ek/g709g
+	 VGprx+OMs/+tyA/T9vaapFWfMcgaogpvemMg+JVGuIlVmbyPMClXwG1H8DxYoKdkAXQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9KUSxLr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kp5ZxdS3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22834606A31F;
-	Mon, 28 Dec 2026 14:22:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E880A606A6A9;
+	Mon, 28 Dec 2026 14:22:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T9KUSxLr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kp5ZxdS3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798467770;
-	b=ZAH/sxHqoB25xKoG4k4f7w+l9xWoTgOt9ui2Uu7BuSFXZ19/6fKAmfYXzq9wibFjfVDU
-	 I/swmJ6XNGooSogmO7rcEdmcto9OD9/xSVTYu8o/UQcsmpj81iQcr1nLORUCRJwyakaRe
-	 40chGdsQjeGZHJxBrnH58+2C4yzSsvS6iA9E7E5MM5y4/DXLDnQaa+p+BdcPNEs8+tZEd
-	 XUKUEjCw8RZTMCAVlI+m7SwstfvcMjr5QQy3tki2D2cpJFzNe2ScNPxX/aXhtsACpFxke
-	 xIbgkXuqrlmAfSAD1l88obh5FnkLwBxewTLlf+aByxH08HFTA6cxv5YVx5NYtLF3t6g==
+	t=1798467771;
+	b=wjFl8rVkhrRHO7CypIj7MZDiXFp8vOCQoXnmC8DMP2WCZLY/6tc3NHhVAQNc59No6MzN
+	 5XIrhjOqIQHMjB5Rutnyzts9nRr5XQ3oCAp1C1UNVdgDwaIln6rpZaCLefSaqDta2POy6
+	 8akNenq+TvCcn6rF9wwOuNqKoc4RAlA1gg1PdiYmHvVvVKbLNfoe7j3XompVV22p08Fr7
+	 WxzyDw5mfbF3vXQrCEMH6ChCxUAiO9hlUmoubtfIp7xFt8b9SDH8dX13z4MwAWZWCChtE
+	 ele2jFSg3Q9O3VfnpCT8vI3RFgiLiT8Xb+uCo2rLCIjFmxnpIz+NQ+LulRIsZsnDLQQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798467770;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=WbCtdf8JAakGmrsIEIEMhiv97P16QtwBmqIJcD4D+yQ=;
-	b=amdWFq0qYW5i7K364FmmVMFZNUtU28sRZ8UTlI3nCD08PncxZLOHZ6kse3NmW5blk15z
-	 Y2ddAF7e3jd50JWVR5qYBZwr95is3qB2EvQ5sa2HFSHhw518i5y2jXkmtRbnmLCOZx6Xv
-	 VQ6E2vPFCJWQqxJ5taOdkV8aIncODNvYZIpgrWiPMYmwj5v6/VQKqI0+/MF0vCdnHGfkK
-	 EMm7WO4dMRJPbm20pC9A6Oqje3PVyPPm40hQfmB3oPuBupKs3V1jRCVjSPA8xdcaY7DsI
-	 rIYGSlZ0AprQ7lW4vm2YFczpAMDcVnzHskLeE1yqKJhFZqvFk3++cvAtnhKVQyqoI9w==
+	c=relaxed/relaxed; t=1798467771;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MOOUno0XrVCzHjAg7GWL5FZpiekuKxI3HUcohak1jBM=;
+	b=c4Hy66RALzSK1JPdDAWIrY/ZmjT2uuiMO9/YvGcTx0MULAFPKTaVCJaKD+jWzpfF/Gy3
+	 O8Mbol0N/Dr+Zz5nlwYfF35xPuvIgTN3S34vnMgft/nZ2aSSy6I2k/dNQ3OrHeak3oyOz
+	 RA950mPFZI3F5jAbLR3CuJ7pn4//yLQOnNOHu0PE1YRg2j5H+q49p52Dp40Qw48eKlEnc
+	 cCM0GpkQ1FgGE+bqzzgBKvEbl2BBWM8Ea5Uwjh0rA9S7zBV92JVLySLM9XHtONHRSPkEg
+	 wQPxY+ucCf6VOextPW+O8x0M8oYT68nfU6crkQBeqohZbmKjrYstWSdN04kJtjCkw6Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3AEAD1F000D9;
-	Mon, 28 Dec 2026 14:22:50 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 309301F000DC;
+	Mon, 28 Dec 2026 14:22:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798467770;
-	bh=WbCtdf8JAakGmrsIEIEMhiv97P16QtwBmqIJcD4D+yQ=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=T9KUSxLrmBZmFoJSTuKOqf9kgal2ojcQsrdPUsI7+TPJKScuxggkIIccw0jjfx4Vt
-	 tGKj8nF4XHPu3fnKf7xQh8mRYYGaxgaqa6vkXDgMAwt1TpH5Nk7Lz7Vzowc4XZqE6O
-	 Dz57mXO/d7+37jxV7b/mYXAzpIFBbQiiD5sbuM6bOg+G8uef+qwfcDR8BP/OLdMUEn
-	 WZ/2I8GwfOkEazDUflh8umQFRcHrK5zuO9qFJpXgIBotcIK0sFOcel45lTlWhGh/1s
-	 QxDtALlm6ZFJYHdIYPTloyP3pKd+a17T8EQhJiPp99YCgCRoy3ueIHKSZV8+QHVlu/
-	 HIbGwdc7+3TfQ==
+	s=k20260515; t=1798467771;
+	bh=MOOUno0XrVCzHjAg7GWL5FZpiekuKxI3HUcohak1jBM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Kp5ZxdS39ah4rCDfEEuNFerGAZmyunLNrCZFEFNPHmpPgtgre7s2gLHi7kTQxclUh
+	 G7ZeKjWQbtNkbmdlhIYBRJC8ZYMMj3H7wVFT9pnChS3cFI+mlHbigIP44T8RphQEkS
+	 nZGpuPVq08de4Dk0P9N95SOGbp/kXbpjNZAnWhNa/5ZfKJi7SFyZS+I34DE6mCiwQp
+	 nay+ywcPLEtEg0iD4pISSdNlukO74pVsr9KprWDzee+34sgs27ctUWnHjLjQ+Lcryt
+	 nAXk+KiUMjI5g/Q2GizuwhXtM2eRk6TxzhURoiPp7nua8MwkART9Yy1kz6FCNHfo0x
+	 2LSUK+fMggm/g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8D4C95837B;
-	Mon, 28 Dec 2026 14:22:49 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id AFD185838B;
+	Mon, 28 Dec 2026 14:22:50 +0000 (UTC)
 From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
-Subject: [PATCH 0/4] rpmsg: qcom_smd: Fix GPS stalls on the Fairphone 2
-Date: Mon, 28 Dec 2026 15:22:48 +0100
-Message-Id: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
+Date: Mon, 28 Dec 2026 15:22:52 +0100
+Subject: [PATCH 4/4] rpmsg: qcom_smd: Receive packets larger than the fifo
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,13 +83,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIALhwMmsC/z2O3W7CMAyFX6XK9Yxat0lMNU17j4mL/DiQiaYsa
- RES4t2XwjT56vj4fD53UThHLmJs7iLzNZY4pyq6t0a4k0lHhuirFtii6hAJyuQh3yDEGxconDy
- 0EqXxXnltnKi5S+anW2Nfh5cuq/1mt2yg7cKawmCzSe60rS4xmezBzmtyDFe9G/4wmX/W2mh5s
- cTEpZhno7F5H/qeyEkHymEPA1IFdENt02HwCvfVUp/HycTzzs3Tx//bKqa4jA1pq/ZaShd834Y
- WKdQhRKNDx4ao7VXQnkgcHo9fQJ2BOyYBAAA=
-X-Change-ID: 20261228-smd-rx-fixes-send-0525add6d7ac
+Message-Id: <20261228-smd-rx-fixes-send-v1-4-fe09cb9bc14d@atlr-engineering.com>
+References: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
+In-Reply-To: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
 To: Bjorn Andersson <andersson@kernel.org>, 
  Mathieu Poirier <mathieu.poirier@linaro.org>
 Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
@@ -98,73 +93,146 @@ Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
  Olivier Pinard <olivierpinard92@gmail.com>, 
  linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
  linux-kernel@vger.kernel.org, 
- Alexandre Rapaille <arapaille@atlr-engineering.com>, stable@vger.kernel.org
+ Alexandre Rapaille <arapaille@atlr-engineering.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798467768; l=2234;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798467768; l=4080;
  i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
- bh=XsDfgxxsWlBmbodMIIHzoz1AW1Mkh3gzpvj7zkIuvS0=;
- b=OK0RAp0PaJ+/9ylOM/XtqzpsHlx4bPvl62776uKJMXOE6wJvb3Uup3jDI3TQVSqxXOB9E35ra
- RCgeFD/XHFjCT16G6E8VfBhLZDmPJaz/IIxV4bnMpHROVBS7RJh6JFU
+ bh=ltVJJA9dS5TpFHcGURkDhPN1OPHSIc4taSbBrQgGPco=;
+ b=lq5t0nsQihS0SCVrSxVdyu54FWcoR5TcssXXHe3V+pu3gPptD9Ozjr91DMw9ZKNK75It3n1Ea
+ WINpA/hdnf0B2rr/XSMYisfzuUEPqBfgKPI7KrocEFpthN8vfSBLXwL
 X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
  pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
 X-Endpoint-Received: by B4 Relay for
  arapaille@atlr-engineering.com/20261118 with auth_id=1560
 X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
 Reply-To: arapaille@atlr-engineering.com
+Content-Transfer-Encoding: 7bit
 
-On the Fairphone 2, GPS over /dev/wwan0qmi0 stops working after a while.
-The port stays dead until it is closed and opened again.
+From: Alexandre Rapaille <arapaille@atlr-engineering.com>
 
-There are two causes:
+The driver only reads a packet once all of it is in the fifo, so a larger
+one blocks the channel.
 
-- The modem fills the fifo and waits for us to say that we have read it.
-  We set that flag in the wrong place, so the modem waits forever.
-  Patch 2 fixes this.
-- The modem sends messages of up to 1197 bytes, but the fifo is only 1024
-  bytes. The driver waits for the whole message, which never fits.
-  Patch 4 reads it in pieces.
+The modem of the Fairphone 2 sends GPS satellite lists of up to 1197
+bytes on DATA5_CNTL, which has a 1024 byte fifo. /dev/wwan0qmi0 is then
+dead until it is reopened.
 
-I found two more bugs on the way:
-
-- Closing the port while data arrives can crash the kernel. Patch 1 fixes
-  this.
-- A wrong message size of 2 GiB or more is not rejected. Patch 3 fixes
-  this.
-
-This series needs Olivier Pinard's patch first:
-
-https://lore.kernel.org/r/43388c5c-6c23-428d-b14d-012fd629c5c6@gmail.com
-
-Tested on a Fairphone 2 with next-20261221: small and large messages,
-4 minutes of GPS, closing the port and crashing the modem while data
-arrives, and running out of memory. The port worked again after each
-test, and SLUB debug and KFENCE reported nothing. I had to force the bugs
-of patches 1 and 3, they are too rare to wait for.
-
-Not fixed here: if a message has a wrong size, the driver still reads the
-data after it as part of that message. If the modem closes the port in
-the middle of a message, old data can still be read.
-
-Assisted by Claude to find the bugs and write the fixes.
+Read such a packet in pieces. Without memory for it, read and drop it, so
+that the next ones still arrive.
 
 Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
 ---
-Alexandre Rapaille (4):
-      rpmsg: qcom_smd: Close the channel under recv_lock
-      rpmsg: qcom_smd: Set fTAIL in our half of the channel info
-      rpmsg: qcom_smd: Make the packet size unsigned
-      rpmsg: qcom_smd: Receive packets larger than the fifo
+ drivers/rpmsg/qcom_smd.c | 60 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
 
- drivers/rpmsg/qcom_smd.c | 108 ++++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 87 insertions(+), 21 deletions(-)
----
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
-change-id: 20261228-smd-rx-fixes-send-0525add6d7ac
-prerequisite-message-id: <43388c5c-6c23-428d-b14d-012fd629c5c6@gmail.com>
-prerequisite-patch-id: 945514a0dfc33ac0ab5c7e4822a9ce7f5339b397
+diff --git a/drivers/rpmsg/qcom_smd.c b/drivers/rpmsg/qcom_smd.c
+index 08c889321b23..7f4c0d547aa7 100644
+--- a/drivers/rpmsg/qcom_smd.c
++++ b/drivers/rpmsg/qcom_smd.c
+@@ -193,6 +193,8 @@ struct qcom_smd_endpoint {
+  * @cb:			callback function registered for this channel
+  * @recv_lock:		guard for rx info modifications and cb pointer
+  * @pkt_size:		size of the currently handled packet
++ * @pkt_buf:		buffer for collecting a large packet
++ * @pkt_received:	number of bytes of a large packet collected so far
+  * @drvdata:		driver private data
+  * @list:		lite entry for @channels in qcom_smd_edge
+  */
+@@ -222,6 +224,8 @@ struct qcom_smd_channel {
+ 	spinlock_t recv_lock;
+ 
+ 	unsigned int pkt_size;
++	void *pkt_buf;
++	unsigned int pkt_received;
+ 
+ 	void *drvdata;
+ 
+@@ -405,6 +409,7 @@ static void qcom_smd_channel_reset(struct qcom_smd_channel *channel)
+ 
+ 	channel->state = SMD_CHANNEL_CLOSED;
+ 	channel->pkt_size = 0;
++	channel->pkt_received = 0;
+ }
+ 
+ /*
+@@ -574,6 +579,55 @@ static int qcom_smd_channel_recv_single(struct qcom_smd_channel *channel)
+ 	return 0;
+ }
+ 
++/* The remote can keep the last word of the fifo free, so more never fits */
++static bool qcom_smd_channel_pkt_is_large(struct qcom_smd_channel *channel)
++{
++	return channel->pkt_size > channel->fifo_size - sizeof(u32);
++}
++
++/*
++ * Collect the available part of a large packet, deliver it once complete
++ */
++static int qcom_smd_channel_recv_large(struct qcom_smd_channel *channel,
++				       unsigned int avail)
++{
++	struct rpmsg_endpoint *ept = &channel->qsept->ept;
++	unsigned int len = min(avail, channel->pkt_size - channel->pkt_received);
++	int ret;
++
++	if (len && !channel->pkt_received) {
++		channel->pkt_buf = kmalloc(channel->pkt_size, GFP_ATOMIC | __GFP_NOWARN);
++		if (!channel->pkt_buf)
++			dev_err_ratelimited(&channel->edge->dev,
++					    "%s: dropping packet of %u bytes\n",
++					    channel->name, channel->pkt_size);
++	}
++
++	/* Without a buffer still read the packet, or the channel stalls */
++	if (channel->pkt_buf)
++		qcom_smd_channel_peek(channel, channel->pkt_buf + channel->pkt_received, len);
++	if (len)
++		qcom_smd_channel_advance(channel, len);
++	channel->pkt_received += len;
++
++	if (channel->pkt_received < channel->pkt_size)
++		return -EAGAIN;
++
++	if (channel->pkt_buf) {
++		ret = ept->cb(ept->rpdev, channel->pkt_buf, channel->pkt_size,
++			      ept->priv, RPMSG_ADDR_ANY);
++		if (ret < 0)
++			return ret;
++	}
++
++	kfree(channel->pkt_buf);
++	channel->pkt_buf = NULL;
++	channel->pkt_received = 0;
++	channel->pkt_size = 0;
++
++	return 0;
++}
++
+ /*
+  * Per channel interrupt handling
+  */
+@@ -618,6 +672,10 @@ static bool qcom_smd_channel_intr(struct qcom_smd_channel *channel)
+ 			qcom_smd_channel_peek(channel, &pktlen, sizeof(pktlen));
+ 			qcom_smd_channel_advance(channel, SMD_PACKET_HEADER_LEN);
+ 			channel->pkt_size = le32_to_cpu(pktlen);
++		} else if (qcom_smd_channel_pkt_is_large(channel)) {
++			ret = qcom_smd_channel_recv_large(channel, avail);
++			if (ret)
++				break;
+ 		} else if (channel->pkt_size && avail >= channel->pkt_size) {
+ 			ret = qcom_smd_channel_recv_single(channel);
+ 			if (ret)
+@@ -826,6 +884,8 @@ static void qcom_smd_channel_close(struct qcom_smd_channel *channel)
+ 
+ 	kfree(channel->bounce_buffer);
+ 	channel->bounce_buffer = NULL;
++	kfree(channel->pkt_buf);
++	channel->pkt_buf = NULL;
+ 	spin_unlock_irqrestore(&channel->recv_lock, flags);
+ }
+ 
 
-Best regards,
---  
-Alexandre Rapaille <arapaille@atlr-engineering.com>
+-- 
+2.43.0
 
 
