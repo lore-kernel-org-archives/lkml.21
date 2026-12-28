@@ -1,54 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798427987;
-	b=4Vd08KRmldfyoo0gU/sMcbJutQk4it9RKzowZoGnDwDsRshAc+uTs+cggDu5fVTFAYcz
-	 MxCbf+pRV0W157S8XR5EoTghxgoGrymmN3SZzJX5qIGV74K7ftFRFEJoWJCaPsSR7lEiU
-	 KGdyoFBTAnSdhLCRF5EhjaCQZESx5hwwtdYt/gfNN+UkTYIW3vZGr0VKkb+FCgTwvE/X6
-	 gaJjxcRuYxC1YF4eMYh0n47dcFH6DN9Aa42y9XzsQSop8xupD6QBtRuyH71qM5tcFWpov
-	 C0WNVd5Xp0x0hJ/RG1xbHKtxDi0bNBuAMPouhGWwYN4sz6VKYk0tLgLL8DSmua8iFeg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798427987;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=PLC7NFHqefR0pSo7t3ciebPghJBeMzhAG35LoW0Sa5I=;
-	b=zx4XMoPJZi7cS+vLp5Xnk2IyHS5YNiVx9B7GK7eMmmbOKalszt2FfT/F8N1rwY5rWQGk
-	 kes0amo7zRggxWdw2HqpczSPwFsZI+ulgUA697P00zh5314mvuJPezIrbpJ7Lag5lszTH
-	 DT3590FRMsjY2NuSKx18yBvkYgB8yfxm9G6QtH6Ak7JNhMV/TcODojlUFBlzsFN24h4gV
-	 YgT+bFrTxaujAHujdbKLmJnyFaM121qJVsnUpmaLx5da49gAtZVQNGrxT+0eiH5ep7bFr
-	 8vz37+i0JGotnNciNYZSYaFMY2NZyT0Pl5W8W3r2t1XB/Ztcj7M1af44rK6CwjhrNrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.20
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798427988;
+	b=AVtvUMUpFunnJ46fbwxmxuZuOVLW4z734VeLQPmpEcgtf+dJ4GsY7+kV+p8cL69Zw4Db
+	 QmfDSDE28xmXI1PEA4Qge+Hyc4AF+C5/aNUVprV9js/GXVOC9EhaUGzMELPMQ4QKyFSqc
+	 SZy1eDHymCkGqWuV0tpkYDvce2QtXqWjb9oEISrPnNUREIpb3ue8uWy2bWazdRGlvB96d
+	 D9tnL8FSdyzwkuPRjj20tUgnhbyNY0yxtLNldqWrnj1f4uyonL+34GZwPYkmWviV29Ze4
+	 Kgyfa2eE88hqvO0pdfCGmSFkovpX9WoeLqr15WNzbM2yFLpAav1jhev8TDE09pNKHKA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798427988;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=B1nyLsBiTcTNmExKDsIHNdQ6oir/87+HV/YpW7GsNtA=;
+	b=033lVYXXH7Udkp2nIAoEskVNvkvMixIMgnK6luhE4qsn4o4AaoiM+I6TWLikqWBXdkZD
+	 uF6bMF6tNqZZ/P33blLMvcpnpSwur4zaglDxBq75bZxbIqgpUAlx6cDcrgDXk7dTjEQX+
+	 7Y+DhED9ZCaNWAjNM55YdTssI2xInwVCh0gDWPYX/RlDf5ai6tn3ryZAac/Dj1LAI+s+k
+	 L4g8sSK/h9hM61zj4i5atb8vk7R0LMateSTcUOTlesJXySkE8pk0qCwkKwIoCbAEkE1Zy
+	 ocs8SSGZS3Sul0k7jipQoJtmkQ8UMPzByVntlCz9/5jmjRzI1tMS1bM3trCpi8iFNkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=ZLpEadt2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.20
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010020.outbound.protection.outlook.com [52.101.84.20])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18C77606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:19:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18C77606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-592db0bd5b8so560111b6e.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 19:19:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798427986; x=1799032786;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PLC7NFHqefR0pSo7t3ciebPghJBeMzhAG35LoW0Sa5I=;
-        b=FGOXtCh5Uh6lw4/hb8eJ4mFaiYbKIbNFHVePp4lWu0byI5SItCpr1O8EWr22+epLjk
-         dz6bO06jVxlIEXy08/qDy1FpNMqfaN62IDP1Nb/cjOsDSVL4IXMCsOeKvgsWZSS78xVr
-         7r2ECfbqjQb4OJOCT5Sw9qSXY7tXeYjlMZlnBHEMY4hBiOXaDIkrg0Fi1Env1b6UP21h
-         OZAtYXawvbMK4msqlr9H2WOSgf0c9yujIRg3klr6Obfp4IKzG9MZaHxhax/17wp24RoL
-         rUL6+m9Wva6AzkhWcen+FBQSL1rDeyLMSM1YCc0TkJ5FwdguQ1nzOdCipWzXvnYKZXi0
-         qxdw==
-X-Forwarded-Encrypted: i=1; AL+hErEYGTgwGWbr7c/BsREBEJHPEefcuTBM1W7c41NK+Dx4exYpkVyTX3M3j4nMkYvwTUrRrGPetTWi9I5tO8c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRSEnPm74SzKjJfv+TpvWPSBEQ85Iay0mg3WBdNL04w26L2pOR
-	7XHqFLM323c5ZXSjGJdwiHfSDwKfElCaNma3hjKsd1wxQgKvyf0H6f7AB7+CRbOIiHa8MqO/dd9
-	XsFEjzY1uDp9o10gFSVhAwZ/hSNAJoFAvKbFMmd1fqs/gMBIUahnJzWm4lDc=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFDFC606A687
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:19:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFDFC606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=ZLpEadt2
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=h0qkKH81I/5Y1nJI4IWefKVp9oUs4zZysEB6+7V1OccVrVemmjh//n4Glk+VwwBWDxOYufGH5RBeoF1C0BIxwj5r7QEwQczHXc8dsX6sSWu9TyoZljD8rPeWDeT+xdD0/gINRDjP9OLD3g/FCD4/vBSYBdVchdIMnpLnx0LSoi5xslg67qWYiX0vUDHxAcmvoItzXwQS94OFmZqrRKZ5pxb2pTN9YF+MMebj5FGLeh2xS1/xuvXApgXkGOZPZpCbbCRLtVqWZhPDtjqvsENzjmnjoqUQhsfhtKHq9rNV4NaQBfc8TwkGcmBJ/rkvzeQTHMFBZGNftsZxKnZtF9UCWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=B1nyLsBiTcTNmExKDsIHNdQ6oir/87+HV/YpW7GsNtA=;
+ b=Y4Kxl4aSLqegbpznrWLP5LDm8MjU9d9AgoWj4BibIjq/KXSwjKj1jHHp2yr5QWYKNGKV5R0GU34XEE768Y6B4gon5dE1Yx3BtU3ttRzNufFFwHWJRYw5iUzB1SwKvduOYVHy5inuTVDxIqijxwCv5XhmaxWTfUattKqGc0SWxO1HGNXeAiGKM47jnJw9/2wQKguTvp3hnvKxjMUsSdgn9tktQbxXaDo4iNg6IGWYymy8EJ9K+/zoiu8zP51KQudHBlK+/DryyWMGlZ1npn2eAc9NArppb1fdU5XNn6ZWEpNzJ+DF6V34T9C+pm6mbHA05lOOWtM/kfAXIyDG6iWBhA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=B1nyLsBiTcTNmExKDsIHNdQ6oir/87+HV/YpW7GsNtA=;
+ b=ZLpEadt2JCRQGYCvH1B2/a+fMWlcZ9Qkoo+crOX8WrJIljNvXRkJCO4NFijKLwBByKrof0qE8Ban7ikV2zT+6zpgsoygy3xBnM3ANg628eYGCSBp6ZqAu+Uan8abfvLlqC1npsJPgJiD2wIGiVYfKHAD63BP7UM6kSVTBmTzf+QrR972LzPSBt/aeboXFNX193ATpUwsxbOZvL+2OdBKoFfySnvgIXebpm+0mi6UFLSiZcWZO+GwNMTxa0AJB4eRy7ixsG4jpGlTe222+LdweW5kaWCItipVThKDzRgvgZsi53ytdUfPIgRA13HrX6krmVmpvKJpyz/uqDE5YWzUPw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from MI9PR04MB350878.eurprd04.prod.outlook.com (2603:10a6:290:c0::7)
+ by MI3PR04MB12439.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 28 Dec
+ 2026 03:19:43 +0000
+Received: from MI9PR04MB350878.eurprd04.prod.outlook.com
+ ([fe80::8537:1cdd:6c49:6151]) by MI9PR04MB350878.eurprd04.prod.outlook.com
+ ([fe80::8537:1cdd:6c49:6151%4]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 03:19:43 +0000
+Date: Mon, 28 Dec 2026 11:21:32 +0800
+From: Liu Ying <victor.liu@nxp.com>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Cc: Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	=?iso-8859-1?Q?N=EDcolas_F=2E_R=2E_A=2E?= Prado <nfraprado@collabora.com>,
+	Jagan Teki <jagan@amarulasolutions.com>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Manikandan Muralidharan <manikandan.m@microchip.com>,
+	Dharma Balasubiramani <dharma.b@microchip.com>,
+	Hari Prasath Gujulan Elango <hari.prasathge@microchip.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Douglas Anderson <dianders@chromium.org>,
+	Hui Pu <Hui.Pu@gehealthcare.com>,
+	Ian Ray <ian.ray@gehealthcare.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 09/23] drm/bridge: ite-it6263: stop using
+ devm_drm_of_get_bridge(), handle bridge refcounting
+Message-ID: <azHVvOY_zcVg_0n_@raspi>
+References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
+ <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-9-ef065e26b301@bootlin.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-9-ef065e26b301@bootlin.com>
+X-ClientProxiedBy: SG2P153CA0044.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c6::13)
+ To MI9PR04MB350878.eurprd04.prod.outlook.com (2603:10a6:290:c0::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,69 +116,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c211:b0:594:17d:e9b3 with SMTP id
- 5614622812f47-594017e254emr1421460b6e.5.1798427986160; Sun, 27 Dec 2026
- 19:19:46 -0800 (PST)
-Date: Sun, 27 Dec 2026 19:19:46 -0800
-In-Reply-To: <6ae6846c.64e51036.15cf6a.0003.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b31d552.00b9346b.be1cf.075b.GAE@google.com>
-Subject: Re: [syzbot] [block?] WARNING: lock held when returning to user space
- in elevator_change
-From: syzbot <syzbot+48ca80a8587c1d97c433@syzkaller.appspotmail.com>
-To: axboe@kernel.dk, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	ming.lei@redhat.com, ngocthang2710.1999@gmail.com, syzbot@kernel.org, 
-	syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com, 
-	syzkaller-upstream-moderation@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+X-MS-TrafficTypeDiagnostic: MI9PR04MB350878:EE_|MI3PR04MB12439:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 2a59bb1f-94ff-4854-9259-7c93fe7979f6
+request-id: 7e3211fe-170c-4ed7-98d8-08df64916ae6
+X-MS-Office365-Filtering-Correlation-Id: 7e3211fe-170c-4ed7-98d8-08df64916ae6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|19092799006|7416014|376014|261223233116899003|22082099003|18002099003|10067099003|261021123027099003|261021121427099003|261026121527099003|261009223027099003|261009221227099003|261102123227099003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	8bA/CqJ20C4rtTqOU022N3ztSvYmfcIR0yTNuHI0tEnDLkfLoMKuZfLJUCPArrL6wPtBEqErVIEiouek3R/qEOxnoHNxf9gT6VhEB29/I0lKQg+vZzZlfu8zEkXTlim802/mtHsilRRh3cph52SUYpuTDaWmhwZF8AMrRl36y1A1SSolxsL0jq/w0VLqiGvQPnZLd7u7PDzy7L3vFiinyav1dhFL7EXNpgtJ/jN7mcps9lQNP7v2b8tKY5y4ZmgNxp/Kak8EOJIXDITi0BJ1/pPA0TBZ7DMOYc8hHGymGeo2cdQy9S6wrfRRUCGzFyPi/gBfaRYV5b3n+DHhlQaOls7Bxop9aNl/pD/+Q3VJiYmO+QC28VSTqnebNXf/LD3C2CbZBi/YrltkzkYu4k7W/8pIa6J4g9ScKHxWww4Ov8nBlZf+rwO84bSK389U05h0m6hdQR8eWT9xEgz/G/rpR6GZ4jPZSmmdaAZS7/8f897L5JqVbRf1xFHwJh/luBnMhGizqfJvPTLt1XCKmeDSyc+tia9I4DYuydmsgYrjKfgRIp/LApUpP0Mo6+YiHdnBEK0DKcZGgBffOLTGCeNOWWXolF627Jnbffk7DQdM2zGLJY24SKwURiXY/Sdz0pSjRN/O1e9LPCdVQUm2DhdWX6QOhaV8ohh0S37iT04eiGw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(7416014)(376014)(261223233116899003)(22082099003)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261026121527099003)(261009223027099003)(261009221227099003)(261102123227099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?DHwOYN3zC2uP8DaD1kk7OfUogwZHlFB7CpMe+SYtbqV2CXR3qgVlUJqlOFH4?=
+ =?us-ascii?Q?Bszvd9zUjT+S0mjx08jjCLgt7LFOxstZ9iufy1bNjzUcO8GwEm23g9yOrKHE?=
+ =?us-ascii?Q?/72/04nZx6g4d4eag+ASk2N0I9X1qC6VgNWNw4tChBXPJREJu7+7EUBXNjR9?=
+ =?us-ascii?Q?qR9W9W4C6tKvHlYcqZb6eIqAGRJ6ltPQq1ZxSxcrAK0MaAxvMX7H/LUEmgAf?=
+ =?us-ascii?Q?v8blpMMZX6iJO/X/bt7UgGcZfrnbUZIf0iQjhSaLcCzxX+xLMePK17EOMAJf?=
+ =?us-ascii?Q?HtgB24qOb76SBerNDE0J0JronwNPEH3HjmFwv4hpJa0SW5920dio7gmNeKTC?=
+ =?us-ascii?Q?q+D+yv3fkotrd+CZ9tgTbYRQzEk60hrbDISPH+CNAohmm/dAZPFiC//QtzAs?=
+ =?us-ascii?Q?JF9CLOqzVmX+xz+7tA4FGcvYv7S+nVtWTblPOndJaEzUraGjMVjf5Jn+Ac9q?=
+ =?us-ascii?Q?msfDD8TqzBT3rIP7dGG5TS0mzfuTvRMGfU8QR2eyXLYjnLV9Hie5vXDQanc5?=
+ =?us-ascii?Q?i4VvqRdL7s+4oO8y5hs9LvMSS9vaKuBehaLCtlfgN+/Ltn8GWu5gp9B2BssZ?=
+ =?us-ascii?Q?MG1rfvE8fE/r1rmVv2gYIN31Fn0APSanuxsP1wup34+Md64RTwHC4BXRVbmn?=
+ =?us-ascii?Q?RRyQ6YFzhD3wrAx1Hp22qzIGF0BWB7VxA7HT3NYHDfgu4KXH5rDhsqwKmHNX?=
+ =?us-ascii?Q?iQcq5mANHu/YOFBmbZDoYJTaG7d19+oHSlQ/qMvk8XMvwE2KQR8STdLGRYM6?=
+ =?us-ascii?Q?mb0suE1k28oJJTZzpGmQlqePNpG8+ba88df0m+lzABChsISjm/G/SYz6Vicz?=
+ =?us-ascii?Q?IYyWTJOE2jG4CrlZ27tgnUFzEnLyCnku0Lwtm8Gz6qFpV+mni3lW0V4R2qfW?=
+ =?us-ascii?Q?jJpcvtkYtbneRV8IJUOBPdhzKtbabI9A3MvWGVtz8Pk/xECRVoM52NMQABkY?=
+ =?us-ascii?Q?TqcvNxlHRxdNjQFFOqu2tDTIYO1j3edXq1UzH9z9R3ACR6NRQ5hCNTOHC0Ve?=
+ =?us-ascii?Q?IQNTrq6uNQQ2Ue7Tw0ZUwYL0q5NF4+tAk79AhUK0Z+kgOUzcWnFlgT9a3Kne?=
+ =?us-ascii?Q?rsqy2onhBJoCdqQ/kAdscGIwiy1RqUAsk0yIMoHHQe7N3ngMIXyGMuOVCLNo?=
+ =?us-ascii?Q?GA71C9KLZHDPl+n0Qd1DlOwgX2LZi++/VJpfmnR+lElyVo3hdyoroUYyHc0o?=
+ =?us-ascii?Q?F/LdkYhoMwXk7qqmWWUrJCiOfpchb8wiBh3rwmVtbxzGlU8oryyx/mGB+21b?=
+ =?us-ascii?Q?1hjc7UyTjX/3qrVuCAUMVPmQ0o76NPRLZa0wJwnoLyavmpYi097hFyoUxtG5?=
+ =?us-ascii?Q?p1G/qFnoRRtQiHgKbAsVOwkw818f33qrNYDH0Ppi3DVTp55K+Vf/pm1g2KJ6?=
+ =?us-ascii?Q?VKZox/X/VdfRUlwQXiHub7RGaCMYMIyW80qY/ZXBTDjL60XexOJzoM1Iwxc7?=
+ =?us-ascii?Q?ybZCNaZVzKAQxaHSsIEAqQyqtSJtsOU6QXDJEeWmq40AKmURY/F9cY7N8Sbt?=
+ =?us-ascii?Q?xt+T8J6Dx9AcL386BEu74YS2+ZkAr0yYsZjOKgUcKCNkQUJBe0Cjz4y6rl10?=
+ =?us-ascii?Q?wkbs/Pu0hd0IhCUbBa6jESIGHIdPA4UrDpKFmjL0kq5WkAFDOZwbpfAabLQm?=
+ =?us-ascii?Q?+Zq28dKx3GbNA2SbUsoDU9Tv53Ho6PyeZw3RtXhGU8qLvObG3eqlxpHEeE/6?=
+ =?us-ascii?Q?rE34w8b+AXYwaonPY47iUCu8ssEB3iitmKVV13EBHYmjShPrXxk2apJvCqp0?=
+ =?us-ascii?Q?pN4Mb5Z/qw=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7e3211fe-170c-4ed7-98d8-08df64916ae6
+X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB350878.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 03:19:43.7220
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: THEQ3IUkNOwvWu2+fMgPngQbnobU0ZR29Yflt8gY2H5aoaTNWjOwzRmTIuhoou7Ab/Ze1Qv4L9sX+sPjtttdxA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI3PR04MB12439
 
-syzbot has found a reproducer for the following issue on:
+On Thu, Dec 17, 2026 at 03:21:28PM +0100, Luca Ceresoli wrote:
+> devm_drm_of_get_bridge() is deprecated and does not get a reference to the
+> returned bridge. Switch to of_drm_get_bridge_by_endpoint() and ensure the
+> returned bridge is put by using bridge.next_bridge.
+> 
+> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+> ---
+>  drivers/gpu/drm/bridge/ite-it6263.c | 12 +++++++-----
+>  1 file changed, 7 insertions(+), 5 deletions(-)
 
-HEAD commit:    742bc5bf1c12 Add linux-next specific files for 20261221
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=1553f8ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=f90d88f0a3d2d65f
-dashboard link: https://syzkaller.appspot.com/bug?extid=48ca80a8587c1d97c433
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=14006511580000
+Reviewed-by: Liu Ying <victor.liu@nxp.com>
 
-The issue was bisected by AI to:
-
-commit f6661b1d0525f3764596a1b65eeed9e75aecafa7
-Author: Ming Lei <ming.lei@redhat.com>
-Date:   Wed Nov 27 13:51:30 2024 +0000
-
-    block: track queue dying state automatically for modeling queue freeze lockdep
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=149e85a0-27a8-468a-949d-775da8764890
-
-AI-generated root cause summary:
-A race condition exists between concurrent DM_TABLE_LOAD and DM_DEV_REMOVE
-operations on a device-mapper mapped device. In __dm_destroy(),
-blk_mark_disk_dead() is invoked to mark the queue dying and start queue draining
-before waiting for mapped_device holders to drain, allowing
-blk_freeze_set_owner() to overwrite q->mq_freeze_queue_dying on the request
-queue after another thread in table_load() freezes the queue via
-elevator_change(). Consequently, blk_unfreeze_release_lock() observes
-q->mq_freeze_queue_dying as true and skips releasing the lockdep map for
-&q->q_usage_counter, triggering a lockdep warning upon returning to userspace.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=48ca80a8587c1d97c433
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+48ca80a8587c1d97c433@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: f6661b1d0525 ("block: track queue dying state automatically for modeling queue freeze lockdep")
-
-device-mapper: ioctl: device has been removed from the dev hash table.
-================================================
-WARNING: lock held when returning to user space!
-syzkaller #0 Not tainted
-------------------------------------------------
-syz-executor396/6252 is leaving the kernel with locks still held!
-locks held by syz-executor396/6252: 1, on CPU#0:
- #0: ffff88802afa5468 (&q->q_usage_counter(queue)#56){+.+.}-{0:0}, at: blk_mq_freeze_queue include/linux/blk-mq.h:960 [inline]
- #0: ffff88802afa5468 (&q->q_usage_counter(queue)#56){+.+.}-{0:0}, at: elevator_change+0x33b/0x5e0 block/elevator.c:684
+-- 
+Regards,
+Liu Ying
