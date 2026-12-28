@@ -1,62 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798443034;
-	b=PDC0xlK75zTLGmUVJss9Z0LuVNf8jfDhQvKSipp0wD5H0Kk0c6pKKgSSY+GgUa5GuRFE
-	 bsWwN+0W6jW5xuqLuAKCeHTliOnm62AC0N4qpOzV7kYyI2geVkBM/0KV0Rp9db/1UO8es
-	 OuysP4DA4UGvhDeTl4ZemAZ/z6TR844kkPVc79u2IKefLHBAjLyjMUDr7Cm5xD3t6gT+O
-	 Aa5jLI2o/R7xaYh4zmGNHSC6tUe486ROW47PERQTKgCaRoH4taRAb1DVmyw7gY6WK+8Nn
-	 6QpXzfMKiblyFD65h5eMOoS7XnPovr34hxtXsqwn8G7TwT6rkzNM+z5Zavk0zTEhZ8g==
+	t=1798443083;
+	b=NMHc8dkdGyXA/7uNa3OQPuTUFaub24AH0P7WjbBU90+y0Sj9TVN1vY5SZDU3MjgbKMBW
+	 BavCunBM5howAFXIN33kxzw7OsBp/CyKFDvarH/4WBhKYb6Rq2FBtfgScYzsGc+XM81jC
+	 ZIwaOF+RxQsnAh/8xj6rjbEDNFQsuit4qbfeskJMFcl7lq9jSn85cCiRi4tgaJFrw4q/r
+	 qyCt40Lz9vFg+zYLqW5Ms0a0zVXs4mIHOYbjIl5Y90GZvAPXO4QmVurvwmJzF8ujGZIIn
+	 90nIpvB6zydlKA4PsvfOk9vdjbBnTfPoK8dagC54uNYkMbKCCmRVTrn2M8CyFFrB6EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443034;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NXrj5PlEI2jemNFmzq2RfTrvTzf15w/Dfy2iXx7ZAyQ=;
-	b=mR8E0kbRv94nALtNn923kRM2EHuFBWTktzWaQbjPX7tFWt/i4dXxXY1wp2mrDZbwzCHW
-	 3t2Kybwtk5Am0SFVdnQoudW0GuUAvwNHt7MnsBhvYMW88eJstophgFWXF9Dqd7qfdyuln
-	 SMfonUmsDcfpeL+2byRwkSZRHyexmvnR3g3x6lzq2cVLQYH74KliXQVnqkMLx0NDPttT8
-	 CLLA03+AlSpq14NIwvarUoK3hZnMD7xfGgXhRsFPDKZ0qo7inTBBtPhkNZOVpj+JVF0oI
-	 Wb63xHzpU7rdtYL/sU2NutqsmPH21DogAuI056qMXMsdwjYQWZzBiluyFWmPNQdyThw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798443083;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=axLmYqgQxDqvkdOssUBBDLYKa6e3s/hvNoNkB9Y8ZYI=;
+	b=g9uk6oAnlwonG04cAkYGwEFcmfa2ywkbdv9WSpp9oxSC9O97Cphgq0AJ0Ak0Vw8+lHRZ
+	 nenSmidAmqBDBf4t52jpLytfz0+l3oGRLQ02vzrTedsVydjQtqTAS/n2feTQSNeaoEBSv
+	 zHWvT1JKpf1Z1P5mRYghDL8xKtTbMK+J8a+r0+ANKfqPx6qUENfTbYv/ZiSGX81CcTVEG
+	 amkMH+HnKGMBm0AHJkHO8SHMp9z6pahfJs+6jycmcy7p4e3fH3nLvBdWUxKRILMutXmt7
+	 /nCATj35u5CkeRl5mHJV0ZsLtDeHP5EVLxYrEinElGFrNwL4jjrBjjHPUTUGjG6aW0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=koY11YSa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Bn8wGPju;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D432B606A31F;
-	Mon, 28 Dec 2026 07:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B92B606A31F;
+	Mon, 28 Dec 2026 07:31:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B92B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=koY11YSa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B1301F000D9;
-	Mon, 28 Dec 2026 07:30:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798443034;
-	bh=NXrj5PlEI2jemNFmzq2RfTrvTzf15w/Dfy2iXx7ZAyQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=koY11YSatnkLIZb/EJv1OvCydtcQnGluNU76jl9xtmS3tKhuIloF2rbSZF4VvRSVP
-	 Re39pBYf1vR5BOMDIcu6r8CUlVuNi04GukOwyERyVVQxiLDJESv0elhdR8C5fRegWA
-	 gbvXMVoh/aEAC3MgUmfgA6LekMyQ7C6Daps/LulDXz2dOsPVH+gsYBJHTo7rHktMPa
-	 JKY+T28Y9DK/vPvif7r3UCcCd8rq8SN4fONSD4MPV6QKqBuJSn+QPBYxK+LSjtIQe/
-	 4ZrtDJOmKBX3SHnC7h91sd4twjRhFG3ptTG5BL9x4Ymy2GSUbK66hxps9ZujRAAyMx
-	 hT2irZFMhuDBQ==
-Date: Mon, 28 Dec 2026 08:30:29 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Michael Turquette <mturquette@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Ajit Pandey <ajit.pandey@oss.qualcomm.com>, Imran Shaik <imran.shaik@oss.qualcomm.com>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-clk@vger.kernel.org, Maulik Shah <maulik.shah@oss.qualcomm.com>, 
-	Taniya Das <taniya.das@oss.qualcomm.com>
-Subject: Re: [PATCH v2 01/11] dt-bindings: soc: qcom: Add CESTA Resource
- Manager
-Message-ID: <20261228-buzzard-of-satisfying-might-59d24e@quoll>
-References: <20261225-cesta-sm870-dispcc-v2-0-236c24399aea@oss.qualcomm.com>
- <20261225-cesta-sm870-dispcc-v2-1-236c24399aea@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Bn8wGPju
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BS7Uwq062246341, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1798443059; bh=axLmYqgQxDqvkdOssUBBDLYKa6e3s/hvNoNkB9Y8ZYI=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=Bn8wGPjuN6HNVRw3a+bhC0ATME/0lWNlbw4MWutDAUSAy21aKGwzI/cfbapT1aBeg
+	 b5AJnv3HuTAVUAsKvzk7Yu66DrlvRVI0RCTytQpVzme1oXNRq4k+CVITkd3l9dRSDk
+	 OmsD/aAoG+JfjMFM/J7PPffLbfCOeCD8PGRKNn1dcbzwofOfKdur+J8hbaJGsmHpTh
+	 Ibps3vY7uI8asXX6oKTGklPxs4T6FvBKqL6bMdaDzH/rhunmCfbBqBJGTPBw4tGWEY
+	 L9zjdp/ScE8kjVPyOxBykLsdN9xBiYyMzhg114gZm6VfUnvnEXe72T+FJxUjL1QNhW
+	 a5Lwesevs9mdw==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BS7Uwq062246341
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Mon, 28 Dec 2026 15:30:59 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 15:30:58 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 15:30:57 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Mon, 28 Dec 2026 15:30:57 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Alan Almeida <alan241093@gmail.com>, Jes Sorensen <Jes.Sorensen@gmail.com>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Martin Kaistra
+	<martin.kaistra@linutronix.de>, =?iso-8859-2?Q?Krzysztof_Soko=B3owski?=
+	<krzysiek.sokolowski@gmail.com>, Mehmet Fide <mehmet.fide@gmail.com>
+Subject: RE: [PATCH rtw-next] wifi: rtl8xxxu: keep the group key slot when
+ another key is removed
+Thread-Topic: [PATCH rtw-next] wifi: rtl8xxxu: keep the group key slot when
+ another key is removed
+Thread-Index: AQHdlkKThWS80bw7rUmFevaVRcV7fbdyC9EQ
+Date: Mon, 28 Dec 2026 07:30:57 +0000
+Message-ID: <1d88a02a00a64f9aa3204a92aaa0612b@realtek.com>
+References: <20261227204019.830523-1-alan241093@gmail.com>
+In-Reply-To: <20261227204019.830523-1-alan241093@gmail.com>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="iso-8859-2"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,128 +88,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261225-cesta-sm870-dispcc-v2-1-236c24399aea@oss.qualcomm.com>
 
-On Fri, Dec 25, 2026 at 09:57:37PM +0530, Jagadeesh Kona wrote:
-> From: Maulik Shah <maulik.shah@oss.qualcomm.com>
-> 
-> Add support for the Qualcomm CESTA (Client State Aggregation) Resource
-> Manager, which accepts clock performance-level and interconnect bandwidth
-> requests for the display subsystem. Separate active, sleep and wake votes
-> allow hardware to apply resource settings as the subsystem changes power
-> state.
-> 
-> Describe the voter, CRMC lookup table and configuration register regions
-> in address order, along with six software voter completion interrupts.
-> Name the interrupts by hardware voter ID so the driver can look up
-> interrupts for its selected voters. Require a target-specific compatible
-> followed by qcom,crm.
+Alan Almeida <alan241093@gmail.com> wrote:
+> In AP mode, broadcast and multicast frames are sent with the security CAM
+> entry in rtlvif->hw_key_idx, which is set when mac80211 installs the
+> group key. DISABLE_KEY resets it for every key, so removing the pairwise
+> key of a station that leaves also drops the group key entry. From then on
+> group addressed frames are sent without a valid entry, and the remaining
+> stations receive none of them until a new group key is installed.
+>=20
+> Only reset hw_key_idx when the key being removed is the one it refers to.
+>=20
+> Tested on RTL8188EUS (TL-WN722N v2/v3) with the pending AP mode series
+> [1] and group key fix [2] applied. A station joins, leaves and joins
+> again, then the AP sends 40 broadcast frames: 0 of 40 are received before
+> this change, 40 of 40 after it.
+>=20
+> [1] https://patchwork.kernel.org/project/linux-wireless/list/?series=3D12=
+44196
+> [2] https://patchwork.kernel.org/project/linux-wireless/patch/15113361/
 
-Last sentence and actually half of other sentences is redundant. Explain
-why, not what.
+Put these as notes after your s-o-b with --- delimiter.
 
-> 
-> Signed-off-by: Maulik Shah <maulik.shah@oss.qualcomm.com>
-> Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
-> ---
->  .../devicetree/bindings/soc/qcom/qcom,crm.yaml     | 97 ++++++++++++++++++++++
->  1 file changed, 97 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,crm.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,crm.yaml
-> new file mode 100644
-> index 0000000000000000000000000000000000000000..cb4724a6f0c301031998d5859ca38d4149c239a0
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/soc/qcom/qcom,crm.yaml
-> @@ -0,0 +1,97 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/soc/qcom/qcom,crm.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Qualcomm CESTA Resource Manager
-> +
-> +maintainers:
-> +  - Maulik Shah <maulik.shah@oss.qualcomm.com>
-> +
-> +description: |
-> +  The display CESTA (Client State Aggregation) Resource Manager (CRM) accepts
-> +  clock performance-level and interconnect bandwidth requests for the display
-> +  subsystem. CESTA aggregates these requests and adjusts the
-> +  clocks, interconnect bandwidth and associated voltage requirements.
-> +
-> +  Software submits requests through memory-mapped Direct Resource Voters
-> +  (DRVs). Each voter stores separate requests for the active, sleep and wake
-> +  states, allowing hardware to apply the appropriate resource settings as
-> +  the subsystem changes power state. Each voter has a completion interrupt.
-> +
-> +  The CRM Clock (CRMC) register region contains lookup tables populated by
-> +  firmware. Each entry describes the root clock generator configuration,
-> +  PLL settings and voltage votes for a performance level in a Virtual Clock
-> +  Domain (VCD).
-> +
-> +properties:
-> +  compatible:
-> +    items:
-> +      - enum:
-> +          - qcom,sm8750-disp-crm
+The [2] doesn't present. What is wrong?
+Also, prefer lore.kernel.org links.
 
-> +      - const: qcom,crm
+>=20
+> Fixes: b837f78fbffa ("wifi: rtl8xxxu: add hw crypto support for AP mode")
+> Assisted-by: Claude:claude-opus-5-6
 
-I don't get why this compatible appeared, but it should not be here.
+No need this tag.
 
-> +
-> +  reg:
-> +    items:
-> +      - description: Resource vote and interrupt registers
-> +      - description: CRMC clock frequency and voltage lookup tables
-> +      - description: Hardware version, configuration and enable registers
-> +
-> +  reg-names:
-> +    items:
-> +      - const: drv
+To disclose LLM, add to commit message, or just add them to notes (I prefer=
+ this).
 
-That's the name of the block in datasheet?
+> Signed-off-by: Alan Almeida <alan241093@gmail.com>
 
-> +      - const: crmc
-> +      - const: cfg
-> +
-> +  interrupts:
-> +    items:
-> +      - description: Completion interrupt for software voter 0
-> +      - description: Completion interrupt for software voter 1
-> +      - description: Completion interrupt for software voter 2
-> +      - description: Completion interrupt for software voter 3
-> +      - description: Completion interrupt for software voter 4
-> +      - description: Completion interrupt for software voter 5
-> +
-> +  interrupt-names:
-> +    items:
-> +      - const: drv-0
-> +      - const: drv-1
-> +      - const: drv-2
-> +      - const: drv-3
-> +      - const: drv-4
-> +      - const: drv-5
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 
-Pretty useless names, so drop the names and use indices only.
-
-
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - reg-names
-> +  - interrupts
-> +  - interrupt-names
-
-power-domains should be required.
-
-Best regards,
-Krzysztof
+pw-bot: cr
 
