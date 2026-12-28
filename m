@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474991;
-	b=r304t7rCgr9QZhkXfzCr9UAUoFinjyQqLHcePbxWwGaj555ZRh+n+THlrXR12fsGYSbt
-	 pZl/R1xlIhkS9PrT3B+/XsJ/qNMXcoscxVILtdwYn2CD1s2TTPLQkWB9Cp39s7Q1B1aJl
-	 ImSNjmUeWVIRDVQbkMCM5x11VPDXAHQ08M2XEXek4+ZfVIrkerm8ZruZwjyMene55gZBg
-	 Qj8Eh4JowvmiSXyXxZOcICR/ZpCLSrOY0sviBaY12OJ5adrDB462HIo2PpVGhk4dJIPPy
-	 0UkkCctgcagE29QxL12WOJl2TQOWDYwsDd/3mM5QeUKbEv1/Jd+sVPpYqLDBsk6neBQ==
+	t=1798475024;
+	b=2PEomhrkX+JgFmLA1lHjJUSHkLnZsGBXudme464vQrBT0Gdlb6krmunnuVXwjKxjunMG
+	 0NdEhS71BAR+sRM/ieA2kz14omKK17882Fy5jJ6ptNOgQMEur1t1pjuTmYI0NL7oTUWJ/
+	 TbdSqGtXuTdqYuIEZITCF0rduOUbr/3AxcavxcltKc+uA0BGEr8D50H4BhndETI7wanUC
+	 vRayC9MX+W5hvHxq+y1EPVQSjPDS3iToO+nAcED6L2JlKxEr2fB1izn+v4ZzVG9aSYJok
+	 0PmZzMVvBsOavRl4Thw0EaU123+H9dDbWC5v0zvp8iWWH9oKmpfcf8XwXbRcbexyhbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474991;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=F6/nG0+7iwYaSoaHB8kbbuXyE4LQbpd9fjcV8SE2e7I=;
-	b=kAvhNBvWkMnu9+MzY0g1YVOrZYQdlYaPJcoASkW5Sg9caJMw9GBomc/b65V13AoQxi1N
-	 fA+P36vEew4u46Ju4H5CO0zi3yysl/2ovZr17zKULbN4nLnBXEtnxASS/TFgJzeW0Jzod
-	 d1P4TPLvEfZIDAidMXNfU6jtYIUHEg9NuBSAQGsubItDAil9GfdYem/1HAwR6huvMcPKj
-	 BbOnxm1TgG8gmzgUTgba37cWn/uKE2Qe/7jjSGtGdTQXjNEY3ttBoO3YbKAbigoPVinhm
-	 +R3QFxf7E4O54eS3CIL0ivea/m6X7iI9sJ9vEnHcGsibXP9f5Qt9N/Z6ecRI6ExFJ1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475024;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=cYlyP5xiSPp1KHiTjJQF65+KQagJQRmpw98bSBBzBUQ=;
+	b=oELehzQILbG+c9+TAS028QPy22bCsPmx1chhclsEhicf1j7DyJ9KY2EgthoIQBkfS7Nw
+	 J3q8VZaozmBCq4lW/dlNEALut09S/HncjY02H2TASPN9kkg+sddIQnqbWLDW0/cTB7+ei
+	 AXzojgNWcHDQ9cLcgCgTFtpwFaLziL5qLnbygCFgL6T2VbA5GpDgCEQjBZHQxTOVomgDe
+	 knb1A/Y0XFr9ukr9nB2IKZ7y2i6zt7I2k6GhMzCfEw7GpgK1/D6fYVHHRqpglKNe+SWAq
+	 XivpomMRDKj7phkYmUmkYYAa5LvOSV1VKNe24ZQR6zJ/DaRnAb+E/GlfTFzkHYtOwmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3pZH5HS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iS8UbkJO;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE1D606A31F;
-	Mon, 28 Dec 2026 16:23:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E818606A31F;
+	Mon, 28 Dec 2026 16:23:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E818606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N3pZH5HS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26EB51F000D9;
-	Mon, 28 Dec 2026 16:23:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798474990;
-	bh=F6/nG0+7iwYaSoaHB8kbbuXyE4LQbpd9fjcV8SE2e7I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N3pZH5HSa0+qVVLVfjl01x87JgMxrYr0nlqcEO6FPFGwZXf0IaNTugnEyDoFdcSFW
-	 W1Ehby55wI+VIG+2w4T6Tfc/Fsceu5B34tVxolyJW7DKOxp2XgppuuAVt+YYOkwzNm
-	 jDAvfucHe4KbgWkyNZTUcDej8nAcj66Qc0GWGTAYnP9NiVDe3XWhmimZbH4XulurX7
-	 FzDA41oJmEDOh6mWS3oy94wgeztQxodYRUEQ/gHvD9uPin9+wTCS7n4Js57aHdSNsS
-	 1LvK5rjcGIDRBRkqDCxnWTN3DGaPa3zaKgyg+4z+eDbOT+OagKpZF12Z7QvlLukgp0
-	 /aW0adGNPYKuA==
-Date: Mon, 28 Dec 2026 21:52:59 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Xianhu Tan <xianhutan@asrmicro.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, 
-	Bjorn Helgaas <helgaas@kernel.org>, linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, 
-	kwilczynski@kernel.org, Mike Rapoport <rppt@kernel.org>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, David Matlack <dmatlack@google.com>, 
-	ilpo.jarvinen@linux.intel.com, Arnd Bergmann <arnd@arndb.de>, Niklas Cassel <cassel@kernel.org>, 
-	Sebastian Reichel <sebastian.reichel@collabora.com>
-Subject: Re: [GIT PULL] PCI changes for v7.5
-Message-ID: <azKJd2PYxgyil5Rd@debian>
-References: <ay1laqjLLcimnjYA@debian>
- <20261228073342.4137418-1-xianhutan@asrmicro.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iS8UbkJO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=cYlyP5xiSPp1KHiTjJQF65+KQagJQRmpw98bSBBzBUQ=;
+	b=iS8UbkJOC3B/TueW3M6+WR9LsfgukDD7Fsaf0/5ITmpZuKDZMjjfCdckebGk5S
+	LqPPaKvDwk+mezoqNnOQAMX5YLQMZHGDSD3vdxYj6wjINL5hlIbJAkSOu/tBjV0H
+	4MkHJcV3pdYDyk83CQTmzSPMPPoo3pduvQlPILEbMKXf4=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3V2X3jDJr7DV0RQ--.25976S2;
+	Tue, 29 Dec 2026 00:23:19 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vikash.garodia@oss.qualcomm.com
+Cc: dikshita.agarwal@oss.qualcomm.com,
+	abhinav.kumar@linux.dev,
+	bod@kernel.org,
+	mchehab@kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 0/1] media: iris fixes for SM8250
+Date: Tue, 29 Dec 2026 00:23:18 +0800
+Message-ID: <river-v2-08-media-cover-20261228@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,39 +66,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261228073342.4137418-1-xianhutan@asrmicro.com>
+X-CM-TRANSID:_____wD3V2X3jDJr7DV0RQ--.25976S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUcasjUUUUU
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BjIzGsyjPiQaQAA3k
 
-On Mon, Dec 28, 2026 at 03:33:42PM +0800, Xianhu Tan wrote:
-> Hi Mani,
-> 
-> Thanks a lot for digging into this and for the quick fix, and sorry for the
-> trouble 85658db5ce93 caused.
-> 
-> On our ASR platform there is no PCIe Switch in the hierarchy: the endpoint
-> sits directly under the Root Port, so there is no intermediate bridge that
-> can be runtime-suspended. We can't reproduce the "device behind a suspended
-> bridge" case here, so I can't help with the validation either.
-> 
+This is v2 of the River-authored series. v1 was missing
+Signed-off-by and had checkpatch issues; v2 adds the
+Signed-off-by, commit descriptions and checkpatch style fixes.
+checkpatch --strict reports no errors, warnings or checks.
+Please disregard v1.
 
-Well, a Root Port is a PCI bridge. So it can runtime suspend. And we recently
-allowed Root Ports on non-x86 platforms to runtime suspend as well (commit
-d4c79b63d82d).
+This is a corrected series containing only patches authored by River Zhou.
+The earlier mixed-author series was withdrawn.
 
-Your commit 85658db5ce93 claimed that the PMCSR reads returned 0xffff on your
-platform, but the cause was not mentioned clearly. If that was due to Root Port
-being runtime suspended, then my fix will avoid that i.e.,
-'pci_read_config_word(dev, pmcsr_pos, &pmcsr)' will return the valid PMCSR
-status, not 0xffff.
+media: iris fixes for SM8250
 
-But if the issue was due to the Endpoint being unavailable, then it won't help
-much. Even in that case, printing the bridge state (bridge->current_state) in
-pci_check_pme_status() would help us to isolate the issue to Endpoint or
-something else.
+Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
+with Linux 7.3.11 and the corresponding board support.
+---
 
-- Mani
-
--- 
-மணிவண்ணன் சதாசிவம்
