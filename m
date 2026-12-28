@@ -1,68 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462314;
-	b=YNa+klSbnBWPMw24cswu014O9wxuEsDe6D3hWid2Gbgr9vJYILaUI+IBSZMeMqUL5Xt0
-	 b7TUQ6qO/y9aj0PpPCC7N6CqBU2nUn8rZBMIN5I/ugwvo8L8yHQZpjJhjd9IBcc8VxfuT
-	 cUSBFZf9Yo55qeAEhEA5qYqfx+YwSNhSxBFmBlLFPhr7hO880A3qjRm5LP/MO1ObbKq+F
-	 aDjnu6aVw8OnVKDfOYNXuyt7OeN8viW1SLpiiSY/QwaetUHU9i8d/iJ1qjbdXwyPqO5fR
-	 Jd5DlqWyM9VSnCmRNMFL2JSfGDldmbFJogKP2g5EPZ0SjThUIUDM2Ql+1/ipKfQqWiQ==
+	t=1798462333;
+	b=vzo0Jk8ZHPSBIKqBHmUvvRGWQh9YPJECnLrDhviwpY6QjQyRlkxAGUWmL9X9dEiBZ0vu
+	 jST+Gk7abketPhoAj074QiuXUJPHfnmaH1dcJK5+tK8DDTzDepdo7Z0YjmlDY2RsfDSi6
+	 c90+lipeijpx2U92m1yUNJM5FwW2/VRUGQ02azjUJqjGgvPfCHSRNJmP+fGn1KCCyJnwW
+	 N6tQH/uqUkxN4OzFvgcA4tgkN7E5zB3hnNH3A6zAELrlbbrmG/b4OAaaCLrpFHKTcZsg7
+	 cCrIVH7WYo7ZOTH4vtAJm0nxfv/IO2WMmF5ErEzxtgX6QLH/A/YWD9m7jnG5lzIUDrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462314;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QK4Q8+X2StbiKheueMUtgNfMWnMxhz385HZAWxuNESM=;
-	b=HJiEkd3/uG/HlupMviaijwyoUSdNqSLJMCYRyCQosHeLSNOFL5pU0iLX1uwZf/aBRT2t
-	 Uq3/ePPHbkwes2HjtVIq9VQRA0zekeUv6nxieqA+YIiQEdrNAZH+wrUL/omlle/YqEU9G
-	 vo6Av2GrXQoDJZ3qJcWdfbn+qjyQdI6ORl1WsXd60ePcY1qB+2ZR8WGqXxur+ALCnqFRh
-	 1vuM/I+2XTWxmHOP49X3EVw7GbVo9gHapces3hPNZMCP38AAj5OEJiQPcLMZ6Xq9mOuR/
-	 v0Xe4gOjGHI6Cn4J+cEn/n1LbbWa4sG5Vq0Pe4fFYmP8w06PoCWqSPyC5yvKVrb3CqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462333;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=X3F5EGOMdtkdQcCFvObOyBH/HSpdJlQLpbN50//QDHg=;
+	b=m1I3LcsGbqWl9Qmx4lPuhRsODx9KB98J68wZXVAcRDQEC9/j60f36yovDoMZuYgiIDbO
+	 qr9SBeGDVNnqaCn1jnXtFJRvF8Mnp0G4TZgsMvPdGqiTniokQLmgDb39Oq9oD2O1erV4p
+	 7/VKooyHoixWqqAc/0/Ik5GqULNhPS5Byp6DZaH/0yQ34I8LrsOZWzewtuUuCWAJXHfeK
+	 1dgRk4POf5LJlbTK2mYbSkoO5/BzUVLo470qo2pVnlp/SEl7EPVc/bTcRPix8D2A1jGBu
+	 fszUtVbcZKZ1ywzzZqw3Mcvyx+j4IRzf47zbPf/jST+scAWL30S/dZL/+beXN4ffMJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u5VSevRd;
-	arc=none smtp.remote-ip=95.215.58.1
-Received: from out-1.mta1.migadu.com (out-1.mta1.migadu.com [95.215.58.1])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=REWni1Io;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 053B8606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:51:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 053B8606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08935606A31F;
+	Mon, 28 Dec 2026 12:52:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08935606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u5VSevRd
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YhVpjYgAZBdprIqeWLC2W0ZUuYxVVBO77aj0tE1AX9E=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462312; v=1; x=1799067112;
- b=u5VSevRd5bbBH8c0H5kT2ChEkrkqd9j66beE6QEEXi6XU6EqJWXls1hQwrFBGbmaPRRKT0np
- 4EiLjcVHFtfcVAEJ/r+8M4WDCUJzA7MtZQmonEbPhwjErA8D7Q3kXO0xB4tHngNxv5/s8Cxwa3+
- k5CYixAnfihQtLIGnsdDT9zs=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c6f3a5cb2763fed6;
-	Mon, 28 Dec 2026 12:51:51 +0000
-X-Mizu-Trace-ID: c6f3a5cb2763fed6
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: jpoimboe@kernel.org,
-	puranjay@kernel.org
-Cc: peterz@infradead.org,
-	joe.lawrence@redhat.com,
-	song@kernel.org,
-	mbenes@kernel.org,
-	guodongtai@kylinos.cn,
-	live-patching@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 9/9] objtool/klp: Add test for PFE relocations without a target
-Date: Mon, 28 Dec 2026 04:50:43 -0800
-Message-ID: <20261228125043.92863-10-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228125043.92863-1-dongtai.guo@linux.dev>
-References: <20261228125043.92863-1-dongtai.guo@linux.dev>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=REWni1Io
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=X3
+	F5EGOMdtkdQcCFvObOyBH/HSpdJlQLpbN50//QDHg=; b=REWni1IoKA14h7Bqs7
+	ht/4gxRTNEWtTIdqrk4KUCeyUWwMxS3pY2kKHG5NSuhZmYXkgzm7xRoD2qi76C5U
+	gw0zZfgGQQhp9L1v7cGuSyyt02Lb46YULPcqbqUiYRYogBP7M0zHzxvRmoP0eqrv
+	YUGDaRO5Zdfh3MLVg4+pxUtGQ=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wAXHZYKWzJrS6DrQw--.12371S2;
+	Mon, 28 Dec 2026 20:50:19 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	srini@kernel.org,
+	david.rhodes@cirrus.com,
+	rf@opensource.cirrus.com,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	i@seaslug.moe,
+	j@metarealtyinc.ca,
+	gregkh@linuxfoundation.org,
+	arpith99@gmail.com,
+	hverkuil+cisco@kernel.org,
+	sakari.ailus@linux.intel.com,
+	linux-arm-msm@vger.kernel.org,
+	alsa-devel@alsa-project.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 2/4] ASoC: qcom: q6asm: expose MSB-aligned 24-bit capture as S32_LE
+Date: Mon, 28 Dec 2026 20:50:14 +0800
+Message-ID: <20261228125014.3941-1-riverzhou2000@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <river-03-audio-cover-20261228@163.com>
+References: <river-03-audio-cover-20261228@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,165 +81,80 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wAXHZYKWzJrS6DrQw--.12371S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWr4xGr4fXrykXF18Cr4DJwb_yoW5Aw45pa
+	97WwsrKryrAFyfAF1DGr48WFn3A3y8AF9xKr1DZ340kr1YkF95XF12kr1qgw45K3y5GrWx
+	Xr4qq3yF9rZ3G3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3HUDUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wtARGsyWwuwZgAA37
 
-From: George Guo <guodongtai@kylinos.cn>
+The ADSP linear-PCM capture with bits_per_sample=24 writes each 24-bit
+sample MSB-aligned in a 32-bit word (low 8 bits zero).  ALSA S24_LE
+expects the valid bits in the low 24 bits, so requesting S24_LE produces
+8-bit-shifted samples - the q6asm capture S24_LE misalignment that forced
+WirePlumber to pin the microphone at S16LE.
 
-A linker can leave a PFE relocation for a discarded section, as R_NONE or
-with a null symbol.
+Offer S32_LE instead of S24_LE for capture.  q6asm_dai_hw_params() already
+maps S32_LE to bits_per_sample=24, and q6afe TX CODEC DMA port only
+accepts 16/24-bit widths (bit_width=32 is rejected by the AFE with
+-EINVAL), so pass 24 valid bits in q6dma_hw_params() for S32_LE capture.
+The ALSA buffer is then a normal signed 32-bit word carrying 24 valid
+bits: 24-bit ADC resolution in a 32-bit container.
 
-Check that klp diff ignores such an entry, and still finds the CALL_OPS
-offset for a changed and a new function.  Cover a null symbol with and
-without R_NONE, and R_NONE with a defined symbol.  Also check that a valid
-entry which follows R_NONE in the same section is kept.  Write the entries
-by hand, as the compiler-generated objects tested don't contain them.
-
-Verified that the test fails without the R_NONE check, without the
-undefined symbol check, and when create_fake_symbols() takes the entry
-size from the first relocation or skips a section which starts with
-R_NONE.
-
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
+Verified on Lenovo Legion Y700 (TB-9707F, SM8250), kernel build #62:
+PipeWire with audio.format=S32LE on the microphone shows S32_LE in
+hw_params and captures 24-bit data.
 ---
- .../tests/arm64/fixtures/pfe_no_target.c      | 61 +++++++++++++++++++
- .../objtool/tests/arm64/test-pfe-no-target.sh | 61 +++++++++++++++++++
- 2 files changed, 122 insertions(+)
- create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_no_target.c
- create mode 100755 tools/objtool/tests/arm64/test-pfe-no-target.sh
+ sound/soc/qcom/qdsp6/q6afe-dai.c | 13 ++++++++++++-
+ sound/soc/qcom/qdsp6/q6asm-dai.c |  4 ++--
+ 2 files changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/tools/objtool/tests/arm64/fixtures/pfe_no_target.c b/tools/objtool/tests/arm64/fixtures/pfe_no_target.c
-new file mode 100644
-index 000000000000..a6abef267347
---- /dev/null
-+++ b/tools/objtool/tests/arm64/fixtures/pfe_no_target.c
-@@ -0,0 +1,61 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+static const char __modinfo[]
-+	__attribute__((section(".modinfo"), used, aligned(1))) = "\0name=vmlinux";
-+
-+/*
-+ * A PFE entry whose relocation has no target, as a linker can leave for a
-+ * discarded section.  Written by hand to get each form reliably.
-+ */
-+#if defined(NULL_SYM)
-+#define RELOC "R_AARCH64_ABS64"
-+#elif defined(NONE_NULL_SYM) || defined(MIXED)
-+#define RELOC "R_AARCH64_NONE"
-+#elif defined(NONE_DEFINED_SYM)
-+#define RELOC "R_AARCH64_NONE, target"
-+#endif
-+
-+asm(
-+	".pushsection __patchable_function_entries, \"aw\", %progbits\n"
-+	"	.balign 8\n"
-+	"	.reloc ., " RELOC "\n"
-+	"	.quad 0\n"
-+#if defined(MIXED) && defined(PATCHED)
-+	"	.reloc ., R_AARCH64_ABS64, added - 8\n"
-+	"	.quad 0\n"
-+#endif
-+	".popsection\n");
-+
-+/* An undefined function, which a lookup of the null symbol can match. */
-+int undefined(int x);
-+asm(".type undefined, %function");
-+
-+int target(int x)
-+{
-+#ifdef PATCHED
-+	return undefined(x) + 2;
-+#else
-+	return undefined(x) + 1;
-+#endif
-+}
-+
-+#if defined(PATCHED) && defined(MIXED)
-+/* Supply the CALL_OPS prefix without emitting a separate PFE for added. */
-+asm(
-+	".pushsection .text.added, \"ax\", %progbits\n"
-+	"	.globl added\n"
-+	"	.type added, %function\n"
-+	"	nop\n"
-+	"	nop\n"
-+	"added:\n"
-+	"	nop\n"
-+	"	nop\n"
-+	"	ret\n"
-+	"	.size added, .-added\n"
-+	".popsection\n");
-+#elif defined(PATCHED)
-+int added(int x)
-+{
-+	return undefined(x) * 3;
-+}
-+#endif
-diff --git a/tools/objtool/tests/arm64/test-pfe-no-target.sh b/tools/objtool/tests/arm64/test-pfe-no-target.sh
-new file mode 100755
-index 000000000000..fb0e8030246f
---- /dev/null
-+++ b/tools/objtool/tests/arm64/test-pfe-no-target.sh
-@@ -0,0 +1,61 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# A linker can leave a PFE relocation for a discarded section, as R_NONE or
-+# with a null symbol.  klp diff must not infer the PFE offset or the entry
-+# size from it.  Use the CALL_OPS layout, as the wrong offset is 0, which is
-+# right without CALL_OPS.
-+#
-+# Valid entries after R_NONE in the same section must be kept.
-+
-+. "$(dirname "$0")/../lib.sh"
-+
-+# first_pfe_section <object>: type and symbol of each relocation in it.
-+first_pfe_section()
-+{
-+	in_relocs "$1" | awk '/\.rela__patchable_function_entries/ { pfe = 1 }
-+		pfe && /^$/ { exit }
-+		pfe && $3 ~ /^R_AARCH64_/ {
-+			print $3, (NF > 4 ? $5 : "-")
-+		}'
-+}
-+
-+# check <fixture flag> <first relocation> [second relocation in patched.o]
-+check()
-+{
-+	local obj name expected actual
-+
-+	setup
-+	build_pair pfe_no_target.c -fpatchable-function-entry=4,2 "$1"
-+
-+	for obj in "$orig_obj" "$patched_obj"; do
-+		expected="$2"
-+		if [ "$obj" = "$patched_obj" ] && [ -n "${3:-}" ]; then
-+			expected+=$'\n'"$3"
-+		fi
-+		actual="$(first_pfe_section "$obj")"
-+		[ "$actual" = "$expected" ] ||
-+			fail "$1: first PFE section in $obj: expected '$expected', got '$actual'"
-+		in_symbols "$obj" |
-+			awk '$4 == "FUNC" && $7 == "UND" && $8 == "undefined"' | grep -q . ||
-+			fail "$1: no undefined function in $obj"
-+	done
-+
-+	run_diff
-+	assert_patched target
-+	assert_patched added
-+	assert_reloc_count __patchable_function_entries 2
-+	for name in target added; do
-+		section_relocs __patchable_function_entries |
-+			awk -v n="$name" '$3 == "R_AARCH64_ABS64" && $5 " " $6 " " $7 == n " - 8"' |
-+			grep -q . || fail "$1: expected a PFE relocation to $name - 8"
-+	done
-+	cleanup
-+}
-+
-+check -DNULL_SYM "R_AARCH64_ABS64 -"
-+check -DNONE_NULL_SYM "R_AARCH64_NONE -"
-+check -DNONE_DEFINED_SYM "R_AARCH64_NONE target"
-+check -DMIXED "R_AARCH64_NONE -" "R_AARCH64_ABS64 added"
-+
-+pass "PFE relocations without a target are ignored"
+diff --git a/sound/soc/qcom/qdsp6/q6afe-dai.c b/sound/soc/qcom/qdsp6/q6afe-dai.c
+index ce7e9ebcd..c6348ac5a 100644
+--- a/sound/soc/qcom/qdsp6/q6afe-dai.c
++++ b/sound/soc/qcom/qdsp6/q6afe-dai.c
+@@ -484,7 +484,18 @@ static int q6dma_hw_params(struct snd_pcm_substream *substream,
+ 	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
+ 	struct q6afe_cdc_dma_cfg *cfg = &dai_data->port_config[dai->id].dma_cfg;
+ 
+-	cfg->bit_width = params_width(params);
++	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE &&
++	    params_width(params) == 32) {
++		/*
++		 * S32_LE capture means 24 valid bits in a 32-bit container:
++		 * q6asm-dai configures ASM with bits_per_sample=24. The TX
++		 * CODEC DMA port rejects bit_width 32 (AFE returns EINVAL),
++		 * so tell AFE the same 24 valid bits it gets for S24_LE.
++		 */
++		cfg->bit_width = 24;
++	} else {
++		cfg->bit_width = params_width(params);
++	}
+ 	cfg->sample_rate = params_rate(params);
+ 	cfg->num_channels = params_channels(params);
+ 
+diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-dai.c
+index 2055a7b36..44a047f82 100644
+--- a/sound/soc/qcom/qdsp6/q6asm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
+@@ -97,7 +97,7 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_capture = {
+ 				SNDRV_PCM_INFO_INTERLEAVED |
+ 				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
+ 	.formats =              (SNDRV_PCM_FMTBIT_S16_LE |
+-				SNDRV_PCM_FMTBIT_S24_LE),
++				SNDRV_PCM_FMTBIT_S32_LE),
+ 	.rates =                SNDRV_PCM_RATE_8000_48000,
+ 	.rate_min =             8000,
+ 	.rate_max =             48000,
+@@ -166,7 +166,7 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_playback = {
+ 				  SNDRV_PCM_RATE_176400 |		\
+ 				  SNDRV_PCM_RATE_192000),		\
+ 			.formats = (SNDRV_PCM_FMTBIT_S16_LE |		\
+-				    SNDRV_PCM_FMTBIT_S24_LE),		\
++				    SNDRV_PCM_FMTBIT_S32_LE),		\
+ 			.channels_min = 1,				\
+ 			.channels_max = 4,				\
+ 			.rate_min =     8000,				\
 -- 
-2.53.0
+2.43.0
 
