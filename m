@@ -1,91 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798477589;
-	b=Cja7b18PnhtXwH35ohlkuMQhme0kyxZQvlaItbtGAEJilp8u4NoMpU7jF6ACK4uFeNsB
-	 sYgmv+QZhWNw3+f4IY6RvnURHxTfa1Y+pKP780WaK6udFrnA/mcwqnVz6Ry4yrMpXlUlz
-	 Dqd1Vrq0RYIMdP3Q24PoT+U9VkMUW2UZ2zs2OogUcbqGbCe/hq8ALXX0TxnqeBRiYfk4K
-	 X+MrZn9nu1bwBxvl/JSPsPnHMmtKG9PlTQ66sfluYvv/D0ynat/EphA2xoTyjEUOG3jcB
-	 8HYqUaGMKKvJ/nwNp6SYAW769eGWCJhbDgCuboO5Uptwujb5hdgORpNAT1Ab2MRYyUg==
+	t=1798478170;
+	b=Jr8N0+eT4YQn5y+/WQyG90L1HvqI+LAa7PO5oMCxfdc0B/hNyEvuezX+zJtE6Y84NPf8
+	 MtGRaX6mSlNmujFb7aiYVz+8hQmB76HyJF6NLfw9SyEff8vdsATZOfmQWNUQ6HgeWSsWg
+	 SnNlacRbPOIt+6rpbROL4Hh3c2AySbW/fl9idhsBxfbwrBxqxfNheNlYb1/+rohDsyplP
+	 NR1ioON2Lm/Du6j5o4vsCC1QICw8XYsttzEUeC3CpdQhQGUgJ3gIgvTYmBXPSXzRObd1W
+	 wxFKG8q/7rtPkvV0rEuGQ63KO1O6GFNtBA/6vX0t89L8Qo1Sfwph7HQ/uAZSKGqtH2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798477589;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4ZJaVEKJ8Y3kxcUsi1ggrvZ5Lkr5D+rQwkruijOjrhs=;
-	b=IpkpbIlB3pEXHh+hsocCjLNUtr8eRle40b/SlCiu3h/fNPdiNJcBDWyz3Z7tr9FvwsgB
-	 sk428lWcmpsjY3QDwWOomaldi/spHzhZrGfj8RGy4IohZQoi5d3trPXu8Q22Te+DgBbj6
-	 fqqTuk/ZE4i1/5h3lYBx3CsvUBb8v+0rZA3eUZj6c4RGf8mnbEp59R15E7VSWVXFNkdjr
-	 FZB88oLBG1NnI/brBBZkkb4wNBmdvhrgHha+oAc5DKU2r9/KA7HG6UWk/7Agkwma4wzSm
-	 4bTjGk7Lt/xxLgCOHiWKoEGThaLM9urtZxNuayXcguYRz8agGDzUegBlzp071AbZDcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798478170;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=EnAYJaPo+xktkxB0kQ4+Z1Ae4DZaHT+/FiH55PfjrJs=;
+	b=mPaZpL8ozzXlQJcKiHBbqJLvUp8XfrviOr+/nSDK/UDPjXZKYvDhna02meKYGPefComy
+	 +xJdWJykVKShQyUJZyaqBrLKHp3Ra+CwbhHfm2qNup+b5/1vMSMYpOenSoI6huXHgHhP+
+	 cji/Cv0PoJTJkPzle2LTYOo0n9xKWLPkRREaKPLDTzv4smDVLvXv4IgIJQbxuJiMw9ZCM
+	 kTmz+fNDCl3U9BTSnGq3fVuGTApwhwrxXmNaN+0nn6Z2mJkEL0XACDhcU5Qk4810jcUHp
+	 bznh3Ze77QGTsVoV704Wy8FZGW7jEICAuBYAgUte+HOCaCNZtDwuMPPKXw5lAUU9Bjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k8eeYdlU;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFjxsh4j;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C3A606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:06:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C3A606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA36606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:16:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k8eeYdlU
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9247e3a4c23so38842126d6.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:06:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798477588; x=1799082388; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4ZJaVEKJ8Y3kxcUsi1ggrvZ5Lkr5D+rQwkruijOjrhs=;
-        b=k8eeYdlUclRXjFWoM4Hkkdly9nUmMDsbCpL/FZFk/S+RAZqGYl53mw03DwyrtA/uDW
-         26qDlhdU81T4EjnE9K0fJsrf4gJQ1gk8cjuPqOgeAj1EmyPLjXYy+igO0GUTlXkm5Myx
-         P8/5cYo1V/uPMoCIreFp+hmmszKHhesXD6QkYE2OBenaHfxvsaReEouKugitW0Jt7QmW
-         /lEMcMI0S69xO0djeMMsBmQPwExpwfPEvuBgQwGfPn0zXsLNVkzXMJo/9pJOID4vuTe8
-         DRHK+cXk17XN1jWYiGfVaqCl1hFk8AVcXGvJ+V+IzVcftRJR6bDm+CdYXHH5CebEHY7s
-         HomA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798477588; x=1799082388;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4ZJaVEKJ8Y3kxcUsi1ggrvZ5Lkr5D+rQwkruijOjrhs=;
-        b=R59lPsl/mqVT4c3D0tcXXDfcB2ITn9jVoh8XAk/b+GI17d4++KZmaiDZdbudk1Y5M4
-         r4tsEG0RG/sBYsxQC+z4Y3h+Kh7mFIkQWG2Y+pjj2+ZsJ8zasOeIKfMGelk0KaaoNM2R
-         w+fa/0WMAoavu0QNct7z+36bP4i+363pbReAxkAmPk+vEqL7E9vWxwe7HHpmgauHaIkq
-         3BWc9wnH8xR23Ux8RoWVLtMii4X4ANxzh2e9w0OJzeMIRJM96WEBiS1EyADr5F6Z6ddF
-         DS8zsT8WDeHNplnQcXYyIUgx3obH8cbOpJ9RSqF67e78poEEPPC4vKgC0isVbYZ3Fx1C
-         HEuQ==
-X-Forwarded-Encrypted: i=1; AL+hErHtEepAHCgGm64Ll7jjEVIvrhJHmx819y0znsb65mOjS7M34QYV0IKqon3ejYfgYzWB5VdXPLRMhuZ6Oig=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKwyKDdjgdKMZmcob6DPN1vX+4BzTWswofBY8w8r0yVMpk5DUx
-	vV1aYsi8jCywrVHUwMn1Yj4ge4rS1bhP3qM2YEMrCfFLzu2Go+h64LUZ
-X-Gm-Gg: AZFdTZfEkeX99zgXHjAkMwzaFXgWxgTTW1Y1up1tyItiww3ezHOhpE8VBAND7xyzOa6
-	TuwTFTUvVSvqM4B51nsQkNR3UXOfTOXrnsqQLTl4Wolfx2wI++NPZnCFQfT8K/FdY3LVZg8ynfU
-	+ylNIiQPSvsEBbHeOsPEyB0iy+ms1UuBM7trAfntpuAsRoi5EdD4Y8cP8f5Q77Les2/eNLSZzub
-	TNOAID5hsxr15WkGFQ7jzO54/m4jWAw1xkO6SKqFEypDFelzan35j6YfRxrYNoBzB5TvjEPN9TA
-	xWjro7y7B4+2rgLFRxqyWlrG0kpUmEKKbzplvxipYt0ufNYzaImGmsBP7+KwcFhhdK+bxWduRM0
-	JgVFRUyS1HzNqK0r+8VqBdSfcLyyMZgVrtPZPCovqEigDm0EV2O3z3cUUhJfBB11E0fVbMCGWdk
-	Gi3Su2eccLhrvQXGLjsGnd6guDdOHw2Z0YRmfJOZ+Uys97Jk2iZDF2Ols8ChiU7cdmJRXuIAzEL
-	knTtx2889lsMT0lRcI970TkHgQZTV/Bdq6y0789SWnO2R1HUHSW0yVmg3rArJVIN+LFRTRUJ5+6
-	xCzWIINdAAxnS3cNfbIyqP8wSy7arWJoVHJNjHB4hLpSjuQ3cLz+KTztvd+L94wwpXbBajsUy0V
-	PLhbHSpMA4ywEnN134nu8irtVRy2oAFn5TFhwKy7CG4kcA0yCMPDy3jUAeabEUAR3GLoIkC6Mmv
-	4L4Mcjw+DN0OvG0NapGAVVmGXz0tLpLxRiVDXT6NwZvXZ6IuLjHZKh
-X-Received: by 2002:a05:6214:4009:b0:926:4a4b:a6d4 with SMTP id 6a1803df08f44-9264a4ba839mr358538306d6.48.1798477588209;
-        Mon, 28 Dec 2026 09:06:28 -0800 (PST)
-Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9265863599fsm123760656d6.38.2026.12.28.09.06.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 09:06:27 -0800 (PST)
-From: Olivier Pinard <olivierpinard92@gmail.com>
-X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
-Message-ID: <15fc574c-88a6-4c92-8cb2-d0af74887d93@gmail.com>
-Date: Mon, 28 Dec 2026 12:05:55 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFjxsh4j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74CA1F000D9;
+	Mon, 28 Dec 2026 17:16:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798478170;
+	bh=EnAYJaPo+xktkxB0kQ4+Z1Ae4DZaHT+/FiH55PfjrJs=;
+	h=From:Subject:Date:To:Cc;
+	b=XFjxsh4jHfCmLGSqCLTG4zzR+6ucZRlrxhXRY0UeMj6dSWApkUd3ddFWMfdzaDd6h
+	 UdNYvrJAILQTtfeG2i8jNHhkOQGVXH8XEhUXkS6AKrTD5wyk7OBfTZJpXEM+NH7j+M
+	 AR1x0LGdEmQeiuZQt8XjK+HAOezWnCHJ+Gc9qCzoOPJL1DF2y5oz9j487fC/SmPtIi
+	 saohTL9KXJuqEm7M3xzkAk4Ls2NR4uVfhO3pCzxJJPOORjV4PXDSZHAgT2fyr0/9oA
+	 ex8cYyIed5FHWHYCW50QQgz1bn3j5HjKrzwNT+d/4i7/GxM9oKi0CXZA/c+5YE59rO
+	 uqcR/mJ6m690g==
+From: "Mario Limonciello (AMD)" <superm1@kernel.org>
+Subject: [PATCH v13 00/13] Add support for a DRM backlight capability
+Date: Mon, 28 Dec 2026 11:15:55 -0600
+Message-Id: <20261228-superm1-backlight-property-v13-0-ad85c77ae277@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,41 +53,269 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] rpmsg: qcom_smd: Fix GPS stalls on the Fairphone 2
-To: Alexandre Rapaille <arapaille@atlr-engineering.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Stephan Gerhold <stephan@gerhold.net>, linux-remoteproc@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
- <2f9e48cf-235e-42c0-b377-9f7194ccb52e@gmail.com>
- <VE1PR06MB708658D90F034935AFA0D7718522A@VE1PR06MB7086.eurprd06.prod.outlook.com>
-Content-Language: en-US
-In-Reply-To: <VE1PR06MB708658D90F034935AFA0D7718522A@VE1PR06MB7086.eurprd06.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CQAxA4auQrm1CR2KiVzEuZoYC9Qcm7UAkh
+ Ls76vK9xbeBsQobXKoNlBcxmcYSdDxUEAc/9ozSlgGudieimtDmxPoiDD4+ntIPGZNOZeUVifk
+ cyDfBNS0UICl38v7p19u/bQ53jvkrwr5/AD8+S2h/AAAA
+X-Change-ID: 20261101-superm1-backlight-property-1ee9b1a4b24d
+To: Maxime Ripard <mripard@kernel.org>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, Harry Wentland <harry.wentland@amd.com>, 
+ Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>
+Cc: Mario Limonciello <superm1@kernel.org>, 
+ Xaver Hugl <xaver.hugl@gmail.com>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+ nouveau@lists.freedesktop.org, 
+ Mario Limonciello <mario.limonciello@amd.com>
+X-Mailer: b4 0.16.0
 
-Hi Alexandre,
+At Display Next Hackfest 2026 we reviewed progress moving brightness
+control into the DRM connector properties.
 
-I tested the series on the Galaxy S5 (SM-G900W8, MSM8974Pro), backported
-to 7.3.10 together with my bounce buffer patch and your RPM message RAM
-patch. The kernel also has other local changes for this phone.
+There is a range LUMINANCE property that will default to 0->0.
+Once a driver attaches a backlight it will be updated to 1->max.
+If the panel supports the minimum backlight turning off the display
+the range can later be updated to 0->max instead of 1->max.
 
-Restarts that came back:
+Version 8 had a lot of review feedback, and the biggest change is that
+this no longer has the legacy sysfs interface for brightness control.
 
-  all of the above, without my send fix:  45 of 45
-  all of the above, with my send fix:     30 of 30
+There is a Kconfig knob introduced that turns on the new API, and when
+the new API is available migrated drivers use the connector LUMINANCE
+property instead of driver-specific backlight class devices. A generic
+/sys/class/backlight compatibility layer backed by LUMINANCE (enabled by
+default via DRM_LUMINANCE_BACKLIGHT_COMPAT) keeps existing userspace
+working transparently.
 
-There were no RPM timeouts in the logs. Earlier kernels with neither your
-patches nor my send fix froze in 3 of 43 restarts.
+The following compositors have implemented matching support, although they
+need to be changed again for items modified in v10 (the dropped cap):
+ * Kwin: https://invent.kde.org/plasma/kwin/-/merge_requests/9298
+ * Mutter: https://gitlab.gnome.org/swick/mutter/-/commits/wip/kms-luminance-prop
+ * Wlroots: https://gitlab.freedesktop.org/wlroots/wlroots/-/merge_requests/5384
 
-So your patches may well fix my boot problem too, but 45 restarts are not
-enough to be sure, and I did not test which patch makes the difference.
+I've tested this series using modetest on amdgpu.
 
-The modem is not running on this phone yet, so this only covers the RPM
-channel, not the GPS stalls or the large packets of patch 4.
+The series is also available on this branch for easy testing.
+
+https://git.kernel.org/pub/scm/linux/kernel/git/superm1/linux.git/log/?h=superm1/backlight-property-v13
+
+Signed-off-by: Mario Limonciello <superm1@kernel.org>
+---
+Changes in v13:
+ * Rebased onto drm-misc-next
+ * Core: added a generic /sys/class/backlight compatibility layer backed
+   by the connector LUMINANCE property (DRM_LUMINANCE_BACKLIGHT_COMPAT,
+   default y when BACKLIGHT_CLASS_DEVICE is reachable) with bidirectional
+   sysfs <-> atomic KMS synchronization and KUnit tests, so existing
+   userspace continues working when DRM_LUMINANCE is enabled (Ville)
+ * Core and amdgpu KUnit tests: switched from the removed
+   drm_atomic_helper_connector_reset() to
+   drm_mode_config_create_initial_state() (Intel CI)
+ * panel: suppress generic compat backlight registration since drm_panel
+   already exposes its hardware driver's backlight class device
+ * amdgpu: drop LUMINANCE panels from the unlocked commit-tail retry loop
+   to avoid cross-CRTC brightness races and post-plane-commit PSR/Replay
+   exits (Sashiko)
+ * amdgpu KUnit: drop duplicate drmm_mode_config_init() calls in
+   setup_test_connector() and dm_test_register_backlight_device_success()
+   since dm_kunit_alloc_adev() already initializes mode_config (Sashiko)
+ * gud: serialize GUD_REQ_SET_STATE_CHECK and GUD_REQ_SET_STATE_COMMIT
+   under a new state_lock mutex and re-send/commit the full display state
+   from gud_crtc_atomic_enable() and gud_connector_set_luminance() so
+   nonblocking luminance or TEST_ONLY commits cannot clobber staged state
+   (Sashiko)
+ * ssd130x: adapted to upstream device_info->init() and
+   device_info->set_contrast() callbacks (including SSD1322 support)
+ * Link to v12: https://lore.kernel.org/dri-devel/20261119-superm1-backlight-property-v12-0-89d5217d3618@amd.com/
+
+Changes in v12:
+ * Collected Acked-by and Reviewed-by tags from Javier on the bridge,
+   panel, bridge_connector, PS8622 and SSD130x patches
+ * amdgpu: let drm_atomic_helper_commit_luminance_enables() reprogram
+   LUMINANCE panels after a modeset instead of amdgpu_dm_commit_streams(),
+   which restored a stale cached level, raced with concurrent luminance
+   commits and exited PSR/Replay/IPS on unaffected panels; always program
+   the level from .set_luminance and retry unapplied levels in the commit
+   tail (Sashiko)
+ * panel: only store the brightness while the panel is disabled, leaving
+   the hardware update to drm_panel_enable(), and skip unchanged updates
+   (Sashiko)
+ * nouveau: clamp the initial brightness before attaching the property, an
+   out of range hardware level failed the device probe (Sashiko)
+ * gud: resend the display state with the new luminance from
+   .set_luminance and apply it, instead of mirroring LUMINANCE into
+   tv.brightness which forced a modeset and rejected commits without
+   DRM_MODE_ATOMIC_ALLOW_MODESET (Sashiko)
+ * ps8622: keep restoring the backlight class device brightness from its
+   properties, a blanked backlight clobbered the cached level while the
+   bridge was disabled (Sashiko)
+ * ssd130x: drop the enabled flag, the atomic helpers only call the
+   luminance callbacks while the pipeline is active (Javier)
+ * Link to v11: https://lore.kernel.org/dri-devel/20261103-superm1-backlight-property-v11-0-00cce7b2ba22@kernel.org/
+
+Changes in v11:
+ * Rebased on drm-tip (fixes Intel CI failing to apply the KUnit patch)
+ * Squashed the amdgpu KUnit fixture update into the amdgpu luminance
+   patch and moved the bios_scratch_reg_offset fix before it, so every
+   commit builds and passes KUnit
+ * Dropped drm/radeon and drm/gma500 patches: both are non-atomic drivers,
+   so userspace can't use an atomic connector property there (Sashiko)
+ * Restored the unconditional select of BACKLIGHT_CLASS_DEVICE in all
+   migrated drivers, fixing ACPI_VIDEO unmet dependencies and link
+   failures (Sashiko)
+ * Core: don't call .disable_luminance when entering self refresh, and
+   only call .set_luminance when the luminance changes or on a modeset
+   that isn't a self refresh exit (Leo Li, Sashiko)
+ * Drivers on ACPI systems (amdgpu, i915/xe) only attach LUMINANCE when
+   acpi_video_backlight_use_native() allows it, keeping the acpi_video
+   fallback otherwise (Sashiko)
+ * Non-atomic paths (legacy non-DC amdgpu, nouveau NV04 and
+   nouveau.atomic=0) keep the backlight class device (Sashiko)
+ * bridge/panel: removed rebase artifacts from drm_bridge.h/drm_panel.h,
+   fixed an invalid container_of() in the panel bridge, cleaned up the
+   connector on error, and left backlight power to drm_panel_enable()/
+   drm_panel_disable() (Sashiko)
+ * bridge_connector: dropped .disable_luminance, which clobbered the
+   bridge's saved level
+ * amdgpu: restore brightness after GPU reset and modesets for LUMINANCE
+   panels, and skip programming unchanged values (Leo Li, Sashiko)
+ * amdgpu KUnit: fixed connector_type IDA mismatch (Sashiko)
+ * amdgpu: seed LUMINANCE from the hardware level; left the unrelated
+   privacy screen code in commit_tail unchanged
+ * i915: fall back to the backlight class device if attaching LUMINANCE
+   fails
+ * panel: don't attach LUMINANCE for panel bridges attached after device
+   registration, and update brightness under the backlight ops_lock
+ * ps8622: program the committed luminance in pre_enable
+ * i915: enable the backlight at the committed level, and fix the build
+   with BACKLIGHT_CLASS_DEVICE=n (Sashiko)
+ * nouveau: call the luminance helpers from the NV50 commit tail, attach
+   the property before drm_dev_register(), and fix a stale eDP brightness
+   on the class device path (Sashiko)
+ * gud: apply LUMINANCE within the atomic commit instead of a worker,
+   fixing an endless commit loop, a use-after-free on disconnect and
+   brightness clobbering; attach the property at init (Sashiko)
+ * ps8622: track internal PWM mode explicitly and don't touch I2C while
+   powered down (Sashiko)
+ * ssd130x: register the backlight device only without DRM_LUMINANCE,
+   use the committed contrast on enable, don't clobber it on disable,
+   skip writes while unpowered, and unify contrast dispatch (Sashiko)
+ * Known limitation: with DRM_LUMINANCE, amdgpu ATIF firmware brightness
+   requests are not forwarded (i915 OpRegion ASLE requests are already
+   ignored when native backlight control is in use)
+ * Link to v10: https://lore.kernel.org/dri-devel/20261102-superm1-backlight-property-v10-0-b2a6f24131f5@kernel.org/
+
+Changes in v10:
+
+* Split patch 7 (panel/bridge connector luminance forwarding) into three
+   separate patches:
+  - drm/bridge: add connector luminance operations
+  - drm/panel: add connector luminance forwarding
+  - drm/bridge_connector: add luminance support
+ * Dropped MIPI-DBI tiny driver migrations and the new mipi_dbi connector
+   luminance helpers (Javier): backlight is always NULL when
+   CONFIG_BACKLIGHT_CLASS_DEVICE is disabled, so these drivers can't
+   support LUMINANCE without DT binding changes or a new
+   CONFIG_BACKLIGHT_SYSFS option. Will revisit later.
+ * Added IS_ENABLED(CONFIG_DRM_LUMINANCE) conditional guards to all
+   individual DRM driver patches that call drm_connector_attach_luminance_property()
+ * Moved the LUMINANCE property patch after the new "Add support for a
+   DRM backlight capability" patch to better separate backlight vs
+   luminance functionality
+ * Link to v9: https://lore.kernel.org/dri-devel/20261002190030.211356-1-mario.limonciello@amd.com/
+
+To: Maxime Ripard <mripard@kernel.org>
+To: Alex Deucher <alexander.deucher@amd.com>
+To: Jani Nikula <jani.nikula@linux.intel.com>
+To: Javier Martinez Canillas <javierm@redhat.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Harry Wentland <harry.wentland@amd.com>
+To: Leo Li <sunpeng.li@amd.com>
+To: Rodrigo Siqueira <siqueira@igalia.com>
+Cc: Xaver Hugl <xaver.hugl@gmail.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: amd-gfx@lists.freedesktop.org
+Cc: intel-gfx@lists.freedesktop.org
+Cc: intel-xe@lists.freedesktop.org
+Cc: nouveau@lists.freedesktop.org
+
+---
+Mario Limonciello (12):
+      drm: add connector LUMINANCE property
+      drm: add backlight class compatibility for connector LUMINANCE
+      drm/amd/display: Pass up errors reading actual brightness
+      drm/amd: add luminance property support
+      drm/i915/display: add luminance property support
+      drm/bridge: add connector luminance operations
+      drm/panel: add connector luminance forwarding
+      drm/bridge_connector: add luminance support
+      drm/nouveau: add connector luminance support
+      drm/gud: add connector luminance support
+      drm/bridge: add PS8622 connector luminance support
+      drm/solomon: add SSD130x connector luminance support
+
+Mario Limonciello (AMD) (1):
+      drm/amdgpu: Check bios_scratch_reg_offset in backlight level helper
+
+ drivers/gpu/drm/Kconfig                            |  31 +++
+ drivers/gpu/drm/Makefile                           |   1 +
+ drivers/gpu/drm/amd/amdgpu/amdgpu_atombios.c       |   7 +-
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  |  23 +-
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.h  |   7 +
+ .../amd/display/amdgpu_dm/amdgpu_dm_backlight.c    |  90 ++++++-
+ .../amd/display/amdgpu_dm/amdgpu_dm_backlight.h    |   5 +-
+ .../amd/display/amdgpu_dm/amdgpu_dm_connector.c    |   5 +-
+ .../amdgpu_dm/tests/amdgpu_dm_backlight_test.c     |  70 +++++-
+ .../amdgpu_dm/tests/amdgpu_dm_kunit_helpers.c      |   7 +-
+ drivers/gpu/drm/bridge/parade-ps8622.c             |  66 ++++-
+ drivers/gpu/drm/display/drm_bridge_connector.c     |  39 +++
+ drivers/gpu/drm/drm_atomic_helper.c                | 102 +++++++-
+ drivers/gpu/drm/drm_atomic_state_helper.c          |   7 +
+ drivers/gpu/drm/drm_atomic_uapi.c                  |   5 +
+ drivers/gpu/drm/drm_connector.c                    |  63 +++++
+ drivers/gpu/drm/drm_crtc_internal.h                |  31 +++
+ drivers/gpu/drm/drm_luminance_backlight.c          | 275 +++++++++++++++++++++
+ drivers/gpu/drm/drm_panel.c                        | 104 ++++++++
+ drivers/gpu/drm/gud/gud_connector.c                |  56 ++++-
+ drivers/gpu/drm/gud/gud_drv.c                      |   2 +
+ drivers/gpu/drm/gud/gud_internal.h                 |   6 +-
+ drivers/gpu/drm/gud/gud_pipe.c                     | 201 +++++++++------
+ drivers/gpu/drm/i915/display/icl_dsi.c             |   1 +
+ drivers/gpu/drm/i915/display/intel_backlight.c     |  74 +++++-
+ drivers/gpu/drm/i915/display/intel_backlight.h     |   1 +
+ drivers/gpu/drm/i915/display/intel_display.c       |   2 +
+ drivers/gpu/drm/i915/display/intel_dp.c            |   1 +
+ drivers/gpu/drm/i915/display/intel_lvds.c          |   1 +
+ drivers/gpu/drm/i915/display/intel_panel.c         |   8 +-
+ drivers/gpu/drm/i915/display/vlv_dsi.c             |   1 +
+ drivers/gpu/drm/nouveau/dispnv50/disp.c            |  13 +-
+ drivers/gpu/drm/nouveau/nouveau_backlight.c        | 154 ++++++++++--
+ drivers/gpu/drm/nouveau/nouveau_connector.c        |   3 +
+ drivers/gpu/drm/nouveau/nouveau_connector.h        |  23 ++
+ drivers/gpu/drm/nouveau/nouveau_drm.c              |   6 +
+ drivers/gpu/drm/solomon/ssd130x.c                  |  74 +++++-
+ drivers/gpu/drm/tests/drm_connector_test.c         | 136 ++++++++++
+ include/drm/drm_atomic_helper.h                    |   3 +
+ include/drm/drm_bridge.h                           |  20 ++
+ include/drm/drm_connector.h                        |  65 +++++
+ include/drm/drm_modeset_helper_vtables.h           |  28 +++
+ include/drm/drm_panel.h                            |   4 +
+ 43 files changed, 1649 insertions(+), 172 deletions(-)
+---
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+change-id: 20261101-superm1-backlight-property-1ee9b1a4b24d
 
 Best regards,
-Olivier
+--  
+Mario Limonciello <superm1@kernel.org>
+
