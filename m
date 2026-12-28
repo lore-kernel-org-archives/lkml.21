@@ -1,111 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492649;
-	b=x4xRb0z/Wu5K2cysQM83zr1xgU8jeAR2R//Sg5/BMrRWzrqwYi0q7uJoGkp0OlQpUUkZ
-	 wlZN/0kNMy59R309hhTgvOuWvL3ttJ08JZQpGlayMmtW4Xoxdl2dBk9qtiPN9aq45QTIx
-	 9tgwuGaPLNw7aiWGsXSo76leTiVRTyrswNK9eNzXUm7ZdiSRAohK+sRvaHrkag8RdhjFe
-	 3rJy560W570teOztWwshTmKJVRndsYpmE0NVUPYjLRp7ASXbaQQYOUaosEeRO3qSgnGNV
-	 1W9oXRuPYWO909pBoI4upgfal8aa89zkIjwAR+YG8r3RqBiLxXjR2YgWW5eAcWyrxvw==
+	t=1798492664;
+	b=BGQKzxlN4gdrI3LrduxX+Lo/79L0OjqensT2LbcULeBFYWjiARdZa364mRxdS0iVpKBc
+	 cFd/hFGMMpldw//eUjFYN9/MaArQD5m1RIpylV5RRambwwsTBvbgfjOlhw0Q0zq0JjlpD
+	 ytwMmABVxVYIyx7diCTgRUcvnbzu8BXVVMlW8j0fAi0RKHHsbg1NKNlunK5OdOT30X26P
+	 vRZnI6cEe9P4YIgTiHwX+Cw84Xy+H76uqCmPswECUb4ajZqPWB0IQzSxKe+cPG+rIFIgq
+	 vIOwCj9kxnfa8i2xelFvrv3TI0d8FeGmOQwTGSgnj1F+KmhuCyHGwQN8LBH1DiaXV9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492649;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 Received-SPF:Received-SPF:X-ThreatScanner-Verdict:IronPort-Data:
-	 IronPort-HdrOrdr:X-Talos-CUID:X-Talos-MUID:X-IronPort-AV:
-	 X-IronPort-Outbreak-Status:X-MGA-submission:Received:Date:From:To:Cc:
-	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-Mailer:
-	 X-Zimbra-Message-Verification:Thread-Topic:Thread-Index;
-	bh=eEwFWr8dH57FVJgEe63tz+XJW7JLpzxACxS0NVfsKB0=;
-	b=kRxf4OvL3Ah403H8yu+fgcHaqicha5lTzb7kGNERZDJKP4hT026KdGCdZ0E+u236W/SO
-	 W1r1m5Orusllx1scAqWZnGaa76sQ2ME9yUz8HQqP62tO06O3/Vvw/rHngfMcAMXb6gMVW
-	 6CAeVcPUaWMKdUPxiinUEZ8s/oJqJMJ/lu0w3SFqP+smW6CxgnvW/5BAaTDFIlcaI7+Qd
-	 1AdZgxTk2fGHcaEHSME1xqCxaxdjBnS0b2BgygkezEI38pZJKuvXLMe85/kQp3h4zFqFB
-	 ZR3apuHgKSP5aiLoO0QROH6TzfVLUoohnUAH4Hg+P2nstXaPqBkYowkz7nbBUyEmLdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492664;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=+ShGLG1sIxXuISqAH6i4biIFcsUlH/zOFipyywo+QIQ=;
+	b=XYx+d1DQfTBZsD5gUnntOwyNljVy3xVh11xrQHsYtkYz+L3cM6/6iOERWdvyGGkJ4/Mh
+	 LmNjaHAdOOUNMN0LKp/E2um63mtcIDI2MDLNBek2TDjRKzu09Stdqpxv5JqM9eOcRHfIk
+	 VL81pX7SCmvZQ2ZIZ56JZa/tY6BWr+zgrlBKYzWa9vpsRDI+8ErGdQse81+TbG/rDPz4M
+	 e2xgbGq1A3/iPD2X8mAxIZ7rBh8oNpfZKAZQKUfxgpf9aFHAxrAI8Wg6aZ3ceU8vv+m/p
+	 Qg+neihPVeNbmPc/f85ZN8j/PfxNsIuZz9hQSmYB3VZIIIuznHCDIjE98xZwD3uhRgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="ULV/0pak";
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=rAPShldW;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C80C606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:17:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C80C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8315F606A31F;
+	Mon, 28 Dec 2026 21:17:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=ULV/0pak
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:message-id:in-reply-to:references:
-   subject:mime-version:content-transfer-encoding;
-  bh=eEwFWr8dH57FVJgEe63tz+XJW7JLpzxACxS0NVfsKB0=;
-  b=ULV/0pakAj4O2Vnjj1uOYEQDJxHMONedubMxQdGto6/XXYFD7E6MzjjQ
-   vCs9rxTyNOXZAvOVDnESUVo9yA09mM0lTwpah/ACPaOBSMm/wrrbL1Tu7
-   UDD2o6GGgvpIYu2LdS5bDH3RKzb+84v5utIuFrPKjMudVgL65NJlq2RDO
-   c=;
-X-CSE-ConnectionGUID: 6MBYdxgsRiCL/GQOEeZQeg==
-X-CSE-MsgGUID: gaHdcwixSZW3OHIUhx+S7g==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=Pass smtp.mailfrom=julia.lawall@inria.fr; spf=None smtp.helo=postmaster@zcs2-store9.inria.fr
-Received-SPF: Pass (mail2-relais-roc.national.inria.fr: domain of
-  julia.lawall@inria.fr designates 128.93.142.4 as permitted
-  sender) identity=mailfrom; client-ip=128.93.142.4;
-  receiver=mail2-relais-roc.national.inria.fr;
-  envelope-from="julia.lawall@inria.fr";
-  x-sender="julia.lawall@inria.fr"; x-conformance=spf_only;
-  x-record-type="v=spf1"; x-record-text="v=spf1
-  ip4:128.93.142.0/24 ip4:192.134.164.0/24 ip4:128.93.162.160
-  ip4:128.93.162.3 ip4:128.93.162.88 ip4:128.93.162.27 mx ~all"
-Received-SPF: None (mail2-relais-roc.national.inria.fr: no sender
-  authenticity information available from domain of
-  postmaster@zcs2-store9.inria.fr) identity=helo;
-  client-ip=128.93.142.4;
-  receiver=mail2-relais-roc.national.inria.fr;
-  envelope-from="julia.lawall@inria.fr";
-  x-sender="postmaster@zcs2-store9.inria.fr";
-  x-conformance=spf_only
-X-ThreatScanner-Verdict: Negative
-IronPort-Data: A9a23:nW3DXqzC2AAQ/uDQE856t+efxyrEfRIJ4+MujC+fZmUNrF6WrkUGn
- WMeXT2DOPzfMGD3KI13aduz8ktV6sDRy4MyTwdr/C00HyNBpPSZOdnIdU2Y0wG6fpSSFho/h
- yk9QoCdd55sFie0SjOFaOWJQaxUjPnQLlbEILeafHg3GUk/EH1JZStLw4YRmpRvjcWyHzSDs
- Nbzp9y3EFK+0laYCEpNg064gE0p5qWaVA8w5ARkO6kR5g+GzRH5MbpETU2PByugKmVrNrXiL
- wrz5OnR1n/U+R4rFuSknt7TGmUWQqTfNBS5kXFfXa6vmHBq/kTeBY5mXBa0QR4/ZwShx7id+
- v0U3XCDYV5B0pn3pQgoe0Uw/xdWbfQXouefSZSImZf7I0XuKxMAyhj1Za08FdVwFu1fWAmi+
- RGEQdykg9/qa++emdqGpudQassLcuzBDY8PtWpazBr9StkfZr3OcZzH6ooNtNswrpgm8ff2d
- cECM390cBPabkwJO1ENCZt4kv3AanvXKmcI7gPO4/NruS6PpOBy+OCF3N79eMGORMwTmk+Hr
- 2bC12X/GBATctKFodaA2in13LaVzX2rB+r+EpW3/95mi0KS1lchN0YxdXqGoen6sRGxDoc3x
- 0s8v3BGQbIJ3EGvUNTndxK/p3GAs1gXXN84O+ck4QeE0bHf4wuxD2MBCDlbZ7QOss49Qjgjz
- RmRltfoFRRutbSaD3yHnp+QrDWvKW0WIHUEaCssUwQI+Z/grZs1gxaJScxseIa+idb+GBnr0
- jWSpW4/ga8ShIgFzc2T/lncijTpqpXXZgEy4QrTU22/6R5hf8iuYInA1LTAxeRLN9zcVUWGp
- nVV3cmY9uEHS5+X/MCQfNgw8HiSz67tGFXhbZRHRvHNKxzFF7+fkYFsDPVWNkxyaIMfZTjzb
- R6VuAVL5ZYVMmHCgWqbpW6uI5xC8EQiPYyNujPogh5mY55rdQbB8jsGiYu4wTX2iEZ1+U0gE
- c7zTPtAxkr2xUiqIPRaigvdPXIWKvgC+F7u
-IronPort-HdrOrdr: A9a23:S7ib3q+lD6dbQdq27oduk+AII+orL9Y04lQ7vn2ZhyY4TiX+rb
- HKoB17726XtN9/YhodcLy7UpVoBEmzyXcX2/hzAV7BZmbbUQKTRelfBMnZogEIcBefygcp79
- YZT0EIMqyIMbEVt6vHCXGDYrEdKY68gcSVrNab/HdoRhpjL4Vt9R1wBAreLUFsRAZHD5IlFJ
- yaj/A3wQadRQ==
-X-Talos-CUID: 9a23:gPOUxWxSaRwWa1gWBmpdBgVKP+oUfm3S103RCGv/Jl9OZbCncFKfrfY=
-X-Talos-MUID: 9a23:VDERaAm8ztcRbdj/M+GKdnptPedk6LuvGHs/rs4hm+i5NTwzAGiS2WE=
-X-IronPort-AV: E=Sophos;i="6.29,132,1794870000"; 
-   d="scan'208";a="312128687"
-X-IronPort-Outbreak-Status: No, level 0, Unknown - Unknown
-X-MGA-submission: =?us-ascii?q?MDHeqd5UveLQ1XAtPbTbYlmXLfKN4DmsK9p/X+?=
- =?us-ascii?q?dsBTXxlbXQIHQwf/OG61J/Xw4Dt9PcHIZhLlVz20EQM/gg9HqhVohzCQ?=
- =?us-ascii?q?Ho+Jx0SQf1q1zwp3CiJIQO7FKnLiUGRnPFopD5qQiDJXDHSZcpClqm0s?=
- =?us-ascii?q?SFwLApBeqOaVOXEYYOhl78wQ=3D=3D?=
-Received: from zcs2-store9.inria.fr ([128.93.142.4])
-  by mail2-relais-roc.national.inria.fr with ESMTP; 28 Dec 2026 22:17:19 +0100
-Date: Mon, 28 Dec 2026 22:17:19 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Marco Elver <elver@google.com>
-Cc: Bart Van Assche <bvanassche@acm.org>, nicolas palix <nicolas.palix@imag.fr>, 
-	linux-kernel <linux-kernel@vger.kernel.org>, cocci <cocci@inria.fr>, 
-	kasan-dev@googlegroups.com
-Message-ID: <1805017211.74111.1798492639462.JavaMail.zimbra@inria.fr>
-In-Reply-To: <CANpmjNO1-BZMZyUb9w4GmAD6YJ3naqk6wL93ja2NW=bH5LTYMg@mail.gmail.com>
-References: <20261123104616.226112-1-elver@google.com> <4f7c329e-d722-427e-8279-14c55fce7d71@acm.org> <CANpmjNP5DqQwUuO5jKOK=KM9njyBNnY5xHbL--QF=r3ZjfRELA@mail.gmail.com> <e19b049b-330b-4cc0-ae9d-1936a44a6979@acm.org> <CANpmjNO1-BZMZyUb9w4GmAD6YJ3naqk6wL93ja2NW=bH5LTYMg@mail.gmail.com>
-Subject: Re: [cocci] [PATCH v3] coccinelle: locks: Add must_hold.cocci
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=rAPShldW
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=+ShGLG1sIxXuISqAH6i4biIFcsUlH/zOFipyywo+QIQ=;
+	t=1798492663; x=1799702263; b=rAPShldWVn/nw+W3p9oDwH07H7oAyeO4vBxIsjzPViKBIX+
+	u+vNAGMjAgze4J8v+6fGINfNCW8jyq//YYEpZGuFFQ5s2fhmaN6K5qx7aiBYHGPvH8EM+RoXIpg5I
+	AL0Schz3MtMteLlBJn02rFaBNrFVqXj9+stOnhJ77LfRcWPI5ZRB/aBQlOKTNe7Xzl1I1rEb+KeO8
+	yERtX9FxQE765J/ZVOzk9cefYXCNVoOCBoKmgxstMuzfZMltFMqrhsRi0Ts0hRJebjf2sLEF8le3e
+	WehSkHGQ84C1ksnWentIlVfuwO2jgVdc5lEa3GRaukE20uxlfr7sH9sjKYjSRwkQ==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xiI67-0000000F47X-2XjT;
+	Mon, 28 Dec 2026 22:17:40 +0100
+Message-ID: <5ad8421609574dbc307a713a24839e484fa0e6eb.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next v2 2/2] wifi: mac80211: fix debugfs
+ use-after-free after interface removal
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: Benjamin Berg <benjamin.berg@intel.com>, Miri Korenblit	
+ <miriam.rachel.korenblit@intel.com>, Ben Greear <greearb@candelatech.com>, 
+	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 22:17:38 +0100
+In-Reply-To: <b995d4c4db66baf7cee2a124c4c988a9edac030a.1798465182.git.julius@bairaktaris.de> (sfid-20261228_144005_503799_0913F9F2)
+References: <cover.1798465182.git.julius@bairaktaris.de>
+	 <b995d4c4db66baf7cee2a124c4c988a9edac030a.1798465182.git.julius@bairaktaris.de>
+	 (sfid-20261228_144005_503799_0913F9F2)
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,30 +72,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ISO-8859-1
-Content-Transfer-Encoding: 7bit
-X-Mailer: Zimbra 10.1.23_GA_4906 (ZimbraWebClient - FF162 (Linux)/10.1.23_GA_4906)
-X-Zimbra-Message-Verification: hash=SHA256;guid=YjViNmNjMjY0MjE1ZGY4ZWMyMmI3MmQ1MmQxNDRjNDU3NDBlZjIwYjllZjZjYmNjMGVjNTc4YmViMjU2OTg4Mw==
-Thread-Topic: coccinelle: locks: Add must_hold.cocci
-Thread-Index: YEZ79wezAevSWtZ43RvbOMfmdkzXWA==
+X-malware-bazaar: not-scanned
 
-> On Mon, 23 Nov 2026 at 18:08, Bart Van Assche <bvanassche@acm.org> wrote:
-> [...]
->> Reviewed-by: Bart Van Assche <bvanassche@acm.org>
->>
->> > Aside, do coccinelle scripts go through a specific tree?
->> > Otherwise, I might just take it through the -kcsan tree.
->>
->> I assume the above question is for Julia?
-> 
-> Unless there are objections, I will carry this patch through the
-> -kcsan tree for the next merge window.
+On Mon, 2026-12-28 at 14:39 +0100, Julius Bairaktaris wrote:=20
+>  void ieee80211_debugfs_remove_netdev(struct ieee80211_sub_if_data *sdata=
+)
+>  {
+> +	struct ieee80211_link_data *link;
+> +	struct link_sta_info *link_sta;
+> +	struct sta_info *sta;
+> +
+>  	if (!sdata->vif.debugfs_dir)
+>  		return;
+> =20
+> +	/* these are all below vif.debugfs_dir */
+> +	sdata->deflink.debugfs_dir =3D NULL;
+> +	for_each_link_data(sdata, link)
+> +		link->debugfs_dir =3D NULL;
+> +
+> +	list_for_each_entry(sta, &sdata->local->sta_list, list) {
+> +		/* it doesn't follow a station that moves to a VLAN */
+> +		if (IS_ERR_OR_NULL(sta->debugfs_dir) ||
+> +		    sta->debugfs_dir->d_parent !=3D sdata->debugfs.subdir_stations)
+> +			continue;
 
-Just as an update, I have received and forwarded a number of reports.  Some people have reported back that all was well with their code.  One person has found a problem.
+I'm not convinced poking into the details like that is a good idea.
 
-julia
+Maybe we need (another) lifetime review of the whole thing.
 
-
-> 
-> Thanks,
-> -- Marco
+pw-bot: cr
