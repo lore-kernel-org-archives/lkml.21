@@ -1,54 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798491189;
-	b=1X3aNFEsvPzIjm8tsefhHRXlizglO2yGYHog4xYPIuylcOFknZJY5w5FJX/KmtYPn/Pl
-	 YSJ5z1Wgg3WDTVgsEmbhuA1XnOLdRnxDTJFJ/3IzEnN+Djy6aJcxkL0xsaGDM2TKhvW5X
-	 zbS0b9S6PNpdI53aIFMX4Y6SAfyRsGMmwwjpJEMMZC6/elZG5eDX2LIcVctyrxxdFkhFb
-	 g8/krUSUodYtcUVkBBGU5Tq+IsWY7o/1aToEn7MbFpskxAUXlhUej/IK7Ta3J6ThKI3/J
-	 pgI9QVohnGWTmIROxoyhYpvZXFgsgO0pz9mCZm2lE5uH/rGsxB5WjVKqsBb6s1UttSQ==
+	t=1798491212;
+	b=4JNduoPCk4jmuSFE/6dtdATL05Yk00LUMkIOVXDuMR+K6fP9t4VStEmmkBJ+ibyEJ/MJ
+	 IW5uHVv45UbKzt621kfUbZUIxzsXe1dZyB9oIME9hOr2cdb/NjzQgVlGzPhZvvRV6101O
+	 uLe334VXiRdpXegcJqHrj6LtT5xWpr3O/XEQO/dYHGwhc5KcnmB60qYNLEhGUH7BIHjTd
+	 sNkhI3lTyeRF3dQ75Jz8uOHlf/AqVSvG1FqWmGIh/8nrUOCgtTvNnpy2dxjtHBrGzw9yC
+	 EmM3GJQEGjV8OlXga4bs+G50djZgm4B3wCnR0ta5Xz8aFPkNTv7PzYbgFF+3PEx+bVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491212;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Xvy0vjYG4d/N1OD9KjmxjZVYgsRkmHkPecbzPNsZ6lc=;
-	b=kvloXIejUlOOW1NG3BVyiVOBM90DR7fn4Pwi6Ac0SxOp0yp+46CmrypBY6dELzIBlxgD
-	 Dgr/7E7zdpa/EutNrWcVbeHh/AK5EeMisneTBmXJkkT9+pcjX5jj0SbnarXSL+7A0Xqqs
-	 lmqvDyN3ldr9qxhvbNa5UzOcWPFPVXaHtWWCGH91mpAEi548SjqTDwZ4tLSG0P30GC+ee
-	 UNHdQ64zu+GYNShD3pXmFp9SjGpmCDMuJye9QwsB18QQAcGL85v2YGew+XmyQNURu4mmz
-	 ODH60Q33yXV0d91tAWcVR/YLehFpYhqOEOzjUnyJRJVdNQrUrJ2Z/uBgiElj8m+mXNA==
+	bh=lW9mjEMJ/uZCFFw2Aa9EIQFj5T12kkIFNHexv/KTHaM=;
+	b=a4ChUjvLdUVAHoJlvBfA4BBrrDExEBmxGgouNw8XFnE7bEzQkzxDMOaonm3MPlsns3lZ
+	 C0kgnS3Pz1mom50n7PHodCXU8w/NMCUGPZvdM8Hj91kEuGyhN4O4cPI9u1cUfj78BWiA6
+	 QdQFIG6mdEorzhyzddxC+4XDX5mok+t8KgkjVfHsHZsDdzJli3g5T9dbFr+4In+pgvwdW
+	 azVNwUh1MPwca3KCc/ljBGw0TdOlL3XGDmzcjAjuMrzYDkgvNQf3tRSbrOA4Yb6ROmdjC
+	 PmMODkkX7iN1kGUrCWacW1CzpBQmxhESQvW6lfLULLqLeuEoNSZtd/Uq9N4tbxOgXdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ikkAdg3o;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C04E3606A31F;
-	Mon, 28 Dec 2026 20:53:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C04E3606A31F
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PiVpikzO;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CE876606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 20:53:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE876606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ikkAdg3o
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=PiVpikzO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=Xvy0v
-	jYG4d/N1OD9KjmxjZVYgsRkmHkPecbzPNsZ6lc=; b=ikkAdg3oONENG0VkjAtNX
-	ClzswhYJKnx2DYnG7JQthX//1GXcvZCH13cM+OF9X0G+eJV4trTZA9GDJ6sTFZKy
-	/pMoVpX+ebM8wCLJ+PP7QDZO5wE8APOJNlaf4aCrNxvIeNN7YT1OYV/uDoEgV32y
-	MCYYt+FM0dJEHG+BD0lcqo=
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=lW9mj
+	EMJ/uZCFFw2Aa9EIQFj5T12kkIFNHexv/KTHaM=; b=PiVpikzOQSkldi2uW/A3O
+	wlNFXW0+d1erFMHU3l+9S2OT+dxYnAASoyLY3hX56khdZhwIVxbBgOjN1PJ4uqw3
+	lswHxgKPXxqlBzAoaVzSTCeo1uGzEWHPgZg7MrEwSLqIsYiPPAcvJZtLEkY2mxXB
+	wN6d5Hyu6BSc4h918RcvqE=
 Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web1 (Coremail) with UTF8SMTPA id yAQGZQCnLbktzDJrVRBTAA--.37305S2;
-	Tue, 29 Dec 2026 04:53:02 +0800 (CST)
+	by web2 (Coremail) with UTF8SMTPA id yQQGZQC3FrxBzDJrY8oqAA--.13506S2;
+	Tue, 29 Dec 2026 04:53:21 +0800 (CST)
 From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Brian King <brking@us.ibm.com>,
-	"James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K . Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
+To: Alessio Belle <alessio.belle@imgtec.com>,
+	Luigi Santivetti <luigi.santivetti@imgtec.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Cc: David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	imagination@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] scsi: ipr: Avoid nesting ipr_driver_lock under the host lock on removal
-Date: Tue, 29 Dec 2026 04:52:59 +0800
-Message-ID: <20261228205259.69674-1-wang-p23@mails.tsinghua.edu.cn>
+Subject: [PATCH] drm/imagination: Avoid deadlocks between GPU reset and the watchdog
+Date: Tue, 29 Dec 2026 04:53:19 +0800
+Message-ID: <20261228205319.69717-1-wang-p23@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -60,57 +65,106 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQCnLbktzDJrVRBTAA--.37305S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7KFy7XFy8urW8uw17trWkZwb_yoW8Xw45pF
-	Z8XFyak3s7Z39Fva1DAry7ZFyYyw4vgrWjgrWxGa43uF10y39Igr17Kas8tFyUtFs7XFn8
-	JF4qyryru3WqvrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9mb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+X-CM-TRANSID:yQQGZQC3FrxBzDJrY8oqAA--.13506S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxuF15tw1UKw1fGF1kCF4xXrb_yoW5uFyrpr
+	Z3Casxt3yxXF4IqrsFq3WkZa48ua10ya47Jr15Kr9a9a15Wr95tr1Fqa4UJFWrArZ7Z3y3
+	Xr1avrWrZFWjgF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBEb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
 	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
 	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4
 	vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE
 	52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtV
 	WrXwAv7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAK
-	I48JMxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW7MxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IY
-	s7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr
-	0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jqVbkUUUUU=
+	I48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwV
+	W7MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_
+	Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x
+	0EwIxGrwCI42IY6xIIjxv20xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWx
+	JVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMI
+	IF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jfsqXUUUUU
+	=
 X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/
 
-ipr_halt() holds ipr_driver_lock while iterating over ipr_ioa_head
-and takes each adapter's host lock. During removal, __ipr_remove()
-holds the host lock while acquiring ipr_driver_lock to unlink the
-adapter. A reboot notification racing with removal can therefore
-deadlock.
+A firmware-requested soft reset runs in the threaded IRQ handler and
+calls pvr_power_reset(pvr_dev, false), which holds reset_sem for writing
+while pvr_power_fw_disable() calls cancel_delayed_work_sync() on the
+watchdog. If pvr_watchdog_worker() detects a KCCB stall and calls
+pvr_power_reset(pvr_dev, true), it blocks on down_write(&reset_sem) and
+deadlocks with cancel_delayed_work_sync(). Conversely, if a hard reset
+takes reset_sem first and calls disable_irq(pvr_dev->irq), it waits for
+the IRQ thread while the IRQ thread blocks on reset_sem.
 
-The adapter list is protected by ipr_driver_lock alone, as in
-ipr_probe_ioa(). Unlink the adapter and release ipr_driver_lock
-before taking the host lock to update sdt_state.
+Use non-blocking cancel_delayed_work() in pvr_power_fw_disable() when
+called under reset_sem (!rpm_suspend), and guard KCCB stall polling in
+pvr_watchdog_worker() with down_read_trylock(&pvr_dev->reset_sem) and a
+!pvr_dev->lost check so an in-flight watchdog poll skips KCCB checks
+while a reset holds reset_sem or after a failed reset marks the device
+lost. On a hard reset, call disable_irq(pvr_dev->irq) before acquiring
+reset_sem (re-enabling it if the device is already marked lost) so the
+IRQ thread cannot block on reset_sem while disable_irq() waits for it.
 
-Fixes: f72919ec2bbb ("[SCSI] ipr: implement shutdown changes and remove obsolete write cache parameter")
+Fixes: cc1aeedb98ad ("drm/imagination: Implement firmware infrastructure and META FW support")
 Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
 ---
- drivers/scsi/ipr.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/gpu/drm/imagination/pvr_power.c | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/scsi/ipr.c b/drivers/scsi/ipr.c
-index a68ec85a7780..aca40dae9513 100644
---- a/drivers/scsi/ipr.c
-+++ b/drivers/scsi/ipr.c
-@@ -9711,12 +9711,11 @@ static void __ipr_remove(struct pci_dev *pdev)
- 	if (ioa_cfg->reset_work_q)
- 		flush_workqueue(ioa_cfg->reset_work_q);
- 	INIT_LIST_HEAD(&ioa_cfg->used_res_q);
--	spin_lock_irqsave(&ioa_cfg->host->host_lock, host_lock_flags);
--
- 	spin_lock_irqsave(&ipr_driver_lock, driver_lock_flags);
- 	list_del(&ioa_cfg->queue);
- 	spin_unlock_irqrestore(&ipr_driver_lock, driver_lock_flags);
+diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/imagination/pvr_power.c
+index c7c160913..62ddbee42 100644
+--- a/drivers/gpu/drm/imagination/pvr_power.c
++++ b/drivers/gpu/drm/imagination/pvr_power.c
+@@ -96,7 +96,10 @@ pvr_power_fw_disable(struct pvr_device *pvr_dev, bool hard_reset, bool rpm_suspe
+ 	int err;
  
-+	spin_lock_irqsave(&ioa_cfg->host->host_lock, host_lock_flags);
- 	if (ioa_cfg->sdt_state == ABORT_DUMP)
- 		ioa_cfg->sdt_state = WAIT_FOR_DUMP;
- 	spin_unlock_irqrestore(&ioa_cfg->host->host_lock, host_lock_flags);
+ 	if (!hard_reset) {
+-		cancel_delayed_work_sync(&pvr_dev->watchdog.work);
++		if (rpm_suspend)
++			cancel_delayed_work_sync(&pvr_dev->watchdog.work);
++		else
++			cancel_delayed_work(&pvr_dev->watchdog.work);
+ 
+ 		err = pvr_power_request_idle(pvr_dev);
+ 		if (err)
+@@ -217,10 +220,13 @@ pvr_watchdog_worker(struct work_struct *work)
+ 	if (pm_runtime_get_if_in_use(from_pvr_device(pvr_dev)->dev) <= 0)
+ 		goto out_requeue;
+ 
+-	if (!READ_ONCE(pvr_dev->fw_dev.initialised))
++	if (!down_read_trylock(&pvr_dev->reset_sem))
+ 		goto out_pm_runtime_put;
+ 
+-	stalled = pvr_watchdog_kccb_stalled(pvr_dev);
++	stalled = !pvr_dev->lost &&
++		  READ_ONCE(pvr_dev->fw_dev.initialised) &&
++		  pvr_watchdog_kccb_stalled(pvr_dev);
++	up_read(&pvr_dev->reset_sem);
+ 
+ 	if (stalled) {
+ 		drm_err(from_pvr_device(pvr_dev), "FW stalled, trying hard reset");
+@@ -521,17 +527,20 @@ pvr_power_reset(struct pvr_device *pvr_dev, bool hard_reset)
+ 	 */
+ 	WARN_ON(pvr_power_get_clear(pvr_dev));
+ 
++	if (hard_reset)
++		disable_irq(pvr_dev->irq);
++
+ 	down_write(&pvr_dev->reset_sem);
+ 
+ 	if (pvr_dev->lost) {
++		if (hard_reset)
++			enable_irq(pvr_dev->irq);
+ 		err = -EIO;
+ 		goto err_up_write;
+ 	}
+ 
+ 	/* Disable IRQs for the duration of the reset. */
+-	if (hard_reset) {
+-		disable_irq(pvr_dev->irq);
+-	} else {
++	if (!hard_reset) {
+ 		/*
+ 		 * Soft reset is triggered as a response to a FW command to the Host and is
+ 		 * processed from the threaded IRQ handler. This code cannot (nor needs to)
+-- 
+2.25.1
 
