@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499150;
-	b=x83TyZ3eqiSu11thHfSNHgi+I8Q2zcuPvCzH4rV8mNu4FLEsPNt1yORzvQUiVhTUbq9x
-	 UZoWLZ1fLn7DT3VYG59lcxpsZ6UgRWIGhNvmg40p+KNRXsTCSFwiEt3NuIehgJBStAMo6
-	 ThJTU7G59EO4tEFLzea97LyimxNNcWr14QctX8xOFiHjf2B1q58NFolg4o17FadNlwjFY
-	 Un6V332Ae46xSlw/aUEL5pbBBtQeNPTViWpDequ+YS4G+2jmJY4r1rP4bFnGp0R/uAvk2
-	 8HV/npo5xCv9HzrKHFyZianfNh5+KyZ0uUV3/7bkICwdGDe9sqRNS1Y7MPD9J/x/alQ==
+	t=1798499270;
+	b=dbJk1ZwsVl4/OyXiQ7KdM8xRuZVds87Z+QJQM7juz2/xIhb/q7eOQqRwdazlgtOFzdWp
+	 EkUJU3YXjsC9tWMbVPh2FYY7xZhDhJ8IAZoCsTnrDyrkw2JrlG08bYATEPcCTnWfM38d/
+	 ydkonCOaLuxBKIzit4vjPwtYZOxFSUdVCzJz2sub1Y5raaOfnN1Ol+TpUpt73XwhUcKvj
+	 HxLjEaQDHBtKf0uYPiLmg53fdd/fy+P1xcNE0GIRaoUbr4YgRUQjHg0sTLt45RPhdeFmX
+	 /aZpxaBL1RQWTY4G2wyrQ2CmH2NbVkHdjLINbk7rlKIVGDw4wIf/rmbEPRs3kWwyeDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499150;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=s5c/AQboVv0MXdTi3kbxFkrJ4GR7/oj2s777CZtBFlg=;
-	b=LotK05wPwZ4GQOuuhfWul8TtM21ZgnhyhTvoGtMi0M0wukJmUR0kx8v1LIgySdrjdjz8
-	 tCrhj0Kvy08Qg9Fy8wHvajyGKB6CoXbq5rc6ocM1biCiLaauVdyAVfvjd/3tcMF1H7hlv
-	 YCh2ymoQ5BNFDEHfg1UDUAdVxK/rIIkXdM9PSXzzaDqNS2xUfAGHGem4At3uiF4b1Oejt
-	 y4gnLtmpbFmqtWZClVdePIckqq2hmIfAmFaxzp+hOUmmMQ2W06Y1QY806qGuN0V097o68
-	 sJuD1MtMb+/+Ws4JoDJjkvUeR8ePVfVwjTC8aHU92WYqMSpTgMEoZAtyKC2uNp3FuMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499270;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=ZLsVR8uX+nHJftix0Afp0DMeBkC7GoyU5whAkOKbtEg=;
+	b=fuyndxF16GNtfZ3c99lGzUef/QoQJ4wsopQmQv00fXGv4qOt7sierzDhUEYRZMikVkYt
+	 GcmnSOivN7Kq7Yt5HyARO0snEcnFPIc0Tu0xkFziCtPg36GoNcD818e5Eh9i/0Y+s9Aak
+	 LxvOzxFGVVeyin7J1nbf39uFUDj5BrPtweehMSUMTVyOmhiQfVyepS0JTt6OPM6mweLsT
+	 sqhFECArH2blU9KPGjwhG5JQ2HDlbvInIdANw9vs0ov7mlEw+Mmx6Tk8a14oiLKuDKTDw
+	 miaqMa0OJ7pOt5kdSCwFFgSI9SbBTK5VLMIDNiK6+QfueoSMKjXNh9hNblSpeA37jKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJgdYgud;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=eHr9tbt0;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AF2D606A31F;
-	Mon, 28 Dec 2026 23:05:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F00606A31F;
+	Mon, 28 Dec 2026 23:07:49 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJgdYgud
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16C681F000DD;
-	Mon, 28 Dec 2026 23:05:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499150;
-	bh=s5c/AQboVv0MXdTi3kbxFkrJ4GR7/oj2s777CZtBFlg=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=oJgdYgudc0S+jwUicHu3Gx5H4lPCOEpBSMpd9k2FaWiM6P6aatbqt8LyDFUOXhi/+
-	 0MevYXvHv8Ye6JpCGZlvqz3qRK2NsuM5hl8AoXJ+7zWbGhWCGXj0IYMXnFRI7An29R
-	 K6ro7To3ZxmBEPNZ1EuQmQaCAn/QCwG97eOOsu1wWALZ3DPPP75d6l2uGBVXzCgToz
-	 fOqr7K6hBbKfbuFwuzke1YK1j2btnAYKUDsyzzIGKCGfVTA8k90lza3n4oUNHUeG+5
-	 HbSiqts+3ayKPPxR6TVjNdyV+O+gnDynAWoesoJcDwkIZ4cXwlU3GU5fr5Np5FHtLI
-	 qDiRH9ctTOJqg==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 5B8E943636D3;
-	Mon, 28 Dec 2026 23:05:48 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Rich Drewes <drewes@interstice.com>
-Cc: lgirdwood@gmail.com, Vijendar.Mukunda@amd.com, 
- venkataprasad.potturu@amd.com, perex@perex.cz, tiwai@suse.com, 
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261226211214.35257-1-drewes@interstice.com>
-References: <20261226211214.35257-1-drewes@interstice.com>
-Subject: Re: [PATCH] ASoC: amd: yc: Add DMI quirk for Acer Swift SFE16-42
-Message-Id: <179833488957.962067.15959467184646159765.b4-ty@b4>
-Date: Sun, 27 Dec 2026 01:28:09 +0000
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=eHr9tbt0
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=ZLsVR8uX+nHJftix0Afp0DMeBkC7GoyU5whAkOKbtEg=;
+	t=1798499269; x=1799708869; b=eHr9tbt0Q+4PgOtFYHsOFMURwR2SDKVn2YbjWlWR5FCn4Wg
+	0aksTCeS2IG6ewVTtsZ4s+hSZdhOGoYHTw+2LMD2vv3EeMoNNJZhrxccqr/C2k/Mt4IsKBUJ3v3a2
+	FJQ+Ct7RfDuGTL3QrchzNqu+rGrbbskzZQIj0RKie87Tu6XOeghO2RneVCAOi6H8PXkdz3fxmaNmZ
+	yFGUnNKFfHnY/wLo6drglYLmOcpyklwhuD244VgWmt2+1OLo/NLPQPZcY5thkzeg0O4jsJv5hEJXp
+	I32liLFVyc5zgKThfZanUNEHiof+B2gVT+9Z/2lQNUBcpKk67rvEuMJScTZrJpzA==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xiJof-0000000FrUS-3zQv;
+	Tue, 29 Dec 2026 00:07:46 +0100
+Message-ID: <310ca2a01ba43a15d1742e617619424c201ebdc4.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next v5 12/19] wifi: mac80211: apply SMD
+ indication and ST sub-states to STA
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 29 Dec 2026 00:07:40 +0100
+In-Reply-To: <20261202-smd-v5-12-1b020be65c7c@oss.qualcomm.com> (sfid-20261202_112935_880327_F86BEDB9)
+References: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
+	 <20261202-smd-v5-12-1b020be65c7c@oss.qualcomm.com>
+	 (sfid-20261202_112935_880327_F86BEDB9)
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,46 +70,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1121; i=broonie@kernel.org;
- h=from:subject:message-id; bh=9uzIYVdVC4+ubI2bLb1lEBSwsD0ZkwKVXLR8uYC+AsI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNXvvkh61ke2o9q6zy1sLF7xeURr69KrY6Y8qNdarTW
- WR/XatV6yhlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBElBsY/qeY1Rxa7+LC6nyY
- VWq17qTygNhqTa7asL5nLetuuxhP+MPIMFsuuFC0/Ws1n+CmR+dkz1v4veONPlBmHj3Bp1DgilA
- YEwA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-malware-bazaar: not-scanned
 
-On Sat, 26 Dec 2026 13:12:14 -0800, Rich Drewes wrote:
-> ASoC: amd: yc: Add DMI quirk for Acer Swift SFE16-42
+And actually ...
 
-Applied to
+> +static int sta_apply_st_state_flags(struct sta_info *sta,
+> +				    u32 mask, u32 set)
+> +{
+> +	bool st_prepared, st_executing, st_dl_drain;
+> +	u32 st_state_mask =3D BIT(NL80211_STA_FLAG_ST_PREPARED) |
+> +			    BIT(NL80211_STA_FLAG_ST_EXECUTING) |
+> +			    BIT(NL80211_STA_FLAG_ST_DL_DRAIN);
+> +	u32 st_flags;
+> +
+> +	if (!(mask & st_state_mask))
+> +		return 0;
+> +
+> +	st_flags =3D mask & st_state_mask & set;
+> +	if (hweight32(st_flags) > 1)
+> +		return -EINVAL;
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+isn't this static and could be in mac80211? You _should_ consider the
+station's flags as I wrote before, but this part is something you could
+do in cfg80211 first?
 
-Thanks!
+> +
+> +	st_prepared =3D st_flags & BIT(NL80211_STA_FLAG_ST_PREPARED);
+> +	st_executing =3D st_flags & BIT(NL80211_STA_FLAG_ST_EXECUTING);
+> +	st_dl_drain =3D st_flags & BIT(NL80211_STA_FLAG_ST_DL_DRAIN);
+> +
+> +	if (!test_sta_flag(sta, WLAN_STA_AUTHORIZED) &&
+> +	    (st_executing || st_dl_drain))
+> +		return -EINVAL;
+> +
+> +	if (st_prepared) {
+> +		set_sta_flag(sta, WLAN_STA_ST_PREPARED);
+> +		clear_sta_flag(sta, WLAN_STA_ST_EXECUTING);
+> +		clear_sta_flag(sta, WLAN_STA_ST_DL_DRAIN);
 
-[1/1] ASoC: amd: yc: Add DMI quirk for Acer Swift SFE16-42
-      https://git.kernel.org/broonie/sound/c/06005d80fd29
+You also never even really check these flags, the traffic filtering
+using sta->st_state, so maybe we don't need them anyway? If it's for
+debugfs we can expose st_state and it'll be simpler to use?
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+johannes
