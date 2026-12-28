@@ -1,103 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798426036;
-	b=gQpTQP+EWt5LBSwFNQJKq93LjiXxM8h3MMirtX8MsUHeIXhUhm7jdW6QjOdK8ZezyYdP
-	 2zROQDApn7DySJSzg1gy2vuGXS8mGtBA5CzF5prUsuy3NKF68PsHX5giYKWNuyNJBUzwe
-	 VESYVI/9jAu1WSabI9yKwHfkSGVAwPkFc4HMc187ZZg4O7TnhMYmJTanRVrhmR5+l4rk4
-	 r1cnFL6Ig4l/OsIJOLkeUWQX9mBIutYFF03rXHx1o016xTkpGPELGP5M8i4BKsYT99Ja9
-	 bwN5okM8o+Iq/GhCf9GlcfCuCaTsYWg4GDg2xWavmn8Px+3ZlkTMG7jisN1jevigglQ==
+	t=1798426187;
+	b=srIcWx6aBxHf9kMRHxIpe776mny4okXgUzFuxj6ihPZjlVXUB0K0XcwiFXiuEZBbG2q9
+	 DS3mKpn1ntLjMZBAvDvZ2CVIGJogR7muVvwmtTkSrvKg/Ns3qlsINql1p3DMzTeKIMYxu
+	 DiSX28Xqp68e5iqaihKzNgQ0xV8P32mPAt7X15tRI56A6ZEx9LpubpgWtQoafT2tcMaQ6
+	 jhf3qyvKQe69QYrk38y+PW61itHNWdXv2/6C7ZB68y4lf8aj9k1rLmmGcrWTshENXFCb/
+	 obX+1aajd1L0UN27LWwduWKQ7kTJGpl7UEqZed3tA+yQUpO/jLDvN7SsRESKyDVBPdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798426036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798426187;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jc2zE6M4eg+dhHgS8LgagucLW8NBKfPN5dbZ+CV8fuo=;
-	b=qFL9Uu0lWDYUdWbSEsHQ9soiE+Cg76P3/ghwg6Sy8waSD+aDQx0cH0C6wqyMmBFWc54d
-	 mHRK36/PQIyUYwXDWANl5yh0ZmyyvgbO80hh/XWGgJ1KiK0fiGxuU7ly7b2mFqOIkBqDq
-	 R6jJZmj0i/eAm455ogs3f4KQiy4gnXGYqB8SJE9hIGCHZW9msuiv1zv6dOUpgakUlCb6u
-	 iX5JtpdnOnvcFM2C0xBovAax+6q2Ca7PKg5UsF/CfL/oxNaH8Lge41hswT2a+uuVCh0Wi
-	 rPZPghehJwpAG2rlduO1aUWaCUv5fCQkJHY05Y9kuG5LyoxceuQ+C4HwNSPTMbOkk0w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UlBBbDteGskB8VPcza3jxR0D/8gEABvcwG9XWFAwSyA=;
+	b=SINwDqy4MgtlTVK+fFE8lUmgJF7uZoxggFkv48okqPF8LXbziGf1/uP8BEKNorc3t28v
+	 mB6vYJ7Da0shAJrznQgg++2aFnNA2D+2uFALsyP3WNg9bdKXBk/Y/6owLEIi54soLVPEy
+	 F8+tdoFK+xXh4/iu++zzQxvns3P/VmJW1YUDbmy8C2Lp15IAt3X+4y5z2u63flOZR3OUw
+	 P93xr2FJFrINMeZz1ZH7NECp8I41ZNjml6ALNbi1SWAvio5pnNh7X3+fAGlgbfe4RpOUS
+	 qIwGKPyy1jx2fwTIrCozxIQLYq+yn0yvS62CaZvqgeAdKwrH5MD+g1SNz4ccOFA+rDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Asg4Yndt;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dmarc=none header.from=beyondclick.com.br;
+	spf=none smtp.mailfrom=beyondclick.com.br;
+	dkim=pass header.d=beyondclick-com-br.20260707.gappssmtp.com header.i=@beyondclick-com-br.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WnSXHfWj;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD74606A684
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAD74606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D022606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:49:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D022606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=beyondclick.com.br
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=beyondclick.com.br
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Asg4Yndt
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f7607efdb3so42867905ad.3
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:47:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=beyondclick-com-br.20260707.gappssmtp.com header.i=@beyondclick-com-br.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=WnSXHfWj
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b7839816d1so5696176c88.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:49:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798426035; x=1799030835; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jc2zE6M4eg+dhHgS8LgagucLW8NBKfPN5dbZ+CV8fuo=;
-        b=Asg4Yndt6yvH03FvlFOVBVO6Skkc+TklJT++0rVimThSfh88Sa9NbeFukuP/3Gt4Ew
-         YrpDYTbxL9UtX0mwG+gqCD+1ddrIS6hnxfTlgIlFlP0IN4lLMho45I9s5zOrxLp6LVsa
-         aNk5Ey8UWHBRgwxrzIZxRtpRiPGSGFlz9pnTRazDlmwL46v20ghCYMo1EfSAfTOBYK8K
-         D9kr02qj99n6GRdTj/rX4gc697ck5OqsupIVDZUPa87WyQHMz9pkngzxLPd0tgG3ZdnV
-         qiEJ5oJMGsPwsX37+lUgI0Wyz4KcUZemCM5Kx56qDMu4llAnX9rLKb9QrJ5JDKcJZhfZ
-         5pZw==
+        d=beyondclick-com-br.20260707.gappssmtp.com; s=20260707; t=1798426185; x=1799030985; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UlBBbDteGskB8VPcza3jxR0D/8gEABvcwG9XWFAwSyA=;
+        b=WnSXHfWjXcyBs3bwCBd4YgR3dlJ7frVngTYtdJUL2I+0hQroSGuG/H9xkykAgYv/wk
+         SRfG1d4znDMlbCNYeaSGVv2oaZLp/vwe+R2bLjOE/5+DK5aUF7GVw2oFNE8owOyyw9KV
+         ScFAcSP8kjVdoFTNokATvjtSM5dXqB5AQaiCSJnHCwIWc3cDhmrjbrsJU0eFC7CqkYwp
+         CNhfV2nq6GfoZ8NBWXiWC16n5t1eF/zCYaJwoDT1v/Ku0w2UVjLQ7A9+uAG0bf5G+QwD
+         Y8ldTIwq4Nyyg/kJvh1uov1pm5x+uqm6ZglywteUOmBGSUiUaSbBRJdjP6EfgkdbMb9i
+         kl1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798426035; x=1799030835;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jc2zE6M4eg+dhHgS8LgagucLW8NBKfPN5dbZ+CV8fuo=;
-        b=BDwF2kHcw5dSSyyG3XjttnEDalP1IcOolrYFwsHYIDFyiW60M4MKVk8tsaisxjtQdA
-         vo/EeZz1B86mHnF4P/COogjb/f18Nt+ds1BFP8rkNWk3bgk0wdviZI8Ri+IZ903P9q8G
-         9wXdyrXJSdEEMMIt4aW0499BsvdgzI9DP2QrqdBniDVzAqfVX2kPpsE9YYM6H92k1wIp
-         Ww22LZhqxDB0IkttFgcQMQz5huykcY11EX59TpBYlPhK5slA8sSOYfc/3BjKrGACpAIE
-         b7dgPQyEAeY2MWHw5MABiY6sh0SFmqbu2DPNmAEhSsA40+ZhvyHV3wVAQN7W95e4Dwj5
-         Y5Yg==
-X-Forwarded-Encrypted: i=1; AL+hErEcxiOjNt6pBQ/kuO/Jq/BZ0oC/CAhZ5/6fan+g6VDgBM9bqxHTQ13AThan2E1dr8IrpApg2V9KhJn1214=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9KZQ72dcgAJ8PGvs8yYAGrR4iA+5KYyNUMqce0NsmhtC+6Qa9
-	UMEc60ft5ZT0yZYcv01Cgz4zZRsEXSY+es6EmclzjHsf4b9Ie4QhWSj8fTlfBi/JTAU=
-X-Gm-Gg: AZFdTZfMwvEFjEe/chy2eM0VcU2vaA1tL7c3i5K9LFrEUz43PFJ7LoeVGkROv4V+4YB
-	NQ7vn7adfdB7hWt+yOTacTpfSQLA3VlLBC46nGQYBAap5T2NuRO3mSGlxaacpq6NjvW5RdgID3g
-	Bp6paYV5H1xaRkVEbcrcXZWAZXtQ8pVAVFmjT2nwKOA+OptZltkM62Ul9CIv/aQPgW9EzKpVYlD
-	9sHeQFjmvQGVZEp8aG4O8I44enrI0RVrsj9g+7b9/SQ4vFdmt5gZt+fdirdO0AC19UpgZvOu/uY
-	eXeNbqKLFxSVJQv9NeDT1B1s8BxOKm6/HyzK4mgYXuAXDRl2KPz686B4K99AexowQctacRnPifm
-	yBEVlE9BTutmNpexYmizFVVm7luoeqtAvFQgZuKHSiGOj0JK2GUeaeVWJez/dteGXSMyA4T14//
-	6jUKJuDNh6yalIrpRkzOH2URuzFzhTlwwemaIM9745Zar4LJ2SXdBReP+c3cfzWONA7Ok6w/+CY
-	/dNFaKNNJe6t3RoDjL0naRBJKlpHlT16wr7caxmSCuyvwS/CNS8MbRnzzkE15mNNVKz2Zy5AjfJ
-	c3137K/DSBz8JWHL8BKoOmkO94Tiix9mDwlOnrEBBMNadyycYKC1RGmNnZMGdpR+UIQXGeHqJnU
-	zr6OJg97O3Di6epUckmKNOLCfwiGmm+8sRAE=
-X-Received: by 2002:a17:902:d4c3:b0:2f7:296e:9fd8 with SMTP id d9443c01a7336-2f77238452dmr161777825ad.48.1798426034985;
-        Sun, 27 Dec 2026 18:47:14 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.254])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7882f4b09sm99686275ad.33.2026.12.27.18.47.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 27 Dec 2026 18:47:14 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu
-Cc: alex@ghiti.fr,
-	anup@brainfault.org,
-	atish.patra@linux.dev,
-	oleg@redhat.com,
-	linux-riscv@lists.infradead.org,
+        d=1e100.net; s=20260707; t=1798426185; x=1799030985;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UlBBbDteGskB8VPcza3jxR0D/8gEABvcwG9XWFAwSyA=;
+        b=sgGm+6AuduVl7PbQSOnu2Dh/8V3pRINwbhvEtYY1lZySBl/LD+mvMN5uWRczPXAbcD
+         Kr4EgbmFZSMNHj8E6ZRRxlK5Z3CNlumoUeL576Q460+yEQpG6On2i2Ru4rq2NBS4vdfr
+         4JjcvunOAWMItUVvrwLAqi3ns2j3xyH0jszLTqX+Jl1hNPpZH/Y0+C0VblMN83lBBZRw
+         3/E7Mw4HlLr+ITePUaHiMmViZn+IR7QSKNRQJ6H2FesaTeVyktxerpJbPlpD25sNxdgc
+         EZpLCA88jxCPmCFp8K4HUbgUjH08zou+lKeW2j7Bmj71sOtgTJIlw56v6gOCEv2FXSfJ
+         eKwg==
+X-Forwarded-Encrypted: i=1; AL+hErGUwdvR9oXF1sB5aBaLN6EIsdFXI8p9FmgZhiE+xJEG0j3V3PjNnpLtDvuRAPlBxUjQfJ8yDyXsMAhSuVI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAlHHyn/wIkcEQiZn59Zs76V4l9H7DhD2mSLBLCMudGLAh5ZF0
+	yJL28qZzdsAhLEofB5IDUnM1fiDRnZG5NSS7BYD+19UaCUc4sKSPAtVFApHK4zMtfA0=
+X-Gm-Gg: AZFdTZdd2yH74Ph1KJETyVBZ3WAnoamHMVRtmpDZ1KWZyhCJCYuG8AYqdhHi/lX7CT7
+	hDULLfLkh0L+hrmlx9G0v1ZgrB83+v2o/1xqyTdWNvT4RobcIjRssMi3oNNrZalPunJvNCyWBD3
+	3VGlIsGRVcNhDlz42Hw0vvsOSTs2XFzrydr6b4bfvIKtqmmOLZvpHovMqbTHlz44YoiGPoklWTW
+	HSC6GCo/RQFgXq7LMqlyMo5IEiRvDLBVRNZeg4ntjiDFnQMIb84D3yNuRT6r+PQR9f8iHSQN9iy
+	JkwKwUxjFw4T/7ryNIxyQQoWzHrdMePr4+gFY/gQiFb3oBdGTpgqBHusR4ABg0E8tb4pbzTplM6
+	F2LYJ+V1o4ZC5QEfbgvQzXaodut76SOqaQ6n/FPxvisPtPD45p9aJe2M/ME1e6N57vnfjl+iDv2
+	rXqLYrIAOOhzegJ6CdVA52QQOTYJNeAZkIWJy2FYBE9o3VIt09isWlJAJpQmq1eqnwEdLZebr3K
+	JOce1NeDMSkpZjAG8xBVYOcAaXV5r27mP/mZnlwx+cLGdXxhr1BRdZ4CKcqtliSqzdllRGSWwPd
+	hOBAmFgqHVC7Z8UfuUV2q0PxomlHsA6YB1UbuT5LfHAsE/hnzFTp9qhqCHA=
+X-Received: by 2002:a05:7300:d505:b0:38a:bcd5:59d with SMTP id 5a478bee46e88-38b27967c3dmr28478474eec.20.1798426184851;
+        Sun, 27 Dec 2026 18:49:44 -0800 (PST)
+Received: from HAL9003 ([2804:14d:5c7c:306b:1a50:81bb:ff87:68fa])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm77050037c88.9.2026.12.27.18.49.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 18:49:44 -0800 (PST)
+From: =?UTF-8?q?Antonio=20Carlos=20da=20Gra=C3=A7a=20Mota=20Dur=C3=A3o=20de=20Souza?= <acdesouza@beyondclick.com.br>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	Yunhui Cui <cuiyunhui@bytedance.com>
-Subject: [PATCH 5/5] riscv: fpu: Skip FP restore when the task still owns the registers
-Date: Mon, 28 Dec 2026 10:46:33 +0800
-Message-Id: <20261228024633.96310-6-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261228024633.96310-1-cuiyunhui@bytedance.com>
-References: <20261228024633.96310-1-cuiyunhui@bytedance.com>
+	Werner Sembach <wse@tuxedocomputers.com>,
+	=?UTF-8?q?Antonio=20Carlos=20da=20Gra=C3=A7a=20Mota=20Dur=C3=A3o=20d?= =?UTF-8?q?e=20Souza?= <acdesouza@beyondclick.com.br>,
+	stable@vger.kernel.org
+Subject: [PATCH] HID: multitouch: Keep latency normal on close for PixArt 0x1336
+Date: Sun, 27 Dec 2026 23:48:32 -0300
+Message-ID: <20261228024832.39838-1-acdesouza@beyondclick.com.br>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,77 +99,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When switching from a task with FS off to one with FP enabled, skip
-the restore if the incoming task last ran on this CPU and still owns
-the registers.
+Uniwill touchpads have a built-in gesture to deactivate and reactivate
+them by double tapping the upper left corner. Commit ec3070f01fa3
+("HID: multitouch: Keep latency normal on deactivate for reactivation
+gesture") keeps the latency normal on close for the PixArt 0x0255 and
+0x0274 touchpads, because the gesture stops working when the latency
+is set to high.
 
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+The PixArt 0x1336 touchpad (ACPI UNIW0001) in the Avell A60 MUV, a
+Uniwill design, has the same gesture: the firmware consumes the taps,
+sends Super+Ctrl+F24 and lights its "touchpad off" LED while the
+Surface Switch is off. Once userspace closes the device to disable
+it, the driver switches it to high latency, and the double tap that
+should reactivate it is mostly missed.
+
+Add the device to MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE.
+
+Tested on an Avell A60 MUV running 7.3.11, over 10 deactivate and
+reactivate cycles each, with both of the touchpad's evdev nodes
+closed while deactivated:
+
+  - unpatched: the reactivation double tap never worked on the first
+    try, took 6 tries on average when it worked, and failed all of
+    10 tries in 4 of the 10 cycles;
+  - with this entry: it worked on the first try in 8 of 10 cycles and
+    within 3 tries in all 10, about as often as the deactivating
+    double tap.
+
+The investigation (HID descriptor and feature report probing, evdev
+capture) and this change were done with the help of Claude Code
+(claude-opus-5-5). I reviewed the change and tested it on the
+hardware myself.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Antonio Carlos da Graça Mota Durão de Souza <acdesouza@beyondclick.com.br>
 ---
- arch/riscv/include/asm/switch_to.h  | 18 +++++++++++++-----
- arch/riscv/kernel/kernel_mode_fpu.c | 12 ++++++++++++
- 2 files changed, 25 insertions(+), 5 deletions(-)
+ drivers/hid/hid-multitouch.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/arch/riscv/include/asm/switch_to.h b/arch/riscv/include/asm/switch_to.h
-index 5161d23b96292..7509db44515ba 100644
---- a/arch/riscv/include/asm/switch_to.h
-+++ b/arch/riscv/include/asm/switch_to.h
-@@ -27,6 +27,7 @@ void __fstate_save_restore(struct task_struct *prev,
+diff --git a/drivers/hid/hid-multitouch.c b/drivers/hid/hid-multitouch.c
+index 9587465c1..5041d7be3 100644
+--- a/drivers/hid/hid-multitouch.c
++++ b/drivers/hid/hid-multitouch.c
+@@ -2680,6 +2680,9 @@ static const struct hid_device_id mt_devices[] = {
+ 	{ .driver_data = MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE,
+ 		HID_DEVICE(BUS_I2C, HID_GROUP_MULTITOUCH_WIN_8,
+ 			USB_VENDOR_ID_PIXART, 0x0274) },
++	{ .driver_data = MT_CLS_WIN_8_KEEP_LATENCY_ON_CLOSE,
++		HID_DEVICE(BUS_I2C, HID_GROUP_MULTITOUCH_WIN_8,
++			USB_VENDOR_ID_PIXART, 0x1336) },
  
- void riscv_fpu_invalidate_cpu(void);
- void riscv_fpu_save_and_record(struct task_struct *task, struct pt_regs *regs);
-+void riscv_fpu_restore_or_reuse(struct task_struct *task, struct pt_regs *regs);
- void riscv_fpu_invalidate_task(struct task_struct *task);
- 
- static inline void __fstate_clean(struct pt_regs *regs)
-@@ -91,11 +92,18 @@ static inline void __switch_to_fpu(struct task_struct *prev,
- 		return;
- 	}
- 
--	if (prev_fs == SR_FS_DIRTY) {
--		__fstate_save_restore(prev, next);
--		__fstate_clean(prev_regs);
--		__fstate_clean(next_regs);
--		return;
-+	if (unlikely(prev_fs != SR_FS_CLEAN)) {
-+		if (prev_fs == SR_FS_DIRTY) {
-+			__fstate_save_restore(prev, next);
-+			__fstate_clean(prev_regs);
-+			__fstate_clean(next_regs);
-+			return;
-+		}
-+
-+		if (prev_fs == SR_FS_OFF) {
-+			riscv_fpu_restore_or_reuse(next, next_regs);
-+			return;
-+		}
- 	}
- 
- 	__fstate_restore(next);
-diff --git a/arch/riscv/kernel/kernel_mode_fpu.c b/arch/riscv/kernel/kernel_mode_fpu.c
-index c172d0344ec22..31b7675359b44 100644
---- a/arch/riscv/kernel/kernel_mode_fpu.c
-+++ b/arch/riscv/kernel/kernel_mode_fpu.c
-@@ -67,6 +67,18 @@ noinline void riscv_fpu_save_and_record(struct task_struct *task,
- 	fstate_set_owner(task->flags & PF_EXITING ? NULL : task);
- }
- 
-+noinline void riscv_fpu_restore_or_reuse(struct task_struct *task,
-+					struct pt_regs *regs)
-+{
-+	if (READ_ONCE(*this_cpu_ptr(&riscv_fstate_owner)) == task &&
-+	    fstate_task_cpu(task) == smp_processor_id())
-+		return;
-+
-+	fstate_set_owner(NULL);
-+	__fstate_restore(task);
-+	__fstate_clean(regs);
-+}
-+
- void kernel_fpu_begin(void)
- {
- 	struct pt_regs *regs = task_pt_regs(current);
+ 	/* VTL panels */
+ 	{ .driver_data = MT_CLS_VTL,
 -- 
-2.39.2 (Apple Git-143)
+2.56.1
 
