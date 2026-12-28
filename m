@@ -1,105 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798479935;
-	b=CxTE9yGcpch2g4aHKSQyoG55kSGD+erdwQYLlV9NP85GAnDDSh9pN3OGkqdHL9wRy0aP
-	 ax/v53V/PrMvSMY8fFThoPzpd6D7gt+7RWG9UFAH47QbCqY4NJ4KyblO8j7LxqvgD43V8
-	 jcJMR121mzXckAux0YU6sSZ+LSLPYYn+LnwfvsUT+5uqfETsKRrFGBKI2Trg2yumkgBO5
-	 kRgWY3wyRmy8BKn7iav0AivhhVZwY0YvbjSqIa/Nl8QT5mDkanN3sIBJls1fwp/NSNXwU
-	 YdcTJcgsMb/dERR72rlQ/m5WQBDJMW6RMyexUIDQpd7pyZzAvZMnQMNzfeksBdJaoFw==
+	t=1798480185;
+	b=zI+X76xv93RG0rCmIHWoBYz5LX3YvfJhSJnrf2Y8xU2/OyXcWR1r4m+OTsZTUmhM9dN0
+	 IzGTToSmkgyEy3+zfuT/owAGp/7aa7YU6CbctTCqfoq2rpbGTmZYjH1fXjy3XVBJ6/bBR
+	 BmmdPqSl+D8rH7ePRGUkSU7LpZnkBx72RHD2CN3tr52Lop306xSOW9u6qM7oEw9X17+CB
+	 7pWUotPui3PdjVM7SL1HNMdcd/JzqKP2aVl9967IS1rrcjBk3AQoC4vdqrsuEkz2lqO5a
+	 yHH6NMQ1fRJ+thVbRef46C54SlN0XVa+UKMYTP0arIcg965CfvpPwMdo/VH5epSTV3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798480185;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RCx3bxKr2X1s4UXUfUTe/FgfMTbySgZ43oKKzUEER2A=;
-	b=4wimuFb8RVVF1uQStLhhT2yf3blM0kgNYPf3l2d6/zifmEJjVuYiZA2ZgCAkWKwCxHCG
-	 Zpu/iWq/yMbvHXbNDGzolPLV6bFo9jLHyi9vN5LHe/Mw/v6uCf1wptdvS2OpMw5z1KeJi
-	 i5aIBtyZS7HveYq+amxN99W8sKy/I6MaW7uoYuDHBYzctky2d3DWx/bh98ORPlRkZLGtg
-	 +60TOktvoofrWpiiRIwCbCGIV5slsQYkhbc0pEm84okWZIhlW7T7CRBCs9JXp5MvIv5J9
-	 LCNHEvDYgsnyE8bGEKFPIk99cRKeqYIB1JfO6heF4/0kZEKU5/OX07RzeUZyUxbkrIA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eHNEjQ7QqN4U63fbd3JX30Hliz1bM+D7x5gCnnL65Nk=;
+	b=B7UMV+eFh/hnVxCpzjOb8lFLV3+n2Oua6n0mYzFAWPWc6NiKU0KLicaNeQEXRQhvm/s9
+	 UbY1uocjtn7v/Htv6OQmLLcW5iyXJUFNH/Jtb7cR1zwftPeTyu65ICsDakyWY7YcJIm2j
+	 ymH8fbZiquX1+X8nDivLkyHKeQPAUuHCk//lonT/zGoGAm5nLRo06ssZaHQuRDaFrCrCc
+	 9pxDBB8jwfcsGd8vgqkHz0Iv04ftkmiPGlbq9/E+nUETApsfxEUeNRMDhHWoEXY8fsRHb
+	 TtQSaUC4jiaYDz6mPiGI7XC8iiNZ76Mfob2K2bYCy5oJYbOsZkvqPQWcWBijsw7JpzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OSTDZmfe;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOtWzwuR;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 894E2606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:45:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 894E2606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9610606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:49:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9610606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OSTDZmfe
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c598afac7ebso696370866b.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:45:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOtWzwuR
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so3163061c88.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:49:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798479934; x=1799084734; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RCx3bxKr2X1s4UXUfUTe/FgfMTbySgZ43oKKzUEER2A=;
-        b=OSTDZmfeboD7g+QwYl2GaxxZ2iX75BkoT+cuDDuZDY3FUuFUBOohMrksxidZ3VTlSV
-         yqXvZYbeTE6ZGmxFliA5Tw8qEC2FmBfxS4/HOceNcE+w4dNOgUKDEFnAMuAAT7E4nDXs
-         xrbJQNZhLCceREEwG6am/azZ5wB++wpwmLUD4Z6E95WYq7fBSyUnutUimDGFejOVctAI
-         aJCAoxL3SUNyuqq/oDe3iOT7dzOCHDhsH293fQ1U6LxWUI16ujZoj2BSxfUxehJwfiHe
-         foIQODnNCW3fn3RrV1d1vXtmsifmq6tPwNq/XBrvpivx8miFAcWISxGJO3K9W1uqFJ/G
-         QbVg==
+        d=gmail.com; s=20260707; t=1798480184; x=1799084984; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eHNEjQ7QqN4U63fbd3JX30Hliz1bM+D7x5gCnnL65Nk=;
+        b=aOtWzwuRHg4uTjJzt9+4z58dCMiKaLSx1WU7oD2UisGXag6/m0huIGzpbsqgj1+oEp
+         QojGWyjyRTYSvT+k5Hp0Ii9OWtDREuwQEW8T07rNAh1biYh6E9QEWOSJ3/zJjznQ3euT
+         j74a0l8G2TLexN686Q4OyRoqikG0KK1elh4Qvj2YcSCmdFBNZC4aSvfboCcMifOg0/aH
+         aHkP9ST5gjEo/Ts+4UhsJdeaFnRCNvOQx4uTY54tjkWhICfdzWuLNdo55nc7iMHESXHM
+         37Uckwwn2HkT5mefOOb6vDNUU0+fPF/vGOtXqMXRiUKza9w+uBGxg+A1GIn356PfWndz
+         AzBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798479934; x=1799084734;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RCx3bxKr2X1s4UXUfUTe/FgfMTbySgZ43oKKzUEER2A=;
-        b=s8B+N19aepzrc/BAVTvfPVAAh6n/dOYYCKkO2B9CZaU1AXyj/1w58Rfdyhgm16E90L
-         pfSlwjRyKPfnqjaNNR1y6iS4kEhSuCZjOY+erxs5IH8llSKDijUPnVUdrEToMjN6tyXG
-         1CV2RfGJB8+H9awcS6L9xfn3z+EeJYnFYd2zSPVPj5j7T+f2aODWSXpsggRM1VM4Zdi3
-         F+wO2YEp+t5jp+uES0IkDfg9s2jObI7Ui6AG+ZtUEJZR1DKhK2QX24z0AtxmfVYdzwh6
-         ckqepiht5X2zQ6gqdEmkAVL+iuizZ2f+EYlM4F7bxA6b63jRdD4SYs3R1fqOaLbWdT+P
-         mcdw==
-X-Forwarded-Encrypted: i=1; AL+hErF0lPXSqD9ymgNSYZSR7ruyVrIaBSIDeNwBGLNhSN6JTCLHKy8yqfJMewxeoW35kUde1JAxgQOm394yvCA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+4C6Q+PoywwyoS7J+HIbYqbHRn3S3OUgPoihCetWbe1KXje1r
-	hF3NnXmUaCdnqzmTlfpMyXw4BLjc5dWma4yrLXNy2G8kL57CLg10oqMxDiFOnfhLPg==
-X-Gm-Gg: AZFdTZdvXKuUsxIYvhTGn8VcuosXifYzBZBtxCh6YewP9QAIBc3qvB6vEFOW/XejD+n
-	IxnL/+W6aWziU4CPdUGmQH4vmVwqpUoO0YHAEs8qUK2+fFY8tSdy1Sxhx6UA76UM/cc+cKrIuUZ
-	LghEsHNm0mayZWXJCsGVd2uktFGvFT0uUK4rYehq8zBAp3WpwFT7jNZnJmhRIAjKXXatYoyVJW2
-	pcHBFrSGF5pDsXsHHCjm+qsiLBXM1vB+vr9DxUhwakXN0V/77rXYHp8xnCsCLO/ykDzQ4H9mljU
-	kbcxfiTnYlsT6Rs5tdmMnCbNC/vitvpaQ1HHgchFFZMuYA43PWmE0ovn3LLFixhj58C6ainj5Uz
-	piqd3nt5Gbqy14P3IDSTfkeRaZIWP4KTK16zeQ4oICibM/1kMoBcvGzuAumW6FlMkXq+5oVFqoQ
-	BepMwxnqn9if+wydm34jMrH2yNUMi4uLs/8vw/3j1yGntGRgnwpXkoY3nmC63gsKR2ksAybCRg/
-	FmZASlXXFAdm9myhYLNkKe3RurMm7LHPWnXRebHNk8egMciXOQj4iNv7UT4UVeWT1omajdKyBG4
-	ZSKNc/sx6YM56Ni0AzX2HDT6GdMaWPWTz/HbgjGehJ+Z35N0zzGOwnGG8kAxyBQ3bW78ZBQ/hZl
-	MxRQHBfYScoccLfPIV1K57t6unarDsdWHqGZ7U/SQzJQUZMfo2b/L2or4gr3DTsgQH1vI87ABDF
-	1oxYbopu3nUi2MKH1h/kOPz6IQuc6DFVL576tXU/n95a8Ow+/zPmfPiCkN8CeM2TSFSflYQE4IX
-	RKWzKiXaGeG56T+sk71VCcK0wVtNpoK3aWIwdK8HEP81WZ0f67GEvvKqLN4QNQHrwbMWP9UEFXh
-	3nRtXxIqyuMzlQWZ6Z9V0Bhwy/DyW0Q91IQ8REhHguVBDMe+WpK6GWaV4G5d6g==
-X-Received: by 2002:a17:907:94cf:b0:c56:c0e0:900b with SMTP id a640c23a62f3a-c59ea811600mr1211403166b.26.1798479933845;
-        Mon, 28 Dec 2026 09:45:33 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd951383c.dip0.t-ipconnect.de. [217.81.56.60])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a637508sm792708266b.57.2026.12.28.09.45.32
+        d=1e100.net; s=20260707; t=1798480184; x=1799084984;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eHNEjQ7QqN4U63fbd3JX30Hliz1bM+D7x5gCnnL65Nk=;
+        b=Q8ldEMVpbqcnSToLYPPFUxSzc5RJF2YHEA6/x0hKGSyD+Bv0ObILPiCKNIc35q+TtL
+         HMVZIDmd8u+apSq0Pah9u8OykvVMqOte900M4fe1iBYD9wig9kgXUuWQ+yM8m11DMJ72
+         i5RnJUypjtpRVT6ipQWp44Lpra/SAU83HB0BRWT+FYKut2ZFaquKia+DIwDX7vDKTda/
+         2jWJMuKfgy1Ch6ODIyEnysC22FwqExcWOiMW0txE9UZtxEF7x7DSRNJJibcx6NRPelZx
+         tAVNnqIyygEoRpMeoiVtwCHPyzndRaxCiNNJNo/sGp1X/p95oRuwo/FtubQgTTsS7+TQ
+         CiDQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZQ/wX7uIh3Hhw7j3JxNe3S3oM5IRKXR8xfBD1ipbAjno5NDANRr2oXkxS7MZVWgOBZOEzoyRAyNDCi10=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfiiEpJ4F5hph4bx0KIzgBnWaJ3xQz+Beiz05T5NfDhAs30/ZQ
+	jljTBN8AKZM9x3+kaSbiCRRAWm2A16jQwXVApXX/bwCABm1I28m2oqEL
+X-Gm-Gg: AZFdTZfxuOH6Lrlmx5bFiPDbjg7stpjDZmXXhsTMmUeN/vOYSMyWaZ7/301nRLPhPyN
+	HMYLl+SVbQBjVzLPnXMnSJ32Oq31ghSLgC3RBN10GwafIlSvKvu6w5g6mXNJR89Ni6XpG/fcRXd
+	kzLmsJYKP46h9oZZfFmB2VUlaqQnWgu+gbvGo95jiDXWvBlgjA1hPi6hVtUMiKxh4HO2bdLxeM8
+	23Ihat14W0L4pDct7cqGjM6lG0uCU6DmiTqU0oyU14rqUi5E14rp0CYaCHcKVFxx1b1NmmJJ297
+	5SPmiRTKvCixe/63n8W/z9XndkgO1DMykZ/ny7nkXWI0qoCStq1IB1xxGGLJQYbcYuQeRNOT/RL
+	N3/PnuRbLqVojKJ+XoQMoGh+Ksy7Vc9Ewf2fLZBYa+sKcbOrXvOUisziA8TclrR+9GR2OUCt0i9
+	Ajz78H4RHXPnp1ofEu+AlLiSa6sxpnmgAASLdDfDnJQkaFLlcuZHDNLk6/nUQqfGkZTc+cu2wYu
+	17mfEzYjldksHTclTEROzm+9ky78fzfrgWeNGdPY1/PyRyGi00weQzgr7h1clLaD8CkblSIhOcS
+	yf7YCQmx6qXNHXv1pbLof+UhrnIfD/6Jqb1gChjt6k7l8RBr4eXvYcMr39V4a14+Mt11epIzKe5
+	I7BkYJfV788eLYOguflxZ4Wg=
+X-Received: by 2002:a05:701b:2714:b0:1c8:2165:2c97 with SMTP id a92af1059eb24-1c9b7f9cd1bmr23728202c88.13.1798480183980;
+        Mon, 28 Dec 2026 09:49:43 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm82100706c88.3.2026.12.28.09.49.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:45:33 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: christophergriffin05@gmail.com
-Cc: jjohnson@kernel.org,
-	johannes@sipsolutions.net,
-	chaitanya.mgit@gmail.com,
-	fmaurer@disroot.org,
-	baochen.qiang@oss.qualcomm.com,
-	linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	ath12k@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH ath-next 1/2] wifi: ath11k: reconnect the stations of an AP after a restart
-Date: Mon, 28 Dec 2026 18:45:31 +0100
-Message-ID: <20261228174531.3511461-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-1-4873737b2b2b@gmail.com>
-References: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-0-4873737b2b2b@gmail.com> <20261226-b4-ath-recovery-reconnect-ap-clients-v1-1-4873737b2b2b@gmail.com>
+        Mon, 28 Dec 2026 09:49:43 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Peter Huewe <peterhuewe@gmx.de>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: linux-integrity@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	Xiang Mei <xmei5@asu.edu>,
+	co+f1852cd9e7afa305@bugs.sh,
+	stable@vger.kernel.org,
+	Weiming Shi <bestswngs@gmail.com>
+Subject: [PATCH v2] tpm: ibmvtpm: Initialize waitqueue before enabling CRQ interrupts
+Date: Mon, 28 Dec 2026 09:49:13 -0800
+Message-ID: <20261228174911.1571684-3-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,24 +108,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Christopher Griffin wrote:
-> hostapd then disassociates the station, if disassoc_low_ack is set, and
-> it comes back with a new key and new numbers.
+tpm_ibmvtpm_probe() registers the CRQ, installs ibmvtpm_interrupt(), and
+calls vio_enable_interrupts() before initializing ibmvtpm->wq. A
+VTPM_TPM_COMMAND_RES entry arriving in that window (such as a stale
+completion after ibmvtpm_reset_crq() re-registers the queue across
+kexec) makes ibmvtpm_crq_process() wake the zeroed waitqueue:
 
-It does so on my AP too, an AX3600 (IPQ8074 hw2.0,
-WLAN.HK.2.12-01460-QCAHKSWPL_SILICONZ-1) with ath11k from backports 7.2
-on 7.3.11 and my recovery series [1]. A WPA2 station pinged the AP five
-times a second while I crashed the firmware, 3 runs per build:
+  BUG: Kernel NULL pointer dereference on read at 0x00000000
+  Oops: Kernel access of bad area, sig: 11 [#1]
+  NIP: __wake_up (kernel/sched/wait.c:106 kernel/sched/wait.c:132 kernel/sched/wait.c:153)
+  Call Trace:
+   ibmvtpm_interrupt (drivers/char/tpm/tpm_ibmvtpm.c:551 drivers/char/tpm/tpm_ibmvtpm.c:579)
 
-  without the patch: 0 of 596 pings answered after the crash in each run
-  with the patch: 572 of 597, 590 of 596 and 573 of 597, with data back
-  after 3.4, 1.2 and 3.4 seconds
+Initialize ibmvtpm->wq and crq_q->index alongside crq_q->wq before
+registering the CRQ, which also avoids resetting crq_q->index after an
+early interrupt advances it.
 
-Tested-by: Julius Bairaktaris <julius@bairaktaris.de>
+This change was developed with assistance from an LLM.
 
-[1] https://lore.kernel.org/r/20261222215457.2646267-1-julius@bairaktaris.de
+Fixes: 132f76294744 ("drivers/char/tpm: Add new device driver to support IBM vTPM")
+Fixes: b56665027008 ("drivers/char/tpm: remove tasklet and cleanup")
+Cc: stable@vger.kernel.org
+Reported-by: <co+f1852cd9e7afa305@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+---
+Changes in v2:
+- Trim the backtrace in the commit message down to ibmvtpm_interrupt()
+  as suggested by Jarkko.
 
-Julius
+v1: https://lore.kernel.org/r/20261217184504.3315792-3-bestswngs@gmail.com
+
+ drivers/char/tpm/tpm_ibmvtpm.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
+index 51c7e2add3d2..08efc48a5a5c 100644
+--- a/drivers/char/tpm/tpm_ibmvtpm.c
++++ b/drivers/char/tpm/tpm_ibmvtpm.c
+@@ -625,7 +625,9 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+ 	}
+ 
+ 	crq_q->num_entry = CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
++	crq_q->index = 0;
+ 	init_waitqueue_head(&crq_q->wq);
++	init_waitqueue_head(&ibmvtpm->wq);
+ 	ibmvtpm->crq_dma_handle = dma_map_single(dev, crq_q->crq_addr,
+ 						 CRQ_RES_BUF_SIZE,
+ 						 DMA_BIDIRECTIONAL);
+@@ -658,10 +660,6 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+ 		goto init_irq_cleanup;
+ 	}
+ 
+-	init_waitqueue_head(&ibmvtpm->wq);
+-
+-	crq_q->index = 0;
+-
+ 	dev_set_drvdata(&chip->dev, ibmvtpm);
+ 
+ 	spin_lock_init(&ibmvtpm->rtce_lock);
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.56.1
+
