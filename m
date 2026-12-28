@@ -1,99 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798476514;
-	b=t22R4xBmdQIYZxr2gTq1k40eagbP2JSj5odEGfr0TJGFSejzhdfKExeK0o/DKSSd1+ss
-	 SwP+JWImSDehTg6ee+Trs/9y3Qbog0i+IM2yxftYc2c5eNp/NvB69gA4B+hv9ymilDCMc
-	 7qw/KnGyTFTQYHKqus4m0Q/WtLkAt4bNdu4mSIan6xvWJqpju3ZjpE/S8w2bU0i5oZ4Dd
-	 r8n8hfWUDv8kBzG1exJf4V1kDK94C5pnF0HnLCPYaNE//MTDv3OlYESWpJvHh5SRdQC1R
-	 76qazvgSJz4e7RX+vSI95ySFm4znxnO22+GMR0Ri8u0r0uJTX3tS2dthAFe5L0csAQw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798476514;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=zWXc8vG2MUDU3Ozlo/mEWU0jkhGodfPV2wHmRRPb1d8=;
-	b=nqZ1+MyEdS11KVZtAs2VuzCNHIBCD+unGlV8eAF51LnfMiQGHgxp5AeUamHQGegVMzca
-	 nZRC7y+7dqpccDrmZCiTdA1MQPQV1Kpm7VnVqKhEGj+t9XibQgz23yCeUw/9f76N4WXl5
-	 tEom5BdJx2u7BhAfTrGvwSlfgx4SZzJq7gowd9BypoCJAb4KZYCmyZAH86ZM7gwt6QkxE
-	 Y8VcEcK1sst89IacxWHxJ4tEj/SgFGQmMHQq/5v1tI3Oa5iOKIsEcjG9k5K8nPUdsVan5
-	 iSCk+nYs+EH5oyqfiLP61GoI20z3eWsbGoCS/jCyTfSq8/8isD49fi45ovHdawY9x4g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Tz/eCqhQ";
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798476675;
+	b=TyxC2MTt0geqvJW2P9s+EC1rJbcrTRLojEnIuOY6q3MzlDHcbWFL6x1WPQhUGR9PXtBb
+	 Q0VSJhPrsfbj4Tjob66FVMLXQedp/Fk2z2fGJGMy1M0lN59ny8vJw4gOhDTQnWl05bLh1
+	 5PTJZdebDeSlYNxO529FTkV0kZUYZwsKASEWaUcB1IPZdMDwvdeTlFQ41OESKiiHb1kUc
+	 bE4aNfZxhCsoH27vWYR4Q2rnc5s1SVrE9Z0rgzZCHnCk0KDPsv6H00Xo0Qfnm5VfEJfT7
+	 mJrX6KejmbRQCuwcDorYBwTRoPbpegTyg3dYb2a17mwC8TFhm8R92egtzOr6HRkWxjQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798476675;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=EMUY39fQKOM5ksqPG5XF/ww7NWsolAQGgojzigx+9MM=;
+	b=qReZdy4umT2/dzzSVyS1yK8remWgmaJ6gOLQ+IWudv9hf/btnLbJsywfuUQkhBZyBi0z
+	 MgWsgxlxkKjvRrJqvi1fkDdNAWypDMEVw5PEEMKoLkrBuh52EwYet4CLEPtOt4aWZ6zVG
+	 FjGbsolGz+Lfbuib8gQAVLdGMRjrM0rIUTjBJAPWE5tVsBUqjWt+yXhRVFZBPZsRixBQg
+	 MAGGBn8Ic6f0ZLHJ6th3A0nKO4f3sgCVV0m2qj077oqlXk3g8Yc5LBK3SXaY2InLM+Rq5
+	 CWV++kOuPrK1WQLHRgn/FQIfgYzwezgXiccYqKwT+GMh3RraRqggWyAnpKBJApxGE/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=U9Bxjy7d;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B51B606A335;
-	Mon, 28 Dec 2026 16:48:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B51B606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87320606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 16:51:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87320606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tz/eCqhQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798476513; x=1830012513;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=zWXc8vG2MUDU3Ozlo/mEWU0jkhGodfPV2wHmRRPb1d8=;
-  b=Tz/eCqhQNcRcDjbUenUrMfqA+tCon2NLeTGq4fWlBOAeDdhp7xVkL+eZ
-   LlzAInGC1mT6bk9L/WYD83Dvy03/spq30a5ZY6Sz42l1S1y+hUSriZ4IB
-   zhVvlEe2AK9e/5zgQMIb1JaaetWnngeGMNvPt7SxMZxOQGL+box7xNB74
-   v+lewajrokl16y2oAM0Bmu5eBe7V/a1Km5pb2BpoW70BV/OpWNbuQow01
-   CHDqiC0ufRCmwl+8ZRoRLXOnD9a80F8siFTXzd5j/E5zClNr1t9mVzVw8
-   dCgxXGy9lYMl6Sd7L666em6E6ThPeqUh6wTIXX+v++/bylZGtv39XIME/
-   g==;
-X-CSE-ConnectionGUID: OUwglgnNTcySiSXV0rCgWg==
-X-CSE-MsgGUID: FmoFtm2vRASOssp8uWYX/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7376507"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7376507"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 08:48:32 -0800
-X-CSE-ConnectionGUID: DP0weGVCSD26VR5mIUXTZQ==
-X-CSE-MsgGUID: +bLzgKNyTaev7i56g9726w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="20141972"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 28 Dec 2026 08:48:26 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiDtY-000000003mN-0r9C;
-	Mon, 28 Dec 2026 16:48:24 +0000
-Date: Mon, 28 Dec 2026 17:47:38 +0100
-From: kernel test robot <lkp@intel.com>
-To: Andreas Kemnade <andreas@kemnade.info>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Marek Vasut <marex@denx.de>, Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
-	hns@goldelico.com
-Cc: oe-kbuild-all@lists.linux.dev, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Andreas Kemnade <andreas@kemnade.info>
-Subject: Re: [PATCH v2 07/11] drm/bridge: tc358762: read back ID register
-Message-ID: <20261228174405.tt6h1vXF-lkp@intel.com>
-References: <20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5@kemnade.info>
+	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=U9Bxjy7d
+ARC-Seal: i=1; a=rsa-sha256; t=1798476657; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=E2dX1g8MdG4cYS7VpMRuW8DtHHIgoRsGyb+VQTd1ZGyVXxrvEhNdiZRZYiUJ4Z4EUTWLKhljXxAD/NrAhy3RRuolWXZE9a4od2D8S2GoNf6uvV1AsvS2KTOuucHuAjDsXEKT5Tlct7iVGWKUGj1CWf5lZgSMIO5xbLrEIWIHHY0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798476657; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=EMUY39fQKOM5ksqPG5XF/ww7NWsolAQGgojzigx+9MM=; 
+	b=j8fcmGkyvmhfZlRcAOekeXcMQYYdmcI8FRtSQwbnfXy4BggORQpNjvl5IcekDUQXvRV/FGvWxLQgjcTWqVltjRUVNfEMmhIOpvXs4KrHgD9uaFYjtDTnilW7QuX3W6qGbRlPGXJnxGqgb+WB6vNWRw3qttenBmvshsXnMeFxazw=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=U9Bxjy7dWPgDn50mkrzgEtxApI5ydgCOkIwZ4qNsNWxjyWXlLl5UZevFXTrD0qf9Yp32OD+p3Z0ArZ6om5jcYzLbhunxhYh9465t5K3Zvuq4G2/fkC3C7K5cMXgR6O2KGKGPy4pVlGiujePoaqyszdcICcqN2ggAJXNFv9OU4XQ=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=EMUY39fQKOM5ksqPG5XF/ww7NWsolAQGgojzigx+9MM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798476656019714.9406965783738;
+	Mon, 28 Dec 2026 08:50:56 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Ignat Korchagin <ignat@linux.win>
+Cc: Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Milan Broz <gmazyland@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Yu Junzhe <junzheyu1@gmail.com>,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dm-crypt: fix sleep in atomic context with eboiv and elephant
+Date: Mon, 28 Dec 2026 08:50:53 -0800
+Message-ID: <20261228165053.61374-1-laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <CAOs+rJWbaco7D_XXr6hGpdHQwVu9D4f=T=S6fGB0d9qJaX7Rmg@mail.gmail.com>
+References: <20261227070123.46943-1-laveeshb@laveeshbansal.com> <CAOs+rJWbaco7D_XXr6hGpdHQwVu9D4f=T=S6fGB0d9qJaX7Rmg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,79 +73,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5@kemnade.info>
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Hi Andreas,
+Hi Ignat
 
-kernel test robot noticed the following build warnings:
+Thanks for the review.
 
-[auto build test WARNING on 9ca8ec2d657977718af097b914509fa4fe7e482a]
+On Mon, 28 Dec 2026 12:42:08 +0000, Ignat Korchagin wrote:
+> So maybe the optimisation for cbc(aes) belongs in the eboiv generator
+> code instead and the patch here just disables it for other ciphers?
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Andreas-Kemnade/dt-bindings-display-panel-Add-panel-for-Epson-Moverio-BT-200/20261228-120954
-base:   9ca8ec2d657977718af097b914509fa4fe7e482a
-patch link:    https://lore.kernel.org/r/20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5%40kemnade.info
-patch subject: [PATCH v2 07/11] drm/bridge: tc358762: read back ID register
-config: sparc64-randconfig-2001-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228174405.tt6h1vXF-lkp@intel.com/config)
-compiler: sparc64-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228174405.tt6h1vXF-lkp@intel.com/reproduce)
+Do you mean splitting this into two patches? One would use the AES
+library for cbc(aes) and the next would clear the flag for other
+ciphers.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261228174405.tt6h1vXF-lkp@intel.com/
+> > +		clear_bit(DM_CRYPT_NO_READ_WORKQUEUE, &cc->flags);
+>
+> Maybe use pr_xxx() here to notify the system admin that the flag they
+> configured is being disabled, because of incompatible crypto
 
-All warnings (new ones prefixed by >>):
+Ack, will do in v2.
 
-   In file included from include/linux/device.h:15,
-                    from include/linux/blk_types.h:11,
-                    from include/linux/writeback.h:13,
-                    from include/linux/memcontrol.h:23,
-                    from include/linux/swap.h:9,
-                    from include/linux/suspend.h:5,
-                    from include/linux/regulator/consumer.h:35,
-                    from drivers/gpu/drm/bridge/tc358762.c:20:
-   drivers/gpu/drm/bridge/tc358762.c: In function 'tc358762_read':
->> drivers/gpu/drm/bridge/tc358762.c:140:21: warning: format '%d' expects argument of type 'int', but argument 3 has type 'ssize_t' {aka 'long int'} [-Wformat=]
-      dev_err(ctx->dev, "gen read failed: %d\n", ret);
-                        ^~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/dev_printk.h:110:16: note: in definition of macro 'dev_printk_index_wrap'
-      _p_func(dev, fmt, ##__VA_ARGS__);   \
-                   ^~~
-   include/linux/dev_printk.h:154:49: note: in expansion of macro 'dev_fmt'
-     dev_printk_index_wrap(_dev_err, KERN_ERR, dev, dev_fmt(fmt), ##__VA_ARGS__)
-                                                    ^~~~~~~
-   drivers/gpu/drm/bridge/tc358762.c:140:3: note: in expansion of macro 'dev_err'
-      dev_err(ctx->dev, "gen read failed: %d\n", ret);
-      ^~~~~~~
-
-
-vim +140 drivers/gpu/drm/bridge/tc358762.c
-
-   128	
-   129	static int tc358762_read(struct tc358762 *ctx, u16 addr, u32 *val)
-   130	{
-   131		struct mipi_dsi_device *dsi = to_mipi_dsi_device(ctx->dev);
-   132		ssize_t ret;
-   133		u8 addr_buf[2];
-   134		u8 buf[4];
-   135	
-   136		put_unaligned_le16(addr, addr_buf);
-   137	
-   138		ret = mipi_dsi_generic_read(dsi, addr_buf, 2, buf, sizeof(buf));
-   139		if (ret < 0) {
- > 140			dev_err(ctx->dev, "gen read failed: %d\n", ret);
-   141			return ret;
-   142		}
-   143		dev_dbg(ctx->dev, "read return %02x %02x %02x %02x\n",
-   144			buf[0], buf[1], buf[2], buf[3]);
-   145	
-   146		*val = get_unaligned_le32(buf);
-   147		return ret;
-   148	}
-   149	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks
+Laveesh
