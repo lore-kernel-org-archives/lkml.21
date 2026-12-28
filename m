@@ -1,101 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798501886;
-	b=g/ZWgOadJ+kinm1IJ3SHcQ1tnW7/zl43qHtFjviXdq572/OQ9mADoKekA9d5Q3JxbXE2
-	 bPmvwdH6CGcPpUbO8TZqnrwmuA9sxXnwFZbUsaRCS7gebUymHjTgkd+ICQEqg2j4qc8Tx
-	 KkFKy0JuMSE9RcVMX4+GBVGf8vstcsAf0v/wibHLLLv6OGXNoEMp2P4L8/aILG9JLkOE+
-	 cbYJsjF0votId9VL9k2BFk028WlwzE6E6vYxA0ITVENyvUz4zGiPp5JAHlzO+AIcXSOsZ
-	 P1IVZIUACOx+xrBCh23BrxZ9BpI5Xh3fIftrQ8a+lHB0qIgJ7qZ1GsENGzEZG7ft/ZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798501886;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yKN2+A6wtDjkpmr1dCrgHiddGzJCe3lCbuo0M/aasaY=;
-	b=uhp0efSB+ijvwH/rtLNEhJAZ2X2m0TaEi2sGpGUI+L8tDjs2p+522xU2LYANsIawMCrK
-	 w7xu8mn1A1CVvWgBngzOE1jDZffFR8hhOYw8k095KU3OotnIYzOyKH2HWX3xZ7PGd4dgb
-	 xa3KUBTm6URK7Ui6iBp7TJH477Vue6/pgnsBfVXcqLpN1Uc5dvz7I1/Y9849Wh8P/Z2/5
-	 ELPaXs8UUgKxEr74purNuupACkcuH8KCwSJdF1H04MBD7GYjQivusHl8fglC7j3t6S4NM
-	 kkAoopTg9KP1XHQ+Dad9FqJMIsPstyfquBwH0xtKds+Yrvb1zmDybQo0UJVlhHpTrqQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nfpy8Rs4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798502081;
+	b=In9BqwQ8ZCjyju0WYPJpR01OLaj9HOsyQMIN2xgrufCQDVcZEjFaDR2/f58gLTiykabE
+	 4rZ9miIAPOSThTry/ERGcFUNmtrq4xPs3s/TAyxTchqfz/+bQRZ7gAWixjLInXt4lar5Q
+	 2et8C2ZWH0PhRBC85rnODoOM/bPGfzrV9Bnml7mQKL8iCMaOQHPk3X/vr0XWJz3poSAZi
+	 eAWWhkkzYwYqIl4oNaYLEAAEQj8RTq7OZCOaxd/R3UbfNlGLT5NUDmrBAGHdSFtmGviQU
+	 XDUINTZFodKFF4Ko7UI2nwzGlsKJQtZlLcjJ6iSOaUzN/kBWuHjjvuXX3coYFrSimfQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798502081;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KZODj2ITIpF8db9XPogWFcOxcBgjz+un5zBpiZ/hGP4=;
+	b=ahdKT7UwX/wo0PhSpULK9H66kv/6JMvS0Ifqx0P2v2x+nkcybrPM9VhsrxKEgET5Ek6N
+	 Gcl8u07rGy2m6/x25le0FA0n/t1YG+RlmOQinF1N9tyKnvtBfvogEKUsDQGeiHKqo6/Zo
+	 22PPiIHTmqzS53HkLXestwJ1kq1pW4+KR2cEELQUPwiElJsUTV/5/ymrgDecpQa1pd+H2
+	 GfPuU51vdc2ss+xovX7o/jmbKvT0RFiX4XDiAzU5zaoA+j2cT6ZGzFucy+UXMCeKQZfjK
+	 /GltodctLVtEeN1wvQHMv1GNXbQ7PsTdx1X+67Do9AB9z34gy/CHbsdXol1TNH8UWNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dUda9P/K";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B61606A330
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 23:51:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B61606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 471E9606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 23:54:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nfpy8Rs4
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd82ab7a80so277665e9.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 15:51:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798501884; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pyjij50vlAE9r9rSOucigrUYpc2eJywqsptPjbkKEI5hxvLi+mcHcxmG7j61sisHgR
-         IYSPIgEtGsf1zJX80y3uyds3N3IV2O9Uf8bUsO3nZ9ypLdS/vM0grxTK8Gr6qMWBL+rU
-         oAzw2UnAWlz54iirPUAJzlbqQauiBOzT1NUYdS72vpBnAAX7OHBRop/7qr2ZBIxW3sap
-         aVPxxye/B2c/7KAaFfHaPpsTSluxVbh0kfrGdAhqsULWSdfISu79qVlPhwOGWOaB8L1T
-         3F1ihv6RLKEY6U45eWyHYoqMgpJLd2Q1bAk2F9DBxEtX/WDKV3LKLaq4Al4NYCVGS2H6
-         CmNQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=yKN2+A6wtDjkpmr1dCrgHiddGzJCe3lCbuo0M/aasaY=;
-        fh=oge1nC+FWSRuUpSSZ3Dwbrc+rKycdQ9d1F/HPl2rFFs=;
-        b=Zkgf2+m20leH8Pdarmnwk2YuEghp/jAAIz8OpPCH2TIXM0x/GxK5mBPcFw72wHmbkZ
-         IFgwwAFV95+t1SIqLHNjbirmEapMbbzf12irW7qRkfzcRJ1zj0z7Bwn8iPLydMPkio/k
-         /KsvgK8axZE94WbvjdiMiA5H0ufxttSJjgkuCASRtTzolmTCo4e+yYMT2VQjsWt7iPo2
-         Q9IVR4XQliBlcQ/rhCakBSEcv27vRRz3/IScS22cjGaiBlYwu8SWo3c5LzzjDTmULbvO
-         hZfGno0+ZUxArbF3Xu+URekQ/X7Sdqiobs+Cjs3utzjviqjWWBsE1UIyLvhETNCHHoq4
-         Q6ow==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798501884; x=1799106684; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yKN2+A6wtDjkpmr1dCrgHiddGzJCe3lCbuo0M/aasaY=;
-        b=Nfpy8Rs4E57ZgkknTTLCfX3gUAwCCevt2BUhkXCIudU2WTNwSHaVkIcXheEx3TrBag
-         iRNEoVOujAmVKhdZBAznBsWP9TpL1xHp1xoQ8EqzFP3XPD+CmFe3vBMDoCyeyuhqn4l/
-         j5mO/lP01GgLqsVplYsDb4kisEJIkVpOoYs8Ez0zQt27HkIUb7owSqJqNQhUvVABC8xC
-         o0inELYhIZSTBstU5+/wFN2ZsBQ2BWJRFB7hzFj288pNcMJGx52AC3Xd/e31EbOaKvIr
-         6D+BOQxjfcytwtBdQZBVN5tE5Vvv0jIoONm5Sl3cFpqiPBkVtHkCj4Z+uRSZrqsvsULQ
-         uGng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798501884; x=1799106684;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yKN2+A6wtDjkpmr1dCrgHiddGzJCe3lCbuo0M/aasaY=;
-        b=mV08jAfp+qoS3GSD1VCl8/m67b5QNl2T6qTjiYlmaViqDDi7TfamDoaBVXUQ+6H6qE
-         /TZ+HOAxYra9TLkbaZgJdfE9umwT1m88Df3tz+vg539q7QU0I0QbA5wh4vuGyv7vXiJX
-         eariTyX/kLAHzTNRCivtLn9dynbUPnaET2lkAd2syuJsh+0q39dLLCWeQAC3da5BW0ml
-         ghNXHwuUBy0GAlsXGAntoFKbCl5p1Cf96gaIBM9ObCKbnxxwyYi9KFc5uRcI9RYPU/07
-         diA2HjvVx7F+nwrN5ArDmcuSbAd29Cv2KWimXxNWQrFKeuXVSNJp9QUt9X/iorRlW2wi
-         G0Uw==
-X-Forwarded-Encrypted: i=1; AL+hErGn5OeHdUISdGnla6n++S6x8QrEsLW9ADEKapuuW9YmONEfgNOe6jOjpAE6OPBhI7aF7ZjhY5+KoOinEXc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1aKyIZl3FprMwVpEaMPzVB+TkJHmiiRDyLs56b+d55n0d9nzQ
-	1XhowKOny3nJeOWM9ePGlPIkX26uaPAI+4SdpM+H2j9UdGj1qpH/Wv4fFSjKh9rOrqMRM/59mkd
-	S6DkEJmH27l8HI2Jv0x2zAi41OdyPd2mqsuALaYGp
-X-Gm-Gg: AZFdTZezTnximi3tzQ1BVaYJAAzSoJsT2KvSljjdgCYfEz5jEmUmpUUsKcW2EDWlpce
-	KmW5q7vD75b2MeQmYw54QneavCxMA2H7QwOgV81xYqtdsoINTp7/1IiJfipvEo5AIOArFy5Oswx
-	vjZj+7xkycQXZZHpBb3omQCdiWQfrcnqxrfQeAStKxT+PHraHP015dyitLoIflIs1onT97xk/hK
-	vSuC7puYC+cyX89cF+3zEaoF4rcnde3osZQRSZL6sNwTKGR5+ErNE2Hg1MUM0uNo2O+s9B39J/P
-	gQ9Vi78TRP0dEnOxIpD0FTqrqdcRTCp2vbJbCLx6boN8n6rHWa+JC09yQK4gCkyKqQmMG8zloj4
-	3z87DcyLdOAjh3kzeW0Ff4O46AJ23BILOZnsFLEMUh2As/Wo0XOHdsQ8seZreuHh7aLqTg/1STa
-	1DUkQx6VCnrdt6P24=
-X-Received: by 2002:a05:600c:c116:b0:4bd:8de7:210d with SMTP id
- 5b1f17b1804b1-4bdcdf5a5d2mr2601815e9.9.1798501883749; Mon, 28 Dec 2026
- 15:51:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUda9P/K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 946D11F000D9;
+	Mon, 28 Dec 2026 23:54:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798502080;
+	bh=KZODj2ITIpF8db9XPogWFcOxcBgjz+un5zBpiZ/hGP4=;
+	h=From:To:Cc:Subject:Date;
+	b=dUda9P/KRtTQl6FRtvWQZr1JLInhTtrbfBJMacWev1rWUWWdbsxqvkrbV7bqtdAqN
+	 XxInzfaGNeZv+b9Dy+EIIIN2783raMGlgtx3vKJz+P6TRka+AjIrS3BEGSV8F9RbX2
+	 GWIIImcf3/K6nkz6TDGlfl6RXroRHZZfR9z2lGAhepQrXo5G800sn7TYgBpUE+MV88
+	 oP+D6GdOItVXUfyDXNdduy1q3RsrfktY3zqyEYXewrQ3NYMYAUGfH4deFprtVAUUqM
+	 QFzmemB+ta91Qdb8OE7V1mw662mL1BRcloMFuuEKKDmfmROHjZVEp3Wi2vsyh8fuA9
+	 CPFg9sJRZ+I4g==
+From: Borislav Petkov <bp@kernel.org>
+To: X86 <x86@kernel.org>
+Cc: LKML <linux-kernel@vger.kernel.org>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>
+Subject: [PATCH] x86/xstate: Integrate check_xtile_data_against_struct() better into callsite
+Date: Mon, 28 Dec 2026 15:54:35 -0800
+Message-ID: <20261228235435.1490444-1-bp@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,145 +56,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220020240.1706607-1-shakeel.butt@linux.dev>
- <50e92efa2fbec41802a865ceec2c0a61@kernel.org> <ayrrKHpU4Ujs0zcN@linux.dev>
-In-Reply-To: <ayrrKHpU4Ujs0zcN@linux.dev>
-From: "T.J. Mercier" <tjmercier@google.com>
-Date: Mon, 28 Dec 2026 15:51:11 -0800
-X-Gm-Features: Aa3M54rMFDWm7Vk3qpHrBsLHarfvUYqYwaZtHjcOs9-c9qRHjAuj6VT-e-JUacg
-Message-ID: <CABdmKX3jJ95bnEN3Bj-Wy-1P32rPow71bZGWBoGntXgfzA60NQ@mail.gmail.com>
-Subject: Re: [PATCH v5 0/8] cgroup: don't hold cgroup_mutex for cgroup.kill
- and cgroup.freeze
-To: Shakeel Butt <shakeel.butt@linux.dev>, Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Koutny <mkoutny@suse.com>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Christian Brauner <brauner@kernel.org>, 
-	Oleg Nesterov <oleg@redhat.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Suren Baghdasaryan <surenb@google.com>, Usama Arif <usama.arif@linux.dev>, 
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, sashiko-bot@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 1:29=E2=80=AFPM Shakeel Butt <shakeel.butt@linux.de=
-v> wrote:
->
-> On Tue, Dec 22, 2026 at 08:48:31AM -1000, Tejun Heo wrote:
-> > Hello, Shakeel.
-> >
-> > On Sat, Dec 19, 2026 at 06:02:32PM -0800, Shakeel Butt wrote:
-> > > cgroup.freeze (patch 7) doesn't serialize its writers. New cgroups
-> > > inherit the freeze state under css_set_lock. For each cgroup, the wal=
-k
-> > > sets the freeze state from the cgroup's own cgroup.freeze and its
-> > > parent's current state, and updates the frozen state, in one css_set_=
-lock
-> > > section, then sets each of its tasks to the state of the cgroup the t=
-ask
-> > > is in at that moment, and wakes the task up after dropping css_set_lo=
-ck.
-> >
-> > Two problems show up without cgroup_freeze_mutex. Both reproduce with a
-> > sleep added before the walk:
-> >
-> > - 7/8: A second write of the same value returns while the first writer =
-is
-> >   still walking. A second "echo 0 > A/cgroup.freeze" comes back right a=
-way
-> >   with A/B still frozen and its tasks stopped.
-> >
-> > - 8/8: P has no tasks of its own and its child C has cgroup.freeze set
-> >   with a frozen task. On "echo 1 > P/cgroup.freeze", P reports frozen 1=
- at
-> >   once. If "echo 0 > C/cgroup.freeze" comes in before P's walk reaches =
-C,
-> >   C's CGRP_FREEZING_PARENT isn't set yet, so C thaws, P goes back to
-> >   frozen 0 and the task runs until P's walk gets to C. This doesn't hap=
-pen
-> >   at 7/8, which reads the parent's state under css_set_lock.
->
-> Yeah, I missed these. I will fix in next version.
->
-> >
-> > So, the mutex is needed after all. Can you bring it back with a comment
-> > which explains why it's needed? The above should make that more obvious=
-.
-> >
-> > >  - Moves inside the tree: a migration, or a CLONE_INTO_CGROUP fork, b=
-umps
-> > >    a counter in every cgroup whose subtree holds both its source and =
-its
-> > >    destination. The kill walks again if its cgroup's counter changed
-> > >    during a walk, until the writer has a fatal signal pending.
-> >
-> > A writer inside the tree gets SIGKILL from its own first walk and doesn=
-'t
-> > walk again, so a task which moves inside the tree during that walk
-> > survives. With a sleep added after each cgroup's task walk, a task move=
-d
-> > from a cgroup which hasn't been walked yet to one which has is killed w=
-hen
-> > the writer is outside the tree and survives when the writer is inside.
-> >
-> > Patching this up in the loop becomes nasty. Kill and freeze are doing t=
-he
-> > same thing here: push a state down the subtree, apply it to the tasks a=
-nd
-> > catch the tasks which get in while it's in effect. How about unifying t=
-he
-> > two instead of having kill piggyback on the freezer? ie. the cgroups ge=
-t
-> > marked as being killed the same way they get marked as freezing, a task
-> > which gets into a cgroup which is being killed is killed on the spot, a=
-nd
-> > both go through the same walk under the same mutex. Then,
-> > subtree_migrate_seq, the re-walk and the fatal signal test can go away.
-> >
->
-> Makes sense. Will follow this in next version.
+From: "Borislav Petkov (AMD)" <bp@alien8.de>
 
-Hi Tejun and Shakeel,
+Have it return bool so that the callsite in check_xstate_against_struct()
+can be simplified and made more readable.
 
-I like the idea of killing migrators on the spot and dropping
-subtree_migrate_seq, the re-walk, and the fatal_signal_pending()
-check.
+No functional changes.
 
-But putting cgroup.kill under the same cgroup_freeze_mutex brings back
-cross cgroup serialization and priority inversion for OOM killers.
-Getting rid of that is the main motivation in the cover letter. This
-is similar to a problem we already see where LMKD (cgroup.kill) and
-CachedAppOptimizer (cgroup.freeze) stall for seconds on cgroup_mutex
-under memory pressure and / or CPU contention. Moving them to
-cgroup_freeze_mutex avoids stalls from mkdir / migrations, but still
-leaves them exposed to priority inversion / preemption.
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+---
+ arch/x86/kernel/fpu/xstate.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-The freeze and kill walks are preemptible and explicitly call
-cond_resched(), so a low priority background freezer thread holding
-the mutex can easily get preempted and stall a high priority
-cgroup.kill. Both of the races identified here are freeze vs freeze
-races, so cgroup_freeze_mutex is really only needed for cgroup.freeze.
-Could we keep cgroup_freeze_mutex for freeze only, and have
-cgroup.kill track active kills on the target cgroup rather than
-pushing a bit down the subtree under a global mutex?
+diff --git a/arch/x86/kernel/fpu/xstate.c b/arch/x86/kernel/fpu/xstate.c
+index 21e1328bc142..a14d01b98bd2 100644
+--- a/arch/x86/kernel/fpu/xstate.c
++++ b/arch/x86/kernel/fpu/xstate.c
+@@ -497,9 +497,9 @@ static void __init __xstate_dump_leaves(void)
+  *
+  * @size:	The tile data state size
+  *
+- * Returns:	0 on success, -EINVAL on mismatch.
++ * Returns:	True, on success, False on mismatch.
+  */
+-static int __init check_xtile_data_against_struct(int size)
++static bool  __init check_xtile_data_against_struct(int size)
+ {
+ 	u32 max_palid, palid, state_size;
+ 	u32 eax, ebx, ecx, edx;
+@@ -532,7 +532,7 @@ static int __init check_xtile_data_against_struct(int size)
+ 			       __stringify(XFEATURE_XTILE_DATA),
+ 			       sizeof(struct xtile_data), tile_size);
+ 			__xstate_dump_leaves();
+-			return -EINVAL;
++			return false;
+ 		}
+ 
+ 		if (max > max_tile)
+@@ -544,9 +544,10 @@ static int __init check_xtile_data_against_struct(int size)
+ 		pr_err("%s: calculated size is %u bytes, cpu state %d bytes\n",
+ 		       __stringify(XFEATURE_XTILE_DATA), state_size, size);
+ 		__xstate_dump_leaves();
+-		return -EINVAL;
++		return false;
+ 	}
+-	return 0;
++
++	return true;
+ }
+ 
+ /*
+@@ -577,7 +578,7 @@ static bool __init check_xstate_against_struct(int nr)
+ 	case XFEATURE_CET_USER:	  return XCHECK_SZ(sz, nr, struct cet_user_state);
+ 	case XFEATURE_CET_KERNEL: return XCHECK_SZ(sz, nr, struct cet_supervisor_state);
+ 	case XFEATURE_XTILE_CFG:  return XCHECK_SZ(sz, nr, struct xtile_cfg);
+-	case XFEATURE_XTILE_DATA: check_xtile_data_against_struct(sz); return true;
++	case XFEATURE_XTILE_DATA: return check_xtile_data_against_struct(sz);
+ 	case XFEATURE_APX:        return XCHECK_SZ(sz, nr, struct apx_state);
+ 	default:
+ 		XSTATE_WARN_ON(1, "No structure for xstate: %d\n", nr);
+-- 
+2.53.0
 
-For example, we can keep a per cgroup active_kills list on the target
-cgroup and a global cgroup_active_kills counter for a fast path when
-no kill is running, both protected by css_set_lock. Each cgroup_kill()
-adds a stack-allocated entry holding task_pid(current) onto
-cgrp->active_kills before its walk and removes it afterwards. In
-cgroup_migrate_execute() and CLONE_INTO_CGROUP forks in
-cgroup_post_fork(), when cgroup_active_kills > 0 we check the
-destination and its ancestors under css_set_lock for
-!list_empty(&anc->active_kills) to decide on immediate kills (using
-each entry's struct pid to check the writer's pid namespace for
-SIGNAL_UNKILLABLE pid-ns inits). In cgroup_migrate_execute(), we can
-send SIGKILL inside the same css_set_lock section so it is already
-pending by the time cgroup.kill returns. kill_seq and the per-cgroup
-kill_mutex stay as in v5 to cover a full kill starting and finishing
-between fatal_signal_pending() and cgroup_post_fork().
-
-That keeps cgroup.kill off any global mutex while still dropping the
-re-walk and subtree_migrate_seq. What do you think?
-
-Thanks,
-T.J.
