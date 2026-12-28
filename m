@@ -1,58 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469381;
-	b=dWY8b3oYh0knJf2Fdm/5UzfgQ+F3GRB5B5vdGMJxvWT/X5g7xqhn1JettAzTbkUDcuRT
-	 I7Fn/4z+oBWfR88mXVRORml13pDmQ4QxMDeg702R6AxC0kt7ooKJmjn6G68V8dJRJKVoL
-	 uKLN7/VfCm0rO7KW1bFNixCIbYbngyKkNXorWho/eSTRdG0EofXko6ZM15+3m6ucnIZDR
-	 aTUstY4vKqhPKwe7mcJ30hxT5R0HWQD/GUx+KxT079MvX/MPd+H05rWOz8jmPRhDmYU3K
-	 iwgRERMNsZoQy1JlcUo+L9S2CHwYZamKcNWph36KVyZui5N7oq1DybGIYD294dM8T0g==
+	t=1798469435;
+	b=JXiKoi4BLT7r+pAZzH2Iq+pBZC1W0zxWGoKHLaCzLS6M7YhEpRZOl4uZkET0+sYg2JlO
+	 +/XuP9Qdj8ALSFRO27yuxFZVxE0FnXkTziFXuEyzO3qnzAU1eA/+oUB6mLJophExV8XN4
+	 1VmS9pEGG9ubxwCPyDsFZmri4ZCIbhygHQvRLBdQIGDVWcYfcl21T8VoNbVRvbUTJSH3J
+	 qDd4Im6QWzB05jqlrpfAf0LVWaKKN7uF5LEdRYGh+rWU86cmuF9rs4nqNKqTorLrmyDCE
+	 JCpEIcNL6ba9RoDNmouQxKkl/6VEWdZeBxResGe2EUVE6e9j6hK5qHd3OWT6zVOu81g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469435;
 	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-Cookie;
-	bh=Pzn30Zsx/i59l2Xm2o/6+QfptyNZ+0LaGvchi412ZaY=;
-	b=URgn5EpDjocAWl634KiY49hYMrgiAKL0Mlp8lc1is4K9I7ogdY2vwoXKR6uLAq+mmt4r
-	 sdS/nISa66O989wDz3oCcJnPTndNFEQZy9GbVl6qqe04sGBOTKrtFIQLIHFtie4/TGPNx
-	 xeRoqMti8XvYWp+QFAisG61W/D1CYV5QYKzJqfDLlXi8hnjbsFOAiDZuEtPHoLH0v0j6z
-	 pSdyPIqstsZPUQiKrQCqJous3OGyslnTKqw7sRDYowm6Y9muerK2jM5/PRImjcp5CHeYB
-	 qwnKy1ZW8LvWKUYevo3XS2SP+7O+Yq8A3yt2XnoKTkXscb2Wm+7uo8e5FSpuosl34dg==
+	bh=8rm6yJ9cYeSZnCldowaDMRw7W2B7ovrpQI2DKEJfwto=;
+	b=FTijwXy8Z84KHUXJEnAj3KY1GkPNvbNgJVmdECMx7d7RYEqpTRTwoFrdFKJjMIYlPERT
+	 ij/DzN1x2yshxJr5M/lcCXSAzOyWBS47EFZN7H0XmLtmLkC6UZBgt3+ungHGtkv1rKDXg
+	 8t7mC8mVH1VO/oJNJeHPvMhFmPmZ0ttfnOw+f8rxVsmmhsFLbNV3o+3BBjFfeIfVnXWdx
+	 UE7qj0eNQkE38KqbTjuBNVxcr1BLvuzOYFqfRa3YGCeCUlGp6Iii2En+uu82V5LqlUvap
+	 SwzQHWe4zXZlTQMPm4vu+zijgvgGoGCYT0NHNVPiXI1tl71ZixJ1W+3n/hdoW7U5iZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSN7NQ6C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hF/jzug2";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A892606A31F;
-	Mon, 28 Dec 2026 14:49:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CE7606A31F;
+	Mon, 28 Dec 2026 14:50:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iSN7NQ6C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00B3C1F000D9;
-	Mon, 28 Dec 2026 14:49:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hF/jzug2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CE981F000D9;
+	Mon, 28 Dec 2026 14:50:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469380;
-	bh=Pzn30Zsx/i59l2Xm2o/6+QfptyNZ+0LaGvchi412ZaY=;
+	s=k20260515; t=1798469434;
+	bh=8rm6yJ9cYeSZnCldowaDMRw7W2B7ovrpQI2DKEJfwto=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iSN7NQ6CkUUxjGVNYay7UNIh2OGbsOv9ptCxRC0h5DaLsoNU/HDvQYSXsyqyOdJBQ
-	 dDXPecMe8BBe5eEUQOJtW9FkzjxE4tHK4BYyQk7aqxNDggURdYBsPkgmT4jUM0hfRd
-	 tvIndMELMz4ON9k30tYY+J1VFwTCwloMMHfsqz1VCenK5uNrc3NBlFUC20z5+iGN17
-	 mn8+NKsIrLhIrTnXnr26o+UCyl7+QLPENRYVet6HpZyYL4taR9uGgVH+EGyZHouWJP
-	 0cO7QXNiuUSFjG7Qf92rEFIzfdRzYZBleN15cXYnEoKVHfo2ItUU2cedtfMv8W8ouQ
-	 mdjzOuST7BKUw==
+	b=hF/jzug2iZbMF+UUZrC25N/9a63Xx6HNG8gXmxCIRMYlacoZTFIN2UvQJLqlxi9Pw
+	 8n5jtoMojMX6wr+pUPmp02H2pL/tu4jWIEmzmmFx8IKAKyWWVISD3CIscgH7D9AjCT
+	 sVKsTklaZ+Ng2GgAqWuuBGIbA4lyfWm+sC/wKUYMyl4slqUrmLTEhFQiSJ/0hYi3XF
+	 tlsEZ8JVqrHvxa1a51p3etCYRoO0LUur4v5amrlozCwLTi830+7T3MymPhI4jLbipt
+	 YCYXf+MTF5LSkTkKw44Jvi1k4a9EtPRtULz5Wri3aF912aWblumnpD2qfjWwrMCwG4
+	 7fAgirHBMyo0Q==
 Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 8FBE9427A557; Mon, 28 Dec 2026 14:49:27 +0000 (GMT)
-Date: Mon, 28 Dec 2026 14:49:27 +0000
+	id 30204427A8E0; Mon, 28 Dec 2026 14:50:28 +0000 (GMT)
+Date: Mon, 28 Dec 2026 14:50:28 +0000
 From: Mark Brown <broonie@kernel.org>
-To: xingjian.du97@gmail.com
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: regulator: add Intersil ISL6271A
-Message-ID: <8c1d3532-6fe3-408a-a730-11d44c403ba0@sirena.org.uk>
-References: <20261227-b4-series-2-isl6271a-v1-0-5854436b4ab5@gmail.com>
- <20261227-b4-series-2-isl6271a-v1-1-5854436b4ab5@gmail.com>
+To: River Zhou <riverzhou2000@163.com>
+Cc: vkoul@kernel.org, yung-chuan.liao@linux.intel.com,
+	pierre-louis.bossart@linux.dev, srini@kernel.org,
+	david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+	lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, i@seaslug.moe,
+	j@metarealtyinc.ca, gregkh@linuxfoundation.org, arpith99@gmail.com,
+	hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
+	linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
+	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 0/17] ASoC: qcom and codec fixes for SM8250/Y700
+Message-ID: <61ec3b3d-5c74-4920-b5f9-986c9b6ab77f@sirena.org.uk>
+References: <03-audio-cover-20261228@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,38 +67,33 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="U8E+KHzIRhII+ok4"
+	protocol="application/pgp-signature"; boundary="A6agx2hINB3C9F8x"
 Content-Disposition: inline
-In-Reply-To: <20261227-b4-series-2-isl6271a-v1-1-5854436b4ab5@gmail.com>
+In-Reply-To: <03-audio-cover-20261228@163.com>
 X-Cookie: Phasers locked on target, Captain.
 
 
---U8E+KHzIRhII+ok4
+--A6agx2hINB3C9F8x
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 27, 2026 at 11:38:52PM -0500, Xingjian Du via B4 Relay wrote:
-> From: Xingjian Du <xingjian.du97@gmail.com>
->=20
-> Add a YAML Device Tree binding schema for the Intersil ISL6271A I2C
-> voltage regulator used with Intel/Marvell PXA27x SoCs.
+On Mon, Dec 28, 2026 at 02:29:38PM +0800, River Zhou wrote:
+> This series contains ASoC: qcom and codec fixes for SM8250/Y700 for the Lenovo Legion Y700 Gen1
+> (TB-9707F, SM8250-AC).  It is a focused subset of the Y700 out-of-tree
+> work rebased onto Linux 7.3.11; each patch is intended to be reviewed
+> independently by the subsystem maintainers.
 
-Please submit patches using subject lines reflecting the style for the
-subsystem, this makes it easier for people to identify relevant patches.
-Look at what existing commits in the area you're changing are doing and
-make sure your subject lines visually resemble what they're doing.
-There's no need to resubmit to fix this alone.
+This doesn't apply against current code, please check and resend.
 
---U8E+KHzIRhII+ok4
+--A6agx2hINB3C9F8x
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazJ29wAKCRAv73Ows9A4
-ie2uAQDW7HOWcz4UKjO0XvUNHLNcEpGHk3mbumFq1VjtHMBpLQD9GGPxo68R/JNA
-/2a3D6fAwaHv6GI3yATyZeIRJZMAdwI=
-=uSaD
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazJ3MwAKCRAv73Ows9A4
+iWe0AQCFeEBQrVtN0TykIIxnpJQiSY9Ighsmd5tcqXABFHyeWgEAtHRV+6Z+XFch
+0MxU+i3Ieo97F6gI5E0o0ZwJLsYNhgA=
+=jV53
 -----END PGP SIGNATURE-----
 
---U8E+KHzIRhII+ok4--
+--A6agx2hINB3C9F8x--
