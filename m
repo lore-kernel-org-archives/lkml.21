@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798473689;
-	b=ckbkfSTDZCNV+HqOQ4xuiBEmH/vAH31Z97uPMt1tHY0JofpkbRBaxU44HneZ0IJVSDF8
-	 MXXrsf0dI7UxWeYv2+/dotGl9FY1QCqP8DvoJR3+wR8bAYpqNLWjREqN+ehvaEy6+CUh9
-	 2hd/d70GPsdRwuxVSSDm4lVHf53tIew+Lkwo+iAVQwrjMCFo2N/oJ4couPZSYuH7iLcYa
-	 BYa/XAcNSFUpZBLBrvjMyjlJPs40D570UM1mfKScHPHmlVvMT/OMM75xGtpKvFIQ7WQDW
-	 OABRzQe4gk46Q2tD9bPaE6yN12W9H5so81XKheRU5va8Z0A9J4Xv1+JRWNSnDXHPqkA==
+	t=1798473707;
+	b=fEcc0cRSiivC66AsZbBw1otf4McAI9zigYW73fgkbgzewTlWvXE7iRNaojWRtp9/mqIp
+	 TvHA6MN25POiyXEbjO4pLXtrDVIbdT/2qztvZX6DKJPNDT4NKD33JXgHlSsZLUZ7AYtuU
+	 /IBmg8JOstbWu+ZKylxQZ4A7ulebC+Kn4+I3R1ho1h4NYwLFSvtk6QLQrYgUuavf1hmal
+	 RNXZd1KlQANXRxRDnyJ+IGKE9LNGDb52QDH7LmWn9vP8NYfZLYx+bdWSEuL49ta0EVhMk
+	 0s1Q0ZNeKDqV6mbdzrGG+o3tOZToXEmfZoEAIhT5neGIus4wmPino0/ellhZZpdD8Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798473689;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kdThVbMaJU7X5ViB9VhYuouPWbdN86iL1Bf90r1ZP+k=;
-	b=04/GNq01fkBKO94mnEeElClHucHAoIjK02cL3PHyARjrgPYBnd3xGWjFlDKyfPrq39MV
-	 4zEY6sjguN4IqcOcX32sesWJi903c4Gv5p2beTbVkJnvTBEvazVd7ES7GrjbOqjeD4TFt
-	 Dn4Ip18t+zUvLlDpVOF3cwHQr/aXhX6wJbUzZD77llJ6GxHgYb6Lmzv06lJWIx6YQmx/j
-	 OdvfOo/qZO9seqb856xEGhwV3z1fx79XL1izDOypIUe79a6boOlBzGHndaOZ8/lSzzHws
-	 S1UE68IukX95a6lKqs6Y+LzMhdwWL01UITrmRSfbAN0gWFRCStzIa7XdxWuZ+WvCZiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798473707;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=uQBpKcxpjw0KOkvHp1O/R6DTqJO/yP5MbG3C6i8wMQc=;
+	b=b1swQ6HijsSAtNwk7xlszmNmGmx1q2jQJM9mesM+JmU0bGib1YU24HRFCY96HKghQO8j
+	 e3Sy4gFvIxAMkwKw3jt/6gTzjn8NdsxcAA3d05VvhxvZUwzL7F+sHeaZV+32SWmhc0CHJ
+	 mHJnbq8/yRwqG7XadhFwr9TsHRYp40oQqmodLzfRaMEaGsBtQcPyC+DSijNCIQxPtg2PN
+	 8CfFGDpQCw5SIARvH41dTJ/hEcpp4F/uD0ooP32NKUmDQseVW3AsppuJShdV26aFh8jzC
+	 kmbkMm5ZX7I/5KVg7FQKhjxaNklycIyxLQ6NZAlVMSSKgksrto61SNQDGNXrdpBfllQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cZ8EkIgI;
-	arc=none smtp.remote-ip=79.135.106.98
-Received: from mail-10698.protonmail.ch (mail-10698.protonmail.ch [79.135.106.98])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="p3tl/vaG";
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B48606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 16:01:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B48606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A41C606A335
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 16:01:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A41C606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cZ8EkIgI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798473686; x=1798732886;
-	bh=kdThVbMaJU7X5ViB9VhYuouPWbdN86iL1Bf90r1ZP+k=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=cZ8EkIgIom9fI9AYP8JvuGail6xvBSLcqcXGOcfs+BDHLC2MFnV+nEwiGkYROuHcL
-	 o72akT3uh+9rRk2IyWMe/VSIpAODP61P5k7zEbFK6mlDQR1KTvNJgILvQFGkxcJ5Ai
-	 jRy5brz3wWquem0hD2AGU/oBiATrMSZJ1J/Vp2cLzylRlohs6N23ybl5TydbSxqXqk
-	 sdwuzByGzpIebAgvt4Tnt2owxVDhS4q5gMAbNXWFCM3HmXJEUtMTOZKGa0SqlJmY8P
-	 +VqrECRa0Q2N39R8wOcCvBuJZGQlf9KB6Vuu1pV+U130P5/6zTTnFnwnTll8YDUUWP
-	 u6H1XD9ZcvMgQ==
-Date: Mon, 28 Dec 2026 16:00:52 +0000
-To: Karlos Abel <kabel@voidship.net>
-From: CKMz17 <CKMz17@protonmail.com>
-Cc: =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Hans de Goede <hansg@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Mark Pearson <mpearson-lenovo@squebb.ca>, Henrique de Moraes Holschuh <hmh@hmh.eng.br>, "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>, "ibm-acpi-devel@lists.sourceforge.net" <ibm-acpi-devel@lists.sourceforge.net>, "linux-input@vger.kernel.org" <linux-input@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "stable@vger.kernel.org" <stable@vger.kernel.org>, "sashiko-bot@kernel.org" <sashiko-bot@kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Sync initial switch states
-Message-ID: <2k2eIBI1Roojs3A6fAVtqh770YbDkNe2pFFD2h7ldMmKV7KcQt6c6DvO5nRbOrbVnPtgue5Jw7uZzpkw1z9m-edJsk1fHvO2EAKI4mmb3Ok=@protonmail.com>
-Feedback-ID: 244945115:user:proton
-X-Pm-Message-ID: 482df925f7b3236abacafd5236d118c8416fe8d2
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=p3tl/vaG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=uQBpKcxpjw0KOkvHp1O/R6DTqJO/yP5MbG3C6i8wMQc=;
+  b=p3tl/vaGOO1Yh6PYCgzGwBkxi+xSDAwCcNdPwUDZxGFCzeih5i+P+Pce
+   PR6alp79HI07oiuMNuvgBO0LP+sZ7NuMeGOzHKgBLu1uhN/svjmPfaIwM
+   0sfjIoC3OM4+j+m+snAv2GZZ+yGmozRibqSKNvt5itP2P+9aVTCfA+NgV
+   4=;
+X-CSE-ConnectionGUID: OCaTHd2rQvqOY7Z/++4OxA==
+X-CSE-MsgGUID: zXltLvtgQFCPkjBosIpzvw==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,132,1794870000"; 
+   d="scan'208";a="166636407"
+Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 17:01:43 +0100
+Date: Mon, 28 Dec 2026 17:01:41 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Hagen Paul Pfeifer <hagen@jauu.net>
+cc: Thomas Gleixner <tglx@kernel.org>, linux-kernel@vger.kernel.org, 
+    oe-kbuild-all@lists.linux.dev
+Subject: kernel/time/timekeeping.c:761:1-20: tk_update_leap_state_all()
+ asserts &tkd->lock is held but lacks __must_hold(&tkd->lock) or
+ __must_hold_shared(&tkd->lock) (fwd)
+Message-ID: <829c5e29-4ff3-e0f7-81bc-f0b28ffbc113@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,37 +65,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
 
-Hi,
+Using __must_hold allows the callers to be checked by clang.
 
-This is a reply to the patch at
-https://lore.kernel.org/r/20261014014409.14579-1-kabel@voidship.net/
-sent as a new thread because my webmail can't set In-Reply-To.
+julia
 
-I hit this on my ThinkPad with 6.18.68 (Arch linux-lts), which already
-has the backport of c1d13bfdb9c7 ("Input: always accept EV_SYN in
-input_event()"). Radios soft-blocked at boot get unblocked once per
-boot. Xorg sets the keyboard LEDs after login, and that first
-SYN_REPORT delivers the stale SW_RFKILL_ALL=3D1 to rfkill-input.
+---------- Forwarded message ----------
+Date: Mon, 28 Dec 2026 16:45:41 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: kernel/time/timekeeping.c:761:1-20: tk_update_leap_state_all() asserts
+    &tkd->lock is held but lacks __must_hold(&tkd->lock) or
+    __must_hold_shared(&tkd->lock)
 
-I tested the same fix, an input_sync() right after the initial switch
-reports, on 6.18.68 with rfkill.master_switch_mode=3D0 removed from the
-command line. Writing one SYN_REPORT to the "ThinkPad Extra Buttons"
-device from a text console no longer returns anything, and Bluetooth
-stays blocked after login. Without the fix the same write returns
-EV_SW SW_RFKILL_ALL 1 and Bluetooth gets unblocked.
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Hagen Paul Pfeifer <hagen@jauu.net>
+CC: Thomas Gleixner <tglx@kernel.org>
 
-The input core change is in mainline now, so this patch can go in on
-its own. Could it be applied? It already has the Fixes: tag and the
-stable Cc.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+commit: b272821c7fe55bdd5480ed179eb58f9af912b974 timekeeping: Skip unchanged leap state publication in adjtimex()
+date:   3 weeks ago
+:::::: branch date: 4 days ago
+:::::: commit date: 3 weeks ago
+config: sparc-randconfig-r2108-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228163906.lzvvx2hO-lkp@intel.com/config)
+compiler: sparc-linux-gcc (GCC) 16.2.0
 
-I used an LLM for the analysis and the reproducer. The test ran on my
-laptop.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: b272821c7fe5 ("timekeeping: Skip unchanged leap state publication in adjtimex()")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261228163906.lzvvx2hO-lkp@intel.com/
 
-#regzbot introduced: 0cd587735205
-#regzbot title: thinkpad_acpi: stale switch event unblocks radios
-#regzbot fix: platform/x86: thinkpad_acpi: Sync initial switch states
+cocci warnings: (new ones prefixed by >>)
+>> kernel/time/timekeeping.c:761:1-20: tk_update_leap_state_all() asserts &tkd->lock is held but lacks __must_hold(&tkd->lock) or __must_hold_shared(&tkd->lock)
+   kernel/time/timekeeping.c:840:1-20: timekeeping_restore_shadow() asserts &tkd->lock is held but lacks __must_hold(&tkd->lock) or __must_hold_shared(&tkd->lock)
+   kernel/time/timekeeping.c:848:1-20: timekeeping_update_from_shadow() asserts &tkd->lock is held but lacks __must_hold(&tkd->lock) or __must_hold_shared(&tkd->lock)
 
-Thanks
+vim +761 kernel/time/timekeeping.c
+
+833f32d763028c John Stultz        2015-06-11  752
+ae455cb7b8ad2c Anna-Maria Behnsen 2024-10-09  753  /*
+ae455cb7b8ad2c Anna-Maria Behnsen 2024-10-09  754   * Leap state update for both shadow and the real timekeeper
+ae455cb7b8ad2c Anna-Maria Behnsen 2024-10-09  755   * Separate to spare a full memcpy() of the timekeeper.
+ae455cb7b8ad2c Anna-Maria Behnsen 2024-10-09  756   */
+ae455cb7b8ad2c Anna-Maria Behnsen 2024-10-09  757  static void tk_update_leap_state_all(struct tk_data *tkd)
+ae455cb7b8ad2c Anna-Maria Behnsen 2024-10-09  758  {
+b272821c7fe55b Hagen Paul Pfeifer 2026-11-24  759  	struct timekeeper *tks = &tkd->shadow_timekeeper;
+b272821c7fe55b Hagen Paul Pfeifer 2026-11-24  760
+b272821c7fe55b Hagen Paul Pfeifer 2026-11-24 @761  	lockdep_assert_held(&tkd->lock);
+b272821c7fe55b Hagen Paul Pfeifer 2026-11-24  762
+b272821c7fe55b Hagen Paul Pfeifer 2026-11-24  763  	tk_update_leap_state(tks);
+b272821c7fe55b Hagen Paul Pfeifer 2026-11-24  764  	if (tkd->timekeeper.next_leap_ktime == tks->next_leap_ktime)
+b272821c7fe55b Hagen Paul Pfeifer 2026-11-24  765  		return;
+b272821c7fe55b Hagen Paul Pfeifer 2026-11-24  766
+ae455cb7b8ad2c Anna-Maria Behnsen 2024-10-09  767  	write_seqcount_begin(&tkd->seq);
+b272821c7fe55b Hagen Paul Pfeifer 2026-11-24  768  	tkd->timekeeper.next_leap_ktime = tks->next_leap_ktime;
+ae455cb7b8ad2c Anna-Maria Behnsen 2024-10-09  769  	write_seqcount_end(&tkd->seq);
+ae455cb7b8ad2c Anna-Maria Behnsen 2024-10-09  770  }
+ae455cb7b8ad2c Anna-Maria Behnsen 2024-10-09  771
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
