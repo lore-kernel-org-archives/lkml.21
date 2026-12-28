@@ -1,84 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798443083;
-	b=NMHc8dkdGyXA/7uNa3OQPuTUFaub24AH0P7WjbBU90+y0Sj9TVN1vY5SZDU3MjgbKMBW
-	 BavCunBM5howAFXIN33kxzw7OsBp/CyKFDvarH/4WBhKYb6Rq2FBtfgScYzsGc+XM81jC
-	 ZIwaOF+RxQsnAh/8xj6rjbEDNFQsuit4qbfeskJMFcl7lq9jSn85cCiRi4tgaJFrw4q/r
-	 qyCt40Lz9vFg+zYLqW5Ms0a0zVXs4mIHOYbjIl5Y90GZvAPXO4QmVurvwmJzF8ujGZIIn
-	 90nIpvB6zydlKA4PsvfOk9vdjbBnTfPoK8dagC54uNYkMbKCCmRVTrn2M8CyFFrB6EQ==
+	t=1798443108;
+	b=KBf4F8ls5vuqEC/h8Z2gZgE0W9ohb7HaT4VuPxVf0h/yZ94B6h+pxR5D2v1jhcFqUwrv
+	 adSJRvuUSwRm7PBgq8WnlZo7OlQRHgcds0h3P7E0ZiCPo/urR0LIVc5L4eLlRIS6zQhp8
+	 nT6VxusTkDGn27hJB5mEzSTTFsy6UBC2+eg5VRghzjEEG8zsrXvpsM6p1ay1ZClIhrEj6
+	 eC2x8ZF2Nm0qUQuSZBLrBSh+RnR1tucWka3Lws5Gz6SPWale5dpiw6lPXCtGpcXavVbfh
+	 vD3GN5Uqc48rvh2twd4mQK2+6njCotiPn5giucQ5fEanU9fMj31IXMPmYqvoRByR0gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443083;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=axLmYqgQxDqvkdOssUBBDLYKa6e3s/hvNoNkB9Y8ZYI=;
-	b=g9uk6oAnlwonG04cAkYGwEFcmfa2ywkbdv9WSpp9oxSC9O97Cphgq0AJ0Ak0Vw8+lHRZ
-	 nenSmidAmqBDBf4t52jpLytfz0+l3oGRLQ02vzrTedsVydjQtqTAS/n2feTQSNeaoEBSv
-	 zHWvT1JKpf1Z1P5mRYghDL8xKtTbMK+J8a+r0+ANKfqPx6qUENfTbYv/ZiSGX81CcTVEG
-	 amkMH+HnKGMBm0AHJkHO8SHMp9z6pahfJs+6jycmcy7p4e3fH3nLvBdWUxKRILMutXmt7
-	 /nCATj35u5CkeRl5mHJV0ZsLtDeHP5EVLxYrEinElGFrNwL4jjrBjjHPUTUGjG6aW0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798443108;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LC4sbmz9mJdmA5qS6sTngoZfoRrt5UfD0Ef0qUlTl5M=;
+	b=e2w3o5iZpq1EmChwkG/oD1HN8Yn3iYX9if22yI2GY2GlIMrC4Q2/2HBqoYezocOZeS8P
+	 uURYEqTHiXsMEdwWjIIVd9nWxsn2e4y8RCLzD4AehVc4j4QEhVhtKseOekg86OE0wOksu
+	 CZb35mrCJpmAHDM6gaD5YfTxnumCTkxz953Fd0S0mEjfEMzkOI3AlWGrFb1FFONz4UC4p
+	 yylSyRGJzogoPxlRsf2vmcxIZvxtr8MXeckp04VYlh+i/ZW4EuaHUWAeWgWsUmJlmWgUG
+	 /TCnH4WgqMqILMMt8D08daYaUOA9wFF0iuXecl2VRFvX2IFlLkaS0mdLWhKgK8wOyFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Bn8wGPju;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEWvadkP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B92B606A31F;
-	Mon, 28 Dec 2026 07:31:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B92B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B4AC606A31F;
+	Mon, 28 Dec 2026 07:31:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Bn8wGPju
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BS7Uwq062246341, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798443059; bh=axLmYqgQxDqvkdOssUBBDLYKa6e3s/hvNoNkB9Y8ZYI=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=Bn8wGPjuN6HNVRw3a+bhC0ATME/0lWNlbw4MWutDAUSAy21aKGwzI/cfbapT1aBeg
-	 b5AJnv3HuTAVUAsKvzk7Yu66DrlvRVI0RCTytQpVzme1oXNRq4k+CVITkd3l9dRSDk
-	 OmsD/aAoG+JfjMFM/J7PPffLbfCOeCD8PGRKNn1dcbzwofOfKdur+J8hbaJGsmHpTh
-	 Ibps3vY7uI8asXX6oKTGklPxs4T6FvBKqL6bMdaDzH/rhunmCfbBqBJGTPBw4tGWEY
-	 L9zjdp/ScE8kjVPyOxBykLsdN9xBiYyMzhg114gZm6VfUnvnEXe72T+FJxUjL1QNhW
-	 a5Lwesevs9mdw==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BS7Uwq062246341
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 28 Dec 2026 15:30:59 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 15:30:58 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 15:30:57 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Mon, 28 Dec 2026 15:30:57 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Alan Almeida <alan241093@gmail.com>, Jes Sorensen <Jes.Sorensen@gmail.com>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Martin Kaistra
-	<martin.kaistra@linutronix.de>, =?iso-8859-2?Q?Krzysztof_Soko=B3owski?=
-	<krzysiek.sokolowski@gmail.com>, Mehmet Fide <mehmet.fide@gmail.com>
-Subject: RE: [PATCH rtw-next] wifi: rtl8xxxu: keep the group key slot when
- another key is removed
-Thread-Topic: [PATCH rtw-next] wifi: rtl8xxxu: keep the group key slot when
- another key is removed
-Thread-Index: AQHdlkKThWS80bw7rUmFevaVRcV7fbdyC9EQ
-Date: Mon, 28 Dec 2026 07:30:57 +0000
-Message-ID: <1d88a02a00a64f9aa3204a92aaa0612b@realtek.com>
-References: <20261227204019.830523-1-alan241093@gmail.com>
-In-Reply-To: <20261227204019.830523-1-alan241093@gmail.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="iso-8859-2"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEWvadkP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E3231F000DB;
+	Mon, 28 Dec 2026 07:31:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798443108;
+	bh=LC4sbmz9mJdmA5qS6sTngoZfoRrt5UfD0Ef0qUlTl5M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZEWvadkP9JXLFL8EIn3LjlbOoaVtD71bJgA+IYmzRttmtsdkZ9QcDD9lYFSUlcDes
+	 2F7Pb2DMNS3TC6La+szPmOI5NzzLk/2Vgomv2hP54CuX8I+3H7siNchQ9oSbZS9EaO
+	 5qX9pyOdOjgDMs0HuufiQwh8IkMo1g1qDMfTzB+SN9szXpzRhLve4wngLuEopPuNyO
+	 NvJGkuDFbr/mHCoifrcli63YQQqmjfm+MPsmpShou756zYRC+sCCv2J9WF/uFi5nGZ
+	 pQ47oJBYO2GPRd5gjn5CVTgVXbQr59OsJ9NMgu9xTNzkaHPNXGndkfMjOB8siWVYc/
+	 J8XfnLKDxaTFw==
+Date: Mon, 28 Dec 2026 08:31:44 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Michael Turquette <mturquette@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Lee Jones <lee@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Ajit Pandey <ajit.pandey@oss.qualcomm.com>, Imran Shaik <imran.shaik@oss.qualcomm.com>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-clk@vger.kernel.org, Maulik Shah <maulik.shah@oss.qualcomm.com>, 
+	Taniya Das <taniya.das@oss.qualcomm.com>
+Subject: Re: [PATCH v2 02/11] dt-bindings: clock: qcom,sm8550-dispcc: Add
+ display CESTA support on SM8750
+Message-ID: <20261228-uncovered-magnetic-mastodon-e5a4cd@quoll>
+References: <20261225-cesta-sm870-dispcc-v2-0-236c24399aea@oss.qualcomm.com>
+ <20261225-cesta-sm870-dispcc-v2-2-236c24399aea@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,43 +66,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261225-cesta-sm870-dispcc-v2-2-236c24399aea@oss.qualcomm.com>
 
-Alan Almeida <alan241093@gmail.com> wrote:
-> In AP mode, broadcast and multicast frames are sent with the security CAM
-> entry in rtlvif->hw_key_idx, which is set when mac80211 installs the
-> group key. DISABLE_KEY resets it for every key, so removing the pairwise
-> key of a station that leaves also drops the group key entry. From then on
-> group addressed frames are sent without a valid entry, and the remaining
-> stations receive none of them until a new group key is installed.
->=20
-> Only reset hw_key_idx when the key being removed is the one it refers to.
->=20
-> Tested on RTL8188EUS (TL-WN722N v2/v3) with the pending AP mode series
-> [1] and group key fix [2] applied. A station joins, leaves and joins
-> again, then the AP sends 40 broadcast frames: 0 of 40 are received before
-> this change, 40 of 40 after it.
->=20
-> [1] https://patchwork.kernel.org/project/linux-wireless/list/?series=3D12=
-44196
-> [2] https://patchwork.kernel.org/project/linux-wireless/patch/15113361/
+On Fri, Dec 25, 2026 at 09:57:38PM +0530, Jagadeesh Kona wrote:
+> On SM8750, a subset of DISPCC clocks is controlled by the display CESTA
+> (Client State Aggregator) hardware. These clocks can be scaled to the
+> desired frequency by sending votes to the display CRM(CESTA Resource
+> manager) instead of programming DISPCC registers directly. Add bindings
+> to allow the DISPCC node to reference the display CRM node for sending
+> votes to CESTA hardware.
+> 
+> Signed-off-by: Jagadeesh Kona <jagadeesh.kona@oss.qualcomm.com>
+> ---
+>  .../bindings/clock/qcom,sm8550-dispcc.yaml         | 41 ++++++++++++++++++++++
+>  1 file changed, 41 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml b/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml
+> index 61f58fbd5bd21c7f36081e7ae066176fd19a5811..ce77dc946cf37a14030c899aef66bf34f0384cc8 100644
+> --- a/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml
+> +++ b/Documentation/devicetree/bindings/clock/qcom,sm8550-dispcc.yaml
+> @@ -63,6 +63,12 @@ properties:
+>        A phandle to an OPP node describing required MMCX performance point.
+>      maxItems: 1
+>  
+> +  qcom,crm:
+> +    $ref: /schemas/types.yaml#/definitions/phandle
+> +    description:
+> +      Phandle to the display CRM (CESTA Resource Manager) node, used to communicate
+> +      with the display CESTA (Client State Aggregator) hardware.
 
-Put these as notes after your s-o-b with --- delimiter.
+Sending votes should not be via regular phandle, but one of Linux
+frameworks and associated bindings, like interconnects, domains, clocks
+etc, depending on nature of this vote.
 
-The [2] doesn't present. What is wrong?
-Also, prefer lore.kernel.org links.
-
->=20
-> Fixes: b837f78fbffa ("wifi: rtl8xxxu: add hw crypto support for AP mode")
-> Assisted-by: Claude:claude-opus-5-6
-
-No need this tag.
-
-To disclose LLM, add to commit message, or just add them to notes (I prefer=
- this).
-
-> Signed-off-by: Alan Almeida <alan241093@gmail.com>
-
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-
-pw-bot: cr
+Best regards,
+Krzysztof
 
