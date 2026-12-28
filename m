@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798428989;
-	b=JPun16eEAQDL8MjcKAaj93KnTUOou79fjbrUlczeyGsKB6/dD+d5uIUMtsiLiWV6Qddg
-	 hVQDLVct6jD/64BPNASSWBz6eZb275M8AeG/gPlcY+AQcQvw7i3Lxbt8U76NTV6a4PcA8
-	 LIwquZAXh2h2/QlWWm8pcMI8yHVAbN3qCfb4MZfE7EFFhm+ngnAGnrtC/33ImCPYts4XY
-	 YGECS/TaoB6f0b2h+uK6DNIK5y8V4EXqQT118JP/maWlA65bAPsumH46h90FZoX49gFdW
-	 KA9M4lyExG82BDLVuEtPvk7xOM0OsjtHbamTmJxx7zYi1u5+fBguAWnQytrycrhvhtw==
+	t=1798429264;
+	b=aWt0qd9oanFifUFfWEFsnPPRgLFUYOvdNti7xPmPllDujKwXPg7cBWb1F4XFt111lRB0
+	 0qmNScLC/3eePKZtSvvzIowFhBeXNKfsM5qaO+EgLaDFjrU5WFTB0a9SwGDe99WEdo1bD
+	 LjWfVQLy8tpgJxHPU8UcHyngf3pb6sN6wnJmXkh7/CIsXwkgdCNroBqgrBFvPLR6SFXfs
+	 Z5vTHvVOXg1jVStsxz6Qt4lqKxSZPuf4FWViwF7N2Obf8yxd04q30b/WS30TNvQVjRbyg
+	 UP9hnzWtq1ScCfoHUjRvRiq6fNiCZlcwbGl3V4rt3UiZ/IK+CRXWv0Ht7FIHJyLc6kg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798428989;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=0WHGxbtzMRZBMcPgGqFvv0zXC6lA5s9sZvE7i8LqNq8=;
-	b=UolbVc1xmRUOsPV62sUFzFpwZ4zv+2ThdOJKkprLlx1+AbRZ8sEaVUzCcpB+0jXo/yPF
-	 6UVtpuFXGRyu+J2kKmfcDvwYVQqBhHUVxIGN4aoZ/N0WH/3vcQkE1vHCpPK0Bq0GdHDNA
-	 +ULTG9zU0pEsZhWtvb4gLyPqi1GdjFw6x1aPfxo9lFzFyGdnDfnU1sBbkE+rhv/SZvO98
-	 4zbdJyQFw/G4NnEhgKtM1jfinEOkPxil1OeP+dwogPPZFbJ2X6/lIFwfxgBUpGlPGVv61
-	 n6atuRGhoqRi5wCunsPvetKf8LJRoUPFfc3lt6OtQDAv9SepSd+OQyIWcDjS8WPv/AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798429264;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=j3sJ7+0Gey9mpFb7fXXW/APZw+uLhQHowHy0Smr1c0g=;
+	b=3vnFAko+t8jPrQFmsmjsb+PdKaDrYe353V7k5Szq8XS/dbED6zii9v5I3eCHwH9IB64S
+	 3wRKEPp2L8wj+N8WBYvpApF3x+GsS2Zb+68Z2wK/MPfyQ62flowRWxdiIGLYkYEECPG7v
+	 vQSj6iM33pIImPyCAQHV458Mwz0sqwZTP8JKJlxlRqnkX+EWV8tzIl9RBZpO/6Vbx2+z8
+	 O7z49s38T73COWxJUBokuoScBqSdhVuJ1LslW3BLA2+ecWqKFYP4Jmb5J0kS+tf9FBee2
+	 v5pAmnhorGTQlyo/zKZyTJzU+OV0D9DDmdqYkHUNaJQPpJbTWFnLu1aOeMQXJ65CUMA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pafllvAi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGwfTRb0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF63606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:36:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEF63606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBE9606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:41:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pafllvAi
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-5607b499302so1286671cf.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 19:36:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798428987; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aZT5WNUSdb8QYDJOp8iKD18MTYnSs2j4dZiMNG2leif/x37TPsz2S775bFC/hkQoed
-         Mw0WHtPz/9McSk2ep49s+6CPO3Mmb+FaLf6tDHY8cNy4t2gZTXUP5Kiu0F9C33CdtGzb
-         6qHtZQXMMpJvffDf1tx19xpA2v5cmOwSIiAjTDP8EUkMlOM29wbSeCrm+qppKiELtuY/
-         zeRl0WFhWLKs5hlh8kFjD5jy/d/D35BKkOrLIXXalBdx9cwFtmng05xqene4hAtmnfN3
-         emubfIN5r6724Fb5ioDVaSdF/kExVfQOxQ0z+kLVz9WWD5JwCIIeoN+9KW/qjyqC6ote
-         xH8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=0WHGxbtzMRZBMcPgGqFvv0zXC6lA5s9sZvE7i8LqNq8=;
-        fh=p5L7mfg2nYPqBsaY0tlqGcAnHz3DMJ9uueIA805gyzY=;
-        b=c7PrpTpSRI3cMTKwHYJxaMWMsyDgzItLOz9CtnXt5Ch8gc4OSuKHGfEQSv0TOp353m
-         lUK5wf1FZoWFX9GbsHrzb8zh01pzlZX/qa0nkkH2hYwALXEMKgO0vnsIopFFaSbKGBiI
-         Uo070t0I2fUwjoqqlrIbcnQbzSq9mNdplOrqeukww78YRmnSFcQe+EFVJ1q3LkMEHG1f
-         UtD4RHLJ6UAUfejlzUH9iSD2wdXi3K1yhpdp27XzqDYKEK7hruUYmEoxoAG/oufgVB1r
-         z3Po3BNLiLyR+HRdNsIVpA+7sCTs5Ih5e/jlDMXRMOJ3okn1MfOET6TYG3VsYrUH7A5/
-         YD9Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798428987; x=1799033787; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0WHGxbtzMRZBMcPgGqFvv0zXC6lA5s9sZvE7i8LqNq8=;
-        b=pafllvAibBweE5Vn2E+UrLxO003KiQF9+3Omp1gjBc45F5kaNWQm4MpMTYQnBY+TwZ
-         mqMcbjOHgHnHoxUmNyhfssjsiw3vHoIEx27om4elDnzh7BOkvBZnzadVDJhpWv72m7za
-         Tjr8qNSbdNYFXA7PkguWwkrcWdnbelk7QeRo5pS64bbytxmzwbrJxDMqi57c9gacjf90
-         bOfsnrOXZ7QHZdrHgnQ0ERTnKRMiuD6nwIhI1xuT1HvxMyNcMziWKAY4rNCgyoGPAJL7
-         fE6DsHTVpoprhUJXRkrS0gG18f+kEmd5U16y4khPD6CAHVLX5+RUo0GYkXRKIAd8HEbs
-         6Z3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798428987; x=1799033787;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0WHGxbtzMRZBMcPgGqFvv0zXC6lA5s9sZvE7i8LqNq8=;
-        b=wSvEPsONgHLAwewPVUSXfGeeTzFFIsfOt9SbGLhyZDRF6c90OKqHpDF9V7Vv/FPOPx
-         howxQKaHwCicGBkC/3mfXwjb0jtoCsimIEdtAUZPBUybkdoeDF5tLh//u2mEuHN8Uc0b
-         0W+lFzZlDCbSrorRkxLfD5P43pMdnIFbZWAqhY4AI7UeV3S0z2oqBZE6fxyBY5xQCWC5
-         hRO36/orYNy6nL8hB3/kC37Dy1SI2oLfYUgwd8UbBBOmWuT1JvTNbhcMkTmMk8d2FVLe
-         iLB7hihxo59Tx1GJ8Z5oGcFjsQ2Esx3vuYFQ9de0seXt3p1gkPJTrHCIr+yGVw3fjNfg
-         ETWw==
-X-Forwarded-Encrypted: i=1; AL+hErF4cSklX5tZrcSAgOlP9oLlTc2PqylB1fawz+Uv4Z2l2EC8rI0dWGt7lTsQsHGwJzx/JWev7bM4ZTn4fIQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPNKLp1CoZzrTtmVKYh8V5FHF9H60o5Xan0dhBQc8v1K2mMKYe
-	ApG8zwZCh9z/99Wa7CicGGClTYdlF3iAuN+lEcNWajnR5w3zUKDj8CRk0LaMg0NYyZNjJomJ0xl
-	2L+NrkyolbPDIzF6quvtvTQLDZzoyrCOd3WwKXoV1
-X-Gm-Gg: AZFdTZd0Gm/rW/37u/FW6EHfuln9CwL5C9jTBcuJBoEJ9KBPwu0LbRHQgYGqJRDIqxY
-	XYwtMvtf8qzVaxr0by3wFvFgCw/bjmyViMSkF3RDBbzmuXLG6KnEPmpSm3AUdabRBM7smr6GW5h
-	L8VWBX5/C4npI8hLa+drRqqbAitrEcjv4VrZX1UIT8jR21S4gLzRnULSOU/Hb6RL7VnAj9tT/Nr
-	zWYFyZqQV9AX/UxpYBUIum5qrfDkt+a8LK6mhram7fTy0X+Nf/vHgAgZsOkEiO5recfLP7CgVAf
-	nAt29G+bQ2Ajyier4bFZBxsM9N3FQdHTTrOcGVuABq0l0t3Xf0ECNunQhnKX/L5EPrvLR321raq
-	AfMy/6BsUOINPJogngRaVKn1jpe5oQ8qORrSuJ/HZOmSOaPxsPh02SGTiy45+zDGfH7+1QD0Q8R
-	ceaqObwfA4JZTq5qQ/
-X-Received: by 2002:ac8:5cd0:0:b0:560:7193:70c9 with SMTP id
- d75a77b69052e-5608d70f133mr73238691cf.9.1798428986969; Sun, 27 Dec 2026
- 19:36:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGwfTRb0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798429264;
+	b=v/gY2AtZK0mitS4XyPs2VSGRHa9bqArLhGlV+q+E898TzI60BGG9FOOZruAs4Hwf8zxW
+	 sPBXqWzkJQoApWzXTJ6OL/77eATJVXeAnb8YauZ9H5XEoZ1QeJpd3l4EkDRn+DDLrd+4P
+	 OkwprqZ7+Ko3KKoHoQNfuU3Pg9ETx+rjt2gskJ0OAbq4/Ed6PHS9MeIU8JBe+fSVf6ntz
+	 XTXQCnVHzYTXgJbPXKE5fBxSsWlLd7ADHTyNt4FPMi1xvzfSwssgu3aRSL0S+ohoH6Wqi
+	 c5nOuPTyc/NYW9gTT3euvZUTERZhNnbC91bBKLowl+izFrB5WP4JrPErdlox075LXhA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798429264;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=j3sJ7+0Gey9mpFb7fXXW/APZw+uLhQHowHy0Smr1c0g=;
+	b=S5IugZJ79M3BpjtLGIr+b+o4yQci/UM3uB7LXdqgJ/8VF+ZT+ocIPmzuIM7BXEpg5qsg
+	 7w2hwkH5t9mZizw+5LiOJt03rR20iOE2xaQEED17F0s62NuoKfVit4Oelzgjfb+gXbXwK
+	 CQkbyw2SyDeBta4+hnvl/d7tJas6sckJ4dAoWSW3l+5X/36I4wYvbmtI3Rydx3mHBgFVv
+	 yX7CNEXkzmvPj+azOaqUk0NuGgfm5e4F1sr9xJuPMIm8m2cC4aGwdHGR2naShen86Pa0h
+	 e/UggOoPLtuIzoxMAj2dYn90QDKL7oKqHQlZ6tCxxnHzOcZDF559d2uWA1UG0NqpSYQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 439041F000DA;
+	Mon, 28 Dec 2026 03:41:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798429264;
+	bh=j3sJ7+0Gey9mpFb7fXXW/APZw+uLhQHowHy0Smr1c0g=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=EGwfTRb0HqwkhLB34spElbKx/IsxUbBlY3Gkct3jtu3wrMtw62OxKj/5WkdFS2fcW
+	 zl+ZmMyDPeQxwsgMVFmH0IIGbB/ZZz4I9HbLDkP1EKYsiJZv1VJjHStL36Lje3gUNO
+	 xK64+31eVX0cp90Hlndntvog47kvplzggryhnrw/oJV35aRDyWZfrgziGdwvLZtOZE
+	 uXV/jnsaeNzpDPF15f7VLWf151XkSOFWA4NObzT0UpsCpG0i5+oIIBI/BeAbnJI+Hm
+	 TEAkb5dJqweiW5Pcu6ZrkSQoZbbubxTTQDCtCJkhNxjqpV3kkHh56kPtZMmQqggTO2
+	 NWQ9oxc62EEdg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8F36F58267;
+	Mon, 28 Dec 2026 03:41:02 +0000 (UTC)
+From: Ram Jhydell Balala via B4 Relay <devnull+rjbalala.thefrontier.gmail.com@kernel.org>
+Date: Mon, 28 Dec 2026 11:40:01 +0800
+Subject: [PATCH] lib/tests: convert test_memcat_p to KUnit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,415 +82,347 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227192409.3379080-1-surenb@google.com> <20261227192409.3379080-4-surenb@google.com>
- <1cf2c421-5d8b-4287-be18-32657330428e@linux.dev>
-In-Reply-To: <1cf2c421-5d8b-4287-be18-32657330428e@linux.dev>
-From: Suren Baghdasaryan <surenb@google.com>
-Date: Sun, 27 Dec 2026 19:36:15 -0800
-X-Gm-Features: Aa3M54oT5kbqQF7mF7nhJ-UZ5eYffjfLVh3IDmhjKZXvD6Y8bCo4YZAEvpI0Lxg
-Message-ID: <CAJuCfpGJEjJC1z1Y4uRk0LRXCAzpPTEPv5HBAkQq95GYEvuCuw@mail.gmail.com>
-Subject: Re: [PATCH v2 3/3] mm/percpu: shrink obj_exts when profiling or
- kmemcg is disabled
-To: Hao Ge <hao.ge@linux.dev>
-Cc: david@kernel.org, vbabka@kernel.org, dennis@kernel.org, 
-	abhishekbapat@google.com, souravpanda@google.com, tatashin@google.com, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, akpm@linux-foundation.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-memcat-p-kunit-v1-1-1826184aaa8d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+1AnBqVXKV0IWaqg5hKYkUQ7
+ 17oO8C7UDSbFgS6kPWwYp+EQHVFGOchTcoWEQjipK1Fel51HYedN16+yXaOXePFP/rGuRYVYcv
+ 6tvMfPl/3/QMkNORWYAAAAA==
+X-Change-ID: 20261228-memcat-p-kunit-d74525384006
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-kernel@vger.kernel.org, kunit-dev@googlegroups.com, 
+ Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798429261; l=8935;
+ i=rjbalala.thefrontier@gmail.com; s=20261226; h=from:subject:message-id;
+ bh=0U6Wa9aYdUwjYzsNitj92SEr7a3N3XyKbNjyc+3gsbQ=;
+ b=mTR4m0HPegowhMyleC24UYV8FTc5RXBM7gaEOx5SKcih61Xho/3s2DWozY5yv+YRIdq4BZoR0
+ OuZLmSu/6t0DGbYplk8A/v7a9klqQCBekMWRPj/CN3stVSEIpNN2att
+X-Developer-Key: i=rjbalala.thefrontier@gmail.com; a=ed25519;
+ pk=s3HXxlLBzG3qmaiRTitDiqOwxXR3yGnMA9nGlBePHxY=
+X-Endpoint-Received: by B4 Relay for
+ rjbalala.thefrontier@gmail.com/20261226 with auth_id=1996
+X-Original-From: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
+Reply-To: rjbalala.thefrontier@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 27, 2026 at 5:59=E2=80=AFPM Hao Ge <hao.ge@linux.dev> wrote:
->
-> Hi Suren
->
-> On 2026/12/28 03:24, Suren Baghdasaryan wrote:
-> > When both CONFIG_MEMCG and CONFIG_MEM_ALLOC_PROFILING are enabled,
-> > struct pcpuobj_ext contains both a struct obj_cgroup pointer and a
-> > union codetag_ref. If memory allocation profiling is permanently
-> > disabled (at boot or after a runtime shutdown) while kmem accounting
-> > remains enabled, or if cgroup.memory=3Dnokmem is set while profiling is
-> > supported, every dynamic chunk still allocates the full struct, wasting
-> > half of its obj_exts vector.
-> >
-> > Mirror struct slabobj_ext by turning struct pcpuobj_ext into a union of
-> > the two pointer-sized fields and allocating one or two entries per map
-> > bit depending on which features are active. Wrap the definition in
-> > NEED_PCPUOBJ_EXT so builds with both configs disabled do not declare an
-> > empty union.
-> >
-> > When both configs are enabled, record the active entries per chunk in a
-> > u8 obj_exts_flags bitmask in the existing 2-byte padding hole between
-> > isolated and start_offset (so struct pcpu_chunk does not grow on
-> > architectures with 4-byte-aligned int, leaving 1 byte of padding).
-> > Storing the layout on each chunk avoids changing the stride for chunks
-> > allocated before a runtime profiling shutdown, while allowing chunks
-> > allocated afterwards to omit the tag slots as well. The bitmask is set
-> > once before the chunk is published under pcpu_lock. In builds with
-> > only one of the configs enabled, the helpers fold to compile-time
-> > constants with no extra fields or runtime checks.
-> >
-> > Fold the availability check into alloc_pcpuobj_ext() (removing
-> > need_pcpuobj_ext()) and return true when neither field is needed, so
-> > a concurrent shutdown cannot produce a spurious allocation failure.
-> >
-> > Signed-off-by: Suren Baghdasaryan <surenb@google.com>
-> > Suggested-by: Hao Ge <hao.ge@linux.dev>
-> > ---
-> >  mm/percpu-internal.h |  27 +++++++---
-> >  mm/percpu.c          | 120 ++++++++++++++++++++++++++++++++++---------
-> >  2 files changed, 117 insertions(+), 30 deletions(-)
-> >
-> > diff --git a/mm/percpu-internal.h b/mm/percpu-internal.h
-> > index c9cb948f13f5..d55d7bb530f5 100644
-> > --- a/mm/percpu-internal.h
-> > +++ b/mm/percpu-internal.h
-> > @@ -32,17 +32,29 @@ struct pcpu_block_md {
-> >       int                     nr_bits;        /* total bits responsible=
- for */
-> >  };
-> >
-> > +#if defined(CONFIG_MEMCG) || defined(CONFIG_MEM_ALLOC_PROFILING)
-> > +
-> > +#define NEED_PCPUOBJ_EXT
-> > +
-> > +/* Flags are needed only if both configs are enabled */
-> > +#if defined(CONFIG_MEMCG) && defined(CONFIG_MEM_ALLOC_PROFILING)
-> > +#define NEED_PCPUOBJ_EXT_FLAGS
-> > +#endif
-> > +
-> >  struct pcpuobj_ext {
-> > +     /*
-> > +      * All elements of the union should be pointer-sized to avoid mem=
-ory
-> > +      * waste.
-> > +      */
-> > +     union {
-> >  #ifdef CONFIG_MEMCG
-> > -     struct obj_cgroup       *cgroup;
-> > +             struct obj_cgroup       *cgroup;
-> >  #endif
-> >  #ifdef CONFIG_MEM_ALLOC_PROFILING
-> > -     union codetag_ref       tag;
-> > +             union codetag_ref       tag;
-> >  #endif
-> > +     };
-> >  };
-> > -
-> > -#if defined(CONFIG_MEMCG) || defined(CONFIG_MEM_ALLOC_PROFILING)
-> > -#define NEED_PCPUOBJ_EXT
-> >  #endif
-> >
-> >  struct pcpu_chunk {
-> > @@ -71,6 +83,9 @@ struct pcpu_chunk {
-> >       bool                    immutable;      /* no [de]population allo=
-wed */
-> >       bool                    isolated;       /* isolated from active c=
-hunk
-> >                                                  slots */
-> > +#ifdef NEED_PCPUOBJ_EXT_FLAGS
-> > +     u8                      obj_exts_flags; /* PCPUOBJ_EXT_* flags */
->
-> Thanks for your work. Perhaps we can simplify this a bit.
-> Rather than the u8 obj_exts_flags, we could record the layout
-> in the low bits of the obj_exts pointer itself, the way folio->mapping
-> does with FOLIO_MAPPING_*:
->
-> #define PCPUOBJ_EXT_CGROUP   BIT(0)
-> #define PCPUOBJ_EXT_TAG      BIT(1)
-> #define PCPUOBJ_EXT_FLAGS    (PCPUOBJ_EXT_CGROUP | PCPUOBJ_EXT_TAG)
->
-> static inline u8 pcpu_obj_ext_flags(struct pcpu_chunk *chunk)
-> {
->         return (unsigned long)chunk->obj_exts & PCPUOBJ_EXT_FLAGS;
-> }
->
-> static inline struct pcpuobj_ext *pcpu_obj_exts(struct pcpu_chunk *chunk)
-> {
->         return (struct pcpuobj_ext *)((unsigned long)chunk->obj_exts &
->                                       ~PCPUOBJ_EXT_FLAGS);
-> }
->
-> static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk)
-> {
->         pcpu_mem_free(pcpu_obj_exts(chunk));
-> }
->
-> and in alloc_pcpuobj_ext(), after a successful zalloc:
->
->         chunk->obj_exts =3D
->                 (struct pcpuobj_ext *)((unsigned long)obj_exts | flags);
->
-> The vector comes from pcpu_mem_zalloc() (kzalloc/ __vmalloc), so it is
-> at least pointer-aligned and the two low bits are free.
->
-> This way, we may be able to drop the NEED_PCPUOBJ_EXT_FLAGS branch entire=
-ly.
+From: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
 
-Hi Hao,
-True, we could reuse the low bits of the obj_exts pointer but I don't
-think such bit squeezing is justified here. We don't gain any space
-because adding obj_exts_flags does not change the size of the
-pcpu_chunk struct. On any architecture with 4-byte-aligned integers
-bool immutable (1 byte) and bool isolated (1 byte) immediately follow
-void *data, leaving a 2-byte padding hole before int start_offset. u8
-obj_exts_flags fits into that hole with 1 extra padding byte.
-It's true that we can get rid of NEED_PCPUOBJ_EXT_FLAGS but OTOH we
-also will have to mask those bits when we need to access the pointer.
-Overall, I think having a separate field for these flags is cleaner.
-Please let me know if you disagree.
-Thanks,
-Suren.
+Convert the legacy runtime test module lib/test_memcat_p.c into a KUnit
+test suite at lib/tests/memcat_p_kunit.c.
 
->
-> Thanks
-> Best Regards
-> Hao
->
-> > +#endif
-> >       int                     start_offset;   /* the overlap with the p=
-revious
-> >                                                  region to have a page =
-aligned
-> >                                                  base_addr */
-> > @@ -81,7 +96,7 @@ struct pcpu_chunk {
-> >       int                     nr_populated;   /* # of populated pages *=
-/
-> >       int                     nr_empty_pop_pages; /* # of empty populat=
-ed pages */
-> >  #ifdef NEED_PCPUOBJ_EXT
-> > -     struct pcpuobj_ext      *obj_exts;      /* vector of object cgrou=
-ps */
-> > +     struct pcpuobj_ext      *obj_exts;      /* vector of object exten=
-sions */
-> >  #endif
-> >
-> >       unsigned long           populated[];    /* populated bitmap */
-> > diff --git a/mm/percpu.c b/mm/percpu.c
-> > index 60439d34040a..fe5a277aa802 100644
-> > --- a/mm/percpu.c
-> > +++ b/mm/percpu.c
-> > @@ -1303,27 +1303,82 @@ static void pcpu_init_md_blocks(struct pcpu_chu=
-nk *chunk)
-> >  }
-> >
-> >  #ifdef NEED_PCPUOBJ_EXT
-> > -static inline bool need_pcpuobj_ext(void)
-> > +#define PCPUOBJ_EXT_CGROUP   BIT(0)
-> > +#define PCPUOBJ_EXT_TAG              BIT(1)
-> > +
-> > +#ifdef NEED_PCPUOBJ_EXT_FLAGS
-> > +static inline u8 pcpu_obj_ext_flags(struct pcpu_chunk *chunk)
-> >  {
-> > -     if (!mem_alloc_profiling_permanently_disabled())
-> > -             return true;
-> > -     if (!mem_cgroup_kmem_disabled())
-> > -             return true;
-> > -     return false;
-> > +     return chunk->obj_exts_flags;
-> > +}
-> > +
-> > +static inline void pcpu_obj_ext_set_flags(struct pcpu_chunk *chunk, u8=
- flags)
-> > +{
-> > +     chunk->obj_exts_flags =3D flags;
-> > +}
-> > +#else /* NEED_PCPUOBJ_EXT_FLAGS */
-> > +static inline u8 pcpu_obj_ext_flags(struct pcpu_chunk *chunk)
-> > +{
-> > +     return IS_ENABLED(CONFIG_MEMCG) ? PCPUOBJ_EXT_CGROUP : PCPUOBJ_EX=
-T_TAG;
-> > +}
-> > +
-> > +static inline void pcpu_obj_ext_set_flags(struct pcpu_chunk *chunk, u8=
- flags)
-> > +{
-> > +}
-> > +#endif /* NEED_PCPUOBJ_EXT_FLAGS */
-> > +
-> > +static inline bool pcpu_obj_ext_has_cgroup(struct pcpu_chunk *chunk)
-> > +{
-> > +     return pcpu_obj_ext_flags(chunk) & PCPUOBJ_EXT_CGROUP;
-> > +}
-> > +
-> > +static inline bool pcpu_obj_ext_has_tag(struct pcpu_chunk *chunk)
-> > +{
-> > +     return pcpu_obj_ext_flags(chunk) & PCPUOBJ_EXT_TAG;
-> > +}
-> > +
-> > +static inline size_t pcpu_obj_ext_stride(u8 flags)
-> > +{
-> > +     return !!(flags & PCPUOBJ_EXT_CGROUP) + !!(flags & PCPUOBJ_EXT_TA=
-G);
-> > +}
-> > +
-> > +static inline struct pcpuobj_ext *pcpu_obj_ext(struct pcpu_chunk *chun=
-k,
-> > +                                            int off)
-> > +{
-> > +     size_t stride =3D pcpu_obj_ext_stride(pcpu_obj_ext_flags(chunk));
-> > +     size_t idx =3D off >> PCPU_MIN_ALLOC_SHIFT;
-> > +
-> > +     return &chunk->obj_exts[idx * stride];
-> >  }
-> >
-> >  static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk)
-> >  {
-> >       chunk->obj_exts =3D NULL;
-> > +     pcpu_obj_ext_set_flags(chunk, 0);
-> >  }
-> >
-> > +/* Returns false only on allocation failure. */
-> >  static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t g=
-fp)
-> >  {
-> > +     u8 flags =3D 0;
-> > +
-> > +     if (!mem_cgroup_kmem_disabled())
-> > +             flags |=3D PCPUOBJ_EXT_CGROUP;
-> > +     if (!mem_alloc_profiling_permanently_disabled())
-> > +             flags |=3D PCPUOBJ_EXT_TAG;
-> > +     if (!flags)
-> > +             return true;
-> > +
-> >       chunk->obj_exts =3D
-> >               pcpu_mem_zalloc(pcpu_chunk_map_bits(chunk) *
-> > +                             pcpu_obj_ext_stride(flags) *
-> >                               sizeof(struct pcpuobj_ext), gfp);
-> > +     if (!chunk->obj_exts)
-> > +             return false;
-> > +
-> > +     pcpu_obj_ext_set_flags(chunk, flags);
-> >
-> > -     return chunk->obj_exts;
-> > +     return true;
-> >  }
-> >
-> >  static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk)
-> > @@ -1333,16 +1388,11 @@ static inline void free_pcpuobj_ext(struct pcpu=
-_chunk *chunk)
-> >
-> >  #else /* NEED_PCPUOBJ_EXT */
-> >
-> > -static inline bool need_pcpuobj_ext(void)
-> > -{
-> > -     return false;
-> > -}
-> > -
-> >  static inline void init_pcpuobj_ext(struct pcpu_chunk *chunk) {}
-> >
-> >  static inline bool alloc_pcpuobj_ext(struct pcpu_chunk *chunk, gfp_t g=
-fp)
-> >  {
-> > -     return false;
-> > +     return true;
-> >  }
-> >
-> >  static inline void free_pcpuobj_ext(struct pcpu_chunk *chunk) {}
-> > @@ -1468,7 +1518,7 @@ static struct pcpu_chunk *pcpu_alloc_chunk(gfp_t =
-gfp)
-> >       if (!chunk->md_blocks)
-> >               goto md_blocks_fail;
-> >
-> > -     if (need_pcpuobj_ext() && !alloc_pcpuobj_ext(chunk, gfp))
-> > +     if (!alloc_pcpuobj_ext(chunk, gfp))
-> >               goto objcg_fail;
-> >
-> >       pcpu_init_md_blocks(chunk);
-> > @@ -1614,6 +1664,13 @@ static struct pcpu_chunk *pcpu_chunk_addr_search=
-(void *addr)
-> >  }
-> >
-> >  #ifdef CONFIG_MEMCG
-> > +static inline struct obj_cgroup **pcpu_obj_ext_cgroup(struct pcpu_chun=
-k *chunk,
-> > +                                                   int off)
-> > +{
-> > +     /* If cgroup is present, it comes first. */
-> > +     return &pcpu_obj_ext(chunk, off)->cgroup;
-> > +}
-> > +
-> >  static bool pcpu_memcg_pre_alloc_hook(size_t full_size, gfp_t gfp,
-> >                                     struct obj_cgroup **objcgp)
-> >  {
-> > @@ -1640,9 +1697,10 @@ static void pcpu_memcg_post_alloc_hook(struct ob=
-j_cgroup *objcg,
-> >       if (!objcg)
-> >               return;
-> >
-> > -     if (likely(chunk && chunk->obj_exts)) {
-> > +     if (likely(chunk && chunk->obj_exts &&
-> > +                pcpu_obj_ext_has_cgroup(chunk))) {
-> >               obj_cgroup_get(objcg);
-> > -             chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].cgroup =3D o=
-bjcg;
-> > +             *pcpu_obj_ext_cgroup(chunk, off) =3D objcg;
-> >
-> >               rcu_read_lock();
-> >               mod_memcg_state(obj_cgroup_memcg(objcg), MEMCG_PERCPU_B,
-> > @@ -1656,15 +1714,16 @@ static void pcpu_memcg_post_alloc_hook(struct o=
-bj_cgroup *objcg,
-> >  static void pcpu_memcg_free_hook(struct pcpu_chunk *chunk, int off,
-> >                                size_t full_size)
-> >  {
-> > -     struct obj_cgroup *objcg;
-> > +     struct obj_cgroup **objcgp, *objcg;
-> >
-> > -     if (unlikely(!chunk->obj_exts))
-> > +     if (unlikely(!chunk->obj_exts || !pcpu_obj_ext_has_cgroup(chunk))=
-)
-> >               return;
-> >
-> > -     objcg =3D chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].cgroup;
-> > +     objcgp =3D pcpu_obj_ext_cgroup(chunk, off);
-> > +     objcg =3D *objcgp;
-> >       if (!objcg)
-> >               return;
-> > -     chunk->obj_exts[off >> PCPU_MIN_ALLOC_SHIFT].cgroup =3D NULL;
-> > +     *objcgp =3D NULL;
-> >
-> >       obj_cgroup_uncharge(objcg, full_size);
-> >
-> > @@ -1695,11 +1754,23 @@ static void pcpu_memcg_free_hook(struct pcpu_ch=
-unk *chunk, int off,
-> >  #endif /* CONFIG_MEMCG */
-> >
-> >  #ifdef CONFIG_MEM_ALLOC_PROFILING
-> > +static inline union codetag_ref *pcpu_obj_ext_tag(struct pcpu_chunk *c=
-hunk,
-> > +                                               int off)
-> > +{
-> > +     struct pcpuobj_ext *ext =3D pcpu_obj_ext(chunk, off);
-> > +
-> > +     if (pcpu_obj_ext_has_cgroup(chunk))
-> > +             ext++;
-> > +
-> > +     return &ext->tag;
-> > +}
-> > +
-> >  static void pcpu_alloc_tag_alloc_hook(struct pcpu_chunk *chunk, int of=
-f,
-> >                                     size_t full_size)
-> >  {
-> > -     if (mem_alloc_profiling_enabled() && likely(chunk->obj_exts)) {
-> > -             union codetag_ref *ref =3D &chunk->obj_exts[off >> PCPU_M=
-IN_ALLOC_SHIFT].tag;
-> > +     if (mem_alloc_profiling_enabled() &&
-> > +         likely(chunk->obj_exts && pcpu_obj_ext_has_tag(chunk))) {
-> > +             union codetag_ref *ref =3D pcpu_obj_ext_tag(chunk, off);
-> >
-> >               alloc_tag_add(ref, current->alloc_tag, full_size, ref);
-> >       }
-> > @@ -1708,8 +1779,9 @@ static void pcpu_alloc_tag_alloc_hook(struct pcpu=
-_chunk *chunk, int off,
-> >  static void pcpu_alloc_tag_free_hook(struct pcpu_chunk *chunk, int off=
-,
-> >                                    size_t full_size)
-> >  {
-> > -     if (mem_alloc_profiling_enabled() && likely(chunk->obj_exts)) {
-> > -             union codetag_ref *ref =3D &chunk->obj_exts[off >> PCPU_M=
-IN_ALLOC_SHIFT].tag;
-> > +     if (mem_alloc_profiling_enabled() &&
-> > +         likely(chunk->obj_exts && pcpu_obj_ext_has_tag(chunk))) {
-> > +             union codetag_ref *ref =3D pcpu_obj_ext_tag(chunk, off);
-> >
-> >               alloc_tag_sub(ref, full_size, ref);
-> >       }
+Replace manual error-path kfree() cleanup with KUnit managed
+allocations (kunit_kcalloc/kunit_kmalloc), replace pr_err() checks with
+KUNIT_EXPECT_* assertions, and add edge-case coverage for concatenating
+empty pointer arrays.
+
+Signed-off-by: Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
+---
+ lib/Kconfig.debug          |  12 +++--
+ lib/Makefile               |   1 -
+ lib/test_memcat_p.c        | 116 ---------------------------------------------
+ lib/tests/Makefile         |   1 +
+ lib/tests/memcat_p_kunit.c | 116 +++++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 125 insertions(+), 121 deletions(-)
+
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index ad803ac4bd3a..ff6d6f2e777f 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -3424,11 +3424,15 @@ config TEST_DEBUG_VIRTUAL
+ 
+ 	  If unsure, say N.
+ 
+-config TEST_MEMCAT_P
+-	tristate "Test memcat_p() helper function"
++config MEMCAT_P_KUNIT_TEST
++	tristate "KUnit test for memcat_p() helper function" if !KUNIT_ALL_TESTS
++	depends on KUNIT
++	default KUNIT_ALL_TESTS
+ 	help
+-	  Test the memcat_p() helper for correctly merging two
+-	  pointer arrays together.
++	  Enable this option to run KUnit tests for the memcat_p() helper
++	  function, verifying that two NULL-terminated pointer arrays are
++	  merged in order into a newly allocated NULL-terminated array,
++	  including edge cases with empty input arrays.
+ 
+ 	  If unsure, say N.
+ 
+diff --git a/lib/Makefile b/lib/Makefile
+index 3cccf03b443b..d40a7aa2dc36 100644
+--- a/lib/Makefile
++++ b/lib/Makefile
+@@ -96,7 +96,6 @@ obj-$(CONFIG_TEST_MAPLE_TREE) += test_maple_tree.o
+ obj-$(CONFIG_TEST_PARMAN) += test_parman.o
+ obj-$(CONFIG_TEST_KMOD) += test_kmod.o
+ obj-$(CONFIG_TEST_DEBUG_VIRTUAL) += test_debug_virtual.o
+-obj-$(CONFIG_TEST_MEMCAT_P) += test_memcat_p.o
+ obj-$(CONFIG_TEST_OBJAGG) += test_objagg.o
+ obj-$(CONFIG_TEST_MEMINIT) += test_meminit.o
+ obj-$(CONFIG_TEST_CSD_LOCK) += test_csd_lock.o
+diff --git a/lib/test_memcat_p.c b/lib/test_memcat_p.c
+deleted file mode 100644
+index 62f1633b30f8..000000000000
+--- a/lib/test_memcat_p.c
++++ /dev/null
+@@ -1,116 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0
+-/*
+- * Test cases for memcat_p() in lib/memcat_p.c
+- */
+-#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+-
+-#include <linux/string.h>
+-#include <linux/slab.h>
+-#include <linux/module.h>
+-
+-struct test_struct {
+-	int		num;
+-	unsigned int	magic;
+-};
+-
+-#define MAGIC		0xf00ff00f
+-/* Size of each of the NULL-terminated input arrays */
+-#define INPUT_MAX	128
+-/* Expected number of non-NULL elements in the output array */
+-#define EXPECT		(INPUT_MAX * 2 - 2)
+-
+-static int __init test_memcat_p_init(void)
+-{
+-	struct test_struct **in0, **in1, **out, **p;
+-	int err = -ENOMEM, i, r, total = 0;
+-
+-	in0 = kzalloc_objs(*in0, INPUT_MAX);
+-	if (!in0)
+-		return err;
+-
+-	in1 = kzalloc_objs(*in1, INPUT_MAX);
+-	if (!in1)
+-		goto err_free_in0;
+-
+-	for (i = 0, r = 1; i < INPUT_MAX - 1; i++) {
+-		in0[i] = kmalloc_obj(**in0);
+-		if (!in0[i])
+-			goto err_free_elements;
+-
+-		in1[i] = kmalloc_obj(**in1);
+-		if (!in1[i]) {
+-			kfree(in0[i]);
+-			goto err_free_elements;
+-		}
+-
+-		/* lifted from test_sort.c */
+-		r = (r * 725861) % 6599;
+-		in0[i]->num = r;
+-		in1[i]->num = -r;
+-		in0[i]->magic = MAGIC;
+-		in1[i]->magic = MAGIC;
+-	}
+-
+-	in0[i] = in1[i] = NULL;
+-
+-	out = memcat_p(in0, in1);
+-	if (!out)
+-		goto err_free_all_elements;
+-
+-	err = -EINVAL;
+-	for (i = 0, p = out; *p && (i < INPUT_MAX * 2 - 1); p++, i++) {
+-		total += (*p)->num;
+-
+-		if ((*p)->magic != MAGIC) {
+-			pr_err("test failed: wrong magic at %d: %u\n", i,
+-			       (*p)->magic);
+-			goto err_free_out;
+-		}
+-	}
+-
+-	if (total) {
+-		pr_err("test failed: expected zero total, got %d\n", total);
+-		goto err_free_out;
+-	}
+-
+-	if (i != EXPECT) {
+-		pr_err("test failed: expected output size %d, got %d\n",
+-		       EXPECT, i);
+-		goto err_free_out;
+-	}
+-
+-	for (i = 0; i < INPUT_MAX - 1; i++)
+-		if (out[i] != in0[i] || out[i + INPUT_MAX - 1] != in1[i]) {
+-			pr_err("test failed: wrong element order at %d\n", i);
+-			goto err_free_out;
+-		}
+-
+-	err = 0;
+-	pr_info("test passed\n");
+-
+-err_free_out:
+-	kfree(out);
+-err_free_all_elements:
+-	i = INPUT_MAX;
+-err_free_elements:
+-	for (i--; i >= 0; i--) {
+-		kfree(in1[i]);
+-		kfree(in0[i]);
+-	}
+-
+-	kfree(in1);
+-err_free_in0:
+-	kfree(in0);
+-
+-	return err;
+-}
+-
+-static void __exit test_memcat_p_exit(void)
+-{
+-}
+-
+-module_init(test_memcat_p_init);
+-module_exit(test_memcat_p_exit);
+-
+-MODULE_DESCRIPTION("Test cases for memcat_p() in lib/memcat_p.c");
+-MODULE_LICENSE("GPL");
+diff --git a/lib/tests/Makefile b/lib/tests/Makefile
+index 65bab6f6542e..159030bf287b 100644
+--- a/lib/tests/Makefile
++++ b/lib/tests/Makefile
+@@ -47,6 +47,7 @@ CFLAGS_lineinfo_kunit.o += $(call cc-option,-fno-inline-functions-called-once)
+ obj-$(CONFIG_LINEINFO_KUNIT_TEST) += lineinfo_kunit_test.o
+ lineinfo_kunit_test-y := lineinfo_kunit.o lineinfo_kunit_second.o
+ 
++obj-$(CONFIG_MEMCAT_P_KUNIT_TEST) += memcat_p_kunit.o
+ obj-$(CONFIG_MEMCPY_KUNIT_TEST) += memcpy_kunit.o
+ obj-$(CONFIG_MIN_HEAP_KUNIT_TEST) += min_heap_kunit.o
+ CFLAGS_overflow_kunit.o = $(call cc-disable-warning, tautological-constant-out-of-range-compare)
+diff --git a/lib/tests/memcat_p_kunit.c b/lib/tests/memcat_p_kunit.c
+new file mode 100644
+index 000000000000..e3b5e55d9935
+--- /dev/null
++++ b/lib/tests/memcat_p_kunit.c
+@@ -0,0 +1,116 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * KUnit tests for memcat_p() in lib/memcat_p.c
++ */
++#include <kunit/test.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++
++struct test_struct {
++	int		num;
++	unsigned int	magic;
++};
++
++#define MAGIC		0xf00ff00f
++/* Size of each of the NULL-terminated input arrays */
++#define INPUT_MAX	128
++/* Expected number of non-NULL elements in the output array */
++#define EXPECT		(INPUT_MAX * 2 - 2)
++
++static void memcat_p_test_merge(struct kunit *test)
++{
++	struct test_struct **in0, **in1, **out, **p;
++	int i, r, total = 0;
++
++	in0 = kunit_kcalloc(test, INPUT_MAX, sizeof(*in0), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, in0);
++
++	in1 = kunit_kcalloc(test, INPUT_MAX, sizeof(*in1), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, in1);
++
++	for (i = 0, r = 1; i < INPUT_MAX - 1; i++) {
++		in0[i] = kunit_kmalloc(test, sizeof(**in0), GFP_KERNEL);
++		KUNIT_ASSERT_NOT_NULL(test, in0[i]);
++
++		in1[i] = kunit_kmalloc(test, sizeof(**in1), GFP_KERNEL);
++		KUNIT_ASSERT_NOT_NULL(test, in1[i]);
++
++		/* lifted from test_sort.c */
++		r = (r * 725861) % 6599;
++		in0[i]->num = r;
++		in1[i]->num = -r;
++		in0[i]->magic = MAGIC;
++		in1[i]->magic = MAGIC;
++	}
++
++	in0[i] = NULL;
++	in1[i] = NULL;
++
++	out = memcat_p(in0, in1);
++	KUNIT_ASSERT_NOT_NULL(test, out);
++
++	for (i = 0, p = out; *p && (i < INPUT_MAX * 2 - 1); p++, i++) {
++		total += (*p)->num;
++		KUNIT_EXPECT_EQ_MSG(test, (*p)->magic, MAGIC,
++				    "wrong magic at %d", i);
++	}
++
++	KUNIT_EXPECT_EQ(test, total, 0);
++	KUNIT_EXPECT_EQ(test, i, EXPECT);
++
++	for (i = 0; i < INPUT_MAX - 1; i++) {
++		KUNIT_EXPECT_PTR_EQ_MSG(test, out[i], in0[i],
++					"wrong element order at %d", i);
++		KUNIT_EXPECT_PTR_EQ_MSG(test, out[i + INPUT_MAX - 1], in1[i],
++					"wrong element order at %d",
++					i + INPUT_MAX - 1);
++	}
++
++	kfree(out);
++}
++
++static void memcat_p_test_empty(struct kunit *test)
++{
++	int a = 1, b = 2;
++	int *non_empty[] = { &a, &b, NULL };
++	int *empty[] = { NULL };
++	int **out;
++
++	/* Empty first array */
++	out = memcat_p(empty, non_empty);
++	KUNIT_ASSERT_NOT_NULL(test, out);
++	KUNIT_EXPECT_PTR_EQ(test, out[0], &a);
++	KUNIT_EXPECT_PTR_EQ(test, out[1], &b);
++	KUNIT_EXPECT_NULL(test, out[2]);
++	kfree(out);
++
++	/* Empty second array */
++	out = memcat_p(non_empty, empty);
++	KUNIT_ASSERT_NOT_NULL(test, out);
++	KUNIT_EXPECT_PTR_EQ(test, out[0], &a);
++	KUNIT_EXPECT_PTR_EQ(test, out[1], &b);
++	KUNIT_EXPECT_NULL(test, out[2]);
++	kfree(out);
++
++	/* Both arrays empty */
++	out = memcat_p(empty, empty);
++	KUNIT_ASSERT_NOT_NULL(test, out);
++	KUNIT_EXPECT_NULL(test, out[0]);
++	kfree(out);
++}
++
++static struct kunit_case memcat_p_test_cases[] = {
++	KUNIT_CASE(memcat_p_test_merge),
++	KUNIT_CASE(memcat_p_test_empty),
++	{}
++};
++
++static struct kunit_suite memcat_p_test_suite = {
++	.name = "memcat_p",
++	.test_cases = memcat_p_test_cases,
++};
++
++kunit_test_suite(memcat_p_test_suite);
++
++MODULE_DESCRIPTION("KUnit tests for memcat_p() in lib/memcat_p.c");
++MODULE_LICENSE("GPL");
+
+---
+base-commit: f25f1bf7666d8caa94132a39f4d7508745176405
+change-id: 20261228-memcat-p-kunit-d74525384006
+
+Best regards,
+-- 
+Ram Jhydell Balala <rjbalala.thefrontier@gmail.com>
+
+
