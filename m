@@ -1,65 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499975;
-	b=fqTTPu4fTMZbN7gEvKZC4knedoA01bGFwyuo1XftcV94+2lgq361V6VaKjKo6FW5sO4g
-	 1KbbL7NbVX+sEzZwAwz3nBzbfXPxntW/SP5aXZwp/kL/jrCe4Y/5OaVjjbvc8GOXw9bnn
-	 QLfx+Tz62flHXiiu6g+W9GiCoHTXVMh6z36xVrT4YwjQD1ZurdhUEUCqmWgQgoIPAf+KP
-	 7Ijom287JCHHL/4kgQGSZfQm0b/wEKZEpV3fads00ApFuoFCIKErl+isxT/+TQzR5jy4i
-	 mYb8wufuE/MUYEypF53UjOg2Ch2tgNaCCDLGHbCtfD9odNnLLBGaTa1u6b119i8uOTA==
+	t=1798500010;
+	b=Os+dAX0eHzxdJr1yfDmTSfARGibFZMBs0Xd7pL4Yop/4QEQSwJMbDl712oXWYZVGjG8/
+	 BvjjJ4E06GkcXdmTE4suwEP6WLFeX8kbguLipDz2qFu9NZwAJ4r3l6wpokiy3fUCepUSK
+	 /becC0Nz7Liu+ZvCIzRwSDNBX2gM4ipniQkOuOuaybfHttlzmm9uYJOgkIEnNdQDDSutQ
+	 uMTwBqwpMgX2hVs2UooMPWy2Gamhlcgn2iVJomjET8hXvWokMlfiU8wLbP/G6AeTIvP/F
+	 fDti5lmLNj6Eo7HH46wUTnSsUWf0cv6qOMheKPEMwTVuLkusJoFu3bL66xc5FBeAOAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499975;
-	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=GX95Apk+8nl/Jk6CamcoufbPqPWNOHAsULecPhidGPg=;
-	b=gzb/66/9xgrNokdo9i78YDOmBAl6H8P7TExL8P9XlEhS880pSPkiEzYHCUteHK963aZW
-	 byCdXtvm66W7uAQ73H+xn9PECmrAvM/SCWiAG7e2Z8Uea17/Iq4GRvAFBF6Hs8mKvo15P
-	 rMDm2it92iWY9RZolOgBElZ22LacXYCYwEkcHjsXVaaK9yPD3u8is93qELcI6OV/YWKGs
-	 mjMbHjcEUHTq31J0ou1AztZBqyx6UaY0TbL3WGRQF6DpPAf3S+G3NsSzJdpf21MitMCVy
-	 3byXjmWo/XEM2WcK5Cc1yoVYlmesPFLG6lgVSLmOoA9DVL1rqiOPasKCU7XZ9tuxFNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500010;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=Io+fIOk52P9mxWls6ddxf0Gjm55s7t6VD2IhZHsHigc=;
+	b=2hvZ39S8Ge2mbZcJ84ZB4+teJJNXIz53Vlzu2t+ZRqIjK+24kQ0qNlo0eZbPTS+6ao1z
+	 xIb1qGAoi1++mKA/6LvbNlUA8Wcybqxgk90wtMxQBLshSIJjuBmLRQwi65p4GIJU19fh/
+	 P+Rvz0oyg7czii5HIhktHKapEJNy1YYX3DDeum0xqCtxEtr9PksVMUk6U+iPyVgUvVw1F
+	 oBQX8VW8afljHnay7ZS3nZ0FVsZUN0llG5ai8NXBDdYiQtFUtzvQChjFrXU+poozjmoyw
+	 1ytcJVGYCnnsSWrJtGC5uu9+Xz5Oj1mNcadeQ1q4YNEGv/2wQQFFuNxgjny1jLxOHTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=permerror header.from=sipsolutions.net;
-	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=Y0JYAfvr;
-	arc=none smtp.remote-ip=168.119.38.16
-Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaJe6P7V;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F55606A31F;
-	Mon, 28 Dec 2026 23:19:34 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBE2606A6A3;
+	Mon, 28 Dec 2026 23:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=Y0JYAfvr
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
-	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=GX95Apk+8nl/Jk6CamcoufbPqPWNOHAsULecPhidGPg=;
-	t=1798499974; x=1799709574; b=Y0JYAfvrDpCu4kdFGfxcKfWdfpRrV6WMCk7bafzziLgDLAM
-	N1Q6ZBtECUFPbIydCFW3QIyAV9UH1HU0FsyD0VXMxYRVVtCiPTXbuCqY+ugb0Auyi3/21HGOTPSJ1
-	Zp3spFHRj6jB8hTJuy/qnDdQ/JLE/iYjBzlTBHydGYVUD0uO+4t3hbjxySRcRhIbpw3qbjf+QvOm7
-	SGee8H5DCZLd1V6rC+K5z7vGrBuAyjYdRkRZT8JfaofsRD6AEoxTC6CDHemDEuHtDDxzPOEg1gNip
-	9F4/ET8mH12+jB/Uz4kYgTplH1ZNke01zPJCrplWAudPKzyzkrrlqAK2EM/HCTfQ==;
-Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
-	(Exim 4.98.2)
-	(envelope-from <johannes@sipsolutions.net>)
-	id 1xiK02-0000000FwgC-3aRx;
-	Tue, 29 Dec 2026 00:19:31 +0100
-Message-ID: <aab739b97bab377b41efe552be6e46ff58095bb9.camel@sipsolutions.net>
-Subject: Re: [PATCH wireless-next v5 04/19] wifi: cfg80211: define layouts
- for ST context transfer
-From: Johannes Berg <johannes@sipsolutions.net>
-To: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 29 Dec 2026 00:19:29 +0100
-In-Reply-To: <20261202-smd-v5-4-1b020be65c7c@oss.qualcomm.com>
-References: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
-	 <20261202-smd-v5-4-1b020be65c7c@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EaJe6P7V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82E7B1F000DC;
+	Mon, 28 Dec 2026 23:20:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798500009;
+	bh=Io+fIOk52P9mxWls6ddxf0Gjm55s7t6VD2IhZHsHigc=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=EaJe6P7VON1NcnZYRyFIHV2rNr9lrtndyXUtWfVHQ5DzH+vjWWFwSsIwS2wweOMWd
+	 /T8aFmoET4EDbSehaDOYEKC+o2Y6uU2cT99Rg+l8MI5aE3kisaROTNlfBcQVPdTnEC
+	 It4bmBMlDQYZkYx7Mgalp/i79lPDUv1OwB1IL63KDlmQF4/9rUzT58NAZ5dQ3pBGUy
+	 ZMoFsGLneSankfb7twP6E8NHrhUrv3PQDOI5EGA5YXVR3yv5z2Fky5EDjEVeNJOgYt
+	 Vi7POhDhGHVkpHRd9YgRgzNCkJ8szwgMOr1J4DyWimB4pAVTlDdpdaOstw8kphS5Of
+	 QVAOIcCrIWQdw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79C77393106A;
+	Mon, 28 Dec 2026 23:20:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,21 +53,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-malware-bazaar: not-scanned
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] net: natsemi: remove broken dspcfg_workaround
+ sysfs
+ attribute
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179850000804.2058907.7948031292354027233.git-patchwork-notify@kernel.org>
+Date: Mon, 28 Dec 2026 23:20:08 +0000
+References: <20261222023117.22587-1-26031212453@stu.xidian.edu.cn>
+In-Reply-To: <20261222023117.22587-1-26031212453@stu.xidian.edu.cn>
+To: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, byu@xidian.edu.cn
+
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Tue, 22 Dec 2026 10:31:17 +0800 you wrote:
+> The dspcfg_workaround sysfs attribute is attached to the PCI device via
+> NATSEMI_CREATE_FILE(pdev, dspcfg_workaround), so the struct device
+> passed to natsemi_show_dspcfg_workaround() and
+> natsemi_set_dspcfg_workaround() is &pdev->dev rather than &netdev->dev.
+> Both callbacks call netdev_priv(to_net_dev(dev)), interpreting a
+> struct pci_dev as a struct net_device and triggering KASAN
+> slab-out-of-bounds accesses:
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,v2] net: natsemi: remove broken dspcfg_workaround sysfs attribute
+    https://git.kernel.org/netdev/net/c/435776c534e6
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
-> +/*
-> + * Context information carried in SMD Transition (refer IEEE P802.11bn/D=
-2.0,
-> + * Aug 2026, subclause 37.16.9.
-> + */
-
-There's D2.2 now, but I don't think it changed much.
-
-However, we recently established that the spec missed the higher-level
-EAPOL replay counter in the context. I don't think that's relevant for
-this patch since that probably won't come out of or go into the kernel
-and be done in hostapd, but ... you never know if that's not somehow
-offloaded too?
-
-johannes
