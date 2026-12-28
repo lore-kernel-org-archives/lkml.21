@@ -1,95 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798459235;
-	b=Gz6giOmOPV66IGxbTsWbIXO2LPFe2HMiNKWtzX7zbbEn4OVMr/Qm5mMiIJHhnNtRv0qM
-	 2kY6Dsbz4dmFhJUkV+pP2yRmPH5AM+tHH2s5y0YaW3O8/7DApMrReOaUejI4QS5Rph/RW
-	 jX9Mqd1lr6DwfgBUsyeG6DB+gZnIoG1Gx3zHRfXZjdrZJDnECeYecLKz9hrrbfWKF4Ihf
-	 582IGZilXlEMNNLCENgKRueXtD7HVjdMI7Y87T5af1CcQXYhCVesgGozIy46NhaVZPM36
-	 LDdsge9uCubRZmuaXCeTO6bsrvI7t+0nm6oaWE0cedL8TbZiveJ/TkUpFXet2saP11A==
+	t=1798459287;
+	b=zXxuvoNf5tux42mp9kGyiPvFSVNX59aOIIz8OANWBbIl8G0xj/ThyqyeE9t2zpEenw7o
+	 zp407GAdPoUmzghLywuk9WjVzwfXH4bt+6AMuslf5bruOqXyTxEY02XbYeGu5GODV42vt
+	 jUAwHVRADiP4fdEEGML7dFDAnCt+Z5je1aX4cArtYES0fVh0u2bdKTmcptO01zkaHUnCD
+	 LnnlJ1vqpvrDMQ5pfPDF30ggBQttgTQ1gLPSprC+KKctMg0pwTavKzYsa701KkR0unc2h
+	 s3flSqkjfxRu40rixXsHWwFhBCaEbOFz/+R1kKaAt1no9XQpgupJYBgma3EUarIkKMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798459235;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798459287;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=kAJEWW5xhlUqw7RA9XryMCCXBTEW90ez58tKCzl+uFM=;
-	b=VGfVtCV+5XxQozmHgHC65iw2z0mWe1hjnz7E8gwjkdBK4hebm+ESnMsuAMEskAS9eYDX
-	 zI8iw8h0+gKTIfQxdHg6P3IKVMwgWri47u63SR9+09kuMJ/aJracx18KxF3bN+UWywrbW
-	 8HkSSrlg2xWfiAaNkzMZ87nrKYchNnr9GWY7cpx1E9uqrpThe+jR/VmrX9NVBcdTQFqK5
-	 fRxvXyGx9/h27JcNm/KXHNro0MoeQxaTsUh1sHimJZrousYtzYiOU5a8nOeFu8ZpZjWJm
-	 mO+FqBTxacuZwAwhmwAAXsedPNbXXtMtJm0ov+9pebR4zqwCNv49ChxLwhKaTdtAd9A==
+	bh=L/cP9Zz14kdOzqqNn/YsO6vyX2Nz8mpO28NcA42BNaI=;
+	b=ucgACRZzke4NFaANdZ9CWFI1rQhqAYb1T5wkNhQAxeMBQAyVnObKDQtPjnv7CiqdCNVE
+	 qcoiK9XvBfhfSPKNPg+VS58QPBM7p07gKIz1vgZLvj1CQUSbXMMwJiszBW2dZOUIL+URc
+	 fHinNCDmmOqxF9IIft5Ad+OevyA8Ivd62BCPGj0X7svJMSODlIzJh9efEAKzEvbmqsaaz
+	 phG1z4fywHUDBAltvzrqO1RSVI7kq9/o5k2uLImEwbSDCxDhOtx/sFuemkvDI8RrdLaE4
+	 KcUtooGfXvaQFn2EqCHDKXcdml0aCBQ35+nZ1eG4INC7MhljTTwVJJDy1tiTKyl05Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EjFFOFkE;
-	arc=none smtp.remote-ip=74.125.229.134
-Received: from mail-dl2-f6.google.com (mail-dl2-f6.google.com [74.125.229.134])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cr4BqTE6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8E77606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:00:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8E77606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38564606A682;
+	Mon, 28 Dec 2026 12:01:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EjFFOFkE
-Received: by mail-dl2-f6.google.com with SMTP id a92af1059eb24-1afb6473195so553967c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 04:00:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798459234; x=1799064034; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kAJEWW5xhlUqw7RA9XryMCCXBTEW90ez58tKCzl+uFM=;
-        b=EjFFOFkEqk6FKV8Z8cO8jcjO8CHfF/bz5Z3Mix/QZ7YKTQ1ItHjOzrP5GrJBe3Xfg4
-         jptKRLjIt0Rsv/Ro6jayAHHRw7d3g2D4q0Aejd+VhsFDe8HNfjqlKOGCch0x3H5WwnDD
-         cEj6u8yYwdaTdBMixiF059NlAHLf9MYMsa3FGS9beHeFMJXxU2BD1dIpy/STQCadnzCy
-         jd74UDs1MAGeRwSjIjVxKtQQNHNRBAV51nfcet3i2E9px1asDIHYPufK+twFT8bMuCen
-         xKAryspiAwufnFC0WAZKEAzD0G6zLoQeTJNmKVWETYf3IhetvFUwp439oxpjFQ9oDJx4
-         H/vQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798459234; x=1799064034;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kAJEWW5xhlUqw7RA9XryMCCXBTEW90ez58tKCzl+uFM=;
-        b=GtNGMQZblFTn9WeeOX7sWdQZjQLUqf7B61SlrgIQ/0qM30oDeBHIOUvTVdjOJldLUF
-         KPYeelXYSo54HvWs0oisxvKUgkzLnZrplGjg2Xdgt3D76y6iKzbueqkGNYkmeKoDGjNo
-         2bziBQ/uHL6jvj6Cc414+btuskidaZBbB7cG16y4R4H0e993r0RgN8wCYc0eOu8a3Dw0
-         ThY8cNwKWcDcguLIlAhyN29elWWfenVx7aO7Oy1p2EknSrOvF2HzlL44gqqTr1BPPrzK
-         roj1Ojl4bKALx9IRgQCpMzIIgEP9lIoho42pR1ZAaWh39fkDBxtRJNtgw45qpa7mJrYw
-         rTzA==
-X-Gm-Message-State: AB4q+uFJyBEhcqo9Hrnu4Avs6GsvU0qQojWe29xOsQQuwvpbcSXqiLsk
-	y/or7YLM6wFSK045T7a/3H0f0eHKceSV2Ihzgg9jGu0bhTvpNWvGnBxW
-X-Gm-Gg: AZFdTZcQ5XhLAR6BWS4EnSR0Z5um9xI+1KDUf6TKU/TDrO2yss5t/Z9iorxmYQS7EaY
-	ffyzdvy3bf3YJlTCn+ocmHA/ELkXvvZ9T83gES5lbqiIv1q8LPes0V2pRW2C4Ct6yMXa9rO0Axy
-	0fgExhWxHhHv3uBIGqm9nYcWpXE2Y5CGABd0PwdftYRcqroRzdwi0g36n421btLkHVfgB1MM6AD
-	ac1s9nRbHKMmfjdRtJKJEan1Y/wTZNZc1+wQm9p1WDKxd3ZMyfaPnZLIgA97rXoGmeOlrw0ONo9
-	UlgPPEpRTbjVCdVaFjqSQxPJgQoAQviooxM/hb2Mxv+87MZD4UKeo1kRlRbFJMX5bpwoM74auj2
-	xC9yfMGXGQsS9MGnKDvLyuhpm3y1MuYYnpnrfEhwPrzTfBTK3KV2BVfP+NeCpsve65Z42UIMj9I
-	mZcV2QC/vhfjSy7ObMAgjfmxgatsuJ0dfxkZ8BQsSMGzzxWaccx0+N43tz3hFSMy5XqTPZCt3/N
-	ctDhbDzoZsvpeYF8lmmyIiq/70tn2w7uh1F22LFu6NmlhOp7cK07XxPtLgCRdFykvvnbbDXU5Po
-	PLQYR5MSh4XNQjzmSjxIPIFXRlUg/CCH/CLshKg0eECiStMB9IHw0yttKg==
-X-Received: by 2002:a05:7023:c9e2:10b0:189:d6bf:7eaa with SMTP id a92af1059eb24-1c9b6b6c44dmr16729301c88.16.1798459233873;
-        Mon, 28 Dec 2026 04:00:33 -0800 (PST)
-Received: from fedora ([103.120.31.122])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm80011596c88.15.2026.12.28.04.00.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 04:00:33 -0800 (PST)
-From: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-To: Andy Shevchenko <andy@kernel.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org,
-	Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-Subject: [PATCH v2 2/2] auxdisplay: hd44780: reinitialize display on font and line changes
-Date: Mon, 28 Dec 2026 17:30:08 +0530
-Message-ID: <20261228120009.149131-3-ankitkhushwaha.linux@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228120009.149131-1-ankitkhushwaha.linux@gmail.com>
-References: <20261228120009.149131-1-ankitkhushwaha.linux@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cr4BqTE6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA7F21F000DA;
+	Mon, 28 Dec 2026 12:01:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798459287;
+	bh=L/cP9Zz14kdOzqqNn/YsO6vyX2Nz8mpO28NcA42BNaI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Cr4BqTE6XAjyNbBVqMx77SpMwmtYiIZbqSTv8XyBnQiAWc50DdKYCXLkGYWWd549F
+	 EhrnH2kjYf9WNOhNvJGbhbm/VxNNtj8bPN1yMr8EB5zOgmI+KoXq1/rdf6knP/z5ya
+	 dqUkGFs94F9eHRTLNu2Q2Zgo44jaEgCFpfa3gWnRyaGjBEJk5ZLturlIuNaEqfR1Wh
+	 b718BwpFnxo6b5gBDeiNZ9/j7SXnhKkNQlPd1ytk6keOpfXTkArZPeS+EWBemAM/jH
+	 KI6XQCAEwXXOYYgCeSElfAEquwaXRPlk8o7QIUrUX+8/9YWosa0h1YBuYfwqra27JE
+	 2ECF8DswLh72Q==
+Date: Mon, 28 Dec 2026 12:01:03 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC 15/48] thermal: qcom: adc-tm5: Support devices
+ created by the PMIC driver
+Message-ID: <20261228120103.383f9545@jic23-hlaptop>
+In-Reply-To: <20261227-b4-spmi-pmic-flat-v1-15-b3488aad9392@oss.qualcomm.com>
+References: <20261227-b4-spmi-pmic-flat-v1-0-b3488aad9392@oss.qualcomm.com>
+	<20261227-b4-spmi-pmic-flat-v1-15-b3488aad9392@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,100 +90,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-according to HD44780 datasheet[1] the number of lines and the character
-font cannot be changed by a function set instruction after
-initialization, unless the interface data length is changed. Changing
-them at runtime gave inconsistent results on the display.
+On Sun, 27 Dec 2026 05:55:19 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-run the initialization sequence again whenever the font size or number
-of lines changes, and reset the cursor position to the start.
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> The driver depends on the device node of the function for the register
+> base and the match data. This prevents it from being used if the
+> function is instantiated by the PMIC driver, as such a function has no
+> reg or compatible properties.
+> 
+> Use the helpers which support both cases and add a platform device ID
+> table, so that the driver can be matched and loaded for such devices.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
+>  drivers/thermal/qcom/qcom-spmi-adc-tm5.c | 17 +++++++++++++++--
+>  1 file changed, 15 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> index 12d30affcc5d..939c4fbc2546 100644
+> --- a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> +++ b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> @@ -20,6 +20,8 @@
+>  
+>  #include <linux/unaligned.h>
+>  
+> +#include <soc/qcom/qcom-spmi-pmic.h>
+> +
+>  #include "../thermal_hwmon.h"
+>  
+>  /*
+> @@ -950,7 +952,7 @@ static int adc_tm5_get_dt_data(struct adc_tm5_chip *adc_tm, struct device_node *
+>  
+>  	channels = adc_tm->channels;
+>  
+> -	adc_tm->data = of_device_get_match_data(dev);
+> +	adc_tm->data = platform_get_match_data(to_platform_device(dev));
+>  	if (!adc_tm->data)
+>  		adc_tm->data = &adc_tm5_data_pmic;
+>  
+> @@ -1002,7 +1004,7 @@ static int adc_tm5_probe(struct platform_device *pdev)
+>  	if (!regmap)
+>  		return -ENODEV;
+>  
+> -	ret = of_property_read_u32(node, "reg", &reg);
+> +	ret = qcom_pmic_get_base(pdev, 0, &reg);
+>  	if (ret)
+>  		return ret;
+>  
+> @@ -1055,7 +1057,18 @@ static const struct of_device_id adc_tm5_match_table[] = {
+>  };
+>  MODULE_DEVICE_TABLE(of, adc_tm5_match_table);
+>  
+> +static const struct platform_device_id adc_tm5_id_table[] = {
+> +	{ .name = "qcom-spmi-adc-tm5", .driver_data = (kernel_ulong_t)&adc_tm5_data_pmic },
 
-Signed-off-by: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
----
- drivers/auxdisplay/hd44780_common.c | 33 +++++++++++++++++++++++------
- 1 file changed, 26 insertions(+), 7 deletions(-)
+Format these consistently.  Style below looks better to me.
 
-diff --git a/drivers/auxdisplay/hd44780_common.c b/drivers/auxdisplay/hd44780_common.c
-index a12721fd3983..097c66baf4a8 100644
---- a/drivers/auxdisplay/hd44780_common.c
-+++ b/drivers/auxdisplay/hd44780_common.c
-@@ -127,7 +127,7 @@ static void hd44780_common_set_function(struct hd44780_common *hdc)
- 					0));
- }
 
--int hd44780_common_init_display(struct charlcd *lcd)
-+static int __hd44780_common_init_display(struct charlcd *lcd, bool reinit)
- {
- 	struct hd44780_common *hdc = lcd->drvdata;
-
-@@ -137,8 +137,10 @@ int hd44780_common_init_display(struct charlcd *lcd)
- 	if (hdc->ifwidth != 4 && hdc->ifwidth != 8)
- 		return -EINVAL;
-
--	hdc->hd44780_common_flags = ((lcd->height > 1) ? LCD_FLAG_N : 0) |
--		LCD_FLAG_D | LCD_FLAG_C | LCD_FLAG_B;
-+	if (!reinit)
-+		hdc->hd44780_common_flags =
-+			((lcd->height > 1) ? LCD_FLAG_N : 0) | LCD_FLAG_D |
-+			LCD_FLAG_C | LCD_FLAG_B;
-
- 	long_sleep(20);		/* wait 20 ms after power-up for the paranoid */
-
-@@ -188,6 +190,11 @@ int hd44780_common_init_display(struct charlcd *lcd)
- 	hd44780_common_clear_display(lcd);
- 	return 0;
- }
-+
-+int hd44780_common_init_display(struct charlcd *lcd)
-+{
-+	return __hd44780_common_init_display(lcd, false);
-+}
- EXPORT_SYMBOL_GPL(hd44780_common_init_display);
-
- int hd44780_common_shift_cursor(struct charlcd *lcd, enum charlcd_shift_dir dir)
-@@ -266,6 +273,20 @@ int hd44780_common_blink(struct charlcd *lcd, enum charlcd_onoff on)
- }
- EXPORT_SYMBOL_GPL(hd44780_common_blink);
-
-+static int hd44780_common_update_mode(struct charlcd *lcd)
-+{
-+	/* keep the software cursor position in step: back to the start */
-+	lcd->addr.x = 0;
-+	lcd->addr.y = 0;
-+
-+	/*
-+	 * N and F cannot be changed by a plain function set once the
-+	 * controller is initialised (unless the data length also changes),
-+	 * so run the initialisation sequence again with the new flags.
-+	 */
-+	return __hd44780_common_init_display(lcd, true);
-+}
-+
- int hd44780_common_fontsize(struct charlcd *lcd, enum charlcd_fontsize size)
- {
- 	struct hd44780_common *hdc = lcd->drvdata;
-@@ -275,8 +296,7 @@ int hd44780_common_fontsize(struct charlcd *lcd, enum charlcd_fontsize size)
- 	else
- 		hdc->hd44780_common_flags &= ~LCD_FLAG_F;
-
--	hd44780_common_set_function(hdc);
--	return 0;
-+	return hd44780_common_update_mode(lcd);
- }
- EXPORT_SYMBOL_GPL(hd44780_common_fontsize);
-
-@@ -289,8 +309,7 @@ int hd44780_common_lines(struct charlcd *lcd, enum charlcd_lines lines)
- 	else
- 		hdc->hd44780_common_flags &= ~LCD_FLAG_N;
-
--	hd44780_common_set_function(hdc);
--	return 0;
-+	return hd44780_common_update_mode(lcd);
- }
- EXPORT_SYMBOL_GPL(hd44780_common_lines);
-
---
-2.56.1
+> +	{
+> +		.name = "qcom-spmi-adc-tm5-gen2",
+> +		.driver_data = (kernel_ulong_t)&adc_tm5_gen2_data_pmic,
+> +	},
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(platform, adc_tm5_id_table);
+> +
+>  static struct platform_driver adc_tm5_driver = {
+> +	.id_table = adc_tm5_id_table,
+>  	.driver = {
+>  		.name = "qcom-spmi-adc-tm5",
+>  		.of_match_table = adc_tm5_match_table,
+> 
 
