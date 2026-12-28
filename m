@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.70.63
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798497398;
-	b=wb9JmIia2jZYRg4yT2UUhdq5jtS6qN7Lm/04Vfbl1hQs4qtOQC8yxG2KXY7DCMgCrq9D
-	 icAklkcXkfXEJsTNCmdxOsr6rv0LNGir/O5isa+DChW0t1hIy2p98AGQBV4RLcqdY4dBw
-	 vuD7ch+kJMBViOuJA3LC7Mf9bNmg8Nzxq4FrRpx5376S3teO2MquofiWKXot1em1ja/CU
-	 kwoCsk6TqQOnhUkmAxZDGE00vFTbkGQmdJ+6bbeiyyuPEcG7MiqPOi+0nxO0Jdd8uBR17
-	 5jY+9Pcj8OD3nQ5KVfBMK8WuqwwbMdvmp92tZcDubrq4VT3mipkQJGKwshrBtZUJv1w==
+	t=1798497572;
+	b=e2OSIOmV4Duwztzx56MbdwQUSbeA4XyGjLXCs1JinLW101SMN4VwX/q1mwaprjVvYHby
+	 xn/LAMbTH9jnbjHzfoqa7vn4mXlckufzaymgeQlzYZnQEJPDHBiF0dH/j8FrIUx2OArV7
+	 BRGKVwzesF4ql8RN0Gk7y1kkBToPiYpaatTzyDDJoYlim9JbDb8fCy5zWtlYjgVwmSyEk
+	 JJegdTs4KJua2P3KMTgXRyeqtr65g0K8tcAsWKwcjzjOrsX0C0VEh7neLNuqlXCfIkAgC
+	 6JHV0+qANxGdJuZgngRfLRCAfdQVJF3duQ9l8NXlFU1tG+Mxdps31S4XF8K7EhFNtrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798497398;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Info-Out:X-JNJ;
-	bh=OYPdZlMVysQpZQIgtudQ5VBze0MU5YIYQfAcWsW7sxs=;
-	b=BIzxEkfyKlzgFoBaDsN2VMrT/+UtntaQEHANmvjQ/KWo4+mDBmyRG8hD0rfOvwEjPZaD
-	 BB3Lngnn7Dr7EbuLjaSNt/RrcMkU6i80bo3caQdKnQqXV9TFvzZYQ/w1F95+vRskA3R0V
-	 igmth1AQMPgGQDhAYr6pzsgW1wmZvnAQkvAOODSKJmdaoouYHVjtexci9yyaMi5Wkbr3Q
-	 CZEpd/W++zDKuih6rA7RtnN9pOUMYoQAhl6PsMB2W672bGLKuQwp/o9mzfIpomf+RS6rL
-	 KHDDgub7boJSv2K4kpKC0q6u0xBAXniayZPQzd5K1aLDfNniH85fK10js1TB21CmIug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798497572;
+	h=DMARC-Filter:DKIM-Signature:Date:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type;
+	bh=dk9NeWYp9FmmBsb5sCpzlwLfL6v9rpdFgXoY539VRTg=;
+	b=Gd0rxJ4yW/ttEWSCkF0Nut7Wev4TpWhDW6h0a1hnhPjo2IgPpj1uZTD7Y2/PqvEFnQ9g
+	 hqC9YlyYpCIQ+1mP0rwi2NWajGPeuNifkubkBpd/jhzG0NIBvs5AwW4tt5bfT4YZQ2XYd
+	 a5GiCdBEt6kniYprnaQ3wQZLqfrZ6F02983CJoqgl4pBIwemawpVKVJXZP5zJR32txb/W
+	 A/3vRGWDo542b79TdpB18r+UeI9p/c1U4Gr49mUmsgTN+3nJh5urmxGw0NuY/Omyv/GZ5
+	 1AQ3yku4lRWKsajp7LzatERS4C6ei2iQvGjO+36FvlBaUyFD6cLNzdX41Bp2AUp5rgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=SKyOOiYN;
-	arc=none smtp.remote-ip=57.103.70.63
-Received: from outbound.mr.icloud.com (mr-2006h-snip4-11.eps.apple.com [57.103.70.63])
+	dmarc=pass header.from=sfritz.at;
+	spf=pass smtp.mailfrom=sfritz.at;
+	dkim=pass header.d=sfritz.at header.i=@sfritz.at header.a=rsa-sha256 header.s=protonmail2 header.b=yrZqqS3N;
+	arc=none smtp.remote-ip=185.70.43.23
+Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6F45606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:36:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6F45606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A2BB606A335
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:39:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A2BB606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sfritz.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sfritz.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=SKyOOiYN
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-20-percent-2 (Postfix) with ESMTPS id 247ED1800255;
-	Mon, 28 Dec 2026 22:36:35 +0000 (UTC)
-X-ICL-RepId: 01a2becc-653b-72ef-aa83-0ad75afa0a70
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798497397; x=1830033397; bh=OYPdZlMVysQpZQIgtudQ5VBze0MU5YIYQfAcWsW7sxs=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=SKyOOiYN9rFO7lkK1z0bAGtFhlK+kcrcmskQrVaH38p4UmrCVgrhPD6vZtLs2nOwQf/cMHC1ZSNluhzFCpBe3WlsYvgL5j+FSYijrj46kcscj9dnfMcTB8o6ofaAm+nXr/fUYbR3TafVXtsT2iG6+Xnz7KC5bImHzF9DdsfSlLTGsitG85NmHJ6csHdzDx3w1J97qAVMMa+5U267uI4WdLImwf3tqYwZRU7sZQK4WgQN5eFt92AtpFtqUPtV1q8H3zP1mFlIrUJivoKUfnccdhWEWDfJ+ZE4R6ZFeSFsmTMXSTK/GWMdagYLjfA5yFRQKFJEwitJlyHkYFfvLMZ3vw==
-Received: from localhost.localdomain (unknown [17.156.200.36])
-	by p00-icloudmta-asmtp-us-west-2a-20-percent-2 (Postfix) with ESMTPSA id 78B901800135;
-	Mon, 28 Dec 2026 22:36:34 +0000 (UTC)
-From: Dominik Frisch <dominik.a.frisch@icloud.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Dominik Frisch <dominik.a.frisch@icloud.com>
-Subject: [PATCH] io_uring/poll: don't reissue a request that is still queued
-Date: Mon, 28 Dec 2026 23:34:57 +0100
-Message-ID: <20261228223547.67226-1-dominik.a.frisch@icloud.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <2a513ec1-3130-4180-b39b-13451d327b1f@kernel.dk>
-References: <2a513ec1-3130-4180-b39b-13451d327b1f@kernel.dk>
+	dkim=pass (2048-bit key, unprotected) header.d=sfritz.at header.i=@sfritz.at header.a=rsa-sha256 header.s=protonmail2 header.b=yrZqqS3N
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sfritz.at;
+	s=protonmail2; t=1798497568; x=1798756768;
+	bh=dk9NeWYp9FmmBsb5sCpzlwLfL6v9rpdFgXoY539VRTg=;
+	h=Date:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=yrZqqS3NwTUKhdUtaoPivN6f3QC6wm9FJJRpOHZVE52ZMXtWldbUb0LlufgOfqgmh
+	 u5KzETEoolgz8x5hPCPHRm/+xTbapQz9TGNHC9uZ1mAvz53EoX5+AqLG3Fjn+tijAO
+	 16N8VlHha1EyA+lzcfLpInXTWVNjYmfs6Agt95HMki2J1dt3yMXM2DI8qfXEduoR+S
+	 ysSN7+V9G37vj5AD+VYgClfMaR96VGaXeM+WWKkHzgesntuUK9Ws6gp0LyMe3I7qPa
+	 7SqKEuv5lp7ojgkm2XsGWcty67Vp7q3zA/nEUGSecFJ5llNsszeO+kgQkku982JnEn
+	 +BhiVn1HSuPDg==
+Date: Mon, 28 Dec 2026 22:39:26 +0000
+From: Samuel Fritz <samuel@sfritz.at>
+Cc: linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, Samuel Fritz <samuel@sfritz.at>
+Subject: [PATCH] leds: mlxreg: Return LED_ON from brightness get callback
+Message-ID: <20261228-mlxreg-max-brightness-v1-1-57da77cc886d@sfritz.at>
+Feedback-ID: 20455666:user:proton
+X-Pm-Message-ID: 828a4328b4c30c423c14e41cbaea234aba02a60c
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,118 +59,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA4OSBTYWx0ZWRfX3aHzi4Sa5XFy
- 3Chg58eKoafxIXBJwg5Z2ZH2L147j79gziC3eyRVgJa2PDvK1AkxMwM/h8u90JR93KuX+nMoDyH
- 9t0uir+CRGfBIHe4cpiv+mho5ISx5A4=
-X-Proofpoint-GUID: 2O_HYqQjvJhmZ8r1E9ZII-ZHyPSoYlHx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA4OSBTYWx0ZWRfXyIkwGTjBrsaL
- YK8opGySK/k6ZWYllfOiLosBR0ezX/nuh3ixP36AcDwWR2S0S7SvaebbEOHEE9RgmgEP6vu/Jz8
- dgWX3BRD5By/frc6NhBaxkustNH6tObClmhSeOM7ZVNUCjRNZiD8vrdcrQ6q1ExDgzywxfxSVPU
- pCWFX0mnjiZrCNjAoUR9Vx5UMP9BoXL7Fb+FldbiXnld58hdAQ3876Nsc8fMTSEqtHulx2YG6Gx
- boAHVVBQoTQNY4WFJHzpjpvx6dhP2di+GB/THXl9CaTnrq7CLw3njutSb7AxhAQ0lel5cXLPixf
- qcxq36hIwF13euDSU7FdYaBlAmKldauKLXqlhgwFQh/stFrjuPH0My75N4oO5w=
-X-Proofpoint-ORIG-GUID: 2O_HYqQjvJhmZ8r1E9ZII-ZHyPSoYlHx
-X-Authority-Info-Out: v=2.4 cv=BLsmP1QG c=1 sm=1 tr=0 ts=6b32e474
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=0kMCx4jyGeMA:10 a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22
- a=RwuFXZ2R_MmAvR3-S1nW:22 a=v3ZZPjhaAAAA:8 a=dG0V9GtIPE2g-LDQd-sA:9
-X-JNJ: AAAAAAABZXzEQ6+DhW+fzMpZcNVYvaueW+h5vgwO+KDi4k9Hlk9RpzdH3nsytw34ejeIJS
- uekReYcEMDHzhWOdAb8DbCz2qhNCh5Lps6yx6vx8d48drSE3Uf8lquDMsg56FgxDwrnXMu
- YH1uHRosJvYD3gVE5NLvzAr2U+G6WWZ4FpmtN0O/x295zsg4LwwnhvCHTzisz6W4LfBpRQ
- /EtFcrFD+5fspW/636zllZzs9YMGDPMgW91TrCR/g25R01Wb9CA2RuAsDrmCsVAVSRtae6
- cEw5aFRxyuIII2DUqrpdnPNXWDXo1pGaw0f1+dYoJrTehiybE/K+mQm4NQ9E/APatFWGno
- wnKKPBYZO6MAlHuiOFDEx9WNrnaigb9djU+T2U4BeIH7h6q3ALIdT6/76E4Uaotw97imiD
- 7ugEC5Jy2RQNOXwBVgJfRm44Kykc1Txh/lfpofDRxXvsBB80YMNYrqNHhmSSD3CDJ6WBT1
- GyPM0AVKccOkfTZpyc1Pw74THMI5tNBEC8YF2Xdxxs8BQZIo/lIHmdfQppPKqL8GBzzhBu
- s2gHfEjACFjUplFdWib07ZctMhWXFgEZwX/rzXKmJt6FO5oVkXiO9hs4OR/3DPaIc0dTrR
- L7GaFbHya9GEwynfyxoQtD5Y9yix2C1Ukf0DXfeXDtl0jKZvV02+bwF1PuT/cliK7BT0QO
- Qxo3ldyNV4qrGIUW5mgWLG4RVyYrF/NmmhCVT88AE24/c8Opufcnk5uIJ5x+09GPu8/jEU
- AZh73aeHFlCCMTFj+SxswzvqMcolS4d6iSLV8SX8tA3LiucPgHZjir5oq0ZMzISAnMhHXy
- NWgD3tfnFx7w9FJdQZaanEsKsGOcArH5G2ndXVgtGZkqyIXiuyx/5vkzsCoTF+fCHKC7Pj
- IJdV5T9ITM1kOvUhyyajCVtFqDw2zI4x/rt2jW3PN2A8Ggj1Qv+VzMXJwWGCHHw+51v1ue
- gls0YlLQF6m0oftac4OBIGkwYq8tsN4w9GGc9jU0e77UaCOyj6ShZD6NvtXxRHwYYnGx2h
- BnxMhMZ9n2FQY34ypKJRmjI/9wWyAbHVnUjD8Q2KeSThdXs0l/zwZOrkvQJE5lUAMv1JwU
- qcs0PmR71aseseKKtAFf2k4vLaVdwZOjpfzH8psw6MQhC+3g/LbAxG97/NvkgmFQt6oom9
- dF71Q8j6D/ED/b4RWxyVSaacsFkP2rgrsABwXWNdij2T0Co9v2cpAqappwHyzd6dbUBYuM
- 5JZYPkTR6w==
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha256; boundary="------ebaeae3ceedd7f5706d15b21c3542e37fe2fadf104dad9e863a9979b53126f7d"; charset=utf-8
 
-A read of a nonblocking signalfd ends with -EAGAIN after 127 signals that
-the signalfd does not want. signalfd_notify() wakes the waitqueue for every
-signal and without a mask. io_poll_check_events() then finds no event and
-reissues the request, and each round uses up one of the APOLL_MAX_RETRY
-attempts.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------ebaeae3ceedd7f5706d15b21c3542e37fe2fadf104dad9e863a9979b53126f7d
+Content-Type: multipart/mixed;
+ boundary=a6196fa63efa003be473044dd5a97761257990380e6bd98fbd3ed1993e30
+From: Samuel Fritz <samuel@sfritz.at>
+Date: Mon, 28 Dec 2026 23:38:59 +0100
+Subject: [PATCH] leds: mlxreg: Return LED_ON from brightness get callback
+MIME-Version: 1.0
+Message-Id: <20261228-mlxreg-max-brightness-v1-1-57da77cc886d@sfritz.at>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQrCMAwG4KuE/3mBperAXkV8qC52AVclESmM3
+ V3wO8C3IdRNA5k2uH4t7NWQSQbCfSmtKtuMTEhjmiSlE6/P7lp5LZ1vbnX5NI1gmQ7lqPMo5yI
+ YCG/Xh/X/e7nu+w+WtS3gZwAAAA==
+X-Change-ID: 20261225-mlxreg-max-brightness-163a4ed019a1
+To: Vadim Pasternak <vadimp@nvidia.com>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Jacek Anaszewski <jacek.anaszewski@gmail.com>
+Cc: linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Samuel Fritz <samuel@sfritz.at>
+X-Mailer: b4 0.14.3
 
-The reissue is for a request that io_poll_wake() removed from the waitqueue
-and that nothing would wake again. It only removes a one-shot entry if the
-wakeup has a mask. After a wakeup without one, the request is still queued
-and can go on waiting, as a multishot request does.
+--a6196fa63efa003be473044dd5a97761257990380e6bd98fbd3ed1993e30
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Only reissue if an entry of the request is gone. A wakeup with a mask whose
-event someone else took is still reissued and counted, and so is a file
-that reports an event but cannot make progress.
+The driver sets max_brightness to LED_ON, but mlxreg_led_get_hw()
+returns LED_FULL when the LED is lit. Reading the brightness therefore
+reports 255, which exceeds max_brightness.
 
-Fixes: 6e5aedb9324a ("io_uring/poll: attempt request issue after racy poll wakeup")
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Dominik Frisch <dominik.a.frisch@icloud.com>
+Return LED_ON instead.
+
+Fixes: 386570d76f2f ("leds: add driver for support Mellanox regmap LEDs for BMC and x86 platform")
+Signed-off-by: Samuel Fritz <samuel@sfritz.at>
 ---
-Hi Jens,
+Tested in a VM with a test module providing a fake platform device
+(register kept in RAM): without the patch brightness reads back 255
+while max_brightness is 1, with the patch it reads 1.
+---
+ drivers/leds/leds-mlxreg.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Here is a patch, tested on a79543c10b20, x86-64, in a VM, with KASAN and
-lockdep:
-
-- The program from my first mail: the read ended with -EAGAIN after 127
-  signals. With the patch it passes 1000 and then returns the wanted one.
-- The liburing tests at 70289d9: 273 programs, no failure that the
-  unpatched kernel does not have. accept-cancel-wake and zcrx fail on
-  both, and sq-full-cpp did not start for lack of libstdc++.
-- A stress test with default, DEFER_TASKRUN and COOP_TASKRUN rings: reads
-  and polls of a signalfd racing with wanted and unwanted signals, cancels
-  after such wakeups, and another reader that takes the data of a FIFO, on
-  one and on two waitqueues. No lost wakeups, no reports in dmesg.
-
- io_uring/poll.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
-
-diff --git a/io_uring/poll.c b/io_uring/poll.c
-index ccea952e3..79dc5be9c 100644
---- a/io_uring/poll.c
-+++ b/io_uring/poll.c
-@@ -241,6 +241,19 @@ static inline void io_poll_execute(struct io_kiocb *req, int res,
- 		__io_poll_execute(req, res, tw_flags);
- }
+diff --git a/drivers/leds/leds-mlxreg.c b/drivers/leds/leds-mlxreg.c
+index e428531f4ac5..665f11e3deb8 100644
+--- a/drivers/leds/leds-mlxreg.c
++++ b/drivers/leds/leds-mlxreg.c
+@@ -125,7 +125,7 @@ mlxreg_led_get_hw(struct mlxreg_led_data *led_data)
+ 		 data->bit) : ror32(regval, data->bit + 4);
+ 	if (regval >= led_data->base_color &&
+ 	    regval
+ <= (led_data->base_color + MLXREG_LED_OFFSET_BLINK_6HZ))
+-		return LED_FULL;
++		return LED_ON;
  
-+/*
-+ * io_poll_wake() removes the entry of a one-shot poll that it got a mask for,
-+ * but not one that was woken without a mask. Must own the request.
-+ */
-+static bool io_poll_still_queued(struct io_kiocb *req)
-+{
-+	struct io_poll *poll = io_poll_get_double(req);
-+
-+	if (poll && !READ_ONCE(poll->head))
-+		return false;
-+	return READ_ONCE(io_poll_get_single(req)->head);
-+}
-+
- /*
-  * All poll tw should go through this. Checks for poll events, manages
-  * references, does rewait, etc.
-@@ -303,8 +316,12 @@ static int io_poll_check_events(struct io_kiocb *req, io_tw_token_t tw)
- 			 * should be safe and attempt a reissue.
- 			 */
- 			if (unlikely(!req->cqe.res)) {
--				/* Multishot armed need not reissue */
--				if (!(events & EPOLLONESHOT))
-+				/*
-+				 * Multishot armed need not reissue, and neither
-+				 * does a request that no wakeup has removed.
-+				 */
-+				if (!(events & EPOLLONESHOT) ||
-+				    io_poll_still_queued(req))
- 					continue;
- 				return IOU_POLL_REISSUE;
- 			}
+ 	return LED_OFF;
+ }
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+---
+base-commit: 811324a0480318c72c662f66b2f895998ded4be7
+change-id: 20261225-mlxreg-max-brightness-163a4ed019a1
+
+Best regards,
+-- 
+Samuel Fritz <samuel@sfritz.at>
+
+
+--a6196fa63efa003be473044dd5a97761257990380e6bd98fbd3ed1993e30
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="publickey - samuel@sfritz.at -
+ 0xE91C12B8.asc"; name="publickey - samuel@sfritz.at - 0xE91C12B8.asc"
+Content-Type: application/pgp-keys; filename="publickey - samuel@sfritz.at -
+ 0xE91C12B8.asc"; name="publickey - samuel@sfritz.at - 0xE91C12B8.asc"
+
+LS0tLS1CRUdJTiBQR1AgUFVCTElDIEtFWSBCTE9DSy0tLS0tCkNvbW1lbnQ6IGh0dHBzOi8vZ29w
+ZW5wZ3Aub3JnClZlcnNpb246IEdvcGVuUEdQIDIuMTAuMAoKeGpNRVhvMjBEQllKS3dZQkJBSGFS
+dzhCQVFkQWd5MzYrS21qWGh0SVFmYXA2YUxOM1RGWHBxeVdNQVJNWnBtYwpYV3ZHazQ3TkkzTmhi
+WFZsYkVCelpuSnBkSG91WVhRZ1BITmhiWFZsYkVCelpuSnBkSG91WVhRK3duZ0VFQllLCkFDQUZB
+bDZOdEF3R0N3a0hDQU1DQkJVSUNnSUVGZ0lCQUFJWkFRSWJBd0llQVFBS0NSQjlPbE0xWXVnb2xQ
+aXkKQVA0N1hxYVhzQzNBNFFUT1gyRTNmWUFQSXE4Z2dTYzdjYjhEdUwwSVNJTkQrZ0VBdEhTWmJZ
+clVWQk9Ia3VVeQo3eW5BZ28vcWcyN2FuMmdYZzdiWDdPMHFEQW5PT0FSZWpiUU1FZ29yQmdFRUFa
+ZFZBUVVCQVFkQVkvWllNZEExCjRuMmJmdkRNWlphSys4MDdqTWZFVTZvazQwWE9UWHFhMkdrREFR
+Z0h3bUVFR0JZSUFBa0ZBbDZOdEF3Q0d3d0EKQ2drUWZUcFROV0xvS0pSTDRnRDlFbUs3RjNRalJH
+aGErMDRKbUd6c2NCcnFKVlQrNHQvcHF6c0s4WStTdHhvQgpBTXpYNjA0TVJjSXFFTTVjdjNOaE01
+Mm5FQkdQQ2xseWhuc3ZwOHdtTTRRUAo9OGdwbwotLS0tLUVORCBQR1AgUFVCTElDIEtFWSBCTE9D
+Sy0tLS0t
+--a6196fa63efa003be473044dd5a97761257990380e6bd98fbd3ed1993e30--
+
+--------ebaeae3ceedd7f5706d15b21c3542e37fe2fadf104dad9e863a9979b53126f7d
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+wqsEARYIAF0Fgmsy5R4JEH06UzVi6CiUNRQAAAAAABwAEHNhbHRAbm90YXRp
+b25zLm9wZW5wZ3Bqcy5vcmc8c2B7wr1n4uarLmx1XHtJFiEE6RwSuPO4i9IJ
+ZCNsfTpTNWLoKJQAAJXCAQC/2YGyCvFdkhpVhm6BVQ0iciV+0sPY9iy7C7Fk
+UlfaCAD+Oo2N6N0aC/1FcWjHQvyvr1c6ApO1UAj1l9b2KIl51gQ=
+=XFZs
+-----END PGP SIGNATURE-----
+
+
+--------ebaeae3ceedd7f5706d15b21c3542e37fe2fadf104dad9e863a9979b53126f7d--
+
