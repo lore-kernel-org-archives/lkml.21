@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.230
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798452735;
-	b=DTa4HuypDmbjyzx5JURyEVa7mQNvo9Jmb07FJ9QKhhQ161edO3q+Y1WEIHGLcuM34ojE
-	 aVyb/F5rZxrBOrEmrnsRHTdHAc681Tc8IhrxINPckx8gWAYaEfTMyUEFChJADJgD92jFB
-	 gldWRABdCkqRDsSU2YgH57gEh3WJpKbLDE667CnJuH34qBkJxIiXmgLkPZQSwPC5/IekY
-	 B9uIFOyD5y4M6ZUhvqYp8gYc8iMun7Uxb97aTYbiQekciKnghfJS2w/1GX6h8a/384TJp
-	 BS8trb6dPFRb6/HxJDj/8oItxGKLGIOGmJK2YFm9jVE9jpksd7MyN3rudTRHfVkuJ/Q==
+	t=1798452775;
+	b=PweoI7XDeMzW3D8U9pExWB0V8Zhk/ex0nrHuCrhVBA5qHatHHgNXRMdejM07mCysQbtM
+	 pfAohfdnZlDYxr1xS6HWBAXEWCvJ0MNgRKGNu7aTJScSiIHRQGOx0eXSI7wJ9UDYmwIEO
+	 m5NOKE4RvGMzHeQ3KHr7T18UapwbnrzFILOtQD6gEE0ctMiO0OJEnPmcN8kMEyHgLy10b
+	 QxUKrUs8kYIJnVtpG6eGdGP3EgKbxEqX+tzY9b07RPhiDHQ7M8DCoaZ+lTI6jv05jutrx
+	 lXTz0E0tBiJWiVgbBZDwu0ACspnD4rzzCEDat9bOuuo9cy8IrJFoLi4MO2kXwhOg6Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798452735;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=pUpWGEXmgTtv8K9si7lu5SMRriGKKgucEgIf/gVRRU0=;
-	b=cIc6UlflxUle66/J5zRDnbkg3d4t1Ra7N5HdGWrWVgUHdLbKQQh6yo0NPDfOr/UsYuvl
-	 xHl342O37em1KDrUyCP+PXl4icSRIQ622H8htM22wAiWpy4p6j0bx9McIOswgPk2vcaUR
-	 tU9PCx1xC952yZHH2lOS7Se0Qh4S+ItdaGrGbR/pk3zoZwDOM7Zr28uGgMxUiQFwh+pK6
-	 bDwEz4sixiTXYOycwgyqX4GrDc1pGGQLxx7vX2Iz9hD3ybkQ7BL+Am6CRTzG990kTumtZ
-	 b7V0vY+p2fgBHpIMvTbvU5VEqBn4lWVqciXDeC4V2mwndwiUnXbMPVlN5i356cLMVDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798452775;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mA2CzJb4Ptdbygzzn9jYBtDw8GP4UnvxJMvc7zj/pr4=;
+	b=QeeB8jx2FthZdppytiGi0Ph5vrX4sjVHwKfHoQaYjRc+5YW2pEoxkg0BWy8rLGpZs8jf
+	 U44uImwLa2OHKpRSRp97Yc4CzrFLre1IQQt0kFZagHH5ewOH7eeLu3jbjQJ5ZwOPwIkF/
+	 Fa9YAnxejDXhGjbKqutH2nmp1csxadg8aKA5w1nKn4GYY4W90U1aMqFvh2dzmTuiNGwVU
+	 v6uzU2bk8UutN4+DMSpG4zea6xHPcfqvHB6xphZ/d2rMJ5mZPDZGuaEV97Y3Z3R7kd9TZ
+	 GmP49JzZ8iO2P6Erx+IGy5BR5mzq/0/v8eka1fcsWDBGOy6wei4sLJZPscnAyGOrdYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="Ea0Deu7/";
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hOQnzzw+;
+	arc=none smtp.remote-ip=95.215.58.230
+Received: from out-230.mta1.migadu.com (out-230.mta1.migadu.com [95.215.58.230])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70FEE606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:12:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70FEE606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF7D606A687
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:12:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AF7D606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Ea0Deu7/
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so1095341f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:12:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798452734; x=1799057534; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pUpWGEXmgTtv8K9si7lu5SMRriGKKgucEgIf/gVRRU0=;
-        b=Ea0Deu7/PxCj/q9/U61mV+O8QrqH7iH23v1+o7RyYULLcUiE8oGzEEeEILBq80WYO8
-         C5t7niUjv8FPX7WAKHc0oc5dKciARPnWeT1FQzB2d4ErHfu2y83uqH45wUq+/crb+N8x
-         kZcq9gM1VuBNEoYtCXOhskgeAj5S6G6xmdJpCey3i4Nm9RFPJAHEt02ZZYNbTEmkMOzF
-         vb9WqdswtLK4grFwQu9tQ3XQTUeyv7KwPQwm2YsTkXnYjUWZYXMqcjEoXzAU3cl/oQtY
-         DZ8Cebq3klGaaKWIBplf7WQlOkRdbawNGUwwlmTiFkRA7CjL41lDi7G/N0uVUtgDTC7+
-         Ln+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798452734; x=1799057534;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pUpWGEXmgTtv8K9si7lu5SMRriGKKgucEgIf/gVRRU0=;
-        b=xpHLNpscS8pi5HnjVHRlAvtnJe5UuFlekcXFMA7PBx9PYqPkuRN1aLsxaosRmeUvoz
-         3ij/aVwWC+KAP7BJP2vRRmLLfohd77RJDhkdHvn+QeuKwfojOtqZwdSalJbeXeXnQG96
-         Di0ko2k1nUT62IKbaTsAUYJp161ncQLr+cUrTkNWzserQgSN5aDez3QBlgBlKqiSFhT1
-         Uo6D+328nIrSq0bMQDdxfO5UIYjXo8kZDzlTl6w6IfE/sMsuTs2MqiwRwEmbXi+Y4iHS
-         bPjJWZXXx1rXeragU880w64WAhVLdHT3BjIdWEhz6VdvDS+S/ck/n4CvlFhFRfcinovg
-         bvsQ==
-X-Forwarded-Encrypted: i=1; AL+hErECLVGNRWSHpicxo4LXSyARIrlG0JGugDvkgesFZyRHFxyBLYs8SbNRA97gUYzKM1LXOaP5YclonOwyCyo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGptjgX9iL4qhspvcRfDXDxvXJ35zlL1J/kgpAXdR9nsK/jNFa4
-	G3y9BU5TbMRDWumyl+W6cf7hzt9LUVdNIW1UItWbcwVWZjeujBqdbyw2cEvBiEzVn4I=
-X-Gm-Gg: AZFdTZenNVurHy1p2EMhv8oEasjYc33NgVsVHtsnF6rMLo8/nOOq2FMyKouq3RMoObD
-	cJzTIsMUNvYStAPmrZPNFJxspyM8Oq/CcFWXO3MYmY8AhN3Fv0YMsWxx9/9QMMl8BrOjeO1epfO
-	ZDkcX+EGZfBUWSQ9XLPhtmR1Y0kLWyO/Z/egXRdds6mp6mjU0f+pBf+eHppc5M/6S+SEkV4pwpl
-	0C0MUC/PUw4Af6sLHwdtHW2nzRWoe4+DRXceXmlc4GwnKPzgCqqg8qQCcXdwcCLhD20MGHXTWLn
-	Gqq6oGrUKF+1qr/rtJvdIXwIHCGBzDmXZTU7DXxo6Co9hEeVhXY+xqagUWgcoMXNhABZHd+apiA
-	ynJAkRsXwOz801ykc+VijE1Ws2fjW/4kwbQBrU8wL58tbAvVCFQ8iLGKRyi+TlSSXVKBQX1Wnd0
-	aY4lP6tT8cJjEa38OBY6eRhCCLfym4tvUwJlN7kdx/EUifaM4IUMo3+AbRFQH8tWWSQS9VrYZ/4
-	e6vyJUWp9N3XLeguW7DdrfdgunhL/2nY9qQIQB3rPt6EEJSJLVWzpTFM9BhvqKb8/AAYhVQ5PY9
-	PFKwO03H8sZH6QfoT7a928iThQhfBYCZ4YNFYhw1B/rrhfl5ffHkfZK0ifL6mv0v
-X-Received: by 2002:a5d:59c2:0:b0:4ba:a47a:f21d with SMTP id ffacd0b85a97d-4effb797346mr30664156f8f.1.1798452733673;
-        Mon, 28 Dec 2026 02:12:13 -0800 (PST)
-Received: from localhost (109-81-17-209.rct.o2.cz. [109.81.17.209])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a5c3sm27537649f8f.3.2026.12.28.02.12.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:12:13 -0800 (PST)
-Date: Mon, 28 Dec 2026 11:12:12 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: Roman Gushchin <roman@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/oom_kill: avoid truncating oom_score_adj to zero in
- small memcgs
-Message-ID: <azI1_Mk4j2RO39Ts@tiehlicka>
-References: <20261227185917.2872668-1-roman@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hOQnzzw+
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=d+RrOF1ebF7tGYxeEwy8XGezAZNVHisnJWmMTFOUDhE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798452772; v=1; x=1799057572;
+ b=hOQnzzw+6QlQ2r2A5mtiAKg98g3KGihkN6Pg98DE01RE9w4l+Ax8yZL3FBZCU1VVBWNjuY57
+ +Rc2JCcOG52YRqDO7UrUpub/6rIULko/MHFtSqZQGVOvbgJMkv7/v8Kvru/8sHob0IzM5mRyoL2
+ zNdz15TGJkQpgJGDwpaSElYg=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id aa1eb81222ad74ce;
+	Mon, 28 Dec 2026 10:12:52 +0000
+X-Mizu-Trace-ID: aa1eb81222ad74ce
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <febfa787-ab0c-437f-8217-5f294bca2516@linux.dev>
+Date: Mon, 28 Dec 2026 11:10:03 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,50 +58,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227185917.2872668-1-roman@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 02/11] soundwire: amd: add ACP7B/7E/7F hardware backend
+To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>, vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com, Sunil-kumar.Dommati@amd.com,
+ venkataprasad.potturu@amd.com, Syed.SabaKareem@amd.com,
+ Mario.Limonciello@amd.com, Poojitha.N@amd.com, deep.harsora@dell.com,
+ Richard.Gong@amd.com, linux-sound@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261217111601.3595292-1-Vijendar.Mukunda@amd.com>
+ <20261217111601.3595292-3-Vijendar.Mukunda@amd.com>
+ <88d88cfe-b4e4-495b-b5f4-70c1f10ae0cb@linux.dev>
+ <6f24dd28-f335-47ba-a399-77cb459ff998@amd.com>
+ <22f9454e-959c-4495-a038-83de5606ef2d@linux.dev>
+ <100b4157-fa4d-457c-b977-033a0846b3b4@amd.com>
+ <2329eb65-cf9c-4f95-9479-1c585d275853@linux.dev>
+ <f56cd7a7-f085-4695-a6df-94687a68f4db@amd.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <f56cd7a7-f085-4695-a6df-94687a68f4db@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sun 27-12-26 10:59:17, Roman Gushchin wrote:
-> Commit 61eafb00d55d ("mm, oom: fix and cleanup oom score calculations")
-> changed oom_badness() to divide totalpages by OOM_SCORE_ADJ_MAX (1000)
-> before multiplying by adj to avoid signed long overflow:
+On 12/28/26 04:15, Mukunda,Vijendar wrote:
 > 
->   adj *= totalpages / OOM_SCORE_ADJ_MAX;
 > 
-> When totalpages < 1000 (for example, in small memcgs with swap disabled),
-> this division truncates to 0 and silently drops oom_score_adj completely.
-> Even just above 1000 pages, dividing first loses a large fraction of the
-> adjustment.
+> On 12/27/26 14:44, Pierre-Louis Bossart wrote:
+>>> The concern is a specific corner case: clock scaling with a fixed
+>>> frame shape, where only the clock frequency changes (for example,
+>>> frame fixed at 64x8, clock 3.072 MHz to 6.144 MHz). If the new
+>>> stream's DMA starts before the bank switch commits, bus clash
+>>> errors are reported, and the bitslot overlap between the new
+>>> stream and the existing stream causes the existing stream's audio
+>>> data to get corrupted. When the new stream is closed, the
+>>> existing stream audio is restored cleanly.
+>> Humm, does anyone actually care about this corner case? It's allowed by
+>> the SoundWire spec, but it makes more sense to keep the frame *rate*
+>> constant rather than to keep the frame *shape* constant. It's also a lot
+>> more intuitive, i.e. when you increase the bus clock by 2x you make the
+>> frame 2x larger by doubling the number of columns (except for the 12MHz
+>> case).
+> Yes — AMD ACP7x platforms require fixed frame shape support.
+> Some platform configurations define the frame shape (rows and
+> columns) via ACPI, and only the clock frequency changes when
+> additional bandwidth is needed. This is a real hardware
+> requirement, not a theoretical corner case.
 > 
-> Use mult_frac((long)totalpages, adj, OOM_SCORE_ADJ_MAX) instead, which
-> keeps full precision for small memcgs without risking signed overflow.
+> The AMD SoundWire bandwidth calculation is fundamentally
+> different from Intel's. Intel's sdw_compute_bus_params()
+> derives the number of columns from a fixed frame rate target.
+> AMD's amd_acp7x_sdw_compute_bus_params() selects a
+> pre-defined frame shape based on clock frequency — the frame
+> rate is a result of the selection, not a fixed target. As a
+> result, AMD does not mandate a fixed frame rate.
 > 
-> Fixes: 61eafb00d55d ("mm, oom: fix and cleanup oom score calculations")
-> Signed-off-by: Roman Gushchin <roman@kernel.org>
+> AMD ACP7x platforms support both dynamic frame shape and
+> fixed frame shape with clock scaling, selected via the
+> dynamic_frame ACPI property.
 
-Thanks. Applied to oom/for-7.6
+If ACP7x support both dynamic frame shape and fixed frame shape, is
+there any reason why the fixed frame shape would be selected?
 
-> ---
->  mm/oom_kill.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-> index 5d48bd862c27..aeae8f1ba1a0 100644
-> --- a/mm/oom_kill.c
-> +++ b/mm/oom_kill.c
-> @@ -230,7 +230,7 @@ long oom_badness(struct task_struct *p, unsigned long totalpages)
->  	task_unlock(p);
->  
->  	/* Normalize to oom_score_adj units */
-> -	adj *= totalpages / OOM_SCORE_ADJ_MAX;
-> +	adj = mult_frac((long)totalpages, adj, OOM_SCORE_ADJ_MAX);
->  	points += adj;
->  
->  	return points;
-> -- 
-> 2.98.0
+> Both the 48 MHz and 49.152 MHz clock families support
+> constant and varying frame rates. In dynamic frame mode,
+> when the frame shape is selected to maintain a constant
+> frame rate, both families achieve this. The 49.152 MHz
+> family, for example, maintains a constant 48,000 fps by
+> doubling columns as the bus clock doubles:
+>   64x2 at 3.072 MHz bus clock
+>   64x4 at 6.144 MHz bus clock
+>   64x8 at 12.288 MHz bus clock
+>
+> Dynamic frame mode works correctly without any delay in
+> post_bank_switch.
 
--- 
-Michal Hocko
-SUSE Labs
+That makes the fixed frame shape even less desirable, no?
+
+Even if you want to support this mode, then why not add an if test to
+only add the delay for the static frame shape?
+
+
