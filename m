@@ -1,85 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798453224;
-	b=2BJX+abIB9sQJos7EeLBE/v+s7f5Lv8kCfv/3FESnodYfnYkbwiwq78BdOdy143fDc6Y
-	 wBggwGYJtuvbqow4Y2IbFPoDda23h1LUk/M0a2MKIpMWnqJOrN25yCCyolcnVeB9ZbtRi
-	 tixFknJ05aZPKwpijoGCqTwxzjDSSaMUhxY5NluOPCyrlBA+yp1BgbSJRMEIxAaMeVHKq
-	 Fm1dJsG4vAnzca6WwzzxVK/eXIfhdRXrqKddW4R6s3v7wDBteY7Wko47KcqerDemz4npb
-	 Jq8X0a3x7wPPrE3m6Yh9E2zaaxVPLpKHirEdOraLcyIcJ3/lissLFKpnxWgZOIZlWpg==
+	t=1798453509;
+	b=FRd7yOZdb/r9VB/rvNTHwi1GO3ACTRXesfi4eOY7zUu9C4OXymZfD5LfygXJW/EI22tW
+	 VcqtU29+TzJK61re5gsnIiQoDHVr6OICKtQbFAbmWiTpTvkzY1PFKsW/at5f4q47EkWRe
+	 d6dfEj3MFroFAGMDF2lXjSl8OzrNJEZXvStC4MA0PGrKA9I6DZByveD9Oj4+Hehs+8R8S
+	 x4nUGuf5oRlcnfeVUUDn+0quvn6KbeE4pejLM2QAaTmpUqP/F+WMwzsSSKCuysbhvhHtr
+	 5vS30jlftDkBxf/4tyEJoqbXJdB3jcTAreMMrPp9O8wVkH5Ga3JfTGqFB3QCxuLMuEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798453224;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=V/386fgBYyVuD1CWhAnolZMDAeTNlp5UVpm1KjFY9Vw=;
-	b=ZFZK2xVLGQq4HeTMozr136or3Zbp4dOef/5/aWbmaSnq3xHRR5AlFsI2YzqspYYumMcZ
-	 evg40Dgrqb705rJTyjifKWaLcxa+UUMGvr5E++fg2Jl52odBQjrex4hpBZxy8LwfluyhF
-	 PtXbnF9S8u1byLUEqIHrZ/qwq4v7fLBZ9aoYJBKB9VrCu2MY4MNOoSPoRKkhwRXLLF341
-	 SiiNNQv8tiA1aSatAVPVFaSyTSPf391eEy6XrK++0mWbluBkuW88r0qDUag4LEgKdy0nm
-	 NAE5T7agvBDjuQITPnn67ulMdqzAJYYk6mKeOB8AVkXTRXLj6jpS9NBO6TkcX9HwQ4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798453509;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sG0syDgmPGBh6uynYD96xKgZD5v4x5DAvBXTqH11H50=;
+	b=pzf+aRK/PYOh40aaxpkEVATo8VlXVZCIHO3JQ9wmScAmmrf+o5MA3F5Q4F373dZn4ecK
+	 nIS/kuP33UnQEAAJwpWBmeLbNp8QEFH2B6gGDvlPgm2NrmSp2h10W0Q6DsfA2CipZLGXP
+	 WS9L/H/GI2eRvT3iyXR2qtCy/hA/HPyaexzUyjEKU1EcQNE0fnwZ7sQps+rgqC+p+TqVS
+	 S/rsV/NOw6bOgf6TtbIU+t7ViPQr0Jx7uO/DhmllI8L86ppG9Q4AjY86Ycj+BLaejzG7h
+	 ryyaHvsLxEAliiP+ZQRSbmVAabUwzEsSyxGeaWCN9gBV4E1zkPEo5xyV3ijTkwwFzqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=uZnJBMWS;
-	arc=none smtp.remote-ip=212.227.17.21
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r13w2g55;
+	arc=none smtp.remote-ip=74.125.225.137
+Received: from mail-wm2-f9.google.com (mail-wm2-f9.google.com [74.125.225.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE82606A684
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:20:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DE82606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDCDA606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:25:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDCDA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=uZnJBMWS
-DKIM2-Signature:  i=1; m=1; t=1798453222;
- mf=PGRlbGxlckBnbXguZGU+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:RcBikGw+RFpq0ViAWSCBsKQRAboJ
-   Q75JgsLTYMnhMpzck5qxZQzpD17erigp62el7fD/KPxl8uBz+jJXGuH0Ck7zoXf4d8QQ72uyC3T
-   gRYEo8qghoQgf0IxUpPaokC+Z/RsmIUxNEeuoheEFBcoyMSOA09okJDFkhPMBhdZ9NvWLobWVGY
-   f9GruFwjf4NzYgq2x6TLPKOQM9SkEZfUP7znBPicDsPawEyvc1rZ7JEWDn6/Rus50if4spZBNI4
-   rvHVuzym+rmyG/sPyMr9qh2Cnv7MWGg8nJtYDvsEYE9FfOUuDUv0eX3WddeDgPZF77tXu6PWDHM
-   b9OcE2HgE/Xh9A==;
-Message-Instance:  m=1;
- h=sha256:
-   qcgBFuiw+c+thb1fmNrgjc2cRIJzqHn8j2aN/hRVxmk=:
-   V/386fgBYyVuD1CWhAnolZMDAeTNlp5UVpm1KjFY9Vw=,
-  sha512:
-   EsQ0BmHh/fuijwI5Dheo8YKORZ6B/b63qrZew0Vpwa9DA3ge04zzJf9Sw2RIYkC0Is6Q3+/18PmeGmSPRtZ3CA==:
-   rA3pUuIs5KwVoaIrTCmEDA8jENd3qUIHjen/hVO9UuBJv3KKue2GdexHj55LErJepjtvJhrYBoY6ie/TkvYbYg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1798453209; x=1799058009; i=deller@gmx.de;
-	bh=V/386fgBYyVuD1CWhAnolZMDAeTNlp5UVpm1KjFY9Vw=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=uZnJBMWSCeKVNMuKs6NhgY3HC531tH8ZD28OC9NnNork1aRTeCy1aOuE2bs7FFb2
-	 W6DO8UaKToRSr3Og+NZcW9PdEm7TNWWM7B7Ss19f3cnOBll99DvqmQN+YsoL0l5eE
-	 kNF/x9YI0BNczldMGqFSlIO2IwRB6fi06mDX26J+KxA2sXOsa6lxnzrTkCSCpRvWc
-	 7ziH2CnPQOrDPBkt97weaVVDpBKjFAl1UdQYxv1D8xMZwtEqo7feQbZO8JdWciynz
-	 41veOlngZsNmH++5dTsDNEE5tt0IdOe+8Cp4XMyTw3UmqMxnXPxCzpH6ce03el8C3
-	 SuWiLRsTvxKUpvVukQ==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1N3siG-1yQIH12uCe-012yfy; Mon, 28
- Dec 2026 11:20:07 +0100
-From: Helge Deller <deller@gmx.de>
-To: linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	Johann Klammer <klammerj@a1.net>
-Cc: FlorianSchandinat@gmx.de,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Fix a dangling if clause
-Date: Mon, 28 Dec 2026 11:20:06 +0100
-Message-ID: <179845318000.11438.12936843894850829980.b4-ty@b4>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <5c88b825-0f9a-4d7d-aa0e-ad029c72d467@a1.net>
-References: <5c88b825-0f9a-4d7d-aa0e-ad029c72d467@a1.net>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r13w2g55
+Received: by mail-wm2-f9.google.com with SMTP id 5b1f17b1804b1-4bf2c07f124so8934725e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:25:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798453507; x=1799058307; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sG0syDgmPGBh6uynYD96xKgZD5v4x5DAvBXTqH11H50=;
+        b=r13w2g55ONSbT4SZSbdka4DiSA1xdJ+UGngVKjf49LS0m7S6VDo4BFMU//uloSCbNr
+         JRBTT5LinSKOYpswqcc7u+HrHYvDGss0GLXifHcDJruVmxPO/LG5glwLJyAHe+4hv91i
+         ii95mdxX7UzjDHr5QD9tSlcHeh6TjU4r+cH2AvYY3JWn7yfMJKm+SpUgdvRUvzQNMmvY
+         kx85T+Gt/W1PfOaxvMYCVaquKBx0QUY3m9PWN2iiasORF3Zkg8fMQx4gxgiHLIPxLjiH
+         PtMtRfaJAnoqGLCWsqkEVUvdw8m+mdG6/QOupw0/JUsHIpQQ5pByhIOjnujZUHcCY9rM
+         a/jQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798453507; x=1799058307;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sG0syDgmPGBh6uynYD96xKgZD5v4x5DAvBXTqH11H50=;
+        b=YdOVYq21yrqa9YBzHUeZkC45d/jRVCCysy3gf1OcYNcJaH9FCPZRDcSrHLDQK8wT29
+         YqpC9dHQyBDzxCxcCqf2svhQMFRPD15bx3nWOb0tolO7/9fB2+mB3BVyetIpDAQi3QpQ
+         mOpzfd2S8FtQaPIqWiJgEgKpd4iuKFQTAHPNpIf+81/ckWV0Z7bVtv2TFawZ3QSDQj4F
+         7nnT/wdXV8AzT7SVclBZe9Dad/s1abETlPYEFN0uWh9y4bdS6A47PQntX4xYOGTxRYEY
+         f4dD/20WLIHEbXEtyA2j7EgkVpwEKndgQiLfWY4AmDKzcW+HQxFNYWGkrxZWzkF9dtU2
+         4urg==
+X-Forwarded-Encrypted: i=1; AL+hErF21lniz55GAm1zd9bcAbNMz5wg2j0ljPbi4hUdXGR/6OkKeAbzzXXXtm+CQfE6qpf5gkgN9T34ooUKJ0I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqk2KFZo/0gb9pfPOuwK/+Btz6tMu8dthpIt5Io9B5SShqznxc
+	P7S03S4FaLvRAKkm06v/5as0xAPj0+1pbkE1FL5w80u4v5XvfNCmhNyCWNV6oBzY1HSEJA==
+X-Gm-Gg: AZFdTZdKbe4SDOZuf21kJ4RH2bUDmjZWQzaudSIH4qZSeps3rtHqJoAnSRB/Ln2CTCT
+	oShPa12yMPWL9bHYoPoSLSOz2aLF21gF16Z3g2gYqMUKfmf4HRJ/mKy6x8MO+BcI+9bQo02MmhK
+	8qAp96WKDe1ET0I8QKQQC8lPrbJ/XJhcV1xdEf3S8mQHS3yTwqLqC3UfYze2kSmHV0B7KARzCWa
+	AyDzu+Et7+CjwwyWUSUKM/UuhX3By8CNXVAOBVm8dcnJxExbP6PJJXeGNQNa6RJC/eUsT5pfmpX
+	bloe8uxkX3lfyJe2UFSeOenycl8rBfn8OS8uDQcrkJqKaIJr4343EqGuo1W6Q/DkeEfWYv6lcZC
+	i+ZXOBaVR1fyBaJ9NfUaGfVXEzgWcWqEF6P+PRPutTHYNPBZjVWV+h3COphZEIAFbAJu7t1JBt9
+	AZcj05zGcupxL6FA7SAbRG+z0nsyWKBnSpd2OVIu5QppqbPhz48++MjRLCuT/AcLITOWL0V9jd/
+	VGgf0r4jGEMughZ8TBNr23yfXRhlbVYJv+udFGqW47MUvWWCSC2BlVtS1OxNozA/904C6y60jME
+	5By4ChHluv9t0bwSLQgH9ikdXq6Axm30hrZrUTGxuJVsn6fhYpso446r8Aq4mZSdZgtijSU1WP5
+	u0jNh6KGy4wiofrLxUbnvQiJa48mdPn6V
+X-Received: by 2002:a05:600c:e41a:b0:4bd:46dd:e650 with SMTP id 5b1f17b1804b1-4bdcf85bdcdmr247989535e9.1.1798453507219;
+        Mon, 28 Dec 2026 02:25:07 -0800 (PST)
+Received: from lenovo-5-pro ([188.25.171.11])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm541115185e9.1.2026.12.28.02.25.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 02:25:06 -0800 (PST)
+From: Alexander Grec <alex092lap@gmail.com>
+To: broonie@kernel.org,
+	zhangyi@everest-semi.com
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Alexander Grec <alex092lap@gmail.com>
+Subject: [PATCH v3 0/3] ASoC: codecs: ES8389: fix unload, rebind and resume
+Date: Mon, 28 Dec 2026 12:25:00 +0200
+Message-ID: <20261228102503.3804047-1-alex092lap@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,123 +100,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:pYXheiqHDLnpOrHW9AL1zmpOFUo8c4gNHK9y2c7EQv8133UWTUs
- JMyd+dEa3QlxXLuqS4AabOztQAyk6dLUVXh+8rzghpvI3JcusE7a5QNNiECzZ+ZIbuaenkE
- ye097yXs9EBzY5cKzXQZr15h+EdB0TAyU9lRdzz9raEsbeEaNmw5KA3hn7UQ8HtOjY/a4jQ
- gT/gy3irAQN6KONFu1Ozg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:jEAex4r39UA=;T4ysiK+ZBYOKpJH955onr+WBs67
- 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
+Content-Transfer-Encoding: 8bit
+
+Three fixes for bugs seen on an Orange Pi 4 Pro (Allwinner A733):
+
+  1. The codec stops answering at its I2C address after the sound card is
+     removed, until power is cut.
+  2. The core supplies are left enabled after each removal.
+  3. Resume from suspend fails with -ENXIO.
+
+The board needs A733 support that is not upstream yet, so they were tested
+on a 7.4 kernel with that support added. That kernel also had a separate
+fix for unbalanced MCLK disables in this driver, which is not part of this
+series. On the sound tree's for-next they are build tested only, each patch
+with W=1.
+
+Changes in v3:
+  - 1/3: write 0x10 to ES8389_PULL_DOWN instead of dropping the write, as
+    advised by Zhang Yi.
+  - 3/3: set use_single_read too (sashiko-bot).
+
+Changes in v2, from the reviews by Mark Brown and sashiko-bot:
+  - 2/3: drop the register cache when the supplies go off, so that the
+    next probe writes every value to the chip again. Without that,
+    removing and adding only the sound card left the cache claiming values
+    that the chip had lost, and writing them again was skipped. This was
+    reproduced on the board and is gone with the change.
+  - 2/3: add a mutex so that shutdown and removal cannot both power down.
+  - All: remove the Co-Authored-By trailers.
+
+v2: https://lore.kernel.org/r/20261227223450.3282818-1-alex092lap@gmail.com
+v1: https://lore.kernel.org/r/20261227152631.2812750-1-alex092lap@gmail.com
+
+An AI coding assistant (Claude) was asked to bring up and test sound on
+the board. It found these bugs while doing that, wrote the fixes and the
+changelogs, and ran the tests on the board.
+
+Alexander Grec (3):
+  ASoC: codecs: ES8389: keep the I2C address on power-down
+  ASoC: codecs: ES8389: release the supplies on removal
+  ASoC: codecs: ES8389: write one register at a time
+
+ sound/soc/codecs/es8389.c | 50 ++++++++++++++++++++++++---------------
+ 1 file changed, 31 insertions(+), 19 deletions(-)
 
 
-On Fri, 25 Dec 2026 07:22:51 +0100, Johann Klammer wrote:
-> This fixes fallout from the previous patches.
+base-commit: eaaf7f79bea5c7341e435014631eea2bdba91ee1
+-- 
+2.56.1
 
-Applied, thanks!
-
-[1/1] Fix a dangling if clause
-
-Best regards,
-=2D-=20
-Helge Deller <deller@gmx.de>
