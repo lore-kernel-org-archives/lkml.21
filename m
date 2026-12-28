@@ -1,68 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.143.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.229.118.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798441464;
-	b=fAFy6COikgPSoJZTCyIqNtAG+JaYcIwSGoAoKMVlQb0N+UNywONIh9RFTvdWLOI6EJGF
-	 inoci+Ueq8WWoPfrFq4TJcIA9MOFI8pIepJSY5x36fht0UBHFxBRwxX6UmBEasuce23dq
-	 /sUzF6U3rmiCPuEBW7dpnTRbt5pTiceUa7/7vQd8ktsd4uKd34ThC6mIk6YqGye3Ohf6i
-	 /cSQJE744Z0/GUfvqLQ+ih1PM7axXHl/idXhq10+c+IXYKWxb+n9F0Dz8KPpQZqPwo+o1
-	 XnE/nN6E7ATa88XIOsND9sWz++5EY2Yv8fqDYDf/nFRutxQvY5zUyPcJfqVhOutNldw==
+	t=1798441526;
+	b=l29NRejobtFXg0poPrIxjoygwucagX7sd/3ioO5nnoP/OvcfO0qGAnn4bXKHuWPsMAiC
+	 lVyoXzuIGZP3FQWg9qN9/RLzegzBKx5Vsc3qYPvJaBv5gMXLnAqu9QuIJhALxwicG1lve
+	 yFQmJ/E9pP6okxl4TLys9F00kPFxZWm4hnemApAETPi7q2XvYs/Q8Y92WeFD2CouwY/SN
+	 okT2js08L0R7DKBk4FQ4LtbrU9XV4tduz0xJqgVtxBZB7vH+UAUF1kPT85kzbUAo4hOiI
+	 1MhP//Ze7X+CfoH4Nl8zKKV+9q49SeDat/qdoFUpH9quLoy5J92JnTPDf/SW1kq8VzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798441464;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8QYgi9llFVXy+ONDAj1JqJb+9OpOZd0s9jUIjtGUqhI=;
-	b=eFrHiJZKC63xJhSSqqbS/X3O7KwXF12+QXZDE8tEhNJ8J7VOz16s8CuupWj+QTKZoJ4h
-	 wH8hWglb4zuwM+gnJOTewKRbGzGEWdaF8eOju5aX8ys7i4LDtyEf8gA4BsbsGqo3oP7ue
-	 0PCEebMdlrmdIEElPsWTRmg1Hd/qN4Kqg3qYRIwGWYbbdLBUnyUAU9Ei3Rt7HrCGl6vLI
-	 OwGv9whIK8N2YEKbyALYicE89W1e4orBZDQvngw6F8KU79jPrD4oCnuEhSVpLex0K/jbc
-	 +cBvSyHzRBT1NsviIXitFq8DmagqOvcjgo/IaNBvOduw89TI6DiwAz8hUR2VYSsJWQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798441526;
+	h=DMARC-Filter:Received:Received:X-Append-Disclaimer:Received:
+	 X-Eyou-Smtpauth:X-Eyou-EnvelopeSender:X-Eyou-From:From:To:Cc:
+	 References:In-Reply-To:Subject:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:Expiry-Date:
+	 Thread-Index:Content-Language:X-Eyou-Sender:X-Vid;
+	bh=5szcoD0rkGPOG7z1RU9uXU/yVZWXbXfiyJ0ynkAPDSs=;
+	b=4czRSczyEeY+1ePgDIZVEvZ+KKo1wD9OMoBIlYJ/nx+HyukjBE8ttZ3gvkRPEb0u2l/7
+	 d+sS4/gkBty9YDjrd6VOLyiOqag9vxMsD4TQL0RkmUWWxRbY5/5CrBkXe9fjt881E+jtb
+	 fXDIPcMfZSny0CS1aJ7cbCTB1ADw0ZIYbD138XRlC3rp25rjmdV8LaBoLhXqCODBax6id
+	 CA0x9r9jeAjbQLXc8HglKIvqYDThv5b3LHTHqTkN3fIOdEZg2TXHUzfyvzmszHg3d/Cr7
+	 6TDPJqrNeEgNhWWOPGBT9S8VblNHkCNfuBIN5RDhCfoKdKyrIQo6qfhAixNwijcqHYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=x14.nl;
-	spf=pass smtp.mailfrom=x14.nl;
-	dkim=pass header.d=x14.nl header.i=@x14.nl header.a=rsa-sha256 header.s=zerosum header.b="Q/7uZYKw";
-	arc=none smtp.remote-ip=5.75.143.220
-Received: from zerosum.x14.nl (zerosum.x14.nl [5.75.143.220])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B298606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:04:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B298606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=x14.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=x14.nl
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=x14.nl header.i=@x14.nl header.a=rsa-sha256 header.s=zerosum header.b=Q/7uZYKw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=x14.nl; s=zerosum;
-	t=1798441456; bh=fUscBNCtGgJAr/HbDS2xUFhusJMe3QBWXRNPxv1Bfc8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Q/7uZYKwoJutdACDaJ5MBeB9NkRKrNI9Vam+ceELbWIS2ee7LjT9QjNDCaWJERBdh
-	 224wfWiMPcKLaYPZytctHkGSNBSQH7ETtiB3FgI5gtnUB/7SW8EWICwKjV/JnhOU73
-	 aWxcBQGOeM0TOExcahb00Vwbq1YHX+KveuGV4Rf5OfumcZRKMcreWBVgG9/Zu5lDVb
-	 6Pw3WjhG7BmodN64aFoFzZMxHhyfeoRQOkPqQncjReshqPsy0pNwgy0fOV9Mf+GFtu
-	 FHmXImnCHVLHQZOgCRUpq02NNvoUrM7dMCBT0QccCYenlwo1Y5Uo0MA/kCefAJBi4c
-	 QbCJnYrqorpzw==
-Received: by zerosum.x14.nl (Postfix, from userid 0)
-	id 7E48FDD9C1; Mon, 28 Dec 2026 07:04:16 +0000 (UTC)
-From: "Michiel W. Beijen" <mb@x14.nl>
-To: Michal Wilczynski <m.wilczynski@samsung.com>
-Cc: "Michiel W. Beijen" <mb@x14.nl>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Emil Renner Berthing <kernel@esmil.dk>,
-	Hal Feng <hal.feng@starfivetech.com>,
-	Owen O'Hehir <oo.hehir@gmail.com>,
-	linux-phy@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] phy: starfive: jh7110-inno-hdmi: Fix fractional pixel clocks
-Date: Mon, 28 Dec 2026 08:04:04 +0100
-Message-ID: <20261228070406.3306097-2-mb@x14.nl>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
-References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
+	dmarc=none header.from=zhaoxin.com;
+	spf=pass smtp.mailfrom=zhaoxin.com;
+	arc=none smtp.remote-ip=43.229.118.13
+Received: from mx.zhaoxin.com (mx.zhaoxin.com [43.229.118.13])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6A9C9606A31F;
+	Mon, 28 Dec 2026 07:05:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A9C9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=zhaoxin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zhaoxin.com
+Received: from zhaoxin.com (unknown [127.0.0.1])
+	by mx.zhaoxin.com (MTA) with ESMTP id 4jyS5l0HMYzb0pTb;
+	Mon, 28 Dec 2026 15:05:15 +0800 (CST)
+Received: from zhaoxin.com (unknown [10.28.140.201])
+	by mx.zhaoxin.com (MTA) with ESMTP id 4jyS5j194wzb0tj7;
+	Mon, 28 Dec 2026 15:05:13 +0800 (CST)
+X-Append-Disclaimer: 1
+Received: from hanshuwin10 (hanshuwin10 [10.28.44.2])
+	by zhaoxin.com (8.30) with ESMTP452011aec67ab650ceb8ffa7cde2514f
+	Mon, 28 Dec 2026 15:05:12 +0800
+X-Eyou-Smtpauth: HansHu@zhaoxin.com
+X-Eyou-EnvelopeSender: HansHu@zhaoxin.com
+X-Eyou-From: <HansHu@zhaoxin.com>
+From: "=?UTF-8?B?6IOh6L+FKFNILVJEKQ==?=" <HansHu@zhaoxin.com>
+To: "'Alex Guo'" <alexguo1023@gmail.com>,
+	"'Andi Shyti'" <andi.shyti@kernel.org>
+Cc: <linux-i2c@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>,
+	=?utf-8?B?J+W8oOi1hOasoyc=?= <maddonzhang@zhaoxin.com>
+References: <179811243231.3895161.2239576132741644856@gmail.com>
+In-Reply-To: <179811243231.3895161.2239576132741644856@gmail.com>
+Subject: =?utf-8?Q?=E5=9B=9E=E5=A4=8D:_=5B=E6=AD=A4=E4=B8=BA=E5=A4=96=E9=83=A8?=
+	=?utf-8?Q?=E9=82=AE=E4=BB=B6_=E8=B0=A8=E9=98=B2=E9=A3=8E=E9=99=A9=5D__=5B?=
+	=?utf-8?Q?PATCH=5D_i2c:_viai2c-zhaoxin:_Stop?=
+	=?utf-8?Q?_the_transfer_on_FIFO_mode_timeo?=
+	=?utf-8?Q?ut?=
+Date: Mon, 28 Dec 2026 15:05:12 +0800
+Message-ID: <000801dd9699$c844d5e0$58ce81a0$@zhaoxin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,59 +66,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+X-Mailer: Microsoft Outlook 16.0
+Expiry-Date: Sat, 26 Jun 2027 00:00:00 +0800
+Thread-Index: AQJT1+cdiwy73b1dxbRX1bSMjJhhdraFcpDg
+Content-Language: zh-cn
+X-Eyou-Sender: <hanshu@zhaoxin.com>
+X-Vid: 6c43781434952ce5e650c1df069cf1a600@zhaoxin.com
 
-With 1920x1080@59.94 my monitor turns off and back on every five
-seconds or so. That mode needs 148.352 MHz, one of the table entries
-that runs the pre-PLL in fractional mode. Integer rates such as
-148.5 MHz and 241.5 MHz are stable.
+SGkgQWxleCwKClRoYW5rcyBmb3IgeW91ciBzdWdnZXN0aW9uIGFuZCBhbmFseXNpcy4g
+QWZ0ZXIgcmV2aWV3LCBJIHRoaW5rIHRoZSBkaXJlY3Rpb24gaXMgcmVhc29uYWJsZSDi
+gJQgbWVyZ2luZyBpb3dyaXRlMTYodG1wIHwgVklBSTJDX0NSX0VORF9NQVNLLCBiYXNl
+ICsgVklBSTJDX1JFR19DUik7IGludG8gdGhlIGZpZm8gbW9kZSBlcnJvciBoYW5kbGlu
+ZyBwYXRoIGlzIGxvZ2ljYWxseSBzb3VuZCwgYW5kIEkgYWdyZWUgd2l0aCB0aGlzIGNo
+YW5nZSBvbiBteSBzaWRlLgoKQEFuZGksIGNvdWxkIHlvdSBwbGVhc2UgdGFrZSBhbm90
+aGVyIGxvb2sgZnJvbSB0aGUgc3Vic3lzdGVtIHBlcnNwZWN0aXZlIGFuZCBjb25maXJt
+IHdoZXRoZXIgaXQgY2FuIGJlIG1lcmdlZD8gRm9yIGNvbnRleHQ6IHRoZXJlIGlzIGN1
+cnJlbnRseSBubyByZXByb2R1Y2libGUgY2FzZSBvciB0ZXN0IGNvdmVyYWdlIGZvciB0
+aGUgZmlmbyBtb2RlIGVycm9yIHBhdGg7IHRoaXMgY2hhbmdlIGlzIGJhc2VkIG9uIGxv
+Z2ljYWwgYW5hbHlzaXMuCgoKLS0tLS3pgq7ku7bljp/ku7YtLS0tLQrlj5Hku7bkuro6
+IEFsZXggR3VvIDxhbGV4Z3VvMTAyM0BnbWFpbC5jb20+IArlj5HpgIHml7bpl7Q6IDIw
+MjblubQxMuaciDI05pelIDE5OjQxCuaUtuS7tuS6ujogSGFucyBIdSA8aGFuc2h1QHpo
+YW94aW4uY29tPjsgQW5kaSBTaHl0aSA8YW5kaS5zaHl0aUBrZXJuZWwub3JnPgrmioTp
+gIE6IGxpbnV4LWkyY0B2Z2VyLmtlcm5lbC5vcmc7IGxpbnV4LWtlcm5lbEB2Z2VyLmtl
+cm5lbC5vcmcK5Li76aKYOiBb5q2k5Li65aSW6YOo6YKu5Lu2IOiwqOmYsumjjumZqV0g
+W1BBVENIXSBpMmM6IHZpYWkyYy16aGFveGluOiBTdG9wIHRoZSB0cmFuc2ZlciBvbiBG
+SUZPIG1vZGUgdGltZW91dAoKSW4genhpMmNfeGZlcigpLCB3aGVuIHRoZSBGSUZPIG1v
+ZGUgdHJhbnNmZXIgZG9lcyBub3QgY29tcGxldGUgd2l0aGluIFZJQUkyQ19USU1FT1VU
+LCB0aGUgZnVuY3Rpb24gcmV0dXJucyAtRVRJTUVET1VUIHJpZ2h0IGF3YXkuIEl0IG5l
+aXRoZXIgd3JpdGVzIFZJQUkyQ19DUl9FTkRfTUFTSyB0byBtYWtlIHRoZSBjb250cm9s
+bGVyIGVuZCB0aGUgdHJhbnNmZXIgbm9yIGNsZWFycyBWSUFJMkNfUkVHX0lNUiwgdW5s
+aWtlIHRoZSBieXRlIG1vZGUgYnJhbmNoIG9mIHRoZSBzYW1lIGZ1bmN0aW9uLCB3aGlj
+aCBkb2VzIGJvdGggb24gLUVUSU1FRE9VVC4KCkEgc2xhdmUgdGhhdCBzdGFsbHMgdGhl
+IHRyYW5zZmVyIG9yIGEgbG9zdCBpbnRlcnJ1cHQgdGhlbiBsZWF2ZXMgdGhlIGNvbnRy
+b2xsZXIgaW4gdGhlIHN0YXJ0ZWQgRklGTyB0cmFuc2ZlciB3aXRoIHRoZSBGSUZPIGFu
+ZCBOQUNLIGludGVycnVwdHMgc3RpbGwgZW5hYmxlZC4gVGhlIG5leHQgdHJhbnNmZXIg
+Y2FuIGZhaWwgd2l0aCAtRUJVU1kgaW4gdmlhaTJjX3dhaXRfYnVzX25vdF9idXN5KCks
+IGFuZCBhIGxhdGUgaW50ZXJydXB0IGNhbiBydW4KdmlhaTJjX2ZpZm9faXJxX3hmZXIo
+KSBvbiB0aGUgbWVzc2FnZSBidWZmZXIgb2YgdGhlIHRyYW5zZmVyIHRoYXQgYWxyZWFk
+eSByZXR1cm5lZC4KCkxldCB0aGUgRklGTyB0aW1lb3V0IGZhbGwgdGhyb3VnaCB0byB0
+aGUgY29tbW9uIGV4aXQsIGFuZCBpc3N1ZSB0aGUgRU5EX01BU0sgd3JpdGUgZm9yIC1F
+VElNRURPVVQgZnJvbSBib3RoIG1vZGVzLCBzbyB0aGUgdGltZW91dCBpcyBoYW5kbGVk
+IHRoZSBzYW1lIHdheSBhcyBpbiBieXRlIG1vZGUuCgpGaXhlczogYTA2YjgwZTgzMDEx
+ICgiaTJjOiBhZGQgemhhb3hpbiBpMmMgY29udHJvbGxlciBkcml2ZXIiKQpTaWduZWQt
+b2ZmLWJ5OiBBbGV4IEd1byA8YWxleGd1bzEwMjNAZ21haWwuY29tPgotLS0KCiAgICBT
+aW1pbGFyIGZpeGVzOgogICAgICBmODE2MGQzYjM1ZmMgaTJjOiBvY29yZXM6IGdlbmVy
+YXRlIHN0b3AgY29uZGl0aW9uIGFmdGVyIHRpbWVvdXQgaW4gcG9sbGluZyBtb2RlCiAg
+ICAgICAgLSBzYW1lIHNoYXBlOiBvbmUgdGltZW91dCBwYXRoIGRpZCBub3QgZ2VuZXJh
+dGUgYSBzdG9wIGNvbmRpdGlvbiwKICAgICAgICAgIGxlYXZpbmcgdGhlIGJ1cyBibG9j
+a2VkOyBmaXhlZCBieSBzZW5kaW5nIHRoZSB0aW1lb3V0IHRocm91Z2ggdGhlCiAgICAg
+ICAgICBzYW1lIHN0b3AvY2xlYW51cCBhcyB0aGUgb3RoZXIgcGF0aC4KICAgICAgVGhl
+IGJ5dGUgbW9kZSBwYXRoIG9mIHp4aTJjX3hmZXIoKSBpdHNlbGYgaXMgdGhlIGluLWRy
+aXZlciByZWZlcmVuY2UuCiAgICAKICAgIEJ1aWxkOiBDb21waWxlLXRlc3RlZCB3aXRo
+IHg4NmQgYWxsbW9kY29uZmlnOiBkcml2ZXJzL2kyYy9idXNzZXMvaTJjLXZpYWkyYy16
+aGFveGluLmMuCiAgICAKICAgIEhvdyBpdCB3YXMgZm91bmQ6IGJ5IGFuIExMTS1iYXNl
+ZCBzdGF0aWMgYW5hbHlzaXMgdG9vbCB0aGF0IHN0YXJ0cyBmcm9tCiAgICBleGlzdGlu
+ZyBidWcgZml4ZXMgYW5kIGxvb2tzIGZvciBvdGhlciBjb2RlIHdpdGggYSBzaW1pbGFy
+IGJ1ZyBwYXR0ZXJuLAogICAgdGhlbiBjb25maXJtZWQgYnkgcmVhZGluZyB0aGUgY29k
+ZS4gSXQgaGFzIG5vdCBiZWVuIHJlcHJvZHVjZWQgYXQKICAgIHJ1bnRpbWUuIENvbXBp
+bGUtdGVzdGVkIG9ubHkgKHg4NmQgYWxsbW9kY29uZmlnKTsgbm90IHRlc3RlZCBvbiBy
+ZWFsCiAgICBoYXJkd2FyZS4KCiBkcml2ZXJzL2kyYy9idXNzZXMvaTJjLXZpYWkyYy16
+aGFveGluLmMgfCAxMiArKysrKysrLS0tLS0KIDEgZmlsZSBjaGFuZ2VkLCA3IGluc2Vy
+dGlvbnMoKyksIDUgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvZHJpdmVycy9pMmMv
+YnVzc2VzL2kyYy12aWFpMmMtemhhb3hpbi5jIGIvZHJpdmVycy9pMmMvYnVzc2VzL2ky
+Yy12aWFpMmMtemhhb3hpbi5jCmluZGV4IDliYTM3YThmMWFhMS4uOThlOWY2NGEzYjEx
+IDEwMDY0NAotLS0gYS9kcml2ZXJzL2kyYy9idXNzZXMvaTJjLXZpYWkyYy16aGFveGlu
+LmMKKysrIGIvZHJpdmVycy9pMmMvYnVzc2VzL2kyYy12aWFpMmMtemhhb3hpbi5jCkBA
+IC0xNjcsOSArMTY3LDkgQEAgc3RhdGljIGludCB6eGkyY194ZmVyKHN0cnVjdCBpMmOt
+YXB0ZXIgKmFkYXAsIHN0cnVjdCBpMmNfbXNnICptc2dzLCBpbnQgbnVtKQogCQl2aWFp
+MmNfZmlmb194ZmVyKGkyYyk7CiAKIAkJaWYgKCF3YWl0X2Zvcl9jb21wbGV0aW9uX3Rp
+bWVvdXQoJmkyYy0+Y29tcGxldGUsIFZJQUkyQ19USU1FT1VUKSkKLQkJCXJldHVybiAt
+RVRJTUVET1VUOwotCi0JCXJldCA9IGkyYy0+cmV0OworCQkJcmV0ID0gLUVUSU1FRE9V
+VDsKKwkJZWxzZQorCQkJcmV0ID0gaTJjLT5yZXQ7CiAJfSBlbHNlIHsKIAkJLyogZW5h
+YmxlIGJ5dGUgbW9kZSAqLwogCQlpb3dyaXRlMTYodG1wLCBiYXNlICsgVklBSTJDX1JF
+R19DUik7IEBAIC0xNzksOSArMTc5LDExIEBAIHN0YXRpYyBpbnQgenhpMmNfeGZlcihz
+dHJ1Y3QgaTJjrWFwdGVyICphZGFwLCBzdHJ1Y3QgaTJjX21zZyAqbXNncywgaW50IG51
+bSkKIAkJaW93cml0ZTgoVklBSTJDX0lTUl9OQUNLrURSIHwgVklBSTJDX0lNUl9CWVRF
+LCBiYXNlICsgVklBSTJDX1JFR19JTVIpOwogCiAJCXJldCA9IHZpYWkyY194ZmVyKGFk
+YXAsIG1zZ3MsIG51bSk7Ci0JCWlmIChyZXQgPT0gLUVUSU1FRE9VVCkKLQkJCWlvd3Jp
+dGUxNih0bXAgfCBWSUFJMkNfQ1JfRU5EX01BU0ssIGJhc2UgKyBWSUFJMkNfUkVHX0NS
+KTsKIAl9CisKKwlpZiAocmV0ID09IC1FVElNRURPVVQpCisJCWlvd3JpdGUxNih0bXAg
+fCBWSUFJMkNfQ1JfRU5EX01BU0ssIGJhc2UgKyBWSUFJMkNfUkVHX0NSKTsKKwogCS8q
+IGRpcyBpbnRlcnJ1cHQgKi8KIAlpb3dyaXRlOCgwLCBiYXNlICsgVklBSTJDX1JFR19J
+TVIpOwogCi0tCjIuNDMuMAoKCgoKCgoKCuS/neWvhuWjsOaYjgrmnKzpgq7ku7blkKvm
+nInkv53lr4bmiJbkuJPmnInkv6Hmga/vvIzku4XkvpvmjIflrprmlLbku7bkurrkvb/n
+lKjjgILkuKXnpoHlr7nmnKzpgq7ku7bmiJblhbblhoXlrrnlgZrku7vkvZXmnKrnu4/m
+jojmnYPnmoTmn6XpmIXjgIHkvb/nlKjjgIHlpI3liLbmiJbovazlj5HjgIIKClRoaXMg
+ZW1haWwgY29udGFpbnMgY29uZmlkZW50aWFsIG9yIGxlZ2FsbHkgcHJpdmlsZWdlZCBp
+bmZvcm1hdGlvbiBhbmQgaXMgZm9yIHRoZSBzb2xlIHVzZSBvZiBpdHMgaW50ZW5kZWQg
+cmVjaXBpZW50LiBBbnkgdW5hdXRob3JpemVkIHJldmlldywgdXNlLCBjb3B5aW5nIG9y
+IGZvcndhcmRpbmcgb2YgdGhpcyBlbWFpbCBvciB0aGUgY29udGVudCBvZiB0aGlzIGVt
+YWlsIGlzIHN0cmljdGx5IHByb2hpYml0ZWQu
 
-The StarFive vendor driver always sets bit 7 of the pre-PLL divider
-register, which the Rockchip driver calls SPREAD_SPECTRUM_MOD_DOWN.
-The common helper follows Rockchip and leaves it clear. Setting it
-after the helper programs the pre-PLL fixes the problem, so I do that
-here.
-
-I don't know what the bit really does on this PHY: the name suggests
-spread spectrum, but the helper keeps spread spectrum disabled with
-bit 6. I kept it in the JH7110 driver, so the Rockchip PHY doesn't
-change.
-
-Signed-off-by: Michiel W. Beijen <mb@x14.nl>
----
- drivers/phy/starfive/phy-jh7110-inno-hdmi.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/drivers/phy/starfive/phy-jh7110-inno-hdmi.c b/drivers/phy/starfive/phy-jh7110-inno-hdmi.c
-index dced35c5c884..43e1a79f11dc 100644
---- a/drivers/phy/starfive/phy-jh7110-inno-hdmi.c
-+++ b/drivers/phy/starfive/phy-jh7110-inno-hdmi.c
-@@ -36,6 +36,10 @@
-  * StarFive (JH7110) Innosilicon HDMI PHY Register Definitions
-  */
- 
-+/* REG: 0x1a2 */
-+#define STF_INNO_PRE_PLL_DIV_2			0x1a2
-+#define STF_INNO_SPREAD_SPECTRUM_MOD_DOWN	BIT(7)
-+
- /* REG: 0x1aa */
- #define STF_INNO_POST_PLL_DIV_1		0x1aa
- #define STF_INNO_POST_PLL_POST_DIV_ENABLE	GENMASK(3, 2)
-@@ -322,6 +326,14 @@ static int starfive_hdmi_phy_clk_set_rate(struct clk_hw *hw, unsigned long rate,
- 
- 	inno_hdmi_phy_pre_pll_power_down(&inno->pre_pll, true);
- 	inno_hdmi_phy_pre_pll_configure(&inno->pre_pll, cfg);
-+	/*
-+	 * Without this bit the pre-PLL output wanders in fractional mode, and
-+	 * the sink drops the link every few seconds. It is always set by
-+	 * the vendor driver.
-+	 */
-+	inno_update_bits(inno, STF_INNO_PRE_PLL_DIV_2,
-+			 STF_INNO_SPREAD_SPECTRUM_MOD_DOWN,
-+			 STF_INNO_SPREAD_SPECTRUM_MOD_DOWN);
- 	inno->pixclock = rate;
- 
- 	/* An unprepared clock stays powered down until .prepare. */
--- 
-2.47.3
 
