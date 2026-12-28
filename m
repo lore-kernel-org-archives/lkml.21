@@ -1,88 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498129;
-	b=h122wvsOo/dKA6O1AHGlftwBzYoPHEKmk/Y+6KsCQYbwcMPM4yjuOG0v/gxs0zcbj58K
-	 6rDsGy9GOxgXTmPyZFmrkOPuNaZ4/Wk9I9ew9NgEPSBgxpgQVHEadMsjUiLg5ACSfdMIG
-	 hqNqxRC0QwaiaOqgR+wOQ3bi7QRTVFY8ccussY6WJ7G8eNHd4AoWgT1EPvsiM2AhbjijU
-	 ulO15qutGch4bU4aQvHNM2DJwwcvtbFJAG/DZWjXaEdBIKzvHEfep+JJCERD/zdVJarTG
-	 1p27zGDgC0bJWUzhh1P7LJzEllAcp4iibSC9anNuqevo+fEZ5eKF5lSKATOoPIDsy2Q==
+	t=1798498134;
+	b=ieJjTc5uVk43pDO9+xgd742WU9YTXrNvcNI1pRAsS+k+T9iDJdAzJYUB1FTeNoUjY9gY
+	 LYsj10RLCOevVE5VlzpvsaPVP40n2wMhxhzl8n9Afruv0Ug3nH0tVCSks3cC2Ogqq4o8o
+	 30nJlfjd9xq8QKE7A6Cs1RiombtlSqnH8MGgZSeVhekpsJe5LMFSBCVoloc4aIStP6xEF
+	 riHyZ9OJWGPsC+tBZtmSihZxRtliPL8J/8IAMUqwnLbywwQ5U6RJPtSujK9t/eD9nrjFN
+	 3SJCOlEsOS03Ioqn27hhYNKthw/2hStsHdKBqXiQg+nZvcNR2MU28FPpae8yFtRDeKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498129;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=G8JC8+jsbysviGdwRYd42GyuofQcXKJ3pbHsnLuzI5M=;
-	b=Bo14bMPp0cMfdsRSWXBq/5wiQ5CJznNGvWQ0EumFlZM1vikfS71fi5teFcmWWaS1/Rlv
-	 p6UWBZuHd+tdowV4lTwnz0IJLVcDbEuJn0mJp0dOVJXTq8DLvQB2X7dQWYkOXV6HDCsVT
-	 RruNSgDYiGegyYwd5xGAfl36Ul7JmD8YSLb5+fuY+RRXkWRHiJz9zhoLZ5pITyYNXeqMj
-	 +QGh8syfEk11MUulK/pSsaHBovjMdaWUPeaFFwrj6IcpQE9HGHwP1gfRGBua4tfxv31aL
-	 3HYoUl7QdQ3IKmzDMJZ4cpu3jG6B1SeCAeFdAPsHN6gFUexIiYOqYUMEjqPESnAvDjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498134;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=A2R2dlGs8WLkm04v/OLi68NnFxQO9Pb2LhMi6dcP/d0=;
+	b=nsGxRVE7DCLP6Wc5IDnrek6Zkb1ARcVbeRck9oQZnujnFtrlKuLaRB0HP2TUWIdIX8lb
+	 goy7bzqvHiEZHBT2+If9QgiGw4dYiRmdYG8XLkPi5gELRIUZM715nGC77P2Xigg2ohHmY
+	 hYjF4l8Dyp9VwKGn7P7MYZM1nhXf3Qn0MMyDQinWk5+UPAr9afFWDI/20NReAGv77XGLD
+	 Eqr74mA7JJIyIDMIMKDzio1XWY0HDZBV1fITR9SXRiXWWI/6Tgucd8hLpti4Uj/bnVfxv
+	 eUqVnv1YaeCXRGcugXCEPLElYN4wDC9+p+v9LmVuiz7LTF2N9lqe3wfkEbwrCsoXCvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=Ik2XRAjG;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=NlfPE9nO;
+	arc=none smtp.remote-ip=74.125.82.227
+Received: from mail-dy1-f227.google.com (mail-dy1-f227.google.com [74.125.82.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6346606A6A0
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6346606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E97606A697
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:48:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50E97606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=Ik2XRAjG
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c599178442fso841219366b.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:48:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1798498123; x=1799102923; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G8JC8+jsbysviGdwRYd42GyuofQcXKJ3pbHsnLuzI5M=;
-        b=Ik2XRAjGVuLkBcQkRbm5qeaVBHVFNBn7N1+O2dMMquM3TcA8MkhW5s0Z4Bcc4PU5cG
-         Gvft5O4ACIWQ+8aOmbn3NOvhH2/xP2B621R/LzHhu+hDj8oh9CAemAI6plJtzggWO0A1
-         JIiTxC4zCrTpRkIvppg6C+HYMLzP8kxT+yac0=
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=NlfPE9nO
+Received: by mail-dy1-f227.google.com with SMTP id 5a478bee46e88-38ab58f2d41so13655988eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:48:52 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798498123; x=1799102923;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+        d=1e100.net; s=20260707; t=1798498131; x=1799102931;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=G8JC8+jsbysviGdwRYd42GyuofQcXKJ3pbHsnLuzI5M=;
-        b=XAx6A+fcqCP7JPQDhvdQP4Uh4OnJuU8z9ZHHox/C4Nvj19f2oGA40Th3Hoox7JBMVa
-         H1vraZ+5LV+MT1M8yjZ39uNJmmU+5Z4n4kN+6M1zPUGqbgw1Ym1tOVLSk3f+w1+tFYDh
-         Giv/KEyO7V2TkGmUfLjhB49qFU6Aa0/LF2cR7X6UGeZFHVKdK1d8ToeZwohm0bP2fSOo
-         3lckynOrPuSKAjnYFwBHP0oHK5gZTOSBuumjLOwrTDD8ZzVPE3aYI+ljCXNaER1lplcx
-         pzguZFEUQoaPYqkoM5XgMS9Cc2mq84UbnZkSRV761ARh9TqWWHFZ5M1gLVaBPTMp3LoP
-         WPRA==
-X-Gm-Message-State: AB4q+uG58aZhb3rLCWDAwcoX9QO1oPImXo6QA/Dknbb15pY9ogymBxEc
-	U2/LA7WXbgrLDwhufXjZfQ8JNJNBOdSa20cDs7XC7oilyM8yqEArQNKibnPBw68EkkfBGt6lG7R
-	ZWCr5awA=
-X-Gm-Gg: AZFdTZdkkJ3S+Upt8mAZwZY8tt1rsmCKxKvXcj49PJ9fLV8ug+HMEER0M/cTNMK8gp0
-	FNkDUZZvbR+P9G35AV5kn0eB0jMWA0xFf0iE8AAXpodrnvRLzVsf4O+JAnv50Xx2cMQZp0+KwJ5
-	3hTLKYoxKYUzTm+VnTgFdRIIamp/a2zdFBC5AClZjQ+bV3Xz3Ocu3/6OhOrQ6cU+rG/Sz1KW7dR
-	058mH+84uaQ24kGx4JEcqMdcZJw2DDR0vYkU2qEUGBTRcrsCWsAsrqBYXbn0eecy1dtpF9AZ1UN
-	NmV4rriAHFVGJ7fsKVHDvIwkNyl6PpmxdJTicQo/FDxehE/h+VSnQTXbhhwmzd3u9XSJfhbBEeH
-	fwz2pGgJCKQGw972PSU24+Uk9K94utoMlhxuyO0ZQd7hEjGXGGHTmhzmEH3xsP6k4JArKn29gse
-	pf6K1rNafHqG25nnTp8Afsxv44Z5gUJZp3txLIWJQjasZ/Z5JRqlkcQAN79HE4MnD+WKNMd0CiX
-	i6rzs5HIchP0WAYe7R1uzVpZpdMtlR1jvzOeKz5JXUpOu7eeSVQZwQRYqMUyfenQ4i5vd0m4qiX
-	PWPd20rEYqL2AzO5jIhVbK8DCwCZl9ilR8sRFfOGEZiJ94Gl2x4UAea0nzd0kA83OMUIOKI1HWl
-	fSXCwuUfyWPkvhhP2U4ztQo+M
-X-Received: by 2002:a17:907:9281:b0:c56:beaf:13d3 with SMTP id a640c23a62f3a-c59ea819959mr1284962366b.22.1798498123004;
-        Mon, 28 Dec 2026 14:48:43 -0800 (PST)
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com. [209.85.208.45])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a3f58b49bsm257797266b.15.2026.12.28.14.48.42
+        bh=A2R2dlGs8WLkm04v/OLi68NnFxQO9Pb2LhMi6dcP/d0=;
+        b=W9WEI58TVcodiFwh2mR7xYcVfM6475W3EhrBBQHA+gT77vBQh3jhnl0EhGbyqmjT2/
+         FmTaOvA4ZVPVb6Op0HQDeT/EZahtWGxodx6VlDe0tpWUnHPaCdXr3VVQ2m7PFYJG/lPr
+         KvlgLRuoiiS3rQ2VN0u713/da6gez/7kxO2ZcBIT5G2dIi0jX9w/6SF030q55R9+NP9l
+         OFkx5WZcFFQfFY7v4hD9HCWfyADD2/FT6FpY4AGGA/ANKkM0H8LRILMw1DqQ0S/ZTQlj
+         rf9m8PlXA5aNikZvRw/nTz7NDOkAcwR5GW6W+dW2cb2IxucJ8iV7q1YPIX8o169HnOZ5
+         GHwg==
+X-Forwarded-Encrypted: i=1; AL+hErEHWKgQ0R6B2ZS/fL/fbOwM1246ghGmoE9OFd+vKxThaN+LQRXmYWNhuhcUxE63gf+AyhRamdF8rJ9n7M0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGsXzsYf7ugGjjIR3WWy0BRuBnRmPsCUQKV9oJ0bGKjiOGG8Z2h
+	P/tSmhVa5NnI39Ca23MICzvfnV5nkypI/28neTKuqPnrKpM9uulb4yZCTSAYnIVqJ3l12kI9y17
+	r3MuHWHNY2pAircVJyV2ShdkvsCEvoFtkkRRgppIAu8ZmqAKM9kT/QqHUoQeFO6CLURHsxO4qTa
+	MvjJV0pv1ihkQmoaQRNTXul3ojEFCHG+fiI7xg5fv2XkDx2l3DVZeGgX5beAsPkEq68v11m7s5y
+	5X55j4q9rzyTtst
+X-Gm-Gg: AZFdTZdm62GwjWyCfPjN3tQ12tAaMuqWrvro44JDRR41+SJUo12ZDwlZpeWSub6FXBV
+	9tFrAziQs0HrtprwOnV9/XWnf9rFQl4PZGn9iT6ZvwSHP4N12MD284wPSSswxiHEEw2FPBpwkAG
+	70Ia+Eak2Fr1juGKC1xY2hQd6RPUxZt75tod7tzzFbkG+FI2TRL2439rnl0foLAGsnUAIvFFbNN
+	nC5DbAKDLXZO/0yWxqyd787YaRCZMyUDlfd0debKjg7l1V9ZtdxI06cM7LancLNUMxLeNSStYcN
+	53fDKzR/fRU5nkqnERMebMlyzSKaynGhC3Fyr08ojJPDoEIlxrHxUMpjM+eSNeOUFiS2e9JVVMA
+	ezYcXSZkusrj5BoeUdcpoI6VU7ByU/jtg1ljp6C38BZoz7PO/9qtrrIoRXrJpW6ClE4ZQj/ZwS1
+	2ZkXRV1HrC0yb8bX6qSqEsa0dht95KFD+dJKM82ALif7rDjA==
+X-Received: by 2002:a05:7300:3b1f:b0:38d:2e62:b835 with SMTP id 5a478bee46e88-38d2e62b90bmr17849154eec.24.1798498131140;
+        Mon, 28 Dec 2026 14:48:51 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38d3a4fa371sm317266eec.23.2026.12.28.14.48.50
         for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 14:48:42 -0800 (PST)
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6d27e65e629so9121793a12.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:48:42 -0800 (PST)
-X-Received: by 2002:a05:6402:42c2:b0:6d6:47d9:40fb with SMTP id
- 4fb4d7f45d1cf-6d647d9435amr7258003a12.38.1798498122504; Mon, 28 Dec 2026
- 14:48:42 -0800 (PST)
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 28 Dec 2026 14:48:51 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-953314b4437so1117119785a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:48:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1798498130; x=1799102930; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=A2R2dlGs8WLkm04v/OLi68NnFxQO9Pb2LhMi6dcP/d0=;
+        b=NlfPE9nOyLaQF8bSUjVp6tIPXK/wcaCT5942/blTw6pQd+1EZIvLPHuyRfKNXlbc7E
+         WGD/yM0tDpeV8eJqB79+r588OfwI5xP+dgCw/BYWvQFkBNSp3kSimM7r6Z1ESrdxNa5l
+         zKWHIjd6bvtzgyiCwnCPY7iv5zI8DzfJjrlxs=
+X-Forwarded-Encrypted: i=1; AL+hErEr0jtzvkh3aj8aHeUVgMWK1ReNWi6pPuOnETcVXNoCjqIArI2rYVVzKhZH0Q5zHKivgKwNrJGYuUH0OnQ=@vger.kernel.org
+X-Received: by 2002:a05:620a:4512:b0:949:a13a:34eb with SMTP id af79cd13be357-9562b3666bbmr3967831285a.29.1798498129614;
+        Mon, 28 Dec 2026 14:48:49 -0800 (PST)
+X-Received: by 2002:a05:620a:4512:b0:949:a13a:34eb with SMTP id af79cd13be357-9562b3666bbmr3967827585a.29.1798498129046;
+        Mon, 28 Dec 2026 14:48:49 -0800 (PST)
+Received: from vertex.localdomain (pool-173-49-113-140.phlapa.fios.verizon.net. [173.49.113.140])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92660890250sm106961516d6.7.2026.12.28.14.48.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 14:48:48 -0800 (PST)
+From: Zack Rusin <zack.rusin@broadcom.com>
+To: dri-devel@lists.freedesktop.org
+Cc: bcm-kernel-feedback-list@broadcom.com,
+	linux-kernel@vger.kernel.org,
+	Zack Rusin <zack.rusin@broadcom.com>
+Subject: [PATCH 0/2] drm/vmwgfx: Fix disabling several legacy display units at once
+Date: Mon, 28 Dec 2026 17:48:44 -0500
+Message-ID: <20261228224846.1197321-1-zack.rusin@broadcom.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,24 +109,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <52f17d5d-7422-4597-9653-497370255294@I-love.SAKURA.ne.jp>
-In-Reply-To: <52f17d5d-7422-4597-9653-497370255294@I-love.SAKURA.ne.jp>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Mon, 28 Dec 2026 14:48:26 -0800
-X-Gmail-Original-Message-ID: <CAHk-=whfLKW0vwzMCmcmemUCbyWpxqJjpD2F6_B4+p28EjuYcg@mail.gmail.com>
-X-Gm-Features: Aa3M54qrjNKek1WY-zd0-pZ5ypW4CSfjoTu33wSO2ZEdRt_fZqUKcsjQIjtnDKw
-Message-ID: <CAHk-=whfLKW0vwzMCmcmemUCbyWpxqJjpD2F6_B4+p28EjuYcg@mail.gmail.com>
-Subject: Re: [GIT PULL] tomoyo update for v7.5-rc1
-To: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
-Cc: LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Fri, 25 Dec 2026 at 06:38, Tetsuo Handa
-<penguin-kernel@i-love.sakura.ne.jp> wrote:
->
->   git://git.code.sf.net/p/tomoyo/tomoyo.git tags/tomoyo-pr-20261225
+Disabling several legacy display units in one commit dereferences a
+NULL framebuffer, e.g. when a client whose framebuffer is shown on
+several units exits (patch 1). vmw_kms_check_implicit() also checks the
+wrong plane states, so units can end up with different framebuffers,
+after which most commits fail and lds->fb can be used after it's freed
+(patch 2).
 
-This has been merged, although I don't immediately see why
-pr-tracker-bot hasn't reported it as such.
+Zack Rusin (2):
+  drm/vmwgfx: Fix a NULL dereference when disabling legacy display units
+  drm/vmwgfx: Check the new plane states for the implicit framebuffer
 
-            Linus
+ drivers/gpu/drm/vmwgfx/vmwgfx_kms.c | 16 ++++++++++------
+ drivers/gpu/drm/vmwgfx/vmwgfx_ldu.c | 24 +++++++++++++++++-------
+ 2 files changed, 27 insertions(+), 13 deletions(-)
+
+-- 
+2.53.0
+
