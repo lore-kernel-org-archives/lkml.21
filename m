@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798487069;
-	b=RulKgPTByBkNhfhIkGksf1mIPGc6QIYxmDszBwt6rVTy7xYNo/FKHdCY2x7Qc+/1XPns
-	 n3KGL5HfT6sBJukhYrNrE4UNm0ZizmhxB4X1yEJmLsXS0WJVc7idCvVC1YFN9Xd221l7t
-	 XiDgHPblBYWS100xwgwDTgEQbpiwczmfE94BmIMU8b+9HfJpbXhISnQWlKS0Ywh3L8gzV
-	 /2SBHR/KPeDin5qmIqHt3JWUcR+fHTCJ6E+9F6NxImvHFcJi44/D9Y2w8BzMk7v+/y7NX
-	 OYqJup792H5qigxh7SxzDazC0tPDxJ53zHKoL08jbi2zaQrysB5dXuVnrrzL7v23EEw==
+	t=1798487393;
+	b=3dn+XwoK0Vheuzl9urrz9xLKvxnDp1pGrqZKuG5fUwKoA+JcV/seWqbRrioNHAymTk7X
+	 NtHWNgwVjK8cohgirbXlJCYchmk9Ru/oB7bQqklMNwBFmpNyEqBz1o5uttabGJrOJIAUT
+	 jS8/azUo3V3e1zy9xOwUbmuxwOx4UylZwimYzpi19P8YXNAhCQ5ecP4l3P+vn3VsKqknQ
+	 78BKCJw3Q7btNQvKUwMNeOK1CBUn9PD54vqVoFBHR2+ULm2JquWCD1xc3YVEyLuO72pGT
+	 7zoP8Wij6oOSrFSiiWvl78gNKF+RmuTRrEPeWlBn31zCtC9AsLNF6WczjKiuW+6oQLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798487069;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=L2BcN2871Mnl18YkNBwmTPXzJWg+FarVe7ZmNsqAXBU=;
-	b=klS78iZd1TZXRhje5WNubjbp5oR1hX8JpLrlF0x53taCLQe/tQgZhc1r73ZBIhgJfcdd
-	 hSCQ9oMcihjzOsHjaGCM1GQcJL+55eYIznjthF6jkBx76I67g09yN+sWg3HHYhenp5CfK
-	 Es7TBKIqtCO1y8DjLP+j2uYJr7fVKJ81gTopJSIBOdyKktCfn22o2gxaRh1Sk44dubJkY
-	 rsdUucspz7siHZrh1wzRljm4eqjMu8wtokVtfa+M8nrtnJDiPSQr8+26F97XSbDoKApxP
-	 VkxjZK+Il59yW2UbgOSagCvhlxJYptnAy048IaOa1Mks2cc+xagNcBjphXJX4JHFuFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798487393;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
+	bh=75udRTO2bX2vPEumeG3nw3K6m2eN7WBn3HvgA60/rjE=;
+	b=jGdScqw3VWMxDRFNi+LtFRhhnuqZLIBrFiB1ZjegrcPqd1TDPYG/+EW9Ws6/bz43AATw
+	 Tov/ZfmoDieTMa+/vreIFFHv3hyEX4ZRf0aTFjtIk3B0PRwsUTgUjBHqcQq3jL6940tuX
+	 A1+x7fTcyJfj4BjQVdaPVVg/PxN7YvathcRS1QlXaLm+89Pak2B1dbLPdbslYvq6BIx5n
+	 4camKwZg717szP8BdXuqDNqCtfEyNKozkrk8r29yjj47hMBOr14fjIHG1XESZMUxnltP6
+	 comxVoFOUx5YUysDWXGWI8U3mtkG20/6G0uZKl8adnMwnF9JtfbMTMNmHMe9gbm+xQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXsa6S7U;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.203
+Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60C27606A682;
-	Mon, 28 Dec 2026 19:44:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXsa6S7U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 204441F000D9;
-	Mon, 28 Dec 2026 19:44:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798487069;
-	bh=L2BcN2871Mnl18YkNBwmTPXzJWg+FarVe7ZmNsqAXBU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=cXsa6S7UI+YHTkXGpLOMY9q1wjsixg1XAVIdKlfV69sFLIXMAHh4jGgvR0IlPn/pD
-	 m5Jc0fM8yq2FuJ1QUjn9O6R601XpaXm1/bC5kKBL9QxjLnNfIKkR2vlWQqLpJBMQqG
-	 0aaX8MzwbLBIsLFXpzm0xo+7XLkmJJD6demxQnW/NyF7YnSbp1tEOqRXQ5p6sB9FxZ
-	 WhhkwZ7x5VumJivL3VuZmivPJGcaRNlE56xOQqDLHj3skZvm4YJqCkmxVnhEuOO5Ah
-	 R+DGJLqnOz4PGdNBPDcAU81v3EEykKnn+aPzmNK1aKHBiS90a0KW9BH6wUCX3q1zS+
-	 MDFaMIdeb38Nw==
-Date: Mon, 28 Dec 2026 19:44:22 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Chang Yu <marcus.yu.56@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: light: as7343: add support for configurable gain
-Message-ID: <20261228194422.1ef3f5bf@jic23-hlaptop>
-In-Reply-To: <20261216055253.33825-1-marcus.yu.56@gmail.com>
-References: <20261216055253.33825-1-marcus.yu.56@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29756606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:49:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29756606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-580350eb90aso99835b6e.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:49:52 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798487392; x=1799092192;
+        h=content-transfer-encoding:content-type:to:from:subject:message-id
+         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=75udRTO2bX2vPEumeG3nw3K6m2eN7WBn3HvgA60/rjE=;
+        b=Oc4aH34lHI24tHhT1Qzt043P5+AWhurK/D0cXvbUYgepSt70xCw0RgDE0OvldX8hT5
+         x2sqhAvpeNEle1t8BSzuYfuZVGvIb37K6ALmHvoXsGX/YlFvCxw4sQI+naHZZBXONZne
+         USD5D2sOcLSnfUzFodkSjzJB8PpsxIgNgHYtQUtSyTcVCvmhxoMNjTTbH5jaqf4g82Ax
+         eWxjuLDr1Vi2hiH5eIzolO/832wo/5hieVuLUY/x4cpRgbMMV+O2kq09EaTaxUa4US3h
+         Qk5WDdTIPTPIb6DwIkMLiWKBsQdo0AYwh5aD7Bflqt5L9uyH9nmIptfHcqK7flzbIEax
+         /IIw==
+X-Forwarded-Encrypted: i=1; AL+hErGXzyNkOQCMfBmjyXB4OQ4KdWFvsGU0mD5m28ch4EWQ8mOQEYyaIGbvZ/YB9Xbu3xeVl8+ybEC+O6lNHME=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFuXHzxAoJ7TuDg0YcdAau5KaT3sKb0sQNaj8Lc1PRiEWWkIbNv
+	iDrn7QJxVgJQg4nZLo7iwEHRpWoNwbHVRsTZt/Xu9+DK+TDHCBOiaBbt1QGfXsAFjjXj+Chp5Le
+	WSDf1ywin8nNn4tGaffYZ0DH4vetx292qHczpFYgQF0V4if2YSfhVMvfyZPs=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,242 +58,206 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:4f25:b0:586:90b3:2895 with SMTP id
+ 5614622812f47-5899d0af1c8mr20098053b6e.51.1798487392219; Mon, 28 Dec 2026
+ 11:49:52 -0800 (PST)
+Date: Mon, 28 Dec 2026 11:49:52 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b32bd60.7f7ffe79.20474.0018.GAE@google.com>
+Subject: [syzbot] [media?] general protection fault in mxl111sf_get_stream_config_mercury
+From: syzbot <syzbot+3790c7c4b737e5e277a5@syzkaller.appspotmail.com>
+To: crope@iki.fi, linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+	mchehab@kernel.org, mchehab@redhat.com, mkrufky@linuxtv.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 15 Dec 2026 21:52:53 -0800
-Chang Yu <marcus.yu.56@gmail.com> wrote:
+Hello,
 
-> The AS7343 sensor supports 13 gain settings ranging from 0.5x to
-> 2048x, controlled by the AGAIN bits of the CFG1 register. The driver
-> currently hardcodes the gain to 64x during device setup and does not
-> expose it to userspace.
-> 
-> Implement IIO_CHAN_INFO_HARDWAREGAIN for reading and writing the gain,
-> along with the corresponding available attribute listing all supported
-> values. The gain is calculated as 2^(AGAIN - 1), with AGAIN values
-> from 0 to 12.
+syzbot found the following issue on:
 
-Does changing the gain result in a change in values read for each channel.
-I.e. If I double gain does the _raw value halve? If so they should be handled
-via scale.  Now this gets complicated as when you add integration time that
-will likely have a similar affect.  The GTS helpers in IIO are there to help
-with this complexity. Note that they are applicable to _SCALE and _INTEGRATION_TIME
-though sometimes hardware gain is exposed as a read only control.
+HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:.=
+.
+git tree:       upstream
+console+strace: https://syzkaller.appspot.com/x/log.txt?x=3D16e4c0ed580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=3Df305e7acae43a67=
+f
+dashboard link: https://syzkaller.appspot.com/bug?extid=3D3790c7c4b737e5e27=
+7a5
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=3D1524d8ed58000=
+0
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=3D12249f23580000
 
-There are a few light sensor drivers where hardware gain is writable but those
-all also update scale.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/08e2b84aeac9/disk-=
+902b6b93.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/ad77a2d1a340/vmlinux-=
+902b6b93.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/83f84d5537ea/bzI=
+mage-902b6b93.xz
 
-Note that the exact meaning of scale is complex for intensity channels but none
-the less it is expected that if it doubles then the raw values will halve.
+The issue was bisected by AI to:
 
-For this reason I'd suggesting bringing in both gain and integration time in one
-patch and looking at whether the gts helpers will work for you.
+commit e48b2a68617cfb7881e1c5e420e1a992b1e60e89
+Author: Antti Palosaari <crope@iki.fi>
+Date:   Tue Jun 5 02:15:26 2012 +0000
 
-A few comments inline.
+    [media] dvb_usb_v2: frontend switching changes
 
-Jonathan
+reasoning:      https://syzkaller.appspot.com/ai_job?id=3D233c01b4-5242-4e5=
+1-87fe-df166dcbab59
+
+AI-generated root cause summary:
+In `drivers/media/usb/dvb-usb-v2/dvb_usb_core.c`, `dvb_usb_start_feed()` pa=
+sses
+an invalid `struct dvb_frontend *` (`NULL` under this `# CONFIG_DVB_NET is =
+not
+set` config) to `d->props->get_stream_config()`, causing
+`mxl111sf_get_stream_config_mercury()` to dereference `fe->id` at offset
+`0x508`. Two missing invariants in `dvb_usb_core.c` produce this exact cras=
+h
+signature: (1) `dvb_usbv2_adapter_init()` calls
+`dvb_usbv2_adapter_dvb_init()`=E2=80=94exposing `/dev/dvb/adapterN/demux0` =
+via
+`dvb_dmxdev_init()`=E2=80=94before `dvb_usbv2_adapter_frontend_init()` sets
+`adap->active_fe =3D -1`, leaving `adap->active_fe =3D=3D 0` (from `kzalloc=
+_obj`) with
+`adap->fe[0] =3D=3D NULL`; and (2) `dvb_usb_start_feed()` checks `adap->act=
+ive_fe =3D=3D
+-1` without holding a lock shared with `dvb_usb_fe_sleep()`, never checks
+`ADAP_SLEEP`, and reloads `adap->active_fe` after the compiler barrier in
+`set_bit(ADAP_STREAMING, ...)`, allowing an out-of-bounds read of `adap->fe=
+[-1]`
+(which reads `adap->dvb_net.dvbdev =3D=3D NULL` when `CONFIG_DVB_NET` is di=
+sabled,
+or `remove_mutex.wait_list.prev` when `CONFIG_DVB_NET=3Dy`).
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3D3790c7c4b=
+737e5e277a5
+
+AI patch candidate, your feedback is welcome:
+media: dvb-usb-v2: fix active_fe init order and state races
+https://lore.kernel.org/all/e23894f1-7015-48fa-8d93-5fef907aa7b4@mail.kerne=
+l.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit=
+:
+Reported-by: syzbot+3790c7c4b737e5e277a5@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: e48b2a68617c ("[media] dvb_usb_v2: frontend switching changes")
+
+Oops: general protection fault, probably for non-canonical address 0xdffffc=
+00000000a1: 0000 [#1] SMP KASAN PTI
+KASAN: null-ptr-deref in range [0x0000000000000508-0x000000000000050f]
+CPU: 1 UID: 0 PID: 5683 Comm: syz-executor411 Not tainted syzkaller #0 PREE=
+MPT(full)=20
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
+gle 12/15/2026
+RIP: 0010:mxl111sf_get_stream_config_mercury+0x3e/0xcd0 drivers/media/usb/d=
+vb-usb-v2/mxl111sf.c:1264
+Code: 49 89 ff 49 bd 00 00 00 00 00 fc ff df e8 9a 10 5d f9 0f 1f 44 00 00 =
+e8 90 10 5d f9 49 81 c7 08 05 00 00 4c 89 f8 48 c1 e8 03 <42> 0f b6 04 28 8=
+4 c0 0f 85 6d 05 00 00 45 8b 3f 4c 89 ff 48 c7 c6
+RSP: 0018:ffffc9000206fb28 EFLAGS: 00010202
+RAX: 00000000000000a1 RBX: ffffc9000206fbc0 RCX: 0000000000000000
+RDX: ffffc9000206fbc0 RSI: ffff8880310e8a19 RDI: 0000000000000000
+RBP: ffffc9000206fc38 R08: 0000001800060502 R09: 0000000100000c00
+R10: 0000001800060502 R11: ffffffff886d83d0 R12: dffffc0000000000
+R13: dffffc0000000000 R14: ffff8880310e8a19 R15: 0000000000000508
+FS:  0000555572f27400(0000) GS:ffff888123236000(0000) knlGS:000000000000000=
+0
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fa29a531ec8 CR3: 0000000079b6e000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ dvb_usb_start_feed+0x35c/0xc70 drivers/media/usb/dvb-usb-v2/dvb_usb_core.c=
+:271
+ dmx_ts_feed_start_filtering+0x129/0x220 drivers/media/dvb-core/dvb_demux.c=
+:747
+ dvb_dmxdev_start_feed drivers/media/dvb-core/dmxdev.c:658 [inline]
+ dvb_dmxdev_filter_start+0x434/0x10d0 drivers/media/dvb-core/dmxdev.c:769
+ dvb_demux_do_ioctl+0x48b/0x540 drivers/media/dvb-core/dmxdev.c:1099
+ dvb_usercopy+0x199/0x2e0 drivers/media/dvb-core/dvbdev.c:996
+ dvb_demux_ioctl+0x29/0x40 drivers/media/dvb-core/dmxdev.c:1208
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fb9803abcf9
+Code: c0 79 93 eb d5 48 8d 7c 1d 00 eb 99 0f 1f 44 00 00 48 89 f8 48 89 f7 =
+48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff f=
+f 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffc92769938 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007fb9803abcf9
+RDX: 0000200000000680 RSI: 0000000040146f2c RDI: 0000000000000004
+RBP: 00000000000f4240 R08: 0000000000000000 R09: 0000000000000009
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffc92769ab8
+R13: 0000000000000002 R14: 00007ffc92769960 R15: 00007ffc92769950
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:mxl111sf_get_stream_config_mercury+0x3e/0xcd0 drivers/media/usb/d=
+vb-usb-v2/mxl111sf.c:1264
+Code: 49 89 ff 49 bd 00 00 00 00 00 fc ff df e8 9a 10 5d f9 0f 1f 44 00 00 =
+e8 90 10 5d f9 49 81 c7 08 05 00 00 4c 89 f8 48 c1 e8 03 <42> 0f b6 04 28 8=
+4 c0 0f 85 6d 05 00 00 45 8b 3f 4c 89 ff 48 c7 c6
+RSP: 0018:ffffc9000206fb28 EFLAGS: 00010202
+RAX: 00000000000000a1 RBX: ffffc9000206fbc0 RCX: 0000000000000000
+RDX: ffffc9000206fbc0 RSI: ffff8880310e8a19 RDI: 0000000000000000
+RBP: ffffc9000206fc38 R08: 0000001800060502 R09: 0000000100000c00
+R10: 0000001800060502 R11: ffffffff886d83d0 R12: dffffc0000000000
+R13: dffffc0000000000 R14: ffff8880310e8a19 R15: 0000000000000508
+FS:  0000555572f27400(0000) GS:ffff888123236000(0000) knlGS:000000000000000=
+0
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007ffc4dc22120 CR3: 0000000079b6e000 CR4: 00000000003526f0
+----------------
+Code disassembly (best guess):
+   0:	49 89 ff             	mov    %rdi,%r15
+   3:	49 bd 00 00 00 00 00 	movabs $0xdffffc0000000000,%r13
+   a:	fc ff df
+   d:	e8 9a 10 5d f9       	call   0xf95d10ac
+  12:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+  17:	e8 90 10 5d f9       	call   0xf95d10ac
+  1c:	49 81 c7 08 05 00 00 	add    $0x508,%r15
+  23:	4c 89 f8             	mov    %r15,%rax
+  26:	48 c1 e8 03          	shr    $0x3,%rax
+* 2a:	42 0f b6 04 28       	movzbl (%rax,%r13,1),%eax <-- trapping instruct=
+ion
+  2f:	84 c0                	test   %al,%al
+  31:	0f 85 6d 05 00 00    	jne    0x5a4
+  37:	45 8b 3f             	mov    (%r15),%r15d
+  3a:	4c 89 ff             	mov    %r15,%rdi
+  3d:	48                   	rex.W
+  3e:	c7                   	.byte 0xc7
+  3f:	c6                   	.byte 0xc6
 
 
-> 
-> Store the CFG1 register value in the driver's private data so that the
-> current gain can be reported without issuing an I2C read on each query.
-> 
-> Signed-off-by: Chang Yu <marcus.yu.56@gmail.com>
-> ---
->  drivers/iio/light/as7343.c | 164 ++++++++++++++++++++++++++++++++++++-
->  1 file changed, 160 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/iio/light/as7343.c b/drivers/iio/light/as7343.c
-> index aff0cba2239c..5a435893493f 100644
-> --- a/drivers/iio/light/as7343.c
-> +++ b/drivers/iio/light/as7343.c
-> @@ -12,7 +12,7 @@
->   *   https://look.ams-osram.com/m/5f2d27fff9a874d2/original/AS7343-14-Channel-Multi-Spectral-Sensor.pdf
->   *
->   * TODO:
-> - *   - Support for configurable gain and integration time
-> + *   - Support for configurable integration time
->   *   - Interrupt support
->   *   - Add support for reading the VIS channel
->   *   - Flicker detection
-> @@ -26,6 +26,7 @@
->  #include <linux/dev_printk.h>
->  #include <linux/err.h>
->  #include <linux/i2c.h>
-> +#include <linux/log2.h>
->  #include <linux/minmax.h>
->  #include <linux/module.h>
->  #include <linux/mutex.h>
-> @@ -120,6 +121,10 @@
->  	{							\
->  		.type = IIO_INTENSITY,				\
->  		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),	\
-> +		.info_mask_shared_by_type =			\
-> +			BIT(IIO_CHAN_INFO_HARDWAREGAIN),	\
-> +		.info_mask_shared_by_type_available =		\
-> +			BIT(IIO_CHAN_INFO_HARDWAREGAIN),	\
->  		.address = AS7343_DATA_##_chan##_REG,		\
->  		.indexed = 1,					\
->  		.channel = AS7343_CHAN_IDX_##_chan,		\
-> @@ -158,9 +163,47 @@ static int as7343_astep_x2780ns(unsigned int n, __le16 *astep)
->  	return 0;
->  }
->  
-> +struct as7343_gain_entry {
-> +	int val;
-> +	int val2;
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Those don't add a log over just having a 2 d array which is how we tend
-to handle these.  Particularly as you are going to end up casting oddly
-anyway for read_avail.
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisec=
+tion
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-> +};
-> +
-> +static const struct as7343_gain_entry as7343_gain_table[] = {
-> +	[AS7343_CFG1_AGAIN_X0_5]  = {.val = 0,		.val2 = 500000},
-> +	[AS7343_CFG1_AGAIN_X1]    = {.val = 1,		.val2 = 0},
-> +	[AS7343_CFG1_AGAIN_X2]    = {.val = 2,		.val2 = 0},
-> +	[AS7343_CFG1_AGAIN_X4]    = {.val = 4,		.val2 = 0},
-> +	[AS7343_CFG1_AGAIN_X8]    = {.val = 8,		.val2 = 0},
-> +	[AS7343_CFG1_AGAIN_X16]   = {.val = 16,		.val2 = 0},
-> +	[AS7343_CFG1_AGAIN_X32]   = {.val = 32,		.val2 = 0},
-> +	[AS7343_CFG1_AGAIN_X64]   = {.val = 64,		.val2 = 0},
-> +	[AS7343_CFG1_AGAIN_X128]  = {.val = 128,	.val2 = 0},
-> +	[AS7343_CFG1_AGAIN_X256]  = {.val = 256,	.val2 = 0},
-> +	[AS7343_CFG1_AGAIN_X512]  = {.val = 512,	.val2 = 0},
-> +	[AS7343_CFG1_AGAIN_X1024] = {.val = 1024,	.val2 = 0},
-> +	[AS7343_CFG1_AGAIN_X2048] = {.val = 2048,	.val2 = 0},
-				    { .val = 2048,	.val2 = 0 },
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-For consistency with IIO preferred style.
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-> +};
-
->  
-> @@ -208,11 +251,89 @@ static int as7343_read_raw(struct iio_dev *indio_dev,
->  		return IIO_VAL_INT;
->  	}
->  
-> +	case IIO_CHAN_INFO_HARDWAREGAIN: {
-> +		ret = as7343_gain(FIELD_GET(AS7343_CFG1_AGAIN, data->cfg1),
-> +				  val, val2);
-> +		if (ret)
-> +			return ret;
-> +
-> +		return IIO_VAL_INT_PLUS_MICRO;
-> +	}
-> +
->  	default:
->  		return -EINVAL;
->  	}
->  }
->  
-> +static int as7343_write_config(struct as7343_data *data, struct regmap *map,
-> +			       int val, int val2, long mask)
-> +{
-> +	switch (mask) {
-> +	case IIO_CHAN_INFO_HARDWAREGAIN: {
-> +		const struct as7343_gain_entry *entry;
-> +		u8 reg_val;
-> +
-> +		if (val < 0 || (val != 0 && !is_power_of_2(val)))
-> +			return -EINVAL;
-> +
-> +		/*
-> +		 * Gain is calculated as 2^(AGAIN - 1).
-> +		 * Therefore AGAIN is log2(gain) + 1.
-> +		 */
-> +		if (val == 0)
-> +			reg_val = AS7343_CFG1_AGAIN_X0_5;
-> +		else
-> +			reg_val = ilog2(val) + 1;
-> +		if (reg_val >= ARRAY_SIZE(as7343_gain_table))
-> +			return -EINVAL;
-> +
-> +		entry = &as7343_gain_table[reg_val];
-> +		if (entry->val != val || entry->val2 != val2)
-> +			return -EINVAL;
-> +
-> +		data->cfg1 &= ~AS7343_CFG1_AGAIN;
-> +		data->cfg1 |= FIELD_PREP(AS7343_CFG1_AGAIN, reg_val);
-
-FIELD_MODIFY() Though see comments below on enabling the regmap cache instead.
-
-> +		return regmap_update_bits(map,
-> +					  AS7343_CFG1_REG, AS7343_CFG1_AGAIN,
-> +					  data->cfg1);
-> +	}
-> +
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +}
-> +
-> +static int as7343_write_raw(struct iio_dev *indio_dev,
-> +			    struct iio_chan_spec const *chan,
-> +			    int val, int val2, long mask)
-> +{
-> +	struct as7343_data *data = iio_priv(indio_dev);
-> +	struct regmap *map = data->regmap;
-> +	struct device *dev = regmap_get_device(map);
-> +	int write_ret;
-> +	int ret;
-> +
-> +	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dev, pm);
-> +	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
-> +	if (ret)
-> +		return ret;
-> +
-> +	guard(mutex)(&data->mutex);
-> +
-> +	// Must enter IDLE state before configuration.
-
-/* */
-
-> +	ret = regmap_clear_bits(map, AS7343_ENABLE_REG, AS7343_ENABLE_SP_EN);
-> +	if (ret)
-> +		return ret;
-> +
-> +	write_ret = as7343_write_config(data, map, val, val2, mask);
-> +
-> +	ret = regmap_set_bits(map, AS7343_ENABLE_REG, AS7343_ENABLE_SP_EN);
-> +	if (ret)
-> +		return ret;
-
-return the earlier error if you get two.
-
-> +
-> +	return write_ret;
-> +}
-
->  static const struct iio_info as7343_info = {
->  	.read_raw = as7343_read_raw,
->  	.read_label = as7343_read_label,
-> +	.read_avail = as7343_read_avail,
-> +	.write_raw = as7343_write_raw,
->  };
->  
->  static const struct regmap_range as7343_volatile_ranges[] = {
-> @@ -356,9 +512,9 @@ static int as7343_setup_device(struct device *dev, struct as7343_data *data)
->  	if (ret)
->  		return ret;
->  
-> +	data->cfg1 = FIELD_PREP(AS7343_CFG1_AGAIN, AS7343_CFG1_AGAIN_X64);
-
-If you are caching manually do it only after successful write. However,
-generally speaking it is better to use the regmap cache for this than
-do it by hand.  
-
->  	return regmap_update_bits(map, AS7343_CFG1_REG, AS7343_CFG1_AGAIN,
-> -				  FIELD_PREP(AS7343_CFG1_AGAIN,
-> -					     AS7343_CFG1_AGAIN_X64));
-> +				  data->cfg1);
-
-cfg1 sounds like the whole register but you are only updating a corner of it.
-
->  }
->  
->  static int as7343_suspend(struct device *dev)
-
+If you want to undo deduplication, reply with:
+#syz undup
