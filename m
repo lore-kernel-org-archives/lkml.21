@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798429400;
-	b=pUax6z/82dxigwHjU8hOjBCu5iFY1RObMYLkRiMj3le1yk65S0GhA0afBF5h6aAL1f+B
-	 5BFF6b6h4oXgFcdj2JqVPpTf85+H/kHl0Io5tM+sntikBeqObWH9CwMnyMJV6+ybG8ErK
-	 zxRT2O2xijeYCyaI2fDrgHHV+CDKhuqQRj8ea+gqpr/k5AFqpt19sNCvGxNH2Xf5ABUUD
-	 Jac+qTr3TGT5pTu/dO3tOjcJknQCVrGggiqbeccOXJAJ1ttkeoUrESiAwbkURKEtgJyZv
-	 LQnwoZZPYlwS40IT8y+6wKMBB3ccDe6PvgpcwjpAcVC9cokqqTnD2who/5lub6KXtpg==
+	t=1798429826;
+	b=hak/gXlW/dYov8jwWqui67cmRv5lAl5t2gEfrX3Vp4G/xctmuGF8hJ3dXB8GyKby38TC
+	 mb+CyCil69lE2256karjLxdciKz4BUzKf/PLl4Cqhe7itLYtEA9qQXMOMAL0Jl5InQW0q
+	 qYu69ln6zgW+qOKecCGq8qr5i6T857wiPmKfy/8RfK737+EPjN50azBDGbGCTpG6SWFkM
+	 YUQmjY5SO6jIIv57BLbSplpBkYT5cgNkF8Lcn641jM57xNNEXur4996D4QjEOzGugaAJn
+	 zCrW8AgXww1Vx7StqgHYlxC7j+tT1YC6Gi8maWbokKa5F7kG/Qjj157e3PFChc3RUJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798429400;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8avpcNVrWhBSs+n2KjCKnJjsJonEQRuPEPLbpGtYm+g=;
-	b=zcXYs/c8wqTbH+Hjn5jF+aw8IBCyua0yn2YQ6i9ERmwvo3dnFMk4SNN3wADtdwR8szWZ
-	 kFHd61jgcl6fT46ySItOQx1UIR9+/yWfeoyImjgeKxQ6U4z1iAZsWd7g7287VcHcrl3Ux
-	 Y1nTsCmNPmKWX871wOoeX6shskFuheulFEVmqLKbg798fnnds2Gc67eJFjxzxnQmP08Zi
-	 OAl1w5HonT74Ku9P69ZbmSYbD6SXt0abklyPGhj4qZukGtIVDDTsUPkrX8UiyFRJvP1Ex
-	 mti8FepsOIMsDmVdU8QLaulumvjv7BBKfApasv3xYyhJLhaMWQK5Kjfonv7W9PtKBjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798429826;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=lWVZT3v7LKvIRaayZJtjrPCkaX1UReVkP2kUIW5M1Jg=;
+	b=m4Rw/Ym4JiiAN4pXZSDMAjKhtNbWUImA1JrGPmP+XoZcWX6J842rEoOnykhOWobK7VX3
+	 5NqnzU7CulPPrz3sFryLvIfqQbfTymmGhz3AmOs9W1+vqopYQSn5xJhAab6xKPih78zga
+	 RIUisB5QddkUxoCskRZ18rPTci3oqI738Aik/tTmKyEQdgoWEbFG/qGNeIE2+LihywV1E
+	 UZXLg7K2gcLi4A8bD0PYDuXSCYmFgSnrX93tdck4RW0Bxzu1DjarW2Z+zxLAODghYPzsV
+	 G4LuPtYtG2ZRN7S+qfh4wE1UxFHEwuMkwgheTH6uQNFo+b/HIQ2K6OzTjMyvamUcUFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGUTMz6o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=1sXNoKJ2;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2397A606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:43:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC403606A31F;
+	Mon, 28 Dec 2026 03:50:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC403606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGUTMz6o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3BB91F00AEE
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:43:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798429399;
-	bh=8avpcNVrWhBSs+n2KjCKnJjsJonEQRuPEPLbpGtYm+g=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PGUTMz6ou035QPLAuoO+CIeY80wwFbqGCoiAw/ND/ZZym0Wk5b7OKzKg5QxcvtrbU
-	 2m67hX+e1Qw6E1JFGhhTviijBJfF9X2Z4XM7F4btnzX4RZS81ZYKz5AioxbtGifVXp
-	 D2oeJf/2M+kNSyo6l6jVE/zi/KjjSd+HqXAkq/oIeUVTE8D8C/PuQiYjVtgJPiEBVz
-	 /Ve472mYbNaRZxaazvwJP1TZ1Y5MIyyB5Gm4H2sR0aywBhp2u2cEm9EkEGRb5ZTakH
-	 XCaoYxWxiNk4L1YQR/14JsrkOpo0f1UuaVr8dlyv0dyh9zVxzDY1cmmx0w+nCRgstV
-	 E3n8MD3xGZB/A==
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso2856430f8f.2
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 19:43:19 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGhVAuVs6ok483hAb0GsJhqboMJ+OwsPX+9b+dnNBHpsVO8MvjfoH0XtITI3lYScQTzAvbwIDswXzZ0ztw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoO/mj9+Ajv7Gl6KFWbwrZegosXggWBwAssDBP78Nw4MBK2gtH
-	U9ZpznWjT1IIS8zIt3PvnjaeewCC+zmXguFzdG2jROSafraLDfLX0mWiJgadzUHUHCGwesDi4aw
-	1hu1Wnnljqdr2RLsj1LQ2qkv40cbQKt0=
-X-Received: by 2002:a05:6000:2381:b0:4a2:ee0f:4fa3 with SMTP id
- ffacd0b85a97d-4effb7a5b37mr29026281f8f.8.1798429398235; Sun, 27 Dec 2026
- 19:43:18 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=1sXNoKJ2
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jyMmm0JFcz57DCg;
+	Mon, 28 Dec 2026 11:50:16 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1798429816;
+	bh=Pb9LxXBfpSGgfusFZJX2MotpCF5vTzWwqZphuKvvX6g=;
+	h=Date:From:To:Cc:Subject;
+	b=1sXNoKJ2mOwi7+SXyFhJEqaNPSUN1rQvU1dsiSLACO1GsEPM5VlmzggzmTx7l4SIJ
+	 6i9Ifo2D77WaBLlQcvefH6ruuvi6nDcHNxobsH4BGadwjQ/tW7TkbaTSKPD9ej2pfQ
+	 rZ3IxiJTaGuH3S2j/NgZ9MVc/HtzcFxXEJG2uO5T52OWQRvf9IqofkDSWiG6X4Qzbr
+	 xJzZhzLZjgZCA6Mby/v8+7k3B6iOxrXrGSxAoFwJ+SqOShzpkoGXvUH9mFppYMevFG
+	 IHVdpnMit3pR/XgiTgVg9tWcDff3XLJTkDSIoCbUeVrWxAPdLZRbd71yg9+kflkiGD
+	 xTTxeJW9NoMxg==
+Received: from xaxapp02.zte.com.cn ([10.88.97.241])
+	by mse-fl1.zte.com.cn with SMTP id 6BS3oDAE015950;
+	Mon, 28 Dec 2026 11:50:13 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp01[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Mon, 28 Dec 2026 11:50:14 +0800 (CST)
+X-Zmail-TransId: 2af96b31dc769f3-f8892
+X-Mailer: Zmail v1.0
+Message-ID: <202612281150148390N3FQClMbzexn8KuoKc5j@zte.com.cn>
+Date: Mon, 28 Dec 2026 11:50:14 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,85 +69,131 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <CAJF2gTQmcdFODc2Z+6ehR7TEYeKSUX2f37aSqBN1TzPooy38RA@mail.gmail.com>
- <20261226083806.1182153-1-tan.hu@zte.com.cn> <20261227123228.03335e23@pumpkin>
-In-Reply-To: <20261227123228.03335e23@pumpkin>
-From: Guo Ren <guoren@kernel.org>
-Date: Mon, 28 Dec 2026 11:43:04 +0800
-X-Gmail-Original-Message-ID: <CAJF2gTTBSX1_3K9eGPG-gJ4y5eD=3Kdk5Mv7yyFhAorgKfqPqQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pOwaUPnsMr9IEDR9S2YYv3K1QGJdE5dpba9NnnXtMXAjBIoJcRYYFO_ws
-Message-ID: <CAJF2gTTBSX1_3K9eGPG-gJ4y5eD=3Kdk5Mv7yyFhAorgKfqPqQ@mail.gmail.com>
-Subject: Re: [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit registers
-To: David Laight <david.laight.linux@gmail.com>
-Cc: tan.hu@zte.com.cn, alex@ghiti.fr, aou@eecs.berkeley.edu, 
-	cuiyunhui@bytedance.com, dai.hualiang@zte.com.cn, he.yilin@zte.com.cn, 
-	iommu@lists.linux.dev, jia.yunxiang@zte.com.cn, jin.qi@zte.com.cn, 
-	joro@8bytes.org, li.hao305@sanechips.com.cn, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, liu.qingtao2@zte.com.cn, 
-	liu.wenhong35@zte.com.cn, lv.yating@zte.com.cn, palmer@dabbelt.com, 
-	pjw@kernel.org, robin.murphy@arm.com, song.yuna@zte.com.cn, 
-	tomasz.jeznach@linux.dev, wangruikang@iscas.ac.cn, will@kernel.org, 
-	wu.yong11@sanechips.com.cn, xue.lei1@zte.com.cn, ye.zhihao1@zte.com.cn, 
-	yuanzhu@bytedance.com, zhang.cheng35@zte.com.cn, 
-	zhangzhanpeng.jasper@bytedance.com, zhu.chaomin@sanechips.com.cn, 
-	zong.li@sifive.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <kbusch@kernel.org>, <axboe@kernel.dk>, <hch@lst.de>, <sagi@grimberg.me>,
+        <linux-nvme@lists.infradead.org>
+Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIIHYzXSBudm1ldDogY29tcGFyZSB0aGUgZnVsbCBuYW1lIHdoZW4gcmVqZWN0aW5nIGEgZHVwbGljYXRlIGRpc2NvdmVyeSBOUU4=?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BS3oDAE015950
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Mon, 28 Dec 2026 11:50:16 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B31DC78.000/4jyMmm0JFcz57DCg
 
-On Sun, Dec 27, 2026 at 8:32=E2=80=AFPM David Laight
-<david.laight.linux@gmail.com> wrote:
->
-> On Sat, 26 Dec 2026 16:37:21 +0800
-> tan.hu@zte.com.cn wrote:
->
-> > Therefore, from a compatibility perspective, I think that on a 64-bit h=
-art, the driver should
-> > access registers using 8-byte accesses by default to avoid relying on t=
-he correctness of the
-> > hardware=E2=80=99s semantics for two 4-byte accesses.
->
-> I don't think there will be very much difference between the hardware spl=
-itting
-> a 64-bit access into two 32-bit ones and the software generating such acc=
-esses
-> in the first place.
->
-> But I don't remember anything in this thread that says that the hardware
-> doesn't have to support 64-bit accesses.
-Conversely, I don't see anything in the specification that explicitly
-mandates 64-bit MMIO support for all IOMMU implementations.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-For example, why should an IOMMU in an RV32-only system, where no bus
-master can issue a 64-bit MMIO transaction, be required to support
-one? Furthermore, if two 32-bit accesses are architecturally valid on
-RV32, what makes them any less valid on RV64?
+nvmet_root_discovery_nqn_store() refuses a discovery NQN that collides
+with an existing subsystem name, but it compares only the first len
+characters of the subsystem name.  A subsystem whose NQN extends the
+requested discovery NQN - for example "nqn.2026-01.com.example:storage"
+when "nqn.2026-01.com.example" is written - is taken for a duplicate and
+the write fails with -EINVAL, although the two names differ.
 
-> That doesn't mean there aren't broken implementations...
-> So always using 64-bit accesses is probably best.
-> They are likely to be considerably faster than doing two 32-bit accesses
-> in software for all sorts of reasons.
-> You also don't have to worry about the cpu changing the order of the two
-> 32-bit accesses (which the cpu may be allowed to do).
->
-> I'd imagine that a most of the write accesses are actually done under a d=
-river
-> lock and when code logic stops the value of the physical register matteri=
-ng.
->
-> I'd guess the main issue is reading counters where there might be a carry
-> into the high 32-bits between the two reads.
-> There are all sorts of schemes for getting a value for the counter that
-> happened between when you started reading it and when you finish.
-> If the hardware splits the 64-bit cycle you can assume that if the low
-> 32-bits are larger than some value (which might be 0) the value is correc=
-t.
->
-> David
->
->
+The check also compares against config_item_name(), which keeps the full
+configfs name, instead of the subsystem NQN stored in nvmet_subsys.
+nvmet_subsys_alloc() keeps at most NVMF_NQN_SIZE bytes while configfs
+accepts names up to NAME_MAX, and discovery_nqn accepts up to
+NVMF_NQN_FIELD_LEN - 1 bytes.  This allows a discovery NQN to slip past
+the duplicate check and still match the same subsystem in
+nvmet_find_get_subsys(), which compares NVMF_NQN_SIZE bytes.
 
+In addition, a subsystem name of NVMF_NQN_SIZE bytes or more is stored
+truncated to NVMF_NQN_SIZE bytes, while nvmet_format_discovery_entry()
+truncates it further to NVMF_NQN_SIZE - 1 bytes.  Limiting discovery_nqn
+to NVMF_NQN_SIZE - 1 bytes would then let it match a longer subsystem's
+truncated discovery log NQN, so both entries are advertised with the same
+subnqn and connections are routed to the discovery subsystem.  Reject
+such subsystem names when creating a subsystem as well.
 
---
-Best Regards
- GUO Ren
+Limit the discovery NQN to NVMF_NQN_SIZE - 1 bytes, the same limit the
+host enforces, compare it against subsys->subsysnqn with strcmp(), and
+reject subsystem names of NVMF_NQN_SIZE bytes or more in
+nvmet_subsys_make().
+
+Fixes: 95409e277d83 ("nvmet: implement unique discovery NQN")
+Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+---
+Changes in v3:
+- Reject subsystem names of NVMF_NQN_SIZE bytes or more in
+  nvmet_subsys_make(), so a discovery NQN cannot match a truncated
+  subsystem NQN in the discovery log.
+
+v2: https://lore.kernel.org/all/202612242138164953SuiYPW1U1chMbOw0THL5@zte.com.cn/
+v1: https://lore.kernel.org/all/20261223164257850FhrlfCb2VnEF7xYHWfQuv@zte.com.cn/
+
+Tested on 7.4.0-next-20261221 (QEMU/TCG guest) with nvmet configfs.
+A subsystem named nqn.2026-01.com.example:storage exists; writing
+nqn.2026-01.com.example as discovery_nqn now succeeds, and writing the
+same subsystem NQN is still rejected.  The same guest exercised the
+discovery NQN length, a 240-byte subsystem name, and subsystem creation
+with 222/223/240/255-byte names:
+
+                            unpatched              patched
+  prefix of subsystem NQN   -EINVAL (rc=-22)       success (rc=23)
+  same subsystem NQN        -EINVAL (rc=-22)       -EINVAL (rc=-22)
+  222-byte discovery NQN    success (rc=222)       success (rc=222)
+  223-byte discovery NQN    success (rc=223)       -EINVAL (rc=-22)
+  224-byte discovery NQN    success (rc=224)       -EINVAL (rc=-22)
+  mkdir, 223 bytes          succeeds               -EINVAL (rc=-22)
+  mkdir, 240 bytes          succeeds               -EINVAL (rc=-22)
+  mkdir, 255 bytes          succeeds               -EINVAL (rc=-22)
+  222-byte prefix of long   -EINVAL (rc=-22)       success (rc=222)
+
+The patched kernel rejects the 240-byte subsystem name with the expected
+"NQN ... is too long" error, so the 222-byte discovery_nqn has no long
+subsystem entry to collide with in the discovery log.  Neither run
+produced an Oops or WARNING.  No transport or host connect was run; the
+discovery-log collision is inferred from the code paths.
+
+ drivers/nvme/target/configfs.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index a276d0b849c7..d6729c072d7c 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -1900,6 +1900,11 @@ static struct config_group *nvmet_subsys_make(struct config_group *group,
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
++	if (strlen(name) >= NVMF_NQN_SIZE) {
++		pr_err("NQN %s is too long\n", name);
++		return ERR_PTR(-EINVAL);
++	}
++
+ 	if (sysfs_streq(name, nvmet_disc_subsys->subsysnqn)) {
+ 		pr_err("can't create subsystem using unique discovery NQN\n");
+ 		return ERR_PTR(-EINVAL);
+@@ -2475,7 +2480,7 @@ static ssize_t nvmet_root_discovery_nqn_store(struct config_item *item,
+ 	size_t len;
+ 
+ 	len = strcspn(page, "\n");
+-	if (!len || len > NVMF_NQN_FIELD_LEN - 1)
++	if (!len || len >= NVMF_NQN_SIZE)
+ 		return -EINVAL;
+ 
+ 	new_nqn = kstrndup(page, len, GFP_KERNEL);
+@@ -2486,9 +2491,10 @@ static ssize_t nvmet_root_discovery_nqn_store(struct config_item *item,
+ 	list_for_each(entry, &nvmet_subsystems_group.cg_children) {
+ 		struct config_item *item =
+ 			container_of(entry, struct config_item, ci_entry);
++		struct nvmet_subsys *subsys = to_subsys(item);
+ 
+-		if (!strncmp(config_item_name(item), page, len)) {
+-			pr_err("duplicate NQN %s\n", config_item_name(item));
++		if (!strcmp(subsys->subsysnqn, new_nqn)) {
++			pr_err("duplicate NQN %s\n", subsys->subsysnqn);
+ 			up_write(&nvmet_config_sem);
+ 			kfree(new_nqn);
+ 			return -EINVAL;
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.27.0
