@@ -1,54 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798434795;
-	b=G4mSNjOZ/ZryOuyiYs3u931P37Xy1CTDUrIjDjdJ4LCn+LaC2KAHnQBw0/FT4OMH+bRo
-	 Y6qR8jN8wpi2/Jbist3TuwEoWIto7wR9MBuvSlm1nr5sEiCTvFQovgjIJDw5Cdeq9WgE+
-	 Aitp6aFFE0BGraXjHVmxHjdf2wTj4Ch095tltSpsD7Oy9BmT83aaFTY98rV+c4T327RKm
-	 w0p0lwlBBElK/bpPu7QY0shw2StnkKg/ZR9gL5cLJvN+2UKJeGiu8yJq5YQLyDs/hmqt3
-	 fe49J+laoKW6xZTeLFTfva1+vzAh7Gtqb8wEm06WFF2/dERc1KnQrzuBa73pDsGSUjg==
+	t=1798434915;
+	b=u1g+Es4/5LRvpXsTpJh2QpGhWPIyUAuiloTAelwW5co/64ToPv77/qoqhRhXodM3QfQM
+	 fqktnZuwhKVv7PIO+DdtJDlL7orez93bGV/SxW+ywpg7Ok7eZMQOi8KfQCnkv7MEhT+sQ
+	 7y1BUgR5EtDWl9CPwIjwLoH27Vr7L+qXWWVsOs1803njetcYt3Tyx/q6WeCbPNbwfwuOx
+	 pLQf6g/wlTNnnWhf6DJGk9u/Vu/qUg8dAJvytfmnhYtPf6BbQC3w6BA+rvuU68M8zmGG0
+	 c8hLfgyecHdDYbf1QE4l25ievkal/YX1+h9LhdRa8sCL3ZhvdQF9V7LvhzSsKot2sCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798434795;
-	h=DMARC-Filter:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=f66tI0I7or4fWQiDKf62aja2g/CxeSz0PFFEsp0PAso=;
-	b=3NUvSoJSeB4EfmsFouP5Y6T4YAS1NP1H+KPtacWpXUvWcPRqd3F6dGEoub8EsnAgUJYM
-	 5x7PDOMLPOKMXNThe4ZzVSc6JSeuXLRFeAjVI02Guu54f7zb0rRA+ozBYD7Nqjncil936
-	 PV7RUm7El6r8BKHoHinokUqQ9pVapYqY5hezWrI7C5zcjwklY+oNpKbGuwT6uZBwGrW3K
-	 NNBo6BHkDNBfS35zWzdak4Zw3G8QrpDuIefbCrKThnb7RD1FLi+Ms2bFsGEnMvuVGrWzQ
-	 5XPwHp015yYzvsayXnIvchTGIdda5yHfJ0PFSflobXnCF3vJoSOw2V7Q2FCkwjqLb3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798434915;
+	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
+	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
+	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=DXS98pgBNTJQ/xVTp6ftHTjlkFWaiFV01H9nUDC599k=;
+	b=jZDTvGp1D+X03ZXL2RoZo2YBdFql+kO0ZlOVq8+WnLO8nAu6g5XD2auyzm2c8R5fGxuS
+	 kaZovJ7W0AeUUOThJeBYhAG6CQwx9uqvpqKgPX3L8rcrl8DM59i90KAjtidVZetgrMpP9
+	 PfgIfZHRvRcPB+g/paca8EzsNHO1bqcuLvqJJBykU+lJNk5wWdqdm+bjVe6mwu0jDbppG
+	 7Vi7//4Uck0H6GRO7gU3ovv9zNWh7i8vSJTca+43ln4x5z9Z9ENiRohRunDyRrh51WBju
+	 jhlYV9OAAWyEJMd2Bb5G41lPLYD0+Ox13XrxX4OvkxK+DfeXD3WL5mYKS1C+LFCcDNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	arc=none smtp.remote-ip=64.106.246.77
-Received: from mailsc.amlogic.com (unknown [64.106.246.77])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E876606A31F;
-	Mon, 28 Dec 2026 05:13:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E876606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
-Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sun, 27 Dec
- 2026 21:12:55 -0800
-From: Cheng Li <cheng.li@amlogic.com>
-To: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
-	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
-	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
-	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
-	<simona@ffwll.ch>
-CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>
-Subject: [PATCH v2 4/6] drm/meson: cvbs: switch to PHY consumer API
-Date: Mon, 28 Dec 2026 05:11:13 +0000
-Message-ID: <20261228-cvbs-community-v2-4-aae2a041b48b@amlogic.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
-References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
+	dmarc=pass header.from=csu.edu.cn;
+	spf=pass smtp.mailfrom=csu.edu.cn;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2DD2C606A684;
+	Mon, 28 Dec 2026 05:15:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DD2C606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
+Received: from klc666$csu.edu.cn ( [100.64.107.108] ) by ajax-webmail-app2
+ (Coremail) ; Mon, 28 Dec 2026 13:15:01 +0800 (GMT+08:00)
+Date: Mon, 28 Dec 2026 13:15:01 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
+To: song@kernel.org, yukuai@fygo.io
+Cc: magiclinan@didiglobal.com, xiao@kernel.org, linux-raid@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: [BUG] md: refcount use-after-free in
+ sysfs_break_active_protection() via concurrent array_state=clear
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
+ 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,403 +52,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
+Message-ID: <5363948c.11b1c.1a2bb12ce20.Coremail.klc666@csu.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:FEDFygD3r9NV8DFrgjimAA--.21731W
+X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAQcOAmsvqFo1agABsi
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWDJw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-The VPU driver currently hardcodes the initialization, power-on and
-power-off sequences for the CVBS DAC by directly writing to the
-HHI_VDAC_CNTL registers. As the CVBS DAC is a separate hardware block
-it can be modelled as a PHY, which allows de-coupling the VPU driver
-from the HHI register area (at least for this part of the
-implementation).
-
-Switch the CVBS encoder to the generic PHY consumer API so that all
-SoC-specific VDAC register handling is moved into the dedicated
-phy-meson-cvbs-dac driver.
-
-The PHY is initialized once when the bridge is attached and exited
-when it is detached, while power_on/power_off are called for each
-enable/disable cycle. This matches the lifecycle of the CVBS DAC,
-which only needs its reserved bits cleared once but must be powered
-up for each display session.
-
-The VDAC is now disabled by the PHY driver's power_off callback
-instead of being directly written by meson_venc_init(). This is
-part of the de-coupling effort.
-
-For backwards compatibility with old .dtbs that don't have a CVBS DAC
-PHY node, dynamically register a platform device (which creates a
-lookup entry to compensate for the missing .dtb entry) so the PHY
-driver can be probed via its platform_device_id table. If the PHY
-cannot be obtained, CVBS support is disabled but the rest of the DRM
-driver continues to work.
-
-Signed-off-by: Cheng Li <cheng.li@amlogic.com>
----
- drivers/gpu/drm/meson/Kconfig              |   1 +
- drivers/gpu/drm/meson/meson_encoder_cvbs.c | 210 ++++++++++++++++++++++++-----
- drivers/gpu/drm/meson/meson_venc.c         |  13 --
- 3 files changed, 174 insertions(+), 50 deletions(-)
-
-diff --git a/drivers/gpu/drm/meson/Kconfig b/drivers/gpu/drm/meson/Kconfig
-index 417f79829cf8f..09312aa449d6c 100644
---- a/drivers/gpu/drm/meson/Kconfig
-+++ b/drivers/gpu/drm/meson/Kconfig
-@@ -13,6 +13,7 @@ config DRM_MESON
- 	select REGMAP_MMIO
- 	select MESON_CANVAS
- 	select CEC_CORE if CEC_NOTIFIER
-+	imply PHY_MESON_CVBS_DAC
- 
- config DRM_MESON_DW_HDMI
- 	tristate "HDMI Synopsys Controller support for Amlogic Meson Display"
-diff --git a/drivers/gpu/drm/meson/meson_encoder_cvbs.c b/drivers/gpu/drm/meson/meson_encoder_cvbs.c
-index f5de3d5c2dfb0..32f35276e559f 100644
---- a/drivers/gpu/drm/meson/meson_encoder_cvbs.c
-+++ b/drivers/gpu/drm/meson/meson_encoder_cvbs.c
-@@ -11,29 +11,26 @@
- 
- #include <linux/export.h>
- #include <linux/of_graph.h>
-+#include <linux/phy/phy.h>
-+#include <linux/platform_device.h>
- 
- #include <drm/drm_atomic_helper.h>
- #include <drm/drm_bridge.h>
- #include <drm/drm_bridge_connector.h>
- #include <drm/drm_device.h>
- #include <drm/drm_edid.h>
--#include <drm/drm_encoder.h>
- #include <drm/drm_probe_helper.h>
-+#include <drm/drm_encoder.h>
- 
- #include "meson_registers.h"
- #include "meson_vclk.h"
- #include "meson_encoder_cvbs.h"
- 
--/* HHI VDAC Registers */
--#define HHI_VDAC_CNTL0		0x2F4 /* 0xbd offset in data sheet */
--#define HHI_VDAC_CNTL0_G12A	0x2EC /* 0xbd offset in data sheet */
--#define HHI_VDAC_CNTL1		0x2F8 /* 0xbe offset in data sheet */
--#define HHI_VDAC_CNTL1_G12A	0x2F0 /* 0xbe offset in data sheet */
--
- struct meson_encoder_cvbs {
- 	struct drm_encoder	encoder;
- 	struct drm_bridge	bridge;
- 	struct meson_drm	*priv;
-+	struct phy		*phy;
- };
- 
- #define bridge_to_meson_encoder_cvbs(x) \
-@@ -87,9 +84,40 @@ static int meson_encoder_cvbs_attach(struct drm_bridge *bridge,
- {
- 	struct meson_encoder_cvbs *meson_encoder_cvbs =
- 					bridge_to_meson_encoder_cvbs(bridge);
-+	int ret;
-+
-+	if (meson_encoder_cvbs->phy) {
-+		ret = phy_init(meson_encoder_cvbs->phy);
-+		if (ret) {
-+			dev_err(meson_encoder_cvbs->priv->dev,
-+				"Failed to init CVBS PHY: %d\n", ret);
-+			return ret;
-+		}
-+	} else {
-+		dev_dbg(meson_encoder_cvbs->priv->dev, "No CVBS PHY available\n");
-+	}
- 
--	return drm_bridge_attach(encoder, meson_encoder_cvbs->bridge.next_bridge,
-+	ret = drm_bridge_attach(encoder, meson_encoder_cvbs->bridge.next_bridge,
- 				 &meson_encoder_cvbs->bridge, flags);
-+	if (ret && meson_encoder_cvbs->phy)
-+		phy_exit(meson_encoder_cvbs->phy);
-+
-+	return ret;
-+}
-+
-+static void meson_encoder_cvbs_detach(struct drm_bridge *bridge)
-+{
-+	struct meson_encoder_cvbs *meson_encoder_cvbs =
-+					bridge_to_meson_encoder_cvbs(bridge);
-+	int ret;
-+
-+	if (!meson_encoder_cvbs->phy)
-+		return;
-+
-+	ret = phy_exit(meson_encoder_cvbs->phy);
-+	if (ret)
-+		dev_warn(meson_encoder_cvbs->priv->dev,
-+			"Failed to exit the CVBS DAC\n");
- }
- 
- static int meson_encoder_cvbs_get_modes(struct drm_bridge *bridge,
-@@ -141,6 +169,7 @@ static int meson_encoder_cvbs_atomic_check(struct drm_bridge *bridge,
- static void meson_encoder_cvbs_atomic_enable(struct drm_bridge *bridge,
- 					     struct drm_atomic_commit *state)
- {
-+	int ret;
- 	struct meson_encoder_cvbs *encoder_cvbs = bridge_to_meson_encoder_cvbs(bridge);
- 	struct meson_drm *priv = encoder_cvbs->priv;
- 	const struct meson_cvbs_mode *meson_mode;
-@@ -176,34 +205,23 @@ static void meson_encoder_cvbs_atomic_enable(struct drm_bridge *bridge,
- 	writel_bits_relaxed(VENC_VDAC_SEL_ATV_DMD, 0,
- 			    priv->io_base + _REG(VENC_VDAC_DACSEL0));
- 
--	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 1);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 0);
--	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
--		 meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0xf0001);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 0);
--	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0_G12A, 0x906001);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1_G12A, 0);
-+	if (encoder_cvbs->phy) {
-+		ret = phy_power_on(encoder_cvbs->phy);
-+		if (ret)
-+			dev_err(encoder_cvbs->priv->dev,
-+				"Failed to power on CVBS PHY: %d\n", ret);
- 	}
- }
- 
- static void meson_encoder_cvbs_atomic_disable(struct drm_bridge *bridge,
- 					      struct drm_atomic_commit *state)
- {
--	struct meson_encoder_cvbs *meson_encoder_cvbs =
--					bridge_to_meson_encoder_cvbs(bridge);
--	struct meson_drm *priv = meson_encoder_cvbs->priv;
-+	struct meson_encoder_cvbs *encoder_cvbs = bridge_to_meson_encoder_cvbs(bridge);
-+	struct meson_drm *priv = encoder_cvbs->priv;
- 
- 	/* Disable CVBS VDAC */
--	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0_G12A, 0);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1_G12A, 0);
--	} else {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 8);
--	}
-+	if (encoder_cvbs->phy)
-+		phy_power_off(encoder_cvbs->phy);
- 
- 	writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
- 	priv->venc.current_mode = MESON_VENC_MODE_NONE;
-@@ -211,6 +229,7 @@ static void meson_encoder_cvbs_atomic_disable(struct drm_bridge *bridge,
- 
- static const struct drm_bridge_funcs meson_encoder_cvbs_bridge_funcs = {
- 	.attach = meson_encoder_cvbs_attach,
-+	.detach = meson_encoder_cvbs_detach,
- 	.mode_valid = meson_encoder_cvbs_mode_valid,
- 	.get_modes = meson_encoder_cvbs_get_modes,
- 	.atomic_enable = meson_encoder_cvbs_atomic_enable,
-@@ -221,6 +240,107 @@ static const struct drm_bridge_funcs meson_encoder_cvbs_bridge_funcs = {
- 	.atomic_create_state = drm_atomic_helper_bridge_create_state,
- };
- 
-+struct meson_encoder_cvbs_pdev_ctx {
-+	struct platform_device *pdev;
-+	struct phy *phy;
-+};
-+
-+static void meson_encoder_cvbs_phy_release(void *data)
-+{
-+	struct meson_encoder_cvbs_pdev_ctx *ctx = data;
-+
-+	if (ctx->phy) {
-+		module_put(ctx->phy->ops->owner);
-+		put_device(&ctx->phy->dev);
-+	}
-+
-+	if (ctx->pdev)
-+		platform_device_unregister(ctx->pdev);
-+
-+	kfree(ctx);
-+}
-+
-+static struct phy *meson_encoder_cvbs_get_pdev_phy(struct device *dev,
-+						   const char *phy_name)
-+{
-+	int ret;
-+	struct phy *phy;
-+	struct platform_device *pdev;
-+	struct meson_encoder_cvbs_pdev_ctx *ctx;
-+
-+	ctx = kzalloc_obj(*ctx, GFP_KERNEL);
-+	if (!ctx)
-+		return ERR_PTR(-ENOMEM);
-+
-+	ret = devm_add_action_or_reset(dev, meson_encoder_cvbs_phy_release, ctx);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	pdev = platform_device_register_simple(phy_name, PLATFORM_DEVID_NONE, NULL, 0);
-+	if (IS_ERR(pdev))
-+		return ERR_CAST(pdev);
-+	ctx->pdev = pdev;
-+
-+	phy = platform_get_drvdata(pdev);
-+	if (!phy)
-+		return ERR_PTR(-EPROBE_DEFER);
-+
-+	/*
-+	 * platform_get_drvdata() does not bump the module reference
-+	 * count like devm_phy_get() does, so do it manually here.
-+	 */
-+	if (!try_module_get(phy->ops->owner))
-+		return ERR_PTR(-ENODEV);
-+	get_device(&phy->dev);
-+	ctx->phy = phy;
-+
-+	return phy;
-+}
-+
-+static const char *meson_encoder_cvbs_get_pdev_phy_name(enum vpu_compatible compat)
-+{
-+	switch (compat) {
-+	case VPU_COMPATIBLE_GXBB:
-+		return "meson-gxbb-cvbs-dac";
-+	case VPU_COMPATIBLE_GXL:
-+	case VPU_COMPATIBLE_GXM:
-+		return "meson-gxl-cvbs-dac";
-+	case VPU_COMPATIBLE_G12A:
-+		return "meson-g12a-cvbs-dac";
-+	default:
-+		return NULL;
-+	}
-+}
-+
-+static int meson_encoder_cvbs_get_phy(struct meson_encoder_cvbs *encoder_cvbs)
-+{
-+	const char *phy_name;
-+	struct meson_drm *priv = encoder_cvbs->priv;
-+
-+	encoder_cvbs->phy = devm_phy_optional_get(priv->dev, "cvbs-dac");
-+	if (IS_ERR(encoder_cvbs->phy))
-+		return PTR_ERR(encoder_cvbs->phy);
-+	if (encoder_cvbs->phy)
-+		return 0;
-+
-+	phy_name = meson_encoder_cvbs_get_pdev_phy_name(priv->compat);
-+	if (!phy_name) {
-+		dev_info(priv->dev, "CVBS DAC PHY not supported, CVBS disabled\n");
-+		return 0;
-+	}
-+
-+	encoder_cvbs->phy = meson_encoder_cvbs_get_pdev_phy(priv->dev, phy_name);
-+	if (IS_ERR(encoder_cvbs->phy)) {
-+		if (PTR_ERR(encoder_cvbs->phy) == -EPROBE_DEFER)
-+			return -EPROBE_DEFER;
-+
-+		dev_warn(priv->dev, "CVBS DAC PHY unavailable, CVBS disabled\n");
-+		encoder_cvbs->phy = NULL;
-+	}
-+
-+	return 0;
-+}
-+
- static const struct drm_encoder_funcs meson_encoder_cvbs_funcs = {
- 	.destroy = drm_encoder_cleanup,
- };
-@@ -259,17 +379,23 @@ int meson_encoder_cvbs_probe(struct meson_drm *priv)
- 	meson_encoder_cvbs->bridge.ops = DRM_BRIDGE_OP_MODES;
- 	meson_encoder_cvbs->bridge.interlace_allowed = true;
- 
--	drm_bridge_add(&meson_encoder_cvbs->bridge);
--
- 	meson_encoder_cvbs->priv = priv;
- 
-+	/* CVBS Connector DAC PHY */
-+	ret = meson_encoder_cvbs_get_phy(meson_encoder_cvbs);
-+	if (ret)
-+		return dev_err_probe(priv->dev, ret, "Failed to get CVBS DAC PHY\n");
-+
-+	drm_bridge_add(&meson_encoder_cvbs->bridge);
-+
- 	/* Encoder */
- 	ret = drm_encoder_init(priv->drm, &meson_encoder_cvbs->encoder,
- 			       &meson_encoder_cvbs_funcs,
- 			       DRM_MODE_ENCODER_TVDAC, NULL);
--	if (ret)
--		return dev_err_probe(priv->dev, ret,
--				     "Failed to init CVBS encoder\n");
-+	if (ret) {
-+		dev_err_probe(priv->dev, ret, "Failed to init CVBS encoder\n");
-+		goto err_remove_bridge;
-+	}
- 
- 	meson_encoder_cvbs->encoder.possible_crtcs = BIT(0);
- 
-@@ -278,18 +404,26 @@ int meson_encoder_cvbs_probe(struct meson_drm *priv)
- 				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
- 	if (ret) {
- 		dev_err(priv->dev, "Failed to attach bridge: %d\n", ret);
--		return ret;
-+		goto err_encoder_cleanup;
- 	}
- 
- 	/* Initialize & attach Bridge Connector */
- 	connector = drm_bridge_connector_init(priv->drm, &meson_encoder_cvbs->encoder);
--	if (IS_ERR(connector))
--		return dev_err_probe(priv->dev, PTR_ERR(connector),
--				     "Unable to create CVBS bridge connector\n");
-+	if (IS_ERR(connector)) {
-+		ret = dev_err_probe(priv->dev, PTR_ERR(connector),
-+				    "Unable to create CVBS bridge connector\n");
-+		goto err_encoder_cleanup;
-+	}
- 
- 	priv->encoders[MESON_ENC_CVBS] = meson_encoder_cvbs;
- 
- 	return 0;
-+
-+err_encoder_cleanup:
-+	drm_encoder_cleanup(&meson_encoder_cvbs->encoder);
-+err_remove_bridge:
-+	drm_bridge_remove(&meson_encoder_cvbs->bridge);
-+	return ret;
- }
- 
- void meson_encoder_cvbs_remove(struct meson_drm *priv)
-@@ -301,3 +435,5 @@ void meson_encoder_cvbs_remove(struct meson_drm *priv)
- 		drm_bridge_remove(&meson_encoder_cvbs->bridge);
- 	}
- }
-+
-+MODULE_SOFTDEP("pre: phy-meson-cvbs-dac");
-diff --git a/drivers/gpu/drm/meson/meson_venc.c b/drivers/gpu/drm/meson/meson_venc.c
-index 4abd0c09b442e..502e04f8064f6 100644
---- a/drivers/gpu/drm/meson/meson_venc.c
-+++ b/drivers/gpu/drm/meson/meson_venc.c
-@@ -62,10 +62,6 @@
- 
- /* HHI Registers */
- #define HHI_GCLK_MPEG2		0x148 /* 0x52 offset in data sheet */
--#define HHI_VDAC_CNTL0		0x2F4 /* 0xbd offset in data sheet */
--#define HHI_VDAC_CNTL0_G12A	0x2EC /* 0xbb offset in data sheet */
--#define HHI_VDAC_CNTL1		0x2F8 /* 0xbe offset in data sheet */
--#define HHI_VDAC_CNTL1_G12A	0x2F0 /* 0xbc offset in data sheet */
- #define HHI_HDMI_PHY_CNTL0	0x3a0 /* 0xe8 offset in data sheet */
- 
- struct meson_cvbs_enci_mode meson_cvbs_enci_pal = {
-@@ -1968,15 +1964,6 @@ void meson_venc_disable_vsync(struct meson_drm *priv)
- 
- void meson_venc_init(struct meson_drm *priv)
- {
--	/* Disable CVBS VDAC */
--	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0_G12A, 0);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1_G12A, 8);
--	} else {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 8);
--	}
--
- 	/* Power Down Dacs */
- 	writel_relaxed(0xff, priv->io_base + _REG(VENC_VDAC_SETTING));
- 
-
--- 
-2.49.0
+IEhpLAoKICAgIEkgYW0gcmVwb3J0aW5nIGEgcmVmY291bnQgdXNlLWFmdGVyLWZyZWUgKGByZWZj
+b3VudF90OiBhZGRpdGlvbiBvbiAwOwogICAgdXNlLWFmdGVyLWZyZWVgLCBmb2xsb3dlZCBieSBg
+c2F0dXJhdGVkYCBhbmQgYHVuZGVyZmxvdzsgdXNlLWFmdGVyLWZyZWVgCiAgICB3YXJuaW5ncykg
+cmVwcm9kdWNlZCBvbiBMaW51eCA3LjMuMSBpbiBgZHJpdmVycy9tZC9tZC5jYCAoYG1kX2F0dHJf
+c3RvcmUoKWApLgoKICAgIEFuYWx5c2lzOgogICAgSW4gYGRyaXZlcnMvbWQvbWQuYzo2MTQ3LTYx
+NTZgOgoKICAgICAgICBpZiAoZW50cnktPnN0b3JlID09IGFycmF5X3N0YXRlX3N0b3JlICYmIGNt
+ZF9tYXRjaChwYWdlLCAiY2xlYXIiKSkKICAgICAgICAgICAga24gPSBzeXNmc19icmVha19hY3Rp
+dmVfcHJvdGVjdGlvbihrb2JqLCBhdHRyKTsKCiAgICAgICAgc3Bpbl9sb2NrKCZhbGxfbWRkZXZz
+X2xvY2spOwogICAgICAgIGlmICghbWRkZXZfZ2V0KG1kZGV2KSkgewogICAgICAgICAgICBzcGlu
+X3VubG9jaygmYWxsX21kZGV2c19sb2NrKTsKICAgICAgICAgICAgaWYgKGtuKQogICAgICAgICAg
+ICAgICAgc3lzZnNfdW5icmVha19hY3RpdmVfcHJvdGVjdGlvbihrbik7CiAgICAgICAgICAgIHJl
+dHVybiAtRUJVU1k7CiAgICAgICAgfQogICAgICAgIHNwaW5fdW5sb2NrKCZhbGxfbWRkZXZzX2xv
+Y2spOwoKICAgIEFsdGhvdWdoIHRoZSBleGl0IHBhdGggYWxyZWFkeSByZXN0b3JlcyBhY3RpdmUg
+cHJvdGVjdGlvbiBiZWZvcmUKICAgIGBtZGRldl9wdXQoKWAgKGxpbmVzIDYxNjQtNjE2NiksIHRo
+ZSBlbnRyeSBwYXRoIHN0aWxsIGNhbGxzCiAgICBgc3lzZnNfYnJlYWtfYWN0aXZlX3Byb3RlY3Rp
+b24oa29iaiwgYXR0cilgICpiZWZvcmUqIGFjcXVpcmluZyBhCiAgICByZWZlcmVuY2UgdmlhIGBt
+ZGRldl9nZXQobWRkZXYpYC4gQmVjYXVzZQogICAgYHN5c2ZzX2JyZWFrX2FjdGl2ZV9wcm90ZWN0
+aW9uKClgIHVuY29uZGl0aW9uYWxseSBpbnZva2VzCiAgICBga29iamVjdF9nZXQoa29iailgLCB3
+aGVuIG11bHRpcGxlIHRocmVhZHMgY29uY3VycmVudGx5IHdyaXRlIGAiY2xlYXIiYAogICAgdG8g
+YC9zeXMvYmxvY2svbWRYL21kL2FycmF5X3N0YXRlYCwgb25lIHRocmVhZCBjYW4gY29tcGxldGUg
+dGVhcmRvd24gYW5kCiAgICBkcm9wIGBtZGRldi0+a29iamAncyByZWZjb3VudCB0byAwIHdoaWxl
+IGFub3RoZXIgdGhyZWFkIGlzIGFib3V0IHRvIGNhbGwKICAgIGBzeXNmc19icmVha19hY3RpdmVf
+cHJvdGVjdGlvbigpYCAtPiBga29iamVjdF9nZXQoKWAsIHRyaWdnZXJpbmcKICAgIGByZWZjb3Vu
+dF90OiBhZGRpdGlvbiBvbiAwOyB1c2UtYWZ0ZXItZnJlZWAgYW5kIHN1YnNlcXVlbnQgcmVmY291
+bnQKICAgIHNhdHVyYXRpb24vdW5kZXJmbG93IHdhcm5pbmdzLgoKICAgIFJlcHJvZHVjdGlvbiAo
+My8zIHdpdGhpbiB+MSBzZWNvbmQ7IDAvMSBvbiBjb250cm9sKToKICAgIDEuIENvbmN1cnJlbnRs
+eSBvcGVuL2Nsb3NlIGAvZGV2L21kOWAgd2hpbGUgbXVsdGlwbGUgdGhyZWFkcyB3cml0ZQogICAg
+ICAgYCJjbGVhclxuImAgdG8gYC9zeXMvYmxvY2svbWQ5L21kL2FycmF5X3N0YXRlYC4KICAgIDIu
+IFdpdGhpbiB+MSBzZWNvbmQsIHRoZSBrZXJuZWwgbG9ncyBgcmVmY291bnRfdDogYWRkaXRpb24g
+b24gMDsKICAgICAgIHVzZS1hZnRlci1mcmVlYCBpbiBga29iamVjdF9nZXQoKWAgPC0gYHN5c2Zz
+X2JyZWFrX2FjdGl2ZV9wcm90ZWN0aW9uKClgCiAgICAgICA8LSBgbWRfYXR0cl9zdG9yZSgpYCwg
+Zm9sbG93ZWQgYnkgYHJlZmNvdW50X3Q6IHNhdHVyYXRlZGAgYW5kCiAgICAgICBgcmVmY291bnRf
+dDogdW5kZXJmbG93OyB1c2UtYWZ0ZXItZnJlZWAuCgogICAgQXMgYSBjb250cm9sIG9uIHRoZSBz
+YW1lIGtlcm5lbCwgcnVubmluZyB0aGUgZXhhY3Qgc2FtZSBjb25jdXJyZW50IGxvb3AKICAgIHdy
+aXRpbmcgYCJpbmFjdGl2ZVxuImAgaW5zdGVhZCBvZiBgImNsZWFyXG4iYCBjb21wbGV0ZXMgY2xl
+YW5seSB3aXRoCiAgICB6ZXJvIHdhcm5pbmdzLgoKICAgIFN1Z2dlc3RlZCBmaXg6CiAgICBBY3F1
+aXJlIHRoZSBgbWRkZXZgIHJlZmVyZW5jZSB2aWEgYG1kZGV2X2dldChtZGRldilgIHVuZGVyCiAg
+ICBgYWxsX21kZGV2c19sb2NrYCAqYmVmb3JlKiBjYWxsaW5nIGBzeXNmc19icmVha19hY3RpdmVf
+cHJvdGVjdGlvbihrb2JqLAogICAgYXR0cilgIHNvIHRoYXQgYHN5c2ZzX2JyZWFrX2FjdGl2ZV9w
+cm90ZWN0aW9uKClgIGFuZAogICAgYHN5c2ZzX3VuYnJlYWtfYWN0aXZlX3Byb3RlY3Rpb24oKWAg
+YXJlIHN0cmljdGx5IG5lc3RlZCB3aXRoaW4KICAgIGBtZGRldl9nZXQoKWAgLyBgbWRkZXZfcHV0
+KClgLgoKICAgIFRoaXMgY2FuIGJlIHJlcHJvZHVjZWQgb246CiAgICBIRUFEIGNvbW1pdDogNzlh
+OTA3NjA5ZDUzZDVjZDY0NWI0MmMxMTU1MGQyOTVkNDNhYmY5OQogICAgZ2l0IHRyZWU6IHN0YWJs
+ZS9saW51eCAodGFnIHY3LjMuMSkKICAgIGtlcm5lbCB2ZXJzaW9uOiA3LjMuMS1jZnV6ei1kZWJ1
+Z2xpc3QgIzIgUFJFRU1QVChsYXp5KSAoUUVNVSB4ODZfNjQsIEtBU0FOKQogICAgcmVwb3J0OiBo
+dHRwczovL3Bhc3RlYmluLmNvbS9yYXcvTDRLZjBRUTIKICAgIGNvbnNvbGUgb3V0cHV0OiBodHRw
+czovL3Bhc3RlYmluLmNvbS9yYXcvWjczdXdSaTkKICAgIGtlcm5lbCBjb25maWc6IGh0dHBzOi8v
+cGFzdGViaW4uY29tL3Jhdy9FMjVpdnpnNQogICAgQyByZXByb2R1Y2VyOiBodHRwczovL3Bhc3Rl
+YmluLmNvbS9yYXcvYXh0amFHNGsKCiAgICBbICAgMTMuMDU5NTE0XSByZWZjb3VudF90OiBhZGRp
+dGlvbiBvbiAwOyB1c2UtYWZ0ZXItZnJlZS4KICAgIFsgICAxMy4wNTk1MjBdIFdBUk5JTkc6IGxp
+Yi9yZWZjb3VudC5jOjI1IGF0IHJlZmNvdW50X3dhcm5fc2F0dXJhdGUrMHhhZC8weDExMCwgQ1BV
+IzE6IHJlcHJvLzIzMwogICAgWyAgIDEzLjA5NTg5M10gIGtvYmplY3RfZ2V0KzB4MTM1LzB4MTUw
+CiAgICBbICAgMTMuMDk1ODkzXSAgc3lzZnNfYnJlYWtfYWN0aXZlX3Byb3RlY3Rpb24rMHgxZS8w
+eGQwCiAgICBbICAgMTMuMDk4MDAzXSAgbWRfYXR0cl9zdG9yZSsweDFlMi8weDJmMAogICAgWyAg
+IDEzLjEzMDQzMF0gcmVmY291bnRfdDogc2F0dXJhdGVkOyBsZWFraW5nIG1lbW9yeS4KICAgIFsg
+ICAxMy4xMzA0MzRdIFdBUk5JTkc6IGxpYi9yZWZjb3VudC5jOjIyIGF0IHJlZmNvdW50X3dhcm5f
+c2F0dXJhdGUrMHg5NS8weDExMCwgQ1BVIzE6IHJlcHJvLzIzNAogICAgWyAgIDEzLjE5NTM1OV0g
+cmVmY291bnRfdDogdW5kZXJmbG93OyB1c2UtYWZ0ZXItZnJlZS4KICAgIFsgICAxMy4xOTUzNjRd
+IFdBUk5JTkc6IGxpYi9yZWZjb3VudC5jOjI4IGF0IHJlZmNvdW50X3dhcm5fc2F0dXJhdGUrMHhj
+NS8weDExMCwgQ1BVIzE6IHJlcHJvLzIzMgogICAgWyAgIDEzLjIyNTE2N10gIG1kX2F0dHJfc3Rv
+cmUrMHgyNjcvMHgyZjAKCiAgICBCZXN0IHJlZ2FyZHMsCiAgICBsaW5nY2hlbiBLb25n
