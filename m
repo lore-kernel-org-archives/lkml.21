@@ -1,65 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498548;
-	b=rmtNv/jc5HKJjcovxdmL7ARTtzW9Yypv9xe4dhmufWooxFvpCaBVzVZJ1rAc8sb7hX9q
-	 ZnUggxNFMdYYiV+UEJDS8/QmabebpiU79RylShOAcdQQRCAcy/nHeG/AjZtM/iBh5GTcq
-	 V87z/cW2Mi+tMEs6QxanKkPvB6YANwWC+K/r0y69RfB7/lpmUjkIEVKhyVg5dS2ZbxYyO
-	 otz2f1pdao1vXAISNWjIAJL+EVJLJQnP0JZVozHL7VCJImgqGmD4QiYAwFFJAeUizFGro
-	 3ZwFlF6T2lRMQERkdWyBdCIdQyK0zG3NqN8zIB/p5ynJL0oRDJZBYgx5ccBYiTkgvcg==
+	t=1798498556;
+	b=yc8c7sl6W/HNJQrLSUEKcf4z89XNf29GWknHeCr0TKXN1SO6AgM+eWXP/DAHyP2W+oFg
+	 ptFcFKXyrEX3avZ0zxLJXIMw2Iaqca5rfyo3D3NCgPcYF1ibaGkbQ7cK2KTTp9VZd+KN2
+	 Z/StVPKLrS7yuQP6G5Sc7xgsiBQBwL9Gfaz7JlDqBvYzPeQP7yuR+JZhLz1Zz7fiJ40HG
+	 KlxWnoKqBgL7idc70MQZAyiDKLgCn+44T19P6wV52JkUvWUzyEj0iFq6dMt94kW8VPOGm
+	 BnXd8MiFk/hhz8vDyrc5yLR3B0gV5dL9pdNjpdTUpHkXQihZ+cRzkYS+OsJBk+wl4nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498548;
-	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=D349N3HlwqB/KOYutZv66kzUX4qe70YiPaInkfORY3s=;
-	b=p/pBGsaMuUCzxCjCd2OnqZlIgF8b4nourHkkPDks+dRamzjTCQgNYcHyiao/e3fvHsXj
-	 c4GtslGw3Bbpk/EjGuK7sytZ2UyIfeCy5PF0+DwAlx94M8F9ocIVsjkRoOfVZa5db3VDt
-	 PdcF33Df+rUHgxQbp1qCzr//WNGMdU3MOnR/tqX1k/uf+moYqGSJVHRDE67jWVkLdF4SD
-	 nh+AAyGT5v/M7P9oVHTRChK4FJYXGRDDicU5taG+yB9SC5ZPTuLCR40iBUrX6n5WgorXC
-	 j3LQ3CxTyU6vIWP8tSaVjeDr21PDKsfEdevKSeQ0PZPT6/KB3IqsBG4Q8vDyD1AeybQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498556;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=W+WOBTe/9DEOS5Y+lNV72vBXbkxJIEJdnSBBOsS7yag=;
+	b=A9LKQARsgF9rzcd8NMGRhP/87ykjSanNRWbv0mXwZdgw/NIPEnu6gooymLTJZ8BgVnTl
+	 tR7/BjjOPr6HveruJ5uSA31TEGAufpBZdcCA7mjG3DACTuMgUWiHE7mAxPdBZro61QXWX
+	 sO+1MLe+M+P9uBaBI7CY8J0JKtwrbQ2ZOkQthsV5yZWa0rPE5FEW5gjfP0eEJ2PqO7tc4
+	 a4E80fgwPs9uqCn7j4/AE3GQ1+SWFxTw2iuhKprKnjEG0S2aGdgMG/6wwanFyU2y0xlNH
+	 clNgyH3uBZeju1kOgd0GjtCTwj4VXQyfDk1wzan6lSvd5PJY1iJGcEoCBgBxpI3yGlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=permerror header.from=sipsolutions.net;
-	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=JB+ClhhG;
-	arc=none smtp.remote-ip=168.119.38.16
-Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B04C606A693;
-	Mon, 28 Dec 2026 22:55:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=JB+ClhhG
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
-	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=D349N3HlwqB/KOYutZv66kzUX4qe70YiPaInkfORY3s=;
-	t=1798498547; x=1799708147; b=JB+ClhhGmZ1kkygpC1OM4Ph5RIedT5ijVXI59qLpxkb2oHO
-	XJQuEnfVMRrNdBdLnETUbscLi9yCs2sfHDwM8Iq+eBRL2ZWhRLfN4wZ4gAjSO6gsT/e1qNE3LXjyI
-	def7lcFoLD74NuSF1ldLEHHOahPdvruGi07uzZfSbFvaIBJlyhG6yNPZJIQ4Y9TH5gAUVVE0Xcus2
-	fJjN9XMLRX9rbnx44bPRMEJKWN4cXVxOcCJYnj1LfKkSO4Q+7SQvizSk4H6fYcQDCLLtzeKl4ClzF
-	DqYqITkC2JaMaS3H4tbDl8N1L5oIV4e4h+2D3yfUAqq0CZs7h5X2VL1f0wC19hzQ==;
-Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
-	(Exim 4.98.2)
-	(envelope-from <johannes@sipsolutions.net>)
-	id 1xiJd1-0000000Fm7l-3jZ6;
-	Mon, 28 Dec 2026 23:55:44 +0100
-Message-ID: <fe28363107566897756d1cf35dada083aacb7e22.camel@sipsolutions.net>
-Subject: Re: [PATCH wireless-next v5 10/19] wifi: nl80211/cfg80211: add
- support for querying ST context for target AP MLD
-From: Johannes Berg <johannes@sipsolutions.net>
-To: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 28 Dec 2026 23:55:43 +0100
-In-Reply-To: <20261202-smd-v5-10-1b020be65c7c@oss.qualcomm.com>
-References: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
-	 <20261202-smd-v5-10-1b020be65c7c@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D7E606A690
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:55:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43D7E606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f71743cfafso33343305ad.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:55:55 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798498555; x=1799103355;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W+WOBTe/9DEOS5Y+lNV72vBXbkxJIEJdnSBBOsS7yag=;
+        b=RcNuON73eNwnLljvOLYzDrGB0WN9C9yyBAX2DegHImK+i5UJQNvVp/Xt2Ki2+zykqH
+         6SW03Yu2QDI8FMI0ceXWHdU1b1U000lYmw1aQzhVR2JUJpEQeIAmqWzrgUZHZsw7AHtg
+         QW1rF0GBRJR4FWiXW/AsaOkfpyvK8KKunwY6LeeDdvSC+qpyp1uaQg3W/i3AhlAbL7qi
+         VvVLBys1Pzp+8UenJh9CgG23as33cC6WmEnsSS7gPQ20G7uRWLUjNJLf28z50LqOKwdH
+         ZPZu+FCqsigI33YrQV7N5P7Ag1qCF+b8ZZRmKIhjYz+Ch5voH5ILiNCtwgCNs4KmdAAG
+         Ud8g==
+X-Forwarded-Encrypted: i=1; AL+hErENNxNmoiJGefuBjb6aLXdMgOLimTtHHqc1eR+Vs6c8NMomJgLZJ2zVMH4eBouCmD7dm9FUQivffxoNUp4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUkJvRzLvKeesYeS/LdzpM90y1ihSigj8R9jkiymWqVReVg5Fo
+	rrh8+cmPOUMhUVyehXJA4SXiO+bADv4z4ftn4Qz/Su6JsC2b4Skm+8sQ
+X-Gm-Gg: AZFdTZea6368Y2pTiaVEnGVUHll9pVZZdumPsFp3aAzWZEXt18irJwCY+p6hIn8rNBL
+	SQ9GLloR6uLTXBFLd0AtSzmyZ3xz9NrOBLvWdP9lRDEdoa5/Lx8MFj41lEdVQgfyuOmXnDOBO9z
+	MoH+Tm7Rsod5crSrrCl7a+ZTQ0dkz2gBfchApyw8fcw0wSrtonIOm5X8YkaY3xNZ9I5Jhtmz0LQ
+	JYIYlc/OcF/xJl3/uRuL94L/VjENAR19GWy7u8meNy/qn9NK536z7Pax5F94Pj8stygCcRNZgeP
+	TPjDwzERbQTyoO8JRuBd5jDZWQSd0kh6i93N3Nc8PVZ7NYkrbAy5txPIWQ158WLsU3uIH10HAeL
+	h73pRL8c9b2G4tx8dVcLf6ISR/fHPgwLJhK1o7qCp+N7qJ2W1+II5NSLtpUblp1uof905S7vRSB
+	2VOYv56SF924OS+nWoihVDLq10s3wxHW4ECY4j2U9ZG/uofpgXifqJiPSmYLH8mU2IgdAEe/pej
+	JeCIkua7NEx2fdyolZLRhCZWOfxjQzV6CM1tfsB678Jx0zpQIDAG2kdMnuNPvMixWB9ijass4+t
+	V5Woa30fbEhN3QQ02toyiaBA3cATq9WdYtcYhqWxMreoGykb52/Rr7HNaRXlrZzOZW2oCDRPU84
+	e
+X-Received: by 2002:a17:902:e5cd:b0:2f7:2d6d:be96 with SMTP id d9443c01a7336-2f77228ec6cmr188375385ad.11.1798498554343;
+        Mon, 28 Dec 2026 14:55:54 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm178314165ad.53.2026.12.28.14.55.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 14:55:54 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v3 3/7] watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+Date: Tue, 29 Dec 2026 06:55:08 +0800
+Message-Id: <20261228225512.92926-4-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
+In-Reply-To: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
+References: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,25 +111,319 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-malware-bazaar: not-scanned
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2026-12-02 at 15:58 +0530, Pooventhiran G wrote:
->=20
-> +static int nl80211_get_st_ctx(struct sk_buff *skb, struct genl_info *inf=
-o)
-> +{
-> +	struct cfg80211_registered_device *rdev =3D info->user_ptr[0];
-> +	struct net_device *dev =3D info->user_ptr[1];
-> +	struct wireless_dev *wdev =3D dev->ieee80211_ptr;
-> +	enum nl80211_st_ctx_type type;
-> +	const u8 *addr =3D NULL;
-> +	int err;
-> +
-> +	if (!rdev->ops->get_st_ctx)
-> +		return -EOPNOTSUPP;
->=20
+During a kernel panic on arm64 servers, an active short-timeout
+hardware watchdog such as ARM SBSA GWDT can assert a WS1 reset before
+pstore/ramoops flushes, panic console output, panic_timeout delay, or
+crash_kexec_post_notifiers kdump transitions complete.
 
-This doesn't do much for mac80211 drivers, should check the feature
-flag? Same for other APIs I guess.
+Introduce WDOG_ATOMIC_PANIC_STOP (marking lockless, atomic-safe
+ops->stop() callbacks), WDOG_STOP_ON_PANIC, watchdog_stop_on_panic(),
+and a high-priority (INT_MAX) atomic panic_notifier_list hook (plus
+the global watchdog.stop_on_panic override parameter) in watchdog_core
+so opted-in or atomic-safe hardware watchdogs are stopped early on
+panic without risking deadlocks or sleeping calls from non-atomic
+drivers. Expose sbsa_gwdt.stop_on_panic to opt into stopping SBSA GWDT
+on panic, and document both parameters along with the
+crash_kexec_post_notifiers requirement for kdump.
 
-johannes
+Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
+---
+ .../admin-guide/kernel-parameters.txt         | 20 +++++
+ .../watchdog/watchdog-parameters.rst          | 11 +++
+ drivers/watchdog/sbsa_gwdt.c                  | 12 ++-
+ drivers/watchdog/watchdog_core.c              | 76 +++++++++++++++++++
+ include/linux/watchdog.h                      | 30 ++++++++
+ 5 files changed, 148 insertions(+), 1 deletion(-)
+
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index a8a29f046812..e2aa90614d71 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -6882,6 +6882,15 @@ Kernel parameters
+ 			cost of significant additional memory use for tables.
+ 
+ 
++	sbsa_gwdt.stop_on_panic=
++			[HW,WDT,ARM64]
++			Format: <bool>
++			Opt in to WDOG_STOP_ON_PANIC so ARM SBSA Generic
++			Watchdog is stopped atomically on kernel panic
++			(default: N). When using kdump, also specify
++			crash_kexec_post_notifiers so panic_notifier_list
++			runs before __crash_kexec().
++
+ 	sched_proxy_exec= [KNL]
+ 			Enables or disables "proxy execution" style
+ 			solution to mutex-based priority inversion.
+@@ -8607,6 +8616,17 @@ Kernel parameters
+ 			or other driver-specific files in the
+ 			Documentation/watchdog/ directory.
+ 
++	watchdog.stop_on_panic=
++			[HW,WDT]
++			Format: <-1|0|1>
++			Override WDOG_STOP_ON_PANIC policy across registered
++			watchdog devices (-1 = honour per-driver opt-in
++			[default], 0 = never stop on panic, 1 = force stop
++			on panic for drivers marked atomic-safe via
++			WDOG_ATOMIC_PANIC_STOP). Non-atomic drivers are
++			skipped to avoid deadlocks in atomic panic context.
++			Combine with crash_kexec_post_notifiers for kdump.
++
+ 	watchdog_thresh=
+ 			[KNL]
+ 			Set the hard lockup detector stall duration
+diff --git a/Documentation/watchdog/watchdog-parameters.rst b/Documentation/watchdog/watchdog-parameters.rst
+index f648be2b77e2..8fd5a4368521 100644
+--- a/Documentation/watchdog/watchdog-parameters.rst
++++ b/Documentation/watchdog/watchdog-parameters.rst
+@@ -31,6 +31,14 @@ watchdog core:
+     stop_on_reboot:
+ 	Stops watchdogs on reboot (0 = keep watching, 1 = stop).
+ 
++    stop_on_panic:
++	Controls stopping running watchdogs via panic_notifier_list
++	(-1 = follow driver WDOG_STOP_ON_PANIC opt-in [default],
++	0 = keep watching, 1 = force stop on panic for drivers marked
++	atomic-safe via WDOG_ATOMIC_PANIC_STOP). Non-atomic drivers are
++	left untouched; pass crash_kexec_post_notifiers if kdump should
++	run after panic notifiers.
++
+ -------------------------------------------------
+ 
+ aaeon_mcu_wdt:
+@@ -518,6 +526,9 @@ sbsa_gwdt:
+ 	(default=kernel config parameter)
+     early_enable:
+ 	Watchdog is started on module insertion (default=0)
++    stop_on_panic:
++	Stop SBSA GWDT on kernel panic via WDOG_STOP_ON_PANIC to
++	preserve crash logs or post-notifier kdump (default=0)
+ 
+ -------------------------------------------------
+ 
+diff --git a/drivers/watchdog/sbsa_gwdt.c b/drivers/watchdog/sbsa_gwdt.c
+index b91f4c372783..b1b4aab9c4fb 100644
+--- a/drivers/watchdog/sbsa_gwdt.c
++++ b/drivers/watchdog/sbsa_gwdt.c
+@@ -132,6 +132,11 @@ module_param(early_enable, bool, 0);
+ MODULE_PARM_DESC(early_enable,
+ 		 "Watchdog is started on module insertion (default=0)");
+ 
++static bool stop_on_panic;
++module_param(stop_on_panic, bool, 0444);
++MODULE_PARM_DESC(stop_on_panic,
++		 "Stop watchdog on kernel panic to preserve kdump/crash logs");
++
+ /*
+  * Arm Base System Architecture 1.0 introduces watchdog v1 which
+  * increases the length watchdog offset register to 48 bits.
+@@ -408,6 +413,9 @@ static int sbsa_gwdt_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	watchdog_stop_on_reboot(wdd);
++	watchdog_set_atomic_panic_stop(wdd);
++	if (stop_on_panic)
++		watchdog_stop_on_panic(wdd);
+ 	ret = devm_watchdog_register_device(dev, wdd);
+ 	if (ret) {
+ 		if (early_action)
+@@ -415,8 +423,10 @@ static int sbsa_gwdt_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
+-	dev_info(dev, "Initialized with %ds timeout @ %u Hz, action=%d.%s\n",
++	dev_info(dev, "Initialized with %ds timeout @ %u Hz, action=%d%s.%s\n",
+ 		 wdd->timeout, gwdt->clk, action,
++		 test_bit(WDOG_STOP_ON_PANIC, &wdd->status) ?
++		 ", stop_on_panic=1" : "",
+ 		 watchdog_hw_running(wdd) ? " [enabled]" : "");
+ 
+ 	return 0;
+diff --git a/drivers/watchdog/watchdog_core.c b/drivers/watchdog/watchdog_core.c
+index 2948fe52e093..e9ead5922a44 100644
+--- a/drivers/watchdog/watchdog_core.c
++++ b/drivers/watchdog/watchdog_core.c
+@@ -35,6 +35,8 @@
+ #include <linux/err.h>		/* For IS_ERR macros */
+ #include <linux/of.h>		/* For of_alias_get_id */
+ #include <linux/property.h>	/* For device_property_read_u32 */
++#include <kunit/visibility.h>
++#include <linux/panic_notifier.h>
+ #include <linux/suspend.h>
+ 
+ #include "watchdog_core.h"	/* For watchdog_dev_register/... */
+@@ -48,6 +50,11 @@ static int stop_on_reboot = -1;
+ module_param(stop_on_reboot, int, 0444);
+ MODULE_PARM_DESC(stop_on_reboot, "Stop watchdogs on reboot (0=keep watching, 1=stop)");
+ 
++static int stop_on_panic = -1;
++module_param(stop_on_panic, int, 0444);
++MODULE_PARM_DESC(stop_on_panic,
++		 "Stop watchdogs on panic (-1=driver default, 0=keep watching, 1=stop atomic-safe watchdogs)");
++
+ /*
+  * Deferred Registration infrastructure.
+  *
+@@ -176,6 +183,51 @@ static int watchdog_reboot_notifier(struct notifier_block *nb,
+ 	return NOTIFY_DONE;
+ }
+ 
++VISIBLE_IF_KUNIT void
++watchdog_apply_stop_on_panic_policy(struct watchdog_device *wdd,
++				    int param_override)
++{
++	if (param_override == 0) {
++		clear_bit(WDOG_STOP_ON_PANIC, &wdd->status);
++	} else if (param_override == 1) {
++		if (test_bit(WDOG_ATOMIC_PANIC_STOP, &wdd->status))
++			set_bit(WDOG_STOP_ON_PANIC, &wdd->status);
++	} else if (param_override != -1) {
++		pr_warn_once("ignoring invalid stop_on_panic=%d\n",
++			     param_override);
++	}
++}
++EXPORT_SYMBOL_IF_KUNIT(watchdog_apply_stop_on_panic_policy);
++
++VISIBLE_IF_KUNIT int watchdog_handle_panic_device(struct watchdog_device *wdd)
++{
++	if ((watchdog_hw_running(wdd) || watchdog_active(wdd)) &&
++	    wdd->ops && wdd->ops->stop) {
++		int ret;
++
++		clear_bit(WDOG_HW_RUNNING, &wdd->status);
++		ret = wdd->ops->stop(wdd);
++		if (ret < 0)
++			set_bit(WDOG_HW_RUNNING, &wdd->status);
++		else
++			clear_bit(WDOG_ACTIVE, &wdd->status);
++		return ret;
++	}
++
++	return 0;
++}
++EXPORT_SYMBOL_IF_KUNIT(watchdog_handle_panic_device);
++
++static int watchdog_panic_notifier(struct notifier_block *nb,
++				   unsigned long code, void *data)
++{
++	struct watchdog_device *wdd;
++
++	wdd = container_of(nb, struct watchdog_device, panic_nb);
++	watchdog_handle_panic_device(wdd);
++	return NOTIFY_DONE;
++}
++
+ static int watchdog_restart_notifier(struct notifier_block *nb,
+ 				     unsigned long action, void *data)
+ {
+@@ -352,6 +404,26 @@ static int ___watchdog_register_device(struct watchdog_device *wdd)
+ 				wdd->id, ret);
+ 	}
+ 
++	/* Module parameter to force watchdog policy on panic. */
++	watchdog_apply_stop_on_panic_policy(wdd, stop_on_panic);
++
++	if (test_bit(WDOG_STOP_ON_PANIC, &wdd->status)) {
++		if (!wdd->ops->stop) {
++			pr_warn("watchdog%d: stop_on_panic not supported\n", wdd->id);
++		} else {
++			wdd->panic_nb.notifier_call = watchdog_panic_notifier;
++			wdd->panic_nb.priority = INT_MAX;
++
++			ret = atomic_notifier_chain_register(&panic_notifier_list,
++							     &wdd->panic_nb);
++			if (ret) {
++				clear_bit(WDOG_STOP_ON_PANIC, &wdd->status);
++				pr_warn("watchdog%d: Cannot register panic notifier (%d)\n",
++					wdd->id, ret);
++			}
++		}
++	}
++
+ 	return 0;
+ }
+ 
+@@ -411,6 +483,10 @@ static void __watchdog_unregister_device(struct watchdog_device *wdd)
+ 	if (test_bit(WDOG_NO_PING_ON_SUSPEND, &wdd->status))
+ 		unregister_pm_notifier(&wdd->pm_nb);
+ 
++	if (test_bit(WDOG_STOP_ON_PANIC, &wdd->status) && wdd->ops->stop)
++		atomic_notifier_chain_unregister(&panic_notifier_list,
++						 &wdd->panic_nb);
++
+ 	watchdog_dev_unregister(wdd);
+ 	ida_free(&watchdog_ida, wdd->id);
+ }
+diff --git a/include/linux/watchdog.h b/include/linux/watchdog.h
+index 5a3c35968cc8..d8692993b12b 100644
+--- a/include/linux/watchdog.h
++++ b/include/linux/watchdog.h
+@@ -87,6 +87,7 @@ struct watchdog_ops {
+  * @restart_nb:	The notifier block to register a restart function.
+  * @pm_nb:	The notifier block to stop watchdog on suspend and restart it
+  *		on resume.
++ * @panic_nb:	The notifier block to stop watchdog on panic.
+  * @driver_data:Pointer to the drivers private data.
+  * @wd_data:	Pointer to watchdog core internal data.
+  * @status:	Field that contains the devices internal status bits.
+@@ -116,6 +117,7 @@ struct watchdog_device {
+ 	struct notifier_block reboot_nb;
+ 	struct notifier_block restart_nb;
+ 	struct notifier_block pm_nb;
++	struct notifier_block panic_nb;
+ 	void *driver_data;
+ 	struct watchdog_core_data *wd_data;
+ 	unsigned long status;
+@@ -126,6 +128,8 @@ struct watchdog_device {
+ #define WDOG_HW_RUNNING		3	/* True if HW watchdog running */
+ #define WDOG_STOP_ON_UNREGISTER	4	/* Should be stopped on unregister */
+ #define WDOG_NO_PING_ON_SUSPEND	5	/* Ping worker should be stopped on suspend */
++#define WDOG_STOP_ON_PANIC	6	/* Should be stopped on panic */
++#define WDOG_ATOMIC_PANIC_STOP	7	/* ops->stop is lockless & atomic-safe */
+ 	struct list_head deferred;
+ };
+ 
+@@ -172,6 +176,26 @@ static inline void watchdog_stop_ping_on_suspend(struct watchdog_device *wdd)
+ 	set_bit(WDOG_NO_PING_ON_SUSPEND, &wdd->status);
+ }
+ 
++/*
++ * Mark ops->stop() as lockless and safe to invoke in atomic panic context
++ * (IRQs disabled, other CPUs halted, without holding wd_data->lock).
++ */
++static inline void watchdog_set_atomic_panic_stop(struct watchdog_device *wdd)
++{
++	set_bit(WDOG_ATOMIC_PANIC_STOP, &wdd->status);
++}
++
++/*
++ * Opt in to stopping the watchdog on kernel panic. Drivers calling this
++ * helper must provide a lockless, non-sleeping ops->stop() implementation
++ * safe in atomic panic context without wd_data->lock.
++ */
++static inline void watchdog_stop_on_panic(struct watchdog_device *wdd)
++{
++	set_bit(WDOG_ATOMIC_PANIC_STOP, &wdd->status);
++	set_bit(WDOG_STOP_ON_PANIC, &wdd->status);
++}
++
+ /* Use the following function to check if a timeout value is invalid */
+ static inline bool watchdog_timeout_invalid(const struct watchdog_device *wdd,
+ 					    unsigned int t)
+@@ -235,4 +259,10 @@ int watchdog_set_last_hw_keepalive(struct watchdog_device *, unsigned int);
+ /* devres register variant */
+ int devm_watchdog_register_device(struct device *dev, struct watchdog_device *);
+ 
++#if IS_ENABLED(CONFIG_KUNIT)
++void watchdog_apply_stop_on_panic_policy(struct watchdog_device *wdd,
++					 int param_override);
++int watchdog_handle_panic_device(struct watchdog_device *wdd);
++#endif
++
+ #endif  /* ifndef _LINUX_WATCHDOG_H */
+-- 
+2.32.0
+
