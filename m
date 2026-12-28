@@ -1,59 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492415;
-	b=2/kD1CiT2Ql6NR7rkFT9bR9sTN6r1feToUVlQURj1rq/UVVafDcQITX9E/ekYM3MIkla
-	 PL0XYCc6kyn/hO7ixt/qdM3cihS5FUB99fjT2dzEDT4JZbFEuWkjQvIFOtVsp2qK2o9L7
-	 9av5PF06HN5+gixP/35oYlVH/AgdiBXD65ykaVo/gf1JsjQlCMe0+pEeoKixVgHLy3nOz
-	 oYpfw8Fd4Db9jZYkw3SLmFgnxk/yPhJ6HAdhNazuHZkh9dN814g71tHg2R8VPGQTQ/uC6
-	 OM64kosa2EZq0Oa024kZoxeePNICYC82xHj30l0kF/Qh0XOe0OUmKwS7zHzKImxl/Yg==
+	t=1798492496;
+	b=yZ505bzjyvIuufcGAwNbKC/mod2gQKkRdnClrJLWVXGOVzaFpKfVguEPS2AwhWGhGCzf
+	 sVlR83ZL5+W9dFlQKGX5zJo0Z05cXKkXoTePo7iKLHkvpuCodCmfXWGNIIV+/oWbY8GwA
+	 Qpv+bBBUJLKfm6TUTFqFNseGrw3n9VuF94weLOd2/0axQiq1HnqKkh0xZOGZw92UcAJ8O
+	 E9dBVep58/726ZPvmUw46kEsG8OpD2WoW75n12i7QafqfOp7uqivXJmALR0/lXZXteHYB
+	 sqQC+uR3YLUiValf9zYp/GJb0S8QCyl9IWXTzcds1rTqSWKGvniEKcuitSWDyGpSJpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492415;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=p/+tzWv2Npp1uBgp8InEM3xOwWOo/AqiNQUSNYJ68Vg=;
-	b=vvs6Qz/d+EvSpa+S2Pu2QuX69a4CH218/bHRa7/ZddCI2Ju7Ky83W1CfusaTF4C2rVd6
-	 yLf6bPSqsaBUL+N5hxfDwI5sE6X4aifZwdZQsc4tC8V4J22YvtcfltzwhjKTvZHHWHiQg
-	 E/iAtmygmWcbU6aY7rPWhPdn8PvEMhM+0xv5d2OJMtn8l4bzJlYNfm8ygP181ErhKbMmj
-	 pVlelz42YYtxivL7ZaOaprdPyZ7Kll5CfjrRlSX+v8zj1GVk+/X/GvHGIOka5lyqOObla
-	 QiGoeTueO6hy7ZJ6kbfriR0Y0DPOjIZiAxl6gTovW8aJrqKrZvvRvZPsZUkQsVSjFqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492496;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Date:Message-ID;
+	bh=+jNwAbInAVOObE5WboyNzOU1N1lxQBZDBlDDJ6NWyRE=;
+	b=ot5l8C5smsW9/vPen3eTTZ8zfw6bmMgeIT0crlqb7yo4mPlvwoEPNFlZQ7DIUfUMQLKA
+	 wXAmfpiXrD7X5pdbu8pkWt2vJmWqyXyIsB+R5J2oHT9sAcuGuInPuA/GoXL6hAI/8s6Kb
+	 vUjcMGYiKrrAlMKOP4zN8qzkHeChf552D0zFXNvwzQrb2ykd3d6bLVSWPUeOkYaSxXdIl
+	 zS29CuuIe/QtvPLbsEVOcSbrwteWsRlW70IDuCbs0it+JxgIlP3ZbdUxI1O/4HYBdxyvt
+	 aQoSLg6LNxfUJczOcNFTe+omm/5IMgOopJnu3s8+ipC+8U7e+ul1885CHLpvF1INs6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNSiLP1z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qw+cA2XU;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC854606A31F;
-	Mon, 28 Dec 2026 21:13:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8751606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:14:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8751606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNSiLP1z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1D121F000DB;
-	Mon, 28 Dec 2026 21:13:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798492415;
-	bh=p/+tzWv2Npp1uBgp8InEM3xOwWOo/AqiNQUSNYJ68Vg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cNSiLP1z8SBEG7zZnXoOYngN/J9dpB3f8/zzjy55xj3UYAkLMPaszLN/n7FGodRzz
-	 wZ3P+T5o7TCSQQDGDQ8ENyBpvpFpt87ekRLwqslo1OGTcbG9gFumxpwK+Ro7gJPnJi
-	 SPuraQYY+OisNVi4KQLFA3hTI387L6p3RBzx3hYOQtC/GmXavpwFMhJl+vG4Is6p8+
-	 diY275DTozGEbT5n+kHW3gPaDzQ8d0A0/Rzo953vOQbA095IG+YIZ+Ox/8IrlYRCx/
-	 nlNRb+xM1Cy+j9t0pJGSdh6HVprq2gdmR8wSfEtRratUreU4eXER45qXC0SldAuamW
-	 cnisEI4fOsWSA==
-Subject:
- Re: [PATCH] 9p/trans_virtio: refuse hibernation in the virtio transport
-From: netdev-bot+sashiko@kernel.org
-To: wangxiaolei01@kaihong.com
-Cc: ericvh@kernel.org, lucho@ionkov.net, asmadeus@codewreck.org,
- linux_oss@crudebyte.com, simon.horman@corigine.com, v9fs@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kuba@kernel.org
-Date: Mon, 28 Dec 2026 21:13:34 +0000
-Message-ID: <179849241433.2435140.9442960456236724079@kernel.org>
-In-Reply-To: <20261225061236.225560-1-wangxiaolei01@kaihong.com>
-References: <20261225061236.225560-1-wangxiaolei01@kaihong.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qw+cA2XU
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8f2ca837d99so796131b3a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:14:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798492495; x=1799097295; darn=vger.kernel.org;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+jNwAbInAVOObE5WboyNzOU1N1lxQBZDBlDDJ6NWyRE=;
+        b=Qw+cA2XUScAiBT5j1mPFdA/sJPollM+w2NGNQ9K/sTyns2Kr065BTbazu7GtCD9jTz
+         dNKuv2aI8/KSOoiinwqmgw5Iibx4psvi/0BgJDmInkhPgWqvJck5cWVlZO+L7pPwe6CD
+         YTkGlIOTtM1DnoahfLcZ2QBbj4uNQl1TEAVFxh6HRqiujpdlclLFoOs7GITEM3Ye6PBt
+         XPp8V9Xnk2SkmhQGiD0e4GKHE0jbKZvS7yoMwigyMg5ux4kduKRm+Wfq5WOcqXRKwXgh
+         w0ugxT0oUK8Jg09LyucSc2krfHnoQSkL92w9BWyKEvrvRUCbT/VWWJu1ZJImxe0cJHFh
+         TUWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798492495; x=1799097295;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+jNwAbInAVOObE5WboyNzOU1N1lxQBZDBlDDJ6NWyRE=;
+        b=XPfWGYDDob9e4FH5X60m57gawfKDF3yT2PpQHgnS4Z/eSS31GQf/STRmVASXgnEF7X
+         odhihsu+FkbI7eiP9rC73LSaYUGo/6os0ihmPasCODJsWs3MAI8s4fkOpQLeaOaYcVty
+         jDzyjnPGfuufxkRHBs9Qtzl+KT76BMe2Oqhj8zyGUW9N1C/hvR9p02POP5kGQMfODDTD
+         X5CMpOmBGQ0MTNE2PDWNGWrYGPofmTa2mng97zuHZpOPDc+ZSlppjgqBi3yE6d5duTJb
+         Qq5GTy/iHISMCs2bQr1QgtYGKvya2OdPL54vhSgPvAF5cdbkV/vNlb5itKrT9uSBog+a
+         d1+A==
+X-Forwarded-Encrypted: i=1; AL+hErFvIsU8aLZ9uEzZyhfQXpyBkXhgDZ3y6XYfT4kawXEATi2Xpw3MATFHrXmV0xQiVxy6Y8A8AoNe/A9MjJQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGiB4DB9Cr8tGrL4RnAHAaCK5U5RI7VnITWM0o3m0Oygd+YvLS
+	mk9xzhb1XhuPsV2LBcwQDeu68gaIhLQGAEgz04JLa4j+POhpSgmEDA6Q
+X-Gm-Gg: AZFdTZdPAQ3SKYdPWW3917eoGn1lU/PRwEGBw+0NxUDDU4Pqy8T1rh1k9gL1Tu9AV0V
+	2FPm2c7Ad7WdodDO0tJ+WMT/3AJmnMpLiPGv3BUgSpqrb7o9y3YZSoyM9mwpdTxfvQ7Z2vXdzh5
+	vsNvDiIjEkuGeCYr3E08ONLUPDMZjSGEwAIkaw/d9IOkLTDWHmFnXfVgHMkcgb2UeCqOhgzbc2u
+	V4A4dja23KM4aE4KdsaZxb61TQkoYTfDswVOKWCsZ4/GwlYknKmTJep1Sfn0HcV1/j4f0ReKliC
+	ZclYX9in24veWtL/kzdmbg2xXgxRpt16IsFEeSXCgQBWWejp3ENWiCjn7TJMf/wvRYBPe/Fxhjw
+	6EtFbrpeuZIZ5OW+kll0Wm4jMExJOOb6H9DaS5xOj14e6lrcop7+ouPusZPYovWb8GGnGInFVfo
+	ad+XHb/GvfQfkdCWgFeizR+ligPaH/ciMLRIPVWzjH+52ZojX/mCsXEo7XFvUxrFtYCMUvDYWYw
+	GjJYBNUpZ5TxrKFHefkWsRZ8tjuDERhgnWjq0hCOlL5qTmyOv+FGVqxzAAcBfOacY6WYncn2RIE
+	x/Frghg/lzZx9FYAAqTD3/aPzEB2nR9FAoMclOnJVs47YIC2bso38/fS7F5959K54APVSgzGhO9
+	p9giLVHS5CfcAkaZKG7dGzAN5H9f8/t06QP84T24wVjc5
+X-Received: by 2002:a05:6a00:4144:b0:899:67fe:3c52 with SMTP id d2e1a72fcca58-8f274c6bb79mr16333640b3a.15.1798492495179;
+        Mon, 28 Dec 2026 13:14:55 -0800 (PST)
+Received: from [127.0.0.1] (ec2-35-94-208-218.us-west-2.compute.amazonaws.com. [35.94.208.218])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460984d9sm20559186b3a.5.2026.12.28.13.14.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 13:14:54 -0800 (PST)
+From: Ahmed Al-Mansouri <engineerahmedmansouri@gmail.com>
+To: Dave Kleikamp <shaggy@kernel.org>
+Cc: jfs-discussion@lists.sourceforge.net, linux-kernel@vger.kernel.org
+Subject: [PATCH] jfs: check the sync list instead of lsn in dbUpdatePMap
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,236 +92,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Date: Mon, 28 Dec 2026 23:14:54 +0200
+Message-ID: <179849249441.1069.15992225402415165288@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+This replaces an earlier copy of this patch that reached the lists
+HTML-mangled and was never readable.  It is the same change, sent as plain
+text.
 
-Critical: 0 · High: 1 · Medium: 2 · Low: 2
+syzbot bug: https://syzkaller.appspot.com/bug?extid=7773ed6e5dfbfb0c202a
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+dbUpdatePMap() tests mp->lsn to decide whether a dmap metapage is already on
+the transaction's sync list.  That sentinel is wrong: a metapage linked by a
+transaction that logged no page of its own keeps mp->lsn at zero, so a second
+call for the same page takes the insert branch and calls list_add() on a node
+that is already linked.
 
-- [High] An idle 9p channel (probed but not mounted) is left with a dead
-  virtqueue after any suspend/resume, and the first mount on it hangs…
-- [Medium] The commit message does not match what the patch does in this
-  tree.
-- [Medium] p9_virtio_freeze() has a check-then-act race with
-  p9_virtio_create() when CONFIG_SUSPEND_FREEZER=n.
-- [Low] The commit fixes a user-visible bug, where every access to a
-  virtio 9p mount hangs after suspend/resume on a default QEMU…
-- [Low] The new pr_warn() in p9_virtio_freeze() hardcodes a '9pnet-
-  virtio: ' prefix although the file already defines pr_fmt as…
+The patch tests the list instead.  It follows 3c778ec88208 ("jfs: fix
+corrupted list in dbUpdatePMap"), which initialised the synclist nodes and made
+removal leave them empty; that is what makes list_empty() the right question
+where the lsn sentinel now lies, so this completes that change rather than
+competing with it.
 
---
+What is and is not verified: the patch applies to current mainline, checked
+against today's fs/jfs/jfs_dmap.c, and the bug it addresses is still open and
+still crashing on syzbot's trees, last crash within the last day.  The
+reproduction is syzbot's; I have not reproduced it locally.
 
-9p/trans_virtio: refuse hibernation in the virtio transport
+jfs: check the sync list instead of lsn in dbUpdatePMap
 
-This commit adds freeze and restore callbacks to the 9p virtio transport.
-The freeze callback returns -EOPNOTSUPP when a client is attached to the
-channel, and lets the transition proceed when the channel is idle. The
-restore callback is an empty stub that returns 0.
+syzbot reports a double list_add in dbUpdatePMap():
 
-> 9p/trans_virtio: refuse hibernation in the virtio transport
+  BUG: corrupted list in dbUpdatePMap
+  list_add double add: new=ffff888020396898, prev=..., next=...
+  dbUpdatePMap
+  txAllocPMap
+  txUpdateMap
+  jfs_lazycommit
 
-[ ... ]
+dbUpdatePMap() decides whether a dmap metapage is already on a transaction's
+sync list by testing mp->lsn.  That test is not reliable: mp->lsn is only set
+when a page-lock of the transaction is logged, and the branch below sets it to
+tblk->lsn, which is still zero for a transaction that logged no page of its own.
 
-> For s2idle and S3 the hang comes from the device being reset on resume.
-> QEMU can advertise No_Soft_Reset in the PCI PM capability, and with
-> x-pcie-pm-no-soft-reset=on the virtio PCI layer skips the reset, so the
-> s2idle and S3 paths never call into the driver at all: the filesystem
-> keeps working across the suspend without any help from 9p.
+The first dbUpdatePMap() call for the dmap page therefore links the metapage
+while leaving mp->lsn at zero.  txUpdateMap() reaches dbUpdatePMap() again for
+the same page from txAllocPMap() for the inode extent, sees mp->lsn == 0, takes
+the else branch and calls list_add(&mp->synclist, &tblk->synclist) on a node
+that is already linked, which trips the list debug check.
 
-[ ... ]
+This follows 3c778ec88208 ("jfs: fix corrupted list in dbUpdatePMap"), which
+initialised the synclist nodes and made removal leave them empty.  That is what
+makes the node itself able to answer the question: the list says whether the
+metapage is linked, so test that.  With the metapage already linked the second
+call only recomputes lsn and clsn and moves the node after the tblock, which is
+what the lsn branch already does.
 
-> Since No_Soft_Reset already makes s2idle and S3 work with no driver
-> involvement, there is no reason to build a second recovery mechanism for
-> the remaining S4 case alone.
+diUpdatePMap() has the same test; it is left alone here because its branch
+asserts mp->clsn, and a metapage linked with lsn zero has not set clsn yet.
 
-[Severity: Medium]
-Is this description accurate for the tree the patch applies to? Nothing
-under drivers/virtio/ appears to handle No_Soft_Reset here.
+Reported-by: syzbot+7773ed6e5dfbfb0c202a@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=7773ed6e5dfbfb0c202a
+Signed-off-by: Ahmed Al-Mansouri <engineerahmedmansouri@gmail.com>
+---
+ fs/jfs/jfs_dmap.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-In drivers/virtio/virtio_pci_common.c, virtio_pci_pm_ops uses one pair of
-callbacks for every system sleep state:
-
-	SET_SYSTEM_SLEEP_PM_OPS(virtio_pci_freeze, virtio_pci_restore)
-
-so s2idle, S3 and S4 all seem to reach the new callback:
-
-virtio_pci_freeze()
-  virtio_device_freeze()
-    p9_virtio_freeze()
-
-p9_virtio_freeze() in net/9p/trans_virtio.c only checks chan->inuse, so with
-a 9p filesystem mounted, wouldn't all three now fail with -EOPNOTSUPP
-regardless of the x-pcie-pm-no-soft-reset setting?
-
-virtio_mmio_pm_ops in drivers/virtio/virtio_mmio.c is wired up the same way,
-and virtio-mmio has no PCI PM capability at all.
-
-If this depends on No_Soft_Reset support in virtio-pci, could that be present
-first and named as a prerequisite? Otherwise, could the subject and body say
-that every system sleep state is refused while 9p is mounted?
-
-> Without a ->freeze callback virtio_device_freeze() succeeds, the system
-> goes to sleep and the damage only shows up after resume.  Refuse the
-> transition explicitly instead.
->
-> Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
-
-[Severity: Low]
-This isn't a bug in the code, but should there be a Fixes: tag here? The
-message describes a user-visible hang on virtio 9p mounts after
-suspend/resume on a default QEMU configuration, and Signed-off-by is the only
-trailer.
-
-If the change relies on virtio-pci No_Soft_Reset support, could that
-prerequisite also be named for anyone backporting this?
-
-> diff --git a/net/9p/trans_virtio.c b/net/9p/trans_virtio.c
-> index e757f06013043..de08a3228db8f 100644
-> --- a/net/9p/trans_virtio.c
-> +++ b/net/9p/trans_virtio.c
-> @@ -764,8 +764,29 @@ static void p9_virtio_remove(struct virtio_device *vdev)
-
-[ ... ]
-
-> +#ifdef CONFIG_PM_SLEEP
-> +static int p9_virtio_freeze(struct virtio_device *vdev)
-> +{
-> +	struct virtio_chan *chan = vdev->priv;
-> +	int ret = 0;
-> +
-> +	mutex_lock(&virtio_9p_lock);
-> +	if (chan->inuse) {
-> +		pr_warn("9pnet-virtio: suspend/resume not yet supported\n");
-
-[Severity: Low]
-This isn't a functional bug, but does the prefix get printed twice here?
-net/9p/trans_virtio.c already has:
-
-	#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-
-so when p9_virtio_freeze() refuses a suspend with a 9p filesystem mounted,
-the message would come out as:
-
-	9pnet_virtio: 9pnet-virtio: suspend/resume not yet supported
-
-It also doesn't say which device or mount tag blocked the suspend. Could the
-literal prefix be dropped, or could this be dev_warn(&vdev->dev, ...) so the
-device is identified?
-
-> +		ret = -EOPNOTSUPP;
-> +	}
-> +	mutex_unlock(&virtio_9p_lock);
-> +
-> +	return ret;
-
-[Severity: Medium]
-Can a mount attach to the channel after p9_virtio_freeze() drops
-virtio_9p_lock here? The idle check passes and 0 is returned, but nothing
-records that the channel is now frozen.
-
-With CONFIG_SUSPEND_FREEZER=n, suspend_freeze_processes() is a stub that
-returns 0, so userspace keeps running during device suspend:
-
-CPU1
-p9_virtio_freeze()
-   chan->inuse is false
-   mutex_unlock(&virtio_9p_lock);
-   return 0;
-
-CPU2
-p9_virtio_create()
-   mutex_lock(&virtio_9p_lock);
-   if (!chan->inuse) {
-           chan->inuse = true;
-           found = 1;
-           break;
-   }
-
-CPU2 then sends its first request on a device that is being suspended.
-virtio_device_restore() later resets the device, so would that request be
-lost and the mount hang in p9_client_rpc()?
-
-With the default CONFIG_SUSPEND_FREEZER=y, user tasks are frozen before
-device suspend and this doesn't occur. The option can only be disabled where
-ARCH_WANTS_FREEZER_CONTROL or BROKEN is set, for example PowerPC with
-ADB_PMU.
-
-Could a per-channel frozen flag be set under virtio_9p_lock together with the
-idle check, make p9_virtio_create() reject the channel while it is set, and
-be cleared once restore has rebuilt the queue?
-
-If freeze is changed to call del_vqs() without blocking new attachments, the
-same window could let p9_virtio_request() use a freed virtqueue.
-
-> +}
->  
-> +static int p9_virtio_restore(struct virtio_device *vdev)
-> +{
-> +	return 0;
->  }
-
-[Severity: High]
-Does this leave an idle 9p channel with an unusable virtqueue after resume?
-
-When the device is probed but not mounted, p9_virtio_freeze() returns 0
-without resetting the device or deleting the virtqueue. On resume,
-virtio_device_restore() in drivers/virtio/virtio.c does:
-
-	virtio_reset_device(dev);
-	...
-	if (drv->restore) {
-		ret = drv->restore(dev);
-	...
-	/* If restore didn't do it, mark device DRIVER_OK ourselves. */
-	if (!(dev->config->get_status(dev) & VIRTIO_CONFIG_S_DRIVER_OK))
-		virtio_device_ready(dev);
-
-The reset discards the queue size, ring addresses and enable state. The only
-place they are set up is p9_virtio_probe():
-
-	chan->vq = virtio_find_single_vq(vdev, req_done, "requests");
-
-Since p9_virtio_restore() returns 0 without repeating that, chan->vq still
-points at the old vring while the device has no queue configured.
-
-p9_virtio_create() only checks chan->inuse, so the first mount after resume
-would claim this channel:
-
-p9_client_create()
-  p9_virtio_create()
-  p9_client_version()
-    p9_client_rpc()
-      p9_virtio_request()
-        virtqueue_kick(chan->vq)
-      wait_event_killable()
-
-Would that wait ever finish? It has no timeout, and on a fatal signal the
-flush request goes to the same queue, where the P9_TFLUSH branch in
-p9_client_rpc() clears the pending signal and waits again.
-
-chan->inuse then stays true, so later suspends would be refused and
-p9_virtio_remove() would keep waiting for the channel to be released.
-
-Can an aborted suspend trigger this too? With one idle and one mounted 9p
-device, the idle one may freeze first, and it is then reset when the PM core
-unwinds after the mounted one returns -EOPNOTSUPP.
-
-The missing queue setup on resume predates this patch, but the new callbacks
-explicitly let idle channels suspend and then report a successful restore.
-
-virtio_fs also has an empty restore, but virtio_fs_freeze() always refuses,
-so its stub never follows a successful freeze. virtinput_restore() rebuilds
-its virtqueues and calls virtio_device_ready().
-
-Could freeze reset the device and delete the virtqueue, with restore calling
-virtio_find_single_vq(), updating chan->vq, calling virtio_device_ready() and
-propagating any error?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225061236.225560-1-wangxiaolei01%40kaihong.com
+diff --git a/fs/jfs/jfs_dmap.c b/fs/jfs/jfs_dmap.c
+index a841cf2..2863f9a 100644
+--- a/fs/jfs/jfs_dmap.c
++++ b/fs/jfs/jfs_dmap.c
+@@ -640,7 +640,13 @@ dbUpdatePMap(struct inode *ipbmap,
+ 		lastlblkno = lblkno;
+ 
+ 		LOGSYNC_LOCK(log, flags);
+-		if (mp->lsn != 0) {
++		/*
++		 * mp->lsn is zero for a metapage that was linked by a
++		 * transaction which logged no page of its own, so it
++		 * cannot tell whether the metapage is on the list.
++		 * The list itself can.
++		 */
++		if (!list_empty(&mp->synclist)) {
+ 			/* inherit older/smaller lsn */
+ 			logdiff(diffp, mp->lsn, log);
+ 			if (difft < diffp) {
