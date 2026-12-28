@@ -1,74 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467853;
-	b=w46CHTDSSTcLzAnhVmp94mvoUlhQPpiyKxhj5M6+s+CDwYBv5KNQFoxngvRD2bh/4UeK
-	 kLVw/wq7z/l6ZUV2yF/9Fl16NwaftEosHeNtRO6An2d2ss9r90Cqug0/OzBoVzoRox7KU
-	 EpN0Z5UJpKFR78AoantyyW4AB92CLDMvo2qZxKpFLboX6Qlq8IIUn+SUdypDkZaedqU1j
-	 uoprJiklmF6yLSv9Y/GiKdrrTJ9l9DwlSaXwaxe8vFDLU649/gaemGtRrm7BzXV6W/CiN
-	 QpHdjSwg4vVLstDCPETNmGZd1Wl6r8Mk670KsIm6zVIreHMDmLMfjZkMFGfD2wnRsog==
+	t=1798467887;
+	b=KkxAqeqfzOON213kZqdjiUYucqsO55e9uuJHGsYEARAfBFTdcOwWF2LKXqUu7S0uUmnB
+	 rO2D5WHe8IYYpWdupjpazLqm3Ec/uvsmwDExcWCgi0TNd1nmV284O2OCKxvnHX+CCg/Uk
+	 YDJh5vczTfajwN0ML2MXYi/Q7vbBDRy0vFBIC+i5rYUKbEZEeDoGUPz+SDrjjl6fUnJLO
+	 NFnyxHsETDGFhmiKngbQG3dREMh1IPqcHaCaGH4XMnxaYt1YKFh5Wpe0Zlns/V3fkqKKs
+	 TphNp2+gPwLg6yQHgN9mHq7GbD/JW95CETy0PtqAQsOoT/Z2ifg1rFGMLgk5OmNe4jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467853;
-	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=otYRWOOWj/KARRYnJMlwzzOmpC3Et9Bc9WSJBoU0KjE=;
-	b=4tJ8rYebejfsxkR5pHlnvJY5ARjKgzo1X5HnWG7UTj71dTWTgY58AfTfH0Dun9cVag7H
-	 utBTHZSgD5Z8MWrAw43lxpSozjrMq2v/jws4Pib+V0mK0pdYkzZS1GqVfDr1uqmArqywf
-	 6YSmv3mq5WUvSYMTMjV5K2OwBxu7NR8eTF5hWZNhz9xW5rgARzDj36ilWXJPMepirXCwE
-	 SB1ERhd33hfAHzrGqRVLNIuTVRNmsbpP20XSm5/siNjm6cKQMk/NfQfeM9BK32YcbBJZz
-	 1Owctlonl6VnT6wFG+EXquNbLlKp1DvSa2MyABkKssPprBnhwmUajwSjoJwg26Oh44Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467887;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PE82j9WNZ2ohq1onLK3ZTzs4p6ywCsQMf73sVXhjZ6g=;
+	b=h/8LBD498E7E+CfltlNFMasOB0GXcn6nhe2K9keN/Wabs9ShBay4DIT8EyA7Xvc29dFK
+	 jbJXGwGcKIyceKUC79CuSPiOFLXwLlxAnT1gB4y7sQjr5LMXxT51ovnd4/eneEvLyVj9M
+	 oTDo3CMyR4XyX78OyBveoD6q95cg1IFc+jPvICAVVWQ34jTG96bP/+5L0rknAsFdUy8fN
+	 UVBj1Ll5XX1Iz7Cf+2Y8guGLR5oML6wBFJoG5or2GkTXSqjNmUZs91e/Bs3sTMYe/wYAZ
+	 mEKuS2/ZHD28KkDqb9z5PgJymYmZWJjRkr6kuCuKqHHb3dVhYGU+GV4C6vqkQd4uTjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tpr38sEX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=kLRe1lgb;
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93CC6606A31F;
-	Mon, 28 Dec 2026 14:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80ACA606A684
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:24:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80ACA606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tpr38sEX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64B191F000DA;
-	Mon, 28 Dec 2026 14:24:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798467853;
-	bh=otYRWOOWj/KARRYnJMlwzzOmpC3Et9Bc9WSJBoU0KjE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Tpr38sEXRRD3p6hGPeJytWd/c2fmgsakGK0y3ONrIrlVBZIWPdvYIAmBf4oROrvtu
-	 tyQLeQp5UYp0BPBftNRdlEo9mSQBboCX8tAcuvi7tH5n+hXaJ2cfxFY6kFwznL6CCB
-	 k2cYT1PYf7WVF8QtuTcwZ2R+3/CEixK0OniuxU2ugOHv/0GSSdRgyUIfX0uJ1pytc4
-	 AK6R46Vj9y0WJsv1lVbiHnW9KjCE8qO6jbM5AV9AKaZy5bJgF8+HdcG3+333bMC22g
-	 drZBROU/bxwXWJbe8XMjDSbbBoka22sP8MnVHeN065OgN0bHg67H2nz/CefB2R241F
-	 ZtFe2zYuWZRLw==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 907DE4279558;
-	Mon, 28 Dec 2026 14:24:06 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Rob Herring <robh@kernel.org>, Jeff Johnson <jjohnson@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
- Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
- Balakrishna Godavarthi <quic_bgodavar@quicinc.com>, 
- Rocky Liao <quic_rjliao@quicinc.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
- Demeter Barna <me@fromdisposition.org>, 
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261227-sm8350-wifi-v3-0-855d557c8922@oss.qualcomm.com>
-References: <20261227-sm8350-wifi-v3-0-855d557c8922@oss.qualcomm.com>
-Subject: Re: (subset) [PATCH v3 0/5] arm64: dts: qcom: enable WiFi/BT on
- SM8350 HDK
-Message-Id: <179839998470.962067.16872812121410265269.b4-ty@b4>
-Date: Sun, 27 Dec 2026 19:33:04 +0000
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=kLRe1lgb
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6cf7fdc7806so5630731a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:24:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1798467885; x=1799072685; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PE82j9WNZ2ohq1onLK3ZTzs4p6ywCsQMf73sVXhjZ6g=;
+        b=kLRe1lgb+pqDRtHfe//qSy89h3xNuYNLtCxs1UVY+HO1mxrE16yrnRh6WtTnnlD3R/
+         PBTHMikDBNcEg6I4/IYwSlmsSdbIbmRfqUCC5q6V2icPoruPjS2PG8ld8d9veHDlnMpB
+         H6Jpl7BXVIsymZa+EKEWaOeqrg+emeqVsn9um+QgBFJfbVoKp0kFqeFI4jZCWlhuV/t4
+         Qr8OV7yR0Vzd8TNvb0ck5o5bJiaacIllBynMx150MG+eU9a3NC3MFozuTdzeWJjcoTx+
+         W0bDLPLq/lKAuKDnu+AZnj8O0YbOoNh5+xYzQFj2JB8/rYQDzznHEw+eL6pNpIoqkfYO
+         tUbg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798467885; x=1799072685;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PE82j9WNZ2ohq1onLK3ZTzs4p6ywCsQMf73sVXhjZ6g=;
+        b=CMWTtCq05RwsR8sBZiELIETQMvUa8Uad6eKFGAFJkuEKh/8xxeNsi14u+WpBeIWRmp
+         I6KKmaC56Rw9iruaJhM75YuyF0C45SNxTEXhlXR9MMlkAEromQgaRRPjBnmPJaPoCWS0
+         p/5yzHkgUQjPyBX0gmqua0OXP/BJBIBP0PqRITHdm3ORURSzf43MTm2U9R32DX+ptEeO
+         lflVraEM19y5wFwUAk8NgOE3MtQbjyiZEEdOElictYK5U64gQi6xno3fopdA3bmE8my0
+         aoVpYST95LIctLg/asIuGysRnbWHqjLlfswn1AMzy4oVxp8SRg9EhuWSC3712q971OQs
+         TDGg==
+X-Forwarded-Encrypted: i=1; AL+hErH5SIZGoVa+MsiPhm6X6gVbLWASezX2n1JsF/wHjhmAP1MbLS2Smg7jCA+oslxboZx0J3pSxY4h1M8TkzM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHATscEcceqHaZMd3WcrJW/lCpVxC7j4YX6a5qu76gqLKuG8lAX
+	zHvF6+kAaknyOj7IFXBPdUE+oI2H1RFX1pnP2BR4CS5hmV6if8u7Sbm9kZC1Ghkudw==
+X-Gm-Gg: AZFdTZf+cZ9KATYvdlwcZQLN5l7h8PAXd9kek9i6O+TAoKzmcYDGphy84ODw/yVyUrH
+	SeNilReEYLAnfwX05sbsyFrzHfdaWoyETaAA0TqlAMJ+KOKnJMrrA5U+B871t26lHqIfu4DLBpT
+	9Cegi4qvUJ1eMmRoET+pVc1VfDFFjgcyJMdm2bOTdy16fq37O/QuIRxDzILE1eiIR9RhqwpYHBQ
+	4j1SNZ1gZW03SW0eiEbiTe6AHaOBv3WqS7ll7d4VAxW4LwMEudi49BLt9OOSXSoH2KZL8oaIly6
+	Aq4ExC/TdyrOOGFwIea3LPBuncAxqdj7Lnl1vLQ+4IWetm796EzIjiza/L9Ul/9CsL5DH4Waf/l
+	Qj+p6jrPmPoPlS8YUsC0QD0t9o1PASVYzIgERuSzyjmxE5WDRrHaDuWs2sjXAdNTE11qQTo8fa3
+	SQcDqwx/UU3XmUyAphtTw8OUo2HbzQ9FLE0g89DFePGPfDFaqIowRPC53E6bpSLyKVA9lOleoL7
+	ML/Wi51C90kkTqxF8sr1tBcnrYatH6RSepLm9bUK1S4V7YpP/nxeeteVwINhhZutMSwa1SELY9V
+	bzjuygtwNO3x3/NqoAmT9GQZ7OEwLeaBXFQOTFusvlrXctLygKNbh1PGKuQWysTpwFrelBRK7E3
+	FNgb6Ehwequd12Pkjy7ITpIeJu+z0YV6qAVPfpaI09wlds7DERrBMbbJslP/D1nsFsG/cNjrTNO
+	6bOqJrgBPb1DJ1XrhKyLKHkz2B0D2IVOAqZpO2+5KfAc5vYGkNWPcfEG/cRvd/txeHcSBsLlw66
+	fj4mST2MEeSuFCNHO9t87XHffKXRubz0gHgVbxP6YWrnaAdKdY4/uMIbQJ8SOXMdfN8P/bASqkh
+	TcHcDTC3pIXjDnQCTMaomcv938lHOZmm7XNj0n7wJW9+jMN8npBV8xyigegAdkc=
+X-Received: by 2002:a05:6402:c9f0:b0:6d0:340d:307a with SMTP id 4fb4d7f45d1cf-6d2ff20bd9bmr10230944a12.17.1798467884730;
+        Mon, 28 Dec 2026 06:24:44 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff347.dip0.t-ipconnect.de. [84.175.243.71])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2c935e5a7sm5725027a12.18.2026.12.28.06.24.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 06:24:43 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Sanghyun Park <z2ad0nam@gmail.com>,
+	Antony Antony <antony@phenome.org>,
+	Xin Long <lucien.xin@gmail.com>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH ipsec-next v4 0/3] xfrm: fixes for forwarded packets on the output path
+Date: Mon, 28 Dec 2026 15:24:38 +0100
+Message-ID: <cover.1798466594.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,53 +112,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1313; i=broonie@kernel.org;
- h=from:subject:message-id; bh=6xupK+cRwsGb9REbIf/E68sLBhXUURQ05/N4Qx++59A=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNChlPe6491HfwodHJjWf+sns4flWbcc/Ob9pyF1cl1
- 4Q9wsUSHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjI3SMM/3029rmWpfdzNuVk
- Wnj8fdw4U1+ER9jqV8Q01xVJPxsO/WL4H3tpRbvhxpCQntRn+zqkdobfUlvLwsw4oXpW5AN1l90
- yPAA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-On Sun, 27 Dec 2026 20:54:01 +0200, Dmitry Baryshkov wrote:
-> arm64: dts: qcom: enable WiFi/BT on SM8350 HDK
-> 
-> The SM8350 HDK has an onboard WCN6851 WiFi/BT chip, which for a long
-> time was not supported. Bring up different pieces required to enable
-> this chip.
-> 
-> 
-> [...]
+Two independent fixes for GSO packets that an IPsec gateway forwards.
 
-Applied to
+Patch 1: a BEET SA drops every forwarded TCP GSO packet that takes the
+ESP GSO path, with an offload device and also in software once
+esp4_offload or esp6_offload is registered.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+Patch 2: a GSO packet that came out of a VXLAN tunnel is segmented before
+ESP when it is forwarded into a tunnel mode SA, as if it still were
+encapsulated. Up to v8 [1] this was part of my net-next series "net: keep
+the TCP fixed-ID flags on the header they describe"; it is moved here.
 
-Thanks!
+Patch 3 adds IPv4 and IPv6 cases for both to xfrm_state.sh.
 
-[2/5] regulator: dt-bindings: qcom,qca6390-pmu: document WCN6851
-      https://git.kernel.org/broonie/regulator/c/d217e25ae93b
+The BEET bug was found while chasing GSO drops on forwarded tunnel
+traffic, the other one by the hosted Sashiko AI review of the net-next
+series.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Tested in QEMU (KVM, no hardware) on ipsec-next 4d12fa4df5c15, 3 runs
+each: the four new cases of xfrm_state.sh fail without the series, and
+all 14 cases pass with it.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+The inner transport header in patch 1 comes from skb_transport_offset(),
+as in transport and tunnel mode. For forwarded IPv6 with a Destination
+Options or Routing header that offset is the extension header, which plain
+IPv6 forwarding hands to qdisc_pkt_len_segs_init() and
+skb_gso_validate_network_len() as well; that is for a core fix, outside
+this series. The segmentation of a BEET packet walks the inner headers
+itself and does not read this offset.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+"xfrm: make the head private in xfrm_output_one()" [2] for ipsec changes
+the same file; the two merge without a conflict.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+I used Claude (Anthropic) to help write these patches.
 
-Thanks,
-Mark
+[1] https://lore.kernel.org/netdev/20261218102241.3268842-1-julius@bairaktaris.de/
+[2] https://lore.kernel.org/netdev/20261228142500.xfrm-cow-v1-1-julius@bairaktaris.de/
+
+Changes in v4:
+- Patch 2 is new here, from the net-next series.
+- Patch 3: add the VXLAN cases; every case checks that the SA counted GSO
+  packets.
+- Patches 1 and 3: place the additions clear of the BEET check and the
+  test case that ipsec has added since.
+- New title; v3 was "xfrm: set the inner transport header in BEET mode".
+v3: https://lore.kernel.org/all/cover.1797588978.git.julius@bairaktaris.de/
+
+Changes in v3:
+- Patch 1: Fixes: f1bd7d659ef0 back; forwarded BEET TCP GSO worked until
+  7fb4c1967011 (Sashiko)
+- Selftest: load the ESP offload module of each case before its SAs are
+  added and skip with a reason when it is not available, since an SA
+  takes the offload type only when it is added; print a reason when
+  socat is missing; stop the listener when the sender failed; remove
+  the temporary file in cleanup() (Sashiko)
+v2: https://lore.kernel.org/all/cover.1797092914.git.julius@bairaktaris.de/
+
+Changes in v2:
+- target ipsec-next instead of ipsec: the bug was reproduced in QEMU
+  only, not on a real setup; the Fixes: tag is gone and the message
+  names f1bd7d659ef0 instead
+- add the xfrm_state.sh cases (Antony Antony)
+- name 7fb4c1967011 in the commit message as the commit since which
+  the packets are dropped (Sashiko)
+v1: https://lore.kernel.org/all/20261206230503.627379-1-julius@bairaktaris.de/
+
+Julius Bairaktaris (3):
+  xfrm: set the inner transport header in BEET mode
+  xfrm: do not take a decapsulated packet for an encapsulated one
+  selftests: net: xfrm_state: test TCP GSO forwarded into an SA
+
+ net/xfrm/xfrm_output.c                    |  11 ++
+ tools/testing/selftests/net/config        |   2 +
+ tools/testing/selftests/net/xfrm_state.sh | 127 ++++++++++++++++++++++
+ 3 files changed, 140 insertions(+)
+
+
+base-commit: 4d12fa4df5c15cebc587644e84b8f972874e66f1
+-- 
+2.53.0
 
