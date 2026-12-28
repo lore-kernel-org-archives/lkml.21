@@ -1,59 +1,160 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798425655;
-	b=ebOXrmM/nJl802N7EJANJ4lVcSmfSj0t2GdzwWjmr8s8AgqLj9DMIVpordQUCSadjryy
-	 bbZAT3+b6zSC/3MtFQtm6Vz0aLjrFduejyJh7eQQkiOsDYamcZBKMocaztYeV2bT3B4/O
-	 zfntGfnRET8mUAXhdw5mk5Yfrgt6a2lSga/SBhuybWrhip4/9yWkL7xygMnZPXm9+hBgP
-	 Fo7qE9PVO4RL/5NvJj6Igz4CwQbmc3UKumfB8e5GC9rPHSCzanLwXWEDG0VJ9e1TbKEYd
-	 rOoV0Vcd343lfena+BSIitBix6sqpzW/iDx+nsObZLnJ6DcAehph3Zh4RRrJwQMOtNA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798425655;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
-	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
-	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=0sG+RvS/DL0Q8APrMEQPQHwmTB8ZwnBVlNyfCMj4aQo=;
-	b=Prqs7uehfp5MOVN5jL8wiiJfOkL91YxTf5Asi9Vxf0qkiUqNLtioPKoLv9c14kEufqJA
-	 Mki+xI+avxelsNS2ZkEd6mD5EWgQdyrgAKBze0f8KPzeXjlvXW3+XElOy0jUiqYRH6xeI
-	 VQnfV4JXk/ykOFNRi0FjMtpMYVhj9IEvPji2noCB/vUmzSJJ5C5r525JnyF9GIVjiaBM6
-	 wBM2ItV/mHdv6qfgQNj0LtIVrdX9AJuVrKOtXYOklnfhRwBAcKxU9uoOHXPH0Zi8K9tt5
-	 vlgTPHG6PXNhOywGX1kKkTLRrT65RSLWZwmQ/xi1XZE4yET34qKuWdg0sc3rleRHcjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=isoftstone.com;
-	spf=pass smtp.mailfrom=isoftstone.com;
-	arc=none smtp.remote-ip=219.143.121.9
-Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.21
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798425659;
+	b=03e4FjgDjvV5QsHyEUXindyOxuXfYdAm27Oa0/2IjaHTXrFd1f7Xv0Icx/fXn/Rit6qv
+	 m4CNkYilO6ZZ4iy1SCJtbZsIegFR6u/2MkgEsfdQLxC6yuWWqmf8BzptrQebXrEgj1/Wc
+	 6k8E2wKDy1tit2bUVNeEcQK3IKvRRVk5doom3uqGeUUQ86Y+E5DudgvMuqyZ3PCCQ+3J4
+	 lBs40MncrPcIzDLHpqY0jLdQBN0oLBq1kn8fXWtT3P/S+dBoWvbwW3qnS2+CJ7XqUyiEI
+	 8ohift+jCi68ic1PQcVt/hCeoQmgyPincqIRR6evw5Bq66aVeBqRgrJhPY+bhI2bCRw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798425659;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=0l1Jzx5UVtidUBqKy94y8jbzNUyNCPCh3wHsKHciuiQ=;
+	b=eVILNfEW6Vr2EDkPI/rx4Zo+uDU6t8vPWblx8k6kiiY+mz5qEOP/fBKKtItU+Y149XXC
+	 N/viC53IFKkY+hbQqs52N/pmF+QqQXGGUbffAGa9EnXyASVUaHxtV+XjAn9lYalpSJEyn
+	 fsn8GBdgxcFs0MTH12q5Rop/fxircP/WMsKebG7QnCjSSEvtJWfRHrD6IQ+R11O4ikzzz
+	 ocRewC2a2+ocJGDbc3saKS1rTVZ8K0HoqZW8UjUgJ9dWlAaQQG+wwzpn2nZYxAi+UZyCY
+	 FLuBs55wnNNJ8Uge8c4J3+H02nzRyNRY3HlIzsrbZbyJLWMt8Rg0cPdRPDeuqfq/lHA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=jabil.com;
+	spf=pass smtp.mailfrom=jabil.com;
+	dkim=pass header.d=jabil.com header.i=@jabil.com header.a=rsa-sha256 header.s=selector1 header.b="oMZTKM/i";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.21
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010021.outbound.protection.outlook.com [52.101.61.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E03F606A686;
-	Mon, 28 Dec 2026 02:40:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E03F606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
-Received: from ldzh.. (unknown [221.226.109.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jyLDc0G3Bz22rr;
-	Mon, 28 Dec 2026 10:40:48 +0800 (CST)
-From: Daolong Zhang <dlzhangak@isoftstone.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Peng Yong <ppyy@pubyun.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Daolong Zhang <dlzhangak@isoftstone.com>
-Subject: [PATCH v3] ceph: re-pick stale writeback context after concurrent truncate or snapshot
-Date: Mon, 28 Dec 2026 10:40:47 +0800
-X-Mailer: git-send-email 2.48.1
-In-Reply-To: <9337ec69-6dea-41c1-9a0d-13749c3e3c77@clyso.com>
-References: <9337ec69-6dea-41c1-9a0d-13749c3e3c77@clyso.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DEBA606A689;
+	Mon, 28 Dec 2026 02:40:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DEBA606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jabil.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jabil.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=jabil.com header.i=@jabil.com header.a=rsa-sha256 header.s=selector1 header.b=oMZTKM/i
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=axHy+ZM6KrMzcEDpIrehrtnsGgZCA/LkpYZUf1uhYW3UiB7h3NKMBV2XDbznCGp1NpJyMNAem6q8o2XcfrKAHLSwP69Dn10SQXWsRdQvv2ScMxnpwKj+mzkZiy57MMEcuFLu3YRynyllOIpW1Gb/Jq6FAGcCe41H0ULVOv25WXTwoXEeJHhhgUJXqesGOAsLcQMVhVEgri7B6xvtRb7OAJGAXwvhuqf1q7X6URwIHn1WA078N3hrazuJdOhLEETGuIAndOv1IJvZGY7gEiWyRdp4JREBMbYv6evbnO4vuHxHJVkxpeR+XOMZq5VZqw9i9QlC0esmGEeZ0R4+pSPhDA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0l1Jzx5UVtidUBqKy94y8jbzNUyNCPCh3wHsKHciuiQ=;
+ b=dQccB/Zv7+FOfWe3Y4H4pp7yR+tI7RIVAfYNooV0ncTtRdGGajXIYxz44uan1TY3S7U4SbsdbYTW99mYIfzXatKG0JwPg+BDqwGiv2M27LQu6zoCz4F1SekPiSjmE24fIfgnM90Yew+p8bPAwCPjK5lbcvdctC7wJcHvEQvYpBFa4XRP9E5aFI/L2ZfxxcaXdr32n7Jj/fJSvrywbKke9OBgDzmo0Zs30ddyv6giV36Q6CLtqABBdsAqmizC6D5PAnv8OqneezMBGYL+919jv945y9hhgoCCoL6F9Hg2JjSXpwGi1arisjjfW/ONx0IVu4hSFUbtgOI/XkloDo91Cw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=jabil.com; dmarc=pass action=none header.from=jabil.com;
+ dkim=pass header.d=jabil.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jabil.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0l1Jzx5UVtidUBqKy94y8jbzNUyNCPCh3wHsKHciuiQ=;
+ b=oMZTKM/iIZv9c3/mkdbZo4JDqUXeciyNr/N5cEpkocQ3JeBVcW0OzqnlhzgePLFLDnDTUr/LyIKa/0zenImGo3l55rLRtAaoly0svIGotLE46CTJLYu0HygDRziwTRlhrQSlawV+9ZSoFI3axrFE4fHAjPFhZtzUdW7HUSlgN32lETwUoFOIQr8z2nyLJalo74y2KFceNRET8WKvdbBiB/aZ9pDmc8B2SC28gdWdgJEmYkEdcwTjxbUP62FR7RzxBXRMUUAzCqp3DbY3OlKlGNJ1X907/B1Neuro/7oKrKD0A7dvITj6buTAg3YcVBgxIkjLmRB/PtKX3HvThZ72NQ==
+Received: from DM8PR02MB8087.namprd02.prod.outlook.com (2603:10b6:8:1b::11) by
+ PH7PR02MB8977.namprd02.prod.outlook.com (2603:10b6:510:1fb::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 02:40:56 +0000
+Received: from DM8PR02MB8087.namprd02.prod.outlook.com
+ ([fe80::6e40:b3cf:7280:6497]) by DM8PR02MB8087.namprd02.prod.outlook.com
+ ([fe80::6e40:b3cf:7280:6497%4]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 02:40:56 +0000
+From: Kenny Hsieh <kenny_hsieh@jabil.com>
+To: "netdev-bot+sashiko@kernel.org" <netdev-bot+sashiko@kernel.org>
+CC: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"jk@codeconstruct.com.au" <jk@codeconstruct.com.au>,
+	"matt@codeconstruct.com.au" <matt@codeconstruct.com.au>,
+	"andi.shyti@kernel.org" <andi.shyti@kernel.org>, "peda@lysator.liu.se"
+	<peda@lysator.liu.se>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
+	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
+	<edumazet@kernel.org>, "kuba@kernel.org" <kuba@kernel.org>,
+	"pabeni@redhat.com" <pabeni@redhat.com>, "willemb@google.com"
+	<willemb@google.com>, "linux-i2c@vger.kernel.org"
+	<linux-i2c@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net-next v7] mctp i2c: add sysfs control for mux child
+ netdevs
+Thread-Topic: [PATCH net-next v7] mctp i2c: add sysfs control for mux child
+ netdevs
+Thread-Index: AQHdk4HbW/RKpQiEU0+T6zSGAF9dWbdxwjtw
+Date: Mon, 28 Dec 2026 02:40:56 +0000
+Message-ID:
+ <DM8PR02MB808785F9994004A682D1B74F8E22A@DM8PR02MB8087.namprd02.prod.outlook.com>
+References: <20261221083509.162474-1-kenny_hsieh@jabil.com>
+ <179810137864.179043.5098738201634974812@kernel.org>
+In-Reply-To: <179810137864.179043.5098738201634974812@kernel.org>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=jabil.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM8PR02MB8087:EE_|PH7PR02MB8977:EE_
+x-ms-office365-filtering-correlation-id: 981af2f6-9da9-43ba-b018-08df648bffa1
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|261223233116899003|11063799006|4143699003|56012099006|38070700021|18002099003|22082099003|261026121527099003|10067099003;
+x-microsoft-antispam-message-info:
+ sZmEFjp9Fk7W2uG6K27cz89Ybfptce8PabNROlzKCqIOgIB+GDUuzaA4xcEj1pw1sVyUog2tvETNwF27/81auAPmTH4LIs/iqm95hwrUTjK5ZhfegH/WJi1uAogEoOVSb/jN3moc8SNx0KgXOCd9hHgU5ZBUegSnx4J6FEZDlhle8jEJUimhqJ/2D3+LjqZiTWZu5zpLWGtV49uTWZlf4ezneQuwqvNKvHQMP8nIGidYcEyshuuVrMkv/Vb0BLSG5abYIR/R5r1LbZeY9aI6+Ld5x0EQ3LoU6VbCI9QoD1BVdJWk9j6FtQhu5TiM7+Kub+yBbRDeFYmVpmd/ZV+af2crZ+IXT7JpXfn4eN6Kf7UXm1u0iXav7ecisCoDQs9bcrM3W1LkySbIUnXgs8TR1W2HMlo/HiJoV91UFp7v9hku3ebYacK+tG1ImK/HYdK1HqtHSUFgW7O5PNDlOlqyP/vimN2Ua4Njh0EMoZPxkt+66gRYoPndkoSlJfvVvPQUaIZ1SP5Uiu6f5F+nWyFSIr+CePH3gQvCnRoBZ7Ix1nMQihqpbQrhQ+ybE1yFnq6dHSlu1Bc66hSV2EoHgPv+uoIJoUBVv4K3dp5mQWCKEAaWxkKxZs+4X9bhAkqPDe1ULFiXKEuscpIaWjSPStAUkP1UF8ufxC8yGQu22tW/SxTYWbt0xUrZ0ldr11kVf2XEGcgK4gXr6HohFXTrjnfJVHzqlYeH6PDh+PXaleBfl/s=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM8PR02MB8087.namprd02.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(261223233116899003)(11063799006)(4143699003)(56012099006)(38070700021)(18002099003)(22082099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?K0s2dk81UXVJVzlUeHE3VFJkSGJIeXpCYUQ5djFabEsrT1YzOVBsSEUxSlNo?=
+ =?utf-8?B?MGhwTkJDOG4vL3BDVjV2dTJRWTF2ay9pb0pZTnlRd1RoZFhTTnowcXRxaitn?=
+ =?utf-8?B?R3pKQ1Y1NWVSWExkcy94d2xpYm1tM2VqdWdWTVJhK3dIZ2ExbXBHNDhYZG16?=
+ =?utf-8?B?ZU1QYUpFOGpKUkhpQU42M0FGUS9NUnAwYWs0aWlFRStldk0xQ1R3b01ZalFj?=
+ =?utf-8?B?NVlvN25GRTc3bGNjNG02azIzRStFdGcyTzVXWERKOHlSM2E3UFJ6SngybzJQ?=
+ =?utf-8?B?S0RXdmFobW00QkE5aytHeE9hUFRxZmdRb1hRNHZkTUVkU0c2Qk1rWGc1bXYx?=
+ =?utf-8?B?eVFZajFwcVlzVG1JSlhkTWdORzlwaVpLS0N3VkJ0Sm9wWHkxQmh6NHcrdUhz?=
+ =?utf-8?B?Y0dqUWtoWlZjTVpBOWhBTVVSWmVNQVFDaHlJcEJDdi9MbWVMblphMHZ1a3dL?=
+ =?utf-8?B?dUprYlMyK1ZXT09rSWJNUWdxSEJodDNkSzN0ZHIxbCtsdVNpZm5iM0kwc0I1?=
+ =?utf-8?B?SDJ1dnhmWnUrYXd3OTRCQjRqY1NNOXoydDAyNzZkdFNHUlgzb0pNSGNRdXQ4?=
+ =?utf-8?B?Wlp2Q0R4eEVmYTVWaDlWeVF2M2lkS1BHZGV0U2I2Q0I3TGJzNmRKYzNTWXVq?=
+ =?utf-8?B?U01XaWNuRG9JcklYeFc5a1c1cWhvYmVld2NKT2pPczNUYlJ5SjE5MUcwTGgv?=
+ =?utf-8?B?b2h0eXFzR1hXQzlHR3F1dmg4elZaSEJveFF1dFJzcGJIcFN3Yy90bmpYek1p?=
+ =?utf-8?B?dnlPK3AwZ0VkVXhoZHdpUFIvZ2ZOMCszbHRLMGNYdDkzSjlSeW5QQjg1bG1s?=
+ =?utf-8?B?SEY3d3Z1YTJ6Uk5yN0ZFV0I5dW5pdnlCSzgrV3Z3SHJhZTc1ZmVzZUFkQWY5?=
+ =?utf-8?B?YUplbXo2ZzQxRVhtcUM2U1dxTU5CQmtIN3hOYmdNc0J3bit2L1QydjJaTU5H?=
+ =?utf-8?B?ZDdIazFHUllPQzNuMVlIUTlHaTNjQnhBUU5kR0d6V3BEYnVGaVdKRDdQSTVo?=
+ =?utf-8?B?RThJNHZ4Y1JITC9hbWRodHM3QTZuRnh4RmVZN1QySGVGSXlQdno4cGNlUGFX?=
+ =?utf-8?B?WVpVRHdrSjhycjlnaUVTV0dNa205Q0ZiaElSVHhnOWd1VXF2K3JvZ2lFRHJ1?=
+ =?utf-8?B?K2ZqSkJXWk9mWlhvcUdPQVdpczdWemVOdzZ2MG93c2tWelIzUmpUWHd4RHhu?=
+ =?utf-8?B?SEUzRXVLRWF4M2RkaEpnSld6NU9rMGZ1MHROeUpBRVlJU3NMc1BIcmd6cmZK?=
+ =?utf-8?B?ZjdrSUxLeUp3QnErRnJlcDBRSHRhWDJkU1FsMkJ2MGxtNjdpemhLbjZCY3Aw?=
+ =?utf-8?B?MUM3Z3ZXT25uTVV4SmVTSHN6MUF4eStKTnNva3BRblFzS3dXNmUrZ1d4U1Y5?=
+ =?utf-8?B?YXZDVGpBZGhyMTRqZEdNL0pmUldMM2c0aDE5ekNaUkpxRGRvODZiaFFXOG9F?=
+ =?utf-8?B?cnhCNEwvMzc5TmNDZnh5OGlHSDdPeTZDekwyUitUQzBZWkZmeEdFVzZqUno1?=
+ =?utf-8?B?bHV1cmFCNVdJOURkTWpKTzNDUHlOR0IxVTExYXZ6blM0WW0xWWZ0RDRDdHN1?=
+ =?utf-8?B?blRhQ2tzbk5ZV0d1Znlzb3Y5UUJIMlF6bmw2aHBYQU9TTlF6T2o5YllCUzhi?=
+ =?utf-8?B?dEJLdjZtUEg5bHM0REs3d0w1dXEzV2tjVzJyM3JzamZaRlBFWFdjd2RpNDNv?=
+ =?utf-8?B?c0ltR0Z0RjhKWVNCWkpYWVozUEMxV1V1TngyRk1yTFZWcTl3WnVPTkxlZUJJ?=
+ =?utf-8?B?d3hHUmsySDdiM3NRYlhvZUc0Y0c4R3ByZ2F6QmMyUUpOMlNJZDRFNGxaRGJO?=
+ =?utf-8?B?eU02Q21OUGlTZEZDSXV2N211Qjc1OGt6RVFhSkprVXNJeXlwWWUwbHVINGg2?=
+ =?utf-8?B?RmxhaG16L3JvVTNYdm9PdzNYTXhxVnExdUlqWWV4VXB1YzlJUHpYbzJrVndQ?=
+ =?utf-8?B?dTE0L2dJUCtsRW5udlhLNTRrUTY4eXZ1TWNKcWhGTG00VHpnTzBzWlEwNjgr?=
+ =?utf-8?B?azJ2bjZMNCtMYVZzT0t0MTMyQ0ZFR3BOQTQ5TDlpWjVSZ2J6UUlPUCtkZm1P?=
+ =?utf-8?B?QXJwM1VaaXJKbWFUL2dpd05TMTluQ2Z2c0xTWVRtTThJUjNxWERiWThlVmRO?=
+ =?utf-8?B?SXFsL295REJjWGpQU09CTllOY0NTZFQzdzNhSEpKTk1HNGZtNXhYWGFGNnNn?=
+ =?utf-8?B?QjdMdXk5dTNuSDRFMUFmOHpGYk9PaVNvYnRQQStUOU40TjVzWEIrb0h4eXA4?=
+ =?utf-8?B?VmVkTFpqeHNqTHBlb2UwU28xdldTcWlaUnRVM3FZellnSUdXRFdUbDBlZ3Y0?=
+ =?utf-8?B?K3dOT1hRampoOXNnV3MyUWl5UlVOT0ZlbERLa0N6RXRURWxwK0FIUT09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,352 +164,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TLS: YES
-X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
-X-SOURCE-IP: 221.226.109.28 unknown Mon, 28 Dec 2026 10:40:48 +0800
-X-FangMail-Miltered: at fangwg01 with ID 6B31CC2F.011 by FangMail milter!
-X-FangMail-Envelope: 1798425648/4jyLDc0G3Bz22rr/6B31CC2F.011/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
-X-FangMail-Bounce-Flag: 1798425648.6B31CC2F.011
-X-FangMail-Outinfo: 1798425648/6B31CC2F.011/4jyLDc0G3Bz22rr/dlzhangak@isoftstone.com/1
-X-CLEAN: YES
-Message-Id: <1798425651.6B31CC2F.011.4jyLDc0G3Bz22rr@fangwg01>
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B31CC2F.011/4jyLDc0G3Bz22rr
+X-OriginatorOrg: jabil.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM8PR02MB8087.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 981af2f6-9da9-43ba-b018-08df648bffa1
+X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 02:40:56.1632
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: bc876b21-f134-4c12-a265-8ed26b7f0f3b
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: w2pMBTo0iAzJNWf4LIw3ESylRJcgNv9u67BpdaabIECWYoFj1knQ13PyNKFkND85/u6MDR4TI4Wy6+uDt1PsmA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR02MB8977
 
-ceph_writepages_start() snapshots the writeback context (snapc,
-truncate_seq, truncate_size, and i_size) once in get_oldest_context()
-before scanning folios, and reuses those cached values across the entire
-writeback pass.
-
-This causes silent data loss in two concurrent scenarios:
-
-1. Concurrent shrinking ftruncate() followed by buffered append writes
-   (without an intervening fsync()): an active writeback pass started
-   before ftruncate() can scan newly dirtied post-truncate folios and
-   submit them to the OSD carrying the stale pre-truncate truncate_seq.
-   Depending on ordering against MDS TRIMTRUNC, PrimaryLogPG either
-   clamps the write to the truncated object size and returns 0, truncates
-   the newly appended bytes off the object, or leaves oi.truncate_seq
-   behind so subsequent writes physically truncate the appended range
-   into a permanent hole while the client marks those folios clean.
-
-2. Concurrent snapshot creation followed by a shrinking truncate during
-   an active head writeback pass: once cap_snap takes over the pass's
-   snapc, the pass still has head_snapc=true (size_stable=false), so the
-   EOF checks read the shrunk i_size and drop dirty folios belonging to
-   the snapshot beyond the new EOF, losing the tail of the snapshot.
-
-Simply refreshing truncate_seq in place from ci->i_truncate_seq is not
-safe either: if a snapshot took over i_head_snapc, applying a newer
-truncate_seq under the old snapc truncates the object on the OSD without
-cloning it first; and if another client shrank and re-extended the file
-while local vmtruncate is still pending (i_truncate_pending), pre-truncate
-dirty folios would be stamped with the new truncate_seq and resurrected.
-
-Fix this by tracking the last truncate epoch actually applied to the
-page cache and re-picking the writeback context via get_oldest_context()
-when the head context becomes stale:
-
-- Track i_truncate_done_seq and i_truncate_done_size in ceph_inode_info,
-  synced in ceph_fill_file_size() when !i_truncate_pending and advanced
-  in __ceph_do_pending_vmtruncate() once truncate_pagecache() completes
-  with the truncate seq and size unchanged. Have get_oldest_context()
-  use i_truncate_done_{seq,size} for head_snapc so pending truncates
-  (including stacked truncates and writeback started from
-  ceph_inode_work()) keep using the last completed truncate epoch.
-- In ceph_check_folio_before_write(), before the EOF checks, check
-  locklessly whether i_truncate_done_seq or i_head_snapc changed for a
-  head_snapc pass and re-verify under ci->i_ceph_lock. When stale,
-  return -EAGAIN so any already-locked folios flush under the old
-  context first; when locked_pages == 0, save folio->index, mark
-  ceph_wbc->stale, and retry from get_oldest_context() in
-  ceph_writepages_start().
-- On a stale retry in ceph_define_writeback_range(), preserve
-  should_loop for cyclic writeback continuing on the same head_snapc
-  (avoiding redundant tag_pages_for_writeback() re-tagging), and reset
-  the range to cover the whole cap_snap when transitioning from
-  head_snapc to a cap_snap.
-
-Fixes: fc2744aa12da ("ceph: fix race between page writeback and truncate")
-Cc: stable@vger.kernel.org
-Link: https://tracker.ceph.com/issues/80704
-Suggested-by: Xiubo Li <xiubo.li@clyso.com>
-Suggested-by: Peng Yong <ppyy@pubyun.com>
-Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
----
-Changes in v3:
-- Replace in-place truncate_seq refresh with re-picking the writeback
-  context via get_oldest_context() on stale head_snapc or truncate epoch
-  (fixing snapshot corruption and pre-existing snapshot tail loss found
-  by Xiubo Li).
-- Track i_truncate_done_seq / i_truncate_done_size so pending truncates
-  (remote shrink+extend, stacked truncates, and ceph_inode_work()
-  writeback) keep using the last completed truncate epoch (suggested by
-  Xiubo Li and Peng Yong).
-- Preserve should_loop on cyclic stale retry, skip redundant
-  tag_pages_for_writeback() when continuing the same head_snapc, and
-  reset the writeback range to cover the whole cap_snap on snapshot
-  takeover (suggested by Peng Yong).
-- Add Fixes tag, Cc: stable@vger.kernel.org, and document the snapshot
-  tail-loss fix in the commit message.
-- Tested on a live Ceph cluster (6.8 backport): 30/30 passed on
-  ftruncate+append hole reproducer; 0/25 snapshot corruptions on 64 MiB
-  concurrent snapshot+truncate stress test (vs. 8/25 corrupted on v2);
-  50/50 passed on 12 MiB dirty snapshot+truncate tail-loss test.
-
-Changes in v2:
-- Check for stale truncate_seq before folio_clear_dirty_for_io() and
-  return -EAGAIN when locked_pages > 0 instead of taking i_ceph_lock on
-  every folio.
-
- fs/ceph/addr.c  | 75 +++++++++++++++++++++++++++++++++++++++++++------
- fs/ceph/inode.c | 18 ++++++++++--
- fs/ceph/super.h |  2 ++
- 3 files changed, 85 insertions(+), 10 deletions(-)
-
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 7ded6c7d5bc8..02bb9ee1fad0 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -951,6 +951,7 @@ struct ceph_writeback_ctl
- 	bool size_stable;
- 
- 	bool head_snapc;
-+	bool stale;
- 	struct ceph_snap_context *snapc;
- 	struct ceph_snap_context *last_snapc;
- 
-@@ -1033,8 +1034,8 @@ get_oldest_context(struct inode *inode, struct ceph_writeback_ctl *ctl,
- 		      ci->i_wrbuffer_ref_head);
- 		if (ctl) {
- 			ctl->i_size = i_size_read(inode);
--			ctl->truncate_size = ci->i_truncate_size;
--			ctl->truncate_seq = ci->i_truncate_seq;
-+			ctl->truncate_size = ci->i_truncate_done_size;
-+			ctl->truncate_seq = ci->i_truncate_done_seq;
- 			ctl->size_stable = false;
- 			ctl->head_snapc = true;
- 		}
-@@ -1455,6 +1456,7 @@ void ceph_init_writeback_ctl(struct address_space *mapping,
- 	ceph_wbc->locked_pages = 0;
- 
- 	ceph_wbc->done = false;
-+	ceph_wbc->stale = false;
- 	ceph_wbc->should_loop = false;
- 	ceph_wbc->range_whole = false;
- 
-@@ -1479,11 +1481,16 @@ void ceph_init_writeback_ctl(struct address_space *mapping,
- static inline
- int ceph_define_writeback_range(struct address_space *mapping,
- 				struct writeback_control *wbc,
--				struct ceph_writeback_ctl *ceph_wbc)
-+				struct ceph_writeback_ctl *ceph_wbc,
-+				bool *retag)
- {
- 	struct inode *inode = mapping->host;
- 	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
- 	struct ceph_client *cl = fsc->client;
-+	bool was_stale = ceph_wbc->stale;
-+
-+	ceph_wbc->stale = false;
-+	*retag = true;
- 
- 	/* find oldest snap context with dirty data */
- 	ceph_wbc->snapc = get_oldest_context(inode, ceph_wbc, NULL);
-@@ -1516,13 +1523,32 @@ int ceph_define_writeback_range(struct address_space *mapping,
- 			doutc(cl, " not cyclic, %lu to %lu\n",
- 				ceph_wbc->index, ceph_wbc->end);
- 		}
--	} else if (!ceph_wbc->head_snapc) {
-+	} else if (ceph_wbc->head_snapc) {
-+		if (wbc->range_cyclic && ceph_wbc->start_index > 0)
-+			ceph_wbc->should_loop = true;
-+		if (was_stale)
-+			*retag = false;
-+	} else {
- 		/* Do not respect wbc->range_{start,end}. Dirty pages
- 		 * in that range can be associated with newer snapc.
- 		 * They are not writeable until we write all dirty pages
- 		 * associated with 'snapc' get written */
--		if (ceph_wbc->index > 0)
-+		if (was_stale) {
-+			ceph_wbc->end = -1;
-+			if (!wbc->range_cyclic) {
-+				ceph_wbc->start_index = 0;
-+				ceph_wbc->index = 0;
-+			} else if (ceph_wbc->index > 0) {
-+				ceph_wbc->start_index = ceph_wbc->index;
-+				ceph_wbc->should_loop = true;
-+			}
-+		} else if (ceph_wbc->snapc != ceph_wbc->last_snapc) {
-+			ceph_wbc->end = -1;
-+			if (ceph_wbc->index > 0)
-+				ceph_wbc->should_loop = true;
-+		} else if (ceph_wbc->index > 0) {
- 			ceph_wbc->should_loop = true;
-+		}
- 		doutc(cl, " non-head snapc, range whole\n");
- 	}
- 
-@@ -1553,6 +1579,7 @@ int ceph_check_folio_before_write(struct address_space *mapping,
- 				  struct folio *folio)
- {
- 	struct inode *inode = mapping->host;
-+	struct ceph_inode_info *ci = ceph_inode(inode);
- 	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
- 	struct ceph_client *cl = fsc->client;
- 	struct ceph_snap_context *pgsnapc;
-@@ -1577,6 +1604,31 @@ int ceph_check_folio_before_write(struct address_space *mapping,
- 		return -ENODATA;
- 	}
- 
-+	/*
-+	 * Re-pick the writeback context if a truncate completed or a snapshot
-+	 * took over i_head_snapc since this pass started.  Pending truncates
-+	 * keep i_truncate_done_seq at the prior epoch so pre-truncate dirty
-+	 * folios are still written with the old truncate_seq.
-+	 */
-+	if (ceph_wbc->head_snapc &&
-+	    unlikely(READ_ONCE(ci->i_truncate_done_seq) != ceph_wbc->truncate_seq ||
-+		     /* Re-checked under i_ceph_lock below */
-+		     data_race(READ_ONCE(ci->i_head_snapc)) != ceph_wbc->snapc)) {
-+		bool stale;
-+
-+		spin_lock(&ci->i_ceph_lock);
-+		stale = ceph_wbc->snapc != ci->i_head_snapc ||
-+			ceph_wbc->truncate_seq != ci->i_truncate_done_seq;
-+		spin_unlock(&ci->i_ceph_lock);
-+		if (stale) {
-+			if (!ceph_wbc->locked_pages) {
-+				ceph_wbc->index = folio->index;
-+				ceph_wbc->stale = true;
-+			}
-+			return -EAGAIN;
-+		}
-+	}
-+
- 	if (folio_pos(folio) >= ceph_wbc->i_size) {
- 		doutc(cl, "folio at %lu beyond eof %llu\n",
- 		      folio->index, ceph_wbc->i_size);
-@@ -1784,7 +1836,7 @@ void ceph_process_folio_batch(struct address_space *mapping,
- 			folio_put(folio);
- 			ceph_wbc->fbatch.folios[i] = NULL;
- 			continue;
--		} else if (rc == -E2BIG) {
-+		} else if (rc == -E2BIG || rc == -EAGAIN) {
- 			folio_unlock(folio);
- 			break;
- 		}
-@@ -2141,6 +2193,7 @@ static int ceph_writepages_start(struct address_space *mapping,
- 	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
- 	struct ceph_client *cl = fsc->client;
- 	struct ceph_writeback_ctl ceph_wbc;
-+	bool retag;
- 	int rc = 0;
- 
- 	if (wbc->sync_mode == WB_SYNC_NONE && fsc->write_congested)
-@@ -2176,7 +2229,7 @@ static int ceph_writepages_start(struct address_space *mapping,
- 	}
- 
- retry:
--	rc = ceph_define_writeback_range(mapping, wbc, &ceph_wbc);
-+	rc = ceph_define_writeback_range(mapping, wbc, &ceph_wbc, &retag);
- 	if (rc == -ENODATA) {
- 		/* hmm, why does writepages get called when there
- 		   is no dirty data? */
-@@ -2184,7 +2237,7 @@ static int ceph_writepages_start(struct address_space *mapping,
- 		goto dec_osd_stopping_blocker;
- 	}
- 
--	if (wbc->sync_mode == WB_SYNC_ALL || wbc->tagged_writepages)
-+	if (retag && (wbc->sync_mode == WB_SYNC_ALL || wbc->tagged_writepages))
- 		tag_pages_for_writeback(mapping, ceph_wbc.index, ceph_wbc.end);
- 
- 	while (!has_writeback_done(&ceph_wbc)) {
-@@ -2211,6 +2264,12 @@ static int ceph_writepages_start(struct address_space *mapping,
- 		ceph_process_folio_batch(mapping, wbc, &ceph_wbc);
- 		ceph_shift_unused_folios_left(&ceph_wbc.fbatch);
- 
-+		if (ceph_wbc.stale) {
-+			/* pick the context again, as a new pass would */
-+			folio_batch_release(&ceph_wbc.fbatch);
-+			goto retry;
-+		}
-+
- 		/* did we get anything? */
- 		if (!ceph_wbc.locked_pages)
- 			goto release_folios;
-diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
-index ab5d556dc3f8..db6a2b491e00 100644
---- a/fs/ceph/inode.c
-+++ b/fs/ceph/inode.c
-@@ -694,6 +694,8 @@ struct inode *ceph_alloc_inode(struct super_block *sb)
- 
- 	ci->i_truncate_seq = 0;
- 	ci->i_truncate_size = 0;
-+	ci->i_truncate_done_seq = 0;
-+	ci->i_truncate_done_size = 0;
- 	ci->i_truncate_pending = false;
- 	ci->i_truncate_shrank = false;
- #ifdef CONFIG_FS_ENCRYPTION
-@@ -954,6 +956,11 @@ int ceph_fill_file_size(struct inode *inode, int issued,
- 		}
- #endif
- 	}
-+
-+	if (!ci->i_truncate_pending) {
-+		WRITE_ONCE(ci->i_truncate_done_seq, ci->i_truncate_seq);
-+		ci->i_truncate_done_size = ci->i_truncate_size;
-+	}
- 	return queue_trunc;
- }
- 
-@@ -2421,7 +2428,8 @@ void __ceph_do_pending_vmtruncate(struct inode *inode)
- {
- 	struct ceph_client *cl = ceph_inode_to_client(inode);
- 	struct ceph_inode_info *ci = ceph_inode(inode);
--	u64 to;
-+	u64 to, size;
-+	u32 seq;
- 	bool shrank;
- 	int wrbuffer_refs, finish = 0;
- 
-@@ -2452,6 +2460,8 @@ void __ceph_do_pending_vmtruncate(struct inode *inode)
- 	/* there should be no reader or writer */
- 	WARN_ON_ONCE(ci->i_rd_ref || ci->i_wr_ref);
- 
-+	seq = ci->i_truncate_seq;
-+	size = ci->i_truncate_size;
- 	shrank = ci->i_truncate_shrank;
- 	to = ceph_get_truncate_pagecache_size(ci);
- 	wrbuffer_refs = ci->i_wrbuffer_ref;
-@@ -2463,7 +2473,11 @@ void __ceph_do_pending_vmtruncate(struct inode *inode)
- 	truncate_pagecache(inode, to);
- 
- 	spin_lock(&ci->i_ceph_lock);
--	if (to == ceph_get_truncate_pagecache_size(ci)) {
-+	if (to == ceph_get_truncate_pagecache_size(ci) &&
-+	    seq == ci->i_truncate_seq &&
-+	    size == ci->i_truncate_size) {
-+		WRITE_ONCE(ci->i_truncate_done_seq, seq);
-+		ci->i_truncate_done_size = size;
- 		ci->i_truncate_shrank = false;
- 		ci->i_truncate_pending = false;
- 		finish = 1;
-diff --git a/fs/ceph/super.h b/fs/ceph/super.h
-index 3eb052ac0423..30365643e517 100644
---- a/fs/ceph/super.h
-+++ b/fs/ceph/super.h
-@@ -500,6 +500,8 @@ struct ceph_inode_info {
- 
- 	u64 i_truncate_size;       /*  and the size we last truncated down to */
- 	u32 i_truncate_seq;        /* last truncate to smaller size */
-+	u64 i_truncate_done_size;  /* last truncate_size applied to pagecache */
-+	u32 i_truncate_done_seq;   /* last truncate_seq applied to pagecache */
- 	bool i_truncate_pending;   /*  still need to call vmtruncate */
- 	bool i_truncate_shrank;		/* Truncate shrank the file */
- 
--- 
-2.48.1
-
+PiAtIFtNZWRpdW1dIFRoaXMgcGF0Y2ggZml4ZXMgcmVhbCBidWdzIHRoYXQgcHJlZGF0ZSBpdCwg
+YnV0IGl0IHNoaXBzIHRoZW0NCj4gICBpbnNpZGUgYSBuZXQtbmV4dCBmZWF0dXJlIHBhdGNoIHdp
+dGggbm8gRml4ZXM6IHRhZy4NCg0KU2FtZSBhcyBvbiB2NCB0byB2Ni4gVGhleSBzdGF5IGluIHRo
+aXMgcGF0Y2guDQoNCj4gLSBbTWVkaXVtXSBBIHN5c2ZzIHdyaXRlIGNhbiBjcmVhdGUgYW4gTUNU
+UCBuZXRkZXYgZm9yIGFuIGFkYXB0ZXIgd2hvc2UNCj4gICBkZXZpY2VfYWRkKCkgaGFzIG5vdCBm
+aW5pc2hlZC4NCg0KU2FtZSBhcyBvbiB2NCB0byB2Ni4gVGhlIHByb2JlIHdhbGsgaGFzIHRoZSBz
+YW1lIHdpbmRvdywgYW5kIHRoZQ0KcHJvcGVyIGZpeCBiZWxvbmdzIGluIHRoZSBkcml2ZXIgY29y
+ZS4NCg==
