@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798444099;
-	b=HvA09q6vvzFki+n/lMqZ1Vm799vk5johJ18V5BlAOUVNKHVnKs+0ucDLmZg/d0xYJvHI
-	 mxfI3KKy4w0m4hwZc/BopW9a8A5zMXLbc2P0SBsiOjsCDdsOgPIcjeyG9j/79bhXF2NN0
-	 z/bJc43htno8AW/T974tx8NNbMH+ZaIwwCMMSszjNi6h4TlDcZ7Ekmy8G1sCKYQnT4efc
-	 +B2hDWUjdzLmtnYST0jqLmC4teR2SCoJynqS1oi3J+VS/fQTWECl7cf/s7kAX7WSRA5+P
-	 eD8OBEMG17a6h5/8VGxm+MF5B3Ba6eIjaxf3S2sCTgy7HYfqG5F2hrzscpKth6H3TKg==
+	t=1798444112;
+	b=KJ8benGO9sBoFIfcPqdxvMJ0jvaEyIx6tt6CdECm+UIXx+974Jifvdd9MNueKNuNwyzd
+	 32Sukqqj/bVTO+LEECuUAdxn2i86gOZZj5TEere0zdGvlyqbDdXjLZy8a4swDI1dF5QCb
+	 QA1ohhUYIsbhXsV6XIJe/tng/RTScxSoLXvL8nUJRnUwNGMcgv+XU0Qoai7nXUk4p0Jgs
+	 YbXgZofZE6HyM9n76ghuYmmU0exXKc0cYj/mHW8rYGOmIeS3/B1ie+ZqYtPojk6lDPZ21
+	 6R2fmpSf5vuXslM5ZBpYg6C2eh2pHsb7PnN64hYC7Op11RxO/tTRWZEC5ux1o0Lw+gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798444099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798444112;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer;
-	bh=ZvA3TVY7gYS3m0/0MuX2Ky0rdJVuEb5W5trqz3f5q1Y=;
-	b=1AZJLm5NRfQQJEJNBuHoSQJ8AkVKqZT88bHj+TJDudg00+elE5A6Rj1kaFmzolw5Pl5T
-	 zt43JBEk+98+EeKoxhMyvFUYoHRCLrh7woRVRe9ZDrE0DqiTyq10wJ27ruHi3HI62Qrw2
-	 139ygvw7uL+YUxGsgUwnjh4GkvI3kzJ7YuiPPGhlE3pO6/ZarFGbhmuiyrMpUlf99KU9W
-	 wGTcsRkvmDvrMr5DKFwmm02RncSr4/MVQyPCNrfE9z/lpFQHVOWXeNizLb64r1IlKfxWM
-	 8c3Uc9vuv9QmQTUEW2xzrB1/8odFSQNIcBQ847PlNxSxpD10eNLc7VdWhkQfivo8gMg==
+	bh=2pfwd77Z39ZW8VGXW5xi4esNEd7K+TJmf7JJgbo4o2Q=;
+	b=XlfcnveJA9NKGL95K+mBpGLcr9g1KXZIqrc0kTR6x0UXP4ZFDDQh7+v+LxXafBrlPrFw
+	 nnbsZ/ayguZ5m4GWNbOJr/i/jgfl3du4ukatXF2vxA6GK2eF1oK1bTRp2+5BG6ZWq7410
+	 cuEIbdaw62E12QZEx7IGovkuINRte/AGhf4X1n5FoHOjGMYGAOOHY7tmUvYVc3HfPr4VA
+	 A2yQyW3f+aMrnDZUo+yU13Y4v9R397CD7JqN2aU1Yu2A29wmhRBVE66TE/c3hO02u8Y8D
+	 aHRiwgjy+PuxLueMBa93joFjy3w9HwTio3aOko25eeLbKQEoYU+BTyHfm3gi9FtUQeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfY4TVBZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmYXbfcz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAAE3606A31F;
-	Mon, 28 Dec 2026 07:48:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD3DA606A682;
+	Mon, 28 Dec 2026 07:48:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bfY4TVBZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338601F000D9;
-	Mon, 28 Dec 2026 07:48:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmYXbfcz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360B21F000DA;
+	Mon, 28 Dec 2026 07:48:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798444099;
-	bh=ZvA3TVY7gYS3m0/0MuX2Ky0rdJVuEb5W5trqz3f5q1Y=;
+	s=k20260515; t=1798444112;
+	bh=2pfwd77Z39ZW8VGXW5xi4esNEd7K+TJmf7JJgbo4o2Q=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=bfY4TVBZG1U2hMqGsVrwsuenHGQzVAO+j1PC9ivFsPikAJdlRXHrTHHpPcm5SjaWz
-	 q3NYL+1YncQfKJ1iFs2qv9V+y29u92yZKYjxiBJyFd1X2KQ3g0+t4yoNB+imTzLffC
-	 uGrfJjawhbMwV1FV1QlB3Fi+WkrxyshUB2KlIfyQil4iq5KV30duRJXFt+pnOQJFSJ
-	 EtFWMdqiKy/GtlR1gKePksbTeiDgLlPaDOgtH9R/jPy73fuNC/8B0M1ntmYzuaGYmO
-	 4qIh30rHYhagnKv5PjQNeq5ZV+tOrlnTFnEzk12wdq3KVjBY8KGjWa5ezdQWvlzIJK
-	 0XoT1uWNMjdUA==
+	b=EmYXbfcze/L8DXjbwfniRaQt9HkIF0mzfsY8fvg4sZG/TbQv0WgX2RpvxJiTg4Kql
+	 aQ6vAzqnsEZd7FKEt/VUJbJL1peDeUckwlas5Rs1Dly53mLBXQR5GyDeDNtgknVWcO
+	 ZBcBXermreHhHM1xQV5mGN46cPwFE8Ch1wq92J5DyBbV/FDa2UrVKcgCZ9ruOfm9aI
+	 ZJKY/Hb53gwMKUW3Axw54HHc40trYyOMFOvAnIbL8GsL7svb9muaLFvQP6pywXHcrG
+	 wBei3TnS+bf9hwcqFj14SDVHlvj/hmdHQpuiPTlbIJaSX0u7IWI4bUpOEWUtRP2qzV
+	 mVHerM4bQmxVQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,7 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/4] dt-bindings: arm: qcom: Add HP OmniBook 5 16
+Subject: Re: [PATCH 3/4] dt-bindings: display: panel: samsung,atna33xc20:
+ Document ATNA60KJ02
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Rahul Pon <theflyingrahul@gmail.com>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -66,21 +67,20 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
  Douglas Anderson <dianders@chromium.org>, linux-arm-msm@vger.kernel.org, 
  devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261227125433.396-2-theflyingrahul@gmail.com>
+In-Reply-To: <20261227125433.396-4-theflyingrahul@gmail.com>
 References: <20261227125433.396-1-theflyingrahul@gmail.com>
- <20261227125433.396-2-theflyingrahul@gmail.com>
-Date: Mon, 28 Dec 2026 08:48:14 +0100
-Message-Id: <179844409440.57310.959652345955903905.b4-reply@b4>
+ <20261227125433.396-4-theflyingrahul@gmail.com>
+Date: Mon, 28 Dec 2026 08:48:27 +0100
+Message-Id: <179844410778.57310.12354936599817586393.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-12-27 18:24 +0530, Rahul Pon wrote:
-> Document the HP OmniBook 5 Laptop 16-bf1xxx, a laptop with the
-> Snapdragon X2 Elite X2E84100 (Mahua) SoC.
+> The Samsung ATNA60KJ02 is a 16.0" WUXGA (1920x1200 pixels) eDP AMOLED
+> panel, found in the HP OmniBook 5 Laptop 16-bf1xxx. Like the other
+> panels in this binding, it uses the ATNA33XC20 power sequencing.
 > 
 > Signed-off-by: Rahul Pon <theflyingrahul@gmail.com>
 > ---
->  Documentation/devicetree/bindings/arm/qcom.yaml | 1 +
->  1 file changed, 1 insertion(+)
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
