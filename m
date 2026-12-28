@@ -1,75 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439438;
-	b=EMUWFUcJyAcUn2g5SfNpalwDntc/Z0MsualORiY3CJbsRv/dRcxrL+5DgPJFjnre+ZQa
-	 mq/Wp/LzUIYMrON4EQ8bYnJsI03ujjdcNWN+0POK1Vui8GSAZNE2vBIMDaJvJSQjmcv2w
-	 v6nHBGxCzDzNDWYA7dF3xI9TSBvZg9UlIIgr8HR5ih7VLRlkUKnoKses+nVS5ls6+KkkB
-	 1YdGdND/UljHAItaUBssmLbIJiAgau2QW3nxUzbKc4rOLzcPdIZd6UjQd04d5YEuqx0nK
-	 t4KctoElvmtVBQ1rgN4hWT2WfgSl19nBeZmbqy5g9HeNA/LJL/j8OkpomR2P3ICWvBg==
+	t=1798439454;
+	b=qXesQuqUbTP6WIug50AfBFlcaOwyco7xMrp7p/00zeY4MdC20zs2IUAfbMvJ89p6Zhaa
+	 uwDFUdopH8EsAiSWUuhoQrlwkQyNflL9A3MwHwrPcU5C5xZnaHD5TaYAZVVwy4AIyixeO
+	 C2EiGkY7WKN2MAPPK9+8tBcIHVzk/qMqWKd7hMdPZWwt5y12gTNDJGUQNgB2B/6/5QsWh
+	 EW1pB/SxHLcffCcehm0vWMZpttKzeAtNUcf/sqWecnDzl1r3qS9P7W+i8pyW7XhN0zi9h
+	 ban0PG/vBiaXcYxYZsmekuJQTZ8IOegie90wHVpouOs5e16/baVjgMTUqz/wmeyQwMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439454;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=sKBjMGCN81eI6meDikNp7TgttoHPZH0qoAC/UAzsHvc=;
-	b=SRRSVsnNpsXBSMStVcft0KZdHRWT6UsdR1PbNOvJ70mA2Le/M9PU+neMxsaaPTWwwoIx
-	 RooZgnVNP8ZpxYw/zkQk7yTVeR15YH16lFlEcM4XR90mF90B6R1NU5P0Udtuwye7Hh7xU
-	 FEarVWCRoL7WUn3IENCsGEFGWuuhrYsTwro1aVyGyHGzEkQI1McvGnOIc46yafuGATIfF
-	 P9utNUY1jfkCsxZCJJZaiOWzG9XM8g5n5TumysvDJMYpD9Cn9D43WRKcNR4TjvBCimgYs
-	 zKfdxDl+hQddeDbwGS4xSIG7EELdIVrwvaVYWLa5zxwx6yamtmtb1aqdJH7X5uDzm6w==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=AmfRysucPc+qx+yJCKtxurpJmtl+a3VBx87ASeQGhM4=;
+	b=EJCCs/gdT0NHaS581ilPtgaxyhlXHfSKU1hhetsBrbbDgTLav/B5CA272axPTaKcPe/P
+	 co8crVBpE0Y2aM+rhR9koZCYStmxOATozWeu8q60DNEfJgw1h+Y/jgdUg5+dy8Dqrqdan
+	 iv0NI6MnUl9D04M40Exaul03K+w51Z/mfzfbmd0+LuuOGKoZV54zmn651U8Nwk2Qc/7ON
+	 biW5euTP1BHjrCz5e3Xrnf7H7EpqveGYg7baod5qtH3ne7fLaAiPQktxRS1Gwz8+lAw7u
+	 ss9U3iBTC5i3pDJV1uvZ6HbrxLwJcVyyptbKoZmwoMK8ZxpdvXNbXR5LGc1toZzRWiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=K5FInBSb;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RtuiE6Qc;
 	arc=none smtp.remote-ip=220.197.31.2
 Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07B6460A2621;
-	Mon, 28 Dec 2026 06:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07B6460A2621
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413E2606A31F;
+	Mon, 28 Dec 2026 06:30:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 413E2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=K5FInBSb
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RtuiE6Qc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=sK
-	BjMGCN81eI6meDikNp7TgttoHPZH0qoAC/UAzsHvc=; b=K5FInBSbVqhn9DFX5B
-	jZuHWOPSpV62x0xSyENM3f90ige/01zxjqbOow49wu4JDtMpqkebLWEMUDtREWHN
-	R3M0KlxPcpprUCJlYlPfrOtjkRvoYP+Zwm+ZIrRBVcdk+3z+sb4ZXVf5tNhtkXVV
-	nm8ZPyijrO0PJ9ZApbjycM3No=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Am
+	fRysucPc+qx+yJCKtxurpJmtl+a3VBx87ASeQGhM4=; b=RtuiE6Qc/gCotebONt
+	jyEZXCwj7/RM8PmiWKtcX3vrmg52pS89qRALFAJWN3Nr3Zwscxi2F+6BGsU7JnFQ
+	9iDmZpU7hfE4+yMivDgdDm4CPugkYakCDmuKcQn3LtiR0G5MrGikqwEq9HP88SCx
+	/lr3IOLFS1Nlls7gSmqcfELm8=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDnP_6iATJrO1ogTA--.62501S2;
-	Mon, 28 Dec 2026 14:28:51 +0800 (CST)
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3vx_ZATJr6yplRw--.56112S2;
+	Mon, 28 Dec 2026 14:29:46 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: maarten.lankhorst@linux.intel.com
-Cc: mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	robin.clark@oss.qualcomm.com,
-	lumag@kernel.org,
-	abhinav.kumar@linux.dev,
-	jesszhan0024@gmail.com,
-	sean@poorly.run,
-	marijn.suijten@somainline.org,
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com,
+	pierre-louis.bossart@linux.dev,
+	srini@kernel.org,
+	david.rhodes@cirrus.com,
+	rf@opensource.cirrus.com,
+	lgirdwood@gmail.com,
+	broonie@kernel.org,
+	perex@perex.cz,
+	tiwai@suse.com,
+	i@seaslug.moe,
+	j@metarealtyinc.ca,
+	gregkh@linuxfoundation.org,
 	arpith99@gmail.com,
 	hverkuil+cisco@kernel.org,
-	gregkh@linuxfoundation.org,
 	sakari.ailus@linux.intel.com,
-	j@metarealtyinc.ca,
-	i@seaslug.moe,
-	arpit.saini@oss.qualcomm.com,
 	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
+	alsa-devel@alsa-project.org,
+	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 11/13] drm/msm/dpu: count the pending frame before kicking it off
-Date: Mon, 28 Dec 2026 14:28:48 +0800
-Message-ID: <20261228062848.1644-1-riverzhou2000@163.com>
+Subject: [PATCH 2/17] ASoC: qcom: q6afe: widen cdc_dma_cfg.sample_rate to u32
+Date: Mon, 28 Dec 2026 14:29:42 +0800
+Message-ID: <20261228062942.1786-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <03-audio-cover-20261228@163.com>
+References: <03-audio-cover-20261228@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,60 +81,48 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnP_6iATJrO1ogTA--.62501S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF1DGw47ZFWkZw1UGr17KFg_yoW8Cr45pF
-	W2qFn8JryUXr1SyasxJFn5AF45GwsYgFZrKrZ0k345Za4xZw4jkrsayF9xWryUZry7Aw43
-	Wan7Crn09Fy0va7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jmzuXUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wTQ1GsyAaTi4wAA3W
+X-CM-TRANSID:_____wD3vx_ZATJr6yplRw--.56112S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uF1rJr4kuF43Ww1ktFy5Arb_yoW8JFW7pa
+	s7GwsrGrWkJFyfC3Z8KrW5Ga40kw1rGrZrJa10y3yUtwn8ur93urnIv3Z0kFWUJryDWFs7
+	XFWjgrn8Ja9xJa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jSc_-UUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xrd4WsyAdrrrQAA3J
 
-If the frame-done event is handled before frame_pending is incremented,
-dpu_crtc_frame_event_work() sees frame_pending==0 and ignores it.  The
-following increment is never matched, leaving frame_pending stuck at 1 and
-dpu_crtc_disable() timing out after 60ms.  Increment before the kickoff
-and undo it if the clone-mode kickoff fails.
+From: Jiekai He <i@seaslug.moe>
+
+struct q6afe_cdc_dma_cfg.sample_rate is u16, but the value written into
+it comes from params_rate() (unsigned int) and is then copied into the
+u32 sample_rate field of struct afe_param_id_cdc_dma_cfg before being
+sent to the DSP.
+
+For codec-DMA ports at 96 kHz or 192 kHz the rate does not fit in 16
+bits: 96000 is truncated to 30464. The DSP rejects the port
+configuration and q6afe_port_start() fails with -22, which surfaces as
+snd_soc_dai_prepare() returning -22 for ports such as
+RX_CODEC_DMA_RX_0. Rates up to 48 kHz fit and have hidden this.
+
+The field is only accessed by name in q6afe-dai.c and q6afe.c, and the
+packet sent to the DSP is built in the separate union afe_port_config,
+so widening the field does not change the wire format.
+
+Signed-off-by: Jiekai He <i@seaslug.moe>
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ sound/soc/qcom/qdsp6/q6afe.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-index 42d0a529b..8bf11fb09 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
-@@ -1105,9 +1105,19 @@ void dpu_crtc_commit_kickoff(struct drm_crtc *crtc)
- 		}
- 	}
+diff --git a/sound/soc/qcom/qdsp6/q6afe.h b/sound/soc/qcom/qdsp6/q6afe.h
+index 0b8c3ec13..1ac70eb62 100644
+--- a/sound/soc/qcom/qdsp6/q6afe.h
++++ b/sound/soc/qcom/qdsp6/q6afe.h
+@@ -197,7 +197,7 @@ struct q6afe_tdm_cfg {
+ };
  
-+	/* The frame-done event may be handled before the kickoff below returns. */
-+	if (atomic_inc_return(&dpu_crtc->frame_pending) == 1) {
-+		/* acquire bandwidth and other resources */
-+		DRM_DEBUG_ATOMIC("crtc%d first commit", crtc->base.id);
-+	} else {
-+		DRM_DEBUG_ATOMIC("crtc%d commit", crtc->base.id);
-+	}
-+
- 	if (drm_crtc_in_clone_mode(crtc->state)) {
--		if (dpu_crtc_kickoff_clone_mode(crtc))
-+		if (dpu_crtc_kickoff_clone_mode(crtc)) {
-+			atomic_dec(&dpu_crtc->frame_pending);
- 			goto end;
-+		}
- 	} else {
- 		/*
- 		 * Encoder will flush/start now, unless it has a tx pending.
-@@ -1126,12 +1136,6 @@ void dpu_crtc_commit_kickoff(struct drm_crtc *crtc)
- 		}
- 	}
- 
--	if (atomic_inc_return(&dpu_crtc->frame_pending) == 1) {
--		/* acquire bandwidth and other resources */
--		DRM_DEBUG_ATOMIC("crtc%d first commit\n", crtc->base.id);
--	} else
--		DRM_DEBUG_ATOMIC("crtc%d commit\n", crtc->base.id);
--
- 	dpu_crtc->play_count++;
- 
- 	reinit_completion(&dpu_crtc->frame_done_comp);
+ struct q6afe_cdc_dma_cfg {
+-	u16	sample_rate;
++	u32	sample_rate;
+ 	u16	bit_width;
+ 	u16	data_format;
+ 	u16	num_channels;
 -- 
 2.43.0
 
