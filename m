@@ -1,56 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.98
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798490088;
-	b=UgqypXiTR5wLNDbbCD9k89XmFLkS7HlpaSyJmFsHraE8jWZ63a18F1gvQCH2C6oOiFTN
-	 DLflK6rt9Z50ghuSjBNrhIkyJ/Swgpzcp5FFa/6rgZj5GXgITxHuKHen3VITh3El91L6p
-	 8NXbwHRTuZaqdC34pwS5BQ1sjeXkJe2F7+Z34RS9TEz68EYy5YIP/Wcgf9s1X9gblJCh3
-	 xGlILDud9YjVc5dJrcMO3m0g76dqmHAeCL/UJ0gSfobtxxqv9KWswfa1VrfqaAwSUoyzq
-	 4oaFQC6FtiADaDY0YzEkc+qMdVuYOcjsCkpgQEZXwJxHKaEEgM9mpr8J0YdshBGClnA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798490088;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=7/wV8Vbs/Nk2y20b/tDaUtm69voLZRcXHksOZz/7O4Q=;
-	b=u/I0LiqlMoPJK6Xq1BabVEXrP9kJ/873uzjCSecabUGbHE5iS879WU8g9rxclXPlrbBc
-	 A3lmOVfJHsia/adzaW0wsF25f3qrwx/1QDPamRgRotn+jwnUnWH2yc7bVoy7yGdjmfc40
-	 YF29k2AyuGVKISTzMlHgDWWoTyQuAn1hazGFqaJxOLDCTIN7NuFa5CyClr4EACMWc3GrF
-	 HloOJ+yaVs4n8heonckw/IP2yRruq9E3MoeNPF0dom39eXVDkzaVXF/ZWlZajxsZyVevv
-	 0Usyp+Jglzz38OQTdhwV9VVc0LG8Yqei07wj4LINBKfHHQvyi875IKbkpO+Tlzy7XDw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pOqH571B;
-	arc=none smtp.remote-ip=91.218.175.98
-Received: from out-98.mta0.migadu.com (out-98.mta0.migadu.com [91.218.175.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798490168;
+	b=T5f8s/Yu8Gi86nxreZZ48Kk5btgZF/+9yaspzQqS0xVWbhZg4sm+8oYFvu+BYDIuv3LX
+	 IpYOI9bLjFTfRW2RGxWfWjH/k4rXGeMd/OZZ35h0nNowMuyK8BkJFDocRWZQ8xlbdMQkg
+	 S8b8Cdc5hfiojVwPiXbNJ4W32YI7pd9G1vz1Ah7VaHDSpcjwAklBPomfuCsMcasyg3tie
+	 4dQHmmwLw+b0CIk4atF6Cn1yz2yECdc+RG5bwFcGXaTnhEZ8GliK13/T9G9zptXXoWUyv
+	 DQGia8v3UvYJTmWIbD96kYcIXQvvd7b3VU2Z+sUf7TxFeiFyWrQdCtqWNaKDL6ih7Bg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798490168;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=LMhi0e5Mp2NFjABZPXZsytUPoIEKRhZVOml+oqb765E=;
+	b=sNOB61q7FdZsIzOfsHGecViz+jycUBwJb9on6XBHAPD6baYuYvoRz1dgaUZoSmzE6MRa
+	 aR66R0v3TMU6+AhN8UKnU3JVo5d0FGnVqNRPdZ9mZtQnuwxtz5opKWFZf/Uh2ofKwstqq
+	 izaW2fwRhmzXwdC4hiN++UwUIquAqBa7I1BjLLybzlSoR77HrekUcNV3FS4vKQLODORJA
+	 1IrsITAdXZvEeD1IsxWYcrGUDRjOSM29xGw4GM5xaxGoO7chaJjFsqvzS6Jd3BiNcjwBV
+	 PcltZwBwGyQQWH5Qw9ykO9UbUIUCzD5sGm+26I48aBy32PpyWE6kIuLNzXPjH67KSPw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DB1HJ4fT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D1D4606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 20:34:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D1D4606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC466606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 20:36:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC466606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pOqH571B
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=BQHgyBlr1CA9/OR/P/9XkGD1bXuQCNd1mvVbhG0sgpY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798490085; v=1; x=1799094885;
- b=pOqH571BCPFQW8U+G24jcu4l528pbrBpkgHWKyCBCNQyVNv9M0J/vRZk/QTXaRICbEVKVySY
- /6tbaFpcNakMvqMGlLRxOtLPAbd19mJB3cWymdZJTatSfF/e6VyCBXP1F9AP0C1fboN5fUW+NuW
- vqtmzHgghtgXGaIMxAKsnuJQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 66e54d8c2d17081e;
-	Mon, 28 Dec 2026 20:34:45 +0000
-X-Mizu-Trace-ID: 66e54d8c2d17081e
-X-Migadu-Flow: FLOW_OUT
-From: Atish Patra <atish.patra@linux.dev>
-Date: Mon, 28 Dec 2026 12:34:23 -0800
-Subject: [PATCH v2 8/8] drivers/perf: riscv: Unify counter mask lookup and
- fixed-counter selection
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DB1HJ4fT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798490168; x=1830026168;
+  h=date:from:to:cc:subject:message-id:references:
+   in-reply-to:mime-version;
+  bh=LMhi0e5Mp2NFjABZPXZsytUPoIEKRhZVOml+oqb765E=;
+  b=DB1HJ4fT7AuNwcGmBYd76PVh/qjN5G88KGT4zpt5uUvBx/K/zYamKeI7
+   /xRExiK11/2iCIJPX5r/EF6v+PsJBbw04OglPC3itlUwg0IOImPPa6qeZ
+   anR3RbUhS5DMOoy6xw8egWUBR0VTIKjZhRZ+hrBRUseYppZoma4lHXxK0
+   yROsWBNWA9wEwmmBc8IKimlOjqkrxjHXDMc4GRn1rJp9zTMOuNhdcmj2G
+   uPrFE3zid2f6a/IJOQKULebjQaci4eW5qBPbIDGMYwoB6JY9/H5Xu2hNx
+   NGaEX/wC+wkuuv9jc/w+/VxbOcqrtMjMngRNWbU5erU6psdKjtJvNJCxp
+   w==;
+X-CSE-ConnectionGUID: +6LvJsW2TDS3R1bT8DS5QA==
+X-CSE-MsgGUID: uS5MzroMSFaaNUzg0czvqw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7450205"
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="7450205"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:06:50 -0800
+X-CSE-ConnectionGUID: sQh0MekMQUGy80brcbXwog==
+X-CSE-MsgGUID: Kn9lt74DRdant4s+7pD4UA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="20300848"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:06:50 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 12:06:48 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 12:06:48 -0800
+Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.25) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 28 Dec 2026 12:06:48 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=eNCJnnK0DpisZ5prF4X1f+JAbHzuKYSZtZlYNlzS84qFAvG+SBJBO0Y4+U8FFZBbH750bcXogwtRNAyURsA+nvkNMJIkaoiNtHKU6fhSIC6UbzTa0jmBoRr0sexzCY6xqvIn39mRF4HlgUcUqau9NYN/XUq/DAKzAMBt1WnOZimHVPak9dccsNTX+1eo8HVJKe3cNvG/hBkc3ezwhbcTPo72ZwxYVZ0KFvDIB/GJcKOKWJzpPvrpApEBW5vSftttfckwz1C/+iJgs1mPRSBKcVi/qC3ZdCnTEnz0UXW7V6Ui2GaJN6rX+yPXuNLHWjQ6XGGgMUT9qVQmuVObdDp8aw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LMhi0e5Mp2NFjABZPXZsytUPoIEKRhZVOml+oqb765E=;
+ b=fvmNunPq43i6Urg9MgmAfxVvgdcMU0WRwkvw2kxX3mma0kEDCaESCxKo2JrVy8+Gynw/PDVLqVG04o0K2JCFktFMi+IIYHl9+Xuy/d3kyEiPWlo88ivfxJ4WSuw14dMf1aQbpBHdeCus4vuf/iKYcrlPRo0bL9NWVZU6iq0zAjziI+cFqDzbp7PSFjSQN+470ZSl0qvgDxtHDpQdkWADx623ZxPr4pK0xUQPuSWMzKksR4g3Nil7q1jsq6bVlcZvdmDI1GHFGWygFehhDFlGQua0pofYSAfw+WvgDY1Nvd3jDQzJOGKfQoimwVC2GqrQokAQgZhWyE2F+5vUfVVCRA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from CYYPR11MB8406.namprd11.prod.outlook.com (2603:10b6:930:ba::13)
+ by PH7PR11MB6030.namprd11.prod.outlook.com (2603:10b6:510:1d1::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 20:06:46 +0000
+Received: from CYYPR11MB8406.namprd11.prod.outlook.com
+ ([fe80::f294:e510:f043:a245]) by CYYPR11MB8406.namprd11.prod.outlook.com
+ ([fe80::f294:e510:f043:a245%5]) with mapi id 15.21.0755.012; Mon, 28 Dec 2026
+ 20:06:46 +0000
+Date: Mon, 28 Dec 2026 12:06:44 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+CC: Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>, <intel-xe@lists.freedesktop.org>,
+	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] drm/xe/userptr: Wait for the deferred TLB invalidation
+ before unmapping
+Message-ID: <azLBVLRrt9vsInEe@gsse-cloud1.jf.intel.com>
+References: <20261223-userptr-tlb-wait-v1-1-57cd101144d6@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223-userptr-tlb-wait-v1-1-57cd101144d6@gmail.com>
+X-ClientProxiedBy: MW3PR06CA0003.namprd06.prod.outlook.com
+ (2603:10b6:303:2a::8) To CYYPR11MB8406.namprd11.prod.outlook.com
+ (2603:10b6:930:ba::13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,185 +134,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-riscv-pmu-cdeleg-fixes-v2-8-b89216655b07@meta.com>
-References: <20261228-riscv-pmu-cdeleg-fixes-v2-0-b89216655b07@meta.com>
-In-Reply-To: <20261228-riscv-pmu-cdeleg-fixes-v2-0-b89216655b07@meta.com>
-To: Atish Patra <atish.patra@linux.dev>, Anup Patel <anup@brainfault.org>, 
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Charlie Jenkins <thecharlesjenkins@gmail.com>
-Cc: linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Atish Patra <atishp@meta.com>, Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.13.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CYYPR11MB8406:EE_|PH7PR11MB6030:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8317682c-2efa-4ac9-f662-08df651e1980
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|261223233116899003|18002099003|22082099003|10067099003|261028144727099003|261021123027099003|261102123227099003|261021121427099003|261022075727099003|261026121527099003|261022105027099003|261026140227099003|261009223027099003|5023799004|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: VFVk4aWOFjYkgo2WkYpZ74icOIo8TBU1lbDyjACLQ41ljnYvH7HknViS14Au25SVLlNnzBFZzhyTY/e3VZgSWuur8X/bKoFe8kP0gebXWIa3mIsSxmWgjGSBKVfHdSgv3GKC2SbUU8P8lnzcNn3CZob7zTvbQ4OUyfy2fmnhpmknTQORK7u/Gu6VL3cStdPNoQ/ydifoZNFWcEPmwX+mxg6/DmS0QelRofJtm4k4tACivbLVTY6WBt2Age6M+ehdfLJ81M6Jwo+cXbjut5wWmrfTitvkM945GBs+cBJ8rm/Kr16mOwQ+I00we/z8ZyewQfT97L+vGB5SAqyfBL8fraw4eZNsHWLntYyA22CQeVlMrCSfNXYGnuL8o/8V6RhUecJmTbb7D0A5hhG2DLmYMTMDdDPJ+uGyodN2u3oEeYbZtF0BgcASiReFk6JsXwWOEo1pYWiyxY7HfViOn4AtXadrHzbG7cIv0XlAQZkJIusbSi6hvkGzJn50NJJEle8S5beiODAC32+jC4vax1ScWg9cPa/O0C/V/eITPaUbPAOyqOKfQlcdvTX0tT9TXt1fmuKroYGnd9ooBBNL3whvPFndS+yrn3QVpDGbHICSHLmbyX3Q6AfDL09OJIal2mdGhGuEFScygwusKmWgjbgCrsdPj9tTTvCQzJiAKMPQPTQ=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CYYPR11MB8406.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261028144727099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022075727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261009223027099003)(5023799004)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?G30KI6lC21gRy+/8vly4LBdZ0F7uSAjiGJUjygikfeYjjqBufbXQ3tq0rVA5?=
+ =?us-ascii?Q?J/kgC7U+M++9HOsVyTMGZxOTcsxbxZZ91B632QVu0/wX1NIZS0n9pw9Wz9Zm?=
+ =?us-ascii?Q?oYWztDzTwRtKnvJAEriJ5pQtCDsenAbmrvrMh/jREhoTywaKAWhVymqqjRMY?=
+ =?us-ascii?Q?MO+387BW5k6Ms/+UZLVUBz9oHQnuKqdSryKBio2mUXDhzvLldCXuW3ujL6N0?=
+ =?us-ascii?Q?8H6Rdwh2UJaK9y7tET+bZw39YHUo8ErLt5V6Q/qpOfE3OjaPcTe7XrnU0bQD?=
+ =?us-ascii?Q?teRKuzib2jXWH7LtedQs7UDUuG63r3q+UNLHZl6ENoTC3tkBIahcdgiG/mbD?=
+ =?us-ascii?Q?STDvHikm/x8cR2FTnSMdH0ePxgLli6F6omahq1nxEVnk8G4tYCeJg37gVsl1?=
+ =?us-ascii?Q?ovyVfRL8+ltEMKoo3b1aN9q9FA9iAuF5Dz+srg2txQJMGwtLpanXWynkVphz?=
+ =?us-ascii?Q?KMv1lLWkZonennmZghQBbeOoV+2jvt4NMn5gOvoXx2BfWsbJTMyBfsYd90Iz?=
+ =?us-ascii?Q?d3UYJmhLvmMgPfef4DLiMftM9bm7E1vGlAZTcxN8Vd4vb8bvdZkgfWSHcs74?=
+ =?us-ascii?Q?2c3etMCQ9cAEf+5uhlxFVl5BFlgQxEQh9XFNX1GsLQRIX0AKqxQUJdqaJmLK?=
+ =?us-ascii?Q?1t4Z6lHSVcxEuhmXetsTnprWY24OmXZedR5tIbsVG4fiMflr/78SUhySdOte?=
+ =?us-ascii?Q?ZNAD5MpHz69lo8qhMRlq1P0D2mskKqPdSywKI/KaNP1/LlTHOYcu6R58iCtO?=
+ =?us-ascii?Q?ldRQTkOlwTmCaSoP2eI+ckIKzyMO1NPtijBmsqEnGZ6S/Haq/U3iGtOgi+r1?=
+ =?us-ascii?Q?VtidBhCLPQztNU9fHkj3iGsZImNwimrv2341xaOA8ao2tqIfEmL9Fl3vic7q?=
+ =?us-ascii?Q?hVzZ24bPcEk3YmF4keLlfh21fWe4cz7FcXRIUrPFbaEtDbuBwxMIE0tBsN2A?=
+ =?us-ascii?Q?eDVutpg0+xdmS0XbeNiLXaT5yFmudJEGo+vOAz/MReyElK63IaXVVK4wcI58?=
+ =?us-ascii?Q?tNC+m8wjWrkpdSHSx2933XbHmsrGTWaOXIrB0vUMd+qEeh/VnyJF40i4q2Md?=
+ =?us-ascii?Q?2af3Duc/AbqimEjtBu3j770sQP9eOKaki04szSjN3F7DVyXdYg4g5DNLgJ4w?=
+ =?us-ascii?Q?1Zd3Sqo0m41GNd9dnww4JfVevunxxMphjf33BlRAzPeYZZvkFV7xKtsZ+tlm?=
+ =?us-ascii?Q?GoYoPWMUNV7W4pJKg1dp6aWFy672mQmw3ouwfgKe4qSsHFZ+JIfxj/d7JEnz?=
+ =?us-ascii?Q?wNQMqj82I00ErGypCV5enaKdGzY0RHLL8AHWPqXASwRlYePNRExBCZfDzKUy?=
+ =?us-ascii?Q?gn4xMBMMphSoXOcQ50VF7a2+Vix+Opt+91/8PCx5U4eW87sWRaH2Cah2rcrM?=
+ =?us-ascii?Q?crjQcc/AOVGwHtckIBH1+kTr7XNuO6YLks9Pe4+nhDqLRw7HGYTMXhVUyyt+?=
+ =?us-ascii?Q?2x9FWG/nlZ0uX1R7K+nBX/tIbVpF55lCR47m8YE+xgxZ0eneM2o8WNbRX47h?=
+ =?us-ascii?Q?BHTR9BPZtLIQ0qUFvzW349DpUuTYSSFXBHUbZ60u8e7Jzbi4Njcp16PqIlmA?=
+ =?us-ascii?Q?HiBpMZbMmBGQe9/exOpdXDfe8BKz394b3mptlYTVnJTcqQCxNs/Tw5CnGsoW?=
+ =?us-ascii?Q?XnEr0x4DW1F6mlm06r50coeL2SjuEwtpTM69KeaDYJRG2RH6FSjmhvZC6M1/?=
+ =?us-ascii?Q?kJXyuKn5UrCE8VJ+txIpYLazt4G4aXnzIRXda/o2M0Rlyg1r9B/TroR6xmAl?=
+ =?us-ascii?Q?tuVclZJoAA=3D=3D?=
+X-Exchange-RoutingPolicyChecked: SLw8VQqMy1KVpfMQjN0UelABwY423ty/g/wCg/8+lIHnKMUIo7+v3/WGF7/RAOit0HlnGA8CJ1GbqcL+W67yAIOQYkRU6CoWxXMyC32vtLbx307EjToZ8sV0gbFy0n/wfZ3GNncvpsJ8O6SHnGoqn6uOEvLajfjygaz9WaoWcc2nDQ99MYYLVJGQWB6qmXXnQ1XndBWTvVEpbBE3HpWd76TBG9cIhglouxB3w/CAa6w4NUGtXTlpHwwhoMHz7HgiUx0x8oScJI/IEkNKike0913ksRV7ymyZJ077D2FJH6MuA3wTbEuWjPz8L723EMyiJJlLXpgBrh7YRc1n+E8Amg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8317682c-2efa-4ac9-f662-08df651e1980
+X-MS-Exchange-CrossTenant-AuthSource: CYYPR11MB8406.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 20:06:46.3426
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9qhiGlyw09NvxUNNxL0eRvszhBGEobgOA4DRNTWO4sCjuZYccl2QoBrOHd55yju11Borwgj13x+Dc9DmTE61hA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6030
+X-OriginatorOrg: intel.com
 
-With counter delegation, get_deleg_fixed_hw_idx() reads counterid_mask
-from config2 even for standard events while get_deleg_next_hpm_hw_idx()
-reads the vendor table. Standard events pass config2=0, so when a vendor
-table maps cycles or instructions exclusively to CY or IR, scheduling
-fails with -ENOENT. get_deleg_fixed_hw_idx() also places multi-bit fixed
-masks (0x3, 0x5, 0x6, 0x7) onto CY or IR. Its config1 guest branch
-ignores the vendor table, and user space can set that flag.
+On Wed, Dec 23, 2026 at 11:56:42AM +0530, Rahul Kumar Rai wrote:
+> In fault mode, xe_vma_userptr_do_inval() lets an invalidation that finds
+> userptr->finish free defer its TLB wait: it zaps the PTEs, submits the
+> TLB invalidation into userptr->inval_batch, marks the finish in use and
+> returns it, and xe_vma_userptr_invalidate_finish() waits for the batch
+> before unmapping the pages. A concurrent invalidation of the same
+> userptr that finds the finish in use falls back to
+> xe_vm_invalidate_vma(), which is meant to be the synchronous path.
+> 
+> That fallback waits for nothing when the finish owner deferred its TLB
+> wait. xe_vm_invalidate_vma_submit() already set vma->tile_invalidated
+> for the owner, so xe_pt_zap_ptes() returns false for every tile,
+> tile_mask stays 0, no TLB invalidation is submitted and the batch wait
+> returns at once. The fallback then unmaps the pages and invalidate_start
+> returns without a finish pass, so the notifier core lets its caller free
+> or migrate the pages while the owner's TLB invalidation may still be in
+> flight and the GPU may still reach the pages through stale TLB entries:
+> 
+>   invalidation A                    invalidation B, same userptr
+>   invalidate_start
+>     finish free: zap PTEs,
+>     submit TLB inval into
+>     inval_batch, return &finish
+>                                     invalidate_start
+>                                       finish in use: fallback,
+>                                       xe_vm_invalidate_vma():
+>                                       nothing to zap, no wait
+>                                       unmap pages, return NULL
+>                                     caller frees the pages
+>   (TLB invalidation in flight)
+>   invalidate_finish
+>     wait inval_batch, unmap pages
+> 
+> The interval notifier covers the whole userptr VMA, so two threads
+> unmapping or discarding different pages of one userptr at the same time
+> are enough for both invalidations to reach it.
+> 
+> In the fallback, wait for userptr->inval_batch when tlb_inval_submitted
+> is set, before invalidating and unmapping. The fallback,
+> xe_vma_userptr_invalidate_finish() and
+> xe_vma_userptr_complete_tlb_inval() all run with the notifier lock held
+> for write, so the batch cannot change under the waiter.
+> xe_tlb_inval_batch_wait() leaves the batch empty, so the owner's later
+> wait returns at once, and the owner still clears tlb_inval_submitted and
+> finish_inuse in its finish pass.
+> 
+> The problem was found by reading the code. It has not been reproduced:
+> no hardware running fault mode VMs was available. A TLA+ model of the
+> notifier passes for one userptr hit by concurrent invalidations, checked
+> with the TLC model checker, reaches a state where an invalidation has
+> returned while the TLB invalidation covering the pages is still in
+> flight. With this change no such state is reachable for two or three
+> concurrent invalidations, every invalidation returns, and the
+> xe_assert()s on finish_inuse and tlb_inval_submitted hold. The change
+> was built with W=1 and DRM_XE_DEBUG=y on x86_64 and passes
+> checkpatch.pl --strict. It has not been run.
+> 
+> The issue was found, and the model, this change and this message were
+> drafted, with the help of AI coding assistants (including Claude Code,
+> Anthropic).
+> 
+> Fixes: f7093ebf612f ("drm/xe/userptr: Defer Waiting for TLB invalidation to the second pass if possible")
+> Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+> ---
+>  drivers/gpu/drm/xe/xe_userptr.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/drivers/gpu/drm/xe/xe_userptr.c b/drivers/gpu/drm/xe/xe_userptr.c
+> index 39806ca9f54a..f99e90a98578 100644
+> --- a/drivers/gpu/drm/xe/xe_userptr.c
+> +++ b/drivers/gpu/drm/xe/xe_userptr.c
+> @@ -166,6 +166,16 @@ xe_vma_userptr_do_inval(struct xe_vm *vm, struct xe_userptr_vma *uvma, bool is_d
+>  			XE_WARN_ON(err);
+>  			return &userptr->finish;
+>  		}
+> +		/*
+> +		 * A concurrent invalidation owns userptr->finish. If it
+> +		 * deferred its TLB wait, its PTE zap already marked the
+> +		 * tiles invalidated, so xe_vm_invalidate_vma() below zaps
+> +		 * nothing and submits no TLB invalidation. Wait for the
+> +		 * deferred one here, or the pages would be unmapped while
+> +		 * the GPU may still reach them through stale TLB entries.
+> +		 */
+> +		if (userptr->tlb_inval_submitted)
+> +			xe_tlb_inval_batch_wait(&userptr->inval_batch);
 
-Simplify counter lookup by unifying both programmable and fixed counter
-selection in one path, using the vendor table for standard events and
-config2 for raw events and selecting CY or IR only when the mask names
-that counter alone.
+I think 'err = xe_vm_invalidate_vma(vma);' is actually dead code, right?
 
-Fixes: 2dbd6b3bded2 ("RISC-V: perf: Use config2/vendor table for event to counter mapping")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/r/sashiko-outbox-263282@kernel.org
-Link: https://lore.kernel.org/r/sashiko-outbox-263325@kernel.org
-Signed-off-by: Atish Patra <atish.patra@linux.dev>
----
- drivers/perf/riscv_pmu_sbi.c | 104 ++++++++++---------------------------------
- 1 file changed, 23 insertions(+), 81 deletions(-)
+e.g., We could write this like:
 
-diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
-index d68835a47fb65..2f36ecea3aa10 100644
---- a/drivers/perf/riscv_pmu_sbi.c
-+++ b/drivers/perf/riscv_pmu_sbi.c
-@@ -1655,89 +1655,26 @@ static int rvpmu_deleg_find_ctrs(void)
- 	return num_hw_ctr;
- }
- 
--/*
-- * The fixed counters count cycles/instret whatever the event code is. Thus, a
-- * fixed counter is used only if the counter list in the json (or config2)
-- * names nothing but counter 0 or counter 2. Otherwise, a programmable counter
-- * is picked if available.
-- */
--static int get_deleg_fixed_hw_idx(struct cpu_hw_events *cpuc, struct perf_event *event)
--{
--	bool guest_events = event->attr.config1 & RISCV_PMU_CONFIG1_GUEST_EVENTS;
--	int idx;
--
--	/* event_base is 0 on the delegation path; match via the original perf attrs. */
--	if (guest_events) {
--		if (event->attr.type != PERF_TYPE_HARDWARE)
--			return -EINVAL;
--		if (event->attr.config == PERF_COUNT_HW_CPU_CYCLES)
--			idx = 0; /* CY counter */
--		else if (event->attr.config == PERF_COUNT_HW_INSTRUCTIONS)
--			idx = 2; /* IR counter */
--		else
--			return -EINVAL;
--	} else if (event->attr.config2 & ~GENMASK_ULL(MAX_FIXED_HW_CTR_ID, 0)) {
--		return -EINVAL;
--	} else if (event->attr.config2 & RISCV_PMU_CYCLE_FIXED_CTR_MASK) {
--		idx = 0; /* CY counter */
--	} else if (event->attr.config2 & RISCV_PMU_INSTRUCTION_FIXED_CTR_MASK) {
--		idx = 2; /* IR counter */
--	} else {
--		return -EINVAL;
--	}
--
--	/* Take the fixed counter only if delegated and free, else fall back. */
--	if (!(cmask[0] & BIT(idx)) || test_bit(idx, cpuc->used_hw_ctrs))
--		return -EINVAL;
--
--	return idx;
--}
--
--static int get_deleg_next_hpm_hw_idx(struct cpu_hw_events *cpuc, struct perf_event *event)
-+static u32 get_deleg_counterid_mask(struct perf_event *event)
- {
--	u32 hw_ctr_mask = 0, temp_mask = 0;
--	u32 type = event->attr.type;
- 	u64 config = event->attr.config;
--	int ret;
--
--	/* Select only available hpmcounters */
--	hw_ctr_mask = cmask[0] & (~0x7) & ~(cpuc->used_hw_ctrs[0]);
-+	u32 mask = 0;
- 
--	switch (type) {
-+	switch (event->attr.type) {
- 	case PERF_TYPE_HARDWARE:
--		temp_mask = current_pmu_hw_event_map[config].counterid_mask;
-+		mask = current_pmu_hw_event_map[config].counterid_mask;
- 		break;
- 	case PERF_TYPE_HW_CACHE:
--		ret = cdeleg_pmu_event_find_cache(config, NULL, &temp_mask);
--		if (ret)
--			return ret;
-+		/* Validated at event init */
-+		cdeleg_pmu_event_find_cache(config, NULL, &mask);
- 		break;
- 	case PERF_TYPE_RAW:
--		/*
--		 * Mask off the counters that can't monitor this event (specified via json)
--		 * The counter mask for this event is set in config2 via the property
--		 * 'CounterIDMask' in the json file or manual configuration of config2. If the
--		 * config2 is not set, it is assumed all the available hpmcounters can monitor
--		 * this event.
--		 * Note: This assumption may fail for virtualization use case where they hypervisor
--		 * (e.g. KVM) virtualizes the counter. Any event to counter mapping provided by the
--		 * guest is meaningless from a hypervisor perspective. Thus, the hypervisor doesn't
--		 * set config2 when creating kernel counter and relies default host mapping.
--		 */
--		if (event->attr.config2)
--			temp_mask = event->attr.config2;
--		break;
--	default:
-+		/* KVM passes 0: guest counter masks mean nothing on the host */
-+		mask = event->attr.config2;
- 		break;
- 	}
- 
--	if (temp_mask)
--		hw_ctr_mask &= temp_mask;
--
--	if (!hw_ctr_mask)
--		return -EINVAL;
--
--	return __ffs(hw_ctr_mask);
-+	return mask;
- }
- 
- static void write_deleg_hpmevent(int counter_idx, uint64_t event_value, uint64_t filter_bits)
-@@ -1806,6 +1743,7 @@ static int rvpmu_deleg_ctr_get_idx(struct perf_event *event)
- 	struct cpu_hw_events *cpuc = this_cpu_ptr(rvpmu->hw_events);
- 	u64 priv_filter = get_deleg_priv_filter_bits(event);
- 	u32 avail = cmask[0] & ~cpuc->used_hw_ctrs[0];
-+	u32 ctr_mask = get_deleg_counterid_mask(event);
- 	int idx;
- 
- 	if (event->hw.flags & PERF_EVENT_FLAG_LEGACY) {
-@@ -1817,16 +1755,20 @@ static int rvpmu_deleg_ctr_get_idx(struct perf_event *event)
- 		}
- 	}
- 
--	if (!is_sampling_event(event) &&
--	    (!priv_filter || riscv_isa_extension_available(NULL, SMCNTRPMF))) {
--		idx = get_deleg_fixed_hw_idx(cpuc, event);
--		if (idx == 0 || idx == 2)
--			goto found;
--	}
--
--	idx = get_deleg_next_hpm_hw_idx(cpuc, event);
--	if (idx <= MAX_FIXED_HW_CTR_ID)
-+	/*
-+	 * CY and IR ignore the event code, so a counting event uses one
-+	 * only when its mask names that counter alone.
-+	 */
-+	if (is_sampling_event(event) ||
-+	    (ctr_mask != RISCV_PMU_CYCLE_FIXED_CTR_MASK &&
-+	     ctr_mask != RISCV_PMU_INSTRUCTION_FIXED_CTR_MASK) ||
-+	    (priv_filter && !riscv_isa_extension_available(NULL, SMCNTRPMF)))
-+		avail &= ~GENMASK(MAX_FIXED_HW_CTR_ID, 0);
-+	if (ctr_mask)
-+		avail &= ctr_mask;
-+	if (!avail)
- 		return -ENOENT;
-+	idx = __ffs(avail);
- 
- found:
- 	set_bit(idx, cpuc->used_hw_ctrs);
+xe_assert(xe, userptr->tlb_inval_submitted);
+xe_tlb_inval_batch_wait(&userptr->inval_batch);
 
--- 
-2.53.1-Meta
+Matt
 
+>  		err = xe_vm_invalidate_vma(vma);
+>  		XE_WARN_ON(err);
+>  	}
+> 
+> ---
+> base-commit: 98209c0af1b6728dbf0f9092b0c970016ad9faaf
+> change-id: 20261223-userptr-tlb-wait-06b50064a16f
+> 
+> Best regards,
+> --  
+> Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+> 
