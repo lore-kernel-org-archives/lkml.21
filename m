@@ -1,66 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498732;
-	b=O+5uyyyo5sYsSIy33Zd7DeK5zJX204Q9dYkQTytx5r/KH8aYGBbKFJ1lF8R/K3orODT0
-	 X43unYk9hW/pZ0sp2ajn1bphko1+wI3GLAY9RL5At4IyYJIHj3kGrlN8sj9xGKyujXHVg
-	 waRItCw4tRAPcpGefsQ8pd9zPp1dSxpU8Jr8aa5jOtNg9HkUeQGxkDPEEPLuVH2aNuGc6
-	 jKKDiv9VkxPxjYxlcDBl4McGdL/yBK4fTIbD/oPrzKgIL22kzEdf9nwMdqCRAkzrHBbMf
-	 STLr/XKB4Cbn6P5h0qt5Gt3f4vLhUt6Z5WThroam/bSp2PNnUOWbapocaXs8rWpLEzQ==
+	t=1798498828;
+	b=3dHW7iTv2bKi41rLleefd/PwWBjyomx3sW6DYm1amympBuVFInoH8zuQhzWf7zVWTZKo
+	 PLU2s2hLgcK+zS+nTGg7yF3vKo7XgqHwZnBYvuAA9nIvVEs/b3BQEQpmL6v8QF/f//OVQ
+	 8GQEKNuQVD7WAkxo2FZbcXlrp22eHEvsTBIE5UAomJtn3Snkztku/KCBHZhgi5z3zhrfr
+	 bLUeZfd4UZLIgsM/aC43DkZSEBedv2Mz/Ca+qG4yf9CTzZqzwwSNYVrRVYJS+sIdavB5+
+	 /E0IRTOW1V4jZ6QlBgxThHDlXEImLVaub0HdaxzOH+KSCSEBCW2G7r20tO35Vrmp8AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498732;
-	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=qqSp4Nip6+8A+0Ht0y0cHK4BQTA4p13sPDoOu6GoedY=;
-	b=QcJvlYjlw66/2ES4J4DyCwIwWkDTTV62yfbvYJrTsPU2y3ysATmFscMHnXUPvRswD1NC
-	 vShW9iAMuLmP0yTnL3+0D4n7XGyDeL5j1Mdu7pK0qB5wD8p2Bxgz+QiHFlRceHlleA54K
-	 9fEEJT3ST3mRvh5SZsqLP86JbdlxhAdGU4mltuUUnPoKBigFukcMoBrjhnpu24TovlT7/
-	 tXXrSTe5dJfli7hGKRArle8FPHtL/u34Z5q2PcnDS5Yt+5Hm7AptOFGN4z+bDG6rIIyj3
-	 VJRO2DyCWg1XR62PuZ9g+GQIgN0hoTaYS1/e2T2QLZv/b9baZYAMqBg9aJrVv9zkeJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498828;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DweyZ1SBUfJXzEWHRptDQC/B6V9NTGJGjq9xrv1l7jE=;
+	b=N+wS3I5WqN/jfRDG4cUHKQ6UqHm5eLVUPu0Y7oS/czBw70lBbO19LrOqNPFZzO1c89zH
+	 qBMXHo3WfOzs1I7kXg0hqXaqTW7UZDltwYF4Djlsbkhk9UUwVt385Uj46EGm1T1OsaiXZ
+	 rCjLT/cch5NN0lCQlguEOgBTBXkID6JG+2LByO56qppiatD+MdpCHV/AnDoMxdvZfm6yi
+	 504p1ROSFayM1KqidPOwMhfiXbMj6+xDaLDactJZjpQzT+D5djiRtvcMZ0YTlI02QnOPA
+	 OS2huqukZE7utCWj6sH8VcKwcw1prt4OiA8/oFVO+IvVeFrZGNnYQxeR9J7LsEDnNDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=permerror header.from=sipsolutions.net;
-	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=NpalTmKs;
-	arc=none smtp.remote-ip=168.119.38.16
-Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgFblelr;
+	arc=none smtp.remote-ip=209.85.167.49
+Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D08E606A335;
-	Mon, 28 Dec 2026 22:58:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5720F606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 23:00:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5720F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=NpalTmKs
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
-	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=qqSp4Nip6+8A+0Ht0y0cHK4BQTA4p13sPDoOu6GoedY=;
-	t=1798498732; x=1799708332; b=NpalTmKsjRKVYBWIfbzmzV1Om14fK4B62GrnpM71oam0AK2
-	njsZcw/I7QTmQ+hF7Z5nC3lyHklzMRkpe5sklOr+h59oXj2XaidLhk0xkCQQZbzKGSX09n8riqe8Y
-	Y4PjBHPh4vPWSLjWPDwddzeKBH6DXsyUlwMJt6qBg3w6cMMmBIPi5d0sNDSJJQn0dshhNZyoR7nty
-	LGwg/Gm7GK0/gifwBvo0CDURKlPT9CtP4/0pUbhw+LWsjk967gwEobFWD+oZz+DbPJcSibKG30frS
-	f8sdCLnXmEFzWDF4VWLfuhDmKugVAAB1pZL4cIGbbGsJG41rjQQLjxTfFwj9tFOg==;
-Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
-	(Exim 4.98.2)
-	(envelope-from <johannes@sipsolutions.net>)
-	id 1xiJg0-0000000FnVN-2KQY;
-	Mon, 28 Dec 2026 23:58:48 +0100
-Message-ID: <9966d06bbe12c53f8b0a25d26db9649989db37a5.camel@sipsolutions.net>
-Subject: Re: [PATCH wireless-next v5 16/19] wifi: mac80211: handle UHR Link
- Reconfiguration frame
-From: Johannes Berg <johannes@sipsolutions.net>
-To: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 28 Dec 2026 23:58:47 +0100
-In-Reply-To: <20261202-smd-v5-16-1b020be65c7c@oss.qualcomm.com> (sfid-20261202_112928_475178_CD073B57)
-References: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
-	 <20261202-smd-v5-16-1b020be65c7c@oss.qualcomm.com>
-	 (sfid-20261202_112928_475178_CD073B57)
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QgFblelr
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c5aefeaecbso3755183e87.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 15:00:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798498826; x=1799103626; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DweyZ1SBUfJXzEWHRptDQC/B6V9NTGJGjq9xrv1l7jE=;
+        b=QgFblelrQyEHCJcrmbZM+gDgzgkHD5z9HlpaqvzC4gMazPYQ6CZZmx5A8cD7brrKpn
+         Azd6OwXT86PFhF1TSlEOHhmY0U9fKEujYZ7bLmsIh3BFINu4krX8UFf3WDhnNlVgX/iK
+         5YEC0+R8I0QGjPAq9j0ZiWBKI5i0rUJbfWyKAp0SZeB7Issk4inxskEk07tXyd1KvxkE
+         X8WqYqKmB84NH93A5MGf9rPyXoTzzXxUyrq5bR/JJrM5f7TQswVIkSubyF+Zm563hXiw
+         LhY0Cst42gkcIWXJKDvpkPhXEPzClk4Umk6bQaIcx/DiO1sLk6+ZO96eY3QTRHkXuDCB
+         EbYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798498826; x=1799103626;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DweyZ1SBUfJXzEWHRptDQC/B6V9NTGJGjq9xrv1l7jE=;
+        b=gEVnsC34LPcpwF0Q6MknvqGAtx/HDRnOWYcz9TsjhT+oBTwb0FyIX8MUgeMfHoPhxn
+         fDtWXSC5O14PaboDd/hsCCB3Le5k34gJ4NV4QqSsbuD0EcG8AZINILptPWsTeRkk9IAf
+         YbPhItvx+t6kiJ4Uo3sIwG3NQfWLhbseBtJn3iHWDYJ2CksqtJLEpBe6Hh2Ge+2ENKhk
+         BYe8qjEb40eLY7pRaJ0QH7plHbDyEbE0NAFQPKNe+kbWDtayOLEflGANS7NjeBfJDs5S
+         OIXADORnP9ZuFrD9C+PDk/2fKyXYc2/a83ZbRZejNQ+ukCLXHQDFnRPfSXwuzw5ID8Ky
+         Qz5A==
+X-Forwarded-Encrypted: i=1; AL+hErEXk2Peeow6PmbS9Uhk76NgPWPuoGIKl8M6PPVzf1ExVP21alN2/LSHsu3OIBUMWCUftjcyLY8taRhcZsg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwp8fwcIB1QmM5Y9/0Mcb467NmiD1T5r+4SAma+F4MQJG0A9Bm
+	bGskSp+iP9oO8qgMYG2L6sTiM3d1yk9hpjrP5XutcqpYSeLeUzleQxYV
+X-Gm-Gg: AZFdTZd0u5qIIWDnoLo3umzfeJ80acSUYQzi3xWc1uUynj3CUWoNdLM2efS2n/BSiEv
+	2e8D0OnUGFRbLFisN3gEWcj2UyVU5T1KhxUf56atnnSkmNYOk6hJe4rozDm7K6nsAFVZboFPqVV
+	EFf+flU61KyYAEc4OGdCLq+WFMsgSBp3MM1AaOdkFr/AtB8JWrpLRqPWbGCqyqrAyJPj0OqEdDa
+	JAv9ettSIgXLUT21NAKpwVnieFA48gmSjwDmyD9DOvOwTzgQ21KJ0BsYKomsLjOj1l1wGXNeaIP
+	wEXoNrMWe7vBmeq682dKrUNduLlqECGElkz970ea0pVBGkmER/IthD6AG3I2P0FdF4g7oGfbRUz
+	MjkFVH6tOvgxZRwLN2GHa6OcpdVYuRszplf2SuPi/ggHB844kU0sNlPco9aGCgAcBoDz0evTrcz
+	q7WVXtF1q6FhfdAsMaPOQFZpRFjVXIDcBeg4Y8c6wekv5+KKRwc+marg62ihNaeUUVC2HWfgz2K
+	913qoqcaD+aYpOw9fUWFu6jaxOhUsxV7PpPlrWXEhnDdIRfwpKnHiMuLcUB+aD8kUgD6m6tnGh0
+	BMaiaZtirAmdUTTBSkw6CQ/SA0dwaSrvLYGMIfXl3uw0ZM+OYDmZAZLUQLkFXf8xE5qwNus7Wyz
+	rUglbqRIbbYLSklIBbnZzXclmxL7SxnEsDtn7BlJ5VJDRIRpPq4ghOtmCFHHk1WS7X8rPdmp0sa
+	vEsRyGWYYkaaYEBlGv
+X-Received: by 2002:a05:6512:3b08:b0:5c5:76b7:da0c with SMTP id 2adb3069b0e04-5c5a3d2c499mr4316127e87.47.1798498826228;
+        Mon, 28 Dec 2026 15:00:26 -0800 (PST)
+Received: from nitro-v15.taild78ab1.ts.net (28-74-201-46.pool.ukrtel.net. [46.201.74.28])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea1a040sm5551209e87.68.2026.12.28.15.00.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 15:00:25 -0800 (PST)
+From: Oleg Kucheryavenko <oleg.kucheryavenko2018@gmail.com>
+To: tiwai@suse.com
+Cc: perex@perex.cz,
+	kailang@realtek.com,
+	nguyenthanhnhat397@gmail.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Oleg Kucheryavenko <oleg.kucheryavenko2018@gmail.com>
+Subject: [PATCH 0/2] ALSA: hda/realtek: Fix headset mic detection on ALC245
+Date: Tue, 29 Dec 2026 00:59:26 +0200
+Message-ID: <20261228225928.17700-1-oleg.kucheryavenko2018@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,37 +100,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-malware-bazaar: not-scanned
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2026-12-02 at 15:58 +0530, Pooventhiran G wrote:
->=20
-> +static void
-> +ieee80211_rx_h_userspace_mgmt_st_req_frame(struct cfg80211_rx_info *info=
-,
-> +					   struct ieee80211_rx_data *rx)
-> +{
-> +	struct ieee80211_mgmt *mgmt =3D (void *)info->buf;
-> +	u8 type;
-> +
-> +	if (!rx->st_ctx)
-> +		return;
-> +
-> +	type =3D mgmt->u.action.uhr_link_reconf_req.type;
-> +
-> +	info->st_info.type =3D type;
+Since commit 097bfe692361 ("ALSA: hda/realtek: Restore headset mic COEF
+and restart HP JD on init"), also backported to 7.3.9, the headset mic on
+Acer Nitro ANV15-41 disconnects for about 700ms each time the codec wakes
+up from runtime suspend. This is a regression, fixed by patch 2.
 
-This is confusing, you defined a separate enum (nl80211_st_ctx_type) for
-this. If you're going to use the spec values then don't define a new
-enum, and if you want them identical put a BUILD_BUG_ON somewhere?
+Patch 1 fixes the headset mic staying undetected when the headset is
+already plugged in at boot. This was broken before that commit too, and
+the commit fixed it only partially.
 
-> +	rx.st_ctx =3D st_ctx;
-> +
-> +	if (WARN_ONCE((status->flag & RX_FLAG_8023) && rx.st_ctx,
-> +		      "802.3 packet but with IEEE P802.11bn ST context"))
-> +		goto drop;
+Both patches were tested together on Acer Nitro ANV15-41 only, with a
+headset. Headphones without a mic at boot were not tested. The fixup is
+shared with other machines, so testing on those would be appreciated,
+especially on Predator PHN16-71.
 
-"P802.11bn" will be strange in a few months time ...
+Oleg Kucheryavenko (2):
+  ALSA: hda/realtek: Wait for headset mic detection at probe
+  ALSA: hda/realtek: Don't restart HP JD at each runtime resume
 
-Also, that drop goes over kcov_remote_stop().
+ sound/hda/codecs/realtek/alc269.c | 34 ++++++++++++++++++++++++++++++-
+ 1 file changed, 33 insertions(+), 1 deletion(-)
 
-johannes
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.98.0
+
