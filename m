@@ -1,53 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438727;
-	b=jVeY8FVuUGHWJ7RWQiurkCBS/iQ8qfLPNlgFc4IlfU/nH/4LQz6b/T7jn3tAw7cG8E4M
-	 jMQLumHpSm87oVfH7t19Oa/GJpCLfOyqfqvhl2QUyTIjuXVOKqvzthiTynNETx7xiVifX
-	 jUz0zaxvo6GIF4N9y02sL87hOWRiW481B6Ry9C3X0aWtuDMIngEfpi1o78oZfMb79+/mf
-	 OGyMTJjrSIXlErGrW3qph81Ce1KZT+OsVvkwZDQ3zYLD356U8vDSDw6TYS0vFAQib7eQB
-	 7QFqgjE67kP49g1YhgRCsSY2gjGTXsKbs/PidTdmkcDhC7vJyUqblsbQUes2siTi6Bw==
+	t=1798438781;
+	b=aDk4qgnCHHG9fXcZHJMjcsobonzHQzyVD+8uWfdn1+OYxNEcSEa1AUrTWBe524bTlcfi
+	 OI2zEY4YfZHj4a9vP1lkxD6lgZNN3w/gqYVkuBx9HXjULQxdLftSUALhDXb9ycBDq92YT
+	 d8e48H/KXluq1akRO9Ov/ExUtVHzDjZfK6n2Pm7ehwsO6vH1teMQDXw6VUsC5mbHkZHfo
+	 BeJ4loYA0y/mCs4gd5IH0vC6RzF2Cvxrlo+HBZZfnK0Bm5CzgcFgJHZz8bEPQppM7lvbA
+	 gx6AI+OlLVM/SoBo1f98/sVs0v2w5BcQjS188hSX+QQhJ7BWUe9N7K9Hq6e0V0N92JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438727;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bH5vhjkAt51zJ4h+pQ9pP5Eix2K0tLa8MsQG07YfYHE=;
-	b=FkAmwwiCxJ1vTQ9ZQqW9ItHJ5U0crR7pv1XBLKTbmv7lwJqoY8yWO1dww1PJDiuLOIgq
-	 LjaLe9kKWL4W1b3O16Guj16sGxgWCFQWGi7eqO/TkSAgxp2Vik4kAbFT3e4eDGelzGrTt
-	 ayVZ0h4hPLC/+6FzNhFtWZrwx280CuRaSMRPZulIDAJ4G9X+MZsIY/LnT+wPG7TyifvkK
-	 RttA7ux3ODjLFT9vevoXyj0Se8eVq572xo8m1m/C/PPxCTOpYvd7UN8HpQvrR39L0j62x
-	 tkwBHkndQLF/IaINBOWEA39dsoN9lJ3bnQwVlx3hSJA6omcjk0E2ombpjqHrNj+u0Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798438781;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=u/fvjb+ui7KGLns4TnyUyd+AOeoxrS4hnJmxJz6TVuo=;
+	b=PLxwpGfPTR5lQgMcqmGnuLkyTdTY80qgM1uHC86FirJDLKH3zK2Fo7YX7jHo+x+iWpw+
+	 ud3iR1Nj8ozwCaCqrcHGVCfBuQj4Kjl0B/JCJILK8vmTLfMUZrYIVxohknLq+cbpwqS78
+	 ketYtpIZv87gpqN5vyTaetKVd8wNSsgljTXgX4ggHrgEkg2Xe7i107WVqtbafb+Njhm/W
+	 DMQV1x4iDqe/kBTpy5lsPkB8cdDx++NeB37WaH8+GbehPVoa2kO3VI45K6hE5DaUzXlND
+	 4L3HHVThvOOXn1Vdi45xLpZ7HMuNfo2aFODIzLldTNGo6d9wR0UMWLjhM1W4zK6cPbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Vq8+T2Dq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MR4esV6g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1210606A31F;
-	Mon, 28 Dec 2026 06:18:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4810606A31F;
+	Mon, 28 Dec 2026 06:19:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Vq8+T2Dq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7785B1F000D9;
-	Mon, 28 Dec 2026 06:18:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798438726;
-	bh=bH5vhjkAt51zJ4h+pQ9pP5Eix2K0tLa8MsQG07YfYHE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Vq8+T2DqyIDPxhnwIW0HXQNBJ50SUIZP7dfCndQXXuhxjN6cC7etuCuNCyginS9uF
-	 Se78gPkYKPljRWlzez4hofdCZZYmjY3IRxIEimhdKYmpxyae9FYkQXqDB7A83tY8U4
-	 aSmNWVgMRKNfeR1g/eSz3vA62WtE0CNPG2+aHBOA=
-Date: Sun, 27 Dec 2026 22:18:45 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
-Cc: willy@infradead.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] xarray: clear the parent slot before freeing the node
-Message-Id: <20261227221845.003d9c23a01bdf9db6a44db3@linux-foundation.org>
-In-Reply-To: <20261228060024.1838944-1-malhyuk97@gmail.com>
-References: <20261212150802.177832-1-malhyuk97@gmail.com>
-	<20261228060024.1838944-1-malhyuk97@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MR4esV6g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C8611F000D9;
+	Mon, 28 Dec 2026 06:19:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798438781;
+	bh=u/fvjb+ui7KGLns4TnyUyd+AOeoxrS4hnJmxJz6TVuo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=MR4esV6gEMXQqhV74A4z/RrSjqVsh1xQWYZTznShayhlOKj30shu8A1LaLP/9DypB
+	 91GV+5Tr4Y/QkXvy7a5T4r/gyqXUkIfW829cNqJQmSUE0cuwxB7y47dfOpqC5ZsUvu
+	 Wee0KpAX84DaiD56L+X0kkYhyC+eLmtZvDVoQhncswIXKmgMtHDJqE9sapoY4Lf3IA
+	 QiDXzmPO6cOg0OyCY/rM3UKFCYrBiSrjjT4VMe1x96k/jfqTu3LuICAbwOelvup/pk
+	 9ygL/Lz+nSop3bRj+LRHjr6ZxedH/Ic3EybuDM1E2HhF2kZfJdIYn6IIZTFiUg2mGZ
+	 iJZksqKWmnUEg==
+Message-ID: <59397ca0-f3b8-4ed2-a612-ea8d665f8992@kernel.org>
+Date: Mon, 28 Dec 2026 15:19:38 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,26 +50,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] scsi: leapraid: return -ENOMEM when the PHY array
+ allocation fails
+To: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>,
+ Dongdong Hao <doubled@leap-io-kernel.com>,
+ "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K . Petersen" <mkp@kernel.org>
+Cc: Hannes Reinecke <hare@kernel.org>, linux-scsi@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261227181803.125725-1-hmjm081106@gmail.com>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <20261227181803.125725-1-hmjm081106@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Mon, 28 Dec 2026 15:00:24 +0900 "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com> wrote:
-
-> Hi Matthew, Andrew,
+On 12/28/26 03:18, Hezekiah Mogere Joseph Mayaka wrote:
+> leapraid_internal_exp_add() returns -EPERM when allocating the
+> expander PHY array fails. Return -ENOMEM instead, which is the error
+> for a failed allocation.
 > 
-> Gentle ping on this one. xas_delete_node() is unchanged in mainline as
-> of a79543c10b20, it still calls xa_node_free() before clearing xa_head
-> or the parent slot.
-> 
-> If you would like something changed, or want me to resend it after the
-> merge window, please let me know.
+> Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
+> Signed-off-by: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
 
-It's on my radar.  I spun up a test for this, confirmed that your patch
-makes the test work and then I ran out of gas.  Two weeks ago :(
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
 
-Let me send out what I have - please review, test, comment, feel free
-to take it over.
-
-
-
+-- 
+Damien Le Moal
+Western Digital Research
