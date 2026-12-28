@@ -1,63 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.189.189.57
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798433619;
-	b=wLKbdH1pH7VDWocTYmS9JnBw5Tb4W3ltBDoIDhVXyBnciKM7br2WCcSd9tyTDD4V++RC
-	 kxbbpOlIbsnYT601APdNQdrCUeGkOgzr4Mcij67pmUwuAVtnTNSlyV9tdxttTW7NmtaoR
-	 Y+XKDpVoRHadCJNM3R4G4z9YkpVHsZmT0GQbiigRC7C231t90qs/nU8+iyN5K29tvu6Qc
-	 1XSmIVPhljnEBv8bK8TBQBca9uipPuw0Rao7hfVYWJ4vjCwxgM2dVTz6h6FAjZNULHLF1
-	 OoqGR87WamedTaROO6mO9GuL7Kxs/XJOP1ijAJfElcxU+bFenN1zf5J7takrFBx8djg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798433619;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=jguIlTf4K9yl46a/PkWzo6uhiMFVePhvbukd8F08eZE=;
-	b=2Nhye3DUs5lgXf32o/ekUfT0E6/zv1E8FR0agxm6CqHwY60SXO130XEZ23JHno8seluy
-	 mXYM721drDGB9Blu/JnqsUMlFqG9njcd9FZDWSkUfld2qf4cqvW56fLtjrFQ5D+Hz6t9+
-	 QRrdmqJkHjqe3snT8V56R9fbOrRGXMNbBqtqHfGyXRJ9zsdsNHboyQArJXnKsCplC1Apz
-	 pV1x8vnjf3ac7FGaikH5OPus19W22sHqyUkcHKbXj5dgO10Mz2U3e7V17pM2w7JGm7LHu
-	 gakvF7B/YLQt3G9JQ8Eg3aYjeRta2hnohiWXPmNF3JU/yCmsWxVyEe6WxURYs6naoAg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ten.jp;
-	spf=pass smtp.mailfrom=ten.jp;
-	dkim=pass header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=myAuDgXj;
-	arc=none smtp.remote-ip=103.189.189.57
-Received: from b.same.jp (b.same.jp [103.189.189.57])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.59
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798433686;
+	b=Horo4Tdst5/tcikxRWMbmbhZK53t4qwTCchp61jGZiU3GDxG2JAwhvUbA/PzOA5x/hK2
+	 C+PxDSjl8R4Qnytkt6EhSEEb56YqANzFSupILKZCWx25POd/CRhSW1PkFu3DaZAw+RRiZ
+	 nokgF1tMSTA7RXySJzmyuCalGJ/4HtiJAMvjhvbZjwPQi9yMY9G6CCGXsutE4WI0nXPh9
+	 lt7cp2/uCxlClkJCPBcu3KnvUeH1ie4Jpp/ju+zYiKBlMQMn9BsZIOOtdv52jH200wzk5
+	 t2xv120Yu525PlKhWOLVof1jyfTcStBZ1Altw1E1YcF+lj1LKbCn9QDoFeJZtKTdnrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798433686;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=M9rCXRcMmCoL5IG7IaEVELlKPa47dlFJV4FwssIrucc=;
+	b=xtL3rSrknTUi0+yxaeOMZcyc4FFp0ltBjF7zN6SnHPFrHQnv/AGO++Hm4KLv/QhIH+vc
+	 Ad7mJpP+ibpOoO+PlGl8n+FgwdcmJdTK1Kdl2qGUIOAv3IOBKGs1rMbyUqbweKV/uGSfB
+	 Tut6BinYVxO6DXt5kbMH9cFi9L6KXBPNSR1FftM+TUpFzC5X5zs7xhL5nU54m31QQMD88
+	 BxaTTWXHLPJ0nZUWOsxp+UEEtTZBPmclN+ZXnUN2Ul74qOfrTKrZhmKUu8oecBFjAqZRa
+	 PfDeipmnPwoFXKtUcrYMotd63aDnorNxMVdealTP8uPHXEfAw6RCwJdKixG+2wtXBkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qej3KtJz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.59
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011059.outbound.protection.outlook.com [52.101.57.59])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9129606A682;
-	Mon, 28 Dec 2026 04:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9129606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ten.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ten.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE25606A31F;
+	Mon, 28 Dec 2026 04:54:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE25606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ten.jp header.i=@ten.jp header.a=rsa-sha256 header.s=hina header.b=myAuDgXj
-Received: from b.same.jp (localhost [127.0.0.1])
-	by b.same.jp (HAKO) with ESMTP id 2DFF9164CED;
-	Mon, 28 Dec 2026 13:53:37 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ten.jp; h=cc:cc
-	:content-transfer-encoding:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=hina;
-	 bh=jguIlTf4K9yl46a/PkWzo6uhiMFVePhvbukd8F08eZE=; b=myAuDgXjeKZZ
-	MKxaDsOtq5z9iarRTOtVb3sH3uUehaEu9h7QFrmiBtcGjzpZuEPeYhnaJYD84Mu1
-	F54z69fkPmuOEoSY0tX1Lc+saHvj7oi/7+fwl3iFvjSx2s1VopeQQCP1UCvRYrID
-	4M1w7+yX/1qMI6KOr7G85iVAZzA/P0Cu70HJRZz5U0dgj6P99EDDK8inJvgGOpvP
-	/b0Pcy4ZFm8x+Cw09qVDESAXp8we0onP56HRU/GM7rWApVafrg1C9H9HypJ+XBFQ
-	qmoAOesOhhHRpRn4XZ7+ggJZb08fh3lSgihR3KXp+kU2lzt153IRH9in0Kp0Ahio
-	T2NX/VSEQg==
-From: Haru Yang <haru@ten.jp>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Marcin Sznurkowski <kerszx@gmail.com>,
-	ntfs3@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] fs/ntfs3: do not expose old data when a mapped file grows
-Date: Mon, 28 Dec 2026 13:53:03 +0900
-Message-ID: <20261228045304.36608-3-haru@ten.jp>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261228045304.36608-1-haru@ten.jp>
-References: <20261228045304.36608-1-haru@ten.jp>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qej3KtJz
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=BXig9iNIL8BFLRNxqXEvyaW81p1s6KMh+x5OM9u/TJi0o+TrNRp8cTfM04EjG00ihWphqVjR9GsCcHCcT9Cb9SwU9tqmNIFZvrKGbBf89gxe9EX8fdAPdcQR/f1MdSzLMVs/0eAxwM0R4b+Ss8Ba7lPGdfpZ+agmDQksUV58bSKBM6U0EjMOi+IsssdW6KL35A3pdI7jb/Jy0hd6EXfyWjU7yFLeh5IrmBGtYTjdgrKuza0GIc0ifAXzpQ5Ic7fb03GyAKqKwqu+IvID7kK8odDWH0vZD05r5CHIXenjWHpO+LI9BJRxpN+bly/awYYakjrHp/V+DV8lHh3YxGEtCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=M9rCXRcMmCoL5IG7IaEVELlKPa47dlFJV4FwssIrucc=;
+ b=FrHeypYvvJtuxsUY6SeFejQCVL/jV/j+tncC43ex7BFC5RC3NX+2fcXXjqYsrlS0a8wRO2bZDeAEEeScOGQCiLQDH8Ak+fMqYVOY0ghqb/k8p16QwidaGak5y1wWoo1OL/miw6PCABVwHGlvx6j77EtZh7EmZjPx0got5SMAvl50kFsa5yBCOhDoUP3zfX5Jg2N40EU0xGce+e+u8SivfkA4xoz0q/h1Oiyan+9gTkylsIM9dgnrOdCc1cmBmBL6utbA26Q4ASQ5LdR5hra/5qkjg4NnFPxyBrVT5w3X+kCQ/Goi90nKyeYfG/hbyMv2gxwyrxfXTELVaiW7EfB7Tg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=kernel.dk smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=M9rCXRcMmCoL5IG7IaEVELlKPa47dlFJV4FwssIrucc=;
+ b=qej3KtJzHFbVhgtONXmFcbJue7DnUmexhSTgoBS9ExNkR//5NAK4FIWu4E0DFt56lx+DJY/KKzMP7MV4nbQtN1Tdvy+WxNsgS+62brAyOwdkAXu+kWJL5s+KrRKP3PpFxrb2828bZpOIUcku/IyWloV57A9LK5BIeyIKVO+vRv4DRdKaZbvuEMeezU7Z8R07LZc82+u2Cv0FD5gJEEGWYnbzWQRzYjxCSFrxn2qNqIXpTyj3yavpQft96ggNE4k1RiDKzEXTjFqKt74i5P86fn/qO+uxSP2J5ioRMaHm9dgY05+QbHhzYHV8ZAINM/EZK5vB30E3tKA8G33fMcAxtQ==
+Received: from BYAPR05CA0100.namprd05.prod.outlook.com (2603:10b6:a03:e0::34)
+ by CH1PPF0B4A257F6.namprd12.prod.outlook.com (2603:10b6:61f:fc00::605) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 04:54:40 +0000
+Received: from SJ1PEPF000037B6.namprd05.prod.outlook.com
+ (2603:10b6:a03:e0:cafe::9d) by BYAPR05CA0100.outlook.office365.com
+ (2603:10b6:a03:e0::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.7 via Frontend Transport; Mon, 28
+ Dec 2026 04:54:40 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ SJ1PEPF000037B6.mail.protection.outlook.com (10.167.244.203) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 04:54:40 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 27 Dec
+ 2026 20:54:26 -0800
+Received: from robelin-Precision-3660.nvidia.com (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Sun, 27 Dec 2026 20:54:24 -0800
+From: Robert Lin <robelin@nvidia.com>
+To: Jens Axboe <axboe@kernel.dk>
+CC: Robert Lin <robelin@nvidia.com>, Ming Lei <ming.lei@redhat.com>,
+	"Christoph Hellwig" <hch@lst.de>, Keith Busch <kbusch@kernel.org>,
+	<linux-nvme@lists.infradead.org>, <linux-block@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] blk-mq: Always rebuild the queue map in blk_mq_update_nr_hw_queues()
+Date: Mon, 28 Dec 2026 12:54:09 +0800
+Message-ID: <20261228045409.117554-1-robelin@nvidia.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261111032154.49207-1-robelin@nvidia.com>
+References: <20261111032154.49207-1-robelin@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,179 +114,57 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B6:EE_|CH1PPF0B4A257F6:EE_
+X-MS-Office365-Filtering-Correlation-Id: 28165699-ba6b-4566-ff47-08df649eae41
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|261223233116899003|376014|36860700016|23010399003|1800799024|11063799006|56012099006|261009223027099003|18002099003|22082099003|261022075727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	zTz+Ixj0Ii5gFVrAXYli7frrvARV5y3DurApd47R8Ns6tNtsxrvd61BK4cyeRY1oa4If/v6uG4yF6hrdj0L1iBvwq1/bC14NqDuSGBPPbtzQEkZ8phYZzIw1TeagSbeSwVG/SSCi1eoZIV9SvBtnN1IKP96NfZpEocwGF65fFPJnQ0BT62NnPGl+xHEpNQI5BKY1a3EXKuXYVdLK5eWQk90rtTuKoyt5Qv0cWeXhCUcCWuCKp0XTwM0LvfGmKPnRkPW3P84RhwTWlKHYkue6F/pah9j32rpS51bYoCquM264LwPF/J39uhmiMqLyAZICTp26skNkw60IBqQSrFkKPaV5PUmNp4i7AgahThgrdsdULIKG9CY4kS2+1gnJR4VFQaXv2P/8BGVF/MF1fk0SlCcMaOZkVZnqnbm1xJzOiPJAujqP5bcIxi8aIXfq7bRiOA744mr5djhnYe1sE8RKbj8sQzWgKMWlIw+NSlzEcA1oX0ahGBpjetUlNfBlAqJIIMZD0Ul+BveF2j/7uQeRBM+0AWbmtxq0BhV/BVxwBtCire6W3RmB9PmXGuktolTQ05GsE0LlZig8p3J9frOVkTkDgN1kylpt2gUM4c1kgiHctHovn7/riegXVYg1Qgx+LO9xdX1A/OZnet6iAovl2+joQlTPcfDT8XyRlzyUlzCdNDcc1lm8jJuBU8Cze2IEA6bS26CJmn4fOmHjPg0pYQ==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(261223233116899003)(376014)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(18002099003)(22082099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	/zRpbZlxO2X4G62hJhX4zJnvDtbNPaiveb683xDLzcZsl/5JxwUFqK0OIeKqsjvA/0F4ktWRAKZlgIlZ6CmEE64tiMCiNxcBIWhHdZYsvnPHvkh82FtH08WP5FUYJ4YlAc/rJep8LQUqnROSb2guE2rAKmZnLExt4T8SFwAMj6wfz2eKAXQ4JxuI3Dv4NnCOXVTpT1mC1pKllm9v9j3hWs4JFYwfE0wbRgz1MRQiKrNeNelvYoPORaWHNSqYoGh59Wv5LoYX5vqqBq1eFq7f+jnBUAva3tKWIho7WBf8zs1wtZT797F5BqTrDgGrcjtTuPQtMYQq/Dgm9Um+B50+cUyIJQ2adkJFoPlIda16ITA3rXN/ZxvCZTp9ndv9WxUPWCDisz7ZhApunISrjbH/mTZ9l35orM2MY83IHUNNcKbXeMt7QdkLXCs9tCYulXDz
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 04:54:40.0637
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 28165699-ba6b-4566-ff47-08df649eae41
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SJ1PEPF000037B6.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPF0B4A257F6
 
-ntfs_filemap_close() raises i_valid to the end of the mapping, but only
-the part of the file that existed at mmap() time has been zeroed. If a
-file is mapped while it is empty, then made longer with ftruncate() or
-fallocate() and unmapped, all of it counts as written and shows what the
-disk held there before:
+Hi Jens, Ming, Christoph, Keith,
 
-  fd = open("f", O_RDWR | O_CREAT, 0600);
-  p = mmap(NULL, 1 << 20, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-  ftruncate(fd, 1 << 20);
-  munmap(p, 1 << 20);
-  /* after a remount, f has 1 MiB of old clusters */
+Gentle ping on this patch. I have also added linux-nvme and a few more
+reviewers, since the affected path is the NVMe controller reset.
 
-So anybody who can write to the volume can read deleted files. Also, what
-is stored through the mapping is lost if fsync() is called before munmap()
-and the system goes down then, as i_valid is still 0.
+In short: __blk_mq_update_nr_hw_queues() returns early when the number
+of hardware queues is unchanged, but for NVMe the managed IRQ affinity
+is recomputed on every reset, so the CPU -> hctx map can become stale
+even though the queue count stays the same. I/O from some CPUs is then
+sent to a queue whose interrupt is affine only to offline CPUs, and it
+only completes through the I/O timeout (23-30 seconds on my Jetson
+Orin).
 
-Do not raise i_valid in ntfs_filemap_close(). mmap() has already done it
-for the size at that time. When a file that has been mapped shared grows,
-zero the new part. Do this under the invalidate lock, so that no page of
-it can be faulted in and written before it is zeroed. For the same reason
-ntfs_setattr() must not set the new i_size before the lock is taken, so
-call truncate_setsize() only when the file shrinks.
+It can be reproduced without suspend: offline CPU4 and CPU5 shortly
+after boot, then write 1 to reset_controller and issue direct reads from
+CPU0 and CPU1.
 
-rw_mapped is set before mmap() reads i_size, and tested after the size has
-changed. mapping_writably_mapped() is not enough, as it only counts the
-mapping after ->mmap_prepare().
+Any comments would be appreciated.
 
-mremap() can still make a writable mapping longer without calling
-->mmap_prepare(). So far ntfs_filemap_close() raised i_valid for that part
-as well, which kept what was stored there but also showed old data. Now
-i_valid stays, and what is stored there is lost. So this patch needs
-"ntfs3: prevent expansion of writable mappings" by Marcin Sznurkowski,
-which makes mremap() refuse it.
+Thanks,
+Robert
 
-Two older cases remain: a write() that stops halfway leaves i_size beyond
-i_valid, and a mapping that becomes writable with mprotect() has not
-raised i_valid. What is stored there is lost at munmap().
-
-Found with Claude.
-
-Fixes: 099ef9ab9203 ("fs/ntfs3: implement iomap-based file operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haru Yang <haru@ten.jp>
----
- fs/ntfs3/file.c    | 67 ++++++++++++++++++++++++++++++++++++++++++++++--------
- fs/ntfs3/ntfs_fs.h |  2 ++
- 2 files changed, 59 insertions(+), 10 deletions(-)
-
-diff --git a/fs/ntfs3/file.c b/fs/ntfs3/file.c
-index 5fca8da..c26352d 100644
---- a/fs/ntfs3/file.c
-+++ b/fs/ntfs3/file.c
-@@ -356,19 +356,51 @@ static void ntfs_zero_tail(struct address_space *mapping, loff_t from)
- 	folio_batch_release(&fbatch);
- }
- 
-+/*
-+ * i_valid is not raised here: nobody has zeroed what is behind it, and the file
-+ * would show what the disk held there before.  It covers the mapping already,
-+ * see ntfs_file_mmap_prepare() and ntfs_grow_mapped().
-+ */
- static void ntfs_filemap_close(struct vm_area_struct *vma)
- {
- 	struct inode *inode = file_inode(vma->vm_file);
-+
-+	ntfs_zero_tail(inode->i_mapping, ntfs_i(inode)->i_valid);
-+}
-+
-+/*
-+ * ntfs_grow_mapped - Make a file longer that may be mapped.
-+ *
-+ * A mapping made before the file was this long can store there from now on,
-+ * and only up to i_valid is it kept: zero what the file gains, before anybody
-+ * can have a page of it.  The caller holds the inode's lock.
-+ */
-+static int ntfs_grow_mapped(struct inode *inode, loff_t new_size)
-+{
-+	struct address_space *mapping = inode->i_mapping;
- 	struct ntfs_inode *ni = ntfs_i(inode);
--	u64 i_size = i_size_read(inode);
--	u64 from = (u64)vma->vm_pgoff << PAGE_SHIFT;
--	u64 to = min(i_size, from + vma->vm_end - vma->vm_start);
-+	loff_t old_size = i_size_read(inode);
-+	int err;
- 
--	if (ni->i_valid < to) {
--		ni->i_valid = to;
--		mark_inode_dirty(inode);
-+	filemap_invalidate_lock(mapping);
-+
-+	err = ntfs_set_size(inode, new_size);
-+	if (err)
-+		goto out;
-+
-+	/* Pairs with ntfs_file_mmap_prepare(): it sees the size, or we it. */
-+	smp_mb();
-+	if (!READ_ONCE(ni->rw_mapped) || is_compressed(ni))
-+		goto out;
-+
-+	err = ntfs_extend_initialized_size(NULL, ni, new_size);
-+	if (err) {
-+		truncate_setsize(inode, old_size);
-+		ntfs_set_size(inode, old_size);
- 	}
--	ntfs_zero_tail(inode->i_mapping, ni->i_valid);
-+out:
-+	filemap_invalidate_unlock(mapping);
-+	return err;
- }
- 
- /* Copy of generic_file_vm_ops. */
-@@ -417,6 +449,13 @@ static int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
- 		file->f_ra.ra_pages = 0;
- 	}
- 
-+	if (vma_desc_test(desc, VMA_SHARED_BIT) &&
-+	    vma_desc_test(desc, VMA_MAYWRITE_BIT)) {
-+		WRITE_ONCE(ni->rw_mapped, true);
-+		/* Pairs with ntfs_grow_mapped(). */
-+		smp_mb();
-+	}
-+
- 	if (rw) {
- 		u64 from = (u64)desc->pgoff << PAGE_SHIFT;
- 		u64 to = min_t(u64, i_size_read(inode),
-@@ -656,7 +695,9 @@ static long ntfs_fallocate(struct file *file, int mode, loff_t vbo, loff_t len)
- 			/*
- 			 * Allocate clusters, do not change 'valid' size.
- 			 */
--			err = ntfs_set_size(inode, new_size);
-+			err = mode & FALLOC_FL_KEEP_SIZE ?
-+				      ntfs_set_size(inode, new_size) :
-+				      ntfs_grow_mapped(inode, new_size);
- 			if (err)
- 				goto out;
- 		}
-@@ -740,14 +781,20 @@ int ntfs_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		newsize = attr->ia_size;
- 
- 		if (newsize != oldsize) {
--			truncate_setsize(inode, newsize);
-+			if (newsize < oldsize)
-+				truncate_setsize(inode, newsize);
- 
--			err = ntfs_set_size(inode, newsize);
-+			err = newsize > oldsize ?
-+				      ntfs_grow_mapped(inode, newsize) :
-+				      ntfs_set_size(inode, newsize);
- 			if (err) {
- 				i_size_write(inode, oldsize);
- 				goto out;
- 			}
- 
-+			if (newsize > oldsize)
-+				pagecache_isize_extended(inode, oldsize, newsize);
-+
- 			ni->std_fa |= FILE_ATTRIBUTE_ARCHIVE;
- 			ni->ni_flags |= NI_FLAG_UPDATE_PARENT;
- 			inode_set_mtime_to_ts(inode,
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index 16e7eab..734ed90 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -371,6 +371,8 @@ struct ntfs_inode {
- 	 * Usually i_valid <= inode->i_size.
- 	 */
- 	u64 i_valid;
-+	/* A shared mapping that may write was made, see ntfs_grow_mapped(). */
-+	bool rw_mapped;
- 	struct timespec64 i_crtime;
- 
- 	struct mutex ni_lock;
--- 
-2.47.3
-
+Original patch:
+https://lore.kernel.org/lkml/20261111032154.49207-1-robelin@nvidia.com/
