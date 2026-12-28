@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798456284;
-	b=1F/MorNRjXpmu/w+F6kPbyyhNW69+Nd6EinFIHlODV7kYrSg05NpG7ezVOl3fwcuJ9gw
-	 HmGiwYQ0Zgxy9+QKYx8wddVEZwoGtjFZBUhHx2RGuDyQvOeqMGfArq0M5ybgo+0a+kt/M
-	 /+JJhqnhtXEdGOvyToyo8SLI/7A7DNsnw97GqLrcjzMJYYrZGiELl3IsocVgAQo+gTpzU
-	 D5xdDw4/WtGjU83ZpmjLqwwUwV/NSmXg+iSX1D4NOTMOr8hE+ELJzGYGZZudfGU3Rx6Od
-	 JC5cyhILaiea/XwnMidKpTc47t8qtttGjSLndGq1SqrHmUuH6cUQ8iA0qcvJVsdeZ4w==
+	t=1798456287;
+	b=3QA5r1PHRSw+w6pGmIaISh+8rP9bL88Uy+Q0YGbgn94i+yT/vqNafs2sblzw6CR5bxSu
+	 jFmWN1SjqI7+8t16i71ufaVg5T8XSkcNlmSqieTikbqRdNHvetPAb/sZ5V6NkFuBQic/6
+	 FAJKM5V7D2GXKyJX94PWhspRIOSmx7DKLVtFyk0hFG+rgzUrN20cyUjXDh18jHRODJwkF
+	 Fho+nHZTlNh43I3AsWYclTukug/HCqFMPWwdZybrxneULb/Cwmup4ledprzHfqi6Q1m/Q
+	 nXq7pQY/G1u6lJsusIfbgVuzL+QP8RYWAXw1CEynhhLiBkq77lgpvXpGfdIXvUKUagQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456284;
-	h=DMARC-Filter:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=r/KcDl+iNTAc98RKcekUfNcs4NAzp/np2dzgL8isEZ4=;
-	b=D7exy7zZxmI4xKxp/9IIqoDPbnoqDvafoYHH4PQkUbhiGJ1XJQAJWh3X9wA+oF574DPo
-	 1IYAUG2nnTHZCwE7RYAoe+FIDxXkvrDPHFZtY0e+JML4gur4KLnmbzLDsYiCrlRqQqU3n
-	 e+wCLgEqqfxTcjDuliJQTfAzdCgcjTIdeLUOLDiFU6zbPBK2NLu89B/0sYI67T6o7mk6C
-	 1ePnxIN/Qe1rHuYRjy+5zuHimPC4tm2mWEoZYLPFhG7nvwyHl/tI3LQShpSMMfNl4DSKI
-	 JPcwf6/5j950d+M2TtWi2KeXPEcvGElpPUtH9UglaU5nL0Kft5uOUFmUq3UlQUcyKAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456287;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=6r2VyUCNmWEsS3jt58ZI737c5Tz/oKlb0VbJP9iNC4s=;
+	b=CA4TOwj9jDyMa4g++omCceFGCZ+wyLhja9CRWVInyijWScmiPC6M6NIqrTaHsvq9P6GJ
+	 lEc+nIEMKzvXN+tiFw2R8ivTjNhnoOEec/BgAUGikbM3W8tuzvJSa4atCil5P/rQtmMu4
+	 pScUCHqQOcY0XaBzdOUOmeETdkJEVrB/US8qvPYwnikvVHCWwFhY0fog4SgnKZ8eMJqlR
+	 XzADAIHcQ82a1HEnRpYcgewGGSbdjkeDGusZu/HidHuC3p1LFdCkUBApgY5B7J4UxNEfP
+	 bP8WMRj0BSEnkSgCy30bfSvJFKrzO0FwSmJADloNuowgfdjbq8xcsQ15ZKMsWZyTfcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kemnade.info;
 	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=iFrQIZek;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=x4l30EVS;
 	arc=none smtp.remote-ip=178.238.236.174
 Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2563C606A699;
-	Mon, 28 Dec 2026 11:11:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2563C606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5915760A2619;
+	Mon, 28 Dec 2026 11:11:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5915760A2619
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=iFrQIZek
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=x4l30EVS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:Subject:From:Reply-To:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=r/KcDl+iNTAc98RKcekUfNcs4NAzp/np2dzgL8isEZ4=; t=1798456281; x=1799665881; 
-	b=iFrQIZek1myWVudMFpHl8AhcIKbSnUQohXNSCfGBC6VA2Cj4oqB4Tx+rGWWpXRXBXUeuoCODv8B
-	AraWyWl/yHztNeMfsJbsP9z4h9fUYhQa/FEp1cuHuOH9i5GqdH3GeBn+JHBkh7VIXUOBpYHGKFlGz
-	fV7l82Jx1qBwFh17Rwx2wZtUghYwyfuFwgxJoL3FFTOwg3uaB5Xr5KEQb0NfAEF6TF7L+UpyKwxCY
-	E8xICXyFy2z+Z1xbKLIdKeLv9Va2L4OFFS4u8Eq+h3JN9lDM+1wl2CTx/n9I2Vm19KO74Z8foo7wR
-	d+h5xsrb1OYVUUkJyAea1wIY5+EX0NXWj4mw==;
+	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=6r2VyUCNmWEsS3jt58ZI737c5Tz/oKlb0VbJP9iNC4s=; t=1798456286; x=1799665886; 
+	b=x4l30EVS6jYxfM61DSBrsXhXEOZ0dgWgtCHR3GdvXRm71M5xSqhHcok30yhifOk0TRT39isfIDq
+	vqMuqn3yXTqOedNO0g/MtR9uCcfLYl3k8SMkGyXiTORiN2NPOiBnDPiCv1ATrnyhrS4NUja/9388n
+	KlSZTIQUX0OJfLGIChUZgTGh3lka0ksnWNsJblE1LkX/6kgZzHYhW4PcBKxOdwZtck6LR6HDAiT2T
+	I3bay7mEaF3itfPut/Ew6K5saCx1VrAlmIyR77Nmd2w+pmPjiIJUsZJd/ZauO04e+2RPogbBPITMy
+	ultJrQRGQskNGK8rFRWqNQ/OH7xBTcT2B3JA==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Subject: [PATCH v2 00/11] drm: panel: Add support for Epson Moverio BT 200
- display
-Date: Mon, 28 Dec 2026 12:09:53 +0100
-Message-Id: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+Date: Mon, 28 Dec 2026 12:10:02 +0100
+Subject: [PATCH v2 09/11] ARM: OMAP2+: enable shared gpios
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,11 +56,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIJDMmsC/22Oyw6CMBBFf4V0bQ0dag2u/A/DooWpjo+CLTQaw
- r9bUOPG5Z2ce8+MLKAnDGyXjcxjpECtSwFWGatP2h2RU5MygxxUXoLgBninHV55JM2NpyYhRks
- ot9IoAZalZufR0mNZPVTvHAZzxrqfpz6Ex/uQdP0PO1HoW/9cfolivn618FcbBc+53FhbKFMoW
- dv9BW9ON7gmZ1tWTdP0AnyusFbgAAAA
-X-Change-ID: 20260921-b2-panel-via-bridge-ba42974b612f
+Message-Id: <20261228-b2-panel-via-bridge-v2-9-d33db8c0c0b5@kemnade.info>
+References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, 
@@ -82,88 +78,45 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3229; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=YB4TFXWuASELPqV6OfnM6S8dMdnWcS/Pcb4p+qPCl/Y=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOOCI5uetLaEVEb5yicIM81VpM3XtHOTOwYC
- vxLtbnfQXCJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDjgAKCRCEYUX6QCjc
- 8eHcD/9dzHLymu5VZ73Mzd8WudcVT70IytHwUk+C8xyOVL4sa+SFpdYvAV2lSn17LVv5OWfipqI
- CuD2wfMfw5Tv3EOYayHlvUpKf2PmOMe3WMavba4HlHEpnPkZ9BwBu7IfQLXHQmmSWYQe7NqqvxQ
- JU748eUu4eTMw5q4+lzOWVBu9N8/zLIxMXlRsa0/zTapCSfr+bpnUFJzCRZlVO2SavB5J7KA7fK
- u2FtvV9TtPReQlSXcpPThm3DQK7lFOkbmVe1y9zp4AvvccqO+9ORsjJ9N8lw9TdSe1FFiDha49O
- hgrhkVH5H428WlKUD9lbPnJ2X2vXoGBV+ARlfgm3FdlTmFpCYng4K7fUmGaL4ZVpp3IG4Bj7da3
- ncNfr0Er07KltsDpoouheGEbKfsl8G3ge6P4LmJHgQCrEfy2Quaj456NDnmfz8ZFwOohfz8Rsfy
- B9NTD8cKJXuNOs5nzNNsSHksREliTvI+WVxy19EgU9N1Xx9B8QciyLXSWPZpdgQOrnVbdPcF1rw
- hyH2yahfi3bbIk+cpTVoZbFrRrtBOEB2t1V0oy75BnwSkC5lUgWfaJpMuEOcVhTszFgTo/cYmBF
- J7c7c2GAReDc+Fj7jvpiIv+nSaT/NNePkWFeHSEfRQ7861ZTR8hNTPVhvjqSnb17fOkEovAhhU3
- BDHxAnu6hEBTZpA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=757; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=B+HNWGxoSQI7ehKxFRPKXbGvEJ7gRA/r6xyjrXu3hVc=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOtc+Zw2rab04NPQA0Yf3mqlGiyuVQvREa2E
+ Li1Q2pTObKJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDrQAKCRCEYUX6QCjc
+ 8Yc0D/9T3tGBBVeh6TcUQsx+FfTtj2RdUuahaU4SRMQYDwxcrf3FEb5WSriVOYeHAiUuLyEJaBV
+ DAqewa9Hs7P43F9gXrJ2EyAGcKmlQYOdbqpW43qzmCNSPYJXabAQxZN9Ecr+JMcLI5aYtK8WI8I
+ 9+/aZkYB1nnz5Ke5aTuF21tK/PENhj0bm0vD5WORFxK8sla8aSfnu1wfiZv0yxPtd8x/A7gXUnI
+ gg6rtDlkayvRGZfkH7XSBCwsVJNWOegxNAuUluO2rxltkraTzh2Q2r3X/gr474y+//6y7yijxWa
+ UVYHXZsz4L7gC0cqNijmRavpaoiP56onx4Vb5MoyH/mPlTpgkkxwy/0SK9JbYqQ/XAM7oUTTE93
+ kE88qr1jErWyVMf4Y3GXSquhWcWJzzJjzKxcdi0EtvtLBoEsG87wcjB/WrpJm91I15bD0QGnBmb
+ 8a4KgjrYE/EsHSad3Tj+gM+gyRhW79D6686tMj+GcUpCFaFdIRFpyux7oqganXgB8T5mU9AQi6l
+ 9LaurYU70Bdh16PxlFuhofGN0flyjgUKOgcpdGCT8y5UQ8HfuYdu9R0RyE1m9eY8nEGf1Qnyclz
+ 6sC3kL/gKY/kWJa2C4pAVPCNJi+KjVmsYlJ/Ucq7WJld9elO/0vVZo9O5LnTJ4BZ3YKv4tvBEig
+ rh0NlZIGr/q5PWQ==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-The Epson Moverio BT200 AR glasses have two displays. Each is behind a
-TC358762. As disassembly of that unit is not feasible, not much can be
-found out about the display chip itself, so no good compatible name for
-the panel can be found. Also I do not have access to a full datasheet
-for the bridge, so my knowledge there is limited
-As the panel needs to be configured via SPI, add support in the bridge
-for that, also the initialisation needs to be moved to pre_enable()
-to be able to use SPI in the panel driver alse in prepare(). To be able
-to properly narrow down any issues, add some read checks. Since two
-lanes are in use, the intenal PLL needs to be configured to derive
-proper clocks. Check for success there.
-Input clock is set to a plausible value derived from vendor
-PLL configuration.
-
-Issues / Limitations:
-- SPI only works if bridge is pre-enabled, probably does not matter
-  as the main use case is to control the display behind it and
-  SPI transactions are properly rejected if the bridge is not ready.
-- error messages on first read in reinitialisation without reset,
-  no practical problems seem to be connected to this.
-  As in most cases, a reset will be there, it matters even less.
+There is a shared reset pin on the Epson, CONFIG_RESET_GPIO in combination
+with reset controller does not help due to not parsing of gpio quirks, so
+enable shared gpios.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
-Changes in v2:
-- proper PLL configuration with input clock
-- NVMEM usage for intialisation if available
-- display initialisation split up 
-- style cleanup
-- error message on backlight init failure (Uwe)
-- description for lptxtimecnt
-- do not move LCDCTRL setup
-- wire up backlight
-- no mod_devicetable.h include (Uwe)
-- Link to v1: https://patch.msgid.link/20260922-b2-panel-via-bridge-v1-0-45ff36b364cf@kemnade.info
+ arch/arm/mach-omap2/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-Andreas Kemnade (11):
-      dt-bindings: display: panel: Add panel for Epson Moverio BT-200
-      drm: panel: Add panel for Epson Moverio BT200
-      dt-bindings: display: bridge: tc358762: Add some missing properties
-      drm/bridge: tc358762: Move initialisation to pre_enable
-      drm/bridge: tc358762: add SPI master support to control panels
-      drm/bridge: tc358762: make LPTXTIMECNT configurable
-      drm/bridge: tc358762: read back ID register
-      drm/bridge: tc358762: Basic support for 2 lanes
-      ARM: OMAP2+: enable shared gpios
-      ARM: dts: ti/omap: embt2: add eeprom
-      ARM: dts: ti/omap: omap4-embt2ws: Add displays
+diff --git a/arch/arm/mach-omap2/Kconfig b/arch/arm/mach-omap2/Kconfig
+index 79f8afe3a6bfa..c137e5e8f9caf 100644
+--- a/arch/arm/mach-omap2/Kconfig
++++ b/arch/arm/mach-omap2/Kconfig
+@@ -35,6 +35,7 @@ config ARCH_OMAP4
+ 	select ARM_GIC
+ 	select HAVE_ARM_SCU if SMP
+ 	select HAVE_ARM_TWD if SMP
++	select HAVE_SHARED_GPIOS
+ 	select OMAP_INTERCONNECT
+ 	select OMAP_INTERCONNECT_BARRIER
+ 	select PL310_ERRATA_588369 if CACHE_L2X0
 
- .../bindings/display/bridge/toshiba,tc358762.yaml  |  16 +
- .../bindings/display/panel/epson,panel-bt200.yaml  |  52 +++
- arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts  | 178 +++++++++-
- arch/arm/mach-omap2/Kconfig                        |   1 +
- drivers/gpu/drm/bridge/tc358762.c                  | 333 +++++++++++++++++--
- drivers/gpu/drm/panel/Kconfig                      |  10 +
- drivers/gpu/drm/panel/Makefile                     |   1 +
- drivers/gpu/drm/panel/panel-epson-bt200.c          | 367 +++++++++++++++++++++
- 8 files changed, 918 insertions(+), 40 deletions(-)
----
-base-commit: 9ca8ec2d657977718af097b914509fa4fe7e482a
-base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-change-id: 20260921-b2-panel-via-bridge-ba42974b612f
-
-Best regards,
---  
-Andreas Kemnade <andreas@kemnade.info>
+-- 
+2.47.3
 
