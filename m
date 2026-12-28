@@ -1,61 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470461;
-	b=ROvhtVUJLbincoiO7+GSU207us9k7Cg882Pu8eAe1wFg24cUGA+ukH0J60QN4uWbFwgC
-	 v14SH+M2Gx7JPgoPFAD5S5Ob4N2MMRz5DX5S/5oOecbyh7fTjFkMFIdSgzif4TIxscAM2
-	 fgbTuBLs7k9hpRoYrR8dIKPmdZmj/9ATMPoHDIgFjlFIHrysM4wCtMTWe+DDkitB8SH04
-	 TObjsxERMFfByt270HXgqSXxcsuXFhGeSvl7Ql/npfczSp9MfMkfWjdsFTd8if2RBO2a5
-	 PGEEYYJ+tLkXMBdY/p5OJ3H7wilH1XZYlKG8xOhG7jD6oKaE4ukZjGkytV131sYwKZg==
+	t=1798470696;
+	b=jbSd/7nfVy1sFICBnR84s5lyUjEPbvJ1+BZ9zXekxY8komOTaaGOMi4DmZ9y89c4ekxN
+	 FRN+mf1ETQtKNTZItXEmqBRRG5QLcsjqgJ6fzQqY/8u8uflabmYRPRAhozLHn4An7KF2S
+	 Euot1eyiJzGARQ/KCjI76rjL3+t0wkErstUM+jRuoWkIW4vqFlMEC4xcqv1LYTCkN4CUH
+	 qsdP5ZlvJjAW4A6TACGIA7PkpFeg5ohWk8Knd5ugbisPkOC7E/xXh8YIFeb6YT7BsHdPt
+	 Y633qG4MReF2taXWigXbKtLfYUbYU8LACsiIFVkYWbIReeVWgvtiZpsD33BGilr/q+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470461;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xMjIgH/ksBTfBW05xUAkOXabVz8vCVibXVATkbp5gg8=;
-	b=YQzVtXtUnlJzFZ30CT951ntfuxPX4/uqFxzXmjp6V5u3VvQu2llUelGh2FdMYXhzC613
-	 sRc9VrUYlfp0KStWol/T5cVdO0k3y7gl2dWyQYy81sZBYa8qerkbtF4IFk0aqj8Kgm0gi
-	 lMK+kP6D3JkXH68EyH8+CB3AbXDVLcqYZE/NcGE7+4EAfFLBIXzp/svqs6haKvPvKyZ1f
-	 1RC7bWEjvhnNhZHdIkGnGjWGSIIL9e1Cy9hwfRTitcKUduzYP9zr/Zh0xKxO6tA+cs9db
-	 g1WWngANit55Rn8hdbgCjKh7lGDGonkejkCw6DcmwTHDdstY807b8aey8qy3xxBPWxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470696;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=OZ0GPR6Ae4yHOWttW5Zrd8Xaj1jRlsoeojhzPp8RY94=;
+	b=PtmxPiSNFDTATkeWdT8euhqgD6CjL9LXiJ4RF93gCDMcfWsTJws9kBGQHqs6SioFuu5c
+	 FMUDtiLMKlsorolYEowhvSLW0jrqGtSTIqbVZiMypNhA4TN4hGkU1lIbQgaBpKWvWrN0U
+	 +KWYzpMLZQ0F60JC0tAk/fN2zRsoqeL6OUUgnf9QWky4fenRftTBU2fp+2uU8EpnMeooJ
+	 nQVFIPTwQj2BNWRDT2stKpzBZ3uw4U/8c4SgdqiTP44SVjoRKh0BosEQUsXzu0gW3F6tW
+	 0QCO8oQLrjxF8dJDkV5cBoY4sTG4agsTcUS1HX9n6sEqZ2P2oujLFDSB3VqGdFc+PNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Km++m0oN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPu3OzMR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37715606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 15:07:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95901606A683;
+	Mon, 28 Dec 2026 15:11:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Km++m0oN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 905401F000DA;
-	Mon, 28 Dec 2026 15:07:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPu3OzMR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E91CE1F000DA;
+	Mon, 28 Dec 2026 15:11:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798470460;
-	bh=xMjIgH/ksBTfBW05xUAkOXabVz8vCVibXVATkbp5gg8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Km++m0oN34JVvIO/OcoSeCmYTMjC3ffckvZnOtxEfkm3YweMK4iD8vldWmytsBiRV
-	 V1vVNxifh64Sgr0PMlAqrkHFtrLLge0h0uEC+sQw+BAfJ74xEjE5qQuDvmOiLjiWp7
-	 EhC54yGV5vWdTByoZD9QFnCAibcVPiMhrWfvFTBxCUra8mB5UMFmlNclXZ+bvbGCEB
-	 G1AfoPP8Btq3z5KvlHfJEPXaJfftEIGrcFzY7TLMFOk/F/QfTb36jHsFR+20BNQVoX
-	 jwaY//ubVyIygjXrDaPh1QE7OKWNejUAi+n90lIglhwqWR/Mn9x8oGUlDlMDVA5hKN
-	 uws6Wk1MyAzJw==
-Date: Mon, 28 Dec 2026 07:07:39 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: Reinette Chatre <reinette.chatre@intel.com>
-Cc: Tony Luck <tony.luck@intel.com>, Ben Horgan <ben.horgan@arm.com>,
-	James Morse <james.morse@arm.com>,
-	Dave Martin <Dave.Martin@arm.com>, Babu Moger <babu.moger@amd.com>,
-	Fenghua Yu <fenghuay@nvidia.com>, Chen Yu <yu.c.chen@intel.com>,
-	Jinjie Ruan <ruanjinjie@huawei.com>, Borislav Petkov <bp@alien8.de>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Peter Newman <peternewman@google.com>,
-	"x86@kernel.org" <x86@kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [RFC v3] arm,x86,fs/resctrl: Generic schema description Proof of
- Concept
-Message-ID: <azJ7O3Aj4JMUKxFg@thelio>
-References: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
+	s=k20260515; t=1798470696;
+	bh=OZ0GPR6Ae4yHOWttW5Zrd8Xaj1jRlsoeojhzPp8RY94=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=MPu3OzMRunnGc3D/rBuE3UBAE/IUIR2G8jst36bbJ1WHO6UlxT9J2GnEHhMdmE73r
+	 vdkCacsfXPnsN3uIdwsp/9HwPkRKJ4bxzVB9sYTORJvIOqyTiaKUfPpPlkPhcMtw/w
+	 1ubTjQTzeAB5F9eAiUi2YIVorJpb2bufbZi+/gotHQwIDUpRF6XBhh7KSf22nuaoMB
+	 1xK6vEoX/HAXCJ/4x/3ih39NlB8ZiTT76eFR1toybVtlYT7J/iWRzRhncHlaouD8wC
+	 9fW8Epdy9mucYnTUk8NK2gIDiWYmXBUzKkxGwgzNDXcfR76KC3d9ZwADldcMr1BzvH
+	 oBvV3lSbscrmw==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 41DEDF40066;
+	Mon, 28 Dec 2026 10:11:35 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Mon, 28 Dec 2026 10:11:35 -0500
+X-ME-Sender: <xms:J3wya25arNzdVVUvbEwYYbCsX6IHuqd1iAwEK-xZbd_E_ASo0wq0VA>
+    <xme:J3wya6somGtOnY-xzrt_ce4C0mwcrreSKORdFjcOHNijyAuGu4i--zIpvYGQ7avvT
+    KH4DQhb2531zNVAcWiFlSr01hbGuXnI4IoYAl6h6icXfLoZcVbX5U3d>
+X-ME-Proxy-Cause: dmFkZTGYF3JbjWv55JkfUfh/jYASBdk7VNFK1P9Skoin6Up91gQ9OfjqX5QzLj8NWvGxxO
+    +foO/IwnSB42EVYcLuPn26rGm37NdSb0tlXyRSfDTITvEyyG3+AliX0WPfywvP5S8hNKif
+    8alAzBC+TaM1lGzkiVHWEQGVOrnt4OOlzNDG7fDCW6sdt6Bh2IPKNy9xGHuNoiUj1gsNmv
+    rd82oanEP26k9oDCbzKWn/uAvjNIwcgwR9JnbzTyQ7dglzjYypQ3MGwhsoWpPCIlRqWB++
+    hChRPmVtlnx8BxrO6+HXF278n8Qx1yGvtNRj+QwMavRL1wxXHBUNZ+pHb7t9X6tkg6I8mU
+    q4Eq8N/vtkx7TaKEFFE9coD8jUMQLDVYw5qsuUq2ictawGca/N1RV7Aa47eg5f/5m2uT7W
+    O0EKXzm8IJAmB09NhwrMzP5Sh2FV+yNZPlmkbTc8S/1HQY5K/2x9CLGhqBaIqEyiIHLqFu
+    SKK1Pxa9jIBUUyy3VM1s2pBHmlfq5CfZ29cBsu0oUDEfpIMry9+buK2G75h6o2CTBdkNl+
+    jJ3ct+tcTOzSIN5IsINSCnJjj+5qfGPBsWBmNTekrkeQOrkVRodTxUwJwrC4Tra27+btaa
+    Nx7UNHprPhz+tf2w8QN8en1AIFPJXKfjDpZLQsNCZmm0fuw6z+FhJahqmH+Q
+X-ME-Proxy: <xmx:J3wya3I1rV9BxG6gQH4ifqvnjuODysgM_ibzrsTGOZuWPY8aQCl1Nw>
+    <xmx:J3wyaxrNSeHBZO_KjxCjg9omemR2IM6bawIegXsoBN2u7pZE0kSE6w>
+    <xmx:J3wya9u6k3OwywHZk-E3Xqka0l__fHLx2udjelW7gXCnp0s0Sj-Nkw>
+    <xmx:J3wyazKdVSl1yaOOAuz_Og7-js57VQuzJIeJRUNwjAYvwsI8ZIBujQ>
+    <xmx:J3wya0q9tERsbWANatTzFJWM8bknW7GnUdAweCDyXMTuoaykk7c8_uES>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 1CC7D7839B2; Mon, 28 Dec 2026 10:11:35 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,163 +77,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
+X-ThreadId: AqVyUWd1heco
+Date: Mon, 28 Dec 2026 10:11:14 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: luob87709@gmail.com
+Cc: "Jeff Layton" <jlayton@kernel.org>,
+ "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>,
+ NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ linux-nfs@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-Id: <50636ef6-5edd-4db4-b96f-57e3b4852a72@slotpi15m67>
+In-Reply-To: 
+ <179845953719.383.14510169410070925043.sunrpc-svcsock-callback-lock-v1@b4>
+References: 
+ <179845953719.383.14510169410070925043.sunrpc-svcsock-callback-lock-v1@b4>
+Subject: Re: [PATCH] SUNRPC: serialize socket callbacks with sk_callback_lock in
+ svcsock
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Thu, Nov 19, 2026 at 09:04:26PM -0800, Reinette Chatre wrote:
-> Hi Everybody,
-> 
-> I believe that discussions around resctrl's upcoming support for multiple
-> controls are starting to settle. This RFC aims to capture all the remaining
-> items in implementation as well as documentation. Please point out to me if
-> there is anything I missed.
-> 
-> RFC v3 of this PoC can be found at:
-> git://git.kernel.org/pub/scm/linux/kernel/git/reinette/linux.git branch resctrl/controls_rfc_v3
+Hello, thanks for the report.
 
-Hi Reinette,
 
-I rebased my CBQRI branch onto controls_rfc_v3 and tested it in QEMU.
-The capacity controllers work with the branch as it is. The bandwidth
-controller needs two things that the branch does not have, a resource
-ID for memory bandwidth at node scope and a control name for a weight.
+> - __udp_enqueue_schedule_skb() invokes sk->sk_data_ready() in softirq
+>   context without lock_sock() or bh_lock_sock(),
+> - TCP listening sockets invoke parent->sk_data_ready() from
+>   tcp_child_process() without locking the parent socket, and
+> - sock_wfree() invokes sk->sk_write_space() without lock_sock().
+>
+> As a result, svc_data_ready(), svc_write_space(),
+> svc_tcp_listen_data_ready(), and svc_tcp_state_change() can read
+> sk->sk_user_data concurrently with svc_sock_detach() and dereference
+> svsk after svc_sock_free() has freed it:
 
-A CBQRI bandwidth controller is in the memory controller, so its domain
-is a NUMA node. There is no throttle like MBA. Each group has Rbwb, the
-number of bandwidth blocks reserved for it, and Mweight, a weight for
-sharing the bandwidth that is not reserved or not used.
+None of the three callers listed invokes sk_state_change. Is there a
+caller of sk_state_change that does not hold the socket lock? If not,
+the description shouldn't list svc_tcp_state_change() as affected.
 
-I registered Rbwb as MIN. Mweight is not a min or a max so I added WGHT
-as a control name. The QEMU command line sets 1024 bandwidth blocks
-(NBWBLKS) and up to 819 of them can be reserved (MRBWB):
 
-                   MIN    WGHT
-  min                1       0
-  max              819     255
-  resolution      1024     255
-  unit             all     all
-  new group          1     255
-  default group    756     255
+> Fixes: 069c225b8820 ("SUNRPC: lock the socket while detaching it")
 
-The default group gets the blocks that are left after the other 63
-groups have one each.
+Commit 069c225b8820 added lock_sock() and the sk_user_data = NULL
+store to svc_sock_detach(). The callbacks read sk_user_data without a
+lock before that commit as well, so it narrowed this race and did not
+introduce it. Is there an earlier commit this tag should name?
 
-Unit "all" works for MIN as the resolution is the number of blocks. I
-don't think "all" fits a weight as the value is relative to the weights
-of the other groups, but I used it with a resolution of 255 for now.
 
-I think the bandwidth controller is an MB_NODE resource. With the
-change below the driver registers MB_NODE in native control mode. The
-QEMU machine has two NUMA nodes with a bandwidth controller each:
+> diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
+> index 48c4c0ad720e..682970e6c737 100644
+> --- a/net/sunrpc/svcsock.c
+> +++ b/net/sunrpc/svcsock.c
+> @@ -345,20 +345,24 @@ static void svc_sock_secure_port(struct svc_rqst *rqstp)
+>   */
+>  static void svc_data_ready(struct sock *sk)
+>  {
+> -	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
+> +	void (*odata)(struct sock *sk) = NULL;
+> +	struct svc_sock	*svsk;
+>
+>  	trace_sk_data_ready(sk);
+>
+> +	read_lock_bh(&sk->sk_callback_lock);
+> +	svsk = sk->sk_user_data;
 
-  # cat schemata
-   MB_NODE_MIN:0=756;1=756
-  MB_NODE_WGHT:0=255;1=255
-            L2:4=fff;68=fff
-            L3:6=ffff
-  # ls info/MB_NODE
-  control_mode  num_closids  schemata
-  # cat info/MB_NODE/control_mode
-  [native]
+svc_data_ready() runs each time TCP queues received data on a
+connected socket. Taking a BH-disabled rwlock there costs two atomic
+operations on sk_callback_lock for every call, even when the lock is
+not contended. I'd like to find a way to keep that cost out of the
+socket receive path -- or the patch description / cover letter
+should include measurements that demonstrate the performance cost
+of the patch, as it is currently proposed, is acceptable.
 
-Both controls use RESCTRL_L3_NODE as that is the node scope the branch
-has. The driver is in this branch [1], QEMU is in [2] and the command
-line I used is in [3].
+<hand waving>
 
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index 63afdd34bf33..c087a3ccaacd 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -91,6 +91,7 @@ static const char * const resctrl_ctrl_name[] = {
- 	[RESCTRL_CTRL_NAME_DEF]		= "",
- 	[RESCTRL_CTRL_NAME_MIN]		= "MIN",
- 	[RESCTRL_CTRL_NAME_MAX]		= "MAX",
-+	[RESCTRL_CTRL_NAME_WGHT]		= "WGHT",
- 	[RESCTRL_CTRL_NAME_REGION0_MIN]		= "REGION0_MIN",
- 	[RESCTRL_CTRL_NAME_REGION0_MAX]		= "REGION0_MAX",
- };
-@@ -1886,6 +1887,7 @@ static unsigned int rdtgroup_portion_size(struct rdtgroup *rdtgrp,
- 	switch (r->rid) {
- 	case RDT_RESOURCE_MBA:
- 	case RDT_RESOURCE_SMBA:
-+	case RDT_RESOURCE_MB_NODE:
- 		if (is_mba_sc(r, ctrl))
- 			return d->mbps_val[rdtgrp->closid];
- 		return resctrl_arch_get_config(r, ctrl, d, rdtgrp->closid, f->conf_type);
-@@ -3009,6 +3011,8 @@ static unsigned long fflags_from_resource(struct rdt_resource *r)
- 	case RDT_RESOURCE_MBA:
- 	case RDT_RESOURCE_SMBA:
- 		return RFTYPE_RES_MB;
-+	case RDT_RESOURCE_MB_NODE:
-+		return 0;
- 	case RDT_RESOURCE_PERF_PKG:
- 		return RFTYPE_RES_PERF_PKG;
- 	}
-@@ -4510,7 +4514,8 @@ static int rdtgroup_init_alloc(struct rdtgroup *rdtgrp)
- 		r = f->res;
- 		for_each_enabled_ctrl(ctrl, r) {
- 			if (r->rid == RDT_RESOURCE_MBA ||
--			    r->rid == RDT_RESOURCE_SMBA) {
-+			    r->rid == RDT_RESOURCE_SMBA ||
-+			    r->rid == RDT_RESOURCE_MB_NODE) {
- 				rdtgroup_init_mba(r, ctrl, rdtgrp->closid);
- 			} else {
- 				if (ctrl->type != RESCTRL_CTRL_BITMAP) {
-diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-index 71f4a515126d..1b3382041bdc 100644
---- a/include/linux/resctrl.h
-+++ b/include/linux/resctrl.h
-@@ -79,6 +79,7 @@ enum resctrl_res_level {
- 	RDT_RESOURCE_L2,
- 	RDT_RESOURCE_MBA,
- 	RDT_RESOURCE_SMBA,
-+	RDT_RESOURCE_MB_NODE,
- 	RDT_RESOURCE_PERF_PKG,
- 	RDT_RESOURCE_LAST = RDT_RESOURCE_PERF_PKG
- };
-@@ -402,6 +403,7 @@ struct resctrl_mon {
-  *				resource name only.
-  * @RESCTRL_CTRL_NAME_MIN:	"MIN"
-  * @RESCTRL_CTRL_NAME_MAX:	"MAX"
-+ * @RESCTRL_CTRL_NAME_WGHT:	"WGHT"
-  * @RESCTRL_CTRL_NAME_REGION0_MIN:	"REGION0_MIN"
-  * @RESCTRL_CTRL_NAME_REGION0_MAX:	"REGION0_MAX"
-  */
-@@ -409,6 +411,7 @@ enum resctrl_ctrl_name {
- 	RESCTRL_CTRL_NAME_DEF,
- 	RESCTRL_CTRL_NAME_MIN,
- 	RESCTRL_CTRL_NAME_MAX,
-+	RESCTRL_CTRL_NAME_WGHT,
- 	RESCTRL_CTRL_NAME_REGION0_MIN,
- 	RESCTRL_CTRL_NAME_REGION0_MAX,
- 	RESCTRL_CTRL_NAME_LAST = RESCTRL_CTRL_NAME_REGION0_MAX
+Notice that the callbacks do not need to exclude each other. They
+need the svc_sock to stay allocated until they return. RCU can
+provide that guarantee without a lock in the callbacks. AFAICT:
 
-Thanks,
-Drew
+ - The four callbacks fetch the svc_sock with
+   rcu_dereference_sk_user_data() inside rcu_read_lock().
 
-[1] https://github.com/tt-fustini/linux/tree/cbqri-controls-rfc-v3-mb-node
-[2] https://github.com/tt-fustini/qemu/tree/riscv-rqsc
-[3] Kernel is riscv defconfig plus CONFIG_RISCV_ISA_SSQOSID=y,
-    CONFIG_RESCTRL_FS=y and CONFIG_NUMA=y. QEMU command line:
+ - svc_sock_detach() clears the pointer with
+   rcu_assign_sk_user_data(sk, NULL).
 
-  qemu-system-riscv64 \
-        -M virt,pflash0=pflash0,pflash1=pflash1,aia=aplic-imsic,smp-cache.0.cache=l1d,smp-cache.0.topology=core,smp-cache.1.cache=l1i,smp-cache.1.topology=core,smp-cache.2.cache=l2,smp-cache.2.topology=cluster,smp-cache.3.cache=l3,smp-cache.3.topology=socket \
-        -nographic \
-        -m 1G \
-        -object memory-backend-ram,id=m0,size=512M \
-        -object memory-backend-ram,id=m1,size=512M \
-        -numa node,nodeid=0,cpus=0-3,memdev=m0 \
-        -numa node,nodeid=1,cpus=4-7,memdev=m1 \
-        -smp cpus=8,sockets=1,clusters=2,cores=4,threads=1 \
-        -kernel Image \
-        -append "root=/dev/vda ro console=ttyS0 rootwait" \
-        -blockdev node-name=pflash0,driver=file,read-only=on,filename=RISCV_VIRT_CODE.fd \
-        -blockdev node-name=pflash1,driver=file,filename=RISCV_VIRT_VARS.fd \
-        -drive if=none,file=rootfs.ext2,format=raw,id=hd0 \
-        -device virtio-blk-device,drive=hd0 \
-        -device riscv.cbqri.capacity,max_mcids=256,max_rcids=64,ncblks=12,alloc_op_flush_rcid=false,mon_op_config_event=false,mon_op_read_counter=false,mon_evt_id_none=false,mon_evt_id_occupancy=false,mmio_base=0x04820000 \
-        -device riscv.cbqri.capacity,max_mcids=256,max_rcids=64,ncblks=12,alloc_op_flush_rcid=false,mon_op_config_event=false,mon_op_read_counter=false,mon_evt_id_none=false,mon_evt_id_occupancy=false,mmio_base=0x04821000 \
-        -device riscv.cbqri.capacity,max_mcids=256,max_rcids=64,ncblks=16,cache_level=3,mmio_base=0x0482B000 \
-        -device riscv.cbqri.bandwidth,max_mcids=256,max_rcids=64,nbwblks=1024,mrbwb=819,mmio_base=0x04828000 \
-        -device riscv.cbqri.bandwidth,max_mcids=256,max_rcids=64,nbwblks=1024,mrbwb=819,node=1,mmio_base=0x04829000
+ - svc_sock_free() defers kfree(svsk) until after a grace period.
+   struct svc_sock does not have an rcu_head today, so one would
+   need to be added for kfree_rcu().
+
+rcu_assign_sk_user_data() and rcu_dereference_sk_user_data() also
+order the store in svc_setup_socket() against the callbacks, so the
+wmb()/rmb() pair can still go away.
+
+With RCU, a callback can run after svc_sock_detach() has returned
+and before the svc_sock is freed. Can you check that
+svc_xprt_enqueue() and svc_xprt_deferred_close() are safe to call
+on a transport that svc_delete_xprt() is tearing down? I believe
+XPT_BUSY is still set at that point and svc_xprt_enqueue() returns
+early, but each of the four callbacks needs to be checked carefully.
+
+</hand waving>
+
+Folks on netdev who know the socket callback code better than I do,
+please chime in.
+
+
+> @@ -366,15 +370,20 @@ static void svc_data_ready(struct sock *sk)
+>   */
+>  static void svc_write_space(struct sock *sk)
+>  {
+> -	struct svc_sock	*svsk = (struct svc_sock *)(sk->sk_user_data);
+> +	void (*owspace)(struct sock *sk) = NULL;
+> +	struct svc_sock	*svsk;
+>
+> +	read_lock_bh(&sk->sk_callback_lock);
+> +	svsk = sk->sk_user_data;
+>  	if (svsk) {
+> -		/* Refer to svc_setup_socket() for details. */
+> -		rmb();
+>  		trace_svcsock_write_space(&svsk->sk_xprt, 0);
+> -		svsk->sk_owspace(sk);
+> +		owspace = svsk->sk_owspace;
+>  		svc_xprt_enqueue(&svsk->sk_xprt);
+>  	}
+> +	read_unlock_bh(&sk->sk_callback_lock);
+> +
+> +	if (owspace)
+> +		owspace(sk);
+
+I wonder if this new logic can lose a wake-up on a TCP socket.
+svc_xprt_enqueue() now runs before the saved sk_write_space callback.
+On TCP the saved callback is sk_stream_write_space(), which clears
+SOCK_NOSPACE:
+
+net/core/stream.c:sk_stream_write_space() {
+	if (__sk_stream_is_writeable(sk, 1) && sock) {
+		sk_clear_nospace(sk);
+	...
+}
+
+svc_xprt_enqueue() -> svc_xprt_ready() -> svc_tcp_has_wspace() tests
+the same bit:
+
+	return !test_bit(SOCK_NOSPACE, &svsk->sk_sock->flags);
+
+__tcp_check_space() invokes sk_write_space only while SOCK_NOSPACE is
+set. So svc_xprt_ready() sees the bit set and declines to enqueue the
+transport, and then sk_stream_write_space() clears the bit. TCP does
+not invoke sk_write_space again until SOCK_NOSPACE is set again, and a
+transport with XPT_DATA set can sit unqueued.
+
+The RCU version does not need to move the saved callbacks out of the
+critical section, so each callback could keep its current order.
+
+
+-- 
+Chuck Lever
