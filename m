@@ -1,62 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475024;
-	b=2PEomhrkX+JgFmLA1lHjJUSHkLnZsGBXudme464vQrBT0Gdlb6krmunnuVXwjKxjunMG
-	 0NdEhS71BAR+sRM/ieA2kz14omKK17882Fy5jJ6ptNOgQMEur1t1pjuTmYI0NL7oTUWJ/
-	 TbdSqGtXuTdqYuIEZITCF0rduOUbr/3AxcavxcltKc+uA0BGEr8D50H4BhndETI7wanUC
-	 vRayC9MX+W5hvHxq+y1EPVQSjPDS3iToO+nAcED6L2JlKxEr2fB1izn+v4ZzVG9aSYJok
-	 0PmZzMVvBsOavRl4Thw0EaU123+H9dDbWC5v0zvp8iWWH9oKmpfcf8XwXbRcbexyhbg==
+	t=1798475057;
+	b=2DL2QWzokAKecXJtWiRaxcCjWIZX9VxrDLalKrtCt7DP8EIo+UR1krBfNqZfU/PJRzMe
+	 pzRxP1qdxWviZl3yuO/WBPPtt+Jtmsn8ydJR4SCTmmjfAb/egngkDjzC7vCMsryR+lARY
+	 hQgkoouneljRVKjfHXKoe8T68ujsKxFXZuKdShK4ac3U0yAiSapOHcK7uJcaEe72U5aWz
+	 37iun4+H0SbYp5Mi0611YG5P7AN+eT4aPZBQhEYFzdDRwt1aNAwkda7N/CKYqvVfFtQ+1
+	 lMbntB3fp4YghlUZ2QFOae0AmhfGxH7dwH7Xb0EzcxX53EzIgzv6gxj7qcuXzDMHuBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475057;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=cYlyP5xiSPp1KHiTjJQF65+KQagJQRmpw98bSBBzBUQ=;
-	b=oELehzQILbG+c9+TAS028QPy22bCsPmx1chhclsEhicf1j7DyJ9KY2EgthoIQBkfS7Nw
-	 J3q8VZaozmBCq4lW/dlNEALut09S/HncjY02H2TASPN9kkg+sddIQnqbWLDW0/cTB7+ei
-	 AXzojgNWcHDQ9cLcgCgTFtpwFaLziL5qLnbygCFgL6T2VbA5GpDgCEQjBZHQxTOVomgDe
-	 knb1A/Y0XFr9ukr9nB2IKZ7y2i6zt7I2k6GhMzCfEw7GpgK1/D6fYVHHRqpglKNe+SWAq
-	 XivpomMRDKj7phkYmUmkYYAa5LvOSV1VKNe24ZQR6zJ/DaRnAb+E/GlfTFzkHYtOwmw==
+	bh=wi/LxmksYCpF2irHN1mH0IYrICCdIEPByO62FXSLyJ4=;
+	b=IS/cHgX1NlTeIAEHCv2hAxpfUkm+eDVetVmzWPzwoxFwQe1s+P8jbospUG85Zk5EJfYz
+	 JRKQNA7rZY7v3g5ZK7Ltlhlb7mhDWz1yLzqdRP22aDw6exM0QphBAGC8UemxK2udQWK/3
+	 MRjP6jaRJrMzK21qcKxoPG876wY1ePw9Ml7xep8bCPfQxubWEea3MtVpACP6lRS+1xm0D
+	 rX2iiWHrkp8PD7JZBqAcGMJ+FpvuEjLEU2a8dAkP/Jr8Rx2YaKt9C+xZWDc8FKwmBKZTf
+	 ovQbJbiHiiDcSp3KRXOxWgY2Edxj+dkXZQrgvHQODWcMYamvIxsven8hewsdgjpV6vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iS8UbkJO;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PwNfaMP8;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E818606A31F;
-	Mon, 28 Dec 2026 16:23:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E818606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83469606A335;
+	Mon, 28 Dec 2026 16:24:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83469606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iS8UbkJO
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PwNfaMP8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=cYlyP5xiSPp1KHiTjJQF65+KQagJQRmpw98bSBBzBUQ=;
-	b=iS8UbkJOC3B/TueW3M6+WR9LsfgukDD7Fsaf0/5ITmpZuKDZMjjfCdckebGk5S
-	LqPPaKvDwk+mezoqNnOQAMX5YLQMZHGDSD3vdxYj6wjINL5hlIbJAkSOu/tBjV0H
-	4MkHJcV3pdYDyk83CQTmzSPMPPoo3pduvQlPILEbMKXf4=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=wi
+	/LxmksYCpF2irHN1mH0IYrICCdIEPByO62FXSLyJ4=; b=PwNfaMP8ii1FF+OvxJ
+	Ybwvgg5rTLfNMSwfxqUQAE5oa0NSOgQx2c/ZQu/d8Wcecnho2DKsmy/7UrDRLS0i
+	4+ilb3SHxMGn4vOPIwnn2V3B4vWavq2yeQeaWmUfxv3bwJNP5SlHf2YtcgclM4ET
+	FJqpl8/H1F9jkXsx5R29BTfKo=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3V2X3jDJr7DV0RQ--.25976S2;
-	Tue, 29 Dec 2026 00:23:19 +0800 (CST)
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDXH6fYjDJrWVmeRg--.52314S2;
+	Tue, 29 Dec 2026 00:22:48 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
-To: vikash.garodia@oss.qualcomm.com
-Cc: dikshita.agarwal@oss.qualcomm.com,
-	abhinav.kumar@linux.dev,
-	bod@kernel.org,
-	mchehab@kernel.org,
+To: dmitry.torokhov@gmail.com
+Cc: hverkuil+cisco@kernel.org,
+	j@metarealtyinc.ca,
+	sakari.ailus@linux.intel.com,
+	i@seaslug.moe,
+	gregkh@linuxfoundation.org,
 	linux-arm-msm@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 0/1] media: iris fixes for SM8250
-Date: Tue, 29 Dec 2026 00:23:18 +0800
-Message-ID: <river-v2-08-media-cover-20261228@163.com>
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v2 9/9] input: nt36523: restore vendor 0xFE WDT reset sequence before
+Date: Tue, 29 Dec 2026 00:22:47 +0800
+Message-ID: <20261228162247.6576-1-riverzhou2000@163.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <river-v2-07-input-cover-20261228@163.com>
+References: <river-v2-07-input-cover-20261228@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,25 +68,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3V2X3jDJr7DV0RQ--.25976S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUcasjUUUUU
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BjIzGsyjPiQaQAA3k
+X-CM-TRANSID:_____wDXH6fYjDJrWVmeRg--.52314S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrKF48trWxWFy8ZrykKF13twb_yoWfGwb_CF
+	yruFn3Xr4YkFWDtr90krnxZr9ayr4UZ3s7u3WYqr45J34xW3yDJas8Zan3A34kAryxGr1D
+	Gr13KFnY934SvjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1FoGPUUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BnAxGsyjNmM9gAA3H
 
-This is v2 of the River-authored series. v1 was missing
-Signed-off-by and had checkpatch issues; v2 adds the
-Signed-off-by, commit descriptions and checkpatch style fixes.
-checkpatch --strict reports no errors, warnings or checks.
-Please disregard v1.
+Signed-off-by: River Zhou <riverzhou2000@163.com>
 
-This is a corrected series containing only patches authored by River Zhou.
-The earlier mixed-author series was withdrawn.
-
-media: iris fixes for SM8250
-
-Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
-with Linux 7.3.11 and the corresponding board support.
 ---
+ drivers/input/touchscreen/nt36523/nt36xxx.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.c b/drivers/input/touchscreen/nt36523/nt36xxx.c
+index 765d21183..90ca9c7dd 100644
+--- a/drivers/input/touchscreen/nt36523/nt36xxx.c
++++ b/drivers/input/touchscreen/nt36523/nt36xxx.c
+@@ -1059,6 +1059,11 @@ static irqreturn_t nvt_ts_work_func(int irq, void *data)
+ 			NVT_ERR("Dump FW history:\n");
+ 			nvt_dump_fw_history();
+ 		}
++		if (point_data[1] == 0xFE) {
++			NVT_ERR("WDT 0xFE: SW reset before firmware reload");
++			nvt_write_addr(SWRST_N8_ADDR, 0xAA);
++			usleep_range(15000, 20000);
++		}
+ 		NVT_ERR("WDT all-0xFD/0xFE frame; reloading firmware");
+ 		nvt_update_firmware(ts->fw_name);
+ 		goto XFER_ERROR;
+-- 
+2.43.0
 
