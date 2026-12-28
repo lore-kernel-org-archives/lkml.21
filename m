@@ -1,76 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439486;
-	b=o4Bq6CGsXVPEzGjEUSDmo6ktKQJEGJx/7W4QWREIvPFON0cKft5rQJdOR3jLUYllWcsE
-	 ZquBfaCyXiummFgE0tjwOo9FqnB1KV0Dn9Nh1DuWK2AxOtTiLqIe6JogBFo6h2dNAngk2
-	 eoASKVMXt/ZuOtshw/11ovsQwqxdyYNDhPpHS0oRHcoTXAyHMWxTkjGcLk3w3V7ZyAFH/
-	 H5DtGBN7SURYs6xPA7hh295bWjEiGV9W+JijwmaFLMAF8N0Mhu9Ck49Ud21P6EvEYGCqr
-	 2eEYm+kcfFGKfnpZNZNtlNkKQheaqstMGtD1NAagbEj9jmvfF034qd43d60qC1/GMmA==
+	t=1798439498;
+	b=e+/N9kEIaMAxQd7oYL5ox0UYQG+w1xYXZmLKkPqJcZXWhJH2WapobZm/yPdg8fexqNLr
+	 dawm+yAZ0OGCdii1UoEwBQAq+TzUPraCKppZE8Q9oZWluU/8GDL3nvuE8XX4mRKZf5ngj
+	 ECRRfHuvZOC/8uTT72bRi7FTJiJ39KRoOuDm9TxCDA8y2MIkulcTb1fexiYMWogpoeQfh
+	 5+T9JRCi+HpvNV3U3+8pdeymxrVwqC9rmGFRhwjUiHQ20sLaOddHT2kJmkisIi8OZCYy+
+	 /WWllmeuCPlITbfQsOZldfJ3mBtMAjHZhBZh1gMKwb33J+lawkND3I8Okv0Niw1nB1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439486;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=BbXJEcc3GsknVC9xsp1oJCCe6Yiu+RCafubUQpwjE3c=;
-	b=zS3zwtjhKPfEiit+878KzWMMIxGWJZZT1LZSetzFUUlpcVjvZEuU7jDwAe9Rqn/ml68W
-	 3ikIjNPKzLc2HDZLU2Q+zF7Ia4+3T6V9bXm8GCb25Qhkp5p4kD3xazVuf7TRMygvHENej
-	 ZnTUHP9GToAyQ9/3PoUtZQ6BaZGumH6JWmAIc6WqS9JkgjETQEJOxvQ5YF9MIFygpXGlS
-	 ujeCuDfAfVA6XKCP7wU4A8ZLrhuYjpFtbSnokI/DEdfv/WKuPZtVgzXL1PNR1qBEZNp+h
-	 eE4V2Fg8na+eqm+fv1EhOitoKBhVD5lbGiN+G2vxYtvva9fHzGE6tX5FPKxh/9bDHBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439498;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=bDVSZ5ih5/mKBCx+QVGuVarTzKCyWjEX2f912SsW5FY=;
+	b=xP/PT8DgGCl8WERNPuzmBYqIUoD8Yu4YKKxui9KhBB3lroCHR4DJJhMNHc7Bk4FT38a8
+	 gHBvME6j4ubWas/KMhXdjhfAErkHHvddHRRW3x6avOuxDPtZ/KRIMszC25i5cb2Y8Dtwe
+	 y/iM2GBNa3WVRV2buMDjvpfUIlrhvbG9Q6XIEQbH/7JZNo7HOrEZgm8gLxYbSDmar+6xi
+	 wy4ZagtqYSgDVw1pIqX+5sF5e9vmNcEZAZDZFToiQ1WtDwuVTGW9qUV1wc8CfnXwuGaiq
+	 LKsVODs4x1sKiX73rsYUX98POms/wH7S85Nxu+6iOp5v2uOl3m8EbvusyaADdyxElzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FJM9wxsR;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ADP/fnOP";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA64F606A6A8;
-	Mon, 28 Dec 2026 06:31:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA64F606A6A8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E01A606A31F;
+	Mon, 28 Dec 2026 06:31:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=FJM9wxsR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Bb
-	XJEcc3GsknVC9xsp1oJCCe6Yiu+RCafubUQpwjE3c=; b=FJM9wxsRwoUhuPGTS2
-	mcGkZSspfcAqCAJ52O7zGHmaMvo2tX9tl6mOv+EP9i4TZ31R1+OUTtPK9yK9HyPE
-	BkFf/Hv7BxjYmKtyC29foF6qQk6mgSb13drHNrE0VgLKDtWGELpUmbI+DYIu6wjG
-	qSV9R+pBX9smnZQREq+hPtB28=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3f17jATJre_86Rg--.17986S2;
-	Mon, 28 Dec 2026 14:29:56 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com,
-	pierre-louis.bossart@linux.dev,
-	srini@kernel.org,
-	david.rhodes@cirrus.com,
-	rf@opensource.cirrus.com,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	i@seaslug.moe,
-	j@metarealtyinc.ca,
-	gregkh@linuxfoundation.org,
-	arpith99@gmail.com,
-	hverkuil+cisco@kernel.org,
-	sakari.ailus@linux.intel.com,
-	linux-arm-msm@vger.kernel.org,
-	alsa-devel@alsa-project.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 7/17] ASoC: codecs: wcd938x: fix wrong RDAC HD2 register in HPHL DAC POST_PMD
-Date: Mon, 28 Dec 2026 14:29:53 +0800
-Message-ID: <20261228062953.1856-1-riverzhou2000@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <03-audio-cover-20261228@163.com>
-References: <03-audio-cover-20261228@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADP/fnOP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1534D1F000D9;
+	Mon, 28 Dec 2026 06:31:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798439497;
+	bh=bDVSZ5ih5/mKBCx+QVGuVarTzKCyWjEX2f912SsW5FY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ADP/fnOPrnpdE/jMIi0muN1dHIkYPZ/1f4UbXSkxSI1Tlwdfqr4F+sQOrSh0B5Os3
+	 bfKAH0Qi9h4JIZalqjtqfnr7/j4n+l2ttLtEMocpRiX6gDlcMrnzoZ2R2Pt9F/mICy
+	 BmU1DD8I+MNBInknq+qCwCIdVlrUUxsCxiN5fYVLdasJo/+m1sy0dcooin59Fe4+Ij
+	 JyO88PFeWwPqe637G5lwRHSy6In4tjnKhovWOWcYhAscKSHon0Sbkz/Wf13SGI596N
+	 GdG0b4ADCJG8QeUHqyftSCQTLApmIqp9BcMZ+tA9Sbry7C2PGlkoPY67WpWfOQfbf/
+	 sQ3jEVcpsD6yg==
+Date: Mon, 28 Dec 2026 12:01:24 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Kai-Heng Feng <kaihengf@nvidia.com>
+Cc: Jonathan Corbet <corbet@lwn.net>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Marek Vasut <marek.vasut+renesas@mailbox.org>, 
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, Geert Uytterhoeven <geert+renesas@glider.be>, 
+	Magnus Damm <magnus.damm@gmail.com>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, "H. Peter Anvin" <hpa@zytor.com>, Rob Herring <robh@kernel.org>, 
+	Jon Mason <mason@myri.com>, Jesse Barnes <jbarnes@virtuousgeek.org>, 
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>, linux-doc@vger.kernel.org, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, mochs@nvidia.com
+Subject: Re: [PATCH v2 1/4] PCI: Honor hardware MRRS limits during
+ performance tuning
+Message-ID: <azIBG1WMZmoMe7YE@debian>
+References: <20261222081254.35582-1-kaihengf@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,45 +66,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3f17jATJre_86Rg--.17986S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrtw17tw1DAFWUWw1DKr17KFg_yoW8Jr47p3
-	93CrWkJ345Kr1Fy3WSv3Z5Aas7G348uFs3C3Wjy3y5Ars8WrZrWFn3ta4ayFWkXryagrnI
-	9FZxCrZ7Jr15K3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j-jjgUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7ATg5GsyAeQinAAA3u
+In-Reply-To: <20261222081254.35582-1-kaihengf@nvidia.com>
 
-From: Jiekai He <i@seaslug.moe>
+On Tue, Dec 22, 2026 at 04:12:51PM +0800, Kai-Heng Feng wrote:
+> With pci=pcie_bus_perf, enumeration can program an MRRS above a
+> controller limit before the enable fixup runs. A subsequent driver
+> call to pcie_set_readrq() can also undo the fixup.
+> 
+> Record the existing Keystone, AM654 PG1, R-Car Gen4 and Xeon x2
+> limits on the host bridge.
 
-wcd938x_codec_hphl_dac_event() programs
-WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_L (0x3133) on POST_PMU, but erroneously
-writes WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_R (0x3136) on POST_PMD. This
-leaves the left channel HD2 resistor divider stuck at 0x82 after
-teardown and corrupts the right channel divider if HPHL powers down
-while HPHR is active.
+Sorry no. MRRS limit is a Root Port specific limitation, not Host Bridge. So
+recording the limitation in 'pci_host_bridge' struct is wrong. It should
+belong to 'pci_dev', since we do not have a Root Port specific structure.
 
-Write WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_L in HPHL POST_PMD to match
-POST_PMU and wcd937x/wcd939x.
+- Mani
 
-Fixes: 8da9db0cd669 ("ASoC: codecs: wcd938x: add playback dapm widgets")
-Signed-off-by: Jiekai He <i@seaslug.moe>
----
- sound/soc/codecs/wcd938x.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/sound/soc/codecs/wcd938x.c b/sound/soc/codecs/wcd938x.c
-index 9a9ea37ec..6b553eee2 100644
---- a/sound/soc/codecs/wcd938x.c
-+++ b/sound/soc/codecs/wcd938x.c
-@@ -506,7 +506,7 @@ static int wcd938x_codec_hphl_dac_event(struct snd_soc_dapm_widget *w,
- 		break;
- 	case SND_SOC_DAPM_POST_PMD:
- 		snd_soc_component_write_field(component,
--			WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_R,
-+			WCD938X_HPH_NEW_INT_RDAC_HD2_CTL_L,
- 			WCD938X_HPH_RES_DIV_MASK, 0x1);
- 		break;
- 	}
 -- 
-2.43.0
-
+மணிவண்ணன் சதாசிவம்
