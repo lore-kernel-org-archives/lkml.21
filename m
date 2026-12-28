@@ -1,83 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798442513;
-	b=2IBxSki8e9JwnSW1GY34Cfhh9CqRgDFPwvOCb6iqhy8th2rRYzVqs9xhguwDpruNVd1B
-	 RgpiPG4n+cToDm4plKeztx+81NLYGXKASyQeukpDzQtxPXoSflLpsgT8yCVe2hqd8frEf
-	 enqYMsov/5H9DYx3zcLoMSv+YQzt5gts31k+hgcFiGzJa0QZV80xdPOJWkU1TDGGt8RWJ
-	 IUP7WQxTBJWpnx1ItsbsaV8FHRzfNyUrLzXdzaqdXVaI/go1NYvtsXyaCedDugZUU9IlG
-	 mbX+BT4YTjWPSHiBI04+tJkipkJF+S4Q2wC+HETGGr1ALGmJ8OYpOPYWL0giAmNvmBA==
+	t=1798442524;
+	b=47zAL5mdhg0LUQMaJYOG1lmLyU88bRZMaVTZFmMVDNmmqx9i0Uj44/PdlMc7mEAKOVhH
+	 ukwjVLs/53vET3R9R7/xCQ87keok02rY4ZXIa1YlAY3yeeK3WmYzgb6DdI63r1XinDwpZ
+	 iWF0iluASlvNZ7kO3LvY5I7A26Kt6yE7lCIJknF4C4ImiopRt65Vruxm3EBtmfuCCZDu2
+	 +f51FFU5J1Qn8uPvWjIdArR2SlMGYBXKiYKQX3wBYJ6X2DeDXS0yCgz7l2AJ/zuBTu+B8
+	 kL+ltn3eM14irJ5QsymNgQ5eDKz4W19nbmsy944ZYTwyTX0j8Nkgslb1W3p42w1t7+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798442513;
-	h=DMARC-Filter:Received:Received:Received:Received:Received:From:To:CC:
-	 Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
-	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
-	 X-MS-TNEF-Correlator:x-originating-ip:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=SM3La9JpYXoBlyh0rIrlHAwzBrLSlMWCEQeiApbAIEI=;
-	b=AA6298aieo2KQv/ZPAD832d7Q5ylulQ2hiQxb5wtLre7yWGsg4ysNVO0MAmPolyl4sQH
-	 WwMgytOnrjfsTcCA1nCiXUfU+4/P5YMzAk3P+E1w6H4kpdIeDTRiqoigrD3KP7k7DsdWo
-	 +Nq0MQwWuhVzz47AwkvO+ZsGOd5osAbr0sU33+TNoflEo61fxTj+ys/jv0+Kh6vAz81IQ
-	 8+88zcE/qPVH0brVl+d+LgXIBKR2lqoHlXBZI+lDGu515Q/zeluRMqglV6S3Z9z8IcvXc
-	 fLG0Iq9snvU4kdUCdu8sd+hEWgUGhkY5YzTFl5rw58ch/fXthTjzKLy2uXJXrnBcVCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798442524;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=2soFUO/3q0FaI/3R71ZPFOyf9KvmlD8HWTZmURrrQTA=;
+	b=IWb7qhIHQ5Ph5K6SZ7Dti9eRwswZEI9fJ0uxLLg/zTrHtbJgoFCk0UN3f20U8YtPFHTa
+	 cp0QM/25/MgwpgbpzBCARzZFM8CJi+/M/ugjx3tuT1Tk7Btv/tXoWSo8NXPZqO2K4U079
+	 5CiOYBlMa66eZ8VVYCLgH3YLZlJMNq9oHJisLc/Lj2v4U5fW6XHNWjfk+CRSRe3QIbmS8
+	 zVlh/OX98Se6MEdk4msf/wbcOJlVp/6B3FMejXgJWf24s7wh1JTkjhSo/4F2Xj/GofbRD
+	 SkzxVJXZ82cgVWXiGg6iGRceOtF4LDWGWsSvKY8arW/Jb8pK7ADkjOfyTyHe6PyI9tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hygon.cn;
-	spf=pass smtp.mailfrom=hygon.cn;
-	arc=none smtp.remote-ip=101.204.27.37
-Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1CD9E606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:21:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CD9E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
-Received: from maildlp1.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jySST1jyzzg1cl;
-	Mon, 28 Dec 2026 15:21:29 +0800 (CST)
-Received: from maildlp1.hygon.cn (unknown [172.23.18.60])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jySSQ5N9Bzg1cl;
-	Mon, 28 Dec 2026 15:21:26 +0800 (CST)
-Received: from cncheex05.Hygon.cn (unknown [172.23.18.115])
-	by maildlp1.hygon.cn (Postfix) with ESMTPS id 17BB77755;
-	Mon, 28 Dec 2026 15:21:24 +0800 (CST)
-Received: from cncheex04.Hygon.cn (172.23.18.114) by cncheex05.Hygon.cn
- (172.23.18.115) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1544.36; Mon, 28 Dec
- 2026 15:21:27 +0800
-Received: from cncheex04.Hygon.cn ([fe80::1b6f:6c58:58a4:430d]) by
- cncheex04.Hygon.cn ([fe80::1b6f:6c58:58a4:430d%10]) with mapi id
- 15.02.1544.036; Mon, 28 Dec 2026 15:21:27 +0800
-From: Jianyong Wu <wujianyong@hygon.cn>
-To: Chen Yu <yu.c.chen@intel.com>
-CC: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
-	<vincent.guittot@linaro.org>, Tim Chen <tim.c.chen@linux.intel.com>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, "Valentin
- Schneider" <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Phil Auld <pauld@redhat.com>,
-	"Andrew Morton" <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, "maddy@linux.ibm.com" <maddy@linux.ibm.com>, Michael
- Ellerman <mpe@ellerman.id.au>, "ljs@kernel.org" <ljs@kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-mm@kvack.org" <linux-mm@kvack.org>, "jianyong.wu@outlook.com"
-	<jianyong.wu@outlook.com>, Yuan Zhong <zhongyuan@hygon.cn>, Huangsj
-	<huangsj@hygon.cn>, Fengyu Wang <wangfengyu@hygon.cn>, Zhiwei Ying
-	<yingzhiwei@hygon.cn>
-Subject: RE: [RFC PATCH v3 00/17] sched: Scale cache-aware aggregation at LLC
- granularity
-Thread-Topic: [RFC PATCH v3 00/17] sched: Scale cache-aware aggregation at LLC
- granularity
-Thread-Index: AQHdZ0yyCjqzwFh+iEKAQhuogD8IPbdvAz+AgANOdpA=
-Date: Mon, 28 Dec 2026 07:21:27 +0000
-Message-ID: <6d101177a8cd44e6942a8240387a6db5@hygon.cn>
-References: <20261029022036.4002331-1-wujianyong@hygon.cn>
- <ay+kcQBVsl3OgO/R@chenyu-dev>
-In-Reply-To: <ay+kcQBVsl3OgO/R@chenyu-dev>
-Accept-Language: zh-CN, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+eSNlJ5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FBA606A682;
+	Mon, 28 Dec 2026 07:22:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+eSNlJ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5EDF1F000D9;
+	Mon, 28 Dec 2026 07:22:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798442524;
+	bh=2soFUO/3q0FaI/3R71ZPFOyf9KvmlD8HWTZmURrrQTA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y+eSNlJ5YLzwq+xZr4TtEF+tZxoP59R7qUUxrcPfsX7I4y7vfGGvdjHC0bXGrSd6v
+	 0slUToK6+R1HsTQk5J3o8aftQ94lSaVvLUFsbYSh5K5OGAzNTwjrvgeDhHjqPCSR7s
+	 RIELPfxsOB3usGpS/yuWW/dKXl+zOBqRNYX5W+BCm35CD93/X/hMAbemq6A2MZ4Yl0
+	 DLGInXYR9ozSCmhNWsJFxiKWmzA5ZSQctaRunzdAFfVF4y4pW4O5gZZymCU9HnoBMz
+	 x3iPqlWVyc+mJZ3k8EfEF1agf9fHgE+4VrEWKfpnB6uNwQS6n7UKXFnPK1/kiG7iTp
+	 jV50GHQrsa9cA==
+Date: Mon, 28 Dec 2026 08:21:58 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: emcp@enser.io, Sebastian Reichel <sre@kernel.org>, 
+	Hans de Goede <hansg@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	Sebastian Krzyszkowiak <sebastian.krzyszkowiak@puri.sm>, Purism Kernel Team <kernel@puri.sm>, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 4/6] dt-bindings: power: supply: max17042: Add a
+ temperature io-channel
+Message-ID: <20261228-ordinary-prawn-of-luck-6a8e7d@quoll>
+References: <20261224-b4-max17042-v2-0-56e1d576995b@enser.io>
+ <20261224-b4-max17042-v2-4-56e1d576995b@enser.io>
+ <796e7bed2f9c5e241c887526f1bc05f277be5453.camel@linaro.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,98 +63,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <796e7bed2f9c5e241c887526f1bc05f277be5453.camel@linaro.org>
 
-Hi Chenyu,
+On Sat, Dec 26, 2026 at 07:37:34AM +0000, Andr=C3=A9 Draszik wrote:
+> On Thu, 2026-12-24 at 03:28 +0000, Erik Peterson via B4 Relay wrote:
+> > diff --git a/Documentation/devicetree/bindings/power/supply/maxim,max17=
+042.yaml
+> > b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
+> > index 2d9bad1c658c..44ae3bc07844 100644
+> > --- a/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
+> > +++ b/Documentation/devicetree/bindings/power/supply/maxim,max17042.yaml
+> > @@ -43,6 +43,15 @@ properties:
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Resistance of rsns resistor in mic=
+ro Ohms (datasheet-recommended value is 10000).
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Defining this property enables cur=
+rent-sense functionality.
+> > =C2=A0
+> > +=C2=A0 io-channels:
+> > +=C2=A0=C2=A0=C2=A0 maxItems: 1
+> > +=C2=A0=C2=A0=C2=A0 description:
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ADC channel that measures the battery's=
+ thermistor, on boards that
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 wire the thermistor to an ADC instead o=
+f the gauge.
+> > +
+> > +=C2=A0 io-channel-names:
+> > +=C2=A0=C2=A0=C2=A0 const: temp
+> > +
+> > =C2=A0=C2=A0 maxim,cold-temp:
+> > =C2=A0=C2=A0=C2=A0=C2=A0 $ref: /schemas/types.yaml#/definitions/int32
+> > =C2=A0=C2=A0=C2=A0=C2=A0 description:
+> > @@ -67,6 +76,9 @@ properties:
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Voltage threshold to report batter=
+y as over voltage (in mV).
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Default is not to report over-volt=
+age events.
+> > =C2=A0
+> > +dependentRequired:
+> > +=C2=A0 io-channels: [ io-channel-names ]
+> > +
+>=20
+> Adding the reverse (io-channel-names: [ io-channels ]) as well would reje=
+ct
+> a stray io-channel-names without io-channels (similar to e.g.
+> maxim,max8903.yaml)
 
-> I agree with this direction for generating offset sequence and leverage t=
-he
-> inverse array to figure out if we are moving closer to preferred LLC or n=
-ot.
->=20
-> One thought below:
-> Would it make sense to split this series and start with the in-node
-> part only? That is, keep the LLC affinity order within the preferred
-> node, and leave out the NUMA distance based node ordering for now
-> (patches 2 and 3, and the NUMA parts of patches 8 and 9).
->=20
+It's already done, no bindings need that.
 
-Makes sense to me. I agree that starting with the in-node part would make
-the series easier to review and evaluate.
-
-> The policy within the preferred node(this is the NUMA balancing's
-> preferred node)
-> would be generally the same as your current strategy:
->=20
-
-One question here. Why do we want to restrict aggregation to the task's
-preferred NUMA node?
-
-AFAICS, the current implementation selects a preferred LLC for the entire
-sched_cache_group independently of each task's preferred NUMA node.
-Therefore, the group's preferred LLC may reside outside a task's preferred
-NUMA node.
-
-If we restrict aggregation to each task's preferred NUMA node, we would
-need a way to select a preferred LLC within that node as the starting point
-of the LLC affinity sequence.
-
-More importantly, cache-aware scheduling selects a single preferred LLC
-for the entire sched_cache_group, whereas NUMA balancing maintains a
-preferred node for each task. Tasks within the same group may have
-different preferred NUMA nodes. Even if we could select a preferred LLC
-for each of these nodes, we might end up aggregating threads of the same
-group separately across multiple nodes, which would undermine the original
-goal of thread aggregation.
-
-How about restricting aggregation to the node containing the group's
-preferred LLC instead, while keeping the existing NUMA balancing
-constraints unchanged? This way, we could reuse the current preferred
-LLC selection mechanism and address further interactions with NUMA
-balancing in a follow-up series.
-
-> - Moving closer to the preferred LLC: allow it if the destination LLC
->   has room, or if the source LLC is noticeably busier and the move does
->   not reverse the imbalance.
->=20
-> - Moving further away from the preferred LLC: forbid it if the source
->   LLC would drop below the aggregation threshold. Otherwise the source
->   is full enough, so leave the decision to the generic load balancer.
->=20
-> Cross-node migration would keep its current behavior.
->=20
-> This would make the core idea easier to review and to evaluate on its
-> own. Once we get endorsement from the community, the NUMA distance
-> ordering
-> can be added on top as a follow-up series.
->=20
-> BTW, I think the per-node offset[] and inverse[] arrays need a better
-> description in plain language, in addition to the formula. Otherwise it
-> takes the reader some time and has to use AI :( to understand why the
-> code
-> looks like this. A simple example of why they are introduced would help,
-> something like:
->=20
-> offset[] lists, in priority order, how many steps to move forward from
-> the preferred LLC. inverse[] is the reverse lookup: given the number
-> of steps from the preferred LLC to another LLC, it returns the
-> priority of that LLC (0 is the highest, the preferred LLC itself).
->=20
-> Example, 8 LLCs in the node:
->=20
-> offset[]  =3D 0 1 3 6 2 7 5 4
-> inverse[] =3D 0 1 4 2 7 6 3 5
->=20
-> With LLC2 preferred, LLC0 is (0 - 2 + 8) % 8 =3D 6 steps away, and
-> inverse[6] =3D 3, so LLC0 has priority 3 for LLC2. In the other
-> direction, offset[3] =3D 6, so priority 3 is LLC (2 + 6) % 8 =3D 0.
->
-> Both arrays store steps relative to the preferred LLC rather than LLC
-> IDs, so one copy is shared by all the LLCs in a node.
->=20
-
-Thanks for the example. This makes it much easier to understand.
-I'll incorporate it into the next version.
-
-Thanks
-Jianyong
+Best regards,
+Krzysztof
 
