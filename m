@@ -1,102 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.70
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798463431;
-	b=DwAV9vVnDgb6WS3YayfuGHdVE5UPH4c+Q28oIeaAM93mQqSE3SEW04sH/78srBqsBCL3
-	 dq7l2nEGGJbgrfENb9TobM4Ln0wCO+Q9+IDc6VRE09JZUSgRuNMzrgMAuxuw7Li3PhJOp
-	 DO19kQ4NU0pLWgLOBEnRoZNpYevNjlEvDMsVUuarm05aceftlz0/uRDfVx9/c+v85Ky7j
-	 3TMEAOUvPfb46Ql0CXsC6W0tOEuIK8H69yuBlkBYCLZkAcNPuNUehpyTgsnTfoWfUyuUH
-	 jm45B7nsERBKfZ6j4iKKNSne2M2ZL8SLBugX3UOlSAGyoZ5SWUpLd8eZk/nElykS3VQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Mailer:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=CpggKm+k+T8WvH2+tstRBXRXJxdbj2pfAIw0ztZF830=;
-	b=p8+wh3Qa0xGxDmQP7yy7jmP0EWijHoQMQ7f9YGrJnXI9phuN9OORRECCYaJ77cnjGj67
-	 8dP80Y4CJ2NZmf8cNQCF73fb6tsLDjHbX15Vb1qFkU18PaD9LNc3bN2r1HOe1SjMo/WtM
-	 d9KuIhWS7TfXJDWXNNAybCDlYJCMwx4g9r/I5fTN0l0mNjGReu/3F3Y54RGKbUo4gMlxz
-	 mSy8tNsxzoRCmL/vOv9l1u1xYF6CzofgJ64hRIHtl8L9hnNu3IrrxavGuGmreOeU/fDat
-	 jX9UCa4tf1ozYF1RSFhdl5vqpoZ8/JbPZUX29HJ0YQqea9iHUtMZoVQASeJ/kaC9fRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p4DtLLDo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.70
-Received: from mail-lr2-f6.google.com (mail-lr2-f6.google.com [74.125.230.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798463609;
+	b=llww+boqT4jfAZrvLUf37gMdw7fMlH8FEMPxD0I3yx1iVEWkiwHzsLEMOr3T+XUf4BCU
+	 ZKP9Py9YNB1+vZrJ+mjcDORxs7+n7yEhYhIkjtUzHdtOkvF+SmXQFSRfMppIja/53k2Kx
+	 LyZoYo67ZY9NM2OmbcvE6HY3GtBN0vVS4TKQPiSpVysaKxlnOktC6h0xrJYHjJPiLZ3QG
+	 QmAx+6ZHwVrWCH7FY/BHwtR35Dyrpjl7xFlLSBdwY6a/f+NY+VQzj3LDBkLE7A3ws0EhO
+	 WB7RElVsmTWFbUTSnjQTKLKwKanOdPFYsE/Rw8wymFzFQCEgQzioqBkQc/QkOWoImDg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463609;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=dBERKJGTWntXktt86LPMAV7s0dr9FjQ5+/wGLYALImk=;
+	b=r7dX8562xPB8mfkjko4W/crdQUPxzGjx8+fuqP0WPv7/mLd/lG+PbFafZXSMDRkRLITw
+	 1BM6hTZqg4oHpPsff1GocKq9nyv8FpcjEnpgavRJP4Z/q1/zwJpVK4fbPEiRIm3t6NO74
+	 DIPq82L+hVNAQmyDGNy9p+toq64q08sL4CA9ADOphFsuIM2mtrsS3ZinHGPhMc6FI975S
+	 6BfiSct9dVgQvm3b5KysZgZnQbTsTFYUcGrKLiofEMju/BRgrCRxN6nAE7cn+p5S8AoaX
+	 EQBFcwb1MjQsByxpt5fI41VTk/soNW86jFGFf8OT2OLSoMPQf9OdSgfAd9rWKIvhldw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=KU4WaxRV;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DE3606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:10:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95DE3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C36606A686;
+	Mon, 28 Dec 2026 13:13:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47C36606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p4DtLLDo
-Received: by mail-lr2-f6.google.com with SMTP id 38308e7fff4ca-3c3ef688f0cso25949501fa.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:10:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798463429; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jDH2a8CbLDtEvS/qSgS+YEyPSg0EB5EA961fSCffrMfIph3jpUYRsqwzqYUDV0qfg/
-         UdQYxsnqoX/FYlK0H4pwAx5Qr4yTWe4FEA5W42KdrRP+docPjKTEB4r/Nvps2Kwf0ZrB
-         CSV9bk8NQmrMc9Mvkwd6VeSm2yM6gn+BzyZj4EbKoq+i+NTaeHMYiWCxtOLCdLd+Vp+Z
-         wuQeaaKtGMVQqkA326B5jKZ2bw/qQi/Jj4ksQ7BF6h4ci26J9DkjBnwehmvBMjwm5CWV
-         TL1U49CFOZoDNWj+WuU/Y0KjRhFlkXhU9E/xw+vOEGkl7eqKgq0f2BWweKv6UrHmmDxn
-         KR/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=CpggKm+k+T8WvH2+tstRBXRXJxdbj2pfAIw0ztZF830=;
-        fh=8fSNdGSFOiTvYfGRI9xszjBZv+UMgosk03p7CncfEMM=;
-        b=E5YTiUMq+u0ugrrGL88ff7yOSBV+OROPNtI3yZrOFDzlMwfI+SUjcln3B70JFDlJkD
-         AagVVZ4gKwXo1C47tKYEaQEdjGWVvxT+eAUh2ed4B9s1HNCIFcdk4GGhvdGhVwOM8Gp4
-         ZID3cEuRNyofeLp75EOHwClyyTw3x/bytIucWdapSVSAFK/+eIPpjxQ5jP/XdIOfJGVX
-         C+Zhs4DINu5rLt/WogBxjV0REl6fU55dQPauiLv6btZFB/xIRNm5LI4F+8EBzPqLul/s
-         R3Hp0PEOvFcqQAmdio/OwndDg1wlYja1ZMkzETXhganA8FoQPhOguQips8rH20uZXoWV
-         zvuA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798463429; x=1799068229; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CpggKm+k+T8WvH2+tstRBXRXJxdbj2pfAIw0ztZF830=;
-        b=p4DtLLDoqgareWObCr7gAE6awzLJfUqXhN+0YIAA3eqAadgZAY02+b4r5c+udbHPYV
-         ikPtXXRVnkdQjwKcE3y8646xamhwuWn1cea7jPu0UL4I8IqJelA22794epTlMSHl53re
-         IeE3F55ZjRbj8Wvu42CDEgxEdVAMijqI6zEuazC9mkOhJD/mIxGCeZtxOSFHAZHTngAz
-         oQ4bikiq+Hn0mpzNIbrFGqBET2XB21UHYZSSTVTv06YkoKvfD27qTvDv+6navfF6ixD+
-         DrMtU/O+9vtbJrX1t8Y4DwqxzUh6gY7So91g8/amtlTqeH/fOb3ReJq80GqFQ0QWPRRC
-         Wqyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798463429; x=1799068229;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CpggKm+k+T8WvH2+tstRBXRXJxdbj2pfAIw0ztZF830=;
-        b=fD5fi6EaVx/F0ipH5q6VMczXVQn71hgmD4ICZHvd7S5yO5/DV5R249S+hl96o2jcl6
-         osN55/9kDOzW4mL7iKCkUDCRcKwcn2QeuhIdJlWamWpSZmXJlZAg51hGZJxDtweFJrAj
-         YtgY/BM78aBu9Byi9rilJkc1sbdR7Z+ajhVbq/LZNYNzMeFUUlaC65Wr+e0HyhpunnxU
-         obuh6nMrzFUg/Ld7BbPzKx74ZU+i2jqZXGY/xveCCLWvAZ3VPAgbSJrXG1tNdtlbz0Qt
-         MEV8Uk2ycCCRXHinMJz31rjLviv4KHtRXj5quASuIrbUsW5zQtCs93H/rFaoNGcEgaLm
-         31AQ==
-X-Forwarded-Encrypted: i=1; AL+hErHJXUB3g5E1bGqeJyxQ2pS8MiOzT4N8EZvA5ZwiIjzT+17VqRLDIwYm2ACUdQGFanotBzGJBwwE7a+DKQE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYdtTaHtxJO4XCW/kOaidhsOmIJsdih/5mTYh5G5YMIWmDw14h
-	P2MTN/SWNBTlGpiOIhEy1wVpLg1ZvidAoVGjMjYu42ZQ46m7f809HEDYpojpvOgO5OuXUmsYisx
-	OK4LCT2yzmUngHvwm4+2KCpIhuuPx0Fs=
-X-Gm-Gg: AZFdTZdHPnjyp9PK8Zhbc6RRLnJZYBC7GXbTa6BQy0eRQHlUY7Pk1eTY73E7iqMCIac
-	A7nt0Sab9ltdAoyL/aL0IDdpj4FXRDtJWA8xUZ7NOkyOMq7law6bNasS/LnvBZ6bEMH5DcBCR4r
-	6HPIgWF5seqmaRlf81zHx1rBsmwroPmHEt3eNX7qPyvrJu2NZpfFEaitvL/f/Ox+vRqS0uHlPiw
-	SIaG0QZcmcjnO0yYbkjB8cWpR6kLzWOZp3IQXaN4Wmp7sHWeAz5uxo/NCkpWFAFbhzo4aGf5LBm
-	WKfAzL8IL7eqYcLxjw4AqpiCMPBBJjRnfsieQKMpqLbDtjhGTpT2KQsHJaR+WJeGYe2ExGZSyVD
-	dKOPrxYAuTwqvOh01HniSPxaWnwyjgAz6d0F0DzU8paogfMEL2Jq7gZTPFo9NY2H2Bbxzr+48V7
-	q08ajv3+b6IExhvA==
-X-Received: by 2002:a2e:be11:0:b0:3c5:475a:aab9 with SMTP id
- 38308e7fff4ca-3c5475aacfbmr25511601fa.27.1798463428484; Mon, 28 Dec 2026
- 05:10:28 -0800 (PST)
-Received: from 406964657835 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 28 Dec 2026 07:10:27 -0600
-From: Bingxian Yan <yanbingxian86@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=KU4WaxRV
+Received: from mxct.zte.com.cn (unknown [192.168.251.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jycGS0vw3z8Xrr9;
+	Mon, 28 Dec 2026 21:13:20 +0800 (CST)
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jycGJ5tDhz5B1KQ;
+	Mon, 28 Dec 2026 21:13:12 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1798463592;
+	bh=eOxe0X4s4/OtExptNlns3VHX9h+jl47LqBjs25p6syI=;
+	h=Date:From:To:Cc:Subject;
+	b=KU4WaxRVVoK7Sjq84oszBmBC6oSyS8fdJE2o5QtTq4zzvDLgCpfcct6+U032BlzDd
+	 kmStL4Kcac6wSmEwpKx155XAL8dCzcOCEAf+vTiTHirmZ26osYyeCx9UwHcOmAcuCj
+	 LUl4sCxXyvuM3dtla81ksmnn8I1pv6wl/JrFNYOLuMRbGGnqaT0nNlSzBSabQI5/kW
+	 ht80G0/vyLS+u78sT8Gm64hwgYtRH6zwstcsQ1KNjDhyePhT9xdhtOwXWsUQn7owqg
+	 FPtC4/i/RJkfu7T0/8HWX3wbtI99j9jg+ogkxlfLyb6EWoR6Q82qAqyT9V6utpQHNJ
+	 c2surEecpqKTg==
+Received: from xaxapp05.zte.com.cn ([10.99.98.109])
+	by mse-fl2.zte.com.cn with SMTP id 6BSDD7TP001583;
+	Mon, 28 Dec 2026 21:13:08 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp04[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Mon, 28 Dec 2026 21:13:10 +0800 (CST)
+X-Zmail-TransId: 2afb6b326066922-c83f5
+X-Mailer: Zmail v1.0
+Message-ID: <20261228211310904VC-i7DADc3z0e8OIKI8PL@zte.com.cn>
+Date: Mon, 28 Dec 2026 21:13:10 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,57 +75,89 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 07:10:27 -0600
-X-Gm-Features: Aa3M54ouydyG0S9HDfP_mjTOwRdJpsXCwcwwFvizSG_wMYvUejY5vzBX10cGL-o
-Message-ID: <CAKoTxXM+uV8KkGA5=__s5jgRGRS-shp1Huq6_RS6wc7RkgvT0A@mail.gmail.com>
-Subject: [PATCH] drm/tve200: use clipped framebuffer address
-To: Linus Walleij <linusw@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <mkp@kernel.org>, <linux-scsi@vger.kernel.org>,
+        <target-devel@vger.kernel.org>
+Cc: <James.Bottomley@HansenPartnership.com>, <linux-kernel@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIXSBzY3NpOiB0YXJnZXQ6IGNvcmU6IHN0b3JlIHRoZSBtb3ZlZCByZXNlcnZhdGlvbiBzY29wZSBvbiB0aGUgbmV3IGhvbGRlcg==?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6BSDD7TP001583
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 192.168.251.13 unknown Mon, 28 Dec 2026 21:13:20 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B326070.000/4jycGS0vw3z8Xrr9
 
-Use drm_fb_dma_get_gem_clipped_addr() for the framebuffer address checks
-and plane update.  This makes scanout start at the visible portion
-selected by drm_atomic_helper_check_plane_state() for all planes.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Signed-off-by: Bingxian Yan <yanbingxian86@gmail.com>
+core_scsi3_emulate_pro_register_and_move() keeps the scope and type of
+the existing reservation in the destination registration, as SPC
+requires when the SCOPE and TYPE fields of the received command are
+ignored.  It reads the scope from pr_res_holder->pr_res_type instead of
+pr_res_holder->pr_res_scope, and stores it in pr_reg, the registration
+of the I_T nexus that issued the command, instead of dest_pr_reg, the
+registration that becomes the new reservation holder.
+
+After a move, the released registration is left with the reservation
+type value in its pr_res_scope field while dest_pr_reg is not assigned
+the old scope.  If that released registration is still registered and
+later becomes the destination of another REGISTER AND MOVE, it becomes
+the reservation holder with that bogus scope, and a subsequent RESERVE
+or RELEASE with the matching type and LU scope is completed with
+RESERVATION CONFLICT instead of succeeding.
+
+Read pr_res_scope for the scope and store it in dest_pr_reg.
+
+Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
- drivers/gpu/drm/tve200/tve200_display.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Tested on 7.4.0-next-20261221 (742bc5bf1c12, QEMU/TCG x86_64 guest) with
+a test-only kernel hook that creates a loopback TPG through configfs,
+fabricates the sessions, ACLs, device entries and two existing PR
+registrations, and calls core_scsi3_emulate_pro_register_and_move() from
+A to B and back to A before issuing a normal RELEASE from A.  The
+unpatched kernel leaves the moved-back holder with scope 1 (the WRITE
+EXCLUSIVE type value) and RELEASE fails with RESERVATION CONFLICT; the
+patched kernel succeeds and clears the reservation:
 
-diff --git a/drivers/gpu/drm/tve200/tve200_display.c
-b/drivers/gpu/drm/tve200/tve200_display.c
-index 7eb2b01fb501..4f345b99a86e 100644
---- a/drivers/gpu/drm/tve200/tve200_display.c
-+++ b/drivers/gpu/drm/tve200/tve200_display.c
-@@ -113,7 +113,7 @@ static int tve200_plane_helper_atomic_check(struct
-drm_plane *plane,
- 	}
+                            unpatched              patched
+  RELEASE sense reason      RESERVATION CONFLICT   success
+  holder after RELEASE      present (scope 1)      absent
 
- 	if (fb) {
--		u32 offset = drm_fb_dma_get_gem_addr(fb, pstate, 0);
-+		u32 offset = drm_fb_dma_get_gem_clipped_addr(fb, pstate, 0);
+The command, session, ACL and registration objects were fabricated by
+the hook; the real configfs TPG only supplies the dependency item, and no
+real fabric or initiator commands were exercised.
 
- 		/* FB base address must be dword aligned. */
- 		if (offset & 3) {
-@@ -152,14 +152,14 @@ static void
-tve200_plane_helper_atomic_update(struct drm_plane *plane,
- 		return;
+ drivers/target/target_core_pr.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
- 	/* For RGB, the Y component is used as base address */
--	writel(drm_fb_dma_get_gem_addr(fb, pstate, 0),
-+	writel(drm_fb_dma_get_gem_clipped_addr(fb, pstate, 0),
- 	       priv->regs + TVE200_Y_FRAME_BASE_ADDR);
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index 7b0a32876610..04c755b075ef 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -3473,7 +3473,7 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
+ 	 * b) Ignore the contents of the (received) SCOPE and TYPE fields;
+ 	 */
+ 	type = pr_res_holder->pr_res_type;
+-	scope = pr_res_holder->pr_res_type;
++	scope = pr_res_holder->pr_res_scope;
+ 	/*
+ 	 * c) Associate the reservation key specified in the SERVICE ACTION
+ 	 *    RESERVATION KEY field with the I_T nexus specified as the
+@@ -3529,7 +3529,7 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
+ 	dev->dev_pr_res_holder = dest_pr_reg;
+ 	dest_pr_reg->pr_res_holder = 1;
+ 	dest_pr_reg->pr_res_type = type;
+-	pr_reg->pr_res_scope = scope;
++	dest_pr_reg->pr_res_scope = scope;
+ 	core_pr_dump_initiator_port(pr_reg, i_buf, PR_REG_ISID_ID_LEN);
+ 	/*
+ 	 * Increment PRGeneration for existing registrations..
 
- 	/* For three plane YUV we need two more addresses */
- 	if (fb->format->format == DRM_FORMAT_YUV420) {
--		writel(drm_fb_dma_get_gem_addr(fb, pstate, 1),
-+		writel(drm_fb_dma_get_gem_clipped_addr(fb, pstate, 1),
- 		       priv->regs + TVE200_U_FRAME_BASE_ADDR);
--		writel(drm_fb_dma_get_gem_addr(fb, pstate, 2),
-+		writel(drm_fb_dma_get_gem_clipped_addr(fb, pstate, 2),
- 		       priv->regs + TVE200_V_FRAME_BASE_ADDR);
- 	}
- }
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
-2.98.0
+2.34.1
