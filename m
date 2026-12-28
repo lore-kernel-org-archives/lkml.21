@@ -1,66 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798451994;
-	b=YYNAVO2NE/WlDSTDArrpqn7JgU4ZsAg0FC5geegRjoZcKQ52q4Ttkn0Bjmi6GvODDpY0
-	 Dke6ixY38ggu4/6xRZfbTjAylD9EGnFPXtRKzkmjEFMbSp4eQuDzKQSBDsWu71wNLM+sn
-	 bua+5jyjhyUOfH5teOojnbumf+elrb2W6oBjfnakLDXYdhmx7mGfd3bsxv2oum4Wa9aii
-	 XqHwV0mP2tvUoYTSrYaOxNeyqEyJjnqM5ZwtZTXP1X0fyDdkXGqYSuK+sIzrZwOCbK5R0
-	 kdrBglGsCBv3mNoo1TzoH/dV2zetQYzridW8yqk0MxOSPJqyzUmVW7XuIPmOb1dAoiA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798451994;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=cAQBCKrghtP9VFV1RMhyNf1R1UwNvZlkyEj6nBP6y3g=;
-	b=17OazGYvsMhvoAnVsGcy+GMVvX4HLqL7rG6EndPnYOMJyn4N40cEkwPRKQa+YlCXdUfX
-	 2t6lp9G6by2tznD59kNnfAbsiTFAQdT6Yb5tDh2sNK2cUra62jcX3JDmufMtm/zSQ/OPT
-	 iB5p1V4O/JVpTMLmvEMuvjpt6MTxw+ntGP7leRyXLhSbrTjYqBuQ/SPPjP1TjMK/No29s
-	 vCPiWxupHPmeqpOheEPR3UnfwUXU3i8n7gqNu2JSpxfDWsIOnRqSHV/NQkaNIqw71C5vD
-	 PDjPubpYvYNI5/pFfW7NsP0t0dbwMolryJbMda8zquuMvm6lPxlYWBTIfRK5slwdF+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=TCzOgWOw;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.139
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798452062;
+	b=nvL5QwvMN9aA1obV+qRXC49TueMre7bZ3zBywU3oe10gJSIHYJlqCBaWNupqC8rypJoY
+	 VOodhoiawfCf5JYB5mbAl3RPLMg/XRASYWdj0E0KTUxE+guLKa0OMwamsAz8PIRor0G7m
+	 aKbk7ZeYLCd4i7NjY+MbLWxQ+oJBbRqDz88tZTgbaYd5pJJ3RytBWxy4NRLpSnl4TEtuD
+	 cWItyc2E+Gu76/aFpwUdRD/wyKVaXB6mK8REOoQ9ZFISmDcqyl2v7bfTrJclc74Wfphb7
+	 rb0yZjjvWoGFa03evsDPkZZtAaexn6L4qNV5V44upFZIFiB25eGU7jcj0Paio/KPhqg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798452062;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=OwkYnKj13oCYoaCnU5rUlym2Ul9KFNzCM7UXbQZEt/Y=;
+	b=lv6nzNyhOZsG8OhhcIvwDuicUCt3uFhoxxY9d0cK/TbY24IapfngyXVCFu8YWfSUA9rP
+	 TpKaULbgGdvGxjFmk6QroDA3kpbjf9cM6Y6Qh0G/NfSZrKoRF6Fb2/pqOprO6YDoKEcrO
+	 jMgzuQsNowWyWN4hZBC70d0cF9m/599Z8danysi8tofiEiwHGRSEBqU3dwXcBSNxgPFEJ
+	 PpUb7iSMo5cpVnWEdjRRe7H5aB8cgCiJ5jED9p1zgEfC5hp1XT0IPjNzDhLBA9z9IfjEt
+	 2ycMeUZXhobGRxRf5b+agpFkkYpoY7/R/2Kwb4/f+dESp/9HoDtcBzWXSFuisCoThIQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.139
+Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2139.outbound.protection.partner.outlook.cn [139.219.146.139])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D6E4606A31F;
-	Mon, 28 Dec 2026 09:59:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D6E4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=TCzOgWOw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=cAQBCKrghtP9VFV1RMhyNf1R1UwNvZlkyEj6nBP6y3g=; b=TCzOgWOwl8uq
-	jHRMjTfftQb/QD9EvLfcXcmWR4ON7Mpf7QrGgMrce0qvl1B56ZRhhIN0MALR3uadoDK/18PKXI8aj
-	l0XhQF7wcCz9NZZmRDigoLe472Oh16c774PUL7irnOBNesgRffhS58t67dOWXJE+tkLQdZiprX3xU
-	9pk3i0ANqCwPJQ5PYYeTXICGpbzhU6YB2uOBoD4YkYioV/yqQ59eFJ1PMCUt0PKo/dpXTM8IuKTd3
-	aj/VIXkKj/9kpGTvDT3Y0zlw/WlGZscvQl85PEUaq4wQxUZntM6X/GSGfG/z9Zbh/iDXVTWSU+5pO
-	IagEF6LwM+sPt9US8AP3Dw==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xi7Vm-00BARm-12;
-	Mon, 28 Dec 2026 10:59:37 +0100
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Dennis Zhou <dennis@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	linux-fsdevel@vger.kernel.org
-Subject: [PATCH] writeback: put a clean inode switched off the root wb on b_attached
-Date: Mon, 28 Dec 2026 11:59:17 +0200
-Message-ID: <20261228095937.3788988-1-eva.kurchatova@virtuozzo.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B196606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:01:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B196606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=GO359LuiBuajpFajug78oWhBxJOAUz9vpuqnSp1j9f/B6BAVjtFxwUOCS4AlVM4KPwyerjJkLtoUhvGNuOP6eQ+cDAKOusgrtID/4lsY9eRh4KswB+GfoySw5jsakVNra4GIImb5sCLJuPVkeT8cELAvjw0/PhO5LAGbKDm8+UOGkigsqdxBqOqmcDjW8/kPWxk3liDwwxofasPBjYh7GE/bxBEfpjBXO7OAbk2NqCwjKM5LTrEXcwlgo+T7wAGkaIRWlhUUdrn09pYu5gchlk9yF4gTY2KXhj99Esbf9Pm9Yilg/EXnQEFdRWIwi+sbcDBst7vChaIU8TgV1VhtTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OwkYnKj13oCYoaCnU5rUlym2Ul9KFNzCM7UXbQZEt/Y=;
+ b=DFf2K6gfbH9EhtlJrgMSavBx2BY3ubUWCMRPNpdLDztpP1Jnf8qnOZj18IR/Zh4lbbll9WH2FxFVjlDQUtF6I8wB6ymZfg1ej3xTcc2+HyCgalEVs2DW6fauXgz5waPMFoCksnPLUJ+pBGJ5J3DfbX8WedRnfjzF3pqZVahPSKah3wOnPZR48EbgvWWLkQaGmR1efcv/h6pBlFvNI1f6SVdOwXcfbk8TGm/AYQPrJkyvoqHiwTM/riCsQXedeTgZdKeDK67EPLTy+8tDvNVZdB2K0cgaXznxdYBiLxPx0xYipKiwLgRB0HXn87nLTHGVRL0fZTB+zfAkiNnwmdR5VQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+Received: from ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:11::9) by ZQ2PR01MB1145.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:6::11) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Mon, 28 Dec
+ 2026 10:00:49 +0000
+Received: from ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn
+ ([fe80::d3f5:bd3b:8597:2049]) by
+ ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn ([fe80::d3f5:bd3b:8597:2049%3])
+ with mapi id 15.21.0731.010; Mon, 28 Dec 2026 10:00:49 +0000
+From: Liqiang Zhang <liqiang.zhang@starfivetech.com>
+To: Andy Yan <andy.yan@rock-chips.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Keith Zhao <keith.zhao@starfivetech.com>,
+	Jack Zhu <jack.zhu@starfivetech.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: RFC: drm/starfive: upstreaming plan for JHB100 DW DPTX (BMC-side DP engine shared by hosts)
+Date: Mon, 28 Dec 2026 18:00:40 +0800
+Message-ID: <20261228100042.60048-1-liqiang.zhang@starfivetech.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BJSPR01CA0009.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:c::21) To ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:11::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,71 +97,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZQ2PR01MB1322:EE_|ZQ2PR01MB1145:EE_
+X-MS-Office365-Filtering-Correlation-Id: a9721259-3985-4da2-9c95-08df64c97346
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|52116014|7416014|376014|261223233116899003|23010399003|366016|1800799024|56012099006|261026140227099003|261022105027099003|261022075727099003|261026121527099003|261028144727099003|261021123027099003|261021121427099003|6133799003|3023799007|18002099003|261009221227099003|261009223027099003|261102123227099003|38350700014|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	0tTH+ob+FHhwoxkwf1MxBsAfCCdUXFQK0XHUFgUz+uyLNzlXS1num/YgQ6dCP1CX3psL5YVkCXmmNnRpSi5zYagNKlGQS19UT2ed5pBVcWRCXTy9fsryMU/GFEihd4iGkfMx1g8S3NZhYjZQLTelGmPalvocuB1YvmNGdog++h9LUQ5w2b/Iyxw2xtHdNgroCNe2pxt1L0SB6n5/WF2XnTXyYWkhRZzM3kbHBIZDGGjUWsLUO1DxReZGqpqVAoAnTOYodZddpoEN+wgyZTJZF0aPU2lFdF4Oo0Jm39mbCSDy+2lIMsCiw7yPyNxHZ9/iP76zNM8I3TpwekHmsZJj+2s0gzZ35r66cCmmJ9Ndbvs6PeCjG89euJBx8w2PEnWj5CO8TB+9dDOzW1bv/hJDVYAygdsNiHBgFwxCEY53gDeRbFJAHnhehtAULsLQkSr+U1AZAcXhSfNzCMBKC/2DB3VyB0cA+yfQUeVhgu4mEXhDCcPmI3W2XMSV7Ag3ukOdNe2ci4hQFTYUaTc2mHoRB0a4Bb5xteX0JquD0M7euxlkLnSvvBqEMxyVP2VlGeG9
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(52116014)(7416014)(376014)(261223233116899003)(23010399003)(366016)(1800799024)(56012099006)(261026140227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261028144727099003)(261021123027099003)(261021121427099003)(6133799003)(3023799007)(18002099003)(261009221227099003)(261009223027099003)(261102123227099003)(38350700014)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?NJ/3H21pgkrilz6mNOeFHwt9yR7MO4NdNYh/wbOpK6Gi39soPyIjA9Mn4Lr1?=
+ =?us-ascii?Q?QxIPjamJt/u0V5jCOIpjtZi/WpWDHhT7ekdjs6smS51YR4i3PKEEY/WtCLB3?=
+ =?us-ascii?Q?TvHw/vpqX1fFtZuiq3904LOyPQxgP8bBIQ/cIB9zambcGYOiRbLRfznXfAvu?=
+ =?us-ascii?Q?uUYFCdgsVk4Ze5IhEGNZVbo8+BbW99p5SzIb8cYo/lTu39/9cKcHasd7udyw?=
+ =?us-ascii?Q?06OK/PAgtZ9taHyzeL3QgFsvEuOU5U+cSI4w8sW9qOG/Zo85aUho8N16gDhE?=
+ =?us-ascii?Q?REwv5qVibhpeh8x3jP3yvaQiJU6lbqt7WD3li11xQWbAPOz94P3q9UMZjNkJ?=
+ =?us-ascii?Q?rvCewyRp7/MdkFrKTX7JjSLLtAkeEMN0EDcN3xnq7v51gdqCbuwgatj4LIGO?=
+ =?us-ascii?Q?Zjue75hR6trBiYCqWn15q6OJWXwCjU6zAEqzC1ZB8kYoCXlc2MoQgLHWGPoS?=
+ =?us-ascii?Q?1OlcjB7MOzSQoNOO1PoL4HdU161zbWEvVXlnXjtwtHWNdLr9/6BO6TS4vr0R?=
+ =?us-ascii?Q?rB6Lh/d6A9iYl+E0DAv8//PzMA2kclFQy+U4kCc+Fspf0vo6cvzDDBoACFD0?=
+ =?us-ascii?Q?SnBBpk4oDf/XkeXu1xPOLOQ9Ux+GqhMfhv0Ibyuedd+s75T5AIn8B9H8kl+v?=
+ =?us-ascii?Q?V7u3+x05B3XhoVcYtR29mMglDhULjys1dynCzaq6A2df2LpOx6np4HkBnSXv?=
+ =?us-ascii?Q?YSrGKTRSMsY/wYVkLU8qoLgaQ2fDgzv2kZwxMr3W40oPbFgrXMVICd1Mp3t9?=
+ =?us-ascii?Q?c6kJp66aVyLFRZ+c3QdSasGm5/H2JaeS1urDC93TBi9cIFim+BGoC/ez+Qkq?=
+ =?us-ascii?Q?6oGWlUdjIHaFXrvXsAbFNlJ4eTQ2QUWZzSrW2AyxQgn+k6/vXORBeCLRLxjK?=
+ =?us-ascii?Q?mAIFd4TeSOxRJqRWsC/7ZJKuVB9fk2gYU8oY7nDemqLmi71/w1UO8eBUZwQU?=
+ =?us-ascii?Q?xfvqX3jBYexLtEP1CupFRuXkjGhHNnITZy3dZooQI2c31WfMWqg7ZTT44xY0?=
+ =?us-ascii?Q?b2Yv+9XHsOvFmDU8cUfuyl5pgYh7Enh4E3RoPkC3o4RoiSIihJlGbH8vjDtT?=
+ =?us-ascii?Q?GD599rCU8ZIfD3EffRawIxudObnwHwYLLx8cO659CkKCop8UoKYLPNEvylBD?=
+ =?us-ascii?Q?uNqJXNgvz9zVotmNdqrRMoEgkiMB/5vM3qygx1YVQYSr4jN+1+kxku0RNTcs?=
+ =?us-ascii?Q?/xQD3Zj/sCsZIvJtX9VORDxwUJOgm2LGUAx4k1PWxX8VIbimPdLwDbt9AmFL?=
+ =?us-ascii?Q?81xJ0uvdzrZl7+bi9G1Nj2hJqRYG+xPKyzxqVBj3GG2ygPVqBAzdvwI3BrIA?=
+ =?us-ascii?Q?UNhPDFT4jDllpmx8o7xzDIj+WZzCXkNlrTylXLnM1AWgNQNlKP0z1aYZfHus?=
+ =?us-ascii?Q?jh14UH7LaVWYYZFFcd8vbTSSmABfeimslRzd5NfWnHWzC/7txu3qIZUTaMwE?=
+ =?us-ascii?Q?M4Ysri14s7AWy66tEuUKTqFPw9gnARI2bPitHu5iOKzlzQaj28jLRVIwkKtF?=
+ =?us-ascii?Q?G+XOi0G7JyVaRa8/BXdlCVdbuorcTQBvBxRrDT0ViCYa0PZCCZmrYxnyFiFc?=
+ =?us-ascii?Q?oC1uOtFUiolyjyQ1TV+jj+AbY/iSi2C8zgLob5CfIOJhMXPdYAdvUohKSAaf?=
+ =?us-ascii?Q?rrbuoc3FTmeW2QYChwdrin/8CAS+M8M86Vkm6k4BODKnISxueObL4oUi52yz?=
+ =?us-ascii?Q?sul2aN7/h5jv8GQ9td2JKDHWPiYLs1Bari5PhN8WWjGKwW0F/Io5CRFrrEdY?=
+ =?us-ascii?Q?Fh8U4OxjwNI25MXUaS7xFXcCfFemels=3D?=
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a9721259-3985-4da2-9c95-08df64c97346
+X-MS-Exchange-CrossTenant-AuthSource: ZQ2PR01MB1322.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 10:00:49.6201
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: BKmua7lD5K3rnx0JLWZJie8siwpmmS0YRfTLixjrxVqLAI/kC0Ap5/Sa+RdLWDhUgewgVvMUlPSPTbbw8yRC2C7JFCtrpHvIxWQBdye4Ak0=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ2PR01MB1145
 
-The root wb keeps no b_attached list, so a clean inode attached to it
-is on no IO list. When inode_do_switch_wbs() moves such an inode to a
-cgroup wb, it only sets ->i_wb, and the inode stays on no list of the
-new wb either. cleanup_offline_cgwb() and switch_replaced_cgwb() find
-inodes only on the lists; commit 55b4a5cc4655 ("writeback: switch a
-replaced cgwb's inodes to its successor") names this case. After the
-cgroup dies, the inode keeps the wb, and with it the memcg and blkcg
-css, alive until it is evicted or written back again.
+Hi DRM maintainers,
 
-The foreign inode detection makes such switches from wbc_detach_inode():
-a file of the root wb whose writeback is mostly another cgroup's pages
-moves to that cgroup's wb, and is usually clean by then. In trees
-without commit d75370b480d4 ("fs: account filesystem bdev caches as
-kernel files") the block device inode of a mounted filesystem, which
-is never evicted, can be switched the same way.
+We are working on DisplayPort support for the StarFive JHB100 SoC (Synopsys
+DesignWare DPTX). Before preparing upstream patches, I would like to ask for
+guidance on the expected upstream model and subsystem placement.
 
-Reproducer: create and sync a file from the root cgroup, then append to
-it from cgroup "t" and sync until it is switched to t's wb, and rmdir
-"t". While the file stays cached, t's wb is not released.
+System context and position of this driver
+------------------------------------------
+On JHB100, the DP TX controller, its PHY and a video-output dynamic switch
+("dynsw") are BMC-side hardware shared by up to two external host processors
+(Host0 and Host1; single-node systems only have Host0). This Linux driver runs
+on the BMC side and owns the DPTX/PHY/dynsw. It is not a normal KMS output
+attached to a local CRTC: the display timing/CRTC comes from the selected
+external host, while this driver acts as the DP output engine and proxy
+between the external DP sink and that host.
 
-Put a clean inode that is on no list on the b_attached list of the new
-wb, as for one coming off another wb's b_attached list; a dirty one is
-put on a list by whoever dirties it. inode_cgwb_move_to_attached()
-leaves the inode on no list if the new wb is the root wb.
+System block diagram (host side / BMC side / sink side):
 
-Fixes: f3b6a6df38aa ("writeback, cgroup: keep list of inodes attached to bdi_writeback")
-Cc: stable@vger.kernel.org
+  +---------------+     +----------------------+     +------------+
+  | Host0/1 DC    | --> | BMC DP (DPTX+PHY)    | --> | DP sink    |
+  +---------------+     +----------------------+     +------------+
 
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
----
+  --> pixel/DP video path (dynsw, DPTX and PHY are BMC-side hardware).
+  Control: H2B/B2H between Host DC and driver, AUX/HPD to DP sink.
 
-Note: Before v6.19 there is no inode_state_read(); a stable
-backport should test (inode->i_state & I_DIRTY_ALL) instead.
+Host cooperation flow (current out-of-tree implementation):
 
- fs/fs-writeback.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+  External DP sink <--> BMC-side jhb100-dw-dp driver (AUX/HPD/EDID)
+  BMC-side driver --> DPTX + PHY + dynsw (link/video config)
+  Host0/1 DC --> dynsw --> DPTX + PHY --> sink (pixel stream)
+  Host0/1 DC --> BMC-side driver (H2B: mode/CRTC/dynsw messages)
+  BMC-side driver --> Host0/1 DC (B2H: EDID/connect status/IRQ)
 
-diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
-index e94a4f894343..fc738ade927b 100644
---- a/fs/fs-writeback.c
-+++ b/fs/fs-writeback.c
-@@ -473,8 +473,10 @@ static bool inode_do_switch_wbs(struct inode *inode,
- 	 * Transfer to @new_wb's IO list if necessary.  If the @inode is dirty,
- 	 * the specific list @inode was on is ignored and the @inode is put on
- 	 * ->b_dirty which is always correct including from ->b_dirty_time.
--	 * If the @inode was clean, it means it was on the b_attached list, so
--	 * move it onto the b_attached list of @new_wb.
-+	 * If the @inode was clean, it was on the b_attached list or on no
-+	 * list at all, for example if @old_wb is the root wb, which keeps
-+	 * none. Either way, put it on the b_attached list of @new_wb unless
-+	 * that is the root wb, so that a dying @new_wb can find it.
- 	 */
- 	if (!list_empty(&inode->i_io_list)) {
- 		inode->i_wb = new_wb;
-@@ -495,6 +497,8 @@ static bool inode_do_switch_wbs(struct inode *inode,
- 		}
- 	} else {
- 		inode->i_wb = new_wb;
-+		if (!(inode_state_read(inode) & I_DIRTY_ALL))
-+			inode_cgwb_move_to_attached(inode, new_wb);
- 	}
- 
- 	/* ->i_wb_frn updates may race wbc_detach_inode() but doesn't matter */
--- 
-2.56.1
+1. Sink -> driver -> host (EDID/HPD emulation):
+   The driver registers drm_dp_aux plus an I2C/DDC adapter, reads EDID and
+   HPD/DPCD from the external DP sink, writes the EDID (up to 384 bytes) and
+   connection status into the B2H shared area for the currently bound host
+   (HOST_BIND_STATUS.HOST_MAP), and rings the BMC_TO_HOSTx_IRQ doorbell. The
+   bound host therefore sees a virtual DP display attached to its own display
+   controller. The B2H mailbox is shared with the VGA bridge driver and
+   protected by vs_dc_b2h_lock() from the dc8000 clock driver.
 
+2. Host -> driver (mode/CRTC/dynsw control):
+   Host display messages arrive over H2B shared registers. The dc8000 clock
+   driver on the BMC side owns the H2B interrupt lines and dispatches H2B_TYPE
+   events through vs_dc_register_link_notifier(). This driver subscribes to
+   that notifier and handles:
+     - SET_MODE: read a struct drm_display_mode from
+       HOST0/HOST1_DISPLAY_MODE_DATA0 in shared H2B memory;
+     - DC_CRTC_ENABLE / DC_CRTC_DISABLE: start/stop the DP video stream and
+       wait for CRTC-disable handling before the host switches modes;
+     - DYNSW_ON / DYNSW_OFF: configure dynsw pixel source (Host0/Host1),
+       sync polarity, and output routing;
+     - CONNECT_POWER_OFF.
+
+3. Driver -> DPTX/PHY/dynsw:
+   The driver converts the host display mode into DPTX timing and link
+   parameters, performs DPCD capability reads, link training (CR/EQ, rate/lane
+   fallback), PHY power/reset/SSC configuration, MSA/VIDEO register setup, and
+   starts/stops the video stream. A GPIO switch IRQ handles host binding
+   changes: disable dynsw, update HOST_MAP and B2H EDID/connect status, re-
+   enable dynsw for the new host, then re-read EDID and trigger retraining.
+
+Current local implementation (out-of-tree, JHB100 6.18-based kernel) is under
+drivers/gpu/drm/starfive/:
+  - jhb100-dw-dp.c / jhb100-dw-dp.h
+  - jhb100-dw-dp-aux.c
+with DT binding Documentation/devicetree/bindings/display/starfive,jhb100-dp.yaml.
+It depends on StarFive-specific interfaces: b100,h2b-syscon, b100,b2h-syscon,
+dc-syscon, starfive,syscon, vout-syscon, vs_clk_drv.c notifier/lock helpers,
+starfive-dc-notifier.h, starfive-espi.h and JHB100 clock/reset topology.
+
+Questions for upstream
+----------------------
+1. Where should this BMC-side, mailbox-controlled DP output engine live?
+   Specifically, is drivers/gpu/drm/starfive/ appropriate even though there
+   is no local KMS CRTC/connector/bridge pipeline and modeset is driven by
+   external host mailboxes, or would upstream prefer drivers/soc/starfive/
+   (or another non-DRM location) for a platform driver that only reuses DP
+   helpers such as drm_dp_aux, drm_edid and drm_display_mode?
+   Our uncertainty is about that subsystem boundary: the driver is clearly
+   DP-specific, but it is controlled by vendor h2b/b2h syscon interfaces and
+   acts as an EDID/HPD proxy for external hosts rather than as a KMS output.
+
+2. If it should be modeled inside DRM, what abstraction does upstream expect?
+   Should it be a drm_bridge glue driver, and if so how should a BMC-side
+   bridge be tied to the external host's KMS pipeline? Or should we reuse the
+   existing drivers/gpu/drm/bridge/synopsys/dw-dp.c (dw_dp_ops) for the
+   low-level DPTX/PHY part and keep the mailbox/switch/EDID-proxy logic in a
+   StarFive-specific driver?
+
+3. How should host-emulated HPD/EDID and host-driven mode/CRTC/dynsw messages
+   map to standard DRM semantics (bridge enable/disable, connector detect/HPD,
+   modeset notifications) in a way that upstream considers acceptable?
+
+4. For upstreaming, how would you suggest splitting the StarFive-specific
+   dependencies (h2b/b2h syscon protocol, dc notifier/lock helpers, DT
+   schema) relative to the DRM-facing code?
+
+If helpful, I can prepare an RFC patch series (or a small RFC patch + DT
+binding draft) on top of drm-misc-next to make the discussion concrete.
+
+Thanks,
+Liqiang Zhang
