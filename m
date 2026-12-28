@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455228;
-	b=B51AT8AjnuRRhjTjOsN3diIEFE9qhGUZru7IBd2NBTe2PE80rY57ebXwl1ANClxO3hzK
-	 vJtol1BIe0l/XS2tJyvPh9B7xbpktX2ZFaCPHpfCy9Z6RzvZtRmjypJncMTE738yciFdX
-	 z3ok/dArwEH5c0MybaaDYEdzR31VVLHSOsvaaeW88yEINlXJwC39RuMtED452i1OmSEIq
-	 jld1yMD7z5vKynC1q5nH0WqOIbYYPN/huS5FD4bCwAdEMSDWJUySHyWV28EZN0cs8ghWq
-	 l2t/4GTEGhNBgaJjQBC1qQWiREcM33SLj05Hr3iJ02hUEu2u+AjpbkNHLYZcoZBJQkg==
+	t=1798455233;
+	b=ilR9ON/Q3O1rlsQG8PqbqbHWexnHgEXTYTWcWnMqGML3BAww3966dwjM5gEKZ5H9W4qs
+	 asJYM2npJt3ErFOPL5udGCx3K7oLJt/30+qSAOD3W7oEZK5YMj8Z7bgsdkuumCjNCPNJw
+	 SPxuXQBv4naTDEFs/O6Iltn1yvClX/A00/z/WdV181cDC9JhrHtbwYY411s2wcMmgEcrP
+	 EFM0JTWzWjxD2T/A3iGR1zozLv5KFzUhZOj+VPte5PY/oPHmdqP1rW1k86ZQji/gO3hFy
+	 LVLeSIholoNrr5+YhMFT2xiB79YIWXvubSdU72r/I3q9ZElRimux6f1qVZRaBGp3/NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455233;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=cT1LGKPbvtsjtRrChrS+jqz6h7rjPEsT5iRwH0NS+Qo=;
-	b=R6lOrVYmsLUs7iO1wDLclkDB3mT/sO//xQBxocv+0mrOPQggxkKyKfxqaHwV+gOVf7FV
-	 VOTV5JCc3xoBBaDPC+5lZaaU8ZyFEvD49Kho688T0Eyq6Ed54t8kjQXinYIkQN56GLxoh
-	 3//oba/pY+b4kaaaPzXtFhJYUG3YbD9+5+wOhewBi3+UhsKgd/l2FxNdaZPZjjS1KXsW3
-	 NoAQsI3+7Ev0pLMU2aXjbGjdI/oM33wQ3Zra3lo3EK1R6EbJUgE60WhSIWoUBDmxoUEdw
-	 7COYALZcuZ4bLTkuCHBHESvuRKMzY1V7T5ra8Y17jXsq7mafF6L/JCq2abI9nvmH41A==
+	bh=c/+8Ig55H8y5RMbWDRdVbg+7BVHuzn6pJ02NjN0uW0E=;
+	b=o+Coclab1whpwHCfdHL2guorTw3PZDeRib/ZvuHBThs3fwxm6nQvdpza7E3hSK3SyMqf
+	 k/Jrr4FwdPDg6mOzxO21HYVgdAZuk7M1431EZ7NS6g23geBd895L4K2LaAXhNdwrbGprs
+	 QUGgCXsOQQJIUAFtktwc7k3/7P8B7XSqSbB2f08by6If2+PiK3kN02XHk47DrCGHOnHzI
+	 RnO0mWVC10SidXhmvTTbxV6wOAL7tn/2zJY+04GTXF5VL+1kVyeCdRe7QC3jeE6c4E3Qp
+	 NLvJIHlKnixN1OG5erzRsvONIQ8KBo140Dd0WgdkqEotLlZXs6/1pC0gxo2IPQZgLzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="Dhtp/Ppy";
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Nd4DGJVq;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47764606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:53:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47764606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6CE606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 10:53:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C6CE606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Dhtp/Ppy
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38d387cb0a3so1635861eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:53:48 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Nd4DGJVq
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38ab327ff1bso3407484eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:53:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1798455227; x=1799060027; darn=vger.kernel.org;
+        d=chromium.org; s=google; t=1798455232; x=1799060032; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cT1LGKPbvtsjtRrChrS+jqz6h7rjPEsT5iRwH0NS+Qo=;
-        b=Dhtp/PpywI7SuufsX+Hr87n9UzDPlzPSOj5d4dhxBKVw1DJVXZkQFz/8hmGxvat8jQ
-         AZa5927/JkdKHCAVOUZKmvvMRGRvqIHSywsPC6JuW6hvaRpiBKw1EnI9bBtLPcLK/9OL
-         LoHZDdrN1p/Rh0V5ubq92p2xCHcV2fMOWcTdQ=
+        bh=c/+8Ig55H8y5RMbWDRdVbg+7BVHuzn6pJ02NjN0uW0E=;
+        b=Nd4DGJVqs6O/FE6jt8YvyzPBoJEfN4HyuYQatYlkVI1PM3qyD7SqQ4eYfPOVYUT33v
+         vrt7cmAexqY7cPHUxmycoIc6rkK4C8ACWynALiuuJYbnTAnuCdwQUkHCRn2jRfk/TWf4
+         XwfKhuFqh480idUJRC86DGwtT8IAP+IEowwSQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798455227; x=1799060027;
+        d=1e100.net; s=20260707; t=1798455232; x=1799060032;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cT1LGKPbvtsjtRrChrS+jqz6h7rjPEsT5iRwH0NS+Qo=;
-        b=gvFvgwr6DsPVEGlDpwyoiydk4PZHht7p7ZLiWvpfUTUF3fHn86MWihQj0Y2HnDG1So
-         jNPU4c0eItn/Vw84mW8iX3KZ6hXT5ugpUbUevvY1uPZqTe5zdQCm776Sb85ShxuEB1S5
-         N+JHcZHM9af8IVuEtuvKo0tEjbdGFjsVAW67RxTk46N3Yp+ck32zBJ8gaiKxDoeKUWf2
-         rNWFNtWOJ0a4bspcdb9tcnisX0xY0J3bG6g3AUyX/wl/WgDPoFrfIwhxl6W3tkBIuSy9
-         SUJxM/oSI32jh3jZPU3Q27XCG5U1ZQgCktMirmeXumzheyek2ZUO7k0qqUbWCTXbcJJ3
-         UCow==
-X-Forwarded-Encrypted: i=1; AL+hErG5PhcFOfl/FnXflKhDkm802BFjC390ge4grYJsu7mNVfoFN1hKbFozRHKS8XXvlnS5duEAzPDl4nGzr7E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uENeg02bSzQCtEvTtIL4ij57Wwh0cKUFhuJYkivfS7iSGd1YWTL
-	Nujj89k81rXYYiqkFi4mJvgb0sEuCWJ4ZnQ631F4qpJNUurRGRWw2W3eFp7jhbV8MQ==
-X-Gm-Gg: AZFdTZeqzQs0iL57rlW+kgWf08NbeKo1N8QEei1hMpldWZFOG2G+z7xAuxugTM9KNn0
-	ny72LF9mz0Wa5pDC96fRHsby2unuxdAByteJgckVjQs1sMVonNqxJl8EabuKNyKOIetP7f2yUMu
-	VvfbRGZH3fMk4l9l2xQu+l+8zLgtL2JVTrVN7qdaptWQJaIlGjRFPCPCPn+8QwjSvop+VKFJQY/
-	PeNPUYUKo1oq4cQl5wdUcZoEA++LCIh8NCk1XMZR2IsjwihlXBsG0orKLSYk7O0nKHQmxpSc5o5
-	wt/tlThcOcxfnm22n0fbCDRiIDBNezVIYRWHNX3cjQeiQdhw627pbT+B2SYGneLrwtmcMOh/Lcx
-	A3UDAVnNNaOWevpk8QAgkUx6r8aLtXZeYN114rKv+920YoA7PdGwKFUk8BsrrOYIlKLjAlSRSTn
-	SQR1y8g+LWFWHFBW5/gV1bZioN07IeDNZtEqCtjEBVf3ruSc/0xhFyRxJMiI9XgLLOKkq+LxwpI
-	jsDQKA8Hn5oHu6N2uZW8OwSoFoKeihUeBOAt9m9pmdh6U8J5pk1bv3jFHUs2FN7b9XmIn07j4/M
-	utQ/RbV+N1mirfRHjfA5UqS/v+pWMWNQcZiDjwYt+fiTqmkCTxY8r1Q7HIP8fo87hpYQclRQQRi
-	dm3OhsISv3DBmcMUHykRzN1d9AsbYdTnl5Ul/wcTx
-X-Received: by 2002:a05:7301:1484:b0:38a:4653:4fd5 with SMTP id 5a478bee46e88-38b27ad3efamr33441214eec.14.1798455227299;
-        Mon, 28 Dec 2026 02:53:47 -0800 (PST)
+        bh=c/+8Ig55H8y5RMbWDRdVbg+7BVHuzn6pJ02NjN0uW0E=;
+        b=ObzyszLL8430beWvjDgZGL2TXDlQ0ZCf3ES2AvIHnPgveHLLuI11Fj3lMlutx9UbW0
+         0guB129pWgz6xccfiwltYetwkjLe7DW4k5rRDuwFTLcIxlkVJJJZdUjc5QJAT0+VmMmO
+         qaEe6sKljJ2/3AHD6V0hXfCLZRuj/cPfEZua/Q2wk8OQU4LcfDbvx0Lmm4GNbITQ7Si6
+         o7UBk6R2ejRm9v1DNqpXBMQpk7Qmxul+3oKb58YSoqvtH8S93wuOSIlRXAMLZsYa+Rzt
+         8pg3bJLcxISksxeVW8P0U12smEfUMu8TKByWsbicJcLKrpV2PnKwDfXlWlWszszvHOl8
+         rR9g==
+X-Forwarded-Encrypted: i=1; AL+hErEhVgP1NJwQNHxNeLciyFjBZ0dxU9jcH7QQ1ECPlnH4Vxq82QEb02PJ/QrMice0XvR5kxWokya3wmE4yoA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGz+oW4sucqxJSO2oWmZGCz6a0hA2RR0X9OISsBqoBg8OYhzIsi
+	GVJg4I3SXOYKJ2pB2ysE6cyhs5+GDmhyLbLIBmA8yQS1/MQ5anNpQwc3xBl96PMgTgqIvIrroAs
+	ZUnPTnw==
+X-Gm-Gg: AZFdTZe623YYevT6x5toEVS/b/K91H1ZYKMkW35qC/0q4Gtgu3cbG4Bxma7lJRBUvhf
+	GIOINUC3xJUDH1ncLr0sr0E2dWHviogwO5rsqXb5A7X1ZSSE7oPOy+O4zcPbxknXFY2CDfaSqht
+	Ntvz1ZlHGB5thi38jqf1B3ysB730zHExh9zZmeXnhvXYIVHy+yRe0/voIjkTnpK0kAvAAr5TreD
+	Feuc19JCQY69rlmaxfsRCSgswVA6IJPCRJ3jljzPn/ys8vfn8fmoFhmcP3H7mhQqAEje5MTwq7p
+	2PI6BcKPZRXvBp1R7MFLG9grV8Lh9Rx3eDKmJh3pICpBj0jGjIICNZN3q3HNLIqejjSBRs+81ka
+	MkeaSFGAccVgkkr6isZODRNQAfO/8yJIfaFGPfqoBRwGAWFzTdEdWDuODBqcfZd57wo6S1oz4y1
+	1DeBSn064gPL1PO2WbG6Nr0qVOuSzDToJn7GwCIFbeUiepkPTqtHSF80e3LKMQtK9Ura43zhzG2
+	FLB/xIDIb5N6oUFmjPSr+6yDejytvkjbBNHIIEG0ZC2UYS+ziaczs7qnAt0+K0GNxxo5xWOICAE
+	dSD0nW4Z0L5tuakdmoQ7Fk1JghVu0tOyq8yKllxq7zBaWoD0e1a7wrtFH1aKRbS9drrnHuOh0DU
+	74vwIER7Qc0/Ds/vne+QQX2EKVgutjXgH8uIvBGiY
+X-Received: by 2002:a05:693c:8604:b0:38d:289d:b304 with SMTP id 5a478bee46e88-38d289dba0dmr14137506eec.1.1798455231595;
+        Mon, 28 Dec 2026 02:53:51 -0800 (PST)
 Received: from fshao-cloudtop.c.googlers.com (244.140.236.35.bc.googleusercontent.com. [35.236.140.244])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm21674342eec.17.2026.12.28.02.53.43
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm21674342eec.17.2026.12.28.02.53.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:53:46 -0800 (PST)
+        Mon, 28 Dec 2026 02:53:50 -0800 (PST)
 From: Fei Shao <fshao@chromium.org>
-Date: Mon, 28 Dec 2026 18:53:18 +0800
-Subject: [PATCH 1/2] PCI: mediatek-gen3: Use raw_spin_lock_irqsave() in IRQ
- save/restore
+Date: Mon, 28 Dec 2026 18:53:19 +0800
+Subject: [PATCH 2/2] PCI: mediatek-gen3: Allow MSI and INTx IRQs to wake
+ system
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b4-mtk-pcie-gen3-skip-set-wake-v1-1-d3adc44b5934@chromium.org>
+Message-Id: <20261228-b4-mtk-pcie-gen3-skip-set-wake-v1-2-d3adc44b5934@chromium.org>
 References: <20261228-b4-mtk-pcie-gen3-skip-set-wake-v1-0-d3adc44b5934@chromium.org>
 In-Reply-To: <20261228-b4-mtk-pcie-gen3-skip-set-wake-v1-0-d3adc44b5934@chromium.org>
 To: Ryder Lee <ryder.lee@mediatek.com>, 
@@ -105,61 +106,61 @@ Cc: Jianjun Wang <jianjun.wang@mediatek.com>, linux-pci@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, Fei Shao <fshao@chromium.org>
 X-Mailer: b4 0.16.0
 
-pcie->irq_lock is acquired in interrupt context by the MSI and INTx
-irq_chip callbacks, so mtk_pcie_irq_save() and mtk_pcie_irq_restore()
-can't use plain raw_spin_lock() with local IRQs enabled.
+The MediaTek Gen3 PCIe MSI and INTx irqchips lack wakeup support, so
+enable_irq_wake() fails with -ENXIO. As a result, pcie_pme_suspend()
+disables Root Port PME interrupts instead of arming them, breaking PCIe
+wakeup when the controller stays powered during s2idle.
 
-Use raw_spin_lock_irqsave() and raw_spin_unlock_irqrestore() instead.
+Set IRQCHIP_SKIP_SET_WAKE on both the MSI and INTx irqchips. These
+irqchips have no dedicated wakeup mask registers, and all supported SoCs
+route the chained pcie->irq directly to GICv3, which already sets
+IRQCHIP_SKIP_SET_WAKE.
 
-Fixes: d537dc125f07 ("PCI: mediatek-gen3: Add system PM support")
 Signed-off-by: Fei Shao <fshao@chromium.org>
 ---
- drivers/pci/controller/pcie-mediatek-gen3.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/pci/controller/pcie-mediatek-gen3.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/pci/controller/pcie-mediatek-gen3.c b/drivers/pci/controller/pcie-mediatek-gen3.c
-index 970efdcf1cb1..6c1e124e72a4 100644
+index 6c1e124e72a4..4ad4e3b5d5c5 100644
 --- a/drivers/pci/controller/pcie-mediatek-gen3.c
 +++ b/drivers/pci/controller/pcie-mediatek-gen3.c
-@@ -1303,9 +1303,10 @@ static void mtk_pcie_shutdown(struct platform_device *pdev)
+@@ -613,13 +613,26 @@ static int mtk_pcie_startup_port(struct mtk_gen3_pcie *pcie)
+ 				 MSI_FLAG_PCI_MSIX		| \
+ 				 MSI_FLAG_MULTI_PCI_MSI)
  
- static void mtk_pcie_irq_save(struct mtk_gen3_pcie *pcie)
- {
-+	unsigned long flags;
- 	int i;
++static bool mtk_pcie_init_dev_msi_info(struct device *dev,
++				       struct irq_domain *domain,
++				       struct irq_domain *real_parent,
++				       struct msi_domain_info *info)
++{
++	if (!msi_lib_init_dev_msi_info(dev, domain, real_parent, info))
++		return false;
++
++	info->chip->flags |= IRQCHIP_SKIP_SET_WAKE;
++
++	return true;
++}
++
+ static const struct msi_parent_ops mtk_msi_parent_ops = {
+ 	.required_flags		= MTK_MSI_FLAGS_REQUIRED,
+ 	.supported_flags	= MTK_MSI_FLAGS_SUPPORTED,
+ 	.bus_select_token	= DOMAIN_BUS_PCI_MSI,
+ 	.chip_flags		= MSI_CHIP_FLAG_SET_ACK,
+ 	.prefix			= "MTK3-",
+-	.init_dev_msi_info	= msi_lib_init_dev_msi_info,
++	.init_dev_msi_info	= mtk_pcie_init_dev_msi_info,
+ };
  
--	raw_spin_lock(&pcie->irq_lock);
-+	raw_spin_lock_irqsave(&pcie->irq_lock, flags);
+ static void mtk_compose_msi_msg(struct irq_data *data, struct msi_msg *msg)
+@@ -785,6 +798,7 @@ static struct irq_chip mtk_intx_irq_chip = {
+ 	.irq_unmask		= mtk_intx_unmask,
+ 	.irq_eoi		= mtk_intx_eoi,
+ 	.name			= "INTx",
++	.flags			= IRQCHIP_SKIP_SET_WAKE,
+ };
  
- 	pcie->saved_irq_state = readl_relaxed(pcie->base + PCIE_INT_ENABLE_REG);
- 
-@@ -1316,14 +1317,15 @@ static void mtk_pcie_irq_save(struct mtk_gen3_pcie *pcie)
- 					   PCIE_MSI_SET_ENABLE_OFFSET);
- 	}
- 
--	raw_spin_unlock(&pcie->irq_lock);
-+	raw_spin_unlock_irqrestore(&pcie->irq_lock, flags);
- }
- 
- static void mtk_pcie_irq_restore(struct mtk_gen3_pcie *pcie)
- {
-+	unsigned long flags;
- 	int i;
- 
--	raw_spin_lock(&pcie->irq_lock);
-+	raw_spin_lock_irqsave(&pcie->irq_lock, flags);
- 
- 	writel_relaxed(pcie->saved_irq_state, pcie->base + PCIE_INT_ENABLE_REG);
- 
-@@ -1334,7 +1336,7 @@ static void mtk_pcie_irq_restore(struct mtk_gen3_pcie *pcie)
- 			       msi_set->base + PCIE_MSI_SET_ENABLE_OFFSET);
- 	}
- 
--	raw_spin_unlock(&pcie->irq_lock);
-+	raw_spin_unlock_irqrestore(&pcie->irq_lock, flags);
- }
- 
- static int mtk_pcie_turn_off_link(struct mtk_gen3_pcie *pcie)
+ static int mtk_pcie_intx_map(struct irq_domain *domain, unsigned int irq,
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
