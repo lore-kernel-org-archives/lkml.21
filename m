@@ -1,67 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462166;
-	b=SbVib0DbzLZu4v4rC8zR2rL5u+7rsDbus6Sv+ZSlsVydw3X1GvqUqBT5//v5fU8A0HyK
-	 DxD2DuKi+qnzeTYCXTX4IXRFyzqzisWbRjZuagwaDTY9DMOJJWuV9F6UpX5NV9806h+dQ
-	 Dsx3oumL7ubE3SDvnli3/OQiQ57ceWs+5GKZwlxdvHDX07VnUpl6LScz9lRNKMnYD8Kls
-	 0oirSvPB4UmRQMkdW2AySsg4RcuMsuJyZmAFxSvfBRbEILRZei3l44MK+hrOqw1VS3BYt
-	 JasoF+8OEA4S6nIcDrlpjkvdaqJy191shPaLzCCwoNn/8bEEMK3JWJpw4/7C9ZBdX8g==
+	t=1798462258;
+	b=nhTdYFK6EneUOH0zdL+QbyL3tBsdwFxMX6dppmCVFF2wQfx1QIMlUzanc0heHORcJPbT
+	 SZb9TllhdTR9EUEqgAPmtf/lMcPpR+h+9xY0GxLEuA2M4zGlyy06N3fitu/vBsoYfkmL0
+	 61ZV5xBoJArKrixjy5a+6CJy4ESN3qdlijHVn7u92Z8832Xi8NQGQfXHiB8nP31Dgh6po
+	 KFC6yTu1amLgzgv/6CezvIiyFLsPmZIoyyZk7fL/L3oP4bsr+swIwH8mCsLAu1bNEX1E7
+	 MghWTo5FmJRuirtIhlyXmZK/YypRwKI1hZzEi7brjWya2n2CkmUsuPcfsManbtDIp/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462166;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Ti5Ge1lfkUlDDo48QYf6c6Sb3vpPC/st2Ny++xg4Mo8=;
-	b=1N4voz2GsQ45pljSZ8+6o0a30rcUC8JoxtvbRD+k1SfUz/alamsLghA5Lv2bWAWMK6Y0
-	 UaDZ0vrHA9uXrTuCP7OA6CoAYJ6Io+F0fN0N8nALQXmXUlZWUiRIqfucgoDwyMw1W6tBJ
-	 mAjrQ+vi9Y7gjPMnLe36TofRgp83YGzq6Fz0tItf30bb4IWpZIY/Y21NyzIQopvb2ri8D
-	 UqKQTZjijpTBsyOsDNmhVDUO3/D+FOxiL7zHyWUOMN8Fdfbce6PZAbGX5QU3Sn9vs81s2
-	 6/oZrrDbH9Y79XlEJ06ZSb6WXRtqH3aGqLfoQCLCgarQOV4RFJG/mXe2KNDLUVcHLWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462258;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=pqbKLmPPl20Jb/nhNGblCztMopmc4cCq8HSDZcuQpdk=;
+	b=M7S2f0H3tX+8xXVNLcJ7WNxciJ4OeHWakyKBIgrz7xWeSSuK/O0Cg3Wcp+NluileoWhY
+	 pIYZaYiLN3i2ClO3AuZ+4cKpHpSAq9Sfmus0vl04kkXGDPTKp/1mqgo1dcGPKHej7IbYj
+	 Zs9vy5B5vIT+2JH2MdwUwUmIW4eeaKXDziW5YLefsXvpWfO5n1vSXjQPTJnKcS6DkVd52
+	 fU0BiKJY0evDr6vjpqnSM6kAlQN6vWVnnTJ7EWDha/2aL3dwCW+uafR+qBhVx7no98dYl
+	 xlcRBw04yvoufB5WZbRdVLUskLbPeAvxSLSNo0NcC/AT+4ADRdQM6bR16XdQVPKQkWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cQabHMdz;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U79jlP6L;
+	arc=none smtp.remote-ip=91.218.175.86
+Received: from out-86.mta0.migadu.com (out-86.mta0.migadu.com [91.218.175.86])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A8FE606A31F;
-	Mon, 28 Dec 2026 12:49:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A8FE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E37C606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:50:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E37C606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cQabHMdz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ti
-	5Ge1lfkUlDDo48QYf6c6Sb3vpPC/st2Ny++xg4Mo8=; b=cQabHMdzWflDEjPqWA
-	8l9HaD/fpwDkdJzaNJ/VvwTClg5zfwh+FaDlmx0NmTyqEh4aZTaIZgiUX/xFvIUY
-	LDZXqwEexPLvWTgM3qQb9I3VSZ4zUFb+kSex1fj0aRKlHQqRZXv2zT33GXP0Xx2B
-	ta8cp0pa9SBfHXl1a5m5izBxA=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wCHT8+rWjJr_I+eRg--.51760S2;
-	Mon, 28 Dec 2026 20:48:44 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: lujianhua000@gmail.com
-Cc: neil.armstrong@linaro.org,
-	jesszhan0024@gmail.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/1] drm: panel-novatek-nt36523: keep initialized power rails across unprepare
-Date: Mon, 28 Dec 2026 20:48:40 +0800
-Message-ID: <20261228124840.3901-1-riverzhou2000@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <river-02-drm-panel-cover-20261228@163.com>
-References: <river-02-drm-panel-cover-20261228@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U79jlP6L
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=aABhm4NveDT4XiMlWBY7Hc+bM7nvH9xuUCjQTV1wk9I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798462255; v=1; x=1799067055;
+ b=U79jlP6L4oFKSBnI0r9717Ers6TZO//mK230iJ9NiNmXrlYUvDmAzo169mL+MrS9Q36FJBQJ
+ JPOEoarJAN1CRahACpeVnFYOBYWTwq3Q+C0rLe3vXI7sjbDXJvzC1vzpTD1s0yZWU0hrKwOR86o
+ p3zTtmvurdgCGqlbfH0BG3to=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id db5789f7f4bb3b16;
+	Mon, 28 Dec 2026 12:50:55 +0000
+X-Mizu-Trace-ID: db5789f7f4bb3b16
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: jpoimboe@kernel.org,
+	puranjay@kernel.org
+Cc: peterz@infradead.org,
+	joe.lawrence@redhat.com,
+	song@kernel.org,
+	mbenes@kernel.org,
+	guodongtai@kylinos.cn,
+	live-patching@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/9] objtool/klp: Find ftrace call sites on arm64
+Date: Mon, 28 Dec 2026 04:50:34 -0800
+Message-ID: <20261228125043.92863-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,151 +70,136 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCHT8+rWjJr_I+eRg--.51760S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZr1DWFW5WF43ZF1fWFy5CFg_yoWrCw48pF
-	1xGr9IyrZ7XFyFkrZrCFsFv3W5ZF4xtFy3KFs3G3yrA3WavFWUXw1kJF45ZF4Fyr4kJFs8
-	tF4xtF18Aa1qvFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j7YFAUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wwpLWsyWqymCgAA3g
 
----
- drivers/gpu/drm/panel/panel-novatek-nt36523.c | 89 +++++++++++++------
- 1 file changed, 60 insertions(+), 29 deletions(-)
+From: George Guo <guodongtai@kylinos.cn>
 
-diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36523.c b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-index 01e7bd278..4037b8f11 100644
---- a/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-+++ b/drivers/gpu/drm/panel/panel-novatek-nt36523.c
-@@ -36,6 +36,8 @@ struct panel_info {
- 	struct regulator *vdd;
- 	struct regulator *lab;
- 	struct regulator *ibb;
-+	/* Set after the first successful panel init. */
-+	bool rails_kept;
- };
- 
- struct panel_desc {
-@@ -1007,44 +1009,66 @@ static void nt36523_reset(struct panel_info *pinfo)
- static int nt36523_prepare(struct drm_panel *panel)
- {
- 	struct panel_info *pinfo = to_panel_info(panel);
-+	bool keep_rails = pinfo->rails_kept;
- 	int ret;
- 
- 	/*
--	 * Power-up order and delays copied from the vendor dsi_panel_pwr_supply:
--	 * vddio (+20 ms), vdd, lab, ibb (+20 ms). The panel does not answer
--	 * DCS if the order is wrong; the symptom is the init sequence timing
--	 * out with -110.
-+	 * s2idle resume bug on Y700 (2026-12-24): the vendor power-up order
-+	 * enables lab/ibb successfully at boot, but after nt36523_unprepare()
-+	 * disables them, regulator_enable(ibb) times out on resume
-+	 * ("ibb: Enabled check timed out") because PM8150L's IBB never
-+	 * reports VREG_OK again through this driver.  The panel then never
-+	 * gets its reset/init sequence and the screen stays black (backlight
-+	 * is independent).  Disabling the rails (r4) instead garbles the
-+	 * display, so LAB/IBB are definitely required.
-+	 *
-+	 * Keep the exact boot configuration: once the panel has initialized
-+	 * once with all rails at their original (unchanged) voltages, retain
-+	 * those rails across unprepare and do not re-enable them on resume.
-+	 * This changes no voltage/current setting and no register sequence.
-+	 * Only the first successful prepare ever touches the regulators.
- 	 */
--	ret = regulator_enable(pinfo->vddio);
--	if (ret) {
--		dev_err(panel->dev, "failed to enable vddio regulator: %d\n", ret);
--		return ret;
--	}
--	msleep(20);
--
--	if (pinfo->vdd) {
--		ret = regulator_enable(pinfo->vdd);
-+	if (keep_rails) {
-+		dev_info(panel->dev,
-+			 "reusing retained panel power rails across unprepare\n");
-+	} else {
-+		/*
-+		 * Power-up order and delays copied from the vendor dsi_panel_pwr_supply:
-+		 * vddio (+20 ms), vdd, lab, ibb (+20 ms). The panel does not answer
-+		 * DCS if the order is wrong; the symptom is the init sequence timing
-+		 * out with -110.
-+		 */
-+		ret = regulator_enable(pinfo->vddio);
- 		if (ret) {
--			dev_err(panel->dev, "failed to enable vdd regulator: %d\n", ret);
--			goto err_vddio;
-+			dev_err(panel->dev, "failed to enable vddio regulator: %d\n", ret);
-+			return ret;
- 		}
--	}
-+		msleep(20);
- 
--	if (pinfo->lab) {
--		ret = regulator_enable(pinfo->lab);
--		if (ret) {
--			dev_err(panel->dev, "failed to enable lab regulator: %d\n", ret);
--			goto err_vdd;
-+		if (pinfo->vdd) {
-+			ret = regulator_enable(pinfo->vdd);
-+			if (ret) {
-+				dev_err(panel->dev, "failed to enable vdd regulator: %d\n", ret);
-+				goto err_vddio;
-+			}
- 		}
--	}
- 
--	if (pinfo->ibb) {
--		ret = regulator_enable(pinfo->ibb);
--		if (ret) {
--			dev_err(panel->dev, "failed to enable ibb regulator: %d\n", ret);
--			goto err_lab;
-+		if (pinfo->lab) {
-+			ret = regulator_enable(pinfo->lab);
-+			if (ret) {
-+				dev_err(panel->dev, "failed to enable lab regulator: %d\n", ret);
-+				goto err_vdd;
-+			}
-+		}
-+
-+		if (pinfo->ibb) {
-+			ret = regulator_enable(pinfo->ibb);
-+			if (ret) {
-+				dev_err(panel->dev, "failed to enable ibb regulator: %d\n", ret);
-+				goto err_lab;
-+			}
-+			msleep(20);
- 		}
--		msleep(20);
- 	}
- 
- 	nt36523_reset(pinfo);
-@@ -1052,9 +1076,14 @@ static int nt36523_prepare(struct drm_panel *panel)
- 	ret = pinfo->desc->init_sequence(pinfo);
- 	if (ret < 0) {
- 		dev_err(panel->dev, "failed to initialize panel: %d\n", ret);
-+		if (keep_rails)
-+			return ret;
- 		goto err_ibb;
- 	}
- 
-+	if (!keep_rails)
-+		pinfo->rails_kept = true;
-+
- 	return 0;
- 
- err_ibb:
-@@ -1099,7 +1128,9 @@ static int nt36523_unprepare(struct drm_panel *panel)
- 
- 	gpiod_set_value_cansleep(pinfo->reset_gpio, 1);
- 
--	/* Tear down in reverse order */
-+	/* Tear down in reverse order only before the first successful init. */
-+	if (pinfo->rails_kept)
-+		return 0;
- 	if (pinfo->ibb)
- 		regulator_disable(pinfo->ibb);
- 	if (pinfo->lab)
+klp diff rejects a changed function which has no ftrace call site.  It
+looks for call sites only in __mcount_loc, but arm64 records them in
+__patchable_function_entries (PFE), so every changed function is
+rejected there:
+
+  error: objtool: target: no ftrace call site, can't patch
+
+Patch 1 fixes the PFE lookup for objects where some functions start with
+BTI C and others don't.  Patches 2 and 3 handle relocations which a
+linker can leave for a discarded section.  Patch 4 makes klp diff find
+the call sites in the PFE sections.  Patch 5 builds the arm64 test
+fixtures with ftrace, and patches 6-9 add tests.
+
+The series applies on top of Josh's arm64 klp-build v5 [1].
+
+Josh, patches 1 and 2 fix "objtool/klp: Add arm64 support for prefix/PFE
+detection" from that series, so their Fixes: hash will change when you
+repost.  Feel free to fold them into yours.  Patches 3 and 4 fix commits
+which aren't part of that series.
+
+Tested with the objtool klp self-tests:
+
+                                        before              after
+  arm64, GCC 15.2                       10 pass, 33 fail    47 pass, 0 fail
+  arm64, GCC 15.2, CALL_OPS layout      -                   47 pass, 0 fail
+  arm64, Clang 22                       10 pass, 34 fail    48 pass, 0 fail
+  arm64, Clang 22, CALL_OPS layout      -                   47 pass, 0 fail
+  x86, GCC 15.2                         48 pass, 0 fail     48 pass, 0 fail
+  x86, Clang 22                         51 pass, 0 fail     51 pass, 0 fail
+
+The CALL_OPS rows use KLP_TEST_PFE=4,2, which patch 5 adds.  The Clang
+rows use LD=ld.lld-22.  The remaining tests are skipped, as they need
+another compiler or a construct which the compiler didn't generate.
+
+Two notes for running them with a distro GCC, neither related to this
+series:
+
+  - Ubuntu's arm64 GCC needs -fno-pie in CC, like the kernel build.
+    Otherwise the jump label and static call fixtures don't build.
+
+  - test-local-to-global-flip fails when every fixture is built with BTI
+    or, on x86, with CET, which Ubuntu's GCC enables by default.  Making
+    the function global adds a BTI C or ENDBR64, so it really changes.
+    The x86 results above use -fcf-protection=none.
+
+Changes since v3:
+  - New patch 2: skip PFE relocations which are R_NONE or refer to an
+    undefined symbol, also when cloning PFE entries.  v3 skipped only
+    R_NONE, and only in the lookups (Sashiko).
+  - New patch 3: don't infer the entry size of a special section from an
+    R_NONE relocation (Sashiko).
+  - Patch 4 (was 2): use the check from patch 2.
+  - New patch 9: add a test for these relocations.
+
+Changes since v2 (patch numbers as in v3):
+  - Patch 2: allow either object to contain only orphan PFE entries,
+    i.e. entries without a function symbol, such as those left by
+    overridden weak definitions (Sashiko).  Drop the "can't find
+    __patchable_function_entries offset" error, as klp diff can't
+    reliably distinguish orphan entries from an unknown PFE layout.  The
+    arm64 kernel currently uses only the layouts handled by this series.
+  - Patch 2: skip __patchable_function_entries on x86, where it comes
+    from CALL_PADDING (Sashiko).
+  - Patch 2: skip R_NONE relocations when reading the PFE offset and
+    looking for call sites.  Sashiko reported this on Josh's series.
+  - Patch 3: select the PFE layout with KLP_TEST_PFE instead of looking
+    at $CC, so that the ThinLTO tests get the same flags when THIN_CC is
+    set (Sashiko).
+  - Patch 4: check the addend sign in the output (Sashiko).
+  - New patch 6: add a test for objects containing only orphan PFE
+    entries.
+  - Patches 2-5: reword the commit messages, and say how the tests were
+    verified.
+
+Changes since v1:
+  - New patch 1: handle PFE offsets of 0 and +4 in the same object, for
+    both the call site lookup and the cloned PFE entries (Sashiko).
+  - Read the PFE offset separately from the original and patched objects,
+    as the patch may make the last traceable function notrace (Sashiko).
+  - Read the PFE offsets only after finding a changed or added function,
+    so that klp diff doesn't fail on an unchanged object.  Sashiko
+    reported this on Josh's series.
+  - New patch 3: set the arm64 ftrace flags in lib.sh, as offered in v1.
+  - New patches 4 and 5: add tests for the first two items.
+
+[1] https://lore.kernel.org/all/cover.1797232818.git.jpoimboe@kernel.org/
+
+v3: https://lore.kernel.org/all/20261226115523.224712-1-dongtai.guo@linux.dev/
+v2: https://lore.kernel.org/all/20261220155739.400833-1-dongtai.guo@linux.dev/
+v1: https://lore.kernel.org/all/20261215025438.40243-1-dongtai.guo@linux.dev/
+
+George Guo (9):
+  objtool/klp: Handle mixed arm64 BTI offsets in PFE relocations
+  objtool/klp: Skip PFE relocations without a target
+  objtool/klp: Ignore R_NONE when inferring special section entry size
+  objtool/klp: Find ftrace call sites in __patchable_function_entries
+  objtool/klp: Build arm64 test fixtures with ftrace
+  objtool/klp: Add test for mixed arm64 BTI offsets
+  objtool/klp: Add test for a function made notrace on arm64
+  objtool/klp: Add test for arm64 objects with only orphan PFE entries
+  objtool/klp: Add test for PFE relocations without a target
+
+ .../objtool/Documentation/klp-test-design.txt |   1 +
+ tools/objtool/klp-diff.c                      | 125 +++++++++++++-----
+ .../tests/arm64/fixtures/pfe_mixed_bti.c      |  26 ++++
+ .../tests/arm64/fixtures/pfe_no_target.c      |  61 +++++++++
+ .../tests/arm64/fixtures/pfe_notrace.c        |  17 +++
+ .../objtool/tests/arm64/fixtures/pfe_orphan.c |  56 ++++++++
+ tools/objtool/tests/arm64/pfe.sh              |  14 ++
+ .../objtool/tests/arm64/test-pfe-mixed-bti.sh |  37 ++++++
+ .../objtool/tests/arm64/test-pfe-no-target.sh |  61 +++++++++
+ tools/objtool/tests/arm64/test-pfe-notrace.sh |  29 ++++
+ tools/objtool/tests/arm64/test-pfe-orphan.sh  |  82 ++++++++++++
+ tools/objtool/tests/lib.sh                    |   5 +
+ 12 files changed, 482 insertions(+), 32 deletions(-)
+ create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_mixed_bti.c
+ create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_no_target.c
+ create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_notrace.c
+ create mode 100644 tools/objtool/tests/arm64/fixtures/pfe_orphan.c
+ create mode 100644 tools/objtool/tests/arm64/pfe.sh
+ create mode 100755 tools/objtool/tests/arm64/test-pfe-mixed-bti.sh
+ create mode 100755 tools/objtool/tests/arm64/test-pfe-no-target.sh
+ create mode 100755 tools/objtool/tests/arm64/test-pfe-notrace.sh
+ create mode 100755 tools/objtool/tests/arm64/test-pfe-orphan.sh
+
+
+base-commit: be0790732a9e9c69f465b0543b91cc69c5ad02f5
 -- 
-2.43.0
+2.53.0
 
