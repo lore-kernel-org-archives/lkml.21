@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798490082;
-	b=QGAWUW9mRRHSgs0yWUoZLMQwrgatvJZ2+t6NzJ1S8rv7FGx1QC4xq7sgSYmW7K+nNM7h
-	 ifh6pnosPO4ZHXLYWHfMvjAMhMc28Gff4XI7YKVWmGtfh3fTlY+8rYH7EpuhsDrrqD/e5
-	 xaja2YqqKTUgfOfnDVUKx15mtjUSn6L0bmjtZe/8Dkh1BEItlwSRVf8mOyKDEYhBEWgiK
-	 63OvNRZ40lN8cTXCPhE4+eSlKAVz1AMjYWAjqHF5T/QWcCblZUwgpwIUIWwXgILXkVbz0
-	 wY9QsvGnJJHotQwsD8Ah46y13cylfCHhaHdz9ep7mHUKoj1um9PF1V5yRR1NErVSJYQ==
+	t=1798490087;
+	b=zQE3J9fIhn1sqyN21w7AqAbdhe8YvOY5jJ7zzBzYHuefQlYxXT4W8EbMIWcZeiiGZmXL
+	 xjvueN5n35Szl6b69FUJbcW5fGlt5J8TmPhdIDLswz7+KY82/+G06aeavDKKO/keGbDiW
+	 0zyqT9oLQnR5XP79i/aZvrOAobUlquibtkW+xzbq1smturp11+ZLD1abFVZIRLCQ75fzo
+	 K3rZ12BFPFP02CmcNTi2J6nCtkN66xxNE/5EDjHMiLMVU5AbWubgMfFu8oW5ILa6TfouE
+	 SK7tqQk4XslwebJQqgjfV0cH4COQyNGQ5aK66bvyh5+yFZvU7ZS3M73eSw/PsLVit8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798490082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798490087;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=r83ryBRU8M4N5zX87DHfyj5HigvclWLaBa6znsiiTAg=;
-	b=OWmyNndPA3vZ8LewDZU5IrTJwqv4x6WrsiTB7vAPDDKgLKYrXGOiOJbcLxPtM5mYeCxF
-	 2XX348CHCVQQNt4gkv4UMx0rVJ4wkwMCNsTnI8VoMPliERIskQmDm2K01nOjCRIEDcMJZ
-	 OEcTparzB4ObxkHZczWBfAZNcWHqjLwoh421dReoKkzGUkBhfQypLfZ52pFkECkelQDgv
-	 GexbGUHXiM8raO/ZAxcyqhhljFXIQdlSfyZe+pbqXciZx0jF1sgZAeH1JzaW3dYQikA4y
-	 RJDjr4jIg1PGJ4pAd3nDkdEMwND/fdQwh7RX6H0bB8YV+cV1g/8dct3QXiInKiEQGiQ==
+	bh=j49P05vGOrES6WaUSdpsi4gb6mqMyHtlCZaObdGG74U=;
+	b=FUehzocE6OYNopLUa5MC7+UtmtTovm9XjpN4sJAQ558nl3/ofgxDs6euZ/4BCOx1YCIn
+	 xQ38PNAVzVnNZumiLXr/OgdUZNnHHBAGLDWpefo7Fjl6Osz0cvy2noRPC4OBWEY+AdeMp
+	 aUotTJSCAfpLLcItTPyhN44pDA2syZMmog1f5YtntGv7bAZjYSj4D+vZb0P23gwX9Qw1c
+	 OUdJJTe78GKCFAVGPMYO4JPHw0Q+HlcexmspdXurGqNLmftF+ZOu4Qgq3IbyEeuUYTYja
+	 hRCDj6L4gRmWZqaQkzT8GcB0yWKA6Dn+5ULV/fqsI21igrduiWMHmtihKfs00bTfvvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hnvCXQBE;
-	arc=none smtp.remote-ip=91.218.175.92
-Received: from out-92.mta0.migadu.com (out-92.mta0.migadu.com [91.218.175.92])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=A9qIWmtk;
+	arc=none smtp.remote-ip=95.215.58.147
+Received: from out-147.mta1.migadu.com (out-147.mta1.migadu.com [95.215.58.147])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB62C606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 20:34:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB62C606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69B47606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 20:34:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B47606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hnvCXQBE
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=A9qIWmtk
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=GoFmX/ygSIYZ0k9fRTVBdhky7BIaD3rVxFEUQkrc48k=;
+DKIM-Signature: a=rsa-sha256; bh=iKiEaiHbshdUhYTHUm7rUpWMERWrSiwtzPOad9Nnz2s=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798490079; v=1; x=1799094879;
- b=hnvCXQBEUP2AjX/bl28ucoFK5oI6fQR661HKiF1GYVQwvVlQeLflbppaUoz6BZHDPqtyKjxo
- AFjQUjJrCLJzQMwckdvDdFcFa8QMl17DgdmIz2SG1iYzEmDPv62k2zpcYVGRL704cSXp7/+4Nyy
- SmMiE/uwrjm77FaqCAib9HMU=
+ t=1798490084; v=1; x=1799094884;
+ b=A9qIWmtkNhITq8YOX1kbZMXNELbjmcHkXW0Im7QtXQxdjzqom11QuhhHyCd5BmQXp+bRg7OP
+ dV1XiFuYurOXmIGfEHneY6789yKNNAtq9TvSkufkq3+OEHou6HWLJ2S4a3WdzLGFiJR+eZj/knh
+ i8xm3PO+dXw6/Dw4nwH6B+ag=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 697eba88f818306e;
-	Mon, 28 Dec 2026 20:34:39 +0000
-X-Mizu-Trace-ID: 697eba88f818306e
+Received: by mta11.migadu.com with ESMTPS id 4994cfdac0097e6e;
+	Mon, 28 Dec 2026 20:34:44 +0000
+X-Mizu-Trace-ID: 4994cfdac0097e6e
 X-Migadu-Flow: FLOW_OUT
 From: Atish Patra <atish.patra@linux.dev>
-Date: Mon, 28 Dec 2026 12:34:21 -0800
-Subject: [PATCH v2 6/8] drivers/perf: riscv: Reprogram delegated counters
- after suspend
+Date: Mon, 28 Dec 2026 12:34:22 -0800
+Subject: [PATCH v2 7/8] drivers/perf: riscv: Handle missing or pre-v3.0 SBI
+ PMU with delegation
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-riscv-pmu-cdeleg-fixes-v2-6-b89216655b07@meta.com>
+Message-Id: <20261228-riscv-pmu-cdeleg-fixes-v2-7-b89216655b07@meta.com>
 References: <20261228-riscv-pmu-cdeleg-fixes-v2-0-b89216655b07@meta.com>
 In-Reply-To: <20261228-riscv-pmu-cdeleg-fixes-v2-0-b89216655b07@meta.com>
 To: Atish Patra <atish.patra@linux.dev>, Anup Patel <anup@brainfault.org>, 
@@ -75,51 +75,173 @@ Cc: linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  Atish Patra <atishp@meta.com>, Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.13.0
 
-On resume from non-retentive suspend, delegated counter CSR state is
-lost. Firmware may clear scountinhibit (leaving unused counters running)
-along with delegated mhpmevent selectors and privilege filters.
+Counter delegation always runs with SBI PMU extension as long as the
+firmware is OpenSBI as SBI PMU is always enabled by default. However,
+a newer firmware may opt out which will break some assumptions in
+counter delegation.
 
-Re-inhibit all delegated counters and reprogram each active delegated
-event before restarting it on CPU_PM_EXIT and CPU_PM_ENTER_FAILED.
+Handle all the scenarios with counter delegation when SBI may or may not be
+present.
+
+Counter delegation runs without SBI firmware counters when the SBI PMU
+is missing or provides none. Firmware events (config bit 63) then pass
+event_map and format/firmware stays visible, failing only at scheduling
+time. Reject them in rvpmu_event_map() and hide format/firmware in that
+case.
+
+With a pre-v3.0 SBI PMU and delegation, rvpmu_check_std_events() runs
+asynchronously on a kworker while perf_event_open() can start delegated
+counters without flushing it:
+
+  CPU 1 (kworker)                  CPU 1 (perf_event_open / IPI)
+  rvpmu_check_std_events()
+                                   rvpmu_deleg_ctr_get_idx() -> ctr N
+    pmu_sbi_ctr_cfg_match()
+    SBI_EXT_PMU_COUNTER_STOP(RST)  <-- resets delegated ctr N on CPU 1
+
+Skip rvpmu_check_std_events() when delegation is active, since hardware
+events never use the SBI maps.
+
+Because those SBI maps are unpruned under delegation and
+sbi_v3_available is false without SBI v3.0, riscv_pmu_get_event_info()
+causes KVM's EVENT_GET_INFO to misreport unsupported standard events as
+supported and 56-bit raw events as unsupported. Route non-firmware
+queries through rvpmu_cdeleg_event_map(), leaving firmware events on the
+SBI path since KVM emulates them.
 
 Fixes: 5d0ace07b6ab ("RISC-V: perf: Implement supervisor counter delegation support")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/r/sashiko-outbox-263201@kernel.org
+Link: https://lore.kernel.org/r/sashiko-outbox-263247@kernel.org
 Signed-off-by: Atish Patra <atish.patra@linux.dev>
 ---
- drivers/perf/riscv_pmu_sbi.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/perf/riscv_pmu_sbi.c | 60 ++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 47 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
-index f66fe9af69620..f3c3ea73e0c03 100644
+index f3c3ea73e0c03..d68835a47fb65 100644
 --- a/drivers/perf/riscv_pmu_sbi.c
 +++ b/drivers/perf/riscv_pmu_sbi.c
-@@ -2032,6 +2032,15 @@ static int riscv_pm_pmu_notify(struct notifier_block *b, unsigned long cmd,
- 	struct perf_event *event;
- 	int idx;
+@@ -93,6 +93,11 @@ static DEFINE_STATIC_KEY_FALSE(riscv_pmu_cdeleg_available);
+ #define riscv_pmu_sbi_available() \
+ 		static_branch_likely(&riscv_pmu_sbi_available)
  
-+	/*
-+	 * A non-retentive suspend may clear scountinhibit and leave unused
-+	 * delegated counters running. Inhibit them all together before
-+	 * restoring active events.
-+	 */
-+	if (riscv_pmu_cdeleg_available() &&
-+	    (cmd == CPU_PM_EXIT || cmd == CPU_PM_ENTER_FAILED))
-+		rvpmu_deleg_ctr_stop_mask(cmask[0]);
++/* Cache the available counters in a bitmask */
++static DECLARE_BITMAP(cmask, RISCV_MAX_COUNTERS);
++/* Cache the available firmware counters in another bitmask */
++static DECLARE_BITMAP(firmware_cmask, RISCV_MAX_COUNTERS);
 +
- 	if (!enabled)
- 		return NOTIFY_OK;
+ static struct attribute *riscv_sbi_pmu_formats_attr[] = {
+ 	&format_attr_event.attr,
+ 	&format_attr_firmware.attr,
+@@ -116,9 +121,21 @@ static struct attribute *riscv_cdeleg_pmu_formats_attr[] = {
+ 	NULL,
+ };
  
-@@ -2052,6 +2061,9 @@ static int riscv_pm_pmu_notify(struct notifier_block *b, unsigned long cmd,
- 			/*
- 			 * Restore and enable the counter.
- 			 */
-+			if (rvpmu_is_deleg_event(event))
-+				write_deleg_hpmevent(idx, event->hw.config,
-+						     get_deleg_priv_filter_bits(event));
- 			riscv_pmu_start(event, PERF_EF_RELOAD);
- 			break;
- 		default:
++/* Firmware events require SBI firmware counters, which delegation doesn't need */
++static umode_t rvpmu_cdeleg_format_is_visible(struct kobject *kobj,
++					      struct attribute *attr, int unused)
++{
++	if (attr == &format_attr_firmware.attr &&
++	    bitmap_empty(firmware_cmask, RISCV_MAX_COUNTERS))
++		return 0;
++
++	return attr->mode;
++}
++
+ static struct attribute_group riscv_cdeleg_pmu_format_group = {
+ 	.name = "format",
+ 	.attrs = riscv_cdeleg_pmu_formats_attr,
++	.is_visible = rvpmu_cdeleg_format_is_visible,
+ };
+ 
+ #define RVPMU_EVENT_CMASK_ATTR(_name, _var, config, mask) \
+@@ -154,12 +171,8 @@ static unsigned int riscv_pmu_irq_num;
+ static unsigned int riscv_pmu_irq_mask;
+ static unsigned int riscv_pmu_irq;
+ 
+-/* Cache the available counters in a bitmask */
+-static DECLARE_BITMAP(cmask, RISCV_MAX_COUNTERS);
+-/* Cache the available firmware counters in another bitmask */
+-static DECLARE_BITMAP(firmware_cmask, RISCV_MAX_COUNTERS);
+-
+ static int sbi_pmu_event_find_cache(u64 config);
++static int rvpmu_cdeleg_event_map(u32 type, u64 config, u64 config2, u64 *econfig);
+ struct sbi_pmu_event_data {
+ 	union {
+ 		union {
+@@ -567,7 +580,11 @@ static void rvpmu_check_std_events(struct work_struct *work)
+ {
+ 	int ret;
+ 
+-	if (riscv_pmu_sbi_available()) {
++	/*
++	 * The standard event check is only for hardware events, which always
++	 * go through delegation when it is present.
++	 */
++	if (!riscv_pmu_cdeleg_available()) {
+ 		if (sbi_v3_available) {
+ 			ret = pmu_sbi_check_event_info();
+ 			if (ret)
+@@ -609,6 +626,20 @@ static bool rvpmu_ctr_is_fw(int cidx)
+ int riscv_pmu_get_event_info(u32 type, u64 config, u64 *econfig)
+ {
+ 	int ret = -ENOENT;
++	u64 hpmevent;
++
++	/*
++	 * With counter delegation, hardware events never use the SBI event
++	 * maps, so report what the delegation path can count.
++	 */
++	if (riscv_pmu_cdeleg_available() && !(type == PERF_TYPE_RAW && (config >> 63))) {
++		ret = rvpmu_cdeleg_event_map(type, config, 0, &hpmevent);
++		if (ret)
++			return ret;
++		if (econfig)
++			*econfig = hpmevent;
++		return RISCV_PMU_RAW_EVENT_V2_IDX;
++	}
+ 
+ 	switch (type) {
+ 	case PERF_TYPE_HARDWARE:
+@@ -915,10 +946,8 @@ static int cdeleg_pmu_event_find_cache(u64 config, u64 *eventid, uint32_t *count
+ 	return 0;
+ }
+ 
+-static int rvpmu_cdeleg_event_map(struct perf_event *event, u64 *econfig)
++static int rvpmu_cdeleg_event_map(u32 type, u64 config, u64 config2, u64 *econfig)
+ {
+-	u32 type = event->attr.type;
+-	u64 config = event->attr.config;
+ 	u64 raw_mask;
+ 	int ret = 0;
+ 
+@@ -960,7 +989,7 @@ static int rvpmu_cdeleg_event_map(struct perf_event *event, u64 *econfig)
+ 		 * counterid_mask is config2:0-31; higher bits would silently
+ 		 * truncate to 0 and read as "no constraint".
+ 		 */
+-		if (event->attr.config2 & ~GENMASK_ULL(31, 0))
++		if (config2 & ~GENMASK_ULL(31, 0))
+ 			return -EINVAL;
+ 		raw_mask = RISCV_PMU_DELEG_RAW_EVENT_MASK;
+ 		/* RV32 has no hpmeventh without Sscofpmf */
+@@ -1894,9 +1923,14 @@ static int rvpmu_find_ctrs(void)
+ static int rvpmu_event_map(struct perf_event *event, u64 *econfig)
+ {
+ 	if (rvpmu_is_deleg_event(event))
+-		return rvpmu_cdeleg_event_map(event, econfig);
+-	else
+-		return rvpmu_sbi_event_map(event, econfig);
++		return rvpmu_cdeleg_event_map(event->attr.type, event->attr.config,
++					      event->attr.config2, econfig);
++	/* Only firmware events get here with delegation, and they need SBI firmware counters */
++	if (riscv_pmu_cdeleg_available() &&
++	    bitmap_empty(firmware_cmask, RISCV_MAX_COUNTERS))
++		return -ENOENT;
++
++	return rvpmu_sbi_event_map(event, econfig);
+ }
+ 
+ static int rvpmu_ctr_get_idx(struct perf_event *event)
 
 -- 
 2.53.1-Meta
