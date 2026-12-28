@@ -1,60 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470698;
-	b=L/KiCo2DAuH2sEViPub+xGrcOv313FCL09ZxpwPdIogdcSEAIklaTZCuPCx6ByD8qCN1
-	 MHeKkb4kj55Tq0CUk7JOACK464nUDCtC33WW5TUh0weaoIi2z1ITBn1TTqwSooUNU9OdH
-	 /PqMzIj1iEMeKnVqIzBK2cu/yJaiL1MqO+qhMjDWGjDwu8ZhibQ1v3woYJ5VgazC8Nhqh
-	 RB4QpvA8Rt5DtcmHK3Cdq7qrbHcflfOSjWYROkNjCCUpEpo/uWjUS0rhdIspK25LgiiZv
-	 RfADDE08/O4QZ2YBJChBxa7vZB+Kcl2yCLk4faYOzWIVMp8TOBwTIgV37BIEqQh3mwQ==
+	t=1798471181;
+	b=SrHneE+CEm/kdfgAaDrP6Hf8vu7FrhMifYjSV9daiY/EPR/TJPQhXzYnDJ8Ro0SEA+C7
+	 uxr8C0QafHa41ky7x1/xNS0vCYse5ywP0NtyAoa7Lgf27qXMcmWyLGqbt9RLHNYTyWr7d
+	 HK1bN7chOwZU/y2kA+rIRMPfEwGjdgGlp69NC9o3g9l5VGHG2IrMIYizGUkB0T5s9iniX
+	 FCnEmWVAbu7FZERtfq3VyDB6zDyfnLY1EiOOXzfUGj1O4mPFsDXpyxiEtvwrMdKEXRVH+
+	 5yMd5fsFNUlbAllB6V/xSYmFUu5/AifkC0xvjq6YqieS8XX4fwqVCx4fpH6hLALIHpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470698;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=t2gt4TY1E8/oZM4vJcK2UFuXP5DpLu7NgePhDFQ6dsI=;
-	b=ttWKNLiGEZ+StuKMFVj//xs2U0Prn9qpS48ZEoUDN9ULeKZwE9rtvp18kyNTQn/sUz1y
-	 jIiBsppyvEbsSa8kv+Rpk7/UU7py9VIYhGXuadb409owSQupkCUEGdQ6azsQ3m25Kjv1x
-	 50jYOrYaAlG5qph1IfKMMgk3Uqnxmv8oxaNcr0QxgqyifC7JYK75L9QG3e7qoLeevcwCB
-	 v1tuSp3F0y2Q/txQ34gN4v9M5afAel/8QDWea6uVnlt5nV+Py7hsG8hV32Y6LQH+IK9ZL
-	 8+KJbtb9qbmrDoV3ZEJuheE8zhtjMBURHicpy+cJwdulzOA6EyWYFhyq3ht1kf9KGSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798471181;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YdVbvuYRIe3Ypr0EH4fQpcqiveddou6TougImoxnwlI=;
+	b=zws5D+h7qrDzQj+NlTeQwpUeZi1THJBaiI88aH/lowDuh9CzY4Qnh2lr7DCn8IZtrl+Q
+	 rxB4HzQQIFfDWjKKEowKJOLyop/DaauiJEEkmFp97HXZbwSR7CWmwNlV20scljTDVoZQs
+	 TlSzfJ+7HF9lVudLWRUZP5Xe+sXAk1loPAijxt3SrzvMtFzT1hqZLU5X1Z847SrvT+n5s
+	 cwbvjmp/fF37EaxPRqdh5fBT71fKHRNgWhW96BGGl5BnIMP775astdvNWUSEgs9Xqhf/k
+	 OlEiQ9MCQS1WZNnYeJG7uySUIoyGIXrWCGxUGR6T4hre26xJWvA6Hz24lN05CN0ajPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="tQT/5mPe";
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvjO3X0A;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE07D606A699
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 15:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE07D606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8CC6606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 15:19:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8CC6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=tQT/5mPe
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261228151135euoutp02d2dcc0608b6a5e1d59cb14c7c5bafa7b~1c5G9-JV02884028840euoutp026
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 15:11:35 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261228151135euoutp02d2dcc0608b6a5e1d59cb14c7c5bafa7b~1c5G9-JV02884028840euoutp026
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798470696;
-	bh=t2gt4TY1E8/oZM4vJcK2UFuXP5DpLu7NgePhDFQ6dsI=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=tQT/5mPeeU4rzXbg/dttKTHAxGHfDBtH3+nHufhIEyUpTkWA6bzEp3QRFxCE+kSTu
-	 HAha6Z2AHA8p8XArPVfsa5/EWF3rnXd2Br4F1FJpOIyKChVsvkdkmvexTU9MgiXsMN
-	 zC1g3cB3zRD1i0Ffph3ivTFDo/2DcNO5xX3+y5Fc=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261228151135eucas1p232bba7a38a63b65bee3d5efe15452452~1c5GufRsS2231322313eucas1p2T;
-	Mon, 28 Dec 2026 15:11:35 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261228151135eusmtip25d0c72cbc4d71d15bca341a2c1e52ba8~1c5GdJE8H1077910779eusmtip2E;
-	Mon, 28 Dec 2026 15:11:35 +0000 (GMT)
-Message-ID: <3d1a3d6b-0e16-45b6-81e1-b92a38a9b4ec@samsung.com>
-Date: Mon, 28 Dec 2026 16:11:35 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DvjO3X0A
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce48a9322f6so543781a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:19:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798471180; x=1799075980; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YdVbvuYRIe3Ypr0EH4fQpcqiveddou6TougImoxnwlI=;
+        b=DvjO3X0AnEELnbehyYilWwvHYyGZX5MY+oCy0+1mhDgYRZ+zsO2B53G8Xdm3YpOhuM
+         4zqz44l7h6sP/M5pfoQXPubvQV0lB0rPtwHq8qJwX4aJPxuCd+hrhQTbc3v5kikMQPgl
+         8M2+6c7Fm8DAQPd1H9yjE8aTRUjH7E7hefeHa59bMpYarztRPKGR5scwfy4l4Xl/XAhx
+         wRC6EMCBJRjEaA+rNUKTJ+ZrLxMpJhEcciTfX4Oje95AaoRICVhCe2CKb7awtVoaRqTm
+         3ScV5aQMqRCMOUw4UFMPjFmQTR2L6HzEr1NZ+7xep7840D6th4OMs3q2gavhgELFPcOR
+         45Lg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798471180; x=1799075980;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YdVbvuYRIe3Ypr0EH4fQpcqiveddou6TougImoxnwlI=;
+        b=C2ZRGWLrf6w+HYdbeZDTB6IDMcQtyf1Baxjchl33KVcur28AL88ytUsbN2SYlmhOnK
+         7e7+g2noQomO3fbYKopzivOiTcYvcUVv8g2LlQZscf/Rgb5n6a0Ursl0csFwRQ+c+QAJ
+         xcDPKKn0FfFzbX7RYTr9T2wTvv/x6bvzIbTD0cTVr1/ZATgRMwQY/XEVWTnyuZwaEKwM
+         +L6y7JeHg/lvhHL3SsazzX590buz+qDpFY4aUt3Bhk/XR3mxjjTQzztqN1+8GQ7cnq/H
+         UPvksX88IJQ+6GvzNZeIn6SH7VMEn1XMNCica4ZQmic4X7MXHnOfr4/WiKo+9LnpbzX+
+         Z90Q==
+X-Forwarded-Encrypted: i=1; AL+hErFupJHzLKDhATg+8NeERjUdFJ/UH/OmYKEG7HbA3Q71qefqr+CyKoGzGwMt1mhcx0AvQV7PqND+r81OTvY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEk0Dzuh/nLPfXBKFHjTCKg/HiOW+Z8PYeK7cuI0fBgRk6uHnTs
+	5Zc6V9RSDNqKStUcV+BKGbY6jc8OQgbsbDHQzCCuE1wb1+q2Q7QAX0eB1ZHsOQ==
+X-Gm-Gg: AZFdTZcsV5p8LgO6POFss7zwAg6VsJeK7FyJ/mj+78uy1NLYmauirhw1g4Bx5sHemCs
+	ZENxTWLSV8Z51McPiUJe8WffNXXgP1QtJ2fOCB4nyIBlvRAioz+zGJZIo3X1mUSIisNBX0IzfuD
+	XlR2XZKd20I2E7kj8nmc1sepzk3gc03PR+FBYVjHzmSjANkf1/daPkW6a1usUlX08yN2lcLXg7+
+	3p16YU29xMOZi0kJzNUo+bsn6SlmftY486ZVC1tJg+UPJXfwUGxj+NaRK2nSzRTRsZX7bm39Nrj
+	lb4BEvs5MPHZJxlJYutYkIMtjuJfTl6e9neA5XhiJ7FvD42Jk2ahXJ2XU1JFAAuaBHGVAAfgn1b
+	Y0+sIcFcjZc9csOIo7d4oLUqm/SHMoERMtEw0oLKv0c2r0P6VOSoRvCeDiMxhG72z4RGoMmeMFk
+	M93CBMNkxza1n1heN3cw2Nz1MyadHs2H1h5jZJBLACbrGfyq4YNJMzRAm3lteoZO3K2WuSHQoXV
+	xGuVdGRaHGgN+yT2qwDZ1ZGQj93b/0CCqhmzBD8nk3tVbFmt9sm8jw0q9rV2hjjDSBWiE3uK7rK
+	kc5OAcmNgwoJ91NLccwLvA9bAJ3ekFGQERVMTKaW+JSulg==
+X-Received: by 2002:a17:90b:1c08:b0:3a4:f8da:2478 with SMTP id 98e67ed59e1d1-3bbbb48b293mr16456079a91.29.1798471180113;
+        Mon, 28 Dec 2026 07:19:40 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462a0f5csm19423958b3a.57.2026.12.28.07.19.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 07:19:39 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] intel_th: Free IRQs before removing subdevices and on alloc error
+Date: Mon, 28 Dec 2026 22:19:33 +0700
+Message-Id: <20261228151934.454791-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,119 +95,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5] pwm: Don't read the chip after dropping the
- reference in __pwm_put()
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	shyckless@gmail.com
-Cc: linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, Miguel Ojeda
-	<ojeda@kernel.org>, rust-for-linux@vger.kernel.org
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <azGhf8TPpW4fqlHb@monoceros>
 Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261228151135eucas1p232bba7a38a63b65bee3d5efe15452452
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261227234315eucas1p21c5dd284d357cae1442347451a116fe4
-X-EPHeader: CA
-X-CMS-RootMailID: 20261227234315eucas1p21c5dd284d357cae1442347451a116fe4
-References: <20261225-pwm-v5-1-6d77a02b349e@gmail.com>
-	<CGME20261227234315eucas1p21c5dd284d357cae1442347451a116fe4@eucas1p2.samsung.com>
-	<azGhf8TPpW4fqlHb@monoceros>
 
+intel_th_irq() is registered with IRQF_SHARED and iterates over
+th->thdev[0..th->num_thdevs - 1], dereferencing th->thdev[i]->type
+without NULL checks:
 
+- In intel_th_free(), intel_th_device_remove() removes and frees all
+  subdevices and clears th->thdev[i] = NULL before devm_free_irq() is
+  called, allowing a concurrent shared IRQ to dereference a freed or
+  NULL th->thdev[i].
+- In intel_th_alloc(), if a subsequent devm_request_irq() fails, the
+  err_chrdev path calls kfree(th) without freeing previously requested
+  IRQs, leaving intel_th_irq() registered with a freed dev_id pointer.
 
-On 12/28/26 00:43, Uwe Kleine-König wrote:
-> Hello,
-> 
-> On Fri, Dec 25, 2026 at 03:25:00PM +0000, Suyuan Wang via B4 Relay wrote:
->> From: Suyuan Wang <stevewong@hust.edu.cn>
->>
->> __pwm_put() drops the chip reference the consumer took and then reads the
->> chip to drop the module reference:
->>
->> 	put_device(&chip->dev);
->> 	module_put(chip->owner);
->>
->> If that put_device() drops the last reference, the chip is freed and
->> module_put() reads freed memory.
->>
->> Usually it is not the last reference. An open /dev/pwmchipX keeps the
->> chip device alive, and a consumer that is linked to the provider with a
->> managed device link is unbound before the provider puts the chip.
->>
->> It can be the last one when the provider's probe fails after
->> devm_pwmchip_add(). A consumer can get the PWM while the provider is
->> still probing, for example through a pwm_lookup table; the device link
->> is then created in the consumer-probe state. When the provider's probe
->> fails, devres removes the chip and drops the provider's reference, but
->> the device link only becomes dormant and the consumer stays bound. When
->> the consumer is unbound later, its pwm_put() drops the last reference.
->>
->> With a test driver that forces this order, KASAN reports:
->>
->>   BUG: KASAN: slab-use-after-free in __pwm_put+0x21c/0x260
->>   Read of size 8 at addr ff11000004b85530 by task swapper/0/1
->>    __pwm_put+0x21c/0x260
->>    devm_pwm_release+0x23/0x40
->>
->> Read chip->owner before put_device() and drop the module reference
->> afterwards. The module reference has to be dropped last: Rust PWM
->> drivers set chip->dev.release to a callback in the provider module, so
->> the module must stay loaded until put_device() has returned.
->>
->> Found with a static analysis tool and checked by hand.
->>
->> Fixes: 4c56b1434b81 ("pwm: Add a struct device to struct pwm_chip")
->> Cc: stable@vger.kernel.org
->> Reported-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
->> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
->> ---
->> +	/*
->> +	 * This is used only once, but it must be read before chip->dev is
->> +	 * passed to put_device() as that might free chip.
->> +	 */
->> +	struct module *owner = chip->owner;
->>  
->>  	/*
->>  	 * Trigger a warning if a consumer called pwm_put() twice.
->> @@ -2038,7 +2043,13 @@ static void __pwm_put(struct pwm_device *pwm)
->>  
->>  	put_device(&chip->dev);
->>  
->> -	module_put(chip->owner);
->> +	/*
->> +	 * module_put() must be done after put_device() because
->> +	 * rust/kernel/pwm.rs sets chip->dev.release to a callback in the
->> +	 * provider module, so the module could go away before the release
->> +	 * callback runs.
->> +	 */
-> 
-> @Michal: Is this accurate? I wonder: If put_device() drops a reference
-> that isn't the last (and thus the release callback is supposed to run
-> later), can it happen that module_put() drops the last reference and
-> thus the registered release callback points to potentially freed memory?
-> 
-> This concern is orthogonal to the fix in the patch under discussion, so
-> I'm applying it to pwm/fixes anyhow.
-> 
-> Best regards
-> Uwe
-> 
->> +	module_put(owner);
->>  }
+Free the IRQs before removing subdevices in intel_th_free(), and unwind
+already-requested IRQs on failure in intel_th_alloc().
 
-Yeah the comment is accurate.
+Fixes: ab832e38e4f0 ("intel_th: Fix freeing IRQs")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/hwtracing/intel_th/core.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-The release callback lives in the driver module. Normally it runs before
-the module is unloaded. With CONFIG_DEBUG_KOBJECT_RELEASE it can run
-after, and that crashes. I reproduced this with a minimal Rust PWM
-module, insmod + rmmod.
-
-I can send a patch for that when I get back to work around 6th January
-
-
-Best regards,
+diff --git a/drivers/hwtracing/intel_th/core.c b/drivers/hwtracing/intel_th/core.c
+index 56acf31546da..4b2f992214b9 100644
+--- a/drivers/hwtracing/intel_th/core.c
++++ b/drivers/hwtracing/intel_th/core.c
+@@ -911,7 +911,7 @@ intel_th_alloc(struct device *dev, const struct intel_th_drvdata *drvdata,
+ 					       intel_th_irq, IRQF_SHARED,
+ 					       dev_name(dev), th);
+ 			if (err)
+-				goto err_chrdev;
++				goto err_irq;
+ 
+ 			if (th->irq == -1)
+ 				th->irq = devres[r].start;
+@@ -940,6 +940,12 @@ intel_th_alloc(struct device *dev, const struct intel_th_drvdata *drvdata,
+ 
+ 	return th;
+ 
++err_irq:
++	while (--r >= 0) {
++		if ((devres[r].flags & IORESOURCE_TYPE_BITS) == IORESOURCE_IRQ)
++			devm_free_irq(dev, devres[r].start, th);
++	}
++
+ err_chrdev:
+ 	__unregister_chrdev(th->major, 0, TH_POSSIBLE_OUTPUTS,
+ 			    "intel_th/output");
+@@ -960,6 +966,9 @@ void intel_th_free(struct intel_th *th)
+ 
+ 	intel_th_request_hub_module_flush(th);
+ 
++	for (i = 0; i < th->num_irqs; i++)
++		devm_free_irq(th->dev, th->irq + i, th);
++
+ 	intel_th_device_remove(th->hub);
+ 	for (i = 0; i < th->num_thdevs; i++) {
+ 		if (th->thdev[i] != th->hub)
+@@ -969,9 +978,6 @@ void intel_th_free(struct intel_th *th)
+ 
+ 	th->num_thdevs = 0;
+ 
+-	for (i = 0; i < th->num_irqs; i++)
+-		devm_free_irq(th->dev, th->irq + i, th);
+-
+ 	pm_runtime_get_sync(th->dev);
+ 	pm_runtime_forbid(th->dev);
+ 
 -- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+2.25.1
+
