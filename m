@@ -1,73 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.243.71.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798434383;
-	b=a2+1Iznx1vSRTIC9o/qsLLClnixrRltaoxCPFi9HinsIMHG4K1Z8pdYohXqU0WX9Rlyb
-	 oRR5TXj++LSe9t+U+hcqbpUJlLtIJZk2fj4lXmntDX3CaIgLCz0vtbLC6F8qLOUTX8TQd
-	 ldvJn0Fl9+DiDpE91Rf84B/xae+VoGEXK2WUXejwzhVScQIX8KiR8KXwv/tf7wZoehebQ
-	 9mgJddydC6ILaSL1DQPPijGGqmgSI7rL+kJoFBAiU6M43Oe32xKT8qolTCk9VVFUnnX99
-	 QiVOqL3fJoaB4DRiCDlhIPjfD2MrOAMjvQyALnWUeld42j4Lq8XoUIUJOB9YylL8ifA==
+	t=1798434705;
+	b=3CbSJUmsVzWamkrOOqcEQfpm1X+B8uR+UirrJLOUF7g82WxXjmEUtOvdfYep78b6bQv7
+	 +oXCjAC8FHSb6Z1qqrjs4FR1kjOUtW7rZEYx3xmxx3zWegTONybYtTBRA0v9W5H8u6s4y
+	 UdWWACmHLYFEDaXj4PoCBhpr0/5AjqcpvgJEan8x2wruvc7koD3M/J7S9eaK36BGNbsZi
+	 HrpfSJ3Zm/tihS4WR44pketvm8PsyLu94d1fxCfLJJQt4uWhwBCSf+XW56ImO6bt0nvXN
+	 ArIPQr2p5lfD2mGl6QcXiEeM3by8CReqB9dr8GzWZSmMcFZ6HsQDImxWRniuRX/fgag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798434383;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=v9QR9cLvPBntbtdwtS8O4MhjHPMcC6/WG2gVfEECYog=;
-	b=S12UF2ETpSqwVbQwZFdgmemECXHs48oHhWe8tcuTVDkEGuCwlganiyPGP9qHVvbOziND
-	 gfAKjYbyQ8fo9VDgT78gAJ9D/RJcNNcBZ+Fx9f8r+RWU41SJbI/Wj+YTIkXripjTWzQXK
-	 bCYKOs8PoHNTnwakKmsZghT4dfd2RA6sBG3etS4UzweNUOTcFLJf2T9mZGJnkcWliWxWt
-	 C5BsfPEt9uiD4cDlTZl+1lJFIW0gzZrh19QNOlyijrE6kRbpDYK0nIGa2kV9UGrF/Vylq
-	 2iIJ9YpaYVwDfjIxFWrxJ7kb5VzywWtn2PAlCEmw465cPYFyvVGq2yydx6YcESbxdPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798434705;
+	h=DMARC-Filter:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=CxRQFPnkOkZL2modfAKyiZeM8D8usftBfK9Bu11vTas=;
+	b=EaHkw/woA9L72IgLPplagzJYNlYINBakREq8YflCSXFJzQ9eNMdwO15y8rRJLOMLU3hw
+	 vMmkPpDNT7CfDQfT88etVEJPGainmEbpxnxE8EYKDeVMZPIGU18lPBLoR9kd7Glr0q/zN
+	 vbEELEvciVo6fR2Er5TeqagG+4/7Y4MT2EPiMD1CRo45aBeMkVFmbYRdik2P4FNqS2xD2
+	 idof8psFqh55+2fs0omNTGcZilx2A8iQELuofqjQtTQqiL4IG177YCX6uOba7y6dEJx1Q
+	 poIZFoCY8kRGAWsoy1KAn7el5xBLuxNXe+uX4LLroeCZUdNmgxv4880pYftXchxiUNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dominikbrodowski.net;
-	spf=pass smtp.mailfrom=dominikbrodowski.net;
-	dkim=pass header.d=dominikbrodowski.net header.i=@dominikbrodowski.net header.a=rsa-sha256 header.s=k36.isilmar-4 header.b=l5nhsW76;
-	arc=none smtp.remote-ip=136.243.71.142
-Received: from isilmar-4.linta.de (isilmar-4.linta.de [136.243.71.142])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	arc=none smtp.remote-ip=64.106.246.77
+Received: from mailsc.amlogic.com (unknown [64.106.246.77])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A55B606A31F;
-	Mon, 28 Dec 2026 05:06:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A55B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dominikbrodowski.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dominikbrodowski.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dominikbrodowski.net header.i=@dominikbrodowski.net header.a=rsa-sha256 header.s=k36.isilmar-4 header.b=l5nhsW76
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dominikbrodowski.net;
-	s=k36.isilmar-4; t=1798434373;
-	bh=vWANxDHxmXYdrM5Tz1fh4HrDOcBp7pXwxNvhCaLMjPI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=l5nhsW76/6nvlVqNKdhTJ4IZMGEegY40sBiFjatRZ97tVzNd63ZrYCYHjXuCb8tUN
-	 SpaRfO5CuZQENplMh3k3x9URqTAIa1iAHE6ft09UxoThZ5Els02H5kPdc6h3P9TAt8
-	 L2MlxQ8EHXzC7kPMq90MpcFW918wu/7129XDWOpeofQvrmKINCC8pkCCuAbp+JC/wU
-	 CQAUykAaGYVRGfx6z0qm+wZn41yaZE8fQkD+Ssi3QgNbThc4lVpg8yHZrVo+T8jIy9
-	 buMRU13BcQhLI3s87zXnhsU5Ehb/VVA+N/xZ+tFcqW16v/XxHfr/Jp5rsjbcN3Xt42
-	 mOKBDj5ftXILQ==
-Received: from scops.dominikbrodowski.net (scops.brodo.linta [10.2.0.113])
-	by isilmar-4.linta.de (Postfix) with ESMTPSA id F3A8D200ABC;
-	Mon, 28 Dec 2026 05:06:12 +0000 (UTC)
-Received: by scops.dominikbrodowski.net (Postfix, from userid 1000)
-	id CC02996001; Mon, 28 Dec 2026 06:05:50 +0100 (CET)
-Date: Mon, 28 Dec 2026 06:05:50 +0100
-From: Dominik Brodowski <linux@dominikbrodowski.net>
-To: xingjian.du97@gmail.com
-Cc: Daniel Mack <daniel@zonque.org>,
-	Haojian Zhuang <haojian.zhuang@gmail.com>,
-	Robert Jarzmik <robert.jarzmik@free.fr>,
-	Russell King <linux@armlinux.org.uk>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Arnd Bergmann <arnd@kernel.org>, soc@kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 5/6] pcmcia: pxa2xx: update socket timing after every CPU
- frequency change
-Message-ID: <azHuLlLvU9BIKRlk@scops.dominikbrodowski.net>
-References: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
- <20261227-b4-series-1-pxa27x-fixes-v1-5-a63c1416be8d@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5116606A31F;
+	Mon, 28 Dec 2026 05:11:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5116606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sun, 27 Dec
+ 2026 21:11:33 -0800
+From: Cheng Li <cheng.li@amlogic.com>
+To: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
+	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
+	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
+	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
+	<simona@ffwll.ch>
+CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>
+Subject: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
+Date: Mon, 28 Dec 2026 05:11:10 +0000
+Message-ID: <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
+References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,30 +58,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227-b4-series-1-pxa27x-fixes-v1-5-a63c1416be8d@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 
-Am Sun, Dec 27, 2026 at 11:38:43PM -0500 schrieb Xingjian Du via B4 Relay:
-> From: Xingjian Du <xingjian.du97@gmail.com>
-> 
-> pxa2xx_pcmcia_frequency_change() currently updates socket timings on
-> CPUFREQ_PRECHANGE when speeding up and on CPUFREQ_POSTCHANGE when
-> slowing down.
-> 
-> However, pxa2xx_pcmcia_set_timing() obtains the bus clock by calling
-> clk_get_rate(skt->clk). During CPUFREQ_PRECHANGE, the clock transition
-> has not happened yet, so clk_get_rate() still returns the old, slower
-> frequency. That leaves the socket programmed with wait states calculated
-> for the old clock, making the strobes too short once the faster clock
-> takes effect.
-> 
-> Update the socket timings on CPUFREQ_POSTCHANGE for all frequency
-> transitions so clk_get_rate() always reports the actual post-change
-> memory clock rate.
+From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 
-Shouldn't pxa2xx_pcmcia_set_timing() be updated to make use of freqs->new
-instead?
+Amlogic Meson SoCs embed a Composite Video Baseband Signal DAC. Add the
+bindings for this IP.
 
-Best,
-	Dominik
+The VDAC clock is part of the VPU clock tree and is currently managed
+by the DRM CVBS encoder through the VPU node, so this binding does not
+describe a clock for the PHY.
+
+Also declare the compatible for the S4 SoC, which shares the same
+programming interface.
+
+Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Signed-off-by: Cheng Li <cheng.li@amlogic.com>
+---
+ .../bindings/phy/amlogic,meson-cvbs-dac.yaml       | 90 ++++++++++++++++++++++
+ .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  |  9 +++
+ 2 files changed, 99 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+new file mode 100644
+index 0000000000000..e759890563f0c
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+@@ -0,0 +1,90 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++# Copyright (C) 2026 Amlogic, Inc. All rights reserved
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/amlogic,meson-cvbs-dac.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Amlogic Meson Composite Video Baseband Signal DAC
++
++maintainers:
++  - Martin Blumenstingl <martin.blumenstingl@googlemail.com>
++
++description: |+
++  On Meson8 and Meson8b SoCs the CVBS DAC node should be the child of a
++  syscon node with the required property:
++
++  compatible = "amlogic,meson-hhi-sysctrl", "simple-mfd", "syscon"
++
++  On GXBB, GXL, GXM and G12A SoCs the CVBS DAC node is the child of a
++  syscon node with the required property:
++
++  compatible = "amlogic,meson-gx-hhi-sysctrl", "simple-mfd", "syscon"
++
++  Refer to the bindings described in
++  Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
++
++  On S4 the CVBS DAC registers are located in the ANACTRL register area
++  which is not modeled as a syscon. The CVBS DAC node is then a standalone
++  node with its own reg property describing the VDAC registers.
++
++properties:
++  $nodename:
++    pattern: "^video-dac@[0-9a-f]+$"
++
++  compatible:
++    items:
++      - enum:
++          - amlogic,meson8-cvbs-dac
++          - amlogic,meson8b-cvbs-dac
++          - amlogic,meson-gxbb-cvbs-dac
++          - amlogic,meson-gxl-cvbs-dac
++          - amlogic,meson-g12a-cvbs-dac
++          - amlogic,meson-s4-cvbs-dac
++      - const: amlogic,meson-cvbs-dac
++
++  reg:
++    maxItems: 1
++
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    items:
++      - const: cvbs_trimming
++
++  "#phy-cells":
++    const: 0
++
++required:
++  - compatible
++  - reg
++  - "#phy-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    video-dac@2f4 {
++      compatible = "amlogic,meson8-cvbs-dac", "amlogic,meson-cvbs-dac";
++      reg = <0x2f4 0x8>;
++
++      #phy-cells = <0>;
++
++      nvmem-cells = <&cvbs_trimming>;
++      nvmem-cell-names = "cvbs_trimming";
++    };
++  - |
++    video-dac@2ec {
++      compatible = "amlogic,meson-g12a-cvbs-dac", "amlogic,meson-cvbs-dac";
++      reg = <0x2ec 0x8>;
++
++      #phy-cells = <0>;
++    };
++  - |
++    video-dac@82c0 {
++      compatible = "amlogic,meson-s4-cvbs-dac", "amlogic,meson-cvbs-dac";
++      reg = <0x82c0 0x8>;
++
++      #phy-cells = <0>;
++    };
+diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+index f3a85c67ce8a8..0285ac1dad891 100644
+--- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
++++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+@@ -24,9 +24,18 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 1
++
+   clock-controller:
+     type: object
+ 
++  video-dac:
++    $ref: /schemas/phy/amlogic,meson-cvbs-dac.yaml#
++
+   power-controller:
+     $ref: /schemas/power/amlogic,meson-ee-pwrc.yaml
+ 
+
+-- 
+2.49.0
