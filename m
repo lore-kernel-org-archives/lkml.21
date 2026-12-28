@@ -1,83 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798499804;
-	b=FqDdR5QfZMJQw9d+ADqhf305p5YnBNPiNLcBcrYQoxCJpFYeL8Croq1SHprmg4mASshz
-	 t8dZM/lFvKmQmFPSqi9iO8BqEDowGMyE5pmdDu7b5NgGIRIpVNV3xPv7VRGlm+JQBaiTe
-	 IE6LXvWv9TlzgVKwAqHc37NNCcp96aMKWUl8Cm7Frqt4KcJCYwvh7qwzcCC7AofXoELUA
-	 jkSHxxoJZZlqFQy/n0UNbpXjgeeGZpaHFqEsC4Pibemd2L8BKdzz9nMs38sh3Nc9i2GK1
-	 Zj6hoM2g6hP2jcwlchKBylHfE+5QX14Rw5zFYdwEq9LGee93ZcQewsiivjaNxIucYlQ==
+	t=1798499940;
+	b=T3FMl+jJfFsl8h23iekJ3LHYdoiGOYrtOTprAwkTg65j9Sfp5n93seJM1mS7YGJXI3Np
+	 X1PNIXkZC9/iK1kIrU32r0wkSIg/kq2BYHgcAEE1JkleL56ms8JffoTGid1muGSRy3FaW
+	 5qQYEMm15/XNTbU/U0D8k7gfRV/ArAxz/RcZcSFqvaES7ivIlfTd4PE0twN83dTGtNRx+
+	 3OZD0CfbVsC93ld24/IJ8W5SaNdXjpc7GALp7hOj1xs6LDvxTmSPC0MRFy3WCuvcoh9oP
+	 DAmDaZj0v4nUlE2Iq/4iBeLfUaHGe+wr4j75bCcR5Xz8t6RUn+QkcOyZnwNglI3DsZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798499804;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xqbT81ze5sOQk8NURKONrZWN0gH5hnFnRc+Pnz6/5To=;
-	b=ttKnymZ9CDiD6CauTNPV51hC1wwt1ReBDbJ5MtgFA7DvOJqWtFfbotSKV3aKUoOJkuuU
-	 ZPn2onW0s5x4pfU6Y8NL/snvDKABMAPLW3857R77+DOPSkBUQyYgPS9PgYYXksFGh5C02
-	 1gSgaMi2uD66NGxK5F6AT4FGfbT8vax2wGzp4xeupL3KXcz4SonkPS9mBsw+MQzV5ShkU
-	 IB+AFKKPl0U3WSousTmFHLurXUhb5CevAg+zSIbmfpLIP0xNBAZY++gGq9iOlkYiDiVoR
-	 z0bn9EqHX2WoAlEGjQ7vefNKlBOMbBNB98mwdZ3DJ5mcUEX6bAs3uzW8UeKp/BhZo9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798499940;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cqEBagYaWKlks8EAFilOU0ELOts2Z9ryIaNBp5oj8yw=;
+	b=dODcids6irvv5w80jdFMeUjeBDqXaGwfKJwUw2N4ncujQ+LIs8comL0CPeoBh+DPpnR+
+	 Xnp60bxKcdFA9rA2aEdg6ZrHTUGeRgx86RYgQSZIG1/a3ifCS1LFcllZ1NTB06lDGGxh9
+	 DvDMBSCQhKyRCU6Dqsc43pgAvBQ0hSJoEG0iDvyGeMcW2yroYYNcEoyAtKV5Pay4AyopY
+	 Q5rL2Ay0pNP72zbpb93jEsMj75dibuRkNapDFOB4tHJ/ZoTAJyT2e9CJRxRzvpklC8dE3
+	 UzYlRLSnmwOyQWqtr0kNnliJYz+0CBgD7+nXtnb7lpnxHq90xzxLk58g/FjAxcsqQQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xk4D2tLr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hbp7VRPK;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC508606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 23:16:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C031A606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 23:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C031A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xk4D2tLr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C13C01F000DA;
-	Mon, 28 Dec 2026 23:16:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798499804;
-	bh=xqbT81ze5sOQk8NURKONrZWN0gH5hnFnRc+Pnz6/5To=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Xk4D2tLrFjMFsWxcVT7tSW5crNIU2+LqE3Si6SFy1bwwymbSfFq8SJKCevM0CT30C
-	 Qobj+D2gX1jkzTVAozKlzaANSldS22VaFvHZEOnbXCK3P5Yyc617mqQmcJPQcHWCfh
-	 8dRRCbaxDosyYbNr/AkdiNQSHPjFrfibNFQcuxdNLDpmQpS/oJoya1nC/Q5oetSznQ
-	 hptJ+/sGxKDGkJ1l79GscH95UZPc4PXA9RN69F9qoN6JXowC9TbAL6LT+4CRl2Mk70
-	 K/ZSesRXwGPKnGACdBAz7l7HJ5MNU2eKa5Jt6MW3rP9Jz87oqDv50iPoHQlMvl+qxg
-	 nbzAbmPplV5KQ==
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 0E5E3198003A;
-	Mon, 28 Dec 2026 18:16:40 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Mon, 28 Dec 2026 18:16:42 -0500
-X-ME-Sender: <xms:2O0ya_mxaUuxJqJoEsF8L7LD3c-Lvu_YpdJwyMbbGbVTEtExuzolyw>
-    <xme:2O0ya_P8UlJGOnYaJFaHIEiKv31-T_Qrid95bwJCdbFqQJU3Lx3BpyZ6u0PfaL_y1
-    CQQq7839YeoPKu5diPNQFWjMt7cbIik3uTk9sXOpCoeCgcUf0CNhug>
-X-ME-Received: <xmr:2O0ya6GWV8mMPMXq3RlWvW61NDMkSPmiG7CW_DatQT3ZWsdqYdqu47cH1Q>
-X-ME-Proxy-Cause: dmFkZTGxNQdyCkEJQM/EFYyFZTwPVt6EJE67drwqIKStue9DexxqRZ/pIk1e8pAYMpmg4f
-    nyquYXai8+E2PB4gDdOn33yLAUInN8FK7l1qOwkdOKfkbem0gjgRbTp6kWSsG140UPHz9I
-    2xCijpFUpoOg5YE+3rwNAHBd1fAqf2hl7JUhKxJuvA+xTrpzGaAmkl6Y1fVmGliDNEAB5m
-    8vvSZU4pA0/QS7Zualo2vlZgANnlAqM7W5KuyS+8+NP/PVWRT3LLNto9l+tqBm0ClYpAiH
-    KPvE/T1hr1UXa3eNcg1u7G7/uLCWvFHWmIhNZ2exUwcHw5vP3+AYQO90IxmjEWIW0+gQAs
-    TEj4lR9m5eXIWpVdeaFKZb63++RbWxwWdiaC4lPeUUyDc6e3OHHBfiMi3DNNk0pSmupPJP
-    D8Pz7qVKkO/i9004PaqXzM782Rj+lC1qY0Cc+Bbb5+VnYgxKtDgCX8SAF2m0joirrXNORU
-    IP174GJrutcWyulCh0N0VkHsMhAxnkgfpgykkXHHi81SWzFENFUpN3yKAkNmzKYcRrWTEb
-    jmjKngPzXsGsICfgyZv2j83c6YV6sYmxVt2d9F0HZM7s7ZWyA8hsFx8bEOvvGlY/QGE1LE
-    UwvB6JoeAt5Cx++1i0Noaru8+NpJTuRWOAbASu8YLWWgSjhut3/zkM+l82iw
-X-ME-Proxy: <xmx:2O0ya1vdQG0THZei-EK-vT5xSK60YHg6ncPu4RzZK2mSKj3kO7OU6Q>
-    <xmx:2O0ya6ShKHIC94McKWGkfFVY_Ra8j46_fV9jsfhpkV9YwE5Fg5ZJdg>
-    <xmx:2O0ya_NOHXM7MxwynfSRXEh44nV7qYpMpsReZz4N0aKVCeTM1nAmQA>
-    <xmx:2O0ya470l26Uw6wfgArUWCXlc4Qz1d6t3Bo2tQxsl5zUYBKkEUsu6g>
-    <xmx:2O0ya6Un_WY6Bs_6G2NrKk47WxsdCGlMv_S2WSzeGR7di4iKzwYGFKyS>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 28 Dec 2026 18:16:40 -0500 (EST)
-Date: Mon, 28 Dec 2026 15:16:39 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Jiaming Zhang <r772577952@gmail.com>
-Cc: David Hildenbrand <david@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] mm: annotate data race on compound_info in folio_flags
- helpers
-Message-ID: <azLtoUDlhRWUNc5V@shutemov.name>
-References: <20261227101045.1829312-1-r772577952@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hbp7VRPK
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd84544573so38554445e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 15:18:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798499938; x=1799104738; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cqEBagYaWKlks8EAFilOU0ELOts2Z9ryIaNBp5oj8yw=;
+        b=Hbp7VRPKQiYm7T/5qUW9KAup5jC11f9s6yKkWyG77WytndLeVAsYTnhkwS+zI2Y9Qm
+         zAfeoSmn9524TfFmYLtZcwwGf6gBe48/FB4NI/kOuNnGTSqh/Z5bg46dklPd0VWDXIFs
+         c2Rv+Ont/XGOyq0OLoAw8Lce9iubN4ABcId/ojd0hYTDhmkO0cTWsqLGVL0IP/3kn0zt
+         pUXWTeNhHkWa16UCTeG8WWdfz/8xOc9MeoDmTctaJinsLvjbjPuFOw60xlmIHcCTtxsy
+         xawmIxNoY6aUiXRmt+IQZ2+CfmNoCDwx9C064FcSVOgnWzD+KUEE3GdwxRH9ea6bQoGi
+         rDLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798499938; x=1799104738;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cqEBagYaWKlks8EAFilOU0ELOts2Z9ryIaNBp5oj8yw=;
+        b=kKF9D4KKn0s7vEV3Nh+cSaU1Kv/mJXsE5DRYdN5y+RCu3SyfMbcvr0CvkPLRT0taKT
+         V4L11P3GXU8NFNaFOVFA042A60tGIA6lYUSU80FEel4sOYKee7bhg0zo3eqG7QtyIid9
+         1uuXAqEWK2b1oWKPBNVU9+qOCugMMhLqUZOYDKgWKbejfDrVtWMg9ObXgtbm3xj2k7XJ
+         yj661ND2TlnldqaSQA0RzzIS6r4JSeh0wSoBl9AWap6ctQpwsxRv21bZaVREGex4yxz5
+         28KMiJacMrn1tW9hYEIYZznDKcIgLkCfxsSIhsks1M0R4tubF6jv01RONOLgAfGOpVFN
+         MynQ==
+X-Forwarded-Encrypted: i=1; AL+hErHvz8mRsNNZlL+ae75IK2ao43wAOluaAwla0cgLvX5VSoX9PPLQOiNQ7VGsfmmTDjizkX41nW6VxVHWnhc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFch8nQrqbNIzJYrKoFa+YLUmIECLI3xPeoZmZLgdly8jOgWmej
+	5lyoMs1Ts2drdyZkxijRUqPDiXV5oHkBvKrhORAihOdCVC0XNRpxhNmn
+X-Gm-Gg: AZFdTZeo3MC4b3YGdV1+R41hx8NMH4fDzTl7UpiEwWZJ9zC4f9tJ8vPyBDThHl+0fAL
+	cFcil0fnYsSjQTYgXvjU2IJZRSZ4bxIsbVyE5LaX4b5rFwon8pQobY3Cbhd6k7ggcASlSDnWqvT
+	KvzGxR48twUZTNWYnBXmAoPdcL0wNxq8x7wS5zxzo41bhQ5QIwcSGOXGO8AX2QzpLxatA1o2/ZX
+	tpcgNXzj3mW8zMAxlzWATb0pa7X+d2F4Va2nPdzrmpHulaLGwnhfI7Yj/NnrsP7CHEn9v4UFxCp
+	7NkFjoWohKprbGuchY4M1/BsKp9QoLVRzyYQnJforx7ymo3Kuz/cO7BXa08bNEHFihRWvuYh4jg
+	5Ers1Zjpw3ADLxIvI2/7iZsgFsfkisJNi82MLCr6zAJAG0BD4aMu+qVn+Kw5hln8tZgHHCxXI/H
+	ui54kprvXA7BPXI1cteZgtdXekPDUAt2XjXYtax4oJ6nDa3XME/mZTE1cJ49+XWgtmlg4TBEi3S
+	mMRuneywQmoByorDNvRqIDGULj4G3fUhCRIkhz/USxgGn+K9HVEF1nJI8IvIK9NEZZ6h7mAGGOi
+	f2N9SW8ZVulY0aB6Rt0YMF2FGr9gouqCmpeGNtfyi0geVNBN1pM96en9wj0BO77p+BEsrJ1Vx2h
+	INIFh461nVebYUvfte5ZPbSqaKoAa6IqA4cS62S3pAQbnlSo41UD4vf5t5LpVZk3FDQlFqY4kZZ
+	pwpeX63UE=
+X-Received: by 2002:a05:600c:474a:b0:4a2:d99:3171 with SMTP id 5b1f17b1804b1-4bdcf8b0ab4mr372832475e9.23.1798499938127;
+        Mon, 28 Dec 2026 15:18:58 -0800 (PST)
+Received: from Lenart-PC.local.wgn.si ([2a00:ee2:300:4d00::b27])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm732908965e9.9.2026.12.28.15.18.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 15:18:57 -0800 (PST)
+From: Lenart Kos <koslenart@gmail.com>
+To: "Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org
+Cc: "H. Peter Anvin" <hpa@zytor.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] Documentation/amd-debugging: Document gpiolib_acpi.ignore_wake
+Date: Tue, 29 Dec 2026 00:18:53 +0100
+Message-ID: <20261228231853.88852-1-koslenart@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,36 +105,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227101045.1829312-1-r772577952@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 27, 2026 at 06:10:45PM +0800, Jiaming Zhang wrote:
-> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
-> index 0da1f1ec2e23..5a3e2bf256f2 100644
-> --- a/include/linux/page-flags.h
-> +++ b/include/linux/page-flags.h
-> @@ -342,7 +342,11 @@ static const unsigned long *const_folio_flags(const struct folio *folio,
->  {
->  	const struct page *page = &folio->page;
->  
-> -	VM_BUG_ON_PGFLAGS(page->compound_info & 1, page);
-> +	/*
-> +	 * compound_info shares storage with folio->lru.next, which LRU paths
-> +	 * update concurrently. Bit 0 stays clear for all non-tail pages.
-> +	 */
-> +	VM_BUG_ON_PGFLAGS(data_race(page->compound_info) & 1, page);
->  	VM_BUG_ON_PGFLAGS(n > 0 && !test_bit(PG_head, &page->flags.f), page);
->  	return &page[n].flags.f;
->  }
+The guide explains how to find the device behind a spurious GPIO wakeup,
+but not how to stop that GPIO from waking the system. Describe the
+gpiolib_acpi.ignore_wake= option for this.
 
-Wouldn't READ_ONCE() be a better fit? That's what the other lockless
-readers of compound_info use.
+The section applies to S3 as well, so drop s2idle from its title.
 
-Actually, I think we can go back to PageTail() here. It was open-coded in
-4de22b2a6a74 because of page_is_fake_head(), which is gone since
-32c440d67e6c ("mm: drop fake head checks"). PageTail() is now just
-READ_ONCE(page->compound_info) & 1.
+Drafted with the help of an AI assistant (Claude).
 
+Signed-off-by: Lenart Kos <koslenart@gmail.com>
+---
+
+Notes:
+    Changes in v2:
+    - Fold the text into the existing GPIO section and rename it (Mario)
+    - Clean up the commit message (Mario)
+    - Shorten the text and reuse the GPIO 59 example
+    
+    On a Lenovo Legion Pro 5 16ARX8 this option stops GPIO #4 from waking the
+    system. Tested with S3 only.
+    
+    v1: https://lore.kernel.org/all/CAFdvZNtFYLX4_=T6d3LOdPwQXGjrVAe9Ym6Th_ZMtc=sL1cFMA@mail.gmail.com/
+
+ Documentation/arch/x86/amd-debugging.rst | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/Documentation/arch/x86/amd-debugging.rst b/Documentation/arch/x86/amd-debugging.rst
+index 6ebb3c862..fcfd8cf04 100644
+--- a/Documentation/arch/x86/amd-debugging.rst
++++ b/Documentation/arch/x86/amd-debugging.rst
+@@ -74,8 +74,8 @@ needed.  These commands can enable additional trace data: ::
+   # echo 0x0800000f | sudo tee /sys/module/acpi/parameters/debug_level
+   # echo 0xffff0000 | sudo tee /sys/module/acpi/parameters/debug_layer
+ 
+-Spurious s2idle wakeups from a GPIO
+-===================================
++Spurious wakeups from a GPIO
++============================
+ 
+ If a GPIO is active when waking up the system ideally you would look at the
+ schematic to determine what device it is associated with. If the schematic
+@@ -131,6 +131,16 @@ to determine what PCI device that actually is. ::
+ 
+ So there you have it: the PCI device associated with this GPIO wakeup was ``0000:c2:00.4``.
+ 
++If the GPIO should not wake the system, its wakeup can be disabled with the
++``gpiolib_acpi.ignore_wake=`` kernel command-line option.  It takes a comma
++separated list of ``controller@pin`` entries, with the pin in decimal.  For
++GPIO 59 of the AMD GPIO controller: ::
++
++  gpiolib_acpi.ignore_wake=AMDI0030:00@59
++
++The ``_EVT`` handler of the GPIO still runs while the system is awake.  This
++works for both s2idle and S3.
++
+ The ``amd_s2idle.py`` script will capture most of these artifacts for you.
+ 
+ s2idle PM debug messages
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+2.98.0
+
