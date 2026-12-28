@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462854;
-	b=jglVshQUEYg1sHwppCj7Tgb/gO50Ynqjq72AEJCXoEOK/8QUiQq8B6EhqGJl+MZ+zgn5
-	 JizxRhLzFdas9RzDxRnnSTT90Vv8SGNHVZSNlt23apEBgzaRYEbq4dAA36Es+7x1q3maE
-	 vSK+ufFQDNv2pA4nFmPvKAkX6tTqDxYaplgVo+PE3MrCiU8ixMrHpQKW8Hq2SP363w3IR
-	 hGbBL6VwqbKh9ClY84SS/7FABxHuqkAIKsP+bdSy220b2t8vN9jdP2ALMlQTchfYXxJSV
-	 wiZMSr4llYXoBOPWl8dJrFCv1GFvXE/MwpjMTN5BUWrGQP39BfKIRs1brolVkR5EEUg==
+	t=1798462856;
+	b=cs+9uTJEXwaCzrCAx6EC4ZhpCXvKs8J3eOSXntE22/mGm0Mo4iZcS8pmiVBGj5DAkjbS
+	 Ajn+RDaYqDLw8uo8LQ9cdZKmT8H98NGiLeUwbCyFD08zcMwRsK4KpgLGM3E5TH+A0mE4k
+	 zKLmWF302+Gay5T5e8c4XNcRf2BDb2Mni7Y6t2A7x1jpneT+Mmvbgze1SKMgnxnhOkbbt
+	 OBwUmV7jrsDPqbBrk9B27PbxkUqte1TQjoWv15bnDd7FNhYSnzA48giXU61q+Vc6AEhJ6
+	 /oP1mXAmKuHs7mS1+jUqXh6qSzhG7VpXO/vIHjsEYrTIZA7LsG5RnHHXn9GNC+AD1sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462854;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WMlo/1DHYxaVdt2ZCM79IiT7YGFh4CUF+sTGRJ7/a8I=;
-	b=2OOJsHs9ETLjVjnFqzLJmLysQB4wkcCb06RaJ5fjodUOlzaiDLCOySIszet9LuBoUpLB
-	 ZwHTmb0pIIKkPMs455qd2b/pfxmtJ6Jn1ClPjuQ3jIbhR0dWEjE/cqtQfSaDdOVeKKoeX
-	 kdj6r/CbfGf2pGsPulv+15iVK3FRO/C/suBshTpI/05OtoxxzeyO1ToLrKzfNqRU91wIQ
-	 lOP/4fUC4W800qBL0fXAUkCRIeadgQapb/eW4vU5MC4A9nfrT+BX01ZQoMKn7uvHtuJx6
-	 cjCVoHnkW6/LlW0xpFXcVYFMPgdizHj7/BbreY9xjPtj7OZY1Jt+de+gbidgmPyFFzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462856;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=rVmc9PqRjEGQjuLrKJ/AeNl7Ymct0q/qwBfJcx4SW78=;
+	b=vi3XtZ+eoEp8TQ9rUs39SHpXtMURf40m9oMiZnqGoce8cbB2z+AEU/dCyqyJiFv5Zlh0
+	 6n+aBLXTUlSiN4BIXeYqmQHF/fTrT/vxBQ7uArh8ER2WYxQoOdLZa4Vp3VHmdG/ezdHE/
+	 WvzGxAdGG3PDcGfYeGjSluYUxYP0VRbgaIbh67s1LMIl0XqygqXGkRNmLwZXTxT5rmsxN
+	 u/LiU1o8ixVBUi4sOA9KmheJwfRR2EWpkxU4SgqVn0iVaVIyzH/uHo01XuJF3lTDHnsrd
+	 nRoxkifcvo7GeSWj3334m8LRzdL2izbrqVNMLvlgTk6NJ8U4Rj2eJiD9S00V0Nq/U1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsMzmJoh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SxR7ryww;
+	arc=none smtp.remote-ip=91.218.175.58
+Received: from out-58.mta0.migadu.com (out-58.mta0.migadu.com [91.218.175.58])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DCA606A68A
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:00:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31479606A691
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:00:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31479606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsMzmJoh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52AA81F000DB;
-	Mon, 28 Dec 2026 13:00:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798462853;
-	bh=WMlo/1DHYxaVdt2ZCM79IiT7YGFh4CUF+sTGRJ7/a8I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SsMzmJoh7lb+fHmlRWsAAElv7bN63C2/Q/mUV6ncdvwgndg3URmXlaAWM2jPoOsRL
-	 hdu+H0h8ApvqssR0etAP5x81zavB+DQlRXfCaYmvxJqJqBZGiLeZgdatXmEEWhfE1F
-	 wnO47HTXcjXBfp+oIUOMPcP125wvuCHhIVPQOx6VyJchlvn0kRSTEZKoi4wtfW/J0A
-	 MR6mVe+c4XpdrM+6mowtpQoFJb1EZd4wPuEwLWybw9Ht7SCvY4STzxS50SF4SEvm2G
-	 RsYOJIY9LLtP7MzuY1g7Rhlqk4GI31Q87c719ekiOFcYzMbQ+phT7R5brf1f44PlgW
-	 CIw26NFnT6xNg==
-Date: Mon, 28 Dec 2026 13:00:48 +0000
-From: Daniel Thompson <danielt@kernel.org>
-To: Xionggui Chen <evers_chen@163.com>
-Cc: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Jason Wessel <jason.wessel@windriver.com>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Douglas Anderson <dianders@chromium.org>,
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
-	kgdb-bugreport@lists.sourceforge.net,
-	Xionggui Chen <chenxionggui@lanxincomputing.com>
-Subject: Re: [RFC PATCH 0/2] riscv: kgdb: Coordinate I-cache synchronization
- on parked CPUs
-Message-ID: <azJdgAZ2z_tkXRKE@aspen.lan>
-References: <20261215120829.744277-1-evers_chen@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SxR7ryww
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ipfBEaTdhDydTCRihrTtS/ZlM7qwl0CYLkWbLwCT7F0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798462853; v=1; x=1799067653;
+ b=SxR7rywwmBhrFcsXEuwXh//RwqeTM1twBDcEPectNk1ZX/ccXpl73cCMtxkjnl4hLzBRTNg6
+ LqFfE4wvJXotOl+0/rxit0ubhQIntgbu2ESpUbipQ5oP9zZJ+m/7LVDH6s5n20NHBo4DgXGoWpQ
+ 0ZZCGW1XljggeZ+IHlzZjbLc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id aa1b2363f98ead4a;
+	Mon, 28 Dec 2026 13:00:53 +0000
+X-Mizu-Trace-ID: aa1b2363f98ead4a
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 28 Dec 2026 21:00:41 +0800
+From: Weijie Yuan <weijie.yuan@linux.dev>
+To: Alex Shi <alexs@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Dongliang Mu <dzm91@hust.edu.cn>,
+	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 11/38] docs/zh_TW: process: sync development-process.rst with
+ the English original
+Message-ID: <274960af9a77c5bc04dc4b2d3ab7654a2adfbd0d.1798459083.git.wy@wyuan.org>
+References: <cover.1798459083.git.wy@wyuan.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,46 +66,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215120829.744277-1-evers_chen@163.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <cover.1798459083.git.wy@wyuan.org>
 
-On Tue, Dec 15, 2026 at 08:08:27PM +0800, Xionggui Chen wrote:
-> From: Xionggui Chen <chenxionggui@lanxincomputing.com>
->
-> Hi all,
->
-> Can KGDB use the debugger wait loop to synchronize instruction caches
-> when a synchronous IPI cannot reach a CPU parked with interrupts off?
->
-> On RISC-V, the CPU writing a software breakpoint may wait for an IPI
-> to complete while the target waits for the debugger to release it.
-> This is a possible circular wait. I have not established that it
-> caused the original hang.
->
-> Patch 1 gives KGDB its own flush interface and preserves the default
-> behavior. Patch 2 lets parked CPUs execute a local fence.i and
-> acknowledge a request. It synchronizes the next KDB CPU before a
-> handover and the parked CPUs before release. An incomplete roundup
-> restricts debugger operations that could modify instructions.
->
-> Two questions for reviewers:
->
->   - Is the restricted GDB command set appropriate when some CPUs
->     have not entered the debugger?
->   - How should KGDB handle a CPU that stops acknowledging requests
->     after parking? The wait is currently unbounded. Simply timing
->     out and resuming could expose stale instructions.
+From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-kgdb/kdb are "stop the world" debuggers so I wonder if this problem can
-be solved purely in the RISC-V code. We could avoid the IPI entirely if
-in_dbg_master() providing there is an unconditional fence.i on the
-debug resume path (which is also arch code). This approach is safe since
-kgdb/kdb shouldn't be modifying it's own code.
+The translation carried no "update to commit" marker.
+commit 2b7703e15a55 ("docs: use toctree :caption: and move
+introduction") moved the introductory paragraph above the table of
+contents, but the zh_TW file now has that paragraph twice: once above
+the toctree, as in the English text, and a second, older copy left below
+it in simplified-style characters (軟件, 裏, 瞭解).  A comparison
+against the current English text brings it in line with the full current
+original:
 
-Breakpoints are cleared and resumed on each debug enter/exit already so
-it should be fine to make the fence.i unconditional (since it will be
-needed).
+- drop the stale copy of the introduction below the toctree
+- retranslate the introduction and the title with zh_TW terminology
+  (內核→核心, 文檔→文件, 社區→社群, 編程→程式設計), and rephrase "in a
+  way which is accessible to" instead of the literal "可以訪問"
+- wrap the :Original: line and the introduction to keep them within
+  80 columns, as in 8.Conclusion.rst
 
+update to commit 2b7703e15a55 ("docs: use toctree :caption: and move
+introduction")
 
-Daniel.
+Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
+Signed-off-by: Weijie Yuan <wy@wyuan.org>
+---
+ .../zh_TW/process/development-process.rst            | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/Documentation/translations/zh_TW/process/development-process.rst b/Documentation/translations/zh_TW/process/development-process.rst
+index 1d22aa0d3711..906e635cf830 100644
+--- a/Documentation/translations/zh_TW/process/development-process.rst
++++ b/Documentation/translations/zh_TW/process/development-process.rst
+@@ -2,14 +2,18 @@
+ 
+ .. include:: ../disclaimer-zh_TW.rst
+ 
+-:Original: :ref:`Documentation/process/development-process.rst <development_process_main>`
++:Original: :ref:`Documentation/process/development-process.rst
++           <development_process_main>`
+ 
+ .. _tw_development_process_main:
+ 
+-內核開發過程指南
++核心開發過程指南
+ ================
+ 
+-本文檔的目的是幫助開發人員（及其經理）以最小的挫折感與開發社區合作。它試圖記錄這個社區如何以一種不熟悉Linux內核開發（或者實際上是自由軟體開發）的人可以訪問的方式工作。雖然這裡有一些技術資料，但這是一個面向過程的討論，不需要深入了解內核編程就可以理解。
++本文件的目的是幫助開發人員（及其經理）以最少的挫折與開發社群合作。它試圖以
++一種讓不熟悉 Linux 核心開發（或者說，一般的自由軟體開發）的人也能理解的方式，
++記錄這個社群的運作方式。雖然這裡有一些技術內容，但這基本上是一份以流程為主的
++討論，不需要對核心程式設計有深入了解也能讀懂。
+ 
+ .. toctree::
+    :caption: 內容
+@@ -24,5 +28,3 @@
+    6.Followthrough
+    7.AdvancedTopics
+    8.Conclusion
+-
+-本文檔的目的是幫助開發人員（及其經理）以最小的挫折感與開發社區合作。它試圖記錄這個社區如何以一種不熟悉Linux內核開發（或者實際上是自由軟件開發）的人可以訪問的方式工作。雖然這裏有一些技術資料，但這是一個面向過程的討論，不需要深入瞭解內核編程就可以理解。
+-- 
+2.98.0.224.gaa1675211e
+
