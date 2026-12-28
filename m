@@ -1,85 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798462727;
-	b=XHs69DLxluFqaaa6KENGWXS9+x+J1mQH9ZgykqpO/r+WWmfLFYI3FuMq4pkLrP635MMj
-	 s0ajQn45PXxrkN7QqWJG6cVyy1wMg6XuR4RwZ8KsGQFhqCG+xPVRdBbEUQs6fsvqWvyUl
-	 zwl4H8/qvjqaD3TBVOWJ90VHtHttV4uS8fAI69PDiCUQAa3AvpAqrdzose42+VOPG8wUZ
-	 dog7eQpXGTtjGlkk4e15ByZORlWzEHtK0pr8Px4/gRTpukpGF5a6w9Hlpvj3nehnxluFP
-	 5/Es97G1WbLQKdvnD0hYIIt2Q/ffmqTWOej1MMO7Vm7dC9O/J8s2hzC+WkSS5PxJJlg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462727;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=LXwq3sBL8qjwe/LF5/+aRSHtoiGhbAlkuaOCMcTk+Mo=;
-	b=r4gdr1IdhcZGxvJ934SwS50ByQNM0G0kHOA7YHqnnzRVzAM1NLpbvAegLMPsnlbRh9Fl
-	 OsSoh/tlMx+uI1L7XqXBCPaSKW8x6Yoyi728Bh90/V9yZvazZB4ydJS4JjPEVWJuCmTOy
-	 Legvmm4k2cEApf22icyeDGpqnRGgyZ2Tllj5HL8+bwev7sVREhJrR0/zAvS5/SU4jDcbf
-	 oa8XVMeKnkPr5vVrOm7GMAcvIMbaTri5ut1U0VIS8nTK48vhDDWezw+kSgU7moup1uGCo
-	 2KX0xOR7ycn7Q7ocM2j8Jd25GMW+9PwZODN2VQRnEPEaz6sLjDLt9zbR7HTJaPWp7nQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0zkseyl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798462742;
+	b=p66OanvbmEGFBvmgKOPh6DvrbvZfTf4WNxlXjQLMlSpE8ap3PdhG1q6Q+VNLRWN/DjgY
+	 +JAMvTbW6DXIaeAl+g7i0S0KsK9fMvHlEJaB9gHzocmyQTDCGCPkw62moogLe8A7lPayd
+	 ASQjiR1yGmnIkZqkoSXj+bKSCrYM4JORrMWZHMwfCRU9fT8NytqJlsLJHFoz0NLczavUF
+	 OyOBayVL5ZcwSSzhzO+495TW20eTVLBSqcU5GiAKvbz2j6kDsZgCdixxln5ev0Fm1+Nuq
+	 5y3vcOL3u4zOpUJWKUiJyuTZ3t034iR1mmzpmVmqImIXTp7bRvcemPU71GFHU/ZDn+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462742;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=CvM92YaDXiMu41d309g92R93GXwwFiAfM725hAMwg8s=;
+	b=XACDLTZKRPpk4ZMIDJGMT00HWC0PaAjoHm7eXzz8JTgqI//cLK/+M+rY5e/+ti9uBf3v
+	 7UCMgVPcjJbsRaGAsBt7twWv+GoRiV5KYsKV2vdM7/7muEjctkLv4Y0ZstaVRdDe1YreC
+	 2/VJxAGo2Hv1SleHLEVgbLWY8Cra9RFx9Ng35S4pQ8+gQCQr7+uTjantPI0bOtcO4U0f6
+	 XcHoEuS/59w2b9avbcWi3M9IGy1LcqqwGDeiYaH35uuZl38XNCEgLq3h0LfZQVdT3P++F
+	 xvgLa8H4Zs9aGk17+xmgcxzPSgLhOMdiZiqEn80sDIQHkZ+jWPgDL7G4fapXbMrcJyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bDg5ke9X;
+	arc=none smtp.remote-ip=91.218.175.12
+Received: from out-12.mta0.migadu.com (out-12.mta0.migadu.com [91.218.175.12])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 048B0606A696;
-	Mon, 28 Dec 2026 12:58:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03315606A685
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:59:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03315606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P0zkseyl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798462726;
-	b=rBMOlBne1/vZW+wUpgcIANLK2z1ldTUy8LeD3JJ2J3noMnZXViFJPFnbtfb4Kr2EopIJ
-	 cPpy3snWrM30yo8Y9v1os71+n7qYm3ohkHVxnYrungFhLUphSttawL01e8d1Ep/5RGSx1
-	 KghnaC2op0yn46gcfHcQYA61orV+twAWBC5TMaKRFJ4WUAp7DV54QDK0kFfyU9csOdKOS
-	 /6tVCjBlE9RgUOHqp6E8P00Zu4WBmGgBn/8rn60kObtEKyzl8B2dOHjXixQ3kEituqWFc
-	 uiFhGNoHmEfFadXdiRLrqHu9rkgJdqILeFCRx8p/J+bI7RNRoqtSbHrAWJqGmwfjQ/Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798462726;
-	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=LXwq3sBL8qjwe/LF5/+aRSHtoiGhbAlkuaOCMcTk+Mo=;
-	b=RV+vVo1diEYvssubMVWp0P1+VKGd3cfZwNFYqeyzCLzYRuG2M9tZVM/UwJpM2huI0SD3
-	 /5UZTznxNUBfBp2K7FtEvvfxCKgXASNcMBUK7yChGGO+oPvBZ0lkM8s9qwE8LzYqDej82
-	 mZJ2wQXn+x0d5ufObChibDnVCtiTJNBWyn3lz+AUIpfZ1ZjL9q2dFoYLQJbMYoYGq+yGc
-	 aibZQyptR6XTy0iM2OvEKPeVqiygOAj5KuCnI200USa7i8ik/jQA7mDKw+7tPRmjQFe1v
-	 T6tISjAL9jBaZ/4XvrfbUv4b7b9CNN/83/3/OewpXN7djxHn+22czvBZobUgXg4cbig==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 51F371F000DA;
-	Mon, 28 Dec 2026 12:58:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798462726;
-	bh=LXwq3sBL8qjwe/LF5/+aRSHtoiGhbAlkuaOCMcTk+Mo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=P0zkseyli/0UTxIKfZ95Le9ctGtUeWo38LRXWR9KrbmFUOXSqAUH21Q4/CuKqvoeB
-	 c6Op1kFMJifox4Ys7YeSgd2rGroblg0a81+w2AIQA3P2l7YkDD8V2JPP64aeXxqi8t
-	 lsmhsPhybBTBAsnssJhopalOTziD6DPwN01H/WOR/LXTB3bgXy888Y9HQmr+5hEGwm
-	 4+uYeym7qaRQWOBcZaWwhXE1/ho+DatUvicWJW6w2PV9Ijw6bE4SGGH2m38rqXy7UK
-	 /YgS7/RDvqmlIGCJvMQ7vNAcGSgdFBId8jLt3YL1F4LnhYA67zWJ8Rgrd64C89xa6T
-	 bH9QTlrjiS5bA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A1F215835B;
-	Mon, 28 Dec 2026 12:58:45 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 20:51:36 +0800
-Subject: [PATCH] dlm: serialize listen socket data_ready callback with
- sk_callback_lock
-To: Alexander Aring <aahringo@redhat.com>, 
- David Teigland <teigland@redhat.com>
-Cc: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Message-ID: <179846272443.393.13221224933193364149.dlm-lowcomms-listen-callback-lock-v1@b4>
-X-Mailer: b4 0.16.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bDg5ke9X
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Oa1fUqEidgTUKvWP1muidNeNStLGLNtdDYAOa2qEyy0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798462739; v=1; x=1799067539;
+ b=bDg5ke9XKRbdkXlS7NIRj96H/M+eAwZlHUhOhDRbLOpJVUexCjutWSc1DQx6ckBN87VDfYex
+ o2W7/54Mrn/xdRQANMi0eboqGQZE+Eol8NgsNcu5DJoJ/K05JvsX2KFal9JDGL4MqOl+S7LexIJ
+ T5NTkwYIG0Eq5UVPuq9E6fFc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 224ecb85a80480d7;
+	Mon, 28 Dec 2026 12:58:59 +0000
+X-Mizu-Trace-ID: 224ecb85a80480d7
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 28 Dec 2026 20:58:52 +0800
+From: Weijie Yuan <weijie.yuan@linux.dev>
+To: Alex Shi <alexs@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+	Dongliang Mu <dzm91@hust.edu.cn>,
+	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>
+Cc: linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 08/38] docs/zh_TW: process: sync
+ code-of-conduct-interpretation.rst with the English original
+Message-ID: <4d13e8cf157b0610883b0b283c2e8719073c90cb.1798459083.git.wy@wyuan.org>
+References: <cover.1798459083.git.wy@wyuan.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,108 +66,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798462724; l=3704;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=O3GVobR8X6Lhg50N2oz0VUKdnI/gh/Gf/Ss47pmVzaE=;
- b=gvlb11hD340FqrP3aaKXS0aoXXTLvdoUcM5QVD9T2KUjZZqKNGFpmvjXYtl4eoY7hyzxY5xXy
- Atutuqc+mrwAf42Y8+m+0aYikyNRidhU7gspXCX8pL68NsRLb6V46qW
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <cover.1798459083.git.wy@wyuan.org>
 
-From: Bin Luo <luob87709@gmail.com>
+From: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-dlm_lowcomms_shutdown() restores listen_con.sock->sk->sk_data_ready
-while holding only lock_sock(listen_con.sock->sk), then calls
-cancel_work_sync(&listen_con.rwork) and dlm_close_sock(&listen_con.sock).
+The previous update claimed to track
+commit 04c4bb90ae6e ("Documentation/CoC: Spell out the TAB role in
+enforcement decisions"), but the conflict mediator contact was still the
+one from before commit 5fddf8962b42 ("docs: update mediator contact
+information in CoC doc") and commit 8bfdfa0d6b92 ("docs: update mediator
+information in CoC docs").  Update it to Joanna Lee
+<jlee@linuxfoundation.org>.
 
-However, lowcomms_listen_data_ready() can still run concurrently and
-re-queue listen_con.rwork after cancel_work_sync() in two ways:
-- tcp_child_process() invokes parent->sk_data_ready(parent) without
-  holding lock_sock(parent), so lock_sock() in dlm_lowcomms_shutdown()
-  does not serialize against it.
-- Accepted child sockets inherit sk_data_ready = lowcomms_listen_data_ready
-  via sk_clone_lock(); incoming data on an unaccepted or rejected child
-  socket invokes lowcomms_listen_data_ready() without checking
-  sk->sk_state == TCP_LISTEN.
+While at it, translate "file" in the Maintainers and Scope sections as
+檔案 and keep the MAINTAINERS file name untranslated, matching the rest
+of process/, and rewrap lines that exceeded 80 columns.
 
-When listen_con.rwork is re-queued during dlm_close_sock() or
-work_stop(), process_listen_recv_socket() calls kernel_accept() on a
-closing listen_con.sock whose sk has already been cleared (or
-lowcomms_listen_data_ready() queues work on a destroyed io_workqueue):
+update to commit 04c4bb90ae6e ("Documentation/CoC: Spell out the TAB
+role in enforcement decisions")
 
-  KASAN: null-ptr-deref in range [0x0000000000000398-0x000000000000039f]
-  Workqueue: dlm_io process_listen_recv_socket
-  RIP: 0010:kernel_accept+0xd9/0x340
-  Call Trace:
-   accept_from_sock+0x98/0x12c0
-   process_listen_recv_socket+0x13/0x40
-   process_one_work+0x917/0x1c40
-
-Protect installation and restoration of listen_con.sock->sk->sk_data_ready
-with write_lock_bh(&sk->sk_callback_lock) and WRITE_ONCE(), and take
-read_lock_bh(&sk->sk_callback_lock) in lowcomms_listen_data_ready(),
-queueing listen_con.rwork only when sk->sk_data_ready is still
-lowcomms_listen_data_ready and sk->sk_state == TCP_LISTEN.
-
-Fixes: 92c446053814 ("fs: dlm: replace use of socket sk_callback_lock with sock_lock")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
+Signed-off-by: Weijie Yuan <wy@wyuan.org>
 ---
- fs/dlm/lowcomms.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ .../process/code-of-conduct-interpretation.rst   | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/fs/dlm/lowcomms.c b/fs/dlm/lowcomms.c
-index 3929b16..837d9fb 100644
---- a/fs/dlm/lowcomms.c
-+++ b/fs/dlm/lowcomms.c
-@@ -542,7 +542,11 @@ static void lowcomms_listen_data_ready(struct sock *sk)
- {
- 	trace_sk_data_ready(sk);
+diff --git a/Documentation/translations/zh_TW/process/code-of-conduct-interpretation.rst b/Documentation/translations/zh_TW/process/code-of-conduct-interpretation.rst
+index 4fc568409198..6f87b104a96d 100644
+--- a/Documentation/translations/zh_TW/process/code-of-conduct-interpretation.rst
++++ b/Documentation/translations/zh_TW/process/code-of-conduct-interpretation.rst
+@@ -2,16 +2,18 @@
  
--	queue_work(io_workqueue, &listen_con.rwork);
-+	read_lock_bh(&sk->sk_callback_lock);
-+	if (sk->sk_data_ready == lowcomms_listen_data_ready &&
-+	    READ_ONCE(sk->sk_state) == TCP_LISTEN)
-+		queue_work(io_workqueue, &listen_con.rwork);
-+	read_unlock_bh(&sk->sk_callback_lock);
- }
+ .. include:: ../disclaimer-zh_TW.rst
  
- int dlm_lowcomms_connect_node(int nodeid)
-@@ -1721,7 +1725,10 @@ void dlm_lowcomms_shutdown(void)
+-:Original: :ref:`Documentation/process/code-of-conduct-interpretation.rst <code_of_conduct_interpretation>`
++:Original: :ref:`Documentation/process/code-of-conduct-interpretation.rst
++           <code_of_conduct_interpretation>`
  
- 	/* stop lowcomms_listen_data_ready calls */
- 	lock_sock(listen_con.sock->sk);
--	listen_con.sock->sk->sk_data_ready = listen_sock.sk_data_ready;
-+	write_lock_bh(&listen_con.sock->sk->sk_callback_lock);
-+	WRITE_ONCE(listen_con.sock->sk->sk_data_ready,
-+		   listen_sock.sk_data_ready);
-+	write_unlock_bh(&listen_con.sock->sk->sk_callback_lock);
- 	release_sock(listen_con.sock->sk);
+ .. _tw_code_of_conduct_interpretation:
  
- 	cancel_work_sync(&listen_con.rwork);
-@@ -1778,6 +1785,7 @@ static int dlm_listen_for_all(void)
- 		goto out;
+ Linux核心貢獻者契約行為準則解釋
+ ===============================
  
- 	lock_sock(sock->sk);
-+	write_lock_bh(&sock->sk->sk_callback_lock);
- 	listen_sock.sk_data_ready = sock->sk->sk_data_ready;
- 	listen_sock.sk_write_space = sock->sk->sk_write_space;
- 	listen_sock.sk_error_report = sock->sk->sk_error_report;
-@@ -1787,7 +1795,8 @@ static int dlm_listen_for_all(void)
+-:ref:`tw_code_of_conduct` 準則是一個通用文件，旨在為幾乎所有開源社群提供一套規則。
+-每個開源社群都是獨一無二的，Linux核心也不例外。因此，本文描述了Linux核心社群中
+-如何解釋它。我們也不希望這種解釋隨著時間的推移是靜態的，並將根據需要進行調整。
++:ref:`tw_code_of_conduct` 準則是一個通用文件，旨在為幾乎所有開源社群提供一套
++規則。每個開源社群都是獨一無二的，Linux核心也不例外。因此，本文描述了Linux核心
++社群中如何解釋它。我們也不希望這種解釋隨著時間的推移是靜態的，並將根據需要
++進行調整。
  
- 	sock->sk->sk_allocation = GFP_NOFS;
- 	sock->sk->sk_use_task_frag = false;
--	sock->sk->sk_data_ready = lowcomms_listen_data_ready;
-+	WRITE_ONCE(sock->sk->sk_data_ready, lowcomms_listen_data_ready);
-+	write_unlock_bh(&sock->sk->sk_callback_lock);
- 	release_sock(sock->sk);
+ 與開發軟體的“傳統”方法相比，Linux核心開發工作是一個非常個人化的過程。你的貢獻
+ 和背後的想法將被仔細審查，往往導致批判和批評。審查將幾乎總是需要改進，材料才
+@@ -23,7 +25,7 @@ Linux核心貢獻者契約行為準則解釋
+ ------
  
- 	result = sock->ops->listen(sock, 128);
-
+ 行為準則多次使用“維護者”一詞。在核心社群中，“維護者”是負責子系統、驅動程式或
+-文件的任何人，並在核心原始程式碼樹的維護者文件中列出。
++檔案的任何人，並在核心原始程式碼樹的 MAINTAINERS 檔案中列出。
+ 
+ 責任
+ ----
+@@ -39,7 +41,7 @@ Linux核心貢獻者契約行為準則解釋
+ 維護人員應該願意在出現問題時提供幫助，並在需要時與社群中的其他人合作。如果您
+ 不確定如何處理出現的情況，請不要害怕聯繫技術諮詢委員會（TAB）或其他維護人員。
+ 除非您願意，否則不會將其視為違規報告。如果您不確定是否該聯繫TAB 或任何其他維
+-護人員，請聯繫我們的衝突調解人 Mishi Choudhary <mishi@linux.com>。
++護人員，請聯繫我們的衝突調解人 Joanna Lee <jlee@linuxfoundation.org>。
+ 
+ 最後，“善待對方”才是每個人的最終目標。我們知道每個人都是人，有時我們都會失敗，
+ 但我們所有人的首要目標應該是努力友好地解決問題。執行行為準則將是最後的選擇。
+@@ -64,7 +66,7 @@ Linux核心貢獻者契約行為準則解釋
+ 
+ Linux核心社群主要在一組公共電子郵件列表上進行交互，這些列表分佈在由多個不同
+ 公司或個人控制的多個不同伺服器上。所有這些列表都在核心原始程式碼樹中的
+-MAINTAINERS 文件中定義。發送到這些郵件列表的任何電子郵件都被視為包含在行為
++MAINTAINERS 檔案中定義。發送到這些郵件列表的任何電子郵件都被視為包含在行為
+ 準則中。
+ 
+ 使用 kernel.org bugzilla和其他子系統bugzilla 或bug追蹤工具的開發人員應該遵循
+-- 
+2.98.0.224.gaa1675211e
 
