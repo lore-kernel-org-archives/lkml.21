@@ -1,132 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798489434;
-	b=FLTX8lXz8F1gtr9hSvUXnSVNuxbPQYKiYUgYtyeQaYUHAG9TtWFRJWWziECWQ2IDrcKb
-	 YYjAWYCY9IsrTH5udmVGtv3TXN5aEZzLHi8Xxpty+2VjDCpSWwPi7lFzWkSbbWokZko3V
-	 Ig86kjGhzcgvXrUffdJnw5Noll878idfX0h9YtMpsjrQUYU/ai2JooZDm8FI0ulcTVqOI
-	 tXIU6Eyycmyzqm+/HfQgDFO+awPVp823Ygnp1SpxcHa/lJiqu5ooNf0LnUK2XV/QmcsJo
-	 2w9sCIZ8AWUQXNpH5Svir0FVgaaEqNrfIGpY6ZfkXvcaw8lLDgWUolgeKBPTWls0hxQ==
+	t=1798489896;
+	b=KrkZJSaOcEKHn69cgVsSlfWdDR1itbxyCjjek9JJKJOBTF9x4OX3gS8N6V5ryVVDBBUU
+	 dYGylnCTkngNHPebk8L2n2eOcpiWqrTEhCVwU9KFMkHTmvA9dp0tLxbSpaJiRx81a8XaU
+	 d8idQipIFbFck5uyHVruGBrXR9M8WyDaAWwa1PrSX06PE9OTXiHUOtV3CNLc6qA2w1kv5
+	 9r4iUqXHe23Sh6QrMuF/xdNO7210POXj5PBhUKM6OIox/Ylqfa4b7idTwdLUJj5GJ0AFu
+	 lqyKaAADQ3AnUA2CW9iMnQrSIYMlwIlYOlAts8lMgjLBJA4zqg4PQLN45JzdfnLplCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798489434;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=ygCz5N+IY+kGpNWQdwoeTLPQE3Xx1J62O1dFNpRMiPo=;
-	b=saqobtlbhtuedGczSVgssnUDroNfmkbiSxM5tltlWX6JD91GMGKdZU7wgPGPYxKZWgWD
-	 v6bR2xoAZsZHAcEIor2tljaXPJvNmUsTEbDYKuGgZNQNy7WAXUN5D2oSCy3g43KcTFoT3
-	 p63laEELnjtB6sOgBE07BEDxjxkOtAw60+SHDlYJIy+jQho96o3Z+GKsAUsAo7gm9FJ2/
-	 hV1O75SIf8/ln4oitkmI5rCLoJFGlY0WGqX2F7RiCdaBZnB9KDeEnVBe8bDbcIc3Qqooi
-	 SaQaXg1mXsBYjqbUPUHfslbHzYD3ML4b1DR6sSPdZnB59pnX851tTMO8hc9c/JZU++A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798489896;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=CwO0yqgSp9PiQbaQ8NCYYElhzwlwDeXf1tYONvkm+/Y=;
+	b=p+27e1VQP+YQKlAchundhtWq9aUblEECguSFMrUsbdQIsdnwtHvs6oe+ydTTjxgF/Jz+
+	 WsWDR0GFCUc9uNXo8EEFeZkIyCWN5TtDG3Njg0pkCvPKemgHmv5fhDDpCnyWR1PAHH3vS
+	 POH5mmjIFnnPfN6PMGB4OjszGLB5j2xZ9kO1oFY661ONiZO5jLnXBn2izLI+rAIhQ9/qt
+	 hb5EE12z9xSJnc8PlfhXmLX2iK/lQUcgDuXISGchG4TSYvHcpUeLAKZBawqEiOc0Kdgi0
+	 OaamtBcZtAhT+T9y7TyheUBun1QYTmlLsPZRwWJ2GYWyb4odyAGEtWP5tWe3BkjNgaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IINM60Pz;
-	arc=none smtp.remote-ip=209.85.128.170
-Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=SQw0V4El;
+	arc=none smtp.remote-ip=212.227.15.15
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90B40606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 20:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90B40606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACED606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 20:31:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EACED606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=IINM60Pz
-Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b8fcc245baso50308797b3.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:23:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1798489432; x=1799094232; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ygCz5N+IY+kGpNWQdwoeTLPQE3Xx1J62O1dFNpRMiPo=;
-        b=IINM60Pz+YrrQ7o4sN/nXNcBKJLhUsxD8Kd+ABrZIoKIkII5mTGftzHKkRc6XLve2M
-         YVznAXWqTF3VT1pp8w9lFWX6TBUHCA4qDWoNOO/GqXiH9P3jFxTIefvSd8ltulCEOCh8
-         4GQdLnzDZv+GJCnbF2qcTZcZir3j0sY91TkowvW8ruRudlsEd+yseBnzXiV/nD26M0C4
-         AQWv58jMkLmcmduhQeB/iVsEeCP2gGs5OBIqa3vGh6ycunMgbykk7v1OiB8vPlwI0wIx
-         Gh8sBcclwbFUeDcU+W41pAv4jkkVQbxRiIwra9enDzWnCEuDojNrZ0YBqsILdWzh4TLT
-         kuRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798489432; x=1799094232;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ygCz5N+IY+kGpNWQdwoeTLPQE3Xx1J62O1dFNpRMiPo=;
-        b=NHs9Sm+Hnv2/0mRuqTzWu3iX3ziyu2lyZFTqb+TzherBSJurw8k2nFYOgcT8SBL8tf
-         Nhs9JB7wxb09XjiZ+A8i9FSUCzCUlHop6S2LuG6D7tdHKvIwpLJ2Xh16HaKtWvPpbSsA
-         gkMwSpsGctOaIO8YbN8D8B/rB9+s+4GgSbPUdCd/cYoHbRSopFWdE5h2A27RBaSRkpX4
-         Y+3o4gkt8i35QMz2J9nzFci0chvZirUi5kRxLHvRSQ0on7xpif+A6lIKJikjZH7FTZSV
-         u46i8mypk9AEAUc1WloVX7VKZtX+PTX89NYmopwrfF2tQjlh/GURi3PW0BveSXxImDV9
-         4n+A==
-X-Forwarded-Encrypted: i=1; AL+hErGpW5SRYcNP7edQNvdIAvEUhCnIUAz9egjOC01fc4lx7jBrErhLMey+C9WPyuxY/qQvfzlP0ls4SUCUdag=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEE6NNpAI1tKacVXYITiTnQCj8YFESpcxbM6vkAx7Tse/7wYH+j
-	rBBlpIBuAbdhUnMi+HNXvJKVgrLDJLWkzvseMXi3Q7owavTyLeDTOIhLCipdsXhdMX0=
-X-Gm-Gg: AZFdTZctnZmyozQJkoVAIjhfCMly7nxn8i1njc9QEDjiY+genDj7PlRwYt2t5FjrGhi
-	qCtsx7qHldEtGT3ML+5j/l6yOtMAhAw8219CfpV4a+8RblYMCErD8H5bs9nIZn3qu9UHHNYSDvG
-	DzhqFqBezP+q/pWvfL/ho4YrwUPNbwrOAfjud9pai7pPL2QKIJx1vthMeN0cPEMKFH+gVIFmvqt
-	Ohe9I6ooOBHDj4154+A4vGBtYqNS5cwsRxPg4n4MWFPkfA91hqe6C2De4dyiNAjtr9ZUaO+66cl
-	YEboePF/pk1ryEd6RyaqgN8T6bwx7fukch3NK6pEb+2z+kQJikkm1E7D9GJiGzeIjKAteU77F9W
-	erV8egZgCuTcTKXDdXnSbiP4Anit7O3i9xj8AWEluFHnrpnnVksmW3SCKth2Z3Q4PRtReH9VWCD
-	8RvsY+GVqie0ruuGYdBphlTBQc3oKJY0mQcCojx2dzMIAuuJ5OL5qWMzTPHQYQ+Pc34lQNpVKVm
-	Dy1tl3nTBmPyNalFcqQb8QgYIFHx0Tvt4min17H51z4eyG9jL5rEhIDQUyvQTkkrUhSkfFQ1rhk
-	4U6+dZ8tZ/bIXGK6nzdQp3xVX7z2dYUzfNU4y8QTczLwNCxMhr8DnpugvaAaFh0E+MZKaDoHpS8
-	mkx4eDDQWrtUoGet3sk/SxpMq9wGchlRhdnFwwn/BO8IB/NzupxVO9kUKyWjBsIpNZYKsRbN/v4
-	utWDE4fXIPOa/lyAN0wzirVG7WpNaMJ7E5RupLUInIi1Ct6Cqvk3BiX6q8wMKUoA==
-X-Received: by 2002:a05:690c:a212:10b0:8b8:fbc0:2ac7 with SMTP id 00721157ae682-8b91929722amr41494367b3.42.1798489432345;
-        Mon, 28 Dec 2026 12:23:52 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:7dd1:a88f:852b:30dc? ([2600:1700:6476:1430:7dd1:a88f:852b:30dc])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b92603ade3sm78733717b3.14.2026.12.28.12.23.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 12:23:51 -0800 (PST)
-Message-ID: <ee59c1a82171a1c2ee269d0cc7c8091b0da7eb61.camel@dubeyko.com>
-Subject: Re: [PATCH] nilfs2: fix link count warning in nilfs_rename()
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Cole Zill <coleazill@gmail.com>, Ryusuke Konishi
- <konishi.ryusuke@gmail.com>
-Cc: linux-nilfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	syzbot+dab3cb93879bd14d4b65@syzkaller.appspotmail.com
-Date: Mon, 28 Dec 2026 12:23:49 -0800
-In-Reply-To: <20261226210502.37797-1-coleazill@gmail.com>
-References: <20261226210502.37797-1-coleazill@gmail.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=SQw0V4El
+DKIM2-Signature:  i=1; m=1; t=1798489894;
+ mf=PFdfQXJtaW5AZ214LmRlPg==;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:QtYdM576mOuEXC6iCU4EaSu+aIpR
+   8QUZmeEfdSpNxynq6+XYPYqJSLVv41qzLZ6nQpqwnJZDvaSFKRIEFb01WNJeberuTQ3zTqJGYVy
+   OaSHPSJ3jY81h6nvBFb07ecbBXZIom9Ill5K7vH6Ivb4bVzg2hSr8MJxvr/uh+VLbogDc+ltN7v
+   D4UCo5mfQsgnyXh0Opn17hr2jMUPQZySThCUhEkZcrSfLpLcEIqpD0FgKvFXmGK6ykA9Biblaix
+   FogzxxgfGzW7TdSd4K40QGcD9+mQTiwCIMUgSFG+nb4wv6/m6ybEaVYIJmUTH5h9NVBmtcHk/rO
+   G7vex0dPdIaHPA==;
+Message-Instance:  m=1;
+ h=sha256:
+   Jnuiyys/ah4f5gYQ6Fh5hNer1U0vD3y1M1ZqBhtBv3g=:
+   ed/3XOW9PQDJA+H4TV+3McMhFQ5y9K/EAMtSEvhQT5M=,
+  sha512:
+   6iktfm5ikZBNg0X3tZGBxdHigmcMfmk77MwvWR4AysCVR/Vs7zPqy0Ea1IDWm8zIF5id6etEUsZCEqoLMGDtOA==:
+   e7MCF+EwNZJFDOJnRR9ruAmUtATvtRogqq4+02N8NgCZEz0dbakn8vWspHTT9TrKS02Bw5tV0MPLunJO4F0DtQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1798489878; x=1799094678; i=w_armin@gmx.de;
+	bh=CwO0yqgSp9PiQbaQ8NCYYElhzwlwDeXf1tYONvkm+/Y=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=SQw0V4El/UIh/KWhTWehxE7q6KoRd/GKseB+rph4jFkweTlW9Bz3fNkPRGynheJ4
+	 cNWMAyOeLS8JOvGLPPqDTwl4o91E2yNoK5Z4nQ/ByYp1GB7vvoHte4jfPl3JUcsRT
+	 3H9+zbjzPOxq/sax+e8bTlfxodw8e8vj1Caz/mMQIPuugZRpArDaaou+XJ4a5T0au
+	 3co7Cl/IhyJ6mXnUXKJHgIeyBr1g87ZjYri72+PvuQ/RdXHsDCAtY6GGl0DgpfYLa
+	 SNi5bwPi/DXnSLBrqdYpTTq3PTpHKoiRvM1Zpa6/59tTeUyLcDx4Z39422Btrmobv
+	 4jNGHeqx1BPXJpIOGQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1N3siA-1yQ6bM3zvs-012fzO; Mon, 28
+ Dec 2026 21:31:17 +0100
+Message-ID: <bc42878a-204c-40b7-a191-7e8169ae185c@gmx.de>
+Date: Mon, 28 Dec 2026 21:31:15 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -136,128 +81,245 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/1] i2c: piix4: Fix SMBus race with ACPI firmware on AMD
+ X870/X870E
+To: =?UTF-8?Q?Piotr_Be=C5=9Bka?= <piotr.beska.dev@gmail.com>,
+ andi.shyti@kernel.org, jdelvare@suse.com, linux-i2c@vger.kernel.org
+Cc: linux@roeck-us.net, matthew.bettencourt@gmail.com, rafael@kernel.org,
+ Shyam-sundar.S-k@amd.com, linux-hwmon@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261221235545.25251-1-piotr.beska.dev@gmail.com>
+Content-Language: en-US
+From: Armin Wolf <W_Armin@gmx.de>
+In-Reply-To: <20261221235545.25251-1-piotr.beska.dev@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:FnKx6XLj9sXybbjdLiht5vieZXMTo3o9GtAJRlIPNhel+ifoMZC
+ brA/JtdftkUqYUBETeR0hFJuPVjZqgj9RIAwltW8qv9Sioh+2NRvYkHrRJE1dJVyi0LNmZG
+ CXdIskxGXfKSKQxfN1AtvucPi//+z5QZxwaKY6fm9OaY63HkxibkqLJkulnTLRG6vjA3Xw0
+ z7VET0tjh6FMcCSif7n3Q==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:r64/6q2f+g0=;y0OxP9dfl7ytpPR/24iUwy0Q2/2
+ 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
 
-On Sat, 2026-12-26 at 15:05 -0600, Cole Zill wrote:
-> When nilfs_rename() overwrites an existing empty directory, it calls
-> drop_nlink(new_inode) twice without checking new_inode->i_nlink. On a
-> corrupted filesystem image where an empty directory inode has a link
-> count less than 2, the second drop_nlink() triggers
-> WARN_ON(inode->i_nlink =3D=3D 0) and underflows i_nlink.
+Am 22.12.26 um 00:55 schrieb Piotr Be=C5=9Bka:
 
-Thanks for the patch. But I don't think that this is what the syzbot
-reproducer does. The image has no empty directory with a link count
-below 2. file1 and file2 in the root directory are regular files:
-file1 has i_nlink 1, and file2 and file3 are hard links of one inode
-with i_nlink 2. So renameat2(file2, file1) renames a regular file over
-a regular file, and the warning at namei.c:424 comes from the
-unconditional drop_nlink(), not from the directory branch.
+> This follows up on the "SPD5118 Intermittent MR11 Corruption During
+> Suspend/Resume" thread:
+> https://lore.kernel.org/linux-hwmon/77e8caab-18b4-4953-8b66-887d5a7b31b1=
+@roeck-us.net/
+>
+> After digging into it on my board, it turns out to be a race between
+> i2c-piix4 and ACPI firmware on the shared SMBus, not an spd5118 bug as
+> such. So far it only seems to hit boards with the discrete USB4
+> controller, which would explain why it's always X870/X870E.
+>
+> Hardware here: ASRock X870 Steel Legend WiFi (BIOS 4.70, Ryzen 7
+> 9800X3D, 2x32 GB DDR5, kernel 7.3.10). I traced both sides with
+> bpftrace.
+>
+> It happened on several BIOS versions up to the current 4.70, with
+> kernels from 6.19 to 7.3.
+>
+> AML names used below. The methods have no real names; where there is
+> one, it comes from the debug strings in the same AML:
+>
+>    M009   CpmReadGpio
+>    M412   (no name) the SMBus I/O expander branch of CpmReadGpio
+>    M409   CpmReadSmbusByte
+>    M410   CpmWriteSmbusByte
+>    \M408  (no name) mutex taken by M409/M410
+>
+> What happens:
+>
+> 1. During suspend, usb_suspend() wakes up the runtime-suspended USB4
+>     controller (to set up its wakeup), which powers up its PCIe root por=
+t.
+> 2. That runs the port's _PS0 (\_SB.PCI0.GPP8 here) from the "DISCUSB4"
+>     SSDT, which is AMD's CPM reference code.
+> 3. _PS0 checks a USB4 power GPIO. On this board that GPIO sits on an
+>     I/O expander at 0x22, on the same SMBus as the DIMMs (0xb00):
+>     M009 -> M412 -> M409.
+> 4. If spd5118_suspend() is in the middle of a transfer at that moment,
+>     the AML overwrites the address/command registers under it, and
+>     piix4's read of MR11 returns 0xff with no error.
+> 5. spd5118_suspend() selects page 0 with a read-modify-write that only
+>     touches the page bits (2:0), so 0xff becomes 0xf8. Bits 7:4 are
+>     reserved and don't stick, but bit 3 does, so MR11 ends up as 0x08:
+>     page 0 with 2-byte addressing turned on.
+> 6. The hub keeps that mode until power is removed, so after a warm
+>     reboot the BIOS misreads the SPD (2 GB, 3.6 GB or 32 GB instead
+>     of 64 GB here).
+>
+> Why nothing stops it:
+>
+> - The SMBus semaphore doesn't help: piix4 and the AML grab the same bit
+>    (0x10 in SMBSLVCNT), so the hardware can't tell them apart.
+> - acpi_check_region() doesn't catch it, because the OperationRegion is
+>    created inside the method at run time.
+>
+> The firmware already has a lock for this. Every SMBus access in that
+> AML goes through M409/M410, which take the root-scope mutex \M408.
+> It looks like part of AMD's CPM code as well: same name and same
+> methods on ASRock and ASUS X870(E), and in all 134 dumps with this
+> code in the linuxhw/ACPI collection (many vendors, older chipsets too).
+> So the patch makes i2c-piix4 take \M408 as well (acpi_acquire_mutex())
+> around each transaction.
+>
+> Taking a firmware mutex by its hardcoded name isn't new: asus-ec-sensors
+> and cros_ec_lpc do the same, with a name per board picked by DMI. Here
+> the name comes from AMD's shared code rather than the board vendor, so
+> one name with a sanity check (M409/M410 must exist with the expected
+> argument counts) should do instead of a per-board list.
+>
+> Results:
+>
+> - stock i2c-piix4: accesses overlapped in 8 of 12 suspend cycles,
+>    MR11 was 0x08 after cycle 12
+> - with \M408: 15 of 15 cycles clean, no overlaps; piix4 had to wait
+>    for the firmware 10 times (~0.6 ms each), MR11 stayed 0x00
+>
+> Guenter, about not loading piix4 when ACPI reserves the ports: that
+> would avoid this too, but it would take the SPD (and RGB etc.) buses
+> away on every board with this code. Since the firmware already brings
+> its own lock, sharing it looks like the cheaper fix.
+>
+> It's not just ASRock: the same DISCUSB4 code is in ASUS X870E
+> firmware, and MSI X870 boot logs load the DISCUSB4 table too.
+> Quick check whether a board has it:
+>
+>    sudo dmesg | grep DISCUSB4
+>
+> Having the table doesn't mean the board is hit, though. It also depends
+> on whether the vendor wired the USB4 power GPIOs through an SMBus
+> expander (here they are, at 0x22).
+>
+> Until this lands, blacklisting spd5118 avoids it. This also fits
+> Matthew seeing it go away with usbcore.autosuspend=3D-1: without USB
+> autosuspend the USB4 controller never has to be woken up during suspend.
 
-The link count of file1 is already zero because the previous
-rename(".\x02", "./file1") failed. The image is mounted with
-MS_SYNCHRONOUS | MS_DIRSYNC, so nilfs_transaction_commit() at the end
-of nilfs_rename() waits for the log write. The reproducer runs the
-calls in threads. When the process exits, the thread in rename gets a
-fatal signal, and nilfs_segctor_sync() returns -EINTR (see commit
-7131aaa74bcc ("nilfs2: ignore non-fatal signals during synchronous log
-write wait")). At this point, nilfs_rename() has already dropped the
-link count of file1 to zero in memory. But vfs_rename() doesn't call
-d_move() for a failed rename, so the dentry of file1 still points to
-this inode. The second rename thread waits for the directory lock and
-then calls nilfs_rename() with new_inode->i_nlink =3D=3D 0.
+IMHO the whole ACPI mutex idea is _very_ fragile, as the scope and name of
+those mutexes should be considered implementation-specific, as they might
+change even between BIOS versions.
 
-I can reproduce it without any corrupted image. A fresh nilfs2 volume
-is mounted with -o sync, and it has three files a, b and c. One thread
-renames a over b, the second thread renames c over b, and the process
-calls exit_group() after a delay of 0-6 ms:
+AFAIK this issue should also exist on Windows when 3rd party system monito=
+ring
+tools are being used. Can you contact the manufacturer of your device and =
+ask
+if they can try to fix this with a BIOS update?
 
-base 204d9a62039b, regular files:      WARNING in drop_nlink()
-base 204d9a62039b, directories:        WARNING in drop_nlink()
-your patch, regular files:             WARNING in drop_nlink()
-your patch, directories:               no warning, "inconsistent empty
-                                       directory link count 0"
-
->=20
-> Follow the same pattern as nilfs_rmdir(): warn with nilfs_warn() when
-> new_inode->i_nlink !=3D 2 and use clear_nlink(new_inode) instead of
-> calling drop_nlink(new_inode) twice, keeping a single drop_nlink()
-> for non-directory targets.
-
-The directory part is correct, and it is consistent with nilfs_rmdir().
-But the non-directory branch is not changed, and the reported warning
-stays there. Could you check the link count for non-directory targets
-too? For example, like this (on top of your patch):
-
---- a/fs/nilfs2/namei.c
-+++ b/fs/nilfs2/namei.c
-@@ -426,6 +426,10 @@ static int nilfs_rename(const struct mnt_idmap
-*idmap,
-                                           new_inode->i_nlink,
-                                           (unsigned long
-long)new_inode->i_ino);
-                        clear_nlink(new_inode);
-+               } else if (unlikely(!new_inode->i_nlink)) {
-+                       nilfs_warn(new_dir->i_sb,
-+                                  "renaming over nonexistent file
-(ino=3D%llu)",
-+                                  new_inode->i_ino);
-                } else {
-                        drop_nlink(new_inode);
-                }
-
-With this change, the regular file test hits the race 13 times in 87
-runs, every time it prints "renaming over nonexistent file", and there
-is no warning.
-
-Please, also rework the commit message. It should describe the real
-trigger: a failed synchronous commit leaves the in-memory link count
-dropped, while the dentry still points to the inode. A corrupted image
-is the second way to get there. Also, it would be good to say that
-this is hardening. It removes the warning and the underflow, but the
-in-memory state after the failed rename is still inconsistent with the
-dentry cache. A complete fix of that is a larger change.
-
->=20
-> Reported-by: syzbot+dab3cb93879bd14d4b65@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Ddab3cb93879bd14d4b65
-
-Without the non-directory part, the patch doesn't close this report.
-
-> Fixes: d25006523d0b ("nilfs2: pathname operations")
-> Signed-off-by: Cole Zill <coleazill@gmail.com>
-> ---
-> =C2=A0fs/nilfs2/namei.c | 11 +++++++++--
-> =C2=A01 file changed, 9 insertions(+), 2 deletions(-)
->=20
-> diff --git a/fs/nilfs2/namei.c b/fs/nilfs2/namei.c
-> index 4a65f37533..2aa850e60c 100644
-> --- a/fs/nilfs2/namei.c
-> +++ b/fs/nilfs2/namei.c
-> @@ -419,9 +419,16 @@ static int nilfs_rename(const struct mnt_idmap
-> *idmap,
-> =C2=A0			goto out_dir;
-> =C2=A0		nilfs_mark_inode_dirty(new_dir);
-> =C2=A0		inode_set_ctime_current(new_inode);
-> -		if (old_is_dir)
-> +		if (old_is_dir) {
-> +			if (unlikely(new_inode->i_nlink !=3D 2))
-> +				nilfs_warn(new_dir->i_sb,
-> +					=C2=A0=C2=A0 "inconsistent empty
-> directory link count %u (ino=3D%llu)",
-> +					=C2=A0=C2=A0 new_inode->i_nlink,
-> +					=C2=A0=C2=A0 (unsigned long
-> long)new_inode->i_ino);
-> +			clear_nlink(new_inode);
-> +		} else {
-> =C2=A0			drop_nlink(new_inode);
-> -		drop_nlink(new_inode);
-> +		}
-> =C2=A0		nilfs_mark_inode_dirty(new_inode);
-> =C2=A0	} else {
-> =C2=A0		err =3D nilfs_add_link(new_dentry, old_inode);
-
-I tested your patch with the change above in a KASAN/lockdep VM on
-top of 204d9a62039b. xfstests -g quick on nilfs2 has no new failures
-and no kernel warnings.
+That being said, i suspect that the vendor has a secondary firmware interf=
+ace
+for performing SMBus transactions. Can you share the output of acpidump?
 
 Thanks,
-Slava.
+Armin Wolf
+
+> Piotr Be=C5=9Bka (1):
+>    i2c: piix4: Serialize with the AMD CPM SMBus code in ACPI
+>
+>   drivers/i2c/busses/i2c-piix4.c | 121 ++++++++++++++++++++++++++++++++-
+>   1 file changed, 119 insertions(+), 2 deletions(-)
+>
