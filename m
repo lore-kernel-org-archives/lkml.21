@@ -1,109 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.59
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798433686;
-	b=Horo4Tdst5/tcikxRWMbmbhZK53t4qwTCchp61jGZiU3GDxG2JAwhvUbA/PzOA5x/hK2
-	 C+PxDSjl8R4Qnytkt6EhSEEb56YqANzFSupILKZCWx25POd/CRhSW1PkFu3DaZAw+RRiZ
-	 nokgF1tMSTA7RXySJzmyuCalGJ/4HtiJAMvjhvbZjwPQi9yMY9G6CCGXsutE4WI0nXPh9
-	 lt7cp2/uCxlClkJCPBcu3KnvUeH1ie4Jpp/ju+zYiKBlMQMn9BsZIOOtdv52jH200wzk5
-	 t2xv120Yu525PlKhWOLVof1jyfTcStBZ1Altw1E1YcF+lj1LKbCn9QDoFeJZtKTdnrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798433686;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=M9rCXRcMmCoL5IG7IaEVELlKPa47dlFJV4FwssIrucc=;
-	b=xtL3rSrknTUi0+yxaeOMZcyc4FFp0ltBjF7zN6SnHPFrHQnv/AGO++Hm4KLv/QhIH+vc
-	 Ad7mJpP+ibpOoO+PlGl8n+FgwdcmJdTK1Kdl2qGUIOAv3IOBKGs1rMbyUqbweKV/uGSfB
-	 Tut6BinYVxO6DXt5kbMH9cFi9L6KXBPNSR1FftM+TUpFzC5X5zs7xhL5nU54m31QQMD88
-	 BxaTTWXHLPJ0nZUWOsxp+UEEtTZBPmclN+ZXnUN2Ul74qOfrTKrZhmKUu8oecBFjAqZRa
-	 PfDeipmnPwoFXKtUcrYMotd63aDnorNxMVdealTP8uPHXEfAw6RCwJdKixG+2wtXBkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qej3KtJz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.59
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011059.outbound.protection.outlook.com [52.101.57.59])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AE25606A31F;
-	Mon, 28 Dec 2026 04:54:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AE25606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798434200;
+	b=I8wgvQWecoZqLmBS2QZl62KHHPyMUICioXirBr3UY8PD0/LK7kcUIIyEmWDpuIxLRIOm
+	 OIZYNvDjT6aM9oOe8IhCOHNg8rxMwcSAoOi4eUoRI4MMNYJN9IrhVn5PVtZ46+uXEyvNv
+	 uAqSS51YTSlfyCCGo/PI+LvMn1Bo1op5mAaoDBUK2rI8OnAnkRuNrMMnN3kKxMT83I+oR
+	 d4LLGPXBk3vFAAyPscL4/TXiqI5zAnT2ySzq0zJBlftlFt/WtujqaIqLHs58ws37wgrNu
+	 sfFoH3eAouFvDUDUhAoNJ8ibks/dALkBYyCp1W1FU/oTrcVEPV7A5ZIVB6Gomb3mhiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798434200;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=cop4cuhluQNRMDNZU0psI+Z6XrYDsEcHP0KtmQkZ+6M=;
+	b=yvaEo/342swW6YS0qllfrIIBHFl/8JTe6B7fdFZKY4Gav++7TxzP4srHuqulouHgxYMA
+	 CSfrC/f2Z3TMXJcRlOW/hnJ+ACiMJnDQ0wSuK2WgxiY+C3YlS9ht3No6qeZxx+CSnP2Sa
+	 luuvI+Rdr7VuXhQw/zuj7N+U1QjuswK+dP8Kub3foafTKlguFpQcNJRMy9jl8IpL8t6N/
+	 Lk4KVEdTuLG6NKMhqHO8r4jelrVx3WHn8ioW3p0lCzLQJDn3SYSoE9ah7PHgIbIXuXTBc
+	 gkRnsU28aw68nlwVSVnoV+cl2KkXJ41IK5uz67eNfw3SpErI5dUd+hTb62ZA+9qDcOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eTeFho3q;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C93B606A31F;
+	Mon, 28 Dec 2026 05:03:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C93B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=qej3KtJz
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BXig9iNIL8BFLRNxqXEvyaW81p1s6KMh+x5OM9u/TJi0o+TrNRp8cTfM04EjG00ihWphqVjR9GsCcHCcT9Cb9SwU9tqmNIFZvrKGbBf89gxe9EX8fdAPdcQR/f1MdSzLMVs/0eAxwM0R4b+Ss8Ba7lPGdfpZ+agmDQksUV58bSKBM6U0EjMOi+IsssdW6KL35A3pdI7jb/Jy0hd6EXfyWjU7yFLeh5IrmBGtYTjdgrKuza0GIc0ifAXzpQ5Ic7fb03GyAKqKwqu+IvID7kK8odDWH0vZD05r5CHIXenjWHpO+LI9BJRxpN+bly/awYYakjrHp/V+DV8lHh3YxGEtCQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=M9rCXRcMmCoL5IG7IaEVELlKPa47dlFJV4FwssIrucc=;
- b=FrHeypYvvJtuxsUY6SeFejQCVL/jV/j+tncC43ex7BFC5RC3NX+2fcXXjqYsrlS0a8wRO2bZDeAEEeScOGQCiLQDH8Ak+fMqYVOY0ghqb/k8p16QwidaGak5y1wWoo1OL/miw6PCABVwHGlvx6j77EtZh7EmZjPx0got5SMAvl50kFsa5yBCOhDoUP3zfX5Jg2N40EU0xGce+e+u8SivfkA4xoz0q/h1Oiyan+9gTkylsIM9dgnrOdCc1cmBmBL6utbA26Q4ASQ5LdR5hra/5qkjg4NnFPxyBrVT5w3X+kCQ/Goi90nKyeYfG/hbyMv2gxwyrxfXTELVaiW7EfB7Tg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=kernel.dk smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=M9rCXRcMmCoL5IG7IaEVELlKPa47dlFJV4FwssIrucc=;
- b=qej3KtJzHFbVhgtONXmFcbJue7DnUmexhSTgoBS9ExNkR//5NAK4FIWu4E0DFt56lx+DJY/KKzMP7MV4nbQtN1Tdvy+WxNsgS+62brAyOwdkAXu+kWJL5s+KrRKP3PpFxrb2828bZpOIUcku/IyWloV57A9LK5BIeyIKVO+vRv4DRdKaZbvuEMeezU7Z8R07LZc82+u2Cv0FD5gJEEGWYnbzWQRzYjxCSFrxn2qNqIXpTyj3yavpQft96ggNE4k1RiDKzEXTjFqKt74i5P86fn/qO+uxSP2J5ioRMaHm9dgY05+QbHhzYHV8ZAINM/EZK5vB30E3tKA8G33fMcAxtQ==
-Received: from BYAPR05CA0100.namprd05.prod.outlook.com (2603:10b6:a03:e0::34)
- by CH1PPF0B4A257F6.namprd12.prod.outlook.com (2603:10b6:61f:fc00::605) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 04:54:40 +0000
-Received: from SJ1PEPF000037B6.namprd05.prod.outlook.com
- (2603:10b6:a03:e0:cafe::9d) by BYAPR05CA0100.outlook.office365.com
- (2603:10b6:a03:e0::34) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.7 via Frontend Transport; Mon, 28
- Dec 2026 04:54:40 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- SJ1PEPF000037B6.mail.protection.outlook.com (10.167.244.203) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 04:54:40 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Sun, 27 Dec
- 2026 20:54:26 -0800
-Received: from robelin-Precision-3660.nvidia.com (10.126.231.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 27 Dec 2026 20:54:24 -0800
-From: Robert Lin <robelin@nvidia.com>
-To: Jens Axboe <axboe@kernel.dk>
-CC: Robert Lin <robelin@nvidia.com>, Ming Lei <ming.lei@redhat.com>,
-	"Christoph Hellwig" <hch@lst.de>, Keith Busch <kbusch@kernel.org>,
-	<linux-nvme@lists.infradead.org>, <linux-block@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] blk-mq: Always rebuild the queue map in blk_mq_update_nr_hw_queues()
-Date: Mon, 28 Dec 2026 12:54:09 +0800
-Message-ID: <20261228045409.117554-1-robelin@nvidia.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261111032154.49207-1-robelin@nvidia.com>
-References: <20261111032154.49207-1-robelin@nvidia.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=eTeFho3q
+Received: by linux.microsoft.com (Postfix, from userid 1134)
+	id ABA5E20B7166; Sun, 27 Dec 2026 21:03:10 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com ABA5E20B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798434190;
+	bh=cop4cuhluQNRMDNZU0psI+Z6XrYDsEcHP0KtmQkZ+6M=;
+	h=From:To:Cc:Subject:Date:From;
+	b=eTeFho3q6m3iSC2cb6/vU/rDZWK8fzH6peRZcx4ohiJmXvvTRe3D+APv9k0SYmiVM
+	 pYcmuI78D8lsj/P+riZASF8WIGvJv5Pvx27b3FHqncN5VU94mp0ANHa4HY/L9j2Vk/
+	 1xhcTdKBD8PvUC+/fVoz9cQEbjGkHq7eGsB7HMV8=
+From: Shradha Gupta <shradhagupta@linux.microsoft.com>
+To: Allen Pais <apais@linux.microsoft.com>,
+	Hamza Mahfooz <hamza@kernel.org>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: Shradha Gupta <shradhagupta@linux.microsoft.com>,
+	Shradha Gupta <shradhagupta@microsoft.com>,
+	linux-hyperv@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-scsi@vger.kernel.org,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Michael Kelley <mhklinux@outlook.com>,
+	Naman Jain <namjain@linux.microsoft.com>,
+	Erni Sri Satya Vennela <ernis@linux.microsoft.com>
+Subject: [PATCH v2 0/2] Drivers: hv: vmbus: Bound VMBus packet length
+Date: Sun, 27 Dec 2026 21:03:04 -0800
+Message-ID: <20261228050307.1016431-1-shradhagupta@linux.microsoft.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,57 +70,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF000037B6:EE_|CH1PPF0B4A257F6:EE_
-X-MS-Office365-Filtering-Correlation-Id: 28165699-ba6b-4566-ff47-08df649eae41
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|261223233116899003|376014|36860700016|23010399003|1800799024|11063799006|56012099006|261009223027099003|18002099003|22082099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	zTz+Ixj0Ii5gFVrAXYli7frrvARV5y3DurApd47R8Ns6tNtsxrvd61BK4cyeRY1oa4If/v6uG4yF6hrdj0L1iBvwq1/bC14NqDuSGBPPbtzQEkZ8phYZzIw1TeagSbeSwVG/SSCi1eoZIV9SvBtnN1IKP96NfZpEocwGF65fFPJnQ0BT62NnPGl+xHEpNQI5BKY1a3EXKuXYVdLK5eWQk90rtTuKoyt5Qv0cWeXhCUcCWuCKp0XTwM0LvfGmKPnRkPW3P84RhwTWlKHYkue6F/pah9j32rpS51bYoCquM264LwPF/J39uhmiMqLyAZICTp26skNkw60IBqQSrFkKPaV5PUmNp4i7AgahThgrdsdULIKG9CY4kS2+1gnJR4VFQaXv2P/8BGVF/MF1fk0SlCcMaOZkVZnqnbm1xJzOiPJAujqP5bcIxi8aIXfq7bRiOA744mr5djhnYe1sE8RKbj8sQzWgKMWlIw+NSlzEcA1oX0ahGBpjetUlNfBlAqJIIMZD0Ul+BveF2j/7uQeRBM+0AWbmtxq0BhV/BVxwBtCire6W3RmB9PmXGuktolTQ05GsE0LlZig8p3J9frOVkTkDgN1kylpt2gUM4c1kgiHctHovn7/riegXVYg1Qgx+LO9xdX1A/OZnet6iAovl2+joQlTPcfDT8XyRlzyUlzCdNDcc1lm8jJuBU8Cze2IEA6bS26CJmn4fOmHjPg0pYQ==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(261223233116899003)(376014)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(18002099003)(22082099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	/zRpbZlxO2X4G62hJhX4zJnvDtbNPaiveb683xDLzcZsl/5JxwUFqK0OIeKqsjvA/0F4ktWRAKZlgIlZ6CmEE64tiMCiNxcBIWhHdZYsvnPHvkh82FtH08WP5FUYJ4YlAc/rJep8LQUqnROSb2guE2rAKmZnLExt4T8SFwAMj6wfz2eKAXQ4JxuI3Dv4NnCOXVTpT1mC1pKllm9v9j3hWs4JFYwfE0wbRgz1MRQiKrNeNelvYoPORaWHNSqYoGh59Wv5LoYX5vqqBq1eFq7f+jnBUAva3tKWIho7WBf8zs1wtZT797F5BqTrDgGrcjtTuPQtMYQq/Dgm9Um+B50+cUyIJQ2adkJFoPlIda16ITA3rXN/ZxvCZTp9ndv9WxUPWCDisz7ZhApunISrjbH/mTZ9l35orM2MY83IHUNNcKbXeMt7QdkLXCs9tCYulXDz
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 04:54:40.0637
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 28165699-ba6b-4566-ff47-08df649eae41
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF000037B6.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPF0B4A257F6
 
-Hi Jens, Ming, Christoph, Keith,
+This series hardens the VMBus ring write and packet send paths. It is
+preventive; no failure has been observed under normal queue settings.
 
-Gentle ping on this patch. I have also added linux-nvme and a few more
-reviewers, since the affected path is the NVMe controller reset.
+Patch 1 checks the ring write size for overflow. Patch 2 checks the
+packet length before encoding it and caps storvsc transfers based on
+the VMBus packet length field. At probe only, storvsc rejects host
+limits below one guest page. It completes commands locally when VMBus
+rejects their packet length before sending.
 
-In short: __blk_mq_update_nr_hw_queues() returns early when the number
-of hardware queues is unchanged, but for NVMe the managed IRQ affinity
-is recomputed on every reset, so the CPU -> hctx map can become stale
-even though the queue count stays the same. I/O from some CPUs is then
-sent to a queue whose interrupt is affine only to offline CPUs, and it
-only completes through the I/O timeout (23-30 seconds on my Jetson
-Orin).
+Changes since v1:
+- Rebase onto hyperv-next at 155cc39c019b.
+- Patch 1: no code change; add Michael Kelley's Reviewed-by.
+- Patch 2: explain the distinction between the block-layer default and
+  the hardware maximum. Check the minimum transfer size at probe before
+  requesting subchannels, leave hibernation resume unchanged and handle
+  packet-length errors in queuecommand.
+- Drop the stable backport request.
 
-It can be reproduced without suspend: offline CPU4 and CPU5 shortly
-after boot, then write 1 to reset_controller and issue direct reads from
-CPU0 and CPU1.
+v1: https://lore.kernel.org/all/20261208061221.755016-1-shradhagupta@linux.microsoft.com/
 
-Any comments would be appreciated.
+Testing covered x86-64 and arm64 builds and arithmetic boundary checks,
+but not live Hyper-V guest I/O or hibernation.
 
-Thanks,
-Robert
+Shradha Gupta (2):
+  Drivers: hv: vmbus: Prevent overflow of ring buffer write size
+  Drivers: hv: vmbus: Reject oversized packets and cap storvsc transfers
 
-Original patch:
-https://lore.kernel.org/lkml/20261111032154.49207-1-robelin@nvidia.com/
+ drivers/hv/channel.c       | 28 +++++++++++++++++---
+ drivers/hv/ring_buffer.c   |  8 ++++--
+ drivers/scsi/storvsc_drv.c | 52 ++++++++++++++++++++++++++++----------
+ include/linux/hyperv.h     |  6 +++++
+ 4 files changed, 74 insertions(+), 20 deletions(-)
+
+
+base-commit: 155cc39c019b5f0a2dbc85601064e09a920129c2
+-- 
+2.43.0
+
