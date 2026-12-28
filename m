@@ -1,54 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=136.243.71.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798434358;
-	b=B8HH2k5O9/ZWNwGg519zU+EIuVy35QU+reQaE1AIyGij48MFt+JamZJUjdvDQMRREIBY
-	 TnR7H0uBby29/KXzf0tYHcumqtJuyr4hvfYRYtBJm7L97eA1bWB7i/cAPpSGKY9O97DK6
-	 3fwoIiO4M33CxvjhLDSX7kH7t7GKjy7WT4hjbrqL1exON5rpHul1ctaXZAjdXSLGQ95Ll
-	 Nl2f4YdeTGLpE8SSROA7jUHaqQEjIfzoD/aSNH/R8Z7XHpkUDq/2403GhnDg/VfhZVC7O
-	 f0coweYcECyvb829KM5klS4PHf7YaiA3eN+2yDiUY4IaLrX2zxUUuTN1e0XGi3Zw7Iw==
+	t=1798434383;
+	b=a2+1Iznx1vSRTIC9o/qsLLClnixrRltaoxCPFi9HinsIMHG4K1Z8pdYohXqU0WX9Rlyb
+	 oRR5TXj++LSe9t+U+hcqbpUJlLtIJZk2fj4lXmntDX3CaIgLCz0vtbLC6F8qLOUTX8TQd
+	 ldvJn0Fl9+DiDpE91Rf84B/xae+VoGEXK2WUXejwzhVScQIX8KiR8KXwv/tf7wZoehebQ
+	 9mgJddydC6ILaSL1DQPPijGGqmgSI7rL+kJoFBAiU6M43Oe32xKT8qolTCk9VVFUnnX99
+	 QiVOqL3fJoaB4DRiCDlhIPjfD2MrOAMjvQyALnWUeld42j4Lq8XoUIUJOB9YylL8ifA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798434358;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dr3rtTvI4KYS89gVOcU8kbBr9MuRqWRkfyEPO18yyXo=;
-	b=ooLw6G962ezrPNs/ARrQeCvS5bAOwRdM+t7m3nF5zdcaANTy6ZTOPf5mOtTs8NfYaSL7
-	 83JxeulmPP4E0Ohwx4SyifSAThcePlQuq01pB0dVmZeQv+Gey9GciycUL0qYToxKTo1Pi
-	 4jGEh1OcthJ2t8i2r/deG+hwWvbdiZhlkMhoRT9ibkEkpp/7YAeb/NU+Fj7oMm3i8dOvu
-	 mT+5BS8myS01CK5Hiq88Xc5vpuMu1vnkerplFEzliUbqcQcZ6z285BcVVEjP9abJnIp0i
-	 EPzNb8R5v6G+by1HG1cRAfva9olNFwieaN9IYC/D6URPEF0ivaAUt5nUfOSl9qiX8+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798434383;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=v9QR9cLvPBntbtdwtS8O4MhjHPMcC6/WG2gVfEECYog=;
+	b=S12UF2ETpSqwVbQwZFdgmemECXHs48oHhWe8tcuTVDkEGuCwlganiyPGP9qHVvbOziND
+	 gfAKjYbyQ8fo9VDgT78gAJ9D/RJcNNcBZ+Fx9f8r+RWU41SJbI/Wj+YTIkXripjTWzQXK
+	 bCYKOs8PoHNTnwakKmsZghT4dfd2RA6sBG3etS4UzweNUOTcFLJf2T9mZGJnkcWliWxWt
+	 C5BsfPEt9uiD4cDlTZl+1lJFIW0gzZrh19QNOlyijrE6kRbpDYK0nIGa2kV9UGrF/Vylq
+	 2iIJ9YpaYVwDfjIxFWrxJ7kb5VzywWtn2PAlCEmw465cPYFyvVGq2yydx6YcESbxdPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	arc=none smtp.remote-ip=109.224.244.26
-Received: from mail-24426.protonmail.ch (mail-24426.protonmail.ch [109.224.244.26])
+	dmarc=none header.from=dominikbrodowski.net;
+	spf=pass smtp.mailfrom=dominikbrodowski.net;
+	dkim=pass header.d=dominikbrodowski.net header.i=@dominikbrodowski.net header.a=rsa-sha256 header.s=k36.isilmar-4 header.b=l5nhsW76;
+	arc=none smtp.remote-ip=136.243.71.142
+Received: from isilmar-4.linta.de (isilmar-4.linta.de [136.243.71.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A543D606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:05:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A543D606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=a63xwmgwsve53dnnu2omwj5poq.protonmail2; t=1798434354;
-	x=1798693554; bh=dr3rtTvI4KYS89gVOcU8kbBr9MuRqWRkfyEPO18yyXo=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=RhdPgbEkxL6UOsrTIobgMfa4MHTm/fDT2UJ1cg9+A0MGOYx5v+EtpIzxGPZ2VFJ9S
-	 a2BdsynEoxG6inPo/G6SegrM4WQ26UBWiaqZ/0dZEtY4SP+Dze2codUZFWrOWSjXaf
-	 l6En5iX4NkLbym+hWuGpqSz+pfLsIWIWKK3/7fajTrSsNajwpY1FLsPN7qUK+9kINX
-	 3IusrkxHcgc20KxK8pUNm0ia+UOAEj0s1eLyWVtce6W89VBSJl6tCs4V7DPcfbBA7Q
-	 sLfwuLBZoqhVWBctMBh5bLHt4T5zHRlzcWEBMYTJeF03vA2uxCfq3xtwkxPMKi3J1V
-	 95ECwNvfswQzg==
-Date: Mon, 28 Dec 2026 05:05:48 +0000
-To: "seanjc@google.com" <seanjc@google.com>, "pbonzini@redhat.com" <pbonzini@redhat.com>
-From: Yuma Kurogome <yuma.kurogome@proton.me>
-Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH] KVM: x86/mmu: Don't eagerly split huge pages that are being invalidated
-Message-ID: <40x2LAZjIf4hFW2_cA5cB-ZzdnnT6a8Oy6ueB43WQCn97L0HiLdpE30IacCR2fS2W3aBmb0NNOkmBGA5kY-cZBfL4Odq-93-IEoutzZyyfw=@proton.me>
-Feedback-ID: 204489101:user:proton
-X-Pm-Message-ID: 88b3e69bebdcb52830074d500936666efa319935
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A55B606A31F;
+	Mon, 28 Dec 2026 05:06:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A55B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dominikbrodowski.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dominikbrodowski.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=dominikbrodowski.net header.i=@dominikbrodowski.net header.a=rsa-sha256 header.s=k36.isilmar-4 header.b=l5nhsW76
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=dominikbrodowski.net;
+	s=k36.isilmar-4; t=1798434373;
+	bh=vWANxDHxmXYdrM5Tz1fh4HrDOcBp7pXwxNvhCaLMjPI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=l5nhsW76/6nvlVqNKdhTJ4IZMGEegY40sBiFjatRZ97tVzNd63ZrYCYHjXuCb8tUN
+	 SpaRfO5CuZQENplMh3k3x9URqTAIa1iAHE6ft09UxoThZ5Els02H5kPdc6h3P9TAt8
+	 L2MlxQ8EHXzC7kPMq90MpcFW918wu/7129XDWOpeofQvrmKINCC8pkCCuAbp+JC/wU
+	 CQAUykAaGYVRGfx6z0qm+wZn41yaZE8fQkD+Ssi3QgNbThc4lVpg8yHZrVo+T8jIy9
+	 buMRU13BcQhLI3s87zXnhsU5Ehb/VVA+N/xZ+tFcqW16v/XxHfr/Jp5rsjbcN3Xt42
+	 mOKBDj5ftXILQ==
+Received: from scops.dominikbrodowski.net (scops.brodo.linta [10.2.0.113])
+	by isilmar-4.linta.de (Postfix) with ESMTPSA id F3A8D200ABC;
+	Mon, 28 Dec 2026 05:06:12 +0000 (UTC)
+Received: by scops.dominikbrodowski.net (Postfix, from userid 1000)
+	id CC02996001; Mon, 28 Dec 2026 06:05:50 +0100 (CET)
+Date: Mon, 28 Dec 2026 06:05:50 +0100
+From: Dominik Brodowski <linux@dominikbrodowski.net>
+To: xingjian.du97@gmail.com
+Cc: Daniel Mack <daniel@zonque.org>,
+	Haojian Zhuang <haojian.zhuang@gmail.com>,
+	Robert Jarzmik <robert.jarzmik@free.fr>,
+	Russell King <linux@armlinux.org.uk>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Arnd Bergmann <arnd@kernel.org>, soc@kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 5/6] pcmcia: pxa2xx: update socket timing after every CPU
+ frequency change
+Message-ID: <azHuLlLvU9BIKRlk@scops.dominikbrodowski.net>
+References: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
+ <20261227-b4-series-1-pxa27x-fixes-v1-5-a63c1416be8d@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,68 +77,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261227-b4-series-1-pxa27x-fixes-v1-5-a63c1416be8d@gmail.com>
 
-Skip huge pages that overlap an in-progress mmu_notifier invalidation when
-splitting huge pages in the shadow MMU.
+Am Sun, Dec 27, 2026 at 11:38:43PM -0500 schrieb Xingjian Du via B4 Relay:
+> From: Xingjian Du <xingjian.du97@gmail.com>
+> 
+> pxa2xx_pcmcia_frequency_change() currently updates socket timings on
+> CPUFREQ_PRECHANGE when speeding up and on CPUFREQ_POSTCHANGE when
+> slowing down.
+> 
+> However, pxa2xx_pcmcia_set_timing() obtains the bus clock by calling
+> clk_get_rate(skt->clk). During CPUFREQ_PRECHANGE, the clock transition
+> has not happened yet, so clk_get_rate() still returns the old, slower
+> frequency. That leaves the socket programmed with wait states calculated
+> for the old clock, making the strobes too short once the faster clock
+> takes effect.
+> 
+> Update the socket timings on CPUFREQ_POSTCHANGE for all frequency
+> transitions so clk_get_rate() always reports the actual post-change
+> memory clock rate.
 
-kvm_unmap_gfn_range() walks the rmaps from 4KiB up to the largest level,
-and may drop mmu_lock along the way.  If a huge page is split after its
-4KiB rmaps have been processed, the invalidation sees neither the new 4KiB
-SPTEs nor the huge SPTE that they replaced.  The SPTEs then outlive the
-invalidation.
+Shouldn't pxa2xx_pcmcia_set_timing() be updated to make use of freqs->new
+instead?
 
-Splitting is best effort, and huge SPTEs that weren't split are
-write-protected afterwards.
-
-Fixes: 548f87f667a3 ("KVM: x86/mmu: Honor NEED_RESCHED when zapping rmaps a=
-nd blocking is allowed")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Yuma Kurogome <yuma.kurogome@proton.me>
----
- arch/x86/kvm/mmu/mmu.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
-
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 9a5c13e67536c..37f9bdc88cffc 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -7505,6 +7505,7 @@ static bool shadow_mmu_try_split_huge_pages(struct kv=
-m *kvm,
- =09struct rmap_iterator iter;
- =09struct kvm_mmu_page *sp;
- =09u64 *huge_sptep;
-+=09gfn_t gfn;
- =09int r;
-=20
- restart:
-@@ -7527,6 +7528,21 @@ restart:
- =09=09if (sp->role.invalid)
- =09=09=09continue;
-=20
-+=09=09/*
-+=09=09 * Don't split huge pages that are being invalidated.  The
-+=09=09 * invalidation walks rmaps from 4KiB up to the largest level
-+=09=09 * and may drop mmu_lock along the way, i.e. it may have already
-+=09=09 * processed the 4KiB rmaps and so would never see, and never
-+=09=09 * zap, the new SPTEs.  Splitting is best effort, skipping a
-+=09=09 * huge page is ok as it is still write-protected afterwards.
-+=09=09 */
-+=09=09gfn =3D kvm_mmu_page_get_gfn(sp, spte_index(huge_sptep));
-+=09=09if (kvm->mmu_invalidate_in_progress &&
-+=09=09    gfn < kvm->mmu_invalidate_range_end &&
-+=09=09    gfn + KVM_PAGES_PER_HPAGE(sp->role.level) >
-+=09=09    kvm->mmu_invalidate_range_start)
-+=09=09=09continue;
-+
- =09=09r =3D shadow_mmu_try_split_huge_page(kvm, slot, huge_sptep);
-=20
- =09=09/*
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
---=20
-2.34.1
-
-
+Best,
+	Dominik
