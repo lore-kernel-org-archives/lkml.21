@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469534;
-	b=k0QDip5MVt2UT/UcTUJ+x2B6IirukxJpoqHHUsUym997+oLkw7kI59iUoKRXBgZSxcXE
-	 Mk++RnmtmmasIzzLIdkDNaAqrK1DUYzeCl4TENQeiDdoiuRsfbdWwCaGK4vvq5bAoc7MV
-	 vkILI1Jkg/n8bQUtQVp0A6Gi5qMY2uMmJ3LmuTbqQ1a40qamKwtTgCEJeWNq86ATFMZak
-	 NpYAj+tvaVtpRn8ufkX0iLYVfZmHhnw0OEPw3aq+NE1eMTBpGiFMFUKKIR3amVpTcqvN7
-	 bYQHAa+xribJXCPh/FIMKZR6RwybtDVVaT/EZ8Bq+3xWE2kN3BIR7koaCgEGUqIpjTw==
+	t=1798469531;
+	b=d08G/3pjFQ0FDVxh9lPmfJVwNzvaKmu7q8NOl3zTMzLRlX+Fd/1WOmS71L4SWB+1wkwW
+	 rJnS7JXeaBoBk94wC8nHJwIPPJdb8/ApHGOzHISfzetpOVDD5asjKKNdRS9pIa0t8oM18
+	 0QNS7SdhqXAZuHV6RU1Uk9FGU1NQt8dYxdsoUBe3aDdLp8fxSpsi+shgyMebSjlGkNHFi
+	 lEdqouoNnbj3A4v00fLl3aptMSxbVhO1+gIfWWNcwC/yURWmZJcKg71DxqeDcsTTp+jr/
+	 lw0dQnhwgFTGJ7jKuV5LD1zfdT7mu2mqetUwoSepwk74zSf9xLi4bB+McXxMVOKXmug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469531;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=MkekQqd98/ZnNZyWzf2lzcDjbgF4GYnZ+Om88Oq66x0=;
-	b=ZeSJTHZR6FVDyGNug7iNzsjO2fRMVwgN+g5yGuGiIS1QpFLg71cz9VNrXYsVgXogMDH8
-	 PYlg7hmWjXCL0L9kMx6ghplczQHaheJdDrBHfw4ZYeGwyGWzz2kNf1FGjyVsRHSBc1+gn
-	 tcJ1VNCJylxWHvWy2l1lu1v9DOjBI6XQFCaWYEwOY8M/QMmMxioUGZdk/eUAhS3jUg0kF
-	 X3C/XRH7CnXUXmatGayOwAYP58zTwbk1LHu2t+7sHtCCRr3Xvl5n5wnyMUSje9mSNr6bJ
-	 AkAyTAd0VuoeBBj1VILLh4zv+9jCquqr3o1eVayhwGu9jvb0sR+gQ/5k5KqJYCw+w0w==
+	bh=p5Na5jq8zGFcSOpVuDF9/mujcgFAM3fkFykqErNXXlw=;
+	b=JlWcuo4PREd1uka3SAY7ZNjp/87X5qF8nuRls2IVhZ1DxB+oZDA5PFsaiBTaBhVAw6Kg
+	 sun+rt5SPO0teY8/m4ivJG5WOZQAtGe0fHXDBtogTBv1JYfWdlFDnuNdAnwvdDZYEuh3I
+	 Tej9xWNk3esPWOGzb8lXZdQq/e6RQ/Ot753De1jSDkeq9meqGE7N1q6k628jxZCLViMbS
+	 m0XtbdDT1XoqJFy8EQiD4B7Gp/ydTu2xwVkvsDAiJMQL0pmJ1y8eUlQbIS6MM58hbKI6C
+	 1XC1AIeoPQ6HkjB+pXOOq1Urnv0xGKRj0akdh95OVicZ/7a3Z3BKheH8ogosdWO4r/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=td3MrD9n;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=J6H2Le5n;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8BD606A68F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:52:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD8BD606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA815606A68E
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:52:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA815606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=td3MrD9n
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso38267345e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:52:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=J6H2Le5n
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso48482905e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:52:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798469531; x=1799074331; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1798469529; x=1799074329; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MkekQqd98/ZnNZyWzf2lzcDjbgF4GYnZ+Om88Oq66x0=;
-        b=td3MrD9n4pOqcuAVwPXYXDs5VGJYmZLQCRrhoAUbI1BZsV8/dg8M0+DvCulDx+wKXg
-         CY+9y9pAZUzXQUIUpgG8gmPUJbObqBmnslsMgrSHYNwOCf5ARUEhhX30IZLD+EKoQXvZ
-         JEigA3g7YYCsU+M0P0vxfo25gje2oXgq6rD1xQZ1k9NisAwUhzRlOYNdYmxAE+U1YQ+m
-         +cBDjLnF5plmZufmUbV8fj4H0oe3Hm3iX7op6jrttjAmxvNgfDWJVsq/2gjTuDtdXEYv
-         ULLCgDcSH3WN9i6NwFm3D7gxbiVogYWyyKjz9G94NqB1przru6zDiJ5MFtkuJ6SBZ98A
-         exZw==
+        bh=p5Na5jq8zGFcSOpVuDF9/mujcgFAM3fkFykqErNXXlw=;
+        b=J6H2Le5nHxbk7SLCzLPqkZWuSE4+OCBa8h5l0pXblc6ImFvjXXE0J+4HHhKp8OACy4
+         I8oYTa70pNQHTNh9FC5QQ/xMZHzdg0lm6nqmR+P+mMWX5/lLCKimtewcH+8FwbTIPJ9Q
+         c3W/GovWUThgV5aWKlTxZ4pJlxL3QjWKbqZg5e0thBvmq3LNfer36VhsJn8wgIzrJZ2g
+         kJkGSPswGi+Hxv7+e0GJ2RGhWJwT3K6Qf5DkomYthBQxR8FxlWxtTJx0i3hfm+I46x41
+         7gKVjMlhW7DPchfxhUkqGWMl6qVcujfKvlF/+Hkgs9iatntgs6qepfNg3VhFrIX1SBG6
+         dLxA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798469531; x=1799074331;
+        d=1e100.net; s=20260707; t=1798469529; x=1799074329;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MkekQqd98/ZnNZyWzf2lzcDjbgF4GYnZ+Om88Oq66x0=;
-        b=vMNP012tol+XVaagu/2Nb9xpF9wlvPj8djqNHWTwmDY+52b4iI6x9CfmtaWXJ3iw7V
-         O52hX/2bBGZAXHQ0RGm0x25fH0cOxOQfLNKV9uaRS4dbCAD4ljMmx3kS6WjssRO6zT9b
-         1AXOEXgCioK2vcP2/RtKCK0U1dwL4As0vJ18FPWQg4BoKvv0BVhfccOR1+JPdn35Oske
-         6RAEkJl/6I7Wy4H6Lx1eN6tECYlP5Rc4TLu6lw/uIopqpDeqi557iSoSV5QRyQxNoYGd
-         /qbWBxB4OioBLMFrFDXbEswqS8D0zKJgwwPR3AVG37p0ghcCeB3y8aen9TnxFCLGCcM9
-         Ia8A==
-X-Forwarded-Encrypted: i=1; AL+hErGj5P6dS2xCknBD9uiZveV2QVTjJLbMg31l11zWnncwThgMKQN7Gpw77wVw7GvH9ci1Ld2U6Y2ieTBxRcU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHD06spueBYY21QPh9lyr/0udK3T4eIQ0bPNu/6A1jwuJRAsl2y
-	YOtMvuiIsDWTrQhYddn2oAXIhTR85LK6e9GIfzolIjYezPFgW1a15i/275pRd3Qty/M=
-X-Gm-Gg: AZFdTZeNXhgY4zGVIK8qmUuvsbQt8eDJpPtzqgzCS5aK/paSXWK+s4dn2ofRHrMohLB
-	/khj3KIxJzHjjtZ59RYQYduFHkCHvDRI78e6ZAIRa6O4+TGOzICiP12j7laOh1LLviDu1Hvfl7o
-	ocmGHhRe2DMq9dyoG5QtazzgfijbHsfIjxLqH6BPtGBDGxSd2nFV0pqzQqL3AMuZjmcVCjxCE+9
-	egAXmfRiw4YG+stRM6il5zO6t32NYXG/YYl6nf91h65bKmWoAgDNaheQekLaYTtTw3J6zFq46KW
-	gyfGMRr3BwiMn7JxOkSJ5ezJtrXxBq1suD3y538xju+SB1lUSFAt2LwaBBiscmx7tmWbkGZHlv0
-	qORNAy3s27+pxH38SFuX/bENRfY2Wn3JgIbkFEQQIk+a2yD86KE7R8gyvshGZU63ZJ1moaNEsha
-	6KWK6cFqqFz32indUSgz6OclfjoMMxlv2u4XQw4kBpRlCMFtVsLS/wfZlRIPib9eYPc3LJtpf0n
-	WKmVZ7PfRO9sB6YwVtkL9vI/j0GpUXFqTILJFjdNWdGZO8v0B2EUHIrytO0aZxpXIFk5W9Ono+3
-	GNG+oxgqX0uqJz8ejBkmOMMhONN72F9JapigdgTp3kiJxp3bL9Ei8L85oRk7
-X-Received: by 2002:a05:600c:4f0e:b0:4bd:b4f1:45b4 with SMTP id 5b1f17b1804b1-4bdcf8a18cemr324557715e9.16.1798469531207;
-        Mon, 28 Dec 2026 06:52:11 -0800 (PST)
+        bh=p5Na5jq8zGFcSOpVuDF9/mujcgFAM3fkFykqErNXXlw=;
+        b=eC84AUmYrfEjj2T2wjqZIRmKkmoB4sMmaxbJedn8nse4bDCIQp9uq7+GqzLcKchCP+
+         oeLGl4HbrVY94zCn229+E7lYJAybaxv2sd1ok/7C9zagCPvUrtEmhdxl+x9V2ZLU51NP
+         6pDm1RpQJ1alGlgg9ngrVB2sqSwchHObi4MyufJ8eh8/DpMZo1P6j1J8abanWkVvEbYT
+         tY14RDjy3MXaXEKiKGRAk4rnLqDLVBY4hvTSFJDhoppzBuC/H3btDT7y11ULPil1HCV4
+         IGPiN1zMHCe4EF44JVq75YFVNsBZu5GgGUhid4TdZmpOWEWT4B1jtivfQ8V4enPf/Zfb
+         Pb/Q==
+X-Forwarded-Encrypted: i=1; AL+hErEaT0qS/N1Jv8/QQNDZrZ324sI7BKpCPcZUQWizhnvuuhCAqueS2AOw9IPTJo8EpRjN259xsyPPH8jKXj0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWID3s5J/fD0rIv1zlDdZ6jZgVKe1ncRu8h8POmQko9PF2Xaan
+	FjrNBYHuOTnAuMGh4QSyKAznDPU+guKP2qm69JZKHBWNLCHbG/sb376tQ/ZnoYoQdyw=
+X-Gm-Gg: AZFdTZeyFlmxnPFrXsttfr03gdg9Bd7LF3XghYtx7Ub9IxSQoayXKkBG0Q43TEbMi8b
+	rpbPtp1LL7YYSrzHI+n3lSeG/skMIuBlVS911CqYSVS/G+iwB9mq0ZHtVaEBrhzDcpjG5N4PU5j
+	bCDqk7xHOFMGl3yFQxrV5yuc8m7541yZNP3dhnX/DW9fTndsIiIj1wTDtLLwCpBMgxr5rqrGjBa
+	Tjy05Y1kbmkWVrAf5I24uzXA/uwlNKp2F+gSZkEIdYzh7ItrBPG5ZBnIbe5uoTyqzaUQDPMqT99
+	vktX1iMMSv2pGcrxY6AjlFLBHVTzSu/GFZeDhDMBTnLPrCnwN5ZgGHjGp6hMBazYWL3FnrYNvCk
+	brQiAgW8fNbMsP7WP1GFb3Eid9BDloZIiUsdnhNE5OQAcgu2r6x5OF81PJ3DtGUXASl2Wx/zM03
+	Y7qfr0bxWptam6K1TNcl72zQbF+lRINtsSZUMJEiBzg/DQGCS12SpdJFK2AvGwaa8AyOamd/SH/
+	frhIIBvOBneP+aJzbVyiLoCtPkwPM2gBliY3yMq+IeUzeaxc8Qrx3Y0HQdesAPBEy6Jz9kpqHhf
+	N8I2xD4ztt+XZgrqnBOpHU4mCFAJF2sbYHqFmunwrNd+gu6VCIGF+WIJ0A8s
+X-Received: by 2002:a05:600c:c167:b0:4bd:81fa:b086 with SMTP id 5b1f17b1804b1-4bdcf8d6318mr336146975e9.20.1798469528592;
+        Mon, 28 Dec 2026 06:52:08 -0800 (PST)
 Received: from [127.0.0.2] ([2a02:2454:ff25:4f10:b72d:660:bf6:9ca6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3635415sm364823625e9.0.2026.12.28.06.52.10
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3635415sm364823625e9.0.2026.12.28.06.52.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:52:10 -0800 (PST)
+        Mon, 28 Dec 2026 06:52:08 -0800 (PST)
 From: Stephan Gerhold <stephan.gerhold@linaro.org>
-Date: Mon, 28 Dec 2026 15:51:52 +0100
-Subject: [PATCH 4/7] ASoC: qcom: qdsp6: q6afe-dai: Add PCM port DAIs
+Date: Mon, 28 Dec 2026 15:51:50 +0100
+Subject: [PATCH 2/7] ASoC: qcom: qdsp6: q6afe: Add support for PCM ports
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-qdsp6-pcm-v1-4-27884c52e380@linaro.org>
+Message-Id: <20261228-qdsp6-pcm-v1-2-27884c52e380@linaro.org>
 References: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
 In-Reply-To: <20261228-qdsp6-pcm-v1-0-27884c52e380@linaro.org>
 To: Mark Brown <broonie@kernel.org>, Srinivas Kandagatla <srini@kernel.org>
@@ -105,336 +105,300 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Expose the PCM ports as DAIs. Use set_fmt() to select the clock provider,
-set_tdm_slot() to configure the frame size/slot mapping and hw_params()
-for the sample rate and channels.
+MDM9607 supports PCM ports for connecting external audio codecs. The DSP
+exposes these as dedicated AFE ports configured through
+AFE_PARAM_ID_PCM_CONFIG. This is similar to TDM ports, but with slightly
+different configuration options. Some firmware versions support both (with
+the same physical pins).
 
-PCM and TDM share the same bit clock IDs. However, the inverted clock
-attribute used for TDM prevents the bit clock from starting on MDM9607.
-Use a separate set_sysclk() callback for PCM ports to request normal clock
-polarity.
+Add support for the primary through senary PCM ports with short frame sync
+and 16-bit linear PCM samples. Long frame sync, A-law/mu-law companding and
+padding are left for future work.
 
 Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
 ---
- sound/soc/qcom/qdsp6/q6afe-dai.c         | 161 +++++++++++++++++++++++++++++++
- sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c |  47 +++++++++
- sound/soc/qcom/qdsp6/q6dsp-lpass-ports.h |   1 +
- 3 files changed, 209 insertions(+)
+ sound/soc/qcom/common.h      |   2 +-
+ sound/soc/qcom/qdsp6/q6afe.c | 149 +++++++++++++++++++++++++++++++++++++++++++
+ sound/soc/qcom/qdsp6/q6afe.h |  15 +++++
+ 3 files changed, 165 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/qcom/qdsp6/q6afe-dai.c b/sound/soc/qcom/qdsp6/q6afe-dai.c
-index ddcae0c382fe..479b4466965f 100644
---- a/sound/soc/qcom/qdsp6/q6afe-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6afe-dai.c
-@@ -3,8 +3,10 @@
- // Copyright (c) 2018, Linaro Limited
- 
+diff --git a/sound/soc/qcom/common.h b/sound/soc/qcom/common.h
+index 4d489db39356..76b101ecec6d 100644
+--- a/sound/soc/qcom/common.h
++++ b/sound/soc/qcom/common.h
+@@ -7,7 +7,7 @@
  #include <dt-bindings/sound/qcom,q6afe.h>
-+#include <linux/bitops.h>
- #include <linux/err.h>
- #include <linux/init.h>
-+#include <linux/log2.h>
- #include <linux/module.h>
- #include <linux/device.h>
- #include <linux/platform_device.h>
-@@ -282,6 +284,97 @@ static int q6tdm_hw_params(struct snd_pcm_substream *substream,
- 	return 0;
- }
+ #include <sound/soc.h>
  
-+static int q6pcm_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
+-#define LPASS_MAX_PORT			(AIF_TDM_TX_12 + 1)
++#define LPASS_MAX_PORT			(SENARY_PCM_TX + 1)
+ 
+ struct qcom_snd_tdm_slot_cfg {
+ 	unsigned int tx_mask;
+diff --git a/sound/soc/qcom/qdsp6/q6afe.c b/sound/soc/qcom/qdsp6/q6afe.c
+index 4b2620cb9c4a..b597575f5f72 100644
+--- a/sound/soc/qcom/qdsp6/q6afe.c
++++ b/sound/soc/qcom/qdsp6/q6afe.c
+@@ -43,6 +43,7 @@
+ 
+ #define AFE_PARAM_ID_SLIMBUS_CONFIG    0x00010212
+ #define AFE_PARAM_ID_I2S_CONFIG	0x0001020D
++#define AFE_PARAM_ID_PCM_CONFIG	0x0001020E
+ #define AFE_PARAM_ID_TDM_CONFIG	0x0001029D
+ #define AFE_PARAM_ID_PORT_SLOT_MAPPING_CONFIG	0x00010297
+ #define AFE_PARAM_ID_CODEC_DMA_CONFIG	0x000102B8
+@@ -128,6 +129,14 @@
+ #define AFE_PORT_ID_TERTIARY_MI2S_TX        0x1005
+ #define AFE_PORT_ID_QUATERNARY_MI2S_RX      0x1006
+ #define AFE_PORT_ID_QUATERNARY_MI2S_TX      0x1007
++#define AFE_PORT_ID_PRIMARY_PCM_RX          0x100a
++#define AFE_PORT_ID_PRIMARY_PCM_TX          0x100b
++#define AFE_PORT_ID_SECONDARY_PCM_RX        0x100c
++#define AFE_PORT_ID_SECONDARY_PCM_TX        0x100d
++#define AFE_PORT_ID_TERTIARY_PCM_RX         0x1012
++#define AFE_PORT_ID_TERTIARY_PCM_TX         0x1013
++#define AFE_PORT_ID_QUATERNARY_PCM_RX       0x1014
++#define AFE_PORT_ID_QUATERNARY_PCM_TX       0x1015
+ #define AFE_PORT_ID_QUINARY_MI2S_RX	    0x1016
+ #define AFE_PORT_ID_QUINARY_MI2S_TX	    0x1017
+ #define AFE_PORT_ID_SENARY_MI2S_RX          0x1018
+@@ -146,6 +155,10 @@
+ #define AFE_PORT_ID_INT5_MI2S_TX	    0x1039
+ #define AFE_PORT_ID_INT6_MI2S_RX	    0x103a
+ #define AFE_PORT_ID_INT6_MI2S_TX	    0x103b
++#define AFE_PORT_ID_QUINARY_PCM_RX          0x103c
++#define AFE_PORT_ID_QUINARY_PCM_TX          0x103d
++#define AFE_PORT_ID_SENARY_PCM_RX           0x103e
++#define AFE_PORT_ID_SENARY_PCM_TX           0x103f
+ 
+ /* Start of the range of port IDs for TDM devices. */
+ #define AFE_PORT_ID_TDM_PORT_RANGE_START	0x9000
+@@ -512,6 +525,56 @@ struct afe_param_id_i2s_cfg {
+ 	u16	reserved;
+ } __packed;
+ 
++#define AFE_API_VERSION_PCM_CONFIG	0x1
++
++/* afe_param_id_pcm_cfg.aux_mode: short sync (PCM) or long sync (AUX) */
++#define AFE_PORT_PCM_AUX_MODE_PCM	0x0
++#define AFE_PORT_PCM_AUX_MODE_AUX	0x1
++
++/* afe_param_id_pcm_cfg.sync_src: frame sync from outside or generated */
++#define AFE_PORT_PCM_SYNC_SRC_EXTERNAL	0x0
++#define AFE_PORT_PCM_SYNC_SRC_INTERNAL	0x1
++
++/* afe_param_id_pcm_cfg.frame_setting: number of bits per frame */
++#define AFE_PORT_PCM_BITS_PER_FRAME_8	0x0
++#define AFE_PORT_PCM_BITS_PER_FRAME_16	0x1
++#define AFE_PORT_PCM_BITS_PER_FRAME_32	0x2
++#define AFE_PORT_PCM_BITS_PER_FRAME_64	0x3
++#define AFE_PORT_PCM_BITS_PER_FRAME_128	0x4
++#define AFE_PORT_PCM_BITS_PER_FRAME_256	0x5
++
++/*
++ * afe_param_id_pcm_cfg.quantype: encoding of the samples on the PCM interface
++ * (A-law, mu-law or linear), each with or without padding.
++ */
++#define AFE_PORT_PCM_ALAW_NOPADDING	0x0
++#define AFE_PORT_PCM_MULAW_NOPADDING	0x1
++#define AFE_PORT_PCM_LINEAR_NOPADDING	0x2
++#define AFE_PORT_PCM_ALAW_PADDING	0x3
++#define AFE_PORT_PCM_MULAW_PADDING	0x4
++#define AFE_PORT_PCM_LINEAR_PADDING	0x5
++
++/*
++ * afe_param_id_pcm_cfg.ctrl_data_out_enable: whether the PCM block shares
++ * the data-out signal with other masters.
++ */
++#define AFE_PORT_PCM_CTRL_DATA_OE_DISABLE	0x0
++#define AFE_PORT_PCM_CTRL_DATA_OE_ENABLE	0x1
++
++struct afe_param_id_pcm_cfg {
++	u32	pcm_cfg_minor_version;
++	u16	aux_mode;		/* AFE_PORT_PCM_AUX_MODE_* */
++	u16	sync_src;		/* AFE_PORT_PCM_SYNC_SRC_* */
++	u16	frame_setting;		/* AFE_PORT_PCM_BITS_PER_FRAME_* */
++	u16	quantype;		/* AFE_PORT_PCM_*_{NO,}PADDING */
++	u16	ctrl_data_out_enable;	/* AFE_PORT_PCM_CTRL_DATA_OE_* */
++	u16	reserved;
++	u32	sample_rate;
++	u16	bit_width;		/* only 16 is supported */
++	u16	num_channels;		/* 1 to 4 */
++	u16	slot_number_mapping[4];	/* 1-based slot of each channel */
++} __packed;
++
+ struct afe_param_id_tdm_cfg {
+ 	u32	tdm_cfg_minor_version;
+ 	u32	num_channels;
+@@ -624,6 +687,7 @@ union afe_port_config {
+ 	struct afe_param_id_hdmi_multi_chan_audio_cfg hdmi_multi_ch;
+ 	struct afe_param_id_slimbus_cfg           slim_cfg;
+ 	struct afe_param_id_i2s_cfg	i2s_cfg;
++	struct afe_param_id_pcm_cfg	pcm_cfg;
+ 	struct afe_param_id_tdm_cfg	tdm_cfg;
+ 	struct afe_param_id_cdc_dma_cfg	dma_cfg;
+ 	struct afe_param_id_usb_cfg usb_cfg;
+@@ -739,6 +803,30 @@ static struct afe_port_map port_maps[AFE_PORT_MAX] = {
+ 				SENARY_MI2S_RX, 1, 1},
+ 	[SENARY_MI2S_TX] =   { AFE_PORT_ID_SENARY_MI2S_TX,
+ 				SENARY_MI2S_TX, 0, 1},
++	[PRIMARY_PCM_RX] =	{ AFE_PORT_ID_PRIMARY_PCM_RX,
++				  PRIMARY_PCM_RX, 1, 1},
++	[PRIMARY_PCM_TX] =	{ AFE_PORT_ID_PRIMARY_PCM_TX,
++				  PRIMARY_PCM_TX, 0, 1},
++	[SECONDARY_PCM_RX] =	{ AFE_PORT_ID_SECONDARY_PCM_RX,
++				  SECONDARY_PCM_RX, 1, 1},
++	[SECONDARY_PCM_TX] =	{ AFE_PORT_ID_SECONDARY_PCM_TX,
++				  SECONDARY_PCM_TX, 0, 1},
++	[TERTIARY_PCM_RX] =	{ AFE_PORT_ID_TERTIARY_PCM_RX,
++				  TERTIARY_PCM_RX, 1, 1},
++	[TERTIARY_PCM_TX] =	{ AFE_PORT_ID_TERTIARY_PCM_TX,
++				  TERTIARY_PCM_TX, 0, 1},
++	[QUATERNARY_PCM_RX] =	{ AFE_PORT_ID_QUATERNARY_PCM_RX,
++				  QUATERNARY_PCM_RX, 1, 1},
++	[QUATERNARY_PCM_TX] =	{ AFE_PORT_ID_QUATERNARY_PCM_TX,
++				  QUATERNARY_PCM_TX, 0, 1},
++	[QUINARY_PCM_RX] =	{ AFE_PORT_ID_QUINARY_PCM_RX,
++				  QUINARY_PCM_RX, 1, 1},
++	[QUINARY_PCM_TX] =	{ AFE_PORT_ID_QUINARY_PCM_TX,
++				  QUINARY_PCM_TX, 0, 1},
++	[SENARY_PCM_RX] =	{ AFE_PORT_ID_SENARY_PCM_RX,
++				  SENARY_PCM_RX, 1, 1},
++	[SENARY_PCM_TX] =	{ AFE_PORT_ID_SENARY_PCM_TX,
++				  SENARY_PCM_TX, 0, 1},
+ 	[PRIMARY_TDM_RX_0] =  { AFE_PORT_ID_PRIMARY_TDM_RX,
+ 				PRIMARY_TDM_RX_0, 1, 1},
+ 	[PRIMARY_TDM_TX_0] =  { AFE_PORT_ID_PRIMARY_TDM_TX,
+@@ -1298,7 +1386,9 @@ int q6afe_port_set_sysclk(struct q6afe_port *port, int clk_id,
+ 		break;
+ 	case Q6AFE_LPASS_CLK_ID_PRI_MI2S_IBIT ... Q6AFE_LPASS_CLK_ID_QUI_MI2S_OSR:
+ 	case Q6AFE_LPASS_CLK_ID_MCLK_1 ... Q6AFE_LPASS_CLK_ID_INT_MCLK_1:
++	/* PCM and TDM share the same bit clock IDs */
+ 	case Q6AFE_LPASS_CLK_ID_PRI_TDM_IBIT ... Q6AFE_LPASS_CLK_ID_QUIN_TDM_EBIT:
++	case Q6AFE_LPASS_CLK_ID_SEN_PCM_IBIT ... Q6AFE_LPASS_CLK_ID_SEN_PCM_EBIT:
+ 	case Q6AFE_LPASS_CLK_ID_WSA_CORE_MCLK ... Q6AFE_LPASS_CLK_ID_VA_CORE_2X_MCLK:
+ 		cset.clk_set_minor_version = AFE_API_VERSION_CLOCK_SET;
+ 		cset.clk_id = clk_id;
+@@ -1684,6 +1774,60 @@ int q6afe_i2s_port_prepare(struct q6afe_port *port, struct q6afe_i2s_cfg *cfg)
+ }
+ EXPORT_SYMBOL_GPL(q6afe_i2s_port_prepare);
+ 
++/**
++ * q6afe_pcm_port_prepare() - Prepare pcm afe port.
++ *
++ * @port: Instance of afe port
++ * @cfg: PCM configuration for the afe port
++ * Return: 0 on success, negative errno on failure.
++ */
++int q6afe_pcm_port_prepare(struct q6afe_port *port, struct q6afe_pcm_cfg *cfg)
 +{
-+	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
-+	struct q6afe_pcm_cfg *pcm = &dai_data->port_config[dai->id].pcm_cfg;
++	struct afe_param_id_pcm_cfg *pcm = &port->port_cfg.pcm_cfg;
++	int i;
 +
-+	if ((fmt & SND_SOC_DAIFMT_FORMAT_MASK) != SND_SOC_DAIFMT_DSP_A)
-+		return -EINVAL;
-+
-+	if ((fmt & SND_SOC_DAIFMT_INV_MASK) != SND_SOC_DAIFMT_NB_NF)
-+		return -EINVAL;
-+
-+	switch (fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) {
-+	case SND_SOC_DAIFMT_BP_FP:
-+		pcm->sync_internal = true;
++	switch (cfg->frame_bits) {
++	case 8:
++		pcm->frame_setting = AFE_PORT_PCM_BITS_PER_FRAME_8;
 +		break;
-+	case SND_SOC_DAIFMT_BC_FC:
-+		pcm->sync_internal = false;
++	case 16:
++		pcm->frame_setting = AFE_PORT_PCM_BITS_PER_FRAME_16;
++		break;
++	case 32:
++		pcm->frame_setting = AFE_PORT_PCM_BITS_PER_FRAME_32;
++		break;
++	case 64:
++		pcm->frame_setting = AFE_PORT_PCM_BITS_PER_FRAME_64;
++		break;
++	case 128:
++		pcm->frame_setting = AFE_PORT_PCM_BITS_PER_FRAME_128;
++		break;
++	case 256:
++		pcm->frame_setting = AFE_PORT_PCM_BITS_PER_FRAME_256;
 +		break;
 +	default:
 +		return -EINVAL;
 +	}
 +
-+	return 0;
-+}
-+
-+static int q6pcm_set_tdm_slot(struct snd_soc_dai *dai, unsigned int tx_mask,
-+			      unsigned int rx_mask, int slots, int slot_width)
-+{
-+	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
-+	struct q6afe_pcm_cfg *pcm = &dai_data->port_config[dai->id].pcm_cfg;
-+
-+	if (!slots) {
-+		pcm->frame_bits = 0;
-+		return 0;
-+	}
-+
-+	/* 16, 32, 64, 128 or 256 bits per frame with 16-bit slots */
-+	if (slot_width != 16 || !is_power_of_2(slots) || slots > 16) {
-+		dev_err(dai->dev, "invalid slots %d with width %d\n",
-+			slots, slot_width);
-+		return -EINVAL;
-+	}
-+
-+	if ((tx_mask | rx_mask) & ~GENMASK(slots - 1, 0)) {
-+		dev_err(dai->dev, "invalid masks %#x/%#x for %d slots\n",
-+			tx_mask, rx_mask, slots);
-+		return -EINVAL;
-+	}
-+
-+	pcm->frame_bits = slots * slot_width;
++	pcm->pcm_cfg_minor_version = AFE_API_VERSION_PCM_CONFIG;
++	pcm->aux_mode = AFE_PORT_PCM_AUX_MODE_PCM;
++	if (cfg->sync_internal)
++		pcm->sync_src = AFE_PORT_PCM_SYNC_SRC_INTERNAL;
++	else
++		pcm->sync_src = AFE_PORT_PCM_SYNC_SRC_EXTERNAL;
++	pcm->quantype = AFE_PORT_PCM_LINEAR_NOPADDING;
++	pcm->ctrl_data_out_enable = AFE_PORT_PCM_CTRL_DATA_OE_DISABLE;
++	pcm->reserved = 0;
++	pcm->sample_rate = cfg->sample_rate;
++	pcm->bit_width = cfg->bit_width;
++	pcm->num_channels = cfg->num_channels;
++	for (i = 0; i < ARRAY_SIZE(pcm->slot_number_mapping); i++)
++		pcm->slot_number_mapping[i] = cfg->slot_mapping[i];
 +
 +	return 0;
 +}
++EXPORT_SYMBOL_GPL(q6afe_pcm_port_prepare);
 +
-+static int q6pcm_hw_params(struct snd_pcm_substream *substream,
-+			   struct snd_pcm_hw_params *params,
-+			   struct snd_soc_dai *dai)
-+{
-+	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
-+	struct q6afe_pcm_cfg *pcm = &dai_data->port_config[dai->id].pcm_cfg;
-+	unsigned int channels = params_channels(params);
-+	unsigned int mask, i;
-+
-+	if (params_width(params) != 16 || !pcm->frame_bits)
-+		return -EINVAL;
-+
-+	mask = snd_soc_dai_stream_tdm_mask_get(dai, substream->stream);
-+	if (!channels || channels > ARRAY_SIZE(pcm->slot_mapping) ||
-+	    channels > hweight32(mask)) {
-+		dev_err(dai->dev, "invalid slot mask %#x for %u channels\n",
-+			mask, channels);
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * ASoC defaults to all slots when no masks are specified. Use the
-+	 * first active slots in ascending order, one per channel.
-+	 */
-+	memset(pcm->slot_mapping, 0, sizeof(pcm->slot_mapping));
-+	for (i = 0; i < channels; i++) {
-+		pcm->slot_mapping[i] = __ffs(mask) + 1;
-+		mask &= mask - 1;
-+	}
-+
-+	pcm->bit_width = 16;
-+	pcm->sample_rate = params_rate(params);
-+	pcm->num_channels = channels;
-+
-+	return 0;
-+}
-+
- static int q6dma_set_channel_map(struct snd_soc_dai *dai,
- 				 unsigned int tx_num,
- 				 const unsigned int *tx_ch_mask,
-@@ -422,6 +515,15 @@ static int q6afe_dai_prepare(struct snd_pcm_substream *substream,
- 			return rc;
- 		}
+ /**
+  * q6afe_cdc_dma_port_prepare() - Prepare dma afe port.
+  *
+@@ -1850,6 +1994,11 @@ struct q6afe_port *q6afe_port_get_from_id(struct device *dev, int id)
+ 	case AFE_PORT_ID_INT6_MI2S_TX:
+ 		cfg_type = AFE_PARAM_ID_I2S_CONFIG;
  		break;
-+	case PRIMARY_PCM_RX ... SENARY_PCM_TX:
-+		rc = q6afe_pcm_port_prepare(dai_data->port[dai->id],
-+					    &dai_data->port_config[dai->id].pcm_cfg);
-+		if (rc < 0) {
-+			dev_err(dai->dev, "fail to prepare AFE port %x\n",
-+				dai->id);
-+			return rc;
-+		}
++	case AFE_PORT_ID_PRIMARY_PCM_RX ... AFE_PORT_ID_SECONDARY_PCM_TX:
++	case AFE_PORT_ID_TERTIARY_PCM_RX ... AFE_PORT_ID_QUATERNARY_PCM_TX:
++	case AFE_PORT_ID_QUINARY_PCM_RX ... AFE_PORT_ID_SENARY_PCM_TX:
++		cfg_type = AFE_PARAM_ID_PCM_CONFIG;
 +		break;
- 	case PRIMARY_TDM_RX_0 ... QUINARY_TDM_TX_7:
- 		q6afe_tdm_port_prepare(dai_data->port[dai->id],
- 					&dai_data->port_config[dai->id].tdm);
-@@ -487,6 +589,26 @@ static int q6slim_set_channel_map(struct snd_soc_dai *dai,
- 	return 0;
- }
+ 	case AFE_PORT_ID_PRIMARY_TDM_RX ... AFE_PORT_ID_QUINARY_TDM_TX_7:
+ 		cfg_type = AFE_PARAM_ID_TDM_CONFIG;
+ 		break;
+diff --git a/sound/soc/qcom/qdsp6/q6afe.h b/sound/soc/qcom/qdsp6/q6afe.h
+index 1ac70eb62857..846bbbd1635b 100644
+--- a/sound/soc/qcom/qdsp6/q6afe.h
++++ b/sound/soc/qcom/qdsp6/q6afe.h
+@@ -93,6 +93,10 @@
+ #define Q6AFE_LPASS_CLK_ID_QUIN_PCM_EBIT                          0x209
+ /* Clock ID for QUINARY PCM OSR  */
+ #define Q6AFE_LPASS_CLK_ID_QUI_PCM_OSR                            0x20A
++/* Clock ID for Senary PCM IBIT */
++#define Q6AFE_LPASS_CLK_ID_SEN_PCM_IBIT                           0x20B
++/* Clock ID for Senary PCM EBIT */
++#define Q6AFE_LPASS_CLK_ID_SEN_PCM_EBIT                           0x20C
  
-+static int q6afe_pcm_set_sysclk(struct snd_soc_dai *dai,
-+				int clk_id, unsigned int freq, int dir)
-+{
-+	struct q6afe_dai_data *dai_data = dev_get_drvdata(dai->dev);
-+	struct q6afe_port *port = dai_data->port[dai->id];
-+
-+	switch (clk_id) {
-+	case Q6AFE_LPASS_CLK_ID_PRI_PCM_IBIT ... Q6AFE_LPASS_CLK_ID_QUIN_PCM_EBIT:
-+	case Q6AFE_LPASS_CLK_ID_SEN_PCM_IBIT ... Q6AFE_LPASS_CLK_ID_SEN_PCM_EBIT:
-+	case Q6AFE_LPASS_CLK_ID_MCLK_1 ... Q6AFE_LPASS_CLK_ID_INT_MCLK_1:
-+	case Q6AFE_LPASS_CLK_ID_WSA_CORE_MCLK ... Q6AFE_LPASS_CLK_ID_VA_CORE_2X_MCLK:
-+		return q6afe_port_set_sysclk(port, clk_id,
-+					     Q6AFE_LPASS_CLK_ATTRIBUTE_COUPLE_NO,
-+					     Q6AFE_LPASS_CLK_ROOT_DEFAULT,
-+					     freq, dir);
-+	}
-+
-+	return -EINVAL;
-+}
-+
- static int q6afe_mi2s_set_sysclk(struct snd_soc_dai *dai,
- 		int clk_id, unsigned int freq, int dir)
- {
-@@ -545,6 +667,13 @@ static const struct snd_soc_dapm_route q6afe_dapm_routes[] = {
- 	{"Quinary MI2S Playback", NULL, "QUIN_MI2S_RX"},
- 	{"Senary MI2S Playback", NULL, "SEN_MI2S_RX"},
- 
-+	{"Primary PCM Playback", NULL, "PRI_PCM_RX"},
-+	{"Secondary PCM Playback", NULL, "SEC_PCM_RX"},
-+	{"Tertiary PCM Playback", NULL, "TERT_PCM_RX"},
-+	{"Quaternary PCM Playback", NULL, "QUAT_PCM_RX"},
-+	{"Quinary PCM Playback", NULL, "QUIN_PCM_RX"},
-+	{"Senary PCM Playback", NULL, "SEN_PCM_RX"},
-+
- 	{"Primary TDM0 Playback", NULL, "PRIMARY_TDM_RX_0"},
- 	{"Primary TDM1 Playback", NULL, "PRIMARY_TDM_RX_1"},
- 	{"Primary TDM2 Playback", NULL, "PRIMARY_TDM_RX_2"},
-@@ -642,6 +771,13 @@ static const struct snd_soc_dapm_route q6afe_dapm_routes[] = {
- 	{"QUIN_MI2S_TX", NULL, "Quinary MI2S Capture"},
- 	{"SEN_MI2S_TX", NULL, "Senary MI2S Capture"},
- 
-+	{"PRI_PCM_TX", NULL, "Primary PCM Capture"},
-+	{"SEC_PCM_TX", NULL, "Secondary PCM Capture"},
-+	{"TERT_PCM_TX", NULL, "Tertiary PCM Capture"},
-+	{"QUAT_PCM_TX", NULL, "Quaternary PCM Capture"},
-+	{"QUIN_PCM_TX", NULL, "Quinary PCM Capture"},
-+	{"SEN_PCM_TX", NULL, "Senary PCM Capture"},
-+
- 	{"WSA_CODEC_DMA_RX_0 Playback", NULL, "WSA_CODEC_DMA_RX_0"},
- 	{"WSA_CODEC_DMA_TX_0", NULL, "WSA_CODEC_DMA_TX_0 Capture"},
- 	{"WSA_CODEC_DMA_RX_1 Playback", NULL, "WSA_CODEC_DMA_RX_1"},
-@@ -744,6 +880,17 @@ static const struct snd_soc_dai_ops q6i2s_ops = {
- 	.set_sysclk		= q6afe_mi2s_set_sysclk,
+ /** Clock ID for Primary TDM IBIT */
+ #define Q6AFE_LPASS_CLK_ID_PRI_TDM_IBIT                           0x200
+@@ -182,6 +186,15 @@ struct q6afe_i2s_cfg {
+ 	int fmt;
  };
  
-+static const struct snd_soc_dai_ops q6pcm_ops = {
-+	.probe			= msm_dai_q6_dai_probe,
-+	.remove			= msm_dai_q6_dai_remove,
-+	.prepare		= q6afe_dai_prepare,
-+	.hw_params		= q6pcm_hw_params,
-+	.set_fmt		= q6pcm_set_fmt,
-+	.set_tdm_slot		= q6pcm_set_tdm_slot,
-+	.shutdown		= q6afe_dai_shutdown,
-+	.set_sysclk		= q6afe_pcm_set_sysclk,
++struct q6afe_pcm_cfg {
++	u16	num_channels;
++	u16	bit_width;
++	u32	sample_rate;
++	bool	sync_internal;	/* generate frame sync (and bit clock) */
++	u16	frame_bits;	/* bits per frame: 8, 16, 32, 64, 128 or 256 */
++	u16	slot_mapping[4];	/* 1-based slot of each channel */
 +};
 +
- static const struct snd_soc_dai_ops q6slim_ops = {
- 	.probe			= msm_dai_q6_dai_probe,
- 	.remove			= msm_dai_q6_dai_remove,
-@@ -816,6 +963,19 @@ static const struct snd_soc_dapm_widget q6afe_dai_widgets[] = {
- 	SND_SOC_DAPM_AIF_OUT("PRI_MI2S_TX", NULL,
- 						0, SND_SOC_NOPM, 0, 0),
- 
-+	SND_SOC_DAPM_AIF_IN("PRI_PCM_RX", NULL, 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_AIF_OUT("PRI_PCM_TX", NULL, 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_AIF_IN("SEC_PCM_RX", NULL, 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_AIF_OUT("SEC_PCM_TX", NULL, 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_AIF_IN("TERT_PCM_RX", NULL, 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_AIF_OUT("TERT_PCM_TX", NULL, 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_AIF_IN("QUAT_PCM_RX", NULL, 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_AIF_OUT("QUAT_PCM_TX", NULL, 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_AIF_IN("QUIN_PCM_RX", NULL, 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_AIF_OUT("QUIN_PCM_TX", NULL, 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_AIF_IN("SEN_PCM_RX", NULL, 0, SND_SOC_NOPM, 0, 0),
-+	SND_SOC_DAPM_AIF_OUT("SEN_PCM_TX", NULL, 0, SND_SOC_NOPM, 0, 0),
-+
- 	SND_SOC_DAPM_AIF_IN("PRIMARY_TDM_RX_0", NULL,
- 			     0, SND_SOC_NOPM, 0, 0),
- 	SND_SOC_DAPM_AIF_IN("PRIMARY_TDM_RX_1", NULL,
-@@ -1172,6 +1332,7 @@ static int q6afe_dai_dev_probe(struct platform_device *pdev)
- 	cfg.q6hdmi_ops = &q6hdmi_ops;
- 	cfg.q6slim_ops = &q6slim_ops;
- 	cfg.q6i2s_ops = &q6i2s_ops;
-+	cfg.q6pcm_ops = &q6pcm_ops;
- 	cfg.q6tdm_ops = &q6tdm_ops;
- 	cfg.q6dma_ops = &q6dma_ops;
- 	cfg.q6usb_ops = &q6afe_usb_ops;
-diff --git a/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c b/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c
-index 49902abf8d2d..60eb42231ade 100644
---- a/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c
-+++ b/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.c
-@@ -132,6 +132,38 @@
- 		.id = did,						\
- 	}
- 
-+#define Q6AFE_PCM_RX_DAI(pre, did, dname) {				\
-+		.playback = {						\
-+			.stream_name = pre" PCM Playback",	\
-+			.rates = SNDRV_PCM_RATE_8000 | SNDRV_PCM_RATE_16000 |\
-+				SNDRV_PCM_RATE_24000 | SNDRV_PCM_RATE_32000 |\
-+				SNDRV_PCM_RATE_48000,			\
-+			.formats = SNDRV_PCM_FMTBIT_S16_LE,		\
-+			.channels_min = 1,				\
-+			.channels_max = 4,				\
-+			.rate_min = 8000,				\
-+			.rate_max = 48000,				\
-+		},							\
-+		.name = dname,						\
-+		.id = did,						\
-+	}
-+
-+#define Q6AFE_PCM_TX_DAI(pre, did, dname) {				\
-+		.capture = {						\
-+			.stream_name = pre" PCM Capture",	\
-+			.rates = SNDRV_PCM_RATE_8000 | SNDRV_PCM_RATE_16000 |\
-+				SNDRV_PCM_RATE_24000 | SNDRV_PCM_RATE_32000 |\
-+				SNDRV_PCM_RATE_48000,			\
-+			.formats = SNDRV_PCM_FMTBIT_S16_LE,		\
-+			.channels_min = 1,				\
-+			.channels_max = 4,				\
-+			.rate_min = 8000,				\
-+			.rate_max = 48000,				\
-+		},							\
-+		.name = dname,						\
-+		.id = did,						\
-+	}
-+
- static struct snd_soc_dai_driver q6dsp_audio_fe_dais[] = {
- 	{
- 		.playback = {
-@@ -623,6 +655,18 @@ static struct snd_soc_dai_driver q6dsp_audio_fe_dais[] = {
- 	Q6AFE_TDM_CAP_DAI("AIF TX10", 10, AIF_TDM_TX_10),
- 	Q6AFE_TDM_CAP_DAI("AIF TX11", 11, AIF_TDM_TX_11),
- 	Q6AFE_TDM_CAP_DAI("AIF TX12", 12, AIF_TDM_TX_12),
-+	Q6AFE_PCM_RX_DAI("Primary", PRIMARY_PCM_RX, "PRI_PCM_RX"),
-+	Q6AFE_PCM_RX_DAI("Secondary", SECONDARY_PCM_RX, "SEC_PCM_RX"),
-+	Q6AFE_PCM_RX_DAI("Tertiary", TERTIARY_PCM_RX, "TERT_PCM_RX"),
-+	Q6AFE_PCM_RX_DAI("Quaternary", QUATERNARY_PCM_RX, "QUAT_PCM_RX"),
-+	Q6AFE_PCM_RX_DAI("Quinary", QUINARY_PCM_RX, "QUIN_PCM_RX"),
-+	Q6AFE_PCM_RX_DAI("Senary", SENARY_PCM_RX, "SEN_PCM_RX"),
-+	Q6AFE_PCM_TX_DAI("Primary", PRIMARY_PCM_TX, "PRI_PCM_TX"),
-+	Q6AFE_PCM_TX_DAI("Secondary", SECONDARY_PCM_TX, "SEC_PCM_TX"),
-+	Q6AFE_PCM_TX_DAI("Tertiary", TERTIARY_PCM_TX, "TERT_PCM_TX"),
-+	Q6AFE_PCM_TX_DAI("Quaternary", QUATERNARY_PCM_TX, "QUAT_PCM_TX"),
-+	Q6AFE_PCM_TX_DAI("Quinary", QUINARY_PCM_TX, "QUIN_PCM_TX"),
-+	Q6AFE_PCM_TX_DAI("Senary", SENARY_PCM_TX, "SEN_PCM_TX"),
- 	Q6AFE_TDM_PB_DAI("Primary", 0, PRIMARY_TDM_RX_0),
- 	Q6AFE_TDM_PB_DAI("Primary", 1, PRIMARY_TDM_RX_1),
- 	Q6AFE_TDM_PB_DAI("Primary", 2, PRIMARY_TDM_RX_2),
-@@ -781,6 +825,9 @@ struct snd_soc_dai_driver *q6dsp_audio_ports_set_config(struct device *dev,
- 		case AIF_MI2S_RX_0 ... AIF_MI2S_TX_12:
- 			q6dsp_audio_fe_dais[i].ops = cfg->q6i2s_ops;
- 			break;
-+		case PRIMARY_PCM_RX ... SENARY_PCM_TX:
-+			q6dsp_audio_fe_dais[i].ops = cfg->q6pcm_ops;
-+			break;
- 		case PRIMARY_TDM_RX_0 ... QUINARY_TDM_TX_7:
- 		case AIF_TDM_RX_0 ... AIF_TDM_TX_12:
- 			q6dsp_audio_fe_dais[i].ops = cfg->q6tdm_ops;
-diff --git a/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.h b/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.h
-index d8dde6dd0aca..a20779c115db 100644
---- a/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.h
-+++ b/sound/soc/qcom/qdsp6/q6dsp-lpass-ports.h
-@@ -9,6 +9,7 @@ struct q6dsp_audio_port_dai_driver_config {
- 	const struct snd_soc_dai_ops *q6hdmi_ops;
- 	const struct snd_soc_dai_ops *q6slim_ops;
- 	const struct snd_soc_dai_ops *q6i2s_ops;
-+	const struct snd_soc_dai_ops *q6pcm_ops;
- 	const struct snd_soc_dai_ops *q6tdm_ops;
- 	const struct snd_soc_dai_ops *q6dma_ops;
- 	const struct snd_soc_dai_ops *q6usb_ops;
+ struct q6afe_tdm_cfg {
+ 	u16	num_channels;
+ 	u32	sample_rate;
+@@ -239,6 +252,7 @@ struct q6afe_port_config {
+ 	struct q6afe_hdmi_cfg hdmi;
+ 	struct q6afe_slim_cfg slim;
+ 	struct q6afe_i2s_cfg i2s_cfg;
++	struct q6afe_pcm_cfg pcm_cfg;
+ 	struct q6afe_tdm_cfg tdm;
+ 	struct q6afe_cdc_dma_cfg dma_cfg;
+ 	struct q6afe_usb_cfg usb_audio;
+@@ -258,6 +272,7 @@ void q6afe_hdmi_port_prepare(struct q6afe_port *port,
+ void q6afe_slim_port_prepare(struct q6afe_port *port,
+ 			  struct q6afe_slim_cfg *cfg);
+ int q6afe_i2s_port_prepare(struct q6afe_port *port, struct q6afe_i2s_cfg *cfg);
++int q6afe_pcm_port_prepare(struct q6afe_port *port, struct q6afe_pcm_cfg *cfg);
+ void q6afe_tdm_port_prepare(struct q6afe_port *port, struct q6afe_tdm_cfg *cfg);
+ void q6afe_cdc_dma_port_prepare(struct q6afe_port *port,
+ 				struct q6afe_cdc_dma_cfg *cfg);
 
 -- 
 2.56.1
