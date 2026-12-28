@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798420289;
-	b=BtUrXsQh5aTKLFrEZ7E9rj8pYDYlkYqO+wdogSaw99Ysjmt1tP4KfSa1duL6eZ6E5Gwf
-	 Bo37n7DpO7iyUvxlqSEyoagg41nHq/1XqzpzpWcFXFKwQhPekm9ImMhgzn3Bw1yiTSggf
-	 2oJpE+d1094rShfwRYIDjjUp+HPqeJmY181/J6lie5lNV0swITm3uyBydKi9bl/k+3+RF
-	 k0Vf9FeSdd7rPYeYhBG9YHXGWViZK99aUefIDnaO5o5JAQz6KwSFqRtizrmryxI9/azCJ
-	 RfY9Dx+kywMekwbNwIyEJS9+19lYOvNIunNuoHFJEzluJ9mBhCSv+5gH1eUvA6EIEZw==
+	t=1798420616;
+	b=39dogUmxwXo80CA+gnJAiVJiTiGqddr8w5Rfy3nfuXBjLKpoy2KKDl9osfzzxSLtjF4E
+	 6SAbqOXjR+1bg+zpCnxldzlduZLAtxKzupQ0buImO9cOqalGk+IA1hiyfs0lDB6hISKql
+	 heIMCd9vjci01DGaVH8cJdGqi1mdngE4RgAd84I0WpE8d61S1W9XtIoFb7AaaobPw6FLF
+	 yerba8kBJWs6Q9YbV3Qz1B9OSJc62UoRp80ikprY81KtzS8eWlDjJXl43TJ0sVYhN3ay5
+	 6swvVlqFwLLDqz4M3fgFBKp/Z3rTZY8ZDh5QeGowjgKxAVahSae/XViqk+0wgYmHl0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798420289;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
-	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
-	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=wtHsviIapJnWZX/omuvt/ZRpTvT564nC0MxbixP9g9U=;
-	b=ITIrkQqs0bj/eFg+qLbKPTxS6lfDum1DpODLLLAEhR2cfiI+U3Ef7hAQzB9x2UNmTrXn
-	 PN2FVCr2MorpuI4tBPECKtHpI5/FTqgqOqIE3awHOq96MWyazcIDb0m+lq856zad9grdC
-	 awDJoCPxl0LeFf7DXe4aN1KDCqXBbzliGEE4OA4In6NqH0Okm3lWlsQE2Y+/cuzwTa+2w
-	 oUdQSlBBrCFsc4J3JjMzMw5ukqK5evCFhsU4RzgZTRM4MApPGbR1WrWV0mN7Lvyx3vOa7
-	 a55yADEhh0KIlkl+9PnLHX+acEn3iBpx3rctywZTGd9UmkFw587SHC/RMbM9ogXyiMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798420616;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=XVkRxiFajSzAxeh1FuA80agHkePje1NDyPNAV5myqig=;
+	b=oA47VZwsOUvNW3XacC0L3fg+5jjyarygQp9ndyT9w4c9eop9aHutoo3LWtZ5+avkHvo4
+	 /aQccmFOrBKu5YDxM91ocx/7JOvG5ThNGGuzppUXL98otVBjTQTB/sSEIAW9neF5zO9+F
+	 MsKpYUxWvHDfBgt3rOirVXUe+sOIKm6xBWOWlREIfO3SLqQ4MpwWSK+f/1ijUrXCs84qP
+	 myKMjd/vIwwmwXCMQfRx35tpIz9Sewg5RqnXRmqIJs/K48nC22zIxNpW0t83wxsYFY7PT
+	 IxOkzqgJlxlVCdI0Hgl3m+/MC8uHuKHBgUlxBEY/rsX/gGf9vANlw+8DCw2kfDYcjxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=isoftstone.com;
-	spf=pass smtp.mailfrom=isoftstone.com;
-	arc=none smtp.remote-ip=219.143.121.9
-Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.202
+Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F7D2606A31F;
-	Mon, 28 Dec 2026 01:11:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F7D2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
-Received: from ldzh.. (unknown [221.226.109.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jyJFT49W1zc68;
-	Mon, 28 Dec 2026 09:11:25 +0800 (CST)
-From: Daolong Zhang <dlzhangak@isoftstone.com>
-To: Xiubo Li <xiubo.li@clyso.com>,
-	Peng Yong <ppyy@pubyun.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Daolong Zhang <dlzhangak@isoftstone.com>
-Subject: Re: [PATCH] ceph: drop failed writeback folios and report wb errors on close()
-Date: Mon, 28 Dec 2026 09:11:25 +0800
-X-Mailer: git-send-email 2.48.1
-In-Reply-To: <20261224072036.3448433-1-dlzhangak@isoftstone.com>
-References: <20261224072036.3448433-1-dlzhangak@isoftstone.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4048E606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 01:16:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4048E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-5803be34d75so1923962b6e.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 17:16:56 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798420615; x=1799025415;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XVkRxiFajSzAxeh1FuA80agHkePje1NDyPNAV5myqig=;
+        b=v+TumR4gqWYT25iZ3/KhO5W2lfoBlxgUV+yFE4xeQbSnVxzGc8avTDm5DvVngwZnqR
+         cURzFeOiwPQ4cIrfJs4bPMbzqdpN3zJ/jYj3BKCEJ0jrRqE2I2EvnU8ewCmTwiGsUssa
+         BX8wC8pbq7mxr+sC+nE52BiauEUV+XUrajv2OR2LuTg/8V03Ip60bKS+z+nhMp4F3KXg
+         EPaUDKClzV7+OEqSPDZCVGphGjeZGdBKjS2kbABRqM9OBxbTiS8kxJYfWELdPaqcenQk
+         Rerl5Z1f6M1olEqdDYaXylhC6sGL5uP8MrEW3ypPG/wm5X1mRXMEaOF+FpIkFn7qBYPr
+         CJAA==
+X-Forwarded-Encrypted: i=1; AL+hErG0HCiUXEO9sYdCMfJD4O1XS21S8ltqNYRdhQvkEZa7eNWLWQwJHnL0J7xiHDfCjrKGt2YcXY89jrpe0I0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG8jTz1PVuzGa5fYHpvxDrkzbpWEaWImZVGw8YJbfMhYjmvy4Zx
+	H3uBEmtrBnKgNfJZOk6B4/yAk1jERkHPYkV2IorR8LIalPo24uR4sOfAkc3s1ZgS88pq/F8w8JQ
+	+tjNzkPmulQ67H8uluZwXHkImOt5yJSj3nviVjwaLZzpvm6K4wbuZkO1gwZM=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,54 +58,239 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TLS: YES
-X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
-X-SOURCE-IP: 221.226.109.28 unknown Mon, 28 Dec 2026 09:11:25 +0800
-X-FangMail-Miltered: at fangwg01 with ID 6B31B73D.004 by FangMail milter!
-X-FangMail-Envelope: 1798420285/4jyJFT49W1zc68/6B31B73D.004/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
-X-FangMail-Bounce-Flag: 1798420285.6B31B73D.004
-X-FangMail-Outinfo: 1798420285/6B31B73D.004/4jyJFT49W1zc68/dlzhangak@isoftstone.com/1
-X-CLEAN: YES
-Message-Id: <1798420285.6B31B73D.004.4jyJFT49W1zc68@fangwg01>
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B31B73D.004/4jyJFT49W1zc68
+X-Received: by 2002:a05:6808:10cc:b0:588:9171:c770 with SMTP id
+ 5614622812f47-5899dccf411mr15538343b6e.34.1798420615280; Sun, 27 Dec 2026
+ 17:16:55 -0800 (PST)
+Date: Sun, 27 Dec 2026 17:16:55 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b31b887.4c78ddbf.218105.0011.GAE@google.com>
+Subject: [syzbot] [media?] KASAN: slab-out-of-bounds Read in __dynamic_dev_dbg
+From: syzbot <syzbot+38c91c605283b2f986a2@syzkaller.appspotmail.com>
+To: dakr@kernel.org, driver-core@lists.linux.dev, gregkh@linuxfoundation.org, 
+	johan@kernel.org, linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+	mchehab+huawei@kernel.org, rafael@kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Xiubo, Peng Yong,
+Hello,
 
-Thank you both for the thorough testing and review!
+syzbot found the following issue on:
 
-1. Dropping ceph_flush() (.flush):
+HEAD commit:    742bc5bf1c12 Add linux-next specific files for 20261221
+git tree:       linux-next
+console+strace: https://syzkaller.appspot.com/x/log.txt?x=16ad7fbb580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=6f08896d5db00402
+dashboard link: https://syzkaller.appspot.com/bug?extid=38c91c605283b2f986a2
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=14df40ed580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1300d8ed580000
 
-I agree with dropping the .flush change completely.  As you both pointed
-out, calling filemap_check_wb_err() without setting ERRSEQ_SEEN poisons
-subsequent unrelated open()+close() sequences forever, while setting
-ERRSEQ_SEEN inside .flush can consume undelivered writeback errors on
-VFS paths that discard .flush's return value (close_files(), do_dup2(),
-do_close_on_exec()).  With ceph_fsync() properly preserving writeback
-errors, sticking to the standard Linux VFS contract of reporting
-writeback errors via fsync() is the right approach.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/3ecc00009d0a/disk-742bc5bf.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/06d6da7a16d3/vmlinux-742bc5bf.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/cf64bb1f3739/bzImage-742bc5bf.xz
 
-2. Keeping RAM folios intact on writeback error (aligning with iomap):
+The issue was bisected by AI to:
 
-Xiubo's reference to commit e9c3a8e820ed ("iomap: don't invalidate
-folios after writeback errors") is very convincing.  Dropping RAM folios
-on writeback failure unexpectedly reverts MAP_SHARED contents and breaks
-recovery-by-redirty semantics, and even skipping folio_mapped() still
-leaves inconsistent behavior for pages mapped or redirtied afterward.
-So I agree we should NOT drop RAM page cache folios on writeback errors
-and instead keep CephFS consistent with iomap/ext4/other Linux
-filesystems.
+commit 60f0618d157b8c8bf1d09d4a6e10070a0b580160
+Author: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+Date:   Mon Jun 14 08:43:24 2021 +0000
 
-3. Invalidating local FS-Cache (-o fsc) on writeback failure:
+    media: dvb-core: frontend: make GET/SET safer
 
-Unlike RAM page cache, local fscache is populated before the OSD reply
-arrives and can keep serving unwritten data persistently even across
-close()/open() and page cache eviction.  If you agree, I can drop this
-patch and instead send a small, focused standalone patch (rebased on
-latest ceph-client/testing) that calls ceph_fscache_invalidate(inode,
-false) on writeback failure in writepages_finish() and
-write_folio_nounlock().
+reasoning:      https://syzkaller.appspot.com/ai_job?id=f1b18524-4898-4eae-93a6-c2543552b624
 
-Best regards,
-Daolong
+AI-generated root cause summary:
+In `dtv_property_process_get()`
+(`drivers/media/dvb-core/dvb_frontend.c:1595-1598`), a `dev_dbg()` call prints
+`tvp->u.buffer.data` using `%*ph` with the raw, userspace-controlled
+`tvp->u.buffer.len` instead of the sanitized local variable `len`. For scalar
+properties (e.g., `DTV_FREQUENCY` through `DTV_LNA`), the function writes only
+`tvp->u.data` and leaves `tvp->u.buffer.len` untouched from the
+`memdup_array_user()` copy. `hex_string()` (`lib/vsprintf.c:1203-1219`) caps
+positive widths at 64 bytes, which exceeds the 60 bytes (native `struct
+dtv_property`, 76 bytes) or 56 bytes (compat `struct compat_dtv_property`, 72
+bytes) remaining from `u.buffer.data` (offset 16) to the end of the struct. When
+triggered on the last element of the `tvp` array, this causes a 4-byte (native)
+or 8-byte (compat) slab-out-of-bounds read past the end of the allocated buffer.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=38c91c605283b2f986a2
+
+AI patch candidate, your feedback is welcome:
+media: dvb-core: fix OOB read in dtv_property_process_get() debug log
+https://lore.kernel.org/all/ccfa5273-c8d1-4df7-a35c-1fe559a3eb39@mail.kernel.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+38c91c605283b2f986a2@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 60f0618d157b ("media: dvb-core: frontend: make GET/SET safer")
+
+i2c i2c-0: dvb_get_property: properties.num = 5
+i2c i2c-0: dvb_get_property: properties.props = 0000200000000a80
+i2c i2c-0: dtv_property_process_get: GET cmd 0x00000016 (DTV_ISDBT_SB_SEGMENT_COUNT) len 0: 
+i2c i2c-0: dtv_property_process_get: GET cmd 0x0000002f (DTV_ATSCMH_NOG) len 32: 00 00 00 00 62 1c 77 14 53 7e 2f bd d5 75 6c d0 01 fb e9 6f 40 06 23 42 7d 72 df 4b e9 7a 4b a5
+i2c i2c-0: dtv_property_process_get: GET cmd 0x00000031 (DTV_ATSCMH_SGN) len 0: 
+i2c i2c-0: dtv_property_process_get: GET cmd 0x0000002b (DTV_DVBT2_PLP_ID_LEGACY) len 0: 
+==================================================================
+BUG: KASAN: slab-out-of-bounds in hex_string+0x419/0x520 lib/vsprintf.c:1215
+Read of size 1 at addr ffff88807f1d517c by task syz-executor338/5663
+
+CPU: 1 UID: 0 PID: 5663 Comm: syz-executor338 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_address_description+0x55/0x1e0 mm/kasan/report.c:378
+ print_report+0x58/0x70 mm/kasan/report.c:482
+ kasan_report+0x117/0x150 mm/kasan/report.c:595
+ hex_string+0x419/0x520 lib/vsprintf.c:1215
+ pointer+0x38a/0xe10 lib/vsprintf.c:2554
+ vsnprintf+0x626/0xef0 lib/vsprintf.c:2959
+ va_format lib/vsprintf.c:1731 [inline]
+ pointer+0x971/0xe10 lib/vsprintf.c:2583
+ vsnprintf+0x626/0xef0 lib/vsprintf.c:2959
+ vscnprintf+0x41/0x90 lib/vsprintf.c:3024
+ printk_sprint+0x31/0x480 kernel/printk/printk.c:2222
+ vprintk_store+0x74f/0xd90 kernel/printk/printk.c:2364
+ vprintk_emit+0x192/0x5f0 kernel/printk/printk.c:2455
+ dev_vprintk_emit+0x338/0x400 drivers/base/core.c:5024
+ dev_printk_emit+0xee/0x140 drivers/base/core.c:5035
+ __dynamic_dev_dbg+0x211/0x2e0 lib/dynamic_debug.c:952
+ dtv_property_process_get+0x4263/0x4480 drivers/media/dvb-core/dvb_frontend.c:1595
+ dvb_get_property drivers/media/dvb-core/dvb_frontend.c:2397 [inline]
+ dvb_frontend_handle_ioctl drivers/media/dvb-core/dvb_frontend.c:2478 [inline]
+ dvb_frontend_do_ioctl+0x1d27/0x4290 drivers/media/dvb-core/dvb_frontend.c:2101
+ dvb_usercopy+0x199/0x2e0 drivers/media/dvb-core/dvbdev.c:996
+ dvb_frontend_ioctl+0x59/0x80 drivers/media/dvb-core/dvb_frontend.c:2115
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x00007fbb1a6c1309
+Code: c0 79 93 eb d5 48 8d 7c 1d 00 eb 99 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffc4cbc2048 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007fbb1a6c1309
+RDX: 0000200000000c00 RSI: 0000000080106f53 RDI: 0000000000000004
+RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000006
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 0000000000000000 R14: 00007fbb1a753c40 R15: 0000000000000002
+ </TASK>
+
+Allocated by task 5663:
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ poison_kmalloc_redzone mm/kasan/common.c:412 [inline]
+ __kasan_kmalloc+0x93/0xb0 mm/kasan/common.c:429
+ kasan_kmalloc include/linux/kasan.h:268 [inline]
+ __do_kmalloc_node mm/slub.c:5601 [inline]
+ __kmalloc_node_track_caller_noprof+0x4af/0x720 mm/slub.c:5732
+ memdup_user+0x2b/0xd0 mm/util.c:221
+ memdup_array_user include/linux/string.h:51 [inline]
+ dvb_get_property drivers/media/dvb-core/dvb_frontend.c:2380 [inline]
+ dvb_frontend_handle_ioctl drivers/media/dvb-core/dvb_frontend.c:2478 [inline]
+ dvb_frontend_do_ioctl+0x11a6/0x4290 drivers/media/dvb-core/dvb_frontend.c:2101
+ dvb_usercopy+0x199/0x2e0 drivers/media/dvb-core/dvbdev.c:996
+ dvb_frontend_ioctl+0x59/0x80 drivers/media/dvb-core/dvb_frontend.c:2115
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+The buggy address belongs to the object at ffff88807f1d5000
+ which belongs to the cache kmalloc-512 of size 512
+The buggy address is located 0 bytes to the right of
+ allocated 380-byte region [ffff88807f1d5000, ffff88807f1d517c)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff88807f1d6800 pfn:0x7f1d4
+head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+flags: 0xfff00000000240(workingset|head|node=0|zone=1|lastcpupid=0x7ff)
+page_type: f5(slab)
+raw: 00fff00000000240 ffff88801cc41c80 ffff88801cc407c8 ffffea000075e510
+raw: ffff88807f1d6800 000000000010000f 00000000f5000000 0000000000000000
+head: 00fff00000000240 ffff88801cc41c80 ffff88801cc407c8 ffffea000075e510
+head: ffff88807f1d6800 000000000010000f 00000000f5000000 0000000000000000
+head: 00fff00000000002 ffffffffffffff01 00000000ffffffff 00000000ffffffff
+head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000004
+page dumped because: kasan: bad access detected
+page_owner tracks the page as allocated
+page last allocated via order 2, migratetype Unmovable, gfp_mask 0xd2040(__GFP_IO|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5010, tgid 5010 (S10udev), ts 22923864646
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1893
+ prep_new_page+0x22/0xb0 mm/page_alloc.c:1901
+ get_page_from_freelist+0x2529/0x2570 mm/page_alloc.c:4030
+ __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5577
+ alloc_slab_page mm/slub.c:3432 [inline]
+ allocate_slab+0x7d/0x5e0 mm/slub.c:3547
+ new_slab mm/slub.c:3598 [inline]
+ refill_objects+0x339/0x3e0 mm/slub.c:7632
+ refill_sheaf mm/slub.c:2962 [inline]
+ __pcs_replace_empty_main+0x2d2/0x6c0 mm/slub.c:4871
+ alloc_from_pcs mm/slub.c:4947 [inline]
+ slab_alloc_node mm/slub.c:5081 [inline]
+ __do_kmalloc_node mm/slub.c:5600 [inline]
+ __kmalloc_noprof+0x47e/0x720 mm/slub.c:5626
+ _kmalloc_noprof include/linux/slab.h:988 [inline]
+ _kzalloc_noprof include/linux/slab.h:1305 [inline]
+ tomoyo_init_log+0x1a6b/0x1f60 security/tomoyo/audit.c:273
+ tomoyo_supervisor+0x35f/0x1550 security/tomoyo/common.c:2233
+ tomoyo_audit_path_number_log security/tomoyo/file.c:239 [inline]
+ tomoyo_path_number_perm+0x463/0x5f0 security/tomoyo/file.c:739
+ security_file_ioctl+0xc3/0x2a0 security/security.c:2567
+ __do_sys_ioctl fs/ioctl.c:598 [inline]
+ __se_sys_ioctl+0x47/0x170 fs/ioctl.c:590
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+page last free pid 1 tgid 1 ts 20504988723 stack trace:
+ reset_page_owner include/linux/page_owner.h:26 [inline]
+ __free_pages_prepare mm/page_alloc.c:1435 [inline]
+ free_pages_prepare+0x9eb/0xaf0 mm/page_alloc.c:1480
+ __free_contig_range_common+0x174/0x340 mm/page_alloc.c:7230
+ destroy_args+0x4e5/0x570 mm/debug_vm_pgtable.c:993
+ debug_vm_pgtable+0x3f8/0x410 mm/debug_vm_pgtable.c:1368
+ do_one_initcall+0x1e5/0x720 init/main.c:1424
+ do_initcall_level+0x10a/0x1a0 init/main.c:1486
+ do_initcalls+0x70/0xe0 init/main.c:1502
+ kernel_init_freeable+0x29d/0x3e0 init/main.c:1740
+ kernel_init+0x22/0x1d0 init/main.c:1630
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Memory state around the buggy address:
+ ffff88807f1d5000: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ ffff88807f1d5080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+>ffff88807f1d5100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 04
+                                                                ^
+ ffff88807f1d5180: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+ ffff88807f1d5200: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
+==================================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
