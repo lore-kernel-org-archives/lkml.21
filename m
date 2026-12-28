@@ -1,54 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798450964;
-	b=jqIlxvB04i4QW7ojmiwsIin297Tw3H4vmdZzBq6kl4TVDxpKkoxJ7I0sLVYXeltj7YNo
-	 NICssf8mJpaKI44rp9fN/xGWgmktQtPQI7fPVEIaqq/jW2exnPLtwsLJ15xIo1ZIPYeQf
-	 AqpcU8/fDxmnG9NHJiQKjGT0QfAO7C5yykk93nQ3JURZICbflQ21ip73hqVCD2GIQBP4+
-	 yeFaZ27R/idyT6mwF6H7Hy+Uv9evVlHL5OpiiptqPnIClwkR523l9ClpeYtdFWGiPiY+B
-	 5R0Gdk7Tu2G5TLQyCrEK0J6NTW58LO8n8+wxoipA3RwXCZjYaD09qHQslfRkANQtXOA==
+	t=1798451009;
+	b=luXkyKlWdLZPaFGgEQKE9SJLVfo9YCTndEsGLFUIIvE/YZz0Dd8/+bdjRgHa6sgl3fy4
+	 7HLzShTIIbch1EFuQBT2LI/VC0PwbO2DrOapEAkYWEYGizkL1sh4/xIjYKKIti/sCLHTp
+	 oR5cJ3JKUU1Kcnb/Nl1NYfyBZOTuhwtNPtDQvkZWE30LbRlRn4IvKK7ytCFu1rKPabHzi
+	 f0eU7SMPq7rM10TN/WMbW3J2iXYEuuNIWoQUb247nKS4xiTr1CbkLwWpzBu9mtnHpiYqn
+	 VceTU7t/4eMEQwm1XWmf8cg4tlk9pKA/fU6dGORPWMyg+z3A7u+gHVazJfpWmSmCdJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798450964;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=r5rPQ9wT/JTBhKq/C5SHBS+TzYysQ5aDw0JCE5blAz0=;
-	b=B40qEI6lAxvJ6TADhcMmoFJnrC39D1yUtp5XPaM2XoXPO54Jx39SBBbF4lvhGC+nXwK8
-	 uIY+DgrKQS9UdQs2j9Zg8T8kMLESKJc+QQXRtYUZjyLokVYsBaoBCWBy919F+W+06WK6f
-	 jKY6PmYgydE2TZmPQJ9AKEUf8nwdvX1iM+oZzf2k337qMgoGazwe+846Zy6OkEe+r7p6j
-	 rPbU4nrpvd3gRek5EHZn3/EU8wDYzNLJIJNQlihnShqxS8D4I2X9YwrQLbknDi9mCtEIT
-	 w5qAxmLDvu9aG1DVRrT6nzVYbFhMrVnbQ/lwOBZH87Ei5HDDCrd9eHZkNrH9uK/qbAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798451009;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3xWINit0Wl+WN/OLOW2VKCn0ThIjooHVhvujGCsn4iM=;
+	b=KtTBMe+U0HjBH3M1h0ciz3eLb3/OCUzDo8cbVuAzeWclTlRXwN9s3Tqpp3AsB7AErGvs
+	 k0JCeZpqbla3Wa0dl1UhkS+YcXXiAa9l1uisW08YbIgj9j7L+za7ncuJThQdkZi7Nlxy1
+	 V8lFVcBHFEA4CwPksQs8V+OJEjDUpnTa+0B8tqkGTUFBntGGD38nNdL3LRZASKXXBiQpY
+	 GiKoTjIIIq6r+GBCADbyORuWTb8j5apiaka/UzvaHorrdnu8ewPEapwij80nd4ySLj4zE
+	 96uFFfYuvu/4BLl3Uu1QV/Dn37fsXLfXwqfEybdlwc/eluRgaSoE7bSW1jBZC+kBWJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=M67wAdHG;
+	arc=none smtp.remote-ip=162.62.58.211
+Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40BAA606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:42:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40BAA606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4e937c5bd4fso2896692b6e.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 01:42:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798450963; x=1799055763;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r5rPQ9wT/JTBhKq/C5SHBS+TzYysQ5aDw0JCE5blAz0=;
-        b=ezY6NZsXyQIfh1wtHI2nZJBpTyAdVc3+GWRsjx7T13J1KeSbz/sqfyeIDqb7JQH8h6
-         3I34crl9kXfrir6HX0BE3l4kpCRWNbDiTmplHz79eksQNDWf5YRYTtoh9xS3Hpe2r2JO
-         1+VQ7g7hrBcEX03f49220hwkdwvIPEUvVb0frmOT5WCv7QbejjkvPWJ2ZiN08kvjt62R
-         MyF/8AQ2cEzYVbW2G+N/m2Imaik+kjlE1aa73ePQtcJ+cLQtwx5cQ93Dkiptm6mxxpS/
-         KvK3LeOzjZD//0Git1x8/3yYPjxMhILAY0PlOdwbxnd4K+hhnryADE2k9SYMMypmXgs0
-         wXFw==
-X-Forwarded-Encrypted: i=1; AL+hErGX5qKyhKRvULR8FwPAx1Z7wucyBHnjArGJSULSaUgXDNzIVDGMawiKZUBhSM0KRNXjCnfynJ3uYG7Vos8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnc0QEC350aRD4R/t6vFBtw8E+KXDrMothOvkLTPTRSutaxlVL
-	Rwf6+BzcVzypScf52lFHNh7gB+d9V+ZcRKwKn0LGUWLreVA7U/NS6e6LSKgfgwKnv/LyFSNIcRp
-	+Vxo6UuHILfhuM/iasbS/49Fsf6DeP3FEXNPaqMEUFLJZlNJ7bi5t+4CK69M=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 217A4606A31F;
+	Mon, 28 Dec 2026 09:43:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 217A4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=M67wAdHG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798451003; bh=3xWINit0Wl+WN/OLOW2VKCn0ThIjooHVhvujGCsn4iM=;
+	h=From:To:Cc:Subject:Date;
+	b=M67wAdHGhWmfqwew27eD6efNWKgh7Kv750T9exGrBjmSCsCbiJhF379HS1GF9zc9f
+	 teP6K4JLSwdRIt2+9a2HTmacAQxEAzf0hE40GE/j7via9TIA2Iudboqryfx7amdIhk
+	 bvTY19e6WNAF+uBCUwUz44/niPVwJitslF7ECDI8=
+Received: from server36.. ([2001:da8:b000:6213:fa3e:acc2:1112:d8e8])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id AD42C234; Mon, 28 Dec 2026 17:43:20 +0800
+X-QQ-mid: xmsmtpt1798451000twmp6kavj
+Message-ID: <tencent_E21C57DD858C7ED1CF68B799923239DFF107@qq.com>
+X-QQ-XMAILINFO: Npb+f4q7yCDRhKv1OSG0j8emqbnhg5smxD/4GGNZQvgk+INYuq+tbK+rqgCUGf
+	 4O3xAZUezxkUsWRCcfoWqDvgLqYgC5hmjDAZxXFvk1OE2MYMwMYRylbtP6vLUZ6wa/0DVHL5bblO
+	 l+tCga7rDr4NU13GqWZgJBFFSaZ/YjISPZcS4VXopiqUsoLIwqZ5V7OfMIeT5kYA0WPSXolsimKk
+	 Kkgjc0sBY9MimTNzktpcVAbnM+YmHyAUBdNOmxZBtzUESaS+ZcDi3lHKpluEdq5bSSxVSwmnRZk6
+	 CBx+Pbtnzi8CHLo44hGf26CF/637ZpHwxzdCr8HotcgEf0Pp739pK9x0d9ecEtI8UonIva0M/gr3
+	 Aoct0/I50QZyd4plva1iRtcYf4tVt2Zb9/nMtx8syB4ea3wjQbaSMYxIOXj7hVkQYyBuAIp3aIhP
+	 Rklg347iKyo1moIhcU33nVeBCgwex7X+TSDyhSiQ0D7JyrX/OkLyer8H68Q8dFoBCKkVmnR6qTIF
+	 WuuaA9mkMm3qudPQklrv96tyOu9r2Lw7JPDRdSVgqgJE2t4O9RVfLURLiDuQfHarPvRR34cQ1j9H
+	 woOqBLyqGancyrqX6c17pFCeJtM/rjsy3UuHoSX079hejjVAIwQkmrlOHk8LkByvihiu1iIK8gIH
+	 FO8ZsA28bA4rxD1SX6A9AF4Ah+QDR57vl/HkEB6JUFo9nhUnkB8yB18c1g/WgInwM3kUkOwyQED5
+	 rOD6OzmgeOi1HnRP52BsYcOR9mNKM2TLP0zKmTdzHFE1ycwjRc/MBhhTpy9K4vT62vOkfMu07Ka+
+	 92qjO3t19dIFicnIhHxKi5fJkchlA6TbqWBCi94mOIEimIns2YSSkB6ZAJjHJ8YCo7r7NP6tIQok
+	 7HnvD4gfk/Dc11WyMEa9a5PYiw+257hYM2GSasmbJq5Z1Gvi5/ydltFsLB4UqvEWTCbNBoLkF1Zc
+	 zY8yitoVg6qV1UJXGHY6muEX0wlM1KzqS7cO4fqKuWDRhbUaA1tJ+se936sH3L9WVHT48bvTMJMA
+	 mBVoaDisbMXTLWzlkzWXnxa9609AQNAdWNz3HKVHNNOUtnPo4zL/6Vjfvty1OqZfyns92MkIyx53
+	 IhNDEK
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+From: Syh-Xiong <1850029304@qq.com>
+To: brauner@kernel.org
+Cc: ptikhomirov@virtuozzo.com,
+	alexander@mihalicyn.com,
+	linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH v2] nsproxy: fix pidfd setns() TOCTOU between access check and snapshot
+Date: Mon, 28 Dec 2026 17:43:17 +0800
+X-OQ-MSGID: <20261228094317.41879-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,142 +80,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:350b:b0:583:3349:d687 with SMTP id
- 5614622812f47-5899e2afdcfmr16076708b6e.48.1798450963273; Mon, 28 Dec 2026
- 01:42:43 -0800 (PST)
-Date: Mon, 28 Dec 2026 01:42:43 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b322f13.4c78ddbf.218105.0013.GAE@google.com>
-Subject: [syzbot] [wireless?] KASAN: null-ptr-deref Read in trace_event_raw_event_rdev_set_monitor_channel
-From: syzbot <syzbot+4b6540aac4dbf45801ba@syzkaller.appspotmail.com>
-To: johannes.berg@intel.com, johannes@sipsolutions.net, 
-	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, nbd@nbd.name, 
-	netdev@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+validate_nsset() checks access to the target task with
+ptrace_may_access() and then snapshots the target's nsproxy and
+credential user namespace. These operations are not atomic:
 
-syzbot found the following issue on:
+- ptrace_may_access() only holds task_lock() for the duration of the
+  check. The target task can concurrently exec(), setns(), unshare(),
+  change credentials, or transition its LSM credentials between the
+  check and the snapshot.
+- nsproxy is sampled under task_lock(), while cred->user_ns is read
+  afterwards under RCU only. Credentials and nsproxy can change
+  independently, so the resulting namespace set may combine state from
+  different points in time.
+- pid_task(pid, PIDTYPE_PID) can return a different task if a non-leader
+  thread executes and takes over the thread-group PID in de_thread().
 
-HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=17b7fe4b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=b944fa01dfa41a84
-dashboard link: https://syzkaller.appspot.com/bug?extid=4b6540aac4dbf45801ba
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=166f48ed580000
+As a result, the state checked by ptrace_may_access() may differ from
+the state whose namespaces are installed, and by the time commit_nsset()
+runs the target may have changed again. The active pid namespace is
+fixed for a live task (setns()/unshare() with CLONE_NEWPID only update
+nsproxy->pid_ns_for_children); get_pid_ns() is only needed to keep it
+alive during validation.
 
-The issue was bisected by AI to:
+Fix this by pinning the target's cred and nsproxy before the access
+check, deriving user_ns from the pinned cred, and verifying after
+ptrace_may_access() that the pinned objects are still the current state
+of the task and that @pid still resolves to @tsk. The pinned objects are
+immutable and cannot be recycled while references are held, so pointer
+identity proves that the check and the installation refer to the same
+task state. If a concurrent change is detected, fail with -EAGAIN so
+callers can retry against the new state.
 
-commit 9c4f830927750a2bf9fd9426a5257f0fdce3b662
-Author: Felix Fietkau <nbd@nbd.name>
-Date:   Wed Oct 9 08:25:47 2024 +0000
-
-    wifi: cfg80211: pass net_device to .set_monitor_channel
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=81e19da0-a92f-4f1f-8496-cd750cac3267
-
-AI-generated root cause summary:
-In net/wireless/trace.h, the NETDEV_ASSIGN macro used by
-TRACE_EVENT(rdev_set_monitor_channel) unconditionally dereferences netdev->name
-and netdev->ifindex without checking if netdev is NULL. However,
-nl80211_set_wiphy() legitimately invokes __nl80211_set_channel() with a NULL
-netdev (both when no NL80211_ATTR_IFINDEX is provided and when
-!nl80211_can_set_dev_channel(wdev)), which defaults iftype to
-NL80211_IFTYPE_MONITOR and calls cfg80211_set_monitor_channel() and
-rdev_set_monitor_channel() with dev == NULL. When a wiphy has a running monitor
-interface (and no conflicting non-monitor interface on the target radio) and the
-rdev_set_monitor_channel tracepoint is enabled, memcpy(__entry->name,
-netdev->name, IFNAMSIZ) attempts a 16-byte read from offset 0x120 (struct
-net_device::name) off a NULL pointer, causing a kernel NULL-pointer dereference.
-All driver set_monitor_channel callbacks either ignore dev or explicitly handle
-dev == NULL, making the missing NULL check in net/wireless/trace.h the root
-cause.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=4b6540aac4dbf45801ba
-
-AI patch candidate, your feedback is welcome:
-wifi: cfg80211: avoid NULL deref in NETDEV_ASSIGN trace macro
-https://lore.kernel.org/all/05ddf2a3-695e-4a13-8959-83ef0e0502b4@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+4b6540aac4dbf45801ba@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 9c4f83092775 ("wifi: cfg80211: pass net_device to .set_monitor_channel")
-
-==================================================================
-BUG: KASAN: null-ptr-deref in do_trace_event_raw_event_rdev_set_monitor_channel net/wireless/trace.h:1411 [inline]
-BUG: KASAN: null-ptr-deref in trace_event_raw_event_rdev_set_monitor_channel+0x1cc/0xae0 net/wireless/trace.h:1411
-Read of size 16 at addr 0000000000000120 by task syz-executor261/6129
-
-CPU: 3 UID: 0 PID: 6129 Comm: syz-executor261 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Call Trace:
- <TASK>
- __dump_stack lib/dump_stack.c:94 [inline]
- dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
- kasan_report+0xdf/0x1c0 mm/kasan/report.c:595
- check_region_inline mm/kasan/generic.c:186 [inline]
- kasan_check_range+0x10f/0x1e0 mm/kasan/generic.c:200
- __asan_memcpy+0x23/0x60 mm/kasan/shadow.c:105
- do_trace_event_raw_event_rdev_set_monitor_channel net/wireless/trace.h:1411 [inline]
- trace_event_raw_event_rdev_set_monitor_channel+0x1cc/0xae0 net/wireless/trace.h:1411
- __do_trace_rdev_set_monitor_channel net/wireless/trace.h:1411 [inline]
- trace_rdev_set_monitor_channel net/wireless/trace.h:1411 [inline]
- rdev_set_monitor_channel net/wireless/rdev-ops.h:497 [inline]
- cfg80211_set_monitor_channel+0x644/0xa80 net/wireless/chan.c:1881
- __nl80211_set_channel+0x243/0xd40 net/wireless/nl80211.c:4353
- nl80211_set_wiphy+0x1370/0x3900 net/wireless/nl80211.c:4549
- genl_family_rcv_msg_doit+0x214/0x300 net/netlink/genetlink.c:1116
- genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
- genl_rcv_msg+0x560/0x800 net/netlink/genetlink.c:1211
- netlink_rcv_skb+0x159/0x420 net/netlink/af_netlink.c:2591
- genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x668/0x950 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x9ac/0x10c0 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec net/socket.c:798 [inline]
- __sock_sendmsg net/socket.c:816 [inline]
- __sys_sendto+0x49e/0x4f0 net/socket.c:2281
- __do_sys_sendto net/socket.c:2288 [inline]
- __se_sys_sendto net/socket.c:2284 [inline]
- __x64_sys_sendto+0xe0/0x1c0 net/socket.c:2284
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f88bd22fb77
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffc9817db70 EFLAGS: 00000202 ORIG_RAX: 000000000000002c
-RAX: ffffffffffffffda RBX: 0000555562913400 RCX: 00007f88bd22fb77
-RDX: 0000000000000024 RSI: 00007ffc9817dd10 RDI: 0000000000000003
-RBP: 00007ffc9817dc10 R08: 00007ffc9817dbe4 R09: 000000000000000c
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000003
-R13: 0000000000000026 R14: 0000000000000004 R15: 0000000000000007
- </TASK>
-==================================================================
-
-
+Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ kernel/nsproxy.c | 40 ++++++++++++++++++++++++++++++----------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
+index 2dcf105e8ee2..117cb596e600 100644
+--- a/kernel/nsproxy.c
++++ b/kernel/nsproxy.c
+@@ -14,6 +14,7 @@
+ #include <linux/nsproxy.h>
+ #include <linux/ns/ns_common_types.h>
+ #include <linux/init_task.h>
++#include <linux/cred.h>
+ #include <linux/mnt_namespace.h>
+ #include <linux/utsname.h>
+ #include <linux/pid_namespace.h>
+@@ -409,6 +410,7 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ 	struct pid_namespace *pid_ns = NULL;
+ 	struct nsproxy *nsp;
+ 	struct task_struct *tsk;
++	const struct cred *cred;
+ 
+ 	/* Take a "snapshot" of the target task's namespaces. */
+ 	rcu_read_lock();
+@@ -418,11 +420,6 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ 		return -ESRCH;
+ 	}
+ 
+-	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
+-		rcu_read_unlock();
+-		return -EPERM;
+-	}
+-
+ 	task_lock(tsk);
+ 	nsp = tsk->nsproxy;
+ 	if (nsp)
+@@ -433,13 +430,14 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ 		return -ESRCH;
+ 	}
+ 
++	cred = get_task_cred(tsk);
++
+ #ifdef CONFIG_PID_NS
+ 	if (flags & CLONE_NEWPID) {
+ 		pid_ns = task_active_pid_ns(tsk);
+ 		if (unlikely(!pid_ns)) {
+-			rcu_read_unlock();
+ 			ret = -ESRCH;
+-			goto out;
++			goto out_unlock;
+ 		}
+ 		get_pid_ns(pid_ns);
+ 	}
+@@ -447,8 +445,26 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ 
+ #ifdef CONFIG_USER_NS
+ 	if (flags & CLONE_NEWUSER)
+-		user_ns = get_user_ns(__task_cred(tsk)->user_ns);
++		user_ns = get_user_ns(cred->user_ns);
+ #endif
++	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
++		ret = -EPERM;
++		goto out_unlock;
++	}
++
++	task_lock(tsk);
++	if (tsk->nsproxy != nsp) {
++		task_unlock(tsk);
++		ret = -EAGAIN;
++		goto out_unlock;
++	}
++	task_unlock(tsk);
++
++	if (pid_task(pid, PIDTYPE_PID) != tsk ||
++	    __task_cred(tsk) != cred) {
++		ret = -EAGAIN;
++		goto out_unlock;
++	}
+ 	rcu_read_unlock();
+ 
+ 	/*
+@@ -522,11 +538,15 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+ out:
+ 	if (pid_ns)
+ 		put_pid_ns(pid_ns);
+-	if (nsp)
+-		put_nsproxy(nsp);
++	put_nsproxy(nsp);
++	put_cred(cred);
+ 	put_user_ns(user_ns);
+ 
+ 	return ret;
++
++out_unlock:
++	rcu_read_unlock();
++	goto out;
+ }
+ 
+ /*
+-- 
+2.34.1
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
