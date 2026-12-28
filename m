@@ -1,64 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475941;
-	b=zZAeQuR0LYxMF3mtfsCHUnT6edvHmxP6ERF+ghFknGAZM3z9fSuw2dac6PJLCjslY1fg
-	 tbIJCd9KxBhMsVRub4/MiMRHyK1bEEmQFjTdVyvAHKk9fW9u9wREXJDWDokaeW3jZB3yQ
-	 NbUtquna4UL1RfutQrRffrl99uearNtKein/SwdT+92ieTdLhVBN8h5TXOAy5hbom6gf3
-	 6r81PkfeW4Qn/NsDIuFSOlL0qe1mslsXDC57/h8tKXmDVOwATwxAiRqh0NCe9lPgii6hJ
-	 kB7UlNWu63tp9Kgkz7XQlhBnvWa7YaiMWj57IFhwplBdfqfNQwOEhBUjXXUp4Yzpf3g==
+	t=1798476072;
+	b=olzPcm3FWpeznNRdI9yhFZE4b9jBrC7gmsOvSQlMKIdl5bR0biH5MhRQYNGhBIhWMqfC
+	 fybWCgz/NFrZpAkFQYuTUeWTKJDyjByFlRP0OpAAaeV8WiUUsSSHURr+SJ3OV7SbgFjyz
+	 6wt7e7U62jyBieQuBMUBGY3rQ9cI+6C80pmlWi3Ug0E+fWE4o3p+jEdCWinAnPzuX7DjB
+	 GC+13z2cDEeTom45w0Ey0+pVHa/0UI3AsVTcFwSZrK+uubnlxiKS3lFRQBdT8q76K9LiN
+	 XewAn9/Drwq1eThgkdtnbF1z4NhD+5AWmt1CkIoHadF0ueOJQXDb0Kj/zHV7qfEb/2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475941;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=skXIC1IGD0t391IJ5qnTyLmPZirYO7GGW7tZ2JkTwTQ=;
-	b=Vt9ojTelu0vQWox1HuHRItd4qI92/jFFQpqYjZ8xZndeZzT13dQGr62r7O/Hccg7IgGe
-	 vqKh63PiY+/cu/dSJL7fwzAchO/gA6jjBGvA/l6E+B8BMEvMVyspf6ooCBwrtsh+hGTDj
-	 ir/gA0vhfGjlMqVWTQ7h5Iixgh6dw/SxuJWUU0qwRlNGrkS2vNxpHAYuAo3FNu8IJeH37
-	 fbgdRi7yKJsL853vQfN2crmZSt2o0AGqy0EYEjpV5LPxVW5fQW3qcLhKlXHKnwAtMMjIb
-	 7mBu14k2M8Aj0q6h5uJom8knwozl2WldHn2SmS0XypEe11OMXvEbV2aErGA92dyDGLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798476072;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=EW5WHrHcYDvbCR2Hlsv678o0jy6HxPxYZ9Vjpkuv9VU=;
+	b=rAVzv4Q/5hZCLwQoMhy1wLMWmlMpF81zepgPlDYs5OoMEd9fknUdq/EGRZAJGhLdNhDN
+	 lr/XLu7RdHbvwhL2vUBuC8RGljMPntAWV2eYu6ETqe6qGq132MN+6yx1nNIEblPOQAQeB
+	 LHB9d7SwR4JE3wINsJHut14Q/GgXnMs8KtBpO/7s3f5CnAYwCiBwwlR2cBZ5o4v4ij/UA
+	 3cMtwvQKcWlrU/oyycLnvA2I2tyZIZTZTUE7TxfnoKcd0jSEMIojxpxnVtfRxwhSOCIv6
+	 q3VjHftfFM9MZnqKKJQNn43IazdjzRRKX7RK3wpqyOOhdB5ADRvlVj2KYpP3L74TOHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=SJOnHS3x;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9AIAd2T;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E819E606A335
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 16:38:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E819E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B687606A31F;
+	Mon, 28 Dec 2026 16:41:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=SJOnHS3x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=skXIC1IGD0t391IJ5qnTyLmPZirYO7GGW7tZ2JkTwTQ=;
-  b=SJOnHS3x30z9petVRN5bg13RPcU2BkvRSoyIh9r1cbQnhQ76FbaPSfqw
-   Mb73DcTCzoOPUih7W3C9AIyNczsRWQ8lq4uQNbHVI02t1SlZvIh60mIP2
-   YafCqB/Q55zKzocaxF3dYm8xAZ5b2j40Wh1EdPZbkqSwz+aMGhIiTOSu1
-   E=;
-X-CSE-ConnectionGUID: ar+Spq4gRyOAT+rB4nAVbg==
-X-CSE-MsgGUID: +mVytX28TRC2Nn1Nucx6/A==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,132,1794870000"; 
-   d="scan'208";a="166637996"
-Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 17:38:58 +0100
-Date: Mon, 28 Dec 2026 17:38:57 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Dongdong Hao <doubled@leap-io-kernel.com>
-cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
-    "Martin K. Petersen (Oracle)" <mkp@kernel.org>, 
-    Damien Le Moal <dlemoal@kernel.org>, Hannes Reinecke <hare@kernel.org>
-Subject: drivers/scsi/leapraid/leapraid_os.c:185:1-20: leapraid_issue_tm()
- asserts &adapter->driver_cmds.tm_cmd.mutex is held but lacks
- __must_hold(&adapter->driver_cmds.tm_cmd.mutex) or
- __must_hold_shared(&adapter->driver_cmds.tm_cmd.mutex); check prototype
- (fwd)
-Message-ID: <cfb0c1ee-bbb8-222b-d8b9-e691f8540e14@inria.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d9AIAd2T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BB861F000D9;
+	Mon, 28 Dec 2026 16:41:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798476071;
+	bh=EW5WHrHcYDvbCR2Hlsv678o0jy6HxPxYZ9Vjpkuv9VU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=d9AIAd2Tt8MrXRUpWuQ/HWaZCXCAXoIRusuD6YmXnE4FLMw8JEVbTr/JW5EdHTSjI
+	 t6whREGLaTLZNneCGLsZahpO7va4xaGsLrh7rNJDnxYld0KtLa3un+hgWCdFuAE4Rq
+	 /FFJ6xoaPhkXau/SYCqMZq9Ju7M7lcEKqQk2TtkiKc9C5KxT57dc0o0+r2eGGuxbxC
+	 U4iO2Gtp2B4JPuuY5ek8f/2lC6UPwlzIQ7IDo7sMEiQWSSlJSCMKMGtSiOIalPXbSk
+	 TuvdZItL3AOshfDzC6wpSKLzJ3mIiLzNzegKa4UQOmKe6dsh9M4Ptw3XOmTDqZIgi0
+	 5OpaCLbOXg9NQ==
+Date: Mon, 28 Dec 2026 16:41:04 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Cong Nguyen <congnt264@gmail.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Srinivas Pandruvada
+ <srinivas.pandruvada@linux.intel.com>, Benjamin Tissoires
+ <bentiss@kernel.org>, linux-input@vger.kernel.org,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] HID: sensor-hub: validate report size in
+ sensor_hub_raw_event()
+Message-ID: <20261228164104.26472143@jic23-hlaptop>
+In-Reply-To: <20261226164711.1326572-1-congnt264@gmail.com>
+References: <20261226164711.1326572-1-congnt264@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,169 +63,112 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Using __must_hold allows clang to check callers.
+On Sat, 26 Dec 2026 23:47:11 +0700
+Cong Nguyen <congnt264@gmail.com> wrote:
 
-julia
+> sensor_hub_raw_event() advances ptr across report fields using the
+> descriptor-computed size sz = (report_size * report_count) / 8 and
+> passes (ptr, sz) to memcpy(), kmemdup(), and callback->capture_sample()
+> without checking that enough bytes remain in raw_data. A short HID input
+> report therefore causes an out-of-bounds read past raw_data + size.
 
----------- Forwarded message ----------
-Date: Mon, 28 Dec 2026 07:55:50 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/scsi/leapraid/leapraid_os.c:185:1-20: leapraid_issue_tm()
-    asserts &adapter->driver_cmds.tm_cmd.mutex is held but lacks
-    __must_hold(&adapter->driver_cmds.tm_cmd.mutex) or
-    __must_hold_shared(&adapter->driver_cmds.tm_cmd.mutex); check prototype
+Is this something seen in the wild or hardening against a potential
+problem / malicious device. Please make that clear in the patch description.
+Generally I don't think we should consider hardening activities as fixes.
+It is hard to harden a driver against every malicious input and not generally
+considered worth doing (there are exceptions where the driver is audited
+for this). Places where hardening is simple can be fine though.
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Dongdong Hao <doubled@leap-io-kernel.com>
-CC: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-CC: Damien Le Moal <dlemoal@kernel.org>
-CC: Hannes Reinecke <hare@kernel.org>
+> 
+> Compute the total expected payload length across all fields before
+> entering the processing loop and return early if the received report is
+> shorter, avoiding both out-of-bounds reads and partial updates to
+> callback or hsdev->pending state.
+> 
+> Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+> ---
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-commit: 5597088c9e79c94905367c580bb3ff21136b084a scsi: leapraid: Add new SCSI driver
-date:   5 months ago
-:::::: branch date: 4 days ago
-:::::: commit date: 5 months ago
-config: arm-randconfig-r2111-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228075211.y6nyHgxo-lkp@intel.com/config)
-compiler: arm-linux-gnueabi-gcc (GCC) 14.4.0
+For a patch like this, here I'd expect to see an explanation of how
+you found this and whether you have a reproducer that injects such
+a malformed report into the fully parsing the hid subsystem does on
+incoming reports.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261228075211.y6nyHgxo-lkp@intel.com/
+> Changes in v2:
+> - Validate the total expected report length upfront before taking the
+>   spinlock or invoking any callbacks, avoiding partial data_fifo or
+>   hsdev->pending state updates on truncated multi-field reports.
+I assume this is in response to sashiko?
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/scsi/leapraid/leapraid_os.c:185:1-20: leapraid_issue_tm() asserts &adapter->driver_cmds.tm_cmd.mutex is held but lacks __must_hold(&adapter->driver_cmds.tm_cmd.mutex) or __must_hold_shared(&adapter->driver_cmds.tm_cmd.mutex); check prototype
+Even when it replies quicky with feedback please wait at least
+a few days for humans to take a look.  Also, when you do post a new
+version it is helpful to acknowledge where each thing that changed
+came from - e.g. A human or a bot.
 
-vim +185 drivers/scsi/leapraid/leapraid_os.c
 
-5597088c9e79c94 Dongdong Hao 2026-08-04  171
-5597088c9e79c94 Dongdong Hao 2026-08-04  172  int leapraid_issue_tm(struct leapraid_adapter *adapter, u16 hdl, uint channel,
-5597088c9e79c94 Dongdong Hao 2026-08-04  173  		      uint id, uint lun, u8 type,
-5597088c9e79c94 Dongdong Hao 2026-08-04  174  		      u16 target_taskid, u8 tr_method)
-5597088c9e79c94 Dongdong Hao 2026-08-04  175  {
-5597088c9e79c94 Dongdong Hao 2026-08-04  176  	struct leapraid_scsi_tm_req *scsi_tm_req;
-5597088c9e79c94 Dongdong Hao 2026-08-04  177  	struct leapraid_scsiio_req *scsiio_req;
-5597088c9e79c94 Dongdong Hao 2026-08-04  178  	struct leapraid_io_req_tracker *io_req_tracker = NULL;
-5597088c9e79c94 Dongdong Hao 2026-08-04  179  	u16 msix_task;
-5597088c9e79c94 Dongdong Hao 2026-08-04  180  	u16 taskid;
-5597088c9e79c94 Dongdong Hao 2026-08-04  181  	bool issue_reset = false;
-5597088c9e79c94 Dongdong Hao 2026-08-04  182  	u32 db;
-5597088c9e79c94 Dongdong Hao 2026-08-04  183  	int rc;
-5597088c9e79c94 Dongdong Hao 2026-08-04  184
-5597088c9e79c94 Dongdong Hao 2026-08-04 @185  	lockdep_assert_held(&adapter->driver_cmds.tm_cmd.mutex);
-5597088c9e79c94 Dongdong Hao 2026-08-04  186
-5597088c9e79c94 Dongdong Hao 2026-08-04  187  	if (adapter->access_ctrl.shost_recovering ||
-5597088c9e79c94 Dongdong Hao 2026-08-04  188  	    adapter->access_ctrl.host_removing ||
-5597088c9e79c94 Dongdong Hao 2026-08-04  189  	    adapter->access_ctrl.pcie_recovering) {
-5597088c9e79c94 Dongdong Hao 2026-08-04  190  		dev_info(&adapter->pdev->dev,
-5597088c9e79c94 Dongdong Hao 2026-08-04  191  			 "%s %s: Host is recovering, skip tm command!\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  192  			 __func__, adapter->adapter_attr.name);
-5597088c9e79c94 Dongdong Hao 2026-08-04  193  		return FAILED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  194  	}
-5597088c9e79c94 Dongdong Hao 2026-08-04  195
-5597088c9e79c94 Dongdong Hao 2026-08-04  196  	db = leapraid_readl(&adapter->iomem_base->db);
-5597088c9e79c94 Dongdong Hao 2026-08-04  197  	if (db & LEAPRAID_DB_USED) {
-5597088c9e79c94 Dongdong Hao 2026-08-04  198  		dev_info(&adapter->pdev->dev,
-5597088c9e79c94 Dongdong Hao 2026-08-04  199  			 "%s Unexpected db status, issuing hard reset!\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  200  			 adapter->adapter_attr.name);
-5597088c9e79c94 Dongdong Hao 2026-08-04  201  		dev_info(&adapter->pdev->dev, "%s:%d: call hard_reset\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  202  			 __func__, __LINE__);
-5597088c9e79c94 Dongdong Hao 2026-08-04  203  		rc = leapraid_hard_reset_handler(adapter, FULL_RESET);
-5597088c9e79c94 Dongdong Hao 2026-08-04  204  		return !rc ? SUCCESS : FAILED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  205  	}
-5597088c9e79c94 Dongdong Hao 2026-08-04  206
-5597088c9e79c94 Dongdong Hao 2026-08-04  207  	if ((db & LEAPRAID_DB_MASK) == LEAPRAID_DB_FAULT) {
-5597088c9e79c94 Dongdong Hao 2026-08-04  208  		dev_info(&adapter->pdev->dev, "%s:%d: call hard_reset\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  209  			 __func__, __LINE__);
-5597088c9e79c94 Dongdong Hao 2026-08-04  210  		rc = leapraid_hard_reset_handler(adapter, FULL_RESET);
-5597088c9e79c94 Dongdong Hao 2026-08-04  211  		return !rc ? SUCCESS : FAILED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  212  	}
-5597088c9e79c94 Dongdong Hao 2026-08-04  213
-5597088c9e79c94 Dongdong Hao 2026-08-04  214  	if (type == LEAPRAID_TM_TASKTYPE_ABORT_TASK)
-5597088c9e79c94 Dongdong Hao 2026-08-04  215  		io_req_tracker =
-5597088c9e79c94 Dongdong Hao 2026-08-04  216  			leapraid_get_io_tracker_from_taskid(adapter,
-5597088c9e79c94 Dongdong Hao 2026-08-04  217  							    target_taskid);
-5597088c9e79c94 Dongdong Hao 2026-08-04  218
-5597088c9e79c94 Dongdong Hao 2026-08-04  219  	adapter->driver_cmds.tm_cmd.status = LEAPRAID_CMD_PENDING;
-5597088c9e79c94 Dongdong Hao 2026-08-04  220  	scsi_tm_req =
-5597088c9e79c94 Dongdong Hao 2026-08-04  221  		leapraid_get_task_desc(adapter,
-5597088c9e79c94 Dongdong Hao 2026-08-04  222  				       adapter->driver_cmds.tm_cmd.hp_taskid);
-5597088c9e79c94 Dongdong Hao 2026-08-04  223  	leapraid_build_tm_req(scsi_tm_req, hdl, lun, type, tr_method,
-5597088c9e79c94 Dongdong Hao 2026-08-04  224  			      target_taskid);
-5597088c9e79c94 Dongdong Hao 2026-08-04  225  	memset(&adapter->driver_cmds.tm_cmd.reply, 0,
-5597088c9e79c94 Dongdong Hao 2026-08-04  226  	       sizeof(struct leapraid_scsi_tm_rep));
-5597088c9e79c94 Dongdong Hao 2026-08-04  227  	leapraid_set_tm_flg(adapter, hdl);
-5597088c9e79c94 Dongdong Hao 2026-08-04  228  	init_completion(&adapter->driver_cmds.tm_cmd.done);
-5597088c9e79c94 Dongdong Hao 2026-08-04  229  	if (type == LEAPRAID_TM_TASKTYPE_ABORT_TASK &&
-5597088c9e79c94 Dongdong Hao 2026-08-04  230  	    io_req_tracker &&
-5597088c9e79c94 Dongdong Hao 2026-08-04  231  	    io_req_tracker->msix_io < adapter->adapter_attr.rq_cnt)
-5597088c9e79c94 Dongdong Hao 2026-08-04  232  		msix_task = io_req_tracker->msix_io;
-5597088c9e79c94 Dongdong Hao 2026-08-04  233  	else
-5597088c9e79c94 Dongdong Hao 2026-08-04  234  		msix_task = 0;
-5597088c9e79c94 Dongdong Hao 2026-08-04  235  	taskid = adapter->driver_cmds.tm_cmd.hp_taskid;
-5597088c9e79c94 Dongdong Hao 2026-08-04  236  	leapraid_fire_hpr_task(adapter, taskid, msix_task);
-5597088c9e79c94 Dongdong Hao 2026-08-04  237  	wait_for_completion_timeout(&adapter->driver_cmds.tm_cmd.done,
-5597088c9e79c94 Dongdong Hao 2026-08-04  238  				    LEAPRAID_TM_CMD_TIMEOUT * HZ);
-5597088c9e79c94 Dongdong Hao 2026-08-04  239  	if (!(adapter->driver_cmds.tm_cmd.status & LEAPRAID_CMD_DONE)) {
-5597088c9e79c94 Dongdong Hao 2026-08-04  240  		dev_err(&adapter->pdev->dev,
-5597088c9e79c94 Dongdong Hao 2026-08-04  241  			"%s: TM cmd timeout, status=0x%x\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  242  			__func__, adapter->driver_cmds.tm_cmd.status);
-5597088c9e79c94 Dongdong Hao 2026-08-04  243  		leapraid_log_req_context(adapter, taskid, scsi_tm_req);
-5597088c9e79c94 Dongdong Hao 2026-08-04  244  		issue_reset =
-5597088c9e79c94 Dongdong Hao 2026-08-04  245  			leapraid_check_reset(
-5597088c9e79c94 Dongdong Hao 2026-08-04  246  				adapter->driver_cmds.tm_cmd.status);
-5597088c9e79c94 Dongdong Hao 2026-08-04  247  		if (issue_reset) {
-5597088c9e79c94 Dongdong Hao 2026-08-04  248  			dev_info(&adapter->pdev->dev,
-5597088c9e79c94 Dongdong Hao 2026-08-04  249  				 "%s:%d: call hard_reset\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  250  				 __func__, __LINE__);
-5597088c9e79c94 Dongdong Hao 2026-08-04  251  			rc = leapraid_hard_reset_handler(adapter, FULL_RESET);
-5597088c9e79c94 Dongdong Hao 2026-08-04  252  			rc = !rc ? SUCCESS : FAILED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  253  			goto out_cleanup;
-5597088c9e79c94 Dongdong Hao 2026-08-04  254  		}
-5597088c9e79c94 Dongdong Hao 2026-08-04  255  	}
-5597088c9e79c94 Dongdong Hao 2026-08-04  256
-5597088c9e79c94 Dongdong Hao 2026-08-04  257  	leapraid_sync_irqs(adapter, false);
-5597088c9e79c94 Dongdong Hao 2026-08-04  258
-5597088c9e79c94 Dongdong Hao 2026-08-04  259  	switch (type) {
-5597088c9e79c94 Dongdong Hao 2026-08-04  260  	case LEAPRAID_TM_TASKTYPE_TARGET_RESET:
-5597088c9e79c94 Dongdong Hao 2026-08-04  261  	case LEAPRAID_TM_TASKTYPE_ABRT_TASK_SET:
-5597088c9e79c94 Dongdong Hao 2026-08-04  262  	case LEAPRAID_TM_TASKTYPE_LOGICAL_UNIT_RESET:
-5597088c9e79c94 Dongdong Hao 2026-08-04  263  		rc = leapraid_tm_post_processing(adapter, hdl, channel, id,
-5597088c9e79c94 Dongdong Hao 2026-08-04  264  						 lun, type, target_taskid);
-5597088c9e79c94 Dongdong Hao 2026-08-04  265  		break;
-5597088c9e79c94 Dongdong Hao 2026-08-04  266  	case LEAPRAID_TM_TASKTYPE_ABORT_TASK:
-5597088c9e79c94 Dongdong Hao 2026-08-04  267  		rc = SUCCESS;
-5597088c9e79c94 Dongdong Hao 2026-08-04  268  		scsiio_req = leapraid_get_task_desc(adapter, target_taskid);
-5597088c9e79c94 Dongdong Hao 2026-08-04  269  		if (le16_to_cpu(scsiio_req->dev_hdl) != hdl)
-5597088c9e79c94 Dongdong Hao 2026-08-04  270  			break;
-5597088c9e79c94 Dongdong Hao 2026-08-04  271  		dev_err(&adapter->pdev->dev, "%s: Abort failed, hdl=0x%04x\n",
-5597088c9e79c94 Dongdong Hao 2026-08-04  272  			adapter->adapter_attr.name, hdl);
-5597088c9e79c94 Dongdong Hao 2026-08-04  273  		rc = FAILED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  274  		break;
-5597088c9e79c94 Dongdong Hao 2026-08-04  275  	case LEAPRAID_TM_TASKTYPE_QUERY_TASK:
-5597088c9e79c94 Dongdong Hao 2026-08-04  276  		rc = SUCCESS;
-5597088c9e79c94 Dongdong Hao 2026-08-04  277  		break;
-5597088c9e79c94 Dongdong Hao 2026-08-04  278  	default:
-5597088c9e79c94 Dongdong Hao 2026-08-04  279  		rc = FAILED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  280  		break;
-5597088c9e79c94 Dongdong Hao 2026-08-04  281  	}
-5597088c9e79c94 Dongdong Hao 2026-08-04  282
-5597088c9e79c94 Dongdong Hao 2026-08-04  283  out_cleanup:
-5597088c9e79c94 Dongdong Hao 2026-08-04  284  	leapraid_clear_tm_flg(adapter, hdl);
-5597088c9e79c94 Dongdong Hao 2026-08-04  285  	adapter->driver_cmds.tm_cmd.status = LEAPRAID_CMD_NOT_USED;
-5597088c9e79c94 Dongdong Hao 2026-08-04  286  	return rc;
-5597088c9e79c94 Dongdong Hao 2026-08-04  287  }
-5597088c9e79c94 Dongdong Hao 2026-08-04  288
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> 
+>  drivers/hid/hid-sensor-hub.c | 14 +++++++++++++-
+>  1 file changed, 13 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+> index f3592df1a8db..329f2b03623f 100644
+> --- a/drivers/hid/hid-sensor-hub.c
+> +++ b/drivers/hid/hid-sensor-hub.c
+> @@ -545,6 +545,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+>  	int i;
+>  	u8 *ptr;
+>  	int sz;
+> +	u64 expected = 0;
+>  	struct sensor_hub_data *pdata = hid_get_drvdata(hdev);
+>  	unsigned long flags;
+>  	struct hid_sensor_hub_callbacks *callback = NULL;
+> @@ -560,9 +561,20 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+>  	if (report->type != HID_INPUT_REPORT)
+>  		return 1;
+>  
+> +	if (size <= 0)
+> +		return 1;
+
+Why the < 0 part?  It seems that is defending against something that can't happen.
+It is a bit odd that the callback takes a signed int though there are some arguements
+in favour for detecting undersized headers more simply etc.
+Seems the hid core will reject 0 size as well, so this feels like an AI bot that
+got carried away.
+https://elixir.bootlin.com/linux/v7.4/source/drivers/hid/hid-core.c#L2157
+
+For any defensive code like this check if there is actually a real path to trigger it.
+
+> +
+>  	ptr = raw_data;
+> -	if (report->id)
+> +	if (report->id) {
+>  		ptr++; /* Skip report id */
+> +		expected++;
+> +	}
+> +
+> +	for (i = 0; i < report->maxfield; ++i)
+> +		expected += (u64)report->field[i]->report_size *
+> +			    report->field[i]->report_count / 8;
+
+Seems very unlikely a hid report needs an u64. If you want to defend
+against that perhaps checked_add() etc are more appropriate than just
+using a u64.  Given ultimately report_size is <  256 bits and report_count
+can be up to HID_MAX_USAGES, this can add about 16k each time. There can be
+256 iterations, of the loop, so I'm fairly sure it fits in a u32 just fine.
+
+Is there no simpler way to do this?  Messing around with an llm suggests that
+a comparison of size with hid_report_len() makes use of the parsing that
+already happened and caching of the equivalent of what you have here.
+
+
+
+
+> +	if (expected > size)
+> +		return 1;
+>  
+>  	spin_lock_irqsave(&pdata->lock, flags);
+>  
+
