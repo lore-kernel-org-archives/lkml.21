@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798434225;
-	b=QdVwdkdqQwYI/8TWF1DrmQV3YKBOPtkzE68HRQJ67ZyoFk2KdqkUFs0OwSuB6INrh2zm
-	 OY/07aoKIGOHWweJoCzqM4pLw/gA9llPQSh1Gff+ciW6fTznihm8GLlbfA/bv1bmAA4dQ
-	 f0eBpDmmcOB2TVWLYiv1w1Tw1R62GCoGw506mQMkwFTATHlD455VSlZstUpdO2kn3UgV6
-	 5t1dq+0y4n7fV3xXu6Ei2K+0Nm6oOD38pYIWgdfz/CtP5MQqQSDpW/K7SLz3aYQgMNGl7
-	 ecWWy3MzgV4rwc8MMxoUEHMoKk7DA8Z1D22+l+/5i/BYbSyaR9hLSckigDgs8bQja2A==
+	t=1798434358;
+	b=B8HH2k5O9/ZWNwGg519zU+EIuVy35QU+reQaE1AIyGij48MFt+JamZJUjdvDQMRREIBY
+	 TnR7H0uBby29/KXzf0tYHcumqtJuyr4hvfYRYtBJm7L97eA1bWB7i/cAPpSGKY9O97DK6
+	 3fwoIiO4M33CxvjhLDSX7kH7t7GKjy7WT4hjbrqL1exON5rpHul1ctaXZAjdXSLGQ95Ll
+	 Nl2f4YdeTGLpE8SSROA7jUHaqQEjIfzoD/aSNH/R8Z7XHpkUDq/2403GhnDg/VfhZVC7O
+	 f0coweYcECyvb829KM5klS4PHf7YaiA3eN+2yDiUY4IaLrX2zxUUuTN1e0XGi3Zw7Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798434225;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798434358;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JykshLeqX58E05wF4ozxFBB1GrjOTSYlqD1/bo7aDyQ=;
-	b=lgS21I3nrV6eJRpg8AD0boj5RaJUWtWnkoULcMyLskIPVnl6HMEx6pKWKROO3e2f6Q2s
-	 ZKXsyM4QTcMGIUuCoOtFHS5PDzdqFHQ48/l3WPO/KD/xne/p9BQxeNtnYBZnyS8+GB0LA
-	 9yt4kwJXOjTuTK5LIbCNwzBWV9wuHA8iOwOQWMiGTB7M3JcOhGc1hJ1cDbw0Jq1sk5ZfO
-	 2wn+/o7/0p/QQhXo20C9qRKfsAArAHToA5f53P5yzQUcjCCZvJ0Pn3WAsdQbEeba5FL5/
-	 jH1tzqDKrlqZKmMrCZzzcaVVDFKulnR5Qz4r6H8T4VqA8pg+9iM4kV2u5J3zUdz+SAw==
+	bh=dr3rtTvI4KYS89gVOcU8kbBr9MuRqWRkfyEPO18yyXo=;
+	b=ooLw6G962ezrPNs/ARrQeCvS5bAOwRdM+t7m3nF5zdcaANTy6ZTOPf5mOtTs8NfYaSL7
+	 83JxeulmPP4E0Ohwx4SyifSAThcePlQuq01pB0dVmZeQv+Gey9GciycUL0qYToxKTo1Pi
+	 4jGEh1OcthJ2t8i2r/deG+hwWvbdiZhlkMhoRT9ibkEkpp/7YAeb/NU+Fj7oMm3i8dOvu
+	 mT+5BS8myS01CK5Hiq88Xc5vpuMu1vnkerplFEzliUbqcQcZ6z285BcVVEjP9abJnIp0i
+	 EPzNb8R5v6G+by1HG1cRAfva9olNFwieaN9IYC/D6URPEF0ivaAUt5nUfOSl9qiX8+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Ru0fWuao;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4ABA4606A31F;
-	Mon, 28 Dec 2026 05:03:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ABA4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Ru0fWuao
-Received: by linux.microsoft.com (Postfix, from userid 1134)
-	id A6EE320B7166; Sun, 27 Dec 2026 21:03:41 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com A6EE320B7166
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798434221;
-	bh=JykshLeqX58E05wF4ozxFBB1GrjOTSYlqD1/bo7aDyQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Ru0fWuaoX5piW2YSHB9GUANNX06UV5ttf7BDc9m01OUpXsMAu2yakIi86K2Oskn4r
-	 yVpHenphtbTe7a26nkFpY98T769vgbj1HGvrE4N84gDsE/IBqKyK8eCUiztl/c3SbV
-	 NR52azdcj9+qGD73vJbwyrpB3kOMuaFb3B1Dq7hY=
-From: Shradha Gupta <shradhagupta@linux.microsoft.com>
-To: Allen Pais <apais@linux.microsoft.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: Shradha Gupta <shradhagupta@linux.microsoft.com>,
-	Shradha Gupta <shradhagupta@microsoft.com>,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Subject: [PATCH v2 2/2] Drivers: hv: vmbus: Reject oversized packets and cap storvsc transfers
-Date: Sun, 27 Dec 2026 21:03:34 -0800
-Message-ID: <20261228050340.1018278-1-shradhagupta@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261228050307.1016431-1-shradhagupta@linux.microsoft.com>
-References: <20261228050307.1016431-1-shradhagupta@linux.microsoft.com>
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	arc=none smtp.remote-ip=109.224.244.26
+Received: from mail-24426.protonmail.ch (mail-24426.protonmail.ch [109.224.244.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A543D606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:05:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A543D606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=a63xwmgwsve53dnnu2omwj5poq.protonmail2; t=1798434354;
+	x=1798693554; bh=dr3rtTvI4KYS89gVOcU8kbBr9MuRqWRkfyEPO18yyXo=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=RhdPgbEkxL6UOsrTIobgMfa4MHTm/fDT2UJ1cg9+A0MGOYx5v+EtpIzxGPZ2VFJ9S
+	 a2BdsynEoxG6inPo/G6SegrM4WQ26UBWiaqZ/0dZEtY4SP+Dze2codUZFWrOWSjXaf
+	 l6En5iX4NkLbym+hWuGpqSz+pfLsIWIWKK3/7fajTrSsNajwpY1FLsPN7qUK+9kINX
+	 3IusrkxHcgc20KxK8pUNm0ia+UOAEj0s1eLyWVtce6W89VBSJl6tCs4V7DPcfbBA7Q
+	 sLfwuLBZoqhVWBctMBh5bLHt4T5zHRlzcWEBMYTJeF03vA2uxCfq3xtwkxPMKi3J1V
+	 95ECwNvfswQzg==
+Date: Mon, 28 Dec 2026 05:05:48 +0000
+To: "seanjc@google.com" <seanjc@google.com>, "pbonzini@redhat.com" <pbonzini@redhat.com>
+From: Yuma Kurogome <yuma.kurogome@proton.me>
+Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: [PATCH] KVM: x86/mmu: Don't eagerly split huge pages that are being invalidated
+Message-ID: <40x2LAZjIf4hFW2_cA5cB-ZzdnnT6a8Oy6ueB43WQCn97L0HiLdpE30IacCR2fS2W3aBmb0NNOkmBGA5kY-cZBfL4Odq-93-IEoutzZyyfw=@proton.me>
+Feedback-ID: 204489101:user:proton
+X-Pm-Message-ID: 88b3e69bebdcb52830074d500936666efa319935
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,261 +58,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The VMBus descriptor encodes packet length in a 16-bit field in units
-of eight bytes. Check the header and data length sum before rounding
-and encoding it, so neither arithmetic overflow nor truncation can
-produce a descriptor with the wrong length.
+Skip huge pages that overlap an in-progress mmu_notifier invalidation when
+splitting huge pages in the shadow MMU.
 
-Each storvsc data request carries one PFN per Hyper-V page. Cap the
-transfer size reported to SCSI so the packet length fits in the
-16-bit field, allowing an extra PFN for an unaligned buffer. The usual
-4 MiB block-layer limit is well below this bound, but max_sectors_kb
-can be raised up to the hardware limit. Checking the default at build
-time would not bound that runtime limit.
+kvm_unmap_gfn_range() walks the rmaps from 4KiB up to the largest level,
+and may drop mmu_lock along the way.  If a huge page is split after its
+4KiB rmaps have been processed, the invalidation sees neither the new 4KiB
+SPTEs nor the huge SPTE that they replaced.  The SPTEs then outlive the
+invalidation.
 
-This is preventive hardening; no oversized request has been observed
-under normal queue settings.
+Splitting is best effort, and huge SPTEs that weren't split are
+write-protected afterwards.
 
-At probe, reject a host maximum below PAGE_SIZE before requesting
-subchannels. The block layer requires a queue to support at least one
-guest page. Rounding a limit smaller than one Hyper-V page down to
-zero would cause SCSI to treat it as unspecified. Keep rounding in
-Hyper-V page units.
-
-Apply this check only at probe, where storvsc sets the queue limits.
-Resume queries the host again but retains the existing queue limits.
-Leave reconnect behavior unchanged.
-
-If VMBus rejects the packet length with -EINVAL before sending, no
-completion will arrive from the host. Unmap the command, free any
-allocated descriptor and complete the command locally with an error
-and a full residual. Keep the existing requeue behavior for -EAGAIN.
-
-Co-developed-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Signed-off-by: Erni Sri Satya Vennela <ernis@linux.microsoft.com>
-Signed-off-by: Shradha Gupta <shradhagupta@linux.microsoft.com>
+Fixes: 548f87f667a3 ("KVM: x86/mmu: Honor NEED_RESCHED when zapping rmaps a=
+nd blocking is allowed")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Yuma Kurogome <yuma.kurogome@proton.me>
 ---
- drivers/hv/channel.c       | 28 +++++++++++++++++---
- drivers/scsi/storvsc_drv.c | 52 ++++++++++++++++++++++++++++----------
- include/linux/hyperv.h     |  6 +++++
- 3 files changed, 68 insertions(+), 18 deletions(-)
+ arch/x86/kvm/mmu/mmu.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/drivers/hv/channel.c b/drivers/hv/channel.c
-index a0883ddf32e2..d47cfbfa3069 100644
---- a/drivers/hv/channel.c
-+++ b/drivers/hv/channel.c
-@@ -21,6 +21,7 @@
- #include <linux/set_memory.h>
- #include <linux/vmalloc.h>
- #include <linux/export.h>
-+#include <linux/overflow.h>
- #include <asm/page.h>
- #include <asm/mshyperv.h>
- 
-@@ -1203,6 +1204,18 @@ void vmbus_close(struct vmbus_channel *channel)
- }
- EXPORT_SYMBOL_GPL(vmbus_close);
- 
-+static int vmbus_calc_packetlen(u32 hdr_len, u32 data_len, u32 *packetlen,
-+				u32 *packetlen_aligned)
-+{
-+	if (check_add_overflow(hdr_len, data_len, packetlen) ||
-+	    *packetlen > VMBUS_MAX_PACKET_LEN)
-+		return -EINVAL;
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index 9a5c13e67536c..37f9bdc88cffc 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -7505,6 +7505,7 @@ static bool shadow_mmu_try_split_huge_pages(struct kv=
+m *kvm,
+ =09struct rmap_iterator iter;
+ =09struct kvm_mmu_page *sp;
+ =09u64 *huge_sptep;
++=09gfn_t gfn;
+ =09int r;
+=20
+ restart:
+@@ -7527,6 +7528,21 @@ restart:
+ =09=09if (sp->role.invalid)
+ =09=09=09continue;
+=20
++=09=09/*
++=09=09 * Don't split huge pages that are being invalidated.  The
++=09=09 * invalidation walks rmaps from 4KiB up to the largest level
++=09=09 * and may drop mmu_lock along the way, i.e. it may have already
++=09=09 * processed the 4KiB rmaps and so would never see, and never
++=09=09 * zap, the new SPTEs.  Splitting is best effort, skipping a
++=09=09 * huge page is ok as it is still write-protected afterwards.
++=09=09 */
++=09=09gfn =3D kvm_mmu_page_get_gfn(sp, spte_index(huge_sptep));
++=09=09if (kvm->mmu_invalidate_in_progress &&
++=09=09    gfn < kvm->mmu_invalidate_range_end &&
++=09=09    gfn + KVM_PAGES_PER_HPAGE(sp->role.level) >
++=09=09    kvm->mmu_invalidate_range_start)
++=09=09=09continue;
 +
-+	/* The limit is 8-byte aligned, so rounding up stays within it. */
-+	*packetlen_aligned = ALIGN(*packetlen, sizeof(u64));
-+	return 0;
-+}
-+
- /**
-  * vmbus_sendpacket_getid() - Send the specified buffer on the given channel
-  * @channel: Pointer to vmbus_channel structure
-@@ -1225,12 +1238,16 @@ int vmbus_sendpacket_getid(struct vmbus_channel *channel, void *buffer,
- 			   enum vmbus_packet_type type, u32 flags)
- {
- 	struct vmpacket_descriptor desc;
--	u32 packetlen = sizeof(struct vmpacket_descriptor) + bufferlen;
--	u32 packetlen_aligned = ALIGN(packetlen, sizeof(u64));
-+	u32 packetlen, packetlen_aligned;
- 	struct kvec bufferlist[3];
- 	u64 aligned_data = 0;
- 	int num_vecs = ((bufferlen != 0) ? 3 : 1);
-+	int ret;
- 
-+	ret = vmbus_calc_packetlen(sizeof(desc), bufferlen, &packetlen,
-+				   &packetlen_aligned);
-+	if (ret)
-+		return ret;
- 
- 	/* Setup the descriptor */
- 	desc.type = type; /* VmbusPacketTypeDataInBand; */
-@@ -1290,9 +1307,12 @@ int vmbus_sendpacket_mpb_desc(struct vmbus_channel *channel,
- 	u32 packetlen_aligned;
- 	struct kvec bufferlist[3];
- 	u64 aligned_data = 0;
-+	int ret;
- 
--	packetlen = desc_size + bufferlen;
--	packetlen_aligned = ALIGN(packetlen, sizeof(u64));
-+	ret = vmbus_calc_packetlen(desc_size, bufferlen, &packetlen,
-+				   &packetlen_aligned);
-+	if (ret)
-+		return ret;
- 
- 	/* Setup the descriptor */
- 	desc->type = VM_PKT_DATA_USING_GPA_DIRECT;
-diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
-index 625db97d1a03..3934fd82da9a 100644
---- a/drivers/scsi/storvsc_drv.c
-+++ b/drivers/scsi/storvsc_drv.c
-@@ -395,6 +395,18 @@ static void storvsc_on_channel_callback(void *context);
- #define STORVSC_MAX_PKT_SIZE (sizeof(struct vmpacket_descriptor) +\
- 			      sizeof(struct vstor_packet))
- 
-+/*
-+ * Each I/O request is sent as a single VMBus packet that holds the PFN
-+ * array and a vstor_packet. Bound the transfer size so that the length
-+ * of that packet does not exceed VMBUS_MAX_PACKET_LEN, allowing one
-+ * extra PFN for a buffer that does not start on a page boundary.
-+ */
-+#define STORVSC_MAX_PFN_COUNT ((VMBUS_MAX_PACKET_LEN -			\
-+				sizeof(struct vmbus_packet_mpb_array) -	\
-+				sizeof(struct vstor_packet)) / sizeof(u64))
-+#define STORVSC_MAX_XFER_SIZE ((u32)((STORVSC_MAX_PFN_COUNT - 1) *	\
-+				     HV_HYP_PAGE_SIZE))
-+
- struct storvsc_cmd_request {
- 	struct scsi_cmnd *cmd;
- 
-@@ -882,7 +894,8 @@ static int storvsc_execute_vstor_op(struct hv_device *device,
- 	return ret;
- }
- 
--static int storvsc_channel_init(struct hv_device *device, bool is_fc)
-+static int storvsc_channel_init(struct hv_device *device, bool is_fc,
-+				bool is_resume)
- {
- 	struct storvsc_device *stor_device;
- 	struct storvsc_cmd_request *request;
-@@ -949,6 +962,15 @@ static int storvsc_channel_init(struct hv_device *device, bool is_fc)
- 	if (ret != 0)
- 		return ret;
- 
-+	stor_device->max_transfer_bytes =
-+		vstor_packet->storage_channel_properties.max_transfer_bytes;
-+	/* Only probe derives the SCSI queue limits from this value. */
-+	if (!is_resume && stor_device->max_transfer_bytes < PAGE_SIZE) {
-+		dev_err(&device->device, "Unsupported maximum transfer size: %u bytes\n",
-+			stor_device->max_transfer_bytes);
-+		return -EINVAL;
-+	}
-+
- 	/*
- 	 * Check to see if multi-channel support is there.
- 	 * Hosts that implement protocol version of 5.1 and above
-@@ -979,9 +1001,6 @@ static int storvsc_channel_init(struct hv_device *device, bool is_fc)
- 	    STORAGE_CHANNEL_SUPPORTS_MULTI_CHANNEL)
- 		process_sub_channels = true;
- 
--	stor_device->max_transfer_bytes =
--		vstor_packet->storage_channel_properties.max_transfer_bytes;
--
- 	if (!is_fc)
- 		goto done;
- 
-@@ -1378,7 +1397,7 @@ static void storvsc_on_channel_callback(void *context)
- }
- 
- static int storvsc_connect_to_vsp(struct hv_device *device, u32 ring_size,
--				  bool is_fc)
-+				  bool is_fc, bool is_resume)
- {
- 	struct vmstorage_channel_properties props;
- 	int ret;
-@@ -1398,7 +1417,7 @@ static int storvsc_connect_to_vsp(struct hv_device *device, u32 ring_size,
- 	if (ret != 0)
- 		return ret;
- 
--	ret = storvsc_channel_init(device, is_fc);
-+	ret = storvsc_channel_init(device, is_fc, is_resume);
- 	if (ret)
- 		vmbus_close(device->channel);
- 
-@@ -1879,12 +1898,20 @@ static enum scsi_qc_status storvsc_queuecommand(struct Scsi_Host *host,
- 		goto err_free_payload;
- 	}
- 
--	return 0;
-+	if (ret != -EINVAL)
-+		return 0;
- 
- err_free_payload:
- 	if (payload_sz > sizeof(cmd_request->mpb))
- 		kfree(payload);
- 
-+	if (ret == -EINVAL) {
-+		set_host_byte(scmnd, DID_ABORT);
-+		scsi_set_resid(scmnd, length);
-+		scsi_done(scmnd);
-+		return 0;
-+	}
-+
- 	return ret;
- }
- 
-@@ -1996,7 +2023,8 @@ static int storvsc_probe(struct hv_device *device,
- 	dma_set_min_align_mask(&device->device, HV_HYP_PAGE_SIZE - 1);
- 
- 	stor_device->port_number = host->host_no;
--	ret = storvsc_connect_to_vsp(device, aligned_ringbuffer_size, is_fc);
-+	ret = storvsc_connect_to_vsp(device, aligned_ringbuffer_size, is_fc,
-+				     false);
- 	if (ret)
- 		goto err_out1;
- 
-@@ -2027,12 +2055,8 @@ static int storvsc_probe(struct hv_device *device,
- 	}
- 	/* max cmd length */
- 	host->max_cmd_len = STORVSC_MAX_CMD_LEN;
--	/*
--	 * Any reasonable Hyper-V configuration should provide
--	 * max_transfer_bytes value aligning to HV_HYP_PAGE_SIZE,
--	 * protecting it from any weird value.
--	 */
- 	max_xfer_bytes = round_down(stor_device->max_transfer_bytes, HV_HYP_PAGE_SIZE);
-+	max_xfer_bytes = min(max_xfer_bytes, STORVSC_MAX_XFER_SIZE);
- 	if (is_fc)
- 		max_xfer_bytes = min(max_xfer_bytes, STORVSC_FC_MAX_XFER_SIZE);
- 
-@@ -2188,7 +2212,7 @@ static int storvsc_resume(struct hv_device *hv_dev)
- 	int ret;
- 
- 	ret = storvsc_connect_to_vsp(hv_dev, aligned_ringbuffer_size,
--				     hv_dev_is_fc(hv_dev));
-+				     hv_dev_is_fc(hv_dev), true);
- 	return ret;
- }
- 
-diff --git a/include/linux/hyperv.h b/include/linux/hyperv.h
-index e85a1a043eac..28a109c19966 100644
---- a/include/linux/hyperv.h
-+++ b/include/linux/hyperv.h
-@@ -394,6 +394,12 @@ struct vmpacket_descriptor {
- 	u64 trans_id;
- } __packed;
- 
-+/*
-+ * len8 holds the total packet length in 8-byte units, which bounds the
-+ * size of a packet that can be sent on a VMBus channel.
-+ */
-+#define VMBUS_MAX_PACKET_LEN	((u32)U16_MAX << 3)
-+
- struct vmpacket_header {
- 	u32 prev_pkt_start_offset;
- 	struct vmpacket_descriptor descriptor;
--- 
-2.43.0
+ =09=09r =3D shadow_mmu_try_split_huge_page(kvm, slot, huge_sptep);
+=20
+ =09=09/*
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+--=20
+2.34.1
+
 
