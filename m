@@ -1,130 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=148.163.150.75
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798455475;
-	b=edWMw/x3axd93zROTLFvQ7GQ4jNWpdiRxLIyzdc01i1b283vk4Zmb4Her7kR/v/qfuq+
-	 uLJJPz0conYZEas8SlK7+yqbVif9JigKiKvlDRPejk05TXRF9uH8gSZxeedOeuounbk9S
-	 FcnKhDWLeiCE50tfaDi684zMBxTBJsScNxtKR013/TbXSuf37vGQgzAArL7bEKH64Dv//
-	 fVcv+UHTnCtkx30dMNY4732G9gnbXcekDD5/Qi0Pn8z7DUqAXHttjxNY1ij0S4O6oCO2x
-	 angwYUW65k4mkpEwzWR/+XVt3c8U6pCB+tVwx7XIfgwDrAC2f2XAXrQaz/BNsOL4A2Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455475;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
-	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=aTkg0NPXx7igbVx3myAdfunlPRL0VW31TQIc9hucWbE=;
-	b=dBSv276JAk9zJttwTHESX0cGixcmxmUHIf5eVgmv+vrjWx/0rbctiWGoYlFi7iZWxTy3
-	 W6Jh6OpEUdUURTsf3S8cZO7VDJeBV4xpY6xaK9GWLc0pD3tqY9CLYgYTy8XUtg0LQeG/l
-	 aMfZu1oYo28aw+LdG1XRS7hE7OPvthqbhb95C8xC3AFAFbR32thtVvsHon3lOpFNUlzXL
-	 aG0+GyEjPaFlTZoc5/C2C2EgfAjp3YVMvGWXATpHI2fbRgTQV42V+4+07CCgw+vN29KJn
-	 YvCYkxQXK+jde5eyHQEj3Xxy6sa+Ta86RIcvhUyjNDFd8ru93R0nuZOABtdHfRuhCQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=qFhHJ3xK;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=IgF46qgw;
-	arc=fail smtp.remote-ip=148.163.150.75
-Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798455515;
+	b=HdGq1V0Nmhby5Zwti3cz+BQ7h48QcOlQLC9wKY9t9/DCHxKhmf918dufhVktUk/bre8Z
+	 qqH9+7lsJ6qw78EoMsgx+wMueijJTmz7VwHQt1eBqT5E+eav66O5xz7rewwi8x89HcXLK
+	 D2G9/GsdxoOaS/8Oie7Auajyr1SnoGRu+VE8OOcOOrqwd//Zrpo0hm+kjMNcwScqktsdH
+	 YFS5tpxewuS76Np3qRiP90GohEB1OPSLAJD2dujmIDJJ5KQqQ0q5j46Li0hZJvZDR4qtp
+	 znpBJF7wotmWpiyHiBI2tML6suzE9BST6zyqL8vEgR9Mzbe5rR1Y8o3RyvgdjNyc9dQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455515;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=pLIatqN/nM7vGOaJcvBs1dUyMNFXPU66hPJ0WTvCO7E=;
+	b=OX9oL5DF3V1CH+TFPMFNfKZ8C4jDpoTZzBkZJS227qC4bDCRzPQXYMkWFPHnsugxwOrO
+	 TYgsIw+k/pLdkBaUB2h4n06vCsVC4tXd2PSJJm7pJ16/1kuod29u5Vkhq+9uQzjNPYeGj
+	 sTeqn1WMkZoKSs8IvP5ts6UgJNY4Bk6mltr+1A0D6izTTxpn18YKkNopJsdcb+v6rnSze
+	 mYeBRuQLOU8u2c15gUGZOb+eXAC/9cciGamskGRXU6gLQ3R0+mUEBaBGu1teFt9bAFDvG
+	 Fun/0ceIznoMj4IBTg76fLNqYITVtQOlEqCY6tAA2ZUWJMCXAQpux0FOzTzZPTgV1KQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHsINl9R;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E4DC606A682;
-	Mon, 28 Dec 2026 10:57:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E4DC606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13142606A31F;
+	Mon, 28 Dec 2026 10:58:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=qFhHJ3xK;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=IgF46qgw
-Received: from pps.filterd (m0380145.ppops.net [127.0.0.1])
-	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BS9MMIC2527362;
-	Mon, 28 Dec 2026 04:57:52 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=aTkg0NPXx7igbVx3myAdfunlPRL0VW31TQIc9hucW
-	bE=; b=qFhHJ3xKnNhV1UelI052oC47ppyFPZN5HAVQgZgUmETVbqOE9JY9bwxI8
-	4OTtszV8THZMvggUaK5+RGj+TltLF7GEfSJvKTsPszs8np0KKxrrtBB5jE67MGCO
-	sj1QtToywFhWDPKbg2iHtKAIgA9tP8D9K/uuKpwxSDHXivcIKxAHJRQ7NMtDjyuB
-	qiD+CU5FNCN9onv1hZ8P+acYvICZyWIe9Z5fMqiVLeYBBBd7tjQcy54dpJmECKF9
-	OvG1aAAYJkswxlisWa4mx0TM3z2WufKqOHRkmmhM4f/LUc+x6Ys8BkBXkvTIGcG3
-	qEoYR3Kr8liGZLUw+003Y+giyGrYA==
-Received: from ph8pr06cu001.outbound.protection.outlook.com (mail-westus3azon11012012.outbound.protection.outlook.com [40.107.209.12])
-	by m0380145.ppops.net (PPS) with ESMTPS id 4jun31rbk2-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 04:57:51 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xcJsVURPmNXrKfrhc7gpubeBGqZuYiCgDfih8KimtHRV4ffTLktz+lXPthXmvQ9njoU/Q8DY8Bq5CENGLJSxtZYY6oePHYOVP3hnoE3kH0UgUyxPkLZxYCMsw2LGFnhkjdZvJWCkAy8o6GIrto3Wn8y/15yuotTiiOBJia05s+1YFlHtCrBDTD4QWxl6Q/uCoZoweZyOK+bgWnbmtuShhkvW19XP61FAziT2pReGPgtMLAAZONs1f4aHofGa64+uWWY0XfoCOXwOEShAs5Sg+4jCgNq+tGA4fgXFjVdMkYl/LNZu+vEEGIsjwZAMrMFxhdzIA1h35xxKmirXix7GOw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aTkg0NPXx7igbVx3myAdfunlPRL0VW31TQIc9hucWbE=;
- b=sYTzzGTaKq9zEC1kRkfyqEaRMFE8/8nh+0A7idVF5GWChv3qbYFYbi+uQdpr0a0LYH4h/8mNTZcJKSg3eaOBT4lTVb5LmmiGWfoC57AQ8SMx/k3RcdyjnAQTEaEoMvAun0Kb70W4vvB/6m6nm7zE+OFjbl3k2ps2R5D7rCgERxyn4Az5wu7ntxRPVC1KrAM7I0pCg2lxOxA/g/zN1P8McTANDjGYo9LrNI7uhlfTMCOYEpi/8PM8YEEXT4JSigMpwhGhMr1URL618GitDAZYEQq42s0g7pARsh8krW1o5FRwJB+6uT4he3HiqMPbEv6W4ezdfuVQWOc7BlWXbvGuJw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.194) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aTkg0NPXx7igbVx3myAdfunlPRL0VW31TQIc9hucWbE=;
- b=IgF46qgw4LY3Fooj0SWEP9EKTOwVC3l7DvfzU0xnmcNP+l8Oa/VqnzGMmHi3uiVSr16bggW0dIuZUKWJRgsc8wka0EaCdPxFCaCYTeJkyAlAdKby0RLw8eSt3zQLwx08vXMp2musaZMpW5BpVKlpqSIS9XfDBW5TFzObfTAfFUA=
-Received: from CY3P220CA0009.NAMP220.PROD.OUTLOOK.COM (2603:10b6:930:fb::14)
- by DS0PR10MB8077.namprd10.prod.outlook.com (2603:10b6:8:1f9::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Mon, 28 Dec
- 2026 10:57:48 +0000
-Received: from EA8PEPF0000000C.namprd05.prod.outlook.com
- (2603:10b6:930:fb:cafe::c) by CY3P220CA0009.outlook.office365.com
- (2603:10b6:930:fb::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 28 Dec 2026 10:57:47 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
-Received: from flwvzet200.ext.ti.com (198.47.21.194) by
- EA8PEPF0000000C.mail.protection.outlook.com (10.167.249.235) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 10:57:46 +0000
-Received: from DFLE203.ent.ti.com (10.64.6.61) by flwvzet200.ext.ti.com
- (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 28 Dec
- 2026 04:57:07 -0600
-Received: from DFLE213.ent.ti.com (10.64.6.71) by DFLE203.ent.ti.com
- (10.64.6.61) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 28 Dec
- 2026 04:57:06 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE213.ent.ti.com
- (10.64.6.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Mon, 28 Dec 2026 04:57:06 -0600
-Received: from uda0497581-ant.dhcp.ti.com (uda0497581-ant.dhcp.ti.com [10.24.51.159])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BSAteVm2787198;
-	Mon, 28 Dec 2026 04:57:03 -0600
-From: Manorit Chawdhry <m-chawdhry@ti.com>
-Date: Mon, 28 Dec 2026 16:25:56 +0530
-Subject: [PATCH v3 25/25] crypto: sa2ul - add SA3UL_CM AES support
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHsINl9R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AE9C1F000DA;
+	Mon, 28 Dec 2026 10:58:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798455514;
+	bh=pLIatqN/nM7vGOaJcvBs1dUyMNFXPU66hPJ0WTvCO7E=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=kHsINl9Rcn0vumCBfFdHCPmRkW18ZiPCRa16gItgvFzm646pSWS7lUfTDmP5uwTJg
+	 Rrdu526EJamKLXQoU4n9xIk9CYp6kGK+GGajfgFTIleeSSkynejoKXYP5jLFeKiwJb
+	 Nx2bjO2CwnoAM7+LkjIZDlr/X15AX1sslF2yDALTyw16lRQYW6jpmDMm5/Bev1DdHI
+	 lg2Wl6Il92R0LneLq9y7hNIOb8lwK/t/B0+wc0dy5LZXhXZZrGWlFyaLeQCXeInuWM
+	 uyvWF6sCjwXCM6Jeb5nZ+vMoh92xOZWk0WBUsrXdV17zq07pSBlNfPZ6PMUI2zXM8F
+	 0uP6aR89APyTA==
+Subject: Re: [PATCH] net: vrf: make the IPv4 header writable before rewriting
+ the source
+From: netdev-bot+sashiko@kernel.org
+To: malhyuk97@gmail.com
+Cc: dsahern@kernel.org, netdev@vger.kernel.org, andrew+netdev@lunn.ch,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 10:58:33 +0000
+Message-ID: <179845551374.179043.2831105090277153098@kernel.org>
+In-Reply-To: <20261224104514.868586-1-malhyuk97@gmail.com>
+References: <20261224104514.868586-1-malhyuk97@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -134,349 +63,324 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261228-b4-upstream-sa2ul-cleanup-v3-25-851e10a43d67@ti.com>
-References: <20261228-b4-upstream-sa2ul-cleanup-v3-0-851e10a43d67@ti.com>
-In-Reply-To: <20261228-b4-upstream-sa2ul-cleanup-v3-0-851e10a43d67@ti.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller"
-	<davem@davemloft.net>, Keerthy <j-keerthy@ti.com>,
-        Colin Ian King
-	<colin.i.king@gmail.com>
-CC: Andrew Davis <afd@ti.com>, Pratham T <t-pratham@ti.com>,
-        "Kamlesh
- Gurudasani" <kamlesh@ti.com>, Udit Kumar <u-kumar1@ti.com>,
-        <linux-crypto@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-        "Manorit
- Chawdhry" <m-chawdhry@ti.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798455340; l=8637;
- i=m-chawdhry@ti.com; s=20231127; h=from:subject:message-id;
- bh=okp0AzMwzY5PTwEgiafUVZGifu9bsOlUNme6+k4zMQ4=;
- b=kEw33Hk+n0hg6u79b+sORGeOrM7yzgMTAG7WHSO7WvkuWCOpnw908eJ91VxWygq9KBlrXRFw3
- Vj2vuuwiGvsC1pdbJh7XX+jkkLVK4zyvJmhDAmWPx9lceMKE42/W2i9
-X-Developer-Key: i=m-chawdhry@ti.com; a=ed25519;
- pk=fsr6Tm39TvsTgfyfFQLk+nnqIz2sBA1PthfqqfiiYSs=
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: EA8PEPF0000000C:EE_|DS0PR10MB8077:EE_
-X-MS-Office365-Filtering-Correlation-Id: f552808f-125b-48ba-6dcb-08df64d16808
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|82310400026|376014|23010399003|261223233116899003|10067099003|18002099003|22082099003|261009223027099003|261022113327099003|261021133027099003|261022075727099003|261026140227099003|261026121527099003|261021135927099003|261021130227099003|261026135527099003|261021121427099003|261021123027099003|261022105027099003|261026130827099003|261022115727099003|56012099006|261028144727099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	q5qHLeeTCMcCvlKqIQhvivFQmhhQc1NOgX7V//X+9zSoYrjeXOZhDkCDYvYOZ1e3OyYhdZVtlOYy82ZBjdK/Iip5fcwtG1zmrQTCWuCodL03ba6Lnb0Ois8kAUkgu0nVmi7M+3+r3aUe9+qlElAG3b+sY7QfqI6jAp1HNSgbfq29Hkh4F+1VuR5UcvbYJ0O4hJx6wF03YzIUIsygcjU8GWm/LTh1MYROHvGXvVJK8/tWuGY7yPDLQBNGuS17s+CaESB3306PZ0A19fHdMQMj1jfpelRdsWYPDpkWuyyxnXtDTyRARM+FABMlnX44kdqwwQlvL38nJaw9DGcrgjoGNicb+O01zNDRAUDho2fhGudr517bCfWFENRp8IYGNCferKXybLChsCF1/85CeylxwYXQTlZrEz5lpEGB386uGGV0J/0DJLCMkb2UODp8U+sda2T9JqlSFYN2L3aNHDg/t1dkkS64Fzxw02eGDFxuFACwGAdyaG7UHw0qtPMezEC1+gHLQ4wq91SD2krPgdkvGfZsKrW+Do6ZtObkkyZXaDSnPIFgxdgUWzZNNokRtEHlXn9UVVfsTHZAJmrwjiSjpbYCCmHa7yYOCs1M3ppqHCimrS74C/+0KLGOqYDSlYlbkWyyNRu0ZUl6ctEEoWFV4ysVZbEBnFZfbDosPTs8W5pUcKiBWzpMMSRfvNuCr9IfMitY3dVP87IdsDxCO+zzxQ==
-X-Forefront-Antispam-Report:
-	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(82310400026)(376014)(23010399003)(261223233116899003)(10067099003)(18002099003)(22082099003)(261009223027099003)(261022113327099003)(261021133027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261021135927099003)(261021130227099003)(261026135527099003)(261021121427099003)(261021123027099003)(261022105027099003)(261026130827099003)(261022115727099003)(56012099006)(261028144727099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	Z3J0577d8ca3ktVLNBaPC4yFp5CQCrG+UkANUXj2p2EYK5XBsyPjmM1KQpLy1qEwDwUR7vuA1cv2WosVCQvuLPZ2dcuX8KPnPXboA7LtOXibDtrkF1Eqk8PjXcT3lDeAnec+jDaadkC9DvvEJzlRJRQZLKVr7vGdN5IMwZOri1+9FgCQR5oO/WQBO+XVsETDNNwzpyxVssmSOyxtYTO0AAtWFkxpqoLEM/QmMMeEvkSVFS+4edFtduz2BcQQcuubrcJnHNNGXMdELx5kaUsm6pe/5y5xBxl4IRG5i8j1dP74VaSHx16CwwW7ErvYwLvSmnalT2eEzfOEzGcqLFPnK3gkAgjeT1b+i4TonrCJoCC0akVzIgsxLcs+kpU7NiB7/JHcKc4gBoGuFQEa8eT0r7WJgCTIcyvv85BaFi2akZLbeQhNOj+JP65ftydu9zJV
-X-Exchange-RoutingPolicyChecked:
-	UJ88hOyotdyTyJlIAA5xTzsY2aRU0WRAtRZijBqiupdqDDSHc39EpX4Ww41+or6jjyf2tbfY6HS8bR3cPchhOEco2MLpsNoJ8NfUk4K3qsmCKTLhIGBj4I8F4t6RbYYiACLaf9lgClRqpRDRsyIiUOnu6vC44AQeX0RJoJfIcOsUaH9gCLOSSuUbFeq2MOOO22DZIDyBuNQH1/KP318h9Ywg8W3SL+u+cOU0soF57y81L1tpzuhyBcGDulBIAp+mTtYfKrUYhtyef1mto4JvfqQyq51cXV6dCIIo39BjS/FfK45Evumx0PB2LAcz5UMHC5jIS7lm07oocEpwnDsybA==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 10:57:46.4966
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f552808f-125b-48ba-6dcb-08df64d16808
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	EA8PEPF0000000C.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR10MB8077
-X-Proofpoint-ORIG-GUID: o_SaI12KkUVH1HZdmmoLWHQSDPSXWBUd
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0MiBTYWx0ZWRfXwh5aLfp2ia6K
- dHgp4H9uykxrNr6iSeHVgTqZCP3OUY2aHr+UYEDjZkjd1xPUvjyg+3ac5NIsa5zfqIlUhJgfYw6
- sauV8n74EvBbgkmWNGG8M68/NzpK/wU=
-X-Authority-Analysis: v=2.4 cv=bdb+w+PB c=1 sm=1 tr=0 ts=6b3240af cx=c_pps
- a=ul7AMzggcqKAecwK2qVOCw==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22
- a=gO1vWkAQAl3rybz1DQOp:22 a=sozttTNsAAAA:8 a=3T_XwJiAtBnqFbxq5rgA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: o_SaI12KkUVH1HZdmmoLWHQSDPSXWBUd
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0MiBTYWx0ZWRfXweddSDpLuOyI
- B9VwgwDSYeL0IIdxM1khs4JdNlFCGjPTXrzWk7jYP9EqmiIpSdnbj07lY8lNibwFLoW69OuP2V2
- 4nZqIII6ONqW0+CIL7+oizTkpqP5a8dUnxxsppnQy+4kWhTT8hk6VHWisbXhpdaHY0BPZoRfSZ4
- 7wHUqn6kn4Xsu2+v4odLLMSduTzqCxYqBkbit3ydOpKN1fJFAtuSyMn0lPsnCLxAFJ3s4gXkTVS
- 2DyHgOYSGwtSSUfy5qGo+iy5cDC3EDNFpeGqcOfZ+KbAWzvJclyoQpccvVVpAx/wMnyhqGvG5df
- 1Q0opiu19i57cKNyoFxnWrSCuQnguiCgE+UwidqKh+pbQA6XKz9OJGIsK4Sz0vAjkMY9qjySVWG
- OTW2OYvuJHMukgnClNu6raldI1rUgqQ/X6qEXlbTcXkBMTnJ7dfw8VBbdOTFEVLecUdikznEX6Q
- nb9CnkfL809DSFDTLPw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 bulkscore=0 priorityscore=1501 lowpriorityscore=0
- clxscore=1015 adultscore=0 spamscore=0 impostorscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280042
 
-SA3UL_CM revision 3.1 needs an extra key-schedule round for AES-256
-decryption and a random AES-ECB operation after power-up to activate
-its side-channel countermeasures.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Derive round 15 in a separate temporary and wipe it after copying,
-rather than overflowing the expanded-key array.
+Critical: 0 · High: 1 (3) · Medium: 0 (2) · Low: 2
 
-Prime the hardware through sa_run() before registering algorithms,
-so self-tests cannot precede the random operation. Use a temporary
-context and a callback that releases DMA state and wakes the waiter.
-Use a DMA result callback so an aborted or short transfer fails probe
-instead of being treated as successful priming. Bound the wait to ten
-seconds and terminate DMA synchronously on timeout before releasing
-the temporary context, buffers and stack-backed completion state.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: Manorit Chawdhry <m-chawdhry@ti.com>
----
- drivers/crypto/sa2ul.c | 156 ++++++++++++++++++++++++++++++++++++++++++++++++-
- drivers/crypto/sa2ul.h |   3 +
- 2 files changed, 157 insertions(+), 2 deletions(-)
+- [High] The fix is incomplete: the skb head is unshared only in
+  vrf_process_v4_outbound().
+- [Low] The changelog blames only the 4-byte ip4h->saddr write and says
+  "I only observed a crash".
+- [Low] net: vrf: unnecessary skb_cow_head() on route-error and local-
+  xmit paths
 
-diff --git a/drivers/crypto/sa2ul.c b/drivers/crypto/sa2ul.c
-index 484c1c722881..2a68874aa424 100644
---- a/drivers/crypto/sa2ul.c
-+++ b/drivers/crypto/sa2ul.c
-@@ -13,6 +13,7 @@
- #include <linux/dmaengine.h>
- #include <linux/dmapool.h>
- #include <linux/interrupt.h>
-+#include <linux/jiffies.h>
- #include <linux/kernel.h>
- #include <linux/mempool.h>
- #include <linux/module.h>
-@@ -21,6 +22,8 @@
- #include <linux/of_platform.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-+#include <linux/random.h>
-+#include <linux/slab.h>
- 
- #include <crypto/aes.h>
- #include <crypto/algapi.h>
-@@ -399,11 +402,22 @@ static void sa_prepare_iopads(struct algo_data *data, const u8 *key,
- 	memzero_explicit(&k, sizeof(k));
- }
- 
-+/* SubWord using kernel AES S-box */
-+static inline u32 sa_aes_subword(u32 w)
-+{
-+	return (u32)crypto_aes_sbox[w & 0xff] |
-+	       ((u32)crypto_aes_sbox[(w >> 8) & 0xff] << 8) |
-+	       ((u32)crypto_aes_sbox[(w >> 16) & 0xff] << 16) |
-+	       ((u32)crypto_aes_sbox[(w >> 24) & 0xff] << 24);
-+}
-+
- /* Derive the inverse key used in AES-CBC decryption operation */
--static inline int sa_aes_inv_key(u8 *inv_key, const u8 *key, u16 key_sz)
-+static inline int sa_aes_inv_key(u8 *inv_key, const u8 *key, u16 key_sz,
-+				 bool aes_cm)
- {
- 	struct crypto_aes_ctx ctx __cleanup(aes_zeroize_ctx);
- 	int key_pos;
-+	u32 round15[4];
- 
- 	if (aes_expandkey(&ctx, key, key_sz)) {
- 		dev_err(sa_k3_dev, "%s: bad key len(%d)\n", __func__, key_sz);
-@@ -416,6 +430,24 @@ static inline int sa_aes_inv_key(u8 *inv_key, const u8 *key, u16 key_sz)
- 		ctx.key_enc[53] = ctx.key_enc[52] ^ ctx.key_enc[47];
- 	}
- 
-+	/*
-+	 * SA3UL CM hardware variant needs an extra round 15 for AES-256.
-+	 * ctx.key_enc[] only holds 60 words (rounds 0-14), so round 15 is
-+	 * computed into a local array.
-+	 */
-+	if (key_sz == AES_KEYSIZE_256 && aes_cm) {
-+		round15[0] = sa_aes_subword(ctx.key_enc[59]) ^ ctx.key_enc[52];
-+		round15[1] = round15[0] ^ ctx.key_enc[53];
-+		round15[2] = round15[1] ^ ctx.key_enc[54];
-+		round15[3] = round15[2] ^ ctx.key_enc[55];
-+
-+		/* Decrypt key = round14 || round15 */
-+		memcpy(inv_key, &ctx.key_enc[56], 16);
-+		memcpy(inv_key + 16, round15, 16);
-+		memzero_explicit(round15, sizeof(round15));
-+		return 0;
-+	}
-+
- 	/* Based crypto_aes_expand_key logic */
- 	switch (key_sz) {
- 	case AES_KEYSIZE_128:
-@@ -455,7 +487,10 @@ static int sa_set_sc_enc(struct algo_data *ad, const u8 *key, u16 key_sz,
- 
- 	/* For AES-CBC decryption get the inverse key */
- 	if (ad->inv_key && !enc) {
--		if (sa_aes_inv_key(&sc_buf[SC_ENC_KEY_OFFSET], key, key_sz))
-+		struct sa_crypto_data *dev_data = dev_get_drvdata(sa_k3_dev);
-+		bool aes_cm = dev_data ? dev_data->aes_cm : false;
-+
-+		if (sa_aes_inv_key(&sc_buf[SC_ENC_KEY_OFFSET], key, key_sz, aes_cm))
- 			return -EINVAL;
- 	/* For all other cases: key is used */
- 	} else {
-@@ -2440,6 +2475,114 @@ static const struct of_device_id of_match[] = {
- };
- MODULE_DEVICE_TABLE(of, of_match);
- 
-+/*
-+ * SA3UL_CM (aes_cm) requires a one-time TRNG-seeded AES-ECB priming
-+ * operation after every power-up/reset before its side-channel
-+ * countermeasures are considered active.
-+ */
-+static void sa_aes_cm_trng_prime_callback(void *data,
-+					  const struct dmaengine_result *result)
-+{
-+	struct sa_rx_data *rxd = data;
-+	struct crypto_async_request *base = rxd->req;
-+	int err = result->result == DMA_TRANS_NOERROR && !result->residue ? 0 : -EIO;
-+
-+	/* sa_run() bypasses crypto_engine, so complete the wait directly. */
-+	sa_sync_from_device(rxd);
-+	sa_free_sa_rx_data(rxd);
-+	crypto_req_done(base->data, err);
-+}
-+
-+static int sa_aes_cm_trng_prime(struct sa_crypto_data *dev_data)
-+{
-+	struct sa_tfm_ctx *ctx;
-+	struct algo_data ad = { 0 };
-+	struct sa_cmdl_cfg cfg = { 0 };
-+	struct crypto_async_request base = { 0 };
-+	struct crypto_wait wait;
-+	struct sa_req req = { 0 };
-+	struct scatterlist sg;
-+	u8 key[AES_KEYSIZE_128] = { 0 };
-+	u8 *pt = NULL;
-+	bool ctx_ready = false;
-+	int cmdl_len;
-+	int ret;
-+
-+	ctx = kzalloc_obj(*ctx, GFP_KERNEL);
-+	if (!ctx)
-+		return -ENOMEM;
-+
-+	ctx->dev_data = dev_data;
-+	ret = sa_init_ctx_info(&ctx->enc, dev_data);
-+	if (ret)
-+		goto out;
-+	ctx_ready = true;
-+
-+	ad.enc_eng.eng_id = SA_ENG_ID_EM1;
-+	ad.enc_eng.sc_size = SA_CTX_ENC_TYPE1_SZ;
-+	ad.mci_enc = mci_ecb_enc_array[0];
-+
-+	get_random_bytes(key, sizeof(key));
-+	pt = kmalloc(AES_BLOCK_SIZE, GFP_KERNEL);
-+	if (!pt) {
-+		ret = -ENOMEM;
-+		goto out;
-+	}
-+	get_random_bytes(pt, AES_BLOCK_SIZE);
-+
-+	ret = sa_init_sc(&ctx->enc, dev_data->match_data, key, sizeof(key),
-+			 NULL, 0, &ad, 1, &ctx->enc.epib[1]);
-+	if (ret)
-+		goto out;
-+
-+	cfg.enc = true;
-+	cfg.enc_eng_id = ad.enc_eng.eng_id;
-+	cfg.iv_size = 0;
-+	cmdl_len = sa_format_cmdl_gen(&cfg, (u8 *)ctx->enc.cmdl,
-+				      &ctx->enc.cmdl_upd_info);
-+	if (cmdl_len <= 0 || cmdl_len > SA_MAX_CMDL_WORDS * sizeof(u32)) {
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+	ctx->enc.cmdl_size = cmdl_len;
-+
-+	sg_init_one(&sg, pt, AES_BLOCK_SIZE);
-+	crypto_init_wait(&wait);
-+	base.flags = CRYPTO_TFM_REQ_MAY_SLEEP;
-+	base.complete = crypto_req_done;
-+	base.data = &wait;
-+
-+	req.size = AES_BLOCK_SIZE;
-+	req.enc_size = AES_BLOCK_SIZE;
-+	req.type = CRYPTO_ALG_TYPE_SKCIPHER;
-+	req.base = &base;
-+	req.ctx = ctx;
-+	req.enc = true;
-+	req.src = &sg;
-+	req.dst = &sg;
-+	req.callback = sa_aes_cm_trng_prime_callback;
-+
-+	ret = sa_run(&req);
-+	if (ret == -EINPROGRESS) {
-+		if (!wait_for_completion_timeout(&wait.completion,
-+						 msecs_to_jiffies(10000))) {
-+			/* Stop DMA and late callbacks before releasing the stack wait. */
-+			sa_cancel_dma(dev_data);
-+			ret = -ETIMEDOUT;
-+		} else {
-+			ret = wait.err;
-+		}
-+	}
-+
-+out:
-+	if (ctx_ready)
-+		sa_free_ctx_info(&ctx->enc, dev_data);
-+	memzero_explicit(key, sizeof(key));
-+	kfree_sensitive(pt);
-+	kfree_sensitive(ctx);
-+	return ret;
-+}
-+
- static int sa_ul_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-@@ -2480,6 +2623,7 @@ static int sa_ul_probe(struct platform_device *pdev)
- 	major = FIELD_GET(SA_REVISION_MAJOR_MASK, rev);
- 	minor = FIELD_GET(SA_REVISION_MINOR_MASK, rev);
- 	dev_info(dev, "SAxUL_VERSION: %u.%u\n", major, minor);
-+	dev_data->aes_cm = (major == 3 && minor == 1);
- 
- 	ret = sa_init_mem(dev_data);
- 	if (ret)
-@@ -2511,6 +2655,14 @@ static int sa_ul_probe(struct platform_device *pdev)
- 	if (val & ~status)
- 		writel_relaxed(val, saul_base + SA_ENGINE_ENABLE_CONTROL);
- 
-+	if (dev_data->aes_cm) {
-+		ret = sa_aes_cm_trng_prime(dev_data);
-+		if (ret) {
-+			dev_err_probe(dev, ret, "SA3UL CM TRNG priming failed\n");
-+			goto free_engine;
-+		}
-+	}
-+
- 	sa_register_algos(dev_data);
- 
- 	ret = of_platform_populate(node, NULL, NULL, dev);
-diff --git a/drivers/crypto/sa2ul.h b/drivers/crypto/sa2ul.h
-index a727e81bbf1b..c50daa134805 100644
---- a/drivers/crypto/sa2ul.h
-+++ b/drivers/crypto/sa2ul.h
-@@ -174,6 +174,7 @@ struct sa_rx_data;
-  * @request_lock: protects request admission against teardown
-  * @dma_lock: serializes DMA setup against cancellation
-  * @stopping: reject hardware requests during teardown
-+ * @aes_cm: True if the hardware is SA3UL_CM
-  */
- struct sa_crypto_data {
- 	const struct sa_match_data *match_data;
-@@ -193,6 +194,8 @@ struct sa_crypto_data {
- 	spinlock_t		request_lock; /* request admission */
- 	struct mutex		dma_lock; /* DMA setup and cancellation */
- 	bool			stopping;
-+	/* true if HW is SA3UL_CM (SA_REVISION major=3 minor=1) */
-+	bool aes_cm;
- };
- 
- /**
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  vrf_process_v4_outbound() checks for ETH_HLEN + sizeof(struct iphdr)…
+- [High] This problem wasn't introduced by this patch, but vrf_setup()
+  inherits IFF_TX_SKB_SHARING from ether_setup() and never clears it.
+- [High] This problem wasn't introduced by this patch, but
+  vrf_process_v4_outbound() guarantees only 20 bytes of IPv4 header in…
+- [Medium] This problem wasn't introduced by this patch, but
+  vrf_process_v4_outbound() rewrites ip4h->saddr when it is zero and…
+- [Medium] This problem wasn't introduced by this patch, but the new
+  skb_cow_head() failure path in vrf_process_v4_outbound() goes to…
+
+--
+
+net: vrf: make the IPv4 header writable before rewriting the source
+
+This patch adds skb_cow_head() to vrf_process_v4_outbound() so the skb head
+is private before ip4h->saddr is filled in. The skb can be a clone, for
+example from a tc mirred egress redirect into the vrf device, in which case
+the write lands in data that another reference still uses.
+
+> vrf_process_v4_outbound() sets ip4h->saddr when the packet has no source
+> address. The skb here can be a clone (for example a tc mirred egress
+> redirect into the vrf device), so its head is shared and writing
+> ip4h->saddr corrupts the data another reference still points at. Cow the
+> head first, as ipvlan did in commit a45dbf182137 ("ipvlan: make outbound
+> skb headers writable").
+>
+> Reproduced on v6.12.123 (plain and KASAN) by redirecting a cloned frame
+> into a vrf device behind a delaying qdisc. Reachable without privilege on
+> kernels with unprivileged user namespaces, admin only otherwise. I only
+> observed a crash.
+
+[Severity: Low]
+This isn't a bug in the code, but could the changelog explain how the
+4-byte ip4h->saddr write in vrf_process_v4_outbound() (drivers/net/vrf.c)
+leads to the crash, and include the trimmed oops or KASAN output?
+
+The saddr write only happens when the source address is zero, while the
+added skb_cow_head() is unconditional. It also covers later writes to the
+shared head that the changelog doesn't mention:
+
+vrf_ip_local_out()
+  dst_output()
+    neigh_hh_output()          copies the link-layer header into headroom
+    xfrm4_transport_output()   memmove() of the IPv4 header
+
+Could the reported crash come from one of those writes instead?
+
+It may also be worth stating that the head must be private for the whole
+IPv4 output path, so that the call isn't later moved inside the
+if (!ip4h->saddr) block.
+
+> diff --git a/drivers/net/vrf.c b/drivers/net/vrf.c
+> index 79d433f49f803..dcad1b921dfaf 100644
+> --- a/drivers/net/vrf.c
+> +++ b/drivers/net/vrf.c
+> @@ -499,6 +499,9 @@ static netdev_tx_t vrf_process_v4_outbound(struct sk_buff *skb,
+>  	if (!pskb_may_pull(skb, ETH_HLEN + sizeof(struct iphdr)))
+>  		goto err;
+
+[Severity: High]
+This is a pre-existing issue, but can this pskb_may_pull() in
+vrf_process_v4_outbound() (drivers/net/vrf.c) leave part of the IPv4 header
+outside the linear area when the network offset is larger than ETH_HLEN?
+
+The check assumes a 14-byte offset, while ip_hdr(skb) uses the real
+skb->network_header.
+
+>From reading the code (not reproduced), a GRE device with no remote and not
+in collect_md mode has a hard_header_len of at least 24:
+
+net/ipv4/ip_gre.c:ipgre_tunnel_init() {
+    ...
+	dev->hard_header_len = tunnel->hlen + sizeof(*iph);
+    ...
+}
+
+If an AF_PACKET SOCK_RAW frame larger than a page is sent on that device,
+only the first 24 bytes are linear. When a clsact egress mirred action
+clones it to the vrf, tcf_mirred_to_dev() sees at_nh == expects_nh and
+doesn't adjust the offset.
+
+pskb_may_pull(skb, 34) then leaves only 10 bytes of the IPv4 header linear,
+so saddr and daddr are read from uninitialized tailroom. They are used as
+the route key and, if the packet is fragmented later, ip_frag_next() can
+copy them onto the wire. The saddr rewrite also lands past the tail.
+
+The new skb_cow_head() doesn't help here, since pskb_expand_head() copies
+linear data only up to the tail.
+
+vrf_process_v6_outbound() has the same mismatch with sizeof(struct
+ipv6hdr). Would it make sense for both functions to use
+pskb_network_may_pull() with their own header size, as ipvlan does?
+
+drivers/net/ipvlan/ipvlan_core.c:ipvlan_process_v4_outbound() {
+    ...
+	if (!pskb_network_may_pull(skb, sizeof(struct iphdr)) ||
+	    skb_cow_head(skb, 0))
+    ...
+}
+
+[Severity: High]
+This isn't a bug introduced by this patch, but should
+vrf_process_v4_outbound() (drivers/net/vrf.c) also validate ip4h->ihl and
+ip4h->version? Only the 20-byte base header is guaranteed to be linear
+here.
+
+>From reading the code (not reproduced), consider a crafted AF_PACKET
+SOCK_RAW frame sent on the vrf device with ihl = 15, DF clear and a length
+of more than a page that also exceeds the egress MTU.
+
+packet_snd() keeps only the 14-byte Ethernet header linear and puts the
+rest in page frags. The pskb_may_pull() above then moves the tail to the
+end of the base header, and the packet later reaches ip_do_fragment():
+
+net/ipv4/ip_output.c:ip_do_fragment() {
+    ...
+	hlen = iph->ihl * 4;
+    ...
+}
+
+net/ipv4/ip_output.c:ip_frag_next() {
+    ...
+	skb_copy_from_linear_data(skb, skb_network_header(skb2), state->hlen);
+    ...
+}
+
+Does this copy 60 bytes when only 20 are linear, putting up to 40 bytes of
+uninitialized heap memory into each transmitted fragment?
+
+For comparison, raw_send_hdrinc() in net/ipv4/raw.c rejects such headers:
+
+	if (iphlen > length || iphlen < sizeof(*iph))
+		goto error_free;
+
+Could this function reject ihl < 5 or version != 4, pull
+skb_network_offset(skb) + ihl * 4 bytes, and reload ip4h before using it?
+
+>
+> +	if (skb_cow_head(skb, 0))
+> +		goto err;
+> +
+
+[Severity: Low]
+This isn't a correctness problem, but does skb_cow_head() need to run
+this early in vrf_process_v4_outbound() (drivers/net/vrf.c)?
+
+For an skb with a cloned header, it does a GFP_ATOMIC
+pskb_expand_head(), which allocates a new head and copies the linear
+data. Two paths after this point never write to the packet header, so
+the copy is wasted there:
+
+	rt = ip_route_output_flow(net, &fl4, NULL);
+	if (IS_ERR(rt))
+		goto err;
+    ...
+	if (rt->dst.dev == vrf_dev)
+		return vrf_local_xmit(skb, vrf_dev, &rt->dst);
+
+Up to here ip4h is only read to fill in fl4. On a route lookup failure
+the skb is freed right away by vrf_tx_error(). In the local case,
+vrf_local_xmit() only changes skb metadata before handing the skb to
+__netif_rx().
+
+Cloned headers are common on this path, for example with tcpdump running
+on the vrf device or with tc mirred redirecting into it. Locally
+destined packets then pay for a copy they don't need, and can be dropped
+if the atomic allocation fails.
+
+Could the call move below the vrf_local_xmit() short circuit, for
+example right after skb_dst_set(skb, &rt->dst)? That still unshares the
+head before the ip4h->saddr write and vrf_ip_local_out(). ip4h would
+have to be reloaded with ip_hdr(skb) afterwards, since
+pskb_expand_head() can replace the head.
+
+Or is the early placement intentional, to keep the pointer handling
+simple?
+
+[Severity: High]
+Does vrf_process_v6_outbound() (drivers/net/vrf.c) need the same
+skb_cow_head() call?
+
+is_ip_tx_frame() sends ETH_P_IPV6 frames there, so it can receive the same
+cloned skbs from tc mirred. It only makes the header linear, then strips
+the Ethernet header and passes the skb on with the head still shared:
+
+drivers/net/vrf.c:vrf_process_v6_outbound() {
+    ...
+	if (!pskb_may_pull(skb, ETH_HLEN + sizeof(struct ipv6hdr)))
+		goto err;
+
+	iph = ipv6_hdr(skb);
+    ...
+	__skb_pull(skb, skb_network_offset(skb));
+
+	memset(IP6CB(skb), 0, sizeof(*IP6CB(skb)));
+	ret = vrf_ip6_local_out(net, skb->sk, skb);
+    ...
+}
+
+ip6_finish_output2() reallocates the head only when there is too little
+headroom, and doesn't check for a clone. With a cached hardware header,
+neigh_hh_output() then writes into the shared headroom, which holds the
+other reference's Ethernet header:
+
+include/net/neighbour.h:neigh_hh_output() {
+    ...
+	memcpy(skb->data - HH_DATA_MOD, hh->hh_data,
+	       HH_DATA_MOD);
+    ...
+}
+
+If a transport-mode xfrm policy applies, xfrm6_transport_output() can also
+memmove() the IPv6 header inside the shared head.
+
+Does this leave the shared-head corruption reachable by sending IPv6
+instead of IPv4? The ipvlan commit cited in the changelog, a45dbf182137
+("ipvlan: make outbound skb headers writable"), added skb_cow_head() to
+both the v4 and v6 functions.
+
+Could the same check be added after pskb_may_pull() and before
+iph = ipv6_hdr(skb) in vrf_process_v6_outbound()?
+
+[Severity: High]
+This is a pre-existing issue, but should vrf_setup() (drivers/net/vrf.c)
+clear IFF_TX_SKB_SHARING? It inherits the flag from ether_setup(), which
+tells pktgen that the vrf transmit path accepts skbs with users > 1.
+
+The new skb_cow_head() in vrf_process_v4_outbound() is a no-op for an skb
+that is shared but not cloned. The function then changes the dst, pulls
+skb->data, clears the control block and may queue the skb.
+
+>From reading the code (not reproduced), with pktgen running clone_skb > 0
+on a vrf device and an unresolved next hop:
+
+pktgen_xmit()
+  vrf_xmit()
+    vrf_process_v4_outbound()
+      ip_finish_output2()
+        __neigh_event_send()
+          __skb_queue_tail(&neigh->arp_queue, skb);
+
+vrf_xmit() reports success and pktgen submits the same sk_buff again while
+it is still on arp_queue.
+
+Can the second __skb_queue_tail() corrupt the list, so that the skb is
+freed while still queued?
+
+ipvlan clears the flag in its setup code:
+
+	dev->priv_flags &= ~(IFF_XMIT_DST_RELEASE | IFF_TX_SKB_SHARING);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but the new goto err in
+vrf_process_v4_outbound() adds another path to the non-atomic counter
+update in vrf_tx_error() (drivers/net/vrf.c):
+
+static void vrf_tx_error(struct net_device *vrf_dev, struct sk_buff *skb)
+{
+	vrf_dev->stats.tx_errors++;
+	kfree_skb(skb);
+}
+
+vrf_setup() sets dev->lltx = true and IFF_NO_QUEUE, so there is no transmit
+lock or default qdisc to serialize this.
+
+If two CPUs transmitting on the same vrf device hit an error path together,
+can one of the tx_errors increments be lost?
+
+The other tx_errors++ sites in vrf.c follow the same pattern. Would
+DEV_STATS_INC(dev, tx_errors) work here, as used in ipvlan?
+
+>  	ip4h = ip_hdr(skb);
+>
+>  	memset(&fl4, 0, sizeof(fl4));
+
+[Severity: Medium]
+This is a pre-existing issue, but does the saddr rewrite later in
+vrf_process_v4_outbound() (drivers/net/vrf.c) leave ip4h->check stale?
+
+	if (!ip4h->saddr) {
+		ip4h->saddr = inet_select_addr(skb_dst(skb)->dev, 0,
+					       RT_SCOPE_LINK);
+	}
+
+When a frame arrives with a zero source address and inet_select_addr()
+returns a non-zero one, nothing in vrf.c updates the header checksum.
+
+vrf_ip_local_out() only calls vrf_nf_reset_ct(), the LOCAL_OUT hook and
+dst_output(). Unlike __ip_local_out() in net/ipv4/ip_output.c, it doesn't
+call ip_send_check().
+
+Unless the packet is fragmented or GSO-segmented later, will it be sent
+with an invalid IPv4 header checksum? A TCP or UDP checksum already
+computed over the zero source address would also become stale.
+
+Would adding ip_send_check(ip4h) after the saddr update be the minimum
+needed here?
 
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224104514.868586-1-malhyuk97%40gmail.com
