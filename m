@@ -1,53 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798461780;
-	b=GdPE6mI3Ug4WWQSmk04iK0iDzicR4Qe/BK8W5WkEoNJtxFAtjex8JQg2g/BW59Pg64WW
-	 v8r80Fs2N9b8hireEzUpT+FgxH2pCZ4dROtetniJTF3iANWGC4qTJxCS1Hrsx/VgEXnKS
-	 FJBdPp4EifFJ4IJp1Ni6gkWm4YKc2YiNhjWID2oUGVf0EI4seOMYz1kNr2fM/ft3DR0R5
-	 cBUYw+B/n+K1TDzeRqecrkhHJvy2saUAO3hWRQWheF9wIqxtkqrEsULVNArktkY8XDHmN
-	 wQdstXqe9OS1M9ZclVgtxvBW0K1H8486fiIrqoKbLiZBWfSuwqPnR+OFEUvYd/yKp7g==
+	t=1798461857;
+	b=sQHREF6N9SxW55z3fVH3fYyO+Vn7rqffbnrCJ828h68kCsQQp2Z9x3Zq9DSpicSmVWaS
+	 kN+3+TBMhd2MIkowelAwszJKEztgpSJGHy1f0xN3Tw8hzNarHfiV5PbvBe+gbbd+jmMVr
+	 P8Y4pNJvXbzgu99xHXGbYh3PFtMSQlsgZvOKgK3/x7UkrCgiaw0D+y+Z0m2vdvLAN/E0t
+	 qthNnG2hIoUiDA2jyG5RjQKs600HC7O9aTWxwJ7OFV9LYAxo5291jpw+XOqy1bVd2tM1i
+	 evyM61UYcJ4vcTSkKUwzo1sEwaCK559e9u6K+W8A188jpAF3LkiMo7ecSmfkyC0XK8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798461780;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IzvNc0ho2glChd9nnsdj9MouacovFpge2iJZcLNH2Hw=;
-	b=LhURlWN0NK9yu1woGK1y7TnUsT2YpaAZ9gQ7ShQYn18fWITXeaCSPBUTtCF/6s/dT/wQ
-	 CZgSVdyWUlIQmNGwtOSRptklt9vUIg2jhSUnA1Lqt/ijPBfjNsQLG33uo0VlB6DIWbmm1
-	 M6ogaKxTh8Cin4PinbLG2x1L9VXtf2zcGE7V+RvZ5vDs+VXOG9bfG+lWrVFbUR3U9dqGI
-	 18kVWNYFaX/RrdlFphAe+rOer/ToJAr2S9Y2WG4b75/asBD1NZCpNAE7iHOkhfWoYZbH0
-	 hU4tvDEyDqyK5VLr4DysiQTf6cMaWOa/2ckhe/2MX4yQeAz69Gl4OSQq34RhC//ESMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798461857;
+	h=DMARC-Filter:DKIM-Signature:Content-Transfer-Encoding:X-Mailer:
+	 Content-Type:X-Original-From:To:Message-Id:From:Subject:Date:
+	 Mime-Version:X-Lms-Return-Path:Cc;
+	bh=YJHkOda/zw5KhfMh5t1t98wqyHeO1RyiXbtwFTM87Tc=;
+	b=Q5yot5xjsGbAmYdSXF3vKKFCtA3Ly0x5v+0mJYOjBLf8tIgIyEKxx8EdhZdTIy0DCewC
+	 2lE4ryOsuBMb0K3PZESPauDahOW+Ne4dwk8SP+mq/K6sbiVqP2M1qi86sQfMqJu+vDK6A
+	 JM0qr2nwVL71mUft3mTlVLZKPNzOVB828/hsXYZcOQ/reA4GjblBcqqxzzShYDnJJnJBm
+	 EpDqxAZh/07fYL7+WOfZdcBQPlcNVFy7IOBVICdFX/8IJVxhDSP6Ws4bKVUW9KsI5Cx4s
+	 vuHAgGCxF4lzBTOXCh+0WgqJC8tCL9AOb67twLOIHs9gYCPKbSZV//oyALOZtivyeuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iji+pcvk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=DUtf5T5N;
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC934606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:43:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D0DA606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:44:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D0DA606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Iji+pcvk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3372B1F000DA;
-	Mon, 28 Dec 2026 12:42:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798461780;
-	bh=IzvNc0ho2glChd9nnsdj9MouacovFpge2iJZcLNH2Hw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Iji+pcvkaflPlLiyOSd0Q5PgUCF/BDmWwZyPEc9mVZFMhmXNFBssTShuFjbox0Y8O
-	 35sKBgzti70sb7Gf0R2w1nsjGjo4zSqhjE2OvqnG4/vLzB6xmurEF4vAZruN7TW3tQ
-	 P4Wax0hCY7yCuBWB4I+UfIBzd32OLgILztmWFWN+mbPVm6AlIWCauBAZ5sZjq5Fb2N
-	 y4z+kVb+m8VrmZsQHEFJi/YQUa3AxQX4VbWx+sfWNrslfW70MDigV5yuz+YP4cMkS8
-	 7rTbtJTkcg92PdHzVloqGTj4P+Z/JdVuE5WMOpj2rEinwUFaYJSSYbOlQrqH1IHljS
-	 JVdCtBN9NEjHQ==
-Date: Mon, 28 Dec 2026 12:42:56 +0000
-From: Daniel Thompson <danielt@kernel.org>
-To: Chris Mason <mason@kernel.org>
-Cc: jason.wessel@windriver.com, kgdb-bugreport@lists.sourceforge.net,
-	dianders@chromium.org, riel@surriel.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] kdb: don't read the parent of a reaped task
-Message-ID: <azJZUA914xXJ_e4G@aspen.lan>
-References: <20261210034644.14865-1-mason@kernel.org>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=DUtf5T5N
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1798461850; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=YJHkOda/zw5KhfMh5t1t98wqyHeO1RyiXbtwFTM87Tc=;
+ b=DUtf5T5NX0BDgOSW7KB6iPQRcnVsxJQtibn1/hDCkEpDnjpf6B75/IsZvBupy49zE6qe1B
+ O3COylnqI46synRZteUYwmWX+DDBb0z6GZbPvyEs0jIXKsiu96rwMY3mNew4J17+5G6ssw
+ 65I8sXVoFXKpIquC7wYhw9LkmVcEBImvlQsv80+VE2zdtFKCKrmWNhnu5Zqag84gWKn4H+
+ 40ulO8zyqPRTnunV5UOqdtkhA8Tzmcmmn0moJ7ouvJRQ4fWBz/w3wxrHvYLgVpSN3Yn7tf
+ oBqI7en/FPhNCMZYQE2ELpgRXHHWvVf3EW1qJbDN/thU1FEb8Le7Y8jzi040SA==
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Content-Type: text/plain; charset=UTF-8
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+To: "Bjorn Helgaas" <bhelgaas@google.com>, "Lukas Wunner" <lukas@wunner.de>
+Message-Id: <20261228124405.16736-1-zhujia.zj@bytedance.com>
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
+Subject: [PATCH v2 0/2] PCI: pciehp: Fix reset_lock deadlock and slot reset races
+Date: Mon, 28 Dec 2026 20:44:03 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,35 +60,45 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210034644.14865-1-mason@kernel.org>
+Mime-Version: 1.0
+X-Lms-Return-Path: <lba+26b325999+c853f2+vger.kernel.org+zhujia.zj@bytedance.com>
+Cc: =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	"Kuppuswamy Sathyanarayanan" <sathyanarayanan.kuppuswamy@linux.intel.com>, 
+	"Alex Williamson" <alex.williamson@redhat.com>, 
+	"Priyank Rathod" <rathodpriyank@google.com>, <linux-pci@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>, "Jia Zhu" <zhujia.zj@bytedance.com>
 
-On Mon, Dec 14, 2026 at 09:39:36AM -0500, Chris Mason wrote:
-> kdb's ps and bt commands cause a use-after-free if a CPU is still
-> running a task that has been reaped.
->
-> A task that nobody waits for reaps itself in exit_notify(), and runs on
-> for a while. If its parent exits during that time, the task doesn't get
-> a new one. kdb_ps1() then reads the PID of a freed parent.
->
-> The fix used here is to skip the parent of a task that has been reaped.
-> This also adds a missing rcu_dereference().
->
-> Fixes: 5d5314d6795f ("kdb: core for kgdb back end (1 of 2)")
-> Reviewed-by: Rik van Riel <riel@surriel.com>
-> Reviewed-by: Douglas Anderson <dianders@chromium.org>
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> ---
-> This is an AI generated fix, on top of v7.4-rc6.
->
-> It's from this series, and Alexei only took the bpf patches:
-> https://lore.kernel.org/all/20261208195337.14861-1-mason@kernel.org/
+This series fixes the circular locking dependency and multi-slot VFIO
+unplug deadlock between ctrl->reset_lock and pci_rescan_remove_lock in
+pciehp, along with the empty-bus link-wait and spurious DLLSC/PDC races
+when an SBR runs concurrently with slot bring-up or teardown.
 
-Thanks for reposting. I would certainly have overlooked this otherwise.
-I did, in fact. I had already archived the other thread before reading
-this patch!
+Patch 1 ensures pciehp_reset_slot() waits for link recovery and updates
+cur_bus_speed when an active slot's subordinate->devices list is empty,
+and discards SBR-induced spurious DLLSC/PDC events directly during
+POWEROFF_STATE.
 
+Patch 2 drops ctrl->reset_lock before acquiring pci_rescan_remove_lock
+in pciehp_configure_device() and pciehp_unconfigure_device() to enforce
+pci_rescan_remove_lock -> ctrl->reset_lock ordering.
 
-Daniel.
+Changes in v2:
+- Add Patch 1 to wait for link recovery and refresh cur_bus_speed in
+  pciehp_reset_slot() on an empty subordinate bus, and discard
+  SBR-induced spurious DLLSC/PDC events during POWEROFF_STATE
+  (Sashiko AI review, Priyank Rathod).
+- Keep ctrl->reset_lock held across the final PCI_COMMAND quiesce write
+  through pci_unlock_rescan_remove() and remove_board() in Patch 2.
+- Link to v1: https://lore.kernel.org/r/20261221130417.85432-1-zhujia.zj@bytedance.com
+
+Jia Zhu (2):
+  PCI: pciehp: Fix empty-bus link wait and teardown events on slot reset
+  PCI: pciehp: Fix deadlock between reset_lock and
+    pci_rescan_remove_lock
+
+ drivers/pci/hotplug/pciehp_hpc.c | 45 ++++++++++++++++++++++++++++++--
+ drivers/pci/hotplug/pciehp_pci.c | 14 ++++++++++
+ 2 files changed, 57 insertions(+), 2 deletions(-)
+
+-- 
+2.39.5 (Apple Git-154)
