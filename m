@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438781;
-	b=aDk4qgnCHHG9fXcZHJMjcsobonzHQzyVD+8uWfdn1+OYxNEcSEa1AUrTWBe524bTlcfi
-	 OI2zEY4YfZHj4a9vP1lkxD6lgZNN3w/gqYVkuBx9HXjULQxdLftSUALhDXb9ycBDq92YT
-	 d8e48H/KXluq1akRO9Ov/ExUtVHzDjZfK6n2Pm7ehwsO6vH1teMQDXw6VUsC5mbHkZHfo
-	 BeJ4loYA0y/mCs4gd5IH0vC6RzF2Cvxrlo+HBZZfnK0Bm5CzgcFgJHZz8bEPQppM7lvbA
-	 gx6AI+OlLVM/SoBo1f98/sVs0v2w5BcQjS188hSX+QQhJ7BWUe9N7K9Hq6e0V0N92JA==
+	t=1798438782;
+	b=dNyVjGfoSNNOZ5JfJES4ZmuLd422Yj6vOvFkgOahtI1jgiHI/n2+QWwUV39f7A2y/C8H
+	 xAoMg2RhM8yrQgIMPcqwCXPhzF9xD4zpu6SH5oljDb2N3erwMoL3+ljNtFpeS0ZxNVpLJ
+	 e1a/A+AFgHVJxSOcMW7fDQgDxOtXuV5V+pVVjKv7w1OkWUM3enhwpwDua9/qroClGK6zF
+	 n1R+ZCboQKgwd2pudinPqFxsq2I8SlSltvRLUOpFQVXTUwCw8raktarpkeFtd+VgR98RO
+	 TJs6gHbJe6SgIc4FFzT2BZwkM8xDJgsx99lwPFGcyEaSBoH5xtolagb0zNCZNN5Np5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438781;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=u/fvjb+ui7KGLns4TnyUyd+AOeoxrS4hnJmxJz6TVuo=;
-	b=PLxwpGfPTR5lQgMcqmGnuLkyTdTY80qgM1uHC86FirJDLKH3zK2Fo7YX7jHo+x+iWpw+
-	 ud3iR1Nj8ozwCaCqrcHGVCfBuQj4Kjl0B/JCJILK8vmTLfMUZrYIVxohknLq+cbpwqS78
-	 ketYtpIZv87gpqN5vyTaetKVd8wNSsgljTXgX4ggHrgEkg2Xe7i107WVqtbafb+Njhm/W
-	 DMQV1x4iDqe/kBTpy5lsPkB8cdDx++NeB37WaH8+GbehPVoa2kO3VI45K6hE5DaUzXlND
-	 4L3HHVThvOOXn1Vdi45xLpZ7HMuNfo2aFODIzLldTNGo6d9wR0UMWLjhM1W4zK6cPbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798438782;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=BEawggdjOLlcTE8M6DjYZPrPc0ZsWsqAsMYwdo3NDfE=;
+	b=E/aB/pitsaggDvnBiK/golNaFgnwRuy4Xq6MmFOXMBbPjKB5o8PUtnG+T+e5U9hpDepd
+	 NH0jUmD7P1YXzwdO0fsPPuzd/RhVceeTooH/QRMUWEpOs/YXN1IBxnvFghFzbjRJNoYQx
+	 8FTWFSjOUWj+0W/FyW/UimD60skWyypAHuXLrHZhbJ4PHM9b9I2F9Sb/xj2Vfyze580uk
+	 vY2o+VwLMFgQr+BadpAXIdk/HVd0AupWBVMzMYJ7vPas244IjD8uZ2+GDXsnwqOLA+Vly
+	 2k7LO2/l+ilT1MbuslVgr4pz9pzplMw75gaJSo3WMFpRhFVkRmH4LhEOGTiB1Nmsevw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MR4esV6g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyRM8Hc5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4810606A31F;
-	Mon, 28 Dec 2026 06:19:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8259D606A68D;
+	Mon, 28 Dec 2026 06:19:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MR4esV6g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C8611F000D9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyRM8Hc5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8296D1F000DA;
 	Mon, 28 Dec 2026 06:19:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798438781;
-	bh=u/fvjb+ui7KGLns4TnyUyd+AOeoxrS4hnJmxJz6TVuo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MR4esV6gEMXQqhV74A4z/RrSjqVsh1xQWYZTznShayhlOKj30shu8A1LaLP/9DypB
-	 91GV+5Tr4Y/QkXvy7a5T4r/gyqXUkIfW829cNqJQmSUE0cuwxB7y47dfOpqC5ZsUvu
-	 Wee0KpAX84DaiD56L+X0kkYhyC+eLmtZvDVoQhncswIXKmgMtHDJqE9sapoY4Lf3IA
-	 QiDXzmPO6cOg0OyCY/rM3UKFCYrBiSrjjT4VMe1x96k/jfqTu3LuICAbwOelvup/pk
-	 9ygL/Lz+nSop3bRj+LRHjr6ZxedH/Ic3EybuDM1E2HhF2kZfJdIYn6IIZTFiUg2mGZ
-	 iJZksqKWmnUEg==
-Message-ID: <59397ca0-f3b8-4ed2-a612-ea8d665f8992@kernel.org>
-Date: Mon, 28 Dec 2026 15:19:38 +0900
+	s=k20260515; t=1798438782;
+	bh=BEawggdjOLlcTE8M6DjYZPrPc0ZsWsqAsMYwdo3NDfE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oyRM8Hc5Ywe8NeP1SEyEAjiV9rzR1xTfnwIhTyeHndB19hnPSK5/ejeWPU6qGEKXy
+	 smi4gbar481cdpi+Ps3dnkHkKsQ36FKF99fSpYEo07bOsSi3IkX1iUZ8rWVS7N2Ozc
+	 QoOBBLYRHqgt5k9xIkVbU6uxVJVe8yDG2kb/cLunnIhIHeHGRcSOUzTgBW8vhvtfjl
+	 veVDRHDpsrd24d3+yhiAIQv5APrrPtECcBA2+ySK8WMbSue4VI0k2E4fNna7h1QBTI
+	 uQaOpCdh+PZiA8Kycan3jZXr5YstqXp04hPDj1I3aeSXAkDhpfkOv5BwF/K7QCVGvr
+	 4yH1xtzOikTzw==
+Date: Mon, 28 Dec 2026 07:19:36 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Robert Marko <robimarko@gmail.com>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, ilia.lin@kernel.org, 
+	rafael@kernel.org, viresh.kumar@linaro.org, zhongqiu.han@oss.qualcomm.com, 
+	ulfh@kernel.org, lgirdwood@gmail.com, broonie@kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-pm@vger.kernel.org, Julius Bairaktaris <julius@bairaktaris.de>
+Subject: Re: [PATCH v4 1/7] dt-bindings: power: document Qualcomm CPRv4
+Message-ID: <20261228-huge-potoo-of-pluck-8e93af@quoll>
+References: <20261224164554.970498-1-robimarko@gmail.com>
+ <20261224164554.970498-2-robimarko@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,33 +61,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] scsi: leapraid: return -ENOMEM when the PHY array
- allocation fails
-To: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>,
- Dongdong Hao <doubled@leap-io-kernel.com>,
- "James E . J . Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K . Petersen" <mkp@kernel.org>
-Cc: Hannes Reinecke <hare@kernel.org>, linux-scsi@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261227181803.125725-1-hmjm081106@gmail.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261227181803.125725-1-hmjm081106@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261224164554.970498-2-robimarko@gmail.com>
 
-On 12/28/26 03:18, Hezekiah Mogere Joseph Mayaka wrote:
-> leapraid_internal_exp_add() returns -EPERM when allocating the
-> expander PHY array fails. Return -ENOMEM instead, which is the error
-> for a failed allocation.
+On Thu, Dec 24, 2026 at 05:44:32PM +0100, Robert Marko wrote:
+> Document the Qualcomm CPRv4 voltage controller and APSS power domain.
+> Describe the IPQ8074 calibration fuses, including the speed bin and fusing
+> revision, and the APCS array power mux control. Describe the optional TCSR
+> register that reports the firmware-selected CPR mode.
 > 
-> Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
-> Signed-off-by: Hezekiah Mogere Joseph Mayaka <hmjm081106@gmail.com>
+> Co-developed-by: Julius Bairaktaris <julius@bairaktaris.de>
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+> Signed-off-by: Robert Marko <robimarko@gmail.com>
+> ---
+> Changes in v4
+> - List clocks before interrupts in the example.
 
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+<form letter>
+This is a friendly reminder during the review process.
 
--- 
-Damien Le Moal
-Western Digital Research
+It looks like you received a tag and forgot to add it.
+
+If you do not know the process, here is a short explanation:
+Please add Acked-by/Reviewed-by/Tested-by tags when posting new
+versions of patchset, under or above your Signed-off-by tag, unless
+patch changed significantly (e.g. new properties added to the DT
+bindings). Tag is "received", when provided in a message replied to you
+on the mailing list. Tools like b4 can help here. However, there's no
+need to repost patches *only* to add the tags. The upstream maintainer
+will do that for tags received on the version they apply.
+
+Please read:
+https://elixir.bootlin.com/linux/v6.12-rc3/source/Documentation/process/submitting-patches.rst#L577
+
+If a tag was not added on purpose, please state in the patch changelog
+or cover letter why and what changed.
+</form letter>
+
+> 
+> Changes in v3
+> - Set #power-domain-cells to zero for the single APSS domain.
+> - List clocks before interrupts in the schema and group the
+>   Qualcomm-specific properties at the end.
+> 
+> Changes in v2
+> - Document the speed bin and fusing revision cells and the optional
+>   qcom,cpr-mode register in TCSR.
+> 
+> v3 https://lore.kernel.org/r/20261223203117.1652562-2-robimarko@gmail.com
+> v2 https://lore.kernel.org/r/20261222191825.1086039-2-robimarko@gmail.com
+> 
+>  .../bindings/power/avs/qcom,cpr4.yaml         | 148 ++++++++++++++++++
+>  1 file changed, 148 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
