@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500011;
-	b=v1iT6t0M5lQ39AT1l9ClSa3lf1WdDdOfEuW7laMS6Ly2IBv1ziugcpaKP2YxccQGBKdP
-	 4K1rvpW5C/4EsR29pG5hCwoepqBILzFwGHzyTRpnsJn0WHn8zskg+02f9M2UR+R3L4Snm
-	 y3/2bV9EZLenqKXadqbj/kx4tpN87pFzEN1TkWSAZqJTcFUZw2pBB2np/Z95w2QbnBvio
-	 aNdcQfUlV5p8suyatXUQgCVeMVtwzTa4q3ciYMdlo7M7Re+2V1BIj7T0tVd8Ne6gOYNis
-	 Mdl9IyiOY28pHhyPmtxqVC+4zDTS9WCEl1pP90zemVWKUutkgU4iQGR4jaX/q/Fv1Jg==
+	t=1798500006;
+	b=ejr7LaqPr1G5u4SshSARndnFgXMii62luZDqI/RZgtqYpN3dtim+HcNxr3EFoOBUXtIc
+	 GDxMJH2wnNcneUg+NjMT8QloSu3JIPUTtZ/JmgzaMCkBa9DYHkYLsbV3La1L0lpNNyYbs
+	 iutYJ04MUE5SD8TBhSeG2qXkN4Vwa1B1RDYPHYpN5j3dSBwRtNffVfLz9N3pgIe4D1Avc
+	 H7H9ECN6+ekDDo7k3j8N04pPaiuRlL0jHF3yeiMJoMuVCgsR0ZosLcUcPkwEsyDujPnzq
+	 cvwwl009hZA/6u0OhVT8cDCsARFeCmqHy/Obhqcy2/Pdxc6q2DCOht6bYoao1qU5ouw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500011;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500006;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=SuOwpFA1Kv/r84uuZEd/Siqc6SNF531eZc1B4RWFX6A=;
-	b=fbk8Z1vfJ/wXpTh33GTcsFN1k/zkC3PAWoBhse7HZd5s6Bk3rhfsvqQcPLWm+0dT+XrO
-	 afB7pC9D/9fyZRcmjGE/5nrXBJfJDGMRSHgN4/ikppUQnd3thU4WMpgFmOI3GXDrOAHMI
-	 4jgEqqAXxB2IdBO6uRSD7Hx5p9xPKM+6+8zC8tpts7nIThKyjrNxS7GFllZMEOm+rIGVa
-	 4HFbZRVjxMQH+w8oGNrtch2MdHJPdUBKtSFrxoGdfVWDaLEP0A3rwOKYkpkcQHtfMGD4T
-	 gmHTKQkA34utdVMRrhXLiZYr9lvgZywQh7W0KfuQrbtv8umGjyMStyFt/7wHSsXDOiA==
+	bh=EoF3gYRHxHgg2jAQvdJfno4r2rKHLUN6/wnNG1P02cg=;
+	b=Gp19ODUWTas0aNC12xZAQc80AcvuDEgicu72RtyLIeQOnppOLA6UuGM9iUCTEvkEoTPl
+	 DaYyoRhdyWb7kDppPt/yJsHnd2jbccopKKG6sg4sphJb/1LDSI0P5gvxqmCuvt05wXb5t
+	 Ch2O12ep59r7tIfYVChlgZshHOOBZCz/OV12EtU0hwHVZ+m3doEuJ6YoMsiKXmEX1jDjL
+	 aKGuNS/Sez16BfuHnhk7MYI+3Oftn+fa1DYju81/Loy8gvXyYat69vmflyVXqNTXgONcf
+	 PFTlPXHWiJ27Vht8b/Bh1z6gDvMMbZUXYOHxJAWptzQTy9sXelf/p3/o6qFLwa4CTRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXhPEr3F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmoEGysq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7744D606A6AA;
-	Mon, 28 Dec 2026 23:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFB0606A31F;
+	Mon, 28 Dec 2026 23:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eXhPEr3F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DDEA1F000DE;
-	Mon, 28 Dec 2026 23:20:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LmoEGysq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83DD31F000D9;
+	Mon, 28 Dec 2026 23:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798500011;
-	bh=SuOwpFA1Kv/r84uuZEd/Siqc6SNF531eZc1B4RWFX6A=;
+	s=k20260515; t=1798500006;
+	bh=EoF3gYRHxHgg2jAQvdJfno4r2rKHLUN6/wnNG1P02cg=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=eXhPEr3FCdMvwfNr8c3IrX2jBsy3Y8OBPWWHvyQmEzZI3OhxHGHZZZcNK4hBOBBO2
-	 Uk95niD93vYVGohZhjp8Bom+SB7fNRi9xdn71nFof1znIrWyni7FEvzuWJ7aVvgKO0
-	 OJbxK5H3grHDFBDRpsanc3gkAhAKlO5i71M1Zk2fVfRgEqfh5c7Sp9vQD2rNJwuAk8
-	 SMkYmI0BFYbvYTUMHd5Yqiag66CmmrRc/6pG0zjiu9RnlkYeWPRg1I6KPpiM787p2O
-	 pKVeGQxwB0UJkZyX+4yuQ+nVCSFXN9hH0QM8jqqEACEJGZ2v5HO+HKDpYEL37HFFrn
-	 1GiflLjB+p2KA==
+	b=LmoEGysqfxX+nxbGOAuRjTZPeBcs77NuQNBW4w4+A/yRxTP07fKu57V8XWcO/oyO8
+	 nLTvIvQb0YKa4No6vNR6K5BDemeMdkOZ6An5MKJo/Xrp1Hg7Fxiwl8eiyQrTOIprkC
+	 0+RBGOSFPnJkOShh4MSko1xDW/yMi8aoEEXMKkNpYpjKjkz1IPkTQOuTWXJwecHjvb
+	 E3V6Yo9dJr0T+xA63E2NCNCh1OmbJ7kZ4nkbF3spUYY7pZc6eEICpts+tHeM3UWr33
+	 pjWcSSf+fzAg7qCO5HvxnK0P0egntDiZaM687t15IPuETKaVBXhHLChfjk6whG1INy
+	 8a13eLJ5dB96g==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3D8D393106A;
-	Mon, 28 Dec 2026 23:20:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79BFE393106A;
+	Mon, 28 Dec 2026 23:20:06 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,38 +54,41 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] vxlan: cap the headroom inherited from the lower
- device
+Subject: Re: [PATCH net] net/mlx5e: Fix unbalanced fmsg binary nest on dump
+ create
+ error
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179850000953.2058907.12755687322348911449.git-patchwork-notify@kernel.org>
-Date: Mon, 28 Dec 2026 23:20:09 +0000
-References: <20261222001522.2075833-1-xmei5@asu.edu>
-In-Reply-To: <20261222001522.2075833-1-xmei5@asu.edu>
-To: Xiang Mei <xmei5@asu.edu>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, co+f777b57e052ecd7e@bugs.sh,
- stable@vger.kernel.org
+ <179850000530.2058907.10013283705389434443.git-patchwork-notify@kernel.org>
+Date: Mon, 28 Dec 2026 23:20:05 +0000
+References: <20261221235657.1021300-1-bailuyao1997@gmail.com>
+In-Reply-To: <20261221235657.1021300-1-bailuyao1997@gmail.com>
+To: Luyao Bai <bailuyao1997@gmail.com>
+Cc: saeedm@nvidia.com, leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, michaelgur@nvidia.com, horms@kernel.org,
+ shayd@nvidia.com, jiri@resnulli.us, jbrandeb@kernel.org,
+ przemyslaw.kitszel@intel.com, netdev@vger.kernel.org,
+ linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Mon, 21 Dec 2026 17:15:22 -0700 you wrote:
-> vxlan_config_apply() inherits the lower device's headroom without a bound.
-> Stacking vxlan on vxlan is limited by MAX_NEST_DEV, but a bridge moves the
-> value sideways: it pushes the largest port headroom onto every port, and
-> veth mirrors it onto both ends of the pair.  A vxlan created on an enslaved
-> veth and then enslaved to the same bridge therefore feeds its own lower
-> device, so needed_headroom grows a fixed step per round with no nesting.
+On Mon, 21 Dec 2026 23:56:57 +0000 you wrote:
+> mlx5e_health_rsc_fmsg_dump() starts a binary pair nest with
+> devlink_fmsg_binary_pair_nest_start() and then creates the resource
+> dump command. If mlx5_rsc_dump_cmd_create() fails, with -EOPNOTSUPP
+> when the resource dump menu of the firmware does not list the requested
+> segment type or with -ENOMEM, the code jumps to free_page and skips
+> devlink_fmsg_binary_pair_nest_end().
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] vxlan: cap the headroom inherited from the lower device
-    https://git.kernel.org/netdev/net/c/d41c79e10ccb
+  - [net] net/mlx5e: Fix unbalanced fmsg binary nest on dump create error
+    https://git.kernel.org/netdev/net/c/48e16472a3ed
 
 You are awesome, thank you!
 -- 
