@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798491571;
-	b=fQcKYqLpIE1IHhuPhHUFfYt3HP9NaGyNcUE0xRRzk+tvShr7Rnqiw3X0d77IZGcG9oLT
-	 e94WFDCSgZX0HRHk0afzWjYdxAUlVO2HwSWxKhdlqF1g/DIbWcBkQIrD87ESKAGgKPalx
-	 91yTdNH2IoHdAQFU14Q3X4+tXf24CsPdVsZRuVrGh/rCGHxVBWpKsUAwLQPRblZDglt+u
-	 eWQODhys1pz9TfVCTyo0kU8LZCWux5LLqp9mSbXF3gpnVYHukKKm5qI+SbjZ1bnoZ+cEV
-	 l+/UrJXcwKbs8DR1I7IWJbl9r2M33+JXPvPefxPnLlp9CjAyK47xSAfPGUAIIYSNzXQ==
+	t=1798491603;
+	b=NE9zOYBMvY+XltPjhHLO+lwMRMyoHqsBf+EA3duqxOK133YNPcOr2Hudq1zzaokF4Mgg
+	 1sm3zrT/ToX6PtzF1YBvdnjlsKcd+YMK6G0G9Ek+WGlRz58hRkdfWhXvcuy3eevhREvMd
+	 Mp3GtEki3xs183MRk7k344fhR+uVuVueVIOZntX/No2lQuyH+aFUUC3m/rQvfN14FREGa
+	 sU7b/vazkv5xj++5ZMQOLBvBzjsedgWDdQtqKSS1b0+nm/VqV4W4ZmB1VLmacMTSvL91V
+	 0o2hQCBjgZIUWkTsOCKIwNWGE/+C+XhqVMawqciTo5YsGFfR+AFVyFNd6XQcMBkJ55Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491603;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Qm82tpr1Ou3ZU34+sRh/bWboKoFsY6ZiIf4HtWeBoqY=;
-	b=CvdPSYvklBIZhtDwHjobjK3IO5AbFLd1wrs/gdISfXeb3x3oZGMfBNWKJgtecrGvpO70
-	 Xr9O4i+tb6FrccDJFwmSFovICYxaLRu4A2Gn/TZoES5GdCI8ZJTKsTueZEmk+12KcyfXd
-	 T3u7f9Da3gCsuPY5EfjLC9fnFh5kpJnsyUMdHqPZsoG/D5/vVewmuPbOhqWxWE5iGNOzg
-	 icjmwAlCi00uTEmZC6gutQ52d1ViRzy7jYJAHE59/B3yR1c0LEx7svTUOgncWkgm169HO
-	 wbeYbjNG0JeVl+14ED2QTZnaPwVi8yUsuoqVre5p+E2b4ufhPUnqtlhILP3QCegzG7w==
+	bh=OTEusX3QKLfCzHVg3fGrOxf7Ap5vAuxA/SFHe0T6zWk=;
+	b=KwXJ1f139TcZ27PHrIuklpqxqVpPQSpU0VCLeJJn+vu+V4KuMNrVKkY4cw3SaxYkcA0M
+	 mNeI04bSEQ7gTo2UyP0DTDFFCa9JNOaW4FhOcfJddW6QY980ZwVJ+zAU1bssrQRL5RyB9
+	 XxhvDY9vAzv2YI9N4DKBP7Vep6xs+oGidJW3LoZKjUCowiPB7RndoWODRoAGagoptLZ7F
+	 yosy4QaouVYkQJ15RHyqwDdQURuQsBeqPrgXiTkcolFDCeSUfSbSgTGDg/5t830pW3pgy
+	 sU5Vwq18Xa8SvTXAhwfHnotoytCCQf1t567Wan99yGkeFkztAIdMXPRte6zGSCLZ7fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j+aLUUs8;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQqy7Zgh;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA60C606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 20:59:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA60C606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE33606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:00:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDE33606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j+aLUUs8
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso3708836b3a.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:59:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQqy7Zgh
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f242854902so3900197b3a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:00:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798491570; x=1799096370; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798491602; x=1799096402; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qm82tpr1Ou3ZU34+sRh/bWboKoFsY6ZiIf4HtWeBoqY=;
-        b=j+aLUUs8ZQ7PwoYz6P6WSm2u9Bw4sW8yFhqxyBpy5hjI7Ebwm0YP9s0o+P9dAlFUG+
-         nNDb9p8zYUPTgqQnzyCxacwJRD65idl0hJLEkW6E7+yvOZLQcgZtgSwQhdHENqYqwnJo
-         jAM+5uNxxIzgpDfbdbYF4Coytbl/F0bAldAAmORAzhWwH4VojGRUjD5lw1wP3o8N3CPr
-         YFh93jIPu0zxQ11ilPXP6Brw/1QgDN2Vaj8PjqFqKlrVSTws8aJJ3ezzK+AEi/6KwIPz
-         CfAW9LGkcKh/8y8eAXve2TgdRe1A/k4E2SV5sBuMsfsalVk8dVsplEJ/GIhwKPlWAL/R
-         6ryA==
+        bh=OTEusX3QKLfCzHVg3fGrOxf7Ap5vAuxA/SFHe0T6zWk=;
+        b=iQqy7ZghuFCDI7s0f5VlEkQVllCcEOMqfDmiGN6Jog4sq7NDk1ZEYoqEDIoTS3TqcK
+         E8pAbjf+AZja0jV7CyIBBr5k+zST7yxtQ4S/iTzcF08tbr9HaYxC/WVhHjlTr5roxnAf
+         jli/qzqgTPeZrCIprQN6vGxL1nEFlVCf6yZF3znjVQ5zKKPwxPUyBIZuss6cl24Bohpz
+         VEx5edC7d6aiOtDiJonhqxpKG1pJ8rSLUDblOUgGxVLQuXwSy/xtHyFdv1n/Z5/p6CCM
+         aR2oiSCqlhSzfIMAWVIUSIBYrrMn6Ub0DlWMhYbsz+/LvGfHP9bnl31G82uce4NDxGHA
+         M3wg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798491570; x=1799096370;
+        d=1e100.net; s=20260707; t=1798491602; x=1799096402;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qm82tpr1Ou3ZU34+sRh/bWboKoFsY6ZiIf4HtWeBoqY=;
-        b=GEzVwsMBvlAB69oiupeA3hQ3OIgsnn7rSGTcHESYH8/PVJp5fDVJYOB39/tA36WILy
-         eseFs30shlNmXc1QXWSb+ELa+JLczpZ4cqSLpDDCPWzcgaMBTDIrWft8QEEa9IUTFP5I
-         eNeGdR9a7oWavvENYLA039kxuSUbH9OpE314zk0AUZkszqegF57Q2yB0/x9fi8/jlLvE
-         SpQC5i2aLmYvremEJ+UUFU99T//Nom9edMm2zW4DfGtaa7HMJjLZQxCOpgKyMzNKn7lj
-         NomXzTfY6/u0doeEgcJZlLMuCTJYGkR/u51HRYpAckx4wck4eeEI1nV6P67uo2n6zpHg
-         W03A==
-X-Forwarded-Encrypted: i=1; AL+hErHrQtlQKbaHgLOkULPyHVY2L9vEcrqmDeUnvG3fnwD4WxpzxfQRH/s1cW6IAbpReBcD1fyDV8IvcFQHVrQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwf/HJR1h761o7GXrBJ6LiPXS1qsIId/IgOIU0A22z3aPof74C
-	AiPlA5kJai/K7aRWhceYryuT6Jgw3UxZOsP1SjzRRuP2JPeVLtO+uG7Y
-X-Gm-Gg: AZFdTZcnQbes9PoxxBDUuVv/vE/zQS7VnLqOd8aU3DxOeGODCCYKK/UQ+fEqn9q1Gnr
-	uYH7HrIrDtSryTn8YQKJgqmd9iloGatLVMS98aluJu2zBFJYF+7D2hSigat5p30BrkGO1XTemYa
-	sogj3pbuDB8rY79AuH5piWe+g52P0rlb5U2uI6Tt0BQEtmgjZ3Trr1whN5hjsG+1UliiyhiEwL8
-	mfdJdMHulJSNnBl39gr+dRF6VdwbE9XKgrqkC8WR9SWtwEwuKMK/QZUVrLJjdzviWpHvKvP7Zo0
-	SvIy36URvpl0c1mbnGB5Djif6cDeonp75kzo/XOCGnBlk4aC84vAsx0K1RBCZZ953bJJ8ssXgE3
-	yaJnT2r88VOH8qvq//AKEn/D5VTq5Vaup2vZ5qJQFtnpNlVVW75vXTOOwKxszAkN1vv4AB8fYfX
-	7qVzsAe4/FrQ1Mbuc/PwNXVMXgTSsY8qigSUd4Q59Gt0ohJsxnKxlNbNLLL52erKJ7bMwDGtE2u
-	wufSwhvwTV2UUEbLobS5EVVwP0UM+PoGYto3/4k5jwK4NBRg5kF0AlzQMay8DERXQzeFVdFewz4
-	nIS4Gqy6GvbNDle1HQ2toevY4AZdabk7RS6VEfssp7W7of15xVVdctxJRdv3nvo3CvJkppQWD8m
-	0
-X-Received: by 2002:a05:6a00:2307:b0:8e2:bb9c:e932 with SMTP id d2e1a72fcca58-8f274e234c0mr17395389b3a.49.1798491569697;
-        Mon, 28 Dec 2026 12:59:29 -0800 (PST)
+        bh=OTEusX3QKLfCzHVg3fGrOxf7Ap5vAuxA/SFHe0T6zWk=;
+        b=V6rMqEHwFOVBnrdUUxucr8IK20O2qzPP78wpxKo5lltOoIUcHglF778VntHBZBxmyV
+         SuEdQu/qq+AtRLhqLVNlvBWbzgeu/R4U3eioNOKyRBQeC3hcu1x5yDoGQYB33xD8CrLt
+         rYYZusb0NAlKIJXr9FnqXy0WgrgeY8N5GaLqOj6qGJ2UflWL1Q6QZxPbFxzmz+VPmq4Z
+         PnAelkSq6Ee+zdaurgcQuDZVutMtblqVtZue5ZrZEG8AREEqk9g34VJje0z2dqkokokE
+         W+h21TDXY3/n3WtNMVSv/A+4RRybvzl25Lx2Mrw5QdKiTSYepT2W6B3FGbYqe/EFugy5
+         vpGw==
+X-Forwarded-Encrypted: i=1; AL+hErHRXCJ5B4T4wVryrJGXUxDdBrU4V0PTNelCJl26SH35AbX4aVpRSk4H1b5o4Yn2QJCWWIwN69t7BhESeYs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEakRdCtYMjiim5L/9+w9r9z60q1f8f8GiX+zo4dITYX3l9B4uL
+	n8NkD2+tgtMpwTya17mO1SU1PmtZBTXUwWZD9qaglJDoFC+U7K0B9cr1
+X-Gm-Gg: AZFdTZeP1d8z1LfM/ZT/5J+LZs24LZk57XVTgEUJ+KpVNsxEbpJItXcCPOOiu5KG9di
+	L2NO8n9RhJYYhilgjtG1Og7GmzRFOHqDpZTvMIQnnriCsS6m6UfEodiRCnWcMO+WF/F7msLykS9
+	QGHfoxC8v1y+GEjiNfn1lWIusomXCvQHWQSUNV4g9AoVkBEjlGFODIl5BL2XGvx9AlbbVW/Nz0a
+	6UBKN6dpw5BFj3E3TmrOFNiP7UGpkGXrMT9QOvLnGDEd2jPSvVuUcs8fBQfWG/mKLA+ZhnEYf9i
+	R9vOKu3ExiLp68T3ghDeHbg19UdKLXhFeczNA24xhtVM47S5ClQ5ItUZRrDlhqnt143xSDqdDt4
+	qUEQAtxqF+y2sCB8x3LdWz2IBXJhVKzdNcRDdJa3CzeKSMw4lRVcTr29qPgoxBcqI+E/ydUHIWT
+	1SAfFsRK/S0aOjynFM+GEpAPSxM2OjJmbizmpFgQ8JjNL0NQ99fLsyuWCN6ZDt2JftgbbVGDjSp
+	LHzkfBmPGbBupcGBYoyw1QJLbmGirXoWRXoNEeLjTg6y6ZJ735J27IvE6sh9Ut+iUmCnEB+UC7C
+	ChH79B89ieP6mJjFZWmgf5UIZVerBglbvyy0T/+E/lalOLioqZ6sLpc=
+X-Received: by 2002:a05:6a00:600b:b0:8c9:4ad:abec with SMTP id d2e1a72fcca58-8f274d79adamr17577031b3a.29.1798491602108;
+        Mon, 28 Dec 2026 13:00:02 -0800 (PST)
 Received: from fedora ([2409:40e3:4e:ea22:8249:a55f:bfb0:d4cf])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cba8sm21346986b3a.35.2026.12.28.12.59.25
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cba8sm21346986b3a.35.2026.12.28.12.59.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 12:59:29 -0800 (PST)
+        Mon, 28 Dec 2026 13:00:01 -0800 (PST)
 From: Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>
 To: Mario Limonciello <mario.limonciello@amd.com>,
 	Huang Rui <ray.huang@amd.com>,
@@ -89,10 +88,10 @@ Cc: Perry Yuan <perry.yuan@amd.com>,
 	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>
-Subject: [PATCH v2 1/2] cpufreq/amd-pstate: Drop refresh_frequency_limits() from set_boost
-Date: Tue, 29 Dec 2026 02:29:04 +0530
-Message-ID: <20261228205905.23305-2-farrukh13hasan31@gmail.com>
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/2] cpufreq/amd-pstate: Ignore MIN_PERF at or above the highest performance
+Date: Tue, 29 Dec 2026 02:29:05 +0530
+Message-ID: <20261228205905.23305-3-farrukh13hasan31@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228205905.23305-1-farrukh13hasan31@gmail.com>
 References: <20261203130758.38506-1-farrukh13hasan31@gmail.com>
@@ -108,44 +107,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request") moved
-the boost QoS update into policy_set_boost() after calling ->set_boost().
+Since commit 0e850278016e ("cpufreq/amd-pstate: Remove the defensive
+check for bios_min_perf"), msr_init_perf() reads MIN_PERF from
+MSR_AMD_CPPC_REQ without a condition and stores it as bios_min_perf.
 
-Because amd_pstate_set_boost() still calls refresh_frequency_limits(),
-it evaluates policy limits before policy->boost_freq_req is updated.
-Drop the redundant call, matching cppc_cpufreq_set_boost().
+On an ASUS TUF Gaming A17 FA706IC (BIOS FA706IC.302, Ryzen 7 4800H)
+the firmware leaves MSR_AMD_CPPC_REQ at 0xffff on a cold boot, so
+MIN_PERF is equal to the highest performance.  amd-pstate accepts this
+value as a BIOS request for a minimum performance and sets policy->min
+to the highest frequency on all CPUs:
 
-Fixes: 6e39ba4e5a82 ("cpufreq: Add boost_freq_req QoS request")
+  amd_pstate: Found Requested CPU Min Frequency of 4300902KHz on CPU0
+  scaling_min_freq: 4300902
+  scaling_max_freq: 4300902
+
+The CPU then stays at its highest frequency, also when it is idle.
+This BIOS has no "Requested CPU Min frequency" option, thus the value
+is not a request from the user.
+
+A MIN_PERF value at or above the highest performance is not a valid
+minimum.  Ignore it.  A MIN_PERF value below the highest performance
+continues to set bios_min_perf, as before, including a value that the
+previous kernel left in the MSR on kexec.
+
+Fixes: 0e850278016e ("cpufreq/amd-pstate: Remove the defensive check for bios_min_perf")
 Signed-off-by: Farrukh Seyer Hasan <farrukh13hasan31@gmail.com>
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Link: https://lore.kernel.org/r/20261203130758.38506-2-farrukh13hasan31@gmail.com
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/20261203130758.38506-1-farrukh13hasan31@gmail.com
+
 ---
- drivers/cpufreq/amd-pstate.c | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+Changes in v2:
+- Reject MIN_PERF >= highest_perf in msr_init_perf() instead of
+  ignoring a populated CPPC_REQ.  v1 broke kexec because
+  amd_pstate_suspend() leaves MAX_PERF and DES_PERF non-zero.
+- Link to v1: https://lore.kernel.org/r/20261203130758.38506-1-farrukh13hasan31@gmail.com
+---
+ drivers/cpufreq/amd-pstate.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/cpufreq/amd-pstate.c b/drivers/cpufreq/amd-pstate.c
-index aafafdd..d2d7c11 100644
+index d2d7c11..71362c5 100644
 --- a/drivers/cpufreq/amd-pstate.c
 +++ b/drivers/cpufreq/amd-pstate.c
-@@ -903,17 +903,13 @@ static int amd_pstate_cpu_boost_update(struct cpufreq_policy *policy, bool on)
- static int amd_pstate_set_boost(struct cpufreq_policy *policy, int state)
+@@ -508,7 +508,7 @@ static inline int amd_pstate_cppc_enable(struct cpufreq_policy *policy)
+ static int msr_init_perf(struct amd_cpudata *cpudata)
  {
- 	struct amd_cpudata *cpudata = policy->driver_data;
--	int ret;
+ 	union perf_cached perf = READ_ONCE(cpudata->perf);
+-	u64 cap1, numerator, cppc_req;
++	u64 cap1, numerator, cppc_req, min_perf;
  
- 	if (!cpudata->boost_supported) {
- 		pr_err("Boost mode is not supported by this processor or SBIOS\n");
- 		return -EOPNOTSUPP;
- 	}
- 
--	ret = amd_pstate_cpu_boost_update(policy, state);
--	refresh_frequency_limits(policy);
--
--	return ret;
-+	return amd_pstate_cpu_boost_update(policy, state);
- }
- 
- static int amd_pstate_init_boost_support(struct amd_cpudata *cpudata)
+ 	int ret = rdmsrq_safe_on_cpu(cpudata->cpu, MSR_AMD_CPPC_CAP1,
+ 				     &cap1);
+@@ -533,7 +533,8 @@ static int msr_init_perf(struct amd_cpudata *cpudata)
+ 	perf.nominal_perf = FIELD_GET(AMD_CPPC_NOMINAL_PERF_MASK, cap1);
+ 	perf.lowest_nonlinear_perf = FIELD_GET(AMD_CPPC_LOWNONLIN_PERF_MASK, cap1);
+ 	perf.lowest_perf = FIELD_GET(AMD_CPPC_LOWEST_PERF_MASK, cap1);
+-	perf.bios_min_perf = FIELD_GET(AMD_CPPC_MIN_PERF_MASK, cppc_req);
++	min_perf = FIELD_GET(AMD_CPPC_MIN_PERF_MASK, cppc_req);
++	perf.bios_min_perf = min_perf < perf.highest_perf ? min_perf : 0;
+ 	WRITE_ONCE(cpudata->perf, perf);
+ 	WRITE_ONCE(cpudata->prefcore_ranking, FIELD_GET(AMD_CPPC_HIGHEST_PERF_MASK, cap1));
+ 	WRITE_ONCE(cpudata->floor_perf_cnt, FIELD_GET(AMD_CPPC_FLOOR_PERF_CNT_MASK, cap1));
 -- 
 2.98.0
 
