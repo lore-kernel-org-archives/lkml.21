@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798447843;
-	b=V9nlfFKbsYZPKuyOGwdsiFwhanOlPjfucJAtUJ/bum9pIdT6ngwDCZvU7otZmX/Ds+Ng
-	 JpWCtG10nOHAAxD+olVHZhGHxssd8g/Ze9Vl7UkXVweSbHLu9XX2r6S6HcwnbTrDIRzVM
-	 69HLNh8a2rW+fhrk+gVWrjNlbTfihaJwkmKoI/EPVSjfbQeYVAeVigIvunEZr2z8s8ve4
-	 bkViyMFPPiZyKtAVrtvBtljh6trzn7+tuMv6C4Kk7Qyu3DT5bVfYhd0O0ltKk3HuRGMDb
-	 dRgFQLBXp2LIUHDHr0+KGngw/FLgzNyoZJcsCIa/hkP/2i8UBdUPBQMPRUJrqppFBmA==
+	t=1798447849;
+	b=EL6uHZqu7HOB3U4eUWwV7iKABhcj30o/3nF/mmLLBC4Wuyn3Cz7hDqXG0m7Nw+n9I0UQ
+	 9T62ucasnmuAL5yorpa4vYw4ZbqkaBYE4SildXlm0FfUJs7JeZM+viScKGtI0DHwsuatb
+	 YZQKwlnqV8YcRTdJBO7QKwcLMaCG3HD+0hrTZfI7IDsKiQKhsVf5/4v334pOrQHcrZNnX
+	 K+LGKpRehMmg569iF4fnW8WEOCarmFmWqDqlLcygki9bbDb6tkaAI2s3d6zAzl81ae6eG
+	 HKkC9gFtgWFwNE7RpILlEqpO5QH68uDpYOT4SU21z6PdGDrteMKccDwia8K2aIdyQSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447849;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1t6k82KVPL4gpK/u3x0KHQ9uBnumvUIf/mqZaLPZ8l0=;
-	b=iCvsgKYBCK+RwsA38TSzLJNx180gOyrJ79OuauqEp9tBCjiQ5Qv0nOsEsxBir8y34A/M
-	 j7T0ORrb5MU6oofSprAP94G4Azo2w768EooAKj/JhOSX0URD62T7Ren9YFhOvQ8e5SBnC
-	 flUdDETrboCFDyKuRGgwkEKA4aQYXugz3e4CVmHZK7wVhuzBt/BJw84vw9mI3E44gDnVx
-	 dCxc0mfh8uFeQzFZMGy/5uXnS8hEDq8BwI0VMc9oePwwfOv/G+ifvVsY9EinCIu9HvM9A
-	 zQH9MszXfB19AN3mxVyO3iOOV6MF6zqdBfJhL0c6TolfWUVj0E1hV+t4OHDcaPCyvWw==
+	bh=gXJsIdAXGr2jsjhnDF8F7BaRdJ56/1NFP7o4hu0OvxE=;
+	b=BlwSq6p3w+6qm5pzUIPlqjKLrKrfmRkrPkX1llOE6ykafuyAfuxxO+aWxtaBAi3JN9Pw
+	 hYj7pXcCNQc10bLvxmVbALRzuanX0emk/5ZKNJhOil8hXtYrCOINjTFes18MXgcscVi1b
+	 UTPml0gesbSG6XRcm19SGa0KHDCCS2UPr9g8lP8/KZ+jSVBl+PLJ+WtUe17jeiT0iDAV6
+	 +8/zhwVDNgW47zBaMCFOxwHAeyCC/03NwyLdZL4T5lINpK7EZP282NXUbbBYKtH4HTv30
+	 4g7xSuKTOgvTAxtppVcLy+q/beveBMzA2DzuDwOqdenlCIUOHrztjjV2SwEm2w9lJ+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=i87G7cfr;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=BjK14zHS;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9DB7606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:50:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9DB7606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A017A606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:50:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A017A606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=i87G7cfr
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1b324c772so2776988a12.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:50:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=BjK14zHS
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce3fbd1c7a1so1946807a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:50:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798447842; x=1799052642; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1798447848; x=1799052648; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1t6k82KVPL4gpK/u3x0KHQ9uBnumvUIf/mqZaLPZ8l0=;
-        b=i87G7cfrIu6Y+F+C0rNKlnpHjG7fqj0PyIufJG8pi0/NN4kaIdSkRqwpTHiaMxMbmJ
-         CjphzounMjDc1iS2lNpaVOjdOkBa94V0KchYTR44yF795JAfEEzhnMVumOrYU27Hmw8b
-         leeBQSzK6KeINtksjlFXx322LIoUe8RkHANiA8rUGBuWG10tuPZX2p6hSLJJjy//1wAL
-         mYkV/uJ2ysc5aE20TjkIP0zPFK5iJGPdIUnjNbLAGFrTYBR2L/QnYlbb5mAf1VwmKpbK
-         9K+IvNNVj1ZFK7Bn8IORU0mI2c1xLMWDXHUre16puuGTNYIt2H06S5lWC1/cVro+JN+u
-         ScSQ==
+        bh=gXJsIdAXGr2jsjhnDF8F7BaRdJ56/1NFP7o4hu0OvxE=;
+        b=BjK14zHSG7rhutGEudYFZhdr0gyzXEIEWOZ16LgJUSjo6UlCjC6VLV4ZM9RDDM5dcA
+         GvrmQaifEaogTJWlPdE7Gis+jydoC56KEsE9lAd5DvHDgNjalwf9Tb/LnSRKTtTUjTPR
+         UzmCL5p2aGWa6ov8ydpirDRicare2ckj8DNww8Yf1XYlvLHP+CSULzuMjpKlVako/YDy
+         Q7PslU6GjiFijswU5GF2jIRH+gaz9ysJiHPJiipTaFwX4RzvvvoHDgp4k8hfR0G5RV7Q
+         UMnZB4PrRr6pjp6yHDUAQ9SDMrQY6BiRLFidUYY7iONqdLnXWBskeyxVpDaSwJkaqySw
+         VLLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798447842; x=1799052642;
+        d=1e100.net; s=20260707; t=1798447848; x=1799052648;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1t6k82KVPL4gpK/u3x0KHQ9uBnumvUIf/mqZaLPZ8l0=;
-        b=c6Buu3d2ASBF2pLzLo47NIRLfOtQcg9TSPpmmtDsnIzhh5aCN+ZZVmoL+JwPIoKPGE
-         apqVfo+2hYMAt6wO4Yl+OxVDGEM8lUcqXMIGM0nnA3pngqli4/OfrfDt4x3v/80Co7u+
-         d68AZ4h47c/lIdXzDNBw3Azonvv9k1EMNOkD//RrEz4K5HrRTsHUaZuG9EEHjCJLGOY6
-         4qeoxjhXBcnFciT5G12pWTNDi+DmIBuGLETOBwIH91UFCQkJ/E6OEw2tTtT9h44UZHX3
-         hY+YqEqpVZUmkF24qzx8mv8R9wdMYPzsVd4Qybpfz6ZpDJVXYoEfz2FcgpqeQ16fgKpP
-         FTWA==
-X-Forwarded-Encrypted: i=1; AL+hErGwzO53hg1PsWZj5iavpuA81ne6U1+RLaHg2w1MF9mLLvpY3eh0U7xrOsSwtivWS5hb7/ZMdIiuIVKIh+I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbQEfXRf8EmuXlaf9XEr4KiYRsgGPRwFUo0NTc6dsWHsKMSMaW
-	HKB78wvBEdRBex0rNYI81UR9Gav9Q1NwDpjDozj4CKxFVsynzBaKHj7vSrEvdQ0utOM=
-X-Gm-Gg: AZFdTZc19y4gFfqZKLuHnJEjzwNoemegH+juTyDCYQD163CeWLCxodlMiWaM9K19d/m
-	eoIhT8OMUSzrGRpJqxOLkB3kUD2xyD+YsnGWb6Mka5F9sMdZkMLR4byL4cTgHusAVtBweNW8qC5
-	DNrc+9IyaPlOtIXNYwCRKzZlmGhVEKkaZ1G8rFIbML444LKL5Ofb4ju5yBhPZRNcWXDAhM6tjIG
-	6AwxrVJ0x71C6j+bnxeZ7h4NF6/e2fKYO7RT27a71CwOsBnvQ5dBNuWWMNg/YDLF18aJqz/l7sw
-	aIqtmtkW9CDS93ZrAwD6/RFpxijNOeFp0T0Q7vR4op+XxHKbqSbdCHcy6MNbDrAX8XOaEAEfUJi
-	I+nEKeHFXVtBfjkeXbCchIlbsQXh91g1kXMmkXp7X5z3En0Ue2qBoeA1NEOM7bW/y/qyu1+6Nfr
-	7hynOZcgneFKFHPF8pJVkJCwl5zSw3xJQhwNVYS2aDGNCH/OBWdgzTtFPrYGE5cb5+/DD8lTk9y
-	mIvHKOnStr6+0Ih5MmtG1zz34zjKdYhfyK53imw4NYOgpL4S7Y2nxlKQlHvdaw6PdE8qsp2oFwV
-	7FZAsLSiJGnlgakcOMvLgihbgDT/gVmINkTIscpflpzgY9d6vJDxcsJVMayLXTmTTE8Z6KTDzgc
-	yU7e/E+5OL8yACbSGkGziwdLM
-X-Received: by 2002:a05:6a20:3d07:b0:423:fc03:6a41 with SMTP id adf61e73a8af0-430dd12ba22mr18782190637.13.1798447841931;
-        Mon, 28 Dec 2026 00:50:41 -0800 (PST)
+        bh=gXJsIdAXGr2jsjhnDF8F7BaRdJ56/1NFP7o4hu0OvxE=;
+        b=pIHgxfvd1pvc9XazZc/TnCciqZdKRAw76guLqE/FRuPX7sVlDvWPOGgLzfCJ+umJ+Y
+         0SlGswuQyENGTOc7jgIrWRupb2oSj2Ur1cX+jqZv4eq3pfDW4jVuH+KSToPM+qNaTGYH
+         XeuyYrDO3Q72a1mr9YD18XvZh8YUpsmVOGghOduhJfvKLe5s+Ka71AfH9UbVZEMRNvVV
+         LXTflRas1+1Tpa+w2qtuzbw/+uftA232CluckSUYfaP7oiuCXUNwzW5V8eu4RMl6m3na
+         gvcPkaseZo8kczsW3pK29K5P+UWJ+ySlzk7s3SQWDyZ7vGWOC5IfOVOh5Xfan6mHud5D
+         dqSw==
+X-Forwarded-Encrypted: i=1; AL+hErGY6XJ3KmGkJZRfX2jrytNKEbBDteoQ3ePZ44wheUDR2hmgoVFZmRDcuUDdBbuU5jEAk1wfdpG2dv0QFZM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUJONfJF3/GUDK4LqUhCMmGoTDK5mOcEc75nwzT/tY2msmddSS
+	/iSdKVgD6cvJcZOKgb3lSDgbG7tglh3BjbV9yRc0GCiJVdSUOZn8l37Nx+Fl2B20ZaIEtCa4kMP
+	8Qa7i
+X-Gm-Gg: AZFdTZf1mGfrEEM4VXVymPBOQnO4QBlzTdtuqjjz2/+qd3uqzU5dn8dR7l/ejCVpIeL
+	qRQD+HWnjgofW7fLMILFvOzTVLVO//T40cJz9+H6MggUdGYOT6ftnpujSaO4g3XS1qYZjHl26eO
+	H0hrGUlIpahu4Rq9u6M7tlqmoUAbmxLJXNcEJkSHOGazTghCsNndJcp6kHaD54U3VDJPj+4ZuRo
+	gt/t8AQETmwpVWETMpwY3nDvUbMMI8MCM47Uq+OBVrkW4QdTigkKtBTuaYbtP5WEsrltfdhQXAG
+	QhxCRVoGSzvNR1V8cPDoVezFYcqvlAb0LtGVxt9tdTDNYC+WciC3SCKcIhsCpIvkCpkZT5P5V38
+	O+t5hzvY4OAVA9GE4HxNQkjXDldAhAYxJyGf7fO8SB7HT45U7zp8x0mU83UkNNZUmmUcu+c4wkR
+	rY1xII0ATQGdHDgiqOzvNEY3X401J6jUUnhEnOKgOJv5Wl2HZTq6RugYwXFrOsn37WJrfFXMTlQ
+	64cDosKNMO2GlCai4i60G98/5xm06Nxdr7uL57rXqC/kPc2gx1shcSOtmN2EQuucLpeECBIMVsH
+	QJdKn/P7qtEoXNU39/+K+b//6FNkFFW+eQgOyt3G8m8GgFcb90aI7KKygft5g5YopJeZZOF1nBW
+	OpqlWj6DpNL/w00SlQyuMAENs
+X-Received: by 2002:a05:6a21:328b:b0:424:9fc7:c5d6 with SMTP id adf61e73a8af0-430dd51e5e8mr17966288637.28.1798447847747;
+        Mon, 28 Dec 2026 00:50:47 -0800 (PST)
 Received: from FJ7FR2JRQ3.ramaxel.com ([63.216.146.178])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4533f8d57sm10190731a12.25.2026.12.28.00.50.36
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4533f8d57sm10190731a12.25.2026.12.28.00.50.42
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 28 Dec 2026 00:50:41 -0800 (PST)
+        Mon, 28 Dec 2026 00:50:47 -0800 (PST)
 From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
 To: linux-crypto@vger.kernel.org,
 	ebiggers@kernel.org,
@@ -95,9 +96,9 @@ Cc: linux-riscv@lists.infradead.org,
 	yuanzhu@bytedance.com,
 	cuiyunhui@bytedance.com,
 	davem@davemloft.net
-Subject: [RFC PATCH 2/5] lib/crypto: riscv/chacha: Use Zbb for single-block ChaCha20
-Date: Mon, 28 Dec 2026 16:50:19 +0800
-Message-ID: <20261228085016.2822-9-zhangzhanpeng.jasper@bytedance.com>
+Subject: [RFC PATCH 3/5] lib/crypto: riscv/gf128hash: Use clmul for GHASH and POLYVAL
+Date: Mon, 28 Dec 2026 16:50:20 +0800
+Message-ID: <20261228085016.2822-10-zhangzhanpeng.jasper@bytedance.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261228085016.2822-7-zhangzhanpeng.jasper@bytedance.com>
 References: <20261228085016.2822-7-zhangzhanpeng.jasper@bytedance.com>
@@ -112,215 +113,273 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The kernel RNG calls chacha20_block() directly.  It bypasses the
-stream cipher implementation and needs the block function built in
-even when CRYPTO_LIB_CHACHA is disabled or built as a module.
+RV64 CPUs can provide carry-less multiplication without vector
+crypto.  Use clmul and clmulh for the 64-bit products in GHASH and
+POLYVAL, keeping the existing field reduction shared.  This covers
+the hashes used by AES-GCM and HCTR2.
 
-Add CRYPTO_LIB_RISCV_ZBB as a hidden build condition independent of
-the stream cipher.  Enable it on RV64 when RISCV_ISA_ZBB and
-TOOLCHAIN_HAS_ZBB are set and KMSAN is disabled.
+CRYPTO_LIB_GF128HASH_ARCH used to imply that the Zvkg implementation
+could be built on RISC-V.  Factor its vector crypto toolchain and
+fast unaligned vector access requirements into the hidden symbol
+CRYPTO_LIB_RISCV_VECTOR.  Use it to guard the assembly, the vector
+dispatch and the extra raw GHASH key.  With RISCV_ISA_ZBC enabled,
+RV64 builds can now include the scalar backend independently.
 
-Compile the existing block code a second time with Zbb and a fixed
-count of 20 rounds so the compiler can use roriw.  Exclude this
-object from LTO and keep the dispatcher in the generic object.
-Use the generic path until alternatives enable both Zbb and Zkt.
+Reuse the same condition for AES, ChaCha, SHA-512 and SM3.  This
+keeps their existing build requirements in one place without
+changing which implementations they build.
 
-Add a KUnit test that compares the output and final state with
-chacha_block_generic(), including counter wrap.  Offset the output
-by one byte from a four-byte boundary to exercise unaligned stores.
+Prefer Zvkg for GHASH when usable.  Select the scalar product on
+CPUs with Zkt and either Zbc or Zbkc, both of which provide the two
+instructions.  Keep the feature checks outside the block loops.
 
 Signed-off-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
 ---
- include/crypto/chacha.h           |  5 +++
- lib/crypto/Kconfig                |  4 +++
- lib/crypto/Makefile               |  5 +++
- lib/crypto/chacha-block-generic.c | 51 +++++++++++++++++++++++--------
- lib/crypto/riscv/zbb.h            | 13 ++++++++
- lib/crypto/tests/chacha_kunit.c   | 19 ++++++++++++
- 6 files changed, 85 insertions(+), 12 deletions(-)
- create mode 100644 lib/crypto/riscv/zbb.h
+ include/crypto/gf128hash.h   |  2 +-
+ lib/crypto/Kconfig           | 19 +++++------
+ lib/crypto/Makefile          |  2 +-
+ lib/crypto/gf128hash.c       | 19 +++++++----
+ lib/crypto/riscv/gf128hash.h | 65 ++++++++++++++++++++++++++++++++++--
+ 5 files changed, 86 insertions(+), 21 deletions(-)
 
-diff --git a/include/crypto/chacha.h b/include/crypto/chacha.h
-index 80b0c337b99e..e4e25539e876 100644
---- a/include/crypto/chacha.h
-+++ b/include/crypto/chacha.h
-@@ -40,11 +40,16 @@ struct chacha_state {
- 
- void chacha_block_generic(struct chacha_state *state,
- 			  u8 out[at_least CHACHA_BLOCK_SIZE], int nrounds);
-+
-+#ifdef CONFIG_CRYPTO_LIB_RISCV_ZBB
-+void chacha20_block(struct chacha_state *state, u8 out[at_least CHACHA_BLOCK_SIZE]);
-+#else
- static inline void chacha20_block(struct chacha_state *state,
- 				  u8 out[at_least CHACHA_BLOCK_SIZE])
- {
- 	chacha_block_generic(state, out, 20);
- }
-+#endif
- 
- void hchacha_block_generic(const struct chacha_state *state,
- 			   u32 out[at_least HCHACHA_OUT_WORDS], int nrounds);
+diff --git a/include/crypto/gf128hash.h b/include/crypto/gf128hash.h
+index 5c38fc38fd9c..ae148e0c767b 100644
+--- a/include/crypto/gf128hash.h
++++ b/include/crypto/gf128hash.h
+@@ -85,7 +85,7 @@ struct ghash_key {
+ 	/** @htable: GHASH key format used by the POWER8 assembly code */
+ 	u64 htable[4][2];
+ #elif defined(CONFIG_CRYPTO_LIB_GF128HASH_ARCH) && \
+-	(defined(CONFIG_RISCV) || defined(CONFIG_S390))
++	(defined(CONFIG_CRYPTO_LIB_RISCV_VECTOR) || defined(CONFIG_S390))
+ 	/** @h_raw: The hash key H, in GHASH format */
+ 	u8 h_raw[GHASH_BLOCK_SIZE];
+ #endif
 diff --git a/lib/crypto/Kconfig b/lib/crypto/Kconfig
-index 1a5ca6409756..99bddf3b2806 100644
+index 99bddf3b2806..7822eab3d38c 100644
 --- a/lib/crypto/Kconfig
 +++ b/lib/crypto/Kconfig
-@@ -6,6 +6,10 @@ config CRYPTO_HASH_INFO
- config CRYPTO_LIB_UTILS
- 	tristate
+@@ -10,6 +10,10 @@ config CRYPTO_LIB_UTILS
+ config CRYPTO_LIB_RISCV_ZBB
+ 	def_bool RISCV && 64BIT && RISCV_ISA_ZBB && TOOLCHAIN_HAS_ZBB && !KMSAN
  
-+# chacha20_block() is built in even when the stream cipher is a module.
-+config CRYPTO_LIB_RISCV_ZBB
-+	def_bool RISCV && 64BIT && RISCV_ISA_ZBB && TOOLCHAIN_HAS_ZBB && !KMSAN
++config CRYPTO_LIB_RISCV_VECTOR
++	def_bool RISCV && 64BIT && TOOLCHAIN_HAS_VECTOR_CRYPTO && \
++		 RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS
 +
  config CRYPTO_LIB_AES
  	tristate
  	# Select dependencies of modes that are part of libaes.
+@@ -22,8 +26,7 @@ config CRYPTO_LIB_AES_ARCH
+ 	default y if ARM
+ 	default y if ARM64
+ 	default y if PPC && (SPE || (PPC64 && VSX))
+-	default y if RISCV && 64BIT && TOOLCHAIN_HAS_VECTOR_CRYPTO && \
+-		     RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS
++	default y if CRYPTO_LIB_RISCV_VECTOR
+ 	default y if S390
+ 	default y if SPARC64
+ 	default y if X86
+@@ -119,8 +122,7 @@ config CRYPTO_LIB_CHACHA_ARCH
+ 	default y if ARM64
+ 	default y if MIPS && CPU_MIPS32_R2
+ 	default y if PPC64 && CPU_LITTLE_ENDIAN && VSX
+-	default y if RISCV && 64BIT && TOOLCHAIN_HAS_VECTOR_CRYPTO && \
+-		     RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS
++	default y if CRYPTO_LIB_RISCV_VECTOR
+ 	default y if S390
+ 	default y if X86_64
+ 
+@@ -158,8 +160,7 @@ config CRYPTO_LIB_GF128HASH_ARCH
+ 	default y if ARM && KERNEL_MODE_NEON
+ 	default y if ARM64
+ 	default y if PPC64 && VSX
+-	default y if RISCV && 64BIT && TOOLCHAIN_HAS_VECTOR_CRYPTO && \
+-		     RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS
++	default y if CRYPTO_LIB_RISCV_VECTOR || (64BIT && RISCV_ISA_ZBC)
+ 	default y if S390
+ 	default y if X86_64
+ 
+@@ -276,8 +277,7 @@ config CRYPTO_LIB_SHA512_ARCH
+ 	default y if ARM && !CPU_V7M
+ 	default y if ARM64
+ 	default y if MIPS && CPU_CAVIUM_OCTEON && CPU_BIG_ENDIAN
+-	default y if RISCV && 64BIT && TOOLCHAIN_HAS_VECTOR_CRYPTO && \
+-		     RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS
++	default y if CRYPTO_LIB_RISCV_VECTOR
+ 	default y if S390
+ 	default y if SPARC64
+ 	default y if X86_64
+@@ -305,6 +305,5 @@ config CRYPTO_LIB_SM3_ARCH
+ 	bool
+ 	depends on CRYPTO_LIB_SM3 && !UML
+ 	default y if ARM64
+-	default y if RISCV && 64BIT && TOOLCHAIN_HAS_VECTOR_CRYPTO && \
+-		     RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS
++	default y if CRYPTO_LIB_RISCV_VECTOR
+ 	default y if X86_64
 diff --git a/lib/crypto/Makefile b/lib/crypto/Makefile
-index ccd702f58f3d..1ef622fa85ee 100644
+index 1ef622fa85ee..bd6cb3da7240 100644
 --- a/lib/crypto/Makefile
 +++ b/lib/crypto/Makefile
-@@ -141,6 +141,11 @@ endif
+@@ -41,7 +41,7 @@ targets += powerpc/ghashp8-ppc.S
+ OBJECT_FILES_NON_STANDARD_powerpc/ghashp8-ppc.o := y
+ endif
  
- # chacha20_block() is used by the /dev/random driver which is always builtin
- obj-y += chacha-block-generic.o
-+obj-$(CONFIG_CRYPTO_LIB_RISCV_ZBB) += riscv/chacha20-zbb.o
-+CFLAGS_riscv/chacha20-zbb.o += $(KBUILD_BASE_ISA)_zbb -DRISCV_ZBB_VARIANT
-+CFLAGS_REMOVE_riscv/chacha20-zbb.o += $(CC_FLAGS_LTO)
-+$(obj)/riscv/chacha20-zbb.o: $(src)/chacha-block-generic.c FORCE
-+	$(call if_changed_rule,cc_o_c)
+-libgf128hash-$(CONFIG_RISCV) += riscv/ghash-riscv64-zvkg.o
++libgf128hash-$(CONFIG_CRYPTO_LIB_RISCV_VECTOR) += riscv/ghash-riscv64-zvkg.o
+ libgf128hash-$(CONFIG_X86_64) += x86/gf128hash-pclmul.o \
+ 				 x86/gf128hash-vpclmul-avx2.o \
+ 				 x86/gf128hash-vpclmul-avx512.o
+diff --git a/lib/crypto/gf128hash.c b/lib/crypto/gf128hash.c
+index 5b8ae98cafed..9668eda6c0e9 100644
+--- a/lib/crypto/gf128hash.c
++++ b/lib/crypto/gf128hash.c
+@@ -170,8 +170,9 @@ static void clmul64(u64 a, u64 b, u64 *out_lo, u64 *out_hi)
+ #endif /* !CONFIG_ARCH_SUPPORTS_INT128 */
  
- obj-$(CONFIG_CRYPTO_LIB_CHACHA) += libchacha.o
- libchacha-y := chacha.o
-diff --git a/lib/crypto/chacha-block-generic.c b/lib/crypto/chacha-block-generic.c
-index 4a6d627580cb..d5304bcb5ab4 100644
---- a/lib/crypto/chacha-block-generic.c
-+++ b/lib/crypto/chacha-block-generic.c
-@@ -12,6 +12,9 @@
- #include <linux/kernel.h>
- #include <linux/string.h>
- #include <linux/unaligned.h>
-+#ifdef CONFIG_CRYPTO_LIB_RISCV_ZBB
-+#include "riscv/zbb.h"
-+#endif
- 
- static void chacha_permute(struct chacha_state *state, int nrounds)
+ /* Compute @a = @a * @b * x^-128 in the POLYVAL field. */
+-static void __maybe_unused
+-polyval_mul_generic(struct polyval_elem *a, const struct polyval_elem *b)
++static __always_inline void
++polyval_mul_core(struct polyval_elem *a, const struct polyval_elem *b,
++		 void (*mul)(u64, u64, u64 *, u64 *))
  {
-@@ -64,18 +67,8 @@ static void chacha_permute(struct chacha_state *state, int nrounds)
- 	}
+ 	u64 c0, c1, c2, c3, mi0, mi1;
+ 
+@@ -179,10 +180,10 @@ polyval_mul_generic(struct polyval_elem *a, const struct polyval_elem *b)
+ 	 * Carryless-multiply @a by @b using Karatsuba multiplication.  Store
+ 	 * the 256-bit product in @c0 (low) through @c3 (high).
+ 	 */
+-	clmul64(le64_to_cpu(a->lo), le64_to_cpu(b->lo), &c0, &c1);
+-	clmul64(le64_to_cpu(a->hi), le64_to_cpu(b->hi), &c2, &c3);
+-	clmul64(le64_to_cpu(a->lo ^ a->hi), le64_to_cpu(b->lo ^ b->hi),
+-		&mi0, &mi1);
++	mul(le64_to_cpu(a->lo), le64_to_cpu(b->lo), &c0, &c1);
++	mul(le64_to_cpu(a->hi), le64_to_cpu(b->hi), &c2, &c3);
++	mul(le64_to_cpu(a->lo ^ a->hi), le64_to_cpu(b->lo ^ b->hi),
++	    &mi0, &mi1);
+ 	mi0 ^= c0 ^ c2;
+ 	mi1 ^= c1 ^ c3;
+ 	c1 ^= mi0;
+@@ -220,6 +221,12 @@ polyval_mul_generic(struct polyval_elem *a, const struct polyval_elem *b)
+ 	a->hi = cpu_to_le64(c3);
  }
  
--/**
-- * chacha_block_generic - generate one keystream block and increment block counter
-- * @state: input state matrix
-- * @out: output keystream block
-- * @nrounds: number of rounds (20 or 12; 20 is recommended)
-- *
-- * This is the ChaCha core, a function from 64-byte strings to 64-byte strings.
-- * The caller has already converted the endianness of the input.  This function
-- * also handles incrementing the block counter in the input matrix.
-- */
--void chacha_block_generic(struct chacha_state *state,
--			  u8 out[CHACHA_BLOCK_SIZE], int nrounds)
-+static void chacha_block_core(struct chacha_state *state,
-+			      u8 out[CHACHA_BLOCK_SIZE], int nrounds)
- {
- 	struct chacha_state permuted_state = *state;
- 	int i;
-@@ -90,8 +83,41 @@ void chacha_block_generic(struct chacha_state *state,
- 
- 	chacha_zeroize_state(&permuted_state);
- }
++static void __maybe_unused
++polyval_mul_generic(struct polyval_elem *a, const struct polyval_elem *b)
++{
++	polyval_mul_core(a, b, clmul64);
++}
 +
-+#ifdef RISCV_ZBB_VARIANT
-+void chacha20_block_zbb(struct chacha_state *state, u8 *out)
-+{
-+	chacha_block_core(state, out, 20);
-+}
-+#else
-+/**
-+ * chacha_block_generic - generate one keystream block and increment block counter
-+ * @state: input state matrix
-+ * @out: output keystream block
-+ * @nrounds: number of rounds (20 or 12; 20 is recommended)
-+ *
-+ * This is the ChaCha core, a function from 64-byte strings to 64-byte strings.
-+ * The caller has already converted the endianness of the input.  This function
-+ * also handles incrementing the block counter in the input matrix.
-+ */
-+void chacha_block_generic(struct chacha_state *state,
-+			  u8 out[CHACHA_BLOCK_SIZE], int nrounds)
-+{
-+	chacha_block_core(state, out, nrounds);
-+}
- EXPORT_SYMBOL(chacha_block_generic);
+ static void __maybe_unused ghash_blocks_generic(struct polyval_elem *acc,
+ 						const struct polyval_elem *key,
+ 						const u8 *data, size_t nblocks)
+diff --git a/lib/crypto/riscv/gf128hash.h b/lib/crypto/riscv/gf128hash.h
+index 4301a0384f60..6a03171df22b 100644
+--- a/lib/crypto/riscv/gf128hash.h
++++ b/lib/crypto/riscv/gf128hash.h
+@@ -1,12 +1,48 @@
+ /* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+- * GHASH, RISC-V optimized
++ * GHASH and POLYVAL, RISC-V optimized
+  *
+  * Copyright (C) 2023 VRULL GmbH
+  * Copyright (C) 2023 SiFive, Inc.
+  * Copyright 2026 Google LLC
+  */
  
-+#ifdef CONFIG_CRYPTO_LIB_RISCV_ZBB
-+void chacha20_block(struct chacha_state *state, u8 out[CHACHA_BLOCK_SIZE])
-+{
-+	if (riscv_use_zbb())
-+		chacha20_block_zbb(state, out);
-+	else
-+		chacha_block_generic(state, out, 20);
-+}
-+EXPORT_SYMBOL(chacha20_block);
-+#endif
-+
- /**
-  * hchacha_block_generic - abbreviated ChaCha core, for XChaCha
-  * @state: input state matrix
-@@ -116,3 +142,4 @@ void hchacha_block_generic(const struct chacha_state *state,
- 	chacha_zeroize_state(&permuted_state);
- }
- EXPORT_SYMBOL(hchacha_block_generic);
-+#endif /* !RISCV_ZBB_VARIANT */
-diff --git a/lib/crypto/riscv/zbb.h b/lib/crypto/riscv/zbb.h
-new file mode 100644
-index 000000000000..aa4b56afcbad
---- /dev/null
-+++ b/lib/crypto/riscv/zbb.h
-@@ -0,0 +1,13 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
 +#include <asm/cpufeature.h>
 +
-+/* Unpatched alternatives select the generic path during early boot. */
-+static __always_inline bool riscv_use_zbb(void)
++#ifdef CONFIG_RISCV_ISA_ZBC
++static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_clmul);
++
++static __always_inline void riscv_clmul64(u64 a, u64 b, u64 *lo, u64 *hi)
 +{
-+	return riscv_has_extension_likely(RISCV_ISA_EXT_ZBB) &&
-+	       riscv_has_extension_likely(RISCV_ISA_EXT_ZKT);
++	/* The first result must not clobber either input to clmulh. */
++	asm (".option push\n\t"
++	     ".option arch, +zbc\n\t"
++	     "clmul %0, %2, %3\n\t"
++	     "clmulh %1, %2, %3\n\t"
++	     ".option pop"
++	     : "=&r" (*lo), "=r" (*hi) : "r" (a), "r" (b));
 +}
 +
-+struct chacha_state;
++#define polyval_blocks_arch polyval_blocks_arch
++static void polyval_blocks_arch(struct polyval_elem *acc,
++				const struct polyval_key *key,
++				const u8 *data, size_t nblocks)
++{
++	if (!static_branch_likely(&have_clmul)) {
++		polyval_blocks_generic(acc, &key->h, data, nblocks);
++		return;
++	}
 +
-+void chacha20_block_zbb(struct chacha_state *state, u8 *out);
-diff --git a/lib/crypto/tests/chacha_kunit.c b/lib/crypto/tests/chacha_kunit.c
-index 2e002e46976e..00cfb782cead 100644
---- a/lib/crypto/tests/chacha_kunit.c
-+++ b/lib/crypto/tests/chacha_kunit.c
-@@ -252,7 +252,26 @@ static void benchmark_chacha(struct kunit *test)
++	do {
++		acc->lo ^= get_unaligned((__le64 *)data);
++		acc->hi ^= get_unaligned((__le64 *)(data + 8));
++		polyval_mul_core(acc, &key->h, riscv_clmul64);
++		data += POLYVAL_BLOCK_SIZE;
++	} while (--nblocks);
++}
++#endif
++
++#ifdef CONFIG_CRYPTO_LIB_RISCV_VECTOR
+ #include <asm/simd.h>
+ #include <asm/vector.h>
+ 
+@@ -26,12 +62,14 @@ static void ghash_preparekey_arch(struct ghash_key *key,
+ 	/* Save key in GHASH format for zvkg */
+ 	memcpy(key->h_raw, raw_key, GHASH_BLOCK_SIZE);
+ }
++#endif
+ 
+ #define ghash_blocks_arch ghash_blocks_arch
+ static void ghash_blocks_arch(struct polyval_elem *acc,
+ 			      const struct ghash_key *key,
+ 			      const u8 *data, size_t nblocks)
+ {
++#ifdef CONFIG_CRYPTO_LIB_RISCV_VECTOR
+ 	if (static_branch_likely(&have_zvkg) && likely(may_use_simd())) {
+ 		u8 ghash_acc[GHASH_BLOCK_SIZE];
+ 
+@@ -43,15 +81,36 @@ static void ghash_blocks_arch(struct polyval_elem *acc,
+ 
+ 		ghash_acc_to_polyval(ghash_acc, acc);
+ 		memzero_explicit(ghash_acc, sizeof(ghash_acc));
+-	} else {
+-		ghash_blocks_generic(acc, &key->h, data, nblocks);
++		return;
++	}
++#endif
++#ifdef CONFIG_RISCV_ISA_ZBC
++	if (static_branch_likely(&have_clmul)) {
++		do {
++			acc->lo ^= cpu_to_le64(get_unaligned_be64(data + 8));
++			acc->hi ^= cpu_to_le64(get_unaligned_be64(data));
++			polyval_mul_core(acc, &key->h, riscv_clmul64);
++			data += GHASH_BLOCK_SIZE;
++		} while (--nblocks);
++		return;
  	}
++#endif
++	ghash_blocks_generic(acc, &key->h, data, nblocks);
  }
  
-+static void test_chacha20_block(struct kunit *test)
-+{
-+	struct chacha_state state, ref;
-+	u8 out[CHACHA_BLOCK_SIZE + 1] __aligned(4);
-+	u8 expected[CHACHA_BLOCK_SIZE];
-+
-+	for (int i = 0; i < 64; i++) {
-+		rand_state(&state);
-+		if (i == 0)
-+			state.x[12] = U32_MAX;
-+		ref = state;
-+		chacha_block_generic(&ref, expected, 20);
-+		chacha20_block(&state, out + 1);
-+		KUNIT_ASSERT_MEMEQ(test, expected, out + 1, sizeof(expected));
-+		KUNIT_ASSERT_MEMEQ(test, &ref, &state, sizeof(ref));
-+	}
-+}
-+
- static struct kunit_case chacha_test_cases[] = {
-+	KUNIT_CASE(test_chacha20_block),
- 	KUNIT_CASE(test_chacha_rfc7539),
- 	KUNIT_CASE(test_chacha_all_lengths),
- 	KUNIT_CASE(test_chacha_random),
+ #define gf128hash_mod_init_arch gf128hash_mod_init_arch
+ static void gf128hash_mod_init_arch(void)
+ {
++#ifdef CONFIG_RISCV_ISA_ZBC
++	/* Zbkc provides both halves of the product too. */
++	if ((riscv_isa_extension_available(NULL, ZBC) ||
++	     riscv_isa_extension_available(NULL, ZBKC)) &&
++	    riscv_isa_extension_available(NULL, ZKT))
++		static_branch_enable(&have_clmul);
++#endif
++#ifdef CONFIG_CRYPTO_LIB_RISCV_VECTOR
+ 	if (riscv_isa_extension_available(NULL, ZVKG) &&
+ 	    riscv_vector_vlen() >= 128)
+ 		static_branch_enable(&have_zvkg);
++#endif
+ }
