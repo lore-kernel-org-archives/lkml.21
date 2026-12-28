@@ -1,87 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469074;
-	b=HsQsScFcl9eG8RKMfrpbiGDVnRm6Yec+mP7eiq2Ax5NMXShRuDUhP6GkUZG7nkPQU3Ac
-	 ftWA0bB6G9onDI5Z3hL5EtMEtllJzUZzL3GN7cPoZNCiayWuA0ZY1FObmRSuWXBYTg92K
-	 MFd7fgpw9vKppaUFVsqjmNlH1Nj2EF+sDrfzwHGP6U6kek74uGNdrEmPviMrqbKv80F6R
-	 EWEMTrmyG/up13lvZzRedkZCvGtvfQq2T7qJ58GCiRWoD3uq5QPPB5m4+3ZtyVBePvoNj
-	 ErJvMXHOX5yyfmikwAWhlRDAa0l11q7lEpr8GVpVP7E9+vS0uFq8ms4xAAeWUvNejcA==
+	t=1798469076;
+	b=xkhyA/hQDJzooxfwKyC+Iz5omg/FB/IQOtZ2LAhzHApAJzrX+jl4jpbi6UYUyyiLEt6e
+	 MCWjCZZpcDQOZKbeSrRmvLduuSTCl0im+NA+QLlevNjNfpBYHa9/mXH9/UUyFRinLSLlZ
+	 mem/6Bf5FI9lBGMdLKMY02UZhsOmvpSYdiwqYlt+1J7qNkvObQ+QBVULZFNXiDfCPA2Kw
+	 fyqIWyEPcJ5Znrx33Z6aC2eIn8fvQypIIlbkuZVxWHDktb/fv0RU4N5utTvG3cRuzS+Mg
+	 s/m7ZYgJakbcHFKsKvWAYegL0wZaHJeWFipcWPQTCZR4wCrIzg7g45XBZe5wwJX1/rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469074;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Date:Message-ID;
-	bh=vNe2kusiZvpiQVfqe6qiHbPKyQB9gibzm2SxetVfvLg=;
-	b=aPZ8atQLTkvUmYsjlphtprIb2KMcOyMbjKi1G94LtdYWhiOwaoFwf+WyUzCPlRRXcuXt
-	 cXH1Y1zHnCBuudGT8vp78cdL/q6HOKgdWa9olrk5Er7o41m26Pze7+7fiGGGytQC7z3hx
-	 BJ10cFg9h1saAJDqabz5sS+TwRataSpKyltx3bvd5Iy3wjQzdy7QFPlqvd57gLuRkU+QY
-	 dJW/Y5IoAtaTWTTo8Jui7T79Q3WetnB+RfIkhjay+cExWJunCGZ0G9gcpU57fLuR4IWQ6
-	 2l1LV3Vc4TfgaRXiEBLX3OvExnQqWuzJiRI9j3sFD8BO0EhoKPMc8hkEPpO6AjMXZnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469076;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=nwz3sll3XL6tllcg5ZqN2kxRvA4EM3cHWi4T0Jbjcjk=;
+	b=BRr5OJ5m5fDEZ98lV16b1yihFoQjsQUMlCwP0+1nBXMV5PPHXUh0CM0Yb+z+yTZwiDLm
+	 mbQXCFykywsoRJ5ChaSiSCpx5DGZEqnd9bCMq0FshQwksFDdQLnJdt+KyeQBmGypxPZKU
+	 QRoWhjcOsguKPZkWqJAn3ESYP6sSo1UxtsprZ7Ir9DrZVUca8CWX/YzRqrV2NFr2es7u5
+	 oU7weLqm0Cbm+CfcTTSLtRbmdT41FGFQCwZ/jkADqcRoWyPLscmJvxWp8YzFpO5XF92ls
+	 uaa3905dGCZmRuny5QwX4oNLC3HqESd2tSZI1XOV3bfdmv9AzIyrmqN1bsfLvUIuQxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bx5Uwx2e;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ogbnvX1S;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9629F606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9629F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B88C4606A686
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:44:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B88C4606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bx5Uwx2e
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38adaf3b69aso5671958eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:44:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798469073; x=1799073873; darn=vger.kernel.org;
-        h=message-id:date:content-transfer-encoding:content-type:mime-version
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vNe2kusiZvpiQVfqe6qiHbPKyQB9gibzm2SxetVfvLg=;
-        b=bx5Uwx2ekuj3jFD3hxo4lKsa9y9vSEiVjTsvY8Grea33BC30lGJCJXedQo2xXdBaI2
-         CwvzghAFdDxj6o7hlDY6anCZjg0LHmp2JY/fxf+nhcVcI8Nek/rnG36+8G5DLW53+dW9
-         FwsAfr5KtVa836/sE43UMVL9OXVftwgNRxyscfNaLNu+6aYZ/5kCdkccd8tBCM1f1hdP
-         hqUUbQ58TgUdDgV7XO3/SMQyNDcr4oVQ7NhxbngJB3ppGCc2iF6hkMaOFaRzBdfXFvkt
-         G62FqHzu1b+yyTLXVvAd5gWF7C0oXjk3SRs7WEhu0kK6P5yZ/NV+HmuSK4doOhpbLhMV
-         Zsyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798469073; x=1799073873;
-        h=message-id:date:content-transfer-encoding:content-type:mime-version
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vNe2kusiZvpiQVfqe6qiHbPKyQB9gibzm2SxetVfvLg=;
-        b=a5a5O8gh/P/clFQiHfG7q7fLdNstSgshoB+qOezsQIvDeBRZS3b8PIKChkNJP8zxkJ
-         B8zpKfv5gt1D09jQxH1zlorZ2/8ef6lquUt/uzINtZK9/E8hs3sOVqUKLuOwjotG5Oq0
-         tfcNEtOE2pJ7+tfDVItwTnydzdtJmJxwoHzI+bGUJyKahySrcu0BExsmvw/R7/IIjR4t
-         ISN6kWX4d9+80ar0e0Mky8BXZv3CVl0Rjl/4LVRqQC9Uq2CKSx4xOYhlNSS/zheN7hHF
-         6Di9s7SPsceEbdCf+8lfoHm9DVVdoV2difzH/7IY6xR8Yy/TryVXslmZKWRhHbaJRVHh
-         b+Gw==
-X-Forwarded-Encrypted: i=1; AL+hErHmsm0VbfbOMPlbFXZMJpfJ2G9RgCjq7n8g91fFa5TGoCT3+u0LuUKiJ+vl1+j3DCSPUHK5/WNmzaaNI2I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uETiX520M7OICfWZzpxOgyx7IfNEytvp0C7TzkU6hwA2ssSVRB0
-	fxV6kZNiV1kmQ8wWdwpMqbiYBYqNzFh4tfW4Y4+xMpw68dVRsCf9werA
-X-Gm-Gg: AZFdTZfeYNCamsVx767HWEDxRyOFNADnuD0HUsvaliHYwAbfIuMeNbXnEq5G9ACqmMG
-	Hk+JYknsTo/rZ3ukSZ3lsgazEVyc5rIcGkMQaxe/1KxB4+mYo3E5Koghv+d6P5sH0fx0M5BV68T
-	s1fIAiMugw1v8cwPojpW6OBfx+QsJ8rvpFMYo5IGmvGbl5OqTaHguOiNOjq61I1i6ZzlDVeC/jE
-	Xz86ETMQz4iSpY9EqJH9j5AqjIeGyMIrk6VORy/Li/H4f7s/lpkdhirKlq4UtduLe8hC1uj+bZp
-	BIfk9WP/WAIUqCsqxWtVnOUFXD9BO+9xyrNfnJpkdIB8oLv63+bHTPtq9jF/xQMuRLzvwNv2FuS
-	FHRws2adM1mY/ie8vQ6Vj8Trie7bGHMxqirZ1WXhTWCv6+05sAOgtAIzSnuq01CaETvfFYm9Mfn
-	4cMrVdTB0mjgs+FPyKpmPvSM7fLl81RBczkulDF2CWwhUHtOKl+HN50+SzY8sCGSODkwhctDFeX
-	vGQryv8xgev5S+D9hGzg/fYCeRHsS5ixthPZAqbfMJjTgtB5nOyfSoetJjmnDh0TPnX8q3Dxoey
-	fLsOgQ/O0Xt66mct1anlcNtufW4D6W0ciCbtd3pSs6/uZBzrMa/moBWUiuaRSk0=
-X-Received: by 2002:a05:7300:d507:b0:38a:cb9a:8a8e with SMTP id 5a478bee46e88-38b14813eb2mr27243604eec.2.1798469072327;
-        Mon, 28 Dec 2026 06:44:32 -0800 (PST)
-Received: from [127.0.0.1] ([144.90.87.240])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm51230633eec.23.2026.12.28.06.44.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:44:31 -0800 (PST)
-From: Ahmed Al-Mansouri <engineerahmedmansouri@gmail.com>
-To: David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>
-Cc: linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] afs: zero sockaddr_rxrpc before looking up a peer
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ogbnvX1S
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:From:Reply-To;
+	bh=nwz3sll3XL6tllcg5ZqN2kxRvA4EM3cHWi4T0Jbjcjk=; t=1798469075; x=2113829075; 
+	b=ogbnvX1SoNHjm9zmFuwuVz/v3C1iA0oTC9i6aynQZ+arbudUccrIe5fu3pQoL1fKkf+an36Nkv9
+	E45i5MSB1qR164Gq+GUkXcboO9MZLG/02GApBAGH5DP8PapINMg8Ti6e55/9gNlI1p39v1gpWSSpu
+	IWucdwgr6/FCfArVviNChL7jZq0PDf+LXWFk1QPW6p5aFVGjOIM1JV8IWP8f3eK6qBX90wK2ph8SX
+	QTkSpkmZ2VnxxlFYdo/yS8I9wZfct6dmghcnMI2Y990BVdGSJ0hL5ue5XcXRsHZn15zy0T3qF1Ct9
+	iQZCsj8jtzo5yc98965x2h2NBqPVEqTL/wog==;
+Received: from [58.29.145.179] (helo=[192.168.8.152])
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
+	(envelope-from <changwoo@igalia.com>)
+	id 1xiBxd-0000000AktB-02wb;
+	Mon, 28 Dec 2026 15:44:29 +0100
+Message-ID: <75c72aeb-b658-4870-8b5e-856ff2cf8205@igalia.com>
+Date: Mon, 28 Dec 2026 23:44:22 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,65 +59,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7] sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
+To: Tejun Heo <tj@kernel.org>
+Cc: void@manifault.com, arighi@nvidia.com, david.dai@linux.dev,
+ Gavin Guo <gavinguo@igalia.com>, kernel-dev@igalia.com,
+ sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <e82a9c7e76c6b9a004b4fe8d0773c7e1@kernel.org>
+ <20261223130259.311038-1-changwoo@igalia.com>
+ <22a54279ba705e0b247d864a25e7ca5f@kernel.org>
+From: Changwoo Min <changwoo@igalia.com>
+Content-Language: en-US, ko-KR, en-US-large, ko
+In-Reply-To: <22a54279ba705e0b247d864a25e7ca5f@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Date: Mon, 28 Dec 2026 16:44:31 +0200
-Message-ID: <179846907141.975.320628451168647309@gmail.com>
 
-syzbot bug: https://syzkaller.appspot.com/bug?extid=a48ba6309a042eb2d7ec
+Hello Tejun,
 
-afs_merge_fs_addr4() and afs_merge_fs_addr6() leave part of struct
-sockaddr_rxrpc uninitialised, and the rxrpc peer keepalive path reads one of
-those bytes in udpv6_sendmsg().  The patch below zeroes the structure.
+On 12/24/26 7:55 AM, Tejun Heo wrote:
+> Hello, Changwoo.
+> 
+> On Wed, Dec 23, 2026 at 10:02:59PM +0900, Changwoo Min wrote:
+> I'm worried that this is too easy to get wrong, and too subtle and difficult
+> to reproduce to debug easily. I don't want to push it onto each scheduler
+> implementation either. Would it make sense to have the kernel also keep the
+> owning sched's id and a sequence count next to bpf_priv, updated whenever
+> the owner changes, and have scx_bpf_task_priv() do the safe thing? It can
+> read the sequence, the value, the owner id and the sequence again, and
+> return 0 unless the sequence is stable and the id is the caller's, caching
+> its own sched id on first use. A scheduler which knows better is still free
+> to read the field directly.
 
-Reproduced on v7.4 with the syzbot C reproducer under KMSAN.
+I agree. It's worth spending a few extra bytes to rule out a misuse that
+would make a nasty, hard-to-find bug. v8 does what you describe.
+The id is the low 32 bits of the sched id, as with p->scx.slice_oob.
+That squeezes the value, the id and the sequence into 16 bytes, so a
+lookup can read all three from a single cacheline where the layout
+allows.
 
-From 7db42090a1f7b82ddcc8cd48129bba55bd5225ce Mon Sep 17 00:00:00 2001
-From: Ahmed Al-Mansouri <engineerahmedmansouri@gmail.com>
-Date: Mon, 28 Dec 2026 15:47:44 +0200
-Subject: [PATCH] afs: zero sockaddr_rxrpc before looking up a peer
 
-afs_merge_fs_addr4() and afs_merge_fs_addr6() build a struct sockaddr_rxrpc on
-the stack and fill in only the fields they use.  srx_service, sin6_flowinfo,
-sin6_scope_id and the padding in the transport union are left uninitialised,
-and rxrpc_kernel_lookup_peer() copies the whole structure into peer->srx.
+> 
+> The reads would need to be acquire loads for the weakly ordered archs. An
+> acquire load of a task field written in inline asm loads fine here from the
+> ops' task arguments and from a DSQ iterator's task.
+I used plain loads with read barriers instead of acquire loads. In
+qmap's lookup_task_ctx(), for example, the same load instruction gets a
+trusted task on one call path and an RCU task on the other. The verifier
+accepts that for a plain load but rejects it for load_acquire. The read
+barrier is barrier() on x86 and s390, and a fetching atomic elsewhere.
 
-The peer keepalive worker later transmits through udpv6_sendmsg(), which reads
-sin6_scope_id to decide whether to set fl6->flowi6_oif, so undefined bytes
-reach the routing lookup.  KMSAN reports a use of an uninitialised value in
-udpv6_sendmsg().
+I'll post v8 shortly.
 
-Zero the structure so the peer address is fully defined.
-
-Fixes: 72904d7b9bfb ("rxrpc, afs: Allow afs to pin rxrpc_peer objects")
-Reported-by: syzbot+a48ba6309a042eb2d7ec@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a48ba6309a042eb2d7ec
-Signed-off-by: Ahmed Al-Mansouri <engineerahmedmansouri@gmail.com>
----
- fs/afs/addr_list.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/fs/afs/addr_list.c b/fs/afs/addr_list.c
-index 73195d7..4012bec 100644
---- a/fs/afs/addr_list.c
-+++ b/fs/afs/addr_list.c
-@@ -283,7 +283,7 @@ struct afs_vlserver_list *afs_dns_query(struct afs_cell *cell, time64_t *_expiry
- int afs_merge_fs_addr4(struct afs_net *net, struct afs_addr_list *alist,
- 		       __be32 xdr, u16 port)
- {
--	struct sockaddr_rxrpc srx;
-+	struct sockaddr_rxrpc srx = {};
- 	struct rxrpc_peer *peer;
- 	int i;
- 
-@@ -327,7 +327,7 @@ int afs_merge_fs_addr4(struct afs_net *net, struct afs_addr_list *alist,
- int afs_merge_fs_addr6(struct afs_net *net, struct afs_addr_list *alist,
- 		       __be32 *xdr, u16 port)
- {
--	struct sockaddr_rxrpc srx;
-+	struct sockaddr_rxrpc srx = {};
- 	struct rxrpc_peer *peer;
- 	int i;
- 
--- 
-2.34.1
+Thanks,
+Changwoo
