@@ -1,50 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457052;
-	b=tgAog26/GzFtRH6dePh73XkJP+3Wjhe6dWdOJPrqU/FSULzcienWapPHo9nt/QUOtNbj
-	 mwIW/ng/fouQt8w+yIju6KAThD6zsTsQmywcnR/POLhFRrTXSL0O5GkNYRifL0pFMZxI+
-	 jw7u8Q1F1vwHAJIWLhIAzTvvG+0o3l0jO7C22I5jzTL3pAlIUtjiqHAfF41zZ8bCtxM/1
-	 giiFnyCqwsy4ctfFLR9U8Vk0Zo9E1aFM7Xn9ww+3aQmROkkidhUeZzu9NYhSz7mLP/UMf
-	 8WiCSGYkYVvazO9m7tZlA6TmRggcKnh9vyEzBmFpzBU3zmX/Shu26926zMzppvda96Q==
+	t=1798457081;
+	b=0R1SKWfrorJtP+WgA8vWIeEIQhrwudc3Ka3+2Whb1mmrliOhywr/d+FomVDhdtbv3QP3
+	 AxLPW8iJz5tWLiWssXwg/YjvhhnOERhM6+0kt7Jb4iTpT9oykDHWgeJdmgWoaIbCvvwX5
+	 1Ul49PMxRuN2/2ALSU/VsMDCxPFX+ZhuRh+EJOIZBCZEyuNrGMo4vVfWfOz5uIaRAn8d8
+	 UH8V9Z5dcVc6pbFeVzwFxwlTKoCiywQ5BNXgJe+kE10WIi1huKNOzbo2SiyMsxZ/btBD6
+	 oARyc3rccIRlN/QbPhMuoqTC7yL/VexbTPX1m0n9x4alf3oFwFVLVioOg5jRnnyQTBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457052;
-	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=sEpUtm5QW8LSB7kOrbQJa91NAETtac5ar2Njj+N2iOw=;
-	b=2yRRdoiRHbdyU1LiyRaK+5Nmp3YPgpcJxRTUPg77pm2MN7ZzCVdm521Rz4tQEmub2cui
-	 /+sXfza1WcOfZFgWYaAzd4wf1dXNWQJn6nXyp6cEOOMBCsyGwiivwTPPnnXLI4sfW2Dgl
-	 3huVscxrcUDBdhq6ytWoM2mIDm1+Y2H/y5KdCXzOVXr+FFG39HpohXwqUhuLWpoTbFan6
-	 Mze5u8Yjz5cpsh5/KZ/bHlWktGERcV/V5R6ByjUl5y60D5Dw4es8c3oSNBYEz6MJcVuTS
-	 bVyaH4jtrAvtDYxWzEWKgt6upL2thxMiSFXYDwHFD52avyavIcdMA0nym//Yls7hzYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457081;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LtQWHmC64VMA5uuIWVV6ZB4p2ZqsiHqGJNWGv2nuh9U=;
+	b=eu/OnjwL1txHEGLuurM4vltvfXZnOjR2QAgOe+0kpFy/GhWS7hauFFLemTUwXsu/SGfW
+	 ET5oJeorTPNMGbCs/61C9BmzBKlaWTt4UAaRpOUuO++3wrkGg71OxvVOHIWpNFhbzVt1k
+	 /RzS4tjvbfZyoaSBfE2LSBDMfvHiJS3B1chZpexhcBcqbECJB0RiSu7pfFuNpIESEVWG4
+	 8NL270ANjbuFtBcdlC30uj4Czfb151ztAtSynlqA4Y8CidVBQz+4dbLZuKNCtDtZRch4Y
+	 a6L7j/fcHHhkHpb9Pw7FerI4w0yNFKgwtfW7J+f+lr69jBJYxirhRgzKiVb8+RRim1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Uyhija3Z;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3346606A683;
-	Mon, 28 Dec 2026 11:24:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3346606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Uyhija3Z
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=sEpUtm5QW8LSB7kOrbQJa91NAETtac5ar2Njj+N2iOw=; t=1798457051; x=1799666651; 
-	b=Uyhija3Zh2hi+lPHa8k+zInucC7oCus7QkNbOaJ1a4H+s7kPfN4HzFwaPR4jpGtcyCnJh6++lxC
-	cdnp+81rSU+wLwiV9FOLsIEbrmLGCsmwZ8lQpjrH9MrhPVVhotKNR8sDEKI6IPWuhseLQcoM0F3+e
-	L2Ijtbh1nDlWO1TuwErtAEnwA9nedTeryq5YQzCjYdSK0CkAAxjIKtaS7A2dGiNJzQ42bitGvGMKW
-	Ac9XaOpvRLLM/c39bifn5vFKbkciuPYEldnNTrXiyzRrZeD9AYLR/N/imXmIyUVPXm3YW3vRj3QTQ
-	az9LNp/Bue0We4ewKDbEsq8s9oGFnTsTQ/cw==;
-From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 28 Dec 2026 12:10:04 +0100
-Subject: [PATCH v2 11/11] ARM: dts: ti/omap: omap4-embt2ws: Add displays
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DB6606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:24:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72DB6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1d97764b4so4107679a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:24:40 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798457080; x=1799061880;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LtQWHmC64VMA5uuIWVV6ZB4p2ZqsiHqGJNWGv2nuh9U=;
+        b=BClwmrK/bqhBEH/bXdtVbT6DJsxjmVoX9it2MxRi5lIqavXIyTrLoE0FWvmFKZGWiR
+         MxMO+T3XxRlfo7qewzRYJ9AXf7uSP/qIu+StwtUSSWgDZ/baMvoKqI0HxYQzA5XnSEEH
+         pubw+Y861HRplHufudfT6sq5z8XrJbf0o7yfgktsYuYgG+AjN44oovqMw2L7cVRKEkos
+         nGYEx0MasxQtfITnU6Ak4OJIAy6wH/qCoNMLB2Z9N87P0c9u2FL3lXoTbL63Z+iMeQFK
+         YHu/P5a4xS7ncsXkbleA2Z7acmN502wZBzb33RX37l/+eD52UlUH7xUL3ouy1sh8Ye9j
+         ba6Q==
+X-Forwarded-Encrypted: i=1; AL+hErE2qcjLlGgfjUmoUVrn/PjMsX7offeHln5yuN7qWxurfFtjWAK2abp0xGgAKYFQ1CC6vE5hoWjrw6YlRCI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6EbpJGo2AG+fMxIeJUzmsJXaMTGS69IyJkTv5MKLOBSQvkqfT
+	Z1ESDco44D/zTKBESVN0Zcu39/l6PgsTG0xkjph4EkgkzfUZwzEHdbwN
+X-Gm-Gg: AZFdTZfeTDld+X/WA+A0FUG7YahVMqkWyMloAtGPbBBhe6jJpzSvnw5LtMJo1/lJDAQ
+	ymP4NOzwDvbRuWkgrXLFLKvSFvKN5mE7tlxWT/MR8Xru5W1OeIbyfH74IWMZsr8CawECf1zLF71
+	O60rMW/YTmpfnLjGSPxFAlEOj1ZB4b0iK+VEPziVZzQpUwc1LvbMUzomGUCNiz0OVJoJplynJyX
+	nB2inFrWZ4GTynyZ64XFVreK5REE6hsV/jv8JNef8PvOOaV9PlPj4OW+yMw9ECLCVxoE/5L568p
+	+86LSNgGl9bpa/wbTtnvsCcIz3QNR+dIuOT9/cZ/3usCF7vSCR42k1TJsSnyPua4I32u0xOQ1mE
+	ebdwNbhxXelwobxU0ZT7jYukrceROfOctvvplnjSeFoPgE3maRpsXCECT0dcnAzN1DOhQfipbYW
+	NAEm28hi+hd8ZvhCQI35KygWw59hKt36KDsbQBNr6ejjc+KOFhaYdE7hAb17weFJSiVK54Hdguo
+	6woPvkbJFntAA+eklQz6jEd4i+YM13CqXPkdAIqxZvExNYNmnIg1yaG9hlYSQ5sMPlShKIARWws
+	OiEP1kKRbHB31SIbeAFh+/wVs8u0+4hAsGZCiJ8R58psCtnZZKmDyWpAmUVxxOBLlEPycX+xtTJ
+	L6Fz7N1JqdzQv2cwkwhDdNg==
+X-Received: by 2002:a17:90b:1a8b:b0:3b8:ba8a:f10b with SMTP id 98e67ed59e1d1-3bbbaf8de92mr15781095a91.1.1798457079241;
+        Mon, 28 Dec 2026 03:24:39 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm15611552a91.7.2026.12.28.03.24.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 03:24:38 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v2 2/7] arm64: paravirt: implement kvm_check_and_clear_guest_paused() via PV_TIME_ST
+Date: Mon, 28 Dec 2026 19:23:04 +0800
+Message-Id: <20261228112309.71726-3-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
+In-Reply-To: <20261228112309.71726-1-xiehongyu1@kylinos.cn>
+References: <20261228055646.13626-1-xiehongyu1@kylinos.cn>
+ <20261228112309.71726-1-xiehongyu1@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,241 +112,317 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b2-panel-via-bridge-v2-11-d33db8c0c0b5@kemnade.info>
-References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
-In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrzej Hajda <andrzej.hajda@intel.com>, 
- Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Marek Vasut <marex@denx.de>, 
- Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- hns@goldelico.com
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- Andreas Kemnade <andreas@kemnade.info>
-X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4488; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=237RuaqeyCY8qTRikZ7xoROzOdIhaz9THb+dUQWRLW0=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOzVoQ1G6hyU5cVCNfH3hrFQyKoPVnNh+Yyn
- 042UnAym52JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDswAKCRCEYUX6QCjc
- 8YxMD/9UL5n+fu6OHJlrVmUL8J4QMJ2elHBSOQqJDnojs4Irt01klRp+dPcf0Fc3gtbGiaRdG+K
- RX3VAkIE0O4r7jXZ6Ijo4u3MfWnbU8qxGx0GvpzGaA8+JLpplAViQS20QlAdq4ww9phC+45/Asw
- 1UtQaMisUDiBRhaC9rcHYDaGc2OSoXecQ1Jf7FQz/knj5r7GWU9k+jy9tkKFZUoKlNsoh6aJWXZ
- Jr45RUQ9fdfH+x1nz/xsNoebKmSm3ruhIn4BVCNSx2yvRoTJnsslKG1AkEcZyKmWKisdW+L40zY
- 6tmN93qbw/OKOp9feFD58c8CnjsDw3mqPFXa3HyfGx1Yc/xfNUElttPb+NGkTv8ttCKwuvM6M1y
- UAUWII0FgbESI5S1CiEto08bYhts3L+1YMIqelmHZuAzfMLYoNe27rJIoYajGYJ1grStAy9+dTo
- 7kWaYZtM+baz9b5Wn2WK1dLm40BgzRC3H95k1zDDZsorrAEMRG2SLdG/MWbCVGGYbKYaPD7f6SL
- BBZpSHJoOQhdNb8332hx24CBNEVk564OuWgiPHmEvOQgY08Smuosz5JjRoai34IepShRjLHrdBK
- k1Mhk4RNWFaipoU9sav8C8gPChit0YcbSW+qU4PE9gg1VEUIbMwVimMvuATtJR+qaudB6qbuXSj
- pq3d1+lO27rjnLQ==
-X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
- fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
+Content-Transfer-Encoding: 8bit
 
-Add the displays. They are behind a DSI to DPI bridge. Specifying the
-required clock needs some more thought to find a sane rate, so leave it
-out for now. Also do not enable the shared reset line yet, to have some
-more recovery chances in case of possible display initialisation problems.
-There were situations in development where displays suddenly work in a
-sane way after several resets.
+On arm64 virtualized guests, arch/arm64 falls back to
+asm-generic/kvm_para.h where kvm_check_and_clear_guest_paused() always
+returns false. When a vCPU experiences severe host CPU starvation or
+preemption steal bursts, guest stall detectors that consult
+kvm_check_and_clear_guest_paused() can emit false-positive softlockup,
+RCU CPU stall, or workqueue stall warnings upon resume.
 
-Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
+Provide an arm64-specific asm/kvm_para.h (and uapi/asm/kvm_para.h to
+avoid asm-generic wrapper include-order collisions) and implement
+kvm_check_and_clear_guest_paused() in arch/arm64/kernel/paravirt.c
+under CONFIG_PARAVIRT using paravirt_steal_clock(). Track per-CPU
+stolen-time deltas initialized at CPU online under local_irq_save(),
+requiring near-total starvation (>80% steal) against a threshold of
+max(2 * watchdog_thresh / 5, 1s) so sustained moderate overcommit does
+not mask genuine stalls. When a pause burst is detected, reset the
+local softlockup, workqueue, clocksource, RCU CPU stall, hung-task, and
+NMI touch state. On bare metal or without PV steal clock,
+static_branch_unlikely(&paravirt_steal_enabled) short-circuits with zero
+hot-path overhead. (Note that host-stopped pauses such as QMP stop or
+SIGSTOP where PV_TIME_ST does not advance require separate hypervisor
+pause-time signaling.)
+
+Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
 ---
- arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts | 144 +++++++++++++++++++++-
- 1 file changed, 140 insertions(+), 4 deletions(-)
+ arch/arm64/include/asm/kvm_para.h      |  33 ++++++
+ arch/arm64/include/asm/paravirt.h      |   9 ++
+ arch/arm64/include/uapi/asm/Kbuild     |   2 -
+ arch/arm64/include/uapi/asm/kvm_para.h |   2 +
+ arch/arm64/kernel/paravirt.c           | 151 +++++++++++++++++++++++++
+ 5 files changed, 195 insertions(+), 2 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_para.h
+ create mode 100644 arch/arm64/include/uapi/asm/kvm_para.h
 
-diff --git a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-index 8137792dfdf41..ca9cf716be761 100644
---- a/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-+++ b/arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts
-@@ -35,13 +35,13 @@ battery: battery {
- 		charge-term-current-microamp = <200000>;
- 	};
- 
--	backlight-left {
-+	bl_left: backlight-left {
- 		compatible = "pwm-backlight";
- 		pwms = <&twl_pwm 1 7812500>;
- 		power-supply = <&lb_v50>;
- 	};
- 
--	backlight-right {
-+	bl_right: backlight-right {
- 		compatible = "pwm-backlight";
- 		pwms = <&twl_pwm 0 7812500>;
- 		power-supply = <&lb_v50>;
-@@ -120,6 +120,23 @@ lb_v50: regulator-lb-v50 {
- 		enable-active-high;
- 	};
- 
-+	tc358762_refclk: clock-tc358762ref {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		/*
-+		 * No documentation for this value but it seems to fit the
-+		 * maths.
-+		 */
-+		clock-frequency = <19200000>;
-+		clock-output-names = "tc358762_refclk";
-+	};
+diff --git a/arch/arm64/include/asm/kvm_para.h b/arch/arm64/include/asm/kvm_para.h
+new file mode 100644
+index 000000000000..967928b1e300
+--- /dev/null
++++ b/arch/arm64/include/asm/kvm_para.h
+@@ -0,0 +1,33 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _ASM_ARM64_KVM_PARA_H
++#define _ASM_ARM64_KVM_PARA_H
++#define _ASM_GENERIC_KVM_PARA_H
 +
-+	unknown_reg: regulator-unknown {
-+		compatible = "regulator-fixed";
-+		regulator-name = "unknown";
-+		regulator-always-on;
-+	};
++#include <linux/types.h>
++#include <uapi/asm-generic/kvm_para.h>
 +
- 	wl12xx_pwrseq: wl12xx-pwrseq {
- 		compatible = "mmc-pwrseq-simple";
- 		clocks = <&twl 1>;
-@@ -140,6 +157,126 @@ wl12xx_vmmc: wl12xx-vmmc {
- 	};
++#ifdef CONFIG_PARAVIRT
++bool kvm_check_and_clear_guest_paused(void);
++#else
++static inline bool kvm_check_and_clear_guest_paused(void)
++{
++	return false;
++}
++#endif
++
++static inline unsigned int kvm_arch_para_features(void)
++{
++	return 0;
++}
++
++static inline unsigned int kvm_arch_para_hints(void)
++{
++	return 0;
++}
++
++static inline bool kvm_para_available(void)
++{
++	return false;
++}
++
++#endif /* _ASM_ARM64_KVM_PARA_H */
+diff --git a/arch/arm64/include/asm/paravirt.h b/arch/arm64/include/asm/paravirt.h
+index cb037e742372..ea2b44ce5a0b 100644
+--- a/arch/arm64/include/asm/paravirt.h
++++ b/arch/arm64/include/asm/paravirt.h
+@@ -4,8 +4,17 @@
+ 
+ #ifdef CONFIG_PARAVIRT
+ 
++#include <linux/types.h>
++
+ int __init pv_time_init(void);
+ 
++#if IS_ENABLED(CONFIG_KUNIT)
++u64 arm64_pv_steal_thresh_ns(unsigned int thresh_sec);
++bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_mono,
++				u64 *last_steal, u64 *last_mono,
++				u64 *accum_ns, bool *inited, u64 thresh_ns);
++#endif
++
+ #else
+ 
+ #define pv_time_init() do {} while (0)
+diff --git a/arch/arm64/include/uapi/asm/Kbuild b/arch/arm64/include/uapi/asm/Kbuild
+index c6d141d7b7d7..517761419999 100644
+--- a/arch/arm64/include/uapi/asm/Kbuild
++++ b/arch/arm64/include/uapi/asm/Kbuild
+@@ -1,4 +1,2 @@
+ # SPDX-License-Identifier: GPL-2.0
+ syscall-y += unistd_64.h
+-
+-generic-y += kvm_para.h
+diff --git a/arch/arm64/include/uapi/asm/kvm_para.h b/arch/arm64/include/uapi/asm/kvm_para.h
+new file mode 100644
+index 000000000000..baacc4996d18
+--- /dev/null
++++ b/arch/arm64/include/uapi/asm/kvm_para.h
+@@ -0,0 +1,2 @@
++/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
++#include <asm-generic/kvm_para.h>
+diff --git a/arch/arm64/kernel/paravirt.c b/arch/arm64/kernel/paravirt.c
+index ef77fcab7f61..3a55191f1273 100644
+--- a/arch/arm64/kernel/paravirt.c
++++ b/arch/arm64/kernel/paravirt.c
+@@ -9,10 +9,18 @@
+ #define pr_fmt(fmt) "arm-pv: " fmt
+ 
+ #include <linux/arm-smccc.h>
++#include <linux/clocksource.h>
+ #include <linux/cpuhotplug.h>
++#include <linux/cpumask.h>
++#include <linux/irqflags.h>
++#include <linux/jiffies.h>
++#include <linux/ktime.h>
++#include <linux/rcupdate.h>
+ #include <linux/export.h>
+ #include <linux/io.h>
+ #include <linux/jump_label.h>
++#include <linux/kvm_para.h>
++#include <linux/nmi.h>
+ #include <linux/printk.h>
+ #include <linux/psci.h>
+ #include <linux/reboot.h>
+@@ -20,6 +28,8 @@
+ #include <linux/types.h>
+ #include <linux/static_call.h>
+ #include <linux/sched/cputime.h>
++#include <linux/workqueue.h>
++#include <kunit/visibility.h>
+ 
+ #include <asm/paravirt.h>
+ #include <asm/pvclock-abi.h>
+@@ -30,6 +40,12 @@ struct pv_time_stolen_time_region {
  };
  
-+&dss {
-+	status = "okay";
-+};
-+
-+&dsi1 {
-+	status = "okay";
-+
-+	bridge@0 {
-+		compatible = "toshiba,tc358762";
-+		reg = <0>;
-+		vddc-supply = <&unknown_reg>;
-+		reset-gpios = <&gpio1 15 GPIO_ACTIVE_LOW>;
-+		clocks = <&tc358762_refclk>;
-+		dsi-lanes = <2>;
-+		toshiba,lptxtimecnt = <7>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				bridge_in_right: endpoint {
-+					remote-endpoint = <&dsi_out_right>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+				bridge_out_right: endpoint {
-+					remote-endpoint = <&panel_in_right>;
-+				};
-+			};
-+		};
-+
-+		spi {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			display@0 {
-+				compatible = "epson,panel-bt200";
-+				reg = <0>;
-+				backlight = <&bl_right>;
-+				nvmem-cells = <&panel_right_config>;
-+
-+				port {
-+					panel_in_right: endpoint {
-+						remote-endpoint = <&bridge_out_right>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	port {
-+		dsi_out_right: endpoint {
-+			remote-endpoint = <&bridge_in_right>;
-+			lanes = <2 3 4 5 0 1>;
-+		};
-+	};
-+};
-+
-+&dsi2 {
-+	status = "okay";
-+
-+	bridge@0 {
-+		compatible = "toshiba,tc358762";
-+		reg = <0>;
-+		vddc-supply = <&unknown_reg>;
-+		reset-gpios = <&gpio1 15 GPIO_ACTIVE_LOW>;
-+		clocks = <&tc358762_refclk>;
-+		dsi-lanes = <2>;
-+		toshiba,lptxtimecnt = <7>;
-+
-+		ports {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			port@0 {
-+				reg = <0>;
-+				bridge_in_left: endpoint {
-+					remote-endpoint = <&dsi_out_left>;
-+				};
-+			};
-+
-+			port@1 {
-+				reg = <1>;
-+				bridge_out_left: endpoint {
-+					remote-endpoint = <&panel_in_left>;
-+				};
-+			};
-+		};
-+
-+		spi {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			display@0 {
-+				compatible = "epson,panel-bt200";
-+				reg = <0>;
-+				backlight = <&bl_left>;
-+				nvmem-cells = <&panel_left_config>;
-+
-+				port {
-+					panel_in_left: endpoint {
-+						remote-endpoint = <&bridge_out_left>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+
-+	port {
-+		dsi_out_left: endpoint {
-+			remote-endpoint = <&bridge_in_left>;
-+			lanes = <2 3 0 1 4 5>;
-+		};
-+	};
-+};
-+
- &gpio1 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&gpio1_hog_pins &gpio1wk_hog_pins>;
-@@ -189,8 +326,7 @@ blc-l-hog {
+ static DEFINE_PER_CPU(struct pv_time_stolen_time_region, stolen_time_region);
++static DEFINE_PER_CPU(u64, pv_last_steal_ns);
++static DEFINE_PER_CPU(u64, pv_last_mono_ns);
++static DEFINE_PER_CPU(u64, pv_pause_accum_ns);
++static DEFINE_PER_CPU(unsigned long, pv_pause_jiffies);
++static DEFINE_PER_CPU(bool, pv_pause_jiffies_pending);
++static DEFINE_PER_CPU(bool, pv_steal_inited);
  
- 	high-hog {
- 		gpio-hog;
--		gpios = <15 GPIO_ACTIVE_HIGH /* maybe dsi to dpi chip reset? */
--			 21 GPIO_ACTIVE_HIGH
-+		gpios = <21 GPIO_ACTIVE_HIGH
- 			 26 GPIO_ACTIVE_HIGH>;
- 		output-high;
- 		line-name = "unknown-high";
-
+ static bool steal_acc __initdata = true;
+ static int __init parse_no_stealacc(char *arg)
+@@ -70,6 +86,13 @@ static int stolen_time_cpu_down_prepare(unsigned int cpu)
+ {
+ 	struct pvclock_vcpu_stolen_time *kaddr = NULL;
+ 	struct pv_time_stolen_time_region *reg;
++	unsigned long flags;
++
++	local_irq_save(flags);
++	this_cpu_write(pv_pause_accum_ns, 0);
++	this_cpu_write(pv_pause_jiffies_pending, false);
++	this_cpu_write(pv_steal_inited, false);
++	local_irq_restore(flags);
+ 
+ 	reg = this_cpu_ptr(&stolen_time_region);
+ 	if (!reg->kaddr)
+@@ -112,6 +135,19 @@ static int stolen_time_cpu_online(unsigned int cpu)
+ 		return -ENXIO;
+ 	}
+ 
++	{
++		unsigned long flags;
++
++		local_irq_save(flags);
++		this_cpu_write(pv_last_steal_ns,
++			       le64_to_cpu(READ_ONCE(kaddr->stolen_time)));
++		this_cpu_write(pv_last_mono_ns, ktime_get_mono_fast_ns());
++		this_cpu_write(pv_pause_accum_ns, 0);
++		this_cpu_write(pv_pause_jiffies_pending, false);
++		this_cpu_write(pv_steal_inited, true);
++		local_irq_restore(flags);
++	}
++
+ 	return 0;
+ }
+ 
+@@ -165,3 +201,118 @@ int __init pv_time_init(void)
+ 
+ 	return 0;
+ }
++
++VISIBLE_IF_KUNIT u64 arm64_pv_steal_thresh_ns(unsigned int thresh_sec)
++{
++	/*
++	 * Match one watchdog sample_period (2 * watchdog_thresh / 5, 4s at
++	 * default 10s) with a 1s floor so any host pause lasting at least
++	 * one watchdog hrtimer period is caught within a single interval.
++	 */
++	return max_t(u64, (u64)thresh_sec * NSEC_PER_SEC * 2 / 5, NSEC_PER_SEC);
++}
++EXPORT_SYMBOL_IF_KUNIT(arm64_pv_steal_thresh_ns);
++
++VISIBLE_IF_KUNIT bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_mono,
++						 u64 *last_steal,
++						 u64 *last_mono,
++						 u64 *accum_ns,
++						 bool *inited, u64 thresh_ns)
++{
++	u64 dt_steal, dt_mono, dt_run, accum;
++
++	if (!*inited || now_steal < *last_steal || now_mono < *last_mono) {
++		*last_steal = now_steal;
++		*last_mono = now_mono;
++		*accum_ns = 0;
++		*inited = true;
++		return false;
++	}
++
++	dt_steal = now_steal - *last_steal;
++	dt_mono = now_mono - *last_mono;
++	dt_run = (dt_mono > dt_steal) ? (dt_mono - dt_steal) : 0;
++	*last_steal = now_steal;
++	*last_mono = now_mono;
++
++	/*
++	 * Only treat near-total starvation (>80% steal in the interval) as a
++	 * host pause burst so sustained ~50% host overcommit does not
++	 * accumulate indefinitely and mask genuine stalls. Use subtraction
++	 * rather than multiplication to avoid u64 overflow on large deltas.
++	 */
++	if (dt_steal > dt_mono - dt_mono / 5) {
++		accum = (*accum_ns > dt_run) ? (*accum_ns - dt_run) : 0;
++		accum += dt_steal;
++	} else {
++		accum = (*accum_ns > dt_run) ? (*accum_ns - dt_run) : 0;
++	}
++	if (accum >= thresh_ns) {
++		*accum_ns = 0;
++		return true;
++	}
++
++	*accum_ns = accum;
++	return false;
++}
++EXPORT_SYMBOL_IF_KUNIT(arm64_pv_steal_check_pause);
++
++bool kvm_check_and_clear_guest_paused(void)
++{
++	u64 now_steal, now_mono, thresh_ns;
++	unsigned int thresh_sec = 10;
++	unsigned long flags;
++	bool paused;
++	int cpu;
++
++	if (!static_branch_unlikely(&paravirt_steal_enabled))
++		return false;
++
++#ifdef CONFIG_LOCKUP_DETECTOR
++	{
++		int wthresh = READ_ONCE(watchdog_thresh);
++
++		if (wthresh > 0)
++			thresh_sec = wthresh;
++	}
++#endif
++	thresh_ns = arm64_pv_steal_thresh_ns(thresh_sec);
++
++	local_irq_save(flags);
++	cpu = smp_processor_id();
++	now_mono = ktime_get_mono_fast_ns();
++	now_steal = paravirt_steal_clock(cpu);
++	paused = arm64_pv_steal_check_pause(now_steal, now_mono,
++					    this_cpu_ptr(&pv_last_steal_ns),
++					    this_cpu_ptr(&pv_last_mono_ns),
++					    this_cpu_ptr(&pv_pause_accum_ns),
++					    this_cpu_ptr(&pv_steal_inited),
++					    thresh_ns);
++	if (paused) {
++		this_cpu_write(pv_pause_jiffies, READ_ONCE(jiffies));
++		this_cpu_write(pv_pause_jiffies_pending, true);
++	} else if (this_cpu_read(pv_pause_jiffies_pending) &&
++		   READ_ONCE(jiffies) != this_cpu_read(pv_pause_jiffies)) {
++		/*
++		 * On resume from a long pause, jiffies may still hold its
++		 * pre-pause value during the first check. Re-touch once after
++		 * tick_do_update_jiffies64() advances jiffies so jiffies-based
++		 * detectors such as wq_watchdog_touch() see the updated value.
++		 */
++		this_cpu_write(pv_pause_jiffies_pending, false);
++		paused = true;
++	}
++
++	if (paused) {
++		touch_softlockup_watchdog_sync();
++		wq_watchdog_touch(cpu);
++		clocksource_touch_watchdog();
++		rcu_cpu_stall_reset();
++		reset_hung_task_detector();
++		touch_nmi_watchdog();
++	}
++	local_irq_restore(flags);
++
++	return paused;
++}
++EXPORT_SYMBOL_GPL(kvm_check_and_clear_guest_paused);
 -- 
-2.47.3
+2.32.0
 
