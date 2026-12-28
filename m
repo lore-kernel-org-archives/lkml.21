@@ -1,59 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.157.23.187
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454961;
-	b=DSzhFecjrbGC4jLlG39SZSkBko48AIZEa5lncMU3cQU69fDhIIUuihehN8OJhlZ1hPX+
-	 1rz92zxfzZFT1qyftkqYJGiPooNlpk7Sk3wfdOChYkaZNK0nq6DPUzZnbki0fAsY3nRek
-	 Sa1jBHiHmyKle3pzoK1DyfHKYTFg1n/hhfi7Sn3s7xLH8rOoyq5cN41Z9Cnx5WZkAgsaX
-	 vP17RxJH0OjN5YL3+pNu6i625gQM2eArChVX23pecgkZoggwH26jOPU0ib+mEQO0fC8AE
-	 cwKfnQ2fWyp8Qie6P6Gg9YNtN2HQ4mJnjRCbxHkHAkG14uR3kJyJfxuKDMfz/ZNzozw==
+	t=1798454978;
+	b=m0arDSQXv1KbEa2uV0wUKv7o89foeNGQ0mWgZYNMXWV5o+CNFUZX9hyobj8Pd0FdVvSz
+	 SDZzyEra3dMqUbwgCwXBZSnPPx9H23zO+QGVy7WvgZYN6idyErPd83TAHjJs775GBxeNi
+	 GbwaTy2admV6r3PglIyOg7mVR5uxrNPpUBFAWAj5sWeJxsimZZ6KamM+zT42/6S5fotA7
+	 gJXsXf4DrXcMbxt4vOFgskxnpuVKD3jkMHWu2KXsbl1pOXLNTQc2RWznJd+H2xt2E/rAk
+	 4fzmbmv9AFLkU3WRGGCfexucQAxDB0Wpbbhp5PS7zwHRPivAsqgP3FHogrlqZK0OyYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454961;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=9pzQks1rwrcoZem1Hr39TGEkHTodaFlzka3eCpeYh0E=;
-	b=uYlqjHwSvlaNpZ79nRNp+9EIpSPX03qTRzOU616W6qzV29IbJED9DucJkWQwSe9vv8qq
-	 WTEnB8yQfneTxxa4mWObMFQD1AJpZRCYJKKTeRRPj2OhNr5M2infklaFqXzocqN2fzarv
-	 HbaDzH1joOy99qDUeVyfVT9bNgPGbw+XW7A3C8vULdZP2C+scCd5AHnRaDpBzWuxmh/GQ
-	 DhkI6bOLni604/Bs+ugfThATZqutJz/ER5+cKxtlCH7Q5p4yPC1Nisy9KRCO1lgdNvoyw
-	 7VOW7dtGs+9H1V9vC3tK3q01JJsG4VZBUp3uKHAybdHVkZhURe1YqlhUBOQaDqyStpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454978;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=/Dg0QULzgouDtOIzu90uP4qnVYsuQeKObqLqbHb45m4=;
+	b=TFZhxrpLnvXNZBt8ebw+6DfpgGcPP9kS/nmJe6oQUze/XkJxUMP6s74sW1Wx7EwrN+6e
+	 JPkAeJ9kwDty4jL/9mhX7CUh2csUnVpG2epBfq2gJ+4j9FZYCXfWUkeKQQ5Vx2X2LRAS2
+	 iAJwpiExb7VCDHlz0uZrL21HomKxWk0ZAxakMPDuP4BuRtq4awdZdi6DA2Y48VO7oAlDy
+	 wmEvXWQrAEd6q6HjyKRZxZvhmfiCD4i93vsLp1kjdmu+X9/amTgtleMbFOvX/26AOH3Nz
+	 8yJ2RESbMdO6mDGgpKxNveo1064EVCTqpq//IV4af3kLFMJRBrifMokXgDMZqhG5lIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=tiR8rdvT;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=paragon-software.com;
+	spf=pass smtp.mailfrom=paragon-software.com;
+	dkim=pass header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=M601oEJ3;
+	arc=none smtp.remote-ip=35.157.23.187
+Received: from relayaws-01.paragon-software.com (relayaws-01.paragon-software.com [35.157.23.187])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8405E606A31F;
-	Mon, 28 Dec 2026 10:49:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8405E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCD5606A682;
+	Mon, 28 Dec 2026 10:49:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DCD5606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=paragon-software.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paragon-software.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=tiR8rdvT
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=9pzQks1rwrcoZem1Hr39TGEkHTodaFlzka3eCpeYh0E=; b=tiR8rdvT1gsW
-	OU6x6xcB9APvVjsvNhjzUNXop3b/zd+28e//vpOncYfNaw5sJ8dVyPG41U+lWehQHQlpFe1RKRzcW
-	MgDbkocWpZMG5DYXAzk8O9jqROcyQI18hHaPRRHXq4h6waGzajQ/ezb/JwOTiB0oTTPRfFqGs1KnH
-	PHVgsopAISHgTIL8rzuN3TXFlDJt0mQkMiPm8tk5KRBQ98yoLSxqij9rWdUw76+Zp8KJjF6uoFXq5
-	+WSf5ads5YkDUij21v690Bwh8Us0V0Hxj/NvKWrZtjUMveVAr9QLZqSm1uI21ZsIKtQv5WwnCrdor
-	KT/MXtpA7y6+3AQDvP1uKA==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xi8Hk-00C8tW-0I;
-	Mon, 28 Dec 2026 11:49:10 +0100
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH RESEND] selftests: prctl: skip anon VMA naming test when unsupported
-Date: Mon, 28 Dec 2026 12:49:14 +0200
-Message-ID: <20261228104917.3798889-1-eva.kurchatova@virtuozzo.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.a=rsa-sha256 header.s=mail header.b=M601oEJ3
+Received: from relayfre-01.paragon-software.com (relayfre-01.paragon-software.com [176.12.100.13])
+	by relayaws-01.paragon-software.com (Postfix) with ESMTPS id 4347C2C7;
+	Mon, 28 Dec 2026 10:50:06 +0000 (UTC)
+Authentication-Results: relayaws-01.paragon-software.com;
+	dkim=pass (1024-bit key; unprotected) header.d=paragon-software.com header.i=@paragon-software.com header.b=M601oEJ3;
+	dkim-atps=neutral
+Received: from dlg2.mail.paragon-software.com (vdlg-exch-02.paragon-software.com [172.30.1.105])
+	by relayfre-01.paragon-software.com (Postfix) with ESMTPS id A078DD9;
+	Mon, 28 Dec 2026 10:49:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=paragon-software.com; s=mail; t=1798454970;
+	bh=/Dg0QULzgouDtOIzu90uP4qnVYsuQeKObqLqbHb45m4=;
+	h=From:To:CC:Subject:Date;
+	b=M601oEJ34EhGJZVkDEn7EvmcnupmOiH+cu6C+Nbi8tyO9abO0likXSh3WVrlt4n60
+	 KVj/dVsFTT/b5DlGWGE8KE5Ql7u/xR++EKET0zaoiMeBlfaokeITBbMpcVaGogtDRx
+	 zPMC6wG9nmQu7juELg6c8jmCDY2hBGvRmXhsklYs=
+Received: from localhost.localdomain (172.30.20.198) by
+ vdlg-exch-02.paragon-software.com (172.30.1.105) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2375.7; Mon, 28 Dec 2026 13:49:29 +0300
+From: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+To: <ntfs3@lists.linux.dev>
+CC: <linux-kernel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
+	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, kernel test
+ robot <lkp@intel.com>
+Subject: [PATCH] fs/ntfs3: decode resident data size as a 32-bit value
+Date: Mon, 28 Dec 2026 11:49:20 +0100
+Message-ID: <20261228104920.9971-1-almaz.alexandrovich@paragon-software.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,43 +72,38 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: vdlg-exch-02.paragon-software.com (172.30.1.105) To
+ vdlg-exch-02.paragon-software.com (172.30.1.105)
 
-PR_SET_VMA_ANON_NAME returns EINVAL on a kernel built without
-CONFIG_ANON_VMA_NAME, and every case in the renaming test then fails on
-a feature that is not there.
+The resident data_size field is __le32. Passing it to le64_to_cpu()
+triggers a sparse warning and shifts the size into the upper 32 bits
+on big-endian machines. This leaves an incorrect size when the
+attribute becomes nonresident.
 
-Probe once in the fixture setup with a throwaway mapping and skip when
-the kernel answers EINVAL. Only that error means the feature is
-missing; the test still checks that an invalid name is refused with
-EINVAL later, on a kernel that has it.
+Use le32_to_cpu() before widening the result to u64 in attr_set_size_ex().
 
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Fixes: 45ebf3c460d9 ("fs/ntfs3: account for delayed reservations in the cluster allocator")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261225043336.4bbfUMGu-lkp@intel.com/
+Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 ---
- .../testing/selftests/prctl/set-anon-vma-name-test.c  | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ fs/ntfs3/attrib.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/prctl/set-anon-vma-name-test.c b/tools/testing/selftests/prctl/set-anon-vma-name-test.c
-index 5f9589534da8..2d49a5114497 100644
---- a/tools/testing/selftests/prctl/set-anon-vma-name-test.c
-+++ b/tools/testing/selftests/prctl/set-anon-vma-name-test.c
-@@ -80,6 +80,17 @@ FIXTURE(vma) {
+diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
+index 9eea81035339..15984a9bfc02 100644
+--- a/fs/ntfs3/attrib.c
++++ b/fs/ntfs3/attrib.c
+@@ -432,7 +432,7 @@ int attr_set_size_ex(struct ntfs_inode *ni, enum ATTR_TYPE type,
+ 		new_size, keep_alloc, use_da);
  
- FIXTURE_SETUP(vma) {
- 	char template[] = "./set-anon-vma-test-XXXXXX";
-+	void *probe;
-+	int res;
-+
-+	/* Naming anonymous VMAs needs CONFIG_ANON_VMA_NAME. */
-+	probe = mmap(NULL, AREA_SIZE, PROT_READ | PROT_WRITE,
-+					MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
-+	ASSERT_NE(probe, MAP_FAILED);
-+	res = rename_vma((unsigned long)probe, AREA_SIZE, GOOD_NAME);
-+	munmap(probe, AREA_SIZE);
-+	if (res == -EINVAL)
-+		SKIP(return, "CONFIG_ANON_VMA_NAME is not enabled");
- 
- 	self->ptr_anon = mmap(NULL, AREA_SIZE, PROT_READ | PROT_WRITE,
- 					MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+ 	if (!attr_b->non_res) {
+-		old_size = le64_to_cpu(attr_b->res.data_size);
++		old_size = le32_to_cpu(attr_b->res.data_size);
+ 		err = attr_set_size_res(ni, attr_b, le_b, mi_b, new_size, run,
+ 					&attr_b);
+ 		if (err)
 -- 
-2.56.1
+2.43.0
 
