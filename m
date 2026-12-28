@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798440378;
-	b=Q0tAspZ1IWJe+J7hJ7dDIuBnch4nZws4DTIJCTthQFRw5HPrxYAQZR4C2ye3IQByskPy
-	 2hIG/T6F3sQarlDdYRoBfcfwXP8bLJiwlyWFMT7ou1NOkF4oVg8IuQneJpcg4WqxjTE61
-	 K576VVDLU4cu24EgeHBgoqCRh1jpbvpIuT70PpLbx+jkMV/YMbAtrM8FEE/ARa4RkUIIz
-	 2R4behd5+TA8SWW72/vsFYXDXkINB7RNlEzh6VB/PARCdNnlquo3M1SHwXfRBKvZ+OkiH
-	 dC2ZKhCw+jruk9vih+9MkJdag6NWtogJl9KQRQ8XOAj5wGpZOySWBfpimKJACViLotg==
+	t=1798440414;
+	b=inwTWCxWwTAlToLdtN4jrlMjhEeBP1f5VToDM4LdFHXWmMoyu1JupIK2SM5kV5Nfx3Ez
+	 iSnw4DyEVh3RJzf61WBzCADNAutdtEYWgv0I/2EJIH3kK98eTfBlQdtD8gIxQT1Py68Zc
+	 2DOndX+kstq4YDrUJ+IodfMyMNvquP67rhBRgXFatbJTi4SihboQZqJjJkbDbk0e7EV9S
+	 6XxSQmGfjc/ttB7xniTpMMCzi/kawHu/MfQYR/c6v1yOABzqfKqCN98dnlWzOYJ7J9jtf
+	 zLXuQ+qFgQ7yEGECVGU1p+DZhkdquZw+6NLsIIOFiuqrp5EDMMQ40ZXOnG0K7uYKsSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798440378;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=aejBOzHrT6SgcYlHI5bEMHIX+5yVHaXst2w468bwqGQ=;
-	b=e7pCcxPBi1shWnodtl/sfpz+63yxkz+l7yBPxdB08XO4rmH2wLtOmhagDG/8YWS5dnpk
-	 0+R4q+4//XlnhOmnQxsgLoewrJsGq7ldwKeG+aq2nTfrHytJHiIm3qjUOPpVmSr9rUku4
-	 JtAl//C3QTddGX1h6TMQgay15U/mHifRwXw0bEAhraPJuGLpAy1tfZoTQMUOvLGPAvvXA
-	 aPuzszi68jMvltslNU68HBtXhyB6JZyZMMmArBtT+06a7wQHAiuzKUeB5ds/ZDKJu4jjT
-	 Myt9RlY30ZEyLTSypmRwWtE3UhEN3cmZ6HA84lhm7z6xCiheWIYfpYbq9YNtWb/wxcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798440414;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1XqcjOw7yj5CQ70nMrJhjimSwHXAfnyz7YU4/jz/YLc=;
+	b=uqXQmwvE0EfPdgYiaxLgIar+x9Fl0jfW/ppg2+VnSLlcJrc3KhW/+9u7V7qRaZf+RpCx
+	 ZaQL3OgWGSnw7D0PggECA7mMqchMKR92pDzc6YRFlyhGEs+9M0BgCWjvf4/Sv4ZG7M6cU
+	 dF+D/4ljsaEVeMqtxJ60TCw92hKDtGsvWaTNNBaMP7CanfRuuIcv5frzrnG34KVOEwDMY
+	 ufuuCnnjUf48vKBWrfFGN0mCiD5UpZ130uFWEfZn3aqVK+n/cWQJMCHaZG3gF1h4LZih2
+	 dSdgCkRPaT5R0iUWOlIu484Zp0+eU89nBW0n9YCw1sYrCZOO5YloLGajhD2AfCy7g2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=l2DFeIC1;
-	arc=none smtp.remote-ip=212.227.17.12
-Received: from mout.web.de (mout.web.de [212.227.17.12])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=V6zAiJ5I;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF6F2606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:46:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF6F2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DDC606A31F;
+	Mon, 28 Dec 2026 06:46:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=l2DFeIC1
-DKIM2-Signature:  i=1; m=1; t=1798440368;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:ZMufWLO6qDFJxTwpbq7NbLA7aZzU
-   pNfxRzJ3nEfK+yrpon3UGdz5Ts+l4WlkdMKfjh/FHlq9kFyBH1MlZaGtJhGqp2pfjhZ/7s71bnr
-   irEvO06rhistPfurPFPx1+8YsHf7E/YCgIaz5xFWYhaEOjJXx42MJ4G9oSodk/Ar4NQF55sPq2D
-   gN1DvkH6fAibQ3sKQUROAAce0CMlmlHgUohKFjdw+e2iVHWeD/E5jyF8YcN21gSlsO85VChLIJx
-   HkJ5EnPskSi9oM/2QIT5gMpYylSBLcpeRxdTFN7EQ2vSMBcKRjZomPOhi4SHcEioXDYqZ1cvU+V
-   HX2u7eTa8JY6qg==;
-Message-Instance:  m=1;
- h=sha256:
-   2Lt+GsWIMOqYCgKHT03yy8kUbqemSImnwj1KaGjrGis=:
-   RglkydvBiQslEsCmPNf99JbfGG2gUxsJHQTKuL6gYAc=,
-  sha512:
-   PU+0EUogGzxZpRvcZoVjuwfMY4lVs2Vl+RE8w3FNt8X4xmab/XPz+LimZPfdseF8TuJ8z/RQDh7ZnwsMXZsZVg==:
-   ytNJ9UxqWzTz4Tyy0zd5WVrcG8hKDyEvS8Jq4HAIwK9/Cb6/nFLd/whpJC9qoxJNoJwINSLobtvAc1uoClMfIA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1798440360; x=1799045160; i=markus.elfring@web.de;
-	bh=aejBOzHrT6SgcYlHI5bEMHIX+5yVHaXst2w468bwqGQ=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=l2DFeIC13HRUi75yQuO7T6VPNCuW8hDnjIYwSAr3iPAElYYoxdYf7IYsxd7pSZYE
-	 PL310WnChNuz5ETROckrNrwA0J8F2vr00LeZAYikiGxvNHyXzbyj8GcqX+otSHWSo
-	 g8JLhUXm2rBJbFrF8KIB9xppLES5hk+9zoZ8ouPWkow+zoFlng+1LopiPEfR+3rWa
-	 O5XLROH4Cg9LwKhJGeF+4ymr38AlCQ/CVP+RVsae+X5O/PPPoJmvMtmjG+f3vhOW0
-	 c6i42hDxU31DSAgt+I6l19KOMIAQcnETwDjezJtFH48Sqex6HdtgBFUULEcetYrK6
-	 wQ9I18GCoRBxVS+FBw==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb105
- [213.165.67.124]) with ESMTPSA (Nemesis) id 1MdfCN-1yHgE31YCP-00gHly; Mon, 28
- Dec 2026 07:45:58 +0100
-Message-ID: <288a4113-7b59-405b-a884-e743613794d2@web.de>
-Date: Mon, 28 Dec 2026 07:45:57 +0100
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=V6zAiJ5I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2CD51F000DA;
+	Mon, 28 Dec 2026 06:46:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798440414;
+	bh=1XqcjOw7yj5CQ70nMrJhjimSwHXAfnyz7YU4/jz/YLc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=V6zAiJ5Ij+5YksR3lQT8DGcUqVYv49B/WF5L8IS/6daU351rY48yYoUonTQcSae2f
+	 UGpVwRS/TfHfXoEyuE36owqjiG+WuQYBXgiK6HegGQUv9NQoquQx2cxNk30lLMer14
+	 8GdUYrk/bdCxv/WdLLxiboDsDGE+uH1JkDx9tBsE=
+Date: Sun, 27 Dec 2026 22:46:53 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara
+ <jack@suse.cz>, Vishal Moola <vishal.moola@gmail.com>, fujunjie
+ <fujunjie1@qq.com>, Roman Gushchin <roman.gushchin@linux.dev>, Usama Arif
+ <usama.arif@linux.dev>, linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that
+ move backwards
+Message-Id: <20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
+In-Reply-To: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
+References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,141 +59,151 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: 2704706375@qq.com, linux-sound@vger.kernel.org
-Cc: LKML <linux-kernel@vger.kernel.org>, Jaroslav Kysela <perex@perex.cz>,
- Takashi Iwai <tiwai@suse.com>
-References: <tencent_F19FDFB95AF76282312A257932571DCCEF05@qq.com>
-Subject: Re: [PATCH] ALSA: hda/realtek: Fix speakers and mute LED on HP ENVY
- 13-ad1xx
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <tencent_F19FDFB95AF76282312A257932571DCCEF05@qq.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:E/3jTsyeGkkFclo1o/NJdQ63c45NCDN08ntYn+9sZsmXz8UVT4B
- jeqs77Jnz65adhMrOIhVIUpCYNpT5H/GyVDQe0rxM+/JvTBzm77IbgLa1e+guly1XKFBbCR
- Mrf8j2M1oFOiu/BLJMMXKQnjXCVr8AY1VrcoTorbRKH8ztHGc+ekQCdKMpB4vjwhYvN39KJ
- Ffzt4H6y4vKvJhd4YF1vA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:wFqBSHKOjro=;VYavopqly8LegE6CG+uXkB2QaER
- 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
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-=E2=80=A6
-> Signed-off-by: Superboy188 <2704706375@qq.com>
+On Mon, 09 Nov 2026 05:34:10 -0500 Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
 
-Would a personal name be preferred for the Developer's Certificate of Orig=
-in?
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
-cumentation/process/submitting-patches.rst?h=3Dv7.4#n438
+> A reader that walks a file mapping towards lower offsets gets almost no
+> readahead from mmap faults when the mapping asks for it. glibc's
+> memmove() and memcpy() copy backwards when the destination lies above
+> the source, so this happens to loaders that copy large files out of a
+> mapping, such as LLM inference engines copying model weights out of a
+> safetensors mapping. Both MADV_HUGEPAGE and MADV_SEQUENTIAL read ahead
+> only towards higher offsets, so each fault of such a reader reads just
+> the part it is missing.
 
+Yes.  It's a minority access pattern but we should support it well.
 
-> ---
->  sound/hda/codecs/realtek/alc269.c | 11 +++++++++++
-=E2=80=A6
+> MADV_SEQUENTIAL was slow for this before 7.2 as well. MADV_HUGEPAGE
+> became much slower in 7.2: since commit 0b9c0aeba938 ("mm/filemap:
+> count only the faulting address as a mmap hit"), the PTEs mapped around
+> a fault no longer count as hits and PMD mappings never did, so a
+> backward reader's mmap_miss passes MMAP_LOTSAMISS after about a hundred
+> folios and readahead stops. Each page after that is read on its own.
+> 
+> Patch 1 moves the mmap hit check of filemap_map_pages() into helpers.
+> Patch 2 fixes the regression: on a descending VM_HUGEPAGE fault it also
+> reads the folio below, and it counts a PMD mapping of the faulting
+> address as a hit, as a PTE mapping is. Patch 3 reads the window that
+> ends at the fault on a descending VM_SEQ_READ fault.
+> 
+> Reading one byte from each page of a 2 GiB file, last page first, with
+> a cold page cache, read_ahead_kb 8192, in a 32 vCPU VM:
+> 
+>                        v7.4-rc2      patched
+>   MADV_HUGEPAGE          42.23 s      0.58 s
+>   MADV_SEQUENTIAL        52.42 s      0.96 s
+> 
+> The same walk took 0.53 s with MADV_HUGEPAGE just before
+> 0b9c0aeba938.
 
+Compelling numbers.
 
-Regards,
-Markus
+> Forward walks take the same time, and a fault on an uncached 2 MiB hole
+> between two cached ranges of a MADV_HUGEPAGE mapping is still mapped
+> with a PMD, 300 out of 300 times with and without the series. Megabytes
+> read and major faults for other access patterns over a 16 GiB file:
+> 
+>                                     v7.4-rc2           patched
+>   1% random, MADV_NORMAL         1002 MB, 39617      1013 MB, 39617
+>   1% random, MADV_HUGEPAGE       1584 MB, 38760      1587 MB, 38756
+>   1% stride 64 pages            10503 MB, 2          10496 MB, 2
+>   5% random in 2 GiB memcg,
+>     MADV_HUGEPAGE                2205 MB, 187416     2225 MB, 187402
+> 
+> The walk above, run as "revwalk FILE" for MADV_HUGEPAGE and "revwalk FILE
+> seq" for MADV_SEQUENTIAL, is below. I can turn it into a selftest if that
+> is wanted.
+
+We should be very careful with changes to readahead.  It's total
+whack-a-mole - improve one thing and another thing worsens.  afaik
+there is no comprehensive performance test suite for readahead.  It
+would be great to have one but it's a more complex undertaking than one
+might initially expect.
+
+I asked fable-5.2 and 6.3-astra to find potential problems which might
+be caused by this series, Please do this yourself when considering
+readahead alterations!
+
+: [2/3]
+: 
+: The addition of PMD hit accounting changes behaviour for all sorts of
+: access patterns, including ones which have nothing to do with backwards
+: traversal.
+: 
+: In particular, there's a risk of undoing the benefits of Roman's
+: "mm: readahead: make thp readahead conditional to mmap_miss logic".
+: 
+: https://lore.kernel.org/20251006175106.377411-1-roman.gushchin@linux.dev
+: 
+: Consider several processes which inherited a MADV_HUGEPAGE mapping
+: across fork() and are accessing it randomly, in a memcg somewhat
+: smaller than the file.
+: 
+: They share file->f_ra, but each process can independently take a PMD
+: fault on the same cached folio.  These hits could outnumber the misses,
+: preventing mmap_miss from reaching MMAP_LOTSAMISS.  So we could keep
+: doing up to 4MB of IO per random miss, potentially evicting a lot of
+: useful memory.
+: 
+: The folio_test_workingset() check will mitigate this to some extent.
+: 
+: Some modelling of this scenario suggests that the increase in IO could
+: be very large indeed, although the results are sensitive to assumptions
+: about reclaim and workingset detection.  This hasn't been demonstrated
+: on a running kernel.
+: 
+: The reported memcg test has a file eight times the size of the memcg,
+: so cache hits will be relatively infrequent.  The more concerning case
+: is where most of the file fits in memory.
+: 
+: Another concern is that the speculative folio is now allocated before
+: the faulting folio.  If we can only allocate or charge one more 2MB
+: folio, the speculative read gets it and the faulting range can end up
+: populated with small folios.
+: 
+: There's also a race here.  Two threads fault in the same uncached 2MB
+: range and both decide to read the folio below.  One adds that lower
+: folio and the other gets -EEXIST from ra_alloc_folio().  The latter
+: then falls back to do_page_cache_ra(), which can populate the actual
+: faulting range with small folios before the first thread gets to it.
+: 
+: So the check added in v2 for an already populated lower range doesn't
+: entirely close this off.  The result is loss of PMD mappings.
+: 
+: [3/3]
+: 
+: page_cache_sync_ra() limits the request to a single page when
+: blk_cgroup_congested() is true.  The new path calls
+: page_cache_ra_order() directly and can issue a full window of
+: speculative IO under these circumstances, potentially aggravating
+: congestion and increasing latency for competing workloads.
+: 
+: Also, setting ra->order to zero on every descending window means we
+: never get the benefit of increasing folio sizes as the read proceeds,
+: subject to the mapping's minimum folio order.
+: 
+: The faulting page is the last page in the window.  So the fault can
+: be delayed by IO against all the preceding pages, potentially nearly
+: 8MB in the reported test configuration.  With no readahead marker we
+: also lose the opportunity to overlap the next window's IO with
+: processing of the current one.
+: 
+: Both patches
+: 
+: The page cache tells us what all readers of the file have been doing,
+: rather than what this particular reader has been doing.  A cached
+: page above the fault and an uncached page below it can also result
+: from concurrent readers, partial eviction or sparse accesses.
+: 
+: A misprediction can cost an unnecessary 2MB read in [2/3] or almost
+: an entire readahead window in [3/3].  Presumably this will usually
+: correct itself quickly for a sequential reader, although repeated
+: mispredictions are possible with other access patterns.
+: 
+: There's also the additional CPU cost of the XArray lookups on
+: synchronous mmap readahead faults, and the potential for increased
+: page cache pollution and reclaim activity from unused readahead.
+
