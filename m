@@ -1,103 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798448766;
-	b=Fm9a3PqC7iVkjjSGZLC7Eds+bIKIbAbl/mIGpkCfIC7Ekn7TriupWtYYikkmerB1ls7c
-	 HUa3LHFeypyHifzi/nSQ1Jwnn4U6vf9G07LM07nmT1RvnZVEM0Syn0k86PGqG77zK9jjY
-	 Z3Ffweyy66fn+P5TsOQsFqayfqc7iM8Ct+/j0uo13vMtaw4tapBGUcl6/bt2RiC2l1+zj
-	 DXy42t3IcDLQn5a4FRufAS+tpjco5GKKwyENcAFuZBKPTZy0UFnkMjrCeFHvijC2YFTV4
-	 fW26LNxZ85m52Y59VjP9OJK5RsvAWeeSwCQbN8C5oXrnHG/AwvYxm2t0l7eoWLBH/vw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798448766;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oAxqldv6E0Me18owcnTcuBVzAcOV92sAK4O55dOC8a8=;
-	b=bRq25XmXn9bw3lT/YCwE+tghdxRByohNn0BS7EMlkwjWuBwT6KzNPViKZqaxEr3GcU6z
-	 W5inZetEc9p3zoZBPT+FC6ZhRzAYM/tFui5qm7hOix8GApQ2Vdc/WIUQ/InPyCLvXSTOG
-	 1A0c+aAO12WB9QApOTRDvyWjwdpvu/3CktDDKh0WA2w6KwVLdtKZO0SApyv4PUOWObkJc
-	 9DJeytjKGbgyIS9l+d2zGLzVAluPJPRVPRbCowiXDpVntQRPIFlEv1At7soLXRG80rua/
-	 yBe/Ntutd9cD9OLVfBAMfPMnJjMVIm1QCxONKyv0KQ9dHNUied2jwD0lsz5gnN6meyg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uMr0/r6p";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798448981;
+	b=5knJWmhc9UXK/Jc61Czoa2lPQhJEFNLhX0Qu8ISVcknJ1f9yTRjbFXYj3nYXkzjIQb6S
+	 Wo09+AuINz+Oxq5BW+BOIBIlcf01lmduT45uWBWQyN5JNc92pDGchU3+Gs1g/u+soE+pN
+	 w53jnZNdnOi5TsXXuf6iRPUa7cXg6FU0Hmyy2gn9lKfkcyX9VR/gi34ZpMwjcLzVmWXUn
+	 fgjoBy50LTZuiIhUueCcsq6kr6+FmQdFq6kwkGIrcE1hqsKm9wgjTo8v9ABDk1JVuPRK6
+	 Tq64OOEFvFSjDsspJwBySf3WerSAGU8xkHq1rCumeEZMbMJVIHFS74VM+ZYZRIBjZcg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798448981;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Y7zfALesau5NTWQhzAVjI/1UYekCyjDmVC1MTfcEp9M=;
+	b=P1yG3jiPJQkWGBzGA2+PATCh9Xqhg6AUBCQlcOkgGXYjr3iGJo2gm6BgqiRo+uVKg5r4
+	 mQTilmxBoev0o+SPQRSNkfq+4Am+Pdn6tORAfzEo5Z4kdSlW59LJnI6fVDhQmzXuNR/E6
+	 R8X2/hrqffvYTDV7i+SEdcLtEqBNMcdss6d+DoOUWGQo+Z4uQsOfBuitRxLGPmT6Qihu1
+	 bHzpV4Fc2AhzfDKtrxXBV1dQvyRvMhrJoKGx0IFLAi6qdLQ30PmfmG6MEDR1FlyrwFP7L
+	 p7M97+0wBlV0vGr6Sqr6b64t19lsGrdMQsD+zaTp+51pXCAlD2cCJi5D+o5+awQhfgg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaEJmoJL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9469D606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:06:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9469D606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8D6606A697;
+	Mon, 28 Dec 2026 09:09:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uMr0/r6p
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b90f99dfb4so46315707b3.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 01:06:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798448765; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QFDfK9NDr/bQfNImLv+wUhN8sHCfh7MXjl4+eN1eAyxSRoChSGhF8JJs/jqiQzyyXX
-         5uxqfeuGvWI242zweTTyeQ7c4WYh0ySt+Fz1X5sFVux9Abf81QA+EUiEP+4Jw6AvVlFr
-         GjNKiLw287hVwVFfAT+sczsS/oRVc4IMSkKLL32qlNRo5nbFmiEyr6iiY3IxE1EsKDqa
-         50MyPedmyZ6U7cL6Jt3iCywCEPgQvUNQ/jCmiD+mRBMXyIZ3G2t0BpLcwbJcfy+cpVlt
-         RW4dktL7lU4p/S3BZtIK9Iw8BDnYyZ/dOnroVXd1EiRzGYc7sGVEWY2oRPH6kZNNLTWa
-         63xQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=oAxqldv6E0Me18owcnTcuBVzAcOV92sAK4O55dOC8a8=;
-        fh=FBnfYBcNND5StYDS5wVyJSzaFNEuzXuoMTeU517noCs=;
-        b=CmyWDfdQpJbSeqBCcsRzX1y8SmQ7H+PN9yme64G93RsjeF6Rps7JYxBD7TfK9x+l9K
-         Yav9DlG/iiqosxEDKD24S2Pm75Rk2ii5Fud5DHBcEsAf7a6ZHQlb7F+IZbIO+XKx/2FR
-         NgUGuJZJI/oUADyaD8wtuphXIY6sTGpOWb5OKPuUGMLhmeqcjMr8BuFWUwMI1Hel77Vy
-         OmHq1p7RQXeeP/adVGtYpT4LXOqmEjtkxfkb4rC5/xEmw4jOczLGW4JQJgUM4A0EKTkG
-         J0uptmgZGkER1mXw3qxwFAxYBaLE7C2mxodVg0rRQj5XQRD/8KS2YKmKzBAGAcxGyqGY
-         7Jxw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798448765; x=1799053565; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oAxqldv6E0Me18owcnTcuBVzAcOV92sAK4O55dOC8a8=;
-        b=uMr0/r6pWW9R1XioUQcEFew6HNlYxrNeaiA84jg4KwhfErt7s9pZ9hQyDM+oTYiQLf
-         hAbI7N/hwsuk03HM/hLIZY2ydVPQPGfNGKSO7b1VBovkAVTM7Sasf+TaPxcnS2OY7Nfp
-         wuygQfTPnS3EY4rhRnp4kkMsOzow9e6PTXFAc0sVH+5hMyIH96sAp/adOYr1xPT3XoAZ
-         Zt14SUgqrVPwBLb1SOZkO9aOZMkeTyPadjHI2RWjTjUEi00yTD2dItnvuHBhJqNJkJxt
-         Gej6U+Rqtmaa1FK0MrNyJ6Jxx3XSsTNAX4gouzbsV2nFfI0qq5OzhD3PPMOOmrgvdqsm
-         8ksg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798448765; x=1799053565;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oAxqldv6E0Me18owcnTcuBVzAcOV92sAK4O55dOC8a8=;
-        b=slDHOY+mBndX1NdsqsKqta/MnMioqm0CpmR3J7ZKmdyNbtE86CNNj1RpxmbvAG4CFC
-         iajSQsHXNAYtndMrzzLdOi73AvwBAMXI6sbvzcbW+/TrpP9lv5dRHrwd7+fz0eRxku5O
-         yjazlgoSI+Ntu6i7N7y1MX60KyJyNjUeXRGfsXDsCLnFx0tSHozY7abud61V1z71a9bc
-         zFR85z4KTmd8WUb6xmo7yOh1IAqmSmbBLGNJBcI0qTQ7F3jvf6MlzN0dic83TNYUy1ji
-         /MLbzZ9cVAvRQl2cUKxN+X1TkBQghZxDngnFO9NCstTjtrEkypXEw+mB97UNngFm/Mbs
-         8yZg==
-X-Forwarded-Encrypted: i=1; AL+hErHTB8uxro7LBB2ITlu/3FtbxjoHk0Z7y5mpzbab5oW10kVC3wYzbpTHHHyxpEv9lJN6CBaMr3JC7+k/ykc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvlAixdN2UqhOd6wo7gSzrrCE5BwWTgrJzx+gAhT7kAOWmqkqQ
-	v2CYZ+QBnvCBL/kIq7tVVned1GBc9ZYZH5HbxapppbHxJvG381RDtm7VCsus32HrNs6fogQU6u0
-	FnmD1bFedPx7dLASa97soeCCbBUckMGA=
-X-Gm-Gg: AZFdTZchA96Pj7ByhI/D2dDdSp+m4G/1MxSFuS2jCPtrdBzUfKb2gT+eIxeD9Iz0OSy
-	pp8OcP16ZFxA0Rpg0y0jRS6Aq6lZIw6Z22oUUZAC5GLDEMGjLU4tUlWFbV35hb24DidqOA1M6Ug
-	zQutkOTR2DkMMbkZvKkzyE3grsAwd8J/OEDmqHHleSwxSlX+C0gxdcwf3BvY3khoQbTL4+iOvfc
-	1mURh3r0rAEbjTMTZVnuTekahf4airTCyr9Q0p9RaOBEg+hS6wbiOFlNI1nOg6wXY0CtHKn0fbD
-	88oh/qVVWuZPfCm76wuZFz5n3tz+LeofGjBVUrN2W4/s5e+yyJcEEyedFnal2ljLWLnFfFozsbO
-	Huwz4N0FjL59FQKK8umTbZyHYz4BL+KEmdbfJDgk0fCHOawXoqbzAAw18dOc1/MdS6X0LE+7xGn
-	LuMf0idePEW8dZhchmUNX+MgzRhtAYT29ZTgqP6uMkCO4BgDnbhD+obnP8Ma8oGKad3K7P7tAnb
-	BhBsLE4+QsDHdyCVLJ/lFcb1vwRD8g9m/+qJqQeI7zSrRUVlAPWKdnQrm8ObAWR9ZZwEy6W/yrz
-	6ooLlV5bOIvh8PIItA==
-X-Received: by 2002:a05:690e:138f:b0:682:1ff3:3888 with SMTP id
- 956f58d0204a3-6821ff33bd3mr3466392d50.42.1798448765623; Mon, 28 Dec 2026
- 01:06:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iaEJmoJL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC60D1F000DA;
+	Mon, 28 Dec 2026 09:09:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798448980;
+	bh=Y7zfALesau5NTWQhzAVjI/1UYekCyjDmVC1MTfcEp9M=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=iaEJmoJLg3F1LYpUceJ9l5tDA8gjIICDZAwDwFCJTqCKVp+oHuyp6RBabUOXm1PLf
+	 +ZvoKra75gKG5GJ0003VYeSlllD6sv3wPuhsjjOt0shLuk06Cqz79vt2Yvg9D1SBae
+	 RJIlBqnJXEN4FWvFjKTa+46D8PB4NngrNY8wk/IVHhvUva/RnjWx8V1XcYV2KGW2mN
+	 HXC1kkGHzPV8eTZTqQ066cAzv+zl7m/x1C7bEtEnSYZnpX2F4/VdLFVStixygdMkxX
+	 SktTP3SdIHAHGIMgFnJ/DD3/T7oQptVbGewiejGa2uV3x+NRMEU/2ty06f/kJFXm5D
+	 whjAsK5rNV+IA==
+Subject: Re: [PATCH net v3] net: slicoss: reject transmit completions that
+ name an invalid buffer
+From: netdev-bot+sashiko@kernel.org
+To: guozh23@xiaopeng.com
+Cc: LinoSanfilippo@gmx.de, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 09:09:39 +0000
+Message-ID: <179844897946.179043.15391016483133311232@kernel.org>
+In-Reply-To: <20261224083823.2951452-1-guozh23@xiaopeng.com>
+References: <20261224083823.2951452-1-guozh23@xiaopeng.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,48 +63,310 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227-kernel-fix-atomisp-remove-redumdamt-return-v2-0-da81acff33b4@gmail.com>
-In-Reply-To: <20261227-kernel-fix-atomisp-remove-redumdamt-return-v2-0-da81acff33b4@gmail.com>
-From: Andy Shevchenko <andy.shevchenko@gmail.com>
-Date: Mon, 28 Dec 2026 11:05:29 +0200
-X-Gm-Features: Aa3M54pBzztHPYNCTCvQU6L9fVx05vJoZhKTIx8k8hTWNAsTbexvomHguOC3fTU
-Message-ID: <CAHp75Vd70fCe2h4_MsFHmyBc=nNg_4-Ly+5i85bCg9FNOuALjw@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] EDITME: cover title for kernel-fix-atomisp-remove-redumdamt-return
-To: thedirtypanda001@gmail.com
-Cc: Andy Shevchenko <andy@kernel.org>, Hans de Goede <hansg@kernel.org>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, linux-staging@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 27, 2026 at 4:28=E2=80=AFPM Jessica H=C3=B6ck via B4 Relay
-<devnull+thedirtypanda001.gmail.com@kernel.org> wrote:
->
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Obviously something went wrong with the cover letter (see Subject and
-missing cover letter text).
+Critical: 0 · High: 0 (2) · Medium: 2 (2) · Low: 1 (1)
 
-> Signed-off-by: Jessica H=C3=B6ck <thedirtypanda001@gmail.com>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The below is fine to be put before the SoB tag as it is a cover letter.
+- [Medium] The new SLIC_SKIP_STAT_DESC_IDX path in slic_xmit_complete()
+  consumes a completion with an unusable handle but does nothing about…
+- [Medium] slic_next_compl_idx() tests stat->status and then reads
+  stat->hnd from the same coherent DMA descriptor with no dma_rmb() in…
+- [Low] The commit message does not mention that the patch changes how
+  the slic_xmit_complete() loop in…
 
-> ---
-> Changes in v2:
-> - EDITME: describe what is new in this series revision.
-> - EDITME: use bulletpoints and terse descriptions.
-> - Link to v1: https://patch.msgid.link/20261221-kernel-fix-atomisp-remove=
--redumdamt-return-v1-1-a9c9fa1d67bf@gmail.com
->
-> To: Andy Shevchenko <andy@kernel.org>
-> To: Hans de Goede <hansg@kernel.org>
-> To: Mauro Carvalho Chehab <mchehab@kernel.org>
-> To: Sakari Ailus <sakari.ailus@linux.intel.com>
-> To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> Cc: linux-media@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-staging@lists.linux.dev
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  slic_xmit_complete() still trusts any in-range completion index…
+- [High] This problem wasn't introduced by this patch, but
+  slic_handle_receive() passes a device-written 16-bit length to…
+- [Medium] This problem wasn't introduced by this patch, but slic_poll()
+  is not told when slic_xmit_complete() stops at SLIC_MAX_TX_COMPLETIONS…
+- [Medium] This problem wasn't introduced by this patch, but
+  slic_xmit_complete() publishes txq->done_idx to the lockless reader in…
+- [Low] This problem wasn't introduced by this patch, but the 'no skb
+  found for desc idx' warning in slic_xmit_complete() is a plain…
 
---=20
-With Best Regards,
-Andy Shevchenko
+--
+
+net: slicoss: reject transmit completions that name an invalid buffer
+
+This commit bounds the TX buffer index that slic_next_compl_idx() derives
+from the device-written status descriptor. Out of range values are returned
+as SLIC_SKIP_STAT_DESC_IDX, which slic_xmit_complete() warns about and skips.
+The completion loop is also changed to a fixed number of iterations.
+
+> Return SLIC_SKIP_STAT_DESC_IDX for such an index and have
+> slic_xmit_complete() warn about it and continue draining the status ring,
+> in the same way as it already does for a completion that has no skb.  A
+> low field of zero, whose computed index is 0xffffffff, now takes this path
+> too instead of ending the loop.
+
+[Severity: Low]
+This isn't a bug, but could the commit message also mention the new loop
+bound in slic_xmit_complete() in drivers/net/ethernet/alacritech/slicoss.c?
+
+The old loop counted only completions with a valid skb:
+
+	} while (frames < SLIC_MAX_TX_COMPLETIONS);
+
+The new one counts every consumed status descriptor, including the existing
+"no skb found" completions:
+
+	for (i = 0; i < SLIC_MAX_TX_COMPLETIONS; i++) {
+
+The reason is only given in the v3 changelog below the --- line, which is
+dropped when the patch is applied.
+
+> diff --git a/drivers/net/ethernet/alacritech/slicoss.c b/drivers/net/ethernet/alacritech/slicoss.c
+> index 9456ffd5067e8..366bf5878154c 100644
+> --- a/drivers/net/ethernet/alacritech/slicoss.c
+> +++ b/drivers/net/ethernet/alacritech/slicoss.c
+> @@ -91,6 +91,8 @@ static unsigned int slic_next_compl_idx(struct slic_device *sdev)
+>  		return SLIC_INVALID_STAT_DESC_IDX;
+>  
+>  	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
+> +	if (idx >= SLIC_NUM_TX_DESCS)
+> +		idx = SLIC_SKIP_STAT_DESC_IDX;
+
+[Severity: Medium]
+Is a dma_rmb() needed in slic_next_compl_idx() between the stat->status test
+and the stat->hnd read?
+
+drivers/net/ethernet/alacritech/slicoss.c:slic_next_compl_idx() {
+	...
+	if (!stat->status)
+		return SLIC_INVALID_STAT_DESC_IDX;
+
+	idx = (le32_to_cpu(stat->hnd) & 0xffff) - 1;
+	...
+}
+
+The descriptors come from dma_alloc_coherent() in slic_init_stat_queue(), and
+nothing orders these two loads. On a weakly ordered CPU, can the driver see
+the new status together with the 0 it stored in stat->hnd at the last reset?
+
+In that case idx becomes 0xffffffff and the new check turns it into
+SLIC_SKIP_STAT_DESC_IDX. The descriptor is then cleared, "invalid tx
+completion idx" is logged, and a valid completion from working hardware is
+lost along with its skb and DMA mapping.
+
+The missing barrier predates this patch, and the same stale read used to end
+the loop. The new check and this statement in the commit message do depend on
+the read being ordered, though:
+
+    An index that does not name a ring entry can only come from faulty or
+    malicious hardware.
+
+Would adding dma_rmb() after the status test close this?
+
+>  	/* reset desc */
+>  	stat->hnd = 0;
+>  	stat->status = 0;
+> @@ -348,15 +350,23 @@ static void slic_xmit_complete(struct slic_device *sdev)
+
+[ ... ]
+
+> -	do {
+> +	for (i = 0; i < SLIC_MAX_TX_COMPLETIONS; i++) {
+>  		idx = slic_next_compl_idx(sdev);
+>  		if (idx == SLIC_INVALID_STAT_DESC_IDX)
+>  			break;
+
+[Severity: Medium]
+This is a pre-existing issue, but what happens when slic_xmit_complete()
+stops at SLIC_MAX_TX_COMPLETIONS with status descriptors still pending?
+
+The limit is 100, while the TX ring has 256 entries. slic_xmit_complete()
+returns void, so slic_poll() can't tell that work is left. It completes NAPI
+and acknowledges the interrupt:
+
+drivers/net/ethernet/alacritech/slicoss.c:slic_poll() {
+	...
+	if (done < todo) {
+		napi_complete_done(napi, done);
+		/* reenable irqs */
+		sm_data->isr = 0;
+		...
+		slic_write(sdev, SLIC_REG_ISR, 0);
+	...
+}
+
+slic_handle_receive() never writes to done, so this branch is taken for any
+positive budget.
+
+It isn't clear from the driver whether the device raises SLIC_ISR_CMD again
+for descriptors it has already posted. If it doesn't, would the leftover
+completions wait until a later transmit completes? And if all 100 iterations
+were skipped entries with the queue stopped, could TX stall?
+
+The patch slightly widens this case, because skipped and no-skb completions
+now count towards the limit.
+
+>  
+> +		if (unlikely(idx == SLIC_SKIP_STAT_DESC_IDX)) {
+> +			if (net_ratelimit())
+> +				netdev_warn(dev, "invalid tx completion idx\n");
+> +			continue;
+> +		}
+
+[Severity: Medium]
+Can this skip path in slic_xmit_complete() leak the skb and DMA mapping of
+the slot the device actually finished with?
+
+Suppose the device completes slot N but writes an out of range handle:
+
+slic_next_compl_idx()
+    clears the descriptor, advances stq->done_idx, returns the skip value
+slic_xmit_complete()
+    continues, txbuffs[N] keeps its skb and mapping
+    next valid completion for N+1 sets txq->done_idx = N+1
+
+Slot N now looks free to slic_get_free_queue_descs(). When put_idx wraps
+around to it, slic_xmit() overwrites the old record without a check:
+
+drivers/net/ethernet/alacritech/slicoss.c:slic_xmit() {
+	...
+	buff = &txq->txbuffs[txq->put_idx];
+	buff->skb = skb;
+	dma_unmap_addr_set(buff, map_addr, paddr);
+	dma_unmap_len_set(buff, map_len, maplen);
+	...
+}
+
+There is also a stall case. If the queue is stopped and the remaining
+completions are all skipped, txq->done_idx never moves and the queue is not
+woken. slic_netdev_ops has no ndo_tx_timeout to recover from that.
+
+Should the skip path trigger a recovery such as a card reset and ring
+re-init, or should the driver reclaim the slots that done_idx passes over?
+
+> +
+>  		txq->done_idx = idx;
+>  		buff = &txq->txbuffs[idx];
+>  
+
+[Severity: High]
+This isn't a bug introduced by this patch, but should slic_xmit_complete()
+also check that an in-range index names an outstanding slot?
+
+A handle with a low field of 1..256 passes the new check, and txq->done_idx
+is updated before the skb test:
+
+drivers/net/ethernet/alacritech/slicoss.c:slic_xmit_complete() {
+	...
+	txq->done_idx = idx;
+	buff = &txq->txbuffs[idx];
+
+	if (unlikely(!buff->skb)) {
+		netdev_warn(dev,
+			    "no skb found for desc idx %i\n", idx);
+		continue;
+	}
+	...
+}
+
+The no-skb path does not restore done_idx. For example, with all transmits
+complete, put_idx = 10 and done_idx = 9, a bogus hnd of 12 gives:
+
+    idx = 11, txq->done_idx = 11, txbuffs[11].skb is NULL, continue
+    slic_get_free_queue_descs(10, 11, 256) returns 11 - 10 - 1 = 0
+
+slic_xmit() then returns NETDEV_TX_BUSY on every attempt. Nothing is
+outstanding to correct done_idx and there is no ndo_tx_timeout, so does TX
+stay stalled until the interface is taken down and up?
+
+Two other cases look possible with a duplicate or bogus in-range handle:
+
+- With a full ring at put_idx = 10 and done_idx = 11, a repeated completion
+  for slot 10 sets done_idx = 10 and the free count becomes 255. slic_xmit()
+  can then overwrite in-flight slots and leak their skbs and DMA mappings.
+
+- An index naming a different in-flight slot unmaps and frees an skb the
+  device may still be reading.
+
+Moving the done_idx assignment after the skb check would fix the empty-slot
+cases. The in-flight case would need an outstanding-range or in-order check.
+
+[Severity: Low]
+This is a pre-existing issue, but could the "no skb found for desc idx"
+netdev_warn() in slic_xmit_complete(), in
+drivers/net/ethernet/alacritech/slicoss.c, be rate limited as well?
+
+The new out of range branch just above it uses net_ratelimit(). A device that
+keeps sending handles in 1..256 for slots with a NULL skb still reaches the
+plain netdev_warn(), up to 100 times per call with the new loop bound.
+
+> @@ -374,7 +384,7 @@ static void slic_xmit_complete(struct slic_device *sdev)
+>  
+>  		dev_kfree_skb_any(buff->skb);
+>  		buff->skb = NULL;
+> -	} while (frames < SLIC_MAX_TX_COMPLETIONS);
+> +	}
+>  	/* make sure xmit sees the new value for done_idx */
+>  	smp_wmb();
+
+[Severity: Medium]
+This is a pre-existing issue, but is this smp_wmb() in slic_xmit_complete()
+in drivers/net/ethernet/alacritech/slicoss.c in the right place?
+
+txq->done_idx is written with a plain store in each iteration, and the only
+write barrier comes after the loop. Nothing explicitly orders the
+buff->skb = NULL store for slot N before the later done_idx store that lets
+slic_xmit() reuse slot N.
+
+With a nearly full ring and slot N next to be filled, can this happen on a
+weakly ordered CPU?
+
+CPU0 slic_xmit_complete()            CPU1 slic_xmit()
+txbuffs[N].skb = NULL (delayed)
+txq->done_idx = N+2 (visible)
+                                     sees a free descriptor
+                                     txbuffs[N].skb = new skb
+NULL store becomes visible,
+new skb pointer is lost
+
+The completion for the new skb would then print "no skb found", and the skb
+and its DMA mapping would leak. The completion loop runs outside
+netif_tx_lock(), which is only taken afterwards.
+
+The unmap and free calls between the two stores may provide ordering on some
+configurations, but nothing here guarantees it.
+
+Would smp_store_release() for done_idx, or an smp_wmb() before each store,
+close the gap? The lockless accesses to done_idx also lack READ_ONCE() and
+WRITE_ONCE() annotations.
+
+[Severity: High]
+This isn't a bug introduced by this patch, and it is in the RX path rather
+than in the code quoted above, but can the device-written length in
+slic_handle_receive() overrun the receive skb?
+
+drivers/net/ethernet/alacritech/slicoss.c:slic_handle_receive() {
+	...
+	len = le32_to_cpu(desc->length) & SLIC_IRHDDR_FLEN_MSK;
+	skb_put(skb, len);
+	...
+}
+
+SLIC_IRHDDR_FLEN_MSK is 0x0000ffff, so len can be as large as 65535.
+slic_refill_rx_queue() allocates only SLIC_RX_BUFF_SIZE + ALIGN_MASK (2303)
+bytes and maps 2048 of them for DMA.
+
+If the device sets SLIC_IRHDDR_SVALID without SLIC_IRHDDR_ERR and writes an
+oversized length, skb_put() ends up in skb_over_panic().
+
+If the length exceeds the mapped area but still fits the tailroom, does
+napi_gro_receive() pass bytes the device never wrote up the stack?
+
+Could len be checked against the usable buffer size before skb_put()?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224083823.2951452-1-guozh23%40xiaopeng.com
