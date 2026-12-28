@@ -1,110 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466058;
-	b=MuUjMpVYA0vi8ATNA0kND0iXjsQOkuryhwtHkKLWeOPOsvlVXha5tmyP/rMDYI2AO5ra
-	 VIvpoW3VXXSZdRmJtgyV7sgf/35NGlzll5/TXiiQ5MDUBfBE9F12TTvC8IShY6wRZ6KuE
-	 gKS8ztC+wd9MnQAbrQEUO2HLrzMk0Nj80k+ClAMrk+I7pSi+t6GW29+3Uq9+ky0ZrXZmQ
-	 JrjOtK4POgDS5V0Z4Vn1SWikZ77Figogv0ki0CoiegBsDIwBscxaIRTO9Z07yOG8rHIbd
-	 YMz6+FHdPj/ZknrHuChUbf9/RDv4uvUQLmYGOyHW6ZB6GFpY/RpYXb8+dA6kzNTj1tA==
+	t=1798466507;
+	b=BBBZbe8G8l0a58LqRgXconyxdIOeOASMq6WYqqd1PyI1nB8Hr0E7YuuQB8PYAYqz/n38
+	 SboQu0sVt9wehQL9rmtteGbEyfMW8yzVEedxRrH4tsipFCAte/Fl8a7rra7lmM1ndhgPD
+	 grMOj8SODGcwovi6JDiTeeUg5R5iKoFZ68rCgJhRKx6tgv4HiaBXAUnqgP0mHITjTqY0P
+	 KRZR8bVtZATOpLkqQKHoz+gdD/frS16YkpWqHKdCy+SP28B5lwGQfhpK+1gsNnJQK6yGH
+	 QLSu2yL/s/sbp/Z2xKu2pKJIt3IEmAo7VSqWRgB6Kp/ZZNEOOlojT7/9jHV3L7pnl+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466058;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466507;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SUzysgb4+uarClmUvFp8+qkGeraq0tAnXfEyo6q4UVo=;
-	b=wgLcQZxHHhOSuf15spCzawLVZxCcfXO4o356/iXLHQTDExJ1e7XIwmFFlCcMBxf8qOQO
-	 ZxmGkmnthdWLuW0t6YCZdrh+UTMCc8bU1aSwmh5isA1LWmsFerm1XyvuOAWvxsQj4CpPs
-	 eu/QLYBdPomIpGwmSaU9bpvLAjW0ZoZs3QHtXCNGfTTlW4sbGVNGha4/LkK1QVP9m9/bs
-	 aP5Z+Ht0SGOlnedXmo6dUktGs8fRMSb1HWOCdsox5YXeZvPstfJmeJt4eXR+N+kJgBYub
-	 EgZtTvX4KCAUt/LdgEoJ3bJyKLn2AHJHrSWpEhdHxxrXcBc7NVvTA4XwYdiRlboQVVg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-PGP-Key;
+	bh=Vf4pkyrmQCRENbaSvn6GP4jsDANe06NvRqFDwj9mJdU=;
+	b=P8MeUKYDRbZEQPDVl2ZpLFRGzUDa8qJctIU48gaLm6ULhtn/AlqCfxPata2f56L0PmDR
+	 qaLYLFASx4Tpd3EfCjBmJefCkUIlX9r11E5FFvPPAU6r/RUYtEpTwqZOp9xtG3AviFRS2
+	 7Qh2ihbFqrpP+ROMPZdO3qnisy2skRpKWxwjHz38/9AulYvOw5hzOeqYBr0Qu0chD69x1
+	 4oS5ZtjMn81I4eMB7USx7ydUcOxAZhlypGyPwD0v+gHTkJSgtE3fkQYt8FhHdA2ur1afj
+	 7l3gdNzEbcNh/2p4ApIayXe6UqTt+FvrpZlpab6FDbfHaBnWm8IKIxixHIkJbwrEWNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=U3XUcAwr;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IgFVVMwG;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CDC606A6AF
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:54:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6CDC606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18737606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:01:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18737606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=U3XUcAwr
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5a4df40fd7so166261966b.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:54:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IgFVVMwG
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38d03109f4cso2445839eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:01:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798466056; x=1799070856; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SUzysgb4+uarClmUvFp8+qkGeraq0tAnXfEyo6q4UVo=;
-        b=U3XUcAwraCEF2jpeYIPftLN2jJgKULG3Kn6Z5zgR/oS/0+xl2+rKTB+D1vBXDH2AaI
-         R5ScQJfIJy0afNg/zAEW0hSbsAiFMFU1WHJl9vsnqDqxIPRaovDk0IVd0p7zMkG9yARi
-         9MA45WKiKqg7BLT0iWAbROpU1A+IjZCBZuRWzHJGQkslWtS1DjVE2AXdLO9qTQH0hWOv
-         LWB8ZtCyJTo+YdwGIr5ZUdEOcaSga6lQZIc8Bifr12M+lPBfnzLPAwXTJvywk9e2j8pb
-         eeS3h/sFEF/pgCwP3WdcW4dhBs5Mb+GtHJ4er0QaWlN9vjFN6wbcLirqCZnn/d6+nu7O
-         tRfA==
+        d=gmail.com; s=20260707; t=1798466506; x=1799071306; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Vf4pkyrmQCRENbaSvn6GP4jsDANe06NvRqFDwj9mJdU=;
+        b=IgFVVMwGB//Ag0cvIpO2pECigA0p0orphzck+OWeBl7RePiQ9m4bxwDdhgbjOkWtKW
+         Ty+sjZtk78W+r3FOQz3+LKs3NIkpPmpV3EGy8Yy0BY/fT4OPXWzu8VILscXWy5jKH7ok
+         P/9hyKp3pd6DWVQV3/tiBLnknSt9muq1FYMd1Xj9IHpU3zNfCL3Aq7PDDS3Kh+fneQjg
+         +/nb8YeA0DlDTqIv4eS5LlqzpgimEFXceu7G4QIw+0sM8MVMgChdbvOEVOB+EY4Lgp3v
+         iXZBr60jED8ape1n8TQ2yTGvwKcadu7RNUX+WuhAxOMdcZhkDo090NjUhugd8vXnF5jV
+         g8Bw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798466056; x=1799070856;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SUzysgb4+uarClmUvFp8+qkGeraq0tAnXfEyo6q4UVo=;
-        b=luiOkoR9e2xQ1xa/dMon1JQ0r2CSjiOfhk+2kOaHgKo5VtCU4HYz2ltv682w7lVsbz
-         cFwB8BrUMjq+Glqa4xk8FLBrX+OdsaXl/DsB5pVvdeAdVopPi5gh4hksepBFsvHEnTYC
-         U1YSHji6p9PSvKDfnTB08diy7H5lPSjTLRLec0nWn0C+BMh+Y3Ec9wM+ITrnIMcDGvtk
-         M1kuMPNqUXdrDqGrU2uE6lrQQxQdHy14HFRPhtycc+p4FHkU32R8jv2dd1evzi4EZ/PQ
-         Jamt2eEbRfSJS3riNsoXA2FrmYa88RM+zscjNdZH0LWzN5zcY+k82OX9pUvhfAdfgj1d
-         EN9g==
-X-Forwarded-Encrypted: i=1; AL+hErGlp6VZeWKWURqT9ALY7ONQD8oVSy0TBtXQZl7kmLalp8bnW/M5vSUCplWkCq99lYju7JO3IEbF5qagdUI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIuq67pCloQUOIvO9Z1VQaL/DUuXVUSGZsTvxNQ7aDm5Y4Bjyn
-	YPtYLauB+CAh0kzY83QpWds75w3p2nqc4BNOkW83vy8015b8e1moa80HEOHZPo/GOA==
-X-Gm-Gg: AZFdTZcs0eHlW4wJi/jOr78DqDjkkkDwb8rdpHP/JOV+kcXIewJZo4Gg7P2Q2lz4gPX
-	dzqCHlPU+2jQC90+uBi87VuMHF1iyNj6aehsmp8lLReJsZ5YoCXmQWxV0TMAaM1pMjZL/FkOxfe
-	+ucMhdrAmx9VyFVv8B40bH90TDkOA46LjkmNMtxD+r0MEhGDrDEkiYDJjsQxluNVxK69A8phGbg
-	U0vuXZy+guVHLTJlwTbwz5BzFtvYGQAmzrnQW8rtZetHjBmQYeMHyZRSgXQw6Uv7oKPTGjHxcmh
-	gFqM/0+c2Ws2DpDGFR0uBZ9jcCLYL8jgIKNHfvFTsr8bSaoLV+r24iqrBpD0jbcti9G68hGsojQ
-	0Ih78akzeSTgHO6u3WzjBadJB0MgbMzHEm2UIdZ5QJTOH9zXZJPdc8VS6ByWdqG6dIzaPwGZ2st
-	iU5WjOpuGyFEMUdDcyMA0EcOhtlXftNfVnnoXLJ0LvfqyxexeG7VWwH7h3y0tTKaeax2UVhMUTO
-	bcuJ/ycg8BOzJtv4YdB43XUr7iamBkCCa62KBUZnincGzLLidS1Mi8Gk07jcjfC8GSAD2oPyjHB
-	jK7A0+d5mj+yXSP3lJcpCv3lu/mZNC4PsjlBITdtX68w06nk5PZDwvD/+zMed7O4BNPopx5XV6l
-	7Zg28/5NSIune9crVU63pV20BdlpsyqI7Oioo4DWR0Co8ABIWtqGjZmaEVP3PzKegy6fUZyzENT
-	2YoP4+D9WOnb4ICRDgfdKb0El1EcKkZ9/VhXjcUc52F+Bi56+3nn6mx4wmHcfO4XvQb/exYB55Y
-	0qVWbb4lN9/CT+iQtVgTKPj7ZbEPZ+gJoTkpHDpWO9IS/av8YrxnlYtMCuT8AhHDLiey+yHx8Q7
-	6g6XELN30BIc+rtxjgevumfdBVewzSiNh+8N3Hd5CF/cDHRAuDSi97ChNy7VRXE=
-X-Received: by 2002:a17:907:dab:b0:c51:982e:28be with SMTP id a640c23a62f3a-c59ea815e86mr1128972166b.26.1798466056287;
-        Mon, 28 Dec 2026 05:54:16 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd9513ab7.dip0.t-ipconnect.de. [217.81.58.183])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f789sm781973766b.12.2026.12.28.05.54.15
+        d=1e100.net; s=20260707; t=1798466506; x=1799071306;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Vf4pkyrmQCRENbaSvn6GP4jsDANe06NvRqFDwj9mJdU=;
+        b=tLNrV+6wRYg0UJYdGXXpXje5+/SMdi3/RifiGlmodlBGQS0GHC40Xs3ciiKEIRrVqi
+         Z2jOc/8ugXTN7PfcYPMXcR+CcIIfqweNKJLDalyhP/dRIIbosustxKTvmO8qifTdhiK7
+         gc+xf1gqr7Cq6rBgY7x+A3OCGuRsimnCoAO2rnXe3gUScC2HiIKpzTG5JoSFDDi1dVpm
+         N+XZbX0KbVLQZxlr2VXXfiwMyzH/BXsGE8GnA0cZbk1N4aWPg8MJikBkbnAR3ZIk7xmM
+         UuDIDcHOFTOoKcR0cxHj/1rbq/GzoIgxZ5Kp1PCN8bUMxd/ZVDU9cEhaRp8xfEmUeTJU
+         JAWg==
+X-Forwarded-Encrypted: i=1; AL+hErFOaBC+Gy7K9n3tYgB1tH3uI8L1+XBQ5FftaMXCyTPNII39ZVbMlNEsI3pgSUAEF6d/64gS4WfYwngxNUo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8MLA+lnnVofu4OGgHwJ/YqA/jVaY8AXfInVuXOfAfGUYKP1Ik
+	XTiSo4/On9DYG2mrF3lZkd+gU6BnlvB/0R8piW8oCGs3N5czlABaozzx
+X-Gm-Gg: AZFdTZfxDo4qyupQY6ot641LgKVjqDjUV3Ir9kkQMFVqmaxBcOl4LNjOTgFblHhLRDR
+	AVW3S/Yk5aVOAfUdpEawwUF7mvboo7tTXkv1FA0EAZf8KALAg4xbjiDuvSLDnu+oBApb4ijFNgA
+	T8QF6wOU2ON8+bRUnVcIftC222EAdmsWltnlbE470XftApPR4q92U/pbutBCi6riJmvzp5BkWDe
+	5O1pOXYTyAJ01BoLdqSX0yRKij5z5q0yWdtuIq6ra0SpjdulBTAhWdDtFEDvFeSjU41Vnltw/+S
+	UCPW3gdPJTthwJk1VFjiGjd24GEt0/Pudm7L6UVLqkwXNO+NkAYhyzhNhgB8VPbfmYBpOn7Puq5
+	MCe+YmCfqDJBHjxlBFbYal2Yuqe9309HMYu+SGx3Mi/nKgKQA2iDXdFBfbWKr3Fr4CFW7bsrlfV
+	n6gsD81Fk2i7H2GbU5FeTzov1mgzZjA1yRzUZPVzsz+lpd4+jv4yYppDo8LA6873EEmW/47qFUE
+	hjh8inDFdtbFvquB8YlioTMaE7DWWuy59AoLK1jJVZ+wmK7zap3kPEm8VNDknCzmJbDpUZlPX1a
+	vZD80JodYCkl0YJERxO/IRBlrRMQV78OuQVq3Z80bn0zjka38+wqvnUBHtgHqgEyPGMaOvVlHG4
+	hz4Rgm+we2eg=
+X-Received: by 2002:a05:7301:1293:b0:38a:cc6b:bb94 with SMTP id 5a478bee46e88-38d472d5fe9mr8679286eec.6.1798466506058;
+        Mon, 28 Dec 2026 06:01:46 -0800 (PST)
+Received: from gmail.com (gia.grisge.info. [67.230.185.89])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm44751878eec.27.2026.12.28.06.01.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:54:15 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	willemb@google.com,
-	willemdebruijn.kernel@gmail.com,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	shuah@kernel.org,
-	linux-kselftest@vger.kernel.org,
-	steffen.klassert@secunet.com,
-	nbd@nbd.name,
-	kuniyu@google.com,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 2/2] selftests: forwarding: add a fraglist GRO forwarding test
-Date: Mon, 28 Dec 2026 14:54:10 +0100
-Message-ID: <a8b56d563ccaec29ecaee7b3e8a2f359f82329d7.1798465950.git.julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1798465950.git.julius@bairaktaris.de>
-References: <cover.1798465950.git.julius@bairaktaris.de>
+        Mon, 28 Dec 2026 06:01:45 -0800 (PST)
+Date: Mon, 28 Dec 2026 22:01:38 +0800
+From: Gris Ge <cnfourt@gmail.com>
+To: Vincenzo Palazzo <vincenzopalazzodev@gmail.com>
+Cc: nbd@nbd.name, lorenzo@kernel.org, ryder.lee@mediatek.com,
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+	stable@vger.kernel.org, shayne.chen@mediatek.com,
+	sean.wang@mediatek.com, mingyen.hsieh@mediatek.com,
+	lucid_duck@justthetip.ca, yu-ching.liu@mediatek.com,
+	leon.yen@mediatek.com, linux-wireless@vger.kernel.org,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH] wifi: mt76: mt7925: fix NULL dereference in CSA worker
+Message-ID: <azJrwjyrIkxkaK5I@gmail.com>
+References: <CAKy8djRxp33J0PgR3yBhefF93Ma1Yv6riNC+1Q3ab9gOsgR+Vg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,287 +104,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ICa7CxnvZAbNmUVK"
+Content-Disposition: inline
+In-Reply-To: <CAKy8djRxp33J0PgR3yBhefF93Ma1Yv6riNC+1Q3ab9gOsgR+Vg@mail.gmail.com>
+X-PGP-Key: https://keys.openpgp.org/vks/v1/by-fingerprint/48FD6FAE515A77B48436821C8789567B8715CEBC
 
-Send UDP packets through a router that has rx-gro-list on its ingress
-port and check that all of them leave with the decremented TTL or hop
-limit, for IPv4 and IPv6, unicast and through a multicast route.
+--ICa7CxnvZAbNmUVK
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Filters on the egress port count the packets that the router's stack
-sends. The test fails when none of them is longer than the MTU, as GRO
-did not build any then, and is skipped when more packets arrive than the
-stack sent, as the hardware forwards them then.
+On Mon, Dec 28, 2026 at 02:22:50PM +0100, Vincenzo Palazzo wrote:
+>
+> Adding one more data point, this time on aarch64.
+>   CPU: 9 Comm: kworker/u80:6 Tainted: G O 7.0.0-1025-nvidia #26~24.04.1-Ubuntu
+>   Hardware name: NVIDIA NVIDIA_DGX_Spark/P4242, BIOS 5.36_0ACUM027 06/12/2026
+>   Workqueue: phy0 mt7925_csa_work [mt7925_common]
+>
+> Vincent
 
-TCP is left out. Plain TCP GRO also gives every segment the TTL of the
-first, and the packets do not show which of the two GRO types built
-them. The code under test is the same for both protocols.
+Hi Vincent,
 
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
-v2, all from the Sashiko review except the last one:
- - Drop the TCP cases. They passed with plain TCP GRO, too. The checks of
-   the listening socket, the change of the TSO setting and the dependence
-   on the default TTL are gone with them.
- - Count the packets of the flow that the stack sends instead of
-   comparing the SNMP counters of the namespace, and skip the test when
-   the hardware forwards. It passed in that case, and other traffic could
-   fail it.
- - Fail when the sender fails.
- - Skip the test without ethtool or when a feature cannot be set, and
-   leave a feature alone that has the right value.
- - Drop the UDP packets at H2, which answered them with ICMP errors.
- - Use the adf_ helpers and cleanup() of lib.sh.
- - Silence SC2119 for adf_mcd_start (NIPA shellcheck).
+The bug does not impact 7.0 vanilla kernel(the `mt7925_csa_work()` only
+introduced by 7900da40e315 in 7.1), it seems your linux-nvidia-7.0 has
+backported wifi patches from 7.1+.
 
- .../testing/selftests/net/forwarding/Makefile |   1 +
- .../net/forwarding/router_fraglist_gro.sh     | 226 ++++++++++++++++++
- 2 files changed, 227 insertions(+)
- create mode 100755 tools/testing/selftests/net/forwarding/router_fraglist_gro.sh
+Anyway, nbd has my patch merged into his/her branch:
+https://github.com/nbd168/wireless/commit/e238cb144718f05f637162aa81b2e83d78ae5e8f
 
-diff --git a/tools/testing/selftests/net/forwarding/Makefile b/tools/testing/selftests/net/forwarding/Makefile
-index 1bdfd141c0fb3..ae2fb1531d54b 100644
---- a/tools/testing/selftests/net/forwarding/Makefile
-+++ b/tools/testing/selftests/net/forwarding/Makefile
-@@ -75,6 +75,7 @@ TEST_PROGS := \
- 	router_bridge_vlan_upper.sh \
- 	router_bridge_vlan_upper_pvid.sh \
- 	router_broadcast.sh \
-+	router_fraglist_gro.sh \
- 	router_mpath_nh.sh \
- 	router_mpath_nh_res.sh \
- 	router_mpath_seed.sh \
-diff --git a/tools/testing/selftests/net/forwarding/router_fraglist_gro.sh b/tools/testing/selftests/net/forwarding/router_fraglist_gro.sh
-new file mode 100755
-index 0000000000000..01a2739075aea
---- /dev/null
-+++ b/tools/testing/selftests/net/forwarding/router_fraglist_gro.sh
-@@ -0,0 +1,226 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# With rx-gro-list on $rp1, GRO chains the UDP packets of a flow into one
-+# SKB_GSO_FRAGLIST packet. The router forwards it, and as $rp2 has tx-gso-list
-+# off, the stack segments it again on the way out. Every segment must leave
-+# with the TTL or hop limit that forwarding gave the packet.
-+#
-+# +--------------------+                     +----------------------+
-+# | H1                 |                     |                   H2 |
-+# |                    |                     |                      |
-+# |              $h1 + |                     | + $h2                |
-+# |     192.0.2.2/28 | |                     | | 198.51.100.2/28    |
-+# | 2001:db8:1::2/64 | |                     | | 2001:db8:2::2/64   |
-+# +------------------|-+                     +-|--------------------+
-+#                    |                         |
-+# +------------------|-------------------------|--------------------+
-+# | ROUTER           |                         |                    |
-+# |             $rp1 +                         + $rp2               |
-+# |     192.0.2.1/28                             198.51.100.1/28    |
-+# | 2001:db8:1::1/64                             2001:db8:2::1/64   |
-+# +-----------------------------------------------------------------+
-+
-+ALL_TESTS="
-+	ipv4_unicast
-+	ipv6_unicast
-+	ipv4_mcast
-+	ipv6_mcast
-+"
-+NUM_NETIFS=4
-+source lib.sh
-+source tc_common.sh
-+
-+require_command "$MCD"
-+require_command "$MC_CLI"
-+require_command dc
-+require_command ethtool
-+
-+TTL=64
-+PORT=5000
-+PKTS=1000
-+
-+# Set a feature until the defer scope ends, skip the test if that fails.
-+adf_feature_set()
-+{
-+	local dev=$1; shift
-+	local feature=$1; shift
-+	local val=$1; shift
-+	local orig
-+
-+	orig=$(ethtool -k "$dev" | awk -v f="$feature:" '$1 == f { print $2 }')
-+	[[ $orig == "$val" ]] && return
-+
-+	if ! ethtool -K "$dev" "$feature" "$val"; then
-+		log_test_skip "$dev: cannot turn $feature $val"
-+		exit "$EXIT_STATUS"
-+	fi
-+	defer ethtool -K "$dev" "$feature" "$orig"
-+}
-+
-+router_create()
-+{
-+	local flush_timeout=/sys/class/net/$rp1/gro_flush_timeout
-+
-+	adf_ip_link_set_up "$rp1"
-+	adf_ip_addr_add "$rp1" 192.0.2.1/28
-+	adf_ip_addr_add "$rp1" 2001:db8:1::1/64
-+
-+	adf_ip_link_set_up "$rp2"
-+	adf_ip_addr_add "$rp2" 198.51.100.1/28
-+	adf_ip_addr_add "$rp2" 2001:db8:2::1/64
-+
-+	adf_feature_set "$rp1" generic-receive-offload on
-+	adf_feature_set "$rp1" rx-gro-list on
-+	adf_feature_set "$rp2" tx-gso-list off
-+
-+	# Let GRO hold packets for 1 ms after a NAPI poll: veth polls for each
-+	# packet that mausezahn sends.
-+	defer eval "echo $(< "$flush_timeout") > $flush_timeout"
-+	echo 1000000 > "$flush_timeout"
-+}
-+
-+setup_prepare()
-+{
-+	h1=${NETIFS[p1]}
-+	rp1=${NETIFS[p2]}
-+
-+	rp2=${NETIFS[p3]}
-+	h2=${NETIFS[p4]}
-+
-+	# shellcheck disable=SC2119 # The ports of the test are enough.
-+	adf_mcd_start || exit "$EXIT_STATUS"
-+
-+	adf_vrf_prepare
-+	adf_simple_if_init "$h1" 192.0.2.2/28 2001:db8:1::2/64
-+	adf_simple_if_init "$h2" 198.51.100.2/28 2001:db8:2::2/64
-+	router_create
-+	adf_forwarding_enable
-+}
-+
-+fraglist_ttl_check()
-+{
-+	local proto=$1; shift
-+	local dip=$1; shift
-+	local desc=$1; shift
-+	local chained single good bad
-+
-+	RET=0
-+
-+	tc qdisc add dev "$rp2" clsact
-+	defer tc qdisc del dev "$rp2" clsact
-+	tc qdisc add dev "$h2" clsact
-+	defer tc qdisc del dev "$h2" clsact
-+
-+	# Count what the stack sends to H2, in segments: rule 101 the packets
-+	# that GRO built, as only these are longer than the MTU, and rule 102
-+	# all others.
-+	tc filter add dev "$rp2" egress protocol "$proto" pref 1 \
-+		basic match "meta(pkt_len gt 1500)" action goto chain 1
-+	tc filter add dev "$rp2" egress protocol "$proto" chain 1 handle 101 \
-+		flower skip_hw dst_ip "$dip" ip_proto udp dst_port "$PORT" \
-+		action pass
-+	tc filter add dev "$rp2" egress protocol "$proto" pref 2 handle 102 \
-+		flower skip_hw dst_ip "$dip" ip_proto udp dst_port "$PORT" \
-+		action pass
-+
-+	# Packets that reach H2 with the forwarded TTL, and all others.
-+	tc filter add dev "$h2" ingress protocol "$proto" pref 1 handle 103 \
-+		flower dst_ip "$dip" ip_proto udp dst_port "$PORT" \
-+		ip_ttl $((TTL - 1)) action drop
-+	tc filter add dev "$h2" ingress protocol "$proto" pref 2 handle 104 \
-+		flower dst_ip "$dip" ip_proto udp dst_port "$PORT" action drop
-+
-+	"$@"
-+	check_err $? "Could not send the packets"
-+	sleep 1
-+
-+	chained=$(tc_rule_handle_stats_get "dev $rp2 egress chain 1" 101)
-+	single=$(tc_rule_handle_stats_get "dev $rp2 egress pref 2" 102)
-+	good=$(tc_rule_handle_stats_get "dev $h2 ingress" 103)
-+	bad=$(tc_rule_handle_stats_get "dev $h2 ingress" 104)
-+
-+	if ((chained + single < good + bad)); then
-+		log_test_skip "fraglist GRO forwarding: $desc" \
-+			"forwarded in hardware"
-+		return
-+	fi
-+
-+	((good + bad > 0))
-+	check_err $? "No packet reached H2"
-+	((chained > 0))
-+	check_err $? "The router forwarded no fraglist GRO packet"
-+	((bad == 0))
-+	check_err $? "$bad of $((good + bad)) packets have the wrong TTL"
-+
-+	log_test "fraglist GRO forwarding: $desc"
-+}
-+
-+send_ipv4()
-+{
-+	local dmac=$1; shift
-+	local sip=$1; shift
-+	local dip=$1; shift
-+
-+	$MZ "$h1" -c "$PKTS" -d 0 -p 1000 -a own -b "$dmac" \
-+		-A "$sip" -B "$dip" -t udp "ttl=$TTL,sp=4000,dp=$PORT" -q
-+}
-+
-+# mausezahn sends IPv6 UDP packets with a checksum of 0, which GRO does not
-+# take, hence the UDP header and 1000 bytes of data as a payload.
-+send_ipv6()
-+{
-+	local dmac=$1; shift
-+	local sip=$1; shift
-+	local dip=$1; shift
-+	local udp len pseudohdr checksum
-+
-+	len=$(u16_to_bytes 1008)
-+	udp="$(u16_to_bytes 4000):$(u16_to_bytes "$PORT"):$len:CHECKSUM"
-+	udp="$udp$(printf ':00%.0s' $(seq 1000))"
-+	pseudohdr="$(ipv6_to_bytes "$sip"):$(ipv6_to_bytes "$dip"):$len:00:11:"
-+	checksum=$(payload_template_calc_checksum "$pseudohdr$udp")
-+
-+	$MZ -6 "$h1" -c "$PKTS" -d 0 -a own -b "$dmac" -A "$sip" -B "$dip" -q \
-+		-t ip "hop=$TTL,next=17,p=$(payload_template_expand_checksum \
-+					    "$udp" "$checksum")"
-+}
-+
-+ipv4_unicast()
-+{
-+	fraglist_ttl_check ip 198.51.100.2 "IPv4 unicast" \
-+		send_ipv4 "$(mac_get "$rp1")" 192.0.2.2 198.51.100.2
-+}
-+
-+ipv6_unicast()
-+{
-+	fraglist_ttl_check ipv6 2001:db8:2::2 "IPv6 unicast" \
-+		send_ipv6 "$(mac_get "$rp1")" 2001:db8:1::2 2001:db8:2::2
-+}
-+
-+ipv4_mcast()
-+{
-+	mc_cli add "$rp1" 192.0.2.2 225.1.2.3 "$rp2"
-+	defer mc_cli remove "$rp1" 192.0.2.2 225.1.2.3 "$rp2"
-+
-+	fraglist_ttl_check ip 225.1.2.3 "IPv4 multicast" \
-+		send_ipv4 01:00:5e:01:02:03 192.0.2.2 225.1.2.3
-+}
-+
-+ipv6_mcast()
-+{
-+	mc_cli add "$rp1" 2001:db8:1::2 ff0e::3 "$rp2"
-+	defer mc_cli remove "$rp1" 2001:db8:1::2 ff0e::3 "$rp2"
-+
-+	fraglist_ttl_check ipv6 ff0e::3 "IPv6 multicast" \
-+		send_ipv6 33:33:00:00:00:03 2001:db8:1::2 ff0e::3
-+}
-+
-+trap cleanup EXIT
-+
-+setup_prepare
-+setup_wait
-+
-+tests_run
-+
-+exit "$EXIT_STATUS"
--- 
-2.53.0
+So I would assume it is on its track to upstream. And the linux-stable robot
+will backport to 7.1+ as stated in commit message.
 
+--
+Gris Ge
+
+--ICa7CxnvZAbNmUVK
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEESP1vrlFad7SENoIch4lWe4cVzrwFAmsya8IACgkQh4lWe4cV
+zrxaxRAA3uFdVt2ExYioxTfoPBVX/+k63AMTJqC6NeyhnvQM/qNzEKI8fjjsRMYt
+j0fZJuD1JNQbl4fwX0HtZJ5tiil2L50PXwcwOQnvEKxvyaHtdlDv2CeJzZr1Ehm9
+G1eganqPCXVyctQTzhZCn4lKNkHp8tyLGludlQKkrnRWoQdyiW/P5e6/mmAYksoV
+ocA9eFK6qbKZlu96z51zmYQiSa0fqUUelmXBPcYJaON7dbfqIcoi7sme7E7v75us
+xXWIU3eoEubBNI+141SJVwCggXJJ9zui9FxGTtWbd2JK/4AGl3Ow9yJ9L5eoOfVu
+RAJv6LsO/eebCfNRdLS9qX3KphNmXgUY2xxSPVhzCoKemB8fbk8Ok76EvuutFEps
+LXrfVg2j5Z0z3xLFt6WGZK6+OLxaBrqLrF3+iRoaGiBqavjsLsfe2SnwqMPkZZBp
+y18/1NEkwLjKveBCV06cAH0rApW8ohdTxgtn8nbz3FvQ+54fd0z8jxm9WdQsN5jM
+FhfUyWQ6MTcyYEJbvigrS0z03lG7d0OcNCed1hgT519VjwDaqAOg7u7GRn54z+aj
+vQEeKNe8PAbwolzIU2YtKs1ppSQl6s5hfnuvZP/ArA1kQEWr5biDfJYLrulfstSo
+qfLIWz3BK1EOao21tOLrVFhSu1BbD0FO0ycxIvR6kZbt0+B6TjQ=
+=2XNJ
+-----END PGP SIGNATURE-----
+
+--ICa7CxnvZAbNmUVK--
