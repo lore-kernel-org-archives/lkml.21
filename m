@@ -1,85 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500552;
-	b=CYBvlU6MY3e3qjwzXVlROLkKFs+93WYGSzgXf8izw7PNjP68Irk3UVE/WCXurbmYRU4o
-	 Yr73zQxVTWUQyzQBB2qseN6Re+hQT/0P+qyktNJCBS5I1aUkxgTJdBYgsD9P2sKJkrD9L
-	 kqJYefUf822Hw+Gfe+SrcJHDiVpEU0g30SwlyPNCsY+TdRnrvkC+cdF726Myx7OQmlN49
-	 lNp31QtUba1Se0Se1BUxbMqtsomnUdjMk6GQFy0queJRUzc+Wbw0Gz6DlZVXjnae6Rsqz
-	 KIJlLWgKFdky9ZnOdq9jewdmf1SaM1GQEvx8PeZxoGhY0qVHU4L9Pz385OKZKV8kckw==
+	t=1798500608;
+	b=fg+H/1eS+Hp1EkqlnZoLkxfupah2Xlp95oWc9mxdsFEyOYTqX7PBmjBtRcQCAuzZZm9I
+	 7jhHb/RvG7ePHohyPuK+d6Ugv7qCwjiBGLxWJd/5w8Y3gRVVGGgq3+ipahJBsCatVRywt
+	 Pb7HMXrOJ0ip2Xh/q2fSXVUg3XJ0TvJ8DCmENJ01aMzK4fhPqM9iVqT8t3J+azrhGNDZz
+	 AfbH31dM0jqO12roW33v6yUsuZ4kJWJT8KOOOuHpnpSyNOwm56bvxm0Lyl7XxbpVa0fKl
+	 wwJTSoLP3fKH5/Dc7sg4sXAHz2oRyFTbZWvd1e3RbBWiMNyHRFroDRXSuevyFeD8nRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500552;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=P/RAy1NR5ySeAOlJ1DZi951UQ0PuUzEQcqd9GiNzsBk=;
-	b=0IVwiP9L0dkwwydgQsosD/q2cUBIwHFuHP5QOE7i+D/hoN0w/cQPs0hXQTr/E3vhWfD4
-	 5jZWwaEcE9ZAER66Ifj5hNn60/c+jj0ALeiLvtt8HfE3IEHx7Xs8/M7kBNAKM7DaNg63l
-	 /gJs6a76m9OweQr5BAV8Y+K6sRTU0pugR512WSKKLi98FIVQmWmggdp2oKiiDTo92CXSC
-	 xnbotJbYyU4+VlgPHKmlas8WhZuDcBQRGZXZfdfbaIDqIQ0H4sTbDtVvujpBRpxHsh+6+
-	 LEDafC4Cz8M1pLUMK5KlAepEAVHaElyCiIA6Af0I2covv0rQd/0LYeUtNg8m+UK+htw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500608;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=agyPhuZP4RzERm9UVVu9qgBpACnpQlRi33PaGocnvlk=;
+	b=dQkyWX051IM37PwkfvrPyCvs0IE7zk7TEQyeCj9zWnfnbNDI4w8Zin5JL485jv3vGQ/W
+	 4Weg09St7L5su1Z32WrF7zZbzzo7elCrdwwutkm045clfvMbZzbQPV89gscyU5Y6kFCSw
+	 dpa4YpiAuXEq5+QhgcNv3EoPrx9HUJ6+Mm8lo69P5kx9gr7XKpH/lv86a0ZuVHB8XSw9Z
+	 P7tdIp4WE5I7axe09Xuyczp2zWI4KdxhGbwkzw6Bh7wOQI4xdLplMu+nwvz7vEB3X7vSF
+	 gpTEpzxjlWi1YBQ4H5zlR9t4JkrYmQXgr4B0VSHEubUwRRzXxmQ8wngMAw64abRnFBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBaI1pjI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lu2f/5PL";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3966606A335;
-	Mon, 28 Dec 2026 23:29:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7FD606A68B;
+	Mon, 28 Dec 2026 23:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBaI1pjI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D3B51F000DC;
-	Mon, 28 Dec 2026 23:29:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lu2f/5PL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D44C1F000DB;
+	Mon, 28 Dec 2026 23:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798500552;
-	bh=P/RAy1NR5ySeAOlJ1DZi951UQ0PuUzEQcqd9GiNzsBk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TBaI1pjIaPvyHk2u6bjz3g6GZgbmY15WWZDzswPVQ8+eUMs1E+MP8yMNohJX9FxE8
-	 W9yCFvfVj3tcTGHZ1kQfyXCrW7nv3FvrIOtZFmk8GrMdwDYmrGKwM40PZ8b218hjkG
-	 bwSMjsupqptESN+cKEcjxvL8Sa0ugO57qSEzsfyqeMgsR3mSKpCjl772E7/h14mz3K
-	 P0sIbJv2Dn89x09y+C3ISPzqcSf6vot1mNlL1J8CYREs2Jp0gleuCwb4g/e+jfNhcf
-	 L2Vzu3xmwBW+ZB3+Dr2sPHHOgO058eFieMYF5e78Nm7+1YnmpmoNWGmtpWwSiLPods
-	 Kt8HG4K44iVmA==
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 7021F198003A;
-	Mon, 28 Dec 2026 18:29:07 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Mon, 28 Dec 2026 18:29:09 -0500
-X-ME-Sender: <xms:wvAya_3VF5l5yENQwgB0zxqH9FwsvVpacixFcQkcC7msKPfOrEMi5w>
-    <xme:wvAya7kac3TKh2AlLGJqAODXfSpOw9yWYG2oHL7klTN8sFMCnFOWnuaAKttixz9Eq
-    BNDN2NrnrWeAqxz-Njm_XX0e0WaONh8gZP1sfNFXAgVyhVGK9vEUrU>
-X-ME-Received: <xmr:wvAya7-sBRp3JEWrGnKEdithRDq9wTgm1F4bWmsY22iROaFVyYFHbXg66Q>
-X-ME-Proxy-Cause: dmFkZTEepQDmn/p0jQGM8AdYwTOKHQgMBL2/xkdmgGj6AVSaTFO8cBQvFPJKKI48xof3p5
-    C0w4Zbe6lBs45Qqt+UDWOjLcncv0vywxmyaP6iR+VV2ROnnNOUg2SWZmwvrIazmox27fD0
-    AdcebtXc0TMYivsCU53eVEFs1wbRDMJXjmpcCRfdvJaU2rAUhvJIlZWBdz6IyflX8YcyIV
-    R2da0TipEQeUibSeM1t3XkpCzfF4cQsFJKwk1aywwdxHeBKE6mxFQ25ZVexvVn6d1VqPML
-    I7Fs0KLbhGpBlRCFxqAY+bteYpHqQO1UyHu+r9pmjONUlc6KCVWsiBq1tgPMvDpCLjk/O6
-    xZmO6qC2Ne5dqMdvjf8edaMl23TjMphVWQ4D0I7CPoIV+Z+TqfNM7/B9Mz820v4pclxrpn
-    DgQGHEVfjKx/L8WB/ysBGiTJn9wEmcq2GOy/yPBvisvzT7vLshOhRB2yyW2ncsuOQSlO8F
-    R2yyvspK0ez3ZLBO+MiYixR6F051/iUa+nC7Z9hykmh+OGj9pvy4RoRln24ZsL+qKMTGSi
-    oIAbPhcOq/E6Z7j/wQxyw+TlcgEbsC2qEQujx1rkdla1hAmPjMLPJpKD1GDEE6nEcDej5l
-    O28xa2J9pWuilL+BZLxEOYaaTgkBBdBTzGreL+Khmni3tDUdgJxuO2APaNaA
-X-ME-Proxy: <xmx:wvAyayEPI66DpqnNwmR7r2uywiVRNFeb5cxCpcjeAG0kvE4dXkVkXg>
-    <xmx:wvAya0mYytD_JYxKNzAlw9TSx1pw6MEEOIFFWV8RL_SLXjmlPFXQiw>
-    <xmx:wvAyaxcoAOqld9skpxcx3xJP299YJpi_Xxrv1jlRVEQ3rG0BIinnWQ>
-    <xmx:wvAya6BNgnwvi76zgJeLH87vI4KYtyjufEfBU6BowZx-OWWtzXejeQ>
-    <xmx:w_Aya4yZ4DaNGwsgxI6ikdaiNnkeeJyjJ6Q0pbT1eVsDrTr6x743obZ0>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 28 Dec 2026 18:29:06 -0500 (EST)
-Date: Mon, 28 Dec 2026 15:29:05 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Chao Gao <chao.gao@intel.com>
-Cc: x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, yilun.xu@linux.intel.com, binbin.wu@linux.intel.com, 
-	tony.lindgren@linux.intel.com, rick.p.edgecombe@intel.com, nik.borisov@suse.com, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, "H. Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH v5 00/11] TDX: Stop auto-generating the global metadata
- code
-Message-ID: <azLwYytvi7gcgCn3@shutemov.name>
-References: <20261218084334.21974-1-chao.gao@intel.com>
+	s=k20260515; t=1798500608;
+	bh=agyPhuZP4RzERm9UVVu9qgBpACnpQlRi33PaGocnvlk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=lu2f/5PLWZcKnSMrZSqaBELtA4bvtcVvW3o2HTDVCsHvAhpUZ5fa9qdGASIjqoEm6
+	 JX8kswDivxOn/dGuxu3Z183KOx6l7q4X9vcrTgbJ4UwVUH6UtTJpEJlaeP5djg3lSl
+	 wJhZPcFCvqNhgVoH7l9rzlq7OkjDPKWTaKiM2jdMRg2n3GDu7hvNZbRKbNIz0/X35w
+	 k+gbkWg5DM5ZH/UzlenPNYLSb6iutYETreXEivN3ITx2CwOZwcVH6Ms2GwLWWNx2mN
+	 F0xURKIoouFCHInfcu+85EStaIubjJFzTE/SsSwmbYi9PZbIchAvQ45YbICsh26GFC
+	 M4U99moW3TtXw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3F27393106A;
+	Mon, 28 Dec 2026 23:30:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,16 +53,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218084334.21974-1-chao.gao@intel.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] mptcp: use refcount_inc_not_zero_acquire() in
+ token
+ lookups
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179850060654.2062503.7309398073027083410.git-patchwork-notify@kernel.org>
+Date: Mon, 28 Dec 2026 23:30:06 +0000
+References: <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+In-Reply-To: <179790806013.1290947.14951420235894334852@otcaix.iscas.ac.cn>
+To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+Cc: martineau@kernel.org, matttbe@kernel.org, geliang@kernel.org,
+ mptcp@lists.linux.dev, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-On Fri, Dec 18, 2026 at 12:43:04AM -0800, Chao Gao wrote:
-> This series cleans up the TDX global metadata code.
+Hello:
 
-Looks sane to me.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+On Tue, 22 Dec 2026 02:54:20 +0000 you wrote:
+> mptcp_token_get_sock() and mptcp_token_iter_next() call
+> refcount_inc_not_zero() and immediately inspect socket fields such as
+> msk->token and sock_net(sk). Using refcount_inc_not_zero_acquire()
+> expresses the required acquire ordering before reading those fields.
+> 
+> Found by static analysis and manual code review. Not triggered at
+> runtime and not tested on weakly ordered hardware.
+> 
+> [...]
 
+Here is the summary with links:
+  - [net,v2] mptcp: use refcount_inc_not_zero_acquire() in token lookups
+    https://git.kernel.org/netdev/net/c/363daf2fa569
+
+You are awesome, thank you!
 -- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
