@@ -1,94 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.56
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798435902;
-	b=tYhcglU7jR4Qnc1vc72O75JPBuKduJPrcyDD3W0eTrzrpI93peUQdAuXZzs8yNYS3J1e
-	 njycdsLT+F8tt4LqatCansNeyGd9n+CrReSsp9ib64lSVIVzlVqAP1G0SClvsLnuAWPVi
-	 q5pk8RPXtHOlQyCa7UC88zo5Kx6E+ZE8aFYA5TKlAv7TUr8yOV1IbAcGEn8sqVbQ4au3S
-	 dE8E0MXMgmOvRpZeawwrtYJfOXx9fNrl9OV6biVDtwLJSBRZJh4rvfGosRbj4OUW4J4qc
-	 Z+2OTXtD54qzTC6HCBEKdNQ8mK2iK+hmHzVtHr2m997S6Mi8HWnZQNnz8f3UzNK7hKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798435902;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LJPeRoepdRsqsHoABORyzFBCrGhQYMnkRjLYm5s4YdQ=;
-	b=mJXQoQOl+fo28++Ucn+Vox5tdLGdoi0RVfmdyGqUJRjI5D+AT9ee2r7YvKeIDnK6mN6O
-	 YP83bsXDXFa1yteu4y3gPLUlX2DvId/aLg4/x6YjCvUKmqvC9VV47QyLBynj7mJPjtdL6
-	 qjp1wRmYq/WjtfqU0/PqUENl2+WcLGeo+G4QP8ARNmdCVG7sSjlMni7QLvkkEdHLdetMN
-	 IAPq4bDSKx25GlKj9kOq/QhWZ3kXm/3BfrJ43MZQ630LWkOoU2T6+FYxyju2p7lDftCDx
-	 DNSaDKkThAkqQeqCKbjYO5wWiPTY0LAZYg3ZjSjeK4PB26vzzwv7bBkvVyZDaK4HmsQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PeM6Bqg9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.56
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013056.outbound.protection.outlook.com [40.107.201.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798436128;
+	b=TrnfyNVWYkBaEvOyAOglz4rYTzeTboXC9VtaTcAIcALY/mGGwGXE0XAWaaY9ggVIkn4g
+	 558BGtFdAc5QRkMdfqj1rfcdSZpzvAWqUyrjqwUEiUwPV50sShb6hG37Icmdi67JuaZ1W
+	 Bb/EYPGY3xv/enVTPkN7tHalr7txveHbKbLzLAJ50vQzYv5KcvYmSiJs7giuxWiMN1srR
+	 ayC2iKSqTSU3aLJbkEG0wgbMcAxlmm/EKECdH04gmTjOZWkqkGkHYEK7RQhXc/y6iWSGd
+	 YIZY+gYcVXL+LgCMtT2/VXKURcfjgY4TIdaiEXv3gsL6kilS5P5SVf2gdAZVHYSgkkw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798436128;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=C4opZyDgwTuhicSzWS/ctGdkDJBV0RQR3wlmFnyJu7g=;
+	b=NqtOF8McLYa5fIw3PCWhAtHah3zK2MyyzX6HygkQe52DBE7qjxPiPCwNiVofyK6S/MfZ
+	 0S1yICwiBq5BNyH54niMUxh61lJXIDC6/9VXa/3/1dwSQBm2R4pD7s9D2LHZU+bUas4FC
+	 7mgR6HS3TN//WZ5ZJOSPER2zh2A/lOn8QHTZi2JglHvuIje2OOVsASkx2lw8erPXJzE2d
+	 74XjP3IJfs0ixBABh1rQFX71CTRCsLXpi/J7PzD8AgCRkOiMNmh9NZM0cBu7I/PZZnbSH
+	 lTdik52apS+mFV628mwOLvCoddVJ+dOKURdsJHjw+OH2pRt+TjOTqqpitTS3TxzwwTw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T8cXnwEd;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YUceuuHQ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA0C1606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:31:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA0C1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC37E606A684
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:35:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC37E606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PeM6Bqg9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZN7ln2ADqppdPfGC+UutN4aDuHWoe8J+mmqiy9+kpMwpXeZq6NI2q/1CI5B4b4uHpP+py+9LpkSZzZlz+ApxmWfp1rtxLRrYqv6LVP0Kr59IvSNz1CLz0V34vmvw4a9QqtDWcj9+BN1dhD9nDwhs5d+q1TE1i0bs4dktfpzJZIEmoiJOt2/pHAujmSSh22zgQQSwpWRF1S60Nk/3HrJV/fk07zdcpbYrTgvQKqSeZCbXZ09WnXuOy5GAzfIwfQJhl46/BVfKm9NMncronYZqmpw//lYswfLDrrVU1nuYcuofgS/V1Baplu7a0XM4BAMoDjw+Ed5k6FIzmzMuMklVmw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LJPeRoepdRsqsHoABORyzFBCrGhQYMnkRjLYm5s4YdQ=;
- b=t/OpfTWZ71fd9paO/o+4ALNSZyFF+0CUpoTN+hFVUb16NbipdLhLwdDtDZ/bxkydqgnmR+jCg7dYGLcnYHkLyI+cmFop9MLVwdVt+de8+o6Vchcklqy+Mv56PrbTMFKTsoOElwtI9BfIhB0421+xQVuAIA0x80TlT2bN20DC/qJfS2uVpisNXfSnFmlHLUkJ1pWWGyXW2E3ty1j2f+KtlH4zxGAnuc24IpLqRqnof/aO+x01MmA8978YiNbsIWiWH2FPSohehxcbn0gNsiimvjHuEuavznq+uaXPC4z4d/PeI1J3WwA+gaO8ARTRv+ojXiCXfm06kym0NNN7hXjymw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LJPeRoepdRsqsHoABORyzFBCrGhQYMnkRjLYm5s4YdQ=;
- b=PeM6Bqg94Fmg2cn0uluOvl24A/IFydu07DFz0tgdsEPEJsvE1cez4Ex6So4A2uJ5KsW/BuGwqSsj6lJinCLHsf7U/QnAt+o8GL7YDN1MtlVk7qDHPn2gPOOes7sMuBZZX0csWHBkPms+v5UOMruVUqnxJL5zztXZ11kGCeClGHD06BQNsxgok8gF8Z8kz38yZkFyHJl0rgdCCobNoMFclQ4Trn1RF3jfgRIl1OgSProf9txPyQBjC6wlhOEUyx+mS1mM7UzjopRqw1CDZF+asDgJDsyCIYbnOvoqXLcahspRjzBN63Nqcf7bhqblMw3NkJcTTcPQVyCbqE7I7/cZHA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5705.namprd12.prod.outlook.com (2603:10b6:208:384::5)
- by CY5PR12MB6477.namprd12.prod.outlook.com (2603:10b6:930:36::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.13; Mon, 28 Dec
- 2026 05:31:38 +0000
-Received: from BL1PR12MB5705.namprd12.prod.outlook.com
- ([fe80::9f7b:f445:12f2:f2b4]) by BL1PR12MB5705.namprd12.prod.outlook.com
- ([fe80::9f7b:f445:12f2:f2b4%7]) with mapi id 15.21.0755.011; Mon, 28 Dec 2026
- 05:31:38 +0000
-Date: Mon, 28 Dec 2026 00:31:36 -0500
-From: Yury Norov <ynorov@nvidia.com>
-To: Alessio Maroni <alessiomaroni0@gmail.com>
-Cc: yury.norov@gmail.com, akpm@linux-foundation.org, david@kernel.org,
-	mst@redhat.com, jasowang@redhat.com, eperezma@redhat.com,
-	linux-kernel@vger.kernel.org, virtualization@lists.linux.dev
-Subject: Re: [PATCH v6 1/2] bitmap: add bitmap_empty_from() and
- bitmap_full_from()
-Message-ID: <azH0OE_0QEitcWjn@yury>
-References: <20261227180344.65232-1-alessiomaroni0@gmail.com>
- <20261227180344.65232-2-alessiomaroni0@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227180344.65232-2-alessiomaroni0@gmail.com>
-X-ClientProxiedBy: BN9P220CA0005.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:408:13e::10) To BL1PR12MB5705.namprd12.prod.outlook.com
- (2603:10b6:208:384::5)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T8cXnwEd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YUceuuHQ
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3pKKT1583447
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:35:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=C4opZyDgwTuhicSzWS/ctG
+	dkDJBV0RQR3wlmFnyJu7g=; b=T8cXnwEdS2LADolSaQYmAD0OrT7vQdJKq5UAOe
+	cumWjRMWf3i9+GL0sAfUT+jt4HbZmHOFXUTuJrMT/qLHgBdllcdioqm+9dFDdKBG
+	oqA/5nZ5D4pj0ex3knUZlHntr2qSVARIMrDRxsIEE9HXnUY4oP3B5t3VM/JDVw8/
+	eRo4jJNvBBMtLdveJxDKqs3Xv+wkyWlGEcHXyyiwhtXcEuNJWbnC+tZlde2l/gRL
+	fYIelMZinK8zMZJkRNHPrIlvS81doVn3wsqBV/GR75DLxRX6KHhlbNKxZW8HGG5g
+	z/zMZ+spK2/43zPHa2OFjTpCKVXLoanjr2y0PU6lZw32VKSg==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5y7m143-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:35:25 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f82fc81085so1927155ad.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 21:35:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798436125; x=1799040925; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=C4opZyDgwTuhicSzWS/ctGdkDJBV0RQR3wlmFnyJu7g=;
+        b=YUceuuHQVbmZl6CpcHk2Dx42S95LQBi6YXu8D4z8NvmXtAbS7DM1qy2nRPTYnM1vJb
+         QIsbhrbKsmyJ+dP+dic0KU6+BcOjzwp/JsftLAluysAd+UwHseRqAfKiIO7NlP+7F8FO
+         KI8HLvw+mbgdtkLSspwKDXGsZ17J7DuMOzVvosI/IQ0Z3Fi/OESBWrOeEpK7kQ/Ad2/K
+         PGCJeWR4PT/aXmimalWYIUB/kQ85HJJKXwfp4zZ9OVQk3W5PejIX0mfq0ax8KF/axXta
+         1RB9pb7iysRsKaWNePGOkC+ABFnNinq2PnzZhGS7KLOCieKpIMyx5LjVloOsWO4S6NIB
+         LQAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798436125; x=1799040925;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=C4opZyDgwTuhicSzWS/ctGdkDJBV0RQR3wlmFnyJu7g=;
+        b=wAmV5zdann30UA94l/tdDzGeUTWyE50A0cC7CgdO+aqFUlfY9XO17WFSlAYjfkIjFK
+         Us6iNztmnhdMCC9Je5/5JzjvnRcTTlVcPbqjQ2v7XykSxx8V6qGZm94IRtxbWyRjOJfh
+         wjQd68TKn5qX9+SJPesll8W34ZnKuesGn7mRH6cJlcoKAoVhlTcYTGS52zI5rPVj2W4j
+         a2OqPm6qAdwOn0YgvC+9qE/ZPlBsuKi0Ou/aZIyNPe22ohI6cH57zRDkflqLFXQtx4v1
+         Qlk8L99Fg03aXBQEeDwF0tpWbGne1AxoyTdk9yl/Ju8M+yYYqWR8G+v+SKuZ100zDcgA
+         TpXQ==
+X-Forwarded-Encrypted: i=1; AL+hErFykii9Ux1YmbFEOKM9W+dPqw1qIgHXIXlHry1DI/9P99TvSNlTBtOzs/oNaJL+ReaAiPNmMp8hJJscyP0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGZ/R9AkAws7b8NnCGyH2vm044maIv8KO0SyYi2dXsj1maQ4nSi
+	+sJx7BNICFulv2JtaVz3XLdtKfPcAckjY7TzdWLn7Mi4dY4WvbVS8FHoy1pIpSRI8XPHsxiT9Xl
+	WaVnuW0twA7I5kaogfibK8Ugomlg6z/CZs9sOlubnHEDaM74Fsmrwnr2zl3qQNfiMlxE=
+X-Gm-Gg: AZFdTZcnJ3+cDffzCKdvFtt540G0O8yXvqNXSrkA4HXc0JxfoClqM5rv3t3kb4B8Yy9
+	spzj9hQmuxLEvN7N98ZtWouwIENX2zvDrKv5zyQUR7Ilo4fyKSC4VqnBtf8rriSEGMm4CHGRCq/
+	nyswrl4Jsnoi7JTLZ1o9rB+jlBzKvx736b0vs9gmmbXB5ydrwGBg6e6+UiuXuQDNXNHGcvv78os
+	oOcxKQqP0UyJdgah8CMZI70dSI8bm0N8fufZJJH6OgL8iar8HQSMC4A19mBmfKqCTHh0fFfC1Jy
+	ZFC4tvDiGD2eSdqIGvL+F8In1UK+dODu0CqQ0B8XrlvNhSU2Ua1mosV4frYWANCSG5/UjRLfJ2R
+	xFKZQTgYA4W68+9ApJpp8iUUKpBRHG755YbOMlTepX/eKQLpHHdQ8BxxQFkwrd+iW6Q12/yV7sK
+	qYV2mUcowoWPm4C18=
+X-Received: by 2002:a17:90a:d888:b0:3bc:a2c:c84b with SMTP id 98e67ed59e1d1-3bc0a2cc9ecmr5871444a91.33.1798436124039;
+        Sun, 27 Dec 2026 21:35:24 -0800 (PST)
+X-Received: by 2002:a17:90a:d888:b0:3bc:a2c:c84b with SMTP id 98e67ed59e1d1-3bc0a2cc9ecmr5871425a91.33.1798436123423;
+        Sun, 27 Dec 2026 21:35:23 -0800 (PST)
+Received: from hu-ekangupt-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm35444728a91.4.2026.12.27.21.35.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 21:35:22 -0800 (PST)
+From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Subject: [PATCH v5 00/26] accel/qda: Qualcomm DSP Accelerator driver
+Date: Mon, 28 Dec 2026 11:04:31 +0530
+Message-Id: <20261228-qda-v2-v5-0-dedb074068b7@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,277 +115,416 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5705:EE_|CY5PR12MB6477:EE_
-X-MS-Office365-Filtering-Correlation-Id: 320d6b57-bcee-47c9-b1fa-08df64a3d858
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|1800799024|23010399003|366016|376014|18002099003|22082099003|10067099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|261026121527099003|261022105027099003|261028144727099003|261026140227099003|6133799003|56012099006|4143699003|11063799006|5023799004|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	Jr2yON86H2eYNIbjyAu5E2fhV+dy6QXM7BAYq4aMoYX8i8orbp9gks37B3CP09hcdhp2s51KYO4pt1x98WHCGL2Teo/vb7FzXYzMQi5LTfZlM5wX3r4OmXtEFFc/lxLnXjGyHuGSdo63szjiRHWmltsJcBLa+W1bWYzSljWTQOAkWDTXDX8gE7sNNqxWSOiWW5tOsItXpAj+HmenhzgL/hZfLFI9quhJW2cv3OzVAxWe3KdlgKpOTHJWp2t0z61/Dxhf+0/SIBimSpWgDZXC438arTYuciOi0jMFmyPUg226mM0QnNKOvagev6Apv+7/F5O6NbGjYdQiw+piKtEJ/vdKrkX6PL2wFw4WpmS4nHkJlTm9/IeKXWmK24RYcsNFhTi8iIDOTiiYx7Z/8RYylJqdx+gjI3fYBHElPot9WZTefMxChGapohRYicMtSUK1UW0/fl0/PB/zq0UUjPRIcynL7RGY7R9nyOrBdNdbLCnMDFvO5Q2LYbs63t305nvP7+gEl3h5OsrCfPseJfE/IS2JsmGqN1J1aJJaaVFKOERXcJlROoYAXZnFCwYpG7Oaeg9NMmDtmKi+yebe75QUZMcW3w2Bqo0KBtiwzsgtNRd/xD/cYSaQmk/Ho7S3LCG1lKD0w6VUMpM0RDkz+HIA6oh9DBf3TtcWcWOqyD6qSgo=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5705.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(1800799024)(23010399003)(366016)(376014)(18002099003)(22082099003)(10067099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026121527099003)(261022105027099003)(261028144727099003)(261026140227099003)(6133799003)(56012099006)(4143699003)(11063799006)(5023799004)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?2J1oRbyPLqEpMAUW5O+NY59EXZnhtfCJ3UmhSExhSZFq2Al6Hawr28YyUFAK?=
- =?us-ascii?Q?CPMLDjbcZNqY/jvc85NvTUJZYBWdojgYqYmo3K+oGQkIvjfdcMbHSTGqqydy?=
- =?us-ascii?Q?8coVuR0+9AEjbgg3EKtt8JJaLONrQ+dd5Jlm6JDXgoU5mtbz+dQiMhr+KQzO?=
- =?us-ascii?Q?8w0dvp3SrIgI/lCvZTV8VV5Vx3jTnhmjV7EbC0OyUwe8ICj3cO6Vp4/qRAx7?=
- =?us-ascii?Q?Qpo82/y5VqoAqHN75lY7hklAPRGrS5bFbdwLkT1A1nPCtZgr66NOHmxLajzn?=
- =?us-ascii?Q?zifqT3omEPf366fifpxjmjhJzRbL1xzMeVaiBb1I0IEunNWvuzutQV/JS9Py?=
- =?us-ascii?Q?sPoe9JbCsBaLmhdk+EmGkkOBaMHS7zNEumptGTe2Nyyh9Mg4Ba8ALBltr/F8?=
- =?us-ascii?Q?FTVyq3zAMoRhul8oA6+TEIigH5l07Q5GDg7/AWd3silW9JK9mhmw5LjkSRkX?=
- =?us-ascii?Q?FquC9SLPDkpd9f3lBUpvs1wI53kXlQGffaSNEXAqQU7Vuza2obG94w64VFy6?=
- =?us-ascii?Q?wWyflhAGVMcIbHs6dNNHACUyiBOIcWMewijgqG5uvfbFZXU1ZqXlGqB9Di/9?=
- =?us-ascii?Q?kbL+dkyOEfjO3EAX+orekU0x95PvjiN7IVNDWqfnYpmZWuKgw71jYo8sBTie?=
- =?us-ascii?Q?1Qii9sPFTJ47A5SezV/X3yyx8+h9NGewWS5odK7HaEnpz08ZFz8WAqw50+Re?=
- =?us-ascii?Q?NT6CQG6k0tyLBBtgYzuZtIyE6bAj3qWQUUKnTcdF8nTwKXY7DJyDHKmH5RIN?=
- =?us-ascii?Q?PAxJRjkXCmlmWDM1FQafyroGbttbIcOj+pJS2CbB6Gah1yx0lZ6iH6i3UaP+?=
- =?us-ascii?Q?nmB7OGIABhwOetQb60+pZ3geBSXt3bNr6uA2U/uIN7lOVOA3U2popxKn6sBF?=
- =?us-ascii?Q?PUty70kkdM7SgjQOcI6Z/Zb+NjsWful44Q2pMoabwUvlv+kT8Ar+/eg/uIIo?=
- =?us-ascii?Q?XhEx6fnBaT2fzt3yjn4THoh9V3KnK7vDFsQJsaoKMw0WNjUMr6P9gz1e9IfQ?=
- =?us-ascii?Q?8agnOnsaEbl5qo0+ZIXRXu+oxT6qewp5ps36jGpbXXvR66WZ5GwWIkTRhbhA?=
- =?us-ascii?Q?XYkQXUEqL4hIkvpU8aE5NFwqZwxKbTqN1Adu5ptSknATnqtbRT6c41WC/zRn?=
- =?us-ascii?Q?wswOq6j41DX8wZYa1+Jqh5N1TCO+r7NTP080uG6cbfHGh6FkH5KPsw819osF?=
- =?us-ascii?Q?HsJORQ48196Q0I6cM/F5FpOXs9o9g+BaSUUCt45b7uQS7/IkCWEUn13rovaH?=
- =?us-ascii?Q?X9bUXUIp2z9j+FGBhiiWUZYCD0Fbyrb7YuvFXEzNylORb/KLTPvvfw8BGVcb?=
- =?us-ascii?Q?cusYBUTEGIcOrUDCQT8H1ufPpWpEbqFSLhun1351gFzYdlvXn2ET8NW+wMtc?=
- =?us-ascii?Q?GdforHMcTHP5OMbUOfobfICzaCAjo586cXVBuvjUuc1X+ulBHD6AYP7TZpF/?=
- =?us-ascii?Q?9OB49ZK0ar5qMVkDZ++4pFtDQG7nNA6hrpsPFbcZ7KPZZwvvDOgzO0vaxu1p?=
- =?us-ascii?Q?NLnKVqrNscK6135qJENt+wVc2MZEEFZDKwsTatg25XfPVQFwFihfPNVDoRr8?=
- =?us-ascii?Q?GDKvDRdG/1vo/hi5ATM3enE5hnIfrIAyRolEzCAUCHHxBbNjGyows4mavAuh?=
- =?us-ascii?Q?8g8I2vtEO9pO7Xha3Cf6EfJABqtcBJKDEXobfocwWemjRbKw19igGvHtSwj4?=
- =?us-ascii?Q?FfW2SsPupso1ARbfpHVFpcd371EcmaEgjd1GiCMXhJajYM69sUeLjp6/m5+1?=
- =?us-ascii?Q?JTJ2oLOW7w=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 320d6b57-bcee-47c9-b1fa-08df64a3d858
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5705.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 05:31:38.3571
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: K475eeXucJkVOHU/W4tKGaF6xh9Mo7P/GN/IzKXXNz0UWJmEuOspMg17Z7GrjPDYVghtdWAS1uHGTNYoIl+E2Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6477
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAOf0MWsC/2WNywqDMBBFf0WybmQyxFdX/kfpIuqkptSmJiot4
+ r83sdBFC5eBC+fcWZknZ8izY7IyR4vxxt5DyQ4Ja3t1vxA3XegMAXMoRcHHTvEFeVESdkILyLB
+ iAX440ua5D53On+7n5krtFO1I9MZP1r32TwtG7m80BHheKUCqoIJO1tb7dJzVrbXDkIbD4vYiv
+ 7YQEDQZA7wsNWqUKtPQ1ONkfsxt2966T/P47wAAAA==
+X-Change-ID: 20260817-qda-v2-78e2d1f10529
+To: Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Srinivas Kandagatla <srini@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Sumit Semwal <sumits@kernel.org>,
+        =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+        Philipp Stanner <phasta@kernel.org>
+Cc: Bharath Kumar <bkumar@qti.qualcomm.com>,
+        Chenna Kesava Raju <chennak@qti.qualcomm.com>,
+        dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+        krzk@kernel.org, dmitry.baryshkov@oss.qualcomm.com,
+        andersson@kernel.org, rob.clark@oss.qualcomm.com,
+        lingtong@qti.qualcomm.com, cacar@qti.qualcomm.com,
+        sandheep@qti.qualcomm.com,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        Daniel Pereira <danielmaraboo@gmail.com>,
+        Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+        Bharath Kumar <quic_bkumar@quicinc.com>,
+        Chenna Kesava Raju <quic_chennak@quicinc.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798436112; l=16643;
+ i=ekansh.gupta@oss.qualcomm.com; s=20260223; h=from:subject:message-id;
+ bh=MDK5nOH87b5GRRPjiCAaEArKGNacLH6fBqx4zRCoimo=;
+ b=BezjC7XXkyTIga4icaEJC1GC/2zYCC6SjvbmXbo/5sF6CLfgVm+9BBp9wWKH5Glt5wWfjy8yp
+ 03v+B0JzT93B4HDyxL/SUMRk6IrVQDjYlG6Uxo5OB7Gb0gDFSWf+PFt
+X-Developer-Key: i=ekansh.gupta@oss.qualcomm.com; a=ed25519;
+ pk=n0SepARizye+pYjhjg1RA5J+Nq4+IJbyRcBybU+/ERQ=
+X-Proofpoint-GUID: aDKghhbaKhL2_N7sQCMcjTqcpBN-jP9C
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfX81LULjMNhG+K
+ hbrhDufFRt06wwYk13R6H2Crv4TFxJlGCH0tvdFXYvb3fF7elRFPQGAAHU3+yOhL/oce90fBxys
+ 7B/bYXbRDMe8TklMAhMiyM+iCfxsjG30QngpUEk+ZAR0P8gDA1f+AcprFwadYLA+OMTSLE1wqYG
+ TZWVGbqplvDAL3UgUoZWUwUuO0LJx6ODgbq1zgvlUr7ooIh/H8R0AwlthGlG+HU+a1U2hffh3X8
+ kozfTKzWPgnCSSjRqY+JLD3FPFLuYYfqtjn+ahe41otIbk3cU8uJdTljoVVvXRuEiCnbOEqbPa4
+ LfEh1hZeRvuHGdT9nOksX7x37VuCU4a40Vmuwqq38iNapHN0PU2gpKE8QB1rioDUQ3MgQNFP3FY
+ Ig9Q1UmYukJ4VAz7cxoiOBgt/0Muvs7HMwSsrctw1Ft0RVF0pQuAemnNOKGJ4woFrD2PbLh1f6o
+ l4UMK0eRvRma5J4rjWQ==
+X-Authority-Analysis: v=2.4 cv=M77YuCws c=1 sm=1 tr=0 ts=6b31f51d cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=NEAV23lmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=o1evDD71sZsmUWqdlQwA:9
+ a=QEXdDO2ut3YA:10 a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-ORIG-GUID: aDKghhbaKhL2_N7sQCMcjTqcpBN-jP9C
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfX4YEXvjgtWphd
+ iQajO3vD7TqVrdH8Kr3nFxBG788S4ZdxvqRDM8iwRP9/6ZRP4UfgBeCAOLlzgEfqogD9OWMd3xB
+ iYR8k5FCdFT09fEJhQUafjGvmTFAbRo=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 phishscore=0 lowpriorityscore=0 bulkscore=0 adultscore=0
+ impostorscore=0 spamscore=0 suspectscore=0 malwarescore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280020
 
-On Sun, Dec 27, 2026 at 07:03:43PM +0100, Alessio Maroni wrote:
-> Add bitmap_empty_from() and bitmap_full_from() to check whether all
-> bits in a specified bitmap region are respectively clear or set.
-> 
-> Remove tests for empty intervals, as start >= end is a caller error.
-> Keep exhaustive coverage of non-empty intervals.
+This series adds QDA, a DRM accel driver for the Hexagon DSPs on
+Qualcomm SoCs. It is meant to replace drivers/misc/fastrpc.c. It speaks
+the same FastRPC protocol to the same DSP firmware over the same RPMsg
+channel, and it binds the same devicetree nodes. It adds no new DT
+binding or compatible.
 
-It removes nothing from the tests. Please realize difference between
-commit message and v6 vs v5 changelog.
+Existing user space keeps working. The series also adds a separate
+module, qda_fastrpc_shim, which serves the /dev/fastrpc-* ioctl
+interface on top of QDA. A distribution can therefore switch from
+CONFIG_QCOM_FASTRPC to CONFIG_DRM_ACCEL_QDA without breaking FastRPC
+users.
 
-> Suggested-by: Yury Norov <yury.norov@gmail.com>
-> Signed-off-by: Alessio Maroni <alessiomaroni0@gmail.com>
-> ---
->  include/linux/bitmap.h | 39 ++++++++++++++++++
->  lib/test_bitmap.c      | 92 ++++++++++++++++++++++++++++++++++++++++++
->  2 files changed, 131 insertions(+)
-> 
-> diff --git a/include/linux/bitmap.h b/include/linux/bitmap.h
-> index 08de1467367e..c1c1a7cdd7ce 100644
-> --- a/include/linux/bitmap.h
-> +++ b/include/linux/bitmap.h
-> @@ -62,6 +62,8 @@ struct device;
->   *  bitmap_weight_from(src, start, end)         Hamming Weight starting from @start
->   *  bitmap_set(dst, pos, nbits)                 Set specified bit area
->   *  bitmap_clear(dst, pos, nbits)               Clear specified bit area
-> + *  bitmap_empty_from(map, start, end)          Check if all bits in [start, end) are clear
-> + *  bitmap_full_from(map, start, end)           Check if all bits in [start, end) are set
->   *  bitmap_find_next_zero_area(buf, len, pos, n, mask)  Find bit free area
->   *  bitmap_find_next_zero_area_off(buf, len, pos, n, mask, mask_off)  as above
->   *  bitmap_shift_right(dst, src, n, nbits)      *dst = *src >> n
-> @@ -576,6 +578,43 @@ void bitmap_clear(unsigned long *map, unsigned int start, unsigned int nbits)
->  		__bitmap_clear(map, start, nbits);
->  }
->  
-> +/**
-> + * bitmap_empty_from - check if all bits in a region are clear
-> + * @map: address to the bitmap memory region
-> + * @start: bit offset of the region (inclusive)
-> + * @end: end bit offset of the region (exclusive)
-> + *
-> + * Return: true if all bits in [@start, @end) are clear, false otherwise.
-> + */
-> +static __always_inline
-> +bool bitmap_empty_from(const unsigned long *map, unsigned int start,
-> +		       unsigned int end)
-> +{
-> +	if (small_const_nbits(end) && start < end)
-> +		return !(*map & GENMASK(end - 1, start));
-> +
-> +	return find_next_bit(map, end, start) >= end;
-> +}
+Why a new driver
+================
 
-You lost 1-bit optimization, I guess?
+drivers/misc/fastrpc.c predates the accel subsystem. As a miscdevice it
+implements its own buffer tracking, buffer sharing and per-process
+state, all of which DRM already provides as common, well-reviewed code.
+It keeps buffers in driver-private per-file lists, accepts raw DMA-BUF
+fds, user pointers and inline data as invocation arguments, and keys
+state on the calling process. Each of these has needed driver-specific
+fixes over time, and none of that code is shared with any other driver.
 
-Can you explain your choice of (start, end) vs (start, nbits) arguments?
-The surrounding functions use start and nbits, and my 2022 patch does it
-as well.
+Converting fastrpc.c in place was discussed on v3. The conclusion was
+to build the core cleanly on accel, and to keep the historical
+interface in a separate shim module that can later be deprecated and
+dropped.
 
-https://lore.kernel.org/all/20221028014834.572819-2-yury.norov@gmail.com/
+What moving to accel gives us
+-----------------------------
 
-In the following patch you add users that internally prefer nbits over
-end, and those are the only users of the proposed API.
+- GEM provides buffer lifetime, reference counting and per-file handle
+  tables; DMA-BUF import goes through PRIME; device registration, file
+  handling and unplug follow the accel/DRM model.
+- Every buffer argument is a (GEM handle, offset, length) triplet,
+  checked against the buffer size. The accel UAPI accepts no user
+  pointers, raw fds or inline payloads.
+- Each session gets an IOMMU context bank of its own. A buffer that
+  belongs to another session's context bank is rejected. The one
+  exception is the ADSP, which has too few banks (see patch 26).
+- No state is keyed on PID or TGID; isolation follows the open file.
+- Context IDs carry a sequence number, waits are interruptible, and a
+  DSP crash fails pending invocations with -EPIPE and later ioctls with
+  -ENODEV instead of hanging or touching freed state.
+- Both interfaces share one implementation of the protocol, buffer and
+  session logic, so a fix lands once and applies to both.
 
-If you switch to nbits, you'll simplify the inline condition, I believe,
- to:
+Backwards compatibility and the path to removing fastrpc.c
+==========================================================
 
-        if (small_const_nbits(start + nbits))
+qda_fastrpc_shim (CONFIG_DRM_ACCEL_QDA_FASTRPC_SHIM) binds to an
+auxiliary device the core creates for each DSP domain, registers the
+same /dev/fastrpc-<dsp> and /dev/fastrpc-<dsp>-secure nodes as
+fastrpc.c, with the same secure/non-secure rules, and translates the
+legacy ioctls onto QDA sessions. The core is keyed on struct
+qda_session rather than struct drm_file, so a session can exist with no
+DRM file behind it.
 
-And it will switch to inline only if both start and nbits are compile
-time variables, which is (probably) better for code generation.
+QDA and fastrpc bind the same compatibles and create the same device
+nodes, so they are mutually exclusive: QCOM_FASTRPC now depends on
+DRM_ACCEL_QDA=n (rather than !DRM_ACCEL_QDA, which would still allow
+both as modules).
 
-Anyways, the proposed functions differ from the surrounding, so please
-either explain that, or just align with the rest of the file.
+Shim coverage, against include/uapi/misc/fastrpc.h:
 
-Can you check the existing codebase against the new API? My clanker
-found bitmap_test_range_all_{set,zero} in btrfs code,
-bitmap_allocate_region() and bitmap_parse() candidates in the bitmap
-subsystem, and more candidates in arch and drivers code.
+  FASTRPC_IOCTL_ALLOC_DMA_BUFF       supported
+  FASTRPC_IOCTL_FREE_DMA_BUFF        -ENOTTY, as in fastrpc.c
+  FASTRPC_IOCTL_INVOKE               supported
+  FASTRPC_IOCTL_INIT_CREATE          supported
+  FASTRPC_IOCTL_INIT_ATTACH          supported
+  FASTRPC_IOCTL_INIT_ATTACH_SNS      supported
+  FASTRPC_IOCTL_INIT_CREATE_STATIC   supported (Audio PD)
+  FASTRPC_IOCTL_MMAP / MUNMAP        supported
+  FASTRPC_IOCTL_MEM_MAP / MEM_UNMAP  supported
+  FASTRPC_IOCTL_GET_DSP_INFO         supported
+  FASTRPC_IOCTL_SET_OPTION           supported (poll mode)
 
-I don't want you to fix every driver around, but please keep the core
-API users consistent.
+Known behavioural differences from fastrpc.c:
+- INIT_CREATE with the ELF image as a bare user pointer instead of an
+  GEM handle fails with -EOPNOTSUPP.
+- INIT_CREATE_STATIC ignores memlen; the Audio PD remote heap size
+  always comes from the devicetree.
+- Mappings are tracked per open file. MUNMAP with a length other than
+  the mapped one is refused, and so is mapping the same fd twice with
+  MEM_MAP.
+- An invocation on the reserved init handle (1) is refused with -EPERM,
+  as in fastrpc.c.
 
-Thanks,
-Yury
+Proposed plan: merge QDA together with the shim, then remove
+drivers/misc/fastrpc.c, then deprecate the shim and eventually drop it
+once user space has moved to the accel interface.
 
-> +/**
-> + * bitmap_full_from - check if all bits in a region are set
-> + * @map: address to the bitmap memory region
-> + * @start: bit offset of the region (inclusive)
-> + * @end: end bit offset of the region (exclusive)
-> + *
-> + * Return: true if all bits in [@start, @end) are set, false otherwise.
-> + */
-> +static __always_inline
-> +bool bitmap_full_from(const unsigned long *map, unsigned int start,
-> +		      unsigned int end)
-> +{
-> +	if (small_const_nbits(end) && start < end)
-> +		return (*map & GENMASK(end - 1, start)) ==
-> +			GENMASK(end - 1, start);
-> +
-> +	return find_next_zero_bit(map, end, start) >= end;
-> +}
-> +
->  static __always_inline
->  void bitmap_shift_right(unsigned long *dst, const unsigned long *src,
->  			unsigned int shift, unsigned int nbits)
-> diff --git a/lib/test_bitmap.c b/lib/test_bitmap.c
-> index ba09d057f47f..2808fbbe53d2 100644
-> --- a/lib/test_bitmap.c
-> +++ b/lib/test_bitmap.c
-> @@ -1570,6 +1570,97 @@ static void __init test_zero_nbits(void)
->  	ret = find_random_bit(NULL, 0);
->  }
->  
-> +static void __init test_bitmap_empty_full_from(void)
-> +{
-> +	DECLARE_BITMAP(bmap, 300);
-> +	unsigned int start, end, bit;
-> +	bool expected_full, expected_empty;
-> +
-> +	bitmap_zero(bmap, 300);
-> +	expect_eq_uint(true, bitmap_empty_from(bmap, 0, BITS_PER_LONG));
-> +	expect_eq_uint(false, bitmap_full_from(bmap, 0, BITS_PER_LONG));
-> +	expect_eq_uint(true, bitmap_empty_from(bmap, 8, BITS_PER_LONG));
-> +	expect_eq_uint(true, bitmap_empty_from(bmap, 0, 1));
-> +	expect_eq_uint(true, bitmap_empty_from(bmap, BITS_PER_LONG - 1, BITS_PER_LONG));
-> +
-> +	bitmap_set(bmap, 0, BITS_PER_LONG);
-> +	expect_eq_uint(true, bitmap_full_from(bmap, 0, BITS_PER_LONG));
-> +	expect_eq_uint(false, bitmap_empty_from(bmap, 0, BITS_PER_LONG));
-> +	expect_eq_uint(true, bitmap_full_from(bmap, 8, BITS_PER_LONG));
-> +	expect_eq_uint(true, bitmap_full_from(bmap, 0, 1));
-> +	expect_eq_uint(true, bitmap_full_from(bmap, BITS_PER_LONG - 1, BITS_PER_LONG));
-> +
-> +	bitmap_zero(bmap, 300);
-> +	bitmap_set(bmap, 0, 4);
-> +	bitmap_set(bmap, 12, 20);
-> +	expect_eq_uint(true, bitmap_empty_from(bmap, 4, 12));
-> +	expect_eq_uint(false, bitmap_empty_from(bmap, 3, 12));
-> +	expect_eq_uint(false, bitmap_empty_from(bmap, 4, 13));
-> +
-> +	bitmap_fill(bmap, 300);
-> +	bitmap_clear(bmap, 4, 8);
-> +	expect_eq_uint(false, bitmap_full_from(bmap, 4, 12));
-> +	expect_eq_uint(true, bitmap_full_from(bmap, 0, 4));
-> +	expect_eq_uint(true, bitmap_full_from(bmap, 12, 32));
-> +
-> +	bitmap_zero(bmap, 300);
-> +	bitmap_set(bmap, 3, 17);
-> +	bitmap_set(bmap, 60, 12);
-> +	bitmap_set(bmap, 128, BITS_PER_LONG);
-> +	bitmap_set(bmap, 255, 1);
-> +	bitmap_set(bmap, 299, 1);
-> +
-> +	expect_eq_uint(true, bitmap_full_from(bmap, 3, 4));
-> +	expect_eq_uint(false, bitmap_full_from(bmap, 2, 3));
-> +	expect_eq_uint(true, bitmap_empty_from(bmap, 2, 3));
-> +	expect_eq_uint(false, bitmap_empty_from(bmap, 3, 4));
-> +
-> +	/* Single-bit intervals beyond the first unsigned long */
-> +	expect_eq_uint(true, bitmap_empty_from(bmap, 127, 128));
-> +	expect_eq_uint(false, bitmap_empty_from(bmap, 128, 129));
-> +	expect_eq_uint(false, bitmap_full_from(bmap, 127, 128));
-> +	expect_eq_uint(true, bitmap_full_from(bmap, 128, 129));
-> +	expect_eq_uint(true, bitmap_full_from(bmap, 255, 256));
-> +	expect_eq_uint(false, bitmap_empty_from(bmap, 255, 256));
-> +	expect_eq_uint(true, bitmap_full_from(bmap, 299, 300));
-> +	expect_eq_uint(false, bitmap_empty_from(bmap, 299, 300));
-> +
-> +	expect_eq_uint(true, bitmap_full_from(bmap, 3, 20));
-> +	expect_eq_uint(false, bitmap_full_from(bmap, 3, 21));
-> +	expect_eq_uint(false, bitmap_full_from(bmap, 2, 20));
-> +	expect_eq_uint(true, bitmap_full_from(bmap, 60, 72));
-> +	expect_eq_uint(false, bitmap_full_from(bmap, 59, 72));
-> +	expect_eq_uint(false, bitmap_full_from(bmap, 60, 73));
-> +	expect_eq_uint(true, bitmap_full_from(bmap, 128, 128 + BITS_PER_LONG));
-> +	expect_eq_uint(false, bitmap_full_from(bmap, 127, 128 + BITS_PER_LONG));
-> +	expect_eq_uint(false, bitmap_full_from(bmap, 128, 129 + BITS_PER_LONG));
-> +	expect_eq_uint(true, bitmap_empty_from(bmap, 20, 60));
-> +	expect_eq_uint(true, bitmap_empty_from(bmap, 72, 128));
-> +	expect_eq_uint(true, bitmap_empty_from(bmap, 128 + BITS_PER_LONG, 255));
-> +	expect_eq_uint(false, bitmap_empty_from(bmap, 128 + BITS_PER_LONG, 256));
-> +	expect_eq_uint(true, bitmap_empty_from(bmap, 256, 299));
-> +	expect_eq_uint(false, bitmap_empty_from(bmap, 256, 300));
-> +
-> +	for (start = 0; start < 300; start++) {
-> +		for (end = start + 1; end <= 300; end++) {
-> +			expected_full = true;
-> +			expected_empty = true;
-> +
-> +			for (bit = start; bit < end; bit++) {
-> +				if (!test_bit(bit, bmap))
-> +					expected_full = false;
-> +				else
-> +					expected_empty = false;
-> +			}
-> +
-> +			expect_eq_uint(expected_full,
-> +				       bitmap_full_from(bmap, start, end));
-> +			expect_eq_uint(expected_empty,
-> +				       bitmap_empty_from(bmap, start, end));
-> +		}
-> +	}
-> +}
-> +
->  #undef TEST_BIT_LEN
->  
->  static void __init selftest(void)
-> @@ -1607,6 +1698,7 @@ static void __init selftest(void)
->  	test_for_each_set_clump8();
->  	test_for_each_set_bit_wrap();
->  	test_bitmap_find_next_zero_area_off();
-> +	test_bitmap_empty_full_from();
->  }
->  
->  KSTM_MODULE_LOADERS(test_bitmap);
-> -- 
-> 2.98.0
+How a client runs code on the DSP
+=================================
+
+Tomeu asked on v4 for every ioctl a client issues. The driver never
+takes machine code: a compute kernel is a function in a Hexagon shared
+object that the DSP loads itself. QDA carries the request to load it and
+the calls into it. In the style of the Thames example:
+
+  /* pick the node */
+  fd = open("/dev/accel/accelN");
+  QUERY(QDA_QUERY_DSP_NAME)                -> "cdsp"
+
+  /* create the DSP process from the DSP's process loader image */
+  elf = GEM_CREATE(size); mmap via GEM_MMAP_OFFSET; write image
+  REMOTE_SESSION_CREATE(elf)               /* DSP checks signature */
+
+  /* load the shared object: an ordinary invoke on remote handle 0 */
+  name = GEM_CREATE(); h = GEM_CREATE();   /* name in, handle out */
+  REMOTE_INVOKE(handle = 0, sc = OPEN(1 in, 1 out), { name, h })
+  example = *h;                            /* DSP resolved and loaded it */
+
+  /* call the function */
+  in = GEM_CREATE(); out = GEM_CREATE();   /* or PRIME_FD_TO_HANDLE */
+  write values -> in
+  REMOTE_INVOKE(handle = example, sc = SUM(1 in, 1 out), { in, out })
+  /* synchronous: returns once the DSP has replied */
+  read results from out
+
+  close(fd);                               /* releases the DSP process */
+
+There is no bind step and no job/fence: the invocation carries the SMMU
+address of each buffer it names, and the call is a synchronous remote
+procedure call. REMOTE_MMAP keeps a buffer mapped across calls when the
+DSP needs it longer than one invocation. Documentation/accel/qda/qda.rst
+has the same flow with the full argument structures.
+
+Changes in v5
+=============
+
+Process
+- Keep the change-id of v3 (20260817-qda-v2-78e2d1f10529) so that b4
+  diff and trailer tracking work from here on. v4 was posted with a new
+  one by mistake (Krzysztof).
+- Add code in its final form in the patch that introduces it, instead
+  of adding it and rewriting it a few patches later. Match data is
+  added together with its users, and comments that refer to later
+  patches are gone (Krzysztof, on 02, 03 and 16).
+- Use for_each_available_child_of_node() where the scoped variant was
+  not needed (Krzysztof).
+- QCOM_FASTRPC depends on DRM_ACCEL_QDA=n so that the two cannot both
+  be built as modules.
+
+UAPI
+- Define struct drm_qda_remote_attach with its final layout in the
+  patch that adds it, instead of growing it mid-series (Arnd).
+- DRM_IOCTL_QDA_QUERY: each query type's payload is a member of a
+  fixed-size union documented in the header, bytes the type does not
+  use must be zero, and a reserved member fixes the struct size. See
+  "Open items" for the single-ioctl question (Arnd).
+- DRM_IOCTL_QDA_REMOTE_MMAP returns a mapping handle and
+  DRM_IOCTL_QDA_REMOTE_MUNMAP takes it, so the driver does not trust
+  user space to describe a mapping it already knows. A mapping holds a
+  reference on the buffer it maps.
+- An invocation on the reserved init handle is rejected with -EPERM, on
+  both the accel UAPI and the shim. Without that, an unprivileged
+  client could send a root PD attach without going through
+  REMOTE_SESSION_ATTACH and its CAP_SYS_ADMIN check.
+- REMOTE_SESSION_CREATE rejects process attributes outside the
+  unprivileged set unless the caller has CAP_SYS_ADMIN, instead of
+  forwarding them to the DSP.
+
+Lifetime and robustness, from an internal security review reported on
+the v4 thread:
+- The DSP-crash flush no longer drops a reference it does not own: it
+  and the response handler each claim the response reference, and only
+  the winner completes the waiter (13).
+- A GEM object holds a reference on its context bank and that bank's
+  device, so freeing a buffer after the channel or the session is gone
+  no longer uses freed memory (04, 06).
+- Context banks get of_dma_configure() so that a missing SMMU defers
+  the probe instead of leaving a bank without its IOMMU domain; a bank
+  that fails otherwise is dropped and the channel comes up with the
+  rest (03).
+- DMA-handle arguments are bounds-checked like buffer arguments, and an
+  argument without a buffer no longer carries an address to the DSP
+  (12).
+- Shim MEM_MAP no longer publishes a mapping before the DSP has made
+  it, which closed a use-after-free against a concurrent MEM_UNMAP (19).
+- Teardown waits for releasing a process and removing a mapping
+  uninterruptibly, bounded by a timeout, since the memory behind them is
+  released as soon as the request returns.
+
+New
+- 26: let the ADSP share its last context bank between up to five
+  sessions. It has too few banks for the FastRPC daemons plus
+  applications; every other domain and bank stays exclusive.
+
+Documentation
+- "devicetree" spelling and an ambiguous "they" (Daniel).
+- New "Lifetime and Teardown" section stating what a buffer pins, when
+  a context bank is freed, what runs under drm_dev_enter() and the
+  unplug order.
+- The usage example now lists every ioctl a client issues, including
+  how the shared object is loaded (Tomeu).
+
+Open items
+==========
+
+- "label" (Krzysztof, on v4 21/25). QDA still reads the DSP domain from
+  "label", like fastrpc.c. "label" is a required property of
+  qcom,fastrpc.yaml and is restricted to an enum there (adsp, adsp1,
+  mdsp, sdsp, cdsp, cdsp1, ...), so the values are documented binding
+  ABI rather than free-form names, and they are also what existing user
+  space relies on to find /dev/fastrpc-<label>. The value is
+  interpreted in exactly one place, qda_rpmsg_resolve_domain() in patch
+  02, and per-domain behaviour hangs off the resulting enum. If you
+  would still rather have the domain come from somewhere else (for
+  example the compatible), please say what you would accept there; I
+  did not want to invent a new property without agreement.
+
+- One query ioctl vs. one ioctl per property (Arnd, on v4 23/25). I
+  kept a single selector-based DRM_IOCTL_QDA_QUERY and SET_OPTION, as
+  in DRM_IOCTL_AMDGPU_INFO, DRM_IOCTL_AMDXDNA_GET_INFO and
+  DRM_IOCTL_IVPU_GET_PARAM, with the payload of each selector documented
+  and a fixed struct size. Happy to split them if you still prefer that.
+
+- 64-bit offset/length in the MEM_MAP request (Konrad, on v4 17/25).
+  The UAPI offset and size are 64-bit. The wire message to the DSP keeps
+  32-bit offset and data_len because that layout is defined by the DSP
+  firmware and shared with fastrpc.c; an offset above S32_MAX is
+  rejected before the message is built, and data_len is set by the
+  driver, not by user space.
+
+Testing
+=======
+
+Tested on platforms with fastrpc_test from the open-source FastRPC
+user-space library, built with the open-source QAIC IDL compiler, both
+through the accel UAPI and, unmodified, through qda_fastrpc_shim:
+
+  fastrpc_test -d 3 -U 1 -t linux -a v68
+
+User space
+==========
+
+- FastRPC library: https://github.com/qualcomm/fastrpc
+  (accel support: https://github.com/qualcomm/fastrpc/tree/accel/staging)
+- QAIC compiler:   https://github.com/qualcomm/QAIC
+
+Patch organisation
+==================
+
+01      Documentation and MAINTAINERS
+02      Driver skeleton and RPMsg binding; QCOM_FASTRPC depends on QDA=n
+03-04   Context-bank devices and per-session assignment
+05      UAPI header and DSP name query
+06-07   GEM buffer allocation and DMA-BUF import
+08-09   Legacy ops table, auxiliary device and shim skeleton
+10-14   Invocation: contexts, RPMsg send and receive, argument packing,
+        invoke ioctl, invoke through the shim
+15-16   DSP process creation and release, and through the shim
+17-19   Remote mmap and munmap, and map/unmap through the shim
+20-22   Root/Sensors PD attach, Audio PD attach with remote heap, and
+        attach through the shim
+23-24   DSP capability query, and through the shim
+25      Poll mode for invocation completion (accel UAPI and shim)
+26      ADSP context-bank sharing
+
+Previous versions
+=================
+
+v4: https://lore.kernel.org/all/20261102-v4-v4-0-88f2f24a5f0b@qti.qualcomm.com/
+v3 (posted as "v2"): https://lore.kernel.org/all/20260817-qda-v2-v2-0-69a02e9090d4@oss.qualcomm.com/
+v2 (posted as "v1"): https://lore.kernel.org/all/20260519-qda-series-v1-0-b2d984c297f8@oss.qualcomm.com/
+v1 (RFC):            https://lore.kernel.org/dri-devel/20260224-qda-firstpost-v1-0-fe46a9c1a046@oss.qualcomm.com/
+
+v4 used a different change-id, so b4 diff against v4 needs the v4
+message-id given explicitly; from v5 on the change-id is stable.
+
+Signed-off-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+---
+Ekansh Gupta (26):
+      accel/qda: Add QDA driver documentation
+      accel/qda: Add initial QDA DRM accelerator driver
+      accel/qda: Add compute context bank devices
+      accel/qda: Assign a context bank to each session
+      accel/qda: Add UAPI header and DSP query ioctl
+      accel/qda: Add buffer allocation for the DSP
+      accel/qda: Add DMA-BUF import
+      accel/qda: Add legacy ops base and auxiliary device
+      accel/qda: Add legacy FastRPC shim skeleton
+      accel/qda: Add FastRPC invocation contexts
+      accel/qda: Add RPMsg send and response dispatch
+      accel/qda: Add invocation argument validation and packing
+      accel/qda: Add the invocation ioctl and teardown on unplug
+      accel/qda: Add invocation through the legacy FastRPC shim
+      accel/qda: Add DSP process creation and release
+      accel/qda: Add DSP process creation and release to the legacy shim
+      accel/qda: Add remote memory mapping to the DSP address space
+      accel/qda: Add remote memory unmapping from the DSP address space
+      accel/qda: Add remote memory map and unmap to the legacy shim
+      accel/qda: Add remote attach to root and sensors protection domains
+      accel/qda: Add Audio protection domain attach and its remote heap
+      accel/qda: Add remote session attach to the legacy shim
+      accel/qda: Add DSP capability query
+      accel/qda: Add legacy shim support for DSP capability query
+      accel/qda: Add poll mode for invocation completion
+      accel/qda: Let the ADSP share a context bank between sessions
+
+ Documentation/accel/index.rst          |    1 +
+ Documentation/accel/qda/index.rst      |   13 +
+ Documentation/accel/qda/qda.rst        |  399 ++++++++
+ MAINTAINERS                            |   11 +
+ drivers/accel/Kconfig                  |    1 +
+ drivers/accel/Makefile                 |    3 +-
+ drivers/accel/qda/Kconfig              |   45 +
+ drivers/accel/qda/Makefile             |   21 +
+ drivers/accel/qda/qda_cb.c             |  206 ++++
+ drivers/accel/qda/qda_cb.h             |   29 +
+ drivers/accel/qda/qda_drv.c            |  345 +++++++
+ drivers/accel/qda/qda_drv.h            |  261 +++++
+ drivers/accel/qda/qda_fastrpc.c        | 1646 ++++++++++++++++++++++++++++++++
+ drivers/accel/qda/qda_fastrpc.h        |  487 ++++++++++
+ drivers/accel/qda/qda_fastrpc_shim.c   |  804 ++++++++++++++++
+ drivers/accel/qda/qda_gem.c            |  173 ++++
+ drivers/accel/qda/qda_gem.h            |   61 ++
+ drivers/accel/qda/qda_ioctl.c          |  664 +++++++++++++
+ drivers/accel/qda/qda_ioctl.h          |   33 +
+ drivers/accel/qda/qda_legacy_ops.c     |  216 +++++
+ drivers/accel/qda/qda_legacy_ops.h     |   84 ++
+ drivers/accel/qda/qda_memory_dma.c     |  109 +++
+ drivers/accel/qda/qda_memory_dma.h     |   24 +
+ drivers/accel/qda/qda_memory_manager.c |  309 ++++++
+ drivers/accel/qda/qda_memory_manager.h |  107 +++
+ drivers/accel/qda/qda_prime.c          |  222 +++++
+ drivers/accel/qda/qda_prime.h          |   29 +
+ drivers/accel/qda/qda_rpmsg.c          |  374 ++++++++
+ drivers/accel/qda/qda_rpmsg.h          |   26 +
+ drivers/accel/qda/qda_soc.c            |   63 ++
+ drivers/accel/qda/qda_soc.h            |   49 +
+ drivers/misc/Kconfig                   |    1 +
+ include/uapi/drm/qda_accel.h           |  343 +++++++
+ 33 files changed, 7158 insertions(+), 1 deletion(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20260817-qda-v2-78e2d1f10529
+
+Best regards,
+--  
+Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+
