@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798464092;
-	b=Oz43lli6Sw9Kk9wnUGgdAcYXEtTttduIqjUJUy8/FzPFhz65qyYo1C9EiNV4dFJDz2FY
-	 YlesP2J8ZDmZTKBwtrxbkJkYcMYmWJOhVDceF/vUETTVBPEkY05GEmcLO4ei6lZs1qDXi
-	 YcOpnSoR7jBnOtOBnGuXI4Cm9mqxECws0PxfxYamDYF9XLW1vp8jX06cAM4zC0ItTKuzt
-	 lWfHyz6oWV+VN1S2aW4TPDpOcMAsOMZsJ59qy6QRP48IjtICZjZgXFGGsXaU0IV07SyfY
-	 wJur3yxT7+gOHmpv8ek8YVcGYExsYwHsM4xWKyx8AAXGSI1watsq2PEMeYylmZ4WStg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798464092;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
-	bh=+l8Hiu2biRmhukcVrN4eAHSg5iJeXW98qqv0RJf9xY4=;
-	b=efrslqto6j6IFCapDQEWlvIvQjBKDU19bxnyPyNQoInACZicRQRW2VfUc6YzvR2WLWAS
-	 yWM9RDVugB7w3cgUi+pHzSiJSiW7VpaPPEeSCGeseo5L5qKOWt4H99oddWkTkhtmYIi+8
-	 tZC8apPOx5MMZjRB7mydUiVPmiC69eszK08s5oEsEdP0OFH/RXpJroVe71o6S1LjntisN
-	 OsYEyWzk7+m0md0E7xwrOT1uXk7NWGsWSozusCC7Zv29Bv+uC3RYdgAsMWRh4Uel9aFsi
-	 WhVtkndSyRWiVFAqPsU+NhmzY8VwnYbajfunuABqjCJs64C3u7WDEZSga21lW/wPaLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.200
-Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798464186;
+	b=zUuwqav27bPRNSp6ocfJL4fbAZDYIhfIFsxZwolvvK9ZIv3uviuYpPo+oljw+IFIdHtc
+	 rSp6uT6LU0eWtpUfXrsZpQmz13Hs4oWsy5UImD76wDHOuwRAO/wyrhTeZjEKDT/CxxR3c
+	 JrwLUTLSQgwT86F/wdkZE6dnHy2ChwHFLpjsyMhz9pm2a+fwynfgapNgHWBEYbwZou/jR
+	 TPXK1K4KA+YWxyzlQfMLI6qMwrQqs+Lt0J4htLOP3mJBYYb99CgQeAW55iREU3Kt1uCnk
+	 HyV77tL/hoawyuNdFPO4Xa1dtpCceirRIOmFMKMdjuVE2VnNJ6eQttyMpXwFNr1knYw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798464186;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=PcwqaeHEmUbp24IW0SsiVdMLAE07X9zdq8SXZqRQdVw=;
+	b=PWMZnb5VAksdqhLbHKTtH63BzxCSg+YPWXEHOfpQS+a9XRoZld1aoe7Q1EfTxykmA+Lz
+	 wiE7TDL6eVpRVL1RyvxP8inAHNyyVaXrA8NM7TFf+/qgrr06yBfd0MOe5JKiXFre8VxSh
+	 e6IgV4BCrdhpRdQwseVx8uqTyRfAig4c6Ls9d9se7CXYwVcNciUpjQ8TB+Uz+BxV+X1+w
+	 7vCdETtCV6s7R1/bkXQSucI+clJRRxdkA41iSOalKU5fNRbJrErqA5FIHvNV0Kyk6sd0e
+	 TLgJb9iNnjQAFc0VVAV5mB5/fd8Zg1pc3a88qLJRvSpX2SNG7zqn2rZxKdDcoAuol6Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VF5bwawF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF718606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:21:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF718606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-58602f55a18so2068983b6e.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:21:31 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B45D1606A683
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:23:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B45D1606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VF5bwawF
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so6561167a12.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:23:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798464184; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LM3xACr3a5+nHpLxVKs4LvWYaqNI87dOakajytn6alWKTQcc6fySSNXRze773xmiK3
+         9cZK7nsy7H7bLH8DLafJCldL8hlhiNUYsYZZXk/N593FCj5zeptfdy3Jk178UPPJqBIk
+         2lUM7s8IpkMPXEIgZSUOXHyOSfCkQr7ovhKpAFjqA8kXkleuCt3GCKahGiVJLMPNkiaM
+         7DiakCNr1Uo+bgmwGwJQD4oAytoKfAvDR2CmavcBv+ecwq5XuafDUvnQOTOgkc5CWhXU
+         MBj2zKyCimrbKXJi7IGExUYVn2BQ8rk1kQ76i9fmiLPEQG5JzlM/3iBon/apNDe/AgxM
+         DiDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=PcwqaeHEmUbp24IW0SsiVdMLAE07X9zdq8SXZqRQdVw=;
+        fh=vYwpmpn8vY0HcOnzaDbQSVVlUydsoFHcW41IgzStIRc=;
+        b=sw71+6yii9HZAPmLCgsckPOWZRguTLZe1p1SitiC4X5eo2hE+tsC3jcfVG9V0ddafo
+         3t+awZxJgr8onmTMaQspsgL+3nvd0y7SVhkEBE2VCRnogoSPWRWdpQ0h9B9IAfuthxI0
+         7R51egrNU+RVT3LYWVDtJ6+0+Qf32LAm/XjZUA3nKDMBoxDM3L4lq1WndeJB6STGaIvA
+         tFDnx4DUbSX4LnMlKY2/an50BbQ+xzqMavmg7E4qE6qdPRMqjv9X7WJPclsMeCJg2cZj
+         wuiV4/GenF1iR1B1+STthn2JpfyNgdx8a41biL0tq/7tzL3MgNVv/ZG3nBtvAZshPzOf
+         rmDA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798464184; x=1799068984; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PcwqaeHEmUbp24IW0SsiVdMLAE07X9zdq8SXZqRQdVw=;
+        b=VF5bwawFlicl6UO/4eEBxyHoeX3qTmB5FjFDyNhCKZNKW4yqbTnevSO4dVBOdud1Hi
+         yuGzgB76TDfaUVQge9LCoNwcOWM5TqdD1isr/Wqn40JVeYViBdfIxVCUXIj+lu9CIp12
+         IKIymbU4TroIlQsWRnBlGIwx1UEpyYTqBSkeBfRGv5K8XExGMt7qGFPnOyLD/M5MkYUr
+         dl2qJTvKhBrK6mN7AANTq2/9xEH/Gl/xSWB/fqy6U37qzFooNLLI5gPfOJleDCdfmYb1
+         L/U1zSAwvR+CIyJBABUCcPB1R3VALrrpin4LZ3y0k0cjPn+9ruas1EDMRRBWk5OEXmvl
+         J49Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798464091; x=1799068891;
-        h=content-transfer-encoding:content-type:to:from:subject:message-id
-         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+l8Hiu2biRmhukcVrN4eAHSg5iJeXW98qqv0RJf9xY4=;
-        b=tDEWh7DhGCjcQYRameo5FI9xunkSuJLT4lF+94iOz4IPfJSA06ej7S5IS+5a+7Q9aH
-         PtN/vQDyrQSq5Qj3/B09lRgxH15Ez/foFA+6YqecJLWi1zJ0p2QtSuZPEo69KzvWlDSO
-         lPFtNaA+hfL0RcUGQmZl4Y6/6qAu/GvTYK5u1ggTZ2Yol9t4u2NHSxpwnsXSMip5jxoW
-         XbgYCzS/HHmxzb+0YKyefoYJ2z4OqteuBXLWRY9HenJ6K2kCOxv1EqI01I6P2Xn2ZxBN
-         pqroMUcXZ2nd/sriIpxlQRB3PwOujS0CZRbafG/7WD1jIB3vyb+PbZXP+sGigVPPfofy
-         oPNQ==
-X-Forwarded-Encrypted: i=1; AL+hErEHY5uoKmSZIR/H+IC4PVdJCOSTJ+8PyUQYn4a9ABzOQ0BV2J4YaIA1PU/Id3iAnlMEpqbFl4hlPAe1glE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2DjgujPqmqvzWv2bxcrCaObMRf723Kczw2FWUBIKxqzLOg3QX
-	DPqUmyDxxPncgQomWfy9TxO8/kQs4EMbRjkF5RkHUwdrPEEZiWF+I9ofd2nV+jEOPirIyf5iexW
-	jA03o35ZjLD2uc5DGN7K3zrkKz3a9K63em60oAYv0gSve12jaY2RlhImMdgA=
+        d=1e100.net; s=20260707; t=1798464184; x=1799068984;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PcwqaeHEmUbp24IW0SsiVdMLAE07X9zdq8SXZqRQdVw=;
+        b=yLnjFDrZukYZn3gpVBMMUXjUJ1YB4VTEmBSUJLDDEuXZ2Sw2ifj0gtShcFbdyu6hd+
+         QfUjO0TOugrkkZ0CdixuAh78XxUf+7vK+yiOi8Hm8zjSyhMyzi495pCW4822Y+DZqztP
+         O5bCwEyhkgehSNxBrzSuyIILn7u46LkDWSk9ukNaONGzk5urnOCCHgzmzg999OhrXO+u
+         AbGQ8om5nMHQh0OcOatnjqkMH5b2auOfSACO948+lhO1L7/OkzJtkzGed+KgkGUWwVjX
+         nCsBE81pY/gk+sbU0ykGHXnFPx/VFWEc+gpjgXAsSKZK1Z5DeTc268CPUw44h9UZy0Ap
+         zngQ==
+X-Forwarded-Encrypted: i=1; AL+hErFNSebTu+ALUdyYVKbAaT+eO/7zUpZ8KGrVqJwSKGDo9E5uMxaHOca9+D/qfXQSBzR6gWAMzg7gN2n4IkI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEiiL7L9rxgfwWHdB1g6ihn8uKTU+qI5IbHZ/qZczPGA15RarR1
+	+DZW7dYPQWYtARk8yfIep4q6naNsNQkZmc0qg+zZ8GTjOGEyW+jc9/DPxE81h3mxBVASiiFx8Bt
+	JycT/2AgpVYNr4SUKwsmm5Qzj0aK82HY=
+X-Gm-Gg: AZFdTZdAU9G9os1jZjnadV9Qknao7T6/DiroJ4shNc/Vi5yfXIJ58VPNEOMRetlPLpm
+	FaQku8CEnfPGu9y3YQlDbXPMXCEnLO0FXaB1RJKf16geJpiiNC1AAbLgW5gWgt8BLtu2qgt2256
+	xyQBmLaY61XsJi2E+6P8vGTftgLgqJfxX6vN5jGNok26niYsnMCpObfu+HHKK4Z5byEF49bQYnd
+	1JWEOFxeq+y6AYJoZTRDCC1qQP1M4NTtfcbyHPyH1y9Rpd9cBX84a3DSX3YusvwERNIAUhgHZoQ
+	SItUivSnjdVT4JfcSJSOucehK7RV0MgFpAPt1JockzAIw3HkKpJuW3FlCbuBxUELJ65h0xS9mhd
+	GyjvL6d6bdYRy4Tes6xKqpkQ5Y2TQvK+NC259tm74VsDu1UDds1aWIkPzkOsKmPCVJOIhGhO2el
+	RWqccmFQt/aMS0ig==
+X-Received: by 2002:a05:6402:4347:b0:6da:7d63:98f0 with SMTP id
+ 4fb4d7f45d1cf-6da7d63a2a4mr3172751a12.17.1798464183773; Mon, 28 Dec 2026
+ 05:23:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,212 +102,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6809:3cb:20b0:593:b767:2478 with SMTP id
- 5614622812f47-593b76725d7mr1684961b6e.11.1798464090990; Mon, 28 Dec 2026
- 05:21:30 -0800 (PST)
-Date: Mon, 28 Dec 2026 05:21:30 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b32625a.be6d0952.1f44bd.0014.GAE@google.com>
-Subject: [syzbot] [tipc?] KMSAN: uninit-value in tipc_skb_dump
-From: syzbot <syzbot+d00b329f053c4ed77a7a@syzkaller.appspotmail.com>
-To: davem@davemloft.net, edumazet@kernel.org, horms@kernel.org, 
-	jmaloy@redhat.com, jon.maloy@ericsson.com, kuba@kernel.org, 
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
-	syzkaller-bugs@googlegroups.com, tipc-discussion@lists.sourceforge.net, 
-	tung.quang.nguyen@est.tech, tuong.t.lien@dektech.com.au, willemb@google.com, 
-	ying.xue@windriver.com
+From: Vincenzo Palazzo <vincenzopalazzodev@gmail.com>
+Date: Mon, 28 Dec 2026 14:22:50 +0100
+X-Gm-Features: Aa3M54pLLyXSW8DFJ6X6pGuGSIGMEnbojVxsc4y3fGwt4H6xPtlveDbBXwQq51c
+Message-ID: <CAKy8djRxp33J0PgR3yBhefF93Ma1Yv6riNC+1Q3ab9gOsgR+Vg@mail.gmail.com>
+Subject: Re: [PATCH] wifi: mt76: mt7925: fix NULL dereference in CSA worker
+To: cnfourt@gmail.com, nbd@nbd.name, lorenzo@kernel.org, 
+	ryder.lee@mediatek.com, matthias.bgg@gmail.com, 
+	angelogioacchino.delregno@collabora.com
+Cc: stable@vger.kernel.org, shayne.chen@mediatek.com, sean.wang@mediatek.com, 
+	mingyen.hsieh@mediatek.com, lucid_duck@justthetip.ca, 
+	yu-ching.liu@mediatek.com, leon.yen@mediatek.com, 
+	linux-wireless@vger.kernel.org, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hello,
+On Sun, Oct 25, 2026 at 10:01:18PM +0800, Gris Ge wrote:
+> Reproduced the panic by injecting CSA-less "abort" beacon, works well
+> after patched.
 
-syzbot found the following issue on:
+Hi,
 
-HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of.=
-.
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=3D16e8d8ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=3De827de4d0c646b4
-dashboard link: https://syzkaller.appspot.com/bug?extid=3Dd00b329f053c4ed77=
-a7a
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: i386
+Adding one more data point, this time on aarch64.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+I hit the same NULL deref on 2026-12-27, on a headless NVIDIA DGX
+Spark (GB10, MT7925 14c3:7925, mt7925e, WM fw 20251210093025). Kernel
+is Ubuntu 24.04.4's 7.0.0-1025-nvidia, tainted G O because of the
+out-of-tree nvidia modules. Ubuntu backported 7900da40e315 via LP:
+#2129209, so this kernel has the bug.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/f126a81af098/disk-=
-c4a6ad67.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/61bd6f5274d3/vmlinux-=
-c4a6ad67.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/76f6c3c506f8/bzI=
-mage-c4a6ad67.xz
+Same shape as Andreas, no injected frames. A normal roam, then the AP
+starts a channel switch, then the oops:
 
-The issue was bisected by AI to:
+  08:03:46 wlP9s9: CTRL-EVENT-CONNECTED (new BSSID, 5200 MHz)
+  08:03:47 wlP9s9: CTRL-EVENT-STARTED-CHANNEL-SWITCH freq=5200 (80 MHz)
+  08:03:48 oops
 
-commit b4b9771bcbbd5839b0f77aba55e2f85989ed6779
-Author: Tuong Lien <tuong.t.lien@dektech.com.au>
-Date:   Wed Dec 19 02:17:56 2018 +0000
+  Unable to handle kernel NULL pointer dereference at virtual address
+0000000000000000
+  Internal error: Oops: 0000000096000006 [#1] SMP
+  CPU: 9 Comm: kworker/u80:6 Tainted: G O 7.0.0-1025-nvidia #26~24.04.1-Ubuntu
+  Hardware name: NVIDIA NVIDIA_DGX_Spark/P4242, BIOS 5.36_0ACUM027 06/12/2026
+  Workqueue: phy0 mt7925_csa_work [mt7925_common]
+  pc : mt7925_csa_work+0x80/0x190 [mt7925_common]
+  Code: f94c0b02 aa1603e1 f85f0260 52800004 (f9400042)
 
-    tipc: enable tracepoints in tipc
+f94c0b02 is `ldr x2, [x24, #0x1810]` (dev->new_ctx, NULL, into x2).
+The faulting f9400042 is `ldr x2, [x2]` (dev->new_ctx->def.chan). Same
+bug as the x86_64 reports.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=3D6f4b9a76-7da6-491=
-1-8b35-c5d3abb0f6f5
+On this box Wi-Fi was only a failover. Wired Ethernet was the primary
+link. The oops still left dev->mt76.mutex held, so rtnl_lock wedged
+the whole host. 133 tasks stuck in D state, getaddrinfo() hung (raw
+UDP DNS still answered), and new SSH sessions piled up until sshd hit
+MaxStartups. Power cycle to get back in.
 
-AI-generated root cause summary:
-In `net/tipc/trace.c`, `tipc_skb_dump()` unconditionally calls
-`msg_destnode(hdr)` at line 74, which reads `hdr->hdr[7]` (bytes 28=E2=80=
-=9331) without
-checking `msg_short(hdr)`. For short-header TIPC messages (`SHORT_H_SIZE` =
-=3D 24
-bytes, words 0=E2=80=935), such as the 0-payload FIN message created in
-`__tipc_shutdown()` via `tipc_msg_create(..., SHORT_H_SIZE, 0, ...)`,
-`tipc_msg_init()` only zeroes and initializes words 0=E2=80=935 and intenti=
-onally leaves
-words 6 (`orignode`) and 7 (`destnode`) uninitialized. When the
-`tipc:tipc_sk_filter_rcv` tracepoint dumps this message in
-`tipc_sk_filter_rcv()`, `msg_destnode(hdr)` reads 4 bytes of uninitialized =
-skb
-tailroom memory and formats them into the trace event string via `scnprintf=
-()`.
-Unlike `msg_orignode()`, `msg_destnode()` does not check `msg_short()`
-internally because `tsk->phdr` keeps `hdr_sz =3D=3D SHORT_H_SIZE` while sti=
-ll
-storing `peer_node` in word 7 for `tsk_peer_node()`.
+I filed it on Ubuntu too, linux-nvidia-7.0:
+https://bugs.launchpad.net/bugs/2194385
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3Dd00b329f0=
-53c4ed77a7a
+I have not run the patch, so no Tested-by. Hopefully this helps the review!
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit=
-:
-Reported-by: syzbot+d00b329f053c4ed77a7a@syzkaller.appspotmail.com
+Cheers!
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: b4b9771bcbbd ("tipc: enable tracepoints in tipc")
-
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D
-BUG: KMSAN: uninit-value in tipc_skb_dump+0x24fc/0x3150 net/tipc/trace.c:74
- tipc_skb_dump+0x24fc/0x3150 net/tipc/trace.c:74
- do_trace_event_raw_event_tipc_sk_class net/tipc/trace.h:207 [inline]
- trace_event_raw_event_tipc_sk_class+0x422/0x6d0 net/tipc/trace.h:188
- __do_trace_tipc_sk_filter_rcv net/tipc/trace.h:228 [inline]
- trace_tipc_sk_filter_rcv net/tipc/trace.h:228 [inline]
- tipc_sk_filter_rcv+0x459f/0x4680 net/tipc/socket.c:2353
- tipc_sk_enqueue net/tipc/socket.c:2465 [inline]
- tipc_sk_rcv+0xd02/0x4c50 net/tipc/socket.c:2517
- tipc_node_xmit+0x2c9/0x1b00 net/tipc/node.c:1708
- tipc_node_xmit_skb+0xc6/0x100 net/tipc/node.c:1776
- __tipc_shutdown+0x1d77/0x2b40 net/tipc/socket.c:598
- tipc_release+0x9a/0x2870 net/tipc/socket.c:642
- __sock_release+0xcc/0x2c0 net/socket.c:733
- sock_close+0x27/0x50 net/socket.c:1527
- __fput+0x682/0xff0 fs/file_table.c:512
- fput_close_sync+0xbe/0x230 fs/file_table.c:618
- filp_close_sync+0x52/0x80 fs/open.c:1632
- __range_close fs/file.c:919 [inline]
- __do_sys_close_range fs/file.c:1003 [inline]
- __se_sys_close_range+0x196a/0x1f60 fs/file.c:954
- __ia32_sys_close_range+0x9a/0xf0 fs/file.c:954
- ia32_sys_call+0x31ed/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:4=
-37
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-Uninit was stored to memory at:
- msg_word net/tipc/msg.h:207 [inline]
- msg_destnode net/tipc/msg.h:638 [inline]
- tipc_skb_dump+0x24f5/0x3150 net/tipc/trace.c:74
- do_trace_event_raw_event_tipc_sk_class net/tipc/trace.h:207 [inline]
- trace_event_raw_event_tipc_sk_class+0x422/0x6d0 net/tipc/trace.h:188
- __do_trace_tipc_sk_filter_rcv net/tipc/trace.h:228 [inline]
- trace_tipc_sk_filter_rcv net/tipc/trace.h:228 [inline]
- tipc_sk_filter_rcv+0x459f/0x4680 net/tipc/socket.c:2353
- tipc_sk_enqueue net/tipc/socket.c:2465 [inline]
- tipc_sk_rcv+0xd02/0x4c50 net/tipc/socket.c:2517
- tipc_node_xmit+0x2c9/0x1b00 net/tipc/node.c:1708
- tipc_node_xmit_skb+0xc6/0x100 net/tipc/node.c:1776
- __tipc_shutdown+0x1d77/0x2b40 net/tipc/socket.c:598
- tipc_release+0x9a/0x2870 net/tipc/socket.c:642
- __sock_release+0xcc/0x2c0 net/socket.c:733
- sock_close+0x27/0x50 net/socket.c:1527
- __fput+0x682/0xff0 fs/file_table.c:512
- fput_close_sync+0xbe/0x230 fs/file_table.c:618
- filp_close_sync+0x52/0x80 fs/open.c:1632
- __range_close fs/file.c:919 [inline]
- __do_sys_close_range fs/file.c:1003 [inline]
- __se_sys_close_range+0x196a/0x1f60 fs/file.c:954
- __ia32_sys_close_range+0x9a/0xf0 fs/file.c:954
- ia32_sys_call+0x31ed/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:4=
-37
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-Uninit was created at:
- slab_post_alloc_hook mm/slub.c:4785 [inline]
- slab_alloc_node mm/slub.c:5093 [inline]
- kmem_cache_alloc_node_noprof+0x779/0x1100 mm/slub.c:5165
- kmalloc_reserve+0x25f/0x450 net/core/skbuff.c:628
- __alloc_skb+0x7e4/0xf70 net/core/skbuff.c:737
- alloc_skb_fclone include/linux/skbuff.h:1448 [inline]
- tipc_buf_acquire net/tipc/msg.c:72 [inline]
- tipc_msg_create+0x66/0x5e0 net/tipc/msg.c:104
- __tipc_shutdown+0x1cd1/0x2b40 net/tipc/socket.c:593
- tipc_release+0x9a/0x2870 net/tipc/socket.c:642
- __sock_release+0xcc/0x2c0 net/socket.c:733
- sock_close+0x27/0x50 net/socket.c:1527
- __fput+0x682/0xff0 fs/file_table.c:512
- fput_close_sync+0xbe/0x230 fs/file_table.c:618
- filp_close_sync+0x52/0x80 fs/open.c:1632
- __range_close fs/file.c:919 [inline]
- __do_sys_close_range fs/file.c:1003 [inline]
- __se_sys_close_range+0x196a/0x1f60 fs/file.c:954
- __ia32_sys_close_range+0x9a/0xf0 fs/file.c:954
- ia32_sys_call+0x31ed/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:4=
-37
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-CPU: 0 UID: 0 PID: 8134 Comm: syz.0.475 Not tainted syzkaller #0 PREEMPT(la=
-zy)=20
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
-gle 12/15/2026
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisec=
-tion
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Vincent
