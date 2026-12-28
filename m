@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798486112;
-	b=q8YYeAVnCglBYDn9TQA6/E1AYGkFkYJZV5D3mzQ0Ca4COgs3GQlmlfjT/o6YB3fgI/JP
-	 /1vGtVOtMyAe2aTH4J3Z3EDO2UJAEqgiFnM9uyi+OBM/5V29vXliDfGOzX1Ler0223+Yg
-	 x/Q7+VOJLLOgv1+Z2F13X3RaQfgDgpC6x1hWx09+TRkBf1b3yyA06s1Oq4Hqcn7q/3lD+
-	 tSCJUOM3Aj9LaMCRBhRhYPGH3Td4NE4pgTHRHXOEqjKCp9FkBROkg16pd8/Vgi/1CjWp+
-	 /EabNY7tQfK7YenIWlHfJrz20SZwnPDMWq6DlafEDkSM37XRbQ4yn5AXRGaEESlch2Q==
+	t=1798486191;
+	b=2GBbk259vK6SM4klQ379tqD9+l52qV1Vzw2ecaONhYK+YIredfklQ/tWaMpI7lfGA2pq
+	 DSFFTsW80s34o93jFpUkhn7FSG5iodKu7HLndu7iaBj4HcSQb3XqDRwDWZb8MV52cy2JW
+	 krmHI5l5jBF+nFyF5ntz/lMc1fIa7VspqEntY9vHgu2Bd11qrnOCcSp1tmWX+5hHfmppy
+	 DUlVF+SLsotLp+qnh9fPeykwN/CbQQlrHbLcdygmq+OeXkrCcCrwAwLU0lcjn7S6kc4gB
+	 e2TaoSh906MXknMrmWHS9kC5vE2UNSWhtdfFi0/Ah6ggGz2yN8SbUY3Ba7/teLNeMXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798486112;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=5InJvQ6Q0qd62pdy693JNTpRhuBh3QwboZQKAntrZY4=;
-	b=WNTdOkqyJB7BAURtUOc5NTZrspEzoTA5ld3sn9mOpOXWqMumMRGxFJNNcyFxFreAko2n
-	 Zn1sF8ApHP+VyJXS717LN8Ul/lEchxqNd+jsi5HE4bpCN+VRkcMJfzpMbjvf9KT8zQROL
-	 wDdPd58fFsTHAiHShf/ETtkAnlrnM9iVjN63JkrDv16Eln+XTtK2YTHkIOUKpPGYHnJBC
-	 hEgCpzRM5QWo1KzbkonXlQkMK2zSOSQJT+M2o+3I7kqXadITM07A1bdArF4MAUGM3Ii6m
-	 d86c2/YvMfTRV0bYqNUJZUwKV4j5f90wviv4DKikdFLckoQc0WxwV5b5glUDcboIpog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798486191;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mqGUwIfyc9qCD5VmZ138R9ZHHiXWMinU8219PP+Xsio=;
+	b=YKKNFCXBWTv+HT1MFaZqdYejooJoQspeXVow/9fjekb/YgxLLzp0K88SbjGSym7/uA0/
+	 IiuCUw3jzsccAIrSwPOgvQ3xZKLDHtA2F89vONEiyvvzxwL/W/4oGxItD2/Uh31dOw8Vg
+	 zP5gBUNkhDAR2DOTSh6BrLhDKEtb9o72gl1efAOsY43Dj/w137JAIL7k5UqX/DW62jaki
+	 GIHWXWVQRTvm0JVdmhxuV61yMsLlO8tTmhCnKe3YJIJLt8O6Lo75326PgT3tlPIvr0K6o
+	 B91rtmtC8d+wkkMD0T068Fg0NaunmhN0HXPiOLpfyXouESRS/NXejqmg8hVpNMjZ12Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epQs7swh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A445606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:28:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A445606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-595b3f5481bso197183b6e.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:28:31 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798486110; x=1799090910;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5InJvQ6Q0qd62pdy693JNTpRhuBh3QwboZQKAntrZY4=;
-        b=G7pYpwLEGa3zrOxLCjKZ5b7hrrctFQklGPatp8c+eQxcqQ3sYKX99g6Ef9+LN63BMi
-         heQrqb6FfR8WYj5BgaIFwXyzx6AJ/AUJd1jQmSaItddN/38FLeGIQzKWReXa0HDPXewB
-         AnCdKIIZhsSMbQt8AVPTLeY+YX5qH+aL3aAQi53DvHwFhbRd1UQBZWDjtj+A9RvatrWd
-         LB6LK7Ui6j95JX9NAsClRZWuM6QhKeAJcznPXFltA0LqgGWeuymYW6cAZbNwn/lTeNhm
-         bdbppi1J1vrgrivXFhCbrrg5iSAOds7sZnmaWMAUpSHHp6Y7sNelOfuW2eL92dENx3nz
-         W/hQ==
-X-Forwarded-Encrypted: i=1; AL+hErFCn1CDp1Co4B4HRNdIpOtKiGiyIzTVaoPF1h+7XbBMbOXcHiHVWi2vVjyoo8oVaVQ1DDJVFz5JvOaAnhQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHzpdESkElwEUMMocmgVQqiYVBmQZOZN0G6NWHbR0qmbYI1Etqj
-	gORz4U8NdL8vT96tN2H1bArUkZORYKm/fu3d8S8HclnlVztoRLBqtluoeetgiigYt3EAG2odKwe
-	R0ZJfnykNzsKck4IXtd83aWEwc2S+O064OiQqS9ntndgTZ1s9HxECTHIFnrg=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70715606A31F;
+	Mon, 28 Dec 2026 19:29:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epQs7swh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A2181F000D9;
+	Mon, 28 Dec 2026 19:29:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798486191;
+	bh=mqGUwIfyc9qCD5VmZ138R9ZHHiXWMinU8219PP+Xsio=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=epQs7swhVvJg9jNmgJl+2E+ML4vP7rlY5OprUtPge8dMofq3vHVKcH2Ae8EiKSmeO
+	 aW+1TZFcF9eyJ7Nn0R3jQ8esQB73K+MGmWJBqT7UxXYPDewx8pekXit3IfNkT4By4U
+	 /yBP8oLoVncTGU5W6HH1YGchfOQonLxn/qgFtDU/kRPFFxi18eUqy3dConVXJ6+fnh
+	 R7nvnP9na5S8d3kc+R0g48MxyYHZ0ULDSfr3SGcbnI5neyxbd/GGbSxyIoSbAODSwC
+	 1pGSrhYZWn3jByBD/Lqu2CTnPZ174TwCn9sdfoJWvBxvgfD9PqMqm/EMyCoV2iCPfe
+	 B1w3N19zeZH3Q==
+Message-ID: <778d53eb-9adb-4fbd-9e9e-b78db39bacbe@kernel.org>
+Date: Mon, 28 Dec 2026 20:29:47 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,99 +51,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:670d:b0:586:59a8:f47d with SMTP id
- 5614622812f47-5899d3b1b44mr18056519b6e.39.1798486110731; Mon, 28 Dec 2026
- 11:28:30 -0800 (PST)
-Date: Mon, 28 Dec 2026 11:28:30 -0800
-In-Reply-To: <179848610848.1140.13499573356703450374@gmail.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b32b85e.c835f8c0.2fdb71.002e.GAE@google.com>
-Subject: Re: [syzbot] general protection fault in jfs_flush_journal
-From: syzbot <syzbot+194bfe3476f96782c0b6@syzkaller.appspotmail.com>
-To: engineerahmedmansouri@gmail.com
-Cc: engineerahmedmansouri@gmail.com, syzkaller-bugs@googlegroups.com, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 1/3] platform/x86: x86-android-tablets: Isolate
+ optional GPIO IRQ clients
+To: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Cc: mpearson-lenovo@squebb.ca, derekjohn.clark@gmail.com, i@rong.moe,
+ linux-input@vger.kernel.org, ilpo.jarvinen@linux.intel.com,
+ dmitry.torokhov@gmail.com, platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261224232935.572695-1-mauriziocasciano7@gmail.com>
+ <20261224232935.572695-2-mauriziocasciano7@gmail.com>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261224232935.572695-2-mauriziocasciano7@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> #syz test
+Hi,
 
-Patch testing via #syz test is temporarily disabled.
-See https://github.com/google/syzkaller/issues/8122 for details.
+On 25-Dec-26 00:29, Maurizio Casciano wrote:
+> A failure to instantiate an additional peripheral currently tears
+> down working clients as well. This one-shot platform probe cannot
+> retry deferred GPIO dependencies. Let boards mark a GPIO interrupt
+> client as optional if its driver sets the IRQ trigger on request.
+> Release its GPIO on failure, including failure to map the IRQ,
+> and clear the failed slot. Avoid changing the trigger before the
+> client is registered.
+> 
+> The Yoga Book needs this for its headset detector, which depends
+> on a GPIO controller unrelated to its existing fuel gauge.
+> 
+> Sashiko highlighted the failure path. OpenAI Codex assisted
+> with implementation, testing and the commit message.
+> 
+> Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
 
->
-> Candidate fix for this bug. The request is to test it; it is not a claim that
-> the fix has been verified.
->
-> This is a repeat of an identical request sent at 20:27 +0200 today, in case it
-> did not reach the bug.
->
-> Root cause: jfs_flush_journal() walks log->sb_list through
-> write_special_inodes() without holding LOG_LOCK, while list_add() in
-> lmLogInit()/open_dummy_log() and list_del() in lmLogClose() all take it. With
-> no-integrity mounts the log is the shared global dummy_log, so one umount can
-> walk a node another umount has just deleted, follow LIST_POISON1 and
-> dereference a bogus struct jfs_sb_info.
->
-> Reproduced on v7.4 with this bug's C reproducer: six processes mounting and
-> unmounting no-integrity images on their own loop devices, PREEMPT full, KASAN
-> enabled. RIP in jfs_flush_journal reached from jfs_put_super -> jfs_umount,
-> with R15 = 0xdead000000000100 (LIST_POISON1) and R12 = 0xdead0000000000d8.
->
-> jfs: hold LOG_LOCK while walking the log's superblock list
->
-> jfs_flush_journal() calls write_special_inodes() to push dirty metadata out of
-> every file system sharing the log.  That walk of log->sb_list runs with no lock
-> held, while both list_add() in lmLogInit()/open_dummy_log() and list_del() in
-> lmLogClose() do take LOG_LOCK().
->
-> With several no-integrity mounts the log is the shared dummy_log, so the
-> unlocked walk in one umount can race with the list_del() of another umount.
-> list_for_each_entry() caches the next pointer, so a node deleted underneath the
-> walk leaves it following LIST_POISON1:
->
->   general protection fault, probably for non-canonical address 0xfbd59c000000001b: 0000 [#1] SMP KASAN NOPTI
->   KASAN: maybe wild-memory-access in range [0xdead0000000000d8-0xdead0000000000df]
->   RIP: 0010:jfs_flush_journal+0x54d/0xab0
->   R15: dead000000000100  R12: dead0000000000d8
->   Call Trace:
->    jfs_umount+0x11d/0x2b0
->    jfs_put_super+0x6b/0x110
->
-> syzbot's report of this bug shows the same RIP in the same inlined helper
-> (fs/jfs/jfs_logmgr.c:208), reached through jfs_fill_super().
->
-> Take LOG_LOCK() around each walk, which is what lmLogSync() already does when it
-> calls the same helper, and drop the lock between walks so the retry loop can
-> still sleep.
->
-> Reported-by: syzbot+194bfe3476f96782c0b6@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=194bfe3476f96782c0b6
-> Signed-off-by: Ahmed Al-Mansouri <engineerahmedmansouri@gmail.com>
+As also pointed out by others, this is much to ugly.
+
+But it also is unnecessary. The pins come directly from
+drivers/pinctrl/intel/pinctrl-cherryview.c which always should
+be builtin. I see that unlike PINCTRL_BAYTRAIL, PINCTRL_CHERRYVIEW
+is a tristate, AFAIK all distros already use 'y' for this, since
+the ACPI tables on these devices do not handle the pinctrl driver
+being a module well.
+
+To really make sure this is never a module you could submit
+a patch to make PINCTRL_CHERRYVIEW a bool option.
+
+Likewise X86_ANDROID_TABLETS should always be 'm' and with that
+combination the problem this tries to fix simply does not exist.
+
+Note IIRC there is a trick to force a tristate option to be
+either 'n' or 'm' so you may also want to submit a patch to do
+that.
+
+As for this patch: NACK.
+
+Regards,
+
+Hans
+
+
+
 > ---
->  fs/jfs/jfs_logmgr.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/fs/jfs/jfs_logmgr.c b/fs/jfs/jfs_logmgr.c
-> --- a/fs/jfs/jfs_logmgr.c
-> +++ b/fs/jfs/jfs_logmgr.c
-> @@ -1567,7 +1567,9 @@ void jfs_flush_journal(struct jfs_log *log, int wait)
->  	if (wait < 2)
->  		return;
+>  .../platform/x86/x86-android-tablets/core.c   | 32 +++++++++++++++++--
+>  .../x86-android-tablets/x86-android-tablets.h |  1 +
+>  2 files changed, 30 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
+> index 5cd200489ee2f..9f7dc08de5bed 100644
+> --- a/drivers/platform/x86/x86-android-tablets/core.c
+> +++ b/drivers/platform/x86/x86-android-tablets/core.c
+> @@ -203,13 +203,29 @@ get_i2c_adap_by_pci_parent(const struct x86_i2c_client_info *client_info)
+>  }
 >  
-> +	LOG_LOCK(log);
->  	write_special_inodes(log, filemap_fdatawrite);
-> +	LOG_UNLOCK(log);
+>  static __init int x86_instantiate_i2c_client(const struct x86_dev_info *dev_info,
+> -					     int idx)
+> +					     int idx, struct gpio_desc **gpio)
+>  {
+>  	const struct x86_i2c_client_info *client_info = &dev_info->i2c_client_info[idx];
+>  	struct i2c_board_info board_info = client_info->board_info;
+>  	struct i2c_adapter *adap;
 >  
->  	/*
->  	 * If there was recent activity, we may need to wait
-> @@ -1576,7 +1578,9 @@ void jfs_flush_journal(struct jfs_log *log, int wait)
->  	if ((!list_empty(&log->cqueue)) || !list_empty(&log->synclist)) {
->  		for (i = 0; i < 200; i++) {	/* Too much? */
->  			msleep(250);
-> +			LOG_LOCK(log);
->  			write_special_inodes(log, filemap_fdatawrite);
-> +			LOG_UNLOCK(log);
->  			if (list_empty(&log->cqueue) &&
->  			    list_empty(&log->synclist))
->  				break;
+> -	board_info.irq = x86_acpi_irq_helper_get(&client_info->irq_data);
+> +	if (client_info->optional_gpio_irq) {
+> +		const struct x86_acpi_irq_data *irq = &client_info->irq_data;
+> +		int ret;
+> +
+> +		if (irq->type != X86_ACPI_IRQ_TYPE_GPIOINT)
+> +			return -EINVAL;
+> +
+> +		/* Leave trigger configuration to the requesting driver. */
+> +		ret = x86_android_tablet_get_gpiod(irq->chip, irq->index, irq->con_id,
+> +						   false, GPIOD_ASIS, gpio);
+> +		if (ret)
+> +			return ret;
+> +
+> +		board_info.irq = gpiod_to_irq(*gpio);
+> +	} else {
+> +		board_info.irq = x86_acpi_irq_helper_get(&client_info->irq_data);
+> +	}
+>  	if (board_info.irq < 0)
+>  		return board_info.irq;
+>  
+> @@ -543,7 +559,17 @@ static __init int x86_android_tablet_probe(struct platform_device *pdev)
+>  
+>  	i2c_client_count = dev_info->i2c_client_count;
+>  	for (i = 0; i < i2c_client_count; i++) {
+> -		ret = x86_instantiate_i2c_client(dev_info, i);
+> +		struct gpio_desc *gpio = NULL;
+> +
+> +		ret = x86_instantiate_i2c_client(dev_info, i, &gpio);
+> +		if (ret < 0 && dev_info->i2c_client_info[i].optional_gpio_irq) {
+> +			dev_warn(&pdev->dev, "skipping optional I2C client %s: %pe\n",
+> +				 dev_info->i2c_client_info[i].board_info.type, ERR_PTR(ret));
+> +			if (gpio)
+> +				devm_gpiod_put(&pdev->dev, gpio);
+> +			i2c_clients[i] = NULL;
+> +			continue;
+> +		}
+>  		if (ret < 0) {
+>  			x86_android_tablet_remove(pdev);
+>  			return ret;
+> diff --git a/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h b/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
+> index 6e6534f8fa6cb..489ba68da88fa 100644
+> --- a/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
+> +++ b/drivers/platform/x86/x86-android-tablets/x86-android-tablets.h
+> @@ -53,6 +53,7 @@ struct x86_i2c_client_info {
+>  	struct i2c_board_info board_info;
+>  	char *adapter_path;
+>  	struct x86_acpi_irq_data irq_data;
+> +	bool optional_gpio_irq; /* Client driver sets the IRQ trigger. */
+>  };
+>  
+>  struct x86_spi_dev_info {
+
