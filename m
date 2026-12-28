@@ -1,63 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798435453;
-	b=NuEXZ31ye9HLaUBotwrlBiS9WoRAt57vt9SLzD79APSfFHcc/ulG4evNmXtvR3dM4Hl5
-	 X5Lxp/ZaaHX3ZQYBOboGIRhw7YjZkpP2MRSjDFWFbR/KKDIrFI0DGhP5bRMn9SOk3EgOc
-	 8KA3LMv56uiH40tBtAjJb48uOAlBqjDvYi/mktLiaV6MDq/MX2diJi08n8eOuMUXmiix/
-	 GVxY7pvuwBbZv3SqPwJiG4uEbTXoehE83nGpdNPy9GNxZnHE1GdBOIbxnDVcNXkuLLp3R
-	 NKMRflMZlAbSM6OkAhajbgHatcffI3mzqZOH0nfEoCdnQ0dsYAmPvrLGhwuc6fzaI9g==
+	t=1798435530;
+	b=5HjTr5/+z2XsG34KIJk7c/MfcD9Hbw5DEGatBnjmNqaQcYY2z/BjNdUmJgDHczlWHrWm
+	 PMplzM52iUoOHSnd1YzIjfBRFWqqBHhm/DF+J+u0skz7+Bfr3/uEYiAJ+3UAkJeMFYYTd
+	 GgAp2yJsCxSFPbJ3KCuEvs8CsUqqizVrfU8SKhcNOdyJfsO/NWGaiPikv6VePd5kYLuep
+	 FLCGBjnv/9HbEA5sO2FuWes9BOQPIUGiLb0dSGciQ27fKipB0ge9vBpP/P6bPBcB6oaUJ
+	 o9thwQsbp9+JRFuKMtacQ2p3DjlIehdw4UssL+pAkZQHKWRg1CdVhseXEc8i4Kkgy6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798435453;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Bsqp3pPJGynPHkEVv4MT8gi+xRHyLGpgbSZIyMPx6fE=;
-	b=yMXagK89RQH7bXI2h15ZxtfL3ACr5v2KdYxoY2TztlgweYzH0NabOCqhljNE/3g59Ymp
-	 Nyju0DofuQMoTiQWHdnmcfTAkAvEqchE3MmdOMIFuAwolLf+Wey+mIHmVWc7FHV355KjX
-	 rL8YKVv9IZ8ZKuNPdReVKCZBK5KGI15/7RGhNQhPZKfpC3ZYDSXL06ALJsfONEqkT2L3S
-	 LkyTmQbhGcRn7rR/6bcpbaUY5DBndzcc6q30nQUQrcWswHnzcQ4yMEj6jc6t2rRtfV9Ye
-	 yjYb01vrL/YCW2YQXUnVeWAk38lcmFiLyYoFFu2/2ayYUChBSUYZleTnUxd2UsMJ3dQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798435530;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=UoMvZ7RcxYlzoh8U8UAmw2VU9PKMCm2fvEcoH3RUOOE=;
+	b=ZATUDAQYvIatv7vkaiI2upRUWmLzfV85LDbzOF89p72c3RqoCabwI98hD5rlFzP0hBCr
+	 AfO60yt5EyFFA6RqdeerWBJybVliepMZgBEGiUPe8RBpnGmxgXnY6VBKpy9L3mEj0NcDZ
+	 JLfhJFmV0zysuhGEcslhVTfe7wjdhpD6v/zBxQxaQTnnTqpih9zlcbTdiWYa7HGIoY9Z8
+	 ajFGqezwobX/Vx9y8ToqGVlY6r04wSu4nO6ddMjzKVKpH3IKVj101BLHC8A8mwZjv1hIx
+	 pUJLBgFwE2t46HAFClmBsUhn6agVy64Rw4KoOKpjBbIrQH+n7dw5y9eKKeK82OOdRLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J0hxoTOe;
-	arc=none smtp.remote-ip=91.218.175.142
-Received: from out-142.mta0.migadu.com (out-142.mta0.migadu.com [91.218.175.142])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvyjIFmG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B469A606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:24:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B469A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A96606A31F;
+	Mon, 28 Dec 2026 05:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J0hxoTOe
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=foJ+EMidZtj4P1NMwjf/sDBQsyWaCDzXRJlBEdrG1GE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798435450; v=1; x=1799040250;
- b=J0hxoTOedm+iGxG26QUur4UBGQlRktE4GBNulKBnYfahO8dPjbhHwPJrBD8k0w41sGMCq7ZF
- RyFxHur3EjGcbnE2pXkkox05ut0HkxUDHyy7DZ70F/82a826hxZ6B3FJz+bZcZMug+mm+tnLvlx
- tWPzO6FOj2LswiT33/6RjQK8=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6566fdf73e8a6462;
-	Mon, 28 Dec 2026 05:24:09 +0000
-X-Mizu-Trace-ID: 6566fdf73e8a6462
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 05:24:02 +0000
-From: Akhilesh Patil <akhilesh.patil@linux.dev>
-To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, u.kleine-koenig@baylibre.com,
-	siratul.islam@linux.dev, maxwell@maxwelld.cc
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: [PATCH v6 2/2] iio: chemical: acd10: Add driver for ACD10 CO2 sensor
-Message-ID: <0d8f1a6f099fe67a513865cb16a75e7911515f69.1798434146.git.akhilesh.patil@linux.dev>
-References: <cover.1798434146.git.akhilesh.patil@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvyjIFmG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2956C1F000DA;
+	Mon, 28 Dec 2026 05:25:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798435529;
+	bh=UoMvZ7RcxYlzoh8U8UAmw2VU9PKMCm2fvEcoH3RUOOE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CvyjIFmG0rgA1xmbzFXUjWeujHBYKttdT3x9AaqQFpWoHndSZef6fkmtt+H0KsD5U
+	 mjjHfoijOAnaXHfCU4qBuCxGTT9M8NdkSaK3zI/1kY+WME3xY2MqcdB0X0O7gJjq04
+	 AzUKt5y5sQpbzpecvn/QRlBWhPgwzP0ILawaepFEdoVZ7NRyA9K5dv8nJ0Je2A7wE3
+	 U3lDvfYQdFYofts5JNKrL9zgnJKNGAXQDD5lFcbFnZ8SWj6kNhaEFjUOgTckATMaQw
+	 187P+JOypD02AVlqlpUovtagK1kQAuljPH7IjeRnobuck7cMW0NRzmtzRkJqtPMz9S
+	 1UzbkZJdah50w==
+Subject:
+ Re: [PATCH net] net: phy: aquantia: read AQR113C abilities from the PMA
+From: netdev-bot+sashiko@kernel.org
+To: shengchao.guo@oss.qualcomm.com
+Cc: kuba@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, hongmei.xu@oss.qualcomm.com, netdev@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 05:25:28 +0000
+Message-ID: <179843552871.179043.2552975627739680788@kernel.org>
+In-Reply-To: <20261224051715.1129100-1-shengchao.guo@oss.qualcomm.com>
+References: <20261224051715.1129100-1-shengchao.guo@oss.qualcomm.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,462 +64,142 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1798434146.git.akhilesh.patil@linux.dev>
 
-Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-Use serdev interface to communicate with sensor over UART.
-Implement read co2, get software revision, get instrument number
-commands.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Tested on TI am62x sk board on UART5 with 1200 baud rate.
+Critical: 0 · High: 0 · Medium: 2 · Low: 0
 
-Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
----
- MAINTAINERS                   |   1 +
- drivers/iio/chemical/Kconfig  |  10 +
- drivers/iio/chemical/Makefile |   1 +
- drivers/iio/chemical/acd10.c  | 385 ++++++++++++++++++++++++++++++++++
- 4 files changed, 397 insertions(+)
- create mode 100644 drivers/iio/chemical/acd10.c
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 831f503f06f6..5aa35eb7d8c7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1841,6 +1841,7 @@ AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
- M:	Akhilesh Patil <akhilesh.patil@linux.dev>
- S:	Maintained
- F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-+F:	drivers/iio/chemical/acd10.c
- 
- APEX EMBEDDED SYSTEMS STX104 IIO DRIVER
- M:	William Breathitt Gray <wbg@kernel.org>
-diff --git a/drivers/iio/chemical/Kconfig b/drivers/iio/chemical/Kconfig
-index b22afa1f6d59..c6010210eb09 100644
---- a/drivers/iio/chemical/Kconfig
-+++ b/drivers/iio/chemical/Kconfig
-@@ -5,6 +5,16 @@
- 
- menu "Chemical Sensors"
- 
-+config ACD10
-+	tristate "Aosong ACD10 CO2 gas sensor driver"
-+	depends on SERIAL_DEV_BUS
-+	help
-+	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
-+	  sensor driver.
-+
-+	  To compile this ACD10 driver as a loadable kernel module,
-+	  choose M here: the module will be called acd10
-+
- config AOSONG_AGS02MA
- 	tristate "Aosong AGS02MA TVOC sensor driver"
- 	depends on I2C
-diff --git a/drivers/iio/chemical/Makefile b/drivers/iio/chemical/Makefile
-index 2287a00a6b75..29937988cbfe 100644
---- a/drivers/iio/chemical/Makefile
-+++ b/drivers/iio/chemical/Makefile
-@@ -4,6 +4,7 @@
- #
- 
- # When adding new entries keep the list in alphabetical order
-+obj-$(CONFIG_ACD10)	+= acd10.o
- obj-$(CONFIG_AOSONG_AGS02MA)	+= ags02ma.o
- obj-$(CONFIG_ATLAS_PH_SENSOR)	+= atlas-sensor.o
- obj-$(CONFIG_ATLAS_EZO_SENSOR)	+= atlas-ezo-sensor.o
-diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
-new file mode 100644
-index 000000000000..4670a66ebea0
---- /dev/null
-+++ b/drivers/iio/chemical/acd10.c
-@@ -0,0 +1,385 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Aosong ACD10 CO2 gas sensor driver
-+ *
-+ * Copyright (c) 2026 Akhilesh Patil <akhilesh.patil@linux.dev>
-+ *
-+ * Datasheet:
-+ * https://www.es.co.th/Schemetic/PDF/ACD10.PDF
-+ *
-+ * TODO additional features:
-+ *	1) single-point calibration feature.
-+ *	2) Sensor preheat wait feature.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/completion.h>
-+#include <linux/dev_printk.h>
-+#include <linux/errno.h>
-+#include <linux/jiffies.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/serdev.h>
-+#include <linux/string.h>
-+#include <linux/sysfs.h>
-+#include <linux/types.h>
-+#include <linux/unaligned.h>
-+
-+#include <linux/iio/iio.h>
-+#include <linux/iio/sysfs.h>
-+
-+#define ACD10_SERIAL_BAUDRATE		1200
-+#define ACD10_SERDEV_TIMEOUT		msecs_to_jiffies(500)
-+#define ACD10_FRAME_START		0xFE
-+#define ACD10_FRAME_FIXED_CODE		0xA6
-+#define ACD10_FRAME_START_IDX		0U
-+#define ACD10_FRAME_FIXED_CODE_IDX	1U
-+#define ACD10_FRAME_DATA_LEN_IDX	2U
-+#define ACD10_FRAME_CMD_CODE_IDX	3U
-+#define ACD10_FRAME_DATA_START_IDX	4U
-+#define ACD10_FRAME_DATA_LEN_MAX	11U
-+
-+struct acd10_state {
-+	struct serdev_device *serdev;
-+
-+	/* Lock to acquire during CMD/RESP sequence */
-+	struct mutex lock;
-+	struct completion buf_ready;
-+
-+	/* Single buffer to hold tx and rx data */
-+	u8 buf[16];
-+	u8 buf_idx;
-+	u8 rx_expected_len;
-+
-+	u8 inst_num[10] __nonstring;
-+};
-+
-+enum acd10_cmds {
-+	ACD10_CMD_READ_CO2 = 0,
-+	ACD10_CMD_CAL = 1,
-+	ACD10_CMD_READ_SWREV = 2,
-+	ACD10_CMD_READ_INS_NUM = 3,
-+};
-+
-+struct acd10_cmd_info {
-+	u8 cmd_code;
-+	u8 tx_frame_len;
-+	u8 tx_data_len;
-+	u8 rx_frame_len;
-+};
-+
-+static const struct acd10_cmd_info cmd_info[] = {
-+	[ACD10_CMD_READ_CO2] = {
-+		.cmd_code = 0x01,
-+		.tx_frame_len = 5,
-+		.tx_data_len = 0,
-+		.rx_frame_len = 9,
-+	},
-+
-+	[ACD10_CMD_CAL] = {
-+		.cmd_code = 0x03,
-+		.tx_frame_len = 7,
-+		.tx_data_len = 2,
-+		.rx_frame_len = 5,
-+	},
-+
-+	[ACD10_CMD_READ_SWREV] = {
-+		.cmd_code = 0x1E,
-+		.tx_frame_len = 5,
-+		.tx_data_len = 0,
-+		/*
-+		 * Note: datasheet says SW rev response is D1-D11 with D11 reserved.
-+		 * However, sensor actually sends only D1-D10 (10 bytes).
-+		 * Hence, rx_frame_len is 15 and not 16.
-+		 */
-+		.rx_frame_len = 15,
-+	},
-+
-+	[ACD10_CMD_READ_INS_NUM] = {
-+		.cmd_code = 0x1F,
-+		.tx_frame_len = 5,
-+		.tx_data_len = 0,
-+		.rx_frame_len = 15,
-+	}
-+};
-+
-+static u8 acd10_get_checksum(u8 *buf, u8 len)
-+{
-+	u8 checksum = 0;
-+
-+	for (u8 i = ACD10_FRAME_FIXED_CODE_IDX; i < len - 1; i += 1)
-+		checksum += buf[i];
-+
-+	return checksum;
-+}
-+
-+/*
-+ * Do transfer based on command and fill acd10->buf with received data.
-+ * Caller of this function should use mutex acd10->lock.
-+ */
-+static int acd10_serdev_transfer(struct acd10_state *acd10, enum acd10_cmds cmd)
-+				 __must_hold(&acd10->lock)
-+{
-+	struct serdev_device *serdev = acd10->serdev;
-+	struct device *dev = &serdev->dev;
-+	int ret;
-+
-+	/* Prepare transmit buffer along with checksum and send over serial */
-+	acd10->buf[ACD10_FRAME_START_IDX] = ACD10_FRAME_START;
-+	acd10->buf[ACD10_FRAME_FIXED_CODE_IDX] = ACD10_FRAME_FIXED_CODE;
-+	acd10->buf[ACD10_FRAME_DATA_LEN_IDX] = cmd_info[cmd].tx_data_len;
-+	acd10->buf[ACD10_FRAME_CMD_CODE_IDX] = cmd_info[cmd].cmd_code;
-+	acd10->buf[cmd_info[cmd].tx_frame_len - 1] =
-+		acd10_get_checksum(acd10->buf, cmd_info[cmd].tx_frame_len);
-+	acd10->buf_idx = 0;
-+	acd10->rx_expected_len = cmd_info[cmd].rx_frame_len;
-+	reinit_completion(&acd10->buf_ready);
-+
-+	ret = serdev_device_write(serdev, acd10->buf, cmd_info[cmd].tx_frame_len,
-+				  ACD10_SERDEV_TIMEOUT);
-+	if (ret < 0)
-+		return ret;
-+	if (ret != cmd_info[cmd].tx_frame_len)
-+		return -EIO;
-+
-+	/* Wait till we receive expected number of bytes for sent cmd */
-+	ret = wait_for_completion_interruptible_timeout(&acd10->buf_ready,
-+							ACD10_SERDEV_TIMEOUT);
-+	if (ret < 0)
-+		return ret;
-+	if (!ret)
-+		return -ETIMEDOUT;
-+
-+	if (acd10->buf[ACD10_FRAME_START_IDX] != ACD10_FRAME_START ||
-+	    acd10->buf[ACD10_FRAME_FIXED_CODE_IDX] != ACD10_FRAME_FIXED_CODE) {
-+		dev_err(dev, "RX frame invalid\n");
-+		return -EIO;
-+	}
-+
-+	if (acd10->buf[ACD10_FRAME_DATA_LEN_IDX] > ACD10_FRAME_DATA_LEN_MAX)
-+		return -EIO;
-+
-+	/* Validate command echo in the frame received from the sensor */
-+	if (acd10->buf[ACD10_FRAME_CMD_CODE_IDX] != cmd_info[cmd].cmd_code)
-+		return -EIO;
-+
-+	if (acd10->buf[cmd_info[cmd].rx_frame_len - 1] !=
-+	    acd10_get_checksum(acd10->buf, cmd_info[cmd].rx_frame_len)) {
-+		dev_err(dev, "Checksum error\n");
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int acd10_get_sw_rev(struct iio_dev *indio_dev)
-+{
-+	struct acd10_state *acd10 = iio_priv(indio_dev);
-+	struct device *dev = &indio_dev->dev;
-+	int ret;
-+
-+	guard(mutex)(&acd10->lock);
-+
-+	ret = acd10_serdev_transfer(acd10, ACD10_CMD_READ_SWREV);
-+	if (ret)
-+		return ret;
-+
-+	dev_dbg(dev, "Software revision: %.10s\n", &acd10->buf[ACD10_FRAME_DATA_START_IDX]);
-+
-+	return 0;
-+}
-+
-+static int acd10_get_instrument_num(struct iio_dev *indio_dev)
-+{
-+	struct acd10_state *acd10 = iio_priv(indio_dev);
-+	struct device *dev = &indio_dev->dev;
-+	int ret;
-+
-+	guard(mutex)(&acd10->lock);
-+
-+	ret = acd10_serdev_transfer(acd10, ACD10_CMD_READ_INS_NUM);
-+	if (ret)
-+		return ret;
-+
-+	memcpy(acd10->inst_num, &acd10->buf[ACD10_FRAME_DATA_START_IDX],
-+	       sizeof(acd10->inst_num));
-+
-+	dev_dbg(dev, "Instrument number: %.*s\n", (int)sizeof(acd10->inst_num),
-+		acd10->inst_num);
-+
-+	return 0;
-+}
-+
-+static size_t acd10_receive_buf(struct serdev_device *serdev,
-+				const u8 *data, size_t len)
-+{
-+	struct iio_dev *indio_dev = serdev_device_get_drvdata(serdev);
-+	struct acd10_state *acd10 = iio_priv(indio_dev);
-+	size_t consume;
-+
-+	consume = min3(len, acd10->rx_expected_len, sizeof(acd10->buf) - acd10->buf_idx);
-+	for (unsigned int i = 0; i < consume; i++)
-+		acd10->buf[acd10->buf_idx++] = data[i];
-+
-+	acd10->rx_expected_len -= consume;
-+
-+	if (acd10->rx_expected_len == 0) {
-+		acd10->buf_idx = 0;
-+		complete(&acd10->buf_ready);
-+	}
-+
-+	return len;
-+}
-+
-+static int acd10_read_raw(struct iio_dev *indio_dev,
-+			  struct iio_chan_spec const *chan,
-+			  int *val, int *val2, long mask)
-+{
-+	struct acd10_state *acd10 = iio_priv(indio_dev);
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_RAW: {
-+		int ret;
-+
-+		guard(mutex)(&acd10->lock);
-+
-+		ret = acd10_serdev_transfer(acd10, ACD10_CMD_READ_CO2);
-+		if (ret)
-+			return ret;
-+
-+		*val = get_unaligned_be16(&acd10->buf[ACD10_FRAME_DATA_START_IDX]);
-+
-+		return IIO_VAL_INT;
-+	}
-+
-+	case IIO_CHAN_INFO_SCALE:
-+		*val = 0;
-+		*val2 = 100;
-+		return IIO_VAL_INT_PLUS_MICRO;
-+
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static ssize_t serialnumber_show(struct device *dev,
-+				 struct device_attribute *attr,
-+				 char *buf)
-+{
-+	struct acd10_state *acd10 = iio_priv(dev_to_iio_dev(dev));
-+
-+	return sysfs_emit(buf, "%.*s\n", (int)sizeof(acd10->inst_num),
-+			  acd10->inst_num);
-+}
-+
-+static IIO_DEVICE_ATTR_RO(serialnumber, 0);
-+
-+static struct attribute *acd10_attrs[] = {
-+	&iio_dev_attr_serialnumber.dev_attr.attr,
-+	NULL
-+};
-+
-+static const struct attribute_group acd10_attrs_group = {
-+	.attrs = acd10_attrs,
-+};
-+
-+static const struct iio_info acd10_info = {
-+	.attrs	  = &acd10_attrs_group,
-+	.read_raw = &acd10_read_raw,
-+};
-+
-+static const struct iio_chan_spec acd10_channels[] = {
-+	{
-+		.type = IIO_CONCENTRATION,
-+		.channel2 = IIO_MOD_CO2,
-+		.modified = 1,
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
-+				      BIT(IIO_CHAN_INFO_SCALE),
-+	},
-+};
-+
-+static const struct serdev_device_ops acd10_ser_ops = {
-+	.receive_buf = &acd10_receive_buf,
-+	.write_wakeup = serdev_device_write_wakeup,
-+};
-+
-+static int acd10_probe(struct serdev_device *serdev)
-+{
-+	struct device *dev = &serdev->dev;
-+	struct acd10_state *acd10;
-+	struct iio_dev *indio_dev;
-+	unsigned int baudrate;
-+	int ret;
-+
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*acd10));
-+	if (!indio_dev)
-+		return -ENOMEM;
-+
-+	indio_dev->name = "acd10";
-+	indio_dev->channels = acd10_channels;
-+	indio_dev->num_channels = ARRAY_SIZE(acd10_channels);
-+	indio_dev->info = &acd10_info;
-+
-+	serdev_device_set_drvdata(serdev, indio_dev);
-+
-+	acd10 = iio_priv(indio_dev);
-+	acd10->serdev = serdev;
-+
-+	init_completion(&acd10->buf_ready);
-+
-+	ret = devm_mutex_init(dev, &acd10->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_regulator_get_enable(dev, "vcc");
-+	if (ret)
-+		return ret;
-+
-+	serdev_device_set_client_ops(serdev, &acd10_ser_ops);
-+	ret = devm_serdev_device_open(dev, serdev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "ACD10: serial device open failed\n");
-+
-+	baudrate = serdev_device_set_baudrate(serdev, ACD10_SERIAL_BAUDRATE);
-+	if (baudrate != ACD10_SERIAL_BAUDRATE)
-+		return dev_err_probe(dev, -EIO, "baud rate expected: %u, got: %u\n",
-+				     ACD10_SERIAL_BAUDRATE, baudrate);
-+
-+	serdev_device_set_flow_control(serdev, false);
-+	ret = serdev_device_set_parity(serdev, SERDEV_PARITY_NONE);
-+	if (ret)
-+		return ret;
-+
-+	ret = acd10_get_sw_rev(indio_dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = acd10_get_instrument_num(indio_dev);
-+	if (ret)
-+		return ret;
-+
-+	return devm_iio_device_register(dev, indio_dev);
-+}
-+
-+static const struct of_device_id acd10_of_match_table[] = {
-+	{ .compatible = "aosong,acd10" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, acd10_of_match_table);
-+
-+static struct serdev_device_driver acd10_driver = {
-+	.driver = {
-+		.name = "acd10",
-+		.of_match_table = acd10_of_match_table,
-+	},
-+	.probe = acd10_probe,
-+};
-+module_serdev_device_driver(acd10_driver);
-+
-+MODULE_AUTHOR("Akhilesh Patil");
-+MODULE_DESCRIPTION("Aosong ACD10 CO2 gas sensor driver");
-+MODULE_LICENSE("GPL");
+- [Medium] aqr113c_get_features()
+  (drivers/net/phy/aquantia/aquantia_main.c:1137) returns the unfiltered…
+- [Medium] aqr113c_get_features() now builds the speed and Autoneg
+  capabilities entirely from live PMA/AN registers, but nothing…
+
+--
+
+net: phy: aquantia: read AQR113C abilities from the PMA
+
+This commit replaces the fixed AQR113C link mode list with the abilities
+reported by genphy_c45_pma_read_abilities(). It also sets the PMA/PMD and AN
+bits in mmds_present so the read works when the PHY was found via Clause 22,
+and keeps the TP link mode set explicitly.
+
+> diff --git a/drivers/net/phy/aquantia/aquantia_main.c b/drivers/net/phy/aquantia/aquantia_main.c
+> index 312bae4927a8f..a3c57350d0d7f 100644
+> --- a/drivers/net/phy/aquantia/aquantia_main.c
+> +++ b/drivers/net/phy/aquantia/aquantia_main.c
+> @@ -1136,20 +1136,14 @@ static int aqr111_get_features(struct phy_device *phydev)
+>  
+>  static int aqr113c_get_features(struct phy_device *phydev)
+>  {
+
+[ ... ]
+
+> +	phydev->c45_ids.mmds_present |= MDIO_DEVS_PMAPMD | MDIO_DEVS_AN;
+>  
+> -	linkmode_set_bit(ETHTOOL_LINK_MODE_10000baseT_Full_BIT,
+> -			 phydev->supported);
+> +	linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, phydev->supported);
+>  
+> -	genphy_c45_read_eee_abilities(phydev);
+> -	return 0;
+> +	return genphy_c45_pma_read_abilities(phydev);
+
+[Severity: Medium]
+Does aqr113c_get_features() now also report backplane modes in
+phydev->supported?
+
+The commit message says:
+
+    1.11 = 0x40fc and 1.21 = 0x0003, i.e. 100M, 1G, 2.5G, 5G and 10G.
+
+0x40fc also has the 10GBASE-KX4 (0x0008), 10GBASE-KR (0x0010) and
+1000BASE-KX (0x0040) bits set, and these are mapped into the supported mask:
+
+drivers/net/phy/phy-c45.c:genphy_c45_pma_read_ext_abilities() {
+    ...
+	linkmode_mod_bit(ETHTOOL_LINK_MODE_10000baseKX4_Full_BIT,
+			 phydev->supported,
+			 val & MDIO_PMA_EXTABLE_10GBKX4);
+	linkmode_mod_bit(ETHTOOL_LINK_MODE_10000baseKR_Full_BIT,
+			 phydev->supported,
+			 val & MDIO_PMA_EXTABLE_10GBKR);
+    ...
+	linkmode_mod_bit(ETHTOOL_LINK_MODE_1000baseKX_Full_BIT,
+			 phydev->supported,
+			 val & MDIO_PMA_EXTABLE_1000BKX);
+    ...
+}
+
+The fixed list being replaced had none of these modes. They would now be
+advertised by default and reported to userspace on a twisted-pair port.
+
+phy_ethtool_ksettings_set() only masks the requested advertisement with
+phydev->supported, so a request for just KR, KX4 or KX would now be accepted
+where it previously returned -EINVAL.
+
+Neither aqr_config_aneg() nor genphy_c45_an_config_aneg() can program those
+modes. Would such a request clear every BASE-T speed advertisement and leave
+the link unable to come up?
+
+Assuming the AQR113C has no usable backplane media side, could the three modes
+be cleared after a successful PMA read? If exposing them is intended, could
+the commit message say why?
+
+[Severity: Medium]
+Can these registers be read before host-loaded firmware has finished starting?
+
+If no firmware is running at probe time, aqr_firmware_load() loads an image
+from nvmem or the filesystem. aqr_fw_boot() then releases the microprocessor
+and returns immediately:
+
+drivers/net/phy/aquantia/aquantia_firmware.c:aqr_fw_boot() {
+    ...
+	phy_write_mmd(phydev, MDIO_MMD_VEND1, VEND1_GLOBAL_CONTROL2,
+		      VEND1_GLOBAL_CONTROL2_UP_RUN_STALL_OVD);
+
+	return 0;
+}
+
+aqr_wait_reset_complete() isn't called again after that, so the sequence is:
+
+phy_probe()
+  aqr107_probe()
+    aqr_firmware_load()
+      aqr_wait_reset_complete()    <- -ETIMEDOUT, no firmware running
+      aqr_firmware_load_nvmem() or aqr_firmware_load_fs()
+        aqr_fw_boot()              <- returns without waiting
+  aqr113c_get_features()
+    genphy_c45_pma_read_abilities()
+
+If AN STAT1 and PMA STAT2 still read as zero at that point,
+genphy_c45_pma_read_abilities() skips the extended abilities and returns 0
+with no speed modes and no Autoneg. phy_probe() then does:
+
+	if (!linkmode_test_bit(ETHTOOL_LINK_MODE_Autoneg_BIT,
+			       phydev->supported))
+		phydev->autoneg = 0;
+
+Would that leave the PHY with no usable speeds and autonegotiation disabled
+until it is probed again? The fixed list didn't depend on this timing.
+
+What these registers return while the firmware boots depends on the hardware
+and couldn't be confirmed from the code. The driver does already poll in
+aqr_wait_reset_complete() and aqr_gen2_fill_interface_modes() for values that
+aren't valid right away.
+
+Could aqr_wait_reset_complete() be called after a host firmware load, or
+before reading the abilities here?
+
+>  }
+>  
+>  static int aqr_gen4_config_init(struct phy_device *phydev)
+
 -- 
-2.47.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224051715.1129100-1-shengchao.guo%40oss.qualcomm.com
