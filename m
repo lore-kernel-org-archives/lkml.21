@@ -1,72 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798465984;
-	b=SD3D5YKqfALLOaNJSuBbOiqZRW8yBA+SAG6Sc2vyAupfI9WfYm/NFtOB6lMl/z28ftdQ
-	 /jqC09uE5wV4M4XNZnSgTWGZ/gd2Enly5dW9wVL4UyODjKL0BWng6S+IG0keI7SSLLY9e
-	 ePC6o4Ur8J5OFtChyTweuPEzqmobNuyuuYqA4o8NwxEq0MN577tv636Px6HapCTUWWTMl
-	 44Is7DNRB9xxXCtCV3UJn8WLeA+kcPC0ipLMs5sED7AOi/OqsyW7rBTwnv3G6c/ZlnrOw
-	 OOpcYnHTmWYZ3aADxyOcwXjynDeLXo7dD+ABvQwlrd4nasqY0MyCR5ooETyXRV2kpzA==
+	t=1798466056;
+	b=JsA8iY7A/OAYZB626ljQsFaP1X5bZpRqtZLmYsUIidQRPz6w7umo3qvPb/CeUzVJYP4t
+	 c22sL79PLZCrNAV1SZ1xNgru1FLvoKwX+KW7aS/4T7kPrYaC7u+7nU3+FNhZ/rToUNFVE
+	 1/4hXqyOphUTi6nQKvjjEd06S7E2VE4L6V3h567yzPx5L62KPMleWnE4ProbQF98wq+c9
+	 1gmZIWjN13t7KPW8UjiV/MMkm82r0eX/OCKKKyqyXNM/NiWp/kAmAY2Ipy/oteeaYpXUJ
+	 QmGCy4gbW2bSsyD7PoP9aVik1QnMOsvRW2gF/5VzTLC7YNITlUnVGAYVBJgX7Ksfifw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798465984;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=KQLzWUwy2cDXkJH8TBQOIKiShJwwUPmDvtNlXHppeY0=;
-	b=U6VipgvTvF6iIGn++GQ4KLIciWItprc2yAlGuLw1jJDxYKI2DTqzN6e0h6RM/RGDlewK
-	 nM21DGCiYTSPItj/DQMxfHTm/uLHmBVV3U81TrMevv5s32ze+w+3m3kCb6gJ4z3ZcInzM
-	 s/oBC3IPo0agxpDg9bk9TyfbySxq5D37unlJfM8q8RVjEPZVF1cDtRiubXFQpUHIbqgOV
-	 v8TcQyLRKx2rnFg6SsIWmZoR6X8QS4bOEl7g/1ma8N/3yzlzzmLde+ib2PNE09ile85g2
-	 Zyhb16A5aKYglk7wxs3crtmv+TcKBnJV3ldKSXXQWpylY/1lbuiwjOYMYgRdvYSBClg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466056;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2kN/pcyEeM3da62ng5J+9qpC+7tqd9mtFmCAwZyMwsI=;
+	b=aO/nE3fDKkilkUo0siUhIAzwWDQCR68E+fgM++qQUybOdVqnjkwwen6PXqy/Xkw0Heiu
+	 QWqDFW3x+iIEMVDTOCydKa96irolYylt7VcolOk1Kkp9PWhuKasrJd0JwWEfJMmYLZ5Bi
+	 XZqiqdHTApyxOI+ORCVOest2T9wAW6hgbinVDL3SjuSATqZrzmiOPnjIhzSMqYN74Pskr
+	 RV5r+thMFrkeQ5uAq3Zk+dGe4JlY0pgrayQJ1OE9GDX1/CUzlXJWIa1LfJWp7kBxLQjkG
+	 6wNDPRtge1Az4HD41lFSJqfZhRe9MDvnG4hwhmgOHLfHxdZkgjq5wXcp189/02nx+Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b="Evv/5uMW";
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="fjaJwrS/";
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 801D5606A682;
-	Mon, 28 Dec 2026 13:53:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 801D5606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE24606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:54:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FE24606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=Evv/5uMW
-Received: from mxct.zte.com.cn (unknown [192.168.251.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jyd8G10v0z8XrrZ;
-	Mon, 28 Dec 2026 21:53:02 +0800 (CST)
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jyd874nZGz5B7RN;
-	Mon, 28 Dec 2026 21:52:55 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1798465975;
-	bh=dlrBWN5Rg42nszAa12GoEb+OZJYOuFSdNJucZZTb2dE=;
-	h=Date:From:To:Cc:Subject;
-	b=Evv/5uMWO96NRgN3oX+Sdv9ijHtteEO/7J/8m7JUEbzjcA88XXEW+YNOvSBBVy5J3
-	 6VNNDLNeY2niUGW0eUGQyvXmcRe7+tCdxCagjlVbH6CdPNpDMuHa1IwfF9EgKdHysG
-	 OZsAL9q1KSAJdWcZcUPFd51TLkJU/FnkRdca4wL09iE5PgMWgc41UycQp0OkqymSAj
-	 AJI4kfaEtItvVAyY4W5AJlNVMYnbqStfOC7zxnt/Br7KTpHxIgW+7Ziy0HJKE/RCDV
-	 3KxTPQMabelWiu7epEDq+Ts+1EFyLTpCg85pNiQ5AzT8PfIUv6jpo7+w0nu+kbkHPY
-	 PYGjPb+DFmkqg==
-Received: from xaxapp01.zte.com.cn ([10.88.99.176])
-	by mse-fl1.zte.com.cn with SMTP id 6BSDqoxf029012;
-	Mon, 28 Dec 2026 21:52:50 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp04[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Mon, 28 Dec 2026 21:52:53 +0800 (CST)
-X-Zmail-TransId: 2afb6b3269b5fcf-fba6f
-X-Mailer: Zmail v1.0
-Message-ID: <20261228215253432BuzjLVId7ebmFuW8n9wn9@zte.com.cn>
-Date: Mon, 28 Dec 2026 21:52:53 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=fjaJwrS/
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c55e785b41fso830626366b.2
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:54:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1798466054; x=1799070854; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2kN/pcyEeM3da62ng5J+9qpC+7tqd9mtFmCAwZyMwsI=;
+        b=fjaJwrS/zSHEI7w67W9gJs9Pgi8CoH9LdIr22TeNZNaz0vpxzS5YyaKKhcESUh86aA
+         MLDbcglmUPfgMUI/wITp7u1vaXi7J4hpyekJfodHi9+XPUfPXTDsBobw1CZONPvQ3nLM
+         LEASXjYsP8aychAYazZ289iXZ1zPeJpQms0Ov6PelnvMP4P5nvvc+jbs3aBAHwAHObK9
+         M6GJcor++7GrsnJ8TCVZIHH+C9g2CMY0v6P7efAM+CSpO+G5HljuDxigxU+jwrmVINTC
+         zdY0xe5nniQOaJsN7Vcn6Ayr/s7KvXGMdcVNxKZFWFVqHof3w4m1dsBdyjGkO7HG6ubr
+         rTJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798466054; x=1799070854;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2kN/pcyEeM3da62ng5J+9qpC+7tqd9mtFmCAwZyMwsI=;
+        b=kD8LgC8tBIBtk6X1OaR6Ihan95jfLSacQ8kDN0KVmNwH+/DFZbR5Q3Kyqes96G6od1
+         Bqr4QswLUrvfFi12lu2w1rgKfDWOvFtn9986Wt0e943XHecV9LKVPaNeQHSkuY1kPI0B
+         nfKi6GSysuQffgpWSaGpp8iNVKpVSNd4TAy+0t4cZ5t5mCVXPPmuorJA33fjsJzGW+bD
+         ybwzNGHVjKEth0vSpjkLcMkjAmpKHGOV0kJnCAxX19LTA+J6N3BdLHUFZLasft5GpnhP
+         gkGQN13ItIRhyG7y4nVlgkG4eKGtDkywRA5gEbYIsJ50vf85Xfdg7dJy6cbJCH0yFC3t
+         01DA==
+X-Forwarded-Encrypted: i=1; AL+hErE/KmJvJwWUN82dFbrVDD2Mnd9GAKiKeEeOtOrXr2DMw9Ni7mPZualeZ5Q1/X/8mVg4tKzzHc3strMIZ+c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEAXPA7ieGKwJPF49S202nKbgLVRukI6i2fy6++GcCZZ1X8sPt
+	/aVd3oqgQ3f7PKhLMsm/HhOE9UgpbaTaL7wmhwfOLxXboonDq4/IeT3KYDHgMw8LCNIp878KXc5
+	AayMe6Bth
+X-Gm-Gg: AZFdTZcIgqyPT3YwXhJ0vUINcfggO5ZEA3iVClgcTV3oZT2D9P6kNEIoTNKSe405BKL
+	Zq6r2KvxVE5vYODXsySTabN2Y/x2W0UY9r5pcFJ4z7bdlr9Dusbc38XtPWEO0UULlp9bzX+0IKZ
+	BiPUyyyuv+ZjwEadHGgzwxzVZ4TNBdOLbo0KUV86fgeSluDg/mVXS1EiUKAkrwPbFCcjM7wFY+6
+	s9HAoZvKmyjELct6NOn9JAxmjRKD3zh4rNxOvFAZ9psff6c753QAP9W8JO5daXCJIWGACCak1xX
+	3/4gU+f5xAVMfi7GjBrVk7Ul457qDT03iZeD+xBUHUWcy0Ye/tquVlBdZLhIhIX0BkZ7of1Cl8B
+	PyGbZfjkDwsmS7Au1hfTTvBJeMqQlRcjivp6uEWJ5w7fwJtZJUx4xgG7yoWJzp/LMgazWL87JJ6
+	rY2VXO9cCx7jfK32+Vxx3Hk9Rht+bLRlXUxqAAOd6NJq/c2XaLxsAm9H3U6/Fvmdg/RmiFnZeuP
+	OgL0zDIOjD1TevAZAzHI2kyMYfgo45VTPspEi020vB9Qj9oYYoFp6vXOvUmhStiB1tDS/gsTlht
+	DoKAM5eQ7mWrbsLBNvzkX5/zjpMHXdCX/2lLh4756NdOjohRvNDN411qsHZMz9lEeJrfL8P+6UN
+	RlA5rH5k+/rgUuf9hx9QigRJKcECsJheh717AfDSPaxk8JtTsDHXEXzJtCsR559GiHo6Hl/Pq6R
+	kBdt0geUGO16q2ULE6GkHU+UoLepvXz8f3+jFb93tBL/VVZGQ/Rzezgf7iQh/5IwCmMO4aTEMMu
+	Dq7P3EI3xGot7vwn15KS2DIJI+/b4fWPdd+Z1BtunN3DbHknFjoeH+ri4qHx2D/v1hmNHCNeB0i
+	rkwFGJliAtGCIcUWmfxV3ejHYhah8hxoCMFifhacH8GkrpWF9IegNg//ImhU24Y=
+X-Received: by 2002:a17:906:99c2:b0:c59:c1ed:e4e5 with SMTP id a640c23a62f3a-c59ea82506amr1078862866b.38.1798466053766;
+        Mon, 28 Dec 2026 05:54:13 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd9513ab7.dip0.t-ipconnect.de. [217.81.58.183])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f789sm781973766b.12.2026.12.28.05.54.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 05:54:12 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	willemb@google.com,
+	willemdebruijn.kernel@gmail.com,
+	dsahern@kernel.org,
+	idosch@nvidia.com,
+	shuah@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	steffen.klassert@secunet.com,
+	nbd@nbd.name,
+	kuniyu@google.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 0/2] net: gso: TTL of fraglist segments
+Date: Mon, 28 Dec 2026 14:54:08 +0100
+Message-ID: <cover.1798465950.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,83 +111,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <mkp@kernel.org>, <linux-scsi@vger.kernel.org>,
-        <target-devel@vger.kernel.org>
-Cc: <James.Bottomley@HansenPartnership.com>, <linux-kernel@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIIHYyXSBzY3NpOiB0YXJnZXQ6IGNvcmU6IHJlcG9ydCB1bml0IGF0dGVudGlvbiBpbiBub24tY2xlYXIgbW9kZQ==?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6BSDqoxf029012
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 192.168.251.13 unknown Mon, 28 Dec 2026 21:53:02 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B3269BE.000/4jyd8G10v0z8XrrZ
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+Forwarding decrements the TTL or hop limit only in the first header of a
+fraglist GRO packet, and the other segments leave with the one they
+arrived with. Patch 1 copies the changed fields to every segment when
+the packet is segmented. Patch 2 adds a forwarding selftest for it.
 
-core_scsi3_ua_for_check_condition() uses the head flag to indicate that
-it reported a unit attention.  When emulate_ua_intlck_ctrl is not
-TARGET_UA_INTLCK_CTRL_CLEAR, it records the highest priority unit
-attention and leaves it on the list, as SPC requires, but breaks out of
-the loop without clearing head.  The function therefore returns false
-and translate_sense_reason() completes the command with SAM_STAT_BUSY
-instead of a CHECK CONDITION carrying the unit attention.
+Eric Dumazet asked about this in his review of the ipmr GSO patch [1].
+On an IPQ8074 router running OpenWrt (kernel 7.3) with rx-gro-list on
+its LAN port, 37 to 78 of 4000 datagrams per run left with the sender's
+TTL; with patch 1 none did (IPv4 and IPv6, 3 runs each).
 
-A Linux initiator requeues commands completed with BUSY, so a retry hits
-the same uncleared unit attention and gets BUSY again.  The condition is
-not reported as CHECK CONDITION, and commands that hit it keep failing
-until another path clears the unit attention.
+In QEMU, with veth and net at 38541e187605, 3900 of 4000 UDP datagrams
+and about 13100 of 14000 TCP segments kept the sender's TTL, over IPv4
+and IPv6, and the UDP ones also through a multicast route. With patch 1
+none did (3 runs each).
 
-Clear head in the branch that reports the unit attention without
-clearing it.
+I used Claude (Anthropic) to help write these patches.
 
-Fixes: 325c1e8b248e ("scsi: target: Fix handling of removed LUNs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-Changes in v2:
-- Fix the Fixes tag: the BUSY regression was introduced by
-  325c1e8b248e ("scsi: target: Fix handling of removed LUNs"), not by
-  the initial LIO target import.  No code changes.
+[1] https://lore.kernel.org/netdev/CAL4Wiiq+z9rcCXUWyscc1=EJPaDwvHBNbXRbFunSurVy2wiuew@mail.gmail.com/
 
-v1: https://lore.kernel.org/all/20261228210945920wcnXS_d-BUw357PA33c9l@zte.com.cn/
+v2:
+ - patch 1: read the fraglist flag where it is declared, so that the
+   patch applies next to the pending "net: keep the TCP fixed-ID flags
+   on the header they describe" (NIPA)
+ - patch 2: skip the test when the hardware forwards the packets, drop
+   the TCP cases, which plain TCP GRO passed as well, and fix the other
+   findings of the Sashiko review and of shellcheck
+v1: https://lore.kernel.org/netdev/cover.1797599766.git.julius@bairaktaris.de/
 
-Tested on 7.4.0-next-20261221 (742bc5bf1c12, QEMU/TCG x86_64 guest) with
-a test-only kernel hook that fills a device entry with a POWER ON unit
-attention and calls core_scsi3_ua_for_check_condition() with
-emulate_ua_intlck_ctrl set to both NO_CLEAR and ESTABLISH_UA.  The
-unpatched kernel returns false with the unit attention still queued, so
-translate_sense_reason() completes the command with BUSY; the patched
-kernel returns true with the same sense code while leaving the unit
-attention queued, so it completes with CHECK CONDITION:
+Julius Bairaktaris (2):
+  net: gso: give every fraglist segment the TTL of the forwarded packet
+  selftests: forwarding: add a fraglist GRO forwarding test
 
-                            unpatched              patched
-  return value              false                  true
-  key / ASC / ASCQ          0x6 / 0x29 / 0x00      0x6 / 0x29 / 0x00
-  unit attention queued     yes                    yes
+ net/ipv4/af_inet.c                            |  14 ++
+ net/ipv6/ip6_offload.c                        |  13 +
+ .../testing/selftests/net/forwarding/Makefile |   1 +
+ .../net/forwarding/router_fraglist_gro.sh     | 226 ++++++++++++++++++
+ 4 files changed, 254 insertions(+)
+ create mode 100755 tools/testing/selftests/net/forwarding/router_fraglist_gro.sh
 
-Both modes showed the same result.  The command, device, session and ACL
-objects were fabricated by the hook; no real fabric or initiator was
-exercised.
 
- drivers/target/target_core_ua.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/target/target_core_ua.c b/drivers/target/target_core_ua.c
-index ea97b05d47ab..787e929a1eff 100644
---- a/drivers/target/target_core_ua.c
-+++ b/drivers/target/target_core_ua.c
-@@ -231,6 +231,7 @@ bool core_scsi3_ua_for_check_condition(struct se_cmd *cmd, u8 *key, u16 *code)
- 		 */
- 		if (!dev_ua_intlck_clear) {
- 			*code = scsi_sense_code(ua->ua_asc, ua->ua_ascq);
-+			head = 0;
- 			break;
- 		}
- 		/*
+base-commit: 38541e1876059ae879107224d2e9e86d11bb7504
 -- 
-2.27.0
+2.53.0
+
