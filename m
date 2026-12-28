@@ -1,64 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.3.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439532;
-	b=GMBjPZTTXWiVNw4YHodA7JZpBc+980cz9AuhOU7V1AkRAOfjMTySWq8Zdp7HZzrcmB47
-	 AqpcABU61iiqdRpx6vx+CvqYXJrhRR+6wgy1gf3/jKaSmpg2BSPjF43VlCQeVES+BpJVC
-	 qd9R2cVUdTP601MnORfh/82xQt786ZZ3GPmh8hY4AnCPosTtC/q5swm3oV6D6ux4C2ypP
-	 NDVsC75J+6gi5uNJMfMgluFM6fWkrLt/ACprYCSdmZ1kjlOmuWWEyd5anNIZqvMxXlm9T
-	 ydy5gs8iP1gg1mR0gqmgLAwSGYn4QvTJ1kJ/M99DWskm/EC1p65/GkSHwe1kbLZPSbw==
+	t=1798439797;
+	b=ytQOFvBw4WQBSmQQfJUh/UYyRJwD+lg8gaPFDQeYzV2dKx1JW4+3UHpv8ImFmwar0ssT
+	 nA2+Ug/3DDyp3fhksuR2D0NQaV1/N4Oq/eLBb2aks5HYgN+l+xWq8B2fXhKk5UKbi48Ma
+	 CCHoSp8OWsiewiGBSCTupYhiVEy9kcJi6cBXSdWszDf7rgyCLoD/Z1mTsV8GlrNwnvlc6
+	 ipK4iXB/C8PwTK5DPV5INBjwSOlgaxX80BpsX+Cxj0g9vymp5ftm9bfV0FItRYOGNZdID
+	 wGpxML9ZJp4a8JWYN6YHGVpFIowmh/OtbLmpTx4C5MijuGrgx/Q/rknIdq3S1ROx4RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439532;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
-	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
-	 Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=Zo+fNk5HteQZrdoFmwDc4ac6AUxpzIoubGT9OF6ZRqU=;
-	b=QHpFDcOhnGnAlpnrDSlJWobGXjQpZaXG6bkb5VOYZTGd+ZnHm5JcPsiwXjS8KZG4FJqa
-	 4PpXKTLkWwRyOnDuyKAwkGutSFZFtWxzpFrglwxbBw7HAcKv6Xi1N3iVB/9dXzWdXVTnk
-	 J4WYfHcjudLj1/xq+a13Bo146Jg6D72cO6V+SoG8pnJaeKrusGzNYRaHwB8LL6kbQI8T6
-	 p2T3FKGnluR3X/MSvBxEKI7luG40Igg3mDUtaX0TeyZ0OaLDd12B6K6n4HxPrZLTFxhUK
-	 ewnWHQcdmKz0Fdd/pciOmqo/d9rUoaYryWiA4AL5aHCM36vR2RYF2e2bW+uGorsqv1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439797;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=PsOXn1+zfTeQ/tfgZ35Dxxx3VugVvBd+XbkXorEkE/k=;
+	b=KQKif+s0GV9KdYwXG09Gmd+rbkx0TFoWdiyAMlWhM6QTOlJPjlegXYQ2HoW4F7GqfVVv
+	 gXrEMF4215LceFh7KLxlHijMUhuG38goMuR1yz6NuF8mhFesG1J80TmuWs7+wv+WLSvkC
+	 ubV/X7fHEFUc/+WDb7WKu5ngYKdnb+L55hvXeSI3G7zae3l54IkPGxRHK/vQqtm7mJwkD
+	 SkgbySi2XTis2tSYOn+kdrEmj+GItZN6AcBnDLDpYbhbHK6TQKF/mwMOkJooO02Qg4ytL
+	 1+vqlsUJuVf+o1OZ98i3UdFI1njI9viY4iQLyTUpma9bNx6CGTJBCM7d7durwpNfJ3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=faris0x.dev;
-	spf=pass smtp.mailfrom=rsend.faris0x.dev;
-	dkim=pass header.d=faris0x.dev header.i=@faris0x.dev header.a=rsa-sha256 header.s=resend header.b=ERhsckoE;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=DuTkf6DO;
-	arc=none smtp.remote-ip=54.240.3.26
-Received: from a3-26.smtp-out.eu-west-1.amazonses.com (a3-26.smtp-out.eu-west-1.amazonses.com [54.240.3.26])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXYmtkBO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72571606A682;
-	Mon, 28 Dec 2026 06:32:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72571606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=faris0x.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.faris0x.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B47C606A31F;
+	Mon, 28 Dec 2026 06:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=faris0x.dev header.i=@faris0x.dev header.a=rsa-sha256 header.s=resend header.b=ERhsckoE;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=DuTkf6DO
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=faris0x.dev; t=1798439529;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=OJ8zwK3tuBpxRL2EXmxzZ9uxuDEYuMW+my3l9lZ3vg0=;
-	b=ERhsckoEhCglR7TpfXl6sJ3J3D9rPgGgUml7TG0LY+WbOXbEbqLlWJ4di25yizSR
-	YFTxr15JU6fPnZoZalbL85W5evMwjWhKD5Gxvkx+nVqEkCH3bU+nMGj4+SlMRn3hQ8L
-	LIowFOt869sq+oH4IMtjd8c0LgzBc6LMWWfkLO+w=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1798439529;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=OJ8zwK3tuBpxRL2EXmxzZ9uxuDEYuMW+my3l9lZ3vg0=;
-	b=DuTkf6DOn9YJpcD/Ull8QaSLfLOdHTH4FBCx2CBmz2t0ENlhUiQDyaXcsmgMJ93T
-	TmynBLlXGCWg2npH7/d2gcEx54dUKR6ySionYS2igrc/7h653vR9v8Pe1DVDM8LdutH
-	iSHaVfXYZHl7w0hBTFnmqpX0InN0IvMlfuQppb8Q=
-X-Mailer: git-send-email 2.98.0
-From: Faris Alfarhan <alfarhan@faris0x.dev>
-To: apw@canonical.com, joe@perches.com, dwaipayanray1@gmail.com, 
-	lukas.bulwahn@gmail.com
-Cc: ojeda@kernel.org, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] checkpatch: add warning for panicking Rust methods
-Message-ID: <010201a2bb596cea-15443d97-818f-4233-921e-960f8828a498-000000@eu-west-1.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 28 Dec 2026 06:32:09 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXYmtkBO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8161F000D9;
+	Mon, 28 Dec 2026 06:36:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798439796;
+	bh=PsOXn1+zfTeQ/tfgZ35Dxxx3VugVvBd+XbkXorEkE/k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=XXYmtkBOiBYoYPU4TFbi0EOPr4aSOHUz14SQOPqI6dv8+s9P2NHtrkYl0Fp3PKzjl
+	 18DmHgrpRJSae60hpWuJqDuLQMIAnwKz8GNzN0P5cI34Pt3DhuKhiULNXIH+X526ji
+	 T0RK3AWb3l9lDb4ndCDFXY2y4fQP+HQb3BGKUk8D2UdQx8yETeTDcX7hlUWMq4YbeM
+	 F2cH3MNji1j9Gjfek77dWyRSuV67aFiaiSg8EoJ+tUAo6YYk6pMnaxW/wptHTl0KOp
+	 TXB7yEZIP3k09dqInGBJvfoVnPA1nXkguXkD9iMR6cpIqmNcp0xIUjNtO2MFAHwqYt
+	 OuzBYXKmDRFfw==
+Message-ID: <fd1115ff-e67d-431a-b82c-1940c7780c21@kernel.org>
+Date: Mon, 28 Dec 2026 15:36:32 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,106 +51,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.eu-west-1.DqRHLKijaGMkx+IFVMmt3hrkogvWkP5VTk8ZpHVn0s7vYsmCoNZC0Nnr6UTa5Gx8ibOeK5FaMJCOUZYPFJAJ/ULvApBQ24PbYT191wo90/nz7zwMaAjyu1+l2U50tf8zSKH+cQj37gnFZuf5mMcaehNiTgdHhbVIBDyOlCnwB/U=:1.eu-west-1.xc5b6Z4+0WlftYwtQHAHsTtsfYdZQImSOXWypZD9BdY=:AmazonSES
-X-SES-Outgoing: 2026.12.28-54.240.3.26
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ata: libata-core: Quirk INTEL SSDSC2KB240G8 max_sectors
+To: Jack Sweeney <jackhsweeney1@gmail.com>, cassel@kernel.org
+Cc: linux-ide@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261228052944.72682-1-JackHSweeney1@gmail.com>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <20261228052944.72682-1-JackHSweeney1@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Rust panics currently crash the kernel, so warn about common panicking
-methods such as unwrap() and expect() in patches touching Rust files.
+On 12/28/26 14:29, Jack Sweeney wrote:
+> Commit 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP") increased
+> the default max_sectors_kb from 1280 KiB to 4096 KiB.
+> 
+> INTEL SSDSC2KB240G8 with FW rev XCV10120 times out when sending I/Os of
+> size 4096 KiB:
+> 
+>   ata1.00: exception Emask 0x0 SAct 0xffffffff SErr 0x0 action 0x6 frozen
+>   ata1.00: failed command: READ FPDMA QUEUED
+>   ata1.00: cmd 60/00:40:e2:bb:81/20:00:0d:00:00/40 tag 8 ncq dma 4194304 in
+>   ata1.00: status: { DRDY }
+>   ata1: hard resetting link
+> 
+> This reproduces on demand with parallel 4 MiB O_DIRECT reads: with
+> max_sectors_kb set to 4096, commands start timing out immediately, while
+> the same workload with max_sectors_kb set to 4095 completes without
+> errors.
+> 
+> INTEL SSDSC2KG480G8 and SSDSC2KB480G8 with the same FW rev have the same
+> problem, and are already quirked with ATA_QUIRK_MAX_SEC, with value 8191
+> (sectors). Do the same for the SSDSC2KB240G8. The SSDSC2KB240G8 keeps
+> ATA_QUIRK_ZERO_AFTER_TRIM, which it previously got from the "INTEL*SSD*"
+> entry.
+> 
+> The timeouts were diagnosed, and this patch written and tested, with the
+> help of Claude Code.
+> 
+> Fixes: 9b8b84879d4a ("block: Increase BLK_DEF_MAX_SECTORS_CAP")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Claude:claude-opus-5-6
+> Signed-off-by: Jack Sweeney <JackHSweeney1@gmail.com>
+> ---
+> 
+> Seen on a Supermicro SYS-5018D-FN8T (Intel 8086:8c02 AHCI) running the
+> Proxmox VE kernel 7.0.14-36-pve.
+> 
+> Tested on the unpatched kernel by changing queue/max_sectors_kb, using 24
+> threads doing random 4 MiB O_DIRECT reads from hugepage backed buffers:
+> 
+>   max_sectors_kb  duration  data read  avg request  timeouts
+>   1280            19 s       9446 MiB  1021 KiB     none
+>   4095            31 s      15835 MiB  2041 KiB     none
+>   4096            142 s        96 MiB  3937 KiB     yes, 128 failed commands
+> 
+> At 4095 each 4 MiB read is split in two, hence the lower average. All 10
+> timeouts logged during the five days before the test also had a 4096 KiB
+> command outstanding.
+> 
+> Also tested with this patch applied to the Proxmox VE 7.0.14-36 kernel
+> source (reduced driver config, started with kexec), with nothing else
+> limiting max_sectors_kb:
+> 
+>   ata1.00: Model 'INTEL SSDSC2KB240G8', rev 'XCV10120', applying quirks: zeroaftertrim maxsec
+>   ata1.00: maxsec quirk is using value: 8191
+> 
+>   max_hw_sectors_kb and max_sectors_kb both came up as 4095. The same
+>   workload ran for 61 s and read 31567 MiB, with no timeouts and no
+>   failed commands.
+> 
+> Build-tested on mainline at a79543c10b20 (x86_64, drivers/ata only, W=1,
+> no warnings). Not booted on mainline.
+> 
+> Same problem as the recent SSDSC2KB480G8 fix:
+> https://lore.kernel.org/linux-ide/20261203141140.1480089-2-cassel@kernel.org/
+> I kept a separate entry instead of widening the 480G8 pattern, so that it
+> does not match models I can't test.
+> 
+>  drivers/ata/libata-core.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
+> index d4d6759..51ddd46 100644
+> --- a/drivers/ata/libata-core.c
+> +++ b/drivers/ata/libata-core.c
+> @@ -4203,6 +4203,7 @@ static const struct ata_dev_quirk_value __ata_dev_max_sec_quirks[] = {
+>  	{ "LITEON CX1-JB*-HP",		NULL,		1024 },
+>  	{ "LITEON EP1-*",		NULL,		1024 },
+>  	{ "DELLBOSS VD",		"MV.R00-0",	8191 },
+> +	{ "INTEL SSDSC2KB240G8",	"XCV10120",	8191 },
+>  	{ "INTEL SSDSC2K[BG]480G8",	"XCV10120",	8191 },
+>  	{ "INTEL SSDSCKKB240G8",	"XC311102",	8191 },
 
-Also teach sanitise_line() about Rust raw strings, including multiline
-ones, so calls inside string literals are not reported.
+Looks good, and the culprit here seems to be FW XCV10120...
 
-Suggested-by: Miguel Ojeda <ojeda@kernel.org>
-Link: https://github.=
-com/Rust-for-Linux/linux/issues/1191
-Signed-off-by: Faris Alfarhan =
-<alfarhan@faris0x.dev>
----
- Documentation/dev-tools/checkpatch.rst |  6 =
-++++++
- scripts/checkpatch.pl                  | 27 =
-++++++++++++++++++++++++++
- 2 files changed, 33 insertions(+)
+Applied to for-7.5-fixes.
 
-diff --git a/Documentation/dev-tools/checkpatch.rst =
-b/Documentation/dev-tools/checkpatch.rst
-index 6139a08..b4fc333 100644
---- a/Documentation/dev-tools/checkpatch.rst
-+++ b/Documentation/dev-tools/=
-checkpatch.rst
-@@ -303,6 +303,12 @@ API usage
-=20
-     See: https://www.=
-kernel.org/doc/html/latest/process/deprecated.html#bug-and-bug-on
-=20
-+  **AVOID_UNWRAP**
-+    unwrap(), expect(), unwrap_err(), and expect_err()=
- should be avoided in
-+    Rust code unless absolutely unavoidable.  A Rust=
- panic crashes the
-+    kernel, so prefer proper error handling.  Calls =
-inside comments or string
-+    literals, including raw strings, are ignored=
-.
-+
-   **CONSIDER_KSTRTO**
-     The simple_strtol(), simple_strtoll(), =
-simple_strtoul(), and
-     simple_strtoull() functions explicitly ignore =
-overflows, which
-diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
-index 67b0e3c..58ede0f 100755
---- a/scripts/checkpatch.pl
-+++ b/scripts/checkpatch.pl
-@@ -1653,6 +1653,26 @@ sub sanitise_line {
- 			next;
- 		}
-=20
-+		# Rust raw strings can contain quotes and span =
-multiple lines.
-+		if ($sanitise_quote eq '' && $c eq '"' &&
-+		    substr($line, 0, $off) =3D~ /(?:^|[^\w])(?:b|c)?r(#*)$/) {
-+			$sanitise_quote =3D 'r' . $1;
-+			substr($res, $off, 1, 'X');
-+			next;
-+		}
-+		if ($sanitise_quote =3D~ /^r(#*)$/) {
-+			my $closing =3D '"' . $1;
-+
-+			if (substr($line, $off, length($closing)) eq $closing) {
-+				substr($res, $off, length($closing), 'X' x length($closing));
-+				$off +=3D length($closing) - 1;
-+				$sanitise_quote =3D '';
-+				next;
-+			}
-+			substr($res, $off, 1, $c eq "\t" ? $c : 'X');
-+			next;
-+		}
-+
- 		# A \ in a string means ignore the next character.
- 		if (($sanitise_quote eq "'" || $sanitise_quote eq '"') &&
- 		    $c eq "\\") {
-@@ -3986,6 +4006,13 @@ sub process {
- 			     "Avoid using '.L' prefixed local symbol names for denoting a range=
- of code via 'SYM_*_START/END' annotations; see Documentation/core-api/asm-=
-annotations.rst\n" . $herecurr);
- 		}
-=20
-+# check for panicking Rust =
-methods
-+		if ($realfile =3D~ /\.rs$/ &&
-+		    $sline =3D~ /^\+\s*.*\.((?=
-:unwrap|expect)(?:_err)?)\s*\(/) {
-+			WARN("AVOID_UNWRAP",
-+			     "Avoid using '$1()' unless it is absolutely unavoidable--a Rust =
-panic crashes the kernel\n" . $herecurr);
-+		}
-+
- # check we are in a valid=
- source file C or perl if not then ignore this hunk
- 		next if ($realfile !~ /\.(h|c|pl|dtsi|dts)$/);
-=20
---=20
-2.98.0
-
+-- 
+Damien Le Moal
+Western Digital Research
