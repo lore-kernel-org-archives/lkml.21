@@ -1,44 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798455245;
-	b=VN/dY11SXgYbT3C4r29KuvEeOwx/n8fSS+V4u7Q8cSP9Qn3QsiPYe3sdZ+N02BLDbHzI
-	 +fNUxZKnoT+Fo1QyDDDacVBQ2YvesvGJzB3/j/uRKHIh8v9dM4LMFwaQn4SVekc4NIpJh
-	 UJWv0gbarQ/TENG5Bo1yp1E7rMevVutQ6C1HOTP5jL+MoUnAyu0I/O5UUEWflSTFO3Zag
-	 bfZUXO50u278Twa2uBDAvRx40PChRf9AbpOkorD2DVSfmAmoypQH5rwJ+YqcVAJMn3SmP
-	 +YDOLXVTrp8raxnOiDwuqOehQT1IbY6Wt01nenEsaRLoe8x72yudtK9fAfoBTO/4myw==
+	t=1798455256;
+	b=wJNAg6nVexbxUTXuKbOzfFEgfKS1sX2UWuAWUQbNIjQ0HtzIHUtrRDkYVUFGUijBXpGz
+	 qd6cddTecGI8ZFxmbgoKv9TEFLW4ag9wNs8hO6HvbDmVVuCxAzzHKj3VCmr5tica109Um
+	 k5CKgmuwk3wF9wwPwpQ2f96esfSOyMlSKsDYse4ONEnMm5sORSUQj26rAFQ2BxbYGXWAG
+	 gBoHaF0Jh0h1/xDh+PjMtUXdJK8/CtLGL/neGifk28BBBu0AzQJeELfXDEWIYLk9qSHtr
+	 /eHfFB5H3npaA1V/Cpm+a8HkKC+265iMfutVRJ85/MVHxtkWqYRJ941XneX6az292vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798455245;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:To:
-	 Subject:Cc:From:X-Mailer:References:In-Reply-To;
-	bh=gjTSoVH5nbwPrt1XLBUiYjxz4zvaO13nuTtHQRFhucI=;
-	b=thRgLP3d3wZIlLDs75NikaJxFdRRDYCTpBbyW1DoHUsI4FhUBTye3HS3dMLbyiK8iRWn
-	 xxlcQLmw7f2g9RDQ3kc97yCzx5Y2z4XOXa+zrezWi/YTPV9P7kcg9H0FuNGpzf5oNgowe
-	 AmdhadWqBXNDBBpTYoz1VK0WRaySBUaXOxadW8gYspmSs5MvvSw/D5hfWFIOvJZ1aonNj
-	 BIxqevPAqwR1vusEcJ331SMW8qvBfyLQrLEmNwnP2z8BbFGr+V7YwNHgdKliX7++gwgrE
-	 YDRbapMZrPkiTDHnG7AVCPbJxCx4nrDHlgeVAa4mcHeks/pVIGtrJIEOv5QXSpQKHVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798455256;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=fg06iV9LQPxeXenEqBI4P/SRDcAjVhfqNVnEuZoSuHM=;
+	b=i6dC3gth7gz0R2K5KRJ4FKdmjSm5IuUfqREPGZPQc2KIh8cr1q8ZvESQaEq8FglVsLLo
+	 SW6iN8yUs4KYOFX/CjB7wlrF2+7sr6nIXMXuFEAT3R4xHQMkn5xxkJEpCDggv9ljZi778
+	 mZU8uwr4TUePKuiYBuhRik0qy+PbMvMJ9mMaM5hPFBwxnP4GaGSeagwh+ea6RU+Q8WpFS
+	 jH0aEZtq4+TQHrjYbvbKI+vakZ3AkX6/OlaOYLHi36B5aWDkDSolU1WNS7R7eHcFpaZmm
+	 UQZa1YG4DnECTf5fsyPWKqoAhSvbEObMAioIESAOzh4AoYf05neBII7z7EjPTY6jFXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C25YpPBT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=virtuozzo.com;
+	spf=pass smtp.mailfrom=virtuozzo.com;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b="vGrV+Gy/";
+	arc=none smtp.remote-ip=130.117.225.111
+Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 82CB7606A31F;
-	Mon, 28 Dec 2026 10:54:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81EFF606A687;
+	Mon, 28 Dec 2026 10:54:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81EFF606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C25YpPBT
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 96CDA1F000DA;
-	Mon, 28 Dec 2026 10:54:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798455245;
-	bh=gjTSoVH5nbwPrt1XLBUiYjxz4zvaO13nuTtHQRFhucI=;
-	h=Date:To:Subject:Cc:From:References:In-Reply-To;
-	b=C25YpPBT7yzmwy79HFCkH34bl9grlPRoVtHoDuF1XN2JqlJ88iUscahUdIHUSO0mH
-	 R1gzUF3ypeWUk82LMoMYBAnMk/bofiEqVD5NPYNYtBRmveVopE7mpXsk/bXWwlvb+m
-	 3y/eLFAF7lpABNNUVRslP6rXEVlGuuanUxxleFwcciniQNeWPNUFpFTK+JklEuENav
-	 /2fY0p0gdFXSB8j12wshuiGZI89fesXJufrMJcZLI4smqwn7tXn52pcgPxFuWZ5kP4
-	 XjB+gaBFbyYsmeC95vximgNbY/hRSkgAgMEtbf8s2FrK65dJEFoxLpOrskIQv8ZAFr
-	 lnxnZtzylMg0A==
+	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=vGrV+Gy/
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
+	Content-Type; bh=fg06iV9LQPxeXenEqBI4P/SRDcAjVhfqNVnEuZoSuHM=; b=vGrV+Gy/pQG2
+	lUwhyNDgQ+cPXe84ggQaodxVypwt9NX2q0fnr8a64kyKRNqc8vYs32vpggJcXkQ6HSZGW1yskr1/e
+	Adyy8fXLcmKMAZqN+5jgdU/3xu2G6RDxZvustf/Cv6C6xIo+hkc1tK4sQUsXu1y/3LVpA03XeqsGD
+	cy4yA0qtX2HJh74QHmEERj3qz7s5tFbfYr9TUzs+fGWez0EoE2W5jT2q4LYZBXrtzKzDjeIrkdnMT
+	kq4xgyIlZjxkecjcyqq5+kpgMwRRjjUp72eCsvZ8Xaylv9O7BxTvtZ3TAYTulrNWKfiFpa1qQ7Egv
+	xsFxHhxRKx49Qw0IQdJWPA==;
+Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
+	by relay.virtuozzo.com with esmtp (Exim 4.96)
+	(envelope-from <eva.kurchatova@virtuozzo.com>)
+	id 1xi8MS-00CF0r-1W;
+	Mon, 28 Dec 2026 11:54:03 +0100
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+To: Bamvor Jian Zhang <bamv2005@gmail.com>,
+	Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
+	linux-gpio@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH RESEND] selftests/gpio: skip when gpio-mockup is not available
+Date: Mon, 28 Dec 2026 12:53:58 +0200
+Message-ID: <20261228105409.3799780-1-eva.kurchatova@virtuozzo.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -47,105 +64,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=76177c365e22653ea5662a48996ebe5f7421a1af098da034bf25a374f314;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 28 Dec 2026 11:54:01 +0100
-Message-Id: <DNWB6BXQ818J.M1Z4U51WV9EI@kernel.org>
-To: "Carlos Caiza" <ccelc7@gmail.com>, "Miquel Raynal"
- <miquel.raynal@bootlin.com>
-Subject: Re: [REGRESSION] mtd: spi-nor: 5 s stall on every s2idle resume
- since v7.2
-Cc: "Pratyush Yadav" <pratyush@kernel.org>, "Takahiro Kuwano"
- <takahiro.kuwano@infineon.com>, "Mika Westerberg" <westeri@kernel.org>,
- <linux-mtd@lists.infradead.org>, <regressions@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>
-From: "Michael Walle" <mwalle@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <CAKBaGX3-KW1T0xXXewziRBKPEKuZv3Vb2Jxs=CMfs-M-x9ZvDw@mail.gmail.com>
-In-Reply-To: <CAKBaGX3-KW1T0xXXewziRBKPEKuZv3Vb2Jxs=CMfs-M-x9ZvDw@mail.gmail.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
---76177c365e22653ea5662a48996ebe5f7421a1af098da034bf25a374f314
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+gpio-mockup.sh checks only that debugfs is mounted, so on a kernel
+without the gpio-mockup driver every case fails instead of skipping:
 
-Hi Carlos,
+  # ls: cannot access '/sys/kernel/debug/gpio-mockup': No such file
+  # GPIO gpio-mockup test FAIL
 
-thanks for the report!
+Skip unless the driver is a module modinfo can find, or is loaded or
+built in as /sys/module/gpio-mockup reports.
 
-On Sat Dec 26, 2026 at 8:14 AM CET, Carlos Caiza wrote:
-> Since v7.2, my laptop freezes for 5 seconds on every resume from s2idle.
->
-> The cause is b7b63475903c ("mtd: spi-nor: Create a local SR cache"). It
-> reads the status register in spi_nor_init(), which also runs on resume.
-> By then the driver can't reach the Intel SPI controller: soon after boot,
-> the firmware moves BAR 0 back to its own address (0xfe010000), while the
-> driver keeps using the one the kernel assigned (0x4f800000). The driver
-> reads all ones, takes that for a cycle in progress, and waits for the 5 s
-> INTEL_SPI_TIMEOUT.
->
-> BAR 0 moves on v7.1 too, but v7.1 didn't read the flash on resume. The
-> move itself looks like a firmware bug, so that would be a separate report
-> for the firmware provider. Also, I could only test this laptop, so I
-> don't know how many other machines are affected.
->
-> #regzbot introduced: b7b63475903c
->
-> Tested on mainline kernels.
->
->     Stalls:
->       7.4
->       7.2-rc7
->       7.1 with spi-nor as of b7b63475903c
->
->     Doesn't stall:
->       7.1
->       7.1 with spi-nor as of the commit just before b7b63475903c
->       7.4 with the read moved to spi_nor_scan()
->
-> A plain revert isn't possible on v7.4, because later code uses the cache.
->
-> The read move could be a fix, if the cache doesn't need a refresh on
-> resume.
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+---
+ tools/testing/selftests/gpio/gpio-mockup.sh | 3 +++
+ 1 file changed, 3 insertions(+)
 
-I'm not so sure about that one, as there are also other reads on the
-resume path, eg. for locking etc depending on the configuration and
-flash. I don't think this should be fixed in the core.
+diff --git a/tools/testing/selftests/gpio/gpio-mockup.sh b/tools/testing/selftests/gpio/gpio-mockup.sh
+index fc2dd4c24d06..b13ccecd4a71 100755
+--- a/tools/testing/selftests/gpio/gpio-mockup.sh
++++ b/tools/testing/selftests/gpio/gpio-mockup.sh
+@@ -51,6 +51,9 @@ prerequisite()
+ 	DEBUGFS=$(grep -w debugfs /proc/mounts | cut -f2 -d' ')
+ 	[ -d "$DEBUGFS" ] || skip "debugfs is not mounted"
+ 
++	modinfo $module >/dev/null 2>&1 || [ -d /sys/module/$module ] ||
++		skip "$module module is not available"
++
+ 	GPIO_DEBUGFS=$DEBUGFS/$module
+ }
+ 
+-- 
+2.56.1
 
-Mika, we could do some checking in read code for all-one reads on
-the accessed register (HSFSTS_CTL?) and return EIO. Though this
-looks like an awful hack :( Funny enough there seems to be a macro
-for that: PCI_POSSIBLE_ERROR()
-
-The real fix should be to fix the firmware. But I doubt that will
-ever be happening.
-
--michael
-
->
-> Hardware: HP 250 G8 (board 881D, BIOS F.71), Core i5-1135G7, SPI
-> controller 8086:a0a4, XM25QH128A flash. Running Arch Linux.
->
-> As a disclaimer, claude helped with the diagnosis and report.
->
-> I can send dmesg, .config, traces or the change I tested, and I'm happy
-> to test patches.
->
-> Best Regards,
-> Carlos
-
-
---76177c365e22653ea5662a48996ebe5f7421a1af098da034bf25a374f314
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI/yRIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/iUsAF/YDkAY4sjUXL8u1+seR1JZ3abZZmiLAKI
-5O04HKcRsqZ4PKc+b625wlvqaTZOJq9PAX97jANTrKpnrkTPrDRfDkh5thzGTL3v
-wO3WRYqf3ispRMD4zPoKg6okVhKOHBDjtXU=
-=Zm4R
------END PGP SIGNATURE-----
-
---76177c365e22653ea5662a48996ebe5f7421a1af098da034bf25a374f314--
