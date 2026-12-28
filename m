@@ -1,94 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798479666;
-	b=u/6A1/w1+BcPSoNt1hQ+0aijqjwx92NrPVHYEkmE28gUOt83eD+hkCQ6aJOtAcT0/r8C
-	 z5eNEMjl2Kqh2fbjAZ0vzuFHFryL2l8QJNwYFYSaz5VgHzPfH7cNrl4jlEnFyjYHxa4WS
-	 pHOzveoGRVvmkxy+x9nD7d8VKeZ5h66a/cIqu0W7V5lP5QEeuugbEXqIOTiZz0gYx8hK4
-	 KO1H4R60oipjQJT2DR6qsSI7mYpsrO8j0E+3JLZY74fc66exBjp6LzE2AfkSAT4Zku77i
-	 dtFxEQW1mOpMzF0dPIe8lx7uXYp9LHev+5FiS3A1kIdeRvBG0dBBzuQY2X48WiWWrVQ==
+	t=1798479707;
+	b=u6+agVz59vIrTIelMwc7xyJt7EX0ckiJhkB4FVW+6vBWl5ATcjzwcuhFBBVcq/97jPQP
+	 a+73lMWmsvgZw/98M1UImRoEV37dck20lGsNU2vfbL9k9CcyeyFiG1Zm481JWPI+L0via
+	 aC8jyqhF+AEjJ+6oFFUt2fbPKp7xS6548eiGnd/C+lcfBCf9jSxgysnWXajG4vDmW/MIY
+	 xY7G1YgMO3G8oaKNsjBFw8nbQa+Ay96+JbQ+i0RaVVhSv/oPa+kOYOTIhdHd+Um89obMy
+	 vM2zVisk4VpU1zCretg+VbFo/k8+SGhVhlh89tJBXClbwceHz7feUg7tr8ylZJG81Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479666;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798479707;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=NXxeHcdhqH1K4jo6wmhtfP4mvJ+8PTRchE8UM9X2kDs=;
-	b=JS1AS5O37a4T3AtSK3hBwLU8cI5i+K7C8t++5X1PgDZa/S1xk4y9iMUALegi/dlehrnr
-	 DTrFD3SbdIKEfVGi7Gs8MjC3LFDH/RwTC5YB5abPKssyUL24oxe7EEVWfmjwriyVhzG1F
-	 o6+k0Z/7zBH3ksrH8UeUFQyznxPi4F6mjsvQ6y+mXoanSS0xoCtb/txbUOKp0MeqJzKE1
-	 4NGHbOxQSv+0amNTLL+wTbYWMSKg5xDc+b8OWWUp7kxTGjMswnCiNGiaL88ba0DRRk6TL
-	 P2TgrmlIOX52OMGxgh4x/u3hfZKIuTvQQhnNgetX+n2EcKAlQXH19ILkN4v78O2xSWw==
+	bh=W4MDVc6KI5MEhwJybRAxnjU7zsqzLHZ4lU79efPTflw=;
+	b=hXlwoJ3zNQN9zS2tq4GRZVyDaLlW9F6aNRmdEbrih9WOMjZSjiVp4PBcuWzg8t5RfzYb
+	 mn3mfKNlYOth3K62mlU1W8QdU5XN4mE0IJOcepQo/zFSj55GjMADGaYSh0+zeP3Gyaama
+	 qx9V++5EZk2xiSejouEGflJzrGfH1YArS5kCsJtbCulRHf9NTzbsrI5RUnn7xX+Y0LH4y
+	 DQ+KUKIVEb6Vscc9wqAK6gpVG4ke8FYByJWYQShNaInX1ravVSUMqAFqzh9IexeBpILdK
+	 wgBUpjaScUdBE5ExBaW9/HKtlXlrNAT3l0M1bwsvxkvV3xKdp7Bq5cTZjbvpdxJn5uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oXA5Vixe;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRXLFiri;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EC1606A682
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:41:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9EC1606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72513606A335;
+	Mon, 28 Dec 2026 17:41:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oXA5Vixe
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38ab58f2d41so13161290eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:41:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798479665; x=1799084465; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NXxeHcdhqH1K4jo6wmhtfP4mvJ+8PTRchE8UM9X2kDs=;
-        b=oXA5VixeQbUpe1vC79yZU0yRlJIDa1B+F7uPbOT7+8pRNE27q2hoLYS35UqXAAEi+8
-         nLnU7hEUyZ5pnLboYAXL626hhOhhDqLZs37IAoRrOBXitQEdOe4RFOsALd9nEHzHK0sJ
-         4bSl5oxj04ZgaOcLs+RYRV0Oj/Ral57Xx8bDeD3vHA9RoclvUK7Z2f3LDVEaf1dxbAFD
-         YjV6kkR/rTMYoiexv/1SY4fTy4LA7vHF11nlXQ5RgyWqNY/wRXqa135vEJWaCgwcoP1L
-         C39Vq6rxcIdP7IRcYTBEtHYnhrPlbZbGJK2uEnEgxa3hJgVY3Dknc8+2YeKaBbLKEkpk
-         3//g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798479665; x=1799084465;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NXxeHcdhqH1K4jo6wmhtfP4mvJ+8PTRchE8UM9X2kDs=;
-        b=PudGfaMEuUdNxcxpUxsSvJfVFTn7H+1XpXmlgIVhqG4t/dTgVOhqtH9nYH4HvaL9GL
-         cJonNXIfNV2K6rEW6ctqWOnwatJfVLEvP7KtprPJFXFh1kxHg8RV6tIYjlnBVa2rz4JW
-         0q8UtDIRNWXHIXa0RAzLapgPiGT8N9zV57AJbvozHiqGPyCsdnoDeyfWq4wwHjc6plfZ
-         Xvr0Y5zt7JP6TnGs0BIZacojfwDSoAGzSnxfCUzjs8Vb/3rtboIwIFbq1TCnXrX3PVH9
-         JDV2BZ3x0XeW1j67UQcsNbVkRw9A1KF0yBdrHwTmkq16EOR/5Aa0RqCOr82lcg78y0W3
-         JnVA==
-X-Gm-Message-State: AB4q+uE1of8YmHgzIRq/Bh3ZIjghc75zdDfI6ZbY82wLmYSJYilBZDcp
-	ymqvi7MCn9dFOFQYqtPujRwJWgG7hx0koDlGIsxPIp6k7kE+pniVnaEun5sy7yEqpQ==
-X-Gm-Gg: AZFdTZc4zJdahsXa9z1bIZbNRu7HqDyMUomZDUa4kot/Q9+VYSGrDUq6cz9Ge8B/+T/
-	F5Rzn4xCMlEwJFsoIm7sBEg1VVMXT+WCyFGxZbV75UeH3X7+rf744jsEofPq0cgMe+MzekPvCFS
-	mJHPLO+XS1u9TX3yjyFz3kuf0WOu7V5RuNPq+5Jf/Jad+ZMgBVjyKfHoTx6U1ehttZlcnhdeJus
-	yz3oJ0qwbM46+C/5F2X4wwpFIv2gTWWpEzGFdFSN4cjg4vhm5tZuX0pyL14EXpfqVSra34ANLYn
-	853XQkHjAh+8u55WUGo2Uv0xt92FGJKEtzyOqnTJnKx6xH6YJLrDgtHYO/adty5eN/ZXKeyVJGf
-	2fuwzu/A7q4beJIfnuMXpSwWumauSYU0DNbr9ipRopai/Nxv9uwzGYPULXc9p2yq3A2ZDLEnutB
-	LMIfown5z/n/UZlkLvt5XcbS9XcVG6Qn/laza9aQ523/Ra7U/bqvPrkDfUTt2Z1pAXaO4bvI3Ua
-	i1UZ91d7VlbGZ3oLPZlWvB2inHnLhdv/HC2SEoh5PudhVeexURPdP1u48/yZB5yqZvjJ9ehwdiz
-	Qt+a8fqGKE0zCOZ3y9aDUIEQR2Y/fJSA1joxUqJj6gYA1sebcLmAfhyL8WqRPWVxtPmFFYGs1g=
-	=
-X-Received: by 2002:a05:7300:2302:b0:381:1926:dba3 with SMTP id 5a478bee46e88-38b145b529amr28051274eec.0.1798479664664;
-        Mon, 28 Dec 2026 09:41:04 -0800 (PST)
-Received: from main-desktop ([101.12.93.193])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm46064867eec.27.2026.12.28.09.41.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:41:04 -0800 (PST)
-From: Jhong-Ken Chen <kenny.kuo.fs@gmail.com>
-To: linux-wireless@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Jhong-Ken Chen <kenny.kuo.fs@gmail.com>
-Subject: Re: [PATCH wireless] wifi: mac80211: don't build A-MSDUs on slow-path frames
-Date: Tue, 29 Dec 2026 01:40:03 +0800
-Message-ID: <20261228174003.382559-1-kenny.kuo.fs@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <24f5c3762d49ba71b43e6ee45498f72b7228dabf.camel@sipsolutions.net>
-References: <20261225082144.553604-1-kenny.kuo.fs@gmail.com> <24f5c3762d49ba71b43e6ee45498f72b7228dabf.camel@sipsolutions.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRXLFiri
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2A6F1F000D9;
+	Mon, 28 Dec 2026 17:41:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798479707;
+	bh=W4MDVc6KI5MEhwJybRAxnjU7zsqzLHZ4lU79efPTflw=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=nRXLFiriM1UK44TNQkVjKkH9Zqg0Xd+WJek2DwvxsdV9eA9oZSQVhFAJAa88FpHHM
+	 Kp/QwEMWHlVNmuqdjaSwuLICGEF6VKhJiKvvqi5Es6al6di1cCtB4YrQc4Pzu3nbJY
+	 HfdO2OJi9nnzz8fpR4zZZ6npqNx/NbKrIzPwGJRGy9l50St32Q2lJQ5OhxXOmX5o6H
+	 J1iqKbjVp124nlTaDrc7sS5vpeCBZXAUGq/If1V5B4WK3nX0++E/WYZvUdPd8x5XtF
+	 RzaRE4v7VKvu5VtNc8I2cvQlL5KoI/fW4ZmS5ruK9CP2xrMRnw11sSSHXm1sLTZhLK
+	 +kPkA8ZbHMXDA==
+Date: Mon, 28 Dec 2026 17:41:41 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Luciano Nery <luciano@lucianonery.dev>
+Cc: "Vidhu Sarwal" <vidhu.linux@gmail.com>, "ariana.lazar"
+ <ariana.lazar@microchip.com>, "dlechner" <dlechner@baylibre.com>, "nuno.sa"
+ <nuno.sa@analog.com>, "andy" <andy@kernel.org>, "linux-iio"
+ <linux-iio@vger.kernel.org>, "linux-kernel" <linux-kernel@vger.kernel.org>,
+ "stable" <stable@vger.kernel.org>
+Subject: Re: [PATCH] iio: dac: mcp47feb02: fix powerdown state read back at
+ probe
+Message-ID: <20261228174141.3796481d@jic23-hlaptop>
+In-Reply-To: <1a2a8a67701.7bf7fd98198162.1832102079193701286@lucianonery.dev>
+References: <20261224102630.1988169-1-luciano@lucianonery.dev>
+	<CAFqz8L+RjSX32Qa2wGVqmBAiuSv8MG8Y1APD_1KSTKQWOE+xQA@mail.gmail.com>
+	<1a2a8a67701.7bf7fd98198162.1832102079193701286@lucianonery.dev>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,17 +65,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, 2026-12-28 at 17:31 +0100, Johannes Berg wrote:
-> My whole TXQ rework fixes this bug and I'm not going to take such a
-> long-standing issue through the wireless/stable channels myself. If you
-> want it in stable eventually, you'll have to organise that yourself.
+On Thu, 24 Dec 2026 16:23:31 +0100
+Luciano Nery <luciano@lucianonery.dev> wrote:
 
-Thanks, understood. As far as I can tell from v3, building the A-MSDUs at
-dequeue does fix it.
+> hi Vidhu,
+> 
+> > Can this also happen on a first probe, if a power down state was stored
+> > to the EEPROM?  
+> 
+> yes, store_eeprom also saves the power-down register, and the datasheet
+> (DS20005375A, section 4.1.1) says that the nonvolatile configuration bits
+> are latched into the volatile ones at power-on. probe then reads 1 for a
+> channel stored with 1 kOhm to ground, and without the patch it reports
+> powerdown as 0.
+> 
+> i only tested the rebind case, with i2c-stub, so this is from reading the
+> code and the datasheet. The fix is the same for both cases. i can add this
+> to the commit message if a v2 is needed.
+Please send a v2 with that additional info in the commit message.
 
-Once that is in mainline, I plan to send this small fix to stable, as the
-equivalent of your change for the older kernels.
+Thanks,
 
-Jhong-Ken
+Jonathan
+
+> 
+> thanks for looking at it,
+> Luciano
+> 
+> 
+
