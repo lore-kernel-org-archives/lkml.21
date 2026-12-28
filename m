@@ -1,47 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798435309;
-	b=qeAUGoSNsuz6ZbQfRU/jjyeU6jrefS97dCDXlNBs2m5ISMy/L1UqHvcFsS0I6ByMp+Aj
-	 kc/e8ljCE+kITPw+OfeNdUipWR4em/NdYIaiNZYQMlE9M+7ZYzYAvRBTGKkqH0RXXwI92
-	 VgeKMIdev8Gukh+/MzzDtNZriIdliqLfG3VsQvnwgE29XqC/r9teXCn6PFGht4NEBFXh3
-	 g0GJ5VTW+x0SX0QnLNsZ03XW7R/snmBzjT0DPgNDtRA54/GuLa1ES6BmFRlpm6/fKiMXH
-	 WaMV1k5rwZUSom5UrNOfCQ6ZNHIi4NXCO5NqHiO/SN4WxXLpMX+r2ziAwPxzDjSbjFA==
+	t=1798435335;
+	b=oT548yqaVrU9Gr8X8ev8XANgGzcQTplmraRjEjXR9r767CQl1diGdPERpoCWLk7JJWsw
+	 4mPq/1CZzb+mm156eks472CZCEy/frLoyaR0UtAdCkGESCruOWiWs20h1wUgGpSb1bC+3
+	 R5HREByq3QyshFzmSpO2DU1MgPp6mfpRtlfoRPvqC/ol4YOAa0CZn3/TLHBSbpdCsqV3K
+	 VnTsOFLySikTMhY6cwLXIDpnG6D80MW0Y1OM9Jej46ETEfZsvZWiM4fbg508gPHuofflP
+	 6hdukvcc4Yg8qvjpTDBnRlpuxy1VV1oslGjoGBglvg+GXCdZq3Gipxjt45VXgjlZWxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798435309;
-	h=DMARC-Filter:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:
-	 To:Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:
-	 Content-Type:MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
-	 X-CM-SenderInfo:X-Coremail-Antispam;
-	bh=1sqbKTHQcz4X5a0Sz20pEslg6a0M+ctTqcIr9pCPOKA=;
-	b=iC9kOK/CfkyNPVhFgt3UJODUEMvd0+J1On8ZCOI0hr+bIhFEBmYqVjVyqNUql6Je4k0J
-	 mnhwdhxXj8YVWAXft2vtJ9usyTokXx4TyUIZV1RWYvnDPQLqZHrWMfkp8lmnd+925iSd8
-	 QGE1AkNvSFWsWYPArPNuQxgwv6x9ZwtFPRvJ20nBVcGwslCpo89p9Rs2XNQe8UexZpkdk
-	 FK/vkzFFR4hM0HmmCY+1ue/3YO7KhOHgXE/qdbITuambb+hmfmyQvCxtmRw74W7cHseMe
-	 ZzfIrULTD/hkcUci1YILZeX8TSusfYz/wv35MOJknRiUqHP1qubKcZkKnu9Q/BtBDBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798435335;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=qAbKB+dOFqBpQUxEjdkWGvgrim8jE6jKhdH6Q7kByps=;
+	b=k4aoMRFlJP6UaxB1o7HPDhisXNIa06SEx3NKYv5ocaJ8NzujjwFyt91XfAy22B6FLisd
+	 g8arU7C35f5KwOqhiDW9ZN/8GkLLtsbxhWz1GkzuveyoxuFW0OdXgdL+Q4kb2YHpaoPU/
+	 5oRke/eeqOn6QxBAlrDcrUi63WPO86/B8qZ5WCyejeKS8Y5GQK0Lu4S3mLsH9dhoQR7ZQ
+	 NLMu8n5HNJxtbRgNS0yoZIMkrjbjPmsRvnK80CY1faZ9YfKJOIO2qdFgoSjqjUfd8bZYi
+	 tzjZbu9SfZjSQVTPAX7C52hr9IWPRiexmL9p5sL0j3fow0JD/fD6NegONmKzrfSnL8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=csu.edu.cn;
-	spf=pass smtp.mailfrom=csu.edu.cn;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EDB19606A31F;
-	Mon, 28 Dec 2026 05:21:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB19606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csu.edu.cn
-Received: from klc666$csu.edu.cn ( [100.64.107.108] ) by ajax-webmail-app2
- (Coremail) ; Mon, 28 Dec 2026 13:21:40 +0800 (GMT+08:00)
-Date: Mon, 28 Dec 2026 13:21:40 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: =?UTF-8?B?5a2U5Luk5pmo?= <klc666@csu.edu.cn>
-To: axboe@kernel.dk
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG] null_blk: KASAN slab-use-after-free in bw_timer when
- null_add_dev() fails
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2023.1-cmXT5 build
- 20230419(ff23bf83) Copyright (c) 2002-2026 www.mailtech.cn csu
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cld2zfhI;
+	arc=none smtp.remote-ip=91.218.175.122
+Received: from out-122.mta0.migadu.com (out-122.mta0.migadu.com [91.218.175.122])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B52606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:22:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93B52606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=cld2zfhI
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=jDSOtsD9T9p/ybd/RpgdGzc9wt7xfPZJQKiY4eAhtNY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798435329; v=1; x=1799040129;
+ b=cld2zfhIf8pNM0rDwSqOmp/hp29OgAgDP12y7E4eoQj7tGS5LaSJ6TpMDzdtK5E9gtNbqVcZ
+ prBQApBT7nkzW9Kwq3ktmGSFfoQ6j9z7cSfResLLAvEIaH/I1Hs+TCpCpSEkWSiKT4UbnV0ZCbZ
+ TPkr+aew5r3xJx/ddxT1kjhY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a371c1f3b1b7b215;
+	Mon, 28 Dec 2026 05:22:09 +0000
+X-Mizu-Trace-ID: a371c1f3b1b7b215
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 28 Dec 2026 05:22:02 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, u.kleine-koenig@baylibre.com,
+	siratul.islam@linux.dev, maxwell@maxwelld.cc
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: [PATCH v6 0/2] iio: chemical: Add driver and bindings for acd10
+Message-ID: <cover.1798434146.git.akhilesh.patil@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,90 +66,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <11d3d32b.11b3d.1a2bb18e55b.Coremail.klc666@csu.edu.cn>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:FEDFygDXe8rk8TFroj2mAA--.19687W
-X-CM-SenderInfo: iysqmjauquiko6fv3hxhgxhubq/1tbiAQcOAmsvqFo1agADsg
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWkKw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-IEhpLAoKICAgIEkgYW0gcmVwb3J0aW5nIGEgS0FTQU4gc2xhYi11c2UtYWZ0ZXItZnJlZSBhbmQg
-ZmF0YWwgaW50ZXJydXB0LWNvbnRleHQKICAgIGtlcm5lbCBwYW5pYyByZXByb2R1Y2VkIG9uIExp
-bnV4IDcuMy4xIGluIGRyaXZlcnMvYmxvY2svbnVsbF9ibGsvbWFpbi5jLgogICAgV2hlbiBhIG51
-bGxfYmxrIGRldmljZSBpcyBjb25maWd1cmVkIHZpYSBjb25maWdmcyB3aXRoIGBtYnBzID4gMGAg
-YW5kCiAgICBgbnVsbF9hZGRfZGV2KClgIGZhaWxzIGFmdGVyIGBudWxsYl9zZXR1cF9id3RpbWVy
-KClgIGhhcyBhcm1lZAogICAgYG51bGxiLT5id190aW1lcmAgKGZvciBleGFtcGxlLCBgYWRkX2Rp
-c2soKWAgZmFpbGluZyB3aXRoIGAtRUVYSVNUYCwgb3IKICAgIGBudWxsX3JlZ2lzdGVyX3pvbmVk
-X2RldigpYCAvIGBpZGFfYWxsb2MoKWAgZmFpbGluZyksIGBudWxsX2FkZF9kZXYoKWAKICAgIGZy
-ZWVzIGBzdHJ1Y3QgbnVsbGJgIHdpdGhvdXQgY2FuY2VsaW5nIGBudWxsYi0+YndfdGltZXJgLgoK
-ICAgIEFuYWx5c2lzOgogICAgSW4gYGRyaXZlcnMvYmxvY2svbnVsbF9ibGsvbWFpbi5jYDoKCiAg
-ICAgICAgMjAyNDogICBpZiAoZGV2LT5tYnBzKSB7CiAgICAgICAgMjAyNTogICAgICAgc2V0X2Jp
-dChOVUxMQl9ERVZfRkxfVEhST1RUTEVELCAmZGV2LT5mbGFncyk7CiAgICAgICAgMjAyNjogICAg
-ICAgbnVsbGJfc2V0dXBfYnd0aW1lcihudWxsYik7CiAgICAgICAgMjAyNzogICB9CgogICAgYG51
-bGxiX3NldHVwX2J3dGltZXIoKWAgY2FsbHMgYGhydGltZXJfc2V0dXAoKWAgYW5kIGBocnRpbWVy
-X3N0YXJ0KClgIG9uCiAgICBgJm51bGxiLT5id190aW1lcmAgKGxpbmUgMTQ5OCkuIEltbWVkaWF0
-ZWx5IGFmdGVyd2FyZCwgYG51bGxfYWRkX2RldigpYAogICAgY2FsbHMgYGlkYV9hbGxvYygpYCAo
-bGluZSAyMDMxKSwgYG51bGxfcmVnaXN0ZXJfem9uZWRfZGV2KClgIChsaW5lIDIwNTYpLAogICAg
-YW5kIGBhZGRfZGlzayhudWxsYi0+ZGlzaylgIChsaW5lIDIwNjEpLiBJZiBhbnkgb2YgdGhlc2Ug
-ZmFpbCwgZXhlY3V0aW9uCiAgICBqdW1wcyB0byBgb3V0X2lkYV9mcmVlYCBvciBgb3V0X2NsZWFu
-dXBfZGlza2AgKGxpbmVzIDIwNzAtMjA4NCk6CgogICAgICAgIG91dF9pZGFfZnJlZToKICAgICAg
-ICAgICAgaWRhX2ZyZWUoJm51bGxiX2luZGV4ZXMsIG51bGxiLT5pbmRleCk7CiAgICAgICAgb3V0
-X2NsZWFudXBfZGlzazoKICAgICAgICAgICAgcHV0X2Rpc2sobnVsbGItPmRpc2spOwogICAgICAg
-IC4uLgogICAgICAgIG91dF9mcmVlX251bGxiOgogICAgICAgICAgICBrZnJlZShudWxsYik7CiAg
-ICAgICAgICAgIGRldi0+bnVsbGIgPSBOVUxMOwoKICAgIFVubGlrZSBgbnVsbF9kZWxfZGV2KClg
-IChsaW5lIDE3ODEtMTc4MiksIHRoZSBlcnJvciB1bndpbmQgcGF0aCBuZXZlcgogICAgY2FsbHMg
-YGhydGltZXJfY2FuY2VsKCZudWxsYi0+YndfdGltZXIpYCBhbmQgbmV2ZXIgY2xlYXJzCiAgICBg
-TlVMTEJfREVWX0ZMX1RIUk9UVExFRGAuIEJlY2F1c2UgYG51bGxiLT5id190aW1lcmAgcmVtYWlu
-cyBlbnF1ZXVlZCBvbgogICAgdGhlIENQVSdzIGhydGltZXIgcmJ0cmVlIGFmdGVyIGBrZnJlZShu
-dWxsYilgLCBzdWJzZXF1ZW50IGhydGltZXIKICAgIG9wZXJhdGlvbnMgKGByYl9lcmFzZWAgLyBg
-X19yZW1vdmVfaHJ0aW1lcmAgLyBgX19ocnRpbWVyX3N0YXJ0X3JhbmdlX25zYCkKICAgIGFuZCB0
-aW1lciBleHBpcmF0aW9uIChgbnVsbGJfYnd0aW1lcl9mbmApIGRlcmVmZXJlbmNlIGZyZWVkIG1l
-bW9yeSwKICAgIHJlbGlhYmx5IHRyaWdnZXJpbmcgS0FTQU4gc2xhYi11c2UtYWZ0ZXItZnJlZSBh
-bmQgYSBmYXRhbCBleGNlcHRpb24gaW4KICAgIGludGVycnVwdCBjb250ZXh0LgoKICAgIFJlcHJv
-ZHVjdGlvbiAoMy8zIGRldGVybWluaXN0aWMsIDAvMSBvbiBjb250cm9sKToKICAgIDEuIENyZWF0
-ZSBhIGNvbmZpZ2ZzIGRpcmVjdG9yeSB1bmRlciBgL3N5cy9rZXJuZWwvY29uZmlnL251bGxiL2Ag
-cmV1c2luZwogICAgICAgYW4gZXhpc3RpbmcgYmxvY2sgZGV2aWNlIG5hbWUgKGUuZy4sIGBsb29w
-MGApIHNvIGBhZGRfZGlzaygpYCByZXR1cm5zCiAgICAgICBgLUVFWElTVGAuCiAgICAyLiBXcml0
-ZSBgMWAgdG8gYG1icHNgIGFuZCBgMWAgdG8gYHBvd2VyYC4KICAgIDMuIFdpdGhpbiB+MSBzZWNv
-bmQgKGBUSU1FUl9JTlRFUlZBTGApLCBLQVNBTiByZXBvcnRzIGEgc2xhYi11c2UtYWZ0ZXItZnJl
-ZQogICAgICAgb24gdGhlIGZyZWVkIGBzdHJ1Y3QgbnVsbGJgIG9iamVjdCAob2Zmc2V0IDMwNCBp
-biBga21hbGxvYy01MTJgKSwKICAgICAgIGZvbGxvd2VkIGJ5IGBudWxsYl9id3RpbWVyX2ZuKClg
-IGNyYXNoaW5nIGluIGludGVycnVwdCBjb250ZXh0LgoKICAgIEFzIGEgY29udHJvbCBvbiB0aGUg
-c2FtZSBrZXJuZWwsIHJ1bm5pbmcgdGhlIGV4YWN0IHNhbWUgc3RlcHMgd2l0aAogICAgYG1icHM9
-MGAgcmV0dXJucyBgLUVFWElTVGAgY2xlYW5seSB3aXRoIG5vIEtBU0FOIHJlcG9ydCBvciBjcmFz
-aC4KCiAgICBTdWdnZXN0ZWQgZml4OgogICAgQ2FuY2VsIGBudWxsYi0+YndfdGltZXJgIGFuZCBj
-bGVhciBgTlVMTEJfREVWX0ZMX1RIUk9UVExFRGAgaW4KICAgIGBvdXRfY2xlYW51cF9kaXNrOmAg
-YmVmb3JlIGBwdXRfZGlzayhudWxsYi0+ZGlzaylgIGFuZCBga2ZyZWUobnVsbGIpYDoKCiAgICAg
-ICAgb3V0X2NsZWFudXBfZGlzazoKICAgICAgICAgICAgaWYgKHRlc3RfYW5kX2NsZWFyX2JpdChO
-VUxMQl9ERVZfRkxfVEhST1RUTEVELCAmZGV2LT5mbGFncykpCiAgICAgICAgICAgICAgICBocnRp
-bWVyX2NhbmNlbCgmbnVsbGItPmJ3X3RpbWVyKTsKICAgICAgICAgICAgcHV0X2Rpc2sobnVsbGIt
-PmRpc2spOwoKICAgIFRoaXMgY2FuIGJlIHJlcHJvZHVjZWQgb246CiAgICBIRUFEIGNvbW1pdDog
-NzlhOTA3NjA5ZDUzZDVjZDY0NWI0MmMxMTU1MGQyOTVkNDNhYmY5OQogICAgZ2l0IHRyZWU6IHN0
-YWJsZS9saW51eCAodGFnIHY3LjMuMSkKICAgIGtlcm5lbCB2ZXJzaW9uOiA3LjMuMS1jZnV6ei1k
-ZWJ1Z2xpc3QgIzIgUFJFRU1QVChsYXp5KSAoUUVNVSB4ODZfNjQsIEtBU0FOKQogICAgcmVwb3J0
-OiBodHRwczovL3Bhc3RlYmluLmNvbS9yYXcvUEZjd3pCUWUKICAgIGNvbnNvbGUgb3V0cHV0OiBo
-dHRwczovL3Bhc3RlYmluLmNvbS9yYXcvdWEzaEY1WTgKICAgIGtlcm5lbCBjb25maWc6IGh0dHBz
-Oi8vcGFzdGViaW4uY29tL3Jhdy80WjF4SkdRNwogICAgQyByZXByb2R1Y2VyOiBodHRwczovL3Bh
-c3RlYmluLmNvbS9yYXcvMUh5MGkwOUwKCiAgICBbICAgMTIuNjg4OTQxXSBCVUc6IEtBU0FOOiBz
-bGFiLXVzZS1hZnRlci1mcmVlIGluIHJiX2VyYXNlKzB4MTY5Yi8weDE3MjAKICAgIFsgICAxMi42
-ODg5OThdIFJlYWQgb2Ygc2l6ZSA4IGF0IGFkZHIgZmZmZjg4ODAxNzExYTkzMCBieSB0YXNrIHBy
-L3R0eVMwLzMxCiAgICBbICAgMTIuNjg5MDQzXSBDUFU6IDAgVUlEOiAwIFBJRDogMzEgQ29tbTog
-cHIvdHR5UzAgTm90IHRhaW50ZWQgNy4zLjEtY2Z1enotZGVidWdsaXN0ICMyIFBSRUVNUFQobGF6
-eSkKICAgIFsgICAxMi42ODkxMTddIENhbGwgVHJhY2U6CiAgICBbICAgMTIuNjg5MTI5XSAgPElS
-UT4KICAgIFsgICAxMi42ODkxNDJdICBkdW1wX3N0YWNrX2x2bCsweGFiLzB4ZTAKICAgIFsgICAx
-Mi42ODkyMThdICBwcmludF9yZXBvcnQrMHgxMGQvMHg1ZDAKICAgIFsgICAxMi42ODkzMzFdICBr
-YXNhbl9yZXBvcnQrMHg5Ni8weGQwCiAgICBbICAgMTIuNjg5NDEzXSAgcmJfZXJhc2UrMHgxNjli
-LzB4MTcyMAogICAgWyAgIDEyLjY4OTQ2MV0gIHJiX2VyYXNlX2xpbmtlZCsweGM3LzB4MTkwCiAg
-ICBbICAgMTIuNjg5NTA5XSAgX19yZW1vdmVfaHJ0aW1lcisweGRmLzB4MzgwCiAgICBbICAgMTIu
-Njg5NTQ4XSAgX19ocnRpbWVyX3J1bl9xdWV1ZXMrMHgyNTYvMHg2ODAKICAgIFsgICAxMi42ODk1
-OTJdICBocnRpbWVyX2ludGVycnVwdCsweDM0YS8weDZmMAogICAgWyAgIDEyLjY4OTcyNV0gIDwv
-SVJRPgogICAgWyAgIDEyLjY5MTE5N10gQWxsb2NhdGVkIGJ5IHRhc2sgMjI0OgogICAgWyAgIDEy
-LjY5MTQzMV0gIG51bGxfYWRkX2RldisweDU2OC8weDFlMzAKICAgIFsgICAxMi42OTE0NjhdICBu
-dWxsYl9kZXZpY2VfcG93ZXJfc3RvcmUrMHgyOGYvMHgzNDAKICAgIFsgICAxMi42OTE1MTBdICBj
-b25maWdmc193cml0ZV9pdGVyKzB4MmNlLzB4NDkwCiAgICBbICAgMTIuNjkxNzY1XSBGcmVlZCBi
-eSB0YXNrIDIyNDoKICAgIFsgICAxMi42OTE5OTRdICBrZnJlZSsweDFlMC8weDQyMAogICAgWyAg
-IDEyLjY5MjAyMV0gIG51bGxfYWRkX2RldisweDEzNzYvMHgxZTMwCiAgICBbICAgMTIuNjkyMDU4
-XSAgbnVsbGJfZGV2aWNlX3Bvd2VyX3N0b3JlKzB4MjhmLzB4MzQwCiAgICBbICAgMTIuNjkyMTAw
-XSAgY29uZmlnZnNfd3JpdGVfaXRlcisweDJjZS8weDQ5MAoKICAgIEJlc3QgcmVnYXJkcywKICAg
-IGxpbmdjaGVuIEtvbmc=
+This patch series adds support for Aosong ASAIR acd10 CO2 (Carbon
+dioxide) sensor driver in IIO subsystem. 
+
+Patch 1: Adds bindings for this hardware
+Patch 2: Adds driver code for acd10 under drivers/iio/chemical
+
+Why new driver under iio/chemical ?
+I have checked existing chemical drivers from iio/chemical.
+Many of the drivers are for other vendors and are I2C based with
+different register layout. They do not match with serial interface of
+acd10 co2 sensor. ags02ma is the same vendor, but it is an I2C based 
+with a different protocol. There are few drivers with serial
+interface - scd30, pms7003, sps30, and mhz19b. however their framing,
+command positions, padding, checksum calculation, supported commands, reply etc,
+all differ from acd10. Given the above differences from existing drivers,
+it is my judgement to add a new driver for it.
+
+Quick overview of acd10: 
+- This is CO2 sensor based on NDIR technology.
+- Can measure CO2 concentration up to 5000ppm
+- Supports serial interface over UART with 1200 baud rate. 
+
+Datasheet: https://www.es.co.th/Schemetic/PDF/ACD10.PDF
+
+Protocol: 
+acd10 defines 4 types of UART frames - read co2, get software version,
+get instrument number and set single point calibration.
+Frame format: fixed header, length of data, command code, Actual data,
+checksum. Response from the sensor follows same format. 
+Total length of each tx and rx frame for 4 commands is fixed and defined in
+the datasheet. Driver uses this information to write and read from
+sensor for each command over serdev interface.
+
+Testing: 
+Driver is tested on Texas Instruments am62x sk board with sensor
+connected on UART5 on 40pin IO expander. Additional 3.3 to 5v
+bidirectional logic translator is used to interface with 3.3v IOs of
+am62x. Values are read using iio sysfs interface. Also I have blown into
+the sensor to observe sensor output increase due to CO2 in my exhale.
+Waveforms for read co2, get sw rev and get ins num commands are
+validated on logic analyzer. 
+
+Slight deviation from datasheet: 
+For command get software version, datasheet mentions frame length of 16
+bytes including D11 reserved, however it is observed that sensor sends
+15 bytes with length field 0xb (11 bytes of data), but actual data is 10
+bytes. Hence, this is handled in the driver.
+
+Scope of this series:
+Driver supports reading co2, getting sw version and instrument number(serialnumber).
+As sensor serial protocol is fairly simple, I have intentionally kept receiver
+implementation simple. Single point calibration and preheat implementation is left for
+future contributions and are marked as TODO items in the driver file.
+
+Changes in v6:
+- Placed MAINTAINERS file entry for new driver in alphabetically correct
+  position
+- Dropped context analysis flag from Makefile as entire iio driver
+  enable it. No specific driver handling is needed.
+- Link to v5:
+  https://lore.kernel.org/linux-iio/cover.1797825470.git.akhilesh.patil@linux.dev/ 
+
+Changes in v5:
+- Moved IIO headers to their own group 
+- Used __nonstring on inst_num[10] 
+- Comment changes, "sw rev" to "SW rev"
+- Renamed drv_state to acd10 in entire driver file.
+- Added <linux/minmax.h> to follow IWYU
+- Removed redundant dev_dbg() which prints baudrate during probe. 
+- Link to v4:
+  https://lore.kernel.org/linux-iio/cover.1797475662.git.akhilesh.patil@linux.dev/#t
+
+Changes in v4:
+- Wrapped binding description lines to 80 chars
+- Dropped iio list line from MAINTAINERS file
+- Carry forwarding Acked-by: Conor Dooley <conor.dooley@microchip.com>
+  for bindings patch
+- Made Kconfig prompt, MODULE_DESCRIPTION() and driver header comment
+  same 
+- Dropped <linux/iio/types.h> as iio.h guarantees that.
+- Resized inst_num[] in acd10_state structure to 10, as only 10 bytes are
+  needed.
+- Used "%.*s" format specifier for printing inst_num/serialnumber.
+- rewritten acd10_receive_buf() using min3(), the acd10 rename, and the
+  unsigned loop index.
+- Analyzed sashiko report, no code change required.
+- Link to v3:
+  https://lore.kernel.org/linux-iio/cover.1796958811.git.akhilesh.patil@linux.dev/ 
+
+Changes in v3:
+- Removed <linux/mod_devicetable.h> as it is supposed to come from serdev
+- Coding standard/style changes: remove extra commas
+- Removed sw_rev[] member from driver state structure due to it's
+  limited usage.
+- Directly printed sw rev from drv_state buffer and printed it as %.10s
+- Made vcc-supply as required property in device tree bindings, updated
+  example accordingly. 
+- Split MAINTAINERS file entry between dt-bindings patch and driver
+  patch.
+- Reviewed AI tool Sashiko reports.
+- Link to v2:
+  https://lore.kernel.org/linux-iio/cover.1796211342.git.akhilesh.patil@linux.dev/ 
+
+Changes in v2:
+- Fixed possibility of buffer overflow in acd10_receive_buf() by doing bound checks.
+- Added regulator support in driver.
+- Added missing MODULE_DEVICE_TABLE() for loadable kernel modules.
+- Dropped device.h from include files.
+- Initialized all enum acd10_cmds members explicitly.
+- Used __must_hold markings for acd10_serdev_transfer() mutex usage.
+- Protected functions acd10_get_sw_rev() and acd10_get_instrument_num() with mutex lock.
+- Defined and used ACD10_FRAME_START_IDX and ACD10_FRAME_FIXED_CODE_IDX wherever applicable.
+- Removed obvious comments from acd10_serdev_transfer().
+- Used dev_dbg() instead of dev_info() wherever applicable to avoid more bloated kernel logs.
+- Mapped instrument number to standard IIO ABI serialnumber and added sysfs attribute code to export it.
+- Used guard() instead of scoped_guard() inside acd10_read_raw()
+- Arranged _probe function's local variables as per reverse xmas tree convention.
+- Used sizeof(*drv_state) instead of sizeof(struct acd10_state) inside _probe function.
+- Used dev_err_probe() to handle err during probe wherever applicable.
+- Clean up of devm_iio_device_register() call from _probe function.
+- Added section "Why new driver" in cover letter of the patch series.
+- Link to v1: https://lore.kernel.org/linux-iio/cover.1795326744.git.akhilesh.patil@linux.dev/
+
+Akhilesh Patil (2):
+  dt-bindings: iio: chemical: Add aosong acd10
+  iio: chemical: acd10: Add driver for ACD10 CO2 sensor
+
+ .../bindings/iio/chemical/aosong,acd10.yaml   |  37 ++
+ MAINTAINERS                                   |   6 +
+ drivers/iio/chemical/Kconfig                  |  10 +
+ drivers/iio/chemical/Makefile                 |   1 +
+ drivers/iio/chemical/acd10.c                  | 385 ++++++++++++++++++
+ 5 files changed, 439 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+ create mode 100644 drivers/iio/chemical/acd10.c
+
+-- 
+2.47.3
+
