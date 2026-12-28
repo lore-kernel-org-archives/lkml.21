@@ -1,106 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798447860;
-	b=X4Dll2/EugBBpxzcP0PqXBC+zJsbj1qAh2xAg81SjB/+KcF2zTJcONNMWUnOGNCf+kRM
-	 OvpghZ4H7vJfvTB3Mya0bTWtuleA4pk56KSz6CDoMjOYNUNCXBZHmh+5oKV6s46R++aEL
-	 MrGB1uEMM9pFTjuOtaj5Q9vYUgwyC0ukKkmBfmmCrnXsmCUX2bxfmvXJxcrcEsbrHD7fY
-	 3CTIa/6F38bThJ2Vop2eljOECGpEXNrcUhKKvf/nTcQ1M9LtloVQr8zECBYiPQXf5Ty7t
-	 GuYepQD2SvRU8S2O8AgKM+PP3J3P5CzAKbh3BPgruZRrrCVxDnwOiWvnskhdXaOHs4g==
+	t=1798447886;
+	b=Uo2lWkn0g/PvqqFMJHYecE689LHEybouOTcb4SkDvzE5EklJq9FhQ9yVZM4D/2qgZLTO
+	 jBnb+586YmXS1DjKtvmck90XDr/OKZQIBu47zCpjOZwtkIH57TLWOhNM7oyGjcRHenySS
+	 AbS8D+b8fRw6z5sWeJyjeswWpdqIEx0vaYvZfmodx6cuiDGpcmL+lQ0lPzESqVf+bJvz1
+	 iUM/G23uPCAALeI8BIlwms21ukja8WJHxzC/o9crQriCXalGGVqZz9odv+h6ltDGcfVoE
+	 LqsVLtYNYvDmZ+rwlVykunzwyftAgKoG9zQBPF/5j7Dk+AKKBIMCkye5MeRtVel4f+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447860;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ki4N9RxA+wCxq/ddkiW7vQmxkkHo5Bru7bRDNyLl3UQ=;
-	b=HVN5dxjTOt4QmGPMZUZCwGbznoLSTQu0nV0XWj5CiILxsxg+wjyJIzg7KySDKYzYBAhF
-	 E0PxSbpNoqvfXVzN7B8cLpIk0ZABVLfxIkz4nnHc226v84LQXA/jG7LUOWebIMTdgrAo3
-	 UCHeYw5DbNfc99IlxxkXiKYo4Vm6IkQ7A7dcW0XYtPQAl1Vw4hYW+/PzWI2THy756q3+A
-	 9rtGkLU9wgDQq0pttndF7FUXivb3vVP9hEgirIsSmwuWyqqN3+zYz1gxXQo/Pr2Srk7Ps
-	 gTa3Tn23MPW0OvIanc0X2BeHiMwWLzdqojB4Ce5C1kJqhe+goQaj9q3KWTu/YQjeD1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447886;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=0He0LerXY8yuQGh7wAf0YcjXX/3ZSZHmVAJfsai97qk=;
+	b=5CyGdniavvMk8EEwKYrzcIqLmB2W05eJ0goPnChBVCGBB8yrqdXQtf6e+R83MHkIar5a
+	 PURgj5xVDodNwPFdeP7SaaX6TKUnuXd8Smejw9+TXi65EKCFR6JDHxdxaaq9jucDV15ab
+	 oTTBTBZ7eGbqcocDg+t2CPVLJHbjaN8MuwaJDGuwrjz/UAi2FsiDj77d5tBBx8GsNIMdX
+	 mBMek4aiZyilFFAFnGdG5IjHcwrEJnKBsByHsbwTJwIXKJfLgZXyz/9R6dOA/iwmnFhOH
+	 e48eGApfut4jb3bOl6mAHilrKSvTeEs4ngkin4sYq7Ic1iH+I/KY4yrEvGy0pZcYUDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=PwOKx1YK;
-	arc=none smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jsFLTxwZ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BLFl2lD8;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F153606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:51:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F153606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 053E8606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:51:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 053E8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=PwOKx1YK
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so2035102a12.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:51:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jsFLTxwZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BLFl2lD8
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7oxf93241533
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:51:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	0He0LerXY8yuQGh7wAf0YcjXX/3ZSZHmVAJfsai97qk=; b=jsFLTxwZLr6x0eDU
+	dpmwppnNTQ5BCBEC+xwMA8RnAC6sKzoWFerrvsyZRBejvWm8fOD9uQSlX8NAc+nU
+	tnXLtQydqzM3cvaqNunR4yyc+fCTfeWmafOZcQnY7w+4tka0G2iUZ1RJQsHqXjqu
+	B4Yah/RX5rbtx9pYGdiBd9mLnDLikbbXRZr1g5Ev/ox4oOMTc+f5RYLXzA0DeJhr
+	+Qa4UDB2vS/kRHGQ0vktMmpfSef+nwmWgfTtgPKORJjEhybXzfaoOxor02gEurLk
+	8pGSk0JJpgQaqsT3sKqi19ucVIJ0y7WOU/J1qwTIG815lVrUWGhH77mWuBJezm9h
+	oa3VDg==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt4hrmq65-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 08:51:25 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38d4ef14eddso101624eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:51:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798447860; x=1799052660; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ki4N9RxA+wCxq/ddkiW7vQmxkkHo5Bru7bRDNyLl3UQ=;
-        b=PwOKx1YKAeZ4O8dwQh2vKvVEZ5A8eO8OuxK4hEjDPUA3lxKvfJi1po+NBA4AY5/pBH
-         H1fflFnGAPiYJiM3hPKgQQlDkZVCfyCbfXSlyBdRHSVRX96k83jyajXlQXxX0owjx4HG
-         oDDqi5Xs+Omrw/3lZKIabFKs/Ng8ite2nKh9x5DvgvYa3O5Lw5vDGc9hJV82KEAeqp1u
-         4/WWxjwLm3OwG9qSM3LghmzyzkBMHHMjDCNxtrjKuQfSmgNWwrtBn8zYZcIhBS92Ktga
-         fj1259KeZJvgd1SM1+OOqwW1San0jFBa9zbSm+s9E026qJHIkykNxADjcQ/CueK6OhMY
-         dozw==
+        d=oss.qualcomm.com; s=google; t=1798447885; x=1799052685; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0He0LerXY8yuQGh7wAf0YcjXX/3ZSZHmVAJfsai97qk=;
+        b=BLFl2lD8AMoxOYdVbQXVz+QOVa+PL5HgEJkUi2glg3f8ijOD903UXq5tq+rHta8tpN
+         hNLLz5GPdZRZt1fWtjLah5AflFD7rfSqyrNmLr1rO1rc5b9o0tX7hGmdpB1p7Tb0sFzK
+         SF6DP0JYXBQDg2fUCy6Mtz7WAS4jCmmOFCVro7ce0378T2zO/DKIGPMytguSMZfAJbrQ
+         3ahKktQwPNPQoB0tHe2N/2kwdf/tcGWHjT39CQ3BYNYgeA7c8QSfxgnpfyQx+he22tub
+         gkfi9zEdw60xTd56pMKrbgqegFhO9COeT8ZAXl2Q5A5b/MJ1yBH13wFyxBc+ajdhyhey
+         84Mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798447860; x=1799052660;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ki4N9RxA+wCxq/ddkiW7vQmxkkHo5Bru7bRDNyLl3UQ=;
-        b=unocFCU8JocetzKv3gojBcTnY+xSg/ffLz8NYKRbNBXKwkVoSdY6j2lIr4NvcdeU5W
-         gunPvIjq0LyQSVIt7WSyQ2/ZKoURHZbwH9W0uKGzxYkNtcLSwPj6msdnI+FAv/3cNkej
-         LxtQtFJlq7D2nyz3ay0ZIyOgUYgZ/eYwXPIOG12iWLXfU8kQJMsybjAgitT5/jTZV/HH
-         Bse5ojcDI3peOvnMXGR2Oep8RYGJrQtxdaZfJSHqzw1n+FQcx2fyLaRiXHIf3pq7Wi4j
-         LL1PJxdLIqfIAIvYnAbmGrqZuubI3LX+xHrR9lP/fvpvHjMAVrgGOk9LoSB3bvUfiVcJ
-         T+Tg==
-X-Forwarded-Encrypted: i=1; AL+hErGGX8g+fDTEGRHGOBVzVlmsKE0M8suPurCwJ079J3EPa0kCC/kk8iO6DQmCqHtntIbeAnq1+y690xDkEVQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEs1n+hJlndgNBoaeCXrjcF+T86+7qPOZKnhtLpcVgNB5OdriUU
-	wD2BA3gmRbr/cjOgsZpYVDBYRtYSMVzKbAHu5K3FhjrsFBHXYGIuhl1UFuBm4cpAkik=
-X-Gm-Gg: AZFdTZcRUTDeg4V2uqGC8kQQXoaxYB4NAdZ1sxbyJZspGI8IaACIXAL3rUVETYY/7zF
-	nhYY+Ej2J/YzWMiCGaY8nfsaDtIEcMi1iXZ6T9hP1k0AViv1iCYblpyDsRdz1kzfmwzD0uvdzry
-	7evFttBqu2kj5QkROzLJ16My5C5TRiEF6y5+YR3i6fU4kK1FY29n7PqemA5Vlfne6IHxK2otWOQ
-	JxwPMjORVPI8yKPhFNru6oPtLFkvimb2+MezRMhe+e7kg/WWhSUFOSQvCd2DdaEJ/foYqLid6f6
-	OV40CyVIa+vMrPKDjTcj8WJRnBYTZNbjIOEugW9sXe7Y/Nqu9MiaoRoaIxo9uT56ECCdn4GrVdx
-	1H36wEywJjGeMQ3aU4VJNWCwn1rdhW/gqz8YHFs2O9FnW8fW9BvQmC7GkIZbA1RG8XvoeM2Hekq
-	fCfDPjnDr38/5gBjWYtJ87aWou7Q5Od/S7OeYRJUWIgZWtt9wGU+plS5hVEdywKx0p4+jRwcp+6
-	F43XM0MxS3b6w3DwC8Fr8hIoj+d+DptXcQSi+pYnT9PwCI4hhUtqttLEYkxtT8K0z7GNfXF3aV5
-	WaXcqRXThClkZPW/i8eBoPgd3vnv5ASXVY8z4e/WujDGmSWvoI+FjlBYu4yJXm/IYZvtw3c1DLl
-	BknNY2FW2cnb2L1NK8dPFyJFn
-X-Received: by 2002:a05:6a21:8b08:b0:40a:50b4:2a4e with SMTP id adf61e73a8af0-430df0da772mr16175648637.34.1798447859663;
-        Mon, 28 Dec 2026 00:50:59 -0800 (PST)
-Received: from FJ7FR2JRQ3.ramaxel.com ([63.216.146.178])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4533f8d57sm10190731a12.25.2026.12.28.00.50.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 28 Dec 2026 00:50:59 -0800 (PST)
-From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
-To: linux-crypto@vger.kernel.org,
-	ebiggers@kernel.org,
-	Jason@zx2c4.com,
-	ardb@kernel.org
-Cc: linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	tytso@mit.edu,
-	herbert@gondor.apana.org.au,
-	yuanzhu@bytedance.com,
-	cuiyunhui@bytedance.com,
-	davem@davemloft.net
-Subject: [RFC PATCH 5/5] lib/crypto: riscv/sha256: Use Zbb when vector SHA-2 is unavailable
-Date: Mon, 28 Dec 2026 16:50:22 +0800
-Message-ID: <20261228085016.2822-12-zhangzhanpeng.jasper@bytedance.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261228085016.2822-7-zhangzhanpeng.jasper@bytedance.com>
-References: <20261228085016.2822-7-zhangzhanpeng.jasper@bytedance.com>
+        d=1e100.net; s=20260707; t=1798447885; x=1799052685;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0He0LerXY8yuQGh7wAf0YcjXX/3ZSZHmVAJfsai97qk=;
+        b=qvBvRORkp7aMI3zjBeaGQk1Ia4GwfSUX+u5QW0c/dwe86dN69jN/oJO5rQmpwZzyjI
+         2BvJKNWyPtS6VlNnb6vydg7ntN9NMsoncekvX2vXRsc8pyZqrTg5aq8kYiukS6+/wFqG
+         MBpUTecQ4fbb28KYnrtD7i2XBD+3pWp0ipRy2nMWCuVa4k4NmaVi5Vzt0F+x6YVPWGZK
+         WH5lxtUxn2hqKoKwBG8Kv54MEVKTTeM8uQ7c9s8SUORXWhXTCva2YY1flto8OQRLUqy5
+         LwxHCFH85lD4BCSbVr9gt0UqKVzIKuv1r2AcsTye/LlJCJe7WgeG4098SdE73fwKk0aQ
+         djLg==
+X-Forwarded-Encrypted: i=1; AL+hErHEUlGin7+Tucm4k4FSOgEFXVvGtRkUCwx8ic61hKxXR2Hytm5eYxqpuZqqQ0sbgTaD7Bp7hxYPYyFagw4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/M2BqnB+mwmTD5j7FzdU3nqrKsXYINQImhZISW762QzFoyr9y
+	D2L2d6a/X06qdT8tYIa7tvr3j9QI4ELWBYPOClCpD2G86a/uF+MkwB8hxLtBtDVWviyhqzzJb9V
+	/QzisfOEm9gqw0XjjtzNXQ7ftmI8nmFyhpuRsMvszaS+K+YkRjIR7dvm+G2sh0/6IXbk=
+X-Gm-Gg: AZFdTZd37E9xEWWsjuvbmvlkSjpa1DCxfI48I5V4IwxtsGXgRHmtDl/Jb/7qi8nrfXW
+	JYPBi/xeiPSxaVuV/LUU3iAbOuvO2iQDmRN8TEEBbpm06XHO3F6e4RRn6U9VNq67uR1q0RzuBHb
+	rTZiYFe2LE7QEF9/iLvQe800WwmIRBQda5y/+U7xiRlAcX1g531CeSQes0cU9e2f7UuhvijJtTZ
+	A8U+xJGhesggFpsG9lXbR03b4eYlqnUVbjCL4vaRL4uEyzWR/upbff8+ytWwYazH1F6zCy8PxKR
+	tTH2hqzBjiTxHjUmgSbsgCJSeCMjFL5QaCu8YA5o7K1+ZFxgEkQ3gujNriGYgx0KHA0qRt9RKEc
+	rKBgW+1dmuBWrUp9QEq/r3Ukz8jrlbOoQGiTJUzAFg6iqRwHMLk9m4+8WeC9mgQTsS1ec5PLrRm
+	jz6dq+m2UJRIh3GYarRO8v4owCtEK5lg==
+X-Received: by 2002:a05:7301:1804:b0:381:6297:8f99 with SMTP id 5a478bee46e88-38b182a2445mr25813375eec.2.1798447884552;
+        Mon, 28 Dec 2026 00:51:24 -0800 (PST)
+X-Received: by 2002:a05:7301:1804:b0:381:6297:8f99 with SMTP id 5a478bee46e88-38b182a2445mr25813339eec.2.1798447883949;
+        Mon, 28 Dec 2026 00:51:23 -0800 (PST)
+Received: from hu-zijuhu-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm65997526eec.15.2026.12.28.00.51.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 00:51:23 -0800 (PST)
+From: Zijun Hu <zijun.hu@oss.qualcomm.com>
+To: Markus Elfring <Markus.Elfring@web.de>
+Cc: linux-bluetooth@vger.kernel.org, luiz.dentz@gmail.com, marcel@holtmann.org,
+        zijun_hu@icloud.com, linux-kernel@vger.kernel.org,
+        luiz.von.dentz@intel.com
+Subject: Re: [PATCH 1/2] Bluetooth: btusb_qcom: Implement and apply driver-local devcoredump
+Date: Mon, 28 Dec 2026 00:51:22 -0800
+Message-Id: <20261228085122.3642811-1-zijun.hu@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <c1795c56-2ad8-4ef2-b197-cdfa4eaf93b6@web.de>
+References: <c1795c56-2ad8-4ef2-b197-cdfa4eaf93b6@web.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,215 +123,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=OfoNnRTY c=1 sm=1 tr=0 ts=6b32230d cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=P-IC7800AAAA:8 a=jYpqKs97PqQH9UtxbbQA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22 a=d3PnA9EDa4IxuAV0gXij:22
+X-Proofpoint-GUID: 8oweEc_eZkghe2N5dyDlb1xtVKqPUAHe
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzNCBTYWx0ZWRfX3NA0gakauHCR
+ wf95Y7+2IIvXHfIK6D0vNzsiXUNS6HNGQ7FtL7wMyCUrLQt/dBHdOllTNAZy0/1Lhs0joamN5i6
+ mbLgwEgTsBRHXUxHRYbVSZmu4b2gG6w=
+X-Proofpoint-ORIG-GUID: 8oweEc_eZkghe2N5dyDlb1xtVKqPUAHe
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzNCBTYWx0ZWRfXzyLck7BAyO0P
+ A9gy8hU2aYVvtZiZKUQb1FajVj2ukbAgUU5o1lDEvAvz8/OOh9EspWDsHP6L1G9uMFXQMIzJQmp
+ rv69CE0qw25EMSv1gEk8gj5/qdqy6AYIY+NOklUiXE9Ph7VS9/IyCO6yr8mrz9HY512zoBDunls
+ HYoLpZDVja3A07kYvFyjOAJynw37/dgCGl34laLb+zhegDKRisA0+i20y2vEHfjqam3BR8bndDb
+ 9xeLnficmhurZuPkR9FNNJvNz24rlBGtPWkwTDBZDvT2T1ACjL/gh5K3tii0FxcxdSH/egNoLwd
+ bOaiCjV8ftmotiIGy+CnQ6b/im36PpBHVFWPDTxgf0XstBEI+PjAY1zIg272W6l6OSEoRCIhgsu
+ pmmEEgBZw+X3JsRjAV0yvBZKm2lvlEv43VRCUP3vOaYf5Xkg9i0+BZgfIxPLS9qF0EXG8AdxFnr
+ oSykqvLoq1DjY334+Kw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 clxscore=1015 impostorscore=0 spamscore=0 adultscore=0
+ malwarescore=0 suspectscore=0 lowpriorityscore=0 bulkscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280034
 
-SHA-256 uses fixed word rotates in both the message schedule and the
-compression rounds.  When the CPU lacks vector SHA-2 or the caller
-cannot use vector state, Zbb can still implement these rotates with
-roriw.
+On Mon, 2026-12-28 at 08:32 +0100, Markus Elfring wrote:
+> …
+> > +++ b/drivers/bluetooth/btusb_qcom.c
+> …
+> > +static int qhci_devcd_append(struct hci_dev *hdev, struct sk_buff *skb)
+> > +{
+> > +	struct btqcom_data *qbt_data = hci_get_priv(hdev);
+> > +	struct qhci_devcd *qcd = &qbt_data->devcd;
+> > +	int ret = 0;
+> > +
+> > +	mutex_lock(&qcd->lock);
+> …
+> > +out_unlock:
+> > 	+	mutex_unlock(&qcd->lock);
+> > +	kfree_skb(skb);
+> > +	return ret;
+> > +}
+> …
+>
+> Would you become interested to apply a statement like “guard(mutex)(&qcd->lock);”?
+> https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
 
-Allow either CRYPTO_LIB_RISCV_VECTOR or CRYPTO_LIB_RISCV_ZBB to
-enable CRYPTO_LIB_SHA256_ARCH on RV64.  Build the vector assembly
-and the Zbb block loop independently so a scalar build needs no
-vector crypto toolchain.  Share the round constants and keep the
-message schedule wipe in the common block code.
+No, as explained below:
 
-Prefer the existing vector implementation when usable, then the
-Zbb variant on CPUs with Zbb and Zkt, and otherwise fall back to
-the generic code.
+https://elixir.bootlin.com/linux/v7.4/source/include/linux/cleanup.h#L148
 
-Signed-off-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
----
- lib/crypto/Kconfig        |  3 +--
- lib/crypto/Makefile       |  7 ++++++-
- lib/crypto/riscv/sha256.h | 20 ++++++++++++++++++--
- lib/crypto/riscv/zbb.h    |  5 +++++
- lib/crypto/sha256.c       | 29 ++++++++++++++++++++++++-----
- 5 files changed, 54 insertions(+), 10 deletions(-)
-
-diff --git a/lib/crypto/Kconfig b/lib/crypto/Kconfig
-index 3321e5ac6c49..7c4948e5f148 100644
---- a/lib/crypto/Kconfig
-+++ b/lib/crypto/Kconfig
-@@ -258,8 +258,7 @@ config CRYPTO_LIB_SHA256_ARCH
- 	default y if ARM64
- 	default y if MIPS && CPU_CAVIUM_OCTEON && CPU_BIG_ENDIAN
- 	default y if PPC && SPE
--	default y if RISCV && 64BIT && TOOLCHAIN_HAS_VECTOR_CRYPTO && \
--		     RISCV_EFFICIENT_VECTOR_UNALIGNED_ACCESS
-+	default y if CRYPTO_LIB_RISCV_VECTOR || CRYPTO_LIB_RISCV_ZBB
- 	default y if S390
- 	default y if SPARC64
- 	default y if X86_64
-diff --git a/lib/crypto/Makefile b/lib/crypto/Makefile
-index 47fd17c441c6..5e9c399b549f 100644
---- a/lib/crypto/Makefile
-+++ b/lib/crypto/Makefile
-@@ -323,6 +323,11 @@ endif # CONFIG_CRYPTO_LIB_SHA1_ARCH
- 
- obj-$(CONFIG_CRYPTO_LIB_SHA256) += libsha256.o
- libsha256-y := sha256.o
-+libsha256-$(CONFIG_CRYPTO_LIB_RISCV_ZBB) += riscv/sha256-zbb.o
-+CFLAGS_riscv/sha256-zbb.o += $(KBUILD_BASE_ISA)_zbb -DRISCV_ZBB_VARIANT
-+CFLAGS_REMOVE_riscv/sha256-zbb.o += $(CC_FLAGS_LTO)
-+$(obj)/riscv/sha256-zbb.o: $(src)/sha256.c FORCE
-+	$(call if_changed_rule,cc_o_c)
- ifeq ($(CONFIG_CRYPTO_LIB_SHA256_ARCH),y)
- CFLAGS_sha256.o += -I$(src)/$(SRCARCH)
- 
-@@ -340,7 +345,7 @@ $(obj)/arm64/sha256-core.S: $(src)/arm64/sha2-armv8.pl
- endif
- 
- libsha256-$(CONFIG_PPC) += powerpc/sha256-spe-asm.o
--libsha256-$(CONFIG_RISCV) += riscv/sha256-riscv64-zvknha_or_zvknhb-zvkb.o
-+libsha256-$(CONFIG_CRYPTO_LIB_RISCV_VECTOR) += riscv/sha256-riscv64-zvknha_or_zvknhb-zvkb.o
- libsha256-$(CONFIG_SPARC) += sparc/sha256_asm.o
- libsha256-$(CONFIG_X86) += x86/sha256-ssse3-asm.o \
- 			   x86/sha256-avx2-asm.o \
-diff --git a/lib/crypto/riscv/sha256.h b/lib/crypto/riscv/sha256.h
-index 1def18b0a4fb..9d3951b68c6d 100644
---- a/lib/crypto/riscv/sha256.h
-+++ b/lib/crypto/riscv/sha256.h
-@@ -9,6 +9,11 @@
-  * Author: Jerry Shih <jerry.shih@sifive.com>
-  */
- 
-+#ifdef CONFIG_CRYPTO_LIB_RISCV_ZBB
-+#include "zbb.h"
-+#endif
-+
-+#ifdef CONFIG_CRYPTO_LIB_RISCV_VECTOR
- #include <asm/simd.h>
- #include <asm/vector.h>
- 
-@@ -17,19 +22,29 @@ static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_extensions);
- asmlinkage void
- sha256_transform_zvknha_or_zvknhb_zvkb(struct sha256_block_state *state,
- 				       const u8 *data, size_t nblocks);
-+#endif
- 
- static void sha256_blocks(struct sha256_block_state *state,
- 			  const u8 *data, size_t nblocks)
- {
-+#ifdef CONFIG_CRYPTO_LIB_RISCV_VECTOR
- 	if (static_branch_likely(&have_extensions) && likely(may_use_simd())) {
- 		kernel_vector_begin();
- 		sha256_transform_zvknha_or_zvknhb_zvkb(state, data, nblocks);
- 		kernel_vector_end();
--	} else {
--		sha256_blocks_generic(state, data, nblocks);
-+		return;
-+	}
-+#endif
-+#ifdef CONFIG_CRYPTO_LIB_RISCV_ZBB
-+	if (riscv_use_zbb()) {
-+		sha256_blocks_zbb(state, data, nblocks, sha256_K);
-+		return;
- 	}
-+#endif
-+	sha256_blocks_generic(state, data, nblocks);
- }
- 
-+#ifdef CONFIG_CRYPTO_LIB_RISCV_VECTOR
- #define sha256_mod_init_arch sha256_mod_init_arch
- static void sha256_mod_init_arch(void)
- {
-@@ -40,3 +55,4 @@ static void sha256_mod_init_arch(void)
- 	    riscv_vector_vlen() >= 128)
- 		static_branch_enable(&have_extensions);
- }
-+#endif
-diff --git a/lib/crypto/riscv/zbb.h b/lib/crypto/riscv/zbb.h
-index 143a72f9787d..64c8eb123539 100644
---- a/lib/crypto/riscv/zbb.h
-+++ b/lib/crypto/riscv/zbb.h
-@@ -15,3 +15,8 @@ void chacha20_block_zbb(struct chacha_state *state, u8 *out);
- struct sha3_state;
- 
- void sha3_keccakf_zbb(struct sha3_state *state, const u64 *rc);
-+
-+struct sha256_block_state;
-+
-+void sha256_blocks_zbb(struct sha256_block_state *state, const u8 *data,
-+		       size_t nblocks, const u32 *k);
-diff --git a/lib/crypto/sha256.c b/lib/crypto/sha256.c
-index e8c346f563c5..2fd326d4d4ed 100644
---- a/lib/crypto/sha256.c
-+++ b/lib/crypto/sha256.c
-@@ -19,6 +19,9 @@
- #include <linux/wordpart.h>
- #include "fips-sha.h"
- 
-+#ifdef RISCV_ZBB_VARIANT
-+#include "riscv/zbb.h"
-+#else
- static const struct sha256_block_state sha224_iv = {
- 	.h = {
- 		SHA224_H0, SHA224_H1, SHA224_H2, SHA224_H3,
-@@ -53,6 +56,7 @@ static const u32 sha256_K[64] = {
- 	0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208,
- 	0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
- };
-+#endif
- 
- #define Ch(x, y, z) ((z) ^ ((x) & ((y) ^ (z))))
- #define Maj(x, y, z) (((x) & (y)) | ((z) & ((x) | (y))))
-@@ -74,14 +78,14 @@ static inline void BLEND_OP(int I, u32 *W)
- #define SHA256_ROUND(i, a, b, c, d, e, f, g, h)                    \
- 	do {                                                       \
- 		u32 t1, t2;                                        \
--		t1 = h + e1(e) + Ch(e, f, g) + sha256_K[i] + W[i]; \
-+		t1 = h + e1(e) + Ch(e, f, g) + k[i] + W[i];        \
- 		t2 = e0(a) + Maj(a, b, c);                         \
- 		d += t1;                                           \
- 		h = t1 + t2;                                       \
- 	} while (0)
- 
- static void sha256_block_generic(struct sha256_block_state *state,
--				 const u8 *input, u32 W[64])
-+				 const u8 *input, u32 W[64], const u32 *k)
- {
- 	u32 a, b, c, d, e, f, g, h;
- 	int i;
-@@ -143,19 +147,33 @@ static void sha256_block_generic(struct sha256_block_state *state,
- }
- 
- static void __maybe_unused
--sha256_blocks_generic(struct sha256_block_state *state,
--		      const u8 *data, size_t nblocks)
-+sha256_blocks_core(struct sha256_block_state *state, const u8 *data,
-+		   size_t nblocks, const u32 *k)
- {
- 	u32 W[64];
- 
- 	do {
--		sha256_block_generic(state, data, W);
-+		sha256_block_generic(state, data, W, k);
- 		data += SHA256_BLOCK_SIZE;
- 	} while (--nblocks);
- 
- 	memzero_explicit(W, sizeof(W));
- }
- 
-+#ifdef RISCV_ZBB_VARIANT
-+void sha256_blocks_zbb(struct sha256_block_state *state, const u8 *data,
-+		       size_t nblocks, const u32 *k)
-+{
-+	sha256_blocks_core(state, data, nblocks, k);
-+}
-+#else
-+static void __maybe_unused
-+sha256_blocks_generic(struct sha256_block_state *state,
-+		      const u8 *data, size_t nblocks)
-+{
-+	sha256_blocks_core(state, data, nblocks, sha256_K);
-+}
-+
- #if defined(CONFIG_CRYPTO_LIB_SHA256_ARCH) && !defined(__DISABLE_EXPORTS)
- #include "sha256.h" /* $(SRCARCH)/sha256.h */
- #else
-@@ -513,3 +531,4 @@ module_exit(sha256_mod_exit);
- 
- MODULE_DESCRIPTION("SHA-224, SHA-256, HMAC-SHA224, and HMAC-SHA256 library functions");
- MODULE_LICENSE("GPL");
-+#endif /* !RISCV_ZBB_VARIANT */
+"Lastly, given that the benefit of cleanup helpers is removal of "goto",
+and that the "goto" statement can jump between scopes, the expectation
+is that usage of "goto" and cleanup helpers is never mixed in the same
+function. I.e. for a given routine, convert all resources that need a
+"goto" cleanup to scope-based cleanup, or convert none of them."
