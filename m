@@ -1,66 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798500715;
-	b=hcBaaiO6yPmpdSWLP5kUUedUONtTXYnI30bWN4imRB525s5apzuNihz1YOizvfsSf7kL
-	 3qIuosNvyWzhcUmJzdYAhtIP179l+gKTXbQlbXeWASC2JTEogydeJZhIbdBxD6vxBrBW2
-	 eUOUWET0QoBgN669aGsnmssmwwOdI9F8hScpE5tjZW+c5BrW+L1ho4G7cgoejdBoNoVqx
-	 65IyN24EgA/hwOq7GRqF3omNjOt0awtFo/KxZZ2DjGJTr7Yl7SbFIgmhMZ0TCMBGTBdhI
-	 5iWvk6d7ao5tCFD2Ey9D1KOlsqcpO99UZ0kCBmDpbiho81DZugUL2PfItlfD8YUl3Ww==
+	t=1798500719;
+	b=hy3UstlVIHyrRQnsI+23n1Fats/IFNEcK+p/ktItoDJ/KDT4X/g0EauQGPzPJlUIja0m
+	 aytRVKqRwNNKesCUFMcXkTVk47rvXBEV0r8oPmG7no6jqslHg8RJ0VojZQuZUvZ457CzQ
+	 YsTpck2VPOkUnCfR1fX66/MMAfs2+0C2JqIYV0tTEMCDpsz0M1livNnWiib+CE6EIslHc
+	 iP05sNO42Vy8cbszACYepFouOTFQ4WeW2rP/KjDePca/7N/PzZZBfoNmZ2EWZwKc9lBLD
+	 QtwUZhDlWHhLjIdOsDsR5k18kEf3pQ3La4GPkEzYHU8WXIAmuIWp/LvGzc3ZOtp7Aiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798500715;
-	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=gTtuqZSBa3I/B1AHKJQfL4AvCOw4FBsmqstKf50jy5k=;
-	b=bDm2WaibVrNU5Sj4UNOWLfOolvg04eXkjkwZO6F8xWb7bb8vJff9i+C6SbvVrIsJCU51
-	 KM++l6neipyiawyy0BYX0z9+4Fn++HbsRhcmuJ/1vnK8NDo7X3tBKgxMSXZDWoUPUrzK8
-	 AkPlGqmyU91vp88+5isdue4tEJwxn0NZKAVdMW67q3Dy0C74lOnp5NEsuzJxqZLjVmO6r
-	 AVqSJArAClMLZ0fm2+wB7RELJ6+CmYnGVTpFInbeEpqRXFU3PCJwkCkRYOUAbayR47WOD
-	 8MP+JnlX39KqKzoFI9scwfRc9PTGwkIsKR3gLxeIb0na3Y2Aol2Nz9BrYOPWtnLURvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798500719;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CxNRfKUgosYfbqV+Zhj9vskTDYh0T34H0vIQh/h+tds=;
+	b=iWyQtyGRWFwGtKdSYekVdv+Ap/PfAUzn6K8D6G+534fP4hlzyR8IiF4Fl+KPdKYXYFys
+	 ui8jYLcabguUaLJko48BviCu/gM2vemoDLNxkKOIUPJO1OYaVpJzHDquWb/9+BNawrSKr
+	 cb22wy7YnL30Ieu3rfudCeVSpj8w/YWK3YmZNqdoc7o1t21xlRLSWvLwOTltwXdWy8dU5
+	 ISe02c7pYJ7w8rR+cKlZ7H5UaTOkfcZRip4NP+iQBjGv5AOBZ3oSR3LiIWxhMWDTo/pAg
+	 /lZoI428QpCOP13632bmYkKxeyO5LVdwSxyx+qsSw7x3BAzn4MkWmqU98Ih5Xq7DlPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=permerror header.from=sipsolutions.net;
-	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=bMwi1sPC;
-	arc=none smtp.remote-ip=168.119.38.16
-Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPrMCFNh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86756606A31F;
-	Mon, 28 Dec 2026 23:31:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576CB606A31F;
+	Mon, 28 Dec 2026 23:31:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=bMwi1sPC
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
-	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=gTtuqZSBa3I/B1AHKJQfL4AvCOw4FBsmqstKf50jy5k=;
-	t=1798500714; x=1799710314; b=bMwi1sPCocW/f0Upyyb2vK4fQjKNA1iLdqqGZPfDNTI6Xfz
-	HfD02cHGFrLM3xMqrylxkTC5YqNWincJgEKzVO+xeXWsC0Eic2SG28DfdeJX6MaNKW4Fy+Vym1rZ9
-	yvh4mLLhkhAtROwOfBNX6Wrn0fH+vL7sjDj7CkOMOwkaxlkPyK5K2clcc5Zdx3Owwoys4Pvk8+QS1
-	bu2oCRUEKj44Zzs6fEYu4FZ3bvDWkUHkRF92UqUIFhRYUlwuio8HDt57BQ+RdGO9i0HwNg8lLecOo
-	f0O9r81Qw8tBoh1EY3UlpGxbMy0lFx71d965YBQ6q6MJLww36q47Qrqi4EYl3Now==;
-Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
-	(Exim 4.98.2)
-	(envelope-from <johannes@sipsolutions.net>)
-	id 1xiKBy-0000000G25H-3u8w;
-	Tue, 29 Dec 2026 00:31:51 +0100
-Message-ID: <39b40253f551ac41ce0f9e5db4cec07038833c62.camel@sipsolutions.net>
-Subject: Re: [PATCH wireless-next v5 16/19] wifi: mac80211: handle UHR Link
- Reconfiguration frame
-From: Johannes Berg <johannes@sipsolutions.net>
-To: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 29 Dec 2026 00:31:50 +0100
-In-Reply-To: <20261202-smd-v5-16-1b020be65c7c@oss.qualcomm.com> (sfid-20261202_112928_475178_CD073B57)
-References: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
-	 <20261202-smd-v5-16-1b020be65c7c@oss.qualcomm.com>
-	 (sfid-20261202_112928_475178_CD073B57)
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WPrMCFNh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F04C1F000DB;
+	Mon, 28 Dec 2026 23:31:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798500718;
+	bh=CxNRfKUgosYfbqV+Zhj9vskTDYh0T34H0vIQh/h+tds=;
+	h=From:To:Cc:Subject:Date;
+	b=WPrMCFNhr575zmMKhUzwC+bCKI89WmWSGluc08IB1kfzuYKMxgReqNhdgqIGTIndZ
+	 VhcUDhY0AvcZ9e6m4jEJME9YakmWtdBV5QkXGcRZZHaty9X2qrRmVutfSQ6s+o+DzN
+	 /hUKR9i/MDx8wnd3KfryHEH3mUf02UoQLwAf+AqPhZS2lSROHgAaSx/ZhQqo+1FVSK
+	 Ieu0gfR6FcugXQ75AcBf+N1WN/7+YUhfMdeinmRQBMyAyYItw/DQaS8zxn84Wi3p6V
+	 TRvyOMzTP8AFSMeN7NVWlYKdNQ+LevTt3HpRhCrrr8qKALBskYVsJPWTlTamw8tKp8
+	 K4NdTrWYP2qIA==
+From: Roman Gushchin <roman@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	David Hildenbrand <david@kernel.org>,
+	David Rientjes <rientjes@google.com>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Roman Gushchin <roman@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH] mm/memcontrol: cap mem_cgroup_get_max() and fix v1 underflow
+Date: Mon, 28 Dec 2026 23:31:49 +0000
+Message-ID: <20261228233155.4193992-1-roman@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,37 +65,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-malware-bazaar: not-scanned
+Content-Transfer-Encoding: 8bit
 
-Another two nits:
+A concurrent memory_max_write() setting memory.max to "max" without
+oom_lock lets mem_cgroup_get_max() return PAGE_COUNTER_MAX plus swap.
+On 32-bit, PAGE_COUNTER_MAX is LONG_MAX, so totalpages exceeds
+LONG_MAX and oom_badness() can overflow signed long or wrap negative.
+On cgroup v1, READ_ONCE(memcg->memsw.max) - max can also underflow if
+memory.max and memsw.max are concurrently lowered.
 
-> @@ -4017,6 +4033,7 @@ ieee80211_rx_h_userspace_mgmt(struct ieee80211_rx_d=
-ata *rx)
->  		.link_id =3D rx->link_id,
->  		.have_link_id =3D rx->link_id >=3D 0,
->  		.no_sta =3D !rx->sta,
-> +		.st_info.ctx =3D NULL,
->  	};
+Clamp memory.max to totalram_pages() upfront and use
+min(memsw.max, max + total_swap_pages) for memsw accounting, matching
+constrained_alloc() without counting unusable host swap.
 
-That's redundant?
+Fixes: 8d387a5f172f ("mm/memcg: simplify mem_cgroup_get_max()")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-290723@kernel.org
+Signed-off-by: Roman Gushchin <roman@kernel.org>
+---
+ mm/memcontrol.c | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-> @@ -5687,10 +5707,18 @@ void ieee80211_rx_list(struct ieee80211_hw *hw,
->  	struct ieee80211_supported_band *sband;
->  	struct ieee80211_rx_status *status =3D IEEE80211_SKB_RXCB(skb);
->  	struct ieee80211_hdr *hdr =3D (struct ieee80211_hdr *)skb->data;
-> +	struct ieee80211_st_ctx *st_ctx =3D NULL;
->  	struct ieee80211_rx_data rx =3D {};
-> =20
->  	WARN_ON_ONCE(softirq_count() =3D=3D 0);
-> =20
-> +	/* cache the pointer to free it later */
-> +	if (status->st_ctx_valid) {
-> +		st_ctx =3D status->st_ctx;
-> +		status->st_ctx =3D NULL;
-> +		status->st_ctx_valid =3D false;
-> +	}
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index d2f747b0c561..def1a3e93376 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -1930,17 +1930,13 @@ void mem_cgroup_print_oom_meminfo(struct mem_cgroup *memcg)
+  */
+ unsigned long mem_cgroup_get_max(const struct mem_cgroup *memcg)
+ {
+-	unsigned long max = READ_ONCE(memcg->memory.max);
++	unsigned long max = min(READ_ONCE(memcg->memory.max), totalram_pages());
+ 
+-	if (do_memsw_account()) {
+-		if (mem_cgroup_swappiness(memcg)) {
+-			/* Calculate swap excess capacity from memsw limit */
+-			unsigned long swap = READ_ONCE(memcg->memsw.max) - max;
+-
+-			max += min(swap, (unsigned long)total_swap_pages);
+-		}
+-	} else {
+-		if (mem_cgroup_swappiness(memcg))
++	if (mem_cgroup_swappiness(memcg)) {
++		if (do_memsw_account())
++			max = min(READ_ONCE(memcg->memsw.max),
++				  max + (unsigned long)total_swap_pages);
++		else
+ 			max += min(READ_ONCE(memcg->swap.max),
+ 				   (unsigned long)total_swap_pages);
+ 	}
 
-Not sure what that comment is supposed to tell me - it's not really a
-cache or anything, it's migrating the pointer to the local variable?
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
-johannes
