@@ -1,130 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798490168;
-	b=T5f8s/Yu8Gi86nxreZZ48Kk5btgZF/+9yaspzQqS0xVWbhZg4sm+8oYFvu+BYDIuv3LX
-	 IpYOI9bLjFTfRW2RGxWfWjH/k4rXGeMd/OZZ35h0nNowMuyK8BkJFDocRWZQ8xlbdMQkg
-	 S8b8Cdc5hfiojVwPiXbNJ4W32YI7pd9G1vz1Ah7VaHDSpcjwAklBPomfuCsMcasyg3tie
-	 4dQHmmwLw+b0CIk4atF6Cn1yz2yECdc+RG5bwFcGXaTnhEZ8GliK13/T9G9zptXXoWUyv
-	 DQGia8v3UvYJTmWIbD96kYcIXQvvd7b3VU2Z+sUf7TxFeiFyWrQdCtqWNaKDL6ih7Bg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798490168;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=LMhi0e5Mp2NFjABZPXZsytUPoIEKRhZVOml+oqb765E=;
-	b=sNOB61q7FdZsIzOfsHGecViz+jycUBwJb9on6XBHAPD6baYuYvoRz1dgaUZoSmzE6MRa
-	 aR66R0v3TMU6+AhN8UKnU3JVo5d0FGnVqNRPdZ9mZtQnuwxtz5opKWFZf/Uh2ofKwstqq
-	 izaW2fwRhmzXwdC4hiN++UwUIquAqBa7I1BjLLybzlSoR77HrekUcNV3FS4vKQLODORJA
-	 1IrsITAdXZvEeD1IsxWYcrGUDRjOSM29xGw4GM5xaxGoO7chaJjFsqvzS6Jd3BiNcjwBV
-	 PcltZwBwGyQQWH5Qw9ykO9UbUIUCzD5sGm+26I48aBy32PpyWE6kIuLNzXPjH67KSPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DB1HJ4fT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798490519;
+	b=auWrG5uGLP9g7qYnGgw8vheMCMUK3X9fypByY7jGD9yYSVwlhQkAh9GB1rPqTxAxFdvl
+	 kurOsZPvLSEgbNFP2+sndj+hjcj0o1lhFQQGBqKoc0JtZeXWVC6Jd/mJIYHJgpT3my+jQ
+	 nxWDJC9FZBjYeLwerdEzFBEylPNOGNnfVFHYSFDLPm4dX0GnCCU4LXOANDPsDOHv8J3PW
+	 NQf9t6zT/yHc4NyigDUa2HU8O3umHeg9DKvs9Od9z2kDi9Ww5vPMxXh6RdWXuQzVtEcHU
+	 zHvs53yyEzDNnIgiOuKTpSDamHVG4dx4apnAkJsCqX2iiZHeW3X7G1bvPTO858JoXmA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798490519;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=4BPlI2jIZ0hIcQnPCBa+uCS4U/UQrWFF0bv735blmNw=;
+	b=zX1p2jyWWUBgXC4hr9/R4uZKL39mHCzDPdd4SfpThhe+ggo4QLUk/0LtLAApbpfrxIbB
+	 LGFgW3N0yLx2e40ZVB5qUj1xp3vJ/a8LtfP3EeWJ16OlpICo1IBUbn06rPkuQC+GRbc/V
+	 mzo7nw8FG06f1Vq1qdExggSS4I7AmnyRvwRoeVEi3e2Pw6aHzvqvFLKodEaqFbQADPA0W
+	 s6dCuj5lWyxV8IV52+tOx4HNuKJfAheKW3bwpuU88aMTXYZkbmNZQRC4DX+IASMNXe0/z
+	 RyIDzcEgoXlbAHE3ghp65Mvc8BwbGmpnepHa3PBKrSqSBDBpWtKrmS+iCCuJgYD3VwA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=KFbdqEZi;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC466606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 20:36:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC466606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388BE606A31F;
+	Mon, 28 Dec 2026 20:41:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 388BE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DB1HJ4fT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798490168; x=1830026168;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=LMhi0e5Mp2NFjABZPXZsytUPoIEKRhZVOml+oqb765E=;
-  b=DB1HJ4fT7AuNwcGmBYd76PVh/qjN5G88KGT4zpt5uUvBx/K/zYamKeI7
-   /xRExiK11/2iCIJPX5r/EF6v+PsJBbw04OglPC3itlUwg0IOImPPa6qeZ
-   anR3RbUhS5DMOoy6xw8egWUBR0VTIKjZhRZ+hrBRUseYppZoma4lHXxK0
-   yROsWBNWA9wEwmmBc8IKimlOjqkrxjHXDMc4GRn1rJp9zTMOuNhdcmj2G
-   uPrFE3zid2f6a/IJOQKULebjQaci4eW5qBPbIDGMYwoB6JY9/H5Xu2hNx
-   NGaEX/wC+wkuuv9jc/w+/VxbOcqrtMjMngRNWbU5erU6psdKjtJvNJCxp
-   w==;
-X-CSE-ConnectionGUID: +6LvJsW2TDS3R1bT8DS5QA==
-X-CSE-MsgGUID: uS5MzroMSFaaNUzg0czvqw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7450205"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7450205"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:06:50 -0800
-X-CSE-ConnectionGUID: sQh0MekMQUGy80brcbXwog==
-X-CSE-MsgGUID: Kn9lt74DRdant4s+7pD4UA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="20300848"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:06:50 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 12:06:48 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 28 Dec 2026 12:06:48 -0800
-Received: from BN1PR04CU002.outbound.protection.outlook.com (52.101.56.25) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 12:06:48 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eNCJnnK0DpisZ5prF4X1f+JAbHzuKYSZtZlYNlzS84qFAvG+SBJBO0Y4+U8FFZBbH750bcXogwtRNAyURsA+nvkNMJIkaoiNtHKU6fhSIC6UbzTa0jmBoRr0sexzCY6xqvIn39mRF4HlgUcUqau9NYN/XUq/DAKzAMBt1WnOZimHVPak9dccsNTX+1eo8HVJKe3cNvG/hBkc3ezwhbcTPo72ZwxYVZ0KFvDIB/GJcKOKWJzpPvrpApEBW5vSftttfckwz1C/+iJgs1mPRSBKcVi/qC3ZdCnTEnz0UXW7V6Ui2GaJN6rX+yPXuNLHWjQ6XGGgMUT9qVQmuVObdDp8aw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LMhi0e5Mp2NFjABZPXZsytUPoIEKRhZVOml+oqb765E=;
- b=fvmNunPq43i6Urg9MgmAfxVvgdcMU0WRwkvw2kxX3mma0kEDCaESCxKo2JrVy8+Gynw/PDVLqVG04o0K2JCFktFMi+IIYHl9+Xuy/d3kyEiPWlo88ivfxJ4WSuw14dMf1aQbpBHdeCus4vuf/iKYcrlPRo0bL9NWVZU6iq0zAjziI+cFqDzbp7PSFjSQN+470ZSl0qvgDxtHDpQdkWADx623ZxPr4pK0xUQPuSWMzKksR4g3Nil7q1jsq6bVlcZvdmDI1GHFGWygFehhDFlGQua0pofYSAfw+WvgDY1Nvd3jDQzJOGKfQoimwVC2GqrQokAQgZhWyE2F+5vUfVVCRA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CYYPR11MB8406.namprd11.prod.outlook.com (2603:10b6:930:ba::13)
- by PH7PR11MB6030.namprd11.prod.outlook.com (2603:10b6:510:1d1::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 20:06:46 +0000
-Received: from CYYPR11MB8406.namprd11.prod.outlook.com
- ([fe80::f294:e510:f043:a245]) by CYYPR11MB8406.namprd11.prod.outlook.com
- ([fe80::f294:e510:f043:a245%5]) with mapi id 15.21.0755.012; Mon, 28 Dec 2026
- 20:06:46 +0000
-Date: Mon, 28 Dec 2026 12:06:44 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-CC: Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>, <intel-xe@lists.freedesktop.org>,
-	<dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] drm/xe/userptr: Wait for the deferred TLB invalidation
- before unmapping
-Message-ID: <azLBVLRrt9vsInEe@gsse-cloud1.jf.intel.com>
-References: <20261223-userptr-tlb-wait-v1-1-57cd101144d6@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223-userptr-tlb-wait-v1-1-57cd101144d6@gmail.com>
-X-ClientProxiedBy: MW3PR06CA0003.namprd06.prod.outlook.com
- (2603:10b6:303:2a::8) To CYYPR11MB8406.namprd11.prod.outlook.com
- (2603:10b6:930:ba::13)
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=KFbdqEZi
+Received: from abreu (ip-095-090-242-213.vkd79.pools.vodafone-ip.de [95.90.242.213])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 081C04C2C90B5E;
+	Mon, 28 Dec 2026 21:41:22 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Ulf Hansson <ulfh@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Tinghan Shen <tinghan.shen@mediatek.com>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	linux-pm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] pmdomain: mediatek: scpsys: Remove MT8173 support
+Date: Mon, 28 Dec 2026 21:41:14 +0100
+Message-ID: <20261228204116.444691-1-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -134,162 +62,245 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CYYPR11MB8406:EE_|PH7PR11MB6030:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8317682c-2efa-4ac9-f662-08df651e1980
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|261223233116899003|18002099003|22082099003|10067099003|261028144727099003|261021123027099003|261102123227099003|261021121427099003|261022075727099003|261026121527099003|261022105027099003|261026140227099003|261009223027099003|5023799004|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: VFVk4aWOFjYkgo2WkYpZ74icOIo8TBU1lbDyjACLQ41ljnYvH7HknViS14Au25SVLlNnzBFZzhyTY/e3VZgSWuur8X/bKoFe8kP0gebXWIa3mIsSxmWgjGSBKVfHdSgv3GKC2SbUU8P8lnzcNn3CZob7zTvbQ4OUyfy2fmnhpmknTQORK7u/Gu6VL3cStdPNoQ/ydifoZNFWcEPmwX+mxg6/DmS0QelRofJtm4k4tACivbLVTY6WBt2Age6M+ehdfLJ81M6Jwo+cXbjut5wWmrfTitvkM945GBs+cBJ8rm/Kr16mOwQ+I00we/z8ZyewQfT97L+vGB5SAqyfBL8fraw4eZNsHWLntYyA22CQeVlMrCSfNXYGnuL8o/8V6RhUecJmTbb7D0A5hhG2DLmYMTMDdDPJ+uGyodN2u3oEeYbZtF0BgcASiReFk6JsXwWOEo1pYWiyxY7HfViOn4AtXadrHzbG7cIv0XlAQZkJIusbSi6hvkGzJn50NJJEle8S5beiODAC32+jC4vax1ScWg9cPa/O0C/V/eITPaUbPAOyqOKfQlcdvTX0tT9TXt1fmuKroYGnd9ooBBNL3whvPFndS+yrn3QVpDGbHICSHLmbyX3Q6AfDL09OJIal2mdGhGuEFScygwusKmWgjbgCrsdPj9tTTvCQzJiAKMPQPTQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CYYPR11MB8406.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261028144727099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022075727099003)(261026121527099003)(261022105027099003)(261026140227099003)(261009223027099003)(5023799004)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?G30KI6lC21gRy+/8vly4LBdZ0F7uSAjiGJUjygikfeYjjqBufbXQ3tq0rVA5?=
- =?us-ascii?Q?J/kgC7U+M++9HOsVyTMGZxOTcsxbxZZ91B632QVu0/wX1NIZS0n9pw9Wz9Zm?=
- =?us-ascii?Q?oYWztDzTwRtKnvJAEriJ5pQtCDsenAbmrvrMh/jREhoTywaKAWhVymqqjRMY?=
- =?us-ascii?Q?MO+387BW5k6Ms/+UZLVUBz9oHQnuKqdSryKBio2mUXDhzvLldCXuW3ujL6N0?=
- =?us-ascii?Q?8H6Rdwh2UJaK9y7tET+bZw39YHUo8ErLt5V6Q/qpOfE3OjaPcTe7XrnU0bQD?=
- =?us-ascii?Q?teRKuzib2jXWH7LtedQs7UDUuG63r3q+UNLHZl6ENoTC3tkBIahcdgiG/mbD?=
- =?us-ascii?Q?STDvHikm/x8cR2FTnSMdH0ePxgLli6F6omahq1nxEVnk8G4tYCeJg37gVsl1?=
- =?us-ascii?Q?ovyVfRL8+ltEMKoo3b1aN9q9FA9iAuF5Dz+srg2txQJMGwtLpanXWynkVphz?=
- =?us-ascii?Q?KMv1lLWkZonennmZghQBbeOoV+2jvt4NMn5gOvoXx2BfWsbJTMyBfsYd90Iz?=
- =?us-ascii?Q?d3UYJmhLvmMgPfef4DLiMftM9bm7E1vGlAZTcxN8Vd4vb8bvdZkgfWSHcs74?=
- =?us-ascii?Q?2c3etMCQ9cAEf+5uhlxFVl5BFlgQxEQh9XFNX1GsLQRIX0AKqxQUJdqaJmLK?=
- =?us-ascii?Q?1t4Z6lHSVcxEuhmXetsTnprWY24OmXZedR5tIbsVG4fiMflr/78SUhySdOte?=
- =?us-ascii?Q?ZNAD5MpHz69lo8qhMRlq1P0D2mskKqPdSywKI/KaNP1/LlTHOYcu6R58iCtO?=
- =?us-ascii?Q?ldRQTkOlwTmCaSoP2eI+ckIKzyMO1NPtijBmsqEnGZ6S/Haq/U3iGtOgi+r1?=
- =?us-ascii?Q?VtidBhCLPQztNU9fHkj3iGsZImNwimrv2341xaOA8ao2tqIfEmL9Fl3vic7q?=
- =?us-ascii?Q?hVzZ24bPcEk3YmF4keLlfh21fWe4cz7FcXRIUrPFbaEtDbuBwxMIE0tBsN2A?=
- =?us-ascii?Q?eDVutpg0+xdmS0XbeNiLXaT5yFmudJEGo+vOAz/MReyElK63IaXVVK4wcI58?=
- =?us-ascii?Q?tNC+m8wjWrkpdSHSx2933XbHmsrGTWaOXIrB0vUMd+qEeh/VnyJF40i4q2Md?=
- =?us-ascii?Q?2af3Duc/AbqimEjtBu3j770sQP9eOKaki04szSjN3F7DVyXdYg4g5DNLgJ4w?=
- =?us-ascii?Q?1Zd3Sqo0m41GNd9dnww4JfVevunxxMphjf33BlRAzPeYZZvkFV7xKtsZ+tlm?=
- =?us-ascii?Q?GoYoPWMUNV7W4pJKg1dp6aWFy672mQmw3ouwfgKe4qSsHFZ+JIfxj/d7JEnz?=
- =?us-ascii?Q?wNQMqj82I00ErGypCV5enaKdGzY0RHLL8AHWPqXASwRlYePNRExBCZfDzKUy?=
- =?us-ascii?Q?gn4xMBMMphSoXOcQ50VF7a2+Vix+Opt+91/8PCx5U4eW87sWRaH2Cah2rcrM?=
- =?us-ascii?Q?crjQcc/AOVGwHtckIBH1+kTr7XNuO6YLks9Pe4+nhDqLRw7HGYTMXhVUyyt+?=
- =?us-ascii?Q?2x9FWG/nlZ0uX1R7K+nBX/tIbVpF55lCR47m8YE+xgxZ0eneM2o8WNbRX47h?=
- =?us-ascii?Q?BHTR9BPZtLIQ0qUFvzW349DpUuTYSSFXBHUbZ60u8e7Jzbi4Njcp16PqIlmA?=
- =?us-ascii?Q?HiBpMZbMmBGQe9/exOpdXDfe8BKz394b3mptlYTVnJTcqQCxNs/Tw5CnGsoW?=
- =?us-ascii?Q?XnEr0x4DW1F6mlm06r50coeL2SjuEwtpTM69KeaDYJRG2RH6FSjmhvZC6M1/?=
- =?us-ascii?Q?kJXyuKn5UrCE8VJ+txIpYLazt4G4aXnzIRXda/o2M0Rlyg1r9B/TroR6xmAl?=
- =?us-ascii?Q?tuVclZJoAA=3D=3D?=
-X-Exchange-RoutingPolicyChecked: SLw8VQqMy1KVpfMQjN0UelABwY423ty/g/wCg/8+lIHnKMUIo7+v3/WGF7/RAOit0HlnGA8CJ1GbqcL+W67yAIOQYkRU6CoWxXMyC32vtLbx307EjToZ8sV0gbFy0n/wfZ3GNncvpsJ8O6SHnGoqn6uOEvLajfjygaz9WaoWcc2nDQ99MYYLVJGQWB6qmXXnQ1XndBWTvVEpbBE3HpWd76TBG9cIhglouxB3w/CAa6w4NUGtXTlpHwwhoMHz7HgiUx0x8oScJI/IEkNKike0913ksRV7ymyZJ077D2FJH6MuA3wTbEuWjPz8L723EMyiJJlLXpgBrh7YRc1n+E8Amg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8317682c-2efa-4ac9-f662-08df651e1980
-X-MS-Exchange-CrossTenant-AuthSource: CYYPR11MB8406.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 20:06:46.3426
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9qhiGlyw09NvxUNNxL0eRvszhBGEobgOA4DRNTWO4sCjuZYccl2QoBrOHd55yju11Borwgj13x+Dc9DmTE61hA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB6030
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798490482; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=4BPlI2jIZ0hIcQnPCBa+uCS4U/UQrWFF0bv735blmNw=; 
+	b=KFbdqEZiuJZT7X1LT+CUqlpXWl2SOqar0K1OBQLoNRfxuzo5Kgyj6khTq9ItYij1noNLgQqlcQqR
+	teVfp9SJQ6ryOFloDoD8x0eTL9X+xp3vX2xs1GeHtOrN/V7b72ur3+cEY5KysVIQ2CpMs5rc2ER+lR
+	Z2uFuE/ZMuyd8t8QfCwcjWT1gsPP/eQea+w7OkllU0IO0jv4C7zp0qoG104vwcxbJIyRVJGUdX9xEr
+	AM4IVQmh/2X5NPYWnKpkbaubfAMRbHOseaMY1e16oKeeERWwe/6GeJQj//95oKw1jmHMQ1m1YG0+j5
+	A3KcUme1vAskthMSMCCFRYspSRA2G1wQ==
 
-On Wed, Dec 23, 2026 at 11:56:42AM +0530, Rahul Kumar Rai wrote:
-> In fault mode, xe_vma_userptr_do_inval() lets an invalidation that finds
-> userptr->finish free defer its TLB wait: it zaps the PTEs, submits the
-> TLB invalidation into userptr->inval_batch, marks the finish in use and
-> returns it, and xe_vma_userptr_invalidate_finish() waits for the batch
-> before unmapping the pages. A concurrent invalidation of the same
-> userptr that finds the finish in use falls back to
-> xe_vm_invalidate_vma(), which is meant to be the synchronous path.
-> 
-> That fallback waits for nothing when the finish owner deferred its TLB
-> wait. xe_vm_invalidate_vma_submit() already set vma->tile_invalidated
-> for the owner, so xe_pt_zap_ptes() returns false for every tile,
-> tile_mask stays 0, no TLB invalidation is submitted and the batch wait
-> returns at once. The fallback then unmaps the pages and invalidate_start
-> returns without a finish pass, so the notifier core lets its caller free
-> or migrate the pages while the owner's TLB invalidation may still be in
-> flight and the GPU may still reach the pages through stale TLB entries:
-> 
->   invalidation A                    invalidation B, same userptr
->   invalidate_start
->     finish free: zap PTEs,
->     submit TLB inval into
->     inval_batch, return &finish
->                                     invalidate_start
->                                       finish in use: fallback,
->                                       xe_vm_invalidate_vma():
->                                       nothing to zap, no wait
->                                       unmap pages, return NULL
->                                     caller frees the pages
->   (TLB invalidation in flight)
->   invalidate_finish
->     wait inval_batch, unmap pages
-> 
-> The interval notifier covers the whole userptr VMA, so two threads
-> unmapping or discarding different pages of one userptr at the same time
-> are enough for both invalidations to reach it.
-> 
-> In the fallback, wait for userptr->inval_batch when tlb_inval_submitted
-> is set, before invalidating and unmapping. The fallback,
-> xe_vma_userptr_invalidate_finish() and
-> xe_vma_userptr_complete_tlb_inval() all run with the notifier lock held
-> for write, so the batch cannot change under the waiter.
-> xe_tlb_inval_batch_wait() leaves the batch empty, so the owner's later
-> wait returns at once, and the owner still clears tlb_inval_submitted and
-> finish_inuse in its finish pass.
-> 
-> The problem was found by reading the code. It has not been reproduced:
-> no hardware running fault mode VMs was available. A TLA+ model of the
-> notifier passes for one userptr hit by concurrent invalidations, checked
-> with the TLC model checker, reaches a state where an invalidation has
-> returned while the TLB invalidation covering the pages is still in
-> flight. With this change no such state is reachable for two or three
-> concurrent invalidations, every invalidation returns, and the
-> xe_assert()s on finish_inuse and tlb_inval_submitted hold. The change
-> was built with W=1 and DRM_XE_DEBUG=y on x86_64 and passes
-> checkpatch.pl --strict. It has not been run.
-> 
-> The issue was found, and the model, this change and this message were
-> drafted, with the help of AI coding assistants (including Claude Code,
-> Anthropic).
-> 
-> Fixes: f7093ebf612f ("drm/xe/userptr: Defer Waiting for TLB invalidation to the second pass if possible")
-> Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-> ---
->  drivers/gpu/drm/xe/xe_userptr.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/xe/xe_userptr.c b/drivers/gpu/drm/xe/xe_userptr.c
-> index 39806ca9f54a..f99e90a98578 100644
-> --- a/drivers/gpu/drm/xe/xe_userptr.c
-> +++ b/drivers/gpu/drm/xe/xe_userptr.c
-> @@ -166,6 +166,16 @@ xe_vma_userptr_do_inval(struct xe_vm *vm, struct xe_userptr_vma *uvma, bool is_d
->  			XE_WARN_ON(err);
->  			return &userptr->finish;
->  		}
-> +		/*
-> +		 * A concurrent invalidation owns userptr->finish. If it
-> +		 * deferred its TLB wait, its PTE zap already marked the
-> +		 * tiles invalidated, so xe_vm_invalidate_vma() below zaps
-> +		 * nothing and submits no TLB invalidation. Wait for the
-> +		 * deferred one here, or the pages would be unmapped while
-> +		 * the GPU may still reach them through stale TLB entries.
-> +		 */
-> +		if (userptr->tlb_inval_submitted)
-> +			xe_tlb_inval_batch_wait(&userptr->inval_batch);
+On MT8173 devices, for example the Acer Chromebook R13 (elm), Linux logs
+the error below on each boot:
 
-I think 'err = xe_vm_invalidate_vma(vma);' is actually dead code, right?
+    mtk-scpsys 10006000.syscon: Cannot find infracfg controller: -19
 
-e.g., We could write this like:
+Since commit 8b6562644df9 ("arm64: dts: mediatek: Add mt8173 power domain
+controller") in Linux 5.11, the power domains are described by the child
+node `mediatek,mt8173-power-controller`, which mtk-pm-domains drives.
+Commit d3dfd4688574 ("arm64: dts: mediatek: Update mt81xx scpsys node to
+align with dt-bindings") added the compatible `mediatek,mt8173-scpsys`
+to the parent node again, but the node does not have the properties of
+the legacy binding. So, the legacy driver binds to it, and its probe
+always fails. The power domains work, and only the message is wrong.
 
-xe_assert(xe, userptr->tlb_inval_submitted);
-xe_tlb_inval_batch_wait(&userptr->inval_batch);
+The legacy binding does not list MT8173 anymore either. Remove the
+support from the legacy driver, as suggested by AngeloGioacchino.
 
-Matt
+Boot-tested on the Acer Chromebook R13 (elm) as backport on Linux 6.12.123:
+the messages are gone, and all power domains are still registered.
 
->  		err = xe_vm_invalidate_vma(vma);
->  		XE_WARN_ON(err);
->  	}
-> 
-> ---
-> base-commit: 98209c0af1b6728dbf0f9092b0c970016ad9faaf
-> change-id: 20261223-userptr-tlb-wait-06b50064a16f
-> 
-> Best regards,
-> --  
-> Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-> 
+Suggested-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Link: https://lore.kernel.org/all/ae8f3014-0260-4e22-91e1-77d61e2c2d09@collabora.com/
+Fixes: d3dfd4688574 ("arm64: dts: mediatek: Update mt81xx scpsys node to align with dt-bindings")
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
+
+Notes:
+    Assisted by Claude Code, claude-opus-5-6.
+    
+ drivers/pmdomain/mediatek/mtk-scpsys.c | 129 +------------------------
+ 1 file changed, 3 insertions(+), 126 deletions(-)
+
+diff --git a/drivers/pmdomain/mediatek/mtk-scpsys.c b/drivers/pmdomain/mediatek/mtk-scpsys.c
+index 51723d3b07751..8e47655c0a59c 100644
+--- a/drivers/pmdomain/mediatek/mtk-scpsys.c
++++ b/drivers/pmdomain/mediatek/mtk-scpsys.c
+@@ -18,7 +18,6 @@
+ #include <dt-bindings/power/mt6797-power.h>
+ #include <dt-bindings/power/mt7622-power.h>
+ #include <dt-bindings/power/mt7623a-power.h>
+-#include <dt-bindings/power/mt8173-power.h>
+ 
+ #define MTK_POLL_DELAY_US   10
+ #define MTK_POLL_TIMEOUT    USEC_PER_SEC
+@@ -33,14 +32,11 @@
+ #define SPM_ISP_PWR_CON			0x0238
+ #define SPM_DIS_PWR_CON			0x023c
+ #define SPM_CONN_PWR_CON		0x0280
+-#define SPM_VEN2_PWR_CON		0x0298
+-#define SPM_AUDIO_PWR_CON		0x029c	/* MT8173, MT2712 */
++#define SPM_AUDIO_PWR_CON		0x029c	/* MT2712 */
+ #define SPM_BDP_PWR_CON			0x029c	/* MT2701 */
+ #define SPM_ETH_PWR_CON			0x02a0
+ #define SPM_HIF_PWR_CON			0x02a4
+ #define SPM_IFR_MSC_PWR_CON		0x02a8
+-#define SPM_MFG_2D_PWR_CON		0x02c0
+-#define SPM_MFG_ASYNC_PWR_CON		0x02c4
+ #define SPM_USB_PWR_CON			0x02cc
+ #define SPM_USB2_PWR_CON		0x02d4	/* MT2712 */
+ #define SPM_ETHSYS_PWR_CON		0x02e0	/* MT7622 */
+@@ -67,12 +63,9 @@
+ #define PWR_STATUS_HIF			BIT(16)
+ #define PWR_STATUS_IFR_MSC		BIT(17)
+ #define PWR_STATUS_USB2			BIT(19)	/* MT2712 */
+-#define PWR_STATUS_VENC_LT		BIT(20)
+ #define PWR_STATUS_VENC			BIT(21)
+-#define PWR_STATUS_MFG_2D		BIT(22)	/* MT8173 */
+-#define PWR_STATUS_MFG_ASYNC		BIT(23)	/* MT8173 */
+-#define PWR_STATUS_AUDIO		BIT(24)	/* MT8173, MT2712 */
+-#define PWR_STATUS_USB			BIT(25)	/* MT8173, MT2712 */
++#define PWR_STATUS_AUDIO		BIT(24)	/* MT2712, MT7622 */
++#define PWR_STATUS_USB			BIT(25)	/* MT2712 */
+ #define PWR_STATUS_ETHSYS		BIT(24)	/* MT7622 */
+ #define PWR_STATUS_HIF0			BIT(25)	/* MT7622 */
+ #define PWR_STATUS_HIF1			BIT(26)	/* MT7622 */
+@@ -83,7 +76,6 @@ enum clk_id {
+ 	CLK_MM,
+ 	CLK_MFG,
+ 	CLK_VENC,
+-	CLK_VENC_LT,
+ 	CLK_ETHIF,
+ 	CLK_VDEC,
+ 	CLK_HIFSEL,
+@@ -97,7 +89,6 @@ static const char * const clk_names[] = {
+ 	"mm",
+ 	"mfg",
+ 	"venc",
+-	"venc_lt",
+ 	"ethif",
+ 	"vdec",
+ 	"hif_sel",
+@@ -918,105 +909,6 @@ static const struct scp_domain_data scp_domain_data_mt7623a[] = {
+ 	},
+ };
+ 
+-/*
+- * MT8173 power domain support
+- */
+-
+-static const struct scp_domain_data scp_domain_data_mt8173[] = {
+-	[MT8173_POWER_DOMAIN_VDEC] = {
+-		.name = "vdec",
+-		.sta_mask = PWR_STATUS_VDEC,
+-		.ctl_offs = SPM_VDE_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(12, 12),
+-		.clk_id = {CLK_MM},
+-	},
+-	[MT8173_POWER_DOMAIN_VENC] = {
+-		.name = "venc",
+-		.sta_mask = PWR_STATUS_VENC,
+-		.ctl_offs = SPM_VEN_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(15, 12),
+-		.clk_id = {CLK_MM, CLK_VENC},
+-	},
+-	[MT8173_POWER_DOMAIN_ISP] = {
+-		.name = "isp",
+-		.sta_mask = PWR_STATUS_ISP,
+-		.ctl_offs = SPM_ISP_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(13, 12),
+-		.clk_id = {CLK_MM},
+-	},
+-	[MT8173_POWER_DOMAIN_MM] = {
+-		.name = "mm",
+-		.sta_mask = PWR_STATUS_DISP,
+-		.ctl_offs = SPM_DIS_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(12, 12),
+-		.clk_id = {CLK_MM},
+-		.bus_prot_mask = MT8173_TOP_AXI_PROT_EN_MM_M0 |
+-			MT8173_TOP_AXI_PROT_EN_MM_M1,
+-	},
+-	[MT8173_POWER_DOMAIN_VENC_LT] = {
+-		.name = "venc_lt",
+-		.sta_mask = PWR_STATUS_VENC_LT,
+-		.ctl_offs = SPM_VEN2_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(15, 12),
+-		.clk_id = {CLK_MM, CLK_VENC_LT},
+-	},
+-	[MT8173_POWER_DOMAIN_AUDIO] = {
+-		.name = "audio",
+-		.sta_mask = PWR_STATUS_AUDIO,
+-		.ctl_offs = SPM_AUDIO_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(15, 12),
+-		.clk_id = {CLK_NONE},
+-	},
+-	[MT8173_POWER_DOMAIN_USB] = {
+-		.name = "usb",
+-		.sta_mask = PWR_STATUS_USB,
+-		.ctl_offs = SPM_USB_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(15, 12),
+-		.clk_id = {CLK_NONE},
+-		.caps = MTK_SCPD_ACTIVE_WAKEUP,
+-	},
+-	[MT8173_POWER_DOMAIN_MFG_ASYNC] = {
+-		.name = "mfg_async",
+-		.sta_mask = PWR_STATUS_MFG_ASYNC,
+-		.ctl_offs = SPM_MFG_ASYNC_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = 0,
+-		.clk_id = {CLK_MFG},
+-	},
+-	[MT8173_POWER_DOMAIN_MFG_2D] = {
+-		.name = "mfg_2d",
+-		.sta_mask = PWR_STATUS_MFG_2D,
+-		.ctl_offs = SPM_MFG_2D_PWR_CON,
+-		.sram_pdn_bits = GENMASK(11, 8),
+-		.sram_pdn_ack_bits = GENMASK(13, 12),
+-		.clk_id = {CLK_NONE},
+-	},
+-	[MT8173_POWER_DOMAIN_MFG] = {
+-		.name = "mfg",
+-		.sta_mask = PWR_STATUS_MFG,
+-		.ctl_offs = SPM_MFG_PWR_CON,
+-		.sram_pdn_bits = GENMASK(13, 8),
+-		.sram_pdn_ack_bits = GENMASK(21, 16),
+-		.clk_id = {CLK_NONE},
+-		.bus_prot_mask = MT8173_TOP_AXI_PROT_EN_MFG_S |
+-			MT8173_TOP_AXI_PROT_EN_MFG_M0 |
+-			MT8173_TOP_AXI_PROT_EN_MFG_M1 |
+-			MT8173_TOP_AXI_PROT_EN_MFG_SNOOP_OUT,
+-	},
+-};
+-
+-static const struct scp_subdomain scp_subdomain_mt8173[] = {
+-	{MT8173_POWER_DOMAIN_MFG_ASYNC, MT8173_POWER_DOMAIN_MFG_2D},
+-	{MT8173_POWER_DOMAIN_MFG_2D, MT8173_POWER_DOMAIN_MFG},
+-};
+-
+ static const struct scp_soc_data mt2701_data = {
+ 	.domains = scp_domain_data_mt2701,
+ 	.num_domains = ARRAY_SIZE(scp_domain_data_mt2701),
+@@ -1082,18 +974,6 @@ static const struct scp_soc_data mt7629_data = {
+ 	.bus_prot_reg_update = true,
+ };
+ 
+-static const struct scp_soc_data mt8173_data = {
+-	.domains = scp_domain_data_mt8173,
+-	.num_domains = ARRAY_SIZE(scp_domain_data_mt8173),
+-	.subdomains = scp_subdomain_mt8173,
+-	.num_subdomains = ARRAY_SIZE(scp_subdomain_mt8173),
+-	.regs = {
+-		.pwr_sta_offs = SPM_PWR_STATUS,
+-		.pwr_sta2nd_offs = SPM_PWR_STATUS_2ND
+-	},
+-	.bus_prot_reg_update = true,
+-};
+-
+ /*
+  * scpsys driver init
+  */
+@@ -1117,9 +997,6 @@ static const struct of_device_id of_scpsys_match_tbl[] = {
+ 	}, {
+ 		.compatible = "mediatek,mt7629-scpsys",
+ 		.data = &mt7629_data,
+-	}, {
+-		.compatible = "mediatek,mt8173-scpsys",
+-		.data = &mt8173_data,
+ 	}, {
+ 		/* sentinel */
+ 	}
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.56.1
+
