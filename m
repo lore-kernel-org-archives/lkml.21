@@ -1,61 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798454163;
-	b=RRpSIMNWEZWsOXMK9oxvqWU4l2YXGv2qIoXZ0i9o/ZeT4L45nShEvaANow9X9V48ZPWj
-	 Vf870fimUuCLjF4aqUO50EaZXMEuMgQb6O5gb2z8anW+Lb7dtAfpq786zMVnIQjdvC+wR
-	 +EWgr8yCY+JoD7CLKGvdZjQ/naFw9+VUMkUTLcijixypyzpCHd70ovDnZGn97XhR+Xo/U
-	 X2/fFtcqzV4rZp/nno+s/l+oeEWclsgFq5TjKVSDJkT5PHv2KuSfPkuUkPdEvvIncOyMg
-	 oZpn5RQipXBFbah8e0uQMsGfCmP6e4e+JL199/iIaDmouoXIkJscdfrk6Ie03ZKo+tg==
+	t=1798454178;
+	b=jP9AHlZY3yOkWeLJmw+MHBEVpBgmLIKlHJasXc4dEILMqUa5qFLRcBDOKrSE2oSEcKG4
+	 TdJVUFL4LBQgNqBzRCJ2wjDqszc87U1+gDlD+iTfKAyAP7D7Xkn2salIfQwVLHcP+5AXW
+	 fO0otgiGrBC/zWUIfGBSovqjqtgSGHZ56PU586AgtQlesGOAxuVRN5k96cQsZA3+t7xct
+	 SXvFX4a27o3Bes9Agro+/ODIdnaqg11k2dTvYMB+TSmHjQIWuf1YEUY/zZPbPiFz8d17b
+	 Wm42RocDc7JJwJsBD8StDnKWkDyghHg1/uxbbz04vOWOcMEr4ZyOLPYZRVIUabPVyJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798454163;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=7veupnFPqyhs9wJmYWO+cMiPbWrEGiWcjZgXa8j75kI=;
-	b=UANkW/JSHS/CEoHPDELr+/3KRoc6UU5GWzF6yDqpLBJyX104qNqpzQ20ltXl4YD1k766
-	 jVPZoxAs1UicCeTvt7JFpojyw+t+R7Mqv5iwIQqC9nt8RDn6DB8o/DozA7EMSetdNwLlt
-	 qxdaYkLfffcp2+1Xwxm/TRoqiJpPY4Y0n7X9ZBFkwVj6cBAly+DIzlCR+lkyQbJnW/jq7
-	 s24oB9Uwqna5dCG4K5/Y53b4zifKzAqxk5aQD4gGLIZqmLZs/WreUQ0hifKw7R8atp5A0
-	 v3JWXFpBNK599x1UIzIctMoGn+chfD6Ak/qlIEWwVEw+lp8tHKBRC3x28xRfIharlmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454178;
+	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:
+	 From:To:Subject:Cc:X-Mailer:References:In-Reply-To;
+	bh=qvoCcNO96chW2CYlt8XFncFq0bdTfBChx1xOAMO997s=;
+	b=zh/vsgGagnoX7v7W2vdQVFdUMca2QYz1FQrCLeDYUCsT79N0UkHTkiKgf6xrbNg6sDDy
+	 evJfdWEI4FOvFGmRKZ+v63JsDWkuWrcQndcV6Mbi1tl9YhqcYdTspIvSInj6RshaqvdnB
+	 BU6HCQMP4rSAXnlvVkYWxQycKhpouk5FqrrdyjKacZj7wCUCPTZIO7WNHdZjpKpEy4MB4
+	 nuJJiSFXuuJH2KFgivbwAyXGLJmy0UW7/DTtwZ5tHGemG++s9qcqg7u3+uwKqz+PKXeKv
+	 LzrhN96iUtK24GfuDJv0lDS4wh4L8XQsTv2Y0VgyylAfYoxfPfv2Ln+s4gSI03I5O8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQOPvC5x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzAUbK38;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BA6A606A31F;
-	Mon, 28 Dec 2026 10:36:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B6586606A682;
+	Mon, 28 Dec 2026 10:36:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQOPvC5x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8CB81F000D9;
-	Mon, 28 Dec 2026 10:36:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzAUbK38
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7B8C31F000D9;
+	Mon, 28 Dec 2026 10:36:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454162;
-	bh=7veupnFPqyhs9wJmYWO+cMiPbWrEGiWcjZgXa8j75kI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oQOPvC5x+5DNEmWrPUUcRlBsunrXa8R3excFGHUsNmQh+YCB0lcU+RXg82L1OHQre
-	 VK+T7zjrTn1d5inWaE9zhre3QLfr7PYYxKW85h4V09IFjBSTlZEJfEQ8GFJGwuxJuL
-	 rSdlJcq8NvAmjnD7fq7DLD3iLWi/2SCS4JbtAwG6tTpSxuMOR7q6e36zdz6Qs04+5w
-	 2CXXIsVTX1Pdj4xfM9eo8fEvKj0USNEWFA3swKknCGnwQFAPlyAQmItQn9yU4Lw+eV
-	 ludC55IuP/NCnozn5ngzc/pwZJl0gAajQjMTHzRLt9Zptuj7cHWFHMdG2mVu5uEj5v
-	 F3OnpO1yq31eQ==
-Date: Mon, 28 Dec 2026 11:35:58 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
-Cc: Ulf Hansson <ulfh@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
-	Alexey Klimov <alexey.klimov@linaro.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v9 5/9] pmdomain: samsung: use dev_err() instead of
- pr_err()
-Message-ID: <20261228-radical-important-badger-830dc6@quoll>
-References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
- <20261226-gs101-pd-v9-5-82aed26e3e52@linaro.org>
+	s=k20260515; t=1798454178;
+	bh=qvoCcNO96chW2CYlt8XFncFq0bdTfBChx1xOAMO997s=;
+	h=Date:From:To:Subject:Cc:References:In-Reply-To;
+	b=LzAUbK38mcnG1WlUvvM4DCkUAjNqUCnuysJFSgE7vExtbHPac3MezTc6jnvfUt+Oj
+	 bKDgZyj+rtWIrpsf3Ce/dNeeIDQrb9v06gOMlYgZG5f2J723j7GXJriiOfnlN3IynF
+	 AcRnhr7780JV1ackvX4e4Q7rlyFGgzYIkTQAfaQAG+gSz1W0B/yIWTOWSyO8dlGH1N
+	 A0jxPMu1+1vwDWIGwyW8ibZJFHO2Mfacx6TnfDHrdLJlKBttU6MM4Z5QC+XNJUOP+4
+	 shBBKnE7mtKhqpm4nvThS7WFRGS1zUfKe6SX9XIn28KHNIko3m7UsmOeeSqocfr2HG
+	 uKzGkrASPeN1g==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,52 +47,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
+Date: Mon, 28 Dec 2026 11:36:13 +0100
+Message-Id: <DNWASPLJ058G.IIXAHRCTNGVP@kernel.org>
+From: "Michael Walle" <mwalle@kernel.org>
+To: "Miquel Raynal" <miquel.raynal@bootlin.com>,
+ <Takahiro.Kuwano@infineon.com>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+Cc: <broonie@kernel.org>, <liang.yang@amlogic.com>, <feng.chen@amlogic.com>,
+ <xianwei.zhao@amlogic.com>, <han.xu@nxp.com>, <conor.dooley@microchip.com>,
+ <valentina.fernandezalanis@microchip.com>, <daire.mcnamara@microchip.com>,
+ <haibo.chen@nxp.com>, <jyanchou@realtek.com>, <eleanor.lin@realtek.com>,
+ <mcoquelin.stm32@gmail.com>, <alexandre.torgue@foss.st.com>,
+ <pratyush@kernel.org>, <richard@nod.at>, <vigneshr@ti.com>,
+ <tudor.ambarus@linaro.org>, <rostedt@goodmis.org>, <mhiramat@kernel.org>,
+ <mathieu.desnoyers@efficios.com>, <nicolas.ferre@microchip.com>,
+ <alexandre.belloni@bootlin.com>, <claudiu.beznea@tuxon.dev>,
+ <matthias.bgg@gmail.com>, <angelogioacchino.delregno@collabora.com>,
+ <yogeshgaur.83@gmail.com>, <chris.packham@alliedtelesis.co.nz>,
+ <j.neuschaefer@gmx.net>, <michal.simek@amd.com>,
+ <thomas.petazzoni@bootlin.com>, <alvinzhou@mxic.com.tw>,
+ <chengminglin@mxic.com.tw>, <linux-spi@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
+ <imx@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
+ <linux-stm32@st-md-mailman.stormreply.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
+ <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+ <openbmc@lists.ozlabs.org>
+X-Mailer: aerc 0.20.0
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com> <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com> <MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com> <874ic3564c.fsf@bootlin.com>
+In-Reply-To: <874ic3564c.fsf@bootlin.com>
+
+--e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e
 Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261226-gs101-pd-v9-5-82aed26e3e52@linaro.org>
+Content-Type: text/plain; charset=UTF-8
 
-On Sat, Dec 26, 2026 at 08:28:58AM +0000, Andr=C3=A9 Draszik wrote:
-> dev_err() gives us more consistent error messages, which include the
-> device. Switch to using dev_err().
->=20
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@linaro.org>
-> Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-> Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-> ---
->  drivers/pmdomain/samsung/exynos-pm-domains.c | 12 ++++++++----
->  1 file changed, 8 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/pmdomain/samsung/exynos-pm-domains.c b/drivers/pmdom=
-ain/samsung/exynos-pm-domains.c
-> index 3005364fc8f5..7c0237aae31c 100644
-> --- a/drivers/pmdomain/samsung/exynos-pm-domains.c
-> +++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
-> @@ -32,6 +32,7 @@ struct exynos_pm_domain_config {
->   */
->  struct exynos_pm_domain {
->  	struct regmap *regmap;
-> +	struct device *dev;
->  	struct generic_pm_domain pd;
->  	struct of_phandle_args parent;
->  	u32 local_pwr_cfg;
-> @@ -50,8 +51,9 @@ static int exynos_pd_power(struct generic_pm_domain *do=
-main, bool power_on)
->  	pwr =3D power_on ? pd->local_pwr_cfg : 0;
->  	err =3D regmap_write(pd->regmap, pd->configuration_reg, pwr);
->  	if (err) {
-> -		pr_err("Regmap write for power domain %s %sable failed: %d\n",
-> -		       domain->name, power_on ? "en" : "dis", err);
-> +		dev_err(pd->dev,
-> +			"Regmap write for power domain %s %sable failed: %d\n",
-> +			domain->name, power_on ? "en" : "dis", err);
+On Thu Dec 24, 2026 at 11:24 AM CET, Miquel Raynal wrote:
+>
+>>> >>>>> That being said, there is another angle to this: mode bits. At th=
+e
+>>> >>>>> moment, spi-nor just conflate both phases into the dummy phase,
+>>> >>>>> assuming they are only used for xip, which we don't support or ev=
+er
+>>> >>>>> intent to support. *But* the jedec standard says the controller
+>>> >>>>> shall tristate their output during dummy cycles, so they are not
+>>> >>>>> just wait states but also a turnaround time for bidirectional sig=
+nal
+>>> >>>>> lines (so you don't have two drivers on one signal line). So if a
+>>> >>>>> controller will tristate it's output the (conflated) mode bits mi=
+ght
+>>> >>>>> sample as random values. Thus I think we must not conflate the mo=
+de
+>>> >>>>> cycles and the dummy cycles. During mode cycles the controller ha=
+s
+>>> >>>>> to drive a known value on the bus; that is also what the standard
+>>
+>> Yes, this is a known issue. During 1-4-4 read, if the last 4 address
+>> bits match with the pattern, the device enters continuous mode [1].
+>
+> Aouch.
+>
+> This would require a lot more than just identifying the mode bits. It
+> requires a buffer attached to the dummy operation or, as hinted on the
+> wepage, 16 byte aligned reads (which is mostly fine in Linux I guess).
 
-Your patch #2 seems to change it, so that should be squashed there. I
-wonder why I did not suggest it earlier, maybe the patchset had
-different layout?
+But that should be part of the controller, because it's clearly a
+workaround for controllers that doesn't support mode bits.
 
-Best regards,
-Krzysztof
+-michael
 
+> I will have a look this afternoon, I saw the Cadence xspi also seems to
+> support mode bits. We will see if I can do something useful with it.
+
+
+--e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI7nhIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/i+HwGAl6vhkgm/eaKfm1MljN9uEp8xUzqWPEQS
+8TWY6ksUpLN+g21J9BNJN5jJdU1Dwb8LAXwK3yiYQztlafvHnZcdA6zTZFWBbUnA
+nqnSP4ZBXiT0c19XalO0u39y10DaLYSmwMY=
+=vA2a
+-----END PGP SIGNATURE-----
+
+--e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e--
