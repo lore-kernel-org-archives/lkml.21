@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798463991;
-	b=B2svtUy38odjlc9QteK212L4DI8anEfKRhu/PnJJsGq3LwfySTnOpCLcCcQ1nomF5NTX
-	 gGKwjWwChLZoFbbc1oZ+oj6wy0/a54DNzPzeDmdSqoTcEDNSLflzoMhBkNErLIhYL3F0l
-	 YW7qlaH1HwwGMKTU31va+GN1vqY+NKSC6lR0zt6hq4ZIMIeUC4ilLFPvlIzXtAwoz0mwT
-	 XmPMk+GBiBk64IBUFvSPa2K2GzdDkavi8dWARjanOeby8hfuhHRz1BxOJV56+DO7gaQkz
-	 HcEHTeaYlkdOnLAwNXVJaHEujJMSCrUZAZZ2aD/HlmdwHNotV0L/Y1NddSCfLtitX+Q==
+	t=1798464092;
+	b=Oz43lli6Sw9Kk9wnUGgdAcYXEtTttduIqjUJUy8/FzPFhz65qyYo1C9EiNV4dFJDz2FY
+	 YlesP2J8ZDmZTKBwtrxbkJkYcMYmWJOhVDceF/vUETTVBPEkY05GEmcLO4ei6lZs1qDXi
+	 YcOpnSoR7jBnOtOBnGuXI4Cm9mqxECws0PxfxYamDYF9XLW1vp8jX06cAM4zC0ItTKuzt
+	 lWfHyz6oWV+VN1S2aW4TPDpOcMAsOMZsJ59qy6QRP48IjtICZjZgXFGGsXaU0IV07SyfY
+	 wJur3yxT7+gOHmpv8ek8YVcGYExsYwHsM4xWKyx8AAXGSI1watsq2PEMeYylmZ4WStg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463991;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=mMbUzIHrZnBV1RC1K1pZGPNXyB4UD2oEEiMR50DCUeE=;
-	b=JftXKcGZtwnQgJnaJDRr/oLs4gMmeRTlreCYtcL2dnC0VqkS+HooDGVYMMDhcqc1EwEg
-	 5I5Tv1L+1RkvdZT1NO385Xw8MnHaiO984zi8HUhpBcrmpiyZFm1EE1AVq+BqR4SgkB09K
-	 lq3dZaVPE+eiDa+lDqGB1Mzu4ZwzrOh0pAQkeTH433obVGwkidUzRlwPt7xxWWDzqitaK
-	 EnITwIfx9orFtc4JtwdC2IJeDzg6DlL9ZPOsfapDajTyQw0fdDn4bbb5mBEidSk8n0ZQf
-	 wnIPYS4/mI6fJb4qbygVtwzHIGJ+oTsrpJ3XDQXl1FklKZZI3ZMW4nSatzIJxtc75rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798464092;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
+	bh=+l8Hiu2biRmhukcVrN4eAHSg5iJeXW98qqv0RJf9xY4=;
+	b=efrslqto6j6IFCapDQEWlvIvQjBKDU19bxnyPyNQoInACZicRQRW2VfUc6YzvR2WLWAS
+	 yWM9RDVugB7w3cgUi+pHzSiJSiW7VpaPPEeSCGeseo5L5qKOWt4H99oddWkTkhtmYIi+8
+	 tZC8apPOx5MMZjRB7mydUiVPmiC69eszK08s5oEsEdP0OFH/RXpJroVe71o6S1LjntisN
+	 OsYEyWzk7+m0md0E7xwrOT1uXk7NWGsWSozusCC7Zv29Bv+uC3RYdgAsMWRh4Uel9aFsi
+	 WhVtkndSyRWiVFAqPsU+NhmzY8VwnYbajfunuABqjCJs64C3u7WDEZSga21lW/wPaLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=eHeXnIv+;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D80606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:19:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D80606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=eHeXnIv+
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261228131947euoutp0173db22e30eda998897a32afe8450aaa6~1bXfeccis0868808688euoutp01c
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:19:47 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261228131947euoutp0173db22e30eda998897a32afe8450aaa6~1bXfeccis0868808688euoutp01c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798463987;
-	bh=mMbUzIHrZnBV1RC1K1pZGPNXyB4UD2oEEiMR50DCUeE=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=eHeXnIv+/1bWDjWuDePdNEDReTriu23PLi2AzHlU/6PLYKloWyiec73eYySJTvoq9
-	 i8Fq7Hsxm5KToOeXuQ21X6shTehQH2ZlY23jUsjqQ9qWW8aDBQI2K8bSbK4C7lpJNT
-	 hZDFraA0NSZuOndCdzgOpASBKax1ulUZcY1YyJZM=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261228131947eucas1p2b2b45a070649ebb1d52b2869925ffa7d~1bXe5mnxB0771307713eucas1p2m;
-	Mon, 28 Dec 2026 13:19:47 +0000 (GMT)
-Received: from [192.168.1.44] (unknown [106.210.136.40]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261228131946eusmtip13d71d92f93247da687d355d20d5d7d83~1bXeY_jIz0933809338eusmtip1C;
-	Mon, 28 Dec 2026 13:19:46 +0000 (GMT)
-Message-ID: <b6f08304-95ad-4e96-8953-ac280223e812@samsung.com>
-Date: Mon, 28 Dec 2026 14:19:46 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF718606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 13:21:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF718606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-58602f55a18so2068983b6e.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:21:31 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798464091; x=1799068891;
+        h=content-transfer-encoding:content-type:to:from:subject:message-id
+         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+l8Hiu2biRmhukcVrN4eAHSg5iJeXW98qqv0RJf9xY4=;
+        b=tDEWh7DhGCjcQYRameo5FI9xunkSuJLT4lF+94iOz4IPfJSA06ej7S5IS+5a+7Q9aH
+         PtN/vQDyrQSq5Qj3/B09lRgxH15Ez/foFA+6YqecJLWi1zJ0p2QtSuZPEo69KzvWlDSO
+         lPFtNaA+hfL0RcUGQmZl4Y6/6qAu/GvTYK5u1ggTZ2Yol9t4u2NHSxpwnsXSMip5jxoW
+         XbgYCzS/HHmxzb+0YKyefoYJ2z4OqteuBXLWRY9HenJ6K2kCOxv1EqI01I6P2Xn2ZxBN
+         pqroMUcXZ2nd/sriIpxlQRB3PwOujS0CZRbafG/7WD1jIB3vyb+PbZXP+sGigVPPfofy
+         oPNQ==
+X-Forwarded-Encrypted: i=1; AL+hErEHY5uoKmSZIR/H+IC4PVdJCOSTJ+8PyUQYn4a9ABzOQ0BV2J4YaIA1PU/Id3iAnlMEpqbFl4hlPAe1glE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2DjgujPqmqvzWv2bxcrCaObMRf723Kczw2FWUBIKxqzLOg3QX
+	DPqUmyDxxPncgQomWfy9TxO8/kQs4EMbRjkF5RkHUwdrPEEZiWF+I9ofd2nV+jEOPirIyf5iexW
+	jA03o35ZjLD2uc5DGN7K3zrkKz3a9K63em60oAYv0gSve12jaY2RlhImMdgA=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,95 +58,212 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] phy: starfive: jh7110-inno-hdmi: Fractional pixel
- clock fixes
-To: "Michiel W. Beijen" <mb@x14.nl>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
-	<neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, Heiko
-	Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, Hal Feng
-	<hal.feng@starfivetech.com>, Owen O'Hehir <oo.hehir@gmail.com>,
-	linux-phy@lists.infradead.org, linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Content-Language: en-US
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-In-Reply-To: <20261228070406.3306097-1-mb@x14.nl>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261228131947eucas1p2b2b45a070649ebb1d52b2869925ffa7d
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261228070420eucas1p28e29007d89e84a820721b486fcea25ac
-X-EPHeader: CA
-X-CMS-RootMailID: 20261228070420eucas1p28e29007d89e84a820721b486fcea25ac
-References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
-	<CGME20261228070420eucas1p28e29007d89e84a820721b486fcea25ac@eucas1p2.samsung.com>
-	<20261228070406.3306097-1-mb@x14.nl>
+X-Received: by 2002:a05:6809:3cb:20b0:593:b767:2478 with SMTP id
+ 5614622812f47-593b76725d7mr1684961b6e.11.1798464090990; Mon, 28 Dec 2026
+ 05:21:30 -0800 (PST)
+Date: Mon, 28 Dec 2026 05:21:30 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b32625a.be6d0952.1f44bd.0014.GAE@google.com>
+Subject: [syzbot] [tipc?] KMSAN: uninit-value in tipc_skb_dump
+From: syzbot <syzbot+d00b329f053c4ed77a7a@syzkaller.appspotmail.com>
+To: davem@davemloft.net, edumazet@kernel.org, horms@kernel.org, 
+	jmaloy@redhat.com, jon.maloy@ericsson.com, kuba@kernel.org, 
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
+	syzkaller-bugs@googlegroups.com, tipc-discussion@lists.sourceforge.net, 
+	tung.quang.nguyen@est.tech, tuong.t.lien@dektech.com.au, willemb@google.com, 
+	ying.xue@windriver.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+syzbot found the following issue on:
+
+HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of.=
+.
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=3D16e8d8ed580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=3De827de4d0c646b4
+dashboard link: https://syzkaller.appspot.com/bug?extid=3Dd00b329f053c4ed77=
+a7a
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: i386
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/f126a81af098/disk-=
+c4a6ad67.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/61bd6f5274d3/vmlinux-=
+c4a6ad67.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/76f6c3c506f8/bzI=
+mage-c4a6ad67.xz
+
+The issue was bisected by AI to:
+
+commit b4b9771bcbbd5839b0f77aba55e2f85989ed6779
+Author: Tuong Lien <tuong.t.lien@dektech.com.au>
+Date:   Wed Dec 19 02:17:56 2018 +0000
+
+    tipc: enable tracepoints in tipc
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=3D6f4b9a76-7da6-491=
+1-8b35-c5d3abb0f6f5
+
+AI-generated root cause summary:
+In `net/tipc/trace.c`, `tipc_skb_dump()` unconditionally calls
+`msg_destnode(hdr)` at line 74, which reads `hdr->hdr[7]` (bytes 28=E2=80=
+=9331) without
+checking `msg_short(hdr)`. For short-header TIPC messages (`SHORT_H_SIZE` =
+=3D 24
+bytes, words 0=E2=80=935), such as the 0-payload FIN message created in
+`__tipc_shutdown()` via `tipc_msg_create(..., SHORT_H_SIZE, 0, ...)`,
+`tipc_msg_init()` only zeroes and initializes words 0=E2=80=935 and intenti=
+onally leaves
+words 6 (`orignode`) and 7 (`destnode`) uninitialized. When the
+`tipc:tipc_sk_filter_rcv` tracepoint dumps this message in
+`tipc_sk_filter_rcv()`, `msg_destnode(hdr)` reads 4 bytes of uninitialized =
+skb
+tailroom memory and formats them into the trace event string via `scnprintf=
+()`.
+Unlike `msg_orignode()`, `msg_destnode()` does not check `msg_short()`
+internally because `tsk->phdr` keeps `hdr_sz =3D=3D SHORT_H_SIZE` while sti=
+ll
+storing `peer_node` in word 7 for `tsk_peer_node()`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3Dd00b329f0=
+53c4ed77a7a
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit=
+:
+Reported-by: syzbot+d00b329f053c4ed77a7a@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: b4b9771bcbbd ("tipc: enable tracepoints in tipc")
+
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+BUG: KMSAN: uninit-value in tipc_skb_dump+0x24fc/0x3150 net/tipc/trace.c:74
+ tipc_skb_dump+0x24fc/0x3150 net/tipc/trace.c:74
+ do_trace_event_raw_event_tipc_sk_class net/tipc/trace.h:207 [inline]
+ trace_event_raw_event_tipc_sk_class+0x422/0x6d0 net/tipc/trace.h:188
+ __do_trace_tipc_sk_filter_rcv net/tipc/trace.h:228 [inline]
+ trace_tipc_sk_filter_rcv net/tipc/trace.h:228 [inline]
+ tipc_sk_filter_rcv+0x459f/0x4680 net/tipc/socket.c:2353
+ tipc_sk_enqueue net/tipc/socket.c:2465 [inline]
+ tipc_sk_rcv+0xd02/0x4c50 net/tipc/socket.c:2517
+ tipc_node_xmit+0x2c9/0x1b00 net/tipc/node.c:1708
+ tipc_node_xmit_skb+0xc6/0x100 net/tipc/node.c:1776
+ __tipc_shutdown+0x1d77/0x2b40 net/tipc/socket.c:598
+ tipc_release+0x9a/0x2870 net/tipc/socket.c:642
+ __sock_release+0xcc/0x2c0 net/socket.c:733
+ sock_close+0x27/0x50 net/socket.c:1527
+ __fput+0x682/0xff0 fs/file_table.c:512
+ fput_close_sync+0xbe/0x230 fs/file_table.c:618
+ filp_close_sync+0x52/0x80 fs/open.c:1632
+ __range_close fs/file.c:919 [inline]
+ __do_sys_close_range fs/file.c:1003 [inline]
+ __se_sys_close_range+0x196a/0x1f60 fs/file.c:954
+ __ia32_sys_close_range+0x9a/0xf0 fs/file.c:954
+ ia32_sys_call+0x31ed/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:4=
+37
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
+ do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+
+Uninit was stored to memory at:
+ msg_word net/tipc/msg.h:207 [inline]
+ msg_destnode net/tipc/msg.h:638 [inline]
+ tipc_skb_dump+0x24f5/0x3150 net/tipc/trace.c:74
+ do_trace_event_raw_event_tipc_sk_class net/tipc/trace.h:207 [inline]
+ trace_event_raw_event_tipc_sk_class+0x422/0x6d0 net/tipc/trace.h:188
+ __do_trace_tipc_sk_filter_rcv net/tipc/trace.h:228 [inline]
+ trace_tipc_sk_filter_rcv net/tipc/trace.h:228 [inline]
+ tipc_sk_filter_rcv+0x459f/0x4680 net/tipc/socket.c:2353
+ tipc_sk_enqueue net/tipc/socket.c:2465 [inline]
+ tipc_sk_rcv+0xd02/0x4c50 net/tipc/socket.c:2517
+ tipc_node_xmit+0x2c9/0x1b00 net/tipc/node.c:1708
+ tipc_node_xmit_skb+0xc6/0x100 net/tipc/node.c:1776
+ __tipc_shutdown+0x1d77/0x2b40 net/tipc/socket.c:598
+ tipc_release+0x9a/0x2870 net/tipc/socket.c:642
+ __sock_release+0xcc/0x2c0 net/socket.c:733
+ sock_close+0x27/0x50 net/socket.c:1527
+ __fput+0x682/0xff0 fs/file_table.c:512
+ fput_close_sync+0xbe/0x230 fs/file_table.c:618
+ filp_close_sync+0x52/0x80 fs/open.c:1632
+ __range_close fs/file.c:919 [inline]
+ __do_sys_close_range fs/file.c:1003 [inline]
+ __se_sys_close_range+0x196a/0x1f60 fs/file.c:954
+ __ia32_sys_close_range+0x9a/0xf0 fs/file.c:954
+ ia32_sys_call+0x31ed/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:4=
+37
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
+ do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+
+Uninit was created at:
+ slab_post_alloc_hook mm/slub.c:4785 [inline]
+ slab_alloc_node mm/slub.c:5093 [inline]
+ kmem_cache_alloc_node_noprof+0x779/0x1100 mm/slub.c:5165
+ kmalloc_reserve+0x25f/0x450 net/core/skbuff.c:628
+ __alloc_skb+0x7e4/0xf70 net/core/skbuff.c:737
+ alloc_skb_fclone include/linux/skbuff.h:1448 [inline]
+ tipc_buf_acquire net/tipc/msg.c:72 [inline]
+ tipc_msg_create+0x66/0x5e0 net/tipc/msg.c:104
+ __tipc_shutdown+0x1cd1/0x2b40 net/tipc/socket.c:593
+ tipc_release+0x9a/0x2870 net/tipc/socket.c:642
+ __sock_release+0xcc/0x2c0 net/socket.c:733
+ sock_close+0x27/0x50 net/socket.c:1527
+ __fput+0x682/0xff0 fs/file_table.c:512
+ fput_close_sync+0xbe/0x230 fs/file_table.c:618
+ filp_close_sync+0x52/0x80 fs/open.c:1632
+ __range_close fs/file.c:919 [inline]
+ __do_sys_close_range fs/file.c:1003 [inline]
+ __se_sys_close_range+0x196a/0x1f60 fs/file.c:954
+ __ia32_sys_close_range+0x9a/0xf0 fs/file.c:954
+ ia32_sys_call+0x31ed/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:4=
+37
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
+ do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+
+CPU: 0 UID: 0 PID: 8134 Comm: syz.0.475 Not tainted syzkaller #0 PREEMPT(la=
+zy)=20
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
+gle 12/15/2026
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
 
 
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-On 12/28/26 08:04, Michiel W. Beijen wrote:
-> Hi Michal,
-> 
-> I own a VisionFive 2 Lite board, tested your PHY v8 patch set and ran
-> into two things, here are patches:
-> 
-> The first is a bug in the series. A pixel clock that runs the pre-PLL in
-> fractional mode makes my monitor drop the link every five seconds or so.
-> That includes 1920x1080@59.94 which you included. Integer rates such as
-> 148.5 and 241.5 MHz are fine. The StarFive vendor driver always sets bit
-> 7 of register 0x1a2, setting this fixes it for me. Unfortunately I don't
-> know what that bit really does, since bit 6 already keeps spread
-> spectrum disabled. Do you or Hal have documentation for it?
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisec=
+tion
 
-I can confirm v8 leaves bit 7 of 0x1a2 clear: reading the register back
-at 1080p59.94 gives 0x40. My capture device doesn't drop the link either
-way, which is probably why I never saw it. I'll fold your fix into v9 of
-the PHY driver with:
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-    Co-developed-by: Michiel W. Beijen <mb@x14.nl>
-    Signed-off-by: Michiel W. Beijen <mb@x14.nl>
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-if that's OK with you.
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-
-
-> 
-> The second lets the PHY compute the pre-PLL settings for rates that
-> aren't in the table, from 87.5 to 297 MHz. That brings back
-> 3440x1440@50 at 266.58 MHz, the resolution I need for my display, which
-> the monolithic driver could do.
-
-I'd rather not go this way. The table only lists rates that are known to
-work, and computing settings for everything in that range would let
-through modes that nobody has verified on this PHY. If you need
-3440x1440@50, please send a patch that adds a 266.58 MHz entry to the
-table, tested on your monitor, once the PHY driver is merged.
-
-I'll send v9 in early January. A Tested-by on your monitor would be very
-welcome then.
-
-> 
-> Feel free to squash either of them into your next version, whatever is
-> easiest for you.
-> 
-> I wrote these with Claude Code support. It compared your PHY
-> code with the vendor driver, proposed both changes and wrote the
-> commit messages, and I tested every step on the board: first the
-> fallback, which failed to lock with the dividers of the fractional
-> table entries (24x VCO), then the 8x/16x dividers, then the flicker
-> fix after narrowing it down to fractional mode with the modes above.
-> 
-> Thanks!
-> Michiel
-> 
-> Michiel W. Beijen (2):
->   phy: starfive: jh7110-inno-hdmi: Fix fractional pixel clocks
->   phy: starfive: jh7110-inno-hdmi: Compute rates missing from the table
-> 
->  drivers/phy/starfive/phy-jh7110-inno-hdmi.c | 105 +++++++++++++++++---
->  1 file changed, 91 insertions(+), 14 deletions(-)
-> 
-
-Best regards,
--- 
-Michal Wilczynski <m.wilczynski@samsung.com>
+If you want to undo deduplication, reply with:
+#syz undup
