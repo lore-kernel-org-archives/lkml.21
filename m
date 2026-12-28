@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798462283;
-	b=1EIUNm9cW6AU6W0Hm5C4xBwNFnuOpRLD14HhcSVmaExvhgApD8I/dbgG/C9/lJxWvmKw
-	 QZIpIpgvS9KEqCplrnlzpzinHS0O7InLWlOLIJGzb99nO6l86NLve0at0vLvrWG7b22fr
-	 LPfOKjMAw8MVJ5j0N+vxJk7Pbic4QsI18MtVD0MD/F3MBXpZMCYrpZ48qh03cv1D8DZKL
-	 VDtMHAhZpE6BJ9UF/DUfcZiGWNrHV3mrRuofXYdosaTBR8NKqstSyI0gdXqit9Ng7sclS
-	 Bu7eyFXiU/qLl9g4cw3zEauf4slfd4tc3SZGO6NpH3Xq5RNEgD7g0HYaYcrjO3ViNYA==
+	t=1798462287;
+	b=I5MrovLKxW0RIYjEy0ZWkP+T1IhEZI6Unjl8/N6L7AScggQU7OpX5RRppLA37xOVCZEQ
+	 XuaKnYEXC/z1f4g/2TQXIefA2Ukos10/SPp99XKvrNhOvpUWiSe+ZYX+OUuPo0fG1q2ql
+	 lljxJX456OlGhKrtCTqafLYoSdDMhByq2v3gucDxHVOXGCQTqB3WSV1uBGBvJ6k1F5oc+
+	 6HhmKstpXyip8gzeKzRODFOBeOA2HC2IVG4y7F3jRcgYaJHvqJpBX4kuGy/iaFIHFF+/9
+	 /K36BZhRVYj6MPUHEfn3jXR6hoka+DipQnGN5xWp4NR5RQ/kFbNUPKdoPnmcQzKAqQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798462283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462287;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ew3aCE9GTXXMbXeeqWsOl/HT9lWQsI8PDECeRxwJfKU=;
-	b=PC3ajWO5FyPvKAV+gem3Nuam5TuIzTioxw5fAbZx3Fl7az5/lksbk+WLlOPtwZZ3jQIN
-	 3WfxJbjiuGKgmdTJOZ0nSxpgJBl7rYfHHm901gpHG24yjXKJimLuQtbbMcSGJ8UDNyNp6
-	 amjj0bIXJynxasJWXLqEkkYmbH0DDTf+2ON+31l+AeV/iQtiWoxVJ60uTq8BhK8Ixvdin
-	 j89bkKz24DVeuKY+ClUtuyrwEXc/9P1IZBSVwRF6Ks00hEJ4aqKG5vGIyl5k6p7hxeYHP
-	 994V8hQUOJ4LRw1abGTEbO+mH/WGsJay0BJcPlT6gH+bED0qrwYjZIpindyNjJ4aZug==
+	bh=rXbl95YP7NaH2Xl0PEWUjmGHlixGhGsTW2Xyj90dGOE=;
+	b=2AGxBLxCn/RND6JoIuJ+WV5K9Bhd+MTZpoNdDAxDJKMnLP2UhW/5951C3lYQiH23FMpi
+	 JL/mjS7dG3P4EhGZySEgfUBZHIOLJitr17u0+kuTV7j81OUM0gCQmg+TUjL346t6KkBVu
+	 RsFm8KJ1xwbf/DTgJ6TMjpeod9eXbddQjCPcF+qMphEYHVNWQiBYW3jbW/8Pj6tzZNV0m
+	 iqNIS97IRgPgkeoVjLw1c0rr5FgBkgyXW9CyBtrxKqL94qiGz5S/OwvcespG5ZVQ0Y9+Q
+	 P0/i6DAVYMKbU3FyEcx7ljtons2h2sydj9IwdR7uDCQpIwS0bMR0c8iN+RFFK7nLtlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DxXj5EBL;
-	arc=none smtp.remote-ip=95.215.58.226
-Received: from out-226.mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OXjXKqC+;
+	arc=none smtp.remote-ip=91.218.175.113
+Received: from out-113.mta0.migadu.com (out-113.mta0.migadu.com [91.218.175.113])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23666606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:51:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23666606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00BE606A68E
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:51:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F00BE606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DxXj5EBL
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OXjXKqC+
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=QMFErGoDB65trCwtESy/9MNsHtLYf/3w2eO/ZD0nHAU=;
+DKIM-Signature: a=rsa-sha256; bh=fyb6x7pfoUdT5q7tUAmQ2TfTfVFUBDzflGwy1J88Vog=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798462281; v=1; x=1799067081;
- b=DxXj5EBLibcQv1f7QX6yJylZoTBGBaJNtn+1gM7z/8cW6R4PwoF1TFlErnLOAuJeATHtMyWr
- yGoL8ivboMTCHoq5gl6F+S84gXa0DIXSHkARcdYWsyf8Ga4y0MEOM2OTwIjSWJETH0h/Y9sB7rT
- 2mIKBtJEeKxjZpUJSC6PZF70=
+ t=1798462285; v=1; x=1799067085;
+ b=OXjXKqC+H+fiz8Tj/KUeyDUqhPoGddTD9MPgn+gx0ET1nW4YSBnnBQxXQqgi+L9koMgBWKLf
+ kAsF8DSnl//wi9BgeLeDAN7OczUaRx9kt9MJUsAdCVHtseznCVKLI2l5ThDr3ffFxrtIgaZ5G4q
+ HxzNaHE63XhPbpJcihW5LLL8=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b75592f56bf46dff;
-	Mon, 28 Dec 2026 12:51:20 +0000
-X-Mizu-Trace-ID: b75592f56bf46dff
+Received: by smtp.migadu.com with ESMTPS id 81b948f6ca462e61;
+	Mon, 28 Dec 2026 12:51:24 +0000
+X-Mizu-Trace-ID: 81b948f6ca462e61
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: jpoimboe@kernel.org,
@@ -57,9 +57,9 @@ Cc: peterz@infradead.org,
 	guodongtai@kylinos.cn,
 	live-patching@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 4/9] objtool/klp: Find ftrace call sites in __patchable_function_entries
-Date: Mon, 28 Dec 2026 04:50:38 -0800
-Message-ID: <20261228125043.92863-5-dongtai.guo@linux.dev>
+Subject: [PATCH v4 5/9] objtool/klp: Build arm64 test fixtures with ftrace
+Date: Mon, 28 Dec 2026 04:50:39 -0800
+Message-ID: <20261228125043.92863-6-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261228125043.92863-1-dongtai.guo@linux.dev>
 References: <20261228125043.92863-1-dongtai.guo@linux.dev>
@@ -76,174 +76,57 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-Livepatch redirects calls through the original function's ftrace call
-site.  klp diff checks for that site by looking only in __mcount_loc.
-
-On architectures such as arm64 and LoongArch, the compiler can record
-the sites in __patchable_function_entries instead.  The vmlinux linker
-script collects both sections into the same table, but klp diff examines
-the relocatable objects before the final link and rejects traceable
-functions:
+klp diff rejects a changed function without an ftrace call site.  The
+test fixtures are built with ftrace only on x86, so on arm64 most tests
+fail with errors such as:
 
   error: objtool: target: no ftrace call site, can't patch
 
-Scan all __patchable_function_entries sections for traceable functions.
-An object can have many sections with that name, typically one per
-function.
+Build the arm64 fixtures with -fpatchable-function-entry=2, matching a
+kernel built without CALL_OPS.  Allow KLP_TEST_PFE=4,2 to select the
+CALL_OPS layout.  Apply the setting to both $CC and $THIN_CC and report
+it in the preflight output.
 
-Use find_pfe_func() to handle entries before the function symbol and
-functions with and without BTI C.  Read the PFE offset separately from
-each object.  The original offset is needed to identify ftrace sites
-and the patched offset to copy function prefixes and PFE entries.
-
-Making the last traceable function notrace can leave the patched object
-without any PFE entries.  An overridden weak definition can also leave a
-PFE entry without a corresponding function symbol.
-
-Allow either object to have no usable PFE entries.  This also drops the
-check for an unknown PFE layout, as klp diff can't reliably distinguish
-it from orphan entries.  The arm64 kernel currently uses only the
-layouts handled here.
-
-Changed functions are still rejected if no ftrace call site is found in
-the original object.
-
-Skip the PFE sections on x86, where they come from CALL_PADDING rather
-than ftrace.
-
-Fixes: dee7e5a566e7 ("objtool/klp: Reject changed functions without an ftrace call site")
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- tools/objtool/klp-diff.c | 66 +++++++++++++++++++++++++---------------
- 1 file changed, 42 insertions(+), 24 deletions(-)
+ tools/objtool/Documentation/klp-test-design.txt | 1 +
+ tools/objtool/tests/lib.sh                      | 5 +++++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-index 167bfbc2acc2..64803ce3c802 100644
---- a/tools/objtool/klp-diff.c
-+++ b/tools/objtool/klp-diff.c
-@@ -288,13 +288,12 @@ static bool pfe_reloc_has_target(struct reloc *reloc)
-  *
-  *    CONFIG_DYNAMIC_FTRACE_WITH_ARGS with BTI (arm64)
-  */
--static int read_pfe_offset(struct elf *elf)
-+static void read_pfe_offset(struct elf *elf)
- {
--	bool has_pfe = false;
- 	struct section *sec;
+diff --git a/tools/objtool/Documentation/klp-test-design.txt b/tools/objtool/Documentation/klp-test-design.txt
+index 2082c277197f..eefad8539136 100644
+--- a/tools/objtool/Documentation/klp-test-design.txt
++++ b/tools/objtool/Documentation/klp-test-design.txt
+@@ -51,6 +51,7 @@ Useful extras::
  
- 	if (__is_defined(ARCH_HAS_PREFIX_SYMBOLS))
--		return 0;
-+		return;
+     tools/objtool/tests/run-tests.sh basic          # one test, by name
+     tools/objtool/tests/run-tests.sh --keep basic   # and keep what it built
++    KLP_TEST_PFE=4,2 make -C tools/objtool tests    # arm64: CALL_OPS PFE layout
  
- 	for_each_sec(elf, sec) {
- 		struct reloc *reloc;
-@@ -304,8 +303,6 @@ static int read_pfe_offset(struct elf *elf)
- 		if (!sec->rsec)
- 			continue;
  
--		has_pfe = true;
--
- 		for_each_reloc(sec->rsec, reloc) {
- 			unsigned long target;
- 			struct symbol *func;
-@@ -319,24 +316,17 @@ static int read_pfe_offset(struct elf *elf)
- 			func = find_func_containing(reloc->sym->sec, target);
- 			if (func) {
- 				elf->pfe_offset = target - func->offset;
--				return 0;
-+				return;
- 			}
- 
- 			/* arm64 CALL_OPS */
- 			func = find_func_by_offset(reloc->sym->sec, target + 8);
- 			if (func) {
- 				elf->pfe_offset = -8;
--				return 0;
-+				return;
- 			}
- 		}
- 	}
--
--	if (has_pfe) {
--		ERROR("can't find __patchable_function_entries offset");
--		return -1;
--	}
--
--	return 0;
+ Why unit tests are possible at all
+diff --git a/tools/objtool/tests/lib.sh b/tools/objtool/tests/lib.sh
+index d07eb07d1561..531a7b94920e 100644
+--- a/tools/objtool/tests/lib.sh
++++ b/tools/objtool/tests/lib.sh
+@@ -140,6 +140,7 @@ klp_preflight()
+ #   compiler  $cc_version
+ #   arch      $KLP_TEST_ARCH$([ "$arch" = "$host" ] || echo "  (host $host, cross)")
+ #   mcount    ${KLP_TEST_MCOUNT:-n/a}
++#   pfe       $([ "$arch" = arm64 ] && echo "${KLP_TEST_PFE:-2}" || echo n/a)
+ #   tmpdir    ${TMPDIR:-/tmp}  (each test builds in a fresh directory here)
+ EOF
  }
- 
- /*
-@@ -1273,16 +1263,44 @@ static void mark_traceable_functions(struct elf *elf)
- 	struct reloc *reloc;
- 
- 	sec = find_section_by_name(elf, "__mcount_loc");
--	if (!sec || !sec->rsec)
-+	if (sec && sec->rsec) {
-+		for_each_reloc(sec->rsec, reloc) {
-+			struct symbol *func;
-+
-+			func = find_func_containing(reloc->sym->sec,
-+						    reloc->sym->offset + reloc_addend(reloc));
-+			if (func)
-+				func->traceable = 1;
-+		}
-+	}
-+
-+	/*
-+	 * With FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY the call sites are
-+	 * recorded in __patchable_function_entries.  An object can have many
-+	 * sections with that name, typically one per function.
-+	 *
-+	 * On x86 those sections are for CALL_PADDING, not ftrace.
-+	 */
-+	if (__is_defined(ARCH_HAS_PREFIX_SYMBOLS))
- 		return;
- 
--	for_each_reloc(sec->rsec, reloc) {
--		struct symbol *func;
-+	for_each_sec(elf, sec) {
-+		if (strcmp(sec->name, "__patchable_function_entries") || !sec->rsec)
-+			continue;
- 
--		func = find_func_containing(reloc->sym->sec,
--					    reloc->sym->offset + reloc_addend(reloc));
--		if (func)
--			func->traceable = 1;
-+		for_each_reloc(sec->rsec, reloc) {
-+			unsigned long target;
-+			struct symbol *func;
-+
-+			if (!pfe_reloc_has_target(reloc))
-+				continue;
-+
-+			target = reloc->sym->offset + reloc_addend(reloc);
-+
-+			func = find_pfe_func(reloc->sym->sec, target, elf->pfe_offset);
-+			if (func)
-+				func->traceable = 1;
-+		}
- 	}
- }
- 
-@@ -2518,9 +2536,6 @@ int cmd_klp_diff(int argc, const char **argv)
- 	if (read_sym_checksums(e.patched))
- 		return -1;
- 
--	if (read_pfe_offset(e.patched))
--		return -1;
--
- 	if (correlate_symbols(&e))
- 		return -1;
- 
-@@ -2530,6 +2545,9 @@ int cmd_klp_diff(int argc, const char **argv)
- 	if (ret > 0)
- 		return 0;
- 
-+	read_pfe_offset(e.orig);
-+	read_pfe_offset(e.patched);
-+
- 	if (validate_traceable_functions(&e))
- 		return -1;
+@@ -172,6 +173,10 @@ if [ "$KLP_TEST_ARCH" = x86 ]; then
+ 	FTRACE_CFLAGS="-pg -mfentry"
+ 	[ "$KLP_TEST_MCOUNT" = cc ] &&
+ 		FTRACE_CFLAGS="$FTRACE_CFLAGS -mrecord-mcount -mnop-mcount"
++elif [ "$KLP_TEST_ARCH" = arm64 ]; then
++	# The layout without CALL_OPS by default.  KLP_TEST_PFE=4,2 picks the
++	# CALL_OPS one, for $CC and $THIN_CC alike.
++	FTRACE_CFLAGS="-fpatchable-function-entry=${KLP_TEST_PFE:-2}"
+ fi
+ FIXTURE_CFLAGS="$FIXTURE_CFLAGS $FTRACE_CFLAGS"
  
 -- 
 2.53.0
