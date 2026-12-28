@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798490065;
-	b=DvINqWbUk+GHdLfM2fTJDyzxfQbnCe/8R17jBISRBaWViRbRR7Pt3NOLVKzwPKy7ijuy
-	 LOF8VRTvWyNUdokQCDVO46Dl0aqxjOd0jwUp4+fh3MeOGlUWL0eZSh6zAYDxgAV2oh0v3
-	 1pW7b9HxV76y1az9Je/7TOX7VT1VSIYoUhJ1Vr2i0J0twIcNl6P2KziovbEz2VUqJPDcf
-	 EU7F58SjiNuJ8zTqebaFe5klalHZBJuHIWkFRgygVC6SkOy4v7EaqW7bn0g3fnIbpcUeY
-	 wRjKqZxUGXQP8z5kUtkM+109nxooGe04sA1qRF8pOtPw/4RQKD3kO9gfAXJqYfqQo7Q==
+	t=1798490068;
+	b=qbP92qmOx/ss1eZZZJEq8CIkueJIDrzb8kPWs5Lq8daaYcuh2v1hF8loUfYlwh4AWETU
+	 oKhAp9UMFcwowS1Pjo0OpHJktv5raZoaHPTZMDcZ6JrdkZqFFFEuiPKHRDa6BIFvW0xOQ
+	 CTDR9XWaR4I6FOU7Jyevcpp/uCpbUh/afBBiWN3nL7/RmBpRUpSuyWDamLbVek2csN2Kt
+	 jFmpXlMIHH8JbXjHV70/aMosHh4yMWAQKSVEPhJ6CmcTkcXWx/dUFXn0roLNqaZl9DirP
+	 mKCSSAwC5dHe4hGED24CSPEUOret/wyxSAwqyadmel5pv9x+T55yd/H9v97YKDTiqNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798490065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798490068;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer;
-	bh=CJxEDiwQdND90CFzkI6BgzDM6Ceko24nbX2FzhfQw+c=;
-	b=1WvdnQDjk00gjtsosRAAydzOXlQXhSZk0RE6cuEYDlzoJB25a/2O8fytHJKNYVHzWKQs
-	 k7COegRPvOuu1c4NkIpYx7AZ8lGNLDEg21c6+K9hH2mKepl33YpnBNZ4QFcjHvVspwmNw
-	 maUHjtQSTeJ8NfkzaF43bhDAPTvE+0lKBv4JkZjIX9VGLEsQqwy5ZySgx8Mnw8t2faZhr
-	 2ZGmaCVuH2c+jBR02yyoAtD3EcocmEFMvQIMrrqqv0NWvPfo1HO/wLcZdiVsp2/ga1ffj
-	 NRsoiOmUSRXRNljMisZg1bqmnhUWFYAYEAA+rGE0xK1TkrWdX9aRkV0g9N9o1G63y5Q==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=1Hbdy5SgoK0DjRVOf3bMI1cQxje5/yaz9CbWXiuOGJw=;
+	b=Y/ZCk6AQRM9qDJeeogyCrzCJX/Eu1jFBHzoMwlSV9Yda+moeW7y6elSryajbN3ukNZp4
+	 FhxurcOzJZQTuI/zoyLHmqH3OPq7J41+mw4VGcNkhW48szG5/k2veq8XkR063DdoU+wst
+	 OXVH3OmbH3aV6UpIIICm54jVK/GdtNeeV4pXQR67QlgqUZaKGLcJhXJgIe2kWwF6wt8/k
+	 Nhout9+a+hVdtSF+gKa6YPw9/4zrV2Ro6b1RN3m2zaDxw+WYYu8RMvgu6CBRt9KNJ5Upo
+	 Q+BnQzVTGB2YSGD9yXH6SvoKY7fSTv6R/ApcU/JVryEvXOfNksFZCyquOLPq7rdXFDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rK2PUzkC;
-	arc=none smtp.remote-ip=95.215.58.114
-Received: from out-114.mta1.migadu.com (out-114.mta1.migadu.com [95.215.58.114])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YO1lpr2G;
+	arc=none smtp.remote-ip=95.215.58.118
+Received: from out-118.mta1.migadu.com (out-118.mta1.migadu.com [95.215.58.118])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BEF606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 20:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8BEF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0EC606A687
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 20:34:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F0EC606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rK2PUzkC
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YO1lpr2G
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=QQZnAat8Ei4cfuF5sPwxezC0gQhfOwV35R55ujgIgik=;
+DKIM-Signature: a=rsa-sha256; bh=+aPCe69oZsK6K0IEaTvynx5l/tzDzsLSLp4z/Zv/l9s=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798490061; v=1; x=1799094861;
- b=rK2PUzkCJbaflrWJ++byCfqS/jZIUDgZEZ3b1a1OOh2+CCrd1s2EzMXCrxkdwKWh03oSt1e6
- 1jRAsqK00TW5zp8kpHzZQ+qZta3Z6kIoSDckfujEBI4dHRT+Sz7Pl7lJOSSC8PrHI+i5WdNpopq
- blB663MNXtgE3Ot7ha1BYMrE=
+ t=1798490066; v=1; x=1799094866;
+ b=YO1lpr2GL87bWqbqNxqelntTbkvCHciudkRZ9rFZsBE5r+AR59zwKRcYs8ulxvKzRD6ErWlg
+ MlPPznGXj/PkuDV6jqaIQvBwVV4v+pN6VCtJB3gumipVEzcGjEUku1dICxViNE0/Vr4TSGcjinA
+ P+Zlg3OygZgSwtgYnbPRAH2I=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id ecb2f04eaf8c77f6;
-	Mon, 28 Dec 2026 20:34:21 +0000
-X-Mizu-Trace-ID: ecb2f04eaf8c77f6
+Received: by mta10.migadu.com with ESMTPS id c7c6a9662cc862f7;
+	Mon, 28 Dec 2026 20:34:26 +0000
+X-Mizu-Trace-ID: c7c6a9662cc862f7
 X-Migadu-Flow: FLOW_OUT
 From: Atish Patra <atish.patra@linux.dev>
-Subject: [PATCH v2 0/8] drivers/perf: riscv: Fix various issues reported by
- sashiko in counter delegation
-Date: Mon, 28 Dec 2026 12:34:15 -0800
-Message-Id: <20261228-riscv-pmu-cdeleg-fixes-v2-0-b89216655b07@meta.com>
+Date: Mon, 28 Dec 2026 12:34:16 -0800
+Subject: [PATCH v2 1/8] drivers/perf: riscv: Restore SBI PMU fixes lost in
+ a rebase
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,10 +62,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAMfHMmsC/3WNzQrCMBCEX6Xs2ZVka0rx5HtIDzFZ2wX7Q1KDU
- vLuxuLV4zfDN7NB5CAc4VxtEDhJlHkqQIcK3GCnnlF8YSBFjSbdYJDoEi7jE53nB/d4lxdHNGR
- PvvWqtjVBkZfAe1Hca1d4kLjO4b3/JP1Nf5NE/yaTRoW6VcqYG3vVmsvIqz26eYQu5/wBDnxgw
- rsAAAA=
+Message-Id: <20261228-riscv-pmu-cdeleg-fixes-v2-1-b89216655b07@meta.com>
+References: <20261228-riscv-pmu-cdeleg-fixes-v2-0-b89216655b07@meta.com>
+In-Reply-To: <20261228-riscv-pmu-cdeleg-fixes-v2-0-b89216655b07@meta.com>
 To: Atish Patra <atish.patra@linux.dev>, Anup Patel <anup@brainfault.org>, 
  Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
  Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
@@ -77,58 +75,101 @@ Cc: linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  Atish Patra <atishp@meta.com>, Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.13.0
 
-Address the issues reported by Sashiko's AI review [2-5] against the v10
-counter delegation series [1] merged for v7.5-rc1 (riscv-for-linus-7.5-mw1),
-as noted in [6]. Most of the issues do not affect normal operation, but
-are needed for correctness/spec compliance/avoiding unintended side effects
-from misconfiguration.
+Restore three SBI PMU fixes that were lost during the counter delegation
+rebase:
 
-This v2 includes the previously posted rebase-regression fix [7] as
-patch 1 as v10 was already pulled into Linus's tree. Pre-existing
-SBI PMU fixes are left out intentionally and will be part of a follow-up
-series.
+1. Restore the widened event config format from config:0-47 to
+   config:0-55 across SBI and counter delegation modes.
+2. Skip the SBI_EXT_PMU_COUNTER_START ecall when ctr_start_mask is empty.
+3. Remove the duplicate riscv_pmu_sbi_available() macro definition.
 
-Tested in QEMU with OpenSBI across SBI and counter delegation modes
-(non-retentive idle, kdump, KVM with/without SBI PMU, SBI v2.0, and
-legacy perf_user_access with/without Smcntrpmf).
-RV32 changes are compile-tested only.
-
-[1] https://lore.kernel.org/r/20261211-counter_delegation-v10-0-f1cf3eba83ab@meta.com
-[2] https://lore.kernel.org/r/sashiko-outbox-263201@kernel.org
-[3] https://lore.kernel.org/r/sashiko-outbox-263247@kernel.org
-[4] https://lore.kernel.org/r/sashiko-outbox-263282@kernel.org
-[5] https://lore.kernel.org/r/sashiko-outbox-263325@kernel.org
-[6] https://lore.kernel.org/r/4ea46c9f-8b54-4d53-925a-ca541548366d@linux.dev
-[7] https://lore.kernel.org/r/20261215-riscv-pmu-restore-sbi-fixes-v1-1-c4fb790358e7@meta.com
-
+Fixes: 5d0ace07b6ab ("RISC-V: perf: Implement supervisor counter delegation support")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/r/sashiko-outbox-263201@kernel.org
+Signed-off-by: Atish Patra <atish.patra@linux.dev>
 ---
-Changes in v2:
-- Included "drivers/perf: riscv: Restore SBI PMU fixes lost in a rebase" [7]
-  as patch 1, since v10 was merged into v7.5-rc1 (riscv-for-linus-7.5-mw1)
-  without it.
-- Addressed couple of more sashiko comments around legacy mode filtering.
-- Patch 7: gate firmware events and format/firmware on SBI firmware
-  counters rather than SBI PMU presence (Sashiko).
-- Link to v1: https://lore.kernel.org/r/20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com
+ drivers/perf/riscv_pmu_sbi.c | 32 +++++---------------------------
+ 1 file changed, 5 insertions(+), 27 deletions(-)
 
----
-Atish Patra (8):
-      drivers/perf: riscv: Restore SBI PMU fixes lost in a rebase
-      drivers/perf: riscv: Fix cyclecfg and instretcfg writes for counter delegation
-      drivers/perf: riscv: Fix legacy user access with counter delegation
-      drivers/perf: riscv: Reject raw event codes wider than hpmevent
-      drivers/perf: riscv: Fix counter state inherited across kexec/kdump
-      drivers/perf: riscv: Reprogram delegated counters after suspend
-      drivers/perf: riscv: Handle missing or pre-v3.0 SBI PMU with delegation
-      drivers/perf: riscv: Unify counter mask lookup and fixed-counter selection
+diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
+index 546f0912412af..d0973adfddf2c 100644
+--- a/drivers/perf/riscv_pmu_sbi.c
++++ b/drivers/perf/riscv_pmu_sbi.c
+@@ -68,20 +68,7 @@ asm volatile(ALTERNATIVE(						\
+ #define PERF_EVENT_FLAG_USER_ACCESS	BIT(SYSCTL_USER_ACCESS)
+ #define PERF_EVENT_FLAG_LEGACY		BIT(SYSCTL_LEGACY)
+ 
+-#define RVPMU_SBI_PMU_FORMAT_ATTR	"config:0-47"
+-#define RVPMU_CDELEG_PMU_FORMAT_ATTR	"config:0-55"
+-
+-static ssize_t __maybe_unused rvpmu_format_show(struct device *dev, struct device_attribute *attr,
+-						char *buf);
+-
+-#define RVPMU_ATTR_ENTRY(_name, _func, _config)	(			\
+-	&((struct dev_ext_attribute[]) {				\
+-		{ __ATTR(_name, 0444, _func, NULL), (void *)_config }	\
+-	})[0].attr.attr)
+-
+-#define RVPMU_FORMAT_ATTR_ENTRY(_name, _config) \
+-	RVPMU_ATTR_ENTRY(_name, rvpmu_format_show, (char *)_config)
+-
++PMU_FORMAT_ATTR(event, "config:0-55");
+ PMU_FORMAT_ATTR(firmware, "config:62-63");
+ PMU_FORMAT_ATTR(counterid_mask, "config2:0-31");
+ 
+@@ -92,9 +79,6 @@ static DEFINE_STATIC_KEY_FALSE(sbi_pmu_snapshot_available);
+ 	static_branch_unlikely(&sbi_pmu_snapshot_available)
+ 
+ static DEFINE_STATIC_KEY_FALSE(riscv_pmu_sbi_available);
+-#define riscv_pmu_sbi_available() \
+-		static_branch_likely(&riscv_pmu_sbi_available)
+-
+ static DEFINE_STATIC_KEY_FALSE(riscv_pmu_cdeleg_available);
+ 
+ /* Avoid unnecessary code patching in the one time booting path*/
+@@ -110,7 +94,7 @@ static DEFINE_STATIC_KEY_FALSE(riscv_pmu_cdeleg_available);
+ 		static_branch_likely(&riscv_pmu_sbi_available)
+ 
+ static struct attribute *riscv_sbi_pmu_formats_attr[] = {
+-	RVPMU_FORMAT_ATTR_ENTRY(event, RVPMU_SBI_PMU_FORMAT_ATTR),
++	&format_attr_event.attr,
+ 	&format_attr_firmware.attr,
+ 	NULL,
+ };
+@@ -126,7 +110,7 @@ static const struct attribute_group *riscv_sbi_pmu_attr_groups[] = {
+ };
+ 
+ static struct attribute *riscv_cdeleg_pmu_formats_attr[] = {
+-	RVPMU_FORMAT_ATTR_ENTRY(event, RVPMU_CDELEG_PMU_FORMAT_ATTR),
++	&format_attr_event.attr,
+ 	&format_attr_firmware.attr,
+ 	&format_attr_counterid_mask.attr,
+ 	NULL,
+@@ -606,14 +590,6 @@ static void rvpmu_check_std_events(struct work_struct *work)
+ 
+ static DECLARE_WORK(check_std_events_work, rvpmu_check_std_events);
+ 
+-static ssize_t rvpmu_format_show(struct device *dev,
+-				 struct device_attribute *attr, char *buf)
+-{
+-	struct dev_ext_attribute *eattr = container_of(attr,
+-				struct dev_ext_attribute, attr);
+-	return sysfs_emit(buf, "%s\n", (char *)eattr->var);
+-}
+-
+ static int rvpmu_ctr_get_width(int idx)
+ {
+ 	return pmu_ctr_list[idx].width;
+@@ -1427,6 +1403,8 @@ static void rvpmu_start_overflow_mask(struct riscv_pmu *pmu, u64 ctr_ovf_mask)
+ 	} else {
+ 		for (i = 0; i < BITS_TO_LONGS(RISCV_MAX_COUNTERS); i++) {
+ 			ctr_start_mask = cpu_hw_evt->used_hw_ctrs[i] & ~ctr_ovf_mask;
++			if (!ctr_start_mask)
++				continue;
+ 			/* Start all the counters that did not overflow in a single shot */
+ 			sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_START, i * BITS_PER_LONG,
+ 				  ctr_start_mask, 0, 0, 0, 0);
 
- drivers/perf/riscv_pmu_sbi.c | 343 ++++++++++++++++++++++---------------------
- 1 file changed, 174 insertions(+), 169 deletions(-)
----
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261216-riscv-pmu-cdeleg-fixes-52a4d8d03a32
-
-Best regards,
 -- 
-Atish Patra <atishp@meta.com>
+2.53.1-Meta
 
