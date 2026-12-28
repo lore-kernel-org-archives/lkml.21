@@ -1,104 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457321;
-	b=H0FIcFT0hbccXiI65GaOUVr24gxPq2nrxgUk7LuusONhqqD1QDXW1oi5mQXKsDObKBs+
-	 EpX4E5cO47zxtJUXTv4MXYpGyn8od2lAwkP1wVvRS51scq7VquSNt7rxq1Fn1WwtP/Bgl
-	 JfQRU01bPz2rO5xMFpGPr4PhWHaIMlMrXnCSxgc+Re85K0Da+Cj+k2AuUFZKMlY//U0YZ
-	 4ew2jpUxZ3c5Fzduy0R43KJVvEFHWeYAvBOfaIWFWPOZLIxI06pVtzwabbWmYH+hbKT0m
-	 H2ktcYwZ/wwaa0q1m0Ed9+xttedQ8Ix1Hix3SVegJaqVUgqayCTkdIVuu0l/1ESQkgA==
+	t=1798457432;
+	b=P+noq3qp/gOWyvd3Sj5gnbFC+ZrnHtLxWd2lbrpwlDFViDXy2ekchLdl9D26XGmHOaJG
+	 QBF2PrjZp0TApWbXhnpEdkUE/BxtxmFhAmnGadFjbVgWY121EGsPxrbkYtpnndbwpzP8u
+	 WK6mcQOhdX2AWfqwvJ5+vmkFUlWgOtQWvsKCUzw2AR6AP5j2guFvT+/id4XSgE2a7ysRW
+	 iBgBtOMk7IQ7K7P4EGH7JkdZWGx1j+pD3k9cBiKNPRD4OSBQU1UfiGHDroRkV9gTy3VrD
+	 rlj6V30OJp4QS8ua1jNYnbU3V/obt8BN8tDV8ENUeVSwv/+hRLh4Odcw2+eN4mSEBjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457321;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NHJdWR3og8FOHF5bxVCC8lgt9MsdDbAyEVCP/Nincq8=;
-	b=Cq6g0uMbNx3lhf2AF97Th3WTR8kMKJF+qpLwoYz6DUj21qynk2rDQKSlwZQrYtGH+NCe
-	 gmEaQDlZ4NUxXQhqXm07YL7HN6MZkYKvnB1HE+ewk//w08PL3tWZNxFOly7J9WxxxJOzn
-	 tW5PJK4ek6RKuXgafUoSH/tKgkCjss31Qx7O7gr7Pq5w7BQqydOiT0vUhHSPqE7Bg80Jg
-	 97a4Zm2PKKXBhAlKdN3U72tcJWtVGchLlkh3Ma9GDwRKSXrzG68d4uI67Nr7ITYVp/O/k
-	 yZWsLy7FKO06Zh6SAmTqv6VP34OcE5mq9Ko2eJIIIx1ApObhSUCV+ZH073slt8/unjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457432;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=oxx3xCyWv5u9P4GHbQFntctb7kOuJKtXNq8HkY/4UIw=;
+	b=27B65g8+L3SxZ5Y32bfm2BVTmGDIFtmEvL/TKpM4AtfifO54BmzTdmzAy1cQrOrBDPhD
+	 VVwWLqPBbMrijyHDUmF4j316zTFKupK2AIXkFdKGTz6O1BgN6X3+mhLtcDuXMMfo70gpL
+	 8Wyks5NoQOD+UXi9ukvLfmxNmp0t3oGUayJAokhp5OqrJ1Vw321ckvSTRIl4+SV3RS54Y
+	 hWlRl/IuGZUOK9TbdOFjHGWvW5q6UMUPQbM5GLSNHxX4C0vb20Ex51sglJuXS7TneVnEs
+	 PcE7W+o0gpNC7gIGqTPXo740I7RopyVrnFrqtWQOaTjtjQq/1rA+Kh1sgy+LExhV9BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5ZXXFfX;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ciderboi.xyz;
+	spf=pass smtp.mailfrom=ciderboi.xyz;
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=OjAFUFYM;
+	arc=none smtp.remote-ip=57.103.64.37
+Received: from outbound.pv.icloud.com (pv-2001h-snip4-4.eps.apple.com [57.103.64.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E54606A683
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:28:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E54606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D97C1606A684
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:30:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D97C1606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l5ZXXFfX
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so2934001f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:28:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798457319; x=1799062119; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NHJdWR3og8FOHF5bxVCC8lgt9MsdDbAyEVCP/Nincq8=;
-        b=l5ZXXFfX2eBnhTgOS5jEa9U1LJ9iOGC+7kDDQ6xvUIxkhM4+uB5x4oqD5pMtyFmO4J
-         pL/HXPm/JTR0FK9EltnRJN4sSDIxj2Al37kPXtDuNHJRhpNw0IgrUiLk2nDJSscHuXZ1
-         +s6ZNdX5JKH53Y4dd2SUdr5pTIdCDfpbZVTQdXzLNB/wCec5qYRoUd3STZWS7xTMKQyk
-         Pr8kA+R7eMJ46l8mc8USNhcqtnQGMjAA/bJT4IpYALSs4d8lvIZdkQ7i7DRD6u1l3Mk/
-         O5imfd6xhKrvLBPgi9T8xiLz6eBAvAP0B8v3R2M1bO/kYpS+XwQJW9YzVCJTKyK+BI2C
-         Tikw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798457319; x=1799062119;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NHJdWR3og8FOHF5bxVCC8lgt9MsdDbAyEVCP/Nincq8=;
-        b=owHI7lhMaSrWeMkFOdNWcFqbRhhJThQQDfza60cOOhLZftDdF0JucOVcxCIBsEha9b
-         WDdH8fc+Gr1HNNVYWYEfXYJUxZ+JYPlyITCeRTiKrfm93QBhKaExzuq1chB6iyngVsoJ
-         W84R2Mv5WMA6EJzQJ7iiey+XkC/fixVuLqiPJtwdy/SkqQQYXpUznw7rDlUNN+KnvDLq
-         F+eixKWzg3lbNWT0a/L/F89ok/gOLz1YCGF50I3a5YhctYsavcHyRZHdxH1WsqHQ3YA6
-         E7UCmLyM8h667AI9zYZ0CwwEZt/ILlwsDy0IzraZUObVCB/+V6IaD8x0AyrJCg+ykYkH
-         hGYg==
-X-Forwarded-Encrypted: i=1; AL+hErFbsFG5r0O3txsxjb4IrKaDeX6/31DwLJyodNKRYDfAJX56c2A6mgzEhbxNAaPG+uA+TyrUBQ6dlLenlsg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvpgstY6je7Fb24T31dP9WDKdrfgu40yUZYTmgxcaxvWuTnzt8
-	6UGYo2egen1GjZmPMpavuPUmVmWkOLAOp2GkyqprgMtrrvRc3ou/V5gP
-X-Gm-Gg: AZFdTZf/Yu1/Bnnk7t3LrIFYbKAERBD0WGYtdiYeCSG/ycwOEny02OQg2tjZ4UcfwYS
-	WbxDaHV+uhyAiSanHFZUqE3CylgsHAKZlFruVFSF44ZjaSM87eRlLYoUqdjVI/vYa4baw53L9pw
-	0YFWpxw0KRo4mbTf+f5KHV9IiAJmB5gShks7+OfbpBxQcQBXIvWEVssmIeepOgXTLnYB0XAJurM
-	C3qL8TsR0lsxns+CNreSEYGJ8kCI5wl8TD/ce5MPTJDWzxpMzE3K4tskejaWYCsvCW6qq8nVkDN
-	gkkaSgBr/eVyPCKJVA6qg7HAkDVbffgTxnW6qCbUpHH3KAh9hYwr8QeGObpv664CfABZ8KLlB11
-	evvG4ul0NdnZJBxU3VOROsW4Kd43lbIfzyEumbJZOOhe/fH19jbQn2fAKmtazy1Afx4pQ3JpT2u
-	9fln+sypfztUaPI9CztqtIIVebOYNzq0PDOR4sBXYFgfFAXEYRkkx9LZG7zXR0dGhY9tEokyBFy
-	X1U3cDeHO7PWTNMa0E9KDPUoEIi4JKif+Wz0Fk0iX53RZ05rEbDuEDghauMfGzAQ5YHmbrpLRJ5
-	9ZoXvDBV2RxrkzfR1Z+FAiKsB0D45IIgNIFutexjOxxAzryNPoT0OJrXM6PLe31oSitx5V8N8Jq
-	lxGsr+G6aDUpvPgxs7Mnktq4NfBw66hWalRa6nZ0qbjsqsAHjPA3r9midJy94Wu/w78z9yWJSwY
-	8=
-X-Received: by 2002:a05:6000:41de:b0:48e:66d0:664c with SMTP id ffacd0b85a97d-4effbcc015cmr34157002f8f.15.1798457319364;
-        Mon, 28 Dec 2026 03:28:39 -0800 (PST)
-Received: from DESKTOP-C7CH80I.localdomain ([154.121.26.239])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f135d086desm37685333f8f.32.2026.12.28.03.28.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:28:39 -0800 (PST)
-From: Mohammed Benachir <hacenbm144@gmail.com>
-To: youngmin.nam@samsung.com,
-	krzk@kernel.org,
-	s.nawrocki@samsung.com,
-	alim.akhtar@samsung.com,
-	linus.walleij@linaro.org,
-	peter.griffin@linaro.org,
-	semen.protsenko@linaro.org,
-	ivo.ivanov.ivanov1@gmail.com
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=OjAFUFYM
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-6 (Postfix) with ESMTPS id 7EDC11800172;
+	Mon, 28 Dec 2026 11:30:30 +0000 (UTC)
+X-ICL-RepId: 01a2bc6a-91b2-74da-9c35-d9d1680f6c68
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798457431; x=1829993431; bh=oxx3xCyWv5u9P4GHbQFntctb7kOuJKtXNq8HkY/4UIw=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=OjAFUFYM+PXExuSwn0SbnkvPnAz/yr+ho15Tsl/kUzuYp7ok+smaWwU50aWagTzfqQABUOTnJf/AO4/odUJC+CP/4NT/4cj0iyH03/jLSVa+PczWPeuwmtn+C07amWnYIldXOihHamRgdIfnNCh3Quka0wfyH7h10VbAEfoUZtJ5X/fPe9BwED1TdVzZ02YsheOId3eUM5Rm/lcGhsc/GBdpCwa68OIeU5wMvtMbo6HtAeZGA02D7IqcUJjD3Oj/gmJTK+9VIfsgMjWDQhf3KZsxkf4qbgk4VX1WpKdhsQeklJgEatcUt4DkE4VALv7SB1MWxrrRoGR4UkY8TAcpmw==
+mail-alias-created-date: 1729973774170
+Received: from omnibook.tail82b8b.ts.net (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-6 (Postfix) with ESMTPSA id 615D8180017B;
+	Mon, 28 Dec 2026 11:30:28 +0000 (UTC)
+From: Nitya Naman <me@ciderboi.xyz>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>
+Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/5] pinctrl: samsung: fix incorrect pin-bank entries on Exynos2200/7885/8890/8895
-Date: Mon, 28 Dec 2026 11:24:58 +0000
-Message-ID: <20261228112458.589-1-hacenbm144@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20251202093613.852109-3-youngmin.nam@samsung.com>
-References: <20251202093613.852109-3-youngmin.nam@samsung.com>
+Subject: [PATCH] HID: i2c-hid: add ELAN2514 quirk and salvage misaligned input reports
+Date: Mon, 28 Dec 2026 17:00:17 +0530
+Message-ID: <20261228113017.14200-1-me@ciderboi.xyz>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,57 +63,137 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0NCBTYWx0ZWRfX4uDsIZZ9Q2xd
+ SfwiAy8vtaI3iBjnWjLRhhhyAljk1MvAIUXYKykz3piKY/3pYDcCNjxWLj4smv85Nt4I7YH7hqu
+ ZaQw5Xo/vfz71SEIJG6NAUsGOyLg+Sk=
+X-Authority-Info-Out: v=2.4 cv=GtLXaU1C c=1 sm=1 tr=0 ts=6b324856
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=EYaFdmsEC1CjpenOt5ir:22
+ a=aXsEeDYgYa3v-CZpKQ6F:22 a=SUtkaYZUAAAA:8 a=YVBYbI_Hy9pMWoU9W8AA:9
+ a=h1_--Z1uHpqHRtDfDhuu:22
+X-Proofpoint-ORIG-GUID: PmQS_6PHQc29k8EFjIqq3xH3B7bzk0OY
+X-Proofpoint-GUID: PmQS_6PHQc29k8EFjIqq3xH3B7bzk0OY
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0NCBTYWx0ZWRfX/i+l/H3r+Qfp
+ 9H/m7vRcQR9abZu4i0APR3GgGeRrJIX1xGNCa3mvzdUNJrAuuD82z1WxIB+hlsPYKUFybL4h1O9
+ z7tnGkALWUf8FeQWpj58sSQQDdN5brhnkl0CSNNySr+TaQjhBpqUWSWxaH47xfxi4Q+oWvS1gM/
+ C+0YoZMANDQZuUOKZqwx/A9OOaatBwy1egSKiyzNcutay10fcEnmpM04m1yOQI5KwnPU0OPNB23
+ MzC2U+jrnzhnbAxvUlGJXLZGG6RHQcnl+uqYZYRXtPsLeIFt7kbwRtzVirL2kXYgjoahr5h9Jbr
+ +k032vVZcbH6QmMuTYiGy1duOuMyV+DNQGbb3VrqRBl4WSWz6ReFwVj4ChVDOM=
+X-JNJ: AAAAAAABcHctM3WvBoWaHz4w1d+w/ZVL62sMApUqHDeXRW0LLCqnjuD1L4pLDOwugXg+ss
+ HQOCWdfwMw+yhE79NcMdH8YHO4rPIrEqYYaTeWhPdxVwiuXJHqKRkPd78Y+jSAbUmLuVai
+ vTsV2hZIFNjEAIBsJxtfykBFY+Zdm8ClJaS1u5DStHCkKbQQZgSw1OS0IYHw2Dkq4/X9vf
+ v+o7Y7Ai9lH7vqrWlsgBSln+uCA68R2FYeOxh3MB+CoNx/1DyjRaV7E93TnfKSaDN4KYfZ
+ 9AKdNsqWJpOtNRS+RxwFkuaQvGQp4IlFaBpW0fmoO54ml200+aZA7ofL/Fb3aZhul+GCbj
+ G51Ft97ziYmdgr7rLET0llvAYg7KsCm3k9Q5XeyNPDIBflGiupomucX+ENUa7pNgqKk3DD
+ CaNkKobLsRHZgr8Sq/Hs4x/ILMijTFBzHBrvI+2wXnp25hNNf6PcV+L/NFatqa84oTDkhg
+ N3z+3BV/cLM/9nU+Es7DGkVWe4AZus7nxQuxuusuHIjT2csBO3uvbYa//v00mXK5KjLVoG
+ U/SgZakUuk/06nhHILt3yruWHmo4JNt8iylEHcyZbfB/5PlMk9mIF/1L4zzmERwtTP1i/1
+ /UMcF2c3D1Rt4LLQf4sTccE2dv640E63EfCwxJv8RVPctOpbjrYU7lVsgya+chZss1IgyQ
+ 4Gh3QlCO1/YoxFYtaSZoYwqKBVbIfbGNxY9uCWXBTiAy/GVWp4aniuegWOULKcvRTDjMGx
+ yQct9q8eCxkUJCpLH973WblJHpHupa97ia7ElOBm1Xmcngs7DVDiU2GAV4+BpbQpoFVmGp
+ BqR+L/jX0BDvgn2HtOSFyJ1f4hHbMJIpjEgI/y1ln7c+ehDA3BtZkgwmKkKCUKrojn/95P
+ wmaFngxM4/Wz83oMCKoZ0r50pvDlJr0oMXaASD3ha3U2BxakixyWOpe0BkbddK4Fkt9C9L
+ iyREnlzMkkWuNLugyA+hOpk5GOSIpO8rT1MSBqiAEMLeKm54Km/lJ3DrOBQRJ4ixmlAVvT
+ b1XoCyrWfFAAVIlzP8CtoM8437n9VFugUIcBEOpAlAu+eQnqJFpxGB2RtBYKQpkyzB+Lu7
+ IIhUH7cl+kzA/GuK7eQDadourFI1uVIENzHDN0u3x8gHBcM13DbHe71Hdm2JE6tlgPfine
+ +5BanilthEs5JASbn8GWllK/lTiX4vFwlgBnUhliCDNkui9OzmrJjqFoet
 
-Hi Youngmin,
+Some ELAN touchscreens (ELAN2514 on HP OmniBook X Flip 14, 04F3:4428,
+and the sibling 04F3:442A) raise their level IRQ before report data
+is ready. The subsequent I2C read clocks out 0xff filler bytes and
+the actual report starts at a non-zero offset, so the length word at
+offset 0 reads 0xffff and the whole transfer is dropped. The generic
+ELAN BOGUS_IRQ handling then treats it as an empty IRQ, which leaves
+pen/touch reports severely throttled (e.g. ~25 Hz pen after the ACPI
+IRQ routing fix).
 
-On Tue, 2 Dec 2025 at 18:36, Youngmin Nam wrote:
-> Exynos2200
-> - gpq0/1/2 were using EXYNOS_PIN_BANK_EINTN(), which implies a
->   'bank_type_off' layout (.fld_width = {4,1,2,2,2,2}).
-> - Per the SoC TRM these banks must use the 'alive' layout
->   (.fld_width = {4,1,4,4}).
+Add I2C_HID_QUIRK_SALVAGE_MISALIGNED: when the first length word is
+0xffff, skip the leading 0xff bytes, read the u16 length at that
+offset, validate it against the transfer size, and move the report
+down so the normal length/report handling can proceed. Add quirk
+entries for 04F3:4428 and 04F3:442A combining the existing
+NO_WAKEUP_AFTER_RESET and BOGUS_IRQ quirks with the new flag; the
+entries are placed after the generic ELAN entry so the product
+specific quirks take precedence.
 
-I tested the Exynos2200 part of this patch on a Galaxy S22 Ultra
-(SM-S908B, b0s): patches 1/5 and 2/5 on a 6.17 kernel with my
-own drivers and two SELinux fixes. The Exynos8890 hunks do not apply there
-because 6.17 does not have that SoC, I left them out.
+Tested on an HP OmniBook X Flip 14-fm0 (board 8D9F) with ELAN2514
+touchscreen/pen.
 
-The patch is right, gpq0/1/2 have 4-bit pull and drive fields. Registers
-of the alive controller (0x15850000):
+Signed-off-by: Nitya Naman <me@ciderboi.xyz>
+---
+ drivers/hid/i2c-hid/i2c-hid-core.c | 44 ++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
-         PUD      DRV
-  gpq0   0x3330   0x00
-  gpq1   0x0011   0x44
-  gpq2   0x0011   0x00
+diff --git a/drivers/hid/i2c-hid/i2c-hid-core.c b/drivers/hid/i2c-hid/i2c-hid-core.c
+index bf54c61..5d15160 100644
+--- a/drivers/hid/i2c-hid/i2c-hid-core.c
++++ b/drivers/hid/i2c-hid/i2c-hid-core.c
+@@ -52,6 +52,7 @@
+ #define I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND	BIT(5)
+ #define I2C_HID_QUIRK_DELAY_WAKEUP_AFTER_RESUME BIT(6)
+ #define I2C_HID_QUIRK_RE_POWER_ON		BIT(7)
++#define I2C_HID_QUIRK_SALVAGE_MISALIGNED	BIT(8)
+ 
+ /* Command opcodes */
+ #define I2C_HID_OPCODE_RESET			0x01
+@@ -153,6 +154,22 @@ static const struct i2c_hid_quirks {
+ 	{ USB_VENDOR_ID_ELAN, HID_ANY_ID,
+ 		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
+ 		 I2C_HID_QUIRK_BOGUS_IRQ },
++	/*
++	 * ELAN2514 touchscreen / MPP pen digitizer on HP OmniBook X Flip 14
++	 * (04F3:4428) and sibling 04F3:442A: the device raises its level IRQ
++	 * before report data is ready, so the read clocks out 0xff filler
++	 * with the real report starting at a non-zero offset. Salvage those
++	 * reports instead of dropping them. These must follow the generic
++	 * ELAN entry above so the more specific entries take precedence.
++	 */
++	{ USB_VENDOR_ID_ELAN, 0x4428,
++		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
++		 I2C_HID_QUIRK_BOGUS_IRQ |
++		 I2C_HID_QUIRK_SALVAGE_MISALIGNED },
++	{ USB_VENDOR_ID_ELAN, 0x442A,
++		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
++		 I2C_HID_QUIRK_BOGUS_IRQ |
++		 I2C_HID_QUIRK_SALVAGE_MISALIGNED },
+ 	{ I2C_VENDOR_ID_GOODIX, I2C_DEVICE_ID_GOODIX_0D42,
+ 		 I2C_HID_QUIRK_DELAY_WAKEUP_AFTER_RESUME },
+ 	{ I2C_VENDOR_ID_BLTP, I2C_PRODUCT_ID_BLTP7853,
+@@ -550,6 +567,33 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
+ 
+ 	/* Receiving buffer is properly aligned */
+ 	ret_size = le16_to_cpup((__le16 *)ihid->inbuf);
++
++	/*
++	 * Some devices raise the interrupt before report data is ready.
++	 * The bus read then clocks out 0xff filler bytes and the actual
++	 * report can start at a non-zero offset within the same transfer.
++	 * Skip the filler and re-validate the length field found there
++	 * instead of discarding the whole transfer.
++	 */
++	if ((ihid->quirks & I2C_HID_QUIRK_SALVAGE_MISALIGNED) &&
++	    ret_size == 0xffff) {
++		u16 off = 0;
++
++		while (off < size && ihid->inbuf[off] == 0xff)
++			off++;
++
++		/* need at least the 2-byte length field */
++		if (off == 0 || off > size - sizeof(__le16))
++			return;
++
++		ret_size = get_unaligned_le16(ihid->inbuf + off);
++		if (ret_size < sizeof(__le16) || ret_size > size - off)
++			return;
++
++		memmove(ihid->inbuf, ihid->inbuf + off, ret_size);
++		put_unaligned_le16(ret_size, ihid->inbuf);
++	}
++
+ 	if (!ret_size) {
+ 		/* host or device initiated RESET completed */
+ 		if (test_and_clear_bit(I2C_HID_RESET_PENDING, &ihid->flags))
+-- 
+2.56.1
 
-gpq0 was set by my Bluetooth driver (pull-up on pins 1 to 3). gpq1 and
-gpq2 have two pins each and I know of nothing in my kernel that sets them,
-so these should be the values left by the bootloader.
-
-"pins" in debugfs, the lines that differ:
-
-            before            after
-  gpq0-1    PUD 0  DRV 0      PUD 3  DRV 0
-  gpq0-3    PUD 0  DRV 0      PUD 3  DRV 0
-  gpq1-0    PUD 1  DRV 0      PUD 1  DRV 4
-  gpq1-1    PUD 0  DRV 1      PUD 1  DRV 4
-  gpq2-1    PUD 0  DRV 0      PUD 1  DRV 0
-
-With the patch I also let the driver write the same pull values again
-through pin_config_set() for all 8 pins, and the registers did not change.
-gpq0 is the UART of the Bluetooth chip (uart1_bus in
-exynos2200-pinctrl.dtsi, all four pins with pull-up). From the code, the
-old table would write 0xff there instead of 0x3333.
-
-The phone boots Android with this kernel. Music and a phone call over
-Bluetooth work. They also worked before, because my Bluetooth driver sets
-these pins itself.
-
-Not tested: patch 3/5 (FLTCON) and system suspend.
-
-Tested-by: Mohammed Benachir <hacenbm144@gmail.com> # Exynos2200
-
-I used an AI assistant (Claude) for the test modules and this mail.
-
-Regards,
-Mohammed
