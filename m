@@ -1,68 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798452878;
-	b=dYAGfokf0XF4sd7Y8COfHGRbxUWcmC3Z3hRJ0rjQEY8uIgHc4OjXjIf3XQKSPDm92tmA
-	 R2VWPWbT5kvYfyBDDIz6tJGkxW9FCQpNQ4iqlfNVmrn2P6jnVjZl+cq36ORxJq1U1XWcu
-	 0tYk2ODjgIkEim+8tiosBQycha+kyfInyXpFn1SlREUANZPV1QCmrLFPlfKg4MdzH8Nr2
-	 tvv8ssOhs0fsp1bPx+wgVBaSE90FTlWDkJeB7EcTVp/rQuhsmvQ1bIzE0JU6WUzbaOvSe
-	 2r6v2bX20Ms1hmc23mTX+NjHA9onazOW3OOD6VyKwM8bRqFTTpKpLm6T4bloLSOnorQ==
+	t=1798452899;
+	b=Cz9PCFTwf4DqDzRk8RU4ZnD3Dj+O8bfGt0LZ7BGULh1VsvqlM0Rhgh/yIQy5To7aGwLu
+	 i7t5iaYBtN9bglDqUU8TgjvR6m8ZXIMd5ynrPNVQpSJAh8ihpj2vj00NMFBMFPKhgtfSd
+	 cT66jqPFB6bcFBUw4Gn2HXLCR+EOj+YwBucc4GfM3RD9A3pcbQ3liCtdbj+1ATy4dN5Q9
+	 X0yC8e06PBbCi8VRtuE4NcfzMuXkbSaVVX/g0F7P4gHUZf1zxMPMCzNrZYqGL93mgBCq/
+	 0cSmvCnzSbqwsmsVVOCdXZ2mtxTFxc+z+jOBJ+gQX5N0vj+dfa45ckYR7SGhpqmVVhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798452878;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=PntbAEn0f4MPJJ7z6RqUiMqd8BporS3owzSwyu67/KM=;
-	b=23b5QOZPcuGtiVf5yHSW1Y5JTMpFidchV+Vk4Gcy4JsB2uSTmcHsiSTJvHy6LQhQ5RdL
-	 4wOrMwpgpB/XpXg5vREjv3o1jTwE60R9PZjiaAQ9SvwcYa4W0HpzeXuIvZnrPYaYidVxY
-	 Zudggg4u13vdaX3hrkr5+01dPq928Q1Zl8MSBzLq082+Yxoa57Fo3NSQyyGxUGJuP1egm
-	 cXjr+xUlhgmuaFBS1BGHR1Gv3a9ynh84G2oivGk36RDZwHFQzs2JVFHnGKoPaXoHx/Eo4
-	 +MqFO8dexAzHaA6c4Md9vuOmoFLzcZCHrBsf+uUF5di6s1TXb919rpR5q0K0iOkAGDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798452899;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=huaPR3xWe71ZM0HUoM4DyizWjU8Uoe5H2mvbNUTecJw=;
+	b=X+rvMe0APRgY7/pkOKo7TH0w5bp5NaO4tWAZ5wkj5rcuzEhIf5lwxnG2coNXajn1jMUT
+	 J8Iwpxv5P7w8qER8seGziUN25v4cwYzlXb5nfRQ9OLCCOgQaH6dzdCQgNEJnQ7AOW9KdR
+	 t372j93ZmSz4m2+fFWv2QC7pVtliWh6lL6uWJSan+1nfWBKK+fWjylJTxXx6XH7w80030
+	 cSezrS7mDG5g9QdtjATkydg9XrEaPdK0RaXZd3y5zxyrQ1G320vIi7MPkeO2hf/bHbUMM
+	 JXxm6kXjK42kVTHzvux/6Omltjjp3VN1Sqp60FJxf/a9NsKegSkJIC5XJzwDZWztAsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NQdii18m;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E62D2606A31F;
-	Mon, 28 Dec 2026 10:14:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E62D2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdZ1eZZx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1565F606A31F;
+	Mon, 28 Dec 2026 10:14:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=NQdii18m
-Received: from weh-cvm-dev-vm.y50bckvjo0hefgfnzfztsfttff.phxx.internal.cloudapp.net (unknown [20.169.55.37])
-	by linux.microsoft.com (Postfix) with ESMTPSA id D53C320B718D;
-	Mon, 28 Dec 2026 02:14:29 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D53C320B718D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798452870;
-	bh=PntbAEn0f4MPJJ7z6RqUiMqd8BporS3owzSwyu67/KM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=NQdii18m1hHDtOylbV4fLNFMCyDAkzg9IGpPTeSMZFGQ6EgWe4Ec1G7jxGcujA+qB
-	 3+FCN6A7vGLqZ29lOMUpseuRvXI2jb3bq64qHZ5ZKWYpBi8lQeNBfj5JZe3lJ8n7uD
-	 x8qQU59kP9NMoXfOSCFfdr9TzBy+9yiqm7bnKH5E=
-From: Wei Hu <weh@linux.microsoft.com>
-To: linux-hyperv@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	weh@microsoft.com,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Jork Loeser <jloeser@linux.microsoft.com>,
-	Stanislav Kinsburskii <skinsburskii@linux.microsoft.com>,
-	"Anirudh Rayabharam (Microsoft)" <anirudh@anirudhrb.com>,
-	Allen Pais <apais@linux.microsoft.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
-	Naman Jain <namjain@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>
-Subject: [PATCH v9 13/13] mshv: set up own SynIC registers on a nested root partition
-Date: Mon, 28 Dec 2026 10:13:35 +0000
-Message-ID: <20261228101345.4087506-14-weh@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261228101345.4087506-1-weh@linux.microsoft.com>
-References: <20261026141512.2987985-1-weh@linux.microsoft.com>
- <20261228101345.4087506-1-weh@linux.microsoft.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdZ1eZZx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BCC61F000D9;
+	Mon, 28 Dec 2026 10:14:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798452898;
+	bh=huaPR3xWe71ZM0HUoM4DyizWjU8Uoe5H2mvbNUTecJw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GdZ1eZZxzRUAuDsKCxQe/gRFfoIzRU8NOXH+y4NqRIuONNs/TvXAC695gsCPXxTix
+	 UUn15VQboleCxVyqeQIens3K8bTh86oTYmuApd3OpKpvqLLm5b4xAbAQFVZ8//b5PL
+	 ETRZ1g55b9k42fu130JD2oH7MnPVeC6ge2jdA9wE6jYuhjWJxdxWg5OEsEQI24s1vl
+	 A5tWJmSSEjYDjmQ3ytpLczmQm7j1od4WoS/X56xAEZ0NQZwv9ylrgADE6S8w5w1r28
+	 BBs2SjgMByfoErQhOauXpmyV7QrFjNwYMdoptw5zyk7QpxjtKEsqZCcckb2anxhARG
+	 g5NhcgmNvvRgQ==
+Message-ID: <a666b830-dd34-49f7-93ab-febbdb0143bb@kernel.org>
+Date: Mon, 28 Dec 2026 11:14:49 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,130 +51,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH V6 3/3] arm64: dts: qcom: monaco-evk: Add SDHCI support
+ for eMMC via overlay
+To: Monish Chunara <monish.chunara@oss.qualcomm.com>, andersson@kernel.org,
+ dmitry.baryshkov@oss.qualcomm.com, konradybcio@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, mani@kernel.org
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, sarthak.garg@oss.qualcomm.com,
+ pradeep.pragallapati@oss.qualcomm.com, nitin.rawat@oss.qualcomm.com,
+ shiraz.hashim@oss.qualcomm.com,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+References: <20261105101955.3732723-1-monish.chunara@oss.qualcomm.com>
+ <20261105101955.3732723-4-monish.chunara@oss.qualcomm.com>
+ <052844e8-00d0-4d30-94e1-1ac3109e3e9f@kernel.org>
+ <ee680ae7-ea65-441e-8a10-051ef312dbdb@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <ee680ae7-ea65-441e-8a10-051ef312dbdb@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Upstream mshv_synic_cpu_init()/_exit() skip programming the SynIC
-SIMP/SIEFP/SCONTROL registers when VMBus is active (hv_vmbus_exists()),
-assuming VMBus's hv_hyp_synic_enable_regs() already provisioned them.
+On 14/12/2026 11:00, Monish Chunara wrote:
+> 
+> 
+> On 05-12-2026 19:20, Krzysztof Kozlowski wrote:
+>> On 05/11/2026 11:19, Monish Chunara wrote:
+>>> Enable the SDHCI controller for eMMC functionality on the Monaco EVK
+>>> using a device tree overlay.
+>>
+>> But why? Why would eMMC be an overlay? Memory is soldered, attached to
+>> the board, not pluggable.
+>>
+>> This looks like pushing downstream overlay approach to upstream.
+> 
+> Agree, memory is not pluggable, but selectable on this particular EVK.
+> The board design allows enabling the sdio lines to be routed to either 
+> of them based on the DIP switch position. 
+> 
+> Hence, the selection is required at run time to enable corresponding 
+> media. Since the host controller (and hence its address space) are shared,
+> eMMC specific properties are added via a separate overlay.
 
-That assumption is wrong for a nested root partition. There, VMBus
-programs the nested SynIC MSRs (HV_X64_MSR_NESTED_SIMP, ...) through
-hv_set_msr()'s nested remap, while mshv_synic reads and writes the
-non-nested SynIC MSRs. As a result MSHV maps the wrong message page and
-never receives the async hypercall completion, hanging guest creation.
+OK, if this is hardware dip-switch, then overlay seems fine.
 
-Gate the "VMBus owns the SynIC registers" optimization on !hv_nested so
-a nested root partition programs its own non-nested SynIC registers.
-There is no behavior change for a non-nested root.
-
-When running as a root partition or under a paravisor, map hypervisor-
-provided SIMP, SIEFP, and root SIRBP pages with the shared GPA boundary
-removed and MEMREMAP_DEC, matching drivers/hv/hv.c for confidential
-hosts while preserving plain MEMREMAP_WB for system-RAM SynIC pages on
-L1VH. The L1VH SIRBP remains locally allocated.
-
-Fixes: f1a9e67c1138 ("mshv: limit SynIC management to MSHV-owned resources")
-Signed-off-by: Wei Hu <weh@linux.microsoft.com>
----
- drivers/hv/mshv_synic.c | 49 +++++++++++++++++++++++++----------------
- 1 file changed, 30 insertions(+), 19 deletions(-)
-
-diff --git a/drivers/hv/mshv_synic.c b/drivers/hv/mshv_synic.c
-index 0827676344ee..67756083edde 100644
---- a/drivers/hv/mshv_synic.c
-+++ b/drivers/hv/mshv_synic.c
-@@ -458,6 +458,30 @@ void mshv_isr(void)
- 	}
- }
- 
-+static bool mshv_synic_vmbus_owns_registers(void)
-+{
-+	/*
-+	 * Nested VMBus programs nested MSRs, while MSHV uses non-nested MSRs.
-+	 */
-+	return hv_vmbus_exists() && !hv_nested;
-+}
-+
-+static void *mshv_synic_map_shared_page(u64 pfn)
-+{
-+	unsigned long flags = MEMREMAP_WB;
-+	u64 base;
-+
-+	if (!pfn)
-+		return NULL;
-+
-+	base = pfn << HV_HYP_PAGE_SHIFT;
-+	if (ms_hyperv.paravisor_present || hv_root_partition()) {
-+		base &= ~ms_hyperv.shared_gpa_boundary;
-+		flags |= MEMREMAP_DEC;
-+	}
-+	return memremap(base, HV_HYP_PAGE_SIZE, flags);
-+}
-+
- static int mshv_synic_cpu_init(unsigned int cpu)
- {
- 	union hv_synic_simp simp;
-@@ -469,11 +493,7 @@ static int mshv_synic_cpu_init(unsigned int cpu)
- 	struct hv_synic_event_flags_page *event_flags_page = NULL;
- 	struct hv_synic_event_ring_page *event_ring_page = NULL;
- 	bool simp_enabled = false, siefp_enabled = false;
--	/*
--	 * VMBus owns SIMP/SIEFP/SCONTROL when it is active.
--	 * See hv_hyp_synic_enable_regs() for that initialization.
--	 */
--	bool vmbus_active = hv_vmbus_exists();
-+	bool vmbus_active = mshv_synic_vmbus_owns_registers();
- 
- 	/*
- 	 * Map the SYNIC message page before enabling SIMP so the pointer is
-@@ -482,9 +502,7 @@ static int mshv_synic_cpu_init(unsigned int cpu)
- 	 * simp_enabled — enable it here.
- 	 */
- 	simp.as_uint64 = hv_get_non_nested_msr(HV_MSR_SIMP);
--	if (simp.base_simp_gpa)
--		msg_page = memremap(simp.base_simp_gpa << HV_HYP_PAGE_SHIFT,
--				    HV_HYP_PAGE_SIZE, MEMREMAP_WB);
-+	msg_page = mshv_synic_map_shared_page(simp.base_simp_gpa);
- 	if (!msg_page)
- 		goto cleanup_simp;
- 	WRITE_ONCE(spages->hyp_synic_message_page, msg_page);
-@@ -500,10 +518,7 @@ static int mshv_synic_cpu_init(unsigned int cpu)
- 	 * otherwise.
- 	 */
- 	siefp.as_uint64 = hv_get_non_nested_msr(HV_MSR_SIEFP);
--	if (siefp.base_siefp_gpa)
--		event_flags_page =
--			memremap(siefp.base_siefp_gpa << HV_HYP_PAGE_SHIFT,
--				 HV_HYP_PAGE_SIZE, MEMREMAP_WB);
-+	event_flags_page = mshv_synic_map_shared_page(siefp.base_siefp_gpa);
- 	if (!event_flags_page)
- 		goto cleanup_siefp;
- 	WRITE_ONCE(spages->synic_event_flags_page, event_flags_page);
-@@ -517,11 +532,8 @@ static int mshv_synic_cpu_init(unsigned int cpu)
- 	sirbp.as_uint64 = hv_get_non_nested_msr(HV_MSR_SIRBP);
- 
- 	if (hv_root_partition()) {
--		if (sirbp.base_sirbp_gpa)
--			event_ring_page =
--				memremap(sirbp.base_sirbp_gpa <<
--					 HV_HYP_PAGE_SHIFT,
--					 HV_HYP_PAGE_SIZE, MEMREMAP_WB);
-+		event_ring_page =
-+			mshv_synic_map_shared_page(sirbp.base_sirbp_gpa);
- 
- 		if (!event_ring_page)
- 			goto cleanup_siefp;
-@@ -606,8 +618,7 @@ static int mshv_synic_cpu_exit(unsigned int cpu)
- 	struct hv_message_page *msg_page;
- 	struct hv_synic_event_flags_page *event_flags_page;
- 	struct hv_synic_event_ring_page *event_ring_page;
--	/* VMBus owns SIMP/SIEFP/SCONTROL when it is active */
--	bool vmbus_active = hv_vmbus_exists();
-+	bool vmbus_active = mshv_synic_vmbus_owns_registers();
- 
- 	msg_page = READ_ONCE(spages->hyp_synic_message_page);
- 	event_flags_page = READ_ONCE(spages->synic_event_flags_page);
--- 
-2.43.0
-
+Best regards,
+Krzysztof
