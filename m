@@ -1,114 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.63
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798456164;
-	b=OsfaFvxFlUNNTTFWlzNXjpzMsoJySU3XCPEg+r0O1f4brAPtOE/Ak9TbKIJGuNhnftdC
-	 2Ox5A7YsgLeqNpWRL6TsMlNdtg9xE1azCrBMGdTKlTKPNnJatWhtqkYRoqTUDcFgFw8pA
-	 QascpyMRpYrngHD2XD3OTCmvDKRUA+PTAEWpCN3sGWkpQVgAszIHKKOY32ebn9j3j4y3j
-	 P7L4Y2TLYobyoMkFmQB3PXSnnlrAz/fp5QHzvmiZXBVs4hJgskYzwunt7hrjkdNaEXQzJ
-	 TkMdcBLl5voEKI05iHY0nWsHpHzYarJZd61gSw0XdMZD/f9uHOKidK+Y4ZLB1dbY8bw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456164;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-NV-OnPremToCloud:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=29F6chSyAiwoDplexsGsSroe96yvnOVzY2G0As9v7G8=;
-	b=2V8IzdADxS9emdFgk7F+zvRINEKaUsE+lfz+dCAsGab4U9U8INOosYbk23uEzIhN3e3c
-	 bfG8Sfo9J9LD/W78YLizugDe5xn4HTKsDOR39WSqm4pSmlCVxy3ocicemMndm40Ag29Tu
-	 nD8kYY216EKM/4HnTaM8xA1Xh2cpMxTbCLLHH7HAEm7mjp11Q+UwR2pa6BupnCFDfsnIs
-	 JeucyHyg6VSIyQT2KNN8IMYpDkMot1s2ixJOvtDU3tk1obGd+lEcQUrMDBL1NZQ2mSj8m
-	 NRMGTzoWuLAzuk9uyyq0mTrw1RSwitHaXQ0TKyQhxOB/1fP4Td7nM3/2NWhowrr3Hrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LZjTkLef;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.63
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011063.outbound.protection.outlook.com [52.101.62.63])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798456284;
+	b=k5woRXr8aw1rKCoN2UnMCKzT/f6VxGq+SCcCoP2GijocPL/Lx74nKwYjq96cVADSBkim
+	 o/KyhrOxSUSuevqtC3GahP1TJjVzNhE/FBB+K/W34LvNG02ziTAw+nuIMnfJ9a+RmnPBv
+	 IWsBjj+kK6pTBq8H9CE2eqkYjuDoQdVJpXf20e6rfWSc0WvlOdKMY4xSqK5YpcXZ/T+kc
+	 NsGzakCZdZil1eKRERK8iMWz2uNTzuw/6q5HI9c/QGp6bQbjNNEa+GP0G69yaD6KKW9Kj
+	 uCfKxrDkkIxfONLGzEQGxQlkUtnAAUkFaYuSotmVZQcHLqibexqb3NOVEmisgJAb54w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456284;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Y5HrRFzxSg2w1vfK4QXbCL8RrB+pak38b80t/i70Mzc=;
+	b=XjeS1d0Fvzz5MjKEIFYqHUEOhksnU7xVKtCG8QksS0shFd/r0f/xntFX2jja3pVTTyEq
+	 2QHbbrYHCWE8VSMO+3apCyPutqB2eBvjxJ04FM/FIDYu7g+Dmb2P1LFadc2r8GRxC/OKu
+	 TlTlt5+wtXymFNfrIIeywCnIrzCrMu5CI0CyXLUbMkk3gj56sSVjIiBqciS73ZwMu16pT
+	 iEhJ5uxsf4zxOea/cw6VpJzOnZXQ1ru6E8Jh1CDBj7/CfyS+Hw8WIZ2o9d/BWv0k/8Wpt
+	 JyTLcm0tJ3vKGXfhxHKeHIqvhtEmfnuq89zOm0HURp6pBOtZEqvVmqjyOyMqlCAFjNQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=mmf94Mju;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407BC606A69E
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 407BC606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F4B606A69B;
+	Mon, 28 Dec 2026 11:11:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65F4B606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=LZjTkLef
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lzoQnTxirJcmOFycbQzodob7c4HjtdVm4aZOLcPoz3ks4VH+Qo3jNUL7g0VJs18o7OTDcJNjjy/EhMXfH6lDN1v+LfBhlYZ4gIDBGzaex4Sj1HpZwAO6G+1OyBq6AJ3vBbHBnOhwYEks6A09ADDriBIRL/2qkOwaHBN6MbW34yiGwQ0te7uQ+ka4gZulbH8x3tu1RAcbP160Jh8aPnF/YJwfGaw9w58/3TulPNMgVJxnEvMCazyfWKxPwPAPNylGYLIjY/e24/C8PD/EwxK2YkJunsLD5ba2rnTmWlrmNUgjGsXYrfLbypW0ooCpsxxc9avvVEVrQhTxNB/FidrF4w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=29F6chSyAiwoDplexsGsSroe96yvnOVzY2G0As9v7G8=;
- b=Q3uvrjCzlAJKTCxmP8gZAAkbto4Y8pQ9TT/xprw2zssSikrFBnXe1HXZuaRXAMdnMfuNnnYoTpDzjs4lEuDjoF1XFcDb1t9NvemzBItrk9jbAYbJmtMDXeGwEDcNRrC6Ew/7ul4mP+UP808dWsOOoJ9lo6+bYcgrHDkEJ18mVF9/lzzl1hMvSkOTxnn1cLWYaVXq67x85jWwQnTYxAs1iLdXihXnksthRNEEdGbeNqUKjJtA4ac4TByziVa+vd2qQyfVgjsqAEuz3wQ9gC2zGwi43EStTYgPZcoZE22JvurVhFti9q6oiWHhSf5Nru/RZjLd4+GfzX+vtLal5HUZ9g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=29F6chSyAiwoDplexsGsSroe96yvnOVzY2G0As9v7G8=;
- b=LZjTkLef+X9HmCy926aM1Wu7vkhV8kUXSqLZY3Wb1C7WT6+8oAX3pfyg5gy0Z525NvnnI22nA2yHuTQMBMM0rto6Ad5/+VBiHpdgb4XYL4l+xJmX73R/noeePUg517Kb0Yn5/4HM125uYN9hkPfvB058GPt9MP/mXbmqEkjGigkUObBvb7KX6sb+jdctP0WqzoxUSPSPcPcn7zS/Z5GZaWHxPtPlNMQaYxIash7f+SulX9ULHPeJvzNtKsyzWUwxuXxdWdDi7mPWQxE6UFcQ/qy1YEb6rp/1u6KGNNbklrWhZptM58morprOku8NpK6DLwFy8zAH50GNj6FyLTyN9A==
-Received: from BL1PR13CA0119.namprd13.prod.outlook.com (2603:10b6:208:2b9::34)
- by SJ0PR12MB8092.namprd12.prod.outlook.com (2603:10b6:a03:4ee::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
- 2026 11:09:13 +0000
-Received: from BN7PEPF000000A0.namprd04.prod.outlook.com
- (2603:10b6:208:2b9:cafe::37) by BL1PR13CA0119.outlook.office365.com
- (2603:10b6:208:2b9::34) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.7 via Frontend Transport; Mon, 28
- Dec 2026 11:09:12 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- BN7PEPF000000A0.mail.protection.outlook.com (10.167.248.152) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 11:09:11 +0000
-Received: from rnnvmail204.nvidia.com (10.129.68.6) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 28 Dec
- 2026 03:09:00 -0800
-Received: from rnnvmail203.nvidia.com (10.129.68.9) by rnnvmail204.nvidia.com
- (10.129.68.6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 28 Dec
- 2026 03:08:59 -0800
-Received: from inno-dell.home (10.127.8.9) by mail.nvidia.com (10.129.68.9)
- with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Mon, 28
- Dec 2026 03:08:54 -0800
-From: Zhi Wang <zhiw@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>
-CC: <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
-	<alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
-	<bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
-	<aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
-	<ecourtney@nvidia.com>, <apopple@nvidia.com>, <nova-gpu@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, Zhi Wang
-	<zhiw@nvidia.com>
-Subject: [PATCH 4/4] gpu: nova-core: firmware: factor out FirmwareObject::from_slice()
-Date: Mon, 28 Dec 2026 13:08:18 +0200
-Message-ID: <20261228110818.3098203-5-zhiw@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228110818.3098203-1-zhiw@nvidia.com>
-References: <20261228110818.3098203-1-zhiw@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=mmf94Mju
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=Y5HrRFzxSg2w1vfK4QXbCL8RrB+pak38b80t/i70Mzc=; t=1798456283; x=1799665883; 
+	b=mmf94MjuuPnKbQB6GvrVJse2a07k7pK37kzdBYBhSA+F9FHLu5jnoVbuYCsikV0KWQTXAQSRZxd
+	8o4NntKhx8vi3ZreHnwqPi5UkK7JD9zwcCZvwODSzJ2TMu2BgSKELjl4TT4RdmkZ2NgF4N47XCoNl
+	VTh347GZ5Tw2eoRhMqOBwz+Lc3SasjeoA0mHfHX2SlIPXmFndAxoTT7gcexdghhf5bRUtwaivp3aG
+	VuUCXCb1x88qK7VbYUMTWOeRGEnSFhqjGLCDKiet0mdWv4UbAHjBpA5oXWKfnIIX5y8K7/+h8jdKn
+	SGumYufgLuCeTE+gRAJbdn8emEaMEKP3o3bQ==;
+From: Andreas Kemnade <andreas@kemnade.info>
+Date: Mon, 28 Dec 2026 12:09:55 +0100
+Subject: [PATCH v2 02/11] drm: panel: Add panel for Epson Moverio BT200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,151 +54,465 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-NV-OnPremToCloud: ExternallySecured
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN7PEPF000000A0:EE_|SJ0PR12MB8092:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4c72e09c-10c1-4999-d8e2-08df64d3009a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|7416014|261223233116899003|36860700016|23010399003|1800799024|11063799006|56012099006|261009223027099003|18002099003|22082099003|261102123227099003|261021121427099003|261021123027099003|261022075727099003|261028144727099003|261026140227099003|261022115727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	dgqcnaCG5YvHuLYjs/w7Y0u6A30BXL2JhrpzVWf9ZEnvOGqSoPOEfQTA/WmdWT/y2zjDXCka+tjFF0xcWW8GTTB0xVBDH0rRiXAW9pDqe1yG6KOIeak7tb9nvX+0k0GWD1dxx37iyJJxTcx7yRAduNdp3/NRmMpBBSSS451Rg2EBICk+mZc9NygPIouffHVTgFYS5Nvch/I5qE0yug07Vq1XjiqayXpvL/QD0/On4N4gUqNh88/FGYXb7CkDKTWioafkRDXf7lu20XSk87VJ237yvuc2qFeim8I6gB0T5Zj1Wsea6l/LJlIDIOMsYa+zxivZVL/ktT5iVsJ8qMWvGcjP3TgTPoHvK9X769qPNgXFSUpS2qxRyqZrzbeJB6ddtVuURe8N2VEq6EZdECNIzrxTMSUJ6YX7rHCvgbiGtkfK1JE3HlUTFTqMSyFx/iNNqnZewyejyp5yxBIAW1UQxNoldNkHB/fKeamQ5jMiFtPecLDE2wDdSPj6JEHNxNxMvmrCHMr5XIZBHvSpBS36Zopl1dQg3Oe+Rw65EXkMSHeaDJ/TiIjCBnEvAJVos2QC+ATOL29XI3ozFLP/UpgnU/Y7Uv2AmC5+ibuNptp26WiBDbJgtmgGgR/H2SMa5+tdZSAqp3AEwGPIzMZ/o3kKnQE6jGdA3vJt1foe8KFsFhEPeU4lbUCa+zq0xbiPebdeDBWpoFxj9McliSolDYrrBg==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(7416014)(261223233116899003)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261021121427099003)(261021123027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261022115727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	vaen4JeCsMeYw/8VyZJ08skUO/b1z94GEU0x7Z4yuodJ95UvfVQ6kkTpjixBm9hnK5ZGod0UU93k5KiL5X7YFNOlALPaL+OB+jhXtJo48NPIuTtRJIeEElPTUm3anAK8JXIHIGZojuC2AKucm6PTiJr9XBCqbaA2WsHVusbQd/XE/PfeFXhLRwX6q+mJNkxySCWnSzXDlfrCO5mJdn7+g4AUC92L56w+C32rp4MIXp2v3f2SytuYJJI8JWBc23YlnJtEd828qoEHDkBOZLfeuxKxSagLdwkTJdGg7hSN5oaAsvFA72b1MOXBaky2XqJ1yp+oVXHG2TAODK6Dr95DWiKsOVda6BElKjeUcOA3eGhGtmkjivB1F42cDCk6gjDw5AAGk5bDlsF+NgwWB6s1s53jGk82699rfIelEkI/X+E2WeMoH3mnfGudUHkTh/zR
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 11:09:11.9121
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4c72e09c-10c1-4999-d8e2-08df64d3009a
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN7PEPF000000A0.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB8092
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261228-b2-panel-via-bridge-v2-2-d33db8c0c0b5@kemnade.info>
+References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Marek Vasut <marex@denx.de>, 
+ Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ hns@goldelico.com
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Andreas Kemnade <andreas@kemnade.info>
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12140; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=hC+cI6OWKKLuc5he4nr4TI5uaGslifurAO/aKm5YgmA=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOV1NZsMwSgDLMJNabem94E+JOhrBQxw6VQh
+ r/N6RHOlT6JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDlQAKCRCEYUX6QCjc
+ 8cnHD/0cwAs+ncDDKg0wdCRHDU7412rHV/orY04jot1eHhQMK/iC+7CdcU4OBo6DbyRW+M+R62T
+ FWoBW0cjxGijeYCHw7lAhgISz57nz4iq4jdWd8L/JenoEeN+TRf7jsWJbY7h8y8XRaC3h5bAiCN
+ B1YZ4163/o7FqQ7L7Q81/PK2GzOxZwXEkmS6KTmCHqMfWXxTt5OKXEpfjxZ7jSzRvk+hvDewuJ9
+ wvOg08l2skqS+bzZM6H0TU1hHCrmtsNg1B/niEmVHGYV7XcwfHQWUIF62QooqAd/uiu7AXAw158
+ w9FtozkH6QcKG9VIyBo/z0++uYxvaln7GCnnx8JF3NR+DYglkUFcJIu+iCHx5G4XiLtp38alVHO
+ NEZL9uBrHWMO+6G/ziEtsLR8/hOMY1Pln1wivWrK7b+uDzo7NFfInD5Qbd78f439/OlZagtXZjM
+ JKq5BtZk7w2KfwZLK8qmpWSiAC73rSs0FlqEWhOVMdl5fbv+uwSsEssoRekuGIqqplF3R6Ezhop
+ 3Ym2w0ilSexj6jBnQhDbSLn93UcDqdMSdV4InPKHqFKDGpObnx++fEntHuPXTjvex79g2DcJgnY
+ B0Tiy82elWA5UQWCXuyqB4sTB2vCHjwtUqqSJFBPkbdk0tbgH4kXyUqtjeHlxGJYIwU5VVXFIZ6
+ CmW2tW32Avm3YOQ==
+X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
+ fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-Booter and FWSEC constructors duplicate the code that copies a byte
-slice into a KVVec and wraps it in an unsigned FirmwareObject.
+Not much is known about the panel, initialisation sequence
+and parameters come from the vendor kernel. As it is located
+in glasses, it is hard to disassemble to find out more.
 
-Move the allocation and copy into FirmwareObject::from_slice().
-
-No functional change is intended.
-
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- drivers/gpu/nova-core/firmware.rs        |  7 +++++++
- drivers/gpu/nova-core/firmware/booter.rs | 18 ++----------------
- drivers/gpu/nova-core/firmware/fwsec.rs  |  8 +++-----
- 3 files changed, 12 insertions(+), 21 deletions(-)
+ drivers/gpu/drm/panel/Kconfig             |  10 +
+ drivers/gpu/drm/panel/Makefile            |   1 +
+ drivers/gpu/drm/panel/panel-epson-bt200.c | 367 ++++++++++++++++++++++++++++++
+ 3 files changed, 378 insertions(+)
 
-diff --git a/drivers/gpu/nova-core/firmware.rs b/drivers/gpu/nova-core/firmware.rs
-index fce7dbff4cf4..402c91c5f65b 100644
---- a/drivers/gpu/nova-core/firmware.rs
-+++ b/drivers/gpu/nova-core/firmware.rs
-@@ -237,6 +237,13 @@ impl SignedState for Signed {}
- trait FirmwareSignature<F: FalconFirmware>: AsRef<[u8]> {}
+diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
+index 40d186d41eae7..9e38d44769e19 100644
+--- a/drivers/gpu/drm/panel/Kconfig
++++ b/drivers/gpu/drm/panel/Kconfig
+@@ -175,6 +175,16 @@ config DRM_PANEL_ELIDA_KD35T133
+ 	  KD35T133 controller for 320x480 LCD panels with MIPI-DSI
+ 	  system interfaces.
  
- impl<F: FalconFirmware> FirmwareObject<F, Unsigned> {
-+    fn from_slice(data: &[u8]) -> Result<Self> {
-+        let mut ucode = KVVec::new();
-+        ucode.extend_from_slice(data, GFP_KERNEL)?;
++config DRM_PANEL_EPSON_BT200
++	tristate "Epson BT200 panel driver"
++	depends on OF && SPI
++	depends on BACKLIGHT_CLASS_DEVICE
++	help
++	  Say Y here if you want to enable support for the 960x540
++	  pixel panels used in the Epson Moverio BT200. They are used
++	  together with the TC358762 DSI-to-DPI bridge. To compile this
++	  driver as a module, choose M here.
 +
-+        Ok(Self(ucode, PhantomData))
-+    }
+ config DRM_PANEL_FEIXIN_K101_IM2BA02
+ 	tristate "Feixin K101 IM2BA02 panel"
+ 	depends on OF
+diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
+index 964d7c889c63b..040bc2564af99 100644
+--- a/drivers/gpu/drm/panel/Makefile
++++ b/drivers/gpu/drm/panel/Makefile
+@@ -19,6 +19,7 @@ obj-$(CONFIG_DRM_PANEL_SIMPLE) += panel-simple.o
+ obj-$(CONFIG_DRM_PANEL_EDP) += panel-edp.o
+ obj-$(CONFIG_DRM_PANEL_EBBG_FT8719) += panel-ebbg-ft8719.o
+ obj-$(CONFIG_DRM_PANEL_ELIDA_KD35T133) += panel-elida-kd35t133.o
++obj-$(CONFIG_DRM_PANEL_EPSON_BT200) += panel-epson-bt200.o
+ obj-$(CONFIG_DRM_PANEL_FEIXIN_K101_IM2BA02) += panel-feixin-k101-im2ba02.o
+ obj-$(CONFIG_DRM_PANEL_FEIYANG_FY07024DI26A30D) += panel-feiyang-fy07024di26a30d.o
+ obj-$(CONFIG_DRM_PANEL_FOCALTECH_OTA7290B) += panel-focaltech-ota7290b.o
+diff --git a/drivers/gpu/drm/panel/panel-epson-bt200.c b/drivers/gpu/drm/panel/panel-epson-bt200.c
+new file mode 100644
+index 0000000000000..70c045b4187d5
+--- /dev/null
++++ b/drivers/gpu/drm/panel/panel-epson-bt200.c
+@@ -0,0 +1,367 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++#include <linux/backlight.h>
++#include <linux/errno.h>
++#include <linux/delay.h>
++#include <linux/module.h>
++#include <linux/nvmem-consumer.h>
 +
-     /// Patches the firmware at offset `signature_start` with `signature`.
-     fn patch_signature<S: FirmwareSignature<F>>(
-         mut self,
-diff --git a/drivers/gpu/nova-core/firmware/booter.rs b/drivers/gpu/nova-core/firmware/booter.rs
-index cebbbb6ab90b..a589c90090d5 100644
---- a/drivers/gpu/nova-core/firmware/booter.rs
-+++ b/drivers/gpu/nova-core/firmware/booter.rs
-@@ -5,8 +5,6 @@
- //! running on [`Sec2`], that is used on Turing/Ampere to load the GSP firmware into the GSP falcon
- //! (and optionally unload it through a separate firmware image).
- 
--use core::marker::PhantomData;
--
- use kernel::{
-     device,
-     dma::Coherent,
-@@ -32,8 +30,7 @@
-         },
-         FirmwareObject,
-         FirmwareSignature,
--        Signed,
--        Unsigned, //
-+        Signed, //
-     },
-     gpu::Chipset,
- };
-@@ -71,15 +68,6 @@ pub(crate) struct BooterFirmware {
-     ucode: FirmwareObject<Self, Signed>,
- }
- 
--impl FirmwareObject<BooterFirmware, Unsigned> {
--    fn new_booter(data: &[u8]) -> Result<Self> {
--        let mut ucode = KVVec::new();
--        ucode.extend_from_slice(data, GFP_KERNEL)?;
--
--        Ok(Self(ucode, PhantomData))
--    }
--}
--
- #[derive(Copy, Clone, Debug, PartialEq)]
- pub(crate) enum BooterKind {
-     Loader,
-@@ -127,9 +115,7 @@ pub(crate) fn new(
-             ucode_id: u8::try_from(ucode_id).map_err(|_| EINVAL)?,
-         };
- 
--        let ucode = tlv
--            .get_bytes(b"BLOB")
--            .and_then(FirmwareObject::<Self, _>::new_booter)?;
-+        let ucode = FirmwareObject::<Self, _>::from_slice(tlv.get_bytes(b"BLOB")?)?;
- 
-         // Obtain the version from the fuse register, and extract the corresponding
-         // signature.
-diff --git a/drivers/gpu/nova-core/firmware/fwsec.rs b/drivers/gpu/nova-core/firmware/fwsec.rs
-index 059fdb37d5c3..4e04195bf288 100644
---- a/drivers/gpu/nova-core/firmware/fwsec.rs
-+++ b/drivers/gpu/nova-core/firmware/fwsec.rs
-@@ -12,8 +12,6 @@
- 
- pub(crate) mod bootloader;
- 
--use core::marker::PhantomData;
--
- use kernel::{
-     device::{
-         self,
-@@ -206,8 +204,8 @@ fn boot_addr(&self) -> u32 {
- 
- impl FirmwareObject<FwsecFirmware, Unsigned> {
-     fn new_fwsec(data: &[u8], desc: &FalconUCodeDesc, cmd: FwsecCommand) -> Result<Self> {
--        let mut ucode = KVVec::new();
--        ucode.extend_from_slice(data, GFP_KERNEL)?;
-+        let mut image = Self::from_slice(data)?;
-+        let ucode = &mut image.0;
- 
-         let hdr_offset = desc
-             .imem_load_size()
-@@ -296,7 +294,7 @@ fn new_fwsec(data: &[u8], desc: &FalconUCodeDesc, cmd: FwsecCommand) -> Result<S
-             }
- 
-             // Return early as we found and patched the DMEMMAPPER region.
--            return Ok(Self(ucode, PhantomData));
-+            return Ok(image);
-         }
- 
-         Err(ENOTSUPP)
++#include <linux/spi/spi.h>
++
++#include <drm/drm_connector.h>
++#include <drm/drm_modes.h>
++#include <drm/drm_panel.h>
++#include <drm/drm_print.h>
++#include <drm/drm_probe_helper.h>
++
++#define BT200_POWER_REG 0xa
++#define BT200_POWER_OFF 0
++#define BT200_POWER_ON 1
++
++#define NVMEM_DISPLAY_INIT_LEN 256
++
++static const struct drm_display_mode default_mode = {
++	/*
++	 * Vendor kernel uses 41600 together with a larger
++	 * HFP value in omap_video_timings. 36800
++	 * justifies the vendor TC358762 PLL setting with an input colck
++	 * of 19.2 Mhz.
++	 */
++	.clock			= 36800,	/* kHz */
++	.hdisplay		= 960,
++	/*
++	 * 33 in mentioned in the vendor kernel as HFP and the TC358762
++	 * is configured accordingly, 176 is passed in omap_video_timings
++	 * randomly missing lines are seen with
++	 * - clock = 41600 HFP = 33 both in TC358762 config and display mode
++	 * - clock = 41600 HFP = 176 both in TC368762 config and display mode
++	 *
++	 * Stable picture was seen with
++	 * - clock = 41600 HFP = 33 in TC358762 config and 176 in display mode
++	 * - clock = 41600 HFP = 33 both in TC358762 config and display mode
++	 *   and TC358762 PLL setting adjusted
++	 * - clock = 36800 HFP = 33 bath in TC358762 config and display mode
++	 *   and vendor TC358762 PLL setting
++	 */
++	.hsync_start		= 960 + 33,
++	.hsync_end		= 960 + 33 + 20,
++	.htotal			= 960 + 33 + 20 + 86,
++	.vdisplay		= 540,
++	.vsync_start		= 540 + 9,
++	.vsync_end		= 540 + 9 + 3,
++	.vtotal			= 540 + 9 + 3 + 12,
++	.flags			= 0,
++};
++
++struct bt200_panel {
++	struct drm_panel panel;
++	struct spi_device *spi;
++	u8 *nvmem_display_init;
++};
++
++static int bt200_panel_write(struct bt200_panel *ctx, u8 addr, u8 data)
++{
++	u8 val[2];
++
++	val[0] = addr;
++	val[1] = data;
++
++	return spi_write(ctx->spi, val, sizeof(val));
++}
++
++static int bt200_panel_write_block(struct bt200_panel *ctx, u8 start, const u8 *data, u8 len)
++{
++	int r;
++
++	for (u8 i = 0; i < len; i++) {
++		r = bt200_panel_write(ctx, start + i, data[i]);
++		if (r)
++			return r;
++	}
++
++	return 0;
++}
++
++static inline struct bt200_panel *panel_to_bt200(struct drm_panel *panel)
++{
++	return container_of(panel, struct bt200_panel, panel);
++}
++
++static int bt200_disable(struct drm_panel *panel)
++{
++	struct bt200_panel *ctx = panel_to_bt200(panel);
++
++	bt200_panel_write(ctx, BT200_POWER_REG, BT200_POWER_OFF);
++	return 0;
++}
++
++static int bt200_unprepare(struct drm_panel *panel)
++{
++	return 0;
++}
++
++/* found this table in vendor kernel */
++static const struct {
++	u8 addr;
++	u8 data;
++} lcddr_init[] = {
++	{0x01, 0x00}, {0x02, 0x00}, {0x03, 0x00}, {0x05, 0x01},
++	{0x07, 0x00}, {BT200_POWER_REG, BT200_POWER_OFF},
++	{0x10, 0x03}, {0x11, 0x44},
++	{0x12, 0x44}, {0x13, 0x55}, {0x14, 0x03}, {0x15, 0x00},
++	{0x16, 0x2A}, {0x17, 0x20}, {0x18, 0x00}, {0x19, 0x10},
++	{0x1A, 0x12}, {0x1B, 0x0E}, {0x1C, 0x0F}, {0x1D, 0x10},
++	{0x1E, 0x0F}, {0x1F, 0x1B}, {0x20, 0x0F}, {0x21, 0x00},
++	{0x22, 0x00}, {0x23, 0x00}, {0x24, 0x00}, {0x28, 0x14},
++	{0x29, 0x19}, {0x2A, 0x17}, {0x2B, 0x2B}, {0x2C, 0x99},
++	{0x2D, 0x13}, {0x2E, 0x2A}, {0x30, 0x0B}, {0x31, 0x00},
++	{0x32, 0x00}, {0x33, 0x01}, {0x34, 0x00}, {0x35, 0x0B},
++	{0x36, 0x04}, {0x37, 0x21}, {0x38, 0x00}, {0x39, 0x46},
++	{0x3A, 0x01}, {0x3B, 0x06}, {0x3C, 0x03}, {0x3D, 0x00},
++	{0x3E, 0x06}, {0x3F, 0x04}, {0x40, 0x00}, {0x41, 0x0D},
++	{0x42, 0x00}, {0x43, 0x2E}, {0x45, 0x08}, {0x46, 0x00},
++	{0x47, 0x01}, {0x48, 0x00}, {0x49, 0x00}, {0x4A, 0x0B},
++	{0x4B, 0x38}, {0x4C, 0x03}, {0x4D, 0x04}, {0x50, 0x0F},
++	{0x51, 0x04}, {0x52, 0x01}, {0x53, 0x0E}, {0x54, 0x11},
++	{0x55, 0x9F}, {0x56, 0x36}, {0x57, 0x00}, {0x58, 0x68},
++	{0x59, 0x01}, {0x5A, 0xE0}, {0x5B, 0x00}, {0x5C, 0x00},
++	{0x5D, 0x10}, {0x5E, 0x36}, {0x5F, 0x36}, {0x60, 0x00},
++	{0x61, 0x04}, {0x62, 0x12}, {0x63, 0x00}, {0x64, 0x80},
++	{0x65, 0x00}, {0x66, 0x80}, {0x67, 0x1C}, {0x68, 0x00},
++	{0x69, 0x00}, {0x6A, 0x00}, {0x6B, 0x00}, {0x6C, 0x00},
++	{0xF1, 0x00}, {0xF2, 0x00}, {0xF3, 0x00}
++};
++
++/* these look like some correction tables (R, G, B) */
++static const u8 calib70[] = {
++	0x00, 0x55, 0x44, 0x33, 0x22, 0x33, 0x22, 0x22,
++	0x33, 0x22, 0x44, 0x55, 0x00
++};
++
++static const u8 calib80[] = {
++	0x00, 0x66, 0x22, 0x33, 0x22, 0x33, 0x22, 0x22,
++	0x33, 0x44, 0x44, 0x44, 0x00
++};
++
++static const u8 calib90[] = {
++	0x00, 0x77, 0x66, 0x33, 0x11, 0x33, 0x22, 0x22,
++	0x44, 0x44, 0x33, 0x44, 0x00
++};
++
++static const u8 caliba0[] = {
++	0x88, 0x88, 0x88, 0x88, 0x88, 0x88, 0x88, 0x88,
++	0x88, 0x88, 0x88, 0x88, 0x88, 0x88, 0x88, 0x88,
++	0x88, 0x88, 0x88, 0x88, 0x88, 0x88, 0x88, 0x88,
++	0x88, 0x88, 0x88, 0xa6, 0x88, 0x88, 0x88, 0x88,
++	0x88, 0x88, 0x88, 0x88, 0x88, 0x88, 0x88, 0x88,
++	0x88, 0x88
++};
++
++/* another set of correction, with a curve going high -> low -> high */
++static const u8 calibd0[] = {
++	0x36, 0x26, 0x21, 0x1f, 0x17, 0x15, 0x13, 0x10,
++	0x08, 0x08, 0x18, 0x1d, 0x1f, 0x27, 0x29, 0x2b,
++	0x2e, 0x36
++};
++
++static int init_lcd(struct bt200_panel *ctx)
++{
++	int r;
++
++	r = spi_setup(ctx->spi);
++	if (r < 0)
++		return r;
++
++	if (ctx->nvmem_display_init) {
++		for (u16 i = 0; i < NVMEM_DISPLAY_INIT_LEN; i++) {
++			if (ctx->nvmem_display_init[i] == 0xff)
++				continue;
++
++			r = bt200_panel_write(ctx, i, ctx->nvmem_display_init[i]);
++			if (r) {
++				dev_err(ctx->panel.dev,
++					"failed to write initial config: %d\n", r);
++				return r;
++			}
++		}
++		return 0;
++	}
++
++	for (int i = 0; i < ARRAY_SIZE(lcddr_init); ++i) {
++		r = bt200_panel_write(ctx, (u16)lcddr_init[i].addr,
++				      lcddr_init[i].data);
++		if (r) {
++			dev_err(ctx->panel.dev, "failed to write initial config (write) %d\n", i);
++			return r;
++		}
++	}
++
++	r = bt200_panel_write_block(ctx, 0x70, calib70, sizeof(calib70));
++	if (r)
++		return r;
++
++	r = bt200_panel_write_block(ctx, 0x80, calib80, sizeof(calib80));
++	if (r)
++		return r;
++
++	r = bt200_panel_write_block(ctx, 0x90, calib90, sizeof(calib90));
++	if (r)
++		return r;
++
++	r = bt200_panel_write_block(ctx, 0xa0, caliba0, sizeof(caliba0));
++	if (r)
++		return r;
++
++	return bt200_panel_write_block(ctx, 0xd0, calibd0, sizeof(calibd0));
++}
++
++static int bt200_prepare(struct drm_panel *panel)
++{
++	int r;
++	struct bt200_panel *ctx = panel_to_bt200(panel);
++
++	r = init_lcd(ctx);
++	if (r)
++		return r;
++
++	msleep(50);
++	return 0;
++}
++
++static int bt200_enable(struct drm_panel *panel)
++{
++	struct bt200_panel *ctx = panel_to_bt200(panel);
++
++	return bt200_panel_write(ctx, BT200_POWER_REG, BT200_POWER_ON);
++}
++
++static int bt200_get_modes(struct drm_panel *panel, struct drm_connector *connector)
++{
++	struct drm_display_mode *mode;
++
++	mode = drm_mode_duplicate(connector->dev, &default_mode);
++	if (!mode)
++		return -ENOMEM;
++
++	drm_mode_set_name(mode);
++	mode->type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED;
++	drm_mode_probed_add(connector, mode);
++
++	return 1;
++}
++
++static const struct drm_panel_funcs bt200_panel_funcs = {
++	.disable = bt200_disable,
++	.unprepare = bt200_unprepare,
++	.prepare = bt200_prepare,
++	.enable = bt200_enable,
++	.get_modes = bt200_get_modes,
++};
++
++static void bt200_free_nvmem(void *data)
++{
++	kfree(data);
++}
++
++static u8 *get_nvmem_data(struct device *dev, struct nvmem_cell *cell)
++{
++	u8 *data;
++	size_t len;
++	bool found_data;
++
++	data = nvmem_cell_read(cell, &len);
++	if (IS_ERR(data))
++		return NULL;
++
++	if (len != NVMEM_DISPLAY_INIT_LEN) {
++		kfree(data);
++		return NULL;
++	}
++
++	for (size_t i = 0; i < len; i++)
++		if (data[i] != 0xff)
++			found_data = true;
++
++	if (!found_data) {
++		kfree(data);
++		return NULL;
++	}
++
++	devm_add_action_or_reset(dev, bt200_free_nvmem, data);
++	return data;
++}
++
++static int bt200_probe(struct spi_device *spi)
++{
++	struct bt200_panel *ctx;
++	struct nvmem_cell *cell;
++	int ret;
++
++	ctx = devm_drm_panel_alloc(&spi->dev, struct bt200_panel, panel,
++				   &bt200_panel_funcs, DRM_MODE_CONNECTOR_DPI);
++	if (IS_ERR(ctx))
++		return PTR_ERR(ctx);
++
++	cell = nvmem_cell_get(&spi->dev, NULL);
++	if (IS_ERR(cell)) {
++		if (PTR_ERR(cell) == -EPROBE_DEFER)
++			return -EPROBE_DEFER;
++	} else {
++		ctx->nvmem_display_init = get_nvmem_data(&spi->dev, cell);
++		if (ctx->nvmem_display_init)
++			dev_info(&spi->dev, "using EEPROM values for display init\n");
++		else
++			dev_info(&spi->dev, "using default values for display init\n");
++
++		nvmem_cell_put(cell);
++	}
++
++	spi_set_drvdata(spi, ctx);
++	ctx->spi = spi;
++	ctx->panel.prepare_prev_first = true;
++
++	spi->bits_per_word = 8;
++
++	ret = drm_panel_of_backlight(&ctx->panel);
++	if (ret)
++		return dev_err_probe(&spi->dev, ret, "failed to get backlight\n");
++
++	drm_panel_add(&ctx->panel);
++	return 0;
++}
++
++static void bt200_remove(struct spi_device *dsi)
++{
++	struct bt200_panel *ctx = spi_get_drvdata(dsi);
++
++	drm_panel_remove(&ctx->panel);
++}
++
++static const struct of_device_id bt200_of_match[] = {
++	{ .compatible = "epson,panel-bt200", },
++	{ }
++};
++
++MODULE_DEVICE_TABLE(of, bt200_of_match);
++
++static const struct spi_device_id bt200_ids[] = {
++	{ "panel-bt200" },
++	{ /* sentinel */ }
++};
++
++MODULE_DEVICE_TABLE(spi, bt200_ids);
++
++static struct spi_driver bt200_driver = {
++	.probe = bt200_probe,
++	.remove = bt200_remove,
++	.id_table = bt200_ids,
++	.driver = {
++		.name = "panel-bt200",
++		.of_match_table = bt200_of_match,
++	},
++};
++
++module_spi_driver(bt200_driver);
++
++MODULE_AUTHOR("Andreas Kemnade <andreas@kemnade.info>");
++MODULE_DESCRIPTION("bt200 panel driver");
++MODULE_LICENSE("GPL");
+
 -- 
-2.56.1
+2.47.3
 
