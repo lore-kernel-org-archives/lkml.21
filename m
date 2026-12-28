@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798481934;
-	b=488HrE+8difoJodjQ1f192GjDeUQrsemoK6tcZERyK84rjsBoLkxQF6Y/jF8NoZUnA/m
-	 +A1w7+1J26weABcCC3g3MfC+c+0VRknptTFwUtq0jjDMJHgwnzyb65mzSc5Zo2Q1qIWtH
-	 u+0+FCid+tIxsPq9guR5IyZEJn/57R2Gs5b1bWQNm4A0mSHNnfC2AI5KiiHP0+Jh3cpnN
-	 o/XlIWB2vI2MNFTu0OitBeQHIxQnggtwW8ivtOE03gViJOqdG91FOz8HcDEnyQetuMcrE
-	 9EZ4gjxCbl9kZm4LWfgKdWPGVnkDHlStdG/Bfjv+oWu2SCDLJ7ztGTUki7wmptR+l8g==
+	t=1798481984;
+	b=WvaJO3KInaAtCVfkzhZYe5cc2WJu8zmJcJ6kXyITV21WqC0cp/Guzu//+e+tNX/Uy7T5
+	 pg1imwckz3B5GUna8LyRrzbRuXq0i0mm+n0surp7tND7iJPpcChujceFgqfiwYxXTeFxR
+	 dy/b5wNCwaNwpP/BGZN9QTwAIiv2TWOFo7I2zZQoUDoVXZUphQixIVNEizkJJKhuM8v3x
+	 absFdjuEFrKhk5lRdzPT8B0xTO0GE9atpeqlULBYPGkORO/r0tL4avxEI0EaurF0Yolef
+	 xVMCOUJHOWfqOvVOT4TabsD2QiQo7byMBtIsH29T0npSrQIDgtByaKdNm+eaxo4LNWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798481934;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3nmtuu9J5sGNmgmwghkypqcGLeRNxI2m0H47JJL9q90=;
-	b=C4bcLb/Q9jEhYFABqQZTCI7CwC/gTCMVEO+pxY3BdEKR2yph+rA82d+pdP9ljwehR6rg
-	 JWdTSzdHgg5PBjj38pocWq7q8/VcLKBtkAvwBNOkKUTiapqSvOTgvhnNzxqasBVGdlLdt
-	 JZustRUkPOVW8BhtGNkPB8TJLwClQU11HhADkT0IYAS6ec8OpIakUsGn1QXZxoXFOXO5C
-	 HDBwqVLopDgSjbzvGS5aBLC9eTGfGgfTLOAxHWt6Tp4orO70h4N/YDMDPN4YGOQYHY1Xm
-	 +MaoCZadykTWTmpXDiUXXxQ+uFO7MumzpcfDajv8smiS3eSo104XD/YsnL+7CysfXkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798481984;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5gEMN/ZatTWBqLSvy1Yfle392hbF6p1k8U/d5L468zc=;
+	b=iSSEMMy8Fd/TlA+7n/AX6uzDvcWWv9CUqjSTZxp0j2ZQ/I0E/EfM7Bum01Xl4GyVfMEw
+	 xL0+7CH/B9CDuKZ8xEPqC0+4cq4jz/L2vTsFSG7es6aSKcvUPI7rqJqBzVhd8He8KpZj9
+	 NU54t9qhOx0N8OL6GleO8rGk/R6Kq9Ecc9HqHKM+Qj7RtYssTXnXRNQu7NBz1VsVw+hGb
+	 eB/N6TYCAAiBqSK535onfsBkMOk9DgVw6rSJPzb6rVQDLMnCl2ofNDSN5JoydLJUsBkWW
+	 NvPC54/s83ex09Zhu0hLsKNTF8AgStjofCIjTKPyCdoKnhJYoBSc0uKCM5xFveMKEcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYFRbN+X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=asLh8Hqk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD2C606A31F;
-	Mon, 28 Dec 2026 18:18:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E668606A31F;
+	Mon, 28 Dec 2026 18:19:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYFRbN+X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80AAD1F000D9;
-	Mon, 28 Dec 2026 18:18:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=asLh8Hqk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BF4F1F000D9;
+	Mon, 28 Dec 2026 18:19:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798481933;
-	bh=3nmtuu9J5sGNmgmwghkypqcGLeRNxI2m0H47JJL9q90=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VYFRbN+X0ThefRqpNm4CK6wq4/h2AwMtf4w7b+FzM5fHxr2pFXeg8eeCGXjR3t3s0
-	 SsCATi0rKgO0GFiWSi4IRFIWzjz3boPCLJQbt/dPf6RPxtk04Rr3s0Z+j3L1yf3BJM
-	 Y/RZbfXLcpylaGGk+HqpQIYWEFAqohR+0i5Vt8txeLRNLyhwGflt2hapsz0LgMQc59
-	 EEfDwlh12uKSJuLobZWBUZ9ht9Tx/1ROCA1/KHRogAQhuEOggJZ0zrhVeIBZIPKZAx
-	 sE7TfxJ8bh/NMYc28K9dtY7u03r0VW6QSsjwmM1sBUmKYwvpvJPqeFvxdwRx0mdsg+
-	 qhlkEgQ8er+dA==
-Date: Mon, 28 Dec 2026 18:18:47 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Jiayu Du <duge1256@gmail.com>
-Cc: daniel.lezcano@kernel.org, rafael@kernel.org, rui.zhang@intel.com,
-	lukasz.luba@arm.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, dlan@kernel.org,
-	troy.mitchell@linux.spacemit.com, pjw@kernel.org,
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-	p.zabel@pengutronix.de, me@ziyao.cc, linux.amoon@gmail.com,
-	shuwei.wu@mailbox.org, ipedrosa@redhat.com,
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: thermal: Add SpacemiT K3 temperature
- sensor
-Message-ID: <20261228-reverence-mangle-fbfd9e5bd2de@spud>
-References: <20261228145434.47765-1-duge1256@gmail.com>
- <20261228145434.47765-2-duge1256@gmail.com>
+	s=k20260515; t=1798481984;
+	bh=5gEMN/ZatTWBqLSvy1Yfle392hbF6p1k8U/d5L468zc=;
+	h=From:To:Cc:Subject:Date;
+	b=asLh8HqkaAPZhgHJEMmdTKxltaFnfzSBD1jgbpCfauPA+M4TKlq+OGJik3YkxJT7e
+	 /9m5fgZRbllaaQt94/fbpaOv7AwrjzdXl16/Hr/r5T++HA+39CCCXxb32CngKVpvaX
+	 L9lGAQ+ELmm2saIC1X9kvknbBhrSBvwasEh+pVASxtnf4s/JHz2GIw3pAxBlQWug9d
+	 HHs9M0utjWiZ8ZngKnfSeaLW9lg4zY9cSBkkVmx8PmNMzcyLwarCcxHWfSw9kvwyix
+	 eESbsIqmM7Vzxndl9a4LUvnfgsaUJOo31w6EUHj6KI71BmwNfyQEmC0/tAs/ZZ0JB1
+	 /EJxKwnRML+XQ==
+From: Sasha Levin <sashal@kernel.org>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: linux-pwm@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Vincent Whitchurch <vincent.whitchurch@axis.com>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Andy Shevchenko <andy@kernel.org>,
+	Sean Young <sean@mess.org>,
+	Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] pwm: gpio: Don't mark the chip as atomic
+Date: Mon, 28 Dec 2026 13:19:42 -0500
+Message-ID: <20261228181942.662708-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,27 +65,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="g1TaQ/vL3NEGbMWK"
-Content-Disposition: inline
-In-Reply-To: <20261228145434.47765-2-duge1256@gmail.com>
+Content-Transfer-Encoding: 8bit
 
---g1TaQ/vL3NEGbMWK
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+pwm_gpio_apply() calls gpiod_direction_output() to start the PWM, and
+that can sleep. gpiolib also sets the drive mode of the pin, which takes
+mutexes in the pin control core if the GPIO chip uses
+gpiochip_generic_config(). gpiod_cansleep(), which the probe function
+checks, only covers getting and setting the value.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+As the chip is marked as atomic, the PWM core calls .apply() with a
+spinlock held. Enabling the PWM through sysfs on pinctrl-bcm2835 (QEMU's
+Raspberry Pi 3) gives
 
---g1TaQ/vL3NEGbMWK
-Content-Type: application/pgp-signature; name=signature.asc
+  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
+  Call trace:
+   __mutex_lock
+   pinctrl_get_device_gpio_range
+   pinctrl_gpio_set_config
+   gpiochip_generic_config
+   gpio_do_set_config
+   gpiod_direction_output_nonotify
+   gpiod_direction_output
+   pwm_gpio_apply
+   __pwm_apply
+   pwm_apply_might_sleep
+   enable_store
 
------BEGIN PGP SIGNATURE-----
+If the mutex is contended, the task schedules with the spinlock held,
+which can end in a crash.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCazKoBwAKCRB4tDGHoIJi
-0kDkAPwKzRRxEBfIGkNjY/KbgleeC2qxwrnuRO+21Ut58o4q1QEAsK7jxR15D5CI
-4H4UdorwUUpRv3lFGn6GOd4uNld+5wk=
-=Tcoe
------END PGP SIGNATURE-----
+Don't mark the chip as atomic. pwm-ir-tx and clk-pwm then use their
+sleeping variants, which is less accurate for pwm-ir-tx. No board in the
+tree uses either of them with pwm-gpio.
 
---g1TaQ/vL3NEGbMWK--
+Found while analysing a report from slockdep, a static lock-order checker.
+
+Fixes: 7f61257cd6e1 ("pwm: Add GPIO PWM driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/pwm/pwm-gpio.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/drivers/pwm/pwm-gpio.c b/drivers/pwm/pwm-gpio.c
+index cffdbcdd6bcc9..5977cbfbf0e7e 100644
+--- a/drivers/pwm/pwm-gpio.c
++++ b/drivers/pwm/pwm-gpio.c
+@@ -204,7 +204,6 @@ static int pwm_gpio_probe(struct platform_device *pdev)
+ 				     dev_fwnode(dev));
+ 
+ 	chip->ops = &pwm_gpio_ops;
+-	chip->atomic = true;
+ 
+ 	hrtimer_setup(&gpwm->gpio_timer, pwm_gpio_timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
+ 
+
+base-commit: 9fc2e359e62c7ec5712215a280cf4e01eeee3d9c
+-- 
+2.53.0
+
