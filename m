@@ -1,89 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798468104;
-	b=MA5Yqxb+lq4e57/jbIQeWrp9p1fYwu4WCJgiPBmC5cF0QJ7a3cwCldHkrYHzUc+br3FW
-	 kKsPhMprVsdYq2RecVvYnI/UY3WqajwXnj+BRZ6fKoaEYIK5+SZPf72Ys2LRqvNeQSWPX
-	 U4dYkKNfmX9V4EDHOPpbFnqf0n8Hros/XrCBoQ4JZlZkEUOuOyxWr/Hrea3S8RQ1TKcBv
-	 g2mbCsa7DDRJ8kF0qxtnC5hYqSP9I1EDavXjirjAC6Cfut8LS4Xp7O2mTV0esE2qcYgaC
-	 LJ5JYS4yFFQ7ZRE5BpMbZk/lC9o29ixA8F0PrIMpJhW3ww3VQ2It7nBz68rVx+Xt+oA==
+	t=1798468120;
+	b=av5TSSrQWtyPwysh7jFi/ZxL6rT/6VcGHsAHhKysRxOFaAXrInmc/vrTIYDmlSMV1Z+g
+	 IpyDEhXSwY7sHSv/42nolxOIzUPpJY4oDM2xmrqrz56KgR7oxiObjLQtjGmcjv7nGR6NI
+	 r07D/+jdc6EwexMlKj90qbMYyjnEXyOr4LKToRmd/c5wKcgc4ZHQaErAps1PgR8F0/uWE
+	 SVP+yFhvVtEKWt+64WoaaDYsLMud6Z1gm0u5dfIxDQNyGOvy8K2tidZqorwAQ28FgztqU
+	 uorBq5TzUwvFSEsasFPwNEdeWjIxZB/OTVeHLnIwJLBFbvqqA02cOwcBGEMM/95ewFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798468104;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Cg4am89o0QLYlsXwaTCLsiC20dp9dg/b6yyzfl9X6KQ=;
-	b=4wuM271WnduW+3FuuLlRYUwEL+x9qFr5/fX+fwcZdQTaJixbEsNG8XTl/y1w8grzoiEc
-	 vPZ+1aold4qx5nqry2PHwGlhEury2o7crHAX6gW7z6uzeJN4Feav403QUNn3EeFBNdxKS
-	 9V4ArUoY3g51e97H+p40J2i5Ew1D/WRVI7uok/OQuXx6koDcK4mDCDp8HmF2WWuriBsE3
-	 t/A35OHfZFBSWHC3JOFDEIZ6XZRxe+O/m3vD67CzwJuW4Q0vypo63VdHeuLY8OUjwPjdL
-	 JY+I5yc+IzUVoJrmr5zCo0xn8YUyzuDxCL3rDb8Vz8SY25zscUXAtNmK0E7duBLNmtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798468120;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Mailer:
+	 X-Originating-Client:X-Rspamd-Queue-Id;
+	bh=3R0X6OXTvLai3RpeivkVvuSE7CDDSs6TEXzbB9Sk8bI=;
+	b=uwrwqPHlMIc9m2zxacMLIuZhvKLaVrLJLLpKm4BQe5miCwZgqp+n00vlrLcJ6kRV+cuU
+	 FGqN3WoWSpTCAPsRIZ+UeQCdp+yb6O0l9KCANtEsc96woCPUZ/iKB+nuzrtkfuJtGNzI/
+	 TqEz3+TLRgY4hlkpLFBlpoRfiDYDD3aIgNVkP24QQHcdCBKTtDX+Zzh5LKXf0HRLCghVV
+	 OTpDPl0yFVs5lyQekE2RXA/nURZKcbc7RcSS0EQKETKZV8b3pdfIiCIL+7iPIBJaCr0tY
+	 ILNuL1d1G+yAJfPAs5IiH2lxT30yFdH1wyqXG+FA+eNEe4EC/ec5F2sEchNzVA2IyWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=dzUP2mOc;
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=hsal.es;
+	spf=pass smtp.mailfrom=hsal.es;
+	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=j45pL50e;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B960606A69B;
-	Mon, 28 Dec 2026 14:28:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B960606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E26E606A698;
+	Mon, 28 Dec 2026 14:28:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E26E606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=dzUP2mOc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798468091;
-	bh=Cg4am89o0QLYlsXwaTCLsiC20dp9dg/b6yyzfl9X6KQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dzUP2mOcRbibOk0AaxsbZ4pmwJldfX7kdwlvFO9gOwSxroaD3vfBfiWjeojzX1s+y
-	 BqA8fYnugpU4jG5NiP0lMQJ0gbJZa7g+2TAi8CmIxfn0QlL0WnzHRjYBLGZiTqS5Y4
-	 avhcxEZw5zt2KkbVnlcigKls8JX5JSYwqfSHUPz0=
-Received: from [192.168.3.119] ([2406:280:1003:cdea::a7f])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 70098CB8; Mon, 28 Dec 2026 22:28:00 +0800
-X-QQ-mid: xmsmtpt1798468086tncnvuqdr
-Message-ID: <tencent_676E2DF7C1541956F9B48EA6B52C08C45109@qq.com>
-X-QQ-XMAILINFO: MHPSk0Zlz70HrPgZ9EA4e0FgbkPLqabuEIFT7ypvRY0e/pTJeKGiPV1m4hOTGk
-	 aiYuRDPH6KTac+88Q/HLRkq/GC0h7rDJLdZvpnt1KnlJAeRnqF1yx4DECQqSBQ2yYaTAN5in0Ane
-	 46uj0FgQTGtmX9hUfwSGoDIyp3GbaSdREOg7Iiso9HbtFlyJh8XrpHv8KGGVxV+A2k14L79aWs8H
-	 cqamowEb6uCdALF96OjcDtodwCTnURDDtP/bvb2UdfyBpQWmU0H+8N0fHdvNWB0ls7kT8BcO/MSn
-	 UYnR/WD03W/FPRh6EQVqydST9ONNxLVotToO01Y+LoSfX7La2yGLjc5jbRd5V/ObD27WUiUCsiPG
-	 9yn0Zz1nDOv9F4BAV8y89RR9GflwBA4z+z1RINOuSGCiuJ+ksiJ9Ax4yJ+lTI5BiAloVYKj8xxb2
-	 +uUjHck7+bjDU2fUYgxDq2uaOsIHGBaqAKee05XIjT//IhMtU16XNfkonl1rEXDnPo05SZF+9KLS
-	 /kqiegDY8HC1+fkSH1fLGSpjVo0WOLEAR0R+q3OK/sEaKQv8J042IXK3jgWgHG8UTpQtCiqEjkNK
-	 tbiuwdng/0nUMF8Rqw62Fl6Y3FRoiCumL0lSbJLG5XcgW+bIBNjOwkzn7HHhhzXR9AXaEkzNwfg7
-	 Qq8yQbr4WymU/X3P2S7G+FSiTQFdX8oPemFiCWr/HWb1Wgw1640T9ehr4P10mt+aNzeQ4VBJlsFQ
-	 B6bCvx+qekA2jWgSycINM8z1RbCIEy98deYw/d/IROY/a+toW6x+AG3SN030syZzbvhfFprfyyCd
-	 LorcOzXt6UwZarWCkm1jZQBSgIioBFh4PqCzQc97zb6psbLq9JEnfBkGawTFHf0TvUipipUKysS4
-	 wQdlgJDh2sNVleZCGKLd46buANQhsHOVYV5O4G17Cz8aY26zBMpRa2jV2RQAOD1RQWklQLWJ6kcA
-	 NmnrZ02fZcU8u+lX2rdRXrYrljdMue7spyUUgnzyYXRF+pKRQphjjbKw7n+c8YDR5B0LMc68ei8c
-	 QSJ29NBbuvV1qaX6C2Nl6mjzBOj17JNHjOwrj6kUBipRAZRMhlI94UKUwZibkWcLFpwvEc/GytTr
-	 xcmmkXZs/U270VCHv4GMKU8dmV4v3qQACSa0NoF20lvP+c0Kl86Bs36GhtJVBFb+nQQEwNldTnno
-	 JZrdqOS3E6neH0Bw==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Hao Chen <pikaball@foxmail.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>,
-	Victor Nogueira <victor@mojatatu.com>,
-	Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>,
-	Hao Chen <pikaball@foxmail.com>
-Subject: [PATCH net v3 2/2] selftests: tc-testing: add qfq reentrant qlen_notify tests
-Date: Mon, 28 Dec 2026 22:28:08 +0800
-X-OQ-MSGID: <20261228142808.f59e5e88-2-pikaball@foxmail.com>
-In-Reply-To: <tencent_6C12AC5A69314DAF5A28897FDC1AEEC3AA0A@qq.com>
-References: <tencent_6C12AC5A69314DAF5A28897FDC1AEEC3AA0A@qq.com>
+	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=j45pL50e
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jydxH3ngRz8vMq;
+	Mon, 28 Dec 2026 15:28:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
+	t=1798468115;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3R0X6OXTvLai3RpeivkVvuSE7CDDSs6TEXzbB9Sk8bI=;
+	b=j45pL50e1jt2lt91xf7lPYrilTiwSBhskHbKbbxeNzu9GgfDMENp7gXI/FWAWNZkQ3Ak+F
+	sumnvNdfGcbxxNi0fERvQBEafIfUWPiO97uEfcdN10DOIrqacsebtRt3ij+RODAStN7KS4
+	RV+HS2/7bmrG2KV7h4pE2eDXTI8ChvrjOHiT4BqQp3iUdcu+NQHNQQP4I3SbnhwwfVmOgV
+	Z2DoSrdEKgLY8x26SZucrRtaZOTDQWLA+tRbTUl2+i8mZY5bNGmS+HQm2Qq/2SrwTlMp3s
+	f71PyWKarcha4iYe0Et6ht0rxUi9bds6HH6aRNfd5u6BlANYbSp6Vbwwg5kNEg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=hugo@hsal.es
+Date: Mon, 28 Dec 2026 14:28:31 +0000 (WET)
+From: Hugo Sales <hugo@hsal.es>
+To: Oleksii Voronov <alex0plays007@gmail.com>, rafael@kernel.org
+Cc: lenb@kernel.org, pavel@kernel.org, gregkh@linuxfoundation.org,
+	dakr@kernel.org, johan@kernel.org, xujiakai24@mails.ucas.ac.cn,
+	sashal@kernel.org, mdawid@gmail.com, flo@geekplace.eu,
+	matthew.leach@collabora.com, linux-pm@vger.kernel.org,
+	driver-core@lists.linux.dev, regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Message-ID: <2096760396.105968.1798468111162@app.mailbox.org>
+In-Reply-To: <179789462207.15228.13611865095687990943@gmail.com>
+References: <179789462207.15228.13611865095687990943@gmail.com>
+Subject: Re: [PATCH] PM: sleep: Fix deadlock on devices added after
+ dpm_prepare()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,159 +78,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
+X-Mailer: Open-Xchange Mailer v8.54.538
+X-Originating-Client: open-xchange-appsuite
+X-Rspamd-Queue-Id: 4jydxH3ngRz8vMq
 
-Add tdc regression tests to qfq.json for synchronous qfq_qlen_notify()
-reentrancy during qfq_dequeue():
+On Tue, Dec 22, 2026 at 01:10:22AM +0200, Oleksii Voronov wrote:
+> I could not get a stack trace of the blocked task, so the place where it
+> blocks is derived from the code and from the effect of the patch.
 
-- 7e31: drop-on-peek in qfq_peek_skb() with one remaining aggregate.
-- 7e32: drop-on-peek in qfq_peek_skb() with multiple remaining
-  aggregates.
-- 7e33: nested qfq where inner agg_dequeue()'s qdisc_peek_len() drops a
-  trailing oversized packet.
+I hit the same deadlock on 7.4 with s2idle, on a laptop whose PCIe
+hotplug slot changed while it was suspending. This is the task that
+suspends the hotplug port, waiting for the new device, with line numbers
+from v7.4:
 
-Signed-off-by: Hao Chen <pikaball@foxmail.com>
----
-Changes in v3:
-- Add tdc case 7e33 covering the nested-qfq agg_dequeue() drop-on-peek
-  path; omitted Victor Nogueira's v2 Reviewed-by tag because a new test
-  case was added.
-- Assert peer backlog / drop preconditions in setup across 7e31-7e33
-  (Sashiko review on v2).
-- Use real name for Author and Signed-off-by (Jakub Kicinski).
+  wait_for_completion (kernel/sched/completion.c:153)
+  dpm_wait_fn (drivers/base/power/main.c:269)
+  device_for_each_child (drivers/base/core.c:4107)
+  dpm_wait_for_subordinate (drivers/base/power/main.c:360)
+  device_suspend_noirq (drivers/base/power/main.c:1528)
+  dpm_noirq_suspend_devices (drivers/base/power/main.c:1642)
+  dpm_suspend_noirq (drivers/base/power/main.c:1686)
+  suspend_devices_and_enter (kernel/power/suspend.c:537)
 
- .../tc-testing/tc-tests/qdiscs/qfq.json       | 118 ++++++++++++++++++
- 1 file changed, 118 insertions(+)
+It blocks in the noirq phase instead of the late one, because the device
+was added while its parent was already in dpm_suspend()
 
-diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
-index c956439..4785b10 100644
---- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
-+++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
-@@ -276,5 +276,123 @@
-         "teardown": [
-             "$TC qdisc del dev $DUMMY handle 1: root qfq"
-         ]
-+    },
-+    {
-+        "id": "7e31",
-+        "name": "QFQ dequeue handles reentrant qlen_notify with one remaining aggregate",
-+        "category": [
-+            "qdisc",
-+            "qfq"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$IP link set dev $DUMMY up || true",
-+            "$IP addr add 10.10.11.10/24 dev $DUMMY || true",
-+            "$TC qdisc add dev $DUMMY handle 1: root qfq",
-+            "$TC class add dev $DUMMY parent 1: classid 1:1 qfq weight 100 maxpkt 512",
-+            "$TC class add dev $DUMMY parent 1: classid 1:2 qfq weight 1 maxpkt 1000",
-+            "$TC qdisc add dev $DUMMY parent 1:1 handle 10: netem delay 200ms",
-+            "$TC qdisc add dev $DUMMY parent 10:1 handle 11: pfifo limit 0",
-+            "$TC qdisc add dev $DUMMY parent 1:2 handle 20: netem delay 10000ms",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.1/32 classid 1:1",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.2/32 classid 1:2",
-+            "ping -c 1 -W 1 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-+            "$TC -s qdisc show dev $DUMMY | grep -A 3 'qdisc netem 20:' | grep -q 'backlog [1-9]'",
-+            "ping -c 1 -W 1 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true"
-+        ],
-+        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 1:2",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc pfifo 11: parent 10:1 limit 0p\\s+Sent 0 bytes 0 pkt \\(dropped 1,",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DUMMY handle 1: root",
-+            "$IP addr del 10.10.11.10/24 dev $DUMMY || true"
-+        ]
-+    },
-+    {
-+        "id": "7e32",
-+        "name": "QFQ dequeue handles reentrant qlen_notify with multiple remaining aggregates",
-+        "category": [
-+            "qdisc",
-+            "qfq"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$IP link set dev $DUMMY up || true",
-+            "$IP addr add 10.10.11.10/24 dev $DUMMY || true",
-+            "$TC qdisc add dev $DUMMY handle 1: root qfq",
-+            "$TC class add dev $DUMMY parent 1: classid 1:1 qfq weight 100 maxpkt 512",
-+            "$TC class add dev $DUMMY parent 1: classid 1:2 qfq weight 1 maxpkt 1000",
-+            "$TC class add dev $DUMMY parent 1: classid 1:3 qfq weight 1 maxpkt 2000",
-+            "$TC qdisc add dev $DUMMY parent 1:1 handle 10: netem delay 200ms",
-+            "$TC qdisc add dev $DUMMY parent 10:1 handle 11: pfifo limit 0",
-+            "$TC qdisc add dev $DUMMY parent 1:2 handle 20: netem delay 10000ms",
-+            "$TC qdisc add dev $DUMMY parent 1:3 handle 30: netem delay 10000ms",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.1/32 classid 1:1",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.2/32 classid 1:2",
-+            "$TC filter add dev $DUMMY parent 1: protocol ip flower dst_ip 10.10.11.3/32 classid 1:3",
-+            "ping -c 1 -W 1 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-+            "ping -c 1 -W 1 10.10.11.3 -I $DUMMY > /dev/null 2>&1 || true",
-+            "$TC -s qdisc show dev $DUMMY | grep -A 3 'qdisc netem 20:' | grep -q 'backlog [1-9]'",
-+            "$TC -s qdisc show dev $DUMMY | grep -A 3 'qdisc netem 30:' | grep -q 'backlog [1-9]'",
-+            "ping -c 1 -W 1 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true"
-+        ],
-+        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 1:2",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc pfifo 11: parent 10:1 limit 0p\\s+Sent 0 bytes 0 pkt \\(dropped 1,",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DUMMY handle 1: root",
-+            "$IP addr del 10.10.11.10/24 dev $DUMMY || true"
-+        ]
-+    },
-+    {
-+        "id": "7e33",
-+        "name": "Nested QFQ agg_dequeue preserves outer active state on inner drop-on-peek",
-+        "category": [
-+            "qdisc",
-+            "qfq"
-+        ],
-+        "plugins": {
-+            "requires": "nsPlugin"
-+        },
-+        "setup": [
-+            "$IP link set dev $DUMMY up || true",
-+            "$IP addr add 10.10.11.10/24 dev $DUMMY || true",
-+            "$TC qdisc add dev $DUMMY root handle 1: tbf rate 400bit burst 1600b limit 20000",
-+            "$TC qdisc add dev $DUMMY parent 1:1 handle 2: qfq",
-+            "$TC class add dev $DUMMY parent 2: classid 2:1 qfq weight 1 maxpkt 1514",
-+            "$TC class add dev $DUMMY parent 2: classid 2:2 qfq weight 100 maxpkt 1514",
-+            "$TC qdisc add dev $DUMMY parent 2:1 handle 3: qfq",
-+            "$TC class add dev $DUMMY parent 3: classid 3:1 qfq weight 1 maxpkt 1514",
-+            "$TC qdisc add dev $DUMMY parent 3:1 handle 4: netem delay 100ms",
-+            "$TC qdisc add dev $DUMMY parent 4:1 handle 5: bfifo limit 1100",
-+            "$TC filter add dev $DUMMY parent 2: protocol ip flower dst_ip 10.10.11.1/32 classid 2:1",
-+            "$TC filter add dev $DUMMY parent 2: protocol ip flower dst_ip 10.10.11.2/32 classid 2:2",
-+            "$TC filter add dev $DUMMY parent 3: protocol ip flower dst_ip 10.10.11.1/32 classid 3:1",
-+            "ping -c 1 -W 1 -s 1458 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-+            "ping -c 1 -W 1 -s 1458 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-+            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
-+            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
-+            "ping -c 1 -W 1 -s 1158 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
-+            "$TC qdisc change dev $DUMMY root handle 1: tbf rate 400bit burst 2600b limit 20000",
-+            "ping -c 1 -W 1 -s 22 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
-+            "$TC -s qdisc show dev $DUMMY | grep -A 2 'qdisc bfifo 5:' | grep -q 'dropped 1,'"
-+        ],
-+        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 2:1",
-+        "expExitCode": "0",
-+        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
-+        "matchPattern": "qdisc qfq 2: parent 1:1",
-+        "matchCount": "1",
-+        "teardown": [
-+            "$TC qdisc del dev $DUMMY handle 1: root",
-+            "$IP addr del 10.10.11.10/24 dev $DUMMY || true"
-+        ]
-     }
- ]
--- 
-2.98.0
+I tested your patch with pm_test set to "platform" and a test module that
+adds a child device from its parent's suspend callback, like pciehp did on
+my laptop. The child had async suspend enabled, as PCI devices do,
+because otherwise the parent wouldn't wait for it. 7.4 hangs on the first
+suspend. With the patch, both suspends I tried finish
 
+Separately, what do you think of also adding a WARN_ONCE() on the waiting
+side, and not blocking there, when suspend is about to wait for a child or
+consumer that isn't prepared and isn't completed? Nothing reports this
+hang today
+
+It would also catch a case that I think this patch doesn't cover. libata 
+links the scsi_device to its port in ata_scsi_sdev_init(), before the device 
+is added. If the scan overlaps a suspend and then fails, device_pm_add()
+never runs for that scsi_device, and nothing completes it. With your patch
+applied, I got dpm_suspend_late() to hang that way, but only by holding
+the INQUIRY for 12 seconds from a test module. I haven't seen it happen
+without that
+
+That shouldn't hold up this fix. I have the warning as a separate patch on
+top of yours and can send it, and the test modules, if you want them
+
+Reviewed-by: Hugo Sales <hugo@hsal.es>
+Tested-by: Hugo Sales <hugo@hsal.es>
