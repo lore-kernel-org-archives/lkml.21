@@ -1,58 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.37
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457432;
-	b=P+noq3qp/gOWyvd3Sj5gnbFC+ZrnHtLxWd2lbrpwlDFViDXy2ekchLdl9D26XGmHOaJG
-	 QBF2PrjZp0TApWbXhnpEdkUE/BxtxmFhAmnGadFjbVgWY121EGsPxrbkYtpnndbwpzP8u
-	 WK6mcQOhdX2AWfqwvJ5+vmkFUlWgOtQWvsKCUzw2AR6AP5j2guFvT+/id4XSgE2a7ysRW
-	 iBgBtOMk7IQ7K7P4EGH7JkdZWGx1j+pD3k9cBiKNPRD4OSBQU1UfiGHDroRkV9gTy3VrD
-	 rlj6V30OJp4QS8ua1jNYnbU3V/obt8BN8tDV8ENUeVSwv/+hRLh4Odcw2+eN4mSEBjQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457432;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=oxx3xCyWv5u9P4GHbQFntctb7kOuJKtXNq8HkY/4UIw=;
-	b=27B65g8+L3SxZ5Y32bfm2BVTmGDIFtmEvL/TKpM4AtfifO54BmzTdmzAy1cQrOrBDPhD
-	 VVwWLqPBbMrijyHDUmF4j316zTFKupK2AIXkFdKGTz6O1BgN6X3+mhLtcDuXMMfo70gpL
-	 8Wyks5NoQOD+UXi9ukvLfmxNmp0t3oGUayJAokhp5OqrJ1Vw321ckvSTRIl4+SV3RS54Y
-	 hWlRl/IuGZUOK9TbdOFjHGWvW5q6UMUPQbM5GLSNHxX4C0vb20Ex51sglJuXS7TneVnEs
-	 PcE7W+o0gpNC7gIGqTPXo740I7RopyVrnFrqtWQOaTjtjQq/1rA+Kh1sgy+LExhV9BA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ciderboi.xyz;
-	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=OjAFUFYM;
-	arc=none smtp.remote-ip=57.103.64.37
-Received: from outbound.pv.icloud.com (pv-2001h-snip4-4.eps.apple.com [57.103.64.37])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798457463;
+	b=4R7umSxuGh54BOnEbGfihiQiswszUl4JtbiUPR64Lu7etIsnCzWU3u31JvrTvKpz71M8
+	 wJtWZbgBEFPQK4+XkZ5mEvr/uMGL7JFs/FNimGhd4GC61oExp9p95hWOlJOuE89ISitY9
+	 MHBUKVZRzh+tLPc4cQPaUV1IHAKHRcXoNs27VZTnuRM1Bervb3iHUp0PRKYNqzsSVg2+N
+	 Eibz72VVl2ixERZNQQ/xscHTOzPUMXkSOjN6v9S/uNRayzIEnpt+vYQiDKMd0Ljzb9hHr
+	 HhXm0Lhy6W3bUXTKAwirMDYi14dQf/qRIB73MQPA4ou41Ke5VgWsVY/99ebWEz6zdlQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457463;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=3J8A7fxfTiQVu9ibWNmCN6cWZwvV5L0wkPnqj8BfMlA=;
+	b=0pWVZWJcxZR/+jYYQG6B2jZ1ew+6Pqh6i9Dpuf9c3Dj9vWnQHnECyBSx7VEjSAdiNpBw
+	 Uh8z0k7suO4x8ZftxZN9Sa5YGdIMt8Y2A5NMzf7sj3jQb/0kw4DuQ7EbDSCDJs77WfF+s
+	 zI5LoxGxWBMjsTI/acog8lptL2z3gIg34mnWH28koDXFCONNY9M133HGg4kjlUFHmARJl
+	 l+Gb+KVVsRc/Z4yxl0+gCthts/eMqlzHURoy7IayX47ZcfzyiA1L4ToF6CaZdkEf68PWU
+	 Wmtobzphxx8VkCY4hvIYZ+ToH10aZZ0HFwJw5UwFWTXUhfis8XE+F13xLhkho/vsW0Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JSvXjKO9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.47
+Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011047.outbound.protection.outlook.com [52.101.62.47])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D97C1606A684
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:30:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D97C1606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1966606A31F;
+	Mon, 28 Dec 2026 11:31:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1966606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=OjAFUFYM
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-100-percent-6 (Postfix) with ESMTPS id 7EDC11800172;
-	Mon, 28 Dec 2026 11:30:30 +0000 (UTC)
-X-ICL-RepId: 01a2bc6a-91b2-74da-9c35-d9d1680f6c68
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798457431; x=1829993431; bh=oxx3xCyWv5u9P4GHbQFntctb7kOuJKtXNq8HkY/4UIw=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=OjAFUFYM+PXExuSwn0SbnkvPnAz/yr+ho15Tsl/kUzuYp7ok+smaWwU50aWagTzfqQABUOTnJf/AO4/odUJC+CP/4NT/4cj0iyH03/jLSVa+PczWPeuwmtn+C07amWnYIldXOihHamRgdIfnNCh3Quka0wfyH7h10VbAEfoUZtJ5X/fPe9BwED1TdVzZ02YsheOId3eUM5Rm/lcGhsc/GBdpCwa68OIeU5wMvtMbo6HtAeZGA02D7IqcUJjD3Oj/gmJTK+9VIfsgMjWDQhf3KZsxkf4qbgk4VX1WpKdhsQeklJgEatcUt4DkE4VALv7SB1MWxrrRoGR4UkY8TAcpmw==
-mail-alias-created-date: 1729973774170
-Received: from omnibook.tail82b8b.ts.net (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-100-percent-6 (Postfix) with ESMTPSA id 615D8180017B;
-	Mon, 28 Dec 2026 11:30:28 +0000 (UTC)
-From: Nitya Naman <me@ciderboi.xyz>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] HID: i2c-hid: add ELAN2514 quirk and salvage misaligned input reports
-Date: Mon, 28 Dec 2026 17:00:17 +0530
-Message-ID: <20261228113017.14200-1-me@ciderboi.xyz>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JSvXjKO9
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jQ20h+BpWR8LtA6RS1qv8TSrHW6sRsIjNwK2anUuCn4EJS3DxJUq2CwzB8W3zIyzoNUR6B8oLb+8s/vRv9SXckY7sy9dk4+EBAmQC39SPoueFRLe6y65yCWs27f8GHR444fDjR9X1IgLnn7luy91pQzAv+dzds7Ww9XKkuA3qzOwIIXhPlhflYN5TuS5KrnQ7lP5IDWuiE6c8rTvrLUpo/GnB2vvFsJ/HRCFtx9tjE8pzOhH0L/7y2xg7/sSBhOtZ+vABdyiU+yOX/g4SWBGYCiEdQsYcGONNOvUuYZeY8q30Qe5eZA7iklmgkZQwvyBpN/bJawoqvHptu43I1/Pvg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3J8A7fxfTiQVu9ibWNmCN6cWZwvV5L0wkPnqj8BfMlA=;
+ b=FjZVv+sFinjugrx4s83KkSmaQtEhAtRe2g96383wwSZnWtJKtWTEfO4ft6qD8yWHwPCUJHJhjF/ePvcaAAID57fN80aI65PwG8GojNi5vFJef6otnP+A/L1rcJ4Uzj0ax1UkRWoa7IE9n/Jd/fB5h1ppXgTJyrIx0rrfrdg3nxFdhu8jrbKrI38XyML1S9LoNq7SeB9f3kw9ew56vXM94dVhhFiAs34TJ/JJaruBA6lbAxGTqrA+dlway1iTiZL4wmtxWtIRX099J3/U3T28oIwu8uvKvHY0IbDhHUBb6cT3y9IJ/Dr9cswWNEzbDhKYqqVqvFICRltsf65gmvAT9Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3J8A7fxfTiQVu9ibWNmCN6cWZwvV5L0wkPnqj8BfMlA=;
+ b=JSvXjKO9TlQhkcVQwHwiIBR3P46oGGchrw1bJkDTPCri2aLVNCi40Y2bWVFWM+cLwloxJt+agF0/BOWtd5ZDTWJ1N1qm0bK61qyKoZv8vPHPh+q8oka4tUWjiIyTJubE9UD9q8YTwEn6v5mvUsKg5HqUQ8kSCCQtz1scePHyJpYsYI6G1EY4KiFQxcrBkNTl0AwsRPeo8CK2JyjMyoAR6+n7DCberCKHLMeVKCWhv1hM8rQvp5sEOIyp4c/XLtFKjjf9ol8EEDr1QkLynuR+EzKJHUEEtSVHmasK3bghUobxmSDi5vbmsTKyJuM/JSeiB5ncRqrRjsLiVm2C9bukIg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by DS0PR12MB6487.namprd12.prod.outlook.com (2603:10b6:8:c4::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 11:30:20 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 11:30:19 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Mon, 28 Dec 2026 20:30:16 +0900
+Message-Id: <DNWBY38SXMDD.VGUQMA9USM2U@nvidia.com>
+Cc: <dakr@kernel.org>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <markus.probst@posteo.de>,
+ <jhubbard@nvidia.com>, <apopple@nvidia.com>, <joelagnelf@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: Re: [PATCH v8 01/32] gpu: nova-core: gsp: pass boot context through
+ setup helpers
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Alok Kumar" <alkumar@nvidia.com>
+References: <cover.1797530386.git.alkumar@nvidia.com>
+ <030bd79bd013505057c3a4a4cec27c8ebcb04af5.1797530386.git.alkumar@nvidia.com>
+In-Reply-To: <030bd79bd013505057c3a4a4cec27c8ebcb04af5.1797530386.git.alkumar@nvidia.com>
+X-ClientProxiedBy: TY4P286CA0085.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:369::7) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,138 +112,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0NCBTYWx0ZWRfX4uDsIZZ9Q2xd
- SfwiAy8vtaI3iBjnWjLRhhhyAljk1MvAIUXYKykz3piKY/3pYDcCNjxWLj4smv85Nt4I7YH7hqu
- ZaQw5Xo/vfz71SEIJG6NAUsGOyLg+Sk=
-X-Authority-Info-Out: v=2.4 cv=GtLXaU1C c=1 sm=1 tr=0 ts=6b324856
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=EYaFdmsEC1CjpenOt5ir:22
- a=aXsEeDYgYa3v-CZpKQ6F:22 a=SUtkaYZUAAAA:8 a=YVBYbI_Hy9pMWoU9W8AA:9
- a=h1_--Z1uHpqHRtDfDhuu:22
-X-Proofpoint-ORIG-GUID: PmQS_6PHQc29k8EFjIqq3xH3B7bzk0OY
-X-Proofpoint-GUID: PmQS_6PHQc29k8EFjIqq3xH3B7bzk0OY
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0NCBTYWx0ZWRfX/i+l/H3r+Qfp
- 9H/m7vRcQR9abZu4i0APR3GgGeRrJIX1xGNCa3mvzdUNJrAuuD82z1WxIB+hlsPYKUFybL4h1O9
- z7tnGkALWUf8FeQWpj58sSQQDdN5brhnkl0CSNNySr+TaQjhBpqUWSWxaH47xfxi4Q+oWvS1gM/
- C+0YoZMANDQZuUOKZqwx/A9OOaatBwy1egSKiyzNcutay10fcEnmpM04m1yOQI5KwnPU0OPNB23
- MzC2U+jrnzhnbAxvUlGJXLZGG6RHQcnl+uqYZYRXtPsLeIFt7kbwRtzVirL2kXYgjoahr5h9Jbr
- +k032vVZcbH6QmMuTYiGy1duOuMyV+DNQGbb3VrqRBl4WSWz6ReFwVj4ChVDOM=
-X-JNJ: AAAAAAABcHctM3WvBoWaHz4w1d+w/ZVL62sMApUqHDeXRW0LLCqnjuD1L4pLDOwugXg+ss
- HQOCWdfwMw+yhE79NcMdH8YHO4rPIrEqYYaTeWhPdxVwiuXJHqKRkPd78Y+jSAbUmLuVai
- vTsV2hZIFNjEAIBsJxtfykBFY+Zdm8ClJaS1u5DStHCkKbQQZgSw1OS0IYHw2Dkq4/X9vf
- v+o7Y7Ai9lH7vqrWlsgBSln+uCA68R2FYeOxh3MB+CoNx/1DyjRaV7E93TnfKSaDN4KYfZ
- 9AKdNsqWJpOtNRS+RxwFkuaQvGQp4IlFaBpW0fmoO54ml200+aZA7ofL/Fb3aZhul+GCbj
- G51Ft97ziYmdgr7rLET0llvAYg7KsCm3k9Q5XeyNPDIBflGiupomucX+ENUa7pNgqKk3DD
- CaNkKobLsRHZgr8Sq/Hs4x/ILMijTFBzHBrvI+2wXnp25hNNf6PcV+L/NFatqa84oTDkhg
- N3z+3BV/cLM/9nU+Es7DGkVWe4AZus7nxQuxuusuHIjT2csBO3uvbYa//v00mXK5KjLVoG
- U/SgZakUuk/06nhHILt3yruWHmo4JNt8iylEHcyZbfB/5PlMk9mIF/1L4zzmERwtTP1i/1
- /UMcF2c3D1Rt4LLQf4sTccE2dv640E63EfCwxJv8RVPctOpbjrYU7lVsgya+chZss1IgyQ
- 4Gh3QlCO1/YoxFYtaSZoYwqKBVbIfbGNxY9uCWXBTiAy/GVWp4aniuegWOULKcvRTDjMGx
- yQct9q8eCxkUJCpLH973WblJHpHupa97ia7ElOBm1Xmcngs7DVDiU2GAV4+BpbQpoFVmGp
- BqR+L/jX0BDvgn2HtOSFyJ1f4hHbMJIpjEgI/y1ln7c+ehDA3BtZkgwmKkKCUKrojn/95P
- wmaFngxM4/Wz83oMCKoZ0r50pvDlJr0oMXaASD3ha3U2BxakixyWOpe0BkbddK4Fkt9C9L
- iyREnlzMkkWuNLugyA+hOpk5GOSIpO8rT1MSBqiAEMLeKm54Km/lJ3DrOBQRJ4ixmlAVvT
- b1XoCyrWfFAAVIlzP8CtoM8437n9VFugUIcBEOpAlAu+eQnqJFpxGB2RtBYKQpkyzB+Lu7
- IIhUH7cl+kzA/GuK7eQDadourFI1uVIENzHDN0u3x8gHBcM13DbHe71Hdm2JE6tlgPfine
- +5BanilthEs5JASbn8GWllK/lTiX4vFwlgBnUhliCDNkui9OzmrJjqFoet
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|DS0PR12MB6487:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3e9845bb-57b3-485c-cfbf-08df64d5f3e1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|10070799003|261223233116899003|23010399003|366016|1800799024|11063799006|4143699003|56012099006|18002099003|22082099003|261022105027099003|261028144727099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	O8a4zN+vz6WbsWahEr78QcA1JgstV6gx7Zetb7HEUHrLQgPY+5hBpJMRHwEiLLBAenIDg++p8ldPU+Jpfz+GJphA3LJ+zZFA9lEheCxqmUscnIxV/wBBphaxR+Ia8PZLAS7bFZputa+I9arP+3PyQKi8dBxZybYhB2SYMeb0N9SMMAFBsYBSfVrUh+ZC16XxbYeibFBTxRoyoiKet901uDf54PkQyWoNsM+oC3kMa0/6a2SNFZ+86vBJJrEgogBFojdbiLjPLv9zTwpBb3sqracsts6ySpBFimx1tSNhnrj5xMEr3t7e1ixE/yfTKp79pwSrJBB186fr2lrs2Rqm0d32VFNBhpcrhrR5DHNLj2GUW4dOY8RwRWkbvnaPwoqx8ofhIYFySVD2+2K1LQP3P7ga1nVvQI9ko/ac5orGxgLYsxYBnv7M3P35xMsVgddbVDIjJTAU4MSJYWP9kw+duItFUKAYUKL3v5fC/cEC6lK1ax5WbMYATf+0Z7IzeImcInVZNWGNU+pn1XaWILkIg7UHrA/MR5VQfkTYWPWfXaCDdEtVhroMu3QoNxSP9JuvQ3qIeBGEKL9RhrOsrHpmS/xs2EV7CIf062twqr5UU/3cr1rmlIidZaEIFE23VMuHajASE7DoyiuwmzyLbGvV44dyLNdMdZ3hB05vb0ZBKnk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(10070799003)(261223233116899003)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(56012099006)(18002099003)(22082099003)(261022105027099003)(261028144727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?c1EyeWEvdWkvNEt2dmgyQ1l2RHVGbnpGM0ZQcGpPbG5yUnQzYTdoSlloaEg1?=
+ =?utf-8?B?NUIwbUdBUWVaT01ESWNncmhaR0l6d1BaMjlvTnNQbUNjVHd4emFvcVJzeWh4?=
+ =?utf-8?B?b00vRlhHbnJweFdaT1dDQnIvdmVwK2RLN0hBRVROZ3NMY09nQ1h2MFZLUGJ0?=
+ =?utf-8?B?NDhFZHYrUnNrUGFzZG9jWW1KVFpobzRSOVlnS2tBY1VBZGoxYXVjK2FyS1A5?=
+ =?utf-8?B?bHM0TG1aOUhUY0hlZ3hNb2p3ZjhUMURTVm9xSVdUcG1vbFBPa0EzV1MxbjRE?=
+ =?utf-8?B?TVMxcXVKSlpjWFIvZ3JScTFxWkhmdlY0bWtZYU0rMmpZRTZPcnNVY1kzeG8w?=
+ =?utf-8?B?a3VKT2xXU1p0aTNsWG81cnM1eWVXQnRhZ3diYUlMVHArZ05DaDNwYW1sbmtF?=
+ =?utf-8?B?ZGU2N1ZGV3JEWHhmWVpGdjlJb3BRS1h6Vys0dThoRVhCd2hxWkhLbmorbUNQ?=
+ =?utf-8?B?SVMvUFYxeXRtRzdsUWc4bXNxcTlqUkdSaVZqOWtjaUtUcDF4bkY4M3FKb0lB?=
+ =?utf-8?B?OGc3ZDJMcUdzRWFPRzdzdXY1ZGs1STZMRUNHY3g3c1hvQjI5em5MVFYrMDhx?=
+ =?utf-8?B?MFNuNWZaSXFvdEFIRE1adHNqWmZrZDk2bHI3ZE5XZjU0NlBicnN2YnpMVWww?=
+ =?utf-8?B?YnlPN1ZUb2dMTnRLbXVLcjRvaGk3Wis3N0s4U3F3M0p1b3dwMnE3VURTSStt?=
+ =?utf-8?B?TDFDczFsZFFZb1BCUS9CNEEraldnNklFY2pSS2RxNjZDVG8wc1lvRXZuKzNw?=
+ =?utf-8?B?R214eEZCRjBFZmNISXFpQWI4TzZ1eFJyc0VsN3ExTTRrMlVNbmkvdU1JM1Ju?=
+ =?utf-8?B?YkpQREZERUR6YURYUjBWSWVIOHVCdis3YUl5Zm1tbGcwMjZaRnBxQVJlaW9J?=
+ =?utf-8?B?UVB1QmNIMmJzd0NSS1VGOWlYaHVlRC8xVDdDL0ZrM3NWUzh6NHdWdnNMbWJY?=
+ =?utf-8?B?UXJCaVc0bHZZb2htR21nc2pBbE5kc0Y5VENqN0YwSkx2ZEIrWE1GRjZQdnVD?=
+ =?utf-8?B?V25PRlVVN3FLb3dRU2dJbmNwRFFRbWZMeGJyUmNEb1RSRmNIRjlXMDhKVkVj?=
+ =?utf-8?B?aHBmSHY0YnpUZyswTHA0OHdYUWpKOE4yYnYraTRNMUlsazlSNUhFWGxkbzA4?=
+ =?utf-8?B?TklXbk1XRmpJN3lXbXZ2UytmVENrUlBjNGhzVm9EUjNHaWdDSWJrSE9vZmw5?=
+ =?utf-8?B?RVhhZ2VPaFZIcDRpdllkQjBiY2lOOG1GS3I5UDRxbWdTanNiTHhBNFZLV2N0?=
+ =?utf-8?B?dkhRODFib2gyTEFUd09FdXlVcmQ2aGdnRHNxMTFmbzZjM3A5UzNQdDh2Z0NK?=
+ =?utf-8?B?MmY0emlDTjZLeHd4MWRZL2ZaWk9jdHcvVmUwd3A5YW1MVTVYWCtQbjZoKzNq?=
+ =?utf-8?B?azU5RUMvakJxYmJBc3ZRdTBpWkNvblN5VDZOaGFoc3U3SXBIWENTWCtlNi9i?=
+ =?utf-8?B?dGxUMEpUb3NQbEZhQnR2TS9yVndmVmhEbzZ3cE91M21BNXdTby9qanRmdjNu?=
+ =?utf-8?B?TWlnajE1bXdURHhvc0FGOVdTc3N2OEhYZ09lekYvWEJ5aWxxWm1HbnlraWN2?=
+ =?utf-8?B?M2ZYQndCR3E4LytpTlM4WW5seTFYQ1lDSW1MZGU4QUx4UisrclpLNmVSZGZK?=
+ =?utf-8?B?NG9FbVJEQ0k2RGRrdlcvR05rQU52SG82bElsMThEOTA5RmNCeUJBQ1dLYWhi?=
+ =?utf-8?B?V1dHd3pwT09lNFRkcDVoS2drdTk5TC9IaG5icU5tRTZpR2FuL1F5OU54YjhD?=
+ =?utf-8?B?R3RsYW1DZnFnaC9FUitITk4va1FwdVpBbzduTUdGcnNVZjd6ay83dDlPczFh?=
+ =?utf-8?B?ZzhvZnh5UlpsYzhNVkNmc3ZkOENpcU5uKzNBMWZJMTdTcytnSFFjVVplZVQv?=
+ =?utf-8?B?eE9DaHlqblVwaXNVbzdjb2JYNEk2ZWU4OVhpQ1YzR1VhKzVEdEhyeGtkaU5p?=
+ =?utf-8?B?QTd4ZFVvL2cwU21YU2wwcmpySkxwV2lLTDNNWS96UVVFekdXTEpQMnpGck9G?=
+ =?utf-8?B?VXB3dFh4dGNRKzZpVEdjcEgyeEJjUlRvdjNtbVpNRFlCalhQMmU3Y2ZkTTVR?=
+ =?utf-8?B?OTA1dXZoUzNrVTZ1QjJRbnhlZWFOT2xVeldrZ1FjMjk1UitrcFlVZ25KUXc5?=
+ =?utf-8?B?Z0xtNlUvNEF2U0FSRmpmQW1vQ1Q4bHdrRGVaWWx4ZFJCc3Vkb1kzdTY3OHYz?=
+ =?utf-8?B?SjhZVkk2V0llcUk5RitLWE9yVGVtak5CVlJBNDM4Vy9rUC81MnVVZFNnNnpT?=
+ =?utf-8?B?dkdPRW9JbGpCZGV2eHA0MGJvMDhvMzcyK3JYYndxN0ZsL1FtMDNKWnFlZEFx?=
+ =?utf-8?B?UDUrS0ZuamFMbkhsbzJMVWxFWnVmTUJxajQzUE55VVZVV3A5OFUvU0JFbWo2?=
+ =?utf-8?Q?namz4LtOlBLkAhR6iyV3hV49lNyckQIwz4RBA8iUvL9WV?=
+X-MS-Exchange-AntiSpam-MessageData-1: VWYqo/d+PW6xag==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3e9845bb-57b3-485c-cfbf-08df64d5f3e1
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 11:30:19.4367
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Ya6T/KeSWJtb9gv/Yt6p5z9PhQTqmox7bDOdo2TkNj6VIzCPyqXTHF95LuqAYFw+5/tT1gk0RA46qSAiFqKoAw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB6487
 
-Some ELAN touchscreens (ELAN2514 on HP OmniBook X Flip 14, 04F3:4428,
-and the sibling 04F3:442A) raise their level IRQ before report data
-is ready. The subsequent I2C read clocks out 0xff filler bytes and
-the actual report starts at a non-zero offset, so the length word at
-offset 0 reads 0xffff and the whole transfer is dropped. The generic
-ELAN BOGUS_IRQ handling then treats it as an empty IRQ, which leaves
-pen/touch reports severely throttled (e.g. ~25 Hz pen after the ACPI
-IRQ routing fix).
+On Fri Dec 18, 2026 at 3:44 AM JST, Alok Kumar wrote:
+> From: Zhi Wang <zhiw@nvidia.com>
+>
+> The GSP boot paths pass the device, chipset, BAR and vGPU state to the
+> VRAM layout and GSP_INIT helpers as separate arguments. These values
+> are already available in GspBootContext, and some are forwarded again
+> to the WPR2 heap and VF topology helpers.
+>
+> Pass the boot context through these helpers so each can read the fields
+> it needs. This simplifies the helper signatures and their call sites.
+>
+> No functional change is intended.
+>
+> Cc: Alexandre Courbot <acourbot@nvidia.com>
+> Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+> Reviewed-by: Alexandre Courbot <acourbot@nvidia.com>
+> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+> Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 
-Add I2C_HID_QUIRK_SALVAGE_MISALIGNED: when the first length word is
-0xffff, skip the leading 0xff bytes, read the u16 length at that
-offset, validate it against the transfer size, and move the report
-down so the normal length/report handling can proceed. Add quirk
-entries for 04F3:4428 and 04F3:442A combining the existing
-NO_WAKEUP_AFTER_RESET and BOGUS_IRQ quirks with the new flag; the
-entries are placed after the generic ELAN entry so the product
-specific quirks take precedence.
-
-Tested on an HP OmniBook X Flip 14-fm0 (board 8D9F) with ELAN2514
-touchscreen/pen.
-
-Signed-off-by: Nitya Naman <me@ciderboi.xyz>
----
- drivers/hid/i2c-hid/i2c-hid-core.c | 44 ++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
-
-diff --git a/drivers/hid/i2c-hid/i2c-hid-core.c b/drivers/hid/i2c-hid/i2c-hid-core.c
-index bf54c61..5d15160 100644
---- a/drivers/hid/i2c-hid/i2c-hid-core.c
-+++ b/drivers/hid/i2c-hid/i2c-hid-core.c
-@@ -52,6 +52,7 @@
- #define I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND	BIT(5)
- #define I2C_HID_QUIRK_DELAY_WAKEUP_AFTER_RESUME BIT(6)
- #define I2C_HID_QUIRK_RE_POWER_ON		BIT(7)
-+#define I2C_HID_QUIRK_SALVAGE_MISALIGNED	BIT(8)
- 
- /* Command opcodes */
- #define I2C_HID_OPCODE_RESET			0x01
-@@ -153,6 +154,22 @@ static const struct i2c_hid_quirks {
- 	{ USB_VENDOR_ID_ELAN, HID_ANY_ID,
- 		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
- 		 I2C_HID_QUIRK_BOGUS_IRQ },
-+	/*
-+	 * ELAN2514 touchscreen / MPP pen digitizer on HP OmniBook X Flip 14
-+	 * (04F3:4428) and sibling 04F3:442A: the device raises its level IRQ
-+	 * before report data is ready, so the read clocks out 0xff filler
-+	 * with the real report starting at a non-zero offset. Salvage those
-+	 * reports instead of dropping them. These must follow the generic
-+	 * ELAN entry above so the more specific entries take precedence.
-+	 */
-+	{ USB_VENDOR_ID_ELAN, 0x4428,
-+		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
-+		 I2C_HID_QUIRK_BOGUS_IRQ |
-+		 I2C_HID_QUIRK_SALVAGE_MISALIGNED },
-+	{ USB_VENDOR_ID_ELAN, 0x442A,
-+		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
-+		 I2C_HID_QUIRK_BOGUS_IRQ |
-+		 I2C_HID_QUIRK_SALVAGE_MISALIGNED },
- 	{ I2C_VENDOR_ID_GOODIX, I2C_DEVICE_ID_GOODIX_0D42,
- 		 I2C_HID_QUIRK_DELAY_WAKEUP_AFTER_RESUME },
- 	{ I2C_VENDOR_ID_BLTP, I2C_PRODUCT_ID_BLTP7853,
-@@ -550,6 +567,33 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
- 
- 	/* Receiving buffer is properly aligned */
- 	ret_size = le16_to_cpup((__le16 *)ihid->inbuf);
-+
-+	/*
-+	 * Some devices raise the interrupt before report data is ready.
-+	 * The bus read then clocks out 0xff filler bytes and the actual
-+	 * report can start at a non-zero offset within the same transfer.
-+	 * Skip the filler and re-validate the length field found there
-+	 * instead of discarding the whole transfer.
-+	 */
-+	if ((ihid->quirks & I2C_HID_QUIRK_SALVAGE_MISALIGNED) &&
-+	    ret_size == 0xffff) {
-+		u16 off = 0;
-+
-+		while (off < size && ihid->inbuf[off] == 0xff)
-+			off++;
-+
-+		/* need at least the 2-byte length field */
-+		if (off == 0 || off > size - sizeof(__le16))
-+			return;
-+
-+		ret_size = get_unaligned_le16(ihid->inbuf + off);
-+		if (ret_size < sizeof(__le16) || ret_size > size - off)
-+			return;
-+
-+		memmove(ihid->inbuf, ihid->inbuf + off, ret_size);
-+		put_unaligned_le16(ret_size, ihid->inbuf);
-+	}
-+
- 	if (!ret_size) {
- 		/* host or device initiated RESET completed */
- 		if (test_and_clear_bit(I2C_HID_RESET_PENDING, &ihid->flags))
--- 
-2.56.1
-
+Pushed into drm-rust-next, thanks!
