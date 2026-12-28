@@ -1,76 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.3.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798439530;
-	b=KTI3igBqwPdd/kYN4t6rC941STADM2Xq4TH9uImymxl8f/YlOkCX+B92nSu5DJEhvkRY
-	 BdSUgsE2RXAVlgB3ywVQZOwSJPZlBeb3We6MJNgRZ6An2rF5ugpPKydU7KcXxXYmvvHZ7
-	 cp5WB28aY02JzAnm4SkoX/ENsCVwrL9CTPPhMGWSlRWDHXC2BY4YIMopamLweTJ1DRMdy
-	 2RL9MqVLl81YPWfKBYrJqD1BdCG834wHa+g8+rJj2C0c8HugjVeoLm9xmo4GR4hvFQgm/
-	 7w9UN1rRiq1ND3lAeGxYbNChnOAyWPUf0W1W/ygFELhvdNoy4Gy8aXsCB6fSxLSUbzQ==
+	t=1798439532;
+	b=GMBjPZTTXWiVNw4YHodA7JZpBc+980cz9AuhOU7V1AkRAOfjMTySWq8Zdp7HZzrcmB47
+	 AqpcABU61iiqdRpx6vx+CvqYXJrhRR+6wgy1gf3/jKaSmpg2BSPjF43VlCQeVES+BpJVC
+	 qd9R2cVUdTP601MnORfh/82xQt786ZZ3GPmh8hY4AnCPosTtC/q5swm3oV6D6ux4C2ypP
+	 NDVsC75J+6gi5uNJMfMgluFM6fWkrLt/ACprYCSdmZ1kjlOmuWWEyd5anNIZqvMxXlm9T
+	 ydy5gs8iP1gg1mR0gqmgLAwSGYn4QvTJ1kJ/M99DWskm/EC1p65/GkSHwe1kbLZPSbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798439530;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=o/oqfvZ70l1MHXm9F/3XDAqfclVfPsY8JwwtsXy/axo=;
-	b=pbQFc9FGrcXNgshCczmEFBgpO+YhXmNzjtsYn2V2JRJxAMIKY9G7aC0xYjJL36ASDmxh
-	 6LUMwd2tzZJ1mW1cK/2eGF7LV7Ogyw3e/JoIbPkkH9xB4Mj76p1h94bNeNDyQU4gs8A2J
-	 2dwnt9zDgDVmrz4cWVORpvIfJwRxuRMFukdJo/G+SIkzL24b3n+aucHmd63oMVuGMbY92
-	 G1e/2gm4Gp9SKi1F9alxX43GBVXkxmiJEzCMETKUmKXKnADSmpmqvYgNBG70chB1y1o9w
-	 dZpCO/6SfPmXejRyT7O0dChZkuhmOgHWyMlRj8EU468zlsahRYb70n+1OOXM/AqSdBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798439532;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
+	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
+	 Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=Zo+fNk5HteQZrdoFmwDc4ac6AUxpzIoubGT9OF6ZRqU=;
+	b=QHpFDcOhnGnAlpnrDSlJWobGXjQpZaXG6bkb5VOYZTGd+ZnHm5JcPsiwXjS8KZG4FJqa
+	 4PpXKTLkWwRyOnDuyKAwkGutSFZFtWxzpFrglwxbBw7HAcKv6Xi1N3iVB/9dXzWdXVTnk
+	 J4WYfHcjudLj1/xq+a13Bo146Jg6D72cO6V+SoG8pnJaeKrusGzNYRaHwB8LL6kbQI8T6
+	 p2T3FKGnluR3X/MSvBxEKI7luG40Igg3mDUtaX0TeyZ0OaLDd12B6K6n4HxPrZLTFxhUK
+	 ewnWHQcdmKz0Fdd/pciOmqo/d9rUoaYryWiA4AL5aHCM36vR2RYF2e2bW+uGorsqv1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=K3FnlZK8;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=faris0x.dev;
+	spf=pass smtp.mailfrom=rsend.faris0x.dev;
+	dkim=pass header.d=faris0x.dev header.i=@faris0x.dev header.a=rsa-sha256 header.s=resend header.b=ERhsckoE;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=DuTkf6DO;
+	arc=none smtp.remote-ip=54.240.3.26
+Received: from a3-26.smtp-out.eu-west-1.amazonses.com (a3-26.smtp-out.eu-west-1.amazonses.com [54.240.3.26])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA34606A31F;
-	Mon, 28 Dec 2026 06:32:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CA34606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72571606A682;
+	Mon, 28 Dec 2026 06:32:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72571606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=faris0x.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rsend.faris0x.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=K3FnlZK8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=o/
-	oqfvZ70l1MHXm9F/3XDAqfclVfPsY8JwwtsXy/axo=; b=K3FnlZK8eJkeJEi4Yl
-	+yg93ST5+KOBdjWKfLno7uTcElkv13C9lWfz5DmX23EeIujtFmque6zR/fuO4zvM
-	jTKI/2mbjqGRsUolno4GHDzMMDWQ7DJhZWVzcKrtaRlLhjJuUNo9rHxe/7RZC3MU
-	tMVtQVhCeS98XBloj9THLYqVc=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3X8vdATJrSCLzSA--.32873S2;
-	Mon, 28 Dec 2026 14:29:50 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com,
-	pierre-louis.bossart@linux.dev,
-	srini@kernel.org,
-	david.rhodes@cirrus.com,
-	rf@opensource.cirrus.com,
-	lgirdwood@gmail.com,
-	broonie@kernel.org,
-	perex@perex.cz,
-	tiwai@suse.com,
-	i@seaslug.moe,
-	j@metarealtyinc.ca,
-	gregkh@linuxfoundation.org,
-	arpith99@gmail.com,
-	hverkuil+cisco@kernel.org,
-	sakari.ailus@linux.intel.com,
-	linux-arm-msm@vger.kernel.org,
-	alsa-devel@alsa-project.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 4/17] ASoC: qcom: q6routing: handle S24_3LE in routing_hw_params()
-Date: Mon, 28 Dec 2026 14:29:46 +0800
-Message-ID: <20261228062946.1814-1-riverzhou2000@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <03-audio-cover-20261228@163.com>
-References: <03-audio-cover-20261228@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=faris0x.dev header.i=@faris0x.dev header.a=rsa-sha256 header.s=resend header.b=ERhsckoE;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=DuTkf6DO
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=faris0x.dev; t=1798439529;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=OJ8zwK3tuBpxRL2EXmxzZ9uxuDEYuMW+my3l9lZ3vg0=;
+	b=ERhsckoEhCglR7TpfXl6sJ3J3D9rPgGgUml7TG0LY+WbOXbEbqLlWJ4di25yizSR
+	YFTxr15JU6fPnZoZalbL85W5evMwjWhKD5Gxvkx+nVqEkCH3bU+nMGj4+SlMRn3hQ8L
+	LIowFOt869sq+oH4IMtjd8c0LgzBc6LMWWfkLO+w=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1798439529;
+	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=OJ8zwK3tuBpxRL2EXmxzZ9uxuDEYuMW+my3l9lZ3vg0=;
+	b=DuTkf6DOn9YJpcD/Ull8QaSLfLOdHTH4FBCx2CBmz2t0ENlhUiQDyaXcsmgMJ93T
+	TmynBLlXGCWg2npH7/d2gcEx54dUKR6ySionYS2igrc/7h653vR9v8Pe1DVDM8LdutH
+	iSHaVfXYZHl7w0hBTFnmqpX0InN0IvMlfuQppb8Q=
+X-Mailer: git-send-email 2.98.0
+From: Faris Alfarhan <alfarhan@faris0x.dev>
+To: apw@canonical.com, joe@perches.com, dwaipayanray1@gmail.com, 
+	lukas.bulwahn@gmail.com
+Cc: ojeda@kernel.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] checkpatch: add warning for panicking Rust methods
+Message-ID: <010201a2bb596cea-15443d97-818f-4233-921e-960f8828a498-000000@eu-west-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 28 Dec 2026 06:32:09 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,48 +68,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X8vdATJrSCLzSA--.32873S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WryfKF48Cry8GFWfCrWDCFg_yoW8GFy7pw
-	s2krsrury3ZFyxAFyUAw1rWryfZ3s7JFyDWr1UZ3ykJ3W5uF95WF9rtF10v3y5tryrK3yx
-	Xry7Xw4FkrZ8Ga7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jSFALUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7B7e4msyAd4hjQAA3k
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.eu-west-1.DqRHLKijaGMkx+IFVMmt3hrkogvWkP5VTk8ZpHVn0s7vYsmCoNZC0Nnr6UTa5Gx8ibOeK5FaMJCOUZYPFJAJ/ULvApBQ24PbYT191wo90/nz7zwMaAjyu1+l2U50tf8zSKH+cQj37gnFZuf5mMcaehNiTgdHhbVIBDyOlCnwB/U=:1.eu-west-1.xc5b6Z4+0WlftYwtQHAHsTtsfYdZQImSOXWypZD9BdY=:AmazonSES
+X-SES-Outgoing: 2026.12.28-54.240.3.26
 
-From: Jiekai He <i@seaslug.moe>
+Rust panics currently crash the kernel, so warn about common panicking
+methods such as unwrap() and expect() in patches touching Rust files.
 
-routing_hw_params() only handles SNDRV_PCM_FORMAT_S16_LE and
-SNDRV_PCM_FORMAT_S24_LE, silently falling through default: for
-SNDRV_PCM_FORMAT_S24_3LE.
+Also teach sanitise_line() about Rust raw strings, including multiline
+ones, so calls inside string literals are not reported.
 
-When a backend inherits S24_3LE from the frontend on a cold boot
-(for example 24-bit playback over RX_CODEC_DMA_RX_0 on SM8250 /
-Lenovo TB-9707F), session->bits_per_sample stays 0 from kzalloc.
-q6routing_stream_open() passes bit_width = 0 to q6adm_open()
-(ADM_CMD_DEVICE_OPEN_V5, 0x10326), which the ADSP rejects with
-"DSP returned error[1]" and q6asm_dai_prepare fails with -EINVAL.
-
-Handle SNDRV_PCM_FORMAT_S24_3LE alongside SNDRV_PCM_FORMAT_S24_LE
-by setting session->bits_per_sample = 24.
-
-Fixes: e3a33673e845 ("ASoC: qdsp6: q6routing: Add q6routing driver")
-Signed-off-by: Jiekai He <i@seaslug.moe>
+Suggested-by: Miguel Ojeda <ojeda@kernel.org>
+Link: https://github.=
+com/Rust-for-Linux/linux/issues/1191
+Signed-off-by: Faris Alfarhan =
+<alfarhan@faris0x.dev>
 ---
- sound/soc/qcom/qdsp6/q6routing.c | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/dev-tools/checkpatch.rst |  6 =
+++++++
+ scripts/checkpatch.pl                  | 27 =
+++++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
 
-diff --git a/sound/soc/qcom/qdsp6/q6routing.c b/sound/soc/qcom/qdsp6/q6routing.c
-index d076c99f1..854cd1aca 100644
---- a/sound/soc/qcom/qdsp6/q6routing.c
-+++ b/sound/soc/qcom/qdsp6/q6routing.c
-@@ -1157,6 +1157,7 @@ static int routing_hw_params(struct snd_soc_component *component,
- 			session->bits_per_sample = 16;
- 		break;
- 	case SNDRV_PCM_FORMAT_S24_LE:
-+	case SNDRV_PCM_FORMAT_S24_3LE:
- 			session->bits_per_sample = 24;
- 		break;
- 	default:
--- 
-2.43.0
+diff --git a/Documentation/dev-tools/checkpatch.rst =
+b/Documentation/dev-tools/checkpatch.rst
+index 6139a08..b4fc333 100644
+--- a/Documentation/dev-tools/checkpatch.rst
++++ b/Documentation/dev-tools/=
+checkpatch.rst
+@@ -303,6 +303,12 @@ API usage
+=20
+     See: https://www.=
+kernel.org/doc/html/latest/process/deprecated.html#bug-and-bug-on
+=20
++  **AVOID_UNWRAP**
++    unwrap(), expect(), unwrap_err(), and expect_err()=
+ should be avoided in
++    Rust code unless absolutely unavoidable.  A Rust=
+ panic crashes the
++    kernel, so prefer proper error handling.  Calls =
+inside comments or string
++    literals, including raw strings, are ignored=
+.
++
+   **CONSIDER_KSTRTO**
+     The simple_strtol(), simple_strtoll(), =
+simple_strtoul(), and
+     simple_strtoull() functions explicitly ignore =
+overflows, which
+diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
+index 67b0e3c..58ede0f 100755
+--- a/scripts/checkpatch.pl
++++ b/scripts/checkpatch.pl
+@@ -1653,6 +1653,26 @@ sub sanitise_line {
+ 			next;
+ 		}
+=20
++		# Rust raw strings can contain quotes and span =
+multiple lines.
++		if ($sanitise_quote eq '' && $c eq '"' &&
++		    substr($line, 0, $off) =3D~ /(?:^|[^\w])(?:b|c)?r(#*)$/) {
++			$sanitise_quote =3D 'r' . $1;
++			substr($res, $off, 1, 'X');
++			next;
++		}
++		if ($sanitise_quote =3D~ /^r(#*)$/) {
++			my $closing =3D '"' . $1;
++
++			if (substr($line, $off, length($closing)) eq $closing) {
++				substr($res, $off, length($closing), 'X' x length($closing));
++				$off +=3D length($closing) - 1;
++				$sanitise_quote =3D '';
++				next;
++			}
++			substr($res, $off, 1, $c eq "\t" ? $c : 'X');
++			next;
++		}
++
+ 		# A \ in a string means ignore the next character.
+ 		if (($sanitise_quote eq "'" || $sanitise_quote eq '"') &&
+ 		    $c eq "\\") {
+@@ -3986,6 +4006,13 @@ sub process {
+ 			     "Avoid using '.L' prefixed local symbol names for denoting a range=
+ of code via 'SYM_*_START/END' annotations; see Documentation/core-api/asm-=
+annotations.rst\n" . $herecurr);
+ 		}
+=20
++# check for panicking Rust =
+methods
++		if ($realfile =3D~ /\.rs$/ &&
++		    $sline =3D~ /^\+\s*.*\.((?=
+:unwrap|expect)(?:_err)?)\s*\(/) {
++			WARN("AVOID_UNWRAP",
++			     "Avoid using '$1()' unless it is absolutely unavoidable--a Rust =
+panic crashes the kernel\n" . $herecurr);
++		}
++
+ # check we are in a valid=
+ source file C or perl if not then ignore this hunk
+ 		next if ($realfile !~ /\.(h|c|pl|dtsi|dts)$/);
+=20
+--=20
+2.98.0
 
