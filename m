@@ -1,81 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798449944;
-	b=eHoUsLghdTF/ulGgAuGbPgyr2+p7mqk4rbE/HTyslNVUoNlGLhUgH3LwzWGZ4zImasQI
-	 CLc3xJQmKRqy3B3LlABiJwf1uozAvp9wnp1ydFU1lCY7VO774ga7eT3sS/0+CcSJv1den
-	 blV/NQ/CD7Dp/uqv/AfCAafEChlOyOHtN2JnhKpeBDNxHK46sTAnmlFKwm2EuIVkBmpvW
-	 KZLgce0pWQgaDNAqE9uYgbYoJGlks1a87KL0ffN7BrsDMuxT1nhiZPMrgTt/ZiQ0cuB9R
-	 +eutSV65SKyK9IMdq8WoCw17y2h9eBZb1EDvHcInUgBRplIOfBuszs+6U53E9pKbfDA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798449944;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=JyTFvO/uUaZn9L+tsU0Ys7kjoZQxy/DFUEIZr8XuhBo=;
-	b=gcU7wy0yyJ5N7qF/RV/sJiuNulHIYxCulwj+FXB4PIXX8vN5SdsJmCgBURN9weURc4fq
-	 D2w+1luRY6nPaWZeUXmwLzky/1f6OndkBDhA5Hu7jzPCqRgaGePkBsv+30wkYRicCr4LC
-	 gD1/mUVDYJd7d/GFxRyA+Ic10iQwB0AjeS0vNW7zN0lydTM9kddrAIKV1kUDgR0S9Cf8g
-	 2zZiV7/tVcJQFsT1xOn50MtuBDjJhIZ4ICrd5prlgeRdLyb+eDcFQQ5OZ315xsJ/QfLGv
-	 KlYUxikZckTD5Ddp00F3XkvpBjXV0KEsLPZmQQXkDsZaF0eY5ROK3WdS7DKLIgSYzVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FKtgythe;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.40.90
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798449976;
+	b=WQ7B5OeUuU5AoDsNmfiBuT92WVrpaCBPaelDMyMkWJuiNTS6B3ANXvMeolBqHW9WcftQ
+	 artDQBhGSFQhbyjXp7g7uf+0HYnFx6eJHcYFiAHsWI2b54GulkpUVIUOg7yj9DeojIXW/
+	 sxWTes2vQ+Gg4DzkF0LGet2FbfjrRFeX4E//hwoekXM+xRe2mxslmSZ9al6Sk2SwcqLv7
+	 OzWFgIa5Tz5pI5YT2p5qVEBkt8BqTpzY5dQJ3RV++PiXNPDptxaFGU7mfaoWBB5WkmJA0
+	 KXAoecXnw7Z2qDm1lg9ZNOrD6+7ffMT+K+mGGqzf5m2PdeTgpiZeasozAjXTY1Crv4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449976;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=kZS/UCA0GL2QkoBirBtyNb8QnT+BGcw1LVizJDLxnXU=;
+	b=pZ6AD0oMtcMjQgCINxjc5gwjZRfPF/10rESF6rQuoZf2eNPEwJUb3fBcRApEeqozj8Bc
+	 U4KnmQHf+cOt4XhKptYa3oYxMYrqBjeQLVycv7XPJT1sRWZq5B9KkmwPd0nP1BktQg3Nh
+	 5VB/a70rVyaNi8nlcHFOlC0ixL3TPhU0rytww2m1eGAKYpqSqHiBRyS103ev4xhobQhQ8
+	 HkpAGA1VZYfFy9eszRnCCQLAnewhkvXS+mWDf9dR27q1Jd8clVptNwETx5bTB2gQOJJd4
+	 iXsnRoth1UL5desrgQ/I6a3KNJxIkcw4GwVdi7vcoIxVZwtR+YS9DeuIjvyvLwCtaZA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=heitbaum.com;
+	spf=pass smtp.mailfrom=heitbaum.com;
+	dkim=pass header.d=heitbaum.com header.i=@heitbaum.com header.a=rsa-sha256 header.s=selector1 header.b=POc3TNOr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.40.90
+Received: from SY5PR01CU010.outbound.protection.outlook.com (mail-australiaeastazon11022090.outbound.protection.outlook.com [40.107.40.90])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A8A5606A31F;
-	Mon, 28 Dec 2026 09:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A8A5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E73A7606A31F;
+	Mon, 28 Dec 2026 09:26:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E73A7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=heitbaum.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=heitbaum.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FKtgythe
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS80kpp352685;
-	Mon, 28 Dec 2026 09:25:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=JyTFvO
-	/uUaZn9L+tsU0Ys7kjoZQxy/DFUEIZr8XuhBo=; b=FKtgytheP7gJpvm9Ya6LqX
-	4jEvwMoehCeM9Whos0HXTmcasqZlln5el/iLvo1lBFEhO8EO++4rmA85h/VrSCt3
-	tZKKsNPFc3gXKs0wm8Zbq26hpxfpTigOsABcfp3WSy5tB5rPHmIx53dXqXIEn/n9
-	r09WCpNph13bdK15BE0p20lb1Uhl4JR7mQoXF8DFSRqYY+blOoXLHffrurBAXH+v
-	GKHAwyWla41lZzRHn3E3NkCBExoTUtnEne4uQGdjamJUZZRkQ//T4aDnKcO5EzIA
-	27cPzjv1ETrHAZ3VqGg0aIt4Z2N1XljRIEChvYzqvs9FFyq1UX2OfckmvGITGbmQ
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt57up0sr-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 09:25:11 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS7nbRT400257;
-	Mon, 28 Dec 2026 09:25:10 GMT
-Received: from smtprelay02.dal12v.mail.ibm.com ([172.16.1.4])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtr9w42h9-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 28 Dec 2026 09:25:10 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay02.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BS9P9mx19005968
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 28 Dec 2026 09:25:09 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id F28D858059;
-	Mon, 28 Dec 2026 09:25:08 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 97C2C5805B;
-	Mon, 28 Dec 2026 09:25:01 +0000 (GMT)
-Received: from [9.68.17.252] (unknown [9.68.17.252])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 28 Dec 2026 09:25:01 +0000 (GMT)
-Message-ID: <742cee57-2622-4ea8-9f89-d034bef238b0@linux.ibm.com>
-Date: Mon, 28 Dec 2026 10:25:00 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=heitbaum.com header.i=@heitbaum.com header.a=rsa-sha256 header.s=selector1 header.b=POc3TNOr
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RgfrGS9T3T+f0gYBK49x331sl2kuyhq9MD+MMa9SmUCep0rezke9350W4wVMmqYT/E6LjDe3zPdw86mR5oECFQQY66H0+iIXvZhCg+Pbtsjg1TtrBPnPAf6jfu/PCBf/5K2PEJXQFHYp5Lp1NHguXLFmZ3wbNuUfubg44J1sltZoGcixAEMG4B/RjuuL2ebjqVl1Pc36w2rEjcI3UF7IdBoE2JKRHN5HcEUS0wGJuRp1Kz8oZNepCrXBaviYD6tHsS3l6wLqY0ei7S6GLOh9J+lszuE4/PjwULRbuOCxLNhRYA88bj48MnVqoJJ5OOPpfcm8/bYnwfrf+6ajQ3i6hA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kZS/UCA0GL2QkoBirBtyNb8QnT+BGcw1LVizJDLxnXU=;
+ b=P8ktiQNJVazJF6A5Bo7B9JzdQiQVzs57dfJTWtH9RLHo4YGJ5tgM5aajpXCDpDbMNQt51uFWoPv2nYycZUtrwoKaqmfzDwaFceKyK2p3RJvLHzZe6CqLFxzfmCxslj/hDBKE7c/tDdk1mn6iq5bY6yN84S6U3bKTpeOnLKqNDIrO09hHWrnfRW1KxVeOAaHPPBwfAgvsfRZ6VfIVuZsfA7HxjvOfa3lK6soGXEKqNG+6im/kkxMDXCsprrdyjrejydkN/iAZQ3ia76RgYBBE/tuPU9cOHYUHIltQnuTOLUKVM+yf5aVvA5NDOaJGX7IaKPloekY0TkAnYg9ITB7HhQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=heitbaum.com; dmarc=pass action=none header.from=heitbaum.com;
+ dkim=pass header.d=heitbaum.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=heitbaum.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kZS/UCA0GL2QkoBirBtyNb8QnT+BGcw1LVizJDLxnXU=;
+ b=POc3TNOrj7ZH29eLEmbgspXol4aVhdMuRTMUkvI965auYiPimz26nmQL7yuXfjqYS7nHd0bSDUkYc3zkMKV+ypCJPXt8qqlULPT64sdak2kKzpyOHuOWNZijY6whTRUlVEFoRS4XJbHeaAeHTIX2w+W13RT9ODLDdhSdb0opNfrVH3/VaUx2oqSI8mzqJF/JJNDjlDcvXiAn1pIXYTNn3zMEYGNgPSYiHCwCmr6lfi1eVPibxR86jGjwqtibNP6yi8isRZJy3J3JHqBGK/OyF+MTi5/jR1o4tUY3yNZ5iMDpWhx+0ZdCzFVkqgO+FQ/J/uDpmq+XGbZtaAGWS9euvQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=heitbaum.com;
+Received: from SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM (2603:10c6:10:369::12)
+ by ME5P282MB440030.AUSP282.PROD.OUTLOOK.COM (2603:10c6:220:29d::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 09:26:11 +0000
+Received: from SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
+ ([fe80::5187:184f:1cc4:9777]) by SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
+ ([fe80::5187:184f:1cc4:9777%3]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 09:26:10 +0000
+From: Rudi Heitbaum <rudi@heitbaum.com>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Rudi Heitbaum <rudi@heitbaum.com>
+Subject: [PATCH] arm64: dts: rockchip: add an overlay for the ROCK Pi N10 bluetooth
+Date: Mon, 28 Dec 2026 20:25:51 +1100
+Message-ID: <20261228092551.8527-1-rudi@heitbaum.com>
+X-Mailer: git-send-email 2.55.0.windows.5
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MEWP282CA0206.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:220:1da::6) To SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:369::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,234 +100,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/6] virt: steal_governor: restart sampling immediately
- after CPU hotplug
-To: Yury Norov <ynorov@nvidia.com>, Peter Zijlstra <peterz@infradead.org>,
-        Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
-        Juri Lelli <juri.lelli@redhat.com>,
-        Vincent Guittot <vincent.guittot@linaro.org>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Yury Norov <yury.norov@gmail.com>,
-        "Rafael J. Wysocki"
- <rafael@kernel.org>,
-        Alexander Gordeev <agordeev@linux.ibm.com>,
-        Andrea Righi <arighi@nvidia.com>, Ben Segall <bsegall@google.com>,
-        Christian Borntraeger <borntraeger@linux.ibm.com>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Dietmar Eggemann <dietmar.eggemann@arm.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Heiko Carstens <hca@linux.ibm.com>,
-        Ilya Leoshkevich <iii@linux.ibm.com>, Johan Hovold <johan@kernel.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        K Prateek Nayak <kprateek.nayak@amd.com>,
-        Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-        Mel Gorman <mgorman@suse.de>, Randy Dunlap <rdunlap@infradead.org>,
-        Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Steven Rostedt
- <rostedt@goodmis.org>,
-        Sven Schnelle <svens@linux.ibm.com>,
-        Valentin Schneider <vschneid@redhat.com>,
-        Vasily Gorbik <gor@linux.ibm.com>, linux-kernel@vger.kernel.org,
-        linux-doc@vger.kernel.org, driver-core@lists.linux.dev,
-        linux-s390@vger.kernel.org, sashiko-bot@kernel.org
-References: <20261215022449.1757605-1-ynorov@nvidia.com>
- <20261215022449.1757605-6-ynorov@nvidia.com>
-Content-Language: en-US
-From: Mete Durlu <meted@linux.ibm.com>
-In-Reply-To: <20261215022449.1757605-6-ynorov@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: z_hCLJCQximfG3cA3edBuGU-xARKtmaV
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAzNCBTYWx0ZWRfX08WuTbIlrfKa
- FLao1P2XUUn6jOXJOYQXFqfUnqfh53Fx/z+Msc9SVd44dTSogvpUrgQxnXfsShv+h60dP6BSjB8
- CcMnXMbiZ8wbu7dGHK0eBGvSg+u5EUU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAzNCBTYWx0ZWRfXyeLGh8yN6Vyo
- 5W+m0k2aTmGeMc9as4IEAKZlr6u5A7kmuApZIyp7cJScpkXXdcJCSDuToHdRgbjxLQVCBhWRF+O
- NOuQnoP4wcX2JDUHvIX2158QBX+41pIkbtKmUt3LUtOCUIjWzDAZfkPgxwZl6B7ITn/TlJaYz6Z
- +7RVadtkChvompFk03tyH90tfj273H/8MCpN92AwfU6KR5z1PmzmbPAUS1U3ZxCW0lnyVpJcqaL
- 3IhItjwjnMGTLLodaHuOSpfnA5OBaE2yEnX5xMayctIjEHuPOGhqrDRqQHs9yOdZ6qZugwV9dmC
- FA7C/L5Ctog6pLYeLRyfcHkUHZqR+V3T9GXQ8WRvM5wVGhbGyIHZhocqj3dJ9KTZWP0Ny4rdUuf
- 5qoJPpHAdwykmJ5GEalMKl+4nt83AMblcw3c5Foh0oE6o1ho1o7vWmfotK9uGJaNXNzivJ4xbLE
- Af5FsdDO0ueSV/2QycQ==
-X-Authority-Analysis: v=2.4 cv=bvTZl0ai c=1 sm=1 tr=0 ts=6b322af7 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=Ikd4Dj_1AAAA:8
- a=VnNF1IyMAAAA:8 a=0HZJD8Sdi3QcteILL10A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: wByS08f-k0mvDI8tmbHklUHWMe7mmEo4
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 suspectscore=0 adultscore=0 impostorscore=0
- spamscore=0 clxscore=1015 malwarescore=0 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280034
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SY1P282MB6587:EE_|ME5P282MB440030:EE_
+X-MS-Office365-Filtering-Correlation-Id: c198eb30-997f-4304-9101-08df64c49c3d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|261223233116899003|376014|366016|1800799024|56012099006|3023799007|18002099003|261102123227099003|261026121527099003|261021121427099003|261022113327099003|261022075727099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	N8niw0JPm/3Y64bQygTGwNfGkvWVqkX3bUI6jygBJyifn+tNyUXI8p6N0praOs4Vi+GLkft8Q2r6gVK47AODtBHKf52J+MJxCULA+LZbV9l3ra/JVgZe5x08U/P+Q1423v4aGxI51MAGMJMIhYSznNvvEZ8rbPIqEf0V8cijhz0N/efMdl/lqcR1un5e8wUOmz3PifGX9NS15dOcUaugw3HlvjdyuegRj/FDiVEjGkctSSqhv9PImXFTUG0IV2Srg6AFiGVeVx5RhBkb0XLXOpEqqqxAl/JQhwMkgrCHGDq/MwTxIxflvXpxOgr0tzRmyLJYQ/gZ54bwCMRByMcLC4wQkvz8rk11P8Y5BR90CYlShgmowkX/FHVLLbZGVyIBoOk3hUj1z3awpm/BRm+A0m41+QlxUH2gyyE/K0tvUGChFzfOKIpC1dnjNa5rp6//ESL7hVp5ZO4CIDA7VMsWNnEZVCwQ9uvNqmZLIxGGXm437duDI+zPrrHAWPBlP0qNtTX8XXeVPgIlzIthWH/GhrW02Zi1Y1VMAyeKo5AFF2afwjA74mX0OMXesDgM+37IUSSoIw2CWGV5kD/bHtXxUbOeuvw+sao5TShLMntlIn0HFFV1KP0WOZQQMA71uoFKnUNAe6iuF3hiMAp+nZE9AQasgNIzOBIawwcUMFfju9Q=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(261223233116899003)(376014)(366016)(1800799024)(56012099006)(3023799007)(18002099003)(261102123227099003)(261026121527099003)(261021121427099003)(261022113327099003)(261022075727099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?tQZdE6RH6JbGZteX/5uynmLtNdWxkFPufCIu961NJ4O+t6xMw9EWBQaT8vq2?=
+ =?us-ascii?Q?k3T+6JCL4JbNHG83YpFGL9WPIDI8EzV1DhJ8TgEpcjx8UmlrDsn25MluN6ci?=
+ =?us-ascii?Q?gPBpkkDvRZ31s0Ky7aQfxOtlzBv6jPDfCPQyftZwBeIpt4onZtnJKE7Wx1T0?=
+ =?us-ascii?Q?6KXv72WRIpmG2ElPeFJ7gf1vW2wqkmvMEoCTZmkcLUh9y9eGA2YUYyLx2Bnr?=
+ =?us-ascii?Q?GbNqfJJo/EXI3OqccYocVy9ofhvRyEuKdU8ChBmMUpfweSzQxWRLz+mxpGQt?=
+ =?us-ascii?Q?8cnJEqpd/UWqc61v5zZjI4g1xStCx7pz40tv2ENYNVJQjBuHiItO+QJ05VqC?=
+ =?us-ascii?Q?NBcJ63RUExW1hf/Vk9xB91Oircoz6Tr1l4cXNEpfYBM+Enb4OsQ0riFFrNTz?=
+ =?us-ascii?Q?HLRjAbVmPnWDAkY2hj+IC6+pPZcLCb1FLhWo963Gnf87eGmL1rz6UVbVKIPn?=
+ =?us-ascii?Q?3cVGcHub/pGP7wAioYiXHO+IN4yz/spwJ9SS6kYi8NXNSum2JfcftuJpQlgM?=
+ =?us-ascii?Q?thPH7UB93fzuKERvWIKRkAJ09hF6ojNQcmVizjkese5BcY1b/yDCkfPd2it/?=
+ =?us-ascii?Q?FDZ9M8Rpi9BOHQnCPtGA8BtgUH2fVeYBcQRNvF/7MKoav48EN+oOZlwrga4F?=
+ =?us-ascii?Q?hqi3/koT/oqySoC9fbq7ckO+YtlTSlyRgvDVTnAKTxAysUgI3yr6sBJPodWd?=
+ =?us-ascii?Q?IhzrrifsbvgFmb/nrRmYilJjV5cbg95aghS93vH8EV6ipZFx9noczj28BClG?=
+ =?us-ascii?Q?zlXVLrRnFIOWfIu6rF+WNM7FHekActyMOukqvjcS/aLrnUyfmCbv/JJN26Va?=
+ =?us-ascii?Q?X4dtsocXXtu84KQ8vAU4U2DDK7bfRym53yK94TjybABBdLCqMcvlCL2LyG3E?=
+ =?us-ascii?Q?24ZZfDaN2I5f6RIvb1ftWUmTRzDXzhlPXGIsSzss+t8otUMo3ts46ERZxKgT?=
+ =?us-ascii?Q?zK1wh6N+txOI1+sypG8ubpoqNvgD2mR6cDUf3XcQHz3nWaoxgSAKcS0imuLr?=
+ =?us-ascii?Q?6MFutvabBChDJ3uVjgk13lv8WIu/2KF+u1l4V0w0XaNoSRPy+BklgM5uC2jg?=
+ =?us-ascii?Q?DuTU9HvXiuHOH6kVGk7Dxznn918upvtKmraU0tiGjOib9oO7hHbbo5uCW1+Q?=
+ =?us-ascii?Q?pdF7K+VmM6CcHOHbVpXcg60m79qPjg/7ivAv0oxXL81aIdfrkVCEacmOFYNg?=
+ =?us-ascii?Q?etePVEeDIDI/zZLXylJxXsZOr/kyDpOZcXZBsIQaxA+y2luAOfaHwXZW1/5i?=
+ =?us-ascii?Q?MkBNuJ/5J6EVUpSQoEHM8a0s++P3QXY3Puo/JtH8yUaIQVpvRs+mwglMlGpW?=
+ =?us-ascii?Q?qIZUiuvLj7vYwa5vhSNSoiC6YcqHpCzGP8eJ2wT4eY9zx0X9DzuEZx18SRPx?=
+ =?us-ascii?Q?yj8WnWOB5aMg0ew2ZVZrfURP8co0NDYEDUYteOW4qjKae3UCnZk2wT3l1LUB?=
+ =?us-ascii?Q?ne81iQlNKFYWNFTjY4SHj8ckV8yJEaSYKZEJ1p3vcfJzR8mkjkElD5lCnUO4?=
+ =?us-ascii?Q?lyB8y7lAheNZjn1iwCM23zDY96Sp+tzEuTxBZCp/t9xXO6WfwyiKFD0w4a6A?=
+ =?us-ascii?Q?B1kkRC/bjB200z6D6EtS3SytyWlTGd4niVn8MnlLuK5tyMHhGvbNkVN1lynh?=
+ =?us-ascii?Q?rInqaHjH2MDjFFEY1ytWdIclbsi7pURDkdPUhRHenGPk4KW6WbFwxVIfbOMs?=
+ =?us-ascii?Q?aHvO6Haw/getQDq1GuroA302qIFeWG8tPGbu6Nu17hpbqP+A?=
+X-OriginatorOrg: heitbaum.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c198eb30-997f-4304-9101-08df64c49c3d
+X-MS-Exchange-CrossTenant-AuthSource: SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 09:26:10.8564
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 35ffebb5-7282-4da6-8519-efab29b0108e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nTUTTd9ucNoBeOoJ3VStf7jkE0N4Z97Rb1gD9cmxq1OAmT7Tn66xBI++tMYmBXSo/OPdzvy5Xa90RB40ZTX33Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ME5P282MB440030
 
-On 15/12/2026 03:24, Yury Norov wrote:
-> CPU hotplug between samples can distort the calculated steal ratio because
-> the governor divides accumulated steal time by the current active CPU
-> count, even when that count changed during the sampling interval.
-> 
-> Checking num_active_cpus() doesn't account for cases where CPUs go online
-> and offline such that the total number of active CPUs doesn't change. So,
-> implement the sampling restart on hotplug event.
-> 
-> Drop "stopping" from the error messages. The worker returns without
-> requeueing itself, but a later CPU hotplug event can queue it again
-> and restart sampling.
-> 
-> On my VM with four or eight vCPUs, steal normally hovers around 3%.
-> Offlining half the vCPUs repeatedly triggered the governor.
-> 
-> For example, assume a constant 3% steal rate on each CPU, with four active
-> CPUs for 900ms followed by two active CPUs for 100ms. The accumulated
-> steal time is:
-> 
->      4 * 900ms * 3% + 2 * 100ms * 3% = 108ms + 6ms = 114ms
-> 
-> The elapsed time is 1000ms. Using the final count of two active CPUs, the
-> governor calculates:
-> 
->      114ms / (2 * 1000ms) = 5.7%
-> 
-> This exceeds the default 5% high threshold, even though the actual steal
-> rate stayed at 3%. Using the CPU counts over the whole interval gives:
-> 
->      114ms / (4 * 900ms + 2 * 100ms) = 3%
-> 
-> To reproduce this, pin four busy vCPUs of a QEMU/KVM guest to separate
-> host CPUs and run a competing task on each host CPU for 3.4ms every
-> 100ms. Offline two vCPUs about 850ms into a one-second sampling
-> interval.
-> 
-> The following table shows the steal ratio calculated by the original
-> governor (Current), the ratio weighted by the time each CPU was active
-> (True), and the first complete sample after hotplug with the fix applied:
-> 
-> 	Current   True   This fix
->    1.	   5.98   3.24       3.42
->    2.	   6.01   3.32       3.52
->    3.	   6.40   3.46       3.31
->    4.	   6.11   3.35       3.27
->    5.	   6.34   3.43       3.42
-> 
-> The original governor dropped one of the two remaining preferred CPUs
-> in all five runs. With the fix applied, both remained preferred.
-> 
-> Fixes: 27d47ebce4d6 ("virt/steal_governor: Implement steal_governor policy loop")
-> Signed-off-by: Yury Norov <ynorov@nvidia.com>
-> ---
->   drivers/virt/steal_governor.c | 41 ++++++++++++++++++++++++++++++-----
->   1 file changed, 36 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
-> index 311bd1ea0f20..3d35b242c863 100644
-> --- a/drivers/virt/steal_governor.c
-> +++ b/drivers/virt/steal_governor.c
-> @@ -14,6 +14,7 @@
->   #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
->   
->   #include <linux/cleanup.h>
-> +#include <linux/cpuhotplug.h>
->   #include <linux/cpuhplock.h>
->   #include <linux/cpumask.h>
->   #include <linux/init.h>
-> @@ -41,6 +42,8 @@ struct steal_governor {
->   	unsigned long		delay;
->   	unsigned int		high_threshold;
->   	unsigned int		low_threshold;
-> +	int			hp_state;
-> +	bool			sample_invalidated;
->   	struct delayed_work	work;
->   };
->   
-> @@ -196,12 +199,12 @@ static bool preferred_cpus_valid(void)
->   	lockdep_assert_cpus_held();
->   
->   	if (cpumask_empty(cpu_preferred_mask)) {
-> -		pr_err("empty preferred mask. stopping\n");
-> +		pr_err("empty preferred mask\n");
->   		return false;
->   	}
->   
->   	if (!cpumask_subset(cpu_preferred_mask, cpu_active_mask)) {
-> -		pr_err("preferred: %*pbl is not subset of active: %*pbl, stopping\n",
-> +		pr_err("preferred: %*pbl is not a subset of active: %*pbl\n",
->   		       cpumask_pr_args(cpu_preferred_mask),
->   		       cpumask_pr_args(cpu_active_mask));
->   		return false;
-> @@ -210,6 +213,13 @@ static bool preferred_cpus_valid(void)
->   	return true;
->   }
->   
-> +static int hotplug_callback(unsigned int cpu)
-^
+The M.2 E-key socket on the Dalang carrier takes an optional wireless
+module. With the Radxa A3 (AMPAK AP6398S, BCM4359C0) fitted, the wifi side
+on sdio0 enumerates by itself, but the bluetooth side on uart0 is a serdev
+device and has to be described.
 
-Would it make sense to use a more descriptive and unique
-name for the hotplug callback?
-Something with "steal_governor_" prefix maybe?
+The module is an option, so describe it in an overlay: the uart0 RTS pin
+the socket routes to E-key pin 38, the RTC clkout that feeds the module's
+32.768 kHz LPO on pin 52, and the control lines, which reach the socket
+through the som:
 
-> +{
-> +	sg_ctx.sample_invalidated = true;
-> +	mod_delayed_work(system_percpu_wq, &sg_ctx.work, 0);
-> +	return 0;
-> +}
-> +
->   static void steal_governor_loop(struct work_struct *work)
->   {
->   	u64 curr_steal, delta_steal, delta_ns, steal_ratio;
-> @@ -225,6 +235,11 @@ static void steal_governor_loop(struct work_struct *work)
->   	sg_ctx.steal = curr_steal;
->   	sg_ctx.time = now;
->   
-> +	if (sg_ctx.sample_invalidated) {
-> +		sg_ctx.sample_invalidated = false;
-> +		goto requeue_work;
-> +	}
-> +
->   	/*
->   	 * steal_ratio = (delta_steal * 100*100)/(delta_ns * num_cpus())
->   	 * To avoid possible overflow, divide the denominator early.
-> @@ -246,11 +261,14 @@ static void steal_governor_loop(struct work_struct *work)
->   		return;
->   	}
->   
-> -	schedule_delayed_work(&sg_ctx.work, sg_ctx.delay);
-> +requeue_work:
-> +	mod_delayed_work(system_percpu_wq, &sg_ctx.work, sg_ctx.delay);
->   }
->   
->   static int __init steal_governor_init(void)
->   {
-> +	int ret;
-> +
->   #ifdef CONFIG_XEN
->   	if (xen_initial_domain()) {
->   		pr_err("Cannot load in Xen Dom0 (Host OS). Driver is for guests only.\n");
-> @@ -265,8 +283,20 @@ static int __init steal_governor_init(void)
->   	}
->   
->   	INIT_DELAYED_WORK(&sg_ctx.work, steal_governor_loop);
-> -	sg_ctx.steal = get_system_steal_time();
-> -	sg_ctx.time = ktime_get();
-> +	/* Lock to prevent unobserved hotplug event during setup. */
-> +	scoped_guard(cpus_read_lock) {
-> +		sg_ctx.steal = get_system_steal_time();
-> +		sg_ctx.time = ktime_get();
-> +		sg_ctx.sample_invalidated = false;
-> +		ret = cpuhp_setup_state_nocalls_cpuslocked(CPUHP_AP_ONLINE_DYN,
-> +							 "virt/steal_governor:online",
-> +							 hotplug_callback,
-> +							 hotplug_callback);
+  BT_REG_ON  gpio2 RK_PD4  shutdown-gpios
+  BT_WAKE    gpio2 RK_PD2  device-wakeup-gpios
+  BT_HOST    gpio0 RK_PA5  host-wakeup interrupt
 
-^
-checkpatch.pl warns for alignment with parentheses here.
+Values read from the vendor device tree's bluetooth-platdata node.
+hci_bcm has no bcm4359 compatible, so use the generic brcm,bcm4329-bt.
 
-With or without addressing the comments above,
+Signed-off-by: Rudi Heitbaum <rudi@heitbaum.com>
+---
+ arch/arm64/boot/dts/rockchip/Makefile         |  5 ++
+ .../rk3399pro-rock-pi-n10-ap6398s.dtso        | 46 +++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10-ap6398s.dtso
 
-Reviewed-by: Mete Durlu <meted@linux.ibm.com>
+diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
+index 175c788e698a..40f8a75f5f41 100644
+--- a/arch/arm64/boot/dts/rockchip/Makefile
++++ b/arch/arm64/boot/dts/rockchip/Makefile
+@@ -92,6 +92,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-rockpro64-screen.dtbo
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-sapphire.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-sapphire-excavator.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-vicharak-vaaman.dtb
++dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399pro-rock-pi-n10-ap6398s.dtbo
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399pro-rock-pi-n10.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3528-armsom-sige1.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3528-hinlink-h28k.dtb
+@@ -309,6 +310,10 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-rockpro64-v2-screen.dtb
+ rk3399-rockpro64-v2-screen-dtbs := rk3399-rockpro64-v2.dtb \
+ 	rk3399-rockpro64-screen.dtbo
+ 
++dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399pro-rock-pi-n10-ap6398s.dtb
++rk3399pro-rock-pi-n10-ap6398s-dtbs := rk3399pro-rock-pi-n10.dtb \
++	rk3399pro-rock-pi-n10-ap6398s.dtbo
++
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-qnap-ts133-pcb-13.dtb
+ rk3566-qnap-ts133-pcb-13-dtbs := rk3566-qnap-ts133.dtb \
+ 	rk3566-qnap-ts133-pcb-13.dtbo
+diff --git a/arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10-ap6398s.dtso b/arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10-ap6398s.dtso
+new file mode 100644
+index 000000000000..8da2fe1af3ed
+--- /dev/null
++++ b/arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10-ap6398s.dtso
+@@ -0,0 +1,46 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * DT-overlay for the AMPAK AP6398S wifi/bluetooth module in the M.2 E-key
++ * socket of the Radxa ROCK Pi N10. The wifi side on sdio0 enumerates by
++ * itself; this describes the bluetooth side on uart0.
++ */
++
++/dts-v1/;
++/plugin/;
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++#include <dt-bindings/pinctrl/rockchip.h>
++
++&pinctrl {
++	bluetooth {
++		bt_enable_h: bt-enable-h {
++			rockchip,pins = <2 RK_PD4 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		bt_host_wake_l: bt-host-wake-l {
++			rockchip,pins = <0 RK_PA5 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		bt_wake_l: bt-wake-l {
++			rockchip,pins = <2 RK_PD2 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++};
++
++&uart0 {
++	pinctrl-0 = <&uart0_xfer &uart0_cts &uart0_rts>;
++
++	bluetooth {
++		compatible = "brcm,bcm4329-bt";
++		clocks = <&hym8563>;
++		clock-names = "lpo";
++		device-wakeup-gpios = <&gpio2 RK_PD2 GPIO_ACTIVE_HIGH>;
++		interrupt-names = "host-wakeup";
++		interrupt-parent = <&gpio0>;
++		interrupts = <RK_PA5 IRQ_TYPE_LEVEL_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&bt_enable_h &bt_host_wake_l &bt_wake_l>;
++		shutdown-gpios = <&gpio2 RK_PD4 GPIO_ACTIVE_HIGH>;
++	};
++};
+
+base-commit: b26739a0015c6bf48c488be6965c86b4ae0e95b9
+-- 
+2.53.0
+
