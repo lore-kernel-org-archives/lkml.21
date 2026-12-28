@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469969;
-	b=RIfT5lJhjjtT+DSVubHVTOwUlcWl10VkHhVUjuAzXCZKyUNl4bXXqZObEiO/MVZ7fSeL
-	 VQ1ZNbX2bXYVOwX4c59bFUt5RgUmcAFTs68r6hwZ5XXeJLBK6QgkxZ0Hc+Cy8Mtp4/oTH
-	 STsfm1bWunICqbtql351m6RY7GJOLdqu2Ly6XML2lw5f9ak544aqoEq809u3fklacgx6V
-	 ewferOBgPipvyMH5vtqDKrUpFqu2GpxTdiBJO4DDWgIq5Vt90cLrns4m0No9EbkoSl9Cu
-	 VOZcAn8GzWlR7JmSfUXCp3CoyBmzqZ+UELShPAAJO93cFCPnsXfWjvPgckilI+0E2gQ==
+	t=1798470038;
+	b=kJ6PYpDPyf1Sr+dYYXALkzLJ/6BQ/YrihMrdld7Ui2f9+MZAjlPBybeqrbTybudZ3irJ
+	 RM0Qcmo+Adf5DvNNZdEUVIWtkzRYZ/L1G+ml8eAGRF7fnp7+NIxHkWa1AdQrEfZDACUvq
+	 JQUW9Q8+1ybvbA4Hb6slSg331AzKOHRG/RP2OWzEWuOeD8vTm+QFi8829G8z4x9dPNzp4
+	 z8+YorV82UTfZUWUJTr70N4/BZL+9LAE+c43FKsgAE1Zyr2WotbA4bR5lCxLkH6eDy0A+
+	 qPzFlgXPxe9ubzGHTJyMxc0RYmPLHUcHlwY45g1GKsvDuc4uDQvzb5ujScPIRUTey0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469969;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vBDKyezxd7ab97CJbhwvaJhvntsCp5Dd9kopK5FZ9qc=;
-	b=sGvxJGC5L7hSuE71f8NGe4ki9VRyfip3KX4CnBZzDZqx3ZS7H7UjkinEcqxyxc+JJucy
-	 MYD07xj+pBo6kuzM7IPjKaMPqQqPUIvUJp0tsPJ0N49IhhLKheysqPaAiCcAJ+eJPHLxm
-	 ULH9MG1cxIMMim0auFthSRcT5C0ff5AI+TJuKsiKtW0/AMTTT7IGouaSuxsr3KrGA4jPe
-	 9tJqeTSIHkFuwfW72+zpXjk6BoeWDAXJ2ob5O9rfswT6pVYBS7MYFV+5+G6b6+YXeA6nK
-	 60RAPUCdRKGE+nOk0wntfjAVwtm/13JeQqm5miofAA7wgKz1kt+XzWNtBWz0ZA1s+rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470038;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=ZWLFuu4aZLP6c++ZWiyso0iNzrVN4f3ZYjFKoUD9NWSBJ8vuXhtD0LEzH7PznYJI3z3/
+	 ikroYqLzOOUKdBk60ptTYhXVwGDPFoknq5kMUkty87g2tHO/uqlD7Pwm/ziMlbSR5bsut
+	 yC2d0mP79Kzi4dKBkxs1Th6LLPNxvxesYvFACw3tVKHzD9d80chTspo20FM2vbacTLK45
+	 37nVL7N7CnDWtm+Ft0w/YS5DEoID1BGfMVJcP71y6/De0xQQOWmb3gS+5PBUoh4caY8Td
+	 T2yU3h2+zdNERa3rk3AXw/7YaEQYQiz5/IttRk5bRhGZEM9+BHvpndkf8NEFwo0d30w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXENwg8d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpBUIEun;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 047F1606A31F;
-	Mon, 28 Dec 2026 14:59:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACB6606A685;
+	Mon, 28 Dec 2026 15:00:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXENwg8d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F4881F000E7;
-	Mon, 28 Dec 2026 14:59:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpBUIEun
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 345831F000DA;
+	Mon, 28 Dec 2026 15:00:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469968;
-	bh=vBDKyezxd7ab97CJbhwvaJhvntsCp5Dd9kopK5FZ9qc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fXENwg8dNuRsmP0NjAnN1p5iq/Sem6VIQzXyr7+yjyFlSjJXroohsx7OmCmmA3xp9
-	 5oL8cocol2JuYDnaJGlQKLJQbn2pt2fKk84a6A8di0tuntizFT42T0x0AFGYCAirh2
-	 ce/jI0CYLYcp1uv2rKWENuU3o83itKpu1PzRFmJz5TlOHUgZqjpsvigmwaPVcRVa84
-	 KM838hH8hscFTfwO8P2piK7BKUMMtbzlwoCnY39AojF0cXc+qewD71/jHTRtzcorOA
-	 h4AbE1VTdnmIJ+ZSwDvn+cX3VZDqMmzVGB2T8yS7GKgUmVFtRumzlW7h9iRMx3sFn8
-	 chZSbw03V9C+Q==
-Date: Mon, 28 Dec 2026 08:59:26 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>, devicetree@vger.kernel.org,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Peter Griffin <peter.griffin@linaro.org>,
-	linux-samsung-soc@vger.kernel.org
-Subject: Re: [PATCH] dt-bindings: arm: samsung: Document preferred naming
- convention for compatibles
-Message-ID: <179846996619.4182155.3707141271250993235.robh@kernel.org>
-References: <20261225090624.37619-2-krzysztof.kozlowski@oss.qualcomm.com>
+	s=k20260515; t=1798470037;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DpBUIEunk4FVh1nyq3x11o9QQbESlQ2Y/K/JO4fPz2ojDEqX/6jpwJCFJ5oC3zYw1
+	 eRSYH5pD3x8v6tCHwfWCM/iMyZ3av3saLjrcKZcTedo/lcU/BO7qCsEuc6OvocZr94
+	 QP29IveWlSp6RIs+HObAMxuXqUca4D9p0BfOwmSRg43bZJemPygnQomVYQ2RW262jx
+	 iH8CqazKy5oEvpsgwjv36DvFQ+xvpLmg5ZAVqqKyyHE5C9bWHJK8vsfWK9yyW4m8bo
+	 jCVd+C3lkum/hUES5jQfF3T7WWtvlOuoI7Ni0fNgpXs+MgXZkjHLy+jHa5DTkRngSR
+	 lFlCtl+qiV3dg==
+From: netdev-bot+sinfo@kernel.org
+To: Atharva Vartak <atharva.a.vartak@gmail.com>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH ipsec v2 0/2] xfrm: fix UAF in xfrm_dev_resume() during
+ async ESP crypto
+Date: Mon, 28 Dec 2026 15:00:36 +0000
+Message-ID: <179847003672.3287.17123904439544338194@kernel.org>
+In-Reply-To: <20261228145737.204161-1-atharva.a.vartak@gmail.com>
+References: <20261228145737.204161-1-atharva.a.vartak@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,36 +66,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261225090624.37619-2-krzysztof.kozlowski@oss.qualcomm.com>
 
+Hi!
 
-On Fri, 25 Dec 2026 10:06:25 +0100, Krzysztof Kozlowski wrote:
-> Samsung changed naming of Exynos chips around 2020 and SoCs released after
-> that have marketing name which does not match product ID register in
-> ChipID.  A few chipsets were accepted with such marketing name for the
-> compatible (e.g. Exynos850 reporting S5E3830), however preference for
-> new devices being upstreamed is to use compatible derived from the
-> product ID.
-> 
-> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> 
-> ---
-> 
-> We had different opinions and different choices recently. See also
-> discussion at:
-> https://lore.kernel.org/all/CADrjBPp+fyNoPdix6=Wp4cDCRFq2Mui8NS6WENejcHn+H1M-jA@mail.gmail.com/
-> 
-> Latest accepted SoC was by product ID name Exynos8855 (marketing:
-> Exynos1580), so shall we continue this?
-> 
-> Currently upstreamed is:
-> https://lore.kernel.org/all/179818892435.33409.7695376578219695679.b4-reply@b4/
-> ---
->  .../devicetree/bindings/arm/samsung/samsung-boards.yaml    | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
