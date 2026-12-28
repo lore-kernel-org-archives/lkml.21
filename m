@@ -1,57 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798420718;
-	b=mJSvXvn36/+FWHoxHqvc2LRHzE487W3V0/WFXKkuB54efbwKGjycnZTGl0b2eclhhVjp
-	 dDE1WaTVDGQyF4k3A0t2vEf/vOONmtcnIcbL6d64lq7fqAcSn/a+1+WHM6Mvz0IIdEbME
-	 FtZuYjO4dUD3MQbh4S6pumgWNKISCPE79E5Ib6jbbWaVzxWIERXWvuFyhxpZGTu+G8Kfj
-	 G97GkoG/em5gsPnZV7koVdlT/AUnSzx2AOFooC6ymWsTOW3UgupOUgMY17hrQHgv9V5K7
-	 nFgFY2W1BM63Aocnvqe3/Zk+M3MNmF6qqFKdW1aiTnCfWm965fMHACFmnLgMOr2upZw==
+	t=1798420783;
+	b=pcnlLlG6eIpfTEF86gH3Zwj5IR3cGTQnjPOoGQwytHWM2+MvD9jnYbf6l83+LDP/eIX4
+	 KxIvLmDWqyVIB1ws0YMdMFE+mgrNOLgHLr6Vh/U4hx0BiXZQbNksZTO+NsYHZUczQm8IA
+	 uHtg84kZxnpI2pfw3ShFCCTyDBPugQSPu+6sBYAf1+Yuss3A2qkkLDoMqqg906YOnOz6u
+	 rUzEa/zP2p/UmsmxqDTZN12c9DGrXkWgFCR7/T78g3RMcJ7OVkwKPod+KxDsAsnl1dN/E
+	 GpXpCjwC2sp3aAPjgi6/ixCzYr1tWe9KuKrgOg2FEImWFR3S2/eP0bTkBVEfapd4klA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798420718;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-FangMail-Miltered:X-FangMail-Envelope:X-FangMail-Bounce-Flag:
-	 X-FangMail-Outinfo:X-CLEAN:Message-Id:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=cZASyI35/6g4xYTmm4IVHTAPjX1aSo0jJ7nrAW8ZzIU=;
-	b=mf1h1SokeQFoQFkPQWNBns6+I62PP0ebPZvFX6eNPquRw5CXah2mYF1NbFrMbUqBCHcy
-	 oDuhWa0QwhyuyPH5ldSxy0Ka9WBccj/frm5oYS/D0kBmcc+9Jke5oPKTZyhVrNP2F8eqd
-	 59YxCUEeUEnuWF9Pzb/WsN+qS+7HFHb/hSEZpL56HGpBur+XwQnWUVHnyj3qYZRpRmqby
-	 D4N7zIAtuVz1S0Karl2maG3R9xPVQ22gQDSwV7LdyRVoErVBLBRXms04zu/pAqY5B/1fM
-	 Ep32IJ0RvmW9Z1Dq4XFbL1UKXmJs5zA+cqsUKi24ekWvMSXjZteVPC9D5XtKraX2oWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798420783;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=+xV2hdUCdkqjLyUYjb+RwC6phrPj0skP19Xm8Hllesc=;
+	b=tKsJ23L1FLjmYHSUPTeA8KW9XBaxcUyohzg6ZF2S3BvZ9fSW3bWA6bybXa3MW2xqeoer
+	 AQ2UtYkJVI1kyYWPeii0mt4u8nwhvfHkymrWXvw6U9BpRdmD1xMx78UhoPFdZ5uxBVh3u
+	 GD5Zp7ImUcDPy93sK9aJl/frZNv8CdBezDCBtbwBkLD+tRiBYJrEw2p8aN1sDmFxZFx8n
+	 BwLaAJ90gkqugsCSS5juUcD8SYg7FCwSahBu/V/YsIHLN8TZ0Kun4BxbWAovhA9LU66JW
+	 7j3o4eRow6pGu2ZuCntti43Z3L4sQcIBuuF+QM2mI0uMEXHCnzN9VtfQ/CNwgQlj+vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=isoftstone.com;
-	spf=pass smtp.mailfrom=isoftstone.com;
-	arc=none smtp.remote-ip=219.143.121.9
-Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PAGxVTWy;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F8E8606A31F;
-	Mon, 28 Dec 2026 01:18:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F8E8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
-Received: from ldzh.. (unknown [221.226.109.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jyJPj6tq8z3jxQ;
-	Mon, 28 Dec 2026 09:18:33 +0800 (CST)
-From: Daolong Zhang <dlzhangak@isoftstone.com>
-To: Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>,
-	Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: Peng Yong <ppyy@pubyun.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Daolong Zhang <dlzhangak@isoftstone.com>
-Subject: [PATCH] ceph: invalidate fscache on writeback failure
-Date: Mon, 28 Dec 2026 09:18:33 +0800
-X-Mailer: git-send-email 2.48.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E337C606A32C
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 01:19:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E337C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PAGxVTWy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798420782; x=1829956782;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=+xV2hdUCdkqjLyUYjb+RwC6phrPj0skP19Xm8Hllesc=;
+  b=PAGxVTWy/dinX+lxjXxI7d0RlMxJjmbrOnlHC0S0qfC3Koly0GmAYAee
+   vyh83gcNYgxC6mnxPvTSgt38Ze3wofT4Gvn2zlqsGmtqLe3oAUiCPFHoi
+   iERp1kqnoQ6UMecpcdnpF9q89kVPSNBQUFczkLmGmutxAG3ftf/ONOm5J
+   XplVsxfONnMKqjTEHZVebsVI1MnC1X0u0+Iu4FLHEhK2F39KeWfqWSxdz
+   NJkZr2Vq/Z3WqnbGi7/TecKoi8isCcm7QzJ5nRfJMuehqy/xrBOlwMMAR
+   aDW60SXY8j3bMvUytUtYh59/sZeLEWMkuDR31qykWe1OFEUJBYnFEGdzG
+   Q==;
+X-CSE-ConnectionGUID: jDnUvHE8R7Sbi2IP4w6zvg==
+X-CSE-MsgGUID: eHGQfm6tRIuja0B0PUdeBQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7294299"
+X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
+   d="scan'208";a="7294299"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 17:19:41 -0800
+X-CSE-ConnectionGUID: 7MRIlnPhTYCViHxCrUqRbQ==
+X-CSE-MsgGUID: 9UMcV3aySNapOuEzcTCpCQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,130,1794902400"; 
+   d="scan'208";a="22060163"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 17:19:39 -0800
+Date: Mon, 28 Dec 2026 09:19:35 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Qais Yousef <qyousef@layalina.io>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
+	aubrey.li@linux.intel.com, yu.c.chen@intel.com, yi1.lai@intel.com
+Subject: [qais-yousef:schedqos] [sched/fair]  a71ab5532b:
+ aim9.exec_test.ops_per_sec 6.9% regression
+Message-ID: <20261228021026.1528529f-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,61 +78,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-TLS: YES
-X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
-X-SOURCE-IP: 221.226.109.28 unknown Mon, 28 Dec 2026 09:18:34 +0800
-X-FangMail-Miltered: at fangwg01 with ID 6B31B8E9.005 by FangMail milter!
-X-FangMail-Envelope: 1798420714/4jyJPj6tq8z3jxQ/6B31B8E9.005/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
-X-FangMail-Bounce-Flag: 1798420714.6B31B8E9.005
-X-FangMail-Outinfo: 1798420714/6B31B8E9.005/4jyJPj6tq8z3jxQ/dlzhangak@isoftstone.com/1
-X-CLEAN: YES
-Message-Id: <1798420715.6B31B8E9.005.4jyJPj6tq8z3jxQ@fangwg01>
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B31B8E9.005/4jyJPj6tq8z3jxQ
 
-Both ceph_submit_write() and write_folio_nounlock() copy dirty folios to
-the local fscache via ceph_fscache_write_to_cache() before the OSD write
-request completes.
+Hello,
 
-If the OSD write subsequently fails (e.g., with -ENOSPC or -EIO), the
-local fscache retains the unwritten data and continues serving it on
-subsequent reads, even across page cache eviction or close()/open(),
-while other clients read the old on-OSD contents.
+kernel test robot noticed a 6.9% regression of aim9.exec_test.ops_per_sec on:
 
-Invalidate the fscache cookie via ceph_fscache_invalidate(inode, false)
-in the error paths of writepages_finish() and write_folio_nounlock().
 
-Fixes: 1702e7973410 ("ceph: add fscache writeback support")
-Suggested-by: Peng Yong <ppyy@pubyun.com>
-Suggested-by: Xiubo Li <xiubo.li@clyso.com>
-Cc: stable@vger.kernel.org
-Link: https://tracker.ceph.com/issues/80704
-Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
----
- fs/ceph/addr.c | 2 ++
- 1 file changed, 2 insertions(+)
+commit: a71ab5532bba6ebfaa333ef0b9b84c70dcb8a788 ("sched/fair: Don't mess with util_avg post init") https://github.com/qais-yousef/linux schedqos
 
-diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
-index 7ded6c7d5bc8..6d1142265836 100644
---- a/fs/ceph/addr.c
-+++ b/fs/ceph/addr.c
-@@ -1246,6 +1246,7 @@ static int write_folio_nounlock(struct folio *folio,
- 		doutc(cl, "%llx.%llx setting mapping error %d %p\n",
- 		      ceph_vinop(inode), err, folio);
- 		mapping_set_error(&inode->i_data, err);
-+		ceph_fscache_invalidate(inode, false);
- 		wbc->pages_skipped++;
- 	} else {
- 		doutc(cl, "%llx.%llx cleaned page %p\n",
-@@ -1297,6 +1298,7 @@ static void writepages_finish(struct ceph_osd_request *req)
- 	if (rc < 0) {
- 		mapping_set_error(mapping, rc);
- 		ceph_set_error_write(ci);
-+		ceph_fscache_invalidate(inode, false);
- 		if (rc == -EBLOCKLISTED)
- 			fsc->blocklisted = true;
- 	} else {
+testcase: aim9
+config: x86_64-rhel-9.4
+compiler: gcc-14
+test machine: 256 threads 2 sockets INTEL(R) XEON(R) PLATINUM 8592+ (Emerald Rapids) with 128G memory
+parameters:
+
+	testtime: 300s
+	test: exec_test
+	cpufreq_governor: performance
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/20261228021026.1528529f-lkp@intel.com
+
+
+Details are as below:
+-------------------------------------------------------------------------------------------------->
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261228/20261228021026.1528529f-lkp@intel.com
+
+=========================================================================================
+compiler/cpufreq_governor/kconfig/rootfs/tbox_group/test/testcase/testtime:
+  gcc-14/performance/x86_64-rhel-9.4/debian-13-x86_64-20250902.cgz/lkp-emr-2sp3/exec_test/aim9/300s
+
+commit: 
+  24811a6e6b ("sched/fair: Disable util_est when rampup_multiplier is 0")
+  a71ab5532b ("sched/fair: Don't mess with util_avg post init")
+
+24811a6e6b7a80eb a71ab5532bba6ebfaa333ef0b9b
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+      2126            -6.9%       1980        aim9.exec_test.ops_per_sec
+     26146 ±  2%     -12.0%      22998        aim9.time.involuntary_context_switches
+  60281426            -6.1%   56631063        aim9.time.minor_page_faults
+   1247322            -6.8%    1162435        aim9.time.voluntary_context_switches
+
+
+Disclaimer:
+Results have been estimated based on internal Intel analysis and are provided
+for informational purposes only. Any difference in system hardware or software
+design or configuration may affect actual performance.
+
+
 -- 
-2.48.1
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
