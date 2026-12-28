@@ -1,76 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798451009;
-	b=luXkyKlWdLZPaFGgEQKE9SJLVfo9YCTndEsGLFUIIvE/YZz0Dd8/+bdjRgHa6sgl3fy4
-	 7HLzShTIIbch1EFuQBT2LI/VC0PwbO2DrOapEAkYWEYGizkL1sh4/xIjYKKIti/sCLHTp
-	 oR5cJ3JKUU1Kcnb/Nl1NYfyBZOTuhwtNPtDQvkZWE30LbRlRn4IvKK7ytCFu1rKPabHzi
-	 f0eU7SMPq7rM10TN/WMbW3J2iXYEuuNIWoQUb247nKS4xiTr1CbkLwWpzBu9mtnHpiYqn
-	 VceTU7t/4eMEQwm1XWmf8cg4tlk9pKA/fU6dGORPWMyg+z3A7u+gHVazJfpWmSmCdJQ==
+	t=1798451047;
+	b=qCBWUmSUp3iEY9pa0u8w9JyRg91k2BWwAeOqy965GuaZjjvvNsO5++/TsT9Pq5ha5N2A
+	 vpiGmDyAQ4kfKnkFK1JSocUULHFqe5+SLU6iyF1B6cPstTc4v1fvWLZ8nFy1HJMc+d36C
+	 OuZqFPvP/5/CRF0xLj2s58viTkdAUJIHMQuPeE0MI7HfAqF7WezbPF54hqPLVVjyODqhf
+	 xdBM3rdRvR6MVEnYkX+GYdIXw2QenmYtLgrL9HeitFBzOjPFgKUIO7wOSR2O0K0bSAI6H
+	 0zexl2Vtpgz2Npc8U1D1dNvnBkvr9RIFTKsPboo7RF5uhHxUyDugkx7VXE1RUPkoo5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798451009;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=3xWINit0Wl+WN/OLOW2VKCn0ThIjooHVhvujGCsn4iM=;
-	b=KtTBMe+U0HjBH3M1h0ciz3eLb3/OCUzDo8cbVuAzeWclTlRXwN9s3Tqpp3AsB7AErGvs
-	 k0JCeZpqbla3Wa0dl1UhkS+YcXXiAa9l1uisW08YbIgj9j7L+za7ncuJThQdkZi7Nlxy1
-	 V8lFVcBHFEA4CwPksQs8V+OJEjDUpnTa+0B8tqkGTUFBntGGD38nNdL3LRZASKXXBiQpY
-	 GiKoTjIIIq6r+GBCADbyORuWTb8j5apiaka/UzvaHorrdnu8ewPEapwij80nd4ySLj4zE
-	 96uFFfYuvu/4BLl3Uu1QV/Dn37fsXLfXwqfEybdlwc/eluRgaSoE7bSW1jBZC+kBWJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798451047;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Uv/5kxb8CV+T+rIEixGtMogwOcdMvC8G3D5TUT8v89A=;
+	b=ZRqlAjarBaIgjxwHOzlVbwRD6a651c1kEyytQCqBYuxcU/02akXG3UrgWNHx3VB+2509
+	 MZfe7o0RGd0nqypvoDYtFqOdRYSBR3WtSynOoE+KPEs97754WaFes+8LfyNUvkFUsWCGK
+	 Z/0WkSXh4NsO2a/47oRzpdJpKu7V0gZI1bXYQ+SkM2dyG5Woq+jNXeBxV6+SWtbergY0r
+	 hsoovbHVpxabDRdmOiduzAdZQAraSFnWlLgo6uia9R+xiQJ1rvw0Wx7VAFXmRCCryxYwl
+	 FtdWIW+5W9zw5Oq4Jk/PFo9UHLeCJstDMIw8qTyX8P67kl6vDLSb9PsFhEWHps05jzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=M67wAdHG;
-	arc=none smtp.remote-ip=162.62.58.211
-Received: from out162-62-58-211.mail.qq.com (out162-62-58-211.mail.qq.com [162.62.58.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Rqk3shHk;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 217A4606A31F;
-	Mon, 28 Dec 2026 09:43:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 217A4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480F8606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 09:44:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 480F8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=M67wAdHG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798451003; bh=3xWINit0Wl+WN/OLOW2VKCn0ThIjooHVhvujGCsn4iM=;
-	h=From:To:Cc:Subject:Date;
-	b=M67wAdHGhWmfqwew27eD6efNWKgh7Kv750T9exGrBjmSCsCbiJhF379HS1GF9zc9f
-	 teP6K4JLSwdRIt2+9a2HTmacAQxEAzf0hE40GE/j7via9TIA2Iudboqryfx7amdIhk
-	 bvTY19e6WNAF+uBCUwUz44/niPVwJitslF7ECDI8=
-Received: from server36.. ([2001:da8:b000:6213:fa3e:acc2:1112:d8e8])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id AD42C234; Mon, 28 Dec 2026 17:43:20 +0800
-X-QQ-mid: xmsmtpt1798451000twmp6kavj
-Message-ID: <tencent_E21C57DD858C7ED1CF68B799923239DFF107@qq.com>
-X-QQ-XMAILINFO: Npb+f4q7yCDRhKv1OSG0j8emqbnhg5smxD/4GGNZQvgk+INYuq+tbK+rqgCUGf
-	 4O3xAZUezxkUsWRCcfoWqDvgLqYgC5hmjDAZxXFvk1OE2MYMwMYRylbtP6vLUZ6wa/0DVHL5bblO
-	 l+tCga7rDr4NU13GqWZgJBFFSaZ/YjISPZcS4VXopiqUsoLIwqZ5V7OfMIeT5kYA0WPSXolsimKk
-	 Kkgjc0sBY9MimTNzktpcVAbnM+YmHyAUBdNOmxZBtzUESaS+ZcDi3lHKpluEdq5bSSxVSwmnRZk6
-	 CBx+Pbtnzi8CHLo44hGf26CF/637ZpHwxzdCr8HotcgEf0Pp739pK9x0d9ecEtI8UonIva0M/gr3
-	 Aoct0/I50QZyd4plva1iRtcYf4tVt2Zb9/nMtx8syB4ea3wjQbaSMYxIOXj7hVkQYyBuAIp3aIhP
-	 Rklg347iKyo1moIhcU33nVeBCgwex7X+TSDyhSiQ0D7JyrX/OkLyer8H68Q8dFoBCKkVmnR6qTIF
-	 WuuaA9mkMm3qudPQklrv96tyOu9r2Lw7JPDRdSVgqgJE2t4O9RVfLURLiDuQfHarPvRR34cQ1j9H
-	 woOqBLyqGancyrqX6c17pFCeJtM/rjsy3UuHoSX079hejjVAIwQkmrlOHk8LkByvihiu1iIK8gIH
-	 FO8ZsA28bA4rxD1SX6A9AF4Ah+QDR57vl/HkEB6JUFo9nhUnkB8yB18c1g/WgInwM3kUkOwyQED5
-	 rOD6OzmgeOi1HnRP52BsYcOR9mNKM2TLP0zKmTdzHFE1ycwjRc/MBhhTpy9K4vT62vOkfMu07Ka+
-	 92qjO3t19dIFicnIhHxKi5fJkchlA6TbqWBCi94mOIEimIns2YSSkB6ZAJjHJ8YCo7r7NP6tIQok
-	 7HnvD4gfk/Dc11WyMEa9a5PYiw+257hYM2GSasmbJq5Z1Gvi5/ydltFsLB4UqvEWTCbNBoLkF1Zc
-	 zY8yitoVg6qV1UJXGHY6muEX0wlM1KzqS7cO4fqKuWDRhbUaA1tJ+se936sH3L9WVHT48bvTMJMA
-	 mBVoaDisbMXTLWzlkzWXnxa9609AQNAdWNz3HKVHNNOUtnPo4zL/6Vjfvty1OqZfyns92MkIyx53
-	 IhNDEK
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-From: Syh-Xiong <1850029304@qq.com>
-To: brauner@kernel.org
-Cc: ptikhomirov@virtuozzo.com,
-	alexander@mihalicyn.com,
-	linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	Syh-Xiong <1850029304@qq.com>
-Subject: [PATCH v2] nsproxy: fix pidfd setns() TOCTOU between access check and snapshot
-Date: Mon, 28 Dec 2026 17:43:17 +0800
-X-OQ-MSGID: <20261228094317.41879-1-1850029304@qq.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Rqk3shHk
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso46174455e9.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 01:44:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798451045; x=1799055845; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Uv/5kxb8CV+T+rIEixGtMogwOcdMvC8G3D5TUT8v89A=;
+        b=Rqk3shHkkfducgqO3OuthjGcnzYUSaFLffqdPGgdXYQ/3pI2LztcfR4cU2Ax5jXVCQ
+         xJlIH/wr5E2La52DxTZ2K28btALzkr+6aIj6914yk+C+TLLntVfUvgtbHmmDzZxHQADt
+         gWg1OxEztA99XzRRjeubN6iBohz3HyxTK/PM2uVLEX5sETKjDI1LRhLnMRXP2jkF1ATQ
+         YjcuQJAzBI1KOWdXZgxABCi/+ChRZ0nAEJWbI4adZIuWtZS9EbccycvkKyfCKKvOj52b
+         JT/QUSXCafskDhowbG478h34EAbo7djrYQ8fWvj1oh956MPlCIhXjXX5yznfhpKJyGGB
+         0h1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798451045; x=1799055845;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Uv/5kxb8CV+T+rIEixGtMogwOcdMvC8G3D5TUT8v89A=;
+        b=yZOAznfH8Ven2yFhnXiAnTDGIl4Ha5FJH0D+dx2JXiVkvWhl60dQE6SPxOSCvfreHC
+         taGP2ym5EdLuX3wlbb4KxgaSf1zc+r5dDqPbOohUfKxfLVsMjLY0TpZAKq+JE9XoTAcY
+         wvRsWO3aoodRRNvbudwovreOU5Xw0QT/X2XIKrS3yi9wOVYtRlctpeH4bWCYn1wSexjx
+         9TUkgnIXUkkr/uJiIYFVp+KIUA2R0PfmpkU8oi8pI3AYHv7Kjz/OspTxknV6tFmGlxQU
+         JeieRZ5kQaWE4qmLZvxZ3DpybUFrcRGJcE3fZVLTqw8LA9PxYT6ajswRjXjGqRyIDABF
+         cWfA==
+X-Forwarded-Encrypted: i=1; AL+hErFhkGMVK/1Xt9uUJQIbZHhC7PYg7PEdTOOTwA1egBgS6sP7TxoIYDVzxx+NnohNUOHUtHu2gHwgS/Xbw74=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGP0y5bbxTFTLdBMZ8Hzcv4iD9FLxsGss4O51VC3UEYWoOWEJ+z
+	Matm0uli/X4Rc5wPOJkfbLLPbdcMoXNfxi1ax8y82ToDWVUftweEVmVzbL56Q/43yok=
+X-Gm-Gg: AZFdTZdcVGk9qquooAkyA3it/v5KkUpKi6jeADhIZGiM3WQzwmTPoGVwSEEsA55Ow+V
+	E9nWv737qhNWKbdMZNDAoROTlsSySX/1kni4y4QkPKUhShFrVWO8z6Hxvk7NhN+6GFFLri8nIvm
+	LFRnXH8jOMtRtj7V4aex4eYcy1IhmBwId3SQv0Zd/AAUYu3kygBl6UItaB6dkU0m6b6CadQf9rE
+	uh0cVAIW2suDvZNd16ScltqyvINif0UI8WYvbSV2/AMd/bqR6AYopCRAB4ZGOTYnAYM086wP9fL
+	QJjL/hFiQNTQHYq+POVVCEGedhtC6SRIPPACcyT+LTWQ84+WGVQEUxRXHcW022A7xB5/mYOJO62
+	Ukx10nbzXarxE5G3rsu3PY8VDDNb72NedAU5uc0mefFwbqPMMrbDXBa963NsAyOvJJKvG/Kq5og
+	le8EDWuQ2catPR7GcIABoWuapnPmUimilxgsp8vDGePxld8p6F6AU7H4TgaILE0HHe5Poc8IVjH
+	xB78MnHKc74tItlI8GE4MhhxlfOtHJkXEecnCOwtjnLjP5Qtk8WKJqaIqoxjZS4z/djUkWdoFm4
+	kjsKlPmNPSLkbjkGGgxvF/Rjr0oZebiJ+Vbrljf/LsyEM2LOGEXioBL8sZdaILFB0GxlpBOEVLz
+	cLg==
+X-Received: by 2002:a05:600c:4e41:b0:4a8:cb23:f71b with SMTP id 5b1f17b1804b1-4bdcf8d0910mr311274375e9.18.1798451044606;
+        Mon, 28 Dec 2026 01:44:04 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm540522925e9.1.2026.12.28.01.44.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 01:44:03 -0800 (PST)
+Date: Mon, 28 Dec 2026 10:44:02 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Adrian Nguyen <thenguyen1024@gmail.com>
+Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Casey Connolly <casey.connolly@linaro.org>
+Subject: Re: [PATCH v4 2/2] power: supply: Add Qualcomm SMB1351 charger driver
+Message-ID: <azIud9Ccb2UKJh0f@monoceros>
+References: <20261226123826.63923-1-thenguyen1024@gmail.com>
+ <20261226123826.63923-3-thenguyen1024@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,140 +100,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="p5mlxbs4z4f2fktr"
+Content-Disposition: inline
+In-Reply-To: <20261226123826.63923-3-thenguyen1024@gmail.com>
 
-validate_nsset() checks access to the target task with
-ptrace_may_access() and then snapshots the target's nsproxy and
-credential user namespace. These operations are not atomic:
 
-- ptrace_may_access() only holds task_lock() for the duration of the
-  check. The target task can concurrently exec(), setns(), unshare(),
-  change credentials, or transition its LSM credentials between the
-  check and the snapshot.
-- nsproxy is sampled under task_lock(), while cred->user_ns is read
-  afterwards under RCU only. Credentials and nsproxy can change
-  independently, so the resulting namespace set may combine state from
-  different points in time.
-- pid_task(pid, PIDTYPE_PID) can return a different task if a non-leader
-  thread executes and takes over the thread-group PID in de_thread().
+--p5mlxbs4z4f2fktr
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH v4 2/2] power: supply: Add Qualcomm SMB1351 charger driver
+MIME-Version: 1.0
 
-As a result, the state checked by ptrace_may_access() may differ from
-the state whose namespaces are installed, and by the time commit_nsset()
-runs the target may have changed again. The active pid namespace is
-fixed for a live task (setns()/unshare() with CLONE_NEWPID only update
-nsproxy->pid_ns_for_children); get_pid_ns() is only needed to keep it
-alive during validation.
+Hello,
 
-Fix this by pinning the target's cred and nsproxy before the access
-check, deriving user_ns from the pinned cred, and verifying after
-ptrace_may_access() that the pinned objects are still the current state
-of the task and that @pid still resolves to @tsk. The pinned objects are
-immutable and cannot be recycled while references are held, so pointer
-identity proves that the check and the installation refer to the same
-task state. If a concurrent change is detected, fail with -EAGAIN so
-callers can retry against the new state.
+On Sat, Dec 26, 2026 at 07:38:26PM +0700, Adrian Nguyen wrote:
+> +#include <linux/i2c.h>
+> [...]
+> +#include <linux/mod_devicetable.h>
 
-Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
-Signed-off-by: Syh-Xiong <1850029304@qq.com>
----
- kernel/nsproxy.c | 40 ++++++++++++++++++++++++++++++----------
- 1 file changed, 30 insertions(+), 10 deletions(-)
+Please don't include <linux/mod_devicetable.h>. All the *_device_id
+you're using here are already provided by <linux/i2c.h> with less build
+dependencies.
 
-diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
-index 2dcf105e8ee2..117cb596e600 100644
---- a/kernel/nsproxy.c
-+++ b/kernel/nsproxy.c
-@@ -14,6 +14,7 @@
- #include <linux/nsproxy.h>
- #include <linux/ns/ns_common_types.h>
- #include <linux/init_task.h>
-+#include <linux/cred.h>
- #include <linux/mnt_namespace.h>
- #include <linux/utsname.h>
- #include <linux/pid_namespace.h>
-@@ -409,6 +410,7 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
- 	struct pid_namespace *pid_ns = NULL;
- 	struct nsproxy *nsp;
- 	struct task_struct *tsk;
-+	const struct cred *cred;
- 
- 	/* Take a "snapshot" of the target task's namespaces. */
- 	rcu_read_lock();
-@@ -418,11 +420,6 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
- 		return -ESRCH;
- 	}
- 
--	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
--		rcu_read_unlock();
--		return -EPERM;
--	}
--
- 	task_lock(tsk);
- 	nsp = tsk->nsproxy;
- 	if (nsp)
-@@ -433,13 +430,14 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
- 		return -ESRCH;
- 	}
- 
-+	cred = get_task_cred(tsk);
-+
- #ifdef CONFIG_PID_NS
- 	if (flags & CLONE_NEWPID) {
- 		pid_ns = task_active_pid_ns(tsk);
- 		if (unlikely(!pid_ns)) {
--			rcu_read_unlock();
- 			ret = -ESRCH;
--			goto out;
-+			goto out_unlock;
- 		}
- 		get_pid_ns(pid_ns);
- 	}
-@@ -447,8 +445,26 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
- 
- #ifdef CONFIG_USER_NS
- 	if (flags & CLONE_NEWUSER)
--		user_ns = get_user_ns(__task_cred(tsk)->user_ns);
-+		user_ns = get_user_ns(cred->user_ns);
- #endif
-+	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
-+		ret = -EPERM;
-+		goto out_unlock;
-+	}
-+
-+	task_lock(tsk);
-+	if (tsk->nsproxy != nsp) {
-+		task_unlock(tsk);
-+		ret = -EAGAIN;
-+		goto out_unlock;
-+	}
-+	task_unlock(tsk);
-+
-+	if (pid_task(pid, PIDTYPE_PID) != tsk ||
-+	    __task_cred(tsk) != cred) {
-+		ret = -EAGAIN;
-+		goto out_unlock;
-+	}
- 	rcu_read_unlock();
- 
- 	/*
-@@ -522,11 +538,15 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
- out:
- 	if (pid_ns)
- 		put_pid_ns(pid_ns);
--	if (nsp)
--		put_nsproxy(nsp);
-+	put_nsproxy(nsp);
-+	put_cred(cred);
- 	put_user_ns(user_ns);
- 
- 	return ret;
-+
-+out_unlock:
-+	rcu_read_unlock();
-+	goto out;
- }
- 
- /*
--- 
-2.34.1
+Thanks
+Uwe
 
+--p5mlxbs4z4f2fktr
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsyL18ACgkQj4D7WH0S
+/k6t1AgApeGGLBffEC6zLJrKbx1lp1kRZpFpS0PW2JIksMu8/Zi6MU6VDGMm0dnE
+wV9nJPFoYmy7kGcJ+oWwV8vTlLS9f0VtvvhBcPqeqWMBIe8X7p0pkdYjYVsREsEY
+GVjk/aN5YdAlfgftJgDAkUPCOwdMHj3BZsIrYaSZfDY8/5p3HArjj7y/faGsdX5K
+xpl/t+Vv+hMFw8rDJviqHH5mbRrbcD+IWHDE9Ql4h+By3D8TacrAazyMdXJVoe//
+2g1ihx5tyUsxqN7ruAkfu921N6cmamsmmPGGMCGphcwi2Z6sA1LO2KGwH6kereoV
+9B36JhhiUzMI630mDes8ZuoObO73pA==
+=72Vl
+-----END PGP SIGNATURE-----
+
+--p5mlxbs4z4f2fktr--
