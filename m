@@ -1,84 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798490616;
-	b=jJe1MDxGwvwaoBqT24c7e4GDB/PmvrPm4tVVJGh4R8YRkxo23TibIzVA8fKzu9Wf6V5Y
-	 yESBBa8U37Q6y6E/Czk91LkKbyjx7hP46E4M3Hyg0Thr4pTGoLNEwE27SSN0aRhC/Z6+m
-	 3IvplMTC3T6cCPjw3eKNMnNzNKcIS1FY9sSgtpOMfEUUG4m5vuVzn2BYCYiJZAEUAIbPf
-	 RCOPvD2KkA3VeUgjtZTV3NDGR9TvwCef/cT1rfH5Y04ypJsyfTWc5Fgln2g/sEas9P1zj
-	 TmXj4k93aS3T1+FX7L4OPqvYkTe9a2e/qeEcc7nSKHnDtr9NqhJr9csnO5bua3QzoEg==
+	t=1798490725;
+	b=lVJBCaupoHv1gVhJeqb1+TqaMB1xwRUiWEHRIoUWUK5hzApHbhJdVdC/Xdo+WQqIglKV
+	 XNnKfxzQliaEIYkuVqcIimaz8yovIqLFbUiTjTG/j3PP6cICPMgee27ODAg06P1543MuA
+	 23bsMgHASsnOAi7mfJ0gQPphYDlocZ+BGgfv/agbuRhbuuIzxmhOQeXCD4l0H+GRis6D9
+	 ohOGfjasRv/32ZBsxq8SHLuapnd6BXHfw8PeEPidMHaj3p4jXjwUbqM1kstWbUCiwMhxo
+	 nI90wGDXUV2vq8xp8TGSd2LMAvy8LauLfI/EFEbc5b4WsOX2V5+gWPevaKbpR4AsrgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798490616;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=l6aNMcis7ut1idc4imKw/nrtm7TkFVvyAdmrltJ8WVo=;
-	b=ezWDWX8036hNFMCy8HO/IdR43wGX7a0g5DbLsFOvsqZVg9zzpW2zZIjiq+M6yh0jfJSR
-	 u3E+95vPJnZKlwppYiTZtAV7jYi7viYn99FBRxNe+NY8+MzZqrPYunAOVilv0puWKnKuh
-	 O4fFba3YEXaQQWwtcK2Aess1hSh4L9U34Rt+4odfZ+f5pGX9vzW9rT3oT3zO8zsb3grKK
-	 hXAR2L/KQn+19kIl4rLUE92Vd/UDtAFnqbsuDR5o+CvYgScgt8skBSDgXYCjHb8YADplc
-	 3sKdQ4Es7Y4232CnV3QS6EAuJeBDflZTSNVdXUek/o6Rd9X8/dLDlNw6LelFRNFAQLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798490725;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=6g2S/hp2KEaXoI8s1dcWmoPk5uYr9gFJfyG7nQPWJtc=;
+	b=MDTIHKt1xwPpfK2xH5PL3gCelAOAyZeKEy8Tvzc0DWL/DLKz9VcXiassfpzDWAJ8KHRg
+	 eGKXOYjwflAsXpVhTx6ACv+XOijCQmiVmzc01SymE+WAL8+84+BOPRKM8b7WmA+TGAp2g
+	 0wlvDyFHFXjXo5HQd40mcI6vCWmYx6zlwWZ3NNhaMlLO164LiIVA8KXo8JPY5lNFbknKw
+	 FJiyW1BYXZ5XX5CWKFQNZoK6tzKcMfRfZCKQqq1ah2pN1A7l7g4TsRTncexrQd8CPU2ef
+	 k/PLfa3JZPZR83pkKZf9eYR/mztaFPgRaP8bkDmZCD4lzTVqo7niqcVswzK10jDJ6vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QE8qvUyY;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=AwXVl5iD;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4043606A335;
-	Mon, 28 Dec 2026 20:43:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4043606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6029606A31F;
+	Mon, 28 Dec 2026 20:45:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QE8qvUyY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798490615; x=1830026615;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=l6aNMcis7ut1idc4imKw/nrtm7TkFVvyAdmrltJ8WVo=;
-  b=QE8qvUyY1mdEmdJT4r6EMXZrV1HF+DQkvxprxZXuOBwfPVVclgaXLzUu
-   KNibaXA+LQls5mrf31qs4U4tpfw1+Dl0Dw6sLyMQWjmamV8WoSNxqM0Fw
-   f74k75JNBsGZ0cqCyyUfCF0OpW8boUyEBmPJQrkmu+ckJLzxTFd9kQeto
-   x8+LjUopZon4NA54SVKoURD7cbgOBZop/ti0PWkiFEWggSY0kuW/6OQAi
-   rPoIkbnVNtEUVVS+X+QArhzVrVGqQYJM/ogkgpX6be9J50wHLdG60Ayit
-   MyaGnkdw0LX2V3RK49Ys7jtbxJt9z3yHRnV+dZhk5BYD6ws1KVCWmOwwX
-   Q==;
-X-CSE-ConnectionGUID: l7sJoFXFRFuVYnov4URkcQ==
-X-CSE-MsgGUID: ZaNpvAldRdy90cn56i9K4Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7327214"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7327214"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 12:43:35 -0800
-X-CSE-ConnectionGUID: 0kzGOV/TT/KNfptL7BH4Ww==
-X-CSE-MsgGUID: HQVBlrViS2G+pinWD9UR4g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="22263431"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 28 Dec 2026 12:43:33 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiHZ4-000000003sh-26ZZ;
-	Mon, 28 Dec 2026 20:43:30 +0000
-Date: Mon, 28 Dec 2026 21:43:19 +0100
-From: kernel test robot <lkp@intel.com>
-To: Mingyu Liu <Edwardliu0214@outlook.com>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Mingyu Liu <Edwardliu0214@outlook.com>, keyrings@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>,
-	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH v3 2/2] keys: Add KUnit coverage for KEYCTL_MOVE keep
- guard
-Message-ID: <20261228214139.C4DGTnQY-lkp@intel.com>
-References: <ME0P300MB06184CE17E7E9692D2042757AA22A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=AwXVl5iD
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=6g2S/hp2KEaXoI8s1dcWmoPk5uYr9gFJfyG7nQPWJtc=;
+	t=1798490724; x=1799700324; b=AwXVl5iDg20CTwDfWHCGbG0Mxbsva4jDqhw3BPMEcUgEKB2
+	PnJOL7oNYQ9nKuBSTpUh7njmnY/BagUoYk318gRQuXGNINrdbhmZrcvM/u9l+dYVCtDuteT1AW/FN
+	nLgWB79e9fS6J5DIlfoZUlEBv1aMDCjFl+6uhrqNw7Ee0SALfI6i65TxZDdl/bCh461WHnG2O9F7U
+	DM+dDJPNitkJ4iERJgJk+PUtTFYvib7rbn+yolHXDIWJ+FoYgs2e68RvC2VSJFd6xW9/F/VxaWlbE
+	JjwPoaF8gmXXovMujM37GStXRDuZHuk0MQOT5BZPIYnH5UyEBm88Yy0BOVksMywg==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xiHaq-0000000Ej6B-1pNO;
+	Mon, 28 Dec 2026 21:45:20 +0100
+Message-ID: <f14c47d875780e8ec042464bf154aca22cbc7532.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next] wifi: cfg80211: add SMD Transition
+ offload support for driver-initiated ST
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Veerendranath Jakkam <veerendranath.jakkam@oss.qualcomm.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 21:45:18 +0100
+In-Reply-To: <20261204-smd-offload-v1-1-57723db3ba95@oss.qualcomm.com>
+References: <20261204-smd-offload-v1-1-57723db3ba95@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,33 +68,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ME0P300MB06184CE17E7E9692D2042757AA22A@ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM>
+X-malware-bazaar: not-scanned
 
-Hi Mingyu,
+On Fri, 2026-12-04 at 14:02 +0530, Veerendranath Jakkam wrote:
+>=20
+> + * @CONNECT_REQ_SMD_SUPPORT: Userspace indicates support for SMD-level
+> + *	(re)association to an SMD-ME (SMD Mobility Entity), see
+> + *	%NL80211_ATTR_SMD_SUPPORT. Drivers shall not perform an SMD-level
+> + *	(re)association if this flag is not set. Only applicable for
+> + *	cfg80211_connect() request (connect callback), and only set together
+> + *	with %CONNECT_REQ_MLO_SUPPORT.
 
-kernel test robot noticed the following build warnings:
+You should read and understand the code, and specifically comments, you
+generate with an LLM. It made up things.
 
-[auto build test WARNING on a79543c10b2022bbe6bc557a4c2f945f3b959e9e]
+Seriously *everyone*, if you don't carefully read the code you send to
+me, why should I even consider it?
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Mingyu-Liu/keys-Enforce-keep-guard-when-moving-keys/20261228-043903
-base:   a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-patch link:    https://lore.kernel.org/r/ME0P300MB06184CE17E7E9692D2042757AA22A%40ME0P300MB0618.AUSP300.PROD.OUTLOOK.COM
-patch subject: [PATCH v3 2/2] keys: Add KUnit coverage for KEYCTL_MOVE keep guard
-config: arm-randconfig-2006-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228214139.C4DGTnQY-lkp@intel.com/config)
-compiler: clang version 21.1.6 (https://github.com/llvm/llvm-project a832a5222e489298337fbb5876f8dcaf072c5cca)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228214139.C4DGTnQY-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261228214139.C4DGTnQY-lkp@intel.com/
-
-All warnings (new ones prefixed by >>, old ones prefixed by <<):
-
->> WARNING: modpost: security/keys/keyring_test.ko: missing MODULE_DESCRIPTION()
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+johannes
