@@ -1,112 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798435715;
-	b=CSI0dPjNPLCqbyz87GxhlJq5Pp9DusMwMXoKK5SLylQby93mF0K7ZgyyC4LFFbsMvYfl
-	 sRmN+Kqs9dSYQiBLDZK2PnNmf9KXGteU8/aqdhxo5uzvYeZGI2roXqmSf2P0JPLARIjps
-	 aSjJYoxWXbJJ4pEQ6i5bwi/N3LjTzg/lfLbcsU3s8X6IXKPG+eHHOL//EFgRNJD85dVkX
-	 hAG9LJnAJQfInkKgUnOgTYwcelUalJn47Irxw5LmtdxK/dicTJu6m9qaKB1rmaba/89JC
-	 GJgh2QcVAvul+Cj3BEiS6c74YKPBYSknvGEmf8xZV8dzSxjB2BSsxq3iRa81A3QXT3g==
+	t=1798435751;
+	b=oL5PQw1A7JTbkSU3d6Ip7ZQY6A/F/vmS8VOBS0sdxdQ7DLxp3uazX9KOvBoZGsnLNOC0
+	 sx6JrCIlDwjQa0arfAJcl4ix2mqnAOJnX3HqgwyslBxD5xSmpN2I6DTaLmFFSiHHM5ahF
+	 em/tM8MPy4yqwcSRtbdRvA7SFDsM4+xDLwirhqEJqawhXN198EQsVoCOvwB1VnBKMWdrH
+	 wyD2gdQrmo/wLYkLawa20hQ20gOxdiLbzBcREjwv0vVudt8ArTwu+XN80TCI2Fhfw1k1D
+	 M1rMdIKLwj9IX+CqIq1svCs65AWxK17VB/DJtNkmOVUJLwAShrLYQ5+bZwdfRgyaH1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798435715;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=b4Z3jBBossTSDtL7DpPP1XkbGEnxBObZCaxk4K4jeHs=;
-	b=uSwUNe1Bzbcf/P54XBUY2pPiZxBmc8JlMGadtIneQBo13QULwz6178rgVo5WrGvBO69t
-	 vdjlyoP7uh4odcuFcrT/LAnz8skywB/Kvc2q605VdDHJM4EXs0H+XnALPEwGPylvieZF7
-	 YNaFJL2pd0zCAc138Av29Zt67hlaTRaqjDXDvZRmcwQ7ewS9PfK3WqYQyL7S6zTr+FrLk
-	 7GxM7PqJeN58uZIqAEIOTzi0nLKZorc9L+vfROGnIdhVK9X8CbHQdamL9bcz8XCZaPxCX
-	 WFvIB1TOYgXuea94MNCbYUoPlXxB6XYhkv4JKzdy+6aYcsBeFl8iFEPyUSXbzLMqAiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798435751;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=m1s1znj7pFApgve5oAXZW5fz/2L7IOVu3LY9XejhKg8=;
+	b=uQuM0CAcIZTC+aA9FoBR1oRNhH23emfHS3Ozwpp7gItnNFhIC5CRjq7nKlQmvhe8zbcy
+	 7fETUa3qXAvfqNjCxBWg1rC5Nv1/uu5cBvEqZmV8a8x+nENq1jrPLVZhc/f/iR5uMvyKm
+	 BprL5BjikcgqhsVg0RtCd6fgJDPKAG/3+eP13YwQho2XyJu1lAQFLeOvU4z4KNZesUs1Y
+	 MGyu0zpdgHKLIQkVQbbCtSkOoF6lYDutXJjIIFDX6xJPOYFS3qrgGltDzClyOaGy+mp87
+	 ySXWASCjMOTMF9U+HJ70f3XazrDlVLb1emApCIdPAjfOdITRQCI82BeLktLOw51h0ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=a77h2Iyq;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PYNMwszx;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="e/FES1G7";
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0030606A685
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0030606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F39B5606A682;
+	Mon, 28 Dec 2026 05:29:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F39B5606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=a77h2Iyq;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PYNMwszx
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BS3phhI4047305
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:28:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	b4Z3jBBossTSDtL7DpPP1XkbGEnxBObZCaxk4K4jeHs=; b=a77h2Iyqd3W7Qio3
-	o8PQzjuLnZja2y0JQI6W98tvfnb0r851lLLfp8cNGGSzpIKo1MaPBbI2GtBjAntE
-	I/0btWSqEY2XDAYij16hPK/8+WR1az5CcfPsiEVVE/w/B2jGncZR42QK3E6REopd
-	x9i/N6yrv1brqxB1ybERD/uX/Szpr+YzfUU6Nx4pOL8SnIIfH6LzD3iNRhkfoSgK
-	3ueQOh8Z/AwfQoBhuP17NcBsvBUj+3nN9Wgej4wyDlLEra0OWmmN1O3QjIDcqxV9
-	g54CBJaxuQgEuOFdx0zmInoXSE1R/lua/gf77vxBN55Sx3SAbh7efW+Yzot6AiSO
-	u46d3w==
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt5ns403v-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 05:28:33 +0000 (GMT)
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-866122fe706so379622a34.0
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 21:28:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=e/FES1G7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798435713; x=1799040513; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b4Z3jBBossTSDtL7DpPP1XkbGEnxBObZCaxk4K4jeHs=;
-        b=PYNMwszxxYj3kV6oZWCTB6kU1go9omIIY79ZPbmNCdF6riw9pysjMxganL95Kes1oW
-         sIgGdb+F2s/T8XisERF6Y9pPVowKvdXxsQUtDhrNrlT+gbw74vmiIuaCwjY16YxGU8IF
-         QTBXN6h9amsYrZm6XXWuBASu8HrynKrdqjvDEQEf+wSBKM4aLQjgfTLMny04/lm7c0EY
-         dgB2YcIm8wmccvFDP1sU8NdqE0GBopl2QM+I73CgbwkrmNohcLS/sMKMWp+62Fx11I/g
-         DikLv7gH/Kghlof2KX35+UnnXp1NHoYb0td+v+vEo3Uct6DGl4ZEsM7SYFlrNno6WxQX
-         ox6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798435713; x=1799040513;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b4Z3jBBossTSDtL7DpPP1XkbGEnxBObZCaxk4K4jeHs=;
-        b=Pa0JjodGAZ92oHUQosHtczH1/L4tMqfC4nQ+yNDkEDYPJj5QBnMI32z/ejZeZparSS
-         Jeno8rSKL53sS5LoGro8gzSPNIXG41lUzvUBF3FNMh0/r4obOGMtOibgur4pjQDCE6MY
-         oxrD+ztNOXYUwLcfue2iI8yOCiJp8spn2zROkJeiRu0dutFGQDUzEGHY3UNGmi8Bx+xU
-         PvQEOpCJBUgGCybUYH3ZdtmFvEBozlGvztles6eKBKrcM7qKCpmaWJkdUTYP4VRBGmdS
-         NjqTtLkFa8vENzfN1T3mKScGwwAiEdIh3UeBAkFCTWACgpkIKiFXuknSVcjIUJUC1iIZ
-         Fbuw==
-X-Forwarded-Encrypted: i=1; AL+hErFU2/R4H1I42nftTvvw1/X4gW6jhS6/vdTAFV0eGff1xeePCRgixNK90V5fe2N+5690dMWoCTiA1wBvPG8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrQ4inlkSMwlI1wxRFRjxoHGBvAvk6g32NVBSkiOW6tbGbR3r/
-	OJ1VrRKdQaxDBvU4/D/vXrc0xpZF2RaJvXllpYTXzYdvUcJWiaRiphd1OJf3Zexhv7P+Mcnzuw1
-	Ag6uCyS6TAUxmkXyIZdRC/AIqCAk01aRihRnY3wAfqbUlplNXtv/E7P63mAQo6qItess=
-X-Gm-Gg: AZFdTZcurOIielLbIJHoH8G19Ni0a5xw2zPFlHkbWdROkVHa2bLn6LMWdllDq2bYqVD
-	YJ9C0zGkLifi4gcZnd3QH2UjQbwF848hQ0MMLKcFVCAVcjw1EvAUT2xoLdT/ctK6rO5GW4fbhf1
-	+JmLNGV/psSEw4+/dIJdgkTrlOgNxH/UATVVzDDVjY5rsLcB6ywQ4MkE0KksZnvI13TZTt5ej9o
-	leA6R24AULHIEuakjjUXCx1dKm8AkHifSv9QUMAHzbfCUP5zZ8uhkNdgjvMM0aBfdKzZXXZNLd8
-	H9cXc/Sks48rXqaKZYMvRzc+EwBYyz8L02ANgqyrp50AD5f628r1hjWDvUu5JAaq1T9y+4mP0VR
-	7bfdAPIsJT7aOnDaGokJY8t8EYkZO35RtitIG+Qp0oetWxNXBpPG36yVwaYEQU4hckFwCUnRHum
-	1yfP5pmLIrcAZOdYFBGmRxvbLECgB6MUI=
-X-Received: by 2002:a05:6820:a284:10b0:71a:ef18:ef3 with SMTP id 006d021491bc7-73ab46a8bbamr14760691eaf.0.1798435712426;
-        Sun, 27 Dec 2026 21:28:32 -0800 (PST)
-X-Received: by 2002:a05:6820:a284:10b0:71a:ef18:ef3 with SMTP id 006d021491bc7-73ab46a8bbamr14760682eaf.0.1798435711776;
-        Sun, 27 Dec 2026 21:28:31 -0800 (PST)
-Received: from hu-zijuhu-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd86sm20971747eaf.3.2026.12.27.21.28.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 21:28:31 -0800 (PST)
-From: Zijun Hu <zijun.hu@oss.qualcomm.com>
-Date: Sun, 27 Dec 2026 21:28:20 -0800
-Subject: [PATCH 2/2] Bluetooth: btusb_qcom: Simplify memdump after
- driver-local devcoredump
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798435751; x=1829971751;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=m1s1znj7pFApgve5oAXZW5fz/2L7IOVu3LY9XejhKg8=;
+  b=e/FES1G7lxrQyv0NU5TnQdRFyZR57/CrGsDNSH2cCnNmdxyMwGLtZ0T+
+   lL1/mXLqptAusVfyTGvp5LByvGaFvaCUsQIuK+5CsWw6lfdlKK0ueZuO5
+   sodc8yrFE0cVC1zzWmYQeoID0SarFVb60El4arERdkIM1otSLFRQX9AwR
+   PHEqfvv5INNUj/Y8qcSwzLISjmfw6L7vzbd19PeMSsFrtxIotRJwBO4Ak
+   lVtceUnwhzKs9pPO/1v5BcHrBJL8XNuOiAa/2wuQLClQZ0/fzB3ZiZjtR
+   4nPnj7MvOw8zZpwkeTuN5p713TofFY+KIfYrdhTAybAlawLrXRlDcXqDd
+   g==;
+X-CSE-ConnectionGUID: sWH5ShvmQEuT9G7gj0xZ0A==
+X-CSE-MsgGUID: gxg7IoaPR7Scm8t0mL4GZw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12008"; a="7271945"
+X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
+   d="scan'208";a="7271945"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 21:29:10 -0800
+X-CSE-ConnectionGUID: uxOlKhjYQLuJZlswlPHWAw==
+X-CSE-MsgGUID: r1+iwWUVQ8GATe3l/rObCA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,131,1794902400"; 
+   d="scan'208";a="20151813"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 27 Dec 2026 21:29:04 -0800
+Date: Mon, 28 Dec 2026 13:29:01 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Lorenzo Stoakes <ljs@kernel.org>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+	linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+	yi1.lai@intel.com
+Subject: [linus:master] [mm/vma]  e59c9a971a:  vm-scalability.throughput
+ 14.2% regression
+Message-ID: <20261228114338.f135a93c-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,896 +89,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-btusb_memdump-v1-2-52cb5329ed32@oss.qualcomm.com>
-References: <20261227-btusb_memdump-v1-0-52cb5329ed32@oss.qualcomm.com>
-In-Reply-To: <20261227-btusb_memdump-v1-0-52cb5329ed32@oss.qualcomm.com>
-To: Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: Zijun Hu <zijun_hu@icloud.com>,
-        Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-        linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Zijun Hu <zijun.hu@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfXzlNKowqCgN6u
- Qnz604llNXBvNwTfaEOrTok/FPSAd4YT7RZtAv3/j0+uqKOYimy+WBGWzvPqWhk04hPJ57BDPxc
- JU9aBkHGPm6+3JcEjqvu2WNYgf6LBGs=
-X-Authority-Analysis: v=2.4 cv=NIFAaE6g c=1 sm=1 tr=0 ts=6b31f381 cx=c_pps
- a=+3WqYijBVYhDct2f5Fivkw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=I3wLzCGQijdrLV4hBhwA:9 a=QEXdDO2ut3YA:10
- a=eYe2g0i6gJ5uXG_o6N4q:22
-X-Proofpoint-GUID: KQ1nNRVOl5vxiK4gVueZKLkgo9Ny28gM
-X-Proofpoint-ORIG-GUID: KQ1nNRVOl5vxiK4gVueZKLkgo9Ny28gM
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDAyMCBTYWx0ZWRfX9nHESQ6bnFY6
- GavPhNgm2W+eEFNieYy48P2mZjqDao9c0a7u8vYCLreLmU2DFLfKyt3BwAJWAKeM7bTZGJ00JtH
- A8vKVPFp5xVs0yp8eRdHcQjuGOV1rO2KXDGzaOeq4c392F2QULu+agGB0X2uxrsXtjTDNGBiM+c
- ou5g6t9HYcxcaOgZ3tbjAP/p58Aptx1YX+/FJXGS90VZQdGCZfggn0RWe3nJXRRdvcbUZO2JnKc
- 4d1/ublXx793cMmxsm6kYL1YAW/yzR/csWBizgQi+HJ3bX06D/oALn8SOkog/IJEUUmmP5Py/1D
- jjOwh5BulTN+uDvXOvx2rSTaBb1kE27V9Yc4eQ+FfHoZKzlFjyELnOnJsSRuR5YxYswqh7lp4KX
- F1H0V3DMANZ+YtfgYmEfKvs8xIe+jP5FXkQCiQ5hlO+hi8nK5MR90aCuOS2o/e9jBZj7MbPNbHG
- WR61LW2As+BZC8PMwcg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-28_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 spamscore=0 phishscore=0 priorityscore=1501
- suspectscore=0 adultscore=0 clxscore=1015 malwarescore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612280020
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Simplify memdump with the synchronous driver-local devcoredump
-qhci_devcd_*() as follows:
 
-- Unify the memdump header building into btqcom_memdump_hdr(), which
-  calls the hook xport_hdr() to add extra transport-specific info to
-  the first header, and pads all headers uniformly.
 
-- Factor out memdump size and pending flags calculation into
-  btqcom_get_memdump_size_flags().
+Hello,
 
-- Remove md_submit_err, md_submit_size, btqcom_memdump.submit_size,
-  md_state, and their logs, which are redundant since qhci_devcd_*()
-  already tracks its own state and has the necessary logs.
+kernel test robot noticed a 14.2% regression of vm-scalability.throughput on:
 
-- Remove md_ready and QBT_FLAG_MEMDUMP and always register devcoredump,
-  since qhci_devcd_*() works the same whether CONFIG_DEV_COREDUMP is
-  enabled or not.
 
-Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
----
- drivers/bluetooth/btusb_qcom.c | 392 ++++++++++++++---------------------------
- 1 file changed, 133 insertions(+), 259 deletions(-)
+commit: e59c9a971a9f4924b54e8abad3f5395c389f3f0f ("mm/vma: make MAP_PRIVATE-mapped /dev/zero mappings truly anonymous") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
 
-diff --git a/drivers/bluetooth/btusb_qcom.c b/drivers/bluetooth/btusb_qcom.c
-index 18c20e5a3cb1..76f4aef755de 100644
---- a/drivers/bluetooth/btusb_qcom.c
-+++ b/drivers/bluetooth/btusb_qcom.c
-@@ -81,18 +81,16 @@ static const char *qbtc_category_name(int category)
- /* BTC has PERI / TME-L subsystem */
- #define QBT_FLAG_HAS_PERI		BIT(0)
- #define QBT_FLAG_HAS_TMEL		BIT(1)
- /* BTC supports AOSP / MSFT vendor extension */
- #define QBT_FLAG_AOSP_EXT		BIT(4)
- #define QBT_FLAG_MSFT_EXT		BIT(5)
- /* BTC supports software reset */
- #define QBT_FLAG_SW_RESET		BIT(6)
--/* BTC supports memdump */
--#define QBT_FLAG_MEMDUMP		BIT(7)
- /* take foundry as a factor to select NVM */
- #define QBT_FLAG_FOUNDRY_NVM		BIT(8)
- /* select NVM based on board ID to download */
- #define QBT_FLAG_BID_NVM		BIT(9)
- /* fall back to the default NVM if no board-ID-specific NVM exists */
- #define QBT_FLAG_NVM_FALLBACK		BIT(10)
- /* reset PERI HCI by QHCI instead of QDFU */
- #define QBT_FLAG_RESET_PERI_HCI		BIT(11)
-@@ -131,17 +129,17 @@ struct qbtc_id {
- 	u32		rom_version;
- 	const char	*name;
- 	const struct qbtc_info *btc_info;
- };
- 
- /* multi-subsys BTC here */
- #define QBTC_INFO_FLAGS_MSUBSYS	(QBT_FLAG_HAS_PERI | QBT_FLAG_AOSP_EXT | \
- 				 QBT_FLAG_MSFT_EXT | QBT_FLAG_SW_RESET | \
--				 QBT_FLAG_MEMDUMP | QBT_FLAG_BID_NVM | \
-+				 QBT_FLAG_BID_NVM | \
- 				 QBT_FLAG_NVM_FALLBACK | QBT_FLAG_CMD_TIMEOUT_MEMDUMP)
- 
- static const struct qbtc_info qbtc_msubsys_qcc2072 = {
- 	.category = QBTC_CAT_MSUBSYS,
- 	.flags    = QBTC_INFO_FLAGS_MSUBSYS,
- 	.fw_dir   = "qca/QCC2072",
- };
- 
-@@ -671,25 +669,22 @@ struct qhci_devcd {
- };
- 
- /*
-  * struct btqcom_memdump - collect memdump from a QHCI subsys
-  * @size: total memdump size to collect
-  * @subsys: QHCI subsys this memdump belongs to
-  * @seqno: next expected sequence number
-  * @from: which channel this memdump comes from, marked by hci_skb_pkt_type()
-- * @submit_size: bytes submitted to HCI devcoredump for the subsys
-  */
- struct btqcom_memdump {
- 	u32 size;
- 	int subsys;
- 	u16 seqno;
- 	u8 from;
--
--	u32 submit_size;
- };
- 
- /*
-  * struct btqcom_data - transport-independent per-device common data, allocated as hci priv
-  * @drv_name: driver name
-  * @btc_name: human-readable BTC name
-  * @category: driver-perspective BTC category (legacy/unified/multi-subsys)
-  * @flags: QBT_FLAG_* flags for BTC/board and default config
-@@ -699,20 +694,16 @@ struct btqcom_memdump {
-  * @board_id: BT board ID
-  * @ver: BT version
-  * @build_info: BT firmware build info string
-  * @fw_dir: firmware directory configured by user via sysfs
-  * @fw_logging: firmware logging configured by user via sysfs
-  * @misc_flags: flags made from QBT_MISC_* bits defined above
-  * @work_flags: flags made from QBT_WORK_* bits defined above
-  * @dwork: delayed work to handle @work_flags
-- * @md_ready: memdump functionality is ready
-- * @md_state: devcoredump state as notified by the HCI devcoredump core
-- * @md_submit_err: first error submitting to HCI devcoredump, 0 if none
-- * @md_submit_size: total bytes submitted to HCI devcoredump, headers included
-  * @md_pending_flags: QMD_FLAG_PENDING_* flags tracking per-subsystem memdump
-  * @md: per-subsystem memdump collection track
-  * @devcd: driver-local HCI devcoredump
-  * @req_mutex: serializes sync requesters
-  * @req_wait_q: wait queue for the requester
-  * @req_spinlock: protects @req_state, @req, and @*req
-  * @req_state: request state, see enum qhci_req_state
-  * @req: the in-flight request, valid while @req_state is QHCI_REQ_PEND
-@@ -735,20 +726,16 @@ struct btqcom_data {
- 
- 	const char *fw_dir;
- 	u8 fw_logging;
- 
- 	unsigned long misc_flags;
- 	unsigned long		work_flags;
- 	struct delayed_work	dwork;
- 
--	bool md_ready;
--	enum devcoredump_state md_state;
--	int md_submit_err;
--	u32 md_submit_size;
- 	unsigned long md_pending_flags;
- 	struct btqcom_memdump md;
- 	struct qhci_devcd devcd;
- 
- 	struct mutex		req_mutex;
- 	wait_queue_head_t	req_wait_q;
- 	spinlock_t		req_spinlock;
- 	int			req_state;
-@@ -1059,78 +1046,77 @@ static int qhci_devcd_complete(struct hci_dev *hdev)
- static const u32 btqcom_memdump_maxsize[] = {
- 	[QHCI_SUBSYS_PERI]	= SZ_256K,
- 	[QHCI_SUBSYS_BT]	= SZ_1M,
- 	[QHCI_SUBSYS_UWB]	= 0,
- 	[QHCI_SUBSYS_TMEL]	= SZ_256K,
- 	[QHCI_SUBSYS_INVALID]	= SZ_1M,
- };
- 
--/*
-- * btqcom_memdump_hdr_room - helper to fill a memdump header up to 512 bytes
-- * @skb: the devcoredump header skb to fill
-- *
-- * Return: bytes safe to write into @skb.
-- */
--static int btqcom_memdump_hdr_room(struct sk_buff *skb)
--{
--	int end_marker_len = sizeof(HCI_DEVCD_HDR_END_MARKER) - 1;
--	/*
--	 * don't use skb_tailroom(): observed to differ from requested
--	 * alloc_size - skb->len
--	 */
--	int avail_room = HCI_DEVCD_HDR_SIZE_MAX - skb->len;
--	u8 *ptr;
--
--	/* 1 char + '\n' at least */
--	if (avail_room >= end_marker_len + 2)
--		return avail_room - end_marker_len;
--
--	if (avail_room == end_marker_len)
--		return 0;
--
--	/* Avoid a blank line ('\n\n') in the header */
--	skb_trim(skb, HCI_DEVCD_HDR_SIZE_MAX - end_marker_len - 1);
--	ptr = skb_tail_pointer(skb) - 1;
--	if (*ptr == '\n')
--		*ptr = ' ';
--	skb_put_u8(skb, '\n');
--
--	return 0;
--}
--
- /*
-  * btqcom_memdump_hdr - build the 512B memdump header
-  * @hdev: the HCI device
-- * @skb: the skb to build the header into
-+ * @is_first: whether the header to build is the first one
-  *
-+ * The first header also carries generic and transport-specific info.
-  * Its 'Memdump Size' field is the size of the following payload.
-+ *
-+ * Return: the header skb, or an ERR_PTR() on failure.
-  */
--static void btqcom_memdump_hdr(struct hci_dev *hdev, struct sk_buff *skb)
-+static struct sk_buff *btqcom_memdump_hdr(struct hci_dev *hdev, bool is_first)
- {
-+	int end_marker_len = strlen(HCI_DEVCD_HDR_END_MARKER);
- 	struct btqcom_data *qbt_data = hci_get_priv(hdev);
--	int avail_room = btqcom_memdump_hdr_room(skb);
-+	struct qhci_devcd *qcd = &qbt_data->devcd;
- 	struct btqcom_memdump *md = &qbt_data->md;
- 	struct qbtc_subsys_data *subsys_data;
--	char buf[HCI_DEVCD_HDR_SIZE_MAX];
- 	struct qhci_btc_ver *btc_ver;
-+	struct sk_buff *hdr_skb;
- 	const char *build_info;
- 	u16 board_id;
-+	size_t size;
- 	int len = 0;
-+	char *buf;
- 
--	if (!avail_room)
--		return;
-+	hdr_skb = alloc_skb(HCI_DEVCD_HDR_SIZE_MAX, GFP_KERNEL);
-+	if (!hdr_skb)
-+		return ERR_PTR(-ENOMEM);
- 
--	len += scnprintf(buf + len, sizeof(buf) - len, "Header Size: %d\n",
-+	buf = hdr_skb->data;
-+	size = HCI_DEVCD_HDR_SIZE_MAX - end_marker_len;
-+	if (is_first) {
-+		/*
-+		 * Compatible with the HCI devcoredump which appends '\0'.
-+		 * DONE is used since only qhci_devcd_complete() creates
-+		 * the devcoredump.
-+		 */
-+		len += scnprintf(buf + len, size - len,
-+				 "Bluetooth devcoredump\nState: %d\n",
-+				 HCI_DEVCOREDUMP_DONE);
-+		len += 1;
-+
-+		len += scnprintf(buf + len, size - len, "Driver: %s\n",
-+				 qbt_data->drv_name);
-+		len += scnprintf(buf + len, size - len, "Vendor: Qualcomm\n");
-+		len += scnprintf(buf + len, size - len, "Controller Name: %s\n",
-+				 qbt_data->btc_name);
-+		len += scnprintf(buf + len, size - len, "Controller Category: %s\n",
-+				 qbtc_category_name(qbt_data->category));
-+
-+		if (qcd->xport_hdr)
-+			len += qcd->xport_hdr(hdev, buf + len, size - len);
-+	}
-+
-+	len += scnprintf(buf + len, size - len, "Header Size: %d\n",
- 			 HCI_DEVCD_HDR_SIZE_MAX);
--	len += scnprintf(buf + len, sizeof(buf) - len, "Memdump Size: %u\n",
-+	len += scnprintf(buf + len, size - len, "Memdump Size: %u\n",
- 			 md->size);
--	len += scnprintf(buf + len, sizeof(buf) - len, "Channel: %s\n",
-+	len += scnprintf(buf + len, size - len, "Channel: %s\n",
- 			 qhci_pkt_type_name(md->from));
--	len += scnprintf(buf + len, sizeof(buf) - len, "Owner: %s\n",
-+	len += scnprintf(buf + len, size - len, "Owner: %s\n",
- 			 qhci_subsys_name(md->subsys));
- 
- 	switch (md->subsys) {
- 	case QHCI_SUBSYS_PERI:
- 		subsys_data = &qbt_data->subsys[QBTC_SUBSYS_PERI];
- 		btc_ver = &subsys_data->ver;
- 		board_id = subsys_data->board_id;
- 		build_info = subsys_data->build_info;
-@@ -1143,285 +1129,205 @@ static void btqcom_memdump_hdr(struct hci_dev *hdev, struct sk_buff *skb)
- 		break;
- 	default:
- 		btc_ver = &qbt_data->ver;
- 		board_id = qbt_data->board_id;
- 		build_info = qbt_data->build_info;
- 		break;
- 	}
- 
--	len += scnprintf(buf + len, sizeof(buf) - len, "SoC Version: 0x%08x\n",
-+	len += scnprintf(buf + len, size - len, "SoC Version: 0x%08x\n",
- 			 btc_ver->soc_ver);
--	len += scnprintf(buf + len, sizeof(buf) - len, "ROM Version: 0x%04x\n",
-+	len += scnprintf(buf + len, size - len, "ROM Version: 0x%04x\n",
- 			 btc_ver->rom_ver);
--	len += scnprintf(buf + len, sizeof(buf) - len, "Patch Version: 0x%04x\n",
-+	len += scnprintf(buf + len, size - len, "Patch Version: 0x%04x\n",
- 			 btc_ver->patch_ver);
--	len += scnprintf(buf + len, sizeof(buf) - len, "Board ID: 0x%04x\n",
-+	len += scnprintf(buf + len, size - len, "Board ID: 0x%04x\n",
- 			 board_id);
--	len += scnprintf(buf + len, sizeof(buf) - len, "Firmware Version: %s\n",
--			 build_info);
--
--	if (len > avail_room) {
--		bt_dev_warn(hdev, "memdump header truncated (%d -> %d bytes)",
--			    len, avail_room);
--		len = avail_room;
--		if (buf[len - 2] == '\n')
--			buf[len - 2] = ' ';
--		buf[len - 1] = '\n';
-+
-+	len += snprintf(buf + len, size - len, "Firmware Version: %s\n",
-+			build_info);
-+	if (len > size) {
-+		len = size;
-+		bt_dev_warn(hdev, "%s memdump header truncated",
-+			    qhci_subsys_name(md->subsys));
- 	}
- 
--	skb_put_data(skb, buf, len);
-+	memset(buf + len, 'P', size - len);
-+	/* Avoid a blank line ('\n\n') in the header */
-+	if (buf[size - 2] == '\n')
-+		buf[size - 2] = ' ';
-+	buf[size - 1] = '\n';
-+
-+	skb_put(hdr_skb, size);
-+	skb_put_data(hdr_skb, HCI_DEVCD_HDR_END_MARKER, end_marker_len);
-+
-+	return hdr_skb;
- }
- 
- /*
-- * btusb_qcom_memdump_hdr - build the 512B external header
-- * @hdev: the HCI device
-- * @skb: the skb to build the header into
-+ * Used as the qhci_dmp_hdr_t callback for qhci_devcd_register() to write
-+ * USB-specific memdump header info.
-  */
--static void btusb_qcom_memdump_hdr(struct hci_dev *hdev, struct sk_buff *skb)
-+static int btusb_qcom_memdump_hdr(struct hci_dev *hdev, char *buf, size_t size)
- {
- 	struct btusb_qcom *xport_data = btusb_qcom_xport_data(hdev);
--	int end_marker_len = sizeof(HCI_DEVCD_HDR_END_MARKER) - 1;
--	struct btqcom_data *qbt_data = hci_get_priv(hdev);
--	char buf[HCI_DEVCD_HDR_SIZE_MAX];
--	const char *vendor = "Qualcomm";
--	int avail_room;
- 	int len = 0;
- 
--	/*
--	 * compatible with the HCI devcoredump which appends '\0'.
--	 * Only qhci_devcd_complete() creates the devcoredump.
--	 */
--	len += scnprintf(buf + len, sizeof(buf) - len,
--			 "Bluetooth devcoredump\nState: %d\n",
--			 HCI_DEVCOREDUMP_DONE);
--	len += 1;
--
--	len += scnprintf(buf + len, sizeof(buf) - len, "Driver: %s\n",
--			 qbt_data->drv_name);
--	len += scnprintf(buf + len, sizeof(buf) - len, "Vendor: %s\n", vendor);
--	len += scnprintf(buf + len, sizeof(buf) - len, "Controller Name: %s\n",
--			 qbt_data->btc_name);
--	len += scnprintf(buf + len, sizeof(buf) - len, "Controller Category: %s\n",
--			 qbtc_category_name(qbt_data->category));
--
--	len += scnprintf(buf + len, sizeof(buf) - len, "VID: 0x%04x\n",
-+	len += scnprintf(buf + len, size - len, "VID: 0x%04x\n",
- 			 xport_data->idVendor);
--	len += scnprintf(buf + len, sizeof(buf) - len, "PID: 0x%04x\n",
-+	len += scnprintf(buf + len, size - len, "PID: 0x%04x\n",
- 			 xport_data->idProduct);
- 
--	skb_put_data(skb, buf, len);
--
--	btqcom_memdump_hdr(hdev, skb);
--
--	/*
--	 * Deliberately overfill to skb's full 512 bytes, then leverage
--	 * btqcom_memdump_hdr_room() to trim it back to the expected boundary.
--	 */
--	avail_room = HCI_DEVCD_HDR_SIZE_MAX - skb->len;
--	memset(skb_put(skb, avail_room), 'P', avail_room);
--	btqcom_memdump_hdr_room(skb);
--	skb_put_data(skb, HCI_DEVCD_HDR_END_MARKER, end_marker_len);
-+	return len;
- }
- 
- /* Used as the notify_change_t callback for qhci_devcd_register(). */
- static void btusb_qcom_notify_memdump(struct hci_dev *hdev, int state)
- {
- 	struct btusb_qcom *xport_data = btusb_qcom_xport_data(hdev);
- 	struct btqcom_data *qbt_data = hci_get_priv(hdev);
--	enum devcoredump_state old_state;
--
--	old_state = qbt_data->md_state;
- 
--	bt_dev_dbg(hdev, "memdump notify state: %s -> %s",
--		   hci_devcd_state_name(old_state),
--		   hci_devcd_state_name(state));
- 	bt_dev_dbg(hdev, "misc_flags: 0x%lx", READ_ONCE(qbt_data->misc_flags));
--	bt_dev_dbg(hdev, "md_pending_flags: 0x%lx, md_submit_err: %d",
--		   READ_ONCE(qbt_data->md_pending_flags),
--		   READ_ONCE(qbt_data->md_submit_err));
-+	bt_dev_dbg(hdev, "md_pending_flags: 0x%lx",
-+		   READ_ONCE(qbt_data->md_pending_flags));
- 
- 	switch (state) {
- 	case HCI_DEVCOREDUMP_IDLE:
- 		break;
- 	case HCI_DEVCOREDUMP_ACTIVE:
- 		usb_autopm_get_interface_no_resume(xport_data->intf);
--		bt_dev_dbg(hdev, "memdump notify: get autopm refcount");
- 		break;
- 	case HCI_DEVCOREDUMP_TIMEOUT:
--		bt_dev_err(hdev, "memdump notify: %s", hci_devcd_state_name(state));
--		qbt_data->md_submit_err = -ETIMEDOUT;
--		qbt_data->md_pending_flags = 0;
-+		WRITE_ONCE(qbt_data->md_pending_flags, 0);
- 		test_and_clear_bit(QBT_MISC_MEMDUMP_INCOMING,
- 				   &qbt_data->misc_flags);
- 		fallthrough;
- 	case HCI_DEVCOREDUMP_DONE:
- 	case HCI_DEVCOREDUMP_ABORT:
- 		usb_autopm_put_interface_no_suspend(xport_data->intf);
--		bt_dev_dbg(hdev, "memdump notify: put autopm refcount");
- 		break;
- 	}
- 
--	qbt_data->md_state = state;
--
- 	if (state == HCI_DEVCOREDUMP_TIMEOUT)
- 		btqcom_reset_async(hdev, 0);
- }
- 
- /* handle received memdump frame here */
- 
- static inline void btqcom_reset_memdump(struct btqcom_memdump *md)
- {
- 	memset(md, 0x00, sizeof(*md));
- 	md->subsys  = QHCI_SUBSYS_INVALID;
- }
- 
-+static u32 btqcom_get_memdump_size_flags(struct btqcom_data *qbt_data,
-+					 unsigned long *pending_flags)
-+{
-+	u32 dump_size;
-+
-+	if (qbt_data->category != QBTC_CAT_MSUBSYS) {
-+		*pending_flags = QMD_FLAG_PENDING_BT;
-+		return HCI_DEVCD_HDR_SIZE_MAX + qbt_data->md.size;
-+	}
-+
-+	*pending_flags = QMD_FLAG_PENDING_BT | QMD_FLAG_PENDING_PERI;
-+	dump_size = HCI_DEVCD_HDR_SIZE_MAX +
-+		    btqcom_memdump_maxsize[QHCI_SUBSYS_BT] +
-+		    HCI_DEVCD_HDR_SIZE_MAX +
-+		    btqcom_memdump_maxsize[QHCI_SUBSYS_PERI];
-+
-+	if (qbt_data->flags & QBT_FLAG_HAS_TMEL) {
-+		*pending_flags |= QMD_FLAG_PENDING_TMEL;
-+		dump_size += HCI_DEVCD_HDR_SIZE_MAX +
-+			     btqcom_memdump_maxsize[QHCI_SUBSYS_TMEL];
-+	}
-+
-+	return dump_size;
-+}
-+
- /*
-  * btqcom_submit_memdump - submit one memdump segment to QHCI devcoredump
-  * @hdev: the HCI device the memdump comes from
-  * @skb: the memdump segment payload
-  *
-  * See the "Multi-subsys memdump design" block above for the overall scheme
-  * this implements.
-  *
-  * Return: 0 on success,
-  *	1 if the memdump ended normally,
-  *	a negative errno on failure.
-  */
- static int btqcom_submit_memdump(struct hci_dev *hdev, struct sk_buff *skb)
- {
- 	struct btqcom_data *qbt_data = hci_get_priv(hdev);
- 	struct btqcom_memdump *md = &qbt_data->md;
--	unsigned int dump_size, seg_len;
- 	bool is_first_subsys = false;
-+	struct sk_buff *hdr_skb;
-+	u32 dump_size = 0;
- 	int ret = 0;
- 
--	dump_size = 0;
--	seg_len = skb->len;
--
- 	if (md->seqno == 0) {
- 		if (!test_and_set_bit(QBT_MISC_MEMDUMP_INCOMING,
- 				      &qbt_data->misc_flags)) {
- 			/* wake the waiter in btusb_do_cmd_timeout_work() */
- 			wake_up_var(&qbt_data->misc_flags);
- 			is_first_subsys = true;
--			qbt_data->md_submit_err = 0;
--			qbt_data->md_submit_size = 0;
--			if (qbt_data->category == QBTC_CAT_MSUBSYS) {
--				qbt_data->md_pending_flags = QMD_FLAG_PENDING_BT |
--							     QMD_FLAG_PENDING_PERI;
--				dump_size = HCI_DEVCD_HDR_SIZE_MAX +
--					    btqcom_memdump_maxsize[QHCI_SUBSYS_BT] +
--					    HCI_DEVCD_HDR_SIZE_MAX +
--					    btqcom_memdump_maxsize[QHCI_SUBSYS_PERI];
--
--				if (qbt_data->flags & QBT_FLAG_HAS_TMEL) {
--					qbt_data->md_pending_flags |= QMD_FLAG_PENDING_TMEL;
--					dump_size += HCI_DEVCD_HDR_SIZE_MAX +
--						     btqcom_memdump_maxsize[QHCI_SUBSYS_TMEL];
--				}
--			} else {
--				qbt_data->md_pending_flags = QMD_FLAG_PENDING_BT;
--				dump_size = HCI_DEVCD_HDR_SIZE_MAX + md->size;
--			}
-+			dump_size = btqcom_get_memdump_size_flags(qbt_data,
-+								  &qbt_data->md_pending_flags);
- 		}
- 
- 		bt_dev_info(hdev, "%s memdump incoming: %u bytes",
- 			    qhci_subsys_name(md->subsys), md->size);
- 		bt_dev_dbg(hdev, "md_pending_flags: 0x%lx",
- 			   qbt_data->md_pending_flags);
- 
- 		if (is_first_subsys) {
- 			ret = qhci_devcd_init(hdev, dump_size);
- 			if (ret) {
- 				kfree_skb(skb);
--				bt_dev_err(hdev, "init memdump failed: %pe",
--					   ERR_PTR(ret));
- 				return ret;
- 			}
- 		}
- 
--		if (!qbt_data->md_submit_err) {
--			struct sk_buff *hdr_skb;
--
--			hdr_skb = alloc_skb(HCI_DEVCD_HDR_SIZE_MAX, GFP_KERNEL);
--			if (hdr_skb) {
--				if (is_first_subsys)
--					btusb_qcom_memdump_hdr(hdev, hdr_skb);
--				else
--					btqcom_memdump_hdr(hdev, hdr_skb);
--				if (hdr_skb->len < HCI_DEVCD_HDR_SIZE_MAX)
--					skb_put_zero(hdr_skb,
--						     HCI_DEVCD_HDR_SIZE_MAX - hdr_skb->len);
--				ret = qhci_devcd_append(hdev, hdr_skb);
--			} else {
--				ret = -ENOMEM;
--			}
--			if (ret) {
--				qhci_devcd_abort(hdev);
--				kfree_skb(skb);
--				bt_dev_err(hdev, "append memdump header failed: %pe",
--					   ERR_PTR(ret));
--				return ret;
--			}
--			qbt_data->md_submit_size += HCI_DEVCD_HDR_SIZE_MAX;
--			bt_dev_info(hdev, "%s memdump header appended: %u bytes",
--				    qhci_subsys_name(md->subsys), HCI_DEVCD_HDR_SIZE_MAX);
--		}
--	}
--
--	ret = qbt_data->md_submit_err;
--	if (ret) {
--		kfree_skb(skb);
--	} else {
--		ret = qhci_devcd_append(hdev, skb);
--		if (unlikely(ret)) {
-+		hdr_skb = btqcom_memdump_hdr(hdev, is_first_subsys);
-+		if (IS_ERR(hdr_skb))
-+			ret = PTR_ERR(hdr_skb);
-+		else
-+			ret = qhci_devcd_append(hdev, hdr_skb);
-+		if (ret) {
- 			qhci_devcd_abort(hdev);
--			bt_dev_err(hdev, "append memdump failed: %pe", ERR_PTR(ret));
--		} else {
--			md->submit_size += seg_len;
--			qbt_data->md_submit_size += seg_len;
-+			kfree_skb(skb);
-+			return ret;
- 		}
-+		bt_dev_info(hdev, "%s memdump header appended: %u bytes",
-+			    qhci_subsys_name(md->subsys), HCI_DEVCD_HDR_SIZE_MAX);
- 	}
- 
-+	ret = qhci_devcd_append(hdev, skb);
-+	if (ret)
-+		qhci_devcd_abort(hdev);
-+
- 	if (md->seqno != QHCI_MEMDUMP_SEQ_LAST)
- 		return ret;
- 
--	if (md->submit_size == md->size)
--		bt_dev_info(hdev, "%s memdump fully collected",
--			    qhci_subsys_name(md->subsys));
--	else
--		bt_dev_err(hdev, "%s memdump partially collected %u/%u bytes",
--			   qhci_subsys_name(md->subsys), md->submit_size, md->size);
--
- 	qbt_data->md_pending_flags &= ~qmd_subsys_to_flag(md->subsys);
- 	if (qbt_data->md_pending_flags) {
- 		bt_dev_dbg(hdev, "md_pending_flags: 0x%lx",
- 			   qbt_data->md_pending_flags);
- 		return ret;
- 	}
- 
- 	if (test_and_clear_bit(QBT_MISC_MEMDUMP_INCOMING, &qbt_data->misc_flags))
- 		bt_dev_dbg(hdev, "clear MEMDUMP_INCOMING on memdump completion");
- 
--	if (ret) {
--		bt_dev_err(hdev, "memdump complete failed: %pe", ERR_PTR(ret));
--		return ret;
--	}
-+	if (!ret)
-+		ret = qhci_devcd_complete(hdev);
- 
--	ret = qhci_devcd_complete(hdev);
--	if (ret) {
--		qhci_devcd_abort(hdev);
--		bt_dev_err(hdev, "memdump complete failed: %pe", ERR_PTR(ret));
--	} else {
--		ret = 1;
--		bt_dev_info(hdev, "memdump completed: %u bytes",
--			    qbt_data->md_submit_size);
--	}
--	return ret;
-+	return ret < 0 ? ret : 1;
- }
- 
- /*
-  * btqcom_handle_memdump - handle one memdump segment
-  * @hdev: the HCI device the @skb comes from
-  * @skb: the memdump segment to handle
-  *
-  * Return: 0 on success,
-@@ -1506,25 +1412,19 @@ static int btqcom_handle_memdump(struct hci_dev *hdev, struct sk_buff *skb)
- 	ret = btqcom_submit_memdump(hdev, skb);
- 	if (seq_no != QHCI_MEMDUMP_SEQ_LAST)
- 		md->seqno = seq_no + 1;
- 
- 	goto out_reset_md;
- 
- out_abort_md:
- 	kfree_skb(skb);
--	if (qbt_data->md_pending_flags && !qbt_data->md_submit_err) {
--		qhci_devcd_abort(hdev);
--		bt_dev_err(hdev, "abort memdump");
--	}
-+	qhci_devcd_abort(hdev);
- 
- out_reset_md:
--	if (ret < 0 && !qbt_data->md_submit_err)
--		qbt_data->md_submit_err = ret;
--
- 	if (seq_no == QHCI_MEMDUMP_SEQ_LAST)
- 		btqcom_reset_memdump(md);
- 
- 	return ret;
- }
- 
- /*
-  * ============================================================================
-@@ -2926,19 +2826,16 @@ static int btusb_do_reset_work(struct hci_dev *hdev, void *type)
- {
- 	struct btusb_qcom *xport_data = btusb_qcom_xport_data(hdev);
- 	struct gpio_desc *reset_gpio = xport_data->reset_gpio;
- 	struct btqcom_data *qbt_data = hci_get_priv(hdev);
- 	int ret;
- 
- 	bt_dev_dbg(hdev, "%s reset: misc_flags(0x%lx)", (char *)type,
- 		   READ_ONCE(qbt_data->misc_flags));
--	bt_dev_dbg(hdev, "md_state: %s, md_submit_err: %d",
--		   hci_devcd_state_name(READ_ONCE(qbt_data->md_state)),
--		   READ_ONCE(qbt_data->md_submit_err));
- 
- 	if (test_and_set_bit(QBT_MISC_RESET_ACTIVE, &qbt_data->misc_flags)) {
- 		bt_dev_info(hdev, "reset already in progress");
- 		return 0;
- 	}
- 
- 	if (xport_data->prepare_reset)
- 		xport_data->prepare_reset(hdev);
-@@ -3001,18 +2898,17 @@ static void btqcom_reset_async(struct hci_dev *hdev, unsigned int delay_ms)
-  */
- static int btusb_do_cmd_timeout_work(struct hci_dev *hdev,
- 				     void *data __maybe_unused)
- {
- 	struct btqcom_data *qbt_data = hci_get_priv(hdev);
- 	unsigned int wait_ms = 0;
- 	int ret = 0;
- 
--	if (!(qbt_data->flags & QBT_FLAG_MEMDUMP) ||
--	    !(qbt_data->flags & QBT_FLAG_CMD_TIMEOUT_MEMDUMP))
-+	if (!(qbt_data->flags & QBT_FLAG_CMD_TIMEOUT_MEMDUMP))
- 		goto out_reset;
- 
- 	switch (qbt_data->category) {
- 	case QBTC_CAT_LEGACY:
- 		return -EOPNOTSUPP;
- 	case QBTC_CAT_UNIFIED:
- 		wait_ms = 800;
- 		ret = qbt_error_fatal_cmd(hdev);
-@@ -3092,38 +2988,28 @@ static void btusb_qcom_reset(struct hci_dev *hdev)
- 	btqcom_reset_async(hdev, 0);
- }
- 
- /* Implements hdev->hw_error(). */
- static void btqcom_hw_error(struct hci_dev *hdev, u8 code)
- {
- 	const char *subsys_name = qhci_subsys_name(QHCI_SUBSYS_PERI);
- 	struct btqcom_data *qbt_data = hci_get_priv(hdev);
--	int res;
- 
- 	if (!test_bit(QBT_MISC_HWERR_PERI, &qbt_data->misc_flags)) {
- 		set_bit(QBT_MISC_HWERR_BT, &qbt_data->misc_flags);
- 		subsys_name = qhci_subsys_name(QHCI_SUBSYS_INVALID);
- 	}
- 
- 	bt_dev_info(hdev, "%s hardware error (0x%02x)", subsys_name, code);
- 	bt_dev_dbg(hdev, "md_pending_flags: 0x%lx", qbt_data->md_pending_flags);
--	bt_dev_dbg(hdev, "md_submit_err: %d", qbt_data->md_submit_err);
- 
--	if (qbt_data->md_pending_flags && !qbt_data->md_submit_err) {
--		res = qhci_devcd_complete(hdev);
--		if (res)
--			bt_dev_err(hdev, "memdump complete on %s hardware error failed: %pe",
--				   subsys_name, ERR_PTR(res));
--		else
--			bt_dev_info(hdev, "memdump completed on %s hardware error: %u bytes",
--				    subsys_name, qbt_data->md_submit_size);
--	}
-+	qhci_devcd_complete(hdev);
- 
--	qbt_data->md_pending_flags = 0;
-+	WRITE_ONCE(qbt_data->md_pending_flags, 0);
- 
- 	if (test_and_clear_bit(QBT_MISC_MEMDUMP_INCOMING, &qbt_data->misc_flags))
- 		bt_dev_dbg(hdev, "clear MEMDUMP_INCOMING on %s hardware error", subsys_name);
- }
- 
- static int btusb_qcom_shutdown_unified(struct hci_dev *hdev)
- {
- 	struct btqcom_data *qbt_data = hci_get_priv(hdev);
-@@ -4053,21 +3939,18 @@ static void devm_btusb_qcom_deinit(void *data)
- {
- 	struct btqcom_data *qbt_data = data;
- 	struct btusb_qcom *xport_data;
- 
- 	if (!qbt_data->inited)
- 		return;
- 
- 	xport_data = qbt_data->xport_data;
--	if (qbt_data->md_ready) {
--		qhci_devcd_abort(qbt_data->hdev);
--		mutex_destroy(&qbt_data->devcd.lock);
--		qbt_data->md_ready = false;
--	}
-+	qhci_devcd_abort(qbt_data->hdev);
-+	mutex_destroy(&qbt_data->devcd.lock);
- 	mutex_destroy(&qbt_data->req_mutex);
- 	mutex_destroy(&xport_data->tx_mutex);
- 
- 	qbt_data->inited = false;
- 	bt_dev_dbg(qbt_data->hdev, "btusb qcom deinited");
- }
- 
- static void __maybe_unused btusb_qcom_deinit(struct btqcom_data *qbt_data)
-@@ -4084,28 +3967,26 @@ static void __maybe_unused btusb_qcom_deinit(struct btqcom_data *qbt_data)
-  * e.g. @fw_dir and @fw_logging.
-  *
-  * Return: 0 on success, or a negative errno on failure.
-  */
- static int btusb_qcom_init(struct btqcom_data *qbt_data)
- {
- 	struct btusb_qcom *xport_data = qbt_data->xport_data;
- 	struct hci_dev *hdev = qbt_data->hdev;
-+	unsigned int timeout_ms = 8000;
- 	int res;
- 
- 	/* just in case the BTC has been reporting memdump */
--	if (qbt_data->md_ready)
-+	if (qbt_data->inited)
- 		qhci_devcd_abort(hdev);
- 
- 	WRITE_ONCE(qbt_data->misc_flags, 0);
- 	WRITE_ONCE(qbt_data->work_flags, 0);
- 
--	qbt_data->md_state = HCI_DEVCOREDUMP_IDLE;
--	qbt_data->md_submit_err = 0;
--	qbt_data->md_submit_size = 0;
- 	qbt_data->md_pending_flags = 0;
- 	btqcom_reset_memdump(&qbt_data->md);
- 
- 	WRITE_ONCE(qbt_data->req, NULL);
- 	WRITE_ONCE(qbt_data->req_state, QHCI_REQ_DONE);
- 
- 	if (qbt_data->inited)
- 		return 0;
-@@ -4134,26 +4015,21 @@ static int btusb_qcom_init(struct btqcom_data *qbt_data)
- 
- 	hdev->set_bdaddr        = btqcom_set_bdaddr;
- 	hdev->reset             = btusb_qcom_reset;
- 	hdev->shutdown          = btusb_qcom_shutdown;
- 	hdev->hw_error          = btqcom_hw_error;
- 	hdev->handle_ev_vendor  = btqcom_handle_ev_vendor;
- 	hdev->recv_vendor_pkt   = btqcom_recv_vendor_pkt;
- 
--	qbt_data->md_ready = false;
--	if (qbt_data->flags & QBT_FLAG_MEMDUMP) {
--		unsigned int timeout_ms = 8000;
--
--		if (qbt_data->category == QBTC_CAT_MSUBSYS)
--			timeout_ms = 12000;
--		qhci_devcd_register(hdev, btusb_qcom_trigger_memdump, NULL,
--				    btusb_qcom_notify_memdump, timeout_ms);
--		qbt_data->md_ready = true;
--	}
-+	if (qbt_data->category == QBTC_CAT_MSUBSYS)
-+		timeout_ms = 12000;
-+	qhci_devcd_register(hdev, btusb_qcom_trigger_memdump,
-+			    btusb_qcom_memdump_hdr,
-+			    btusb_qcom_notify_memdump, timeout_ms);
- 
- 	/* pairs with smp_load_acquire() in btusb_qcom_disconnect() */
- 	smp_store_release(&qbt_data->inited, true);
- 
- 	bt_dev_dbg(hdev, "btusb qcom inited");
- 	return 0;
- }
- 
-@@ -4275,17 +4151,16 @@ static int btqcom_post_setup(struct hci_dev *hdev)
- 	struct btqcom_data *qbt_data = hci_get_priv(hdev);
- 	struct qbtc_subsys_data *subsys_data;
- 	char *build_info = NULL;
- 	char buf[512];
- 	int len = 0;
- 	int res;
- 
- 	bt_dev_dbg(hdev, "flags: 0x%lx", qbt_data->flags);
--	bt_dev_info(hdev, "memdump ready? %s", str_yes_no(qbt_data->md_ready));
- 
- 	qbt_config_fw_logging(hdev, qbt_data->fw_logging);
- 
- 	hci_set_hw_info(hdev, "%s", qbt_data->btc_name);
- 	if (qbt_data->category == QBTC_CAT_MSUBSYS) {
- 		subsys_data = &qbt_data->subsys[QBTC_SUBSYS_PERI];
- 		if (subsys_data->build_info[0] == '\0') {
- 			res = qperi_get_subsys_build_info(hdev, QHCI_SUBSYS_PERI,
-@@ -4431,18 +4306,17 @@ int btusb_qcom_disconnect(struct hci_dev *hdev)
- 
- 	/* pairs with smp_store_release() in btusb_qcom_init() */
- 	if (!smp_load_acquire(&qbt_data->inited))
- 		return 0;
- 
- 	bt_dev_dbg(hdev, "disconnection: misc_flags(0x%lx)",
- 		   READ_ONCE(qbt_data->misc_flags));
- 
--	if (qbt_data->md_ready)
--		qhci_devcd_abort(hdev);
-+	qhci_devcd_abort(hdev);
- 
- 	qperi_tx_sync_cancel_sync(hdev, -ENODEV);
- 	if (test_and_clear_bit(QBT_MISC_CMD_TIMEOUT, &qbt_data->misc_flags)) {
- 		wake_up_var(&qbt_data->misc_flags);
- 		bt_dev_dbg(hdev, "wake command-timeout waiter on disconnection");
- 	}
- 	disable_delayed_work_sync(&qbt_data->dwork);
- 
+testcase: vm-scalability
+config: x86_64-rhel-9.4
+compiler: gcc-14
+test machine: 512 threads 4 sockets Intel(R) Xeon(R) 6768P  CPU @ 2.4GHz (Granite Rapids) with 128G memory
+parameters:
+
+	runtime: 300s
+	test: anon-r-rand-mt
+	cpufreq_governor: performance
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/20261228114338.f135a93c-lkp@intel.com
+
+
+Details are as below:
+-------------------------------------------------------------------------------------------------->
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261228/20261228114338.f135a93c-lkp@intel.com
+
+=========================================================================================
+compiler/cpufreq_governor/kconfig/rootfs/runtime/tbox_group/test/testcase:
+  gcc-14/performance/x86_64-rhel-9.4/debian-13-x86_64-20250902.cgz/300s/lkp-gnr-4sp2/anon-r-rand-mt/vm-scalability
+
+commit: 
+  fe73aa910e ("mm/vma: only permit MAP_PRIVATE /dev/zero to be mapped anonymous")
+  e59c9a971a ("mm/vma: make MAP_PRIVATE-mapped /dev/zero mappings truly anonymous")
+
+fe73aa910ea53ed5 e59c9a971a9f4924b54e8abad3f
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+    593545           -14.6%     506905        vm-scalability.median
+ 3.038e+08           -14.2%  2.608e+08        vm-scalability.throughput
+     42639 ±  2%     +28.7%      54882 ±  8%  vm-scalability.time.involuntary_context_switches
+     40776            +2.9%      41943        vm-scalability.time.percent_of_cpu_this_job_got
+     56.87 ± 13%   +1906.2%       1140 ±  5%  vm-scalability.time.system_time
+      7744            +3.2%       7989        vm-scalability.time.user_time
+      2342 ±  7%     +29.4%       3030 ±  4%  vm-scalability.time.voluntary_context_switches
+
+
+Disclaimer:
+Results have been estimated based on internal Intel analysis and are provided
+for informational purposes only. Any difference in system hardware or software
+design or configuration may affect actual performance.
+
 
 -- 
-2.34.1
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
