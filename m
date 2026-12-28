@@ -1,79 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798431320;
-	b=muo4NkcO1oUa4SwCJHQJ0E4PbBQR/aeeNn+Uz7oi/lZa1hWyZm7LTy+00LUoxjEyTMBQ
-	 IdX2cDSpfzFlvn+s918NiXuMKQ/vJ7QEhgMUkXNZswZc0g0xHvkEuMAdRDOhEAodjErfS
-	 muoVovIZdS9tSVvppuK7o7+qbexIqVVgm939/3cAjNz0JH8Qqddt1PvTuVt9qWgNhGsfC
-	 oc6cL7nGOG7/h6Qrdr1NZfLig7+441mT+jL5OYsj9x+JU/yHMQJIIj+sSSe+NnXX1wgKP
-	 etei1N9gzSwC6TrU7N20AFqwq8tyNiKLw7X/Z/38XusC3z/gh0azHbZonioS97XqnwQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798431320;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vQb5I2REAnzas/Ieq4BfTfRMk8zMycadJo4z+g1oZBM=;
-	b=xYwLuabTpigExQduGhScXsye/VdvrIpYLy4tGFg+aK3gKPEB9sIn3txJf6Y6QoYA2PDR
-	 NN0ntum3zwkbr5WquSYD1AmZZLps+bHnkr+9COoBcU1I+mwc3AFVA45mmrUkmIryc/uqO
-	 flW/EdDpVBamf1z+2pDEGpF4aZXvnMYR7XjQJ6W2VD4IreXVPzntAFNLJwf0Bwsdca99q
-	 vr2clzDvukQ0TMIifqoLwvsY80ArsZVFPxSA2AbSULlSZqjSgYd+iFYBMeEaHA8IlYvp5
-	 PQd52EnxwsYfmaqsap6dYTediAYH8vzK3Jld/nx2c2vnGnqsPHhRIIUZH2iqC2vJ4eg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXFRtLPG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DBF0606A31F;
-	Mon, 28 Dec 2026 04:15:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798431646;
+	b=MT5QHJPQ0lzB9LPY2AJqG9EESvVnp9edXKJ7EvX3B0zX294S8PgSwX715VP0XgpYkfR1
+	 nyrdc9ERxInS8/4tLoiBGFhUewcOoKAbOl9UGWkYaANWLj+F2WBQ1DLBIa6hXEoe1eh3W
+	 aa0CA+HZXM5w/T7SyeiRILraesaNYAuSxQMwvoXX9dq8PfuEJtWayhnsMySBoSZe/5yep
+	 3nOQXTeBypEtbzcCifGca6sdBPdW+psuOPnZcaCjFt9D/YGblyBPJgPH0j9j40UBgSIHY
+	 +H3MyaJu5bVoA1axnGaSd7IpP+xtYFsgKXAznTSKNPwfzO7DD9bdjmcyWKNYDr3vz0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798431646;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:DKIM-Signature;
+	bh=10vRR8wAov2VgmbsBaVRsGDa4S2WGYthhibJWJhLIDE=;
+	b=0/ZvoippthB0Z6ZzxYDlcolfSHHlwioLH1OBENkEdNX+rtiA2YJPBYIsCzR0swBCldgw
+	 JguFoMuOULLcAuuFOo//J80IJMN3xRdZAZc8mLh0jo2nPFuCkm1alJVujQqlB2TwJULKo
+	 EZKu+/zYopXkOCal2HtRvsbccb8x3BJeffoWUIvrqMrXTgQ8sNvkckXV+pbh3TFmiHjtd
+	 E+qDhzmqGIh2Wk0Gg3VaDI7khD0Cb6dXhc32wN8FfmGzKduN+h0dKQmUfJnJHuw0MJ/5G
+	 dxP1RbTDu53QoL1SMERvlCabUEV4tlLbbY50ezFZXDUJupmCivZlED9d7t9VQ0HO1lg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=TIdykeFi;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id 6CB90606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 04:20:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CB90606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXFRtLPG
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798431320;
-	b=kakx/lFv60y+7P0/AoT4duKdfhMPO+/pXo1FCQE/AKZyjHf0Pu0xgs+I/gkqPUcq79JY
-	 nOopLvQWnl+Qq6TAqpZEUTrF9h8R3/n10vD/pJcPjeoZDHM05wxgN3iDJodyarL0YvGAo
-	 Al6r0zS8CxVNIUrQYeqrk6lQ9nZm8jgtJ4ASs/kltHvYnrZMYt1Rf2sIVweSVfPURAK8I
-	 5KvrcRrmwSFqvFh3kkvEHOwMUN1uzpYRyK0WtOFxDF/AlFGSGDxhJFn3WmmDwohJQi+ij
-	 OKYT10NkaBtZo6OFrvL1lx1TKVUklrZSpDobuAotouf0hxqfQleNBu8y/sGHIMGOFtQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798431320;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vQb5I2REAnzas/Ieq4BfTfRMk8zMycadJo4z+g1oZBM=;
-	b=to8ZsvYyo7gQHaGRxfWI0CS6ZFshWIStMM/jc/oAhexuCQ0rDTSP0eBijmHhZ/fNkcn3
-	 BOoygviZ2icUkEcJnXwJbzGOECV84KaN2OC7TFqXarmGFGoYheL5HtAsFqmqCbkXhSQD9
-	 3leBKLNfn82qVHIXTQCiutShlwVeg7QllAqHFutvgGydM7XQTCw0kit3HJjEsmx/HiZkr
-	 6HhDxWvAcGpDnSSi7Hxrscb4SbNfJwn29clbfxsLqrGyO7OFymmlGSZWJ6j9l7+D2y/IT
-	 kzTy8WkK5q95jM1O83YAfJaeu63oH2rLuX/PHP4xGNr6eXNPzmsmI/rvi0tyGpyvQog==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4947D1F000DA;
-	Mon, 28 Dec 2026 04:15:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798431320;
-	bh=vQb5I2REAnzas/Ieq4BfTfRMk8zMycadJo4z+g1oZBM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=HXFRtLPGR6a0K+Oq9YrHu74oebNIOwk/Bqndsr4wgYpyw44TCFe+AFPNoX9aKNtuK
-	 pCXA97jylnYy1XYnpdxp/yiUkW6ZDt2PpEde0PHXrdw7HjSNOjWe6n6Y0PmAKkAjwi
-	 +QnZxB5ZkC4k8W3HMQONIXZ025SeuSMTmJ6NtZAxa6Pf8TYmraLrnc8VzD88c5tKwD
-	 BeeWrqkNqn37PHYKuIHLmmqYvdtDO3W7RtlGFh5LBsByZuTSct158KdHPwj9x4TNqk
-	 3WMoc9zuckurVGcDuVPSHPGzdqUgYihCFkmw6zFkZqNKdA9mxTmzGUAJwh5lA8wa2k
-	 MDmbR6K4Yg2eA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CA0F75826B;
-	Mon, 28 Dec 2026 04:15:18 +0000 (UTC)
-From: Matt Cabrices via B4 Relay <devnull+mattcabrices.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 23:15:13 -0500
-Subject: [PATCH] usb: typec: tcpm: Wait for a stable Rp before changing the
- current limit
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=TIdykeFi
+X-MD-Sfrom: lirongqing@baidu.com
+X-MD-SrcIP: 172.31.50.47
+From: lirongqing <lirongqing@baidu.com>
+To: Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, <iommu@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>
+CC: Li RongQing <lirongqing@baidu.com>
+Subject: [PATCH RFC] dma/swiotlb: index IO TLB pools in an XArray
+Date: Mon, 28 Dec 2026 12:20:25 +0800
+Message-ID: <20261228042025.2195-1-lirongqing@baidu.com>
+X-Mailer: git-send-email 2.17.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,229 +50,297 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-usb-tcpm-stable-rp-v1-1-ccfda9897a68@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CQAxG4auQrm0CXQDhKsYFHX61RHEyHYgJ4
- e6OuvwW7+3kSAanodopYTO311LQnCoK93G5gW0qJqmlbUQ6Xl05h/hkz6M+wCnypEArnfYSQCW
- MCVd7/6bny9++6oyQvyc6jg++Ej1edgAAAA==
-X-Change-ID: 20261227-usb-tcpm-stable-rp-dbee627b82ce
-To: Badhri Jagan Sridharan <badhri@google.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Haipeng Lin <jimmie.lin@gmail.com>, Matt Cabrices <mattcabrices@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798431320; l=8372;
- i=mattcabrices@gmail.com; s=20261227; h=from:subject:message-id;
- bh=Ay1VoPYrCVvFoBPWszogAPtL6YJuKzGvD1XnD0PQKPk=;
- b=EcCZvnIFLSfbt6tXGKVZUpGyK2afLYuD7tCp4OHSO+wIKzNNNMmRWACLkurcltDRUUleFcxT1
- GcGkOrP7NVgAsxjOOgkCfv/df4/N0fnkmHX0SwlNqEhfoZVIDsYaS0S
-X-Developer-Key: i=mattcabrices@gmail.com; a=ed25519;
- pk=O3EYwFJ6RGuQV3rCuhEBLpdFyMKFDsZy/HLXUaj1LU8=
-X-Endpoint-Received: by B4 Relay for mattcabrices@gmail.com/20261227 with
- auth_id=2005
-X-Original-From: Matt Cabrices <mattcabrices@gmail.com>
-Reply-To: mattcabrices@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
+X-ClientProxiedBy: bjkjy-exc13.internal.baidu.com (172.31.51.13) To
+ bjkjy-exc3.internal.baidu.com (172.31.50.47)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1798431636;
+	bh=10vRR8wAov2VgmbsBaVRsGDa4S2WGYthhibJWJhLIDE=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=TIdykeFiGc4WIc8uAjPGn1V9vAkGFBPh4HOkPktlxP3X3VNMx3ozLER/G3MnF6j+3
+	 CdozN85Ms6swyaomFgxXkjFMk4SInDJkJ64caWoqVMjG7SvgVpCvJwcGu1ijFrg2r+
+	 lU7jIFzm6K5ya4AdBEuFziNQx5OA6f7vUoCs/DpIk+yh2lgLmGTQheZFjCH2jF8umY
+	 11+iOjyrgFNWl/aPh45ghiHqCnxsvUTFMhHb2rWrRGbP/GH4vp+qooyQCoKCiP81Bq
+	 CdJYwutlEF23146nhtVrtcVTR/wMzNel1mxqbhNfcFXtIlBrdPy1B13CLl5D9hOZLb
+	 TiORFdEKp2oDg==
 
-From: Matt Cabrices <mattcabrices@gmail.com>
+From: Li RongQing <lirongqing@baidu.com>
 
-A sink without a PD contract takes the current that the source advertises
-with its Rp. In SNK_READY, every change of it is applied at once.
+__swiotlb_find_pool() linearly scans mem->pools and the per-device
+transient pool list on every unmap/sync. With thousands of transient
+pools this becomes a measurable background CPU hotspot.
 
-A source that supports PD 3.x switches Rp to 1.5 A (SinkTxNG) while it
-sends a message. If the sink does not answer, because of "pd-disable" for
-example, the source keeps sending its capabilities, and the limit follows
-each time:
+Index all IO TLB pools in mem->pools_xa keyed by PFN and look them up
+with xa_load() in __swiotlb_find_pool(). Retain the list traversal as a
+fallback if XArray node allocation fails. A partially completed range
+store is harmless for the same reason: the pool is added to the lists
+before it is indexed, so lookups for the unindexed part of its range
+fall back to the lists.  The two-step publication cannot race with the
+deletion of the pool: transient pools are used only by the allocation
+that created them (the allocation search scans mem->pools, never
+dev->dma_io_tlb_pools), so while the pool is being indexed it still
+holds that in-flight allocation, whose bounce address is only returned
+to the driver once the pool is fully published.  A transient pool is
+deleted with its single buffer, so nothing can empty it earlier.
 
-  [ 1444.965071] CC1: 5 -> 4, CC2: 0 -> 0 [state SNK_READY, polarity 0, connected]
-  [ 1444.965075] Setting voltage/current limit 5000 mV 1500 mA
-  [ 1444.966213] CC1: 4 -> 5, CC2: 0 -> 0 [state SNK_READY, polarity 0, connected]
-  [ 1444.966217] Setting voltage/current limit 5000 mV 3000 mA
+Transient pools are only visible to the device that created them: the
+list lookups scan mem->pools and dev->dma_io_tlb_pools, never another
+device's transient pools. Record the owning device in pool->owner when a
+transient pool is created (%NULL for pools shared by all devices of the
+allocator), and ignore foreign transient pools found in the XArray;
+addresses in another device's transient pool then fall through to the
+lists and return %NULL, as before.
 
-On an MT6835 tablet with such a charger, that is about 12 changes of the
-charger's input limit per second, for as long as it is plugged in.
+mem->pools_xa is modified only by swiotlb_pool_xa_insert() and
+swiotlb_pool_xa_remove(), which both hold the xa_lock with interrupts
+disabled; readers never take the xa_lock, as xa_load() is RCU-based.
+The transient-pool insert can run in hardirq context, and
+xa_store_range() takes the xa_lock with a plain spin_lock() regardless
+of the XArray lock flags (those only control how the lock is reacquired
+after being dropped to allocate nodes), so the helpers disable
+interrupts explicitly, which is equivalent to acquiring the xa_lock
+with spin_lock_irqsave().  Removing a pool cannot fail: erasing a range
+with xa_store_range() never allocates memory, so no stale entries can
+result from a failed removal.
 
-The Type-C specification lets a sink wait for tRpValueChange, 10 to 20 ms,
-before it takes a new value as a change. Do that: start a timer when the
-advertised current is no longer the one in use, and stop it when the source
-is back at that one. A change to a lower value does not restart the timer,
-so a source that keeps changing between lower values cannot delay the
-reaction beyond tSinkAdj (60 ms). A change to a higher value than the one
-in use does restart it, so that a short one is never taken. Without Rp, the
-limit goes to 0 at once, as before.
+The XArray of the default allocator is initialized statically next to
+the lock and the pool list it mirrors; the reserved-memory allocator
+initializes its XArray when its io_tlb_mem is allocated, so every
+pools_xa is fully initialized before it can be used.
 
-Tested under QEMU with KASAN and lockdep, with a pretend port controller:
-changes of 1 ms are ignored, lasting ones are applied after 15 to 17 ms,
-and a source that flaps between lower values is followed within 20 ms.
-An MT6835 tablet runs with this change. On a PD charger, the CC pins
-changed 102 times in the first ten seconds, and the limit was set once,
-to 3 A.
+swiotlb_exit() removes the default pool from the XArray before tearing
+it down, so that no entries for the torn-down pool are left behind.
 
-Written with Claude (Anthropic), which also wrote this changelog.
-Reviewed with Gemini (Google), which found that earlier versions could put
-off a lower limit for as long as the source kept changing its Rp, and take
-a higher one that lasted only for a moment.
-
-Fixes: f0690a25a140 ("staging: typec: USB Type-C Port Manager (tcpm)")
-Cc: Haipeng Lin <jimmie.lin@gmail.com>
-Signed-off-by: Matt Cabrices <mattcabrices@gmail.com>
+Signed-off-by: Li RongQing <lirongqing@baidu.com>
 ---
-This changes the same place in _tcpm_cc_change() as "usb: typec: tcpm:
-Wait for SinkTxOk instead of polling for it" [1]. The two do not depend on
-each other: with both, tcpm_rp_value_changed() replaces the call of
-tcpm_set_current_limit(), and the new "else if" of [1] stays as it is. That
-builds. I can rebase if [1] is applied first.
+ include/linux/swiotlb.h | 13 +++++++-
+ kernel/dma/Kconfig      |  1 +
+ kernel/dma/swiotlb.c    | 81 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 94 insertions(+), 1 deletion(-)
 
-[1] https://lore.kernel.org/linux-usb/20261219094902.2250467-1-gabin278@gmail.com/
----
- drivers/usb/typec/tcpm/tcpm.c | 65 +++++++++++++++++++++++++++++++++++++++++--
- include/linux/usb/pd.h        |  1 +
- 2 files changed, 63 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-index d839695f6..6d159493f 100644
---- a/drivers/usb/typec/tcpm/tcpm.c
-+++ b/drivers/usb/typec/tcpm/tcpm.c
-@@ -542,6 +542,8 @@ struct tcpm_port {
- 	struct kthread_work vdm_state_machine;
- 	struct hrtimer enable_frs_timer;
- 	struct kthread_work enable_frs;
-+	struct hrtimer rp_value_timer;
-+	struct kthread_work rp_value_work;
- 	struct hrtimer vdm_discovery_timer;
- 	struct kthread_work vdm_discovery_work;
- 	bool vdm_discovery_armed;
-@@ -6626,6 +6628,29 @@ static void tcpm_state_machine_work(struct kthread_work *work)
- 	mutex_unlock(&port->lock);
+diff --git a/include/linux/swiotlb.h b/include/linux/swiotlb.h
+index 5f24edf4..f035f07 100644
+--- a/include/linux/swiotlb.h
++++ b/include/linux/swiotlb.h
+@@ -9,6 +9,7 @@
+ #include <linux/limits.h>
+ #include <linux/spinlock.h>
+ #include <linux/workqueue.h>
++#include <linux/xarray.h>
+ 
+ struct device;
+ struct page;
+@@ -69,6 +70,9 @@ extern void __init swiotlb_update_mem_attributes(void);
+  * @node:	Member of the IO TLB memory pool list.
+  * @dyn_free:	RCU work item used to free the pool from process context.
+  * @transient:  %true if transient memory pool.
++ * @owner:	Device that exclusively owns this pool. Only transient pools
++ *		have an owner; %NULL means the pool is shared by all devices
++ *		of the allocator.
+  * @cc_shared:	%true if the pool memory is shared for confidential computing.
+  */
+ struct io_tlb_pool {
+@@ -85,6 +89,7 @@ struct io_tlb_pool {
+ 	struct list_head node;
+ 	struct rcu_work dyn_free;
+ 	bool transient;
++	struct device *owner;
+ 	bool cc_shared;
+ #endif
+ };
+@@ -102,6 +107,10 @@ struct io_tlb_pool {
+  * @phys_limit:	Maximum allowed physical address.
+  * @lock:	Lock to synchronize changes to the list.
+  * @pools:	List of IO TLB memory pool descriptors (if dynamic).
++ * @pools_xa:	XArray of IO TLB pools, indexed by PFN. Modified only by
++ *		swiotlb_pool_xa_insert()/swiotlb_pool_xa_remove(), which
++ *		hold the xa_lock with interrupts disabled; readers use
++ *		xa_load() and never take the lock.
+  * @dyn_alloc:	Dynamic IO TLB pool allocation work.
+  * @total_used:	The total number of slots in the pool that are currently used
+  *		across all areas. Used only for calculating used_hiwater via boot
+@@ -123,6 +132,7 @@ struct io_tlb_mem {
+ 	u64 phys_limit;
+ 	spinlock_t lock;
+ 	struct list_head pools;
++	struct xarray pools_xa;
+ 	struct work_struct dyn_alloc;
+ #endif
+ #ifdef CONFIG_DEBUG_FS
+@@ -161,7 +171,8 @@ static inline struct io_tlb_pool *swiotlb_find_pool(struct device *dev,
+ 	 * If a SWIOTLB address is checked on another CPU, then it was
+ 	 * presumably loaded by the device driver from an unspecified private
+ 	 * data structure. Make sure that this load is ordered before reading
+-	 * dev->dma_uses_io_tlb here and mem->pools in __swiotlb_find_pool().
++	 * dev->dma_uses_io_tlb here and mem->pools or mem->pools_xa in
++	 * __swiotlb_find_pool().
+ 	 *
+ 	 * This barrier pairs with smp_mb() in swiotlb_find_slots().
+ 	 */
+diff --git a/kernel/dma/Kconfig b/kernel/dma/Kconfig
+index c73f280..1289cfb 100644
+--- a/kernel/dma/Kconfig
++++ b/kernel/dma/Kconfig
+@@ -112,6 +112,7 @@ config SWIOTLB_DYNAMIC
+ 	bool "Dynamic allocation of DMA bounce buffers"
+ 	default n
+ 	depends on SWIOTLB
++	select XARRAY_MULTI
+ 	help
+ 	  This enables dynamic resizing of the software IO TLB. The kernel
+ 	  starts with one memory pool at boot and it will allocate additional
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index db65e87..c476b7f 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -44,6 +44,7 @@
+ #include <linux/string.h>
+ #include <linux/swiotlb.h>
+ #include <linux/types.h>
++#include <linux/xarray.h>
+ #ifdef CONFIG_DMA_RESTRICTED_POOL
+ #include <linux/of.h>
+ #include <linux/of_fdt.h>
+@@ -89,6 +90,7 @@ static void swiotlb_dyn_alloc(struct work_struct *work);
+ static struct io_tlb_mem io_tlb_default_mem = {
+ 	.lock = __SPIN_LOCK_UNLOCKED(io_tlb_default_mem.lock),
+ 	.pools = LIST_HEAD_INIT(io_tlb_default_mem.pools),
++	.pools_xa = XARRAY_INIT(io_tlb_default_mem.pools_xa, 0),
+ 	.dyn_alloc = __WORK_INITIALIZER(io_tlb_default_mem.dyn_alloc,
+ 					swiotlb_dyn_alloc),
+ };
+@@ -414,6 +416,71 @@ static void swiotlb_init_io_tlb_pool(struct io_tlb_pool *mem, phys_addr_t start,
+ 	return;
  }
  
-+/*
-+ * Wait for tRpValueChange before following the source: one that supports PD 3.x
-+ * switches to 1.5 A for each message it sends. For a lower value, the time runs
-+ * from when the source left the value in use, so that changes between lower
-+ * values do not put it off. A higher one has to last that long itself.
++#ifdef CONFIG_SWIOTLB_DYNAMIC
++
++/**
++ * swiotlb_pool_xa_insert() - index a memory pool for lookup
++ * @mem:	Software IO TLB allocator.
++ * @pool:	Memory pool to be indexed.
++ *
++ * Index the pool so lookups do not need to walk the pool lists. A failure
++ * to allocate XArray nodes is harmless: lookups fall back to the lists.
 + */
-+static void tcpm_rp_value_changed(struct tcpm_port *port)
++static void swiotlb_pool_xa_insert(struct io_tlb_mem *mem,
++				   struct io_tlb_pool *pool)
 +{
-+	u32 limit = tcpm_get_current_limit(port);
++	unsigned long first, last, flags;
++	void *err;
 +
-+	if (limit == port->current_limit) {
-+		hrtimer_cancel(&port->rp_value_timer);
-+	} else if (tcpm_port_is_disconnected(port)) {
-+		hrtimer_cancel(&port->rp_value_timer);
-+		tcpm_set_current_limit(port, limit, 5000);
-+	} else if (limit > port->current_limit ||
-+		   !hrtimer_is_queued(&port->rp_value_timer)) {
-+		hrtimer_start(&port->rp_value_timer,
-+			      ms_to_ktime(PD_T_RP_VALUE_CHANGE),
-+			      HRTIMER_MODE_REL);
-+	}
++	first = pool->start >> PAGE_SHIFT;
++	last = (pool->end - 1) >> PAGE_SHIFT;
++
++	/*
++	 * xa_store_range() takes the xa_lock with a plain spin_lock(),
++	 * regardless of the XArray lock flags, so disable interrupts
++	 * explicitly, which is equivalent to acquiring the xa_lock with
++	 * spin_lock_irqsave().  This is safe because these two helpers are
++	 * the only writers of mem->pools_xa and both hold the xa_lock with
++	 * interrupts disabled, while readers never take the lock (xa_load()
++	 * is RCU-based).
++	 */
++	local_irq_save(flags);
++	err = xa_store_range(&mem->pools_xa, first, last, pool, GFP_ATOMIC);
++	local_irq_restore(flags);
++	if (xa_is_err(err))
++		pr_warn_ratelimited("Failed to insert swiotlb pool at %pa\n",
++				    &pool->start);
 +}
 +
- static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
- 			    enum typec_cc_status cc2)
- {
-@@ -6739,9 +6764,7 @@ static void _tcpm_cc_change(struct tcpm_port *port, enum typec_cc_status cc1,
- 			tcpm_set_state(port, unattached_state(port), 0);
- 		else if (!port->pd_capable &&
- 			 (cc1 != old_cc1 || cc2 != old_cc2))
--			tcpm_set_current_limit(port,
--					       tcpm_get_current_limit(port),
--					       5000);
-+			tcpm_rp_value_changed(port);
- 		break;
- 
- 	case AUDIO_ACC_ATTACHED:
-@@ -7330,6 +7353,28 @@ static void tcpm_enable_frs_work(struct kthread_work *work)
- 	mutex_unlock(&port->lock);
- }
- 
-+static void tcpm_rp_value_work(struct kthread_work *work)
++/**
++ * swiotlb_pool_xa_remove() - remove a memory pool from lookup
++ * @mem:	Software IO TLB allocator.
++ * @pool:	Memory pool to be removed.
++ */
++static void swiotlb_pool_xa_remove(struct io_tlb_mem *mem,
++				   struct io_tlb_pool *pool)
 +{
-+	struct tcpm_port *port = container_of(work, struct tcpm_port,
-+					      rp_value_work);
-+	u32 limit;
++	unsigned long first, last, flags;
++	void *err;
 +
-+	mutex_lock(&port->lock);
-+	if (port->state != SNK_READY || port->pd_capable ||
-+	    tcpm_port_is_disconnected(port))
-+		goto unlock;
++	first = pool->start >> PAGE_SHIFT;
++	last = (pool->end - 1) >> PAGE_SHIFT;
 +
-+	/* The source changed its Rp again since this work was queued */
-+	if (hrtimer_is_queued(&port->rp_value_timer))
-+		goto unlock;
-+
-+	limit = tcpm_get_current_limit(port);
-+	if (limit != port->current_limit)
-+		tcpm_set_current_limit(port, limit, 5000);
-+unlock:
-+	mutex_unlock(&port->lock);
++	/*
++	 * Storing a NULL entry with xa_store_range() erases the whole range
++	 * and cannot fail: erasing never allocates memory.  As in
++	 * swiotlb_pool_xa_insert(), disable interrupts around the call.
++	 */
++	local_irq_save(flags);
++	err = xa_store_range(&mem->pools_xa, first, last, NULL, GFP_ATOMIC);
++	local_irq_restore(flags);
++	if (xa_is_err(err))
++		pr_warn_ratelimited("Failed to remove swiotlb pool at %pa\n",
++				    &pool->start);
 +}
 +
- static void tcpm_vdm_discovery_work(struct kthread_work *work)
- {
- 	struct tcpm_port *port = container_of(work, struct tcpm_port, vdm_discovery_work);
-@@ -8916,6 +8961,16 @@ static enum hrtimer_restart enable_frs_timer_handler(struct hrtimer *timer)
- 	return HRTIMER_NORESTART;
- }
- 
-+static enum hrtimer_restart rp_value_timer_handler(struct hrtimer *timer)
-+{
-+	struct tcpm_port *port = container_of(timer, struct tcpm_port,
-+					      rp_value_timer);
++#endif /* CONFIG_SWIOTLB_DYNAMIC */
 +
-+	if (port->registered)
-+		kthread_queue_work(port->wq, &port->rp_value_work);
-+	return HRTIMER_NORESTART;
-+}
+ /**
+  * add_mem_pool() - add a memory pool to the allocator
+  * @mem:	Software IO TLB allocator.
+@@ -426,6 +493,7 @@ static void add_mem_pool(struct io_tlb_mem *mem, struct io_tlb_pool *pool)
+ 	list_add_rcu(&pool->node, &mem->pools);
+ 	mem->nslabs += pool->nslabs;
+ 	spin_unlock(&mem->lock);
++	swiotlb_pool_xa_insert(mem, pool);
+ #else
+ 	mem->nslabs = pool->nslabs;
+ #endif
+@@ -668,6 +736,7 @@ void __init swiotlb_exit(void)
+ #ifdef CONFIG_SWIOTLB_DYNAMIC
+ 	io_tlb_default_mem.can_grow = false;
+ 	cancel_work_sync(&io_tlb_default_mem.dyn_alloc);
++	swiotlb_pool_xa_remove(&io_tlb_default_mem, mem);
+ 	spin_lock(&io_tlb_default_mem.lock);
+ 	list_del_rcu(&mem->node);
+ 	io_tlb_default_mem.nslabs -= mem->nslabs;
+@@ -947,6 +1016,14 @@ struct io_tlb_pool *__swiotlb_find_pool(struct device *dev, phys_addr_t paddr)
+ 	struct io_tlb_pool *pool;
+ 
+ 	rcu_read_lock();
++	pool = xa_load(&mem->pools_xa, paddr >> PAGE_SHIFT);
++	/* Transient pools are only visible to the device that owns them. */
++	if (pool && pool->owner && pool->owner != dev)
++		pool = NULL;
++	if (pool && paddr >= pool->start && paddr < pool->end)
++		goto out;
 +
- static enum hrtimer_restart vdm_discovery_timer_handler(struct hrtimer *timer)
++	/* Fall back to the lists for pools not present in the XArray. */
+ 	list_for_each_entry_rcu(pool, &mem->pools, node) {
+ 		if (paddr >= pool->start && paddr < pool->end)
+ 			goto out;
+@@ -971,6 +1048,7 @@ static void swiotlb_del_pool(struct device *dev, struct io_tlb_pool *pool)
  {
- 	struct tcpm_port *port = container_of(timer, struct tcpm_port, vdm_discovery_timer);
-@@ -8956,12 +9011,15 @@ struct tcpm_port *tcpm_register_port(struct device *dev, struct tcpc_dev *tcpc)
- 	kthread_init_work(&port->event_work, tcpm_pd_event_handler);
- 	kthread_init_work(&port->enable_frs, tcpm_enable_frs_work);
- 	kthread_init_work(&port->vdm_discovery_work, tcpm_vdm_discovery_work);
-+	kthread_init_work(&port->rp_value_work, tcpm_rp_value_work);
- 	hrtimer_setup(&port->state_machine_timer, state_machine_timer_handler, CLOCK_MONOTONIC,
- 		      HRTIMER_MODE_REL);
- 	hrtimer_setup(&port->vdm_state_machine_timer, vdm_state_machine_timer_handler,
- 		      CLOCK_MONOTONIC, HRTIMER_MODE_REL);
- 	hrtimer_setup(&port->enable_frs_timer, enable_frs_timer_handler, CLOCK_MONOTONIC,
- 		      HRTIMER_MODE_REL);
-+	hrtimer_setup(&port->rp_value_timer, rp_value_timer_handler, CLOCK_MONOTONIC,
-+		      HRTIMER_MODE_REL);
- 	hrtimer_setup(&port->vdm_discovery_timer, vdm_discovery_timer_handler, CLOCK_MONOTONIC,
- 		      HRTIMER_MODE_REL);
+ 	unsigned long flags;
  
-@@ -9053,6 +9111,7 @@ EXPORT_SYMBOL_GPL(tcpm_register_port);
- static void tcpm_cancel_timers(struct tcpm_port *port)
- {
- 	hrtimer_cancel(&port->vdm_discovery_timer);
-+	hrtimer_cancel(&port->rp_value_timer);
- 	hrtimer_cancel(&port->enable_frs_timer);
- 	hrtimer_cancel(&port->vdm_state_machine_timer);
- 	hrtimer_cancel(&port->state_machine_timer);
-diff --git a/include/linux/usb/pd.h b/include/linux/usb/pd.h
-index 914e78f8a..ddc04f866 100644
---- a/include/linux/usb/pd.h
-+++ b/include/linux/usb/pd.h
-@@ -696,6 +696,7 @@ static inline unsigned int rdo_max_power(u32 rdo)
++	swiotlb_pool_xa_remove(dev->dma_io_tlb_mem, pool);
+ 	spin_lock_irqsave(&dev->dma_io_tlb_lock, flags);
+ 	list_del_rcu(&pool->node);
+ 	spin_unlock_irqrestore(&dev->dma_io_tlb_lock, flags);
+@@ -1387,10 +1465,12 @@ static int swiotlb_find_slots(struct device *dev, phys_addr_t orig_addr,
+ 	}
  
- #define PD_T_CC_DEBOUNCE	200	/* 100 - 200 ms */
- #define PD_T_PD_DEBOUNCE	20	/* 10 - 20 ms */
-+#define PD_T_RP_VALUE_CHANGE	15	/* 10 - 20 ms */
- #define PD_T_TRY_CC_DEBOUNCE	15	/* 10 - 20 ms */
+ 	pool->transient = true;
++	pool->owner = dev;
+ 	spin_lock_irqsave(&dev->dma_io_tlb_lock, flags);
+ 	list_add_rcu(&pool->node, &dev->dma_io_tlb_pools);
+ 	spin_unlock_irqrestore(&dev->dma_io_tlb_lock, flags);
+ 	inc_transient_used(mem, pool->nslabs);
++	swiotlb_pool_xa_insert(mem, pool);
  
- #define PD_N_CAPS_COUNT		(PD_T_NO_RESPONSE / PD_T_SEND_SOURCE_CAP)
-
----
-base-commit: 190437dbf86ed6ae20b8d57d45f9c559c49abfe9
-change-id: 20261227-usb-tcpm-stable-rp-dbee627b82ce
-
-Best regards,
---  
-Matt Cabrices <mattcabrices@gmail.com>
-
+ found:
+ 	WRITE_ONCE(dev->dma_uses_io_tlb, true);
+@@ -2082,6 +2162,7 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
+ #ifdef CONFIG_SWIOTLB_DYNAMIC
+ 		spin_lock_init(&mem->lock);
+ 		INIT_LIST_HEAD_RCU(&mem->pools);
++		xa_init(&mem->pools_xa);
+ #endif
+ 		add_mem_pool(mem, pool);
+ 
+-- 
+2.9.4
 
