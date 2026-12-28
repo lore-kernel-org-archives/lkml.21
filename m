@@ -1,59 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798416012;
-	b=sgoy1HBBMpxaMusokfG/vAGmlA4nI28vazH7AIuMGif9Ao3sp/cJ+KYKoTDCEBTic6GL
-	 78E/8xwvG1elp9hPwcg3jv3K8MQcNopYCCy7qv/6F1/6oTwvgYrp9HkwB5p1W8n/9P0e7
-	 aqHKdIwFr0nqzXz58am17Qkn1dEvnjFW7yWgPSxx4yJX+DeYh0g0Aklaal1MiC4D9Mvrr
-	 ElcScAqzKXdFpH/LkwHI5cesc16xjyTlV0+MELR/ZK4v3+rxh9drb9Ed3x6Dx3eI9cXb+
-	 snAsQMkF0aEC96Hr+GILyqBhZYnJis2iIOsYUs53QGBJeKyPz3b/eZMrJrq/UNphOvw==
+	t=1798416126;
+	b=CS4IBSwA5X2JBKQgp45NRoNpcV+FntAcMelB7Z91/NC1U3aNDNqbfo2G8cluoFe5lKFE
+	 Bi13iJSQr6HtPJUj2LJhOuOnNxR7qYkvHiP0fQ7cTc/ZTdtMq8Ile1p7ax3/nyxJ3VfjC
+	 hvZC64pxnDV/mQORVNBzdqIKfilmk6Y92TjQQ3/1a6FlRv1bKPuc9zw3NTjP92ZAomycH
+	 O+Mo8VFWatJdhouIQvJrg07BLHrH+MjsjuQcGFMAxuODNFAxXVEoBD5qBJ/CnqUQ4HnOc
+	 GksqZJAgbjm1eLyLj3pt3a2vF66P/P2xgNIdbjJPg09RSieiHIdJhxuYb6q41J2lGyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798416012;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=lG4zwQ/1/uax+1xDzyoDdfhODgoCpxRaiqR2msonAIY=;
-	b=BSVrXjGpjSiThX0wNKN2xBtCI3mUMsVy9wFSqW5Cuox5LuDeb45NRGUcH0v7McHOXXzq
-	 3Nv4LZKQ4SYzTwgH0Wmb+0EnIjcfHO//ZLg9V/KE211RvoM22hI7UcdKhSQDDwG020OaO
-	 mBgg9/kEllNkXpuymch2Hw+RVDj2mOhSAyMlEzMrN7bhibifkBFys3rurURPzO3SjUSmD
-	 Oh20wNtMqlA4l/9virczfYxEgjSguLp+LVGhns0h2TWg5ru9UkhCP5QLQxY0AvWfCYYGz
-	 dt7hyiO3GE7+PNsObsTF+4ploolhvJAgckJYpzAxoZ5PJNcm1bhnHIeP9ZnWijLo5gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798416126;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Q+dyBAKx58idL0BxPQp+qajWulMjYj2LUHAm6RXYDT4=;
+	b=fKjqODu6XXP0Tag4akMZ6yz7EmkH/oWFgGXcFf6umjlgmqINacO4oxsiCqkIpt9JXG+/
+	 bKlOsk/kf6ioDR2EHfGgcn7XUMc5kgjL7jcxDqTHh7pSGbE3FPB+aN3fgv9yXiGdayNd7
+	 rzb1zovydYWh881esUrbfkmVNy31PMmpYntcmGBLz190t7zPjR1wkjl/Qw6Wn0ByI9fkp
+	 xh21+icfmPbw4Zx8WEI3k0LXZGw/uct1SrYBLfbhhpBqhUGEhwSihcVUrldVGVFi+tyaf
+	 y+64xFXukVmX67tqoUt59hfykzEbK13lS1AyyxbD/fjfPxbc/Ua728gImeDkpEhCoCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=vhgypi8N;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80017606A32C;
-	Mon, 28 Dec 2026 00:00:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80017606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MT767+PP;
+	arc=none smtp.remote-ip=74.125.225.138
+Received: from mail-wm2-f10.google.com (mail-wm2-f10.google.com [74.125.225.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12CB8606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:02:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12CB8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=vhgypi8N
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MT767+PP
+Received: by mail-wm2-f10.google.com with SMTP id 5b1f17b1804b1-4bc0a1df570so11463105e9.1
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:02:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=lG4zwQ/1/u
-	ax+1xDzyoDdfhODgoCpxRaiqR2msonAIY=; b=vhgypi8NhHwYYmtcWDj56VERk9
-	RhCHbK9VpS/pAqGfftyDnULrDZ56k5ktii2qrfaBjVEXyAfTIeBDS6S3pY8jD3XV
-	uRF717Y7cA98LqymEcZMghCm762nFNRtFeBeIJ6dbGQVZS9xiDgVTAti0vhFz+mU
-	MzVvg7gpIkdQZnxQc=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.181.160])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDnYziFpjFrA7OiAQ--.1864S2;
-	Mon, 28 Dec 2026 08:00:05 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: robh@kernel.org,
+        d=gmail.com; s=20260707; t=1798416124; x=1799020924; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q+dyBAKx58idL0BxPQp+qajWulMjYj2LUHAm6RXYDT4=;
+        b=MT767+PPVYDfaR5oQyRXHpovKv8BQHJTSVF7fMjxsRltloccmsaU9fsrzPnoHlfldg
+         rg5X0ejuMqePDLAl4WN1IwL+x7bHanF9sC1NOwOfGeXH0PBAkXABXiP3qigmrob4VQKM
+         LaLUMek1kuUZH+EFt86Sl0IZdbkMGl5MY/d48BBuKEWLJEo8mh2Y4ak/cqKJ8IO7KTeG
+         JUtlunQ09ectE13l2ev3cGydmdcHc4iQY1KrzvBc6DPpjJ58t2x3lFtIXGMZJrfiIimA
+         Kh7lzCtmsxrCKDpAOEBByWCCdBGjO6b3zqiMOFHwHuTYiuKmZjFxX42OLskyjnjrCtFE
+         M4Qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798416124; x=1799020924;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q+dyBAKx58idL0BxPQp+qajWulMjYj2LUHAm6RXYDT4=;
+        b=1duC6GJvfvBAilBrS4N22LNdrk+hbdK8RXhrZaCVfvktIirLLv3WtJ16gmnYaaNnjt
+         o/jGkT7zSUiRFIT/j4dL2bjCuCPCUrXbjJ8M+JFMySeHPCBUDGI+nuqJrhEgqizr/fjB
+         n/DdPIBnJNfOv9h6TWUhqmaj6/tSTsAaO+q6j/hEL+39WAlBA481dlkc7Dt7dvINdh9H
+         ZnJLs8QU1fTUfLlIAeCDHy0ZlAAuhUM+erf+evYOl1mEmx3EOsSGYetKTUPQGGrrlbzn
+         c1yIYqhRL+fPTcijgflcQhF84ZVMWahCXv196nN3/ya0pPQu/AqR49mgnpF1wKCn5k2g
+         S2EA==
+X-Forwarded-Encrypted: i=1; AL+hErGKCGyiL9p1KFJo77XPYS2cTdc0/cgBatgB1mwVBkqs22ViBn2KpaiQFtHZptMqMPL+WxgtU206qSOUWwk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE43CzL9MO2EL0tPDK8C5/eTHlWtlNcV/7eOoYZixhq/PcGo6Df
+	0RH2qtkYZCHfggvfuHvhWhUvHFL2KSxS2+meKEGCKWUcrUYzxHHG+ctU
+X-Gm-Gg: AZFdTZeB+4DM0G8VStMgcY3QMqY3+3+EyssCUjgu7e6S7X4S6uaH9KoTUg46s+pQ9TF
+	fpnakFWprHiAGuiDMfg5VDT116TCESlvY6oUVX9StAIgR6tAVlOgL+KCe5Lbb8RbSa7zTf0EzaO
+	yaI1fKqABZkK45WtmPVPctiyqcMQ03mn/0vwTHbSEKmuPNHCdx/JRMLvlHa7wymLBWK42VFED8K
+	RWgurAK5v00mIMGv/YEto1TL6Ynd8TDju9G7K8BoatQyfR6K25BPEbhv0PM18FeS8LO394Ah4J3
+	m/TZPoLGdKozwAtUVPBL5KffCMmm5aQ+Cf8qVDQi8YKQFd1bCZAmOYMYukZrN7Nvu9S2oNsz3qx
+	ejNS8ec0iNOkiR9PWb4LHt+kpUpnHeGvLRDKjRrOzGudjtG3BcBHO9Z5u4AWOdE2jBRL06THEld
+	N24i7uPvViq3Pffdlj0eISriK+u7i7DZDDM72CaZr/zPracIkvFxaMlah5fHRd4oLsaFqTTy7K4
+	FRPUHHA8sWtsBZm1tQgP1UwAjQ4UgbhV8y/zmWuuXoIxSPbL4HKWljbrSPdQeF7cmsNZ37ggmlI
+	FbA8WlyfduqWl3GSJlKzoWewSDFA9PudLPvpkE73vqiT+VDjLKI0D3RYEcMdpx5lLGj93iwq6qE
+	03yF6CdIw381cSQ2L0f0LsSzU/haVI5F6lQ==
+X-Received: by 2002:a05:600c:a00f:b0:4bd:c852:6e34 with SMTP id 5b1f17b1804b1-4bdcf8c1cf5mr303168655e9.17.1798416124147;
+        Sun, 27 Dec 2026 16:02:04 -0800 (PST)
+Received: from lenovo-5-pro ([188.25.171.11])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm56396817f8f.44.2026.12.27.16.02.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 16:02:03 -0800 (PST)
+From: Alexander Grec <alex092lap@gmail.com>
+To: alastair@d-silva.org,
+	wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	gregkh@linuxfoundation.org,
+	stern@rowland.harvard.edu,
+	robh@kernel.org,
 	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: vinicius.eduardo.pedrosa@gmail.com,
+	paulojjj@gmail.com,
+	arnd@arndb.de,
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	abelvesa@kernel.org
-Subject: [PATCH v2] arm64: dts: qcom: sm8750-lenovo-elden: enable iris video codec
-Date: Mon, 28 Dec 2026 08:00:05 +0800
-Message-ID: <20261228000005.397233-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 5/8] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable USB 2.0 host
+Date: Mon, 28 Dec 2026 02:01:47 +0200
+Message-ID: <20261228000147.3435458-1-alex092lap@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261220223254.3478569-6-alastair@d-silva.org>
+References: <20261220223254.3478569-6-alastair@d-silva.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,56 +113,38 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgDnYziFpjFrA7OiAQ--.1864S2
-X-Coremail-Antispam: 1UD129KBjvdXoWrZF1UZw45Xr1DKw1DJrWfGrg_yoWkZFcEyF
-	47CFy8Kw4rAr42q3Z8Wr1SqFWak3y8uFWrJ347XFnrJry7J398JFWDta1kCF1DuFW0krZ3
-	CF45Jayqyw1jyjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUb2AYjsxI4VWxJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
-	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFyl
-	42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJV
-	WUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAK
-	I48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r
-	4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY
-	6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j1rWrUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREPB2sxn6gCtwAAsA
 
-The iris video codec is wired on this board and the signed firmware
-(vpu35_4v.mbn) is available from the stock firmware.  Enable the node and
-point firmware-name at a board-specific path, so a shared rootfs carries
-one firmware image per board instead of relying on the driver default.
+On Mon, 21 Dec 2026 09:32:51 +1100, Alastair D'Silva wrote:
+> arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable USB 2.0 host
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  I
-reviewed every line, checked every quoted claim against the tree, and
-take responsibility for the content.
----
- arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 6 ++++++
- 1 file changed, 6 insertions(+)
+I tried this series on an Orange Pi 4 Pro (8 GB, Rev B) and USB 2.0 works.
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-index 73f4452f46120..c25e80f39987b 100644
---- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-@@ -61,6 +61,12 @@ &gpi_dma2 {
- 	status = "okay";
- };
- 
-+&iris {
-+	firmware-name = "qcom/sm8750/LENOVO/elden/vpu35_4v.mbn";
-+
-+	status = "okay";
-+};
-+
- &qupv3_2 {
- 	status = "okay";
- };
--- 
-2.53.0
+Tested on next-20261218 with, in this order:
 
+  - "arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support" v4
+  - "phy: sun4i-usb: A733 USB PHY binding and OTG bus clock" v4
+  - "Allwinner A733 AHB clock hierarchy and MSI-Lite MBUS power domains"
+  - this series
+
+The onboard hub (1a40:0101) comes up at 480 Mbit/s behind ehci1, and so
+does a Kingston DataTraveler plugged into it. Six reads of the first
+128 MiB, one every five seconds, gave 38.7 to 38.9 MB/s without errors.
+The MSI-Lite domain at 4400000 was on while ehci1 was in use, and
+nothing was left in devices_deferred.
+
+What I did not test: ohci1 only probed, as I had no low or full speed
+device connected. This was one warm boot, with the drivers built in and
+regulator_ignore_unused on the command line, so it doesn't show whether
+USB survives unused supplies being switched off. ehci0 and ohci0 are not
+enabled on this board.
+
+For patches 2 to 5:
+
+Tested-by: Alexander Grec <alex092lap@gmail.com> # Orange Pi 4 Pro
+
+I saw that v5 will go back to the generic compatibles and drop patches 2
+and 3. I have not tried that, but I can test v5 on this board.
+
+The test program and this mail were written with the help of Claude Code.
+
+Alexander
