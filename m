@@ -1,80 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798459228;
-	b=vDRcabWoZ65nuHC1Opgy4lHUiYjADshGJ4gU3jF1PRRmz/6sq+C7iGMtaxVGt5kFSnvd
-	 C7YFBTjPJDOOlC3xZDNcatEgRIXZwEnt6SCgTGTKKGdAq/jtjxwMmD05g1MaM6HfpjiUH
-	 GS25rNkpLcLkx2IIg2uOpyGN5grtuzjN9vjMV0Qwi7+BJ66Dly6PMkTLHcTtAkqOZ6PWC
-	 ztRk4IL7PEIfjv2NtHOGKB5zz2m5tIFKAQY1OxkgbDCNko1apLcapjpLMnErtD0PXp+7H
-	 SD92el8r8HVDfd2dPIs+/s5eoOE3c0HltRNr3fgCaZq3yp0WhRDfQQsDWbFijzCbOLg==
+	t=1798459235;
+	b=Gz6giOmOPV66IGxbTsWbIXO2LPFe2HMiNKWtzX7zbbEn4OVMr/Qm5mMiIJHhnNtRv0qM
+	 2kY6Dsbz4dmFhJUkV+pP2yRmPH5AM+tHH2s5y0YaW3O8/7DApMrReOaUejI4QS5Rph/RW
+	 jX9Mqd1lr6DwfgBUsyeG6DB+gZnIoG1Gx3zHRfXZjdrZJDnECeYecLKz9hrrbfWKF4Ihf
+	 582IGZilXlEMNNLCENgKRueXtD7HVjdMI7Y87T5af1CcQXYhCVesgGozIy46NhaVZPM36
+	 LDdsge9uCubRZmuaXCeTO6bsrvI7t+0nm6oaWE0cedL8TbZiveJ/TkUpFXet2saP11A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798459228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798459235;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/RaoFo6FJNoMcqepx0W3emB0+2j6GmPouTnNSI+dFGY=;
-	b=kaXZwXRlbIBTDkeb9DWauAr8EElo9O4gI9DW57R7xIyynLCBe8XkPww9zBFg4EOsYfRb
-	 pRoG4STnt3VUqK+s19frsq/rLSyKipxO37VbxCXYq1esMKfBWfKw1fY1HiM2ILFcbIajM
-	 laTQfca7RorQrospdz6To0GlMU/F+1pjny9QumXm76Ay8/hSNZDidUuIsfRCqQjPR50ET
-	 VQ2ZxPwkg4nhRG2OtEX7FyYQbX3MsgsRUO/bkW5Tmi5BVaXLeEyt14W9UrvTdej693lis
-	 GhgCTzsMTevqJkW9Kx+PBJW0u+I2dRL19Qm2fI/XLi3j83+ooptBQOum0tPvEWkMtIQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kAJEWW5xhlUqw7RA9XryMCCXBTEW90ez58tKCzl+uFM=;
+	b=VGfVtCV+5XxQozmHgHC65iw2z0mWe1hjnz7E8gwjkdBK4hebm+ESnMsuAMEskAS9eYDX
+	 zI8iw8h0+gKTIfQxdHg6P3IKVMwgWri47u63SR9+09kuMJ/aJracx18KxF3bN+UWywrbW
+	 8HkSSrlg2xWfiAaNkzMZ87nrKYchNnr9GWY7cpx1E9uqrpThe+jR/VmrX9NVBcdTQFqK5
+	 fRxvXyGx9/h27JcNm/KXHNro0MoeQxaTsUh1sHimJZrousYtzYiOU5a8nOeFu8ZpZjWJm
+	 mO+FqBTxacuZwAwhmwAAXsedPNbXXtMtJm0ov+9pebR4zqwCNv49ChxLwhKaTdtAd9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nO4YkM3d;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EjFFOFkE;
 	arc=none smtp.remote-ip=74.125.229.134
 Received: from mail-dl2-f6.google.com (mail-dl2-f6.google.com [74.125.229.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC17606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:00:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECC17606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8E77606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:00:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8E77606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nO4YkM3d
-Received: by mail-dl2-f6.google.com with SMTP id a92af1059eb24-1cfa04e6ffbso501229c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 04:00:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EjFFOFkE
+Received: by mail-dl2-f6.google.com with SMTP id a92af1059eb24-1afb6473195so553967c88.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 04:00:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798459227; x=1799064027; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/RaoFo6FJNoMcqepx0W3emB0+2j6GmPouTnNSI+dFGY=;
-        b=nO4YkM3duTtG9W8hZsBpn9rw+iKLMGRF7Jl+bTxOGK14ppiF7iJ5+aW7foL3h4dXAh
-         ZG/LNQiVlT6xLB2IY+xh6Y42XB+BOapjR+F985R7BzrMMjfP1heD3oEJ6K2UMVxP/eAu
-         qcNFZnwmmBxL26m4Nhij5fTQQbveIyDKRltNIf/+RSRtj8O+UhIcX4jYPnTliBwLpWKO
-         wfIDfSknB19z9g/Dee3ESF3StKFrU3/xu/g3NbWPsygWdHRNuGPUh4X3p3Fzfs6G8L4m
-         hp8yv5vYPAqxy4HhHwLjuBVc58JI9ZFd7VDI2xrcTY6byvPXkjuGu2OcVFVEYyamb4hJ
-         8TBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798459227; x=1799064027;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798459234; x=1799064034; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/RaoFo6FJNoMcqepx0W3emB0+2j6GmPouTnNSI+dFGY=;
-        b=0ByPDT8/R9SyvC45qF5xICagSTksZw5xgsElVL4P3BlWYaCqn9/DDuThU+nphRNibZ
-         oKRC9hevsoope9/kA2QKCbkwciEZTMpK/XL1AkTEDOYJvzhkq0dh7FfteCs9CrRpAv4z
-         IDD3Uxa9fv3xenfMAaZAw4dmwOXzameK3OwgXcGDPF8nHaT4QPvAJ4ubjYV0zK/fCnzG
-         wSYP4jErvQho+ZI7A/fOmxVWSwve+fIO69KLFa0+8a8E3k6EWf8R4RvqoqK0d/BTX9M5
-         3wj3b8uaAsxFI/J26X9rbh3GSwtrEZ4zhYngjrWeaU7YDK3vcqPGOpZUOcZaDowLaDfr
-         9o+Q==
-X-Gm-Message-State: AB4q+uEe30mi0M42uuDiiPN+MWV6NSHjrMLmpDeQR4PT1XQSNoUmLaBm
-	JYPdlKcFDQoLZJYegdWa+T5aojkWV7XriTJyA6wwQPiljNczxpK146LgLZ8H7zn7
-X-Gm-Gg: AZFdTZe1dOnfklLJrmN5nOw38wlxLYfBy7khB2vh1T3dl1XfeobiWYLO1I+3uPuOtEt
-	s7L3LdzRoe95CEVbQSmF4TDaDRfwWwpI3GXxejC58LLgCeyMLVxWbBJ3STd1VtDBGQYS3R7snQV
-	DZedWzcpMb5EQ0j7GntfzUTV862bdraD8O97b2LaE1hzqE3FzY3X3zneE+UxB8opZFfR3w2HJVu
-	uaqviWT5H1zfcq/RBr7t3satK08QHXqo1pkuljztWRSMRDCz36P+CCCWk1el1tvgLDtV0Zzgo/G
-	WBtPFC/3KLpTKp8npIiI3IeNoJUcIwmQCBXIUsxmnN6S5eVcr1T4eluGx6JHgHKStTH0ywa6xKd
-	+9tt27b6bbxHRXni16odgRd5ZnWu143mHtw3k1DMIbT7/S15hpWTfqOu5AztAGLsLNcAQmQHM8v
-	/KV6CJ2/XTj2s2IRb1kaJItyadadDokeXlykoDYCM6KkLSaydY8bLx8mV2u48eko9l9FkbfOWv/
-	UsMe8ZhOEmFcrUc0d97kwvvMqXFnXo2P5Rj/RbVHEcEolJAewAIt3Gu5hEvdI2YO//FkmSqUbJj
-	2RcjUVZ+iHX7/mYlxIBBUaAUDFMLEZ19h6umV0a+2Lv1QsrJPo4mbENp0Q==
-X-Received: by 2002:a05:7023:c9e2:20b0:1b2:46ca:242e with SMTP id a92af1059eb24-1c9b6883f1amr18648975c88.14.1798459226763;
-        Mon, 28 Dec 2026 04:00:26 -0800 (PST)
+        bh=kAJEWW5xhlUqw7RA9XryMCCXBTEW90ez58tKCzl+uFM=;
+        b=EjFFOFkEqk6FKV8Z8cO8jcjO8CHfF/bz5Z3Mix/QZ7YKTQ1ItHjOzrP5GrJBe3Xfg4
+         jptKRLjIt0Rsv/Ro6jayAHHRw7d3g2D4q0Aejd+VhsFDe8HNfjqlKOGCch0x3H5WwnDD
+         cEj6u8yYwdaTdBMixiF059NlAHLf9MYMsa3FGS9beHeFMJXxU2BD1dIpy/STQCadnzCy
+         jd74UDs1MAGeRwSjIjVxKtQQNHNRBAV51nfcet3i2E9px1asDIHYPufK+twFT8bMuCen
+         xKAryspiAwufnFC0WAZKEAzD0G6zLoQeTJNmKVWETYf3IhetvFUwp439oxpjFQ9oDJx4
+         H/vQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798459234; x=1799064034;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kAJEWW5xhlUqw7RA9XryMCCXBTEW90ez58tKCzl+uFM=;
+        b=GtNGMQZblFTn9WeeOX7sWdQZjQLUqf7B61SlrgIQ/0qM30oDeBHIOUvTVdjOJldLUF
+         KPYeelXYSo54HvWs0oisxvKUgkzLnZrplGjg2Xdgt3D76y6iKzbueqkGNYkmeKoDGjNo
+         2bziBQ/uHL6jvj6Cc414+btuskidaZBbB7cG16y4R4H0e993r0RgN8wCYc0eOu8a3Dw0
+         ThY8cNwKWcDcguLIlAhyN29elWWfenVx7aO7Oy1p2EknSrOvF2HzlL44gqqTr1BPPrzK
+         roj1Ojl4bKALx9IRgQCpMzIIgEP9lIoho42pR1ZAaWh39fkDBxtRJNtgw45qpa7mJrYw
+         rTzA==
+X-Gm-Message-State: AB4q+uFJyBEhcqo9Hrnu4Avs6GsvU0qQojWe29xOsQQuwvpbcSXqiLsk
+	y/or7YLM6wFSK045T7a/3H0f0eHKceSV2Ihzgg9jGu0bhTvpNWvGnBxW
+X-Gm-Gg: AZFdTZcQ5XhLAR6BWS4EnSR0Z5um9xI+1KDUf6TKU/TDrO2yss5t/Z9iorxmYQS7EaY
+	ffyzdvy3bf3YJlTCn+ocmHA/ELkXvvZ9T83gES5lbqiIv1q8LPes0V2pRW2C4Ct6yMXa9rO0Axy
+	0fgExhWxHhHv3uBIGqm9nYcWpXE2Y5CGABd0PwdftYRcqroRzdwi0g36n421btLkHVfgB1MM6AD
+	ac1s9nRbHKMmfjdRtJKJEan1Y/wTZNZc1+wQm9p1WDKxd3ZMyfaPnZLIgA97rXoGmeOlrw0ONo9
+	UlgPPEpRTbjVCdVaFjqSQxPJgQoAQviooxM/hb2Mxv+87MZD4UKeo1kRlRbFJMX5bpwoM74auj2
+	xC9yfMGXGQsS9MGnKDvLyuhpm3y1MuYYnpnrfEhwPrzTfBTK3KV2BVfP+NeCpsve65Z42UIMj9I
+	mZcV2QC/vhfjSy7ObMAgjfmxgatsuJ0dfxkZ8BQsSMGzzxWaccx0+N43tz3hFSMy5XqTPZCt3/N
+	ctDhbDzoZsvpeYF8lmmyIiq/70tn2w7uh1F22LFu6NmlhOp7cK07XxPtLgCRdFykvvnbbDXU5Po
+	PLQYR5MSh4XNQjzmSjxIPIFXRlUg/CCH/CLshKg0eECiStMB9IHw0yttKg==
+X-Received: by 2002:a05:7023:c9e2:10b0:189:d6bf:7eaa with SMTP id a92af1059eb24-1c9b6b6c44dmr16729301c88.16.1798459233873;
+        Mon, 28 Dec 2026 04:00:33 -0800 (PST)
 Received: from fedora ([103.120.31.122])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm80011596c88.15.2026.12.28.04.00.23
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160d18635sm80011596c88.15.2026.12.28.04.00.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 04:00:26 -0800 (PST)
+        Mon, 28 Dec 2026 04:00:33 -0800 (PST)
 From: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
 To: Andy Shevchenko <andy@kernel.org>,
 	Geert Uytterhoeven <geert@linux-m68k.org>,
@@ -82,10 +84,12 @@ To: Andy Shevchenko <andy@kernel.org>,
 	Randy Dunlap <rdunlap@infradead.org>
 Cc: linux-kernel@vger.kernel.org,
 	Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
-Subject: [PATCH v2 0/2] auxdisplay: hd44780: handle runtime font and line changes
-Date: Mon, 28 Dec 2026 17:30:06 +0530
-Message-ID: <20261228120009.149131-1-ankitkhushwaha.linux@gmail.com>
+Subject: [PATCH v2 2/2] auxdisplay: hd44780: reinitialize display on font and line changes
+Date: Mon, 28 Dec 2026 17:30:08 +0530
+Message-ID: <20261228120009.149131-3-ankitkhushwaha.linux@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261228120009.149131-1-ankitkhushwaha.linux@gmail.com>
+References: <20261228120009.149131-1-ankitkhushwaha.linux@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,42 +101,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Charlcd framework let user space to change the font and number of lines at
-runtime. For HD44780 these bits are changed by function set instruction,
-but according to datasheet function set can't be changed after
-initialization (unless the interface data length changes),
-and changing the function set gives grabage output to display.
+according to HD44780 datasheet[1] the number of lines and the character
+font cannot be changed by a function set instruction after
+initialization, unless the interface data length is changed. Changing
+them at runtime gave inconsistent results on the display.
 
-Fix the above issue by initializing the display once again after
-mode is changed.
+run the initialization sequence again whenever the font size or number
+of lines changes, and reset the cursor position to the start.
 
-Testing:
-Tested on beaglebone black with jhd162a 16X2 display (HD44780 compatible)
-in 4-bit gpio. I couldn't found a way to run the latest kernel on
-beaglebone black. So i used the
-Kernel: (github.com/beagleboard/linux, tag v6.6.20-ti-arm32-r3)
-with latest mainline (v7.4.0) auxdisplay code,
-with some minor tweaks such as updating the remove function signature
-and including `linux/mod_devicetable.h` header.'
-
-I have checked the hd44780_common_{fontsize,lines} function have not
-changed between kernel versions.
-
-I have not tested on a mainline kernel.
-
+Signed-off-by: Ankit Khushwaha <ankitkhushwaha.linux@gmail.com>
 ---
-changes in v2:
-- fix race bug by hdc->reinit introduced in patch 2.(found by sashiko)
-- drop patch 3 from v1, as I could not fully understand the proposed changes.
-Link to v1: https://lore.kernel.org/all/20261228074547.81959-1-ankitkhushwaha.linux@gmail.com/
+ drivers/auxdisplay/hd44780_common.c | 33 +++++++++++++++++++++++------
+ 1 file changed, 26 insertions(+), 7 deletions(-)
 
-Ankit Khushwaha (2):
-  auxdisplay: hd44780: use helper function in
-    hd44780_common_init_display()
-  auxdisplay: hd44780: reinitialize display on font and line changes
+diff --git a/drivers/auxdisplay/hd44780_common.c b/drivers/auxdisplay/hd44780_common.c
+index a12721fd3983..097c66baf4a8 100644
+--- a/drivers/auxdisplay/hd44780_common.c
++++ b/drivers/auxdisplay/hd44780_common.c
+@@ -127,7 +127,7 @@ static void hd44780_common_set_function(struct hd44780_common *hdc)
+ 					0));
+ }
 
- drivers/auxdisplay/hd44780_common.c | 100 ++++++++++++++++------------
- 1 file changed, 58 insertions(+), 42 deletions(-)
+-int hd44780_common_init_display(struct charlcd *lcd)
++static int __hd44780_common_init_display(struct charlcd *lcd, bool reinit)
+ {
+ 	struct hd44780_common *hdc = lcd->drvdata;
+
+@@ -137,8 +137,10 @@ int hd44780_common_init_display(struct charlcd *lcd)
+ 	if (hdc->ifwidth != 4 && hdc->ifwidth != 8)
+ 		return -EINVAL;
+
+-	hdc->hd44780_common_flags = ((lcd->height > 1) ? LCD_FLAG_N : 0) |
+-		LCD_FLAG_D | LCD_FLAG_C | LCD_FLAG_B;
++	if (!reinit)
++		hdc->hd44780_common_flags =
++			((lcd->height > 1) ? LCD_FLAG_N : 0) | LCD_FLAG_D |
++			LCD_FLAG_C | LCD_FLAG_B;
+
+ 	long_sleep(20);		/* wait 20 ms after power-up for the paranoid */
+
+@@ -188,6 +190,11 @@ int hd44780_common_init_display(struct charlcd *lcd)
+ 	hd44780_common_clear_display(lcd);
+ 	return 0;
+ }
++
++int hd44780_common_init_display(struct charlcd *lcd)
++{
++	return __hd44780_common_init_display(lcd, false);
++}
+ EXPORT_SYMBOL_GPL(hd44780_common_init_display);
+
+ int hd44780_common_shift_cursor(struct charlcd *lcd, enum charlcd_shift_dir dir)
+@@ -266,6 +273,20 @@ int hd44780_common_blink(struct charlcd *lcd, enum charlcd_onoff on)
+ }
+ EXPORT_SYMBOL_GPL(hd44780_common_blink);
+
++static int hd44780_common_update_mode(struct charlcd *lcd)
++{
++	/* keep the software cursor position in step: back to the start */
++	lcd->addr.x = 0;
++	lcd->addr.y = 0;
++
++	/*
++	 * N and F cannot be changed by a plain function set once the
++	 * controller is initialised (unless the data length also changes),
++	 * so run the initialisation sequence again with the new flags.
++	 */
++	return __hd44780_common_init_display(lcd, true);
++}
++
+ int hd44780_common_fontsize(struct charlcd *lcd, enum charlcd_fontsize size)
+ {
+ 	struct hd44780_common *hdc = lcd->drvdata;
+@@ -275,8 +296,7 @@ int hd44780_common_fontsize(struct charlcd *lcd, enum charlcd_fontsize size)
+ 	else
+ 		hdc->hd44780_common_flags &= ~LCD_FLAG_F;
+
+-	hd44780_common_set_function(hdc);
+-	return 0;
++	return hd44780_common_update_mode(lcd);
+ }
+ EXPORT_SYMBOL_GPL(hd44780_common_fontsize);
+
+@@ -289,8 +309,7 @@ int hd44780_common_lines(struct charlcd *lcd, enum charlcd_lines lines)
+ 	else
+ 		hdc->hd44780_common_flags &= ~LCD_FLAG_N;
+
+-	hd44780_common_set_function(hdc);
+-	return 0;
++	return hd44780_common_update_mode(lcd);
+ }
+ EXPORT_SYMBOL_GPL(hd44780_common_lines);
 
 --
 2.56.1
