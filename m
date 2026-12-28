@@ -1,108 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798443177;
-	b=ChAKzBsbb0TyEqYAioXXmZpyUJRmLvFQ58Ap+SboCLJyKvm76gvSK0H0qkLiaPhpuqa9
-	 jlpH/XdSufUSByUXXfaEgjmpVe331YJYz3COLlrvwbZB4y+qBnr9+qOcJ9NxRCe0nirpz
-	 M9ckOAGPqZfkx8Yz0sRP6hqeNdfuXl4RdA+9S9SYJnA6jeR/DFetjzyEX/K/LK5Qk6Juk
-	 E0qFygP0ruQTHIKVz1/OVR0jdho5wfHzyxym0q7UOd2HIvM/j1OkJByUizmAhdH+1ezlG
-	 4wKgxKRoLnt06sifM/YvWpF1A10oTGfnB8KTfPYyHHmzRdLOojb7kQl3+7FOScvaYTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798443177;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=JAuNgZvai0WcPJMx/RXftJWxAZImfOsWsyEkcZb88BE=;
-	b=TBJrAaBCRzPjrllcmejtEj7FNSuPdHryAM0edrDIobt6LT9AwZwOE5cvmd/85MWpH8oD
-	 sjGskBc6D//uSpd9GxIe1lf6o8nZKPKm4FwA4teuC9IfYq7+Uiks59Q7rj3IDaF+poems
-	 zE/VhfC513cqQoIR0WQTrcKfMGKlpJ33mA5uW2KUxdyC5QYwYF52deBxwblTa/KSgMcLn
-	 XzhnDXqlVjKht+oh58Ju6x5Qvs+wpGmqsWnngijOrZT5miOogVh5fG5uyV3holMJOrvi4
-	 d4XIa0sBuAO2iTTv10yDk2keHHWBj3pYAwQztQCbRpoN15oiiJ5DziNoMjgAJqVS2gQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zzPvmX5x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.33
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013033.outbound.protection.outlook.com [40.93.196.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798443181;
+	b=N7PHRQbcgfyda/Cgy2/MGQvvxjmDHBT1NPTt1xS+600ZKM3LDfPd/viIL8V8P1S15DbN
+	 m5wxrzMCUI3JwvBw9qOaKOaLGSxhara7GFDxV6WZ/3c5Uc7gmM296Mu6oIKAndppMlyuo
+	 CIM5S7OXt7BExyacDmV37qaw7vtdPPQ6xfZxw3QhzFp4Lh9f6jNZGl2zBmmZgQO5udHIQ
+	 RKnrbRWuyb0n//LOwt1gewq+YQnAd+Cv6HdgIBNz0ZoZTtrSuL1ARST3tNGIeRftlHle2
+	 PCCeUlbO2l7j/8eTJXROJav5UWKySWIdencFu8yzyXATqt4oLOeitGc5fKyAuts67MQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798443181;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=fhTz8jK1w3udlRJUpajDhXuRrT6CQcbJW/UGuBN+SH8=;
+	b=2F8arhmvcgsaHJmmC97Mg4GLBSHtFPhbB7L17b9pGAqab1vd3RL/mdeOfo13jzkIyh2E
+	 Oc0Bo0NT+u8DW8y/5zURr9xqO+YUvBN9wAsR0VESPVQYaSXI/wWk8oVuXt2VFiZpBA3GN
+	 ul1sAk7n9iDINLXVmhlhil/84th0LQzIyX1qtm35a966wrLxRg8qZ67fzwaUI5IAXXbtw
+	 s5u38F35W2HY02P0svblwp7UWzcveizJUp9ZV+uLdy15zdHDd15xbqctBqWuHaWBRxXYR
+	 hNcoSPwQpnxD/rNxjYb8soPHif8Z51Mb9NMmflxKSz4dINBRIRI2yW1fo6ATBH3wDiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=MtwNOlD6;
+	arc=none smtp.remote-ip=212.227.17.12
+Received: from mout.web.de (mout.web.de [212.227.17.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3901606A31F;
-	Mon, 28 Dec 2026 07:32:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3901606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61148606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 07:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61148606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zzPvmX5x
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rYDeRqydDlSBifylMJ0/AKNwt/aSZfL8/6PTon7vIpiAgCPPNItxyQCi0sRBNds+Qt3EaUEknEZujY/DB7j1dTUPA2WdHPjeXNiz3+y03l9SslzJQBy6hQStsqrv/3cpoaxGQ3kRhdaIliT4Ns/CEyJBkCjQSOXYouEUjl/OTJs2sn7I9QUJeInyV11hcWO/eJWTLMiWo4ysDgFpeNwHG1tqU6CRWMHKwHCFVqJyDyi9n1iaUTQeKAzAv5hcgV7kNg3LNvR6HV3OcfrJYaW8gKyvllAOZMY7VlqFWsbUZa0DXPmwfcYLzXgqchJ8lVQ4TXAmdWkjo8QUAs0gWS8Dcg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JAuNgZvai0WcPJMx/RXftJWxAZImfOsWsyEkcZb88BE=;
- b=EdPKR6d/6UcPZvUqxTvdkWdMVwX1aG8ZabiOdL9MSfImcuuig3dbhfADFjdxO88zWkvyHm4jSKNkC94wNUjNaerXvDLfHlYgICi8VPMfKfI4kMBd58rU167mKw7jHBBV6OmISCJhWrkKl3f4+UCW5XH70WhSOA9gsB9A1qKxzj+m0dASC348cghNOUDX4smFUjaT/Ih6zGZS5ZrT69lsA07+Nv9FKgWNn0ktT1ibn5+Ii1bwkhOwTCTmVh4LShcydQfgzToZy731hMs+1S4iuj6AZlgd7a4SJB3HQ4hDFUKoO0xRxo++VOV///RfA6qdq65rbmeAeAM4M2pFXlXaXA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=alien8.de smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JAuNgZvai0WcPJMx/RXftJWxAZImfOsWsyEkcZb88BE=;
- b=zzPvmX5x+v+xVDqqfiqxpJCkjXeajAvZ/5AV/Bf2XprVpJIOR0/Tw294p0sP3s2OZuFG0xEr4NDFaIsxo+KoSmRT6owTeZsJlxkkHs8Bf3v20Rt+LcvXTYeABmrj+b8yPUp9hr2CfjGA8HzgPtMk3araiZtVbxWEZ/dGvKcBBv4=
-Received: from DSSP222CA0001.NAMP222.PROD.OUTLOOK.COM (2603:10b6:8:3d4::11) by
- IA1PR12MB6018.namprd12.prod.outlook.com (2603:10b6:208:3d6::6) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.14; Mon, 28 Dec 2026 07:32:53 +0000
-Received: from DS2PEPF00006E21.namprd05.prod.outlook.com
- (2603:10b6:8:3d4:cafe::27) by DSSP222CA0001.outlook.office365.com
- (2603:10b6:8:3d4::11) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Mon,
- 28 Dec 2026 07:32:52 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- DS2PEPF00006E21.mail.protection.outlook.com (10.167.23.214) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.6 via Frontend Transport; Mon, 28 Dec 2026 07:32:52 +0000
-Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 28 Dec
- 2026 01:32:41 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
- (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Sun, 27 Dec
- 2026 23:32:22 -0800
-Received: from xhdrveggala50x.xilinx.com (10.180.168.240) by
- Satlexmb09.amd.com (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57
- via Frontend Transport; Mon, 28 Dec 2026 01:32:18 -0600
-From: Rama devi Veggalam <rama.devi.veggalam@amd.com>
-To: <bp@alien8.de>, <tony.luck@intel.com>, <michal.simek@amd.com>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>
-CC: <linux-kernel@vger.kernel.org>, <linux-edac@vger.kernel.org>,
-	<devicetree@vger.kernel.org>, <james.morse@arm.com>, <mchehab@kernel.org>,
-	<rric@kernel.org>, <git@amd.com>, Rama devi Veggalam
-	<rama.devi.veggalam@amd.com>
-Subject: [PATCH v7 0/3] EDAC: Add Xilinx XilSEM error monitoring driver
-Date: Mon, 28 Dec 2026 13:02:12 +0530
-Message-ID: <1798443135-2867654-1-git-send-email-rama.devi.veggalam@amd.com>
-X-Mailer: git-send-email 1.9.5
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=MtwNOlD6
+DKIM2-Signature:  i=1; m=1; t=1798443178;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:SF8MCnzmjDJbjP7L2LMDsGX1c8uQ
+   SaWIsTXqXv13ZVUu8Bi5+EKIwWNrZd8EMLrZ4m45++7aoACOaAtyASmRVhjL2gHEHg3GdEKX25f
+   QceMUEuIp0IxphS5GdvQNt0snHuRaHPlnDPGSBdQWFgiJ9RlShPgaY9+wP+WKcHAsXSDjuhEPrN
+   AK7qSZEOWlBXI3b73CBhiYLlhGNJHU29PHlz3/rqstmC4MG5HD1BVDe21GTVwsqHXR1SDbjwrWc
+   zcwNif1Q3IFEgj4BQH8JKaum14ydLBbMxIP0lxxYrKpFncXG4Z2hhUH1PYTLODoJh1PEcP4aL1Y
+   7rwrz60KxCCzBw==;
+Message-Instance:  m=1;
+ h=sha256:
+   phLjUUsxOJZeFWZjrAybLXAQd0wKAtwaBKtKfv0qF8k=:
+   0qgmmsFqWqf0/P56WBM85Kg7Gbmk0j42/w4P0KBA1FI=,
+  sha512:
+   O/Vepd9ejve8LR9P6cX4CDT+s4i5XaLMqC6767+uLtBMP8XZyG4IFmVsoppSpWO1JSJ+MnmRErvZmn1ZlGS9Hw==:
+   4TjtCAu5X0YAwMUuYkuemvaUnTXjPWQlC4Fn9FXh1QoZl5HwPzyhxMZVfxQyt+Ei85kvn+K5HHLPFMuF8dgUEA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798443165; x=1799047965; i=markus.elfring@web.de;
+	bh=fhTz8jK1w3udlRJUpajDhXuRrT6CQcbJW/UGuBN+SH8=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=MtwNOlD6kOMDYyLAsTX1uL8VW3wc47G3U1GwKCt84gJCd1K4VttPqrLamucM28jW
+	 NZ82AgLjEW03iTM45CYKVjwBURbvkn6ob+rgkB4VCBcs0PZgV2HjxQZcbzp/TpiQc
+	 HkdOEGXK7425Cu6Z2FmFmj3PRvKEqn+NVxr/opRCyBdZG+gitdrIZPZYj4AAmijlE
+	 qkcqSZlHNkCDGYjfwImi0rL/mH5wwW9SpdPi7JmBDzPL4W0qndGBmxSTtQTERmiwm
+	 FGGQNwWdQRBw5XUdVQa3OLR2k+Sb95PqjmfWzaAfcXBS8dFR8D5nlDFLZ56w2MPf8
+	 VOC/mKl591UFii8XyQ==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb105
+ [213.165.67.124]) with ESMTPSA (Nemesis) id 1M8T7K-1xdfMz2l9s-002IDt; Mon, 28
+ Dec 2026 08:32:45 +0100
+Message-ID: <c1795c56-2ad8-4ef2-b197-cdfa4eaf93b6@web.de>
+Date: Mon, 28 Dec 2026 08:32:43 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,101 +79,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS2PEPF00006E21:EE_|IA1PR12MB6018:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0f48f176-c0e6-4f63-fe5a-08df64b4c855
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|376014|7416014|261223233116899003|82310400026|18002099003|10067099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	zBlrGvYQ6GLlrDV8epj3NPSuou1QvStwzmqIHzFRuM7h4WGPakIqLreDet974nev7m6XS3CoMJLTkUuizCgFFnBhM1symc1pPuR6VfNCT3BQcRS/uIxsJd1PjjwGIkBse17ai51SHw1TUkeiqtq+ZrGXG6b0RFmru3LMhzttz4AVY7I5F1B1s3ErQWTvG/C6VtaQCLJ4Nlt5Ppy+Cy2YLdjtycwqpcEz+ZJH/fsg6I8wy6dugvYCE2gwnA5uNBuNz4yJyrFX28BxrZyb8+SnXeiklz4Ijy42+SzmG5E2r11DfLjzAmXWBAlp7lA2vADBZMCmTgF/ZbvRbeXlQHW1Bvm4384wlodiFdwu+30QNbMjZGomG1eJesKPX0+RabsysMLdZVCvpwYzD35RbUrNYdjiw3ONiU5S9EDenGul4Ptqyci6AZPd6Ciq7HdrvsY6muNYckFtQ58B0KYNvQG20rn05sMBmb87SCMFUqsfyZq2B4qEFPAw3L7ks4L+ZMhFAx+GpDYt36mBclpR0WXW8tqSIYFKUvp7mldbvAiwJPXRz18S6JDvDVl7+Zb3j/T8pNHWsaJH0MsUdlr+RJxosZruQ4XP54q+naGJjnMk2SpCAknEKEikA3piaRHOp5q53E4GY78G0cb4M9lkgeAJOtYrenxnei6PRTVMZWnsboNgZc72T4AvYlk7dg2A5XkCHGQ3rWlj71c5WHgYD202Eg==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(376014)(7416014)(261223233116899003)(82310400026)(18002099003)(10067099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	LJoaJMg4ULkiXJuKyl4EvxjkwuQQDjB1MY8w5HK/2bQzFyahSkZZ19chR4bA31Rf+nd5ayTwu++7cwUeY7gknGaRs4v+at1Mt/4Vwv9GQdyZARLyiyKrA3QSnLXhj6VNNmwOG0IqtML6AU9yhI3M21RM/KmgLf0ltkYFBn7IuIOJwYm7ctYBK+LzecTBao838hz2eG1e5RFJ2VCatQqAJKqnWU5KHin803a+RURm+H1Ord/IvDoo/ZwXxep7KD0KbwRU01CQv4rdL3CtJo4j4xxeoxRj8x77SCvQ9JbIvcTwsQyfoRRYe2TSvGwObJs2fk5etJYWosTC/kld82YK23yLvS7eUQWKwKSu/RsMz/EnEmto4VpVdjI3hMHoIMXTRA1NenLIHH8TzOcLmYumcRA0K/GIqXBN1T32T1f0+PXjI5WSo+/uhYXJ7oXZB/Sq
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 07:32:52.7166
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0f48f176-c0e6-4f63-fe5a-08df64b4c855
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DS2PEPF00006E21.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6018
+User-Agent: Mozilla Thunderbird
+To: Zijun Hu <zijun.hu@oss.qualcomm.com>, linux-bluetooth@vger.kernel.org,
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+ Marcel Holtmann <marcel@holtmann.org>
+Cc: Zijun Hu <zijun_hu@icloud.com>, LKML <linux-kernel@vger.kernel.org>,
+ Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+References: <20261227-btusb_memdump-v1-1-52cb5329ed32@oss.qualcomm.com>
+Subject: Re: [PATCH 1/2] Bluetooth: btusb_qcom: Implement and apply
+ driver-local devcoredump
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261227-btusb_memdump-v1-1-52cb5329ed32@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:bqNjziNwooppjC2TiPhZj2pgjwHvB5bxBDPGfg7EXFPQ3+v2OgR
+ h5wPOKYr1UDXZpASIy0geeH7Ad5I+pjbLJzDK1WpLWEw6WCwv6DnKUXummm5efadSuF8iac
+ MtOzQY8FYS9xKT2hNY20AzQ0YNDZlIHuITtqH/OcOY30UyaJAHSQvLA0ebvtQuMb0/SGZQx
+ UjXSZ3jlYgDYEY7EyEhUQ==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:rgKWTEnEljA=;Ad8Ak0hN6hds5CfU9R9aDqb/Tjk
+ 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
+ /o0=
 
-Add a driver for XilSEM (Xilinx Soft Error Mitigation) on Versal and
-Versal NET devices. XilSEM runs as part of the Platform Loader and
-Manager (PLM) on the PMC and monitors the Configuration RAM (CRAM) and
-the NoC Programming Interface (NPI) for correctable (CE) and
-uncorrectable (UE) errors. The driver reports these errors to the EDAC
-core and provides sysfs attributes to control scans, inject CRAM errors
-and read status.
+=E2=80=A6
+> +++ b/drivers/bluetooth/btusb_qcom.c
+=E2=80=A6
+> +static int qhci_devcd_append(struct hci_dev *hdev, struct sk_buff *skb)
+> +{
+> +	struct btqcom_data *qbt_data =3D hci_get_priv(hdev);
+> +	struct qhci_devcd *qcd =3D &qbt_data->devcd;
+> +	int ret =3D 0;
+> +
+> +	mutex_lock(&qcd->lock);
+=E2=80=A6
+> +out_unlock:
+> 	+	mutex_unlock(&qcd->lock);
+> +	kfree_skb(skb);
+> +	return ret;
+> +}
+=E2=80=A6
 
-It is a separate driver, matched through the SoC specific compatibles
-"xlnx,versal-xilsem" and "xlnx,versal-net-xilsem". Only monolithic
-(single-SLR) devices are supported.
+Would you become interested to apply a statement like =E2=80=9Cguard(mutex=
+)(&qcd->lock);=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4/source/include/linux/mutex.h#L253
 
-Note on CE reporting after a bitstream reload:
-The PLM clears the XilSEM RTCA, including the CE count, when a new
-bitstream is loaded. The driver takes a count below the saved one as a
-reload. If the count has already reached the saved value when the
-callback runs, the reload is not detected and the EDAC CE count is too
-low by that number. No CE is reported that did not happen. A complete
-fix needs a reload counter in the RTCA, added in the XilSEM and PLM
-source, so this driver is not changed for it.
-
-Note on xlnx_unregister_event():
-xsem_edac_remove() unregisters the event and then frees its state. This
-is only safe if xlnx_unregister_event() does not return while a
-callback is running on another CPU, which the event manager does not
-guarantee today. The wait belongs in the event manager, where one fix
-covers every client, and it is planned. Until it lands, unbinding the
-driver while error events are raised is not safe. The probe path is not
-affected.
-
-This series contains:
-- A new devicetree binding for the two XilSEM compatibles.
-- The firmware (EEMI) interface and the XilSEM error event masks.
-- The EDAC driver, with its sysfs ABI documentation.
-
-Changes in v7:
-- Reset the saved CE count after a reload during the CE log read.
-- Comment why the callback holds the lock while reporting.
-- Document the CE count limit after a reload and the octal input.
-- Fix the Kconfig help and commit message: NPI has no CE path.
-- Patches 1/3 and 2/3 are unchanged.
-
-Rama devi Veggalam (3):
-  dt-bindings: edac: Add Xilinx XilSEM
-  firmware: xilinx: Add XilSEM firmware interface
-  EDAC/xilsem: Add Xilinx XilSEM error monitoring driver
-
- .../ABI/testing/sysfs-devices-xilsem-edac          | 184 +++++
- .../bindings/edac/xlnx,versal-xilsem.yaml          |  65 ++
- MAINTAINERS                                        |  12 +
- drivers/edac/Kconfig                               |  20 +
- drivers/edac/Makefile                              |   1 +
- drivers/edac/xilsem_edac.c                         | 880 +++++++++++++++++++++
- drivers/edac/xilsem_edac.h                         | 139 ++++
- drivers/firmware/xilinx/Makefile                   |   2 +-
- drivers/firmware/xilinx/zynqmp-sem.c               | 125 +++
- drivers/soc/xilinx/xlnx_event_manager.c            |  10 +-
- include/linux/firmware/xlnx-zynqmp-sem.h           | 124 +++
- include/linux/firmware/xlnx-zynqmp.h               |  10 +
- 12 files changed, 1569 insertions(+), 3 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-devices-xilsem-edac
- create mode 100644 Documentation/devicetree/bindings/edac/xlnx,versal-xilsem.yaml
- create mode 100644 drivers/edac/xilsem_edac.c
- create mode 100644 drivers/edac/xilsem_edac.h
- create mode 100644 drivers/firmware/xilinx/zynqmp-sem.c
- create mode 100644 include/linux/firmware/xlnx-zynqmp-sem.h
-
--- 
-1.9.5
-
+Regards,
+Markus
