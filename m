@@ -1,54 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798457500;
-	b=bZbvxl1EW8dgpCIYP24PAil+yhQI0nGSdujkUQIRJ+z3ABjWPo2mhpSG/T5Mn5rEc0fT
-	 lEAQ07JLUj3a1bUgWs02dvzD+61Z1SJgz6yylJW5k2W4eRDmtwxVFLefRztHQXfQJZuXa
-	 sDiQawdgNYHCrJ+xVZaLyVF0atkNr5Sx4rwXGcSg8ov2tXazgpekeJmGgG6YB1s0PKw6p
-	 E5Axmev7K4ha0wKbGSi21n/ocUqZwo4grygudqHmRVMCXdve5a/RNAtBlglIKUxoRtSye
-	 Xevzy2JmQjbkj4XNd/4D+LgEy7gsWyUtVrC36KXnEy47CsGAr6l0SxxQCYYk/jkmggw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798457500;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=McmdDkKIfzQ0mb617T3ZXDrUStJRCpGwTbwl+TL7XQY=;
-	b=HvuY2ZQcswJ1VRbh4amqRexLgQ4CeXKTnqRBzCRbYLi2xkF4BMQZ6uRZ5bs1c9LqDmKk
-	 1sNMlVIDF/dVvB6LudvuISxLwcS4Yu84J+9EkE4+rLzi3wTbM4XmtfFdLEioydbTNGkEc
-	 39GC+niBj86N0n1qvuCAGS559xJhVc3qFTye5COe6KwpXB7exfoG55RJS1r4h6uesztwJ
-	 bJ+s2QsIIkfcfeoK77+mlhF2orDOsTd48JeJeaYdcjUL1cu6BLynzuTO/IDW2cFedTVkC
-	 MX0qekji+COknLoaDdsE4qf434bDrUilGW/DNsbQD5XTw5SQQ8WSidW3nSimKNfR+HQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798457608;
+	b=2yDOPcmsDC4pmFVgr82ahzGrjAq8KScxIlggoL0EcqWvIvWo257xvDR6wVImXuJW5gug
+	 ziVYMZQm2lGdzkjDOePYC9U/ZWybCARoPccY7aNO1lzuiy+zheVuVH8IxXlq0SyvHIIVe
+	 8aU0dA2R8alz6BpkroKIrfo9B2tNuLYHTol7uDqiyx6RTlQL7hHCrU0EJTRmt2JtGTM9h
+	 XnwbuwL6LpVAvK5t92/7OvHHLX5vmWKudXDnjdsTXi+NzXYfu0YJVziezeejHf/yGi5nm
+	 lNyaONFX28NvwJC6W06RiRC0ftPtfSY5CLgMpE4otqRv2S/OM6b/rUfgBcrCw4evUMQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798457608;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=flsSURsj5Xa1W9hPsT0KIf+IAxiH99YATFe9NockCsM=;
+	b=GfW58aeTJewmD2GyZrl6w5L8Y8YCd9p7Q5hRzCUFF2oY1ftIhXCuv5TXpgD5DzgZXg4p
+	 IM8mGzJfmAgwYUmv5xCnKNZSbAMLwLe1f9YHbMttCLLhb/BT5f2nclaYdZZRM9XOlrUXF
+	 Fz5d7qfwdrt9RzlGuDRuQ/YF+ho2MnSfg0VijS2amwsxO5/8JBks9oj5mg4cBTYzimG9t
+	 el2CJTRd/L/PESA8wcbR5NAoNTWtkPv9p8voUAZPCC+RY+l2GXsBlf9Ujo+CmLGDGWgEL
+	 YUEp5fpQkpBqrHcCPUpazcIhDmQ2RMYDK/xQvXHN9iWHedST5NaxOihaNsKo7x5KZ8w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GeNFVN3k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C677606A686;
+	Mon, 28 Dec 2026 11:33:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GeNFVN3k
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798457607;
+	b=L+GkT7EmZppGoOfdp2jcAvJ1NLVdu4WCDemRGl228T1RwP5xDs6sF6w4my/nvQQERFkO
+	 Fk1oF7WbuDls6ZDuIUeFLgo1HtMyIh3S6hFI11hpDBZ0YEasT1BPQUjAMmzWMbTjGkxIC
+	 Bc5Og1UVPs7yYfdIiCkxkSxUhTfcMv/BJj5rAdRVN2D10wueG2qaBPD9c+VjjAJYlhBY4
+	 bcINR4+ph3kyqu7CpWGmgN0ZnbpOXx8wHYryzkgxOO7oUjqc5KS5BIfts6z/ajNagXzMv
+	 +ZPSoC/2syYQEk+j8WpsOvm/YtFt/lp7NLkmS0UhlthiM6FR4RRKVE+XHN6gUCacFUg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798457607;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=flsSURsj5Xa1W9hPsT0KIf+IAxiH99YATFe9NockCsM=;
+	b=UVw7h7/u9CZAPV5CFdjxwK65X9UtC75Li2oYay0bUXVca+BC7Qu0hTUghMQleUhnKTrx
+	 S5xJxcAMytma6DwIhx9BHSeJGyTnsqD0kicbcLs95WjhaprknRR4WnlJxtFP4i6Bh61su
+	 pe7pAcJ9eDshnZshPgxi5rpgFr9MowRVJhu5XlaeVNtv+B2eFZV+yURh4cNDuPtTd9wi2
+	 BlCg5TOHzN+WstZ7SxEkUGS2atIJ7WswgswSjZN+v5NJiuHoaCPDjw5UUHQe3or1MuquT
+	 YZe7vQB1E+gU6xNLSBtQJgs1n64ZFkUbNMkRoPm4v4VV9LnVA931UT+Kjp6Snr8MQgA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA6C4606A692
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:31:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA6C4606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4fb73e868aaso5595581b6e.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 03:31:39 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798457498; x=1799062298;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=McmdDkKIfzQ0mb617T3ZXDrUStJRCpGwTbwl+TL7XQY=;
-        b=IZDkP5JNTDamse3FxUf6p0vKp9JNoz6s3Sl47RyLCKW/c+8Qr8z1j7WtjAtfR80uMA
-         z3cvxLTKnmORlqnzN6EVz8gB3WA85AenlgVmFLzj5w2MxRvelL4oUEwkJvOOGpCE8ovG
-         4L9X3H+I9PS+G2YLZ06J2VQAMKQTwdQa8uwCKqKreLvgPWCL7VOgTFeJHHX9rRCGDFgJ
-         tioHDOqMXd2nJ2LFwqdAH9TGTdUmU1vVWDkZtOoce2VIUbqg0zajeBUwX8I2vs9rXWg6
-         f51LYuF9ZFqOSy0KAYpgMYbXzoLEHFMnxiuSYjRo/RtG3JLIyt1SC1oyErUKRso2rX5w
-         cyrQ==
-X-Forwarded-Encrypted: i=1; AL+hErFm21QPpwrJ1PugTNbF5YNPvPURVfcGoM86OvbTW5NP8v4NBLsMp5fou4HgmeDYcJUigcu6zNTxmjDyiAo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHt554LXP7/Lpz8CubT+v1oyTQui7ntpr5IQ9RQNCroy74FyiNH
-	oFf9nZ3ARs7YrGoqzD3IN8wLLhZMCA8Hg6ULFsoBcV+xFV8dE71BBGRSc/J0rV/SYyyZkQNCN7c
-	6KLHe/QvYofrPjhsRrJdDx12JvxYOF6gKcE5mJnF/B3vRjO/CVGRLQBNb838=
+	by smtp.kernel.org (Postfix) with ESMTPS id 406771F000DC;
+	Mon, 28 Dec 2026 11:33:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798457607;
+	bh=flsSURsj5Xa1W9hPsT0KIf+IAxiH99YATFe9NockCsM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=GeNFVN3k9OaHwwnjfRxYOrjmzsPypyHDP/QhLOciP4Zg0e2kC1YDZXAM0oOz4jM/o
+	 SVpO6Tedf82vsbwZWG/iJ/SXv6L0Ww1qYsI9SBEI05Xg6JS02Dh90qqKPsVxsj1Plb
+	 URZNeRQILhHoKttmR8ZQYtc8RkOru+6VzPOdPdAsgLDWz4bZx+xfzG4d6YnywMkTTm
+	 bkCx3kmK7E1ObpaUh8WfTsMwd1BkXYHkwNzrGGXC5ZIfgPf9iNUly+oSzXjWrIzrMr
+	 NWIjBfNgvp6MmP5mP0thyrV33nHb4vL9XElmU77euBbHgy3Az4RfzBjRBjlUOPnmty
+	 rmWQNvxHrpuQw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BF9595832A;
+	Mon, 28 Dec 2026 11:33:26 +0000 (UTC)
+From: Jing Lin via B4 Relay <devnull+kayano050408.gmail.com@kernel.org>
+Date: Mon, 28 Dec 2026 20:32:55 +0900
+Subject: [PATCH v13 2/5] usb: gadget: gadgetfs: fix ep0 setup_abort
+ tracking and reporting
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,299 +83,271 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:3a19:b0:55b:fcf7:61f8 with SMTP id
- 5614622812f47-589a376ae9bmr16227184b6e.40.1798457498733; Mon, 28 Dec 2026
- 03:31:38 -0800 (PST)
-Date: Mon, 28 Dec 2026 03:31:38 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b32489a.c835f8c0.2fdb71.0028.GAE@google.com>
-Subject: [syzbot] [atm?] [usb?] KASAN: slab-use-after-free Read in atm_dev_ioctl
-From: syzbot <syzbot+ced2ff35c2533da6f8e2@syzkaller.appspotmail.com>
-To: 3chas3@gmail.com, baldrick@free.fr, davem@davemloft.net, 
-	duncan.sands@math.u-psud.fr, edumazet@kernel.org, gregkh@suse.de, 
-	horms@kernel.org, kuba@kernel.org, linux-atm-general@lists.sourceforge.net, 
-	linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org, 
-	netdev@vger.kernel.org, pabeni@redhat.com, syzkaller-bugs@googlegroups.com, 
-	willemb@google.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-gadgetfs-ep0-v13-2-f8b718b57bc1@gmail.com>
+References: <20261228-gadgetfs-ep0-v13-0-f8b718b57bc1@gmail.com>
+In-Reply-To: <20261228-gadgetfs-ep0-v13-0-f8b718b57bc1@gmail.com>
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alan Stern <stern@rowland.harvard.edu>, linux-usb@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
+ syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com, 
+ stable@vger.kernel.org, Jing Lin <kayano050408@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798457604; l=8436;
+ i=kayano050408@gmail.com; s=20261106-gadgetfs-gmail;
+ h=from:subject:message-id;
+ bh=1sUuSdjNcQMMAE6arbWiOSRfrvIh4mjjQabamAHLhO4=;
+ b=Ix+i9Bm5BxPz5yP6HyjNMrpa4Av6jg1lQBjkFuG3UeUb7mWgCJmDNzsEkbRhCvpV4GHOSGlKx
+ WMC1cQE9JDpDGIXeIXNEn4yLS53ppS6HSQ3g76QRmwcmW40exKyVqVc
+X-Developer-Key: i=kayano050408@gmail.com; a=ed25519;
+ pk=DtAI52kU3F0sVbAiS4n+5b4UKMnVF398eKHlj3H9KBY=
+X-Endpoint-Received: by B4 Relay for
+ kayano050408@gmail.com/20261106-gadgetfs-gmail with auth_id=1433
+X-Original-From: Jing Lin <kayano050408@gmail.com>
+Reply-To: kayano050408@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hello,
+From: Jing Lin <kayano050408@gmail.com>
 
-syzbot found the following issue on:
+Several ep0 state transitions lose setup_abort notifications, leak stale
+aborts across rebinds, or leave dev->state stuck in STATE_DEV_SETUP:
 
-HEAD commit:    742bc5bf1c12 Add linux-next specific files for 20261221
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=14144f73580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=6f08896d5db00402
-dashboard link: https://syzkaller.appspot.com/bug?extid=ced2ff35c2533da6f8e2
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11310d83580000
+1. ep0_poll() clears dev->setup_abort when reporting EPOLLHUP, so the
+   following ep0_read() or ep0_write() never sees -EIDRM.  Returning
+   bare EPOLLHUP without clearing it would break select(writefds) and
+   busy-spin poll() loops waiting on POLLIN/POLLOUT.
 
-The issue was bisected by AI to:
+2. gadgetfs_disconnect() sets dev->state to STATE_DEV_UNCONNECTED before
+   calling next_event(GADGETFS_DISCONNECT), skipping the STATE_DEV_SETUP
+   check that sets dev->setup_abort.
 
-commit c59bba75fa500f13ef14215d599ee0d7faa1b954
-Author: Duncan Sands <duncan.sands@math.u-psud.fr>
-Date:   Wed May 11 18:24:03 2005 +0000
+3. gadgetfs_setup() clears dev->setup_abort on entry, leaves an
+   uncollected GADGETFS_SETUP event queued when a non-delegated request
+   supersedes it, and skips setting dev->setup_abort on early returns.
 
-    [PATCH] USB ATM: new usbatm core
+4. ep0_read() sleeping on event delivery or control-OUT completion does
+   not wake on setup_abort and jumps straight to scan: without
+   re-checking setup_abort or dev->state.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=8077e34b-cf97-4d48-98e5-b5a0ccd7fd7b
+5. gadgetfs_bind() and gadget_dev_open() do not clear dev->setup_abort,
+   allowing a stale abort from a previous binding to leak across an
+   unbind/rebind while the ep0 fd stays open.
 
-AI-generated root cause summary:
-In drivers/usb/atm/usbatm.c, usbatm_atm_init() registers an atm_dev via
-atm_dev_register() passing the heap-allocated inline string
-instance->driver_name (offset 16 of struct usbatm_data), which
-net/atm/resources.c:__alloc_atm_dev() stores as a raw pointer in dev->type
-without copying. Because atm_dev_register() exposes the device on the global
-atm_devs list before instance->driver->atm_start() runs, a concurrent
-atm_dev_ioctl() call can look up and hold a reference to atm_dev while
-atm_start() fails. Upon failure, usbatm_atm_init() calls atm_dev_deregister()
-without waiting for external references to drop, and usbatm_usb_probe()
-immediately frees instance with kfree(), leaving dev->type dangling and causing
-a slab-use-after-free in strlen(dev->type) inside atm_dev_ioctl(ATM_GETTYPE).
+Report EPOLLIN | EPOLLOUT in ep0_poll() without clearing setup_abort
+(matching ffs_ep0_poll(), after the STATE_DEV_UNBOUND check so unbind
+EPOLLHUP | EPOLLERR is never masked), consume setup_abort via
+ep0_check_abort() in ep0_read() and ep0_write(), clear setup_abort in
+gadgetfs_bind() and gadget_dev_open(), update dev->state after
+next_event() in gadgetfs_disconnect(), and discard stale GADGETFS_SETUP
+events and record setup_abort at the start of gadgetfs_setup().  Leave
+active ep0 transfer state intact across gadgetfs_suspend() because USB
+suspend/LPM does not reset UDC ep0 state machines or dequeue requests.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=ced2ff35c2533da6f8e2
-
-AI patch candidate, your feedback is welcome:
-atm: duplicate type string when allocating atm_dev
-https://lore.kernel.org/all/5ddbf1c8-c76d-4d30-a26d-abef7e2201f7@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+ced2ff35c2533da6f8e2@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: c59bba75fa50 ("[PATCH] USB ATM: new usbatm core")
-
-==================================================================
-BUG: KASAN: slab-use-after-free in strlen+0x57/0x70 lib/string.c:403
-Read of size 1 at addr ffff88807c57a010 by task syz-executor187/6039
-
-CPU: 1 UID: 0 PID: 6039 Comm: syz-executor187 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_address_description+0x55/0x1e0 mm/kasan/report.c:378
- print_report+0x58/0x70 mm/kasan/report.c:482
- kasan_report+0x117/0x150 mm/kasan/report.c:595
- strlen+0x57/0x70 lib/string.c:403
- __fortify_strlen include/linux/fortify-string.h:218 [inline]
- atm_dev_ioctl+0x36f/0x1390 net/atm/resources.c:236
- sock_do_ioctl+0x101/0x320 net/socket.c:1326
- sock_ioctl+0x57a/0x7e0 net/socket.c:1447
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:604 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x00007f798bf2884b
-Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
-RSP: 002b:00007f79896ec100 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 00007f79896ec160 RCX: 00007f798bf2884b
-RDX: 00007f79896ec160 RSI: 0000000040106184 RDI: 0000000000000008
-RBP: 0000000000000007 R08: 0000000000000000 R09: 0000000000000000
-R10: 00007f79896ec160 R11: 0000000000000246 R12: 0000000000000008
-R13: 00007f798bfc8ba8 R14: 0000000000000006 R15: 00007ffdcf300278
- </TASK>
-
-Allocated by task 10:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- poison_kmalloc_redzone mm/kasan/common.c:412 [inline]
- __kasan_kmalloc+0x93/0xb0 mm/kasan/common.c:429
- kasan_kmalloc include/linux/kasan.h:268 [inline]
- __do_kmalloc_node mm/slub.c:5601 [inline]
- __kmalloc_noprof+0x366/0x720 mm/slub.c:5626
- _kmalloc_noprof include/linux/slab.h:988 [inline]
- _kzalloc_noprof include/linux/slab.h:1305 [inline]
- usbatm_usb_probe+0x75/0x1db0 drivers/usb/atm/usbatm.c:1024
- cxacru_usb_probe+0x17f/0x220 drivers/usb/atm/cxacru.c:1364
- usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:400
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- device_initial_probe+0x9c/0x100 drivers/base/dd.c:1201
- __bus_probe_device+0x126/0x220 drivers/base/bus.c:666
- device_add+0x7d7/0xb80 drivers/base/core.c:3800
- usb_set_configuration+0x1bad/0x24c0 drivers/usb/core/message.c:2314
- usb_generic_driver_probe+0x8d/0x150 drivers/usb/core/generic.c:250
- usb_probe_device+0x1c3/0x3b0 drivers/usb/core/driver.c:294
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- device_initial_probe+0x9c/0x100 drivers/base/dd.c:1201
- __bus_probe_device+0x126/0x220 drivers/base/bus.c:666
- device_add+0x7d7/0xb80 drivers/base/core.c:3800
- usb_new_device+0x9aa/0x1690 drivers/usb/core/hub.c:2714
- hub_port_connect drivers/usb/core/hub.c:5586 [inline]
- hub_port_connect_change drivers/usb/core/hub.c:5739 [inline]
- port_event drivers/usb/core/hub.c:5903 [inline]
- hub_event+0x290f/0x4d80 drivers/usb/core/hub.c:5985
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
- kthread+0x38c/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Freed by task 10:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
- poison_slab_object mm/kasan/common.c:267 [inline]
- __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
- kasan_slab_free include/linux/kasan.h:240 [inline]
- slab_free_hook mm/slub.c:2807 [inline]
- slab_free mm/slub.c:6704 [inline]
- kfree+0x1c7/0x650 mm/slub.c:7014
- usbatm_usb_probe+0x17e4/0x1db0 drivers/usb/atm/usbatm.c:1202
- cxacru_usb_probe+0x17f/0x220 drivers/usb/atm/cxacru.c:1364
- usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:400
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- device_initial_probe+0x9c/0x100 drivers/base/dd.c:1201
- __bus_probe_device+0x126/0x220 drivers/base/bus.c:666
- device_add+0x7d7/0xb80 drivers/base/core.c:3800
- usb_set_configuration+0x1bad/0x24c0 drivers/usb/core/message.c:2314
- usb_generic_driver_probe+0x8d/0x150 drivers/usb/core/generic.c:250
- usb_probe_device+0x1c3/0x3b0 drivers/usb/core/driver.c:294
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- device_initial_probe+0x9c/0x100 drivers/base/dd.c:1201
- __bus_probe_device+0x126/0x220 drivers/base/bus.c:666
- device_add+0x7d7/0xb80 drivers/base/core.c:3800
- usb_new_device+0x9aa/0x1690 drivers/usb/core/hub.c:2714
- hub_port_connect drivers/usb/core/hub.c:5586 [inline]
- hub_port_connect_change drivers/usb/core/hub.c:5739 [inline]
- port_event drivers/usb/core/hub.c:5903 [inline]
- hub_event+0x290f/0x4d80 drivers/usb/core/hub.c:5985
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
- kthread+0x38c/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-The buggy address belongs to the object at ffff88807c57a000
- which belongs to the cache kmalloc-2k of size 2048
-The buggy address is located 16 bytes inside of
- freed 2048-byte region [ffff88807c57a000, ffff88807c57a800)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffff88807c57b000 pfn:0x7c578
-head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-flags: 0xfff00000000240(workingset|head|node=0|zone=1|lastcpupid=0x7ff)
-page_type: f5(slab)
-raw: 00fff00000000240 ffff88801cc42000 ffffea000094e810 ffffea0000bf2010
-raw: ffff88807c57b000 0000000000080005 00000000f5000000 0000000000000000
-head: 00fff00000000240 ffff88801cc42000 ffffea000094e810 ffffea0000bf2010
-head: ffff88807c57b000 0000000000080005 00000000f5000000 0000000000000000
-head: 00fff00000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
-head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
-page dumped because: kasan: bad access detected
-page_owner tracks the page as allocated
-page last allocated via order 3, migratetype Unmovable, gfp_mask 0xd20c0(__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5671, tgid 5671 (syz-executor), ts 83952089257
- set_page_owner include/linux/page_owner.h:33 [inline]
- post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1893
- prep_new_page+0x22/0xb0 mm/page_alloc.c:1901
- get_page_from_freelist+0x2529/0x2570 mm/page_alloc.c:4030
- __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5577
- alloc_slab_page mm/slub.c:3432 [inline]
- allocate_slab+0x7d/0x5e0 mm/slub.c:3547
- new_slab mm/slub.c:3598 [inline]
- refill_objects+0x339/0x3e0 mm/slub.c:7632
- refill_sheaf mm/slub.c:2962 [inline]
- __pcs_replace_empty_main+0x2d2/0x6c0 mm/slub.c:4871
- alloc_from_pcs mm/slub.c:4947 [inline]
- slab_alloc_node mm/slub.c:5081 [inline]
- __kmalloc_cache_noprof+0x39e/0x610 mm/slub.c:5746
- _kmalloc_noprof include/linux/slab.h:984 [inline]
- rtnl_newlink+0x147/0x1c30 net/core/rtnetlink.c:4150
- rtnetlink_rcv_msg+0x802/0xc00 net/core/rtnetlink.c:7208
- netlink_rcv_skb+0x226/0x4a0 net/netlink/af_netlink.c:2591
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x8ef/0xa80 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x7f0/0xb20 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec+0x14e/0x190 net/socket.c:798
- __sock_sendmsg net/socket.c:816 [inline]
- __sys_sendto+0x435/0x5c0 net/socket.c:2281
- __do_sys_sendto net/socket.c:2288 [inline]
- __se_sys_sendto net/socket.c:2284 [inline]
- __x64_sys_sendto+0xde/0x100 net/socket.c:2284
-page last free pid 5638 tgid 5638 ts 63486818666 stack trace:
- reset_page_owner include/linux/page_owner.h:26 [inline]
- __free_pages_prepare mm/page_alloc.c:1435 [inline]
- __free_frozen_pages+0xd1a/0xe10 mm/page_alloc.c:2991
- __slab_free+0x269/0x2c0 mm/slub.c:5996
- qlink_free mm/kasan/quarantine.c:163 [inline]
- qlist_free_all+0x99/0x100 mm/kasan/quarantine.c:179
- kasan_quarantine_reduce+0x148/0x160 mm/kasan/quarantine.c:286
- __kasan_slab_alloc+0x22/0x80 mm/kasan/common.c:364
- kasan_slab_alloc include/linux/kasan.h:258 [inline]
- slab_post_alloc_hook mm/slub.c:4769 [inline]
- slab_alloc_node mm/slub.c:5093 [inline]
- kmem_cache_alloc_noprof+0x2b4/0x600 mm/slub.c:5107
- alloc_filename fs/namei.c:147 [inline]
- do_getname+0x2e/0x250 fs/namei.c:187
- getname include/linux/fs.h:2604 [inline]
- getname_maybe_null include/linux/fs.h:2611 [inline]
- class_filename_maybe_null_constructor include/linux/fs.h:2635 [inline]
- vfs_fstatat+0x45/0x190 fs/stat.c:382
- __do_sys_newfstatat fs/stat.c:556 [inline]
- __se_sys_newfstatat+0x118/0x3a0 fs/stat.c:550
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Memory state around the buggy address:
- ffff88807c579f00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff88807c579f80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->ffff88807c57a000: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                         ^
- ffff88807c57a080: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff88807c57a100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-==================================================================
-
-
+Fixes: 1da177e4c3f41 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jing Lin <kayano050408@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ drivers/usb/gadget/legacy/inode.c | 87 ++++++++++++++++++++++++++++++---------
+ 1 file changed, 67 insertions(+), 20 deletions(-)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/drivers/usb/gadget/legacy/inode.c b/drivers/usb/gadget/legacy/inode.c
+index 8729ef1de..ccde61177 100644
+--- a/drivers/usb/gadget/legacy/inode.c
++++ b/drivers/usb/gadget/legacy/inode.c
+@@ -1118,6 +1118,23 @@ static void halt_ep0(struct dev_data *dev, unsigned long *flags)
+ 	--dev->udc_usage;
+ }
+ 
++/*
++ * Consume a pending setup abort.  Called with dev->lock held.  Return to
++ * the connected state so that the next event read is not misinterpreted
++ * as a read of a control-OUT transfer buffer, but don't overwrite an
++ * UNCONNECTED or UNBOUND state.
++ */
++static bool ep0_check_abort(struct dev_data *dev)
++{
++	if (!dev->setup_abort)
++		return false;
++
++	dev->setup_abort = 0;
++	if (dev->state == STATE_DEV_SETUP)
++		dev->state = STATE_DEV_CONNECTED;
++	return true;
++}
++
+ static ssize_t
+ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
+ {
+@@ -1132,8 +1149,7 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
+ 	}
+ 
+ 	/* report fd mode change before acting on it */
+-	if (dev->setup_abort) {
+-		dev->setup_abort = 0;
++	if (ep0_check_abort(dev)) {
+ 		retval = -EIDRM;
+ 		goto done;
+ 	}
+@@ -1181,13 +1197,19 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
+ 				goto done;
+ 			}
+ 			retval = wait_event_interruptible_lock_irq(dev->wait,
+-					dev->setup_out_ready != 0 ||
++					dev->setup_out_ready ||
++					dev->setup_abort ||
+ 					dev->state != STATE_DEV_SETUP,
+ 					dev->lock);
+ 			if (retval)
+ 				goto done;
+ 
+-			if (dev->state != STATE_DEV_SETUP) {
++			if (ep0_check_abort(dev)) {
++				retval = -EIDRM;
++				goto done;
++			}
++			if (dev->state != STATE_DEV_SETUP ||
++			    dev->setup_in || !dev->setup_out_ready) {
+ 				retval = -ECANCELED;
+ 				goto done;
+ 			}
+@@ -1276,11 +1298,19 @@ ep0_read (struct file *fd, char __user *buf, size_t len, loff_t *ptr)
+ 
+ 		/* wait for events */
+ 		retval = wait_event_interruptible_lock_irq(dev->wait,
+-				dev->ev_next != 0 ||
++				dev->ev_next != 0 || dev->setup_abort ||
+ 				dev->state == STATE_DEV_UNBOUND,
+ 				dev->lock);
+ 		if (retval < 0)
+ 			goto done;
++		if (ep0_check_abort(dev)) {
++			retval = -EIDRM;
++			goto done;
++		}
++		if (dev->state == STATE_DEV_SETUP) {
++			retval = -ECANCELED;
++			goto done;
++		}
+ 		goto scan;
+ 	}
+ 
+@@ -1348,8 +1378,7 @@ ep0_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr,
+ 	ssize_t			retval = -ESRCH;
+ 
+ 	/* report fd mode change before acting on it */
+-	if (dev->setup_abort) {
+-		dev->setup_abort = 0;
++	if (ep0_check_abort(dev)) {
+ 		retval = -EIDRM;
+ 
+ 	/* data and/or status stage for control request */
+@@ -1470,10 +1499,9 @@ ep0_poll (struct file *fd, poll_table *wait)
+ 		goto out;
+ 	}
+ 
+-	/* report fd mode change before acting on it */
++	/* report fd mode change without consuming it before read/write */
+ 	if (dev->setup_abort) {
+-		dev->setup_abort = 0;
+-		mask = EPOLLHUP;
++		mask = EPOLLIN | EPOLLOUT;
+ 		goto out;
+ 	}
+ 
+@@ -1602,6 +1630,24 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 	dev->setup_out_ready = 0;
+ 	dev->setup_out_error = 0;
+ 
++	/*
++	 * If userspace has not collected a previous GADGETFS_SETUP event,
++	 * this SETUP supersedes it; drop it before any early return or
++	 * in-kernel handling so ep0_read() cannot enter STATE_DEV_SETUP
++	 * for an abandoned transfer.
++	 */
++	ep0_discard_event(dev, GADGETFS_SETUP);
++
++	/*
++	 * Record abort of an active delegated transfer and return to the
++	 * connected state before any early return or in-kernel response.
++	 */
++	if (dev->state == STATE_DEV_SETUP) {
++		dev->setup_abort = 1;
++		dev->state = STATE_DEV_CONNECTED;
++		ep0_readable(dev);
++	}
++
+ 	if (w_length > RBUF_SIZE) {
+ 		if (ctrl->bRequestType & USB_DIR_IN) {
+ 			/* Cast away the const, we are going to overwrite on purpose. */
+@@ -1615,7 +1661,6 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 		}
+ 	}
+ 
+-	dev->setup_abort = 0;
+ 	if (dev->state == STATE_DEV_UNCONNECTED) {
+ 		if (gadget_is_dualspeed(gadget)
+ 				&& gadget->speed == USB_SPEED_HIGH
+@@ -1631,14 +1676,7 @@ gadgetfs_setup (struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 		event = next_event (dev, GADGETFS_CONNECT);
+ 		event->u.speed = gadget->speed;
+ 		ep0_readable (dev);
+-
+-	/* host may have given up waiting for response.  we can miss control
+-	 * requests handled lower down (device/endpoint status and features);
+-	 * then ep0_{read,write} will report the wrong status. controller
+-	 * driver will have aborted pending i/o.
+-	 */
+-	} else if (dev->state == STATE_DEV_SETUP)
+-		dev->setup_abort = 1;
++	}
+ 
+ 	value = setup_req(gadget->ep0, req, 0);
+ 	if (value < 0) {
+@@ -2020,6 +2058,7 @@ static int gadgetfs_bind(struct usb_gadget *gadget,
+ 
+ 	INFO (dev, "bound to %s driver\n", gadget->name);
+ 	spin_lock_irq(&dev->lock);
++	dev->setup_abort = 0;
+ 	dev->ep0_req_queued = 0;
+ 	dev->ep0_zlp_queued = 0;
+ 	dev->ep0_zlp_seq = 0;
+@@ -2049,10 +2088,10 @@ gadgetfs_disconnect (struct usb_gadget *gadget)
+ 	dev->setup_out_pending = 0;
+ 	dev->setup_out_ready = 0;
+ 	dev->setup_out_error = 0;
+-	dev->state = STATE_DEV_UNCONNECTED;
+ 
+ 	INFO (dev, "disconnected\n");
+ 	next_event (dev, GADGETFS_DISCONNECT);
++	dev->state = STATE_DEV_UNCONNECTED;
+ 	ep0_readable (dev);
+ exit:
+ 	spin_unlock_irqrestore (&dev->lock, flags);
+@@ -2070,6 +2109,13 @@ gadgetfs_suspend (struct usb_gadget *gadget)
+ 	case STATE_DEV_SETUP:		// VERY odd... host died??
+ 	case STATE_DEV_CONNECTED:
+ 	case STATE_DEV_UNCONNECTED:
++		/*
++		 * Unlike disconnect or bus reset, USB suspend/LPM does not
++		 * reset the UDC ep0 state machine or dequeue requests.
++		 * Preserve ep0 transfer state so hardware and software stay
++		 * in sync across resume; a subsequent disconnect, reset, or
++		 * new SETUP will abort it cleanly if needed.
++		 */
+ 		next_event (dev, GADGETFS_SUSPEND);
+ 		ep0_readable (dev);
+ 		fallthrough;
+@@ -2258,6 +2304,7 @@ gadget_dev_open (struct inode *inode, struct file *fd)
+ 	spin_lock_irq(&dev->lock);
+ 	if (dev->state == STATE_DEV_DISABLED) {
+ 		dev->ev_next = 0;
++		dev->setup_abort = 0;
+ 		dev->ep0_req_queued = 0;
+ 		dev->ep0_zlp_queued = 0;
+ 		dev->ep0_zlp_seq = 0;
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+-- 
+Git-155)
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
