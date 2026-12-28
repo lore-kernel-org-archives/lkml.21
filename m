@@ -1,91 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469583;
-	b=ntLgZGQGEhgNmNF+pJT64ejamh7Op9C6v4WtIx08pyubFD8tNyCKuYQNruD9rZxSeRQ9
-	 pDsYBS3azNcCL45d7kQuqjxwQBieho49iXG+pvo04sDaksAG6kiN37xa7BsTwqa3FRmH9
-	 WqjHM9YT++2gfDcGHHKruwCnDX+eSRfqhcaxJAuLIvPINypTka/6N5ryxrbgiArYirn6j
-	 4t0K/dAb1VEm8Nt0C4xxNKJLb/bO1+rAelfglK1VI2NkYAisQYBgcEhuh8jnqKyPP6FxZ
-	 58SNLz9yYhNyEaZQCNXiJo5hvXeZ8saCf09hofvqlRNsO3LK0uxjLruJp/9Owx19dlw==
+	t=1798469614;
+	b=aI2zgc7irpXzCc0RlQcTKupDhbpykmObNRadr3N8qYpPNT35HKzCqMQr1Ac823DKl2YV
+	 IdH3Umap7ekSKTWz3xSGrIDf4wfEUQfljM/9XFrgnToqc19zRJUlOnNQH9lxvrhPKJT0q
+	 AmzFTy3PWOwLAcBHJ//0AhSJh+WMjngNq0w5+6s0TeuxKg+EQuiGdoTj6gzzHCKzhaWCJ
+	 bYWyRC5h8gjf7Ui8qeOXaVHNmSUvP7Iy8hqyIeid05YP/apBuxAAjRe2XNnbxuesG/Q8g
+	 reiv0eqkVQAxA41T5BOUVhSnjlE3BnVMMME5ytMdSnYB6qF/stdi7d3C9lJIBydw42A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469583;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=q2qr7wtUHZAz73OzRmw9abuVZhRXkTm4KSYGh4wAxGk=;
-	b=oU5BVICARt2Tj8LdRsxwEwqNNoepW6689NFgdkGEehzWyqiIDYW7x0oaZ3r3gX7rgiSW
-	 ZuiUc4SDwRKZqumpGivGcg7Q2JLyLUW4wN7OMK4mk67QTbzFM6KxOtPXqJyH9HtJiqy9L
-	 I+E943tiFO4wpA3Rmuw5f3ri2iXlTH+1r6rBb87h1BcDTlurkVbxEjUtUXBno1Yw/yeFv
-	 ETgsfvzQOusmvOwsqN9yRHfxdgs04gwfbnyIGJ82+A4i+eI4dL8JzgV7ZeJzqsr6SFT2G
-	 YXYDDT0HZY+h81b989AJ+Oix9O4ls2W7RNKYtpm/0uhjTlAnstOymldpyy82ByYOeCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469614;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status;
+	bh=cOuFYldg+0nwu+9eCozrrXcTVknwerc5QR6w5qXHDME=;
+	b=daxmYZRzF/iP/d+K3ogwV4kxVRvAM79yZuoCLS77YdalRK8xih6bdtPYrUHs89Xv3U+V
+	 tKFrKca2TWRscKSH++fIymhPin8xLpfPDio3urYXDZeF33a6i7Db67F9D7BQRrNSt+GSQ
+	 swPA73xI1BaVpmUXO6gflo2HPdRTOQshQgI47fi2HxZAtLgxjVhHneH/u/E7eVpIaGSWp
+	 cWNrbtV8U9bTvpI4Ohug2BKEybd4y6QnZJT1CRc1cIxeZfU0Ah+HN4CePZtuP0IWPvbZZ
+	 vl6CDhQZFDrqD07IUwyZ6/doaGuZv4Sr5PScP4/eZIKBaIoBGXGU0KzCg20Kvp+DXkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vY6ksY9M;
-	arc=none smtp.remote-ip=209.85.161.41
-Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=autochips.com;
+	spf=pass smtp.mailfrom=autochips.com;
+	arc=none smtp.remote-ip=160.236.53.25
+Received: from mail-m1602365325.xmail.ntesmail.com (mail-m1602365325.xmail.ntesmail.com [160.236.53.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D928606A68A
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 14:53:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D928606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vY6ksY9M
-Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-7255d0d41ccso2756037eaf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 06:53:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798469582; x=1799074382; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q2qr7wtUHZAz73OzRmw9abuVZhRXkTm4KSYGh4wAxGk=;
-        b=vY6ksY9ME9wNCyQNjcp6URgp10s76TSPL99kivw6TPrhxfuK0YEA4SxREFRpy3Ws7a
-         aAeZjIshdMO7bkVaJ4X/WeBaL1/8GALSccKn36Txi7+T2Bu6QtssvhUPVi+v/wYujwXh
-         kk5s7Wk6r1K9dT3MoGldgk//6Xp6eHS1qH84/rZ4MowUfkSOWcsIN4Le26qGrqvsJpwi
-         WExdYfXrnJlkaGJ6vhNmQS20tZX+C1ToE+O+vO/UOKop3wUmNnWMcIAShDx8G6EJFk36
-         T8kidEC97TiZokoOLObvKuGhfcfoDQYNAUSjx3C9FP9UtsTcWClLxiLmftCP26jwFpcW
-         sETA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798469582; x=1799074382;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=q2qr7wtUHZAz73OzRmw9abuVZhRXkTm4KSYGh4wAxGk=;
-        b=RmlvimdEnZtQsIcpVHK96yZ7Kcju9zEDBvl6xAyBH4d4rieKLyUINAtSHuoBze8pni
-         q5iY7D5YHjSYQlDbxX8lT48DkgOnwk8w9nYm5Mhsr29o1C4XaYb+nV7lENV7MKv9IR/V
-         gpQwgbiU4SXveknQeEWDkWSD50HdMz1g9BaXjGk4jjs82Z8pgp5DgGx3xE9e2dg4E2kJ
-         leV7FBmhoZiR9zHE7sVO0Er4oyFUFaCNFSAH5jTmymJsXYKqJbW0oH7f/ZhxWTz1gTEA
-         FD2eGyq1KtWZ9U/rf6txYTGr2GyDcDIABNtV3U+ogwh/ru0UhAFg9QfgM/mdMOISLi7r
-         eLuQ==
-X-Forwarded-Encrypted: i=1; AL+hErEoUsCjqLwFuLhaYpqpcKW+FBIO8Ht3RQ6R+vDxVfyS3XGuFue1p1Hc6/XQSICTsSxln+iyKOGuMK4bcEU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQllGfbc5B86ZVA1KXfycgRkVXFGdZJHszq66WCCN1XI5kvTF3
-	7yQgLSffyUwPNnVssqpFA9HlLQL0b1qRdA22wYmnaSmxwMpcb0wmTdZR
-X-Gm-Gg: AZFdTZfybKhOm0ftUn64TU0fw7/LJeItNJ85nUhlxEmmlktCzGO1LlGQm/Bxih3RABb
-	4HlZdfl3JbxssDLNLfGrMURRSXxPwaQcg6OsyJ0trSeDPEZX0Bx+xMQJcD5dDBMRenZyKYOARvW
-	b48bimUxwzki/FQCOq+HPZX2kKPeOoMbgF9HQhi5PEZELHwjbelRo5+ew62EJQ1CgWJkEp3ll3d
-	6fpN2sk1XuNCJgn8C+XpslFhy1kPuiO7opDzeBlC6HqUQberBuRZsP3Sl6DD/m+xqb/TWM1ltxv
-	MJwVYhDYyuV/c+SDWAR8/xcamR1Ud6oYUDxRMaWgxAbhPgWR2I3LAwM50YiLj6z0oKD9u5te5Sc
-	IRtKEUUqGHLJd5FsMj9bKtDwL5Zd28NxpmNeCMGz460KAju1vgd/m40DqOw0TANkycJvzIIl3ea
-	1mN2I5LZgdlgQ9bTn3WOlHi9pIQL0P4Jg7kRnuN9oiVF+ZV5HMA+9qxOurPY0c9meKxqf44Fi7g
-	J8k77Vr8iw0w4Z7L7VWgww2UAkAkUMQgbVmOsQgbkjDXPVPGoezYvxxBjsHnUYF0JX8eCbBRMYN
-	WjnIh0dn7ZuyCQCmk2xPQxaB9dthbRmPNKoa5fvvaHZZRdoXzed2UBC0ZSktaRETAv/jOv+ZYZt
-	/f6VFE6dVh4ALTQL3A+n02ql8t1IbXrQmYWVsOLW6VYGDHGfclixeF4KoH8ISMZ/gham98iw8XE
-	A+MSc7J5mO52c9kQoBEqVcX3rPt1e48g+CGrBcFK/JS3CE3UwaD58b
-X-Received: by 2002:a05:6820:60a:b0:71a:e9b1:65e3 with SMTP id 006d021491bc7-73ac78caa26mr16380544eaf.81.1798469581944;
-        Mon, 28 Dec 2026 06:53:01 -0800 (PST)
-Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-519b4a6e261sm17828645fac.11.2026.12.28.06.53.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 06:53:01 -0800 (PST)
-From: Olivier Pinard <olivierpinard92@gmail.com>
-X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
-Message-ID: <2f9e48cf-235e-42c0-b377-9f7194ccb52e@gmail.com>
-Date: Mon, 28 Dec 2026 09:52:29 -0500
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A4B606A687;
+	Mon, 28 Dec 2026 14:53:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97A4B606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=autochips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=autochips.com
+Received: from H20F120008.autochips.inc (unknown [223.244.89.246])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 727d9ec41;
+	Mon, 28 Dec 2026 22:53:18 +0800 (GMT+08:00)
+From: Yongchao Wu <yongchao.wu@autochips.com>
+To: Pawel Laszczak <pawell@cadence.com>,
+	Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yongchao Wu <yongchao.wu@autochips.com>
+Subject: [PATCH] usb: gadget: cdns2: fix DMA leaks on start failure and remove
+Date: Mon, 28 Dec 2026 22:53:11 +0800
+Message-ID: <20261228145312.184861-1-yongchao.wu@autochips.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,37 +53,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] rpmsg: qcom_smd: Fix GPS stalls on the Fairphone 2
-To: Alexandre Rapaille <arapaille@atlr-engineering.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Mathieu Poirier <mathieu.poirier@linaro.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Stephan Gerhold <stephan@gerhold.net>, linux-remoteproc@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
-Content-Language: en-US
-In-Reply-To: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2bd243d6b03a8kunmf2c82d96603423
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTExMVklMS0hCQhkfGE5LHVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVSU9PVUNCVUlPTVlXWRYaDxIVHRRZQVlPS0hVSk
+	tISkxNTVVKS0tVSkJLS1kG
 
-Hi Alexandre,
+In cdns2_gadget_start(), error paths after cdns2_init_eps() skip
+cdns2_free_all_eps(), leaving the EP0 TRB segment allocated when
+dma_pool_destroy() runs and leaking the DMA pool memory. Add a
+free_eps label to release endpoint TRBs on those error paths.
 
-Thanks for building on my patch, and for the clear explanations.
+In cdns2_gadget_remove(), free the 8-byte coherent EP0 buffer
+allocated in cdns2_gadget_start() with dma_free_coherent(), covering
+both device removal and IRQ request failure in cdns2_gadget_init().
 
-I have a fix for the send side of the same driver that I have not posted
-yet. On a Samsung Galaxy S5 (MSM8974Pro), the RPM sometimes stops
-answering during boot, because __qcom_smd_send() moves head after the
-header, before the data is written. My change writes the whole packet,
-then a wmb(), then updates head once.
+Fixes: 3eb1f1efe204 ("usb: cdns2: Add main part of Cadence USBHS driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yongchao Wu <yongchao.wu@autochips.com>
+---
+ drivers/usb/gadget/udc/cdns2/cdns2-gadget.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-It touches the lines next to the fTAIL one that patch 2 removes, so it
-will conflict, but it does not fix the same problem. I plan to post it in
-February and will rebase it on your series.
+diff --git a/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c b/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c
+index 8719f1f86..b23f320c2 100644
+--- a/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c
++++ b/drivers/usb/gadget/udc/cdns2/cdns2-gadget.c
+@@ -2336,7 +2336,7 @@ static int cdns2_gadget_start(struct cdns2_device *pdev)
+ 	pdev->zlp_buf = kzalloc(CDNS2_EP_ZLP_BUF_SIZE, GFP_KERNEL);
+ 	if (!pdev->zlp_buf) {
+ 		ret = -ENOMEM;
+-		goto destroy_dma_pool;
++		goto free_eps;
+ 	}
+ 
+ 	/* Allocate memory for setup packet buffer. */
+@@ -2363,6 +2363,8 @@ static int cdns2_gadget_start(struct cdns2_device *pdev)
+ 			  pdev->ep0_preq.request.dma);
+ free_zlp_buf:
+ 	kfree(pdev->zlp_buf);
++free_eps:
++	cdns2_free_all_eps(pdev);
+ destroy_dma_pool:
+ 	dma_pool_destroy(pdev->eps_dma_pool);
+ put_gadget:
+@@ -2418,6 +2420,8 @@ void cdns2_gadget_remove(struct cdns2_device *pdev)
+ 	pm_runtime_put_autosuspend(pdev->dev);
+ 
+ 	usb_del_gadget(&pdev->gadget);
++	dma_free_coherent(pdev->dev, 8, pdev->ep0_preq.request.buf,
++			  pdev->ep0_preq.request.dma);
+ 	cdns2_free_all_eps(pdev);
+ 
+ 	dma_pool_destroy(pdev->eps_dma_pool);
+-- 
+2.43.0
 
-I can also try your series on the S5. I can't test GPS there, but patch 2
-changes the handshake for the RPM channel too, so I would run repeated
-reboots with it. I will reply with the results.
-
-Best regards,
-Olivier
