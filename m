@@ -1,94 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798417315;
-	b=0PL3kPgHNBVX9ACS0C86q4BbfReEKKIEll9ISI+FNyIf4JfkjB00t7JrGRGVvDr6DImU
-	 XILI8brNc6Az7WMflXda/T+bYbFegYrLqfqeBX3I0SB93kEiEBjB+LUa77NPaKPkbl2sD
-	 g6HW4MicfscIKSgf9IYmog6diuWIABQkfiO5UvWj4TNx6l0ZBzbP/xHTKIl+KKccvvTJ4
-	 icpGWZ+sZgj0Ned02tFiUBtMyznjXZIofaWuRFwn2K8yVtZvdF6HYF7zkMfbjj4PiDWcU
-	 dUWwjNbyk8+ivtcyQprdxzlxyuPGBf/MVRdGaeSTZ6rmSmIMALcpnSN92cKqQ+VBi/A==
+	t=1798417610;
+	b=gKh4YrQKT3AQ8ksGGZMoJOq/ElgcoTeMrVarSzZ7W2T1Kjnm2ngBQrzSSP1HlcfzSRa9
+	 IOap3FaaztbF+r7Pwwdh7mazKL8Tmu4KrIGcaXwBqCQTAIh6gsfVBSIrdyDKPuLuF3GOX
+	 92J5poBwN0N2tpBiUzxaYdmd//wQ4AQ0+zArLKZzpETfcn3C7FVw+23pxbDwxnKrUDvZi
+	 hwyqZYLNDI3UTpUXY1hvtWbg2D+dIYwMXJD2h+tJT1Z8f6gUVrxUdST0jmExFcsrSopmx
+	 uYdXUd2Z9F/yGs1Sap4/kCqBkCjWnkPNHYSB96YRiCYSjK0lWCmZPcfCp8btjW1NAPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798417315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798417610;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FvnLOqT+nADUiLSuGOHAF2ZXcO1PAkonpYZCpo6iaRk=;
-	b=k8HS9HOXxVw37wOPnH+a0CoclIL2I8NGXTz9czq6kBcG/iQ5qyBgv0os9rrs4OwQECy6
-	 JEWqLlF77aSqQo9N3XmpQHXTFVvFV1w2wyxfOL4W9wI8yIrm8+Reb/vwfydjvuwn57ts9
-	 VeL/Vp5/nVKnogZSHvBlmRKh34uRx8YQ7KhMvUmYMSlaLrEAlLxenL6j2w3l4tFxLMDT6
-	 j7jqjjO0AaHU6g4GE1yAkMQ0WlygGfx+oH8YKWiCKwwG5u40jpGWFEVOHrnoPx1jEC6m6
-	 f6Wk6ucqD9y5SbRyityhDi9AnzOtzc30XFkUXXg1GmJk3oj9idqtUfgEorhIDwTCfWg==
+	bh=FPJIR1oxeiwEa6LDlVWQgOeVKXjEh9aP+1as7oQV4pE=;
+	b=Z8mcScK18YDhptRV/9+U62CSz8LB+mjk+3dqlCKDqNvFNjQo8Bytmp1pMdF8MJXnlZPx
+	 7BJWSPU5rJ1VTEzFRxVB/cogvNXhCowTixNuS790WuiY0hyv6niBtv/HuqLeifTK8NzQt
+	 iRHgcvjOpTjzvmC5eTgCfN0GwOv6qU0RAJMTP7GAQfjEDo2KqnGja6JP2xb7XDWSU2CA9
+	 iLNkaMAUTV2omQ7A1bCn2Ee3vsEKvaL4S7VSQoOSbBLgBxLPZB/34VSLIHf+PxmMQXJ78
+	 rlBbkvMAJOe3ERtK3xGWl+0Q9B7daCq9Cw4PK658dLLS12xJA4eUEkjCnckO6GS5Jig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bGsb3n5p;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uweKyrGp;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5C7606A32A
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:21:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D5C7606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1DFB606A32A
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 00:26:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1DFB606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bGsb3n5p
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f152bd44b5so1797803f8f.1
-        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:21:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uweKyrGp
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f77259413aso24466845ad.0
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 16:26:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798417314; x=1799022114; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798417609; x=1799022409; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FvnLOqT+nADUiLSuGOHAF2ZXcO1PAkonpYZCpo6iaRk=;
-        b=bGsb3n5pzlzkZRbeKAqlaXUPHHlFKVevdrg+uN9SoPs/2NpcRXhDPcckn1v+931SqR
-         UdFXopjPpB/OsIGOHUu53/GFRnJYW+0laQSy6psW9ZwnTJlM7KwYQzr0AFDquci9lhq9
-         3oA7ND20Bz5AyAsJto6K7YK9+NZN9u1+qlTV43Ztd2j5MuVlcI3oeA+4ZMWrDLkqgBOj
-         4+f8MJOiIYoUlwibUMBFVHOoLLTiO3Y+oR8wISKDVJPZUcd8W68Xe2kZ/i6JuII7gzoh
-         KDlU5gJZJhwsuVPtTQNMDv8oefaAw62vewzbO4GHQy7QmZvjd16LKTyP1uTTHywAXu7N
-         p5kA==
+        bh=FPJIR1oxeiwEa6LDlVWQgOeVKXjEh9aP+1as7oQV4pE=;
+        b=uweKyrGp3WV400syQOjgvGRCJgnT5jz083goCQDBJP5TmwgermdKpGA4ZxoHiFbhZL
+         PPYm2AGqZCv6vi2zn6qeznMU/IFxq6P00olBSI60P79zBsYRb2nPKXBORkp8dF9m7ROb
+         /zGMUHRvsycDfVbiHfJLpNQQ29wWddPkGfyeFpXEWLJTcQColfddTFWk1cCXvkf8yAsQ
+         jKPf22H6PxHIzGALJbWRI4x6dzAjAnT65ChgYAP+yrdO+wFPYLr2FsUt1gm14nv7dHFe
+         4RPvkrKJ+rjpyzyRcY/XsI5DEXr4whqn6FLQT/+ma3F69WO2g4Z8s+4Vs9TYv/wSwb0W
+         98BA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798417314; x=1799022114;
+        d=1e100.net; s=20260707; t=1798417609; x=1799022409;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FvnLOqT+nADUiLSuGOHAF2ZXcO1PAkonpYZCpo6iaRk=;
-        b=jm1PlMpk6kNwKetQjMuPuVM5M4/Fq8fcqgdCZkg/k+H54okhlcuM4lRmWDBmJ5CySJ
-         MyzLVVW40B18YEvF6FqcRydjlzXaqoyqc/dxhq6XAxS5YZqEAnch8YHUPuwDFpgW7pB2
-         IeVKKxhmy0rladEwYfqL5Fm0Cacu6SXbE11eG4bwpzz1iojF6k0WY5aoHcRKtwME5cph
-         jrranw8cVDDrpNNx2t4K9XX1rUCZalbCf7OCPqU2IuI6q79L5XmvZ820Gab5TGqgNyBr
-         QxoQ8JWIFIZNDGJJ0ZhAvqHI7Hj2YLOeyU6bO3yenXVGmTk0qMoRc80hwmTHd8Lgl9+E
-         OcvA==
-X-Forwarded-Encrypted: i=1; AL+hErFBSOXH79+VMx3r51LBvVcDcFPws7UOG1ev4ri3ihOeygNhJUpri6fzFGTVvehWfk/8JvvwWmRfk/0V92c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFP7w4DypD4VnX2RdxyGCk83ijIFxQdRf6GsfWS2hPCkZ3NeGiw
-	DG22hC/AFVnuC+Cy5SDMTKOQR5UB8R/9Wv4brCZ4sqNjb4/Wclkmgfso
-X-Gm-Gg: AZFdTZd5PJAhZs1Od4tstdt2QPFc4F1v5+KNUvwjYWNUAhDdvFQXpFzDpQFhhKkehMs
-	wsqlJtCmkbgZ3HDm7scdEW8Mhop12FJj9aanvpWNab5Tv5d+LGBpCxFL6a5+nMs5CwSokwkuBxg
-	+UOdYADBkTal+P2gDfwliYMnYtR6C5HQf+p3jCdu0J5z3n0pBnlygWbqlPWN0czc4cx3irZP5JO
-	fPxpAoW1JFZxZ/7HkaUOFsgCXvnE4/xJXWwQ+f1z4DdC/q++nP1XWH90FjhYYSEn3D/hdvkibXg
-	d/FdOU7UuohCTDERG1OREmgE/ZVuTdr+3nhBCFjXp3VsrIPv+sBE2RTgdLduV+x1NwJoTlgsvYx
-	oh32o6BjZgOANDf+0CotceaQTXyDU+kllWq8u4oKQi/jn2BAAOszBXtSt3+L4NXV0Qr6HzjbZOd
-	TSWGBfU+aP/Lx1jyxvI2frEQ90zEY7G7et/YKT5a3LLhcSoMj6F2P5v9A3qETv7b0XsaTf6IPsM
-	F8CTe/tZlT3bUn4FC7nbitdHP29ZPdP4ezT40Es8+2y4z53rlleEzLPLgEkXwwf/Vg/LvE3R7VZ
-	kmFw7OvTd9lM4HCCAlylTqXvjRrA4oWJaanQ8b2IkS7IRFM5X/WDl/YYiJ7CdygUBZyP5VarWZ8
-	eAcLODpzIvHUCvTgCh+9YnNwhPsytENI2XMdmzMdTjL0mikc/1IQkFz48ia7OTDfKEu9bjXFRJV
-	Yqk3IkLYfqSdjLykkUiykKsrcz7saHCusWkA07Lv2jZqHU2B0mNfK9
-X-Received: by 2002:a05:6000:220e:b0:4ef:f933:e492 with SMTP id ffacd0b85a97d-4f00e1d5c7cmr30769465f8f.48.1798417313634;
-        Sun, 27 Dec 2026 16:21:53 -0800 (PST)
-Received: from localhost (host-79-0-11-79.business.telecomitalia.it. [79.0.11.79])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm49067640f8f.6.2026.12.27.16.21.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 16:21:53 -0800 (PST)
-From: Luis Di Vittorio <divittorioluis@gmail.com>
-To: jlee@suse.com,
-	hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] platform/x86: acer-wmi: fix rfkill use-after-free after probe failure
-Date: Mon, 28 Dec 2026 01:21:52 +0100
-Message-ID: <20261228002152.150536-1-divittorioluis@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=FPJIR1oxeiwEa6LDlVWQgOeVKXjEh9aP+1as7oQV4pE=;
+        b=EuEsoOjIA3viWcJ0+0orbyvLEbGhh3prAwjL0iIfc++BbxLJzP/40hkegSSwRysUzi
+         fqO6Lh5/5Fw9XM7i6DFD95DrR5iuoKduwAhrLovJoNB9cAmgmfQkviKP/bVfucjAB4vu
+         0l1Azv2uBX0mmBJc4LZvjxKwPY83QHXLhnqvBHmfI59mv0CzBgprzvpiqAeqXwA24YBp
+         KW92RfjjpfDhfSYSM8ot2vBrSgedndpBzLQoDb6JxCubdTHoeAtMDB8DFprpv73qtVbe
+         3Z71pEUqyw9DBNlElS29RH1w5d2uuEXJXTLrQRCz1z6AXUk4NwYdtnd8iCdM1dGHMp8y
+         7JLA==
+X-Forwarded-Encrypted: i=1; AL+hErEvX2ieCHuhf2XHBHWJasQC/EhkdhbufcihmNlHcoA/xh/giSZH+sgpd9MdMCI3xQatS+P5SBZy4RdQAG0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbzfQIU23GCum0cEWAMPpl1u6EjKJm+vZgnoll0UY5EYF5E+vE
+	srPduD93bCE2N2rlB4y6G7RL9OUsBF8n3YeG6En+Xc2zaUEZ3mzUYcJH
+X-Gm-Gg: AZFdTZf+wn8EeVzB5b/UmC2av6rk2eHQx/LqhFML5DiQjhQg5R7hiFBea89vS5AqRGN
+	0Ms4nsXueGmeO0Al814ZXiAsCY6OMbVJSipDboEDkKicaEWIjnZ99C1X9VRXLJphZdkiJA0sEEj
+	z8Fu1ambKT3f4mXQJ0nDkSvv9GFEalg/oEwy+JcVo/FMkbvJwLEWgO+ad7s3EJL5egsVkJlTw7S
+	75fjja0PvWvPlMK+hZS4oII5bo8i1QjHDV4yt3wv1odDu7lgPBQE3y5VrIbh6Kpo9MNMV/pf6mr
+	ayvtwFak4pQuqJC7xLfIhpw2BOdYK9KNWg/awpMTvgJudbDydSdOCklDH03m07dBHU7sQEbVuiM
+	WDSR2YY7W7DWl4xwrW3AHj9bjuX4vkEHD9Y1u2IhBZFNqJGAYLTpg9yz+AyHMsHaiOdpLu5zu+z
+	6Pht3SZSIwOuxVajF1PagL8hJngsasRFH1g3WyJoVKR6PGSSf1TNRw/1X7KFaMszGgoiS8ggJrY
+	iaRGhILGul1b5PwAt0Na1/81cMzL0NBUHjuKzK7GCuYdXjMRbI2kUI2YcWvGGxgvIn5f4b26aio
+	F+a2q6SkDUfMoZ+h8wIHP74i7XEv/IMfBUcM3aZ1kd1briZ14dyRhJR33DHzDEnTTPUSBY8FkKR
+	g6bzhr7s/usMJAHu0oEDwT+xqMHrBwRvQeSq9kSw+Is7yU89oU7zwTEHJ
+X-Received: by 2002:a17:90b:3990:b0:3b9:5cdf:685c with SMTP id 98e67ed59e1d1-3bbbb7ccf69mr14942885a91.66.1798417608771;
+        Sun, 27 Dec 2026 16:26:48 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9893a2793sm29666162a91.1.2026.12.27.16.26.47
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 27 Dec 2026 16:26:48 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <yifan.feng@bytedance.com>
+Subject: [PATCH rdma-next] RDMA/cma: Honor the initiator's IP route MTU for RoCEv2
+Date: Sun, 27 Dec 2026 16:26:44 -0800
+Message-Id: <20261228002644.31915-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,155 +99,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-acer_platform_probe() calls acer_rfkill_exit() when initialization fails
-after acer_rfkill_init(), for example when hwmon registration fails.
-acer_rfkill_exit() destroys the rfkill devices without clearing the global
-pointers, while the WMI hotkey notifier installed by acer_wmi_init() stays
-active. A later WMI hotkey event passes the stale pointer to
-rfkill_set_sw_state(). The same stale pointer is reachable after unbinding
-the platform device.
+From: Yifan Feng <yifan.feng@bytedance.com>
 
-Clear the rfkill pointers after destroying them in the teardown and
-partial-initialization error paths, and check them in acer_wmi_notify()
-before calling rfkill_set_sw_state(). Protect the pointers with a mutex so
-the notifier cannot race with teardown or initialization.
+cma_resolve_iboe_route() derives the initiator's path MTU from the netdev
+MTU. A lower IP route MTU can make its RC QP send RoCEv2 packets larger
+than that route permits. With soft RoCE such packets are not fragmented
+and are dropped on the way out, so transfers time out.
 
-The probe-failure path reproduced here was introduced in v6.8 by
-6bb5153dfbaf; the unbind and partial-initialization cleanup paths are older
-(verified unchanged in v5.15, v6.1, and v6.6; the earliest affected release
-was not bisected).
+Save the resolved route MTU in rdma_dev_addr and use it for a RoCEv2 path
+record when it is lower than the netdev MTU and still fits a RoCEv2 MTU.
+Keep the netdev MTU for RoCEv1, whose packets do not follow IP routes, and
+for a route too small for any RoCEv2 MTU, which would otherwise fail
+rdma_resolve_route(). Clear the saved value when address resolution starts,
+so that a resolution without an IP route lookup cannot reuse an older one.
 
-Fixes: 6bb5153dfbaf ("platform/x86: acer-wmi: Add platform profile and mode key support for Predator PHN16-71")
-Assisted-by: LLM
-Signed-off-by: Luis Di Vittorio <divittorioluis@gmail.com>
+RoCE hardware drivers do not consult the route MTU, so a hardware
+connection over such a route can work today and now gets the lower path
+MTU. For IPv6 that includes the interface's IPv6 MTU
+(net.ipv6.conf.<dev>.mtu, which a router advertisement can set) when it is
+below the netdev MTU.
+
+One setup that can work today fails with this change: ocrdma rejects a
+path MTU below IB_MTU_512 in ocrdma_set_qp_params(), and a route MTU of
+352 to 607 bytes on the initiator now gives IB_MTU_256. Such a connection
+fails when the ocrdma QP is moved to RTR, whether ocrdma is the initiator
+or the responder.
+
+Fixes: c865f24628b9 ("IB/core: Add rdma_network_type to wc")
+Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
 ---
- drivers/platform/x86/acer-wmi.c | 29 +++++++++++++++++++++++------
- 1 file changed, 23 insertions(+), 6 deletions(-)
+Tested with rxe over veth in QEMU (x86-64, KVM), for-next with and without
+this patch. Timed out before and completed after: a 900-byte rping over an
+IPv4 route MTU of 600 or 700, over an IPv6 route MTU of 600 and over a path
+MTU of 800 learned from a router's ICMP message, and 3000 bytes on a
+9000-byte netdev over a route MTU of 1500 or an interface IPv6 MTU of 1500.
+Completed before and after, now with path MTU 512 instead of 1024: a route
+MTU of 1083, 1084 and 1119. Unchanged: an ordinary route, a route MTU not
+below the netdev MTU or below 352, and a local or zero destination. A
+RoCEv1-only device (rxe changed for the test) keeps the netdev MTU.
+Not fixed: a lower route MTU on the passive side only, and the first
+connection over a path whose lower MTU is not learned yet; it times out as
+before and leaves the route exception that later connections use until it
+expires.
+Not tested on RoCE hardware; the ocrdma case is from reading the driver,
+the only one found that checks for a path MTU below 512.
+If that case is not acceptable, the change can stop at IB_MTU_512, which
+leaves a route MTU of 352 to 607 unfixed.
+Found and written with the help of an AI coding assistant.
 
-diff --git a/drivers/platform/x86/acer-wmi.c b/drivers/platform/x86/acer-wmi.c
-index 59badc0..c351058 100644
---- a/drivers/platform/x86/acer-wmi.c
-+++ b/drivers/platform/x86/acer-wmi.c
-@@ -36,6 +36,7 @@
- #include <linux/unaligned.h>
- #include <linux/bitfield.h>
- #include <linux/bitmap.h>
-+#include <linux/mutex.h>
- 
- MODULE_AUTHOR("Carlos Corbacho");
- MODULE_DESCRIPTION("Acer Laptop WMI Extras Driver");
-@@ -370,6 +371,7 @@ static struct rfkill *wireless_rfkill;
- static struct rfkill *bluetooth_rfkill;
- static struct rfkill *threeg_rfkill;
- static bool rfkill_inited;
-+static DEFINE_MUTEX(acer_rfkill_lock);
- 
- /* Each low-level interface must define at least some of the following */
- struct wmi_interface {
-@@ -2503,11 +2505,13 @@ static int acer_rfkill_init(struct device *dev)
- {
- 	int err;
- 
-+	mutex_lock(&acer_rfkill_lock);
- 	if (has_cap(ACER_CAP_WIRELESS)) {
- 		wireless_rfkill = acer_rfkill_register(dev, RFKILL_TYPE_WLAN,
- 			"acer-wireless", ACER_CAP_WIRELESS);
- 		if (IS_ERR(wireless_rfkill)) {
- 			err = PTR_ERR(wireless_rfkill);
-+			wireless_rfkill = NULL;
- 			goto error_wireless;
- 		}
+ drivers/infiniband/core/addr.c | 1 +
+ drivers/infiniband/core/cma.c  | 8 ++++++++
+ include/rdma/ib_addr.h         | 1 +
+ 3 files changed, 10 insertions(+)
+
+diff --git a/drivers/infiniband/core/addr.c b/drivers/infiniband/core/addr.c
+index bdaa3eb83bcc..26160713c181 100644
+--- a/drivers/infiniband/core/addr.c
++++ b/drivers/infiniband/core/addr.c
+@@ -572,6 +572,7 @@ static int addr_resolve(struct sockaddr *src_in,
+ 		rcu_read_unlock();
+ 		goto done;
  	}
-@@ -2518,6 +2522,7 @@ static int acer_rfkill_init(struct device *dev)
- 			ACER_CAP_BLUETOOTH);
- 		if (IS_ERR(bluetooth_rfkill)) {
- 			err = PTR_ERR(bluetooth_rfkill);
-+			bluetooth_rfkill = NULL;
- 			goto error_bluetooth;
- 		}
- 	}
-@@ -2528,6 +2533,7 @@ static int acer_rfkill_init(struct device *dev)
- 			ACER_CAP_THREEG);
- 		if (IS_ERR(threeg_rfkill)) {
- 			err = PTR_ERR(threeg_rfkill);
-+			threeg_rfkill = NULL;
- 			goto error_threeg;
- 		}
- 	}
-@@ -2539,19 +2545,23 @@ static int acer_rfkill_init(struct device *dev)
- 		schedule_delayed_work(&acer_rfkill_work,
- 			round_jiffies_relative(HZ));
++	addr->mtu = dst_mtu(dst);
+ 	ret = rdma_set_src_addr_rcu(addr, dst_in, dst);
+ 	rcu_read_unlock();
  
-+	mutex_unlock(&acer_rfkill_lock);
- 	return 0;
+diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
+index a8723848dc83..b15f771d7abf 100644
+--- a/drivers/infiniband/core/cma.c
++++ b/drivers/infiniband/core/cma.c
+@@ -3299,6 +3299,7 @@ static int cma_resolve_iboe_route(struct rdma_id_private *id_priv)
+ 	struct rdma_route *route = &id_priv->id.route;
+ 	struct rdma_addr *addr = &route->addr;
+ 	struct cma_work *work;
++	enum ib_mtu mtu;
+ 	int ret;
+ 	struct net_device *ndev;
  
- error_threeg:
- 	if (has_cap(ACER_CAP_BLUETOOTH)) {
- 		rfkill_unregister(bluetooth_rfkill);
- 		rfkill_destroy(bluetooth_rfkill);
-+		bluetooth_rfkill = NULL;
- 	}
- error_bluetooth:
- 	if (has_cap(ACER_CAP_WIRELESS)) {
- 		rfkill_unregister(wireless_rfkill);
- 		rfkill_destroy(wireless_rfkill);
-+		wireless_rfkill = NULL;
- 	}
- error_wireless:
-+	mutex_unlock(&acer_rfkill_lock);
- 	return err;
- }
+@@ -3344,6 +3345,12 @@ static int cma_resolve_iboe_route(struct rdma_id_private *id_priv)
+ 	route->path_rec->sl = iboe_tos_to_sl(ndev, tos);
+ 	route->path_rec->traffic_class = tos;
+ 	route->path_rec->mtu = iboe_get_mtu(ndev->mtu);
++	if (route->path_rec->rec_type == SA_PATH_REC_TYPE_ROCE_V2 &&
++	    addr->dev_addr.mtu < ndev->mtu) {
++		mtu = iboe_get_mtu(addr->dev_addr.mtu);
++		if (mtu)
++			route->path_rec->mtu = mtu;
++	}
+ 	route->path_rec->rate_selector = IB_SA_EQ;
+ 	route->path_rec->rate = IB_RATE_PORT_CURRENT;
+ 	dev_put(ndev);
+@@ -4144,6 +4151,7 @@ int rdma_resolve_addr(struct rdma_cm_id *id, struct sockaddr *src_addr,
+ 	ret = resolve_prepare_src(id_priv, src_addr, dst_addr);
+ 	if (ret)
+ 		return ret;
++	id->route.addr.dev_addr.mtu = 0;
  
-@@ -2561,20 +2571,25 @@ static void acer_rfkill_exit(void)
- 	    has_cap(ACER_CAP_WIRELESS | ACER_CAP_BLUETOOTH | ACER_CAP_THREEG))
- 		cancel_delayed_work_sync(&acer_rfkill_work);
+ 	if (cma_any_addr(dst_addr)) {
+ 		ret = cma_resolve_loopback(id_priv);
+diff --git a/include/rdma/ib_addr.h b/include/rdma/ib_addr.h
+index 811a0f11d0db..a135e43b726f 100644
+--- a/include/rdma/ib_addr.h
++++ b/include/rdma/ib_addr.h
+@@ -44,6 +44,7 @@ struct rdma_dev_addr {
+ 	const struct ib_gid_attr *sgid_attr;
+ 	enum rdma_network_type network;
+ 	int hoplimit;
++	u32 mtu;
+ };
  
--	if (has_cap(ACER_CAP_WIRELESS)) {
-+	mutex_lock(&acer_rfkill_lock);
-+	if (has_cap(ACER_CAP_WIRELESS) && wireless_rfkill) {
- 		rfkill_unregister(wireless_rfkill);
- 		rfkill_destroy(wireless_rfkill);
-+		wireless_rfkill = NULL;
- 	}
- 
--	if (has_cap(ACER_CAP_BLUETOOTH)) {
-+	if (has_cap(ACER_CAP_BLUETOOTH) && bluetooth_rfkill) {
- 		rfkill_unregister(bluetooth_rfkill);
- 		rfkill_destroy(bluetooth_rfkill);
-+		bluetooth_rfkill = NULL;
- 	}
- 
--	if (has_cap(ACER_CAP_THREEG)) {
-+	if (has_cap(ACER_CAP_THREEG) && threeg_rfkill) {
- 		rfkill_unregister(threeg_rfkill);
- 		rfkill_destroy(threeg_rfkill);
-+		threeg_rfkill = NULL;
- 	}
-+	mutex_unlock(&acer_rfkill_lock);
- }
- 
- static void acer_wmi_notify(union acpi_object *obj, void *context)
-@@ -2612,15 +2627,17 @@ static void acer_wmi_notify(union acpi_object *obj, void *context)
- 			switch (key->keycode) {
- 			case KEY_WLAN:
- 			case KEY_BLUETOOTH:
--				if (has_cap(ACER_CAP_WIRELESS))
-+				mutex_lock(&acer_rfkill_lock);
-+				if (has_cap(ACER_CAP_WIRELESS) && wireless_rfkill)
- 					rfkill_set_sw_state(wireless_rfkill,
- 						!(device_state & ACER_WMID3_GDS_WIRELESS));
--				if (has_cap(ACER_CAP_THREEG))
-+				if (has_cap(ACER_CAP_THREEG) && threeg_rfkill)
- 					rfkill_set_sw_state(threeg_rfkill,
- 						!(device_state & ACER_WMID3_GDS_THREEG));
--				if (has_cap(ACER_CAP_BLUETOOTH))
-+				if (has_cap(ACER_CAP_BLUETOOTH) && bluetooth_rfkill)
- 					rfkill_set_sw_state(bluetooth_rfkill,
- 						!(device_state & ACER_WMID3_GDS_BLUETOOTH));
-+				mutex_unlock(&acer_rfkill_lock);
- 				break;
- 			case KEY_TOUCHPAD_TOGGLE:
- 				scancode = (device_state & ACER_WMID3_GDS_TOUCHPAD) ?
+ /**
+
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
 -- 
-2.56.1
+2.39.3 (Apple Git-146)
 
