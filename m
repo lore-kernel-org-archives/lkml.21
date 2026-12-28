@@ -1,44 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.87.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798460216;
-	b=kj36tSg0ig2h0K/1hKKe0Ccmdof0rfe41IOBJ46I1g51CAm67bHkuMq72PXTN0UAb072
-	 +uqz2qoD3//U2rseVDL0Rh7WWmwLbYt6hnqfk30eB6f/nBzesNDytwqVKVsOlTJKdwjrW
-	 Tbw7P5IcrJUPj2uZ5CpGeiaKH1ujQpqMpBslx+aWFaXZLKNs8l3+ev6yUvTxk8HkOMH0W
-	 xhfdLPiWkBUFdfWuRBWLqrCro8rdIPwauHklqLWpYY13Ps7AcFz8RNu/KdTP8QNQ2+bav
-	 5iGuGUs+ObunTPdVDxJcY01UxgZt/f2d1tv9GRuSYP+85vMUq5ZMVB0+oi9PzfFDWTQ==
+	t=1798460614;
+	b=pbp8oN+02R8WlzN2kv1vAmklfq1nEOxXuwDeEP8qOZNYwIkSl7MPyqT/GlBBK49quWPW
+	 lTIe0BvNYzUzh0L3e9tcRznmuWlVdwfcPJec7k7ncGp6gKD7NfwTRUg0CVWNr3B6sZp1G
+	 Whtcaxa1SsU+zE2Qg3wsnrmTyCl6+Lrxt0pM+8RCgEwz7q6NCSmggOnWqSedgHhV9Lvuw
+	 zmvdAHo75zeSabC2B+S7es60X21Uy8+TXP0Jn1AkTtk2eBBDyxf4+2goE18wiTTXcO2jz
+	 oTN54uaL3BqCExhI1WxH/M6+PQWmAwp/lhTP61b+FSBLQjxp9Rai8hAyWJX5IprDxxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798460216;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:
-	 Subject:Cc:From:To:X-Mailer:References:In-Reply-To;
-	bh=IX8j7SwJHsmszDbqZmWxJtHNLOjjtTbQW0PmpgMXQPs=;
-	b=gAkCRHpcKVFloRmfnAz08OXV3uF7BEvSmZGnqRu1Id9o1ItCYIrUDb/XGgkNNXpfkqsg
-	 I9By5DDdlQzDcdSUvCrKVd6LNPEJXKLHKEogFal1CY7wKAY4zDAfFZCxo3oIjpjHsG8D7
-	 rBBDZN5WhwHpXHRQ9bwUBOyOdRbqLXY+Harb2KgFi2WScFFhfMhAvEqkfCqw/2cv3U+zH
-	 R34OU6F0YebI8R3BtAf6+NUfTl79XIUY916bBMC0K5chKW+AxL/JRPMh/ZJ7+4Rbnjtpd
-	 M24iErwnLxaRl7Z6jVgDnhdGFkKdj16SipfCxxynf5cY/Miaopm3iavxlk6oNTURZpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798460614;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:X-Proofpoint-GUID:
+	 X-JNJ;
+	bh=dUe3GnpmoiHWBrmUEDmUoPsYpItG7FF1E8YiwS9ICtE=;
+	b=5mQf5x89ouXW4X/eN6Howcibl3kPF/qfWgUaIQ1ZRsr3rMAkgYiU7RoXgzCJAyWLhm2v
+	 y49qHo1OOlmtBYzk3N8PbyUbnb/+eKrPe5oiDyX/4FAGeHra+JIIBjEVKTG4VKLcCUVyA
+	 JkjpDaO09tgQVJyqRWyvE8LCUjx6OkmwkP8FPoIeK1UUA/jDFzdCP4sgUwhvNsjBmqfuO
+	 MCJR4RPymGqZ2IOWIfsES2eVHmJ2g9gxtRaY28tTALuRpTkDEw6XTRW/U5003rwlTLMg9
+	 jMvsQV5JF98MqwZ3Qy4ZEn1XXN+GPwe9B+zVNMGqVj9IdsTr5wbpMPe1Q7eNmQKxtvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=noOqFO9u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ciderboi.xyz;
+	spf=pass smtp.mailfrom=ciderboi.xyz;
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=U7XXeD7R;
+	arc=none smtp.remote-ip=57.103.87.217
+Received: from outbound.qs.icloud.com (qs-2002i-snip4-6.eps.apple.com [57.103.87.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2AF3D606A31F;
-	Mon, 28 Dec 2026 12:16:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1870A606A31F
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 12:23:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1870A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=noOqFO9u
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3DE0F1F000D9;
-	Mon, 28 Dec 2026 12:16:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798460215;
-	bh=IX8j7SwJHsmszDbqZmWxJtHNLOjjtTbQW0PmpgMXQPs=;
-	h=Date:Subject:Cc:From:To:References:In-Reply-To;
-	b=noOqFO9uISrIrYNwQRfVJnxju9WLieimvUVbWRoZU4z5ccYN62lJGXQx4f8A8IeOy
-	 Emo6T8f4nmRRL5QGVi9mijzu0mPb1jNZVN0DrbdF9ub1dzmUJ7dCgJWM1z8UsO8Up6
-	 cfc01MkkDxkQdzN2xbpdBgqGP12eT6EN+jT/Eum3gv+KL/auueoU8sVwH2KJeXYBhx
-	 x+zGSzziHEFx8eC6ngDQ0KcCZKud+0KaJ26F+MWixdxRQKksrPZsZn6dRAZ6Uwb3yt
-	 yLM7NSP0sH49STQfva5/i+uG8R8p/LN4H5Mm4QYaU4yfJ+8yb2/tR0EecmNk+tGSBj
-	 I692OKEsMJC3g==
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=U7XXeD7R
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-2d-60-percent-10 (Postfix) with ESMTPS id 8DE163000241;
+	Mon, 28 Dec 2026 12:23:32 +0000 (UTC)
+X-ICL-RepId: 01a2bc9b-1fa4-7754-aa20-38b83f78e73f
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798460613; x=1829996613; bh=dUe3GnpmoiHWBrmUEDmUoPsYpItG7FF1E8YiwS9ICtE=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=U7XXeD7R5LDgl7Ujomkp4bWXiqSS6Ti4iCSRAtY+lYTO4g5ans/8B/i8em9auEbakCLdzEKut/nPZGcWlPsMRBcJwSvzSal6YEjQY0o9ztslXwC4ZTjB5IpM/7Gn1kxLyAFinr+kO/fz8olRjOALLrRFtqQ9qNRGgFodYqdT5vBB2Wqpg8GG5hrvU8MPDfCx2Vmy8F+EiCHZPKGgUNACP1o8h12f4BxzkEs5Wds3LgIuVj/Mg4V69tUiRBT1dzIMePhjfnN6bOJZ9aLqLzKLcAhhVXxN42W0ZYi52YUFrgmI0SlqAbp03iBXNIV4dkRKMq8+qn4qSBdCHf4jjbVMNg==
+mail-alias-created-date: 1729973774170
+Received: from omnibook.tail82b8b.ts.net (unknown [17.57.155.37])
+	by p00-icloudmta-asmtp-us-east-2d-60-percent-10 (Postfix) with ESMTPSA id 6834B3000180;
+	Mon, 28 Dec 2026 12:23:30 +0000 (UTC)
+From: Nitya Naman <me@ciderboi.xyz>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] platform/x86: hp-wmi: Add charge control for HP OmniBook X Flip 14
+Date: Mon, 28 Dec 2026 17:53:18 +0530
+Message-ID: <20261228122318.21303-1-me@ciderboi.xyz>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -47,123 +62,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=e568dd6fcc423c19b1121e3bb65f59f8e54f177214b941d8b95819014a51;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 28 Dec 2026 13:16:51 +0100
-Message-Id: <DNWCXRGMBRNK.1A9IFBPUPJ9BD@kernel.org>
-Subject: Re: [REGRESSION] mtd: spi-nor: 5 s stall on every s2idle resume
- since v7.2
-Cc: "Carlos Caiza" <ccelc7@gmail.com>, "Miquel Raynal"
- <miquel.raynal@bootlin.com>, "Pratyush Yadav" <pratyush@kernel.org>,
- "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,
- <linux-mtd@lists.infradead.org>, <regressions@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Mika Westerberg" <westeri@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <CAKBaGX3-KW1T0xXXewziRBKPEKuZv3Vb2Jxs=CMfs-M-x9ZvDw@mail.gmail.com> <DNWB6BXQ818J.M1Z4U51WV9EI@kernel.org> <20261228120732.GA6557@qnap.lan>
-In-Reply-To: <20261228120732.GA6557@qnap.lan>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: DryiXn--A7zHg9xEecsdTEeLiJ3mLfsJ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0OCBTYWx0ZWRfX3ECFWilcoE5p
+ xfhTfSUGspiFovIx9stxZvF1BuhHi7D82fN+ki8El6BqZLwrZ1PzqbRQYl12ZK2Q2pZLiAG2fi6
+ 4t0LHsscoCjmGdkcuTcEt1nvCiZ1laM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0OCBTYWx0ZWRfXx3GKcVh1VtUj
+ dG4rrILN8wE2rUBmxmA6VsdK9LgeXKSIrMrcSHnG7oJTWSWR5n6gxeKWeN00eyTD1DhkJOwcW3W
+ MCtTj8EyLs35Nhz0IC/j6dwG6wDMsS78zV33C4gTDDRIGzepYJLjWkeNb+BDoX9t8WC5RS62/oW
+ kEl7AUOqALCvYf+yRTbadZspMCV9Z/3RR9eBl75ToMgh4s5ramPZmhIzMClrTdhUvRSKNwyPZVK
+ G3YxqSES7+jSUgqJVpEELoo0wnUARL+C/OdIRBhG81iynXOcIGrXI3qI/x3Gbu+fVICMSr6+7xr
+ /mOnWoIZe3ZIARS4BiDnI0TgtFj+c/smlsSnaC6p+cqQDmom+vf4aYmpa3s82Q=
+X-Authority-Info-Out: v=2.4 cv=IOGXmQvG c=1 sm=1 tr=0 ts=6b3254c4
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22
+ a=Da-wPGOzCPo0rgK0bsWi:22 a=SUtkaYZUAAAA:8 a=HtSi8fs8lJQR972C3-0A:9
+ a=h1_--Z1uHpqHRtDfDhuu:22
+X-Proofpoint-GUID: DryiXn--A7zHg9xEecsdTEeLiJ3mLfsJ
+X-JNJ: AAAAAAABpY6cVg5KpLjeRBLANgPbyf9Qaf4Im47v33AAzWihhHsBPzvklEoQQMbJAjwZY2
+ yhkuAfCy+dRD5NBOV/A+0XEDo6W2YsdVBj6SPIXSpZiEFnpKnLLjG/daXoZhq0x46OzPXe
+ iZGbn+vU0Emewpqy/7xTkbSOZNmcsPhqWGhGapS/0woSOkl7ZRLzhtF7CbAyMBvibxruWt
+ vPnPsLIAlidwi853J5DYiF8q4HmfO30+jYFVTaxIdZdY4fcex7MrkduMX9TVRGSws44DXR
+ DUMgiU2FInKS1FqBIrLT37gau3hchANVyfH4RvfjAWtGhleXzrfuwCzC4a4HXSA3ceOMPy
+ QXxgIT87hUQIBhU3qF2EPzb0d2mOOtxUEvQHoG42WEgq5cZ4xzM77fJZ49cGGd+T75USRY
+ a4hbj3+bCpzOlS7a92HjNqJSYYWGBs/WTpAhMWblY453oGftFljO8NkSPoeFpae9+bEzPa
+ OUXo3m0jFPJskkwTJee+dnwHXii7RElqcCm+05/ser4GgfLeR6kd7sMiqk52za+kOsCH2S
+ g4a6YVfftVc0jnqsNpr0a01PVIHUpM6qzV77AtrheF/mlVnFUri6xASYoJPxjf1QJHw/WB
+ A4SXBbNvRQvyuIFp1IW+8LdPQkg2qUHNbx2b8SSH20+V5Wlg+RwbSJ4DfDbaB+GT4A5EbO
+ N4i5tzfbnJ+Lp0a4ppPkp1e5jzg15JNK2nqhS5iULGFrF8P1srjCTyMI6P0uD5yywkSOcE
+ 2kyhgZ9mueTWXF1aIaoM5mvHMSJH0HjUEWjb0A4eE1garW1q327uqGmjWIfiq/le+/hmCb
+ 3XYvhNiyXcSFQPY1+O3H4lvDrHNemDcsyEXdII3WzaqOjCYPkgjHj23rxnwXdaMQ/geEXy
+ zS1GiKAi3NgyKHHV4Lletagc54Vujl+qd0t4mAJJWN5GikKy222Uy7HovxnipxZxacvYy+
+ fGuis6n2gPoQo/wa+JKCKRXM6YHWGKaFih1p8bDKamUzcxovbsneod77UegXtFPvFcT+ok
+ SpkNKVTXDN0zQZfuf3Xk508U8xGf3QxhgV+f01Nk10IdQ3R4QMCgF5eGIunFed73TLwX8o
+ Ks14HTZBplHrCMUsQksBrmBNTTeQgCH74bNUbxYKRE7y3C91iBXz88uu3F8ERYxJqlBJqJ
+ P3si2mQ9TssOEEc34NlQscZT5TrK/k+J0Ud+1RYjaGdygpo0JydtGLjNigWsDIWYtO472m
+ Fl+dmRQTGJnr0Q==
 
---e568dd6fcc423c19b1121e3bb65f59f8e54f177214b941d8b95819014a51
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+The HP OmniBook X Flip 14-fm0xxx (board 8D9F) exposes the same battery
+charge mode interface through the HP WMI BIOS GUID (command 0x2b,
+GBCO/SBCO) as the boards already in hp_wmi_charge_control_quirks: GBCO
+returns the charge mode in the low byte and SBCO takes the mode in bits
+15:8.
 
-On Mon Dec 28, 2026 at 1:07 PM CET, Mika Westerberg wrote:
-> Hi,
->
-> On Mon, Dec 28, 2026 at 11:54:01AM +0100, Michael Walle wrote:
->> Hi Carlos,
->>=20
->> thanks for the report!
->>=20
->> On Sat Dec 26, 2026 at 8:14 AM CET, Carlos Caiza wrote:
->> > Since v7.2, my laptop freezes for 5 seconds on every resume from s2idl=
-e.
->> >
->> > The cause is b7b63475903c ("mtd: spi-nor: Create a local SR cache"). I=
-t
->> > reads the status register in spi_nor_init(), which also runs on resume=
-.
->
-> Hmm, is there any reason why it does this on resume?
+On 8D9F, GBCO reads 0x00 (auto); writing 0x05 (inhibit) reads back as
+0x04 and writing 0x00 restores auto. Add the board to the quirk list so
+hp-wmi registers charge_behaviour on the battery.
 
-I guess, not really. This particular case could be moved. But then
-again, it's not really the only code accessing the flash, depending
-on configuration.
+Signed-off-by: Nitya Naman <me@ciderboi.xyz>
+---
+ drivers/platform/x86/hp/hp-wmi.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
->> > By then the driver can't reach the Intel SPI controller: soon after bo=
-ot,
->> > the firmware moves BAR 0 back to its own address (0xfe010000), while t=
-he
->> > driver keeps using the one the kernel assigned (0x4f800000). The drive=
-r
->> > reads all ones, takes that for a cycle in progress, and waits for the =
-5 s
->> > INTEL_SPI_TIMEOUT.
->> >
->> > BAR 0 moves on v7.1 too, but v7.1 didn't read the flash on resume. The
->> > move itself looks like a firmware bug, so that would be a separate rep=
-ort
->> > for the firmware provider. Also, I could only test this laptop, so I
->> > don't know how many other machines are affected.
->> >
->> > #regzbot introduced: b7b63475903c
->> >
->> > Tested on mainline kernels.
->> >
->> >     Stalls:
->> >       7.4
->> >       7.2-rc7
->> >       7.1 with spi-nor as of b7b63475903c
->> >
->> >     Doesn't stall:
->> >       7.1
->> >       7.1 with spi-nor as of the commit just before b7b63475903c
->> >       7.4 with the read moved to spi_nor_scan()
->> >
->> > A plain revert isn't possible on v7.4, because later code uses the cac=
-he.
->> >
->> > The read move could be a fix, if the cache doesn't need a refresh on
->> > resume.
->>=20
->> I'm not so sure about that one, as there are also other reads on the
->> resume path, eg. for locking etc depending on the configuration and
->> flash. I don't think this should be fixed in the core.
->>=20
->> Mika, we could do some checking in read code for all-one reads on
->> the accessed register (HSFSTS_CTL?) and return EIO. Though this
->> looks like an awful hack :( Funny enough there seems to be a macro
->> for that: PCI_POSSIBLE_ERROR()
->
-> Typically if a device falls off the PCI bus it returns all ones but
-> SPI-NOR is part of the host bridge so it should not happen. For this
-> particular system one option is to fail the probe completely based on
-> the DMI strings of the machine or something like that. After single
-> suspend/resume cycle the controller is not usable anyway.
+diff --git a/drivers/platform/x86/hp/hp-wmi.c b/drivers/platform/x86/hp/hp-wmi.c
+index 2c242b1..8a85b70 100644
+--- a/drivers/platform/x86/hp/hp-wmi.c
++++ b/drivers/platform/x86/hp/hp-wmi.c
+@@ -715,6 +715,13 @@ static const struct dmi_system_id hp_wmi_charge_control_quirks[] __initconst = {
+ 			DMI_MATCH(DMI_BOARD_NAME, "8E3B"),
+ 		},
+ 	},
++	{
++		/* HP OmniBook X Flip 14-fm0xxx */
++		.matches = {
++			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
++			DMI_MATCH(DMI_BOARD_NAME, "8D9F"),
++		},
++	},
+ 	{}
+ };
+ #endif
+-- 
+2.56.1
 
-You mean probing the SPI controller?
-
--michael
-
->> The real fix should be to fix the firmware. But I doubt that will
->> ever be happening.
->
-> Agree we can make it also match BIOS version via DMI strings.
-
-
---e568dd6fcc423c19b1121e3bb65f59f8e54f177214b941d8b95819014a51
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazJTNBIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/iwhgF9E4AQTWrLcavh/kevu6yaQog8oUcLI6KP
-RXRPF5H/aP5X5hZoAmVNcXKVq0jbnF5KAX9nnYy7fkgRGNNjLUX/ouqFgJALwfiB
-DTzP8/gXIIlV1TK0MPVEycZRh7w5kXpd7Q4=
-=aD29
------END PGP SIGNATURE-----
-
---e568dd6fcc423c19b1121e3bb65f59f8e54f177214b941d8b95819014a51--
