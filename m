@@ -1,75 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798484831;
-	b=AEAEZZCkKfoILqEj9nKhlZwhUsZfBWIYE2OT52zCK3fwsHmEKXUH/8dnE1Hpc0kvt9gQ
-	 gHVutl/R8TwLP7FpHq/21YmzapuvnBnSTVOzLPMPh3nSyDnxfqFEQjmffM9CinIaOpoXk
-	 hWnQDQ9F/QlYzYUPm6rnCnlShR+9bmKLVQcO4OBHMF32culN2BS85SFp18BK8LwShsMzy
-	 mWceNiE03iGUhirGyZFpIu772v7fYTwAyrNOS96rpHFlLbB48Gpfmk/WmF3v6d5ieIY97
-	 bTwhENVXASzkT+Rlm0RH+YFzi5cjP671phR+ApCvFV0lmYsyL11VY0rJMgPjswxy2+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798484831;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=lEHdUIUHD6gZMeE1cFvO7US1ZTyNawUt6GgHZjPIz+A=;
-	b=aC1dTC7d4W7gQ84fMszJJwykvmMHHB14SPpBkC3kwctFBzhd5jx2lmij0tL/5cxbyUen
-	 5BH24OYMQuEH9XzwJpIF7SFunOQmtlsrzwrg0Y/vq4HvNcXtDaGup+FGiiSpkEH6PB2Mo
-	 U7amFcIZdSg3cbbuypXSG7FoOH895S4kOjhjMLQlJqUlAPHoeDE7taSYvvrpFt1tYhlOE
-	 wgWIhkOi9x9q2tF4bzFd28Vk49y5ZhKCbZTWW9tU9zUqD6BkOuNPqKj8IyHkBqYQZv6vY
-	 M5FPLTQRG+A8tvEOY21ti2eMlRqis9D6sdv1ra1zSTXu77rutKkuvjXZRQtLKMlSO6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pg4NnFs2;
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798485782;
+	b=F2pfg3UkyCVyABjG3wv2IJhVDenq58cm4T8vlC37Wf8TPA4XQmsgKehZxR4N67m8hLHo
+	 5ItuXda8gBuOHkPe1TaQcs6OlhG/K3qWY3FndgAdwGAwPdOKpKrOEq7tPgvBc8GjEKBmG
+	 eY0Yq4WUXU1Gu0ThePnHsyF1XpOEFcup1b9TDdghaSDuHKQ2SJH1VcMJDbvPRhECvigLQ
+	 //PdtBeuFtKZ6TjE0MD1dzhJzEvQ7GYiRJucUTDtwEqwoTFCxL3toXPkIG8+Pgp3hact/
+	 xoMKBTwSGgByOdFiB9nRFlrsEtHJKFMBnP2GQxSod55KCIqhH7/RCP8HYfOxAAgZG4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798485782;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=eBtQEm8WPL/+xyyHclL23vqiRs2stVMS163fGoONo10=;
+	b=OFM8GHrrvP6iMPCHUa8XmvvVmCN/tZeu+HtR+KlTCVqToSmumMlLLYsFjDGCwRRBonI1
+	 a67O9r4c62VwGSmdladBzwAXSKmItKKYfrGaJUmymwsRCvJhst7nVDMvMU9Rm01+s6Jof
+	 fjfDYONoh2th1c0dfer4ioFEALfIpFosW7YX13Fs/SVn+hpMo2vYeSnoX8vnbpirsJs43
+	 y5dh8Y4KJyi0Qssly0W6SKt/gF5M+k2am2mPl2D1hoGFgw9kJRyo31RViVhJVJR7m57Uz
+	 R55Q6jcyzGirJSVkGfMloQFMyvLF6jSXkUN1cuFvq6vUIRvFSTO5aj/ch9Hl4o/WIxA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=UP5bDOds;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.16
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013016.outbound.protection.outlook.com [40.107.162.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 562B8606A685
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:07:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 562B8606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--scollyer.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9EBC606A31F;
+	Mon, 28 Dec 2026 19:23:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9EBC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pg4NnFs2
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f27b91so2468741c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 11:07:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798484830; x=1799089630; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lEHdUIUHD6gZMeE1cFvO7US1ZTyNawUt6GgHZjPIz+A=;
-        b=pg4NnFs2EoB/fU6orIQwGTK3k41Yc2P6HxtqswPygdjmM4RomZrWvIIIPc6jSHFmsP
-         NZ6HQLwXur+D+1QZBQG7N5teDx+aSlpwtfnVesX/ru2pOpxB8rb2TAeGnyza8G2LpGat
-         zRDkkLDD3yflG64/T8NWYHWSl7lyU4ptEmZ5zVLYHjZwYPT3OiZoh0f9bxio+AWsgeM3
-         72dBkmrw/wsxGGyS2cneuYjAForjLhax1Et8DveH6aUTlO0EFiI2wsi1VhzWRS9kn4y3
-         ccOkcyzdDqmTr7kMUjCkJAFJpn26N6PdgSXkHDQs0vLwAxu+Oqv9vc12KD5ZmeyGwcf9
-         pdkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798484830; x=1799089630;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lEHdUIUHD6gZMeE1cFvO7US1ZTyNawUt6GgHZjPIz+A=;
-        b=ZcH35AAToX3KdqJP5O8KoHhhjVOHgs4mKR/i1N5mjvzkI9CXH8Qs13QBqo577cwDK4
-         Cj8flUyRuS4zs/qTviW6NlbISe+KW2T2jhK6HRIJ3j7aR+dK21aDiMyzBNCC1DLrVF2X
-         4Xa2MbFp85m5Qn0teimiq2MT7YN06XxjyK1bGRxwARDM1N/R9YNF+hMwAE8QOFEENZ0K
-         wjC2Mi/2ElPvAdZr/6abfUzVq0aOdez14IelW1gG99aCJ0YoCLe5UpQMwua9Uz8tSPOF
-         eJhFeMwGsuNbSVtjGKVuxv5p27KYLYH4gvFyH13zFrZPjqXdblvomUiQo+T2Np7CN6S3
-         FfyQ==
-X-Forwarded-Encrypted: i=1; AL+hErHaQlqkhq+LCQKLV3T2GhBOHRxb+m3SxfzoGsde+ksw1npoMyqBXLzUYDXJsTniOmtgQIT2otk6T2TbUyA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfQfArDIIEyOt1fk3mKjiRSsZvW8wtgPlbeGJZ1ARf2VWS++lB
-	Qlrf3OqrOH4oyGlKDmTlVvJnLzQMlIjIBAVjx/EvSWfGa9XKnbRAj9g1bKibylW7GVWkmDCB/JL
-	rCvCAq+mKp8ecLw==
-X-Received: from dldz10-n2.prod.google.com ([2002:a05:701b:418a:20b0:1b7:83e2:6abf])
- (user=scollyer job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7022:283:10b0:1b6:1e04:6f2 with SMTP id a92af1059eb24-1c9b383220cmr20575248c88.3.1798484830115;
- Mon, 28 Dec 2026 11:07:10 -0800 (PST)
-Date: Mon, 28 Dec 2026 11:06:56 -0800
-In-Reply-To: <20261228190656.3444885-1-scollyer@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=UP5bDOds
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=c2wam0b2LMw9QAnpHhADjHbGi9PePxVLd7Zu7tGFeuFsZCGnJmqC21MWztyzCDkAP8GZIVsNH2swxhNAAkZ9B5y3pojTWoKj2Audjzy2RZXXd1vZAdkhX5FgerX0yKLvkjUCgLvZYOmDJpSjK9D6vZDb3di3PrOiOM1dMF1RM31t/9+BYUPhvPjjjV3VOddYA+SW55irGnlClXdqS2DEarpDwZLRxuHtqMpDfzpYuX0zyNzYP17FRgv9nt7oIfztZIzsYF90RO/djVDTaLkJPux54ifoH73d0XiScMq1JCnx+o8OSENjB2rNfnqWmdOJk/EXP50dzbrkq+qV616Jqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=eBtQEm8WPL/+xyyHclL23vqiRs2stVMS163fGoONo10=;
+ b=B4od0DGhtWEIU+GujuL7xUWCW2SNPmjmM78GuN/1LEoQX+fO1Ftzo9sJGKkpPWrFvhSy+/aG0eCCgGqHtxf/ockene6n4n9zIXYwjNmPMcJnyac3M8/6mBEWV3FHc2ENCjZKr4C/G2FE9QTD871hZoDH0Snoef0PL26N/NHFIfVpSK0eeS9MclNhFzz68nlP8MFOuAJazj7VGroO/6QllvQ3MpS8L/sfXd7m8vZh3wOzpe3R0pTY1YnGgcuCQIQyWLLa094GsrOxUehZ8MboY7WA4egDNWbmvlUxWdvfvUmOuzDsMpCUqulubUZkjJXMMN1AeL/94CvwCQildy1B2Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=eBtQEm8WPL/+xyyHclL23vqiRs2stVMS163fGoONo10=;
+ b=UP5bDOdsshR44hZyIIs2AuDJswDH8LFlBjfn3Mgb6D5WhC4J3qP1rF6Qf+FYqA0w+WwEHzDivbhpU7r8ilIESf7hmcFfr0/C4TC0rTTfuA9Iv3G5QvrzEl6Adc9k9CNQCAy6GbHp5jC2Ev6hOOFC4tuJ5irqelo9MLlVKzMVyY0EGAMvst2i1maCKARMicG9fE5K5KMCJ/Qe0KL0CAK3N8wXksGH+A/06EcfhKiCuqnvNRQOoFAyXDLOLiUDJZTMrta95k9mDYUvaoM/DL+KfSqmK8upvoNcX/CpcS3qX2ZrDABGW+k7OK46vqsIowbAf9Zb7FvhNOVOBQ0iLaMAWA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
+ by GV2PR04MB12433.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 28 Dec
+ 2026 19:22:55 +0000
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0%4]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 19:22:55 +0000
+From: =?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefan.ghetu@nxp.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	LnxRevLi@nxp.com,
+	=?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefan.ghetu@nxp.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] arm64: dts: imx95-19x19-evk-sof: disable the CM7 remoteproc
+Date: Mon, 28 Dec 2026 21:22:46 +0200
+Message-ID: <20261228192246.25921-1-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: AS4PR10CA0005.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5dc::13) To AM6PR04MB4472.eurprd04.prod.outlook.com
+ (2603:10a6:20b:23::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,218 +104,105 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261228190656.3444885-1-scollyer@google.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261228190656.3444885-3-scollyer@google.com>
-Subject: [PATCH v2 2/2] iio: cros_ec: Restore sensor configuration on EC_HOST_EVENT_INTERFACE_READY
-From: Scott Collyer <scollyer@google.com>
-To: Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>, 
-	Jonathan Cameron <jic23@kernel.org>
-Cc: Guenter Roeck <groeck@chromium.org>, David Lechner <dlechner@baylibre.com>, 
-	"=?UTF-8?q?Nuno=20S=C3=A1?=" <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, 
-	Gwendal Grignou <gwendal@chromium.org>, chrome-platform@lists.linux.dev, 
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Scott Collyer <scollyer@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|GV2PR04MB12433:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 94591e3a-8cd7-4cc4-b21d-2939b95ca54c
+request-id: 9666f071-cf1f-485b-6b53-08df6517f919
+X-MS-Office365-Filtering-Correlation-Id: 9666f071-cf1f-485b-6b53-08df6517f919
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|261223233116899003|23010399003|366016|7416014|376014|1800799024|56012099006|11063799006|261009223027099003|18002099003|261102123227099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	uGpqKl0AvPSLAK0CXVxAVop3eHv80bX7Qkwse9QcXA6BBQOgU8GTKzmA6uDlDDnm1OHPs2V62cCk4ghx+8hJkjWgny470Ep3aKZihL0Z8FRkloabp35tLlXoP8DmQQ9ZBzA15sur7ua/ApjwyiFrw/REtW2MmuWL+OOoHBIvIVFM2Bbo19+guNv91O8AE09pvvABW2BkjM6WM1XpLVtO/5hxqwXysmxV/RjNF9SlLiiZBepOHSLy9zT54kT2sNURBOun5pC4bfRFQDFTeb+A/V3EDTMJW0ov9FTHBEpQgH4U6CDyMuDzXZTkIEA1cF/0piYM3m3l/K7HLMfQz2lf86F8feeCG+WVCUHp25uJbtGcTz6cVXYDs+vWoqtMn3KI5hE4ev1vxzanh20bXrnW6gK+jxiVZ8Ay9bn1o5hsMoen5lB9nE5CckGDlurCPXTgpzo5uLtP5+Nzd6ef5/zYfFk8pai/h8nZejaxGsZ8Ig7yIkVuCpJRMV3iBK6MYD4oXk3B/IttbJlTxTYMBsxtivGVogCkSD2z0ylKpqtHD0uwZETqvW1YJ1xVayt3ELNXvPuLjCnJPGVM8xe5LYf5lExHgTDgwxnBRf6Jyq3CNd1QImu4fB/FSgOf03I8x8FcBv+BGE+t8cxjnGr/yZYFvIlSBCbohwcp17fumgZOwKc=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(261223233116899003)(23010399003)(366016)(7416014)(376014)(1800799024)(56012099006)(11063799006)(261009223027099003)(18002099003)(261102123227099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?czNnWDlhYkpKQkhTK0MyNzcvbTBwamRwUXJkSExrOUxsRkphVjNPSWpRTHRq?=
+ =?utf-8?B?aFBKb0JVTmF5REQwMkpQZDBjVWdpSGgwZXZhcFQ1TGFiU0xyajFCTDNiV2Rj?=
+ =?utf-8?B?QnJvck40R1JHSHQ1UmtxajdrQlVKK2VUaTRnbm90a1hIZllNYmxWYnVlLzZL?=
+ =?utf-8?B?cFl4b09KVUdOaU1ndmlBY1crOFAvbXNsMzVSZ3FENW0vYW5KMDBESncwNTY4?=
+ =?utf-8?B?bllJTGpoUjI3MVVwbzJNU0FSNVNSa3VDTGRBdkJ6ZGU0QUhqalNlZEJsbnVr?=
+ =?utf-8?B?NEFVUUJJbnlSVlFQa2VGaThvVzZNZWJvNmplMUxoOVVSS0k0ZFo5RFhMMzZC?=
+ =?utf-8?B?TEdXTGtvK213TlZlSm1IeG9hRGRiRXRadEQzUzFCZEw5a1dudDd3Wko0aU9r?=
+ =?utf-8?B?NFNWUjdQdEc2L2o1Rjd0WnE0YmVYRC9BWkhKUzVCRUNuazk0bldneEd2Nmhp?=
+ =?utf-8?B?N202U2xubDYvUjdzUUkwL2VnOG8yTVhGaE9JMGgycnY4eDZLNFRuaUx5N1JP?=
+ =?utf-8?B?N2NST1NzYlJCMFNuWlk2bGZ5OWkwWEc4b3IvRW02TXZMVkxhcVllZmZFQ0Mz?=
+ =?utf-8?B?QnpvWmdzTGprNDJYTE1pYmhZLzZJbXdrQnUrbGlpSlFJeVhsQ0loeEIyeDdl?=
+ =?utf-8?B?dUpwbXJKNWZaSURWSm1jWlhMQmVGS2k4UUQxK21XdXNaSVE3N0EvZTZpMW5n?=
+ =?utf-8?B?NGJCTWlXOFNTUHNFdFpLaDlhcTFLbSsxZCttYXUrVk8vb0drampUNWMzeXZJ?=
+ =?utf-8?B?Z2JhK05rVTRVSkhnQU1UY0tuU3dudEF2VHphbnZqa2FRSVRtOUNIejhLMmxT?=
+ =?utf-8?B?ZUpCZEo2NnVaYnkyQm5nSTlxc2pLc3R1LytpUDVPeGN6U3hhMW82RDE2aEpk?=
+ =?utf-8?B?VkYzYVgwZjc3UTBkckFKS3lLdHFDY3h1QjQvMWZ5dFpLYWFkL3cyNmcwWm90?=
+ =?utf-8?B?MVJZQXJ6YW1GL3l5M0svd2pDbW5hbHdOK1JONE5TdXFibWVyZi9jejJ3UEo3?=
+ =?utf-8?B?eVQ5aTNzTm9jc2RWU3lzektwbHlYRUtnMkZXSTVUN0NPcmg4K1k3MDNCSFlw?=
+ =?utf-8?B?c0N4eFYrVTlkY2lOYi8vbEZKQ1VsY240QnRnTElURGpZL3NKaFVaMnp1N3hI?=
+ =?utf-8?B?dFhWS1R2ejJDY1RpeVcrOXR6YzhOc3ZMTXlDUDhGOHYzbXRoZDMrRTRTN3Va?=
+ =?utf-8?B?VmtubE1kRVFHdi9yLzFjVEJjUGxHYTlwNkgrd0k0b3NHZXROSnp4WkEzQkIy?=
+ =?utf-8?B?STlKQkI1cWZrdzgyNkFkRi92VmVaSTVZUGVJUjFpTUJ1eGtRV1hCNU5QYy9T?=
+ =?utf-8?B?LzFDSXBKbUJzZmFiY1lDckhETGVqVHFXTzgyc1ZqOXdKY2t0MEhyTHlzcmMw?=
+ =?utf-8?B?UWcxUFF0Nkx2VUpFZjFHbE9JTldIQnp6MGJTVnphTHc0ZUUzdUYyRldEWkJN?=
+ =?utf-8?B?NC93OHZnL2MzVFFsK0wyKy9FclQ4eUtWZlYvTmlocy8xS1RtWUwvbHM4M3Zm?=
+ =?utf-8?B?Si9nMm9BTmJla3ZNU3BHWmNBdE9Fbno4MWsvRm95U3dnTXFCd2pmM0I0MHhX?=
+ =?utf-8?B?Y040ZEhVM0dFaCt2U2FEK3Qvc0tobk50UFhBRHZKNzM1a0I3NWFDeStZVTFO?=
+ =?utf-8?B?RHZ1eW1vTXFhRWRWdnFuSXFNUFVhdXlFWkF6SWMrL29ZQUtQOGJkWWJtaG0w?=
+ =?utf-8?B?SkpyTVFZRWEzb1ZpbWlPZk9oR3pCb0FpQ1RLYnZ1bVZyZDBuSm5EeU9SMXN3?=
+ =?utf-8?B?cWlWMDM2Q1hlR2pvVUJ1WC9MZ3VibVFma2Y0UEFmbTlJUGFEaGJOcDF5bEF0?=
+ =?utf-8?B?UENRQXBReFZDeEo4UE9RODhXUXVFcTE4dTVnYkJzcDFpaG1ha2syWit2aC9q?=
+ =?utf-8?B?aXB6M0R1WVBGU0FTdTRxVUttc1pFVXcyS2I2cnZseXV3WUozUUE3NERyVFFV?=
+ =?utf-8?B?d1c1OU96ZFBIMTdDVEMySmRMNHNndVo4YWJYVG1CS2xNc0JwKy8xRXdrc1RY?=
+ =?utf-8?B?SllZdFFFK0ZqRFZ4K1pmVkVWODZkeTM4cE5xK2YvS29PN3g4ZW9NWG5qYnBL?=
+ =?utf-8?B?bHFxYmlwWWhpQ2Z3YXNaUnBGYkErYWJwNEdTeFNzNW1NazJ2TzFpbm9mR3N4?=
+ =?utf-8?B?TWQ3RU53TVgwSnBha3R5ak1yY1Izb3Z2K2pUcjJ6d2t3aVBHT3RMTEVkd3dG?=
+ =?utf-8?B?WDlMd3gxZW1Ed0UwOTh4T2Z1YVR6Y0dhakhBa3QrKyt5Ym54cHM2QW5WUzBr?=
+ =?utf-8?B?VkZBamtqWHRmUU9JbGtLOXFXaVRNRjBGcXh2K1RVbm1aVzhYRVpCbVVRV0ZO?=
+ =?utf-8?B?YUtvVm1WU3RVcGdueVJJK0JrK1JDK3BLc2JSaFpySkZQemI5TU5jZz09?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9666f071-cf1f-485b-6b53-08df6517f919
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 19:22:55.1023
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: tx4Q78vwV7DhaMd+Z+GpMoZ5Yq3eJhfrKemc4Xnr+oA8ODFzeE59UkNSELAgt8Jf3LJig5WrOD8sw1YxrWG5sw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB12433
 
-When an integrated sensor hub running ChromeOS EC firmware (such as an
-Intel ISH or similar auxiliary sensor coprocessor) resets in-place while
-the AP stays running (for example, following a firmware panic or a
-host-initiated ISHTP reset), the firmware reinitializes its motion
-sensors to default settings with sampling disabled (ODR = 0), then emits
-EC_HOST_EVENT_INTERFACE_READY. Active userspace sensor streams stall
-until clients close and reconfigure the sensors.
+SOF runs on the Cortex-M7, and its node covers the memory at 0x80000000.
+The board now also has a remoteproc node for the same core, which claims
+that memory first, so the SOF driver fails to probe:
 
-Cache each sensor's sampling frequency (ODR) and report latency
-(EC rate) in struct cros_ec_sensors_core_state alongside the existing
-cached range, and register an event_notifier callback at priority -2 via
-devm_blocking_notifier_chain_register() in
-cros_ec_sensors_core_register() for FIFO-backed sensors to replay the
-cached range, EC rate, and ODR back to the sensor hub after
-cros_ec_ready_event() (priority 0) and cros_ec_sensorhub_event()
-(priority -1) complete.
+  sof-audio-of-imx9 80000000.cm7-cpu: error -EBUSY: can't request region for resource [mem 0x80000000-0x860fffff]
+  sof-audio-of-imx9 80000000.cm7-cpu: failed to probe DSP -16
 
-Signed-off-by: Scott Collyer <scollyer@google.com>
+Disable the remoteproc node in the SOF device tree.
+
+Fixes: db8398bb31d7 ("arm64: dts: imx95-19x19-evk: Add CM7 node and related memory nodes")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ștefan Ghețu <stefan.ghetu@nxp.com>
 ---
- .../cros_ec_sensors/cros_ec_sensors_core.c    | 86 +++++++++++++++++--
- .../linux/iio/common/cros_ec_sensors_core.h   | 10 +++
- 2 files changed, 90 insertions(+), 6 deletions(-)
+ arch/arm64/boot/dts/freescale/imx95-19x19-evk-sof.dts | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
-index b0204f34b702..7d1df568a390 100644
---- a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
-+++ b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors_core.c
-@@ -17,6 +17,7 @@
- #include <linux/iio/triggered_buffer.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
-+#include <linux/notifier.h>
- #include <linux/slab.h>
- #include <linux/platform_data/cros_ec_commands.h>
- #include <linux/platform_data/cros_ec_proto.h>
-@@ -115,6 +116,8 @@ static ssize_t cros_ec_sensor_set_report_latency(struct device *dev,
- 		mutex_unlock(&st->cmd_lock);
- 		return ret;
- 	}
-+	if (st->param.ec_rate.data >= 0)
-+		st->curr_ec_rate = st->param.ec_rate.data;
+diff --git a/arch/arm64/boot/dts/freescale/imx95-19x19-evk-sof.dts b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-sof.dts
+index 264703f6eef64..f82be89631fb8 100644
+--- a/arch/arm64/boot/dts/freescale/imx95-19x19-evk-sof.dts
++++ b/arch/arm64/boot/dts/freescale/imx95-19x19-evk-sof.dts
+@@ -48,6 +48,11 @@ sof-sound {
+ 			  "IN1R", "Headset Mic";
+ 	};
  
- 	/*
- 	 * Flush samples currently in the FIFO, especially when the new latency
-@@ -207,6 +210,65 @@ int cros_ec_sensors_push_data(struct iio_dev *indio_dev,
- }
- EXPORT_SYMBOL_GPL(cros_ec_sensors_push_data);
- 
-+static int cros_ec_sensors_set_range(struct cros_ec_sensors_core_state *st)
-+{
-+	st->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
-+	st->param.sensor_range.data = st->curr_range;
-+	st->param.sensor_range.roundup = 1;
-+	return cros_ec_motion_send_host_cmd(st, 0);
-+}
++	/* the CM7 and its memory are used by SOF */
++	remoteproc-cm7 {
++		status = "disabled";
++	};
 +
-+/*
-+ * Restore cached sensor configuration after an in-place sensor hub reset.
-+ * When the sensor hub restarts, its firmware resets sensors to default range,
-+ * zero report latency (EC rate), and sampling disabled (ODR = 0), then emits
-+ * EC_HOST_EVENT_INTERFACE_READY. Reapply range and EC rate before ODR so the
-+ * sensor resumes streaming with the expected settings.
-+ */
-+static int cros_ec_sensors_reset_event(struct notifier_block *nb,
-+				       unsigned long queued_during_suspend,
-+				       void *_notify)
-+{
-+	struct cros_ec_sensors_core_state *st =
-+		container_of(nb, struct cros_ec_sensors_core_state, notifier);
-+	u32 host_event = cros_ec_get_host_event(st->ec);
-+	int ret;
-+
-+	if (!(host_event & EC_HOST_EVENT_MASK(EC_HOST_EVENT_INTERFACE_READY)))
-+		return NOTIFY_DONE;
-+
-+	mutex_lock(&st->cmd_lock);
-+	if (st->range_updated) {
-+		ret = cros_ec_sensors_set_range(st);
-+		if (ret)
-+			dev_warn(st->ec->dev,
-+				 "Failed to restore sensor %u range: %d\n",
-+				 st->param.info.sensor_num, ret);
-+	}
-+	if (st->curr_ec_rate > 0) {
-+		st->param.cmd = MOTIONSENSE_CMD_EC_RATE;
-+		st->param.ec_rate.data = st->curr_ec_rate;
-+		ret = cros_ec_motion_send_host_cmd(st, 0);
-+		if (ret)
-+			dev_warn(st->ec->dev,
-+				 "Failed to restore sensor %u EC rate: %d\n",
-+				 st->param.info.sensor_num, ret);
-+	}
-+	if (st->curr_freq > 0) {
-+		st->param.cmd = MOTIONSENSE_CMD_SENSOR_ODR;
-+		st->param.sensor_odr.data = st->curr_freq;
-+		st->param.sensor_odr.roundup = 1;
-+		ret = cros_ec_motion_send_host_cmd(st, 0);
-+		if (ret)
-+			dev_warn(st->ec->dev,
-+				 "Failed to restore sensor %u ODR: %d\n",
-+				 st->param.info.sensor_num, ret);
-+	}
-+	mutex_unlock(&st->cmd_lock);
-+
-+	return NOTIFY_OK;
-+}
-+
- static void cros_ec_sensors_core_clean(void *arg)
- {
- 	struct device *dev = arg;
-@@ -365,6 +427,7 @@ int cros_ec_sensors_core_register(struct device *dev,
- {
- 	struct cros_ec_sensor_platform *sensor_platform = dev_get_platdata(dev);
- 	struct cros_ec_sensorhub *sensor_hub = dev_get_drvdata(dev->parent);
-+	struct cros_ec_sensors_core_state *st = iio_priv(indio_dev);
- 	struct cros_ec_dev *ec = sensor_hub->ec;
- 	int ret;
- 
-@@ -382,8 +445,20 @@ int cros_ec_sensors_core_register(struct device *dev,
- 	if (ret)
- 		return ret;
- 
--	return devm_add_action_or_reset(
--			dev, cros_ec_sensors_core_clean, dev);
-+	ret = devm_add_action_or_reset(dev, cros_ec_sensors_core_clean, dev);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Run after cros_ec_ready_event() (priority 0) and
-+	 * cros_ec_sensorhub_event() (priority -1) so protocol state and
-+	 * FIFO interrupts are restored before re-enabling sensors.
-+	 */
-+	st->notifier.notifier_call = cros_ec_sensors_reset_event;
-+	st->notifier.priority = -2;
-+	return devm_blocking_notifier_chain_register(dev,
-+						     &st->ec->event_notifier,
-+						     &st->notifier);
- }
- EXPORT_SYMBOL_GPL(cros_ec_sensors_core_register);
- 
-@@ -835,6 +910,8 @@ int cros_ec_sensors_core_write(struct cros_ec_sensors_core_state *st,
- 		ret = cros_ec_motion_send_host_cmd(st, 0);
- 		if (ret)
- 			break;
-+		if (frequency >= 0)
-+			st->curr_freq = frequency;
- 
- 		/* Flush the FIFO when a sensor is stopped.
- 		 * If the FIFO has just been emptied, pending samples will be
-@@ -862,10 +939,7 @@ static int cros_ec_sensors_resume(struct device *dev)
- 
- 	if (st->range_updated) {
- 		mutex_lock(&st->cmd_lock);
--		st->param.cmd = MOTIONSENSE_CMD_SENSOR_RANGE;
--		st->param.sensor_range.data = st->curr_range;
--		st->param.sensor_range.roundup = 1;
--		ret = cros_ec_motion_send_host_cmd(st, 0);
-+		ret = cros_ec_sensors_set_range(st);
- 		mutex_unlock(&st->cmd_lock);
- 	}
- 	return ret;
-diff --git a/include/linux/iio/common/cros_ec_sensors_core.h b/include/linux/iio/common/cros_ec_sensors_core.h
-index 25af3bfbef42..97bb6e16e88b 100644
---- a/include/linux/iio/common/cros_ec_sensors_core.h
-+++ b/include/linux/iio/common/cros_ec_sensors_core.h
-@@ -10,6 +10,7 @@
- 
- #include <linux/iio/iio.h>
- #include <linux/irqreturn.h>
-+#include <linux/notifier.h>
- #include <linux/platform_data/cros_ec_commands.h>
- #include <linux/platform_data/cros_ec_proto.h>
- #include <linux/platform_data/cros_ec_sensorhub.h>
-@@ -39,6 +40,12 @@ typedef irqreturn_t (*cros_ec_sensors_capture_t)(int irq, void *p);
-  *				updated.
-  * @curr_range:			If updated, the current range value.
-  *				It will be reapplied at every resume.
-+ * @curr_freq:			Current sampling frequency in mHz, reapplied
-+ *				after a sensor hub reset.
-+ * @curr_ec_rate:		Current report latency in ms, reapplied after
-+ *				a sensor hub reset.
-+ * @notifier:			Notifier to restore sensor state after a
-+ *				sensor hub reset.
-  * @calib:			calibration parameters. Note that trigger
-  *				captured data will always provide the calibrated
-  *				data
-@@ -62,6 +69,9 @@ struct cros_ec_sensors_core_state {
- 
- 	bool range_updated;
- 	int curr_range;
-+	int curr_freq;
-+	int curr_ec_rate;
-+	struct notifier_block notifier;
- 
- 	struct calib_data {
- 		s16 offset;
+ 	sound-wm8962 {
+ 		status = "disabled";
+ 	};
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.53.0
 
