@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798476450;
-	b=jPl/T2adqO0HHjdbJfsMVQogzxNtPRHuNx3anetspq2dN3zC38NospSOfdRUY24MWKrl
-	 aRVoeKFzU7oNnnb6pZERK8VgVGTetuf1hsfct85OAvsgQE/N2iXZOC70TG5uI1FBB6J0R
-	 BYN12aBYYvbRlB603IhLA+n5tdOR6vuMDoOsqMFHoSZ/1qyDmBn6xf2eArhWqLtZ8m5UT
-	 ZeTsRsi2gU9Ijt6UCZ5xs/64KexLckXE5VXlcAID5qI1ItggBHJF3yL3ENJrZBu66BCWL
-	 LWSd96Ny+RH9NRQGg/Z4nhPRQrRGc46VJLN5v4rA9RllybkI5hNiy14YgV/mkLyCDxw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=hNeLrnoznPV4Nr3752eew5wi4tKYiz881zYv63bbPlTP5+CB4OYlhW2a1uLsCUjgD3+p
+	 lR7R7vYKBhSup4SUbXPnaXQXsl991AcgV3hmzgtCd8MNrYhotkndl4goXIQe7QL7IVuSW
+	 7OUpxHQ4VK54EqjmaCznyOqDggex8kQE2nmj7aJ+qHHdGRkn54A9l186gDJX9C+ZiyYup
+	 FqYytIuSzwfYHE20jbDFZljx0ZxPEv5VmxqTtjq281mj0VAxu3CkpoholWhJgjbtNWTOw
+	 XWy7jTzwH37bRjEEok9hGFoqCoThdbYi8zcxSFMl8bNUGxCNT3v+2H/XH36yqk6FucA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798476450;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=1AmThHPOQQOyXpTeoUs/W7CNn4ZyWToWGyoWMarmbnE=;
-	b=M5ngzy8ffH4cgaQ3rdnf8o/gau/LOfmRV9oHAU184R3gYjKqOJAmeztPBqU6sKzHEfE2
-	 UKhdcPPlGuP6TsaQRRs2Qd9nc2Mak8hWvTcXoyO06oFXD7adZGiubbXzrBhfEKHkFV9DM
-	 RCAo9+88QxX/Pbvnbo4IL83DQFunHFqYD+83sp3GRvyaenKJS7MPqINi2D4z1+N9lshvr
-	 NXo30mTVF8lomgiPuMJY4t9UR8kQh97W/VAWa/6FKqiLo+f5Yq5lHT/CilxVmSq54td/u
-	 OMaHVd23siStntrZW7al6WYSkftM0mCw5fjYeZl4uwBUaTJIVTpzdOBtzJ88nMLeHBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4IkdsAQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=zAYPUveuETqPYSnE+DEvVz/Ptcm/5Rx2Q5Y1PYiPM48=;
+	b=e+kVMQkW+vvBbRdU1oiyYHybqc1k7nRIYaKVWFHctQM2XoJ8JkurVMRuEAnpPkSrStvx
+	 IZwz7wMB4kiBELr90LWTkIvvs0uCbptQmgHPa7qAJo3WwvuNqbUHgy8Sdkz8KRXgLwGRf
+	 YtmvpPi5emeTqaDHTy/QwpB6odptpQIdbLr4SvDLWbil6yHpA46kVHRCu4ErJy6WcZGiI
+	 txSAn70O1sM7L/g5mXHHxd1JKru5bY5zi8DD110LXxpSxyjir9pxoEFzzE7xPl4nIAdpa
+	 tKa9g7tG4cp7O6Tal+CgMprRQogEDakjCTGd/DMqJwUGss4wXYIKoQ0PyweT/L9ZsEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="h/+d3I3C";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36D0606A31F
-	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 16:47:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B649D606A686;
+	Mon, 28 Dec 2026 16:47:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4IkdsAQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798476449;
-	b=eKGqp+0+QjOMHXcB85LgeWRiCqfBcCuLRiTNpC87wvvIv8A8Por/a58YDY+muUFxeot/
-	 ui6/L+Hd3E+E949kCWNUU1OMgxY8aiXRn3xVOQkQHUv2aHvpuS16Eh5f06Bp0PY+kEkub
-	 SlDgiz5ST4/EgREfXQfiEQ2bwZZlKv+S5F00Ajct1tYlakx/3rNPNSIKyj+HBBc7cD+Eq
-	 u31vlScAZ26Qc17Z4tzg5CykcpGWHAK1M2/LkhMyL+/iTwfrF1wO8+oOrQBK11xwSYPXU
-	 V/lz14lfHhOuYCMDlwSQYm6RtSCOERdQap3GP+qoOvIca/EEqd2cbmsZTbTjDeAbvCA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798476449;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=1AmThHPOQQOyXpTeoUs/W7CNn4ZyWToWGyoWMarmbnE=;
-	b=so6IbKIxIAUcS0P0/BcN/CHprtxdW1zIh/MW842fx0Hzs1Q3rq+qa7OdGCoDAOHn4m0d
-	 fIqLrnhrZwPlB4YmqD5/uZ2Rw/Nct0ZrNKKLaq9pBEf+J7D8h2Hj6q6RLdbNqETZtsjJ1
-	 wxGhA6rPR3lAq50bCpdqCEmPID0xdgQ39O8zbC9xY2W6u8vo3v+7QZlh9XdVAYMLX0I+A
-	 CkkV3BGc0NgBv1bo+7mbN4Cx4B05NhfzKVyj8RpEInm2t1ehfoE+23pbF1SGK9r2+qjbq
-	 nfesVVlVoUW7ebgG1VFApOqaDrqIcU/jem5e1hAz6UHGVo92U/31kFxGpioMi8V+PWg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 07AE31F000DA;
-	Mon, 28 Dec 2026 16:47:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h/+d3I3C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E1391F000D9;
+	Mon, 28 Dec 2026 16:47:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798476449;
-	bh=1AmThHPOQQOyXpTeoUs/W7CNn4ZyWToWGyoWMarmbnE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=L4IkdsAQejK++dy2QCmX4iq3E6dAhGBqaAz8sd9hHuTVV+vuL1+JTQ4Qvt1qGJdbv
-	 P0xKkqIUo9NIZ6loTqoJlwLA8AWOqFWxvr/Gp5sZIRinzvMrA4HYQr+5mgvOnjXe1z
-	 fMmYVrfoS7DC3mjCJrI+WWt+HO2A3NWHzGvarPNzz2jdhmW/WaseWrfdzGAjsO5RnH
-	 7+6jNHR+jmsOOvTCqM2jZz5ha3U8iLNrv9SAaWnFMF9gjfqgmNg/wmfENViOJKcpdo
-	 GGWEP2eoAn4o6xLv6//AHzxAVFUlXQzRmBb4d/pQAsUadt4oteFGXaDKwF1myUNspK
-	 NxJls/vV09FxQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5AD75583ED;
-	Mon, 28 Dec 2026 16:47:28 +0000 (UTC)
-From: Angel Gabriel Crispin Valdivia via B4 Relay <devnull+angelcrispinvaldivia.gmail.com@kernel.org>
-Subject: [PATCH v4 0/4] drm: Add Fresco Logic FL2000 USB display driver
-Date: Mon, 28 Dec 2026 11:46:47 -0500
-Message-Id: <20261228-fl2000-upstream-v4-0-57ea7be1f93f@gmail.com>
+	s=k20260515; t=1798476450;
+	bh=zAYPUveuETqPYSnE+DEvVz/Ptcm/5Rx2Q5Y1PYiPM48=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=h/+d3I3CphLXuOHKQvw0+T3bdEl1Oz20V5t4BCIXebqFWtNQ6nWkgXydcGFD6raQC
+	 IiKlN6vGufZ0HUmhQaIMdb5/lGIjJ41/BiEoTB4jpWSaLUYLOCJd9tpE9r8iv/9CC6
+	 2hIGiFRfFvyhaUgEG6pOuV0copUB8K1vIVi26omryAH2pmtmHbQGJAk/ebc3RX0H/+
+	 SYQkCJl7RAlBQOcolcKqgrzQTPKwoeeZ+2Rn1NALECkCshYuwKl8dhxWG2lLflR3Zl
+	 jdq2I/R+9jxR3DbBzsjK0yhhK+iVCiSmug6hb64E5QhHPGB4cJvDbbDBn4gpO1u64h
+	 SgY16zz3pYbPw==
+Message-ID: <74f5e152-6776-44ce-bf54-8967f3e97b22@kernel.org>
+Date: Mon, 28 Dec 2026 17:47:23 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,168 +51,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next] selftests: mptcp: turn forwarding off in the
+ test namespaces
+Content-Language: fr
+To: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Cc: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org,
+ netdev@vger.kernel.org, mptcp@lists.linux.dev,
+ linux-kselftest@vger.kernel.org
+References: <20261228105605.3800235-1-eva.kurchatova@virtuozzo.com>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261228105605.3800235-1-eva.kurchatova@virtuozzo.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNzQrCMBAE4FcpORvZ3WibevI9xEMTNxrpH0kti
- vTdbfSgKB4H5pu5i8jBcxSb7C4Cjz76rp3DapEJe6raI0t/mLMgoBwR1tLVBADy0schcNVI5Sw
- xOoADrcSs+sDOX5+Lu/0rx4s5sx3STGqcfBy6cHtejph6/9dHlCCNwVyxNaSg3B6bytdL2zUir
- Y/04RF/Pc2eAJ0uCtDWwLdXb0+Q/3qV/tel1lwWWtvi00/T9ACGNBXXQAEAAA==
-X-Change-ID: 20261105-fl2000-upstream-3fc2e1f00d24
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Angel Gabriel Crispin Valdivia <angelcrispinvaldivia@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798476446; l=7120;
- i=angelcrispinvaldivia@gmail.com; s=20261106; h=from:subject:message-id;
- bh=dySyTGeJuTLrLn1FrpsjhOQR7jpcMXiU4ssPtDZO8+c=;
- b=C5HggxZflmV9+ctIYtvR43JQ9hvmHQz4v/3OIHPCePZ5Un/h6iu3B3XIiBGC7zmSlpxqwv3JE
- 6izuj9Lh5/zDuRu6Fc01XRttElzBunKsezjIWskyNQRp+hsGF3GeR8b
-X-Developer-Key: i=angelcrispinvaldivia@gmail.com; a=ed25519;
- pk=80bQU/p2R0pLIfdfJaB5I/2obI+RxQHondq5DEM0tbg=
-X-Endpoint-Received: by B4 Relay for
- angelcrispinvaldivia@gmail.com/20261106 with auth_id=1425
-X-Original-From: Angel Gabriel Crispin Valdivia <angelcrispinvaldivia@gmail.com>
-Reply-To: angelcrispinvaldivia@gmail.com
 
-Hi,
+Hi Eva,
 
-This series adds a DRM driver for the cheap USB 3.0 to HDMI/VGA
-adapters built around the Fresco Logic FL2000DX (USB ID 1d5c:2000),
-which today only work with out-of-tree drivers. The HDMI variants pair
-it with an ITE IT66121 transmitter on the FL2000's I2C bus.
+On 28/12/2026 11:56, Eva Kurchatova wrote:
+> A new namespace inherits net.ipv4.ip_forward from the host. On a host
+> that routes, "invalid address, ADD_ADDR timeout" in mptcp_join.sh then
+> counts 0 JOINs where it wants 1. The SYN to the unreachable address the
+> server announces draws an ICMP error instead of being dropped, so each
+> ADD_ADDR retransmission starts a subflow attempt that fails at once,
+> the unreachable address uses up both accepted slots, and the valid
+> address announced after it never gets a subflow.
+> 
+> Turn IPv4 and IPv6 forwarding off when the namespaces are set up. IPv6
+> forwarding is inherited only with net.core.devconf_inherit_init_net
+> set to 1 or 3, but clearing it costs nothing. mptcp_connect.sh and
+> simult_flows.sh, which need a router, turn both on again where they
+> need them.
 
-It started as Artem Mygaiev's out-of-tree fl2000_drm driver (whose
-copyright lines are kept), ported to current kernels, fixed on real
-hardware and cleaned up for submission. I intend to maintain it: patch 1
-adds a MAINTAINERS entry, and I have the hardware to test on.
+Thank you, the modifications look good to me, but I have few comments:
 
-  1. USB driver, FL2000 register access (regmap) and I2C adapter
-  2. IT66121 HDMI transmitter bridge
-  3. frame streaming over bulk URBs
-  4. the KMS pipeline, with HDMI and the analog VGA output
+- net-next is closed, so you will need to re-send it next year:
+  https://docs.kernel.org/process/maintainer-netdev.html
+  https://netdev.bots.linux.dev/net-next.html
 
-Thomas, v2 to v4 apply everything from your review of v1 (no cursor
-plane, no vblank timer, no EDID cache, XRGB8888 and RGB565 only); I
-would be grateful for another look at patch 4.
+- Your Signed-off-by is missing:
+  https://docs.kernel.org/process/submitting-patches.html
 
-One open question: the series has its own small IT66121 bridge instead
-of reusing ite-it66121.c, which needs a device tree (CONFIG_OF,
-of_graph) and a reset GPIO that a USB adapter on a PC does not have.
-Is a private bridge acceptable here, or would you rather see
-ite-it66121 converted to fwnode?
+- Why not adding these lines in setup_ns from net/lib.sh?
 
-Tested on x86_64 (amdgpu, GNOME Wayland) with a UGREEN HDMI+VGA
-adapter: 1920x1080 on HDMI, 1366x768 on VGA, hot plug, system sleep and
-USB resets, on Linux 7.3.11. Unplug, unbind and module removal also ran
-under KASAN and lockdep against an emulated device. Each patch builds
-with W=1 on drm-misc-next; sparse and checkpatch --strict are clean.
-
-Tool use, as described in Documentation/process/generated-content.rst: I
-used an AI coding assistant (Claude Code with Anthropic Claude models)
-extensively while preparing this series, for porting, cleanup,
-debugging and drafting the commit messages and this letter. I reviewed
-the result and tested it on the hardware described above; the
-Signed-off-by lines are mine.
-
----
-Changes in v4:
-- Patch 1: EDID blocks above 1 read as zeros instead of failing, so the
-  core keeps blocks 0 and 1; the probe checks it got interface 0, puts
-  it back on altsetting 0 on every error, and sets the chip up before
-  the I2C adapter is registered; 10-bit and out-of-range I2C addresses
-  are rejected; the register cache is dropped after a software reset,
-  and the regmap only covers the registers the driver knows.
-- Patch 2: a mutex serialises the IT66121 register sequences; set-up,
-  interrupt start and mode set return their errors; the AFE is fired
-  after the resets are released; DVI sinks get no packets; every
-  interrupt but HPD is masked; the regmap and the other resources live
-  on the USB interface instead of the I2C client; a .mode_valid keeps
-  HDMI between 25 and 148.5 MHz.
-- Patch 3: host controllers without scatter-gather are refused and the
-  segments are capped to what the controller maps; XRGB8888 is read as
-  little endian; spans are read from 16-byte aligned addresses; a
-  commit's damage is converted as one generation; scoped_guard() in the
-  URB completion.
-- Patch 4: the PLL search tries only the divisors around the ideal one
-  (same results, far fewer divisions); modes whose sync widths do not
-  fit their register fields are rejected; the bandwidth check covers an
-  off-screen plane; suspend and resume error paths fixed; polling is set
-  up before registration; fbdev uses RGB565 on high speed.
-- Every header and file includes what it uses.
-
-From the Sashiko review of v3, Jie Feng (includes, regmap, EDID) and
-Markus Elfring (scoped_guard).
-
-v4 was tested again on the adapter, on Linux 7.3.11: VGA, HDMI, both
-at once, system sleep and USB resets.
-
-- Link to v3: https://patch.msgid.link/20261206-fl2000-upstream-v3-0-b5988e9788c7@gmail.com
-
-Changes in v3:
-- A USB reset unbinds and binds the driver again, as for gud, udl and
-  gm12u320. .pre_reset and .post_reset used the suspend and resume
-  helpers, which expect userspace to be frozen: a running compositor
-  could race drm_mode_config_reset(), and an error in .post_reset left
-  the device without a driver.
-- The register helpers return their errors, and the probe, the chip
-  setup and resume check them; the mode set logs them.
-- Log a failed monitor status read before leaving the bridge guard, as
-  the I2C client goes with the USB device.
-- Send whole frames after a mode set that keeps the buffers but changes
-  the geometry, instead of replaying damage of the old one.
-- Report the monitor events that a status read during connector
-  detection took, and acknowledge the IT66121 for them.
-- Patch 2's commit message no longer says that the EDID is kept.
-
-These come from the Sashiko review of v2. v3 was tested again on the
-adapter, on Linux 7.3.5: VGA, HDMI, system sleep and USB resets.
-
-- Link to v2: https://patch.msgid.link/20261111-fl2000-upstream-v2-0-201f87708cb0@gmail.com
-
-Changes in v2:
-- Sent as a regular series: v1 was an RFC.
-- Everything from Thomas Zimmermann's review of v1: no cursor plane, no
-  vblank timer, no EDID cache, XRGB8888 and RGB565 only, mode_fixup, the
-  interrupt endpoint polled only once the device is registered.
-- Bind through interface 0 and claim the other two, with no component
-  framework; the DRM device hangs off the interface.
-- Fixes from the Sashiko review of v1 (IT66121 detection, mode limits,
-  damage per rectangle, unplug paths, and smaller ones).
-- Link to v1: https://patch.msgid.link/20261105-fl2000-upstream-v1-0-bb163ecb2309@gmail.com
-
----
-Angel Gabriel Crispin Valdivia (4):
-      drm/fl2000: Add USB driver with register and I2C access
-      drm/fl2000: Add ITE IT66121 HDMI transmitter support
-      drm/fl2000: Add frame streaming
-      drm/fl2000: Add KMS display pipeline
-
- MAINTAINERS                                  |    7 +
- drivers/gpu/drm/Kconfig                      |    1 +
- drivers/gpu/drm/Makefile                     |    1 +
- drivers/gpu/drm/fl2000/Kconfig               |   19 +
- drivers/gpu/drm/fl2000/Makefile              |   13 +
- drivers/gpu/drm/fl2000/fl2000.h              |  147 ++++
- drivers/gpu/drm/fl2000/fl2000_drm.c          | 1031 ++++++++++++++++++++++++++
- drivers/gpu/drm/fl2000/fl2000_drv.c          |  233 ++++++
- drivers/gpu/drm/fl2000/fl2000_i2c.c          |  193 +++++
- drivers/gpu/drm/fl2000/fl2000_interrupt.c    |  249 +++++++
- drivers/gpu/drm/fl2000/fl2000_it66121.c      | 1010 +++++++++++++++++++++++++
- drivers/gpu/drm/fl2000/fl2000_it66121.h      |   19 +
- drivers/gpu/drm/fl2000/fl2000_it66121_regs.h |  284 +++++++
- drivers/gpu/drm/fl2000/fl2000_registers.c    |  343 +++++++++
- drivers/gpu/drm/fl2000/fl2000_registers.h    |  276 +++++++
- drivers/gpu/drm/fl2000/fl2000_streaming.c    |  901 ++++++++++++++++++++++
- drivers/gpu/drm/fl2000/fl2000_vga.c          |  231 ++++++
- 17 files changed, 4958 insertions(+)
----
-base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
-change-id: 20261105-fl2000-upstream-3fc2e1f00d24
-
-Best regards,
---  
-Angel Gabriel Crispin Valdivia <angelcrispinvaldivia@gmail.com>
-
+Cheers,
+Matt
+-- 
+Sponsored by the NGI0 Core fund.
 
