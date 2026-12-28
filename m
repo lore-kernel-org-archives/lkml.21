@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798472819;
-	b=BUzRuT2jYb6AmhQkBpFELn2Jn0WWs8JAXvBnyfJDvS0DyEZGaC7O+l3bKNioBBO+ol/Z
-	 +jpm6vrqWWZ4T7JMOvPULSWaKiCOfX1ME+KUdPhzc7sfi+OCbng6O9SypERcSs6xPvX7V
-	 F6h4IHd8CAXJ9ROWCTztJyhQ973vrEZbeiu+NYXE3lt+MSEdF9GJHnaVb7Q0rcOZe1uZh
-	 0FLVN6S+DCF7hZr6+g7/RkxzV342ErtkiOZM8XNLUoYFRoL+Yvb7WFD9PLh7qXkSk7Hjy
-	 gJwrhaeJwUWgpAcmq1Ec4pL/mkutW/Ami6GdeTI6jNd/pGvm+ZjT3TQ+B6wDw9g/unA==
+	t=1798472818;
+	b=0LmVdxjIO9/frY+tP2JnKvy60ArCwQh2kJ7tYBkBX6dOLw1iz7AticZtEoQ0w4H4ptv3
+	 9wDXu8cY2oTcZLk6T62lL2eO8sK8AMbsu/dOOurJz2usdMl7b1etZsJipfst0gKBiar5M
+	 Bbm6UITcW6jXYkd1LZch3d080Ubebid8L5FEEOD3JS0jkhPQbtjFVMgOM0OW9U3IFaa2u
+	 mPOXNdJM7lYxJdmEtLDGvl1RqE0zzUNTFmZoZ/XMUweEOeHEJsBCgFONIt6sfA2d3PiM7
+	 GBBla88MaJF+agqAVhV443dMsKqgn1noOq2ESTmIQBNgaXkkdwoswCZWSt6UNivALug==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798472819;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ec7u0Xy/e8PLS+VuRqFzGTnNKpHsWfBQ4yJRHiVQ38I=;
-	b=ilmYYQxKk/v/tH0OwOSYW7pqxC1SQ++GnrM4FHDtgd5V+Se2W8QgbR07+h8D5CDtFY48
-	 B00e+0WCzFG1Nle3EC6GpOfEatcjOJNy7xdnV1fVY4Ql6iYR25ykYYGQeqUuzSpKTqd3y
-	 XmBsU8ecv76GLcU6SeMsY+ebPrMTTye1XoezxTLANSPEvGkJeZxGThFnGWfykbnEuzGUW
-	 mOckd25gpUr2lQfLTsIIeCU4QnrwG9ptihkbETHJIP18Bjt76xqv8f2njqcIZ+BBEhAnR
-	 mZsM4nH8EhMQReNeEStBwTeRjoUg41vDPtBrgx5muYe/ynWTFBEs0cSlCAGsaZlTqzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798472818;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=MTlBhb/WfexUHaiGyn/CPPb1qlDArxfRWg2qYmeiaQ0=;
+	b=O0iIKEejUnNPSLRPGAOYHP/ga3CBiuhJ+uqXIh7UjLz8HUMt0YQcWls3KE1IYhWe+lEZ
+	 flPlSJ5VI/zyoG3zniuMQdwGdc2RuZjJ0PvqpEE2EGqbyI6Kw9DHMdDKy9NAuoj+Dv9xf
+	 OZGn25jc9ZTghHfCojd2i24Ob2xYdfcxjgoQH7J/2Zs+999KiGPRze1U52yn08WodM9zS
+	 GtbJAacGs9vKZ1074KNZahFTfvef+cvvWfKl7DgLi+oGnYEvbIQtHxPU1gP4G0uaK423H
+	 1LOQ1eAuXXXtHgILx8EjyRM+rUB+2nhFJa2OkF6LYBNClWN7kCb/VfUA0u6BiaB2Ktg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cgtsv3Pk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYqu+dMy;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E01F6606A6A3;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4005F606A335;
 	Mon, 28 Dec 2026 15:46:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cgtsv3Pk
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VYqu+dMy
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798472818;
-	b=ERpSWmLNhEU5sbIFuDw1NJiB+e6KYDA4YczggOHLVO295RXRzVPaSw3sNVdLPWGAgUQG
-	 DRAdBeJocTp6JZOGTCyjnxOxiFJP7AzE/1AF834maOY7N4p+Q29rqc6BAd82CYfi3roEP
-	 4uB/tRys8/bYyVr0K8R/XFdL5/hzS3C51fe71yK4z1xCoWaO8X4LDpPbSWCtdoMM9s6Bn
-	 euz1FrZ6E35wslRho35S04zY9IPYX3RUeev7AwIuRC9z8x197tUEJDF0r0JLcoU7bNzED
-	 Gm9e/Nv5JjL667Q7JcfIPPtTyJ379m/Os4n2rQF8Mh4AVx2b/4JhaL5BEBDaiDGky1g==
+	t=1798472817;
+	b=pOcsYYVFSYwFf1qExRhqfbPmqpYIyAZlkD0t/hxXxZPJ1GMRs10XSoJUcJ8j18o/aSTN
+	 sI2xxC6lRXIoXr1UCGkqIpmZj7E+6ycJEgUqrnHnffjIgBuClbMIPkjkWwlRAuQxpb1hV
+	 Whhg50IOWelMVJ4xfvioM/vfo44xGWEtME1i1uVgq0JgLOfVdDYmzbz3QQ9lGrEynXK7w
+	 yhc7rDNUE1UnQFu1bNUvTD6eGUKkZCFT+9gwKG9s3dK6rPtxVOoeifrAA3PwRhNeBROAn
+	 QB3MqZujIqEonvrCDHD6UlvrqecrqY4iBnRLzPBdbKHGFYGgGpNv6hNeBZfsmpL7ksg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798472818;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ec7u0Xy/e8PLS+VuRqFzGTnNKpHsWfBQ4yJRHiVQ38I=;
-	b=20P4HFHSQP6Z3GNX8Fofvd2U/fIhb1VzB0IRQS8B7YgdVgFh92nNpneiZTANR025rq6g
-	 j/C7FS1CJMy/qZpxitaKnidlwzNvXWsZ2vSm1pAZNpV0y6yyQIx7ylNnyHyUSndNjrr6l
-	 JWPkoOsEcIuUNDXac1qVgNLWVatTAdD/+aOlb5eCY0TFQJZQ9Asl2Tz3drPpvOmY5LAIX
-	 bVSUpE4DLR4NUFnXS8dHTu3zVyqGrcSanf7xfDi7bCbwzGOHW3rHL3FgRpW2wdyS9UgeK
-	 ReiTMyALaMNXW+Qds98FQTy6hPMawwvo64UErVdxxMlLvO9QjAJT68eCjyYWrs/ST1Q==
+	c=relaxed/relaxed; t=1798472817;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=MTlBhb/WfexUHaiGyn/CPPb1qlDArxfRWg2qYmeiaQ0=;
+	b=2NqZnBCuptF5pYPx51x+wf1Q4olg5wQbyA9F52MdG9aPIjeCxLqkdsyJk+x46YCcfyNl
+	 4rfGPiq1sJT8Jq3YvPXx5XaCwMtCFxqeGUMiIpNs2MFbLKRR+MUbtB8nX+U/ugf5SUr3H
+	 fVUclBrI75zWHRCr1BFmTrVWPNJfsM8J+UXmdSzoBPRao1EGpIdIPQ5i2OPup+cb5IgOT
+	 5E0WXoMX5oz2oD8GLz+gZRkufjl5a7JdTOAdkR/OLXooubtPaZUCRTveuzmA8bv+FMZFy
+	 qgTGafyXDz8cAWVd49XlYd/ivthq6Cuy3TElSQBunBX+XpToe1BHZG8mM/14S9x/f6w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3B3E01F000DE;
-	Mon, 28 Dec 2026 15:46:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798472818;
-	bh=Ec7u0Xy/e8PLS+VuRqFzGTnNKpHsWfBQ4yJRHiVQ38I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Cgtsv3Pk5qx/Jjole9ixOq7lMB/5wpf3A2r5jKHEu0sc8SNpK6JCafZTUCQ0UgVlP
-	 MKCavq9gQMCJv5+3T9A2JjWV71iOuzP8MmEY4qJNvbN2pBM/K4J38dtW3MY/2DohbI
-	 76CAo90WqTmgIawMUQhPLJ4q3NjAEg6QpIP9QgjAYaNhYg/FxZYTGGyQXgriKSE6kq
-	 VisBi3kpbazWvdeUFavuF1hQEM1kL2YqoMxvgKl0Bvj+vSIDb2S48eQ+BTc7j3Qieb
-	 VtObQxP/ppYJSsF+kG/sV9SBnBVift4EZMKwn/lG85/cDBu51lDYa7BqJ86zgEpTS8
-	 38ID/47U4CBbA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BDC25583B9;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4C9A61F000D9;
 	Mon, 28 Dec 2026 15:46:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798472817;
+	bh=MTlBhb/WfexUHaiGyn/CPPb1qlDArxfRWg2qYmeiaQ0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=VYqu+dMyjX53r24BXai8CNkh8NmUp8D6cROruGgVHEnw9c5viBfLTW4rMX8FBHuyd
+	 xwFX4TXai44pFtP9ujE3Mnw1ke2x1e5rU//Nyp58/C/BTqCUF/FDGJ1oXTEKDwH8Bd
+	 1tsL/lG1TAS0xbmPpgFfXV9Pkju3HkxCyN2DH8CCmh/JYMtXJFmxACAJjd2FQ4IVQ6
+	 x8lDylOkyxfGOSOKPqIXFoFf+2VOb4xojToIkDfsukwu/b/1hWS9leLA7HUL8s04EM
+	 q0bTJsX3fYK3mv5UmSmgWaz+z55mR3i6KLGn92Q1QWevLXFGuUz2sOT37WfiU3VxiF
+	 co1H/AzQ4lT9A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A3726583AD;
+	Mon, 28 Dec 2026 15:46:56 +0000 (UTC)
 From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 09:46:59 -0600
-Subject: [PATCH net 4/4] net: ipa: Send the plain size of the statistics
- regions to the modem
+Subject: [PATCH net 0/4] net: ipa: Four small fixes
+Date: Mon, 28 Dec 2026 09:46:55 -0600
+Message-Id: <20261228-ipa-four-fixes-v1-0-644f89377e7d@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,73 +84,73 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-ipa-four-fixes-v1-4-644f89377e7d@gmail.com>
-References: <20261228-ipa-four-fixes-v1-0-644f89377e7d@gmail.com>
-In-Reply-To: <20261228-ipa-four-fixes-v1-0-644f89377e7d@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAG+EMmsC/yWMQQrCQBAEvxL67IA7oka/Ih7WbEfHwybsJCKE/
+ N1Vj1VN9QJnMTrOzYLCl7kNuULYNOgeMd8plipDt3oIqq3YGKUf5iK9velyPOk+xTYF7iJqNBb
+ +htpckDnh+pc+357spu8V1vUDO6rPx3cAAAA=
+X-Change-ID: 20261228-ipa-four-fixes-7925da8d1e3a
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
 Cc: netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798472816; l=1589;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798472816; l=1927;
  i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=GB0k2U/NIpMM03TKkkvbFgm7E5RULXyVa7fIWnw9aW4=;
- b=mGNUgGSGsLvKdTxiK/gk/6vFsyUcjdgxJ9MwxL0Q+DUB0zxx+gunGK1AjOqQQf4yU/5EOmb52
- HUKRaJa/M1sCtMmB3daRD15yggkZ0yEgoUeYF0pMlBaGWeHx0IG4FhI
+ bh=NasJ6EPX2hXNO7u9sB9RJ4uZ+Tes4GcoQBMz8HOo2vA=;
+ b=vAYuKpBCNXX6Rw+Vu5EtLJjRn8pnkezDOU3ZlvNpPibJ1ODDSuaeON9CQfGtKDmeNhfyhKYDT
+ 1faZX1r+sP9BqmsrF+PGSJUIoEsThqZvySuUxW0gTdBf9IrTjx/NsIo
 X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
  pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
 X-Endpoint-Received: by B4 Relay for
  christophergriffin05@gmail.com/20261024 with auth_id=1309
 X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
 Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+Four bugs found by reading the driver while adding support for another
+IPA version. Each patch stands alone.
 
-The INIT_DRIVER request tells the modem where the quota and drop
-statistics are in IPA-local memory, as an offset and a size each. The
-offset of the shared memory within IPA-local memory belongs in the first
-only, but it is added to the size as well, so the modem is given a
-region that is too large by that offset. Nothing changes where that
-offset is zero.
+Patch 1 matters after a crash of the modem: the wrong entries of the
+filter tables are reset then, and with IPA v5.0 and v5.5 one of the
+writes lands in the next table. Patch 2 is about cleaning up after an
+error while probing. Patches 3 and 4 are about the messages exchanged
+with the modem.
 
-The vendor driver sends the plain size.
+Compile tested only, for arm64 with W=1, after each patch. None of this
+has run on hardware, and I have not seen any of the four bugs happen.
 
-This changes the message for IPA v4.0 and later. It was found by reading
-the code; no failure is known to come from it.
+The limits for reads in QSB_MAX_READS had a bug as well. It is fixed
+already, by commit 28180aece46c ("net: ipa: preserve DDR QSB_MAX_READS
+fields when configuring PCIe"), so it is not part of this series.
 
-Fixes: 530f9216a953 ("soc: qcom: ipa: AP/modem communications")
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+A question, as I have no hardware to try it on: the limits for IPA v5.5
+in ipa_qsb_data[] look as if reads and writes were swapped. The driver
+has no limit for writes, and 12 (DDR) and 8 (PCIe) for reads. The vendor
+driver has 12 and 8 for writes, and 16 for reads, which does not fit the
+field and becomes 0, no limit. Is that on purpose?
+
+This work was written with Claude, an AI coding assistant, from the
+analysis to the text.
+
 ---
- drivers/net/ipa/ipa_qmi.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Christopher Griffin (4):
+      net: ipa: Reset the right slots of the filter tables
+      net: ipa: Clean up the right channels when gsi_channel_init() fails
+      net: ipa: Make room for a full INDICATION_REGISTER request
+      net: ipa: Send the plain size of the statistics regions to the modem
 
-diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
-index d771f3a71..bf358771a 100644
---- a/drivers/net/ipa/ipa_qmi.c
-+++ b/drivers/net/ipa/ipa_qmi.c
-@@ -380,7 +380,7 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
- 			req.hw_stats_quota_base_addr =
- 				ipa->mem_offset + mem->offset;
- 			req.hw_stats_quota_size_valid = 1;
--			req.hw_stats_quota_size = ipa->mem_offset + mem->size;
-+			req.hw_stats_quota_size = mem->size;
- 		}
- 
- 		/* If the DROP stats region is defined, include it */
-@@ -390,7 +390,7 @@ init_modem_driver_req(struct ipa_qmi *ipa_qmi)
- 			req.hw_stats_drop_base_addr =
- 				ipa->mem_offset + mem->offset;
- 			req.hw_stats_drop_size_valid = 1;
--			req.hw_stats_drop_size = ipa->mem_offset + mem->size;
-+			req.hw_stats_drop_size = mem->size;
- 		}
- 	}
- 
+ drivers/net/ipa/gsi.c         | 8 +++++---
+ drivers/net/ipa/ipa_qmi.c     | 4 ++--
+ drivers/net/ipa/ipa_qmi_msg.h | 2 +-
+ drivers/net/ipa/ipa_table.c   | 6 ++++--
+ 4 files changed, 12 insertions(+), 8 deletions(-)
+---
+base-commit: 38541e1876059ae879107224d2e9e86d11bb7504
+change-id: 20261228-ipa-four-fixes-7925da8d1e3a
 
--- 
-2.43.0
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
 
 
