@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798425502;
-	b=ldTMAS83YyND0AFaWrD6Gn3q0b/MSYewXcQlLFECqXwAK8YG304jPW3codwDrhANfrvP
-	 IlzmPwmK7kVBPb9SnZBUbk30M5OiP1P9W+39aTjna2lZ0DmCoVkZl5O46TglGr+OIXOKA
-	 4ZGZnS8iqI9m/favElS/WvgTp9L/rgbl4A4bSg98OamMCjjeNyeRbS/DpuQNWoxghOCxT
-	 t1UA+HObZJnnMGYgqo5MLOcdwfm1ZBjjJJZS0sFJ2z3U9jtrw31/xkBv/puEQqFikoLw1
-	 o8nbSrvAJSpXob7kTomM94j8oer4xYt0wOlN65WCj8OkYf0w0JWAxMVzfD7tf7ULtyw==
+	t=1798425542;
+	b=0W0clK+SZJngZ60guXdMhAdS40qPPd/SO5nIupiR2Dxu12RPV+Nl6XbXpnO9p9mXo69p
+	 1FZ2LSBJMxvfUKLVU50IH+6MK9O4DxbTmCwODPNIeu4n5hZzEb7QvFLCpeSJHNbgnBwfD
+	 LCGv/I6DAFIYSTvm2muCD4XW57HBQgva9BYdi6y3r82OwKBrxvcCuLRNZEYkJ3xXQ1e9i
+	 Xa0cAOKZrUR0OtJpdGP7WuUeXu6Xji7gOQDGlfi686WjJnwioUqd2QpsOYITn5344Lb0u
+	 c/Vq6DFKdWthSBiAiEbVbFd+t1N8kgMw3c2z7bY0J3Uv5WKAJ6HxbeEROC3gO4MYSXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798425502;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:
-	 Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=wv5ImnZDkG/2mdf3OfeFa6/HqhI5oA0jyjBI99rmz1U=;
-	b=HEaa3LefOHWGtpgEaHAtM9mIgeIwM310cmeNOn0cWFLaOTrcdbx6Sa39FGMmXi/IrcMI
-	 h84j0wF1/POHOFCZ2G6P6unMa1zrnAVPC14fLiNYdgw3WmA5Nswirle6473RxtXfiEb3h
-	 sxbR3Fl634kY7cG7Cj+sKu7XXTiFLYHQJtrM/RTKCj38Pl7Gh1WwcLOinQjSWBp+2iBbu
-	 1klwCG+Z/eok2giluGK4RwfqSUGQ+Su2rOCc38/5g+auRuriDTC+JChf9ZSzy09uOJFoM
-	 ZUjZ45LdXde1N7yJX/SaYzctvOIiSiIPU4xIT+02I9SRusfdGZTqpb/tgAVSQQSd4JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798425542;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=T5ZGF4/2WGJfh9Vrx3T18Ww7adrubYg5lDGHNXNRHOA=;
+	b=N8oVZy4xAaTTe9AL3r2XM7JQsYLKVnH1u35pLyr2PRXoedpt9MMgE5MXXOFCVPfMKGeA
+	 5MqHwA7EVunj8N1xkpdnLAoeUfXSjolINifn7sarQoQS/r8GJ1CkD4H43DxeNC7lo6YWf
+	 t3EeC6q8hFg3QLqirTMRGa3BZh6/lSFq8LgTmsQIKHhMsPwCFXzsav2pbV/G2yq3MxMRs
+	 SVMlHatnWtNlnXLfy7wfyoYj/PTE+GC5Zj0kg0VMy2tjUX1XtFo25GeAJFfFejOq5XeRm
+	 qt0pUqDRceLmd9KJItiVen5/KegXK7Z9Ewonv1fW6nVzVnL/4PEFKGRVSGH2Y54krzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinsec.com.cn;
-	spf=pass smtp.mailfrom=kylinsec.com.cn;
-	arc=none smtp.remote-ip=54.243.244.52
-Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H4ifLhhI;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEC8606A31F;
-	Mon, 28 Dec 2026 02:38:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AEC8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
-X-QQ-mid: zesmtpsz8t1798425354tcf2b6d07
-X-QQ-Originating-IP: JVjzf6txyR5Lw8rPRlU+5xrRHlScnrNli19HvZmzWSg=
-Received: from arch ( [175.0.188.152])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Mon, 28 Dec 2026 10:35:51 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 5086568084028710745
-From: Luo Qiu <luoqiu@kylinsec.com.cn>
-To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ike Panhc <ikepanhc@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Hans de Goede <hansg@kernel.org>
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3] platform/x86: ideapad-laptop: Fix DYTC profile use-after-free
-Date: Mon, 28 Dec 2026 10:35:08 +0800
-Message-ID: <F06BA9926C942537+20261228023508.182979-1-luoqiu@kylinsec.com.cn>
-X-Mailer: git-send-email 2.98.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C6A606A682
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:39:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H4ifLhhI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25E311F008B4
+	for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 02:39:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798425542;
+	bh=T5ZGF4/2WGJfh9Vrx3T18Ww7adrubYg5lDGHNXNRHOA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=H4ifLhhIW552UAPuTCTs9iLT1cQT2AAcTE2g5eS3kUYNADiNrFqQNHa3dGSztpdPx
+	 IMlwEuGU5vsJ/MvLVGCGi8v5kP4Z2s+FxKKpRfwetqfwYWGPXQOE8tW2D2JZLt8jXA
+	 0qyBc8Sw4i1SEBRf4p9LW+bCTMN/2pmJhxcPsiUckhK94Y9j8wFvKOxhZKNpb27JbX
+	 G9qMFEK1MMlO40ivG9Wm2+/5BlD3zbcLme7jiwqwbsDiRBEWG44OQfB7OH1PxNJuym
+	 jbLbimDHuYbNgH2NilMbGRdjYXuqwUmuykdC3om5VLqbN3CpIITk0nVFrX4yO/GV3g
+	 6l90UojJyIZ9Q==
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f16b07fb09so274756f8f.3
+        for <linux-kernel@vger.kernel.org>; Sun, 27 Dec 2026 18:39:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG1bMfPaPvj6n6TCmTRWRRuQLFnSMNCn9UcQdmmKc+ns2XiJ6M7AM6FJvxwGhe2nELOzwdDLdRQ/oYu2JY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMyxjpN5idMs2L5auYxljnSDr/tbXy0L4rszWid09jHF2yr85T
+	7H8/3SJ1oQ4qPwJRtKUKD6cgId1SB/TcIQay5s5Q8loakt56nhch05wQtjkFMAWnjcyFc30ftqb
+	DorO6cWkEsbfbe2p9/rV/rb4zjW82atQ=
+X-Received: by 2002:a05:6000:1889:b0:4ef:b21f:b240 with SMTP id
+ ffacd0b85a97d-4effe7bd1fbmr28259664f8f.40.1798425540563; Sun, 27 Dec 2026
+ 18:39:00 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,192 +59,197 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: Nw9C1WBu09hPvr+h7yjUrmwwDXcFSMBbwwin2LlV2GLixN9a1mzT/1+G
-	3bUUWid5qWfic1YZC77IXEk6fKiFM2/oeiQ1BoSu/xjrw7bdyZCuocZQVtqgXCi/8DNzfJq
-	S59CEFEfKYWa3eKl27FbGuriVRkjlWjUqFflxKDN3C8Q7al3cUqhmdaLXLTSVXsE5ou4UDR
-	Cy5jbdcyvjmBQZO2Zdig/k5woMuR3/0lW+A6tGzJwPsAT12FeNsv1dAUjIz08ZMVgoYldjK
-	ohU4ZPaGH1yeWTsUk0J2RR/8v23D2LiV0YCzd0CPQohg53njoRMYLMs0pJsxwvVjmKix10l
-	e2z3LGvQD41Y9kdAuKtgq91obSzaSxy/r+ToQQBwiE2IQd+Iu5vnR2IIQ0ysrrWrY/8zOJt
-	jDvrxTX7/NZgPNctlDTzkhxlKgoLdtN4gyjKznGVYEMt9hxSI7RXULa/Y2VX/ULM9j5FrSs
-	VdriY6LweshZq+atnnOzMgi92Pq7bNNhy4ExAU1urVOw8WpXHVyG5v7fsj9m71wX5feLKFA
-	8tRyZUMPhMnpQmHKEUP9+RmZt9EIbe0B7zENRZfLGDWdbhMgoWHuDs9MSdvoHkJUnLj66Xd
-	yn9Zvcn8ioO25nHcJZTZMIRM1RrvAorA6Vgu+VXTytQDSe43BsJ3WlMmqPiZ4jwtLV2kgKO
-	S9tIVXojs2QEaLExer5jc6NXn9YyT6nXdu5AfYTq5G3DMh/IiyDKzvWwum7deYyHudJGoit
-	l5Er4r9Gd526Y2nYlg36luI1ixne/aJ9jK+e0vK58BPFMpGFj93cIQEnnMwUmsvio/diiPy
-	1MVXte1l2vEKBUVgamXzkOHQCzV6rq6khALJbFQv+IwCsgBS3OsZShWafO2kF9wkoIEb0qM
-	Y9tofGzPZxQdfIXkj9avhBJl3xfWJe4VuEe/SVenfmEM8PT9KbD+DWPnhzJYKJQ537W2im2
-	XlluHvWnQEDtsFUZwQpDq4cdhne2pfrTLP15asG5tMx7Y1gKkCEgzcpv6xcdMKCxvGCiRwo
-	clCgUYYQ==
-X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
-X-QQ-RECHKSPAM: 0
+References: <CAJF2gTQmcdFODc2Z+6ehR7TEYeKSUX2f37aSqBN1TzPooy38RA@mail.gmail.com>
+ <20261226083806.1182153-1-tan.hu@zte.com.cn>
+In-Reply-To: <20261226083806.1182153-1-tan.hu@zte.com.cn>
+From: Guo Ren <guoren@kernel.org>
+Date: Mon, 28 Dec 2026 10:38:48 +0800
+X-Gmail-Original-Message-ID: <CAJF2gTTMYC+9oOWr85SMR8L8E91_3mtfGnEuiEhLdKRRgXCMCw@mail.gmail.com>
+X-Gm-Features: Aa3M54pA9UJv1smXYSvkdrz_HEQdMN61ctcBu9R9sMRtD0XYxMO8F-pWWKU85is
+Message-ID: <CAJF2gTTMYC+9oOWr85SMR8L8E91_3mtfGnEuiEhLdKRRgXCMCw@mail.gmail.com>
+Subject: Re: [PATCH v3] iommu/riscv: Use 32-bit MMIO accesses for 64-bit registers
+To: tan.hu@zte.com.cn
+Cc: alex@ghiti.fr, aou@eecs.berkeley.edu, cuiyunhui@bytedance.com, 
+	dai.hualiang@zte.com.cn, david.laight.linux@gmail.com, he.yilin@zte.com.cn, 
+	iommu@lists.linux.dev, jia.yunxiang@zte.com.cn, jin.qi@zte.com.cn, 
+	joro@8bytes.org, li.hao305@sanechips.com.cn, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, liu.qingtao2@zte.com.cn, 
+	liu.wenhong35@zte.com.cn, lv.yating@zte.com.cn, palmer@dabbelt.com, 
+	pjw@kernel.org, robin.murphy@arm.com, song.yuna@zte.com.cn, 
+	tomasz.jeznach@linux.dev, wangruikang@iscas.ac.cn, will@kernel.org, 
+	wu.yong11@sanechips.com.cn, xue.lei1@zte.com.cn, ye.zhihao1@zte.com.cn, 
+	yuanzhu@bytedance.com, zhang.cheng35@zte.com.cn, 
+	zhangzhanpeng.jasper@bytedance.com, zhu.chaomin@sanechips.com.cn, 
+	zong.li@sifive.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-ideapad_dytc_profile_exit() is called from both
-ideapad_acpi_remove() and the probe failure path. It destroys
-priv->dytc->mutex and frees priv->dytc, but the platform profile
-device is registered with devm_platform_profile_register().
+On Sat, Dec 26, 2026 at 4:45=E2=80=AFPM <tan.hu@zte.com.cn> wrote:
+>
+> > On Fri, Dec 25, 2026 at 11:26=E2=80=AFAM <zhang.cheng35@zte.com.cn> wro=
+te:
+> > >
+> > > Dear Zhanpeng Zhang
+> > >
+> > > Hi=EF=BC=8C
+> > >
+> > > Why does the patch remove 64-bit access ? We suggest that adding two =
+32-bit
+> > > accesses support as an optional workaround while preserving the exist=
+ing 64-bit
+> > > access, rather than removing them.
+> > >
+> > > 1. In issue [1] ,Ved Shanbhogue pointed out that "Software may access=
+ a 64-bit
+> > > register using either a 64-bit access or two 32-bit accesses. This ch=
+oice is available
+> > > to software; it is not an implementation option for hardware. Hardwar=
+e must support
+> > > a naturally aligned 64-bit access to a 64-bit register." However, thi=
+s patch removes
+> > > all 64-bit access , which is inappropriate.
+> > >
+> > > 2. The original RISC-V IOMMU driver uses 64-bit access functions by d=
+efault.The
+> > > two 32-bit accesses should be a KCONFIG option or vendor specific swi=
+tch. ARM
+> > > added a workaround for two 32-bit accesses rather than removing nativ=
+e 64-bit
+> > > access [2] .
+> > >
+> > > Above all=EF=BC=8Cwe suggest that adding two 32-bit accesses support =
+as an optional
+> > > workaround while preserving the existing 64-bit access, rather than r=
+emoving
+> > > them.
+> >
+> > 1. There is no guarantee of single-copy atomicity for 8-byte accesses
+> > in spec. Quite the contrary: the spec explicitly and unconditionally
+> > states that "Whether an 8-byte access to an IOMMU register is
+> > single-copy atomic is UNSPECIFIED" =E2=80=94 with no qualifications, an=
+d no
+> > exceptions attached.
+> >
+> > 2. The phrase "may be accessed" in that sentence does not imply any
+> > requirement that hardware must support 64-bit MMIO access =E2=80=94 it =
+is
+> > permissive language, not mandatory.
+> > Notably, the very next sentence regarding 32-bit MMIO access states:
+> > "Registers that are 32-bit wide must only be accessed using a 32-bit
+> > access." The contrast is telling: when the spec intends to impose a
+> > strict requirement, it uses unambiguous normative terms such as "must
+> > only", which is conspicuously absent in the 64-bit case.
+> >
+> >    MAY   This word, or the adjective "OPTIONAL", mean that an item is
+> >    truly optional.  One vendor may choose to include the item because a
+> >    particular marketplace requires it or because the vendor feels that
+> >    it enhances the product while another vendor may omit the same item.
+> >    An implementation which does not include a particular option MUST be
+> >    prepared to interoperate with another implementation which does
+> >    include the option, though perhaps with reduced functionality. In th=
+e
+> >    same vein an implementation which does include a particular option
+> >    MUST be prepared to interoperate with another implementation which
+> >    does not include the option (except, of course, for the feature the
+> >    option provides.)
+> >
+> > Ref: https://www.rfc-editor.org/rfc/rfc2119.html
+> >
+> > --
+> > Best Regards
+> >  GUO Ren
+>
+> Thanks for your reply.  I have the following questions.
+>
+> 1. "A 4 byte access to an IOMMU register must be single-copy atomic."
+>
+> The atomicity of a single 4-byte access does not automatically make two i=
+ndependent
+> 4-byte accesses equivalent to a single-copy atomic 8-byte access. Therefo=
+re, although
+> 4-byte atomic access is mandatory, it does not follow that an 8-byte acce=
+ss can necessarily
+> be split into two 4-byte accesses by software as the side-effects.
+>
+> 2. "The 8-byte IOMMU registers are defined in such a way that software ca=
+n perform
+> two individual 4-byte accesses, or hardware can perform two independent 4=
+-byte
+> transactions resulting from an 8-byte access, to the high and low halves =
+of the register,
+> in that order, as long as the register semantics, with regard to side-eff=
+ects, are respected
+> between the two software accesses, or two hardware transactions, respecti=
+vely."
+>
+> The specification permits software to operate on a 64-bit register using =
+two 4-byte
+> accesses, provided that the software can ensure that the register's side-=
+effect semantics
+> are respected between the two accesses. However, from the software perspe=
+ctive, I do not
+> think a generic driver can ensure that all hardware implementations neces=
+sarily behave
+> this way. According to the specification, this access pattern is merely o=
+ne way for hardware
+> to implement an 8-byte access, It does NOT mean that hardware MUST ensure=
+ the
+> correctness of two 4-byte accesses, especially in cases where the hardwar=
+e has already
+> implemented atomic 8-byte accesses.
+>
+> 3. "Whether an 8-byte access to an IOMMU register is single-copy atomic i=
+s UNSPECIFIED"
+>
+> I think the atomicity here is with respect to hardware, and software does=
+ not care about it;
+> what software needs to care about is only whether the register semantics =
+can be satisfied.
+> Regardless of whether the hardware supports atomic 8-byte accesses, 8-byt=
+e accesses in
+> software should be compliant behavior. This can be substantiated by the w=
+ording of the
+> specification itself and the reply "Any hardware implementation that does=
+ not support a
+> aligned 64b access to a 64b register is not compliant" from Ved Shanbhogu=
+e at link [1].
+>
+> If the hardware supports 8-byte atomic access, an 8-byte access by softwa=
+re is undoubtedly
+> fine; if the hardware does not support 8-byte atomic access, as in point =
+2 above, it can be
+> implemented as two 4-byte accesses provided correctness is guaranteed. In=
+ either case,
+> software using 8-byte accesses is compatible.
+>
+> 4. "Registers that are 64-bit wide may be accessed using either a 32-bit =
+or a 64-bit access."
+>
+> According to the specification, 4-byte atomic access is mandatory for har=
+dware, but hardware
 
-Devres cleanup runs after the driver remove callback, so the profile
-device remains registered after its drvdata has been freed. A concurrent
-read of its profile sysfs attribute then calls into the driver with the
-stale pointer:
+That's precisely why I would prefer to use 32-bit accesses by default
+in the generic driver. The specification explicitly mandates single-copy
+atomicity for 4-byte accesses, while whether hardware is required to
+support 64-bit MMIO accesses is still under debate.
 
-  BUG: KASAN: slab-use-after-free in dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
+Many existing hardware implementations have been designed without
+64-bit MMIO support based on their interpretation of the specification.
+Regardless of how this debate is eventually resolved, these
+implementations exist and need to be taken into account.
 
-  Call Trace:
-    dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
-    profile_show+0xe4/0x1d0
-    dev_attr_show+0x4a/0x90
-    sysfs_kf_seq_show+0x29e/0x4a0
+While a single 64-bit MMIO access may be faster than two 32-bit
+accesses, I don't see any tangible performance benefit for this
+driver, as the accesses in question are all one-time configuration
+operations and are not on the performance-critical path. The counter
+consistency issue David raised is relevant to the HPM driver, which
+is being discussed in a separate thread.
 
-  Allocated by task 411:
-    ideapad_acpi_add+0xd1f/0x2420 [ideapad_laptop]
+I have no objection to retaining 64-bit MMIO access support in the
+driver, but I would prefer to make it optional. From a compatibility
+perspective, I believe 32-bit accesses are the more reasonable
+default for the generic driver.
 
-  Freed by task 7150:
-    kfree+0x1c7/0x500
-    ideapad_acpi_remove+0x148/0x3d0 [ideapad_laptop]
-    device_release_driver_internal+0x35c/0x560
-    unbind_store+0xde/0x100
-
-Subsequent reads through the stale drvdata also observe corrupted
-values. They trigger WARN_ON(val >= PLATFORM_PROFILE_LAST) in
-get_class_profile() and fail with -EINVAL.
-
-Keep the DYTC allocation and mutex lifetime under devres with
-devm_kzalloc_obj() and devm_mutex_init(). Register the platform profile
-last so reverse-order devres cleanup unregisters it before destroying the
-mutex and freeing dytc.
-
-The caller continues probing when DYTC setup fails. Wrap the optional
-setup in a devres group and release the group on error so partially
-initialized resources are cleaned up without a custom devres callback.
-
-Fixes: 0d882fae334b ("platform/x86: ideapad-laptop: Use devm_platform_profile_register()")
-Cc: stable@vger.kernel.org
-Suggested-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-Link: https://lore.kernel.org/4130b5c2-34e8-8a3f-562a-a39f64a314b7@linux.intel.com
-Signed-off-by: Luo Qiu <luoqiu@kylinsec.com.cn>
----
-Changes in v3:
-- Use devm_kzalloc_obj() and devm_mutex_init() and remove the custom
-  devres release callback.
-- Wrap the optional DYTC setup in a devres group, release the group on
-  failure, and remove it on success because ideapad_acpi_add() logs the
-  error and continues probing.
-- Add a Link tag for Ilpo's suggestion and links to v1/v2.
-- Note that the v1 Reviewed-by tags were dropped because the
-  implementation changed substantially.
-
-v2: https://lore.kernel.org/DA72EC727754554D+20261225162842.4041-1-luoqiu@kylinsec.com.cn
-v1: https://lore.kernel.org/E3DE35B39E153ADC+20261122133456.48054-1-luoqiu@kylinsec.com.cn
-
- drivers/platform/x86/lenovo/ideapad-laptop.c | 54 +++++++++-----------
- 1 file changed, 25 insertions(+), 29 deletions(-)
-
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index 692408886933..8e1c0132e8c9 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -1145,6 +1145,9 @@ static const struct platform_profile_ops dytc_profile_ops = {
- 
- static int ideapad_dytc_profile_init(struct ideapad_private *priv)
- {
-+	struct device *dev = &priv->platform_device->dev;
-+	struct ideapad_dytc_priv *dytc;
-+	void *devres_group;
- 	int err, dytc_version;
- 	unsigned long output;
- 
-@@ -1176,47 +1179,43 @@ static int ideapad_dytc_profile_init(struct ideapad_private *priv)
- 		return -ENODEV;
- 	}
- 
--	priv->dytc = kzalloc_obj(*priv->dytc);
--	if (!priv->dytc)
-+	devres_group = devres_open_group(dev, NULL, GFP_KERNEL);
-+	if (!devres_group)
- 		return -ENOMEM;
- 
--	mutex_init(&priv->dytc->mutex);
-+	dytc = devm_kzalloc_obj(dev, *dytc);
-+	if (!dytc) {
-+		err = -ENOMEM;
-+		goto err_release;
-+	}
-+
-+	err = devm_mutex_init(dev, &dytc->mutex);
-+	if (err)
-+		goto err_release;
- 
--	priv->dytc->priv = priv;
-+	dytc->priv = priv;
- 
- 	/* Create platform_profile structure and register */
--	priv->dytc->ppdev = devm_platform_profile_register(&priv->platform_device->dev,
--							   "ideapad-laptop", priv->dytc,
--							   &dytc_profile_ops);
--	if (IS_ERR(priv->dytc->ppdev)) {
--		err = PTR_ERR(priv->dytc->ppdev);
--		goto pp_reg_failed;
-+	dytc->ppdev = devm_platform_profile_register(dev, "ideapad-laptop",
-+						     dytc, &dytc_profile_ops);
-+	if (IS_ERR(dytc->ppdev)) {
-+		err = PTR_ERR(dytc->ppdev);
-+		goto err_release;
- 	}
- 
-+	devres_remove_group(dev, devres_group);
-+	priv->dytc = dytc;
-+
- 	/* Ensure initial values are correct */
- 	dytc_profile_refresh(priv);
- 
- 	return 0;
- 
--pp_reg_failed:
--	mutex_destroy(&priv->dytc->mutex);
--	kfree(priv->dytc);
--	priv->dytc = NULL;
--
-+err_release:
-+	devres_release_group(dev, devres_group);
- 	return err;
- }
- 
--static void ideapad_dytc_profile_exit(struct ideapad_private *priv)
--{
--	if (!priv->dytc)
--		return;
--
--	mutex_destroy(&priv->dytc->mutex);
--	kfree(priv->dytc);
--
--	priv->dytc = NULL;
--}
--
- /*
-  * Rfkill
-  */
-@@ -2491,8 +2490,6 @@ static int ideapad_acpi_add(struct platform_device *pdev)
- 	ideapad_backlight_exit(priv);
- 
- backlight_failed:
--	ideapad_dytc_profile_exit(priv);
--
- 	for (i = 0; i < IDEAPAD_RFKILL_DEV_NUM; i++)
- 		ideapad_unregister_rfkill(priv, i);
- 
-@@ -2520,7 +2517,6 @@ static void ideapad_acpi_remove(struct platform_device *pdev)
- 				   ideapad_acpi_notify);
- 
- 	ideapad_backlight_exit(priv);
--	ideapad_dytc_profile_exit(priv);
- 
- 	for (i = 0; i < IDEAPAD_RFKILL_DEV_NUM; i++)
- 		ideapad_unregister_rfkill(priv, i);
--- 
-2.98.0
-
+--=20
+Best Regards
+ GUO Ren
