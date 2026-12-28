@@ -1,57 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798438782;
-	b=dNyVjGfoSNNOZ5JfJES4ZmuLd422Yj6vOvFkgOahtI1jgiHI/n2+QWwUV39f7A2y/C8H
-	 xAoMg2RhM8yrQgIMPcqwCXPhzF9xD4zpu6SH5oljDb2N3erwMoL3+ljNtFpeS0ZxNVpLJ
-	 e1a/A+AFgHVJxSOcMW7fDQgDxOtXuV5V+pVVjKv7w1OkWUM3enhwpwDua9/qroClGK6zF
-	 n1R+ZCboQKgwd2pudinPqFxsq2I8SlSltvRLUOpFQVXTUwCw8raktarpkeFtd+VgR98RO
-	 TJs6gHbJe6SgIc4FFzT2BZwkM8xDJgsx99lwPFGcyEaSBoH5xtolagb0zNCZNN5Np5Q==
+	t=1798438799;
+	b=fJTtKUl1pShQ4F0xDJfkg9/ISsyiZQpKCuWHT5G15WzssAeo7VIEvn+peInw5IROUps9
+	 A52K7EKS336yUPyAXKaC0UvdXemXp0PcQLyYP7xXR0aG1A168Oozv/zbyjqLR7ATfc5SQ
+	 MG8LRKFKkX+ZtGoEqBKoX96zjOVKiMOWFXzAXv4SljB9q3kmZfQ11ljarCD0z7Z1xfVLT
+	 MG27NRCtNn5PWFn8538zubuQzryrXCIPzce4U4GoVQSMFSytWz6THzv7aYpWlWEwNU6FM
+	 tm/HHtdWfWBXaCcqcGeHkduXMCEZPY1C7zQKrMTGaA0Pi52LbkPsG3CqsF7ila9JytA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798438782;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BEawggdjOLlcTE8M6DjYZPrPc0ZsWsqAsMYwdo3NDfE=;
-	b=E/aB/pitsaggDvnBiK/golNaFgnwRuy4Xq6MmFOXMBbPjKB5o8PUtnG+T+e5U9hpDepd
-	 NH0jUmD7P1YXzwdO0fsPPuzd/RhVceeTooH/QRMUWEpOs/YXN1IBxnvFghFzbjRJNoYQx
-	 8FTWFSjOUWj+0W/FyW/UimD60skWyypAHuXLrHZhbJ4PHM9b9I2F9Sb/xj2Vfyze580uk
-	 vY2o+VwLMFgQr+BadpAXIdk/HVd0AupWBVMzMYJ7vPas244IjD8uZ2+GDXsnwqOLA+Vly
-	 2k7LO2/l+ilT1MbuslVgr4pz9pzplMw75gaJSo3WMFpRhFVkRmH4LhEOGTiB1Nmsevw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798438799;
+	h=Received:DKIM-Signature:Date:To:Cc:From:Message-Id:Subject;
+	bh=tqpZY0jsJbyVzJ0PKh9gTBdB9B8cpe9U4OMiFtrO5yU=;
+	b=RZQkQ2zR86qJBT8lx0FWwf4Zrjb2ztIgccQVxIU3r25ldhen7AXOjQVmVGhYXt6hwDuP
+	 DFQbGUdqH0ebx6GwL1eRsj71vcvZZRdrkYvK1VUbRQ7OHaffGUrv/XYN3uMZa7A/YRJrI
+	 8tQvSu8y/1pE04llXjZ6E7QmjgKbbpI1QtzQQDGXvMkjhSQnDYsQOhccFeOFvOCmFd9x1
+	 OsHqvNYio5hcOwz+ro/XFy0SjQTDWE8xQhJBV74UllOWwu82u9YkBja/F7Q5MiwLN+Pd9
+	 Y/bUsDzsug02Zb8SV7iROiwdH7Gg13Bp6OThdZ51r/BNP5c/lBxL6WTdZqYQmrgU6QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyRM8Hc5;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uPijnI3D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8259D606A68D;
-	Mon, 28 Dec 2026 06:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A3F6606A682;
+	Mon, 28 Dec 2026 06:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oyRM8Hc5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8296D1F000DA;
-	Mon, 28 Dec 2026 06:19:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798438782;
-	bh=BEawggdjOLlcTE8M6DjYZPrPc0ZsWsqAsMYwdo3NDfE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oyRM8Hc5Ywe8NeP1SEyEAjiV9rzR1xTfnwIhTyeHndB19hnPSK5/ejeWPU6qGEKXy
-	 smi4gbar481cdpi+Ps3dnkHkKsQ36FKF99fSpYEo07bOsSi3IkX1iUZ8rWVS7N2Ozc
-	 QoOBBLYRHqgt5k9xIkVbU6uxVJVe8yDG2kb/cLunnIhIHeHGRcSOUzTgBW8vhvtfjl
-	 veVDRHDpsrd24d3+yhiAIQv5APrrPtECcBA2+ySK8WMbSue4VI0k2E4fNna7h1QBTI
-	 uQaOpCdh+PZiA8Kycan3jZXr5YstqXp04hPDj1I3aeSXAkDhpfkOv5BwF/K7QCVGvr
-	 4yH1xtzOikTzw==
-Date: Mon, 28 Dec 2026 07:19:36 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Robert Marko <robimarko@gmail.com>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, ilia.lin@kernel.org, 
-	rafael@kernel.org, viresh.kumar@linaro.org, zhongqiu.han@oss.qualcomm.com, 
-	ulfh@kernel.org, lgirdwood@gmail.com, broonie@kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-pm@vger.kernel.org, Julius Bairaktaris <julius@bairaktaris.de>
-Subject: Re: [PATCH v4 1/7] dt-bindings: power: document Qualcomm CPRv4
-Message-ID: <20261228-huge-potoo-of-pluck-8e93af@quoll>
-References: <20261224164554.970498-1-robimarko@gmail.com>
- <20261224164554.970498-2-robimarko@gmail.com>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uPijnI3D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 032321F000DD;
+	Mon, 28 Dec 2026 06:19:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798438799;
+	bh=tqpZY0jsJbyVzJ0PKh9gTBdB9B8cpe9U4OMiFtrO5yU=;
+	h=Date:To:Cc:From:Subject;
+	b=uPijnI3DyiUgwfRZU1CbMUyd6tlL940KbhitLpnOQGefRaZTTnDj76sllEwcpVGaD
+	 sJuCSy+4XE5qPWtclVboDRlTtDm5WG9EmIyVbrQGHzClyZ0w8o0hIqDE4lj8wQjVA2
+	 mlUqJe1ZcBZ9LqIgCQDOoNb2TFm71OEcH+Mf5fQc=
+Date: Sun, 27 Dec 2026 22:19:58 -0800
+To: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
+ Matthew Wilcox <willy@infradead.org>
+From: Andrew Morton <akpm@linux-foundation.org>
+Message-Id: <503805ea3c6d40ad98477e440b5cb446.1@linux-foundation.org>
+Subject: [PATCH 1/2] radix tree test suite: check that XArray nodes are unlinked before they are freed
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,64 +51,106 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261224164554.970498-2-robimarko@gmail.com>
 
-On Thu, Dec 24, 2026 at 05:44:32PM +0100, Robert Marko wrote:
-> Document the Qualcomm CPRv4 voltage controller and APSS power domain.
-> Describe the IPQ8074 calibration fuses, including the speed bin and fusing
-> revision, and the APCS array power mux control. Describe the optional TCSR
-> register that reports the firmware-selected CPR mode.
-> 
-> Co-developed-by: Julius Bairaktaris <julius@bairaktaris.de>
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-> Signed-off-by: Robert Marko <robimarko@gmail.com>
-> ---
-> Changes in v4
-> - List clocks before interrupts in the example.
+Check that xas_delete_node() removes a node from its parent's slot, or
+from xa_head, before it passes the node to call_rcu().  Otherwise an RCU
+walker which starts after the grace period has begun can still reach the
+node and use it after it has been freed.
 
-<form letter>
-This is a friendly reminder during the review process.
+The check is in the userspace build only: xarray-shared.c wraps the
+call_rcu() in lib/xarray.c and counts nodes which are still reachable from
+the array under test when they are queued.  Erasing the only entry of a
+two-level array frees a leaf node and then the root node.
 
-It looks like you received a tag and forgot to add it.
+This test fails until "xarray: clear the parent slot before freeing the
+node" is applied: both nodes are still linked when they are queued.
 
-If you do not know the process, here is a short explanation:
-Please add Acked-by/Reviewed-by/Tested-by tags when posting new
-versions of patchset, under or above your Signed-off-by tag, unless
-patch changed significantly (e.g. new properties added to the DT
-bindings). Tag is "received", when provided in a message replied to you
-on the mailing list. Tools like b4 can help here. However, there's no
-need to repost patches *only* to add the tags. The upstream maintainer
-will do that for tags received on the version they apply.
+Link: https://lore.kernel.org/20261212150802.177832-1-malhyuk97@gmail.com
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Matthew Wilcox <willy@infradead.org>
+Cc: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
+---
+Tested with tools/testing/radix-tree's xarray program: without the fix
+check_free_unlinked() sees two linked frees and fails, with only the
+leaf or only the root half of the fix it sees one, and with the fix it
+sees none and the whole suite passes.
 
-Please read:
-https://elixir.bootlin.com/linux/v6.12-rc3/source/Documentation/process/submitting-patches.rst#L577
+ tools/testing/radix-tree/xarray.c    |   17 ++++++++++++++++
+ tools/testing/shared/xarray-shared.c |   26 +++++++++++++++++++++++++
+ tools/testing/shared/xarray-shared.h |    4 +++
+ 3 files changed, 47 insertions(+)
 
-If a tag was not added on purpose, please state in the patch changelog
-or cover letter why and what changed.
-</form letter>
-
-> 
-> Changes in v3
-> - Set #power-domain-cells to zero for the single APSS domain.
-> - List clocks before interrupts in the schema and group the
->   Qualcomm-specific properties at the end.
-> 
-> Changes in v2
-> - Document the speed bin and fusing revision cells and the optional
->   qcom,cpr-mode register in TCSR.
-> 
-> v3 https://lore.kernel.org/r/20261223203117.1652562-2-robimarko@gmail.com
-> v2 https://lore.kernel.org/r/20261222191825.1086039-2-robimarko@gmail.com
-> 
->  .../bindings/power/avs/qcom,cpr4.yaml         | 148 ++++++++++++++++++
->  1 file changed, 148 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
+--- a/tools/testing/radix-tree/xarray.c~radix-tree-test-suite-check-that-xarray-nodes-are-unlinked-before-they-are-freed
++++ a/tools/testing/radix-tree/xarray.c
+@@ -10,8 +10,25 @@
+ #undef XA_DEBUG
+ #include "../../../lib/test_xarray.c"
+ 
++/*
++ * Erasing the only entry frees a leaf node and then the root node; both
++ * must be unlinked before they are freed.
++ */
++static void check_free_unlinked(void)
++{
++	DEFINE_XARRAY(xa);
++
++	xa_store(&xa, XA_CHUNK_SIZE, xa_mk_value(0), GFP_KERNEL);
++	xa_linked_frees = 0;
++	xa_check_unlinked = &xa;
++	xa_erase(&xa, XA_CHUNK_SIZE);
++	xa_check_unlinked = NULL;
++	XA_BUG_ON(&xa, xa_linked_frees);
++}
++
+ void xarray_tests(void)
+ {
++	check_free_unlinked();
+ 	xarray_checks();
+ 	xarray_exit();
+ }
+--- a/tools/testing/shared/xarray-shared.c~radix-tree-test-suite-check-that-xarray-nodes-are-unlinked-before-they-are-freed
++++ a/tools/testing/shared/xarray-shared.c
+@@ -1,5 +1,31 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+ #include "xarray-shared.h"
++#include <linux/radix-tree.h>
++
++struct xarray *xa_check_unlinked;
++unsigned int xa_linked_frees;
++
++/*
++ * An RCU walker which starts after the grace period has begun can still
++ * find a node which is reachable from xa_head, so count those.
++ */
++static void xa_check_call_rcu(struct rcu_head *head,
++		void (*func)(struct rcu_head *head))
++{
++	struct xa_node *node = container_of(head, struct xa_node, rcu_head);
++	struct xa_node *parent;
++
++	while (xa_check_unlinked && (parent = node->parent) &&
++	       parent->slots[node->offset] == xa_mk_node(node))
++		node = parent;
++	if (xa_check_unlinked && !node->parent &&
++	    xa_check_unlinked->xa_head == xa_mk_node(node))
++		xa_linked_frees++;
++	trace_call_rcu(head, func);
++}
++
++#undef call_rcu
++#define call_rcu(x, y) xa_check_call_rcu(x, y)
+ 
+ #include "../../../lib/xarray.c"
+--- a/tools/testing/shared/xarray-shared.h~radix-tree-test-suite-check-that-xarray-nodes-are-unlinked-before-they-are-freed
++++ a/tools/testing/shared/xarray-shared.h
+@@ -5,4 +5,8 @@
+ #define XA_DEBUG
+ #include "shared.h"
+ 
++struct xarray;
++extern struct xarray *xa_check_unlinked;
++extern unsigned int xa_linked_frees;
++
+ #endif /* __XARRAY_SHARED_H__ */
+_
