@@ -1,69 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798510927;
-	b=4Ds/qQgGVGngF96FQQ4IwDqIERvRtYKhJWZsTx7jK50hAGQE3Zl5TP+eEsyKrwCyhbG5
-	 8t3d8HJWzbUv2t6zNygbiASXHjScVGkV9N56L0DaBw33qeEIj25PQL3dYBhME0Qtwy5UF
-	 gqIMaLIEG9lJ2jr2VYs99S5unUxCHAHX7crHw9X+q0SXI+Fl6LkNxiP5H24t8u4nqG4w0
-	 UJskOLb6ciyGFIJ1da3/TDnFUpHh/lTQ6ZJfJehEvJrTr+hVlL0ucQy6Ud/DBw83hQv0i
-	 juGWPxLLQK5U7SxQ4gPRT3amCsSCGbPEYe7HEIyYP67z1/pEqXLxaPbeLK0oj2R94ww==
+	t=1798511051;
+	b=cFv4we/FAZ+fTe1km2lKAwHp5yW3cwf55MV0eNorQ7eK15WbGNbiUmWQwUwg2baiEUA6
+	 pL0BTVFHc8DW/gIrf8m+S3o0luZDLSQmcJ7vmSe0l2T2b6HpW+Iaa0j6zAUP1f9fNN0HU
+	 JvOmf73ReiZAINqHfNi3E0/FKxYu2xszd5N0PaxHqkUNbl0jIm6lJldCSA8nbjTPaEidw
+	 nhzywKBDr9hupm0JzduudgdIAf7sREM0jTGI216jUmgZUjHcnAeyhfXUNgfs1LOLKrY6G
+	 woUmgHB4WeuoJtB0PvFr4wucCZh70aAhw0Wo46CBUn8Ga+z95qOUxkrQsfSpyjlcwbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798510927;
-	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
-	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
-	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=V/kBi++WAVKyyBVDPhmjIi33e4hAMHV/CmqCL+yDJqU=;
-	b=Gj/+jkiraTwcHfLCpLdslrdUKuObfSJnTtoEgEIxwg9V9zL1sRUpCjSwF65UtjlehvKW
-	 FShvXxUBHkliaw0J5n64KvfN3fjCWKPtSRFJp+Py4eDRDOAHlQiq16gOVP0w7Bx8iA/r/
-	 /czYgcMM5ESjtC1lS8iKJUbtBNthHtzZQ5oVBQzd0uYQIo1WyDhMugOrl/YR3LHf120EW
-	 3InywFxAxsTMTtkVrkTaFQ+xdIubySaQlKaGGKPBaWBOaCe7Scf2FlJCI1D1UFbMszGnQ
-	 cblyw91+aedRKrVKw6Mqq1VZ7WvdzTmT3GHl6TeUJxwrS7QnIK0YtRpCtS2dVaM+piQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798511051;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:CC:
+	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Originating-IP:X-ClientProxiedBy;
+	bh=7dMzS4jS5mSuqVAj46c0qhWywAI3g4fau6kYyrlZ0Cc=;
+	b=AGptF9hSQB61eMASe2O1X9MCd8ygDjRcCyqsEJd5hvfOdviIQjbq2XeZPOB3vyN8tV5p
+	 gKJaSKLb7UWn4rGQZAP1a/bHlrmFmxGNcttsFgzyxiZE8eygNn+KCGCMpSpq9lXXXXcLt
+	 rIDAfmypl31UWYIxz5iNAqgnkYHoR27trMYr+ZmVhgaIJ66B11xr17N6B7JW6XCdNhD1/
+	 evt1LCJ3jYQpfqueWiA1lsAVgLVSJxUn517JDcNZwoXa2wArDsXC0WU8jA8VBKc7P6vCY
+	 1+tM7hQu7ClvZIXYB7DT7pwHkY+0WTXSYZJ/f5TFUAB1lTRuzoXJ6ufaeLR/6zvcIpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eswincomputing.com;
-	spf=pass smtp.mailfrom=eswincomputing.com;
-	dkim=pass header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=TqFCuer8;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3963E606A31F;
-	Tue, 29 Dec 2026 02:22:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3963E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eswincomputing.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eswincomputing.com
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ffwC6r29;
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B243606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 02:24:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B243606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=eswincomputing.com header.i=@eswincomputing.com header.a=rsa-sha256 header.s=dkim header.b=TqFCuer8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=eswincomputing.com; s=dkim; h=Received:Date:From:To:Cc:Subject:
-	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Message-ID; bh=V/kBi++WAVKyyBVDPhmjIi33e4hAMHV/CmqC
-	L+yDJqU=; b=TqFCuer8uxLuOnRcG4ioAb4BEdXWjKRcP8h0lfr2AhoiOiM4TtiJ
-	bT5ChIaOlhwKle6HbZxxCEPGxBd/hizbG3doeDNqbgZT9yDRORid8Jms6rAa634b
-	COLiucTLV60jt+jEOFIv+EKTDT8Ikh3Jy0tCzcDMKnYTgx8YmqKNm3A=
-Received: from dongxuyang$eswincomputing.com ( [10.12.112.113] ) by
- ajax-webmail-app2 (Coremail) ; Tue, 29 Dec 2026 10:21:46 +0800 (GMT+08:00)
-Date: Tue, 29 Dec 2026 10:21:46 +0800 (GMT+08:00)
-X-CM-HeaderCharset: UTF-8
-From: "Xuyang Dong" <dongxuyang@eswincomputing.com>
-To: "Krzysztof Kozlowski" <krzk@kernel.org>, ukleinek@kernel.org
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	ben-linux@fluff.org, p.zabel@pengutronix.de,
-	linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, ben.dooks@codethink.co.uk,
-	ningyu@eswincomputing.com, linmin@eswincomputing.com,
-	xuxiang@eswincomputing.com, wangguosheng@eswincomputing.com,
-	pinkesh.vaghela@einfochips.com
-Subject: Re: Re: [PATCH v15 3/8] dt-bindings: pwm: dwc: Rename
- snps,pwm-number to npwm
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version 2024.2-cmXT6 build
- 20241203(6b039d88) Copyright (c) 2002-2026 www.mailtech.cn
- mispb-72143050-eaf5-4703-89e0-86624513b4ce-eswincomputing.com
-In-Reply-To: <20261225-smart-shaggy-otter-611cea@quoll>
-References: <20261225094204.281-1-dongxuyang@eswincomputing.com>
- <20261225094310.335-1-dongxuyang@eswincomputing.com>
- <20261225-smart-shaggy-otter-611cea@quoll>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset=UTF-8
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ffwC6r29
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=7dMzS4jS5mSuqVAj46c0qhWywAI3g4fau6kYyrlZ0Cc=;
+	b=ffwC6r29f4RMIQ4OoMfbqn+9G3A4WyWj35iVj72USMsEzotXJMz5OeAhha1slP2wIiLuIlbJl
+	RiFZZmpaP7fW3QvNTDF6rNN42DgkcVdYpg8P60y5+ytYjdUOr4l3zsfHRfLxXACFVY5Ybkz1VNk
+	e9y1DKgaUp0GLpL3/Q6kg8c=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jyxmW3XQdzpTKc;
+	Tue, 29 Dec 2026 10:22:03 +0800 (CST)
+Received: from whupemk200005.china.huawei.com (unknown [7.152.185.164])
+	by mail.maildlp.com (Postfix) with ESMTPS id DB1AB40561;
+	Tue, 29 Dec 2026 10:24:05 +0800 (CST)
+Received: from [10.67.109.234] (10.67.109.234) by
+ whupemk200005.china.huawei.com (7.152.185.164) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 29 Dec 2026 10:24:04 +0800
+Message-ID: <73fa59e2-16b2-4273-acba-eafe90392805@huawei.com>
+Date: Tue, 29 Dec 2026 10:24:03 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,30 +62,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <43365f1d.bb8.1a2bf9a8b33.Coremail.dongxuyang@eswincomputing.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID:TQJkCgA38xw6GTNrK5EGAA--.3077W
-X-CM-SenderInfo: pgrqw5xx1d0w46hv4xpqfrz1xxwl0woofrz/1tbiAQEQAmsyjz8M7
-	AABsa
-X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
-	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
-	daVFxhVjvjDU=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] sched/cache: Avoid redundant per-CPU initialization in
+ mm_init_sched()
+Content-Language: en-US
+To: James Sawyer <jamessawyer@outlook.com>, Qing Wang <wangqing7171@gmail.com>
+CC: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
+	<vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel
+ Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek
+ Nayak <kprateek.nayak@amd.com>, Tim Chen <tim.c.chen@linux.intel.com>, Chen
+ Yu <yu.c.chen@intel.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+References: <20261224101608.292973-1-wangqing7171@gmail.com>
+From: Luo Gengkun <luogengkun2@huawei.com>
+In-Reply-To: <20261224101608.292973-1-wangqing7171@gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ whupemk200005.china.huawei.com (7.152.185.164)
 
-PiA+IAo+ID4gVGhlIG51bWJlciBvZiBQV00gY2hhbm5lbHMgcHJvdmlkZWQgYnkgYSBjb250cm9s
-bGVyIGlzIGEgZ2VuZXJpYwo+ID4gcHJvcGVydHksIHNvIHVzZSB0aGUgZ2VuZXJpYyBuYW1lIG5w
-d20gKHdoaWNoIGFsc28gbWF0Y2hlcyB0aGUgbmFtZQo+IAo+IFRoYXQncyBwb29yIGV4cGxhbmF0
-aW9uLiBJZiBpdCBpcyBnZW5lcmljLCBwcm92aWRlIGEgcHJvb2YsIHNvIHRoaXMgaGFzCj4gdG8g
-YmUgY29tbW9uIHNjaGVtYSBhbmQgeW91IG5lZWQgbXVsdGlwbGUgdXNlcnMuCj4gCj4gT1RPSCwg
-dGhpcyBpcyBub3QgZXZlbiBuZWVkZWQgYXMgc2hvdWxkIGJlIGV4cHJlc3NlZCBieSBjb21wYXRp
-YmxlLgo+IAoKSGkgS3J6eXN6dG9mLAoKVGhhbmtzLiBJIHdpbGwgZHJvcCB0aGlzIHBhdGNoLiBG
-b3IgZXN3aW4sZWljNzcwMC1wd20gdGhlIG51bWJlciBvZgpjaGFubmVscyB3aWxsIGJlIGltcGxp
-ZWQgYnkgdGhlIGNvbXBhdGlibGUuCgpJIHBsYW4gdG8gbGVhdmUgc25wcyxwd20tbnVtYmVyIHVu
-Y2hhbmdlZC4gSXMgdGhhdCBmaW5lLCBhbmQgc2hvdWxkIEkKYWRkICJzbnBzLHB3bS1udW1iZXI6
-IGZhbHNlIiBmb3IgZXN3aW4sZWljNzcwMC1wd20gaW4gcGF0Y2ggMj8gSWYgc28sCm1heSBJIGtl
-ZXAgeW91ciBSZXZpZXdlZC1ieSBvbiBpdD8KClV3ZSwgdGhlIHJlbmFtZSB0byBucHdtIHlvdSBz
-dWdnZXN0ZWQgaW4gdjE0IFsxXSBpcyBkcm9wcGVkIGZvciB0aGUKYWJvdmUgcmVhc29uLiBZb3Vy
-IG90aGVyIHBvaW50IGZyb20gdjE0IGlzIGtlcHQ6IHRoZSBjaGFubmVsIGNvdW50IGlzCmRldGVy
-bWluZWQgYmVmb3JlIGRldm1fcHdtY2hpcF9hbGxvYygpIGFuZCB0aGUgZHJpdmVyIG5vIGxvbmdl
-cgptb2RpZmllcyBjaGlwLT5ucHdtLgoKWzFdwqBodHRwczovL2xvcmUua2VybmVsLm9yZy9hbGwv
-YXhHaHMxNEgycnF4NVhlZEBtb25vY2Vyb3MvwqAKCkJlc3QgcmVnYXJkcywKWHV5YW5nIERvbmcK
 
+
+On 2026/12/24 18:16, Qing Wang wrote:
+> The per-CPU allocator already clears every sched_cache_time slot.
+> mm_init_sched() then walks all possible CPUs again to zero runtime
+> and copy each runqueue's epoch, even for a short-lived mm that will
+> only run on one CPU.
+> 
+> Remove the redundant per-CPU initialization loop. Both
+> account_mm_sched() and fraction_mm_sched() call __update_mm_sched()
+> under cpu_epoch_lock before adding to or reading runtime. The first
+> update advances the slot to the current runqueue epoch, and decaying
+> a zero runtime still gives zero.
+> 
+> The benefit grew with the number of possible CPUs. Tests ran in x86-64
+> QEMU TCG with four CPUs online and cache-aware scheduling enabled.
+> Timings exclude child exit and reaping. Each column shows the median
+> of eight paired runs.
+> 
+> Possible CPUs  Operation    Base p50 (us)  Patched p50 (us)   Diff (%)
+>              4  fork                247.21            250.68     +1.00%
+>              4  exec                443.63            441.36     -0.70%
+>              4  fork + exec         818.78            813.11     -0.12%
+>             64  fork                308.21            290.27     -4.81%
+>             64  exec                505.50            482.98     -4.12%
+>             64  fork + exec         955.47            903.55     -5.27%
+>            192  fork                396.18            350.01    -11.48%
+>            192  exec                619.77            558.05     -9.89%
+>            192  fork + exec        1192.64           1069.26     -9.81%
+> 
+> Bare-metal measurements are not yet available but would give a better
+> estimate of the real-world performance gains.
+> 
+> Signed-off-by: Qing Wang <wangqing7171@gmail.com>
+> ---
+>   kernel/sched/fair.c | 23 ++++++++++-------------
+>   1 file changed, 10 insertions(+), 13 deletions(-)
+> 
+> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> index da0d9e19c457..40a151f09edf 100644
+> --- a/kernel/sched/fair.c
+> +++ b/kernel/sched/fair.c
+> @@ -1603,8 +1603,7 @@ int mm_init_sched(struct mm_struct *mm,
+>   		  struct sched_cache_time __percpu *_pcpu_sched)
+>   {
+>   	struct sched_cache_group *grp;
+> -	unsigned long epoch = 0;
+> -	int i;
+> +	int cpu;
+>   
+>   	grp = kzalloc_obj(*grp);
+>   	if (!grp) {
+> @@ -1613,18 +1612,16 @@ int mm_init_sched(struct mm_struct *mm,
+>   		return -ENOMEM;
+>   	}
+>   
+> -	for_each_possible_cpu(i) {
+> -		struct sched_cache_time *pcpu_sched = per_cpu_ptr(_pcpu_sched, i);
+> -		struct rq *rq = cpu_rq(i);
+> -
+> -		pcpu_sched->runtime = 0;
+> -		/* a slightly stale cpu epoch is acceptible */
+> -		pcpu_sched->epoch = rq->cpu_epoch;
+> -		epoch = rq->cpu_epoch;
+> -	}
+> -
+> +	/*
+> +	 * No need to initialize _pcpu_sched here. The per-CPU allocator
+> +	 * zeroes runtime, and __update_mm_sched() synchronizes the epoch
+> +	 * before use. Decaying a zero runtime still yields zero.
+> +	 *
+> +	 * Keep using the last possible CPU's epoch for grp->epoch.
+> +	 */
+> +	cpu = cpumask_last(cpu_possible_mask);
+>   	raw_spin_lock_init(&grp->lock);
+> -	grp->epoch = epoch;
+> +	grp->epoch = READ_ONCE(cpu_rq(cpu)->cpu_epoch);
+
+Hi Qing,
+
+Using the last possible CPU's epoch for grp->epoch doesn't seem very
+meaningful here. Would it be better to just use raw_smp_processor_id()
+instead?
+
+grp->epoch = READ_ONCE(cpu_rq(raw_smp_processor_id())->cpu_epoch);
+
+Thanks,
+Gengkun
+
+>   	grp->cpu = -1;
+>   	grp->next_scan = jiffies;
+>   	grp->nr_running_avg = 0;
