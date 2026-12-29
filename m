@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798575666;
-	b=sodY2cwcl28D/EFqbTCx5Pxm72H0vSVVxBxwb0bTetP75Cvt8KwTtvqzRz3Dn5J8/M4L
-	 QXsq9sTyxxKQdCfYHr5P92tqjPBJomr5+d0N34M3vAVqNOGKbFhm5H5UfCnp/FHtUm2GW
-	 AXpuI3XVcHzHK3twEv6mRB0JzrT6zmFRd/tkEkVR7BQaB8uIRTAaa8qlfcsOM5yZiApO4
-	 EmuNcwix64nllj8yzINE9qsiLPaRBbv6QsVJWBf0UvuwJ4PmURdF+dwB50DJRuOkZZmaQ
-	 4W1p9UDr3AdcEIsnPxPWuUESnLV7sVDlcY5z6lj0v9cu+CPtBH/tAGf61tGgaZh0RlA==
+	t=1798575667;
+	b=1R6UyAcOZFb0TYeIS/unnchfRJF3YZDXEYksOpEJs4q2Zt51mWVoqzJCJwmVzfVgVGdz
+	 miSKwj/YTSOnJKFhP5HXAIPaDv5hWSILpWKOwn/w3MA6kz3drQi+p+J9uAVceng0dWvHh
+	 NrUWO7GKIM6A+R6fJYyAKjRXWiinXrDGUlNwV93jkUYR0Qe9zgkgCv5eygpu8sZHUXaGW
+	 xMhGauTwt+NIQjC23BhaCzY3XIXMPUmh+C6C73ELj3mZJct1Dc/NnvQs5UF/u3aJpOlHt
+	 ddx3dCc6vU9ZvqrCJwYl1j94Q/bvrtX7FDOVKGnUvm5/cFcFlmvkCjzxsIzSgVHzafg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798575666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575667;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=H5XqMe4DE8NW/45O22BuOD+Xd4KVo9it6FezUS2tzSM=;
-	b=4fz3gWTOidQAU6XXOA6Bd+Xhf6yEtcyVH37Mr4Nfx1AulZWP2/aN8TBsYyGjWXQHkkmH
-	 iyFMaKqMf7d24zd57zHgCWh642MUOa1tDJDwSKhBn9qAfmKDaqln4ZzzpotLOBQ4YtvfY
-	 03TrHGpMlKvbpdq042G0z61K2cQqbD5gQmRIY08CoxiCRafrLjbhYtezbhDJIei2ZMsMz
-	 GAB64EJJ0J2AfGwhfBTxiST3etTlC6pMfaBHpeuzPFPi1E52orYCXoDTEEZ4KXRcA1Dpk
-	 cxTdvhsLRarhwuZTM+8kf2szkWU2kMkYtm8HRHhR8OgrMvNJqCI0/oc4i1wd1/bhj0w==
+	bh=MWK294giFY79I1IwWceKXp5NUNRW1MrMSUXSdVDW6f8=;
+	b=XNmIHe5J5sXBAK6UVAnPaugzn5t7JCE+mHisJAd0wiqNoyCrSdyJbTLSAc0KhU+GjJDL
+	 7gPai83IP6WGnx557WcX5qD4MPABkoQvPTgTq341PqTye3sK9JN5tHv28zQwcaS6cpRhL
+	 OEN/tFqKXcN0rxVp71E7JqQktKgQSykJeW1JOHq9WQXIISnhpOEg/lDVIH1hmNomRu+BQ
+	 RB61QpUP2mvvthMXhY2sVMoyl5JIXMgkcaequEx+zKnJSeVLji8dJyAv3thLbEjwga7OW
+	 m7OsfMErDE/aQLRrjM5PHNOjdjDd+CLhAGowNjXqikcvvy6U0mcg9XPeX0zh5NgWLkg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3Ym8hvr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wfz59CAI;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DD6606A69C;
-	Tue, 29 Dec 2026 20:21:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 236C260A2610
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:21:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m3Ym8hvr
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wfz59CAI
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798575666;
-	b=fvsgFfHSTZpFnnrLtNgTR+W/Ummjz7IL3xowy3l9saMKjuLW+98Mu/nBZ2NQyW9HMcQE
-	 WFyLCpSR9De8rYaooiUNZHlQlu4wb+kyh0H78UXEYqLfuTBrO+Ws+zTqiitgr+Y0t/etC
-	 MF5KHPtrKZYZUFZAHqmjQbFwJqp0HQKIdXUuVmXwrj7Y+P2yu4JocETFumkyixQucDA7e
-	 9bzgVUOXwXGeaXfEfr7TnD+jS9t4zed4Nk8pq50InBTSBYHVMRJuZrcOnb/tIrrulN8MN
-	 3zBSbLkOwlLXLuzrSg35ojkVLbjMijViUGV9p3v991Vmx5/RNp3VuD5yWKR7TobM6Qw==
+	b=1MendMlsZ6egF8mXQET3is7LQH0k3hONbwsf6V8rpxCy8GQzjVKYbpNNnjrShyZFliZV
+	 AATKC8RZyhGlJKYsWe2kkR3ecT7shE5JT/WrqRk9h6fqs3jMHHQNgy2nfDk5eckOrpWLz
+	 HICXxpRUOCQTYsmSNBl5ZutuieJqiNP6rMu2e6eopggfWTLxPP+/Jsjqnrbrw/udZ0FgW
+	 4duLb3GjTtoSeILeLZZeU8XFlPAZcaoCYBryEAnl6JhNB8N5souxTG9FKe57f+w5Vp8e6
+	 hzHnoeee0YBjp7hsTBy9/F1faOmESbnWRXnfvd6dQxcN2DYuwR5O6NkkSDu3WGLQz5g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798575666;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=H5XqMe4DE8NW/45O22BuOD+Xd4KVo9it6FezUS2tzSM=;
-	b=ErhnRLT7L46PDIKVvANaloVevrsp+goUZ+Nt8BORhi6DCFxGzFCOMOYQaTtYpf+ge/3S
-	 UOI5dRtq94RIkTwko6wMiD32IhZFLO18T+82GapLqKPg3KcUTBIw6q7DSj06UJIRCyzoW
-	 jP/3BIy54pEA3PT4/5t61+KesvxFURwXHvcZQTGSkfVrDYxkIOIVhZek3ZbDCJ9IeOVtl
-	 8sXJk3Y9oLuUkUfOrsU6fwmL1bAbk38b3m40mXuGYXGZMGIpVJYUv+0tFeYCho4mhZYGr
-	 ZP81J2OrUKcy64CivV9Hw2XTeEpaZ8iWbUvEfk7vTD12QKlWZTRxbl8ahnxAeXYy+Eg==
+	bh=MWK294giFY79I1IwWceKXp5NUNRW1MrMSUXSdVDW6f8=;
+	b=C/aFoLBn+Of2QBX2hEg/omh37iFRDlVjlutTifeTugEpsmA/ombQ8xDZyF0ZHsssxZWr
+	 x9Z/gcxgzSm8dZ7tLvsDAtDUgUD65a9STMTP6REZv526cNglMS4QSbFQ/IM+HpdbdtXdZ
+	 CpR4+8htUdNsEX95/kXZeeY53C10gfaVp8sHe+7ars/hAt4TRyz11RYYBZ+Q0MsLK32yv
+	 FT7dVQpPXLtVcLwUN5BNQVcz7JEtMV2ItD9gfY57scXvQTamUG9ITUysQhrTijPL4Lxzo
+	 879LpWKWrlznlTg8tFRoWX8cR3EhfJAp4v6rt3DkjUbGsGw6FM7fQPLFpJcXc0cac2g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BBEEE1F000DE;
-	Tue, 29 Dec 2026 20:21:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 45D961F000DA;
+	Tue, 29 Dec 2026 20:21:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798575666;
-	bh=H5XqMe4DE8NW/45O22BuOD+Xd4KVo9it6FezUS2tzSM=;
+	bh=MWK294giFY79I1IwWceKXp5NUNRW1MrMSUXSdVDW6f8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=m3Ym8hvrQm792607NBgeJ7Q9sUsPS7lmrkrRg1QivXw3K07qF1va2M5UkzLZAJd14
-	 kBWZ4m3csaJ/Alak8iGKq4yEj37FzYPEmNEn8Kn4z5YXD2ErSNMbdNg0RG/D+tX54I
-	 Uv/ER4DGOwHzPNdp3ZGZXVJtyZrbnjvqY56lrvFVwEVUPW0JCrgASijimZUOYKGK8B
-	 +fOrDQL8BmXz5EG/3ePYRpebO7YzKvvWR5ZmO5i5h5vi1qrE6GW8ZZegVPiIHLE8pd
-	 7hOPu4i5vpBfrJNYMSKwAPzBB5mug4dmGm3LJQQmZQt6YCmrjavk62lTMrl2P2Wnpm
-	 DjwNEjvDsNqig==
+	b=Wfz59CAIcvY4jHn9qnZ+z/fxhOUQxjuJjr9Lt84+Wg6pKYrtyNiHIu0Bhm4cy095I
+	 TzCUouoI8XfOHuIcgpqX9oG5W5z0p6lTzTQwhLlUPRNJkJQRmn3BIVTSpupjY4bJaP
+	 V5DzWI78xDLwxuAW2sS6MLXRSx6ZvrI/s+oB5fmei83R8Ync/8GlwKpV6o7hmwOKTn
+	 gW74snKr6bkIQR/E3DM1KNNyyX5P0K7DH7AybFiFFexuwSronWQQ96CnkaRH1FdoWj
+	 MA9dbcUQskiuHICDI78NYrTMwGZ2RZqmShWST9eidxrgY5KwcBNj6eaEPnxqJbBkZt
+	 INJpzALpQ+Hdg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3CE39588A0;
+	by lkml.kernel.org (Postfix) with ESMTP id C308B588A7;
 	Tue, 29 Dec 2026 20:21:05 +0000 (UTC)
 From: "David R. Hedges via B4 Relay" <devnull+linuxdev844.thelittleman.net@kernel.org>
-Date: Tue, 29 Dec 2026 14:20:13 -0600
-Subject: [PATCH v2 4/6] drm/nouveau/kms/nv50-: don't drive outputs at 0 bpc
+Date: Tue, 29 Dec 2026 14:20:15 -0600
+Subject: [PATCH v2 6/6] drm/nouveau: don't let an IRQ_HPD hide a plug or
+ unplug event
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-nouveau-dp-fixes-v2-4-bd8c7074ad9e@thelittleman.net>
+Message-Id: <20261229-nouveau-dp-fixes-v2-6-bd8c7074ad9e@thelittleman.net>
 References: <20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net>
 In-Reply-To: <20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net>
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
@@ -93,14 +94,14 @@ To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
  Dave Airlie <airlied@redhat.com>, Ben Skeggs <bskeggs@nvidia.com>, 
  Lyude Paul <lyude.paul@maintainer.cc>
 Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, 
  "David R. Hedges" <linuxdev844@thelittleman.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798575663; l=3520;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798575663; l=1699;
  i=linuxdev844@thelittleman.net; s=20261103; h=from:subject:message-id;
- bh=PRKZnnDeDSN5+8wRGRnsFHHifgTOcsiSHgH1e/zeIRU=;
- b=jYngnOvzHdkopa0Ng3uP0tRAKwVdK1X4H8W/HHKcNczZWJ2nA9CdagIYRHsE6MNpP1xFO5/hv
- ToqSnum408xD5liBToau66sZNItTXj8upGIDY9VnKFIaHXkvFOh9zkR
+ bh=A8Jst0C8QSh7wXwIc5mFaKN1gOdl0zOqN3NnLypUuK0=;
+ b=GX3Su1m6aImKoUTogGcI67CiX1x3D8dYnXU6cxXviU1Ty4xV/rj7YFLM6fYFMSzQeNYudLraH
+ FOXHhptgHgwCTPkSCP28/rGrP4moeN8zPPb2dYEKDBOJyb6IPatdVvU
 X-Developer-Key: i=linuxdev844@thelittleman.net; a=ed25519;
  pk=Cynzuei/w0GLdh3LuNJdvH7aaszLrHSxY5UyujS7l+g=
 X-Endpoint-Received: by B4 Relay for linuxdev844@thelittleman.net/20261103
@@ -111,88 +112,42 @@ Content-Transfer-Encoding: 7bit
 
 From: "David R. Hedges" <linuxdev844@thelittleman.net>
 
-->detect() replaces the connector's EDID on every probe, which resets
-display_info.bpc, and leaves it at 0 if the EDID doesn't give a colour
-depth or couldn't be read.  A default is only filled back in by
-nouveau_connector_detect_depth(), from ->get_modes(), so if userspace
-commits a modeset after a probe from the HPD worker and before it next
-fetches the mode list, nv50_outp_atomic_check() sets or.bpc to 0.
+nouveau_dp_irq() passes an IRQ_HPD to the HPD worker as
+NVIF_CONN_EVENT_V0_IRQ, adding NVIF_CONN_EVENT_V0_PLUG when the sink
+count has changed, or NVIF_CONN_EVENT_V0_UNPLUG when servicing an MST
+hub fails.  A real plug or unplug can also be pending in the same bits
+by the time the worker runs.  nouveau_display_hpd_work() skips
+connector detection for anything with the IRQ bit set, though, as long
+as nouveau_dp_link_check() reports the link as fine, which it does
+whenever there's no trained link to look at, so those plug and unplug
+events are dropped.
 
-For DP, nouveau_dp_train() then computes a minimum link rate of 0, and
-nv50_sor_dp_watermark_sst() computes 0 symbols per line and fires
+Only take the link check shortcut for an IRQ_HPD on its own.
 
-  WARNING: drivers/gpu/drm/nouveau/dispnv50/disp.c:1678 at nv50_sor_dp_watermark_sst.isra.0+0x2ab/0x2c0 [nouveau]
-
-This was seen on a GA102 right after "DDC responded, but no EDID for
-DP-3" from the HPD worker, while replugging a DP monitor.
-
-Fall back to the defaults nouveau_connector_detect_depth() starts from
-when the connector doesn't provide a value: 6 bpc for eDP and LVDS
-panels and 8 bpc for everything else.  On LVDS, 6 bpc leaves the choice
-between 18 and 24 bits to the VBIOS straps, as 0 did.  Do the same in
-nv50_msto_atomic_check(), which takes or.bpc from the MST connector the
-same way.  Calling nouveau_connector_detect_depth() from ->detect()
-instead isn't an option, as for LVDS it depends on the native mode that
-->get_modes() sets up.
-
-Fixes: ac2d9275f371 ("drm/nouveau/kms/nv50-: Store the bpc we're using in nv50_head_atom")
-Cc: stable@vger.kernel.org
-Link: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/515
+Fixes: 016dacb60e6d ("drm/nouveau/kms: pass event mask to hpd handler")
 Signed-off-by: David R. Hedges <linuxdev844@thelittleman.net>
 ---
- drivers/gpu/drm/nouveau/dispnv50/disp.c | 25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/nouveau/nouveau_display.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index 7634147c01ac..7d592f2b1886 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -402,6 +402,27 @@ nv50_outp_atomic_fix_depth(struct drm_encoder *encoder, struct drm_crtc_state *c
- 	}
- }
+diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
+index 07882624a7f6..47a732a75502 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_display.c
++++ b/drivers/gpu/drm/nouveau/nouveau_display.c
+@@ -467,7 +467,12 @@ nouveau_display_hpd_work(struct work_struct *work)
+ 			    !!(bits & NVIF_CONN_EVENT_V0_UNPLUG),
+ 			    !!(bits & NVIF_CONN_EVENT_V0_IRQ));
  
-+/* ->detect() replaces the EDID on every probe, which leaves display_info.bpc
-+ * at 0 if the EDID doesn't give a colour depth, until ->get_modes() has
-+ * nouveau_connector_detect_depth() fill in a default.  Fall back to the
-+ * defaults it starts from.  On LVDS, 6 bpc leaves the choice between 18 and
-+ * 24 bits to the VBIOS straps.
-+ */
-+static u8
-+nv50_outp_bpc(struct drm_connector *connector)
-+{
-+	if (connector->display_info.bpc)
-+		return connector->display_info.bpc;
-+
-+	switch (connector->connector_type) {
-+	case DRM_MODE_CONNECTOR_eDP:
-+	case DRM_MODE_CONNECTOR_LVDS:
-+		return 6;
-+	default:
-+		return 8;
-+	}
-+}
-+
- static int
- nv50_outp_atomic_check(struct drm_encoder *encoder,
- 		       struct drm_crtc_state *crtc_state,
-@@ -418,7 +439,7 @@ nv50_outp_atomic_check(struct drm_encoder *encoder,
- 		return ret;
- 
- 	if (crtc_state->mode_changed || crtc_state->connectors_changed)
--		asyh->or.bpc = connector->display_info.bpc;
-+		asyh->or.bpc = nv50_outp_bpc(connector);
- 
- 	/* We might have to reduce the bpc */
- 	nv50_outp_atomic_fix_depth(encoder, crtc_state);
-@@ -988,7 +1009,7 @@ nv50_msto_atomic_check(struct drm_encoder *encoder,
- 	if (!state->duplicated) {
- 		const int clock = crtc_state->adjusted_mode.clock;
- 
--		asyh->or.bpc = connector->display_info.bpc;
-+		asyh->or.bpc = nv50_outp_bpc(connector);
- 		asyh->dp.pbn = drm_dp_calc_pbn_mode(clock, asyh->or.bpc * 3 << 4);
- 	}
- 
+-		if (bits & NVIF_CONN_EVENT_V0_IRQ) {
++		/* A plug or unplug event pending alongside the IRQ, such as a
++		 * sink count change reported by nouveau_dp_irq(), still needs
++		 * connector detection.
++		 */
++		if ((bits & NVIF_CONN_EVENT_V0_IRQ) &&
++		    !(bits & (NVIF_CONN_EVENT_V0_PLUG | NVIF_CONN_EVENT_V0_UNPLUG))) {
+ 			if (nouveau_dp_link_check(nv_connector))
+ 				continue;
+ 		}
 
 -- 
 2.55.0
