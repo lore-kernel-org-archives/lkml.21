@@ -1,53 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798516234;
-	b=OpWgDL5ybtxwefpyaSiOBXgLUKvW9kkXuN3XdCD77n9XfZwzbyhsVlvM69LW45C8g9CI
-	 4t2xFggf+E/Aot9yht2nWlaOfWLSjHEnMaAvgRLd5g+mFLUZ/tXZHnH6xqnGItF/PwVrT
-	 h4LIAxwvAkK2AbIsjLiG35EMf+oA1dLj+IY/RaMeEyE0oPJNeyuSh3FZ6hoZGJbqDjxQx
-	 DIWZR5P9PxY0uBn1TCRy+NXs6jQD1df800w/WIj//77TszUW3uxzB/MmZSdzQNNfBoiIM
-	 d8K9xE7YSI/3JKk/XQwhghZ4lG0EY8M0fvqvjATc71Uy2/Ux3r4XOjZfKIsv++/vJxA==
+	t=1798516247;
+	b=vPn4CIjZJDTwTM4Ft3d/gwsEk7LYJEanNnXpDFvdVX2KtqJHfQ8WS/CVO4ByYnW5XDgR
+	 u3CYBLNeiBtq3JmGvmEAGvBJ4Z87P9SF6z9oV7mcxcvFDUPaYDUEKJjBf2K3/8HjcJYN0
+	 tJXNpefR8SBH+681pPzktoFVt9E81gaEYg9VbCqYFNLK1cKx0cik92QuwIM5s0Xe6wG/r
+	 VmpD76rgjcRO/j0oXm6xChP/QyWpegkZyu/ETDr//4uPYUPqcfJ557oGEqLdDOZdhF4AT
+	 i/T80Hdq1s6GBtk7lSXT8LVOVn8QcSSFCLVUgISUZRIAJUTfR2aesFYdwJvPyY6IR9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516234;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZfcYSFQmHxWpSmKzLmeI9Iy3YUg0YSjP8e9C1EVy/Hw=;
-	b=Yjy3TrvzrgG5yv+4W/YcBfQ0MbC35e/ZzHXuruq0ZIjL4L0EbhNBUIHP+WjH1IzFrSza
-	 trKZslx54cLiX634pxz0HPLPQ9OgRdwC8N8OTTgPLrxPu4AomihG9ltUdCAlFmWymX6T9
-	 HSxaxL4nAA3RlSKHMbUjH+e8gV2SxGlZ2yAoBquqydfOXvn8CToeOvTJ7OMjcOmnNsUg9
-	 RTwIJYjXTkvzulroXBLM6C7v7bfXjrQUGuAgYNWGK+Ok78fgZN4gZfsy7aGPidSISiv35
-	 k3ltrjVyKQ1+m7uqYDRKizvZ57CsQ1ixloTkFBrq3gGJ90N42R5O6S18Fxuh69ZIzqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516247;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=2CPqD0z3raWXmnHNEg11aF0aN3CGJWgp2GbKbeBgtKQ=;
+	b=iZcWqYp+Fgy7KrK/tkGL+r0rrbgTG4CvbNLihprEkAwrec+pmOyFofWeDSYCVYeghnou
+	 VyZzyfg0cyPkfDXI+lRFPwdSIh50KeD6gTWJ8SfnbUDNIPdS9HpMoFVwMI3ydHrlxUZFe
+	 X3oo1z0wIAXRMyc+idiYFlPbLAAwnN1oJZ2N/ijD2ls/e/Q/jjljSqjx1AYczSWzsVgF/
+	 59wRleIs5aL7WiFLra3PMdLd4JkanTbZoRxZolhKaNQHx4s1XKb92v1yWd6vEFEwFcIOE
+	 eWR+ZStbwuxF+lXZGP1GobnBR20qUviERmlAMs0coAGb0jOkbZJ94rmz66fs1XSgUuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MVXXmsGq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=W32RgOZT;
+	arc=none smtp.remote-ip=209.85.210.225
+Received: from mail-pf1-f225.google.com (mail-pf1-f225.google.com [209.85.210.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB368606A31F;
-	Tue, 29 Dec 2026 03:50:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14E99606A330
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:50:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14E99606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MVXXmsGq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76B331F000DA;
-	Tue, 29 Dec 2026 03:50:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798516234;
-	bh=ZfcYSFQmHxWpSmKzLmeI9Iy3YUg0YSjP8e9C1EVy/Hw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MVXXmsGqnfAmDcnjc51Bqg76SuGNg1pwsfxIjXSy9xPnYsoYvXOa2Vf8/xEGjhHb/
-	 4LSVOLEdqEGgSc33SID5luCgjnT/77eGH+k1pnX0/0Cp8xkJLfbdrSVyYcMdTLYA6h
-	 SXEqC4iiO50O+bvaxYfdh6FI3dFSRdylOcAbzBMGnceCR7ZyHlJOhKR7OHvZWkO96d
-	 lZ4tPv8ZveAgxq7DwaIZuEDrH/x9Hb9/dts6WrVvoUuntM5H3zDEd6J8t0IF8lbHAB
-	 1LDdVOqcgKDZvIgPMt3iEVTDz84xyKtkxkPrTkr4f7U9zUz48wvu8NA+oK0NalXvPB
-	 JSeThBf4J+62Q==
-Date: Tue, 29 Dec 2026 03:50:34 +0000
-From: Jaegeuk Kim <jaegeuk@kernel.org>
-To: Chao Yu <chao@kernel.org>
-Cc: linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Hengyu Liang <hengyul@cs.unc.edu>
-Subject: Re: [PATCH] f2fs: fix to drop stale dentries when dirsync checkpoint
- fails
-Message-ID: <20261229034947.a340107698b1@kernel.org>
-References: <20261217113318.3637829-2-chao@kernel.org>
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=W32RgOZT
+Received: by mail-pf1-f225.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so2476142b3a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:50:46 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798516246; x=1799121046;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=2CPqD0z3raWXmnHNEg11aF0aN3CGJWgp2GbKbeBgtKQ=;
+        b=nwuCDrrimP6pXWDD9ieP8iZHcYPCwaqEW+Tvqiz1Wmn/YpzVnOU+l8mW2Pk8OL2But
+         7x5QzHF/6aM7k5XGgw6ZYzKkSapz+7VG+JHxEZSWHg6CMOZzfBp7b7deXnUGVQ+qgf83
+         cNEL7Yr53+RsMIVWGbnpFtiPjaNLkF0GYUOn0Rm+ZIkTIuYjENHysXf9okzio3NCcwi+
+         QFm1TuSNE/Ip7M1n/fwB3lCvM1mLim1ZEMEDEBMmkPbvnL1Mpad7ClX7fhvBEIy9ZlI7
+         bF2d4R6QI4mfHRVfdl1Xhm5Zqf5N325gHRudvy8qPPLAG3MRtVEh3AG16pLjKbHfQgky
+         c+qQ==
+X-Forwarded-Encrypted: i=1; AL+hErGDW+ExNRpICoo/2X+EKtWhmKiNeP+gGewdmIl8dy8rNEMDcqiD/0O/eIffiSSdfbYo2j4rPv/uX0XdMRk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqrsrAh8WvlQyOzR6rdzrWF50CPgyiVNNFz/d3s0zBzs8/o4iQ
+	VJCd9w+eDR4nD873A8kgFYBYCCovQn+aF8QJKD0Q5W/126uqTZBFJVppJAzYoZ87fxUGdeajVET
+	/uSfIhMgyVUA/V5QUDCZSBE6oKUWy6yovSOHwF3jo55QI1OK02wCXWR90YfAz04wHb7DMA2TJP1
+	985wI/NPN2kq37Ub0FSVWW18r9ISQAdP/UbFcRQOAyr6xJ/nXGeN+tknnXenHFFRgOcSfigHh0B
+	jovawm2XBYDi4IOmoq/2XU+
+X-Gm-Gg: AZFdTZeS+e4Ox8LwS/8I1QRcM1f6c6FEYur3yPkiIwbrz7fw1Bir3U6HdyYXwLUtEHr
+	mQN3P5jDDKrtUHc4CWfEXNd7rEQ5nPpoB4cvogHQsmQ3q/pbJtY94dg3f84Y1zdqA1I4byF1dQZ
+	LO0sWPWr9rvAI8V0xFYtBQ+nQI8fgmR3Qi35tdFygsDXp9OZ6slHxq66JcSg76Du6JWXuQFT+ZZ
+	HspWolyC0iMKqDNT06EIL+F7ZoATTqneRk4HnWSgBFPpmjj/FHrHCdIkApLFmMVHjWXv2VSBCN1
+	oe5B4l2cGSwMwX7ZOqjTaxobhvU0ziKsB9xUttJCvBoi7y2wOxzaAlKxaE3m6S5lz5fy9T/1FwI
+	KgMffrG5JP0DTDew+yql7Elcrxbkmm6PeJxALULy9EYUMuzREeZI7WHc2YLfZGyVW0QZnVgGEuN
+	MoZ3mG3VcQL9LNCqeoDNmwsFhShvAlbYpHRmyLe4GbHYmyL/Jf7hATTg==
+X-Received: by 2002:a17:90b:2686:b0:3bc:a88a:5b99 with SMTP id 98e67ed59e1d1-3bca88a5ceemr1827647a91.35.1798516246325;
+        Mon, 28 Dec 2026 19:50:46 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9c8beb564sm20819037a91.2.2026.12.28.19.50.45
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 28 Dec 2026 19:50:46 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b608b74904so6079107c88.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:50:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1798516244; x=1799121044; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2CPqD0z3raWXmnHNEg11aF0aN3CGJWgp2GbKbeBgtKQ=;
+        b=W32RgOZT8Zf5yyGr0ZuEMohE0N+2Nahz3BXf+Q2CXXMDDqPm3xRZ0V2OCzyht/eMv8
+         uIurQr52AZHxeaQgw0IVL941ZsyPqHc4PvrZo7lvJ0KYsBjcysQIt4X92eQpP4xIDAW+
+         yVOCDa01iI3WA6xGVGjI08TvOmsJLS7zwf1IY=
+X-Forwarded-Encrypted: i=1; AL+hErEt4fYn0mGLrScP+GiEfTK6qUI3YDMhV45GZuGSmzzWSILNcI5zyRnug0FuZNlUZpemhSIxx4aKvKobGqY=@vger.kernel.org
+X-Received: by 2002:a05:701a:814d:10b0:1b7:7637:250a with SMTP id a92af1059eb24-1c9b6883f0fmr22258272c88.8.1798516244423;
+        Mon, 28 Dec 2026 19:50:44 -0800 (PST)
+X-Received: by 2002:a05:701a:814d:10b0:1b7:7637:250a with SMTP id a92af1059eb24-1c9b6883f0fmr22258249c88.8.1798516243821;
+        Mon, 28 Dec 2026 19:50:43 -0800 (PST)
+Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm85229367c88.9.2026.12.28.19.50.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 19:50:43 -0800 (PST)
+Message-ID: <b242de95-fa46-4878-8379-f8fd0dde3473@broadcom.com>
+Date: Mon, 28 Dec 2026 19:50:40 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,27 +106,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217113318.3637829-2-chao@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/5] bcma: support the BCM6362 integrated WLAN
+ backplane
+To: Alessio Ferri <alessio.ferri@mythread.it>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Jonas Gorski <jonas.gorski@gmail.com>
+Cc: linux-wireless@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org,
+ Conor Dooley <conor.dooley@microchip.com>
+References: <20261227-bcm6362-wlan-v5-0-4c40ce5a2666@mythread.it>
+ <20261227191443.6a81f0c8@fedora>
+Content-Language: en-US
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <20261227191443.6a81f0c8@fedora>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On 12/17, Chao Yu wrote:
-> ...
-> diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
-> ...
-> @@ -624,6 +624,22 @@ static int __do_unlink(struct inode *dir, struct inode *inode,
-> ...
-> + * The VFS takes the error to mean that nothing happened and skips d_move(),
-> + * d_exchange(), d_delete() and S_DEAD, so unhash the dentries that no longer
-> + * match the directory and let the next lookup rebuild them from it.
-> + */
-> +static void f2fs_drop_stale_dentry(struct dentry *dentry, bool removed)
-> +{
-> +	struct inode *inode = d_inode(dentry);
-> +
-> +	/* don't allow new entries in a removed directory, as VFS does */
-> +	if (removed && inode && S_ISDIR(inode->i_mode))
-> +		inode->i_flags |= S_DEAD;
-> +	d_drop(dentry);
 
-Per Sashiko review, do we need to use d_invalidate()?
+
+On 12/27/2026 10:14 AM, Alessio Ferri wrote:
+> Il giorno Sun, 27 Dec 2026 19:10:04 +0100
+> Alessio Ferri <alessio.ferri@mythread.it> ha scritto:
+> 
+>> Changes in v5:
+>> - Rebased on v7.5-rc1, no changes in practice
+>> - Collected an Acked-by sent in v3 from Conor
+>> - Link to v4:
+>> https://lore.kernel.org/r/20261104-bcm6362-wlan-v4-0-f001f6d75dc3@mythread.it
+>>
+> 
+> Obviously I meant "Rebased on v7.5 pre-rc1", I still cannot travel in
+> time.
+
+Thomas, if you are OK with me taking patch #5 as well I can route this 
+through the Broadcom SoC tree(s). Thanks!
+-- 
+Florian
+
