@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798564736;
-	b=5f5vNMBqhgQ2OJmMogCUtEnCzvvtMrdVDDPQ/qNsbaLVM9WLXkXDEFJe2MXZ39OXupFW
-	 bJseAwCV8LNWjUgxDJGsuGRFW6rccEWdexy26Zvzf0z7xcWRbN4X2W8aTMw9VudCEr0xX
-	 e8znC/LaxF2Mx69nO9XMgUfJLK1CfIP/lXSy5IVT84G/gUr+u2TEHNi8Ka8/1tu0UPUHp
-	 n8zZJC5HMPViKgk+aMadfkuUlmOrknQJkGFtGeIQEsRKECvPEQNXgynQP3SuIn9cBzaNL
-	 jm4ToQ7LZ6/l2+o10bYB2suqwx+zRBvrRiOQ1pkwBFNqkN02jzcPBPNMpz4it+/BfxQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798564736;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/rFIlFt6jCLnjn1ZjoxvWyywnshquwG60Z0n9tpTNEc=;
-	b=qkNf7PSGC9ZYHsXlYfOxEPU1QhKcU/xeloQsaeRfTvUS2+nRDwrhN+zvOySRMGZf5adX
-	 uUcpoZ8AF54CzCxoWUs2KPdTzhgkYhs/9/OzPZROwZPpF8imG7HyAlhLQEb4mZroyq4sv
-	 QQwP7UTy32QocCInW6QvuzzuKUwo9rooY3I89Je78AUStrLWmRngu2tldyC1EDZFn1tak
-	 8PKDEF1RIfLnrGMMEmZMhOy47w62VRg8IsWGG6AUkV9PgtYbumFOBVkBjOp/nXDcOLexe
-	 cMlvawyEt+4XZ5aynsy8mIhOWeDMfYPPlVgGeSb31umRhpu7NLcTpEHW/oaBZCIDqpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BiEDyxfU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798565007;
+	b=CnV4sZC4OPQCKpMQQxh5HujWxtPb4Giv309FbZ3kmqbBRoERPyYsxNPidzxYVnFG7bm+
+	 IMNFLf/n5sTjW9rnjFA6WWeJgqzV2FVi942KKvq5p7qkdrw4yYyg9fGd5O4m6d3MOYGNx
+	 qTCx2tFIyTrNh+XrTGgccZUnDlYJCnwbuUcC0HeDI4v/ME5eoD378ikklyTL8cOGLx4ED
+	 vvCIXsnLvqqXc2/jzJ9waUsMk/KrzjD1pTQiBKjv2z8A/GsUCGvrSw0YbEME2uS7GejvN
+	 gCC911xXiehdQUmDS066tQnXWotIRA+PcvM+nuIgTZRMEmIuSpblOj9+B64tdjSxB2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798565007;
+	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
+	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:
+	 Message-ID:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
+	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
+	b=lpceslqzt8CkdUfSWi/XE28yeBzX1PHiQRYepryQ5vFE/Afae4RjsvsVs4QvrLARFxQX
+	 cevTHnKh17wQq7hr6LX+xeyavtbHJZhBO0H2H4T2sZjUVA4lqvStzu4v3mxcruAiQvCiY
+	 OilWBi7KSSAvT5V6xFLoj89d6g5+YjHlP1BqyeCAE0jVgifJDEN7/36tNLZzF5a3Wsp+K
+	 y0qxbJfXIu753unKg9nJhsnZepCakMXFb6nVomd0SHRdjpUF7xKIMgYO4ybaYOwiDMB/n
+	 kYyp1lzPDYI7eYy54cg6XM0HoQQ94aRLPZFrAkst3RU+gwHUIxL7+krgnkroF6fOjIw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA;
+	arc=none smtp.remote-ip=195.121.94.184
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70BDA606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 17:18:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70BDA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FA9606A683
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 17:23:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1FA9606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BiEDyxfU
-Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-681f48a0295so4505233d50.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:18:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798564735; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dXAxbaumq8oboxyeoE6Y+LhFisTmG3OVtCEfcitfb+7mMsDATwjtCDDwkf9r88hcQ/
-         iGflpLeEDznRlujP0sUle413UAavMdgchudEx1ihpEzQGZeEJz+mooZEE/NmiCZ29UJK
-         TUIuwg1GGXDLLpGDgsw+t4Q2TaByJtGLo9Fnbjl4HQk9KAyT6MNCkwAwzF6c8SEKUQEy
-         tWlQMoQXZOoS8poooTKXYiOqc4ACAwPBBlaqLZuLBXSptd2iKZcYnuunp5UTydeNpHIm
-         iqtarZLJpYiyNyRzT39MRpAyT+diDHUQyotppRZyLSpSvCBXi1omOqcJOwvc9rNChSiX
-         BV8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/rFIlFt6jCLnjn1ZjoxvWyywnshquwG60Z0n9tpTNEc=;
-        fh=TWhzOpNqD4RVeWmYu+9Gy5eMizjLL8bMdzM6EK43yW0=;
-        b=sZdktTxaCdIQ9otCyKf1Fvmf7lrdO2fUzJrjQC8HeFmxMgjgdrMNm4RoDEqGpNTlQr
-         OmkVa5AfHUsBctLgYYO01iaiP4RThSsM/RUWa1WlElRJNoYQjGfCgwUmoyn/hOTzxT8E
-         sePzVtQSjgeyRMt/lBcYGxZUIoLHu0gSoCez5Shfj0lgjkaMQ1KTMgE3GFlvgVrBsyhO
-         2mKb9qWNig0PnietBrxbbx/PoYYpFc7jAI4fpdJ6gLv1hDAFlapF8hTqZnpdebOvmiIi
-         bZyML8Oh/8+cGtLmNRK+tZ+aSZ0T8LqRRF/uGifV6cQH0U21kXE7JEVqxQVu80AHuvt/
-         BJOg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=Xf+TGJhA
+X-KPN-MessageId: 88c29857-03ac-11f2-98aa-005056994fde
+Received: from mta.kpnmail.nl (unknown [10.31.161.190])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 88c29857-03ac-11f2-98aa-005056994fde;
+	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
+Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
+	by mta.kpnmail.nl (Halon) with ESMTP
+	id 88c0649b-03ac-11f2-92cf-0050569977a2;
+	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798564735; x=1799169535; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/rFIlFt6jCLnjn1ZjoxvWyywnshquwG60Z0n9tpTNEc=;
-        b=BiEDyxfUl/mST1q1lLglLKWmUCZiGKLeWjJUzYdBtSJBPjRjvVPAfvTVygycvUBfho
-         I5nbf6sW/CKDcPLYyYCMdHG2vhY2PoPrF4YtN5/0DSeuIcorFmYLuM9gQjN+SKaY7FoT
-         pEp/4KKeQdpR85xNkUoiOVo+G/ScWmpSnQVJqItLHvtBIDUyhY869vI267o/RBCfFbb3
-         tv/r3ywLA2qdeqGGYk2T6QMhdVfmmhZ7DztDhB+GGnrzvKPs5mWhgUt9w01+buow/vYv
-         gnjh521PXDhRAGazHncJ2pCtPxKEM/6VEJtsRdiW+FNFZ7UfNQPUBPbC4xBc2mS8s/DX
-         qztQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798564735; x=1799169535;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/rFIlFt6jCLnjn1ZjoxvWyywnshquwG60Z0n9tpTNEc=;
-        b=tSnlSuBh5DAopv9nYH670//NFdPf2+Y+EhChqwcrIXZvqTe6ANl3wbl5td1Pie/Mr0
-         8wTqUK5jwAQpm8pOy6aPKK75u2LZl58WAC2Y8bdOAV9PV8zUgvoJLKBOHRcrQR+YO9Wr
-         xRQ1hhDC6AifiCuhCTQGsRHOfRa9CAYfHkuw5tEFTB+DcrK67Zke6HPLZYFVIVvhf8o/
-         Q4/OgXzHPaqXKHhg3NhfQyZZvioHRfH7L0ZMqPmu2wXaL2IWBYRda+WMMunrvrZ69wdt
-         YTg3CPTx1jeg+ZeUrMHirmy3GHX0yZqTu9Bl04HP6B7zxfsUvCr9CA2sNRVnfht78N3R
-         h3eg==
-X-Forwarded-Encrypted: i=1; AL+hErHF5x7966gV23gaUzn87fi3HU1kmJrv2FXriCMU9/zOPepVKd+Hio36bBc3WaegKeKiBLA685hXOjzXfRE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/1Yq0n4hMFCS/2ozoXkVEZxBayqJJMdV/aZg+cyR7bhjzKxIr
-	lAkiw4jmpoCqFiCLJWxV60ispanoLJNH0jo/KsDvFqduwzFNJ5NyJDHzYqdZOahkmlCe5CjKOr2
-	DRMzQwbbO4cB4McGoz9sXTzSQIOIEGY4=
-X-Gm-Gg: AZFdTZfsbTJF0Mchuphw8n48gQebW146W3S/q7YFsfzRdaHo/cEnsPSYukiTpsqJg59
-	Gna1oh0PXpnAwvwsldBz7cZjSDOI524At37zA5Bl+CKyWWGyedsj8a5LSl1u/SLyFiWMGl//Fgb
-	oA3cAzR3GvD9m2RWPSUPr8ccsHIt3WLqIofpzBHvSYXD3I3sWePA+Jd3zzjD0zCBBFypBa392Sx
-	YDZwtzoXWEkn9NiYdWz4EDe3TJ9q4Nc4r0G04T4IJfTwBaY6qxXFo1o79B6G63Z5+H+QKUTPRsT
-	Rmnbh89skKo8kzSf/9TefTgy0btj7ik+6Ua9dNqb4r+oevtbQk9Q5qEuTKE+2rwqgeagRMpWRSH
-	PbEo6JyiTLj/w0kpQpX0PO0Tp2R1i1FWMJuJF0Ag/Rq3x1Yam3fbAeQaX5UDyR0b6wiMIReU1J+
-	9z5ThDpK8G0XDz+APz9StLFjYe5nEzKwlepjZl
-X-Received: by 2002:a05:690e:4812:b0:681:f5a4:c278 with SMTP id
- 956f58d0204a3-6820eb78772mr3558778d50.80.1798564735487; Tue, 29 Dec 2026
- 09:18:55 -0800 (PST)
+	d=xs4all.nl; s=xs4all01;
+	h=content-type:mime-version:subject:message-id:to:from:date;
+	bh=WlLPvrYpgouvIlBEYwLZ+Vt9Ou7YenqjrciA/TYZ64I=;
+	b=Xf+TGJhAyMZcZegn5d2MGDsl9eIUtBlKdzcu2Sv4Q+dmEr6HJQ1M76Y+fGF4qez8jKTHnNV4KRS3G
+	 VPKt5hOCi59YHreRicSSTh4TJCp9VrQnAIDlkunFaC1XI09it1ydoyapVa8JFYCcV/x3sK/WJRhvPr
+	 hvHjZOuwf8vvPGC7atKkuIUfF7S8ngOqCfGakPw+iaQ39X1mkHUBYiVE5QPhIJceJ0ZSYmt+BmnhWz
+	 fjwKZu+UWXakB2bIWsblEo3ut8XJ0iRV0MiV/PPcOK3q9F76laginY+Lsv7rKL9F2b4OYFbb9Wxy8D
+	 zYp0wqIFfMdN1y6ha1oRSQvgiqJA2/g==
+X-KPN-MID: 33|e+KvAZffzj0dJxWFY3tIRVqHYJGoVXbNjjzNhps9x4tUqoVlfWSkjjhA1MBPrp1
+ dinwzEWCm3d6WOMHuPJiqaXxeFW8v2rwE/kZGW1qfUJI=
+X-CMASSUN: 33|hyDJhy729468WSqmaWJxA9Fdj45HEmULnSmScvRRz0/cqGW01Nsw3RVFg9ooC2H
+ gSwnX7BF2D89DWFEP9VzHiQ==
+X-KPN-VerifiedSender: Yes
+Received: from cpxoxapps-mh05 (cpxoxapps-mh05.personalcloud.so.kpn.org [10.128.135.211])
+	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
+	id 88b3de4c-03ac-11f2-acfd-00505699eff2;
+	Tue, 29 Dec 2026 18:23:16 +0100 (CET)
+Date: Tue, 29 Dec 2026 18:23:16 +0100 (CET)
+From: Jori Koolstra <jkoolstra@xs4all.nl>
+To: Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>,
+	Miklos Szeredi <miklos@szeredi.hu>,
+	Aleksa Sarai <aleksa@amutable.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
+	Andy Lutomirski <luto@kernel.org>,
+	=?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+	Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
+	Serge Hallyn <sergeh@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Eric Dumazet <eric.dumazet@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
+	"linux-api@vger.kernel.org" <linux-api@vger.kernel.org>,
+	"linux-security-module@vger.kernel.org"
+ <linux-security-module@vger.kernel.org>,
+	"keyrings@vger.kernel.org" <keyrings@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"io-uring@vger.kernel.org" <io-uring@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Al Viro <viro@zeniv.linux.org.uk>
+Message-ID: <420594150.2520986.1798564996462@kpc.webmail.kpnmail.nl>
+Subject: Re: [PATCH RFC v3 04/15] fs: add F_OFD_SEAL_REOPEN
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,58 +104,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227092827.19088-2-bestswngs@gmail.com> <179855814569.2435140.6550107355122681933@kernel.org>
-In-Reply-To: <179855814569.2435140.6550107355122681933@kernel.org>
-From: Weiming Shi <bestswngs@gmail.com>
-Date: Wed, 30 Dec 2026 01:18:19 +0800
-X-Gm-Features: Aa3M54rBjAbUEy5WnmOlOtx2SHj5P0cLwNJFNmx3feNyzJC3DYiSBK4sN5VI_No
-Message-ID: <CANgPUi1Rb66FPFFonvAAuf1Y78BPBBZgGhHiDcBHHVuX1iZojQ@mail.gmail.com>
-Subject: Re: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in
- netlink policy
-To: netdev-bot+sashiko@kernel.org
-Cc: daniel@iogearbox.net, razor@blackwall.org, idosch@nvidia.com, 
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
-	kuba@kernel.org, pabeni@redhat.com, bpf@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu, 
-	stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
 
-On Tue, Dec 29, 2026 at 11:29=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wr=
-ote:
->
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 =C2=B7 Low: 2
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> New issues:
-> - [High] The fix caps headroom only when it is supplied through
->   IFLA_NETKIT_HEADROOM at device creation.
+On Fri, Dec 18, 2026 at 03:09:37PM +0000, Josef Bacik wrote:
+> Whoever has a file can open it again through /proc/self/fd or with an empty
+> path, and only the mode of the inode decides how.  So the read end of a
+> pipe can become a write end, and a file that was passed read-only can
+> become writable.  The new open file doesn't have the seals either.
+> 
+> Add F_OFD_SEAL_REOPEN, which makes that fail with EPERM.  If a lookup gets
+> to an open file without walking a name, nd_lands_on_file() checks for the
+> seal.  stat(), readlink() and access() with F_OK still work, because they
+> pass LOOKUP_INSPECT.
+> 
+> move_mount(), FUSE_DEV_IOC_CLONE, SIOCKCMCLONE and PR_SET_MM_EXE_FILE don't
+> do a lookup, but can also lead to another open file, so they check for it
+> too.
+> /proc/pid/map_files still works, it needs CAP_CHECKPOINT_RESTORE and
+> tracers use it.
 
-The bridge/vxlan ratchet is a separate, pre-existing issue that also
-affects veth. This patch only fixes the unbounded
-IFLA_NETKIT_{HEAD,TAIL}ROOM policy from b9ed315d3c4c.
+Presumably, when you open a file read-only, you also want to block any
+kind of write action on it, not just through a reopen.
 
+This specific case has a long history on the LKML. I gave a talk about
+some of it at LPC: https://lpc.events/event/20/contributions/2604/ , if
+you are interested. One of the issues is that there are just so many
+ways that an fd may be used within the kernel to circumvent the
+intention of something like your F_OFD_SEAL_REOPEN restriction.
 
-> - [Low] The commit message says an unbounded tailroom "forces up to 64
->   KiB of tailroom reservation on every locally generated skb".
-> - [Low] netkit_policy now rejects IFLA_NETKIT_HEADROOM and
->   IFLA_NETKIT_TAILROOM values above 1024, but the netlink spec was not=E2=
-=80=A6
->
+I only took a quick look at the code so far, but you also have to deal
+with truncate(2) and you can do things such as
 
-Daniel, Nikolay, and Ido, would you prefer the rt-link.yaml
-"checks: max:" update in a separate net-next patch, since this targets
-net with Cc: stable?
+  char buf[64];
+  snprintf(buf, sizeof buf, "/proc/self/fd/%d", fd);
+  mount(buf, "target", NULL, MS_BIND, NULL);
 
-Best,
-Weiming Shi
+or
+
+  int mntfd = open_tree(fd, "", OPEN_TREE_CLONE | AT_EMPTY_PATH);
+  move_mount(mntfd, "", AT_FDCWD, "target", MOVE_MOUNT_F_EMPTY_PATH);
+
+where fd was opened as read-only.
+
+And worse, fsconfig(2) takes fds through FSCONFIG_SET_FD, so you'd have
+to be sure none of those options suddently break your seal.
+
+This is not saying it can't be done (and LLMs make this easier), but
+just to provide some context for other readers.
+
+Please CC me on next iterations, I am very much interested in this work :)
+
+> 
+> All the other seals are going to add this one as well, or it would be easy
+> to get around them.
+> 
+> Signed-off-by: Josef Bacik <josef@bacik.io>
+
+Thanks,
+Jori.
