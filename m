@@ -1,62 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551476;
-	b=bqbwkc1D3fqjtnZQMeulZw5783blwT7fdDCXRe19kVPKqyBixuepsQnkqYpQNe4skdK8
-	 Tko6Zymovf50yfyvcgmSf1bRaJLxUx/Blnd3vYUfp4IktLcOioNnDcEWMMooDWCOs3UlN
-	 K715eRBHuyDfEP3yO1yExZHBdm7GFgCMAN50zZ1FXxBq7i/IPjst5wKhJIzvaAzgCokwd
-	 a1FXEhslQ/hqChlltPjWH8lHwlkcI1sMSQjLMFf/xo+3MZfeLcHJvl9Xd0JWB7XsVuTel
-	 iDMU0SHB+44fxFv6PXJ9hDO7axjvDizOHkzUovaf7lTvvbUREfbWN9R3OnaSgQWvsHQ==
+	t=1798551557;
+	b=bNgY5LluA97KkteNAgMeZPxwVHPog3/ylGYI4UWy8QpGmu5l/ZdOdhTMJAGwmaIi0C8J
+	 PEswD5tvKElleI39Zkv+fYuF7kqTVPuDggd39ibkAe/3cZXgLt+da7QUTkJh47Ida0X9r
+	 EDSu3yJa8hDv0mQoW6AAXlB92o4H4WgWjgPvhliPBabJwdrR4JF9Za7bfYDbsn66Ia1yh
+	 hSZZ+phQiAFoeOGWqzRzoFf2sLcjVXKTUCL1topfUOU0Im4ccnEVbhdcn5Xmbpwk4ZgoD
+	 836SNb5sMso3AcWIXq2qAeUM+NXV0CoS+wsBjpCazKAIlvL+6e8f8MZ6aX2KvUmseJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551476;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=83gCGnBSGGY2lYKUWPFe9D30GpnfDIXe3ISzlF7lZxY=;
-	b=ngdafI5fquS52D5HGCv+YXTehQlWh4DMs/53UsMJCBT7X/tmv+q0Gjf5RYwV79PvciS0
-	 cykPGvOfzJmlm9KDdpOHayiZPbp9FLZtkx84/0U+jctwCgW/LI9OtiO3lcGsGu6C+kBR4
-	 O0W6YVj4mP1bfn6vdLyp4/NGOIiM3fGu5cKzDgKXGKgzad70Ae5T2GZemaDMSFZMTBoDe
-	 DgVi2Ad0/7F7uegn6eFV6HHgUqc9rTMLw+EJB7ka27DDSmRmCfp6GRAeKare8Om1gTD7T
-	 9yE0q2ky6aDuV25AQGFopyf6NNB1LbnkPV64ZhxoKk70mo1ONDvE4VGS5HtU17V9igg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551557;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=XZD5s2AgXQs02CclDXU/VRUaOg1pD7SwaztGXmheBNo=;
+	b=EL1zMXQH4QTxi6tDWy62UWsd64XVRNO8WY7HCf4EiDDgCjMV4QTU5hmgS6yMFje9OHuT
+	 BPmfnhXiV7qism/TJ/g7TKI59Qv/S0Nyu75t2MR+4e2WsfFyHXLxjeR07se4MmjZdjj24
+	 qQkOD1aj3OifeLknYHjnSgnYf8bTu5FFASsifbieLegdQnQa33cNeoEjzzdfLsBBRk1XL
+	 QYQwr6K3jtjjaLc9aS7aVtLv+FrsA0MltkEw1SuK2gBG6lGlT7YSY/1s2vtWeNokXC98O
+	 kYwUgm8UBI6ukYEHl+gGJ8/g9m/ItxhynzeTEuZen3xPPEEieki5nISbxSEBaMQe3jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFad4XB7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=cmfVx1cu;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82309606A696;
-	Tue, 29 Dec 2026 13:37:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 028CB606A693
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 13:39:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 028CB606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFad4XB7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 235961F000D9;
-	Tue, 29 Dec 2026 13:37:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798551476;
-	bh=83gCGnBSGGY2lYKUWPFe9D30GpnfDIXe3ISzlF7lZxY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SFad4XB7fdGMwRkByUa24LINENkRc+m6gvqwA6s09vPTOQM65dzIt1qCYZt+vEuyD
-	 /z/a24mOPm8hMcCt6B2iUbT5OF2Rh4CtatKw4l5XDY/PxFYWwxaEfVP1fFI3N055ev
-	 717k+nueaRni50E9VifGkUqk8HklgqPHx+8mIMo28TmZVQvJDHegUFvTIoLC3HOlmU
-	 NnVdeKhcWrUze+Ozcz//ZyXElDw8/WvfyQG3edIiGi/huTACNPu0xYc2M1qFItXyWJ
-	 itFEIM9NixqObJ4AsDeZNWBzxuyq1q8LLKCQqGsGi7wjhpwrQUxOP5A3Sl1w/sH9Ll
-	 oYzUQLHTdIF+Q==
-Date: Tue, 29 Dec 2026 13:37:46 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Fabio Forni via B4 Relay <devnull+development.redaril.me@kernel.org>
-Cc: development@redaril.me, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich
- <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, Peter Rosin
- <peda@lysator.liu.se>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
- linux-iio@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] drivers: core: platform: Add
- platform_get_match_data() helper
-Message-ID: <20261229133746.1288edbb@jic23-hlaptop>
-In-Reply-To: <20261221-iio_rescale_platform_ids-v3-1-e4e6dc9f15b3@redaril.me>
-References: <20261221-iio_rescale_platform_ids-v3-0-e4e6dc9f15b3@redaril.me>
-	<20261221-iio_rescale_platform_ids-v3-1-e4e6dc9f15b3@redaril.me>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=cmfVx1cu
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a2a394335so8230084eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 05:39:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1798551556; x=1799156356; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XZD5s2AgXQs02CclDXU/VRUaOg1pD7SwaztGXmheBNo=;
+        b=cmfVx1cuA5dG74xVxp6izU1Z8/RXMYiICpnZ6Y1g6ygtB7gggH8MV6slApI9DXYPWF
+         KJjuPL0ShJWQaxrRihSq6p1bxoydijZvm+eVyEQwrq4ufCplppqrlG7akQ4yMZkRGP+e
+         8AAU+MUpDqlRVq6RXwydm46vHRe+vqR/okEDyo0JGryLLAhXFX3tvsDEp0eYs/IimqGK
+         5Uly9c5IXugBKrurB0EaXSA28dCa/C1FIHk1w7RxtNbwsOaH978fSIj6a25zra3BXVLS
+         BEXA8y+q/UKrNrMGIPSgz1ng1bA2gvHAwggi5drg+1ojwnx9bSSKI70w/A/7M0c6/7xm
+         wVMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798551556; x=1799156356;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XZD5s2AgXQs02CclDXU/VRUaOg1pD7SwaztGXmheBNo=;
+        b=DybI/DhsrFUvvil+OjjVtlY6NtDQmql/ycW7rbyrZBH/N0Qz9s6gI166MnkxSyBWs+
+         frR3NoME1VKXWhBPhJqUOMgmCbpVAnDnR8g+NlFWKNi82Tw5/CzYqX0PvMKlpfXw8+Qc
+         yeRtTqYrFPtseOv6XsUg6n2TCseamEdStZZBdrqiX5PAvklfYW1JeGYvhedHrPfcor6R
+         uViQNovyXQWJQeXvgTEf0+6RhF5dS8uuLGTFpuO/n8bTQXBGFZMxVADn///GabG5NrdJ
+         qpJKZv1c/e3SgHfFQKjJNChgVP9z9FrCt+Ju+bd9ZQ5OSkyiGWGXbsruk5p2jjQvM0mk
+         ocmA==
+X-Forwarded-Encrypted: i=1; AL+hErG5t94El0i2XeaMbxDmqfehcC+t/Ptdu5wHA7aHRYa0Tw3S6O6z/mBZk/GpWbNYPk/RrZ3nOZvcoXhKmFo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAEmtXjBOtZwNA73dCjzm+0VKW4ehLpcVFF3FQ7ly25irlGQvY
+	kbBq3R0uINP1gQ/34u29j4PeCPH7/QypEnzBiWnKaANN3w8WPkNUjkDyj2f3O32MV+s=
+X-Gm-Gg: AZFdTZe5ZELevgN1sRMonixwrCnlJ47/ncvkx2dEA116jDae8iidcv1v8XdULfgP49r
+	2xgw/AGuhsrk4HASCq3PDZdouL1I1HXExhLXrE/z5Gs9pj7vbL36ejZ7R7nHy+2UEF4oR1TGwRe
+	GfMgxxoD57U/DmBJaNEldvDglrAVKHxFzF4Essm3ovJAIo4Gt787sflDyLykSMsZDpLTKvA9H0d
+	+oStZekvbhlgzO3Mfm2ntE39Lin314IEGeva0ebqlyvJOHl4ZbFgMIP/Ts3d7yGKZlzRab+rHBY
+	uhUBENcuXsQ9wF+TdtnOCOuh9rkDiXZ8Fuwr4LShGnsgFMfX+aJPtxizO1eOtoU94NlFzQUZwH0
+	rzxFTMQ8Fmb+bArCanwfhGsXG/UiyaGUP19EWbckLteiE9ZZasyx+ISGwmEAtNwH34GMeroJrJj
+	8zEYds9YLvpYNEVRyYJzIFmlzO6DL48HAOfvL7K0xwtsnMD/208P6hPATzSdCW8Ho2DRRcvzzGs
+	TvM/wXjEaZ+FIkqICeJidJAlt4I8x5t5EhSStzZqXogmxKj09iGsX3QdwK8FYmKAy2eWby+2YnM
+	MGsIXoGwN8f4UebVU1wN281gynSRUwXM899vK0YeAdos2SZ8tSIc5x2MhVP8JldAb6FbKWL10ZR
+	Uc8Iwt2JOyVBluWEzJSGwFWww4ea83qzaZdo5qRXnfTc+rrXgOYtWNpxBYQCyhb1iRsF5KBbl
+X-Received: by 2002:a05:7300:d507:b0:38a:7bfd:91 with SMTP id 5a478bee46e88-38b182a904amr34948947eec.13.1798551556192;
+        Tue, 29 Dec 2026 05:39:16 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm59060626eec.23.2026.12.29.05.39.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 05:39:15 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Daniel Palmer <daniel@0x0f.com>
+Cc: hare@suse.de, linux-block@vger.kernel.org, 
+ linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261227130844.908512-1-daniel@0x0f.com>
+References: <20261227130844.908512-1-daniel@0x0f.com>
+Subject: Re: [PATCH] amiflop: Fix regression with multiple drives
+Message-Id: <179855155560.250307.6918299372087142605.b4-ty@b4>
+Date: Tue, 29 Dec 2026 06:39:15 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,93 +98,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-On Mon, 21 Dec 2026 22:30:53 +0100
-Fabio Forni via B4 Relay <devnull+development.redaril.me@kernel.org> wrote:
+On Sun, 27 Dec 2026 22:08:44 +0900, Daniel Palmer wrote:
+> Commit 0033a9b41fc2 ("amiflop: use separate gendisks for Amiga vs MS-DOS mode")
+> broke having multiple floppy drives connected to an Amiga.
+> 
+> fd_alloc_disk() sets first_minor to (drive + system) but floppy_open() is doing
+> (first_minor & 3) to get the drive number and ((first_minor & 4) >> 2) to get
+> the system.
+> 
+> [...]
 
-> From: Fabio Forni <development@redaril.me>
-> 
-> device_get_match_data() retrieves driver data through the device's
-> fwnode. However, software nodes don't implement
-> fwnode->device_get_match_data(), so for a platform device that is
-> dynamically instantiated, device_get_match_data() is of no use.
-> platform_get_device_id() can be used instead, but this doesn't make the
-> driver code abstract enough.
-> 
-> Add the platform_get_match_data() helper, so that driver data can be
-> retrieved from platform_device's fwnode *or* device_id as a fallback.
-> Similar helpers exist for other subsystems, like
-> spi_get_device_match_data() and i2c_get_match_data().
-> 
-> Signed-off-by: Fabio Forni <development@redaril.me>
-https://sashiko.dev/#/patchset/20261221-iio_rescale_platform_ids-v3-0-e4e6dc9f15b3%40redaril.me
+Applied to block-7.5, thanks!
 
-Sashiko is at least consistent as this came up for the almost identical patch
-on the list as part of a large qcom pmic refactor (yours will probably land first as
-that series is huge and rfc only at the moment!).
+[1/1] amiflop: Fix regression with multiple drives
+      commit: 8a49385642f700e3337f55fc318a3d08319e4442
 
-Note that as I said in that thread, this looks to me to be a case that won't
-occur in practice, but please take a look yourself to confirm my reasoning.
+Best regards,
+-- 
+Jens Axboe
 
-https://lore.kernel.org/all/CAHp75Vdtm6hwy_DwNoeb0vxKgBEQRX61Ey2N_DTh9qqRsJtLgg@mail.gmail.com/
-> ---
->  drivers/base/platform.c         | 28 ++++++++++++++++++++++++++++
->  include/linux/platform_device.h |  2 ++
->  2 files changed, 30 insertions(+)
-> 
-> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
-> index 3593d45f4a7a..a896ffcff8d0 100644
-> --- a/drivers/base/platform.c
-> +++ b/drivers/base/platform.c
-> @@ -1090,6 +1090,34 @@ int __init_or_module __platform_driver_probe(struct platform_driver *drv,
->  }
->  EXPORT_SYMBOL_GPL(__platform_driver_probe);
->  
-> +/**
-> + * platform_get_match_data - get match data from fwnode or device ID
-> + * @pdev: platform device to get data of
-> + *
-> + * Get match data from fwnode if available, otherwise get match data
-> + * from pdev's platform_device_id->driver_data. driver_data is
-> + * cast into a void* pointer.
-> + *
-> + * Return: match data, or NULL if no match data is available.
-> + */
-> +const void *platform_get_match_data(const struct platform_device *pdev)
-> +{
-> +	const struct device *dev = &pdev->dev;
-> +	const struct platform_device_id *id;
-> +	const void *match;
-> +
-> +	match = device_get_match_data(dev);
-> +	if (match)
-> +		return match;
-> +
-> +	id = platform_get_device_id(pdev);
-> +	if (!id)
-> +		return NULL;
-> +
-> +	return (const void *)id->driver_data;
-> +}
-> +EXPORT_SYMBOL_GPL(platform_get_match_data);
-> +
->  /**
->   * __platform_create_bundle - register driver and create corresponding device
->   * @driver: platform driver structure
-> diff --git a/include/linux/platform_device.h b/include/linux/platform_device.h
-> index 3bd0f1f0d870..426148768b38 100644
-> --- a/include/linux/platform_device.h
-> +++ b/include/linux/platform_device.h
-> @@ -326,6 +326,8 @@ static inline void platform_set_drvdata(struct platform_device *pdev,
->  	dev_set_drvdata(&pdev->dev, data);
->  }
->  
-> +const void *platform_get_match_data(const struct platform_device *pdev);
-> +
->  /* module_platform_driver() - Helper macro for drivers that don't do
->   * anything special in module init/exit.  This eliminates a lot of
->   * boilerplate.  Each module may only use this macro once, and
-> 
+
 
