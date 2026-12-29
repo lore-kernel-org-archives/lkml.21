@@ -1,78 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798544687;
-	b=KvFd0He5qIZZ0zoPZxKSlhZ6gSOGYhfW02JFAZ8k+DuHOap+SQdfhZV+AqyXrcZ5eH+Q
-	 QYuwGOUQEsL+yJsnOpdWibinUctmoBNkbuhTisZFh2tktNNbfxov6/Tkni4kUqNXRbhLg
-	 Ts6Wf4FUEvrjIsceo4pdw2yxFABo46OyBUz6FFt+1NUlajHuho5gwVDyT6UEZFDrUCnlV
-	 WjfRTvH5WCNTmYLHfYRIks1R/Hr4uggBoh6//Gje0AGcG9/xSIEXftMMXOyKRxJbi5AKb
-	 kUQhyOW7Kb0gItzalmKECfBIllZqR3k9cz5ZOJW5KuV195XfbBiKyqc817QWinXJsFw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544687;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YAalowTMk8MzgBES+H8HMdwqj/JRdEq7MpA9hUGG+yE=;
-	b=0fy12kBNKxurXobmrujM6EEUI5b32WDfqpJ2P6yi7/IIXCIA4OKVNnPHneQvDoMyeclh
-	 QN4wALa6/zXTeKpphI56ENu1qp3bKw1uQb3wrAyWqIPFovFfeRkKxzOfl1c0ETmuVPaIv
-	 fmOg7s0iLsIrxVJlreZrz2IKI6/1FlOl3oj3G11DTTAaw87S59nv6Kakt5JKITLLQOxPy
-	 Qh4bF6HrVfxQD1utf1wDdEdGWRJy7KiklnHuKEhVkt9Ef3afl56BCBwgX58IE0kjbpYam
-	 NqIQ+CWZ437c7RrIpkn8Lq884N8wmy080W+BCQgMmmuEZLz8SozlgKrmowKKL8G3XKg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=id5Mayui;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9468606A686;
-	Tue, 29 Dec 2026 11:44:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=id5Mayui
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798544687;
-	b=dsafnNsZjaeVktemDnC7EJGgUAr6fxOycm5vEox6MK3yOReWXiR404+fF6kwOfxHB3Z5
-	 Q+sRX143DlQTmXDIxtHIXWPyHkK1K+jIelDNJ48l20mzDcDrj1Bm1+RlJekBCplGBXmUY
-	 98ZmLdQ9I1E0RPeR/YiPlOVWXH2nGw47PPvmlmGy6OP/kb/L9L1fcMNhE5cFdyPpwo8uz
-	 MtlG/BqCUM1d7HrkbpHQM3YjZ6U+PXLhMFSUtpMcqu5eOYg1jTlW87GdOyiqAMl0fwsVz
-	 OenJovSOAT0jkdBfH5IJ6sA5ridWXQgOJXsnnTcjmpYbS5IpBb3MLmc85Oa8oopnfow==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798544687;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YAalowTMk8MzgBES+H8HMdwqj/JRdEq7MpA9hUGG+yE=;
-	b=pMrJ9RbRQpF0KqG4DqegOA7PbsqzDvxxB/yzg3rwWyCTJcMy/Ffbx5WxQO7/nETTUgRh
-	 DmPsI6KQSnxFek2uTI/pcXqLcSLvGmZylMPNS/eKujNnd51pIkIcj6XQItc06vKEneULM
-	 PBjNyE+NdS0n5t6B+DmIcNgz4zjSqLtZBOyNqMPK8rnL/9jQGsClHU5XJhzR4L9yjSqrP
-	 GMKhfJvTX7tz7/KUTxDgOzNZ8AB3EVMmKSOMiTRRA9YTmbbcyzlmOPNMyQsBC9sXXpc+J
-	 6o/QdKIpEvbKTGGF0gZJsnfPEiG3KaT/E6CWbhWkzMR8d0/p/1gn71HniKVrnJJXBbA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798544768;
+	b=Qkmzy+h2okke175qmbWeYH6X8xSJnSY9Qda5tTtwhIAUJjAZ2IzssSXJNSERx4tmhsZr
+	 gf33TfKp42tpxWaBAqTqI+NxdKUPAG2zo7eXkNcnGJ3tYKHCGoUmoisHpONGGxLuhHT5g
+	 C6cJ5fGYkmz1cM67WcpG5qN4XRK84GRLGJ7jsGWjxaz8xNlky+E8OIchAutA5FlCZse7A
+	 yH1I6HSL2IHs1kzwkbpoCRvXX1MEVplux6vHIQjHEWmW7c9qUmWpSVxp546KHcvjRyT4P
+	 K1KbqpLzGpQ1I34favX73fl95Qqj/JW+PfRkrTbkPTugmv4gDGBMS/npCNGdwrcwDdQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544768;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
+	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-PPP-Message-ID:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
+	bh=HLTGB6/Af4TpxGpYP/oeK+PCYhPs00SDR50WDUXJnrw=;
+	b=kGnkdVT2AgddepPyEF3MFSDT2XTVvUl40ydE1ICCFk29HGfIydiDPD2e8Kv0Ssol3YXR
+	 xevvK0hIWCYY6sJ+yQv20YQ2GsgZCr60gLIh2hcmHe3OZOla27Mv9sU9LLwFjV2/5N9AW
+	 mHH+1NUd2SfUn9oyc9dZbPwqz1LH9qLRPHXqWlHNHEWNAPQcAMzG2LJKqKELWp1WKqlGk
+	 dJl9lIwnqc5lho4IufOB4w/2nMxYckjqGob9lnxN2t/e1wtvgcQtvWVDRLf6R0l2zMDUL
+	 mf8SeF8+RdyJI9YQCMCghVFII3vlw/xqvqW1AN9SYH/vhsRzIrx7SVcJMxJUle8VPVg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=phwe.de;
+	spf=pass smtp.mailfrom=phwe.de;
+	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=LF8VO7Xd;
+	arc=none smtp.remote-ip=46.38.247.119
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2BFFB1F00ACA;
-	Tue, 29 Dec 2026 11:44:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798544687;
-	bh=YAalowTMk8MzgBES+H8HMdwqj/JRdEq7MpA9hUGG+yE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=id5MayuiOdFBi+0K1HNFBqc/leHS/R3aj++iKg85ombyuPcBJyrYUbOQKE+x8V/RS
-	 Qe63iAM6KP5kkTYLbtTbBqNQeUDw86r3LomtrL4D4yxESo/3KP2LWtro+nGZz9f48a
-	 YAZdQdwCYKPdbeoAqw2JXrwRPm0YlvqO8tXlERQhJdUpwOiGtGcWNgE5ABmFoZ4uPb
-	 2plJ4JhnPjUmAN9cTUpRs2h7JFpyu4Cxv88W6lUT806oOHBxj5B502f3Wb7p4d0THT
-	 QS5i4qfOIQOwvSbEPJLIx20ILJB7rfxEuLC94muskCipJEpEOJildL5hKiJfnyCM7s
-	 V5v/SblJI5iug==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B5E405864C;
-	Tue, 29 Dec 2026 11:44:33 +0000 (UTC)
-From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Tue, 29 Dec 2026 19:44:35 +0800
-Subject: [PATCH 11/12] clk: sunxi-ng: Handle divider_get_val() errors
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF1F606A330;
+	Tue, 29 Dec 2026 11:46:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF1F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=LF8VO7Xd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
+	t=1798544764; bh=/NkKN+EOH+fdOfthICGFrHsVnADmg97iK3FvrQsy6Y8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=LF8VO7Xd3gJSI2wpayBCafT3N3yZ3FO6+0MAUODOL9pJtuHAHUJ6xq2oL5TOqts2s
+	 Ll92Z1BwACTmhohv4A1NLdecENBq6wPdd1hiH/Br8jO7zoKKAgtAqaYGoEQnM39D69
+	 vQrWfGHVjHfxJu5n72wjY7mtMKnFZaPYkaCDPCpoV/CQQpuaTGc+kapHHdTq+AySI5
+	 4wQScKETueIFgcg5Q9qHyTFwC90iPflOKBEp/dtQc2zYsk6ob4GdI37r9Zte0z+NxV
+	 ElrA6TCDuAh4TKS5Eh4up4diFb6XhgUBZ4T+kjZL1Uum4Z/wUZDIkrUcyxvdNTHNRR
+	 eiaaf56D7W+4g==
+Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jzBHJ6ZMjz8PkS;
+	Tue, 29 Dec 2026 12:46:04 +0100 (CET)
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jzBHJ5rsKz4xqK;
+	Tue, 29 Dec 2026 12:46:04 +0100 (CET)
+Received: from mxe95c.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzBHH5mJGz8sft;
+	Tue, 29 Dec 2026 12:46:03 +0100 (CET)
+Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
+	by mxe95c.netcup.net (Postfix) with ESMTPSA id 3BAC7802F4;
+	Tue, 29 Dec 2026 12:45:56 +0100 (CET)
+Authentication-Results: mxe95c;
+	spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
+Received-SPF: pass (mxe95c: connection is authenticated)
+From: Philipp Weber <kernel@phwe.de>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Christopher Griffin <christophergriffin05@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] soc: qcom: pd-mapper: Make room for the crash report
+Date: Tue, 29 Dec 2026 12:45:16 +0100
+Message-ID: <20261229114547.322819-2-kernel@phwe.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229114547.322819-1-kernel@phwe.de>
+References: <20261229114547.322819-1-kernel@phwe.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,111 +85,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-clk-divider-get-val-checks-v1-11-7a2384e5ab56@amlogic.com>
-References: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
-In-Reply-To: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- =?utf-8?q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Biju Das <biju.das.jz@bp.renesas.com>, 
- Zhangfei Gao <zhangfei.gao@linaro.org>, 
- Haojian Zhuang <haojian.zhuang@linaro.org>, 
- Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>, 
- Bintian Wang <bintian.wang@huawei.com>, 
- Michael Turquette <mturquette@linaro.org>, 
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
- Vladimir Zapolskiy <vz@mleia.com>, 
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
- Michael Turquette <mturquette@baylibre.com>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, 
- Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
- Orson Zhai <orsonzhai@gmail.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Chunyan Zhang <zhang.lyra@gmail.com>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Archit Taneja <architt@codeaurora.org>
-Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-actions@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, Inochi Amaoto <inochiama@outlook.com>, 
- sophgo@lists.linux.dev, Chen Wang <unicorn_wang@outlook.com>, 
- Stephen Boyd <sboyd@codeaurora.org>, linux-sunxi@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, Jian Hu <jian.hu@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798544668; l=1720;
- i=jian.hu@amlogic.com; s=20261225; h=from:subject:message-id;
- bh=QLwS+lojQPR2Yz8nCusfSg+1O3138iYCgMX65WHMAGA=;
- b=r9I3PxRmuAhNAetzTLIxHx/XljleSYh2ZeGbQEoEudHLzk7HyojD+zACFN0PV+P/QZJVJ/JVo
- qMdA5wTSW11CyB6b/mSgh2m5cHHNwfiiJ2+utFLIJu9UoR531TvPvG6
-X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
- pk=s0vLpX6fGNATP1IjsnrN0QwjwQX4WKz+dLjyhwULRvU=
-X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20261225 with
- auth_id=1994
-X-Original-From: Jian Hu <jian.hu@amlogic.com>
-Reply-To: jian.hu@amlogic.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179854475649.2697614.417371722954563521@mxe95c.netcup.net>
+X-Rspamd-Server: rspamd-worker-8402
+X-Rspamd-Queue-Id: 3BAC7802F4
+X-Rspamd-Action: no action
+X-NC-CID: nOw4nisyqkrhL3anR0QrIo0UOdOg9mjpQ1ixVsAZtQ==
 
-From: Jian Hu <jian.hu@amlogic.com>
+The receive buffer has the size of the longest request for a domain list.
+SERVREG_LOC_PFR_REQ can be more than four times as long, since it contains
+the reason of a crash with up to 256 characters. The end of a long report
+is lost. As the decoder doesn't check the length, it reads beyond the end
+of the buffer, and the driver prints this data:
 
-divider_get_val() returns -EINVAL when the requested rate cannot be
-represented by the divider table or flags. ccu_div_set_rate() stores the
-result in an unsigned long and writes it shifted into the register
-without checking for an error, so an invalid rate corrupts the divider
-field instead of failing.
+  BUG: KASAN: slab-out-of-bounds in qmi_decode_basic_elem+0x81/0x200
+  Read of size 1 at addr ffff88800341ccd1 by task kworker/u8:0/12
+  Workqueue: qmi_msg_handler qmi_data_ready_work
 
-Store the result in an int and return the error before updating the
-register.
+Any local process can send such a message.
 
-Fixes: e9b93213103f ("clk: sunxi-ng: Add divider")
-Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+Use the size of the longest crash report for the buffer.
+
+Fixes: 1ebcde047c54 ("soc: qcom: add pd-mapper implementation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Philipp Weber <kernel@phwe.de>
 ---
- drivers/clk/sunxi-ng/ccu_div.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/soc/qcom/pdr_internal.h   | 1 +
+ drivers/soc/qcom/qcom_pd_mapper.c | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/clk/sunxi-ng/ccu_div.c b/drivers/clk/sunxi-ng/ccu_div.c
-index c385e0160f13..c27be7be8168 100644
---- a/drivers/clk/sunxi-ng/ccu_div.c
-+++ b/drivers/clk/sunxi-ng/ccu_div.c
-@@ -103,7 +103,7 @@ static int ccu_div_set_rate(struct clk_hw *hw, unsigned long rate,
- {
- 	struct ccu_div *cd = hw_to_ccu_div(hw);
- 	unsigned long flags;
--	unsigned long val;
-+	int val;
- 	u32 reg;
+diff --git a/drivers/soc/qcom/pdr_internal.h b/drivers/soc/qcom/pdr_internal.h
+index d867e9b5e973..48e0d62a42ce 100644
+--- a/drivers/soc/qcom/pdr_internal.h
++++ b/drivers/soc/qcom/pdr_internal.h
+@@ -19,6 +19,7 @@
+ #define SERVREG_GET_DOMAIN_LIST_REQ_MAX_LEN		74
+ #define SERVREG_STATE_UPDATED_IND_MAX_LEN		79
+ #define SERVREG_GET_DOMAIN_LIST_RESP_MAX_LEN		2389
++#define SERVREG_LOC_PFR_REQ_MAX_LEN			326
+ #define SERVREG_LOC_PFR_RESP_MAX_LEN			10
  
- 	parent_rate = ccu_mux_helper_apply_prediv(&cd->common, &cd->mux, -1,
-@@ -114,6 +114,8 @@ static int ccu_div_set_rate(struct clk_hw *hw, unsigned long rate,
+ struct servreg_location_entry {
+diff --git a/drivers/soc/qcom/qcom_pd_mapper.c b/drivers/soc/qcom/qcom_pd_mapper.c
+index 9e2e7c8cf943..94f68a7d6a5b 100644
+--- a/drivers/soc/qcom/qcom_pd_mapper.c
++++ b/drivers/soc/qcom/qcom_pd_mapper.c
+@@ -736,7 +736,7 @@ static struct qcom_pdm_data *qcom_pdm_start(void)
  
- 	val = divider_get_val(rate, parent_rate, cd->div.table, cd->div.width,
- 			      cd->div.flags);
-+	if (val < 0)
-+		return val;
+ 	INIT_LIST_HEAD(&data->services);
  
- 	spin_lock_irqsave(cd->common.lock, flags);
- 
-@@ -122,7 +124,7 @@ static int ccu_div_set_rate(struct clk_hw *hw, unsigned long rate,
- 	if (cd->common.features & CCU_FEATURE_UPDATE_BIT)
- 		reg |= CCU_SUNXI_UPDATE_BIT;
- 
--	writel(reg | (val << cd->div.shift),
-+	writel(reg | ((u32)val << cd->div.shift),
- 	       cd->common.base + cd->common.reg);
- 
- 	spin_unlock_irqrestore(cd->common.lock, flags);
-
+-	ret = qmi_handle_init(&data->handle, SERVREG_GET_DOMAIN_LIST_REQ_MAX_LEN,
++	ret = qmi_handle_init(&data->handle, SERVREG_LOC_PFR_REQ_MAX_LEN,
+ 			      NULL, qcom_pdm_msg_handlers);
+ 	if (ret) {
+ 		kfree(data);
 -- 
 2.53.0
-
 
