@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585428;
-	b=eHx+659bvbO1zT8mcHDuNZgXekWAQ8Wl0ic0cMUglYigeo+IIzIB2L1f1QKYU6Z9VOnk
-	 FpRw3p2mHBIRK08fZXWc2ni47eEbcYJqe3JD989mKG+fUYowLO4RglRrm8Lw57ZEd3RT8
-	 e9aZBpT2F5WhJioSX2WdknJDzgn3QqMba3o2jUl+qD101up5WJYcXQz4omfdlERaodm0/
-	 yXs8vMS+xu3r3zKm31trrbKBlM64V5qK0WD5c9KGU6xr01KepLx0NDaQFY8Hqg70HcKQG
-	 IhDrd8rTBXiNUZcoMdljT0v5RkP0YggAseZgQdCIxT+6Q2dIDvi+3X0HYKjDgprLiSQ==
+	t=1798585455;
+	b=yrlYBApAfB7nhMM1rDplTFE/BCr4QzzeEfj8n4olBBL4YGlcL69RYRepE+i7cX2jH4C2
+	 mhDTOGnfXe+DrbjSblMkZDRE20a4dEVwQzkizLLiIwypytE2KiYKC8pDMWP0NwY2Xk7uj
+	 DVyLBEuXJY+RTkh4DMq5fHAQ8xTEwRGxd2yaRAjrMksWfCYYW/4c5gbnNY8iYAPkbvw6j
+	 iS6RI0YXihHIqkFMf88GxRTgV8jwUa3cETDJ8TP2bWVtntTDZH0DpmRfoa+WQMM+DFTdc
+	 g13ZBoFK290gUN7Vh/gzrzzV8eDu439Po7das3VAxsOTNj2DcDEkwqzvEbCISnxzrGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585455;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Date;
-	bh=dNio25qCpFx2IcStDHJHKIiURyusfGn/ARwZfHTPm4k=;
-	b=NoPZzSgy/60NkXnRc1o3oAXEQQHCMpxIEo5cv/lKQZOZGXWskrXSof3hT4c7mLAyIQ3y
-	 v4LTkpFUab6ierkz5gTm0b0xWvPcZFhKh195GuJK7YXu/qyyPpqyqH7uU4ymbpeP+SzAO
-	 jpQ5t6gKUVP9xr+6unMZFgA66WlASerKjg3kmfNvwvwDl/wF4ilZRT1Bs40/0J5QDP+Au
-	 XEsnNH126WG2pZ6YDTb43haZp8MQKAWF29pF7H556pG1otv0wA/T6FGHXAF9pHTyKJi9N
-	 G1zx6GOUYB5Ms2ILZlg1Y8O4dDJXq3maxvzAR7SSPkFZptscgsCgQn/yocBJE4y1BNw==
+	bh=Ixw/VQ4R2B7jqi9POs9cdwnZI5GLScf4XAMcDug77nc=;
+	b=bfsLzO5292nxxdpiOX++H1LmRPCfdEWau7AGJH0hWYEl+APrFXL3ms8E2tmbqLi1hM+U
+	 5pcifezz8DA2ziS5C77uhvIOyPqO5/uMUQwvikQ17AhPiPXv0OxlDt7yXR5ZOVLOqb24q
+	 UujAMyWmmOLwvT7lTdc0+JUPLJi0NwMQobnrzBcmxErPlFD6r7+e+YN1trM7Di0tmbX09
+	 8WM7qa7ZRKDq4+gRjE4/90PW/GXNP5lQmW9Tq4L+SiAPw9vOh9GrON/+D+U9YyUe4FlNr
+	 kbbgkvfy7Bxr3UiMwgIMJNaEtAaL4KwWgxKph/bhN7ayJgRsSm2tnhsD6kkk+ChL+Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=snowrabbit.org;
 	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=GP9ohRcX;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Gu1oaqGj;
 	arc=none smtp.remote-ip=182.48.54.220
 Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EEF9C606A31F;
-	Tue, 29 Dec 2026 23:03:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF9C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 049FF606A335;
+	Tue, 29 Dec 2026 23:04:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049FF606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=GP9ohRcX
+	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Gu1oaqGj
 Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 7EB5DC9313; Wed, 30 Dec 2026 08:03:45 +0900 (JST)
+	id 00F94C9313; Wed, 30 Dec 2026 08:04:13 +0900 (JST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798585425;
-	bh=mkkwWr3VMsrvoIYdmqC55cYJs3CR0zn+LG7Wtsq/NLQ=;
+	s=bambi; t=1798585454;
+	bh=mu6x4Zl/zFuf/3Byq0yQQND6GnlzIBa/+mblYEBAysQ=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=GP9ohRcX2Sw/Ruk7m8YINXH4RBx/PavPbZ3jcIk1uP6uVQMpuZStay/89V6o5Eimz
-	 RkEftr5MO+67h6zGABkl91TpoQmC9ZypB8P/bhRRNkU8+pSp5Y8z11jEMbb5mLvSbk
-	 pRnnpAfPvh+UJ3nHJ4XwtjHjxHTWnTH81DUIMQQ2EESW+Tdi1U1+P8h3c3hjSL9F3w
-	 fESWQjdpM9xvHu9vXctw0IwfUBM1MH47wIUrBo7uNh3virXJDt+yb6xf3LoqaE9F4Y
-	 xvPiNQdIu+p5W7r8+9DJZWuNo2+SeMRtPkPDDdoAG8kI0xmeReFfBmBXMMHtUdkdF6
-	 hVNsME9MHoqow==
+	b=Gu1oaqGjCyM99nQ3FVcEFSkrpUtFed1CM7bPmXCVsGCHNNtbSRF1D/r8m6wZ0E8ah
+	 /j5zKJg7LNMgYYiJoFI4PvWizY6Rh7fdgmQ8XD680oXrKBnnWw2pm+5UrIciHl2sZb
+	 L47+Zd0j2hgruqgaBGQ2dJYIluuH3CF1PCcsLmyIRKHst28xwO8zdmvhfsQuO3RHWy
+	 xjOnIY3R9zQ/aSXTWvugubf6NJNdeKdYqIjL0EnJJbeF2KUNSjmsiSx7WY6YewIRbD
+	 eUdkcA2oCaOla/gW/wrf3F2opEsbJheFMUzrN9bk245AeTUR25TVU6tqla0jA2VpVB
+	 uoz346X0LxWTw==
 From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Miroslav Cimerman <mc@raidlab.org>
-Cc: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>, NeilBrown <neil@brown.name>, Shaohua Li <shli@kernel.org>, linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org, Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH v2 0/3] md: keep a recovering member's old data out of a resync
-Message-ID: <20261229-md-re-old-data-1@snowrabbit.org>
-In-Reply-To: <20261213233835.1407453-1-mc@raidlab.org>
-References: <20261213233835.1407453-1-mc@raidlab.org>
+To: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, Joas Antonio dos Santos <joasantonio108@gmail.com>, ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: Re: [PATCH v3 0/3] fs/ntfs3: accept later attribute segments written by ntfs-3g and ntfs
+Message-ID: <20261229-ntfs3-re-extent-checks-1@snowrabbit.org>
+In-Reply-To: <20261222-b4-ntfs3-extent-checks-v3-0-8e0b50817fc2@proton.me>
+References: <20261222-b4-ntfs3-extent-checks-v3-0-8e0b50817fc2@proton.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,39 +60,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Wed, 30 Dec 2026 08:03:45 +0900 (JST)
+Date: Wed, 30 Dec 2026 08:04:13 +0900 (JST)
 
-Hi Miroslav,
+Hi Ernest,
 
-I ran into the bug of 2/3 as well, and tested your three patches on top
-of mainline, ec4bfec84a86, in qemu.
+I ran into the same EINVAL with a compressed file that ntfs-3g wrote,
+and compared it with what Windows does.  Two results may be of use
+for 3/3.
 
-One member was replaced by a new one, and I copied all members during the
-recovery, while the array was written to.  The array was then assembled
-from the copies, as after a power failure.  After the resync and the
-recovery I compared it with what had been written.  These are the wrong
-blocks of 4 KiB.  Each case ran twice, with the same count both times:
+Windows Server 2025 writes 0 into the field.  On a volume that it
+made, a compressed file with 5 segments, sparse files with 10 and 12
+segments and a compressed named stream with 3 segments all have a
+compression unit of 0 in every segment after the first.
 
-  near=2, 4 members, first one new     4976 of 16384
-  near=2, 4 members, third one new     4972 of 16384
-  far=2, 4 members, first one new       896 of 16384
-  offset=2, 4 members, first one new   2490 of 16384
-  near=2, 3 members, first one new     2484 of 12288
-  near=3, 3 members, first one new     4955 of 8192
+Windows also takes the value that ntfs-3g writes.  I let ntfs-3g
+write a compressed file of 300 frames onto a volume made by Windows.
+Its $DATA has two segments, and the second one has a compression
+unit of 4.  Windows Server 2025 read the file back with the SHA-256
+of what was written, compact showed it as compressed at 5.3 to 1,
+and chkdsk found no problems.  ntfs3 on the master, 1d02cfd37283,
+fails the open with EINVAL in mi_enum_attr() and marks the volume
+dirty.
 
-mismatch_cnt was 0 in all of them.  With your patches there was no wrong
-block in any of them, also with an internal and a lockless bitmap for
-near=2.  6.18.71 and 6.12.123 without the patches gave the same counts
-as mainline, and 6.6.166 gave none.
-
-I saw one more thing with near=2 over 4 members, where all members were
-set to failfast and the new one had 256 KiB that could not be read
-(dm-dust) in the part that was not recovered yet.  The resync then fails
-the new member, with and without your patches, although it only needs to
-be written there.  With your patches the data was right, so this is only
-about the member, and it could be left for later.
-
-Tested-by: Showta Ishizaki <zakinko@snowrabbit.org>
+I have not tried your patches yet.
 
 Thanks,
 Showta
+
