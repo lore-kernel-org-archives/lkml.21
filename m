@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798538015;
-	b=vLHXGLhqr1YnambjnEo33ygCVQhi4cvjSs2kij9NVe24LIes+Ykkh0qByc+KkaD+8Ogk
-	 hAvjLWGGhIHrX5XEwqpDBvB4TMufVoxZzMiyXXI3U3Is0MytDj49g5nipk1fsRsofUEom
-	 0Qn5JabR0DodJf3olAuOqlr6w8qmImULrt/BCTEfVRyG3kqd5k0xZaidAySx04pL5R5DL
-	 ODb4iUIq2qh21ga5oTVOFZPbekOgCBICHVJgIM1FuUQ0YsuyRSNdRfY728DLKHuCStArx
-	 3O/KxKNQGxwGwQ8Kr07c5KY0356sSGtginl2h0VrZiY1fxS+uI4ZNixzEwZT9YHDiZA==
+	t=1798538022;
+	b=hheEuRUuvDoxaRQPyAoWNEEgFLeps8sYBihzWvEgQTV+7k00vmV6boal+bqP52mMvMiB
+	 s+woKthOzo9aAFUBNyp0dXWZJhXPiLkekz6lOWSX8XD99g3RIA7JrROg33T4yzDUhchIq
+	 utWINm/uzFT16PIldDcxVvpQdN/bUhRBpEqrdCFzDLE1UpYxh/A1aZ4tMd+yJgeQFa+qW
+	 yZyiiAKOEE3l2nXahAkEugl2khgV2SHWlY5tNiXozrYlDETWR+UdCIQO4XmEep5UMVgRl
+	 OuFaO/MaOcKq6ne3dQOgS8m3bO33uzCDOclrEO1eWu396S1HMhI8Yv/pLRO8G68kr1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798538015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798538022;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=w6Ci7v/zY0XBapHvlN9cpyUIKFdvLOMVPUHsxehmo7E=;
-	b=QBpHp0gmox/ix7L7GsgXZrNcq4/Rq8KXodslkGh/oC0gbzj/doVUlc7Et3VQsTHxEPG9
-	 GNR3N303r0tHv4svSsQfnQ2f6b48e5llqTjiJ7d2yhQvu9ZpL45DAY47odBZRVTeor5bs
-	 bFOnv88iWHDyaUElTvyLeSp2bI/WsfZxtnUvod8DDw1YvDEqBltXmZ0gdMFk+NuMpMkBT
-	 1RE9qIHHsAcgIumzBD0y/ZvHISVYj2QJvwI/lB9IZN+CsXD82p6MsW8tgf7d9qk1C8+d3
-	 L0KVnu8kLcQ8ECGhmw8NjWpVvgRuLJZB173/E+3DnNSzlxiI+R3xMaRHRf6MM/ccjAw==
+	bh=MHNqRJYM8Em3kXng9EyZ5fSP4jyMb7R9nzWko4WghQk=;
+	b=YXA5KFai+LaQFZBJ7rDnleXT32cByMZuYezWLUNhV8S+OLNjJWlE7CI1V4sTGqnHetuR
+	 VLhFFarES8vsR1CAo69L5MFIMwTR6T+PlGANJfV3Ic5P0GIoeSumSNlSQGxQJNEPL6ufO
+	 A4cMpM4SkqTBeSd6zteSn6REbC3ZAU3Lka0XT+rpd7pifvD7yc+vS2bETpfd3g9NQ2sg+
+	 94D7slBhP33diCxrZPjHK1GdGaU15bGj+MAdJ7if7NGjWeQBopry6pfGxWdMEBTVnLiWX
+	 NsnX5mL4x++gBcjJ0R705JsBZbKoIeVYOZXFqEtwna649LsjGtP3gqYX45zdLHXztJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BidaSqTx;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LBznPFXS;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79858606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:53:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79858606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3153B606A686
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3153B606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BidaSqTx
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so2517920a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:53:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LBznPFXS
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bba3b1ef79so3258550a91.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:53:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798538015; x=1799142815; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798538021; x=1799142821; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w6Ci7v/zY0XBapHvlN9cpyUIKFdvLOMVPUHsxehmo7E=;
-        b=BidaSqTxWV/LxElPnQMDOSzu5joPpOHxSdYva5avqVZ0QqLs9/iLWqdpfafjTIVhaQ
-         gQFmQ1j+37SRyu2GVH3lNRiEJTlz3bH3kN5GoY5mhQGrQChh9f+oyGXmMcjXvnObuADs
-         gONCNTo64R7kAnCuwcPHvc3HUXqt6mdBodgfTKKrcyealcNg//BQF7Y+pG+nAMe1dYGG
-         26Idc+Pz5lxWt0AcVPcrhfTptN754fFk62/kc4HceSiYCbPKFGWqVkJe9i4Ue/voKeqk
-         ZgS+tCBQY1SArfK0OWy6BgzLftFSWsqu8okXxdxBzVaSPwBaUCTvKmxqCitu3AveENUx
-         OYow==
+        bh=MHNqRJYM8Em3kXng9EyZ5fSP4jyMb7R9nzWko4WghQk=;
+        b=LBznPFXSF3l7t83UhjgJc/OeOJk0PQAzCDIkQBTCA2dBcgzx04Wtv4BR9Ej8vxTvar
+         hRSef7chRLcLyN2EkDdlIz5VNhGZsw8uf5gqBf/c6aAuSDRB0GW5YdkD6GLO3pXJrEhi
+         G/3FRYuuRbxjTxnCb2dY/mWdKsUitBl+0PUxm4SKDJlTRxFjghPcZNgO24ZiE3145gN9
+         9iV1GucFKa8frtewEJiczrmx0mjyYkgv+RLV/A5XLS1DCLl4miNzPKZIjnn90KtzNqG+
+         nyN0fR0hommyY+hoH48+ytPfyO+eNoO98yZU0pVxG1tXbSHGvTHRfHUpDhmiO35Tv18t
+         pyyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798538015; x=1799142815;
+        d=1e100.net; s=20260707; t=1798538021; x=1799142821;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=w6Ci7v/zY0XBapHvlN9cpyUIKFdvLOMVPUHsxehmo7E=;
-        b=mIQqsWy7QRVHbjQX8tqPxnk2NFK5XVa2/1djSx5ukRYwe0fn7xj1/RnsXKOcSWEkf+
-         kJbRZEFpp9cp8znNoUfy5dw9op2RY+3VAxDcBEwLYIb71e2goLXH0lgNPvNe+SgdgTKs
-         nrmKyJ+5tcbHpo+Knr/8PWVemQBQu6b63mPPTgLPlw/lbhjD24oUShUVdLxFbHQqAS3Y
-         uk3OIDCyckL/5su73eg6IeBpsAX37P7rvG5IyJ45YXcYvPbhdR6NVScB50KRwa3oGnfs
-         5JPS/Ppcg7WOqDx541H5GN6qWS8rbVVxN+6BjTW5522OGdd6riWemWaWqA+jaYFMVlDd
-         ALDQ==
-X-Forwarded-Encrypted: i=1; AL+hErEgA85MWVYhseJGCap3gaYJJBD71XrvLdZAvISGCKwd7ZhY5xO7vtmhKaXCd7gf2eGGclmRLHz5UszzklI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHXthw26vBD0mLELv3RfBqIOuO7AvrCAjYcgHFE/uBfYH91aIiS
-	o9LDROPJiLvWba9AUG1CFF1tcy8qdiRnJy5mvwTjzVcdVnSERMx9u6Tc
-X-Gm-Gg: AZFdTZdeuawxpfgLrhCp7aVWuJo+4RRnhxBBasXa7FHvLk0n2PCSZkk7cQbz1Qc8fN8
-	8CCxbbCnkE8k8mMPjIGGeeF10Jsy1HNRc7L6tux2bYi/cI8Kw+I91ElIwVWE2qnd84y0DvlvWD+
-	3cM+LUhnEn9CCR0GAFw2UEmjmjm0qAe3otHf+IYK7RUlekJKXifA9Fz0sK434x/V48iONu0Jpr0
-	1slPr4HwcQ1QW39mc4Kbes20KA2Fmwz4M6yfRVs6tB8S3+NGyqph3RSQ+bPvOldsojmdRZMUUZx
-	sUt3AgH69PkYHO7bLrTUafM5aGlWcsv9hMv+5PX5ghMyQ4It0003iadgaHK4n5kfDAct08KsetX
-	fQYXDAAQeDxBG45DFILdlKNv2pHz1+BSiwqW3sdYp0xTCw0FYaUE+2IrgOJXbYNAXQNvpbkGac5
-	jAYulw1M9uT8z193cQxoCWLlKzApTW/O2Ok79OwrpXQnwU5w6VxSGrK5KSNMIPaAvtWlAVvBsEj
-	mOdJBItn6bGK8vov8NfZsDfAKOzwp0gtJg6kGXzrd/uRIs1RxqAtWdFfSpdTM5TB+/hF1UmzuRH
-	j1HoE80CZjaD7u2euBoQJro8+8gJDB9atVftQJbZsrOYvtffoGjFai8PUVaHTTSkEA==
-X-Received: by 2002:a17:90a:e7d0:b0:3b9:b93b:93cc with SMTP id 98e67ed59e1d1-3bbbb7bf457mr17775420a91.32.1798538014631;
-        Tue, 29 Dec 2026 01:53:34 -0800 (PST)
+        bh=MHNqRJYM8Em3kXng9EyZ5fSP4jyMb7R9nzWko4WghQk=;
+        b=m294MzB4AiR0EvccMmlwf0XQpMwI44SrLRcVI1Lgnunm2j2lFIIuADGFtSCnquGWgO
+         Xi9nCGO26wr4TNOC1h+JR2CAwDxOFFHmXdAsvPLmaioHkfvlHZB/0fj6ZgHfl35YVOlN
+         3P63l+0bZxYYLDdzVTiPtYqf5C2ILC3kbyOB+WuIACCfBE+dqBLElYVQ+9RMwrJOXzxA
+         SEtZIUwp9wjvqAtyzF+bcFJuvwnq/jeu2WSQa9BeVw7EHJnCdb8Nz1h15qO9/VxSzc1r
+         crR4rGkqMLxpfGci0UVq0uVr5WJJvrD6/0avlTxN1Zah2/S6HYcswRuLEITGKvquaDzi
+         rvdQ==
+X-Forwarded-Encrypted: i=1; AL+hErGbAoX4s4DIffYC0T3p3BxFElb8QwXaAZFJXushk7LAkwmXMKf/0aZ/hdObVuzg/XQMaTWEgJuzedRnHB4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/wQJy1VEZTXs/GFnNKfdzP+Np+WysrA5+QNK3xbr4U+RiU/cs
+	imHSKMUAUcuAkH/InBEUFbHDHNA9veDU+7x460m8CTKfYbabRlzOxFSq
+X-Gm-Gg: AZFdTZeW4tVDXyZweoT8zQQWYD6qw5j2wo8ApzVx7+fwaT9xO7YNrC7mRJxHx+6CEEc
+	h7vA36P3fOy0nQsJr1/S7VUvLSxqFCjqHTcTnkxCdmFZvZHolNhqg06NYtzqMZunEGzZy8wfyBt
+	voEWqnOUz5va9eyoJ4eVEnIgOWDnjw9Z35FJdrysP8SYa6LC836Thr/zBIrYZF3uoSjPd5ZA5sb
+	4ks/3fn0SturmfMDUl/hbk1UKEPdSEt9XT4VJ92eNRHTZ+DO6UUd18d91ItSvxDKo4dV47YAsHh
+	nqciMd15lq4Q7Pm9O/cMkaH+KshOD5ipsFOIkdAv7au9q5xmgu02FpYrLmGH1KlO1k/i5MAi/dU
+	/+guCQq/c7P+8vrmBLaqWTTxu1JoGaBUny807akUaMdMUu3/vH2gpd314gm7zPRJHy2O3l4DY3X
+	/EJC65/2EqOIH6FkjalC/72GwAF3mD9U47w5jqeZBUVTnX+PoRFHU4pHK5Dt2iW3cYKuy732EnB
+	fpfjCZ9JOV4MpTCOVR3oDW6U8uAa3oSe0c5yBBQIUBOPrVfMB1KuHExD/2DiQN2TRP8zbkj+2iR
+	+qfSHobP8XqMAWjOZtoyFsGartFKRu/KT2fPaHZ/AbG9Yjbg39NsLOLX8OnE1udn
+X-Received: by 2002:a17:90b:2547:b0:3bb:8582:d37 with SMTP id 98e67ed59e1d1-3bbbb44de22mr16770897a91.19.1798538021296;
+        Tue, 29 Dec 2026 01:53:41 -0800 (PST)
 Received: from dell (n220246052102.netvigator.com. [220.246.52.102])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc3cbbeca6sm22208048a91.0.2026.12.29.01.53.32
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm46583345a91.14.2026.12.29.01.53.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 01:53:34 -0800 (PST)
+        Tue, 29 Dec 2026 01:53:40 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Antoine Tenart <atenart@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: linux-crypto@vger.kernel.org,
+To: Lucas Stach <l.stach@pengutronix.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+Cc: Russell King <linux+etnaviv@armlinux.org.uk>,
+	Christian Gmeiner <christian.gmeiner@gmail.com>,
+	etnaviv@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2] crypto: safexcel - disable ring IRQs before destroying workqueues
-Date: Tue, 29 Dec 2026 17:53:30 +0800
-Message-ID: <20261229095330.2923135-1-0xbeac@gmail.com>
+Subject: [PATCH v2] drm/etnaviv: quiesce GPU and disable IRQ before destroying workqueue
+Date: Tue, 29 Dec 2026 17:53:35 +0800
+Message-ID: <20261229095335.2923222-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -99,189 +102,214 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-safexcel_request_ring_irq() registers per-ring threaded IRQ handlers via
-devm_request_threaded_irq(), and safexcel_irq_ring_thread() queues work
-onto priv->ring[ring].workqueue (and safexcel_handle_inv_result() can
-also queue onto any other ring's workqueue via safexcel_select_ring()).
-Because the IRQs are devm-managed, they remain active until after the
-remove callback returns.
+etnaviv_gpu_platform_probe() registers irq_handler() via
+devm_request_irq() with the interrupt enabled by default, while gpu->wq
+is only allocated in etnaviv_gpu_bind() and is destroyed as the very
+first step of etnaviv_gpu_unbind() before stopping the scheduler,
+draining in-flight jobs, suspending the hardware, or disabling the IRQ.
 
-safexcel_remove() resets the ring base addresses, disables clocks, and
-destroys the ring workqueues without disabling or synchronizing the ring
-IRQs first, allowing an active ring IRQ thread to queue work onto a
-freed workqueue:
+If a sync-point interrupt fires during unbind after gpu->wq has been
+destroyed, irq_handler() calls queue_work(gpu->wq, &gpu->sync_point_work)
+and triggers a workqueue slab-use-after-free:
 
   BUG: KASAN: slab-use-after-free in __queue_work
-  queue_work_on
-  safexcel_irq_ring_thread
-  irq_thread_fn
+  Call Trace:
+   __queue_work
+   queue_work_on
+   irq_handler
+   ...
+   etnaviv_gpu_unbind
 
-safexcel_pci_remove() likewise destroys the ring workqueues without
-disabling ring IRQs or clearing their affinity hints.
-
-Add a two-pass safexcel_cleanup_rings() helper that first disables all
-ring IRQs and clears their affinity hints across all rings before
-cancelling pending dequeue work and destroying the ring workqueues,
-closing both the same-ring and cross-ring UAF windows. Reset the
-hardware rings (also disabling the DFE/DSE ring threads and ring AIC
-interrupts) only after all ring workqueues have been torn down and
-before disabling clocks, so drained or running dequeue work cannot
-trigger DMA against zeroed ring base addresses. Use the same teardown
-helper in safexcel_probe_generic()'s error paths.
+Request gpu->irq with IRQF_NO_AUTOEN in etnaviv_gpu_platform_probe()
+and enable it at the end of etnaviv_gpu_bind() once gpu->wq is ready.
+In etnaviv_gpu_unbind(), stop irq_handler() from re-arming scheduler
+timeout work via drm_sched_fault() and call etnaviv_sched_fini(), then
+wait (bounded by a timeout) with gpu->irq still enabled for active
+events in gpu->event_bitmap to complete so completion interrupts can
+release event_alloc() runtime PM references and scheduler credits.
+Disable the IRQ and flush gpu->wq before halting the GPU with
+etnaviv_gpu_hw_suspend() (also covering power/control=on where runtime
+suspend does not run) in both CONFIG_PM and !CONFIG_PM builds,
+resetting the GPU and aborting any remaining events if the wait times
+out or the GPU faulted so suspend can halt the GPU and disable clocks,
+and destroy gpu->wq only afterward.
 
 The issue was found with an experimental static analysis tool we are
 developing, confirmed by manual code review, and reproduced under KASAN
 in QEMU with mocked hardware registers.
 
-Fixes: 1b44c5a60c13 ("crypto: inside-secure - add SafeXcel EIP197 crypto engine driver")
-Fixes: 625f269a5a7a ("crypto: inside-secure - add support for PCI based FPGA development board")
+Fixes: a7790d78092e ("drm/etnaviv: move workqueue to be per GPU")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
 Changes in v2:
-- Split ring teardown into a two-loop safexcel_cleanup_rings() helper so
-  all ring IRQs are disabled and synchronized before any ring workqueue
-  is destroyed, preventing cross-ring queue_work() UAF via
-  safexcel_handle_inv_result() -> safexcel_select_ring().
-- Cancel pending dequeue work with cancel_work_sync() before
-  destroy_workqueue() and call safexcel_hw_reset_rings() (also disabling
-  DFE/DSE threads and ring AIC interrupts) only after all ring
-  workqueues are destroyed and before disabling clocks, avoiding DMA to
-  address 0 when ring base addresses are zeroed.
+- Guard drm_sched_fault() with gpu->unbinding and synchronize_irq()
+  before etnaviv_sched_fini() so an MMU fault cannot re-arm scheduler
+  timeout work after the scheduler is torn down.
+- Wait up to 1s with gpu->irq enabled for active events in
+  gpu->event_bitmap to complete so in-flight jobs can release
+  event_alloc() runtime PM references and scheduler credits before
+  suspend.
+- Disable gpu->irq, flush gpu->wq, and call etnaviv_gpu_hw_suspend()
+  explicitly (also halting the FE when power/control=on pins runtime PM
+  active) before suspend/clock disable in both CONFIG_PM and !CONFIG_PM
+  builds, resetting the GPU and aborting remaining events (signaling
+  fences with -ECANCELED and dropping submit/PM references) on timeout
+  or fault, and destroy gpu->wq only afterward.
 - Describe how the issue was found and verified.
 
-v1: https://lore.kernel.org/r/20261229044835.2617900-1-0xbeac@gmail.com
+v1: https://lore.kernel.org/r/20261229044906.2618216-1-0xbeac@gmail.com
+
+This conflicts textually with patch 4/9 of Christian Gmeiner's
+"Report GPU clock changes to userspace" v3 series. I can rebase on top
+of it if preferred.
 
 Notes:
-  Compile-tested with `make W=1 drivers/crypto/inside-secure/safexcel.o`
-  (0 warnings). Reproduced the slab-use-after-free in an x86_64 KASAN QEMU
-  guest using an out-of-tree DT overlay test module with mocked MMIO, and
-  verified 10/10 iterations pass cleanly with v2 applied. Not tested on
-  physical EIP97/EIP197 hardware.
+  Compile-tested with `make W=1 drivers/gpu/drm/etnaviv/etnaviv_gpu.o`
+  (0 warnings). Reproduced the slab-use-after-free in an x86_64 KASAN
+  QEMU guest using an out-of-tree test module with mocked GPU
+  registers, and verified 10/10 iterations pass cleanly across idle
+  unbind, in-flight job completion, hung-job timeout recovery, and
+  power/control=on (pm_runtime_forbid) scenarios. Not tested on
+  physical Vivante GPU hardware.
 
- drivers/crypto/inside-secure/safexcel.c | 63 ++++++++++++++++---------
- 1 file changed, 42 insertions(+), 21 deletions(-)
+ drivers/gpu/drm/etnaviv/etnaviv_gpu.c | 74 ++++++++++++++++++++++++---
+ drivers/gpu/drm/etnaviv/etnaviv_gpu.h |  1 +
+ 2 files changed, 69 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/crypto/inside-secure/safexcel.c b/drivers/crypto/inside-secure/safexcel.c
-index c8b559bf084f..4665b0c42e63 100644
---- a/drivers/crypto/inside-secure/safexcel.c
-+++ b/drivers/crypto/inside-secure/safexcel.c
-@@ -1381,6 +1381,27 @@ static void safexcel_init_register_offsets(struct safexcel_crypto_priv *priv)
- 	}
- }
+diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+index 9faf528..18c12f6 100644
+--- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
++++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
+@@ -1597,7 +1597,8 @@ static irqreturn_t irq_handler(int irq, void *data)
+ 		if (intr & VIVS_HI_INTR_ACKNOWLEDGE_MMU_EXCEPTION) {
+ 			dump_mmu_fault(gpu);
+ 			gpu->state = ETNA_GPU_STATE_FAULT;
+-			drm_sched_fault(&gpu->sched);
++			if (!READ_ONCE(gpu->unbinding))
++				drm_sched_fault(&gpu->sched);
+ 			intr &= ~VIVS_HI_INTR_ACKNOWLEDGE_MMU_EXCEPTION;
+ 		}
  
-+static void safexcel_hw_reset_rings(struct safexcel_crypto_priv *priv);
-+
-+static void safexcel_cleanup_rings(struct safexcel_crypto_priv *priv)
-+{
-+	int i;
-+
-+	for (i = 0; i < priv->config.rings; i++) {
-+		if (priv->ring[i].irq) {
-+			disable_irq(priv->ring[i].irq);
-+			irq_set_affinity_hint(priv->ring[i].irq, NULL);
-+		}
-+	}
-+
-+	for (i = 0; i < priv->config.rings; i++) {
-+		if (priv->ring[i].workqueue) {
-+			cancel_work_sync(&priv->ring[i].work_data.work);
-+			destroy_workqueue(priv->ring[i].workqueue);
-+		}
-+	}
-+}
-+
- /*
-  * Generic part of probe routine, shared by platform and PCI driver
-  *
-@@ -1685,33 +1706,42 @@ static int safexcel_probe_generic(void *pdev,
- 	ret = safexcel_hw_init(priv);
- 	if (ret) {
- 		dev_err(dev, "HW init failed (%d)\n", ret);
--		goto err_cleanup_rings;
-+		goto err_reset_rings;
- 	}
+@@ -1834,6 +1835,8 @@ static int etnaviv_gpu_bind(struct device *dev, struct device *master,
+ 	init_waitqueue_head(&gpu->fence_event);
  
- 	ret = safexcel_register_algorithms(priv);
- 	if (ret) {
- 		dev_err(dev, "Failed to register algorithms (%d)\n", ret);
--		goto err_cleanup_rings;
-+		goto err_reset_rings;
- 	}
+ 	priv->gpu[priv->num_gpus++] = gpu;
++	WRITE_ONCE(gpu->unbinding, false);
++	enable_irq(gpu->irq);
  
  	return 0;
  
--err_cleanup_rings:
--	for (i = 0; i < priv->config.rings; i++) {
--		if (priv->ring[i].irq)
--			irq_set_affinity_hint(priv->ring[i].irq, NULL);
--		if (priv->ring[i].workqueue)
--			destroy_workqueue(priv->ring[i].workqueue);
--	}
-+err_reset_rings:
-+	safexcel_cleanup_rings(priv);
-+	safexcel_hw_reset_rings(priv);
-+	return ret;
- 
-+err_cleanup_rings:
-+	safexcel_cleanup_rings(priv);
+@@ -1850,6 +1853,55 @@ out_thermal:
  	return ret;
  }
  
- static void safexcel_hw_reset_rings(struct safexcel_crypto_priv *priv)
- {
--	int i;
-+	int i, pe;
++static void etnaviv_gpu_abort_events(struct etnaviv_gpu *gpu)
++{
++	unsigned int i;
 +
-+	for (pe = 0; pe < priv->config.pes; pe++) {
-+		/* Disable command and result descriptor ring threads */
-+		writel(0, EIP197_HIA_DFE_THR(priv) + EIP197_HIA_DFE_THR_CTRL(pe));
-+		writel(0, EIP197_HIA_DSE_THR(priv) + EIP197_HIA_DSE_THR_CTRL(pe));
++	for_each_set_bit(i, gpu->event_bitmap, ETNA_NR_EVENTS) {
++		struct dma_fence *fence = gpu->event[i].fence;
++
++		gpu->event[i].fence = NULL;
++		if (fence) {
++			dma_fence_set_error(fence, -ECANCELED);
++			dma_fence_signal(fence);
++		}
++		if (gpu->event[i].submit) {
++			etnaviv_submit_put(gpu->event[i].submit);
++			gpu->event[i].submit = NULL;
++		}
++		gpu->event[i].sync_point = NULL;
++		event_free(gpu, i);
 +	}
- 
- 	for (i = 0; i < priv->config.rings; i++) {
-+		/* Disable ring interrupts */
-+		writel(GENMASK(31, 0),
-+		       EIP197_HIA_AIC_R(priv) + EIP197_HIA_AIC_R_ENABLE_CLR(i));
++}
 +
- 		/* clear any pending interrupt */
- 		writel(GENMASK(5, 0), EIP197_HIA_CDR(priv, i) + EIP197_HIA_xDR_STAT);
- 		writel(GENMASK(7, 0), EIP197_HIA_RDR(priv, i) + EIP197_HIA_xDR_STAT);
-@@ -1798,18 +1828,13 @@ err_core_clk:
- static void safexcel_remove(struct platform_device *pdev)
++static void etnaviv_gpu_quiesce(struct etnaviv_gpu *gpu)
++{
++	unsigned long timeout = jiffies + msecs_to_jiffies(1000);
++
++	/*
++	 * Wait for already-submitted jobs to complete while gpu->irq is
++	 * still enabled, so completion IRQs can release event_alloc()
++	 * runtime PM references and scheduler credits.
++	 */
++	while (!bitmap_empty(gpu->event_bitmap, ETNA_NR_EVENTS) &&
++	       time_is_after_jiffies(timeout))
++		usleep_range(1000, 2000);
++
++	disable_irq(gpu->irq);
++	flush_workqueue(gpu->wq);
++
++	if (!bitmap_empty(gpu->event_bitmap, ETNA_NR_EVENTS) ||
++	    gpu->state == ETNA_GPU_STATE_FAULT) {
++		if (!bitmap_empty(gpu->event_bitmap, ETNA_NR_EVENTS))
++			dev_warn(gpu->dev,
++				 "timed out waiting for GPU events during unbind, resetting\n");
++		mutex_lock(&gpu->lock);
++		etnaviv_hw_reset(gpu);
++		mutex_unlock(&gpu->lock);
++		etnaviv_gpu_abort_events(gpu);
++	}
++}
++
+ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
+ 	void *data)
  {
- 	struct safexcel_crypto_priv *priv = platform_get_drvdata(pdev);
--	int i;
+@@ -1857,18 +1909,28 @@ static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
  
- 	safexcel_unregister_algorithms(priv);
-+	safexcel_cleanup_rings(priv);
- 	safexcel_hw_reset_rings(priv);
+ 	DBG("%s", dev_name(gpu->dev));
  
- 	clk_disable_unprepare(priv->reg_clk);
- 	clk_disable_unprepare(priv->clk);
+-	destroy_workqueue(gpu->wq);
 -
--	for (i = 0; i < priv->config.rings; i++) {
--		irq_set_affinity_hint(priv->ring[i].irq, NULL);
--		destroy_workqueue(priv->ring[i].workqueue);
--	}
- }
++	WRITE_ONCE(gpu->unbinding, true);
++	synchronize_irq(gpu->irq);
+ 	etnaviv_sched_fini(gpu);
  
- static const struct safexcel_priv_data eip97ies_mrvl_data = {
-@@ -1966,13 +1991,9 @@ static int safexcel_pci_probe(struct pci_dev *pdev,
- static void safexcel_pci_remove(struct pci_dev *pdev)
- {
- 	struct safexcel_crypto_priv *priv = pci_get_drvdata(pdev);
--	int i;
+ 	if (IS_ENABLED(CONFIG_PM)) {
+-		pm_runtime_get_sync(gpu->dev);
+-		pm_runtime_put_sync_suspend(gpu->dev);
++		if (!pm_runtime_resume_and_get(gpu->dev)) {
++			etnaviv_gpu_quiesce(gpu);
++			etnaviv_gpu_hw_suspend(gpu);
++			pm_runtime_put_sync_suspend(gpu->dev);
++		} else {
++			disable_irq(gpu->irq);
++			cancel_work_sync(&gpu->sync_point_work);
++			etnaviv_gpu_abort_events(gpu);
++		}
+ 	} else {
++		etnaviv_gpu_quiesce(gpu);
+ 		etnaviv_gpu_hw_suspend(gpu);
+ 		etnaviv_gpu_clk_disable(gpu);
+ 	}
  
- 	safexcel_unregister_algorithms(priv);
--
--	for (i = 0; i < priv->config.rings; i++)
--		destroy_workqueue(priv->ring[i].workqueue);
--
-+	safexcel_cleanup_rings(priv);
- 	safexcel_hw_reset_rings(priv);
- }
++	destroy_workqueue(gpu->wq);
++
+ 	if (gpu->mmu_context)
+ 		etnaviv_iommu_context_put(gpu->mmu_context);
  
+@@ -1931,7 +1993,7 @@ static int etnaviv_gpu_platform_probe(struct platform_device *pdev)
+ 	if (gpu->irq < 0)
+ 		return gpu->irq;
+ 
+-	err = devm_request_irq(dev, gpu->irq, irq_handler, 0,
++	err = devm_request_irq(dev, gpu->irq, irq_handler, IRQF_NO_AUTOEN,
+ 			       dev_name(dev), gpu);
+ 	if (err) {
+ 		dev_err(dev, "failed to request IRQ%u: %d\n", gpu->irq, err);
+diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
+index e89d591..f8242ba 100644
+--- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
++++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
+@@ -150,6 +150,7 @@ struct etnaviv_gpu {
+ 
+ 	void __iomem *mmio;
+ 	int irq;
++	bool unbinding;
+ 
+ 	struct etnaviv_iommu_context *mmu_context;
+ 	unsigned int flush_seq;
 
 base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
