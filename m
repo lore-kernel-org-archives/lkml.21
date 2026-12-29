@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798587225;
-	b=MhjYIYhHD2xFzvyTuJ5qDvMNQjwK8wbfIHN2Iw5Poo3l9lFxLAAO9vAw21+zFTV/WA1V
-	 5zxT/RpAfaAiwVQlRQzaQeIHUtK4jQ8POFT7xPDoAbc6EbJZZE5sytXdXls/WVAQ9na1K
-	 wnFpjFkmBGosj5XDFEaU6kd96+I8iCmmdIS6PnQZWywgWedUPUOqQb80ff/ZdWa5L9mf+
-	 lLB5cL/H4VWCdzq/caGaKtBNRdu+X0aB3L1sTuvwY6zOxRh9EYFQIRESq6MTC8jn7Rokz
-	 9cqaXtPUWUoOtUfsgk2IWICccVCNoqSeggg8VqZnzeY5/99zCNe7hQTbFZD1fTjINoQ==
+	t=1798587252;
+	b=jpNOkv8tvVD+gT0Br+O2Qz8Fg88YyiSQsmkPSpabxLC070F6AUmbPcAbS5XEyG9StuXv
+	 a902au+xdwzKzLZ28t4Y9TtHTyUPuio/iAJNvgBpOEn4cc4jRRxppEKDbjkVgerRHR4aP
+	 bAVcQvdnX39fE0qzMVa4NscYGkmfHYZLnia6ta7nufhXQneTCF7y1tR/y8MG6m86Njwg9
+	 hz0OJynH5ofVHACzWokr2tlR0zLGV8Ltv+HuLhhRhHcF579zTG37BCHO1RdmTHCsp0CAA
+	 tDK4h4AHuGu8RR8rT1UD9+ij19CHIEvVWM9EYFDAzsdHch/fLKcTf3/j1gqOWdDJDng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798587225;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798587252;
+	h=Received:DKIM-Signature:Date:From:To:Subject:Message-Id:In-Reply-To:
+	 References:X-Mailer:Mime-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=EBccyApp1rRZfHeqPcMU0pleIiZmqkZd1RGT/6md3Go=;
-	b=v+EwWlxK1A85lOubclaZLSdPj/JMz3hWQuUg4kUjo5DpHF9suAZighttxTlysQggur7d
-	 BsjbLZUpzTqKaRM0nE8IDMVxEKe1fdVI7AETiD2NnDLGn0U6tmioLszWK6C2hFBexsFoG
-	 IqGIF9z6UhHuIB/0iYsMim6NWcapfcg6ENHcwfck0rwLf7Y6Do9EyJzjQF8msIXZDIBfd
-	 WVvIEe4cx/mfNfpGpRHzmK3IlDDBfalWIFXmrEJgKl8cnSVEttiTLHmv4cxqbu+rUetDs
-	 HuFrvPq8EhX/CMZnZg3cGSC/y2EMKvXBfJHdzEg4r8H9vd/U11HpeBl1ISXBb+w6ZLQ==
+	bh=zTUNhK6SaYbMnkD7nF5+WhGxK3hJrnb2yE/j8Q8H9KY=;
+	b=TiK47nHC1P86A/+8111Idp078Y1tuUsgnl2gWmu7pcE396hBT9ykUib2163mwAt6aICN
+	 7c/sIJ48H1bCW8yIpzE/HYWNY0WADD+wSRS5WEnaY6GKA1qLTGzfSKLoptOIsk97LPZu8
+	 Za9h5JCGHZpQhKyJ6g2aqQ8BpMsIRDIoV8PyEq0lXkT2KTEjxanAdHdJeBhe0Bp41NZx6
+	 SjQnn3O+N0sTK4Xtb8AxwOXSXOY+NzKySarjqr/yZ5Fyom0by0IWCGduvJjZ+tbXz5hAC
+	 TTdIN22NftkGNwK2e7gGnzG5OQuHTKAgPAcyWuPmhnVl+wBeETFGgDmvPk9FMqJ5mRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRa958gP;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2O7zxUG2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E4E606A31F;
-	Tue, 29 Dec 2026 23:33:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13625606A31F;
+	Tue, 29 Dec 2026 23:34:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRa958gP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 682F71F000D9;
-	Tue, 29 Dec 2026 23:33:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798587224;
-	bh=EBccyApp1rRZfHeqPcMU0pleIiZmqkZd1RGT/6md3Go=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=fRa958gPWgI35rBz3WIPdJ5UcAFNnGxC4lmGfNjly30zSXp7nlrTcYI1XWog54r24
-	 ANSWKQoibqy3uummS0wP7+abJGQSpKk5feCoJ/s4EzC9OrTJe2D9AJViZ8Ahn1fm+t
-	 gbg+b/KvcVl59dwAbs5Pzj9hj23P7TisBH1Ed1RzdRN6YyO+hiZX0FWfIEWcX5HvRm
-	 nOqj6mtmn38HmijOSYEgdSKJUDHRJY6NxGw+lZw9L8c9Z+IbhtxF715XoAQ6dSDwhe
-	 RKy+VASJrmEGFWh0Qigs/0dhKbBJZ8Ash4NluDXdLy6n8zXpWFSP8Tp6WztJcKoqAN
-	 Qw0wr+9uFwiTg==
-Date: Tue, 29 Dec 2026 15:33:43 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Xin Yi Hsu <xy@heapracer.io>
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>, Jamal Hadi Salim
- <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
- <horms@kernel.org>, Vladimir Oltean <vladimir.oltean@nxp.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] net/sched: taprio: start newly created qdisc
- deactivated
-Message-ID: <20261229153343.6ebf6f51@kernel.org>
-In-Reply-To: <20261219191618.163132-1-xy@heapracer.io>
-References: <20261219191618.163132-1-xy@heapracer.io>
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2O7zxUG2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65DEA1F000D9;
+	Tue, 29 Dec 2026 23:34:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1798587251;
+	bh=zTUNhK6SaYbMnkD7nF5+WhGxK3hJrnb2yE/j8Q8H9KY=;
+	h=Date:From:To:Subject:In-Reply-To:References;
+	b=2O7zxUG2RznZinVd6lkaNZpBNp11NnirQbmvXKlc/WSw7lFRtebQWYY/c+FOhxPwj
+	 zixH2PL8kuc9xHYlEmM+VwURAU49QnR61Zj7v2PSE7B29hUy/bG4l86KCBM6bVgG7p
+	 nLZMqo7bqO+8lC9kOTSiQaj8hNlljHzBjvqjpRFU=
+Date: Tue, 29 Dec 2026 15:34:10 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>, "Matthew Wilcox (Oracle)"
+ <willy@infradead.org>, Jan Kara <jack@suse.cz>, Vishal Moola
+ <vishal.moola@gmail.com>, fujunjie <fujunjie1@qq.com>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that
+ move backwards
+Message-Id: <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
+In-Reply-To: <20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
+References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev>
+	<20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,75 +60,251 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sat, 19 Dec 2026 19:16:18 +0000 Xin Yi Hsu wrote:
-> A newly allocated taprio qdisc starts with __QDISC_STATE_DEACTIVATED
-> clear, yet taprio_init() calls taprio_change() which arms
-> q->advance_timer in software mode. Before the newly created qdisc is
-> first activated through transition_one_qdisc() -- during qdisc_create()
-> error unwind, while the device is down, or while the link has no
-> carrier -- advance_sched() can fire and call __netif_schedule(sch).
-> Because __QDISC_STATE_DEACTIVATED is not set, __netif_schedule() queues
-> the never-activated qdisc onto softnet_data::output_queue so
-> net_tx_action() runs qdisc_run(sch) -> taprio_dequeue() ->
-> taprio_dequeue_from_txq().
+(a little fyi status update)
 
-The fix looks odd, the code seems like it wants to stop and start
-the timer when necessary. Looks like change unintentionally starts
-it which is what we should be addressing rather than adding
-unidiomatic workarounds. 
+On Sun, 27 Dec 2026 22:46:53 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
 
-> This causes use-after-free races on never-activated taprio instances:
-> 
-> - On a down device (where qdisc_graft() skips dev_deactivate()) or, by
->   code inspection, on an UP device without carrier (where
->   dev_deactivate_queue() only sees dev_queue->qdisc == &noop_qdisc) and
->   during qdisc_create() error unwind, taprio_destroy() calls
->   hrtimer_cancel(&q->advance_timer) and qdisc_synchronize(sch) before
->   freeing q->qdiscs[]. Because net_tx_action() clears
->   __QDISC_STATE_SCHED before calling qdisc_run(q), qdisc_synchronize()
->   can return while taprio_dequeue_from_txq() is still walking
->   q->qdiscs[], causing a KASAN slab-use-after-free (8-byte read in
->   taprio_dequeue_from_txq+0x7e8/0x920 on kmalloc-2k q->qdiscs[]
->   allocated by taprio_init() and freed by taprio_destroy()) and a
->   subsequent NULL pointer dereference once q->qdiscs is cleared.
-> 
-> - By code inspection, on the same down or carrier-off paths,
->   net_tx_action() -> taprio_dequeue() can also race with unlocked child
->   replacement in taprio_graft() and unlocked child resets in
->   taprio_reset() called from __qdisc_destroy().
-> 
-> Set __QDISC_STATE_DEACTIVATED on sch in taprio_init() before
-> taprio_change() can arm q->advance_timer, pairing with the
-> __QDISC_STATE_DEACTIVATED check in __netif_schedule() added by commit
-> d6f81fd6abe2 ("net: sched: prevent scheduling deactivated qdiscs").
-> Since taprio can only be attached as a root qdisc:
-> 
-> - In software and txtime-assist modes, taprio_attach() installs sch on
->   dev_queue->qdisc_sleeping, so dev_activate() -> transition_one_qdisc()
->   clears __QDISC_STATE_DEACTIVATED when publishing sch on
->   dev_queue->qdisc, and dev_deactivate() sets it again before teardown.
-> - In full-offload mode, taprio_attach() bypasses sch and attaches the
->   per-TXQ children directly; sch is never enqueued, dequeued, or
->   scheduled by advance_timer, so leaving the bit set on the root is
->   harmless while transition_one_qdisc() activates the children.
+> We should be very careful with changes to readahead.  It's total
+> whack-a-mole - improve one thing and another thing worsens.  
 
-Trim down the commit message please.
+And boy I agree with myself now!  I've done ~7 rounds on this and every
+damn thing I tried ended up regressing some other case during testing.
 
-> Discovery, validation, and testing:
-> This bug was discovered by an AI-assisted static/dynamic analysis
-> workflow (Kestrel) and reproduced on an unmodified Linux v7.4-rc7
-> kernel with KASAN enabled (no injected delays, kernel patches, or error
-> injection; 5/5 runs hit the slab-use-after-free via an unprivileged
-> user/network namespace reproducer on a 256-TXQ down dummy interface).
-> This patch was built with W=1 (0 warnings) on v7.4-rc7 with KASAN,
-> PROVE_LOCKING, DEBUG_MUTEXES, and DEBUG_ATOMIC_SLEEP enabled, and
-> verified in QEMU/KVM across 30 rounds of the private unprivileged userns
-> reproducer with no KASAN or lockdep warnings (tc-testing selftests were
-> not run).  The patch and changelog were drafted with AI assistance and
-> reviewed by the author.
--- 
-pw-bot: cr
+Qiliang, am I correct in believing that we've never adequately handled
+this access pattern?  That there's no known previous kernel which did
+this well?
+
+Here's what I presently have.  It's the only fix I can thus-far find
+which doesn't regress something else.  I don't like that it messes
+around with pte-walking to infer access direction.  This is new to
+readahead.  swap_readahead kinda does this, but it's constrained and is
+more justified with swap.
+
+I'm presently trying to find an adequate solution which avoids adding a
+field to the vma to track corner-case readahead mmap access patterns
+and which avoids newly introducing page-table-peeking into readahead.
+
+
+
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: mm/filemap: read ahead for backwards mmap faults
+Date: Tue, 29 Dec 2026 14:13:21 -0800
+
+Qiliang Yuan reports that reading a cold 2 GiB file backwards through
+a MADV_HUGEPAGE mapping slowed from 0.53 to 42.23 seconds after commit
+0b9c0aeba938 ("mm/filemap: count only the faulting address as a mmap hit").
+A single fault can map a whole large folio with a PMD.  Accesses to
+the rest of the folio then cause no faults to bring mmap_miss back
+down.  Once readahead stops, the reader can take a major fault for
+every base page.
+
+MADV_SEQUENTIAL has a longstanding problem with the same walk, which
+took 52.42 seconds in Qiliang's test.  Readahead goes forwards into
+the part of the file the reader has just visited.  Each read can
+bring in as little as one new page.
+
+This patch reads a window ending at the fault if the next window is
+cached and mapped in this VMA and the page below the fault is absent
+from the page cache.  Keep both windows aligned and inside the VMA.
+Limit their size to the lesser of VM_READAHEAD_PAGES and the file's
+readahead setting.  Leave asynchronous readahead on the file alone.
+
+Another mapping can populate the page cache, and fault-around
+can install PTEs during the fault itself.  Check for
+present PTEs across page table boundaries and skip backwards readahead
+if fault-around just mapped other pages.  These checks are only hints.
+Another thread can populate the same VMA.
+
+For MADV_HUGEPAGE, try this only after mmap_miss has stopped normal
+readahead.  Require the upper window to lie in the same hugepage region
+so that one fault per hugepage cannot sustain backwards readahead.
+
+In tests of the longer version, cold backwards walks were about 9x
+faster with MADV_HUGEPAGE and 18x faster with MADV_SEQUENTIAL.  The
+full walks read the same number of bytes as before.
+
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Closes: https://lore.kernel.org/20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev/
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Jan Kara <jack@suse.cz>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+---
+The measurements below are from the version before simplification.
+This shorter version has not been run.
+
+The following are medians of three cold backwards walks of a 2 GiB
+file in an x86-64 guest with 4 KiB pages and 128 KiB readahead.
+
+                         Seconds             Major faults
+                       Before   After       Before   After
+  ext4 MADV_SEQUENTIAL  69.01    3.85       524288   16415
+  XFS  MADV_SEQUENTIAL  85.51    4.46       524288   16415
+  ext4 MADV_HUGEPAGE    62.80    6.95       473188   43528
+  XFS  MADV_HUGEPAGE    74.63    8.38       473188   43528
+
+The amount of data read was unchanged on these walks.  In a separate
+test another mapping first read the window above an isolated fault.
+Both kernels read just 4 KiB at the fault in all 24 trials per kernel.
+
+A backwards walk stopping 31 pages short of the start of the file
+read an extra 124 KiB, consistent with reading the rest of the final
+window.
+
+In a further 148 trials per kernel, 73 of 74 workload groups had
+identical read_bytes counts.  One concurrent ext4 trial read 44 KiB
+more with the patch.  The repeat showed no difference.
+
+Concurrent faults during remapping, mprotect(), MADV_DONTNEED and
+truncation produced no unexpected signals or stable data errors.
+Separate integrity checks verified all 131072 pages of a 512 MiB file
+on both filesystems.  Tests under memcg reclaim and block cgroup
+congestion completed without kernel warnings.
+
+Instrumentation confirmed the fault-around exclusion and the fallbacks
+for a missing PTE table and a nonpresent PTE.  It did not establish
+that PTE teardown raced with the lockless read or that a huge PMD
+transition occurred during the check.  mm_find_pmd() never returned
+NULL in the boundary tests.
+
+ include/linux/mm.h |    1 
+ mm/filemap.c       |   83 ++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 83 insertions(+), 1 deletion(-)
+
+--- a/include/linux/mm.h~mm-filemap-read-ahead-for-backwards-mmap-faults
++++ a/include/linux/mm.h
+@@ -745,6 +745,7 @@ struct vm_fault {
+ 	};
+ 	enum fault_flag flags;		/* FAULT_FLAG_xxx flags
+ 					 * XXX: should really be 'const' */
++	bool prefaulted;		/* Fault-around mapped only other pages */
+ 	pmd_t *pmd;			/* Pointer to pmd entry matching
+ 					 * the 'address' */
+ 	pud_t *pud;			/* Pointer to pud entry matching
+--- a/mm/filemap.c~mm-filemap-read-ahead-for-backwards-mmap-faults
++++ a/mm/filemap.c
+@@ -31,6 +31,7 @@
+ #include <linux/error-injection.h>
+ #include <linux/hash.h>
+ #include <linux/writeback.h>
++#include <linux/blk-cgroup.h>
+ #include <linux/backing-dev.h>
+ #include <linux/backing-file.h>
+ #include <linux/folio_batch.h>
+@@ -3364,6 +3365,76 @@ static int lock_folio_maybe_drop_mmap(st
+ 	return 1;
+ }
+ 
++/* Check the faulting VMA, since another mapping can fill the cache. */
++static bool mmap_window_mapped(struct vm_fault *vmf, unsigned int nr)
++{
++	unsigned long addr = vmf->address + PAGE_SIZE;
++	pmd_t *pmd = vmf->pmd;
++
++	while (nr) {
++		unsigned int i, count;
++		pte_t *pte;
++
++		/* The window may start in or extend into the next table. */
++		if (!pte_index(addr))
++			pmd = mm_find_pmd(vmf->vma->vm_mm, addr);
++		if (!pmd)
++			return false;
++		pte = pte_offset_map(pmd, addr);
++		if (!pte)
++			return false;
++
++		count = min_t(unsigned int, nr, PTRS_PER_PTE - pte_index(addr));
++		for (i = 0; i < count; i++)
++			if (!pte_present(ptep_get_lockless(pte + i)))
++				break;
++		pte_unmap(pte);
++		if (i != count)
++			return false;
++		nr -= count;
++		addr += count * PAGE_SIZE;
++	}
++	return true;
++}
++
++static bool mmap_read_backwards(struct vm_fault *vmf, struct file **fpin)
++{
++	struct vm_area_struct *vma = vmf->vma;
++	struct file *file = vma->vm_file;
++	struct address_space *mapping = file->f_mapping;
++	struct file_ra_state ra = { .ra_pages = READ_ONCE(file->f_ra.ra_pages) };
++	DEFINE_READAHEAD(ractl, file, &ra, mapping, 0);
++	unsigned int nr = min_t(unsigned int, ra.ra_pages, VM_READAHEAD_PAGES);
++	pgoff_t end = vmf->pgoff + 1;
++
++	/* Fault-around may have installed the very PTEs we'd check. */
++	if (vmf->prefaulted || !end || nr < 2)
++		return false;
++	nr = rounddown_pow_of_two(nr);
++	if (!IS_ALIGNED(end, nr) || end - vma_start_pgoff(vma) < nr ||
++	    vma_end_pgoff(vma) - end < nr || (file->f_mode & FMODE_RANDOM) ||
++	    blk_cgroup_congested())
++		return false;
++
++	/* Look for a hole below the fault and a full window above it. */
++	scoped_guard(rcu) {
++		if (page_cache_prev_miss(mapping, end - 2, 1) != end - 2 ||
++		    page_cache_next_miss(mapping, end, nr) - end != nr)
++			return false;
++	}
++	if (!mmap_window_mapped(vmf, nr))
++		return false;
++
++	/* Leave the file's asynchronous readahead window alone. */
++	ra.start = end - nr;
++	ra.size = nr;
++	ra.order = ilog2(nr);
++	ractl._index = ra.start;
++	*fpin = maybe_unlock_mmap_for_io(vmf, *fpin);
++	page_cache_ra_order(&ractl, &ra);
++	return true;
++}
++
+ /*
+  * Synchronous readahead happens when we don't even find a page in the page
+  * cache at all.  We don't want to perform IO under the mmap sem, so if we have
+@@ -3413,6 +3484,8 @@ static struct file *do_sync_mmap_readahe
+ 			return fpin;
+ 
+ 		if (vma_test(vma, VMA_SEQ_READ_BIT)) {
++			if (mmap_read_backwards(vmf, &fpin))
++				return fpin;
+ 			fpin = maybe_unlock_mmap_for_io(vmf, fpin);
+ 			page_cache_sync_ra(&ractl, ra->ra_pages);
+ 			return fpin;
+@@ -3429,8 +3502,14 @@ static struct file *do_sync_mmap_readahe
+ 		 * Do we miss much more than hit in this file? If so,
+ 		 * stop bothering with read-ahead. It will only hurt.
+ 		 */
+-		if (mmap_miss > MMAP_LOTSAMISS)
++		if (mmap_miss > MMAP_LOTSAMISS) {
++			/* One fault per hugepage need not mean a dense walk. */
++			if (force_thp_readahead &&
++			    !vma_test(vma, VMA_RAND_READ_BIT) &&
++			    !IS_ALIGNED(vmf->pgoff + 1, 1UL << thp_order))
++				mmap_read_backwards(vmf, &fpin);
+ 			return fpin;
++		}
+ 	}
+ 
+ 	if (force_thp_readahead) {
+@@ -4060,6 +4139,8 @@ vm_fault_t filemap_map_pages(struct vm_f
+ 	} while ((folio = next_uptodate_folio(&xas, mapping, end_pgoff)) != NULL);
+ 	add_mm_counter(vma->vm_mm, folio_type, rss);
+ 	pte_unmap_unlock(vmf->pte, vmf->ptl);
++	if (!ret && rss)
++		vmf->prefaulted = true;
+ 	trace_mm_filemap_map_pages(mapping, start_pgoff, end_pgoff);
+ out:
+ 	rcu_read_unlock();
+_
+
