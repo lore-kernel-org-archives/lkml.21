@@ -1,49 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798514414;
-	b=sPapkPQP+I87F5h+9Rs3ncHNXvTIC20z2aF35Z2i4qla7+qAkY3XCXNeU2T++xxdBeI1
-	 ksNbSy2n0RXi9qQ60XYJ+OYaXQ66FZSSWKDEXY+aCB0v37MvAVBYWiozMHBO1H6s+uj6h
-	 FXpshRO9h8zuIuZN/pes6oLRY2ideLI3DXe0KFl74UuGeuqg6pR8SSbz6fMirIjTildNj
-	 XbN7RVCzcG9lOKiL1PIcKPv3LlIhr8XxflMIzUtZ+ZjSkWTTmidKw7o0loWxc2mUGEDKB
-	 BhcKHWUdf7vf2jrc+9FMSOuhN9Q5QbJ/pB3mNBLIv3D05KlOKVPWNUNB2CrDu9CpkCA==
+	t=1798514540;
+	b=AoaeLMOqVJ6n2BX6jXIHC4NWkapi2oDZDMHgG+frs48CzTZHkjga5QP2fhd77BVKQq0O
+	 Tg+g5iDBKlNb48n0PopF1PeFT+CEPWjPG2wy/i3RUnYq33xhXiA7+0AyYgwM4XXUls1Oa
+	 l5Dg2fsEXUcQplyzCdMa2t4daTFQQ6dJl3nGsSmMdkfaOU/RUY3Pnw822GXIrrgKZ7r3T
+	 voa9XNYDOsubKvZNl+Dc1RC18SpauzjEkr+qriK/JtmuaNAkI4iMfLDT7hDt89qtx9GAO
+	 x/M+6yhI/HwMi/iE1JRuQ1SpOCe9C/FrXA+EJwl49fo4l3uoYaFJK0TqSD5XD0oP3ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798514414;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=1e/JQ86e+x7c4v2ACaeGK3oVjrPxu2bOqhKb8xOiYgY=;
-	b=iBhsEwmGceeKqzsvKMErFzdD86mCr0hktEm9TKrVhUZWQ6VQ+JEuLC+l7INuCBcCBFsI
-	 P3ceBj0EscYYr/eLwGKsOHSwAkYY5IEPuY9lx5n2xWO+uiMb7whVgQilWcLqBRqrJ3B8v
-	 Lvp2nbGfvlPmroPvO6FGUrRaTk7/8h6BsmIcLxqDgENAA1urZ8r5ZfBySHlzRob1XdDy5
-	 Obcm/GpGkYTLeuohVJYYlt6KsMowUN/DOaxmuTOQZyjgo+i3+u8nQBWf4nbpmF67DspUq
-	 nFWc3rRloNkeKVFViti2aqByxtmwJ/5oFLCoY9NAFtF0sEb4bwQAm2mEk3d9JtjPPqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798514540;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:DKIM-Signature;
+	bh=xeJlZBdo8dd7mLffCbHVpCMtuwzFOfh7CtwVTA6D2ds=;
+	b=fRyOuZQw1HbLw+Cow1qCQWqniZawT1mhi+r8e9JKCGQ/4jyYZaGN2OaCte+aueSxzgKU
+	 Swkb1OTitda5icragJTvO0wpMX/GZ33+y5lnDmJzSw5uY6g3o6rrSSiZiNemOMEqPJ09D
+	 Q7SCo5nZn6ZriMCewdAIdCjjx8s91fIoT8eOA7/yjrGUYoOpeo7+59wmxtiRiMdea71Kp
+	 FBCI1eD3nNuBBW6QOUtpWQbbA0e7EtqTbPtmgKLfkPAHcIwkU2UGYNoEdgvDXhsgxlDKc
+	 9BP+bQRH+1x/DGuRQABnGbfHQy/2s+daC0itDqyg5uFpBAgov8VkjRqEzpAL9Hpz35g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm1hD5YS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1066606A6A9;
-	Tue, 29 Dec 2026 03:20:14 +0000 (UTC)
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=oXDclwhU;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id B0523606A682
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:22:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0523606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm1hD5YS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7161F000D9;
-	Tue, 29 Dec 2026 03:20:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798514414;
-	bh=1e/JQ86e+x7c4v2ACaeGK3oVjrPxu2bOqhKb8xOiYgY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Jm1hD5YS3/VsSIJCSSCV5eO9csQacMgQOZt52WsYDiM76Bfl2aBZDqnN1kVxP+Tra
-	 5cF4wEjYjIIFoprmjyu/xyajGvuqvW2/2YAg6LS2H8ORMsZKjpA6uuE71NszwylM6q
-	 R5Z8PtE4F/3plZMQqEQORbzQ7DJHBpV88JhDBAO7wdd3ost0aiLheg+7QyFaTJC8gy
-	 QKkNeMnd/2DqSg45dMwC4FSRfnevCxnEUV4tfsMqNz8EHwD3dclI7a4id81DcJ61Do
-	 0fx30dIp774RG4FSAL1pe4qPr3g5VSrEJfL1lBO8+ExwLZYlxJo7txK4dXzvRzIlKP
-	 6a+tWU+X3eRyw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 45F84393106A;
-	Tue, 29 Dec 2026 03:20:14 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=oXDclwhU
+X-MD-Sfrom: lirongqing@baidu.com
+X-MD-SrcIP: 172.31.50.47
+From: lirongqing <lirongqing@baidu.com>
+To: Marek Szyprowski <m.szyprowski@samsung.com>, Robin Murphy
+	<robin.murphy@arm.com>, <iommu@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>
+CC: Li RongQing <lirongqing@baidu.com>
+Subject: [PATCH 1/2] swiotlb: allocate the slot array with kvmalloc
+Date: Tue, 29 Dec 2026 11:22:02 +0800
+Message-ID: <20261229032203.2391-2-lirongqing@baidu.com>
+X-Mailer: git-send-email 2.17.1
+In-Reply-To: <20261229032203.2391-1-lirongqing@baidu.com>
+References: <20261229032203.2391-1-lirongqing@baidu.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,49 +52,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: fix KASAN out-of-bounds read of
- alloc_skb_for_msg() headers
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179851441303.2143782.3473361760404488293.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 03:20:13 +0000
-References: <20261222030252.588102-1-piyus@presceralabs.ai>
-In-Reply-To: <20261222030252.588102-1-piyus@presceralabs.ai>
-To: Piyus Kedia <piyus@presceralabs.ai>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, netdev@vger.kernel.org,
- horms@kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
- sd@queasysnail.net
+Content-Type: text/plain
+X-ClientProxiedBy: bjhj-exc5.internal.baidu.com (172.31.3.15) To
+ bjkjy-exc3.internal.baidu.com (172.31.50.47)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1798514535;
+	bh=xeJlZBdo8dd7mLffCbHVpCMtuwzFOfh7CtwVTA6D2ds=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=oXDclwhURsz31rMRScyzdLrTVzRQqBZ/bQJYf8Uuk+lDMB/toc9oZZ4VTbEIvoASz
+	 ucogvJ90zGAoTYA1VqltTLT7p+LuWc7EbGqL8L4ZogetvBqZrNpkEVCzlGwjnIhgEy
+	 FVB4KGrTsBkL9gqdL4HL+HPtU/3i/06EIhyPJrBSrzEqwFXxeGUtSLQD6vBt4Fdlub
+	 hcfLaBvIr158Uve9FRo39kVUCy/thvKoVWw0qHaeQiNmr/wvLPTTA5bdJ6imO0bOHK
+	 VQwK2HX/i6iylXkCCXAUYM8QIWmh4i2cvdn7eN0Nkj8BDtj68fam3uMFa2FXxBMy/b
+	 Zpi49AVAkB3uA==
 
-Hello:
+From: Li RongQing <lirongqing@baidu.com>
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+The slot array of a dynamically allocated pool is obtained with
+__get_free_pages() and must therefore be physically contiguous even
+though it is CPU-side metadata only (24 bytes per slot on 64-bit
+systems) that is never used for DMA.  On a fragmented system the
+order-4 allocation for a 4 MiB pool's 48 KiB slot array can fail after
+the TLB buffer (order 10) has already been allocated, making the whole
+pool allocation fail even though a smaller pool would fit.  Dynamic
+pools and the late default pool are both limited to a single
+MAX_PAGE_ORDER-sized TLB buffer, so on 4 KiB-page systems the slot array
+never exceeds 48 KiB.
 
-On Tue, 22 Dec 2026 03:02:52 +0000 you wrote:
-> When a stream message starts in an skb that has a frag_list, such as a
-> TCP segment reassembled from IP fragments, strparser wraps that skb in
-> a new empty one from alloc_skb_for_msg().  __copy_skb_header() gives
-> the wrapper the header offsets of the first skb, but they are offsets
-> from skb->head, and the wrapper's head does not hold those headers.
-> 
-> espintcp then pulls the message into the wrapper and hands it to
-> xfrm4_rcv_encap(), so the "IPv4 header" that xfrm finds there is
-> stream data from the TCP peer.  It is used for the SA lookup, and when
-> its ihl is larger than the room before skb->data, esp_input_done2()
-> wraps the transport header and xfrm4_transport_input() calls memmove()
-> with a length of -65476:
-> 
-> [...]
+Allocate the slot array with kvmalloc(), which falls back to vmalloc()
+when contiguous pages cannot be found, and free it with kvfree(), so
+the allocation order no longer has to be recomputed when freeing.  The
+late default pool's slot array is switched to kvzalloc() for the same
+reason; the boot-time default pool keeps its memblock allocation,
+since slab is not available when it is created, and the
+reserved-memory pool already uses kvzalloc().
 
-Here is the summary with links:
-  - [net,v2] net: fix KASAN out-of-bounds read of alloc_skb_for_msg() headers
-    https://git.kernel.org/netdev/net/c/be197119dba7
+The transient pool path passes GFP_NOWAIT; it covers at most
+IO_TLB_SEGSIZE slots (128 * 24 = 3 KiB), which does not exceed a page,
+so kvmalloc() serves it from the kmalloc slab path and never reaches
+the vmalloc() fallback.
 
-You are awesome, thank you!
+Signed-off-by: Li RongQing <lirongqing@baidu.com>
+---
+ kernel/dma/swiotlb.c | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
+
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index 5ac9a0e..3dab89b 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -632,7 +632,7 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+ {
+ 	struct io_tlb_pool *mem = &io_tlb_default_mem.defpool;
+ 	unsigned long nslabs = ALIGN(size >> IO_TLB_SHIFT, IO_TLB_SEGSIZE);
+-	unsigned int order, area_order, slot_order;
++	unsigned int order, area_order;
+ 	bool leak_pages = false;
+ 	unsigned int nareas;
+ 	unsigned char *vstart = NULL;
+@@ -703,9 +703,7 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+ 	if (!mem->areas)
+ 		goto error_area;
+ 
+-	slot_order = get_order(array_size(sizeof(*mem->slots), nslabs));
+-	mem->slots = (void *)__get_free_pages(GFP_KERNEL | __GFP_ZERO,
+-					      slot_order);
++	mem->slots = kvzalloc_objs(*mem->slots, nslabs);
+ 	if (!mem->slots)
+ 		goto error_slots;
+ 
+@@ -726,7 +724,7 @@ int swiotlb_init_late(size_t size, gfp_t gfp_mask,
+ 	return 0;
+ 
+ error_decrypt:
+-	free_pages((unsigned long)mem->slots, slot_order);
++	kvfree(mem->slots);
+ error_slots:
+ 	free_pages((unsigned long)mem->areas, area_order);
+ error_area:
+@@ -779,7 +777,7 @@ void __init swiotlb_exit(void)
+ 		free_pages((unsigned long)mem->areas, area_order);
+ 		if (!leak_pages)
+ 			free_pages(tbl_vaddr, get_order(tbl_size));
+-		free_pages((unsigned long)mem->slots, get_order(slots_size));
++		kvfree(mem->slots);
+ 	} else {
+ 		memblock_free(mem->areas,
+ 			array_size(sizeof(*mem->areas), mem->nareas));
+@@ -959,7 +957,6 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
+ 		gfp_t gfp)
+ {
+ 	struct io_tlb_pool *pool;
+-	unsigned int slot_order;
+ 	void *tlb_vaddr;
+ 	struct page *tlb;
+ 	size_t pool_size;
+@@ -987,9 +984,7 @@ static struct io_tlb_pool *swiotlb_alloc_pool(struct device *dev,
+ 		tlb_size = nslabs << IO_TLB_SHIFT;
+ 	}
+ 
+-	slot_order = get_order(array_size(sizeof(*pool->slots), nslabs));
+-	pool->slots = (struct io_tlb_slot *)
+-		__get_free_pages(gfp, slot_order);
++	pool->slots = kvmalloc_objs(*pool->slots, nslabs, gfp);
+ 	if (!pool->slots)
+ 		goto error_slots;
+ 
+@@ -1029,10 +1024,9 @@ static void swiotlb_dyn_free_work(struct work_struct *work)
+ {
+ 	struct io_tlb_pool *pool =
+ 		container_of(to_rcu_work(work), struct io_tlb_pool, dyn_free);
+-	size_t slots_size = array_size(sizeof(*pool->slots), pool->nslabs);
+ 	size_t tlb_size = pool->end - pool->start;
+ 
+-	free_pages((unsigned long)pool->slots, get_order(slots_size));
++	kvfree(pool->slots);
+ 	swiotlb_free_tlb(pool->vaddr, tlb_size, pool->cc_shared);
+ 	kfree(pool);
+ }
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.9.4
 
