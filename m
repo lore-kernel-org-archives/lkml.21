@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798579185;
-	b=x1NNGGqJu4pVB9L/IhS2f/qtBUlPzpfAhstpKEB2IMcx6AhVKgEQQwi6EBPq/PtJD2C1
-	 68vNOmgrZyGFoLeShRZAXEIWXPf/is2DOyJcXEvubNrQb89O/Sd85N/YDhx9nKRCM9JLY
-	 uZdWZFJ+jeUOgUnkctJxpYPwa+ITbfecfW1wMmLscJlx/dPYB/mAOJcL5rm38jrudADri
-	 VftNnx4v3IQYZqD64X1scQjHRcKTgF0KEggh3+LtXRINLt7V9EHjYcjUdKQfWvSCH32eL
-	 jcsruzO6rZBQT0YkT1em4RpIY8QK1gbVBD6dAloJvFoLB94KW4APkdZELvP0dvbV5mg==
+	t=1798579489;
+	b=p3zCUkwGHgEylCE6LO8u0M/4uUYi3Hke4F/zRnWrgRmOF3gGSnPpT1jTZOM/uVL0lPPY
+	 PNYYxxQFdsypTo5I5KXHOnWdw8a7iEgVokBxo3AC40Da4Yf7VnrpO3LDpI4uSUAgOpSsE
+	 Af+Z2rKaKVY+0p7wI6ZsmmM79jJoDYKBIGX+YAF/VjcdFJbOopZkQLf25MdDVMfDWiLtN
+	 DmJLk0fcfugX6h2upXVEc4xgyXAeHNFVB8pTfprjKA3yvcoDIVk8sJHs2qaarbN74VTRG
+	 BbsygawEGdGWPgK93vZo/C5DHl6b2ChGHmMbQOXDLiOFufSaQQlK4eS9iAN48nMz9WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798579185;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TnbpuU/wHX7sw4Xg1KgGGEfclz0A6OLWDtVDAG4dCqE=;
-	b=v5SpAY4ns2v4YX2+DQc7HMM0jM1frpd8a19vETh3HNuUphr2kMUV+15cQMx26Xgf+ZN4
-	 BvnOo66Se7usy6qfRCwoQyWrpaNAT7Om/BHl5vEI2n3pmJqdoFLdO7pDBVg6nj9WZpSpO
-	 H4knEXSTDxG+wxj17d3QIiM9xUsQQiL2KzORpM0GLFscmDnAMPB805Ps6+zUqh/wV2N9c
-	 TKNDMX/tITOa+h/D0wwL3K1HMWZoUM+nqcvFuSXdxBXgAbA1uuc58C7wFTJYihsrP0oWY
-	 K/Lj/OtedzHk7sWSZZLbsaTAE2kq0+F+wE38Db1GwMbyS6tUa9xAz09ah8tsRJzEGCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798579489;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2fgwOiCQsO2F22kLKE7cdeOm2vyeKpWUW36ptRY5EPY=;
+	b=exL7U12FddzNp4KSt0oL9/dXD178VtxHqW5U2hKZbNPSKaVGt1A8Ohn8K3wAMtZe03YU
+	 1TvDslCg4ndHVQfdelCICrAAPUK3TvO61sWKMFpru5woD9RLD0VplvL8VfGKgkG2mpmeK
+	 ty1hVhYZ1r5KE+VLL9YhVtiqnGdT7CDKHc3CDz7+QmiKhP/PmNxCVDeWsnBTZ7OOBh0HH
+	 4MDGimljJHaxyyTO2SLUPPdGZoOkH7Dtuu1yRInnD6flFuwzafTOxp1D9YxHT8B/Xe+5j
+	 rDbnRtekso8kNW7A4JNuPaxphsUUaZJ16vU/t7MNeo3ek3DgWXG6Ej77+wGiQLxUKwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=QNvKJ5aw;
-	arc=none smtp.remote-ip=185.70.43.18
-Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dNyqVZNb;
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63531606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:19:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63531606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BC1606A682
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:24:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50BC1606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=QNvKJ5aw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1798579181; x=1798838381;
-	bh=TnbpuU/wHX7sw4Xg1KgGGEfclz0A6OLWDtVDAG4dCqE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=QNvKJ5awRHhipehdmrA+aSqtO5jdjgkQAIzW2jNatbZpIEwKlg/9s2j6MCMgDBiL4
-	 Ik0yM5diQqeHVptC8KimQrAlRIEfDJbPhNbgUfsJJ6tinQghiH7wrJA/bfsUOwiJ0F
-	 hlXpysOEF18QfIuvPfpE6Rn29ez5/k3s7+yc3AShp9Mec90598u3y2vhk6osefaLYx
-	 mPbkz79r5SmVH5zl/mEbKhjj5bkEqyaoSSKSIPaxM4DrCBGvjzgUKTNDEKitYRJ3O6
-	 rp6ixBBdo4WDz1iZ9wIXWPLyJ9g1XOVcJRc70iUhVRDlI+xFG9DxZuar9/L/jruZ7n
-	 AImb+jK6FuAaQ==
-Date: Tue, 29 Dec 2026 21:19:37 +0000
-To: Dominik Frisch <dominik.a.frisch@icloud.com>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: Jens Axboe <axboe@kernel.dk>, io-uring@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] io_uring: start a linked timeout before the first attempt in io-wq
-Message-ID: <G_fvuCd1pycFa9BlcsKOxMcWxOYdYixJi4-gkNxJELjIgOEJPkSqA0lUCOIbh9u3z4wilkCLoZa4koQFKNCwAWN-_Y5xPcgjf4TvGXLCgSw=@a7snv.com>
-In-Reply-To: <20261229184643.98541-1-dominik.a.frisch@icloud.com>
-References: <20261227180629.76244-1-dominik.a.frisch@icloud.com> <4b7a155b-99e4-453d-bea5-cb261cd54d33@kernel.dk> <20261229184643.98541-1-dominik.a.frisch@icloud.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: e05b86720448321066623b743d09bb7cbcd1ae06
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dNyqVZNb
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-926551e1f83so93433626d6.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 13:24:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798579488; x=1799184288; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2fgwOiCQsO2F22kLKE7cdeOm2vyeKpWUW36ptRY5EPY=;
+        b=dNyqVZNbAz617+T3au29mTinBO2UtQq+0m7d9bKm9xQB30mMssRiSnhgbjRhjtuDYI
+         CI/S7I5EcDYhFEWaVAGiudGAZpdt/pSVRZde1ZtzTcwiwyxxmwOSsFFvSTeTPuIn37KV
+         lorsxEvEocSms8PXWTv2q70jzRh8WHNnUR8+j8uEQd4pgJlfyV6MA4+tkhKRSBCN20Q1
+         hSCYGeZu3I9tCmqK7hAt9snNbwalaQAiVVOu7njUHFM42aHXv20Br1o1BDh+69dlgCO/
+         jKFIY4wc8ZeotF1USKTyy77SoE6ThGwcatLNgIMYKI6OwNx14XqkiHMOr/Doduw0p1mu
+         /Qpg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798579488; x=1799184288;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2fgwOiCQsO2F22kLKE7cdeOm2vyeKpWUW36ptRY5EPY=;
+        b=FvNfIaqwLMeY9c/5yyAEh20kH9ZRtB0Rg2Hd8Nful/EyYVcmb6mQFLAMJQTy/UEf6o
+         MWiGRFjyKYxuzn0n+Ln7QA2RCgcyrbVMtsIJauXP8hNTsq+dq2G2+oqASNIMDJNc5ATf
+         Gx8yTTAPvHGv/77SAUk/DvHjDoolOX8bciDWtiZ331XRg4cU1w8ZaSkIzdvG+MjjP/ez
+         A8OnXLK1Gxx7hLNhFCrgkb83chD9R/M9rFSGoD7zl3Bgk3E2xoY/T3cjiTv3byzxycI7
+         VpQf3bj9JqB/5idEQqURR3xQV5ebBURDFaxLprw38VamN8UUwSVWwkuX/RLZmsAeKPAz
+         Lrcg==
+X-Forwarded-Encrypted: i=1; AL+hErHr7PGvuMQsYlIUzGxFTVYWNM2tD2LBNLTl+gfIXX5ASyeOYQTdUpp7ohIBtSgPtW1zfp1hxZoCBW1RidQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEuO70MFsVyestbObHwCo0X96cm86R8vXO4ObLHbcw1f46PyStl
+	3vmZdVTfpGq0jiNNBxG37mHOxzK43E6YlN5a/d2TrM+K0/WxW/kaZHl+rIRoHv9jNSF3ekdNmZJ
+	kygcO5IOXCg==
+X-Received: from qvbpz9.prod.google.com ([2002:ad4:5509:0:b0:926:8931:49e8])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:5a07:b0:926:5618:fde
+ with SMTP id 6a1803df08f44-92656181376mr387048946d6.38.1798579488044; Tue, 29
+ Dec 2026 13:24:48 -0800 (PST)
+Date: Tue, 29 Dec 2026 16:24:47 -0500
+In-Reply-To: <179798488711.179043.11383135053382852375@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,52 +79,42 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+References: <20261219-b4-disp-2c508754-v2-1-7895d7e943a4@proton.me> <179798488711.179043.11383135053382852375@kernel.org>
+Message-ID: <willemb.1982c9244e0b2@google.com>
+Subject: Re: [PATCH net v2] net/iucv: reconcile the socket state when
+ connect() severs the path
+From: Willem de Bruijn <willemb@google.com>
+To: netdev-bot+sashiko@kernel.org, hexlabsecurity@proton.me
+Cc: kuba@kernel.org, wintera@linux.ibm.com, edumazet@kernel.org, 
+	pabeni@redhat.com, willemb@google.com, davem@davemloft.net, 
+	hidayath@linux.ibm.com, netdev@vger.kernel.org, nagamani@linux.ibm.com, 
+	linux-s390@vger.kernel.org, horms@kernel.org, twinkler@linux.ibm.com, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wednesday, December 30th, 2026 at 2:47 AM, Dominik Frisch <dominik.a.fri=
-sch@icloud.com> wrote:
-> Start the timeout in io_wq_submit_work() again.
+netdev-bot+sashiko@ wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 2 =C2=B7 Low: 0
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [High] The fix's correctness argument ("Once the sever has returned,
+>   the iucv tasklet runs no callback for the path") assumes the socket=E2=
+=80=A6
+> - [Medium] The commit body understates what the bug does.
+> - [Medium] The patch puts sk_state right only after iucv_sever_path() has
+>   returned, so a CONNECTED-with-NULL-path window remains.
 
-This works for all three kinds here. I tested it on c67911f7fb42
-(io_uring-7.5) in QEMU, x86-64, with lockdep, with and without KASAN. The
-liburing test from PR 1718 passes, too. It now has a multishot read as
-well, which fails with v1.
+PTAL at these findings
 
-Tested-by: Yun Wang <arsenova@a7snv.com>
-
-There's one more case that hangs, with and without the patch. If no
-worker is free, the request waits in the io-wq queue, and its timeout
-isn't started:
-
-    IORING_REGISTER_IOWQ_MAX_WORKERS, one worker
-    A: SPLICE from an empty pipe, the worker blocks in it
-    B: SPLICE from another empty pipe -> LINK_TIMEOUT, 100 ms
-
-Neither B nor the timeout completes. It's the same without a limit, if A
-and B are IOSQE_ASYNC writes to the same file, and A is stuck.
-
-On 6.14.4 B is canceled after 100 ms. io_queue_iowq() started the timeout
-there, and b53e523261bf removed that as well:
-
-     static void io_queue_iowq(struct io_kiocb *req)
-     {
-    -       struct io_kiocb *link =3D io_prep_linked_timeout(req);
-            ...
-            io_wq_enqueue(tctx->io_wq, &req->work);
-    -       if (link)
-    -               io_queue_linked_timeout(link);
-     }
-
-If I start it there on top of v2, B is canceled again.
-
-> The linked timeout cancels by user_data and stops at the first running
-> match, so I think it finds the request of the previous loop, which its
-> worker has not let go of yet.
-
-I see the same here. With KASAN, ltimeout-iowq.c hangs now and then, and
-it doesn't if each loop has its own user_data.
-
-Thanks,
-Yun
+pw-bot: cr
