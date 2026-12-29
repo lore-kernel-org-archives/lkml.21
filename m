@@ -1,55 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798505505;
-	b=MthJb7edeM0Riort3bs0xPT4wjdcO3Cty/SGlPG7j5/B58Q3NwZwodRP+Rz/5ijJ1NJQ
-	 4tU3ioDcdkjMg4C4Gf8EZkWFwxkItzQPoE5QBMlQBFv0T5SnZPZeU1dZzExJfQT6dlGyh
-	 rYO2DCOZK5IrjNMNjBPHKEvC3l7kMTbuLS1LBzULCI7E9FYFwX8+RqLOQpvi9GT2Xpj9t
-	 G+zxZVg6doyEBlcrMfI/+ZJDEcos+P7g2R78u0m1fwFKtNtQ4XY9vdm8+RZPvmTyZTZqi
-	 LKr/XQBAak6AnJK8GuxurpLLKLHp4OFUF+bP9vbImS7oWnC+ST7g7irA5oTtcMxbsAA==
+	t=1798505659;
+	b=z+McjNSwUBjldx2xMoRMc0JI8H1m4bx+qgEhlkc3jxSfABtgkcp42bnIsiDjjoG0FjmV
+	 6UQcfSZidKro8Y6QhvcqKkON3XXuFsvdpmzvrv4/5Cw8LQbFLXtZGd2WBiJV4MqgefGgK
+	 17/+tRt8AM1XpcP0yaUl9dq/3ecGKa68LprjlLvj4bhJyIFZNzQxbup8xK/Dx7HLykhUD
+	 /y7eiXv7jT6krnzo0EjS9YNap+es08nRFYlb3YPDCg+gy5KwMg411pgVELY22yrVDSJNB
+	 AhjjO9bUgl5U2ih115yquqTw9LqtVVNi0q7s6LlH4Klust8aLNPf67AGo95RdgiQjTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798505505;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NKOiLcI3ZCVGrlHwNWjaoAuUKzGEO8BQ7rsKmtq/FZI=;
-	b=5qTAPYafH4L/gNYvzAT+pqMvVyzMeo+Q6RlMsxeDMDVBLenq1ainp27WAv2sVwpnXGMs
-	 5+Et0537A6bnmyzTrvAB4nb+AN39nFPcQJPUHPk4/NnMH0y9ftjyGLES4a82kVAAMuShv
-	 keSDAMYqaWkQOGuWAq5J+ry68KAWk5rQk3ZCb0KJbBh5POc6jwCEasWJq7XZcAodb6c6w
-	 UAJRBKm8lTdkfDt7L33HwcNyTS8yRymlfcYtUPnBYnyXNPxD6J30FffmgdJ9gaK8bffda
-	 XLj+Ke2HEOncHKQTUFEeS/PZoAJv1u4hffNKzAQZnuGdPmytu5gIKwteeVPjC0Da/Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798505659;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=5f7ix1DJl02+VmwXG7FZXrwgzCLCZDQDeLWKKqvrNbQ=;
+	b=nlLfkrtJI6rPMSaLLKb4iqTucupZCzfj2WGnMJZCu/oDfwGXzLiu7h7zeC50OuXd+4Jx
+	 RqInvUZgdtK8QDo0rp1DWGU5OV9tkz4dDI6Jd6UdRyHF/080a4Gh4eEFCGnGwBa5rwnGK
+	 R8HYD4s3Yzk/ryj+cuPVI6tE/nAXTQya9sf5BNleFJ8mwRc7GIgHalDlLJ9D7h80zEPRS
+	 AS2cG3OjO7FFMsrOAbFfefw+VJQ1CxQ4kfGtgnRk7+yup48ll/+fIL8FJiqv8i+CPTQv9
+	 11BRmlwQzYi/xPJeIIMc0PdlGO+0Jx1H94Fz3QpQb/F2VqXQuOOkc3bojVzHnKdt75Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjereSFh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=CpXrgvLL;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D9A606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 00:51:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2126C606A31F;
+	Tue, 29 Dec 2026 00:54:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2126C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MjereSFh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32E131F000D9
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 00:51:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798505505;
-	bh=NKOiLcI3ZCVGrlHwNWjaoAuUKzGEO8BQ7rsKmtq/FZI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=MjereSFhe9itmrWeug0SfwZkTveeJM278PKNqLevPpRvFiqQSSxV2d3/OAh80ZjCX
-	 FlOSI05gVFpgZtwoyjxDnZHTG9M9yyy+201l0os2iQXHDrvDWdBmJOSexPnJRbdAqm
-	 tT1YBYrxCk5gChUJENSk0a+1XQ+O1V0yP1ASkMDNl//YH2Rs34g22UB2Ij1gVRISCK
-	 96UoIjk7g0nspCQcPoACNcM2X3h8zfgEEOTdm8G33rLSjMxb9na5xyhedt9iKd9aGz
-	 3D9fekp3M1SXtLr6RJ7UxqKronq7N4b8srJQSLHbQTosySv9BC50GnUTg8eP57+upj
-	 oKs13swheiW0Q==
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-94c649bfeb0so643396785a.3
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 16:51:45 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEBLFsqOfGqOkGOqmKlWlx09knUq/cansrQpVce6gBAv0+9mKWyMbRU6LkvqqYE9JWuTrEmpRbQysNXVGY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGaoWz2m1AAQqlKBkfBZXz2r7BoThTKlaSr9hy7NFzz+yBfXpEV
-	1Fqap6ZKh5yGV87qUX0xcpTMj9S7p9pBfR1R93anuJMvxq5qY3QfHhOX27fpFPYZ/Khqn18OboQ
-	GpyQqITZk1tSBBGWfmlmlVSUr/LqNwRg=
-X-Received: by 2002:a05:620a:31a9:b0:953:72f6:2be0 with SMTP id
- af79cd13be357-9562c004425mr3776859085a.15.1798505504534; Mon, 28 Dec 2026
- 16:51:44 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=CpXrgvLL
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BT0s62a92851150, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1798505647; bh=5f7ix1DJl02+VmwXG7FZXrwgzCLCZDQDeLWKKqvrNbQ=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=CpXrgvLLrX4Cxhmi7iQRMNo/Y/AQHIQAZ+2rvY/BMR8lJkh4idLScWEDMg6NUumqX
+	 twbFXClAcu8OprK5lRqbTWkBuJmW+URgN96BKNId2fuXhGPoJUbPK+KhR3UBKYxsc3
+	 MYDXf8u69w9AyuW7ZFN2am3l5dHsNEDIore/tNQk4EPTkwoZ70iekDKaveNNJBy4lE
+	 zZQVUDS9SUIytpWYYaHMPWqD1Wn3QaE/EUPi9S1Ldw2hJxzGzCXokm2SPbEtFWqSvO
+	 9lmJIbObztBaxwwKEEeLM6c5c7b6iQtYLUjkjIgh6S51mtZFyQdLgP3zQLqVdWU4u+
+	 8Js9GT51aO8wQ==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BT0s62a92851150
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 29 Dec 2026 08:54:07 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 29 Dec 2026 08:54:07 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Tue, 29 Dec 2026 08:54:07 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Alan Almeida <alan241093@gmail.com>, Jes Sorensen <Jes.Sorensen@gmail.com>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Martin Kaistra
+	<martin.kaistra@linutronix.de>, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	=?iso-8859-2?Q?Krzysztof_Soko=B3owski?= <krzysiek.sokolowski@gmail.com>,
+	Mehmet Fide <mehmet.fide@gmail.com>
+Subject: RE: [PATCH rtw-next v2] wifi: rtl8xxxu: advance the DTIM count and
+ buffer group frames on 8188e
+Thread-Topic: [PATCH rtw-next v2] wifi: rtl8xxxu: advance the DTIM count and
+ buffer group frames on 8188e
+Thread-Index: AQHdlqtTJPc2j2yjv0qM7RtlDF6Y9LdzMCnQ
+Date: Tue, 29 Dec 2026 00:54:07 +0000
+Message-ID: <347e270cda534efc89142836fd98c666@realtek.com>
+References: <20261228091023.69796-1-alan241093@gmail.com>
+In-Reply-To: <20261228091023.69796-1-alan241093@gmail.com>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="iso-8859-2"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,147 +85,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227101357.990838-1-liuxiang.277@bytedance.com> <20261227192558.949354bdecb16afe88423eed@linux-foundation.org>
-In-Reply-To: <20261227192558.949354bdecb16afe88423eed@linux-foundation.org>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 29 Dec 2026 08:51:33 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4w=iT1Ndzvk0VtLJMcVqhH9ga2oHzWCOPju-Uj4FD=VdA@mail.gmail.com>
-X-Gm-Features: Aa3M54oWwIH7FOgosy5CqMvcDRe-iI2ezZ1w2YyaEjz-AAe0Gxnx4cBF66DH5J0
-Message-ID: <CAGsJ_4w=iT1Ndzvk0VtLJMcVqhH9ga2oHzWCOPju-Uj4FD=VdA@mail.gmail.com>
-Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Xiang Liu <liuxiang.277@bytedance.com>, Ridong Chen <ridong.chen@linux.dev>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 28, 2026 at 11:26=E2=80=AFAM Andrew Morton
-<akpm@linux-foundation.org> wrote:
->
-> On Sun, 27 Dec 2026 18:13:57 +0800 "Xiang Liu" <liuxiang.277@bytedance.co=
-m> wrote:
->
-> > Commit 664208a30604 ("mm: vmscan: put rotation-missed folios at the LRU
-> > tail") restores tail placement for folios that may have missed
-> > folio_rotate_reclaimable() while isolated: when do_rotate is set,
-> > move_folios_to_lru() adds a folio to the LRU tail if it is inactive,
-> > unmapped, clean, not under writeback, unreferenced, and has no
-> > unexpected extra references.
-> >
-> > However, move_folios_to_lru() does not check folio_test_locked(folio),
-> > unlike folio_rotate_reclaimable() which explicitly skips locked folios.
-> > This was noticed while testing that commit under asynchronous I/O
-> > workloads (concurrent async swap and file reads), where
-> > move_folios_to_lru() placed orders of magnitude more folios at the LRU
-> > tail than had actually missed folio_rotate_reclaimable().
-> >
-> > Specifically, both file readahead (readahead_folio()) and swap-in
-> > readahead (swap_cluster_readahead() and swap_vma_readahead()) drop
-> > their temporary folio reference after queuing asynchronous read I/O
-> > while keeping the folio locked until I/O completes.  Such an in-flight
-> > folio is inactive, unmapped, clean, not under writeback, unreferenced,
-> > and satisfies folio_ref_count(folio) =3D=3D folio_expected_ref_count(fo=
-lio).
-> >
-> > When shrink_folio_list() encounters such a folio, folio_trylock() fails
-> > and leaves it on the put-back list.  move_folios_to_lru() then puts the
-> > still-locked folio back at the tail of the inactive LRU list instead of
-> > the head, so subsequent reclaim scans immediately re-isolate the same
-> > locked folio and repeatedly fail folio_trylock() until the read I/O
-> > completes.  Just like a folio with an unexpected reference, a locked
-> > folio cannot be reclaimed yet anyway.
-> >
-> > Skip tail rotation when folio_test_locked(folio) is true in
-> > move_folios_to_lru(), matching folio_rotate_reclaimable().
->
-> Thanks.  I discussed this with LLM for a while:
->
-> : The potential downside here is that a cold folio which is locked for
-> : only a few more microseconds gets another trip through the inactive
-> : list.  So we risk reintroducing some of the cold/hot inversion which
-> : "mm: vmscan: put rotation-missed folios at the LRU tail" addressed.
-> :
-> : In particular, speculative file and swap readahead which is never
-> : actually used could displace useful memory.  And the new test covers
-> : folios which are locked for reasons other than read I/O.
-> :
-> : It would be interesting to test a frequently accessed file working
-> : set competing with a streaming reader of a much larger file, both
-> : within the same constrained memcg.  How are the working set's
-> : throughput and refault rate affected?  Also reclaim CPU consumption
-> : and the streaming reader's throughput.
-> :
-> : The reduction in pgrotate_file is encouraging, but what are the
-> : effects on overall application performance?
->
-> The promotion of currently-under-IO pages is most concerning.  I expect
-> that the kernel will often perform readahead on pages which never
-> actually get used.  Oh well, shucks, we tried.  But giving these pages
-> another trip through the LRU makes the cost of incorrect readahead
-> higher.
+Alan Almeida <alan241093@gmail.com> wrote:
+> In AP mode the driver uploads a beacon once and the chip repeats it. The
+> DTIM count in it never changes, the multicast bit of the TIM is never set=
+,
+> and group addressed frames are sent right away. Stations in power save
+> sleep through most of them, ARP requests included.
+>=20
+> rtw88 lets the hardware count (REG_DTIM_COUNTER_ROOT, 0x5a8), but the
+> 8188e does not have that counter: 0x5a8 always reads back 0. What it does
+> have is a high queue that holds frames until the next beacon, whatever th=
+e
+> DTIM count of that beacon is.
+>=20
+> So do it like mt76x02u: get a new beacon from mac80211 for every beacon
+> interval, halfway between two beacons according to the TSF, and let
+> mac80211 buffer the group addressed frames
+> (IEEE80211_HW_HOST_BROADCAST_PS_BUFFERING). Once a DTIM beacon has been
+> uploaded, put the buffered frames in the high queue, and the chip sends
+> them right after it.
+>=20
+> Limit how much is queued per DTIM to what fits in the 12 ms ATIM window.
+> The frames go out at 1 Mbps, and about 10 frames with 60 bytes of payload
+> or a single one with 1400 bytes were seen per beacon. The rest waits in
+> mac80211, so it cannot fill the TX buffer of the chip.
+>=20
+> This is only enabled for the 8188e, the other chips are not tested.
+>=20
+> Signed-off-by: Alan Almeida <alan241093@gmail.com>
+
+Reviewed-by: Ping-Ke Shih <pkshih@realtek.com>
+
+> ---
+> This applies on top of the AP mode series for the 8188e [1], which is not
+> merged yet.
+>=20
+> [1] https://lore.kernel.org/linux-wireless/20261215125548.2635981-1-mehme=
+t.fide@gmail.com/
+
+I'll review this soon (also a record to myself during committing).
+
+Ping-Ke
 
 
-I guess there are two aspects to this issue.
-
-1. Correctness: the intention of commit 664208a30604 ("mm: vmscan:
-put rotation-missed folios at the LRU tail") is to rotate folios
-that may have missed rotation because they were still isolated
-when writeback completed. Rotating folios undergoing readahead
-I/O is an unintended side effect of that commit.
-
-2. Reclaim efficiency: putting locked folios back at the tail of the
-inactive list can lead to repeated scanning.
-
-I guess we could construct a scenario where the tail of the
-inactive list is packed with folios undergoing readahead I/O,
-and I/O completion is delayed because the task responsible for
-completing the I/O is preempted for a long time. Reclaim would
-then keep scanning the same folios over and over again, as they
-are put back at the tail after each failed reclaim attempt.
-
-From both perspectives, I think Xiang's patch is the right fix.
-
-As for hot/cold identification, if preferentially reclaiming folios
-that have undergone readahead I/O is beneficial, I think that
-should be a separate topic, provided we can demonstrate a workload
-that actually benefits from it. We would also need a better
-approach, as repeatedly putting these folios back at the tail of
-the inactive list while they are still locked doesn't seem like
-the right solution.
-
-I once had a patch Android hook that attempted to rotate a folio
-in folio_unlock() if reclaim had previously failed to acquire its
-lock. In ACK (Android Common Kernel), we have spare folio flags,
-one of which I abused to track such contention.
-
-The idea was to defer rotation until the folio was unlocked and
-became potentially reclaimable. The implementation was quite ugly
-and potentially buggy, though, and I never properly tested it:
-
-+static void folio_rotate_contended(struct folio *folio)
-+{
-+       if (folio_test_clear_contended(folio))
-+               folio_rotate_reclaimable(folio);
-+}
-+
- /**
-  * folio_unlock - Unlock a locked folio.
-  * @folio: The folio.
-@@ -1584,6 +1590,7 @@ void folio_unlock(struct folio *folio)
-        BUILD_BUG_ON(PG_waiters !=3D 7);
-        BUILD_BUG_ON(PG_locked > 7);
-        VM_BUG_ON_FOLIO(!folio_test_locked(folio), folio);
-        if (clear_bit_unlock_is_negative_byte(PG_locked, folio_flags(folio,=
- 0)))
-                folio_wake_bit(folio, PG_locked);
-+       folio_rotate_contended(folio);
- }
-
-Thanks,
-Barry
