@@ -1,104 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798581233;
-	b=izOnLsrtqoHkoUGXfyqZNWauny8Q2m5ys039GbioQJA7LG6Q5CCZLopZw+17A3ltpU4F
-	 H3EfbUj2Dw0gd4wSqxhPSWZsdU0twxkw7R/5eOkvQshykTcFB2L0kRgyeh5/eUixVWtD8
-	 RP80TREML4iODfc4c13+TLB/33X4KewrUMkKqGFALI1UgzwQGZXP2g604y2vOOLnTJGL1
-	 zK0hdlrmExCnlMW11PcHnSW7MwbCnfwLnydZBgiGn8pP3E2NUGHFqIPh59tFCYK0r5/Zd
-	 XEgzbFY5OBW9B+zb9Bi/CPkFGl0nLit611wBoCYa8lVZXsXmCZ2fjVo5khoxYRfx6wQ==
+	t=1798581253;
+	b=SPW8upw4qEIt1eWDdEiYiEG25fNRPCzHt8u1rzRf+st+3r6krXqOz2TDeMtmdabVjsrH
+	 GK2sB39ykM4JuHAND2rfJ6uL9BL4vS30JCZFzjn9TqqJgboqOQEadBF6IBF6mRz/RYx1R
+	 OHLjRLjMICy0b9ava2JMW7FbmzS0UAqkloK5ygw6COopO7uhHkSObdxCo0V4eg4oAZf2A
+	 n7SLLj+hIPKAbD43Un/of6fDxyo2vMmEaqLpRtDM2c240ij0eHI/784d5VFRRUv7HMIBc
+	 Hnhjw5NvqMbUMs2VcooUt/ZQw1QwLpF1tMQtC1nIgAbizAbkeKNSOd8wGkk2OfgidgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798581233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798581253;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gNywQ0ocTfe5SAMxvqmNXxNUbWw+HyRcZOuiV46hipM=;
-	b=Uo3HWRREEZfS0eZ0HyS+fANoVgIzkZYHfvzGHOSZZ5C1SDcAFBwY50iffgEkWdzmQKqu
-	 W3pLjHCn/uUrloyD+PBUAW43VdQubopL58QE6jljRsrIEOjfjonTTp8nCOl4loPj8Vh89
-	 T5lCUGURm8MTEra3jCQed8uAEv5Q50JEBZ9zkzDm0p7Wnb4nhw9SdL4wS9zkh29tnt5mg
-	 ArIH7FPI5X42IQ5eTwms2M/24IlhB0IhNVlXf0KYY/tAEAnlgxtpZBcvzUL/rDwN0iNsZ
-	 5wq65vD0W5bfFtiHclVhMZ1ZruuCWdLjUf6d3wD++BSYEem7ykpqN2Et6hPD+bone3w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XYp1VF7oMCe2u4QmzdLW8hM2wBOaW6i3805oBV8htvE=;
+	b=xJUvo1eHsitEvadxerXZUqdybfIKlcnNXoZB22K5Tt8ENB6djddcYpRjN72MxMBL4FbT
+	 UA15QX12o5ACPJ80QnsZ+6DRZx0z4HxT+ep8I+XWS2MejENg4bs9a+et9RsnONKD85E4L
+	 XNR0W9oQXDAH7Fj1EWwnB4CNCATGxnVR6HE+09uqvVJhYFqhbFzUlr0EEzHMwEabQr/G1
+	 oe/96M6ICtPaLMb5n0DjARrxmhRjB6QV6Vdd9BXh1URyeuuF6OmCNAjs+mFMm/vSv0N3e
+	 I1JmNeXPd1qwGeHxzssxEozYEv6vTSRIdymsPG8CAa0p47IBf1YtJqYZII7mKiQksGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VYDZwEJu;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E0J3J9jO;
+	arc=none smtp.remote-ip=209.85.210.46
+Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 212A2606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:53:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 212A2606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB60606A683
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:54:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EB60606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VYDZwEJu
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso11921073eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 13:53:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E0J3J9jO
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-86649c37069so4535886a34.3
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 13:54:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798581232; x=1799186032; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gNywQ0ocTfe5SAMxvqmNXxNUbWw+HyRcZOuiV46hipM=;
-        b=VYDZwEJuitV26kY228fv4/9/k/gy5kuOeca0oZ47r9B5/Mv3l5FWN1yml0Bl1RP4pO
-         jj1kwWQozErlZ938I9xAfscJdxvNOlHHtooiENyXWWts3r51NecQDoFoOFDkYUuVXe+D
-         IcnmfRzEcgmjYbiVw/vIlboL5phLc8/+mE2Dr2tTzXk2IhnQ+hKRYsa4XCkjo9ppYMOi
-         U1LnHptTKo+lJaoESgi4WjgiLvMIGdi550i3zfR4QxWG+jFZ1+e6oqCksXrcGGjPhutl
-         BYpsb+AjPs6zc15ddlTlm3UX5hX1oMVEYM/UACtPa6vDbM5K7wkp4oUylv+84DYP8Lxq
-         PNGQ==
+        d=gmail.com; s=20260707; t=1798581252; x=1799186052; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XYp1VF7oMCe2u4QmzdLW8hM2wBOaW6i3805oBV8htvE=;
+        b=E0J3J9jOFfpEukQCgrMDhPHRzhYi+ZqVFyQnMCi8SKTuJgDdMnueDQNDC1xTjtfyur
+         i9VD78cklSHJThd+9RsV3vz2BZNqIQLII6LAg96oV00VGv6THjHT0y9gfcc15Byid5do
+         D/sPjeDDOsK4bnmetUaWIq2gpdexsWL+h/eX9NZBlFUFk2kcBaqei1PmPULt7n+yUppE
+         e6zhhQH+4dmtoLaWWhLY7rH23N3Qj2IHU441oXDg7p2yKtX9BZXMtpSWZx0trjtd50gH
+         BpmrhZn5tkCAOwDvJymxggHgQ1Nc5mChZqwPNSttUQXSiAplEMyxOY/H/4piXG9cHGGm
+         HyyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798581232; x=1799186032;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gNywQ0ocTfe5SAMxvqmNXxNUbWw+HyRcZOuiV46hipM=;
-        b=EGCsqsbwHOZqyylISQzkZI670T9Fy+yb2AXbRjuMIRpLWo8PkUULpcBqlJ0ao1RTV4
-         MfW5d3Be7goSk9kpW2Jk0U5yk0/cqJQvxYTxhnnMvM+ZUWUyT+t2CD2ZYeDBXLvniAWt
-         fboht1s2WnVv1h3M1JnNO/MOBXKXOyWmIycfBPcOOLuV+73qyUxSwrAVmwZoperc2h4B
-         esupt7PXSSav3M3fuAlvt3cvej+6PkJ4C/k9ZRrZ6mEwc3JVFli5vY3bJg+nhK2pc+i1
-         z1ku3TU0bZMD0qpYW2J6RVANvzNDZ9Bhxw5Dz+2A3taCKPQIB5IAVKbd737hZN7zgFZH
-         UH/Q==
-X-Forwarded-Encrypted: i=1; AL+hErHd7OS6DVwog+5I8aJHogVlFKu3prcUaRPCsdw21vtmVD3qSJwQGZpDcER3TezGF3mYLQC9NhbijZYyi8c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHyVL48naribZBkbnRi5uU6McLxqP8D5jQ7/ZTYwtTgci+U92TD
-	wAGIKcJEvwB7aY7ECKaSu5KeGngTyiMwqt1UuKSslabUyOqcM445jS3u
-X-Gm-Gg: AZFdTZfqo6NwCbNFQBet7wilhqIWcVX2mYmaFHJA/dlCfbd7BizRrt/rq9KyE74CPkY
-	oBMGWjLG9IssWVgIl1+PgkgZKqSVdillMlTATLYSEWpE2Z9b/BVToKdnpSBBkxyC6szT98A1GbL
-	N+nfJ3CjaUTKP456k4q6nz9zNdYgM3pxwknpxm1LK7zP4MZWczEghVn+SjEVb5Lv/UWnbiZPvLO
-	JbWqgIQ7KJ/6ZGGrW6yhk08ZOrirB9yNhJ14OCJY/jhhGBD9nUFV6P/mOrAjao7H4c1klccY1zw
-	dvm+kHueCVhMKVzGYt81cZBb9vO0Ca2aKSnrVkq0XKL6AcoP9/XNV8jhlOvi38Ml0pneJOeFPmW
-	zg6HttIuSeGDCeXPOWlzyLuRucu2ns7nbwVaAu26Bjqz9+msFKQjO7FYaT/m4Mc5RH4NlkrpfTn
-	tfG5QOvdfN/QwRHQCNOQdCOaKnRcEUziu4JLWn06OncSgLAEuNW28ZnqiTRFJTGp8flMh9ZuqwO
-	6//i/wOuPJ/yhLRIkqCK+BjAWHRsW0WdoX6E+M6ZNP+aRpTG6vLgNwBbB4t27IgIXPt4iR4CWD+
-	qB2pptRYlD2tXwmlY+fCS7OmtUwwrb0JmMYavFnp2JKNQAMX3CQhbUaI1R5qHb4q2O5gO4qsPla
-	MGGEdAZz0opGZKGhI8MEjl+9EpIDwCvBoOw==
-X-Received: by 2002:a05:7301:1695:b0:36c:a321:9fbc with SMTP id 5a478bee46e88-38b181e7623mr38203521eec.1.1798581232019;
-        Tue, 29 Dec 2026 13:53:52 -0800 (PST)
-Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1f6b7ad0sm66359840eec.12.2026.12.29.13.53.46
+        d=1e100.net; s=20260707; t=1798581252; x=1799186052;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XYp1VF7oMCe2u4QmzdLW8hM2wBOaW6i3805oBV8htvE=;
+        b=QNdGyN9la3Ipp8nwRMaKTHUiX3iBnOVkIJcXvZMgiXCTK5VCaYu5G6ZJnTlRaA93zt
+         x/oeQ90DuO/dgSlEklQdlFmw1Hs3frOu1muZUX49SgtIghjewoyNe5I9NwnTEGP8FFiL
+         Ul+OMSj4D9TX23c/5LqgyQbtOpBWUds3Op3J0moLbhrWP8WRATA4wtBPvbrZBxtYVGFd
+         zINUhC9JgdNBuahL0ExRBs2enHbMxNGCcLbJv7bydg894nM0By2OHZfmy5QQZ+hMdU29
+         EqFT3mWjNovum3GLQiSfr57ejPelzQQ4bEGZdiNylbc5kqlK3qo6Q7XuGLjVolDXNK9N
+         rqlQ==
+X-Forwarded-Encrypted: i=1; AL+hErEL33p6Ko6lRuDqEFchjhTP1d5iMLwqE5nuGyH1o1Aprg7jaKaO3BU7Vr4f0zTzI99E/KmhHsq1SwZYpr8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF4WhcCJkEPaH7ER1E9pIFfXQPNfzbbnVgbzNVpKDyt8GNeQjwA
+	1mQICkizpWyFii8OUwkrpjpo6EdZwz2YpzM/AHw8TyRsOGjg0CWjUPSr
+X-Gm-Gg: AZFdTZcmEJm7rqoe9+sETppkhxuX3yv1oMRB1sOwiXNOcFGVSZTkxll4/g4/D8kLTm7
+	y+xOUVqv2rDQC7aEyZmmu45Mx6NleEq0bslSbRGGK+WiSinrSCQ6ChcMc8Vu0Yrnp85lsCF82Gv
+	EVmZuxL9eJueVrj98nWF6mNW7Pas8s+s2B7Uh9NeQ1y9V0e953cMDOfkL+8bpaQYVarhqYr5llC
+	vpG45w2FtD6/xxM/mqEfHSWnmoed4YilSJPavJZYFM+Dni2aMrrhTgZr1kidBVDDuaVJqyfAhlE
+	wkP/C59R1Xz/leXVrRAzJLGBJkS86tZeZ+SOx6RUi1A7zcZFcIV/kx39tnLQN2YaJlfgTOhMtxw
+	EHozogw5EjmKIvQaeONglyRT8XddjK2dJO4b4v2V3yemiMQBdEZNaK0kNuB65lVSS5tIEFiw61d
+	p0k9xxVL/gnQjxLgY+186RC8zbGF89QMiLp7i5tZ/WHrvojDPbqdZcICBYcVbdx5di9fM7PP7px
+	zMVRWc01Xoz97VMFzBSz1Z0PmWdD72MfyafiIt8qd9mNV69zBisWbKnedUweVmKh1CB8th6sGwT
+	kYLgakhTnQnrjjFNtRMmCwb320goA5Km3P1qDwh2uZOXorFu0s2Y0iCjCCTCYH6CvoKJnhFKInJ
+	VOUfEJfVp20puBjx5PnlpJo5wHmeF7X2rfVtv2KnelJ571GjUo0T819sulm8JOZO9yZIruwj5PJ
+	VL0slYUJI1N0BQ9A==
+X-Received: by 2002:a05:6830:254c:b0:868:7443:f837 with SMTP id 46e09a7af769-8687443fcf3mr3000697a34.6.1798581252357;
+        Tue, 29 Dec 2026 13:54:12 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1bfebcsm31045149a34.12.2026.12.29.13.54.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 13:53:51 -0800 (PST)
-From: Wahid Khan <wahidzk0091@gmail.com>
-To: airlied@redhat.com,
-	kraxel@redhat.com,
-	dmitry.osipenko@collabora.com
-Cc: gurchetansingh@chromium.org,
-	olvaffe@gmail.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	simona@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+        Tue, 29 Dec 2026 13:54:12 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: "Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
 	virtualization@lists.linux.dev,
+	linux-scsi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Wahid Khan <wahidzk0091@gmail.com>
-Subject: [PATCH v8 4/4] drm/virtio: fail ioctls with -ENODEV after a failed resume
-Date: Wed, 30 Dec 2026 03:23:19 +0530
-Message-ID: <20261229215320.3412961-5-wahidzk0091@gmail.com>
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] scsi: virtio_scsi: Set up the queue locks before finding the virtqueues
+Date: Tue, 29 Dec 2026 21:53:58 +0000
+Message-ID: <20261229215406.334549-2-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229215320.3412961-1-wahidzk0091@gmail.com>
-References: <20261229215320.3412961-1-wahidzk0091@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,206 +106,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commands are dropped once a failed resume has left no virtqueues, but the
-ioctls which queue them still report success. An execbuffer returns a fence
-which has already failed, and a new resource exists only in the guest.
+virtscsi_init() initializes each queue's lock and records its virtqueue
+only after virtio_find_vqs() returns, but the virtqueues are live inside
+it. A device that sends a used notification that early (the spec forbids
+it before DRIVER_OK) makes virtscsi_vq_done() take an uninitialized lock
+and use a NULL virtqueue pointer. On restore, the pointer still names
+the virtqueue that virtscsi_freeze() freed.
 
-Return -ENODEV from the ioctls which create resources, contexts or
-handles, submit commands or transfer data, so that userspace can tell
-that the device is gone.
+Initialize the locks once in virtscsi_probe(), before the virtqueues
+exist, and let the callbacks use the virtqueue they are given.
 
-Fail plane updates, modesets and dma-buf exports too. Disabling a plane or
-a CRTC still works, so that unbind can shut the display down.
-
-Userspace is frozen while suspend and resume replace the queues, so it
-only finds them missing after a failure.
-
-Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
-Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+Fixes: 139fe45abc22 ("[SCSI] virtio-scsi: split locking per vq")
+Fixes: 10f34f64d3a5 ("virtio-scsi: push vq lock/unlock into virtscsi_vq_done")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
- drivers/gpu/drm/virtio/virtgpu_display.c | 10 ++++++++++
- drivers/gpu/drm/virtio/virtgpu_gem.c     |  6 ++++++
- drivers/gpu/drm/virtio/virtgpu_ioctl.c   | 15 +++++++++++++++
- drivers/gpu/drm/virtio/virtgpu_plane.c   |  5 +++++
- drivers/gpu/drm/virtio/virtgpu_prime.c   |  8 ++++++++
- drivers/gpu/drm/virtio/virtgpu_submit.c  |  3 +++
- 6 files changed, 47 insertions(+)
+An LLM helped write and run this reproduction test.
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_display.c b/drivers/gpu/drm/virtio/virtgpu_display.c
-index dfc3aed03b8..8f94ef92e37 100644
---- a/drivers/gpu/drm/virtio/virtgpu_display.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_display.c
-@@ -25,6 +25,7 @@
-  * OTHER DEALINGS IN THE SOFTWARE.
-  */
+This only hardens the driver against a device that breaks the spec. It is
+the same kind of change as commit e4e0c57b3ba9 ("virtio_blk: set up the
+queue locks before finding the virtqueues").
+
+Tested on 9e74372f2d5d (x86_64, KASAN, KVM) with a QEMU changed for the
+test: it writes one used entry the driver never asked for and raises the
+interrupt as soon as each queue is enabled.
+
+- Entry sent at probe. Without the patch, 3/3 boots panic:
+    KASAN: null-ptr-deref in range [0x0000000000000048-0x000000000000004f]
+    RIP: 0010:virtqueue_disable_cb+0x1d/0x250
+- Entry sent only on resume (pm_test=devices). Without the patch, 3/3:
+    BUG: KASAN: slab-use-after-free in virtqueue_disable_cb+0x1fd/0x250
+- With the patch, 0/3 and 0/3. The core reports "id 0 is not a head!",
+  the queues stay broken, and the guest keeps running.
+- Normal device with the patch: disk reads work before and after resume.
+
+ drivers/scsi/virtio_scsi.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/scsi/virtio_scsi.c b/drivers/scsi/virtio_scsi.c
+index 35731b18c519..dc0b79d8d99a 100644
+--- a/drivers/scsi/virtio_scsi.c
++++ b/drivers/scsi/virtio_scsi.c
+@@ -178,12 +178,12 @@ static void virtscsi_complete_cmd(struct virtio_scsi *vscsi, void *buf)
  
-+#include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
- #include <drm/drm_damage_helper.h>
- #include <drm/drm_edid.h>
-@@ -122,6 +123,15 @@ static void virtio_gpu_crtc_atomic_disable(struct drm_crtc *crtc,
- static int virtio_gpu_crtc_atomic_check(struct drm_crtc *crtc,
- 					struct drm_atomic_commit *state)
+ static void virtscsi_vq_done(struct virtio_scsi *vscsi,
+ 			     struct virtio_scsi_vq *virtscsi_vq,
++			     struct virtqueue *vq,
+ 			     void (*fn)(struct virtio_scsi *vscsi, void *buf))
  {
-+	struct virtio_gpu_device *vgdev = crtc->dev->dev_private;
-+	struct drm_crtc_state *crtc_state =
-+		drm_atomic_get_new_crtc_state(state, crtc);
-+
-+	/* The modeset would be dropped. Turning the CRTC off has to work. */
-+	if (!vgdev->ctrlq.vq && crtc_state->enable &&
-+	    drm_atomic_crtc_needs_modeset(crtc_state))
-+		return -ENODEV;
-+
- 	return 0;
- }
+ 	void *buf;
+ 	unsigned int len;
+ 	unsigned long flags;
+-	struct virtqueue *vq = virtscsi_vq->vq;
  
-diff --git a/drivers/gpu/drm/virtio/virtgpu_gem.c b/drivers/gpu/drm/virtio/virtgpu_gem.c
-index d2f0b8a3f17..fd59389ae96 100644
---- a/drivers/gpu/drm/virtio/virtgpu_gem.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_gem.c
-@@ -68,6 +68,9 @@ int virtio_gpu_mode_dumb_create(struct drm_file *file_priv,
- 	int ret;
- 	uint32_t pitch;
+ 	spin_lock_irqsave(&virtscsi_vq->vq_lock, flags);
+ 	do {
+@@ -202,7 +202,7 @@ static void virtscsi_req_done(struct virtqueue *vq)
+ 	int index = vq->index - VIRTIO_SCSI_VQ_BASE;
+ 	struct virtio_scsi_vq *req_vq = &vscsi->req_vqs[index];
  
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (args->bpp != 32)
- 		return -EINVAL;
- 
-@@ -106,6 +109,9 @@ int virtio_gpu_gem_object_open(struct drm_gem_object *obj,
- 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
- 	struct virtio_gpu_object_array *objs;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (!vgdev->has_virgl_3d)
- 		goto out_notify;
- 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_ioctl.c b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-index 81e70a12b35..11887c766b1 100644
---- a/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-@@ -143,6 +143,9 @@ static int virtio_gpu_resource_create_ioctl(struct drm_device *dev, void *data,
- 	uint32_t handle = 0;
- 	struct virtio_gpu_object_params params = { 0 };
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (vgdev->has_virgl_3d) {
- 		virtio_gpu_create_context(dev, file);
- 		params.virgl = true;
-@@ -241,6 +244,9 @@ static int virtio_gpu_transfer_from_host_ioctl(struct drm_device *dev,
- 	if (vgdev->has_virgl_3d == false)
- 		return -ENOSYS;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	virtio_gpu_create_context(dev, file);
- 	objs = virtio_gpu_array_from_handles(file, &args->bo_handle, 1);
- 	if (objs == NULL)
-@@ -314,6 +320,9 @@ static int virtio_gpu_transfer_to_host_ioctl(struct drm_device *dev, void *data,
- 	int ret;
- 	u32 offset = args->offset;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	objs = virtio_gpu_array_from_handles(file, &args->bo_handle, 1);
- 	if (objs == NULL)
- 		return -ENOENT;
-@@ -561,6 +570,9 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
- 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
- 	struct drm_virtgpu_resource_create_blob *rc_blob = data;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (verify_blob(vgdev, vfpriv, &params, rc_blob,
- 			&guest_blob, &host3d_blob))
- 		return -EINVAL;
-@@ -643,6 +655,9 @@ static int virtio_gpu_context_init_ioctl(struct drm_device *dev,
- 	if (!vgdev->has_context_init || !vgdev->has_virgl_3d)
- 		return -EINVAL;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	/* Number of unique parameters supported at this time. */
- 	if (num_params > 4)
- 		return -EINVAL;
-diff --git a/drivers/gpu/drm/virtio/virtgpu_plane.c b/drivers/gpu/drm/virtio/virtgpu_plane.c
-index 60768f06f94..7893f42dd37 100644
---- a/drivers/gpu/drm/virtio/virtgpu_plane.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_plane.c
-@@ -109,12 +109,17 @@ static int virtio_gpu_plane_atomic_check(struct drm_plane *plane,
- 										 plane);
- 	struct virtio_gpu_object *bo;
- 	bool is_cursor = plane->type == DRM_PLANE_TYPE_CURSOR;
-+	struct virtio_gpu_device *vgdev = plane->dev->dev_private;
- 	struct drm_crtc_state *crtc_state;
- 	int ret;
- 
- 	if (!new_plane_state->fb || WARN_ON(!new_plane_state->crtc))
- 		return 0;
- 
-+	/* The update would be dropped. Disabling a plane still has to work. */
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	/*
- 	 * Ignore damage clips if the framebuffer attached to the plane's state
- 	 * has changed since the last plane update (page-flip). In this case, a
-diff --git a/drivers/gpu/drm/virtio/virtgpu_prime.c b/drivers/gpu/drm/virtio/virtgpu_prime.c
-index a47783b47dc..fd0e5ca8f81 100644
---- a/drivers/gpu/drm/virtio/virtgpu_prime.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_prime.c
-@@ -114,6 +114,10 @@ struct dma_buf *virtgpu_gem_prime_export(struct drm_gem_object *obj,
- 	bool blob = bo->host3d_blob || bo->guest_blob;
- 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
- 
-+	/* The UUID request would be dropped. */
-+	if (!vgdev->ctrlq.vq)
-+		return ERR_PTR(-ENODEV);
-+
- 	if (!blob) {
- 		if (vgdev->has_resource_assign_uuid) {
- 			ret = virtio_gpu_resource_assign_uuid(vgdev, bo);
-@@ -312,6 +316,7 @@ int virtgpu_dma_buf_obj_resubmit(struct virtio_gpu_device *vgdev,
- }
- 
- static const struct drm_gem_object_funcs virtgpu_gem_dma_buf_funcs = {
-+	.open = virtio_gpu_gem_object_open,
- 	.free = virtgpu_dma_buf_free_obj,
+-	virtscsi_vq_done(vscsi, req_vq, virtscsi_complete_cmd);
++	virtscsi_vq_done(vscsi, req_vq, vq, virtscsi_complete_cmd);
  };
  
-@@ -349,6 +354,9 @@ struct drm_gem_object *virtgpu_gem_prime_import(struct drm_device *dev,
- 		}
- 	}
+ static void virtscsi_poll_requests(struct virtio_scsi *vscsi)
+@@ -212,7 +212,7 @@ static void virtscsi_poll_requests(struct virtio_scsi *vscsi)
+ 	num_vqs = vscsi->num_queues;
+ 	for (i = 0; i < num_vqs; i++)
+ 		virtscsi_vq_done(vscsi, &vscsi->req_vqs[i],
+-				 virtscsi_complete_cmd);
++				 vscsi->req_vqs[i].vq, virtscsi_complete_cmd);
+ }
  
-+	if (!vgdev->ctrlq.vq)
-+		return ERR_PTR(-ENODEV);
+ static void virtscsi_complete_free(struct virtio_scsi *vscsi, void *buf)
+@@ -228,7 +228,7 @@ static void virtscsi_ctrl_done(struct virtqueue *vq)
+ 	struct Scsi_Host *sh = virtio_scsi_host(vq->vdev);
+ 	struct virtio_scsi *vscsi = shost_priv(sh);
+ 
+-	virtscsi_vq_done(vscsi, &vscsi->ctrl_vq, virtscsi_complete_free);
++	virtscsi_vq_done(vscsi, &vscsi->ctrl_vq, vq, virtscsi_complete_free);
+ };
+ 
+ 
+@@ -427,7 +427,7 @@ static void virtscsi_event_done(struct virtqueue *vq)
+ 	struct Scsi_Host *sh = virtio_scsi_host(vq->vdev);
+ 	struct virtio_scsi *vscsi = shost_priv(sh);
+ 
+-	virtscsi_vq_done(vscsi, &vscsi->event_vq, virtscsi_complete_event);
++	virtscsi_vq_done(vscsi, &vscsi->event_vq, vq, virtscsi_complete_event);
+ };
+ 
+ static int __virtscsi_add_cmd(struct virtqueue *vq,
+@@ -828,7 +828,6 @@ static const struct scsi_host_template virtscsi_host_template = {
+ static void virtscsi_init_vq(struct virtio_scsi_vq *virtscsi_vq,
+ 			     struct virtqueue *vq)
+ {
+-	spin_lock_init(&virtscsi_vq->vq_lock);
+ 	virtscsi_vq->vq = vq;
+ }
+ 
+@@ -941,6 +940,12 @@ static int virtscsi_probe(struct virtio_device *vdev)
+ 	vscsi->num_queues = num_queues;
+ 	vdev->priv = shost;
+ 
++	/* The callbacks can run as soon as virtscsi_init() enables the vqs. */
++	spin_lock_init(&vscsi->ctrl_vq.vq_lock);
++	spin_lock_init(&vscsi->event_vq.vq_lock);
++	for (int i = 0; i < num_queues; i++)
++		spin_lock_init(&vscsi->req_vqs[i].vq_lock);
 +
- 	if (!vgdev->has_resource_blob || vgdev->has_virgl_3d)
- 		return drm_gem_prime_import(dev, buf);
- 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_submit.c b/drivers/gpu/drm/virtio/virtgpu_submit.c
-index 6580ece6587..65f2b3d87a4 100644
---- a/drivers/gpu/drm/virtio/virtgpu_submit.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_submit.c
-@@ -488,6 +488,9 @@ int virtio_gpu_execbuffer_ioctl(struct drm_device *dev, void *data,
- 	if (!vgdev->has_virgl_3d)
- 		return -ENOSYS;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (exbuf->flags & ~VIRTGPU_EXECBUF_FLAGS)
- 		return ret;
- 
+ 	err = virtscsi_init(vdev, vscsi);
+ 	if (err)
+ 		goto virtscsi_init_failed;
+
+base-commit: 902b6b938e50b59e47d86d701f9ad36f24d57a48
 -- 
 2.56.1
 
