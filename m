@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534093;
-	b=PS0lDqwzoT99NXpQW+dLIwiCeDbkqXFjYr+B5UKDidy/bXbMxJHlLVAg0PjX3knw6lNc
-	 XBYuRuMOHj7GAhELYqNEOCxA2ArsBLDkoz8WQZ2vSw6bXZDKvXTJcY71uvjYjZJIzVJdi
-	 AJ2UyFZ9JtX2+MwwGcHi8m0H4C7rjrRlVTJJsGj74GSZiADxFdtavdqAdKNr/R74T93q/
-	 TKnU66via0HPSANsL0F8g82+9qfus9w/2hqUaScUcIhVyzDGEVxfTc5NOmXiFmrCeFd+R
-	 80z5rTNBuk1/+5xF5BEXuJikvH9tvKWf6cgr9UIITY7AvDH87ySV0CLrHKlIseq1DqQ==
+	t=1798534111;
+	b=gJMuZfd27ORgXSBYuJBaJxPLojDbtxTf92YHZt/6s134J4z1LhwPBJ9TxkjM02WI47fs
+	 EeFSmu8yaNKz+FiPL3ScGQlyteLWhAjJV+3zBvHkb+XSxNFCniCVhm9OYNLoLQMBRsZjZ
+	 Pg1e0RQzrXbBzv+QoBMaYXwCqW2VaM72KuksN+93+gbZcGDUu5KozFc81BDLA2vdvnIB0
+	 BY8M7ZcWSbKJCba6iDsu1xExkizMMn3lep8LTtLECCbPIO6iyc6QU0GfXGlihcIcRDyq0
+	 yGDYAy9Wj9tyYp88ASYPwUvkTzFtIv4qn5Zg5m+FShypNR/Y07691NdsyurYPX/TTiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534093;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=G+iFu312SeqHdEDadFeuMTGLLJ8wFKlvRrsNVyNLVTE=;
-	b=bq7dXmqPpKu+iKHQAktrAYRAQ2eEj9+N2fz84F4/GaOUyWFJEQneVEzmv9ObstmE41LD
-	 bb2TeX/1e0Vrr8ZekC2Umcgd8xS82LuwV0fYEy1ZsVc/r8BCm26GO+GGFRpDazbAOUdg+
-	 sSN+LzZRwkSR75t0ugKOq516HMfEimOohPpYBzjC9v8QFvYNDuqNibsP45ipTPegMUMt8
-	 WPWb6AgmdJO2bxAejHnMkt9mZgZgncleBqcEMMVyZl/ACFWEskcF12KLeNNNxBu9HjYjJ
-	 cbVNWsyxFwSLxPELU96mr0uV5+3GBfaeaR8esfizcKYc7+BNy+VO9tCIspFV82ZG49Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534111;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jRo8hc5pXUCQIgLG5BC1YRBATTx2/5V9iqi3huUPqps=;
+	b=rlu4f03mzIjehU/KKdDlYkBmdfEc9nwRiItCAgVteuJxkg0baPMfPnISrJjNw9TSC9zm
+	 06WCJa4pVMO5roQsDz+TXhZKXwqV9l6FUe/QofnIGITGqlUikoiqphCmjJXf4VpnLDYuZ
+	 ZXNk6KRrizejo5OPvtRhT7bXS6Y253s3UagBa84GN4+M1nju5jDnI+7dNZjhWDxwZEnRT
+	 ndcm9DNrhVTlK6qBgFi9LH1jb8IZ7vi1HAk2JlkkGzf3iSsExT0ydaD0x7bUxNPtHHZJk
+	 XJH2u/lxHlmPD1DGGhih4sW5t2qasIJfxIoGj5V0NmnAoV8j+p8fb26UWRNeIePkgyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuxpXWt+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=UQDFhsJG;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1166D606A687;
-	Tue, 29 Dec 2026 08:48:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A7A606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17A7A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuxpXWt+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C3E41F000DB;
-	Tue, 29 Dec 2026 08:48:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798534092;
-	bh=G+iFu312SeqHdEDadFeuMTGLLJ8wFKlvRrsNVyNLVTE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VuxpXWt+35vAUqkXmi1xazLkITpCsurgrzXU2FNHFskmuFTjK9yv8jCLNAqQ9acaB
-	 k6zuZINRyFMNsqSnGnd87gB08/2G0cuIiFp+/XN0Pym6Hvc3BAjk9QNdLQcWoYT6Ov
-	 ELjncKktmkEWtVtdFT1eUKd+1ZbTm1z65LB+Xr5h5qEQierjTCcJRJnLSPREzme77d
-	 6bg6wKgTezevs3wcJNDBMkq9nJSYawluispN5PZjqUbhz6EU5fNjr6v3LM6YlJLNqW
-	 2/6VrVURUxAZiCt1UzC6NkFu0guPfEQAmQEdhTd6akPyRP3xB2kVU4KEMXI/MsRp8d
-	 0IaQ8zWYmw8vw==
-Date: Tue, 29 Dec 2026 09:48:08 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Liu Yufei <lyf98405@gmail.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] i2c: hi3516cv610: Add HiSilicon Hi3516CV610 I2C
- controller driver
-Message-ID: <20261229-uncovered-hedgehog-of-might-8b6b0a@quoll>
-References: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
- <20261228-b4-hi3516cv610-i2c-v1-2-73099003ab35@gmail.com>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=UQDFhsJG
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f775b08c86so33588385ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 00:48:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798534109; x=1799138909; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jRo8hc5pXUCQIgLG5BC1YRBATTx2/5V9iqi3huUPqps=;
+        b=UQDFhsJG2+r1vFglZEHPL9dzwLvyMtT+4esLHnlGDtLCkymCeHKlLfHn1A0GUzl0Ue
+         sVJIwzbxTeGjMJfiPRe/pHPLiUCFmOv2PBOh45TJjvtIFmeXxHmBj6EN8s2tX0dGNMf/
+         1iuDdCZqFbprh23+BCOT3vXsyd84X2qxSJNBjWw2/BXDbA6/mJ/e14zwVtUrrLVBCbja
+         QsWDCKBG9ohlrgoIWTAvsTQhGYXZ+ZCqx0Iof7YtucbAdrPoH1pmqkPtpSddJmjoFZmN
+         fzWntmbeYxS1op18uZDSrVuFp8fA31ZehJAJ0HYlraVzaY/8xUVUIT2syWeF3Of1gZKv
+         HY9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798534109; x=1799138909;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jRo8hc5pXUCQIgLG5BC1YRBATTx2/5V9iqi3huUPqps=;
+        b=WqoeoKz2bvUVo4oLC+Hp+HxX9wSzPMxBAP+zsb2yYiEEPMwQUf7uQOr2GToD1yVXPy
+         4L/4J+SVIn02FP+WKDTGpTveF97cJeH/a8KzM2+6h39vo8LI0qntwrdhA5GG6N0CmBrv
+         gPx0vQdsjMHR4dM0gxWxKj3JRyqoEAh6vv0tnptziFoL5jiB/2rPBwQq69K7m9BL8F8C
+         ykWpbGz9JGoT0e4uuo++rJ+gvpBwI6whjM1qe3i98qTr88MsKyh+MjdniH/7+lj5Vubq
+         6RKbaM4fE4fnL/1nH9IFc7j+mCmu+lYV0DulEfjm+Cn6qmMLzHaNhrseM8RveWh0BZrO
+         EzCA==
+X-Forwarded-Encrypted: i=1; AL+hErGaBBa+9+/8CXPvRTbFUrmOR8F/0laPvNOG448C3mpFyO68/a37aWtveV/sp0WbwuYlnIskeuB0svjb44g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmoXGjMmKQQ9Nn1+6q/zeFxW3nH12Xno41BL+sGsUMOK9spJAf
+	G2gzLCHZ9+1zdodSrrtLMBHUIcNvcjFx90LazvzgUhpf3e/Yq/IZXWE9qS8qK2GaAoc=
+X-Gm-Gg: AZFdTZdfr54CsiJwWnXtCp2lYujXKyciKtwwCxMZYSjfRGkxuLO8ziK9MFql/tpN8rx
+	vs/KYzS9O4cNYkvDbk5r6ohoGYtFxWIvET3mh9S7p973eF+m8IXkW4wIold49Bg3j90WeXqI9vy
+	x3qYV0jrg6OJcrDF/x4wg53yiRDs/KXEp/E/uDeyZbOUCWf22xi/7wJhpnXM2xAO60zgH/tyUCt
+	vSYB/F43M2tcb4ltNxZL6V8tj61SNkw1qdoBXzhGicOSaHr9jRP0+tLoE1Hw5t87IUShEdsCIov
+	6uIK700aRnPdZ4D6ajsuQ/XApC0L2Y+2uDBL4Xabbyz1JsQgM9RSpG/Bi4u03vTM8fidEG1+aGY
+	9VqgXGk7eDvTCSDFjYo0btbnFKDuinWy/lCV/pFNiS62a/WYxEa1VjkOq4OatoBN0UeQyA87z7t
+	w75JzQ5Qbr3QSAzpY14FdZtKyM4pEhe8k/1aiNv28WB3sr3qzV0H9ZvDZfkWf0liDapULbigf9X
+	ZlZFvfP6W1iUppE6g2oBgcHDiZwM56PYuUOTD2KxyzPTZPpTmfYUGj0Q1CV7SOut78qF2ubwHof
+	2SXQKrpLQeZj/so52S/FLdRDyl8no3k7dT6KYgGAQ70Am+cNCwAmWd0+9AEIgGwLu4S4
+X-Received: by 2002:a17:903:950:b0:2f7:6c4b:d629 with SMTP id d9443c01a7336-2f7723f39camr166136265ad.70.1798534109464;
+        Tue, 29 Dec 2026 00:48:29 -0800 (PST)
+Received: from localhost.localdomain ([2a01:e0a:1264:e140:4d18:9bd3:e16:ab6f])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7c58b880fsm84065465ad.15.2026.12.29.00.48.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 00:48:29 -0800 (PST)
+From: Jean-Michel Hautbois <jmhautbois@baylibre.com>
+To: Corentin Labbe <clabbe@baylibre.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jose Nieto <jnieto.alaber@gmail.com>,
+	Alexey Romanov <romanov.alexey2000@gmail.com>,
+	linux-crypto@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jean-Michel Hautbois <jmhautbois@baylibre.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: amlogic - Fall back for segments the descriptor cannot hold
+Date: Tue, 29 Dec 2026 09:48:19 +0100
+Message-ID: <20261229084818.254853-2-jmhautbois@baylibre.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,42 +102,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261228-b4-hi3516cv610-i2c-v1-2-73099003ab35@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 28, 2026 at 05:01:04PM +0800, Liu Yufei wrote:
-> Add driver for the HiSilicon Hi3516CV610 I2C controller.
-> 
-> The controller uses a hardware timing command sequence engine with 64-byte
-> TX/RX FIFOs, supporting standard (100 kHz) and fast (400 kHz) modes, single
-> read/write messages, and combined write-then-read transfers via repeated
-> START.
-> 
-> Public TRM: https://gitcode.com/HiSpark/Hi3516CV610
-> 
-> Signed-off-by: Liu Yufei <lyf98405@gmail.com>
-> ---
->  drivers/i2c/busses/Kconfig           |  10 +
->  drivers/i2c/busses/Makefile          |   1 +
->  drivers/i2c/busses/i2c-hi3516cv610.c | 529 +++++++++++++++++++++++++++++++++++
->  3 files changed, 540 insertions(+)
-> 
-> diff --git a/drivers/i2c/busses/Kconfig b/drivers/i2c/busses/Kconfig
-> index d7b895083..c6a5b16c9 100644
-> --- a/drivers/i2c/busses/Kconfig
-> +++ b/drivers/i2c/busses/Kconfig
-> @@ -706,6 +706,16 @@ config I2C_GXP
->  	  This enables support for GXP I2C interface. The I2C engines can be
->  	  either I2C master or I2C slaves.
->  
-> +config I2C_HI3516CV610
-> +	tristate "HiSilicon Hi3516CV610 I2C controller"
-> +	depends on ARCH_HISI || COMPILE_TEST
+The descriptor length field is 17 bits wide, but meson_cipher() writes
+the whole segment length into it. From 128 KiB on, the length spills
+into the next bits (DESC_LAST from 256 KiB) and the request succeeds
+with a truncated or untouched destination: an in-place request returns
+its plaintext. Hand such segments to the fallback.
 
-Where is the HI3516CV610 SoC patchset? Why would we want a driver for
-hardware which is currently completely unusable?
+User space cannot reach it: AF_ALG builds its destination page by page,
+and cannot select this driver since commit 7524070f26d8 ("crypto:
+af_alg - Drop support for off-CPU cryptography").
 
-Best regards,
-Krzysztof
+Found by checking each request against the CPU implementation. On
+S905X, cbc and ecb segments of 128 KiB and more mismatched; with this,
+all sizes match and the self-tests pass.
+
+Fixes: 48fe583fe541 ("crypto: amlogic - Add crypto accelerator for amlogic GXL")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jean-Michel Hautbois <jmhautbois@baylibre.com>
+---
+Jose, Alexey: patch 11/35 of the v15 series [1] fixes this as part of
+the rework, by capping each descriptor at DESC_MAXLEN. This patch is
+the small fix for stable. It conflicts with 10/35 and 11/35, which add
+DESC_MAXLEN next to DESC_LEN and remove the loop it touches: keeping
+the series' version resolves it.
+
+[1] https://lore.kernel.org/r/20261202100714.115460-1-jnieto.alaber@gmail.com
+
+ drivers/crypto/amlogic/amlogic-gxl-cipher.c | 4 ++++
+ drivers/crypto/amlogic/amlogic-gxl.h        | 1 +
+ 2 files changed, 5 insertions(+)
+
+diff --git a/drivers/crypto/amlogic/amlogic-gxl-cipher.c b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
+index d78815b0547d..3e30a6442c6f 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl-cipher.c
++++ b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
+@@ -8,6 +8,7 @@
+  * CBC and ECB mode.
+  */
+ 
++#include <linux/bitfield.h>
+ #include <linux/crypto.h>
+ #include <linux/delay.h>
+ #include <linux/io.h>
+@@ -44,6 +45,9 @@ static bool meson_cipher_need_fallback(struct skcipher_request *areq)
+ 			return true;
+ 		if (src_sg->length != dst_sg->length)
+ 			return true;
++		/* The descriptor holds the length on 17 bits */
++		if (!FIELD_FIT(DESC_LEN, src_sg->length))
++			return true;
+ 		if (!IS_ALIGNED(src_sg->offset, sizeof(u32)))
+ 			return true;
+ 		if (!IS_ALIGNED(dst_sg->offset, sizeof(u32)))
+diff --git a/drivers/crypto/amlogic/amlogic-gxl.h b/drivers/crypto/amlogic/amlogic-gxl.h
+index d68094ffb70a..7c403519a43c 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl.h
++++ b/drivers/crypto/amlogic/amlogic-gxl.h
+@@ -26,6 +26,7 @@
+ 
+ #define MAXDESC 64
+ 
++#define DESC_LEN GENMASK(16, 0)
+ #define DESC_LAST BIT(18)
+ #define DESC_ENCRYPTION BIT(28)
+ #define DESC_OWN BIT(31)
+
+base-commit: b4ad2021a7c1b66188b13649a5b6c10c13dd6f56
+-- 
+2.47.3
 
