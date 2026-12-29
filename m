@@ -1,69 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534564;
-	b=o2xpsqKZDUz3c2XNT+KBqbX+XrUvAU7wJJU0hUU2CswDwsRm5SaHFk3nRhnTHa/Xib8R
-	 x6jmwXSA4N4iO+wEAEKKSXJXUazEp74RvHaU8t3jy2oHMKihDzmTiF6nJCWVycD4PGfjg
-	 xXVxwzp0aPR+ZDzjWXmMC0SDepZ/6wWqXKO5A8ndy+fzpytwGlVu8TykwbQd270qzn9M0
-	 iJk2jlxAYeZKczV/2euvJewFQzKFE4vW/c7BRGCv39C3qwGG1m1VIezbpZ3N+YT6qj8kU
-	 39Fxhx6W5o0NMbk0OwB8qe7Ks4p8eGnjb8TxPkXSHr1PnImZQxB5aqcllEzYANGVMOw==
+	t=1798534575;
+	b=5T1bY3r99+PjGZnb3SfkJs7oKsnY0MyG6M/8PJh1OiLRJ8sExl4sTuEbXPiZgWLkLpTo
+	 +iKY61I8W3tohUtHyUp49mUYzmlRJG4HeO9l2zE70tbErVJChh971F6waFRhJtf5fuCXv
+	 b/FM+hl9H/PPBuELiauYTzxZZntpcgi66JZMzZt5gHWkPDJe/pkDjXvJXPQ6x9+UVWbHo
+	 BkHPcbhtlhEl09Dh9vu/7rFMMBQryip5+ojmztzsz8LBqq3caoDlJb1FMy54j4ol7+WEi
+	 t71s7ojlnuce14kkN+x1G6d0GlmoZVWQcmBlOKfXlI9CzLJBwbTnWmbxrGuDU0uyjKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534564;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yAYS7M/hudZ4IeByLA1wK9X6/f4dWJUtRYNMk0a2DMw=;
-	b=eFM4cXziRGhMFNiS5FHe+V29g4cc3QTYaUdEKHdPTVAECThIRxjYaU/nuKdDgEmgZY1f
-	 jtnzRCMg/Pc03GG8KU1Vceg3sDNlluzuY+wGO2H6PqOY14WoOhafHE0cNssMDxGqWYOGt
-	 t1m/f6sLH/XBpPx49pjropVHxi/SzCOjegF1++OSe86Frm9/M6npDT7VskRiw9DlSDjBN
-	 xHEubffQAJZ2aek7JKAecKb1ocjrYFQGyCTt+GHdFHdP+vobRG4KFT8ocdqNxNFyEEUDB
-	 boycIJa+6BcIp7aoA+gIXdSG6pyYmmDdSNaSey/61kZPxpiCiE6t8dzJbw3Ia1guscg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534575;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8YpoUEkcNAlBlV0fn5HMDK2pwqw24YjHN4mfxjhpEhM=;
+	b=nhqHgldU0mgJkY11JXvJ8HOsuxh1QSu5IJgx+q3Go1eOmCipbuJH8d3l8d2HlV4Bzp5b
+	 5Kv0fJha2Fhx/+rWlEtKodFlLaqfPIR8/50VD5JtuNJm+AcHpg+QrSpaOd8OnSLZ27OGz
+	 xWuQO7s952XoC0m548cJX9SrUon7LbU9WBvcHMv7BGaL2VZn0C7WPrYO5/GdDe7Mvr0yA
+	 YB9LAjfVGrSZmoRjPEwsPiaXnfzAE4oUZjg3daa+7Akhh6uAM6rzSMxzmc2gflVnFuLZx
+	 yB+PJ3rFzRnLLVBQBMkbbBlZVtamb+Ueth0tPHoGEY+KCeHr0aQc/eTWlyZDw3ulW1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vG81sE7N;
-	arc=none smtp.remote-ip=95.215.58.158
-Received: from out-158.mta1.migadu.com (out-158.mta1.migadu.com [95.215.58.158])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cH/U7Qpa";
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3951606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:56:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3951606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1167606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:56:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1167606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vG81sE7N
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tahOyoeLOLH0pYuWedwVh+Ogm5ZhrCcr6Jth7uwTnPc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798534561; v=1; x=1799139361;
- b=vG81sE7NCmP5asIqgY5sLGzclFAJs3EEPdisMU7KaAWHEWO+bWm2SHCzxXdgZNesutZlaQ1h
- BMDkOV6pBvxf6dFReC50wRGawoFi+gydJUHPo8nSLsJn+D4Vj6pe/7bXrg9bUuiWHRSj540IUrk
- tRbkUVJmTWEBVb7k4umkwwcA=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5c84b51e7f4078aa;
-	Tue, 29 Dec 2026 08:56:01 +0000
-X-Mizu-Trace-ID: 5c84b51e7f4078aa
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 29 Dec 2026 09:56:00 +0100
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Krzysztof Kozlowski <krzk@kernel.org>, Trijal Saha <trijalsaha2012@gmail.com>
-CC: Sylwester Nawrocki <s.nawrocki@samsung.com>,
- Peter Griffin <peter.griffin@linaro.org>, Linus Walleij <linusw@kernel.org>,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- =?ISO-8859-1?Q?Andr=E9_Draszik?= <andre.draszik@linaro.org>,
- Tudor Ambarus <tudor.ambarus@linaro.org>, Marcus Ramberg <marcus@means.no>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-samsung-soc@vger.kernel.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_1/5=5D_dt-bindings=3A_pinctrl=3A_samsu?=
- =?US-ASCII?Q?ng=3A_Add_zuma_and_zumapro_pinctrl_compatibles?=
-In-Reply-To: <20261229-healthy-courageous-uakari-6a3bbc@quoll>
-References: <20261226165841.95848-1-trijalsaha2012@gmail.com> <20261226165841.95848-2-trijalsaha2012@gmail.com> <20261229-healthy-courageous-uakari-6a3bbc@quoll>
-Message-ID: <5B003C25-B525-4B15-ADDD-F5970A3671F3@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cH/U7Qpa
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5a82078eb6so5649366b.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 00:56:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798534573; x=1799139373; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8YpoUEkcNAlBlV0fn5HMDK2pwqw24YjHN4mfxjhpEhM=;
+        b=cH/U7QpaW9lUq7ZntA3X5VYeTsGe9zfIo+A0JN/APRaCQ5/LNGtTnLQBioryNYyxej
+         +W1BqbomREgeJJQuc/GwpB1FUzfi81vo1gRizBcHWojXx+Rx6YP2LRv1PUlj+O9ZNJ8s
+         Vzqos4dVE3TnmfxKXpK5ANUL+rWcOFVXg99JWCSFEK1pVBV06tttqKSeMExMh88n/wQM
+         wxR9ipIGoca92DqeW4OizlVfBTaWYyrhoeS0IJrVBNHVA5z9KnKSAynUu1mBDhimzc40
+         7toO1h4sC1vTSCgiTRVpn/esiXR1IT+1HFnKXfn2PyAoeXkHrMm5Xznb/WnirpJLPFgk
+         Bprw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798534573; x=1799139373;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8YpoUEkcNAlBlV0fn5HMDK2pwqw24YjHN4mfxjhpEhM=;
+        b=UOpU2VE5jVhDzRc1i9fV6qJcBIx2b7YwSvp/Le7qVIW1sBK0+rSpkiMv40fJuHNJnO
+         JacJ5+qxQqaFTorr7wtPKksKsfuvpepekkVfuVKxebUhXDFP8OHRsGBsl5pWXtrco9l7
+         ssE84MM4+ASfLnbtvw563W3mzybn4cDj7YwUrnUS1+QEm8SplTdjWtLDJdzbm4DAJWi7
+         FNocUeTyUC392F0XTaDJs46myR1coInSpObiWef5laEdwHzw4sLttfxc+6OfEWulxndy
+         kwnUKQfHLyn5kuUflZ0MpsboNvrAgq5MP1GVEVmyKdTskArB3t29gS4F7ZXq29WJAqdn
+         yctA==
+X-Forwarded-Encrypted: i=1; AL+hErHOa8hE48lZW+fLAVV+iA+/6rg7NTE+L6hR3hxKihOikc8aVXpDk9NSV1XFcC3SBTajLJQAakmplXA2T8g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHv4lbt6y5heGXPAjjHA0LgrQYxeVEivGDXiPH2TkJTzGNk64lF
+	J7guBqsWRl3QmNkP8ic8wND5K6yKVb8noOwHA9fnk/mJEh6qthGWq0TG
+X-Gm-Gg: AZFdTZf44m+O23dLoSh0x8zS+AegF8hy3Oz1ehRIZsGcrUEDoTT6fhYWMIAF/7j3ihx
+	Fl8Z/XE1W6BIOj75imDFN7XaeFJ7ysgD9St4N1ZunHDIssvNFyR1RrUvwwwP3T6+i48XzRj89va
+	W/b7ylzj5NYwCfjXJV1BdBWhzKNHC8ZErvb09ML5RJpqiPMqlDvw9YFtYjlLKTEi6d0tR4Jhc5L
+	ycWAj5iNb8sM+o4fWo0jafT9wenMPTPSCp90R+FKVV0akmdVaRmv8itVM+IywT/2Ft9ugdvyZz+
+	4YzkOl6L2FieUegy7uk2vUHJLO5v7jWPK/Ca6pHu3shp70AJSS0v5dsHk1otecRIlsmXmGgcS0i
+	TE2c5GuIlAdBNFuewkCwVvbgIQShhVaj3tVRcFTve40jS71m2RL4Wt5Zt6dlq95TLaq2IKeWXSn
+	ITJPjB9QF1aSU9xRQBCUJ6ZBP2Lp08F1WS1+mwEcPAk/yV0Pf7sj70XECUgNhNUIv33oohXpdxx
+	7OPZovlSeDh3/eW0aDd3jekcxWDM3DAPfS5IGpyxF+V7ivUjEldOn3F4y+r5jOGTKHlndw0uyoL
+	AIJNx7NYkHaRs5VXLb2TIypDsSWkJA1UyhBqeTzWMor8qEKdJW9AUshjoA==
+X-Received: by 2002:a17:906:99c2:b0:c4d:31cd:9dec with SMTP id a640c23a62f3a-c59ea8257e2mr1238888066b.30.1798534572692;
+        Tue, 29 Dec 2026 00:56:12 -0800 (PST)
+Received: from debian13.wyjok.lan ([185.12.23.156])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f32f0sm861542766b.45.2026.12.29.00.56.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 00:56:12 -0800 (PST)
+From: =?UTF-8?q?Mateusz=20Trzesi=C5=84ski?= <matjss3346@gmail.com>
+To: qingfang.deng@linux.dev
+Cc: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	conor@kernel.org,
+	rabenda.cn@gmail.com,
+	alex@ghiti.fr,
+	guoren@kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] riscv: errata: use the T-Head cache operations on the SF21H8898
+Date: Tue, 29 Dec 2026 09:55:18 +0100
+Message-ID: <20261229085517.976511-2-matjss3346@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <dc376eba-fdf4-4323-9279-3b13dc5b41fc@linux.dev>
+References: <20261229035237.69657-1-matjss3346@gmail.com> <136c91dd-87eb-4041-b58a-91f5586be5f0@linux.dev> <20261229055331.381073-1-matjss3346@gmail.com> <dc376eba-fdf4-4323-9279-3b13dc5b41fc@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,45 +104,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Hi Krzysztof,
+Hi Qingfang,
 
-On December 29, 2026 9:29:17 AM GMT+01:00, Krzysztof Kozlowski
-<krzk@kernel.org> wrote:
->On Sat, Dec 26, 2026 at 11:58:37AM -0500, Trijal Saha wrote:
->> Add the "google,zumapro-pinctrl" compatible to the dt-schema bindings
->> documentation. Like on gs101, the registers are only accessible while
->the
->> bus clock runs, so the clock is required.
->> 
->> The pin controllers of zuma (Google Tensor G3) have the same banks, so
->add
->> "google,zuma-pinctrl" with the one of zumapro as the fallback.
->
->Naming feels odd - I see no "zuma" on Wikipedia as model name, so
->probably you wanted gsx01.
->
+On Tue, Dec 29, 2026 at 02:25:21PM +0800, Qingfang Deng wrote:
+> Without KVM, what's the intended use case of cbo.clean/cbo.flush in
+> userspace you're going to fix?
 
-We used the names from Google's device trees. In zuma.dtsi the root
-compatible for Tensor G3 is "google,zuma" and in zumapro.dtsi it's
-"google,zumapro" for Tensor G4. I couldn't find a gsx01 model number for
-either SoC there.
+I do not know of one on this SoC. I hid Zicbom because Conor asked on
+v3 whether checks for it should return false when it is not usable,
+not because of a user space program that needs it.
 
-https://android.googlesource.com/kernel/devices/google/zuma/+/eb90f286/dts/
-https://android.googlesource.com/kernel/devices/google/zumapro/+/23fcad2b/dts/
+> Self-modifying code should use the baseline riscv_flush_icache()
+> syscall. For user-managed non-coherent DMA, your patch just breaks it.
+> If the goal is to enforce the memory ordering in userspace, it's better
+> to trap and emulate them - by clearing senvcfg.CBCFE while still
+> advertising Zicbom. ARM Cortex-A53 errata 819472, 824069, 826319, and
+> 827319 already use this path for its `dc cvau` instruction.
 
->Anyway, please provide in a reply the link to the SoC patchset because I
->cannot find it in my mailbox.
->
+Agreed, that is better than hiding it. For v5 I will keep Zicbom
+advertised, leave CBCFE clear on these cores, and emulate cbo.clean and
+cbo.flush from the illegal instruction handler with the T-Head
+operations and th.sync.s, like user_cache_maint_handler() on arm64.
+cbo.inval already traps, since CBIE stays 0.
 
-As far as I know we haven't posted the SoC patches yet. Trijal has the
-initial Tensor G4 and Pixel 9 support here, including the pin controller
-nodes in zumapro.dtsi.
+Conor, is that fine with you instead of hiding Zicbom?
 
-https://github.com/Trijal08/kernel-mainline/commits/zumapro-boot-1-initial/
-
-Best regards,
-Luka Gejak
+Thanks,
+Mateusz
