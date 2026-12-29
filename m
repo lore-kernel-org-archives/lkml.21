@@ -1,56 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798576057;
-	b=b7tuj/wKxVsEuvUDkWG0GoSw0bz1QVIV3TBc4lXLbqChHJA3e61hiZMMs95JX+ZErZjB
-	 W1pJpr6FVtbMJqtIrm1te9/W+sKaNC4qFUsTJalbWXGc/E7JKkXLIX1STVuqLukoqptNZ
-	 HX5rXt8mwffzJqfiHzVkJTskPeT1/nnfb0eKMCaWF+Nta9cFKhfoNmjyUmO8Y+L3pASRn
-	 Y/29C251NZYa4J2+lYniaj9kAN7Vw8jRpzi5E97YTmGk8aWgOUPKZ3qdR694HvV1WemJe
-	 N3XdPzQL872sA7t18OyiEneslsfIlPiyUd/AZHP12CgkWSMDrNHG0F8Q1m9+rjJnb5Q==
+	t=1798576210;
+	b=G1efAOstJyrPVojp9wDEETqU69jWFomQwen0AW5lINTV12BEDwu8Y4i5nzGpyRi3obg4
+	 tzJNDKpbc33p0iiQhJH485ia254zvK4EpuGBOP+0cQH5MBVhbM16+LvSB+ij7ZheeEMKw
+	 /KntKfh/1pznqNI+oGtnTY3MvkAf1/+XzlDYlyS0kCatVPORIOs4gq2VSMUO3vm0mWZ6Z
+	 03DBpExV4PGLE9Oo5OcuGb3Qohkd0BBiy2GAVx2HIr8HwsF/Uear/hD9nJsPi/BI+IOJu
+	 44Q30ZL6Tq7eh3GvZuHn1O0vyOA3I0dsv3r3C233S/MrZdpyiIFXvAE7lbKsYOMPOtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798576057;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=hz6w3ioIehVoczYykhGFLPSI5i7zshAo5N03oalwd0I=;
-	b=VFy6afqwd5fBFP+0SVcQDn9udCDkqGVC968tUS4iHN32wEDqtmpYB3vbwx6+/OASrHOv
-	 Rfvqv/T1MbjDGqLT7eOG2lWvOR9dBnw3eUcrJOw9EMotxrCG8/mpraL9WNNh/2bHfilmx
-	 4bIonY89EpxSOBBvSOFZjg2GBIhwOnyM6FwutduwxZKYmNeSfsNc+mVUq2eKTvWpl+4W1
-	 z2NV8nCMtT9wpU5pS1uhAq06Rn3MlNL2iyUCtEW+WBKRCfO5OMDrz/d5rP+0BKsVg5CHo
-	 sBjTSUav+cKPURiTiGb6o3kO5bXy91f+YcF3c2+ifLpt062/4zX9dMDUnJiY2LbvLKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798576210;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=L6YkmwVVQbiIKiTp4AaurMPrnMa/KFmcOWKPVcJTivg=;
+	b=TJZ/qJUQC/byaTyNnc2fguO1yr4RhzXLP6i2euZU4vA8LyJywUb9oxP/vBItY1ffiTdU
+	 u2hC1I1VZS9xiTSBM6z8W3LO6gxQ2G3tuVjUVbNUeQxSyK70DR554ekdJtyeo6SWT+ZOZ
+	 0O/BB4JTMYDyPC9/cUDYxhI4YhMuNIQYt4Bv7oLpeCBkZfDX3Df6PP+aqyOzZ8d5sAHMy
+	 uEVeVdqmEttKxLny//tzy2KlO6R0pnnJaUnLEYKcunN5y3mM6WrMlYTEUbDsC2051HwmI
+	 ocPUXpcH3+bEgsLWFnaUIeEofvWy7TwHybzhP8qHnlaxFLRD1Q1HrJv/ymUctnC+xOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCinoMsW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RKG4HByo;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE6F606A31F;
-	Tue, 29 Dec 2026 20:27:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953D9606A335;
+	Tue, 29 Dec 2026 20:30:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 953D9606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCinoMsW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A15F1F000DA;
-	Tue, 29 Dec 2026 20:27:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798576056;
-	bh=hz6w3ioIehVoczYykhGFLPSI5i7zshAo5N03oalwd0I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MCinoMsW0DMY11QBqVYe6/wpdNtvSS6otwyIVtUk2LmNKFcdY0sRNFGwTX5ACd470
-	 2KwzlDithd5+gXGLtnxcLYb3ux46sMPW7NEFa6I5+rALUgq3v1qUbD4mClXzg2XO3g
-	 5CzMybhYsIafOz9vdvebxCl5awK4DBF+77gF41ftt1389IpipnHaBfYQtzz7qMZRKf
-	 5uo06ftE51D3aF7WuCN/OaT7KdZ7tNCl28A6vI3MjZvsfAZ81lT1qfRB0QZSA7VKks
-	 ahshlTu00xX7wetyEYN2F46+r9STfXV76LUb/SgLH9Io8HqqHyHNYMZ5+l1eFEmE48
-	 HFDPgLhGPu6Tw==
-From: Christian Brauner <brauner@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Christian Brauner <brauner@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL 22/21 for v7.5] vfs dentry atomic refcount
-Date: Tue, 29 Dec 2026 21:18:41 +0100
-Message-ID: <20261229-vfs-7.5-rc1.dentry.atomic.refcount-8f42c28f9dba@brauner>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218-vfs-v75-0b0253d279f9@brauner>
-References: <20261218-vfs-v75-0b0253d279f9@brauner>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RKG4HByo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798576209; x=1830112209;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=L6YkmwVVQbiIKiTp4AaurMPrnMa/KFmcOWKPVcJTivg=;
+  b=RKG4HByooPJUe+lj0R42yXRtlLaymUxk/gb7LuT+ncK/axljqQndJtNl
+   BQcAqPOgsMhpquZlnX/ra3D8NLa8DQ3KZ/LmzM8Ci373STwhs/iiDHXv1
+   5X5E3dMOjmj2x/PcMMXTJHalD2JR/1qzBM1B1HDUYSObBThl6h1MB2Eyd
+   3lrSHtcPsqeYorEIWwX6zXG9kKFQfQAyS3CzH35t/1/8ZDsWSqpC8gBAs
+   0y5yoMFVPfDnGxTDyC3XmaTf4stH2yIHcpISepIBu3dfBRe+jeyq6/9y9
+   4+4f/mDgXmJBEN+qmX0zyTsCB8w1R6+1pXkuUMLaZW1bcCXlLYRjX1Pk2
+   A==;
+X-CSE-ConnectionGUID: lME27sJVQo6wvDmm596nWQ==
+X-CSE-MsgGUID: 0B+58ziHS7io0qDI8/UFnQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7530140"
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="7530140"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 12:30:09 -0800
+X-CSE-ConnectionGUID: uidvzmGdR1WKd4yMOvVzZw==
+X-CSE-MsgGUID: s2tSsw8xQbCC6r5ZKHx+QQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="20517733"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa004.fm.intel.com with ESMTP; 29 Dec 2026 12:30:06 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xidpc-000000004L5-15Yu;
+	Tue, 29 Dec 2026 20:30:04 +0000
+Date: Tue, 29 Dec 2026 21:29:31 +0100
+From: kernel test robot <lkp@intel.com>
+To: Mathesh Velayudan <123v.mathesh@gmail.com>, mchehab@kernel.org,
+	sakari.ailus@linux.intel.com, dan.scally@ideasonboard.com,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, git@apitzsch.eu,
+	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mathesh Velayudan <123v.mathesh@gmail.com>
+Subject: Re: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor
+ driver
+Message-ID: <20261229212222.Wa7VeuS0-lkp@intel.com>
+References: <20261229091725.345469-6-123v.mathesh@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,180 +87,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8007; i=brauner@kernel.org; h=from:subject:message-id; bh=LOvziDuHOfZ9jtPsy/GOFnz5qreS4Dll/IRMIHVLkD4=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrNBW3V1wL3qBRHLbWgnfgNF+DC2jwuI6OE/VFS +x96FwAEwiJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCazQVtwAKCRCOsFbVPuyx LRgJD/9ZMktsYpAdMoY8wpKMXNimIpetPDWS2mZZWAZmS2YTDai2Pr+r2G2SFHEOSit6VulI6i7 QMf71PYz3nlU8AZ93UEQN205Qcelf2BX12eUNhSlUcYYk+RjqJiB4HcaBgGaunjcP+lrps9wBoO 3Aei0AWNpf5XaTOSTp4FIa2LhXow9IWf/GuBK76SaePqM0mV6Q8Q3mQ5GetwwQlbx3WBEfTnO0r AkCRmsAiBVIk0wXZl8o2zNQ4qujKnP4Adi5dUsm8uJVoD6VIWw9lNdJI21D9XjWdT/I8ULsgHIC 5o7w2HSQJvk6S15j4M41PYUiBlx8rqJMdvsaIZcK5e2kaUjsOFc79ZVrVoXrgQFEyFy0Qymy20l JfQZ7tQUAXxEgFEYw99qKvMuA16b+XI7lHiDwOTfdCTZzsiydKhBh+Gl91KHXGgzeE4hOwK2/L7 agLBplIkCz+zB1Tfva4/1O/shsbD2Muk3pwnisj+vy4uZo4+t4nWIsFlT/Va2LFJZpsZGCXsaEd c7rkQiNSVFGEDcN1p/ntW6Qs2mdqZ5vrxWB3f9dKJBfaf3uwM8XBoBaSYDNOLLb5OMD0d2z2vGF 0gBsVa59QFI7Rd9dDXwIDJn1XA2EjTMpHULuedGxOK6uT3GimPrdyuRHgOoteFpz5OxpJMgC3SZ Jp/Q3uzjUi
- hfliQ==
-X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229091725.345469-6-123v.mathesh@gmail.com>
 
-Hey Linus,
+Hi Mathesh,
 
-This work came late in the cycle but as discussed off-list we both would
-like this to go in for this cycle. So here it is.
+kernel test robot noticed the following build errors:
 
-/* Summary */
+[auto build test ERROR on robh/for-next]
+[also build test ERROR on linuxtv-media-pending/master linus/master v7.4 next-20261229]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-This contains the work to scale the reference count of dentries.
+url:    https://github.com/intel-lab-lkp/linux/commits/Mathesh-Velayudan/media-i2c-dw9719-Add-support-for-DW9800W/20261229-144719
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git for-next
+patch link:    https://lore.kernel.org/r/20261229091725.345469-6-123v.mathesh%40gmail.com
+patch subject: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor driver
+config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261229/20261229212222.Wa7VeuS0-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229212222.Wa7VeuS0-lkp@intel.com/reproduce)
 
-This looks big, it isn't. The first part just removes the remaining
-users of d_time in struct dentry. Work that was started years ago but
-was never finished. kernfs, vboxsf and nfs use d_fsdata now.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261229212222.Wa7VeuS0-lkp@intel.com/
 
-We've known for a long time that lockref isn't just a scaling bottleneck
-but also that it is easy to overflow. Both points recently came up
-again:
+All errors (new ones prefixed by >>):
 
-- The reference count of a dentry is an int that shares a 64-bit word
-  with ->d_lock. On a machine with enough memory it is possible to take
-  2^32 references to the same dentry. At that point the count is back
-  where it started while all of the references are still held and the
-  dentry gets freed while it is still in use.
+>> drivers/media/i2c/ov13358.c:2746:20: error: initialization of 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' from incompatible pointer type 'int (*)(struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' [-Wincompatible-pointer-types]
+    2746 |         .set_fmt = ov13358_set_pad_format,
+         |                    ^~~~~~~~~~~~~~~~~~~~~~
+   drivers/media/i2c/ov13358.c:2746:20: note: (near initialization for 'ov13358_pad_ops.set_fmt')
+   drivers/media/i2c/ov13358.c:2505:12: note: 'ov13358_set_pad_format' declared here
+    2505 | static int ov13358_set_pad_format(struct v4l2_subdev *sd,
+         |            ^~~~~~~~~~~~~~~~~~~~~~
 
-- A reference is taken and dropped with a cmpxchg loop on the whole word
-  which only works as long as ->d_lock isn't held. As soon as someone
-  takes ->d_lock everyone who wants a reference or wants to drop one has
-  to take ->d_lock as well.
 
-So this switches dentries to a reference count based on what I did for
-file_ref. file_ref scales well and has held up well. It even has a
-formal model attached to it. Same as for this reference count here. The
-count is an atomic_long_t next to ->d_lock. A get is an unconditional
-increment and a put an unconditional decrement and both only look at the
-result afterwards. Neither of them looks at ->d_lock anymore. On 64-bit
-the count can't overflow anymore. struct dentry stays at 192 bytes
-because d_time is gone.
+vim +2746 drivers/media/i2c/ov13358.c
 
-It's file_ref for dentries with one addition. The dcache relied on
-->d_lock keeping the count stable and that's gone. What ->d_lock still
-guarantees is that a dentry can't die while you hold it. A caller that
-needs more than that sets D_COUNT_NEED_LOCK with ->d_lock held. While
-the bit is set a task that doesn't hold a reference yet has to take
-->d_lock to get one and a put that drops the last reference takes
-->d_lock as well. Other gets and puts don't care. Only a few places need
-that. Filesystems use d_lock_users() and d_unlock_users() for it.
+  2742	
+  2743	static const struct v4l2_subdev_pad_ops ov13358_pad_ops = {
+  2744		.enum_mbus_code = ov13358_enum_mbus_code,
+  2745		.get_fmt = ov13358_get_pad_format,
+> 2746		.set_fmt = ov13358_set_pad_format,
+  2747		.enum_frame_size = ov13358_enum_frame_size,
+  2748	};
+  2749	
 
-I've been testing this on AMD EPYC 9754 with 256 CPUs, Intel Xeon
-6975P-C with 192 CPUs and Graviton4 with 192 CPUs. Here is how many
-times faster than lockref this is with one process per CPU on the same
-file or directory:
-
-                                 EPYC 9754   Xeon 6975P-C   Graviton4
-  stat()                              2.0x           3.2x        1.7x
-  open(O_PATH), close()               2.1x           4.1x        1.5x
-  open(), close()                     1.3x           1.9x        1.1x
-  stat() next to create+unlink        2.2x           3.9x        1.7x
-  stress-ng chdir                     1.7x           4.2x        2.0x
-
-Processes that each call stat() on a file of their own and a single
-process don't change or get slightly faster. The merge message has all
-of the numbers.
-
-This also fixes a bug in nfs. d_time isn't initialized when a dentry is
-allocated so a name could keep pointing to the wrong inode until the
-directory changed again (cf. [1]).
-
-[1]: https://lore.kernel.org/r/20261213124433.1477416-1-dan.aloni@vastdata.com
-
-There should be a separate stable fix for that backported.
-
-/* Testing */
-
-No build failures or warnings were observed.
-
-/* Conflicts */
-
-Merge conflicts with mainline
-=============================
-
-No known conflicts.
-
-Merge conflicts with other trees
-================================
-
-No known conflicts.
-
-The following changes since commit 64d0b2eb8742862beb59c400a33fafcf924f1165:
-
-  Merge branch 'wait-tail-only' (2026-12-20 21:57:23 -0800)
-
-are available in the Git repository at:
-
-  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.dentry.atomic.refcount
-
-for you to fetch changes up to c4036a98a2f89219e8cdad627e5532ff7fd45fbd:
-
-  Merge patch series "dcache: scale the reference count" (2026-12-29 20:51:50 +0100)
-
-----------------------------------------------------------------
-vfs-7.5-rc1.dentry.atomic.refcount
-
-Please consider pulling these changes from the signed vfs-7.5-rc1.dentry.atomic.refcount tag.
-
-Thanks!
-Christian
-
-----------------------------------------------------------------
-Christian Brauner (30):
-      vboxsf: set the timestamp of the root dentry
-      kernfs: store the directory revision in d_fsdata
-      cgroup: update outdated comment about d_fsdata
-      vboxsf: store the dentry timestamp in d_fsdata
-      nfs: don't set a verifier on root dentries
-      nfs: block revalidation with DCACHE_PRIVATE
-      nfs: add helpers for the data in d_fsdata
-      nfs: bump the directory cookie in steps of four
-      nfs: store the directory verifier in d_fsdata
-      Documentation: filesystems: stop mentioning d_time
-      dcache: remove d_time
-      dcache: move the locked part of fast_dput() out of line
-      dcache: add dget_not_dead()
-      dcache: use dget_not_dead() in dget_alias_ilocked()
-      dcache: use dget_dlock() where references are taken by hand
-      dcache: let d_count() return the number of references
-      dcache: use d_count() to read the reference count
-      dcache: add d_dead() and d_idle()
-      dcache: use dget_not_dead() in dget_parent()
-      dcache: split dentry_unlink_inode()
-      dcache: add d_lock_users() and d_unlock_users()
-      afs: use d_lock_users() in afs_unlink() and afs_rename()
-      ovl: use d_lock_users() in ovl_lookup_positive_unlocked()
-      fuse: use d_lock_users() in fuse_dentry_tree_work()
-      smb: use d_lock_users() in __cifs_unlink()
-      nfs: use d_lock_users() in nfs_unlink() and nfs_rename()
-      erofs: add missing lockref include
-      dcache: switch to an atomic reference count
-      dcache: don't take rcu_read_lock() in fast_dput()
-      Merge patch series "dcache: scale the reference count"
-
- Documentation/filesystems/fuse/fuse-caches.rst |   8 +-
- Documentation/filesystems/orangefs.rst         |   4 +-
- Documentation/filesystems/path-lookup.rst      |  21 +-
- Documentation/filesystems/porting.rst          |  29 ++
- fs/afs/dir.c                                   |  15 +-
- fs/autofs/root.c                               |   2 +-
- fs/ceph/dir.c                                  |   8 +-
- fs/ceph/inode.c                                |   2 +-
- fs/ceph/mds_client.c                           |   6 +-
- fs/configfs/dir.c                              |   2 +-
- fs/dcache.c                                    | 356 ++++++++++++++++++-------
- fs/erofs/zdata.c                               |   1 +
- fs/fuse/dir.c                                  |   4 +-
- fs/kernfs/kernfs-internal.h                    |  10 +-
- fs/libfs.c                                     |   4 +-
- fs/namei.c                                     |   6 +-
- fs/nfs/dir.c                                   | 209 ++++++++++-----
- fs/nfs/getroot.c                               |   5 +-
- fs/nfs/internal.h                              |  74 +++++
- fs/nfs/namespace.c                             |   2 +-
- fs/nfs/unlink.c                                |  54 +++-
- fs/orangefs/namei.c                            |   2 +-
- fs/overlayfs/namei.c                           |   7 +-
- fs/smb/client/inode.c                          |   6 +-
- fs/vboxsf/dir.c                                |   2 +-
- fs/vboxsf/super.c                              |   1 +
- fs/vboxsf/utils.c                              |   5 +-
- fs/vboxsf/vfsmod.h                             |  16 ++
- include/linux/cgroup-defs.h                    |   6 +-
- include/linux/dcache.h                         | 298 ++++++++++++++++++---
- include/linux/nfs_fs.h                         |   6 +-
- include/linux/nfs_xdr.h                        |   2 +
- 32 files changed, 900 insertions(+), 273 deletions(-)
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
