@@ -1,63 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.69.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536601;
-	b=ylAQ1/EjVQQJgX3oLBIOkDENYb/WhKfsfysbalxs4JAR7/cJsUQ3kp04teQavHYvUEgm
-	 3lmj3f+WHN8vRqEonc9dUQfnCeyFzUYEO2nYduuP5kot2uPFv/swwm/7gOI1owHuAHkR0
-	 R3LETiieI1DOR8AiRpjU/r+9m5f+MNf5+Lq8mbuZdk3cLZ/BAcyS5OS7SSenBwIzW0BPW
-	 vND0hPpuedRtoPDUjBQFAbzu1cdSdWW0oa+xYmT5+wdf/Bkt0ni9cEDmXWPeXJs2JAbf3
-	 10xxHyexzRQekBs2S/HLvNy7OCpO3nHOHFO0gb2Gl/W6GYVDyKOlK24Amf9o5FZ28JA==
+	t=1798536727;
+	b=UzQM+YP+ThKfhhjdz/UPlnLHMH97/XZHwVHAJLtN7ZohRPTj5dYlVPT4gMo314RyewPh
+	 YM2LdLEKDt1XkSGpXwC4tVnN9vyEjdzmB+hZMIhSwJwLX3sV5MZrn9Z96ZOB2bHzfmsVi
+	 wfSlwoFS4V82cTqSI3+qoEbSB4594C3VdAblQwzjBx7FxJCi8DbOW0P8dA5vOpGuyLjrG
+	 LdSafAl3kWUMuT5ZeSmLHSn7y40iBwkqab4mbc+IjEa7rMs5toY2WNTDhiiCLz6eZ7mAR
+	 OZCA0bGKKw6GSUFS7mRcsotoS2cSMmebdQpk6ALksIs6XSGO+bzkgSgdpZLjPJl5exA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536601;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-JNJ;
-	bh=xmzPNBafx1HExMfej04NYVOWiF77SkRreDlpLlxUcJ0=;
-	b=mueJxuYaf75VQyfvlv/xDfXTA5qOzjEEDGics/Ng3sKokJnOy8UNp+7J8dnbxql80e11
-	 7OfUYObAIKfxGqplETcQj4ys1LU2uZ3OrHENb1JyTgWz/9Z5Tx7qI6CPKUo3GhUPP7032
-	 Patb/kr2LcBiPcCZTt9NNYTGPuv5K8TJJnY85+72v2GFXQIyz4X//Omi/WHp2TYwMpKj3
-	 BJrwou6803c/3szf9hcBpjrCL/tHp837cLZ94c/jrxxUyXvuE9VGHZgBOauvBIjHOuDZS
-	 QgJKsl5ztLk3tZq560I+CoHZ+jb6eE6I1FGPEHn53lBAHWbjOGjtst0B5//gpZ9Yvtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798536727;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=dMFNmjMlAP6q04M15TPLNLfusdcac/SauWxkFkL8Z2A=;
+	b=wBmRk3G2U6kWsyl+F8RpmDdoE5Wq/GXOv/HQ4yUNpbWlL4Np14VnEeHAvmE2spQUPyP2
+	 GpGm28ecowJmHoJqBVRNLbqbGrsmS2Zkycri4B+bL06PyeGSA3PulDePAJWdgy2w5LTxz
+	 n1GlCWerTRQMKIh0O8uRGoI7OLUj+4UErfQOEoNViz5Smedh/ae+csoclqfh9BEeeuqol
+	 KnMOWxXlYZVKZggvmK4Dd/6N4sZNyT+pmwugZrPPA78yTJm45lrX02s+JTahwPRSW7WK9
+	 rJEf6ssIO3irUEz1V9441Lu3359/3Cgk/3aDwjGelzI+L/Xtsp8dRY6ePAmzX1eOMCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=pmhZn+po;
-	arc=none smtp.remote-ip=57.103.69.99
-Received: from outbound.mr.icloud.com (mr-2003f-snip4-6.eps.apple.com [57.103.69.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19989606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:30:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19989606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Oyierge5;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A673606A31F;
+	Tue, 29 Dec 2026 09:32:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A673606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=pmhZn+po
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-60-percent-11 (Postfix) with ESMTPS id 2060718001A1;
-	Tue, 29 Dec 2026 09:29:59 +0000 (UTC)
-X-ICL-RepId: 01a2c122-962c-70eb-8da9-75cdeeff47fc
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798536600; x=1830072600; bh=xmzPNBafx1HExMfej04NYVOWiF77SkRreDlpLlxUcJ0=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=pmhZn+poUO7M6iaPW0Y77mOR/JMforrWjX96dB9rh4Qjlgi5gbX+BZgdZ6kma/OyJ9ddyi2ub7cJuyJQ3+0UPngPqpeL87gXQhMnF9yxnz1czVZU03S25Bxi6KxAaYps+wacwse/O2uyPS7Ren/pKcjT1B/q5e2NYlCrckSgys1EHZGv4fHe1o/ssapYmmpE3ZUXOisk459z2HKR253fsPRSg5ymroOqC5gRHrI+Q6uQ/Frbi43Clc+pa3OI3UrPCy/j69xMrswD67QoIMj5Jwh/7flnCSrCK+RxO/l+XWudBvbRV1Zb4dy2XlRWYJX1Z7hxSHFv428c8jvGHJecvw==
-Received: from fedora (unknown [17.156.200.36])
-	by p00-icloudmta-asmtp-us-west-2a-60-percent-11 (Postfix) with ESMTPSA id 4F8D2180019F;
-	Tue, 29 Dec 2026 09:29:54 +0000 (UTC)
-From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
-To: David Fisk <lord.xidious@gmail.com>
-Cc: miklos@szeredi.hu,
-	joannelkoong@gmail.com,
-	jlayton@kernel.org,
-	fuse-devel@lists.linux.dev,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	ericyunlinchiang@gmail.com
-Subject: Re: [PATCH v2] fuse: check the file's errseq cursor in fuse_flush()
-Date: Tue, 29 Dec 2026 17:29:45 +0800
-Message-ID: <20261229092945.838373-1-kurath0307@icloud.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <CAJiLh+2fK3XZn+Q+YPfnDLK+f5MhGFU_PkQFRUZMzHgL1xnR+A@mail.gmail.com>
-References: <20261216124658.524628-1-kurath0307@icloud.com> <CAJiLh+2fK3XZn+Q+YPfnDLK+f5MhGFU_PkQFRUZMzHgL1xnR+A@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Oyierge5
+Received: from [192.168.1.70] (unknown [52.172.102.219])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 30C3E20B7166;
+	Tue, 29 Dec 2026 01:31:58 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 30C3E20B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798536722;
+	bh=dMFNmjMlAP6q04M15TPLNLfusdcac/SauWxkFkL8Z2A=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Oyierge5c/DwdzgloKIUDu/Kw2/wkhct6gZsElfYQPsY8sbVPM5pgnDxX/FCVJV0Z
+	 DP+ZnUt1JI+VQZlbcR9DhjuwP1/9tY9tsegU51kXAKt9AdH/OGsOvChhABReUlNOKt
+	 NR2Qndb55MJQ/ZWdCf/88GXqC8xiq489FnXvKBhM=
+Message-ID: <fc514791-b868-4747-a27b-fac9c3079981@linux.microsoft.com>
+Date: Tue, 29 Dec 2026 15:01:59 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,48 +53,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAzNyBTYWx0ZWRfX4g16W/xTygxN
- PE+3FWPfQQQ1xmwGa5C7yVdM/16P/Ezal1HrVyWcbSalr50CKjfee5vRZKQM/gD2KtmCzalGRN3
- bPYjuj2/CMk+f5dFpTxzb53+8KfpfoI=
-X-Authority-Info-Out: v=2.4 cv=F5vC5ahN c=1 sm=1 tr=0 ts=6b337d97
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22
- a=M9Sav1zvfn_GK7Wt-FcF:22 a=pGLkceISAAAA:8 a=lWDX1wDYcYZgHUGNRkIA:9
- a=THar67Lour0A:10
-X-Proofpoint-ORIG-GUID: U-N4wl_VFKDLJu5oacT1gRCxcZ9OVJ_S
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAzNyBTYWx0ZWRfXzTYbeIojJKex
- WknSLg8gA3FYJju/W2AA2gBPVdqo6CXrqy/reqn79IbFc3BQUSVmmErnxC1MEghvmnodZ9xEKOe
- tGrlBfoxput5ebFlMk5Kjp656wzL/brDzPohS97CM/bdd63tdbCW4WK/3MZGyz3tivhxr1n7XIF
- 9GrVSFzM8xQN8ClQjzH+1EuJ4c8UencgmapmCMo6KVCYjBLVM7DCMOTGSuGXP0Ug9na9CWbFrBq
- cUyAwxx9fa6RJxOancNuKWPvpqgN2PcRu/9Hv1SULaJvvBeL3gE2K0P+eR66ouQd0jz0/MgXN/9
- zFCIXJkcibGk8btPRGVcixNn5L01Mvje5rFGSfmcqJ2SkWqdTaAEIdDzdR41rk=
-X-Proofpoint-GUID: U-N4wl_VFKDLJu5oacT1gRCxcZ9OVJ_S
-X-JNJ: AAAAAAABWr8wGzv7cXKuck9q5FsUFCBx6380zipP6M8fTgkmZAaxoh3EmHmBGFw+E7n9BJ
- auHKxzksq6dxVXX6tyRpsYHNxNR+RuhNa+ohnX9AeyGP17UEYG33etHmi+HaLYW+Op8QXA
- wkkoO5ZjtxD4a6v4yBdoNv4xh6iLuLDm9WI7WXgvsYkvVXopBFC2SDPakIPAvC3XMt4mhE
- l1ag/174E6zrCDZRBkImJiBeITzrx5XBsI2RmteEf6lozkXDl767j88tretHPZ3mDfJ+lN
- QBTfU0eKE9V7yb85p5jrbliHZy+oWdjwtK8aYp7V36bVvmP2TyvfosR5iaEe0kyl8NaIHK
- xqUCp5kkQr2RmRERwrrLpCfv1xp8fsZLBw3Ufnk81/ONcLPMOqzq2cci5as71iup3S7U3r
- wsM5LQGM2UvzWK1pcnP6uyuekyj6hb5S0PdWqSZg6rEdC+1SgZyt7txNQ/8v8z10N8HRRt
- v8SMoex8WqmwoXL5+UQO325bAIWVhUCz5KaICXuf+g4kSBvixDXkyZ2U9Stbarmj1s+KRs
- QUlMG3ENtV6W3jRpn1WnGObjl0qSvlgQ0pqfV2CQIuDbiKLLm+K/hpS3mq8DzaIDaKWBVk
- sdv+zYZ30rLZtanOUE8cOF2vhiwiQfmXtFpuvxQN/I6kxuyN8FAAVY8yrAwNgRhQrO2k+g
- g9IHafvkK+3Hl4JHtFHNjdm6nWg2Zp4ihn3XBTq/KC/9fsqKlFRM0dRznnGJRzze6H4qhZ
- 6jjPIp66xI5AfzyAaxPa3fhAkTgYjXq5v1FlThxxL4Errr+Grv1mBw/DRP2Wd2Bt/uEu86
- wy1j96WkcBo1dPc2ybxk+LUC+N3NaLdk5O9PNZfQAzAD83UtXQwGIYgfQNTOL/KhM7jUmH
- BdpiYqFF3NDRC2DsFqCO7brXNvi3+6oRQZKV3HwDGKIqI+OczG/v+uvQjtl/8PcIBCNE2y
- 0Oc1cnwS19Hc18KQHABjWR1xW9gwN8DSKK2SxQB9jcBhnxCGv9ASkbfFBsycrP0bVibvnB
- Zw7/qA6LO/1mS4phMoAe5/2UaIob2/Z4NGj6fvn8XofRMYVH3SYbC7EzVKgDbNc2aXWWn1
- ymAhwO2Zc1izLFvqiIhv5wv3QYr71sOzrCqVigJPrE3YDrgmKAhUDbTzMnhlVoMFSy0iz7
- dKR1F6HJVJLSwh/kewkPcEDwEbFG4dBOBIB+XHk6QEwXYobqKgoqy4lE7qTb4Zlbfw8bur
- bpeP6YGbF0OTi1122ro3HfkIAo38OHBX1kSv5fQfWe5R/FQBRod6/FPyynqXNcVjAtAEPA
- 3H1kem/ZUL1RT7AiLD1nb2cOZT9qcmu2jZ2w==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Drivers: hv: vmbus: Avoid channel_mutex deadlock during
+ GPADL teardown
+To: Ziyu Zhang <ziyuzhang201@gmail.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "K . Y . Srinivasan" <kys@microsoft.com>, linux-hyperv@vger.kernel.org,
+ linux-kernel@vger.kernel.org, baijiaju1990@gmail.com
+References: <20261229051722.47042-1-ziyuzhang201@gmail.com>
+Content-Language: en-US
+From: Naman Jain <namjain@linux.microsoft.com>
+In-Reply-To: <20261229051722.47042-1-ziyuzhang201@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, 20 Dec 2026 at 13:38 +0100, David Fisk wrote:
-> Tested-by: David Fisk <lord.xidious@gmail.com>
 
-Thanks for testing it!
 
-Yuxiang
+On 12/29/2026 10:47 AM, Ziyu Zhang wrote:
+> vmbus_disconnect_ring() holds channel_mutex while waiting for
+> CHANNELMSG_GPADL_TORNDOWN. If the host rescinds the channel instead,
+> vmbus_rescind_cleanup() must wake the waiter, but the rescind handler
+> first needs channel_mutex, resulting in a deadlock:
+> 
+>    vmbus_disconnect_ring           vmbus_onoffer_rescind
+>    ---------------------           ---------------------
+>    mutex_lock(&channel_mutex)
+>    vmbus_close_internal()
+>      vmbus_teardown_gpadl()
+>        wait_for_completion(
+>            &info->waitevent)
+>                                    mutex_lock(&channel_mutex) /* blocks */
+>                                    ...
+>                                    vmbus_rescind_cleanup()    /* never */
+> 
+> send_modifychannel_with_ack() already drops channel_mutex across its
+> wait on info->waitevent for the same reason.
+> 
+> Add CHANNEL_CLOSING_STATE and set channel->state to it before sending
+> Drop channel_mutex around vmbus_teardown_gpadl(). Introduce
+> CHANNEL_CLOSING_STATE to prevent CPU reassignment and concurrent
+> sub-channel removal while the mutex is dropped. Wait for any
+> in-progress sub-channel rescind before finishing close, and use
+> complete_all() to allow repeated waits on rescind_event.
+> 
+> Fixes: 192b2d78722f ("Drivers: hv: vmbus: Fix bugs in rescind handling")
+> Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
+
+Hi,
+Please check [1] as this has similar fixes you are proposing here. You
+can also test this and share your feedback on the thread.
+
+[1]: 
+https://lore.kernel.org/linux-hyperv/20261222125904.95118-1-ernis@linux.microsoft.com/ 
+
+
+Regards,
+Naman
+
