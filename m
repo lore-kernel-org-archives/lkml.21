@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534041;
-	b=goP9jyy5MYnpKFHUx5vpRH/RXKGqkwAQAyyGk7ovz562Vr6cIJyiSJmI/zStWofAsHde
-	 0Sjs07sb95VwioRR6edXo/1wn7iSahIf/OYeZCacpIjR1i7FfsdO1oiBLNzjewDW4cATi
-	 V7fahcvH8MAHW6nFTUB8/nvQ6bgi/eZAdv0l+65mgVQj/9jLCu0XbjbQSz8C3bPnsZD29
-	 4DUHWv9bihU77uBrkliZsEsB0pZCLIkjy0AuWOXfU6lbZYrx1uVxJNEN/TDyLvrmYH+ig
-	 yz9UgkR38ia53IGAd9eVWRXI0lwyKpsn7pX1cgO05/swL/t77rxj2OfPh+lbKIkqByA==
+	t=1798534092;
+	b=gGSTWLGeeCtXssXfIqRlCXEtIX7IYZJp219iK0905patsur8DYpRLPdD2KnetPl981TG
+	 EWV1dJC1TRgCjm/EsoXHr3KwFrzOKGE7YU20NZ4PVCmQIwpQTpdcZei1z0njifLZ9+LeX
+	 Lb65ZQk/Rqj/NhHvNeBcp+gBP5FHneM+ikyMZq7YO4K7nNp7Tn1b+UXtAG8tKXvRkp3Ht
+	 Nkf/u7GqanwBEaVFE5HH6jRF0N2/bAJu41MTNOB604lDS+iiW1dzxg57fgxLoi3AM00YH
+	 gNHLcn4/7DLlUV3EcfvsedGSnSmA809UzudeOZ0Qc0dghNmZgU0CoUGyIqpdb2W3uaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534041;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
-	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=jrU+0zxMwxdpIcru6SEFyl3/+bAe383QEn0THZzLLwg=;
-	b=jHep+MqSL77pOz8cUBX6UDOEQ4bmWvIw45dSf8Gyj62n1teI1nBasJK7H8dDrwxUj9Rm
-	 Ug6s161c2EOBF/5VbKHMoljWXUuGc0QyTBtp3VCTCIsblgUtfm9q45dR8i+ml8jOo+zxQ
-	 /AmlZqAuIJA8jg7PA/QSRgNoFC3jVfjqA26kYBYQ7OuunqAF01K1GeecTkaTJeLFbw6LP
-	 MP6sr17deJqHwVVt9pAdXEIBgN6al8giXUhXypkPGKeakIThwDhD/6LTB4+ALs0e8oh+y
-	 cyFQvJGbdARlsG9guMPc8WUExrrv9KGs2Cv8BPZYUq9h8X5ypldSViXqmC2ZddZ9U/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534092;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Mime-Version:Subject:Reply-To:Sender:From:To:CC:X-Priority:
+	 X-Content-Kind-Code:X-CPGS-Detection:X-Drm-Type:X-Msg-Generator:
+	 X-Msg-Type:X-Reply-Demand:Message-ID:Date:X-CMS-MailID:
+	 Content-Transfer-Encoding:Content-Type:X-Sendblock-Type:CMS-TYPE:
+	 X-CPGSPASS:X-CPGSPASS:X-Hop-Count:X-CMS-RootMailID:References;
+	bh=c01MYWPcs2bUype4YTFzDNDRreVRbSqtTHS8qyT75iA=;
+	b=cllnv0/bsG/UsnTSQ7EdhbiRsS8ab+pKhRjsQNKMmw13js6NkjadTvAmuLerlOo+PSPK
+	 8/qkfZzAwMvbCP14LGqg1iClcHLZTckbeGGLSVeyas3HfPdPEbOi8Z+xfFr2S1YRO/7Ww
+	 8RYYuOxvKJaaMqMJDAvOmaUKhH8lBAJeEbogPK9vYhN+RmIJECnN989Uo3Amk0SDMRwZV
+	 BYir36rGURNkrVD1/23V5A1WzuZw5oatVA2U0pY5V2DJKS6wTuekByzaf/TkQTTTKzjHn
+	 Q+tlarbA0Z2KKs5fnUfBSEPqtsS1njdigKes8aHYD4TuEtQ3uSKXzEG8rYX6mo+yMrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=P86X3NZb;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=EWb0wjsH;
+	arc=none smtp.remote-ip=203.254.224.24
+Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECD9606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:47:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ECD9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9E0606A330
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:48:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B9E0606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=P86X3NZb
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 261394E41AFB;
-	Tue, 29 Dec 2026 08:47:17 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D583160772;
-	Tue, 29 Dec 2026 08:47:16 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 892D911550051;
-	Tue, 29 Dec 2026 09:47:08 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798534035; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=jrU+0zxMwxdpIcru6SEFyl3/+bAe383QEn0THZzLLwg=;
-	b=P86X3NZbttQx69IJwlgI3BBn/uUwRlRe8L8KFFa3RyIYXSqqoa7h3VowUTaA3r5Oco+O32
-	P7oTE2S9shD9gnX1tOHpt044ELF2h+jV0aP6fYC6VdVHZNnlzCLYFEB8rCoFbQsYU7a22H
-	hFHxnohboBU7RV6pmGG340aeGKH8izFzEadRWkyDC4f/tFnELIL7ly+/aDzBhxdmSkUJZr
-	RJ2OjDbjSgKQAGEmEeqkNeoo5R4ZMRRR/i4Qf7yOvMQFDLwDjQrOC/zN6laesqu8OlUKvv
-	I14ZSb6UZkLaenc8+3J4APv2oxZj4lYDCK0r5psKtcqkaE5Zze/E0gClWnzzaQ==
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=EWb0wjsH
+Received: from epcas2p1.samsung.com (unknown [182.195.41.53])
+	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261229084803epoutp01a426df8305f044023cc1deddfc2480c1~1rTg9_uMU2855628556epoutp01M
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:48:03 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261229084803epoutp01a426df8305f044023cc1deddfc2480c1~1rTg9_uMU2855628556epoutp01M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798534083;
+	bh=c01MYWPcs2bUype4YTFzDNDRreVRbSqtTHS8qyT75iA=;
+	h=Subject:Reply-To:From:To:CC:Date:References:From;
+	b=EWb0wjsHzZbTZcvylDN3NqImEZG90sksEgqmLzqy/ScBOvfnJoL1otyJaOOHSEVv3
+	 +R+BrKWw/ujyXpPrX5Wv25aoJMnvzuD85s5ggEHdwap0dPtXVXVhjnC0nSOTJaJoOz
+	 aLw4URClcUfmWll7C6qbGvo+Ie357OT5NMzh5GiY=
+Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
+	epcas2p3.samsung.com (KnoxPortal) with ESMTPS id
+	20261229084802epcas2p33dfd9d559776993b785f541606b53983~1rTgc4BZQ1525715257epcas2p3b;
+	Tue, 29 Dec 2026 08:48:02 +0000 (GMT)
+Received: from epcpadp2new (unknown [182.195.40.142]) by
+	epsnrtp02.localdomain (Postfix) with ESMTP id 4jz6Kt4rZPz2SSKb; Tue, 29 Dec
+	2026 08:48:02 +0000 (GMT)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,76 +62,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 29 Dec 2026 09:47:07 +0100
-Message-Id: <DNX33Q4096XE.1DZJFPGMEACH6@bootlin.com>
-Cc: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>,
- <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
- <linux-arm-msm@vger.kernel.org>, <ayushi.makhija@oss.qualcomm.com>,
- <rajeevny@qti.qualcomm.com>, "Salendarsingh Gaud" <sgaud@qti.qualcomm.com>
-To: "Arpit Saini" <arpit.saini@oss.qualcomm.com>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Dmitry Baryshkov" <lumag@kernel.org>, "Luca
- Ceresoli" <luca.ceresoli@bootlin.com>, "Robert Foss" <rfoss@kernel.org>,
- "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
- <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
- "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
- <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Xin Ji"
- <xji@analogixsemi.com>, "Heikki Krogerus" <heikki.krogerus@linux.intel.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v2] drm/bridge: anx7625: Fix register access in
- low-power mode
-X-Mailer: aerc 0.22.0
-References: <20261223-latest_tag-v2-1-e95c93d5c976@oss.qualcomm.com>
-In-Reply-To: <20261223-latest_tag-v2-1-e95c93d5c976@oss.qualcomm.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Subject: [PATCH] scsi: ufs: core: Use div64_ul() for request latency average
+Reply-To: keosung.park@samsung.com
+Sender: Keoseong Park <keosung.park@samsung.com>
+From: Keoseong Park <keosung.park@samsung.com>
+To: Alim Akhtar <alim.akhtar@samsung.com>, "bvanassche@acm.org"
+	<bvanassche@acm.org>, "beanhuo@micron.com" <beanhuo@micron.com>,
+	"stanleyjhu@google.com" <stanleyjhu@google.com>,
+	"James.Bottomley@HansenPartnership.com"
+	<James.Bottomley@HansenPartnership.com>, "mkp@kernel.org" <mkp@kernel.org>,
+	"peter.wang@mediatek.com" <peter.wang@mediatek.com>,
+	"can.guo@oss.qualcomm.com" <can.guo@oss.qualcomm.com>, "hare@kernel.org"
+	<hare@kernel.org>, "john.garry@linux.dev" <john.garry@linux.dev>, Keoseong
+	Park <keosung.park@samsung.com>, "himanshubatra@google.com"
+	<himanshubatra@google.com>, Daejun Park <daejun7.park@samsung.com>
+CC: "linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+X-Priority: 3
+X-Content-Kind-Code: NORMAL
+X-CPGS-Detection: blocking_info_exchange
+X-Drm-Type: N,general
+X-Msg-Generator: Mail
+X-Msg-Type: PERSONAL
+X-Reply-Demand: N
+Message-ID: <1860250540.01798534082663.JavaMail.EPCPADP2NEW$@epcpadp2new>
+Date: Tue, 29 Dec 2026 17:10:06 +0900
+X-CMS-MailID: 20261229081006epcms2p5f595a0a0a6da0f9562a32ce0510ccfc0
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+X-Sendblock-Type: AUTO_CONFIDENTIAL
+CMS-TYPE: 102P
+X-CPGSPASS: Y
+X-CPGSPASS: Y
+X-Hop-Count: 3
+X-CMS-RootMailID: 20261229081006epcms2p5f595a0a0a6da0f9562a32ce0510ccfc0
+References: <CGME20261229081006epcms2p5f595a0a0a6da0f9562a32ce0510ccfc0@epcms2p5>
 
-Hello Arpit,
+read_req_latency_avg_show() and write_req_latency_avg_show() divide the
+latency sum by hba->monitor.nr_req[], an unsigned long, using div_u64(),
+which takes a u32 divisor. On 64-bit systems the request count is
+truncated to 32 bits, so the reported average is wrong once the count
+reaches 2^32, and a division by zero occurs whenever its lower 32 bits
+are zero (e.g. nr_req == 2^32). The existing zero check tests the full
+64-bit value and does not catch this.
 
-On Wed Dec 23, 2026 at 11:04 AM CET, Arpit Saini wrote:
-> The INTERFACE_CHANGE_INT_MASK register was accessed outside the
-> Type-C initialization path added for minimal Type-C support.
->
-> On platforms without Type-C support, this causes the driver to access
-> the RX-P0 I2C client while the ANX7625 is in its low-power configuration.
-> The access fails during probe and results in errors such as:
->
-> [drm:i2c_access_workaround.isra.0 [anx7625]] *ERROR* fail to access i2c i=
-d=3D3f :39
-> [drm:anx7625_i2c_probe [anx7625]] *ERROR* fail to write i2c id=3D3f :43
->
-> Keep the interrupt-mask update within the low-power-mode check block.
->
-> Fixes: f81455b2d332 ("drm: bridge: anx7625: implement minimal Type-C supp=
-ort")
-> Reported-by: Salendarsingh Gaud <sgaud@qti.qualcomm.com>
-> Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-> Signed-off-by: Arpit Saini <arpit.saini@oss.qualcomm.com>
-> ---
-> This is a resend of v1 with no functional change.
-> ---
-> Changes in v2:
-> - No functional change; resend of v1.
+Use div64_ul(), which takes an unsigned long divisor and is the same as
+div_u64() on 32-bit systems.
 
-"No functional change" usually means "there are changes to the code, but
-they have no functional effect", which is misleading here because the diff
-is exactly the same.
+Fixes: 1d8613a23f3c ("scsi: ufs: core: Introduce HBA performance monitor sysfs nodes")
+Signed-off-by: Keoseong Park <keosung.park@samsung.com>
+---
+ drivers/ufs/core/ufs-sysfs.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-> - Picked up Luca's Acked-by.
+diff --git a/drivers/ufs/core/ufs-sysfs.c b/drivers/ufs/core/ufs-sysfs.c
+index cf49ad0..e4b2bd8 100644
+--- a/drivers/ufs/core/ufs-sysfs.c
++++ b/drivers/ufs/core/ufs-sysfs.c
+@@ -864,8 +864,8 @@ static ssize_t read_req_latency_avg_show(struct device *dev,
+ 	if (!m->nr_req[READ])
+ 		return sysfs_emit(buf, "0\n");
+ 
+-	return sysfs_emit(buf, "%llu\n", div_u64(ktime_to_us(m->lat_sum[READ]),
+-						 m->nr_req[READ]));
++	return sysfs_emit(buf, "%llu\n", div64_ul(ktime_to_us(m->lat_sum[READ]),
++						  m->nr_req[READ]));
+ }
+ 
+ static ssize_t read_req_latency_max_show(struct device *dev,
+@@ -934,8 +934,8 @@ static ssize_t write_req_latency_avg_show(struct device *dev,
+ 	if (!m->nr_req[WRITE])
+ 		return sysfs_emit(buf, "0\n");
+ 
+-	return sysfs_emit(buf, "%llu\n", div_u64(ktime_to_us(m->lat_sum[WRITE]),
+-						 m->nr_req[WRITE]));
++	return sysfs_emit(buf, "%llu\n", div64_ul(ktime_to_us(m->lat_sum[WRITE]),
++						  m->nr_req[WRITE]));
+ }
+ 
+ static ssize_t write_req_latency_max_show(struct device *dev,
+-- 
+2.25.1
 
-So you v2 only differs in this. No need to send a new version just to pick
-the review trailers.
 
-However I realize there are 2 issues reported by Sashiko. Can you please
-fix them and send v3, or reply to themsaying why the patch does not need
-fixing?
-
-Thanks
-
-Luca
-
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
