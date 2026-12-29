@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534200;
-	b=KeKiIybgZG+RubbnzWOrBIZt5HSOv1CdkUVcFQ7qLSS55mOUg+T8BwCGqAX7HN3oYK9m
-	 BMxFReoccKBGiW/IhLaxiMNLRfhsnNo9Nk7ox6JnHe1022M1/4DZ1/BPOtgcpurNMV46p
-	 kKoIG6XtSUYjsR4E1rceXt/Umt+UgomHhJnf2rfH3QPWh6Hyu7kZcq0D0B5EsYWG0BLVZ
-	 Fiexmhd0a7Gq4na6r4WFRhq3T9gLLw2wHmg7PLgto+/3tmha7HvmgkHCGRXbLd/LwywZZ
-	 qbAN02MxFGBXS/VieEhmy7goB/5jEcQOjFwn3ERV24zkR5VejCk6ORrA4aCAkAan+8w==
+	t=1798534262;
+	b=YE49e5/WsVto4nP2Xna+kEFPP6OlGgx+2sAXh6nZD17ISKo8XRc/qSW13NdWaDJPCPF1
+	 zjMudlBFlMQvVPn+XuMzHQu7eHg4gAUPsBI472IMX3fRB65OMZHcTLMdZnBt9s1N7rCEZ
+	 ojer1KVsu6pPhawjyWfwqWCFXihf6pbrtuMGT5sIBnTNZizM1aydLBFBxTDP5hb8mj5Hm
+	 MpqZg8ZdkNjFbik69Jvluiy7BKOk+7C2aef+L/iWlTW12fgENbofj4Tm1Vv5LcvRP6w2C
+	 bCDK+vYxOKVzJr2hdJI+kJC4JTRSYv1rKgHd9j+GgKj35d2iL/+N10zNfRMv8e/CWfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534200;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sPFUx6RWPSY4wDp8oK5dElG1BAbppWqotcgY3vuW8/Y=;
-	b=idkCoxmd9GVpaWbgmkN/AwNnwNFq1Z5v2fVU7nKQLWA/xuUztU0MjLRj8Dvio9gEcJI6
-	 Jl9vwty0ZBW6/agg3Eo1HBua3qEuz+CsZ7maZXtdDsYy5NN12t7rfUUbqsOa9oInxKWpq
-	 WjeBA65R663Vl4Eif4OAJeXxgDRpSZ4RP9Nmw+zj2qlgyWv5cWEqg6PSUrb4+AA5gN0t7
-	 /6/8KjsjjIMknioiF2ISEGRzsAlIc4su+sR5Gq8gBw5lqJtOP/XXS9P+FFV1vjTMjEIlr
-	 VWymiygTe7grFOMw02oPHDz8+yBZBB6tHXvz3xjXZv/HfHeAnfaacLaOQ+AyOADukzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534262;
+	h=DMARC-Filter:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
+	bh=eAGAAVy/g+TnZ6mhsaRYBWMUFxYSntdnhhmQbZm4vfc=;
+	b=l3LNzSwlszLc5qbzndwTB+A9u7pGm7m8iHIRukGVhsJxhPV+6U73dCCgmnEU1tKcBUo4
+	 KWN8FeKuHp7NYk5c6FW9u19zuVwbdtePhT0IF7FmPF8mNW7TG+5QAZRt8yqypO1w35841
+	 mrJZX1YSzCxMserh0Gi2UxHkaxaK+jS9cr4jqPHrDRUaf+y0Ip6q0MKQSyHYtfh+fXJf/
+	 JFN5q0jTWovEuqKfXVsKK0WIWXNbccEThg3onETkE0hs+pTnTL3qTNdO8K1cbUy1ZBcR4
+	 dW4RoH9G4BNFqya4ty9i9faLWu17rav3mmaiX9f0FcEI1F60QW74wgwYnjgx0A/BiHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEpbFts6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	arc=none smtp.remote-ip=64.106.246.77
+Received: from mailsc.amlogic.com (unknown [64.106.246.77])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE35F606A31F;
-	Tue, 29 Dec 2026 08:49:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEpbFts6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95CB01F000D9;
-	Tue, 29 Dec 2026 08:49:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798534198;
-	bh=sPFUx6RWPSY4wDp8oK5dElG1BAbppWqotcgY3vuW8/Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nEpbFts6VLYTb6LKeWaROSzYbLQImbQp1LAoX0NwdKNHIJHCCHOcqg9/FMJ0vFktw
-	 PapCwxLbklwotQETE07CgZDX2I5RUQVcZqVlCnQgbGYWrBgOkK21vGnypZgukpI1jm
-	 /FYYKa/Qou9aWiNaufYEy87aNay1R/+tMju3RNHI9mfbAtzQw/PA8TPcGtflHuLjS0
-	 vc4aOU4Tz6GiN0vQWG15VT5dSg59pmvWFB4UypQFMrav/D8pAx9QQvTHuKnPQEpqW5
-	 ylLAFmi7KZmpPWatgPMgbSotFVIgCNJt36mrtcSUxnVxbeo/oTmIFgkQ5FFQfOKsKn
-	 vWZNKwRiABVXA==
-Date: Tue, 29 Dec 2026 09:49:54 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Liu Yufei <lyf98405@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, linux-i2c@vger.kernel.org
-Subject: Re: [PATCH 1/2] dt-bindings: i2c: Add HiSilicon Hi3516CV610 I2C
- controller
-Message-ID: <20261229-illegal-true-tuna-aea3f0@quoll>
-References: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
- <20261228-b4-hi3516cv610-i2c-v1-1-73099003ab35@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0B7606A31F;
+	Tue, 29 Dec 2026 08:51:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E0B7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 29 Dec
+ 2026 00:50:57 -0800
+From: Cheng Li <cheng.li@amlogic.com>
+To: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
+	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
+	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
+	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
+	<simona@ffwll.ch>
+CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>
+Subject: [PATCH v3 1/6] dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
+Date: Tue, 29 Dec 2026 08:50:34 +0000
+Message-ID: <20261229-cvbs-community-v3-1-04e920cf14ea@amlogic.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com>
+References: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,25 +58,176 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261228-b4-hi3516cv610-i2c-v1-1-73099003ab35@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 
+From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 
-On Mon, 28 Dec 2026 17:01:03 +0800, Liu Yufei wrote:
-> Add Devicetree binding schema for the HiSilicon Hi3516CV610 I2C controller.
-> 
-> Signed-off-by: Liu Yufei <lyf98405@gmail.com>
-> ---
->  .../bindings/i2c/hisilicon,hi3516cv610-i2c.yaml    | 58 ++++++++++++++++++++++
->  1 file changed, 58 insertions(+)
-> 
+Amlogic Meson SoCs embed a Composite Video Baseband Signal DAC. Add the
+bindings for this IP.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+The VDAC clock is part of the VPU clock tree and is currently managed
+by the DRM CVBS encoder through the VPU node, so this binding does not
+describe a clock for the PHY.
 
-Best regards,
-Krzysztof
+Also declare the compatible for the S4 SoC, which uses the G12A
+programming interface, with its registers in a standalone ANACTRL block.
 
+Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Signed-off-by: Cheng Li <cheng.li@amlogic.com>
+---
+ .../bindings/phy/amlogic,meson-cvbs-dac.yaml       | 65 ++++++++++++++++++++++
+ .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  | 29 ++++++++++
+ 2 files changed, 94 insertions(+)
 
+diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+new file mode 100644
+index 0000000000000..fffaf816d543d
+--- /dev/null
++++ b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+@@ -0,0 +1,65 @@
++# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
++# Copyright (C) 2026 Amlogic, Inc. All rights reserved
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/phy/amlogic,meson-cvbs-dac.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Amlogic Meson Composite Video Baseband Signal DAC
++
++maintainers:
++  - Martin Blumenstingl <martin.blumenstingl@googlemail.com>
++
++description: |+
++  On Meson8, Meson8b, GXBB, GXL, GXM and G12A SoCs the CVBS DAC node is a
++  child of the HHI system controller described in
++  Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
++
++  On S4 the CVBS DAC registers are located in the ANACTRL register area
++  which is not modeled as a syscon. The CVBS DAC node is then a standalone
++  node with its own reg property describing the VDAC registers.
++
++  GXM reuses the GXL programming interface and is therefore described using
++  the amlogic,meson-gxl-cvbs-dac compatible.
++
++properties:
++  compatible:
++    enum:
++      - amlogic,meson8-cvbs-dac
++      - amlogic,meson8b-cvbs-dac
++      - amlogic,meson-gxbb-cvbs-dac
++      - amlogic,meson-gxl-cvbs-dac
++      - amlogic,meson-g12a-cvbs-dac
++      - amlogic,meson-s4-cvbs-dac
++
++  reg:
++    maxItems: 1
++
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    items:
++      - const: cvbs_trimming
++
++  "#phy-cells":
++    const: 0
++
++required:
++  - compatible
++  - reg
++  - "#phy-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    video-dac@2f4 {
++        compatible = "amlogic,meson8-cvbs-dac";
++        reg = <0x2f4 0x8>;
++
++        #phy-cells = <0>;
++
++        nvmem-cells = <&cvbs_trimming>;
++        nvmem-cell-names = "cvbs_trimming";
++    };
+diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+index f3a85c67ce8a8..05955be81c26c 100644
+--- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
++++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+@@ -24,6 +24,12 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 1
++
+   clock-controller:
+     type: object
+ 
+@@ -36,6 +42,10 @@ properties:
+   phy:
+     type: object
+ 
++patternProperties:
++  "^video-dac@[0-9a-f]+$":
++    $ref: /schemas/phy/amlogic,meson-cvbs-dac.yaml#
++
+ allOf:
+   - if:
+       properties:
+@@ -77,6 +87,11 @@ allOf:
+ 
+         power-controller: false
+         phy: false
++        "#address-cells": false
++        "#size-cells": false
++
++      patternProperties:
++        "^video-dac@[0-9a-f]+$": false
+ 
+   - if:
+       properties:
+@@ -99,6 +114,12 @@ allOf:
+             - $ref: /schemas/phy/amlogic,g12a-mipi-dphy-analog.yaml
+             - $ref: /schemas/phy/amlogic,meson-axg-mipi-pcie-analog.yaml
+ 
++        "#address-cells": false
++        "#size-cells": false
++
++      patternProperties:
++        "^video-dac@[0-9a-f]+$": false
++
+ required:
+   - compatible
+   - reg
+@@ -118,6 +139,8 @@ examples:
+         sysctrl: system-controller@0 {
+             compatible = "amlogic,meson-gx-hhi-sysctrl", "simple-mfd", "syscon";
+             reg = <0 0x400>;
++            #address-cells = <1>;
++            #size-cells = <1>;
+ 
+             clock-controller {
+                 compatible = "amlogic,gxbb-clkc";
+@@ -149,6 +172,12 @@ examples:
+                 clocks = <&clk_vpu>, <&clk_vapb>;
+                 clock-names = "vpu", "vapb";
+             };
++
++            video-dac@2f4 {
++                compatible = "amlogic,meson-gxbb-cvbs-dac";
++                reg = <0x2f4 0x8>;
++                #phy-cells = <0>;
++            };
+         };
+     };
+ 
 
-
+-- 
+2.49.0
