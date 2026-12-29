@@ -1,111 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798569356;
-	b=IiRp2AQwe4q/AYkOK3ny3v2xEho3Nell14Dtu6alYJpRzBejEbwmRIH9RGR9xVK6thSq
-	 RIcxGiQ9s9jSEqVPJwsPManntVO156wTEM2JY6mux79kvEnNQO2jHddh9z1wBQ3lQtqB2
-	 QIGGuzdhieMqvkP6e0p9NEl4MMi8CMnZpyH2I17Fb1zKSbacDmmeK1/hXvPTMltXtMQai
-	 w/T9AYLM30uWBsgaP+2WFHnBmc1CTfwdEcJMZPxMHtCnYEKoPTAvwI5Waqono84LmLGqA
-	 oWhD4nwRKBjbI7ZV5GaEEX0vnCX2eGL+sMzyH8M0rss3BNwKI5BKSUea5XjmZ1zRd7w==
+	t=1798569393;
+	b=ogOa2fWj4US3EGkMQtF9Njoiyqx9TNY1+UapzkLMQUIwAc0oyBa0R3OzcbcAbPanreMn
+	 GWF8FGlnBTKI6bi6lsIvx82m4RmkVUVJAptBZGUJ1Z0YVZF06uZ5qYMeHgBe4vBotMrs7
+	 jcDUKNOKCNgkqnOGEkMFcaDqOGJvPjCNyXxgXsfw9JIOgyLO/KesM53y9u3CdUXk0QLFn
+	 mWBe0NK97yOP2TBZ893iF4Liiei3LZVyDBNDKoOrBYQSYsknxXi/yRhqYdTC1aXECvBh0
+	 H7tPRRDBXVoAUwyfYeL6VtvibGsbNHnn9jooE3KpaBYaysc4ciXbo6AymJzKCBypA+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798569356;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=NxGQjpAP49qnGQjVonsK01+XfDdIU3H11+ezGNr54Ns=;
-	b=AsGVnUJB/vMAIZFajsKhwgdcEJW9u2AlxVLpST7kDqpllK6qs/w+RfcCkRY8EN2p19er
-	 uivewZVigUVHj1uQ/VQ7NdTSYqL7QOkApf7cxU8GtJtiWzgVZxb+4M4+Qy9V5j9REcbXv
-	 AWgg1TLK5En8Ht98Vic+ki4sMi8HWu85icU8WUehWvtoXjCYRAYigbK/aTlnrRB0cpU6r
-	 APcA1dMJbI9+SvI/ZTB5c1bDe/8LSyQA9Sjs9s2zrpZwhgt4Kk7eaTTu0YkuWIXAeJqnx
-	 4T4PT+iItPjof4D+QJqfKAL5BbuLKPQMtWoI8r5xQ4VChx5nOBxPUW2epTvXuHLe00A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569393;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9GqYjP+//lU/5tUV9JnJs1aaA6wQvLvDo+64QygKaJk=;
+	b=l6SL+PiM2svD57cwdtCMDWVX300NawxlHGjKHJMRQR2E3FG9EZdHYOMZorESUwm7gk7u
+	 7umAUGJIDzsjC9526JLijTKUTRr4m0rBr3EFxIiItNocAawG5JsWMuwc+LUDFoOjkAZNM
+	 0bMmvfyAw2NyYPcU16ispRJo6NgXpgO+gYR0qNRySyLiHZKxjsZR1NhKattBphQB1eBOT
+	 dmpsOLvm3XKbyiWhHaTq3/YXWlCGcY92zRA/lwK7E8r0HrBmlAo4jh+OjN+0opqKyP71V
+	 CSE0lD5oGBBp0WouaS1t6MPoqX59TISUaJt05fMprXD4POOLkd4qp19ZMgMBYVSQz0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DQkHh7cG;
-	arc=none smtp.remote-ip=91.218.175.13
-Received: from out-13.mta0.migadu.com (out-13.mta0.migadu.com [91.218.175.13])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3VTbnXE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3104606A687
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3104606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A12BB606A31F;
+	Tue, 29 Dec 2026 18:36:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DQkHh7cG
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cMC2fPpSou3cyK4iCNhiNzr9gvZRffBr/Yj5ssAqwyg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798569353; v=1; x=1799174153;
- b=DQkHh7cGNa8f4L2rqocXymX081Zm+H8alAqPLM6ZcslFLJFNSFLqJ3LvV+LhpD79Txjo+HdB
- nFLhIYJXWy5eAw16CD3go/sp9eoLZkKXifgmKW7A1PIMrQM4y5ZamzaDUW+6mXsI1pky2MQV1uq
- +MBJe+XSSuBrEGXzHdmCliSQ=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 626fb8cbd591fee9;
-	Tue, 29 Dec 2026 18:35:53 +0000
-X-Mizu-Trace-ID: 626fb8cbd591fee9
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Zi Yan <ziy@nvidia.com>
-Cc: Usama Arif <usama.arif@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Hugh Dickins <hughd@google.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Alistair Popple <apopple@nvidia.com>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Barry Song <baohua@kernel.org>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Byungchul Park <byungchul@sk.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Gregory Price <gourry@gourry.net>,
-	Harry Yoo <harry@kernel.org>,
-	Jann Horn <jannh@google.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Nico Pache <nico.pache@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Rakie Kim <rakie.kim@sk.com>,
-	Rik van Riel <riel@surriel.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	kexec@lists.infradead.org,
-	dri-devel@lists.freedesktop.org,
-	nouveau@lists.freedesktop.org,
-	linux-btrfs@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	kvm@vger.kernel.org,
-	amd-gfx@lists.freedesktop.org,
-	linux-cxl@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	nvdimm@lists.linux.dev,
-	linux-mips@vger.kernel.org,
-	linux-sh@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH for 7.6 23/26] docs/mm: document procfs and pagemap behavior for non-rmappable pages
-Date: Tue, 29 Dec 2026 10:35:45 -0800
-Message-ID: <20261229183546.2500940-1-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261216-add_pg_folio-v1-23-ee31b3b253a3@nvidia.com>
-References: 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K3VTbnXE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525671F000DA;
+	Tue, 29 Dec 2026 18:36:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798569393;
+	bh=9GqYjP+//lU/5tUV9JnJs1aaA6wQvLvDo+64QygKaJk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=K3VTbnXEMPjzZLJaRnsvsS+/ANBegr1imldqrm8+3PtVGtJYzlnEKlICsaSTwUZRm
+	 HRQM9I7hSFH9Hy/D0wj/SS5o4HP6HqIh9pIhhO4U6CdTltz5uRYysiPyqBdQ7oSqTM
+	 eixYgG/iVXAfjxOmyuEXbn180WBeJlwn7gUo+C316m/yEqIOWcL71D/PiMab/RSMpK
+	 T/n00y0Dau1V01cOeUTQ2c3+do6glsRUH9yqWJ7L/yZ6CRO/t3z5zqxXAnkoKRg0Kz
+	 qFYDndLG7k8ezZhaEmtg1CMW/NDg2HJuyY7XwCQ2aimF5cqWjY1AZgiAN67H42/KVn
+	 9Ri7wFMfxxuuw==
+Date: Tue, 29 Dec 2026 18:36:26 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Mervyn Pretorius <mervynpretorius.oss@gmail.com>,
+	"linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"linux-riscv@lists.infradead.org" <linux-riscv@lists.infradead.org>,
+	Min Lin <linmin@eswincomputing.com>, Arnd Bergmann <arnd@arndb.de>,
+	Yulin Lu <luyulin@eswincomputing.com>,
+	"samuel.holland" <samuel.holland@sifive.com>,
+	Darshan Prajapati <darshan.prajapati@einfochips.com>,
+	Pritesh Patel <pritesh.patel@einfochips.com>
+Subject: Re: [PATCH v6 0/7] riscv: eswin: eic7700: Add support for clocks,
+ resets, pinctrl, HSP bus, I2C and watchdog
+Message-ID: <20261229-versus-eligible-eed8aedd65c4@spud>
+References: <20261201112641.493136-1-pinkesh.vaghela@einfochips.com>
+ <BY5PR04MB70257E7C60C64FA0D2A77F598321A@BY5PR04MB7025.namprd04.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,123 +72,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="rEpb+5jd0xqQdyMU"
+Content-Disposition: inline
+In-Reply-To: <BY5PR04MB70257E7C60C64FA0D2A77F598321A@BY5PR04MB7025.namprd04.prod.outlook.com>
 
-On Wed, 16 Dec 2026 15:03:14 -0500 Zi Yan <ziy@nvidia.com> wrote:
+--rEpb+5jd0xqQdyMU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> Pages that are not tracked by reverse mapping (PG_folio clear, e.g., vDSO
-> or driver-allocated pages mapped into userspace) no longer maintain a
-> mapcount or contribute to NR_FILE_MAPPED.
-> 
-> Signed-off-by: Zi Yan <ziy@nvidia.com>
-> To: Andrew Morton <akpm@linux-foundation.org>
-> To: David Hildenbrand <david@kernel.org>
-> To: Jonathan Corbet <corbet@lwn.net>
-> Cc: "Liam R. Howlett" <liam@infradead.org>
-> Cc: Vlastimil Babka <vbabka@kernel.org>
-> Cc: Mike Rapoport <rppt@kernel.org>
-> Cc: Suren Baghdasaryan <surenb@google.com>
-> Cc: Michal Hocko <mhocko@suse.com>
-> Cc: Shuah Khan <skhan@linuxfoundation.org>
-> Cc: Randy Dunlap <rdunlap@infradead.org>
-> Cc: linux-mm@kvack.org
-> Cc: linux-doc@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> Cc: linux-fsdevel@vger.kernel.org
-> ---
->  Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
->  Documentation/filesystems/proc.rst       | 13 +++++++++++--
->  2 files changed, 20 insertions(+), 5 deletions(-)
-> 
-> diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/admin-guide/mm/pagemap.rst
-> index f000296e5ab37..b48960de5d272 100644
-> --- a/Documentation/admin-guide/mm/pagemap.rst
-> +++ b/Documentation/admin-guide/mm/pagemap.rst
-> @@ -50,7 +50,9 @@ There are four components to pagemap:
->     process. Bit 56 is clear when any page page of the larger allocation
->     is *maybe* mapped in a different process. In some cases, a large allocation
->     might be treated as "maybe mapped by multiple processes" even though this
-> -   is no longer the case.
-> +   is no longer the case. For pages that are not tracked by reverse mapping
-> +   (e.g., vDSO or certain driver-allocated pages mapped into userspace), bit 56
-> +   is always clear.
->  
->     Efficient users of this interface will use ``/proc/pid/maps`` to
->     determine which areas of memory are actually mapped and llseek to
-> @@ -62,7 +64,9 @@ There are four components to pagemap:
->     (e.g., THP) is mapped. In these configurations, the average number of
->     mappings per page in this larger allocation is returned instead. However,
->     if any page of the large allocation is mapped, the returned value will
-> -   be at least 1.
-> +   be at least 1. Pages that are not tracked by reverse mapping (e.g., vDSO or
-> +   certain driver-allocated pages mapped into userspace) report 0 even when
-> +   mapped.
->  
->  The page-types tool in the tools/mm directory can be used to query the
->  number of times a page is mapped.
-> @@ -183,7 +187,9 @@ LRU related page flags
->  9 - RECLAIM
->     The page will be reclaimed soon after its pageout IO completed.
->  11 - MMAP
-> -   A memory mapped page.
-> +   A memory mapped page. Not set for pages that are not tracked by reverse
-> +   mapping (e.g., vDSO or certain driver-allocated pages mapped into
-> +   userspace).
->  12 - ANON
->     A memory mapped page that is not part of a file.
->  13 - SWAPCACHE
-> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-> index 8696359b06498..5c7c4c3337fd0 100644
-> --- a/Documentation/filesystems/proc.rst
-> +++ b/Documentation/filesystems/proc.rst
-> @@ -525,6 +525,11 @@ average number of mappings per page in this larger allocation might be used
->  as an approximation for the number of mappings of a page. The PSS calculation
->  will be imprecise in this case.
->  
-> +Pages that are not tracked by reverse mapping (e.g., vDSO or certain
-> +driver-allocated pages mapped into userspace) do not maintain a mapcount.
-> +Such pages are accounted as "private" and contribute their full size to PSS
-> +even when mapped multiple times.
-> +
+On Tue, Dec 29, 2026 at 10:46:00AM +0000, Pinkesh Vaghela wrote:
+> Hi Arnd, Conor,
+>=20
+> We have not received any further review comments on v6.
+> The only cross-subsystem patch (5/7, I2C binding) carries Acks from
+> Conor, Mika and Andi; the remaining patches touch only
+> arch/riscv/boot/dts/eswin/, which we maintain per MAINTAINERS.
+>=20
+> Since this would be our first pull request, could you please clarify:
+> 1. Is anything else required from our side before sending it?
 
-This makes the vDSO show up as Private_Clean in every process, so it looks
-like memory that only that process uses. Could we account these pages as
-shared instead, like smaps_account() already does for non-present entries
-("maybe shared, but not sure how often")? That would also match pagemap,
-which never reports them as exclusively mapped.
+Not that I can think of.
+I think we are still in the merge window (xmas has me addled) so you
+can send a PR, but it won't be dealt with until after the window has
+closed.
 
->  "Referenced" indicates the amount of memory currently marked as referenced or
->  accessed.
->  
-> @@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
->  Note that some kernel configurations do not track the precise number of times
->  a page part of a larger allocation (e.g., THP) is mapped. In these
->  configurations, "mapmax" might correspond to the average number of mappings
-> -per page in such a larger allocation instead.
-> +per page in such a larger allocation instead. Pages that are not tracked by
-> +reverse mapping (e.g., vDSO or certain driver-allocated pages mapped into
-> +userspace) do not maintain a mapcount and are not reflected in "mapmax".
->  
->  1.2 Kernel data
->  ---------------
-> @@ -1191,7 +1198,9 @@ Mapped
->                files which have been mmapped, such as libraries. Note that some
->                kernel configurations might consider all pages part of a larger
->                allocation (e.g., THP) as "mapped", as soon as a single page is
-> -              mapped.
-> +              mapped. Pages that are not tracked by reverse mapping (e.g.,
-> +              vDSO or certain driver-allocated pages mapped into userspace)
-> +              are not included.
+> 2. Should our tree be added to linux-next first?
 
-Does Mlocked need the same note? mlock_pte_range() now skips these pages,
-so an mlocked KVM vCPU mapping, for example, still counts in VmLck but no
-longer in Mlocked.
+Please!
 
->  Shmem
->                Total memory used by shared memory (shmem) and tmpfs
->  KReclaimable
-> 
-> -- 
-> 2.53.0
-> 
-> 
+> 3. Any requirements for the signing key (kernel.org keyring / web of
+>     trust) we should sort out beforehand?
+
+I don't think so, but Arnd would know more.
+
+> 4. Whom should we submit the pull request?
+
+It says ARM and ARM64, but also covers RISC-V and some other stuff too:
+
+ARM AND ARM64 SoC SUB-ARCHITECTURES (COMMON PARTS)
+M:	Arnd Bergmann <arnd@arndb.de>
+M:	Krzysztof Kozlowski <krzk@kernel.org>
+M:	Alexandre Belloni <alexandre.belloni@bootlin.com>
+M:	Linus Walleij <linus.walleij@linaro.org>
+R:	Drew Fustini <fustini@kernel.org>
+
+L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+
+But I never CC linux-arm-kernel, just the soc list.
+
+L:	soc@lists.linux.dev
+S:	Maintained
+P:	Documentation/process/maintainer-soc.rst
+C:	irc://irc.libera.chat/armlinux
+T:	git git://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git
+F:	Documentation/process/maintainer-soc*.rst
+F:	arch/arm/boot/dts/Makefile
+F:	arch/arm64/boot/dts/Makefile
+
+Hope that helps,
+Conor.
+
+>=20
+> Regards,
+> Pinkesh
+>=20
+> > -----Original Message-----
+> > From: Pinkesh Vaghela <pinkesh.vaghela@einfochips.com>
+> > Sent: Tuesday, December 1, 2026 4:57 PM
+> > To: Rob Herring <robh@kernel.org>; Krzysztof Kozlowski
+> > <krzk+dt@kernel.org>; Conor Dooley <conor+dt@kernel.org>; Paul Walmsley
+> > <pjw@kernel.org>; Palmer Dabbelt <palmer@dabbelt.com>; Albert Ou
+> > <aou@eecs.berkeley.edu>; Alexandre Ghiti <alex@ghiti.fr>; Andi Shyti
+> > <andi.shyti@kernel.org>; Mika Westerberg
+> > <mika.westerberg@linux.intel.com>; Mervyn Pretorius
+> > <mervynpretorius.oss@gmail.com>; linux-i2c@vger.kernel.org;
+> > devicetree@vger.kernel.org; linux-kernel@vger.kernel.org; linux-
+> > riscv@lists.infradead.org; Min Lin <linmin@eswincomputing.com>
+> > Cc: Yulin Lu <luyulin@eswincomputing.com>; samuel.holland
+> > <samuel.holland@sifive.com>; Darshan Prajapati
+> > <darshan.prajapati@einfochips.com>; Pinkesh Vaghela
+> > <pinkesh.vaghela@einfochips.com>; Pritesh Patel
+> > <pritesh.patel@einfochips.com>
+> > Subject: [PATCH v6 0/7] riscv: eswin: eic7700: Add support for clocks, =
+resets,
+> > pinctrl, HSP bus, I2C and watchdog
+> >
+> > Changes in v6:
+> > - Rebased the patches to master branch of linux-next tree having
+> >   latest tag: next-20261130.
+> > - Patch 3/7: include eic7700-pinctrl.dtsi from eic7700.dtsi (instead of
+> >   from the board dts) so the SoC dtsi is self-contained, since the I2C
+> >   nodes reference pin states defined there. Also remove
+> >   eic7700-pinctrl.dtsi from board dts file.
+> > - Removed stray new line after aon_i2c1 node in SoC dtsi file.
+> > - Added "Tested-by" tag of "Mervyn Pretorius" for Patch 1, 2, 4 and 7.
+> > - Link to v5:
+> > https://lore.k/
+> > ernel.org%2Fall%2F20261015125454.1381941-1-
+> > pinkesh.vaghela%40einfochips.com%2F&data=3D05%7C02%7Cpinkesh.vaghela%
+> > 40einfochips.com%7Cc926a153cebf42482a7608df4f9dfaab%7C0beb0c359cbb
+> > 4feb99e5589e415c7944%7C1%7C0%7C639317212095797036%7CUnknown%7
+> > CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJ
+> > XaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=3DQF
+> > RR3H0Sk2M2iogvmW6Pz5Tr%2BdctbhJBcQMM3oYHlbw%3D&reserved=3D0
+> >
+> > Pinkesh Vaghela (1):
+> >   riscv: dts: eswin: add hsp bus node
+> >
+> > Pritesh Patel (5):
+> >   riscv: dts: eswin: add reset generator for EIC7700 SoC
+> >   riscv: dts: eswin: add clock generator for EIC7700 SoC
+> >   dt-bindings: i2c: dw: add ESWIN EIC7700 SoC I2C controller
+> >   riscv: dts: eswin: add I2C controller support
+> >   riscv: dts: eswin: add watchdog support
+> >
+> > Yulin Lu (1):
+> >   riscv: dts: eswin: eic7700: add pinctrl support
+> >
+> >  .../bindings/i2c/snps,designware-i2c.yaml     |    1 +
+> >  .../dts/eswin/eic7700-hifive-premier-p550.dts |   90 ++
+> >  .../riscv/boot/dts/eswin/eic7700-pinctrl.dtsi | 1065 +++++++++++++++++
+> >  arch/riscv/boot/dts/eswin/eic7700.dtsi        |  256 ++++
+> >  4 files changed, 1412 insertions(+)
+> >  create mode 100644 arch/riscv/boot/dts/eswin/eic7700-pinctrl.dtsi
+> >
+> > --
+> > 2.34.1
+>=20
+
+--rEpb+5jd0xqQdyMU
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCazP9pwAKCRB4tDGHoIJi
+0hIvAQDWcFAx+1umH+Fif2DOqqal7RMZ1YUzYDLaJgcyeYbowAEAs2YMH8gZvMFV
+VxaOy9l5wUVgp4XIuLJ00YimlIE2WQg=
+=fk1P
+-----END PGP SIGNATURE-----
+
+--rEpb+5jd0xqQdyMU--
