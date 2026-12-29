@@ -1,102 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798565991;
-	b=X2nHxnnlZbRT6dbxygbi1Ih7PmNPJQPA8yKrdKz5tW+5oNeJSZMbPRIprDkxFYhZVBGS
-	 dzaEpa6G0QHUoiAKSIUvyaXP+xUa3Iy6xGOYmSrfMTdSW4dL7bt2P5zN/qme2om/pGJiq
-	 wZS58h/A290vdsuB4DafTF0V6DqK3iSDg95cPclAUgGKrsY2qm0EMFNl+ICIZSB4+GLEd
-	 llR6ijGxnrk8OsvLJCm+4izfD01tUwbaGFvkRyxiIlRLZPqAfi8mwxTeLgRXs6XAyTjof
-	 8a6nYnxVp7dVLu7Bdz/hnS4GzCgY7Hnz1r+1YKpGe2ACKTpmc8TGDIV8bjeWexXNKHA==
+	t=1798566008;
+	b=zeY71mhAnB/dogxEIkuvkDZ1yuC70HJ977haktxcT/qytq0pRN2Ua2ndsDwD9Vh4/1t1
+	 49/qHyXYgVLe1HAc7/hLx75gfLIWFeXGwspxc8oWuij+c0cOlV1ohFRgYlqxrjZnI82N3
+	 qP55TRvCTVmBKKooS6ObVcYbYAnF4whPHwv1kVk3cev0kPQgz1Hont18SMI/EfNdPWBmP
+	 gq2F7DVkDm3SWscePo4RQQjFPovj8IM9h7NAUFWuIUHHuXB6MJaj74jkXPNF0AQusLDfX
+	 fDW8EFQAFwMp/bnITZ/I/SI0QtrMCvI0W8GLX+1tXve1ys+OaHGcvM1jyHs6Ru90wBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565991;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=qmRUldYLDng62bkWhtvNhzBGfGEk3F16NxLWDsaRT+M=;
-	b=gvZj/9kC9JNlOJjIcgKTE876flFHMSLQ74lbNncV9Gs3nz4kDLuW9Ag86OUD9rq1lKI/
-	 w7kibYhbQrOdI+dmggbnEuUfbANmKvmaqsDk0eJp+PwkmkTOiE14IF4RY4TitKQ2aLzEc
-	 HX7lM+NpIZ5lADgL/NWx4V5zQFfgJQzAJ3vN25BbPrfWsBHsg6vg+F85/7XFWpY/inOEy
-	 YauyhGJx3iYOlbPuwgBNnRu6n3sVdDZrU7VIQ52hqFUdBqS7BiR3f5rMtuTibriY/wftN
-	 kkqsxghan+qko+/7ZovbZwRVXm08zt8IOlh1dlXEdX+YUsQkndkvIkrBhbD64HyKOZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566008;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
+	b=L/D8l4sqt0VYsx1Y8Rx1HgzTvTHd7+TIXQx8wtY0ROX/waeDGY3q4p313LH/CvQaZdYE
+	 sDo+CYWlqlDyMgp3KpELCNszW05GWvv+JQd1qx4ZNKZ5fWE2P429YnJOD9Avoinnzr7tt
+	 0V534+u6vunIxFoG/H/gq0C9h1qbKVEGkD3NeqFhePEvCkoAImLfDd3fIl+uYJQaqZKIr
+	 tSKh3CiIDoQrk7u5yyHukpFbh4MO1qpqg58SnecLuaNtvnZqo4OgRCNYOVyRd1w61EvOE
+	 fzFZWphGwzzO+DOkAODYv3We7Fbh4lHX/2zBvLaeWfalK+uoQ5Uj9LLetrJDYK3hG3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=CSUeV4Qj;
-	arc=none smtp.remote-ip=209.85.215.228
-Received: from mail-pg1-f228.google.com (mail-pg1-f228.google.com [209.85.215.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E82A8606A68E
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 17:39:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E82A8606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA66606A686;
+	Tue, 29 Dec 2026 17:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=CSUeV4Qj
-Received: by mail-pg1-f228.google.com with SMTP id 41be03b00d2f7-ce3fbd1c7a1so2621220a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:39:45 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798565985; x=1799170785;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=qmRUldYLDng62bkWhtvNhzBGfGEk3F16NxLWDsaRT+M=;
-        b=kmJofD37RaOQmIf01Kkl2QoTlx38ghwueXHWB+uA/tOt/kIn+JNfVKq0rfXzEC0ptj
-         Oe8gpucesa9GufbVOcNegoaM/TwB/ms/yxpy+AetBRBMlMkqYPOE0OWtDsA20dMEa0zc
-         IWsaiA/5U00JgzsM0N3TzXPrg3wx89TximCxRYRTEgkGjeHmIV9MghPAqu/GnkS+u5YC
-         L/95IucbPLQPKBFvLP/ZQQR+zi2qMaT79h+/WlTtVmtYih8xhjwFflmU0Lgjt9xH4r4K
-         QS/Pjny9eF13b4WYUhNvc4+DjbF0BFI0yDrDm5QPWHLQPS71OhwrFJR9EbO0mulg9Iuu
-         5kCA==
-X-Forwarded-Encrypted: i=1; AL+hErHpm141vpHS8gcb5DvZrKCtTrJEr9BHfm/ARNqGep8/9AuFFMOrmxc5Kc4iOhT/jjPtMKxqqWYWxk1WYVU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhbc/ZXvAHVw/GCEgGGWs/AGi3aitHDA2A5daE0FoiFAILgTGu
-	q/+z4GaUh3+7Xw513HoZuOKbaBEENS8dloDyyVxOwISHg73A/uJZ53G3gq9KTRnafdmXpiN6hCR
-	6b92WLZpVDmXSfsxMzgFUUf811GEnX/+s/utw7Bj/1wDwqhvXsYih55V+UPF2mIxWb/Ih9pgqkm
-	woMho3Omt+yWZ85yqCetPggE4/l8L5YAbF+l4k4CD1Iu5xZcl7dC5JgFU5GSnFwBDZYBvc7amg5
-	CEPqXA9veh5ZTiucsl12+Ee
-X-Gm-Gg: AZFdTZfz4Vula1fqkXktvd0Z8oZ5lpJGky3U4YgCvbDVjg6xk+RfgR7h7dcVovu44nz
-	DKYAR+t1Mf551vmFGOgPAOo34QoHQvmUX/f3EoK5/O+QLuEzBfM8kV9kOtSqKeXxAVxtKhsXbrc
-	qey2Amjgx6qFBgaTYvO068Kkq9d1EgaHBmBfPzNitIsEwbgpvrr9f/0MlV3/2aUe5LztdHVuAFF
-	Aki9cgnMFwLFnLYzB0n7QnzsWL1VpcaklHfjV0ZU5gfYdvJ/eFBW40+887Um83+jiy/5sNuJN7T
-	XeghyMKyLWH3PHuaPd9gO+yzX8aiNtXnwk6j35SmYfKaDaArFF2i0WckAjp7yrjnDjhbZOrT6+v
-	8+QkoLxQeXdcR7OS5bVvQ48LkcjISo2dgWX2pNpsECD9v8B5gZ6qO3Y+zPg8CnfdxIpXCBtvm/W
-	vOS2ArpxlgvoDyy7ASP2fkirk6aUrEGhpBMfYqXSR5gLU3pUmXi7U=
-X-Received: by 2002:a17:90b:57c8:b0:3bc:d696:48bd with SMTP id 98e67ed59e1d1-3bcd6964adamr1008088a91.55.1798565985009;
-        Tue, 29 Dec 2026 09:39:45 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bb6b9960absm20863854a91.5.2026.12.29.09.39.44
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:39:45 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5fdc87a7eso6656848c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:39:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798565983; x=1799170783; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qmRUldYLDng62bkWhtvNhzBGfGEk3F16NxLWDsaRT+M=;
-        b=CSUeV4QjEfr5hLW2M8+3eie0roBfgZi/CpkJoUHVY/3ko9b//NDZfMGvZrWHsFCmx1
-         Qtb7qPFKWyZ2TkvBEdguAkyi4AJETQIvPyl1R0jCxcPu2g/zK0WJKLeN4R8YZG8376Gj
-         fHeqO1Q7YWKl/rSeO/dAdYfv+o32uCUARdBms=
-X-Forwarded-Encrypted: i=1; AL+hErHZ31b1M4oM2RkIyvDYDl2DR31w1lNKI+LEUi5kvdEDHr/zbx3DyuPc/zIAyykX0XbnubhV3mD3sEery+Q=@vger.kernel.org
-X-Received: by 2002:a05:7023:e47:20b0:1c4:35ab:565 with SMTP id a92af1059eb24-1c9b731b829mr21403407c88.16.1798565983452;
-        Tue, 29 Dec 2026 09:39:43 -0800 (PST)
-X-Received: by 2002:a05:7023:e47:20b0:1c4:35ab:565 with SMTP id a92af1059eb24-1c9b731b829mr21403372c88.16.1798565982761;
-        Tue, 29 Dec 2026 09:39:42 -0800 (PST)
-Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm105820436c88.11.2026.12.29.09.39.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:39:42 -0800 (PST)
-Message-ID: <6f1caf32-4813-4b5d-ac0a-d0ab604cff11@broadcom.com>
-Date: Tue, 29 Dec 2026 09:39:38 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iskInpT6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA71D1F000DA;
+	Tue, 29 Dec 2026 17:39:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798566008;
+	bh=bh/CiNyetigxYCh7qjs4NuqXAOCO/XpUPpK21fxtxXU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=iskInpT6YD1yg9VdNPmnF0uk8tgDfNftfjU+dlUcJLU8apv65eg1gto/3kX0IH1It
+	 menYxqO6zTjXfVbjb4mexgKHsBiQXwvmL0PzqqYVqG+F9h0iPC1neEMavl0JdO5Mj8
+	 trD72ZCQFSq90qQYMvZDTYbsga24pzccup06zqmKxk0j1N1NNF5Pia6+UGwBqXUR5Y
+	 rC3NG//e3ULpPvl7EyfzRTT9V9Gtjcj4rrAhW8QE/K9XRlThqCqI9DjfbV3f/YL/7e
+	 gGMjBh9a+GuqwRK9ELVxWlLg9zgYrPA7mc9VdA94WenGOpy1L6a+4z8Eg3O15FOjzG
+	 tBlBrdf6YPl1Q==
+Date: Tue, 29 Dec 2026 17:39:43 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC v2 20/55] iio: inkern: Add a way to get a channel
+ from its specifier
+Message-ID: <20261229173943.22561bce@jic23-hlaptop>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
+References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
+	<20261229-b4-spmi-pmic-flat-v2-20-93df25316059@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,77 +90,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] phy: broadcom: brcm-usb: reject phandle arguments without
- a phy type
-To: Liu Chao <liuc63@xiaopeng.com>, Justin Chen <justin.chen@broadcom.com>,
- Al Cooper <alcooperx@gmail.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>
-Cc: Lin Qiaojie <linqj@xiaopeng.com>,
- Kishon Vijay Abraham I <kishon@kernel.org>, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261220061217.1720847-1-liuc63@xiaopeng.com>
-Content-Language: en-US
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261220061217.1720847-1-liuc63@xiaopeng.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
+On Tue, 29 Dec 2026 18:17:16 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-
-On 12/19/2026 10:12 PM, Liu Chao wrote:
-> brcm_usb_phy_xlate() switches on args->args[0] without checking that the
-> consumer passed an argument at all.  When the PHY provider node declares
-> "#phy-cells = <0>", of_parse_phandle_with_args() succeeds with
-> args_count == 0 and never writes args[], so the switch tests an
-> uninitialized stack value from _of_phy_get().  Depending on that value
-> the caller may get the USB2 PHY, the USB3 PHY or -ENODEV, instead of a
-> clean error for the invalid binding.
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > 
-> Reject the phandle before looking at the argument.
-> 
-> Fixes: 49859e55e364 ("phy: usb: phy-brcm-usb: Add Broadcom STB USB phy driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-> Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+> Consumers can get a channel only from their io-channels property. Some of
+> them refer to the channels in another way: a thermal monitor of a PMIC
+> ADC can be described by the node of the ADC, with each monitored channel
+> being one of its channel subnodes. Such a consumer has the node of the
+> provider and the channel number, but no io-channels property to look
+> them up in.
 
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
--- 
-Florian
+I think I follow what is going on here. Given folk who look at this
+may not be looking at the rest of the series, perhaps an illustrative snippet
+of dt in this description. e.g.
+
+            pm8150_adc: adc {
+                #address-cells = <1>;
+                #size-cells = <0>;
+                #io-channel-cells = <1>;
+                #thermal-sensor-cells = <1>;
+
+
+                channel@4f {
+                    reg = <ADC5_AMUX_THM3_100K_PU>;
+                    qcom,ratiometric;
+                    qcom,hw-settle-time = <200>;
+                    qcom,adc-tm; /* This kicks off creation of consumer platform device */
+                    label = "board_therm";
+                };
+            };
+
+> 
+> Split the lookup of the provider and the translation of the specifier out
+> of __fwnode_iio_channel_get() and export it, along with a resource managed
+> variant, to get the channel described by a specifier.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+
+One trivial thing below.  Otherwise looks fine to me.
+Given this code isn't exactly a low churn area, I'd probably want this one patch
+on an immutable branch (either that I create or someone else does).
+
+> +
+> +struct iio_channel *fwnode_iio_channel_get_by_args(const struct fwnode_reference_args *iiospec)
+> +{
+> +	int err;
+> +
+> +	struct iio_channel *channel __free(kfree) =
+> +		kzalloc_obj(*channel);
+
+	struct iio_channel *channel __free(kfree) = kzalloc_obj(*channel);
+
+It's under 80 chars on one line. I wouldn't have minded if it was a bit over
+for that matter.
+
+> +	if (!channel)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	err = __fwnode_iio_channel_get_by_args(channel, iiospec);
+> +	if (err)
+> +		return ERR_PTR(err);
+> +
+> +	return_ptr(channel);
+> +}
+> +EXPORT_SYMBOL_NS_GPL(fwnode_iio_channel_get_by_args, "IIO_CONSUMER");
+
+> 
 
