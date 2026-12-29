@@ -1,100 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.133
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.3
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798534893;
-	b=Lmb5K/fzIAbfM0Esme2A1cPahxmRqG/x1fSJkyYkaighpKM2Z0lgS6wWfUaWRsAmalT7
-	 +77dBHb+3MsovsOQ02xf3q1vHaSlymd+BLLLXPPv+Om0lHKywrbNXtFp8fxKo99qdllIE
-	 MZ4WrRAyL6UTLf7aJDKfL05TT9U3kOBBMuE5frwpYTP4kLQ4e+T524OCyF3YEHCDhChMN
-	 wQ2wCD2SlXK8CrZbK7A5CWpvupEnoFTSOWKvWclZpDERW09+2zNF3dVVjEmfvj/CUgTEl
-	 dq+pfRkpMajWKcpCgUOvCR332qHi9CrQwvyBN4PX0xnLARGg/4sNMRVyK8ELqn7Dg3A==
+	t=1798535415;
+	b=d/2OUtr32w3naGUgVvSv03emJZfHMS+/4Ju9QXZqwkVGTB1xDFMFykOMEeMRy0hzOMXQ
+	 PiU/Egq8x3famz/qzrj9e685/s7ndjEk8SuL/9kbbzMn5XsNKE061QWWoWtFwbPPnqd4z
+	 FsCwkD4fxvr0hfvSTMpfx78dOE8yvY+VOw58ZpsirDHJjyK11N3ExVWBH/3MslX5Xags+
+	 C2DvpT5bOFoIN1AlsM+hJYOBNr9AuxxuZw5xEdrscy1AU8I3D60upboKwlws7tBivlCTN
+	 8afs1GDTmiqMSUYMK5nNkkD5GhZR+YpsrbPtlC1JlodUnuwWLAbqfT0FPygL0uKkKKw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534893;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FpoY4vn/OjIi/j8nfJ/0MFg3uIeX6E+9X8eDKeB0t+Y=;
-	b=jQNkmqde6yqk6NEkjY7YajANQtJbOL0bkZtc8ymsBTr77W67qzLag0Of/Nym8WSDVAxP
-	 ZTgBjVIQP3xdCaAjgn65rxmJJxj8kWsYylY+Q0CEtOJz5M6GFjh6d70/L6h9gTPV/spGE
-	 B4iNg3qHkngh8odou0YQQqcAVbKjuqB3meljgzMAUJDOu5rH2/Qz5bJJXJOtVbUb2ynuG
-	 PgSmGwPAcRxK2EG6TEAEyRjvU4mfV/f2hazsONcs07snAChK3mULK2s+NSy7ZAAjUhtoQ
-	 GLeK5S0j/Juewu3fmBizX6kWzzseToPmwwnqsAqfsRUKajgyuiWIJlYgCwlQjSawEug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798535415;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=InsJYRxZeb0rkso+2QgW2wf3niSIZGluvev59f7+kvQ=;
+	b=V5qXBd25wsCwfBzvhcEdm5h2TFvyD7EZII7ALcHXQFGWBWzsQrooA6U+vaBwWntLGvHX
+	 ulQzgRKxWyfy1gCKIoK5pl+a6suHOTj41tM0fgybS4unuL2xRLm4El1lvwfeVdpVdR6ZG
+	 NHsPfBhmARgDJSO1NcQgtVJ6amQTKM5fZviAHxWm1qdO/G/QL3pIOdd8bThS0GJ3YHee/
+	 1Cu/3h5y+tm+JmWQxQDU/gfKG7G3vx7lxrOEFkPSYmrcCr6SkAJUcKkJVHNiPmQwqzVxJ
+	 kQQPm/i8rcXb0DuZJ8KFaf1C+cGetSoVdlGLnUsO5V8zFn+EWyTH+Lef6Cb+Eo2Wz2g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=doPF2mHI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.133
-Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=B62OeGvQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.3
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013003.outbound.protection.outlook.com [40.93.196.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02831606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:01:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02831606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB6E6606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:10:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB6E6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=doPF2mHI
-Received: by mail-yx2-f5.google.com with SMTP id 956f58d0204a3-681df432936so2307562d50.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:01:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798534892; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UyOQ2S8ZJN69mziENalq8ysC41rgguFg/G/3H0l9HH1WMeceMdfZjoRnBSwb46sAmA
-         y0iIsxNRVZ8iiqStxCxIQ9+Ky6Y8lkYuZLUo42HdW0aCP6Erk3qKtfEviYadJE0TEFXj
-         pnW8WJlY7OSyBAIPMe4AdbLvbR8vuwiKsIvGpCNIfip3ShMmsX41JaDJ+t9Ve+f6/koW
-         oZSkVT1L/tkN2Mo+Lw7EyaSZOegKbpNh7+Ut4nYRACS7D+P3BWbGF2kBbAcUW15z/jUY
-         c4dF5Y4UR/GbRZ+zfzHSTz324UmYZ3BHc1VzYOgvvrHaXVE8zhNJ3IZgfAN+DPMi4X8E
-         P7PA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FpoY4vn/OjIi/j8nfJ/0MFg3uIeX6E+9X8eDKeB0t+Y=;
-        fh=+Ztqosws4GPbkCfQklFedWX5PxIEECpguI20Yb9cRaA=;
-        b=Bhv8GCbfI1abbzp6A+dtHxNzjRWOZkYXuoWcQK+x8XpDEEZJitoeekjg8Ga2UVGRc+
-         dkb1UmbZRJ1t3NlPynhapjQ/zYs/2dcFbu7vkq53uXj/DCrnr8FBF15f4eOuU5EAQfGf
-         M66NupgcfEz3/mQomnxqP42zgQ11hEWmTYM92INEBAahEL4dMvrGLql9aSkSZUk8rRPD
-         +mRsWdmS/02qa2NW6nWrQjVtxYdCpmcLFCw3PMjepb2BLBDQoegxuY8CKevb6znTAR7j
-         Hiwh78xLCZNXwtmHvUsNXt56AfXRhCNZDHAphGgqC1aMK5W+BPpaAqZvAlwypYy4gvlf
-         CjQg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798534892; x=1799139692; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FpoY4vn/OjIi/j8nfJ/0MFg3uIeX6E+9X8eDKeB0t+Y=;
-        b=doPF2mHI0wsJIoEZWg+BaGdxxI+whTRhCbYKxBPgtSPzS4wjUvYciea1dIJMkjR5IG
-         HrtO8hCfqDVd4j9cFFhnml84/LXdB1GH57A6c43prydmCjmwJMU1XaavpxjfB8En0VaA
-         buZhpJizzmbmKhQsjDjD8LE3H50XijYHpfzB/4h6BiB3jGplBd3y2PSp9BvMqg+TJeu/
-         vnYx0n/KPsognPRnH4fR+VG+onaM2egj6fcaJh8srIdJWBsOl38ETtexaxtT6HF7eEH+
-         clKsyA3f27PlVFWzaCJ1fpsmS/MYO0/WmBi0qhfx42tGi+YIiQQQs5KNVkkjX4ihiJX5
-         BPsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798534892; x=1799139692;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FpoY4vn/OjIi/j8nfJ/0MFg3uIeX6E+9X8eDKeB0t+Y=;
-        b=qf/XPPDW5i1NlY+W85AjTaGSujjpvvPEseGsblzTu/qG5trtq9pB0OHh+GWWzPyLRQ
-         kTaK1WnQ5Tir2X5fyf1A5ru6Eocj41JY8fARfOZTjbFrh+1GOyErvO6YcgS2h0df/A6G
-         o2JX8oh1nykNK00SW2jpBwJ2DG9rREQFp+xDACaAgo3qyMXedd4JINwUHOmWSEeTmtWr
-         qH/TtytZZR3B/ZcG78iKMDSZ+c8vDdghNaQam3r9KuF7RXul1g7W/UNZIlBLjbZkjsoQ
-         NKuHMryofEEAR9U1LEjqJJPaiiHPvdntXjrKR+NJxSDQ7UTIamfCIDlz7pxa4mnUbw1v
-         shJA==
-X-Forwarded-Encrypted: i=1; AL+hErE/s2AsQy+tvljM39xKBLXbTKRwOhgGvFvbCpPxwtHnZdtwzMvXIfnUF8XP4chuwcH0/H6FMJPbFir8USc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uESnzUzwgzjEnHAE0RLtDac6tKwTNNU/6nGm0Y9CDxYqRbwRwQ7
-	aV3SakaASFus7R2tLn7jOsnmMA4eB9KZLQIygJ8q+6EFp3XpvrKdjDz86xbZGoDyVKnbv/3Cfem
-	qiaWNQGxegm3x7rcew9sA1Obcp4oCHdA=
-X-Gm-Gg: AZFdTZdkfQhylh75HNAs8x8DB1VgIt0iS8/7RVR+TTylcGBenhrL2u9H6zHg+FZha/P
-	hZhwMMyqzojq0jxNGshXiHXbj337yvraJw7oOPGiHQEVcRKv5TrFoBhuMmRmNGV6KTZR79dAj4a
-	XgDz0P44+5Tp9mDdj0NrQO0+SEgiCjgfwrQZCLzzpt6DtzEo8vhQj4mxAfYSnjCGSg8OuVv/gcs
-	jGG4y61HVLrPm3iIp8wQ94EpoSbj1NLB05mecu+sFKVsXbdHadyPRftsJYRCa2U79dBMKS+qgmA
-	Q4jqWhVbAWPVIAAeloLJoGZ4H1s6lepK2Pw4kTqdQtMiHp8IyA6ucm24pN9ZhmaOnfk+cXrmu7X
-	F04PFijBGSNWBDxWzJQW7uuWFS81Lku9/cIY5j/IMpvUOGUSYpZuwf77dEg==
-X-Received: by 2002:a05:690e:11ce:b0:682:1040:ea91 with SMTP id
- 956f58d0204a3-6821040f63cmr7298727d50.63.1798534891945; Tue, 29 Dec 2026
- 01:01:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=B62OeGvQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MmKpU+NMnx+J3nf8m5ZYcwnxTuyeMvZKVc7LHmjLSAEzo+hdaccmNdJ0RIwXf1kdUsj5CAsxLQjtmN3xdz3q/RpBebsnSakPI/PIdRtixjAGtwuSNtC1p2wp8wE90IsMExmRKOTyvRwB6oIf6JFwv/QAxd2e+oOVA7INjizGSwL9//k0yBgfaebCyeanphLLfJcA0qyIb4keE80atQJCJM8zAP73Na9CQvhVyqAJQN9vB4S50b2wY3J1hcg/Q0slJksHZBjtZcSt10mm4ZqeW8sLO0CEa9s99EvzVtLqABf6uggn0NYAujVtF+XY3c0vk37JsxtwBHvQOc7oytAMtA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=InsJYRxZeb0rkso+2QgW2wf3niSIZGluvev59f7+kvQ=;
+ b=Q1ih5eqd3XiJIqVEL/AEYjtjFiJuVut2QdmuUyqTy5phqYtY2ARxeD2Z9yxme9Xf466lXDF88b6CKW4RiTKC/uCiiI3tcowjM4mv/5kkqHhRTa0I9/tL1nkiMFKvLQTh/9R5T8uotK1UBkqUg0DuJCX2mKO+IcKFTRGCsXrsoBVVjd/t1rCoMO7ufJimABImrk5fVLImSK+WuuG5GZMXdM7qG1N9ta9UcUjD0Hi5t1BZUDqZGInGXuOPyl0pFc6L+W2fPd21mkN+xeuau561rk9MgPNHlo7KchBijI4m80MxnUrncCpBQ7DxnYN/L0YPx0oRkHQVxKNYn60jkeiILQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.118.233) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=InsJYRxZeb0rkso+2QgW2wf3niSIZGluvev59f7+kvQ=;
+ b=B62OeGvQOO3oREmLDBcw9LDZKqfKuyVXzxhFt42X6dwA5FfitKiYafbye5an8fb2zneeOWKNA/c4POcBtGF2c3FeYXCwenutM4qDAP1c6v8GXE9tMRnuc2jehvOgTgTi0aDRvYUW3hacaaESGCbXdS0CgQFT1YRaAVuwrvHuY1K43/Pr0WV7yyJXwCWWecm7DmBdJFXkXhmWzhZRzohdfDsVQnBa1WIvl+V7GvHUDcsnflpK1N8JWFTLda94pC4DDUsK1/xBIZJj02QUhrjTQ3iDF/O1o+EBPnJjpBLqKwew2WO5J2hF0ix3/HbzUt98JrxJgQVktc/ofD0zmMwF0A==
+Received: from PH7PR02CA0020.namprd02.prod.outlook.com (2603:10b6:510:33d::28)
+ by SA1PR12MB999108.namprd12.prod.outlook.com (2603:10b6:806:4a2::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
+ 2026 09:10:10 +0000
+Received: from PH7PEPF0000000E.namprd21.prod.outlook.com
+ (2603:10b6:510:33d:cafe::8) by PH7PR02CA0020.outlook.office365.com
+ (2603:10b6:510:33d::28) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8 via Frontend
+ Transport; Tue, 29 Dec 2026 09:10:10 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.118.233) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.118.233 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.118.233; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.118.233) by
+ PH7PEPF0000000E.mail.protection.outlook.com (10.167.243.100) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.804.0 via Frontend Transport; Tue, 29 Dec 2026 09:10:10 +0000
+Received: from drhqmail201.nvidia.com (10.126.190.180) by mail.nvidia.com
+ (10.127.129.6) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 29 Dec
+ 2026 01:10:00 -0800
+Received: from drhqmail202.nvidia.com (10.126.190.181) by
+ drhqmail201.nvidia.com (10.126.190.180) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 29 Dec 2026 01:10:00 -0800
+Received: from inno-dell.home (10.127.8.9) by mail.nvidia.com (10.126.190.181)
+ with Microsoft SMTP Server id 15.2.2562.58 via Frontend Transport; Tue, 29
+ Dec 2026 01:09:54 -0800
+From: Zhi Wang <zhiw@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>
+CC: <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+	<alex.gaynor@gmail.com>, <boqun.feng@gmail.com>, <gary@garyguo.net>,
+	<bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+	<aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+	<ecourtney@nvidia.com>, <apopple@nvidia.com>, <nova-gpu@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, Zhi Wang
+	<zhiw@nvidia.com>
+Subject: [PATCH] gpu: nova-core: wait for FSP to become idle before sending a command
+Date: Tue, 29 Dec 2026 11:09:52 +0200
+Message-ID: <20261229090952.3742729-1-zhiw@nvidia.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,149 +117,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261229002024.733512-1-danilabutsuk@yandex.ru>
- <20261229002024.733512-2-danilabutsuk@yandex.ru> <2026122907-uproot-backshift-f6b4@gregkh>
-In-Reply-To: <2026122907-uproot-backshift-f6b4@gregkh>
-From: vaccum-infinitum <vacuum.infinitum@gmail.com>
-Date: Tue, 29 Dec 2026 16:01:21 +0700
-X-Gm-Features: Aa3M54od3tIKuEXa_TAOyGza3Cp0P-alO8X8yWGkVwIHQs9m1R5xRzOyAqW-4HY
-Message-ID: <CAET0rWfmQm5ZzgKuu1KjX8A=Sou9GVJcmrZ6n8Rt5HNYa1fzYw@mail.gmail.com>
-Subject: Re: [PATCH 1/2] container_of: expand ptr once and preserve const in container_of_const()
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Butsuk Danila <danilabutsuk@yandex.ru>, Andrew Morton <akpm@linux-foundation.org>, 
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PEPF0000000E:EE_|SA1PR12MB999108:EE_
+X-MS-Office365-Filtering-Correlation-Id: d0991d64-94a0-4246-90ec-08df658b8a2e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|261223233116899003|7416014|36860700016|23010399003|1800799024|11063799006|56012099006|261009223027099003|18002099003|261026121527099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	dQAQmrBL6psSRwhjLlaTR/ZQ+q0T1fKZEzf8OT8eLMNuVHQ/K1crlqLu7tuYw4MQyS9H9SAefbPFAhKPQq8eW0mAdTMEjenKDCjwWr7GUVejK/HJnpFmCexbEvScoZpOxWdCSYzWKGSNknUDdNQ0H7LaN9DMjH9HzBGkwzAMci3MK9tHBpFED3ilmnqhoqf8zDf8LwOGMG79StFCQ0IyFdnn+oDIxTnSXpkoOZHk3KAZf2MyQJAYh4Qjt4d29ROFEmVDcj4IN/CHJib/sTArwWuSfoe4W/FVvslsw7q8wuksQgduCC9yzMAPg2dKcrm+LOqdTZj9gtQl8GWQb+dZUfRh4fwe0xgOeiwxmYUoBQj71QOzyRihJdQQkFac0JmMWjTQjONCKGV7HIEJvzsIvkY9HGDMIsBp/gez1iI+cICrgtE1shTj/EkaoxonIxcbRQZL166pmT1qggYAI6a6bnkV1r5wek30gHQykkqpKPjA8Wf9jAX+sxekaNq+7NhhUPLcbXVKse36zzTGy/7gKin4iRZUMA0jdSb2Sq/lQeLNPLLbQ4NmFPTo2dY2CB3gv+9NLztaotVdS0j03C2/NKCHlcOyi3fEjNMG4hZJiwh5SVf/M93bp9Ar3JVP5hshFFPwwUo7iISzKtWn66TTUFrqGoiKnC3ggBd91lxgMzi/K0JHCIk64u4pH0foYgJEGNEHTFAxjAaajDA8Q33aaA==
+X-Forefront-Antispam-Report:
+	CIP:216.228.118.233;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(261223233116899003)(7416014)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(261009223027099003)(18002099003)(261026121527099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	mziypH1BT116u/n1eS5r5K+QjzpyTqEEoFQo0ES2yx0VMMLFEBvwLZ6/bUG6buV5Z+myxlLkI6Q5f6gnKAl+4LuN60KJ43yQWXjXeQFBXgD2Sswwq3fVP25zaf4y99a0ZBknNM8IwvCDgXJcfOrfO0Xai/3eyepn5OHtOPSwSpaJAF2FFvrpfSr07J4TkLIFAFrN6ruoNIhXwLGGFjbDb3zrJWYgmBx+crT7NJXoNp2tCg3dI7CS/4VcpzGskyH7serbKpX/aOO2mNAnQFedk9xzoK1So3tDHFXoVxB/6mooI/cqkzRXuXfc3ELbilqS8N3XMSzSKOJ7qrW5tm5sqyJ3LvEEUM5a96ggd+Uk+pypTt3BxdohQ3oT62JI8Jm2DQcdtdtIC2oy29Ss/Io+c9Q03YGflMiBffjKDsPqowPKAp0a2v/jL+Jk9oFBgpkO
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 09:10:10.2162
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d0991d64-94a0-4246-90ec-08df658b8a2e
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.233];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	PH7PEPF0000000E.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB999108
 
-On Tue, Dec 29, 2026 at 2:02=E2=80=AFPM Greg Kroah-Hartman
-<gregkh@linuxfoundation.org> wrote:
->
-> On Tue, Dec 29, 2026 at 07:20:23AM +0700, Butsuk Danila wrote:
-> > From: Butsuk Danila <vacuum.infinitum@gmail.com>
-> >
-> > At the moment, container_of_const() expands @ptr 8 times in total acros=
-s
-> > _Generic() and container_of(), risking exponential macro expansion when
-> > used in conjunction with another macro or nesting calls.
->
-> But does that ever happen?  Does anyone in the kernel call this with a
-> macro today?
+FSP may still be busy after the driver has consumed the response to the
+previous command. In this case, the message queue is empty while the
+command queue still has HEAD != TAIL.
 
-Fair point, at the moment there are no call-sites hitting an expansion
-blowup with container_of_const().
+Writing the next command to the shared EMEM at this point can race with FSP
+finishing the previous command. On my GB202, this always causes PRC command
+(ReadVgpuMode) after CapsQuery to fail with error 0x202.
 
-> > Moreover,
-> > routing through container_of() casts @ptr to an unqualified (void *)
-> > before subtracting offsetof(), discarding const qualifiers on the
-> > intermediate pointer arithmetic under -Wcast-qual, and does not propaga=
-te
-> > const qualifiers present on @type.
->
-> But we don't use that option, right?  And what do you mean by that last
-> part, how is the const qualifier on @type lost?
+Wait for both the queues to become empty before writing the next command to
+EMEM, as OpenRM does.
 
-My mistake, -Wcast-qual is only enabled for W=3D3, not W=3D1. And if we
-don't care about -Wcast-qual on the intermediate (void *), the helper
-can be simplified significantly by dropping the two-pointer struct.
+Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+---
+ drivers/gpu/nova-core/falcon/fsp.rs | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-As for @type I worded that poorly. Mainline doesn't drop const on
-@type - it actually fails to compile when @ptr is non-const and @type is
-const-qualified, which doesn't happen in the kernel either:
+diff --git a/drivers/gpu/nova-core/falcon/fsp.rs b/drivers/gpu/nova-core/falcon/fsp.rs
+index 8e1236ae83e8..058657eaa4d8 100644
+--- a/drivers/gpu/nova-core/falcon/fsp.rs
++++ b/drivers/gpu/nova-core/falcon/fsp.rs
+@@ -140,6 +140,15 @@ fn poll_msgq(&self) -> Result<u32> {
+         }
+     }
+ 
++    fn is_idle(&self) -> bool {
++        let cmd_head = self.bar.read(regs::NV_PFSP_QUEUE_HEAD::at(0)).address();
++        let cmd_tail = self.bar.read(regs::NV_PFSP_QUEUE_TAIL::at(0)).address();
++        let msg_head = self.bar.read(regs::NV_PFSP_MSGQ_HEAD::at(0)).val();
++        let msg_tail = self.bar.read(regs::NV_PFSP_MSGQ_TAIL::at(0)).val();
++
++        cmd_head == cmd_tail && msg_head == msg_tail
++    }
++
+     /// Writes `packet` to FSP EMEM and updates the queue pointers to notify FSP.
+     ///
+     /// Trailing bytes shorter than a 32-bit word are zero-padded in EMEM.
+@@ -154,6 +163,13 @@ pub(crate) fn send_msg(&mut self, packet: &[u8]) -> Result {
+         // Update queue pointers. TAIL points at the last DWORD written.
+         let tail_offset = u32::try_from(padded_len - 4).map_err(|_| EINVAL)?;
+ 
++        read_poll_timeout(
++            || Ok(self.is_idle()),
++            |&idle| idle,
++            Delta::from_micros(100),
++            Delta::from_millis(FSP_MSG_TIMEOUT_MS),
++        )?;
++
+         self.write_emem(packet);
+ 
+         self.bar.write(
+-- 
+2.56.1
 
-  struct foo s;
-  const struct foo *p =3D container_of_const(&s.member, const struct foo, m=
-ember);
-
-Because typeof_member(const struct foo, member) has type
-`const typeof(s.member)`, __same_type(*(ptr), typeof_member(type, member))
-evaluates to false and triggers the static_assert.
-
-> > -#define typeof_member(T, m)  typeof(((T*)0)->m)
-> > +#define __member_of(T, m)    (((T *)0)->m)
-> > +#define typeof_member(T, m)  typeof(__member_of(T, m))
->
-> Why?
-
-Only to avoid repeating `((_cont_t *)0)->member` in both typeof_member()
-and `&__member_of(...)`. Happy to drop __member_of() and inline it.
-
-> > + * Evaluates to type of an anonymous struct:
-> > + * `struct {
-> > + *   @dst_t_1 [const] *_1;
-> > + *   @dst_t_2 [const] *_2;
-> > + * }`
->
-> Ok, but why?  And does markdown make sense here?
-
-Fair point on the markdown, I can replace it with plain comment text.
-
-> > +     (typeof_member(_qcont_qvoid_t, _1))(                             =
-       \
-> > +             (typeof_member(_qcont_qvoid_t, _2))_mptr                 =
-       \
-> > +                     - offsetof(_cont_t, member)                      =
-       \
-> > +     );                                                               =
-       \
-> > +})
->
-> It's too early for me to unwind this :)
->
-> But again, where is this needed and what is the change overall of the
-> end result?
->
-> >  /**
-> >   * container_of_const - cast a member of a structure out to the contai=
-ning
-> >   *                   structure and preserve the const-ness of the poin=
-ter
-> > - * @ptr:             the pointer to the member
-> > - * @type:            the type of the container struct this is embedded=
- in.
-> > + * @ptr:             the pointer to the member.
-> > + * @type:            the type of the container struct this is embedded=
- in,
-> > + *                   or an expression of that type.
->
-> Why the "or" here?  Why is this changing?  What code needs that?
-
-The idea was to allow the same `*ptr` idiom used with sizeof(*ptr) in
-allocations so the container type doesn't have to be repeated:
-
-  const struct foo *p =3D container_of_const(mptr, *p, member);
-
-When `*p` is passed as @type, @type carries `const struct foo`, which
-is why merging qualifiers from both @ptr and @type (and fixing the
-static_assert above) was needed.
-
-That being said, I understand that this is a preemptive quality-of-life,
-macro-hygiene/safety improvement rather than a fix for an existing bug in
-the tree.
-
-> > +#define container_of_const(ptr, type, member)                         =
-               \
-> > +     __container_of_const(__UNIQUE_ID(mptr), __UNIQUE_ID(cont_t),     =
-       \
-> > +                          __UNIQUE_ID(comp_mptr_t), __UNIQUE_ID(comp_m=
-_t),   \
-> > +                          __UNIQUE_ID(qcont_qvoid_t), ptr, type, membe=
-r)
->
-> Does all of our supported compliers handle __UNIQUE_ID() properly?
-
-They should, __UNIQUE_ID() is defined in <linux/compiler.h> (via __COUNTER_=
-_)
-and already used in core headers like <linux/minmax.h> and <linux/cleanup.h=
->.
-
-> But again, I'm still missing what is wrong with the original code here,
-> some examples of it being used incorrectly?
-
-For context, this is my first time submitting kernel patches - I
-primarily work on userspace C tooling and implemented this for my own
-library, so I figured I'd share it upstream as a QoL improvement. If
-you prefer keeping container_of_const() simple until an actual in-tree
-caller needs this, I'm completely fine dropping the series (or sending a
-much simpler v2 without the -Wcast-qual struct workaround).
-
-Thanks for taking the time to review :)
