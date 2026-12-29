@@ -1,64 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798577022;
-	b=dM9P8KgFK2Gde4Mg8Ey26MBUfnbgp0ZB5hQUKZN8St5NIPl3GNfTcf+OWA1vTm+BKNGW
-	 wr6vOowoEGzmxk5DTfomEcGodaciFJM58sR1SlAaBTt2OuImaBXyrmBvysw3XLubOiHQh
-	 x+dsVqPFzGny1CSsxgq69Li2ac3wMW/gsIltoJ17JYHgfS4ltdDyzR2IQz0Q7LiEquysv
-	 q+SMpnEj3nTsMi4L1Uv3+0GxS0x0OCtnNnsPFxBcxiAwU1NBDSYI2UUTUxAVhFKdrllwz
-	 76mQ/6RHZO9ag20VkAfkSlJqXmq9J+7DcjXY16WyMf/0kV8weCX6yzal7z/nQFwRrGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798577022;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
-	bh=Nj9wk7DtCYqXaeYGe6ZB0ghrqjjHJe2We0HywaafVmc=;
-	b=Tx8K/CEdWpZSfndsSmVOaIFKpNWnmg4GANbJhOCnTPBCmohAY3gk/LfKGPIhh8bKQ5kv
-	 MMbzkplvSjVCuxzPb9kzj8BptX0SoQt4lCpGZlbEVvSWP/TqZsaX5p9JHzXGMJ15LLfJk
-	 LefAkwL6F/hLFw3c5d/O4Fh276KMp6utcdZOX0Jvv/Cp3gIrQ40WMhQtlMSRgqmnM/hrp
-	 dCiNaX4SWpX+64qmRfW1fPr/BrekE2kzE49QC7dmL80wsWhv6vFJft96gZQLLIPbrPJ5I
-	 +XhfDzk2z2cz83cmdXh2REFRzJSm8l2IkmVXCL06jAQejaqmYgQ3Tb6fNrBTh752nbQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nLAQxT7/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798577112;
+	b=1kOGZeJZMZ+G7fkp1HK0yZmno7IbZr8grglGqxsZZJ+4h0NgClLgdV+1/VmdYpw5zchM
+	 LNtWu98xBjn65hWWpriY3jpvwgoqegtta7O5PcE4Oml/giUSw5tss+V6FaFEs8jmvPDXS
+	 gu7WGYj5rj9lN0BAqEQzLHMTyUW94pc0v5t2iIC9tEE5KDKjuFO9v1N/cLojz6tFZHTxY
+	 9v0qDsbXeijwTGPnM7dpsQumyfbL5a4FIOM/Yixzq3XUxHbwuaWANb0Y54WYoWhILYC1z
+	 7dPk1TvfMnQiFp7I+Bc1r59r8dYfwiImNQPnYj8mAyRZj5EUIcVJ1mLhCrQx/Nevbhw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798577112;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TkfADJqKnx6PhgCLPJVlgk55SLw5/j10cZZefeLVKHA=;
+	b=r2obAFfQlQ6mxoirnO0P/CvnZi+YuYzEkKxKoOfD3sxpHzhHTvr9txTPvHbcvaj0Mrml
+	 utJoYONjL2X5dz/5JNSmx4zyKnJg/0/ezMGbZE4wX8p25iBB9amU4RcTq6YQ2Zew4bC2V
+	 0H+3S3jfyA81HdAKGJyEsqtITRGA9kbnX5KpSTpUlJmAslTTH9U2Pdo5UILJMXBqWHuJH
+	 xNBFZqeg9obWiCuX7n5Ezp78zQdaim9OnRhvTQ1rR/+0NvCu2q7pc5+jbg55B/VWADJub
+	 V1TZlgmTchekcL04P8WRlNokqolZqcq3dBp1mjE8EGx88XvUKPzS6C54nxH/HCTcVWw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K4afaNuS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85526606A31F;
-	Tue, 29 Dec 2026 20:43:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D2E606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:45:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9D2E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLAQxT7/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10DE21F000DA;
-	Tue, 29 Dec 2026 20:43:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798577022;
-	bh=Nj9wk7DtCYqXaeYGe6ZB0ghrqjjHJe2We0HywaafVmc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=nLAQxT7/VAUBKkJJrsdGqwNqM+x2mvYbQ2b0etbjEBBQ8N2B7koQcNrU9BTksTtI5
-	 4cs2ratqlwor3JptaEXxbza5J2VNIisOFw32LKHqwU7BtcBFBNm9Dm5EkDHxbFtlur
-	 gdFyxbjYffE2yJIAgPw2HotsvnVuLIr5XovOThezgUsodNE4jUnHQycGqQ5fV48zPL
-	 CuVuklteqQhmTsXIjKCwyJv4NNT8gmDL/PbAH5lM5A7S9CigwRBI5NFj0ZJx3kPBx+
-	 CCrjG0AznHutHTyOiGbq7XNUms6w7v4fz9sFYLmVLdBovlMQ8bSMfCU8TCABUXcU7Q
-	 tCQJBX2bu4iPg==
-From: Roman Gushchin <roman@kernel.org>
-To: Mohamed Bekheira <moha.bekh.pro@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,  Michal Hocko <mhocko@kernel.org>,
-  Roman Gushchin <roman.gushchin@linux.dev>,  Shakeel Butt
- <shakeel.butt@linux.dev>,  Andrew Morton <akpm@linux-foundation.org>,
-  Muchun Song <muchun.song@linux.dev>,  Vlastimil Babka
- <vbabka@kernel.org>,  Harry Yoo <harry@kernel.org>,  Hao Li
- <hao.li@linux.dev>,  Alexei Starovoitov <ast@kernel.org>,  Tejun Heo
- <tj@kernel.org>,  cgroups@vger.kernel.org,  linux-mm@kvack.org,
-  bpf@vger.kernel.org,  sched-ext@lists.linux.dev,
-  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/1] mm: memcg: do not drop stock references from
- kmalloc_nolock()
-In-Reply-To: <20261229154955.141199-2-moha.bekh.pro@gmail.com> (Mohamed
-	Bekheira's message of "Tue, 29 Dec 2026 16:49:55 +0100")
-References: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
-	<20261229154955.141199-2-moha.bekh.pro@gmail.com>
-User-Agent: mu4e 1.14.2; emacs 30.2
-Date: Tue, 29 Dec 2026 20:43:41 +0000
-Message-ID: <7ia48q17stqa.fsf@castle.c.googlers.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K4afaNuS
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c5ac734940so5398029e87.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:45:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798577110; cv=none;
+        d=google.com; s=arc-20260327;
+        b=alrMAkX+Xj3MvYYJsiwoSFaNPGF25gu4ORCibGKV+Rco90df/aqepeENkMrApbY9fS
+         ooN2dBHinCYgU5L1GNJN5jWhf/4HoKDES6p4llyeDC+xH+AW80vptctXA707DDCOr1B5
+         GJu05uwl1Yf27TNwbLC5LW8Ls7/HoYl/b/jumji8Bwigz27+12zn2Oj9/edvqenWnRa3
+         TatFoyniWy/Yeo38atl7GFmzxx54/C9Cxla2QyJuJTmtad1dg0ImqHS5DhBfZkGG0LKc
+         LlPHcPlOofnieyR5GCmeJJhWpv8GeJGz5z8oJbUYAKxKFBkJ+iwppqylJIMAs/FsNBqK
+         AfIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=TkfADJqKnx6PhgCLPJVlgk55SLw5/j10cZZefeLVKHA=;
+        fh=pqxGLK4MibPJbMQ8YTvhZ/BlIlJwYQf+ZviatW4+5zo=;
+        b=fBcpDtY9mC8APLYibtyLhT5JLW8dNv/iWnhpC1CkG0C4wAsJZhCkNH2Dbusr2FCkRx
+         INDLC9bcVrrbBjabTGA9WCteZ34Pna4Qjerlh9r6zecrL3vkG3iupRMKuWV49cXpHWy1
+         tFLb//jomQzZ1Zz1ODp3D6xFSOHBSWjGskOOzinEN0feSsVVwhHQ7p0Rsx/eNCu+eA4d
+         WsNcEAYatKOEXKboKXjfqTIZOuicmIx7LCWh8qjdoT9aQ+o54/6PKtpPQYegTo2NMAPZ
+         WbeiJsr1VyhgquVykWhxU4qYdZZg3o3daumgDaDD2Qxs5X4AP5GroIbh2zGBGJf2JLXy
+         nYpg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798577110; x=1799181910; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TkfADJqKnx6PhgCLPJVlgk55SLw5/j10cZZefeLVKHA=;
+        b=K4afaNuS9FvnZanihMJU5HSY/6x49Z1IwFLulNwONyVjn2Z9QS3Y9YzQqeLuPm8eUd
+         MnFsVPieudJsYraGN6Ed5Q8j/iP2/rfq+KDAPqrQZaYiGhFaqDznu+B0ZGCjGR/X3et8
+         bVBuUU5sbCqaQREoQEEuzIsltnqFXkGPdQwccG8S14VXc177HZeMOqFshOgRaMvxke2i
+         o98CKIm0x9HARuSgF2WeOgMqbQCF+dfGmbpuc9ON/yPfR/yRacTdobwXa+eOtM3scTdN
+         iqNXXgQKfuzz9FYyue1n1ib3OOsGJ65WSy0V2kFH6hdg85M5V+78HNSPdt4mBxILJn9Q
+         06gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798577110; x=1799181910;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TkfADJqKnx6PhgCLPJVlgk55SLw5/j10cZZefeLVKHA=;
+        b=OYiReTyrDZZ5NKFvV8ziJ8hP3vUEDcOR50zbkwxY6CcKDsJIjIo9+0ICSrZfxb4vi+
+         MEaEzbHLSy1eaiXOKEIMnd6kCNSvu/tYuVN89YAFe2oSP0ANpUEXc6SMU1ZD1CgrjYZX
+         nkyqm/dAmXO7wCU9VxhBOW7tCubyAzfOamm9YUZF6H8EaHqTEbIqd8t8xR3KGnlvdxpD
+         7Pi6tiYje060vwrrdjyRcsgCiyqhcnymfzl45YtWdiaT8oerypQsrXwNKkSzsNzK5Iro
+         ze2SNbHfiHo9DezqaGKBOKR15s5yj/yMoFst+4o8La2PAF0JJIjAdV/4Qn98QSu6LZZj
+         O4pA==
+X-Forwarded-Encrypted: i=1; AL+hErHm8RXVzIUOhFaOHS9AotWli8g+04xUVgkYbvnAQSrtyGEDqar1P39F1pUi0TWdmatburX3dhuVPyXChHc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEhyK7nkScXWCYZ4e/dTTu7wbAAhHUWtfBiZ4VCJX/mq8TeEaKz
+	Yj+nDs/TcdC8a6NLNJxybMPDSDJLf2layixF+L/K6nCBQDfGNGVP2xYnCDy1rB1va9X/EiRyAYw
+	JXbzWs4qryRflg9OzCsN1BWZy9CniiAI=
+X-Gm-Gg: AZFdTZd9n7x5ARX/uny6EZICiOkECIbWLNEBY4O+Z4PGpzKgG/renBtIO7Gi7/wlFzM
+	32Gc8AKUQFTG38BYSW7TtS56vNcJfOX3tIEx8fBgqjtLfvZlbWXR2VlT5sF0eTJtHMum6T6G7ie
+	Xjz3I8tbmJV0F3aRVC685mvMWil3KPsgaBOnFwRlfQTnt4Mrd2wMSZX2UZraE70qDVXaGqPPe2L
+	wy69TiHBHO+EKOuElG7o45blvLnWm/px34rSU249VKGsQ0M48kOVem8UYpvdgoBS7MZAcspGqbU
+	HiL58cMk+M83aIy+dJrvTmKj0CQMqV1THAka3jTvrUKK8+KEmWKrq4nx+worE9XAKnwXT+qbWWa
+	fpTfhm7nEuYUb8P01jfofhfv/AhM2dQdsd1mcTJzEzflR7Rt5ah4QxFjJM+rziMCDeAGkE7rfh4
+	ZrAg+45u+uyaqgEl+EXIR9zLyyuVarUjN1m151r6SiYF3hM6I=
+X-Received: by 2002:a05:6512:3b8e:b0:5c5:d202:c2ec with SMTP id
+ 2adb3069b0e04-5c5d202c54emr3507393e87.9.1798577109822; Tue, 29 Dec 2026
+ 12:45:09 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,114 +105,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261120110213.68391-1-dennylin0707@gmail.com> <CAGEkeHc4+qMch8oRv1iQdXrOHPpr5OLtkUgXT4-2Sby7j7eRjA@mail.gmail.com>
+In-Reply-To: <CAGEkeHc4+qMch8oRv1iQdXrOHPpr5OLtkUgXT4-2Sby7j7eRjA@mail.gmail.com>
+From: Daeho Jeong <daeho43@gmail.com>
+Date: Tue, 29 Dec 2026 12:44:57 -0800
+X-Gm-Features: Aa3M54oeawJ4PRtEwnwiUz_ZewIlHTAk0YAizjrC1n2oSSL_oVR9kSLorGdp0t8
+Message-ID: <CACOAw_xFjVPztPFXfWRYBGujfNXG1KPE81eqxQN-g8qgNVr-cg@mail.gmail.com>
+Subject: Re: [f2fs-dev] [PATCH v2] f2fs: read atomic replacements through the
+ COW inode
+To: Hungyu Lin <dennylin0707@gmail.com>
+Cc: jaegeuk@kernel.org, chao@kernel.org, linux-kernel@vger.kernel.org, 
+	daehojeong@google.com, linux-f2fs-devel@lists.sourceforge.net
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Mohamed Bekheira <moha.bekh.pro@gmail.com> writes:
+On Fri, Dec 4, 2026 at 3:03=E2=80=AFAM Hungyu Lin <dennylin0707@gmail.com> =
+wrote:
+>
+> On Fri, Nov 20, 2026 at 3:02 AM Hungyu Lin <dennylin0707@gmail.com> wrote=
+:
+> > Starting an atomic replacement drops the page cache and resets i_size,
+> > but keeps the original block mappings so the operation can be aborted.
+> > After a sparse write extends the replacement, buffered reads still use
+> > those original mappings for the skipped range and cache the old data.
+> > Commit removes the old gap mappings, but the cached data remains visibl=
+e
+> > even after reopening the file. A subsequent partial write to the gap ca=
+n
+> > write those stale bytes back to disk.
+>
+> Chao, gentle ping. This is in the same atomic replace area as the fixes
+> you posted on 12/01, and it still applies to dev-test. Could you take
+> a look?
+>
+> Thanks,
+> Hungyu
+>
 
-> kmalloc_nolock() is meant to be callable from any context, including
-> with a raw spinlock held. BPF uses it for local storage, so it runs from
-> sched_ext callbacks and from tracepoints with a runqueue lock held, and
-> charges the map's memory cgroup through __memcg_slab_post_alloc_hook().
->
-> That charge can end up dropping a css reference that is the last one of
-> an offline memcg. When the per-CPU objcg stock gets a new slot,
-> __refill_obj_stock() may uncharge whole pages, and
-> obj_cgroup_uncharge_pages() hands them to refill_stock(). If the memcg
-> is not cached in the per-CPU memcg stock and there is no free slot,
-> refill_stock() evicts another memcg from its slot and drops the stock's
-> css reference to it. A memcg that went offline while it still had live
-> sockets (a container that exits) can be pinned only by that stock slot,
-> since its socket memory is charged and uncharged through the stock after
-> rmdir. The css_put() then releases it, and css_release() queues
-> css->destroy_work, which wakes up a worker: try_to_wake_up() takes the
-> runqueue lock of another CPU while this CPU holds its own.
->
-> This deadlocked a 24-CPU host (v7.3.7, where the eviction goes through
-> drain_stock()) running a sched_ext scheduler whose ops.running() creates
-> task local storage, with Docker containers being started and stopped.
-> CPU 16 holds its rq lock:
->
->   raw_spin_rq_lock_nested+0x27/0xb0
->   try_to_wake_up+0x261/0x860
->   __queue_work+0x191/0x5c0
->   queue_work_on+0x91/0xb0
->   drain_stock+0xaa/0xb0
->   refill_stock+0xb3/0x1d0
->   obj_cgroup_uncharge_pages+0x47/0xe0
->   __memcg_slab_post_alloc_hook+0x405/0x540
->   __kmalloc_nolock_noprof+0x473/0x4c0
->   _kmalloc_nolock_noprof+0x4b/0x70
->   bpf_map_kmalloc_nolock+0x46/0x80
->   bpf_selem_alloc+0x6e/0x250
->   bpf_local_storage_update+0x3d0/0x6a0
->   bpf_task_storage_get+0xb8/0xd0
->   bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
->   bpf__sched_ext_ops_running+0x4c/0xac
->   scx_start_task_running+0x10a/0x130
->   set_next_task_scx+0x189/0x230
->   __pick_next_task+0x1b1/0x230
->   __schedule+0x155/0x17c0
->
-> while CPU 15, holding its own rq lock, waits for CPU 16's in
-> ops.dispatch() -> scx_bpf_dsq_move_to_local() -> switch_rq_lock(), and
-> other CPUs pile up behind both.
->
-> The same path can be hit without sched_ext: a tp_btf/sched_switch
-> program that creates task storage, with offline memcgs pinned by
-> sockets in the memcg stock of its CPU. In a 4-CPU lockdep VM running
-> mainline, this gives on the first trigger:
->
->   WARNING: possible circular locking dependency detected
->   memcg_nolock/119 is trying to acquire lock:
->    (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x10e/0x800
->   but task is already holding lock:
->    (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
->   [...]
->    __queue_work+0x10e/0x800
->    queue_work_on+0x61/0xc0
->    css_put+0x11d/0x130
->    __refill_obj_stock+0xec/0x3e0
->    __memcg_slab_post_alloc_hook+0x4a8/0x6f0
->    __kmalloc_nolock_noprof+0x5bc/0x660
->    [...]
->    bpf_task_storage_get+0xaf/0xc0
->    bpf_prog_2d1adad092bd89be_mnl_switch+0x81/0xa8
->    bpf_trace_run4+0x205/0x4d0
->    __schedule+0x921/0x1d60
->
-> (refill_stock() is inlined into __refill_obj_stock() and tail-calls
-> css_put() on the evicted memcg), and the CPU then hangs in
-> try_to_wake_up() (RCU stall).
->
-> try_charge_memcg() already avoids refilling the memcg stock when
-> spinning is not allowed. Do the same on the uncharge side:
->
-> - obj_cgroup_uncharge_pages() gets an allow_spinning argument. When
->   spinning is not allowed, it does not touch the memcg stock and
->   uncharges the page counters directly, and it looks up the memcg under
->   RCU instead of taking and dropping a css reference.
->
-> - __refill_obj_stock() does not evict another objcg from the objcg stock
->   when spinning is not allowed, because drain_obj_stock_slot() drops an
->   objcg reference and a css reference of its own. It falls back to
->   objcg->nr_charged_bytes, as when the stock lock cannot be taken.
->
-> - The flag comes from the slab allocation flags in
->   __memcg_slab_post_alloc_hook() and from kfree_nolock() through
->   memcg_slab_free_hook().
->
-> The deadlock was found while developing a sched_ext scheduler, and the
-> analysis, the reproducer and this patch were prepared with the help of
-> Claude (Anthropic's AI coding assistant). I reviewed the change and the
-> test results myself.
->
-> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-> Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+Hi Hungyu,
 
-Thank you for the report and reproducer!
+The fix looks good to me on the dev tree.
 
-Good catch! But I believe a better fix would be something like
-what ac6615d926a5 ("mm/memcontrol: defer obj_cgroup_release() to
-irq_work") does applied to css_release().
+One concern about stable. This relies on f2fs_abort_atomic_write() running
+under the invalidate lock, which only came with "f2fs: support subpage
+blocks in atomic writes". Without that lock:
 
-Thanks!
+- A read racing with an abort can map the COW blocks and bring the aborted
+  data back into the page cache after truncate_inode_pages().
+- After a successful commit, f2fs_abort_atomic_write() clears
+  FI_ATOMIC_COMMITTED before FI_ATOMIC_REPLACE. A read in between maps the
+  emptied COW inode and caches zeroes for committed blocks.
+
+Could you note in the changelog that a backport also needs the invalidate
+lock in the abort path, as in your v1?
+
+Reviewed-by: Daeho Jeong <daehojeong@google.com>
+
+>
+> _______________________________________________
+> Linux-f2fs-devel mailing list
+> Linux-f2fs-devel@lists.sourceforge.net
+> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
