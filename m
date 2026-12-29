@@ -1,99 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798556805;
-	b=pr3P6tIRn5Fvj8u//GuMMVzAeRalMG4iUZVbA1PamzhAIcnf/6jE2vq+khpKhTPJu20a
-	 W4UJDSHfQLbgRCEZawd9iRgXnnJ2ujM8gV1Od7kINX378zlApeCpDEV8wEQsXP9/iCN72
-	 pEOchwvTc5wiinBgnMjhbY93/za3OWyrjWnxK81OzkI0ApiSLJl+I6R1DiWUnJCFB+1Xi
-	 XOLcj25sWaLz9e17M0NGSDEF0kXW9av1M1otWHgxWymO7D03WtrNUyguFB+rT7vwrWAQD
-	 oIrPcScKl1hpra0/GDr1edMLh86VPRAYjuvUJuG6l9cbRyDotYYcf0HiNbdpFGw3AvQ==
+	t=1798556922;
+	b=yKloOM/PK5suiKZkJrc1AzDMQEyokFPOG6LOaEiuU6NqmcaYU2/idLvp28vUNUkLF6Cj
+	 pv+oWxXnpTaUQydobOV7PG1tuXf7veQij8E4u1OZLBItAQ4xXUrGMxF8Rk0FgXdDwFONa
+	 DPVf1Ap4rPKA1JuQWVAYLwUeXD+iMtJKU97E69XBQ3ieptY8gdpqIQh8i8DGwkra9uDUE
+	 pvvvPWTSNSPGfQqw7pqtb8VEMl2HMNEDY5t3RgbsgPfXBgMtXfz6TO32qEQf/RqWsUL6L
+	 m0aDOivJsi34GAKEnvLmKJL4gQniweQJsQVbQ017upHJX+g0JhwlI4CrVP0CnYPtLAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798556805;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gMONfY3Tu/Xk1MWtUPLZtu6sqwAd6rFhMvNEIn1eHcA=;
-	b=J7DflC+YMDomZTttKU6XsjacoDAqV7qXXvzczEYe2ubwpJSMZeMsm7rMxyaCOlFtZpyz
-	 qGgZQ0737AU1xutHqjb6qUqG+6MqqLLaiS4jhvZeK/sjZcOpC3NITyLUAwi591mLY7tHP
-	 FoqfkXHv49BRHrUEOVVJwqQFALc7ZXBtc+eMrhdKVHxzqGStzMG3NJNgVl6J6kZ/1hLoI
-	 6ZWh/R42bTVJ0oEa/h5GmDR9VIvfnaAOhjqjiesMLNDPoUpusUGkV0abQVQEhsPMWK4Gz
-	 eRY+Ghsbdl4L9p3+VpCXNi2R9/TbmjSteTiVb0iVvcd0BmFh46uzWwipIIQ40H3b/sA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798556922;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=vKJS0Sd7WYeLiC4fdtEcfFKJHRpm4so9ujUcU52qJyU=;
+	b=rixXEMyd+8qOrX7k/t6X8V8LCKTELI6Sw2fn4ndli+6gCil7DI5UcgvP3wxNPqKk5O12
+	 c5eLHUNiBJeFduAPq/pT48uqce0vHr7ySXqB2PMsrIxM/l3oFX2stMPBNyRBPN/ruQnsN
+	 KboylMpntCDsEcHUA9ojV8pEPE9jbvv6q2wZgcfEP0ue053xRzmzb33fI0mjKUR5UXJ3o
+	 xMGH0AVgpHLJSsFBGLknsshG8OoEULJ39gxjDqLGuJGG35CDyUpDhWdao87VNQM/bHbaY
+	 n+2+wx5x9TAjZGJTUKlRzJ8lr5cFog2JlpgMn3rK2Ec14XCbaAgeHt8kZz4OX7R88ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b0ndT4Re;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=H99KdNmF;
+	arc=none smtp.remote-ip=95.215.58.55
+Received: from out-55.mta1.migadu.com (out-55.mta1.migadu.com [95.215.58.55])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A53CF606A68F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:06:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A53CF606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5002E606A683
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:08:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5002E606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b0ndT4Re
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce23d98e37cso2270218a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:06:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798556804; x=1799161604; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gMONfY3Tu/Xk1MWtUPLZtu6sqwAd6rFhMvNEIn1eHcA=;
-        b=b0ndT4Re6RryDWWQg05Zx21mMFIuCj+LeL0b4SsLTGSHknnelq/G7qqfSze9IuHQGS
-         Tiz7eV16XfcYHQE7ES9sT5Zkz5jYLllqUFh2r4a8v1dEEufHxxEPgX4bAUi24xRh6EmD
-         iXvtsmi6G1ZaVtFDluvh42K8CgmG/y0Gb738mZ4iXHXJgmNavIDnHpS/BlVqZAJw2cdf
-         x+8entWuT4oBal3Pw2rrAKVOfPOvKwVLe6sq7Ejaxy0yOrYn9q2dIriUT1Veh1dy3Idu
-         jw0ZjmnIjxy4uCStwC0z4p2+P9zMxyUFZtJv7IL2lVaSFC70/zoIAfKUpTNSkiEfRIoC
-         RDEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798556804; x=1799161604;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gMONfY3Tu/Xk1MWtUPLZtu6sqwAd6rFhMvNEIn1eHcA=;
-        b=QDblT0+BtgZNvzW0L8dL9tpjINDtMv6YIaFCwi14/VzJDVF35HMK6iv/mZtymIvuIE
-         UWAcJ9w0l4lLyi1cGidHW+hdqQ2NTRV/7lIaNuDIa6E9CxVF9m1kvFOZq4i+ckjOTyya
-         wJeVBesB5DauSksWkHS7lUumtef+O5XveNthcG4eljb2LBPQge49k2i9mtmONlfuPkGY
-         LIpMmHkn2+vR7+HsCmqhqecWlhskJ9Yy1A86bD9vtnD5KqDvcurLPSe9LRM53M9EL4+K
-         X6a+j4eDz6cEvU80oEZPNzwpmxe7/c71a9FVFpZ3cCbWLpRYc16IcKRZG1HcZBbt1kyz
-         zKRA==
-X-Forwarded-Encrypted: i=1; AL+hErHNtHyTgJnITUCFh36wOBYf4Kn6V3Ha9FRXKwEH0qkdkFD6kd0fUlS/jkhP7FljWi9M3N1ZtEyNi9NNBqA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLYNPCWjTkupIChBmIHHq6wtog+wxAZ99t6T1JbqvHOPbLMSKv
-	AUtL3KkbsT1SBwsrjEzYNqOLU1WJ+nXdQWcmYCQx4OglRRIxEp0kr+45
-X-Gm-Gg: AZFdTZeTY0bjJWp+BI1oKrCjxfSe+PxNZLZh4P+1bigB+y7XEfZT5vhwFpTOfxkkknc
-	6Tpw+Ucb/FYwehck5xWqoIzpGkWxwDoCWfUqwzibkTYLHwj+8B8rhA+gRBU09HsUZDW2xqSGKKU
-	CEhjT04FPXmNk2+U2qsfH2JkwS41YFXzGq1CdvAb9DU+1pKJaGA8AQQNFuEmRxfCK6TA50WLprM
-	Q4lG4f59e4S4FGhZGhMftI1nwL8THj61dJy7ECgAIwtRYE/YDTJZS8l2Sev+91roZpe+3Gjse6b
-	L4TMKYbSj2OdZiul0DHluvFeyooYC9PMFhpnYlaO7waTEY+lwdhRJr6NeMzMP4vgqXpmN+9ux78
-	fNKlzzJ9YVsXYW4hxRQ3gKArX3ntifnJea8b+8QGpLwrDcUBcY+JUUo3QJBVqi7+5Oi+6DDuje1
-	/hneMGgHJYECKMbhdLg1qQPaMsg8kNASbegjY08MIjZIDYOi/K0if1SoIueevDO46bGWg2gCY2I
-	3bCPqTJmpjHE8XB8dWaSAzcbkGRKM3hb1Tk8KUP1MSZyi1fCMH0QpitXF3reBAw1VdUUUn2XqKj
-	gJnsBmyKpNWZmvyk8lVNScZcUqqyQhc/C/B/Dzau34r+wKq9cu8=
-X-Received: by 2002:a17:90b:4d83:b0:3bb:9f90:6096 with SMTP id 98e67ed59e1d1-3bbbaea0c98mr17211187a91.4.1798556803993;
-        Tue, 29 Dec 2026 07:06:43 -0800 (PST)
-Received: from cryptic.lan ([2001:569:5a81:cc00:d75:7e8c:4d66:f804])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm46017319a91.3.2026.12.29.07.06.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:06:43 -0800 (PST)
-From: Allen Pais <allen.lkml@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Allen Pais <allen.lkml@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Logan Gunthorpe <logang@deltatee.com>,
-	Kelvin Cao <kelvin.cao@microchip.com>,
-	Frank Li <Frank.Li@kernel.org>
-Subject: [PATCH v6 29/29] dmaengine: switchtec: use channel BH helpers
-Date: Tue, 29 Dec 2026 07:04:01 -0800
-Message-ID: <83246b0b83abb57d8c788b1040b1a55c6b322273.1798555165.git.allen.lkml@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1798555165.git.allen.lkml@gmail.com>
-References: <cover.1798555165.git.allen.lkml@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=H99KdNmF
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=VaQlomkKyth3rXRgKfk4UJk3qjDnSXeWFHjYz/nY9Ak=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798556919; v=1; x=1799161719;
+ b=H99KdNmFTe0hjmMr1DkGwXQGQohDlPbUdGQAukfinc/dJvM7mgfIRg9BDF1F1/EUdU+SCyLP
+ tLXTvNiCClu+LaUKPMCKZ+MKo7g+eZ4ybTXRSIFfGsxohfkoiLMx+NdzIe/i6LXJMkpmd2xO+0l
+ rzLyMibviQnSVbvQo67YZZDpQ/z/W1Vd++FLXgc1YZk1CivfLqFuk/CC/2OyY17FKOKboIkk4i+
+ NrRXeKD9VIsiq3bEMbhJjAwT09CJqETZZHo3WFTom0sLcKw8JYfQU7sg85TxGQvXsfVoB+5FP6r
+ cH6bl0K9BfFnh4zZe1tgBwjOvuCTR9yHM0D7iNerbdpOg==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3a6405ee3c8449ed;
+	Tue, 29 Dec 2026 15:08:38 +0000
+X-Mizu-Trace-ID: 3a6405ee3c8449ed
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 29 Dec 2026 23:08:34 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Yiming Wang <yiming050305@gmail.com>
+Cc: Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
+	Dongliang Mu <dzm91@hust.edu.cn>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] docs/zh_CN: Add locking/pi-futex Chinese translation
+Message-ID: <azPM8vJjV7c4wX4J@wyuan.org>
+References: <20261205215929.97891-1-yiming050305@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,96 +69,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261205215929.97891-1-yiming050305@gmail.com>
 
-Replace the per-channel descriptor completion tasklet with the shared
-dmaengine BH helpers. Client callbacks remain in softirq context while
-using the common scheduling and teardown mechanism.
+On Sat, Dec 05, 2026 at 09:59:29PM +0000, Yiming Wang wrote:
+> Translate .../locking/pi-futex.rst into Chinese.
+> 
+> Update the translation through commit 95ca6d73a8a9
+> ("docs: move locking-specific documents to locking/")
+> 
+> Signed-off-by: Yiming Wang <yiming050305@gmail.com>
+> ---
+> The initial Chinese translation draft was generated with an AI
+> assistant (Claude) and then reviewed and revised line by line against
+> the English original by me. Verified with scripts/checkpatch.pl --strict
+> (only the MAINTAINERS warning about the new file) and htmldocs builds
+> via tools/docs/sphinx-build-wrapper, both full and restricted to
+> translations/zh_CN, with no new warnings.
 
-Signed-off-by: Allen Pais <allen.lkml@gmail.com>
-Reviewed-by: Logan Gunthorpe <logang@deltatee.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
----
- drivers/dma/switchtec_dma.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Sorry for a late response. The reviewers' bandwidth is indeed
+insufficient nowadays.
 
-diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
-index 1af938bb40b3c..06efe3090456e 100644
---- a/drivers/dma/switchtec_dma.c
-+++ b/drivers/dma/switchtec_dma.c
-@@ -133,8 +133,6 @@ struct switchtec_dma_chan {
- 	/* Serialize hardware control register access */
- 	spinlock_t hw_ctrl_lock;
- 
--	struct tasklet_struct desc_task;
--
- 	/* Serialize descriptor preparation */
- 	spinlock_t submit_lock;
- 	bool ring_active;
-@@ -584,6 +582,7 @@ static void switchtec_dma_synchronize(struct dma_chan *chan)
- 
- 	int rc;
- 
-+	dmaengine_kill_bh(chan);
- 	switchtec_dma_abort_desc(swdma_chan, 1);
- 
- 	rc = enable_channel(swdma_chan);
-@@ -820,9 +819,10 @@ static int switchtec_dma_resume(struct dma_chan *chan)
- 	return ret;
- }
- 
--static void switchtec_dma_desc_task(unsigned long data)
-+static void switchtec_dma_desc_task(struct dma_chan *chan)
- {
--	struct switchtec_dma_chan *swdma_chan = (void *)data;
-+	struct switchtec_dma_chan *swdma_chan =
-+		container_of(chan, struct switchtec_dma_chan, dma_chan);
- 
- 	switchtec_dma_cleanup_completed(swdma_chan);
- }
-@@ -832,7 +832,7 @@ static irqreturn_t switchtec_dma_isr(int irq, void *chan)
- 	struct switchtec_dma_chan *swdma_chan = chan;
- 
- 	if (swdma_chan->comp_ring_active)
--		tasklet_schedule(&swdma_chan->desc_task);
-+		dmaengine_schedule_bh(&swdma_chan->dma_chan);
- 
- 	return IRQ_HANDLED;
- }
-@@ -1060,6 +1060,7 @@ static void switchtec_dma_free_chan_resources(struct dma_chan *chan)
- 	spin_unlock_bh(&swdma_chan->complete_lock);
- 
- 	switchtec_dma_chan_stop(swdma_chan);
-+	dmaengine_kill_bh(chan);
- 	switchtec_dma_abort_desc(swdma_chan, 0);
- 	switchtec_dma_free_desc(swdma_chan);
- 
-@@ -1086,8 +1087,6 @@ static int switchtec_dma_chan_init(struct switchtec_dma_dev *swdma_dev,
- 	spin_lock_init(&swdma_chan->hw_ctrl_lock);
- 	spin_lock_init(&swdma_chan->submit_lock);
- 	spin_lock_init(&swdma_chan->complete_lock);
--	tasklet_init(&swdma_chan->desc_task, switchtec_dma_desc_task,
--		     (unsigned long)swdma_chan);
- 
- 	swdma_chan->mmio_chan_fw =
- 		swdma_dev->bar + SWITCHTEC_DMAC_CHAN_CFG_STS_OFFSET +
-@@ -1135,6 +1134,7 @@ static int switchtec_dma_chan_init(struct switchtec_dma_dev *swdma_dev,
- 	chan = &swdma_chan->dma_chan;
- 	chan->device = dma;
- 	dma_cookie_init(chan);
-+	dmaengine_init_bh(chan, switchtec_dma_desc_task);
- 
- 	list_add_tail(&chan->device_node, &dma->channels);
- 
-@@ -1157,7 +1157,7 @@ static int switchtec_dma_chan_free(struct pci_dev *pdev,
- 	spin_unlock_bh(&swdma_chan->complete_lock);
- 
- 	pci_free_irq(pdev, swdma_chan->irq, swdma_chan);
--	tasklet_kill(&swdma_chan->desc_task);
-+	dmaengine_kill_bh(&swdma_chan->dma_chan);
- 
- 	switchtec_dma_chan_stop(swdma_chan);
- 
--- 
-2.43.0
+The patch looks good to me in general.
 
+>  .../translations/zh_CN/locking/index.rst      |  2 +-
+>  .../translations/zh_CN/locking/pi-futex.rst   | 99 +++++++++++++++++++
+>  2 files changed, 100 insertions(+), 1 deletion(-)
+>  create mode 100644 Documentation/translations/zh_CN/locking/pi-futex.rst
+
+...
+
+> +为什么需要优先级继承（priority inheritance）？
+> +----------------------------------------------
+
+Nit: Priority Inheritance, uppercase. But don't worth a reroll only
+for this.
+
+Thanks.
