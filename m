@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798570612;
-	b=sUn/Z3RPzBzmyAsqTcnA47ggYxJZgSbkJUK3sAXseJgiu5+1g+YCG37tZbFjjmdTvVuL
-	 EOYPNyNJnilFkkTVlx7TcICFsY2dzmsvpOs0p+S9AeR6vWPc2K73m2r/9dzoN1YkOSybb
-	 XorS8QJ+QcZuF9loLuVxAKnGQno21YGq+wOdeOwNnRgpntw9LzrxqHeShPGiRuaK7K64H
-	 FP6Fqbm49e8lukiD3pI+R53qHuCNLT8PktP/T4uIu/D0OYut/GUnGaxq2y1Xu93IzmlE3
-	 +q+cDiIR0amczXSDEYdchqa5IYWAgbdfzo9P5TfymLdtC72w0ManZ6xKcAlqzITuirg==
+	t=1798570613;
+	b=d63/UF2O91FkHA52ukFWzSIVfObYC434bSGv9PQP1eJDuvPZsCWLfhqGU1tccdwfD7H8
+	 Jbnb/8ty/1KdjcIyi0IfP17RV8R10sVQV3tSd2Z7GhXp9jRnXHGRv2WDM0pwlwIiiIf0N
+	 exOpW3LNYLDW4TLHpDRcxklNJ7Fb2vVscmmomNpJAoXv15ChA8LbXrFVGOKD1IATbyTpA
+	 9DkJhuGBpBYVBgz4QGlGxvpMselaJQV3OxfAqafUoP1jXS5J5pwGRdr/EU9nLFZ65y59F
+	 4tglRUrwI9sSH82ehX6712QhjQdtSJLX5uO9maa1ywLMInzLmOSe6ITEUfxUkesrNIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798570612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798570613;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9Mv1OB1FzdDdW99d2ZqO492SQ2BZYJbZ6FS3ziaXE2s=;
-	b=YwUfXHRJGpapGPdOFkEqlTfVre7hcQ1hb6X1t+wjTCg8v7tlwDvkHmB+j76tw4B674F2
-	 +uyxz5nRi67Kk1silS9UIcoNBjAaYOTRfGJqOXrbv8CGhvEMkNSJBVOZcyVheCrHKIL+H
-	 Kfhd+Dx32gEDctS1q5Q5WQdu0JNCEhr9AWXpLXtFgrUxQRyQ3FHSNlEjr+8aqEuGS63Im
-	 78lAYdQvRfLzx/BD14tKCqc8e4aXAcrZLhNAQT8pC5Ok/Qhzo11NhCD9f+6MvCmuwjPka
-	 QtqIlzbu3cSP/Vm2JrMAlp1mOPRViIQlG9kGO4sh0Gx0SXkkzXs9f79Av8v+ZsAmYEA==
+	bh=f2M9s1lg+WUXJwumTNnzJuxYII1ieW7DhqjF1bkONF8=;
+	b=Ip7jZJe6pKQiGuyQP7CkScXstUg4g+KUfXq8YYP2ZeDziz/5YlAd3BbXLk+XVgQgmjN9
+	 wxLa82efNuVK3ljRYzCgFs1HS58ikrANUyg8uKSgqXBRSSF5G9a+QXP++KHz1g0tC2wJr
+	 hd5aIy2dTlfmQOlVyHZBSkkA6JmNk25GH6QNYcys9iSx8Wjevg0EyHFQqqt/HyYlCbBHz
+	 lYOh3sHTlUQ6yZkc4l1gy6LfrWST2Ww7FcDCvRo9U4ZucwClbawuytgE5n9mB2SyeSM/O
+	 2UzsxIVIEgksbNL94gsWv0wR00LCXl5Ywk5gc9IhkJeUIsziosSqZfaVsPh3wUD6pHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oXiUJpGp;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHmmqq+U;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC1D606A686
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:56:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CC1D606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B663606A685
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:56:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B663606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oXiUJpGp
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso42386705e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 10:56:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHmmqq+U
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so44268575e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 10:56:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798570610; x=1799175410; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798570612; x=1799175412; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=9Mv1OB1FzdDdW99d2ZqO492SQ2BZYJbZ6FS3ziaXE2s=;
-        b=oXiUJpGplCpdVakTYuhQSlCb+FlWhsigGPygv+5nq+Bwdv8+Pzyf0yrZ7AG2bYmXX9
-         bINeuvIRyivFXPtFBBj4wj2M2sn21ZS4IVPy2hpHvBaowsIoNNzdxmGG3Bc90XFBF5Po
-         OeL6k5pavEQ91xgV+oHQsbs3IVCk6XA2NVjegZ4VhFIzk7eOpq2hqxnH75Uf/cKT7nRJ
-         ENjiZJgwtob+d40rBXdtYlk9yAwN2m31RrMzcqm0HwiJrqrZ6uhdXzAI72loZhijeGA6
-         xsFnCYw2z3xIkR4dnRzpO+r/IpTET52nlOQk6b6cbWcitIaff0J9VBnGDdXCI0wNlX7+
-         Ao+w==
+        bh=f2M9s1lg+WUXJwumTNnzJuxYII1ieW7DhqjF1bkONF8=;
+        b=tHmmqq+Uryb6S76Fg7qGRySgOkV9IpbXfCR/PHYRlNnSFm8BgGgtiQ5ngw+sklbikb
+         fAt8xt20q+LMx7tEd6/WAhahXhLFUnzasXDa9zI9B2I4u5ncd1SJmAVx3suVlVXR8Lcc
+         NFoCELCOEN//D4ueJDYuuQ6OKCksqT1KiemMGoR3bSQzbaYBlt9WiqXm10esPPh2MRLZ
+         joZGgGte87dGTgXePjL3nZTlzaxXghwifTXKs4yIwIDYD3VjgCjBuR+MMBZiXYiLw0Zi
+         ++7stCsalk4AIiAOEh+zwm9+JeFq2DUmHo7beMNMuYisDz1f2RzY9zAm3LZR9fwpn5Sz
+         elwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798570610; x=1799175410;
+        d=1e100.net; s=20260707; t=1798570612; x=1799175412;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9Mv1OB1FzdDdW99d2ZqO492SQ2BZYJbZ6FS3ziaXE2s=;
-        b=qv3GEtuPG+MvulMAO/LpcB/EAS6f5DXbTmCkbiqeysRZQM2JUWWfkK/x8dSYePFk5i
-         /syaRa/y96H512qHnTaVb6DtbJ4ALvJveiqg5qy9WbNZPfJXLPKCN/jMksbtbym+O0IT
-         0KHo5/Gh/CM8y4fz++OM4RKmTpsL7eYVCgdhh2ZWFxQgfH1gpRo30kHZqiiQ+zrfE4f8
-         VJImVxd1PAm8dvdcVFq2ThtSPWG6ER98dC/Jy+Fw7aTHbyLSN0GglZYE6gLU6wxRl8+S
-         an/8wAWDlu75EovNTOwzyv9LjRbswF+ZQl0U5C/iDDfzb8nTrqBlhpx3162xbNQa2LC3
-         xQ8w==
-X-Forwarded-Encrypted: i=1; AL+hErGA+VdI2ndb2hiII3rkV/uBcsYHeHDpaHJ+LG94v7vZYWfHiQLYDFE983Q3sW/CrHah+mO3BouaMyRi8pk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGH6vkhLJRetJi6SfPW2f/jWIHkjCXBCXu09L4tGJhZ6oNegj2Z
-	mtuSyZevx/94qqUMCW+ZB+rAOfUSGok1USq/8rIOMEX6Wa0rPvcItAY7
-X-Gm-Gg: AZFdTZffBVfvxhvgw4xXPF7CkLDxCLdM+XSy2nfJS2eiOFRCbO1uVK+SGyXkPrO89/G
-	KGQAr6mjIObUaAMbtrjBHrtMpnLuGGRlPfWpcythWm2bp7F6PxRgCHF6Auix/SOdHKHUZwvmv2W
-	0WehtUubuh444pMihXUw+isF304vpXvLM38vkiKUzk7xKlnBnto3KRYL5PyROVp90LjBlo3BkD+
-	cq9k0Y+sywZrOnzAlomrVmNKSV0s7T/tOqagZGyeuzcP9o074PBy+uu88TbJ0lrwXzr0qaWZUiE
-	7/Lz86OPZ5Xuq/BCwIMOZ1NA9RVp4gV3yGRanvhfu6miVnSBwc5E7DdSUIJG8wlSwyxP/sjI3ft
-	497WVJxp2lyjxDGeYYytzQLnHG1Rbi2qS1QoY4vvGcOakHn0V9uTo9UwlatO5b0PFXTDloFyFBq
-	KgI3fWqyBP8cs5Hc4GqOa1sMGwGVteBQiKvG0b93XT1pOEjFUGM5kSEda6Mmey/kwZpfbJC8x8s
-	STP81QCBWCl26EtC+UgGG9EayVawQUIZhS4hb7elG4ZfZFeZQ/iDH7Zj/+ogA9PVLAGbxloNXRv
-	2LEuwNNiQX/pQBkl1RKxoqIrMT4yjkjkZ+2G+K9cpU2Id5e+nrRr7buR6EYqBEtXxYCUlwY38mI
-	1HFlMXURpfNFHPQOjUC56BmvcWCk1acQl
-X-Received: by 2002:a05:600c:a47:b0:4bd:b99b:cdc4 with SMTP id 5b1f17b1804b1-4bdcf85bd9cmr409953355e9.2.1798570609924;
-        Tue, 29 Dec 2026 10:56:49 -0800 (PST)
+        bh=f2M9s1lg+WUXJwumTNnzJuxYII1ieW7DhqjF1bkONF8=;
+        b=MzXTeTAgvoZtIr0Vz5XbdxVR0w5cGPTahJGiENZ55hK2PBgUl1d0tNZ+5pr3QyvxMN
+         Tt7o7REwwgt5yXyfIgPlhNccGW9yODP7J4BeUCbzBee4TI2HyiE7S7/qgsVcGnMumR6t
+         n5raWvOC8xJfrDMmeazTqpp33Sx7Y2ouIzKgXVBN+l5SbDenIAYLkX6dcm00zJNrYHrQ
+         WWqBUnvN9h/J7BupPhe2hqCt/nKjK+FDt87cEzdAdNGv20PSDb4nAZnbHgQS35wVuKZ1
+         Q5Ffka3Mq71GPoZFC/k7KwQCzA+t+CTRHuKdPxs2hMUpRhFAeWZ5mqz1Ve6WMkUAMX6a
+         opGg==
+X-Forwarded-Encrypted: i=1; AL+hErG/8UztV1aGftnpMxNxl2H7SmSfJTyvvkAmEoC7+dHGvtdZCdHeRUAMHtNg/LIJAiulTbQFj7rsYE6sbMQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG39vieTYlCxWkjMKtlJQZVni1O5zpM5CPxhobQnlyaPHISWBrZ
+	fA2xd3+5ffnPRzyZKMDvCkZIdj8qeKlYcEJBRsE0ZSwtGOKeZ+YEUDvt
+X-Gm-Gg: AZFdTZe6Yqt3thWoFrguHkniSY/7uMP3GeD8khRjIZ9gxMZkADk+G1yCC0YzVnatmZ6
+	9RsqDE36snookdFYQhmHWuYsKCyJpE03eyLjrHlLpkYE/RumsYM6g6l6qDkE4lWBw4MgI917+V1
+	Sujn3RBgObeH/7RSfKqRCqXwfemtuaMrUEGW9PqzxhA6VPjVOxb+SH4DFFPYU0K8QSM8Yw23Dxx
+	WiEunZDBTB7B+9RxRI5UBVcu85bPPBDyc/fmvJZk6kgd4jOasrI2jTa5SpB4ILuky9VhXPkAW+p
+	O++i+99DcvvfyprISKNyXg/9Vsg41wa/NK96ZNXliUAms2Yq6TPAsxnQq6lVSODNoHVqCq4Pmv+
+	L7YjXrhx8fVA1dKhVk4PRlIWMSzNi+7QXB1WlfB3p52NH3CNDoJR/Lpb3oorSsgM9Qo87mECUi8
+	BvLwzq8ijlEEZ6EC8KfSlDQWWwHsnJfcWj0bDJpSJbFM2hh6pBWMm1LlgJRsP/8ASx2YfdUdeLT
+	rz9ObSMtCzAlJCxWvMubYgJqWsC1C41T1TjK1lgmftR4dJxms4N7ZrDOxX8YFzuThlseMFEL/Ff
+	SYLZExu+7FOHp3oyAdzW4iuvrkx5vEbM1Oj0A2CyH+5sanTRp6HMSNtozqnuYTtvQvVAZv881CY
+	Vu1laXyb28ikjWQKUekKWSWXN0G1w1/Vf
+X-Received: by 2002:a05:600c:8b74:b0:4bc:2528:e971 with SMTP id 5b1f17b1804b1-4bdcf89135amr351536105e9.11.1798570611885;
+        Tue, 29 Dec 2026 10:56:51 -0800 (PST)
 Received: from localhost.localdomain ([88.239.134.139])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm860971655e9.13.2026.12.29.10.56.48
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm860971655e9.13.2026.12.29.10.56.50
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 29 Dec 2026 10:56:49 -0800 (PST)
+        Tue, 29 Dec 2026 10:56:51 -0800 (PST)
 From: =?UTF-8?q?Ey=C3=BCp=20Can=20Akman?= <eyupcanakman@gmail.com>
 To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
 Cc: Showta Ishizaki <zakinko@snowrabbit.org>,
 	sulamufor <sulamufor@proton.me>,
 	ntfs3@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/5] fs/ntfs3: prefer the exact name on a nocase mount
-Date: Tue, 29 Dec 2026 21:56:39 +0300
-Message-ID: <20261229185643.78326-2-eyupcanakman@gmail.com>
+Subject: [PATCH 2/5] fs/ntfs3: honour nocase when reading an inode by name
+Date: Tue, 29 Dec 2026 21:56:40 +0300
+Message-ID: <20261229185643.78326-3-eyupcanakman@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261229185643.78326-1-eyupcanakman@gmail.com>
 References: <20261229185643.78326-1-eyupcanakman@gmail.com>
@@ -104,89 +104,67 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A directory can hold names that differ only by case, for example Foo.TXT
-and foo.txt created on a mount without nocase. On a nocase mount every
-index search ignores case, so a lookup or a delete can stop at the wrong
-one of the two.
+On a nocase mount, opening foo.txt fails with ENOENT if the name on disk
+is Foo.TXT and the inode is not cached. It works once something else has
+loaded the inode, for example ls -l or an open with the exact name.
 
-If they are two files, "mv new.txt foo.txt" removes foo.txt and then
-fails because the index already has "the same" name. If they are hard
-links, "rm foo.txt" removes the $FILE_NAME attribute of foo.txt but the
-index entry of Foo.TXT. The entry that is left points to a name the inode
-no longer has.
+The directory index search ignores case and finds the entry.
+ntfs_read_mft() then compares the name given by the caller with the
+$FILE_NAME attributes again, but always case-sensitively, and returns
+ENOENT. The failed read also marks the volume dirty, so the next
+read-write mount without the force option is refused.
 
-Compare full on-disk keys with case again, as before nocase was added.
-For a lookup by name, search for the exact name first and ignore case
-only if there is none.
+Pass the upcase table to this comparison when nocase is set. System files
+are read by name before $UpCase is loaded. The table is only read for
+characters above 'z', which their names do not have, but a damaged volume
+could. Allocate the table zeroed.
 
-AI assistance: Claude Code (Claude Opus 5.6) found the bug and wrote the
-patch, the tests and this text. I reviewed it.
+AI assistance: Claude Code (Claude Opus 5.6) wrote the patch, the tests
+and this text. I reviewed it.
 
+Reported-by: sulamufor <sulamufor@proton.me>
+Closes: https://lore.kernel.org/r/b-QfpgeIM7Dlb6u4_o6qJhNO7ulaAq_u3NdHYuIPiRICddaT6UipUPJOH7p1W9o4OQStfgJzX2sn3uQYdkygel1cEM5QlXo4TnCdSbsEgsc=@proton.me
 Fixes: a3a956c78efa ("fs/ntfs3: Add option "nocase"")
 Signed-off-by: Eyüp Can Akman <eyupcanakman@gmail.com>
 ---
- fs/ntfs3/dir.c     | 6 +++++-
- fs/ntfs3/index.c   | 6 +++---
- fs/ntfs3/ntfs_fs.h | 5 +++++
- 3 files changed, 13 insertions(+), 4 deletions(-)
+ fs/ntfs3/inode.c | 3 ++-
+ fs/ntfs3/super.c | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/fs/ntfs3/dir.c b/fs/ntfs3/dir.c
-index 501fbdae7..bf00f91e8 100644
---- a/fs/ntfs3/dir.c
-+++ b/fs/ntfs3/dir.c
-@@ -305,7 +305,11 @@ struct inode *dir_search_flags(struct inode *dir, const struct cpu_str *uni,
- 		fnd = fnd_a;
- 	}
+diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
+index db065d59b..1f1fa108a 100644
+--- a/fs/ntfs3/inode.c
++++ b/fs/ntfs3/inode.c
+@@ -52,6 +52,7 @@ static int ntfs_read_mft(struct inode *inode, const struct cpu_str *name,
+ 	struct runs_tree *run;
+ 	struct timespec64 ts;
+ 	const __le16 *aname;
++	const u16 *upcase = sbi->options->nocase ? sbi->upcase : NULL;
  
--	err = indx_find(&ni->dir, ni, NULL, uni, 0, sbi, &diff, &e, fnd);
-+	err = indx_find(&ni->dir, ni, NULL, uni, INDEX_NAME_EXACT, sbi, &diff,
-+			&e, fnd);
-+	if (!err && diff && sbi->options->nocase)
-+		err = indx_find(&ni->dir, ni, NULL, uni, INDEX_NAME_NOCASE, sbi,
-+				&diff, &e, fnd);
+ 	inode->i_op = NULL;
+ 	/* Setup 'uid' and 'gid' */
+@@ -225,7 +226,7 @@ static int ntfs_read_mft(struct inode *inode, const struct cpu_str *name,
+ 		links += 1;
+ 		if (name && name->len == fname->name_len &&
+ 		    !ntfs_cmp_names_cpu(name, (struct le_str *)&fname->name_len,
+-					NULL, false))
++					upcase, false))
+ 			is_match = true;
  
- 	if (err)
- 		goto out;
-diff --git a/fs/ntfs3/index.c b/fs/ntfs3/index.c
-index 520e5a9ca..e09759ee3 100644
---- a/fs/ntfs3/index.c
-+++ b/fs/ntfs3/index.c
-@@ -27,7 +27,7 @@ static const struct INDEX_NAMES {
- /*
-  * cmp_fnames - Compare two names in index.
-  *
-- * if l1 != 0
-+ * if l1 > INDEX_NAME_NOCASE
-  *   Both names are little endian on-disk ATTR_FILE_NAME structs.
-  * else
-  *   key1 - cpu_str, key2 - ATTR_FILE_NAME
-@@ -48,8 +48,8 @@ static int cmp_fnames(const void *key1, size_t l1, const void *key2, size_t l2,
- 	if (l2 < fsize2)
- 		return -1;
+ 		goto next_attr;
+diff --git a/fs/ntfs3/super.c b/fs/ntfs3/super.c
+index 6eace0db7..c23aedf38 100644
+--- a/fs/ntfs3/super.c
++++ b/fs/ntfs3/super.c
+@@ -1927,7 +1927,7 @@ static int ntfs_init_fs_context(struct fs_context *fc)
+ 	if (!sbi)
+ 		goto free_opts;
  
--	both_case = f2->type != FILE_NAME_DOS && !sbi->options->nocase;
--	if (!l1) {
-+	both_case = f2->type != FILE_NAME_DOS && l1 != INDEX_NAME_NOCASE;
-+	if (l1 <= INDEX_NAME_NOCASE) {
- 		const struct le_str *s2 = (struct le_str *)&f2->name_len;
+-	sbi->upcase = kvmalloc(0x10000 * sizeof(short), GFP_KERNEL);
++	sbi->upcase = kvzalloc(0x10000 * sizeof(short), GFP_KERNEL);
+ 	if (!sbi->upcase)
+ 		goto free_sbi;
  
- 		/*
-diff --git a/fs/ntfs3/ntfs_fs.h b/fs/ntfs3/ntfs_fs.h
-index 4bedb6684..41545a21a 100644
---- a/fs/ntfs3/ntfs_fs.h
-+++ b/fs/ntfs3/ntfs_fs.h
-@@ -792,6 +792,11 @@ static inline int indx_read(struct ntfs_index *idx, struct ntfs_inode *ni,
- {
- 	return indx_read_ra(idx, ni, vbn, node, NULL);
- }
-+
-+/* KeyLen for a lookup by name, see cmp_fnames(). */
-+#define INDEX_NAME_EXACT	0
-+#define INDEX_NAME_NOCASE	1
-+
- int indx_find(struct ntfs_index *indx, struct ntfs_inode *dir,
- 	      const struct INDEX_ROOT *root, const void *Key, size_t KeyLen,
- 	      const void *param, int *diff, struct NTFS_DE **entry,
 -- 
 2.47.3
 
