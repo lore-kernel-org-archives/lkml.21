@@ -1,90 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798542211;
-	b=0iTABdKgDR6dq6T4l0Mcb1/dbZoX5HMQO09y3mzggQlxwNErqDAWwJOf7zyaz4OiTHjI
-	 2ZPCR71AnYVejXUw/cnprVFR2vrVq57CgehBn1F6B7xnrYsEzTj60rWLpgEYdodPw9uLR
-	 /W7wsS2WGLlsWmjdYqVmvnLJNFV4QXrZyjHSy5uWd68+1w8Gj6yUygzCgevQq/poeeJt2
-	 dyU5et2TUl72k8nQWUEca5fFAyr+GWIFPQLnDi5CkP6+zzQSBP5nrT2RNDW1z/6ID4hIR
-	 a4sVNwchyhkdBQlL+Ttkyqf5ZYsUQ+w1yqLFZsKEh1oP79RzWTa0SKHsv5xSqXJyjBQ==
+	t=1798542388;
+	b=Gftc4JksWj+K4IJ/QquolUhke559zV0WmmMlKwSCNEJ5OkdP78k4oBkzxfOprviXUuFu
+	 qHXWidoLD+NhdQp5hYHpRSgqnHvCu95Wq0TUgLS2CxaFXTnMTjC8DszqZkqO/S9GT2PjW
+	 EXjqvC0qizyKL0x8OxNhQ7mB4WWRRRlUhOVQGywcEVtsNJqW8rN7rLzB1CsjI1dPfiVnZ
+	 kKHPGhHm2nZa7eeylEiRgMGlpYx020SIA/AgUaHtjIxYnFHgSeTIXOWmfVwlZNHwa8SKl
+	 uYbYb9kjE58Tlz9oH9/XMQ9YidQpCpyYlMtn5gWCHToJPo1EtPjpqK7giCo47BLapvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798542211;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=a+NpFQk9xPQ2/v/So1HMZdN0dJyk7syosXf9VRRBRkA=;
-	b=QaG+DSOsAlICa2xgJXKQUYEz0Z53HKo/9+BgMAV2ba4UJKPQg7wREn5tGD91ueiaQCBD
-	 e2fxEFQ0PocRmww0mCnrr4QD8nezKS0TBJCUafDkLKsZ9g+SGnUEpBVMjX7P8wJP8pzRC
-	 diE7CDGC6eXIC6BwTo5ANe52weyjfbM5yg+SFO44W757g2NZ8fsnzzc/XkNd7g8z1ZS7K
-	 S/fMtWHe+orcOzq0Qv0CsS6vcyCLJq8vCmrmUMcmpGgHMPEBBf5U7jBMu3tnpVCQuNlLt
-	 JBuCbvzoZVJActvOiTIdJyKFFc/4ICa8D3Ozo4baPwHoObSAKPE536rlFrnpHBdP6uQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798542388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WktHvTFi/RXWOrikfyceJSbN/osAYuHAMCxCEKb1TxI=;
+	b=iOLveXR5JJSknv8X1Tc04qT0UoO1/S2/srvpKbnQgF8Z+EcCYuvpRRATXv8IaoGk6G4I
+	 5htNNbevvOog8otQSNzbMtQjyXdpqqBEz8YPokSSjBZb7N/emzycWKRyAzu3+y+K1CRgg
+	 XRO4DX+LwvxUDX2276AQWkiJTAn9lqmzvVrHM9x+EG7b7y3hSmB/LSmu9tuzdrmdy2UOo
+	 vFSvOCUWZ6OTgZu7HzQcIo0LeULB/9YXZcSIcqIfJJUC9UiliXuZovVK//h7a9Fcz2rwO
+	 UGHAD1ZGNJ3I6KYOwSmg+pQBW9dsC1qXdDsqMnjK92RN6XCImBBaYnDD22GovaCDxlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jonasjelonek.de;
-	spf=pass smtp.mailfrom=jonasjelonek.de;
-	dkim=pass header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=JAySJ4BU;
-	arc=none smtp.remote-ip=212.227.126.135
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWF31A2p;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB96606A684
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:03:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CB96606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jonasjelonek.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jonasjelonek.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04687606A330
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:06:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04687606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jonasjelonek.de header.i=jonas@jonasjelonek.de header.a=rsa-sha256 header.s=s1-ionos header.b=JAySJ4BU
-DKIM2-Signature:  i=1; m=1; t=1798542209;
- mf=PGpvbmFzQGpvbmFzamVsb25lay5kZT4=;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=jonasjelonek.de;
- s=s1-ionos:rsa-sha256:R1SfMwjAS5XF6p7B0s4dkLmufPyN
-   IqB+//Iwbfnin8YmuLT77LQz7+7QedY6/NEmBW92ybbbMmS+mgRF0rBnP0LcnWb3c/qWVjqann6
-   WCmoDDP2XUyCDivMGE2mm8a9zMT+Em1PEn4cLrYEjQlNeDbpb6gSD3z4kKjOV7zZuHLdmtPtDbS
-   NIs1oT8rnYvhTI3TS2GHqTo8ATYICmcw6BCThUPyiiZ5JYbyyxYMvxhJVYUIr0x6UiKfIE2djk7
-   ZV03GHTuCxwaQx6hqlDa0zP0gJ2/K6H1MEpAGWdfFbap1p+J9w4WWaRilm+kDpidYLaWF8WsZ1Q
-   6VrnE6klcS0HRg==;
-Message-Instance:  m=1;
- h=sha256:
-   UwB1A8ZVhD5Of4T1YJOD8J+ExYxTwy0mQ55Hmr/d1lI=:
-   RaSJosA0hXEyn3xPStSZfuVJaDJzBSx2o/N28jBUwPg=,
-  sha512:
-   iESHT897YGWay6max39q6DKK/xnA3s9Pjk2nmVrlz+G/1yUQMlU8cNr5bOaEV5UqeB54SivF4r9MXEzgYwsULQ==:
-   sV6N3x/LzSjvK4ZXM2jVzG3o2AyyJ4Qjf9J6PmDCcCLkZCX3Gvo2vS9h5UhAdCYUSL3Iga8Wq6ch+Bx7ZJghnA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jonasjelonek.de;
-	s=s1-ionos; t=1798542165; x=1799146965; i=jonas@jonasjelonek.de;
-	bh=a+NpFQk9xPQ2/v/So1HMZdN0dJyk7syosXf9VRRBRkA=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=JAySJ4BUXWltHUHySQYl6mVuojpWP9sQrCrGrSBwbto0K5zN9U7Xzwfsn5Qitr2c
-	 7oGX09k4pPGAu/dEAuMz/10NvIXs43PJ1AXbs50V/+PcVTXfzfTPamr/iv4PIURYK
-	 yrrepiw4m2zmiR9UEmD2HC91MNkpLxJ/ME3ahG8/0byoLjhEWa9djxyp/ookNcEKL
-	 uvEYjo0PnrIhlaNKUfaRGkYwcUJGmmhgM0oAp9pu9OwWyNctVm1NEr69vj/i1Lp6M
-	 VLfabJVK6bTagoHjKOdpA1DuUJOQRaYji/InHBPiJPCtutyDexZBGB0C2HZApJYsg
-	 QCiKDHq2ghG4m2yrMg==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue011
- [213.165.67.97]) with ESMTPSA (Nemesis) id 1MJmX3-1y26A80rd3-00IWHA; Tue, 29
- Dec 2026 12:02:45 +0100
-From: Jonas Jelonek <jonas@jonasjelonek.de>
-To: Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: linux-i2c@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Rustam Adilov <adilov@tutamail.com>,
-	Jonas Jelonek <jonas@jonasjelonek.de>
-Subject: [PATCH v4 5/9] i2c: rtl9300: extract adapter registration helper
-Date: Tue, 29 Dec 2026 11:02:24 +0000
-Message-ID: <20261229110228.3051048-6-jonas@jonasjelonek.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229110228.3051048-1-jonas@jonasjelonek.de>
-References: <20261229110228.3051048-1-jonas@jonasjelonek.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sWF31A2p
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c566eb60272so956640266b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:06:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798542386; x=1799147186; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WktHvTFi/RXWOrikfyceJSbN/osAYuHAMCxCEKb1TxI=;
+        b=sWF31A2p2vTJS7QrCnldbSet+G6C7vhq2qpCPS+R+W0tIMNq8PbbKiuqGxlCctnCwp
+         rD9LGm6YEtLZA1Yb8j6NU/cwihoHnufVMNIa3hDQB6ssRHY/+2lW7mhlVvOTgTxcKVpW
+         /MPdmfYJkwIjpLVhk4M9H1kF91L8rHfi04KXrC1/L2aNQOAYHsQjyvR6ll0DWBL1fWL5
+         jVtEAooA71lXVIVW5wJFRd4ZAOCTaMnlAHe3/cNoTynHC8dJ7/nhVrxJ/2wW89EewyUT
+         FwhOckdCNDByl3aD0V0nv/scdFq6tt/7RUT6QZLgAwz4fpDaruocDF1g+aeX/wFHCenJ
+         9oYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798542386; x=1799147186;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WktHvTFi/RXWOrikfyceJSbN/osAYuHAMCxCEKb1TxI=;
+        b=DvdGSx+LyxMbsCXBTCTV6jsRoZejmq+r5aoUSIFD+Mz+8oIPi1clctGeNt7sAWihnt
+         H21WEOrrJrW8u3SlS8WtedfaPtJeDLnCKkYT/jVQ4rnFOskkqS28twhA+92VRez4xuow
+         47NP0+Y1b/nLG4v0HohA/qeZsWHBPDTT5XepblOwBfOQi+WCVLMpR5nyuLrMhq7atzz+
+         vA8SFKefWWoCoD1T0w/7jhB71q/4kjZO+S9qjinnqnzhadWTVW+EArRmwTwssIoZW3at
+         bVm8wt6sR9Zxt4g+VfHH8LUD7FUCnWym+2lf1/dFfygAcMM+Wmsile2jHfm5mtYvaEbg
+         osYw==
+X-Forwarded-Encrypted: i=1; AL+hErFBeJg8QqgytzVkhjGV8R0xeC8k47uEwVNsFnhtBohEwZPOHhz0VHsix0S4mjm2qvrtu5b1/9x4X6WS4XQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnti+TmkKKwRMFpKBs27J1ko650SIuNXER8/Oex9CR4j0QcK+S
+	CjAfF7hVNQWZJ1VVicdLGYYZw/JEQ6iou6+Qt/Wfz8/Wc26qkJPXqjuo
+X-Gm-Gg: AZFdTZfMQommibPI0xeRuv3esIyY/buCZ/0U17mko2CV3tJQshLol5ikyVhzV9dj805
+	r9cHbiRTg+OSrKnpKnqvjumeasPE0x1cRfogAA+4ML+jGyXQ4SXJ+vMJ7gLWzt4FU798zF8Nvqi
+	DYMLfpisEGWaq+taS28o/RO/2BAqICHT/N9t2Z8WbaWsLNUH4SKaLbsw6Fe/Umn00xHD2a32HQ5
+	wj6lUf4pv8n4sFiBIcE1jARZMgQo7/ExiE8fXDrJOdBFAY/NcnJBYoXg6z9k7NXaWZRQEPPJU51
+	6jYTzoJ27rC2fi7peCSLeIkQsZALwZF7DcPWAuHCRcJpivfVBW/ZuEpsdr+vJfakImlawO8+EFZ
+	EkVYyO3BnPvCjHtVm+4ccutjJTXHS+iXyHN4QIwPleecJnQFGg+isaZJ4WcMQfu1c6DQpzD/2nR
+	CDMXLnu80zWRsrKPLgGYJFQASVsn2NRLRBIOhk7apS27vTfmnJP1vIS/G+Otb4KqDtsWfg1uWha
+	aqR7dRMrpmojbLPWjbiGQMFEltYaUvKf6gAoGCtkpcGup0GN54WT4TMMxVcWlKqhsWE7zl7StzW
+	VxLu9Jhw05i7RZIUa5V8MocHAcIkN4X/tFNAUoncfqf5Iwj/EOJptUUugpfBGR/3S6FgSu/7Oc5
+	B
+X-Received: by 2002:a17:906:c141:b0:c50:79a1:2a9f with SMTP id a640c23a62f3a-c59ea82c134mr1393857166b.38.1798542386141;
+        Tue, 29 Dec 2026 03:06:26 -0800 (PST)
+Received: from kordpc.lan ([80.248.138.39])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cc84csm852786366b.27.2026.12.29.03.06.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 03:06:25 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: Jonas Gorski <jonas.gorski@gmail.com>
+Cc: netdev@vger.kernel.org,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] net: dsa: b53: enable assisted learning on the CPU port
+Date: Tue, 29 Dec 2026 12:06:23 +0100
+Message-ID: <20261229110623.660447-1-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <CAOiHx=ngwdu6G9fPw_t9ihsaT2q5fvC0tBTH0MQ3NJyW8500Hg@mail.gmail.com>
+References: <CAOiHx=ngwdu6G9fPw_t9ihsaT2q5fvC0tBTH0MQ3NJyW8500Hg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,161 +107,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:MUr+rbX9jvn8rZbYzpxJQuQFvGyjcI8747m4UhBytl/aKp0wBfO
- RuD5dyTssfS6oAxKRaqfoa0Y/5NK3hsEYzomysQypvtscT3tszAK+Lw781X+D1MBlMvaQ8i
- bweccAA1QcOd1Ezyfc7IcDWUGRBITt3ETmDMWNMfBozOyn/Vcx4LomRyaaZDHwRuSyaf0PP
- e39zKN2HJR3ds15jqD6Ew==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:TjvTHzA5uwc=;m88l5R2Z6OjhukvWsPdegiBaRom
- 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
+Content-Transfer-Encoding: 8bit
 
-Adapter setup is embedded in the SDA-channel loop, tying reusable clock
-and adapter initialization to the legacy topology. Support for a new
-family requires registering buses backed by different controller
-contexts.
+> Nitpick: sending frames with opcode 1 is unrelated, as they only
+> ingress on the CPU port, so the CPU port wouldn't be valid forwarding
+> destination anyway.
 
-Extract adapter registration so controller discovery and setup can evolve
-without duplicating bus initialization. Keep existing DT enumeration and
-clock behavior unchanged.
+Thanks for the review. I'll drop that part in v3. I meant learning
+there, not forwarding: I had cleared the bit of the CPU port in the
+Disable Learning register of the BCM4908 by hand, and it still flooded
+the frames for a station behind the CPU port. Florian explained the
+opcode in 2020:
+https://lore.kernel.org/netdev/6a86a756-51c8-51a1-b782-5dee7baf9b77@gmail.com/
 
-Signed-off-by: Jonas Jelonek <jonas@jonasjelonek.de>
-=2D--
- drivers/i2c/busses/i2c-rtl9300.c | 56 +++++++++++++++++++-------------
- 1 file changed, 33 insertions(+), 23 deletions(-)
+> It's not that the switch can't learn, but we explicitly disable
+> learning when b53_setup_port() is called for the CPU port(s) (as you
+> wrote in the commit message).
 
-diff --git a/drivers/i2c/busses/i2c-rtl9300.c b/drivers/i2c/busses/i2c-rtl=
-9300.c
-index 0eabbe434185..f075e9b687ad 100644
-=2D-- a/drivers/i2c/busses/i2c-rtl9300.c
-+++ b/drivers/i2c/busses/i2c-rtl9300.c
-@@ -465,13 +465,43 @@ static int rtl9607_i2c_init(struct rtl9300_i2c *i2c)
- 	return regmap_field_write(i2c->fields[F_EXT_SCK_5MS], 1);
- }
-=20
-+static int rtl9300_i2c_add_adapter(struct rtl9300_i2c *i2c,
-+				   struct rtl9300_i2c_chan *chan,
-+				   struct device_node *node, u32 sda_num)
-+{
-+	const struct rtl9300_i2c_drv_data *drv_data =3D device_get_match_data(i2=
-c->dev);
-+	struct i2c_adapter *adap =3D &chan->adap;
-+	struct device *dev =3D i2c->dev;
-+	u32 clock_freq;
-+	int ret;
-+
-+	ret =3D of_property_read_u32(node, "clock-frequency", &clock_freq);
-+	if (ret)
-+		clock_freq =3D I2C_MAX_STANDARD_MODE_FREQ;
-+
-+	chan->sda_num =3D sda_num;
-+	chan->i2c =3D i2c;
-+	drv_data->config_clock(clock_freq, chan);
-+
-+	adap->owner =3D THIS_MODULE;
-+	adap->algo =3D &rtl9300_i2c_algo;
-+	adap->quirks =3D &rtl9300_i2c_quirks;
-+	adap->retries =3D 3;
-+	adap->dev.parent =3D dev;
-+	i2c_set_adapdata(adap, chan);
-+	adap->dev.of_node =3D node;
-+	snprintf(adap->name, sizeof(adap->name), "%s SDA%d\n", dev_name(dev), sd=
-a_num);
-+
-+	return devm_i2c_add_adapter(dev, adap);
-+}
-+
- static int rtl9300_i2c_probe(struct platform_device *pdev)
- {
- 	struct device *dev =3D &pdev->dev;
- 	struct rtl9300_i2c *i2c;
- 	const struct rtl9300_i2c_drv_data *drv_data;
- 	struct reg_field fields[F_NUM_FIELDS];
--	u32 clock_freq, scl_num, sda_num;
-+	u32 scl_num, sda_num;
- 	int ret, i =3D 0;
-=20
- 	i2c =3D devm_kzalloc_obj(dev, *i2c);
-@@ -529,35 +559,15 @@ static int rtl9300_i2c_probe(struct platform_device =
-*pdev)
- 	i =3D 0;
- 	for_each_available_child_of_node_scoped(dev->of_node, child) {
- 		struct rtl9300_i2c_chan *chan =3D &i2c->chans[i];
--		struct i2c_adapter *adap =3D &chan->adap;
-=20
- 		ret =3D of_property_read_u32(child, "reg", &sda_num);
- 		if (ret)
- 			return ret;
-=20
--		ret =3D of_property_read_u32(child, "clock-frequency", &clock_freq);
--		if (ret)
--			clock_freq =3D I2C_MAX_STANDARD_MODE_FREQ;
--
--		chan->sda_num =3D sda_num;
--		chan->i2c =3D i2c;
--
--		drv_data->config_clock(clock_freq, chan);
--
--		adap =3D &i2c->chans[i].adap;
--		adap->owner =3D THIS_MODULE;
--		adap->algo =3D &rtl9300_i2c_algo;
--		adap->quirks =3D &rtl9300_i2c_quirks;
--		adap->retries =3D 3;
--		adap->dev.parent =3D dev;
--		i2c_set_adapdata(adap, chan);
--		adap->dev.of_node =3D child;
--		snprintf(adap->name, sizeof(adap->name), "%s SDA%d\n", dev_name(dev), s=
-da_num);
--		i++;
--
--		ret =3D devm_i2c_add_adapter(dev, adap);
-+		ret =3D rtl9300_i2c_add_adapter(i2c, chan, child, sda_num);
- 		if (ret)
- 			return ret;
-+		i++;
- 	}
-=20
- 	return 0;
-=2D-=20
-2.53.0
+You're right, I'll fix the comment.
 
+> Neither BCM5325 nor BCM5365 support disabling learning, so their CPU
+> port is learning and thus they don't need this.
+
+I'll leave both out in v3. I don't have either of them, though. If you
+do, could you test v3 there, with a station that moves from a LAN port
+to a bridge port outside the switch? I'd like to wait for your Tested-by
+before the patch goes in.
+
+b53_port_set_learning() and b53_br_flags_pre() skip only the BCM5325
+today. Should they skip the BCM5365, too? I can send a separate patch
+for that.
+
+Kordian
