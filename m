@@ -1,73 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798539666;
-	b=Bem8Cu8t0OEPcCoOurNYpprzyw4Xl5HRv8+qi0/t5z3nzC9lxePLjSm2XhoKU44GkUYy
-	 p1u5QUjRsL30WTsjMUENwUo3Xz/0illma3F3qt417KuwocPxbRb3AbwJnXpE9Hb+fbeVK
-	 MxHcCH2UtEOXCgsa3TWklX3HaKD5EfHN90zkUzT97dg2xPgpNwiY9z7L4sev3NGJmmwvp
-	 Bf5I1jJ5g8xQsKD3IEH5nQv+JLtzHmQKwTzIjCSDSvl+XoQNTLv2bwb9JvJvrITCiUkFh
-	 BlO+eET4n/e7SH2xxlxSeL+ZK1sm2mfqS5Mhh9uHqYA23LGDVVRNbkYgOl45rAmMemA==
+	t=1798539788;
+	b=mP0S4gbCQuTqwL6ymMqsRHEWqkYdlWPzNzRey7uvoIQy9UPSBFEfUaIQhMHGE8wB/+sO
+	 ebYyo8I/qegyRdsC59KZenbgVnM8z1XZyYU8rhvOdmdN8It6sCrtbyOCEZLlqEZYY16ZW
+	 5LJJVV8yjhhoXOsiNt7nWmHta3S6ILwGCA4CyBPaUZ9teOh1tiTFr1I9Kvjp0BS9p7U/a
+	 FnzoaBOFJG+utV/t7R0AehREqt9/VOuylahvgbuH39bplPQEdxBSKjBFVwf3Ng6EzWlYx
+	 RvRZVnlIQsJuPtoUwOYb000lDspYO8xXlVUtI/DtLPo9bHnmGRl1Y45WVTOkeH+OZhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798539666;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=ThmRWOBXOgRixr+ounxONWAl9GXapWWe1ijgLRixLqA=;
-	b=Qm8UUWsEbjjs9fHNdwR8VsEGkinMi3FgUGjzqu2Db7DGY1udOrIHTgNsIRXNkfVoy3+m
-	 RiryNgQwt/jVMVCcw/fAfeAUWH/2WlfHEdwR5GzHijQKIr+6r3FZXmESn6AFWl3+sh2j1
-	 0vre5BQXj/srqih1C9MHdV4g84E0nNaPg+Ick+//02jc0pZ4n3gblHq7G1ZLrCssHfEHg
-	 kb4T8yykL+GV4BjcuLpmTOi202MIw7ssGno9sIc1umx0zTgZ37JQFpm/y83rWOsnI0OhF
-	 TIb0D+qWU273MtPxmivuin60x8hZ23F6tBvGtHiuwV3BhUDBaDj2D5vsT3SYqYGxB7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798539788;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=ymXo1eyDwvmAk5nw4C+7ao2MfNnCTvqsnBD12k16LJM=;
+	b=I43xlPHgMl9Yz9D/4QU5u5TGU6WgcoqxgUaKqbAtibrzSm3gkPiScFTLbhjhECDpI/Sv
+	 Bz+aMKZ8SrVIXvOQe5gNa3fyiodt10ht5LzH2LfKND9WRpOQymdFPGN4k3JpgC43pM+oF
+	 eO9LxEf+0A/zg/haukLXZlvXFHAWpOmAR9mpr5iW9RTdayghwOeVc3s5Z9YBxVG23nkr1
+	 boI0ljHXNL4mGW90WccIinQjbes7hzHIrQMZp7jgSS+AeQFr5ba1S2yxj2BeSTg5Q8pDP
+	 FU61jz6irrPcQ/dGi8YGwl45QzEcb5KbjgEyqR+KWI9u/g4h2OpW2/BAQ+5HsCriWBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=y1yzr4PU;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gPxUEEjr;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B11F7606A335;
-	Tue, 29 Dec 2026 10:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B11F7606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EEC606A31F;
+	Tue, 29 Dec 2026 10:23:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2EEC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=y1yzr4PU
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 1C7A34E41B25;
-	Tue, 29 Dec 2026 10:21:04 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E3AAF60772;
-	Tue, 29 Dec 2026 10:21:03 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9280911550051;
-	Tue, 29 Dec 2026 11:20:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798539662; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=ThmRWOBXOgRixr+ounxONWAl9GXapWWe1ijgLRixLqA=;
-	b=y1yzr4PUNAI48jATAIcg8UsnPP+b9ppHyh8UKWaNbZbGNZ9PzkkDV+VNQfb2arKM2wgrFt
-	6GvW0bGJ0qR+rVdkD0LJYvvUaAeKujzYu18jL7lPRcsc4/Zn65cKslAXieBPEXDCtQhVWp
-	Pw05Hr73de/+mOprllBnniqnlF2mV13XM2hY9SEO/uy2cDa8UQ3TmJT2FaPs4+So/oI3+P
-	4oosaXxEzaOfhxaNQ46MtLpJjPZHgjF3zbZnNz9xv6NW04hLNI+NoQuroP1FsEmkmMkgu/
-	cLrZTr7Xj3MLZmHv2gNljz4vwuCr73eSfo+0WXCHc1iafrOif19UU3xyQs0T/Q==
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Russell King <linux@armlinux.org.uk>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Nhat Tran <nhat.tranminhk2@gmail.com>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Hans Verkuil <hverkuil@kernel.org>, Linus Walleij <linusw@kernel.org>, 
- dri-devel@lists.freedesktop.org, linux-gpio@vger.kernel.org, 
- linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261120150004.64033-1-nhat.tranminhk2@gmail.com>
-References: <20261120150004.64033-1-nhat.tranminhk2@gmail.com>
-Subject: Re: [PATCH] drm/bridge: tda998x: Fix CEC calibration with lazy IRQ
- disable
-Message-Id: <179853965539.100768.2702961722540189133.b4-ty@b4>
-Date: Tue, 29 Dec 2026 11:20:55 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gPxUEEjr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798539788; x=1830075788;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ymXo1eyDwvmAk5nw4C+7ao2MfNnCTvqsnBD12k16LJM=;
+  b=gPxUEEjr2ozVzd4KbLog1q+9kKtNEwddnVdgS0fXzP0D2bP8BzPneokN
+   mEOJhWXOTiqjuTvZzJVf54LsK+iJpWzAJEZnQfH9pn42bEJqXmcwEGyGf
+   2q6uwDXE9cUXkqT8LxsXlvOwPaNCPZQQbAExJ8d7Z9lQi7P42fQl/ipiH
+   7Vbw63Wk17lr/g/yEL0BjKRlQQIgxzHnf2I3SowqyTisI3yhDHC84MYUO
+   s2b5HJQlKYjMpjXkNkVZrbw5XdER//JyK0v6Pw8IJgMml1XEIgZ5IDyBn
+   S34PyjyyH7MehhTUD9A3dmli0B+JO7XEzq+i8VXl8YWgUxWvqVJPJe2st
+   A==;
+X-CSE-ConnectionGUID: 0xXWyHg3QpGDGZt+YAUlLA==
+X-CSE-MsgGUID: hRj8VUWtS6+z1mrMAKprZQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7472881"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7472881"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:23:07 -0800
+X-CSE-ConnectionGUID: M/2TKQaXQX+onY6fDO/xrQ==
+X-CSE-MsgGUID: 81nOBYy7Q4CqTsuUk9PHog==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="20760482"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:23:05 -0800
+Date: Tue, 29 Dec 2026 12:23:03 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Hyeonseok Seong <gustjr7297@gmail.com>
+Cc: vkoul@kernel.org, Frank.Li@kernel.org, djbw@kernel.org,
+	dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] dmaengine: dmatest: Fix rate calculation for long
+ runtimes
+Message-ID: <azOKB_Xdm5_vFCIp@ashevche-desk.local>
+References: <20261224075123.546994-1-gustjr7297@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,37 +79,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261224075123.546994-1-gustjr7297@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-
-On Fri, 20 Nov 2026 22:00:04 +0700, Nhat Tran wrote:
-> The CEC oscillator calibration pulses the TDA998x interrupt line low for
-> 10ms through the "nxp,calib" GPIO. Before driving the line,
-> tda998x_cec_calibration() calls disable_irq() so that gpiolib allows the
-> GPIO, which is also used as an interrupt, to be switched to an output.
+On Thu, Dec 24, 2026 at 07:51:23AM +0000, Hyeonseok Seong wrote:
+> When runtime exceeds UINT_MAX microseconds, dmatest_persec()
+> halves the runtime while doubling the numerator, inflating the
+> calculated rate by approximately a factor of four per iteration.
 > 
-> gpiolib only allows that once the interrupt is actually disabled at the
-> GPIO controller. Since commit a8173820f441 ("gpio: gpiolib: Allow GPIO
-> IRQs to lazy disable"), disable_irq() is lazy on GPIO controllers that
-> do not implement .irq_disable, such as gpio-omap: the line is not masked
-> and gpiolib still considers the interrupt enabled. The direction change
-> is refused and the calibration pulse is never generated. On a
-> BeagleBone Black this happens on every boot:
+> For example, 4300000 tests over 4300000000 microseconds are
+> reported as 4000 IOPS instead of 1000 IOPS.
 > 
-> [...]
+> Remove the scaling loop and use div64_u64() with the original
+> 64-bit runtime. The fixed-point numerator fits in u64 for all
+> possible unsigned int values.
+> 
+> The calculation is performed only when reporting the test
+> summary, rather than for each DMA transfer.
 
-Applied, thanks!
+> Verified the arithmetic with 14 userspace test cases and
+> compiled dmatest.o for both arm64 and arm. No DMA hardware
+> runtime testing was performed.
 
-[1/1] drm/bridge: tda998x: Fix CEC calibration with lazy IRQ disable
-      commit: 02f79240cc07b436ce79e352ccbfdf80eb0396c3
+This paragraph should go to the comment block after the '---' line below.
 
-Best regards,
+> Fixes: 86727443a04f ("dmatest: add basic performance metrics")
+> Signed-off-by: Hyeonseok Seong <gustjr7297@gmail.com>
+> ---
+> Changes in v2:
+> - Remove the blank line between the Fixes and Signed-off-by tags.
+> - Move the math64.h inclusion before module.h.
+> - Rebuild dmatest.o for both arm64 and arm.
+> 
+> v1: https://lore.kernel.org/r/20261222165213.534173-1-gustjr7297@gmail.com/
+
+With the above small change made,
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+
 -- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+With Best Regards,
+Andy Shevchenko
 
 
