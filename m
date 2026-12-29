@@ -1,86 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798516861;
-	b=X2Mnm97a7EzFdqTXp1tB9gLahzNc/Jr2k/ppgBzqOsTuoFtsvLvFwHeGGSK9tBFJab2T
-	 y33DXPrNUrXsDoZ5JXLKC9yKiDnfcjVpF4cCPSuJbM57UhCU5dQCTWHyDSsyANh0SHLtN
-	 x/UDgPrBpNx3wdFsxYvwrQv4Vr7AM4oaZPsktAfI6XR13EoNaV5Qx4ytQD3/Ai38vUDwa
-	 fvQ4vmguXlMr0lhdNxLcKjfnY2TiEXnMxIpQP+w+qowQgY21PEgVci9M1Q4KYJ/lHuUgW
-	 Dee8fJTJB21PU69TRJdhj2cYKvoAU6u+r1yd0iTJiIWW7+h0eX8gsZbMAqskzLKGLJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516861;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=2dNdWRl3zQxbRTUmd/G2VNRJRnDC1IZ31mjnSbvYmB8=;
-	b=09Y4o+OKl61R6mk5yBsuxP3TeRkY7ZcweNiMn/z13D3yAtC631jkJjZuvL+xgHnsB0Hm
-	 Jt+BL8M8dkWDBUVsETY3hkaRIoiNK2BeimjtUVo7OUHtIawqzjwYWn2mhRH8Vg9eqp3z4
-	 pKc/VgegGxO7mvdQnUHpHKmANHfp1FO51sGWFCBV1xOBHI8PJuQx9GO7we3hpSbpryfeY
-	 Dkcu3JC7TeTyvivl5qDyeG5PK9qk9aedCP5qIjUXECp2QUtODI8Gg689QHT25Vxvxyuhj
-	 C7iwj4CJA2CUGPNVvKVhgUNhUuJfxYALXFuGAMnKuiKwp8TwmJPyagtY8nTGDTzjWBw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnsV1rTP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798516884;
+	b=ipml9Di59ZJWmN8DilSm5CqlW0jHskVM9Hojq7oNaVp20fNV2giRA5AWqmIs2W3e2e2X
+	 g32qT7Hv9dTMDZAPVjSC2R8lAh0SUnwa1hzIpip7DPc6AnASsO/MVRtnKgQZSITQapBx0
+	 eimJPweSU2pPbjX5MHj8zM0afBSgyn7tvqoyzcx8y3+/Ii4iF6wqTtZwZ+9O4V2yGcoZF
+	 wq1zJmeYksDW1xLCYTO1Lskhpk4RKNs3yIyXlQeAQaxeageFWnlkm4t5nOVsSAyY5pTKe
+	 cLquJgvUwqUrHeKpGx+E+MKgXURlIdR8Fmkp0xtMYamm/LfrYwYHBIBt3UFDVURsEfA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516884;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=BggUS6tBcsXSk+U9QCuazuv8K1nglrWrUqzZ0I8oCgw=;
+	b=L3Br5VtFb2PGNvcMYID8pOiGowJpPaFdvVBZnOqE/6kR9tOqh3F8qr9zQ4D9fxIDWvU1
+	 dTIxItst9Voi0oEKNSvQbMv2AMTxbg4Dy/eaY6oa/LjYqTv6RB8U9imZLUDFDZUacxojy
+	 qMDTPLOyRGcArexl5QrTIg8o7CXccfiyQ3/cQwTLojbB/i9MN3SYatv34sc5RbZcfPhVC
+	 Lm25N6DpkfC3PeTQCO3eXXz8WkbUZAwJkzpvpiXU/TYw9/RhKa1q2JUSzcwGKvVS7+xy8
+	 h9KiARdV8k4sF6QFHQmuVWeNTb9ic2ji+ULmJzYtZejIpDMyuyoYkc4ItulzvcujNiw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=aHX7I6lu;
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F595606A31F;
-	Tue, 29 Dec 2026 04:01:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B49606A31F;
+	Tue, 29 Dec 2026 04:01:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B49606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnsV1rTP
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798516861;
-	b=ErLXx+F2uHn1/s0Z20b/kZsFMMjGCecXVg+PXy4fIMajQSgV4VNuHASlF+QOhIXsYxZv
-	 dgAKyJEVQPmn7Fgc+Sb6rRDB8HHqfMtzAThfwe2ARXiIeroA+gO0h7QdbhpKAX9r6Ys9C
-	 E4klHBu0kGhTxfrxcQCOufH7tago3Dssj/U31B6kugVNyq7OILfgMPqPe0QwF+pxWL9ku
-	 AUKwqSN/raSy0Gf4ZiOvS+ZFzOkW05x5TuwEl/pTH+as7vj8aXhr9vjWvnpgoY7jkY19j
-	 zZ7Q1UGRz11b0tjeiuN40Ezx2zRVWu8iqqE7anuv5rRpCITSnjm7ioO4g6B/ChjOACA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798516861;
-	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=2dNdWRl3zQxbRTUmd/G2VNRJRnDC1IZ31mjnSbvYmB8=;
-	b=NjssPIdVq1zgUubEiBiaCmVDFmuV92ToEtJI2+4Q2Xdtj9qz/5O9Ezyhf2TkqvBr+5CH
-	 XEUQLwT+Msh9qFDv8eOY40nasNcA6ZUIcysaiokr2cVmYMdByHeuxLGtZP0mhPScFYZkS
-	 wWFAZCwA/MuQ2NZfhUsfipyHv4AGk2VfSIijBLi+5uY28Ak4DuXVgfwvP1DGVb/JhGPNA
-	 1jfQHzFaffdpsDwRfZ97CpB2YIISywAbQCCfbnwHLTYGetJyoBbuh9MIYok/NIACgBTeD
-	 tb9Yx2MVFHpNR79FxLWVDbM3mtKpOxkgdrirUxkbkrbRKfXQAOIa4qRCjML1M9Iex7g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2794F1F000D9;
-	Tue, 29 Dec 2026 04:01:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798516860;
-	bh=2dNdWRl3zQxbRTUmd/G2VNRJRnDC1IZ31mjnSbvYmB8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=EnsV1rTPz0dM6Cg12dLH6FXWDf4m9Frt++TA0Q1090L9nOlEu5bB9Wr4+7F9M/vQW
-	 D7A5oWB3JNuwVHDKBuD6iyfDpRq3+hr04yLcxuJNMP77GG7Ypu1yqo2OS1esGMVW7f
-	 GSDC53JUF1IP2fCee8SFwoWgjeWvHuh6B7/9pt3BHyFmnL1k3kRr54iZbQNDQ7hNux
-	 J1iWDVr28lTqJBKoAeE5bBzYDQu35s4Nl5tVUUh91GacIw6rZuvsddikUXd/D+f98Z
-	 u11R87FJTscZVnlPXPpK59NaY/p1rYGjsizhScYYvV3LJDh3SegEOxAC7hhIREciJd
-	 SmU6nKb3zcoMQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7CD0C5853E;
-	Tue, 29 Dec 2026 04:00:59 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Date: Tue, 29 Dec 2026 11:56:54 +0800
-Subject: [PATCH v2] SUNRPC: protect svcsock socket callbacks with RCU
-To: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>
-Cc: NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
- linux-nfs@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Message-ID: <179851685818.406.5988451803327213506.sunrpc-svcsock-rcu-v2@b4>
-X-Mailer: b4 0.16.0
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=aHX7I6lu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798516877; bh=BggUS6tBcsXSk+U9QCuazuv8K1nglrWrUqzZ0I8oCgw=;
+	h=From:To:Cc:Subject:Date;
+	b=aHX7I6lui95RQUig3ia6e0K90QP3CSYwqe/wEI1U8fO/2Y4aV+03AZbFe0ZYBKFY5
+	 KA3/6Pr6LjyoJCDjfDUcELOi/OrCJ/ANje7YhaFJyY5IlPXb9lYhQVYcZDMYJypNrE
+	 KOTv7wU+auxjJ2Mmy2ifq55CJIgzd2bXen4sczvw=
+Received: from GuYanjiao-PC ([120.227.56.236])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id EF589CFF; Tue, 29 Dec 2026 11:59:53 +0800
+X-QQ-mid: xmsmtpt1798516793to4kl2zob
+Message-ID: <tencent_622924BFE7BA48AB3E47DEC6CDAE4A794607@qq.com>
+X-QQ-XMAILINFO: MllZffuBkEb5vtli9vL+mZgGs271p/rc5JLYT3DO8BJfbVpa4Prm/RYZKKeLNW
+	 0S8xVGGrSxgBC8Snwf6ZKgzcE0jygYzo9IbPEtAf4qVOTFY42v6LgtROwIAhFfs5QzsRKxiZVxTV
+	 zn4QO9SvoZO3DpWbjZU2+ovWDYkp4VSFMU9PVv0i//32gMC08NkyITasmSMhJh9P5ulRaL4Q+5/1
+	 unuY8hWfzDiX0QBtZ0a9StwrhCFV4Ox/mwA/Vvq4cjTz42AX3EeDObaJMcnF8gjlH+MYdDfjL9zR
+	 h902XFWzqiO0qRz9tqDwtGpo5H3X5n6ay0ftQ2WxHOkRQgopeyR2EmyNTJ2u1HRVxx0+9g2NjmSZ
+	 DZvVURSVtte4UMBkSFH0gJ9us/sM2+FjFnHP03CIytRKc2/9lpZeNDw36GMqhb7LWi+Pt89mAe8H
+	 m77Cv7NocTXGKTkoSh9RdqgmKb4aA79CSfJ4x3rupDC5aKL/KK9YbkSf6+NYtOCTIw0zTfKsY/df
+	 N42SjUt8LXN/wLEJBKiVucACiw45rODkMOoH/6qSql25i57u0dZq4GagCqon93zS9fAyNFKMGDmn
+	 amtTCCrn014sOAswfDP45zgJ0800nXyNfKaZtvlve6eMvESDau1RxI/D9kGNHhsYa7j7C1umbJHq
+	 8t1yS1AApe7lIUl22BHjxlorRR8PNSUIO3/jIM7ZOXVbamxvXHFKj1nU27yfxbiob2rgzcD8Ppac
+	 6lWIEXx1qPFr7F+ufx8xhNTUgkYqMxZkv47ARr8Ta1ac2kFUlx9D2Ztu30lO45nHr4gKN9ij6N/4
+	 eZKIn75xygsm88r3A6u9pq9N4AnYfpOlKqWJXeN3U7NRv0INSdTn5h8jHYmj/kWAA8cMsdTJY22z
+	 EIWwTbpcbDtWwEyO3PWlealoNJp0jdp01Twfc6cl1J6/c9WBgifWhqRKYCBJK9Vk18LOgGd8GIKK
+	 S1q4E7RBpJ65cOvdOXTpkL6InAIUfWkg92Re7p1Gw8G6B9zoOGTknIgVaJsAyrUgTFmJmDjR//6C
+	 ob9GgXgG3lXEfdTIvitL/eFPsOOJDuESDiVEGRdEvJm5NYla55uuCTCrKKzwbt1efd9sxvag1LN/
+	 VcDAP0
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: GuXin <2980440969@qq.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	GuXin <2980440969@qq.com>
+Subject: [PATCH 1/2] media: i2c: ov8856: Preserve configured mbus code in get_fmt
+Date: Tue, 29 Dec 2026 11:59:50 +0800
+X-OQ-MSGID: <20261229035951.1587-1-2980440969@qq.com>
+X-Mailer: git-send-email 2.56.0.windows.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,305 +79,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798516858; l=10614;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=xc3sTIX0woc18hCHO2xYqoJU3MjnXRHliDskEGLrd4w=;
- b=mIEkjssgOi766Ht+4u4wPSca7bZ4eqMQGWe8TamVtIH8AMB6rzxWZAo60wnAEkaoMLvLzktrO
- AQ4b78qkfT3AW0yIrNc8ULRb38jmk0WeYZHELgvlBDpYnqm+KJJ3UZA
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+When userspace (such as libcamera) configures the OV8856 subdev with a
+non-default media bus format (e.g. MEDIA_BUS_FMT_SBGGR10_1X10 in 2-lane
+mode, where mode->default_mbus_index is SGRBG10_1X10), subsequent link
+validation during media_pipeline_start() invokes ov8856_get_format()
+with a zero-initialized v4l2_subdev_format (fmt->format.code == 0).
 
-svc_sock_detach() restores the original socket callbacks and clears
-sk->sk_user_data under lock_sock(sk), assuming this prevents callbacks
-from accessing the struct svc_sock before svc_sock_free() frees it.
+Because ov8856_get_format() passes that uninitialized fmt->format
+directly to ov8856_update_pad_format(), the lookup for fmt->format.code
+fails, causing ov8856_update_pad_format() to reset cur_mbus_index back
+to mode->default_mbus_index and return a different mbus code than the
+one configured via set_fmt(). Pipeline link validation then fails with
+-EPIPE.
 
-However, three callback paths run without holding lock_sock(sk):
-- __udp_enqueue_schedule_skb() invokes sk->sk_data_ready() in softirq
-  context without lock_sock() or bh_lock_sock(),
-- tcp_child_process() invokes parent->sk_data_ready() on a listening
-  TCP socket without locking the parent socket, and
-- sock_wfree() invokes sk->sk_write_space() without lock_sock().
+Populate fmt->format.code from ov8856_mbus_codes[ov8856->cur_mbus_index]
+before calling ov8856_update_pad_format() in the ACTIVE branch of
+ov8856_get_format(), preserving the active configured media bus format.
 
-As a result, svc_data_ready(), svc_tcp_listen_data_ready(), and
-svc_write_space() can dereference svsk concurrently with
-svc_sock_detach() and svc_sock_free(). Found by static analysis and
-reproduced in a KVM guest over loopback using NFSD netlink listener
-churn:
+Tested on Xiaomi Pad 5 Pro (sm8250-xiaomi-elish) with qcom-camss and
+libcamera SimplePipeline + SoftISP (ov8856 2-lane front camera).
 
-  BUG: KASAN: slab-use-after-free in svc_data_ready+0xe8/0x3c0
-  Read of size 8 at addr ffff88800b9fc038 by task svcsock_uaf_qa/117
-  Call Trace:
-   <IRQ>
-   svc_data_ready+0xe8/0x3c0
-   __udp_enqueue_schedule_skb+0x9a7/0x12d0
-   udp_queue_rcv_one_skb+0x6cd/0xc50
-   ...
-  Freed by task 108:
-   kfree+0x303/0x530
-   svc_xprt_free+0x216/0x420
-   svc_xprt_destroy_all+0x1c5/0x400
-   nfsd_nl_listener_set_doit+0x5c1/0x3680
-
-Protect sk->sk_user_data with RCU instead of adding a lock to the
-receive path:
-- Read sk->sk_user_data via rcu_dereference_sk_user_data() under
-  rcu_read_lock() in svc_data_ready(), svc_write_space(),
-  svc_tcp_listen_data_ready(), and svc_tcp_state_change() (so all
-  readers follow the same protocol and the wmb()/rmb() pair can be
-  removed), keeping each callback's existing call order intact.
-- Publish and clear sk->sk_user_data with rcu_assign_sk_user_data()
-  after svc_xprt_init() in svc_udp_init()/svc_tcp_init(), in
-  svc_tcp_accept(), and in svc_sock_detach().
-- Free struct svc_sock with kfree_rcu() in svc_sock_free().
-- Call synchronize_rcu() in svc_destroy() before freeing serv and
-  serv->sv_pools so an in-flight svc_udp_has_wspace() that passed the
-  XPT_BUSY check in svc_xprt_ready() just before teardown cannot read
-  serv->sv_max_mesg after svc_destroy() frees serv.
-
-Once svc_delete_xprt() starts teardown, XPT_BUSY stays set permanently
-so svc_xprt_enqueue() and svc_xprt_deferred_close() return early;
-struct socket (sock_free_inode) and struct net are already RCU-freed,
-and cleanup_sunrpc() already calls rcu_barrier().
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Signed-off-by: GuXin <2980440969@qq.com>
 ---
-Changes in v2:
-- Switch from sk_callback_lock to RCU (rcu_dereference_sk_user_data /
-  rcu_assign_sk_user_data / kfree_rcu) per Chuck Lever's suggestion to
-  avoid rwlock overhead on the TCP receive path and preserve callback
-  ordering (notably sk_owspace() before svc_xprt_enqueue() in
-  svc_write_space()).
-- Add synchronize_rcu() in svc_destroy() before freeing serv/sv_pools
-  to guard svc_udp_has_wspace() reading serv->sv_max_mesg during RCU
-  grace periods.
-- Drop svc_tcp_state_change() from the list of unlocked callers in the
-  commit message (all TCP sk_state_change callers hold the socket lock).
-- Update Fixes tag to 1da177e4c3f4 ("Linux-2.6.12-rc2") and document
-  how the issue was discovered.
+ drivers/media/i2c/ov8856.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Link to v1: https://lore.kernel.org/r/179845953719.383.14510169410070925043.sunrpc-svcsock-callback-lock-v1@b4
- include/linux/sunrpc/svcsock.h |  2 +
- net/sunrpc/svc.c               |  1 +
- net/sunrpc/svcsock.c           | 74 +++++++++++++++++-----------------
- 3 files changed, 40 insertions(+), 37 deletions(-)
-
-diff --git a/include/linux/sunrpc/svcsock.h b/include/linux/sunrpc/svcsock.h
-index 372a008..1dda087 100644
---- a/include/linux/sunrpc/svcsock.h
-+++ b/include/linux/sunrpc/svcsock.h
-@@ -43,6 +43,8 @@ struct svc_sock {
+diff --git a/drivers/media/i2c/ov8856.c b/drivers/media/i2c/ov8856.c
+index e2998cfa0..7a4c2d91f 100644
+--- a/drivers/media/i2c/ov8856.c
++++ b/drivers/media/i2c/ov8856.c
+@@ -2167,11 +2167,14 @@ static int ov8856_get_format(struct v4l2_subdev *sd,
+ 	struct ov8856 *ov8856 = to_ov8856(sd);
  
- 	struct completion	sk_handshake_done;
+ 	mutex_lock(&ov8856->mutex);
+-	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
++	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
+ 		fmt->format = *v4l2_subdev_state_get_format(sd_state,
+ 							    fmt->pad);
+-	else
++	} else {
++		fmt->format.code = ov8856_mbus_codes[ov8856->cur_mbus_index];
+ 		ov8856_update_pad_format(ov8856, ov8856->cur_mode, &fmt->format);
++	}
  
-+	struct rcu_head		sk_rcu;
-+
- 	/* received data */
- 	unsigned long		sk_maxpages;
- 	struct page *		sk_pages[] __counted_by(sk_maxpages);
-diff --git a/net/sunrpc/svc.c b/net/sunrpc/svc.c
-index f4ec419..ae23fb6 100644
---- a/net/sunrpc/svc.c
-+++ b/net/sunrpc/svc.c
-@@ -549,6 +549,7 @@ svc_destroy(struct svc_serv **servp)
- 	if (serv->sv_is_pooled)
- 		svc_pool_map_put();
+ 	mutex_unlock(&ov8856->mutex);
  
-+	synchronize_rcu();
- 	kfree(serv->sv_pools);
- 	kfree(serv);
- }
-diff --git a/net/sunrpc/svcsock.c b/net/sunrpc/svcsock.c
-index 5744235..a89c42a 100644
---- a/net/sunrpc/svcsock.c
-+++ b/net/sunrpc/svcsock.c
-@@ -345,20 +345,20 @@ static void svc_sock_secure_port(struct svc_rqst *rqstp)
-  */
- static void svc_data_ready(struct sock *sk)
- {
--	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
-+	struct svc_sock *svsk;
- 
- 	trace_sk_data_ready(sk);
- 
-+	rcu_read_lock();
-+	svsk = rcu_dereference_sk_user_data(sk);
- 	if (svsk) {
--		/* Refer to svc_setup_socket() for details. */
--		rmb();
- 		svsk->sk_odata(sk);
- 		trace_svcsock_data_ready(&svsk->sk_xprt, 0);
--		if (test_bit(XPT_HANDSHAKE, &svsk->sk_xprt.xpt_flags))
--			return;
--		if (!test_and_set_bit(XPT_DATA, &svsk->sk_xprt.xpt_flags))
-+		if (!test_bit(XPT_HANDSHAKE, &svsk->sk_xprt.xpt_flags) &&
-+		    !test_and_set_bit(XPT_DATA, &svsk->sk_xprt.xpt_flags))
- 			svc_xprt_enqueue(&svsk->sk_xprt);
- 	}
-+	rcu_read_unlock();
- }
- 
- /*
-@@ -366,15 +366,16 @@ static void svc_data_ready(struct sock *sk)
-  */
- static void svc_write_space(struct sock *sk)
- {
--	struct svc_sock	*svsk = (struct svc_sock *)(sk->sk_user_data);
-+	struct svc_sock *svsk;
- 
-+	rcu_read_lock();
-+	svsk = rcu_dereference_sk_user_data(sk);
- 	if (svsk) {
--		/* Refer to svc_setup_socket() for details. */
--		rmb();
- 		trace_svcsock_write_space(&svsk->sk_xprt, 0);
- 		svsk->sk_owspace(sk);
- 		svc_xprt_enqueue(&svsk->sk_xprt);
- 	}
-+	rcu_read_unlock();
- }
- 
- static int svc_tcp_has_wspace(struct svc_xprt *xprt)
-@@ -775,8 +776,9 @@ static void svc_udp_init(struct svc_sock *svsk, struct svc_serv *serv)
- 	svc_xprt_init(sock_net(svsk->sk_sock->sk), &svc_udp_class,
- 		      &svsk->sk_xprt, serv);
- 	clear_bit(XPT_CACHE_AUTH, &svsk->sk_xprt.xpt_flags);
--	svsk->sk_sk->sk_data_ready = svc_data_ready;
--	svsk->sk_sk->sk_write_space = svc_write_space;
-+	WRITE_ONCE(svsk->sk_sk->sk_data_ready, svc_data_ready);
-+	WRITE_ONCE(svsk->sk_sk->sk_write_space, svc_write_space);
-+	rcu_assign_sk_user_data(svsk->sk_sk, svsk);
- 
- 	/* initialise setting must have enough space to
- 	 * receive and respond to one request.
-@@ -808,7 +810,7 @@ static void svc_udp_init(struct svc_sock *svsk, struct svc_serv *serv)
-  */
- static void svc_tcp_listen_data_ready(struct sock *sk)
- {
--	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
-+	struct svc_sock *svsk;
- 
- 	trace_sk_data_ready(sk);
- 
-@@ -823,16 +825,17 @@ static void svc_tcp_listen_data_ready(struct sock *sk)
- 	 * In case of 2, we should ignore it silently and DO NOT
- 	 * dereference svsk.
- 	 */
--	if (sk->sk_state != TCP_LISTEN)
-+	if (READ_ONCE(sk->sk_state) != TCP_LISTEN)
- 		return;
- 
-+	rcu_read_lock();
-+	svsk = rcu_dereference_sk_user_data(sk);
- 	if (svsk) {
--		/* Refer to svc_setup_socket() for details. */
--		rmb();
- 		svsk->sk_odata(sk);
- 		set_bit(XPT_CONN, &svsk->sk_xprt.xpt_flags);
- 		svc_xprt_enqueue(&svsk->sk_xprt);
- 	}
-+	rcu_read_unlock();
- }
- 
- /*
-@@ -840,16 +843,17 @@ static void svc_tcp_listen_data_ready(struct sock *sk)
-  */
- static void svc_tcp_state_change(struct sock *sk)
- {
--	struct svc_sock	*svsk = (struct svc_sock *)sk->sk_user_data;
-+	struct svc_sock *svsk;
- 
-+	rcu_read_lock();
-+	svsk = rcu_dereference_sk_user_data(sk);
- 	if (svsk) {
--		/* Refer to svc_setup_socket() for details. */
--		rmb();
- 		svsk->sk_ostate(sk);
- 		trace_svcsock_tcp_state(&svsk->sk_xprt, svsk->sk_sock);
- 		if (sk->sk_state != TCP_ESTABLISHED)
- 			svc_xprt_deferred_close(&svsk->sk_xprt);
- 	}
-+	rcu_read_unlock();
- }
- 
- /*
-@@ -889,9 +893,10 @@ static struct svc_xprt *svc_tcp_accept(struct svc_xprt *xprt)
- 	slen = err;
- 
- 	/* Reset the inherited callbacks before calling svc_setup_socket */
--	newsock->sk->sk_state_change = svsk->sk_ostate;
--	newsock->sk->sk_data_ready = svsk->sk_odata;
--	newsock->sk->sk_write_space = svsk->sk_owspace;
-+	WRITE_ONCE(newsock->sk->sk_state_change, svsk->sk_ostate);
-+	WRITE_ONCE(newsock->sk->sk_data_ready, svsk->sk_odata);
-+	WRITE_ONCE(newsock->sk->sk_write_space, svsk->sk_owspace);
-+	rcu_assign_sk_user_data(newsock->sk, NULL);
- 
- 	/* make sure that a write doesn't block forever when
- 	 * low on memory
-@@ -1422,12 +1427,14 @@ static void svc_tcp_init(struct svc_sock *svsk, struct svc_serv *serv)
- 		strcpy(svsk->sk_xprt.xpt_remotebuf, "listener");
- 		set_bit(XPT_LISTENER, &svsk->sk_xprt.xpt_flags);
- 		set_bit(XPT_RPCB_UNREG, &svsk->sk_xprt.xpt_flags);
--		sk->sk_data_ready = svc_tcp_listen_data_ready;
-+		WRITE_ONCE(sk->sk_data_ready, svc_tcp_listen_data_ready);
-+		rcu_assign_sk_user_data(sk, svsk);
- 		set_bit(XPT_CONN, &svsk->sk_xprt.xpt_flags);
- 	} else {
--		sk->sk_state_change = svc_tcp_state_change;
--		sk->sk_data_ready = svc_data_ready;
--		sk->sk_write_space = svc_write_space;
-+		WRITE_ONCE(sk->sk_state_change, svc_tcp_state_change);
-+		WRITE_ONCE(sk->sk_data_ready, svc_data_ready);
-+		WRITE_ONCE(sk->sk_write_space, svc_write_space);
-+		rcu_assign_sk_user_data(sk, svsk);
- 
- 		svsk->sk_marker = xdr_zero;
- 		svsk->sk_tcplen = 0;
-@@ -1528,13 +1535,6 @@ static struct svc_sock *svc_setup_socket(struct svc_serv *serv,
- 	svsk->sk_ostate = inet->sk_state_change;
- 	svsk->sk_odata = inet->sk_data_ready;
- 	svsk->sk_owspace = inet->sk_write_space;
--	/*
--	 * This barrier is necessary in order to prevent race condition
--	 * with svc_data_ready(), svc_tcp_listen_data_ready(), and others
--	 * when calling callbacks above.
--	 */
--	wmb();
--	inet->sk_user_data = svsk;
- 
- 	/* Initialize the socket */
- 	if (sock->type == SOCK_DGRAM)
-@@ -1697,10 +1697,10 @@ static void svc_sock_detach(struct svc_xprt *xprt)
- 
- 	/* put back the old socket callbacks */
- 	lock_sock(sk);
--	sk->sk_state_change = svsk->sk_ostate;
--	sk->sk_data_ready = svsk->sk_odata;
--	sk->sk_write_space = svsk->sk_owspace;
--	sk->sk_user_data = NULL;
-+	WRITE_ONCE(sk->sk_state_change, svsk->sk_ostate);
-+	WRITE_ONCE(sk->sk_data_ready, svsk->sk_odata);
-+	WRITE_ONCE(sk->sk_write_space, svsk->sk_owspace);
-+	rcu_assign_sk_user_data(sk, NULL);
- 	release_sock(sk);
- }
- 
-@@ -1739,5 +1739,5 @@ static void svc_sock_free(struct svc_xprt *xprt)
- 
- 	page_frag_cache_drain(&svsk->sk_frag_cache);
- 	kfree(svsk->sk_bvec);
--	kfree(svsk);
-+	kfree_rcu(svsk, sk_rcu);
- }
-
+-- 
+2.43.0
 
