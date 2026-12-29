@@ -1,50 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.11.48.67
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798569304;
-	b=kA+kAjl4BDWVe6sR/xgBcyCbIyrvlJ3SqwwgKn2qwTK1zJIQ4dS570m2uIVQX51GIxuM
-	 7D0zQ8bqGj5aAesS8FlBOfbo1N2SyJWRwLHkhswt0ZI7Qigvfe0th5wXPZrDD6LrrFXyN
-	 lsGbUrVtW6MG822LCoQvzebH82P3OMGCblw8nIJ1cjBVs64GQ+t+EtBdUeJiI1W9xTTpN
-	 SsqGEoo/mTz2TrSlLPkC1EMe0VpXOcig6QEyXYQlx+kWhjxoqFPTmYdT6DiuZFG4/PA8q
-	 mu58AWHAKOwwEMDv/CnjsvSdBfX2EiPA7yxbWNwkaQWsnqTGhs+j1SgvzlzIPhbKbIg==
+	t=1798569308;
+	b=svKfy2icoRGM4fSvILj+EH+zzxjeqvUXFRvaIskv8fxALNPndonADjjBdywFmiKrg8wF
+	 +5OAKxMw1Yyv5JqOQa2YMw4FRi8IV2qqrk28FCyGMDVvXSUz0YdkbvzzSJijhwC6/92Pr
+	 1hF9D4ATUVnFDCTYZxFbxU5kWfJE93jDAB52Xji04dh7aK/0yRhNkcFNXFb5nl2cEsGQt
+	 Bw91sJRPNrZYqtfhEFS2W6ejtjrpbWsUnGo5zHrsGvlEOJO4Ya+JkurAHX81GUYjKFD+d
+	 FzVnSlhnVBHlaA0uRlO+fZHY5jiXS98HJ+uz1/woztKcT//AySmz3eiRj8/OB9X4DYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798569304;
-	h=DMARC-Filter:DKIM-Signature:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To;
-	bh=Q/1E7RdwYsahPK4bRQZewwXEInZgnLGKPKK8l/SfbtU=;
-	b=Anu9qQ6PllC7tXLkQYuEgPXhorucZNNQ1F+xI/Gq7ruzwmSsOC3N5rrs/33UjMkwpUf6
-	 rcS0C920Di5XqjsJIm4vAQBRqtsiwX6Qi+7raRUc22yTidHfNl3BZHhWxzXJWvC5JODi7
-	 v6c1/Wsk81GQqhM0gJUH2d6X//T6z8BSCQ7APBzt05+s2Ga9cPMft15nisdQfMRvpHdkX
-	 7R11qS8AXGwHhUZ2rqwuxxTp39wSFXCFG49F0hB6AgY9zky/fN+47SCrLSGllCaAgImiC
-	 2VoYWU+bDXLVi1AKsiOnYtw7nFHZvg8f4ai8WayC9JcZA6x6FnU8qJk7dOtdAxMr7PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569308;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Gj8Hq4zGCJ8CjRab95s5++TtQWmlaZqWnhX7qa9IQKc=;
+	b=tqf0BLReBgLkgGAeNeLrAjoGh7TE5X7ozDNNOXZ6WhFnSPdeTgUNMziytwSl/Pf6kgmH
+	 uwPFz9AQaZzHA9AjhQULRmU3K/5YUaCsY+OY2o9eTAM0y25freOJXe7faWoxXv4QnVjie
+	 C/FmcWp0Ju5TW7yAlRY+0s1P/9bszvQtYbCZPBF7dBp6Nf7YLGtTpED5G/AHc4N/e8EjM
+	 O9AgTi9rz3futmnfsb+5q7PbxmK4w9ucOjlMXaX3FUty9hl/n2mjd3ynrC+xQ5YGETTft
+	 lW92Y0VKMsPEW5AZ0BtheuRhB5Zg65t0Z7xmdnbuREM/pHq2B+8XEbJqYQ5aWIutWeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ascendpretty.com;
-	spf=pass smtp.mailfrom=ascendpretty.com;
-	dkim=pass header.d=ascendpretty.com header.i=@ascendpretty.com header.a=rsa-sha256 header.s=manitu-webhosting header.b=B410rRw9;
-	arc=none smtp.remote-ip=217.11.48.67
-Received: from mailproxy03.manitu.net (mailproxy03.manitu.net [217.11.48.67])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T52ibEvZ;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CAC1606A31F;
-	Tue, 29 Dec 2026 18:35:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CAC1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ascendpretty.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ascendpretty.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221B3606A683;
+	Tue, 29 Dec 2026 18:35:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 221B3606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ascendpretty.com header.i=@ascendpretty.com header.a=rsa-sha256 header.s=manitu-webhosting header.b=B410rRw9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ascendpretty.com;
-	s=manitu-webhosting; t=1798569294;
-	bh=Q/1E7RdwYsahPK4bRQZewwXEInZgnLGKPKK8l/SfbtU=;
-	h=Subject:From:In-Reply-To:Date:Cc:References:To;
-	b=B410rRw995nQura3dx4/LXRKuuDYNzJeUHncQWcYp2JvkOI2oLYZRTzzGFTw67QCl
-	 vcfor67iP5AqQmSqCL1P9Km4+w3f8nkztQZG1sLnU5EWY7ei6Qh4j2pSYtHlo9GX39
-	 8GMba7XP//a8KrF5UMDgK38BCjdby/Suw6Z5t6iGIueeFDbvo34q1fSsHceOzdWWmx
-	 kewX51pVBno8tPUtoRY0vxaVwm6luZPHXM1R06QRZ+O9JRToyhWp74p6NUI4gymUQw
-	 6Y/ebulDmCi6KIBTsqJtR4yiIMIHbAu+tOXPF+ZwRgimn3agNMHdXpu2A+aXUwJx7U
-	 3R0LvmK5+at7w==
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T52ibEvZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798569308; x=1830105308;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Gj8Hq4zGCJ8CjRab95s5++TtQWmlaZqWnhX7qa9IQKc=;
+  b=T52ibEvZfygX2c2yjApBh88EehjXjRP51hkcAumHJHg9CQICiPUsSyET
+   uuWFwHwZ1VP/A2PwV3xlcyYNHt/0iLxH3oK9OPfg2WAGG5YN7p5jFzHqo
+   V8VRJG8i255V7Uq52YI/neUob7NAdLCfHk1gcM75DvprdusDrmyhpbHEz
+   hVHihkiVoxvAtH8puCncAVJ7g2GuWXaeWND3hMmy3/EOnZzBwr06DbCy/
+   488keNSvyBjD1oR5BoNvfDCaWFLepCBEUoWvpuRi0RKpmNwXkMPdYNTgZ
+   WLOO2jIX1lS19/RINB80NkAtoarsCYTHn8oI3ZzRY/pl0y5YhkVnhz0sc
+   w==;
+X-CSE-ConnectionGUID: L9uju8ERT/upNrj0GmrF3g==
+X-CSE-MsgGUID: etiAyLUaQQupyduoAph69Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7511098"
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
+   d="scan'208";a="7511098"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 10:35:08 -0800
+X-CSE-ConnectionGUID: zD29Xtg3TlSKeA8Ph7PCkQ==
+X-CSE-MsgGUID: Ly0/y1KRSb6+Vu3zCiUDqg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
+   d="scan'208";a="20368781"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa003.jf.intel.com with ESMTP; 29 Dec 2026 10:35:05 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xic2I-000000004J9-3IVl;
+	Tue, 29 Dec 2026 18:35:02 +0000
+Date: Tue, 29 Dec 2026 19:34:10 +0100
+From: kernel test robot <lkp@intel.com>
+To: Mathesh Velayudan <123v.mathesh@gmail.com>, mchehab@kernel.org,
+	sakari.ailus@linux.intel.com, dan.scally@ideasonboard.com,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, git@apitzsch.eu,
+	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mathesh Velayudan <123v.mathesh@gmail.com>
+Subject: Re: [PATCH 4/6] media: i2c: ov13855: Add OmniVision OV13855 sensor
+ driver
+Message-ID: <20261229193235.XNd2vRos-lkp@intel.com>
+References: <20261229091725.345469-4-123v.mathesh@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,147 +86,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
-Subject: Re: [PATCH 0/2] ACPI: SBSHC: Fix stalled battery updates on
- MacBook4,1
-From: Michael Kobler <hello@ascendpretty.com>
-In-Reply-To: <55c925e0-6163-4afc-998d-f30ecdc01569@gmx.de>
-Date: Tue, 29 Dec 2026 19:34:41 +0100
-Cc: Michael Kobler <office@macfixer.at>,
- rafael@kernel.org,
- linux-acpi@vger.kernel.org,
- Len Brown <lenb@kernel.org>,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <8E536113-371A-45DC-9DB3-9113A1212B2E@ascendpretty.com>
-References: <fc3e226b-fb2a-4030-abed-607081a1e85f@gmx.de>
- <BE7E2161-BA8A-41F5-AC2F-A48119DC20BD@macfixer.at>
- <55c925e0-6163-4afc-998d-f30ecdc01569@gmx.de>
-To: Armin Wolf <W_Armin@gmx.de>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229091725.345469-4-123v.mathesh@gmail.com>
 
-Hi Armin,
+Hi Mathesh,
 
-> it seems to me that the embedded controller somehow refuses to clear
-> the ALARM status flag
+kernel test robot noticed the following build errors:
 
-That fits the trace I took this morning. After the driver writes 0x80 to
-SMB_STS, the next read about 1 ms later returns 0xc0 again. I see this
-42 times in the trace without another completion notify in between. I
-have not seen a single status read with the ALARM bit cleared.
+[auto build test ERROR on robh/for-next]
+[also build test ERROR on linuxtv-media-pending/master linus/master v7.4 next-20261229]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-> Please check if replacing smb_hc_write(hc, ACPI_SMB_STATUS, =
-status.raw)
-> with smb_hc_write(hc, ACPI_SMB_STATUS, 0x00) inside smbus_alarm() =
-fixes
-> the issue.
+url:    https://github.com/intel-lab-lkp/linux/commits/Mathesh-Velayudan/media-i2c-dw9719-Add-support-for-DW9800W/20261229-144719
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git for-next
+patch link:    https://lore.kernel.org/r/20261229091725.345469-4-123v.mathesh%40gmail.com
+patch subject: [PATCH 4/6] media: i2c: ov13855: Add OmniVision OV13855 sensor driver
+config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261229/20261229193235.XNd2vRos-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229193235.XNd2vRos-lkp@intel.com/reproduce)
 
-I will. I don't have access to the machine right now, but the test is
-prepared: the old value against 0x00, both with patch 1 and with the
-otherwise unmodified driver, plus plugging and unplugging the charger. I
-will report back with the results.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261229193235.XNd2vRos-lkp@intel.com/
 
-If it works, I will drop the rate limit and send your fix in v2 instead,
-with a Suggested-by tag for you if that is OK.
+All errors (new ones prefixed by >>):
 
-As before, an AI assistant (Claude) helped me with the analysis and with
-this mail.
+>> drivers/media/i2c/ov13855.c:2697:20: error: initialization of 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' from incompatible pointer type 'int (*)(struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' [-Wincompatible-pointer-types]
+    2697 |         .set_fmt = ov13855_set_pad_format,
+         |                    ^~~~~~~~~~~~~~~~~~~~~~
+   drivers/media/i2c/ov13855.c:2697:20: note: (near initialization for 'ov13855_pad_ops.set_fmt')
+   drivers/media/i2c/ov13855.c:2456:12: note: 'ov13855_set_pad_format' declared here
+    2456 | static int ov13855_set_pad_format(struct v4l2_subdev *sd,
+         |            ^~~~~~~~~~~~~~~~~~~~~~
 
-Thanks,
-Michael
 
-> Am 29.12.2026 um 15:35 schrieb Armin Wolf <W_Armin@gmx.de>:
->=20
-> Am 29.12.26 um 11:07 schrieb Michael Kobler:
->> Hi Armin,
->> thanks for looking at this. You are right about the alarm handler, =
-and
->> your question led me to the actual cause.
->>> I suspect that the DMI check behind this is somehow broken on your
->>> machine, can you share the output of dmidecode?
->> The DMI check is fine. =46rom dmidecode (serial numbers and UUID =
-removed):
->>   BIOS Information
->>           Vendor: Apple Inc.
->>           Version:     MB41.88Z.00C1.B00.0802091535
->>           Release Date: 02/09/08
->>   System Information
->>           Manufacturer: Apple Inc.
->>           Product Name: MacBook4,1
->>           Version: 1.0
->>           Family: MacBook
->>   Base Board Information
->>           Manufacturer: Apple Inc.
->>           Product Name: Mac-F22788A9
->>           Version: PVT
->> So the manager is ignored and acpi_sbs_callback() only reads the =
-charger
->> status. My description in the cover letter and in patch 2 was wrong: =
-the
->> callback does not re-read the battery, and the battery does not raise
->> alarms on its own.
->> I traced the driver on the machine today (7.0, my out-of-tree build =
-with
->> both changes, on battery). Practically every SMBus transaction =
-completes
->> with the alarm bit set as well: SMB_STS reads 0xc0, and the alarm
->> address register reads 0x14, which is the manager (0x0a). In 30 =
-seconds
->> of idle there were 29 SMBus reads and 29 alarms. A typical sequence:
->>   0.4451  acpi_smbus_read, address 0x09, command 0x13 (callback)
->>   0.4494  smbus_alarm: SMB_STS =3D 0xc0
->>   0.4509  alarm work: alarm address =3D 0x14
->>   2.4919  acpi_smbus_read, address 0x09, command 0x13 (callback)
->>   2.4965  smbus_alarm: SMB_STS =3D 0xc0
->>   ...
->> So the callback feeds itself: it reads the charger status, that read
->> raises a manager alarm, and the alarm triggers the next callback. The
->> 2 second gap is only there because of the rate limit in patch 2. With
->> patch 1 alone I measured about 4600 GPEs/s.
->> Since the manager is ignored on Apple machines anyway, it may be =
-better
->> to also ignore alarms from the manager address there, instead of the
->> rate limit. I have not tested that yet. I would first check that
->> plugging in the charger is not reported through the same address. =
-Would
->> you prefer that approach for v2?
->> Patch 1 is still needed in my opinion. With the unpatched 7.0 driver =
-I
->> saw 29 kec_query workers blocked in smbus_alarm() on hc->lock, while
->> acpi_smbus_transaction() holds that lock and waits for a completion =
-that
->> arrives through the same workqueue.
->> As with the patches, an AI assistant (Claude) helped me with the
->> analysis and with this mail.
->> Thanks,
->> Michael
->=20
-> Actually i think that ignoring the SBS manager address will not help, =
-because it seems to me that the embedded controller somehow refuses to =
-clear the ALARM status flag in the SBS_STS register. This means that =
-once we receive a single SMBus alarm, the status bit will remain set, =
-causing the driver to think that a new SMBus alarm has been received =
-every time the alarm callback is executed.
->=20
-> Said callback is also executed when a SMBus transaction completes, so
-> each SMBus transaction will get confused by the stuck ALARM status =
-bit.
->=20
-> I checked the ACPI spec and found something interesting:
->=20
-> "OSPM must ensure that the ALARM bit is cleared after it has been =
-serviced by writing '00' to the SMB_STS register."
->=20
-> Currently the sbshc driver violates this requirement by only clearing
-> the ALARM bit inside SBS_STS instead of clearing all bits. Maybe the
-> embedded controller ignores all writes to SMB_STS unless the new value =
-is 0x00?
->=20
-> Please check if replacing smb_hc_write(hc, ACPI_SMB_STATUS, =
-status.raw)
-> with smb_hc_write(hc, ACPI_SMB_STATUS, 0x00) inside smbus_alarm() =
-fixes
-> the issue.
->=20
-> Thanks,
-> Armin Wolf
+vim +2697 drivers/media/i2c/ov13855.c
 
+  2693	
+  2694	static const struct v4l2_subdev_pad_ops ov13855_pad_ops = {
+  2695		.enum_mbus_code = ov13855_enum_mbus_code,
+  2696		.get_fmt = ov13855_get_pad_format,
+> 2697		.set_fmt = ov13855_set_pad_format,
+  2698		.enum_frame_size = ov13855_enum_frame_size,
+  2699	};
+  2700	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
