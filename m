@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534755;
-	b=agl/UOZCdHUjO+KKM1tFa0dbk55vmVPAvpSHLp/xcIz5iu4lEhk5j9OeSQUk20rma+x3
-	 7GiqqZnDSZUQkmpMUWqCj+pr58PZaVi+c+cKwrQtFK6K0zuiHDL+KpYxu6NW7p6T7ipGA
-	 K6c0kPdLDKso1Dp0puBdhZ15sS1KT0MJWSe3cTeXkjJWo11nOlolC//100hfH4IEhqbhD
-	 /0h6UUMUAm4CozHf04mjRg8I8zHXuA6NiOtZzVxHP+p48TUyHwfMb47lMv1yOSYAbC7zU
-	 kdVj+STTlVoMWZThbA3Oav76LRiZMIHj6kIT+MwVX1TQUU74mvgPidnD98eJxz2DMsA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534755;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=tsSL5VVqZsjiq6/hVKK1MtAT7mKRRwBvsUJaUE2DwII=;
-	b=oMsft3Lc9kNp5VnfLe9SMz1S7sXcYaRBDlIu3k6boGablCfZMJViwDWYTdsJxwz5gejI
-	 rlF3FZyUqbtm18Yo70aY19usPenFvVrCVEQkU7QXdnpl/uv6D8UxnQidQdI2Nj9u1yy2P
-	 fQshH9wYkuDXt+KkcKaj/9CZ32Z+f7JuND7VXWG9U/gDXbifbIkFaUyNM0C2JMvoktA+j
-	 8IM2fh7FlAAiop9lVdGG/vgUvu+DJIeckxmekw0c0mqg0Vo351ur2aGb8EV9144WZU+JN
-	 9EqaMf9j8ra2/Sgn0Gw/t90IFX5RoDEiyIn2cOFUHxR+oPQgbgnzTMc2cAxhoSWun7g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUaoyHLZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.133
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798534893;
+	b=Lmb5K/fzIAbfM0Esme2A1cPahxmRqG/x1fSJkyYkaighpKM2Z0lgS6wWfUaWRsAmalT7
+	 +77dBHb+3MsovsOQ02xf3q1vHaSlymd+BLLLXPPv+Om0lHKywrbNXtFp8fxKo99qdllIE
+	 MZ4WrRAyL6UTLf7aJDKfL05TT9U3kOBBMuE5frwpYTP4kLQ4e+T524OCyF3YEHCDhChMN
+	 wQ2wCD2SlXK8CrZbK7A5CWpvupEnoFTSOWKvWclZpDERW09+2zNF3dVVjEmfvj/CUgTEl
+	 dq+pfRkpMajWKcpCgUOvCR332qHi9CrQwvyBN4PX0xnLARGg/4sNMRVyK8ELqn7Dg3A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534893;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FpoY4vn/OjIi/j8nfJ/0MFg3uIeX6E+9X8eDKeB0t+Y=;
+	b=jQNkmqde6yqk6NEkjY7YajANQtJbOL0bkZtc8ymsBTr77W67qzLag0Of/Nym8WSDVAxP
+	 ZTgBjVIQP3xdCaAjgn65rxmJJxj8kWsYylY+Q0CEtOJz5M6GFjh6d70/L6h9gTPV/spGE
+	 B4iNg3qHkngh8odou0YQQqcAVbKjuqB3meljgzMAUJDOu5rH2/Qz5bJJXJOtVbUb2ynuG
+	 PgSmGwPAcRxK2EG6TEAEyRjvU4mfV/f2hazsONcs07snAChK3mULK2s+NSy7ZAAjUhtoQ
+	 GLeK5S0j/Juewu3fmBizX6kWzzseToPmwwnqsAqfsRUKajgyuiWIJlYgCwlQjSawEug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=doPF2mHI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.133
+Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B03D606A31F;
-	Tue, 29 Dec 2026 08:59:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02831606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02831606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gUaoyHLZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D36E1F000D9;
-	Tue, 29 Dec 2026 08:59:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798534755;
-	bh=tsSL5VVqZsjiq6/hVKK1MtAT7mKRRwBvsUJaUE2DwII=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gUaoyHLZCDpnpo+GZt/AnJm7my9XmK4dB/Wegfxa4qgJ93vpQLMelZAgDvtM0AvJ/
-	 JoxG5Fbo6gqcxu6fPe7LPhsYAmCUZTjcwAPHgDb2dhDF/p51FAJzqhBDkjM1d7TbgO
-	 AU/Azk/p3ZDELSalrJCP6hH8aSyLbt3QtGJyTR43kFh+ovGyXxuT6s6/W1/fJEZmV5
-	 q4QH3YdfMFCtpGzgdNUZNg5hzVFT2o7rDvKi805Q+gI9FJH+eldRYghuG1RnGnEbKo
-	 Mp+hGgCyNCiFX7MCROA1hlZcWfAOrx87jGsoyR+iESHs+m4A+MejpUdbAQWz7G3jyO
-	 TLDv2oPf+itow==
-Message-ID: <9491bbdf-4022-409e-90b4-4bfa57f3f033@kernel.org>
-Date: Tue, 29 Dec 2026 09:59:05 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=doPF2mHI
+Received: by mail-yx2-f5.google.com with SMTP id 956f58d0204a3-681df432936so2307562d50.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:01:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798534892; cv=none;
+        d=google.com; s=arc-20260327;
+        b=UyOQ2S8ZJN69mziENalq8ysC41rgguFg/G/3H0l9HH1WMeceMdfZjoRnBSwb46sAmA
+         y0iIsxNRVZ8iiqStxCxIQ9+Ky6Y8lkYuZLUo42HdW0aCP6Erk3qKtfEviYadJE0TEFXj
+         pnW8WJlY7OSyBAIPMe4AdbLvbR8vuwiKsIvGpCNIfip3ShMmsX41JaDJ+t9Ve+f6/koW
+         oZSkVT1L/tkN2Mo+Lw7EyaSZOegKbpNh7+Ut4nYRACS7D+P3BWbGF2kBbAcUW15z/jUY
+         c4dF5Y4UR/GbRZ+zfzHSTz324UmYZ3BHc1VzYOgvvrHaXVE8zhNJ3IZgfAN+DPMi4X8E
+         P7PA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FpoY4vn/OjIi/j8nfJ/0MFg3uIeX6E+9X8eDKeB0t+Y=;
+        fh=+Ztqosws4GPbkCfQklFedWX5PxIEECpguI20Yb9cRaA=;
+        b=Bhv8GCbfI1abbzp6A+dtHxNzjRWOZkYXuoWcQK+x8XpDEEZJitoeekjg8Ga2UVGRc+
+         dkb1UmbZRJ1t3NlPynhapjQ/zYs/2dcFbu7vkq53uXj/DCrnr8FBF15f4eOuU5EAQfGf
+         M66NupgcfEz3/mQomnxqP42zgQ11hEWmTYM92INEBAahEL4dMvrGLql9aSkSZUk8rRPD
+         +mRsWdmS/02qa2NW6nWrQjVtxYdCpmcLFCw3PMjepb2BLBDQoegxuY8CKevb6znTAR7j
+         Hiwh78xLCZNXwtmHvUsNXt56AfXRhCNZDHAphGgqC1aMK5W+BPpaAqZvAlwypYy4gvlf
+         CjQg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798534892; x=1799139692; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FpoY4vn/OjIi/j8nfJ/0MFg3uIeX6E+9X8eDKeB0t+Y=;
+        b=doPF2mHI0wsJIoEZWg+BaGdxxI+whTRhCbYKxBPgtSPzS4wjUvYciea1dIJMkjR5IG
+         HrtO8hCfqDVd4j9cFFhnml84/LXdB1GH57A6c43prydmCjmwJMU1XaavpxjfB8En0VaA
+         buZhpJizzmbmKhQsjDjD8LE3H50XijYHpfzB/4h6BiB3jGplBd3y2PSp9BvMqg+TJeu/
+         vnYx0n/KPsognPRnH4fR+VG+onaM2egj6fcaJh8srIdJWBsOl38ETtexaxtT6HF7eEH+
+         clKsyA3f27PlVFWzaCJ1fpsmS/MYO0/WmBi0qhfx42tGi+YIiQQQs5KNVkkjX4ihiJX5
+         BPsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798534892; x=1799139692;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FpoY4vn/OjIi/j8nfJ/0MFg3uIeX6E+9X8eDKeB0t+Y=;
+        b=qf/XPPDW5i1NlY+W85AjTaGSujjpvvPEseGsblzTu/qG5trtq9pB0OHh+GWWzPyLRQ
+         kTaK1WnQ5Tir2X5fyf1A5ru6Eocj41JY8fARfOZTjbFrh+1GOyErvO6YcgS2h0df/A6G
+         o2JX8oh1nykNK00SW2jpBwJ2DG9rREQFp+xDACaAgo3qyMXedd4JINwUHOmWSEeTmtWr
+         qH/TtytZZR3B/ZcG78iKMDSZ+c8vDdghNaQam3r9KuF7RXul1g7W/UNZIlBLjbZkjsoQ
+         NKuHMryofEEAR9U1LEjqJJPaiiHPvdntXjrKR+NJxSDQ7UTIamfCIDlz7pxa4mnUbw1v
+         shJA==
+X-Forwarded-Encrypted: i=1; AL+hErE/s2AsQy+tvljM39xKBLXbTKRwOhgGvFvbCpPxwtHnZdtwzMvXIfnUF8XP4chuwcH0/H6FMJPbFir8USc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESnzUzwgzjEnHAE0RLtDac6tKwTNNU/6nGm0Y9CDxYqRbwRwQ7
+	aV3SakaASFus7R2tLn7jOsnmMA4eB9KZLQIygJ8q+6EFp3XpvrKdjDz86xbZGoDyVKnbv/3Cfem
+	qiaWNQGxegm3x7rcew9sA1Obcp4oCHdA=
+X-Gm-Gg: AZFdTZdkfQhylh75HNAs8x8DB1VgIt0iS8/7RVR+TTylcGBenhrL2u9H6zHg+FZha/P
+	hZhwMMyqzojq0jxNGshXiHXbj337yvraJw7oOPGiHQEVcRKv5TrFoBhuMmRmNGV6KTZR79dAj4a
+	XgDz0P44+5Tp9mDdj0NrQO0+SEgiCjgfwrQZCLzzpt6DtzEo8vhQj4mxAfYSnjCGSg8OuVv/gcs
+	jGG4y61HVLrPm3iIp8wQ94EpoSbj1NLB05mecu+sFKVsXbdHadyPRftsJYRCa2U79dBMKS+qgmA
+	Q4jqWhVbAWPVIAAeloLJoGZ4H1s6lepK2Pw4kTqdQtMiHp8IyA6ucm24pN9ZhmaOnfk+cXrmu7X
+	F04PFijBGSNWBDxWzJQW7uuWFS81Lku9/cIY5j/IMpvUOGUSYpZuwf77dEg==
+X-Received: by 2002:a05:690e:11ce:b0:682:1040:ea91 with SMTP id
+ 956f58d0204a3-6821040f63cmr7298727d50.63.1798534891945; Tue, 29 Dec 2026
+ 01:01:31 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,114 +104,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/5] dt-bindings: pinctrl: samsung: Add zuma and zumapro
- pinctrl compatibles
-To: Luka Gejak <luka.gejak@linux.dev>, Trijal Saha <trijalsaha2012@gmail.com>
-Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>,
- Peter Griffin <peter.griffin@linaro.org>, Linus Walleij <linusw@kernel.org>,
- Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Tudor Ambarus <tudor.ambarus@linaro.org>, Marcus Ramberg <marcus@means.no>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-samsung-soc@vger.kernel.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261226165841.95848-1-trijalsaha2012@gmail.com>
- <20261226165841.95848-2-trijalsaha2012@gmail.com>
- <20261229-healthy-courageous-uakari-6a3bbc@quoll>
- <5B003C25-B525-4B15-ADDD-F5970A3671F3@linux.dev>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <5B003C25-B525-4B15-ADDD-F5970A3671F3@linux.dev>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261229002024.733512-1-danilabutsuk@yandex.ru>
+ <20261229002024.733512-2-danilabutsuk@yandex.ru> <2026122907-uproot-backshift-f6b4@gregkh>
+In-Reply-To: <2026122907-uproot-backshift-f6b4@gregkh>
+From: vaccum-infinitum <vacuum.infinitum@gmail.com>
+Date: Tue, 29 Dec 2026 16:01:21 +0700
+X-Gm-Features: Aa3M54od3tIKuEXa_TAOyGza3Cp0P-alO8X8yWGkVwIHQs9m1R5xRzOyAqW-4HY
+Message-ID: <CAET0rWfmQm5ZzgKuu1KjX8A=Sou9GVJcmrZ6n8Rt5HNYa1fzYw@mail.gmail.com>
+Subject: Re: [PATCH 1/2] container_of: expand ptr once and preserve const in container_of_const()
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Butsuk Danila <danilabutsuk@yandex.ru>, Andrew Morton <akpm@linux-foundation.org>, 
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 29/12/2026 09:56, Luka Gejak wrote:
-> Hi Krzysztof,
-> 
-> On December 29, 2026 9:29:17 AM GMT+01:00, Krzysztof Kozlowski
-> <krzk@kernel.org> wrote:
->> On Sat, Dec 26, 2026 at 11:58:37AM -0500, Trijal Saha wrote:
->>> Add the "google,zumapro-pinctrl" compatible to the dt-schema bindings
->>> documentation. Like on gs101, the registers are only accessible while
->> the
->>> bus clock runs, so the clock is required.
->>>
->>> The pin controllers of zuma (Google Tensor G3) have the same banks, so
->> add
->>> "google,zuma-pinctrl" with the one of zumapro as the fallback.
->>
->> Naming feels odd - I see no "zuma" on Wikipedia as model name, so
->> probably you wanted gsx01.
->>
-> 
-> We used the names from Google's device trees. In zuma.dtsi the root
-> compatible for Tensor G3 is "google,zuma" and in zumapro.dtsi it's
-> "google,zumapro" for Tensor G4. I couldn't find a gsx01 model number for
-> either SoC there.
-> 
-> https://android.googlesource.com/kernel/devices/google/zuma/+/eb90f286/dts/
-> https://android.googlesource.com/kernel/devices/google/zumapro/+/23fcad2b/dts/
+On Tue, Dec 29, 2026 at 2:02=E2=80=AFPM Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
+>
+> On Tue, Dec 29, 2026 at 07:20:23AM +0700, Butsuk Danila wrote:
+> > From: Butsuk Danila <vacuum.infinitum@gmail.com>
+> >
+> > At the moment, container_of_const() expands @ptr 8 times in total acros=
+s
+> > _Generic() and container_of(), risking exponential macro expansion when
+> > used in conjunction with another macro or nesting calls.
+>
+> But does that ever happen?  Does anyone in the kernel call this with a
+> macro today?
 
-Trivial search or Wiki gives you model, no? We don't take downstream
-namings which are completely different than upstream. You must align
-your work from downstream to upstream, so to GS101.
+Fair point, at the moment there are no call-sites hitting an expansion
+blowup with container_of_const().
 
-> 
->> Anyway, please provide in a reply the link to the SoC patchset because I
->> cannot find it in my mailbox.
->>
-> 
-> As far as I know we haven't posted the SoC patches yet. Trijal has the
-> initial Tensor G4 and Pixel 9 support here, including the pin controller
-> nodes in zumapro.dtsi.
+> > Moreover,
+> > routing through container_of() casts @ptr to an unqualified (void *)
+> > before subtracting offsetof(), discarding const qualifiers on the
+> > intermediate pointer arithmetic under -Wcast-qual, and does not propaga=
+te
+> > const qualifiers present on @type.
+>
+> But we don't use that option, right?  And what do you mean by that last
+> part, how is the const qualifier on @type lost?
 
-No problem, this patchset will wait then. pinctrl is unusable alone and
-there is no benefit in maintaining drivers which are unusable.
+My mistake, -Wcast-qual is only enabled for W=3D3, not W=3D1. And if we
+don't care about -Wcast-qual on the intermediate (void *), the helper
+can be simplified significantly by dropping the two-pointer struct.
 
-Best regards,
-Krzysztof
+As for @type I worded that poorly. Mainline doesn't drop const on
+@type - it actually fails to compile when @ptr is non-const and @type is
+const-qualified, which doesn't happen in the kernel either:
+
+  struct foo s;
+  const struct foo *p =3D container_of_const(&s.member, const struct foo, m=
+ember);
+
+Because typeof_member(const struct foo, member) has type
+`const typeof(s.member)`, __same_type(*(ptr), typeof_member(type, member))
+evaluates to false and triggers the static_assert.
+
+> > -#define typeof_member(T, m)  typeof(((T*)0)->m)
+> > +#define __member_of(T, m)    (((T *)0)->m)
+> > +#define typeof_member(T, m)  typeof(__member_of(T, m))
+>
+> Why?
+
+Only to avoid repeating `((_cont_t *)0)->member` in both typeof_member()
+and `&__member_of(...)`. Happy to drop __member_of() and inline it.
+
+> > + * Evaluates to type of an anonymous struct:
+> > + * `struct {
+> > + *   @dst_t_1 [const] *_1;
+> > + *   @dst_t_2 [const] *_2;
+> > + * }`
+>
+> Ok, but why?  And does markdown make sense here?
+
+Fair point on the markdown, I can replace it with plain comment text.
+
+> > +     (typeof_member(_qcont_qvoid_t, _1))(                             =
+       \
+> > +             (typeof_member(_qcont_qvoid_t, _2))_mptr                 =
+       \
+> > +                     - offsetof(_cont_t, member)                      =
+       \
+> > +     );                                                               =
+       \
+> > +})
+>
+> It's too early for me to unwind this :)
+>
+> But again, where is this needed and what is the change overall of the
+> end result?
+>
+> >  /**
+> >   * container_of_const - cast a member of a structure out to the contai=
+ning
+> >   *                   structure and preserve the const-ness of the poin=
+ter
+> > - * @ptr:             the pointer to the member
+> > - * @type:            the type of the container struct this is embedded=
+ in.
+> > + * @ptr:             the pointer to the member.
+> > + * @type:            the type of the container struct this is embedded=
+ in,
+> > + *                   or an expression of that type.
+>
+> Why the "or" here?  Why is this changing?  What code needs that?
+
+The idea was to allow the same `*ptr` idiom used with sizeof(*ptr) in
+allocations so the container type doesn't have to be repeated:
+
+  const struct foo *p =3D container_of_const(mptr, *p, member);
+
+When `*p` is passed as @type, @type carries `const struct foo`, which
+is why merging qualifiers from both @ptr and @type (and fixing the
+static_assert above) was needed.
+
+That being said, I understand that this is a preemptive quality-of-life,
+macro-hygiene/safety improvement rather than a fix for an existing bug in
+the tree.
+
+> > +#define container_of_const(ptr, type, member)                         =
+               \
+> > +     __container_of_const(__UNIQUE_ID(mptr), __UNIQUE_ID(cont_t),     =
+       \
+> > +                          __UNIQUE_ID(comp_mptr_t), __UNIQUE_ID(comp_m=
+_t),   \
+> > +                          __UNIQUE_ID(qcont_qvoid_t), ptr, type, membe=
+r)
+>
+> Does all of our supported compliers handle __UNIQUE_ID() properly?
+
+They should, __UNIQUE_ID() is defined in <linux/compiler.h> (via __COUNTER_=
+_)
+and already used in core headers like <linux/minmax.h> and <linux/cleanup.h=
+>.
+
+> But again, I'm still missing what is wrong with the original code here,
+> some examples of it being used incorrectly?
+
+For context, this is my first time submitting kernel patches - I
+primarily work on userspace C tooling and implemented this for my own
+library, so I figured I'd share it upstream as a QoL improvement. If
+you prefer keeping container_of_const() simple until an actual in-tree
+caller needs this, I'm completely fine dropping the series (or sending a
+much simpler v2 without the -Wcast-qual struct workaround).
+
+Thanks for taking the time to review :)
