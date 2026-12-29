@@ -1,105 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798532117;
-	b=MkxDqKg3M9jd3gCkVlXrnTyS3ECoLIlKOThkIFTtwWDh4aeXxi1/uX5OILxrUGMFPm5H
-	 7pmk+TnXAktLhK2LkjzNX7lgqhL2IzXxj2VaU8hu3qebxJmM2S1JjQIUT1CSSrXsZ8fkJ
-	 bIZ/uninIhakFKuujil0l00hLhTOnkEY8fA7NzyV7d+m8O64VzicY6cmKpU4OoGD6m0bO
-	 eMajvHhqpoPh7vBsOeuGzS4vdzu6WCEhQLFDLpbX6rwKC9jFAiVnIPGXV6hmFYmDwfIuv
-	 0RdBJcPXRGwqax25qxMGI+Ee3HqqBRars7zU8q5wbVnTCWstoZLCBvCct9b+q/vCOjQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798532117;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=jW9SI88pse3Gz2b8NC/IWPYljCkgvko/7bNs/9mUjzM=;
-	b=kV8gf/T0sfNfoj2CcmiBT9mU+ELRr9wCdkAfLyuAO4+MXM7O1iu5jHTIAjYFX+tDfWGn
-	 9V9LsAQLSDwtl3UWlSjq1ulK6vOT4+puQ+Mu5eWtbIf/NJKDj5PTLI5DiDuK+6rgSzGCj
-	 JUpKSzUWerE8hHAnHLbExBRt3k0fBWrLeKOIBkjcHrmol0ffIr4NE63PX7w+fmtkrTNcC
-	 hh6gIyGjGliYKuA9Wpz1eu57AecNqNQnVofh+eAtbAvRg0c0TtQAtQij9NT02Yx5vR3d8
-	 bnGftN14poM6YJLmagbyY7Cw0m7ZgDbIvvI5z14n2tEJbA8453X1MTHu3hQj1ef5X0A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sxccwHxO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.51
-Received: from mail-vs1-f51.google.com (mail-vs1-f51.google.com [209.85.217.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798532155;
+	b=TrRorD858Pg9b5uO6zh8eEgwOiMeZHJevBrJybMUesCqf7Uw5F4TExAoKEyAHuUnR5Et
+	 0c+Ko6KCeVwxcOVv4VBMRZMXSTKyc0+pkQh/eZhmoRC9JSwtBGVhhGfVGzBbLY4OO2iEG
+	 GqDdbX88DyuaCwWpouyqu7zNJrmUIX5ZKvyX60x3EcB1SZb6a1dy0VJB0eV72clfrIDwb
+	 vM5NLsuwuPWBp03JNFwACyEdEeahYSjOhdZHD+BkHeKsAwnzhNypyz+qC44w+iC15grF5
+	 Lx44Rub6YdZ6hfDJbqUuvl5IWxirLhBNt7iInyN3FAxqXfW1jD12ceZe07Zh/J5KCDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532155;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=MnzVxtkjM0x0Ow5bftVvxfl9nQU3z8ied+GfVsFScjw=;
+	b=EmqKQ+Vw7tIWPe5YlKKiqiBfP8XoDc5vgVOh58+zUs2ypiXgIWbyAvSMlnZa/BaTCTjQ
+	 g4m0k7GMwhH8wIN+A4H+tpr4JuAZMuypP293Z8MSq1i+iE+yy3Hfm6nKudpKKHgvbOGVm
+	 Sa4s7XCycOWL7oKmk8cVuzfISnSZvKlQAFO9D3QdxT1NetDeuS0Ut/DlG852C7oOx/qFt
+	 AJppZbGE242rQRos1eoF6sYQtVPDBjSU4pv4wa6lLFcO8smHwTMnKQO7vL4fu750gYgVD
+	 NzS5GlLni1Ogj8RWWYInAG9IsxEXzFEFEsS/cCVH/qTVheAJPoVar6yKeYGlPqB/Bww==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=XLwW5jhn;
+	arc=none smtp.remote-ip=195.10.208.61
+Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0187606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:15:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0187606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E256606A31F;
+	Tue, 29 Dec 2026 08:15:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E256606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sxccwHxO
-Received: by mail-vs1-f51.google.com with SMTP id ada2fe7eead31-7dd924f6485so1596409137.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 00:15:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798532115; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dNR9AL685LtQTxHoOvBjHtIhAiV6Bn8IyT2NMNCm+DGpJNTDvzjT6shCxf3W5NttqK
-         cpE7lYF5OpGexKYXlU3M20/mQ/2u+ux5Lo75BMewX7aomQIPR4WwexgVq65hmU9jfTFv
-         uX9KqHvnGLK839rmPTGQ+v7jgnP9KOQfz7ob2rz5ALKajPHarBC622LxPmtBBFLbsz26
-         094VYI2JpYVwxVkgdz6Wr7gZcrmjQ1BNVTAHc+K8UNkC3pQatMZ3jtkgmXwJGLD/BgPP
-         oHKj79gPZQAUNv73dcts4jr9mYc3i1OtvFpJn9cttBHgjwulsWZVr74bpadZJvVQ3z/6
-         QbIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=jW9SI88pse3Gz2b8NC/IWPYljCkgvko/7bNs/9mUjzM=;
-        fh=BdivPWL+OokSMDT4ALVbg5NOs3PqbO0mUaP1hqGWlCs=;
-        b=GSYy3WcZH1L5xJ59gF6FW4qlK8DFc7xRTdpJntE5R+aHNRi4jUiiCTwPH/e6OK/LOm
-         c9BZOD6+c64TYmxB3IQ5k77KrAFgbF4ZGJ6YB90MBPCX3uUZfVzbnC6Jce7FJGMRoRho
-         +0l2nUWZRwxHrj2rNnaCbNk1cTOBT5k1aNqq4oRWU01kKeaIsUB6Jb1it2ZChn76eq9S
-         FlWMAgITsphWOP4451XtTaWmWmShA8lpNIoZrvbfGRc8avmH0UP9yvY5sXXsuHekwLF0
-         ElHpHbEufQW/3QnWOwVFD4DM2q//7C/uIl4vI2lCHYDin8TwAOUUIbo+UWMCNwhGlzVG
-         agCQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798532115; x=1799136915; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=jW9SI88pse3Gz2b8NC/IWPYljCkgvko/7bNs/9mUjzM=;
-        b=sxccwHxONP+FLykzuCURgjkLlxtdXh1T/nfdmri5AAKqYWLF3yvQD9JGVWkjf4PsEq
-         OcTH2L/hLc7qut0JvAQtHE/qtCpigd4xIEl7FTUYMr5iP1E32LD+z+LXnZ0YD3XgZBTs
-         Afcuo4aKTwaZeBvfBtQHGn8U0/3D2/AxmUOv/R6REyHeomDhEvRUsCfsDodGbuElqOJm
-         +wCAgefWxgWvSPNw9u1QW08S3nW/8SFuFypClLtsKqMbhQEqKyAuKucqU5sGDxZ7Ro80
-         80CSURJLlf8cTGCbNVS1ROnEI6uRwOJgfEJPq2A7ZB2Pk5jq4QdKtNjt14kIfUtTbXpf
-         B5tQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798532115; x=1799136915;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jW9SI88pse3Gz2b8NC/IWPYljCkgvko/7bNs/9mUjzM=;
-        b=LKvvLWb44sO0Otu9TN0GcXNxXe144CxHJdv0kIVKuEo0xxWxdkvi8DuNoa7JHTLYpF
-         JBOOkq4JGAAPACpvRWL1CoZFL/Gr/rGdNWvCO+ApDECRsIOsel63R4Rthwz9Em+ywuGU
-         7M9sm0IQbmYXZG200kYcITO3NzjkI6EfKSOuaJC15eRYx72mBklPbJxgS1EbXOOIlpu9
-         FN3S6uZ+sSj8YtyjbHud36gyMQoOFuQIa//bVvQSlVJCBDWi92ou8DSgqHyW4BF27HkE
-         A0JZ5RyWxc2bSltLC74yaYFAyS8YqgF13cAtS/fdrSTC4Wi/pXxKCV/P+YSvKvK3Oa4U
-         AxPw==
-X-Forwarded-Encrypted: i=1; AL+hErGyM9JgfCOmMBXzD0SwzoCbiH2QfHVSc+j+Napxvp1OGwmcyfuUnB12MoVJrRgbqtEvo6L26dy4i9zjVsU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEizIe+5KS7SZynN29WAwrM0FgXnNB4wfaCxHJivUxXUqWKHTxi
-	769Vr3s1Lmd31Hp0CAIihpBY+3WjaieFV8h4ZqfdQCb7ByK6fyihKiuGfcHnk9v1+AbtrmQIrOM
-	1m/dEJPQwcsuHDN+FXbiWAXrvcBdAXkI=
-X-Gm-Gg: AZFdTZf0bC1LsRvujaRBCH6Tia4ZNVHl/nZFBR0Yt4LHleycMLcAvyRGdNQgom4lAAw
-	7nJC3mf5t5hMFfzMN7e7nFEK4IOa4ZeBB0rWFHigqKHhqDQfQUxCfaBPn2e8ht1+sYlelGYroYz
-	yio0YdboywY3qzJ6vC5+J2PG3xK4wO8M0+X4+fmALvZZ8ioXzD22RxDd61AsAHu/aOh4x2aPquZ
-	Mohp/g471PPbCYn8yXk8txwWOs0V3CSutAXD/oR/o1I53dg2gZ5tNdL7PZFVmTn5tKVPv5deASw
-	67Dj/iNL5wuBeqMmLQhiPn6SwRt7DNwA2u8zDEBktiKoTb14IuHbK9SqJx7E8zCervtWf1Y3DFx
-	rzu+vp7LVrvbO9wOefmOPpAdxLVR3jmaQVr/EnGzZUuMIJnt1bPxcDChoH0HsvfV/eGKdi87zYn
-	8xk7IgCWrY4Zki0BR9JnlAZR1NyVx7MXNe5VWDL6QUycz6D509QVbdoQ8g/yh7rhjkim9cFM/2T
-	DZynB5SnD1cfBYwI9jYCPowCg==
-X-Received: by 2002:a05:6102:148a:b0:7cc:118e:7bfe with SMTP id
- ada2fe7eead31-7ddc0010f49mr5698979137.19.1798532115558; Tue, 29 Dec 2026
- 00:15:15 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 29 Dec 2026 08:15:13 +0000
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 29 Dec 2026 00:15:00 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=XLwW5jhn
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jz5cb2bkfzLmdD;
+	Tue, 29 Dec 2026 09:15:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1798532143;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=MnzVxtkjM0x0Ow5bftVvxfl9nQU3z8ied+GfVsFScjw=;
+	b=XLwW5jhnZKWfIXH602DMrPyDHP+7U5ghtmanj4FzLOlCgkdO0TxDW8nlarQumKSuiBPCKR
+	/1JSfADGm2/EqdhyhmuW+pLFqx+Kzemw4paaXIpw7cW4Y1yPOWJKwJfp2zjHHRB86GS5z9
+	fSlhQcX1EI/cj/sT+BlZm4KwSdgYknoL5AoDjkKxugHwTV9LQlhpWPhMtruJqMDxka+hEB
+	wxaulNBo5xe7BJSrq3sAqKipcaxrk+XBrw31V9Dm80lHlGgsrDbCq0yb5R+YzAMSim7a6p
+	zhur8ZHWZLMhBoRnKuz4YnjB7pyJEgJ257rtQ1hao/s4oKcpQ12MTTOEwd2FeA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Ido Schimmel <idosch@nvidia.com>
+Cc: netdev-bot+sashiko@kernel.org,
+	netdev@vger.kernel.org,
+	dsahern@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	linux-kernel@vger.kernel.org,
+	antonio@mandelbit.com,
+	andrea.mayer@uniroma2.it
+Subject: Re: [PATCH net-next 1/4] ipv6: advance the generation when a nexthop-object route is deleted
+Date: Tue, 29 Dec 2026 09:15:35 +0100
+Message-ID: <20261229081536.52447-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261227174846.GA24261@shredder>
+References: <609eaf1082df24964e5ef91b4bb9b9ea356a028d.1797513940.git.ralf@mandelbit.com> <179772747474.3147.2724439761969435975@kernel.org> <20261227174846.GA24261@shredder>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,25 +83,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Tue, 29 Dec 2026 00:14:59 -0800
-In-Reply-To: <fc56cee6-63ab-498b-a586-5188bc856419@oss.qualcomm.com>
-References: <20261221-perf-rcpufreq-static-supply-v2-1-7af1cc2ae89c@gmail.com> <fc56cee6-63ab-498b-a586-5188bc856419@oss.qualcomm.com>
-From: Peder Bergan <peder.bergan@gmail.com>
-Date: Tue, 29 Dec 2026 08:15:13 +0000
-X-Gm-Features: Aa3M54pdO_rRuCAWZi_vrGm_5OsHUVGzWO3iuK_8hTmSdrFLxrtSHS08qNEraZk
-Message-ID: <CAKHwh-GXNe3Az7OX-240VSw8Rk7nn7tfUCTK72nTL8cjpyhiLw@mail.gmail.com>
-Subject: Re: [PATCH v2] cpufreq: rcpufreq_dt: Propagate supply allocation failures
-To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, linux-pm@vger.kernel.org, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jz5cb2bkfzLmdD
 
-On Wed, Dec 23, 2026 at 10:25:03PM +0800, Zhongqiu Han wrote:
-> Nit: maybe it would be better to split it into two lines.
+On Sun, 27 Dec 2026 19:48:46 +0200, Ido Schimmel <idosch@nvidia.com> wrote:
+> On Sun, Dec 20, 2026 at 12:44:34AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> > Would it make sense to also give exception dsts of nexthop-object routes
+> > a sernum, or to flush or invalidate N's shared exceptions when any route
+> > using N is deleted?
+>
+> These are not good solutions. Unlike per-CPU dst entries, exception dst
+> entries contain state that cannot be easily recreated. IOW, it's not
+> cheap to invalidate / flush them.
+>
+> Instead, for dst entries that are not stamped but whose FIB entry
+> uses a nexthop object (i.e., exception / uncached dst entries), the dst
+> holder can take the cookie from the global serial number and validate it
+> against the global serial number.
+>
+> Then, any FIB change forces another lookup, but the dst entry itself
+> survives since it's not stamped (unlike a per-CPU one).
 
-Thanks for the review, Zhongqiu. If a v3 is needed for other reasons,
-I'll put the CString conversion on its own line.
+Right, this is indeed the fix I was planning too, although I was
+applying the rule to exceptions alone. But including uncached entries is
+simpler than special-casing exceptions, and harmless for the uncached
+ones.
 
-Cheers,
-Peder
+> This can be another patch in this series after patch #1.
+
+Since it needs the helper from patch 2, moved and renamed as you suggest
+there, I'll add it as patch 3.
+
+-- 
+Ralf Lici
+Mandelbit Srl
