@@ -1,84 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798502989;
-	b=mXzxMHaA7Fq9FQ1t00PvUGuI6IHz1bofrTEazC/0dQwygpgWkVc33aOnUIaMs4vs2wpD
-	 gInmM8fh3UVGbvU+wlgLcLLhUxWkgsGjqagLi4wvLoli5XJzrkFBCAIWrOHHnBBCeSVyG
-	 BamknNAk268YQ+2JWKjNQmDqj4leaGmx2hoCl2A1LzEhclIt6NroIq/6yDzLE9SY/bsIZ
-	 D3K2fey5hG5aeoFLpZZFawDSKbhHQdu22kw/PzoyJ54r9cqts1JNZBC6D/VKL8SCcBzOV
-	 F7VSXfvnjDHH85U5P3eWTy7PIDRt+qwfn4w/36bqVaGnA5AOPwvVeFALe1qe/04xGcQ==
+	t=1798503295;
+	b=WBReXNjYhezh6v4H998VeREMlEcXNBjKhhg3N9/vywPdBktdbtmZAylxzBnYVZ/REYqc
+	 jxzMjb+G+SWEFI62mQhtkjbvf9di/WEh5iVJCSCR+cymsOq7y7ivmXVPzRb/59loKlyEC
+	 ZbrOCPDfc7nHcNuouRMYuGqWFnXfuqe6Mo6pw/Z8LdslhzG879+5dvm6gFjwPkFrocxyn
+	 AqsXn9wthduoXbUQGlbNv+FHJ/II5nJgnDiJ8mWsEfns3LzvpSiX9EA1Rs99KTNGYS82h
+	 etYs1004LLkBxbQPRuAguafQJRvDtlB6fXNegtkEBnDG34fb7L8g81C2JOOpbPD4Zjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798502989;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=3tjhPMClKtR3hVBjDebLZ7/VdABbxcuoqv+yNJOh22I=;
-	b=UFvyi6qXeJJZITbq2ENGUXOU1fgyCVF0OdxzvkBg7UjnKVfxAq04Tz6OzioWLaTQbAQV
-	 KjKDLWxaauh2MgMJ1lidvd3ip1F/WVT723Lz+/AUzrW9wFhUtWxZ68bI4Aw5FGdVEbin5
-	 0QYJQMBu1xb/x4mezWbB905B/AaSbtzepYNdotAjW9FKCBRyV7/VlU0rch6IOCbgXa8eG
-	 R/TxcaufzhZXnH93lyC5VPmBu/vFRj8Xoz8EV+GYzyavRuYLYMefQVwLvpQlJrmzaf92t
-	 8VBsYdsSnSCINaO9Vh8HLQGsxeGum2egYhyz6/Y7X9mARgbmX+DFiHSIO3uXAgdQ2RA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798503295;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=WNHNZMrN3JHHnMU9SsBj5tOouRsHj3lpKbSyNo8otIw=;
+	b=fTDFno9ikBgatNqBZ2ui3p/8t/7n3GJgsJUiRRr9BiTnvJ540CqLocPRMdtNKQAwlwEX
+	 tOKDkgJhpkeD6BbOcBS26AxvP/D1v85gOa5dh1h1smEiD45bkag+7423JElL/cmp1u1rX
+	 XZ0D1CDg1mdADFh6Cgczn3ToWeFPpoOLC8IQhe9+ARnPpzOnY7tEGUMsyjxlNb6H/xN/a
+	 cw139FqMcOZ6ZE7Rl1AMaIbC0eM9gvAtHXdX82iWfTDhhkNDB25q3z1ciJUFFFutkKNuD
+	 cGtiLqzP9kUqhtUcov1IhkfQlCvSBVOSGFc6iJ2V4IaUoMsnzCAzGtGPG5WZzb7yyjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqmuCcOD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1937606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 00:09:49 +0000 (UTC)
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Vmv3xwSh;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 786B8606A31F;
+	Tue, 29 Dec 2026 00:14:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 786B8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqmuCcOD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E76961F000DA;
-	Tue, 29 Dec 2026 00:09:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798502989;
-	bh=3tjhPMClKtR3hVBjDebLZ7/VdABbxcuoqv+yNJOh22I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hqmuCcODV2BVRdLHCNmzRyT573sEyo+GT9A2+1MtPFh4mxQGluL/5sxPQBYdByyZ5
-	 4ueuUk9pfvM/sIplY0uHL3RxSgrogYFn3nNeuMO6FsODanqtRC2XgpRMBIsRkrArgd
-	 ilpAoUVPdR7827fEDxFGUwqxP8wml3z+XTAcdihCrkWs8S2upvx14DSFvu4rtAoC/O
-	 XpflRSdPT5Efk4pS3yZ82b3A0SwTmKgSmlDmdoGVwGTOJITvKHJKXfQsAs8H5ZiGjr
-	 6p7pKjQkHjBCaixrxdPR5xsEmL/+vFIjYRtl5yew7u/D7mHG6bNOdKwlWqSzW568I9
-	 Na5vTWi9CF2/w==
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 06092198003A;
-	Mon, 28 Dec 2026 19:09:45 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Mon, 28 Dec 2026 19:09:47 -0500
-X-ME-Sender: <xms:Sfoya85dDtC2xsoX0PPsoJf_jRInSEIdRImvYAKBsKCj95SkQKwnyQ>
-    <xme:Sfoya7nrYKWUmObQVtvTybhAEvNGtlMu-9sZv8vXw5R9dn1I-TRXX0ofs642zn0lm
-    xs0CANNb6JZ3_joAhXNmulVQSwNhAcfJiTkZSjZ6dV9h2NgjxNT8wo>
-X-ME-Received: <xmr:Sfoya9N9C44k6K40GbesDTNHakFZmD_StdVKL3V0pjBadJGZpjOmaz7FsA>
-X-ME-Proxy-Cause: dmFkZTEc8iGu3oso/OfKKyueY46deMdYU7luF/WoTRr3m4CW3xcpVt6AxGJ6wrYqweq2cq
-    YWNXx0K+UUNEP3tC68hwnoUHLBemkDTMiw2cScsX4oqIaUFEFsUbJa0fkY3o1i9AxMoXZz
-    qj2mVijlqPKZMBwPVXIJdaSdBapzzQUJO//CK2ZLxDVYrfluaBPkt2Ie/puEvb5qGaUN0d
-    EDX1dziKHkOjreEB0JkNhSQvlBoRM3gYl1FnclPm88Q7FG8bKCB6gv87HHmefmpjxFErZi
-    kelsk0oxsPL9FYYO0i/eU19atOl8T+XvRAHWHk82YZsitm/ze+1NwuPnOqBj52Vod0JoS6
-    P2sTvl7pkVVRNJ3lZ2Tu45yz0iRtszmxAALMT0D/5oCfUuSHZwSSI+Tq6vYmF9wlwMOOcM
-    ZFzc6D3PaOgIFsRJciVY+ZpPNoNsdv2IKeYS3Qr2oUZiL4pfpzuWzFWwo4ozXMpm9drhU6
-    ZsTDCZT1X4POGrkaXlbuaAEGFfs74vHLBlm/ipngjkblyo/pihK9yEfK6D4GX6tAU4y/86
-    HujvBA5dYOzBzab+HHbunKInjcBT94gxrordpe7Jnr7Oa1tu8ufDH0jO7QX6Q+vBaEBBZ8
-    TWOoY+IAIKbo3LXJKAujMqvBZOSxBOjgx8RuLyxqHNebwlM5nXLWCunb83Mw
-X-ME-Proxy: <xmx:Sfoya9rd30FJ5q7IYck_7UWq0Uslh-OSuo096oENtQbOb4ok0UE8NQ>
-    <xmx:Sfoya2vo9n7ZC_3dWm-_sXuxZ8p2igY24PcwRedQzedV9ZhdBiKR2Q>
-    <xmx:Sfoyax45X_qqbQ5_ZO1Zl6f79-KJRFQ4V1tPxL4cTEz99simCQnkbQ>
-    <xmx:Sfoya_T5kp3K3oPV82YehDe80wzrtKAIkOZkNbyJsDIR7wWGJpdAaw>
-    <xmx:Sfoya5myz6fb5qbGkKDH3tDsr6ndXRFSNZUb4vRJ1OUQWCVZGVdM_Cai>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 28 Dec 2026 19:09:44 -0500 (EST)
-Date: Mon, 28 Dec 2026 16:09:44 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org, 
-	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH RESEND] selftests/tdx: skip when the TDX guest device is
- absent
-Message-ID: <azL6OuAisqi_eqZq@shutemov.name>
-References: <20261228105152.3799387-1-eva.kurchatova@virtuozzo.com>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Vmv3xwSh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=WNHNZMrN3JHHnMU9SsBj5
+	tOouRsHj3lpKbSyNo8otIw=; b=Vmv3xwShSe6UWbPjoUYRrIxhpQPYJTC9SkCXc
+	Onm4WGT2+Xe4zTKbFyecKc5UbTmHDMcMM5+sBxKzpoZlEED5VaRxvJrKze0ReVU8
+	LJrUSPwlt9URxnxdaj9uUuzCrfe9wasV4EsUXFamAIAajSZS+trINXz/phNNGiXG
+	ol9M40=
+Received: from [127.0.1.1] (unknown [114.214.181.160])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAntEhq+zJrLAKoAQ--.787S2;
+	Tue, 29 Dec 2026 08:14:34 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Rob Herring <robh@kernel.org>
+Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org,
+ linux-usb@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, balbi@kernel.org,
+ heikki.krogerus@linux.intel.com
+Subject:
+ Re: [PATCH v18 1/3] dt-bindings: usb: add USB HS connector mux binding
+Date: Tue, 29 Dec 2026 08:14:34 +0800
+Message-ID: <179850327448.277783.9274545052695610851@mail.ustc.edu.cn>
+In-Reply-To: <20261228160900.GA437253-robh@kernel.org>
+References: <20261227020050.679134-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261227020050.679134-2-xiaqinghuan@mail.ustc.edu.cn>
+ <20261228160900.GA437253-robh@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,21 +68,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228105152.3799387-1-eva.kurchatova@virtuozzo.com>
+X-CM-TRANSID:3pYKCgAntEhq+zJrLAKoAQ--.787S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ww4rGry5Xw1kuFWUtr4DCFg_yoW8XFy5pF
+	W5tFs7Ar4DWFW5C3Wvva10ka4S9an5Xr47Ja48Xw4UAayYg34UXa1xtrZYvFy7Cr95Za4j
+	yw1Yqa1UXan3u3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvGb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
+	wI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
+	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
+	17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
+	C0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
+	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa
+	73UjIFyTuYvjxU2wIDUUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREPB2sxn6iBKwAks7
 
-On Mon, Dec 28, 2026 at 12:51:49PM +0200, Eva Kurchatova wrote:
-> verify_report fails outside a TDX guest, where /dev/tdx_guest does not
-> exist.
-> 
-> Skip only when the device node is missing, so that a real open()
-> failure, EPERM or EBUSY, still fails the test instead of being
-> reported as a skip.
-> 
-> Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+> What h/w is there that's a mux and not part of some other device or 
+> doesn't have power supplies? Please point to specific h/w.
 
-Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Lenovo Legion Y700 Gen 4 (SM8750): two Type-C receptacles share the DWC3
+controller's HS D+/D- pair; TLMM GPIO 29 drives a board-level 2:1 switch
+between them (node binds the mux + connector role-switch driver, no supply
+control).  GPIO 29 follows the receptacle; both enumerated in host role.
 
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+> This should be a port instead. If there's no mux, you would have a graph 
+> connection from the HC to the connector. The HC and connector nodes 
+> should be no different here, but you insert a mux in the middle.
+
+The rework drops `usb-controller`: the controller's HS endpoint connects to
+the mux's upstream port and the two connectors to its downstream ports, so
+the controller and connector nodes look the same as without the mux.
+
+> Don't define a new property similar to existing one (mux-states). And it 
+> is strongly preferred to not put properties in endpoint nodes (other 
+> than properties of the link).
+
+`mux-state` is dropped in favour of the existing `mux-states` from
+mux/mux-consumer.yaml; the endpoint keeps only the graph link properties.
+
+> Already has a type.
+
+`usb-role-switch` moves out of the endpoint and uses the existing
+definition in usb/usb-drd.yaml instead of a local `$ref`.
+
+> You've duplicated everything from 'port@0'.
+
+Both ports will share one port schema definition.
+
+---
+Prepared with an LLM writing assistant; the hardware facts and the binding
+decisions are mine.
+
