@@ -1,68 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798514291;
-	b=R08im95eUvoVKgQSwxg2INZrSpyAAP3TTLWNEgEQX6tONESVvmyIvZgHrMNgxHslc/j6
-	 jswiUa46bXyOwZ3PqF7IvmOD/IIMNwe0uaN7c6UrluFLfOr/rRjSKHkVGGa50DK4vL8Ue
-	 Y/e8RWjoFB7/UFIYhPUvOTfdRMiw58gtdrjmm+aSPIgp/vrOJF9GviZmB7W0VUk+kXmRV
-	 N/OXzitnD6A8K+XMIXP3vRJdKdAdWhpdpr/+Uw5kqoRx/YtvcSt5vUInBIOWthsW2x4te
-	 tlK13xwDgHYCjMZUDpVgtSaxQUrVNh423Nh34D0JGouY4jDGEkGcIC6pj7tloZP2UPg==
+	t=1798514409;
+	b=YTTpol0bT7hm+L+kNFjcV4z06qG+mfZmB35k9R+oPZC9hjoIjJJzH3zFolxEfDBAhzC9
+	 LbqCDkCPSpWRBtO1IoMHttcw4+d+oUqRvMIKZDEqFHTQqMiQ2NFDZcf+agp17Xb61S1MN
+	 arwwo/oEI/obBriZKjJME9SfxqNmMlwARU5beew7PT16mjuQ2d2urIDtWkNcA6xQL1mla
+	 MfJLzB0RR91fmZ0ovTkpI6WO3KcdL9qBFeb1Z5Wri1VwpqiAvvHOGCG/e0Sdy8cXRJLK0
+	 wz8ygVe6oO9JOrKchgZDjzwOoDTQ4xKRuzTDF2l5q794/frTq2Vuk0ZF5Z38ZpVBAQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798514291;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=fOt3qtBDmorpTgwx0bZP+jjguftYzV4o8DEuq90PWtw=;
-	b=DAsDLlTeLoEwmgxb5dhR+OMALsXXJRmtLr0AvguvVIZbzKdHhX0lKFzBdBwUgImM/Yzu
-	 VGvrl9VtqMqzM4XqW8ZUG6zlgsAAy0yUvdghc+Z6QaXkMg46REma6Tg0wAXEwfbamhbZl
-	 LJrH/LTfI3hYBe/QPmA6dv8YlsuiFlRjJBYf/aGrAfhorydKoYfrpCVzwVC8K4qVBjcpX
-	 zC7YqGexmWC2onjSYQx5GjhSio/pxZPym6N8c0qn6++MA1BlNfU8jQou0faawMlO2hhrZ
-	 6gRJpjSla8MXpU+gLzjjcN11NU8WLztzKJ8x0m4d3kVZBCQdpFUJK9ZjpjOR3uVVCvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798514409;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=8ZP88Q7lvSbEdeBZV/3jk6cxJ84+JGo+ffbCQR33aPE=;
+	b=HvfT/hCfdoJq0+fBZDvFTGb8PafUNwAXYHTluKwGAoX+ZcUWyc227zEZtzwRR5V2DzMA
+	 GTRojI3ez3WuYudSQBbl0el7pb/3JjwI9v6J7Ru7URi768Wl/T9g/hHpIF8B2FMRgxxkY
+	 DvRAgNA9QHiDMesDJQchYHol6HbRjAjz4ik0Ec5qqWR01/C+bMWkyE2i5fvpvShZSYL0S
+	 Axj4oTD8Qv5iXQcUNnoovRw6Qv4TAMrQN5Mzi+Kbwl8FT95EuCwm+DZUeezlWcj7j/5PG
+	 ohx+RSuwWitCY0TXJVtyNOI1Gi2BLuJIjHH5WKBI1OCg5lLp9fxmgO6v/EHfWid2xzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XMMprIZj;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgVHlmdm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44129606A682;
-	Tue, 29 Dec 2026 03:18:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44129606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2549606A31F;
+	Tue, 29 Dec 2026 03:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XMMprIZj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798514291; x=1830050291;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=fOt3qtBDmorpTgwx0bZP+jjguftYzV4o8DEuq90PWtw=;
-  b=XMMprIZjUJ3cKgRWIBUW2LkIc8vDew7PIlLW4CNAtlaV6ZOwPzlAYv8h
-   MXF7Xxi5B631kuFcSjbaWKXXUiIqlIcqPA4Ph+PkGarwd2eJJCjTKuu8v
-   NrYszCZQAweioV0BBIn+Q1mFwOWRsTd3kiCZRCCAPcN6XIHnyfW58ebYE
-   iKlCH1fGYRLdqFuQhkjhqmlMSiKCif/TwZUU5aZXl6m5By36yrbXBj70F
-   8aAmctwlhZF8rexImDxX/8qT+LPL5vG72DpoPVVZ4XA8bel0FVhYazE62
-   aWJmBn8jvXI2/lmMK2VLWbMvHgPhRC74soNZxzTBH7ucl3r7TtQ+bqVmo
-   Q==;
-X-CSE-ConnectionGUID: SHSZJ7v3Sfykawn9EXEK1w==
-X-CSE-MsgGUID: tNTShfJCQriD15i9Vv/3zQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7486423"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7486423"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:18:10 -0800
-X-CSE-ConnectionGUID: s2AmWY05T8izCD+rMyXV6g==
-X-CSE-MsgGUID: IhqRbEAMQ7aEQASzxsebEw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20527526"
-Received: from blu2-desk.sh.intel.com (HELO [10.239.156.26]) ([10.239.156.26])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:18:06 -0800
-Message-ID: <2ea52f94-abaa-45e6-9349-c5bd000a9496@linux.intel.com>
-Date: Tue, 29 Dec 2026 11:18:03 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgVHlmdm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8282F1F000D9;
+	Tue, 29 Dec 2026 03:20:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798514408;
+	bh=8ZP88Q7lvSbEdeBZV/3jk6cxJ84+JGo+ffbCQR33aPE=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=lgVHlmdmV3xFQaxeJDZmKR9QGmS8BFphJnMmstreNviBjXKySchItMf5ZLDp6Djpc
+	 QMEnHcjlYhItd83Xb9GuisvKMSR7mkDLvfvj7zkJqcHWJZUf3mRVe38YHooUnnqq7q
+	 AJuTZb0JEexQGwDhQClxrrXcqvRoutC3FGyBt98APgje9eOUhIUFyRYjlSzB1RTv9d
+	 2Z5MRxTHTgFFrrHT7kQ1RrDdd6iHhW0xJqN7yURYRQM1tx2gwLSRdfKftmju64rTWI
+	 I30eDGLU9GCVqjWeBVaMnurpZDEvWrHg7y698dSEoeB5Cj1ZmxNEIpzLaG8Z/cGQ8J
+	 s4GfecnZtyjMw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79C43393106A;
+	Tue, 29 Dec 2026 03:20:08 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,86 +53,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 07/18] iommu/vt-d: Implement device and iommu
- preserve/unpreserve ops
-To: Pasha Tatashin <tatashin@kernel.org>,
- Samiullah Khawaja <skhawaja@google.com>
-Cc: Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Jason Gunthorpe <jgg@ziepe.ca>, David Woodhouse <dwmw2@infradead.org>,
- Robin Murphy <robin.murphy@arm.com>, Kevin Tian <kevin.tian@intel.com>,
- Alex Williamson <alex@shazbot.org>, Shuah Khan <shuah@kernel.org>,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
- Pratyush Yadav <pratyush@kernel.org>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- David Matlack <dmatlack@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Pranjal Shrivastava <praan@google.com>, Vipin Sharma <vipinsh@google.com>,
- Ankit Soni <Ankit.Soni@amd.com>, Nicolin Chen <nicolinc@nvidia.com>,
- John Starks <dev@jstarks.net>
-References: <20261214011648.1324877-1-skhawaja@google.com>
- <20261214011648.1324877-8-skhawaja@google.com>
- <179790366835.2593083.9315688057886362367.b4-review@b4>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <179790366835.2593083.9315688057886362367.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v2] net: net_test: fix skb_shared_info alignment
+ in
+ gso_test_func()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179851440704.2143782.7855754305415919195.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 03:20:07 +0000
+References: <20261222030440.2331389-1-wangxiaolei01@kaihong.com>
+In-Reply-To: <20261222030440.2331389-1-wangxiaolei01@kaihong.com>
+To: Xiaolei Wang <wangxiaolei01@kaihong.com>
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ almasrymina@google.com, josef@bacik.io, arnd@arndb.de, wang.zhan@smartx.com,
+ nilayvaish@google.com, daniel@iogearbox.net, fw@strlen.de,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-On 12/22/26 09:41, Pasha Tatashin wrote:
->> Add implementation of the device and iommu preservation in a separate
->> file. Also set the device and iommu preserve/unpreserve ops in the
->> struct iommu_ops.
->>
->> Preservation is refused for devices where ATS is supported. Carrying an
->> active ATS configuration across kexec would require adopting the ATS
->> state in the PCI core and in the context entries, and handling the
->> disable-to-enable, enable-to-disable and STU mismatch cases for a live
->> device.
->>
->> Note that the preserved iommu root table, context table and device pasid
->> table will need cleanup as devices do not go through the release flow
->> during kexec. So the stale entries need to be removed during shutdown.
->> This is done in the next commit.
->>
->> Signed-off-by: Samiullah Khawaja<skhawaja@google.com>
->> Reviewed-by: Lu Baolu<baolu.lu@linux.intel.com>
->> ---
->>   MAINTAINERS                      |   8 +
->>   drivers/iommu/intel/Makefile     |   1 +
->>   drivers/iommu/intel/iommu.c      |   9 +-
->>   drivers/iommu/intel/iommu.h      |  13 ++
->>   drivers/iommu/intel/liveupdate.c | 253 +++++++++++++++++++++++++++++++
->>   include/linux/kho/abi/iommu.h    |  29 ++++
->>   6 files changed, 311 insertions(+), 2 deletions(-)
->>   create mode 100644 drivers/iommu/intel/liveupdate.c
->>
->> diff --git a/MAINTAINERS b/MAINTAINERS
->> index f4e578c99feb..b6cdab832bd9 100644
->> --- a/MAINTAINERS
->> +++ b/MAINTAINERS
->> @@ -13696,6 +13696,14 @@ S:	Supported
->>   T:	gitgit://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux.git
->>   F:	drivers/iommu/intel/
->>   
->> +INTEL IOMMU LIVEUPDATE (VT-d)
->> +M:	Samiullah Khawaja<skhawaja@google.com>
->> +M:	Lu Baolu<baolu.lu@linux.intel.com>
->> +L:	iommu@lists.linux.dev
->> +S:	Maintained
->> +T:	gitgit://git.kernel.org/pub/scm/linux/kernel/git/iommu/linux.git
->> +F:	drivers/iommu/intel/liveupdate.c
-> Add:
-> L:liveupdate@lists.linux.dev, and also
-> C:irc://irc.oftc.net/liveupdate
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Tue, 22 Dec 2026 03:04:40 +0000 you wrote:
+> The gso_test_func() test builds skbs with build_skb() using sizes
+> derived from the logical data length.  For the frag_list members, the
+> non-uniform layout uses 1- and 2-byte members, so build_skb() ends up
+> with skb->end == 1 and skb_shinfo() pointing at page + 1, leaving
+> skb_shared_info unaligned.  The head skb has the same problem:
+> sizeof(hdr) is 9 (including the NUL), so sizeof(hdr) + linear_len is
+> 9, 17, 1009, 1509, 2009 or 2010, again misaligning skb_shinfo().
 > 
-> also, do we want changes to drivers/iommu/intel/liveupdate.c go through
-> liveupdate tree or iommu?  I would prefer for them to go through
-> liveupdate tree.
+> [...]
 
-Please route driver-specific changes under drivers/iommu/intel/ through
-the IOMMU tree. I also don't think there is a need to add a driver-
-specific entry for IOMMU live update.
+Here is the summary with links:
+  - [net-next,v2] net: net_test: fix skb_shared_info alignment in gso_test_func()
+    https://git.kernel.org/netdev/net/c/dcf01c1acc95
 
-Thanks,
-baolu
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
