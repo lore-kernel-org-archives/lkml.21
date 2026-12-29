@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584795;
-	b=UCdLn/QpfpkKOYNsLvITaI7ZdgKSY7fCdl/Ox/5cANtgiqrQ1Su5sn1hCaPIP/f3li+M
-	 Moxpr6ZFVqd7IJtefMBrJzE/sqdpkOx0qqyHDq6N36BxwMYWLc79Uh2G202U1ZvMuHb94
-	 4tQncP8kAiT22xaoijcFAsN7/GlHSnQAZctOh6Md3jX78WRpYhd36a9fnIJalWoOq21rB
-	 NOj05//B+5ANNsNJJKHCiyULlzoxuKHGvQZUguz+vcENOA1QrFmoGLqFYff1BEmCpJX8M
-	 /bT+KVRwPBz0HUDSiOT1jHJsE+dO8Sovb8mZlyRVPINnMdOPMmJQGCzBRxIYJ24f+SA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584795;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZqNjSXtIgr3+JGw1omZQ1rPd0+oMTQuo1+wJmJJsbvI=;
-	b=NVloeNQQ/afw4Fciqr0k66RvUCuXnkaEfUre9dvhJAjeCRjsnbNHbPc7pqIUAciN0cL3
-	 6ywpwmCvDGYPEZ0bAX9CjkfI4djoVhafOsjzp5mmaJIhfe7BtI6+fQDLD0TbOCculTEpE
-	 xEz4OjUaT17guR4Yg/Epw0KSOprmfIvwO4EIjRydlxovZnhW7n3yC+qhhG3SZA6keuK4o
-	 c5haPLZLzlhodWaZUuWrFoPVx4W+IEuMdsCzyTC1wJ/CX9IlNzD8q9DpFybXAGULW+cuN
-	 Bhl8Mc5UkCLG30z2WKCAp4clRTlGGkPRSEliYYqnqWmAYelXT8eTr/ZIhLPa7evO+VA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mGR/mx8T";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798584925;
+	b=Ai7tOL4xaPhYO/IcBx3dv8KoOJ7v5IJBNUmeN66r52CA45L2/N9eKwpiIJYVjFAJwR+7
+	 OUBFXQ0Gh7vd4651umTnLwvSqXVZThT12hLJ3tRn+9bjM34pS0cG3beklim5+Elf0LtR8
+	 dvDpZdJw9CARTf0ZgM84v3oF5WlIp1ioEWRdTL4wYntS/tAJTqJ8lI3Z2iyh+aShwbzV1
+	 wIEazWx6P3EQaciv2Hs5IkFIs6waPbOfAodMkKd4p4LaHP7i2aHTyJCxbvp2DetCVeu4v
+	 pUdMsMLycuXwBaCFDgXIvoKu2Wm/4Dfh557d+wWlqPXzZ7cH0iGiBcb9OeImLduYtWg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584925;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=iUJn8Km/o17z4c1Vc6k34TtCa8qwEL9esnbZGkg+iHY=;
+	b=Yf6iNXcI+0COF62CjbVJSKqXH5EQUOeJU9GJDVmzCQwg13jNqw14/sQMLGH1MgThbhlM
+	 bsj3fWktYTFRFBTkg7LqRbUCr5c5TZqFrXOY3/BMp1msb92e/zvQlJtzqcmPz7sP9Buit
+	 XrW7qcgd2qjO5qnJpuncyVZfafdG1e4ToTcIYuRWt2QUrjXdSf9pf3XYpEkkrFcp9V6Fu
+	 jQXjfSwhHkU22oHYTFdZjfh1zCdbpsYysMD5hg+Gn0ILg9YV3TzLdKIRyEBUT2yYw8pmn
+	 4osZNi5yzMGg/pTKAn2+8wAemI1hCxfhympqCXC2l02tx64HzmUrV3Ta7fKLNuL2k5Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HCEpSRyk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BAD606A31F;
-	Tue, 29 Dec 2026 22:53:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0238606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:55:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0238606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGR/mx8T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CADA61F000D9;
-	Tue, 29 Dec 2026 22:53:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798584795;
-	bh=ZqNjSXtIgr3+JGw1omZQ1rPd0+oMTQuo1+wJmJJsbvI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mGR/mx8ToToeDTtCWncFyGelNtg3RVgwEMr9/14ZReLBLVywfJOqqVcY3dBm97cHl
-	 giE02dO3RmvOEyE9g+pJIOBuJ78t+aD+Rb7R5TISarxp1FiLEZqe526NOd5SIRxxwL
-	 5kvOx4Z6qFhGyU/WQL719Nb6rk/d1QJayr7AP8muXAKDXwl4Zi5P1pefpzcYKPq4T+
-	 C39dHhyD7y+i83fF6UQibeOrbDk7Sz+cRHnnAckxoJoTEQr3hMtazqioD3fgK1S+dx
-	 vRCMmXLk3XwG2KrGIUJTL9Kp1LakMa+AcSUEp74u+003Dfa4PJP5kPYtrKoCja0+YX
-	 dH4srxhyCK+cA==
-Date: Tue, 29 Dec 2026 16:53:13 -0600
-From: Rob Herring <robh@kernel.org>
-To: Pengfei Zhang <zhangfeionline@gmail.com>
-Cc: Saravana Kannan <saravanak@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	devicetree@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, zhangpengfei16@xiaomi.com
-Subject: Re: [PATCH 2/2] of: Drop the bin_attribute from struct property
-Message-ID: <20261229225313.GA3522784-robh@kernel.org>
-References: <20261227145312.71222-1-zhangfeionline@gmail.com>
- <20261227145312.71222-3-zhangfeionline@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HCEpSRyk
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso6918763a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:55:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798584923; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XKXQKUWoFjV2wwx/mjQsD9TIcdw3EJNx1aYRxxN4ECfuFpQVNyFxzdHvZwBwJbammf
+         4qZSBXVbTVkPg/3h8X2gWBE0Y9uXb9q/QcB4XwUW/MK+ZsI5A6Y+pGvH2oLAbHH0j1fX
+         Nt3A7Toq2MZPn4V7Ou7MEDXqKohoCa0PfPgxz7J/v5BYrOwOEz5qxlIA89FD/utFpOrs
+         hpmcw4SUU6V6c05xosFqGPfWS68cTEt4qW9VZeN/hVmacosQ9qtpv//DWSVVzuClA10M
+         F0IyT4nX28ZWc7EK92XK8YxfOxx5sb7kH6BBUegehPbQ3puiKwYlr5HkW86J12wIAR7v
+         LR1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=iUJn8Km/o17z4c1Vc6k34TtCa8qwEL9esnbZGkg+iHY=;
+        fh=1bxj4MgHN9bPXoFs79xEM1n6xTXHMlmBGLgaoFTCUwo=;
+        b=PFErt0XuZeTn1MLPdPDZfp5in4yjQlE+n+mA36zVzSPJVcrxVs78KzI58IjmZ0HPGW
+         1X5g41NtX8tUjoyFTPpH2C+swt68jghkBCufhtOXjRhmi+Mv72Oz4g0v9rX9uGvVe1RF
+         4dOkESMsRQEaEqTAh0ZXsMRHSWeN9C3SZaN7n1Uosa+z1OeQgaBN3nOjvYjzNd3CLT8K
+         yd6SH0augA6XcaG5tEG2qvElyCr3noIGRnePa5OhR5or+GhhUxOOZvtIEqOGPmmcVVAp
+         KpJVNPtz/gt1hKznjm1cDQttvaghwCUrd/rHqrBYLrcaF7l4Veo9HLo/9d2rlZRIuT0J
+         noQg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798584923; x=1799189723; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iUJn8Km/o17z4c1Vc6k34TtCa8qwEL9esnbZGkg+iHY=;
+        b=HCEpSRykyJCSY4Xue3JX4YbAtjlizqBp0VSeQN79DpOFg9laXeh683ATc2qk2Tsr57
+         eZKhysS/Uacm7TigMsO5wyNqnDJRXfDCkPSMGwb/AAaXoz3De4NZFR1dNtZ2Ya4tbO6F
+         p4iPEbeafDdDiY5IUZzENLhrhAk2dxe/QZ2X61JYt95dOIiE6VgWAwK1ZRUFyCbg4Jp9
+         0j++bxP0psmtSZCPwEYq2YjifQzpiwIBNmNtG1TCR88vh+u1Ek6WiuROfGw0vaimRAar
+         7FP1Ed9GmYNaMDUq3n08qlQqpMLRp2NZmHUrWiGXYEhxYSykOo+8KEjgH6kofPHX98Mh
+         ExOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798584923; x=1799189723;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iUJn8Km/o17z4c1Vc6k34TtCa8qwEL9esnbZGkg+iHY=;
+        b=jwrcp6Gw9BwCdEEwsXDfPXcrliwuDTB1Wklq2ldnnEAHzHPFp+AuiMUUJYJbXpZe6v
+         qZm9ZRiOCJJbfTZl7TQtVt2MPTueym3mgiApx5r5RjUPV60KJmiRQVI74CwsxvECxxy+
+         ybdN3BW5USMzrQT9Y5egWOGrbQcmDaV3hkOwLEej8kbapTLdEA6Pt/botw0yrjeMkdug
+         jwbee3CVm9GhjhPUj3+ZNoSslCrKFDPuY4bsBO8gf5zKMloutm/wBXBQ+hXb9KWvmM32
+         2DBWqA3aGHQMOAhichk1HT46ht9qcihKfoZ9LXs73IU6II2eGoxSNnrsGVKqAuFW9O+a
+         fJPg==
+X-Forwarded-Encrypted: i=1; AL+hErFZx+/HrkdW/UlRvn+5zw4STohgipaCZjqQd1DssZHy2PX3fHwHnSklUWlZNjk7WNOkifhF9Y5WdqffrBA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZDiQMjtYD9ktP+8PZyDAH438jmRhVU7wd7cVzv7BomvxyafTJ
+	UClWYFenPy2TaUNOvm8nc22i23Gb8DixovU7nPVFPjBjqaL9EM1AZgEGMsF+LHBK36y3doQXPjO
+	kspSZvcEnvucf6ag5dZpGjskVk+yN4lI=
+X-Gm-Gg: AZFdTZc2SJA6s+xsOfqpHaDrKxD+2AI9EmAxbXaAzokKMNXuLGyvwq1GxZdfWospPpJ
+	KMf1cDw9bsnCN0d+8LkfQ1YLkaU8AbBfL+772M18d5FqwWJRn4iXjpwokvvJfiF6PZW9mwu8Y6z
+	ObjtqHjmIcqmwBtMd5FVtoZ1E3wPN4/fFJtxZmmi/qwmbo/GJZIjhyMY/bpzyQfDU8lTr8GJ8CP
+	ICUlO+Jt24XyPm1MSg8Us78rVn4Aw8EV6fHNQjSYfgLSr0npHBvK6FWlS1QmZDY9oFA1ElYoTgQ
+	Z32Zx5cgzzU9yRn4bCtgwrD0COIsQ1Of6UTDKzVQdAoR43aimLqw0nAaa6iGcRDWZ5PvIDJ8HQB
+	d8nr/m+BSnZSpvWzFVuoWaVj8Wwc35rq7UvAUIQQqpAWcVRI5Psj/DXZ16AeWgcZ0xLUuQYBMWQ
+	/oxuLpqaeltKBhyiU=
+X-Received: by 2002:a05:6402:2113:b0:6d4:f050:51f5 with SMTP id
+ 4fb4d7f45d1cf-6d4f05f97a6mr10642900a12.33.1798584922794; Tue, 29 Dec 2026
+ 14:55:22 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,177 +104,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227145312.71222-3-zhangfeionline@gmail.com>
+References: <9d1c4cee-d768-44a5-8a5e-bdd666391f53@yahoo.com> <e84831c7-96a4-4410-956b-27012342bd7f@yahoo.com>
+In-Reply-To: <e84831c7-96a4-4410-956b-27012342bd7f@yahoo.com>
+From: Luiz Angelo Daros de Luca <luizluca@gmail.com>
+Date: Tue, 29 Dec 2026 19:55:09 -0300
+X-Gm-Features: Aa3M54o7UBLr99__2Q840vOPBzcTMFgW8WFia41LaOsyLAPYQ8NiWj0A0sIdN88
+Message-ID: <CAJq09z59_KSDGJ3eHGWvSMq9qBY33eSiJ72mbhJDcJYgdoJ=RA@mail.gmail.com>
+Subject: Re: [PATCH net-next v25 02/15] net: dsa: realtek: rtl8365mb: add chip
+ family infrastructure
+To: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org, 
+	davem@davemloft.net, edumazet@google.com, pabeni@redhat.com, 
+	linux@armlinux.org.uk, maxime.chevallier@bootlin.com, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, alvin.sipraga@analog.com, gusfmora@gmail.com, 
+	kuncy7@gmail.com, fabianotassotti@gmail.com, gabonpivovich@gmail.com, 
+	contact@c127.dev, o.rempel@pengutronix.de
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Dec 27, 2026 at 09:53:12AM -0500, Pengfei Zhang wrote:
-> Every struct property embeds a struct bin_attribute for its file in
-> /sys/firmware/devicetree, which repeats the name, the length and the
-> value of the property.
-> 
-> Use private binary files of sysfs and drop it. struct property goes
-> from 112 to 40 bytes on 64-bit with CONFIG_OF_DYNAMIC. The name of the
-> file is not kept either: to remove the file, try the name of the
-> property and then the names that safe_name() may have given it,
-> OF_SAFE_NAME_TRIES of them.
-> 
-> The pointer that identifies a file is the property. The file is gone,
-> and all reads of it have returned, before of_remove_property() or
-> of_update_property() return, so the pointer is not used after the
-> caller frees the property, as pseries does. For that reason the names
-> for the removal are allocated with __GFP_NOFAIL.
-> 
-> Nothing changes for user space. On arm64, with the devicetree of an
-> SM8550 phone (3591 nodes, 17351 properties), 1216 KiB less are
-> reserved at boot for the unflattened tree, and the kmalloc caches that
-> had the names of the files have 272 KiB less in use.
+> instance. rtl8365mb_get_family_info() and rtl8365mb_is_d() are declared
+> in a new rtl8365mb.h so that the VLAN code can use them too.
 
-The same duplication exists for node names. It's worse because there is 
-'name' and 'full_name' for without and with the unit-address, 
-respectively. I'd like to get rid of all users of 'name' and make them 
-store it themselves if they need it (there's a printk format specifier 
-to get the string) or have them use full_name instead. But that should 
-be indirect because I also want to make the node and property structs 
-opaque.
+It is not specific to the VLAN code; L2, table, and QoS use it later in
+the series as well.
 
-We also store 'name' as a property. We could probably just get rid of 
-that (at least on anything but powerpc or sparc) or make it just a 
-sysfs attr and not a property.
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb.h b/drivers/net/dsa/realtek/rtl8365mb.h
+> new file mode 100644
+> index 0000000..7b0c710
+> --- /dev/null
+> +++ b/drivers/net/dsa/realtek/rtl8365mb.h
+> @@ -0,0 +1,28 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +#ifndef _RTL8365MB_H
+> +#define _RTL8365MB_H
 
-> 
-> Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
-> ---
->  drivers/of/kobj.c  | 54 ++++++++++++++++++++++++++++------------------
->  include/linux/of.h |  3 ---
->  2 files changed, 33 insertions(+), 24 deletions(-)
-> 
-> diff --git a/drivers/of/kobj.c b/drivers/of/kobj.c
-> index 7f97e28d0..cf12396ae 100644
-> --- a/drivers/of/kobj.c
-> +++ b/drivers/of/kobj.c
-> @@ -26,18 +26,26 @@ static void of_node_release(struct kobject *kobj)
->  }
->  #endif /* CONFIG_OF_DYNAMIC */
->  
-> +static ssize_t of_node_property_read(struct kobject *kobj, void *priv,
-> +				     char *buf, loff_t offset, size_t count)
-> +{
-> +	struct property *pp = priv;
+Use _REALTEK_RTL8365MB_H to match the other rtl8365mb_*.h headers.
+
 > +
-> +	return memory_read_from_buffer(buf, count, &offset, pp->value, pp->length);
-> +}
+> +#include "realtek.h"
 > +
-> +static const struct sysfs_priv_bin_ops of_node_priv_bin_ops = {
-> +	.read = of_node_property_read,
+> +enum rtl8365mb_family {
+> +       RTL8365MB_FAMILY_C,
+> +       RTL8365MB_FAMILY_D,
 > +};
 > +
->  const struct kobj_type of_node_ktype = {
->  	.release = of_node_release,
-> +	.priv_bin_ops = &of_node_priv_bin_ops,
->  };
->  EXPORT_SYMBOL_IF_KUNIT(of_node_ktype);
->  
-> -static ssize_t of_node_property_read(struct file *filp, struct kobject *kobj,
-> -				const struct bin_attribute *bin_attr, char *buf,
-> -				loff_t offset, size_t count)
-> -{
-> -	struct property *pp = container_of(bin_attr, struct property, attr);
-> -	return memory_read_from_buffer(buf, count, &offset, pp->value, pp->length);
-> -}
-> +/* how many names safe_name() tries after the original one */
-> +#define OF_SAFE_NAME_TRIES	16
+> +struct rtl8365mb_jam_tbl_entry;
+> +
+> +struct rtl8365mb_family_info {
+> +       enum rtl8365mb_family family;
+> +       const struct rtl8365mb_jam_tbl_entry *jam_table;
+> +       size_t jam_size;
+> +};
 
-It has never been clear to me when we would ever need more than 
-one try...
+Patch 13 adds the kernel-doc for this struct. Please introduce the
+kernel-doc here with the initial fields and extend it as new members
+are added across the series.
 
->  
->  /* always return newly allocated name, caller must free after use */
->  static const char *safe_name(const struct kobject *kobj, const char *orig_name)
-> @@ -47,7 +55,7 @@ static const char *safe_name(const struct kobject *kobj, const char *orig_name)
->  	int i = 0;
->  
->  	/* don't be a hero. After 16 tries give up */
-> -	while (i < 16 && (kn = sysfs_get_dirent(kobj->sd, name))) {
-> +	while (i < OF_SAFE_NAME_TRIES && (kn = sysfs_get_dirent(kobj->sd, name))) {
->  		sysfs_put(kn);
->  		if (name != orig_name)
->  			kfree(name);
-> @@ -67,6 +75,7 @@ static const char *safe_name(const struct kobject *kobj, const char *orig_name)
->  
->  int __of_add_property_sysfs(struct device_node *np, struct property *pp)
+You can also drop the kdoc header signature as suggested by Jakub:
+https://lore.kernel.org/all/20260527173610.5cd14e85@kernel.org/
+
+> +
+> +const struct rtl8365mb_family_info *
+> +rtl8365mb_get_family_info(struct realtek_priv *priv);
+
+Since this only reads static metadata, priv can be const struct realtek_priv *.
+
+> +
+> +static inline bool rtl8365mb_is_d(struct realtek_priv *priv)
+> +{
+> +       return rtl8365mb_get_family_info(priv)->family == RTL8365MB_FAMILY_D;
+> +}
+
+Please replace this with rtl8365mb_get_family(const struct realtek_priv *priv)
+(introduced when first used in patch 5). Per-family boolean helpers do not
+scale well when adding other families and encourage !is_d() checks that
+implicitly assume family C, whereas returning the enum allows explicit
+checks and compiler-checked switch statements.
+
+[...]
+
+> @@ -3059,30 +3064,22 @@ static int rtl8365mb_change_tag_protocol(struct dsa_switch *ds,
+>  static int rtl8365mb_switch_init(struct realtek_priv *priv)
 >  {
-> +	const char *name;
->  	int rc;
->  
->  	/* Important: Don't leak passwords */
-> @@ -78,30 +87,33 @@ int __of_add_property_sysfs(struct device_node *np, struct property *pp)
->  	if (!of_kset || !of_node_is_attached(np))
->  		return 0;
->  
-> -	sysfs_bin_attr_init(&pp->attr);
-> -	pp->attr.attr.name = safe_name(&np->kobj, pp->name);
-> -	if (!pp->attr.attr.name)
-> +	name = safe_name(&np->kobj, pp->name);
+>         struct rtl8365mb *mb = priv->chip_data;
+> -       const struct rtl8365mb_chip_info *ci;
+> +       const struct rtl8365mb_family_info *fi;
+>         int ret;
+>         int i;
+>
+> -       ci = mb->chip_info;
+> +       fi = mb->chip_info->family_info;
 
-If we guarantee that child node names are created after properties, then 
-we don't need safe_name() here. That's only needed for child node name 
-and property name colliding. And we should probably modify the node 
-names rather than modifying property names.
+Use rtl8365mb_get_family_info(priv) here (and drop mb). That also
+gives the helper a caller in the patch that introduces it.
 
-> +	if (!name)
->  		return -ENOMEM;
-> -	pp->attr.attr.mode = secure ? 0400 : 0444;
-> -	pp->attr.size = secure ? 0 : pp->length;
-> -	pp->attr.read = of_node_property_read;
->  
-> -	rc = sysfs_create_bin_file(&np->kobj, &pp->attr);
-> +	rc = sysfs_create_priv_bin_file(&np->kobj, name, secure ? 0400 : 0444,
-> +					secure ? 0 : pp->length, pp);
-> +	kfree(name);
->  	WARN(rc, "error adding attribute %s to node %pOF\n", pp->name, np);
->  	return rc;
->  }
->  
->  void __of_sysfs_remove_bin_file(struct device_node *np, const struct property *prop)
->  {
-> -	if (!IS_ENABLED(CONFIG_SYSFS))
-> -		return;
-> +	const char *name;
-> +	int i, rc;
->  
-> -	/* safe_name() failed, there is no file */
-> -	if (!prop->attr.attr.name)
-> +	if (!IS_ENABLED(CONFIG_SYSFS))
->  		return;
->  
-> -	sysfs_remove_bin_file(&np->kobj, &prop->attr);
-> -	kfree(prop->attr.attr.name);
-> +	/* The file has the name of the property, unless safe_name() renamed it */
-> +	rc = sysfs_remove_priv_bin_file(&np->kobj, prop->name, prop);
-> +	for (i = 1; rc && i <= OF_SAFE_NAME_TRIES; i++) {
-> +		/* The file must go, the caller may free the property */
-> +		name = kasprintf(GFP_KERNEL | __GFP_NOFAIL, "%s#%i", prop->name, i);
-> +		rc = sysfs_remove_priv_bin_file(&np->kobj, name, prop);
-> +		kfree(name);
-> +	}
->  }
->  
->  void __of_remove_property_sysfs(struct device_node *np, const struct property *prop)
-> diff --git a/include/linux/of.h b/include/linux/of.h
-> index 44d83133a..ae28613c8 100644
-> --- a/include/linux/of.h
-> +++ b/include/linux/of.h
-> @@ -36,9 +36,6 @@ struct property {
->  #if defined(CONFIG_OF_PROMTREE)
->  	unsigned int unique_id;
->  #endif
-> -#if defined(CONFIG_OF_KOBJ)
-> -	struct bin_attribute attr;
-> -#endif
->  };
->  
->  #if defined(CONFIG_SPARC)
-> -- 
-> 2.47.3
-> 
+Best regards,
+
+Luiz
