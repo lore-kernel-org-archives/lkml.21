@@ -1,79 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798561201;
-	b=TTXGGP0TCVdV6xH5zIOcmQDjGm8J7C9sY+s+pqyMZKCptRZQjlD4gqGC/7/4f3/mlaiK
-	 bgWs8X/snV/xxtlxGxOuWjjmkfypoPWm/PZDsB2gBvEK/oR2Vbf7lIqBvK7eA6306wYgc
-	 9j++WXVtKd2BacAb/8FOnEej7Hli479Kn94RZHZVF8uWY5r3YR0wgUG67nTBmliSGuEzo
-	 w4alIcADEfGd81VxX3JSkUqxbGttGFnEinsW6HsyC4faI90HtbXY3Inqc/Y2REFW6Itcs
-	 gvQcewij7nle2gEmTfjUAjuJ29MKPzQbASWDwiQgN7bDtFmSuusSt7FGA+IkdUoJfvg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561201;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CDqk/z6iVAQA/kZ2A6AAgTRuBDwynQwsTPfJmRIkplw=;
-	b=PoAiMNjBDBk/BgNbj9gB+GZfRMAK41xMyBh/AH9HYsbYB33/yk2ZqS3JDvzu4BzwRYU1
-	 IBgCMBFh3xN6hPUlLee8NgS3ITLkEVKP9innNALZCJpquFjlgBAeF6ckChFJVuAp0a+hl
-	 CRdT+giCFrY4o/1wBLwmB90yOoGI6OKN/jLUmA9jUYKzCkSU6XDIdQ05xiQi6XC47ArAx
-	 hvYKidwGnHUO4dXhph77FPuNA/Pwb4yDCZaouejRIjxwOqXMTjZ3HLzZKMCNecpOwZWGC
-	 rxOYP9/V6nG1h99xEph6kb0XYi6MHXnYuow+2XXF6h0Z21zml8MUlAWPrbOMS/lkimw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9sLQFvZ;
-	arc=fail smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A370B607C3DC;
-	Tue, 29 Dec 2026 16:20:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9sLQFvZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798561200;
-	b=EWe/GVzTax4zWXNNdeD0QDjIG3pehZPzNKHHHEbNWRr228WBDBODx4M7MTvdZwx0sDGi
-	 WN3F7hKazuHi8ex0+O6fj8RnSv5vVG0Pw3CLMdqWppXMfHwMDdGp+xEiTmHNHNFme+7bY
-	 ylBtKjLxcOOxP0HiFfujS8mOlytL9l/KC9Nke0iATiH1HPhqsfsYl8+VNYXK0MnJLpbcA
-	 ruf+ioXHRAkFJrCddho90wyYchj4kqsnxlFrnxPIrA8/OL/QFLMDtupcf0Y+rHlLmH6H4
-	 s49TI4haj4UBUvmmLnh3iMWTBj0kH4dyds3y7NmL9hYZV1DS9DCphF0RlWK62QS+7pw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798561200;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CDqk/z6iVAQA/kZ2A6AAgTRuBDwynQwsTPfJmRIkplw=;
-	b=atZJxW4UnGaKYCfjLGv8DRuPKF4uCQREurSvi1GoDTr8OuYeI4IrUZbXwAYQ7ny1iI0b
-	 vN1EtCLEbublI89wIw9NyfUKQGYxlSIUEi0EMEz9gNCSV596bxDSL2ezyPnIeVJad30yi
-	 RKFltDupglLSLHcyo6PXtPQJno4f5uc3mYrVBb3tK9CAAQbh3sr5CI+ByL7u/ynE5043N
-	 EA8XebGzivByi5cHh4Bs2LLhqFXbypZSvJyjFnu6HSrKIHXWHOAcuEAJ//tVdXMgavjwK
-	 16XezZJ9J7anAPnsDXL6nNREN0FhSvmumQ0ayvQD74UZSP9exlWu6K0BYnfpP9Dgcsw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798561227;
+	b=O3QynbA5x/mcKl8Hzi/vJskjIa0nN9EkB2QgR3vX+s3gWe49vGDDKf6LtIewvLUtNmTd
+	 koNIWsk1YeMFxNYhq7DvJMYIlKA4HzE5dwQsKlMKlg8L5Qv9JN5EpuqfYC4xqI7olGd3c
+	 BWV8UBYKjkqhL2aqx1k3DfSpS2zeK2kuwcMzXi5XUaKO9kDaOjEk2jA6dCOBTUSlWV2uA
+	 2YxuOQXPtWmkdfLd+eM9c9aADDAmkFyPC2dzLK6hvpRjpkTajTiE1DbLwdHhoofqxYxNM
+	 sqaEeos5I4kItvMUYV9yC7gIJIp3tkCJifaWCWyysiGEGb/vpAqEk4uvfH5rIftrSTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561227;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=b+PDrksIOJX7Nsb8A664y0W2xdZE2eZTHyAV3Fe0FHc=;
+	b=Gu5I4FzYawHpXzO0QMx3UUWYtc9Oy2b8lEjyak70+yMKG8BOKH26akW5IESqZ2hGQGja
+	 gxTh99JO9/LTk9f9Lv+T0N0mpzS4HtcFGC8OEGDVqa7p2sftFzIyJkty1G3ikBLWx+vsO
+	 C3d4s7o61nReiOcb90WxG/XpstNx+U8gdZZEkF3/AvSxBLhD0ukWAR5n0TVxgUABZL+pu
+	 /2V/GcVwz03hZSXNJ0i8QVKXeBEnWgMkpbV+qEui3j2pHCQ31Yq/tBo3R55oCo5WIqJXu
+	 Ez55ctd0Hmpl8+s8HMT5wHWiU2xirMDspHFPGmHmCIbrmNmiENM+UMbaMCy8Q2EbrSg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=CuHBQcO9;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3508B1F00AFE;
-	Tue, 29 Dec 2026 16:19:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798561200;
-	bh=CDqk/z6iVAQA/kZ2A6AAgTRuBDwynQwsTPfJmRIkplw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=l9sLQFvZYz43YD1mw9vzCLEXXrM5PzPjQNn1Nq1IAmJrrhwCJJhrFLxke2/vrEeev
-	 hO3bC4cjAaAgFMOrP0zCxG8wIL9bQlqX8mG6O+2cJ0sCPdkqgQtw2v2ytvKMnyzvE7
-	 jQRjE7ZTdOJEJg8UPTZWaH/nLKEqP3ReXEu27Dtt0Eom+DzLz8eIArbp+pLHR+MnTm
-	 wuZABmEtXDOwr0HoWvaVtlps95k/nNW4NAciFO7LQFMRw3Pr2u0+hWBxpMATLBL6KJ
-	 edq0jicHezEZGd2rTvgWWezjXp+dIgWjzxXZo+VAE0H9s/b51v63ZjSUC8L+VYZ1A6
-	 k/bpP8+s+Izow==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4D41158822;
-	Tue, 29 Dec 2026 16:19:27 +0000 (UTC)
-From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:17:50 +0200
-Subject: [PATCH RFC v2 54/55] arm64: dts: qcom: msm8916: Describe PM8916
- with a single node
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D405606AEA4
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:20:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D405606AEA4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=CuHBQcO9
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so51638915e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:20:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1798561225; x=1799166025; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b+PDrksIOJX7Nsb8A664y0W2xdZE2eZTHyAV3Fe0FHc=;
+        b=CuHBQcO9FiSI0kDizDzqxEUMxlCgdnQbHpSMtHIs8nr5SPxF9gk/JcumQNuAAnEeV7
+         ZRxa31FOQNi/O+cjUUz3zG4Ge7aPtkFjjgAvtVMOSBvfO+ws2VRaOrlU28CT2ax4ugj/
+         ibQtn4Z7TE/2s+JCKESnB0laApmDADOiwaQeY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798561225; x=1799166025;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=b+PDrksIOJX7Nsb8A664y0W2xdZE2eZTHyAV3Fe0FHc=;
+        b=hMETluSDwjiK+NUjJW5OcrVJFUiKrCvRUtc66o3SDXiRE6uribQAEZYqwTFnUmLbSB
+         toWQd3uw6a7BKv0QTU3WYSI9Lx25u8CFo2oSmjq483aQ2NtrUBR48b6YnAju+QYR8g2U
+         AqGGfpW4FVqscgpdsduIBUVsvVf/kO9r8GoEbrEJjHB7qG6sGZRT1gmNNtjOmrrOSej+
+         kvd8Q6wzR/GEjce0zJ7z0sPNj1Z1L/Gbf1h57yPDF4ejbtsHf1a9Y4bss8i4zMSfeavp
+         cQwvEs+nNG/tC7ePdUTzstJVjtb42TPeDV1TUB7WstNil8pJNDly1dOVjrI2aet7slfk
+         g1mg==
+X-Forwarded-Encrypted: i=1; AL+hErFYNUHHrAWYZfw5DJ0HeqduuStt37pHCYCMgrLWHbbDwQcxbT/Mf2pcb7bhEjUgfSikCc32PfGGovuoLak=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0jaXVvyZltpCxLgdMnv6BMge5dkGib4IcIBRFzpG8tZLt56KV
+	zXynYshF9pVVvW64oX+iii3mcgcT7kA70YDOnli37GrOae8YnkAFocg7TA51818LBNB3z97Pq33
+	IHEYjVvIRMw==
+X-Gm-Gg: AZFdTZcdBNM7XXdFplGJ1gyWQSCjr5f+yVMwgLP/4OHEV6Puv8SeAKYEALlwaxT8LJ7
+	K+/ob6ovTgbR26XdnWPNo1RvQ+XHVhwt9ZGMABkpYunyE8BJZrtLzOPwy3kq0TqZgMDmOiRFQHE
+	PuHzwTCEgGBx0txOo1o8G6s0BpUx2J3cezm8loWfyUdW6rRmRyeqy8jx5mj9mekqNr4k5ltAeXj
+	NEPIEZmcvF9E2I1dD9ZhAYoFjAOKoeNDGwpjQ6VFQHctoieeJqkPQo34m3fyDzlfNJrnmOP/pCy
+	pknlOBpK8HsTMzEUWQVSBBPQPbRJJ2j66QETtaZzw2ijLPUBFA/cFnFd4jAKDJndLXxpmCEw7Ze
+	iZ/QRmHA4OywbLzzQL88fMJ3n0chUikp6V8O+OpbLvEyDhz6IrRREv6xg3mncljLzzWdtxLg84v
+	/dXdW+zl8QORLhJhhL2+PRMKkXNNOlnvkMMfXhoRiFMyiRyNlNqWoknRTvPz7Abi1NmDLXeIZsA
+	LnvXJ6gQ6MRUK688GDdy73phKN9Og5iCiQKSCU6z7T+ZTi6Q2oqIdJzqIeISEM1LqkaW1C4ss0A
+	wCyi7k6ejIz1X1KuHHrk678uNmekgwESfTEG6qfeQ1chFx2qbvRKmKbz9AOxYpV4MJLm8Q++3Lk
+	Fi+sQrhzlPL4Cx5z677WVjZiAmUdlN6grcasY3YC8mXK0H2Vc6CJzZCbw5gDYpMyHffJiOkzQOj
+	LLQjBEh6F0IT4J62kxkDVX8sEV+pduNWn03aQfl0UVSj1+Z5jfFt2nnrMEMLPm+8WfrI3FdhZT+
+	Cs19sSIiyK1nCIiKCZ3bo7ol9TW70iVuWs=
+X-Received: by 2002:a05:600d:8:b0:4bd:cc44:b2c5 with SMTP id 5b1f17b1804b1-4bdcf8aae8cmr289135845e9.16.1798561224785;
+        Tue, 29 Dec 2026 08:20:24 -0800 (PST)
+Received: from chrisdown.name ([2600:1900:0:4a05::c00])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm797094925e9.12.2026.12.29.08.20.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 08:20:24 -0800 (PST)
+Date: Tue, 29 Dec 2026 16:20:13 +0000
+From: Chris Down <chris@chrisdown.name>
+To: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
+	Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, x86@kernel.org,
+	liveupdate@lists.linux.dev, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
+	sashiko-bot@kernel.org
+Subject: [PATCH v4 0/8] kho, liveupdate: KHO/LUO observability
+Message-ID: <cover.1798561164.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,208 +107,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-b4-spmi-pmic-flat-v2-54-93df25316059@oss.qualcomm.com>
-References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
-To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
- Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
- Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Konrad Dybcio <konradybcio@kernel.org>, 
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
- Thara Gopinath <thara.gopinath@gmail.com>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, 
- Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Sebastian Reichel <sre@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
- linux-sound@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3158;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=eZB2btFYP078V4z7mAz3mAyNafzOw9e3+VH1thVGF9E=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM916V7fTdk4CFtpNtxIErrqs8ECUQygaFs8G1
- NVDHm70lu+JATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdegAKCRCLPIo+Aiko
- 1U+nB/9c4Bog+DnwcaXo0QScYKtE8RnwbY3jZ+4aQQyKuEbVtkNsm76oVioVop/ssdErsiehKpR
- WUUP7WkXJynSsB4n+Z6V6T8ztYCTYFXp5O9Yb8JJcLw6VW3O4zk4y8D0DDKOzV8o/mQgOt7PJn/
- W6C3lED3B52Fr0GmQnCKqFHABdI/fEpUymA7d7G/9HarbP6bbM3oW96yXTRer8DxJLKum3snP2x
- yhW71bnEfog1/igIeENPp6GxQq2xPTarVxKGp0aJhywZFhobMpP9BstM4TjamikT1mF8poyDSbX
- GfSPOAmxYbeybYkO4LXctXyzRPJ24Eaka/tk0wa31SPOvHo3
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Endpoint-Received: by B4 Relay for
- dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
-X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reply-To: dmitry.baryshkov@oss.qualcomm.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+At Meta, we are moving towards using live update on hypervisors whose
+VMs can't be migrated away first. We also want to preserve service fd
+stores across systemctl kexec.
 
-The devices using PM8916 have to use pm8916.dtsi, which describes the
-PMIC with two device nodes and a subnode for each function, repeating the
-register offsets and interrupts, which are fixed by the PMIC type.
+Our kernel rollout is driven by health checks from each host. For
+example, an increase in rejected handovers or retrieval failures may be
+a reason to stop a rollout, and the sequence number helps us understand
+what is happening on which hosts. The series exposes:
 
-Add the PMIC described using the new bindings together with the regulators
-common to most of the MSM8916 devices. The audio codec and the reset key
-are disabled by default, as they depend on the board.
+- whether the new kernel accepted the incoming handover
+- how much of the preserved memory has been restored
+- whether LUO could give back the state that userspace handed over
 
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi | 122 +++++++++++++++++++++++++++
- 1 file changed, 122 insertions(+)
+We expose these in sysfs so the collector can read them without opening
+/dev/liveupdate, which starts deserialisation, or depending on debugfs
+or the kernel log.
 
-diff --git a/arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi b/arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi
-new file mode 100644
-index 000000000000..aab16b13c5ad
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/msm8916-pm8916.dtsi
-@@ -0,0 +1,122 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <dt-bindings/iio/qcom,spmi-vadc.h>
-+#include <dt-bindings/input/linux-event-codes.h>
-+#include <dt-bindings/spmi/spmi.h>
-+
-+#include "msm8916.dtsi"
-+#include "msm8916-pm8916-regulators.dtsi"
-+
-+/ {
-+	thermal-zones {
-+		pm8916-thermal {
-+			polling-delay-passive = <100>;
-+
-+			thermal-sensors = <&pm8916>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <105000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				trip1 {
-+					temperature = <125000>;
-+					hysteresis = <0>;
-+					type = "hot";
-+				};
-+
-+				trip2 {
-+					temperature = <145000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&spmi_bus {
-+	pm8916: pmic@0 {
-+		compatible = "qcom,pm8916", "qcom,spmi-pmic";
-+		reg = <0x0 SPMI_USID>, <0x1 SPMI_USID>;
-+
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		gpio-ranges = <&pm8916 0 0 8>;
-+
-+		interrupt-controller;
-+		#interrupt-cells = <2>;
-+
-+		#thermal-sensor-cells = <0>;
-+		io-channels = <&pm8916_vadc VADC_DIE_TEMP>;
-+		io-channel-names = "thermal";
-+
-+		mode-bootloader = <0x2>;
-+		mode-recovery = <0x1>;
-+
-+		pm8916_vadc: adc {
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+			#io-channel-cells = <1>;
-+
-+			channel@0 {
-+				reg = <VADC_USBIN>;
-+				qcom,pre-scaling = <1 10>;
-+			};
-+
-+			channel@7 {
-+				reg = <VADC_VSYS>;
-+				qcom,pre-scaling = <1 3>;
-+			};
-+
-+			channel@8 {
-+				reg = <VADC_DIE_TEMP>;
-+			};
-+
-+			channel@9 {
-+				reg = <VADC_REF_625MV>;
-+			};
-+
-+			channel@a {
-+				reg = <VADC_REF_1250MV>;
-+			};
-+
-+			channel@e {
-+				reg = <VADC_GND_REF>;
-+			};
-+
-+			channel@f {
-+				reg = <VADC_VDD_VADC>;
-+			};
-+		};
-+
-+		pm8916_codec: audio-codec {
-+			vdd-cdc-io-supply = <&pm8916_l5>;
-+			vdd-cdc-tx-rx-cx-supply = <&pm8916_l5>;
-+			vdd-micbias-supply = <&pm8916_l13>;
-+			#sound-dai-cells = <1>;
-+			status = "disabled";
-+		};
-+
-+		pm8916_pinctrl: pinctrl {
-+		};
-+
-+		pwrkey {
-+			debounce = <15625>;
-+			bias-pull-up;
-+			linux,code = <KEY_POWER>;
-+		};
-+
-+		pm8916_resin: resin {
-+			debounce = <15625>;
-+			bias-pull-up;
-+			status = "disabled";
-+		};
-+
-+		watchdog {
-+			timeout-sec = <60>;
-+		};
-+	};
-+};
+I also noticed that the incoming kexec metadata page stays reserved
+after boot, so free it once its contents have been copied.
 
+v4:
+
+- Count the sessions and files once at boot from the metadata handed over,
+  so the counts are there before the first open (Pasha)
+- Report a handover as failed when early_init_dt_check_kho() or add_kho()
+  gives up on it before kho_populate() (Pasha)
+- Set up the files from luo_late_startup() and kho_init() instead of
+  separate initcalls, and only build them with CONFIG_SYSFS (Pasha)
+- Rename struct luo_incoming_stats to struct luo_incoming (Mike)
+- Count memory as preserved as soon as it is reserved (Pasha)
+- Turn the states in the ABI files into lists to fix the htmldocs errors
+  (Pasha, kernel test robot)
+- Clarify in the ABI files what "revived" means and what the counters and
+  sizes include (Pasha)
+- Skip the selftest when LUO or sysfs is unavailable, and also check the
+  counts before the first open, a repeated retrieve and an unknown token
+  (Pasha)
+
+v3:
+
+- Move the LUO files from the misc device to
+  /sys/kernel/liveupdate/incoming/, set up in luo_sysfs.c (Pasha, Mike)
+- Split the LUO sysfs patch into the sysfs plumbing with incoming/state and
+  the session and file counters (Mike)
+- Give sessions and files a directory each inside incoming/ (Mike)
+- Mention sysfs in the subjects, use the imperative and take the
+  liveupdate.rst wording (Mike)
+- Start the KHO state as "none", set it to "failed" in kho_populate() and
+  only to "revived" in kho_memory_init() (Mike)
+- Keep preserved_size when the preserved memory walk fails, and drop the
+  casts in the size helpers (Mike)
+- Say in the ABI that memory used in place, such as a reserve_mem region,
+  never counts as restored
+- Use liveupdate@lists.linux.dev as the contact in the ABI files (Pasha)
+
+v2:
+
+- Rebase onto the current liveupdate next
+- Free the metadata page without reordering kho_init(), now that
+  kho/in/sub_fdts is gone (Pasha)
+- Drop the Fixes tag from the metadata page patch (Pasha)
+- Drop the bootmem size patch and its selftest (Pratyush)
+- Move the KHO files to /sys/kernel/kho/incoming/, set up by KHO in
+  kho_sysfs.c, so kexec_core.c is no longer touched (Mike)
+
+v3: https://lore.kernel.org/r/cover.1797802756.git.chris@chrisdown.name
+v2: https://lore.kernel.org/r/cover.1795857773.git.chris@chrisdown.name
+v1: https://lore.kernel.org/r/cover.1794383544.git.chris@chrisdown.name
+
+Chris Down (8):
+  kho: reclaim the metadata page left reserved after kexec
+  liveupdate: expose incoming session state in sysfs
+  liveupdate: add sysfs counters for incoming sessions and files
+  selftests/liveupdate: catch incorrect file accounting across kexec
+  kho: expose handover status in sysfs
+  kho: report how much handover memory is preserved and restored
+  liveupdate: expose the sequence number for consecutive live updates
+  selftests/liveupdate: check handover revival, sequence and memory
+    stats
+
+ Documentation/ABI/testing/sysfs-kernel-kho    |  31 ++
+ .../ABI/testing/sysfs-kernel-liveupdate       |  57 ++++
+ Documentation/admin-guide/mm/kho.rst          |  11 +
+ Documentation/userspace-api/liveupdate.rst    |   9 +
+ MAINTAINERS                                   |   2 +
+ arch/x86/kernel/setup.c                       |   1 +
+ drivers/of/fdt.c                              |   4 +-
+ include/linux/kexec_handover.h                |   3 +
+ kernel/liveupdate/Makefile                    |   3 +
+ kernel/liveupdate/kho_core.c                  |  44 +++
+ kernel/liveupdate/kho_internal.h              |  16 +
+ kernel/liveupdate/kho_sysfs.c                 |  65 ++++
+ kernel/liveupdate/luo_core.c                  |  16 +-
+ kernel/liveupdate/luo_file.c                  |  17 +-
+ kernel/liveupdate/luo_internal.h              |  49 +++
+ kernel/liveupdate/luo_session.c               |  11 +
+ kernel/liveupdate/luo_sysfs.c                 | 131 ++++++++
+ tools/testing/selftests/liveupdate/Makefile   |   1 +
+ tools/testing/selftests/liveupdate/init.c     |   5 +
+ .../selftests/liveupdate/luo_handover_stats.c | 306 ++++++++++++++++++
+ .../selftests/liveupdate/run-vmtests.sh       |   1 +
+ tools/testing/selftests/liveupdate/vmtest.sh  |   2 +
+ 22 files changed, 780 insertions(+), 5 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-kernel-kho
+ create mode 100644 Documentation/ABI/testing/sysfs-kernel-liveupdate
+ create mode 100644 kernel/liveupdate/kho_sysfs.c
+ create mode 100644 kernel/liveupdate/luo_sysfs.c
+ create mode 100644 tools/testing/selftests/liveupdate/luo_handover_stats.c
+
+
+base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
 -- 
-2.47.3
-
+2.98.0
 
