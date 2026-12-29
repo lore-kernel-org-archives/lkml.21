@@ -1,107 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798508073;
-	b=3cSfavd8QbbEqNSdJ6NyofXKxWYFNS/6NCGeYGQoNFyHQqO7R4aNChZSVok7DIokokRB
-	 Ur3ynlx/3w3c/hzfLd+B1WX8OsyIV0h+VwlpB94eULghsvrMSHcq/DqRNEYVTV+W6vaWp
-	 38ci6M1k4DtkN+5ryeUX10lCKdBJrmWNK8vXJ9227ygLIRQPGhtARdDFkjVUmfE9wbiu+
-	 UKVQRMESlzYWiIf1YqhMfgnnG7ewGEb75TBLEquR71ZCGHUNyaOGIA8dvmeVAwz6BbILu
-	 GR/0PLaQpFP9zHjy8y9sbCC/gfdQJp777Badlwl5Oq09U0Xi3IQxLqbM8pdyNnlnwEg==
+	t=1798508335;
+	b=kpG8Q+UrPYy6caufjQrkjRDa0gg11vONLgry2CuSQSFm0P6FyurKm5hpYOTf++pTpgT7
+	 GFlyfSa/72MLy7KEBkVNVFgg3x8QZ5m2YRUJh5f+IDQjlGSHncmEBKXLHt3bdF5+IkHE4
+	 JD+q6xxHzCb1j5cfxZ7x4S8RtP+sMVQkg1O/+jdjHMR8KoB402+RjheO/eZLJXgArfDgl
+	 aTDv1t6YTgLnaJU6psQrQBhP4TztxbxPKetp6+QJXZBOlJ7fAENQ27ar+o1C9lvcqyIFe
+	 3n6P9WFSWvO3Mb0cfJdz/9dSYgLgYzJXl8e4oHxk5uHfajy5s1NxAapfjC6sHKyXeYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798508073;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=W2Ngngz2JPXy0yxDpqZ6Y3+nlp3IgKBKQ85xMd/yDxI=;
-	b=XBAKGOvbm3Vocfvg3RRD3rlBFCSZaauIuMXXI9kzfnVmwGnyCHjlz9hI3r5/DIkbOmGV
-	 CqnepfNUBssCSDQ5HZMyz+o0g54Sd1LeBvmrzFtWJZA6qE2jA7cr4O9t1LqzAa0D9mUT1
-	 i6f7PFY0vfgNmJnDChhNqW4sGCJzz3l3LSVfx4E4uI6nSpAFklJjfi9eQ56fl7RE1U0wy
-	 0gj6GoODpd7anVsJ/1eyjcfm2GFzpfFWWZg2o9/D6/VPhHqTmnwOWzHOdfUSnN0roDwEc
-	 4NyUce7t5qNNifPF2wWdVvSp3bC5K55Gvh0hy0n1Jgl8UcQhhDguONa1BhFJwsBPRwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798508335;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=DAuHr16tv2lOF/pGLdo1JZWyt2KnmrOdBl7LvJ9gN1c=;
+	b=DI+N3R3pXnSWfQPMsszACr0oC9PIw3qYOzBL/vdV2xi6bxSsap7C+fZSm+sH28sp/Qo4
+	 D6zdJX/yrPCQjqzlWBY+ssXI2VZez2jwn5Z37J/VMfhR0W12fCYJEjMV7RljqO+3/zL1x
+	 03qgZuZ0PnDGHE+S6rymUH0SbTc+DB0clQkOiV4sdHxZPmTJS5K2k9MGZkIUT8OmpzT9l
+	 ZP65qu+v1igBZH+3KtPrCx+hLq1oJU91zt6g/UQ/Z7swJVydKnnFS8g1ubggoZsHaPhoN
+	 sVdbqjYTBDGygYutv0nD3aEeqKz+OmPkvVeECdUjtPbFkbuf/WGVEwIKmEeKTlSMmfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=EX4FBIjK;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V5NpqVTU;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37CD606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:34:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E37CD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D145606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:38:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D145606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=EX4FBIjK
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=W2Ngngz2JPXy0yxDpqZ6Y3+nlp3IgKBKQ85xMd/yDxI=; b=EX4FBI
-	jKX+jO+VkyGsjbcJWMYbbrjYK5QXdDqplpQFjwfwvFRWWy9fXUg0jWJgIfz1VOFML7iji1ujZbca4
-	j/N37kX2yZnQexT0xdINKuRM97CvM3gQ86lt1ZcFCCsQigPq0YXkt9uhVeYVL75aK1wbtPEKtlfrb
-	ycp+uJGQAOHlK3unF9VO+Cv5tQtz9bOnogy6g98B4Y2tx2HIQtMHBJDvYTDBAuUOB3PVfn7tBd1OW
-	Zu1Knj2E0KEfQzU5c51t34b9IrkobfAsExDxTcH+HHbE3kMEOhgmva+1to6s9TPUrQzAgpQW2NQnh
-	7ylyN7OJkQ9DAY0Khdh2lVG4+Bmw==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.1)
-	(envelope-from <riel@surriel.com>)
-	id 1xiM6A-00000009sdW-3TTK;
-	Tue, 29 Dec 2026 01:33:58 +0000
-Message-ID: <2b677de36830a90ad41bd9b105f9c38c0703d939.camel@surriel.com>
-Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before
- giving up on reclaim
-From: Rik van Riel <riel@surriel.com>
-To: Barry Song <baohua@kernel.org>
-Cc: Matthias Goergens <matthias.goergens@gmail.com>, 
-	akpm@linux-foundation.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,  David Hildenbrand	 <david@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"	 <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo	 <harry@kernel.org>, Lance
- Yang <lance.yang@linux.dev>, Johannes Weiner	 <hannes@cmpxchg.org>, Michal
- Hocko <mhocko@kernel.org>, Qi Zheng	 <qi.zheng@linux.dev>, Shakeel Butt
- <shakeel.butt@linux.dev>, Kairui Song	 <kasong@tencent.com>, Axel Rasmussen
- <axelrasmussen@google.com>, Baoquan He	 <baoquan.he@linux.dev>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Minchan Kim <minchan@kernel.org>,
- Oleksandr Natalenko <oleksandr@natalenko.name>, Brian Geffon	
- <bgeffon@google.com>, Steven Barrett <steven@liquorix.net>, Suleiman
- Souhlal	 <suleiman@google.com>, Yu Zhao <yuzhao@google.com>
-Date: Mon, 28 Dec 2026 20:33:58 -0500
-In-Reply-To: <CAGsJ_4yRBfKiiRc=pXswLukDi2yqteCks6cB+yMije=ANFtk_g@mail.gmail.com>
-References: <20261227122107.169580-1-matthias.goergens@gmail.com>
-	 <20261227122107.169580-2-matthias.goergens@gmail.com>
-	 <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
-	 <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
-	 <cd126f77379fc97ee1c340c1cc40181202505e89.camel@surriel.com>
-	 <CAGsJ_4yRBfKiiRc=pXswLukDi2yqteCks6cB+yMije=ANFtk_g@mail.gmail.com>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V5NpqVTU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798508334; x=1830044334;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=DAuHr16tv2lOF/pGLdo1JZWyt2KnmrOdBl7LvJ9gN1c=;
+  b=V5NpqVTUTZg8x7ws+Wu4ZpgXaUHVD5bZNRBdVTUiBqtDa2YyYR9qtU5p
+   7BLzwz8Zv8+ukK0gfRBh7pqInwgpuM4FUON54fY5V/ZK1zUu2kOF+SYsH
+   rEyM6VuiLg8vDwcKESpH9i9zM1k52igKUZENYVT+icCdjdfRX2hH9MSNZ
+   GIyAn/zOF8BhO5f42QH45gxu0mixWe0h55eLlMuMpfYYfaFRXzsNTs0sW
+   GrmYjnECJ19A+FLHMxGbHS1oFlKHCXzEmm5QurSVspdBQTqD04oGEm99e
+   PeFgonNtx50KzrU06qAwHfxD/19LwTlMo0coqBOfdJ3nP+pM4sN+HiO8c
+   w==;
+X-CSE-ConnectionGUID: Q96l5v4+TWKK9K9g/nxuJQ==
+X-CSE-MsgGUID: I9rEUqNrS2qaOg7UcdmE2Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7444013"
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="7444013"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 17:38:53 -0800
+X-CSE-ConnectionGUID: 20mD08kbSLi05lvaO1cmzw==
+X-CSE-MsgGUID: M49JDpI5QBuVElXUWHaCQw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
+   d="scan'208";a="21994303"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 17:38:50 -0800
+Message-ID: <7f01e685-bc6e-4db8-a602-282698745efe@linux.intel.com>
+Date: Tue, 29 Dec 2026 09:38:47 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,19 +72,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com,
+ Michal Camacho Romero <michal.camacho.romero@intel.com>, x86@kernel.org,
+ iommu@lists.linux.dev, tboot-devel@lists.sourceforge.net,
+ linux-kernel@vger.kernel.org, Mateusz Mowka <mateusz.mowka@intel.com>,
+ Adam Pawlicki <adamx.pawlicki@intel.com>,
+ Pawel Randzio <pawel.randzio@intel.com>,
+ Stanislaw Remizowicz <stanislaw.remizowicz@intel.com>,
+ prabu.renganathan@intel.com, ranjan.dutta@intel.com, lili.li@intel.com,
+ tian.teck.chong@intel.com, chun.yee.kong@intel.com
+Subject: Re: [PATCH] iommu/vt-d: Add abort-dma mode support
+To: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>,
+ Thomas Gleixner <tglx@kernel.org>, Borislav Petkov <bp@alien8.de>,
+ baoli.zhang@intel.com, paul.mei@intel.com, kris.pan@intel.com,
+ periyakaruppan.kumaran.kalaiyappan@intel.com
+References: <20261228130222.1659354-1-michal.camacho.romero@linux.intel.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261228130222.1659354-1-michal.camacho.romero@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, 2026-12-29 at 08:35 +0800, Barry Song wrote:
->=20
-> That said, I think we might want to avoid adding a
-> current_is_kswapd() check as well. It may not be worth the extra
-> complexity for such an extreme case,=20
+On 12/28/2026 9:02 PM, Michal Camacho Romero wrote:
+> Abort-dma mode
+> ==============
+> Abort-dma mode is an optional translation table mode of the remapping
+> hardware, defined in the VT-d specification (Rev. 5.20, Section 3.4.4).
+> Support is reported by ECAP_REG.ADMS (bit 52) and the mode is selected
+> by programming RTADDR_REG.TTM to 11b with a Set Root Table Pointer
+> (SRTP) command.
+> 
+> In this mode the hardware behaves as if no root table is present. With
+> DMA remapping enabled it aborts all DMA, without a root table having to
+> be set up with every entry marked not-present. No structure in memory
+> is referenced, so entering the mode takes register writes only and
+> needs no memory that is already protected from DMA.
+> 
+> The specification describes the mode as most useful while DMA remapping
+> based protection is being enabled. The recommended sequence is to
+> program abort-dma mode with SRTP, enable DMA remapping, set up the
+> translation tables and then switch to legacy or scalable mode with
+> another SRTP. It also tells new software not to use the Protected
+> Memory Regions (PMRs), which are planned for deprecation and to protect
+> memory during DMA remapping initialization with abort-dma mode instead
+> (Section 11.4.8).
+> 
+> Implementation
+> ==============
+> Add intel_iommu_enable_abort_dma(), which puts all DMAR units into
+> abort-dma mode with DMA remapping enabled. It can be called as soon as
+> the DMAR table is parsed, long before init_dmars(). It has no caller
+> yet. The intended first user is the handoff of the DMA protection from
+> the Intel TXT Protection Regions (TPRs), which have to be disabled
+> before queued invalidation is enabled and so long before the
+> translation tables exist.
+> 
+> A unit switched this way is marked VTD_FLAG_ABORT_DMA and handled as
+> follows:
+> 
+>   - init_dmars() does not treat its enabled translation as a leftover
+>     of a previous kernel and does not install its root table, so the
+>     unit keeps aborting DMA while the translation structures are built.
+>   - At the end of intel_iommu_init(), once DMA translation is enabled,
+>     the real root table is installed, which takes the unit out of
+>     abort-dma mode.
+>   - If DMA remapping ends up not being used, intel_iommu_init()
+>     disables translation on the unit again, so DMA is not blocked
+>     forever.
+> 
+> The iommu_disable_translation() function skips disabling translation
+> on graphics dedicated units of some integrated graphics devices, which
+> can fail to drain in-flight DMA after a power state transition. See
+> commit b1012ca8dc4f ("iommu/vt-d: Skip TE disabling on quirky gfx
+> dedicated iommu"). The quirk does not apply to a unit in abort-dma
+> mode, as leaving it enabled would block all DMA of the graphics
+> device. Such a unit is only disabled during boot, shortly after it was
+> switched to abort-dma mode.
+> 
+> Requirements
+> ============
+> intel_iommu_enable_abort_dma() switches either all units or none. It
+> returns -EOPNOTSUPP without touching the hardware unless all of the
+> following hold. The capability bits are checked on every unit of the
+> DMAR table, including units the driver ignores.
+> 
+>   - CAP_REG.ESRTPS (bit 63), Enhanced Set Root Table Pointer Support:
+>     needed on entry and on exit. On entry, the hardware invalidates its
+>     translation caches as part of the Set Root Table Pointer operation,
+>     so the mode can be entered before queued invalidation is set up.
+>     On exit, RTADDR_REG.TTM is changed, while DMA remapping is enabled,
+>     which is allowed only with enhanced SRTP.
+> 
+>   - ECAP_REG.ADMS (bit 52), Abort DMA Mode Support: the unit implements
+>     abort-dma mode.
+> 
+>   - ECAP_REG.SMTS (bit 43), Scalable Mode Translation Support: in
+>     abort-dma mode 128-bit invalidation descriptors are treated as
+>     invalid (Section 6.5.2) and the driver sets up the invalidation
+>     queue with 256-bit descriptors only if this capability is reported.
+>     The capability is checked, not whether scalable mode is in use.
+> 
+>   - No RMRR in the DMAR table: abort-dma mode blocks all DMA through a
+>     unit, including DMA to the RMRR ranges that firmware-owned devices
+>     rely on. The specification rules the mode out only while such
+>     devices are active (Section 3.4.4). Checking the table is simpler
+>     and stricter.
+> 
+> Limits
+> ======
+> Abort-dma mode blocks all DMA through a unit. No device can do DMA
+> between the call of intel_iommu_enable_abort_dma() and the end of
+> intel_iommu_init().
+> 
+> A unit that the driver ignores gets its translation disabled by
+> init_dmars(), as before this patch and does not block DMA after that.
+> 
+> Tool use
+> ========
+> An AI coding assistant (GitHub Copilot) was used to analyze the Intel
+> IOMMU driver, to propose abort-dma mode for this purpose and to draft
+> the code and this changelog. The author reviewed the result.
+> 
+> Link: https://lore.kernel.org/all/204fc4d1-2f45-4af9-8717-d6c7a5b657d6@linux.intel.com/
+> Signed-off-by: Michal Camacho Romero <michal.camacho.romero@linux.intel.com>
+> ---
+> This was split out of v11 2/2 of "x86/tboot: Add Intel TXT Protection
+> Regions (TPR) support" [1], as suggested by Baolu [2], and supersedes
+> the abort-dma part of it. It has no TBOOT dependency. The TPR handoff
+> that uses intel_iommu_enable_abort_dma() will be sent once this is
+> merged.
+> 
+> Baolu, in your review of v8 2/2 [2] you asked for the Intel IOMMU
+> abort-dma mode support to be separated from the TXT changes. This
+> patch is that separate part.
+> 
+> I am not familiar with Intel IOMMU driver development. As you maintain
+> the driver, could you take over the implementation of the abort-dma
+> mode support? Feel free to rework this patch or replace it with your
+> own implementation. The TPR handoff only needs a way to put all DMAR
 
-I suspect we might actually need that one.
+Sorry, but I can't take this over. My time is committed to work that
+is already prioritized, and I don't have the bandwidth to pick up
+another feature.
 
-The rwc->try_lock field also controls whether page
-reclaim waits on the mapping->i_mmap_rwsem(), which
-could conceivably be held by some task waiting on
-kswapd?
+More fundamentally, it's not yet clear to me how the Linux VT-d driver
+benefits from abort-dma mode. From the driver's point of view the
+current initialization sequence already works, and this patch changes
+the boot flow in ways that need a solid architectural justification
+first.
 
---=20
-All Rights Reversed.
+> units into abort-dma mode, with DMA remapping enabled, before the TPRs
+> are disabled and before queued invalidation is enabled.
+> 
+> Changes since v11 2/2:
+> - Only the abort-dma mode support, without the TPR handoff.
+> - The capability and RMRR checks and the switch to abort-dma mode moved
+>    from dmar.c into intel_iommu_enable_abort_dma() in iommu.c, so
+>    dmar_has_rmrr() is no longer needed.
+> - Rebased onto iommu/next.
+> - iommu_disable_translation() no longer skips a unit in abort-dma mode
+>    because of the gfx TE-disable quirk, which would have left the
+>    graphics device without DMA.
+> 
+> [1] https://lore.kernel.org/all/20261222140533.1443424-1-michal.camacho.romero@linux.intel.com/
+> [2] https://lore.kernel.org/all/204fc4d1-2f45-4af9-8717-d6c7a5b657d6@linux.intel.com/
+> 
+>   drivers/iommu/intel/iommu.c | 100 +++++++++++++++++++++++++++++++++++-
+>   drivers/iommu/intel/iommu.h |   4 ++
+>   2 files changed, 102 insertions(+), 2 deletions(-)
+Thanks,
+baolu
