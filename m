@@ -1,104 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573410;
-	b=yTCXMlF3mq6aX3uFRSxRPbxyymJQlKuPC54Y5w9uqP50wn8yCY0+kbH9bYL9E+88gpzo
-	 4zAVobafpAQixpowEykPktM0eAG9QEtAhbtOKZodktGcz/J8Vn3yMPDc56Bmlzh2Zu5ms
-	 lu14FspcMo2e++QQ57wV3ZjxxBNmjMHsW1mHsBCLsjMVpkiWDeHP2iJgDNlZ2Buy6ysQA
-	 ZDEXRvrYA0cSawv3xFKRFQuuCybu/Kx1fs/SDrQ9w0iRbNu4Nyf6DHKHaF9roJYZrPuWm
-	 r8VoLfJHn/mjsUNJLJAbZsNwT/eum7E4tZcSR+otrLkXuEHlyiUC+vXdGy8kjO2uGuw==
+	t=1798573417;
+	b=jL5cby5rX+nuL7G5bwaTCwGqLAaNL1FiGMNWnFgnv710Q2TnwyeI+wqcHikblMibSQVO
+	 e82wDbLbHvoP7Yplz7UPllranD6uVMmBQqbvkrrur8Ni+G7vOAkMM9r7i1zi9JzIw5Id0
+	 n4TYLq7XrrieKOq6Dn3GeDoeTs5PJO+Dfm+cYwjE9pPhpbhZxI6Xz+5iJ8BWipc0fc6AX
+	 nINBR4GKnPKFBFZSOKA3OCCEx0OsRTh/Sn4p2iRlguInTiK+2s2hrqyWND4wdVISW+EGW
+	 jLH9KBxm8AbgdmaP66KUFxUBiYoajEsqOvvrqnBKT+fupL8pwWzylnFtep3kVo9EnvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573410;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wneCykj/4H11fC26fKf3q+/0633UhFFEdfbs7S3hgVc=;
-	b=jFvyIsxOX6qPCn2vNPQcEgC6MO0t5acRFTLLm0TQTmTWQopBj6BXcpnU5xC37097qEP8
-	 hCCQZ3jMqlShSLos9uXEmiM3jtST4RIu15dd9at2ppCwj7hwXvhRe4VYIf8ymQv3KPdPm
-	 1ovKbbcOL0j+JovQrhBUx4o+oQNjFYd7SqJblz3GP0G+Fhfnv/CVLz26R4gY7mzq3YOo0
-	 mKhxZVbxF34czWkC/6/+UQhA9bKDtgX/oCJJxeLJo95zIwUF4XAlejf2FEEo4tZYmeAvv
-	 kyMCjoEfZkQthLuSSQFomOGA2gv+qjYNFyKV2GxkXxfJlhFied7EB7QIwLKitJGQyyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798573417;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-ADIRuleOP-NewSCL:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=54mZlRmq4fff/x7993UKzrjSGW2+E6w2dmQ+3MBt2tU=;
+	b=b4q8YX/vl2z/aYIgZBmLmyYscWsldbtZ6YBXD2LJgcA/iQWwH1SIntDZIOrpxLKKgbZT
+	 WvmqBbVfNNcTsoaHExcBKwW35UXhqm+/LaZ+haTNKmMMB0ZQc2++uyEVY9FAu+lBtxkU6
+	 GrmPAWMdFlYJvCFHBxf2M+2/rkjDqo9td5D+94KpH8Gl2EklxQf5W9zcihQpSVm1i+1/g
+	 utG0y4eyBhu4Lf+IbJcL6ohPLMdd5kUI+9NHrmDW1h6B+ZHKNhg2mQQjlQlOsacckT/EK
+	 /HHNb1XqdQdL70/lpSNjoNdo7dE7o4/x6yKg4qMPVB46HAYOPTzIJm+r/a+e1dgyBgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vJBjKBM0;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=uhvGcq3i;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=MXBO9gXJ;
+	arc=none smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB0D606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:43:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECB0D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC1A8606A335;
+	Tue, 29 Dec 2026 19:43:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC1A8606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vJBjKBM0
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38ab58f2d41so15516560eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:43:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798573409; x=1799178209; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wneCykj/4H11fC26fKf3q+/0633UhFFEdfbs7S3hgVc=;
-        b=vJBjKBM0BvppgHPFaQN14ArbvrdHGvY8BfBoebq6FbV/7qpjs2ncbll7L7FFpEeWLQ
-         fI3kKGBDo7Jzpbovib4AfSy2aFYWs3yNhQXzC4XB4R+CEHD7NKLRgGN14Qige03ApaP7
-         d1HMSlA21oiS+XbjcG99fDV9hIrjCnZXz45oNni9KFkfaDO5wwgMf3TdXMh9ThwlRVtV
-         nrREkyPnsJhF0wEIid3F+6vjzyQIJc0funXj5I3afVpoEP9NONEKTaTwoncLh0GCsfMR
-         tSd2BsTz+MuYTiE3XJlo4UNrB0YY2UaUYv7ZGsl5NRhmew7/1fzJbQ73Z7Vn6tlWpmA5
-         RJdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798573409; x=1799178209;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wneCykj/4H11fC26fKf3q+/0633UhFFEdfbs7S3hgVc=;
-        b=KteualkUSFT1fbYJ+8I1MgUBcUjKa4NBnxHTOQh31lQ8pwJ9nPSyKlJeRpUz9gv+I6
-         k0AWQLOax0NqniKAL8Wq7+1QW5yc17SSQQ8CY8x6+jWs3pDQ5Cl76MKR2k93ZJPgjaNn
-         GjCqwSv6vJPRV8DoT2cfmwUSAo+oj0d87X/2uwESJf3/fffyk5hz+qp1FT+POOv9x9PB
-         +37y/mjgWFaYgckzuawDL6VtGCTHRN0d950TNPbI6M47eTJVTbe/Dj4QA8eybvpneU9p
-         g7f3MZF6YfP7lotLqJ6YD1Sk2oZZZWaySqcxMtJd3ulFM+qkaBl0B7ST3P5t9oVKJ3h3
-         RHvQ==
-X-Forwarded-Encrypted: i=1; AL+hErGpRcfKJWwxO968mK0MF04K9dppjop2jFKRPag8GDcajc1ZWlyvWD8L06OIoVIFr4kThg6yQ/UEVHjZrKI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEe27TX7TKx6SUUJ8VsGwWA567RbShRTL7NjtQaGfzJ/V9gG9jA
-	nUU57Fgy6BOncen7wjy10szTCyT6zz4VwrWKWyuktFwiZ/J5Cm8Tau7T
-X-Gm-Gg: AZFdTZeQngkKleV56xx2KG2URrQUwt/CSefGECnVMBfPdEyIIS763NBlqaPQFm6FL6f
-	ZB96v0ksCtPjO+xUbP1EISsv2kEpXX1FSLBg2u17HkQuFhG5p+bhmRPY5oSj0TiKxd57Ti1RK0O
-	+EwfaFpBDSACgF/k5AjvnEiuTWvb0Trbgj2NJveZJstsHuEvDl2M3l0NEsCqYcJbV/8bKPS4LQn
-	Sr3iipoWfBY9S8geJ2tUG4Lg/SPYZieIIWXUwXMuod8H2aeXP6kfokqQgh/Py3wnxA6HuWpEkq8
-	eb35Z2SrT/idtbfK7UhY4VC0cafjy83Duu5Cliou1dm1ep6A7RQLwp1S57uVeC3QGxpeVr9mt/g
-	vkSudys6hEJWqZImJYaYgIEkMZCRRzSMDSm66Bs2h7XGK5wTqjwnIFQ/qKN/Ihw6KPhHqUqBL2V
-	yKW8gwEqrT/hzpgmlcokfW6vKuWgfVWUsFXQKW/cRX2YPGkuLIowUyHvcgO6NEsWhZthnO5Mlh3
-	aSiZHwaO3HtJo1t9KPlo/PIkklFo1tym/CakURdv5ayaf2L6M479KAnjpHP9Aemf+yJ8Y4UopZo
-	qandWBiInz33hpN7s5JFeurWLVa0IHnTZcUW6gnMrHJ4dC2vGFNKgADaT7wf59R3o7miRrnNDva
-	HOm+N8d9ZJJ+k
-X-Received: by 2002:a05:7300:6da2:b0:38d:d54:5ce2 with SMTP id 5a478bee46e88-38d0d545f4bmr29258125eec.21.1798573408942;
-        Tue, 29 Dec 2026 11:43:28 -0800 (PST)
-Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm38169039eec.18.2026.12.29.11.43.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:43:28 -0800 (PST)
-From: Wahid Khan <wahidzk0091@gmail.com>
-To: airlied@redhat.com,
-	kraxel@redhat.com,
-	dmitry.osipenko@collabora.com
-Cc: gurchetansingh@chromium.org,
-	olvaffe@gmail.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	simona@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Wahid Khan <wahidzk0091@gmail.com>
-Subject: [PATCH v6 4/4] drm/virtio: fail ioctls with -ENODEV after a failed resume
-Date: Wed, 30 Dec 2026 01:12:59 +0530
-Message-ID: <20261229194259.3341229-5-wahidzk0091@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229194259.3341229-1-wahidzk0091@gmail.com>
-References: <20261229194259.3341229-1-wahidzk0091@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=uhvGcq3i;
+	dkim=pass (2048-bit key, unprotected) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=MXBO9gXJ
+Received: from pps.filterd (m0516787.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTJc0mZ3482149;
+	Tue, 29 Dec 2026 14:43:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:message-id:mime-version:subject:to; s=DKIM; bh=54mZlRmq4fff/x79
+	93UKzrjSGW2+E6w2dmQ+3MBt2tU=; b=uhvGcq3iUlrPlA23gKVy2APNTyyqFJhS
+	BNzRjPjRQsHQmotA6plk1dqZSJr6Rzo1jeeMXgTspsFIk7DOo+Nnt7WcQxnl9Xx2
+	6EVUfAPePM735fWGgZXCvSMEs+Xgf65kIhxGd60N4wTJFqveDhgvsWZGERkwx7dr
+	YIky06juwzWpFNZQzOh2ldSKk94N7/Ud/BMKAixws3sce0Koc51TKGBQol7u2M2a
+	MOeBC4XQULGCI/Jgenzaj/8pMimp3oIjefULUecsA7xV6aiSJlzD5E/1uDX3jbFX
+	8NzsQyHHaYpyEl+r6wYunJwWyo8MdeE30amLbt8sK77ES+LVggBK+w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=DKIM; bh=54mZlRmq4fff/x7993UKzrjSGW2
+	+E6w2dmQ+3MBt2tU=; b=MXBO9gXJ8/QnGkIx26/nHe/1srONTxL3kiE07lHmEbV
+	GCtK1Y03K3oa5y3XM1ojqUAPFdzjJfSmgkkmWalVr4lQMcJZzdDHPRjr3JqKhBoQ
+	bWjbMVDGP1UYsnkzcE9Y+gus2nPQ8LOJYbxAs4ydLvo6ZoIefHW1VBm8XTxndBqS
+	7AvjlMnUfEIhMobtKx+IzRBpIB7rfQZ9XOO0Zn33pEUn9w8NXD0sgMUTwOVCbA/7
+	hbTL6wZmlEtno0s0WGZaeUegjDrVtQWIUp6bmk6U4vvSaA2i3IoJTGwaA5xkZt5A
+	07ePPP8dhKJ6GoqJRZoE9nbLTiJw1QtXZ08VZXu0DXQ==
+Received: from nwd2mta3.analog.com ([137.71.173.56])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jv52t3dwb-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 29 Dec 2026 14:43:22 -0500 (EST)
+Received: from ASHBMBX8.ad.analog.com (ASHBMBX8.ad.analog.com [10.64.17.5])
+	by nwd2mta3.analog.com (8.14.7/8.14.7) with ESMTP id 6BTJhLEm047860
+	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 29 Dec 2026 14:43:21 -0500
+Received: from ASHBMBX8.ad.analog.com (10.64.17.5) by ASHBMBX8.ad.analog.com
+ (10.64.17.5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 29 Dec
+ 2026 14:43:21 -0500
+Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx8.ad.analog.com
+ (10.64.17.5) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Tue, 29 Dec 2026 14:43:21 -0500
+Received: from work.maxim-ic.internal ([10.66.6.192])
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BTJh74G001852;
+	Tue, 29 Dec 2026 14:43:10 -0500
+From: Marcelo Schmitt <marcelo.schmitt@analog.com>
+To: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <devicetree@vger.kernel.org>, <linux@analog.com>
+CC: <jic23@kernel.org>, <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
+        <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
+        <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+        <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
+Subject: [PATCH v4 0/5] Add support for ADA4355
+Date: Tue, 29 Dec 2026 16:42:59 -0300
+Message-ID: <cover.1798572990.git.marcelo.schmitt@analog.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,170 +99,91 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ADIRuleOP-NewSCL: Rule Triggered
+X-Proofpoint-ORIG-GUID: P6n0Ymt6s9ncsFI6ZNGr29N7s0nWQQ5k
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA3OCBTYWx0ZWRfX1J5H/DFbNLTZ
+ ZpyH2P7Hzmj9GERZr4/QAwAiaNf5sGApxzYUJrYD7qqO8jBj5cTS/8cquJRyaultUwQ+d4szEPt
+ PajDyn0BbdOmRv+tWv+Umv2OhdwNWc/OJhHIJc+FyO0vnfcOcJemUmHSnqLGzcySC4O35gOLYR7
+ ki2DHkw++m3fRvmjVSVaJ0bLsb2Gfsvyy2KgT1TYD5z0CHdBJyoO23/VxRR8jxRr16kS7lWoNsw
+ bfK9v7x2L/sizEv1WoyIQKmD3SbuEe+GRXUVCKUC0szqZdrz1arhnl1APSY1DTenxUyzmQv5DVE
+ SA6lJ3KJNlLKAp2u9kNPij6Vrt0c4ZWUAtCh1mUaM6/KSRulHNIO341nBzCAnfHwUxvor3xkDw9
+ 4vPTbOjnNxQ+S4ex6GaJd+W8x9snOmZS8HhDtwZO7gvS62X1Pi5atmck17AEfWtn1prs0lL8kYQ
+ OhBstniUoLPbowQVJ6w==
+X-Authority-Analysis: v=2.4 cv=DaiCOftW c=1 sm=1 tr=0 ts=6b340d5b cx=c_pps
+ a=PpDZqlmH/M8setHirZLBMw==:117 a=PpDZqlmH/M8setHirZLBMw==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
+ a=OmVn7CZJonkx5R5zMQLL:22 a=VwQbUJbxAAAA:8 a=gAnH3GRIAAAA:8
+ a=dW5LfX1VIPHQG_tkTpMA:9
+X-Proofpoint-GUID: P6n0Ymt6s9ncsFI6ZNGr29N7s0nWQQ5k
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA3OCBTYWx0ZWRfX/6nJLJtEuAgx
+ +Q3btj5WeQLv7CXzwp/8CLj3jMcZJ4/PSit1f8A/PGxXkLBG6/WYEhu189kB/ujdveMZP1w3HUO
+ QcWclrH4P7GcPWSUkDADKD+ZbY/W1QQ+jeuLJgADBnD55ZPy7l2e
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_05,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 spamscore=0 phishscore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 malwarescore=0 priorityscore=1501 adultscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612290078
 
-Commands are dropped once a failed resume has left no virtqueues, but the
-ioctls which queue them still report success. An execbuffer returns a fence
-which has already failed, and a new resource exists only in the guest.
+ADA4355 (and ADA4356) are programmable transimpedance, current to bits receivers.
+ADA4356 main difference from ADA4355 is the set of configurable transimpedance
+(Tz) options which result in different scaling to miliampere units.
 
-Return -ENODEV from the ioctls which create resources, contexts or
-handles, submit commands or transfer data, so that userspace can tell
-that the device is gone.
+Change log v3 -> v4:
+[device tree]
+- Picked up Conor's tag.
+[IIO]
+- Dropped explicit iio mailing list from ADA4355 MAINTAINERS file entry.
+- Use correct gpio string for the GPIO connected to FSEL pin.
+- Open-coded endian converted MSBybtes and LSBytes that go into device registers.
+- Now using regmap reg_sequence instead of bulk_write.
+  It's not much more compact compared to v3 or v2. Though, it might help regmap
+  know these writes can be run in batch-like mode.
+- Dropped spurious includes (debugfs.h, device.h).
+- Indented register defines for better readability.
+- Revised ADA4355 calibration procedures for error path improvement.
+- Allowed recalibration at same clock rate.
+  If clock update fails for any reason (clock change fail, device write
+  fail, or calibration fail), rolling back to the previous clock rate
+  might not put the device back to a proper configuration. So, return the
+  error code and let the user retry clock/sample rate update.
+- ada4355_state struct fields adjusted to become pahole compliant.
+- Codestyle minor adjustments (mostly line length).
 
-Fail display updates and dma-buf exports too. Disabling a plane still
-works, so that unbind can shut the display down.
+Previous submissions:
+  v1: https://lore.kernel.org/linux-iio/cover.1795003864.git.marcelo.schmitt@analog.com/
+  v2: https://lore.kernel.org/linux-iio/cover.1795816065.git.marcelo.schmitt@analog.com/
+  v3: https://lore.kernel.org/linux-iio/cover.1797961545.git.marcelo.schmitt@analog.com/
 
-Userspace is frozen while suspend and resume replace the queues, so it
-only finds them missing after a failure.
+With best regards,
+Marcelo
 
-Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
-Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
----
- drivers/gpu/drm/virtio/virtgpu_gem.c    |  6 ++++++
- drivers/gpu/drm/virtio/virtgpu_ioctl.c  | 15 +++++++++++++++
- drivers/gpu/drm/virtio/virtgpu_plane.c  |  5 +++++
- drivers/gpu/drm/virtio/virtgpu_prime.c  |  7 +++++++
- drivers/gpu/drm/virtio/virtgpu_submit.c |  3 +++
- 5 files changed, 36 insertions(+)
+Marcelo Schmitt (5):
+  iio: backend: Add calibration source interface
+  dt-bindings: iio: adc: Add AXI ADA4355 IP CORE
+  iio: adc: adi-axi-adc: Support AXI ADA4355 IP core
+  dt-bindings: iio: adc: Add ADA4355
+  iio: adc: Add support for ADA4355 and similar ADCs
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_gem.c b/drivers/gpu/drm/virtio/virtgpu_gem.c
-index d2f0b8a3f17..fd59389ae96 100644
---- a/drivers/gpu/drm/virtio/virtgpu_gem.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_gem.c
-@@ -68,6 +68,9 @@ int virtio_gpu_mode_dumb_create(struct drm_file *file_priv,
- 	int ret;
- 	uint32_t pitch;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (args->bpp != 32)
- 		return -EINVAL;
- 
-@@ -106,6 +109,9 @@ int virtio_gpu_gem_object_open(struct drm_gem_object *obj,
- 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
- 	struct virtio_gpu_object_array *objs;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (!vgdev->has_virgl_3d)
- 		goto out_notify;
- 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_ioctl.c b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-index 81e70a12b35..11887c766b1 100644
---- a/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-@@ -143,6 +143,9 @@ static int virtio_gpu_resource_create_ioctl(struct drm_device *dev, void *data,
- 	uint32_t handle = 0;
- 	struct virtio_gpu_object_params params = { 0 };
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (vgdev->has_virgl_3d) {
- 		virtio_gpu_create_context(dev, file);
- 		params.virgl = true;
-@@ -241,6 +244,9 @@ static int virtio_gpu_transfer_from_host_ioctl(struct drm_device *dev,
- 	if (vgdev->has_virgl_3d == false)
- 		return -ENOSYS;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	virtio_gpu_create_context(dev, file);
- 	objs = virtio_gpu_array_from_handles(file, &args->bo_handle, 1);
- 	if (objs == NULL)
-@@ -314,6 +320,9 @@ static int virtio_gpu_transfer_to_host_ioctl(struct drm_device *dev, void *data,
- 	int ret;
- 	u32 offset = args->offset;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	objs = virtio_gpu_array_from_handles(file, &args->bo_handle, 1);
- 	if (objs == NULL)
- 		return -ENOENT;
-@@ -561,6 +570,9 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
- 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
- 	struct drm_virtgpu_resource_create_blob *rc_blob = data;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (verify_blob(vgdev, vfpriv, &params, rc_blob,
- 			&guest_blob, &host3d_blob))
- 		return -EINVAL;
-@@ -643,6 +655,9 @@ static int virtio_gpu_context_init_ioctl(struct drm_device *dev,
- 	if (!vgdev->has_context_init || !vgdev->has_virgl_3d)
- 		return -EINVAL;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	/* Number of unique parameters supported at this time. */
- 	if (num_params > 4)
- 		return -EINVAL;
-diff --git a/drivers/gpu/drm/virtio/virtgpu_plane.c b/drivers/gpu/drm/virtio/virtgpu_plane.c
-index 60768f06f94..7893f42dd37 100644
---- a/drivers/gpu/drm/virtio/virtgpu_plane.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_plane.c
-@@ -109,12 +109,17 @@ static int virtio_gpu_plane_atomic_check(struct drm_plane *plane,
- 										 plane);
- 	struct virtio_gpu_object *bo;
- 	bool is_cursor = plane->type == DRM_PLANE_TYPE_CURSOR;
-+	struct virtio_gpu_device *vgdev = plane->dev->dev_private;
- 	struct drm_crtc_state *crtc_state;
- 	int ret;
- 
- 	if (!new_plane_state->fb || WARN_ON(!new_plane_state->crtc))
- 		return 0;
- 
-+	/* The update would be dropped. Disabling a plane still has to work. */
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	/*
- 	 * Ignore damage clips if the framebuffer attached to the plane's state
- 	 * has changed since the last plane update (page-flip). In this case, a
-diff --git a/drivers/gpu/drm/virtio/virtgpu_prime.c b/drivers/gpu/drm/virtio/virtgpu_prime.c
-index a47783b47dc..6e628096146 100644
---- a/drivers/gpu/drm/virtio/virtgpu_prime.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_prime.c
-@@ -114,6 +114,10 @@ struct dma_buf *virtgpu_gem_prime_export(struct drm_gem_object *obj,
- 	bool blob = bo->host3d_blob || bo->guest_blob;
- 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
- 
-+	/* The UUID request would be dropped. */
-+	if (!vgdev->ctrlq.vq)
-+		return ERR_PTR(-ENODEV);
-+
- 	if (!blob) {
- 		if (vgdev->has_resource_assign_uuid) {
- 			ret = virtio_gpu_resource_assign_uuid(vgdev, bo);
-@@ -349,6 +353,9 @@ struct drm_gem_object *virtgpu_gem_prime_import(struct drm_device *dev,
- 		}
- 	}
- 
-+	if (!vgdev->ctrlq.vq)
-+		return ERR_PTR(-ENODEV);
-+
- 	if (!vgdev->has_resource_blob || vgdev->has_virgl_3d)
- 		return drm_gem_prime_import(dev, buf);
- 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_submit.c b/drivers/gpu/drm/virtio/virtgpu_submit.c
-index 6580ece6587..65f2b3d87a4 100644
---- a/drivers/gpu/drm/virtio/virtgpu_submit.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_submit.c
-@@ -488,6 +488,9 @@ int virtio_gpu_execbuffer_ioctl(struct drm_device *dev, void *data,
- 	if (!vgdev->has_virgl_3d)
- 		return -ENOSYS;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (exbuf->flags & ~VIRTGPU_EXECBUF_FLAGS)
- 		return ret;
- 
+ .../bindings/iio/adc/adi,ada4355.yaml         | 106 +++
+ .../bindings/iio/adc/adi,axi-adc.yaml         |   1 +
+ MAINTAINERS                                   |   7 +
+ drivers/iio/adc/Kconfig                       |  11 +
+ drivers/iio/adc/Makefile                      |   1 +
+ drivers/iio/adc/ada4355.c                     | 814 ++++++++++++++++++
+ drivers/iio/adc/adi-axi-adc.c                 |  66 ++
+ drivers/iio/industrialio-backend.c            |  28 +
+ include/linux/iio/backend.h                   |  22 +
+ 9 files changed, 1056 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/iio/adc/adi,ada4355.yaml
+ create mode 100644 drivers/iio/adc/ada4355.c
+
+
+base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
 -- 
-2.56.1
+2.47.3
 
