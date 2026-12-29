@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567739;
-	b=Q1sDHTlmeJoe+TWjdSiBbEOVigUn87V9aT+OrPWIhQo8NOLChcS7zDoT7RP3WeXsADUW
-	 Edpo9NoK8p1bzhcaMzpO2yXz85lOebsFvoI78vCbD0Hvsj3/UtROP9IedRnP2UNQIB0RP
-	 WKQDKNOXVsp0Fihc8aF5LFgvb6Vzniw3hO60o/YmZnN5ZSIU1kKkQ9SpRzB+Si6FiUjCM
-	 OAZJc8ojXAn8lDNmdPXPx7tkFa3iTAxHGAceWpu+fXmSnHq20e4YInTPF8jpQdojJqItv
-	 MXkujf0qbJ1wBvBzlka/CblB++OHLxau+aXNpkPzOCWo/UpliEGldOPHEyjvL7gkCSg==
+	t=1798567736;
+	b=m3jLj/j8aTOijsfdpQTVrkzKSm9HgF0R3b86sWkPe6dQVQBItrpVFvF58JbX3DO9qFhg
+	 zmKvHM2JMVFS5md0Sm2GRVBnLaqw+iOnoXoICnsqthOGrNHojz4w0TrKvdCRcwC3otX6S
+	 82RRqpUwwylnstoMUJMrfZWaU1fq1SoiT2bR53mx3Ip6VKMwfQIZvXaI4PJfcytvCawtz
+	 K9q0lRAwL3JvQ24jzPH2vtZC+oE8zL04Fkti+wTR/aiqiNWJz9vyZ1v2Vigk4Upr6oGbF
+	 dPA7pfiv90hXEyC0JI1Oj5ak0HXezwfvfBqYKczesGBnFRTVNyiuLgD1p2hPI8AfRwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567736;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ACEGJHHzZTOGNWFrTcsxqtzF5E/lvleUIosOMX4M0vw=;
-	b=3+bh016iPDYQYeq2Qyq14VrobOYeFLUU8qbS3ntLYjUdmgeaDyOmJOO/zIcShVHSG/mN
-	 uX875X/F5rhwgHpcXF7wJyXZmd6nFIrGO6VGHLOOVl0SVkXxJC5a1y0qqTEMnbkosnCbA
-	 DLIRYPM06//N+w2NBDd0gP0Tkb2tAXQ76/KpU/LqhCBkExC8fE2sZPmRbD8BGhNDWSX7G
-	 1CfWEh7EaVffMiJIz/ThGF10R0BGWlLQyOp60BDdtsPPI56B/I5kULTR5M8vkXGfen4ZD
-	 vEwrCKFcXYGUNzB3axg8DARmImsMhcOeYHkaP2suURhxNkg1EbvR8qCLc12m4Ji3JNQ==
+	bh=dH11OLllO7XXPsDlvvINGAx4hdl/CUBPT94yjYcXx3s=;
+	b=eRH3e+O16uf2IWXGVZlxjSuMKGpUhzd1OF8smddUq5NpM51ACOarc6K4DtrflPIoO9oO
+	 Bne8LJXypnDn0aon3rsEhOOoWiWDDqguB7nNfakkmKGGTxJY/dKEVQrzGfSKeYW0N9jhV
+	 k7mYwu8IDscoOCqKhndU2phtqhCowkDWZW0uSaTteBOPJHwogkjyLG5WdcS2Zp0yAjR4O
+	 n+n11wrXGfTm+R01rUkldamdh34lQloqoRD/sfSYAh/gYzNlzeAorVEHkVTqFTajxEiuo
+	 9RdDZY+z2O4DjQ7gHw45JCvcRdZPGUfhvacEwuztLq7x+0VfjtNUMiyO1jIgGFk5Lrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek0SUe9X;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnEC0GsT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6198606A6A7;
-	Tue, 29 Dec 2026 18:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E43606A31F;
+	Tue, 29 Dec 2026 18:08:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek0SUe9X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E5A1F000DB;
-	Tue, 29 Dec 2026 18:08:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MnEC0GsT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EB441F000DD;
+	Tue, 29 Dec 2026 18:08:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798567739;
-	bh=ACEGJHHzZTOGNWFrTcsxqtzF5E/lvleUIosOMX4M0vw=;
+	s=k20260515; t=1798567735;
+	bh=dH11OLllO7XXPsDlvvINGAx4hdl/CUBPT94yjYcXx3s=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=ek0SUe9XVoFpqphhPQ0WPeyS8yIyb57NzFUpvRAqlp2xLFDPIrcUhD4J/9PMiYILy
-	 CeOvbl74PT37mzerXrpr8+0NGgo8oNZUVOJMeuSO9WKk6hpyUud5aedJWd6qChnbr6
-	 MNMfFvLdZ2jONrpzp1TX5zUFOM2tVyXICPTsFZgBmdevsaIkTUI9OtsH2bklSjX/dE
-	 3KDuPAyXRQjzT2EO5NecRV+1I8B1lGzNm8DHbGQ5wXRaTPieRd4ayTE7pl2/PKWycQ
-	 Unr5+kvCvWTxRGkaDT20e5Pyc3FhqQbRrMLsHLCR10/jJBAoiEsM+AN6TYfarQ4xXt
-	 jFPXKPRDSq3qg==
+	b=MnEC0GsTaApHuYKuCPxpItGG6REovKrrBvH04gQB8Ypu8NOi4CuWfx3PRx6Ru0nDL
+	 t7ya6zre5C98GzyrM34Sp4lnpSyEEa0zW6DvPLiRS9fzfTuUXsTPMNdEfXSDlbTTcU
+	 O+DppQSJrxrFXA4G34ai5qwrooXnrXv2hBXfGY3K76QIxh0lClr9yGba8igvnKseuY
+	 Rb5D/Z0P7rgw0Y4K8J3KUlAFvnMAPQ8RzNGxtYi8/T13x0AGkPO97ZUFcuVFwqjPV5
+	 Hn24dip8M21fSYo+RjP4KtdJgwZcinaV/POdS6P2CxP39rctWh18le58D6h1+RXn58
+	 VCiLC0wPC4GHA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,8 +51,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 4/8] selftests/liveupdate: catch incorrect file
- accounting across kexec
+Subject: Re: [PATCH v4 2/8] liveupdate: expose incoming session state in
+ sysfs
 From: Pasha Tatashin <tatashin@kernel.org>
 To: Chris Down <chris@chrisdown.name>
 Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
@@ -67,33 +67,44 @@ Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
  linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
  kernel-team@meta.com, Breno Leitao <leitao@debian.org>, 
  sashiko-bot@kernel.org
-In-Reply-To: <b1db9f8c2ad58a54b0729b61b99fbb0e88e32c66.1798561164.git.chris@chrisdown.name>
+In-Reply-To: <9f058b8bf37126f1a03153092c28f2e90364821a.1798561164.git.chris@chrisdown.name>
 References: <cover.1798561164.git.chris@chrisdown.name>
- <b1db9f8c2ad58a54b0729b61b99fbb0e88e32c66.1798561164.git.chris@chrisdown.name>
+ <9f058b8bf37126f1a03153092c28f2e90364821a.1798561164.git.chris@chrisdown.name>
 Date: Tue, 29 Dec 2026 13:08:49 -0500
-Message-Id: <179856772924.942462.14458500768882143915.b4-review@b4>
+Message-Id: <179856772922.942462.7085903241980398757.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=350; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=QCAodZ7bnptRx1ikV/5pEAHCx8BA0CM9sSNZi/jdIOY=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrM/czdM0u5aNW4E5xuaxJ1vydS3f3ekrZbe2fB
- eplVsMId+2JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazP3MwAKCRC7dyhM23N6
- 3ieYD/91L9RXGvGrjopiHA8C7YK1wcTjzpl4Da24SsmaElXLJo02B9i23i235HOjz7fasVYk6OV
- N1ccwjNyUhRwAcE9mGXmRF26CVVVHAzC1AAYKKovrwt6lD69hdFe3KdAnt7v3ZyswKKHFxb7v2q
- m/xaWSaYP/gNsXa1ngUjjdBtYRI3bEeO0qSgkTwuQVmt3sIqMYMAnVhkY66H30bQhdEANx/xNMA
- Upu2dU5GG2DvwiYSZGa6p8m6YauGzQGej6IsLH6/4R6GMFEpH7Rhr/WOnXIJtLTJ9nG96q4m6OP
- dnHDw8ARhDzFM06oZbdNYoQ97rl0TrK+QAmZJphTZr+WTriXDyCu/CL2uln74nYhwWqasE/Ygpc
- RS+crsmi1JwedPjREijU3mEqMme0GOTjxpDHP8TiX+SUiIUuZPM+aHFMuC/f6K3PB5rNpGhTPmL
- W6LlhtcX5F2SWqSii+qV0t2Nl3wEoumeYeIi3tDebggT1MIRbIwH7L1Ds0+XTAewhshru0wYZzV
- oyRGzO65JuO4b8TGrcMye3STf0oqC/hi0b9+EVv1HAKFJCpPaGdrAgagaz9U8w4oAtAeAE6Ay+z
- Uo9eJmJPP8XHIeMkzezz/VH6EkOh+1intJTWWGLSzGAUOAV3Y5pSrCqmryV2joOtvTBoasYlyj/
- Uk7aN9yucLzD9EQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=851; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=0crunCKglmf6m5E72SMFN4RT6vGOTGi8Qg7bGegjRKk=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrM/cyRZ61ABWXCbQVgpInDLqC0A+duz74sx9XQ
+ V27VOTep0+JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazP3MgAKCRC7dyhM23N6
+ 3r3iD/9TXeBRa4qOlbtqQEbosqUTdd9vlNlfgL7vOrrC7UKtmbc0bWz99piLtw+BVoYmfV1Ab/K
+ 2kn6zYw4jxyr25bDdTG2LKg03OkxAJr3XDk/OHo4v3Xrrr9w105ttQnJM/wl4VrOPCYCMtIg3HM
+ CuUpOsMNfHAh3s3Jo/gHlH/N4fCEVMiER5RholiZgW+7TCl4m44hTrjHc5z+eOGKHsortHOvh2b
+ oSX/JK/CNamsMH61TGx7i+zguYhQatmOO9eNriPCaV/2RMvaNrgatbPNCCQph/xGH7FgDfXJNBc
+ J5PbO5bq8xRUOhQLXQ6IEmPDILP73uc6UmumOXTTBPERExvyNYOQk9p8A5fD1kxfFM5LJ7HYIQn
+ WJjv/tPcW6W7q+9PtYBaZ7IPSAE5kHSIc1AInJf8KFTZEnNhCVYB02xbUzHaTdj06fKTrof9W5Z
+ Mg6iklW7ANsgy25UbTzbe58ww8glInfykrhga/mkLaAMDBfs3gltQfCdQum3ZFo6ST/WKStm7k9
+ pFCOC7LTsBkTrJbRsDmuO6eVwJuRtTl6p9x8PIuwgAL+jylGoKpmZtogcGaVPw+7RU774cDO+zJ
+ bJ26A1RWdFa2GhCS3DdlKKM0H/IBU3/u6L0ooAKtWWqZpZ6GZ93j9wBVKYA7dsSlZft5llGK351
+ OfjZqV/JS6TNpFQ==
 X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
  fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Tue, 29 Dec 2026 16:20:38 +0000, Chris Down <chris@chrisdown.name> wrote:
-> Check that each retrieve is counted while the session is still open.
-> Finishing the session should count its unretrieved file as dropped,
-> while a file in an unclaimed session should still be held.
+On Tue, 29 Dec 2026 16:20:26 +0000, Chris Down <chris@chrisdown.name> wrote:
+> At Meta, we want to use live update to upgrade hypervisors in place and
+> preserve service fd stores across systemctl kexec. Our kernel rollout
+> stops automatically when host health checks fail, and it needs to stop
+> if the new kernel can't give back state that a VMM or service handed
+> over.
+> 
+> Today only the process that opens /dev/liveupdate learns whether the
+> incoming sessions could be deserialised. Opening /dev/liveupdate to
+> check would itself trigger deserialisation on the first open and can get
+> in the way of the real restorer because the device is exclusive-open.
+> The collector polls procfs and sysfs, so it needs a result it can read
+> after the event.
+> 
+> [...]
 
 Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
 
