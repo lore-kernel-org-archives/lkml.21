@@ -1,97 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798509620;
-	b=D6ebBilamymJ7gJpwrwUeRvsdS4iihv1L0tFqy+sqaOkcq5QWUDXBr16H6tDyb3sWhNM
-	 GuOBdHFG5DdL8xy8R8FIddOGnyl1hSus8RM+dJvK5Xej5/JMdSNS/2oJk3aJv/WYnzvIT
-	 raw9AdJx1sSuaUkVAUcle8a84DtFqPumjdAuBC3UL0iQqyefpnHciRHw5ieUleebE7Y8S
-	 UPEwVRcFIhW7V9KGwSFfgWsm3ZYcvl7GDv65MV8kw7xbAFPJsVXV1xWmMewP/DvxzBaQD
-	 TGeji3B01s9mEnVAkEf4TmvwA6k3giugGJ8ePdnwjkpMYfnX6VP3csD5tFcrIRFMdaw==
+	t=1798509718;
+	b=i9syNBscLcOS+lUlGjd/mWs0gPHUqLMSDv7eitZxtY2oPE6Hb4Mh4JBVRYtluuiieAxg
+	 1F3jp1OQX79Kd0wrfeBby0yTZTRozioHLavZFK+XJZnekRgorq7dUaawmJZAOD2TwXLrs
+	 MH8BR48RUyMed3pvdzVdWA3WPXtv1ZWtubxLGShnyIVyK0dfU6NgtBJRhY+UaaTWnpt+k
+	 gx4DdHt2ompOS5Ue/4vP3mX1PGcOCVa/fwtFAwB8ktAnvJLTDJoBXxSAU/xH0KPrwXlZu
+	 EbcZzPvyeRXIwVUMBZjCbWuS3hP0QpJNflDngNMJAdytNi0DBqn2APKOQehYzecvWKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798509620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798509718;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Ct1caEkEBAedfIWkbb8x+cBkrs0CXD5IngSA0YmOzf4=;
-	b=w55tYsvcfGHK4RhXSmeET0lirzXKQ3TZ2Pll/8dR82Uv+RAreaHW+18e4jDg87SDahub
-	 eLeMfzI8nCffGsKCmfycyppHtM+KGJU99qympWoZ9mrv/lZT+BVvg9dr8GL3KjS+orISc
-	 Owadr8bi69reWjNTMrJOcHbVnP0px8tQjIiry9CN8KUPa55rJm0DU8Pe7uYs0WU6G6sJi
-	 4iVcnsNiF8c7xkIM125hirBAVVhZoRmAd9uYXzPFeu8BEHeoL9czgWltqf16yWGS6tRcS
-	 r4Uk5e9iiDsB99T8O+cCvmW+pG005eLO0fudt4ogIF0MAAtg5ivGTzqKyvTRam2HvcA==
+	 From:To:Cc:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Date:Message-ID;
+	bh=OgduyeitMaGty+ftr2rwNT0Ulw2fq3xIl8cw0uyV+0s=;
+	b=QC/9PJw2c9SLi/WHTRO5kin0s0zlXXdTGfThmry9vJGd5d6t58vuBi7QKSSpXRwhlQnp
+	 4EEoWt3MILWrikLuxejlzY6j4SHJJ9BjcDxWu6fu8VrA5SoqF3DZKohvHwMGmAQsKI5oj
+	 JbEX5EOE/rFdDZgbsu5kI5/6+wTD4zmbQ63wje0hfqMMvdhPNhrc2C7Nno7k3X9NfmtLR
+	 BD6cJwjefYpxzWGwVYEIIajOYVvPRH93e8SE+Zb63G2yCSWHUF9i0HbA1cNaF0SXgzRUV
+	 aAhWurBtptfYPDjwzriqPcACyT+kUTUZA2Bu/m+WxoLgGv11E7v4kkEQ3lKyfsaHDKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=atIqOukg;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IAHhnYBs;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 611B2606A686
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 02:00:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 611B2606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 332EE606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 02:01:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 332EE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=atIqOukg
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3bb70e0be6fso3620059a91.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 18:00:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IAHhnYBs
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce46f965939so846335a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 18:01:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798509619; x=1799114419; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ct1caEkEBAedfIWkbb8x+cBkrs0CXD5IngSA0YmOzf4=;
-        b=atIqOukg4YUxLDf9JefG9XIl+VCJ6lRcOQ4+2WgHBYyDiQ/2298yu2IIzl1ENxvKYe
-         AuyL2llcLAlquwjpdlrqFHe8GexLTujqtn7e7OTDZwJSJ7kojw1H5n66rFJZKqsD1ikn
-         SAcPf576TuB9UPwud8gieVSRlgc+0GwbhgEaotcQqN/AW7a0h8GaJ9HN784Pc42hRpwD
-         +1rkM6mb5+y4Hg6eyeLEgqCTWxxXSiA6iS37OjDfn0yDtvU7mSvUzuZkKia5sJQTKYZq
-         lHBEQeYwpZBfCZ0DCsJzBTc9KK1wE+cxxPG1OcpHq0D8SXIFDDZNKgLR7MYSnRS9p1oE
-         6Jyg==
+        d=gmail.com; s=20260707; t=1798509717; x=1799114517; darn=vger.kernel.org;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OgduyeitMaGty+ftr2rwNT0Ulw2fq3xIl8cw0uyV+0s=;
+        b=IAHhnYBsBZ2KOUY8+Ly2NpSZ2ctrQL1iwuRl1Ltb2iDWr/CpGRzz58rEPwq48Zhil0
+         Af0R9M3h4ooD/4kpdZrWVV80PbljbksRAludvjqZyfj/ucm6za44rvJiiUpv7iFLvAuA
+         EsNNrxDdTSKr6Ea5zkzFQb8NueN2W/NJweQdu7uZXvL9CNkMkLSi0PxyV3gQ4iuRFnBG
+         d5pS5ACDoZYGRzK8g+FJpuL/K02U/dEUqpMmgkFXhp1Tqw3s6i+8/HYJ7qzmABtMQxES
+         oM3Cil8cWtv+XMRs8Zw2C5YzRjJzJDsWIjUGTVkZWmIabwyBdPaREnLGxUmOcNvbaMoP
+         Hzaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798509619; x=1799114419;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ct1caEkEBAedfIWkbb8x+cBkrs0CXD5IngSA0YmOzf4=;
-        b=WqhWTcq2DnOT1tC3hXdgkfnxxj4bMmRI2acxhpf66t4q10UDY6SK79ebI7gUEDS7KP
-         cgPY4NWgQ00Uo4jOiF2XyfZLLF+hIVg+G3JKMQDtIBq62FWpslVETOtr9dF6Q3oj9Ssm
-         5yca/PrumxYQ4t7FlOKI+PeUoRigOPbsfEJCBsLD1nyQm97IGD+k1R1nM6K6PqXLP+HV
-         ouNd+Ia9DeVgRQ6+zFsnzeXsYgTFs/QapwyQH8NiUD/Cb18/wC/xXtiDz8GSJ5pbLa9D
-         m21rzubFBbyEMPgVvAYZ3/LK38xan6h+XUWdkXpBTmCCIndFoVrkdcUU2pIBeex+KkCp
-         jKhQ==
-X-Forwarded-Encrypted: i=1; AL+hErHUnTN6YzjW5PXa2QmvYpaFp5jOhkWBFHHq2RGP77hWk4G40MUgZrHnWL5olZ6bFQHbQUOSH47sWU6s26U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJ87W1ZkgeG1ZYp4/n03AibmhUEbjhJFjOMJjTYfUhFASUcycl
-	oBc9VfMyYUYkGd8W5wp3lVBenI1Zk0leDZ2q/o1Rrh6/YCzFPr26XMTC
-X-Gm-Gg: AZFdTZepb5GLvIjoE9qElsmBTu+1DNEa/vTyKcEN1O3l2Suvxsau5K5+F2+U30tbjoE
-	L0Yepep/tn+D0jsM/AnqPM9MEp3fGgcLkguT1u7At25NNTMQ69gpzmhbFiedwnUiN92GgUtE767
-	OShEYEGjTIqJPx0LSY6TeCL+a1dOPASZqzqh3WWgovCrXrrvy8qGP9jpYfm2nbzsllkK/VJOSUD
-	559s3MufSTHVcgcoS+X4FgdVGHnB/A+27sJIYIFcbN5f62suCF6IkmmGSoYggBia0p3BDXqbIyZ
-	660EuBP8A2J4a1uxYQXcJk4Cl5IMGnEJFRITjD5BZFSGFy7CsJnuYyDlMElSoKSvHu5SCZfGAo9
-	rZDmLFhzTM2Hfqb+TWak3JuUbeijeOWnuuqJvgB/8Bo0d573Kv3cyLc6ePDd9G/GmZbZG4IGV0e
-	SgyIlLD1HQAgH4gb15HmcV26h7CM+VqB1Sn3Aq/SugTfkI+B63RxlKqPpBK9Lz4d6vDA54KIWMW
-	+FyJF4kCdJEYTEOIhTi5ekUSk3UH367h1u0Wty663bKcBLeF6a4+ar8864n5VJdg3Dcy+ftIdbB
-	/UJFGhsnnamy3+AQU7wFIo0hJlK48aaOYFGcaNqMKnWpsfpfHPVoFaKJ
-X-Received: by 2002:a17:90b:1c86:b0:3ac:ffb8:183b with SMTP id 98e67ed59e1d1-3bbbb7e08cdmr17173717a91.51.1798509618606;
-        Mon, 28 Dec 2026 18:00:18 -0800 (PST)
-Received: from arm-a100.. ([140.112.28.118])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc28525b77sm10626436a91.2.2026.12.28.18.00.15
+        d=1e100.net; s=20260707; t=1798509717; x=1799114517;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=OgduyeitMaGty+ftr2rwNT0Ulw2fq3xIl8cw0uyV+0s=;
+        b=Uau42/O2HbyubUjBLfza2FsNXcVoFuARdFEftoS0C0OiO0oeTrkV6IV65XdDsLYjZc
+         Ayr4qwVdBDZPrP8UcYFO5trJ0WrUpSgJvmfRfsIcpO4gmttN29KwVympxAVQlUB8oinc
+         EXb0MrL8fNOveb0sM5U6yHEfyaIjvmEOg11qUuan5sSjYAiintdopem8G2mUkrzZkX4s
+         OIMkUR+mCqe0fuUD4pfwvdeZW7F31VvVfThxXKLDXB1PmzGXVbLcyJitXQnKmHINtwA0
+         fU5IitVigtgpn4CuTg8U099wV1qS8m1va3UJaIFb7kZDOjIQPV+/A8AuKQgg1JbUcOAJ
+         RV6g==
+X-Forwarded-Encrypted: i=1; AL+hErEou5RDDOmXwYJO+EOu/gDX2nx6Zz+liV61uX9NMdQzjRxeAkBC+iWM8Ov9cDe5JiDHowcMjmpk3KdPVYk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNRQUkbB5osR5tv7L5+rgdmPqXq/Mhj3mkVpIv7hcyHGao1QWa
+	EZxQvDm113pJWyW08/Ngs6wiZvGhKhummykoF1SjLeyKlecD3cbCWqKt
+X-Gm-Gg: AZFdTZcrx7YVtsCupinmjIyqjquhhkX+WiBquioVdhCys/7YszktBMEK1G+NyA6q4u8
+	zGagS0y1Qa55JgOl25LQ7Fxs0wiPCNIlF+xkEOjnsHhmzaf+pBYjHMBPjwB2MAonBxQEsFi9uO/
+	kLiY3UKqaav45MOFbLF8R0ltKBW9dvgCgKN0AqHrcH9aauPaP5cumTBLzJ0d4ejHbBqnk43JP9w
+	rZfdPQhCw/zD0HFW9nAVrzFp2ZMKzpVN+bI2ExX08mDx3EbjSqjF28J04JynZ7zUHBBeyFs+Jch
+	ohQ11sW6/Yk1BHH2ckcUKM+EqCB8x/fKdeynGHK70vW819slO8NX43uTxrTHVdaxtxdZgu0upvX
+	K0zFatmVlODYipND2JO95QhBj10wkaQ0ccX7W6qHUjTDZB4Nmg/73XKLxGmVjZgTAa4M5SlGWzQ
+	4iKgiMFxPmrYZF5gBCJ6eWWQhU02Aex9i6+YkXJmJws881L6ZnZfEO7gm41ZYgLAarJ+8jK69tW
+	thpaNRLZ174Bm2od/qhWwfFnGfFK9fdb1CeEsSmpCLn6aRztjV1JsK36tRDiWotGUNjOosvUdXl
+	NFG9jd52mQO5DBk4PLReV+ZDwcvhldMoZYVGbgcFwUmgd1WXbCtTuH6tLfXC/3hZAtdP7rSGAmO
+	mNTD3UgOKRnoVixF++g==
+X-Received: by 2002:a05:6a20:244c:b0:42b:ed72:42ea with SMTP id adf61e73a8af0-430dd225adfmr18264778637.38.1798509717427;
+        Mon, 28 Dec 2026 18:01:57 -0800 (PST)
+Received: from [172.26.70.161] ([220.203.38.41])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d363218sm20800197a12.29.2026.12.28.18.01.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 18:00:17 -0800 (PST)
-From: Tzu-Ching Yang <shingekinocore@gmail.com>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: linux-m68k@lists.linux-m68k.org,
-	Finn Thain <fthain@linux-m68k.org>,
-	Yury Norov <yury.norov@gmail.com>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Daniel Palmer <daniel@0x0f.com>,
-	Greg Ungerer <gerg@linux-m68k.org>,
-	linux-arch@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] m68k: bitops: Use the builtin __fls() for constants on 68020+
-Date: Tue, 29 Dec 2026 10:00:08 +0800
-Message-Id: <20261229020008.1283396-1-shingekinocore@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        Mon, 28 Dec 2026 18:01:56 -0800 (PST)
+From: Zhenao Chen <huocaijiasuo@gmail.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3] Input: hideep - fix sysfs attribute permissions
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,56 +92,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 10:01:20 +0800
+Message-ID: <179850968086.13704.16776901090071404455@gmail.com>
 
-On 68020 and later CPUs, __fls() wraps the bfffo asm of fls(), which
-GCC cannot evaluate at compile time. Even a constant such as
-PP_DMA_INDEX_SHIFT is computed at run time.
+The version and product_id sysfs attributes only provide a show
+callback, but they are declared with mode 0664, so they appear
+writable even though there is no store callback behind them.
+Declare them with mode 0444 to match their read-only nature.
 
-Use the builtin for constant arguments, with __always_inline so that
-GCC sees the constant. Keep the asm for run-time arguments, where the
-builtin can make _find_last_bit() slower. A multi_defconfig kernel
-built with GCC 16 gets 1.2K smaller.
+The update_fw attribute only provides a store callback, but it is
+also declared with mode 0664. Declare it with mode 0200 so that it
+is write-only for the owner and not group-writable.
 
-Suggested-by: Yury Norov <yury.norov@gmail.com>
-Link: https://lore.kernel.org/all/ayLAE2gDYMPNG-i3@yury/
-Signed-off-by: Tzu-Ching Yang <shingekinocore@gmail.com>
+Signed-off-by: Zhenao Chen <huocaijiasuo@gmail.com>
 ---
-v2: Use the builtin only for constants. v1 made find_last_bit about 2%
-slower on Daniel's 68060; now lib/find_bit.o is unchanged by the patch
-with GCC 8 to 16.
-v1: https://lore.kernel.org/all/20261213072819.2694518-1-shingekinocore@gmail.com/
+Changes in v3:
+- Resend in plain text via a proper plain-text route; v2 was
+  line-wrapped in transit, so the patch could not be applied
+  as sent.
+- Code unchanged from v2 (version/product_id 0444, update_fw
+  0200, the latter as suggested by Dmitry).
 
-Yury, I dropped both my __builtin_clzl(x) ^ 31 and the xor in your asm.
-The xor saves an instruction per call in most builds, but with GCC 15
-and 16 at -Os it makes _find_last_bit() slower on sparse bitmaps: the
-loop runs one more instruction for every all-zero word.
+ drivers/input/touchscreen/hideep.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Daniel, I dropped your Tested-by because the code has changed. Could
-you test v2 as well?
-
-The ffs and bitops KUnit tests pass under QEMU with GCC 8 to 16.
-
- arch/m68k/include/asm/bitops.h | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/arch/m68k/include/asm/bitops.h b/arch/m68k/include/asm/bitops.h
-index e9639e48c6c3c..8536caf2fbcb8 100644
---- a/arch/m68k/include/asm/bitops.h
-+++ b/arch/m68k/include/asm/bitops.h
-@@ -549,8 +549,10 @@ static inline __attribute_const__ int fls(unsigned int x)
- 	return 32 - cnt;
+diff --git a/drivers/input/touchscreen/hideep.c b/drivers/input/touchscreen/hideep.c
+index 9384657..7a7f64e 100644
+--- a/drivers/input/touchscreen/hideep.c
++++ b/drivers/input/touchscreen/hideep.c
+@@ -934,9 +934,9 @@ static ssize_t hideep_product_id_show(struct device *dev,
+ 	return sysfs_emit(buf, "%04x\n", be16_to_cpu(ts->dwz_info.product_id));
  }
  
--static inline __attribute_const__ unsigned long __fls(unsigned long x)
-+static __always_inline __attribute_const__ unsigned long __fls(unsigned long x)
- {
-+	if (__builtin_constant_p(x))
-+		return __builtin_clzl(x) ^ 31;
- 	return fls(x) - 1;
- }
+-static DEVICE_ATTR(version, 0664, hideep_fw_version_show, NULL);
+-static DEVICE_ATTR(product_id, 0664, hideep_product_id_show, NULL);
+-static DEVICE_ATTR(update_fw, 0664, NULL, hideep_update_fw);
++static DEVICE_ATTR(version, 0444, hideep_fw_version_show, NULL);
++static DEVICE_ATTR(product_id, 0444, hideep_product_id_show, NULL);
++static DEVICE_ATTR(update_fw, 0200, NULL, hideep_update_fw);
  
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+ static struct attribute *hideep_ts_attrs[] = {
+ 	&dev_attr_version.attr,
 -- 
-2.34.1
+2.43.0
+
 
