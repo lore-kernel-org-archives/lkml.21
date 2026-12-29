@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563961;
-	b=tnRHEeUbH+GEHecavef5QWOUdFaO15W6C8gTe6meMZ978ZoSIOy0EgTb/VgkERVIN8a0
-	 7tkU5EzMv9+mDH9/W6JcuBlrFEqMeCd4x6Na9oKYvkuIDPSNeUc8OnvgOhhLpb91Dxl3+
-	 yUZuhL9cu+kPFFPcArWV+znsGY1Ar+lPG9uwEKRMQ675Z0kqWNi95USRzDMZhNAUhNslr
-	 jlYVILIuYkTb1445WC3XoE9o8vlW0G4n8MzJTU9hpF2QVcaM8f56+S4NGOE1QA1cyMfGQ
-	 4LV+j3TlVQHefM3Cu4q65jygaC3e3K7gUdmZwTjNasm6OIVsboUkLment83SPhaA80w==
+	t=1798563994;
+	b=XGLlJNxmCwN7FdsBB281jG6A1JycuAGliRJXvUeXTD1AtBLYg9dG0EsXeKqowZDJnZ5K
+	 s0aSKru1UpT9zo2O29xE3CODdOBcxJAvxvPZsLrqkrsqBE6hGaHcL17+sdYdE3Js0R13n
+	 tENFGjd1Pbu7VZH7ErWvzctCl8jO9jGIcSTOXc/1qjkq9y+AGVaGrsFiq3TvAvUt3gYd+
+	 5KcDqb2WxdoQ7PAg4h/mSpTMjwbRgCFm/hADg8/UFcwetOxaD1EVHoHiWLnTOojxBEQFb
+	 nL62ARWWxp0o6H+3u3zJut3UkD85qEAoQjmLsctQzLv1h7BuIe7ycm0oHChCn4/LZWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563961;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=H/cHNZaMj4XmYpoT//4x5MgOW8fWRxPQ2cfNsJNQ+HM=;
-	b=PmjTRGbFaHetP0YebXLWesvYBJBS7mg9qu+Mz0x4iezVzwa+dcsaXQyNKKJOnNl/liKs
-	 IG9/pWmoYyTozjprBpXmk3fmkhUScDDBUwmufp4UXVRoMvXTWHa3I4IqOAkmdmbzCzHWB
-	 jS86lukkaWtFsxJ/52eFNkgA+WJPGEjxz1QPBanyZ86fe53od3zYFHKISBJ1pHjgHbhRc
-	 Z9GPVbhY0aL97G9v75qzC5o+yFCEvpnjP/Wse/MUdhckUK9jMzF/EXFnj715tWUyQHtPC
-	 2zxHh6+3EiNPXueUVpA1lH9cJWVMksOqJhVZFIIg9dYvctNHGpnRNVO/Bq6otvijNAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563994;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=58GZGjHJHAUC0/kk9sZC6pFEweZv0ZaUs56B62Y6DrM=;
+	b=QV2t2P6Vk9kALLdFtg4ExlyU14dAP+GigiKRQtb+uNZVZ7oBPdl6H+J0uMEYW9PvLLhs
+	 mTjBYyOvL1brQoFZbIMFCXPdxBPnb1P0KjpjNSlvMmuCXMXWpVS9ZiZQAcctE4BCtN9Ie
+	 Nl2Fw7QnC/BuSov9lYrVqH86y2TXJBsaYZWlniZmvUOSlha6R4T3tU/X5OPHfGxMqvPwv
+	 ht0bbKYaLLb7wKBgm9s1YBOl9zG1GF/Qn9d8afd7OcZ9wrZRMunCy89WbD4TP8RgfRNhg
+	 9dntsmFZFUK+1NgEcNJ0lun7XEaVmUzqMp3wRnpPPaJrRU1KANO1w0Q7UqWkSt8rm8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OrMYjm+7;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaTWFaNp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D589606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 17:06:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D589606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F73606A31F;
+	Tue, 29 Dec 2026 17:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OrMYjm+7
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso56488305e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:06:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798563960; x=1799168760; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H/cHNZaMj4XmYpoT//4x5MgOW8fWRxPQ2cfNsJNQ+HM=;
-        b=OrMYjm+7LYLSR5o5TAO2i8BsDmL4SNk3dBjutHKXTTrGQRqEGQiBWZQlWgBkm8nA0f
-         TlFNfOh6XzlyelRrUjeImuuB9qJtPa6oXBDNpfrW/rkvmBd7CCrZraqn1MPem/08D1gO
-         C0Z9xS6iN3a/IkCOdGB3w4fNdpSecOmIN0srqQwPXfda837xe/ChLnm2c8/zD0w5l6tu
-         iwfJETm1Jso5JIlNHWPVSfBD5GHnfg3a362TrbSYaPLOw8T5Yrf4HmtyeXroac0YsrVQ
-         2HbQyveJlicgRDCoa5uHmnOFoNGx2eAPkeLS7lnxakoP+lpvj2FnGkQYveQompROBg+v
-         n/zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798563960; x=1799168760;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H/cHNZaMj4XmYpoT//4x5MgOW8fWRxPQ2cfNsJNQ+HM=;
-        b=jYjv+AOaop3rm5X6IWRgN4dTpkd/GIQnEcbnzhB0x9K9jKCH+vmD0YkbY6wc/P5nLl
-         Uwd3hK3Dkd9MzXDHHSogrRwlY5kugO9aQzg3hJMl51qtMPEzp62bctqXLH3aoW0y9NoL
-         TockLJI6k3dhBtuKwbY0qAHOruQNjkO0KNlqNoUg7u1tYP4dBq8oZKqoivxOCm7tEI8/
-         9Xm3Bu/KxF6nDzOBE1PA9O0C2FDk000RHyC0xkFikexg7E3V6J33bR9gB0nt0IgEcOBm
-         bdYoJq9KJ5XseYqR0v/n1md4X9RzX+/jgQd9r24X9k6iKCTW929ws7EVLcqFGptWvmBf
-         xm/g==
-X-Forwarded-Encrypted: i=1; AL+hErEcAduEGOhF4tJF2VrVpcbmIrBJ+GiwfEnkpxX728pnQTKCOELs3BslDLKXdlkkwAJMV2sFEJXoPhHTksM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF56sLSOxonKGgsZsH/NfiPYArzg8h1JdrKQc57v1mhdWfgE+3u
-	2SaBDlfXG8LEtrklDHfxXPxIe44JaDXR4Vn7htVdr/0UqAcUhh+KZ7j8
-X-Gm-Gg: AZFdTZfcomiT5tdISsl0cL/EvuXBp/H/3t6L3RJPzS3beyBudJTmAnIJqO4FVBE2CMY
-	v7NfIlfRt3sjPYhmR99XeZD1ROVkwcJjXmiNx+6S38f+u04r3jSfAWpw15j0Ey9Lx9Fx5APcgL/
-	j3xiuhUdWB5WTJGxKQd5nKaPcL6qVTfrSL0N6HNJ6a8N9Ar4F5rR0pPh45350mT8tMsIAj5NtJ4
-	dAB4XcKA/UwSBHz2Hqn21H05Z3LdgkqBawpYIl4dGEyuE9oc3q5c4zNugWGMUjmXavfQz2/FAUT
-	b5GpnNq0Q+gX1S+ZBOpDJ1k53N8fy4Ny/aSWvf4b0z5rPST8qWXR7FwIOY8UOJzrLXy5EdTEsGt
-	AS+qAAYPjT+XH72phQ5aTuJkl7YQJ0y43FKkTaEfOwj3lUUYLHoU4WyV982+TNc9dGl1p0oAjrD
-	iA9/f/TTWVh37cQKcvuPEzcRLJbBEZU3n6ZtVNrfKIyRSTLp+hn6mBuFl8Yi320a7h4CuFTJq/e
-	97VYC5KG5TrcV0hbJLZMTefyBqsbRagYggnI3aS2+EB6AuSAvubbIvtYeeXlIziavhQQlhxegvh
-	lRUTgbEG0mjOUXpNB4TRwKOAhOk8+DZRA2vAiGJJG7Y4TBpk8fujb3DRZ9aAxpgPQ9F9hYGamkU
-	7HcAKl57e/+Oe7Q==
-X-Received: by 2002:a05:600c:1d07:b0:4bc:2bfe:978c with SMTP id 5b1f17b1804b1-4bdcf8e3456mr378770365e9.26.1798563959822;
-        Tue, 29 Dec 2026 09:05:59 -0800 (PST)
-Received: from [192.168.1.102] ([90.244.140.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm542992455e9.1.2026.12.29.09.05.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 09:05:59 -0800 (PST)
-Message-ID: <b5acab18-6e12-4fee-9523-69cc67f3e8ff@gmail.com>
-Date: Tue, 29 Dec 2026 17:05:58 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaTWFaNp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7426D1F000D9;
+	Tue, 29 Dec 2026 17:06:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798563994;
+	bh=58GZGjHJHAUC0/kk9sZC6pFEweZv0ZaUs56B62Y6DrM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OaTWFaNpeoBohdMQNI5mEMIslXpa40Es3IqXKAYlIQ9XqGFmfcCAltgKKyV0YuZ1o
+	 aoXblvKFtVDiqxSOqvx7ZO6Nh3gqNNFGN6/psxJPasoV28jx77DplaFM6jFpjKd7k6
+	 2uKBDMdobBfvyHv0JCllRZ3CZFXqruedqAbdKMiUYQg2PbXVK5OKMtuP7UelllkNyq
+	 TQEnhpRD+TJAQdNVrsB/p2UwEJ/h/aAVUY4BgqvnPXuV11wSplLtoUNo+bXDHZtCf0
+	 tZiSQsLzdJ3Wzx4Vq397bHIzAP9U4nVQ1ST5m9UO/6dk+Sfee1OIsYCz0Ar8FNZ0Dm
+	 46834Bq9q9wtw==
+Message-ID: <95ca753b-13aa-4abd-aa46-33ed19277488@kernel.org>
+Date: Tue, 29 Dec 2026 11:06:29 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,27 +52,152 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/4] leds: flash: Add support for the TI LM3643 dual
- LED flash driver
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Ruslan Koreev <koreev.r@gmail.com>,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <2f081600-58a2-47b3-808f-b578bb07d41f@protonmail.com>
+Subject: Re: [PATCH] drm/amd/display: fix usage of DC_FPU_{BEGIN,END} with
+ PREEMPT_RT
 Content-Language: en-US
-From: Rillian Grant <rillian.grant@gmail.com>
-In-Reply-To: <2f081600-58a2-47b3-808f-b578bb07d41f@protonmail.com>
+To: Cooper Morgan <ext-github@cwooper.dev>, Bert Karwatzki <spasswolf@web.de>
+Cc: Alex Deucher <alexander.deucher@amd.com>,
+ Rafal Ostrowski <rafal.ostrowski@amd.com>,
+ Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Thomas Gleixner <tglx@linutronix.de>, amd-gfx@lists.freedesktop.org,
+ linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20260807125832.157856-1-spasswolf@web.de>
+ <20261223023314.16515-1-ext-github@cwooper.dev>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <20261223023314.16515-1-ext-github@cwooper.dev>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hi Roman,
 
-Thanks for testing, and good to know about the OCP81373. I'll add your 
-Tested-by to the driver patch in v4, which will be just the binding and 
-the driver. The ACPI board descriptions are moving to ipu-bridge.
 
--- 
-Rillian Grant
+On 12/22/26 20:33, Cooper Morgan wrote:
+> Hi Bert,
+> 
+> Your patch also fixes a problem on normal, non-RT kernels that a lot of
+> people have started hitting on 7.3.9:
+> 
+> https://gitlab.freedesktop.org/drm/amd/-/issues/6307
+> 
+> Since commit 693c2e04e3f1 ("mm: kvmalloc: Bail if called with soft or hard
+> IRQs disabled"), kvzalloc() can't fall back to vmalloc inside
+> DC_FP_START(). So, when there's no free order-7 block, the phantom plane
+> allocation fails, and the driver panics right after.
+> 
+> I tested your patch on an RX 9070 XT with Fedora's 7.3.9. I split up every
+> free order-7 block in memory, then switched the refresh rate back and forth
+> for a minute. Without your patch, 24 allocations failed. With it, 13 fell
+> back to vmalloc and none failed.
+> 
+> Both runs also had a one-line fix for the panic itself, which I'm sending
+> separately. It stops the crash, but the allocation would still fail without
+> yours.
+> 
+> Tested-by: Cooper Morgan <ext-github@cwooper.dev>
+> 
+> It still applies to 7.3.10 and mainline. Alex, could this one get picked
+> up?
+> 
+> Thanks,
+> Cooper
+> 
+
+It doesn't apply anymore to amd-staging-drm-next, but I'll get it 
+rebased and applied.
+
+>  From mboxrd@z Thu Jan  1 00:00:00 1970
+> Received: from gabe.freedesktop.org (gabe.freedesktop.org [131.252.210.177])
+> 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+> 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+> 	(No client certificate requested)
+> 	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 149AA606A31A
+> 	for <amd-gfx@archiver.kernel.org>; Wed, 23 Dec 2026 08:47:19 +0000 (UTC)
+> Authentication-Results: smtp.subspace.kernel.org;
+> 	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=cwooper.dev header.i=@cwooper.dev header.a=rsa-sha256 header.s=key1 header.b=ihs8ZwKk
+> Received: from gabe.freedesktop.org (localhost [127.0.0.1])
+> 	by gabe.freedesktop.org (Postfix) with ESMTP id D298010F132;
+> 	Wed, 23 Dec 2026 08:47:12 +0000 (UTC)
+> Received: from mta1.migadu.com (out-156.mta1.migadu.com [95.215.58.156])
+>   by gabe.freedesktop.org (Postfix) with ESMTPS id C61EB10EA6F
+>   for <amd-gfx@lists.freedesktop.org>; Wed, 23 Dec 2026 02:33:27 +0000 (UTC)
+> X-Envelope-To: amd-gfx@lists.freedesktop.org
+> DKIM-Signature: a=rsa-sha256; bh=Ef3zsdcdy/CNE6t0hcCwBlxvzhGOII/ayLfbrpllJXY=;
+>   c=simple/simple; d=cwooper.dev;
+>   h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+>   t=1797993205; v=1; x=1798598005;
+>   b=ihs8ZwKkTczMWwTfdl4mLbGsbsl/wN7E4W5eftS7zV5n2xjYMQEPDeXY7kkCylXwIwBMRtHZ
+>   D0EsoSF39kJIM2gLh/ST2ORv06XraOvhr/3j4pMarI+QDzrVNxvZpdnb1Hfig041wRTLPTrjDm6
+>   wq1FaZKRK5kFtmANJ02+2no8huT+t2XIs5KOYvy5i42odLM6lX8X7v/zAGSWqXD4nU7wJe63ihR
+>   DVGgW9vH5sr1UQ9ewU9QRZRWhy7KvuepT8wKDJg18KN8YR0pDABaljIotbBDHmnpthUdAUarTVv
+>   LA1dFDYoULc/N8WpW4x2ivUNbVnI4CP2CixAe8P6cRKzw==
+> X-Envelope-To: amd-gfx@lists.freedesktop.org
+> Received: by smtp.migadu.com with ESMTPS id aacfc5b5b8965250;
+>   Wed, 23 Dec 2026 02:33:25 +0000
+> X-Mizu-Trace-ID: aacfc5b5b8965250
+> X-Migadu-Flow: FLOW_OUT
+> From: Cooper Morgan <ext-github@cwooper.dev>
+> To: Bert Karwatzki <spasswolf@web.de>
+> Cc: Alex Deucher <alexander.deucher@amd.com>,
+>   Rafal Ostrowski <rafal.ostrowski@amd.com>,
+>   Mario Limonciello <mario.limonciello@amd.com>,
+>   Mikhail Gavrilov <mikhail.v.gavrilov@gmail.com>,
+>   Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+>   Thomas Gleixner <tglx@linutronix.de>, amd-gfx@lists.freedesktop.org,
+>   linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+> Subject: Re: [PATCH] drm/amd/display: fix usage of DC_FPU_{BEGIN,
+>   END} with PREEMPT_RT
+> Date: Tue, 22 Dec 2026 18:33:13 -0800
+> Message-ID: <20261223023314.16515-1-ext-github@cwooper.dev>
+> X-Mailer: git-send-email 2.56.1
+> In-Reply-To: <20260807125832.157856-1-spasswolf@web.de>
+> References: <20260807125832.157856-1-spasswolf@web.de>
+> X-Archived-By: <archiver.kernel.org>
+> MIME-Version: 1.0
+> Content-Transfer-Encoding: 8bit
+> X-Mailman-Approved-At: Wed, 23 Dec 2026 08:46:20 +0000
+> X-BeenThere: amd-gfx@lists.freedesktop.org
+> X-Mailman-Version: 2.1.29
+> Precedence: list
+> List-Id: Discussion list for AMD gfx <amd-gfx.lists.freedesktop.org>
+> List-Archive: <https://lists.freedesktop.org/archives/amd-gfx>
+> List-Post: <mailto:amd-gfx@lists.freedesktop.org>
+> List-Help: <mailto:amd-gfx-request@lists.freedesktop.org?subject=help>
+> List-Subscribe: <https://lists.freedesktop.org/mailman/listinfo/amd-gfx>,
+>   <mailto:amd-gfx-request@lists.freedesktop.org?subject=subscribe>
+> Sender: "amd-gfx" <amd-gfx-bounces@lists.freedesktop.org>
+> X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIM_INVALID,
+> 	DKIM_SIGNED,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+> 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+> 	autolearn=unavailable autolearn_force=no version=4.0.1
+> X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
+> 	aws-us-west-2-korg-listserv-alma10-1
+> 
+> Hi Bert,
+> 
+> Your patch also fixes a problem on normal, non-RT kernels that a lot of
+> people have started hitting on 7.3.9:
+> 
+> https://gitlab.freedesktop.org/drm/amd/-/issues/6307
+> 
+> Since commit 693c2e04e3f1 ("mm: kvmalloc: Bail if called with soft or hard
+> IRQs disabled"), kvzalloc() can't fall back to vmalloc inside
+> DC_FP_START(). So, when there's no free order-7 block, the phantom plane
+> allocation fails, and the driver panics right after.
+> 
+> I tested your patch on an RX 9070 XT with Fedora's 7.3.9. I split up every
+> free order-7 block in memory, then switched the refresh rate back and forth
+> for a minute. Without your patch, 24 allocations failed. With it, 13 fell
+> back to vmalloc and none failed.
+> 
+> Both runs also had a one-line fix for the panic itself, which I'm sending
+> separately. It stops the crash, but the allocation would still fail without
+> yours.
+> 
+> Tested-by: Cooper Morgan <ext-github@cwooper.dev>
+> 
+> It still applies to 7.3.10 and mainline. Alex, could this one get picked
+> up?
+> 
+> Thanks,
+> Cooper
 
