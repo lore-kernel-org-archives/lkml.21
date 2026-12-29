@@ -1,63 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.244.194.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798544768;
-	b=Qkmzy+h2okke175qmbWeYH6X8xSJnSY9Qda5tTtwhIAUJjAZ2IzssSXJNSERx4tmhsZr
-	 gf33TfKp42tpxWaBAqTqI+NxdKUPAG2zo7eXkNcnGJ3tYKHCGoUmoisHpONGGxLuhHT5g
-	 C6cJ5fGYkmz1cM67WcpG5qN4XRK84GRLGJ7jsGWjxaz8xNlky+E8OIchAutA5FlCZse7A
-	 yH1I6HSL2IHs1kzwkbpoCRvXX1MEVplux6vHIQjHEWmW7c9qUmWpSVxp546KHcvjRyT4P
-	 K1KbqpLzGpQ1I34favX73fl95Qqj/JW+PfRkrTbkPTugmv4gDGBMS/npCNGdwrcwDdQ==
+	b=abD/sOYFPEhNjNy9Qkc+hlbiTXJggUit47WFRDvvkqS5TWCbU2qb02vh44+yZHQMXI9m
+	 uEF3fdUp2r+gMZWaDTgHUovYDKT0uRCIv8uOSiWioG407DydSEp2M5tzbgW+zYm6emhxF
+	 0R+Z9n/bFj9c9xFskafkb8BNM5B1vjtZGZOZYRsZoQVgPaWRKnlhVZ9f4TqbD0ZqKPs7Y
+	 FGTYJAtE/G6zrOV5M2fno/i/6PM1VyABuZ96f8kGR8C81bbY4qK1OTueGRN4zfp4IW9DH
+	 nZEATTTYkfHjyk2pboucy1BZH6HfTu/dpKkeA8O5VxaBMOaeSrsyLmHl0nnUXmWGM+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798544768;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-PPP-Message-ID:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
-	bh=HLTGB6/Af4TpxGpYP/oeK+PCYhPs00SDR50WDUXJnrw=;
-	b=kGnkdVT2AgddepPyEF3MFSDT2XTVvUl40ydE1ICCFk29HGfIydiDPD2e8Kv0Ssol3YXR
-	 xevvK0hIWCYY6sJ+yQv20YQ2GsgZCr60gLIh2hcmHe3OZOla27Mv9sU9LLwFjV2/5N9AW
-	 mHH+1NUd2SfUn9oyc9dZbPwqz1LH9qLRPHXqWlHNHEWNAPQcAMzG2LJKqKELWp1WKqlGk
-	 dJl9lIwnqc5lho4IufOB4w/2nMxYckjqGob9lnxN2t/e1wtvgcQtvWVDRLf6R0l2zMDUL
-	 mf8SeF8+RdyJI9YQCMCghVFII3vlw/xqvqW1AN9SYH/vhsRzIrx7SVcJMxJUle8VPVg==
+	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
+	 X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
+	bh=Td5TvDO9IxEprUvuclzdGfc5Ye1Vn8vZjkbnBJ7I+BE=;
+	b=SWn3Y02g+vo+NowvMfNaw9Hyg5nWg0Y5j0kJ2xbv1c19GKo6uaWxKkJoz1eBjjz8yqtp
+	 Lm77cn5fsTQF4CEUGBBWumaovyxUAF2FLzXsCt01BeNQbDYux+FAkX7soEW9RJJhKMG9F
+	 UXqiGVUyMqIBh6WeqvzsaUDUn3o0EKURaaDXsHx6N01+tzT/T/dOxaOO5ehaKkR6bW4Mv
+	 BMDP4VX66IwboPgJEpKZ9/ll1hBMaMATobJhevxFybgjGvVZN880LqT4cZwXXN/07B/mF
+	 3YC5h9LF6mCPf07J1SBAzf3mK9ULueO9ukjNS/b/86CwzhbSgEvWQlMXaHaGWDRmwuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=phwe.de;
 	spf=pass smtp.mailfrom=phwe.de;
-	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=LF8VO7Xd;
-	arc=none smtp.remote-ip=46.38.247.119
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
+	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b="AN/tXfLN";
+	arc=none smtp.remote-ip=185.244.194.184
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [185.244.194.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF1F606A330;
-	Tue, 29 Dec 2026 11:46:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF1F606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B34606A31F;
+	Tue, 29 Dec 2026 11:46:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41B34606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=LF8VO7Xd
+	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=AN/tXfLN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
-	t=1798544764; bh=/NkKN+EOH+fdOfthICGFrHsVnADmg97iK3FvrQsy6Y8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=LF8VO7Xd3gJSI2wpayBCafT3N3yZ3FO6+0MAUODOL9pJtuHAHUJ6xq2oL5TOqts2s
-	 Ll92Z1BwACTmhohv4A1NLdecENBq6wPdd1hiH/Br8jO7zoKKAgtAqaYGoEQnM39D69
-	 vQrWfGHVjHfxJu5n72wjY7mtMKnFZaPYkaCDPCpoV/CQQpuaTGc+kapHHdTq+AySI5
-	 4wQScKETueIFgcg5Q9qHyTFwC90iPflOKBEp/dtQc2zYsk6ob4GdI37r9Zte0z+NxV
-	 ElrA6TCDuAh4TKS5Eh4up4diFb6XhgUBZ4T+kjZL1Uum4Z/wUZDIkrUcyxvdNTHNRR
-	 eiaaf56D7W+4g==
-Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jzBHJ6ZMjz8PkS;
-	Tue, 29 Dec 2026 12:46:04 +0100 (CET)
+	t=1798544759; bh=DohxgwniKfH6xxhYyHr+tKo0ED4t6PPW7LWpzaL/wjg=;
+	h=From:To:Cc:Subject:Date:From;
+	b=AN/tXfLNFyxyVwDi2+GEvE8ExL0ZzGC6/iOJdMAr3bwbXSl9lajw43d5HT3YzL0pT
+	 3BV7Ir/oiOenrfWUt8UYwZm9TAw4Piu030/GpmGDy9tH85aNQRbtaAUfcoB3iv4adr
+	 F+d8L2kQHiLHFAL+KvsdX8eVMbO8BplIrh8z6ciNCCLdUwH2c6UemjptCP0QkG8bni
+	 hPDYa7R3Z92DD+Gnks+5knezYAj0LOeyJmz/hNQbh2DQFFUdZQEnDCZR+XgHLDEbVm
+	 +KjbmDt/LGdp/rXgS4ZphmrWeSPcVh2m//6GvKvsuT/FnuFIxtBC5wWn/ku5clgcO6
+	 N8AB163gEthGw==
+Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
+	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jzBHC2L7gz9H37;
+	Tue, 29 Dec 2026 12:45:59 +0100 (CET)
 Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jzBHJ5rsKz4xqK;
-	Tue, 29 Dec 2026 12:46:04 +0100 (CET)
+	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jzBHC1dLwz7y3B;
+	Tue, 29 Dec 2026 12:45:59 +0100 (CET)
 Received: from mxe95c.netcup.net (unknown [10.243.12.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzBHH5mJGz8sft;
-	Tue, 29 Dec 2026 12:46:03 +0100 (CET)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzBHB68yYz8scC;
+	Tue, 29 Dec 2026 12:45:58 +0100 (CET)
 Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
-	by mxe95c.netcup.net (Postfix) with ESMTPSA id 3BAC7802F4;
-	Tue, 29 Dec 2026 12:45:56 +0100 (CET)
+	by mxe95c.netcup.net (Postfix) with ESMTPSA id B733E80168;
+	Tue, 29 Dec 2026 12:45:55 +0100 (CET)
 Authentication-Results: mxe95c;
 	spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
 Received-SPF: pass (mxe95c: connection is authenticated)
@@ -68,14 +68,11 @@ Cc: Abel Vesa <abelvesa@kernel.org>,
 	Dmitry Baryshkov <lumag@kernel.org>,
 	Christopher Griffin <christophergriffin05@gmail.com>,
 	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] soc: qcom: pd-mapper: Make room for the crash report
-Date: Tue, 29 Dec 2026 12:45:16 +0100
-Message-ID: <20261229114547.322819-2-kernel@phwe.de>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] soc: qcom: qmi: Don't read beyond the end of a message
+Date: Tue, 29 Dec 2026 12:45:15 +0100
+Message-ID: <20261229114547.322819-1-kernel@phwe.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229114547.322819-1-kernel@phwe.de>
-References: <20261229114547.322819-1-kernel@phwe.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,59 +83,50 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179854475649.2697614.417371722954563521@mxe95c.netcup.net>
-X-Rspamd-Server: rspamd-worker-8402
-X-Rspamd-Queue-Id: 3BAC7802F4
+X-PPP-Message-ID: <179854475599.2697609.3117179078398801980@mxe95c.netcup.net>
+X-Rspamd-Queue-Id: B733E80168
+X-Rspamd-Server: rspamd-worker-8401
 X-Rspamd-Action: no action
-X-NC-CID: nOw4nisyqkrhL3anR0QrIo0UOdOg9mjpQ1ixVsAZtQ==
+X-NC-CID: uyerioq8d17kHzMsGQRJITtdWStJQDZCZRki0ae/xQ==
 
-The receive buffer has the size of the longest request for a domain list.
-SERVREG_LOC_PFR_REQ can be more than four times as long, since it contains
-the reason of a crash with up to 256 characters. The end of a long report
-is lost. As the decoder doesn't check the length, it reads beyond the end
-of the buffer, and the driver prints this data:
+The QMI decoder doesn't check that the values are within the message. If
+the message fills the receive buffer, it reads beyond the end of the
+buffer. The buffer of the protection domain mapper is too small for one of
+its messages, and any local process can send this message.
 
-  BUG: KASAN: slab-out-of-bounds in qmi_decode_basic_elem+0x81/0x200
-  Read of size 1 at addr ffff88800341ccd1 by task kworker/u8:0/12
-  Workqueue: qmi_msg_handler qmi_data_ready_work
+Patch 1 increases this buffer. Patch 2 adds the checks to the decoder. With
+patch 2 alone, the mapper would reject long crash reports.
 
-Any local process can send such a message.
+IPA also has a buffer that is too small. Christopher Griffin has sent a fix
+for the net tree [1]:
 
-Use the size of the longest crash report for the buffer.
+  net: ipa: Make room for a full INDICATION_REGISTER request
 
-Fixes: 1ebcde047c54 ("soc: qcom: add pd-mapper implementation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Philipp Weber <kernel@phwe.de>
----
- drivers/soc/qcom/pdr_internal.h   | 1 +
- drivers/soc/qcom/qcom_pd_mapper.c | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+Please don't apply patch 2 before this one is merged. Otherwise the modem
+doesn't get an answer to a request with all optional fields. The buffers of
+the other QMI users in the kernel are large enough.
 
-diff --git a/drivers/soc/qcom/pdr_internal.h b/drivers/soc/qcom/pdr_internal.h
-index d867e9b5e973..48e0d62a42ce 100644
---- a/drivers/soc/qcom/pdr_internal.h
-+++ b/drivers/soc/qcom/pdr_internal.h
-@@ -19,6 +19,7 @@
- #define SERVREG_GET_DOMAIN_LIST_REQ_MAX_LEN		74
- #define SERVREG_STATE_UPDATED_IND_MAX_LEN		79
- #define SERVREG_GET_DOMAIN_LIST_RESP_MAX_LEN		2389
-+#define SERVREG_LOC_PFR_REQ_MAX_LEN			326
- #define SERVREG_LOC_PFR_RESP_MAX_LEN			10
- 
- struct servreg_location_entry {
-diff --git a/drivers/soc/qcom/qcom_pd_mapper.c b/drivers/soc/qcom/qcom_pd_mapper.c
-index 9e2e7c8cf943..94f68a7d6a5b 100644
---- a/drivers/soc/qcom/qcom_pd_mapper.c
-+++ b/drivers/soc/qcom/qcom_pd_mapper.c
-@@ -736,7 +736,7 @@ static struct qcom_pdm_data *qcom_pdm_start(void)
- 
- 	INIT_LIST_HEAD(&data->services);
- 
--	ret = qmi_handle_init(&data->handle, SERVREG_GET_DOMAIN_LIST_REQ_MAX_LEN,
-+	ret = qmi_handle_init(&data->handle, SERVREG_LOC_PFR_REQ_MAX_LEN,
- 			      NULL, qcom_pdm_msg_handlers);
- 	if (ret) {
- 		kfree(data);
+There was already a patch for the decoder on the list [2]. It only changes
+the decoder, not the buffers.
+
+Tested in QEMU with KASAN and an unprivileged client. The old and the new
+decoder give the same results for all valid messages of pdr, ipa, ath10k
+and uaudio.
+
+[1] https://lore.kernel.org/netdev/20261228-ipa-four-fixes-v1-3-644f89377e7d@gmail.com/
+[2] https://lore.kernel.org/all/20261221173015.381607-1-bsnmyt594@gmail.com/
+
+Philipp Weber (2):
+  soc: qcom: pd-mapper: Make room for the crash report
+  soc: qcom: qmi: Don't decode beyond the end of a message
+
+ drivers/soc/qcom/pdr_internal.h   |  1 +
+ drivers/soc/qcom/qcom_pd_mapper.c |  2 +-
+ drivers/soc/qcom/qmi_encdec.c     | 29 +++++++++++++++++++++++++----
+ 3 files changed, 27 insertions(+), 5 deletions(-)
+
+
+base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
 -- 
 2.53.0
 
