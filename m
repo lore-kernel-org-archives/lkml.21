@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798540066;
-	b=jlIQXuw3+wWIV1ouR2RkmP19YshV8bSU2NV5oUGF8W4/lUN+JYFaTstWLEacgvVU4b4U
-	 3kGhnq1fd8JEkUwyo4Sz9ESbdLRqTE39iTudRlkIes+pv9ulUpBWPPNW/YyvfRcC4XZrJ
-	 PiqMtuhYiGmq25mxtNGjikDFQsQus0ozR55zpcDrxEHpmJbinuo9UnOXqOq3wvDRZfSxz
-	 hj30rUL2zzZbMZEqQBPkxVhn5XwOfj76ND8yJF4SZ7imfmsJSdqIpTq1EkBCxytfSHzhR
-	 VFAsjmO1Fktlyo0SReRIMb9i30DA937WUNz/Owvg44BdXZXLYn0ZujgFvdyNIKOjKPg==
+	t=1798540559;
+	b=ZphCmnh7JKlVVo+MnkTsOE4HMN2VMpQVMtElmCPAoDgzzB8r9+WYJ/5hc0xG66zCw666
+	 5icIVfyKRmeuLu6Y4Eq2ovDjkRapQ/o3IUT6quNPLg4fJ+bwqBqm/VkbGwGYV4v81Q2TR
+	 K/g6qIFuX1yQ7HAtm7GrLf3wI9QiudvOqmcq3/lqsYfKnsrUbYFBN247mGBob9B2Oa0UU
+	 TKMe+1JQUIQmzVq2FFY/MUgXqmcQ1qSXPzQjPVBMeX5flSrywtjOvSS7xmJiYPxx3lXJm
+	 6pCGnizgj+XHyrF1BzVvNo4g6keIT5m3p6xANQ5V5FUHH8FFsoVqWHhW8M+3xghl8wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798540066;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=RQ2UjZ5nco2pcejM9KwCTjdGTM3X6QPzWrK8c+KXWvQ=;
-	b=2Tg46hHPjbE0fOaIe5cgrgbOslqpYw7d4mZRArbEh+rziXD8mTOBlWg0lmyGyFbsHz8K
-	 fcCl5jmU/VyTiYh8N9wu2TLCQSZfEY8XZKybXtvxfJR+6Gjuw8AV8sPYjmzL6UCroZoOi
-	 q6QqUw1ALvyKi45L+PY5zX5Jy6YU700GziGkntaPmyds9WUHxAENU2i5chkcMEJrrk2ID
-	 AR/FfCx52ceNa09IdsmykpfXW8L0MQVk2Hu7rju5C7nzR2ofADPP65PutKZ1X/5w1c/y5
-	 9iIfXied3cc3cQIKyRvR+A8iGaK+xKFGU1rGJFKJj+oDnt+h0U/3xh61SDrB+8Og1+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798540559;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=obmSuPGqc4tLfV6+39OZvxvwHQHwt/p0KhgwaIwNGEI=;
+	b=WUX9T9CwLPahKl2SERIUlZfQ6Ow32+kAglyDJNUkeCs8phTJXu7w2TUVsR+Q0MLn3xAM
+	 0QAZvb4dXhvQiQajNXhIoOOXdXjo9JSB/3VmjeuEr8C02Rxp+yf1xX+HhXoPY0TfkQyKx
+	 wBXvNOum+Q3tQFFNDug7GbDZH/re4rs/yACiHttuzgM0BrEhd5hCq6Os5N5XbMoSid9sU
+	 jt2vaiEOSMJdqrQ2yosbTDbWWCzTx1o1BM4H62Bsw9jDoIucEyP7aH94aTYcJsqUf7YxT
+	 VgNCyuaytV50VUVYFittp535UuriCnZOK5DESrEgRsU3f9+Rkxdq1YAnPTU6ddsQ9hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvh0RAhz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=BEIU8zj8;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 742AD606A31F;
-	Tue, 29 Dec 2026 10:27:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 071CF606A330
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 10:35:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 071CF606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvh0RAhz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721E81F000D9;
-	Tue, 29 Dec 2026 10:27:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798540066;
-	bh=RQ2UjZ5nco2pcejM9KwCTjdGTM3X6QPzWrK8c+KXWvQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dvh0RAhzdg4la4G7+k0Bx9Hi9rNwEdtrY8OJO50O37ra5BoM0A+o+TNOa1uNfCng0
-	 TReI1M+5YbWWnaBYVTdb3lyznsRM0Tlf7Xgfl/ha2rZledjtFsa23mNBeDaLr35gb9
-	 tKUH0GMZCZCW1T2BbRNWzffbDvlcyEbrb8NMHKC7p1Ec9mTPzGkgD4sTSBXPJli9Ma
-	 Ac0yGbiaCmSnF+oKGbSRVrr3CmWofm6c5U5lhtbsO3CdWq6TlKxXTWYnBxX8GztDd9
-	 AwDwpTJiXzI11HyV4dftU2nnkuxGj2VZHy5md/XzAbxCKxBCAHErK0OZhJLoEpn0S4
-	 ZS1wX11G+tlwQ==
-Subject:
- Re: [PATCH net v3 1/3] vlan: saturate VLAN_HLEN subtraction in the MTU limit
-From: netdev-bot+sashiko@kernel.org
-To: xiaolinkui@126.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, shuah@kernel.org, sd@queasysnail.net,
- netdev@vger.kernel.org, horms@kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, xiaolinkui@kylinos.cn
-Date: Tue, 29 Dec 2026 10:27:44 +0000
-Message-ID: <179854006497.2435140.10321003091394999850@kernel.org>
-In-Reply-To: <20261225095644.186852-2-xiaolinkui@126.com>
-References: <20261225095644.186852-2-xiaolinkui@126.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=BEIU8zj8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=obmSuPGqc4tLfV6+39OZvxvwHQHwt/p0KhgwaIwNGEI=; t=1798540558; x=1799750158; 
+	b=BEIU8zj8gwo0b9OmkG21z11bvmyREXO7J6IQgzJEtstaymgFYGI+Ht6ZPgceWfQDXsny2Y+kU+n
+	VqRBBv9jLoqcXFa71AwukRzlX3SJ2d4ihwOZizKYxdgx9RA6fKlZbpfiviHcZpb0Kbr11I8hecKTM
+	F+DD+klWuvb5C7pog1BlL/S+My1YYoSogpZMiYSfGYMgZs6aVgJsMM49Ewm2t860iLajDKarlHByW
+	V+zEnB/KnTWXmAwI4GfPXhifyCxCZCBizzNvAVGV6zjOa+v+9ReUX1BEQbppoz9xx9oMLqhzYG7av
+	w7KP4DWgjUaJTRKmyDSrXfoPZZdcAvwdrWAQ==;
+Date: Tue, 29 Dec 2026 11:35:49 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Yuho Choi <oss.patchbox@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Jonathan =?UTF-8?B?TmV1c2Now6RmZXI=?=
+ <j.neuschaefer@gmx.net>, Linus Walleij <linusw@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 4/4] mfd: rn5t618: Set up the IRQ before the power-off
+ and restart handlers
+Message-ID: <20261229113549.0a542f3a@kemnade.info>
+In-Reply-To: <20261229060013.3907266-10-oss.patchbox@gmail.com>
+References: <20261229060013.3907266-6-oss.patchbox@gmail.com>
+	<20261229060013.3907266-10-oss.patchbox@gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,226 +65,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Tue, 29 Dec 2026 05:56:24 +0000
+Yuho Choi <oss.patchbox@gmail.com> wrote:
 
-Critical: 0 · High: 0 · Medium: 1 (3) · Low: 0
+> rn5t618_i2c_probe() installs the power-off and restart handlers and then
+> calls rn5t618_irq_init(). When this fails, as it always does for an
+> RN5T618 or RN5T567 with an interrupt, the probe returns an error with the
+> handlers still installed. After the module is unloaded, the next restart
+> calls into freed memory.
+> 
+> Set up the interrupt first.
+> 
+What about using more modern hander registration, including devm variants?
+There is devm_register_power_off_handler() and devm_register_restart_handler().
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+That will prevent the issue from reappearing if someone adds something and
+does not change order of initialisation (not relevant here, but a different
+story with the ntxec change in your other patch).
 
-New issues:
-- [Medium] At this commit, the limit enforced by vlan_dev_change_mtu()
-  (net/8021q/vlan_dev.c:183) disagrees with the two MTU propagation…
+> Fixes: 0c81604516af ("mfd: rn5t618: Add IRQ support")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+> ---
+> Tested with an RN5T618 that has an interrupt, and a second probe.
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the legacy
-  ioctl creation path still ignores the macsec VLAN_HLEN reduction.
-- [Medium] This problem wasn't introduced by this patch, but the macsec
-  driver has the same kind of non-saturating unsigned subtraction.
-- [Medium] This problem wasn't introduced by this patch, but
-  vlan_max_mtu() (net/8021q/vlan.h:118-126) only reduces the limit when…
+So you have access to a RN5T618? Then I would send some RFT patches to
+improve support for that chip and enable common functionality between the RC5T619
+and RN5T618. Then we could also reduce the irq_init() failures instead of
+only handling them correctly.
 
---
-
-vlan: saturate VLAN_HLEN subtraction in the MTU limit
-
-This commit adds a vlan_max_mtu() helper that saturates the VLAN_HLEN
-subtraction at 0 when the lower device is macsec. It uses the helper in
-vlan_dev_change_mtu() and vlan_newlink(), so a very small macsec MTU no longer
-wraps the VLAN limit to a value near UINT_MAX.
-
-Closes: https://lore.kernel.org/netdev/179690193271.3148.7137054189173343652@kernel.org/
-
-> diff --git a/net/8021q/vlan.h b/net/8021q/vlan.h
-> index 4930e6e861091..c23704e2a04b9 100644
-> --- a/net/8021q/vlan.h
-> +++ b/net/8021q/vlan.h
-> @@ -115,6 +115,16 @@ static inline netdev_features_t vlan_tnl_features(struct net_device *real_dev)
->  	return 0;
->  }
->  
-> +static inline unsigned int vlan_max_mtu(struct net_device *real_dev)
-> +{
-> +	unsigned int max_mtu = real_dev->mtu;
-
-[Severity: Medium]
-This is a pre-existing issue, but can the macsec MTU read here already be
-invalid because of a similar unsigned wrap in the macsec driver?
-
-macsec_change_mtu() does:
-
-drivers/net/macsec.c:macsec_change_mtu() {
-    ...
-	if (macsec->real_dev->mtu - extra < new_mtu)
-		return -ERANGE;
-    ...
-}
-
-If the device under macsec has an MTU below extra (32 bytes with the default
-ICV), the subtraction wraps and any MTU up to ETH_MAX_MTU is accepted.
-
-The NETDEV_CHANGEMTU case in macsec_notify() wraps the same way, so the macsec
-device isn't clamped:
-
-drivers/net/macsec.c:macsec_notify() {
-    ...
-			unsigned int mtu = real_dev->mtu - (m->secy.icv_len +
-							    macsec_extra_len(true));
-
-			if (dev->mtu > mtu)
-				dev_set_mtu(dev, mtu);
-    ...
-}
-
-For example, with macsec0 on top of dummy0:
-
-  ip link set dummy0 mtu 10
-  ip link set macsec0 mtu 65535
-
-The first command leaves the macsec0 MTU unchanged and the second one
-succeeds. vlan_max_mtu() then returns 65531 for macsec0, and oversized packets
-are dropped in macsec_encrypt().
-
-macsec_newlink() handles the same case with a signed mtu < 0 check. Could the
-two sites above saturate in a similar way?
-
-> +
-> +	if (netif_reduces_vlan_mtu(real_dev))
-> +		max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but does vlan_max_mtu() return too
-large a limit for a stacked VLAN (VLAN over VLAN over macsec)?
-
-In that setup real_dev is the inner VLAN, and netif_reduces_vlan_mtu() only
-looks at the immediate lower device:
-
-include/linux/netdevice.h:netif_reduces_vlan_mtu() {
-	/* TODO: reserve and use an additional IFF bit, if we get more users */
-	return netif_is_macsec(dev);
-}
-
-This is false for a VLAN device, so the outer VLAN gets the full MTU of the
-inner VLAN even though a second 4-byte tag is added.
-
-With a 1500 byte MTU under macsec and the default ICV, macsec gets 1468 and
-both the inner and outer VLANs get 1464. A 1464 byte packet on the outer VLAN
-becomes:
-
-  1464 + 8 (two tags) + 32 (macsec overhead) = 1504
-
-The software path in macsec_encrypt() then drops it, because 1504 is above
-1500.
-
-> +
-> +	return max_mtu;
-> +}
-
-[ ... ]
-
-> diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
-> index 50f4446f59a0e..8b92b14b81590 100644
-> --- a/net/8021q/vlan_dev.c
-> +++ b/net/8021q/vlan_dev.c
-> @@ -179,11 +179,8 @@ static netdev_tx_t vlan_dev_hard_start_xmit(struct sk_buff *skb,
->  static int vlan_dev_change_mtu(struct net_device *dev, int new_mtu)
->  {
->  	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
-> -	unsigned int max_mtu = real_dev->mtu;
->  
-> -	if (netif_reduces_vlan_mtu(real_dev))
-> -		max_mtu -= VLAN_HLEN;
-> -	if (max_mtu < new_mtu)
-> +	if (vlan_max_mtu(real_dev) < new_mtu)
->  		return -ERANGE;
-
-[Severity: Medium]
-At this point in the series, can this check reject the MTU that the
-propagation worker asks for, leaving the VLAN with its old, oversized MTU?
-
-vlan_dev_work() still passes the raw lower device MTU and ignores the result:
-
-net/8021q/vlan_dev.c:vlan_dev_work() {
-    ...
-	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
-		netif_set_mtu(vlandev, real_dev->mtu);
-    ...
-}
-
-For a macsec lower device with a non-zero MTU, real_dev->mtu is always above
-vlan_max_mtu(real_dev), so the call fails with -ERANGE.
-
-Take a VLAN with MTU 1464 when macsec0 is set to MTU 2. Before this patch the
-limit wrapped to 0xfffffffe and the VLAN was clamped to 2. With this patch the
-limit is 0, so 2 is rejected and the VLAN stays at 1464.
-
-That change in behavior applies to macsec MTUs of 1 to 3. For 4 and above the
-clamp already failed before this patch.
-
-The NETDEV_CHANGEMTU handler in vlan_device_event() also compares against the
-raw MTU, so it skips VLANs that are above vlan_max_mtu(dev) but not above
-dev->mtu:
-
-net/8021q/vlan.c:vlan_device_event() {
-    ...
-			if (vlandev->mtu <= dev->mtu)
-				continue;
-    ...
-}
-
-Both sites are converted to vlan_max_mtu() later in the series by "vlan: fix
-MTU propagation over macsec", so this only affects bisection or a partial
-backport. Would it make sense to reorder or combine the two patches?
-
-[ ... ]
-
-> diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
-> index 8c0c33cff4539..47fdb14fe0866 100644
-> --- a/net/8021q/vlan_netlink.c
-> +++ b/net/8021q/vlan_netlink.c
-> @@ -178,8 +178,7 @@ static int vlan_newlink(struct net_device *dev,
->  	if (err < 0)
->  		return err;
->  
-> -	max_mtu = netif_reduces_vlan_mtu(real_dev) ? real_dev->mtu - VLAN_HLEN :
-> -						     real_dev->mtu;
-> +	max_mtu = vlan_max_mtu(real_dev);
-
-[Severity: Medium]
-This is a pre-existing issue, but should the legacy ioctl creation path use
-vlan_max_mtu() as well?
-
-SIOCSIFVLAN with ADD_VLAN_CMD doesn't go through vlan_newlink():
-
-vlan_ioctl_handler()
-  register_vlan_device()
-    register_vlan_dev()
-
-and register_vlan_device() copies the lower device MTU without the macsec
-reduction:
-
-net/8021q/vlan.c:register_vlan_device() {
-    ...
-	new_dev->mtu = real_dev->mtu;
-    ...
-}
-
-A VLAN created this way over a macsec device with a non-zero MTU starts above
-the limit that vlan_newlink() and vlan_dev_change_mtu() enforce. With a macsec
-MTU of 1468 it gets 1468 instead of 1464, and with a macsec MTU of 2 it gets 2
-instead of 0.
-
-With a 1500 byte MTU under macsec and the default ICV, a 1468 byte packet on
-that VLAN becomes 1468 + 4 + 32 = 1504 bytes, and macsec_encrypt() drops it.
-
-The assignment is unchanged at the end of the series, and the commit message's
-"all four sites" doesn't count this one. Would using vlan_max_mtu(real_dev)
-here close the gap?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225095644.186852-1-xiaolinkui%40126.com
+Regards,
+Andreas
