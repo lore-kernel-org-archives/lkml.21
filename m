@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585239;
-	b=La0ipcmBw2nFXu2EI7Ral8mcVASXlVGjExzDuGg1bUWTnnVpf3si5r7RHtxm5ufRcSC3
-	 /HQVxiDkXn8eB3NLiBW0FQX7eYt6byuiROT2zt/5uE2qWApHLhxyLVdRVBFNvbC+fRAIs
-	 44/+d1hZpOeRmjOa7xyZq0N1J7zrV1Z+/IER2hhS9AOkls+3Ubdd85bj7dj8RaTv5TZAG
-	 WPLJCzrNvpNkcxc46MuYbok0UXr1E53dYJiWJD9ydNh4YdeKV/vws8iF8Q+H448ngHJNm
-	 +H5t9o3wtN56dXQ78V1mkHgeczXZNpEut/nOf5yjS2f/C/UNWhj8z0sdD9e6FWltXkQ==
+	t=1798585428;
+	b=eHx+659bvbO1zT8mcHDuNZgXekWAQ8Wl0ic0cMUglYigeo+IIzIB2L1f1QKYU6Z9VOnk
+	 FpRw3p2mHBIRK08fZXWc2ni47eEbcYJqe3JD989mKG+fUYowLO4RglRrm8Lw57ZEd3RT8
+	 e9aZBpT2F5WhJioSX2WdknJDzgn3QqMba3o2jUl+qD101up5WJYcXQz4omfdlERaodm0/
+	 yXs8vMS+xu3r3zKm31trrbKBlM64V5qK0WD5c9KGU6xr01KepLx0NDaQFY8Hqg70HcKQG
+	 IhDrd8rTBXiNUZcoMdljT0v5RkP0YggAseZgQdCIxT+6Q2dIDvi+3X0HYKjDgprLiSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585239;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=l7i9XmYsPpkDEss1r/P8bC/IeiJvmlDcD0+nLqFG4r8=;
-	b=yoi++BBQ6WcSCA7XXQN2AFyv867v5Px9GcO419yyO2snGrWTOo6gco+yG9ls/SAS2nWv
-	 9uxz3fud3IJRr3KNDhWkWeFX2d69OvY9PDdpf+ttQOTJ2ec0WSp+MndeNt0KgEP9jCnCC
-	 /LwPIXfXp0Uxeivg/5syCrsUTXQtGZ+Jyt7T8a0FZUTVV0L0BF7++9cPn58LyU3HLo/82
-	 MzeDYxxZG7C/q3m/R2pqrj1sLvTqt9pCx3NS/0y8SHPjHTd4g90xvCrlEs++GHvVn6ylE
-	 eXGtsHFB3IOBokNis3m8OuoAwAEEEv4dn31DcZ+9SPRplgChh6Ovqn9iEWGefjrg4GQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585428;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Date;
+	bh=dNio25qCpFx2IcStDHJHKIiURyusfGn/ARwZfHTPm4k=;
+	b=NoPZzSgy/60NkXnRc1o3oAXEQQHCMpxIEo5cv/lKQZOZGXWskrXSof3hT4c7mLAyIQ3y
+	 v4LTkpFUab6ierkz5gTm0b0xWvPcZFhKh195GuJK7YXu/qyyPpqyqH7uU4ymbpeP+SzAO
+	 jpQ5t6gKUVP9xr+6unMZFgA66WlASerKjg3kmfNvwvwDl/wF4ilZRT1Bs40/0J5QDP+Au
+	 XEsnNH126WG2pZ6YDTb43haZp8MQKAWF29pF7H556pG1otv0wA/T6FGHXAF9pHTyKJi9N
+	 G1zx6GOUYB5Ms2ILZlg1Y8O4dDJXq3maxvzAR7SSPkFZptscgsCgQn/yocBJE4y1BNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z2tSvfN2;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ED4C606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 23:00:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ED4C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=GP9ohRcX;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EEF9C606A31F;
+	Tue, 29 Dec 2026 23:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF9C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z2tSvfN2
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso3806021f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:00:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798585237; x=1799190037; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=l7i9XmYsPpkDEss1r/P8bC/IeiJvmlDcD0+nLqFG4r8=;
-        b=z2tSvfN2BsubUquTILBJtncC8YTxFmA+JsD0Hx3t1QhprHBtO8GlbmbgLdOWwDnnJO
-         GcS5HJSOnRsRb1sxPY38qE5cQjhNSF46FusI1GXvQFxr4lTa0wzTBmuMKwt2+kHv8KtM
-         roQBO7t0XHAb7wtI/vssUH2OSFRRyKFmOzjGAU/jw2eet4wrVrp62vqa6o4AtVCpE/4N
-         BcXbp+9mZPnNGW2ETP6/GmufWokRe/ESRB8myScTkkTMGYo9r2CXHpueNu0QCrLdooip
-         I8Ezp1T1xk/qgebBHe279aqtAjkvuoaYJnLayJLMNlPnXOMqIvxtTvKD4XlXlRYScbq2
-         xtrA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798585237; x=1799190037;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=l7i9XmYsPpkDEss1r/P8bC/IeiJvmlDcD0+nLqFG4r8=;
-        b=YBc9wFCSg2yVuDt1uyr2qqYOIVVvpDOt7CvH5GQ9VDk6Ro8m7+Mqx/QUrcXcW4kdQ/
-         sS9l0phsuiFt/A6I8HQ6w7jmP1lz9NafkiLs7+LTr/y/awse4O+/wkNLaHTzh3PAm4B4
-         3JeEIrNxH3w91WBz380RPc1TQdfyYj7yGTNyhArCA1HiOpvp5SxvPe11ceLqqsJLmDY7
-         mufIB7aD/Knx9Y5cS3ymsLmBjzlhF+ZZo/rVSwacYoSpl8qELa8NPAJM/3E40/hyZcTH
-         gfR5wQojaWvYCAP6Ymzbe/RL58CnAgst1smLsAI34f7zAJkmWR99CA6x0qTR1PHn66cR
-         pVXw==
-X-Forwarded-Encrypted: i=1; AL+hErGnWQMppnwIUcWQX8qLw5MsxPpdDYmhnt1xscPOu+2a0jucO1RMw0zFdW+9A2Ibkr3rMtGKjlG29P3ccBU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEJXqazrGJcd4IT+NakBjNu+vsW4PD5XX8JXLGbSPNYAyOz4r7H
-	9IjXQ7An79a+okR+BL6/NPjVoZXYrtlB7+EsCz7PE9SoJnmJxdgKIgmv
-X-Gm-Gg: AZFdTZevU/lC8dAjeoZoQBkaHTRnk0Gqzw2ZFMtRHSyE2pvnq+WL7AT1/bdlNPOGlLr
-	9l1VGVxwfWvx0X0z2qwocBPj68SyyGd0rqmHW6c+JgcVb7E+DbW9AriHSfZHlLhkHwNIOvDWJj5
-	u8d1QIZvJB6hEAmqYV5yim5HJpFJfbhNp15c4Ah9AOWznIjEnWJtAl0t+i6pmRkKOIDORFT2UD6
-	755gHL8i+fmpD9N0FKTubNjLUCMpmC0kiBPy/ApyHfD/JiAfQjwiSBr1SJPooaJqaul+qnYHzCe
-	NKCM6q2UKDUINiqd0Ts84WXYAnCrykjbsiOTAVWOB5tCd1xovGHmbTdrkRNyDhfSE8ZoP62jCi/
-	8/GtK7xcYYjhaEFcEh5ZTFcV88SbI1NAqK8yVBg5KMVHiUZaME6EUacYap9JHU0wpVk95C2MEFX
-	OavEFmbxQXevjywHwcEf4d6wX1V02lHSFPLSpQxkV1gKRHics9U7HRNLpYjqYSl37knMY3JAm0R
-	Ev2v+wKAwGhsQfbWm5Ud2tGuhKR2VuDj96BS8ku5rlnm+s0RYyougZ25Nqr4FGH0mp+mZuEa+Nj
-	PSdJQ/nYl7fQDdwOjK9SJWz/jGM+fxNMCy9zAnJAUNqJtP3hPKSxLZm1G6nfMaj9+zb8XtOwWTR
-	Qt6eoKjYhYM8zBQ8xEJSVndmhAZ5porFDfI+ls5fWDzr0rcYULC+jVo7mjosQ
-X-Received: by 2002:a05:6000:18a9:b0:4eb:8af3:f44b with SMTP id ffacd0b85a97d-4effe8b9774mr41391679f8f.6.1798585236769;
-        Tue, 29 Dec 2026 15:00:36 -0800 (PST)
-Received: from JakeStone ([72.251.215.13])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm68667218f8f.44.2026.12.29.15.00.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 15:00:36 -0800 (PST)
-From: Amit Bashan <bsnmyt594@gmail.com>
-To: Philipp Weber <kernel@phwe.de>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Christopher Griffin <christophergriffin05@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] soc: qcom: qmi: Don't read beyond the end of a message
-Date: Wed, 30 Dec 2026 01:00:06 +0200
-Message-ID: <20261229230006.521523-1-bsnmyt594@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229114547.322819-1-kernel@phwe.de>
-References: <20261229114547.322819-1-kernel@phwe.de>
+	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=GP9ohRcX
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 7EB5DC9313; Wed, 30 Dec 2026 08:03:45 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798585425;
+	bh=mkkwWr3VMsrvoIYdmqC55cYJs3CR0zn+LG7Wtsq/NLQ=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=GP9ohRcX2Sw/Ruk7m8YINXH4RBx/PavPbZ3jcIk1uP6uVQMpuZStay/89V6o5Eimz
+	 RkEftr5MO+67h6zGABkl91TpoQmC9ZypB8P/bhRRNkU8+pSp5Y8z11jEMbb5mLvSbk
+	 pRnnpAfPvh+UJ3nHJ4XwtjHjxHTWnTH81DUIMQQ2EESW+Tdi1U1+P8h3c3hjSL9F3w
+	 fESWQjdpM9xvHu9vXctw0IwfUBM1MH47wIUrBo7uNh3virXJDt+yb6xf3LoqaE9F4Y
+	 xvPiNQdIu+p5W7r8+9DJZWuNo2+SeMRtPkPDDdoAG8kI0xmeReFfBmBXMMHtUdkdF6
+	 hVNsME9MHoqow==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Miroslav Cimerman <mc@raidlab.org>
+Cc: Song Liu <song@kernel.org>, Yu Kuai <yukuai@fygo.io>, Li Nan <magiclinan@didiglobal.com>, Xiao Ni <xiao@kernel.org>, NeilBrown <neil@brown.name>, Shaohua Li <shli@kernel.org>, linux-raid@vger.kernel.org, linux-kernel@vger.kernel.org, Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: Re: [PATCH v2 0/3] md: keep a recovering member's old data out of a resync
+Message-ID: <20261229-md-re-old-data-1@snowrabbit.org>
+In-Reply-To: <20261213233835.1407453-1-mc@raidlab.org>
+References: <20261213233835.1407453-1-mc@raidlab.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,61 +58,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 08:03:45 +0900 (JST)
 
-Hi Philipp,
+Hi Miroslav,
 
-On Tue, 29 Dec 2026 12:45:15 +0100, Philipp Weber wrote:
-> There was already a patch for the decoder on the list [2]. It only changes
-> the decoder, not the buffers.
+I ran into the bug of 2/3 as well, and tested your three patches on top
+of mainline, ec4bfec84a86, in qemu.
 
-That patch is mine (I sent it under my user name), and you are right, it
-misses the buffers. I can confirm the problem with the message tables from
-mainline and the buffer sizes that qmi_handle_init() gives them: with my
-patch or your patch 2 alone, pd-mapper rejects a crash report that doesn't
-fit, and IPA rejects a request with four or five of its optional fields.
-Today the decoder reads past the buffer in both cases, and the drivers
-still answer. With your patch 1 and Christopher's patch, both are decoded
-completely.
+One member was replaced by a new one, and I copied all members during the
+recovery, while the array was written to.  The array was then assembled
+from the copies, as after a power failure.  After the resync and the
+recovery I compared it with what had been written.  These are the wrong
+blocks of 4 KiB.  Each case ran twice, with the same count both times:
 
-Bjorn, Konrad, so please don't apply my patch from 21 December on its own.
+  near=2, 4 members, first one new     4976 of 16384
+  near=2, 4 members, third one new     4972 of 16384
+  far=2, 4 members, first one new       896 of 16384
+  offset=2, 4 members, first one new   2490 of 16384
+  near=2, 3 members, first one new     2484 of 12288
+  near=3, 3 members, first one new     4955 of 8192
 
-The order also matters for stable: if Christopher's patch doesn't get the
-Cc: stable that you suggested, the decoder patch should name it as a
-prerequisite.
+mismatch_cnt was 0 in all of them.  With your patches there was no wrong
+block in any of them, also with an internal and a lockless bitmap for
+near=2.  6.18.71 and 6.12.123 without the patches gave the same counts
+as mainline, and 6.6.166 gave none.
 
-> The buffers of the other QMI users in the kernel are large enough.
+I saw one more thing with near=2 over 4 members, where all members were
+set to failfast and the new one had 256 KiB that could not be read
+(dm-dust) in the part that was not recovered yet.  The resync then fails
+the new member, with and without your patches, although it only needs to
+be written there.  With your patches the data was right, so this is only
+about the member, and it could be left for later.
 
-I get the same result for all drivers. The only other buffer that is too
-small is in samples/qmi, where the longest data response is 7 bytes longer
-than the buffer.
-
-Two differences between patch 2 and mine matter, I think:
-
-- Patch 2 always rejects a TLV with a length beyond the end of the message.
-  The decoder skips optional TLVs that it doesn't know, so newer firmware
-  can add some. If that makes a message longer than the receive buffer, it
-  is cut, and patch 2 rejects all of it when the cut is in such a TLV. So
-  far, everything before that TLV is still decoded. My patch keeps this,
-  unless the cut is within the 3 bytes of the TLV header. I don't know of
-  any firmware that sends such a long message today.
-
-- The new log lines of patch 2 are not rate limited, as the bot has noted.
-  Mine are, but the older ones in the decoder and "failed to decode
-  incoming message" in qmi_interface.c are not. That can be a separate
-  patch.
-
-I suggest one decoder patch instead of two: your patch 1 first, then the
-decoder, once Christopher's patch is merged. I have a v2 with the same code
-and my real name, as the patch bot asked. Its description still has to name
-the two buffer patches. If you agree that such cut messages should still be
-decoded, I would send v2 and you could include it in place of patch 2. If
-you or the maintainers prefer patch 2, that is fine with me, and I can
-review the next version and run the same checks on it. I won't send v2
-before this is decided.
-
-The checks were done in userspace, not on hardware. An AI assistant
-(Anthropic's Claude) ran them and drafted this mail.
+Tested-by: Showta Ishizaki <zakinko@snowrabbit.org>
 
 Thanks,
-Amit Bashan
+Showta
