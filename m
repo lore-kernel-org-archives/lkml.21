@@ -1,54 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585455;
-	b=yrlYBApAfB7nhMM1rDplTFE/BCr4QzzeEfj8n4olBBL4YGlcL69RYRepE+i7cX2jH4C2
-	 mhDTOGnfXe+DrbjSblMkZDRE20a4dEVwQzkizLLiIwypytE2KiYKC8pDMWP0NwY2Xk7uj
-	 DVyLBEuXJY+RTkh4DMq5fHAQ8xTEwRGxd2yaRAjrMksWfCYYW/4c5gbnNY8iYAPkbvw6j
-	 iS6RI0YXihHIqkFMf88GxRTgV8jwUa3cETDJ8TP2bWVtntTDZH0DpmRfoa+WQMM+DFTdc
-	 g13ZBoFK290gUN7Vh/gzrzzV8eDu439Po7das3VAxsOTNj2DcDEkwqzvEbCISnxzrGQ==
+	t=1798585735;
+	b=lq5xOf76QkIw8FJdXOR/5f6sG21uKAJ7S1k6G/7xybg9tafv7iuqt3xl38bFbF2+PsVE
+	 FsflR38UxBhK404+XPPe6LSrnUdtCot5K5hJJFCb/LIvs00xEbe6p15UVyBuWjaIHdxdq
+	 CRCaI7VWQtvoNEmPfYsrZSpBpw3ZvKqvZTFowYTump+malicQyCQMeRG2bxCskExQkha5
+	 QiJSsKxY6x2/It8Or2cFCqW8nf4haYBBXM5kSfLMQJ0fbmBUfgPxzpBw8WMdqQvWMxcOq
+	 nizVmOXCmgcEAIbo10N3Zm+llK0omjdU6vSiaxjChY2dFjcoen8PBsBXtHp3VT52EBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585455;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Date;
-	bh=Ixw/VQ4R2B7jqi9POs9cdwnZI5GLScf4XAMcDug77nc=;
-	b=bfsLzO5292nxxdpiOX++H1LmRPCfdEWau7AGJH0hWYEl+APrFXL3ms8E2tmbqLi1hM+U
-	 5pcifezz8DA2ziS5C77uhvIOyPqO5/uMUQwvikQ17AhPiPXv0OxlDt7yXR5ZOVLOqb24q
-	 UujAMyWmmOLwvT7lTdc0+JUPLJi0NwMQobnrzBcmxErPlFD6r7+e+YN1trM7Di0tmbX09
-	 8WM7qa7ZRKDq4+gRjE4/90PW/GXNP5lQmW9Tq4L+SiAPw9vOh9GrON/+D+U9YyUe4FlNr
-	 kbbgkvfy7Bxr3UiMwgIMJNaEtAaL4KwWgxKph/bhN7ayJgRsSm2tnhsD6kkk+ChL+Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585735;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=otLsNqtDi0mkmXyugG8ml/UBmlXuzThnhjeTKUeuoIM=;
+	b=pJmsXbCORHDkbT6IaR7Fuwxk5b+enhgAiPjpbfLqw7jU1Uv20RkXNrKDWsZq8UgZnlMv
+	 sgwXu1uaerg1kRic+S9bUnfdY3rgDoChdsfj4YyREv2LqUabSTmFkSDRXbQnmQZ/XC/pp
+	 rsOF2yv+Ju+05rI70CVC/0YE22GpLwcWy8SHSyWcJuAwtE5u21a3y6UI7MpgE2w7ZKzTb
+	 biJDDs+Vaai7uVQY8c8lc24aRXhiyZTLPRGqXkWuAUbxkCyX7hUrQM7JRl3mlAl2IDfvy
+	 v2tYDwNEWss8CGkn3VTczcQigzjIpTyfsfr1IvjYTY2Wr1VR2glgEcorAEHSE9YlezQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Gu1oaqGj;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 049FF606A335;
-	Tue, 29 Dec 2026 23:04:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049FF606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YEP5rwDB;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DA012606A31F;
+	Tue, 29 Dec 2026 23:08:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA012606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=Gu1oaqGj
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id 00F94C9313; Wed, 30 Dec 2026 08:04:13 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798585454;
-	bh=mu6x4Zl/zFuf/3Byq0yQQND6GnlzIBa/+mblYEBAysQ=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=Gu1oaqGjCyM99nQ3FVcEFSkrpUtFed1CM7bPmXCVsGCHNNtbSRF1D/r8m6wZ0E8ah
-	 /j5zKJg7LNMgYYiJoFI4PvWizY6Rh7fdgmQ8XD680oXrKBnnWw2pm+5UrIciHl2sZb
-	 L47+Zd0j2hgruqgaBGQ2dJYIluuH3CF1PCcsLmyIRKHst28xwO8zdmvhfsQuO3RHWy
-	 xjOnIY3R9zQ/aSXTWvugubf6NJNdeKdYqIjL0EnJJbeF2KUNSjmsiSx7WY6YewIRbD
-	 eUdkcA2oCaOla/gW/wrf3F2opEsbJheFMUzrN9bk245AeTUR25TVU6tqla0jA2VpVB
-	 uoz346X0LxWTw==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>, Zhan Xusheng <zhanxusheng1024@gmail.com>, Joas Antonio dos Santos <joasantonio108@gmail.com>, ntfs3@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: Re: [PATCH v3 0/3] fs/ntfs3: accept later attribute segments written by ntfs-3g and ntfs
-Message-ID: <20261229-ntfs3-re-extent-checks-1@snowrabbit.org>
-In-Reply-To: <20261222-b4-ntfs3-extent-checks-v3-0-8e0b50817fc2@proton.me>
-References: <20261222-b4-ntfs3-extent-checks-v3-0-8e0b50817fc2@proton.me>
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YEP5rwDB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=otLsNqtDi0mkmXyugG8ml/UBmlXuzThnhj
+	eTKUeuoIM=; b=YEP5rwDBoWVOdfDu+YKZdjtg3vprNsvtMV0RCMQC2o2/CcNRnU
+	1UKdPgiuC/NNMpDHUoKrXwv9C91npQ/mKU1SYpaElyA5+ssWnpLEn9VzKq4eqVl2
+	uksWmNQy6+xqWPqDdruQuPYxPFBw25eGx9f9Vx1DTL2rkAICtSQtyP/3M=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQBHzbhyPTRrmLZYAA--.45549S2;
+	Wed, 30 Dec 2026 07:08:35 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Ido Schimmel <idosch@nvidia.com>,
+	Petr Machata <petrm@nvidia.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Moshe Shemesh <moshe@nvidia.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] mlxsw: avoid devl_lock deadlock with port mapping and health works
+Date: Wed, 30 Dec 2026 07:08:31 +0800
+Message-ID: <20261229230831.23853-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261229141612.40029b41@kernel.org>
+References: <20261229213339.9986-1-wang-p23@mails.tsinghua.edu.cn> <20261229141612.40029b41@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,30 +70,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Date: Wed, 30 Dec 2026 08:04:13 +0900 (JST)
+X-CM-TRANSID:yAQGZQBHzbhyPTRrmLZYAA--.45549S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUO17k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1I
+	6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr
+	1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2vYz4IE04k24VAvwVAKI4Ir
+	M2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjx
+	v20xvE14v26r1j6r18McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1l
+	F7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc2xSY4AK67AK6FWl42xK82
+	IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_
+	Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17
+	CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0
+	I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I
+	8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2Kfnx
+	nUUI43ZEXa7IU0ksqtUUUUU==
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgEQCWs0MbAFWAAAsZ
 
-Hi Ernest,
+On Tue, 29 Dec 2026 14:16:12 -0800 Jakub Kicinski wrote:
+> Please do not submit more patches than you already have gotten accepted
+> upstream + 1. please tell your colleagues this.
 
-I ran into the same EINVAL with a compressed file that ntfs-3g wrote,
-and compared it with what Windows does.  Two results may be of use
-for 3/3.
+Understood, sorry for sending too many patches at once.
 
-Windows Server 2025 writes 0 into the field.  On a volume that it
-made, a compressed file with 5 segments, sparse files with 10 and 12
-segments and a compressed named stream with 3 segments all have a
-compression unit of 0 in every segment after the first.
-
-Windows also takes the value that ntfs-3g writes.  I let ntfs-3g
-write a compressed file of 300 frames onto a volume made by Windows.
-Its $DATA has two segments, and the second one has a compression
-unit of 4.  Windows Server 2025 read the file back with the SHA-256
-of what was written, compact showed it as compressed at 5.3 to 1,
-and chkdsk found no problems.  ntfs3 on the master, 1d02cfd37283,
-fails the open with EINVAL in mi_enum_attr() and marks the volume
-dirty.
-
-I have not tried your patches yet.
+I will stop submitting new patches until my existing ones are reviewed
+within the accepted + 1 limit, and I will pass this rule on to my
+colleagues right away.
 
 Thanks,
-Showta
+Pei
 
