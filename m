@@ -1,64 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566733;
-	b=zVHnwp/G3G/qi7+VykVluTuNi9OwkPsUxlBdjstiYv+87RdwpGQHAVqRMyo0niTWguJB
-	 MsgHR/n+zpnZwJN5EP2yfHvUKcOxyE5cgUKjfODBronAC9Xxn1zu18bznFvywD4yYwzIa
-	 ZUEuS6AxpgC3eRWTk1RKhAac5WZZ3YX2d3zeSJhWbWFSL+NXFOVxOq71soW57a4UsCuR+
-	 2cJZqONfdcA9BWV5z8ZzedTvzOkXq/W8LK2+ZkS602HibIxoexkqsN3JtURD4VAP1Bv9W
-	 pO4E1K3ZC0NJnv6FfNkFoTGwyR7lsReIYqASexDfw/k3s+jG2LJzac0IlPIrbl4zO+A==
+	t=1798566838;
+	b=LUtvEPnyU9Qv+cXXVLQHM92mhfqx4xPegFzAuJVxZjDQJXWytpb5Hf7GhceWiX3mW643
+	 qE+S8b4dUT1cKcHUncyIG5ctIqsdDZYs8ZckI4qam7QNAdIAjY6qCVYN8WYS/jgU7buHl
+	 VkFlrq2jsK4z3ORV1qTrN3eU5MTMsukEuBPbsXat5Hde7sYfVGQgcyZvCQwDnD1zCWMZ8
+	 +vBl5bcoqIY4kUMWOvtWdNj4FPN3OLYo4EStpDQIdMlDoYXQeVlfXv1FF/3nrTMRtWHGk
+	 EoNYiYaztNRTvtcxjcASGR2Jcq6Exe+D0Kme8dE33gi2gKrZQSoNpCYCscGuQqK+6Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566733;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=67MI4Da0u7Nx57KNewzqzRe/NqaJ6gTTTeYL8hIUCzI=;
-	b=VDGxDQZp8grh1QvelRe5L+X7GcrBzZZ+6nUmqUV1B/MZo9XU1ZnwoOO2yT+x/vjL8wXt
-	 CuENp1nogIroPsMAbN7Uivi6ICOmhIJX2DS8fVFhnIcaCCVqgE3ZFQqQw9+VxguvnZTlJ
-	 G4d7A6rTtlnBgVgoV9YL4y0JJAIRr03Lw3kDk73w6ypWtUV2F8XAGKpDFoty3Qvg6bGvk
-	 MPXY7uhZfONRY+HoXdtCjES6gBl9AMYfTEErnJ9t11uTbMaP6wfg4550wlKQgRicjQ82L
-	 MjxHWAbfni67nVlDn5WhiaFgTMkaCRbc/CwwlIaTJHjtMYLwxokF+oRiSh9Z22y8nQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566838;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tU/oh+bdxm/TlQpbZfhCvHhSJNmy07x+7gJ3hpRhcU8=;
+	b=QzcbX92JYSDBla+/6urnNXvH9FH80zvT9Qq4lRsX+pZqkCkpcdGGcUAzdh/+s/R6lYeD
+	 otGToXuLN7J4/fz+YGxvQbU/ZkeYYWBLXHsL/B+5+1wkkfawHtK24yHwGKXi8upSmPi9W
+	 ngrQ2zwNWX9UtcAkrmapKIljz5kNmLFX1qOb6lA6JarArFWLyjCCNhbMEmgsAWgAcqcL8
+	 QsFFBw5D5AGTqP0S7XoYlybq7MbQEAM5/GSO7mBhGkLIQU8RB69EqX5u6+yJEH5/fCp12
+	 UksXMDdWbr0iLvn9u91IJHtQ6VfjAaoNneEWIoSZGyvNdoLMG31uhGnPDKuWPV/FplA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=oebKkA5K;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1XnCuxJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E81606A31F;
-	Tue, 29 Dec 2026 17:52:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E81606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA887606A31F;
+	Tue, 29 Dec 2026 17:53:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=oebKkA5K
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=67MI4Da0u7Nx57KNewzqzRe/NqaJ6gTTTeYL8hIUCzI=; b=oebKkA5KMJHgI7WrCLemTKDVPX
-	JusPLpRqp8nBok4u4x1Vhmg0YDnU2jWUwUYJB/IDvCuPNpRfD5cIO4e6mvrIgxFpGGX+7H9iUrbsV
-	hS2d/TK8ELd4LtQvdhT4UncDSAGPY2bKqx2bI63jnbzhKsyRjM/0R/u+3Ut0D1KR3mXk=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xibMg-007UX1-8y; Tue, 29 Dec 2026 18:52:02 +0100
-Date: Tue, 29 Dec 2026 18:52:02 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Taiqi Ding <yinshibai114@gmail.com>
-Cc: Chas Williams <3chas3@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-atm-general@lists.sourceforge.net, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+3e1326ade397154a22f2@syzkaller.appspotmail.com
-Subject: Re: [PATCH net] atm: copy device type name in __alloc_atm_dev()
-Message-ID: <79124a08-a94e-4c23-9b0d-ee88b9b867c3@lunn.ch>
-References: <179836415049.27068.6011191152364476713@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1XnCuxJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0CF41F000D9;
+	Tue, 29 Dec 2026 17:53:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798566837;
+	bh=tU/oh+bdxm/TlQpbZfhCvHhSJNmy07x+7gJ3hpRhcU8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=L1XnCuxJA7QJgQpuJ0QtoE4hj73CjZNn4SWFColLjFkXkXabpzFz+1u0uVveEHU03
+	 a7kKwjiylUPzOphnHSkzHQGCylK8OvdH7rB6En+H/j04io8JmesHn1OeXVOcxz1TlJ
+	 gUb5b2AhqWgL5QgKurAGPa9jfLKj9SfFcO0djMEFNDCR8JtkqBfCjdwnBS2YL1eIA5
+	 /w7kmIqf3FQLCwwvqyiTZmXA6WLij5ZHOVEjDra/A2iRyVnUsBf3xp2/h+jnVnfZGp
+	 856LcBivkNSK26cd+LdEvhEFfem/6sip/NzrjOyGJDkzEQv6l9nv7OkHmeDcF6qhF5
+	 dULwnXCk3uqog==
+Date: Tue, 29 Dec 2026 17:53:33 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Dmitry Baryshkov via B4 Relay
+ <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
+ Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
+ Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
+ Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+ Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
+ <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
+ <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
+ <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
+ Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
+ Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
+ Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-sound@vger.kernel.org
+Subject: Re: [PATCH RFC v2 21/55] thermal: qcom: adc-tm5: Support devices
+ created by the PMIC driver
+Message-ID: <20261229175333.0b25939f@jic23-hlaptop>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-21-93df25316059@oss.qualcomm.com>
+References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
+	<20261229-b4-spmi-pmic-flat-v2-21-93df25316059@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,16 +90,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179836415049.27068.6011191152364476713@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sun, Dec 27, 2026 at 05:35:50PM +0800, Taiqi Ding wrote:
-> __alloc_atm_dev() stores the caller-provided type pointer directly into
-> dev->type without copying it. However, usbatm_atm_init() passes
-> instance->driver_name, which is embedded inside the heap-allocated
-> struct usbatm_data.
+On Tue, 29 Dec 2026 18:17:17 +0200
+Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
 
-What is the life time of driver->driver_name?
+> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> 
+> The driver depends on the device node of the function for the register
+> base and the match data. This prevents it from being used if the
+> function is instantiated by the PMIC driver, as such a function has no
+> reg or compatible properties.
+> 
+> Moreover, the channel nodes of the ADC_TM function repeat the settings
+> of the ADC channels they monitor and refer to them by io-channels. The
+> reg property of these nodes is the index of the monitoring slot, which
+> the thermal zones have to use as the sensor ID, although it has no
+> meaning outside of the driver.
+> 
+> Use the helpers which support both cases and add a platform device ID
+> table, so that the driver can be matched and loaded for such devices.
+> 
+> The PMIC driver creates the function with the node of the ADC, as it
+> does for ADC5 Gen3. Monitor the channels marked with qcom,adc-tm, taking
+> the settings from the ADC channel and assigning the slots in the order
+> of the channels. Use the ADC channel number as the sensor ID and fail if
+> more channels are marked than there are slots.
+> 
+> Gen1 ADC_TM applies one decimation and number of samples to all
+> channels, while the ADC applies them per channel. Keep describing them
+> per channel rather than adding ADC_TM-wide properties to the ADC node:
+> take them from the monitored channels and fail if they differ. The
+> hardware settling time is read in the units used by the ADC, the delays
+> which only the older ADC5 versions support are rejected. Channels
+> without qcom,pre-scaling are monitored with 1:1 pre-scaling, the default
+> of the thermistor channels.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-     Andrew
+The usage of the new IIO functions looks fine to me.  One passing
+comment on a cleaner if slightly more way to handle optional dt properties.
+
+> ---
+>  drivers/thermal/qcom/qcom-spmi-adc-tm5.c | 267 +++++++++++++++++++++++--------
+>  1 file changed, 202 insertions(+), 65 deletions(-)
+> 
+> diff --git a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> index 12d30affcc5d..d2c04054cfb6 100644
+> --- a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+> +++ b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
+
+> @@ -774,12 +782,83 @@ static int adc_tm5_gen2_init(struct adc_tm5_chip *chip)
+>  	return ret;
+>  }
+>  
+> +static int adc_tm5_get_dt_channel_config(struct adc_tm5_chip *adc_tm,
+> +					 struct adc_tm5_channel *channel,
+> +					 struct device_node *node,
+> +					 const char *hw_settle_prop,
+> +					 const unsigned int *hw_settle)
+> +{
+> +	const char *name = node->name;
+> +	struct device *dev = adc_tm->dev;
+> +	u32 value, varr[2];
+> +	int ret;
+> +
+> +	ret = of_property_read_u32_array(node, "qcom,pre-scaling", varr, 2);
+> +	if (!ret) {
+
+I'd do what we are tending to do in IIO for optional properties and
+improve handling of malformed properties on which we typically want to error out.
+It's a bit long winded though so up to you / thermal folk.
+
+	prop_name = "qcom,pre-scaling";
+	if (of_property_present(node, propname)) {
+		ret = of_property_read_u32_array(node, "qcom,pre-scaling", varr, 2);
+		if (ret)
+			return ret;
+
+		ret = qcom...
+
+> +		ret = qcom_adc5_prescaling_from_dt(varr[0], varr[1]);
+> +		if (ret < 0) {
+> +			dev_err(dev, "%s: invalid pre-scaling <%d %d>\n",
+> +				name, varr[0], varr[1]);
+> +			return ret;
+> +		}
+> +		channel->prescale = ret;
+> +	} else {
+> +		/* 1:1 prescale is index 0 */
+> +		channel->prescale = 0;
+> +	}
+> +
+> +	ret = of_property_read_u32(node, hw_settle_prop, &value);
+> +	if (!ret) {
+> +		ret = qcom_adc5_hw_settle_time_from_dt(value, hw_settle);
+> +		if (ret < 0) {
+> +			dev_err(dev, "%s invalid %s %d\n", name, hw_settle_prop, value);
+> +			return ret;
+> +		}
+> +		channel->hw_settle_time = ret;
+> +	} else {
+> +		channel->hw_settle_time = VADC_DEF_HW_SETTLE_TIME;
+> +	}
+> +
+> +	if (of_property_read_bool(node, "qcom,ratiometric"))
+> +		channel->cal_method = ADC_TM5_RATIOMETRIC_CAL;
+> +	else
+> +		channel->cal_method = ADC_TM5_ABSOLUTE_CAL;
+> +
+> +	if (adc_tm->data->gen == ADC_TM5_GEN2 || dev_of_node_reused(dev)) {
+> +		ret = of_property_read_u32(node, "qcom,decimation", &value);
+> +		if (!ret) {
+> +			ret = qcom_adc5_decimation_from_dt(value, adc_tm->data->decimation);
+> +			if (ret < 0) {
+> +				dev_err(dev, "invalid decimation %d\n", value);
+> +				return ret;
+> +			}
+> +			channel->decimation = ret;
+> +		} else {
+> +			channel->decimation = ADC5_DECIMATION_DEFAULT;
+> +		}
+> +
+> +		ret = of_property_read_u32(node, "qcom,avg-samples", &value);
+> +		if (!ret) {
+> +			ret = qcom_adc5_avg_samples_from_dt(value);
+> +			if (ret < 0) {
+> +				dev_err(dev, "invalid avg-samples %d\n", value);
+> +				return ret;
+> +			}
+> +			channel->avg_samples = ret;
+> +		} else {
+> +			channel->avg_samples = VADC_DEF_AVG_SAMPLES;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+
+
+
