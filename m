@@ -1,102 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798530759;
-	b=zhjgTo/I07bmEZ9bajJk3L4//OHUd4eH0gUKPJ8XeQ/89OOwhPCIhYLMOJWUdaKmWRqa
-	 RnQIo0fcMreBJLEMLAFJ9ugCOusnUftfHAbKY64jWPB7exG5MWYV9WdAyBUz5p/t7IEZf
-	 BzvCjyUmARdG8qlLym9diNyJYYkxqLZp56D2rAfAvJNZGc10myyBmv1vGsEQKT8BNOdnH
-	 65gXnZUBGH8heL1i0i1vzvSAqTsxUgmlGSU2Vi4iMLV9TELsvkctwUbUSD7o7RsLU3eUh
-	 xrR85gBBXGoLsDYxr3EoDWGhUxIS2JnejBwALuaw7ICH005T+A/77d/E0mhx8eF8Brw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798530759;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hU8iJrMsBvBVoZuuo9RLAe1xjtp7h5AjhDBPRBg3ybM=;
-	b=h0JwIiclc9FWBe1OYOtApfv2HtEDwl02zswoEPFB3HGwgrSseF/BxDBLEm2/klG0Uy5k
-	 CGzDuwx+pPvo7a61Ex1iVKtAfzupZn9H61lF8bzP4nuW+lPH8pICe7O/KNXkwh7zRlhEY
-	 aTwfgvMGrHfOw1JTjbKEKmt99//T19oa9jSxqMtsdCa5N/Y1q0QYFmmL+DXj6UwXgzeou
-	 o7oHpqkzepQWTzhlkBd8r4mxMUS7Q6BOV1RwHn4FvtEUwukVaowXRv5Zb6mvjF6C12G/b
-	 SE5Tao8MwWQF+C8YkSKD12ofH1pZAcFEGrT90p6eRuiFHfpcLHJAHGnQ07dlnyT5i3Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UqOvAitl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.9
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010009.outbound.protection.outlook.com [52.101.201.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798531015;
+	b=SCJcOsaDOISxL2bYytqCfB6jZ5bC3bL0R7vJqHzF7ialBLSJXv7UALALV9uelN989SmU
+	 67sra8VcXZF2HhOiJyPgVRoe1SR4Vk/L/vd4e4cX58O4bzB1ZZbs2QYTaUzh3tUKiM0oQ
+	 URZOY79faP0QfnPi9ybHSKG8gy2IddI318nI/lBT3pXvU8ja5AjgfzHKN2VPdU9s4J6dg
+	 ZT9ONTdbb9aZbcTg1pGI4RlcR875tn0XzJQhjILDQm/Tb4vzt+Jpws/jvV+Rp+/NYJqlp
+	 2b3I/7tlGDfSGeL8e6+U5ONBRQxWXfWzMJohXjJRon6Ubtaq8bKGJA9PWaspcfL6TYA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798531015;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=M6iWCjN1Cj6Fdxk61aTlvTcxh76xX7pEMBJdC+GXjsA=;
+	b=b+trNpbqClmEB1tOWDZJSIXxtiuKC8hzKHXpNMJVPtW/I3lHoG2HP9n8n6Dx3UuHbzEq
+	 nQHE0BHBEPH0e6TGLZftDdbw5kjraqvGwr3kibD4+I/P6wI9+Lrjyl8+1dJDNiULtP5mB
+	 BFDYfr0TZLgCHfTuT0n1b5+2+9gk3IAL2U2jk3vaVunBbKgJ2AQOr56gLRJbTOnXrlxmY
+	 uG+5wef7aV7TBSxYlqrjUIGJKbmS7rId4NEZc9E7M4vgkYiHIiymuw2WXSEJteh6EltvC
+	 IGTuZfZ2T0ksqsD6NG0PlU4el2BynZfG3wQFHHkqPsxIGrwsNIeYQdOFYpnkZtA/dYQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=hjNxjyxC;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90F0606A683
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:52:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C90F0606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50D9606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A50D9606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=UqOvAitl
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=g2HV6VaQrTJwqaBYjqXrZHfNZ2bL311oBw6D/VEa/jzMEN//ELvT+GKteZy6CUtTyll+oVTgNPjzaxNC+Pt0KrRVd3b3Dyqxqe+tnz4nIAX3DIy3BPp0MgqhY/MGXSlocaWmTR79dg7S8AXc5m73wDObhvhFIeQvjoC1Tk21zMzV6N0yDJhQikISqzKhz7/a5ZWf55jxYK0Cy4jG7MH/IkIhARsFaHXYaT4LIxesgmQXcxaGbyKfx8Fma3DztZEuc1TdXt9HKGBEln2NzUsAGnphMDJiDJ9S5qrVeFKLfx5533y/SLbBHeXC45QbV3fuRYgqkVfCEVs6upZzvr6Huw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hU8iJrMsBvBVoZuuo9RLAe1xjtp7h5AjhDBPRBg3ybM=;
- b=ykiiKizvuixAaxM/b7PoxmxNy9iC+O48tt7+Yia3Opogi0NDfnFwTc9O4XGA2nZbE9sAKj6F1m6l59+Z8V2aOve1M2dICAH4Jt85GTHpZKdr7vifKnxiuAj4KJ9i2b47wMmDx8NmkfpxyTDWFpo5Wbcn+2cnqcLhc2gvCaUq+dfwNRrxs8gt3+vhoErFIcdf3RH2taCZMHKjkaH5EyU1nlY/m4AU5nVyUIZOITqV1MQ90i2Oc8HEradt3rL9urSXscolD5B14Xe2ETv+RirRBT/V6F/W/gb7T9wFi3oS1S6AeGv6AKvVOUNDJ7heg2K8JpPFVEgjMfLL3d7kMinNdw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=bootlin.com smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hU8iJrMsBvBVoZuuo9RLAe1xjtp7h5AjhDBPRBg3ybM=;
- b=UqOvAitlqemfbQ9fREIk5Fa/Fyys0v2mSxavdlcctiLBjPV/UocQ1L7BT978DcWOC/pTx0mprOEv0WxWkyHGthsehVlWpz8GYdPpQNwsj/q0fJJUqU1jKzHWL1k7DA3moY6JGiGYTnzwqgxpivTeokcFhY+l/QW46erAsEvsmtE=
-Received: from BLAPR03CA0076.namprd03.prod.outlook.com (2603:10b6:208:329::21)
- by CYXPR12MB9340.namprd12.prod.outlook.com (2603:10b6:930:e4::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Tue, 29 Dec
- 2026 07:52:32 +0000
-Received: from BL4PEPF000003EE.namprd04.prod.outlook.com
- (2603:10b6:208:329:cafe::76) by BLAPR03CA0076.outlook.office365.com
- (2603:10b6:208:329::21) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 29 Dec 2026 07:52:32 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- BL4PEPF000003EE.mail.protection.outlook.com (10.167.249.10) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.7 via Frontend Transport; Tue, 29 Dec 2026 07:52:31 +0000
-Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 29 Dec
- 2026 01:52:30 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
- (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 28 Dec
- 2026 23:52:30 -0800
-Received: from xhdlc220225.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Tue, 29 Dec 2026 01:52:27 -0600
-From: Srikanth Boyapally <srikanth.boyapally@amd.com>
-Date: Tue, 29 Dec 2026 13:22:05 +0530
-Subject: [PATCH v3 2/2] mtd: spi-nor: Reset flash device on resume
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=hjNxjyxC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=M6iWCjN1Cj6Fdxk61aTlvTcxh76xX7pEMBJdC+GXjsA=;
+  b=hjNxjyxCZzM9m5/fV9Zpib5hNrWw1t5bM/fP5Jtk85YUe5iLMQMTwqNc
+   9dOkLfGRIWkOdZBm/5V/geYOY3cnC5bQ96xaG5HcXgTIjQTEDUmH1he06
+   x6l2SLr/ZGYrKvrGPUtqJq38+GrIqXFZqcZTyw9HPzJeITmOdDVlOUe1S
+   g=;
+X-CSE-ConnectionGUID: oCTZ4qSPRX6X1mZtAbevUw==
+X-CSE-MsgGUID: kQeRNK6rQ1iw8Wm/mQeMgw==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
+   d="scan'208";a="312150275"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:56:52 +0100
+Date: Tue, 29 Dec 2026 08:56:52 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Johannes Berg <johannes.berg@intel.com>
+cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: net/wireless/reg.c:3674:1-20: regulatory_hint_disconnect() asserts
+ &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or
+ __must_hold_shared(&cfg80211_mutex); check prototype (fwd)
+Message-ID: <f4fb7252-92e9-1d9c-35f9-d5b7e167ad1@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,115 +64,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261229-ospi_reset_v2-v3-2-da68eb241b3d@amd.com>
-References: <20261229-ospi_reset_v2-v3-0-da68eb241b3d@amd.com>
-In-Reply-To: <20261229-ospi_reset_v2-v3-0-da68eb241b3d@amd.com>
-To: Pratyush Yadav <pratyush@kernel.org>, Michael Walle <mwalle@kernel.org>,
-	Takahiro Kuwano <takahiro.kuwano@infineon.com>, Miquel Raynal
-	<miquel.raynal@bootlin.com>, Richard Weinberger <richard@nod.at>, "Vignesh
- Raghavendra" <vigneshr@ti.com>
-CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<michal.simek@amd.com>, <git@amd.com>, Srikanth Boyapally
-	<srikanth.boyapally@amd.com>, Sai Krishna Potthuri
-	<sai.krishna.potthuri@amd.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798530739; l=2117;
- i=srikanth.boyapally@amd.com; s=20261106; h=from:subject:message-id;
- bh=WlZt37JfQ1iUSGqSlJK5F3/tvhIqBAjPszUQsacE+sY=;
- b=qBolIj4arCUfcc5oDi0ShPPCY2y6OjaTOKOYe17R+0UqYkwYwmXMmVnN9aKqzTuluN5PSoEDa
- 8xYAqMsiOPjAnGnpKgKKynMIlEt7ytrkxu1DyGPZKEHgxpqOVbZQCRR
-X-Developer-Key: i=srikanth.boyapally@amd.com; a=ed25519;
- pk=VZiIwz5+m6FvZJ+3hzpXDQl0u531OPVeBcB2OVGeZVk=
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL4PEPF000003EE:EE_|CYXPR12MB9340:EE_
-X-MS-Office365-Filtering-Correlation-Id: 31f753dd-3026-46a4-e668-08df6580b114
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|261223233116899003|36860700016|23010399003|1800799024|11063799006|56012099006|6133799003|22082099003|18002099003|261028144727099003|261022075727099003|261026140227099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	3QhCIlP9iFV+LA+hrKmxDD2JZrtGqwc7C4FjM5M5QudvI7hSYDFZEB6TGiCtvohMj0YCwb4z2CDCtNs3V6Wj2eQLeT+wP1H90dkm03fQbjjj82t4i0eNTSMFhQRBiFdpTfH/sa0QRVygbZXdhGAtRIlwDYnkSM7Oe/gz/6yUszf0tVqnRBOYextuiOkgu8iyEVOTflFoCkrr59EGBgLFVlfj+Q2gJDWPD9axwOs9IatUTdJgF3vTyc9qDNlXc3prV51WrFjrrDSC9+ANj4HJp0vwl3TuXIX+4NGGIj3iaLlqzDr6RZwygc3vsHUIzRQYxw3P6aDiqMCH6HPM2P9UJ0dbA2VqnUtxIEi/8o01TWIKPJ3+Hhg02s3I6s4Hi34FySbZt5Zd1+nfV3vSOkuLebp14YtttzU7yIJEXsULX/rWiUG5Y96lExXXrPWw7CNMs0D48VGQt0n4umcmmB/fJrs9o4AxBzC24Nmf9o7tT5Jc93P7NRZRsHRCvoRNxeQ5VSBdFRLVR71ETUjj9erk2kmBpVRB1IDaXhcsILZDNYCudvaSPyr3gQK4bK/CuxZX8ZDEXKdVNHZxgePdFc0N3sD41zmAe4G0IjjwOb3ssJco4U0jdoGnj19d/0rLA+Sqpp+V7I28Lu/i4ly5ileqqUXg0JmjEDMuiCeqLRmSIu1HytUKpvXdwzYU4MwERAogCybbTkAuQLSUKis8uz9lKw==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(261223233116899003)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261028144727099003)(261022075727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	g79PM1/UQoAwZPMhREQO0clH95dW3MOsPq4hOIxs6yKbSdtlA5YOKRVtDgjb8XLjlCHgyf8JFFON5Cxg7LEYy6+oQIjTTKrseDEhSCWUqhJVwwoCVXi3FD3h0gSd+HJYswcFy6e/fqc5TrDEI1cScWsyHXN4U1PspTMMD+BQvl2aDKsM/A4GClO4tZv89ofiYRWYt2NkqHIzVv/rdoyuIrxmDtVZHHom9A3qZ3HdBtz6OAaaIPLli7qibi0tkd/TLa71t6bU52wuM54B0Q/6hb60gjbXQwIqfAPCZFSPwXgjv5ZyvrdReIG3vunuC/gK484ADtyVkDBpiPmE1TLoIrs42mWRQ9oE8gB7rsTJ2agNTvLbm5McRTNS52qfQxKzuMv69j/Gkg537md2jqulCnSILKmdYebDVn80wm19GUhkO6HnCrJmYKjuMIZCobHY
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 07:52:31.0557
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 31f753dd-3026-46a4-e668-08df6580b114
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BL4PEPF000003EE.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYXPR12MB9340
+Content-Type: text/plain; charset=US-ASCII
 
-From: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
+Using __must_hold allows clang to check the callers.
 
-Reset the SPI NOR device before reinitializing it during resume.
-This ensures that the flash is brought back to a known state before
-spi_nor_init() restores the device configuration.
+julia
 
-The reset returns the flash to its power-on address mode, which is
-3-byte addressing unless the non-volatile configuration says otherwise.
-Flashes such as multi-die Micron parts are put in 4-byte address mode
-at probe time, so re-enter that mode after the reset. Otherwise
-spi_nor_init() would use register accesses with a 4-byte address on a
-flash that expects 3 bytes.
+---------- Forwarded message ----------
+Date: Tue, 29 Dec 2026 08:54:11 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: net/wireless/reg.c:3674:1-20: regulatory_hint_disconnect() asserts
+    &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or
+    __must_hold_shared(&cfg80211_mutex); check prototype
 
-Signed-off-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
-Signed-off-by: Srikanth Boyapally <srikanth.boyapally@amd.com>
----
- drivers/mtd/spi-nor/core.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Johannes Berg <johannes.berg@intel.com>
 
-diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
-index 8bf004a38c5e..297b8d91b983 100644
---- a/drivers/mtd/spi-nor/core.c
-+++ b/drivers/mtd/spi-nor/core.c
-@@ -45,6 +45,9 @@
- #define SPI_NOR_SRST_SLEEP_MIN 200
- #define SPI_NOR_SRST_SLEEP_MAX 400
- 
-+/* Perform a device reset */
-+static void spi_nor_hw_reset(struct spi_nor *nor);
-+
- /**
-  * spi_nor_get_cmd_ext() - Get the command opcode extension based on the
-  *			   extension type.
-@@ -3254,6 +3257,26 @@ static void spi_nor_resume(struct mtd_info *mtd)
- 	struct device *dev = nor->dev;
- 	int ret;
- 
-+	/*
-+	 * Reset the flash to a known state before reinitializing it. The reset
-+	 * returns the flash to its power-on address mode, which is 3-byte
-+	 * addressing unless configured otherwise in non-volatile memory.
-+	 * Re-enter 4-byte address mode if it was in use, so that the flash
-+	 * matches the cached address mode used by spi_nor_init().
-+	 */
-+	if (nor->reset) {
-+		spi_nor_hw_reset(nor);
-+
-+		if (nor->params->addr_mode_nbytes == 4) {
-+			ret = spi_nor_set_4byte_addr_mode(nor, true);
-+			if (ret) {
-+				dev_err(dev, "failed to enter 4-byte address mode: %d\n",
-+					ret);
-+				return;
-+			}
-+		}
-+	}
-+
- 	/* re-initialize the nor chip */
- 	ret = spi_nor_init(nor);
- 	if (ret)
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+commit: 17090b50d8e7aa3c1acac65ff42c4486bd3af350 wifi: cfg80211: drop RTNL from disconnect_work
+date:   3 months ago
+:::::: branch date: 14 hours ago
+:::::: commit date: 3 months ago
+config: mips-randconfig-r2107-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229085014.61Cgn4zJ-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 17090b50d8e7 ("wifi: cfg80211: drop RTNL from disconnect_work")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261229085014.61Cgn4zJ-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+   net/wireless/reg.c:318:1-20: reset_regdomains() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
+   net/wireless/reg.c:460:1-20: cfg80211_save_user_regdom() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
+   net/wireless/reg.c:1049:1-20: query_regdb_file() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
+   net/wireless/reg.c:2585:1-20: update_all_wiphy_regulatory() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
+   net/wireless/reg.c:3069:1-20: wiphy_all_share_dfs_chan_state() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
+   net/wireless/reg.c:3260:1-20: reg_process_self_managed_hints() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
+   net/wireless/reg.c:3556:1-20: restore_regulatory_settings() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
+>> net/wireless/reg.c:3674:1-20: regulatory_hint_disconnect() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex); check prototype
+   net/wireless/reg.c:4196:1-20: wiphy_regulatory_deregister() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex); check prototype
+   net/wireless/reg.c:4336:1-20: regulatory_propagate_dfs_state() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex); check prototype
+   net/wireless/reg.c:2505:1-20: reg_leave_invalid_chans_wk() asserts &wiphy->mtx is held but lacks __must_hold(&wiphy->mtx) or __must_hold_shared(&wiphy->mtx); check prototype
+
+vim +3674 net/wireless/reg.c
+
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3671
+09d989d179d0c6 Luis R. Rodriguez           2010-01-29  3672  void regulatory_hint_disconnect(void)
+09d989d179d0c6 Luis R. Rodriguez           2010-01-29  3673  {
+17090b50d8e7aa Johannes Berg               2026-10-11 @3674  	lockdep_assert_held(&cfg80211_mutex);
+294e01e7ac92e4 Johannes Berg               2026-10-06  3675
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3676  	/* Restore of regulatory settings is not required when wiphy(s)
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3677  	 * ignore IE from connected access point but clearance of beacon hints
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3678  	 * is required when wiphy(s) supports beacon hints.
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3679  	 */
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3680  	if (is_wiphy_all_set_reg_flag(REGULATORY_COUNTRY_IE_IGNORE)) {
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3681  		struct reg_beacon *reg_beacon, *btmp;
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3682
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3683  		if (is_wiphy_all_set_reg_flag(REGULATORY_DISABLE_BEACON_HINTS))
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3684  			return;
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3685
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3686  		spin_lock_bh(&reg_pending_beacons_lock);
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3687  		list_for_each_entry_safe(reg_beacon, btmp,
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3688  					 &reg_pending_beacons, list) {
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3689  			list_del(&reg_beacon->list);
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3690  			kfree(reg_beacon);
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3691  		}
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3692  		spin_unlock_bh(&reg_pending_beacons_lock);
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3693
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3694  		list_for_each_entry_safe(reg_beacon, btmp,
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3695  					 &reg_beacon_list, list) {
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3696  			list_del(&reg_beacon->list);
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3697  			kfree(reg_beacon);
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3698  		}
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3699
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3700  		return;
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3701  	}
+7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3702
+c799ba6eab7a1b Johannes Berg               2015-12-11  3703  	pr_debug("All devices are disconnected, going to restore regulatory settings\n");
+e646a0257b64db Johannes Berg               2019-02-05  3704  	restore_regulatory_settings(false, true);
+09d989d179d0c6 Luis R. Rodriguez           2010-01-29  3705  }
+09d989d179d0c6 Luis R. Rodriguez           2010-01-29  3706
 
 -- 
-2.44.4
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
