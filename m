@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798535911;
-	b=CWPKsHhHb+6ajIm1q1opVGlt+6o2ywERVUgB77zP9DbrDNFIFdz7/63dLHmPEEduNsob
-	 FM+F6hCkxeLVejzb8GdsZDMmaJ5msi/rVzq6dHR/9E6F6NnvATgcFlDU9RxrsKESgPkc/
-	 OLw0vp3hMnciC2X7qVkvEvnmpwV93JqzCZA/7l8TePvWmEAn0osiJ6m33zIc97rwuKFQ4
-	 7Gruv16newOBKwxRomcEDx15zKLe+ZGXDwdq2Y7DRmlrUWZH1N4ymFpVm9uXf+7u4DVi8
-	 FbvUotmy9qRQ15vyPovATxRRR4ek4j1Qbd6X8evV4bfTY8k3nchYwxvXhXoynkON84w==
+	t=1798535921;
+	b=I+vsZoJKHZCnSuqCgqcQIUUFxNhCkTqgIQwhOsCRca2g2X0yJzBvloNSCBWGoTh+w4w9
+	 39mtPZkiUVnav6+lz7kMRQk3Pz2tPS4EdDRNDAlHj9T7OuQX9p60CIJQEdBA8D/vBUHCd
+	 tRxykIUabCujqBI/HpTP/WEFujJPG/waNosWDh6rLWKPbvV1XU8fZI40X9OpcHTOr0IS7
+	 6CLTbUdcmcyjY2mj/JYu82ZZTSKeEhOwsLDn0u+tDQnhrRFTh8cQMGIFrjN+4qGrbLXtU
+	 KuiVDXQboipp1a6Gsw4bkbVmC7u4aX6NWYlQtQvr39UT1m9nHVqAorFb3EgkwD5UvTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798535911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798535921;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HlswKbpBkpbR5frjIYlnvTrt5Hu70VI2Mfsk0NMV6nY=;
-	b=ASuQvOwWtuSY3ZkIurh0A+GKGT7lRgRgqM792/EQL87zjWrreuJVFYT6CCdE/3QVYXsz
-	 VhOoWImOtHasG7UcCEwmuMkVN6Yd4pKONjsp4LoYowUY32yNtVlL2OoYiSBpaew8k/8hB
-	 OgIeqaTIj4bUsOr4EH2DQc1jkfjVaTuBnNMEMXFtR3eE4hb99C+B6mpwtOXIy1HjtLea/
-	 nQen3MDdsxEliI+m50tjpdVv4w2TL9W3vsWfHGX3AEf77JxBoxMTcoZqI2qU37Y1V0C5E
-	 bPilREKv0oD48HPlEJdDtGtPos61Whe7nXeJh0n/9pejm/NzDLe0PIhaTulD1HhlBBA==
+	bh=Q0SaQnMx+JyeTNYIdTmg/bVbA9HaK09VazT9/3DaBYE=;
+	b=ku2wkwgM62Zc9g2W0Xyaa+YN6T1lbgUUxzaj6oZaeXgO1FpWwq4WdZ783f342EvHkML2
+	 1va+rKX4dzNmezGvMYTO1lSw73EMO/w64qMt4CcWQYKpQdPmJsBQ+WSZSkWqtNfWch0c8
+	 5S4v8/Bg2zW6ynEcYvedBwCWyImLbxy/4/J6tMf5/QnwWNiK3GOBPVPPVxZuk0kuB2dQ2
+	 0YZetwWy3wv914INRs2gHMwOIs8EhuuxLN3bjW9zg4YLhyX47Uh56MB7c//RjxEaMDqmE
+	 rKEvh03S5T5CKy5cajfLoXl5r770CD1u5YryqWw+Bw4k02ZnUPe83/RQwJKGFIbwwvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NChPlU+W;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYmh70aA;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11F95606A695
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:18:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11F95606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5999F606A685
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:18:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5999F606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NChPlU+W
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a2761c69fbso11982163c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:18:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYmh70aA
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38af265f23cso13370267eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:18:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798535909; x=1799140709; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798535918; x=1799140718; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HlswKbpBkpbR5frjIYlnvTrt5Hu70VI2Mfsk0NMV6nY=;
-        b=NChPlU+WCZxiagYCeB4AVntHsvq/Cd7qsUmwW6RrKGlS3inFhTZcjyVd7oXoqGoCRd
-         g0GHsFx0dj5SkiVVuzhO/qXtZrsmcvnm4wJeanBO/lZvanHLnEK2R1MJ3HP2IIc3SSRN
-         mzU+ph36jj28X6hizdOMfauutQz3dyPHz/AQoh9TOGixckKfFG38s1edQq/X7v4pMm7E
-         qHOdmME/cgjNDbgDuLN9hQAcwoL6mkoXrEjwHnbqLeIJl0bhW+Wz6Xkv7H28pMIKmft1
-         EDRrElqJgj6wnK0fq+obRl6tb1g1FOKAyyHCjOQvaXRorH92T9nNgVWfccscapgRq0Q9
-         6avw==
+        bh=Q0SaQnMx+JyeTNYIdTmg/bVbA9HaK09VazT9/3DaBYE=;
+        b=eYmh70aAvRtGJmLJyOwHR/DUKYLksBd54tZXolxxzuBuZghu+yeFOjB8qHfcjS4mQf
+         v0ddPC6UIDn7ebwnXb3p7TkRWk8ecl3eDqQerXAXZQNzPcsM692sSIxCaIV5Ve3YqXG0
+         AJZYuoOW3zOdisfKlRfBMWnsr6MWzq4kl8qLqKPDmCWf4yOB2YZBp8+9bzcLh+xlKi2+
+         K7Tet1wess+/lmmuboU0QCW72+p7tMr5Pf1w3uSNqiqmkbLXEwmXsQOn8PrQQqK1Pg7u
+         ZnTpny8LXehsxVv9vmlemEwcXeZA3PiXqquDz7PJGUNmlv1DnwDQSgFJEpZ7DuAKAfl5
+         SGMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798535909; x=1799140709;
+        d=1e100.net; s=20260707; t=1798535918; x=1799140718;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HlswKbpBkpbR5frjIYlnvTrt5Hu70VI2Mfsk0NMV6nY=;
-        b=VPpwXbzIcddt5Uuw960tUOO+JvRV4VX/5v6PzuKr80v3Cml0mXZZOPpVXSQseK4X2A
-         vd/RhqUFvs8c9gcZo7n4YAN4MwKGSTBLsBeyv3Be1maSSJMGrovkZOLxKLUhaPl37wA3
-         hPr2FYuj5NLLHor4gCguvdKTg/LXFy7DpvEGaYZjIa7hwrD57ars09uVEqGBY/D7aFT0
-         VbixFPrGj624ow+RqWk6SaVxPGd7luw3sXunIBYzQQYe4EtaqTDF09RiQDe3r1aRFR6K
-         gZdxP6S8w+yvfbgpktlcUw6ajW1vQbgfogeQpaGdA4BsC8OgCyw0wx2nqwROt9jQzQcU
-         q40w==
-X-Forwarded-Encrypted: i=1; AL+hErGium4x7g5KMWMrxBrRj03X4sRrL5/EY9dXifXkbY//J3nzJhqvp29mzxnnDnRN655FPYNKh2ehe9VVqgQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5kpHKYSKOzQTs8foWNyqAdeTNYEeg0TCnRt5NeNgSr5To5wtp
-	gSIif/qdqi8OLopI7wBJNndWi5Vgh2/nbYUIN8PnVeu8Hs5WOJHwlH3k
-X-Gm-Gg: AZFdTZfiteSa3jfNAINXjyOvvCyojBf2sJ1k5SrdmUflAFqeW4FGky63AR/IyujVlF3
-	1yW+7RU8bVLSUQkxyxdr4djMySN5VgVAQ8kfeCHeERl4+wij1qptP/XG0tnwL98hYxsQI6dIT6L
-	ApBtPk55qMXqnO2hmbMXp+iyBSaY0lgdE00wWatkRdGpzN63IvRG3qGd37x7oi/gApfaoza7cSm
-	lOku6XQ2uV9Y8C0+l5qHGfd39EfU61E0S7A4yVthotgdlsizW/P5jNmF/4KYPRxzp43AGAIRWXg
-	m0v7Tda4wvyhV77nd55BnMsOIyZYDnIi9UHMiW+NOlxb0EGWiq1EfVi9UMgNp9zpBMco0jrYIUt
-	w3hjAVtxY5z86gfDEYCyNGmtfLzHD7/lHbCz4ckgzkqcC466oAx6UCavtfckVkZ2kXlDhNjGNCg
-	u3nORfXg35X3HNty/i8gqS2RSmlDARKmbhpMWrxzNRJ6rZrKxnRNgsyLsHifQZcBryP1VcHzVZ6
-	s3wR6jYL5AfCoK4a0GkUGzVtaUJSFsa7KvHjRfIuloFwTPPchVmhwy6P/WHM2mKL0fzD93YZ/Jl
-	TeZqm+d3aUdy4GWLtPGM4gXs2iQU7JdVO2m85alvDvZwR2DU65Bn7rJZ+XA=
-X-Received: by 2002:a05:7022:b043:10b0:1bb:5671:1717 with SMTP id a92af1059eb24-1c9b893cf98mr24318337c88.26.1798535908772;
-        Tue, 29 Dec 2026 01:18:28 -0800 (PST)
+        bh=Q0SaQnMx+JyeTNYIdTmg/bVbA9HaK09VazT9/3DaBYE=;
+        b=C/7krGjlWTim0oZEBaOjl8qb0qZ/DwJjgO5VFgCmmSTSmaZn/Ou49W2dPNlgGVdwf4
+         UsmAOJQZnJsfZTx5+vN14cOFeFZM9VqhWzp6PTVJkxGvlIzbLaGp2/qLy06czW76chsV
+         KFoxvkhRiok6xE1QwlMb/XTF9kH3KevYuTEWpBkGeH8tDMNmdT/bvWcJqXkI0dHDgpmD
+         4juFpuZBYbXjZ5Vl3Nhj8GF9Eg8/KWPlj6o24eRNDYV7hhahVAAcNBliIg+xuM6SIHU0
+         /dCDaqEoJgtwxNZhHkN7XY71NaTfHlobVrr21QMjBPCSITL/f3MqeTG29/VXhIgq3VC+
+         TBVQ==
+X-Forwarded-Encrypted: i=1; AL+hErEIE/mKcoocq1tR7IXGSt7Uw6UsuqimpOol3VcssHHrLl8VxfyiBimh14q6QKwBx9kuOei+nHCMLZU2GZI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFNuI8VobxvoZ0EONJRF9JhRHaAWfW4chXOL+rfmK7/GcxTV7v
+	TCoiiVHBH2jUsX4lbBgV37jXPMLEhIjftRd50QryKV6GDgQiHPZ9+rux
+X-Gm-Gg: AZFdTZfId27X2MVEpTEP4+id8o/hU9teqVRpWb8/Hs2Kk6Jvk0KbpT6nc9P8jjuzD0n
+	tAwriYQuADWivkldJg9zEDukwbjUrtVWLkenbEVW9ORZYu89VbACNRqhwIrStV546QnsFnciGDH
+	M8SNQLcUxKH8rH3eDZnDzTvHep1XDDsgsxFyo2oKxlLElXCm/1XSEOPXeZ0VJv7pMmMrNmJAobN
+	Apal74FMVB57qenX4G4u5HW+RJs0UxYOFrgR+Sypj69fQ1b9cU1GqKMvX9IIfqaBKG/v8/7Tatz
+	vJslnE+HSQPM1TQ/zv3/Ad5Q8Dvt0r3Nkgo7eJE0kaVWDbK5apwnFsJd0xdqnUDMB+XeAclqX9G
+	dDwUtkuzz0WFpXfu9UErpzNobW9Yx7Uhr77LdpGYsaH7BLgp66LmiWD7OrFy0O+/oVuxkqC+fJR
+	sxW1LXIxfrupPiEC2whUeJWIiUn5/gotLbADOfBxXbrKiq9ZCznxPdg4eAiywA80JV97mPtZd2Q
+	EAJ+nDhCR37d36N6ewOMxGG+JG43aie+F+iKBJJm/XoeffcqNgPiOzXFG6OKPbYfzZtYEX+Nc77
+	crxfcvUGLq8ll73B3NClcPIExJW3rnBManKHS5S7BD4Hv+5TKFP2k/M9M0E=
+X-Received: by 2002:a05:7300:cb87:b0:38d:675e:4dab with SMTP id 5a478bee46e88-38d675e4e36mr3515494eec.27.1798535917919;
+        Tue, 29 Dec 2026 01:18:37 -0800 (PST)
 Received: from predatorphn1671 ([124.123.83.182])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm88894516c88.14.2026.12.29.01.18.24
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm88894516c88.14.2026.12.29.01.18.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 01:18:28 -0800 (PST)
+        Tue, 29 Dec 2026 01:18:37 -0800 (PST)
 From: Mathesh Velayudan <123v.mathesh@gmail.com>
 To: mchehab@kernel.org,
 	sakari.ailus@linux.intel.com,
@@ -90,9 +90,9 @@ Cc: git@apitzsch.eu,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Mathesh Velayudan <123v.mathesh@gmail.com>
-Subject: [PATCH 4/6] media: i2c: ov13855: Add OmniVision OV13855 sensor driver
-Date: Tue, 29 Dec 2026 14:47:21 +0530
-Message-ID: <20261229091725.345469-4-123v.mathesh@gmail.com>
+Subject: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor driver
+Date: Tue, 29 Dec 2026 14:47:23 +0530
+Message-ID: <20261229091725.345469-6-123v.mathesh@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261229091725.345469-1-123v.mathesh@gmail.com>
 References: <20261229091725.345469-1-123v.mathesh@gmail.com>
@@ -107,51 +107,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a V4L2 subdevice driver for the OmniVision OV13855 image sensor.
-Tested on the 10or G (Qualcomm MSM8953) capturing 4224x3136 SBGGR10
-frames over 4-lane MIPI CSI-2.
+Add a V4L2 subdevice driver for the OmniVision OV13358 monochrome
+image sensor. Tested on the 10or G (Qualcomm MSM8953) capturing
+4160x3120 Y10 frames over 4-lane MIPI CSI-2.
 
 Signed-off-by: Mathesh Velayudan <123v.mathesh@gmail.com>
 ---
 diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-index 984451543d74..111111111111 100644
+index 111111111111..2da275ff5534 100644
 --- a/drivers/media/i2c/Kconfig
 +++ b/drivers/media/i2c/Kconfig
-@@ -483,6 +483,12 @@ config VIDEO_OV13858
+@@ -489,6 +489,12 @@ config VIDEO_OV13855
  	  This is a Video4Linux2 sensor driver for the OmniVision
- 	  OV13858 camera.
+ 	  OV13855 camera sensor.
  
-+config VIDEO_OV13855
-+	tristate "OmniVision OV13855 sensor support"
++config VIDEO_OV13358
++	tristate "OmniVision OV13358 sensor support"
 +	help
 +	  This is a Video4Linux2 sensor driver for the OmniVision
-+	  OV13855 camera sensor.
++	  OV13358 monochrome camera sensor.
 +
  config VIDEO_OV13B10
  	tristate "OmniVision OV13B10 sensor support"
  	help
 diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
-index 96e4b2ab1a5a..111111111111 100644
+index 111111111111..85e39e15089e 100644
 --- a/drivers/media/i2c/Makefile
 +++ b/drivers/media/i2c/Makefile
-@@ -94,6 +94,7 @@ obj-$(CONFIG_VIDEO_OV02E10) += ov02e10.o
- obj-$(CONFIG_VIDEO_OV08D10) += ov08d10.o
+@@ -95,6 +95,7 @@ obj-$(CONFIG_VIDEO_OV08D10) += ov08d10.o
  obj-$(CONFIG_VIDEO_OV08X40) += ov08x40.o
  obj-$(CONFIG_VIDEO_OV13858) += ov13858.o
-+obj-$(CONFIG_VIDEO_OV13855) += ov13855.o
+ obj-$(CONFIG_VIDEO_OV13855) += ov13855.o
++obj-$(CONFIG_VIDEO_OV13358) += ov13358.o
  obj-$(CONFIG_VIDEO_OV13B10) += ov13b10.o
  obj-$(CONFIG_VIDEO_OV2640) += ov2640.o
  obj-$(CONFIG_VIDEO_OV2659) += ov2659.o
-diff --git a/drivers/media/i2c/ov13855.c b/drivers/media/i2c/ov13855.c
+diff --git a/drivers/media/i2c/ov13358.c b/drivers/media/i2c/ov13358.c
 new file mode 100644
-index 000000000000..c3e658e57df1
+index 000000000000..ac5ecc0c04f6
 --- /dev/null
-+++ b/drivers/media/i2c/ov13855.c
-@@ -0,0 +1,2981 @@
++++ b/drivers/media/i2c/ov13358.c
+@@ -0,0 +1,3030 @@
 +// SPDX-License-Identifier: GPL-2.0
 +// Copyright (c) 2017 Intel Corporation.
 +//
-+// Omnivision ov13855 sensor driver
++// Omnivision ov13358 monochrome sensor driver
 +//
 +// Expects a 24 MHz MCLK input. For 4-lane MIPI CSI-2 at 10 bits per pixel:
 +// pixel rate = link frequency * 2 * 4 lanes / 10.
@@ -169,63 +169,63 @@ index 000000000000..c3e658e57df1
 +#include <media/v4l2-fwnode.h>
 +#include <media/v4l2-subdev.h>
 +
-+#define OV13855_REG_VALUE_08BIT		1
-+#define OV13855_REG_VALUE_16BIT		2
-+#define OV13855_REG_VALUE_24BIT		3
++#define OV13358_REG_VALUE_08BIT		1
++#define OV13358_REG_VALUE_16BIT		2
++#define OV13358_REG_VALUE_24BIT		3
 +
-+#define OV13855_XVCLK_FREQ		24000000
++#define OV13358_XVCLK_FREQ		24000000
 +
-+#define OV13855_REG_MODE_SELECT		0x0100
-+#define OV13855_MODE_STANDBY		0x00
-+#define OV13855_MODE_STREAMING		0x01
++#define OV13358_REG_MODE_SELECT		0x0100
++#define OV13358_MODE_STANDBY		0x00
++#define OV13358_MODE_STREAMING		0x01
 +
-+#define OV13855_REG_SOFTWARE_RST		0x0103
-+#define OV13855_SOFTWARE_RST		0x01
++#define OV13358_REG_SOFTWARE_RST		0x0103
++#define OV13358_SOFTWARE_RST		0x01
 +
 +/* Chip ID: 16-bit read from 0x300b (vendor msm_sensor_id_info_t:
 + * {sensor_id_reg_addr=0x300b, sensor_id, mask=0}; the downstream framework
 + * reads MSM_CAMERA_I2C_WORD_DATA = 2 bytes and compares 16-bit). */
-+#define OV13855_REG_CHIP_ID		0x300b
-+#define OV13855_CHIP_ID			0xd855
-+#define OV13855_REG_VALUE_CHIP_ID	2
++#define OV13358_REG_CHIP_ID		0x300b
++#define OV13358_CHIP_ID			0xd855
++#define OV13358_REG_VALUE_CHIP_ID	2
 +
 +/* V_TIMING internal */
-+#define OV13855_REG_VTS			0x380e
-+#define OV13855_VTS_MAX			0x7fff
-+#define OV13855_VTS_30FPS		0x0c8e /* 30 fps */
-+#define OV13855_VTS_60FPS		0x0648 /* 60 fps */
-+#define OV13855_VTS_HFR_90		0x0430
-+#define OV13855_VTS_HFR_120		0x0324
++#define OV13358_REG_VTS			0x380e
++#define OV13358_VTS_MAX			0x7fff
++#define OV13358_VTS_30FPS		0x0c8e /* 30 fps */
++#define OV13358_VTS_60FPS		0x0648 /* 60 fps */
++#define OV13358_VTS_HFR_90		0x0430
++#define OV13358_VTS_HFR_120		0x0324
 +
 +/* Exposure control (register holds lines << 4) */
-+#define OV13855_REG_EXPOSURE		0x3500
-+#define OV13855_EXPOSURE_MIN		4
-+#define OV13855_EXPOSURE_STEP		1
-+#define OV13855_EXPOSURE_DEFAULT		2048
++#define OV13358_REG_EXPOSURE		0x3500
++#define OV13358_EXPOSURE_MIN		4
++#define OV13358_EXPOSURE_STEP		1
++#define OV13358_EXPOSURE_DEFAULT		2048
 +
 +/* Analog gain control */
-+#define OV13855_REG_ANALOG_GAIN		0x3508
-+#define OV13855_ANA_GAIN_MIN		0x80	/* 1x */
-+#define OV13855_ANA_GAIN_MAX		0x7c0	/* 15.5x */
-+#define OV13855_ANA_GAIN_STEP		1
-+#define OV13855_ANA_GAIN_DEFAULT		0x80
++#define OV13358_REG_ANALOG_GAIN		0x3508
++#define OV13358_ANA_GAIN_MIN		0x80	/* 1x */
++#define OV13358_ANA_GAIN_MAX		0x7c0	/* 15.5x */
++#define OV13358_ANA_GAIN_STEP		1
++#define OV13358_ANA_GAIN_DEFAULT		0x80
 +
 +/* Digital gain control */
-+#define OV13855_REG_B_MWB_GAIN		0x5100
-+#define OV13855_REG_G_MWB_GAIN		0x5102
-+#define OV13855_REG_R_MWB_GAIN		0x5104
-+#define OV13855_DGTL_GAIN_MIN		0
-+#define OV13855_DGTL_GAIN_MAX		16384	/* Max = 16 X */
-+#define OV13855_DGTL_GAIN_DEFAULT		1024	/* Default gain = 1 X */
-+#define OV13855_DGTL_GAIN_STEP		1	/* Each step = 1/1024 */
++#define OV13358_REG_B_MWB_GAIN		0x5100
++#define OV13358_REG_G_MWB_GAIN		0x5102
++#define OV13358_REG_R_MWB_GAIN		0x5104
++#define OV13358_DGTL_GAIN_MIN		0
++#define OV13358_DGTL_GAIN_MAX		16384	/* Max = 16 X */
++#define OV13358_DGTL_GAIN_DEFAULT		1024	/* Default gain = 1 X */
++#define OV13358_DGTL_GAIN_STEP		1	/* Each step = 1/1024 */
 +
 +/* Test Pattern Control */
-+#define OV13855_REG_TEST_PATTERN		0x4503
-+#define OV13855_TEST_PATTERN_ENABLE	BIT(7)
-+#define OV13855_TEST_PATTERN_MASK		0xfc
++#define OV13358_REG_TEST_PATTERN		0x4503
++#define OV13358_TEST_PATTERN_ENABLE	BIT(7)
++#define OV13358_TEST_PATTERN_MASK		0xfc
 +
 +/* Number of frames to skip */
-+#define OV13855_NUM_OF_SKIP_FRAMES	2
++#define OV13358_NUM_OF_SKIP_FRAMES	2
 +
 +/* Power supplies follow the mainline OV sensor convention (the ov5675
 + * binding requires all three, and the other msm8953 boards -- mido/vince/ysl
@@ -238,15 +238,15 @@ index 000000000000..c3e658e57df1
 + * mainline i2c-qcom-cci driver carries no regulator supply, so the sensor
 + * enables dovdd itself. L6 is shared with the touchscreens and refcounted by
 + * the regulator framework, so enabling it here is safe. */
-+#define OV13855_NUM_SUPPLIES		3
++#define OV13358_NUM_SUPPLIES		3
 +
-+static const char * const OV13855_supply_names[] = {
++static const char * const OV13358_supply_names[] = {
 +	"avdd",		/* Analog power (cam_vana, 2.8V) */
 +	"dvdd",		/* Digital core power (cam_vdig, 1.2V) */
 +	"dovdd",	/* I/O power (cam_vio, 1.8V) */
 +};
 +
-+static const char * const OV13855_test_pattern_menu[] = {
++static const char * const OV13358_test_pattern_menu[] = {
 +	"Disabled",
 +	"Vertical Color Bar Type 1",
 +	"Vertical Color Bar Type 2",
@@ -254,23 +254,23 @@ index 000000000000..c3e658e57df1
 +	"Vertical Color Bar Type 4"
 +};
 +
-+struct ov13855_reg {
++struct ov13358_reg {
 +	u16 address;
 +	u8 val;
 +};
 +
-+struct ov13855_reg_list {
++struct ov13358_reg_list {
 +	u32 num_of_regs;
-+	const struct ov13855_reg *regs;
++	const struct ov13358_reg *regs;
 +};
 +
 +/* Link frequency config */
-+struct ov13855_link_freq_config {
++struct ov13358_link_freq_config {
 +	u32 pixels_per_line;
 +};
 +
 +/* Mode : resolution and related config&values */
-+struct ov13855_mode {
++struct ov13358_mode {
 +	/* Frame width */
 +	u32 width;
 +	/* Frame height */
@@ -283,10 +283,10 @@ index 000000000000..c3e658e57df1
 +	/* Index of Link frequency config to be used */
 +	u32 link_freq_index;
 +	/* Default register values */
-+	struct ov13855_reg_list reg_list;
++	struct ov13358_reg_list reg_list;
 +};
 +
-+static const struct ov13855_reg mode_4224x3136_regs[] = {
++static const struct ov13358_reg mode_4160x3120_regs[] = {
 +	{0x0103, 0x01},
 +	{0x0300, 0x06},
 +	{0x0301, 0x02},
@@ -299,6 +299,7 @@ index 000000000000..c3e658e57df1
 +	{0x030c, 0x02},
 +	{0x030d, 0x88},
 +	{0x0312, 0x11},
++	{0x3002, 0x21},
 +	{0x3022, 0x01},
 +	{0x3013, 0x32},
 +	{0x3016, 0x72},
@@ -331,6 +332,7 @@ index 000000000000..c3e658e57df1
 +	{0x3641, 0x70},
 +	{0x3661, 0x80},
 +	{0x3662, 0x12},
++	{0x3663, 0x26},
 +	{0x3664, 0x73},
 +	{0x3665, 0xa7},
 +	{0x366e, 0xff},
@@ -395,8 +397,10 @@ index 000000000000..c3e658e57df1
 +	{0x3821, 0x00},
 +	{0x3822, 0xc2},
 +	{0x3823, 0x18},
-+	{0x3826, 0x11},
-+	{0x3827, 0x1c},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
 +	{0x3829, 0x03},
 +	{0x3832, 0x00},
 +	{0x3c80, 0x00},
@@ -519,22 +523,23 @@ index 000000000000..c3e658e57df1
 +	{0x37e5, 0x03},
 +	{0x37e6, 0x04},
 +	{0x3800, 0x00},
-+	{0x3801, 0x00},
++	{0x3801, 0x20},
 +	{0x3802, 0x00},
-+	{0x3803, 0x08},
++	{0x3803, 0x10},
 +	{0x3804, 0x10},
-+	{0x3805, 0x9f},
++	{0x3805, 0x7f},
 +	{0x3806, 0x0c},
-+	{0x3807, 0x57},
++	{0x3807, 0x4f},
 +	{0x3808, 0x10},
-+	{0x3809, 0x80},
++	{0x3809, 0x40},
 +	{0x380a, 0x0c},
-+	{0x380b, 0x40},
++	{0x380b, 0x30},
 +	{0x380c, 0x04},
 +	{0x380d, 0x62},
 +	{0x380e, 0x0c},
 +	{0x380f, 0x8e},
-+	{0x3811, 0x18},
++	{0x3810, 0x00},
++	{0x3811, 0x10},
 +	{0x3812, 0x00},
 +	{0x3813, 0x08},
 +	{0x3814, 0x01},
@@ -543,8 +548,6 @@ index 000000000000..c3e658e57df1
 +	{0x3817, 0x01},
 +	{0x3820, 0xb0},
 +	{0x3821, 0x00},
-+	{0x3826, 0x11},
-+	{0x3827, 0x1c},
 +	{0x3829, 0x03},
 +	{0x4009, 0x0f},
 +	{0x4011, 0xf0},
@@ -553,9 +556,13 @@ index 000000000000..c3e658e57df1
 +	{0x4837, 0x0f},
 +	{0x4902, 0x01},
 +	{0x4d00, 0x02},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
 +};
 +
-+static const struct ov13855_reg mode_4224x2376_regs[] = {
++static const struct ov13358_reg mode_4224x2376_regs[] = {
 +	{0x0103, 0x01},
 +	{0x0300, 0x06},
 +	{0x0301, 0x02},
@@ -568,6 +575,7 @@ index 000000000000..c3e658e57df1
 +	{0x030c, 0x02},
 +	{0x030d, 0x88},
 +	{0x0312, 0x11},
++	{0x3002, 0x21},
 +	{0x3022, 0x01},
 +	{0x3013, 0x32},
 +	{0x3016, 0x72},
@@ -600,6 +608,7 @@ index 000000000000..c3e658e57df1
 +	{0x3641, 0x70},
 +	{0x3661, 0x80},
 +	{0x3662, 0x12},
++	{0x3663, 0x26},
 +	{0x3664, 0x73},
 +	{0x3665, 0xa7},
 +	{0x366e, 0xff},
@@ -664,8 +673,10 @@ index 000000000000..c3e658e57df1
 +	{0x3821, 0x00},
 +	{0x3822, 0xc2},
 +	{0x3823, 0x18},
-+	{0x3826, 0x11},
-+	{0x3827, 0x1c},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
 +	{0x3829, 0x03},
 +	{0x3832, 0x00},
 +	{0x3c80, 0x00},
@@ -812,8 +823,6 @@ index 000000000000..c3e658e57df1
 +	{0x3817, 0x01},
 +	{0x3820, 0xb0},
 +	{0x3821, 0x00},
-+	{0x3826, 0x11},
-+	{0x3827, 0x1c},
 +	{0x3829, 0x03},
 +	{0x4009, 0x0f},
 +	{0x4011, 0xf0},
@@ -822,9 +831,13 @@ index 000000000000..c3e658e57df1
 +	{0x4837, 0x0f},
 +	{0x4902, 0x01},
 +	{0x4d00, 0x02},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
 +};
 +
-+static const struct ov13855_reg mode_2112x1568_regs[] = {
++static const struct ov13358_reg mode_2112x1568_regs[] = {
 +	{0x0103, 0x01},
 +	{0x0300, 0x06},
 +	{0x0301, 0x02},
@@ -837,6 +850,7 @@ index 000000000000..c3e658e57df1
 +	{0x030c, 0x02},
 +	{0x030d, 0x88},
 +	{0x0312, 0x11},
++	{0x3002, 0x21},
 +	{0x3022, 0x01},
 +	{0x3013, 0x32},
 +	{0x3016, 0x72},
@@ -869,6 +883,7 @@ index 000000000000..c3e658e57df1
 +	{0x3641, 0x70},
 +	{0x3661, 0x80},
 +	{0x3662, 0x12},
++	{0x3663, 0x26},
 +	{0x3664, 0x73},
 +	{0x3665, 0xa7},
 +	{0x366e, 0xff},
@@ -933,8 +948,10 @@ index 000000000000..c3e658e57df1
 +	{0x3821, 0x00},
 +	{0x3822, 0xc2},
 +	{0x3823, 0x18},
-+	{0x3826, 0x11},
-+	{0x3827, 0x1c},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
 +	{0x3829, 0x03},
 +	{0x3832, 0x00},
 +	{0x3c80, 0x00},
@@ -1081,19 +1098,21 @@ index 000000000000..c3e658e57df1
 +	{0x3817, 0x01},
 +	{0x3820, 0xb3},
 +	{0x3821, 0x00},
-+	{0x3826, 0x04},
-+	{0x3827, 0x90},
 +	{0x3829, 0x07},
 +	{0x4009, 0x0d},
 +	{0x4011, 0xf0},
 +	{0x4050, 0x04},
 +	{0x4051, 0x0b},
-+	{0x4837, 0x1d},
++	{0x4837, 0x1e},
 +	{0x4902, 0x01},
 +	{0x4d00, 0x02},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
 +};
 +
-+static const struct ov13855_reg mode_2112x1188_regs[] = {
++static const struct ov13358_reg mode_2112x1188_regs[] = {
 +	{0x0103, 0x01},
 +	{0x0300, 0x06},
 +	{0x0301, 0x02},
@@ -1106,6 +1125,7 @@ index 000000000000..c3e658e57df1
 +	{0x030c, 0x02},
 +	{0x030d, 0x88},
 +	{0x0312, 0x11},
++	{0x3002, 0x21},
 +	{0x3022, 0x01},
 +	{0x3013, 0x32},
 +	{0x3016, 0x72},
@@ -1138,6 +1158,7 @@ index 000000000000..c3e658e57df1
 +	{0x3641, 0x70},
 +	{0x3661, 0x80},
 +	{0x3662, 0x12},
++	{0x3663, 0x26},
 +	{0x3664, 0x73},
 +	{0x3665, 0xa7},
 +	{0x366e, 0xff},
@@ -1202,8 +1223,10 @@ index 000000000000..c3e658e57df1
 +	{0x3821, 0x00},
 +	{0x3822, 0xc2},
 +	{0x3823, 0x18},
-+	{0x3826, 0x11},
-+	{0x3827, 0x1c},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
 +	{0x3829, 0x03},
 +	{0x3832, 0x00},
 +	{0x3c80, 0x00},
@@ -1350,19 +1373,21 @@ index 000000000000..c3e658e57df1
 +	{0x3817, 0x01},
 +	{0x3820, 0xb3},
 +	{0x3821, 0x00},
-+	{0x3826, 0x04},
-+	{0x3827, 0x90},
 +	{0x3829, 0x07},
 +	{0x4009, 0x0d},
 +	{0x4011, 0xf0},
 +	{0x4050, 0x04},
 +	{0x4051, 0x0b},
-+	{0x4837, 0x1d},
++	{0x4837, 0x1e},
 +	{0x4902, 0x01},
 +	{0x4d00, 0x02},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
 +};
 +
-+static const struct ov13855_reg mode_2112x1568_60fps_regs[] = {
++static const struct ov13358_reg mode_2112x1568_60fps_regs[] = {
 +	{0x0103, 0x01},
 +	{0x0300, 0x06},
 +	{0x0301, 0x02},
@@ -1375,6 +1400,7 @@ index 000000000000..c3e658e57df1
 +	{0x030c, 0x02},
 +	{0x030d, 0x88},
 +	{0x0312, 0x11},
++	{0x3002, 0x21},
 +	{0x3022, 0x01},
 +	{0x3013, 0x32},
 +	{0x3016, 0x72},
@@ -1407,6 +1433,7 @@ index 000000000000..c3e658e57df1
 +	{0x3641, 0x70},
 +	{0x3661, 0x80},
 +	{0x3662, 0x12},
++	{0x3663, 0x26},
 +	{0x3664, 0x73},
 +	{0x3665, 0xa7},
 +	{0x366e, 0xff},
@@ -1471,8 +1498,10 @@ index 000000000000..c3e658e57df1
 +	{0x3821, 0x00},
 +	{0x3822, 0xc2},
 +	{0x3823, 0x18},
-+	{0x3826, 0x11},
-+	{0x3827, 0x1c},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
 +	{0x3829, 0x03},
 +	{0x3832, 0x00},
 +	{0x3c80, 0x00},
@@ -1626,12 +1655,16 @@ index 000000000000..c3e658e57df1
 +	{0x4011, 0xf0},
 +	{0x4050, 0x04},
 +	{0x4051, 0x0b},
-+	{0x4837, 0x1d},
++	{0x4837, 0x1e},
 +	{0x4902, 0x01},
 +	{0x4d00, 0x02},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x0c},
++	{0x3827, 0x70},
 +};
 +
-+static const struct ov13855_reg mode_1024x768_90fps_regs[] = {
++static const struct ov13358_reg mode_1024x768_90fps_regs[] = {
 +	{0x0103, 0x01},
 +	{0x0300, 0x06},
 +	{0x0301, 0x02},
@@ -1644,6 +1677,7 @@ index 000000000000..c3e658e57df1
 +	{0x030c, 0x02},
 +	{0x030d, 0x88},
 +	{0x0312, 0x11},
++	{0x3002, 0x21},
 +	{0x3022, 0x01},
 +	{0x3013, 0x32},
 +	{0x3016, 0x72},
@@ -1676,6 +1710,7 @@ index 000000000000..c3e658e57df1
 +	{0x3641, 0x70},
 +	{0x3661, 0x80},
 +	{0x3662, 0x12},
++	{0x3663, 0x26},
 +	{0x3664, 0x73},
 +	{0x3665, 0xa7},
 +	{0x366e, 0xff},
@@ -1740,8 +1775,10 @@ index 000000000000..c3e658e57df1
 +	{0x3821, 0x00},
 +	{0x3822, 0xc2},
 +	{0x3823, 0x18},
-+	{0x3826, 0x11},
-+	{0x3827, 0x1c},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
 +	{0x3829, 0x03},
 +	{0x3832, 0x00},
 +	{0x3c80, 0x00},
@@ -1895,12 +1932,16 @@ index 000000000000..c3e658e57df1
 +	{0x4011, 0xf0},
 +	{0x4050, 0x02},
 +	{0x4051, 0x05},
-+	{0x4837, 0x1d},
++	{0x4837, 0x1e},
 +	{0x4902, 0x02},
 +	{0x4d00, 0x02},
++	{0x3824, 0x02},
++	{0x3825, 0x30},
++	{0x3826, 0x08},
++	{0x3827, 0x54},
 +};
 +
-+static const struct ov13855_reg mode_1024x768_120fps_regs[] = {
++static const struct ov13358_reg mode_1024x768_120fps_regs[] = {
 +	{0x0103, 0x01},
 +	{0x0300, 0x06},
 +	{0x0301, 0x02},
@@ -1913,6 +1954,7 @@ index 000000000000..c3e658e57df1
 +	{0x030c, 0x02},
 +	{0x030d, 0x88},
 +	{0x0312, 0x11},
++	{0x3002, 0x21},
 +	{0x3022, 0x01},
 +	{0x3013, 0x32},
 +	{0x3016, 0x72},
@@ -1945,6 +1987,7 @@ index 000000000000..c3e658e57df1
 +	{0x3641, 0x70},
 +	{0x3661, 0x80},
 +	{0x3662, 0x12},
++	{0x3663, 0x26},
 +	{0x3664, 0x73},
 +	{0x3665, 0xa7},
 +	{0x366e, 0xff},
@@ -2009,8 +2052,10 @@ index 000000000000..c3e658e57df1
 +	{0x3821, 0x00},
 +	{0x3822, 0xc2},
 +	{0x3823, 0x18},
-+	{0x3826, 0x11},
-+	{0x3827, 0x1c},
++	{0x3824, 0x01},
++	{0x3825, 0x18},
++	{0x3826, 0x18},
++	{0x3827, 0xfc},
 +	{0x3829, 0x03},
 +	{0x3832, 0x00},
 +	{0x3c80, 0x00},
@@ -2164,24 +2209,28 @@ index 000000000000..c3e658e57df1
 +	{0x4011, 0xf0},
 +	{0x4050, 0x02},
 +	{0x4051, 0x05},
-+	{0x4837, 0x1d},
++	{0x4837, 0x1e},
 +	{0x4902, 0x02},
 +	{0x4d00, 0x02},
++	{0x3824, 0x02},
++	{0x3825, 0x30},
++	{0x3826, 0x06},
++	{0x3827, 0x3c},
 +};
 +
 +
 +/* Configurations for supported link frequencies */
-+#define OV13855_NUM_OF_LINK_FREQS	2
-+#define OV13855_LINK_FREQ_550MHZ	550000000ULL
-+#define OV13855_LINK_FREQ_INDEX_0	0
-+#define OV13855_LINK_FREQ_275MHZ	275000000ULL
-+#define OV13855_LINK_FREQ_INDEX_1	1
++#define OV13358_NUM_OF_LINK_FREQS	2
++#define OV13358_LINK_FREQ_550MHZ	550000000ULL
++#define OV13358_LINK_FREQ_INDEX_0	0
++#define OV13358_LINK_FREQ_275MHZ	275000000ULL
++#define OV13358_LINK_FREQ_INDEX_1	1
 +
 +/*
 + * pixel_rate = link_freq * data-rate * nr_of_lanes / bits_per_sample
 + * data rate => double data rate; number of lanes => 4; bits per pixel => 10
 + */
-+static u64 ov13855_link_freq_to_pixel_rate(u64 f)
++static u64 ov13358_link_freq_to_pixel_rate(u64 f)
 +{
 +	f *= 2 * 4;
 +	do_div(f, 10);
@@ -2190,13 +2239,13 @@ index 000000000000..c3e658e57df1
 +}
 +
 +/* Menu items for LINK_FREQ V4L2 control */
-+static const s64 link_freq_menu_items[OV13855_NUM_OF_LINK_FREQS] = {
-+	OV13855_LINK_FREQ_550MHZ,
-+	OV13855_LINK_FREQ_275MHZ
++static const s64 link_freq_menu_items[OV13358_NUM_OF_LINK_FREQS] = {
++	OV13358_LINK_FREQ_550MHZ,
++	OV13358_LINK_FREQ_275MHZ
 +};
 +
-+static const struct ov13855_link_freq_config
-+			link_freq_configs[OV13855_NUM_OF_LINK_FREQS] = {
++static const struct ov13358_link_freq_config
++			link_freq_configs[OV13358_NUM_OF_LINK_FREQS] = {
 +	/* pixels_per_line = pixel_rate * hts / pclk (vendor mode data) */
 +	{
 +		.pixels_per_line = 4571
@@ -2207,24 +2256,24 @@ index 000000000000..c3e658e57df1
 +};
 +
 +/* Mode configs */
-+static const struct ov13855_mode supported_modes[] = {
++static const struct ov13358_mode supported_modes[] = {
 +	{
-+		.width = 4224,
-+		.height = 3136,
-+		.vts_def = OV13855_VTS_30FPS,
-+		.vts_min = OV13855_VTS_30FPS,
-+		.link_freq_index = OV13855_LINK_FREQ_INDEX_0,
++		.width = 4160,
++		.height = 3120,
++		.vts_def = OV13358_VTS_30FPS,
++		.vts_min = OV13358_VTS_30FPS,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_0,
 +		.reg_list = {
-+			.num_of_regs = ARRAY_SIZE(mode_4224x3136_regs),
-+			.regs = mode_4224x3136_regs,
++			.num_of_regs = ARRAY_SIZE(mode_4160x3120_regs),
++			.regs = mode_4160x3120_regs,
 +		},
 +	},
 +	{
 +		.width = 4224,
 +		.height = 2376,
-+		.vts_def = OV13855_VTS_30FPS,
-+		.vts_min = OV13855_VTS_30FPS,
-+		.link_freq_index = OV13855_LINK_FREQ_INDEX_0,
++		.vts_def = OV13358_VTS_30FPS,
++		.vts_min = OV13358_VTS_30FPS,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_0,
 +		.reg_list = {
 +			.num_of_regs = ARRAY_SIZE(mode_4224x2376_regs),
 +			.regs = mode_4224x2376_regs,
@@ -2233,9 +2282,9 @@ index 000000000000..c3e658e57df1
 +	{
 +		.width = 2112,
 +		.height = 1568,
-+		.vts_def = OV13855_VTS_30FPS,
-+		.vts_min = OV13855_VTS_30FPS,
-+		.link_freq_index = OV13855_LINK_FREQ_INDEX_0,
++		.vts_def = OV13358_VTS_30FPS,
++		.vts_min = OV13358_VTS_30FPS,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_0,
 +		.reg_list = {
 +			.num_of_regs = ARRAY_SIZE(mode_2112x1568_regs),
 +			.regs = mode_2112x1568_regs,
@@ -2244,9 +2293,9 @@ index 000000000000..c3e658e57df1
 +	{
 +		.width = 2112,
 +		.height = 1188,
-+		.vts_def = OV13855_VTS_30FPS,
-+		.vts_min = OV13855_VTS_30FPS,
-+		.link_freq_index = OV13855_LINK_FREQ_INDEX_0,
++		.vts_def = OV13358_VTS_30FPS,
++		.vts_min = OV13358_VTS_30FPS,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_0,
 +		.reg_list = {
 +			.num_of_regs = ARRAY_SIZE(mode_2112x1188_regs),
 +			.regs = mode_2112x1188_regs,
@@ -2255,9 +2304,9 @@ index 000000000000..c3e658e57df1
 +	{
 +		.width = 2112,
 +		.height = 1568,
-+		.vts_def = OV13855_VTS_60FPS,
-+		.vts_min = OV13855_VTS_60FPS,
-+		.link_freq_index = OV13855_LINK_FREQ_INDEX_0,
++		.vts_def = OV13358_VTS_60FPS,
++		.vts_min = OV13358_VTS_60FPS,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_0,
 +		.reg_list = {
 +			.num_of_regs = ARRAY_SIZE(mode_2112x1568_60fps_regs),
 +			.regs = mode_2112x1568_60fps_regs,
@@ -2266,9 +2315,9 @@ index 000000000000..c3e658e57df1
 +	{
 +		.width = 1024,
 +		.height = 768,
-+		.vts_def = OV13855_VTS_HFR_90,
-+		.vts_min = OV13855_VTS_HFR_90,
-+		.link_freq_index = OV13855_LINK_FREQ_INDEX_1,
++		.vts_def = OV13358_VTS_HFR_90,
++		.vts_min = OV13358_VTS_HFR_90,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_1,
 +		.reg_list = {
 +			.num_of_regs = ARRAY_SIZE(mode_1024x768_90fps_regs),
 +			.regs = mode_1024x768_90fps_regs,
@@ -2277,9 +2326,9 @@ index 000000000000..c3e658e57df1
 +	{
 +		.width = 1024,
 +		.height = 768,
-+		.vts_def = OV13855_VTS_HFR_120,
-+		.vts_min = OV13855_VTS_HFR_120,
-+		.link_freq_index = OV13855_LINK_FREQ_INDEX_1,
++		.vts_def = OV13358_VTS_HFR_120,
++		.vts_min = OV13358_VTS_HFR_120,
++		.link_freq_index = OV13358_LINK_FREQ_INDEX_1,
 +		.reg_list = {
 +			.num_of_regs = ARRAY_SIZE(mode_1024x768_120fps_regs),
 +			.regs = mode_1024x768_120fps_regs,
@@ -2287,7 +2336,7 @@ index 000000000000..c3e658e57df1
 +	},
 +};
 +
-+struct ov13855 {
++struct ov13358 {
 +	struct device *dev;
 +	struct clk *clk;
 +
@@ -2303,23 +2352,23 @@ index 000000000000..c3e658e57df1
 +	struct v4l2_ctrl *exposure;
 +
 +	/* Current mode */
-+	const struct ov13855_mode *cur_mode;
++	const struct ov13358_mode *cur_mode;
 +
 +	struct gpio_desc *reset_gpio;
 +	struct gpio_desc *pwdn_gpio;
 +
-+	struct regulator_bulk_data supplies[OV13855_NUM_SUPPLIES];
++	struct regulator_bulk_data supplies[OV13358_NUM_SUPPLIES];
 +
 +	/* Mutex for serialized access */
 +	struct mutex mutex;
 +};
 +
-+#define to_ov13855(_sd)	container_of(_sd, struct ov13855, sd)
++#define to_ov13358(_sd)	container_of(_sd, struct ov13358, sd)
 +
 +/* Read registers up to 4 at a time */
-+static int ov13855_read_reg(struct ov13855 *ov13855, u16 reg, u32 len, u32 *val)
++static int ov13358_read_reg(struct ov13358 *ov13358, u16 reg, u32 len, u32 *val)
 +{
-+	struct i2c_client *client = v4l2_get_subdevdata(&ov13855->sd);
++	struct i2c_client *client = v4l2_get_subdevdata(&ov13358->sd);
 +	struct i2c_msg msgs[2];
 +	u8 *data_be_p;
 +	int ret;
@@ -2352,9 +2401,9 @@ index 000000000000..c3e658e57df1
 +}
 +
 +/* Write registers up to 4 at a time */
-+static int ov13855_write_reg(struct ov13855 *ov13855, u16 reg, u32 len, u32 __val)
++static int ov13358_write_reg(struct ov13358 *ov13358, u16 reg, u32 len, u32 __val)
 +{
-+	struct i2c_client *client = v4l2_get_subdevdata(&ov13855->sd);
++	struct i2c_client *client = v4l2_get_subdevdata(&ov13358->sd);
 +	int buf_i, val_i;
 +	u8 buf[6], *val_p;
 +	__be32 val;
@@ -2380,100 +2429,100 @@ index 000000000000..c3e658e57df1
 +}
 +
 +/* Write a list of registers */
-+static int ov13855_write_regs(struct ov13855 *ov13855,
-+			      const struct ov13855_reg *regs, u32 len)
++static int ov13358_write_regs(struct ov13358 *ov13358,
++			      const struct ov13358_reg *regs, u32 len)
 +{
 +	int ret;
 +	u32 i;
 +
 +	for (i = 0; i < len; i++) {
-+		ret = ov13855_write_reg(ov13855, regs[i].address, 1, regs[i].val);
++		ret = ov13358_write_reg(ov13358, regs[i].address, 1, regs[i].val);
 +		if (ret) {
-+			dev_err_ratelimited(ov13855->dev,
++			dev_err_ratelimited(ov13358->dev,
 +				"Failed to write reg 0x%4.4x. error = %d\n",
 +				regs[i].address, ret);
 +
 +			return ret;
 +		}
-+		if (regs[i].address == OV13855_REG_SOFTWARE_RST &&
-+		    (regs[i].val & OV13855_SOFTWARE_RST))
++		if (regs[i].address == OV13358_REG_SOFTWARE_RST &&
++		    (regs[i].val & OV13358_SOFTWARE_RST))
 +			msleep(5);
 +	}
 +
 +	return 0;
 +}
 +
-+static int ov13855_write_reg_list(struct ov13855 *ov13855,
-+				  const struct ov13855_reg_list *r_list)
++static int ov13358_write_reg_list(struct ov13358 *ov13358,
++				  const struct ov13358_reg_list *r_list)
 +{
-+	return ov13855_write_regs(ov13855, r_list->regs, r_list->num_of_regs);
++	return ov13358_write_regs(ov13358, r_list->regs, r_list->num_of_regs);
 +}
 +
 +/* Open sub-device */
-+static int ov13855_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
++static int ov13358_open(struct v4l2_subdev *sd, struct v4l2_subdev_fh *fh)
 +{
-+	struct ov13855 *ov13855 = to_ov13855(sd);
++	struct ov13358 *ov13358 = to_ov13358(sd);
 +	struct v4l2_mbus_framefmt *try_fmt =
 +		v4l2_subdev_state_get_format(fh->state, 0);
 +
-+	mutex_lock(&ov13855->mutex);
++	mutex_lock(&ov13358->mutex);
 +
 +	/* Initialize try_fmt */
-+	try_fmt->width = ov13855->cur_mode->width;
-+	try_fmt->height = ov13855->cur_mode->height;
-+	try_fmt->code = MEDIA_BUS_FMT_SBGGR10_1X10;
++	try_fmt->width = ov13358->cur_mode->width;
++	try_fmt->height = ov13358->cur_mode->height;
++	try_fmt->code = MEDIA_BUS_FMT_Y10_1X10;
 +	try_fmt->field = V4L2_FIELD_NONE;
 +
 +	/* No crop or compose */
-+	mutex_unlock(&ov13855->mutex);
++	mutex_unlock(&ov13358->mutex);
 +
 +	return 0;
 +}
 +
-+static int ov13855_update_digital_gain(struct ov13855 *ov13855, u32 d_gain)
++static int ov13358_update_digital_gain(struct ov13358 *ov13358, u32 d_gain)
 +{
 +	int ret;
 +
-+	ret = ov13855_write_reg(ov13855, OV13855_REG_B_MWB_GAIN,
-+				OV13855_REG_VALUE_16BIT, d_gain);
++	ret = ov13358_write_reg(ov13358, OV13358_REG_B_MWB_GAIN,
++				OV13358_REG_VALUE_16BIT, d_gain);
 +	if (ret)
 +		return ret;
 +
-+	ret = ov13855_write_reg(ov13855, OV13855_REG_G_MWB_GAIN,
-+				OV13855_REG_VALUE_16BIT, d_gain);
++	ret = ov13358_write_reg(ov13358, OV13358_REG_G_MWB_GAIN,
++				OV13358_REG_VALUE_16BIT, d_gain);
 +	if (ret)
 +		return ret;
 +
-+	ret = ov13855_write_reg(ov13855, OV13855_REG_R_MWB_GAIN,
-+				OV13855_REG_VALUE_16BIT, d_gain);
++	ret = ov13358_write_reg(ov13358, OV13358_REG_R_MWB_GAIN,
++				OV13358_REG_VALUE_16BIT, d_gain);
 +
 +	return ret;
 +}
 +
-+static int ov13855_enable_test_pattern(struct ov13855 *ov13855, u32 pattern)
++static int ov13358_enable_test_pattern(struct ov13358 *ov13358, u32 pattern)
 +{
 +	int ret;
 +	u32 val;
 +
-+	ret = ov13855_read_reg(ov13855, OV13855_REG_TEST_PATTERN,
-+			     OV13855_REG_VALUE_08BIT, &val);
++	ret = ov13358_read_reg(ov13358, OV13358_REG_TEST_PATTERN,
++			     OV13358_REG_VALUE_08BIT, &val);
 +	if (ret)
 +		return ret;
 +
 +	if (pattern) {
-+		val &= OV13855_TEST_PATTERN_MASK;
-+		val |= (pattern - 1) | OV13855_TEST_PATTERN_ENABLE;
++		val &= OV13358_TEST_PATTERN_MASK;
++		val |= (pattern - 1) | OV13358_TEST_PATTERN_ENABLE;
 +	} else {
-+		val &= ~OV13855_TEST_PATTERN_ENABLE;
++		val &= ~OV13358_TEST_PATTERN_ENABLE;
 +	}
 +
-+	return ov13855_write_reg(ov13855, OV13855_REG_TEST_PATTERN,
-+			       OV13855_REG_VALUE_08BIT, val);
++	return ov13358_write_reg(ov13358, OV13358_REG_TEST_PATTERN,
++			       OV13358_REG_VALUE_08BIT, val);
 +}
 +
-+static int ov13855_set_ctrl(struct v4l2_ctrl *ctrl)
++static int ov13358_set_ctrl(struct v4l2_ctrl *ctrl)
 +{
-+	struct ov13855 *ov13855 = container_of(ctrl->handler, struct ov13855,
++	struct ov13358 *ov13358 = container_of(ctrl->handler, struct ov13358,
 +					   ctrl_handler);
 +	s64 max;
 +	int ret;
@@ -2482,10 +2531,10 @@ index 000000000000..c3e658e57df1
 +	switch (ctrl->id) {
 +	case V4L2_CID_VBLANK:
 +		/* Update max exposure while meeting expected vblanking */
-+		max = ov13855->cur_mode->height + ctrl->val - 8;
-+		__v4l2_ctrl_modify_range(ov13855->exposure,
-+					 ov13855->exposure->minimum,
-+					 max, ov13855->exposure->step, max);
++		max = ov13358->cur_mode->height + ctrl->val - 8;
++		__v4l2_ctrl_modify_range(ov13358->exposure,
++					 ov13358->exposure->minimum,
++					 max, ov13358->exposure->step, max);
 +		break;
 +	}
 +
@@ -2493,67 +2542,67 @@ index 000000000000..c3e658e57df1
 +	 * Applying V4L2 control value only happens
 +	 * when power is up for streaming
 +	 */
-+	if (!pm_runtime_get_if_in_use(ov13855->dev))
++	if (!pm_runtime_get_if_in_use(ov13358->dev))
 +		return 0;
 +
 +	ret = 0;
 +	switch (ctrl->id) {
 +	case V4L2_CID_ANALOGUE_GAIN:
-+		ret = ov13855_write_reg(ov13855, OV13855_REG_ANALOG_GAIN,
-+					OV13855_REG_VALUE_16BIT, ctrl->val);
++		ret = ov13358_write_reg(ov13358, OV13358_REG_ANALOG_GAIN,
++					OV13358_REG_VALUE_16BIT, ctrl->val);
 +		break;
 +	case V4L2_CID_DIGITAL_GAIN:
-+		ret = ov13855_update_digital_gain(ov13855, ctrl->val);
++		ret = ov13358_update_digital_gain(ov13358, ctrl->val);
 +		break;
 +	case V4L2_CID_EXPOSURE:
-+		ret = ov13855_write_reg(ov13855, OV13855_REG_EXPOSURE,
-+					OV13855_REG_VALUE_24BIT,
++		ret = ov13358_write_reg(ov13358, OV13358_REG_EXPOSURE,
++					OV13358_REG_VALUE_24BIT,
 +					ctrl->val << 4);
 +		break;
 +	case V4L2_CID_VBLANK:
 +		/* Update VTS that meets expected vertical blanking */
-+		ret = ov13855_write_reg(ov13855, OV13855_REG_VTS,
-+					OV13855_REG_VALUE_16BIT,
-+					ov13855->cur_mode->height + ctrl->val);
++		ret = ov13358_write_reg(ov13358, OV13358_REG_VTS,
++					OV13358_REG_VALUE_16BIT,
++					ov13358->cur_mode->height + ctrl->val);
 +		break;
 +	case V4L2_CID_TEST_PATTERN:
-+		ret = ov13855_enable_test_pattern(ov13855, ctrl->val);
++		ret = ov13358_enable_test_pattern(ov13358, ctrl->val);
 +		break;
 +	default:
-+		dev_info(ov13855->dev, "ctrl(id:0x%x,val:0x%x) is not handled\n",
++		dev_info(ov13358->dev, "ctrl(id:0x%x,val:0x%x) is not handled\n",
 +			 ctrl->id, ctrl->val);
 +		break;
 +	}
 +
-+	pm_runtime_put(ov13855->dev);
++	pm_runtime_put(ov13358->dev);
 +
 +	return ret;
 +}
 +
-+static const struct v4l2_ctrl_ops ov13855_ctrl_ops = {
-+	.s_ctrl = ov13855_set_ctrl,
++static const struct v4l2_ctrl_ops ov13358_ctrl_ops = {
++	.s_ctrl = ov13358_set_ctrl,
 +};
 +
-+static int ov13855_enum_mbus_code(struct v4l2_subdev *sd,
++static int ov13358_enum_mbus_code(struct v4l2_subdev *sd,
 +				  struct v4l2_subdev_state *sd_state,
 +				  struct v4l2_subdev_mbus_code_enum *code)
 +{
 +	if (code->index > 0)
 +		return -EINVAL;
 +
-+	code->code = MEDIA_BUS_FMT_SBGGR10_1X10;
++	code->code = MEDIA_BUS_FMT_Y10_1X10;
 +
 +	return 0;
 +}
 +
-+static int ov13855_enum_frame_size(struct v4l2_subdev *sd,
++static int ov13358_enum_frame_size(struct v4l2_subdev *sd,
 +				   struct v4l2_subdev_state *sd_state,
 +				   struct v4l2_subdev_frame_size_enum *fse)
 +{
 +	if (fse->index >= ARRAY_SIZE(supported_modes))
 +		return -EINVAL;
 +
-+	if (fse->code != MEDIA_BUS_FMT_SBGGR10_1X10)
++	if (fse->code != MEDIA_BUS_FMT_Y10_1X10)
 +		return -EINVAL;
 +
 +	fse->min_width = supported_modes[fse->index].width;
@@ -2564,16 +2613,16 @@ index 000000000000..c3e658e57df1
 +	return 0;
 +}
 +
-+static void ov13855_update_pad_format(const struct ov13855_mode *mode,
++static void ov13358_update_pad_format(const struct ov13358_mode *mode,
 +				      struct v4l2_subdev_format *fmt)
 +{
 +	fmt->format.width = mode->width;
 +	fmt->format.height = mode->height;
-+	fmt->format.code = MEDIA_BUS_FMT_SBGGR10_1X10;
++	fmt->format.code = MEDIA_BUS_FMT_Y10_1X10;
 +	fmt->format.field = V4L2_FIELD_NONE;
 +}
 +
-+static int ov13855_do_get_pad_format(struct ov13855 *ov13855,
++static int ov13358_do_get_pad_format(struct ov13358 *ov13358,
 +				     struct v4l2_subdev_state *sd_state,
 +				     struct v4l2_subdev_format *fmt)
 +{
@@ -2583,32 +2632,32 @@ index 000000000000..c3e658e57df1
 +		framefmt = v4l2_subdev_state_get_format(sd_state, fmt->pad);
 +		fmt->format = *framefmt;
 +	} else {
-+		ov13855_update_pad_format(ov13855->cur_mode, fmt);
++		ov13358_update_pad_format(ov13358->cur_mode, fmt);
 +	}
 +
 +	return 0;
 +}
 +
-+static int ov13855_get_pad_format(struct v4l2_subdev *sd,
++static int ov13358_get_pad_format(struct v4l2_subdev *sd,
 +				  struct v4l2_subdev_state *sd_state,
 +				  struct v4l2_subdev_format *fmt)
 +{
-+	struct ov13855 *ov13855 = to_ov13855(sd);
++	struct ov13358 *ov13358 = to_ov13358(sd);
 +	int ret;
 +
-+	mutex_lock(&ov13855->mutex);
-+	ret = ov13855_do_get_pad_format(ov13855, sd_state, fmt);
-+	mutex_unlock(&ov13855->mutex);
++	mutex_lock(&ov13358->mutex);
++	ret = ov13358_do_get_pad_format(ov13358, sd_state, fmt);
++	mutex_unlock(&ov13358->mutex);
 +
 +	return ret;
 +}
 +
-+static int ov13855_set_pad_format(struct v4l2_subdev *sd,
++static int ov13358_set_pad_format(struct v4l2_subdev *sd,
 +				struct v4l2_subdev_state *sd_state,
 +				struct v4l2_subdev_format *fmt)
 +{
-+	struct ov13855 *ov13855 = to_ov13855(sd);
-+	const struct ov13855_mode *mode;
++	struct ov13358 *ov13358 = to_ov13358(sd);
++	const struct ov13358_mode *mode;
 +	struct v4l2_mbus_framefmt *framefmt;
 +	s32 vblank_def;
 +	s32 vblank_min;
@@ -2616,59 +2665,59 @@ index 000000000000..c3e658e57df1
 +	s64 pixel_rate;
 +	s64 link_freq;
 +
-+	mutex_lock(&ov13855->mutex);
++	mutex_lock(&ov13358->mutex);
 +
-+	if (fmt->format.code != MEDIA_BUS_FMT_SBGGR10_1X10)
-+		fmt->format.code = MEDIA_BUS_FMT_SBGGR10_1X10;
++	if (fmt->format.code != MEDIA_BUS_FMT_Y10_1X10)
++		fmt->format.code = MEDIA_BUS_FMT_Y10_1X10;
 +
 +	mode = v4l2_find_nearest_size(supported_modes,
 +				      ARRAY_SIZE(supported_modes),
 +				      width, height,
 +				      fmt->format.width, fmt->format.height);
-+	ov13855_update_pad_format(mode, fmt);
++	ov13358_update_pad_format(mode, fmt);
 +	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY) {
 +		framefmt = v4l2_subdev_state_get_format(sd_state, fmt->pad);
 +		*framefmt = fmt->format;
 +	} else {
-+		ov13855->cur_mode = mode;
-+		__v4l2_ctrl_s_ctrl(ov13855->link_freq, mode->link_freq_index);
++		ov13358->cur_mode = mode;
++		__v4l2_ctrl_s_ctrl(ov13358->link_freq, mode->link_freq_index);
 +		link_freq = link_freq_menu_items[mode->link_freq_index];
-+		pixel_rate = ov13855_link_freq_to_pixel_rate(link_freq);
-+		__v4l2_ctrl_s_ctrl_int64(ov13855->pixel_rate, pixel_rate);
++		pixel_rate = ov13358_link_freq_to_pixel_rate(link_freq);
++		__v4l2_ctrl_s_ctrl_int64(ov13358->pixel_rate, pixel_rate);
 +
 +		/* Update limits and set FPS to default */
-+		vblank_def = ov13855->cur_mode->vts_def -
-+			     ov13855->cur_mode->height;
-+		vblank_min = ov13855->cur_mode->vts_min -
-+			     ov13855->cur_mode->height;
++		vblank_def = ov13358->cur_mode->vts_def -
++			     ov13358->cur_mode->height;
++		vblank_min = ov13358->cur_mode->vts_min -
++			     ov13358->cur_mode->height;
 +		__v4l2_ctrl_modify_range(
-+			ov13855->vblank, vblank_min,
-+			OV13855_VTS_MAX - ov13855->cur_mode->height, 1,
++			ov13358->vblank, vblank_min,
++			OV13358_VTS_MAX - ov13358->cur_mode->height, 1,
 +			vblank_def);
-+		__v4l2_ctrl_s_ctrl(ov13855->vblank, vblank_def);
++		__v4l2_ctrl_s_ctrl(ov13358->vblank, vblank_def);
 +		h_blank =
 +			link_freq_configs[mode->link_freq_index].pixels_per_line
-+			 - ov13855->cur_mode->width;
-+		__v4l2_ctrl_modify_range(ov13855->hblank, h_blank,
++			 - ov13358->cur_mode->width;
++		__v4l2_ctrl_modify_range(ov13358->hblank, h_blank,
 +					 h_blank, 1, h_blank);
 +	}
 +
-+	mutex_unlock(&ov13855->mutex);
++	mutex_unlock(&ov13358->mutex);
 +
 +	return 0;
 +}
 +
-+static int ov13855_get_skip_frames(struct v4l2_subdev *sd, u32 *frames)
++static int ov13358_get_skip_frames(struct v4l2_subdev *sd, u32 *frames)
 +{
-+	*frames = OV13855_NUM_OF_SKIP_FRAMES;
++	*frames = OV13358_NUM_OF_SKIP_FRAMES;
 +
 +	return 0;
 +}
 +
 +/* Start streaming */
-+static int ov13855_start_streaming(struct ov13855 *ov13855)
++static int ov13358_start_streaming(struct ov13358 *ov13358)
 +{
-+	const struct ov13855_reg_list *reg_list;
++	const struct ov13358_reg_list *reg_list;
 +	int ret;
 +
 +	/*
@@ -2676,38 +2725,38 @@ index 000000000000..c3e658e57df1
 +	 * (0x0103 = 0x01), after which write_regs() waits 5 ms, and
 +	 * contains the complete PLL, analog and MIPI settings.
 +	 */
-+	reg_list = &ov13855->cur_mode->reg_list;
-+	ret = ov13855_write_reg_list(ov13855, reg_list);
++	reg_list = &ov13358->cur_mode->reg_list;
++	ret = ov13358_write_reg_list(ov13358, reg_list);
 +	if (ret) {
-+		dev_err(ov13855->dev, "%s failed to set mode\n", __func__);
++		dev_err(ov13358->dev, "%s failed to set mode\n", __func__);
 +		return ret;
 +	}
 +
 +	/* Apply customized values from user */
-+	ret = __v4l2_ctrl_handler_setup(ov13855->sd.ctrl_handler);
++	ret = __v4l2_ctrl_handler_setup(ov13358->sd.ctrl_handler);
 +	if (ret)
 +		return ret;
 +
-+	return ov13855_write_reg(ov13855, OV13855_REG_MODE_SELECT,
-+			       OV13855_REG_VALUE_08BIT, OV13855_MODE_STREAMING);
++	return ov13358_write_reg(ov13358, OV13358_REG_MODE_SELECT,
++			       OV13358_REG_VALUE_08BIT, OV13358_MODE_STREAMING);
 +}
 +
 +/* Stop streaming */
-+static int ov13855_stop_streaming(struct ov13855 *ov13855)
++static int ov13358_stop_streaming(struct ov13358 *ov13358)
 +{
-+	return ov13855_write_reg(ov13855, OV13855_REG_MODE_SELECT,
-+			       OV13855_REG_VALUE_08BIT, OV13855_MODE_STANDBY);
++	return ov13358_write_reg(ov13358, OV13358_REG_MODE_SELECT,
++			       OV13358_REG_VALUE_08BIT, OV13358_MODE_STANDBY);
 +}
 +
-+static int ov13855_set_stream(struct v4l2_subdev *sd, int enable)
++static int ov13358_set_stream(struct v4l2_subdev *sd, int enable)
 +{
-+	struct ov13855 *ov13855 = to_ov13855(sd);
++	struct ov13358 *ov13358 = to_ov13358(sd);
 +	int ret = 0;
 +
-+	mutex_lock(&ov13855->mutex);
++	mutex_lock(&ov13358->mutex);
 +
 +	if (enable) {
-+		ret = pm_runtime_resume_and_get(ov13855->dev);
++		ret = pm_runtime_resume_and_get(ov13358->dev);
 +		if (ret < 0)
 +			goto err_unlock;
 +
@@ -2715,40 +2764,40 @@ index 000000000000..c3e658e57df1
 +		 * Apply default & customized values
 +		 * and then start streaming.
 +		 */
-+		ret = ov13855_start_streaming(ov13855);
++		ret = ov13358_start_streaming(ov13358);
 +		if (ret)
 +			goto err_rpm_put;
 +	} else {
-+		ov13855_stop_streaming(ov13855);
-+		pm_runtime_put(ov13855->dev);
++		ov13358_stop_streaming(ov13358);
++		pm_runtime_put(ov13358->dev);
 +	}
 +
-+	mutex_unlock(&ov13855->mutex);
++	mutex_unlock(&ov13358->mutex);
 +
 +	return ret;
 +
 +err_rpm_put:
-+	pm_runtime_put(ov13855->dev);
++	pm_runtime_put(ov13358->dev);
 +err_unlock:
-+	mutex_unlock(&ov13855->mutex);
++	mutex_unlock(&ov13358->mutex);
 +
 +	return ret;
 +}
 +
 +/* Verify chip ID */
-+static int ov13855_identify_module(struct ov13855 *ov13855)
++static int ov13358_identify_module(struct ov13358 *ov13358)
 +{
 +	int ret;
 +	u32 val;
 +
-+	ret = ov13855_read_reg(ov13855, OV13855_REG_CHIP_ID,
-+			       OV13855_REG_VALUE_CHIP_ID, &val);
++	ret = ov13358_read_reg(ov13358, OV13358_REG_CHIP_ID,
++			       OV13358_REG_VALUE_CHIP_ID, &val);
 +	if (ret)
 +		return ret;
 +
-+	if (val != OV13855_CHIP_ID) {
-+		dev_err(ov13855->dev, "chip id mismatch: %x!=%x\n",
-+			OV13855_CHIP_ID, val);
++	if (val != OV13358_CHIP_ID) {
++		dev_err(ov13358->dev, "chip id mismatch: %x!=%x\n",
++			OV13358_CHIP_ID, val);
 +		return -EIO;
 +	}
 +
@@ -2760,19 +2809,19 @@ index 000000000000..c3e658e57df1
 + * ------------------------------------------------------------------------
 + */
 +
-+static int ov13855_power_on(struct ov13855 *ov13855)
++static int ov13358_power_on(struct ov13358 *ov13358)
 +{
-+	struct device *dev = ov13855->dev;
++	struct device *dev = ov13358->dev;
 +	unsigned long delay_us;
 +	int ret;
 +
-+	ret = clk_prepare_enable(ov13855->clk);
++	ret = clk_prepare_enable(ov13358->clk);
 +	if (ret) {
 +		dev_err(dev, "Failed to enable xvclk\n");
 +		return ret;
 +	}
 +
-+	ret = regulator_bulk_enable(OV13855_NUM_SUPPLIES, ov13855->supplies);
++	ret = regulator_bulk_enable(OV13358_NUM_SUPPLIES, ov13358->supplies);
 +	if (ret) {
 +		dev_err(dev, "Failed to enable regulators\n");
 +		goto disable_clk;
@@ -2783,92 +2832,92 @@ index 000000000000..c3e658e57df1
 +	 * transaction, but a double sleep between the release of gpios
 +	 * helps with sporadic failures observed at probe time.
 +	 */
-+	delay_us = DIV_ROUND_UP(8192, OV13855_XVCLK_FREQ / 1000 / 1000);
++	delay_us = DIV_ROUND_UP(8192, OV13358_XVCLK_FREQ / 1000 / 1000);
 +
-+	gpiod_set_value_cansleep(ov13855->reset_gpio, 0);
++	gpiod_set_value_cansleep(ov13358->reset_gpio, 0);
 +	fsleep(delay_us);
-+	gpiod_set_value_cansleep(ov13855->pwdn_gpio, 0);
++	gpiod_set_value_cansleep(ov13358->pwdn_gpio, 0);
 +	msleep(5);
 +
 +	return 0;
 +
 +disable_clk:
-+	clk_disable_unprepare(ov13855->clk);
++	clk_disable_unprepare(ov13358->clk);
 +
 +	return ret;
 +}
 +
-+static void ov13855_power_off(struct ov13855 *ov13855)
++static void ov13358_power_off(struct ov13358 *ov13358)
 +{
-+	gpiod_set_value_cansleep(ov13855->pwdn_gpio, 1);
-+	clk_disable_unprepare(ov13855->clk);
-+	gpiod_set_value_cansleep(ov13855->reset_gpio, 1);
++	gpiod_set_value_cansleep(ov13358->pwdn_gpio, 1);
++	clk_disable_unprepare(ov13358->clk);
++	gpiod_set_value_cansleep(ov13358->reset_gpio, 1);
 +
-+	regulator_bulk_disable(OV13855_NUM_SUPPLIES, ov13855->supplies);
++	regulator_bulk_disable(OV13358_NUM_SUPPLIES, ov13358->supplies);
 +}
 +
-+static int ov13855_runtime_resume(struct device *dev)
++static int ov13358_runtime_resume(struct device *dev)
 +{
 +	struct i2c_client *client = to_i2c_client(dev);
 +	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-+	struct ov13855 *ov13855 = to_ov13855(sd);
++	struct ov13358 *ov13358 = to_ov13358(sd);
 +
-+	return ov13855_power_on(ov13855);
++	return ov13358_power_on(ov13358);
 +}
 +
-+static int ov13855_runtime_suspend(struct device *dev)
++static int ov13358_runtime_suspend(struct device *dev)
 +{
 +	struct i2c_client *client = to_i2c_client(dev);
 +	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-+	struct ov13855 *ov13855 = to_ov13855(sd);
++	struct ov13358 *ov13358 = to_ov13358(sd);
 +
-+	ov13855_power_off(ov13855);
++	ov13358_power_off(ov13358);
 +
 +	return 0;
 +}
 +
-+static const struct dev_pm_ops ov13855_pm_ops = {
-+	SET_RUNTIME_PM_OPS(ov13855_runtime_suspend, ov13855_runtime_resume, NULL)
++static const struct dev_pm_ops ov13358_pm_ops = {
++	SET_RUNTIME_PM_OPS(ov13358_runtime_suspend, ov13358_runtime_resume, NULL)
 +};
 +
-+static const struct v4l2_subdev_core_ops ov13855_core_ops = {
++static const struct v4l2_subdev_core_ops ov13358_core_ops = {
 +	.log_status = v4l2_ctrl_subdev_log_status,
 +	.subscribe_event = v4l2_ctrl_subdev_subscribe_event,
 +	.unsubscribe_event = v4l2_event_subdev_unsubscribe,
 +};
 +
-+static const struct v4l2_subdev_video_ops ov13855_video_ops = {
-+	.s_stream = ov13855_set_stream,
++static const struct v4l2_subdev_video_ops ov13358_video_ops = {
++	.s_stream = ov13358_set_stream,
 +};
 +
-+static const struct v4l2_subdev_pad_ops ov13855_pad_ops = {
-+	.enum_mbus_code = ov13855_enum_mbus_code,
-+	.get_fmt = ov13855_get_pad_format,
-+	.set_fmt = ov13855_set_pad_format,
-+	.enum_frame_size = ov13855_enum_frame_size,
++static const struct v4l2_subdev_pad_ops ov13358_pad_ops = {
++	.enum_mbus_code = ov13358_enum_mbus_code,
++	.get_fmt = ov13358_get_pad_format,
++	.set_fmt = ov13358_set_pad_format,
++	.enum_frame_size = ov13358_enum_frame_size,
 +};
 +
-+static const struct v4l2_subdev_sensor_ops ov13855_sensor_ops = {
-+	.g_skip_frames = ov13855_get_skip_frames,
++static const struct v4l2_subdev_sensor_ops ov13358_sensor_ops = {
++	.g_skip_frames = ov13358_get_skip_frames,
 +};
 +
-+static const struct v4l2_subdev_ops ov13855_subdev_ops = {
-+	.core = &ov13855_core_ops,
-+	.video = &ov13855_video_ops,
-+	.pad = &ov13855_pad_ops,
-+	.sensor = &ov13855_sensor_ops,
++static const struct v4l2_subdev_ops ov13358_subdev_ops = {
++	.core = &ov13358_core_ops,
++	.video = &ov13358_video_ops,
++	.pad = &ov13358_pad_ops,
++	.sensor = &ov13358_sensor_ops,
 +};
 +
-+static const struct media_entity_operations ov13855_subdev_entity_ops = {
++static const struct media_entity_operations ov13358_subdev_entity_ops = {
 +	.link_validate = v4l2_subdev_link_validate,
 +};
 +
-+static const struct v4l2_subdev_internal_ops ov13855_internal_ops = {
-+	.open = ov13855_open,
++static const struct v4l2_subdev_internal_ops ov13358_internal_ops = {
++	.open = ov13358_open,
 +};
 +
 +/* Initialize control handlers */
-+static int ov13855_init_controls(struct ov13855 *ov13855)
++static int ov13358_init_controls(struct ov13358 *ov13358)
 +{
 +	struct v4l2_fwnode_device_properties props;
 +	struct v4l2_ctrl_handler *ctrl_hdlr;
@@ -2878,194 +2927,194 @@ index 000000000000..c3e658e57df1
 +	s64 hblank;
 +	s64 pixel_rate_min;
 +	s64 pixel_rate_max;
-+	const struct ov13855_mode *mode;
++	const struct ov13358_mode *mode;
 +	int ret;
 +
-+	ctrl_hdlr = &ov13855->ctrl_handler;
++	ctrl_hdlr = &ov13358->ctrl_handler;
 +	ret = v4l2_ctrl_handler_init(ctrl_hdlr, 10);
 +	if (ret)
 +		return ret;
 +
-+	mutex_init(&ov13855->mutex);
-+	ctrl_hdlr->lock = &ov13855->mutex;
-+	ov13855->link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr,
-+				&ov13855_ctrl_ops,
++	mutex_init(&ov13358->mutex);
++	ctrl_hdlr->lock = &ov13358->mutex;
++	ov13358->link_freq = v4l2_ctrl_new_int_menu(ctrl_hdlr,
++				&ov13358_ctrl_ops,
 +				V4L2_CID_LINK_FREQ,
-+				OV13855_NUM_OF_LINK_FREQS - 1,
++				OV13358_NUM_OF_LINK_FREQS - 1,
 +				0,
 +				link_freq_menu_items);
-+	if (ov13855->link_freq)
-+		ov13855->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	if (ov13358->link_freq)
++		ov13358->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 +
-+	pixel_rate_max = ov13855_link_freq_to_pixel_rate(link_freq_menu_items[0]);
++	pixel_rate_max = ov13358_link_freq_to_pixel_rate(link_freq_menu_items[0]);
 +	pixel_rate_min =
-+		ov13855_link_freq_to_pixel_rate(link_freq_menu_items[OV13855_NUM_OF_LINK_FREQS - 1]);
++		ov13358_link_freq_to_pixel_rate(link_freq_menu_items[OV13358_NUM_OF_LINK_FREQS - 1]);
 +	/* By default, PIXEL_RATE is read only */
-+	ov13855->pixel_rate = v4l2_ctrl_new_std(ctrl_hdlr, &ov13855_ctrl_ops,
++	ov13358->pixel_rate = v4l2_ctrl_new_std(ctrl_hdlr, &ov13358_ctrl_ops,
 +					V4L2_CID_PIXEL_RATE,
 +					pixel_rate_min, pixel_rate_max,
 +					1, pixel_rate_max);
 +
-+	mode = ov13855->cur_mode;
++	mode = ov13358->cur_mode;
 +	vblank_def = mode->vts_def - mode->height;
 +	vblank_min = mode->vts_min - mode->height;
-+	ov13855->vblank = v4l2_ctrl_new_std(
-+				ctrl_hdlr, &ov13855_ctrl_ops, V4L2_CID_VBLANK,
-+				vblank_min, OV13855_VTS_MAX - mode->height, 1,
++	ov13358->vblank = v4l2_ctrl_new_std(
++				ctrl_hdlr, &ov13358_ctrl_ops, V4L2_CID_VBLANK,
++				vblank_min, OV13358_VTS_MAX - mode->height, 1,
 +				vblank_def);
 +
 +	hblank = link_freq_configs[mode->link_freq_index].pixels_per_line -
 +		 mode->width;
-+	ov13855->hblank = v4l2_ctrl_new_std(
-+				ctrl_hdlr, &ov13855_ctrl_ops, V4L2_CID_HBLANK,
++	ov13358->hblank = v4l2_ctrl_new_std(
++				ctrl_hdlr, &ov13358_ctrl_ops, V4L2_CID_HBLANK,
 +				hblank, hblank, 1, hblank);
-+	if (ov13855->hblank)
-+		ov13855->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
++	if (ov13358->hblank)
++		ov13358->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
 +
 +	exposure_max = mode->vts_def - 8;
-+	ov13855->exposure = v4l2_ctrl_new_std(
-+				ctrl_hdlr, &ov13855_ctrl_ops,
-+				V4L2_CID_EXPOSURE, OV13855_EXPOSURE_MIN,
-+				exposure_max, OV13855_EXPOSURE_STEP,
-+				OV13855_EXPOSURE_DEFAULT);
++	ov13358->exposure = v4l2_ctrl_new_std(
++				ctrl_hdlr, &ov13358_ctrl_ops,
++				V4L2_CID_EXPOSURE, OV13358_EXPOSURE_MIN,
++				exposure_max, OV13358_EXPOSURE_STEP,
++				OV13358_EXPOSURE_DEFAULT);
 +
-+	v4l2_ctrl_new_std(ctrl_hdlr, &ov13855_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
-+			  OV13855_ANA_GAIN_MIN, OV13855_ANA_GAIN_MAX,
-+			  OV13855_ANA_GAIN_STEP, OV13855_ANA_GAIN_DEFAULT);
++	v4l2_ctrl_new_std(ctrl_hdlr, &ov13358_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
++			  OV13358_ANA_GAIN_MIN, OV13358_ANA_GAIN_MAX,
++			  OV13358_ANA_GAIN_STEP, OV13358_ANA_GAIN_DEFAULT);
 +
 +	/* Digital gain */
-+	v4l2_ctrl_new_std(ctrl_hdlr, &ov13855_ctrl_ops, V4L2_CID_DIGITAL_GAIN,
-+			  OV13855_DGTL_GAIN_MIN, OV13855_DGTL_GAIN_MAX,
-+			  OV13855_DGTL_GAIN_STEP, OV13855_DGTL_GAIN_DEFAULT);
++	v4l2_ctrl_new_std(ctrl_hdlr, &ov13358_ctrl_ops, V4L2_CID_DIGITAL_GAIN,
++			  OV13358_DGTL_GAIN_MIN, OV13358_DGTL_GAIN_MAX,
++			  OV13358_DGTL_GAIN_STEP, OV13358_DGTL_GAIN_DEFAULT);
 +
-+	v4l2_ctrl_new_std_menu_items(ctrl_hdlr, &ov13855_ctrl_ops,
++	v4l2_ctrl_new_std_menu_items(ctrl_hdlr, &ov13358_ctrl_ops,
 +				     V4L2_CID_TEST_PATTERN,
-+				     ARRAY_SIZE(OV13855_test_pattern_menu) - 1,
-+				     0, 0, OV13855_test_pattern_menu);
++				     ARRAY_SIZE(OV13358_test_pattern_menu) - 1,
++				     0, 0, OV13358_test_pattern_menu);
 +	if (ctrl_hdlr->error) {
 +		ret = ctrl_hdlr->error;
-+		dev_err(ov13855->dev, "%s control init failed (%d)\n",
++		dev_err(ov13358->dev, "%s control init failed (%d)\n",
 +			__func__, ret);
 +		goto error;
 +	}
 +
-+	ret = v4l2_fwnode_device_parse(ov13855->dev, &props);
++	ret = v4l2_fwnode_device_parse(ov13358->dev, &props);
 +	if (ret)
 +		goto error;
 +
-+	ret = v4l2_ctrl_new_fwnode_properties(ctrl_hdlr, &ov13855_ctrl_ops,
++	ret = v4l2_ctrl_new_fwnode_properties(ctrl_hdlr, &ov13358_ctrl_ops,
 +					      &props);
 +	if (ret)
 +		goto error;
 +
-+	ov13855->sd.ctrl_handler = ctrl_hdlr;
++	ov13358->sd.ctrl_handler = ctrl_hdlr;
 +
 +	return 0;
 +
 +error:
 +	v4l2_ctrl_handler_free(ctrl_hdlr);
-+	mutex_destroy(&ov13855->mutex);
++	mutex_destroy(&ov13358->mutex);
 +
 +	return ret;
 +}
 +
-+static void ov13855_free_controls(struct ov13855 *ov13855)
++static void ov13358_free_controls(struct ov13358 *ov13358)
 +{
-+	v4l2_ctrl_handler_free(ov13855->sd.ctrl_handler);
-+	mutex_destroy(&ov13855->mutex);
++	v4l2_ctrl_handler_free(ov13358->sd.ctrl_handler);
++	mutex_destroy(&ov13358->mutex);
 +}
 +
-+static int ov13855_configure_regulators(struct ov13855 *ov13855)
++static int ov13358_configure_regulators(struct ov13358 *ov13358)
 +{
 +	unsigned int i;
 +
-+	for (i = 0; i < OV13855_NUM_SUPPLIES; i++)
-+		ov13855->supplies[i].supply = OV13855_supply_names[i];
++	for (i = 0; i < OV13358_NUM_SUPPLIES; i++)
++		ov13358->supplies[i].supply = OV13358_supply_names[i];
 +
-+	return devm_regulator_bulk_get(ov13855->dev, OV13855_NUM_SUPPLIES,
-+				       ov13855->supplies);
++	return devm_regulator_bulk_get(ov13358->dev, OV13358_NUM_SUPPLIES,
++				       ov13358->supplies);
 +}
 +
-+static int ov13855_probe(struct i2c_client *client)
++static int ov13358_probe(struct i2c_client *client)
 +{
-+	struct ov13855 *ov13855;
++	struct ov13358 *ov13358;
 +	unsigned long freq;
 +	int ret;
 +
-+	ov13855 = devm_kzalloc(&client->dev, sizeof(*ov13855), GFP_KERNEL);
-+	if (!ov13855)
++	ov13358 = devm_kzalloc(&client->dev, sizeof(*ov13358), GFP_KERNEL);
++	if (!ov13358)
 +		return -ENOMEM;
 +
-+	ov13855->dev = &client->dev;
++	ov13358->dev = &client->dev;
 +
-+	ov13855->clk = devm_v4l2_sensor_clk_get(ov13855->dev, NULL);
-+	if (IS_ERR(ov13855->clk))
-+		return dev_err_probe(ov13855->dev, PTR_ERR(ov13855->clk),
++	ov13358->clk = devm_v4l2_sensor_clk_get(ov13358->dev, NULL);
++	if (IS_ERR(ov13358->clk))
++		return dev_err_probe(ov13358->dev, PTR_ERR(ov13358->clk),
 +				     "failed to get clock\n");
 +
-+	freq = clk_get_rate(ov13855->clk);
++	freq = clk_get_rate(ov13358->clk);
 +	if (freq != 24000000)
-+		return dev_err_probe(ov13855->dev, -EINVAL,
++		return dev_err_probe(ov13358->dev, -EINVAL,
 +				     "external clock %lu is not supported\n",
 +				     freq);
 +
 +	/* Initialize subdev */
-+	v4l2_i2c_subdev_init(&ov13855->sd, client, &ov13855_subdev_ops);
++	v4l2_i2c_subdev_init(&ov13358->sd, client, &ov13358_subdev_ops);
 +
-+	ov13855->reset_gpio = devm_gpiod_get_optional(ov13855->dev, "reset",
++	ov13358->reset_gpio = devm_gpiod_get_optional(ov13358->dev, "reset",
 +						    GPIOD_OUT_HIGH);
-+	if (IS_ERR(ov13855->reset_gpio))
-+		return dev_err_probe(ov13855->dev, PTR_ERR(ov13855->reset_gpio),
++	if (IS_ERR(ov13358->reset_gpio))
++		return dev_err_probe(ov13358->dev, PTR_ERR(ov13358->reset_gpio),
 +				     "failed to get reset gpio\n");
 +
-+	ov13855->pwdn_gpio = devm_gpiod_get_optional(ov13855->dev, "pwdn",
++	ov13358->pwdn_gpio = devm_gpiod_get_optional(ov13358->dev, "pwdn",
 +						   GPIOD_OUT_HIGH);
-+	if (IS_ERR(ov13855->pwdn_gpio))
-+		return dev_err_probe(ov13855->dev, PTR_ERR(ov13855->pwdn_gpio),
++	if (IS_ERR(ov13358->pwdn_gpio))
++		return dev_err_probe(ov13358->dev, PTR_ERR(ov13358->pwdn_gpio),
 +				     "failed to get pwdn gpio\n");
 +
-+	ret = ov13855_configure_regulators(ov13855);
++	ret = ov13358_configure_regulators(ov13358);
 +	if (ret)
-+		return dev_err_probe(ov13855->dev, ret,
++		return dev_err_probe(ov13358->dev, ret,
 +				     "failed to get regulators\n");
 +
 +	/* Check module identity (needs a short power-up) */
-+	ret = ov13855_power_on(ov13855);
++	ret = ov13358_power_on(ov13358);
 +	if (ret)
 +		return ret;
 +
-+	ret = ov13855_identify_module(ov13855);
++	ret = ov13358_identify_module(ov13358);
 +
-+	ov13855_power_off(ov13855);
++	ov13358_power_off(ov13358);
 +
 +	if (ret) {
-+		dev_err(ov13855->dev, "failed to find sensor: %d\n", ret);
++		dev_err(ov13358->dev, "failed to find sensor: %d\n", ret);
 +		return ret;
 +	}
 +
 +	/* Set default mode to max resolution */
-+	ov13855->cur_mode = &supported_modes[0];
++	ov13358->cur_mode = &supported_modes[0];
 +
-+	ret = ov13855_init_controls(ov13855);
++	ret = ov13358_init_controls(ov13358);
 +	if (ret)
 +		return ret;
 +
 +	/* Initialize subdev */
-+	ov13855->sd.internal_ops = &ov13855_internal_ops;
-+	ov13855->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE |
++	ov13358->sd.internal_ops = &ov13358_internal_ops;
++	ov13358->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE |
 +			     V4L2_SUBDEV_FL_HAS_EVENTS;
-+	ov13855->sd.entity.ops = &ov13855_subdev_entity_ops;
-+	ov13855->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
++	ov13358->sd.entity.ops = &ov13358_subdev_entity_ops;
++	ov13358->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
 +
 +	/* Initialize source pad */
-+	ov13855->pad.flags = MEDIA_PAD_FL_SOURCE;
-+	ret = media_entity_pads_init(&ov13855->sd.entity, 1, &ov13855->pad);
++	ov13358->pad.flags = MEDIA_PAD_FL_SOURCE;
++	ret = media_entity_pads_init(&ov13358->sd.entity, 1, &ov13358->pad);
 +	if (ret) {
-+		dev_err(ov13855->dev, "%s failed:%d\n", __func__, ret);
++		dev_err(ov13358->dev, "%s failed:%d\n", __func__, ret);
 +		goto error_handler_free;
 +	}
 +
-+	ret = v4l2_async_register_subdev_sensor(&ov13855->sd);
++	ret = v4l2_async_register_subdev_sensor(&ov13358->sd);
 +	if (ret < 0)
 +		goto error_media_entity;
 +
@@ -3073,60 +3122,60 @@ index 000000000000..c3e658e57df1
 +	 * The sensor is powered off after the identity check above,
 +	 * so start out in the suspended runtime PM state.
 +	 */
-+	pm_runtime_set_suspended(ov13855->dev);
-+	pm_runtime_enable(ov13855->dev);
++	pm_runtime_set_suspended(ov13358->dev);
++	pm_runtime_enable(ov13358->dev);
 +
 +	return 0;
 +
 +error_media_entity:
-+	media_entity_cleanup(&ov13855->sd.entity);
++	media_entity_cleanup(&ov13358->sd.entity);
 +
 +error_handler_free:
-+	ov13855_free_controls(ov13855);
-+	dev_err(ov13855->dev, "%s failed:%d\n", __func__, ret);
++	ov13358_free_controls(ov13358);
++	dev_err(ov13358->dev, "%s failed:%d\n", __func__, ret);
 +
 +	return ret;
 +}
 +
-+static void ov13855_remove(struct i2c_client *client)
++static void ov13358_remove(struct i2c_client *client)
 +{
 +	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-+	struct ov13855 *ov13855 = to_ov13855(sd);
++	struct ov13358 *ov13358 = to_ov13358(sd);
 +
 +	v4l2_async_unregister_subdev(sd);
 +	media_entity_cleanup(&sd->entity);
-+	ov13855_free_controls(ov13855);
++	ov13358_free_controls(ov13358);
 +
-+	pm_runtime_disable(ov13855->dev);
++	pm_runtime_disable(ov13358->dev);
 +}
 +
-+static const struct i2c_device_id ov13855_id_table[] = {
-+	{ .name = "ov13855" },
++static const struct i2c_device_id ov13358_id_table[] = {
++	{ .name = "ov13358" },
 +	{ }
 +};
 +
-+MODULE_DEVICE_TABLE(i2c, ov13855_id_table);
++MODULE_DEVICE_TABLE(i2c, ov13358_id_table);
 +
-+static const struct of_device_id ov13855_of_match_table[] = {
-+	{ .compatible = "ovti,ov13855" },
++static const struct of_device_id ov13358_of_match_table[] = {
++	{ .compatible = "ovti,ov13358" },
 +	{ }
 +};
 +
-+MODULE_DEVICE_TABLE(of, ov13855_of_match_table);
++MODULE_DEVICE_TABLE(of, ov13358_of_match_table);
 +
-+static struct i2c_driver ov13855_i2c_driver = {
++static struct i2c_driver ov13358_i2c_driver = {
 +	.driver = {
-+		.name = "ov13855",
-+		.of_match_table = ov13855_of_match_table,
-+		.pm = &ov13855_pm_ops,
++		.name = "ov13358",
++		.of_match_table = ov13358_of_match_table,
++		.pm = &ov13358_pm_ops,
 +	},
-+	.probe = ov13855_probe,
-+	.remove = ov13855_remove,
-+	.id_table = ov13855_id_table,
++	.probe = ov13358_probe,
++	.remove = ov13358_remove,
++	.id_table = ov13358_id_table,
 +};
 +
-+module_i2c_driver(ov13855_i2c_driver);
++module_i2c_driver(ov13358_i2c_driver);
 +
-+MODULE_DESCRIPTION("Omnivision ov13855 sensor driver");
++MODULE_DESCRIPTION("Omnivision ov13358 monochrome sensor driver");
 +MODULE_LICENSE("GPL v2");
 \ No newline at end of file
