@@ -1,83 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548531;
-	b=0SMY9aIwNZybSrdnA4iqyHPcInBKHjd5dyfysuaGU/a7Y4XjnQDmaTNyqYER0hYogy5e
-	 kW+08EAfsCWWz4g3pjh3v16/JVmLsl3KiACHyk6HtHXBeYyAsMCQvQF19TrYOJqDnVQiQ
-	 QC+InpxvQJNbYxVPAVQugK0cjcvTBEIyHMPQp7B0LQkIVTE5M+WdsTvbFsOGpJPCawATq
-	 4G+9sVRxMNRLp1akDScOlVFsELUgkXWMMa50Hau83LCAuwEOWDd3Bo6NcLy014/2PuvYt
-	 lagpuGlSI6TxPYJ3f6JvoAvz7yjiTOC6G4Nakk/ymet2PXLnlGTOIVd1UhmFZNPrn1Q==
+	t=1798548553;
+	b=qlSl/LZ4J5OEjR47+QOJZooVca5Qkww7IBLq0A9kAxXbflS/xi/+KY2f/5JMSy7LdyX7
+	 UsE+2xZ1luDSsSmibSNZAix8/0lUndzYLt7vqjaDfZ+fszBjSPZwhMUS3827L4kc/EXTp
+	 38leRh/BjFteDE2tMweX7znjRTr29LUzjt6VD2PPlIZjJTQrcHWh1fhIx7CwSzsbJq+Gx
+	 7FBmc3YBNtvX+WamjtySuK4L6CVUbnCLTHLxo2zwsSNpmWEK9huGf0F9EBkfcNr00J65U
+	 TA1JyRR1z2LfBgBglJ7GezIgsQByj9bcb1toKsfWY0dJ/YbvA0/NZP+y55aIQ80RuJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548531;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
-	 X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
-	bh=qH71G9d8Jcnvv2TejFT4rWIHhWP6DlNiP6cHLjKF+ts=;
-	b=mJ3pOWUcfqGAIWUdhDZBZgxfd5/ebVQWPfcpZ5LWHgAIFzdKbHRg+sevF3avJMrhX/eB
-	 AwzyRRAA8jCoaQPH+q+9TEhkIAvgtVoVCD2ERrXV4dMrFjYloGOV6bahgRoLEcepKE7DQ
-	 cRdh+NB/dMeANzz0VDtErCg/8UKtuJ0qQ8oGqtdF7yyS32QQvnywQq8KZzPw5VEsFJHPG
-	 8Xf/PK/Wedy25Mtt8BjZ5yHVVQLPLSgyN1UOCbk3lsCD2xYBBw+jT4G8tlqkMKVlRogFU
-	 bmFVpO8BK13re7tFVcYM6ixGonVv2IQ3TdWcpmuf7LIHbRmvWIxdXY8gfpbPerqmJGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548553;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=EkH1AQ7gg7IWortq6hrky7bPaptCXYuZl+1J5VhlAuI=;
+	b=naRLQtV5870bk4iju+Dq1fU1pCR8/XN0P/kGVF8WN4T3y2A7ZH6BJhlOg26Koy1jl6ot
+	 ShWFrcL/W/B/aWD5V0McU4rIrr7+tiLgMaeuCN2k4JrQJdV0Jmc9M9mMjCHX92AXrp3Bx
+	 SgnNLQM7BZgxJzhc7om5LsAd71rlsz7y7cHoPwG6Y90oVPe3NAS8Ta2ymP9DwdFMzQ4cV
+	 13nbjMMZvG+t/eu1QFvAaYk3Fmrz9+/MOOSAZnQJShNLGUsl+siTJifu1VtTXo9uR4+DH
+	 snXOUK4dUsUZLzXORDUSb5w9XUVp9nNxSJFmUOgYu1fT5NL+y991AKHgDqFoyWVietA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phwe.de;
-	spf=pass smtp.mailfrom=phwe.de;
-	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=TFUX79gi;
-	arc=none smtp.remote-ip=188.68.63.166
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yx7+p55H;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B609606A330;
-	Tue, 29 Dec 2026 12:48:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B609606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E43D0606A330
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:49:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E43D0606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=TFUX79gi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
-	t=1798548528; bh=wQBM4R7t+KBbEmfqGThJgrYkuty2lxCst+CwuKxgOU0=;
-	h=From:To:Cc:Subject:Date:From;
-	b=TFUX79giJawLDgaV4xGnM0MtjsJSRPmppPl0nim+jBMY1k8rp86Bys7u/eQw2QQv/
-	 ZPSNe1UUmn28B7SxzpHjJLJB72kepta2x9q6QbL7admz9FhFxk2OKc48fdZfV0eWdk
-	 oDCubfp/QKPXKDhvrVJscl0UpE8YuCvMwsNJ6M8j6+YcidPCd86re6DODa6SFjsjHm
-	 fwkPXk0x4cxMzyMQ67N6EjzJFJZ6/9d1gb+qW2PmbyI5sLS9eJKQudfmdZOCXa5iqa
-	 Hhyj1bWGcgvRw5p3Zkp9kCBuFyWotCgdkUGja2Ep8sr64h22n1KIjPmmDOKgct4OfE
-	 2am5awBZJmpOg==
-Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzCgh4znyz4PDm;
-	Tue, 29 Dec 2026 13:48:48 +0100 (CET)
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzCgh4DJFz4P1l;
-	Tue, 29 Dec 2026 13:48:48 +0100 (CET)
-Received: from mxe95c.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzCgg2ymDz8sc6;
-	Tue, 29 Dec 2026 13:48:47 +0100 (CET)
-Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
-	by mxe95c.netcup.net (Postfix) with ESMTPSA id 31D3280189;
-	Tue, 29 Dec 2026 13:48:42 +0100 (CET)
-Authentication-Results: mxe95c;
-        spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
-Received-SPF: pass (mxe95c: connection is authenticated)
-From: Philipp Weber <kernel@phwe.de>
-To: Subash Abhinov Kasiviswanathan
- <subash.a.kasiviswanathan@oss.qualcomm.com>,
-	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yx7+p55H
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f15e363f36so2552224f8f.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 04:49:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798548551; x=1799153351; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EkH1AQ7gg7IWortq6hrky7bPaptCXYuZl+1J5VhlAuI=;
+        b=yx7+p55H0zE0mSr6vbKkLszu7KZSPGlRDUedj8aDmZWG8ldePiz2s6xCCbVH6URMJZ
+         p7KtzrHEpaDzUo6I8cGz0xAnhgJOq5gHFV/PIWgNLcS8DovS7wOo2gQjXXaXwBvlaBB3
+         NuiRUgCAtz3AhnOt2F8Ahx5hp25RacpMqT4penTypGJyXLEdswuM9iV6dSWJFzSDqPx3
+         0ViC1uzf8TtReG6BHsEuvH9AW/mzErXlMEUyTJVwWaZ0mbmv6tAa4tzo/OUYuJTL7/dX
+         dApcdSo8CQHqW/ZoCWIY77A7IKVRG4YIFq97iByMR2+Uup52kZa0rJF8S4l7p1OTSC6A
+         yTaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798548551; x=1799153351;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EkH1AQ7gg7IWortq6hrky7bPaptCXYuZl+1J5VhlAuI=;
+        b=bHimpI1i2B9Hc96/KEeK/ObWjQcg2TFLW9ZSGJbzaL+fTLiVLLS28nfQSoIcuf6CT5
+         TikCirlCziiJhmg4eNQAlHdW5cwJBFrYbsdbAbheNJpN4qXUpjt1M8abNj1i9zYMHYjM
+         F4yxDMR+fSANpu4zhQHaGCm7+4JSfh/cL9dxxHxqmkDF4ePidVqN7rDewbRCkH2ua/kk
+         hgq7FXAX9J++9LxfBcvG51d6wLwzKegfrrGHfXagA1M0WEd4lFbQ1ZNXDrMmfbtWgvTQ
+         fXsqFs4FiBjPGcenNArJeD1tDlETaT08qR0B3ihc8Wc+To11c2N59eTykMcLXOIcQ18w
+         WVMw==
+X-Gm-Message-State: AB4q+uEGEpqS3u8dRApdAmxvRBGGOMgkK0VdUIMPMva4kmPA5JnRFsDO
+	MWDJ4Ji+T9nIV/0zW+UiiGhgrJrFDCILe5qVamoZKajBzfxYND2Ec/9rPRmHoA==
+X-Gm-Gg: AZFdTZdEdjku84DV6A+3/A1TecLvQdAWSNdqb66ACinD0LC+2cNPi/Cms55V1KX6QpA
+	21Tc/1CyQnn0HpTKzARGBeoQarOcy67EsyvLI/kXGvbpC/CSawKLrmb2H1dr5xq64i/84wk9vhb
+	OTs14pV4JAMF7eFC9ZrZjnYD5JlnR7JBC8eDM/05QizBs0bFp3tX6cB5ge6KLTRf3EwUZ/3IvvX
+	OullDHu6S+zkBqpXfwSj2/LWBTjehejTh1MEnO/DBOj9wBYkXERzOBBzN7hiYtIcPqBOigOrHll
+	C+saqn8wpWQ4AQZMB2xQ6IvnSnF88gU6oHApcEKYZQopOKrMtYxX6tY+bMGgM2Pa57UTKoDVVhT
+	ITky0GKGVzmR3L6mcluKS5jnI3NtAU1aOx/slQhA7OFOyt9/ZgJdUNzDxWukzd9c7vsfltqDEdQ
+	an0167lKmK4YXwZup3ohfRoYQD1E8+An4D++pTlQYEsC9WPbBgHbCqXDSOJL/s4GJ1Ek7K3f9iZ
+	vJenLRvekaHB6J4qtpQA4SJ0sJQy5PpFxxXjN2ql+HqaXhBQd2ANpCdeolDp0BD3ZyaMzNUAqyA
+	MHvzsSH+fBh0Opz/D5rxjaLzN6Fc1/kdl3Ofl/Iuodx/pZEWPrCoJdO/
+X-Received: by 2002:a05:6000:430e:b0:4e4:eff0:3df2 with SMTP id ffacd0b85a97d-4effb74d577mr36238318f8f.0.1798548550827;
+        Tue, 29 Dec 2026 04:49:10 -0800 (PST)
+Received: from localhost ([2a01:4b00:d036:ae00:21cd:def0:a01d:d2aa])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm65887774f8f.44.2026.12.29.04.49.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 04:49:10 -0800 (PST)
+From: luca.boccassi@gmail.com
+To: linux-kernel@vger.kernel.org
+Cc: keyrings@vger.kernel.org,
+	brauner@kernel.org,
+	dm-devel@lists.linux.dev,
+	Luca Boccassi <luca.boccassi@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH net] net: qualcomm: rmnet: Queue the acknowledgment of a MAP
- command
-Date: Tue, 29 Dec 2026 13:48:32 +0100
-Message-ID: <20261229124837.393465-1-kernel@phwe.de>
-X-Mailer: git-send-email 2.53.0
+Subject: [PATCH v2 1/2] dm-verity: keep restricted keyrings across module reloads
+Date: Tue, 29 Dec 2026 12:47:57 +0000
+Message-ID: <20261229124831.1309521-1-luca.boccassi@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,89 +96,304 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179854852253.3232092.16083336056264551671@mxe95c.netcup.net>
-X-Rspamd-Queue-Id: 31D3280189
-X-Rspamd-Server: rspamd-worker-8401
-X-Rspamd-Action: no action
-X-NC-CID: 3VcJEt9KixYl2VrKhi9snE0ZtTZpruqNoS4hgrZpKQ==
 
-rmnet_map_send_ack() passes the received skb to ndo_start_xmit() of the
-lower device. If the driver has recorded the receive queue, the queue
-mapping of the skb is still the number of this queue plus one. Drivers rely
-on the core to only pass queues that exist.
+From: Luca Boccassi <luca.boccassi@gmail.com>
 
-If the command was received on the last of 256 queues of a tun device, this
-is beyond the array of queues, and tun_net_xmit() uses an invalid pointer:
+Unloading dm-verity revokes its keyring even after userspace has
+sealed it. Reloading with keyring_unsealed=1 then creates a new open
+keyring, losing the original keys and the restriction, which
+defeats the point of the one-way sealing.
 
-  BUG: KASAN: user-memory-access in do_raw_spin_lock+0x58/0xa0
-  Write of size 4 at addr 0000010100000704 by task rmn/45
-  Call Trace:
-   do_raw_spin_lock+0x58/0xa0
-   tun_net_xmit+0x9ef/0xd00
-   rmnet_map_command+0x1e3/0x200
-   rmnet_rx_handler+0x23f/0x330
-   __netif_receive_skb_core.constprop.0+0x96c/0xd60
+Keep the owning reference in the built-in keys subsystem. Withdraw
+KEY_SPEC_DM_VERITY_KEYRING on unload, but keep a restricted ring, even
+an empty one, and publish the same ring on the next load.
+Make ensure that there cannot be a race between sealing the keyring and
+unloading the module (which revokes it).
 
-An unprivileged user can trigger this from a user namespace. If the tun
-device has only one queue, the acknowledgment is sent to queue 1, which
-doesn't exist, and is lost.
-
-The modem drivers ipa, mhi_net and qmi_wwan don't record the receive queue.
-The queue mapping is 0 there, and the acknowledgment is sent.
-
-Use dev_queue_xmit(), which selects a valid queue. The acknowledgment now
-goes through the qdisc of the lower device. It waits there if the device is
-stopped or busy, and can be dropped if the queue is full. Clear the state
-from the receive path that has a different meaning for transmission. Set
-the network header, since packet sockets on the lower device expect it.
-
-This was discovered by manual code inspection. It was reproduced in QEMU on
-an unmodified x86-64 kernel with rmnet on top of a tun device. With the
-fix, commands from the last of 256 queues and from the only queue are
-acknowledged. Not tested with Qualcomm hardware. The kernel selftests don't
-cover rmnet.
-
-Fixes: ceed73a2cf4a ("drivers: net: ethernet: qualcomm: rmnet: Initial implementation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Philipp Weber <kernel@phwe.de>
+Fixes: 033724b1c627 ("dm-verity: add dm-verity keyring")
+Cc: stable@vger.kernel.org # 7.4+
+Signed-off-by: Luca Boccassi <luca.boccassi@gmail.com>
 ---
-Tested with KASAN and lockdep, as an unprivileged user in a user namespace.
+v2: split selftests changes into separate commit as requested
 
-A reproducer is available on request.
+ .../admin-guide/kernel-parameters.txt         | 10 +--
+ drivers/md/dm-verity-verify-sig.c             | 24 +-----
+ include/linux/key.h                           |  3 +-
+ security/keys/internal.h                      |  1 +
+ security/keys/key.c                           | 16 ++--
+ security/keys/keyring.c                       |  7 +-
+ security/keys/process_keys.c                  | 75 +++++++++++++++----
+ 7 files changed, 89 insertions(+), 47 deletions(-)
 
- drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
-index d334727e1f52..22f95807aa41 100644
---- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
-+++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
-@@ -52,7 +52,6 @@ static void rmnet_map_send_ack(struct sk_buff *skb,
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 674db46c694d5..6a8da24acaabd 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -1402,11 +1402,11 @@ Kernel parameters
+ 			Documentation/admin-guide/hw-vuln/reg-file-data-sampling.rst
+ 
+ 	dm_verity.keyring_unsealed=
+-			[KNL] When set to 1, leave the dm-verity keyring
+-			unsealed after initialization so userspace can
+-			provision keys. Once the keyring is restricted
+-			it becomes active and is searched during signature
+-			verification.
++			[KNL] When set to 1, leave a newly created dm-verity
++			keyring unsealed so userspace can provision keys. Once
++			restricted, it is searched during signature verification.
++			Unloading the dm_verity module drops an unrestricted
++			keyring, but a restricted keyring survives module reloads.
+ 
+ 	driver_async_probe=  [KNL]
+ 			List of driver names to be probed asynchronously. *
+diff --git a/drivers/md/dm-verity-verify-sig.c b/drivers/md/dm-verity-verify-sig.c
+index bd5143aae4fa9..1347498e9e60a 100644
+--- a/drivers/md/dm-verity-verify-sig.c
++++ b/drivers/md/dm-verity-verify-sig.c
+@@ -19,7 +19,7 @@ static struct key *dm_verity_keyring;
+ 
+ static bool dm_verity_keyring_unsealed __ro_after_init;
+ module_param_named(keyring_unsealed, dm_verity_keyring_unsealed, bool, 0444);
+-MODULE_PARM_DESC(keyring_unsealed, "Leave the dm-verity keyring unsealed");
++MODULE_PARM_DESC(keyring_unsealed, "Leave a newly created dm-verity keyring unsealed");
+ 
+ static bool require_signatures = IS_ENABLED(CONFIG_DM_VERITY_VERIFY_ROOTHASH_SIG_FORCE);
+ module_param(require_signatures, bool_enable_only, 0444);
+@@ -173,30 +173,14 @@ void verity_verify_sig_opts_cleanup(struct dm_verity_sig_opts *sig_opts)
+ 
+ int __init dm_verity_verify_sig_init(void)
  {
- 	struct rmnet_map_header *map_header = (void *)skb->data;
- 	struct rmnet_map_control_command *cmd;
--	struct net_device *dev = skb->dev;
+-	dm_verity_keyring = keyring_alloc(".dm-verity",
+-					  GLOBAL_ROOT_UID, GLOBAL_ROOT_GID,
+-					  current_cred(),
+-					  KEY_POS_SEARCH |
+-					  KEY_USR_VIEW | KEY_USR_READ |
+-					  KEY_USR_WRITE | KEY_USR_SEARCH |
+-					  KEY_USR_SETATTR,
+-					  KEY_ALLOC_NOT_IN_QUOTA,
+-					  NULL, NULL);
++	dm_verity_keyring = key_register_dm_verity_keyring(dm_verity_keyring_unsealed);
+ 	if (IS_ERR(dm_verity_keyring))
+-		panic("dm-verity can't allocate keyring\n");
+-
+-	if (!dm_verity_keyring_unsealed &&
+-	    keyring_restrict(make_key_ref(dm_verity_keyring, true), NULL, NULL))
+-		panic("dm-verity can't seal keyring\n");
+-
+-	key_register_dm_verity_keyring(dm_verity_keyring);
++		panic("dm-verity can't initialize keyring: %pe\n", dm_verity_keyring);
  
- 	if (data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4)
- 		skb_trim(skb,
-@@ -64,9 +63,11 @@ static void rmnet_map_send_ack(struct sk_buff *skb,
- 	cmd = (struct rmnet_map_control_command *)(map_header + 1);
- 	cmd->cmd_type = type & 0x03;
- 
--	netif_tx_lock(dev);
--	dev->netdev_ops->ndo_start_xmit(skb, dev);
--	netif_tx_unlock(dev);
-+	/* The skb can still carry state from the receive path */
-+	skb->ip_summed = CHECKSUM_NONE;
-+	skb_clear_tstamp(skb);
-+	skb_reset_network_header(skb);
-+	dev_queue_xmit(skb);
+ 	return 0;
  }
  
- /* Process MAP command frame and send N/ACK message as appropriate. Message cmd
-
-base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+ void dm_verity_verify_sig_exit(void)
+ {
+-	key_register_dm_verity_keyring(NULL);
+-	key_revoke(dm_verity_keyring);
+-	key_put(dm_verity_keyring);
++	key_unregister_dm_verity_keyring();
+ }
+diff --git a/include/linux/key.h b/include/linux/key.h
+index 0d2d64e10f7ba..7082a841244fd 100644
+--- a/include/linux/key.h
++++ b/include/linux/key.h
+@@ -434,7 +434,8 @@ extern int keyring_restrict(key_ref_t keyring, const char *type,
+ 			    const char *restriction);
+ 
+ extern void key_register_bpf_keyring(struct key *keyring);
+-extern void key_register_dm_verity_keyring(struct key *keyring);
++struct key *key_register_dm_verity_keyring(bool unsealed);
++void key_unregister_dm_verity_keyring(void);
+ extern void key_register_fs_verity_keyring(struct key *keyring);
+ 
+ extern struct key *key_lookup(key_serial_t id);
+diff --git a/security/keys/internal.h b/security/keys/internal.h
+index 4cf6b80702270..47cb404324b0c 100644
+--- a/security/keys/internal.h
++++ b/security/keys/internal.h
+@@ -175,6 +175,7 @@ extern unsigned key_gc_delay;
+ extern void keyring_gc(struct key *keyring, time64_t limit);
+ extern void keyring_restriction_gc(struct key *keyring,
+ 				   struct key_type *dead_type);
++void key_revoke_locked(struct key *key);
+ void key_set_expiry(struct key *key, time64_t expiry);
+ extern void key_schedule_gc(time64_t gc_at);
+ extern void key_schedule_gc_links(void);
+diff --git a/security/keys/key.c b/security/keys/key.c
+index c08082443418e..c775c2f86e1de 100644
+--- a/security/keys/key.c
++++ b/security/keys/key.c
+@@ -1219,8 +1219,6 @@ EXPORT_SYMBOL(key_update);
+  */
+ void key_revoke(struct key *key)
+ {
+-	time64_t time;
+-
+ 	key_check(key);
+ 
+ 	/* make sure no one's trying to change or use the key when we mark it
+@@ -1229,6 +1227,17 @@ void key_revoke(struct key *key)
+ 	 *   instantiated
+ 	 */
+ 	down_write_nested(&key->sem, 1);
++	key_revoke_locked(key);
++	up_write(&key->sem);
++}
++EXPORT_SYMBOL(key_revoke);
++
++void key_revoke_locked(struct key *key)
++{
++	time64_t time;
++
++	lockdep_assert_held_write(&key->sem);
++
+ 	if (!test_and_set_bit(KEY_FLAG_REVOKED, &key->flags)) {
+ 		notify_key(key, NOTIFY_KEY_REVOKED, 0);
+ 		if (key->type->revoke)
+@@ -1241,10 +1250,7 @@ void key_revoke(struct key *key)
+ 			key_schedule_gc(key->revoked_at + key_gc_delay);
+ 		}
+ 	}
+-
+-	up_write(&key->sem);
+ }
+-EXPORT_SYMBOL(key_revoke);
+ 
+ /**
+  * key_invalidate - Invalidate a key.
+diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+index 5080047ae4d71..a4b38d5071c40 100644
+--- a/security/keys/keyring.c
++++ b/security/keys/keyring.c
+@@ -894,7 +894,8 @@ static bool keyring_detect_restriction_cycle(const struct key *dest_keyring,
+  *
+  * Look up a keyring and apply a restriction to it.  The restriction is managed
+  * by the specific key type, but can be configured by the options specified in
+- * the restriction string.
++ * the restriction string. If the keyring was revoked before the restriction
++ * could be installed, return -EKEYREVOKED.
+  */
+ int keyring_restrict(key_ref_t keyring_ref, const char *type,
+ 		     const char *restriction)
+@@ -934,7 +935,9 @@ int keyring_restrict(key_ref_t keyring_ref, const char *type,
+ 	down_write(&keyring->sem);
+ 	down_write(&keyring_serialise_restrict_sem);
+ 
+-	if (keyring->restrict_link) {
++	if (test_bit(KEY_FLAG_REVOKED, &keyring->flags)) {
++		ret = -EKEYREVOKED;
++	} else if (keyring->restrict_link) {
+ 		ret = -EEXIST;
+ 	} else if (keyring_detect_restriction_cycle(keyring, restrict_link)) {
+ 		ret = -EDEADLK;
+diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
+index c878a5f8d47ca..8d4394f0b6940 100644
+--- a/security/keys/process_keys.c
++++ b/security/keys/process_keys.c
+@@ -25,8 +25,9 @@ static DEFINE_MUTEX(key_session_mutex);
+ /* BPF keyring reachable through KEY_SPEC_BPF_KEYRING */
+ static struct key *bpf_keyring __ro_after_init;
+ 
+-/* dm-verity keyring reachable through KEY_SPEC_DM_VERITY_KEYRING */
++/* Only publish the dm-verity keyring while the target is registered. */
+ static struct key *dm_verity_keyring;
++static bool dm_verity_keyring_registered;
+ static DEFINE_SPINLOCK(dm_verity_keyring_lock);
+ 
+ /* fs-verity keyring reachable through KEY_SPEC_FS_VERITY_KEYRING */
+@@ -589,23 +590,71 @@ void key_register_bpf_keyring(struct key *keyring)
+ }
+ 
+ /**
+- * key_register_dm_verity_keyring - Publish the keyring for KEY_SPEC_DM_VERITY_KEYRING
+- * @keyring: The keyring to publish, or NULL to withdraw it
++ * key_register_dm_verity_keyring - Get and publish the dm-verity keyring
++ * @unsealed: Leave a newly allocated keyring open for provisioning.
+  *
+- * Make @keyring reachable by userspace through the KEY_SPEC_DM_VERITY_KEYRING
+- * special key ID, so that provisioning it does not require scraping its
+- * serial out of /proc/keys first. dm-verity can be unloaded as a module
+- * and the keyring deregistered, as such serialize access with
+- * dm_verity_keyring_lock.
++ * Module init and exit serialize registration and withdrawal. A restricted
++ * keyring survives module unload and must not be replaced on reload, otherwise
++ * the sealing can be reset at will and is no longer one-way.
++ *
++ * Return: A borrowed pointer valid until key_unregister_dm_verity_keyring(),
++ * or an ERR_PTR() on failure.
+  */
+-void key_register_dm_verity_keyring(struct key *keyring)
++struct key *key_register_dm_verity_keyring(bool unsealed)
+ {
+-	spin_lock(&dm_verity_keyring_lock);
++	struct key *keyring = dm_verity_keyring;
++	int ret;
++
++	if (!keyring) {
++		keyring = keyring_alloc(".dm-verity", GLOBAL_ROOT_UID, GLOBAL_ROOT_GID,
++					current_cred(), KEY_POS_SEARCH |
++					KEY_USR_VIEW | KEY_USR_READ | KEY_USR_WRITE |
++					KEY_USR_SEARCH | KEY_USR_SETATTR,
++					KEY_ALLOC_NOT_IN_QUOTA, NULL, NULL);
++		if (IS_ERR(keyring))
++			return keyring;
++
++		if (!unsealed) {
++			ret = keyring_restrict(make_key_ref(keyring, true), NULL, NULL);
++			if (ret) {
++				key_revoke(keyring);
++				key_put(keyring);
++				return ERR_PTR(ret);
++			}
++		}
++	}
++
++	guard(spinlock)(&dm_verity_keyring_lock);
+ 	dm_verity_keyring = keyring;
+-	spin_unlock(&dm_verity_keyring_lock);
++	dm_verity_keyring_registered = true;
++	return keyring;
+ }
+ EXPORT_SYMBOL_GPL(key_register_dm_verity_keyring);
+ 
++/**
++ * key_unregister_dm_verity_keyring - Withdraw KEY_SPEC_DM_VERITY_KEYRING
++ *
++ * Keep the reference to a restricted ring for the next module load.
++ */
++void key_unregister_dm_verity_keyring(void)
++{
++	struct key *keyring = dm_verity_keyring;
++
++	/* Don't let keyring_restrict() succeed between the check and revocation. */
++	scoped_guard(rwsem_write, &keyring->sem) {
++		scoped_guard(spinlock, &dm_verity_keyring_lock) {
++			dm_verity_keyring_registered = false;
++			if (keyring->restrict_link)
++				return;
++			dm_verity_keyring = NULL;
++		}
++		key_revoke_locked(keyring);
++	}
++
++	key_put(keyring);
++}
++EXPORT_SYMBOL_GPL(key_unregister_dm_verity_keyring);
++
+ /**
+  * key_register_fs_verity_keyring - Publish the keyring for KEY_SPEC_FS_VERITY_KEYRING
+  * @keyring: The keyring to publish
+@@ -786,9 +835,7 @@ key_ref_t lookup_user_key(key_serial_t id, unsigned long lflags,
+ 
+ 	case KEY_SPEC_DM_VERITY_KEYRING:
+ 		spin_lock(&dm_verity_keyring_lock);
+-		key = dm_verity_keyring;
+-		if (key)
+-			__key_get(key);
++		key = dm_verity_keyring_registered ? key_get(dm_verity_keyring) : NULL;
+ 		spin_unlock(&dm_verity_keyring_lock);
+ 		if (!key)
+ 			goto error;
 -- 
-2.53.0
+2.98.0
 
