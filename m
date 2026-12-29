@@ -1,65 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798556922;
-	b=yKloOM/PK5suiKZkJrc1AzDMQEyokFPOG6LOaEiuU6NqmcaYU2/idLvp28vUNUkLF6Cj
-	 pv+oWxXnpTaUQydobOV7PG1tuXf7veQij8E4u1OZLBItAQ4xXUrGMxF8Rk0FgXdDwFONa
-	 DPVf1Ap4rPKA1JuQWVAYLwUeXD+iMtJKU97E69XBQ3ieptY8gdpqIQh8i8DGwkra9uDUE
-	 pvvvPWTSNSPGfQqw7pqtb8VEMl2HMNEDY5t3RgbsgPfXBgMtXfz6TO32qEQf/RqWsUL6L
-	 m0aDOivJsi34GAKEnvLmKJL4gQniweQJsQVbQ017upHJX+g0JhwlI4CrVP0CnYPtLAw==
+	t=1798556974;
+	b=lLdOqdopa6aeyIZaXrL9OGe6Mi9Gs6sWP0CudYhmEvA6pBVe+NdraVrhaklKMYwYsb/B
+	 P5bxRz5woevrCWjtWaAMqmXgoEJBub9/BKHNLXs/kpKVmG0UxiY9IWDnp02S7XnfMiOQ2
+	 ZcmujsFQQbQHbZzAjXl/juCItT+WlcRjURmWboEfdMn8KbOR7gisusv2Qe6ov2dOu7cme
+	 iFwym0m0yQpMlrQxXB4UrwH08m8cvnZBtiJOmPsUWwVXuX4cDOq4eiTo5KkhgFr4qSRx2
+	 tFF2m0gzwgBgQ9anJbMIP3u1Gs890DuEjVQEN4WPTD4kXTeZtWBViSTDBJVi7SHAqMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798556922;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=vKJS0Sd7WYeLiC4fdtEcfFKJHRpm4so9ujUcU52qJyU=;
-	b=rixXEMyd+8qOrX7k/t6X8V8LCKTELI6Sw2fn4ndli+6gCil7DI5UcgvP3wxNPqKk5O12
-	 c5eLHUNiBJeFduAPq/pT48uqce0vHr7ySXqB2PMsrIxM/l3oFX2stMPBNyRBPN/ruQnsN
-	 KboylMpntCDsEcHUA9ojV8pEPE9jbvv6q2wZgcfEP0ue053xRzmzb33fI0mjKUR5UXJ3o
-	 xMGH0AVgpHLJSsFBGLknsshG8OoEULJ39gxjDqLGuJGG35CDyUpDhWdao87VNQM/bHbaY
-	 n+2+wx5x9TAjZGJTUKlRzJ8lr5cFog2JlpgMn3rK2Ec14XCbaAgeHt8kZz4OX7R88ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798556974;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zXIFrCXvDY1GWYYVOFpsDNXpbsJ2nTX+e+dX3Ao/9v4=;
+	b=iXNxtQqOvqy5PlFNWBMXW24+PguSlg+Wxqi2NakVq4wW4MUxn/Ikt3v6YCWCfMaENDfu
+	 i4uQ968v5uJWtPlu5JB4IfFE2Dzqp8vqLxh64gjyoc1saCLo/gQXiekmUJRCqDS4T1xhp
+	 XSdRaKoxA3RKWW4BXHXv4hcvrPxDaHo7Pa1dkXJeQzbCxk2rBxU86Jb3GGVY/r0XpfeuL
+	 D31kLB1bz4M8QrAr+vwcHCjZWaX2l/bDi71mgCrIyeRljkHWqZbI8h9M9+0+6KY4P55gN
+	 NNPkjmaqPTZ0UaXjlVFlr1Gjob8kQxaefSw4ob8uX7R/tDQGeBK5lpBb/Ac0UwrxHWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=H99KdNmF;
-	arc=none smtp.remote-ip=95.215.58.55
-Received: from out-55.mta1.migadu.com (out-55.mta1.migadu.com [95.215.58.55])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZM3GIAF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5002E606A683
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:08:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5002E606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0C9D9606A31F;
+	Tue, 29 Dec 2026 15:09:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=H99KdNmF
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=VaQlomkKyth3rXRgKfk4UJk3qjDnSXeWFHjYz/nY9Ak=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798556919; v=1; x=1799161719;
- b=H99KdNmFTe0hjmMr1DkGwXQGQohDlPbUdGQAukfinc/dJvM7mgfIRg9BDF1F1/EUdU+SCyLP
- tLXTvNiCClu+LaUKPMCKZ+MKo7g+eZ4ybTXRSIFfGsxohfkoiLMx+NdzIe/i6LXJMkpmd2xO+0l
- rzLyMibviQnSVbvQo67YZZDpQ/z/W1Vd++FLXgc1YZk1CivfLqFuk/CC/2OyY17FKOKboIkk4i+
- NrRXeKD9VIsiq3bEMbhJjAwT09CJqETZZHo3WFTom0sLcKw8JYfQU7sg85TxGQvXsfVoB+5FP6r
- cH6bl0K9BfFnh4zZe1tgBwjOvuCTR9yHM0D7iNerbdpOg==
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3a6405ee3c8449ed;
-	Tue, 29 Dec 2026 15:08:38 +0000
-X-Mizu-Trace-ID: 3a6405ee3c8449ed
-X-Migadu-Flow: FLOW_OUT
-Date: Tue, 29 Dec 2026 23:08:34 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Yiming Wang <yiming050305@gmail.com>
-Cc: Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
-	Dongliang Mu <dzm91@hust.edu.cn>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] docs/zh_CN: Add locking/pi-futex Chinese translation
-Message-ID: <azPM8vJjV7c4wX4J@wyuan.org>
-References: <20261205215929.97891-1-yiming050305@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZM3GIAF
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1FF171F000D9;
+	Tue, 29 Dec 2026 15:09:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798556973;
+	bh=zXIFrCXvDY1GWYYVOFpsDNXpbsJ2nTX+e+dX3Ao/9v4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JZM3GIAF3sIeRKLlq42oOPsSqKxC8Zn82uvT5/bOB9+0T5VIY3xxROcczoK0BxvW7
+	 AkHUdyJruqZxrb9rkDfJDqapa1ffTDvhg6UNx0yZhtNoLVmFGM5Xox8Rav11QBms+P
+	 9MXGIW4LtGJIoW0Itmbl7Fj/IlRU3MQ4nmoqgY8kSWH/nGAs1VFbkjs5VIzqsfrOvj
+	 6zzwTecExcUC47bak7YblEdrzcET8/iFmURV62cwp/lGhnA4AFjh8EQUJORg+wYeR/
+	 ExNbbUSddQuCr2htn8WDqVi36pWlG3cjln7glbRsfFvCetSQjAEmiM3GKgBRL1+cey
+	 ku9CKtj3sqhGw==
+Date: Tue, 29 Dec 2026 17:09:29 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Weiming Shi <bestswngs@gmail.com>
+Cc: Peter Huewe <peterhuewe@gmx.de>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	linux-integrity@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org, Xiang Mei <xmei5@asu.edu>,
+	co+f1852cd9e7afa305@bugs.sh, stable@vger.kernel.org
+Subject: Re: [PATCH v2] tpm: ibmvtpm: Initialize waitqueue before enabling
+ CRQ interrupts
+Message-ID: <azPNKQGfRZ9D6_0T@kernel.org>
+References: <20261228174911.1571684-3-bestswngs@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,42 +66,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205215929.97891-1-yiming050305@gmail.com>
+In-Reply-To: <20261228174911.1571684-3-bestswngs@gmail.com>
 
-On Sat, Dec 05, 2026 at 09:59:29PM +0000, Yiming Wang wrote:
-> Translate .../locking/pi-futex.rst into Chinese.
+On Mon, Dec 28, 2026 at 09:49:13AM -0800, Weiming Shi wrote:
+> tpm_ibmvtpm_probe() registers the CRQ, installs ibmvtpm_interrupt(), and
+> calls vio_enable_interrupts() before initializing ibmvtpm->wq. A
+> VTPM_TPM_COMMAND_RES entry arriving in that window (such as a stale
+> completion after ibmvtpm_reset_crq() re-registers the queue across
+> kexec) makes ibmvtpm_crq_process() wake the zeroed waitqueue:
 > 
-> Update the translation through commit 95ca6d73a8a9
-> ("docs: move locking-specific documents to locking/")
+>   BUG: Kernel NULL pointer dereference on read at 0x00000000
+>   Oops: Kernel access of bad area, sig: 11 [#1]
+>   NIP: __wake_up (kernel/sched/wait.c:106 kernel/sched/wait.c:132 kernel/sched/wait.c:153)
+>   Call Trace:
+>    ibmvtpm_interrupt (drivers/char/tpm/tpm_ibmvtpm.c:551 drivers/char/tpm/tpm_ibmvtpm.c:579)
 > 
-> Signed-off-by: Yiming Wang <yiming050305@gmail.com>
+> Initialize ibmvtpm->wq and crq_q->index alongside crq_q->wq before
+> registering the CRQ, which also avoids resetting crq_q->index after an
+> early interrupt advances it.
+> 
+> This change was developed with assistance from an LLM.
+
+What should I make out of this comment and/or take it into account?
+
+You did not read the code?
+
+Br, Jarkko
+> 
+> Fixes: 132f76294744 ("drivers/char/tpm: Add new device driver to support IBM vTPM")
+> Fixes: b56665027008 ("drivers/char/tpm: remove tasklet and cleanup")
+> Cc: stable@vger.kernel.org
+> Reported-by: <co+f1852cd9e7afa305@bugs.sh>
+> Signed-off-by: Weiming Shi <bestswngs@gmail.com>
 > ---
-> The initial Chinese translation draft was generated with an AI
-> assistant (Claude) and then reviewed and revised line by line against
-> the English original by me. Verified with scripts/checkpatch.pl --strict
-> (only the MAINTAINERS warning about the new file) and htmldocs builds
-> via tools/docs/sphinx-build-wrapper, both full and restricted to
-> translations/zh_CN, with no new warnings.
-
-Sorry for a late response. The reviewers' bandwidth is indeed
-insufficient nowadays.
-
-The patch looks good to me in general.
-
->  .../translations/zh_CN/locking/index.rst      |  2 +-
->  .../translations/zh_CN/locking/pi-futex.rst   | 99 +++++++++++++++++++
->  2 files changed, 100 insertions(+), 1 deletion(-)
->  create mode 100644 Documentation/translations/zh_CN/locking/pi-futex.rst
-
-...
-
-> +为什么需要优先级继承（priority inheritance）？
-> +----------------------------------------------
-
-Nit: Priority Inheritance, uppercase. But don't worth a reroll only
-for this.
-
-Thanks.
+> Changes in v2:
+> - Trim the backtrace in the commit message down to ibmvtpm_interrupt()
+>   as suggested by Jarkko.
+> 
+> v1: https://lore.kernel.org/r/20261217184504.3315792-3-bestswngs@gmail.com
+> 
+>  drivers/char/tpm/tpm_ibmvtpm.c | 6 ++----
+>  1 file changed, 2 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/char/tpm/tpm_ibmvtpm.c b/drivers/char/tpm/tpm_ibmvtpm.c
+> index 51c7e2add3d2..08efc48a5a5c 100644
+> --- a/drivers/char/tpm/tpm_ibmvtpm.c
+> +++ b/drivers/char/tpm/tpm_ibmvtpm.c
+> @@ -625,7 +625,9 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  	}
+>  
+>  	crq_q->num_entry = CRQ_RES_BUF_SIZE / sizeof(*crq_q->crq_addr);
+> +	crq_q->index = 0;
+>  	init_waitqueue_head(&crq_q->wq);
+> +	init_waitqueue_head(&ibmvtpm->wq);
+>  	ibmvtpm->crq_dma_handle = dma_map_single(dev, crq_q->crq_addr,
+>  						 CRQ_RES_BUF_SIZE,
+>  						 DMA_BIDIRECTIONAL);
+> @@ -658,10 +660,6 @@ static int tpm_ibmvtpm_probe(struct vio_dev *vio_dev,
+>  		goto init_irq_cleanup;
+>  	}
+>  
+> -	init_waitqueue_head(&ibmvtpm->wq);
+> -
+> -	crq_q->index = 0;
+> -
+>  	dev_set_drvdata(&chip->dev, ibmvtpm);
+>  
+>  	spin_lock_init(&ibmvtpm->rtce_lock);
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> -- 
+> 2.56.1
+> 
