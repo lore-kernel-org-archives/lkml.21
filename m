@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.135.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573464;
-	b=MlIM0zDWBxWcUkXjNY5kBF0azPbFexr1MiwkdHQlhla40AuM7iU0Q5IBvKrwfzGDAYKk
-	 ejTlbJY+fYkWj5nJXo7OsC8+vFXEwpy71gQ7Z9lJYMwyIjuYM8XEuqMbWg5T5z/iJlk3b
-	 sebHcVpHtTT1gEFbbZuUr/YJCT0iwGEWkCFSUyJ60QVN1mBFgzrJKbT2XIWwwFB7gOkiG
-	 IR/SRS/4FMPOsHQxDru5kdWl/VxJGkB9w0He9LymHPrgHz4Pbcd/FUXBzQuzajqO8ilc/
-	 gY4v3oLNXDsyI0s/sfkhsDBeeJNTyYy3JGYS1gOWOTJ4W2HqjTmR/rHvFn7bQoiqnCw==
+	t=1798573459;
+	b=qKsS22rOrhdFiImU8PbsEC+/jwVinC6znDU/g9IxVJbyuS8B/QK2tS6YxFjIYNXVLytx
+	 zcJg8IBC3knxP8fYg3UPmSszeJf3DVni25S8nLduIXrpZvB58lXcxef/zmZ1WgyXokv8r
+	 ArGwjhYXLIiINBRTUJWAUKI57/pWT4rDu33K0oSPmJuFzewyolnyJ1wyeRqhPqPsQJq3+
+	 TcSp1N3CFnKcWpTxMiOI6q1rW6rshpxbuJBN8U7213G6qS4pzNHnA7bbcQ5p4zjzOOPW/
+	 gvDkcM7I4ssAIqEBdNUrEc6lcPF3Uuc6fjmDkSR/ryYIu5Wz7YcNxCZH62X0usAZB/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573464;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=6qVHyD5AKdHYHhbCztiLX+dH8OMuGTNw1V7IHIKUzus=;
-	b=ShLRWOpGtQhyvLlzktBrjDQ0EBEqN5vuMYnTOaq5x/bkDhHqXyvrAHu6A1jHO2ykUiyz
-	 4WgqmTboOOiPtVchJAjVCGmC6R8F1oOcmo5VBDJhEBdzMHz0e/de6kYBNXcXVPNyqcyLG
-	 OZoStVgA+GDgpe7EPlXkKacFk7YN6wFRy/fRtuyBIoBbQYMzrDVJ5rt2H6gjQCavabNTN
-	 1wKTOOZnZ+MjhRVrsxFmbEQeQMVRb7fJKrUTQ8WdOff899LVaZO3QeEdF+bmzyilakAia
-	 ueGCdoA0QlayayDIsgdKqdLwbK2YAJg6eg4j5JVZezQV5X+w0n20puK0lrDaBzvj4kQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798573459;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
+	 Received:Received:Received:Received:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-ADIRuleOP-NewSCL:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=cc9RTa0mVkgjC5iGouGILJMEoInQePJSVucjMDd/vXU=;
+	b=hUrJ+xfMtCOEqqq5KM2A96JaDbZ7nYudVUZ85Rte6MF2bRqOEd6iYoL2MSZ0r3e/h1+A
+	 nvwaRbb1MysDqE3w3TUfJ2igv06/dEkYedrgoYcMYF921TggwMscpdljIAooZdIYM6yo8
+	 HxedLsUEwxetMks14n2KbEFSAJE0CGy/dwJ4wkPxWHpYpN2YdQe+Fr0FfH6+wb7q/8gq2
+	 NKemKqqV6mXBUqLO/X27oFecDQ5kr+Lz0z6jM/qDSnjbk9eKYb0WnC+DpuAqqYICCkGLa
+	 XX+Zdnv7lxq7Y3aRzm2V4TzUa/o/iLT+lakz9ZBKqM4vL9Tjp/urFtmKnqJRN8zTd/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2j0wuxo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=analog.com;
+	spf=pass smtp.mailfrom=analog.com;
+	dkim=pass header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=ouBkuxCa;
+	dkim=pass header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=w5zvVJVT;
+	arc=none smtp.remote-ip=148.163.135.77
+Received: from mx0a-00128a01.pphosted.com (mx0a-00128a01.pphosted.com [148.163.135.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2342F606A683;
-	Tue, 29 Dec 2026 19:44:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD14606A31F;
+	Tue, 29 Dec 2026 19:44:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FD14606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=analog.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=analog.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R2j0wuxo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DF281F000DA;
-	Tue, 29 Dec 2026 19:44:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798573464;
-	bh=6qVHyD5AKdHYHhbCztiLX+dH8OMuGTNw1V7IHIKUzus=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=R2j0wuxoRB8pzbRNCi+LwpwhFlMi4QPso25KBYHIs+4kht8Pby9k7CHRXKeHHhQxe
-	 TvLhtcjo8e+15WTRQB9PQPlUmeo/wmyCa2EVopiSgs3jMjlhg5q5Nv2u1hTtGVxbUs
-	 gI/Zl3i28JHO1xST4SpC0pNJlP0fnTi+jXldHXg8vcOPrU4SMJgVUk84xGqZb2cFef
-	 QXUjjxjzIRo8vt2q4KKyo6/EpK0y+WqzKVqmiyWIBl9PHAt8RHkBKP9uBO4+XlWoKD
-	 87FgR7vpvCDasYtKo2QOTsSyLeZnpfkdxRQH4c/UgOc7TFHslipU3dxfZ9TJS7kY3+
-	 OauoWy1CXIJag==
-Subject: Re: [PATCH net] netlink: don't let a socket filter trim broadcasts
- for other listeners
-From: netdev-bot+sashiko@kernel.org
-To: malhyuk97@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 29 Dec 2026 19:44:23 +0000
-Message-ID: <179857346304.2435140.7252194520348017692@kernel.org>
-In-Reply-To: <20261225193259.969893-1-malhyuk97@gmail.com>
-References: <20261225193259.969893-1-malhyuk97@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=vtelectron.com header.i=@vtelectron.com header.a=rsa-sha256 header.s=DKIM header.b=ouBkuxCa;
+	dkim=pass (2048-bit key) header.d=analog.com header.i=@analog.com header.a=rsa-sha256 header.s=DKIM header.b=w5zvVJVT
+Received: from pps.filterd (m0167088.ppops.net [127.0.0.1])
+	by mx0a-00128a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTJav6N3485814;
+	Tue, 29 Dec 2026 14:44:13 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vtelectron.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	DKIM; bh=cc9RTa0mVkgjC5iGouGILJMEoInQePJSVucjMDd/vXU=; b=ouBkuxC
+	aGKHRzY5qezkHR+HM4Jl9Llg58h/s+Ug2LC8RxctTOBhEOJknGUyfpOTQgB5LyST
+	Xw5e3J05BjEf0l0CZxqwJApj6JWCecAH0OTt/01ihah6eVeUuZPmukD87J4FlyAh
+	p8+UC4OkOq6Xcs1y5g6UDaq8ZQbIq7M+1bWAQcnr1xaA1PQl8J+8j3OBqXI0YHbk
+	/p+/Z2NF5DdfaP8UCUv86jse/Jqjb4Hiblv9wlXuA18C37aNRYK32X+IPErAHmcV
+	buju5nxzQjsaqGEVJEJ4/JRtuZPj2Bg670Z5ty8mKm+jZYqsOXx5LUwJ54NOPgCq
+	hE6H4YEIn0V8KHw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=analog.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=DKIM; bh=cc9RT
+	a0mVkgjC5iGouGILJMEoInQePJSVucjMDd/vXU=; b=w5zvVJVTVKoqYicTnMHPF
+	PrX3nqyfU+PPJ5EnPOQtlWlz6Aop61VXTVtOHv0NeY7jM/Tf0szyXxn1H45DNyLi
+	jw38EShSQMqzYWTcFvJh1ubMj1HbQgu6e0dbZPHgYZWmzoibVoH0PMog0bG2PbXW
+	mV+aOMPiosaE6WN01EjrppHvnyVN+1GoeYEoKGGT+vQybvQFyd/kpPjv7RIyT9tG
+	SRrg94pAsXOsFdHxBeSF/fbHJkuWg1pSiDxMZ8CvKp6oxGh5m2x5hdbNwu18fh6g
+	qKDdVlT7OxikAWvCZNcPuN9BZC3nnS5koEpk2/+/Noc/bzm8BoNLms/rGPLmfpU4
+	w==
+Received: from nwd2mta4.analog.com ([137.71.173.58])
+	by mx0a-00128a01.pphosted.com (PPS) with ESMTPS id 4jv8dntmg2-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 29 Dec 2026 14:44:13 -0500 (EST)
+Received: from ASHBMBX9.ad.analog.com (ASHBMBX9.ad.analog.com [10.64.17.10])
+	by nwd2mta4.analog.com (8.14.7/8.14.7) with ESMTP id 6BTJiCvq010460
+	(version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 29 Dec 2026 14:44:12 -0500
+Received: from ASHBMBX9.ad.analog.com (10.64.17.10) by ASHBMBX9.ad.analog.com
+ (10.64.17.10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 29 Dec
+ 2026 14:44:11 -0500
+Received: from zeus.spd.analog.com (10.66.68.11) by ashbmbx9.ad.analog.com
+ (10.64.17.10) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Tue, 29 Dec 2026 14:44:11 -0500
+Received: from work.maxim-ic.internal ([10.66.6.192])
+	by zeus.spd.analog.com (8.15.1/8.15.1) with ESMTP id 6BTJhuCd001872;
+	Tue, 29 Dec 2026 14:43:58 -0500
+From: Marcelo Schmitt <marcelo.schmitt@analog.com>
+To: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <devicetree@vger.kernel.org>, <linux@analog.com>
+CC: <jic23@kernel.org>, <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
+        <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
+        <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+        <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>,
+        Conor Dooley
+	<conor.dooley@microchip.com>
+Subject: [PATCH v4 2/5] dt-bindings: iio: adc: Add AXI ADA4355 IP CORE
+Date: Tue, 29 Dec 2026 16:43:47 -0300
+Message-ID: <cc233030bd5f3215cd979814b39052df3aecc671.1798572990.git.marcelo.schmitt@analog.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1798572990.git.marcelo.schmitt@analog.com>
+References: <cover.1798572990.git.marcelo.schmitt@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,230 +104,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ADIRuleOP-NewSCL: Rule Triggered
+X-Authority-Analysis: v=2.4 cv=CO6/zhrD c=1 sm=1 tr=0 ts=6b340d8d cx=c_pps
+ a=3WNzaoukacrqR9RwcOSAdA==:117 a=3WNzaoukacrqR9RwcOSAdA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=0sLvza09kfJOxVLZPwjg:22
+ a=uXIjobp8t2wMuQ0fPvqm:22 a=wI1k2SEZAAAA:8 a=XYAwZIGsAAAA:8 a=gAnH3GRIAAAA:8
+ a=lleHVQB50WNLa_BNRw8A:9 a=qcg49hLlgF0N60+LroqrWnV/Vu4=:19
+ a=6HWbV-4b7c7AdzY24d_u:22 a=E8ToXWR_bxluHZ7gmE-Z:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA3OCBTYWx0ZWRfX1A4OhJPbf2Gk
+ 56YV84/ryFxuQguyzimGYVLZZ53GnAhBUTTgpgVK7gLigDntz3iWVBMv/+P8Mv31eVZ1iAEaK4n
+ 9sr/ym7h8BIp2FJ5gUp4OnNlPIY7LaOHQAtguZT9uViCi9oOkn51
+X-Proofpoint-GUID: g0u3TP04nx5MUbi-RkDZUgBIzHeedmS7
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA3OCBTYWx0ZWRfX//8GuNWaUFDo
+ +HHU+lKBHKgbXF0a3gJNU0uJy3SS2f1S6DKUisJeMMP91sPJ/4PE8g5azIclbPVKG0GWRGIDQlb
+ lUFFBR8Sj0IcpUwg16mBtH5wMYqal6/g4UEDOA9KQT9kk90LbEPP2srGIcOtZ6JqQcU/AWxfhN7
+ C4Vdb7U/vbV0EE/gRgKUivYFvzKKRgsA0ZRNp2+6bhjhIKQ6L1PK7fFP9lkLy9FzNe957E9AYp4
+ N755HJbERQXHf2DDV96JG/bTXGG91S3ktULdf2KMfEBc+oCqDtspk70L4u1RD0YSV/+ir+OiPxF
+ mXGNphu5KS4FDZ4r/GrTmuFDAZ2Sma6rd+YV8jj/lKupsGiwhLZrdKM+H3TvTYuWuQH69/CCmAN
+ X41WAL5QccwJAg3qoa/T1543Zetb/oQSIZhsYNBoQf0d5kgPhUnMuoB6yj3PzkfdbZpumafeq4f
+ AAtExd4q/zAYqldpNOw==
+X-Proofpoint-ORIG-GUID: g0u3TP04nx5MUbi-RkDZUgBIzHeedmS7
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_05,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 phishscore=0 bulkscore=0 impostorscore=0
+ suspectscore=0 clxscore=1015 malwarescore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290078
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+The AXI ADA4355 IP core [1] provides the HDL interface to the ADA4355 and
+similar designs. It differs from the generic AXI ADC core by including an
+extra register to report data synchronization errors.
 
-Critical: 0 · High: 0 · Medium: 1 (2) · Low: 1
+Document a compatible string for the AXI ADA4355 IP core.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Link: https://analogdevicesinc.github.io/hdl/library/axi_ada4355/index.html [1]
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Marcelo Schmitt <marcelo.schmitt@analog.com>
+---
+No changes in v4.
 
-- [Medium] netlink: unconditional skb_clone() drops fast path and adds
-  OOM overruns
-- [Low] After this patch, do_one_broadcast() and
-  netlink_broadcast_filtered() in net/netlink/af_netlink.c disagree…
+ Documentation/devicetree/bindings/iio/adc/adi,axi-adc.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but the patch
-  makes it easier to hit.
-- [Medium] This problem wasn't introduced by this patch, but the retry
-  loop in netlink_unicast() (net/netlink/af_netlink.c, lines 1361-1381)…
-
---
-
-netlink: don't let a socket filter trim broadcasts for other listeners
-
-This patch makes do_one_broadcast() give each multicast listener its own
-clone of the skb, and free that clone after a failed delivery instead of
-reusing it for the next listener. This stops a trimming socket filter on one
-listener from truncating the message seen by the others.
-
-> diff --git a/net/netlink/af_netlink.c b/net/netlink/af_netlink.c
-> index ee573ba6396dc..ad270651d61e9 100644
-> --- a/net/netlink/af_netlink.c
-> +++ b/net/netlink/af_netlink.c
-> @@ -1476,18 +1476,9 @@ static void do_one_broadcast(struct sock *sk,
->  	}
->  
->  	sock_hold(sk);
-> -	if (p->skb2 == NULL) {
-> -		if (skb_shared(p->skb)) {
-> -			p->skb2 = skb_clone(p->skb, p->allocation);
-> -		} else {
-> -			p->skb2 = skb_get(p->skb);
-> -			/*
-> -			 * skb ownership may have been set when
-> -			 * delivered to a previous socket.
-> -			 */
-> -			skb_orphan(p->skb2);
-> -		}
-> -	}
-> +	/* sk_filter() may trim the skb, other sockets must not see that. */
-> +	if (p->skb2 == NULL)
-> +		p->skb2 = skb_clone(p->skb, p->allocation);
->  	if (p->skb2 == NULL) {
->  		netlink_overrun(sk);
->  		/* Clone failed. Notify ALL listeners. */
-
-[Severity: Medium]
-Does every listener need its own clone here, even when nothing can trim
-the skb?
-
-Before this patch, an unshared p->skb was handed to the first listener
-with skb_get(), with no allocation and no way to fail. Now
-do_one_broadcast() calls skb_clone() for every matching listener.
-sk_filter_trim_cap() only calls pskb_trim() when sk->sk_filter is set,
-so listeners without a filter pay for the clone without needing it.
-
-This affects some fairly hot atomic senders that often have a single
-listener, such as ctnetlink_conntrack_event() and
-psample_sample_packet(), both using GFP_ATOMIC. Besides the extra slab
-alloc and free per message, delivery to that listener can now fail under
-memory pressure where it previously needed no clone.
-
-The clone also happens before p->tx_filter() runs. The cn_proc
-send_msg() path broadcasts with GFP_NOWAIT and cn_filter() on process
-events such as fork, exec and exit. Each listener that cn_filter()
-rejects now costs a skb_clone() and kfree_skb() pair. If the clone fails
-for a listener that would have been rejected anyway, p->failure is set
-and all remaining listeners get an overrun instead of the message.
-
-The unconditional kfree_skb() after a failed netlink_broadcast_deliver()
-adds to this. With K congested listeners ahead of a healthy one, the old
-code needed at most one clone for all of them. Now it needs K + 1 clones
-and K frees, all inside netlink_lock_table(). Unprivileged users can
-join groups like RTNLGRP_LINK, so they can increase that work by opening
-more sockets and not reading from them.
-
-Could p->tx_filter() run on p->skb before the clone, and could skb2 be
-kept for the next listener when sk_filter() left its length unchanged?
-
-For the unshared case, would it be reasonable to keep the skb_get() path
-for sockets with no filter attached? A plain check of sk->sk_filter
-before sk_filter() looks racy against a concurrent SO_ATTACH_FILTER, so
-that would need some care. If the simpler unconditional clone is
-preferred for stable, could the changelog mention the added cost and the
-new failure point?
-
-[Severity: Medium]
-This is a pre-existing issue, but the patch makes it easier to hit: can a
-failed skb_clone() in do_one_broadcast() hide a lost message from the sender?
-
-When the clone fails, p->failure is set for the whole broadcast, but
-p->delivery_failure is set only if this particular socket has
-NETLINK_BROADCAST_ERROR:
-
-net/netlink/af_netlink.c:do_one_broadcast() {
-    ...
-		p->failure = 1;
-		if (nlk_test_bit(BROADCAST_SEND_ERROR, sk))
-			p->delivery_failure = 1;
-		goto out;
-    ...
-}
-
-Every later listener then takes the early return, which never tests
-BROADCAST_SEND_ERROR:
-
-	if (p->failure) {
-		netlink_overrun(sk);
-		return;
-	}
-
-If the listener whose clone failed lacks the flag and a later listener has
-it, netlink_broadcast_filtered() returns -ESRCH or 0 instead of -ENOBUFS.
-nlmsg_notify() also converts -ESRCH to 0.
-
-One affected sender is ctnetlink_conntrack_event() in
-net/netfilter/nf_conntrack_netlink.c. It broadcasts with GFP_ATOMIC and only
-reports a failure for redelivery on these errors:
-
-	if (err == -ENOBUFS || err == -EAGAIN)
-		return -ENOBUFS;
-
-so the event would not be retried. If the later listener also has
-NETLINK_NO_ENOBUFS set, netlink_overrun() doesn't set sk_err for it either.
-
-Before this patch, the first listener of an unshared skb got the original
-through skb_get() with no allocation. Now that delivery depends on
-skb_clone() too, so p->failure can be set one listener earlier.
-
-Would it make sense to set p->delivery_failure in the early return branch
-when the socket has BROADCAST_SEND_ERROR?
-
-> @@ -1523,11 +1514,12 @@ static void do_one_broadcast(struct sock *sk,
->  		netlink_overrun(sk);
->  		if (nlk_test_bit(BROADCAST_SEND_ERROR, sk))
->  			p->delivery_failure = 1;
-> +		kfree_skb(p->skb2);
->  	} else {
->  		p->congested |= val;
->  		p->delivered = 1;
-> -		p->skb2 = NULL;
->  	}
-> +	p->skb2 = NULL;
-
-[Severity: Low]
-This isn't a functional bug, but is there still a reason to keep skb2 in
-struct netlink_broadcast_data?
-
-With this reset, every path through do_one_broadcast() leaves p->skb2 NULL,
-so no skb is carried to the next listener or back to the caller. Some parts
-of the old reuse scheme remain in net/netlink/af_netlink.c.
-
-The check before the clone in do_one_broadcast() is always true:
-
-	if (p->skb2 == NULL)
-		p->skb2 = skb_clone(p->skb, p->allocation);
-
-The two frees in netlink_broadcast_filtered() only ever receive NULL:
-
-	if (info.delivery_failure) {
-		kfree_skb(info.skb2);
-		return -ENOBUFS;
-	}
-	consume_skb(info.skb2);
-
-Could skb2 become a local variable in do_one_broadcast() with an
-unconditional clone, dropping the struct member and the two trailing frees?
-
->  out:
->  	sock_put(sk);
->  }
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can netlink_unicast() in
-net/netlink/af_netlink.c run into a similar trimming problem when it retries?
-
-The retry label sits above both the portid lookup and sk_filter():
-
-net/netlink/af_netlink.c:netlink_unicast() {
-    ...
-retry:
-	sk = netlink_getsockbyportid(ssk, portid);
-    ...
-	if (sk_filter(sk, skb)) {
-		err = skb->len;
-		kfree_skb(skb);
-		sock_put(sk);
-		return err;
-	}
-
-	err = netlink_attachskb(sk, skb, &timeo, ssk);
-	if (err == 1)
-		goto retry;
-    ...
-}
-
-sk_filter_trim_cap() in net/core/filter.c calls pskb_trim() on the skb in
-place. If the sender is blocking and the receiver is over its receive buffer
-limit or congested, netlink_attachskb() sleeps, drops the socket reference
-and returns 1. The next pass then filters the already shortened skb.
-
-If the lookup finds the same socket, a filter that reads beyond the length it
-returned can reject the message on the second pass. The sender still gets
-skb->len back as a positive return value.
-
-If another socket has bound the same portid in the meantime, it receives a
-message cut to the previous socket's filter length, while nlmsg_len still
-holds the original size.
-
-Would filtering a clone on each attempt, or otherwise keeping the untrimmed
-skb across retries, avoid this?
-
+diff --git a/Documentation/devicetree/bindings/iio/adc/adi,axi-adc.yaml b/Documentation/devicetree/bindings/iio/adc/adi,axi-adc.yaml
+index e91e421a3d6b..fe0f526b0ee2 100644
+--- a/Documentation/devicetree/bindings/iio/adc/adi,axi-adc.yaml
++++ b/Documentation/devicetree/bindings/iio/adc/adi,axi-adc.yaml
+@@ -38,6 +38,7 @@ properties:
+       - adi,axi-ad408x
+       - adi,axi-ad7606x
+       - adi,axi-ad485x
++      - adi,axi-ada4355
+ 
+   reg:
+     maxItems: 1
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225193259.969893-1-malhyuk97%40gmail.com
+2.47.3
+
