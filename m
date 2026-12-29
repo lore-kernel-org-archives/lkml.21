@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798576342;
-	b=l6KOow9PZCmVh0YV6IcWIhwrMQ4Mpjf1W8yDcModCOSKHpO1ZXMLEgY01AYfQIaKp8Qm
-	 KVvBpWz74/T8NIC6DNr9VM7wxBm8swYz/2xeaMOU11RrCJs3SUIIE4gIM3oPhA6x+Bmro
-	 ykflczDtKePrVXzJzGAxrYVjLqw8hWebsTcTzoCRjI01rtfwYe7THMkyRfX+SErGc7S+x
-	 U9lDX7dM935oLVoJS5lD1upvqpkfE0n1SOIJhZZ9c5mlkwhurQ9Jh30UxwINvUzcKIpn3
-	 IYycuMruW2PZ2Zf1Er5dyscLX/xnwlVp5kW7FFYfi1SOLf/jfs1nidFdagBziBg2lRA==
+	t=1798576362;
+	b=KcLBITIBclnYWV0CkAVajQpLpB70JV+cNbrUgWDXQZRoNpd08kZw1WfznyRC7g5n+fhK
+	 w5d7b/rjbJew0PuUor3pT43MtD54tMJYcL8wSlrAc8tJL7/xpnSXQ9rPylV4QPn/lO6mN
+	 nGqoN8GvUHkvB/sIgq38R4hRZhhOzggSu2GFE2s8cKK4szQOgoLszfNwFoJCiZleEee9N
+	 2cfWbaNXdsAmcfpl70Yiruw7qxX3yzLHxjQ/msjW3U2kO4r7mlh5pdiAv6tFWKaOkymhq
+	 9H7DtfHoCueSRs/sev++BNROTpAYr5c4IF5OYSllmfe2o66RiNY4b166jO0V/DfkU8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798576342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798576362;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=csLWE5KxFOW9zjh+v8V2x4Upr9q49Jkii6Z6iGKasDo=;
-	b=wbldbZfXbsarNiiwL//KmP0Bmf+l+u8Mu65lNz7ccZMHf4tevLCwrBBtUNWwn3IoWwIp
-	 KWAyCsJe9CpdZk/ARl1IbImX7z+q+flHr2fN8XshCvFtee8/+26tzjkWlM4pl/UrwCZof
-	 lsKbBhFnWTs2hw7mp9UsgD05gsfl30qegZPI4FXctG+x4Jk4PMBrx9jzBBq8broLyFlwM
-	 ekN0YWvfyLhPRVBTgLqnAVgyNv54DOAHLlgoCaoa1pVtZQzJnvozYY/6PnX1lgQCgVmZt
-	 /4/R9wji4mbldVNCpC11EnkIIhV0fWOapB9JhDR4DAwIbSZ+J5KbAUI7Yu1Wo2s+LsQ==
+	bh=mj4T3m9N+w+eylbajq4wxU9XOF+fSjm3TA09w21Vk8Y=;
+	b=C7SBt/TB0v2YVMNS6kch4AYZnHqHLgV+eoc1NSGXcLNTmPng2zlmBtcwWrH8p77M5h4g
+	 zcdcg3HAt1Td6Qvh5pvYHsS78XMq8t6iTOUKpiYSFXovmJibabOSEr2S7bBu7hq3BUoio
+	 CtJA4xI/JFJBSt3zlYK48bKHQT+jfC0mJp/TpwLyDy+uXA/j23TxVcUXc2DYA6400ckzI
+	 R8O8xv7RyL72E2sCnN3M67uuu3c+fBJQtevMCQiwxj3xXgzJhxU/p0OeFl9zBSMxl7T2P
+	 jpRCiIBkCelpNZec83jO90MMBuNqJotfy3keAAn52yM8L83iv4sGq7o/iN2Q5nvOgLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=jdEuS2tQ;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AD42B606A31F;
-	Tue, 29 Dec 2026 20:32:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD42B606A31F
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b="U/inTfgS";
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7B2DC606A31F;
+	Tue, 29 Dec 2026 20:32:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B2DC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=jdEuS2tQ
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=U/inTfgS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=csLWE
-	5KxFOW9zjh+v8V2x4Upr9q49Jkii6Z6iGKasDo=; b=jdEuS2tQqrFDj3trxKyPB
-	4+xMq3g1e4wZzAwW7jTq+kXuNG7EFqfiWfZ8MIq/cfWXWdPDPdrl2/dfpeOMZz/Y
-	GEWE2QUsyONlWdOAefeJtyrmZJIzpCCW2IkmQSaVmaUQjODxHK5HKO/pAqFE92b8
-	Uq/nAMgLO1zO+RgZKdaGqI=
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=mj4T3
+	m9N+w+eylbajq4wxU9XOF+fSjm3TA09w21Vk8Y=; b=U/inTfgS44mXn+4/LVN4p
+	B+zEnPlLcq9nFSvlsSdtdaJ78LOd2dYOeI1YeXwnbXT/kiH/CRUErdeCIALKI2GS
+	CN4jrHUkWUJtcB//Jyv19ON2siAy2mNamiuvNR4IeCjDlrBdS6qBJjizmbzvPCz4
+	gNauGowroPTptzbFcjEH3g=
 Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web1 (Coremail) with UTF8SMTPA id yAQGZQBn7bjSGDRrjzdYAA--.44643S2;
-	Wed, 30 Dec 2026 04:32:19 +0800 (CST)
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQAXnLfeGDRrwzdYAA--.44809S2;
+	Wed, 30 Dec 2026 04:32:31 +0800 (CST)
 From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Vinod Koul <vkoul@kernel.org>
-Cc: Dave Jiang <dave.jiang@intel.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Fenghua Yu <fenghua.yu@intel.com>,
-	dmaengine@vger.kernel.org,
+To: Michael Chan <michael.chan@broadcom.com>,
+	Pavan Chebbi <pavan.chebbi@broadcom.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Kalesh AP <kalesh-anakkur.purayil@broadcom.com>,
+	Selvin Thyparampil Xavier <selvin.xavier@broadcom.com>,
+	Vikas Gupta <vikas.gupta@broadcom.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] dmaengine: idxd: avoid device_lock deadlock in idxd_device_flr()
-Date: Wed, 30 Dec 2026 04:32:17 +0800
-Message-ID: <20261229203217.96097-1-wang-p23@mails.tsinghua.edu.cn>
+Subject: [PATCH net] bnxt_en: avoid en_dev_lock and bnxt_re_mutex deadlock in ULP stop/start
+Date: Wed, 30 Dec 2026 04:32:29 +0800
+Message-ID: <20261229203229.96133-1-wang-p23@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -62,226 +69,174 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQBn7bjSGDRrjzdYAA--.44643S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxKr17WrWkWF1DXFyfWr17KFg_yoW3CFyfpr
-	43JFyYyrWxXrWagw4qqFWUCF13Cw4vk3y5G348J34IkayrAF9Yq3Z5tF1UtF4rGrZ3CFWY
-	qFy5tFW8uFWYyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+X-CM-TRANSID:yAQGZQAXnLfeGDRrwzdYAA--.44809S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3Xr48WFyUKFW3XrykWFWUtwb_yoW7ZFW8pa
+	yaqFW5KrW3tr4UXw4Dtr1xuF15Ww109w48Cr93JF98uay5ZryIvrykta9rGrWktr97AFWD
+	Kr4jqFW8CFyUWF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
 	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
 	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
 	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6F1l42xK82IYc2Ij64vIr41l4I8I3I
-	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
-	GVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
-	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0
-	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJbIYCTnIWIevJa73UjIFyTuYvjxUyGXdDUUUU
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQYQCWszurdG6gABsm
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r
+	17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6F
+	1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWU
+	JVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7V
+	AKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42
+	IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUyKFCUUUUU
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQYQCWszurdG6gACsl
 
-When an IDXD device halts and requests a Function Level Reset
-(IDXD_DEVICE_RESET_FLR), idxd_halt() queues idxd_device_flr() onto
-idxd->wq. idxd_device_flr() calls pci_reset_function(), which acquires
-device_lock(&pdev->dev) (and device_lock(&bridge->dev) when a parent
-bus reset may be used).
+bnxt_ulp_stop() and bnxt_ulp_start() hold edev->en_dev_lock across the
+auxiliary driver's .suspend() and .resume() callbacks (bnxt_re_suspend()
+and bnxt_re_resume()), which acquire bnxt_re_mutex and rtnl_lock.
 
-Concurrently, PCI driver unbind/removal (idxd_remove() ->
-idxd_shutdown()), failed probe cleanup, and system shutdown
-(idxd_shutdown()) run with device_lock(&pdev->dev) already held by the
-driver core and flush or destroy idxd->wq. If idxd_device_flr() is
-pending or running, flush_workqueue(idxd->wq) in idxd_shutdown() waits
-forever for idxd_device_flr() while pci_reset_function() blocks forever
-on device_lock(&pdev->dev).
+However, bnxt_re_probe() and bnxt_re_remove() run under
+device_lock(&adev->dev), acquire bnxt_re_mutex, and call
+bnxt_register_dev() / bnxt_unregister_dev(), which acquire
+netdev_lock(dev) and edev->en_dev_lock. Likewise, bnxt_aux_devices_del()
+establishes the hierarchy:
 
-Move FLR handling onto a dedicated delayed_work (idxd->flr_work) and
-use a non-blocking idxd_try_reset_function() helper that mirrors
-pci_reset_function()'s upstream bridge and device trylock ordering. Mark
-IDXD_FLAG_SHUTTING_DOWN and synchronously cancel idxd->flr_work during
-idxd_shutdown() and idxd_cleanup() so teardown aborts cleanly without
-deadlocking or logging a spurious FLR failure, while transient lock or
-config-access contention (-EAGAIN) during normal runtime reschedules
-idxd->flr_work after 10 ms so FLR completes once contention clears.
+  bp->auxdev_lock -> device_lock(&adev->dev) -> bnxt_re_mutex ->
+  netdev_lock(dev) -> edev->en_dev_lock
 
-A static concurrency/deadlock analysis tool flagged this workqueue flush
-and device_lock cycle between idxd_shutdown() and idxd_device_flr(), and
-we manually reviewed drivers/dma/idxd/init.c, drivers/dma/idxd/irq.c,
-and drivers/dma/idxd/idxd.h. This issue has not been observed
-organically on physical IDXD hardware or production workloads; it was
-reproduced in a 5-vCPU SMP QEMU VM (CONFIG_PROVE_LOCKING=y) using an
-out-of-tree kernel test module that queues idxd_device_flr() on idxd->wq
-concurrently with idxd_shutdown() under device_lock(&pdev->dev), hanging
-both the workqueue worker and idxd_shutdown() beyond the 4.5 s watchdog.
+Holding edev->en_dev_lock while calling adrv->suspend() or
+adrv->resume() inverts edev->en_dev_lock against bnxt_re_mutex (and
+rtnl_lock / netdev_lock), causing an AB-BA deadlock when firmware reset,
+PM suspend/resume, or devlink reload races with bnxt_re probe or
+removal. Reading adev->dev.driver without device_lock(&adev->dev) also
+races with driver unbind.
 
-Not tested on real Intel IDXD hardware (and idxd kselftests were not run
-without physical DSA/IAA hardware); tested with W=1 and sparse (C=1)
-builds, checkpatch.pl --strict, and 5-vCPU SMP QEMU
-(CONFIG_PROVE_LOCKING=y) concurrency regression runs on an emulated
-FLR-capable PCIe device verifying both successful FLR completion (rc=0)
-after transient device_lock() contention and clean shutdown cancellation.
+Acquire device_lock(&adev->dev) under bp->auxdev_lock, update edev state
+under edev->en_dev_lock, release edev->en_dev_lock before invoking
+adrv->suspend() or adrv->resume(), and clear BNXT_EN_FLAG_ULP_STOPPED
+under edev->en_dev_lock after adrv->resume() completes.
 
-Fixes: 98d187a98903 ("dmaengine: idxd: Enable Function Level Reset (FLR) for halt")
+A static concurrency/deadlock analysis tool flagged the lock order
+inversion between edev->en_dev_lock and bnxt_re_mutex, and we manually
+reviewed drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c and
+drivers/infiniband/hw/bnxt_re/main.c. This issue has not been observed
+organically on physical Broadcom NIC hardware or production workloads;
+it was reproduced in a 5-vCPU SMP QEMU VM (CONFIG_PROVE_LOCKING=y) using
+an out-of-tree kernel test module with a kprobe delay on
+bnxt_re_suspend() concurrently with bnxt_re_probe(), triggering a
+lockdep circular locking dependency warning between &edev->en_dev_lock
+and &bnxt_re_mutex and blocking both tasks.
+
+Not tested on real Broadcom bnxt hardware (and hardware kselftests or
+full hardware RoCE MSI-X registration were not run without physical
+NIC/RoCE hardware); tested with W=1 and sparse (C=1) builds,
+checkpatch.pl --strict, and 5-vCPU SMP QEMU (CONFIG_PROVE_LOCKING=y)
+concurrency regression runs exercising bnxt_ulp_stop() vs bnxt_re_probe()
+and bnxt_ulp_start() state transitions with a mock auxiliary resume
+callback without deadlock or lockdep warnings.
+
+Fixes: de21ec442d41 ("bnxt_en: Add a mutex to synchronize ULP operations")
 Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
 ---
- drivers/dma/idxd/idxd.h |  3 ++
- drivers/dma/idxd/init.c |  5 ++++
- drivers/dma/idxd/irq.c  | 62 +++++++++++++++++++++++++++++++++++++----
- 3 files changed, 64 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c | 39 ++++++++++++++-----
+ 1 file changed, 30 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/dma/idxd/idxd.h b/drivers/dma/idxd/idxd.h
-index ce78b9a7c641..46f6fa041159 100644
---- a/drivers/dma/idxd/idxd.h
-+++ b/drivers/dma/idxd/idxd.h
-@@ -269,6 +269,7 @@ enum idxd_device_flag {
- 	IDXD_FLAG_CMD_RUNNING,
- 	IDXD_FLAG_PASID_ENABLED,
- 	IDXD_FLAG_USER_PASID_ENABLED,
-+	IDXD_FLAG_SHUTTING_DOWN,
- };
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c b/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c
+index 735dafbd4a0c..cefbca06264c 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_ulp.c
+@@ -294,30 +294,35 @@ void bnxt_ulp_stop(struct bnxt *bp)
  
- struct idxd_dma_dev {
-@@ -366,6 +367,7 @@ struct idxd_device {
- 	struct idxd_dma_dev *idxd_dma;
- 	struct workqueue_struct *wq;
- 	struct work_struct work;
-+	struct delayed_work flr_work;
+ 		aux_priv = bp->aux_priv[i];
+ 		edev = bp->edev[i];
+-		mutex_lock(&edev->en_dev_lock);
+ 		if (i == BNXT_AUXDEV_FWCTL) {
++			mutex_lock(&edev->en_dev_lock);
+ 			edev->flags |= BNXT_EN_FLAG_ULP_STOPPED;
+ 			mutex_unlock(&edev->en_dev_lock);
+ 			continue;
+ 		}
++
++		adev = &aux_priv->aux_dev;
++		device_lock(&adev->dev);
++		mutex_lock(&edev->en_dev_lock);
+ 		if (!bnxt_ulp_registered(edev) ||
+ 		    (edev->flags & BNXT_EN_FLAG_ULP_STOPPED)) {
+ 			mutex_unlock(&edev->en_dev_lock);
++			device_unlock(&adev->dev);
+ 			continue;
+ 		}
  
- 	struct idxd_pmu *idxd_pmu;
+ 		edev->flags |= BNXT_EN_FLAG_ULP_STOPPED;
++		edev->en_state = bp->state;
++		mutex_unlock(&edev->en_dev_lock);
  
-@@ -762,6 +764,7 @@ int idxd_load_iaa_device_defaults(struct idxd_device *idxd);
+-		adev = &aux_priv->aux_dev;
+ 		if (adev->dev.driver) {
+ 			const struct auxiliary_driver *adrv;
+ 			pm_message_t pm = {};
  
- /* device interrupt control */
- irqreturn_t idxd_misc_thread(int vec, void *data);
-+void idxd_device_flr(struct work_struct *work);
- irqreturn_t idxd_wq_thread(int irq, void *data);
- void idxd_mask_error_interrupts(struct idxd_device *idxd);
- void idxd_unmask_error_interrupts(struct idxd_device *idxd);
-diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
-index 4b827a329756..6edba57fe7d1 100644
---- a/drivers/dma/idxd/init.c
-+++ b/drivers/dma/idxd/init.c
-@@ -619,6 +619,7 @@ static struct idxd_device *idxd_alloc(struct pci_dev *pdev, struct idxd_driver_d
- 
- 	spin_lock_init(&idxd->dev_lock);
- 	spin_lock_init(&idxd->cmd_lock);
-+	INIT_DELAYED_WORK(&idxd->flr_work, idxd_device_flr);
- 
- 	return idxd;
- 
-@@ -753,8 +754,10 @@ static int idxd_probe(struct idxd_device *idxd)
- 
- static void idxd_cleanup(struct idxd_device *idxd)
- {
-+	set_bit(IDXD_FLAG_SHUTTING_DOWN, &idxd->flags);
- 	perfmon_pmu_remove(idxd);
- 	idxd_cleanup_interrupts(idxd);
-+	cancel_delayed_work_sync(&idxd->flr_work);
- 	idxd_cleanup_internals(idxd);
- 	if (device_pasid_enabled(idxd))
- 		idxd_disable_system_pasid(idxd);
-@@ -1253,6 +1256,7 @@ static void idxd_shutdown(struct pci_dev *pdev)
- 	struct idxd_irq_entry *irq_entry;
- 	int rc;
- 
-+	set_bit(IDXD_FLAG_SHUTTING_DOWN, &idxd->flags);
- 	rc = idxd_device_disable(idxd);
- 	if (rc)
- 		dev_err(&pdev->dev, "Disabling device failed\n");
-@@ -1260,6 +1264,7 @@ static void idxd_shutdown(struct pci_dev *pdev)
- 	irq_entry = &idxd->ie;
- 	synchronize_irq(irq_entry->vector);
- 	idxd_mask_error_interrupts(idxd);
-+	cancel_delayed_work_sync(&idxd->flr_work);
- 	flush_workqueue(idxd->wq);
+ 			adrv = to_auxiliary_drv(adev->dev.driver);
+-			edev->en_state = bp->state;
+ 			adrv->suspend(adev, pm);
+ 		}
+-		mutex_unlock(&edev->en_dev_lock);
++		device_unlock(&adev->dev);
+ 	}
+ 	mutex_unlock(&bp->auxdev_lock);
  }
+@@ -337,33 +342,49 @@ void bnxt_ulp_start(struct bnxt *bp)
  
-diff --git a/drivers/dma/idxd/irq.c b/drivers/dma/idxd/irq.c
-index 6a25e1fd0e62..23f6122a2d42 100644
---- a/drivers/dma/idxd/irq.c
-+++ b/drivers/dma/idxd/irq.c
-@@ -383,16 +383,66 @@ static void process_evl_entries(struct idxd_device *idxd)
- 	mutex_unlock(&evl->lock);
+ 		aux_priv = bp->aux_priv[i];
+ 		edev = bp->edev[i];
++		if (i == BNXT_AUXDEV_FWCTL) {
++			mutex_lock(&edev->en_dev_lock);
++			edev->flags &= ~BNXT_EN_FLAG_ULP_STOPPED;
++			mutex_unlock(&edev->en_dev_lock);
++			continue;
++		}
++
++		adev = &aux_priv->aux_dev;
++		device_lock(&adev->dev);
+ 		mutex_lock(&edev->en_dev_lock);
+-		if (i == BNXT_AUXDEV_FWCTL || !bnxt_ulp_registered(edev) ||
++		if (!bnxt_ulp_registered(edev) ||
+ 		    !(edev->flags & BNXT_EN_FLAG_ULP_STOPPED)) {
+-			goto clear_flag_continue;
++			edev->flags &= ~BNXT_EN_FLAG_ULP_STOPPED;
++			mutex_unlock(&edev->en_dev_lock);
++			device_unlock(&adev->dev);
++			continue;
+ 		}
+ 
+ 		if (edev->ulp_tbl->msix_requested &&
+ 		    bnxt_fill_msix_vecs(bp, edev->msix_entries)) {
+ 			/* Stay stopped if there are no vectors */
+ 			mutex_unlock(&edev->en_dev_lock);
++			device_unlock(&adev->dev);
+ 			netdev_warn(bp->dev,
+ 				    "No IRQ vectors available for auxiliary device type %d during ULP start.\n",
+ 				    i);
+ 			continue;
+ 		}
+ 
+-		adev = &aux_priv->aux_dev;
++		edev->en_state = bp->state;
++		mutex_unlock(&edev->en_dev_lock);
++
+ 		if (adev->dev.driver) {
+ 			const struct auxiliary_driver *adrv;
+ 
+ 			adrv = to_auxiliary_drv(adev->dev.driver);
+-			edev->en_state = bp->state;
+ 			adrv->resume(adev);
+ 		}
+-clear_flag_continue:
++
++		mutex_lock(&edev->en_dev_lock);
+ 		edev->flags &= ~BNXT_EN_FLAG_ULP_STOPPED;
+ 		mutex_unlock(&edev->en_dev_lock);
++		device_unlock(&adev->dev);
+ 	}
+ 	mutex_unlock(&bp->auxdev_lock);
  }
- 
--static void idxd_device_flr(struct work_struct *work)
-+#define IDXD_FLR_RETRY_DELAY msecs_to_jiffies(10)
-+
-+static int idxd_try_reset_function(struct pci_dev *pdev)
- {
--	struct idxd_device *idxd = container_of(work, struct idxd_device, work);
-+	struct pci_dev *bridge;
-+	int rc;
-+
-+	bridge = (!(pdev->dev_flags & PCI_DEV_FLAGS_NO_BUS_RESET) &&
-+		  !pdev->is_virtfn) ? pci_upstream_bridge(pdev) : NULL;
-+	if (!bridge)
-+		return pci_try_reset_function(pdev);
-+
-+	if (!device_trylock(&bridge->dev))
-+		return -EAGAIN;
-+	if (!device_trylock(&pdev->dev)) {
-+		device_unlock(&bridge->dev);
-+		return -EAGAIN;
-+	}
-+	if (!pci_cfg_access_trylock(bridge)) {
-+		device_unlock(&pdev->dev);
-+		device_unlock(&bridge->dev);
-+		return -EAGAIN;
-+	}
-+	if (!pci_cfg_access_trylock(pdev)) {
-+		pci_cfg_access_unlock(bridge);
-+		device_unlock(&pdev->dev);
-+		device_unlock(&bridge->dev);
-+		return -EAGAIN;
-+	}
-+
-+	rc = pci_reset_function_locked(pdev);
-+
-+	pci_cfg_access_unlock(pdev);
-+	pci_cfg_access_unlock(bridge);
-+	device_unlock(&pdev->dev);
-+	device_unlock(&bridge->dev);
-+	return rc;
-+}
-+
-+void idxd_device_flr(struct work_struct *work)
-+{
-+	struct idxd_device *idxd = container_of(work, struct idxd_device,
-+						flr_work.work);
- 	int rc;
- 
-+	if (test_bit(IDXD_FLAG_SHUTTING_DOWN, &idxd->flags))
-+		return;
-+
- 	/*
- 	 * IDXD device requires a Function Level Reset (FLR).
--	 * pci_reset_function() will reset the device with FLR.
-+	 * Use idxd_try_reset_function() so teardown holding device_lock() does
-+	 * not deadlock while transient runtime contention retries the FLR.
- 	 */
--	rc = pci_reset_function(idxd->pdev);
-+	rc = idxd_try_reset_function(idxd->pdev);
-+	if (rc == -EAGAIN) {
-+		if (!test_bit(IDXD_FLAG_SHUTTING_DOWN, &idxd->flags))
-+			queue_delayed_work(idxd->wq, &idxd->flr_work,
-+					   IDXD_FLR_RETRY_DELAY);
-+		return;
-+	}
- 	if (rc)
- 		dev_err(&idxd->pdev->dev, "FLR failed\n");
- }
-@@ -433,8 +483,8 @@ static irqreturn_t idxd_halt(struct idxd_device *idxd)
- 			idxd_wqs_flush_descs(idxd);
- 			dev_dbg(&idxd->pdev->dev,
- 				"idxd halted, doing FLR. After FLR, configs are restored\n");
--			INIT_WORK(&idxd->work, idxd_device_flr);
--			queue_work(idxd->wq, &idxd->work);
-+			if (!test_bit(IDXD_FLAG_SHUTTING_DOWN, &idxd->flags))
-+				queue_delayed_work(idxd->wq, &idxd->flr_work, 0);
- 
- 		} else {
- 			idxd->state = IDXD_DEV_HALTED;
 -- 
 2.25.1
 
