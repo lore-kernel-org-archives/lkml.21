@@ -1,102 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798516247;
-	b=vPn4CIjZJDTwTM4Ft3d/gwsEk7LYJEanNnXpDFvdVX2KtqJHfQ8WS/CVO4ByYnW5XDgR
-	 u3CYBLNeiBtq3JmGvmEAGvBJ4Z87P9SF6z9oV7mcxcvFDUPaYDUEKJjBf2K3/8HjcJYN0
-	 tJXNpefR8SBH+681pPzktoFVt9E81gaEYg9VbCqYFNLK1cKx0cik92QuwIM5s0Xe6wG/r
-	 VmpD76rgjcRO/j0oXm6xChP/QyWpegkZyu/ETDr//4uPYUPqcfJ557oGEqLdDOZdhF4AT
-	 i/T80Hdq1s6GBtk7lSXT8LVOVn8QcSSFCLVUgISUZRIAJUTfR2aesFYdwJvPyY6IR9A==
+	t=1798516366;
+	b=zeNv9URl1WDWZ1D4ZFEQ/DkDTAtNsbp5ljAvcaeJn70t0ezkrlKh3tjAp4qk6nfOOeC6
+	 CG4FtTryduTI3IfIEVCO6tWSY9l1wr6gCmgrjZi7LgsWLVoBlBPHtDAN1xngiw4yr/6P6
+	 Ve/6bHdiY2jwiI+qED6h8ABIHi+jHC3XeYIcnOyJ+jFyFHPo2dAMhstOIG0CoFefkAg6T
+	 iU/zMcqDGk/5a3O8+jHjzfhxLixnGF6KTEKT71Bs7umLu15+HlOR+2ffwumyMytcft3Y/
+	 w3+q622KXMjthaFqO0iAw4ob9JKNIL2ngFXGj1XmZyjc63ImHkVbE8eZ0FnRX+9eIPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516247;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=2CPqD0z3raWXmnHNEg11aF0aN3CGJWgp2GbKbeBgtKQ=;
-	b=iZcWqYp+Fgy7KrK/tkGL+r0rrbgTG4CvbNLihprEkAwrec+pmOyFofWeDSYCVYeghnou
-	 VyZzyfg0cyPkfDXI+lRFPwdSIh50KeD6gTWJ8SfnbUDNIPdS9HpMoFVwMI3ydHrlxUZFe
-	 X3oo1z0wIAXRMyc+idiYFlPbLAAwnN1oJZ2N/ijD2ls/e/Q/jjljSqjx1AYczSWzsVgF/
-	 59wRleIs5aL7WiFLra3PMdLd4JkanTbZoRxZolhKaNQHx4s1XKb92v1yWd6vEFEwFcIOE
-	 eWR+ZStbwuxF+lXZGP1GobnBR20qUviERmlAMs0coAGb0jOkbZJ94rmz66fs1XSgUuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516366;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=baGvluFCsvEbhNSOtuijOAm/HVBzzN/ANdMlTPUN7nc=;
+	b=EaIjiY5nH0QZSRGORmD+3DyhLs4QRfldrCBecKlN+26XdqWEvJNLq4bZiwpn0Oa8o8hq
+	 sR6QHpjnck3wgiYUGUhBSFUlncNZ4tdOymZhrqPku/+l3W+SpQImaLnf965Pbtc1ZfTCM
+	 45Z7D9XXwFXHM9z41JlO9R9cr7XV1bKgEHLakT9gqk8lUJK7mWU2HEDDoj9tHI3Z8U3tq
+	 +vXpTOIHx+wirP8bHwP21U61GX/QxdGqF22lcQfrph89N35wbnBRLCqPs9wc5hqLVXE65
+	 aw9pacEt7AYNAsbbzqO4YdPS+E1WC0w3hYriVV+P6g/o9FSlLlIxvaYRs3qQZR3aAhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=W32RgOZT;
-	arc=none smtp.remote-ip=209.85.210.225
-Received: from mail-pf1-f225.google.com (mail-pf1-f225.google.com [209.85.210.225])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yIsFSB5y;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14E99606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:50:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14E99606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 315AE606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:52:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 315AE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=W32RgOZT
-Received: by mail-pf1-f225.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so2476142b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:50:46 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798516246; x=1799121046;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=2CPqD0z3raWXmnHNEg11aF0aN3CGJWgp2GbKbeBgtKQ=;
-        b=nwuCDrrimP6pXWDD9ieP8iZHcYPCwaqEW+Tvqiz1Wmn/YpzVnOU+l8mW2Pk8OL2But
-         7x5QzHF/6aM7k5XGgw6ZYzKkSapz+7VG+JHxEZSWHg6CMOZzfBp7b7deXnUGVQ+qgf83
-         cNEL7Yr53+RsMIVWGbnpFtiPjaNLkF0GYUOn0Rm+ZIkTIuYjENHysXf9okzio3NCcwi+
-         QFm1TuSNE/Ip7M1n/fwB3lCvM1mLim1ZEMEDEBMmkPbvnL1Mpad7ClX7fhvBEIy9ZlI7
-         bF2d4R6QI4mfHRVfdl1Xhm5Zqf5N325gHRudvy8qPPLAG3MRtVEh3AG16pLjKbHfQgky
-         c+qQ==
-X-Forwarded-Encrypted: i=1; AL+hErGDW+ExNRpICoo/2X+EKtWhmKiNeP+gGewdmIl8dy8rNEMDcqiD/0O/eIffiSSdfbYo2j4rPv/uX0XdMRk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqrsrAh8WvlQyOzR6rdzrWF50CPgyiVNNFz/d3s0zBzs8/o4iQ
-	VJCd9w+eDR4nD873A8kgFYBYCCovQn+aF8QJKD0Q5W/126uqTZBFJVppJAzYoZ87fxUGdeajVET
-	/uSfIhMgyVUA/V5QUDCZSBE6oKUWy6yovSOHwF3jo55QI1OK02wCXWR90YfAz04wHb7DMA2TJP1
-	985wI/NPN2kq37Ub0FSVWW18r9ISQAdP/UbFcRQOAyr6xJ/nXGeN+tknnXenHFFRgOcSfigHh0B
-	jovawm2XBYDi4IOmoq/2XU+
-X-Gm-Gg: AZFdTZeS+e4Ox8LwS/8I1QRcM1f6c6FEYur3yPkiIwbrz7fw1Bir3U6HdyYXwLUtEHr
-	mQN3P5jDDKrtUHc4CWfEXNd7rEQ5nPpoB4cvogHQsmQ3q/pbJtY94dg3f84Y1zdqA1I4byF1dQZ
-	LO0sWPWr9rvAI8V0xFYtBQ+nQI8fgmR3Qi35tdFygsDXp9OZ6slHxq66JcSg76Du6JWXuQFT+ZZ
-	HspWolyC0iMKqDNT06EIL+F7ZoATTqneRk4HnWSgBFPpmjj/FHrHCdIkApLFmMVHjWXv2VSBCN1
-	oe5B4l2cGSwMwX7ZOqjTaxobhvU0ziKsB9xUttJCvBoi7y2wOxzaAlKxaE3m6S5lz5fy9T/1FwI
-	KgMffrG5JP0DTDew+yql7Elcrxbkmm6PeJxALULy9EYUMuzREeZI7WHc2YLfZGyVW0QZnVgGEuN
-	MoZ3mG3VcQL9LNCqeoDNmwsFhShvAlbYpHRmyLe4GbHYmyL/Jf7hATTg==
-X-Received: by 2002:a17:90b:2686:b0:3bc:a88a:5b99 with SMTP id 98e67ed59e1d1-3bca88a5ceemr1827647a91.35.1798516246325;
-        Mon, 28 Dec 2026 19:50:46 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9c8beb564sm20819037a91.2.2026.12.28.19.50.45
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 28 Dec 2026 19:50:46 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b608b74904so6079107c88.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:50:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yIsFSB5y
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5690bc00e9so1003953666b.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:52:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798516244; x=1799121044; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798516364; x=1799121164; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2CPqD0z3raWXmnHNEg11aF0aN3CGJWgp2GbKbeBgtKQ=;
-        b=W32RgOZT8Zf5yyGr0ZuEMohE0N+2Nahz3BXf+Q2CXXMDDqPm3xRZ0V2OCzyht/eMv8
-         uIurQr52AZHxeaQgw0IVL941ZsyPqHc4PvrZo7lvJ0KYsBjcysQIt4X92eQpP4xIDAW+
-         yVOCDa01iI3WA6xGVGjI08TvOmsJLS7zwf1IY=
-X-Forwarded-Encrypted: i=1; AL+hErEt4fYn0mGLrScP+GiEfTK6qUI3YDMhV45GZuGSmzzWSILNcI5zyRnug0FuZNlUZpemhSIxx4aKvKobGqY=@vger.kernel.org
-X-Received: by 2002:a05:701a:814d:10b0:1b7:7637:250a with SMTP id a92af1059eb24-1c9b6883f0fmr22258272c88.8.1798516244423;
-        Mon, 28 Dec 2026 19:50:44 -0800 (PST)
-X-Received: by 2002:a05:701a:814d:10b0:1b7:7637:250a with SMTP id a92af1059eb24-1c9b6883f0fmr22258249c88.8.1798516243821;
-        Mon, 28 Dec 2026 19:50:43 -0800 (PST)
-Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm85229367c88.9.2026.12.28.19.50.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 19:50:43 -0800 (PST)
-Message-ID: <b242de95-fa46-4878-8379-f8fd0dde3473@broadcom.com>
-Date: Mon, 28 Dec 2026 19:50:40 -0800
+        bh=baGvluFCsvEbhNSOtuijOAm/HVBzzN/ANdMlTPUN7nc=;
+        b=yIsFSB5yiK09aYDRA2ceSEqHxBWpVBGvyb67UNrJcP5Qq+6sorLuDxw1ghCiNiM1an
+         8QiiWNZL0hAotMHwIcmoZCZcwfN8XGyXOp9BPP8cr02esjblCRMfKGYjKBKOKd2gWKQn
+         sppstzYxez7ekFvsnAsDAv2GSN7XeEFgGd4R5ObuWUN8qXbR5/wKJT905KRQfl3PnAuX
+         8SYW7ZfreH6rj/R4lTTfvKtbeFASYtUu8aLniPveXAwymQ8DHMgZn52WAkI3C8qAk61W
+         bEofNgfiNkSAlqY8GGEFE1dvolglTziiRlm8vLulfOg8qfpdSth0qU15JyqEeAQARoVd
+         XdOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798516364; x=1799121164;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=baGvluFCsvEbhNSOtuijOAm/HVBzzN/ANdMlTPUN7nc=;
+        b=o9+bLnGk3eSwtjd42rex4b0HkN9BnS4MvX5HEJlGn5v95XESEImJIYeBbC5OhJJvh5
+         O9BK2JS3k5wYhCD/blkk58l6MUnopbMTFDnUKsJxT0A8XMz5OW/rXWFPRluDI7Vf6gq2
+         YoPYhj358Tkz9ae0Om4Q4u2aHHWTu5VvmsFsDPZA3xrxRcPGhW8H7YZupuVSoWi5CriR
+         /LCeYaCZzjMZXRa4q7ixMkmSeGi6kZfbTbRDAmxfkCxPJOtRyqcNdqF2+CC6ALARGci2
+         pV3169m/9o2NT7Kx3EJZoUGvPGs7FCbiHR7YTM935OOl5pBBnfoz09VRRWAlHxgWfq5h
+         Sq8Q==
+X-Forwarded-Encrypted: i=1; AL+hErFIuEkVw3oVLG6QxCxAgjNC1vLOtsfU+GFBcrKl0KENVxrFu6/ISDkhKlb7X/AiC40Ny2tDplG1uogjU/I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFutaRF0iTxq1ffkLZdRXnePVceKJ1Njt9kjGGTr7IkeHJDJdNO
+	Vk4IokUfzx9jR+P4L1wfQw9Uv0IBKv78J2PPblOjZwzFVhq1XSzYIu23
+X-Gm-Gg: AZFdTZeIct65gNsmQnyX9J5zcookTG4oD69axI2EP3cyR8y/lYgPgKnmyVDIA/ymOQy
+	t12q5nqSw+3x3XDYv/ML+1G2Sk5lcykdfbG9ic/uyOKIf+hsZc45Ov7wfqH4M68ZeXPMBgbGCt/
+	1r8cFM1F4KkwrJ1DgJ2rEJzCPti2iClzqPFTQzRLGv4b72Dd2Iyj6TMT7EhGh9AcPcAkZhgy5/1
+	zGaYH61ZJ25OQKyEXs5lphP2DwksWcrs3H1mEve8DOtc4OF3SRROiC/TF/Mj0jvgPAJyazMA/lI
+	Rx4yW0wtGbz7FwHwCMzeYBlXzJlZeo/4mf2WO8ZL1ZSNDQC+WjN2x9bJlfJTh+cZcGLxWmScG9/
+	V18CiuMc6LemDuFi/T3pteZqVdGch1f2Rdkfx3Qs4XQMWejxCRm/OfuLjaDqdZVBUkUFTgR+SEd
+	qAYfzbhc7hZEy6ofBGE/QRJtNIUPcTYhOmFLgcBDs0XsbED2eu5E7RZ++a0/AG4UDsjERtpJ0tU
+	wuyClh/qrbXVfBnaDtmQfESimeQwuzZLqETDUj8DhWJzscAfxRjjjYPO1+LuzB34pkbdVFg1z3H
+	Cc6a8hJl9hJlewO065RowooqpJ1bNV4H9VvYOUJpp15scSQmT1IW2h4k4A==
+X-Received: by 2002:a17:907:1ca7:b0:c55:9daa:8e5f with SMTP id a640c23a62f3a-c59ea92e37amr1332446966b.49.1798516364136;
+        Mon, 28 Dec 2026 19:52:44 -0800 (PST)
+Received: from debian13.wyjok.lan ([185.12.23.156])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5ca777sm844758766b.17.2026.12.28.19.52.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 19:52:43 -0800 (PST)
+From: =?UTF-8?q?Mateusz=20Trzesi=C5=84ski?= <matjss3346@gmail.com>
+To: pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu
+Cc: conor@kernel.org,
+	rabenda.cn@gmail.com,
+	alex@ghiti.fr,
+	guoren@kernel.org,
+	qingfang.deng@linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4] riscv: errata: use the T-Head cache operations on the SF21H8898
+Date: Tue, 29 Dec 2026 04:52:37 +0100
+Message-ID: <20261229035237.69657-1-matjss3346@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,79 +102,190 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/5] bcma: support the BCM6362 integrated WLAN
- backplane
-To: Alessio Ferri <alessio.ferri@mythread.it>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Jonas Gorski <jonas.gorski@gmail.com>
-Cc: linux-wireless@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org,
- Conor Dooley <conor.dooley@microchip.com>
-References: <20261227-bcm6362-wlan-v5-0-4c40ce5a2666@mythread.it>
- <20261227191443.6a81f0c8@fedora>
-Content-Language: en-US
-From: Florian Fainelli <florian.fainelli@broadcom.com>
-Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
- xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
- M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
- JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
- PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
- KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
- AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
- IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
- ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
- bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
- Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
- tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
- TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
- zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
- WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
- IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
- U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
- 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
- pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
- MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
- IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
- gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
- obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
- N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
- CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
- C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
- wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
- EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
- fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
- MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
- 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
- 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
-In-Reply-To: <20261227191443.6a81f0c8@fedora>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+The T-Head C908 cores of the Siflower SF21H8898 implement Zicbom, so the
+kernel uses cbo.clean and friends for devices that do not snoop the
+caches. But there the data of a clean can still be on its way to the
+memory after a fence, and even after the write to a device register that
+follows it. The device then reads what was in the memory before.
 
+About one of 120,000 packets sent by all four cores at once left the
+Ethernet port with parts of older packets. In floods of 200-byte UDP
+packets:
 
-On 12/27/2026 10:14 AM, Alessio Ferri wrote:
-> Il giorno Sun, 27 Dec 2026 19:10:04 +0100
-> Alessio Ferri <alessio.ferri@mythread.it> ha scritto:
-> 
->> Changes in v5:
->> - Rebased on v7.5-rc1, no changes in practice
->> - Collected an Acked-by sent in v3 from Conor
->> - Link to v4:
->> https://lore.kernel.org/r/20261104-bcm6362-wlan-v4-0-f001f6d75dc3@mythread.it
->>
-> 
-> Obviously I meant "Rebased on v7.5 pre-rc1", I still cannot travel in
-> time.
+  without the patch                   57 bad packets of 6.9 million
+  th.sync.s before the descriptor      0 of 7.0 million
+  with the patch                       0 of 9.2 million
 
-Thomas, if you are OK with me taking patch #5 as well I can route this 
-through the Broadcom SoC tree(s). Thanks!
+An earlier test with IPsec traffic showed that dma_wmb() or mb() in that
+place do not help.
+
+The cache operations for the older T-Head cores end with th.sync.s. The
+C908 has the same instructions, so use these operations there too. They
+take precedence over the Zicbom ones in the kernel. Also hide Zicbom
+from user space and KVM guests on the cores that need these operations,
+since they would use the same instructions without th.sync.s. This has
+to be known before the ISA extensions are read, so the erratum now needs
+the early boot alternatives.
+
+Han Gao ran the same test on the C908 cores of a Zhihe A210 (mimpid
+0x100d000), without a bad packet in 179 million. The SF21H8898 has an
+early revision of the C908 (C908R0S2). So only do this for the mimpid of
+the SF21H8898.
+
+Suggested-by: Qingfang Deng <qingfang.deng@linux.dev>
+Signed-off-by: Mateusz Trzesiński <matjss3346@gmail.com>
+---
+An AI assistant (Claude) helped to find the bug, write the patch and
+test it.
+
+v4:
+- hide Zicbom from user space and KVM guests on the cores that use the
+  T-Head cache operations, as asked by Conor Dooley.
+- only for the mimpid of the SF21H8898, since the A210 is not affected
+  (tested by Han Gao). The SF21H8898 has the early C908R0S2 revision
+  (thanks to Qingfang Deng).
+- the note about the AI assistant is here now, not in the commit message.
+- tested the receive path too: without th.sync.s after cbo.inval there was
+  no bad packet of 8.4 million, so only cbo.clean shows the problem here.
+- new numbers from a test without IPsec, which is in the thread of v3:
+  https://lore.kernel.org/linux-riscv/20261221160058.4581-1-matjss3346@gmail.com/
+- v3: https://lore.kernel.org/linux-riscv/20261221121140.36526-1-matjss3346@gmail.com/
+
+v3:
+- write the id of the C908 so that it fits into unsigned long on 32-bit
+  kernels too, no other change (warning from the kernel test robot).
+- v2: https://lore.kernel.org/linux-riscv/20261219133601.1600094-1-matjss3346@gmail.com/
+
+v2:
+- use the existing T-Head cache operations instead of a new erratum that
+  adds th.sync.s after the Zicbom ones, as suggested by Qingfang Deng.
+- v1: https://lore.kernel.org/linux-riscv/20261218194613.2895424-1-matjss3346@gmail.com/
+
+On the Canaan K230 (mimpid 0x50000) Han saw no bad packet of 82 million
+either, but Linux only runs on one core there, and with one core I do not
+see any on the SF21H8898.
+
+Tested on 6.18.68 on a Banana Pi BPI-RV2. On for-next I only built it,
+because the SoC is not supported in mainline. I have no errata document
+from T-Head, so the description is based on the tests.
+
+ arch/riscv/Kconfig.errata           |  1 +
+ arch/riscv/errata/thead/errata.c    | 17 +++++++++++++++--
+ arch/riscv/include/asm/cpufeature.h |  2 ++
+ arch/riscv/kernel/cpufeature.c      | 22 ++++++++++++++++++++++
+ 4 files changed, 40 insertions(+), 2 deletions(-)
+
+diff --git a/arch/riscv/Kconfig.errata b/arch/riscv/Kconfig.errata
+index 4f77b3c6d7fd..e64a92dde575 100644
+--- a/arch/riscv/Kconfig.errata
++++ b/arch/riscv/Kconfig.errata
+@@ -145,6 +145,7 @@ config ERRATA_THEAD_CMO
+ 	bool "Apply T-Head cache management errata"
+ 	depends on ERRATA_THEAD && MMU
+ 	select DMA_DIRECT_REMAP
++	select RISCV_ALTERNATIVE_EARLY
+ 	select RISCV_DMA_NONCOHERENT
+ 	select RISCV_NONSTANDARD_CACHE_OPS
+ 	default y
+diff --git a/arch/riscv/errata/thead/errata.c b/arch/riscv/errata/thead/errata.c
+index 6f1c683f0ec0..920be48560b9 100644
+--- a/arch/riscv/errata/thead/errata.c
++++ b/arch/riscv/errata/thead/errata.c
+@@ -24,6 +24,10 @@
+ #define CSR_TH_SXSTATUS		0x5c0
+ #define SXSTATUS_MAEE		_AC(0x200000, UL)
+ 
++/* the C908 of the Siflower SF21H8898 */
++#define THEAD_C908_ARCH_ID	(BIT(BITS_PER_LONG - 1) | 0x09140d00)
++#define SIFLOWER_SF21_IMPID	0x8a000
++
+ static bool errata_probe_mae(unsigned int stage,
+ 			     unsigned long arch_id, unsigned long impid)
+ {
+@@ -112,11 +116,20 @@ static bool errata_probe_cmo(unsigned int stage,
+ 	if (!IS_ENABLED(CONFIG_ERRATA_THEAD_CMO))
+ 		return false;
+ 
+-	if (arch_id != 0 || impid != 0)
++	/*
++	 * The C908 has Zicbom, but in the SF21H8898 a fence does not wait
++	 * until the data of a cache clean has reached the memory. th.sync.s
++	 * does. The C908 of the Zhihe A210 (impid 0x100d000) is not affected.
++	 */
++	if ((arch_id != THEAD_C908_ARCH_ID || impid != SIFLOWER_SF21_IMPID) &&
++	    (arch_id != 0 || impid != 0))
+ 		return false;
+ 
+-	if (stage == RISCV_ALTERNATIVES_EARLY_BOOT)
++	if (stage == RISCV_ALTERNATIVES_EARLY_BOOT) {
++		/* a fence after cbo.* is not enough, so hide Zicbom completely */
++		riscv_isa_disable_zicbom();
+ 		return false;
++	}
+ 
+ 	if (stage == RISCV_ALTERNATIVES_BOOT) {
+ 		riscv_cbom_block_size = L1_CACHE_BYTES;
+diff --git a/arch/riscv/include/asm/cpufeature.h b/arch/riscv/include/asm/cpufeature.h
+index b89321b8181f..66036e6589a8 100644
+--- a/arch/riscv/include/asm/cpufeature.h
++++ b/arch/riscv/include/asm/cpufeature.h
+@@ -54,6 +54,8 @@ extern u32 thead_vlenb_of;
+ 
+ void __init riscv_user_isa_enable(void);
+ 
++void riscv_isa_disable_zicbom(void);
++
+ void riscv_clear_hypervisor_csr(void);
+ 
+ #define _RISCV_ISA_EXT_DATA(_name, _id, _subset_exts, _subset_exts_size, _validate) {	\
+diff --git a/arch/riscv/kernel/cpufeature.c b/arch/riscv/kernel/cpufeature.c
+index 42abd59c2cca..aa7ed9d58d6a 100644
+--- a/arch/riscv/kernel/cpufeature.c
++++ b/arch/riscv/kernel/cpufeature.c
+@@ -35,9 +35,21 @@
+ static bool any_cpu_has_zicboz;
+ static bool any_cpu_has_zicbop;
+ static bool any_cpu_has_zicbom;
++static bool zicbom_unusable;
+ 
+ unsigned long elf_hwcap __read_mostly;
+ 
++/*
++ * Called by the errata code, also with the MMU off, when the Zicbom
++ * operations of the CPU are not enough to make DMA coherent. The kernel
++ * then uses vendor cache operations, and user space and guests must not
++ * see Zicbom either.
++ */
++void riscv_isa_disable_zicbom(void)
++{
++	zicbom_unusable = true;
++}
++
+ /* Host ISA bitmap */
+ DECLARE_BITMAP(riscv_isa, RISCV_ISA_EXT_MAX) __read_mostly;
+ 
+@@ -1255,6 +1267,16 @@ void __init riscv_fill_hwcap(void)
+ 		}
+ 	}
+ 
++	if (zicbom_unusable && any_cpu_has_zicbom) {
++		unsigned int cpu;
++
++		for_each_possible_cpu(cpu)
++			clear_bit(RISCV_ISA_EXT_ZICBOM, hart_isa[cpu].isa);
++		clear_bit(RISCV_ISA_EXT_ZICBOM, riscv_isa);
++		any_cpu_has_zicbom = false;
++		pr_info("Zicbom disabled, vendor cache operations are used instead\n");
++	}
++
+ 	/*
+ 	 * We don't support systems with F but without D, so mask those out
+ 	 * here.
+
+base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
 -- 
-Florian
+2.47.3
 
