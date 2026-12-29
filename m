@@ -1,105 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798502475;
-	b=ekeVfNT+Vq0Ppb8Yl7jOIyasYmSm6rNPMPL2EL7e/gW3aAgUtAWSLHO+gPgKCl0WHAvB
-	 KDOKAe83AgpldihJgOdP9J9tAU5zuK6kLuXQyagiAHi0yyq7OuLkdQLPeIoDl+NjQ2eBR
-	 liRK/kUpkRGhFCQLT0hEnxiZW+kEFutHqzpos90Ee2xfYv/MTtqEd5xRdQyUh6qK7ZSiQ
-	 T/WltS6GTNLfj4bd20nweior3Jdu/mYCa2tZvP55RcFIRIFBUjdyLLZthQNDL/GvbugF3
-	 Lm5987rp0M/PF463oA0w+a9Ozpm3Mll+GpsotjO280Wj8j04EOlAkEzsKPxitXn1nWg==
+	t=1798502666;
+	b=4OEVDfBjZHryofYTOv8L0NBmyVQ3SZfo5tb2Tot9uIJWMVT2UUQS2LhP9PA7R/f0VnMo
+	 OWYHO/qOVNFNPXYsZ0NkC4EeJtPy0QKZ3B3t3u70FkQCVLHN7bv2Fy9KAvOvjl1n7AV5D
+	 cNUappMBoynZwkhfdPqVP1zk5ScwfQRB0uhddZO75t5sRTETefoSrsNgifDW7LIE2dJxx
+	 75NLkANXTcYuV5Q8u1qUv+jWntbTgBIs2gVrjb0ML7CczixvYOteJq/STAfRtCg/VRHTO
+	 AilNpAlQEkydTRY9mIAF4NdcsoJWBg9+7IeB3B3TN+IT4/68cKnGHRu+bicSPnItpDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798502475;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=V6lULpJPZ46HFypglcgmA9DJD1G+b3zEZogeenWXZgU=;
-	b=ua8Qu0APr89SVZO5xkwL7WbwISnygVh8FbPR3Z44OByfdNd/XPTVdG7PQhSRmA0HUmfK
-	 dV0w3jEofZE0zzvzNq+BfZHel6odrvk7EqEpw90t+CM+tmKJK65meT2heDhL5Fj3+8PjS
-	 +B4nJFcCjdPcU5i6XRhSMM01/Ke/aBrp7zjltP9XdfoZeiwm2V4HzibETnk37nkX8ICiQ
-	 FBcWHPTpNBY00P4s56L/Ggo7sDWnRWqEm2oL8vxLWfoD22eoLgCUFhcbPJUl0GLHMEcKy
-	 EFq2LT53crU0yWLr3rhQtj2CP3kVpyNiSkzehq88q513eMp3WW0w30rgRFDPF39V6Xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798502666;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=DuGOFWV8jSgSOWqWLUVr1FeefJL/yA0cJTXEgPnZkoc=;
+	b=J7FSPTF/WEHWIKP5twPTIx3QaL4WY6QExU/w9KwNj49xS6Y6ngTnMktAJL9MaAxgVCnT
+	 kF/ENJ6jCuA8xk5ZIY9Hxq7VRQerm+yAxwoRf/bfs4Ud6MxtV7fHxxsWmh0ol0QOuyxdu
+	 pVrKJi90Nnl8Imaw6yZbavNcQfOqcuXt45fhgFE7mpk5WwxJzBlSsri6g/991zwtSdLKH
+	 UaXc6XWDEOlqZeuZn51iq1Mv6upm4MgUcdY4CXWt1fMzNBItWY3fi0zIxpOsXpBvC+JBI
+	 HjJdH3S6x/gaEHiVGO0XAYxHhbCzmSebRypjJiBYUMHAFztKsBrXuHvLEZMR3Z/OX5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=W3B3p9Sf;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQTETBmb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE571606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 00:01:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE571606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB67606A31F;
+	Tue, 29 Dec 2026 00:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=W3B3p9Sf
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=V6lULpJPZ46HFypglcgmA9DJD1G+b3zEZogeenWXZgU=; b=W3B3p9
-	SfMmLu27kHQuud0rN1kvvwA8IjXFt6tVbibqKRZj4czvlUGL0iZ3mSdr0BEzWklVEoAft/zJSrOaI
-	RkmigNGy1yUexU2QUUra32RhPBrDrYq1ofGeA7fMxLGLzAp/sCZLykxBSuAenD8LhkjTd6ezcGL8d
-	qkESAmTKgQIeU3n79S25aaCom/SxoLp9wFKxX4FNcQ6t7HqmWgN//Nhjb4e6Rchggk2Kp+CpvuZEw
-	rlH6WTdFZJfxC7ZKEv/lG4gRI9kJmTms32dpF65P0gkkH9BkK5cMEW3YpW5sPoeEzjI1B5xMtzACp
-	UcrvDXnbL0UqZVZkjj1Oxf+1bJ8A==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.1)
-	(envelope-from <riel@surriel.com>)
-	id 1xiKdf-00000009s6J-2XFK;
-	Tue, 29 Dec 2026 00:00:27 +0000
-Message-ID: <cd126f77379fc97ee1c340c1cc40181202505e89.camel@surriel.com>
-Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before
- giving up on reclaim
-From: Rik van Riel <riel@surriel.com>
-To: Barry Song <baohua@kernel.org>, Matthias Goergens
-	 <matthias.goergens@gmail.com>
-Cc: akpm@linux-foundation.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org,  David Hildenbrand	 <david@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"	 <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo	 <harry@kernel.org>, Lance
- Yang <lance.yang@linux.dev>, Johannes Weiner	 <hannes@cmpxchg.org>, Michal
- Hocko <mhocko@kernel.org>, Qi Zheng	 <qi.zheng@linux.dev>, Shakeel Butt
- <shakeel.butt@linux.dev>, Kairui Song	 <kasong@tencent.com>, Axel Rasmussen
- <axelrasmussen@google.com>, Baoquan He	 <baoquan.he@linux.dev>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Minchan Kim <minchan@kernel.org>,
- Oleksandr Natalenko <oleksandr@natalenko.name>, Brian Geffon	
- <bgeffon@google.com>, Steven Barrett <steven@liquorix.net>, Suleiman
- Souhlal	 <suleiman@google.com>, Yu Zhao <yuzhao@google.com>
-Date: Mon, 28 Dec 2026 19:00:27 -0500
-In-Reply-To: <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
-References: <20261227122107.169580-1-matthias.goergens@gmail.com>
-	 <20261227122107.169580-2-matthias.goergens@gmail.com>
-	 <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
-	 <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQTETBmb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B92451F000DB;
+	Tue, 29 Dec 2026 00:04:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798502666;
+	bh=DuGOFWV8jSgSOWqWLUVr1FeefJL/yA0cJTXEgPnZkoc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UQTETBmbaGclVp/6RW6P9y5IlcHkzwj81Aey1/bkWwN7UxsnE748R9jex35gJPiKK
+	 c5c3EqDdq5/IvGhdA89m/0kMU5zEKHeh9fppUdYXLHnTNJdAlB5FFKBUzxA13okNlH
+	 2fuu95wjdXBxq6kHPieZbhAbAXKyaCF5sNARih/sxrot2H6q1TG4rryKg+JoUSUKD4
+	 JDOJKAomJSyeojPE6fJa7vqJ14/r4C+cJWaj5kpFpG7tnokMk/4ONk908tts+Xb2k/
+	 Xyw8hzYLm8qwbwaWuEQJxN0o9vsT0Sqg0IbyErnBdiyfXD4pYeeZBsdyhl8juVt5n7
+	 rTRQkUlhVHT1g==
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfauth.ams.internal (Postfix) with ESMTP id E0146198003A;
+	Mon, 28 Dec 2026 19:04:19 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Mon, 28 Dec 2026 19:04:23 -0500
+X-ME-Sender: <xms:A_kya7GMIkU9dvqVZvQoo7hTozV2n4ZTbububFtbiwnyBWO5uO0apA>
+    <xme:A_kya0iZ7Y0487djPxXyoSZw0F-C2P84dyPmPF66Qpl5dKIrHiP6p7IyvHehx3VEJ
+    cB3dRPSYAjNGZIHyhAvOu7cYBdGQq2oddGQaEH6-8dOFv1IVlLUBx8>
+X-ME-Received: <xmr:A_kya0RaEamWVcmehPlWqZrP4eJHmlmtlPTBHNVstIA9Uy8Ugp0s5fhLOQ>
+X-ME-Proxy-Cause: dmFkZTEeC3UXaod0ESClbasEOJAhV16cMNIDPool3vgtn8Cd8Cxoz8/Q7p02QVqP1jt7Sq
+    tqQzEgu+33K3TO3l0OYHLILElqx+yKcqZC7rtpNW+HjFir6c1urhMIm0Xs8tOR2IWTRjeX
+    r0yklBpKUetJ40qEWpV8CKSyt8oe3UG0nobSapAZLCINfUrVjmF6dda/c0wt5otzhVEDYr
+    MLEr3xQheHp+lH9mW8BBwR5G+at5gOJCatd67Rw45DpjI1yIvratCQazQAg15hHVoCEpm5
+    tzUvcsXQSMm5mV9tac3Rv2tjCijXpLA956puM0/RS+iD0kTeWFd2UGvTAQvD7tVXzX1zB8
+    XSvl7tz4i+moqGqY3VVwcI21DEagUWFFZUjvMwrJFZaE/UvRifshGZKo9PjrDWZLfrExWb
+    UfWlnrCpc7cZnv7q64eOjg9WoSlbjYKrjqupANz5ui0t+E8hpb9Dt6+ns/j7MTzHgy2SBi
+    nT0ET06zBnaqfDewWwDDsXpHjmZf3ps/vXpkW7M4UguOgy7NYLchq0WhxCqxSt8HCnbaN6
+    LuoYyy/lYTeRvFk+QnWCnbchCpGJs/ndMS+rEmgplkmJfl7UPA7nGZ2O0BaQhoQzMYOadk
+    n3FG5MBOkAbfN6DaRF5uS7DwdQX1kn4Skmj/ygO7lxriboi3WYXnnhwOKoTQ
+X-ME-Proxy: <xmx:A_kya0rpt7DuPuhWB846kfkXYZn6kMva3gPYM1lfQnrV-yLOY6m3qA>
+    <xmx:A_kyaypwkpdcZowpXjTZf2SOtHtxysF9RKEQ1vhqnbufg0CAV4Er1g>
+    <xmx:A_kya51TlB7hGtwwrMfmLtiaIXth4cINQ1CG4QF52anJjRCJ11eVJg>
+    <xmx:A_kya7fa7x_1Zpydp0eijJ7hkaGzYZFerBc22LaR7g7RPPvoDqJJ7A>
+    <xmx:A_kya3qMvHnBUmKENik1EDDJgKQvyF8jdNtDkdT5470LBltt9JNvF2w7>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 28 Dec 2026 19:04:18 -0500 (EST)
+Date: Mon, 28 Dec 2026 16:04:17 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Xu Yilun <yilun.xu@linux.intel.com>
+Cc: x86@kernel.org, linux-coco@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Rick Edgecombe <rick.p.edgecombe@intel.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com, kvm@vger.kernel.org, yilun.xu@intel.com, 
+	xiaoyao.li@intel.com, sohil.mehta@intel.com, adrian.hunter@intel.com, 
+	kishen.maloor@intel.com, tony.lindgren@linux.intel.com, peter.fang@intel.com, 
+	baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, chao.gao@intel.com, 
+	artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
+Subject: Re: [PATCH v7 1/7] x86/virt/tdx: Move TDH.SYS.CONFIG operations into
+ a wrapper
+Message-ID: <azL42wbXLdD63GVx@shutemov.name>
+References: <20261222-tdx-module-ext-v7-0-712075981c3c@linux.intel.com>
+ <20261222-tdx-module-ext-v7-1-712075981c3c@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,28 +92,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222-tdx-module-ext-v7-1-712075981c3c@linux.intel.com>
 
-On Tue, 2026-12-29 at 07:54 +0800, Barry Song wrote:
->=20
-> However, the fix might introduce a regression in workloads where rmap
-> lock contention is rare and we would rather skip contended folios
-> and quickly reclaim other folios. On the other hand, adding a counter
-> to detect whether reclaim is stalled due to rmap lock contention
-> seems like overengineering.
->=20
-> Could we wait for the rmap lock only at sc->priority =3D=3D 0?
-> This would address two concerns, at least to some extent:
->=20
-> 1. Unnecessarily blocking on the rmap lock at priorities 2 and 1.
-> 2. The potential impact on kswapd, as pointed out by Sashiko.
->=20
-> Would priority 0 alone be sufficient to fix the issue you reproduced?
->=20
-Speaking of rare, how often do we reach priority 2, anyway?
+On Tue, Dec 22, 2026 at 12:26:11AM +0800, Xu Yilun wrote:
+> TDH.SYS.CONFIG is currently not wrapped in a SEAMCALL wrapper because it
+> is not exposed to external callers (such as KVM), and also because the
+> level of TDX ABI details needed to perform the call is low enough to
+> flow well with the calling code.
+> 
+> But as more configurations are being added to this SEAMCALL leaf, more
+> ABI details are leaked into the surrounding caller code, which decreases
+> the readability of the caller logic. The first case is that the Dynamic
+> PAMT (DPAMT) change [1] tweaks the R8 argument based on whether DPAMT is
+> supported by the loaded TDX module.
+> 
+> A follow-up case comes as the TDX architecture has introduced a new
+> variant of TDH.SYS.CONFIG by adding a new leaf version for it. Selecting
+> the version will add another branch, similar to how DPAMT is handled.
+> 
+> Before the version selection makes the caller logic even messier, move
+> the register ABI operations into a wrapper.
+> 
+> Signed-off-by: Xu Yilun <yilun.xu@linux.intel.com>
+> Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
+> Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
+> Reviewed-by: Chao Gao <chao.gao@intel.com>
+> Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
 
-The kswapd thing needs fixing, but priority 2 might be a sane
-threshold for switching direct reclaim to waiting on locks?
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
 
-
---=20
-All Rights Reversed.
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
