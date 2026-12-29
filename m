@@ -1,118 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798545432;
-	b=4/3Dr546Nkg7Avad8wCAc+v3vd3PlBZCzUmrVFw4dSGGOEkNBfueesGerjE0/a7AsQau
-	 LFwwRDgXij6F6Buthwlk2EzkP0mZEQEdb13Wi56Zl5hpmZRPl6EYnpjLGB9P3O47JDz2c
-	 2tkhVuAtx1L8qPAPTj63wGVLsrGyY2nz7RhdPUo/qHI6oaVj2hE2BdMn0KHmUuVVF+aJE
-	 +aBpKtftmVPW5fegJ7dRb3Uw5b4/j6dbCa5dRuw07Y40ec9NR9EiTjknKI4Tt7OxUZxEX
-	 NaRxhq3pOLw4Klxo/d1TF95KZYBej/uPFvhnnajjTu8NAblQWtQ7UvcJShuQuC9kPUQ==
+	t=1798545530;
+	b=TvXPLOuSgWnDeHXny5EYHvim+B0xfz8VrLaxf8FC5cNezDJGQq/s73oUyd7DQmbC0LGT
+	 McP0E9AJFtehl6DkK53U9HiQPpANIjB2nfzaSnx5oH5axZl8Y5UabxbfxM7vpUiiZC2VL
+	 QLuWbkOPP6odgVb0VpJGAhISFSh4+iNZk47llqUcHHoZ1nD8AoLQxMnALVEKmzOfbMYqp
+	 GfqfBOG5RUe1eeRIjuQLtDpDLR0Vc1j5sN2WtQpbjfWW3hVh1WfBniCSFh8bR3HUEtQJa
+	 KkKuft/Iz7hHWGUgtY1DEB9xDAhBuTugZmr0fne3HiVDf20qTNhxYhnHqfIfGoMg65Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798545432;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sam7d+k8rpJY2Qm1AhsXSj3kme/a4fRJzQG3GVuKeTs=;
-	b=aUkKdiPUdiyPJIjthxJp5kxHbJUbR1BBw/ODDxbD0IRygbFqMesssPxDeAxO77RKR7Zj
-	 zBqSQnIA8lLuxfL3C67Ax/HEl5JxzAxxlEE7QF/yq3RblVceOzo2MYBEcg3m/Qq4YNDiq
-	 lH+QguI7FiTwxv1a/I9GGVaRXRqVHfDxJZjrNmzn1aROs+PTmsYWk9/lqRns7ANFNGGj1
-	 AOeGXJfBv4TH/g+HLy+ZutAKohyvVFPvdSkCPUp61lQI1njaTdqx5Ri/5wbvI/jQGtGBo
-	 Ua1WYCyFCzh2rvxUaaDlSrfxgAga2TwozqAwZSVnIfeS3xiXwWDKTiuVarbwtVkZn5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798545530;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=VouiFg1sL02MqiqDKqRyL+84S88kAkFCTv+0bp4SUEk=;
+	b=KtjdAHvvbercU2FNN1zZ8ElG9IHRjp+qMcMM95UuMPBUJU4RwSqDKf8YZq01F5NWg3Dr
+	 +QRgpbk0tKNaRQyKFmRqSqpfEXxkEiEYH06Z92JLtF8rCwBVv/H+5yjBvPzJna5AAtNyc
+	 JlE0kaMPHdqUJitOD8pBRjY0FD/3n43ezK3EViyR9fZHzHmAUZ8pWLKpuqb1+w2tIcebj
+	 ht7L2oYgtyOBFFxIlO2w6aagjezeLJbD5kXNIhSRInPbn865G5Ac0LgP+3we3ilK+kXyR
+	 n44IEIl0VAe7Rw9aBTTB+V/BLLwp2kUeDcaNvQ9p0Y3wpj6hAJN7DM/Qusr9MT741tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zg+KvDV3;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i70+w1pw;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BT1l6ZIC;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C9D606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:57:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27C9D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDBF9606A689
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:58:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDBF9606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zg+KvDV3
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce3ef8368d2so3584194a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:57:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i70+w1pw;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BT1l6ZIC
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTBkbbd3794577
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:58:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=VouiFg1sL02MqiqDKqRyL+84
+	S88kAkFCTv+0bp4SUEk=; b=i70+w1pw3eyFY9HCCfl2Al65CsDtYZXPJyKDTpIy
+	lS+ABqcT+I7uPiKTxV7eQRXRSqLPEdiVSlJBo+06ZgFb1L9vHnXCaRXFRJjmKMzD
+	rAcTEy2XfOyksaliXxhzmuzuk1sRfoWHyl1L2A4FQsdhO0HkWNmpyC/gQD+5YHn6
+	AyqIkMyK5tKY3VnpbryJmaFBLEK/xikrxm5FbeH3INEPm/7+0w3CsHalq0OJ4yAf
+	Ci+TiB+gE8Y+1A2kboiBRC5FVy87x2KZ79tXIUG+OUesjvXrEOIo8/+KWsxMDsw7
+	uZjpk6bn+7AJx5DQi+4H2K9oZEVTCT4RyK7HySR6+tvCMw==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jv8kp8phg-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:58:48 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38aa9241cf0so4346091eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:58:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798545431; x=1799150231; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sam7d+k8rpJY2Qm1AhsXSj3kme/a4fRJzQG3GVuKeTs=;
-        b=Zg+KvDV31NhOIYy+ZRv3iGGDkvkcXY8AB6Tz+80uz53Q5foggUdQIheWalKASjduyJ
-         NJLe/bCmEwK9jPCpZJKG8cEOUB9I0c/VN0/nDtxrE/c2Yn3rKKMQxnniZjrBs34R4izO
-         2be5hm+1hOej046XnZQV/ko2c+HXAGdP5V+eCbsECFNXWS95ea7dpb4QMKIoS3SSd0O5
-         yupdHx47SG+KuxtJ+0ZWm8K7+J2oNG0DcKyBscDNcSF4Jt4rzZOT+A2kNqiI/tgvNeE8
-         E/u5lbGqE//Xeu+8xIg4ei+k4Js4IBQ9/AZQaDcV7JElTw2K5fu1qXw/S7Sp3b1xSAus
-         0ePw==
+        d=oss.qualcomm.com; s=google; t=1798545528; x=1799150328; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VouiFg1sL02MqiqDKqRyL+84S88kAkFCTv+0bp4SUEk=;
+        b=BT1l6ZICDaN42j/Y58bFIMoSsp7dtdsvRi8vtTPJlEe6BLhGtYewqCXTPOtetbYX1j
+         uar6CRpUPZCA5bEg6B2QpWGfxCqukA2R/Dva1A/lHFHkl6aKSU+2bitNChqJOv1WkSyc
+         PplIvlNbrcbU+0FhriBjhgiyCvbGPr2LEXU7brV2VY4DwY9GHAqpIKDclI29u9n7MIEA
+         yQ4XdlTbPzFbFopdIkFJjvJWDXZ4Scl9vLvpbnnsfBa9zVkXAIs7f/Rn385HbrLco+Sl
+         kYvLfP6vLUw79jEXDBbLvIeabHlbwnyH4xSjF7ktbH2JF332IDe4FBp386wC/YBRc8ue
+         3VTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798545431; x=1799150231;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sam7d+k8rpJY2Qm1AhsXSj3kme/a4fRJzQG3GVuKeTs=;
-        b=G0uJ/VH7gH7c9f/lYINzvmgk4mtgSfSWnBzzfgphgOVXMmmNfn3I/ufDDTA6VAPisD
-         LqAzrgK4Ud2FqcbcxCbWohuxw5o++g8YzV3XvYhtdzEVLmEie28pMjKV4P0KCXWpfZ59
-         qX2lQC17jlmIrFjrsU55vyy8Jyi72Yr/Zya5WUHr1OAEMK7LGEXsLAGb+J3+AgUGjGD2
-         sIFZyVOGHg3XbI/QTbwcTRNa5A3aEKVfVgojBpUCRIWE6rkoRcdhbnnpPsjLbkRyZxGW
-         iRMK4FcbztnsM/iJjD5ZwyM8bRK6L45DwQkGPQnS4sB07Js6OyIj2WlDwzoDCxW8V1v4
-         5STQ==
-X-Forwarded-Encrypted: i=1; AL+hErHMFgS+KWrUHffjD9t1fK4AfUKUCVf10YvKsTuV1m+eBDVLB37MaU7ADPMqaSdDl/dOHUJhrtkjjywQmoE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHw5NtJKf68oYMYvDRoM8O/17TN916S6j9wEtI9x2NJgGXMHCDx
-	e2zo5XvTTW7imiC1g/YfEm4KZGyHULMBI8R0ywNV8W3yvL8/x0py7OFo
-X-Gm-Gg: AZFdTZcgHyR+RDrlybFYxWcya5ecO9Yh1Fexzx2z2ZJYd4VTZl27GXshWo3KW1IqBHM
-	iuqMwKgoFC1gGL9DwrS6APyTAz0VaePSEga14wbG/rz61FGFzAxNj2EnnjJHfwxUI9QcLnIzbdD
-	4fZEggccM3F2Uxsl/M5n0T8B7eArqDOilGYtO4yS4xRvG79I5iGi7dIllIUJYlW0RtvyYiMw3gH
-	f2C3Ae825G3KmvOQa7+whEjcoAGbXgnbn1GyFjVFVC395x9KPvXB3xDw5j/QugOPGAuX0w/45Io
-	/s1NJME1eGFV88alUprhUNmy+6x1e8VmkWEgXrUldTMt+Smtn2R1+nspFlQDs8BcJQ53tm8CuEB
-	Eq4tJPVaZ1HZDt0WYZ++t3jdEo+qCGFSwjZlomErYmF5rJoZWM3nuTm2GdTvXO0YYZ5Eei0DCAU
-	w2FxlRbeSoBkVq3xMqIAL660euQW/w4M7qW9yqIAQ3/9Xre0oFafZlPSJB4xVAle4t35BGxCHdT
-	azilVgXblYCOG5+LnRBF5slc0d+4BsXQS9zDUbRwSZDSmh4hVYmI1Pm0oCT1h0tLmWndFfXppFY
-	mFwKG9CVjKyjJ8TPUx/oBeVos7rjBugprAtHef3c7YVa05XW8s11p3cCtin0vHeyfZM3Szkjgw5
-	AlnrA2rsmeUgJsuWldXX3QymHno5LY9E4A7LN1j86VJKW7grC0AdYmak60Kn53s2qsq73VNyAbp
-	a+hTd7ZdXaxx0Md4Gq42eKWhGpBT0JVf+AIP4=
-X-Received: by 2002:a17:90b:3b8f:b0:3bb:709e:dced with SMTP id 98e67ed59e1d1-3bbada48f52mr14044947a91.38.1798545430896;
-        Tue, 29 Dec 2026 03:57:10 -0800 (PST)
-Received: from spider.bream-herring.ts.net ([103.6.151.236])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d361551sm21887092a12.30.2026.12.29.03.57.04
+        d=1e100.net; s=20260707; t=1798545528; x=1799150328;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VouiFg1sL02MqiqDKqRyL+84S88kAkFCTv+0bp4SUEk=;
+        b=EqLaLVQpi2baYPIpnzFZGT/9NW8q/sNoLtnwqHlRJIEDNUjoWORCEtA98ds5uNSZy5
+         lvWbn8wMD5p8TlZlqlsExVmUDwb7h2RKXhciSVRuHygDb1O9qwPBKJsixdQFVxbkbw+m
+         nT+B0jgtP+jYG9/9CX7INsfQwZQzaqwYEmdsbZn6KvTkZGZx8xqaLE88vVxGJKZHUgUl
+         +pUcMqxj+etyp5PgX4MaxwG+SkKUomE2HojToZyEbAmtCFl7Eq19a5eqSHVrHdWmXiMb
+         014nTLCEeNZ2+CD/VX/2W+oGMpSCW2icyviPODArrf8iUMQXxIvv57DU1cvKfhaeD+Id
+         dkLQ==
+X-Forwarded-Encrypted: i=1; AL+hErGcCpJhZ050o9qXgbQGTnOo/EdcWlP0hxhxE+rL0FrNEQNx8YUHukqhvT2RXoyVFpG4VkMRiub/hq2Sxxw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfOceC1w9iXRHbsWRCPozrU4mxYvqEOqAWd5jAWVKYHUgaKFqN
+	q+Bjd0inUsRdBnjYfpppyk2XyEjInD7zoyJfJnfJrkWZ6/IzTRr1Jz5Q13Uyju2BaClz1p/CI7e
+	ZZacj7NBWug394QWM6N0o3qOsxFFDeUPoSeAcNpdqXcnT+ESbtC8b/l4wcYZjeTRgo6M=
+X-Gm-Gg: AZFdTZfzZPaBbXEXfc8X3Xd9ZunWfJChsk/Y8zjHWCVtlC3A88E1QNLjkcSON/eE1m2
+	2zCmz5lHb2cmd1wz4O84Ngs8FE8XgE1SBHxK2q0Oc8OwMqkxXh44KLaGhlhH5+BWxgCGhZp0df+
+	muYnaxXiUhla+aW2+l1BokVa5kqDMzv35cKEwn+WM0UmGOPf2WoyR1nuRD11Bm4wJgRD+VPa8AO
+	VYMSkAoaUATi9k3YpcXn5D828YLDtXZsz/0N/DdUPfkplLBL8n+De5cuI/ups1lTuvCV5i6uSja
+	aTqZ0Y1sn9T4tr64yKuMlkGU9hhpwd4WQAdLejzNIA8jIlOh6bsO/PU+msopb2jXt70yDVgSf3d
+	vLZG46b14dff1jdfgunfenCRHd7/ZOS3k/MPcfsGQlQvNVkT6xWmHhJYJp3qSgX8La2qwCEgKb1
+	6RHVraDmc3wxs3QJq51T06skxCKQ==
+X-Received: by 2002:a05:693c:2202:20b0:38a:b07b:555 with SMTP id 5a478bee46e88-38ad4a4976bmr26510868eec.4.1798545527614;
+        Tue, 29 Dec 2026 03:58:47 -0800 (PST)
+X-Received: by 2002:a05:693c:2202:20b0:38a:b07b:555 with SMTP id 5a478bee46e88-38ad4a4976bmr26510844eec.4.1798545527008;
+        Tue, 29 Dec 2026 03:58:47 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm57419010eec.11.2026.12.29.03.58.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:57:10 -0800 (PST)
-From: Matthias Goergens <matthias.goergens@gmail.com>
-To: baohua@kernel.org,
-	chris@chrisdown.name
-Cc: akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	david@kernel.org,
-	ljs@kernel.org,
-	riel@surriel.com,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	harry@kernel.org,
-	lance.yang@linux.dev,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	kasong@tencent.com,
-	axelrasmussen@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	minchan@kernel.org,
-	oleksandr@natalenko.name,
-	bgeffon@google.com,
-	steven@liquorix.net,
-	suleiman@google.com,
-	yuzhao@google.com
-Subject: Re: [PATCH 3/3] mm/mglru: wait for a memcg that is changing its generation
-Date: Tue, 29 Dec 2026 19:57:02 +0800
-Message-ID: <20261229115703.295309-1-matthias.goergens@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <CAGsJ_4wh-n6Yx=wYu5zHZWp3YwiYV1sQsSOoNpd64-fHOz0Mhw@mail.gmail.com>
-References: <20261227122107.169580-1-matthias.goergens@gmail.com> <20261227122107.169580-4-matthias.goergens@gmail.com> <CAGsJ_4wh-n6Yx=wYu5zHZWp3YwiYV1sQsSOoNpd64-fHOz0Mhw@mail.gmail.com>
+        Tue, 29 Dec 2026 03:58:46 -0800 (PST)
+Date: Tue, 29 Dec 2026 19:58:36 +0800
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
+        Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
+        Jose Abreu <joabreu@synopsys.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+        netdev@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
+        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
+        linux-rockchip@lists.infradead.org,
+        bcm-kernel-feedback-list@broadcom.com
+Subject: Re: [PATCH RFC net-next v2 05/11] net: pcs: Add Qualcomm XPCS
+ platform driver
+Message-ID: <azOgbGneVJONmj09@QCOM-aGQu4IUr3Y>
+References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
+ <20261222-qcom_xpcs_nord_emac-v2-5-8c0578d96f8a@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,38 +147,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-5-8c0578d96f8a@oss.qualcomm.com>
+X-Proofpoint-GUID: XAadXfdJit4_17X0PjimbcpzitqC50S1
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0NyBTYWx0ZWRfX4xxTJqkcpIMG
+ heCTOvn50WYQwSx4xZtTdp8NHTTbD2pnR8Kv1fx296jMGVlkXqHwnnUg0ElNlyd8W2JdUPTR9fM
+ pOqORk+R9F2XrfBailor+/qCEiKht9s=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0NyBTYWx0ZWRfX0Mn5g7Lpedqw
+ 94slIl6OyJV6jbh6kVNCg2W2Xw2onba/0iRshu8qBFGsaTQ+9UI3hJlaVvV48KUP4Z3BJitultL
+ lnVsb5UtQkSdEfZNGNqqbZOruNRAnDuRkRm/8GKZthVxFyQjZkSTEqdy4kQ8sPqiYCE+bD43ubi
+ uZdFvJhwpPY9gCv17pVHcpWGQ/v2BBF2wLNYIngmJI2PTkEAZuYSt/edP5WYFrJumxn+dM+pUz2
+ rUE22tnufkSYnQfBUaM5uMETixosxwNfROqchKFR5639zUCZ0EKDQ95GOQi8gQgdYE1BoGvFxSC
+ x/zfJSm2fDgmX0Dyb9m0jVyc1bj6Xjdt2ERRyP2pNndwCa/Feku2WTpKOx+o2+Wi03tlaluSmPp
+ S4MyBFsB2DqbPIb9lHGc0YVAtVItscC645NyMYsxRb5JAGg01p4Df7tjWngStmslnLRe6B3+GNZ
+ U7L31RKOjHQki3ucDvQ==
+X-Authority-Analysis: v=2.4 cv=bZr+w+PB c=1 sm=1 tr=0 ts=6b33a078 cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=46VV1S9gDMnkbAuyjesA:9 a=CjuIK1q_8ugA:10
+ a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-ORIG-GUID: XAadXfdJit4_17X0PjimbcpzitqC50S1
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
+ impostorscore=0 phishscore=0 clxscore=1015 priorityscore=1501 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290047
 
-Hi Barry, hi Chris,
+On Tue, Dec 22, 2026 at 10:49:51PM +0530, Mohd Ayaan Anwar wrote:
+> Add support for the Qualcomm XPCS driver that accesses memory-mapped PCS
+> registers through a virtual MDIO bus. It has a very specific translation
+> mechanism to convert MDIO read/writes to the actual MMIO location.
+> Additionally, ensure that the accesses don't cross the 0x5100 size
+> aperture.
+> 
+> The list of implemented registers in this IP is added as a comment to
+> make reviewing it easier.
+> 
+> The XPCS provider owns its CSR clock and keeps the optional eee clock
+> enabled for the provider lifetime.
+> 
+> While the IP supports additional modes such as 10GBASE-R, 5GBASE-R and
+> even SGMII, the current implementation only advertises support for
+> USXGMII. Since it supports USXGMII with CL37 AN, it sets the platform
+> flag to select it. Support for additional modes is deferred until they
+> can be tested on actual hardware.
+> 
+> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 
-On Mon, 28 Dec 2026, Barry Song wrote:
-> Chris also pointed out this race. I wonder if this addresses the
-> remaining issue he reported in [1]. Adding Chris to the discussion.
+Hi Ayaan,
 
-It stops the OOM he saw, but it leaves a small gap, and Barry's idea from
-the other thread does better.
+With this series applied, my Nord RRD board resets during boot in roughly
+half of the boots. There is no oops or other kernel message; the board
+just stops and XBL comes back with a reset. The point where the serial
+log stops varies from boot to boot.
 
-I rebuilt Chris's test: a KVM guest with 8 GB and 4 vCPUs, one reader per
-vCPU in a cgroup with memory.low=max, and only his patch 2 applied. 21 boots
-of about a minute for each of these:
+Setup:
+ - Nord RRD (IQ10 RRD), booting at EL2 with OP-TEE, U-Boot on UFS and
+   GRUB + Debian Trixie on NVMe
+ - next-20261221 + Nord patches, with v2 of this series
+ - The same setup boots reliably with v1 of the series
 
-                                  boots with OOM   reclaims with no progress
-  nothing else                      16 of 21       9001 of 5.2 million
-  my patch 3                         0 of 21        406 of 5.6 million
-  also walk the young generation     0 of 21          0 of 5.2 million
-  my patch 3 and the young one       0 of 21          1 of 5.2 million
-  Chris's patch 1 (shrink_all())     0 of 21          7 of 6.0 million
+What makes the reset go away:
+ - modprobe.blacklist=pcs_xpcs_qcom
+ - modprobe.blacklist=dwmac_qcom_ethqos (pcs_xpcs_qcom still probes)
+ - keeping the XPCS runtime-active, i.e. never gating the CSR clock:
 
-"Also walk the young generation" is Barry's suggestion as I understood it:
-if walking the old memcg generation reclaims nothing, shrink_many() walks the
-young one as well, without taking memcg_lru.lock. Chris, you wrote that you
-still saw reclaims that returned 0 with that. I didn't here, so maybe I did
-it differently, or my test is too easy.
+--- a/drivers/net/pcs/pcs-xpcs-qcom.c
++++ b/drivers/net/pcs/pcs-xpcs-qcom.c
+@@ -311,7 +311,7 @@
+                return ret;
+        }
 
-My patch only waits if the walk found no memcg at all. If it finds some empty
-ones and misses the one that is being moved, it doesn't help. I'd rather
-change patch 3 to what Barry suggested than keep it as it is. Would that be
-OK with both of you? As far as I can tell, shrink_all() isn't needed for this
-failure then, but I only looked at the OOM and not at memory.low itself.
+-       pm_runtime_idle(dev);
++       pm_runtime_get_noresume(dev);   /* debug: never gate the CSR clock */
+        return 0;
 
-Matthias
+ err_clk:
+
+What does not help:
+ - dropping the "eee" clock from the xpcs0/xpcs1 nodes
+ - disabling ethernet1/xpcs1, i.e. running a single instance
+ - removing dev_pm_genpd_rpm_always_on(dev, true) from probe
+
+With some debug prints added (__clk_is_enabled() on the CSR clock after
+clk_disable_unprepare() in qcom_xpcs_runtime_suspend()), a good boot
+shows:
+
+  [16.261689] 1a14000.xpcs rpm_suspend: csr_clk still ON
+  [16.262115] 1a94000.xpcs rpm_suspend: csr_clk OFF
+  [17.479797] 1a94000.xpcs rpm_resume
+  [17.480510] 1a94000.xpcs R 0x0008
+  [17.481231] 1a94000.xpcs R 0x000c
+  ...
+
+So right after pcs_xpcs_qcom probes, SE_GCC_EMAC1_CNOC_APB_CLK is really
+turned off for about 1.2 s: the XPCS drops its reference, and ethqos1 is
+not holding "pclk" at that point. ethqos probes from the initramfs at
+~1.5 s and defers, because pcs_xpcs_qcom is not in the initramfs and is
+only loaded from the rootfs later. Once both are bound, the clock's
+enable count is 2 (pclk + XPCS) and stays non-zero.
+
+My guess is that something accesses the EMAC APB space while that clock
+is gated, and that it only hits on boots where the timing lines up. I
+have not identified the access, though; the serial console does not get
+far enough on the failing boots. As far as I can see, v1 started the
+device runtime-suspended and never toggled the CSR clock before a MAC
+was using the PCS, so it would not open this window at probe time.
+
+A related point: as Sashiko noted, xpcs_create_fwnode() creates no device
+link and fw_devlink does not follow pcs-handle, so nothing orders
+qcom-xpcs against qcom-ethqos at probe or in runtime PM.
+
+Could you check whether any MAC, wrapper or SerDes path touches the EMAC
+APB space without holding pclk? Until that access is found, it would
+help if the XPCS did not turn the CSR clock off before a MAC holds it,
+e.g. by not enabling it at probe the way v1 did. I am carrying the change
+above locally for now and can test patches on RRD.
+
+Shawn
