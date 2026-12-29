@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798531015;
-	b=SCJcOsaDOISxL2bYytqCfB6jZ5bC3bL0R7vJqHzF7ialBLSJXv7UALALV9uelN989SmU
-	 67sra8VcXZF2HhOiJyPgVRoe1SR4Vk/L/vd4e4cX58O4bzB1ZZbs2QYTaUzh3tUKiM0oQ
-	 URZOY79faP0QfnPi9ybHSKG8gy2IddI318nI/lBT3pXvU8ja5AjgfzHKN2VPdU9s4J6dg
-	 ZT9ONTdbb9aZbcTg1pGI4RlcR875tn0XzJQhjILDQm/Tb4vzt+Jpws/jvV+Rp+/NYJqlp
-	 2b3I/7tlGDfSGeL8e6+U5ONBRQxWXfWzMJohXjJRon6Ubtaq8bKGJA9PWaspcfL6TYA==
+	t=1798531168;
+	b=WoUD2ncih4FEjVyAYtg3/CbWFdq5sMdA178Cn4F7iLnxmIr8ui8jbJl6tEz/q5MpTob9
+	 8b/htsQCux64YUzyWiVkxizxk3qaxsphKisVeA70cTqUVRK+dafA4LAz8aXXPx0uM0j1D
+	 N54pLq/ezpk+j18bgaC8K9pz9GqHtGl9Lo0K2ybLq5vEkb3QnyOZIsKmdryYGjNrjQ0Nl
+	 5UB42RKtxrSnNVJBaa/F6JY7rqWIGYSOrZ6xfTbUqRGsHOYaTjd2XfGwEoz53t7YPekYA
+	 QtQZWKwWvmHzo5SuA34h6Xgtl35OEg2RwhUh8HJTSqYCsU4mVfFGtYYN8KAYsYi5h6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798531015;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=M6iWCjN1Cj6Fdxk61aTlvTcxh76xX7pEMBJdC+GXjsA=;
-	b=b+trNpbqClmEB1tOWDZJSIXxtiuKC8hzKHXpNMJVPtW/I3lHoG2HP9n8n6Dx3UuHbzEq
-	 nQHE0BHBEPH0e6TGLZftDdbw5kjraqvGwr3kibD4+I/P6wI9+Lrjyl8+1dJDNiULtP5mB
-	 BFDYfr0TZLgCHfTuT0n1b5+2+9gk3IAL2U2jk3vaVunBbKgJ2AQOr56gLRJbTOnXrlxmY
-	 uG+5wef7aV7TBSxYlqrjUIGJKbmS7rId4NEZc9E7M4vgkYiHIiymuw2WXSEJteh6EltvC
-	 IGTuZfZ2T0ksqsD6NG0PlU4el2BynZfG3wQFHHkqPsxIGrwsNIeYQdOFYpnkZtA/dYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798531168;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=046jFYZ/otWc7ATrqwrW0pxAH1q6RD+bMey6BjYlJ2w=;
+	b=ewPVzFIErItRB7fKECNN8GR+Dv6IHvNLfZ/LYuStA8RPUyUpk+ExOQUVIvMwjN60lXpf
+	 7xk0RbkYg0NHxlMtui/3H+CR9Sm8xtqZhQfLmW0Fg0U++BpAiytnlrpeb/N3/d0sQ03pn
+	 QHinGT0JcfjiPITRzV/Bxigzu0juN3ugdz1g7D0hyo32VjDoWOj8eXGr6x24NrW/jQTFf
+	 nQo5EW3xfYZpca1RTX7OOBBEDbGjE1qEZBhSnDgCu1XgXZM+np/8R7cCsSRyRmeT8xFM9
+	 FWfu5ZtkPdzGxnXLeQfvaBd7f5PRA9St1W0AQfxtIu/4Po2mUUmEMxrDAr764RmIH0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=hjNxjyxC;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lK037Qw3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50D9606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A50D9606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCCE606A330
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:59:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=hjNxjyxC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=M6iWCjN1Cj6Fdxk61aTlvTcxh76xX7pEMBJdC+GXjsA=;
-  b=hjNxjyxCZzM9m5/fV9Zpib5hNrWw1t5bM/fP5Jtk85YUe5iLMQMTwqNc
-   9dOkLfGRIWkOdZBm/5V/geYOY3cnC5bQ96xaG5HcXgTIjQTEDUmH1he06
-   x6l2SLr/ZGYrKvrGPUtqJq38+GrIqXFZqcZTyw9HPzJeITmOdDVlOUe1S
-   g=;
-X-CSE-ConnectionGUID: oCTZ4qSPRX6X1mZtAbevUw==
-X-CSE-MsgGUID: kQeRNK6rQ1iw8Wm/mQeMgw==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
-   d="scan'208";a="312150275"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:56:52 +0100
-Date: Tue, 29 Dec 2026 08:56:52 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Johannes Berg <johannes.berg@intel.com>
-cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: net/wireless/reg.c:3674:1-20: regulatory_hint_disconnect() asserts
- &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or
- __must_hold_shared(&cfg80211_mutex); check prototype (fwd)
-Message-ID: <f4fb7252-92e9-1d9c-35f9-d5b7e167ad1@inria.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lK037Qw3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 581181F000DC
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:59:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798531168;
+	bh=046jFYZ/otWc7ATrqwrW0pxAH1q6RD+bMey6BjYlJ2w=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=lK037Qw3FgmaPAShyXwzDAdu7Nnf4DeHkNkP1Lsfjrbks8U/GEG4KXyhfYtayxqnR
+	 3iqiXWXfeZcCHW663jrz5kgij5idxBRCRpbTYgnSr5m09VGyL261fy8JYNDnkN55K6
+	 lxBNIgs7zbt4rv9B0wBVdp8fFrDRkia7e7i98vCne+ampL6b86A3B7Qa38AZ/+qwim
+	 McP1hOnPViRKc3dZf/LSk55OVzx8t3+OnPSWy8RcMXncI6eSZtrjOwuRNLb5+z9RYf
+	 TU+jvWPXqjVmjIuD6yAzjdyRXxF3m3obyERGCO/bflGBCifVYy3EOJpYZ9HweuCpda
+	 uVcACHMWFAMCw==
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c567aacc198so871007266b.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 23:59:28 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEr6S7HaELj7MnB0dYQ5sANz+XLclR6AmitUQKzcBTre5hU7+K+Gnw7pfOFpi5P2LcqOkgKMrf0YEJ552M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6sQ+JesJ6/Lq+G26TLdztBaNgR1ROiSACmmp0LntS/XkCmSIL
+	Fn2gCIOgjeWRgca+G/1kSFVnVEg4I1brQ9Uvp2juUG66iF0teLyWk9YAf1SpB5eHakyTxkJl62D
+	p3bW2RxYfSgdbB8cVZNFMdIq7sEYWKpA=
+X-Received: by 2002:a17:907:94c5:b0:c56:af30:98f1 with SMTP id
+ a640c23a62f3a-c59ea7be98cmr1405910266b.14.1798531167053; Mon, 28 Dec 2026
+ 23:59:27 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,94 +59,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+References: <20261228055344.2084116-1-wahidzk0091@gmail.com>
+In-Reply-To: <20261228055344.2084116-1-wahidzk0091@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Tue, 29 Dec 2026 16:59:14 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9bmVtrsUwDthOx6+c==4Dc2qUpOMs6S3D2Ot-coVh8cQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qLul0DXdVUyX6FNgoBk-u9mR0lqHvL3rmT2iXx4NkBt3ypdKFrKEJF0-k
+Message-ID: <CAKYAXd9bmVtrsUwDthOx6+c==4Dc2qUpOMs6S3D2Ot-coVh8cQ@mail.gmail.com>
+Subject: Re: [PATCH v2] ntfs: don't pin $DATA attribute inodes in ntfs_writepages()
+To: Wahid Khan <wahidzk0091@gmail.com>
+Cc: hyc.lee@gmail.com, liubaolin12138@163.com, ntfs@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Using __must_hold allows clang to check the callers.
-
-julia
-
----------- Forwarded message ----------
-Date: Tue, 29 Dec 2026 08:54:11 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: net/wireless/reg.c:3674:1-20: regulatory_hint_disconnect() asserts
-    &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or
-    __must_hold_shared(&cfg80211_mutex); check prototype
-
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Johannes Berg <johannes.berg@intel.com>
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-commit: 17090b50d8e7aa3c1acac65ff42c4486bd3af350 wifi: cfg80211: drop RTNL from disconnect_work
-date:   3 months ago
-:::::: branch date: 14 hours ago
-:::::: commit date: 3 months ago
-config: mips-randconfig-r2107-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229085014.61Cgn4zJ-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 17090b50d8e7 ("wifi: cfg80211: drop RTNL from disconnect_work")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229085014.61Cgn4zJ-lkp@intel.com/
-
-cocci warnings: (new ones prefixed by >>)
-   net/wireless/reg.c:318:1-20: reset_regdomains() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
-   net/wireless/reg.c:460:1-20: cfg80211_save_user_regdom() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
-   net/wireless/reg.c:1049:1-20: query_regdb_file() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
-   net/wireless/reg.c:2585:1-20: update_all_wiphy_regulatory() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
-   net/wireless/reg.c:3069:1-20: wiphy_all_share_dfs_chan_state() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
-   net/wireless/reg.c:3260:1-20: reg_process_self_managed_hints() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
-   net/wireless/reg.c:3556:1-20: restore_regulatory_settings() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex)
->> net/wireless/reg.c:3674:1-20: regulatory_hint_disconnect() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex); check prototype
-   net/wireless/reg.c:4196:1-20: wiphy_regulatory_deregister() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex); check prototype
-   net/wireless/reg.c:4336:1-20: regulatory_propagate_dfs_state() asserts &cfg80211_mutex is held but lacks __must_hold(&cfg80211_mutex) or __must_hold_shared(&cfg80211_mutex); check prototype
-   net/wireless/reg.c:2505:1-20: reg_leave_invalid_chans_wk() asserts &wiphy->mtx is held but lacks __must_hold(&wiphy->mtx) or __must_hold_shared(&wiphy->mtx); check prototype
-
-vim +3674 net/wireless/reg.c
-
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3671
-09d989d179d0c6 Luis R. Rodriguez           2010-01-29  3672  void regulatory_hint_disconnect(void)
-09d989d179d0c6 Luis R. Rodriguez           2010-01-29  3673  {
-17090b50d8e7aa Johannes Berg               2026-10-11 @3674  	lockdep_assert_held(&cfg80211_mutex);
-294e01e7ac92e4 Johannes Berg               2026-10-06  3675
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3676  	/* Restore of regulatory settings is not required when wiphy(s)
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3677  	 * ignore IE from connected access point but clearance of beacon hints
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3678  	 * is required when wiphy(s) supports beacon hints.
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3679  	 */
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3680  	if (is_wiphy_all_set_reg_flag(REGULATORY_COUNTRY_IE_IGNORE)) {
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3681  		struct reg_beacon *reg_beacon, *btmp;
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3682
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3683  		if (is_wiphy_all_set_reg_flag(REGULATORY_DISABLE_BEACON_HINTS))
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3684  			return;
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3685
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3686  		spin_lock_bh(&reg_pending_beacons_lock);
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3687  		list_for_each_entry_safe(reg_beacon, btmp,
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3688  					 &reg_pending_beacons, list) {
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3689  			list_del(&reg_beacon->list);
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3690  			kfree(reg_beacon);
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3691  		}
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3692  		spin_unlock_bh(&reg_pending_beacons_lock);
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3693
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3694  		list_for_each_entry_safe(reg_beacon, btmp,
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3695  					 &reg_beacon_list, list) {
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3696  			list_del(&reg_beacon->list);
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3697  			kfree(reg_beacon);
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3698  		}
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3699
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3700  		return;
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3701  	}
-7417844b63d4b0 Rajeev Kumar Sirasanagandla 2018-07-10  3702
-c799ba6eab7a1b Johannes Berg               2015-12-11  3703  	pr_debug("All devices are disconnected, going to restore regulatory settings\n");
-e646a0257b64db Johannes Berg               2019-02-05  3704  	restore_regulatory_settings(false, true);
-09d989d179d0c6 Luis R. Rodriguez           2010-01-29  3705  }
-09d989d179d0c6 Luis R. Rodriguez           2010-01-29  3706
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+On Mon, Dec 28, 2026 at 2:53=E2=80=AFPM Wahid Khan <wahidzk0091@gmail.com> =
+wrote:
+>
+> ntfs_writepages() holds an extra inode reference while it submits bios,
+> so that the final iput() of an unlinked inode cannot wait for writeback
+> from inside that writeback.
+>
+> A named stream inode is unhashed when the stream is removed. If that
+> happens while the flusher writes the stream back, the iput() in
+> ntfs_writepages() can be the last one. ntfs_drop_big_inode() does not
+> keep an unhashed inode under I_SYNC, so it is evicted, and evict() waits
+> for the writeback that this worker is running:
+>
+>   INFO: task kworker/u16:1:48 blocked for more than 20 seconds.
+>   Workqueue: writeback wb_workfn (flush-7:0)
+>   Call Trace:
+>    inode_wait_for_writeback+0x219/0x320
+>    evict+0x2e1/0xa00
+>    iput+0x680/0xb20
+>    ntfs_writepages+0x2bf/0x350
+>    do_writepages+0x234/0x560
+>    __writeback_single_inode+0x128/0x1760
+>    writeback_sb_inodes+0x6ce/0x18d0
+>    wb_writeback+0x224/0x9c0
+>    wb_workfn+0x126/0xc80
+>
+> The flusher never returns and later sync() calls block behind it. An
+> unprivileged user with write access to one file can trigger this with the
+> default mount options by writing a stream with NTFS_IOC_STREAM_WRITE,
+> calling sync() and removing it with NTFS_IOC_STREAM_REMOVE, in a loop.
+>
+> Don't take the extra reference for $DATA attribute inodes. If the remover
+> drops the last reference, evict() now waits in the remover's context and
+> the flusher finishes the writeback. Base inodes and index allocation
+> inodes keep the reference. A stream inode holds a reference on its base
+> inode, so the base inode cannot lose its last one during stream writeback=
+.
+>
+> Tested on ntfs-next with KASAN and lockdep: the reproducer hangs within a
+> minute without the patch and ran three times for 120 seconds with it, and
+> once more with a 500 ms delay added after iomap_writepages(). A stress ru=
+n
+> mixing stream removal with create, write and unlink of plain files was
+> clean. The hang also reproduces on v7.4.
+>
+> Fixes: 48996054b706 ("ntfs: add named stream ioctls support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+Applied it to #ntfs-next.
+Thanks!
