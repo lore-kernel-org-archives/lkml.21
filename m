@@ -1,45 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.16.19.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798567745;
-	b=OX8zB3NvTVvm/yPs4JzWTsP/cq3ukATriJg/rUw7BesyQ6o6UctKyq9TrPKUYUs1oMTN
-	 pnHQWzi9Vx4nGoiSiQ9BsTEWj48mSY4s/q81Kjbu0oJuOzcJNH6cyAQ5FyYZ750DmyMFx
-	 KmUsju/jxKggFXw5DANLaCClqgzIrImRREt8Thuf02/idYCzNsgXKyo7ooKkyLmpRaLxq
-	 8u7Ykrmidglc6Z6vPe8haOoC6aSDOnlRyi5VkeO8x6HoNPVH/HYAOWDOD2BhC0wvelSg3
-	 xlGmU0IxD4pL0QTNyanqhWMs9wfpgO5uz+q9ESg3RWANDEalWggq725zp6AB9oOxQyQ==
+	t=1798567781;
+	b=U3G91FlErONPnfjdEAamwTnTjV6H7+a7osorY9z/IlToPmnUm3nVkRHrV7/aE/s79Gag
+	 SJvA5juS/WQtbG1PRVGIvcHDrujewbpWDrbv1A1uP/w5Ybflk//7dtI60ecQcCQ7xJc3p
+	 e3mRMkK7LmzifbXnls8kFdETWh8IpY1PB44g6mQOVt+5WwF/WhZFbu9/U99+kdpIQ3ND0
+	 brQOB+4SLan5u4paZVyVBzOczCQwHpzeUOdStG8bdtuWFQWeKIuY9SACzKkz/ynSetJuI
+	 27qAsMIP3x93gL6bXA1VFFOCIBTkXQ9t1ZmXyTHkEzmRlXp0Mj5WxuNVDrrQhtccp2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567745;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=pXcAyRTrQl6HwRm5Q8zp+PoMqXC8RGFCNQ59541j/gw=;
-	b=2c/djylhkD0QTFZN///lazwqfgE6oZH8/coknGzLaPUcej6It6Xizc41gU6Ws4+coBwQ
-	 zRhe2pkcevopt7B8VO7P0INy8q1Ye4AGYutTRbRBLoc7JUJxO8AQdWLxqUgWBfb7fy9Wf
-	 XtP8iT2rQtFU+SNHhL7SO5A4jXd3k8oW/zBowpGZCu/RmuSMI1cpvrpSUAXlWxPz8nTuA
-	 fmN3rSRFf4YE/6IhEB/NYgWnrdXjWdBAbiCzdtmkZYxPJyPpUKOzrEzCne1xuSV9POGpD
-	 YdImiqEDflcMscevlBIzoFdP7xmIhP4O+TixlXSy0ZeFmWxRtEcrLdvvpPpdK6/hfxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567781;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:Message-ID:From:To:Cc:
+	 Subject:In-Reply-To:References:Content-Type:
+	 X-Last-TLS-Session-Version;
+	bh=K2g9sek4XkFROhSvvwFnYmS/scnOvcfq6/5F48Ue4IM=;
+	b=OGQCl+wZgGZZ++tmfp7dTck1rEpUlJjMpRiImSOwV3AIchuvF8Dh3RWVM5lFPSwS7buI
+	 TKIHXKBvpQM3kRlmQ5eqTepjPdZOxktY3RlRQN/zwymccq4MzUvoIGCGKVFaF8UYfQZ2h
+	 A3oHjJt8viy2J0tF2djYOtpdAjX/QU/sVJ6HPhHkQend6hKijBUxz0i2aWg6pHxCPOsEp
+	 RGqykPirQQiDO5JVGBADnFS7n0f938NmSUCVwcmov8wNblO9PsxwRCqUL/CtmgBH2Bm8G
+	 B+WWIwu4+KoQqY72iFBDm45HxtyR0j3Y3uEEATo+H541kALM0J7otHph7P84BHuyVDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlqIZJDT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=uray.io;
+	spf=pass smtp.mailfrom=uray.io;
+	dkim=pass header.d=uray.io header.i=@uray.io header.a=rsa-sha256 header.s=dkim header.b="XhgsFy/7";
+	arc=none smtp.remote-ip=81.16.19.15
+Received: from mail.uray.io (mail.uray.io [81.16.19.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91655606A687;
-	Tue, 29 Dec 2026 18:09:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF5B606A683;
+	Tue, 29 Dec 2026 18:09:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEF5B606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=uray.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uray.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlqIZJDT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8072C1F000E8;
-	Tue, 29 Dec 2026 18:09:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798567745;
-	bh=pXcAyRTrQl6HwRm5Q8zp+PoMqXC8RGFCNQ59541j/gw=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=VlqIZJDT/d5FRcRhIg5Tz+3UrsHnVTCF77nd7Viw6xpOBG+qOPXFyet8usZF2oaIY
-	 AuQhE4+BSe57NUCusBgymcpu1gPP1GO8xMsQUU1m5iRr5lVVmMzAbr1V0yWGI8fl9k
-	 kDNDJ9Oihx9uKkEQBC0vSrSeAAPOsp/SIlGuTxwkUaFaArymPQpOVLwUsj/8oOhmto
-	 RyfQUeh1TH5tc6RH+3r2I6M1HvU5XAI+bRxiv3ovdeqru1QqzMew+ICxGpOOzocqkT
-	 ba+I677jJulTF+8AdsmdPZoSZuvEtnwuqRmkH9bNhRkZE6vkBEttLghvZSCHtw2gbb
-	 lDZU9f7fif3gA==
+	dkim=pass (2048-bit key, unprotected) header.d=uray.io header.i=@uray.io header.a=rsa-sha256 header.s=dkim header.b=XhgsFy/7
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1228EA21D3;
+	Tue, 29 Dec 2026 19:09:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uray.io; s=dkim;
+	t=1798567772; h=from:subject:date:message-id:to:cc:content-type:in-reply-to:
+	 references; bh=K2g9sek4XkFROhSvvwFnYmS/scnOvcfq6/5F48Ue4IM=;
+	b=XhgsFy/79BuUHiyqMvAMqxnjn4ystGhoDYNfGGqq+1WBX3wA0CVmlyYxliP+Vp7crWi+2I
+	yPSXctX/9+v+odSm5Z4Zz4IquwOJi8CfgjOjVIXJuV3FEDzZIujysOmSpiACOsUdbu5Pcz
+	ewwqFUN2RvRZyPqxVK0LOtbQ/Y9xGOG/qOALbB6HbnC+I8cmT4AQWUGZ0OIt42Nv5PFH1L
+	8Gj5umxKB1bSw2r2ANmfx6RddtfITmx97TEbx2qzYL/edgb+BWn6jJMnLd3k1jJ+yeoYgy
+	6vrjLOD8Sfgy+GtuElbBN6c3MVnqUm6SLDnO5y/3gnWupMtELDO63adPR9TPWA==
+Date: Tue, 29 Dec 2026 19:09:31 +0100
+Message-ID: <179856777125.3973996.965430780445936474@uray.io>
+From: Michael Uray <code@uray.io>
+To: Nicolas Thibert <nithibert@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Heiko Schocher <hs@denx.de>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v5 0/2] serial: 8250_of: set UART_CAP_NOTEMT
+ for the RS485 emulation
+In-Reply-To: <20261229141946.941129-1-nithibert@gmail.com>
+References: <20261229141946.941129-1-nithibert@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+X-Last-TLS-Session-Version: TLSv1.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,60 +65,43 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v4 7/8] liveupdate: expose the sequence number for
- consecutive live updates
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
- Baoquan He <baoquan.he@linux.dev>, Rob Herring <robh@kernel.org>, 
- Saravana Kannan <saravanak@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- x86@kernel.org, liveupdate@lists.linux.dev, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- kernel-team@meta.com, Breno Leitao <leitao@debian.org>, 
- sashiko-bot@kernel.org
-In-Reply-To: <2682c6cf962dd8423b5d49d63a38130cebc72f73.1798561164.git.chris@chrisdown.name>
-References: <cover.1798561164.git.chris@chrisdown.name>
- <2682c6cf962dd8423b5d49d63a38130cebc72f73.1798561164.git.chris@chrisdown.name>
-Date: Tue, 29 Dec 2026 13:08:49 -0500
-Message-Id: <179856772926.942462.7419849255229414938.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=442; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=C4eEmZZ1Sobe1KuT9NumQzHG7KJG4FFwsXV1u4UAzCE=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrM/c0Ch3oed+yRAOxDwSqXSShGBgLlr+pcFg4u
- OU5aipATvCJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazP3NAAKCRC7dyhM23N6
- 3r+AD/wJLqFSjZcRZ1Q/vk4YuaP03u0EUcUzzv/bXYhi2whbeC/AclMmiR+BRJLBGQb84KbnGvf
- JK2P0e3TSOuRCJOkr32Bv6gtn4ivl5JEVx6U1evkT+RyRFDyxZ/7O2zCxxWUs+kO9+Sqw0nkhi6
- P2Nugh/KANBf0ThIGAY5zIV+XwP/GBPwsHJsyrJCIS1CtisYYk6qKdpg+sk77UIKFz+PmVxSBEt
- uQ8t9opvUUNETr77kx8ZD4oeWzSiGWffPAS4BwnHYLkp3+Ey8tdp96aflVLuCQAWPH0DGh6lHvw
- a+p/QrjXpwhXX2HEpruJJyveehZXYhUnpXJ2UkBRn4dD848l2XXFByyTA9J0YPebvXHCprufA11
- SlxqTbdJKD58l/gzTaXMocndXE6Kk1IuzsNTqmIIwybYR01+ynJNalWMa8uwHCWWp+iWmqk9C5D
- uyq4hqOaTzvqog7bq9/ZHEbRqN/HBxgxRxvo2a6MYIkTahMdOnS/aBjwvXntn7vFnyAUV+9dBnk
- P1/bBiswdDJ5IHDreY93ssiTi3GVqfY9cgVFif0eTdK5T5xuh6UqNSZa3AIasVNk2++xzD66cdQ
- ACK817JsMYiYNn5SMQgHWnqigX/oLT5yoxwLqIYtkJ6nL0ei5+EQGLBdsAaEoeBrdAfMwtcq325
- Fczk7aYGVXO0t4g==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Tue, 29 Dec 2026 16:20:53 +0000, Chris Down <chris@chrisdown.name> wrote:
-> Export LUO's live update sequence number, so that fleet monitoring can
-> compare hosts on their first live update with hosts that have been
-> through several.
-> 
-> We want this because some bugs, like memory corruption, may only show up
-> after several live updates in a row.
-> 
-> [...]
+Hi Nicolas,
 
-Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
+v5 fixes the stuck direction line on my QCA9531 board. I backported
+both patches to Linux 6.12.112 and 6.18.68 and tested at 57600 8N1
+with ttynull0 (rx_trig_bytes 8). DE was low after every tcdrain()
+and at the end of all 7200 transactions. A passive receiver on the
+bus saw 7200/7200 valid replies.
 
--- 
-Pasha
+Reading the replies on the board itself wasn't quite as clean. Both
+kernels passed 300/300 reads, but with a 180 ms deadline the longer
+runs gave:
 
+  6.12.112: 2995/3000 valid, 3 timeouts, 2 partial replies
+  6.18.68: 2997/3000 valid, 1 timeout, 2 partial replies
+
+I also had one partial reply in 300 reads with v4 on 6.18.68, so
+this isn't new in v5.
+
+The v4 misses also occurred with ttynull. I can't separate write()
+and tcdrain() for the old 256 ms case. On 6.12.112 with v5 I saw
+a similar miss: write() took 0.069 ms and tcdrain() 264.483 ms.
+A passive USB receiver saw the request and the start of the reply
+in the same read, with the full valid reply 16 ms later. The
+request timestamp was within the usual range relative to write().
+That argues against a delayed send in this case. USB buffering
+and clock offset limit timing accuracy.
+
+In a separate 300-read run per kernel I disabled and re-enabled
+RS485 via TIOCSRS485 every ten reads. All 29 first reads after
+re-enabling failed my length check on each kernel (29 or 30 bytes
+instead of 28). The other 271 passed on each. I haven't isolated
+the cause.
+
+I've left out a Tested-by until I understand the extra bytes.
+
+An LLM assisted with the backports, tests, analysis and this reply.
+
+Thanks,
+Michael
