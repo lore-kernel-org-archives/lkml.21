@@ -1,80 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.82.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528665;
-	b=EUKE8WB87Fh9pz0JRDJIoG1U9vAAfDWmBKLA81bcskz3SmBWHwlK3Q1GD7YEzxRdPW+X
-	 ooWx6wD8nSvf2u/rvVUvtF6ZlmFNuZHWd/0rtOzY/aOFj+5GtIXm8S88d0zIF5lGHuVjO
-	 rWCYaUF6/CS3C/ovz1e19FnvXM/Z8xMzud6oYbIT3jIDHbhkVNOzFbuE9hrY6DE17kJVm
-	 kVjZzdglU1N9rDggg0AdgvxrAZW7acNhsKyJ+HtAGbS2aRTQJ6szcBTBQXaoW8Kph6CTH
-	 HqTO/nohdO89mQoOYnyziiBZvdpK3LeTpSyJq5ufpC3uVNZW6cCQoh4uFmv4Wt5RXZg==
+	t=1798528735;
+	b=dOy4/f+O225R6LXcmxTQZUhdILgAKc0oSF5HDnNsY3Rzhz6BQ3BV4gm0qgFXgMDV+7/n
+	 6oJiglieBYZy52Ls5OnqYfuFMCyDewZ+DDl+Xi+4kVGlB4YdaVe3Qq/CQtYKatyXfxt0d
+	 EFPTfeuwaMv1v16sdPeUu0MzJHCsXeitF/MtewxxgSMO/5/92R2j1/RB+MvG3qsswVz4v
+	 LElrP8RAzcFx1YaOOOLxDYeHVsnXpkQu8iJrMIGee4hHDnoOPgj4AfIFDnVfKGZRYVBJI
+	 Mn8VNiAwHsNusUrycgZbiKjL/+T/YEeKtSA0Q1gxb6O990zDbG+F7UygSX/7GLmnFFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528665;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Report-Abuse:Feedback-ID:X-smtpcorp-track;
-	bh=Pza52DNILz/KD4GXqJy75bO5stUI/+UBOmnB4nY0kRM=;
-	b=hV9iwCW0G44cgeCYaKR58LC0ymWcCBcENDIAB5BPG9kOe2R14k7mYy5g3wpc0sqvFVB5
-	 ZFmf1qMbWhUjYOFXevvrslHlBNtt/yN8QQaoJdUiXd3sC6es3V6EC7Y3m/kobp1vj49Vq
-	 r5BvhihIkwiQz6nwYeU2BbULkVVgWzb5X4pA+8PPs3uUrqsn0mRmvO+TTuffr1RODRTNl
-	 DiWFobZtJiMKcmKPzqlPDASNNsUnFZEvxZAaPJEO4D8o3R01SJxlMZSKlVH8/yzkSX+5I
-	 9+Vko2bCzj2hYiGHKSbRA5j+ZhYXgLLOe6wbQ8JUTfAbUvYdPs7nQLhh4xa7nlqgBaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528735;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=p3B7wJJxp+8xLq0F9dgXJAiz4GvJ3R/CVjVkuvPqM6o=;
+	b=FvCBZ/9C4S4S9sPCRYJ4BTYY8hF9m9CXKNMNxqQU4avWpLQ0QnP/KVMi1nnKBKhLA4pv
+	 l4mABzJB8NmREsOW1QDAQvZZ5dPmT/BJCEnObdAaP6RLMPCXLciEbMDv+8T2qXeAQfYvz
+	 vwqlsGqUa9Zt9MYXuziQRgMqa/U1mqfyAjhJKeBmsaaymAVZXr95DNz/XkrHmj1pWew7z
+	 YORDEWZh3iMYWhCe9meL+zXDnEArYCCuGbHDALuPicmjZ6GhcH+pM9wlW2dZv/b5u8zRY
+	 zLTaFhlleCq0tl9skOjHjOK6ipTMndcASanU1BypB5k/v5iDtLjrD1aP0F2BLIeAvTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qwerdf.com;
-	spf=pass smtp.mailfrom=em1458948.qwerdf.com;
-	dkim=pass header.d=qwerdf.com header.i=@qwerdf.com header.a=rsa-sha256 header.s=s1458948 header.b=JJAUad0t;
-	arc=none smtp.remote-ip=158.120.82.124
-Received: from a4i636.smtp2go.com (a4i636.smtp2go.com [158.120.82.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BtcH1ZP7;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23886606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23886606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=qwerdf.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1458948.qwerdf.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC5F9606A31F;
+	Tue, 29 Dec 2026 07:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC5F9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qwerdf.com header.i=@qwerdf.com header.a=rsa-sha256 header.s=s1458948 header.b=JJAUad0t
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qwerdf.com;
- i=@qwerdf.com; q=dns/txt; s=s1458948; t=1798528658; h=from : subject :
- to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=Pza52DNILz/KD4GXqJy75bO5stUI/+UBOmnB4nY0kRM=;
- b=JJAUad0twursQvg1B5VIQv27PLU6b4VX9coLBsutg3lSe2BlbtZHfMfQtdCKy+LPWhNbL
- K/Ax2JoGuqraY9Nu23S1ddwSK0TA2X4drBuVnzWC5y76Wlm52rbYMkKih5V7M+BUKUWfcV9
- dwm4GqN6+MYmYNt1IyXHL5kGl4z7T/uAvXrB4D9zXATIfm4s2M9EU7oZZ2zbXW9rDABQGq7
- 8he527HtxikA1u2nQJUBGTiOc2YCGZJ8y3COBtde0zH8gMkrWhZD21o7APWsIiIyUQIYAup
- bQcWDQ8INQa8fnzMk0v8znSUPAXfUBqDM1LLwcO7oLDeHvVdPcrCj8QS4CEQ==
-Received: from [10.190.253.92] (helo=qwerdf.com)
-	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
-	(Exim 4.100.3)
-	(envelope-from <oss@qwerdf.com>)
-	id 1xiRSa-AIkwcC8qW5A-KNRT;
-	Tue, 29 Dec 2026 07:17:29 +0000
-From: Xiaozhong Zhou <oss@qwerdf.com>
-To: Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Simon Horman <horms@kernel.org>,
-	Aleksander Jan Bajkowski <olek2@wp.pl>,
-	Benjamin Larsson <benjamin.larsson@genexis.eu>,
-	"Chester A . Unal" <chester.a.unal@arinc9.com>,
-	Christian Marangi <ansuelsmth@gmail.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>
-Subject: [PATCH net] Revert "net: phy: mediatek: enable interrupts on AN7581"
-Date: Tue, 29 Dec 2026 07:17:13 +0000
-Message-ID: <20261229071713.226007-1-oss@qwerdf.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BtcH1ZP7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798528734; x=1830064734;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=p3B7wJJxp+8xLq0F9dgXJAiz4GvJ3R/CVjVkuvPqM6o=;
+  b=BtcH1ZP7zHwkWWplvmVhZdQADDZ5dYk8Z4MqgYUco3Bf+KPyC4adG1Wj
+   7D/EJWKpDblIdwwFFPP9fNfl9hN27a84szEPwbgeD7549lS3CP22SWBqO
+   tOVMkLMzcpkYHhBYK8f8LKCLESVKWOzKhYkDl+rylaE8dUIGGVuoaC4px
+   0KplcOaYJGY2OoAmZo8tT+oo1LDC8BnTl0b1TbWass6x4d6+IidfJ16mD
+   UN3WdF6nJ6+XAi5XvhqAPsGHf9j/eaYnLdpRK6r+HnO+wdM71O/3qV8pP
+   WYPUMKn6LNq6Y/YrCOVSiebClzpjvVsYUsP/HXwBNhYsnVcs6Q0Dut5/g
+   Q==;
+X-CSE-ConnectionGUID: FkFDiRO5SZK4dn6N+03Lqw==
+X-CSE-MsgGUID: wIlc4ZWPReqUGFETvX+wcA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7058698"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7058698"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 23:18:53 -0800
+X-CSE-ConnectionGUID: OYTttznYSCCmjTUYsKYPsA==
+X-CSE-MsgGUID: UqfcDlXoSdCY7lZ3eVR6BA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="20927196"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 23:18:51 -0800
+Date: Tue, 29 Dec 2026 15:18:47 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Daejun Park <daejun7.park@samsung.com>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
+	Theodore Ts'o <tytso@mit.edu>, linux-ext4@vger.kernel.org,
+	yi1.lai@intel.com
+Subject: [linus:master] [ext4]  06954d44c6:
+ fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.works/sec 586.2%
+ improvement
+Message-ID: <20261229081147.c4a29a9f-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,106 +80,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
-Feedback-ID: 1458948m:1458948axAZ4Xe:1458948sk2gY__-A9
-X-smtpcorp-track: 3Y-iftxIDF_z.55P9sa-CRyAi.OQfqJARbPh8
 
-This reverts commit 2e229771543b2b20e1fe29da00df80c917469449.
 
-That commit enabled interrupt handling on MTK_GPHY_ID_AN7581 assuming
-internal switch PHY interrupts behave like MT7988. Unlike AN7581,
-sibling PHYs EN7528 and AN7583 in mtk-ge-soc.c remain on polling.
+Hello,
 
-Discovered in real use on a Nokia XG-040G-MD (Airoha AN7581) running
-an OpenWrt-based Linux 7.4 kernel (with unmodified mtk-ge-soc.c and
-unmodified mt7530 IRQ handling) and an out-of-tree OpenWrt device tree
-declaring "airoha,en7581-switch" with interrupt-controller per
-Documentation/devicetree/bindings/net/dsa/mediatek,mt7530.yaml
-(mt7530-mmio with REGMAP_IRQ, GIC_SPI 31 / GICv3 INTID 63,
-IRQ_TYPE_LEVEL_HIGH). Observed with the external lan1 PHY admin-down,
-link-change interrupts on the internal gigabit ports (lan2-lan4) stall:
-after link-down the interface retains carrier=1, and after link-up
-(with the link partner at 1000Mb/s Full) the port stays stuck in
-NO-CARRIER with 100% packet loss.
+kernel test robot noticed a 586.2% improvement of fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.works/sec on:
 
-Reproducer and register observations on lan3 (gsw_phy3, interrupts =
-<3>) with lan1 admin-down:
-- Bring lan3 link down or up while monitoring /proc/interrupts and
-  /sys/class/net/lan3/carrier: GICv3 INTID 63 does not increment and
-  carrier does not update.
-- MT7530_SYS_INT_EN (0x7008) reads 0x0000001c. MT7530_SYS_INT_STS
-  (0x700c) persistently reads 0x00080000 at idle (bit 19, masked in
-  0x7008 and unmapped in mt7530_irqs[]) and becomes 0x00080008 when
-  port bit 3 latches during a lan3 link change.
-- An explicit W1C write of 0x00080000 to 0x700c leaves bit 19 stuck at
-  0x00080000 and does not prevent subsequent link-flap stalls.
-- Reading port registers outside the 0x7000 system-control block
-  (MT7530_PMSR_P(), MT753X_PMCR_P(), MT7530_PCR_P()) does not wake
-  GICv3 INTID 63, whereas a single 32-bit CPU read of MT7530_SYS_CTRL
-  (0x7000), MT7530_SYS_INT_EN (0x7008), or MT7530_SYS_INT_STS (0x700c)
-  immediately delivers GICv3 INTID 63 and updates carrier (on 0x700c
-  the read returns 0x00080008 before regmap_irq_thread() clears bit 3
-  back to 0x00080000). That immediate delivery also rules out misrouted
-  GIC_SPI 31 wiring or inverted IRQ polarity in DT.
 
-Because MT7531_PHY_IAC (0x701c) sits in the same 0x7000 system-control
-register block, periodic MDIO polling of another active external PHY on
-the switch MDIO bus may mask this stall during casual testing, though
-that interaction was not directly A/B tested.
+commit: 06954d44c6d0e8f3c1b0d7961ae217795b734c37 ("ext4: spread files of sibling directories over a flex group") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
 
-Reverting in mtk-ge-soc.c is preferred over skipping mt7530_setup_irq()
-for ID_EN7581 because existing device trees declare interrupt-controller
-on the switch and per-PHY interrupts, which would cause
-fwnode_mdiobus_phy_device_register() to hit -EPROBE_DEFER without an
-irq_domain; mt7530.c also cannot suppress it via bus->irq[] because
-fwnode_mdiobus_phy_device_register() overwrites phy->irq from the
-per-PHY DT interrupts property. Since MTK_GPHY_ID_AN7581 is an
-AN7581-internal PHY whose removed callbacks only defer IRQ management
-to the parent switch IRQ controller, cleanly reverting it avoids adding
-a new mt7530 quirk for a regression fix and lets phylib fall back to
-PHY_POLL in phy_probe() (matching EN7528 and AN7583) while keeping
-device trees intact until the switch IRQ delivery issue is understood.
+testcase: fxmark
+config: x86_64-rhel-9.4
+compiler: gcc-14
+test machine: 64 threads 2 sockets Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz (Ice Lake) with 256G memory
+parameters:
 
-Hardware validation on Nokia XG-040G-MD (same Linux 7.4 kernel) verified
-PHY_POLL operation by removing the gsw_phy2-4 interrupts properties in
-DT: lan2-lan4 attach with irq=POLL, GICv3 INTID 63 stays at 0, and lan3
-recovers automatically across 3/3 consecutive link-down/link-up cycles
-with 0% packet loss and unchanged load average (0.00). Dropping
-.config_intr and .handle_interrupt produces the same runtime PHY_POLL
-state: fwnode_irq_get() maps the virq, then
-phy_probe()/phy_attach_direct() overrides phydev->irq to PHY_POLL
-without calling phy_request_interrupt() or unmasking MT7530_SYS_INT_EN.
-This driver-level revert itself has not been separately boot-tested on
-the device.
+	nr_threads: 2c
+	disk: 1SSD
+	media: ssd
+	test: dbench_client
+	fstype: ext4_no_jnl
+	directio: directio
+	cpufreq_governor: performance
 
-Fixes: 2e229771543b ("net: phy: mediatek: enable interrupts on AN7581")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xiaozhong Zhou <oss@qwerdf.com>
----
-Notes:
-- Coordination with net-next: Christian Marangi's pending v8 series
-  splitting Airoha PHYs into drivers/net/phy/mediatek/airoha-ge-soc.c
-  currently copies .config_intr and .handle_interrupt onto
-  AIROHA_GPHY_ID_AN7581; Cc'ing Christian so v9 does not re-introduce
-  them.
 
- drivers/net/phy/mediatek/mtk-ge-soc.c | 2 --
- 1 file changed, 2 deletions(-)
+In addition to that, the commit also has significant impact on the following tests:
 
-diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.c b/drivers/net/phy/mediatek/mtk-ge-soc.c
-index 026ac20d..35d5a495 100644
---- a/drivers/net/phy/mediatek/mtk-ge-soc.c
-+++ b/drivers/net/phy/mediatek/mtk-ge-soc.c
-@@ -1572,8 +1572,6 @@ static struct phy_driver mtk_socphy_driver[] = {
- 	{
- 		PHY_ID_MATCH_EXACT(MTK_GPHY_ID_AN7581),
- 		.name		= "Airoha AN7581 PHY",
--		.config_intr	= genphy_no_config_intr,
--		.handle_interrupt = genphy_handle_interrupt_no_ack,
- 		.probe		= an7581_phy_probe,
- 		.led_blink_set	= mt798x_phy_led_blink_set,
- 		.led_brightness_set = mt798x_phy_led_brightness_set,
++------------------+-------------------------------------------------------------------------------------------+
+| testcase: change | fxmark: fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.works/sec 76.1% improvement     |
+| test machine     | 64 threads 2 sockets Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz (Ice Lake) with 256G memory |
+| test parameters  | cpufreq_governor=performance                                                              |
+|                  | directio=bufferedio                                                                       |
+|                  | disk=1SSD                                                                                 |
+|                  | fstype=ext4_no_jnl                                                                        |
+|                  | media=ssd                                                                                 |
+|                  | nr_threads=4                                                                              |
+|                  | test=dbench_client                                                                        |
++------------------+-------------------------------------------------------------------------------------------+
+
+
+Details are as below:
+-------------------------------------------------------------------------------------------------->
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261229/20261229081147.c4a29a9f-lkp@intel.com
+
+=========================================================================================
+compiler/cpufreq_governor/directio/disk/fstype/kconfig/media/nr_threads/rootfs/tbox_group/test/testcase:
+  gcc-14/performance/directio/1SSD/ext4_no_jnl/x86_64-rhel-9.4/ssd/2c/debian-13-x86_64-20250902.cgz/lkp-icl-2sp8/dbench_client/fxmark
+
+commit: 
+  6025f9d156 ("ext4: check return value of blkdev_issue_flush() when starting a fast commit")
+  06954d44c6 ("ext4: spread files of sibling directories over a flex group")
+
+6025f9d156cfb6cd 06954d44c6d0e8f3c1b0d7961ae
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+     61.39 ± 16%    +223.9%     198.84 ± 11%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.iowait_sec
+      1.60 ± 16%    +224.4%       5.18 ± 11%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.iowait_util
+      9.18 ±  3%    +127.9%      20.92 ±  3%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.irq_sec
+      0.24 ±  3%    +128.2%       0.54 ±  3%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.irq_util
+      1.80 ±  6%    +178.4%       5.00 ±  2%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.softirq_sec
+      0.05 ±  6%    +178.8%       0.13 ±  2%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.softirq_util
+      1813           -15.8%       1526        fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.sys_sec
+     47.18           -15.7%      39.77        fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.sys_util
+     54.76 ±  6%    +238.8%     185.55 ±  4%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.user_sec
+      1.42 ±  6%    +239.3%       4.83 ±  4%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.user_util
+      2036 ± 13%    +586.2%      13975 ±  5%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.works/sec
+  86054582 ±  9%    +371.3%  4.055e+08 ±  4%  fxmark.time.file_system_outputs
+     15066 ±  6%    +219.2%      48094 ±  4%  fxmark.time.involuntary_context_switches
+      2647            -8.9%       2410        fxmark.time.percent_of_cpu_this_job_got
+      1810           -15.9%       1522        fxmark.time.system_time
+     37.34 ±  9%    +334.2%     162.16 ±  4%  fxmark.time.user_time
+   1330164 ±  9%    +362.5%    6151456 ±  4%  fxmark.time.voluntary_context_switches
+
+
+***************************************************************************************************
+lkp-icl-2sp8: 64 threads 2 sockets Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz (Ice Lake) with 256G memory
+=========================================================================================
+compiler/cpufreq_governor/directio/disk/fstype/kconfig/media/nr_threads/rootfs/tbox_group/test/testcase:
+  gcc-14/performance/bufferedio/1SSD/ext4_no_jnl/x86_64-rhel-9.4/ssd/4/debian-13-x86_64-20250902.cgz/lkp-icl-2sp8/dbench_client/fxmark
+
+commit: 
+  6025f9d156 ("ext4: check return value of blkdev_issue_flush() when starting a fast commit")
+  06954d44c6 ("ext4: spread files of sibling directories over a flex group")
+
+6025f9d156cfb6cd 06954d44c6d0e8f3c1b0d7961ae 
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+     18.08 ±  5%     +44.1%      26.05        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.iowait_sec
+      0.47 ±  5%     +44.1%       0.68        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.iowait_util
+      3.50 ±  4%     +38.7%       4.86 ±  2%  fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.irq_sec
+      0.09 ±  4%     +38.7%       0.13 ±  2%  fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.irq_util
+      1.09 ±  4%     +12.5%       1.23 ±  4%  fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.softirq_sec
+      0.03 ±  4%     +12.5%       0.03 ±  4%  fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.softirq_util
+    190.52           -15.5%     160.96        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.sys_sec
+      4.96           -15.5%       4.19        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.sys_util
+     46.98 ±  2%     +39.1%      65.34        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.user_sec
+      1.22 ±  2%     +39.1%       1.70        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.user_util
+      3123 ±  5%     +76.1%       5499        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.works/sec
+  87526074 ±  4%     +60.1%  1.402e+08        fxmark.time.file_system_outputs
+     12058 ±  5%     +67.6%      20214        fxmark.time.involuntary_context_switches
+    309.33            -4.8%     294.33        fxmark.time.percent_of_cpu_this_job_got
+    186.70           -15.5%     157.73        fxmark.time.system_time
+     29.93 ±  3%     +61.1%      48.22        fxmark.time.user_time
+   1285349 ±  4%     +60.2%    2058738        fxmark.time.voluntary_context_switches
+
+
+Disclaimer:
+Results have been estimated based on internal Intel analysis and are provided
+for informational purposes only. Any difference in system hardware or software
+design or configuration may affect actual performance.
+
+
 -- 
-2.43.0
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
 
