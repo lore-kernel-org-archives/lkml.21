@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798513408;
-	b=C+YO0/JMP14JwmBCOVxgEk9qr0Vz39vxEuV2KI2vok3iQsyn8m7hUSJFKdoTioQRg+3Y
-	 xaMhCJ0glJ9sXjrqyvYVItLSkT2YedoyXGnw4puaoZ4Ro/oX+565AETr7Fsf2X5ib5X7C
-	 USX+bx3Nx4UNAKtbZFffcrr1VuChfLcEn6z8RDKVuSgPXDo2QAuQfhaPDrFiAsQbyNaii
-	 V8aHtTbdqvGkiQJ/fRH0150AQrQxu6wCQsbcR/DsotOXKxX7jsAgGvSkUaM+XdK9CSMfU
-	 mAglS1paWrzAcWYE/PJpW3L44nsnt3aJqZRQkx170AYYpIdvGtJZnNNXANu9QHIdcAw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798513408;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798513635;
+	b=RxJ7nQFu0O0IKbvWsr/f5M5CPi+38KK3fEcOvmQMHKjOgKdXZZ3vNGw2zlDkdK0GVCjC
+	 sdnjPhbPT+zJOiyBWhQI9kkpUfSLyI1eqBdxK8BusXkLYLL1VONeXRfBdr6O3C7Y8i3g0
+	 R7Xqa3bxzIVGI2nu/KYLc4kXwchC4g0EMDhYMCFL6bKcsE8kJ3Jes5izFdNrq95aZoRGN
+	 +LIpdyAyZzdUsPf94cj3US0Wsf3UCIM+Pl38WNEaRArbXt3VsTy5dOP4tHAHVsxAilNi9
+	 3QCjd6zgBJQnrYR20AQWcI5Rl1r6Y79PbPYDh8hY8QGDSthViuYiAkXKQ9/2kPIL8vg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798513635;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=AWMqLR28udifaUy7YIK9qAUZMSZOoAyOggsUKpCWd6s=;
-	b=OTb+ypAxcrAJm+H9T69g/q3WuiRDH6fRpSi6u83yRGEDTmnfhwy6Zkrg7+awxJTTVw68
-	 jo2oP2p6txDKFV8K81RsJH2dtLbad1yR8y18O5RJ2p4MjntJxTpzJ0AIf7s3rLyhYvCQ6
-	 BENXW6aIuhTtX3/DzcR2qbWlwEoANS1HJyL8PV71k9yKdMGYn1vw5Zz9n3j72Ox6QTXxD
-	 5xmoWVPOKliUsiO6B/p/rY2NS14PMk6Vkj5lQGd22P7/xIF2yZwsapiodQP8fK64d6qon
-	 ktIBa2hiY8rvQ/j+5IcfW3YwnInD1GmBRho6aHu6GaxTXIV3vJBxBS2iiH3NNSlrbLw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pGJHdYrgjKoBLBU616xCoPQG2ObxmWjPuCOrXXDB/Sc=;
+	b=SlgmvZq/VIqibLouQLHa2gwvd/kbaOpKGu3MSwlmBsn0Pt9XHf8Z5frSoIx3GZ3a2frG
+	 Y1awUZZaG9m2o1/TyvuhMiuv97sua6jox4fNn/XZijlgTFbiJoTAPrpizVJq9TtaMfuUr
+	 vJ63rIbiH4tWLjoqEe8FhXWT2WFaEwHLm1plWxOSdJ4W12OXWiJyBiEEqjma4MvPl8t0w
+	 TnnWCkeh5ZonVgwuhHb55scyGTtIF341uFoGVoZGSlbwUthF9rkO3Iys6da4G0iutRAvW
+	 Xwx0FbtzfyocPhQiXUe/lrPqsNwa28kXDOkjDN2utzXKpTs67jKlDTcCRlwvcAPIXJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NpCvrBU1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mhob8WRf;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D96606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:03:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43D96606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E01606A684
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:07:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5E01606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NpCvrBU1
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4efce28383aso3532347f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:03:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798513407; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lbW8jS9mgi27xlnrXqK6zUE5s19ehB0fHaLinnl/Xqygf8nASmBsil3VTf0qmBT1cY
-         qV83iRt4k4eqDs/6C1gtLY08j+BfrDm4eYBeKawFeLkGlsuc3QzDIPwZS3gihlQI5g0n
-         ckcDzJa6z+3Go/gnIrutra0qTkVRMQmSqhyYRdLiqp1hffPe4aslHNjHCwr4uXwV0zAW
-         TYGSAzw4ozSvBVGeqttFPuLzDJu9hthjRJYJhTuC0yNorIVuDBgMkBSiegmvzMvN2YEx
-         pgueEQYl0hH311FIbutCCrsc7wjQLIwRVdETzgJDnD2TDdWE6KV7Ls7JOErcoWJtW0sQ
-         vuzQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AWMqLR28udifaUy7YIK9qAUZMSZOoAyOggsUKpCWd6s=;
-        fh=3FNcQ0uWz2C0Zox3EHxza6lP0F69+DeEhjpYpAKnjhc=;
-        b=LOt3dBbXmM7tlyGJ+0OdZpirxYuTMbqFpzKo4mM1yNhD0HVL4q2Jo5UY7Y/Is0u5rs
-         /CttJhFfpVe3/oFEO8/yjmZb69/OxKcYUdqguBw8npcjE3jbCn72yAFwHmqBR9YQVDoY
-         pHQDjuBCHcgYXqQRPPa7X9nFyr0QUqz8oG0DS41/XYjN7ZdfQDKQsheZxJR5ih+pe5jn
-         vAkiy3BXM2qM8135X8ddZOrGPF8x3MfgpMn2JGZOJ6L2dY7wPNM2PSzuI1EEo5AOBlWR
-         DSexA6MlyFJAQQPpvf9mL4dDcBfbHAUYm/3WBjfYWmiyQtnsbF5wrGlP2yZ/RcYenrtX
-         4cIg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mhob8WRf
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-89d3a4c9fe6so489527b3a.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:07:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798513407; x=1799118207; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AWMqLR28udifaUy7YIK9qAUZMSZOoAyOggsUKpCWd6s=;
-        b=NpCvrBU1Vhzr0ZuYppLLR2woA/vaDRjgzAAE0JNgzDgiFewDxrfDoNP2V7yJ73ma5w
-         e6GEYG+ldAPXgdiWh01xPge9hKr+NY5NMDGHM6zhizbyK+T+ZWvwJDs8WOdvHPss03fB
-         qrrIqbXMvjVtKpGJizaUSrtOL/cXVCf6P1jtLIZZiuvl5MNU/d4eq1F8ktHoU9c+lz9J
-         29ASltcOLcdw5PbOWdtuQnKhIm91S3QPBl09MvYDZ3t+61VO9TbI9WUyOyvI6B742X7u
-         cx39Sq/MB/g2DqUT8nzGpBi/5lreqpgDIabjP6SR4D6n1tK/DZgpYsiVbAgNEd74jtkS
-         Ko3g==
+        d=gmail.com; s=20260707; t=1798513634; x=1799118434; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pGJHdYrgjKoBLBU616xCoPQG2ObxmWjPuCOrXXDB/Sc=;
+        b=Mhob8WRfYTiqf5QR31ZkMAL8hFrYf42rxtBaH5I7tlTLi1ZCOWrzFvWEGZp4VMysdX
+         nAY3LZ5lH7eXclq6+13S2nxNnQepixNl4Wl8DpiGqGz8I+P48uOUp5LPtP0xgliFwIix
+         SyWpwz6wtlRHU5H34RiVMDNqXwvHKLfzjK3SLULrYBJ0g3HgCc+Sxl5ryrO/tj3Ip8WH
+         VZd8tWm24v87KU3h82QpmXKYoDX3ShBhNjqOi/FIw5ilMshw6m9ERHCrCIMb+/9cA0Tr
+         zGqFjC4MXRuGVmaLWT7DQwGagtGuGh0JqJJ4eJ18uXVyembV9DWlbft9DL8aFgXMCE59
+         3ctQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798513407; x=1799118207;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AWMqLR28udifaUy7YIK9qAUZMSZOoAyOggsUKpCWd6s=;
-        b=f7e9Zlk5EKm+0ujrUX1ogoWLBm8ekK4cVUf1z2TJStIlp8ymj5TOgrqAV8n/1HldVK
-         WXiEBlEyKqJ7JNxGJ9w5IapYeieZYDdDzmroInFa+5rFTpyX7zVNS6bq7KQRDMfVC5/F
-         IZrp3DX+NEIcmfAdWHbUafVJjXq2kpXg4fKa8V0QfuwDlaLKYBl8/UKhlwhiMbjqGkvX
-         LF1wP//Ckv5J7RFD959HE10Kc38M1sgFvgd/nYPwWhR9s54+yvNRAdefMY5+eXmzl//y
-         uBa9p5/OTJLYJ7AMK+fEd7OHhTEdhy8MrO706QYZCSRnxJ9yQ241qPr8ZdHGqk3sfEGo
-         TrJA==
-X-Forwarded-Encrypted: i=1; AL+hErHX76mDNOesY+QBzKw5GMCH6Dq1/IQ28lM2dKYlfnNz+92nW7FlFwnJp56I5/GHznlxR3K0fuaV+QfQrJ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFrDdN0QHRAjtjTKZPFXtN3NJQSyMDhzAx6F+rC/KlwTVaaE/+Q
-	aEfYoFIPRaYp4S2jB5UgWKxx/xPmmjNtWqDNT/EIinkvfiIm5izVavrSw8FjP9qW9uaxJV4/+14
-	CI2YjsywcQLDu1vV5bA9Im1o4k/6jErs=
-X-Gm-Gg: AZFdTZeIFbvPp2a+bTc/vvhEnoahtWsE0bkJZYk3ASFZhS41R5ctw8wGcgrPu/1yXI/
-	VJqnX8qnnGotRANOiYbb7XJOwnUaf/wUcBRp08wXMchSK/bx0Lmm22NHS9y71k/u2IQhFSyJxEK
-	a+wAB7UYCGjkVngkV5HtB5B+z/OB/rMH02NC4tsI2sAypdKCEkPETCIrCwj/G8EzTmFhvWsnP4J
-	GAqypC37jQX5/+KnfA3ltOPg+rwIFVP3UuKt8PAm2rWe8eFgS2L+kA68nejwzZ+ThNdfaSoIugG
-	KRhOE1lC37+hDZ+uoP/nb/51PtIDmbcdQ/axYw0dIEV5N44jJgxbUUvM1l0tx8OcQSUGwcVmzZY
-	xHglbKjGhtuYTSlc+TilW0nn518xSSfCSHI4XPnGVuKp3XVDsQayIrWhKnd8=
-X-Received: by 2002:adf:e014:0:20b0:4f1:70a6:59d9 with SMTP id
- ffacd0b85a97d-4f170a65b8cmr2472562f8f.16.1798513406369; Mon, 28 Dec 2026
- 19:03:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798513634; x=1799118434;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pGJHdYrgjKoBLBU616xCoPQG2ObxmWjPuCOrXXDB/Sc=;
+        b=Lprc/vxYf+vbafAhkx7xGRFQ+TWUoTDMvy6nc7ctac3N6b1pkjRQRuu4282MfZ92xC
+         57luAlSOAEOI+RXaLOjvyBItrYTJXrSCm1xT+6Io/9nTav+qiEtGl6XDwSaJpm48ph5Z
+         CDsCEQMZVRdtAYPK6vaHf9qS89bqHWCDY0/TMpMdmdRZo8h4oDcKiX61Dt05UryJJuX/
+         OqMToEVB3EbZmz6oel/og4TglDLTMIkiC1NunKM32v7hiZ8XNHaYLP1djxnLRcB/Yi2v
+         QwldUI6JNCyh3fhjcs0xJGuVyN+M4hGzwVjeXFwJMgxeDNzoPXusO/ytnMaYu4VyxsDZ
+         LPKA==
+X-Forwarded-Encrypted: i=1; AL+hErGoETwf0FfvN7byNb176BSr9D5ES6NEoI3xw6+YHBH1r2M1wf2aJbjI86aDkzLcl7GZowAZt4BMJzxgPgU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFa6pCbbbtGLm0q94bn1EHE5C1sWV1PQ1K9gwg3IqWWU0gyYIAo
+	iujVC5q1d621XFG3Ffa60zs8GAd15l54FcgeK0eOptZw1vPzOZulUYeY
+X-Gm-Gg: AZFdTZfx32QsnX+AMsh5PwW7C5M7s26LEZzXYXY9Ntku/QQcHgvOdfXD7WwVROZ3BJB
+	E/53nZ5FR6wnp7yMp0bVoc3JwgPQQkWuU2SbBC+bKGvzPayIhUpFmFyGQ1By13Cu00xZ33HCTln
+	x72iS6yp0euWTP+hPhcxzl68yrqqRLvQ6W4beRhoXK+T+AnuSBo8omGfH5+j7499RzeGNkDjd3i
+	lXTDmid5Bbc+s1xOh4lKzJMFOH/BON0wYPxunUe/R1PIwzN4J9shVgBEWe3vcv2LVwP5POi+PLH
+	zC5glHrExq96/8cCKzfDE4pUP2qqfbrTU3WTyGJLs1xh0eYtcdFd8vynzzs+wrFkNluy2VOJDTv
+	PqsPGLa73ClssbFCpwMH30CFq22+j48m51eK/Fb371BFx0QoUBSzploqBN1cTbczjdoaUSMoiH5
+	/TRRXdsb24cJiXn0SB0GMSuJRKLtiKTsqCrvY2GRqRA3ZBefOAQ3gmUKiedDRU7GLAuAZAJReGn
+	oqKb+oBx6qg//VaBhNy0MsWXmp1mDCkBfMAvz0eicZ5s8KgCZfMT3l9znAiaJjI53o2ku4XQlDQ
+	KmQvnPuZOYSdWmNgrMrrwRwj987HOMzdXBnE7j/i0TCd4FLWXAghZkpB44Kix8rwCfN36tc=
+X-Received: by 2002:a17:902:d58b:b0:2f7:1a51:56cb with SMTP id d9443c01a7336-2f772374163mr297239665ad.4.1798513633958;
+        Mon, 28 Dec 2026 19:07:13 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f712e37061sm176407655ad.16.2026.12.28.19.07.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 19:07:13 -0800 (PST)
+From: Junzhe Yu <junzheyu1@gmail.com>
+To: Lee Jones <lee@kernel.org>
+Cc: linux-leds@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Pavel Machek <pavel@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	Piotr Kubik <piotr@kubik.pl>
+Subject: [REGRESSION] leds: trigger: gpio: gpiod_put() on a borrowed (NONEXCLUSIVE) descriptor frees another driver's line
+Date: Tue, 29 Dec 2026 03:07:09 +0000
+Message-ID: <20261229110708.623785608-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,123 +100,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <6b2d0354.814921c8.554b7.0003.GAE@google.com> <tencent_DB3E8B887C7B93356EB458CDC49AFB833406@qq.com>
-In-Reply-To: <tencent_DB3E8B887C7B93356EB458CDC49AFB833406@qq.com>
-From: Ryusuke Konishi <konishi.ryusuke@gmail.com>
-Date: Tue, 29 Dec 2026 12:03:08 +0900
-X-Gm-Features: Aa3M54oDr7yEg-pWkC44QdKi5uzCwQx96kdaui2hnwQYeCSnANZEN_WbL7PNHBI
-Message-ID: <CAKFNMo=XYphjKF1KFCJQ4W3vY8o-c4zYKkTyeJ5gdtO0y3vrzA@mail.gmail.com>
-Subject: Re: [PATCH] nilfs2: do not WARN when a block to be written is missing
- in the b-tree
-To: Shuai Liu <847807867@qq.com>
-Cc: linux-nilfs@vger.kernel.org, slava@dubeyko.com, penberg@cs.helsinki.fi, 
-	akpm@linux-foundation.org, 
-	syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 29, 2026 at 10:57=E2=80=AFAM Shuai Liu wrote:
->
-> nilfs_btree_assign() looks up the parent index entry for each dirty
-> buffer that the segment constructor is about to write, using the key
-> read from the buffer itself (key 0 of the node header, or the data
-> block key).  On a filesystem whose b-tree is inconsistent -- e.g. after
-> garbage collection was fed malformed virtual block descriptors through
-> the NILFS_IOCTL_CLEAN_SEGMENTS ioctl -- this lookup can fail with
-> -ENOENT because the block to be written is no longer referenced by any
-> parent index entry.
->
-> In that case the code only raised WARN_ON(ret =3D=3D -ENOENT) and went on=
-,
-> returning the raw -ENOENT to the segment constructor.  This both
-> triggers a warning (and a panic under panic_on_warn) on recoverable
-> metadata corruption and skips the "broken bmap" error reporting that
-> other broken-bmap paths perform, so the filesystem is not switched to
-> read-only.
->
-> Handle the -ENOENT lookup miss the same way nilfs_btree_propagate()
-> already does: report the inconsistency with nilfs_crit() and return
-> -EINVAL, which nilfs_bmap_assign() converts into a "broken bmap" error
-> and -EIO, aborting the segment construction cleanly.
->
->   WARNING: fs/nilfs2/btree.c:2362 at nilfs_btree_assign+0x2a5/0x370, CPU#=
-0: repro/9279
->   ...
->    nilfs_bmap_assign+0x3d/0x90
->    nilfs_segctor_do_construct+0x8c1/0x2510
->    nilfs_clean_segments+0x1fb/0x3f0
->    nilfs_ioctl_clean_segments.constprop.0+0x53e/0x700
->
-> Verified on QEMU/x86_64 with the syzbot reproducer: the warning no
-> longer fires and the construction fails with "NILFS error ... broken
-> bmap (inode number=3D15)" followed by a read-only remount, matching the
-> handling of the nilfs_direct_assign() path.
->
-> Fixes: 1f5abe7e7dbc ("nilfs2: replace BUG_ON and BUG calls triggerable fr=
-om ioctl")
-> Reported-by: syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3Dfe82ed06173461b15f1f
-> Signed-off-by: Shuai Liu <847807867@qq.com>
-> ---
+Hello,
 
-Hi Shuai,
+Commit 26e15f2558f6 ("leds: trigger: gpio: Use
+GPIOD_FLAGS_BIT_NONEXCLUSIVE", in v7.4) made gpio_trig_activate() request
+its trigger-sources GPIO with GPIOD_FLAGS_BIT_NONEXCLUSIVE. That flag is
+the deprecated "shared GPIO" hack in gpiolib: when the line is already
+claimed by another driver, gpiod_find_and_request() catches the -EBUSY
+from gpiod_request() and returns the descriptor as a *borrowed* pointer
+with no reference of its own -- no gpio_device_get(), and the module
+reference taken by try_module_get() was already dropped again on the
+-EBUSY path (drivers/gpio/gpiolib.c, gpiod_request()).
 
-Thank you for the report and the patch.
+gpio_trig_deactivate() and the request_threaded_irq() error path of
+gpio_trig_activate() still call gpiod_put() on that descriptor
+unconditionally. gpiod_put() -> gpiod_free() then:
 
-At this point, I am not convinced that simply replacing WARN_ON() with
-nilfs_crit() and returning -EINVAL is the right fix.  Returning -EINVAL
-from nilfs_btree_assign() causes the bmap layer to treat the filesystem
-as corrupted, which not only switches it to read-only but can also set a
-persistent error flag in the superblock.  Therefore, we should only
-return -EINVAL to the bmap layer when the filesystem is genuinely
-corrupted, and we need to determine whether that is really the case here.
+  - runs gpiod_free_commit() on the line the other driver still owns:
+    calls the chip's .free(), clears the owner's label and the REQUESTED
+    flag, so the line silently becomes free while the owner still holds
+    it (a second requester can then take over the line);
+  - drops a module reference and a gpio_device reference the trigger
+    never took.
 
-Also, while the patch mentions matching nilfs_direct_assign(), the
-handling in nilfs_direct_assign() itself may not be right and might
-actually need to be fixed as well.
+This is reachable exactly in the scenario the commit message describes
+(SFP Mod-abs/Rx_LOS shared between the sfp driver and an LED trigger):
+bind the line to a driver, then `echo gpio >
+/sys/class/leds/<led>/trigger` followed by
+`echo none > /sys/class/leds/<led>/trigger`. A board can also wire the
+same line into several LED nodes' trigger-sources; every activated
+trigger instance borrows independently and puts on deactivate, so the
+gpio_device reference count drains with every cycle. When it reaches
+zero, the gpio_device (and its descriptor array) are freed under the
+still-open chip and owner fds, ending in a KASAN use-after-free.
 
-We need to isolate the root cause first -- specifically, whether this is
-caused by invalid parameters passed through the ioctl, and why a lookup
-error that should have been caught during the propagate phase is instead
-happening later in nilfs_btree_assign().
+Reproducer (root in a QEMU guest, gpio-sim + a one-file fixture module
+that only registers two LED class devices wired to the sim line, since no
+in-tree board currently lists a driver-owned GPIO in an LED's
+trigger-sources):
 
-If you have time to dig deeper into this, that would be very helpful.
-On our side, we are going to defer the detailed review during the
-year-end merge window (echoing Linus's call in his 7.4-rc7 mail as
-well), and we will pick it back up after that.
+  - gpio-sim chip "kvtsim" (1 line) via configfs;
+  - consumer claims kvtsim:0 through the chardev uAPI
+    (GPIO_V2_GET_LINE_IOCTL), keeps the fd open;
+  - per round: echo gpio > /sys/class/leds/kvtled{1,2}/trigger
+      dmesg: "leds kvtledN: nonexclusive access to GPIO for
+      trigger-sources, consider updating your code to using
+      gpio-shared-proxy"
+      /sys/kernel/debug/gpio shows the owner's label clobbered to
+      "led-trigger";
+      echo none > /sys/class/leds/kvtled{1,2}/trigger
+      the line reads as free while the consumer fd is still open;
+  - round 8: the gpio_device has been freed by the previous round's
+    gpiod_put() and the next activation dies with
+        BUG: KASAN: slab-use-after-free in gpio_device_find+0x2c1/0x2e0
+        Read of size 1 at addr ff110001062a603c by task repro/285
+        Freed by task 285:
+        kasan_save_stack+0x33/0x60
+        kasan_save_track+0x14/0x40
+        kasan_save_free_info+0x3b/0x60
+        __kasan_slab_free+0x57/0x80
+        kfree+0x2e7/0x510
+        device_release+0xc8/0x240
+        kobject_put+0x1f9/0x280
+        gpio_trig_deactivate+0x7e/0xb0
+        __led_trigger_set.constprop.0+0x2c8/0xa80
+        trigger_write+0x20b/0x280
+        kernfs_fop_write_iter+0x2f0/0x490
+        vfs_write+0x5e0/0x1030
+        ksys_write+0xf4/0x1c0
+        do_syscall_64+0x10b/0x5f0
+        entry_SYSCALL_64_after_hwframe+0x77/0x7f
+      followed by a page fault and an Oops in gpiolib_seq_show()
+      (the PoC reads /sys/kernel/debug/gpio after each round).
 
-Thanks again for your contribution and patience.
+On c44104f3642d (v7.4-rc3-803), KASAN + lockdep, oops=panic, the run above
+reproduces on every try. master ec4bfec84a86 (2026-12-28) has the same
+code.
 
-Best regards,
-Ryusuke Konishi
+The commit was also queued as an AUTOSEL backport for 6.12-6.18
+(https://lore.kernel.org/linux-leds/20260831133314.4125787-347-sashal@kernel.org/),
+and a review reply to that mail already points at a refcount underflow
+when the shared GPIO is released; this report is a reproducer for it.
 
+With the flag dropped again (below), the same run fails cleanly with
+-EBUSY on the owned line, exactly as before the commit, and the owner's
+line is untouched. The diff is the revert of 26e15f2558f6; if the SFP
+sharing is still wanted, the gpio-shared-proxy mechanism (CONFIG_GPIO_SHARED
++ CONFIG_GPIO_SHARED_PROXY) is the replacement gpiolib itself points to on
+the borrowed path.
 
->  fs/nilfs2/btree.c | 8 +++++++-
->  1 file changed, 7 insertions(+), 1 deletion(-)
->
-> diff --git a/fs/nilfs2/btree.c b/fs/nilfs2/btree.c
-> index 552ae7199592..1f0620ef4613 100644
-> --- a/fs/nilfs2/btree.c
-> +++ b/fs/nilfs2/btree.c
-> @@ -2359,7 +2359,13 @@ static int nilfs_btree_assign(struct nilfs_bmap *b=
-tree,
->
->         ret =3D nilfs_btree_do_lookup(btree, path, key, NULL, level + 1, =
-0);
->         if (ret < 0) {
-> -               WARN_ON(ret =3D=3D -ENOENT);
-> +               if (unlikely(ret =3D=3D -ENOENT)) {
-> +                       nilfs_crit(btree->b_inode->i_sb,
-> +                                  "writing node/leaf block does not appe=
-ar in b-tree (ino=3D%llu) at key=3D%llu, level=3D%d",
-> +                                  btree->b_inode->i_ino,
-> +                                  (unsigned long long)key, level);
-> +                       ret =3D -EINVAL;
-> +               }
->                 goto out;
->         }
->
-> --
-> 2.43.0
->
+I can send the fixture module, the PoC and the full log if you want them.
+
+Thanks,
+Junzhe Yu
+junzheyu1@gmail.com
+
+Fixes: 26e15f2558f6 ("leds: trigger: gpio: Use GPIOD_FLAGS_BIT_NONEXCLUSIVE")
+---
+ drivers/leds/trigger/ledtrig-gpio.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/drivers/leds/trigger/ledtrig-gpio.c b/drivers/leds/trigger/ledtrig-gpio.c
+index 3b3e686..fc911df 100644
+--- a/drivers/leds/trigger/ledtrig-gpio.c
++++ b/drivers/leds/trigger/ledtrig-gpio.c
+@@ -86,8 +86,7 @@ static int gpio_trig_activate(struct led_classdev *led)
+ 	 * The generic property "trigger-sources" is followed,
+ 	 * and we hope that this is a GPIO.
+ 	 */
+-	gpio_data->gpiod = gpiod_get_optional(dev, "trigger-sources",
+-					      GPIOD_IN | GPIOD_FLAGS_BIT_NONEXCLUSIVE);
++	gpio_data->gpiod = gpiod_get_optional(dev, "trigger-sources", GPIOD_IN);
+ 	if (IS_ERR(gpio_data->gpiod)) {
+ 		ret = PTR_ERR(gpio_data->gpiod);
+ 		kfree(gpio_data);
