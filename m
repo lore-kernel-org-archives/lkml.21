@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798567456;
-	b=o20ejGeC7S8Wqw5BUXp8nKhIwrEOupQKVA2IarZryzyzY37AsdQ819eRZqvL8mHpM4j7
-	 ykx0rz/vz/xrEYOvslLU6s0ydmMUB9g3dj2gr7vJvVecc+0Fx/og0igBC/3arDgZaLBO9
-	 O1euVPNLJTr44eAJsvC1T0rr/2kmIdrcy8F4nnluW1O5OCI9Bf00Jy5kq3KuraDavKPHy
-	 xiHzfaJ1jR2NiDcsBVq4BtkpYUSWQHVCSUs2RmoFzPnnZ3CIh7Oz61EUAHef3ijjERcZx
-	 mbWdnbx9Fd/caLIlEzQZMMSLCISiRdGTuRRd0mRTy46y/rOXTv++BVwCQQx2y7GldMQ==
+	t=1798567627;
+	b=uyW3cEa/17iVIk2ou+bbVgsivBbXOSpqJA0NDB24vvzxUPqiD2QqmnFSpruwC4+Qjz29
+	 Czx18D5DVgMuDdBssBuc7xqKEspR+vVrDFv/FSvwAVBUz4Y77WHxjo38karJ8l5YoQ//U
+	 OZP5se1QGoFpK7/rZY5WPO6GQfS6Z3+++JFp+dSoUNrfVSaf6gnaKbk1ZI0P0u7dNoagZ
+	 YAnLI4gSmfCKcHWr32Dj4boJDYBGc+FxpcI4GYHshcfd7o64NDF3Hve8Vy0PySiicUjH7
+	 0p/vkFxETMMSQGRqY+gmGXRPcwmo5P+9t3zJxR/xOt0cFcw5dsWuqsUTurOVtpH2Uaw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798567456;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vgciJ/IP//kXIGm7t3k/cOOjtZBNFgXLGB2riCaL7Hw=;
-	b=Nu2qSd8ljQq4mgBJMkl1yZ9+4YKDE7xjOKFqywNyqRyd29HqBwVVSAABcSYE/uU7LgyF
-	 S2IiTyMuEB3so6pznVrdTDzyYO5yeiLG6RewceuP60ZILkseTCI93avNnY+PKP83U1lZg
-	 qehqQ9YHxSF5555dr2viXHlrYMFU3+/G/P+vLPWN3e275c6/l7p38abcVW/idcsbECA3L
-	 hlyBtLKDxti8sNVvoTNuIRQ2w+oPeA5qDZjwT+F3ovCc8ULMXarHx6QnqTgwP0Wm/Jd5i
-	 rOlkN7ds3GxuIHP+1vmfDgNY91swYmNcx/0BJOm771WB/WXwPYYkbXGDuVWZT13rIvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567627;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=BjA0gvvNSJroCN/q5uzoB6EIk3KeW68+reL76H0Nq7Q=;
+	b=apvoKSmqIxNiNagTTNhbkChVeB4k7bomdtwieZVsT7NNPnOW10SHxQ5rpFVOImbmSdUW
+	 jNnNDcIybxrCEDz0p16pF2mLQc9dOzFIzeiTfeq/OiDoBpTAf30mzviwuAO7v9j/Alh8c
+	 K66UgvHN3AtyqNTpU54pm00RsWaW/NlYLFN3ZczYgeMLuZFsABoeJQhvY24SVRE8Epo+z
+	 IGeuDdC0nWV/XZcFaVL5kRtQ2UH9fv4XeB3QI6KuPZrz5QcH8lVqYZ6dY5UoDWg6/pZdq
+	 OaU5YAvPlvcE3ySaq36GwLn2ohtF299rh+D6wCY3RS1O5uRugjdvVzFgBGxzpR4ZQYw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="NcKMsx2/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F03E606A31F;
-	Tue, 29 Dec 2026 18:04:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcKMsx2/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798567456;
-	b=qa7XO2jMROfxWIbXdNMXmwBeBLbYyYvrNf+ErafsNKl5eqsYUX3Dg8uWRRnYjutea5Yt
-	 qOiqw7kyzteRwbGquUl5cii22WRE6Lf1bNnsf4TE3/+ikfFgPIUxsdUJI1P+0N8bE4iBG
-	 ijM+BHzLiJ/Nyd0Zo4cK1SW75vOuxLvTmKffFzf+yCDIKjS0EjhBR15SG2yUStUA+wIZp
-	 LRiZ4bhRETkR9+0LA/WJVAk7nGKuqz6Xw9kiCzcYriW4xw628mWbAff8eXqDKnCejgr86
-	 9THIhY77FJkdN2IspzuZORq/t8EhkgbkbsQGXpZfubVXlpGgWB7tzvaR1ZMjTz2zk2w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798567456;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vgciJ/IP//kXIGm7t3k/cOOjtZBNFgXLGB2riCaL7Hw=;
-	b=m93T7wKnSdJ61s81R03YPx1mN9XN8Y1Y8Ku+C0fZZuZpm2bDMIkfqRv3+JWLEQwXFoPz
-	 v17wP28wi4UL5ZtkIBoizWdWQoSVPcTrl+cIzIfa37/+37sTRgzXGrOYP3Au/s1HSdz1w
-	 X6XV/KCUsGzg9Zx5kvWMVx1sWKPHZk7DWxmhUufv2RRvqtYW5HUt+lD3tN9x4po10Yfy5
-	 WxsSG2/hanIpH+HeDKQzQpWUYWbntdUA5JduV0yNSjvrblwxC/rt4nmACUHEmgSOQyOME
-	 DLA9UCAecMBhH3G+SDQKVBgrA3nFJqDpCOmU6VTC7GJjm/HRhSxkn6SuDKeRa8y2z0w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q7pAX9NS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7D3B91F008B0;
-	Tue, 29 Dec 2026 18:04:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798567456;
-	bh=vgciJ/IP//kXIGm7t3k/cOOjtZBNFgXLGB2riCaL7Hw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=NcKMsx2/+XxyKMqQahJnqzB+nTJtXpo+V1DDZoHE4pKJup2TfyVnqDsRaqSAi/2N5
-	 UfMnFLCopAjs8u/IKiMYugKrF9OJMWMzBhWdeeR5gsP1u7nJfO2ZsCXtn5hngcSn2W
-	 ey6Gd0tBJXx8iY+8BI0Qyf4BLkdvl+Pf4pdCjn0FmQLwMa6TqYbsZe5bWLbe1jH9iF
-	 pePjgNB+AoTgxkTo8vpc6Jzrko4ZLJ7v0D8982S2+54/cmLnHxGdTSgOEJ0LPFAEJz
-	 SPl49qsREg+yCeF1d4TLkh6grCNi7eebNV6ePLlrKNJxJxgQdcXev9HTq7+HbFERZn
-	 Ah7bZUvSWvsWw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0EA33587FF;
-	Tue, 29 Dec 2026 18:04:15 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Tue, 29 Dec 2026 12:04:15 -0600
-Subject: [PATCH RFC net-next] net: ipa: Halt the channels of the modem when
- it stops
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4784C606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:07:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4784C606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Q7pAX9NS
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-7206decfbc3so3707390eaf.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 10:07:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798567626; cv=none;
+        d=google.com; s=arc-20260327;
+        b=e9UkW3q61jrYXfG5DAC+4SYW7BLm9C9FMZVvWDMGGzztQyxNXDDDcGxCMgzpCwZDla
+         JRmMPAbyKTqeaBqoV69o5UZqZUi97DsYpJuLhsNdqrJoNXXxWtsOh6+mYvQ9ANXzbrFl
+         9StrSaCUmcHIA9y5o6AQG8HuxOHhD2Lj7NzxewI8EXUn7THIn0NIEBAoIp/y+VEWxFhM
+         yevjJB3+dddncU2V4OELR82V3kianEFLa4qYQrHjmYMzS1Ex4/9XM/dfU2tzloWaJyoy
+         HRRAHZnI3JtkmucvSfmGvyICuXGGiS1pOCPxC0kgKokpuZQ3WlEW/MtM8DG2n9i3M98a
+         f7YA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=BjA0gvvNSJroCN/q5uzoB6EIk3KeW68+reL76H0Nq7Q=;
+        fh=cXgbzAOSg9Es7fY7gwwAxjivycEslFsy3u6L6xOHjp0=;
+        b=FRfj5YbSQiQ11poTjd7b7IrNS42xQLaKk5lo73i35hM4UV8mPzDBC+Xk0EMzaVFgFM
+         wW8zLD1hTkncT6MYAKeShxHLygqsXsE92nnMvEc20ytjUUX0gmfwf+RsquMeI9eHkPlT
+         i4nqVlR+sI8xhbEgpjNg5LUlx6G3mUdAufRvWoO5WbER6K4OkXWebSBlPjXWgcmXMLab
+         nkNMISwt8UVOk45JNEShp3ipFFgK1AX94Aslmo2UOvQU4TRXxK5D4HvhGlyG5VUrxqTR
+         vmN66LDWkognuf9F9QfXwm1XMHLRDzAogFb5LszxIY+IbGxcwXGip3098zHmIZ/yZWbA
+         U6Yw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798567626; x=1799172426; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BjA0gvvNSJroCN/q5uzoB6EIk3KeW68+reL76H0Nq7Q=;
+        b=Q7pAX9NSIrcSPorZULO7Q2gzi5CM0mPsAQLl1nT0bANvVlS88udRt7QeRuixhggNQ8
+         RBJgBWLY9FmNb6TrpuF2E3JeLkbzAKxowZf1PDjSYKklBWllrVYWE6KIEyptGT1YDDXx
+         p2GhGiq8ZeizAodSKF43SzQCjbcaqo5GqZIU4LzLgq89/VC656OpCFMW4k4bw21ul8NZ
+         xWTVY0BlYaqLhohvNfALda/PmK8/4tMgLgvrKi13YE4Znlf/M6eygjG4R9yI7sOAhhKr
+         wUuv9P08yjVTWjSkDWbur59eCSSbO8Udg9jTXOEYhzcWuyeF/fxmOacH2NwkhKmZsw2h
+         DxyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798567626; x=1799172426;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=BjA0gvvNSJroCN/q5uzoB6EIk3KeW68+reL76H0Nq7Q=;
+        b=DW4tULHmty34Wi0FdVI3xmeoiYVMjyCDveqnGYNFzr9P0p5zSlTnd9tYbXPpvWhoj/
+         CJyhd/QRm0srMqDRUm6BocCbSFFaqAZvQ4FNS7NvuMV3g+0Qy9u+ncK7/9Is79Obn2HC
+         d/bIXi7AK/mzlNKRG5KZY9WRSsm6C1xIDxukPdtbbLtItS7NdrGm3FP6rbg5UIssN5ht
+         oF47cH4X4ehfTwgvdrY6HEB56Di3n+UHoFbE1yzMi+G2LqUz2rGADNIqLmeCIoRJgG1D
+         vP7FtLVZ6KFTVNaVLrbyJKDIdy6QhCGG4JghNHr0R+Z8ZRbmBU74Lc5bL6TLydvaNIZt
+         i2Lg==
+X-Forwarded-Encrypted: i=1; AL+hErFqagpNWiCzXaYdzwUgionGjbPNewK6s9hpDC53mXZUBdPp5okf0nonl4N9Py2w2D8JaSHiaMc4Vg06K9o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFk+bPRmhKjJ4+mtQLwRPEz4Lu/6rC662zhbaJ0vG5Zx4UP5gXT
+	Ik69QC40PhAz2LfcfTNNblMMUHfcPx5r4aLv4n/tNXEmcLHTLOf9v4JE0NzNM07ctjJRM0KDW6B
+	893Ch03O3f4wRkzQI+mlD3KmTcK149yF14Kkbqt18
+X-Gm-Gg: AZFdTZfAkIz++pvvb5NzQXej5pj+Dk94geLNfvbGufUCSo5BhsD06H4EQYMOQzTsrvg
+	ikPJ1/udF3FzlpMLMbDZjpaKtdiH0VWJ4VoEiLXyrU1sDzvkVFkbmlNFVH26ARpE2Tvza1k5X7x
+	2XLyxKyMdkeft6BzkavKV5rkIr63EoOn3m7x7ae6orJJhMThzpBzNUOgHcZzPyZxGW0Cq5VDUAt
+	5WhnPfZF9rWmIgZVZxJA669uXmIVW7TC+wem23fOLdYmXfkwMN5Xv8Cy0JK8VmkhR+K8vWVlN9T
+	fRt1ajarPOn7/s9DTeOniAGXuOwBCJ1lG9nJTmoEH5lqXzymcgc3fM3Tq/miJF3Jx/nYiT6uE2v
+	8H4fksrYKAInNjYub4sRyBMKELVDzS9Ym19o4mO3elRAdX5vQzT5O7BGpRWOWN3e6SDYO2lFsNZ
+	B0AVTFhjBltKZ6EDkHax0nsPl41P88TgT9STeaP7TVLkb5qY/7koQI+dEI
+X-Received: by 2002:a4a:d1e6:0:b0:739:5d3:e85c with SMTP id
+ 006d021491bc7-73ac720c046mr13321907eaf.76.1798567625591; Tue, 29 Dec 2026
+ 10:07:05 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,193 +104,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-ipa-modem-halt-v1-1-e9ce647e61c6@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAB72M2sC/yWMQQrCMBREr1L+2g8mmIJuBQ/gtriIzcR+sWlJ0
- lIovbupLt8w762UEAWJLtVKEbMkGUIBdaio7Wx4gcUVJn3UtdL6zDJa7geHnjv7yWyUMfXJWeX
- hqUhjhJflF2zofrvuW0DmgCXT439I0/ONNu9Z2rYvAF9KIYMAAAA=
-X-Change-ID: 20261229-ipa-modem-halt-515564da1fef
-To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798567454; l=6374;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=GsercoEv4E4QsEW6c7tsttomo9pBlqBGGGFiem4bsjE=;
- b=MltvgBu7flKgrB7pF8vFIsvhV/covW+m8YKp9d9RRaCgzOmQ6/2xbHhbykmTv0AAvP54MG3XC
- OeMSGcK4o2zC3iGbDsy9f9g05hzxYwX5Su66ds0SRTpbTcHp1ExMGg9
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261217225428.2470806-1-rathodpriyank@google.com> <20261217225428.2470806-3-rathodpriyank@google.com>
+In-Reply-To: <20261217225428.2470806-3-rathodpriyank@google.com>
+From: Jacob Moroni <jmoroni@google.com>
+Date: Tue, 29 Dec 2026 13:06:53 -0500
+X-Gm-Features: Aa3M54r5DEgGNBp6FOtLyazqmgjDcD8aScaYTZgEQL8E-ShqEeDmvnMtIY5mtsE
+Message-ID: <CAHYDg1SYQ6kcXEF7hsd3Av4H0hUhT1YZGe_=JTcZ3Kf9bKB+aw@mail.gmail.com>
+Subject: Re: [PATCH 2/2] RDMA/irdma: Skip hardware teardown when the PCI
+ function is unreachable
+To: Priyank Rathod <rathodpriyank@google.com>
+Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+Hi,
 
-When the modem stops or crashes, the driver resets the tables and the
-memory of the modem, but leaves its GSI channels as they are. Only on
-IPA v4.2, where the AP allocates the channels for the modem, are they
-halted, and only when the driver is torn down.
+I am not sure if this is the right approach. Can we hold off until
+the existing IDPF/IRDMA reset fixes[1] have landed then re-evaluate?
+I think most of this would look different on top of them (see below).
 
-The vendor driver halts all channels of the modem at each stop, from IPA
-v4.0 on. On older versions it halts only those that carry data from the
-IPA to the modem.
+A few concerns I have:
 
-Do the same as the last step before the modem is shut off. On an SDX72
-(IPA v6.0) five of its ten channels were still running at this point.
+- Reads from a device that is gone are expected to return all 1s
+  and the driver needs to tolerate that. If a platform turns the
+  UR into a fatal error, I don't see how the driver can reliably
+  work around that because the device can go away at any point,
+  including between our pci_device_is_present() check and the
+  MMIO (so all of the checks are inherently racy).
+- pci_device_is_present() also returns false in transient cases (RRS
+  after a reset, link down during recovery), so "unreachable" can be
+  latched for a device that is coming back. I'd rather not have irdma
+  infer this from a config read at all.
+- This adds ~60 irdma_pci_unreachable()/irdma_latch_pci_unreachable()
+  checks across 9 files. That is hard to review and hard to keep
+  correct as the driver changes. I'd much rather have a single
+  notification from the PCI driver.
 
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
----
-net-next is closed at the moment. This is an RFC and not meant to be
-applied yet.
+Regarding [1]: it adds events from idpf to irdma for reset/removal and
+makes the destroy paths wait until the HW is known to be stopped and
+then succeed. A function that is gone is the same case, so on top of
+that I think this could be reduced to idpf telling irdma that the
+device is gone (it is the PCI driver, so it is the one that knows)
+instead of irdma probing config space. It would also avoid failing the
+destroys with -ENODEV, which leaks the pinned pages for dereg_mr.
 
-It is an RFC because the change was not tested alone, and not in this
-form. All tests were on one device, an Inseego FX4200 (SDX72, of the SDX75
-family), with 6.18.68 started from RAM by the vendor kernel and with
-test-only changes, among them the support for its IPA v6.0, which is not
-upstream:
+Other nits:
 
- - Without the change: the second start of the modem in one boot reset the
-   whole system, in 2 of 2 tries.
- - With this change and the one in the remoteproc driver named below: no
-   reset in 2 of 2 tries, but only one of them says something about it.
-   In the first, the secure world refused the image of the modem with
-   -EINVAL at the second start, so the modem did not get to the point where
-   the reset came before. The cause is not known.
-   In the second, the second start worked: the modem registered, carried a
-   small data session, ran for 60 s and stopped cleanly.
+- This is a pretty big patch. I think the atomic AH create change
+  should be a separate fix (good catch).
+- The commit message is more verbose than necessary.
 
-The other change is "remoteproc: qcom: pas: Hand the extra memory over at
-each start", sent to linux-remoteproc as an RFC as well. Which of the two
-is needed is not known, they were only tested together. The two do not
-depend on each other to apply or to build.
+Thanks,
+Jake
 
-The tested code is the same change made in 6.18, except that it waited 1 to
-2 ms between the tries of a halt command; this version does not. This
-version is compile tested only, for arm64 with W=1.
-
-Not tested: a crash of the modem, and any other version of the IPA. This
-patch does change what happens on those: from IPA v4.0 on all channels of
-the modem are halted when it stops, before that only the ones towards the
-modem.
-
-As far as I found it on 2026-12-29, "firmware: qcom: pas" (v4) touches only
-ipa_main.c of this driver, and this patch does not change that file.
-
-This work was written with Claude, an AI coding assistant, from the
-analysis to the text.
----
- drivers/net/ipa/gsi.c          |  2 +-
- drivers/net/ipa/gsi.h          |  9 +++++++++
- drivers/net/ipa/ipa_endpoint.c | 18 ++++++++++++++++++
- drivers/net/ipa/ipa_endpoint.h |  2 ++
- drivers/net/ipa/ipa_modem.c    |  6 ++++++
- 5 files changed, 36 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ipa/gsi.c b/drivers/net/ipa/gsi.c
-index 624649484..6d4852695 100644
---- a/drivers/net/ipa/gsi.c
-+++ b/drivers/net/ipa/gsi.c
-@@ -1822,7 +1822,7 @@ static int gsi_modem_channel_alloc(struct gsi *gsi, u32 channel_id)
- 				   GSI_GENERIC_ALLOCATE_CHANNEL, 0);
- }
- 
--static void gsi_modem_channel_halt(struct gsi *gsi, u32 channel_id)
-+void gsi_modem_channel_halt(struct gsi *gsi, u32 channel_id)
- {
- 	u32 retries = GSI_CHANNEL_MODEM_HALT_RETRIES;
- 	int ret;
-diff --git a/drivers/net/ipa/gsi.h b/drivers/net/ipa/gsi.h
-index 9d8e05d95..7b902a12d 100644
---- a/drivers/net/ipa/gsi.h
-+++ b/drivers/net/ipa/gsi.h
-@@ -198,6 +198,15 @@ int gsi_channel_start(struct gsi *gsi, u32 channel_id);
-  */
- int gsi_channel_stop(struct gsi *gsi, u32 channel_id);
- 
-+/**
-+ * gsi_modem_channel_halt() - Halt a GSI channel of the modem
-+ * @gsi:	GSI pointer returned by gsi_setup()
-+ * @channel_id:	Modem channel to halt
-+ *
-+ * A channel that is not running is left as it is, without an error.
-+ */
-+void gsi_modem_channel_halt(struct gsi *gsi, u32 channel_id);
-+
- /**
-  * gsi_modem_channel_flow_control() - Set channel flow control state (IPA v4.2+)
-  * @gsi:	GSI pointer returned by gsi_setup()
-diff --git a/drivers/net/ipa/ipa_endpoint.c b/drivers/net/ipa/ipa_endpoint.c
-index 0bd9b9fbb..5ec12f637 100644
---- a/drivers/net/ipa/ipa_endpoint.c
-+++ b/drivers/net/ipa/ipa_endpoint.c
-@@ -596,6 +596,24 @@ void ipa_endpoint_modem_pause_all(struct ipa *ipa, bool enable)
- 	}
- }
- 
-+/* Halt the GSI channels of all modem endpoints; only RX before IPA v4.0 */
-+void ipa_endpoint_modem_halt_all(struct ipa *ipa)
-+{
-+	u32 endpoint_id = 0;
-+
-+	while (endpoint_id < ipa->endpoint_count) {
-+		struct ipa_endpoint *endpoint = &ipa->endpoint[endpoint_id++];
-+
-+		if (endpoint->ee_id != GSI_EE_MODEM)
-+			continue;
-+
-+		if (endpoint->toward_ipa && ipa->version < IPA_VERSION_4_0)
-+			continue;
-+
-+		gsi_modem_channel_halt(&ipa->gsi, endpoint->channel_id);
-+	}
-+}
-+
- /* Reset all modem endpoints to use the default exception endpoint */
- int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa)
- {
-diff --git a/drivers/net/ipa/ipa_endpoint.h b/drivers/net/ipa/ipa_endpoint.h
-index e7d8ae6c6..c2aca9a0e 100644
---- a/drivers/net/ipa/ipa_endpoint.h
-+++ b/drivers/net/ipa/ipa_endpoint.h
-@@ -173,6 +173,8 @@ void ipa_endpoint_modem_hol_block_clear_all(struct ipa *ipa);
- 
- void ipa_endpoint_modem_pause_all(struct ipa *ipa, bool enable);
- 
-+void ipa_endpoint_modem_halt_all(struct ipa *ipa);
-+
- int ipa_endpoint_modem_exception_reset_all(struct ipa *ipa);
- 
- int ipa_endpoint_skb_tx(struct ipa_endpoint *endpoint, struct sk_buff *skb);
-diff --git a/drivers/net/ipa/ipa_modem.c b/drivers/net/ipa/ipa_modem.c
-index d84c1dbd3..ff4544329 100644
---- a/drivers/net/ipa/ipa_modem.c
-+++ b/drivers/net/ipa/ipa_modem.c
-@@ -444,6 +444,12 @@ static void ipa_modem_crashed(struct ipa *ipa)
- 	if (ret)
- 		dev_err(dev, "error %d zeroing modem memory regions\n", ret);
- 
-+	/* Flow control is off again.  Drop what the IPA still has for the
-+	 * modem, then halt the modem's channels, before it is shut off.
-+	 */
-+	ipa_endpoint_modem_hol_block_clear_all(ipa);
-+	ipa_endpoint_modem_halt_all(ipa);
-+
- out_power_put:
- 	(void)pm_runtime_put_autosuspend(dev);
- }
-
----
-base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
-change-id: 20261229-ipa-modem-halt-515564da1fef
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
-
+[1] https://lore.kernel.org/intel-wired-lan/20261214234204.3449583-1-jmoroni@google.com/
