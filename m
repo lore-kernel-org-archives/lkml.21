@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.34.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798513637;
-	b=GQE5wKUL0+i4OXGhZUyXiAGlFCZ7idtc8Ir89bl/4yQ2KEn2FplyaGKCdj7tHymOzmK8
-	 X479IEEkfIc/zFIzEkn/uP6T3q1eG6luWIAUnupsSpwM3wecJOGuHbpc2B7YlcSSebiVJ
-	 YNztKgnt60YU1QgiFbF5YFJO+Kau19WJ3s3u2wYNPuZ2lrhAUxE5l6rQLVSN19ETqb+3G
-	 8MMPFcTyjl6h5E8OXIpvUUbqgmB1csAS+Yd6ypjNUad2EvlvZJPhVdmQs4zE+4SH8qNqM
-	 CJUbe7PRNTZprVvhjYFgcHtq0Xd8R41IHOlRQruxJ25Zd9whkKQbt2N/6gDVz0ukWzA==
+	t=1798513673;
+	b=tYNvQD8gqF6ScdDnxxyBBHSXeiCKp+2ewRi7bbNTcpyRvD9p5oPYc6w4ucG/+7nSxVdz
+	 ZHy9HPNfgi8oo51+t6BNXEZdzeLLDrTRQRykFPomtSwubBYljEcHCKmdKPX/WAyLKqo9b
+	 yw2RQ85o3v+WLIEROHISR+MkmxGyyBGide2SRPQs27LqDvFZcw4R4L1pePuQvBb6tBp2B
+	 8LX9vvGkij0vDReF5nNUm4UsShfRD5fgbrAjnmFZX1el4eHMw+B03Pb9siz2tc8+EfMKK
+	 sRwwXyuLp37RYtthRlnbL6ee4HLt//4bqUGFK5nKrjkqXWuiruMbWbmg3ISLtoBDbeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798513637;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type;
-	bh=jug40rm7qeHrZmTZRsRSj84W7hSTmy3nWKg0/iU78gM=;
-	b=0Jyi4HmDOMi3EWKcSlKBnPSltwlb9Y+r7PFsCVqRAK3HMAIotSfK4RzZw4JsmTao0DKf
-	 ATEAGCaIb+F8R0K6mbn9PZIKutdD9XWApri6cwusqYttrSLvkKq7wINN92SGtrEaRKq9K
-	 6vnvKTLq09KoSVcR0yVCY0bNI69dx4L7RwUr45+W++4Db12L5BoyXldFvomPbdo1CDJ2F
-	 /LAKRLiNP/lVIoVAf3ZdQgGq3kw3hz6YpUn7agQxHwpTKfNrErWG124uPSteQxjya1UcD
-	 EGGbC+nXVEq5pFpzmgwZ58s829QY3ql1eUitQidvkMChadkyniQeNSuyiftxfLkG3VA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798513673;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=gSF+PrZWeuwZypE91VBP3UX0i9Dc2he/IdtssxjNpAI=;
+	b=i0Gz50Ff9nKvWjZCuR48pKeo4PqO73JlIHRykU7M2LabrqoPYR5oCwRMsxCdW5ryaBl/
+	 +x6X4kXCh8lMgfds+TXS35SwF8UyLOcmHUla/PGa+EQiXHnRCgLDEYBSJ+QRQryh1RmvD
+	 8Qd3LO/4cXws87wwsinwPZXRFCbj9eJlYbP2ujruzZKbBiJ5xfMEKDIrsbgAIbcEetm16
+	 sh7XCnrYAlpMTkexQ3CrbK3FIo5pS7vZ/2Lkh/UYDSYc0k1aD5IveHxHftgZuY8AfPIZW
+	 ZsW+Kq5DbazecalQxjaMGoQ2NFgV984RxTkcWkab4fl/Z8f2Hy8/dzxpFND1fCsebAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vgpu.io;
-	spf=pass smtp.mailfrom=vgpu.io;
-	dkim=pass header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=ILfrde5P;
-	arc=none smtp.remote-ip=185.70.43.20
-Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=smail.nju.edu.cn;
+	spf=pass smtp.mailfrom=smail.nju.edu.cn;
+	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=iprzW2ik;
+	arc=none smtp.remote-ip=54.206.34.216
+Received: from smtpbgau2.qq.com (smtpbgau2.qq.com [54.206.34.216])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 342C9606A682;
-	Tue, 29 Dec 2026 03:07:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 342C9606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vgpu.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vgpu.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9700A606A683;
+	Tue, 29 Dec 2026 03:07:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9700A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=vgpu.io header.i=@vgpu.io header.a=rsa-sha256 header.s=protonmail2 header.b=ILfrde5P
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vgpu.io;
-	s=protonmail2; t=1798513627; x=1798772827;
-	bh=jug40rm7qeHrZmTZRsRSj84W7hSTmy3nWKg0/iU78gM=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=ILfrde5Prj7aSNvQi2wAIM2vDqUHeMWreqStYhsriEHgCcajEMEKpaY1q+2+NRhrs
-	 HUW6P4Q8XHQ53MMn3nHZYMBR+M5AwDO+uovuPclpH1DERxp8551zJjPqTUNkKvcT2t
-	 Qzkh5pzNrzBJ3GuaOdC4OBbLvTi1ETAeydBaJ6kOAJ7/T/MkFg7MBWyzJ+B1CJUx3G
-	 L2o/EEx/SQRRf6fAV5tk6l6wgEdpniuuhJ2VbfpGnzFJIpIogV/EV5DYSQvE4zyuMp
-	 lY3qmkJJxQwrEpij5jEACT0/X+tAmnSb+9S2hu20VdKuhTPelijCDQ3XW/0WaGF8sD
-	 80NXCvXiKO1Qg==
-Date: Tue, 29 Dec 2026 03:07:00 +0000
-To: Danilo Krummrich <dakr@kernel.org>
-From: Arthur Rasmusson <arthur@vgpu.io>
-Cc: Alexandre Courbot <acourbot@nvidia.com>, =?utf-8?Q?Silas_M=C3=BCller?= <github@silasmueller.de>, "alex@shazbot.org" <alex@shazbot.org>, "jgg@nvidia.com" <jgg@nvidia.com>, "kevin.tian@intel.com" <kevin.tian@intel.com>, "kwankhede@nvidia.com" <kwankhede@nvidia.com>, "airlied@redhat.com" <airlied@redhat.com>, "simona.vetter@ffwll.ch" <simona.vetter@ffwll.ch>, "aliceryhl@google.com" <aliceryhl@google.com>, "lyude.paul@maintainer.cc" <lyude.paul@maintainer.cc>, "bhelgaas@google.com" <bhelgaas@google.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "nova-gpu@lists.linux.dev" <nova-gpu@lists.linux.dev>, "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>, "nouveau@lists.freedesktop.org" <nouveau@lists.freedesktop.org>, "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "zhiw@nvidia.com" <zhiw@nvidia.com>
-Subject: Re: [RFC] vfio/vgsp: mediated vGPU driver for GSP-capable NVIDIA GPUs
-Message-ID: <dKydYbLWQa9tn2WZc2TXi_gDkSnxfrlHKdQqKCCNnfta7dMhT2cgrrTormsBTOjL839X2RXKCzALnyGj4OMGgb-b3wHHxTPLoSEXVWtzEsg=@vgpu.io>
-In-Reply-To: <DNVV8HI4CQ1P.1W0P51QHXOF91@kernel.org>
-References: <ej_U2pF-aqS60dreyWnTAn4m_wJ8RtfHCNK1UkBJ3cdllQDH-qVlbT3psKJkHQ7aGzKEJsbo8W536CjEHUqqwb4H8WzhDsHDjen2NYAwcj8=@vgpu.io> <DNOPHV1U3AJ0.2XF7V3PC8J0UT@kernel.org> <wREQpYucUfOqJ8m_J8-lQrhQFNlpXLgtfJal3ORcqH3x_MnPOK4bGVO5RcOq57emhOhLjns5E16SsfDOOcx1b-6jaIQoQOEiKLcz2nW1-qA=@vgpu.io> <1725902202.211188.1798014227305@webmail.strato.de> <dJvMI4I5o5J2-6pnZQMOriQjOIDf7YnXqItGHJVC9rqrQ4UFUq6xu58W_-fWZItSWdRtI3R0F3ajAFnrXJOMM1Fj6iIanCX0ktjK7xIGpfM=@vgpu.io> <DNSK6003BFIG.FBZX2NJH6V8L@nvidia.com> <FF7qWc06EUKtNuXR4Zg5oDfwS4JpH2HAEkxBUZKeaDXawI-32JyjfK9BGzysZ_B8UDV0SwnhY71FiQqRIdDwRxo_lJrwgf9zNmIRlb24ORs=@vgpu.io> <DNVV8HI4CQ1P.1W0P51QHXOF91@kernel.org>
-Feedback-ID: 83849675:user:proton
-X-Pm-Message-ID: 5ee1742c5a75541ce19a8b68d2f7bdd055a83a51
+	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=iprzW2ik
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
+	s=iohv2404; t=1798513647;
+	bh=gSF+PrZWeuwZypE91VBP3UX0i9Dc2he/IdtssxjNpAI=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=iprzW2ikXEZHLILupHQf8uZAuI7UZ+M/ljtGuhL4hzXe6S/SMoJJ4d7nDmqnIXAJH
+	 9kplzYuzKyi5QJXnxl9kVfYsLnSuYcJXFEtAfiBLZbABu1a49PsRNJfHdq0bFMnT1G
+	 quwhfDA/tIIaXfAzaMGkAezc8wMt/s7k95zFIfiM=
+X-QQ-mid: esmtpgz11t1798513642taf6f22b2
+X-QQ-Originating-IP: WFqxqQUf1qeoiysL9aNPJ1eD38isv0v/9/fFIiloPeg=
+Received: from hepeiyang-vm.wu.lxd ( [36.152.24.145])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 29 Dec 2026 11:07:19 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 5220507733824988997
+EX-QQ-RecipientCnt: 6
+From: Peiyang He <peiyang_he@smail.nju.edu.cn>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Peiyang He <peiyang_he@smail.nju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH rdma-rc v2] RDMA/cma: Skip P_Key lookup for iWARP in cma_bind_loopback
+Date: Tue, 29 Dec 2026 11:07:06 +0800
+Message-ID: <66EBE94BD218E0FF+20261229030706.1140577-1-peiyang_he@smail.nju.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,148 +70,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="------016ee76840bededd252f7796bbf7db3c1514b2c3373d0b145c81a7a0035f31a5"; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: OdagxnCWHD+yV2BXeRvW5C35VrkVSy2C0D4EfDrvtjXovRiJe1xkRHTR
+	Wa9G1xfDK7vO2Y+KAaAwzRswuMj97Qn5A7MHVInAGPytrXjdTnKNV0+16U0KhoUoiWa7Kj7
+	94tASHomOcQmAkqav3hINQSjJNdjgKWK15/Uy0vNJ7GaNJLkwGU8sCv02tl5lJbcFQJuFM2
+	p6bNlyEumYnaJ6WCMNj7yOuYKAfExkOfSQNNAiQAp4SOHY2+WxUzESRD7UgcOsEQ6xjO9cT
+	Vsr0qxnOOKrR63Ete6mbhgUUzo8/ijRDm2sUJ69FPN9tE218M8VnumbNOKYAlicgWjSs8CO
+	bVHJYhcXuo7VCnKU4MOdHTEHqvqJTQopVPbYHar2EI+ZqsDAK2KeTDUBXDy8/yBRBbI7R7l
+	Ows9nF29tlxHoFfPzZUgHkDlp9Dq6qyt+8csZkWMYOanNNFmgQWu12KadkJK/yjKhIdlLBq
+	y6AHBt0y5JSbEinjXfaWL4hS9jqvEcahUMaBYVNwN+LYfX9udgRxFGwNrkLkw0L8qJPMWy9
+	Gnxe6F5M6LmbZ/dHMjldK6wnJBPOfkuinEXklP4DTMXr4eyC93CWK6nGyWoEGi/rLEVCA+L
+	/Q1MPsb1ltFhYAI8imcHjMJxXMJEm3sgicE8ykc3tKWw6R/3erOXbCnTIfJQAgCZKW5bunN
+	XmLpcnxGazZxPGYqgo+rVkh7Dl4a1n1FWYmeetAyC1YcA7okopk2xEXBHEd/U2uCG162nCc
+	POWBPOCU790MqO1dDO/sQv4S/xqb6juNyQf/1qOr3U3lD1AFZieZMC3lYvlK61i1LFgHvBj
+	0k4AgphFI1tGB8aAtvrHM3l6AwOjsSLRkkacfEL0FDWnR7jLpvDD96uVq7FdfF8VVdMav5L
+	uR9K1yKYCbJqNxfALZ7dMQSLr6FlabJ2zTMjwZedjxDKyZiyAKpUo4HpO3QcZQ+XNELDmXW
+	snFVFHVp6HfehasEAzhAXNByyTLTjzz3W5oHdq6L0AW6Z4q/+1lX8NE8kAkOxXT0yoiSXWy
+	XdaDg7tbHyB0PcTtWXbWESieXDZv7rn+PQMLMa02nz9M8AIuMKI5tR2pB9/QKiwM1cz9VzG
+	g==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------016ee76840bededd252f7796bbf7db3c1514b2c3373d0b145c81a7a0035f31a5
-Content-Type: multipart/mixed;boundary=---------------------5f4d8aceb32aa62625a5ab19456f4d73
+Calling rdma_resolve_addr() with a loopback or ANY destination address
+such as 127.0.0.1, ::1, 0.0.0.0, or :: on an unbound rdma_cm_id invokes
+cma_resolve_loopback() and cma_bind_loopback(). From userspace, this is
+triggered by RDMA_USER_CM_CMD_RESOLVE_ADDR or RDMA_USER_CM_CMD_RESOLVE_IP.
+When cma_bind_loopback() selects an iWARP device, the call always fails
+with -EINVAL, preventing loopback address resolution from succeeding on
+iWARP devices.
 
------------------------5f4d8aceb32aa62625a5ab19456f4d73
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;charset=utf-8
+The failure occurs because cma_bind_loopback() *unconditionally* calls
+ib_get_cached_pkey(). Because iWARP has no P_Key concept, iWARP drivers
+including siw, cxgb4, qedr, erdma, and irdma leave port_attr.pkey_tbl_len
+set to 0 in iWARP mode. As a result, ib_cache_update() does not allocate
+port_data[port].cache.pkey and ib_get_cached_pkey() returns -EINVAL.
 
-Danilo, no desire to cause friction. I have spent an enormous amount of
-time and energy working on this project which has spanned more than half
-a decade. I would be happy to contribute in whatever way is aligned to the
-present goals of the Nova project, in parts that are presently planned.
+Initialize pkey to 0 and skip ib_get_cached_pkey() for iWARP ports using
+!rdma_protocol_iwarp(), while still calling ib_addr_set_pkey() so any
+stale P_Key previously left in dev_addr is cleared, for example after a
+failed AF_IB bind before ucma_query_device_addr() reads it. This leaves
+IB and RoCE behavior unchanged.
 
-Arthur
+Fixes: 07ebafbaaa72 ("RDMA: iWARP Core Changes.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+---
+Changes in v2:
+- Sashiko review addressed:
+  https://sashiko.dev/#/patchset/5BBAE24F232BD8A2+20261228154034.1072694-1-peiyang_he@smail.nju.edu.cn?part=1
 
+We found this bug while testing RDMA-CM loopback address resolution on
+siw. RDMA_USER_CM_CMD_RESOLVE_ADDR and RDMA_USER_CM_CMD_RESOLVE_IP calls
+that should succeed consistently failed with -EINVAL; inspecting the
+code along that path revealed the unconditional P_Key lookup in
+cma_bind_loopback(). After this fix, those calls succeed and complete
+ADDR_RESOLVED and ROUTE_RESOLVED as expected.
 
+ drivers/infiniband/core/cma.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-On Sun, Dec 27, 2026 at 5:24 PM, Danilo Krummrich <dakr@kernel.org> wrote:
+diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
+index a8723848dc83..aa1f614d25e9 100644
+--- a/drivers/infiniband/core/cma.c
++++ b/drivers/infiniband/core/cma.c
+@@ -3450,7 +3450,7 @@ static int cma_bind_loopback(struct rdma_id_private *id_priv)
+ 	union ib_gid gid;
+ 	enum ib_port_state port_state;
+ 	unsigned int p;
+-	u16 pkey;
++	u16 pkey = 0;
+ 	int ret;
+ 
+ 	cma_dev = NULL;
+@@ -3484,9 +3484,11 @@ static int cma_bind_loopback(struct rdma_id_private *id_priv)
+ 	if (ret)
+ 		goto out;
+ 
+-	ret = ib_get_cached_pkey(cma_dev->device, p, 0, &pkey);
+-	if (ret)
+-		goto out;
++	if (!rdma_protocol_iwarp(cma_dev->device, p)) {
++		ret = ib_get_cached_pkey(cma_dev->device, p, 0, &pkey);
++		if (ret)
++			goto out;
++	}
+ 
+ 	id_priv->id.route.addr.dev_addr.dev_type =
+ 		(rdma_protocol_ib(cma_dev->device, p)) ?
 
-> On Thu Dec 24, 2026 at 7:09 AM CET, Arthur Rasmusson wrote:
-> > Kernel governance calls for judging architecture on technical merit an=
-d
-> > community benefit (Documentation/process/code-of-conduct.rst,
-> > Documentation/process/3.Early-stage.rst), not vendor SKU boundaries. A
-> > blanket refusal from an employee of the vendor enforcing that restrict=
-ion
-> > warrants open technical review by the broader DRM, VFIO, and Nova
-> > maintainership.
-> =
-
-
-> I do not plan to engage with this any further. For the reasons below, I =
-don't
-> think this is a good use of time.
-> =
-
-
-> However, since this is going in a questionable direction, I want to say =
-a few
-> words from a broader kernel maintainer perspective that also goes beyond=
- the
-> Nova project.
-> =
-
-
-> There seems to be an expectation that maintainers, reviewers, contributo=
-rs and
-> the broader community (have to) engage with, technically evaluate or eve=
-n
-> eventually accept proposals or code.
-> =
-
-
-> Maintainers have to consider many aspects beyond pure technical evaluati=
-on. For
-> instance, it is important to consider whether a contribution fits the st=
-atus of
-> a project, and whether the maintainers and core contributors find a cont=
-ribution
-> valuable enough, have the capacity to guide it, and are willing to take
-> responsibility for its integration and long-term maintenance.
-> =
-
-
-> Especially when a contribution reaches a certain size and complexity, tr=
-ust
-> becomes increasingly important, as maintainers might not even have the c=
-apacity
-> to maintain the proposed code themselves.
-> =
-
-
-> The obligation to convince maintainers, contributors and the community t=
-hat
-> something is worth spending their time on is on the contributor.
-> =
-
-
-> It is their responsibility to prove that they can produce something that=
- is
-> considered valuable for the project and that they are capable and willin=
-g to do
-> the necessary work to earn the trust of the maintainers and the communit=
-y.
-> =
-
-
-> In this case, we are talking about a proposal to consider inclusion of a=
- project
-> which is neither aligned with the Nova project nor _anywhere close_ to t=
-he
-> standards the kernel and the Nova project expect. It is presented in wha=
-t reads
-> like an LLM-generated mail from an author who, AFAICT, has not previousl=
-y
-> participated in the kernel community.
-> =
-
-
-> Considering the above, none of this is convincing in any way. And immedi=
-ately
-> following up by questioning the integrity of maintainers and contributor=
-s - who
-> have spent many years growing and improving the driver, the ecosystem an=
-d the
-> kernel in general - after receiving pushback is a good way to burn trust=
- for
-> good.
-> =
-
-
-> One of the reasons I asked Alexandre to step up as co-maintainer back th=
-en was
-> that I trust him to help steer the project towards becoming a gold-stand=
-ard
-> upstream driver, with the upstream community's interests in mind. His NA=
-K is
-> entirely consistent with those goals.
-> =
-
-
-> Thanks,
-> Danilo
------------------------5f4d8aceb32aa62625a5ab19456f4d73--
-
---------016ee76840bededd252f7796bbf7db3c1514b2c3373d0b145c81a7a0035f31a5
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wrsEARYKAG0FgmszI8UJEJZwgIvQZNQcRRQAAAAAABwAIHNhbHRAbm90YXRp
-b25zLm9wZW5wZ3Bqcy5vcmcBz5mA6wNuUEx8OO//gbDG0WT6f0u0Nv31iIC/
-y/VOuhYhBJ78HALm50On/E8sR5ZwgIvQZNQcAAC3kwEA65AnCg87LWUbCxdu
-C1nqCJAfHBS7aFbqA5TH049h/WgBAIAzq4tIduGM88IGTOx9uySVErHn6cmf
-FkZD7fy3rccF
-=zazg
------END PGP SIGNATURE-----
-
-
---------016ee76840bededd252f7796bbf7db3c1514b2c3373d0b145c81a7a0035f31a5--
-
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+-- 
+2.43.0
