@@ -1,66 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798565108;
-	b=eryX8i4RtpxxP5ULl6XlTa6GmNz29NhKCSqeoiODdxtHZpYsSpX6ZNJFRZijzyMZKk2B
-	 9mJcwy1I0R8nWNQ3eyUO0iAtR49RwmN8IHHpu/Zv1F/CYLGbehDkcgQbgtsOwrbImB3h6
-	 zygd424gjejFqTuPkNfsK11r9zopC+IY5l0+TulApctCjRSTlCp6hSCXKOiV7az0mECy1
-	 L4jCSS3InMyi08ygMFQp6kwX43KMxSCRKRAZqfW/Q8JOCiSZjGZq9pI4FGAYlYFDafpD7
-	 ufrEeZmkA1L71t7Fur1xCJLxpMbJDUZPksKhnTFwk6JzcI6Mkk7x5OFl45gz8IZ6Eww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798565108;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=V1J5S1pwCupSEChVpMtupd2T97ukg1dyGFJtzzfsifQ=;
-	b=aAecN3uh952ftzD2/JAbCLP5zIp+iSu4swzdxFmHXWYI0XtNaIhBuCDHTljA/9rI3ytB
-	 kmGLrbN7lqrxWi4TWUQoN4znkdsTuLXaugJRyHtmZMwRWBL6FAjGPiuODAtBO6kCu1Wpr
-	 5I0ZkBwQagjML5jr3XJpOZ1u63y5TFDNEhlYHfGl4p7X7yfNvCrrT/6pafCj47VKf41u7
-	 ADGD7bpNlHAUzsDg0DAqaO1/7VUhN84lYJAcjckWNRe2zNZOmyJ1DkA04eOrnzqoB3Ps0
-	 r2Huaaqxhx5URyBwSso1b1mHB+XlmhIUv5CRTl21sXelQm/kIO8sJe0AlXAiUIMvA9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Ian1m30y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.98
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798565180;
+	b=V7mljfHXwKYxeaHtdekss6LurNkCRdwmij8E47q2dDelLKAccTcaYNTenZ1HetID5Cw2
+	 hzRix7Vy4tq7kiQH8jP9dndQcvq1I23/xfIlONR2NHX9gSyquZPm9GkdGyfU72ochHnDg
+	 W+pm91YnTQRk8vixkhCDgcrI2TN3mbjXl9Oe4lPt1wNvHfXY44Ur08iKqa56lg8EOXQ39
+	 jTfHnfIF1Q5wUQ8PbmkD6gbskAqHqJshlFyvwXAkk8QG5TUorIyj8QfoJlAGTrJlRqzAv
+	 VrQibonXaFRbaQRG4oosw6eP/YA51XhvDLAgRe9NpN41UAG+oD/gcEf5ASoRNbos34Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798565180;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=GG5ZVs781ga5NbSFgPAvP1B7296CmRbvDsnmn9w0nx0=;
+	b=p337PMWSTc+WrB+fcC5stqAC0yAU5RBvFOnpRZLVd/bgd45mzdDyshLmO5YXFak/Ae4I
+	 u4bVpS3Kc8L9X+zWK0Ofr23AakplitcLl/B2hMgByg8g4ipBlHRoPWNJJ4uSzhohm7K3N
+	 brz5Uvn7SK5C/aTUIFSHAEa7VGn/JPxyCR7eij0LViWKUiQkGZIwKiB2sLPweOKbvkH5Z
+	 odg0KbaprL9YwQ+G6jNwJAH/QBdDp8+Tvdmog6vyF3PeocwvoztqeGCfpl33PjcICoLhk
+	 ikLmy9mfQLnkuqG/AejUiyVPpzZlMXWCrFKF2c4HX5nblH2nbLBuVa2XC5XB+uYvZ6w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=QQbIuqT5;
+	arc=none smtp.remote-ip=209.85.210.98
+Received: from mail-ot1-f98.google.com (mail-ot1-f98.google.com [209.85.210.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA412606A31F;
-	Tue, 29 Dec 2026 17:25:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA412606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFEB606A68B
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 17:26:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FFEB606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Ian1m30y
-ARC-Seal: i=1; a=rsa-sha256; t=1798565086; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=l9gmJABseCZHWKtEtkMvF/GJZJcczl1Av72+Z4okeDUKMe71h5XLF+NfZuxKtmp9qVeewYhKsYHcXUp6v7MXjgf+igURVjgQwhQp+ZgOI4/IrzeXFUrRIq3bYC7VKbub+7Nhi4GAqvaFRurnXpBeWe+uCHva/zq59XfuXVeXXRg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798565086; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=V1J5S1pwCupSEChVpMtupd2T97ukg1dyGFJtzzfsifQ=; 
-	b=i6KA5YEPms/Phs3BlReQd/syvOnS+JXWOkO+jjqnfm7EsXzfJNsqoEjDDBbQ12BCw+hUBo6ltuIvZlL+RX+pkqabR2Q1UsEmzAjb4RJo5MmFQZGU4QlGeRjkLh++9eU813q/NBtHcNyDCGE1snIyXPUE7zNbWP1cEXisAflw91M=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=Ian1m30yEOmfsf1QCgFgWxhGqw4qMZfrJVgpQg9pBi7Zm/KGtVbAH02BP8pMeRDFgdS6xRu0C2nvQ86wm9YEDt8E+YwtORLZeCbR4qvyNM3jw7/JOZAH1ElRNd3rqjr1S/v8bShsxmXJdBOdnqogvyJGikzOjkyyzRNNu8ZWxPGQ/anxoNmXdJ04NpkokjqZGRqAuJjZtI/oJjcXKCsKxN1cIvqjTZ3eVafk5e3GE9f/30ehmeAfwT3N2DHzQx2GnVi6SOfGRjAAmLbAEl+aLVrWM+HvmO7yZyHQ/iyN+O3oLa6RWFew4ScJt8IcYH10XxX/b34QhVVOuerZa1vIuA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=V1J5S1pwCupSEChVpMtupd2T97ukg1dyGFJtzzfsifQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798565083272283.5048925550798;
-	Tue, 29 Dec 2026 09:24:43 -0800 (PST)
-Message-ID: <65fa0d22f64e9e4bdc3de488403fa805b092a28a.camel@rong.moe>
-Subject: Re: On the hid-lamparray design
-From: Rong Zhang <i@rong.moe>
-To: Cristian Mazzotta <cmmazzo@icloud.com>
-Cc: aczubak@google.com, aer@tuxedocomputers.com, bentiss@kernel.org, 
-	ciro.pedrini@gmail.com, dmitry.torokhov@gmail.com, jikos@kernel.org, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- rydberg@bitmath.org
-In-Reply-To: <20261229144831.8322-1-cmmazzo@icloud.com>
-References: <f07a69ff209b6e1142dc0afad9db73bae3a3660f.camel@rong.moe>
-	 <20261229144831.8322-1-cmmazzo@icloud.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 30 Dec 2026 01:19:38 +0800
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=QQbIuqT5
+Received: by mail-ot1-f98.google.com with SMTP id 46e09a7af769-8654be80da9so4807078a34.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:26:20 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798565179; x=1799169979;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=GG5ZVs781ga5NbSFgPAvP1B7296CmRbvDsnmn9w0nx0=;
+        b=a1EyfzbhM/QkNU29nhh7N18936zU4Osq+ZeXbUKlmU5PlBtqw74kUJ7IlHGTNR1iOf
+         7A+Nki6Zc1XRKpg6JTnNZmcME0fdkgAQy/iuGvawV0bcH0hrqjcwKrOVwz2fDPCzMbn7
+         3vG9jzucJ+e4JiqGr4RczwNsi4EY3C/IEz9C/RebkX+9urHe97Hbr4C8SEWmCHLWyk+7
+         m7DJiKJh6q60qVtleJ8H6zg0+r9PEeTOzOG4Nsl18P08tj4inhqsrPSm7u6+0SUwIidz
+         Fegw53u+4N8+CuKeWwgbnudfzAsHVtsbjmTvS3qNw3H7St6Ao2gpRnG9CAl/lhM9VcCf
+         qhWg==
+X-Forwarded-Encrypted: i=1; AL+hErE4DsSAM0CXmbKocPcrXsgfuHBGi4g+c2+k/8tdUsY3FuxqkFNzn6Y3Q+CC3IQTbONhCiOzDBe6jC8006I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGE0q4t7QY7gk6ILeLVDfWbkvqlNlaD4rGYYlJuvqHDmonwaBTT
+	HNizsyE+k90bbWXQn2yiwbLJ2XYuh91HciW0Vo0prGmwFtQnkLe7lgAoUzpdkihraHL0zpe75vx
+	tZkAkjvP5FkrOSJyzzHYBSPhvB7fHexLemRI+N8nz+MSEz9uvgCwEXOIjoDFp/udHibA6Xq2JDp
+	SPtSEOwGKBaUtSYXHaxUvuV+k55q7R3qB3VyI77VtKvynd7ktgjI9AAFVXPVnR3sxYHR6IixiZw
+	MN/dhiFy50EU2znV9xo9QJj
+X-Gm-Gg: AZFdTZdbHrebeovy8DdYnSr4XoLXh3Wem4kFj9/hCaMmipCoQwswZH138oo1SGAPT+z
+	71ZwYCktDmB9JHz/CJ1cgdW+QHTyw01K39iZZcb9eRpJNYdkzkL5LqS8kCbp8ufwbuFz0d007zS
+	113bPSz7z6nLKkUoxDBS6D06apMH5WbUthUIcA2gI4vVSRHhpJNNjobmKfqvWXd3NZkET6bZFat
+	mELMdjLSptoxlVVGks5afoB/fgb6/D48o9XdiXDphpRrK0bUaDTCS7syLFNblh3gztb8k2F4F1u
+	TjbWqjs9G2ZQu1Q7nNdfMp9GuITK/OKPIeBlrq8j9B9h1j38XxUTBA4YJv2AGHupJf1dQuYjoZQ
+	gxDNsc1YhUJYM4U29nbhW2YcxLYtvBHrOSb9p+98nZ8yZv2NvSnsK7LcrzxQYqxgSYFyLcJ2BeS
+	vDsIySZArL4jL6KmQHoDOniKhSswg+YLoR0RA/DXMZXA/Dp8Lg
+X-Received: by 2002:a05:6830:679f:b0:868:5f23:340d with SMTP id 46e09a7af769-8685f233720mr5385640a34.15.1798565179214;
+        Tue, 29 Dec 2026 09:26:19 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-0.dlp.protect.broadcom.com. [144.49.247.0])
+        by smtp-relay.gmail.com with ESMTPS id 46e09a7af769-8665492294fsm1106033a34.14.2026.12.29.09.26.17
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 29 Dec 2026 09:26:19 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so9370162eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:26:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1798565177; x=1799169977; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GG5ZVs781ga5NbSFgPAvP1B7296CmRbvDsnmn9w0nx0=;
+        b=QQbIuqT52eM73YCqggbLpp29X0qpoZMxzT8jwIEWoEfpO2+oBPJrqJZ89+82+5Tigx
+         UwtxlFFlEfk1bjxIlKxKirGUxrzcGco8QVSnU/toyJoCuOkY8MLJdppqpGSGsb5T/+OJ
+         QUzuLVFNCV0hGCgQA7cbkgpF0eB7XTyHypQso=
+X-Forwarded-Encrypted: i=1; AL+hErElp1BmYnRsJNXE7RRkbUKfnJIvjegH/vPMLueAOb1/ICXFU1xoxc0HgojQB5XBLPdHDX7B2AQ2VgoqJbU=@vger.kernel.org
+X-Received: by 2002:a05:7300:578b:b0:38a:8823:f54b with SMTP id 5a478bee46e88-38b277d112fmr34480513eec.30.1798565176837;
+        Tue, 29 Dec 2026 09:26:16 -0800 (PST)
+X-Received: by 2002:a05:7300:578b:b0:38a:8823:f54b with SMTP id 5a478bee46e88-38b277d112fmr34480473eec.30.1798565176187;
+        Tue, 29 Dec 2026 09:26:16 -0800 (PST)
+Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm37612044eec.18.2026.12.29.09.26.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 09:26:15 -0800 (PST)
+Message-ID: <75ee23e2-52a9-4779-914e-2572c9b7890c@broadcom.com>
+Date: Tue, 29 Dec 2026 09:26:12 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,60 +106,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/7] pmdomain: bcm: bcmbca-pmb: Add BCM47622 support
+To: Ho Jie Feng <hjf3108@gmail.com>, Lee Jones <lee@kernel.org>,
+ Linus Walleij <linusw@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ William Zhang <william.zhang@broadcom.com>,
+ Anand Gore <anand.gore@broadcom.com>, Kursad Oney
+ <kursad.oney@broadcom.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Guenter Roeck <linux@roeck-us.net>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Ulf Hansson <ulfh@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>, mfd@lists.linux.dev,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-hwmon@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-clk@vger.kernel.org,
+ linux-pm@vger.kernel.org
+References: <20261224073316.285601-1-hjf3108@gmail.com>
+ <20261224073316.285601-4-hjf3108@gmail.com>
+Content-Language: en-US
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+Autocrypt: addr=florian.fainelli@broadcom.com; keydata=
+ xsBNBFPAG8ABCAC3EO02urEwipgbUNJ1r6oI2Vr/+uE389lSEShN2PmL3MVnzhViSAtrYxeT
+ M0Txqn1tOWoIc4QUl6Ggqf5KP6FoRkCrgMMTnUAINsINYXK+3OLe7HjP10h2jDRX4Ajs4Ghs
+ JrZOBru6rH0YrgAhr6O5gG7NE1jhly+EsOa2MpwOiXO4DE/YKZGuVe6Bh87WqmILs9KvnNrQ
+ PcycQnYKTVpqE95d4M824M5cuRB6D1GrYovCsjA9uxo22kPdOoQRAu5gBBn3AdtALFyQj9DQ
+ KQuc39/i/Kt6XLZ/RsBc6qLs+p+JnEuPJngTSfWvzGjpx0nkwCMi4yBb+xk7Hki4kEslABEB
+ AAHNMEZsb3JpYW4gRmFpbmVsbGkgPGZsb3JpYW4uZmFpbmVsbGlAYnJvYWRjb20uY29tPsLB
+ IQQQAQgAywUCZWl41AUJI+Jo+hcKAAG/SMv+fS3xUQWa0NryPuoRGjsA3SAUAAAAAAAWAAFr
+ ZXktdXNhZ2UtbWFza0BwZ3AuY29tjDAUgAAAAAAgAAdwcmVmZXJyZWQtZW1haWwtZW5jb2Rp
+ bmdAcGdwLmNvbXBncG1pbWUICwkIBwMCAQoFF4AAAAAZGGxkYXA6Ly9rZXlzLmJyb2FkY29t
+ Lm5ldAUbAwAAAAMWAgEFHgEAAAAEFQgJChYhBNXZKpfnkVze1+R8aIExtcQpvGagAAoJEIEx
+ tcQpvGagWPEH/2l0DNr9QkTwJUxOoP9wgHfmVhqc0ZlDsBFv91I3BbhGKI5UATbipKNqG13Z
+ TsBrJHcrnCqnTRS+8n9/myOF0ng2A4YT0EJnayzHugXm+hrkO5O9UEPJ8a+0553VqyoFhHqA
+ zjxj8fUu1px5cbb4R9G4UAySqyeLLeqnYLCKb4+GklGSBGsLMYvLmIDNYlkhMdnnzsSUAS61
+ WJYW6jjnzMwuKJ0ZHv7xZvSHyhIsFRiYiEs44kiYjbUUMcXor/uLEuTIazGrE3MahuGdjpT2
+ IOjoMiTsbMc0yfhHp6G/2E769oDXMVxCCbMVpA+LUtVIQEA+8Zr6mX0Yk4nDS7OiBlvOwE0E
+ U8AbwQEIAKxr71oqe+0+MYCc7WafWEcpQHFUwvYLcdBoOnmJPxDwDRpvU5LhqSPvk/yJdh9k
+ 4xUDQu3rm1qIW2I9Puk5n/Jz/lZsqGw8T13DKyu8eMcvaA/irm9lX9El27DPHy/0qsxmxVmU
+ pu9y9S+BmaMb2CM9IuyxMWEl9ruWFS2jAWh/R8CrdnL6+zLk60R7XGzmSJqF09vYNlJ6Bdbs
+ MWDXkYWWP5Ub1ZJGNJQ4qT7g8IN0qXxzLQsmz6tbgLMEHYBGx80bBF8AkdThd6SLhreCN7Uh
+ IR/5NXGqotAZao2xlDpJLuOMQtoH9WVNuuxQQZHVd8if+yp6yRJ5DAmIUt5CCPcAEQEAAcLB
+ gQQYAQIBKwUCU8AbwgUbDAAAAMBdIAQZAQgABgUCU8AbwQAKCRCTYAaomC8PVQ0VCACWk3n+
+ obFABEp5Rg6Qvspi9kWXcwCcfZV41OIYWhXMoc57ssjCand5noZi8bKg0bxw4qsg+9cNgZ3P
+ N/DFWcNKcAT3Z2/4fTnJqdJS//YcEhlr8uGs+ZWFcqAPbteFCM4dGDRruo69IrHfyyQGx16s
+ CcFlrN8vD066RKevFepb/ml7eYEdN5SRALyEdQMKeCSf3mectdoECEqdF/MWpfWIYQ1hEfdm
+ C2Kztm+h3Nkt9ZQLqc3wsPJZmbD9T0c9Rphfypgw/SfTf2/CHoYVkKqwUIzI59itl5Lze+R5
+ wDByhWHx2Ud2R7SudmT9XK1e0x7W7a5z11Q6vrzuED5nQvkhAAoJEIExtcQpvGagugcIAJd5
+ EYe6KM6Y6RvI6TvHp+QgbU5dxvjqSiSvam0Ms3QrLidCtantcGT2Wz/2PlbZqkoJxMQc40rb
+ fXa4xQSvJYj0GWpadrDJUvUu3LEsunDCxdWrmbmwGRKqZraV2oG7YEddmDqOe0Xm/NxeSobc
+ MIlnaE6V0U8f5zNHB7Y46yJjjYT/Ds1TJo3pvwevDWPvv6rdBeV07D9s43frUS6xYd1uFxHC
+ 7dZYWJjZmyUf5evr1W1gCgwLXG0PEi9n3qmz1lelQ8lSocmvxBKtMbX/OKhAfuP/iIwnTsww
+ 95A2SaPiQZA51NywV8OFgsN0ITl2PlZ4Tp9hHERDe6nQCsNI/Us=
+In-Reply-To: <20261224073316.285601-4-hjf3108@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Hi Cristian,
 
-On Tue, 2026-12-29 at 08:48 -0600, Cristian Mazzotta wrote:
-> Hi Rong.
->=20
-> I have pushed some new commits onto my GitHub
->=20
-> Link here:
-> https://github.com/BoiledEggs18/linux/commits/lamparray-review/
 
-Thanks! The changes looks good to me.
+On 12/23/2026 11:32 PM, Ho Jie Feng wrote:
+> The BCM47622 uses the same zone control layout as the BCM6846.
+> 
+> Move the domain table to match data and add BCM47622 specific data.
+> 
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+> ---
+>   drivers/pmdomain/bcm/Kconfig      |  5 ++--
+>   drivers/pmdomain/bcm/bcmbca-pmb.c | 42 +++++++++++++++++++++++++++----
+>   2 files changed, 40 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/pmdomain/bcm/Kconfig b/drivers/pmdomain/bcm/Kconfig
+> index fb0c2baea156..66b92e875490 100644
+> --- a/drivers/pmdomain/bcm/Kconfig
+> +++ b/drivers/pmdomain/bcm/Kconfig
+> @@ -38,8 +38,9 @@ config BCMBCA_PMB_POWER
+>   	default MFD_BCMBCA_PMB
+>   	select PM_GENERIC_DOMAINS
+>   	help
+> -	  Provide power domains for BCM6846 blocks through the shared PMC3
+> -	  Power Management Bus regmap, including the XRDP packet processor.
+> +	  Provide power domains for BCM6846 and BCM47622 blocks through the
+> +	  shared PMC3 Power Management Bus regmap, including the XRDP packet
+> +	  processor of BCM6846 and the SPU crypto engine of BCM47622.
+>   
+>   config BCM63XX_POWER
+>   	bool "BCM63xx power domain driver"
+> diff --git a/drivers/pmdomain/bcm/bcmbca-pmb.c b/drivers/pmdomain/bcm/bcmbca-pmb.c
+> index 9a631b7b0360..d95a4a52b265 100644
+> --- a/drivers/pmdomain/bcm/bcmbca-pmb.c
+> +++ b/drivers/pmdomain/bcm/bcmbca-pmb.c
+> @@ -1,16 +1,18 @@
+>   // SPDX-License-Identifier: GPL-2.0-only
+> -/* Broadcom BCM6846 BPCM power zones, accessed through the PMC3 PMB regmap. */
+> +/* Broadcom BCMBCA BPCM power zones, accessed through the PMC3 PMB regmap. */
+>   
+>   #include <linux/bits.h>
+>   #include <linux/mfd/bcmbca-pmb.h>
+>   #include <linux/module.h>
+>   #include <linux/platform_device.h>
+>   #include <linux/pm_domain.h>
+> +#include <linux/property.h>
+>   #include <linux/regmap.h>
+>   
+> +#include <dt-bindings/power/brcm,bcm47622-pmb.h>
+>   #include <dt-bindings/power/brcm,bcm6846-pmb.h>
+>   
+> -/* BCM6846 BPCM zone control, in PMB words, with eight words per zone. */
+> +/* BCM6846/BCM47622 BPCM zone control, in PMB words, with eight words per zone. */
+>   #define BCM6846_ZONE_CONTROL(zone)	(32 + (zone) * 8)
+>   #define BCM6846_ZONE_DPG_EN		BIT(8)
+>   #define BCM6846_ZONE_POWER_DOWN		BIT(9)
+> @@ -33,6 +35,11 @@ struct bcmbca_pmb_power_data {
+>   	unsigned int flags;
+>   };
+>   
+> +struct bcmbca_pmb_power_variant {
+> +	const struct bcmbca_pmb_power_data *domains;
+> +	unsigned int num_domains;
+> +};
+> +
+>   struct bcmbca_pmb_power_domain {
+>   	struct generic_pm_domain genpd;
+>   	struct device *dev;
+> @@ -86,6 +93,26 @@ static const struct bcmbca_pmb_power_data bcm6846_domains[] = {
+>   	},
+>   };
+>   
+> +static const struct bcmbca_pmb_power_variant bcm6846_power_variant = {
+> +	.domains = bcm6846_domains,
+> +	.num_domains = ARRAY_SIZE(bcm6846_domains),
+> +};
+> +
+> +static const struct bcmbca_pmb_power_block bcm47622_crypto[] = { { 0, 1, 1 } };
 
->=20
-> It's 11 small commits, so you can squash them however. They cover your
-> comments on the scan order, idx, the struct layout, and having one
-> snoop per LampArray device, plus some of the smaller Sashiko findings
-> in hid-lamparray.c. I left the hidraw and hid-plugin ones to you.
->=20
-> On the ENE controller, holding each zone, unbinding with both held, and
-> sending out-of-range reports all work with nothing from KASAN or
-> lockdep. The bitmap, leak, and wrong lamp fixes are only from review
-> since I was unable to trigger them on my device.
->=20
-> I have two more questions yet again:
->  - Should I use your new hid_get_feature_report() instead of my own
->    read function? I think it would cover most of your comments on the
->    raw request commit.
+I would use designated initializer names here to make it easier to 
+review and understand how this gets assigned. Moving forward as more 
+blocks get possibly added, it will be more maintainable IMHO. With that:
 
-Yes. I think in this manner you can revert your changes around
-lamparray_extract_field_entry() and use lamparray_extract_usage() as
-before.
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+-- 
+Florian
 
->  - For per-lamparray quirks, how should a quirk say which lamparray
->    device it's for?
-
-Perhaps collection_idx?=C2=A0Note that the collection_idx field should be
-`unsigned int'. UINT_MAX means all.
-
-String-based quirks become
-
-   BUS:VID:PID[:COLLECTION]:flag1|!flag2|flag3=3D789|...
-
->=20
-> After that, I'd like to fix the autonomous mode bug by bringing back
-> led_sysfs_disable() with a workqueue, if that sounds good to you.
-
-Ack.
-
-Thanks,
-Rong
-
->=20
-> Thanks,
-> Cristian Mazzotta
