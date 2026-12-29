@@ -1,104 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563684;
-	b=SM+HXNzG6ljG5Y4qcvCVXwUMJ4fxjfme543LWaX+voCsutQw0fwDwYTtflz4tvVFdLv7
-	 E507JnzF+mEFlp53vGpoBo7EDq1nBZy/L5BWqMrkzMLBWUWtFj3QrYLLEbslKwJ7c7MNy
-	 P+YxhcKC7rQpKzMWYYQM0vm6YTPOjXvZvejkHE7n66d93YAxJYhuLpyYKU/qC6qdR8TD+
-	 lRtYH9b6Zq4L+Sk8JMHNXj399PEEflEOluWlepPV4BmzKxBShJmTbTWrO5g4vyJmsictT
-	 L6cY1kM3RX8x4ZESU9RZafI8qvbQXrER0/okdQ3HF4WumX696xVTDMCan2Cnu+OO/3w==
+	t=1798563905;
+	b=BjtNOExKWcxaESnm9Np0ggNgIllnZTbWcC31un0ZiEBLLl4NsyY3wJMmJIJLz92GMBCO
+	 Q9gWbpPQt4tLY6TDj+AtJfBLQK9oG4esnVxBVAAffYCG43+IAxsM9TjDgal0Ha/fdoeEc
+	 n+X4KLRzxBau5Iwm0c2fjNNk76UBzC943idR7kzuTGwJ7s+/6q1Dlvg0avDclRb9tn9Pu
+	 hlJEkPHEnii9S4by698JoqjOjVt68tD7cJMRpIjB0ePtjTIM0MdFE05tdSqYqkTLy6yNh
+	 xkG7TMrqetH3mlcIYN4xlyI+9NiStBRKoUEVmxg7G4Vuys3w9TACqVzmdJuiBOsCLJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563905;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ixZYGzePNThUAm01MJlQbMpwwOibPUQFSywqxbetvBY=;
-	b=r0bzkoWNf2ihgyE2uRXMitRYs8wyTJ7F1P39m0QFDUxM9U8NFnvlCabQFOTkMtp0+pYv
-	 VHCNwtgCR0282r5tsmwDGmmziLSMJ14dn9Jxr2UbgwQ213QFMeKMv+pQRtKzERblzJARl
-	 9RMOTHonQvh1uY+1IYYaDdVPKGpast0eW0RMxdwDOvzNUVP7OkRPQoPwkG70Wvq3gsdej
-	 C8h9bLGNSPSZHUrpETy28Zcs4gkQLpusasPonaY7HWiLhBCvFkNltnSFqikcdon/+bTr+
-	 wDGaEsVvXGRnI2u9nTX5yZ+PLxbKoJhOfcK6ay5DRgR+JopQtnLK4lIPf3xrNeEcVJw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+ObSyPndw8tNSh6IYsmBnVee12ipLWdn9k+6DLy6abw=;
+	b=tGMb6tgtASSdb8ARxFHJrSErLAyNd6xjQwKRY0oQYub9vesZm37qPm3l4e1LrMOP1Kpp
+	 +47yD+VO6lOxHqjJTPR/EMaze4jzzEm4u0ff2EqxuLg0dQ70E4kz7Z0vMoOekFSNBHqm2
+	 yZgdcwQkMACXb2Y3nId5fE7LT1OsjVLofXuxOYcc/TMwkUN1v6gBhmKv3+Ixaj46V+fJs
+	 G0pYgytuKlTHu46TY1nRt4z8tc7SXwYt3igiqfVVP/rUMbl/WReVid8Ok2VjT7HiBDF7U
+	 xMeCDqfSfh9PdoHeeKto4XLilEQx99nbuCoJGNPMpeRdMaRTiB0yIG/r+y1PiRrKyoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HPDjVfHM;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M+aiXPvh;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D75A606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 17:01:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D75A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319CD606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 17:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 319CD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HPDjVfHM
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce14d974ca7so1734148a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:01:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M+aiXPvh
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386bd881d39so10292001eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:05:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798563683; x=1799168483; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ixZYGzePNThUAm01MJlQbMpwwOibPUQFSywqxbetvBY=;
-        b=HPDjVfHMG3+KCBaeAVF0yxxSlBU6wx0Vl4tXgb2vZAW0TOdafqV7xYuq0+KpSTRn39
-         O8tAjeh/sEyo7aLCYwLBXKkJHbYoLVGPedlDTChtZKFNOuURn0g0lfM5zritXHa0rRbF
-         Cd/y3btwO0a7r335SXMTpIfSJFbTvDe9OFMwMikDEzh23a0//Jt4w3fkO1+mZhNmcbX1
-         a7EEodGY0X6SgOeMPwPM468luKLPNaHMpneRYPRt0yXboL08hCAfWi5YN86imSJi169P
-         YCYidhqB9U9beD1ymXgOt891wW35Iqv7Np92eKoXZUtEqvxA7Paocm86SwM990Gwd9Ln
-         JP9w==
+        d=gmail.com; s=20260707; t=1798563904; x=1799168704; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+ObSyPndw8tNSh6IYsmBnVee12ipLWdn9k+6DLy6abw=;
+        b=M+aiXPvhN0zWK0ljvv1zYrjgeQSOUqejmkeUNov0AJdGQkZQVbG9WCopS3IAPbcWj0
+         VGKXJGu7g76U86DcdhJb+51062mw7T47xt9JcuQ6UkBB6qYNqyT71jkJzr+4K+r2Gi7H
+         JH9TirxXjV5brqa2AOIcPFuSpP3tWbcDwPCa6TAhvs8KZzRNvuH7yYYyLzDpI7QHc6k3
+         j75stgnKeODng0W61WNkaTA9AjA4SlGqLylCsKlR+MVB0Utyvqu4/x/KLN8U0Kx5JU/p
+         enFySaXgOEXg3QfQYX9rRGeiXRxdxm4VXPyMbWNgljgedAsxBw6ZWHubiZvUgpMMr9/T
+         uG4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798563683; x=1799168483;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ixZYGzePNThUAm01MJlQbMpwwOibPUQFSywqxbetvBY=;
-        b=P/oevOfa9xIuC15y6dzj/P73bCPcNahSTdBdEw9q+gAH93+azjusz/92a5KXDL9p1A
-         dRnmiAGP8rLAOiNnQ/STSFrmQ1TxCeMwjHVxpN/Bz93sIVa0UT8Vx7A1/vH5jT47WEkZ
-         69pjktd8IRhBC3KV79MU5LUt2oBmQPa9H0hHvZfw4aw4fF8M/uBjEESPF/3q8BjpblCF
-         jbv6tO+yT7rHUx7/fVdiv4Lzo4PmC7HnHyVqW+btL0JCR/8nlUHrigKNunfP+t90RU53
-         K2Ewx1AAKDxiCTUPVW4E84FeocnHHS0Kn8HbuqriLBNO9U/rgXO+NwhbKPHBP78UoNxd
-         sApw==
-X-Forwarded-Encrypted: i=1; AL+hErFGaUpn1Ma/zP7GFRMdEOtXxSWH4RkU354i8B7tCFdQgaSVdiWUpk7CtMywq2fnQ4C3FIor3Sn65f+l2bQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGP/6XSd+tcIevk1Z0t9kAIV9XI4luhU+T3DZz79Yx0hocRm6cZ
-	FJ6JXPBpX+Ue3CCJQDBiKYOAVfC83qpXi6BonvTZ4p3T3ya6fjENURts
-X-Gm-Gg: AZFdTZdOAk0LN8TjMe4fIuAMbKl0N6GTPPxEpUL3w7UfcZ/ZnvmVxKZnZjkoLcG4Nh4
-	dZfZV8tZTgschORgKIsgeIjy36UlphxIau7zAsIdL/cXucw8lAlUlGUDV0TuHHhjuwbnn7aQyqj
-	/bcKxUDM/Ga7flHUcUdaEvqDHHuzmxC82h4G+YWn5XEIPYqNa52Ybi+QyBytABPh3D51WDAADww
-	ImK3rjqL6lY8dwPgLV65/eomazgvcLLz8JAqnUQGgaB2wTZvdw++WzZs9GH6yfjPTwPaNTgqc7Q
-	3vxJGjXPRDTxR9JcVo5tPOG1XlmsT5E6NHmDIECOc9SBxP8HFZMOfKLTtTzvYmAw+weDAdHwzwX
-	H7n/6AR7oCci2fLZMkR7Jl6chSWA1Zb4w18/0BHCDbMrTQtgQLSa60OF3ONPb37XW6ZNPtxmPgO
-	NasejN/aoc1F9v+hUerc8pwS5iAIziwu5dqj+LeK7Tj7M+tcVCuCsBw7wIa/2aMC4UJB8Ft/+4B
-	Yr0bG6/cNcD/g7ic/7dkjD8D9Qme84YeJNhfuDwuj1LLSk+jqRsMdCHIMZIpLK2r67LTvFPd28z
-	ZXzQW+OrXO9WJ7/0ThjCRQiURQYbbM+fZ/5wfPYmSsVwg27hqF4PqRw7gUdLaXl16sXMy6IpbMR
-	5UO85iJvbMGxv
-X-Received: by 2002:a05:6a21:8a8a:b0:424:ca6:f932 with SMTP id adf61e73a8af0-430dce3a30bmr21771862637.23.1798563683241;
-        Tue, 29 Dec 2026 09:01:23 -0800 (PST)
-Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc6csm22173201a12.23.2026.12.29.09.01.18
+        d=1e100.net; s=20260707; t=1798563904; x=1799168704;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+ObSyPndw8tNSh6IYsmBnVee12ipLWdn9k+6DLy6abw=;
+        b=FbMGr8+w0UZH8PDEEywY3dw9ug/AGdvLIvXvbWaU/zoFSyl8sFAJpeLrDJXXzr75s6
+         rYLehYXzOBiurZJCGqxxuQOhtbnVMzJuAkhXuZWgYTrUA7ZoJHiBmxCECAR0w1xbpDv+
+         Rz6/rnS92ckn/JLFyxEc4PfK3AWZehSQgNUb8O1b3xl6YH8IE5Z164ZBEfS5HUw8o+BL
+         0i7bk72hxDB16pdtW6dUiJqEjUCPVXHc+eEfP+J3n/ZIusYRrBWCre4aLui1BLXIohkb
+         iwzK8o9xuI0H9vG+d3pJPP0BTGQJSYF4PkE75Jo/hGECikBYDT6ehOTQo/fPJ6tXq0/m
+         PVYw==
+X-Forwarded-Encrypted: i=1; AL+hErGxRjVMWNEq1vGqD+vlj6Baoy59lTXkdK85Xw0674wphVtfEkTiy+xbU4vyYaiZ/ig8zTa+nnQO9S6cLf8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfCV7VF2Aw4PDn51lsiIDOaqwtkXpfEmVYh7LruoLaqfZIP47m
+	4kpNEStAFVWsf7byrhDiR6ZoEpfRIDZ3BRjTZtzqGc9XcygQwlZUGobt
+X-Gm-Gg: AZFdTZcytgDq5dRkeTKW/y/ooNSikRTabtpDNOBe7Yck2mu6+R/DLwbGKRpsWXGMsz1
+	kncQKCXpnPCRBEn2aTVkLNjJU5EVutdbhWOmD/4KsC+6XIUXpM8ML6lPkw3D6XeuSV9GjB3tiyq
+	CTrJoH6aBTGfEcWJApPXECzCCUCHI3ctyTjetat1YxMQ3l0OEy7qmaEvQjpKZ9UAPkpW0iVej+c
+	WrTkPBYtwCNCGryS/0EyXMURn30Hgz0P8XpVlOkuAvqjtSIcv3yP2LzP9jPTjlN4QlXBfMrKpeG
+	g0Pq0qNPtKifSckZMBWs9mXZ9nvMx6cQ2WnWADyQvCVzCZfnEnvIi1KiACrxsmW1NNg+QMI77Sk
+	ywN0aGyRG0H7pUwniAtSY01jjlKUjSke8+RaiIfdbAITqojMv71S8zYhkM0tz/k+kpZFOwH50ox
+	W+ZjjeXOWK0jDwnYIwCUJz7TiGcy+4cAJfMNAMQZHQXjoR8W+8TNtOptWPuJereBrMNNJAI0K4o
+	2e4dNnm4r5W27oGSzlALJR/09uzaJToe2t9yDzeep6g1+/h1Mej6eSsIuEJpKhCt2AARD51DRMY
+	Cwn0hRmcpVjPIytHogRJgr1CljKRp9owV8KwDww3f8DdlCgCT4/bY9bBkGwAvD4PgtiQq5IDBb4
+	7jrhtJj0rHrngMPH1ufzCxVCq58f7jKifL7FcmksJLc5iZK0JtFk=
+X-Received: by 2002:a05:7301:1e48:b0:389:9cff:a14 with SMTP id 5a478bee46e88-38b145b4d1bmr36708755eec.0.1798563904077;
+        Tue, 29 Dec 2026 09:05:04 -0800 (PST)
+Received: from tofu.lan ([2407:8700:0:53bd:c472:f81a:227:d632])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm76977172eec.3.2026.12.29.09.05.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 09:01:22 -0800 (PST)
-From: Wahid Khan <wahidzk0091@gmail.com>
-To: airlied@redhat.com,
-	kraxel@redhat.com,
-	dmitry.osipenko@collabora.com
-Cc: gurchetansingh@chromium.org,
-	olvaffe@gmail.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	simona@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Wahid Khan <wahidzk0091@gmail.com>
-Subject: [PATCH 4/4] drm/virtio: fail ioctls with -ENODEV after a failed resume
-Date: Tue, 29 Dec 2026 22:30:49 +0530
-Message-ID: <20261229170049.3268035-5-wahidzk0091@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229170049.3268035-1-wahidzk0091@gmail.com>
-References: <20261229170049.3268035-1-wahidzk0091@gmail.com>
+        Tue, 29 Dec 2026 09:05:03 -0800 (PST)
+From: Alan Almeida <alan241093@gmail.com>
+To: Oliver Neukum <oneukum@suse.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] USB: cdc-acm: send ZLP to Uno R3 clones with a fake 16U2
+Date: Tue, 29 Dec 2026 22:34:42 +0530
+Message-ID: <20261229170442.621087-1-alan241093@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,120 +98,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commands are dropped once a failed resume has left no virtqueues, but the
-ioctls which queue them still report success. An execbuffer returns a fence
-which has already failed, and a new resource exists only in the guest.
+Some Arduino Uno R3 clones have a USB chip that is marked ATmega16U2 but
+is a different part with its own firmware. It uses the VID and PID of the
+genuine board (2341:0043).
 
-Return -ENODEV from the ioctls which create resources or contexts, submit
-commands or transfer data, so that userspace can tell that the device is
-gone. Userspace is frozen while suspend and resume replace the queues, so
-it only finds them missing after a failure.
+Its firmware passes data from the host on only after a short packet or
+after 1024 bytes. A write whose length is a multiple of 64 bytes gets
+stuck until a shorter one follows.
 
-Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
-Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
+Set SEND_ZERO_PACKET for it, so that such writes end with a zero-length
+packet. Match on bcdDevice, which is 1.00 on the clone and 0.01 in the
+genuine firmware.
+
+This does not help with another bug of the chip: it stops accepting data
+when a single write is longer than 1024 bytes by a full packet or more.
+
+Tested with v7.0 on such a clone (marked MEGA16U2 2248 PH M3E28Q): 64 byte
+writes to the Uno bootloader get 32 of 32 replies in three runs, and none
+without this change until a shorter write follows.
+
+Link: https://github.com/iwtga/uno-r3-fake-16u2
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Alan Almeida <alan241093@gmail.com>
 ---
- drivers/gpu/drm/virtio/virtgpu_gem.c    |  3 +++
- drivers/gpu/drm/virtio/virtgpu_ioctl.c  | 15 +++++++++++++++
- drivers/gpu/drm/virtio/virtgpu_prime.c  |  3 +++
- drivers/gpu/drm/virtio/virtgpu_submit.c |  3 +++
- 4 files changed, 24 insertions(+)
+Changes in v3:
+- add a blank line after the entry
+Changes in v2:
+- fix the indentation
+- move the entry next to the other SEND_ZERO_PACKET devices
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_gem.c b/drivers/gpu/drm/virtio/virtgpu_gem.c
-index d2f0b8a3f17..45cf0df9389 100644
---- a/drivers/gpu/drm/virtio/virtgpu_gem.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_gem.c
-@@ -68,6 +68,9 @@ int virtio_gpu_mode_dumb_create(struct drm_file *file_priv,
- 	int ret;
- 	uint32_t pitch;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (args->bpp != 32)
- 		return -EINVAL;
- 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_ioctl.c b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-index 81e70a12b35..11887c766b1 100644
---- a/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-@@ -143,6 +143,9 @@ static int virtio_gpu_resource_create_ioctl(struct drm_device *dev, void *data,
- 	uint32_t handle = 0;
- 	struct virtio_gpu_object_params params = { 0 };
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (vgdev->has_virgl_3d) {
- 		virtio_gpu_create_context(dev, file);
- 		params.virgl = true;
-@@ -241,6 +244,9 @@ static int virtio_gpu_transfer_from_host_ioctl(struct drm_device *dev,
- 	if (vgdev->has_virgl_3d == false)
- 		return -ENOSYS;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	virtio_gpu_create_context(dev, file);
- 	objs = virtio_gpu_array_from_handles(file, &args->bo_handle, 1);
- 	if (objs == NULL)
-@@ -314,6 +320,9 @@ static int virtio_gpu_transfer_to_host_ioctl(struct drm_device *dev, void *data,
- 	int ret;
- 	u32 offset = args->offset;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	objs = virtio_gpu_array_from_handles(file, &args->bo_handle, 1);
- 	if (objs == NULL)
- 		return -ENOENT;
-@@ -561,6 +570,9 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
- 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
- 	struct drm_virtgpu_resource_create_blob *rc_blob = data;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (verify_blob(vgdev, vfpriv, &params, rc_blob,
- 			&guest_blob, &host3d_blob))
- 		return -EINVAL;
-@@ -643,6 +655,9 @@ static int virtio_gpu_context_init_ioctl(struct drm_device *dev,
- 	if (!vgdev->has_context_init || !vgdev->has_virgl_3d)
- 		return -EINVAL;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	/* Number of unique parameters supported at this time. */
- 	if (num_params > 4)
- 		return -EINVAL;
-diff --git a/drivers/gpu/drm/virtio/virtgpu_prime.c b/drivers/gpu/drm/virtio/virtgpu_prime.c
-index a47783b47dc..2ad06a0e95e 100644
---- a/drivers/gpu/drm/virtio/virtgpu_prime.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_prime.c
-@@ -349,6 +349,9 @@ struct drm_gem_object *virtgpu_gem_prime_import(struct drm_device *dev,
- 		}
- 	}
- 
-+	if (!vgdev->ctrlq.vq)
-+		return ERR_PTR(-ENODEV);
-+
- 	if (!vgdev->has_resource_blob || vgdev->has_virgl_3d)
- 		return drm_gem_prime_import(dev, buf);
- 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_submit.c b/drivers/gpu/drm/virtio/virtgpu_submit.c
-index 6580ece6587..65f2b3d87a4 100644
---- a/drivers/gpu/drm/virtio/virtgpu_submit.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_submit.c
-@@ -488,6 +488,9 @@ int virtio_gpu_execbuffer_ioctl(struct drm_device *dev, void *data,
- 	if (!vgdev->has_virgl_3d)
- 		return -ENOSYS;
- 
-+	if (!vgdev->ctrlq.vq)
-+		return -ENODEV;
-+
- 	if (exbuf->flags & ~VIRTGPU_EXECBUF_FLAGS)
- 		return ret;
- 
--- 
-2.56.1
+ drivers/usb/class/cdc-acm.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -2071,6 +2071,10 @@
+ 	.driver_info = IGNORE_DEVICE,
+ 	},
+ 
++	/* Arduino Uno R3 clones with a fake ATmega16U2 (genuine: bcdDevice 0.01) */
++	{ USB_DEVICE_VER(0x2341, 0x0043, 0x0100, 0x0100),
++	  .driver_info = SEND_ZERO_PACKET, },
++
+ 	{ USB_DEVICE(0x1bc7, 0x0021), /* Telit 3G ACM only composition */
+ 	.driver_info = SEND_ZERO_PACKET,
+ 	},
