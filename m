@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798511051;
-	b=cFv4we/FAZ+fTe1km2lKAwHp5yW3cwf55MV0eNorQ7eK15WbGNbiUmWQwUwg2baiEUA6
-	 pL0BTVFHc8DW/gIrf8m+S3o0luZDLSQmcJ7vmSe0l2T2b6HpW+Iaa0j6zAUP1f9fNN0HU
-	 JvOmf73ReiZAINqHfNi3E0/FKxYu2xszd5N0PaxHqkUNbl0jIm6lJldCSA8nbjTPaEidw
-	 nhzywKBDr9hupm0JzduudgdIAf7sREM0jTGI216jUmgZUjHcnAeyhfXUNgfs1LOLKrY6G
-	 woUmgHB4WeuoJtB0PvFr4wucCZh70aAhw0Wo46CBUn8Ga+z95qOUxkrQsfSpyjlcwbg==
+	t=1798511216;
+	b=r1/qxCKcRb5iR7VMZ68kqKftcjC+W2TSkbLzPmpoIuJ5zrKZPDBaT+PDzkL2DvvTH+BQ
+	 hwTy3nVroFISQrUombA7pvuBMfPiR/sblApPwVaPT9hReQbhP9nri38yom2dYHGKsdFZj
+	 j1zd3jhaOvjMDykMGCJ7ohW/s6sL2ZzY0iDKxk3xWnYtuV4l+Jp23fqPIMqQlvA/HEQGB
+	 kWHDEQArcOVgtvRodJI7SLwTX52Pe5MS9tVN955o6534GaCKwESW5GyP3vjereEXEvX/t
+	 C6mRqDgmm7W72EjUFtXHrgJ8v8a9D3uz4PuRnfa6Y4d58u7mD8a74xEVz/IVVPYA97w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798511051;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:CC:
-	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=7dMzS4jS5mSuqVAj46c0qhWywAI3g4fau6kYyrlZ0Cc=;
-	b=AGptF9hSQB61eMASe2O1X9MCd8ygDjRcCyqsEJd5hvfOdviIQjbq2XeZPOB3vyN8tV5p
-	 gKJaSKLb7UWn4rGQZAP1a/bHlrmFmxGNcttsFgzyxiZE8eygNn+KCGCMpSpq9lXXXXcLt
-	 rIDAfmypl31UWYIxz5iNAqgnkYHoR27trMYr+ZmVhgaIJ66B11xr17N6B7JW6XCdNhD1/
-	 evt1LCJ3jYQpfqueWiA1lsAVgLVSJxUn517JDcNZwoXa2wArDsXC0WU8jA8VBKc7P6vCY
-	 1+tM7hQu7ClvZIXYB7DT7pwHkY+0WTXSYZJ/f5TFUAB1lTRuzoXJ6ufaeLR/6zvcIpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798511216;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=R33sDuhZxScgqu5Q5LGLv/1K+c3DFl/OcHsXZRhJgHk=;
+	b=XOgmvWWYrVr4ROG6ISFynWxhQq/XS6vM8mgI4I66A3NcsiIRVQkzDOT1IzKMe39p4kqo
+	 wJcTrFSoIN+tdo1cNISKULAdwErpoesnuag5fRiuNi7xBABEvPNunHaZskVhzUUEgzcGw
+	 dWAvodDA+P+DW9IeZ26bBSHit1F+VDFu0m8/wkZyZOUI36FKmHAlgH2FOKTmR6mNmHGhU
+	 Xyn5XTJCkptM31o0pHApNFfClwheS9zrHxbmY1e7/oBu+lwe5tMnwBQpVSvNYFGiHw7+j
+	 9hwlZUqMt6VHx7n0iJSr0B7pAjmI4zQel4CO0PHiPlPjEAue1IMubQEdE62ClBMrs9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ffwC6r29;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojanruCU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B243606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 02:24:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B243606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD05606A31F;
+	Tue, 29 Dec 2026 02:26:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=ffwC6r29
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=7dMzS4jS5mSuqVAj46c0qhWywAI3g4fau6kYyrlZ0Cc=;
-	b=ffwC6r29f4RMIQ4OoMfbqn+9G3A4WyWj35iVj72USMsEzotXJMz5OeAhha1slP2wIiLuIlbJl
-	RiFZZmpaP7fW3QvNTDF6rNN42DgkcVdYpg8P60y5+ytYjdUOr4l3zsfHRfLxXACFVY5Ybkz1VNk
-	e9y1DKgaUp0GLpL3/Q6kg8c=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jyxmW3XQdzpTKc;
-	Tue, 29 Dec 2026 10:22:03 +0800 (CST)
-Received: from whupemk200005.china.huawei.com (unknown [7.152.185.164])
-	by mail.maildlp.com (Postfix) with ESMTPS id DB1AB40561;
-	Tue, 29 Dec 2026 10:24:05 +0800 (CST)
-Received: from [10.67.109.234] (10.67.109.234) by
- whupemk200005.china.huawei.com (7.152.185.164) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 29 Dec 2026 10:24:04 +0800
-Message-ID: <73fa59e2-16b2-4273-acba-eafe90392805@huawei.com>
-Date: Tue, 29 Dec 2026 10:24:03 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojanruCU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19B5C1F000D9;
+	Tue, 29 Dec 2026 02:26:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798511215;
+	bh=R33sDuhZxScgqu5Q5LGLv/1K+c3DFl/OcHsXZRhJgHk=;
+	h=From:To:Cc:Subject:Date;
+	b=ojanruCUh05gAWSHGPs/8dB0iS7qoV1NAWSEk3k8Nwt1OUL38CV1eQbWofBxaoeHS
+	 cl9Nf/5U4RH9jspsbRJOe6WsA73JtlrSDPVdSkIbJapjOjm5w2cc1YxJb7N8nSOeKN
+	 8L4fwLomlm4OzCouVHYq72YDz/6NAwaYtckt5EWNb8yuyxJXHl6WPnZxlDeAYn78Sa
+	 J02CX3uZDxra+XicupOQNH7mvhpg7/kuZn1UfogaNRCTsWW5DfFqccILzbltUFeORX
+	 2ND2QTF4m4XkvSp/B9Hckdqn+XdtKLUyND+V2HDluEPeLAMQTzOQlwCrnNZUbTiEhR
+	 iiRnuB9oHy5tg==
+From: Sasha Levin <sashal@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 0/4] tracing, ftrace: Fix the removal of function probes and their error paths
+Date: Mon, 28 Dec 2026 21:26:49 -0500
+Message-ID: <20261229022653.1252141-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,116 +60,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] sched/cache: Avoid redundant per-CPU initialization in
- mm_init_sched()
-Content-Language: en-US
-To: James Sawyer <jamessawyer@outlook.com>, Qing Wang <wangqing7171@gmail.com>
-CC: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
-	<vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel
- Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, K Prateek
- Nayak <kprateek.nayak@amd.com>, Tim Chen <tim.c.chen@linux.intel.com>, Chen
- Yu <yu.c.chen@intel.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-References: <20261224101608.292973-1-wangqing7171@gmail.com>
-From: Luo Gengkun <luogengkun2@huawei.com>
-In-Reply-To: <20261224101608.292973-1-wangqing7171@gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemk200005.china.huawei.com (7.152.185.164)
+Content-Transfer-Encoding: 8bit
+
+Removing an enable_event or disable_event function probe deadlocks on
+ftrace_lock when its event is a kprobe event on a function entry or an
+fprobe event that is still soft disabled. Three writes to tracefs are
+enough, patch 1 has them.
+
+Patches 2 to 4 are for the error paths of the function probe code. They
+need a failed allocation, so they matter much less. I found the bug
+in patch 3 when I let failslab fail every allocation of the writes that
+add and remove a probe.
+
+  1: the deadlock
+  2: a failed ->init() takes the data away from the functions that an
+     earlier command added: NULL pointer dereference for traceon and
+     traceoff probes with a count
+  3: a failed hash update in the removal ends with the probe freed
+     while it is registered
+  4: free_ftrace_func_mapper() hands the wrong pointer to its free
+     function. Patches 2 and 3 leave it without a caller that could trip
+     over it, but it is still wrong
+
+Tested in a VM with KASAN and lockdep, on trace/fixes and on mainline:
+the hang, the oops and the use after free come on the unmodified tree
+and are gone with the series, and the probes do their job, also when
+each allocation of the two writes fails in turn.
+
+Not fixed here: event_enable_func() leaves the event in soft mode when
+its own allocation fails. There is a patch for that on the list [1].
+
+[1] https://lore.kernel.org/all/e70446565a4fad88910460d2f78ead19dde5bd44.1797036808.git.kyuwon.cho@skku.edu/
+
+Sasha Levin (4):
+  tracing: Fix deadlock when an enable_event function probe is removed
+  ftrace: Free only the new functions when ->init() of a probe fails
+  ftrace: Remove nothing from a function probe if the hash update fails
+  ftrace: Pass the data to the free_func of free_ftrace_func_mapper()
+
+ kernel/trace/ftrace.c       | 33 +++++++++++++++++++----------
+ kernel/trace/trace_events.c | 42 +++++++++++++++++++++++++++++++++----
+ 2 files changed, 60 insertions(+), 15 deletions(-)
 
 
+base-commit: bc0a931e0dbc577a668a14e7fa02e261e81bb42a
+-- 
+2.53.0
 
-On 2026/12/24 18:16, Qing Wang wrote:
-> The per-CPU allocator already clears every sched_cache_time slot.
-> mm_init_sched() then walks all possible CPUs again to zero runtime
-> and copy each runqueue's epoch, even for a short-lived mm that will
-> only run on one CPU.
-> 
-> Remove the redundant per-CPU initialization loop. Both
-> account_mm_sched() and fraction_mm_sched() call __update_mm_sched()
-> under cpu_epoch_lock before adding to or reading runtime. The first
-> update advances the slot to the current runqueue epoch, and decaying
-> a zero runtime still gives zero.
-> 
-> The benefit grew with the number of possible CPUs. Tests ran in x86-64
-> QEMU TCG with four CPUs online and cache-aware scheduling enabled.
-> Timings exclude child exit and reaping. Each column shows the median
-> of eight paired runs.
-> 
-> Possible CPUs  Operation    Base p50 (us)  Patched p50 (us)   Diff (%)
->              4  fork                247.21            250.68     +1.00%
->              4  exec                443.63            441.36     -0.70%
->              4  fork + exec         818.78            813.11     -0.12%
->             64  fork                308.21            290.27     -4.81%
->             64  exec                505.50            482.98     -4.12%
->             64  fork + exec         955.47            903.55     -5.27%
->            192  fork                396.18            350.01    -11.48%
->            192  exec                619.77            558.05     -9.89%
->            192  fork + exec        1192.64           1069.26     -9.81%
-> 
-> Bare-metal measurements are not yet available but would give a better
-> estimate of the real-world performance gains.
-> 
-> Signed-off-by: Qing Wang <wangqing7171@gmail.com>
-> ---
->   kernel/sched/fair.c | 23 ++++++++++-------------
->   1 file changed, 10 insertions(+), 13 deletions(-)
-> 
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index da0d9e19c457..40a151f09edf 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -1603,8 +1603,7 @@ int mm_init_sched(struct mm_struct *mm,
->   		  struct sched_cache_time __percpu *_pcpu_sched)
->   {
->   	struct sched_cache_group *grp;
-> -	unsigned long epoch = 0;
-> -	int i;
-> +	int cpu;
->   
->   	grp = kzalloc_obj(*grp);
->   	if (!grp) {
-> @@ -1613,18 +1612,16 @@ int mm_init_sched(struct mm_struct *mm,
->   		return -ENOMEM;
->   	}
->   
-> -	for_each_possible_cpu(i) {
-> -		struct sched_cache_time *pcpu_sched = per_cpu_ptr(_pcpu_sched, i);
-> -		struct rq *rq = cpu_rq(i);
-> -
-> -		pcpu_sched->runtime = 0;
-> -		/* a slightly stale cpu epoch is acceptible */
-> -		pcpu_sched->epoch = rq->cpu_epoch;
-> -		epoch = rq->cpu_epoch;
-> -	}
-> -
-> +	/*
-> +	 * No need to initialize _pcpu_sched here. The per-CPU allocator
-> +	 * zeroes runtime, and __update_mm_sched() synchronizes the epoch
-> +	 * before use. Decaying a zero runtime still yields zero.
-> +	 *
-> +	 * Keep using the last possible CPU's epoch for grp->epoch.
-> +	 */
-> +	cpu = cpumask_last(cpu_possible_mask);
->   	raw_spin_lock_init(&grp->lock);
-> -	grp->epoch = epoch;
-> +	grp->epoch = READ_ONCE(cpu_rq(cpu)->cpu_epoch);
-
-Hi Qing,
-
-Using the last possible CPU's epoch for grp->epoch doesn't seem very
-meaningful here. Would it be better to just use raw_smp_processor_id()
-instead?
-
-grp->epoch = READ_ONCE(cpu_rq(raw_smp_processor_id())->cpu_epoch);
-
-Thanks,
-Gengkun
-
->   	grp->cpu = -1;
->   	grp->next_scan = jiffies;
->   	grp->nr_running_avg = 0;
