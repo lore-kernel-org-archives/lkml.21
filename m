@@ -1,98 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798574415;
-	b=Iun3SidkGfo1XmRv7nMewkLPIa3Le0Ub89HRDU+Dh1DEvDIcLPNhhF2ZTfA6jXt+7t79
-	 C7fOUcUgny/Z5YPVet2h9RmsCEs78jngiIJI639EDrKFrbWzhMFhWAx6gkXyEq2PbjZiu
-	 H9Hxma7DHhjBR040dGBSQ15Dv5gzcj0EjJHEPjZECOmZE4tSWevOO0agI3KqJwhVNC2o0
-	 i/+so3QofH5mn2TzYYHjHxMYdhExO/90xM879GZlmk/NjwX90y8TX5SEA1g7Qpi4nvgOM
-	 TvLGdf7YO9hT/mNNOayPg40tLk254YFZtwljEEjtvqALUWT1aLUcNDZJwMbbBnZEWEg==
+	t=1798574650;
+	b=Xe+BqxHRk6rcSghYpKOru41CDFkAGf1kR4Ip+AmS8Fhg8UW2NRkDk/G0dIgi8QPhbhDz
+	 mScEuIplDvk9wuLbVSHQpc6S5qi0HYnmPlSwDvcTXeG5/RjIzYx0YSxgKhuWzldicg6XE
+	 uZjyfje3cK9aChQTmryFkArwKhY4cSVJXwFVBneQzZ2n5AqvXMrBUyN6Q2S4EPnNvZEkS
+	 z9dgNmxGARXUOypUldSgslCPFQe+3vEMdZgLi3hpNny49SWHezsHYjn6EwZ/kjDFUjaBm
+	 J/tBbmtIf0JaH+i/MXUZ3eWOob73QbZfU+8/gLnzlWiwLETDNZRol+R3+ukUE1bfFLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798574415;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qrVeirFV3R6f/80520Pfevn0kZxThQ8Aeakj1tiG8vM=;
-	b=MK59ByxT9hxnJTOrSULdlbpx9b+qG2EmqMtU9QPP1+7j91oY0tko0CdfzoZivahXl0h8
-	 9tfjwfuEaFB1YEojtx3RxabkUelg83wGTZZAh+1vg1PJSlJ/xL6+gjvGCM3dCcZcr4YYs
-	 xNZ0vbK2W00jQuka1wEXykl3h3JzSOoXGQFm6MgoQ2GDHpbDhw/3NX9sqglRFbLQkawcf
-	 A0KgKM63P9DRcEJ04/UJ3r8NoFKwDB80LPMWnPZKW5IvENn7WEunsCZALow+6hv9fnHri
-	 P4w/arKnIQi1XE3N7rIOkIUKTaCR5h4/O2pZjEADqn4EDWNy320HFIvKs0Ljajm7UoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798574650;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=s+XCYFFoVOQwXv7PysVcnjb2XVhZnuUvzMJ0O6Hj4/U=;
+	b=YvDRP1v0HOHWTZGJflKkgNNdoI9Fs9/yw2SjpNBn5RLDHNTvZgjh4KzTf6GMvLl+03kr
+	 6gE3UG2U1Ra7XyPpBihEypZxnJCRzeXLQFQ+6VXULi7pybIxdL+jmEaW+caJfFWnVjrJA
+	 iVP6bCIOcNJNFMtmEhGb9x3XNKuxDaYZ9nRc+q/upz24pBfUWlNZFTgb86iwYW+RSMjdm
+	 GgMxApS2adv78xxgGFsAwT8RHwT4fE/UOKZKvSCEOggU7IDI/5a3LOu8aMQnBZfriDgDD
+	 bFyypVHY58GcYgxjqmVZDa5ScGFNCYvI4jzkEvsMcnDlI2fA0qJ3/zPhQtOoUZ+Q1FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H96Oy2Yh;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="AfbHW/2s";
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 612EE606A684
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:00:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 612EE606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84BA606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:04:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C84BA606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H96Oy2Yh
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f776e574d7so62945245ad.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:00:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798574415; x=1799179215; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qrVeirFV3R6f/80520Pfevn0kZxThQ8Aeakj1tiG8vM=;
-        b=H96Oy2YhwznsfMOAQnLGAYkDL+j3el4cTMU5euGZgaRTKoDRGsvISeaVbwpICSLzSV
-         /ADcoBghUt/qH99QooJnZNpzeq5VZWM0eeIQLF4n9dtWsAHZfo/U9K4HoJy7IHTnr3Xp
-         jBnJRkj3k+B5A0fP06gjA4OMH+2H/ilyd0xp/02LZsVzkvUgxMWxdFEGpr6cS2nLbXX6
-         fr/PN0lxUS6L0JmXICIhoz1Ms1k+AGNRh0ykPL2rbFCtRborZf6GFW3wB2mjlxJ07q+9
-         H3BDW3OZSB0z8gI6H4ki2f043eJkZZxK+enWA+lN4clHVGyUfk7tgDNd9nS2kTo8p3rb
-         I5xw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798574415; x=1799179215;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qrVeirFV3R6f/80520Pfevn0kZxThQ8Aeakj1tiG8vM=;
-        b=s5bh611j8NMax6Bz5CsqNI/JrVTlglA76baKKT4fBR/vfVRfkPPV1wdlsyiGDKGsIz
-         unQ/ia+Ezlcf781FthTq4m+4O5BG9BpqZN9FgKwfTSYSAff4lfr65gtCjMpqFw7w8Uni
-         eC8werHJT0xKbcOLtwWlhZjkHIQ6am+Il5vQIvgfRVg0V6msHVB2n4NVRcFW6NydIzgb
-         otqsiziJxUNmzhhcZa+OBYdaOWtTQiUGFc9grrgt5HNg+e9ZkkYXqDSfDF/jgRnvdgXd
-         s2UTkQd8IyUSiIOX597rAfXuqOSx0AaYDcJkigk53wQ7bXnJzfPhUnGwpuTdSmLPrT1L
-         XMmQ==
-X-Forwarded-Encrypted: i=1; AL+hErEROeiEnLVjAglaIyzT9AKvVrSCf6033H+e31RW0L5snmr7QbRiHFua1EgTA/E/U/RRKUkdG+NATIKxDZ4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPWhDdfz9fYuH89TeVizJ5NGcIpRtJlqAanCI9+fVCidyHUXL8
-	dqRzyBTwMHiTFvrAAiwKrNcUfqurAzk/E3cHC3hDzlybpmtQttlnjqQt
-X-Gm-Gg: AZFdTZdXslS3+aJAomSvNBv633wKnwuyPooM8AZ+n3jyum3CgubAhJ370Am0ztOUPqo
-	PG2yCjvMUWXMEPUsp6Ppofg9bIKKJmlYQfDR6A2UsVj7nnpckFtQg3nZwQqpWCkXJ4tNb39Dx3e
-	4kWhv2nWJVJ2dMjWF4pu1BCWQXC7dmW4V/aC6L75YntkMxOZNTN0RweydvjnonuSYAuCMFpx6Sq
-	mB6Ign/6/FNOEiOPiTFRGJix025ePW/3Rx92ZFQY6roEXNWvNnQEKclZEC7tCdxUkc225g6Bn9N
-	7P/NjYWUe4vcO6KXoAUlXOIkA/mYk3eBBtfqh9VanTnFPQNrY5qJg0JBwyvoOGcUad8EFBJtR2D
-	NuYOCibRliZuVGlYsP6ryDky0xaT+vhxld2xXpFJrH+4qfVPiKPg0znf77h6GRTfZzJ9EhZiQUo
-	flynsqYhz1hNnU4Rj6P2hmt19r6xMUDQSVVOqnoxd5YV2lkdA9IAsif19ZO18YBNeTetNtlpHu+
-	pJoTQ8AfSMnamcp7Ocp3f7pTS+ksS1AIuPoSKAnxIv3t7aBca/BIQEXpMyeMd7Q1/zlcAGRtn/i
-	9rxU1Ka4rAB9134Y1raXUwlWShdKgESTBpr1r4XjtokbxPX+Cu++OacPki9FyNsCEUEqZGxVCUx
-	cZa9OyK7eLHOGIhkg
-X-Received: by 2002:a17:902:f70d:b0:2f7:67dd:b533 with SMTP id d9443c01a7336-2f77215fcb9mr187224935ad.47.1798574414632;
-        Tue, 29 Dec 2026 12:00:14 -0800 (PST)
-Received: from localhost ([2401:4900:1c70:74bf:43cd:5a20:384d:3b08])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21246asm212121815ad.21.2026.12.29.12.00.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 12:00:14 -0800 (PST)
-From: Punnay Sharma <punnaysharma805@gmail.com>
-To: hansg@kernel.org,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ike Panhc <ikepanhc@gmail.com>
-Cc: Punnay Sharma <punnaysharma805@gmail.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Artem <temmi556@mail.ru>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] platform/x86: ideapad-laptop: Do not warn about KBLC type 0
-Date: Wed, 30 Dec 2026 01:29:39 +0530
-Message-ID: <20261229195939.14109-1-punnaysharma805@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=AfbHW/2s
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 4113553403B0;
+	Tue, 29 Dec 2026 21:04:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1798574645;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=s+XCYFFoVOQwXv7PysVcnjb2XVhZnuUvzMJ0O6Hj4/U=;
+	b=AfbHW/2sOYDjBrN5uxc3FWbsvqECVKlnHpZ+/1SdUqPDlcAu4tuWgTvcZrccGuwyKhG3i4
+	5sDE/wfFPc+LvHnZzW66/GbXvkNLP1U0ZJZxhF+la6CoPsFZNyrTc7mdf0iAsU+X8ob3ks
+	7HkvmvFvqUGrTXwx6eOUeETqlxi/nMY=
+Message-ID: <60121d7a-8ccf-4d19-944f-2757b7ebc039@ixit.cz>
+Date: Tue, 29 Dec 2026 21:04:04 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,72 +60,207 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] nfc: pn533: fix slab-out-of-bounds read in
+ pn533_recv_frame()
+To: Chandradhar Kumar <chandradhar.2003@gmail.com>
+Cc: Samuel Ortiz <sameo@linux.intel.com>,
+ Michael Thalmeier <michael.thalmeier@hale.at>,
+ syzbot+93f169a8e7d66864f800@syzkaller.appspotmail.com,
+ oe-linux-nfc@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Simon Horman <horms@kernel.org>, Jakub Kicinski <kuba@kernel.org>
+References: <20261014083239.144506-1-chandradhar.2003@gmail.com>
+ <avKx-tpX2nBgp57i@TheRealOne>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ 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
+In-Reply-To: <avKx-tpX2nBgp57i@TheRealOne>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-At probe the driver asks KBLC for the keyboard backlight type, and warns
-if the answer is not type 2 or 3. But some laptops answer with type 0, so
-they log this on every boot, for example the LOQ 15IRX10:
+On 10/11/2026 07:09, Chandradhar Kumar wrote:
+> On Wed, Oct 14, 2026 at 02:02:36PM +0530, Chandradhar Kumar wrote:
+>> pn533_recv_frame() accesses skb->data to check for ACK frames, dump
+>> the received frame via print_hex_dump_debug(), and validate the frame
+>> without first verifying that skb->len contains enough bytes for the
+>> frame header and payload. When a short or truncated USB packet is
+>> received, this results in a slab-out-of-bounds read in
+>> hex_dump_to_buffer() or during frame validation.
+>>
+>> Fix this by verifying that skb->len is at least PN533_STD_FRAME_ACK_SIZE
+>> before checking for an ACK frame, passing skb->len instead of the
+>> unvalidated rx_frame_size() to print_hex_dump_debug(), and validating
+>> that skb->len is large enough to hold the frame header and complete
+>> frame before calling rx_is_frame_valid().
+>>
+>> Fixes: 9815c7cf22da ("NFC: pn533: Separate physical layer from the core implementation")
+>> Reported-by: syzbot+93f169a8e7d66864f800@syzkaller.appspotmail.com
+>> Closes: https://syzkaller.appspot.com/bug?extid=93f169a8e7d66864f800
+> Hey the correspondig syzbot bug is opened for about a month would you
+> like to look into the patch if it is applicable or tell me if anything
+> is wrong in the patch or there are others way to fix the bug.
 
-  ideapad_acpi VPC2004:00: Unknown keyboard type: 0
+Hello Chandradhar,
 
-This is a normal answer. The LOQ 15IRX10 firmware picks type 2 or 0 from
-a bit in the EC, and in the firmware of the LOQ 15ARP10E and Legion 5
-15AHP11 it is always type 0. Type 0 means there is no backlight to
-control through KBLC.
+sorry for slow response, in general the patch looks good, thou there is few nits 
+found by Sashiko (below the line), could you check it and try to address it?
 
-So treat type 0 like a stubbed KBLC and do not warn. Other unknown types
-still warn.
+Thanks so much!
+David
 
-Signed-off-by: Punnay Sharma <punnaysharma805@gmail.com>
 ---
-Rong suggested to also add a quirk for the ThinkBook 16 G6+ IMH [1], but
-I don't think it needs one. In all eight BIOS packages I checked, its
-KBLC returns type 3 if the EC bit KLEX is set and type 0 if not. The logs
-of two real units [2][3] have neither this warning nor "Keyboard
-backlight control not available", so it looks like they already get the
-backlight LED.
 
-The unit from bug 221198 [4] returns type 0. It probably has a backlight
-too, and I don't know why its EC bit is 0. It has no LED with or without
-this patch, only the warning goes away there. I don't have this laptop.
+commit 21d753ff6071bb1a45cfb87264591e653a6d345b
+Author: Chandradhar Kumar <chandradhar.2003@gmail.com>
 
-Tested on my LOQ 15IRX10 with v7.4 plus the pdx86 changes for 7.5
-(platform-drivers-x86-v7.5-1): the warning is gone. Also tested in QEMU
-with a fake VPC2004: types 1 and 4 still warn, types 2 and 3 still get
-the LED.
+nfc: pn533: fix slab-out-of-bounds read in pn533_recv_frame()
 
-This replaces my patch from November [5].
+This commit adds length checks in pn533_recv_frame() before accessing
+skb->data to ensure the packet is large enough for the frame header and
+payload. This prevents out-of-bounds memory reads when processing truncated
+or short USB packets.
 
-[1] https://lore.kernel.org/all/00a57def60bd172cb2f3a90ade1b1a34bacb95c5.camel@rong.moe/
-[2] https://linux-hardware.org/?probe=c80dde07d0&log=dmesg
-[3] https://linux-hardware.org/?probe=cd74e6b753&log=dmesg
-[4] https://bugzilla.kernel.org/show_bug.cgi?id=221198
-[5] https://lore.kernel.org/all/20261107140700.16036-1-punnaysharma805@gmail.com/
+Link: https://syzkaller.appspot.com/bug?extid=93f169a8e7d66864f800
 
- drivers/platform/x86/lenovo/ideapad-laptop.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ > diff --git a/drivers/nfc/pn533/pn533.c b/drivers/nfc/pn533/pn533.c
+ > --- a/drivers/nfc/pn533/pn533.c
+ > +++ b/drivers/nfc/pn533/pn533.c
 
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index 882d0e83dd6c..7afedad30544 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -2724,10 +2724,11 @@ static int ideapad_check_features(struct ideapad_private *priv)
- 		/* KBLC does not define KBD_BL_STANDARD. */
- 		default:
- 			/*
--			 * Stubbed method. The device either has no keyboard
--			 * backlight or exposes it via a non-ACPI interface.
-+			 * Stubbed method or type 0. The device either has no
-+			 * keyboard backlight or exposes it via a non-ACPI
-+			 * interface.
- 			 */
--			if (ret < 0)
-+			if (ret <= 0)
- 				break;
- 
- 			dev_warn(&priv->platform_device->dev, "Unknown keyboard type: %d\n", ret);
+[ ... ]
 
-base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
--- 
-2.98.0
+ > @@ -2200,9 +2207,12 @@ void pn533_recv_frame(struct pn533 *dev, struct 
+sk_buff *skb, int status)
+ >  	}
+ >
+ >  	print_hex_dump_debug("PN533 RX: ", DUMP_PREFIX_NONE, 16, 1, skb->data,
+ > -			     dev->ops->rx_frame_size(skb->data), false);
+ > +			     skb->len, false);
+ >
+ > -	if (!dev->ops->rx_is_frame_valid(skb->data, dev)) {
+ > +	if (skb->len < PN533_STD_FRAME_HEADER_LEN + PN533_STD_FRAME_TAIL_LEN ||
+ > +	    skb->len < dev->ops->rx_header_len ||
+
+Does this new check rely on stale state that will drop valid frames?
+
+The dev->ops->rx_header_len value is dynamically updated inside
+pn533_std_rx_frame_is_valid() based on whether the received frame is standard
+or extended.
+
+If the device previously received an extended frame, rx_header_len would be
+updated to 10. If the next frame received is a standard frame with zero
+payload (total length of 9 bytes), this new check evaluates 9 < 10 and
+incorrectly drops the valid standard frame before rx_is_frame_valid() has a
+chance to reset the header length back to 7.
+
+Additionally, can reading dev->ops->rx_header_len here cause race conditions
+between multiple NFC devices?
+
+The dev->ops pointer references a globally shared static structure for all
+standard PN533 devices, as assigned during initialization:
+
+drivers/nfc/pn533/pn533.c:pn53x_common_init() {
+     ...
+     priv->ops = &pn533_std_frame_ops;
+     ...
+}
+
+Because pn533_std_rx_frame_is_valid() mutates this global structure,
+evaluating dev->ops->rx_header_len before frame validation reads a global
+variable that could be concurrently modified by another device instance
+processing an extended frame, potentially corrupting frame processing across
+all connected devices.
+
+ > +	    skb->len < dev->ops->rx_frame_size(skb->data) ||
+ > +	    !dev->ops->rx_is_frame_valid(skb->data, dev)) {
+ >  		nfc_err(dev->dev, "Received an invalid frame\n");
+ >  		dev->cmd->status = -EIO;
+ >  	} else if (!pn533_rx_frame_is_cmd_response(dev, skb->data)) {
+
+
+
+> 
+> Thanks.
+>> Signed-off-by: Chandradhar Kumar <chandradhar.2003@gmail.com>
+>> ---
+>>   drivers/nfc/pn533/pn533.c | 14 ++++++++++++--
+>>   1 file changed, 12 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/drivers/nfc/pn533/pn533.c b/drivers/nfc/pn533/pn533.c
+>> index b0133e51dce9..c730a84f1c62 100644
+>> --- a/drivers/nfc/pn533/pn533.c
+>> +++ b/drivers/nfc/pn533/pn533.c
+>> @@ -2193,6 +2193,13 @@ void pn533_recv_frame(struct pn533 *dev, struct sk_buff *skb, int status)
+>>   		goto sched_wq;
+>>   	}
+>>   
+>> +	if (skb->len < PN533_STD_FRAME_ACK_SIZE) {
+>> +		nfc_err(dev->dev, "Received a too short frame\n");
+>> +		dev->cmd->status = -EIO;
+>> +		dev_kfree_skb(skb);
+>> +		goto sched_wq;
+>> +	}
+>> +
+>>   	if (pn533_rx_frame_is_ack(skb->data)) {
+>>   		dev_dbg(dev->dev, "%s: Received ACK frame\n", __func__);
+>>   		dev_kfree_skb(skb);
+>> @@ -2200,9 +2207,12 @@ void pn533_recv_frame(struct pn533 *dev, struct sk_buff *skb, int status)
+>>   	}
+>>   
+>>   	print_hex_dump_debug("PN533 RX: ", DUMP_PREFIX_NONE, 16, 1, skb->data,
+>> -			     dev->ops->rx_frame_size(skb->data), false);
+>> +			     skb->len, false);
+>>   
+>> -	if (!dev->ops->rx_is_frame_valid(skb->data, dev)) {
+>> +	if (skb->len < PN533_STD_FRAME_HEADER_LEN + PN533_STD_FRAME_TAIL_LEN ||
+>> +	    skb->len < dev->ops->rx_header_len ||
+>> +	    skb->len < dev->ops->rx_frame_size(skb->data) ||
+>> +	    !dev->ops->rx_is_frame_valid(skb->data, dev)) {
+>>   		nfc_err(dev->dev, "Received an invalid frame\n");
+>>   		dev->cmd->status = -EIO;
+>>   	} else if (!pn533_rx_frame_is_cmd_response(dev, skb->data)) {
+>> -- 
+>> 2.56.0
+>>
 
