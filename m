@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506104;
-	b=K+BwobrKBvrdFd7gKHzNGCDXvMriNbZqUa/WCQgF9mzDi5h1LFs4jeRhKqEq5ZPDQeye
-	 Niuhp/v0RP/EubH7Y2KyNlo5NMEcjno5RDgEyIVv9EFPlN32LfMT+e3zRqxheZb98066b
-	 7BPCoqxw6nu6bDHBVbl//mBkRDQYV4KEcifYb4PbzCWoE8CU4jjQN2RpW0lYF2F6V5px6
-	 /TAn+YCmVDuCgxODQ/gfDsD6HIXgEUCy9SubKGFWX8CdxgcZzb2mIgm5ucksiGqhYI+KL
-	 sX2N+yXQOSy5PtNMgtJceOxdskHOO79SdmzJ9Xn/aO9BQeGXmnnZDATgiPu5eIoOM0A==
+	t=1798506106;
+	b=zWAQQLFFCEl9dIthX6bfdHEEjEj8BSLmDEujv8qqqPufUgItvFE16DiyIEp7+4WBoZUu
+	 Gk442G2guMD06EthbLMF+/4JqUIb8o53j87uOBNqh/130+8+bdCkq20VVVdf4J92cgYkP
+	 m1Ylc6rlukWJ4TRVXbSPuF0/IKiKogPhKMFBpQ3OpntR6/tbGcWfq3GzJ6zep8Av/9wPO
+	 HGTqpnilZ3fiGHBrvLU9hv13SWkgNodYq8rd/uz36ihiN9HLQhNVoc2jBR4RgNfxZ78su
+	 NIG3nPX16TARuP0PUYKQdoVK4GuZhPugHLxN24Z/JXlmOKcMoV/uJd62K/pLwwpLaFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506106;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=NV1iBn1jNDGMKPqDD3Mc0q81/jzpcEknFwwewvQrcrE=;
-	b=lIw9N9+Cu7wUfamjH32QBvws4Wa+WJCvcwvERm54YAY7n6M8RAwuREnV0biM88fo6EwH
-	 REfMhTlae6maW+ukSGD7bvLouVeaG4xDHpsK0PwB7pkd+OEjxl6+Xu2Zf5klvF4y+lcmN
-	 EF3+x+zhPgrzzVVdZfnMnxA1+DEXvraH5NIirDXPgqrKkL8GAU6ZrhDCUl4yha9GfZgJR
-	 8XmUkixQEFCjVvQ0ibps2LwtjW8HdDleNd4mhB+afST4AyWc5eeMRRxCskJnCcfZRmDQG
-	 0/naWVMcLkHNGeKuWmf1Fi8iu4eusFPeFS12Q3nZt5idXG641GTXfs6utrZWtbiG9mg==
+	bh=tBI2XQ2ZnxBM9tGiiE9Oi0i2vrepDyX+moy4vg4UH3k=;
+	b=CwDCUFHqI5QzPH2qRAuiMY6+C/qWJrkpQwdEHkTpL3fjzFtxDfaA6sVqypX9EylQQmve
+	 4I9H8rFFEqaapfV+G4P9FS6bkGV4eZOeGxrgzIl28RTPmM/iyum4nK8xmcFnvk/8Lzuom
+	 h3vVUkXu60TPTPS4HaSiU5FZ0oMSjd/h2jPhL12VlF4fPpbGcrKDEM9r5dVjKON06tnv0
+	 YHJOAmqlEk5nRuODp4VvT16D1LI/jKLtph9AaqlWJX1uW7Mzax2A9B80dpoXlZhsw8ULo
+	 Idp8JEVJhppDi88oDXp6nW7EqHPDSsiW1c5myIHEBVMerv9098BcCOZ0Haf8dSnnT/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WzcFLxyI;
-	arc=none smtp.remote-ip=209.85.161.41
-Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YBF627k9;
+	arc=none smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1FA606A692
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:01:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A1FA606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE88660A2609
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:01:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE88660A2609
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WzcFLxyI
-Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-734e9f2ab98so3558777eaf.3
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:01:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YBF627k9
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-70059e4dab6so2928556eaf.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:01:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798506103; x=1799110903; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798506105; x=1799110905; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NV1iBn1jNDGMKPqDD3Mc0q81/jzpcEknFwwewvQrcrE=;
-        b=WzcFLxyICQmOMADEP8y6E1wQo4YkdBQ8w13zb5oyQLsUbBr1v5Rql1XSca6oFr8iQS
-         HkbRI5h3pcoaxwpbMgB5NCOX0qI1nsGWiqUfvg8p3lRXw7SMogqVVigKfJ3YZRXMFHit
-         OAilAKwLkV8r99pkDUKxO5PW8wt3M6L6AhFNRh6n4+yIrrJ0bxNtfIH9dIuRv7FekOol
-         HHKgkQCBorD413ZHuMunTRvepqlHViRNtvdJFvycBFAXnKtrI5+k16jr2AYKJca+aYAw
-         qEy+mq3Ephpj90rEMFq2hDCkFyBYcgBLTjDUB5kdNjS7sd7qI3ZDTV7n9l3yZdzWiU0Q
-         Xuyw==
+        bh=tBI2XQ2ZnxBM9tGiiE9Oi0i2vrepDyX+moy4vg4UH3k=;
+        b=YBF627k9YLVwA9HjALebZkUS6sqbbDE+BUMZ6qhQUt4D0wwJenS+oa8Zs6ZnIS3Jl2
+         kekHZu1eE3BJdFHjYaH3yQt6QbvCHBjNb7i34BgErk38mvWrwijnVD3R8wnRWaJ/sd/q
+         vc6QeJwu177DelGg7drQjaCYHtmf1wCth5CvD5fAda7gqBOwLJtQnI9NBB7FwK3y5DFk
+         R8apThJD769SI7J4PZloX8TG317qKMKpEjue08p4aZzf3ABYNshNtdc1Sq9GRqPoDhHH
+         Yp+K6vLoirI8GI6VjwQhoAPrUfLAbIKXqjE86SqYIjDKcx1pO/vRcfQdjBXWscurVo3u
+         lEcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798506103; x=1799110903;
+        d=1e100.net; s=20260707; t=1798506105; x=1799110905;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NV1iBn1jNDGMKPqDD3Mc0q81/jzpcEknFwwewvQrcrE=;
-        b=mwO5cIezotnf/9Qs+cUtBJbKVTQMMB8xhTSt5+cmtK+jF1sFYid2CATFnxiG4S43k7
-         bV70K22Cd6dc6y9wC+EK/hiXQLz/nwIbc8dnJ/SxoUW0zzZs887HYH/V2xP2ivnykjz8
-         toAHTh7G7848WlS8+tWfzkHu9Pi9pzdGa55RIN0GRIcfVgmPFcvMvhQb8wMsn3MQrk4f
-         SySgtgUXW0X6g5pZixsUOwktpw9yVfRd8bZI/leSE5KZg7CFeoKarBrJhdH5Nt9kpO/Z
-         38cWoeEQHrQvkZgLqsq3Wwhl3x0JkD5+DfYyrNT9St2j1IT0d5aGv+Jrfz4o1RT20ZOE
-         tO5Q==
-X-Forwarded-Encrypted: i=1; AL+hErFJvgf10TDSt8w1pw+4nMpo3g16OHY50ycGl3P3JfaIY3itALGF2clMKPUBgdLs6JCmXdaT9sNQsBAdBKM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjqZmJobUTeCHXdyyDxa7bDjnXbySqt7hnwMCdnXgVznu6e+Ko
-	KFo/kWCO9w7hu6sOfxt3Nt1xLf8mTsCViMaqk58rBcAuy5vXCma8MBWE
-X-Gm-Gg: AZFdTZcjrxO7x8GT58UacwzjKVA9Edr3OJHFCrGPQ3k1tld0cbvTHdqWHDMV4zALDwJ
-	hz5Q8mSSTlPldp/uq7jEe0vn9R4t3cRxnThBsHoESpMEO9deotUjmnQUoXmyCsCKdFzoDYPryoL
-	ZNT9gPYLsgu6DYongW4/+nCgFvj5pY2q4VXtJdcOk4rOEyca2fvqfmWu/NeVhBwhIUdDup3PhTM
-	CRK4+zEDY+AGP6SqQRl7lIwiu/wtWu4+sjUVO4dBvza150AxpU+VjEd1Btc1mEgoboY14NIuGFA
-	nyKsN3ZU0JVbvJSfVrXx/ecCEp7VQ6G7vkcIxgZvb+SGun1vbdRY38Seaql1w5TCqjmV4dpvIOL
-	p4gtqNXazXrlVMk8WSDdQrg7Y8MBey4tBxlyqkET3OxCKA+/O8roLANx6qbvoTWlv+BOOnALWvx
-	NodEoD/Vtr3MJeVy8MzhbQCGPV1RCGZdWCalKCUoHcC/Fph04p5C7nXswkzmsMFu8vpJ7SCidhF
-	CMJyANyi1nXg4X8h5GP0uX9wMp5k2YqksayzszK1Ifdv0NXpd1ZBIbCwb+Fl2bL5wQhGtt9zXfj
-	MGoEFhcjTL8VvjHxchOub5MquMMZ0ydoWoj34n0ddR4NSpjQ5C6qsI2BowIZMbS06FlEORv9Cln
-	s6pMqd279plIZ8b8+YPTZ+SqD7z7YgSBzpmoGCcAYd6YBfLWnJrbXewn+TDRgCVI1LtF+Fv9goN
-	ODCHexzktmJT4d52O1LpQPnIRTxXa/fWoMDNyFC0ofJk0soJEjv3S9cKa3eO9nBfOSAa6YQ9ow6
-	n1a
-X-Received: by 2002:a4a:e914:0:b0:723:7b11:8f87 with SMTP id 006d021491bc7-73ac3e0ed9bmr17857497eaf.19.1798506103445;
-        Mon, 28 Dec 2026 17:01:43 -0800 (PST)
+        bh=tBI2XQ2ZnxBM9tGiiE9Oi0i2vrepDyX+moy4vg4UH3k=;
+        b=odS/RsRhvsxRllu5/LgFsgSJ+Qdessxat38Y34l6bGaz+UFt3SmMqnvPXZp4TJIk6D
+         xlC6Fd0H3cC4Y5o2SogobHz6YnSbWcUs3u0Vo4ztfbzH7//fgFFLUAKWF57TN23A1GDl
+         ZPlDoO+mqFxByEW+AKf3n28+x+FGjjEWBmK+FJLyOhnmgOwbBrzyz8NPkxQPOhxm0ziK
+         3mQYZdrHMhVufZm/sHEPJaPrBN4tRP0yi9838IeSeTLqM+atJb0Kp+NjgJ6j6R6sGrLO
+         vK4ubDI6w6GHXguR9K7dd4CO40HrxT+kPDugnZhKMzqcT8a3dCKqF0KazDwUPyL4Y80Q
+         9oFA==
+X-Forwarded-Encrypted: i=1; AL+hErHORr65688tJiDi8u7tafHpEjPcQtRQXJBSHUk0NJXOjXKsqOZf0M9FdaSkeHUsIesNDOtNuWLhrrBBMSA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKCj1ob7CiAcR0aoFPvfxum/YD4XYhxkLgThg7MtysdikOMLUx
+	o81AhAVpfQcxFiGFb67qC1lq6Iu0H5GWB8SAalvzsJTQYqdKUbD7rMCX
+X-Gm-Gg: AZFdTZc2bMd07d9yb2EJzl870+tsNmkZN5QFj2Cx8qOHuDLWN2BE6YLEEpM6ykrWLok
+	/qfDxD4YSaA3Ji6506RWfgMo0nx84gmPVcWmvZCJvR/tox4SMti2PwhXTVyxsB+5Fz5d1MNK351
+	rxeeqtLuxs9+AjbCUxIdiGNxTMhl8o7fDmlFW6S6bscADTsp4ScDw5oOHkgE/lMm1LzRSCPYjp9
+	EepDphWR8Lv2cecsVskjw21p7+nyL88b+/2Dp+8G66GQaGH/tqxk1bzXaiTNGz/ZKpW1ktuXjam
+	Vx8hsYYBA51cGwmVylUEH4hdoqsDBPjDPJotteCfX8e3AbVm9k2D5wg2cWe/25VSR4pwNDyQIcw
+	ivCI5kBTHP+8TkIhj5UQY8duOLesElMFmtL1FGDKhPODQvdLhQTBK5lWJEdK9Vm0kahv67MCuyo
+	Ox1YVbIgVWuK0cibN2Gd8x84Wm07utkd1yvM4BP5Gbr7mmejOrnxqvxuDGW0Ysg2jl/OqgQwQe6
+	8sK+KF96s3b0lLKnSnzHk6X3ytTQExE7cy7ldcMsZWYfUAkZulyUKCBifyDBFP69hEAd14/NYSe
+	uUjM9Ov6HvhmDhe4+TkqoDFgJvrS5zys073pYuQFe53BRmq9TVpgbyDLvHy/NHzUL9zL1cY2NXp
+	ZR7ATw7Nq+S1GMeC4cw83zIgddPdVWI9NkC7mIOcYg742SXi6nVyuh8UyUrTGAxOumRDwTyx+2E
+	mw1s7XA0H+/hnRa+4SlHxB6AYzd5BuZOkjnC+7ZyphUE9cR+/3osvrNZsM6zZSZjjgRHWRAVx1o
+	4rU3QYV7UHTgHIPuYdo064tng==
+X-Received: by 2002:a05:6820:198b:b0:72a:6c2f:e525 with SMTP id 006d021491bc7-73ac8a166eemr15761965eaf.80.1798506104706;
+        Mon, 28 Dec 2026 17:01:44 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.42
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:01:42 -0800 (PST)
+        Mon, 28 Dec 2026 17:01:44 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 28 Dec 2026 18:01:14 -0700
-Subject: [PATCH v6 07/25] serial: xilinx_uartps: Do not reset FIFOs after
- an unprepared clock change
+Date: Mon, 28 Dec 2026 18:01:15 -0700
+Subject: [PATCH v6 08/25] clk: tegra: Restore the power domain only after a
+ prepared increase
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,94 +97,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-submit-clk-parent-abort-v1-v6-7-711ca1c55cfa@gmail.com>
+Message-Id: <20261228-submit-clk-parent-abort-v1-v6-8-711ca1c55cfa@gmail.com>
 References: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
- Michal Simek <michal.simek@amd.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, linux-arm-kernel@lists.infradead.org, 
- linux-serial@vger.kernel.org
+ Prashant Gaikwad <pgaikwad@nvidia.com>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Dmitry Osipenko <digetx@gmail.com>, linux-tegra@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-A veto before the UART disables TX and RX still delivers ABORT to its
-notifier. Resetting the FIFOs then can discard queued characters even
-though neither the port nor its clock changed.
+If PRE was skipped or failed to raise the performance state, ABORT can
+still change it. In particular a nested abort can lower the state
+reserved for an outstanding rate increase.
 
-Record the change after checking the baud rate, and only reset for an
-abort that matches it. A provider reparent still updates the divisors,
-but does not restart I/O disabled for an enclosing clock change.
+Reserve the change in PRE and track the rate covered by the power
+domain. Undo an increase only for the matching abort. If another
+notifier compensates for a faster parent, POST can report the old
+rate. Update the vote whenever the actual rate differs from the one
+covered by PRE, even if the clock did not slow down.
 
-Fixes: c4b0510cc157 ("tty: xuartps: Dynamically adjust to input frequency changes")
+Continue to handle a provider-reported decrease without PRE unless
+an enclosing change owns the state.
+
+Fixes: b1bc04a2ac5b ("clk: tegra: Support runtime PM and power domain")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Cc: Michal Simek <michal.simek@amd.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-serial@vger.kernel.org
+Cc: Prashant Gaikwad <pgaikwad@nvidia.com>
+Cc: Thierry Reding <thierry.reding@kernel.org>
+Cc: Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Ulf Hansson <ulfh@kernel.org>
+Cc: Dmitry Osipenko <digetx@gmail.com>
+Cc: linux-tegra@vger.kernel.org
 ---
- drivers/tty/serial/xilinx_uartps.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/clk/tegra/clk-device.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/tty/serial/xilinx_uartps.c b/drivers/tty/serial/xilinx_uartps.c
-index e8c4b1fa7658..723f38d2e6ce 100644
---- a/drivers/tty/serial/xilinx_uartps.c
-+++ b/drivers/tty/serial/xilinx_uartps.c
-@@ -191,6 +191,7 @@ MODULE_PARM_DESC(rx_timeout, "Rx timeout, 1-255");
-  * @pclk:		APB clock
-  * @baud:		Current baud rate
-  * @clk_rate_change_nb:	Notifier block for clock changes
-+ * @clk_guard:		Clock change for which TX and RX were disabled
-  * @quirks:		Flags for RXBS support.
-  * @cts_override:	Modem control state override
-  * @gpiod_rts:		Pointer to the gpio descriptor
-@@ -204,6 +205,7 @@ struct cdns_uart {
- 	struct clk		*pclk;
- 	unsigned int		baud;
- 	struct notifier_block	clk_rate_change_nb;
+diff --git a/drivers/clk/tegra/clk-device.c b/drivers/clk/tegra/clk-device.c
+index cef0361aaedd..af218b54e0be 100644
+--- a/drivers/clk/tegra/clk-device.c
++++ b/drivers/clk/tegra/clk-device.c
+@@ -21,6 +21,8 @@
+ 
+ struct tegra_clk_device {
+ 	struct notifier_block clk_nb;
 +	struct clk_notifier_guard clk_guard;
- 	u32			quirks;
- 	bool cts_override;
- 	struct gpio_desc	*gpiod_rts;
-@@ -608,6 +610,12 @@ static int cdns_uart_clk_notifier_cb(struct notifier_block *nb,
- 	struct cdns_uart *cdns_uart = to_cdns_uart(nb);
- 	unsigned long flags;
- 
-+	if (event == ABORT_RATE_CHANGE &&
-+	    !clk_notifier_complete(&cdns_uart->clk_guard, ndata))
-+		return NOTIFY_DONE;
-+	if (event == POST_RATE_CHANGE)
-+		clk_notifier_complete(&cdns_uart->clk_guard, ndata);
-+
- 	port = cdns_uart->port;
- 	if (port->suspended)
- 		return NOTIFY_OK;
-@@ -628,6 +636,9 @@ static int cdns_uart_clk_notifier_cb(struct notifier_block *nb,
- 			return NOTIFY_BAD;
- 		}
- 
-+		if (!clk_notifier_prepare(&cdns_uart->clk_guard, ndata))
-+			return NOTIFY_BAD;
-+
- 		uart_port_lock_irqsave(cdns_uart->port, &flags);
- 
- 		/* Disable the TX and RX to set baud rate */
-@@ -652,6 +663,11 @@ static int cdns_uart_clk_notifier_cb(struct notifier_block *nb,
- 
- 		cdns_uart->baud = cdns_uart_set_baud_rate(cdns_uart->port,
- 				cdns_uart->baud);
-+		/* A provider reparent must not restart an enclosing change's I/O. */
-+		if (clk_notifier_is_prepared(&cdns_uart->clk_guard, ndata)) {
-+			uart_port_unlock_irqrestore(cdns_uart->port, flags);
-+			return NOTIFY_OK;
++	unsigned long pstate_rate;
+ 	struct device *dev;
+ 	struct clk_hw *hw;
+ 	struct mutex lock;
+@@ -70,17 +72,33 @@ static int tegra_clock_change_notify(struct notifier_block *nb,
+ 	mutex_lock(&clk_dev->lock);
+ 	switch (msg) {
+ 	case PRE_RATE_CHANGE:
+-		if (cnd->new_rate > cnd->old_rate)
++		if (!clk_notifier_prepare(&clk_dev->clk_guard, cnd)) {
++			err = -EBUSY;
++			break;
 +		}
- 		fallthrough;
++		clk_dev->pstate_rate = max(cnd->old_rate, cnd->new_rate);
++		if (cnd->new_rate > cnd->old_rate) {
+ 			err = tegra_clock_set_pd_state(clk_dev, cnd->new_rate);
++			if (err)
++				clk_notifier_complete(&clk_dev->clk_guard, cnd);
++		}
+ 		break;
+ 
  	case ABORT_RATE_CHANGE:
- 		if (!locked)
+-		err = tegra_clock_set_pd_state(clk_dev, cnd->old_rate);
++		if (clk_notifier_complete(&clk_dev->clk_guard, cnd) &&
++		    clk_dev->pstate_rate > cnd->old_rate)
++			err = tegra_clock_set_pd_state(clk_dev, cnd->old_rate);
+ 		break;
+ 
+ 	case POST_RATE_CHANGE:
+-		if (cnd->new_rate < cnd->old_rate)
+-			err = tegra_clock_set_pd_state(clk_dev, cnd->new_rate);
++		if (clk_notifier_complete(&clk_dev->clk_guard, cnd)) {
++			if (cnd->new_rate == clk_dev->pstate_rate)
++				break;
++		} else if (clk_notifier_is_prepared(&clk_dev->clk_guard, cnd) ||
++			   cnd->new_rate >= cnd->old_rate) {
++			break;
++		}
++		err = tegra_clock_set_pd_state(clk_dev, cnd->new_rate);
+ 		break;
+ 
+ 	default:
 
 -- 
 2.53.0
