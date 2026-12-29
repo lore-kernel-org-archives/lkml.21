@@ -1,64 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798514964;
-	b=wjhT/a46R5l8sVFRuLChTkV1AxETwUOtuwHRXoDHdmuQl6c6NqIm25RtvlZhRYdot/yx
-	 phbVS4dhLTMgPLcytg9ldaiR4+jrzfsqMnZEK5cH6d/8Hg8h82GQw0Bd1/M5knUKNSQrI
-	 KFn/XZlShae1pK0S7eKF0tgocjXHasShzZT5Z2+DOgwUUgdIidTO+iWuaFOir8bq4qM3V
-	 HUwi7RlBKg4U3er9dbVSUeji6467dh5ToDxVFnHDpBNiqgdt+8Z7tyjRKuqLyttOD0cex
-	 aKpSRcOw/DIk3fpgwC5Q/Ti8JautR6/3xRv4PFe+Ial+7G3BZbf/GcexvXxEtbTrGsQ==
+	t=1798515401;
+	b=Csps9bJ2y/S7fg3267t4KoAhhdWtxrXFu7rIxYu4+ciBJQmFPZsKUpwnngSNfYjYnTV6
+	 F9UHjEsDYmr0Aiov9GpnEVNBG/KuoMllgMFBJRn9Am9Yrd8YBFWFrANrCl5NAjOA/HLWt
+	 N47lOSayPJKql5GY4r6AdzH8i0jzJCH3lbe/o9eNJGduuST4jFUP1nZ+55bbxXB3Bhj6D
+	 tsZNjFh3xhUJDougd0KMvOfpvurJB6U/Po1W/5Yd+wNzFZoXhFmBgIGE6fXDjj2ckmOEl
+	 yifLV2Xvhbj+zRaSTh7F3cQKmWZ13+s7eDlZC+mE8/zorDQEO7eLFwfQut5VXY1k63A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798514964;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Qoru4HodnFu2bGgUg9HRzu3RqXVCrpI2GS3Fy67V09s=;
-	b=ZJDt113mOU224KvfVHwQNvcWnBPyA64A787GQEmvfuDTJHcXK5B601p+pPLkStHOxg4S
-	 7EjoutD+cA30jWdh3Etu11W0sN+nRpoDmUh3FzpSnP1IQlechsqKez62m0DCt6HlwEPE2
-	 wSL68EcS3seRWDFDZWZL9GQ70AM3yomVC6Ulrn/Lcnrov/LucP8Y17oiZ+Yd1BhnSPZi6
-	 KSKH75XJLNNXYwAGaGs3eJnIUkfg7XrSi+/bfls4RnP038WB/wj8cfXTMQuXha1vFrfWi
-	 SIA0bg6X4shFaSDNjT6gsKMXO58tYlwtDPT4JMbBU/4m5ntfco6EyjrgW84tlzh3BaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798515401;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ao0LkGYGEcS64zY9WY3ZR88hGtZ4OTyNgnSxtTZMvgM=;
+	b=bO8G3XbN4t6Ct6YC6FUfNyurSLbnINKlSswKwJKvyKIJPyEi3spazcbv1ONEOD62wJur
+	 AwHlRrpcqFnwQzv1g4ljFNfDypAF1IOf7uPVgsslKBbARYNgR4f3P0fNODdOKCvNt7hms
+	 qN+BcKaTM1/6ItIuKhI7/qNyw75JHVp5W6DIr98/OLq/wSezgxFz9vbZXsZjXI0hvNzWe
+	 07TplZ7AJsN1EM2RQIn46wTCc6r00wdpAY4/jrszr9uR6l4zwfOjymOmuI+cp6W/VZEZT
+	 Uj6r9qRzcxgSBsV2MOqRhh3R22hD/zFgINooiW1Xsk7LkaxIBCXge187EOHlFskGGiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UH0zX55+;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 66E1F606A682;
-	Tue, 29 Dec 2026 03:29:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66E1F606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OO5dXsOP;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 700C2606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:36:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 700C2606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UH0zX55+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OO5dXsOP
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bba3afdf60so3146353a91.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:36:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=Qoru4HodnFu2bGgUg9HRzu3RqXVCrpI2GS
-	3Fy67V09s=; b=UH0zX55+DVavOjCraetcEX7irQjUbuhLYRgA5iYLqHqYbgfBiC
-	MI1dgPqbOIPM1s2O6VrgQofWZEa7h+q46eT8sm2tyrsJ89yaba41FkROJeq9kvlt
-	3Xt6yFmIvVKfpbYThBUKpbXAeJQBp3roCumMk6F7HsxvBvtNgqknLQTiw=
-Received: from xuqianhui.ustc.edu.cn (unknown [114.214.181.160])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgCH_TEFKTNr7c2oAQ--.132S4;
-	Tue, 29 Dec 2026 11:29:14 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Thinh.Nguyen@synopsys.com
-Cc: gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1798515401; x=1799120201; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ao0LkGYGEcS64zY9WY3ZR88hGtZ4OTyNgnSxtTZMvgM=;
+        b=OO5dXsOPMPoA/IO7Z+/1dZ+KGxddFOtmVLuDBjnKMMupJs8yNQWYSGyEiPB4PEW8VU
+         I7PLAobPQY7S4GW43Wo7V8ssBnNy1kUgUfAroB8nw/n2cQ+hJuki+5uo3NDGGtpHGU97
+         2BmqaB92FAzWzL9dilsOf7Zb4+76m3fuhSVmcmdaF9i2nHsk1nDgAW0j2rI9Atnlb2fz
+         SuaQfWOVm6pfU9uhGIU13Vl6aZF1ddWikE8ONWumsu0ynD40goS9dXmtQ9ACFuPTZR3I
+         LyMpGlmWRTVYcUtkKE4R7izE5tEvF+XgVL2W+WeFNuGjvwiafhY+j4JRKhcp4ZWIzXr/
+         3/qA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798515401; x=1799120201;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ao0LkGYGEcS64zY9WY3ZR88hGtZ4OTyNgnSxtTZMvgM=;
+        b=U+BXD4tAQtcgb19X000s1uI6WdPIty2zmsAwFM+KwsYpYcnuRL5nU455AO8JYpq7NX
+         u/c/7WpmBA8I2CehKnoIZf4GZwN7mqpAl90AoPL9cqyD+N4RWvgCRQtF7TErkU31MavO
+         K9M51hDnKxYXpmfe7Wc94fBjJNj8ufmqeXuJhHK/xSZyvQGmHf5RIVhh9VaqFtVD+kvK
+         8so/8EZ+hjRLmi4wUlASt78XkApVgHGUSl1cWXoVQQsUM04GIVTq7UM09ltPOnhGUw93
+         rNgDEDXVSKhcNlYQXkQoYpaKQUDU9t5G+Ir26TnxchDk7DhNjyp1wOVHSTECzVDHGLGY
+         G6hQ==
+X-Forwarded-Encrypted: i=1; AL+hErE2Z6WHWaXJWg+b9NJFXxew/c51XkaRic3bR8UUZKlQCqAX9KTbGyZUUH7CFY2Lu2y8p3AJvha4PcTnHlE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0QEhg7JUJrST70FkVUwGF3LTop97Ed2ivi6+fv4wYZjVNG9xN
+	2IgBLfbSOnzT3+vaa91OXZBUlQ0bZsswfn/q8dVpmFZ7+t71Lfz/EFD6
+X-Gm-Gg: AZFdTZcLq3h/tFR0smw8vN5JL81ZpBLXRrOn8kfVEdj2IcCZGPtIgrPjizLoA+a+hmv
+	r+g+831sDjvC1eCqyBzSjokg71BYmv9+K2aCL+jZDfBusYcUdWhxYEPWAQ55xB4i2DbVvepfIX/
+	1gsmCTxgNacfGZXXZC7iBVOnl4EW0cfeZSaEGu08vsBQNN7q/jg6BaXrq982zoY3oSg1eBRd2nA
+	O3oAmN92VE7RnKUoC8lr6M2rcqoNUu4m8kBHOPt41imBNxtuX06wIC8nXIneGuKQU5ZFbDXijXl
+	juGs0vwjFqBtqqy6vEhqx6It+1GgGjRZLqdC8eRvRB4dsS4Wt97hmhg0+JDNFFBV8F286srXbRx
+	OIhDSbkdXXitNbyj0AJe9rIxMbw6zWKOVwZOmBMe0qU1L2Q45kXj+H98lAgbRx0vCs6NwPtl0zW
+	FQbT68BE2DAOowOiJLmoGx79tbIZ2hjMzLr9YVCAX5eMSNoH5G1ukbxlUFOxLk0/3v3uCVgJ7r7
+	T5JzO5Ri2KEWQN2uA4YvNsrxcTpBWyo0tNNl/WRmJBgCfu/K8NalAwmLBGwj2roD8KhWwA7wQfJ
+	M905zL4E/W5jcPtFavsiyApt72MAFE06BUahc1zQruTn/HX0oudATPLqYODTqjQ=
+X-Received: by 2002:a17:90b:55c8:b0:3b9:bd48:3322 with SMTP id 98e67ed59e1d1-3bbbb6bdc45mr14123230a91.51.1798515400629;
+        Mon, 28 Dec 2026 19:36:40 -0800 (PST)
+Received: from DaejunLaptop.localdomain ([112.150.6.156])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb91874e2sm1312751a91.7.2026.12.28.19.36.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 19:36:40 -0800 (PST)
+From: Daejun Park <pdaejun@gmail.com>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: daejun7.park@samsung.com,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Tejun Heo <tj@kernel.org>,
+	=?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-mm@kvack.org,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	balbi@kernel.org,
-	heikki.krogerus@linux.intel.com
-Subject: [PATCH v19 2/3] usb: roles: look up role switches attached to a graph port
-Date: Tue, 29 Dec 2026 11:29:07 +0800
-Message-ID: <20261229032908.1239380-3-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261229032908.1239380-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261229032908.1239380-1-xiaqinghuan@mail.ustc.edu.cn>
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	=?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>,
+	Hao Jia <jiahao.kernel@gmail.com>,
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Subject: Re: [PATCH 1/2] mm: zswap: check memory.zswap.max again after writeback
+Date: Tue, 29 Dec 2026 12:36:33 +0900
+Message-ID: <20261229033633.1515190-1-pdaejun@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com>
+References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com> <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com> <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,103 +112,49 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgCH_TEFKTNr7c2oAQ--.132S4
-X-Coremail-Antispam: 1UD129KBjvJXoWxCF1fXrWDGF1xAry5uF4DArb_yoW5XF17pr
-	y5KF4rWryUJFy7uw4fKa15AayrWF1fGayUJF4xt3WfWwnIq3yrJr18G3W3ZryrCF4xWry5
-	Z34UC348uasrJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPGb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv
-	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
-	02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
-	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7
-	CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l
-	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
-	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IY
-	x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
-	Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIF
-	yTuYvjxUcUUUUUUUU
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREPB2sxn6iBKwAusx
 
-A mux can register a separate role switch on each connector port.
-Looking up the mux node cannot distinguish those switches.
+On Wed, Dec 23, 2026 at 09:34:11AM -0800, Yosry Ahmed wrote:
+> What if shrink_memcg() just returned the number of freed entries? We
+> can compare that to the number of pages in the folio to that, and only
+> proceed if shrink_memcg() >= nr_pages. This should be much cheaper
+> than checking the limit again. WDYT?
 
-If the remote device advertises usb-role-switch, look for a switch on
-the remote graph port first. If none is registered, fall back to the
-usual connection lookup. This preserves direct controller links and
-returns -EPROBE_DEFER if the mux has not probed yet.
+Thanks, that is simpler. v2 will do that. It avoids the second flush,
+and single pages behave as they do today.
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
- drivers/usb/roles/class.c | 37 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
+I had measured the same rule on this base before v1. With a limit of 16M
+and pages that all compress about the same, the peaks match v1: 17.1M
+for 2M folios and 16.1M for 128K folios.
 
-An AI coding assistant helped draft this patch and commit message.
+> It is possible that the written back pages were more compressible than
+> the incoming folio, but that was also the case with order-0 folios
+> before. We can revisit if large folios exacerbate that problem. We can
+> also try to shrink more than what shrink_memcg() does by default, but
+> that would add synchronous work to this path which I am also skeptical
+> about. So let's just do the simple thing for now.
 
-diff --git a/drivers/usb/roles/class.c b/drivers/usb/roles/class.c
-index 31b30539e..00b8162c3 100644
---- a/drivers/usb/roles/class.c
-+++ b/drivers/usb/roles/class.c
-@@ -164,6 +164,39 @@ usb_role_switch_is_parent(struct fwnode_handle *fwnode)
- 	return dev ? to_role_switch(dev) : ERR_PTR(-EPROBE_DEFER);
- }
- 
-+/* Adopt a switch already registered on the remote graph port. */
-+static struct usb_role_switch *
-+usb_role_switch_at_endpoint(struct fwnode_handle *fwnode)
-+{
-+	struct fwnode_handle *ep, *remote_port, *parent;
-+	struct usb_role_switch *sw;
-+	bool marked;
-+
-+	fwnode_graph_for_each_endpoint(fwnode, ep) {
-+		parent = fwnode_graph_get_remote_port_parent(ep);
-+		if (!parent)
-+			continue;
-+		marked = fwnode_device_is_available(parent) &&
-+			 fwnode_property_present(parent, "usb-role-switch");
-+		fwnode_handle_put(parent);
-+		if (!marked)
-+			continue;
-+
-+		remote_port = fwnode_graph_get_remote_port(ep);
-+		if (!remote_port)
-+			continue;
-+		sw = usb_role_switch_match(remote_port, NULL, NULL);
-+		fwnode_handle_put(remote_port);
-+		/* No switch on the port yet: the callers below decide. */
-+		if (!IS_ERR_OR_NULL(sw)) {
-+			fwnode_handle_put(ep);
-+			return sw;
-+		}
-+	}
-+
-+	return NULL;
-+}
-+
- /**
-  * usb_role_switch_get - Find USB role switch linked with the caller
-  * @dev: The caller device
-@@ -176,6 +209,8 @@ struct usb_role_switch *usb_role_switch_get(struct device *dev)
- 	struct usb_role_switch *sw;
- 
- 	sw = usb_role_switch_is_parent(dev_fwnode(dev));
-+	if (!sw)
-+		sw = usb_role_switch_at_endpoint(dev_fwnode(dev));
- 	if (!sw)
- 		sw = device_connection_find_match(dev, "usb-role-switch", NULL,
- 						  usb_role_switch_match);
-@@ -199,6 +234,8 @@ struct usb_role_switch *fwnode_usb_role_switch_get(struct fwnode_handle *fwnode)
- 	struct usb_role_switch *sw;
- 
- 	sw = usb_role_switch_is_parent(fwnode);
-+	if (!sw)
-+		sw = usb_role_switch_at_endpoint(fwnode);
- 	if (!sw)
- 		sw = fwnode_connection_find_match(fwnode, "usb-role-switch",
- 						  NULL, usb_role_switch_match);
--- 
-2.53.0
+Large folios do make that worse, mainly at 128K. With one node, one call
+writes back at most 32 entries, which is what a 128K folio adds. So
+storing one never lowers the number of entries, and usage grows when the
+new pages compress worse.
 
+I swapped out 2G with a limit of 16M. The first 1G has 128 random bytes
+per page, the second 1G is all random. Peak usage, where "entry count"
+is your suggestion:
+
+                 base   entry count      v1
+  128K folios    379M          379M   16.1M
+  64K folios     190M          189M   16.1M
+  4K pages      16.0M         16.0M   16.0M
+
+The 64K case comes back to the limit. The 128K case is still at 379M at
+the end. Usage also stays high after the limit is lowered from 256M to
+64M, even when all pages compress about the same. After another 1G of
+reclaim with 128K folios it is still 256M, as on base, while v1 brings
+it down to 64M.
+
+These are single runs of synthetic tests. I will do the simple thing in
+v2 as you suggest and mention both cases there.
+
+Best regards,
+Daejun
