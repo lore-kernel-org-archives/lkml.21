@@ -1,67 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798539997;
-	b=rYp7vZmhO78JRFoom3wpTTNFuteKumTcRMpXIfy1OQS0qb9xtmIXvL4+Py1kfK6HqSjn
-	 i0jUz5nzEW0nmM5tg/36/MU9VD8VZ5NcwNNt7RlRC9czDFG32LyF/sKm3NwAaRifPpPU2
-	 MbyV2iHa53FhjrRxTTlue7MC/lmtJQN9cwHlsXrB3tAqP16+j+XqDjNFaqHFGQUFo01R2
-	 1yl+tGCngZ+nIX5Ftrl4dcd1FGixHzJazsAq2uh1eH2lkOuAwTVP2cFYCeSKykGd6hfK7
-	 VC6VwEHhUOJUYorznGiQILPj9NXAGVfHytOH9CQr0VC1HJmFCwYIaDtq61WFfWu7olQ==
+	t=1798540041;
+	b=kHptQFNohC0X6TI6+df7mwM2dhlHPJyMy/+DsBGar55QU17sVB3qRqwuwv12Sxg7A8W4
+	 /TAiRuTIWH722l0ambAtO7DjIBAB5sNigZHUI2WLKzJStpXcWa90f0sZXXXzurIdTWq+n
+	 fp7+huHCe/fda3WzyGqMaLA636akqOXB5+u0Q1mxyDheR2GhYUzUEkJYM6KpKt5Dis4cM
+	 Pm3zjw9vM+hBPrFGadvdvkmO+Ec08o21ae4T6GkaiNH/ED/PM5yGCSXuYjA479HARlVtO
+	 UTxCwku0vsBEWhnp1E1lpznqI4zJPM7Fzk2w3b8Ou1P7FoY/6DqaLW/y8b9hE4gHGng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798539997;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
-	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
-	 Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=Og5MRiF0f6qh5ljjZprbJScIIykbivzdwRBeOkcIu+U=;
-	b=vAqCeyEwPioek2VWgeK2L3bgTLdq9S6WO8N2h+AwDUAFdg0Ibz6njS4oQdzcK6EX2Sxo
-	 dUgEXJytt//Xqb17xFgLsy9mrQhXXhSXUKizl2J5eB3vxKs+F/drsI3HDKdraVmSuAfYU
-	 1TUSr2QQp5iwr29kvdWJdElYWBiJ9vLWHr4itI5sM1dzUibQLNihMrkIcfm9ST1RlmWs9
-	 BRFKYnm2DG9CZbpu9Bb65yUG93igwI282jpYlGZ+Z7LGYLeIAZaeFS3IJbJHbTYxKCKnW
-	 KsaK+RITbyiZj4mByg8mep+uPd9Z2vM8pX0IVPpd5U+K4YlUFTeaTM/3VD30zxAXedw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798540041;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=zNUaCAWSDXIsjXthTUCkUv8W1T+OMDeJuxIz7zLcWlg=;
+	b=B3RkXROn+dtV0IL5vZPQ2xIFgtuE8L7lEaeZhO/VLkDRzw/lJuchq1qE0PKnKjNjNSMb
+	 xZ4aSuUB2bKuDEkuNE6c4gL81HBDpXAXBPtdoXzYM2nMqlRhddf7VVVehplT4zAVmEIgq
+	 jG9DVbh0VsnA0/84NTJw719sgA7JuzMv/XE/cSsFhuQIw4x75taQFCApnasUL009iUQ7/
+	 0NFW3NR0PsY47x3LVCV4/RwGw6U6vFOF264mLgyojwhpCF+zvkK8a7BGj5AS2C3eJTfIl
+	 hYXar+6io0MSJ7YKxYSYjzxj0A4/9zR0cGppXcPKjcJlJzaWQZZpaXfANxWbfNIDPGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fqwqf.xyz;
-	spf=pass smtp.mailfrom=send.fqwqf.xyz;
-	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=BB6Lw8JX;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=g+ihVibI;
-	arc=none smtp.remote-ip=23.251.234.51
-Received: from e234-51.smtp-out.ap-northeast-1.amazonses.com (e234-51.smtp-out.ap-northeast-1.amazonses.com [23.251.234.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YXxKK3mQ;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A31606A686;
-	Tue, 29 Dec 2026 10:26:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25A31606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB83D606A31F;
+	Tue, 29 Dec 2026 10:27:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB83D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=BB6Lw8JX;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=g+ihVibI
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=fqwqf.xyz; t=1798539996;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=utxG5ildrx97CQmPpSGDTQD/PrpDgkvZWHd0mPWjsjw=;
-	b=BB6Lw8JX+Uja6oYekboUdCR673rnY+NPLMM8zjE3H2dxbAlSx8kodZ14HHRDmTei
-	JYGhRGWAjbYMu2Xx5c3rp1nFwYxajPeU5WGHUZ9KK4loj6d3ekFWTLvHJDk3KvIjCPQ
-	R2BX4xovaT+Pj1G1XcYN8As/E3vS9P/igwskHico=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798539996;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=utxG5ildrx97CQmPpSGDTQD/PrpDgkvZWHd0mPWjsjw=;
-	b=g+ihVibIQ4ddMCwIIIN0QeCDRSyUdkjk+1vTG4HDrRYIA1IMracYvN41qIHzFau+
-	7iVKJR5/PERq3qYZ2PwBkRit8snDnvCmF3L2NwJIwMzMoeuUrrC9P2Lfg/RMgWb5VO/
-	VF9ZMJDfkK3fmC78Puj3fWcxI3KmW4G2341vzul0=
-X-Mailer: git-send-email 2.53.0
-From: Jizhou Tong <fqwqf@fqwqf.xyz>
-To: lee@kernel.org, pavel@kernel.org
-Cc: griffin@kroah.com, linux-leds@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, andersson@kernel.org, 
-	abelvesa@kernel.org, fenglin.wu@oss.qualcomm.com, 
-	ukleinek@kernel.org, linux-pwm@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org
-Subject: [RFC PATCH] leds: rgb: qcom-lpg: Keep glitch removal on for active
- high-res PWMs
-Message-ID: <010601a2c1566d76-b22f768c-0750-4a5a-a57f-6ac1cca2bd57-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 29 Dec 2026 10:26:36 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YXxKK3mQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798540041; x=1830076041;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=zNUaCAWSDXIsjXthTUCkUv8W1T+OMDeJuxIz7zLcWlg=;
+  b=YXxKK3mQ2gZAZ26NxsnPIhn3YOU8lx/eQSTQajAPVpytfrhV95Fhx7hj
+   36j3BA2gK99XQiTkhryNIXJ2AHn2QaQdEgeq8SyPWafUBod3AsYh7hoVM
+   LcrM7r0kYbzhgQmTkSPIy0rU9hClAUMCm9IeAsB2fQ+JLLg3ohNitaSxV
+   HdPuvT+QBDeOi9c9JWKDPho99Mgbj4oP52NLw+dFirOSkZWpjkB/Kb3I4
+   BoBz0Q9Bw0lCXLxVquTZTpnV566dXOx/5++etnhGTNmfjSRkCClVlccNi
+   c6GXBhvN4HZihStMsFyOU/zsRGUZ6KDNez/D08xqYcPEvwIvdEhunhDbP
+   A==;
+X-CSE-ConnectionGUID: wMn0u6NJRqGb5ZKOI0vyYg==
+X-CSE-MsgGUID: aBIX2tx7Sha/D5i8AtEiFQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7609486"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7609486"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:27:20 -0800
+X-CSE-ConnectionGUID: /ULk5QMiTp6zEVxFyFszkQ==
+X-CSE-MsgGUID: o6SSD2JHTsWXFrb6Z4kcdg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="20195331"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 02:27:18 -0800
+Date: Tue, 29 Dec 2026 12:27:15 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+Cc: Mark Brown <broonie@kernel.org>, Daniel Mack <daniel@zonque.org>,
+	Haojian Zhuang <haojian.zhuang@gmail.com>,
+	Robert Jarzmik <robert.jarzmik@free.fr>, linux-spi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>
+Subject: Re: [PATCH] spi: pxa2xx-pci: fix clock leak on unregister
+Message-ID: <azOLA5iiiO2HYnze@ashevche-desk.local>
+References: <20261219041447.272337-1-26031212453@stu.xidian.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,69 +81,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2026.12.29-23.251.234.51
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219041447.272337-1-26031212453@stu.xidian.edu.cn>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-The backlight on a Surface Laptop 7 occasionally flashes brighter
-when dimming. The duty values written to the PMK8550 decrease as
-expected, but lpg_apply() clears LPG_ENABLE_GLITCH_REMOVAL after
-each sync, even while the output is running.
+On Sat, Dec 19, 2026 at 12:14:47PM +0800, Xincheng Wang wrote:
+> pxa2xx_spi_pci_clk_register() registers a fixed-rate clock using
+> clk_register_fixed_rate(), which allocates a struct clk_fixed_rate.
+> However, pxa2xx_spi_pci_clk_unregister() calls clk_unregister(), which
+> unregisters the clock without freeing the allocated struct clk_fixed_rate.
+> 
+> This leaks a 64-byte struct clk_fixed_rate whenever the device is removed
+> or probe fails after clock registration, as reported by kmemleak during
+> driver unbind testing in QEMU.
+> 
+> Use clk_unregister_fixed_rate() in pxa2xx_spi_pci_clk_unregister() to
+> properly free the fixed-rate clock structure.
 
-Leave glitch removal enabled =
-between updates on high-resolution
-PWM channels. Clear it when disabling =
-the output and retain the
-existing sequence for LED channels and other PWM =
-subtypes.
+> Compile-tested on x86-64 with W=1 (no physical hardware).
 
-Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
----
-Is it safe to leave this bit set while a high-resolution PWM is
-running, including across changes of period? I would appreciate
-confirmation of the PMK8550 semantics and the scope of this change.
+This paragraph may go after the '---' line below.
 
-On a 13.8-inch Surface Laptop 7, I saw a flash during a trace of 55
-brightness updates. All SPMI writes succeeded. The driver started
-clearing bit 5 about 9-18 us after the sync write completed. I do
-not have a waveform capture tying a particular write to the flash.
+> Fixes: afa93c9017fd ("spi/pxa2xx-pci: Add common clock framework support in PCI glue layer")
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+> ---
 
-Changing only this bit's lifetime appeared to help. I have since
-tested with a corrected DT period and smoother brightness steps in
-GNOME as well, so I cannot attribute the final result to this change
-alone.
+Otherwise LGTM,
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-I built leds-qcom-lpg.o with W=3D1 and checked the register sequence
-with a mock regmap, including disable and re-enable, conventional
-PWM channels and LED-owned channels.
+-- 
+With Best Regards,
+Andy Shevchenko
 
-I used OpenAI Codex to analyse the =
-trace, prepare this experiment
-and commit message, and run the build and =
-software tests.
 
- drivers/leds/rgb/leds-qcom-lpg.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git =
-a/drivers/leds/rgb/leds-qcom-lpg.c b/drivers/leds/rgb/leds-qcom-lpg.c
-index 24ffe079f2..88cc2ffa9a 100644
---- a/drivers/leds/rgb/leds-qcom-lpg.c
-+++ b/drivers/leds/rgb/leds-qcom-lpg.c
-@@ -796,7 +796,10 @@ static void =
-lpg_apply(struct lpg_channel *chan)
- 		lpg_sdam_apply_lut_control(chan);
- 	else
- 		lpg_apply_lut_control(chan);
--	lpg_enable_glitch(chan);
-+
-+	/* Keep glitch removal active between high-resolution PWM updates. */
-+	if (!chan->enabled || chan->in_use || chan->subtype !=3D =
-LPG_SUBTYPE_HI_RES_PWM)
-+		lpg_enable_glitch(chan);
- }
-=20
- static void lpg_brightness_set(struct lpg_led *led, struct led_classdev =
-*cdev,
-
-base-commit: 811324a0480318c72c662f66b2f895998ded4be7
