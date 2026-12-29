@@ -1,62 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798535563;
-	b=e2hUrt5G+9y3rG5YfBR1brct5oITdl40SA9ArOzHFDFZUW/SaRsTNs/1qNwq5l+vCkzk
-	 XvGHNtjkkNjmVgWRbOwuNKaSJ70m/tHlOewK/tjwYBIjacwjDJdh0JatmafuaoSkq0THF
-	 /fxBwj+ZIGznKuOMDpunH2cuk/0hZA86/WKPRYKlPUnuTVpvUhhiTT6SW5ZH4GJAtH6Iv
-	 nfUlvT0+GJqe8tvZaLdfhXpW+WvJn2YJt7PWsw251zsM7hYYUEI8nQTZ2Nc1NsBCkMKq5
-	 91ik7kAUA20VY0nlpyjE1BDdca153wRJoMAvpPNYl1H8Sixj+FKBAVo8/4kzoIrywuw==
+	t=1798535578;
+	b=e7a4aan5/+SY9mePzkhXVxjO4ztGvgD1+y1gcTClpzdR1p2ZozxCewr6g1JqVioKDOFd
+	 48OdsVo/5H6R4hSg4xw9E6dY7IwYNNrBYp3bYwpSiJyifBawz/04oONlhFkk6FHmIK1gx
+	 URggdnIqCIwObzHwXf3GYi4TI7rNIbhgsL3vmDYL1tYWvHgHDbDg38SsVxdQ9xQUVUrEJ
+	 mKjiKU3LkHbBAc0POxSs7uP+aoG9BsBoi9rkfVm7WKLWHuzOEYvkCu4qckn1vqWFjZkp3
+	 UfEoQ08easwQQhcKDPSJXqd++CgChF5/kh/yUiT2gw/SWaykz1lQfG0uL1ggQ3g6TTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798535563;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=1Z6zm5+CGa29RPwGI9HVEsD96lG51Xbrz235NeP7jbA=;
-	b=1rl4dnCk99bifX8yk/tdXGpJAjzlTIEa91zzTOtNwGcdoDVvESLyLPDi/2NKwl/Rdm3e
-	 coOF9j5DfsGYOtOlSKLRq4kKndWCHwToh6MVOalpATLn6cOgQ+gXGwTOm80LyAtFEMz4J
-	 XIMjM9/EEXqyUutPNqz9CRa7unko6yyvW2peAg0eu6BaUvbQCjJdWfmvAmUX4Inr/ZcKv
-	 QY45LrCiFc3pydo5hYVRzFJLBgUHM24p3e1xuj5mLnsk0mAAkVPWySEILMLF6bBJvvpEU
-	 7eSht4Jt3Tu5xoPGnrcgK4xpT3T1IIM09OlE3oCzSV9qe4UCGUtPH/ar/3j3TShK0FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798535578;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=/tcm3r5FkDx7WAv3bkFMjMCuadYD+Xolgpyb6uO9yFE=;
+	b=KlV743sPwsz+7y1NQxSXAlexFYJlPDEJxQD1GX/hEnskkc33jFpAfTuzxWBAYixuMSQS
+	 csA/F5b3ezcwBIo12IO3j6j/32plZHV+Wblf1M3jj5RthAWgWzBJ16Of0XAwHzNp9S+5V
+	 zV+Q2s9rvM4sCt+Ym0v4JfiVwG0Artn5QzAgLWJk2+6ZAbQNfPfc4PZ4JX3q/X9Fkf4Sx
+	 nOpYSs5vxs2FgPfvEcANU4RaUY9LE/oAca3fQ4wVkXLT/9R6MbcTgyfr9N41HwLlYnfml
+	 w8iAZrtmpmRC6sKw6Bxbx/wHyyfc9pt+toUhBk13zGozPEFDAiXSNuvsKvP45b+V75g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0BaeDYlB;
-	arc=none smtp.remote-ip=113.46.200.223
-Received: from canpmsgout08.his.huawei.com (canpmsgout08.his.huawei.com [113.46.200.223])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=APMBngjy;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0429606A335;
-	Tue, 29 Dec 2026 09:12:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0429606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115BF606A69A
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:12:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 115BF606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=0BaeDYlB
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=1Z6zm5+CGa29RPwGI9HVEsD96lG51Xbrz235NeP7jbA=;
-	b=0BaeDYlB/xBBmkj3dsAvx4kB0pP7G2aCIVbc0/HednHtRSbMAq6Aw6bNHdkSJNL6/xvkUDdnq
-	s88k/GaMfGXEoY5++gr7aEEzV170D0Qchc56eZu5Mk8C9yNBmeINM8eY2pGjuzA54kzBqU9nt8u
-	XWeTzYzBzjECd1Nn4J2G0aY=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jz6r06NRSzmV7y;
-	Tue, 29 Dec 2026 17:10:40 +0800 (CST)
-Received: from dggpemr500005.china.huawei.com (unknown [7.185.36.108])
-	by mail.maildlp.com (Postfix) with ESMTPS id 3252E4059C;
-	Tue, 29 Dec 2026 17:12:28 +0800 (CST)
-Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr500005.china.huawei.com (7.185.36.108) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 29 Dec 2026 17:12:27 +0800
-Received: from [10.174.177.171] (10.174.177.171) by
- whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 29 Dec 2026 17:12:26 +0800
-Message-ID: <0fa04f85-3953-4969-972d-7c327c249f44@huawei.com>
-Date: Tue, 29 Dec 2026 17:12:25 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=APMBngjy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798535578; x=1830071578;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=/tcm3r5FkDx7WAv3bkFMjMCuadYD+Xolgpyb6uO9yFE=;
+  b=APMBngjy+xpfcsktgoZh3M5lT+MMHLTDbUU13k6XRcu5S44E2XHGfvTd
+   5g6jBcvHvgrfCkevz6zpd3F6Bh3Pllx7iYEakmbeOGfEf2iXAGSJqHXe9
+   jNpgLPcJlxLiymry1g19hxp1VGkD7kOQxc3gaFpufXlqlac97lAapRfMK
+   m/M+2B8WVHks94Gu++tsdj2uPUGQeCe4kV0JDPY4drcEUi73zKL+R31EJ
+   sXrU4yO3IUYLpWsP04oWnFY3qkqlExSeOv0kAxKmLU/vjO+1pLSwYhdWg
+   sYUX2mWGj4r1+KKr2nvjA5CaJe2UVKGyO3O3IJxvU5t4BX10xwkH4AdzK
+   w==;
+X-CSE-ConnectionGUID: Y7+7r9gDTxK9YTvzUwG2Ow==
+X-CSE-MsgGUID: QcGfZgN+RMOFd/+vtUud9A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7503580"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7503580"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 01:12:58 -0800
+X-CSE-ConnectionGUID: QMkdZVqFTq6ZveihUFoz0A==
+X-CSE-MsgGUID: enfiIQg6QhKon1M3Czd3LA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="20278630"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 01:12:56 -0800
+Date: Tue, 29 Dec 2026 11:12:54 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Cong Nguyen <congnt264@gmail.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] intel_th: msu: Cancel msc->work on remove
+Message-ID: <azN5lslC7LzsV4A6@ashevche-desk.local>
+References: <20261229064455.430223-1-congnt264@gmail.com>
+ <20261229064455.430223-2-congnt264@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,92 +80,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] ubi: fix out-of-range pread()/pwrite() in volume cdev
-To: Ziheng Wei <zihengw03@163.com>, Richard Weinberger <richard@nod.at>,
-	Miquel Raynal <miquel.raynal@bootlin.com>, Vignesh Raghavendra
-	<vigneshr@ti.com>
-CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-References: <20261229083231.2224698-1-zihengw03@163.com>
-From: Zhihao Cheng <chengzhihao1@huawei.com>
-In-Reply-To: <20261229083231.2224698-1-zihengw03@163.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- whupemq100015.china.huawei.com (7.152.185.230)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229064455.430223-2-congnt264@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
+On Tue, Dec 29, 2026 at 01:44:55PM +0700, Cong Nguyen wrote:
+> intel_th_msc_interrupt() schedules msc->work on system_wq when
+> msc->stop_on_full is set, and msc_work() calls
+> intel_th_msc_deactivate(msc->thdev). However, intel_th_msc_remove()
+> never cancels msc->work before freeing buffers and returning (after
+> which devm frees msc), allowing a use-after-free if msc_work() runs
+> during or after removal.
+> 
+> Call cancel_work_sync(&msc->work) in intel_th_msc_remove() after
+> intel_th_msc_deactivate().
 
+...
 
-在 2026/12/29 16:32, Ziheng Wei 写道:
-> vol_cdev_read() treats only *offp == vol->used_bytes as EOF, and
-> vol_cdev_direct_write() does not check *offp >= vol->used_bytes at all.
-> vol_cdev_llseek() uses fixed_size_llseek(), but pread64()/pwrite64()
-> can pass *offp > vol->used_bytes. The following clamp then underflows
-> count because count is size_t:
-> 
-> 	if (*offp + count > vol->used_bytes)
-> 		count = vol->used_bytes - *offp;
-> 
-> The oversized read or write walks past the volume, and
-> ubi_eba_read_leb()/ubi_eba_write_leb() index
-> vol->eba_tbl->entries[lnum] with an out-of-range lnum.
-> 
-> Treat *offp >= vol->used_bytes as EOF (returning 0) in vol_cdev_read().
-> In vol_cdev_direct_write(), return 0 for count == 0 and -ENOSPC for
-> non-zero writes when *offp >= vol->used_bytes, matching mtdchar_write()
-> and blkdev_write_iter().
-> 
-> Found by LLM-assisted static analysis.
-> Compile-tested with W=1 on x86_64; earlier v2 was tested in QEMU with
-> KASAN and lockdep using nandsim and UBI_VOL_PROP_DIRECT_WRITE prior to
-> dropping the redundant clamp rewrite; not tested on real hardware.
-> 
-> Fixes: 801c135ce73d ("UBI: Unsorted Block Images")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
-> ---
-> v2 -> v3:
-> - Drop the two redundant '*offp + count > vol->used_bytes' clamp
->    rewrites and the corresponding commit-message sentence to keep the
->    change minimal (rw_verify_area() already guards '(loff_t)(pos + count)
->    < 0' on the VFS path), as suggested by Zhihao Cheng.
-> - v2: https://lore.kernel.org/r/20261227144504.2042860-1-zihengw03@163.com
-> 
-> v1 -> v2:
-> - In vol_cdev_direct_write(), return -ENOSPC (instead of 0) for
->    non-zero writes at or past vol->used_bytes, while keeping return 0
->    for count == 0 (reported by Sashiko AI review).
-> - v1: https://lore.kernel.org/r/20261227095120.1925434-1-zihengw03@163.com
-> 
->   drivers/mtd/ubi/cdev.c | 7 ++++++-
->   1 file changed, 6 insertions(+), 1 deletion(-)
-Reviewed-by: Zhihao Cheng <chengzhihao1@huawei.com>
-> 
-> diff --git a/drivers/mtd/ubi/cdev.c b/drivers/mtd/ubi/cdev.c
-> index 8dd005ef376b..df949a163b86 100644
-> --- a/drivers/mtd/ubi/cdev.c
-> +++ b/drivers/mtd/ubi/cdev.c
-> @@ -189,7 +189,7 @@ static ssize_t vol_cdev_read(struct file *file, __user char *buf, size_t count,
->   		ubi_err(vol->ubi, "damaged volume, update marker is set");
->   		return -EBADF;
->   	}
-> -	if (*offp == vol->used_bytes || count == 0)
-> +	if (*offp >= vol->used_bytes || count == 0)
->   		return 0;
->   
->   	if (vol->corrupted)
-> @@ -264,6 +264,11 @@ static ssize_t vol_cdev_direct_write(struct file *file, const char __user *buf,
->   	if (vol->vol_type == UBI_STATIC_VOLUME)
->   		return -EROFS;
->   
-> +	if (count == 0)
-> +		return 0;
-> +	if (*offp >= vol->used_bytes)
-> +		return -ENOSPC;
-> +
->   	lnum = div_u64_rem(*offp, vol->usable_leb_size, &off);
->   	if (off & (ubi->min_io_size - 1)) {
->   		ubi_err(ubi, "unaligned position");
-> base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+>  	intel_th_msc_deactivate(thdev);
+> +	cancel_work_sync(&msc->work);
+
+You most likely want disable_work_sync(), right?
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
