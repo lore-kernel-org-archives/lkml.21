@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547183;
-	b=jO5NAIS+Of+7gSuR5IrmQ//xi93nttJUzAEe1W3taxCJ9P5vE9gP5UAD8e9QaKpiGoK/
-	 fNXCZ1fohEx0fJlzvhp7uhXuQQlGVOf3heLgTpLqze/PXI/BaB2iSodfmlDhjNe1jtM4p
-	 dULhG3KWg4Omf10SdPqoklY4zdPAwgBtmHaFBOF01uYkBUlHoK4QjZxXRFKJguuUW8p7P
-	 V3U0RawNc9Y3qMgjJTA5G1NXxrSyDMnIsrD2cpFAPWKdGtVkvwvcO7ceijZSxm8Y23Agk
-	 /vYi3Ews/JSOQbe49uI1XqL7NPAM5pKeM89LhiSce0btDCrr3IFGe1kc+l49HivjOUQ==
+	t=1798547182;
+	b=cKBigKsUug+JZxxzwMdKBGyIHy/5PyMTfxzN/dL2dUz7sxRJFZIB3WS0qykgXRCG+UiU
+	 gWHrqvZCcnEs83qCMW0fv5Kqc7ye+LnT7967QOW0az4tAn/6jI8C2DSvhTRKoABqUNCg6
+	 xTKzYVrakWA2D1bk+/FiNPAFyzWdoDONWlRRnLwn2Kq0BuASSi9wO33xfEDFXmpM4S15Q
+	 HbdKsJV9GimasZoBOxL02cboPTtqrIqzsrOZLCmbw/4Ao4m09xPj2hn5+WQkeqyim9cMw
+	 0HoS3KdBs1fu/7sJWBskxMs/6X9EfIMczPM3O6yiPc9y8KIV9T/a5XDNwCBap/upy7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547182;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=1oxBmPjR3x/qDOhOG/vOPIlVDHF6Y0PCayTkqw2txR8=;
-	b=bEJPZfl3aM89MpWhIIOR7UdaFtHaR6bhQdF64MZguPY8iQjL61Agw77NOYC3TEzBJgAY
-	 TKJ9L0mpTYkaFy2MAXyB8+UQ5CQJcKdVGqCnqQPfEx3f91r7/Q4qf0odbQ5kCQ6G419fD
-	 S9AR+T/laSINF5KGSLAvzRoLIXmvjZR2D1yyjgQ6J77Apn+dcHLokIjz6sJ/4NNANmiIK
-	 yzEJMtAChOqaDttuI2lSH4W2E6X0Js8V1GmaI0u7r0OSP+mOlBTuZGD9RMlIMQXEoFah0
-	 KAyKRG6jLrpjDuI2sXciYLei81+jiu7d8wAGR94WEVNWz4GPYJrSrcPpumXIwV3Qwng==
+	bh=LRGnG4xZSdwuQG1DET3OC+Na7nxW4k3v5fK3Wvtey8o=;
+	b=hVHE3Xwy9AYtQTh0OZEYzl0WNmjQuvhLrEnG/AcOMSdDMr6esGA9VMGCqwOAi4glEr7F
+	 H2O8+P8bTCh98m8CocdWxF78I41Fe9VuePAVJrDYVvmTys7ifyPtjngAJVGOo5QcyqVUx
+	 QzaGxoKDdMd/dhPMwobB2E5P9wWZki9JMl/GqIHUHg0A50V4PpWGuMqiQ8llhzNKc8WpH
+	 aJU3zMK9J+CupVbinic8/Mcyg7tApATK/FGRxJ8eJEoIqvao/kNIM3NBaVkCXkY6DKre9
+	 C6u6sDBNRPeUfdkkGHjlZjp036d4xnhjjjNKKfCuNp3t2b0XljuX87Dzz9xcPxdEmpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuvJSz4E;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTc4p6NC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38E90606A699;
-	Tue, 29 Dec 2026 12:26:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuvJSz4E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E64E1F000DD;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03276606A335;
 	Tue, 29 Dec 2026 12:26:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTc4p6NC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53E601F000D9;
+	Tue, 29 Dec 2026 12:26:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798547182;
-	bh=1oxBmPjR3x/qDOhOG/vOPIlVDHF6Y0PCayTkqw2txR8=;
+	s=k20260515; t=1798547181;
+	bh=LRGnG4xZSdwuQG1DET3OC+Na7nxW4k3v5fK3Wvtey8o=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LuvJSz4ELp9Yq22kMbP+P+JknCnNGbYO9VvpWlyFoke2lKLeM3ytMRn+idC32l7tX
-	 E31OV/ukTfXOzNUoMdF5jReXC0KDnskigreL994kPMFXXZvx/X+3Byk5hR9HIybUPT
-	 3EFqgNR827rFKT3vnM1k5cWEDpvym5aaAe7eAfN3JNiO4WUOKp1SNOS06VwE2Smx/s
-	 +DzDjNgnkYq8zxqG2wLDNFARjgOBgoziIa7kNU39Yz3v4PEVI5ZryAbyflQ1GFBeNN
-	 d64QR4TNIF9UgjOBPnsC0v7Abl2vUmnozmLZffNOXmYjVaTk0JKcJRHKteO8c72NZC
-	 RJGQ/ulD4refQ==
-Subject: Re: [PATCH net v2 4/4] net: pse-pd: pd692x0: restore the firmware
- state when prepare fails
+	b=JTc4p6NCi+p+REci6sM5iENq/3uRE6dRknL058hu3SyVKktMHjF2BzjwaS/OmEGGA
+	 Mz7np/QKuopC6svEekoGJd+HlLgW8Erry1i47KtiRCNiTYSksN8VeidPG9CimzRoJG
+	 FRW7UBFRdgLX8Nmn5D4zHXx463nfCpN/zv9n2YqaNhqauc9xs4XuCg/zJ0Yy5pKVXR
+	 I9w6NNtQessLK4+xf00UYV16MnzUJRZGFbYNkR3Z3o+UZR+DUzqV3QAbtgsh6zB55s
+	 JWo+AmAomP5fcROiLxPQxx8bwZhduatj5WYUzbmRLJCyT1EJAVYd02ZYMwQaqhXFhS
+	 eRyIsrjD5CoEg==
+Subject: Re: [PATCH net v2 1/4] net: pse-pd: pd692x0: check the firmware state
+ in get_pw_limit
 From: netdev-bot+sashiko@kernel.org
 To: github@szelinsky.de
 Cc: kory.maincent@bootlin.com, o.rempel@pengutronix.de, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 29 Dec 2026 12:26:22 +0000
-Message-ID: <179854718203.2435140.11725500711962630397@kernel.org>
-In-Reply-To: <20261226122442.3990221-5-github@szelinsky.de>
-References: <20261226122442.3990221-5-github@szelinsky.de>
+Date: Tue, 29 Dec 2026 12:26:20 +0000
+Message-ID: <179854718083.2435140.7088393810085366674@kernel.org>
+In-Reply-To: <20261226122442.3990221-2-github@szelinsky.de>
+References: <20261226122442.3990221-2-github@szelinsky.de>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +64,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 2 (3) · Low: 1 (2)
+Critical: 0 · High: 0 · Medium: 1 (5) · Low: 0 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,314 +76,233 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [Medium] The commit message justifies omitting the bootloader "RST" on
-  the download command error path by saying that, if the reply is lost,…
-- [Low] The new error paths in pd692x0_fw_prepare() restore
-  priv->fw_state at err_restore without holding priv->pcdev.lock.
-
-Confirmed issues, not fixed yet:
-- [Medium] When the download command takes effect but its report is lost
-  or misread, the new `err_restore` path in pd692x0_fw_prepare() sets…
+- [Medium] At this commit, the pd692x0_fw_unavailable() check added to
+  pd692x0_pi_get_pw_limit() does not exclude a firmware update that…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  pd692x0_fw_get_next_line() can fill all 255 bytes of the `line[]`…
+- [Medium] This problem wasn't introduced by this patch, but
+  pd692x0_fw_prepare() sets priv->fw_state = PD692X0_FW_PREPARE and then…
+- [Medium] This problem wasn't introduced by this patch, but
+  pd692x0_setup_pi_matrix() calls pd692x0_save_user_byte()…
+- [Medium] This problem wasn't introduced by this patch, but
+  pd692x0_fw_prepare() unconditionally clears priv->cancel_request.
 - [Medium] This problem wasn't introduced by this patch, but the err_out
-  path in pd692x0_fw_prepare() discards the result of pd692x0_fw_reset()…
+  path of pd692x0_fw_prepare() ignores the return value of…
 - [Medium] This problem wasn't introduced by this patch, but
-  pd692x0_sendrecv_msg() can report success for a command that never got…
-- [Medium] This problem wasn't introduced by this patch, but
-  pd692x0_fw_prepare() clears priv->cancel_request at the start of the…
-- [Low] This problem wasn't introduced by this patch, but the "ENTR"
-  error path in pd692x0_fw_prepare() returns FW_UPLOAD_ERR_RW_ERROR…
-- [Low] This problem wasn't introduced by this patch, but the "ENTR" loop
-  in pd692x0_fw_prepare() checks only for negative returns from…
+  pd692x0_recv_msg() ends with 'return pd692x0_reset(priv)' after all…
+- [Low] This problem wasn't introduced by this patch, but
+  microamps_show() in drivers/regulator/core.c passes the result of…
 
 --
 
-net: pse-pd: pd692x0: restore the firmware state when prepare fails
+net: pse-pd: pd692x0: check the firmware state in get_pw_limit
 
-This patch makes pd692x0_fw_prepare() restore the previous fw_state when
-sending "ENTR" or the download command fails. Before it, those paths returned
-with fw_state still set to PD692X0_FW_PREPARE, so ops kept returning -EBUSY.
-A new err_restore label does the restore without sending the bootloader "RST".
-
-> The download command error path does not send the bootloader "RST", as
-> the "TPE" timeout path does, because a controller still in normal mode
-> does not expect it. If the reply is lost, pd692x0_recv_msg() has already
-> resent the command twice and sent a normal-mode reset.
-
-[Severity: Medium]
-Is this description accurate for every failure that reaches the new
-goto err_restore after the download command in pd692x0_fw_prepare()?
-
-If either resend fails, pd692x0_recv_msg() returns before it gets to
-pd692x0_reset():
-
-drivers/net/pse-pd/pd692x0.c:pd692x0_recv_msg() {
-    ...
-	ret = pd692x0_send_msg(priv, msg);
-	if (ret)
-		return ret;
-    ...
-	return pd692x0_reset(priv);
-    ...
-}
-
-If a reply arrives with the wrong echo, there is no resend and no reset:
-
-drivers/net/pse-pd/pd692x0.c:pd692x0_sendrecv_msg() {
-    ...
-	if (msg->echo != buf->echo) {
-    ...
-		return -EIO;
-	}
-    ...
-}
-
-The error report check just below that one also returns -EIO directly.
-
-Could the commit message describe these paths, or could the code handle them?
+This commit adds a pd692x0_fw_unavailable() check to
+pd692x0_pi_get_pw_limit(), so that reading the PI regulator's current limit
+during a firmware update no longer sends a command to the controller. The
+commit message notes that the check still races with the start of an update,
+and that a separate commit fixes that.
 
 > diff --git a/drivers/net/pse-pd/pd692x0.c b/drivers/net/pse-pd/pd692x0.c
-> index 962e0437bc727..a1848b8229fc1 100644
+> index 665c1aaea9815..f405511efd3a9 100644
 > --- a/drivers/net/pse-pd/pd692x0.c
 > +++ b/drivers/net/pse-pd/pd692x0.c
-> @@ -1585,8 +1585,10 @@ static enum fw_upload_err pd692x0_fw_prepare(struct fw_upload *fwl,
+> @@ -1355,6 +1355,10 @@ static int pd692x0_pi_get_pw_limit(struct pse_controller_dev *pcdev,
+>  	struct pd692x0_msg msg, buf = {0};
+>  	int ret;
+>  
+> +	ret = pd692x0_fw_unavailable(priv);
+> +	if (ret)
+> +		return ret;
+> +
 
 [Severity: Medium]
-This is a pre-existing issue, but can a cancel request be lost at the top of
-pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c? The worker clears the
-flag without a lock:
+Can a firmware update still start right after this check in
+pd692x0_pi_get_pw_limit() passes?
+
+pse_pi_get_current_limit() calls this op with pcdev->lock held, but at this
+commit pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c changes the state
+and sends the download command without that lock:
+
+CPU0
+pse_pi_get_current_limit()
+  mutex_lock(&pcdev->lock)
+  pd692x0_pi_get_pw_limit()
+    pd692x0_fw_unavailable()      sees PD692X0_FW_OK
+
+CPU1
+fw_upload_main()
+  pd692x0_fw_prepare()
+    priv->fw_state = PD692X0_FW_PREPARE;
+    pd692x0_sendrecv_msg()        sends PD692X0_MSG_DOWNLOAD_CMD
+
+CPU0
+    pd692x0_sendrecv_msg()        sends PD692X0_MSG_GET_PORT_PARAM
+
+The re-sends and the reset in pd692x0_recv_msg() do not recheck fw_state, so
+they can also reach the controller while it enters programming mode.
+
+The commit message mentions this race. It is resolved later in the series by
+"net: pse-pd: pd692x0: set the firmware state under the PSE lock", together
+with "net: pse-pd: hold the PSE lock when a PHY gets a PI".
+
+[Severity: Medium]
+This is a pre-existing issue, but can fw_state get stuck at
+PD692X0_FW_PREPARE when pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c
+fails early?
+
+Two error paths return directly instead of going through err_out, so
+last_fw_state is never restored:
+
+	priv->fw_state = PD692X0_FW_PREPARE;
+	...
+			ret = i2c_master_send(client, c, 1);
+			if (ret < 0)
+				return FW_UPLOAD_ERR_RW_ERROR;
+	...
+		ret = pd692x0_sendrecv_msg(priv, &msg, &buf);
+		if (ret < 0) {
+			...
+			return FW_UPLOAD_ERR_RW_ERROR;
+		}
+
+The first is a failed send of an "ENTR" byte, and the second is a failed
+PD692X0_MSG_DOWNLOAD_CMD exchange.
+
+fw_upload_main() skips ops->cleanup() when prepare fails. Every PI op gated
+by pd692x0_fw_unavailable(), now including pd692x0_pi_get_pw_limit(), would
+then return -EBUSY although no update is running.
+
+A previous PD692X0_FW_BROKEN state is lost as well, so a retry would send the
+download command instead of "ENTR".
+
+This is resolved later in the series by "net: pse-pd: pd692x0: restore the
+firmware state when prepare fails".
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should the err_out path of
+pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c look at the result of
+pd692x0_fw_reset()?
+
+err_out:
+	pd692x0_fw_reset(priv->client);
+	priv->fw_state = last_fw_state;
+	return ret;
+
+pd692x0_fw_reset() can fail through an I2C error, the 10 second timeout, a
+controller error or a status saying the firmware is not operational.
+
+In those cases fw_state can go back to PD692X0_FW_OK while the controller is
+still in programming mode. pd692x0_fw_unavailable() then lets normal protocol
+messages through, and the next upload uses the download command instead of
+"ENTR".
+
+[Severity: Medium]
+This is a pre-existing issue, but can pd692x0_fw_prepare() in
+drivers/net/pse-pd/pd692x0.c discard a cancel request that userspace saw
+succeed?
+
+pd692x0_fw_prepare() clears the flag unconditionally:
 
 	priv->cancel_request = false;
+	last_fw_state = priv->fw_state;
 
-fw_upload_start() moves progress out of idle and queues the work. If
-cancel_store() or firmware_upload_unregister() calls pd692x0_fw_cancel()
-before the worker reaches this store, the sequence would be:
+cancel_store() in drivers/base/firmware_loader/sysfs_upload.c accepts a cancel
+whenever progress is not FW_UPLOAD_PROG_IDLE. That includes the window after
+fw_upload_start() has queued the work and before prepare runs:
 
 fw_upload_start()
-    progress = FW_UPLOAD_PROG_RECEIVING, work queued
+  queues the upload work
 
-pd692x0_fw_cancel()
+cancel_store()
+  pd692x0_fw_cancel()
     priv->cancel_request = true;
 
-pd692x0_fw_prepare()
+fw_upload_main()
+  pd692x0_fw_prepare()
     priv->cancel_request = false;
 
-The later cancel_request checks then see false. Would the flash still be
-erased and programmed, with firmware_upload_unregister() waiting in
-flush_work() for the whole update?
+The update would then go on to erase and program the controller flash. The
+flag is also written and read from these contexts with no common lock.
 
->  		c = msg;
->  		do {
->  			ret = i2c_master_send(client, c, 1);
-> -			if (ret < 0)
-> -				return FW_UPLOAD_ERR_RW_ERROR;
-> +			if (ret < 0) {
+[Severity: Medium]
+This isn't a bug introduced by this patch, but what happens in
+pd692x0_setup_pi_matrix() in drivers/net/pse-pd/pd692x0.c when the driver
+probes with fw_state set to PD692X0_FW_BROKEN or PD692X0_FW_NEED_UPDATE and
+cfg_saved is false?
+
+pd692x0_hw_conf_init() returns 0 without programming anything in those states:
+
+	if (priv->fw_state != PD692X0_FW_OK &&
+	    priv->fw_state != PD692X0_FW_COMPLETE)
+		return 0;
+
+pd692x0_setup_pi_matrix() then saves the user byte regardless:
+
+		ret = pd692x0_hw_conf_init(priv);
+		if (ret)
+			goto err_of_managers;
+
+		ret = pd692x0_save_user_byte(priv);
+		if (ret)
+			goto err_of_managers;
+
+If the controller accepts PD692X0_MSG_SET_USER_BYTE, is a configuration that
+was never written now marked as saved?
+
+If the controller does not answer, which seems possible with broken firmware,
+the error propagates through devm_pse_controller_register().
+pd692x0_i2c_probe() then returns before firmware_upload_register(), so the
+interface needed to recover the firmware is never registered.
 
 [Severity: Low]
-This isn't a bug introduced by this patch, but should the "ENTR" loop in
-pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c) also treat a zero return
-from i2c_master_send() as a failure?
+This is a pre-existing issue, but do the -EBUSY and -EOPNOTSUPP values
+returned here reach userspace as a successful sysfs read?
 
-i2c_transfer_buffer_flags() passes a zero from the adapter through unchanged:
+pse_pi_get_current_limit() passes negative values through unchanged, and
+microamps_show() in drivers/regulator/core.c prints whatever it gets:
 
-	return (ret == 1) ? count : ret;
+	return sprintf(buf, "%d\n", _regulator_get_current_limit(rdev));
 
-With i2c-virtio, virtio_i2c_xfer() returns the completed message count from
-virtio_i2c_complete_reqs(), which is zero when the only request fails.
+Reading /sys/class/regulator/.../microamps while fw_state is not
+PD692X0_FW_OK would then return "-16" or "-95" as text. The ABI document
+describes this attribute as a current limit in microamps.
 
-The loop would then go on to the next character, and the failure would only
-be noticed when the "TPE\r\n" response does not arrive.
+The sibling microvolts_show() returns negative values as errors:
 
-> +				ret = FW_UPLOAD_ERR_RW_ERROR;
-> +				goto err_restore;
-> +			}
+	if (uV < 0)
+		return uV;
 
-[Severity: Low]
-This is a pre-existing issue, but could this "ENTR" error path in
-pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c) log the failure?
+Could microamps_show() do the same?
 
-When i2c_master_send() returns a negative errno, the value is overwritten
-here and nothing is printed. The kernel-doc in include/linux/firmware.h points
-the reader to the log for this code:
-
- * @FW_UPLOAD_ERR_RW_ERROR: read or write to HW failed, see kernel log
-
-The download command path in the same function returns the same code but does
-call dev_err().
-
->  			if (*(c + 1))
->  				usleep_range(10000, 20000);
->  		} while (*(++c));
-> @@ -1599,7 +1601,8 @@ static enum fw_upload_err pd692x0_fw_prepare(struct fw_upload *fwl,
+>  	msg = pd692x0_msg_template_list[PD692X0_MSG_GET_PORT_PARAM];
+>  	msg.sub[2] = id;
+>  	ret = pd692x0_sendrecv_msg(priv, &msg, &buf);
 
 [Severity: Medium]
 This isn't a bug introduced by this patch, but can pd692x0_sendrecv_msg() in
-drivers/net/pse-pd/pd692x0.c return success for a download command that never
-got a reply, and so skip this error branch in pd692x0_fw_prepare()?
+drivers/net/pse-pd/pd692x0.c return 0 here when the controller never answered
+the request?
 
-pd692x0_try_recv_msg() zeroes the reply buffer before each read. If all
-receive attempts come back empty, pd692x0_recv_msg() ends with:
+After all retries fail, pd692x0_recv_msg() ends with:
 
 	return pd692x0_reset(priv);
 
-If that reset succeeds, it returns 0 with the reply buffer still zeroed.
-
-pd692x0_build_msg() wraps the echo counter to zero, so the last resend can
-carry echo 0. In that case this check passes:
+A successful reset is therefore reported as a successful reply, with buf still
+zeroed. pd692x0_sendrecv_msg() then only compares the echo bytes:
 
 	if (msg->echo != buf->echo) {
 
-pd692x0_fw_prepare() would then wait for "TPE\r\n" and send the bootloader
-"RST" to a controller that was just reset into normal mode.
+Each re-send takes a new echo value, and 0 is a valid one. If the third and
+last transmission carries echo 0, the comparison passes and the lost request
+is treated as answered.
 
-Ordinary ops such as pd692x0_pi_enable() use the same helper. Could they also
-take a command as applied when it was not?
+pd692x0_pi_get_pw_limit() would then pass data[0] = 0 to
+pd692x0_pi_get_pw_from_table(), which matches the class 8 entry and returns
+90000 mW.
 
->  			dev_err(&client->dev,
->  				"Failed to enter programming mode (%pe)\n",
->  				ERR_PTR(ret));
-> -			return FW_UPLOAD_ERR_RW_ERROR;
-> +			ret = FW_UPLOAD_ERR_RW_ERROR;
-> +			goto err_restore;
-
-[Severity: Medium]
-What happens in pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c) if the
-download command took effect but its report was lost or misread?
-
-The commit message says this case is not handled, but the effect on the ops
-may be larger than it suggests. This path restores the old state, typically
-PD692X0_FW_OK, without sending the bootloader "RST" and without checking which
-mode the controller is in.
-
-pd692x0_try_recv_msg() accepts any non-zero first byte as a reply:
-
-	i2c_master_recv(client, (u8 *)buf, sizeof(*buf));
-	if (buf->key)
-		return 0;
-
-Could the "TPE\r\n" banner itself be read as a reply here and then fail the
-echo check in pd692x0_sendrecv_msg()?
-
-Before this patch, pd692x0_fw_unavailable() returned -EBUSY in this situation
-and the ops stayed away from the controller. Now it returns 0, and each op
-sends normal-mode frames to the bootloader.
-
-If the bootloader accepts those writes but does not answer, each op reaches
-this in pd692x0_recv_msg():
-
-	msleep(10000);
-
-That sleep happens with pcdev->lock held, and with rtnl held for netdevs that
-are not ops-locked. ETHTOOL_MSG_PSE_GET does not set GENL_UNS_ADMIN_PERM, so
-can an unprivileged user trigger these stalls once the state is restored?
-
-A retried upload would also send the download command again instead of "ENTR".
-
-Would it be possible to confirm normal mode before restoring PD692X0_FW_OK, or
-to keep the ops blocked in a state that still allows recovery?
-
->  		}
->  	}
->  
-> @@ -1616,6 +1619,8 @@ static enum fw_upload_err pd692x0_fw_prepare(struct fw_upload *fwl,
->  
->  err_out:
->  	pd692x0_fw_reset(priv->client);
-
-[Severity: Medium]
-This is a pre-existing issue, but should the err_out path in
-pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c) look at the result of
-pd692x0_fw_reset() before restoring last_fw_state?
-
-After a failed "TPE\r\n" check or a cancel, pd692x0_fw_reset() can fail to
-send "RST", time out after 10 seconds, or find a controller error or
-non-operational firmware:
-
-drivers/net/pse-pd/pd692x0.c:pd692x0_fw_reset() {
-    ...
-	if (buf.sub[0] & 0x02) {
-		dev_err(&client->dev,
-			"PSE firmware error. Please update it.\n");
-		return FW_UPLOAD_ERR_HW_ERROR;
-	}
-    ...
-}
-
-In all of these cases the driver still goes back to PD692X0_FW_OK if that was
-the previous state. The next update would then send the download command
-instead of "ENTR".
-
-Probe and pd692x0_fw_cleanup() set PD692X0_FW_BROKEN in comparable
-situations. fw_upload_main() does not call cleanup after a failed prepare, so
-nothing corrects the state later.
-
-> +err_restore:
-> +	/* The core does not call cleanup after a failed prepare */
->  	priv->fw_state = last_fw_state;
-
-[Severity: Low]
-Should this store in pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c) be
-done under priv->pcdev.lock?
-
-The same function takes that lock for the matching transition:
-
-	mutex_lock(&priv->pcdev.lock);
-	last_fw_state = priv->fw_state;
-	priv->fw_state = PD692X0_FW_PREPARE;
-	mutex_unlock(&priv->pcdev.lock);
-
-The PSE core also holds it when calling the ops, for example
-pse_pi_enable()->pd692x0_pi_enable()->pd692x0_fw_unavailable(), which reads
-fw_state.
-
-The unlocked store was already there for err_out, but the two new failure
-paths now go through it as well. If an op runs while the "ENTR" or download
-command failure is being handled, the store races with that read.
-
-On a weakly ordered CPU, could the op see PD692X0_FW_OK but still read an old
-priv->msg_id?
-
-Prepare has already dropped the lock at this point, so taking it again around
-the store would not self-deadlock.
-
->  	return ret;
->  }
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can pd692x0_fw_write_line() in
-drivers/net/pse-pd/pd692x0.c read past the end of line[], the stack buffer in
-pd692x0_fw_write() that is filled right after a successful prepare?
-
-line[] is PD692X0_FW_LINE_MAX_SZ (255) bytes, and pd692x0_fw_get_next_line()
-can fill all of it:
-
-drivers/net/pse-pd/pd692x0.c:pd692x0_fw_get_next_line() {
-    ...
-	for (i = 0; i < line_size - 1; i++) {
-		if (*data == '\r' && *(data + 1) == '\n') {
-			line[i] = '\r';
-			line[i + 1] = '\n';
-			return i + 2;
-		}
-    ...
-}
-
-With 253 non-zero characters followed by CRLF, the last two bytes of line[]
-hold the CRLF and there is no NUL terminator.
-
-pd692x0_fw_write_line() then has no length bound:
-
-	while (*line != 0) {
-		ret = i2c_master_send(client, line, 1);
-
-Would a malformed or crafted firmware image with such a line send adjacent
-kernel stack bytes over I2C, until a zero byte or an I2C error is hit?
-
-Reserving one byte for the terminator, or passing the returned length to
-pd692x0_fw_write_line(), would avoid this.
+In the same situation pd692x0_pi_enable() and pd692x0_pi_disable() would
+record an admin state the controller never acknowledged.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226122442.3990221-1-github%40szelinsky.de
