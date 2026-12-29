@@ -1,65 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798575481;
-	b=kOZ1t6RaqfIds74D9iTI5845Za6o5KFcrmZFkLRgyML1aTo6Y/r5A43hudDUGKrkSB8x
-	 IOPVE2luPqyoMXRljon0sBQ2Fk2gUzU9qywY8c+2ksL9yJgnWWxe9MC9Su0mTJtIrinKK
-	 qIYtguVZCtmWaM1LFXf44ZftO+J+cm/tjG+WLnc4uZjTBxESb/jl8rcs9Kh3roQqw+1yi
-	 nBWuXxvPVMyec38L2ZZ3v4DLEh9OIucHpw1IQt9sv0IWa9Wx8eBx83XvCe3c7T1mvckyJ
-	 +aMf5JJgHu1ecL96O4MfyvG3fY9EY8/Wql7vzlTKds3LG/mMczDUbNzCJG6wXgFeqsA==
+	t=1798575581;
+	b=LYp8mCR8X2Okkwhoz1nE4l9Gp/ABkfozSEf6VMdN0/KyDIA7nyYQgXEg30ao6Vyw7EtB
+	 bWEiePcAna7d5bSa9tPK3Aa5CLlRoIYO2peLhBLXPozC6fcW93llW3RJ1HlhaWTDOTJQf
+	 wJ+kZif4Kifp9qxHx54pIh/yOkZXaKXU0giXw3ea9dULNrJW+CRKb65N/bUxHEiINDH5X
+	 ZiGUqYUlWQClhPdc1VZRvaGjTsaTm0TeCnoIHAFmpPgnTYhxR06qPzW9afHD0MSlxHje7
+	 6A4hNiCSS5Lg2CwvCEyf8l/dgYE3SpdlCmvcFyHzH4k/r/dUUCFB4uZSobGe8oO8KMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798575481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575581;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6yNau5xK66ZTrM2cgTwmeK+aLlaakPuEVPxkYhIequQ=;
-	b=nFsNlP7kYVJr0EOJ6L4p0Im3MlMZrkilO1evCVIL814V+XcmJo2uTKmY7HafEI8gVPtT
-	 yVY96fihxog/2mOuFdYXz2LhUCSD1+DN07iYBJxGF/FMALxneCay0kv8IVveXjD9ro6hp
-	 4ddMUEPo2uQf1vcOYoICGp4kIMYukExP/4hQFh7IAUgDXXJh4yxlDQsU9Zt+JuYvpVHYN
-	 R/wOxsy7Qv0bWkvxcNr/YyhfNcKaHi4VVYBQjjz0P65gu4qbMNv44G2ACZob+FoOumXI3
-	 ns6Bt2tVzpBlq1aEJqjDHJTm+hrpVhEDYPsS+Wg5uzkSyiJglRwzyvYwEP7NLUl+eJA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=t+3BD7lzpbBntcZTthhCKswDEgMd6P6N7pyFhLfkiT4=;
+	b=3//2krWiRsXCUE0+1aJbTwzbi2nRMsfk+RffeC2ZUEgaPkIgkwEPKxyux2QEut6VzirR
+	 q9PWRhyE2/DnL7+k2xI8Ilgs/VmVOKOFnuTgSLUixjaHhnBv0p8Jb1nx63MPu1tJ8M6Nd
+	 9zDtRdMQxqiY8As1m2jdEGhIO4yIU/FIrJZDiExfMyxciqmKyS9/q7e4CanmLKw11Tncz
+	 TpbhsYGFZ9ZV5dRk6hDu78Rve7R07qnUJSPghw8bsW0ZITkhUUccBX4GOtZdFh3cnINBy
+	 Q9TWZztAWpku0xWMFSvoEqm/OVhPAn76FhZM0DUyN79p44AHzsip/w7sQvImOaInxag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQuSqO8b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qkga+ihi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE2F606A31F;
-	Tue, 29 Dec 2026 20:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A361606A31F;
+	Tue, 29 Dec 2026 20:19:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQuSqO8b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4580D1F000D9;
-	Tue, 29 Dec 2026 20:17:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qkga+ihi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 665E41F000D9;
+	Tue, 29 Dec 2026 20:19:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798575481;
-	bh=6yNau5xK66ZTrM2cgTwmeK+aLlaakPuEVPxkYhIequQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=hQuSqO8b8i/siR4DxWjTZ3Os6dXD//DXR4VlNd8faREXen/KiNNSIh9PQrHyVXeIB
-	 rzJfoB5OWm1iR+Tb7jwOiM1ljKZhmFSpsTAb5Swwez9b2mYZuOZfA5Iv4ZbHswrBHZ
-	 MiTN07bREXMmEgWhL3FpwBGAIR2l8+YHgCYZxX5Q+NnMiGz+GTkKiYJihnIHhyNuLF
-	 ErNiTtI8Q3B1F6s9HreQhEsGxvnCxmJvfT5t9N7q+S0KE8op76sq6ITrWH3VzyikSb
-	 xLhjeHGz94NFXYEWI9DZ40HqCJxcKiQOEe8n2x9Ojkc6o88kJorZcXMY+FJJvy7/Wy
-	 4iSPP3KDiVxsA==
-Date: Tue, 29 Dec 2026 20:17:49 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Rodrigo Alencar via B4 Relay
- <devnull+rodrigo.alencar.analog.com@kernel.org>
-Cc: rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
- linux-iio@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH v2 09/11] iio: frequency: admv1355: add RF filter
- control
-Message-ID: <20261229201749.7ae10973@jic23-hlaptop>
-In-Reply-To: <20261221-admv1355-driver-v2-9-c8e081967204@analog.com>
-References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
-	<20261221-admv1355-driver-v2-9-c8e081967204@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798575581;
+	bh=t+3BD7lzpbBntcZTthhCKswDEgMd6P6N7pyFhLfkiT4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Qkga+ihiDxcFvwZ0PCv9QCEGhPMgDFZRfDaGr00ELI7MEcltRWSw93ZCeeqlC8TB+
+	 +++far62sygW7S4PPsQtJ1zV64QX/k5fwCdTWmdenUdpRcDIZEpDkQVre6jLiu4uk+
+	 2Hr+kgU9R5OxWpFPXosCtK5NohZj//RRKQQB+AIA0jxt1QWgV8LAcp3H8CKGSjPq+G
+	 iSUrU5b4yy1SGkGwjlhlo5qVfIL6EHY9gz23jZFqkcUFuJ/EWx5b/ArZ6cr+glsIj9
+	 DdxXTmEzEExJLlgs0i8nipMvOjKv4DT3PnVVkSMrDAOhP3wfoJcsnv4r6ypQJzOms2
+	 945F7N7NOfHvQ==
+Date: Tue, 29 Dec 2026 20:19:39 +0000
+From: Yosry Ahmed <yosry@kernel.org>
+To: Qing Wang <wangqing7171@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Sean Christopherson <seanjc@google.com>, Kan Liang <kan.liang@linux.intel.com>, 
+	Mingwei Zhang <mizhang@google.com>, linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] perf/core: Subtract accumulated guest time after guest
+ exit
+Message-ID: <azQV26hzaOS-VrK7@google.com>
+References: <20261204073206.3395313-1-wangqing7171@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,51 +62,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204073206.3395313-1-wangqing7171@gmail.com>
 
-On Mon, 21 Dec 2026 10:16:04 +0000
-Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
+On Fri, Dec 04, 2026 at 03:32:06PM +0800, Qing Wang wrote:
+> After perf_put_guest_context(), is_guest_mediated_pmu_loaded() returns
+> false. As a result, __perf_event_time_ctx_now() does not subtract
+> accumulated guest time even when exclude_guest is set.
+>
+> Fix this by subtracting accumulated guest time from the total context
+> time when exclude_guest is set.
 
-> From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-> 
-> The RF signal chains have tunable filters to help with sideband
-> rejection: a low-pass filter in both bands, with 16 settings, and a
-> high-pass filter in the high band, with 64 settings. The datasheet only
-> specifies that the cutoff frequency is inversely proportional to the
-> setting, with no characterization of the cutoff for each setting. The
-> driver kept them at the widest setting, unless set by the filter LUT.
+FWIW, I had posted a very similar fix (including WRITE_ONCE() on
+time->time in update_perf_time_ctx() to pair with the lockless
+READ_ONCE()) as part of a larger RFC series [1], along with a follow-up
+to avoid subtracting guest time for events that keep counting during the
+guest [2].
 
-That's silly. I guess you had a go at getting answers from hardware folk
-in ADI?  I threw it at an LLM as I'm lazy when it comes to reading datasheets
-this long.  It said see figure 18 and figure 27 but that at best you can
-estimate them from those. It followed by saying ask Analog Devices or do
-a full characterization of the filter. 3db indeed looks hard on figure 18
-for the lower index values.
-
-I really don't like custom ABI like this. Our filter description is
-simplistic but I wonder if we can come up with something better that is generic.
-
-Jonathan
-
-
-
-> 
-> Add the filter_low_pass_raw and filter_high_pass_raw attributes to the
-> RF output channel, with their available ranges, to set the filters
-> through the bypass registers, which have the full resolution. As the
-> cutoff frequencies are not known, the standard 3dB frequency attributes
-> cannot be used, so add unscaled variants.
-> 
-> Unlike the other settings controlled by the filter LUT, the RF filters
-> keep their bypass while the LUT is enabled: writing a filter setting
-> then overrides the LUT entry for that filter, until a filter preset is
-> written again, which takes the filters back to the LUT. Otherwise,
-> reading a filter setting while the LUT is enabled returns the setting
-> applied by the LUT, which the LUT entries hold with a lower resolution,
-> scaled back to the bypass register range.
-> 
-> Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
-
-> 
-
+[1] https://lore.kernel.org/r/20261124002303.1785363-2-yosry@kernel.org
+[2] https://lore.kernel.org/r/20261124002303.1785363-3-yosry@kernel.org
