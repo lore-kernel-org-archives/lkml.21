@@ -1,89 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798516410;
-	b=dqfvZIoCDDqcE4IK5KnLVtwevTdkT6h4STvVP7R9tb5yZtVP7JQ2Mw+8ewBo9CUFWF/6
-	 S+xknytJqfwFJnl6HakKrsXSQDzmUljCFJCjvm7EdrjtgLjnxiJNxjK8i1nVHGEzmPM83
-	 BN8PPXXfBRIvUArU7BGRwX+zglLob+LWQhHpiM7NWwELih/mEUEBzdqTITpHtySMpztFh
-	 yZVWlKbOIEVBeedyUJ4QqXY/xBhqtGxdbx6ZIO7LvyIPoKBN/xwK0l4mR1JOiqWbfwCgS
-	 xDPryqAAtMYnao7ZoU7kdVAnzu3yfrNGq7u9iB9xYVvShqN9DOf9iMp8FcfYD6uPbzw==
+	t=1798516524;
+	b=Ej2eYY08xxn2AryiboRXqWB+mok+z+kcv89ypVoLyxMofH4CQpZh2TkIclrq0YMoyzYS
+	 2Z6eMyILqlUOLqwNv7QO4tvrBHLMzlUTMSQCwxhrZAZXiU/vXJV9IqyWbi3MfCxo5ib2I
+	 CuYaV3Nduw+Wr8sI0U7DP1PkuFHaiHDhwbmsod4JOU8VvvggNDpJ8Wd4KHLRWhKXrMaXW
+	 96kNGZhzZf99gIIXFcMdupPmz6C6krn2J1A5PmHytRTBdNglhMU0NfthMHpwNTDRnm676
+	 pWFXQXTkq5gjwk4cVakarAWZS2z28HCRD6AoxInXhP9u8jr37ge1jfnQWA3L2q+eMgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516524;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=O8rI3iYAjsdDt5DdkC1oYSY8l3K/m6rECXtVZfrWhJk=;
-	b=W07z72XHLNFYxNBrCwKoDsIFxRUaiRqNSOrl3kRqhTFUTUNz+c6AH6j8z93BeheVoc67
-	 Gzoq5s+K9CZ4398+Fc+iFzliBjscA81w5eJTN1uzN3vPbfGEOk7dvr3OMarzbw23kEcyE
-	 b7g/+31GUsBO2NTBRPu5H6rTGPOr7ACSwOk+FBCd7yRjy1uM3Ctojx5MsBF12L7zjYOsi
-	 2DUyjaSukIB1Bxx4rUlf4WjR7fmBDuWqTdbv8GgHialqjF2w+1wWnlfDkFdoZhLB9pmTi
-	 RT6z6leKVxcWpp2pdBEcPkSBBw3YT0XwB30jjWAlWGdpauuDi9PXUfCaq2CU5ZlIy6w==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=WL3ZxlgwzQ7LmdQPltJPaQywZwLeFR1YDB8VFps4wmc=;
+	b=qZ7VvusZPdvMXWCSEi7hPNiRoEPGI8Ui6R4LUCP7kulOAkmhJATN8qz0+CeKU3HoZjph
+	 7uuyqFDLZ85aSUI5C4w2lyyNNgxTrm+ELgp9+ngOkIU3/l/YU7R6i69ZeEaqJvPq8lMhe
+	 mr5h+RE0pz3mYS1kV+YbTlkqTlGJ+sKhqFk5n3jStmTQyN+aPlGhwIShknorTBKqehSqz
+	 0gnsjjlgBXXbCmPBqs+UOw790h9vO/TpOyQZOeS/FDFgoUi9/nTTKewpLBKZ8r3U3C4NZ
+	 p11igb34AJ3ENRJpf30tnUMo8ISFCqyFXb8y2MTVxMHuHyMNWuiIbB6NnXfTvWXoiTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mZ8A6UuV;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dmarc=pass header.from=wkennington.com;
+	spf=pass smtp.mailfrom=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=bHTaenu2;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19300606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19300606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0EFD606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0EFD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wkennington.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wkennington.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mZ8A6UuV
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so47295675e9.3
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:53:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=bHTaenu2
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce1b324c772so3237435a12.2
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:55:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798516408; x=1799121208; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O8rI3iYAjsdDt5DdkC1oYSY8l3K/m6rECXtVZfrWhJk=;
-        b=mZ8A6UuV5w64lJW/fBqS5OSZNAB4GssOzweu2NxkE5n8PqcuqHCLB3DDKHDyZrGlJ5
-         OlwV7IrfqhBZQKX5u91vROeyD7H/eSa7oI8uiC3YMLh+/JODtJXgB14LMbXJ2xmnOH/G
-         PiORt+nKWWSPSZwT3CQTxpEh7umleBQV6HyMgQlZuWV3AXum7a//Ipx+kf6QVJLRwA83
-         /Cmda4mmTG2Dmgsx6eTujhjxeq5txWGDCooIzDbNZ1CHYUljl84JojkezyjGL+ZbeGSg
-         Fv2jhrB3c1ZHYaRBTzM5Y10e6g0MUKbe7DVZP0gqsZCQaOId0i4yZJ2cfvTpZ4RHcIIk
-         so7g==
+        d=wkennington.com; s=google; t=1798516523; x=1799121323; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WL3ZxlgwzQ7LmdQPltJPaQywZwLeFR1YDB8VFps4wmc=;
+        b=bHTaenu2XXm0ZhxLURygM5erAQZQSzPKvWpHG/eO19owcCGblDK/m58b0HnCPn/3E0
+         UQlQ+nLH/Dt/PtqTEcVmxkcrZsr3oLuNWl0jGYMJ04eSNbooBNaqEAP6Pbgszd43k967
+         cm3WVUScSu0SNWIs6tr7d2ynZ7fDv7yLBlzarsdNNXGBn8GPbL5HJmnBmfWCB2VrS8gP
+         GvgodcNRdKB813AA6Rjf7nq+CHVX7N5tBcOG06orOj35xePtq3Ls8OzNBCZ/SzbEJKcD
+         an9tEI3TeE63Yv+wUfwd3kwhk6ExDQMUMEF1kw8eEajcXIvSphaAybC87ees2T2nc0Go
+         n3Ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798516408; x=1799121208;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O8rI3iYAjsdDt5DdkC1oYSY8l3K/m6rECXtVZfrWhJk=;
-        b=MPvQDtyJHTZJ8NIekGK1oxOTbhVF35f6AYqfsZoZEBOsaWB39qmqU79VNCItd9crCw
-         axPgGV1pQlYAbymE9/USrwpJjrDrJU4Q36V6m+fQnI+fACfTENN8jjJL0GYel20owOTJ
-         1iDf3KIUzSNzIr8ux4dnfZozhnYmqLeuQjlu/5j/YD1rexjMOiw7CCzu9+Z2I1lArAoq
-         YkDt9ZDAUJeCkuhVRqYpsLyvvmBWI3yFlWmS9+tGc12c3ON5NNJyUOMgtQZ7iOzGbpaG
-         8XJ8YqJxpQUSj86ENgtppJ6ZfEtMEhj8E7/dqlBxchk5zHfyif/93oYcKVvfCVlGjEmy
-         SwNw==
-X-Forwarded-Encrypted: i=1; AL+hErGb7Oksad+W5QH/gHI3mEGHNm3NNnJeXSkDfo7ujAhNtp2c65bSVir5WZ+6ZtBTLb2uDEY/CRDn8JvUGdk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXojDxZ9fo86Hl22hwqYQFTlDhIugwniEjjoUorqcldD/2GnU/
-	RF7NgBRAcd03+RedjWNhqfU5Uu91CKuniN2zN1gaVHpRGlOg+ellJY+o
-X-Gm-Gg: AZFdTZcQ9NptDOjsH4Ip1hLhM7mWMXdFZIGLb9AlLxQJpjzUq60+hk4C7BUQgvpzaRr
-	ZPG57x1W5V/Qs5awnF1UERQ95/M0qfQ15azbEIx06OKY247yVk5uPKWsa8u8DPLPkC3lPD/3mgo
-	Ww+JhzV6Fw1zVcz22sk6sIOKwVnGsScUQWlEpNbsNQj/Btp07DXXWZJ8SIWWUAgyS+zDxmG3qUP
-	3NJKqS+2ECagNU69djAt+shbIvXPmnT3+DOhs6X9BMNeWPcfmoq9R5ut7L4x2pb8mqHpooNyoPX
-	H1IDgsR9h19o1Xv9IVx06JgRVQZ/F/L5Yv8ZBlLsRsPNiui6KRfQuvd76GD5imtwNQWK+BXgF70
-	YP8RJFQGyntZ6HiePPubTqFNR+TyNOijRghhattlK7VX9QgGn5pkVYD4S92gkJ+bnr587AtzrLq
-	JG6EP0vKy92Br/6UXiRXr0BkLz4z8uanujIpgb7OmKORPRHVB7bQi27wsPHHvKre1mCYw1WcwGy
-	hhYRx8scnQKpOhCc+jpfuPMQyv8fFkJyJTkS/w2R0/whM01JDBGvqeYroKitlz5cX1QnLXMa3an
-	gSFYhA4qv4nNJBQzkDrzZMyyjCTCbiBzxAEe1jSFpnWUo2HGSJT+/m2wg6A1D9MuRwsFm0qdA3E
-	0WA==
-X-Received: by 2002:a05:600d:82e6:b0:4bd:c422:c8aa with SMTP id 5b1f17b1804b1-4bdcf8bea79mr313029255e9.31.1798516408311;
-        Mon, 28 Dec 2026 19:53:28 -0800 (PST)
-Received: from [192.168.0.2] ([212.50.121.5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad3e6esm554655275e9.2.2026.12.28.19.53.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 19:53:27 -0800 (PST)
-Message-ID: <f5c5fee3-d3ce-4821-9394-8a2634a559e0@gmail.com>
-Date: Tue, 29 Dec 2026 05:53:44 +0200
+        d=1e100.net; s=20260707; t=1798516523; x=1799121323;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WL3ZxlgwzQ7LmdQPltJPaQywZwLeFR1YDB8VFps4wmc=;
+        b=UT8IFqodznzEGG0WOEECqj3AYefF1aBydxxlCX8dqhazDqyUasDHKC67THDxjdIJyG
+         xALXGvZQg5n8M+AFHLfoRGfwP54C0UwFiV4LsRp7hEkRqLxq+SscJLUG9k0mZHZO6mo3
+         tsC6AxRhb7HzdiLhCKoIIePuHHhCTu1vM7MP7HUwwKKXmruuoShEMVA4uwasluYtaAR4
+         NN0r5cPomJWZv1HX/t/yP0g4lSLB5gn1fTaHF5sufNuDlwOfZxgTpIURdv7R5tUmT7AV
+         1U2xaMrf14mCJpRY+OCFVZcjW2aE6qQ6CPHYrwYCBvpt5T8+Ji0+kBefkoVpf1u9ue24
+         /X9w==
+X-Forwarded-Encrypted: i=1; AL+hErEnUOLxjm8hm6PQBvERw0CTRTw8N8UpD0UUb9bZ0d4MeBOlOnJpKFNXT8inmgGX3TdQtccpDo+TvJfo4M0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdBK76tQhwfRG8zHSC3etCB7ROJ6Cf13Aiv30CFKPBOyEkSs3I
+	GZQZHoCCOETanALUPDj5TlND1irkTsfqFuqx6hupE9ASeJPKHycjhQURcae+W5cVnBg=
+X-Gm-Gg: AZFdTZdrYXcEbWqPD0pckRkF1wBfwNHbJRZiRHZoZkNoWcS03V2cnNzJZB8xODaeovj
+	2sGxFCFEb9HMiecQBD6RgzhOwYf4u4I9JZDoY5WfFP+EKMcbxEFbGmvnY1xO6ew5K0k1OZbpc0M
+	bWbp9+qoEu3zg/RWvt4wo4axITkDZ3cVzEnJOwwL3bsUXfu2isfrLayFe1deuWe7kpOD4zDfV2D
+	wmhoNvVrfUl/n/Y8L7c23rzJtod9kgdc43u+TLZaiAt5BaUTLEmu+p6qGM9QS4qvxXnsEt0btN4
+	TP7tE+2jJHZuXzPvJb52ltxaFqu+DUlQm9jTjRJ4tSbeVo1/k42dv1EBbzE2OpmzH0k1R7WwJam
+	xtze0LA2+A4MFuTh7Kn2uxsSO4dga3lw7rQ4P0suzM+feJt/58Ill1jbvqxokvxmz7QysGo/5Zp
+	ITzghQw/Y398SFZdSQaYD2tzL1Lu4s2HMKxgjvZQTCmiUibh4i6A5VUSpK4WysrplBpkXQoiPet
+	gtDcYYDZbCge8ct15GdWvTfraEaanXvkDeCSQAI+3hLGSJcKr/+UcnesBRyz+AYSZfGmY+mlT2N
+	gkr7ofFuxqynnDCTLGLXYxZUt0zMwBSudXRnzcBxB3IyGO+RpxIhALAuBVoQqLpYjyqWpX2TcNo
+	itklPFgUjK/3EjbmPVWRuQ7MZZFXLF8kSRuM=
+X-Received: by 2002:a05:6a21:8b0a:b0:3e9:27a0:e9bf with SMTP id adf61e73a8af0-430dd0373c7mr20583825637.23.1798516522931;
+        Mon, 28 Dec 2026 19:55:22 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce472a28a66sm5626792a12.13.2026.12.28.19.55.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 19:55:22 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Jacky Chou <jacky_chou@aspeedtech.com>,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: clock: ast2600: Fix PCIe reset definitions
+Date: Tue, 29 Dec 2026 03:55:21 +0000
+Message-ID: <20261229035521.2429642-1-william@wkennington.com>
+In-Reply-To: <20261224-memorable-numbat-of-drama-f90683@quoll>
+References: <20261222205600.1-1-william@wkennington.com> <20261224-memorable-numbat-of-drama-f90683@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,59 +112,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 26/33] MIPS: ath25: mark the AHB error interrupts
- IRQF_NO_THREAD
-To: =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, John Crispin <john@phrozen.org>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Huacai Chen <chenhuacai@kernel.org>,
- Paolo Bonzini <pbonzini@redhat.com>, Paul Cercueil <paul@crapouillou.net>,
- Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
- Linus Walleij <linusw@kernel.org>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, linux-perf-users@vger.kernel.org,
- linux-gpio@vger.kernel.org, kvm@vger.kernel.org,
- Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>,
- Gregory CLEMENT <gregory.clement@bootlin.com>,
- =?UTF-8?Q?Beno=C3=AEt_Monin?= <benoit.monin@bootlin.com>,
- Tawfik Bayouk <tawfik.bayouk@mobileye.com>,
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- stable+noautosel@kernel.org, Sashiko <sashiko-bot@kernel.org>
-References: <20261224-rt-mips-preempt-rt-v2-0-be8ce9341ef3@bootlin.com>
- <20261224-rt-mips-preempt-rt-v2-26-be8ce9341ef3@bootlin.com>
-Content-Language: en-US
-From: Sergey Ryazanov <ryazanov.s.a@gmail.com>
-In-Reply-To: <20261224-rt-mips-preempt-rt-v2-26-be8ce9341ef3@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/24/26 20:45, Théo Lebrun wrote:
-> The AR2315 and AR5312 AHB error interrupts are requested from
-> arch_init_irq(), before kthreadd exists. With forced irq threading,
-> creating their irq threads dereferences a NULL kthreadd_task.
-> 
-> Request them with IRQF_NO_THREAD. Handlers only access registers, print
-> and restart the machine.
-> 
-> Fixes: 1753e74ed8fa ("MIPS: ath25: add interrupts handling routines")
-> Cc: <stable+noautosel@kernel.org> # MIPS doesn't support PREEMPT_RT yet
-> Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/all/sashiko-outbox-281700@kernel.org/
-> Signed-off-by: Théo Lebrun <theo.lebrun@bootlin.com>
+On Thu, Dec 24, 2026 at 10:42:36AM +0000, Krzysztof Kozlowski wrote:
+> > Fix the bit numbers for ASPEED_RESET_PCIE_DEV_O (20) and
+>
+> These are not bit numbers but ABI. You need to fix your drivers.
 
-Yep. After receiving the AHB error a system is effectively dead and 
-there is no more scheduling delay problem.
+To be clear, because we used the same bits for the DT ABI as we did with
+hardware, we now need to do the remapping in the driver because we got
+them wrong initially?
 
-Reviewed-by: Sergey Ryazanov <ryazanov.s.a@gmail.com>
+Sending this remapping in the clk driver in v2.
+
+This will unfortunately be confusing as the Aspeed SDK kernel [1] uses
+the remapped IDs already for these device tree bits.
+
+[1] https://github.com/AspeedTech-BMC/linux/commit/77459a9770ffa45af9106b257bb1938700d6e7f4
+
+> > +#define ASPEED_RESET_PCIE_DEV_OE	21
+>
+> And where do you update any users of this? If there are no users, that's
+> not even a binding.
+
+I believe all of the users are from non-upstreamed SDK code. I know we
+use many of those drivers in our downstream tree which is why it's an
+issue for me.
+
+Thanks,
+William
