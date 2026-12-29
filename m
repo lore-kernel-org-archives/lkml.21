@@ -1,118 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798550047;
-	b=5Rhch+zq+ZJI4yI9Gb96tvStiVmuVB5UnKBNfUmMnRgdwl9zxYzwKyF0hxnZ+tYtRJvi
-	 eu4/d037h7OnBk9Q5i5tR+7W1VtU0/dy2EF3qhZpzVUtjQZyXAJGOiIN8YuJ7EaU1Nt87
-	 eoVplTSDWqjwAWBLjVm5pkJuqA/1pmBLAxaSOLT9NPKf7nU4AXP5ejvK8hbLStyNUH4tB
-	 uLQk2D289ofmJv0BDDBc8cv9YRtBVAEGR0rC84JsC2+5CdR6GR2qm9IOcrGTZXPkG/7eZ
-	 vhXLphvll8j8qDUwyYrMYQJNWyT3NeElnGa9IBrgvjTbWCM6s4PaauYuNjmdixQhNpg==
+	t=1798550182;
+	b=t89QDwCFOCJzhKlLopceg3k5qnCl9JaDdkxTbZo0mXViyZkinLWAziZfTBuHfi/C6s4u
+	 gCMcbExXcihtMZqezM9h76431sUWb3K2XVEKbgH+AedT7PCC2kzkHhLyJf4DxVzo1CcmH
+	 FqdX0lp7edXPfzbHlEDYDTsGrbxAXOMvhdYlRR5kiv2r2XyUsfwGEnx3Ur/QArFTaGceL
+	 Xyzr0NuffGjsUzd3mlvOhRfQosyb9XxXkKhtwge2ifeV1QPUqKGSpE13heW2xjsXxym9m
+	 By/G1t1JetJyfBuZ61gjHjMSj1G1+9aOtuKGU8Mh4AjJR0xvqnJ1nW65AW7unB3M9WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798550047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798550182;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vP1ti1PB6QcPn5izerSn8C7f68DG9yHp1CH6zqn28+c=;
-	b=e4ptdrrwznqADX2ravYwUA1DQkBPkNv6tdiGwd5n8FZYtTbFFaxbyAw8bLT4aAJEKsmC
-	 7OdKK6KGd7/eiV7K66S83AfnaV5wFhMKRtd1ZJzQIc6n0X8VxcXJUrG3xwGEpiESpIII8
-	 sOsmkqCa41R8ZjylsbuErEIef9GPDk+E20jhvmMY/I5nDct3XfBiUAYFJZjeheuTNknkL
-	 J8+FvC8KUYkCA0fi4S+Hibko0oMey3fZGJWwrmXNNhan8O8oxIeXhVStTHhw3Eh66sIhL
-	 Ix6bdPhKgKf8k2Vji9FUDl/1NpGwc63v9tYlMW1m3ajx7A6qCa1wbnnn1XiEitvqS2Q==
+	bh=yaYoXj881DpmBqLIGLLIMqA0uluU/A6+2nkgNnyZjSc=;
+	b=wLtnybcyMQJekUXy6CtClsa88AXnqNRjDcDvhDMmHabhwV80D783v4gxKLtQ6UEWqS0s
+	 luLGLRmx8jHiO9xRwVPYB5ewF99GB66N+TRB6UCM43oO/TYwW2k8tag0MEso/dDbmzmfC
+	 /LKAx1aaIqOSVjAN3CIFbXYqjigObY7OR5QQpEujMZm10PToGBlHRPdjhVUdT75hZRo9a
+	 c5v8XKkMoKYgaG44l3HpT0gRgv9jHau1e9rx//13FRu5e2RO9IA3EnwZXbuOsoV6B1ZIg
+	 EeZMjKEjTB4ClGYZ3xYQPPZlsmsi1Hfp5sjmnJRYwhGjSOE0sap8yyqaTkFrwG9NY5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTq1JYSc;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="aKm7m/GD";
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A27606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 13:14:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39A27606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09FDE606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 13:16:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09FDE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTq1JYSc
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f72cbf9d45so42821735ad.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 05:14:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aKm7m/GD
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8f2384e6587so2378077b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 05:16:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798550046; x=1799154846; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798550181; x=1799154981; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vP1ti1PB6QcPn5izerSn8C7f68DG9yHp1CH6zqn28+c=;
-        b=WTq1JYScIG4BajL5CHPZsuS1lYO4PTPM9i7FefS1/rJ/1KVl/mPBbOlsspSL7LCmIV
-         d/4seBlgvLj7P8psNDweoDiQ7tNsXUo4QMkTN06RfXsAKrK+b3WEyT1fSh6nfvF9HDAQ
-         SIIrcThcvivFCR/ohmUHwVV0LEXpIrToKTLyAxsb+i3Ht9IVZ1yzE3D4cDxZMwvEWZqP
-         ptohG54OxQNRH3i7gvBLyTcvnkx8aJqL9DVvx5zCPD6ZOyLXQOMYvWAEHQPArfYQwmBN
-         Dga7Ppe6VxsVi3KdEymitDhKlRfulJHpCmy/gvkfKbboT5byLyVoLHsVPWZr9mPyOIpb
-         EElg==
+        bh=yaYoXj881DpmBqLIGLLIMqA0uluU/A6+2nkgNnyZjSc=;
+        b=aKm7m/GD3O05tNLwyMSmRG0QuUK966NUgOb3F+wUCh/4WUI6Cccg7DXVQHvLWYc4g0
+         REc5zxPIzYapDw8NFXcrLlCcakeCSQD5SqJG/7rvTgyv2Xl6TOZt74/gPC9UYYkY2NKw
+         n1H1WQYzybZEC2J8D1EMvAXo1Rwdl63gOf/8ktKznmpmdVuG9rN1hvvJvHaO1LpkGdRy
+         sTWRMdcyKjk7BvywDQpA/lPy+E6IOgbZvUD/8owspE9OknKoTbbVu5tZ1D7+0GTJhqS2
+         ghtBqUtdRsdlS+IxeZmspGUiURAAau6VJ67wJzQW5FKAT3xCF652EgUdO9AZc+57PHJD
+         H08Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798550046; x=1799154846;
+        d=1e100.net; s=20260707; t=1798550181; x=1799154981;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vP1ti1PB6QcPn5izerSn8C7f68DG9yHp1CH6zqn28+c=;
-        b=MuLRRfbkwqGFeF1pIEgVsv9n3ZhqGF+lgiqoaT5zluoobtOxNsOs7LbPNghdx4AGmw
-         xWft8fm7uBsMVO4//c71d31/D3exzadzbGHn/g0Ti7adjoyHUn2yGyUZedbjmCFi0SGR
-         wjvgRG8KaO47YAcxHTYiK1Tw4sbvi+ZhOgZWfj+9CBsfhTMG3Zco8Tf5K4wbB+YmSp1G
-         yUt+A9wvvPMAsrm9wTJfSBPfP/7fuVPHeTdjQHtf2X19QzOovUsyFTO7qrkLru1SBU+v
-         jRPYXDtRWC11dZOagz4RvCLQ9nSWrc14EOR/WRLrfMMIxTEKC55W4IiW9s7K79Ojk62W
-         TdxQ==
-X-Forwarded-Encrypted: i=1; AL+hErGIUWppFVw4h/kvgwNDOtH1DeboGuGbyN0Ln4OQR8y7yow20Q9h4ZLcXZS6ocn6MqZXG8Mxt4uWxTgj48c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdJudAjYLpQ6q+b0oQbq9ZjQ/wcm4Ml9dCDgLHIaSAejqLk2KK
-	EvIU8giObNFG1/7MjAtZFAiJBV0wPD9B+CdRpDrcdytePHlCxfCp+cfl
-X-Gm-Gg: AZFdTZeldbi/GxnU8EeaksH78McRlClZT719vOFBLgeMcikDqnUTImuU5QWB6DLlHcz
-	4+ty161xVGP7n8JorGNMtPuKDTo7ZIihs2/61kuXlgkg0l5zAazRgWW9yQ6IILMFYV2Ecg3mB2x
-	P4myGOxEahMURgtWNHe+fpLOrlcWN/Xj7IbHnkOF/k4WbSU5JxThaKMU8OrVTnOeAayDwEca6Bm
-	dyuxhMR9VDJz4+qL6pS/DM9JpHQc2kInlME8s+yA1bcMEOGYtRqiC5tTlb38FQCyt+LO4as/OY8
-	ISrumrW11mQFHyG1WlFJydlP3d0CcFigV773yoMPu/1p3gjKJxfcigVckTnYV3FtbbxOLrah/BD
-	lTs+91zmM+Bi15Mw6F88xDudc32w4ZzzYnMBKC9/Vuv1ckEV8O0ea5nv7khih8tlt+h7rkbazzT
-	13CV3vs4N59K3W2iCcQ/YOn2BYv7bTAIa9o36QlcWhmY35dzTkcpP1zittYi9saDc7P8uBA3fGR
-	W+WQEylestv1ZaHiZgkDMrUA85l6Iq2BckZCXjWG4wrD+lcC684y9SriPjlMsJcyKEduVrQvD3u
-	qfCITyh5r6QE/ZMtsqI2FzUpMPdZZZdu1SgRfxnz6pbxMkZXBnsKfvjl+s858b1sRmvu7cBydWm
-	CXPANUwNXFdZs5582UnUs0jp4m/Raobv9F5lwrhHNfVtjn1/+8xQPLAZ4d9+685BiQJWfMk0v1G
-	scaNIdRouh0EhSr+iM+edlM7jcNO7lReO8X6U=
-X-Received: by 2002:a17:902:ce8d:b0:2f7:31f2:4815 with SMTP id d9443c01a7336-2f772159a1dmr178338025ad.51.1798550046296;
-        Tue, 29 Dec 2026 05:14:06 -0800 (PST)
+        bh=yaYoXj881DpmBqLIGLLIMqA0uluU/A6+2nkgNnyZjSc=;
+        b=p/v4o+aMqFmLKd4/4CQvtFz5nnYPqBNQ9I/vyzZTMPktTYhQdiPOvLi6H3HgwsRroh
+         Hli0/tDDBTQTpw+1ejZONB8FNrwYwLskoNyiHdes/Fz20enitelCjKbv6/MSmGcimIJH
+         QVqsvk+nH5DS8fMKB6N5MK0W3JQ5FmoZcTnj0SuQX5+EfjrWDFaeFrlJy6L0Nds/Wpxn
+         yNyX4Ux9iIS5mOPNL1jgsjocgAaZhszp/ERkjhe73VkJ8Z0uIZObKKW/A9FzzJGMXP0G
+         cI6jwq7Vmn29C2emphBu3BPXO6beacY8AAkladalbCyNHxjGZwsdcWncnA+cXlM7Jr5u
+         Y7nw==
+X-Forwarded-Encrypted: i=1; AL+hErEOM9KyswZ9cbRHXjWoSbjB+pTPeUiVhX6p6dBNb3Xp8gAdDPkw6edyxgoA59F4oy8dlPorSFBy6lIVzL0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFS+wH1qw4AdXnqu6eS4o4eplIgv8G1wpjaBBJ+8vGfvdq6WEKP
+	CUviaOqd3cnsfbiDGqtdV+OQNPnpkSiDRkkjCKSi8gcnAuL5krwoEINQhQGKEI55ziG8Qw==
+X-Gm-Gg: AZFdTZfAtMB+9WrEpZvBlr4Spu/+Q5IiwBlhKJGBd9xT24zFGCfXXjL9kEydZr3+NFu
+	llt6puURILUanGnh1MBi/itbTYlMqGEpS2T3/ZlnvJBgxv2CP6h/nne916GT+0vQ+V56iZgPyr3
+	hkILfK7HJGsQ4jcCNuUs/MRJV/akt+MzfsHEPVjvtDeb5I/twWb4GNPo3q1NCdvJ6fVl3kzDaKw
+	bnZcMjhua75HJbklJATEIoKv79vOiIPLyiAypZRvho4/p7OR7cAUIxJdaE1ruNCJ+9I9vZLIGT8
+	M6rdMcQtQGYlCWliKziCxxCD8ePuHCTlVRq+C9TmbBzIasUljz+96oTlQJ4HGZd+5oay4zJTFE2
+	WVJUBUNGreArKmb04pwpZgJM1aQfILaZx5d3wDCK+fPw0U/IcWEfmZBU/GbqHYDdVHAnJz09LsJ
+	b2MJPHAOnwXtZgd+dU1sJUVMCqsmTvJ1B0Tj7UB+9P7eXAABKLQgFyh9TQLVMSR3B5MuT/QVTvy
+	jHXYvNCnU7wHPW3Ed6Cb1A9jPkVjy+iUeiilY/NptdMCeWGXeZZ4/ZJcRUL5offz0kaWq/gYViE
+	+tJdsl3iibA0GF96rJjVfIyc4+K+viBIeYrOt9e8bB2JSw9jd7BNoPnmbfmzJ9D9davv+7+riEi
+	x5do56UHqIJVoFD+tmMjGRSno+q+Btcmqasj2mdRwGebVtU5B0IrSIsIZOP6OWD1umxrTtP+ldV
+	zC7TgyIMIBZxqZHmp/OB1hKr0P2BJE+/JwDN4=
+X-Received: by 2002:a05:6a00:4219:b0:8e2:1c28:59b4 with SMTP id d2e1a72fcca58-8f274de9b80mr18307743b3a.28.1798550181234;
+        Tue, 29 Dec 2026 05:16:21 -0800 (PST)
 Received: from spider.bream-herring.ts.net ([103.6.151.236])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm209083585ad.19.2026.12.29.05.14.00
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264330sm22469388b3a.32.2026.12.29.05.16.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 05:14:05 -0800 (PST)
+        Tue, 29 Dec 2026 05:16:20 -0800 (PST)
 From: Matthias Goergens <matthias.goergens@gmail.com>
-To: baohua@kernel.org,
-	chris@chrisdown.name
-Cc: akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	david@kernel.org,
-	ljs@kernel.org,
-	riel@surriel.com,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	harry@kernel.org,
-	lance.yang@linux.dev,
+To: liuxiang.277@bytedance.com,
+	akpm@linux-foundation.org
+Cc: ridong.chen@linux.dev,
 	hannes@cmpxchg.org,
 	mhocko@kernel.org,
+	baohua@kernel.org,
+	baolin.wang@linux.alibaba.com,
 	qi.zheng@linux.dev,
 	shakeel.butt@linux.dev,
+	david@kernel.org,
+	ljs@kernel.org,
 	kasong@tencent.com,
 	axelrasmussen@google.com,
+	yuanchu@google.com,
+	weixugc@google.com,
 	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	minchan@kernel.org,
-	oleksandr@natalenko.name,
-	bgeffon@google.com,
-	steven@liquorix.net,
-	suleiman@google.com,
-	yuzhao@google.com
-Subject: Re: [PATCH 3/3] mm/mglru: wait for a memcg that is changing its generation
-Date: Tue, 29 Dec 2026 21:13:57 +0800
-Message-ID: <20261229131357.540658-1-matthias.goergens@gmail.com>
+	lianux.mm@gmail.com,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
+Date: Tue, 29 Dec 2026 21:16:15 +0800
+Message-ID: <20261229131615.559130-1-matthias.goergens@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261229115703.295309-1-matthias.goergens@gmail.com>
-References: <20261227122107.169580-1-matthias.goergens@gmail.com> <20261227122107.169580-4-matthias.goergens@gmail.com> <CAGsJ_4wh-n6Yx=wYu5zHZWp3YwiYV1sQsSOoNpd64-fHOz0Mhw@mail.gmail.com> <20261229115703.295309-1-matthias.goergens@gmail.com>
+In-Reply-To: <20261229070153.2580621-1-liuxiang.277@bytedance.com>
+References: <20261227101357.990838-1-liuxiang.277@bytedance.com> <20261227192558.949354bdecb16afe88423eed@linux-foundation.org> <20261229070153.2580621-1-liuxiang.277@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,47 +117,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Barry, hi Chris,
+Hi Xiang, hi Andrew,
 
-On Tue, 29 Dec 2026, Matthias Goergens wrote:
-> I'd rather
-> change patch 3 to what Barry suggested than keep it as it is.
+On Tue, 29 Dec 2026, Xiang Liu wrote:
+> So I still lean toward restoring the pre-664208a30604
+> invariant here, and treating any special handling for readahead folios
+> as a separate topic as Barry suggested.
 
-I have to take that back. On its own, Barry's idea doesn't fix the problem
-that patch 3 is for. I'd like to do both.
+I agree, your patch is the right fix. There's one more reason for it that
+nobody has mentioned yet: with locked folios at the tail, the kernel can run
+out of memory while plenty of clean page cache is left.
 
-lru_gen_rotate_memcg() takes the memcg off one list before it adds it to the
-other. If the vCPU gets preempted in between, the memcg is in neither
-generation, so walking the young one doesn't find it either. My test of
-Chris's case didn't show that, because it had no delay there.
+Andrew, readahead that never gets used costs some performance when it goes
+through the list again. But leaving locked folios at the tail can get
+processes killed.
 
-I now added a delay of 10 ms at that point, in every fourth move, in an
-emulated guest with 4 vCPUs and only the root memcg. Guests that panicked
-within a minute:
+If the locked folios at the tail add up to 32 pages or more, every scan of the
+inactive list isolates the same ones and puts them back. Direct reclaim makes
+no progress, and after 16 rounds the kernel declares OOM. One 2 MB folio is
+enough if nobody else isolates it in the meantime.
 
-  without patch 3                  4 of 4
-  only walk the young generation   8 of 8
-  my patch 3                       0 of 4
-  my patch 3 and the young one     0 of 4
-  the version below                0 of 6
+The script below shows it on an unmodified kernel with the classic LRU. It
+starts eight reads of 2 MB from a slow disk (dm-delay), and then dd reads a file
+larger than RAM. With "vm" the whole VM runs out of memory. With "cgroup" it all
+happens in a cgroup with memory.max=64M.
 
-This is what I have in mind for v2, at the end of shrink_many(), where seq
-and reclaimed are memcg_lru.seq and sc->nr_reclaimed from its start:
+Runs that ended in an OOM kill, in emulated guests (QEMU without KVM), in
+shuffled order:
 
-	if (!retried && sc->nr_reclaimed == reclaimed) {
-		retried = true;
-		if (!found) {
-			spin_lock_irq(&pgdat->memcg_lru.lock);
-			spin_unlock_irq(&pgdat->memcg_lru.lock);
-		}
-		gen = get_memcg_gen(seq + 1);
-		goto restart;
-	}
+                               unpatched   your patch
+  v7.4, whole VM                12 of 12      0 of 12
+  v7.4, cgroup                  12 of 12      0 of 12
+  mainline, whole VM            12 of 12      0 of 12
+  mainline, cgroup              12 of 12      0 of 12
 
-If the first walk reclaimed nothing, it walks the young generation as well.
-It only waits for the lock if the first walk found no memcg at all.
+Mainline is ec4bfec84a86 from 28 December.
 
-I haven't run this version under KVM yet, and I haven't measured what the
-second walk costs. Does it look OK to you?
+I first saw it without a slow disk, with four threads reading a mapped file
+larger than RAM. With 4 vCPUs on one host CPU and 100 ms time slices, 26 of 400
+KVM guests panicked, and 0 of 400 with the same check as in your patch. Half of
+both had other patches of mine applied, which made no visible difference: 12 of
+200 panicked with them, 14 of 200 without.
+
+In all 26 panics the last folio on the list was a locked, unmapped 2 MB folio.
+In 4 of them it was still being read in. In the other 22 it was already
+uptodate, which fits khugepaged: it adds the new huge folio to the LRU list
+before it unlocks it, without an extra reference, and if it gets preempted
+there, reclaim is stuck behind that folio.
+
+664208a30604 is in v7.4, so I think the fix should go to stable, too. Could you
+add this to your v2? Please use any of the results above for the changelog.
+
+Cc: stable@vger.kernel.org # 7.4
+
+Tested-by: Matthias Goergens <matthias.goergens@gmail.com>
+Reviewed-by: Matthias Goergens <matthias.goergens@gmail.com>
 
 Matthias
+
+repro.sh:
+
+#!/bin/sh
+# Run as root in a throwaway VM with 768 MB of RAM: sh repro.sh vm|cgroup
+# Needs CONFIG_DM_DELAY. The files are sparse and take no space.
+echo 0 > /sys/kernel/mm/lru_gen/enabled
+truncate -s 16M slow.img
+truncate -s 1500M big
+loop=$(losetup -f --show slow.img)
+# Reads from this disk take 5 minutes, and their folios stay locked until then.
+dmsetup create slow --noudevsync --table "0 32768 delay $loop 0 300000"
+slow=/dev/$(dmsetup info -c --noheadings -o blkdevname slow)
+gcc -o hugeread hugeread.c
+if [ "$1" = cgroup ]; then
+	mkdir /sys/fs/cgroup/t
+	echo 64M > /sys/fs/cgroup/t/memory.max
+	echo $$ > /sys/fs/cgroup/t/cgroup.procs
+fi
+./hugeread $slow &
+sleep 3
+dd if=big of=/dev/null bs=1M && echo "no OOM"
+
+hugeread.c:
+
+/* Start eight reads of 2 MB, each into one huge page of the page cache. */
+#include <fcntl.h>
+#include <signal.h>
+#include <sys/mman.h>
+#include <unistd.h>
+
+int main(int argc, char **argv)
+{
+	int i, pid[8], fd = open(argv[1], O_RDONLY);
+	volatile char *p = mmap(0, 16 << 20, PROT_READ, MAP_SHARED, fd, 0);
+
+	madvise((void *)p, 16 << 20, MADV_HUGEPAGE);
+	for (i = 0; i < 8; i++)
+		if ((pid[i] = fork()) == 0)
+			_exit(p[i << 21]);
+	sleep(1);
+	/*
+	 * A page fault holds a reference to the folio it waits for, and that
+	 * keeps the folio away from the tail. The reads go on without it.
+	 */
+	for (i = 0; i < 8; i++)
+		kill(pid[i], SIGKILL);
+	pause();
+}
