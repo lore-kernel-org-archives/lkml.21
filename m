@@ -1,54 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563265;
-	b=jY+JNxM+VkoFiLMaNFIef+lt0Rs1R2+4E27IwgS3HEO5UcYWjOp7n09O8VIjSHehdgAs
-	 FF/qsAfoUq1bka/0HwaqXegJhlRA7L/7rLoY86Lf+GeNE/YlFJeiVkR2sdHqoVt/EZOug
-	 YQZGHWodiMRgQR7x05apS+1PyvV1WGmknWD6k8JLAfjNX7uDQBmveUuH8n2ezvm9ncE6p
-	 l5djZ0zJUedQEIoaDoCug4l8Gxf+oloOIEy4ZR7JOh4YT0X7COcARnL9zKFDmWKsH3cC+
-	 0gP/sYHwn6vtKYFacBToFHCQOwXhm0H9eAH/DQTwBRk+15/cml/r6QqjU6Up3U8fj4A==
+	t=1798563316;
+	b=WclBEbk3E2EdDuW/zz0w774tw85nbcbNT7+p64Nc2hpDwZjnTniAM3uD4b926GsK7Nke
+	 5ImHbCSaMduw/4y1fanXvTZDCUZ+E5jSmI9aG8B2735naSZoJ+62z2qsr8KfMyREO38qV
+	 uaKUGCqzqevEVADOsVbkSTAuB6AgqgyObnyylTVH+9+oebRQjD/ez2yBCXqum1rAxFeKP
+	 d9jFfCfhGyAAhmD6+3p9kLS+kRbO21A3mTMXeK1X9KvF39cCIb75cSp/BNdp21+rFAcQu
+	 v2Th7EtydEno9d5Q+t7ObDe3/zkUoXPSrGEUSrnoKPuna8INWa13wrDFSTq0Vnn39Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563265;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mfIFGnQchNkLqs+WZ/zbK1Kuixm9txRKTdRlCcXGjQw=;
-	b=MC0cSmYWrVNeo+z775fUSfWWVYY8/AFrdzjJ+MLHcG2Wizzi8UGODLcN1CQyBUpzNvtV
-	 /p34wnT/0CsTDE3084x8A6JYhdFVoU1p/8H0rqt0tZaKnVa9xRafrv8hk6UwnHsLnNbpO
-	 is23yQuh5cyZY/9dzYZBqHo3l3aY6/23SMzJIWhwcwMIp0xYfwPyZh2MNi9minTEikL+c
-	 MMYbZSqLI58n0MD57Aked+McF/X+oDhutdnockbu9HYh6SSAknZMAwEA4oLuXQHCx+WGF
-	 LaCWfIFOCLATxRPuBJ8cDa+wfPRTtEInuO75q/7Gj87csByeyQowPSkb1AT0mYu0UOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563316;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ozPUfbSET0iIJOYOfm+v7/I+RZ5UbQMgPFCGRePCAY0=;
+	b=YSfbj/kEo5CFyHgf1tQvIUvgORrZdBuRTELkFg4wpy1VEJps6hRQm86EsEuDnoLZvBSo
+	 yco+cPvk49EEmgTkO7XiPM0bgbxq2Pign+ieoSoz5fLFyx7Y7AbP56ZqCQqBc7iw4sdW4
+	 hkGv+03xFZSoerzuGWuO0K7O62MtyrUnic+VCaZFmiyCXZmMZwRp3r2Ss8hhgBXR5rfeg
+	 KrsTz/t51pcrnDc3ThTW9NjnieoeJW2Co2jY6E2HkeGSjEgzzYm3yTDIaJP5hd4VBvqcp
+	 uyiuZUm1+0Cy/NrBcG+CsGEvAeCkl+X17MHdzlw9wa6yK6NrwuQOZxSVepdpCAWoiSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VwAAWoPg;
-	arc=none smtp.remote-ip=91.218.175.108
-Received: from out-108.mta0.migadu.com (out-108.mta0.migadu.com [91.218.175.108])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiujkPie;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE20606A691
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:54:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BE20606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD86606A696;
+	Tue, 29 Dec 2026 16:55:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VwAAWoPg
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ChVdY24mukUbdPipcIjbyHMtKZ9Xxo9hkwxr5F1OY9w=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798563261; v=1; x=1799168061;
- b=VwAAWoPgB0aYKVzUfdQB4AtAic/BnFlzFU1p+FSwAEHVGqUKIBCWiCeAYfcPtMHDIu5aLHv5
- oMbbWAA985pPffguEIhNtqqdWCE7mRFl9KAAvm3eK2rfqnB25u0lFv5/5ho/xS/TQ8UiPyU2vGh
- NhmQCpeT7RNs1wijQqsweOCM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9c27e0399e6e5029;
-	Tue, 29 Dec 2026 16:54:21 +0000
-X-Mizu-Trace-ID: 9c27e0399e6e5029
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <c31c9569-0d85-4715-a4e9-03be160f2ae7@linux.dev>
-Date: Wed, 30 Dec 2026 00:54:11 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NiujkPie
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 073171F000DB;
+	Tue, 29 Dec 2026 16:55:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798563315;
+	bh=ozPUfbSET0iIJOYOfm+v7/I+RZ5UbQMgPFCGRePCAY0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NiujkPieoBsq1nMnXPl2W/Q1K7AQCrdEWsW5PhSwhoELrUTv5VlJIT7WNkJWCGqP2
+	 C0A45fkjFA8zn3HUia1qRVCv1NTyojuBaRYbM2/Cdw73CcZgTAb1QxTw7Hm+iY5J79
+	 FxIUP2oaUuPla2zOHYHaUtaA0rcU2o+UtiLlVQLzdWbYRCGn+4PwK8vXAJzQ0CF9mO
+	 EgqsGrqaMdwOgJQqdRb3g1Rcsf6KQE7xGnLitvzuX183JDJBaEQwI4JANBet3jQV6+
+	 IjI10pePjGEZXP4xHCa26LG0vGkqFlwei9treUuJabNqDkjJuEIji/17p00hs5mDjr
+	 HxvdVYHyGV0vA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: [PATCH 01/26] fprobe: Guard __module_text_address() with RCU in filter_match_callback()
+Date: Wed, 30 Dec 2026 01:55:11 +0900
+Message-ID: <20261229155540.78182-2-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261229155540.78182-1-mhiramat@kernel.org>
+References: <20261229155540.78182-1-mhiramat@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,46 +58,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net RESEND] net: stmmac: fix TX ring use-after-free during
- XDP reload
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Ong Boon Leong <boon.leong.ong@intel.com>,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Kurt Kanzenbach <kurt@linutronix.de>,
- Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
-References: <20261222053801.145181-1-wen.yang@linux.dev>
- <20261228153013.36f2f2ae@kernel.org>
-Content-Language: en-US
-From: Wen Yang <wen.yang@linux.dev>
-In-Reply-To: <20261228153013.36f2f2ae@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
+filter_match_callback() calls __module_text_address() and
+try_module_get() while invoked from kallsyms_on_each_symbol(), which
+does not hold rcu_read_lock() or module_mutex. __module_text_address()
+requires RCU read-side protection or preemption disabled to safely
+traverse the module latch tree and keep the returned module pointer
+valid until try_module_get() completes.
 
+Guard the __module_text_address() lookup and try_module_get() call in
+filter_match_callback() with guard(rcu)().
 
-On 12/29/26 07:30, Jakub Kicinski wrote:
-> On Tue, 22 Dec 2026 13:38:01 +0800 wen.yang@linux.dev wrote:
->> stmmac_xdp_release() frees the descriptor rings  whiile the netdev is
->> still up. It calls netif_tx_disable before stmmac_disable_all_queues,
->> hrtimer_cancel, and stmmac_free_irq, so a concurrent stmmac_tx_clean
->> or stmmac_tx_err can call netif_tx_wake_queue after the  queue was
->> stopped. stmmac_xmit() then writes the freed tx_q->dma_tx in
->> dwmac4_setr_addr()/dwxgmac2_set_addr().
-> 
-> Sashiko reports seems to warrant a v2 (or whatever version this is if
-> we count previous attempts).
+Fixes: d24fa977eec5 ("tracing: fprobe: Fix to lock module while registering fprobe")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+---
+ kernel/trace/fprobe.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Thanks.
+diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
+index 2bb1e34f6794..1e9827c65287 100644
+--- a/kernel/trace/fprobe.c
++++ b/kernel/trace/fprobe.c
+@@ -859,8 +859,10 @@ static int filter_match_callback(void *data, const char *name, unsigned long add
+ 		return 0;
+ 
+ 	if (match->addrs) {
+-		struct module *mod = __module_text_address(addr);
++		struct module *mod;
+ 
++		guard(rcu)();
++		mod = __module_text_address(addr);
+ 		if (mod && !try_module_get(mod))
+ 			return 0;
+ 
+-- 
+2.53.0
 
-I'll send v2 shortly, addressing the Sashiko findings: DMA IRQ masking
-before free_irq, TX quiesce before hrtimer_cancel, and the same ordering 
-in __stmmac_relsease().
-
-
---
-Best wishes,
-Wen
