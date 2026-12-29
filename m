@@ -1,112 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798559380;
-	b=CPGQmOGqG/eRNAw5Y4uJN19tmnTUUSK1raVMJXQ5/sopchT9IUN1lya4+yH1jAlTSOHU
-	 0Egz/c/Vxw/m5EaDjQr3wrCWNy3mHCYf6Vd3kOkoagQpoJUHT/hgUOPeLui/a3rvkf1fl
-	 U3KMW0Z40VgxnBo6R9SWl589fKT0PA3gjeYiBlt1a2fRr22SN2GE9YjU5a0qkRV7LJ7HQ
-	 fWKm1/WBpXXDOSjT4+Ngm6yMEtnpFqtgV+Qt5LD0ncly/lun8fkgkNYI62J2B9Luwv+L3
-	 wM1Cs/N4sdJp+UApn8Y0EnBcsUPlaibJbtcIIkuKx21PLWA9DLXZuhmCTns9J4hStVw==
+	t=1798559390;
+	b=ZaoVTnwZRN3TyRLbbf8kSejrmeuT83cDLX/VGEpxyu+Um5YvHzq+/G8eyt7lXul5AlAK
+	 mjOSwoRFLIOCjM5/wg6pfhT47Tecltj4eiQQcpMnSeUH9TQZp54LFEzZU7l53v9q5rHcq
+	 d5iniXM8zquqp4U2I9OUT9jHtM/5G8spIrEQcdXHI0NnAV9NqYS5MH5YG5g3jlGIcJM5+
+	 Pe25oXJhsVgdHqlbgOaIJsuZXlW6T4sldmus5dLljAiZmncQknJo+WB2i42zyugRyGk+F
+	 edyVkNyOEwn4BN+6TQG5IAQ6Au2plUTaJw+ZecEh/ELUWcctQWBTt3t/aKojBM2bGAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559390;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=fiyyy6A6rq1lugRYPPaeUzdC3n8u1tbUWKoiR9KOyrw=;
-	b=3MNAO9O84hcDrS7yjIxXaAbsqdbWDqGL0sq9JLHEL/d1Nc2gfXb6bvqkqWONbexlm4wQ
-	 lokFGebZWSDH0Nkd9aQJBee2UMMjJJy1Bkhr7Tg+cPXEammuewPYw6gDi1MpV6VNyfKRM
-	 EhctK+vHgRgMR/XWybuUgL0wLgn1g6/vdgqg27KQFHC3fRkG17R93OONjcbcYTn3UO3zq
-	 rf61PLaKvSAlWxc4IxPxm3cNpoF93h8Zvr4YTYBghCwgj/bYpG5b8VWof/EbN9sw/WZla
-	 1L8vAoKnDR5f3b2sjhzUDQ+jfJve9BtN6MmI1oyDVOxF3J/XkVLkF92mdmLid07bNBQ==
+	bh=7BjT9fcMP64APzqfZHmy/GBEDLdKltt0MTU/f5z6nyM=;
+	b=muI6JUkQy48IC+4YMompEnu68fKfjoB5cJ6pLn8Dc9v7c6gjJq+Ix18qpgiuwxWfmmxz
+	 5qYnE5TUhNX3krhqkjkwO1ewy5VCgrzgJbOotq5tRmWwOKievmVdNhl1PlKlNBdtVWxqS
+	 U08adUYKyuFvZTS2wkbbieMnLwHdIDDh3TVtgkwVg/x41sbKgsx+rE66NOSIqSojR5evO
+	 Zs1vcXIu9ushSBm7ZotZbXrjgh657J7rvlV6suEickbuQixRsZClk+wr68mnkhoMzx6j7
+	 FjtbLK4K8tb91YPj5nZQjeWQQV8lc16QtmveP6Dt6wH45IUkMJQp23D6S/VSZJGdu7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XbOAwq4s;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cmW7ewBX;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HthFVXA9;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Fxa/YjoL";
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF858606A687
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:49:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF858606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F403D606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:49:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F403D606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XbOAwq4s;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cmW7ewBX
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTFVJkd1333814
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:49:39 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HthFVXA9;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Fxa/YjoL
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTFVV9T509384
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:49:49 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=fiyyy6A6rq1lugRYPPaeUz
-	dC3n8u1tbUWKoiR9KOyrw=; b=XbOAwq4s3Uk3AQj34WWIIbIqSt2nUFeE69QHqP
-	y+sOk3LI4KUJMIfPad9Y+eOvBXe91s5x4B1i0fBbSzszW+LdHISCDNayJQ2Vpb7T
-	vysPdZ/n+Y7cRrrs/pD+Tg7c7flCJGop6GDWEh/uSRLCw+brkrsd8ApqIO0ltqS8
-	26YzO3yugTWa22nfkicRQJYy1X0T1VFNyBWkcTXqt4t47+h0hZeYl1X4F0PfDfUx
-	eQUBYrvgIa1gO3klEzDgMMVOEFJR1MFB85rCu2c9VfY+8C3t0JDVZVw/VHZJCWIr
-	yj59WE94JzLUcg1fnWxrQHhgi0R2v2d/bQq8bv40ONVABpfg==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juuvs3kh1-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	7BjT9fcMP64APzqfZHmy/GBEDLdKltt0MTU/f5z6nyM=; b=HthFVXA9b5Dhfy+B
+	DU90OmqsC7vE8mi6L7MyDz7VfZMCAIjsB/43NmAWoB2uqYS7NLs7FQ+mx2rho2Lv
+	N1cmAhSUAKJI7rS6PmXLC7M86pbg8mNDcrVSgVlScCdyAy6/beYaCzSTiW+rXyJp
+	sky2AlF5t3qf/06gPy6z8S62QGIfT+5VF3rnJ/MF8sVdiu/lxQTiZYpbWrzRQN+R
+	qViNfzPKWJyyV0za1lxA9BTZy8+sOIYnWLnjU7QLbj2e8b0eb7DgPBfPL/D2F7vX
+	UWZF8YNquknt1tq6UMwwDc2ARm+W6LnmJklv1uNT5YIanxKIiWJFdzy6GtY5RZPb
+	U89e8w==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jutvqbtx8-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:49:39 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bc3799ae1bso3091763a91.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:49:39 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:49:49 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e2c860dbd2so4404351b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:49:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798559378; x=1799164178; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fiyyy6A6rq1lugRYPPaeUzdC3n8u1tbUWKoiR9KOyrw=;
-        b=cmW7ewBXiqvi/VBLCs6AqKmUZ7fciiV0G3uNG4Yd3+ZLZiAaiy9bSNFU5ZZhH5r17R
-         uX9H4/WckF6JyjZ+1e6Wz9NJ20AfEG4RNZPmZw7ekSLs3f7KOjxLXmfCEhqj7UggC7K7
-         rekNw1DsdyIz4YW92Toeh8INnJWKtxK8mK0ziADhb2tdgBeSAEaC4FMKxWOxI3z+jOOR
-         L2sJX4MIcT2Y+sqrQ0ngKJkCyRTQulX1pwVZJuKWk3l8aD8ZAO02kSSHvHYiikxzm1cf
-         RJKq4yiu8M8q5ubXONCJjz3G/nPGidrApzLDWtyBuVRbJHIAxJcabDhgumYcnp1pPjbQ
-         KG8g==
+        d=oss.qualcomm.com; s=google; t=1798559389; x=1799164189; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7BjT9fcMP64APzqfZHmy/GBEDLdKltt0MTU/f5z6nyM=;
+        b=Fxa/YjoLRseXugQU8cvV5bEQXi48EaVPsXmEvvDR0YuABCGwbpVMJjhGruIKK7xvzz
+         F7+1C7SXpsFCQ5rHHCHKkYPVBeVKI9pIeUWxwY741Og6zjJKGyREmeFiPVpYTeXOQyP3
+         b2xQY/s43tol7pYBnZPlh3SFIuNQ26i3+SICal/YxyEKFt+MN3OKrbReTV/TRhpLAhsy
+         OFT+AwK5sR1dYmnocoObWRB18E2Zz7nL7/J81drVbljKcHkZ8k6+y6+olEPkT3B/evdG
+         LVpab7xPwMqMG0zw7G2emwVX08snxau+Vy6O6VbW76V8J1q6RTN9LMS9ZTZH3SaO0cyN
+         9YNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798559378; x=1799164178;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=fiyyy6A6rq1lugRYPPaeUzdC3n8u1tbUWKoiR9KOyrw=;
-        b=DCQI+4z/AWBeRWY1KUCy2Drzu+L42h5324WG8Vz117+lAxFFA6/1CQhPgQ5z7PWnr+
-         UUeOzavDpLdtQeTUjH62+Tu3NY2six03DlkSVa3wIKLQXoqDE7u1ERr0s64NQIFWaqzD
-         Us9ztAbfK34uLW/bRiph+4aGS70/DDZa20a8S0hQdlJtorSts+R4Y062yQfi6ei/Agda
-         Qh8Yu3pPllWxspcpodoS13JhjHlm/5Od1gE0zm3RFIg8v6h5qyXH2pP3zs2K57AZtvm7
-         EqLHq9KwxrwzitfObA6kSN7wNs66fObwkcTPTQLtWOfQ0lvk7fznDDIARxbVYPbea/ex
-         cFwQ==
-X-Forwarded-Encrypted: i=1; AL+hErEtmQ1FHAcF9ZGz/3efoBiEgjbAhAdf8aK6qznMS93ZJamCw7GC2/FEB+CivPmBMouVpHs7MJqZjDW4E+4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQPFhgatBGswXLUyWJSQZvR1o0m18aABSxEE+uzf7tTNuAhXGi
-	Vj3Hn0I0DOXF/ywU6wNysRzMMCz8M3z0buSaMvZoHS9IKkxenBUNeChxLzzl0hgbV0a3vqrEqbz
-	JY5rcmR4h0TWQE8yWdL+QNwr3AHpGmIaDF0kObKTHs8CiMlSbdjUUAl/J9G0nt7pILkw=
-X-Gm-Gg: AZFdTZessxNeOK0QBquzylWeH7p4V10fCR4rJ83Cpr7qJLW9yfLCw1itBtP8ae0YtV1
-	iFOk9Vu93bkvTQ1aAvKMCybN33cv6r8Lmo3QdpqiSXAalQSS8y1GctZOmckwBrfE7tqBYWHipZT
-	lStB8aoOikGXf39kke2dsFHa2i3l+EzmlqjEPKYm9iuaxKFKGWJTP9JLZRczanF75NBtBK3+rH/
-	TQAVFM6S8GSPwJ9P2n23bk0Nkqj+0U1NHDRINIrr5uKQqeXWjXz/FBrUs6HPmSO4HCS5tj6+A8Z
-	AM875aqaD7VAUpyEFayAwbdvzSHXXVvK6Ue1fLbCnnRZswvYrvtV1bhqd7ih7H1DO3vQC1MUUMr
-	atGb1u+nmM1oDNEUw61Xqxmm2ncFuwntJMGJCY7g8wWjhJGsMKqZcl/tcKYIhjlMLIQGwP0avw8
-	rJOeKn30oycQ==
-X-Received: by 2002:a17:90b:3fcc:b0:3b9:59e3:55ad with SMTP id 98e67ed59e1d1-3bbbb7c6b85mr17605376a91.63.1798559378276;
-        Tue, 29 Dec 2026 07:49:38 -0800 (PST)
-X-Received: by 2002:a17:90b:3fcc:b0:3b9:59e3:55ad with SMTP id 98e67ed59e1d1-3bbbb7c6b85mr17605354a91.63.1798559377783;
-        Tue, 29 Dec 2026 07:49:37 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798559389; x=1799164189;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7BjT9fcMP64APzqfZHmy/GBEDLdKltt0MTU/f5z6nyM=;
+        b=k/uWA8KQ12fv+NEwPp7CA5nfzTZJyGJcGaW+Pd8aroF9hxU27D/88/ngUmY/gUsNky
+         At8LATZsMm/8C0urm2RAa5DzDJsaMOvR3qBZofPBg996tP5C2fN1p3IRkhaoxG0Pliv8
+         LKNAGMJNKl3pv27FLJPPwJ/yoGBPiqUrweyPgkDSHQK33l6NL8w7Uqv7zejFKkh3KlU/
+         Gu6YJeV2C9sj6ny9ESUG1aGK77GKOscTlgPRAYwYgAtx7zxTmzll20OwEBebJTFCzhc1
+         9KikdtbhpG6kkqu6r39eOni5Jw5HX2pmYKOES+MO5LMtFtTnQ2F3o94rLQGdMSrLRSE6
+         WF+Q==
+X-Forwarded-Encrypted: i=1; AL+hErGnBbOWPaNTzXmX+jSdb4+vrkJQfuhGeELtn3g/UFYJTWKO46rHDC6DTp/81rFetOu0+Igpy49p/WyYxvM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPvZXqRkmgrgZHx90wucRXiSsrkEKTipEYU/HSD2cRGhmNOVfe
+	2H3rnSfm2v7i+BkyEBSDQI5uAoD9+15c6smElglv1y28RcL/WTT1Hy0eEOzqUQTiVFDyBXxAubf
+	oL2DDjTNyS6+0Ehx55rFJRhkBrArNlAkc6fBCzMyU0jfb5bYoJLLy7eSFkO4ZHMX+Y4M=
+X-Gm-Gg: AZFdTZdw+5Vwj64IKnfzDPxSL+p5liCaiR7hqCj4jqLncx3m930YwORoT7pSIt96qlj
+	3nufPIbPdhmNb1ewD3tAzwBZwopv0BtSIdvXtOPArCCWgiwjzAQ87dOJJx3iC8y7/EydCHKAs0O
+	/I5uZWHiJOBCcD6Ug9G06UneuYEQCgrG3XaNgHfi90/bTJAIvyecs2sNCLmAqqL0g910U/rdGhz
+	/f2FBa45Lc5sKXD3evgeUmPKrXWYfJqZwhPJm7KdTmh3pnD7e+A/DXNdUNV5cO6yCBHiQkhwEPu
+	cZHPDlx2i6ncBmiiSmxhH9Nps8fqj3G7BLFShKz/Y8evF7Ed6d0tphjwMUYqokVLmIVCz83d/At
+	Dk42P4+Xkqb0f+lTrU0PqYvlaLh5cCf+4/aR3L7Aw7dgzNdoMJaNwvClal3FY7EFwxzXOTm+ecf
+	JnCQc9/qsQCg==
+X-Received: by 2002:a17:90b:5346:b0:3b0:a7b5:c044 with SMTP id 98e67ed59e1d1-3bbbaead3b1mr11865081a91.1.1798559388594;
+        Tue, 29 Dec 2026 07:49:48 -0800 (PST)
+X-Received: by 2002:a17:90b:5346:b0:3b0:a7b5:c044 with SMTP id 98e67ed59e1d1-3bbbaead3b1mr11865062a91.1.1798559388078;
+        Tue, 29 Dec 2026 07:49:48 -0800 (PST)
 Received: from hu-mahap-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm49368658a91.17.2026.12.29.07.49.32
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm49368658a91.17.2026.12.29.07.49.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:49:37 -0800 (PST)
+        Tue, 29 Dec 2026 07:49:47 -0800 (PST)
 From: Mahadevan P <mahadevan.p@oss.qualcomm.com>
-Subject: [PATCH v5 0/6] drm/msm/dpu: rework layer mixer allocation and mode
- limits
-Date: Tue, 29 Dec 2026 21:19:19 +0530
-Message-Id: <20261229-lm_fixes_final-v5-0-a8f2cdba78cd@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 21:19:21 +0530
+Subject: [PATCH v5 2/6] drm/msm/dpu: do not assume a merged datapath when
+ validating mode clock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,11 +119,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIDWM2sC/22Oyw6CMBBFf4V07ZA+AFtX/ocxprZFmlCqLVYM4
- d8tLFyxucmZmXsyM4omWBPRqZhRMMlG64cM9aFAqpPDw4DVmRHFtCEYc+jdrbWTiTkH2YO4C8k
- 11oKzGuXSM5htnTuXa+bOxtGH7+ZPbJ1uKkwIBScncPk4wMfqsYPEAEMrOG6YkZS09dnHWL7es
- lfeuTIHWpWp+mv2PkrVapGCN/hIFFNkx7Isyw9pFffs+gAAAA==
-X-Change-ID: 20261008-lm_fixes_final-9b9a8d0d9835
+Message-Id: <20261229-lm_fixes_final-v5-2-a8f2cdba78cd@oss.qualcomm.com>
+References: <20261229-lm_fixes_final-v5-0-a8f2cdba78cd@oss.qualcomm.com>
+In-Reply-To: <20261229-lm_fixes_final-v5-0-a8f2cdba78cd@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>,
         Dmitry Baryshkov <lumag@kernel.org>,
         Abhinav Kumar <abhinav.kumar@linux.dev>,
@@ -133,144 +132,83 @@ To: Rob Clark <robin.clark@oss.qualcomm.com>,
         Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
         freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Jessica Zhang <jesszhan0024@gmail.com>
+        Mahadevan P <mahadevan.p@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798559372; l=5149;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798559372; l=1620;
  i=mahadevan.p@oss.qualcomm.com; s=20250923; h=from:subject:message-id;
- bh=UkwgTwObrwovSzrR2B7kL3pvvsRwbBmJtP6gwvdDa3M=;
- b=9TAHRZuksNz3izPCKYCnCFj8gHjzIl4iC84Vw25VwVYNPty0CgmHAQMt+e1FwLS/vkoBvdkCa
- m6pqT0Wy8OFBeIY90ViPgaZlo7XVxv8m9ZmDQLMf3RfZRG8GHxH5bGc
+ bh=7YqCy8O61Yh7IKGieQe6k5bLrfUr5QWhNz5HCLtWhPk=;
+ b=pmqhWgosHqRnKqJk7FafTpAmLPt9yIp0ECJWqvU/9yhz0S/tEsRM320liSZnDRJDB3uouU9TN
+ En5yl2BHArIA2zfqcY0rkJPDLMusd8PIxW6EbH6+qmheincuXjEIpWJ
 X-Developer-Key: i=mahadevan.p@oss.qualcomm.com; a=ed25519;
  pk=wed9wuAek0VbCYfkANx7ujIG4VY0XfCYrffFKPN2p0Y=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA2MiBTYWx0ZWRfX/CdoLcitc5Re
- 7GS6TkGrfCJ23vZ7zSTWZXLiV9BBCfZQpE7acW3KTjSjkdpXbY3BgCPg/jKtdcsG8tFbYOEs4ut
- hgPWUa+9wAdtD07FK5rsIORL99LrmBI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA2MiBTYWx0ZWRfXzRxCewMtUoi/
- m0i0njtcsBI2KbQ7IHg7It+k7Apzk4sQBZ7gWPBTzNuwZ0weXLRcwcW1XUxEpyWsPWthmH3VIaZ
- uEy625+Dh/TCpD6ErDhMJfpZu+/gk5z5KPXW07C3aFssK67ukdJN5VbRfGUzDNrbeEuVep8e7Tk
- g+LI23knxduVjI+FuPwggf91T72FzURDQWAAQsTFSl9OPfhCwNThtyFGoTWBNmWid1iWCpGh8sh
- 8YQJGM3hJRlZDCNFQWZySVX4n8THgvQHIluA6AjdExwBwdT7fJY4+KAfjstHBTheIA19KFoeZjW
- KBsuzGejo5XSBvb9++KTQQehVUet5Ktz8//b+NufWFKXoZveaqEkEBRkP5KUF+5YyWXLdWilkMt
- EaTMpqprkQPx2EYumCMFxqVoUnpaB+EGqn7fFc/AhDbhEhCfDZMFYHV/DNhNa6/3hm3GCn0Rtb+
- pThUjdlJNO9iTwbsusw==
-X-Proofpoint-GUID: Cn-va42IB48uqOuuB2-uf63H2yUWrT7o
-X-Authority-Analysis: v=2.4 cv=fYM4WEQF c=1 sm=1 tr=0 ts=6b33d693 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA2MiBTYWx0ZWRfXzWPr+xOiHFhj
+ DhlRbelBNfNcplzsl22A9k9gxg2a1JhQEDEJDQFbZFCjMYv346BMxPaD7sWSDf4fjLdRSAFThE6
+ 8lV0mHce+RckPKP3KMi5PoKMA/B7lawliCYFL3Dfl/fvpu0R0EJ22BUbWFJ1lcUOKL+pVpSZL8T
+ NMAG4Tf10kINDbBZrXmX39G/I4hdoafGuEzLGzjy0m4W8MYVvQ/RlLjD9ximdDgusAob6q7vlIw
+ r5jk+YKeoiCyx7FHrk9W1cLiTfe45W1vVNAVKooWubiaXQfb09wBC2+DR9DUus8futg5D5YyQTn
+ 4v2Od+bUG48+WGvWWKLdcjSEB9VeVIBwY3cZDtesUbsZwQADn+yKkyGVRf5r2DjnPiOBfF0VIc/
+ G9tQuqTvwG3S1tC3HJ5Adp9R0aoowDALX0kQYvamCoI7E3m7RAMLT6T+ZDQg7OyCmeO78xiuDUB
+ 93KLKiaSl8pvNkKIwhw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA2MiBTYWx0ZWRfX0RFuziGJc+Gx
+ 77J8/mK4F/y3vcrlu85DSCzSPAb0oXD5qg0CVUlB71bp5yJLdcpYHAQm8cvFs6iJRJrofF/ZM1L
+ umfxwr282wozG3Y4/ubeSpKNB9UZFxs=
+X-Proofpoint-ORIG-GUID: icp2GWpL79YKcdw6O0o0kt3JAPfUEYs3
+X-Authority-Analysis: v=2.4 cv=G6iJgNk5 c=1 sm=1 tr=0 ts=6b33d69d cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=EPWHmCs9L0cBIwG9as8A:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-ORIG-GUID: Cn-va42IB48uqOuuB2-uf63H2yUWrT7o
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=nDKeDdROtNiGmcSYc70A:9 a=QEXdDO2ut3YA:10
+ a=zc0IvFSfCIW2DFIPzwfm:22
+X-Proofpoint-GUID: icp2GWpL79YKcdw6O0o0kt3JAPfUEYs3
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_03,2026-12-29_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 impostorscore=0 malwarescore=0 phishscore=0
- spamscore=0 bulkscore=0 adultscore=0 lowpriorityscore=0 priorityscore=1501
+ impostorscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0 bulkscore=0
+ priorityscore=1501 adultscore=0 spamscore=0 phishscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290062
 
-Currently, the DPU driver bases LM reservation off of the maximum
-supported width for the layer mixer and an arbitrary MAX_HDISPLAY_SPLIT.
-However, these limits are not hardware limits meaning that a single LM
-can support higher resolutions.
+dpu_crtc_mode_valid() halves the adjusted mode clock whenever the
+hardware has a 3d_mux block, assuming the mode will be driven by two
+layer mixers. Modes no wider than MAX_HDISPLAY_SPLIT are driven by a
+single mixer, so for those the check permits twice the pixel rate the
+datapath can sustain.
 
-Switch to basing LM reservation off of PINGPONG and DSC encoder hardware
-limits.
-
-This revision also adds clock-based mixer selection and a source-pipe
-width guard for mixers without source split.
+Divide by the mixer count the mode will really be driven by, as reported
+by dpu_crtc_num_lm_for_mode(). Split modes still get the halved rate,
+single mixer modes are held to what one mixer sustains, and parts
+without a 3d_mux divide by one.
 
 Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
 ---
-Changes in v5:
-- Drop Xilin Wu's Tested-by from the reworked PINGPONG/DSC width patch;
-- Use div_u64() for the mode clock division by the mixer count to
-  avoid unsupported 64-bit division helpers on ARM32 (Sashiko, Dmitry).
-- Reorder the source-pipe width guard from v4 patch 6 to v5 patch 3,
-  before the PINGPONG/DSC width-limit changes (Dmitry).
-- Check the width per selected DSC encoder before resource reservation
-  and remove the unused DSC split threshold (Sashiko, Dmitry).
-- Rename the non-DSC threshold to single_lm_width and name the 2560-pixel
-  DSC limit for DPU 6.x, matching the hardware generation it covers.
-- Remove max_mixer_width from the newly added SM7250 catalog as well.
-- Link to v4: https://lore.kernel.org/r/20261008-lm_fixes_final-v4-0-fa986071c3c1@oss.qualcomm.com
+ drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Changes in v4:
-- Rebased on msm-next, resolving conflicts.
-- Added clock-based mixer selection and reused the helper in mode
-  validation.
-- Added a source-pipe width guard for mixers without source split.
-- Extended the catalog cleanup to newer platforms.
-- Link to v3: https://lore.kernel.org/r/20260112-max-mixer-width-v3-0-f98063ea21f5@oss.qualcomm.com
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+index 241e0e5f1043..361d296da8b0 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c
+@@ -10,6 +10,7 @@
+ #include <linux/sort.h>
+ #include <linux/debugfs.h>
+ #include <linux/ktime.h>
++#include <linux/math64.h>
+ #include <linux/bits.h>
+ 
+ #include <drm/drm_atomic.h>
+@@ -1657,8 +1658,8 @@ static enum drm_mode_status dpu_crtc_mode_valid(struct drm_crtc *crtc,
+ 	adjusted_mode_clk = dpu_core_perf_adjusted_mode_clk(mode->clock,
+ 							    dpu_kms->perf.perf_cfg);
+ 
+-	if (dpu_kms->catalog->caps->has_3d_merge)
+-		adjusted_mode_clk /= 2;
++	adjusted_mode_clk = div_u64(adjusted_mode_clk,
++				    dpu_crtc_num_lm_for_mode(dpu_kms, mode));
+ 
+ 	/*
+ 	 * The given mode, adjusted for the perf clock factor, should not exceed
 
-Changes in v3:
-- Rebased on msm-next, fixing conflicts
-- Updated commit messages to describe the actual issue.
-- Link to v2: https://lore.kernel.org/r/20260103-max-mixer-width-v2-0-ef5d3d246709@oss.qualcomm.com
-
-Changes in v2:
-- Dropped PP and DSC encoder width drop the catalog, they are now
-  determined in the code by using the DPU programming
-- Corrected DSC encoder width for DPUs < 8.x (2048 vs 2560)
-- Link to v1: https://lore.kernel.org/r/20250514-max-mixer-width-v1-0-c8ba0d9bb858@oss.qualcomm.com
-
----
-Jessica Zhang (3):
-      drm/msm/dpu: check mode against PINGPONG or DSC max width
-      drm/msm/dpu: filter writeback modes using writeback maxlinewidth
-      drm/msm/dpu: remove max_mixer_width from catalog
-
-Mahadevan P (3):
-      drm/msm/dpu: split modes a single layer mixer cannot clock
-      drm/msm/dpu: do not assume a merged datapath when validating mode clock
-      drm/msm/dpu: limit the mode width to a pipe if the LM has no source split
-
- .../drm/msm/disp/dpu1/catalog/dpu_10_0_sm8650.h    |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_10_2_milos.h |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h    |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h    |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_13_0_kaanapali.h |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_1_14_msm8937.h   |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_1_15_msm8917.h   |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_1_16_msm8953.h   |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_1_7_msm8996.h    |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_3_0_msm8998.h    |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_3_2_sdm660.h |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_3_3_sdm630.h |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_4_0_sdm845.h |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_5_0_sm8150.h |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_5_1_sc8180x.h    |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_5_2_sm7150.h |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_5_3_sm6150.h |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_5_4_sm6125.h |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_2_sc7180.h |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_3_sm6115.h |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_4_sm6350.h |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_6_5_qcm2290.h    |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_6_9_sm6375.h |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_7_0_sm8350.h |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_7_2_sc7280.h |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_8_0_sc8280xp.h   |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_8_1_sm8450.h |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_8_4_sa8775p.h    |  1 -
- .../gpu/drm/msm/disp/dpu1/catalog/dpu_9_0_sm8550.h |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_9_1_sar2130p.h   |  1 -
- .../drm/msm/disp/dpu1/catalog/dpu_9_2_x1e80100.h   |  1 -
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c           | 98 +++++++++++++++++++---
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h     |  9 +-
- drivers/gpu/drm/msm/disp/dpu1/dpu_writeback.c      |  9 +-
- 37 files changed, 95 insertions(+), 55 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261008-lm_fixes_final-9b9a8d0d9835
-
-Best regards,
 -- 
-Mahadevan P <mahadevan.p@oss.qualcomm.com>
+2.34.1
 
