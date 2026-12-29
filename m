@@ -1,55 +1,159 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549727;
-	b=v0mSDvl+mDctUL1MYJCor2WkhuW5TCYt7kjFHGeMyVfa6ZwXEIW/38qfG6SpKMEgpZn+
-	 nbG9h+nO8scYtUSE6/8tzgBmAUeVNwBTCBt7EnvtJbbDKI8OvRHQMlZH35QdgN6kEvrp2
-	 Sncsw5z/3yqkzak/UL9Lrk4InZ/Q0puKP9o9KRjm2ePTPOMs4Fp3oB4IrINfCKkgYLCsU
-	 c12v+0yXyRhKyFbOeT7ivNWhmN1VIAx2Or/4IEZ6fChTece7izRqcdkBasGsG3Aqn61Fl
-	 bKQ4LvriIGt2XZwpdgwG1IWOBcoW2L15cnyZprMiqacPD7WfQTDQgBAwHWybQqQE4fw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549727;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=xRZAp/3aiW14A0ih7dIp0ltv8IVXIMGFQB4oztl1cTQ=;
-	b=N+5Rmt0rINoIUPjZHjiwnPNA8jCIEm03/owGQ181xjBKGEQK295kuaoL8xYNYNPKHGLB
-	 9KIEakPP2EPTMaMRZq+NfbtlguHPZhwyn0zdBmp3u1r/Z0CKnZH+UeY+kuJCWaHEhfHHH
-	 nmLRIH3QNb/Msb1Pn8NEIJOFz1ak6Abr4jiVgxyx0dFr3tTLGORl/LKjzCr8jEX1NXlQq
-	 p6C1Vlde+zotEgmGJRuh4v8QJccBy9yzCaLgb1ScFaJTNdvnQCDSEvcTeVwuISNxYsMdM
-	 D7OQvEKv6AS+ZZB12Ov8L1jk6N7cpvZR/0fetsWoLnFRPGEop0iVsCl7CT3sjwQQaVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keELmFcU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.87
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798549784;
+	b=FRNsYF4TL2xMLxztYprvCod1O4jY7DBdU3lF0u0Wvtia13imwAq4PTyJw2Da0TuWmEhX
+	 D9pmnm8bY51C3+Rvarjvt5ppY57Bx/4s8EjrObMDRtLGjQ81fXJc0pyzoQ8H2bN6tKiNc
+	 ZJjl1CPBb1hWuZkFOwWwKTc0S+WHm1JP215iGcqwn23ipEqBttCEzZX50PsjlFVTT2m/J
+	 /1pXntfny8PQZ3wr8Yu07InFJQHJlPSA/mkoUUXW060jeOz6Q+2sV8BLssGBuA9tjynlI
+	 6vUS3qcHVtJw9lV2D4z0p4JYukg98bPBAGYYGh2r87Hwk0NPGTlDqoS/Ra65vDCiWIw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549784;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Ah6SKnphpwlZrVXpUjbweq69WzyxxgqopTNtA2aR3BM=;
+	b=dejQCqPCmEkMXnoL/uPbqqVebJ7mdFLJIephrJ+/3YR8SSAiJtILgJaIafwn0+r7v7bo
+	 PuMrGse7YNeU1aTErR5o7qJo+gZukYg6+YGJqJ/OsPdOwi7P3VUlhbjq09Zgpg6jKvKvm
+	 aJFcSmuln5LfkVF3BivKiYidy5tfzM8gVDMeVXWVC2tzEFsN1j5g47zcXGAdizcZyrlh+
+	 4/ipqK33CKozJBsQ88R3n1hdTvtLcYECDbrMrpi05+Uuo+Uo6fSKV4hybY3DoL0z+9DSe
+	 UKqrCh96rw6dPHIUiK7RqY41xdavsSYCVDH06KNMhIRJEkdcBGWFikrQfYUA1Bwg5oQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=VbjLMBOU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.87
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazolkn19013087.outbound.protection.outlook.com [52.103.33.87])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD95606A31F;
-	Tue, 29 Dec 2026 13:08:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D877E606A31F;
+	Tue, 29 Dec 2026 13:09:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D877E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=keELmFcU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 612D01F000D9;
-	Tue, 29 Dec 2026 13:08:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798549726;
-	bh=xRZAp/3aiW14A0ih7dIp0ltv8IVXIMGFQB4oztl1cTQ=;
-	h=Date:From:To:Cc:Subject;
-	b=keELmFcU8rIXVnzQiEaa1Kp0Mscwg20i9QGv6E0XETsylwDfoVSe182igpSnItMVE
-	 HQsXCvlOiiZtiOm7hyL6nMzCzGQU8XCniQgNBwaeI7RaERTU8sLDwBxdpks9lHP+A3
-	 ONHn1GEqHs3XZ9kAunMrRww9vS1Mim+Rzz82iuP+IA1/XqwudiTAmEoeeR5AnTqVMV
-	 Uh7LMGLVoBbsbB2Q9XEA0v+4WoVvPCWOO4jt4Mh+oPZlWrCcqQiFCkkC4Gz5bBkU78
-	 shHDwERQRMzZ7WRWEMXogAlgYUwb7KvnYN6equJ/TguTwYfzQ4Jh6jVPhgY/ZQVtnm
-	 Jkt4e1p3SQv2w==
-Date: Tue, 29 Dec 2026 13:08:38 +0000
-From: Mark Brown <broonie@kernel.org>
-To: David Sterba <dsterba@suse.cz>
-Cc: David Sterba <dsterba@suse.com>, Dongjiang Zhu <zhudongjiang@fygo.io>,
-	Filipe Manana <fdmanana@suse.com>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Miroslav Cimerman <mc@raidlab.org>, Qu Wenruo <wqu@suse.com>
-Subject: linux-next: manual merge of the btrfs tree with the origin tree
-Message-ID: <azOw1gw8QS-dGXA3@sirena.org.uk>
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=VbjLMBOU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LrSaLDhkAScwct45M+xorYygKSIuTRrEATDAZ0ACzLD6czm+fkQpX++U6rvIeNwLiZ4594ptxjT592kkz7p5zC6/NDuK65OnOQ79SPsmaK2b3Oy1GIuwDXlOZytDc6yJAumta7I7BH4apEFdDZv9jhqCIGEMMTORLLY3uYnf1CbCppq9XuyBCKS7xRV25j3AnALoHpgMMAykYn7ZTToMLW5rUzmqM5czmWovWQvUmQ2DIHiGf4TLt+gIqWbFMUcqLYuKqNde2VdNjSxPMfLaF4KaYvhOSWaYTlfdtWbZZPy86cjJpxerb9RGmir0Nz9CDISp8qGVhT8DIz1RCw9kDg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Ah6SKnphpwlZrVXpUjbweq69WzyxxgqopTNtA2aR3BM=;
+ b=r53Ec1DCg+i90OcBcYemKcUu+ipq1erpJJttZIJuiQdSfpbRGXnp9e1aobcRf3LqaLrmmwoLCwR5FbitIfV6jCjeegqcmkETc36BxDai7CnMNrpKFsiQDvqYs4GOybFtuMwEbFbiTvGtKMC1MBtXijLAlGRrZIwnr6/E/pHXJii9ZCJaR1IM1/GTiD6yFe5pDd0Rg1svXcVbLG3fPu0ctFcJ83Rl6LtJXyw8aePKm+qXORdYl5dRLRDhtHI6ViQKhdFqt6QMcBe0AGE3OaXIYfwHJy8QBoKwLnli+Z0qmqyYxGJdgsi93nylRBDnC+UmPAx2CMjXm/fXzCJ3aD3iqA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Ah6SKnphpwlZrVXpUjbweq69WzyxxgqopTNtA2aR3BM=;
+ b=VbjLMBOUetpq+I2ookH29T5V2qfm0LxNVfEJ7E+PltZRDhqOI8TVwltzuBdQHk1ZuB7VTKEKmdy3mr3fmYOzqsf99bK/EruENl6BkecEgsvmRnATZDeqoGSlRN/75oDcek+/RjCy71JV6jfzaF1nkVT0tfKi1HMVbDRQJCgUP1ja9g2qtcSTcb0UmxavDyNVrzTPNjkwfxWcbfUQL30wPSw6agyGVb32hyOWqoQIWHZ4Zwnf+qgRO7738MejAKE5/z1ZU0VOL9Va40pq4DFhlGCTJnrXkWQ3OeFluA8s1gqX7XInOpdnG4Iytelc8hSz5F0VuGjW/h+oEJN8kHjz7g==
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
+ by AM0P194MB2886.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 29 Dec 2026
+ 13:09:40 +0000
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
+ 13:09:40 +0000
+From: James Sawyer <jamessawyer@outlook.com>
+To: Jiayuan Chen <jiayuan.chen@linux.dev>
+CC: Eric Dumazet <edumazet@kernel.org>, David Laight
+	<david.laight.linux@gmail.com>, Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
+	<davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
+ since d59fc95be9d0
+Thread-Topic: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
+ since d59fc95be9d0
+Thread-Index: AQHdlSaSa3mOkk6MYE2c2/hiRZXqmLdyajoAgAGXMlI=
+Date: Tue, 29 Dec 2026 13:09:39 +0000
+Message-ID:
+ <DU4P194MB297149FB0FE208B0C336FF15A721A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+References:
+ <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+ <66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
+In-Reply-To: <66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: DU4P194MB2971:EE_|AM0P194MB2886:EE_
+x-ms-publictraffictype: Email
+client-request-id: 7a25ccfa-5a70-452a-8365-c1df7c047ff5
+request-id: 996a4234-295e-4bed-87e6-08df65acff31
+x-ms-office365-filtering-correlation-id: 996a4234-295e-4bed-87e6-08df65acff31
+x-ms-exchange-slblob-mailprops:
+ WaIXnCbdHrO+2YmbT5jW+WUSUt4IT5vRJatrt84kiLyqhabK2jjniC5AMxf+Qe3tyRNam/+W7IITqAtxBKuXNH5xzb7O7X81Tb+V/t7BZq0EuDhkvWD7/ErNAncSROUVyuE9ODsjz0pfQb1140MG9I3OZRVy1PkEDapKniIZVnu9OQ0jcndMkJm/bPl1JqE89oLdv76oMTeQpZ0nINJdWKh8wUVm7TZK1N2PMpujQKe4n0FuDV/L9JoFKc47XRYSjhTJhvKwa4OFcda20uGR/7qCpZsjb44J8FlYzFeTk1jdDwB/BzoQES53HRYUWA3WVdxCo7tfASSDU0v6EtMFuvaqvcG3MNWPReFNK6p3z21bcUkSkGHTczQOpwA+O2xpNeylav1XHGOaeIx+mjlkyxKCcOkT8GVhMO/v5+dzXnm7NWBhd51uTH9nU/HA9+DZJXPbzaLpC82HpvRuNmTE3K4fT+1hWHndZFNKrlOe7/GkQWbmV0cnBJZS7/QGSXbkNCubaGq+8oKJT0akhx2xLJzt/W09IyQ3liBCnvbb5Eah1Jwc11hrkY0sEcTMn5qKK6py1a8b43F16PIvOxlLacf+OhPyEX3tWl3G1KHE3/06fUr1/OQZfoeexg588XbZBNfNGtFz6xkDi0SWnEiuwnoiNQVfrYEl2IZO33paegx5B0zIHGABvxwyazyos1siq59rMIPaUqqipB5IrdVrhfc31R4ueozdhWqZCHRtyBBfaxLux3dhUeHqRr9Ahj1NRp9C5rKZpnQ=
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|25010399006|37011999003|12121999013|55001999006|261223233016899003|24021099003|22091999003|24121999003|25031999004|51005399006|38102599003|15080799012|19110799012|8060799015|31061999003|8062599012|440099028|3412199025|102099032|40105399003;
+x-microsoft-antispam-message-info:
+ =?us-ascii?Q?Tb+jNsDNapotvAfnXxF6U+XjHwDeklEdLxAVg5q+Q/gk/e+AsH9vG2CIZp1e?=
+ =?us-ascii?Q?+kAYWkZGi2LV1MlEM7pKYIl+Mo2ci4d0oZ+RCjOK3aed/ylwcg7MdpNMjLyj?=
+ =?us-ascii?Q?UtuAKB4F7uBfBvzcGO3yzIysdkAHV0LLv8W0d/o6f2ui4FUS0BOeIds33qRV?=
+ =?us-ascii?Q?XrfohQ6fkU2GbnTJIQwJThe5AHqivO7TtpJNK3bKiOH/VsswLLKUWEHSqBPz?=
+ =?us-ascii?Q?6t9dhjtHRhq1EyZKW/WSUada3vAXbVyEIa87KRXZhXcKm1mtT5YoWHoNUI4/?=
+ =?us-ascii?Q?ns95Gd4uIllvhZBSMZ4NOujd1OpyVR+hLxXPvrDfggHrokQwSgz/Ya9b8wlg?=
+ =?us-ascii?Q?4Jgp4kdmWc46uq9xqMBNW0pklf3qnrgBYO/Ob+knoO0NXEQm9nvXsSVR4DP/?=
+ =?us-ascii?Q?FWu6DYNHCv3QsqTe+cFtduczZogmOiMiRXenL0H8S0E+Faa7jVu37XtP0Tfz?=
+ =?us-ascii?Q?MEHpgthk8Th8QzEyaOLFrvSilrj6FfiAsWtIBYxl25zJ2/umPDKHiCOL9z2Z?=
+ =?us-ascii?Q?5/qOWfGShta2s8gpHXKyzd5dtnWkqKpUGEI//PUFGMEyg9eVpCOojnd2qj4x?=
+ =?us-ascii?Q?x1nqZbv8PNdHWy/qwJZ++Z9Fqw82iiyC7Vn5os0eUdYdc07lqpZxOn+/xOU3?=
+ =?us-ascii?Q?/mcYJaAZ3tXFUh2mKNmGlxqiHG1JVoNyV3JcSBwRtoXE0PJnLt+NXY8L8NSx?=
+ =?us-ascii?Q?MfsXEqViWAWu9YrW+v39RNhVoLTOI4u1aaIo9V2TPYuzLm1lbkYd1PYU0Y8L?=
+ =?us-ascii?Q?pWBq9UsggAGwvGU5SIcR1/PeqIv+onfao8xBXGliJZLxMXf8HKxyld+D5p24?=
+ =?us-ascii?Q?ZWE/s1frvkX62TC2sfr+2Gf8VK/lTL8XVpG9nka2rPyL43KhJjvoh3pak4ff?=
+ =?us-ascii?Q?mZ78+9l5xU2Y6tMoOsUxhwvpLbOXIUvwCN8wAf3+rJnV7ekIgVK0+hRNHXs4?=
+ =?us-ascii?Q?m5tccGTh+RTMTLnch9sBovDuy787+5Yxh/TpJCmo6gZPZcH99QTyfR/MoCIr?=
+ =?us-ascii?Q?Wds5VZvJVxlV1/DckZn7eO/L4mLEry0eZhCUbl/k1+x0hrLlRMym2hMOKYUd?=
+ =?us-ascii?Q?IKUgr2me+jODWHyCdmSIVHmCrwslway1NpOECPTBuzAeMSI0BXIvYUt/0CKN?=
+ =?us-ascii?Q?lpi53H9ZvQRXLlHEw0iLLoX4UT7cu3uLQw=3D=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?us-ascii?Q?mXIvCg2ov2wWA0OeBIFxB+0J3E+QN+pOogsBYjQTFnBFG5vFMpKZEMpg0ZlR?=
+ =?us-ascii?Q?RzRaSv0k7H8bvKiIBvKe+p58XtqlUbFQdCNaPmn8BCH+574SHa7tnnH3GHgq?=
+ =?us-ascii?Q?UZxKqKlWUxMnHwAJ20U3cdxtcc3uPrZucFFaSJRx9hVOTai9c+yleYnSXQaW?=
+ =?us-ascii?Q?BpbVVcks+ifGiAeOuGujj7u+zSDzCxjZAhEE10BYtnVtJwDozb9fu/F14FO0?=
+ =?us-ascii?Q?5IZRGreVVIY6rw6BymM8CDqTzfEm3OuCncS2pSde8bH68Gz+qSBPddOy4kiu?=
+ =?us-ascii?Q?X8U3/bD2V8VlhEdguVbb8TMEjEfSqIV9FJzECFSnnyZC3ZLEc9wuyZGXP5MY?=
+ =?us-ascii?Q?1EaRdxoKMaRru0f9OXSyrQsFfkeXjSnszKhIpoYPMEH9bjwsJ5H34y+vJc0M?=
+ =?us-ascii?Q?jB1h5quduYNySPXUlDwHYjMcMSvBhgYy1wCQQlsz3dLVm8kM/sRXIiXAoaXH?=
+ =?us-ascii?Q?0YuvrS5VujrHlQRnaD/gs0W2JUM3wdYk0lZIBAadnHxtlDT30LfeD5KD0XRS?=
+ =?us-ascii?Q?L2DzP+wvKikev65CpVEsbh408Fdp8UDLiH6BT6u90WbZEwHhsQCnkeMo25Hs?=
+ =?us-ascii?Q?2JfIbeFARvQr+7bieZJsc+0+tW3NHN0+K/OHLbDj2HfjxDt5MsbHT47VbwVd?=
+ =?us-ascii?Q?097+jbt7pxhyk2yWw1MQLP+Eh8RlckCnXkbP9k2YG/pW35QrKUH30Qh8xIyN?=
+ =?us-ascii?Q?lz9BCfKCiLx2xK+wOk/dgYR8cauK0KHhvM1JeyPlQBww7GfM9N7nWe/OMXde?=
+ =?us-ascii?Q?m4IWi6y+vyUjU/9nuRXLlY0fwR/3y33+/J49rdl5mPHKqojZN6/HUgEunGnF?=
+ =?us-ascii?Q?s/SlHqbF+ydbSo6hp9uBbHbmlMCdDAvMbs42piMp6v0f7NVDE7TyksnzwyNY?=
+ =?us-ascii?Q?Xx62t6qZPGVgXMSTGD9XMh9oMxinCfDhdG4jGUsR/WdRwXS6tkp6TJKlWWg0?=
+ =?us-ascii?Q?K4YvdzcH34qBFvzL2qqI26xXqukMj6vSLtioOCLGUOMRxcvw9n/9k6nEjvFQ?=
+ =?us-ascii?Q?9/1RmIt99MFFVu+GB2ReVSa3DNwAVVHkAJaUEoHVxuCKJcSZlN1Wu1vOgiGD?=
+ =?us-ascii?Q?FbAuhZqLEaJNFkJVSo0USTqmHgr2FQ5D2ou2o9zZj1sJiM4etkkmEL65LpXO?=
+ =?us-ascii?Q?b5u/i1RnsENka5Kcg6pHn7z6G2hWK6EhaMqQbBhHVaQ8o0X+2hN4I4l5e5MZ?=
+ =?us-ascii?Q?kWFs1bYlI/6QpY2Sxf9veODWOjfh478RDR9rBMFQy3XKjsQIA2GZVc/peZ2C?=
+ =?us-ascii?Q?LZormBiSkJo1quhaojnSIf/xUTklwo/rCKcRDnH/rpa0nOhBBIYOVPlm89Yq?=
+ =?us-ascii?Q?GljNGbwC/oFrd9h+R2qI4UX21FQY+neAzF6wi5R8fmGOo7w+vYJhtzgwO8ss?=
+ =?us-ascii?Q?uPUfRwoaHFq2UYp9Vxtrii3Jpeyv?=
+Content-Type: text/plain; charset="us-ascii"
+Content-ID: <C8D4393D80CFAD4F82DCADA86E07CA6F@EURP194.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,147 +163,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="fuwTn0rsR0Foz/7s"
-Content-Disposition: inline
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 996a4234-295e-4bed-87e6-08df65acff31
+X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 13:09:39.9470
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0P194MB2886
 
+Hi Jiayuan,
 
---fuwTn0rsR0Foz/7s
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Mon, 28 Dec 2026 20:52:16 +0800, Jiayuan Chen wrote:
+> possible solution is that we ignore one mss in inq.
+[...]
+> +       inq -=3D min_t(int, inq, inet_csk(sk)->icsk_ack.rcv_mss);
 
-Hi all,
+Thanks, this fixes it in my test. Mainline a79543c10b20 with and
+without your change, arm64 guest, loopback, default tcp_rmem, 12 runs
+each over three boots. Median Gbit/s and median final sk_rcvbuf:
 
-Today's linux-next merge of the btrfs tree got a conflict in:
+  read size                    mainline       patched
+  1K                           41.2   128K    49.6   846K
+  4K                           72.3   128K   112.6  1504K
+  16K                         183.3  1562K   179.8  2363K
+  64K                         192.3  2082K   210.9  2213K
+  4K, heavy work per read       9.4   128K     9.6   505K
 
-  fs/btrfs/zoned.c
+With 4K reads the reader goes from 74% to 100% busy and almost stops
+sleeping. The result is close to what mainline gives with tcp_rmem[1] =3D
+1 MB (114.2). The runs were noisy, so I would not read anything into
+the 16K and 64K differences. There were no warnings.
 
-between commits:
+The last row is the cost: when the application really is the
+bottleneck, sk_rcvbuf still grows to about four times the size, for no
+real gain. I can't say whether that matters.
 
-  62217e5ea876d ("btrfs: zoned: keep active zones for a metadata block-grou=
-p switch")
-  8b773f7853cb0 ("btrfs: zoned: fix double zone finish scheduling detection=
- after zone reset")
-  75f0c405a4622 ("btrfs: zoned: serialize zone finishing per block group")
-  4f07b5c0da3e5 ("btrfs: zoned: remove obsolete non-data block group activa=
-tion helper")
-  45677fbe80a65 ("btrfs: zoned: don't wait for a zone finish after a filesy=
-stem error")
-  30d4f4ddeccff ("btrfs: zoned: allocate a new block-group per file")
-  8c307ad573931 ("btrfs: zoned: tolerate a failed zone finish on a full blo=
-ck group")
-  987cbb451af10 ("btrfs: zoned: do not fail an ordered extent on a zone fin=
-ish error")
-  a4d79b91a059d ("btrfs: remove fs_info argument from btrfs_add_bg_to_space=
-_info()")
-  3bc0eda3da90f ("btrfs: convert zoned.c to use map->stripe_len")
-  e4581e2ec636f ("btrfs: add a new 'stripe_len' parameter to btrfs_stripe_n=
-r_to_offset()")
-  e595d77ef1be9 ("btrfs: zoned: fix possible race for reserved_active_zones=
-")
+It seems to need rcv_mss to be the full loopback MSS. I replayed the
+new check on 12500 decisions I had traced on unpatched mainline: with
+rcv_mss =3D 65483 it allows growth in 2887 of them, with 47488 in 3.
 
-=66rom the origin tree and commits:
+I have not tested the change on x86, over veth or on a real NIC.
 
-  1032d31b0daad ("btrfs: zoned: serialize zone finishing per block group")
-  1182e44e8eb52 ("btrfs: zoned: remove obsolete non-data block group activa=
-tion helper")
-  a1629a5ca594c ("btrfs: zoned: don't wait for a zone finish after a filesy=
-stem error")
-  602788c9289ba ("btrfs: zoned: allocate a new block-group per file")
-  67fd862513baf ("btrfs: zoned: tolerate a failed zone finish on a full blo=
-ck group")
-  a08588c6f875f ("btrfs: zoned: do not fail an ordered extent on a zone fin=
-ish error")
-  ef05aa000c186 ("btrfs: zoned: fix possible race for reserved_active_zones=
-")
-  b677c000fee20 ("btrfs: remove fs_info argument from btrfs_add_bg_to_space=
-_info()")
-  331c34df92e6f ("btrfs: convert zoned.c to use map->stripe_len")
-  18fb56b501063 ("btrfs: add a new 'stripe_len' parameter to btrfs_stripe_n=
-r_to_offset()")
+I used an AI assistant (Claude) for the testing, the analysis and this
+mail.
 
-=66rom the btrfs tree.
-
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
-
-diff --combined fs/btrfs/zoned.c
-index 3703450f92276,d2c89fa12da92..0000000000000
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@@ -2790,32 -2790,22 +2790,32 @@@ bool btrfs_can_spare_active_zone(struc
-  {
-  	struct btrfs_device *device;
-  	const int needed =3D (flags & BTRFS_BLOCK_GROUP_DUP) ? 2 : 1;
- +	int meta_switch;
- +	unsigned int seq;
-  	bool ret =3D false;
- =20
-  	if (test_bit(BTRFS_FS_NEED_ZONE_FINISH, &fs_info->flags))
-  		return false;
- =20
- +	/* Keep enough zones to switch to a new metadata block-group. */
- +	do {
- +		seq =3D read_seqbegin(&fs_info->profiles_lock);
- +		meta_switch =3D (fs_info->avail_metadata_alloc_bits &
- +			       BTRFS_BLOCK_GROUP_DUP) ? 2 : 1;
- +	} while (read_seqretry(&fs_info->profiles_lock, seq));
- +
-  	rcu_read_lock();
-  	list_for_each_entry_rcu(device, &fs_info->fs_devices->devices, dev_list)=
- {
-  		struct btrfs_zoned_device_info *zinfo =3D device->zone_info;
- +		int reserved;
- =20
-  		if (!device->bdev || !zinfo || !zinfo->max_active_zones ||
-  		    !test_bit(BTRFS_DEV_STATE_WRITEABLE, &device->dev_state))
-  			continue;
- =20
- +		reserved =3D max(READ_ONCE(zinfo->reserved_active_zones), 0);
-  		if (atomic_read(&zinfo->active_zones_left) >=3D
- -		    READ_ONCE(zinfo->reserved_active_zones) + needed +
- -		    BTRFS_ZONED_GC_SPARE_ZONES) {
- +		    reserved + needed + meta_switch + BTRFS_ZONED_GC_SPARE_ZONES) {
-  			ret =3D true;
-  			break;
-  		}
-@@@ -2940,7 -2930,6 +2940,7 @@@ static void btrfs_zone_finish_endio_wor
- =20
-  	wait_on_extent_buffer_writeback(bg->last_eb);
-  	free_extent_buffer(bg->last_eb);
- +	bg->last_eb =3D NULL;
-  	ret =3D do_zone_finish(bg, true);
-  	if (ret)
-  		btrfs_handle_fs_error(bg->fs_info, ret,
-@@@ -2955,7 -2944,7 +2955,7 @@@ void btrfs_schedule_zone_finish_bg(stru
-  	    eb->start + eb->len * 2 <=3D bg->start + bg->zone_capacity)
-  		return;
- =20
- -	if (WARN_ON(bg->zone_finish_work.func =3D=3D btrfs_zone_finish_endio_wor=
-kfn)) {
- +	if (WARN_ON(bg->last_eb)) {
-  		btrfs_err(bg->fs_info, "double scheduling of bg %llu zone finishing",
-  			  bg->start);
-  		return;
-
---fuwTn0rsR0Foz/7s
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmszsNUACgkQJNaLcl1U
-h9Dfbwf+IrIj9mUnPsQr0zGXKVKEzc+eyG+SQhniYjI6M3b6MkQJ3iQTnx6d3b/6
-vJAxcJl28lqPfX2cHMtb4aP2vlYglxmQRJfwLCF6J6Hu1PzXYEshEeAgBMEKjiGu
-eJrxZ61Jb8BAPYhYVWoimdZJ6vXoB+IQB+JzfvBM04998JY0/YX1QM/TIlGkBbht
-6sfQFK9Yx+xjX0HD0jaZbiokZldbuysr2Nfq4yb0oo5E6jSchhTGdCPT0J7AWSgn
-5FkRSc/pbr65etAoOYjeFcSpgdQntmDDLSP3reZetmRBdV9cgB/grDEjM0ngP/hG
-imd1llH+TGQ7gtwNemABeNnE9+jQug==
-=u3HS
------END PGP SIGNATURE-----
-
---fuwTn0rsR0Foz/7s--
+Thanks,
+James
