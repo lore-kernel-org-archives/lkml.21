@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798543035;
-	b=t6DZ3g0mJnTrT9dYNX7CXayqdl6X85ix+RFKpo7XHVXp1n9zoa6dLcRRfnV8SI3CsTJc
-	 MubDMBlG35wD1M8gX7vb6/pMkJ3dmDJw0sZW314yPyCk5UtDjW2LcJjJ9IKs0BBQ78ZZN
-	 lLUBZ2Ko7aPzgOr24Wd2WmwYyQb/UwkWMye9snGNDfHGHHoaDW+8wweCDLFL09022iDL7
-	 PwBNdMYywkOBJ49AW7IErYe9AewsuUhGieKSxOtlgelPFtFvlDxZ5T1mslXqDKdKGthEk
-	 17KLRltib270GHK2/MPCFLJX0Ts8Bkdm/JN7lXgwpew6BF99eClOKT5xBxFQjuvCnrw==
+	t=1798543087;
+	b=T9FCSeIw8JBdlidKNXR5GQGL0RoB4coVqKsqAJpiWZ4JwX39A/wq9XDcL3KwNlIamyvm
+	 M8T2fwZXQ96sQEmdzTfU4HIle4sA3nco7p1ZAIbLe3+ZAnIg1R56JX7tQmKQvpvM/Gz6t
+	 DhvZdzvqyuAKE8JtkpmaMKVyQGAB5l5oaBRaSb0V/fg+Yu0ieVswLvadbGNtxdTkxnNc9
+	 GJAHQIFUu+Ww/cYDnpkW+CQGxYtWZg9/7Yl8LvGGTsgYJUYaeaNL2Ifl1BDDIj7n1b1YC
+	 xlIaaupSgBm1wwNrHu1hT6JvQuRyhHbM8PY/6ieqwZwzduRCJtx75CNVLSapH37VGbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543035;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=CNtWUxJ3OO6ciFJ9/HABe6YpYA7ilT1iXFmBNO0wMqc=;
-	b=powE/59pCgko7Vqw4FixydB7BC82P5A6IjBzHMNGqdxuzCDqonuLjZZTgnPSpzDNXnff
-	 NkDEUJGyZ7evfVGVq70Q0d6NfUhGGLGmtPgpTfKeqJvsY8dVBtSknWn75dyXEtBFXIYBV
-	 HaoW/5dxbYODVk86PaFN0t2U4XNbpaS1lrvjkFNKmD6fq5cl6MGJ+G/OnyddmBgmp2tNG
-	 DcDaAzZgPJcF5Pe0iGzC9hDkpUumqlJ/XXPVizCTG8Tqfo2p8jc2Dk4ZEq4VunIECKvGM
-	 vtLaXTqQq3aj2RbJbUkGzVSMDVQqqrHDiWljf37j+C0ztPG3DVFLZ1dWuqZMn3WUh6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543087;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4BLJO9Y7FhIChb89mcgCF7z/mpn+t6yqhYzU50fowco=;
+	b=AB1HdalasOSpvQ4beGz2smaSfJFyVPw6zkG0VQcAtFEA5PgbL3BUFnhjvu5AYW/qMTQo
+	 STSLZGeZoS073xipwI6GNGwq5XJTR3ZzhAQcULDdFD9U7cmJLjLUlUeusrkSXa7aBKKR3
+	 +gx1myA1Y7Ct/JeUe/oqcQwksa3CBNWmXPeZ4tTSC/pUBZYH8yedv3JHWBS6AKkp5ucwc
+	 C8pIGJVM7R1C/nsloxMyfnutbBgEkQn0vB/Y45AiVMg7jtvjd0nJBBkEsFW8LrxL/aptA
+	 nSa7OQKxaTTv+i2kYaO/oFZf2Tn8i5jDxD/yW2dpEZXk9wQfhHqUOt6p9nKA5dMQL7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Idyy87wV;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA6D606A31F;
-	Tue, 29 Dec 2026 11:17:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FA6D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Idyy87wV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798543035; x=1830079035;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=CNtWUxJ3OO6ciFJ9/HABe6YpYA7ilT1iXFmBNO0wMqc=;
-  b=Idyy87wVL8r4b8droSzayR+HuTgsNrmuSLmh+tWWt+cAcj1XNIJ6U3TD
-   6WpvAK0yIAxY7KUUOjl7Sxo/bIuF8tE45cussmyhZ/8AA+yqE+rUXOJwF
-   1w62iy+ErW2qJIX9FMloTj+9LeI9GlHtaCsZFZ4WCMDGuyPek+8eKezWC
-   PDhYHrQ5znSxTYHZgQordeCkqZC+nglL932MoP6B4bH2Tee4CILvI5/03
-   gCgZki1wLM90XOnO/BviK9OcaaiJSG11IE4p3NayhioC9aAwiVgUajgjk
-   FnuX9G3LuiW6sMyF72LnmYGhSK/cJrdx0CEekyUEBSnUTUj0E8XinPvIe
-   g==;
-X-CSE-ConnectionGUID: DydBCX4rQvyr4lur0zQhUQ==
-X-CSE-MsgGUID: qI+Tb96SRKibNNBrAhKm+A==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7360358"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7360358"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 03:17:14 -0800
-X-CSE-ConnectionGUID: fALSng+5SXy2NM8W1kjYlA==
-X-CSE-MsgGUID: lQaQHa9hSmq3kcUGoWVEHQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20770603"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.252])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 03:17:09 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Tue, 29 Dec 2026 13:17:05 +0200 (EET)
-To: "yangyang.8776" <yangyang.8776@picoheart.com>
-cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-    Jiri Slaby <jirislaby@kernel.org>, 
-    Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-    John Ogness <john.ogness@linutronix.de>, Petr Mladek <pmladek@suse.com>, 
-    Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
-    Hugo Villeneuve <hvilleneuve@dimonoff.com>, 
-    LKML <linux-kernel@vger.kernel.org>, 
-    linux-serial <linux-serial@vger.kernel.org>, yang.yicong@picoheart.com, 
-    geshijian@picoheart.com
-Subject: Re: [PATCH] serial: 8250: Clear and disable FIFO before clearing
- interrupts to avoid PSLVERR on reading empty RX FIFO
-In-Reply-To: <20261222120842.67051-1-yangyang.8776@picoheart.com>
-Message-ID: <e43592d0-1aec-b137-221a-880bb05aa21b@linux.intel.com>
-References: <20261222120842.67051-1-yangyang.8776@picoheart.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A6D606A31F;
+	Tue, 29 Dec 2026 11:18:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1A6D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id B50D6F61;
+	Tue, 29 Dec 2026 12:17:56 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 947B16047DFD; Tue, 29 Dec 2026 12:17:56 +0100 (CET)
+Date: Tue, 29 Dec 2026 12:17:56 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: "Mario Limonciello (AMD)" <superm1@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, westeri@kernel.org,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-pci@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] PCI/PME: Allow quirks to disable PME interrupts
+ while suspended
+Message-ID: <azOW5OYA3l3Qord1@wunner.de>
+References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
+ <20261228-amd-usb4-rp-no-msi-v3-2-d97ed5239f2a@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,65 +61,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-2-d97ed5239f2a@kernel.org>
 
-On Tue, 22 Dec 2026, yangyang.8776 wrote:
+On Mon, Dec 28, 2026 at 03:44:34PM -0600, Mario Limonciello (AMD) wrote:
+> Add a per-device no_d3_pme_irq flag to struct pci_dev and runtime PM
+> callbacks to pcie_pme_driver so PCI quirks can keep native PCIe PME
+> enabled while a Root Port is in D0 (preserving in-band PM_PME handling
+> from downstream devices) while disabling PMEIE and clearing
+> PCI_EXP_RTSTA_PME across runtime suspend and system suspend.
+[...]
+>  drivers/pci/pci-driver.c   |   8 +-
+>  drivers/pci/pci.c          |   2 +-
+>  drivers/pci/pci.h          |   1 +
+>  drivers/pci/pcie/pme.c     | 198 ++++++++++++++++++++++++++++++++++++++++-----
+>  drivers/pci/pcie/portdrv.c |   9 +++
+>  drivers/pci/pcie/portdrv.h |   3 +
+>  include/linux/pci.h        |   1 +
+>  7 files changed, 202 insertions(+), 20 deletions(-)
 
-> In serial8250_do_startup(), serial8250_initialize() writes LCR.
-> For DW UART, when the UART is busy, LCR writes can be silently dropped.
-> dw8250_check_lcr() retries the LCR write up to 1000 times until the UART
-> becomes idle. This retry path calls dw8250_force_idle() ->
-> serial8250_clear_and_reinit_fifos(), which programs FCR to 0x81 and
-> enables the UART FIFO early.
+192 additional LoC?  This looks extremely intrusive for a quirk.
+If you have the need to change registers on suspend and resume,
+you can always use a suspend_late / resume_early fixup.  Have you
+considered that as an alternative to adding another flag to struct
+pci_dev?
 
-What?!?
+Thanks,
 
-NAK for this. It's based on some older version,
-
-$ git grep force_idle drivers/tty/ | wc -l
-0
-$
-
-> The second serial8250_clear_interrupts() call within
-> serial8250_do_startup() then unconditionally reads RBR.
-> On DW UART with PSLVERR_RESP_EN=1, reading RBR while RX FIFO is empty
-> (LSR.DR = 0) triggers PSLVERR. This causes a RISC-V badaddr exception
-> and kernel panic.
-> 
-> Fix it by calling serial8250_clear_fifos() before clearing interrupts,
-> which disables the FIFO so empty RBR read will not trigger PSLVERR.
-> 
-> Fixes: aa05931abcfb ("serial: 8250: extract serial8250_clear_interrupts()")
-> Signed-off-by: yangyang.8776 <yangyang.8776@picoheart.com>
-
-Your Signed-off-by does not meet the requirements, please use your real 
-name (like you would be signing a contract or a document).
-
-> ---
->  drivers/tty/serial/8250/8250_port.c | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-> index 36b2b0a2c05c..df1097707adb 100644
-> --- a/drivers/tty/serial/8250/8250_port.c
-> +++ b/drivers/tty/serial/8250/8250_port.c
-> @@ -2382,10 +2382,14 @@ int serial8250_do_startup(struct uart_port *port)
->  	serial8250_initialize(port);
->  
->  	/*
-> +	 * Clear and disable FIFO before clearing interrupt registers.
-> +	 * This guarantees subsequent UART_RX reads happen with FIFO disabled,
-> +	 * preventing invalid read side-effects such as PSLVERR.
->  	 * Clear the interrupt registers again for luck, and clear the
->  	 * saved flags to avoid getting false values from polling
->  	 * routines or the previous session.
->  	 */
-> +	serial8250_clear_fifos(up);
->  	serial8250_clear_interrupts(port);
->  	up->lsr_saved_flags = 0;
->  	up->msr_saved_flags = 0;
-> 
-
--- 
- i.
-
+Lukas
