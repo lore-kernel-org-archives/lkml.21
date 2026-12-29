@@ -1,83 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798576210;
-	b=G1efAOstJyrPVojp9wDEETqU69jWFomQwen0AW5lINTV12BEDwu8Y4i5nzGpyRi3obg4
-	 tzJNDKpbc33p0iiQhJH485ia254zvK4EpuGBOP+0cQH5MBVhbM16+LvSB+ij7ZheeEMKw
-	 /KntKfh/1pznqNI+oGtnTY3MvkAf1/+XzlDYlyS0kCatVPORIOs4gq2VSMUO3vm0mWZ6Z
-	 03DBpExV4PGLE9Oo5OcuGb3Qohkd0BBiy2GAVx2HIr8HwsF/Uear/hD9nJsPi/BI+IOJu
-	 44Q30ZL6Tq7eh3GvZuHn1O0vyOA3I0dsv3r3C233S/MrZdpyiIFXvAE7lbKsYOMPOtA==
+	t=1798576331;
+	b=p7Bhx/T4AIG5d8E6gkdvMzi5nMNI9MvZFshbwH9HM/2IdqAM309m3kpECuvXRNVYy7Tr
+	 hfKJkf/HqxBNiyvcOSgNQDna2Kd1fbSOI6/65vDp2ih44tcTD7xbA3EPr6bWPFWmlnwqH
+	 m9h//P9Lv/35PrqjYbDQbk1gDXcs9CpHQjd6W++7tjvoMc1UEgECYs44wb3kDUayrDjU6
+	 xpWmgFOug/e7n0Z+XUFFHa0w4H96Z76qvOhYG2fOvRAG7mhi8tMT747Y9YyeJMVIp4VqO
+	 lFXM8KjC3SgimVLPifkIRDqUzaSe70wtHTeqPrsFkUlKRorHPi114q1CXTqSU8xvY2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798576210;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=L6YkmwVVQbiIKiTp4AaurMPrnMa/KFmcOWKPVcJTivg=;
-	b=TJZ/qJUQC/byaTyNnc2fguO1yr4RhzXLP6i2euZU4vA8LyJywUb9oxP/vBItY1ffiTdU
-	 u2hC1I1VZS9xiTSBM6z8W3LO6gxQ2G3tuVjUVbNUeQxSyK70DR554ekdJtyeo6SWT+ZOZ
-	 0O/BB4JTMYDyPC9/cUDYxhI4YhMuNIQYt4Bv7oLpeCBkZfDX3Df6PP+aqyOzZ8d5sAHMy
-	 uEVeVdqmEttKxLny//tzy2KlO6R0pnnJaUnLEYKcunN5y3mM6WrMlYTEUbDsC2051HwmI
-	 ocPUXpcH3+bEgsLWFnaUIeEofvWy7TwHybzhP8qHnlaxFLRD1Q1HrJv/ymUctnC+xOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798576331;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=BAfCrxxaVzFkYfOUIjZC1XPmYGxkZknqi5zR2Cb0JHU=;
+	b=IqNChYq+nb7SpieLfj431ov87W3AAeKY/C5ZvoV/mRxtWGhH+7etbD5e1nbp737yai12
+	 JPx8aieGR+chFZX72BIC+TL4wm1B+EPQSBASJHQUIBLBNKLFAEq6Ce1LUoJ5Db/1DVnMi
+	 euSmEyZNrOKyItgyNQJKVjmPmXfmG/I3I4leouQchPG5k7uAP90/sRpYb79HnESPQwSz4
+	 d16/fYq5W5OT7uofMq2MRZzX6TN3gqagZVvbjmhCe2M3E+SAqWqarJ3PzMWh17CerF8y9
+	 FpxpnDxVRB5L6/xAMquZRTMfgEKpyec/wwzh2OcfHqCKBpcul+BOjpBz2aaPapzVbvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RKG4HByo;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953D9606A335;
-	Tue, 29 Dec 2026 20:30:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 953D9606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ol4LvBbS;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id EFE7D606A31F;
+	Tue, 29 Dec 2026 20:32:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFE7D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RKG4HByo
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ol4LvBbS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798576209; x=1830112209;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=L6YkmwVVQbiIKiTp4AaurMPrnMa/KFmcOWKPVcJTivg=;
-  b=RKG4HByooPJUe+lj0R42yXRtlLaymUxk/gb7LuT+ncK/axljqQndJtNl
-   BQcAqPOgsMhpquZlnX/ra3D8NLa8DQ3KZ/LmzM8Ci373STwhs/iiDHXv1
-   5X5E3dMOjmj2x/PcMMXTJHalD2JR/1qzBM1B1HDUYSObBThl6h1MB2Eyd
-   3lrSHtcPsqeYorEIWwX6zXG9kKFQfQAyS3CzH35t/1/8ZDsWSqpC8gBAs
-   0y5yoMFVPfDnGxTDyC3XmaTf4stH2yIHcpISepIBu3dfBRe+jeyq6/9y9
-   4+4f/mDgXmJBEN+qmX0zyTsCB8w1R6+1pXkuUMLaZW1bcCXlLYRjX1Pk2
-   A==;
-X-CSE-ConnectionGUID: lME27sJVQo6wvDmm596nWQ==
-X-CSE-MsgGUID: 0B+58ziHS7io0qDI8/UFnQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7530140"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7530140"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 12:30:09 -0800
-X-CSE-ConnectionGUID: uidvzmGdR1WKd4yMOvVzZw==
-X-CSE-MsgGUID: s2tSsw8xQbCC6r5ZKHx+QQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="20517733"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 29 Dec 2026 12:30:06 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xidpc-000000004L5-15Yu;
-	Tue, 29 Dec 2026 20:30:04 +0000
-Date: Tue, 29 Dec 2026 21:29:31 +0100
-From: kernel test robot <lkp@intel.com>
-To: Mathesh Velayudan <123v.mathesh@gmail.com>, mchehab@kernel.org,
-	sakari.ailus@linux.intel.com, dan.scally@ideasonboard.com,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, git@apitzsch.eu,
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mathesh Velayudan <123v.mathesh@gmail.com>
-Subject: Re: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor
- driver
-Message-ID: <20261229212222.Wa7VeuS0-lkp@intel.com>
-References: <20261229091725.345469-6-123v.mathesh@gmail.com>
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=BAfCr
+	xxaVzFkYfOUIjZC1XPmYGxkZknqi5zR2Cb0JHU=; b=ol4LvBbSeoMkO6foaBtZz
+	RNls1DqtAUpfkTcJUwzvuGZlBrHSo+BCk/0JIYnOlEUI0AwraoFb+d3NGMF/djdE
+	W0daOQQhDZq7A/CS1QQOG4cO/qbLtH+rkYDAqQXve+YegjWV6NurSsh1DXevyxmb
+	ZPANY81GjVUiyDf5jbGOTk=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQDXW7e2GDRrHTdYAA--.5436S2;
+	Wed, 30 Dec 2026 04:31:51 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	Vlad Buslov <vladbu@nvidia.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] net_sched: gen_estimator: avoid stats lock deadlock when stopping old timer
+Date: Wed, 30 Dec 2026 04:31:48 +0800
+Message-ID: <20261229203148.96035-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,55 +63,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229091725.345469-6-123v.mathesh@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yAQGZQDXW7e2GDRrHTdYAA--.5436S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxurWkKw18KrW5ZrW5urykZrb_yoW5tF43pF
+	Wvk3W7tr18Zr1xtr48Ja4qvrWFqrs7Zr15Wr4kKwnI9F4rtw1avF1xKr4Y9F13uFs7XF17
+	Aw47t3sIka4UJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Sb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6F1l42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r
+	4UYxBIdaVFxhVjvjDU0xZFpf9x07b72NNUUUUU=
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQYQCWszurdG6gAAsn
 
-Hi Mathesh,
+gen_new_estimator() holds the caller-supplied lock with spin_lock_bh()
+while calling timer_delete_sync(&old->timer). When an existing rate
+estimator is replaced, such as via tcf_police_init() ->
+gen_replace_estimator() passing &police->tcf_lock, est_timer() may
+already be running on another CPU and waiting in est_fetch_counters()
+for the same spinlock (e->stats_lock). Waiting synchronously for
+old->timer under lock deadlocks.
 
-kernel test robot noticed the following build errors:
+Copy the previous estimator rates under old->seq using the seqcount
+reader loop, publish the new estimator pointer, and release lock before
+shutting down old->timer with timer_shutdown_sync() and freeing old via
+RCU. Using timer_shutdown_sync() matches gen_kill_estimator() and
+permanently disarms old->timer before kfree_rcu().
 
-[auto build test ERROR on robh/for-next]
-[also build test ERROR on linuxtv-media-pending/master linus/master v7.4 next-20261229]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+This potential deadlock was noted in an earlier public review comment on
+netdev and independently confirmed with a static concurrency/deadlock
+analysis tool and manual review of net/core/gen_estimator.c and
+net/sched/act_police.c. It has not been observed organically under
+production workloads; it was reproduced in a 5-vCPU SMP QEMU VM
+(CONFIG_PROVE_LOCKING=y) using an out-of-tree kernel test module with a
+kprobe delay on est_timer() while gen_replace_estimator() ran on another
+CPU, triggering a lockdep circular locking dependency warning between
+&ctx->tcf_lock (e->stats_lock) and &est->timer followed by a hang.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Mathesh-Velayudan/media-i2c-dw9719-Add-support-for-DW9800W/20261229-144719
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git for-next
-patch link:    https://lore.kernel.org/r/20261229091725.345469-6-123v.mathesh%40gmail.com
-patch subject: [PATCH 6/6] media: i2c: ov13358: Add OmniVision OV13358 sensor driver
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261229/20261229212222.Wa7VeuS0-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229212222.Wa7VeuS0-lkp@intel.com/reproduce)
+Tested with W=1 and sparse (C=1) builds, checkpatch.pl --strict, and
+5-vCPU SMP QEMU (CONFIG_PROVE_LOCKING=y) concurrency regression runs via
+the kernel test module verifying both concurrent replacement without
+deadlock or lockdep warnings and pre/post-replacement avbps/avpps value
+preservation (tc kselftests were not run in this minimal initramfs VM).
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229212222.Wa7VeuS0-lkp@intel.com/
+Link: https://lore.kernel.org/r/179161061024.434549.7317813587026825277@kernel.org
+Fixes: 51a9f5ae6539 ("net: core: protect rate estimator statistics pointer with lock")
+Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+---
+ net/core/gen_estimator.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-All errors (new ones prefixed by >>):
-
->> drivers/media/i2c/ov13358.c:2746:20: error: initialization of 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' from incompatible pointer type 'int (*)(struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' [-Wincompatible-pointer-types]
-    2746 |         .set_fmt = ov13358_set_pad_format,
-         |                    ^~~~~~~~~~~~~~~~~~~~~~
-   drivers/media/i2c/ov13358.c:2746:20: note: (near initialization for 'ov13358_pad_ops.set_fmt')
-   drivers/media/i2c/ov13358.c:2505:12: note: 'ov13358_set_pad_format' declared here
-    2505 | static int ov13358_set_pad_format(struct v4l2_subdev *sd,
-         |            ^~~~~~~~~~~~~~~~~~~~~~
-
-
-vim +2746 drivers/media/i2c/ov13358.c
-
-  2742	
-  2743	static const struct v4l2_subdev_pad_ops ov13358_pad_ops = {
-  2744		.enum_mbus_code = ov13358_enum_mbus_code,
-  2745		.get_fmt = ov13358_get_pad_format,
-> 2746		.set_fmt = ov13358_set_pad_format,
-  2747		.enum_frame_size = ov13358_enum_frame_size,
-  2748	};
-  2749	
-
+diff --git a/net/core/gen_estimator.c b/net/core/gen_estimator.c
+index c34e58c6c3e6..1c4700c4da0a 100644
+--- a/net/core/gen_estimator.c
++++ b/net/core/gen_estimator.c
+@@ -139,6 +139,7 @@ int gen_new_estimator(struct gnet_stats_basic_sync *bstats,
+ 	struct gnet_estimator *parm = nla_data(opt);
+ 	struct net_rate_estimator *old, *est;
+ 	struct gnet_stats_basic_sync b;
++	unsigned int seq;
+ 	int intvl_log;
+ 
+ 	if (nla_len(opt) < sizeof(*parm))
+@@ -179,9 +180,11 @@ int gen_new_estimator(struct gnet_stats_basic_sync *bstats,
+ 		spin_lock_bh(lock);
+ 	old = rcu_dereference_protected(*rate_est, 1);
+ 	if (old) {
+-		timer_delete_sync(&old->timer);
+-		est->avbps = old->avbps;
+-		est->avpps = old->avpps;
++		do {
++			seq = read_seqcount_begin(&old->seq);
++			est->avbps = old->avbps;
++			est->avpps = old->avpps;
++		} while (read_seqcount_retry(&old->seq, seq));
+ 	}
+ 
+ 	est->next_jiffies = jiffies + ((HZ/4) << intvl_log);
+@@ -191,8 +194,10 @@ int gen_new_estimator(struct gnet_stats_basic_sync *bstats,
+ 	rcu_assign_pointer(*rate_est, est);
+ 	if (lock)
+ 		spin_unlock_bh(lock);
+-	if (old)
++	if (old) {
++		timer_shutdown_sync(&old->timer);
+ 		kfree_rcu(old, rcu);
++	}
+ 	return 0;
+ }
+ EXPORT_SYMBOL(gen_new_estimator);
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.25.1
+
