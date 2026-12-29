@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798530283;
-	b=KPZjqzLO3d+d4Spj7IvpLb9nHkacQ43zomEa1dWMG7PNjS9uxryP0/rk/jHxHuFu92Oh
-	 0FnhRKw3Zow+7VFNPZk8iRs3W8Qe+OpLiTIYxujAwAZfZ0upB59U9218gGT66xe1iYxOK
-	 yfprGLN1GRBtlIy5+Q0FFB8z76D6MNU7zVt4Mc1TZtDzG1ifwJqlgGl55uRHtj2OWMy2n
-	 IVAHsLdXiNIxpYPKlQattTMiJBXks/hTYREjgUBpJu5oLVN97kuR6ltJFBMmV/aSuOCvj
-	 2awAAY/Q1chRDhJVDuj8U/Ju32dxPJ5vxGA/FSmSbqX8VFeLMb1WcmXJ9M/aDaNs6xg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798530283;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mK0RFGjczSD9HsK0Zn7IG5ed4l4oFKWhVtFephRhVBY=;
-	b=NhsCbEuFq9D4iCgoRb2QAV15dsHzrMu4oWKVgYSctZ3evCfw5yCjz4epNedscN4zVECw
-	 qwR5u4DKiBeGaBHskBVNMx/TCKv3VIPgqvO6rjx37P8ezmCIH0k9umPTzX8bzcaMHxOiY
-	 gdTegM+4+reLb/YfqACmMgsAyCwK0ixX1HiHJ8UJt0XRzqmmlRIrl6A20XNvk2jYPK6FI
-	 Tea7t0ffFcfA97R3SHbZESx6P0axOJO+x4XJQi9vulSCV0DYxZjd4JZs28U3i17H7Bl2l
-	 V+vdP9PAIKaR5C/zpE8jVxbh2n2m8nxnTY8AtpynezS8qQxJqJVuz1DzTBZQgW4jkeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=MOKCTagT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.24
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011024.outbound.protection.outlook.com [52.101.70.24])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798530465;
+	b=mi3uND+ddHCsCTb2QF6VOqkX/C4Ovl8NSIu3Xyk8HQIu7QE7C3dT8aSZrIHzUrLNaSn9
+	 twg+jSIRdU7pfIIKrswQetOTU0eji/fxLdlu6SoR3QspaUl2k0iFVIn7tnf2duSG+z+bw
+	 qFAQ6vj9spNTZKPDT7ZHyPKK0/e8r6RFfJQorKMEGPIovDNI3EyYgxJSzOcDx4PBXz8EG
+	 d6jt0B9lvULlHCp/f8MvZLOSS3p87XtaEUdorHUR0owtthn5NysCmHSnvg18gSxH5knNi
+	 GEuC1JLJ0ff6cuRwiNewUJSfilha7kxic+SH+ojnwwyTDCye3WIksPoryaVqnXNGrxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798530465;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type;
+	bh=zfbYBFSy0jTymYl3XKbe8VRblqdzS8R3UWBtQ5IU+2o=;
+	b=g+P91VWOhTZdAuTYyEo8K5bs4e3GNmwJ5FGk+ilGmYDHTeAdI9e6QDXzDtuvngI0Mzn8
+	 7tInQrQtIP3Ten1T06jPMqeUT1EAhM2IPjVT1eyFQdblK9J+YJRr/g3FHccOMHMU6W8UK
+	 FmoRc3o1AQE8A/9Yu1DpURxPw1If6E2NUNjPOOzgPYQjSKVRvFU6A4/YZyVYi0xK17HMs
+	 pat4ZnBRA1F/b/6jvUlaQDRj5riJboTHiaJWIjARS+ORSgiYidc97cHF12O3kbTz3ZNs6
+	 7RWK/PCnGlMQ4GD6NpybdV8owqdGKDX2b/giaPRxBZXkjUg5wZJq29PO5dD3e+aidfQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=ZSaTBlOn;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96961606A696;
-	Tue, 29 Dec 2026 07:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96961606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09421606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:47:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09421606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=MOKCTagT
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aMEa5OCeQO8VR4igDVF5EwnvblQQN8nV3Ym0fTcXUFQrkUioKeFZYBMyL/VBzCLhJQEH92G3DAphbw8f2/LVKBM1pZBxVWglOSYv9tUZicI+y4Aq3QJo7O/RCTKrdm1UgecixGfbrw1uLgrvAHcROYkwH5rlR44VsF4S1tbssQjVpCJqL7PTaCbeAzR5lxcPvgHzVIORR1knR6gUqkGOD9j8wqoeohJulO600BrhP3Et3qLt+rEBu5VGtnIRxnv361L4JcDOfMf8bOOcdBXPJe/M2bdjhV63/lPWf3ZySaPGQM9h4vWGPA5VbP4z18i0H5SvCcpqeoOkft8KsnSx1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mK0RFGjczSD9HsK0Zn7IG5ed4l4oFKWhVtFephRhVBY=;
- b=pT8+YW8Fc1r2t0jIct4BhJPDRvKONzG62tGE043JCeGCNoRrlcj5HczwcKiNQu2MmsCMDD8M81wA8RTYMco5QKgenbKc8TCmkJ/k6206Sten9vCTkhODjTbEOGBTkWhZjg2PcqR5qy+Pqftw4qYAE42fa7fYRdOvN5IywgeofbsFezNdi12GVCR507/JsC4aG1wGFN4uz5z3ro3Af3whmFf556JwZDLhU+tsQCG8Z22TDOVyqoQK1Dq6BJTXb0PWvGfqDLekq7Dqixza9k5gm7ej2tbrBH7tNOu3pzhPqttrdynq5I8h8fz5fzdnZe7b0H3CTKdCQSalgViIHkLg4A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mK0RFGjczSD9HsK0Zn7IG5ed4l4oFKWhVtFephRhVBY=;
- b=MOKCTagT3Pt6Spjud5wZd7IcZv16I0OEEO/nHV/1j3MiEug5ikG9YpfxJCU/AetICk8Q0XVGdcg0GDJY0LP/UBBuRtYdhqiVsX0G0c2iS5KaWuI3m8AMdricqPZ/v/NAs7IYpW1CQVSv2HOu5HxDthOFdHojQzezh0HIyjiRnbG4MuVvF+cyWhCHhNMQKdTjPdk9qG4QhasuP2keH0sMWV0URUgxBvYrpQ8vuHn0wb3xXNPL7Oh2Qx7EVMRbLHrM/ZYJ2rh0GUqyu7pBe+SA+B4VrhHZ4rp2ptH7r3OGcSCPmhEDy8pGRQBRLIMztc90kF7gViVGWM2zRffzfXFTLA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from MI9PR04MB350878.eurprd04.prod.outlook.com (2603:10a6:290:c0::7)
- by AM9PR04MB8569.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 29 Dec
- 2026 07:44:39 +0000
-Received: from MI9PR04MB350878.eurprd04.prod.outlook.com
- ([fe80::8537:1cdd:6c49:6151]) by MI9PR04MB350878.eurprd04.prod.outlook.com
- ([fe80::8537:1cdd:6c49:6151%4]) with mapi id 15.21.0779.004; Tue, 29 Dec 2026
- 07:44:39 +0000
-Date: Tue, 29 Dec 2026 15:46:31 +0800
-From: Liu Ying <victor.liu@nxp.com>
-To: Chen-Yu Tsai <wenst@chromium.org>
-Cc: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	linux-sunxi@lists.linux.dev, imx@lists.linux.dev,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH RFT v4 4/5] drm/imx/dc: plane: Switch to
- drm_fb_dma_get_gem_clipped_addr()
-Message-ID: <azNlV1Kxm8gjUnhu@raspi>
-References: <20261126071314.253890-1-wenst@chromium.org>
- <20261126071314.253890-5-wenst@chromium.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126071314.253890-5-wenst@chromium.org>
-X-ClientProxiedBy: SG2P153CA0004.APCP153.PROD.OUTLOOK.COM (2603:1096::14) To
- MI9PR04MB350878.eurprd04.prod.outlook.com (2603:10a6:290:c0::7)
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=ZSaTBlOn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:subject:message-id:mime-version;
+  bh=zfbYBFSy0jTymYl3XKbe8VRblqdzS8R3UWBtQ5IU+2o=;
+  b=ZSaTBlOnQ01SYlF1Ldwn9CTlSo3DU6FwoSWDnu2Q4KHA4O/5flhfw2bX
+   0jcrnPF7Egk+s6/ZXtgCFyDdNIvLVexbiUFWqBBUq261qhVqsPytqD4p1
+   kM5oyEJPXcexlOS8aaQZFeOpcV1NdlQYItHwn8l8Akh3e7/XqHekO2H29
+   I=;
+X-CSE-ConnectionGUID: G81vQvpASE+g2vo8YMFaFg==
+X-CSE-MsgGUID: 9NESMzr6S9271+XST671ZQ==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
+   d="scan'208";a="166661437"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:47:42 +0100
+Date: Tue, 29 Dec 2026 08:47:41 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Huisong Li <lihuisong@huawei.com>, "Rafael J. Wysocki" <rjw@rjwysocki.net>, 
+    linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: drivers/cpuidle/cpuidle.c:722:1-20: cpuidle_unregister_device_no_lock()
+ asserts &cpuidle_lock is held but lacks __must_hold(&cpuidle_lock) or
+ __must_hold_shared(&cpuidle_lock); check prototype (fwd)
+Message-ID: <597438d5-62ae-4d32-ce5d-c1915de277a@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,84 +64,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI9PR04MB350878:EE_|AM9PR04MB8569:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 778d577e-110c-4c64-b575-8b8a17333f3a
-request-id: 8f8e13c4-1cfc-4e9f-d8e4-08df657f97e9
-X-MS-Office365-Filtering-Correlation-Id: 8f8e13c4-1cfc-4e9f-d8e4-08df657f97e9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|23010399003|7416014|366016|376014|1800799024|19092799006|11063799006|4143699003|56012099006|6133799003|18002099003|22082099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261009221227099003|261022105027099003|261026140227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	TY7by1NxxSWcs9mMMWQKlycA5XbE0s/MeQJbIpQbndCM1818Qa8rvFZiF7NLMrCMDKkwDJ4Ruv6K3dlgYCPYvg5ea0DH5LXTrVxIlDVw7emH1hHXsrmRVWmPYrg+pxqIUVXY0bXHrfnMIDT8LYNWkX4kgfXqlOc9i1AYV95nCjPRb3xVItsfomrONSACM3s95qZIplrzXPCYTRh57U5N7d1ARXOSwMYCbn2DC0gJuhubGaMUTgZJKmW54NG3t5y8gkUZzYXbo4zdrDqQlKImMB2/8u7EibU41prR55EATwciJawPvw97U8oSG06YqFQaizoYnbWl3YL+J0zJ/FfC701x8Tx71CGrHSo57HmeRGrWfyTt1uBGJ0wU1tWLnFkbzV5/7kcNWISvd30AQoL3qQ4KCVKhQDIDiNdGWJkpm6mcSULbZQUXJUTVZVUfEPpJJbnmpD7uTJHHUP5gJ89cN1lAM7OFvDCzdfqaJEzfMJBCz8efyz8GMFscgvnfmGxfrEm1Vtytjpj9BO37p5VGr2IunP5enofJZ0tsLxFjFAnyA/CvlwrMZTn99ZkDKbI4/LDYR8SoaXwDfxNSJzsG9zAdVXkW2Kdflk1QY2bwObsbjV2zThCpDe7MFJkwPhAyxWIgoCxPpwoiQdhFLyuK0mndiIEKKjdE2FDnstuKT/4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(7416014)(366016)(376014)(1800799024)(19092799006)(11063799006)(4143699003)(56012099006)(6133799003)(18002099003)(22082099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261009221227099003)(261022105027099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?fnwb6Fi4CB0g3e/prmEUiVqZ6UZ0s7QIAJphEe/jGCjjo9Ng92XzNAlV7m4S?=
- =?us-ascii?Q?bL8j3czeLXG+/LmzQlJFThd4HVrLcmzuWfTpKNHKZCnfPwgbvqNlw6w+0tXN?=
- =?us-ascii?Q?8Kyh2+PF2zDPDRBtPihJTuG5K8XSo+g//iKtzOkwSRIoBMH/SU55auOUYI00?=
- =?us-ascii?Q?K+47puXT7TOL0To7TcifXcIevvpinfBNRB3y0D9DQqa03NYLJDGs0WCKwoVT?=
- =?us-ascii?Q?fb5T225RpWXibcns+JKTMC1LEZOg3ZoBHtQ6VBd9ay9dXvU/OAROX1Vmpweo?=
- =?us-ascii?Q?S2icydh8Jt7ne5qjVwr03XIiTYjS4xioeT1OLWLqoQJ29ud6aLBWuLkUe5JG?=
- =?us-ascii?Q?5OkTmPJ/788fmMPzDLtsTbgW3DLrrsrlF6EtLoTOE44HBsTJ2+t33poaEnSx?=
- =?us-ascii?Q?MG1WH17ycs8k/C9J7ByN7RGW3xuicN78GJpt/e5LByUKTdJAhyw4eguX3TLJ?=
- =?us-ascii?Q?g3Z6hQdr3RwlBf7P6T26tFciiIE8ncoPu9bZSZ/0bsr/uQ5BPxxqTPdtTGp7?=
- =?us-ascii?Q?Tp6OzRFAg9gTqQTqWLtm7eMfT0VtxSpO/EX+64maFHxgSQfizoxO9H2AnMXx?=
- =?us-ascii?Q?hYTYDx7p+ijA7nYlAKjIKp6zbak3jdWrVyKtmaAK8S7SwOl/ao3+0iEEJLJ4?=
- =?us-ascii?Q?8smRp9UNcCBu3+effgisXHDH7Xi+0SZXu9LQDeoiNcUjXUJ8NUM5NOmJWT+8?=
- =?us-ascii?Q?4al5zTLxr782EgaijMv8mcV2JgiQjCqqo/wHmjd/pjO82RnESZ9+lzc0DwdZ?=
- =?us-ascii?Q?Lx3IescONIembTEkkyBaskmppDzcv9LbpFAcsbLgkKsRKP8NHkB6gNKloYwA?=
- =?us-ascii?Q?5a5Z4m8nFxhsk2zepIe0ctgMJiIcXuW1GUQxHCr7H+SUyyadW3oXg0G6vEfv?=
- =?us-ascii?Q?LMaUP4YBUUzovZWtGmGw7eWbR0Cqorp6eFvo8F367UWZfowVQUeA2iNjgAhy?=
- =?us-ascii?Q?6q4rUnnBmWV8wAvf2BelekhdC2GzvVFwIhJGUI+PDM0h9tVYK/Qq04IrK4yr?=
- =?us-ascii?Q?7V24HLYvLe5RjjYh679HqswxEQCWfnvO/ql6Ebp7DEHjWXbCFbKyrSmEZa3D?=
- =?us-ascii?Q?i6iuPsys8UePxHwSl5t6kLxkbOhwry3f++qz3ASKdCc7Fqq8BoJs5Mamv2pH?=
- =?us-ascii?Q?qau5WU640Yrar1lZ0Vim939SdV8WPZJCmxOmgGEtTg7BtBkeQLW6w+0dJEm4?=
- =?us-ascii?Q?Df67Yz2W1PZHJfxGffk1lEFC1v5tcAWlvNS7Ql6PLm27GF0a8E6Fwdd+JP4R?=
- =?us-ascii?Q?pdp7SdSTOmuoE2m0pucsLgj+G4htNi3O/W9tIpMN3uFwX57pNdwadCvmzq5l?=
- =?us-ascii?Q?7t9NQMqtoVCg5C0NuqN1bq+1iGez3VMjlDLsUYVajuY+DmxNEZq88nS7sJvX?=
- =?us-ascii?Q?z+r9CO6TAzs/tLfI8Xbly9GpAwTKsX9t/v1l6EP07hmVv9dgzorOD4pSfCnM?=
- =?us-ascii?Q?KA98uU664OG4Z7od3KkYHB5wTk5EnQeMQuZtbE799vI0G+PTnNkJcJNgHX02?=
- =?us-ascii?Q?SAFmQ53PKnG9fwLfdVgJaBQ2MA+8XWQVn1bCDtdI3fyXRzbSyhp5CssoNI/q?=
- =?us-ascii?Q?2CqOpkL6JsyPQ15xaSrk0g310qeCHvmXIU+2k1yhRLGT3KedpfyATe1FmVAm?=
- =?us-ascii?Q?YjtfMxNyuwqpmxVo73iKy+/mQs/E0W09+TcLU7SHNwr7GIy/rXQ/E5bc+4yu?=
- =?us-ascii?Q?o7PdVG1ErNeIyoj6MNdRJ2e9y0FrHmnCZNOkIpmOrV1Nik3DLAeF9Aa+nuDT?=
- =?us-ascii?Q?/iFAna9kYg=3D=3D?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8f8e13c4-1cfc-4e9f-d8e4-08df657f97e9
-X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB350878.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 07:44:39.4552
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xlHOC6uIjTOlES3W0c/9bfuH0Gg/5rNyjTUsDnpOyTKqqTi0zgVcAcocqAUkRlYO3L1F/rWOdEcCYfbj4tsM9A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8569
+Content-Type: text/plain; charset=US-ASCII
 
-On Thu, Nov 26, 2026 at 03:12:52PM +0800, Chen-Yu Tsai wrote:
-> The hardware is programmed with clipped source and destination dimensions,
-> but the framebuffer address is calculated using drm_fb_dma_get_gem_addr(),
-> which uses the full source dimensions. This will not match the source
-> offset if the top and/or left sides are clipped.
-> 
-> Switch to the new drm_fb_dma_get_gem_clipped_addr(), which provides the
-> buffer address starting at the clipped boundary.
-> 
-> Fixes: 711a3b878366 ("drm/imx: Add i.MX8qxp Display Controller KMS")
-> Cc: <stable@vger.kernel.org> # Needs drm_fb_dma_get_gem_clipped_addr()
-> Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
-> ---
->  drivers/gpu/drm/imx/dc/dc-plane.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+Using __must_hold allows clang to check the callers.
 
-Tested-by: Liu Ying <victor.liu@nxp.com>
-Reviewed-by: Liu Ying <victor.liu@nxp.com>
+julia
 
-Thanks.
+---------- Forwarded message ----------
+Date: Tue, 29 Dec 2026 08:43:34 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/cpuidle/cpuidle.c:722:1-20: cpuidle_unregister_device_no_lock()
+     asserts &cpuidle_lock is held but lacks __must_hold(&cpuidle_lock) or
+    __must_hold_shared(&cpuidle_lock); check prototype
+
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Huisong Li <lihuisong@huawei.com>
+CC: "Rafael J. Wysocki" <rjw@rjwysocki.net>
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+commit: a4c6c18e93a1d24df9ab95794cef471c89daefe4 cpuidle: Extract and export no-lock variants of cpuidle_unregister_device()
+date:   9 months ago
+:::::: branch date: 14 hours ago
+:::::: commit date: 9 months ago
+config: riscv-randconfig-r2109-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229083734.gniPqOyK-lkp@intel.com/config)
+compiler: riscv32-linux-gcc (GCC) 8.5.0
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: a4c6c18e93a1 ("cpuidle: Extract and export no-lock variants of cpuidle_unregister_device()")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261229083734.gniPqOyK-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+>> drivers/cpuidle/cpuidle.c:722:1-20: cpuidle_unregister_device_no_lock() asserts &cpuidle_lock is held but lacks __must_hold(&cpuidle_lock) or __must_hold_shared(&cpuidle_lock); check prototype
+
+vim +722 drivers/cpuidle/cpuidle.c
+
+4f86d3a8e29720 Len Brown             2007-10-03  716
+a4c6c18e93a1d2 Huisong Li            2026-04-07  717  void cpuidle_unregister_device_no_lock(struct cpuidle_device *dev)
+4f86d3a8e29720 Len Brown             2007-10-03  718  {
+813e8e3d6aaa0b Konrad Rzeszutek Wilk 2013-12-03  719  	if (!dev || dev->registered == 0)
+dcb84f335bee9c Venkatesh Pallipadi   2008-05-19  720  		return;
+dcb84f335bee9c Venkatesh Pallipadi   2008-05-19  721
+a4c6c18e93a1d2 Huisong Li            2026-04-07 @722  	lockdep_assert_held(&cpuidle_lock);
+4f86d3a8e29720 Len Brown             2007-10-03  723
+4f86d3a8e29720 Len Brown             2007-10-03  724  	cpuidle_disable_device(dev);
+4f86d3a8e29720 Len Brown             2007-10-03  725
+1aef40e288acfb Daniel Lezcano        2012-10-26  726  	cpuidle_remove_sysfs(dev);
+f6bb51a53a7535 Daniel Lezcano        2013-06-12  727
+f6bb51a53a7535 Daniel Lezcano        2013-06-12  728  	__cpuidle_unregister_device(dev);
+4f86d3a8e29720 Len Brown             2007-10-03  729
+4126c0197bc8c5 Colin Cross           2012-05-07  730  	cpuidle_coupled_unregister_device(dev);
+a4c6c18e93a1d2 Huisong Li            2026-04-07  731  }
+a4c6c18e93a1d2 Huisong Li            2026-04-07  732  EXPORT_SYMBOL_GPL(cpuidle_unregister_device_no_lock);
+a4c6c18e93a1d2 Huisong Li            2026-04-07  733
 
 -- 
-Regards,
-Liu Ying
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
