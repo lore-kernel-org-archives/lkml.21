@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798549419;
-	b=icnBum+wd1uxsQxTvEgupyeWwrHB1CfTNgopYiPxM6QkKL/eAe+aCtKOR2WJ6lJskcDP
-	 w13aKKWNqt05bOh2f2TwaYamKxHudgSnTOJp/WdwRz2bxEbZvrjbdQyADEXr/f/0se/zH
-	 xCfJu5Gay6KnGxE++/ZqLZU6RdaawM+AchORZDmO0My79CuGxs84aw1Uul3EGS1U8zwaL
-	 IRowTDqNcdhO0Pko8N5OQdWdcVtncKxC7pbQFCUnQR2H8jAn9Gp+ZuGLo3AECxvUCXb8Z
-	 qFY0oam4M6+7edscQdiR+eAzF4P3WfeL0psTyrC9wTiUbCz17A0Rr/n1QQhExbh8FDQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549419;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QoYqZiF5b6p+DlMkYGcfwetJwCSMRmIsLAf7ipzIr3E=;
-	b=VuZJjXACjL/PkXNr4ExjlhskyVxO3lR3WXVmYX7SAKJwxTYImPz44e1rcRxaTMtpg6T6
-	 knUo6o3WoqtNuqjUJ5JBoMYqQn0Pu0PhrQnOStggHWdqqtrDX1hdVlNuC2Xo+yOl833QX
-	 MLp356GUudwcEaa5d32JSka2wmDqPJgATUqlwOkLKOd4+jUEyddlKW9pVpS0LC65yJ11Q
-	 qCBxgH8FCC5Pi7lBmXgrQrbpGgDyCc7w4YpswJjeMulB54swXcNsKOBlOx/rxOnhHW5a6
-	 KueAf4PYygOva2/0n+wiZJcdc3OZbhOqAttLuF36S4yEOjrX0CBDnWhA7ClJukZfs/A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juwncqqJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798549505;
+	b=Jl2t9Ib85WHD2kQCQNhU3Cno0rP7cbCDaPGNCYktblrBd/B0PI8cw3+a6p9ZmijKPMOJ
+	 QJsGtxouzF+GtyRHia0nYfpuvPAMqJOAFvO+rINvjfQSw1MJgW3W44Zb3AwndwgwjjF9X
+	 DA6Wdkcz7Yl1pS46EKD7ydhVAnM/vF2UQvjTw2T9L3bQw8DqxEYmb3Z/0H+YXwBLKwxCj
+	 WeK/PUd4ltAwlb53/saA3OrRCFJXziF3vfqiCfjBgTl4s9WqPU/b+CptbgBbuVMSPtBn8
+	 AHrsVmfCWVL/IfKOu/izO5HSk1mH5kA5l3E276ZqVxSo8FPKdTQ4kKQw0n911m04dXw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549505;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=HF8z1AyltDpQA5WutqZHDkIaPgBU7n4VQjhGRNx7/ns=;
+	b=toLSpcUioGX4Vyz9aFQnyDOVgWn1aH0K2eH1dFoMj+wAj0VS2+/3EX2kdueXNv8HPW09
+	 GPIB1i0l28RsjPXvrSpG9z1RDTWfWfS3UswqzELUv+aprbjFPNnLUCuOEE7HOD+GfsP+S
+	 U5AldQ6h0J4ZPZTYf1OQfTXOAdEv+6E3ToBkUAYRT23rCdTTnVKW6CYE/XMTYegLlXlQX
+	 36FK1pA1IjIizuJ6bU5Uou1TOYS195CGiNN2LFvsxugGkSc0BzWR7r12/5mgO7mXCgo7a
+	 fF5gBczksMUeXHgQ5I3zK7AqZundbVgbvR3xdsfDzOgNZ5Hw4HuxEiViM5Nv3LDNZ0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4i8WrD9;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08F9606A330;
-	Tue, 29 Dec 2026 13:03:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A37606A31F;
+	Tue, 29 Dec 2026 13:05:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juwncqqJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798549419;
-	b=TtqcX/88o7AFRQZ3qP8cXRKha4zItC8z+F+9yx5ubdDjlaprMKfJsx2ufT1/9ekaglOx
-	 VmocoTlCcUEz0D8fzCjetlcWzOerz11NkiQSMxIarz/kKBw2JdjKPmqUquUrQBMb/fdCN
-	 esNwaFF8cUhVLcvXvd71QOmxAjpd3j8IyIeEIAAqSd3zull7c6THPg6ULesjjw3oVKijQ
-	 OjTZNOc+lRx56c9vivHKsoysoynBkqZDnGJyVn3Wa42eTgsVgbYjR2jlsEaNPkxCMCdJ7
-	 yMCtB3bdeR7tHcR7Z8FhKm/202nDP+yBGp8+5Ag6vmvpN2UQLL8xHm16o2DbtcnAeqw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798549419;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QoYqZiF5b6p+DlMkYGcfwetJwCSMRmIsLAf7ipzIr3E=;
-	b=L2lxB0vZg7fLHGS7HVtGTOrGA8JEWnRm0JA189ykYMMwR0esSrYlqjacwTWh2EZvk9eQ
-	 mfRMGo+qNrgI7FDq+RGU0fHObczX0DYi2efjDSS563asZFlqP3754gGBol59Dq/kfenRF
-	 cSDmi0udYNIErfHxECWDQ/l0sQrN2vchx3Aposv00QCJ3QGTR8rSGMGfHyIqaCKnN8+xS
-	 LaSaGKvjBZN5x0BYopBKSV/WcbPg0Su7WTGmANa6yeGh9/PAThmAD0QJvMmF6Nqu0qQBq
-	 NNYHnqGemqQ62Tkoha1S9+GFoRoMBhKenFmhfhukY8xahDz8509IAavyIxlz+HNU7dw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 12A911F000E7;
-	Tue, 29 Dec 2026 13:03:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4i8WrD9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A124E1F000D9;
+	Tue, 29 Dec 2026 13:05:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798549419;
-	bh=QoYqZiF5b6p+DlMkYGcfwetJwCSMRmIsLAf7ipzIr3E=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=juwncqqJeto3pBak5zRWY/XUo+713gYgYMtkEz6PglO4IfYlQapGw/GrTo1agZ9JF
-	 xNgaBmayK7wQ3er1rM1LadNsnsSMFTHjxwX5V6uFbrQKPFEdzEBbo/RwvCrUJHCG3I
-	 LPDFa+trF05dftS0FryYB7uxsd2Jgzz9JrtKFOixoMyHcO+suT8IZDgbCHFXlhc46k
-	 SVw1fWpvDWtgPRR5I1ZZLJBLaYv9wMKRwBMS3knNUmCdPLHy6LDRQFVbeizvZdFP0l
-	 vCDL/w2duTrVVKbOnJJV5zYxlQKx6JORCcfXjsJ2dx+2j/bg6Z2rQMMu0apbS0jvJc
-	 gliXGDjwURMlA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 635B858690;
-	Tue, 29 Dec 2026 13:03:38 +0000 (UTC)
-From: pikammmmm via B4 Relay <devnull+email.pikammmmm.xyz@kernel.org>
-Date: Tue, 29 Dec 2026 14:03:38 +0100
-Subject: [PATCH] rtla: Fix hang on broken CPU lists
+	s=k20260515; t=1798549504;
+	bh=HF8z1AyltDpQA5WutqZHDkIaPgBU7n4VQjhGRNx7/ns=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=D4i8WrD9wZw9QfFnn1+yOOK6ps0T+/iivEGtJORJoGpqxRfabxV/MVCI0l+l+c4J4
+	 /lBx5qljHK0wMTfsvYp4pA89M8REn08Hpir8QNYu2k0dMOQT4wclFdQMA4vvMh2Yvm
+	 zzIGWEqsj/Pqs/Ys8O+O2SZWUOVSVEKQ+e+lZlVyFtNLjn6/ZZPWg+WcVVBLzt7Ctr
+	 GqmDlW7CQgkEQGHTYwzAlAG7EPvT8ar5rjApm+bcHINFgmFysH9CuTb8P1NW0OFMPA
+	 L9YsvpfWGsYEyZJZGpT13Dhsipb3qZaXAysUb/gFx0DV/jZKDMkX6IAaW46RB0MoIp
+	 DBiP0rePNI1Aw==
+Message-ID: <sashiko-outbox-291557@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 2/2] genirq/test: Add spurious detection tests for
+ threaded edge interrupts
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Imre Kaloz" <kaloz@kernel.org>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261229125328.27019-3-kaloz@kernel.org>
+References: <20261229125328.27019-1-kaloz@kernel.org>
+ <20261229125328.27019-3-kaloz@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,99 +61,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-rtla-cpu-list-v1-1-a2e02fefbb5c@pikammmmm.xyz>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMAxFf2Xk2cBSdDB/RXxou+gis46kG8LYv
- 6/Vx3O552xgrMIG12YD5VVMPqkAnRqIo09PRhkKg2tdR871qHnyGOcFJ7GMXUuBLi7QuScozqz
- 8kO+vd7v/2Zbw4phrpD6CN8agPsWxTm9vmRX2/QAJUNI7igAAAA==
-X-Change-ID: 20261229-rtla-cpu-list-601b152b1491
-To: Steven Rostedt <rostedt@goodmis.org>, Tomas Glozar <tglozar@redhat.com>
-Cc: linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- pikammmmm <email@pikammmmm.xyz>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549417; l=2426;
- i=email@pikammmmm.xyz; s=20261228; h=from:subject:message-id;
- bh=+PTh4D0PhJxg27TIRmrRt+LoEPKa6b9C4fNPPqr4HK0=;
- b=3XnG+ZUnqQbqL13zHtJHVzEYZKCiyI9oA0qA0XdVHthRu4PgW2QlZmxO6RGRZh0v0u/bDUaqs
- a2KdVg+8+eEC1h7yb9D6KE7reztItrTd07PajWyvGbr7XbtBsQ8qRs3
-X-Developer-Key: i=email@pikammmmm.xyz; a=ed25519;
- pk=/P1UF5GXqUrPdFRlXEmlqr0QqSnViie0TzrSESC3Erk=
-X-Endpoint-Received: by B4 Relay for email@pikammmmm.xyz/20261228 with
- auth_id=2029
-X-Original-From: pikammmmm <email@pikammmmm.xyz>
-Reply-To: email@pikammmmm.xyz
-Content-Transfer-Encoding: 7bit
+Date: Tue, 29 Dec 2026 13:05:02 +0000
 
-From: pikammmmm <email@pikammmmm.xyz>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] genirq/test: missing irqfixup guard in
+  irq_test_start_thread()
+- [Medium] genirq: double-fetch underflow of irqs_unhandled in
+  note_interrupt()
+--
 
-rtla can hang when a CPU list has a space before a number:
+commit e2e221295130b0396c408b2b683fad8ccb36c198
+Author: Imre Kaloz <kaloz@kernel.org>
 
-  # rtla osnoise top -c "0, 1"
+genirq/test: Add spurious detection tests for threaded edge interrupts
 
-cpu_list_iterate() reads the 0 and saves it and gets to the space. atoi()
-skips the space because it is unimportant to it and reads the 1. But the
-loop after it only moves past digits so the position never changes and
-the same CPU is read again and again.
+This commit adds KUnit tests for spurious interrupt detection on threaded
+edge interrupts, verifying that an active thread handling bursts of
+interrupts keeps the line enabled and updates irqs_unhandled as expected.
 
-The same happens with a space in a range like "0- 3" and with the -H
-option.
+> diff --git a/kernel/irq/irq_test.c b/kernel/irq/irq_test.c
+> index e2d31914b3c44..fd8f0b98b3f6a 100644
+> --- a/kernel/irq/irq_test.c
+> +++ b/kernel/irq/irq_test.c
 
-Check for a digit before reading a number and reject the list if there
-is none.
+[ ... ]
 
-Found with Claude Code which also wrote the first version of the fix and
-the unit test lines. Tested with and without the patch using the command
-above and the unit test.
+> +static struct irq_desc *irq_test_start_thread(struct kunit *test, struct=
+ irq_test_thread *thread)
+> +{
+> +	struct irq_desc *desc;
+> +	int virq, ret;
+> +
+> +	if (noirqdebug)
+> +		kunit_skip(test, "requires spurious interrupt detection");
 
-Fixes: b1696371d865 ("rtla: Helper functions for rtla")
-Signed-off-by: pikammmmm <email@pikammmmm.xyz>
----
- tools/tracing/rtla/src/utils.c        | 4 ++++
- tools/tracing/rtla/tests/unit/utils.c | 2 ++
- 2 files changed, 6 insertions(+)
+[Severity: Medium]
+Should this also skip when irqfixup is non-zero (booted with irqfixup or
+irqpoll)?
 
-diff --git a/tools/tracing/rtla/src/utils.c b/tools/tracing/rtla/src/utils.c
-index 5d91c9151..f8b8bacef 100644
---- a/tools/tracing/rtla/src/utils.c
-+++ b/tools/tracing/rtla/src/utils.c
-@@ -121,6 +121,8 @@ int cpu_list_iterate(const char *cpu_list, int (*callback)(int, void *), void *d
- 	int i, cpu, end_cpu, count = 0, retval;
- 
- 	for (p = cpu_list; *p && *p != '\n'; ) {
-+		if (!isdigit(*p))
-+			return -1;
- 		cpu = atoi(p);
- 		if (cpu < 0 || (!cpu && *p != '0'))
- 			return -1;
-@@ -129,6 +131,8 @@ int cpu_list_iterate(const char *cpu_list, int (*callback)(int, void *), void *d
- 			p++;
- 		if (*p == '-') {
- 			p++;
-+			if (!isdigit(*p))
-+				return -1;
- 			end_cpu = atoi(p);
- 			if (end_cpu < cpu || (!end_cpu && *p != '0'))
- 				return -1;
-diff --git a/tools/tracing/rtla/tests/unit/utils.c b/tools/tracing/rtla/tests/unit/utils.c
-index cdd84ff89..f3d9fe4ce 100644
---- a/tools/tracing/rtla/tests/unit/utils.c
-+++ b/tools/tracing/rtla/tests/unit/utils.c
-@@ -133,6 +133,8 @@ START_TEST(test_parse_cpu_set)
- 	ck_assert_int_eq(parse_cpu_set("-1", &set), 1);
- 	ck_assert_int_eq(parse_cpu_set("abc", &set), 1);
- 	ck_assert_int_eq(parse_cpu_set("9999", &set), 1);
-+	ck_assert_int_eq(parse_cpu_set("0, 1", &set), 1);
-+	ck_assert_int_eq(parse_cpu_set("0- 3", &set), 1);
- }
- END_TEST
- 
+When irqfixup is enabled, note_interrupt() calls misrouted_irq() on every
+deferred IRQ_NONE with local IRQs disabled.  irq_spurious_edge_thread_test()
+raises over 160,000 such interrupts, triggering full-system scans of every
+active IRQF_SHARED descriptor and stalling the CPU.
 
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261229-rtla-cpu-list-601b152b1491
+In irq_spurious_count_test(), any unrelated shared IRQ returning IRQ_HANDLED
+during misrouted_irq() decrements desc->irqs_unhandled and breaks the exact
+count checks.  Registering the fake IRQ with IRQF_SHARED also lets another
+line's misrouted_irq() poll it via try_one_irq() and break the handshake.
 
-Best regards,
---  
-pikammmmm <email@pikammmmm.xyz>
+[ ... ]
 
+> +	/* A new action restarts the count, with two of them nothing is taken b=
+ack */
+> +	KUNIT_EXPECT_EQ(test, irq_test_request_thread(test, desc, &other), 0);
 
+[Severity: Medium]
+Can the concurrent reset in __setup_irq() exercised here still cause
+desc->irqs_unhandled to underflow in note_interrupt()?
+
+In commit "genirq/spurious: Credit interrupts which arrive during a thread
+run", note_interrupt() subtracts unsettled interrupts without holding
+desc->lock:
+
+kernel/irq/spurious.c:note_interrupt() {
+    ...
+	/* Can race with the reset in __setup_irq() */
+	desc->irqs_unhandled -=3D min(desc->irqs_unhandled,
+				    desc->irqs_unsettled);
+	desc->irqs_unsettled =3D 0;
+    ...
+}
+
+Because min() evaluates its arguments into temporaries and the outer -=3D
+performs a separate plain read-modify-write, the compiler can fetch
+desc->irqs_unhandled twice:
+
+CPU0                              CPU1
+handle_irq_event()
+  raw_spin_unlock(&desc->lock)
+  ...
+  note_interrupt()
+    min(irqs_unhandled,
+        irqs_unsettled) -> 5
+                                  __setup_irq()
+                                    raw_spin_lock(&desc->lock)
+                                    desc->irqs_unhandled =3D 0;
+                                    desc->irqs_unsettled =3D 0;
+    desc->irqs_unhandled -=3D 5;    <-- underflows to UINT_MAX - 4
+
+Once desc->irqs_unhandled wraps above 99900, a working shared IRQ line will
+be falsely disabled with IRQS_SPURIOUS_DISABLED when desc->irq_count hits
+100000.
+
+Reading desc->irqs_unhandled once with READ_ONCE() before the bounded
+subtraction and pairing it with WRITE_ONCE() in both note_interrupt() and
+__setup_irq() avoids the underflow and data race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229125328.2701=
+9-1-kaloz@kernel.org?part=3D2
