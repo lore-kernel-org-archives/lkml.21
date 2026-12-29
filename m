@@ -1,83 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.165.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798526224;
-	b=1zmcPTNR6KoyJw17JL1xsRZ5BM8uapwG46QVoQV6hly/JXRa8Vu9VMh3nncRYsGyQOJn
-	 Tj6HEwGHRUMfCuz9kCMVGaTLl17hATROYUHJL6dI1bLMK8NtcemCP6oE5r/LJcwR78Gnv
-	 6UBTrl8eA64R7YJU2xe8hfGVwDRZdfYGMzKH2d5pyzychOBFHUrjb5Zse+W1IBG85VYhj
-	 ecJ1Jv+YxbGKjLI18Zm7cYMj6URMfvxnlWiOmMU1bkwfTy6Ly6UsSt7KLZ0/zrMG3ecU5
-	 lktQlNlF+cx+5NHMFDGe5BWNA+xbzeprguwoCQ1nUUjOAqTyRvlLhgyna5rN8AaBM9Q==
+	t=1798526225;
+	b=ZABwzIjpmpIMJfs53yhxpq3aUuxQhZ0Qxiit4eCj3Pl92EUywCz1Kt6g76GDRV1Sxzvc
+	 EPtQ8AB0GfGd2L1v+shs8ewaA0pbtctt/UqjkfMDbSzv2jc7IXhr/cKvJDVT+ATNUWG9v
+	 IcCSQkO8mIzwijXC2Mq7aYio4SQCknZLlZQse0+dfqLm/WI1EHn2YTuHXRkLjFQGKEqhX
+	 VPG3L9B7XcsMbvqlBh8sja84tUJUCsms7yb3c0ubxYdQP4at3AcsacktWxB79+q0AYTtd
+	 nQDt3ceJZvqpdlY8aLXWMNbSTSe7KSh4AhmswUHTLz3Ff8SCFb7m9SJ/rcFx4LqZV1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798526224;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info;
-	bh=aT4pQcN3ti7Ips4YWGYMCithRgTMM2dnVQfb7h9n58k=;
-	b=Ta7UQf6QxPfV6QLLXnWHTFlVxO/8joXVV3utmfELYvHJvHb9yegpEMh22r0PJOzp5lq0
-	 6HB++3oWSINGoX9nOL4g5EQ8LTzcdBpxRuRngu9BeQtN1xY0UbxYheGbTTgJ/DXfGSrG2
-	 SPAXUiCFNmGkWUKEAE7i0uXQ34N0eIl1pDVq/av6DRQ1gKwIH+ViN1zhAEECLSGjOQJrS
-	 mFqFDIr46ggO6zhZUC0wj4z2w5BnsjTolLxXKyJ1Ar7jgO7b8gXJIzlsgRUOaqWyjzyAE
-	 UZgDVUqYykbXbjAZs9EP1Kmdic6AiBJESef+GsSBjWg40NYSVR7f4qq8aJjA9JrtPXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526225;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=u/ulTXPmmw5fJNhZ7lQHGjgEk8J0Vqp3Mb0dybGRp54=;
+	b=Oqew1TJ5OpF1yIeCUx60UihyULC7VWoc6WXBB6hKAniKYWhkG1BQnzG7zcv47ROe+iuf
+	 1j3NMOSBLCQWul03LLIDb4ptqRMaxmc21HbNbtUmUzgeaaaUZuAWGQfIx1Vdb6VzFbDIF
+	 4AS1FKx0yycXRuUT8PAcZC2FfyXTiyoEb4sF+VyTCxouPgP64sUtft7rMzEaaNqkG/ULn
+	 Y/nOFRkFoqzkMgp4TvBtVRSCN2Ib8FXNoV6CWscY6/Rn0RWNPt98CI2nYYRTpAS9qbW1k
+	 5YrFJ9Bs8XdPPqJZZY3ibXYuUZU/KwZ96mtNKaDyrQR+oeip0Y2zQENxoqRVwSlF4Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oracle.com;
-	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=sAbqCARK;
-	arc=none smtp.remote-ip=205.220.165.32
-Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82FD3606A31F;
-	Tue, 29 Dec 2026 06:37:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82FD3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=sAbqCARK
-Received: from pps.filterd (m0246629.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT2DW0T1462954;
-	Tue, 29 Dec 2026 06:36:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=corp-2026-11-19; bh=aT4pQ
-	cN3ti7Ips4YWGYMCithRgTMM2dnVQfb7h9n58k=; b=sAbqCARK2Tmr3p6rEh1WB
-	9aqbaW1yvYlOZJQJpRDQGPD45EdCIVPfg9HGwnOmQmMyQoiG0qjdxzvl21g8Y5d/
-	Jl8Kqa3CaFPaVdnHAeyk4vspJpoWaKltL0UPDV2QduIWTRS0BGL0YMwk+n3KKURJ
-	2LMyMYUAvKAHdhv6VjyRGr2jtOvAojX6HLaO+/yY+Q0+VPmCgVvQFvYoLLMp0aA1
-	QOsPEGP1MmVRzOaO9gAnW5yE81oSl+BOuLXefTo4OqfoV8VJa3hbvc90HFDDB0pg
-	q85JhsRMjwekQJBn8t7ENocAq14MXhVBOMkh2ZS/50XJw9AHu2GbkysnPXvBp0pU
-	g==
-Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jt5f7aa5n-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Tue, 29 Dec 2026 06:36:08 +0000 (GMT)
-Received: from pps.filterd (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
-	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3nJZM4114641;
-	Tue, 29 Dec 2026 06:36:07 GMT
-Received: from pssatapa-ol8-test.osdevelopmeniad.oraclevcn.com (pssatapa-ol8-test.allregionaliads.osdevelopmeniad.oraclevcn.com [100.100.253.175])
-	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id 4jv382csus-3;
-	Tue, 29 Dec 2026 06:36:06 +0000 (GMT)
-From: Partha Satapathy <partha.satapathy@oracle.com>
-To: Partha Sarathi Satapathy <partha.satapathy@oracle.com>,
-        "Rafael J . Wysocki" <rafael@kernel.org>,
-        David Hildenbrand <david@kernel.org>, Shuah Khan <shuah@kernel.org>
-Cc: Len Brown <lenb@kernel.org>, Oscar Salvador <osalvador@suse.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Lorenzo Stoakes <ljs@kernel.org>,
-        "Liam R . Howlett" <liam@infradead.org>,
-        Vlastimil Babka <vbabka@suse.cz>, Mike Rapoport <rppt@kernel.org>,
-        Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
-        linux-acpi@vger.kernel.org, linux-mm@kvack.org,
-        linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 2/4] ACPI: memhotplug: Prepare blocks for dock removal
-Date: Tue, 29 Dec 2026 06:36:03 +0000
-Message-ID: <20261229063605.3697802-3-partha.satapathy@oracle.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <20261229063605.3697802-1-partha.satapathy@oracle.com>
-References: <20261229063605.3697802-1-partha.satapathy@oracle.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31382606A68F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:37:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31382606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so4140229b3a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:37:05 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798526224; x=1799131024;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=u/ulTXPmmw5fJNhZ7lQHGjgEk8J0Vqp3Mb0dybGRp54=;
+        b=QZ5JPwQiTlk7qfy8kzkqyQcfSvOZ79+msGT8k9u8YEw8KUYfswleyA/zuO+CQ6Qskm
+         SiIKebDc9sMfuO8IKfhFlOMa6GZgRMAvrTRalfWBWg28hb1MzrhYpZJcyUxjgdg+OAY9
+         5t5PdikSHFZW+lo63pebkmYedkdX9g2qAXy2uLau9+uKI+oELC92OvBN9E5625v0AJBf
+         gMty9y5QbBymhP37O+M8gISEEvmWLNhYr2fVlK1NcJFygH5/3GWIqH+NZ+ydYvgLyrpU
+         3l6IPwzBo+f9JrS3Plla4xlyV3c6yrh8231JROhII7Wczg1rYK+6E/WoX/5huCx4nPOC
+         PpeA==
+X-Forwarded-Encrypted: i=1; AL+hErHZS68f4jeAFCSb1IKjudGslxKSAHbRL2Ld8Fx08OMqJ/NLR+pUxPG0xxFVjKyrDFC1AX3Xv8E5w8iQ3eQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAuB+ysK2ZUsYuFVWto0BlqavtAHKfNHn18pmClAEVv+4tSRUG
+	qLAe8ScTxG17qY+d2zeKxXlQgt/U0xSVFsbbiHztda+RdvdaHWDRiuIf
+X-Gm-Gg: AZFdTZdR6LIEAHjthQyZ0WL9IA8vEFuWIhZ4wxNAbwqrYQ6uPVb0RC/eQBl6qkzRR1l
+	zLGUK48Iqsvqv+iausiJlLz1VMlfcB3XAepB51lcKeDB8lmPWURqKR3txexjMondQIgMHQhUkQk
+	M4gGM1YMP/rG7RrbEdF/zLRol3v5H+PcuGC/lU186FAGaqh1NxUy0Xl3ZWLHcUVj+YmIOmBcpTe
+	YB9JWGUAhDIJQBY64xmar5LtKlmKCQN8GyuQ+Jj8JaVuQrJBFVcH8SypLDkOA7+b8YTWQJMhnHI
+	HvPsbnGPcJfIopxbWrucWwK8iIA1qQAy/h/c36+svh3HMyPV+JvMr0upRh05zni3f8hflqJEj4g
+	xFJqIUiP+6kLZWAxF2rfQ0KxPzFqtG7gypyyTSyz+MaLjHITw8BTDdgVthVdblU4O/bHjgytol8
+	BGB/exNLLuG41ITs9ViUgC134k6P+egJk/yE1AGz7U8KfMHOtytUTOjFEzRrUAx+t7uAVNZ5FzH
+	UjNF85Qsja+fyhgta9GRRjnQjErIUBI6MF4vSYWGs1XYffHOHdNGC+ijGBeesZC4xv7uV1sQanz
+	h/EBHYNM3pzNvYOQ9JWj2aEQgT4QQABEb0CT5pAQENK3wNG55SDleLyN9ArydvRp3lZY1s/Xy1X
+	e
+X-Received: by 2002:a05:6a00:4c19:b0:8a0:3ed7:93a3 with SMTP id d2e1a72fcca58-8f274dd337amr17912500b3a.29.1798526224140;
+        Mon, 28 Dec 2026 22:37:04 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm22178098b3a.21.2026.12.28.22.36.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 22:37:03 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v4 5/7] perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+Date: Tue, 29 Dec 2026 14:36:05 +0800
+Message-Id: <20261229063607.31193-6-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
+In-Reply-To: <20261229063607.31193-1-xiehongyu1@kylinos.cn>
+References: <20261229063607.31193-1-xiehongyu1@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,229 +112,581 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_01,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
- bulkscore=0 phishscore=0 mlxlogscore=999 lowpriorityscore=0 suspectscore=0
- malwarescore=0 adultscore=0 spamscore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.22.0-2612040000 definitions=main-2612290025
-X-Proofpoint-ORIG-GUID: 0uP_k3fYUQOAIQkNm6CTpazQozd5ibfS
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyNiBTYWx0ZWRfX2KgkO/TJT2tH
- aBUiuGdRdyukzuU8SpNgnW/c/PJLAfhB9A6rkS3L9RexuuPEdTsSUk3ky1G9pZy7D2aktmYK2pC
- O+8jtMAD+PEZ96ehzUFRiwustOTS+uRbrJoW5r6SVTnNOz6BLP0CjqXD3NSxHby5eRPh7TbzvlR
- FFv5XgvctePavexB+j78RQjaakDQ32EuB7kP1EHbSAetSwbrby4KCPbqNNzMHJAtBs97+TpFCCc
- 7sWse0ivEYq4FFrDRx7xqZt2DAVC7WijJbDST7/nz1KyZjB5Acc58x6EC2oQWekyJNI2f80zWNG
- dNwIHMvS7T7gDPj0LJB3sGhcWrcQ14c+nbUZW6X1M7LD/NABVxFVcgaUrzu22ftv+DLpxvJib6C
- Qm0cn5f/EGgBbsXojgUwl5fKJgO//KWm1ybSamI9H0rXwHOJdHQ+mLAoYdIIWJQM1ycJOCAvBVH
- h7M2oy31qsrUrWo4IULUXxq7oPVX75ZL4BwyO5K4=
-X-Proofpoint-GUID: 0uP_k3fYUQOAIQkNm6CTpazQozd5ibfS
-X-Authority-Analysis: v=2.4 cv=MKH1C8Zl c=1 sm=1 tr=0 ts=6b3354d8 b=1 cx=c_pps
- a=zPCbziy225d3KhSqZt3L1A==:117 a=zPCbziy225d3KhSqZt3L1A==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
- a=EIcjfB9IiI4px24ztqRk:22 a=yPCof4ZbAAAA:8 a=1fdGjD3a7E3---wOf5AA:9
- a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22 cc=ntf awl=host:12035
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyNiBTYWx0ZWRfX2C9XRaxXA/9J
- 7wHQ1NFItTq40SBIQB0oCNh4Y/DNA5ayIRnifi34AEsTb5FW1ZSkbWRlK+Vk454PKyJk9OEAYhD
- 6IoQeWGyrVf8zPslwURmn6O5/F3Xz5atk19QvnOSKnbt3HntjP1N
 
-From: Partha Sarathi Satapathy <partha.satapathy@oracle.com>
+On arm64 platforms using CONFIG_HARDLOCKUP_DETECTOR_PERF with NMI-capable
+PMU interrupts, pinned userspace or profiling CPU_CYCLES events can
+occupy PMCCNTR_EL0 and exhaust hardware counters, causing hardlockup
+watchdog scheduling or hotplug re-enablement to fail with -EAGAIN and
+move into PERF_EVENT_STATE_ERROR.
 
-Dock removal can detach an ACPI memory device and call
-__remove_memory().  Prepare each offline memory block covered by an
-enabled ACPI memory resource in the dock subtree before removal callbacks
-run, so that a concurrent state change cannot online it.
+Add a read-only (0444) module parameter reserve_cycle_for_watchdog
+(enabled by default when CONFIG_HARDLOCKUP_DETECTOR_PERF=y) in
+arm_pmuv3 and document arm_pmuv3.reserve_cycle_for_watchdog= in
+kernel-parameters.txt. Record per-PMU NMI delivery capability in
+armpmu->irq_is_nmi whenever any supported CPU has an NMI-capable PMU
+interrupt upon PMU registration and ACPI CPU association. Publish
+per-CPU perf watchdog configuration and fallback state via
+watchdog_hardlockup_start()/enable()/disable() with O(1) fast-path
+counters so lockless queries in hardlockup_detector_perf_uses_cycles()
+avoid racy bitmap reads and unnecessary scans. When reservation is
+enabled on an NMI-capable PMU with sufficient general-purpose counters
+(accounting for chained even/odd counter pairs independently of stale
+hw.idx on pre-FEAT_PMUv3p5 PMUs) and the perf hardlockup watchdog uses
+CPU_CYCLES, non-watchdog CPU_CYCLES events (identified via
+hardlockup_detector_perf_is_watchdog_event()) decline PMCCNTR_EL0 in
+armv8pmu_can_use_pmccntr() and fall back to general-purpose
+programmable counters (while rejecting 64-bit direct user-access cycle
+events on pre-ARMv8.5 PMUs lacking FEAT_PMUv3p5 long event counters),
+keeping PMCCNTR_EL0 available for the kernel hardlockup watchdog.
 
-Use the device physical-node list only to find the bound memory blocks.
-Skip non-memory companions and blocks outside the currently enabled
-resource records.  Roll back partial preparation on failure.  Only use
-this preparation for a subtree that dock removal will trim completely;
-ordinary ACPI memory eject continues to use its existing automatic
-offlining path.
-
-Signed-off-by: Partha Sarathi Satapathy <partha.satapathy@oracle.com>
+Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
 ---
- drivers/acpi/acpi_memhotplug.c | 140 +++++++++++++++++++++++++++++++++
- drivers/acpi/internal.h        |   2 +
- 2 files changed, 142 insertions(+)
+ .../admin-guide/kernel-parameters.txt         |  11 ++
+ drivers/perf/arm_pmu.c                        |  36 +++++-
+ drivers/perf/arm_pmu_acpi.c                   |   1 +
+ drivers/perf/arm_pmuv3.c                      |  86 +++++++++++--
+ include/linux/nmi.h                           |  19 +++
+ include/linux/perf/arm_pmu.h                  |   2 +
+ include/linux/perf/arm_pmuv3.h                |   5 +
+ kernel/watchdog_perf.c                        | 119 ++++++++++++++++--
+ 8 files changed, 255 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/acpi/acpi_memhotplug.c b/drivers/acpi/acpi_memhotplug.c
-index d0c1a71007d0..aad0da76a7de 100644
---- a/drivers/acpi/acpi_memhotplug.c
-+++ b/drivers/acpi/acpi_memhotplug.c
-@@ -55,6 +55,7 @@ struct acpi_memory_device {
- 	struct acpi_device *device;
- 	struct list_head res_list;
- 	int mgid;
-+	bool removing;
- };
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index a6869aca7697..73a2abd2fc04 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -595,6 +595,17 @@ Kernel parameters
+ 	arm64.nowfxt    [ARM64] Unconditionally disable Wait For Event with
+ 			Timeout and Wait For Interrupt with Timeout support
  
- static acpi_status
-@@ -167,6 +168,136 @@ static void acpi_unbind_memory_blocks(struct acpi_memory_info *info)
- 			   acpi_unbind_memblk);
++	arm_pmuv3.reserve_cycle_for_watchdog=
++			[ARM64,PERF]
++			Format: <bool>
++			Reserve the dedicated 64-bit cycle counter
++			(PMCCNTR_EL0) for the kernel perf hardlockup
++			watchdog when CONFIG_HARDLOCKUP_DETECTOR_PERF is
++			enabled so non-watchdog CPU_CYCLES events allocate
++			general-purpose programmable counters instead
++			(default: Y if CONFIG_HARDLOCKUP_DETECTOR_PERF=y,
++			otherwise N).
++
+ 	ataflop=	[HW,M68k]
+ 
+ 	atkbd.extra=	[HW] Enable extra LEDs and keys on IBM RapidAccess,
+diff --git a/drivers/perf/arm_pmu.c b/drivers/perf/arm_pmu.c
+index 115069565389..2e0866946698 100644
+--- a/drivers/perf/arm_pmu.c
++++ b/drivers/perf/arm_pmu.c
+@@ -614,6 +614,32 @@ armpmu_find_irq_ops(const struct cpumask *affinity, int irq)
+ 	return ops;
  }
  
-+static bool acpi_memory_block_is_enabled(struct acpi_memory_device *mem_device,
-+					 struct memory_block *mem)
++static int armpmu_get_cpu_irq(struct arm_pmu *pmu, int cpu)
 +{
-+	struct acpi_memory_info *info;
-+	u64 start, end;
++	struct pmu_hw_events __percpu *hw_events = pmu->hw_events;
 +
-+	start = PFN_PHYS(section_nr_to_pfn(mem->start_section_nr));
-+	end = start + memory_block_size_bytes();
-+	list_for_each_entry(info, &mem_device->res_list, list)
-+		if (info->enabled && start < info->start_addr + info->length &&
-+		    end > info->start_addr)
-+			return true;
++	return per_cpu(hw_events->irq, cpu);
++}
++
++void armpmu_update_irq_nmi(struct arm_pmu *pmu)
++{
++	bool any_nmi = false;
++	int cpu;
++
++	for_each_cpu(cpu, &pmu->supported_cpus) {
++		const struct pmu_irq_ops *ops;
++
++		if (!armpmu_get_cpu_irq(pmu, cpu))
++			continue;
++		ops = per_cpu(cpu_irq_ops, cpu);
++		if (ops == &pmunmi_ops || ops == &percpu_pmunmi_ops) {
++			any_nmi = true;
++			break;
++		}
++	}
++	WRITE_ONCE(pmu->irq_is_nmi, any_nmi);
++}
++
+ void armpmu_free_irq(struct arm_pmu * __percpu *armpmu, int irq, int cpu)
+ {
+ 	if (per_cpu(cpu_irq, cpu) == 0)
+@@ -625,6 +651,8 @@ void armpmu_free_irq(struct arm_pmu * __percpu *armpmu, int irq, int cpu)
+ 
+ 	per_cpu(cpu_irq, cpu) = 0;
+ 	per_cpu(cpu_irq_ops, cpu) = NULL;
++	if (*per_cpu_ptr(armpmu, cpu))
++		armpmu_update_irq_nmi(*per_cpu_ptr(armpmu, cpu));
+ }
+ 
+ int armpmu_request_irq(struct arm_pmu * __percpu *pcpu_armpmu, int irq, int cpu)
+@@ -697,12 +725,6 @@ int armpmu_request_irq(struct arm_pmu * __percpu *pcpu_armpmu, int irq, int cpu)
+ 	return err;
+ }
+ 
+-static int armpmu_get_cpu_irq(struct arm_pmu *pmu, int cpu)
+-{
+-	struct pmu_hw_events __percpu *hw_events = pmu->hw_events;
+-	return per_cpu(hw_events->irq, cpu);
+-}
+-
+ bool arm_pmu_irq_is_nmi(void)
+ {
+ 	return has_nmi;
+@@ -942,6 +964,8 @@ int armpmu_register(struct arm_pmu *pmu)
+ 	if (!pmu->set_event_filter)
+ 		pmu->pmu.capabilities |= PERF_PMU_CAP_NO_EXCLUDE;
+ 
++	armpmu_update_irq_nmi(pmu);
++
+ 	ret = perf_pmu_register(&pmu->pmu, pmu->name, -1);
+ 	if (ret)
+ 		goto out_destroy;
+diff --git a/drivers/perf/arm_pmu_acpi.c b/drivers/perf/arm_pmu_acpi.c
+index ca6bf8f86cfe..2746f8289a76 100644
+--- a/drivers/perf/arm_pmu_acpi.c
++++ b/drivers/perf/arm_pmu_acpi.c
+@@ -305,6 +305,7 @@ static void arm_pmu_acpi_associate_pmu_cpu(struct arm_pmu *pmu,
+ 	}
+ 
+ 	cpumask_set_cpu(cpu, &pmu->supported_cpus);
++	armpmu_update_irq_nmi(pmu);
+ }
+ 
+ /*
+diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
+index 6dff978deca3..0d8c18bdbca6 100644
+--- a/drivers/perf/arm_pmuv3.c
++++ b/drivers/perf/arm_pmuv3.c
+@@ -18,19 +18,27 @@
+ #include <linux/acpi.h>
+ #include <linux/bitfield.h>
+ #include <linux/clocksource.h>
++#include <kunit/visibility.h>
++#include <linux/moduleparam.h>
++#include <linux/nmi.h>
+ #include <linux/of.h>
+ #include <linux/perf/arm_pmu.h>
+ #include <linux/perf/arm_pmuv3.h>
+ #include <linux/platform_device.h>
+ #include <linux/sched_clock.h>
+ #include <linux/smp.h>
+-#include <linux/nmi.h>
+ 
+ #include "arm_brbe.h"
+ 
+ /* ARMv8 Cortex-A53 specific event types. */
+ #define ARMV8_A53_PERFCTR_PREF_LINEFILL				0xC2
+ 
++static bool reserve_cycle_for_watchdog =
++	IS_ENABLED(CONFIG_HARDLOCKUP_DETECTOR_PERF);
++module_param(reserve_cycle_for_watchdog, bool, 0444);
++MODULE_PARM_DESC(reserve_cycle_for_watchdog,
++		 "Reserve PMCCNTR_EL0 for kernel hardlockup watchdog cycle event");
++
+ /* ARMv8 Cavium ThunderX specific event types. */
+ #define ARMV8_THUNDER_PERFCTR_L1D_CACHE_MISS_ST			0xE9
+ #define ARMV8_THUNDER_PERFCTR_L1D_CACHE_PREF_ACCESS		0xEA
+@@ -502,14 +510,20 @@ static bool armv8pmu_event_has_user_read(struct perf_event *event)
+  * except when we have allocated the 64bit cycle counter (for CPU
+  * cycles event) or when user space counter access is enabled.
+  */
+-static bool armv8pmu_event_is_chained(struct perf_event *event)
++static bool armv8pmu_event_needs_chaining(struct perf_event *event)
+ {
+-	int idx = event->hw.idx;
+ 	struct arm_pmu *cpu_pmu = to_arm_pmu(event->pmu);
+ 
+ 	return !armv8pmu_event_has_user_read(event) &&
+ 	       armv8pmu_event_is_64bit(event) &&
+-	       !armv8pmu_has_long_event(cpu_pmu) &&
++	       !armv8pmu_has_long_event(cpu_pmu);
++}
++
++static bool armv8pmu_event_is_chained(struct perf_event *event)
++{
++	int idx = event->hw.idx;
++
++	return armv8pmu_event_needs_chaining(event) &&
+ 	       (idx < ARMV8_PMU_MAX_GENERAL_COUNTERS);
+ }
+ 
+@@ -983,16 +997,62 @@ static int armv8pmu_get_chain_idx(struct pmu_hw_events *cpuc,
+ 	return -EAGAIN;
+ }
+ 
++VISIBLE_IF_KUNIT bool
++armv8pmu_is_watchdog_cycle_event(struct perf_event *event)
++{
++	if (hardlockup_detector_perf_is_watchdog_event(event))
++		return true;
 +
 +	return false;
 +}
++EXPORT_SYMBOL_IF_KUNIT(armv8pmu_is_watchdog_cycle_event);
 +
-+static int acpi_memory_prepare_remove_blocks(struct acpi_memory_device *mem_device)
++static bool armv8pmu_cycle_reserved_for_watchdog(struct arm_pmu *armpmu,
++						 struct perf_event *event,
++						 int cpu)
 +{
-+	struct acpi_device *device = mem_device->device;
-+	struct acpi_device_physical_node *pn, *prepared;
-+	struct memory_block *mem;
-+	int ret = 0;
++	unsigned int min_gp;
 +
-+	mutex_lock(&device->physical_node_lock);
-+	list_for_each_entry(pn, &device->physical_node_list, node) {
-+		if (!memory_block_is_device(pn->dev))
-+			continue;
++	if (!IS_ENABLED(CONFIG_HARDLOCKUP_DETECTOR_PERF) ||
++	    !reserve_cycle_for_watchdog || !READ_ONCE(armpmu->irq_is_nmi))
++		return false;
 +
-+		mem = to_memory_block(pn->dev);
-+		if (!acpi_memory_block_is_enabled(mem_device, mem))
-+			continue;
++	if (armv8pmu_is_watchdog_cycle_event(event))
++		return false;
 +
-+		ret = memory_block_prepare_remove(pn->dev);
-+		if (ret)
-+			goto err_cancel;
-+	}
-+	mem_device->removing = true;
-+	mutex_unlock(&device->physical_node_lock);
++	if (!hardlockup_detector_perf_uses_cycles(cpu, &armpmu->supported_cpus,
++						  ARMV8_PMU_EVTYPE_EVENT,
++						  ARMV8_PMUV3_PERFCTR_CPU_CYCLES))
++		return false;
 +
-+	return 0;
++	/*
++	 * Pre-FEAT_PMUv3p5 64-bit cycle events require an even/odd chainable
++	 * pair of general-purpose counters; only reserve PMCCNTR_EL0 if the
++	 * PMU has enough GP counters to host the redirected event.
++	 */
++	min_gp = (!armv8pmu_has_long_event(armpmu) &&
++		  armv8pmu_event_is_64bit(event)) ? 2 : 1;
 +
-+err_cancel:
-+	list_for_each_entry(prepared, &device->physical_node_list, node) {
-+		if (prepared == pn)
-+			break;
-+		if (!memory_block_is_device(prepared->dev))
-+			continue;
-+
-+		mem = to_memory_block(prepared->dev);
-+		if (!acpi_memory_block_is_enabled(mem_device, mem))
-+			continue;
-+
-+		memory_block_cancel_remove(prepared->dev);
-+	}
-+	mutex_unlock(&device->physical_node_lock);
-+	return ret;
++	return bitmap_weight(armpmu->cntr_mask, ARMV8_PMU_CYCLE_IDX) >= min_gp;
 +}
 +
-+static int acpi_memory_prepare_remove_child(struct acpi_device *device, void *not_used)
-+{
-+	return acpi_memory_prepare_remove(device);
-+}
-+
-+/*
-+ * Reserve ACPI memory in a subtree that will be removed in full.
-+ * Must be called under acpi_scan_lock.
-+ */
-+int acpi_memory_prepare_remove(struct acpi_device *device)
-+{
-+	struct acpi_memory_device *mem_device = acpi_driver_data(device);
-+	int ret;
-+
-+	ret = acpi_dev_for_each_child_reverse(device, acpi_memory_prepare_remove_child, NULL);
-+	if (ret) {
-+		acpi_memory_cancel_remove(device);
-+		return ret;
-+	}
-+
-+	if (device->handler != &memory_device_handler)
-+		return 0;
-+
-+	if (!IS_ENABLED(CONFIG_MEMORY_HOTREMOVE))
-+		return -EOPNOTSUPP;
-+
-+	if (!mem_device || mem_device->removing)
-+		return 0;
-+
-+	ret = acpi_memory_prepare_remove_blocks(mem_device);
-+	if (ret)
-+		acpi_memory_cancel_remove(device);
-+	return ret;
-+}
-+
-+static int acpi_memory_cancel_remove_child(struct acpi_device *device, void *not_used)
-+{
-+	acpi_memory_cancel_remove(device);
-+	return 0;
-+}
-+
-+/* Must be called under acpi_scan_lock after acpi_memory_prepare_remove(). */
-+void acpi_memory_cancel_remove(struct acpi_device *device)
-+{
-+	struct acpi_memory_device *mem_device = acpi_driver_data(device);
-+	struct acpi_device_physical_node *pn;
-+	struct memory_block *mem;
-+
-+	acpi_dev_for_each_child_reverse(device, acpi_memory_cancel_remove_child, NULL);
-+
-+	if (device->handler != &memory_device_handler)
-+		return;
-+
-+	if (!mem_device || !mem_device->removing)
-+		return;
-+
-+	mutex_lock(&device->physical_node_lock);
-+	list_for_each_entry(pn, &device->physical_node_list, node) {
-+		if (!memory_block_is_device(pn->dev))
-+			continue;
-+
-+		mem = to_memory_block(pn->dev);
-+		if (!acpi_memory_block_is_enabled(mem_device, mem))
-+			continue;
-+
-+		memory_block_cancel_remove(pn->dev);
-+	}
-+	mutex_unlock(&device->physical_node_lock);
-+
-+	mem_device->removing = false;
-+}
-+
- static int acpi_memory_enable_device(struct acpi_memory_device *mem_device)
+ static bool armv8pmu_can_use_pmccntr(struct pmu_hw_events *cpuc,
+ 				     struct perf_event *event)
  {
- 	acpi_handle handle = mem_device->device->handle;
-@@ -368,4 +499,13 @@ void __init acpi_memory_hotplug_init(void)
- 	acpi_scan_add_handler(&memory_device_handler);
+ 	struct arm_pmu *cpu_pmu = to_arm_pmu(event->pmu);
+ 	struct hw_perf_event *hwc = &event->hw;
+ 	unsigned long evtype = hwc->config_base & ARMV8_PMU_EVTYPE_EVENT;
++	int cpu = event->cpu;
+ 
+ 	if (evtype != ARMV8_PMUV3_PERFCTR_CPU_CYCLES)
+ 		return false;
+ 
++	if (cpu < 0 && cpuc == raw_cpu_ptr(cpu_pmu->hw_events))
++		cpu = raw_smp_processor_id();
++
++	if (armv8pmu_cycle_reserved_for_watchdog(cpu_pmu, event, cpu))
++		return false;
++
+ 	/*
+ 	 * A CPU_CYCLES event with threshold counting cannot use PMCCNTR_EL0
+ 	 * since it lacks threshold support.
+@@ -1021,15 +1081,17 @@ static int armv8pmu_get_event_idx(struct pmu_hw_events *cpuc,
+ 	unsigned long evtype = hwc->config_base & ARMV8_PMU_EVTYPE_EVENT;
+ 
+ 	/* Always prefer to place a cycle counter into the cycle counter. */
+-	if (armv8pmu_can_use_pmccntr(cpuc, event)) {
++	if (!test_bit(ARMV8_PMU_CYCLE_IDX, cpuc->used_mask) &&
++	    armv8pmu_can_use_pmccntr(cpuc, event)) {
+ 		if (!test_and_set_bit(ARMV8_PMU_CYCLE_IDX, cpuc->used_mask))
+ 			return ARMV8_PMU_CYCLE_IDX;
+-		else if (armv8pmu_event_is_64bit(event) &&
+-			   armv8pmu_event_want_user_access(event) &&
+-			   !armv8pmu_has_long_event(cpu_pmu))
+-				return -EAGAIN;
+ 	}
+ 
++	if (armv8pmu_event_is_64bit(event) &&
++	    armv8pmu_event_want_user_access(event) &&
++	    !armv8pmu_has_long_event(cpu_pmu))
++		return -EAGAIN;
++
+ 	/*
+ 	 * Always prefer to place a instruction counter into the instruction counter,
+ 	 * but don't expose the instruction counter to userspace access as userspace
+@@ -1046,7 +1108,7 @@ static int armv8pmu_get_event_idx(struct pmu_hw_events *cpuc,
+ 	/*
+ 	 * Otherwise use events counters
+ 	 */
+-	if (armv8pmu_event_is_chained(event))
++	if (armv8pmu_event_needs_chaining(event))
+ 		return	armv8pmu_get_chain_idx(cpuc, cpu_pmu);
+ 	else
+ 		return armv8pmu_get_single_idx(cpuc, cpu_pmu);
+@@ -1250,7 +1312,9 @@ static int __armv8_pmuv3_map_event(struct perf_event *event,
+ 			return -EINVAL;
+ 		if (armv8pmu_event_is_64bit(event) &&
+ 		    (hw_event_id != ARMV8_PMUV3_PERFCTR_CPU_CYCLES ||
+-		     armpmu->avoid_pmccntr) &&
++		     armpmu->avoid_pmccntr ||
++		     armv8pmu_cycle_reserved_for_watchdog(armpmu, event,
++							  event->cpu)) &&
+ 		    !armv8pmu_has_long_event(armpmu))
+ 			return -EOPNOTSUPP;
+ 
+diff --git a/include/linux/nmi.h b/include/linux/nmi.h
+index 805449f1fa79..27c40e7f8bff 100644
+--- a/include/linux/nmi.h
++++ b/include/linux/nmi.h
+@@ -106,15 +106,34 @@ bool watchdog_touch_budget_allow(bool hrint_advanced, unsigned int *consec,
+ #endif
+ 
+ #if defined(CONFIG_HARDLOCKUP_DETECTOR_PERF)
++struct cpumask;
++struct perf_event;
+ extern void hardlockup_detector_perf_stop(void);
+ extern void hardlockup_detector_perf_restart(void);
+ extern void hardlockup_config_perf_event(const char *str);
+ extern void hardlockup_detector_perf_adjust_period(u64 period);
++bool hardlockup_detector_perf_is_watchdog_event(const struct perf_event *event);
++bool hardlockup_detector_perf_uses_cycles(int cpu,
++					  const struct cpumask *pmu_cpus,
++					  u64 raw_mask, u64 raw_cycles);
+ #else
++struct cpumask;
++struct perf_event;
+ static inline void hardlockup_detector_perf_stop(void) { }
+ static inline void hardlockup_detector_perf_restart(void) { }
+ static inline void hardlockup_config_perf_event(const char *str) { }
+ static inline void hardlockup_detector_perf_adjust_period(u64 period) { }
++static inline bool hardlockup_detector_perf_is_watchdog_event(const struct perf_event *event)
++{
++	return false;
++}
++
++static inline bool
++hardlockup_detector_perf_uses_cycles(int cpu, const struct cpumask *pmu_cpus,
++				     u64 raw_mask, u64 raw_cycles)
++{
++	return false;
++}
+ #endif
+ 
+ void watchdog_hardlockup_stop(void);
+diff --git a/include/linux/perf/arm_pmu.h b/include/linux/perf/arm_pmu.h
+index 02d2c7f45b52..d27cf3d01c74 100644
+--- a/include/linux/perf/arm_pmu.h
++++ b/include/linux/perf/arm_pmu.h
+@@ -110,6 +110,7 @@ struct arm_pmu {
+ 	int		(*map_pmuv3_event)(unsigned int eventsel);
+ 	DECLARE_BITMAP(cntr_mask, ARMPMU_MAX_HWEVENTS);
+ 	bool		secure_access; /* 32-bit ARM only */
++	bool		irq_is_nmi;
+ 	struct platform_device	*plat_device;
+ 	struct pmu_hw_events	__percpu *hw_events;
+ 	struct hlist_node	node;
+@@ -191,6 +192,7 @@ void armpmu_free(struct arm_pmu *pmu);
+ int armpmu_register(struct arm_pmu *pmu);
+ int armpmu_request_irq(struct arm_pmu * __percpu *armpmu, int irq, int cpu);
+ void armpmu_free_irq(struct arm_pmu * __percpu *armpmu, int irq, int cpu);
++void armpmu_update_irq_nmi(struct arm_pmu *pmu);
+ 
+ #define ARMV8_PMU_PDEV_NAME "armv8-pmu"
+ 
+diff --git a/include/linux/perf/arm_pmuv3.h b/include/linux/perf/arm_pmuv3.h
+index d698efba28a2..500d256474cd 100644
+--- a/include/linux/perf/arm_pmuv3.h
++++ b/include/linux/perf/arm_pmuv3.h
+@@ -315,4 +315,9 @@
+ 
+ #include <asm/arm_pmuv3.h>
+ 
++#if IS_ENABLED(CONFIG_KUNIT)
++struct perf_event;
++bool armv8pmu_is_watchdog_cycle_event(struct perf_event *event);
++#endif
++
+ #endif
+diff --git a/kernel/watchdog_perf.c b/kernel/watchdog_perf.c
+index a4f677c16b20..3c079b3cc558 100644
+--- a/kernel/watchdog_perf.c
++++ b/kernel/watchdog_perf.c
+@@ -12,6 +12,7 @@
+ 
+ #define pr_fmt(fmt) "NMI watchdog: " fmt
+ 
++#include <linux/cpumask.h>
+ #include <linux/panic.h>
+ #include <linux/nmi.h>
+ #include <linux/atomic.h>
+@@ -22,8 +23,12 @@
+ #include <linux/perf_event.h>
+ 
+ static DEFINE_PER_CPU(struct perf_event *, watchdog_ev);
++static DEFINE_PER_CPU(bool, watchdog_ev_fallback);
++static DEFINE_PER_CPU(bool, watchdog_configured_cpu);
+ 
+ static atomic_t watchdog_cpus = ATOMIC_INIT(0);
++static atomic_t watchdog_fallback_cpus = ATOMIC_INIT(0);
++static atomic_t watchdog_configured_cpus = ATOMIC_INIT(0);
+ 
+ #ifdef CONFIG_HARDLOCKUP_CHECK_TIMESTAMP
+ static DEFINE_PER_CPU(ktime_t, last_timestamp);
+@@ -118,11 +123,97 @@ static void watchdog_overflow_callback(struct perf_event *event,
+ 	watchdog_hardlockup_check(smp_processor_id(), regs);
  }
  
-+int acpi_memory_prepare_remove(struct acpi_device *device)
+-static struct perf_event *hardlockup_detector_event_create(unsigned int cpu)
++bool hardlockup_detector_perf_is_watchdog_event(const struct perf_event *event)
 +{
-+	return 0;
++	return event && event->overflow_handler == watchdog_overflow_callback;
++}
++EXPORT_SYMBOL_GPL(hardlockup_detector_perf_is_watchdog_event);
++
++static bool wd_attr_is_cycles(const struct perf_event_attr *attr,
++			      u64 raw_mask, u64 raw_cycles)
++{
++	if (attr->type == PERF_TYPE_HARDWARE &&
++	    attr->config == PERF_COUNT_HW_CPU_CYCLES)
++		return true;
++
++	return raw_mask && attr->type == PERF_TYPE_RAW &&
++	       (attr->config & raw_mask) == raw_cycles;
 +}
 +
-+void acpi_memory_cancel_remove(struct acpi_device *device)
++void watchdog_hardlockup_start(void)
 +{
++	bool active = (watchdog_enabled & WATCHDOG_HARDLOCKUP_ENABLED) &&
++		      watchdog_thresh > 0;
++	int cpu, count = 0;
++
++	for_each_possible_cpu(cpu) {
++		bool on = active && cpumask_test_cpu(cpu, &watchdog_cpumask);
++
++		WRITE_ONCE(per_cpu(watchdog_configured_cpu, cpu), on);
++		if (on)
++			count++;
++	}
++	atomic_set_release(&watchdog_configured_cpus, count);
 +}
 +
- #endif /* CONFIG_ACPI_HOTPLUG_MEMORY */
-diff --git a/drivers/acpi/internal.h b/drivers/acpi/internal.h
-index 40f875b265a9..6eb2411b3d25 100644
---- a/drivers/acpi/internal.h
-+++ b/drivers/acpi/internal.h
-@@ -81,6 +81,8 @@ acpi_status acpi_hotplug_schedule(struct acpi_device *adev, u32 src);
- bool acpi_queue_hotplug_work(struct work_struct *work);
- void acpi_device_hotplug(struct acpi_device *adev, u32 src);
- bool acpi_scan_is_offline(struct acpi_device *adev, bool uevent);
-+int acpi_memory_prepare_remove(struct acpi_device *adev);
-+void acpi_memory_cancel_remove(struct acpi_device *adev);
++bool hardlockup_detector_perf_uses_cycles(int cpu,
++					  const struct cpumask *pmu_cpus,
++					  u64 raw_mask, u64 raw_cycles)
++{
++	bool primary_uses_cycles = wd_attr_is_cycles(&wd_hw_attr, raw_mask,
++						     raw_cycles);
++	bool fallback_uses_cycles = wd_attr_is_cycles(&fallback_wd_hw_attr,
++						      raw_mask, raw_cycles);
++	unsigned int c;
++
++	if (cpu >= 0 && (unsigned int)cpu >= nr_cpu_ids)
++		return false;
++
++	if (cpu >= 0) {
++		if (primary_uses_cycles)
++			return READ_ONCE(per_cpu(watchdog_ev, cpu)) ||
++			       READ_ONCE(per_cpu(watchdog_configured_cpu, cpu));
++
++		return fallback_uses_cycles &&
++		       READ_ONCE(per_cpu(watchdog_ev_fallback, cpu));
++	}
++
++	if (primary_uses_cycles) {
++		if (!atomic_read_acquire(&watchdog_cpus) &&
++		    !atomic_read_acquire(&watchdog_configured_cpus))
++			return false;
++		if (!pmu_cpus)
++			return true;
++
++		for_each_cpu(c, pmu_cpus) {
++			if (READ_ONCE(per_cpu(watchdog_ev, c)) ||
++			    READ_ONCE(per_cpu(watchdog_configured_cpu, c)))
++				return true;
++		}
++		return false;
++	}
++
++	if (!fallback_uses_cycles ||
++	    !atomic_read_acquire(&watchdog_fallback_cpus))
++		return false;
++	if (!pmu_cpus)
++		return true;
++
++	for_each_cpu(c, pmu_cpus) {
++		if (READ_ONCE(per_cpu(watchdog_ev_fallback, c)))
++			return true;
++	}
++	return false;
++}
++EXPORT_SYMBOL_GPL(hardlockup_detector_perf_uses_cycles);
++
++static struct perf_event *hardlockup_detector_event_create(unsigned int cpu,
++							  bool *used_fallback)
+ {
+ 	struct perf_event_attr *wd_attr;
+ 	struct perf_event *evt;
  
- acpi_status acpi_sysfs_table_handler(u32 event, void *table, void *context);
- void acpi_scan_table_notify(void);
++	*used_fallback = false;
+ 	wd_attr = &wd_hw_attr;
+ 	wd_attr->sample_period = hw_nmi_get_sample_period(watchdog_thresh);
+ 
+@@ -134,6 +225,8 @@ static struct perf_event *hardlockup_detector_event_create(unsigned int cpu)
+ 		wd_attr->sample_period = hw_nmi_get_sample_period(watchdog_thresh);
+ 		evt = perf_event_create_kernel_counter(wd_attr, cpu, NULL,
+ 						       watchdog_overflow_callback, NULL);
++		if (!IS_ERR(evt))
++			*used_fallback = true;
+ 	}
+ 
+ 	return evt;
+@@ -146,23 +239,30 @@ static struct perf_event *hardlockup_detector_event_create(unsigned int cpu)
+ void watchdog_hardlockup_enable(unsigned int cpu)
+ {
+ 	struct perf_event *evt;
++	bool used_fallback;
+ 
+ 	WARN_ON_ONCE(cpu != smp_processor_id());
+ 
+-	evt = hardlockup_detector_event_create(cpu);
++	evt = hardlockup_detector_event_create(cpu, &used_fallback);
+ 	if (IS_ERR(evt)) {
+ 		pr_debug("Perf event create on CPU %d failed with %ld\n", cpu,
+ 			 PTR_ERR(evt));
+ 		return;
+ 	}
+ 
++	WARN_ONCE(this_cpu_read(watchdog_ev), "unexpected watchdog_ev leak");
++	WRITE_ONCE(*this_cpu_ptr(&watchdog_ev), evt);
++	if (used_fallback) {
++		WRITE_ONCE(*this_cpu_ptr(&watchdog_ev_fallback), true);
++		atomic_inc_return_release(&watchdog_fallback_cpus);
++	} else {
++		WRITE_ONCE(*this_cpu_ptr(&watchdog_ev_fallback), false);
++	}
++
+ 	/* use original value for check */
+ 	if (!atomic_fetch_inc(&watchdog_cpus))
+ 		pr_info("Enabled. Permanently consumes one hw-PMU counter.\n");
+ 
+-	WARN_ONCE(this_cpu_read(watchdog_ev), "unexpected watchdog_ev leak");
+-	this_cpu_write(watchdog_ev, evt);
+-
+ 	watchdog_init_timestamp();
+ 	perf_event_enable(evt);
+ }
+@@ -180,7 +280,11 @@ void watchdog_hardlockup_disable(unsigned int cpu)
+ 	if (event) {
+ 		perf_event_disable(event);
+ 		perf_event_release_kernel(event);
+-		this_cpu_write(watchdog_ev, NULL);
++		WRITE_ONCE(*this_cpu_ptr(&watchdog_ev), NULL);
++		if (this_cpu_read(watchdog_ev_fallback)) {
++			WRITE_ONCE(*this_cpu_ptr(&watchdog_ev_fallback), false);
++			atomic_dec(&watchdog_fallback_cpus);
++		}
+ 		atomic_dec(&watchdog_cpus);
+ 	}
+ }
+@@ -260,6 +364,7 @@ int __init watchdog_hardlockup_probe(void)
+ {
+ 	struct perf_event *evt;
+ 	unsigned int cpu;
++	bool used_fallback;
+ 	int ret;
+ 
+ 	if (!arch_perf_nmi_is_available())
+@@ -273,7 +378,7 @@ int __init watchdog_hardlockup_probe(void)
+ 	 * The event is released immediately.
+ 	 */
+ 	cpu = raw_smp_processor_id();
+-	evt = hardlockup_detector_event_create(cpu);
++	evt = hardlockup_detector_event_create(cpu, &used_fallback);
+ 	if (IS_ERR(evt)) {
+ 		pr_info("Perf NMI watchdog permanently disabled\n");
+ 		ret = PTR_ERR(evt);
 -- 
-2.43.7
+2.32.0
 
