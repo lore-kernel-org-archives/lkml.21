@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798511481;
-	b=BJYhWQCQ0MrgKeqTCifZ6HQxU+VDQj1uUXI1cAQdZnBOR9cGwQF+8e40JZX+yxnzQ7sH
-	 PcwiXMTwuyg/4+R3yO6bBEiRIPamqFLlPuXnKWNC9ILalQd/Qm8jHuo1jKciMetK/474m
-	 GrzPJPInzNvC13a9v4CiCXFjO0VI2ynOde3RxXyuXfZnfSrNUwSkfsOTiPJY9d8vbgxgo
-	 Y/ymTfccavaEuT3Avuzzq1+WO4ZY3adhcJ583SzrC81cHDVpsnMfcsXJsFGQyUgITac9e
-	 RhAYAatWUoR9SFIMdDARoqSx2SPDHaHMd4p95uRiqb3Ssx49pi5EaK2HVgkcSmCE6ZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798511481;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=jZ52dmKDZ+/a0a+rmdS+IAcaa/cb0H30YbxyT86Euwo=;
-	b=OdQfBJ+1lajJ23spyIJT/nn5CnSFn3Ix85+edZAETq9TSVmIa3DFuKmoo6yXd2EU6aj5
-	 o5TSrriVtgg2ak5bBB/QxHAvSHEpan/lC2+2BTQt/g6fzGBX2JvHDxD57snK06KVUR1tC
-	 GttXm2dOCChKE94PLYW09FG79oETHSAy45VlxIundWpjr6NASkeM/LN93UNgwhpxOy2MN
-	 gNpAX4Mw3Z982pGydRqOQpOcNzlG3CKxPiVrjbYk3l019YKKytLgCCtO+SEmWr5igOeRB
-	 QB3JPnL2qgEsBq7EWf25x2768Uf4wTp37112BSTGu5gGfBfXvkujKdgksRtbND2tWZg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b0+JRMWN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798511498;
+	b=of38MPfs4RlrvODiMJo18Y6hLjYXebUV8exvrunBCvuO9ltA8FIELBKkQDVGvPzbXb80
+	 3eSlACXfj9iadMEoPEFJBN0H5wmDjAod5XbGIzqwyNu93g+LwtWtI1zn9tZCDE21fXTuN
+	 h9kEqfRBdd2+w3gHSAIYM8WqIGWRd/gEHne28GbQfse4/mQ2GP0UYxPjBN+z2OXmWrcSt
+	 +w0q1uY9qYz/rbq0KklngaT+lVG/Ex34Y8IXAboQsoTulYO4nlYd428HKGYRSqnJfTR4D
+	 rth0hK252/lJyjxBrhPX4qqwNPr55TWwOugvVydqbn/QoMdAHt//QvApDdb0C8KPHPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798511498;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=At4/8RCxsMTZC60+m/fOKfmsNu5MNvWG9dkKqHBPR+I=;
+	b=PDpPlhVu278w5aHhuGxFTyYQ5zZ5iHBNP7GhVle5vvjPmxtFCoyvJycsTfsBYjkhKm3c
+	 fJtF1XKb+PiLIc1Pjcenb5QptNpzYCK6dtLyb+S/IL9UsAWzdr3UMWAU+BxfGyE1gBVpv
+	 /6t3AFW/gALiMLYQcUzgrZEkhMTKeroiWe7yXjzgyXZOqChoBH7lCx7v1wfTq+OcmsU1V
+	 OTOGXJ3Lk1Inq/2E1QZbfWcjly2TQhBBnGxoLLKnCXEHlcI1FBuP/dwCqleeCRwFz9/FL
+	 wB3gZsnuPWg6wSNs3ioHuH9S4JrX7rEzzl6VKI2gng5nI48ViWkguBjYGgeQdnRgQyg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Bvb/zo1r";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FBD606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 02:31:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01FBD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932F0606A31F;
+	Tue, 29 Dec 2026 02:31:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b0+JRMWN
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5603e0fe3bcso66447521cf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 18:31:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798511480; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PIt+GKmuKseEsV8CJ37Kw7DCz6paUddkbowQgMEStuYkMP3dkQSVH+GLfx1PT5hkxa
-         tFEkCMnE758lzXBmxX8inqYzPA6sYpVyrpWttP8JWKYJk4XF+7dHp3Q3sZxqvwWblX8+
-         ykx7VUFGENhoS9oHnaOjzlDTdNu43YmBeaXLBOJFlBDFG+dnS4H99/Pyv9VtW5heX9Pa
-         y7+Ns36Ig14rGMDxuhysOOPgU74SL4U3R3lEnpDYZ6rEHvZrYdALC2ZgsITK3FpjeKb+
-         cj8e9HV2biboM9E+IAZ026EJRcPzybZg1Yy61M8sjXrO8mUXns0GUpUb3JxDQ1FqX7ag
-         Eaxg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=jZ52dmKDZ+/a0a+rmdS+IAcaa/cb0H30YbxyT86Euwo=;
-        fh=zG0/ZBpGt+3WHUcsn8kC8fE813wvK3pqP06NbK3q9BA=;
-        b=qG15J51FxgTvBhaMh2Yel3Yy9cBV8Jz7LEPoBLdW3py+GXKq98bb+D02zp/lHlgsZr
-         wKRL0xu+hiJd6r6yJPFPr9Ex+Pjys4KQzel93HIKPkOLwwY0Fi3nEJYAHnfqV7rZNffr
-         puZNkGIa8954GahlYmWHJrD3y1uVpdy+CZ0UbFJoZWKlC5oIDXQUBtxyzGycYEUP7EPt
-         Wq9LKmoIQYldQs5O/OsInspNq1K2/9o2EPQMSwGocuNY6DRtvQAYCxzlIk42RchFw/au
-         58NYgFfk58ncx9CcYgu0Dt6wOFL7ovx1F6D5XpnQ6glTymf112Xm7jma2lcU1oI8YWi9
-         83bw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798511480; x=1799116280; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jZ52dmKDZ+/a0a+rmdS+IAcaa/cb0H30YbxyT86Euwo=;
-        b=b0+JRMWN1LeyJsNwk3MqcyCyVZTCLy86jCNSwrwhEfwlKoVyQ7DsmAmr/czZTcTTsP
-         QS7JuHgXM2LG17/3T88I7C+TpJ7zXsfi+cTe/ly9nsTZILIoSmVxel7HdSG3jetpS6Dr
-         rscShlu8Qa3YlnIZzCv6GPz6dZBb5E3a2NfOEpnrAeYCHyBtKS/SxppxHnjSx/zKeST9
-         +O5UXQCxFlQb1cXMV6vuSyV44fgJeRI+I5SnLdKuxQU2rnQD0k/JvDdqsMzAa/0cSSwB
-         vt3YlpidH69+lzPCBJnJk4gYmlRJnBYVn4ZQCmtitfWO2zD61MHY/UrSQJZIjPkAM1+b
-         0vcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798511480; x=1799116280;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jZ52dmKDZ+/a0a+rmdS+IAcaa/cb0H30YbxyT86Euwo=;
-        b=lVhsfLn08EwejM530tjExXTXMSzG7jAk3wu7bJwQL/TA3OVyYfe5Vb33dEhcRUin6E
-         DvfdwZKITuRWhKdcW4Q+fujGIcpI4BB3O2sPNeAnaed+2bIEdm8rpS9R5Q4UVZmFL8SI
-         ybArybF0hIOVsphVfCdgO/zia0+eOn88VXBUrvterkrW7lFLtFMpjnhDvqItgKRg9MX5
-         S9h/o1plsDWNzwgctTE5rSkUy/7oudn6qpeCg3SSctsFiR27cjTha5TlHD15CDksNSbW
-         +s/lS+eL8a8VjzDEIhpXmu9QCet9iaXxxENQ1fBZ9OKS5N6CEHePQiKMXKvgJvHAe+FY
-         jFjA==
-X-Forwarded-Encrypted: i=1; AL+hErEO23cTxE9K8Tbshew8FTuLz0xAwvz6SmgzXnoby/bDhruOQkzLF1flHD3MO66u2cvny9/tHx4i6dYFQvI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYtD0mcuhsi6orrsQYJIZ7czvmsSkujipEI2bggte0yHRUM2/3
-	yWUSh3WZkOUJvLrMbIP142OvEjQXsraDTfk/X/GorDtYxhAgZXKoArzL4F/16tCm6PeZh7yZb11
-	Dq2NiVtMf3Y+wwbXUKh9T2RD1smrutuk=
-X-Gm-Gg: AZFdTZf3aVjCueR9QVwz96x1B0/h0E0XzmFtCeWin1KSifgCTOdA+iI27hJoGJHbhgh
-	oUtp2rzq8i3lxSqPodRPLjaRlFvKKUD2mkfnT1u67KI9RPH2+KxoSphFSKqundOjdBqnjthcSIv
-	wuOwf4Yt87mLkvWsKA7W/v7GMQZ+KPYEVSkbyALn+o3+aDVS2VtBRcnTr8lfJ+VSHMxLuLse55u
-	wAh1EnFKxfiaFsucCfW8dJ88T1aBeBO8OIi3whAzzED+fTtouKXyg2DItppgyExYGW6oWrwNoh0
-	lxwkIoUUMDlRGe3ahTnhHJEHydoru7+pzeBpm5EyVDoS/KDV+hahVXTblYqckdHQKoMlOpxucr3
-	mah6ddqlSBqBH8nsmpY0P194i2siB8lqoUZx+GI9yGXjLvMaZCj2cPUoZHnI=
-X-Received: by 2002:ac8:5dce:0:b0:560:472f:591d with SMTP id
- d75a77b69052e-5608f483a57mr366981471cf.44.1798511480028; Mon, 28 Dec 2026
- 18:31:20 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bvb/zo1r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 081FD1F000DA;
+	Tue, 29 Dec 2026 02:31:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798511498;
+	bh=At4/8RCxsMTZC60+m/fOKfmsNu5MNvWG9dkKqHBPR+I=;
+	h=From:To:Cc:Subject:Date;
+	b=Bvb/zo1rd4XFdtoe+f2EpU+5oSfJzuQN8y4z0plFe41nMvx6QwrVpkdAXW1F5rgPu
+	 GgMJ2sowu452/AGzNGMIaNeLrTaMPaHhC1RS6BaI72l9X8qPFJgaGgN6uJ8OONveuI
+	 6xXlwlhRr/JaRX02lve6nbnD7Li91oGzwm5+IB3mFwNHa4h3pM+ARjoFrCiR490p7z
+	 /geZ2AScn5jpz5lYoH8UeubBk3+r5KiDEonQ9P6N1mAQj5RStJo5+83Gw3IAMvpbix
+	 7/X3b8xqhx/XwECPk9dqWFZFCUN33ebM4kKCZOgVjWy71ILAvEqiaYV6BQoVEWynj5
+	 ufkXxTip1Xbsw==
+From: Chao Yu <chao@kernel.org>
+To: jaegeuk@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
+	syzbot+8b85865808c8908a0d8c@syzkaller.appspotmail.com,
+	syzbot+942fb6ce3ac2843a1420@syzkaller.appspotmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/6] f2fs: fix to do sanity check on block_count in sanity_check_raw_super()
+Date: Tue, 29 Dec 2026 02:31:32 +0000
+Message-ID: <20261229023131.2696015-7-chao@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,31 +60,189 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227101045.1829312-1-r772577952@gmail.com> <azLtoUDlhRWUNc5V@shutemov.name>
-In-Reply-To: <azLtoUDlhRWUNc5V@shutemov.name>
-From: Jiaming Zhang <r772577952@gmail.com>
-Date: Tue, 29 Dec 2026 10:30:42 +0800
-X-Gm-Features: Aa3M54p7mdBLoh7p2_W9BqETMJE9Roqkkyviw42DGdjOYv0uLrDZvO4rvtTjpPs
-Message-ID: <CANypQFaZuH=0T_SnHWMgzFvfUPrGe1uRhP+V6stw8yqen1UEDA@mail.gmail.com>
-Subject: Re: [PATCH] mm: annotate data race on compound_info in folio_flags helpers
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 28, 2026 at 03:16:39PM -0800, Kiryl Shutsemau (Meta) wrote:
-> Wouldn't READ_ONCE() be a better fit? That's what the other lockless
-> readers of compound_info use.
->
-> Actually, I think we can go back to PageTail() here. It was open-coded in
-> 4de22b2a6a74 because of page_is_fake_head(), which is gone since
-> 32c440d67e6c ("mm: drop fake head checks"). PageTail() is now just
-> READ_ONCE(page->compound_info) & 1.
+From: Chao Yu <chao@kernel.org>
 
-Thanks for the review!
+syzbot reported hung tasks in f2fs_balance_fs() and f2fs_llseek() on
+crafted images whose superblock declares a block_count (e.g. 16384
+blocks) larger than the backing device (5053 blocks / 40427 sectors):
 
-I think your suggestion makes sense, and I will update these two sites
-to PageTail(page) in v2.
+  attempt to access beyond end of device
+  loop0: rw=0, sector=88936, nr_sectors = 8 limit=40427
 
-Best regards,
-Jiaming Zhang
+  INFO: task kworker/u8:12:3318 blocked for more than 143 seconds.
+        Not tainted syzkaller #0
+  Workqueue: writeback wb_workfn (flush-7:0)
+  Call Trace:
+   <TASK>
+   __schedule+0x1760/0x5ba0
+   rt_mutex_schedule+0x76/0xf0
+   __rt_mutex_slowlock_locked+0x1f86/0x25f0
+   rwbase_write_lock+0x14c/0x780
+   f2fs_down_write_trace+0x34/0x1f0
+   f2fs_balance_fs+0x5d1/0x810
+   f2fs_write_inode+0x369/0x510
+   __writeback_single_inode+0x6a0/0x1230
+   writeback_sb_inodes+0x9db/0x1aa0
+   __writeback_inodes_wb+0x114/0x250
+   wb_writeback+0x42f/0xad0
+   wb_workfn+0xc98/0x10f0
+   </TASK>
+
+  INFO: task syz.1.23:6086 blocked for more than 143 seconds.
+        Tainted: G        W           syzkaller #0
+  Call Trace:
+   <TASK>
+   __schedule+0x16f3/0x4c20
+   rt_mutex_schedule+0x77/0xf0
+   __rt_mutex_slowlock_locked+0x1e04/0x25e0
+   __rwbase_read_lock+0xbc/0x180
+   down_read+0x127/0x1f0
+   f2fs_llseek+0x1e5/0x1840
+   __x64_sys_lseek+0x155/0x1f0
+   </TASK>
+
+In sanity_check_raw_super(), raw_super->block_count is validated only
+against segment_count and never against the backing block device size.
+On an oversized image, mount succeeds and the main area extends past
+the end of the device. When foreground GC (f2fs_balance_fs() ->
+f2fs_gc()) selects a victim segment beyond the device end, every read
+fails in bio_check_eod(). Because no blocks can be migrated
+(seg_freed == 0) and no write error triggers stop_checkpoint, f2fs_gc()
+loops indefinitely while holding gc_lock (and callers such as
+f2fs_fallocate() hold i_rwsem), hanging writeback, checkpoint, and
+concurrent lseek() threads.
+
+Validate raw_super->block_count against the backing device capacity
+during mount:
+- For single-device mounts, check in sanity_check_raw_super() using
+  bdev_nr_bytes(sb->s_bdev) >> le32_to_cpu(raw_super->log_blocksize)
+  (since sb->s_blocksize_bits is not yet updated at that point).
+  Also check the end of main area in sanity_check_area_boundary(), as
+  segment0_blkaddr plus segment_count can still exceed the device when
+  block_count doesn't.
+- For multi-device mounts, check each device's expected block count
+  against its bdev size and verify raw_super->block_count against the
+  sum of all device capacities in f2fs_scan_devices().
+
+Reported-by: syzbot+8b85865808c8908a0d8c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=8b85865808c8908a0d8c
+Reported-by: syzbot+942fb6ce3ac2843a1420@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=942fb6ce3ac2843a1420
+Fixes: aff063e266cb ("f2fs: add super block operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chao Yu <chao@kernel.org>
+---
+v2:
+- check the end of main area against device size as well.
+
+ fs/f2fs/super.c | 57 ++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 56 insertions(+), 1 deletion(-)
+
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+index d72369f45e61..30f5043ba741 100644
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -4028,6 +4028,14 @@ static int __f2fs_commit_super(struct f2fs_sb_info *sbi, struct folio *folio,
+ 	return ret;
+ }
+ 
++/* sbi->log_blocksize and sb->s_blocksize_bits are not initialized yet */
++static u64 raw_super_dev_blocks(struct f2fs_sb_info *sbi,
++				struct f2fs_super_block *raw_super)
++{
++	return bdev_nr_bytes(sbi->sb->s_bdev) >>
++				le32_to_cpu(raw_super->log_blocksize);
++}
++
+ static inline bool sanity_check_area_boundary(struct f2fs_sb_info *sbi,
+ 					struct folio *folio, pgoff_t index)
+ {
+@@ -4094,7 +4102,18 @@ static inline bool sanity_check_area_boundary(struct f2fs_sb_info *sbi,
+ 			  main_blkaddr, seg_end_blkaddr,
+ 			  segment_count_main << log_blocks_per_seg);
+ 		return true;
+-	} else if (main_end_blkaddr < seg_end_blkaddr) {
++	}
++
++	/* multi-device image is checked in f2fs_scan_devices() */
++	if (!RDEV(0).path[0] &&
++	    main_end_blkaddr > raw_super_dev_blocks(sbi, raw_super)) {
++		f2fs_info(sbi, "MAIN_AREA end (%llu) exceeds device size (%llu blocks)",
++			  main_end_blkaddr,
++			  raw_super_dev_blocks(sbi, raw_super));
++		return true;
++	}
++
++	if (main_end_blkaddr < seg_end_blkaddr) {
+ 		int err = 0;
+ 		char *res;
+ 
+@@ -4255,6 +4274,16 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
+ 		return -EFSCORRUPTED;
+ 	}
+ 
++	/* multi-device image is checked in f2fs_scan_devices() */
++	if (!RDEV(0).path[0] &&
++	    le64_to_cpu(raw_super->block_count) >
++				raw_super_dev_blocks(sbi, raw_super)) {
++		f2fs_info(sbi, "block_count (%llu) exceeds device size (%llu blocks)",
++			  le64_to_cpu(raw_super->block_count),
++			  raw_super_dev_blocks(sbi, raw_super));
++		return -EFSCORRUPTED;
++	}
++
+ 	if (__F2FS_HAS_FEATURE(raw_super, F2FS_FEATURE_DEVICE_ALIAS) &&
+ 	    (!RDEV(0).path[0] || !RDEV(1).path[0])) {
+ 		f2fs_info(sbi, "Device aliasing requires a multi-device configuration");
+@@ -5102,6 +5131,7 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
+ 	unsigned int max_devices = MAX_DEVICES;
+ 	unsigned int logical_blksize;
+ 	blk_mode_t mode = sb_open_mode(sbi->sb->s_flags);
++	u64 total_dev_blocks = 0;
+ 	int i;
+ 
+ 	/* Initialize single device information */
+@@ -5174,6 +5204,24 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
+ 		/* to release errored devices */
+ 		sbi->s_ndevs = i + 1;
+ 
++		if (max_devices > 1) {
++			u64 bdev_blocks = bdev_nr_bytes(FDEV(i).bdev) >>
++					sbi->log_blocksize;
++			u64 expected_blocks =
++				((u64)FDEV(i).total_segments <<
++					sbi->log_blocks_per_seg) +
++				(i == 0 ?
++				 le32_to_cpu(raw_super->segment0_blkaddr) : 0);
++
++			if (expected_blocks > bdev_blocks) {
++				f2fs_info(sbi, "Device [%2d] (%s) expected blocks (%llu) exceeds device size (%llu blocks)",
++					  i, FDEV(i).path, expected_blocks,
++					  bdev_blocks);
++				return -EFSCORRUPTED;
++			}
++			total_dev_blocks += bdev_blocks;
++		}
++
+ 		if (logical_blksize != bdev_logical_block_size(FDEV(i).bdev))
+ 			sbi->aligned_blksize = false;
+ 
+@@ -5201,6 +5249,13 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
+ 			  FDEV(i).total_segments,
+ 			  FDEV(i).start_blk, FDEV(i).end_blk);
+ 	}
++	if (max_devices > 1 &&
++	    le64_to_cpu(raw_super->block_count) > total_dev_blocks) {
++		f2fs_info(sbi, "block_count (%llu) exceeds total device size (%llu blocks)",
++			  le64_to_cpu(raw_super->block_count),
++			  total_dev_blocks);
++		return -EFSCORRUPTED;
++	}
+ 	return 0;
+ }
+ 
+-- 
+2.49.0
+
