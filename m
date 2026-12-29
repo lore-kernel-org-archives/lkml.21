@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798573405;
-	b=LymT+9n/ZrfBOw0DOdLF5x7esA907pzQk7JOfRS9cMftYyPKpXLGr5ZG9Jyi8PX5ow/D
-	 uWOI8/FTEIfRjL9ra1lcGO8r4x2yCfoAly018hUqwYaN9MvFKjbqHNT4VtXfcCgBe8koJ
-	 i3QE7oJNZcJB87eryIst3rtvnxQv4Yusro5h5MFZ3kvOnsSFw+0QXtx1Z9QUMVr6+ZanT
-	 IE3ZFeUs/5YEGJ9tarElLnve0aDYegsMSKbfCx58w3E7VHjCtLD6jYB2kaFHC+8lJ7wu1
-	 YbaAsXP1xC1GjsOC+BYeg/HZNvts2IcVI5dDULIBWIYYoNYzWpJoIOLpfVlb9vExrsg==
+	t=1798573410;
+	b=yTCXMlF3mq6aX3uFRSxRPbxyymJQlKuPC54Y5w9uqP50wn8yCY0+kbH9bYL9E+88gpzo
+	 4zAVobafpAQixpowEykPktM0eAG9QEtAhbtOKZodktGcz/J8Vn3yMPDc56Bmlzh2Zu5ms
+	 lu14FspcMo2e++QQ57wV3ZjxxBNmjMHsW1mHsBCLsjMVpkiWDeHP2iJgDNlZ2Buy6ysQA
+	 ZDEXRvrYA0cSawv3xFKRFQuuCybu/Kx1fs/SDrQ9w0iRbNu4Nyf6DHKHaF9roJYZrPuWm
+	 r8VoLfJHn/mjsUNJLJAbZsNwT/eum7E4tZcSR+otrLkXuEHlyiUC+vXdGy8kjO2uGuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798573405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798573410;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Oc+UQq5uBf/7HNxX/MAMkojUQEnELRXfWYX5hUZaSZ0=;
-	b=meR/gL/P15iJoHXaK2LVS1ngkZdXbPduv0xoy+o7amGRN9xlatP0Q+WYZ1/IaiH7g7iS
-	 c5Gej6Nuw0GI5IXhboceT/KeZ/thEc+eNr9zJN4QTsLiZXXHpDYZLKuTbr2iRqb/q4dMJ
-	 LrEt9G7z6/g3ne417GGfIcyeCDxsJmpCp9ObxuUTO4RHEEQgJ0ofdhHWuyOhrMDkpvHdu
-	 E4tDWoXGZqEHFhCHQz5d1vPIz15wRovvQP47jFnvHcIf2mChIKr9AIf5ZZv1fs1AVhGPQ
-	 O43dPSncG1t7t8mgEZ3L3W6sA3YOwCPleP+7zpEIgmBAoOymXUCdfr1MvZ4zu7qYOag==
+	bh=wneCykj/4H11fC26fKf3q+/0633UhFFEdfbs7S3hgVc=;
+	b=jFvyIsxOX6qPCn2vNPQcEgC6MO0t5acRFTLLm0TQTmTWQopBj6BXcpnU5xC37097qEP8
+	 hCCQZ3jMqlShSLos9uXEmiM3jtST4RIu15dd9at2ppCwj7hwXvhRe4VYIf8ymQv3KPdPm
+	 1ovKbbcOL0j+JovQrhBUx4o+oQNjFYd7SqJblz3GP0G+Fhfnv/CVLz26R4gY7mzq3YOo0
+	 mKhxZVbxF34czWkC/6/+UQhA9bKDtgX/oCJJxeLJo95zIwUF4XAlejf2FEEo4tZYmeAvv
+	 kyMCjoEfZkQthLuSSQFomOGA2gv+qjYNFyKV2GxkXxfJlhFied7EB7QIwLKitJGQyyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S3G0GmU3;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vJBjKBM0;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E0C606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:43:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9E0C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB0D606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:43:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECB0D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S3G0GmU3
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a456f1491so1208411eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:43:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vJBjKBM0
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38ab58f2d41so15516560eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:43:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798573404; x=1799178204; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798573409; x=1799178209; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Oc+UQq5uBf/7HNxX/MAMkojUQEnELRXfWYX5hUZaSZ0=;
-        b=S3G0GmU3f7tA3R6C5xkW4f9ebb4ERQjX8xO3a5fvdkM4YCowDDPoYUYFvjFKmZLjnh
-         fVuE+YMtBxog1nUuDCaDwvrdyX2/HIHBqfBXvB0LWKk3bQ7XwquNJPA4juRyhxML6MKu
-         fyJtRj38ok9CGr53Nqcro734pbcDLjG9krX1+0GuTBs932NjIWsjvQxo76QlHkPxs1JU
-         1sTiTnB6FcbnWQoNJK9+r8KePIMQCA5F6sYMbrSKbnzN84w7wxvZueEKUYqMZ2EOWIfM
-         adDLxUL4w+Ju/ujYEIJz6pwcvLy2D11nzwVwcFleLhaph2WbtyKfeHmwsG4MT5MP6gzb
-         pKTg==
+        bh=wneCykj/4H11fC26fKf3q+/0633UhFFEdfbs7S3hgVc=;
+        b=vJBjKBM0BvppgHPFaQN14ArbvrdHGvY8BfBoebq6FbV/7qpjs2ncbll7L7FFpEeWLQ
+         fI3kKGBDo7Jzpbovib4AfSy2aFYWs3yNhQXzC4XB4R+CEHD7NKLRgGN14Qige03ApaP7
+         d1HMSlA21oiS+XbjcG99fDV9hIrjCnZXz45oNni9KFkfaDO5wwgMf3TdXMh9ThwlRVtV
+         nrREkyPnsJhF0wEIid3F+6vjzyQIJc0funXj5I3afVpoEP9NONEKTaTwoncLh0GCsfMR
+         tSd2BsTz+MuYTiE3XJlo4UNrB0YY2UaUYv7ZGsl5NRhmew7/1fzJbQ73Z7Vn6tlWpmA5
+         RJdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798573404; x=1799178204;
+        d=1e100.net; s=20260707; t=1798573409; x=1799178209;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Oc+UQq5uBf/7HNxX/MAMkojUQEnELRXfWYX5hUZaSZ0=;
-        b=FJS94r9dHzIJChHtl28raB3su08qNHB0Kuh+R+cEEccbV778iPOomYTJeYKWc39UNw
-         bz1Jslrlg1PId8i/zvwNXSd2Trcg7mi3HLxtMAjAAkWEEO4HtnRJTw2eBg3lgRAl7UAr
-         /cXKW/JA/UxooljaxfoZvyR93/jt95gAS/Kh5D5fO9lUW+977mHG8NaYJp7WOZwcIJJZ
-         lDh62BrjtY/j8sDjvUa2SkO0Hx10QML0MWnmdvJ+IkzKL5/ivLXDgh2WCIB9d/5FFzZV
-         t5OosFNeRuN4dS9K4G06cxBy35Wf3gO2ssq7N/vT0b31fY68VVdiKQGL1ySk0fR++rxx
-         cY5g==
-X-Forwarded-Encrypted: i=1; AL+hErFyBIbmE4ZxdqirDQh4CoyED9RG076o0H+cyDR1Bm9KK4whY1sz54QfaYYHCILq1/3ltBiZVMjxYsMCgFo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHeeyNEdyYhZKfSS6Qxt7ZznkMZVX3RLrNmQnZN2ducssHmMim1
-	D+AeC7p3dStw/8T7xKY32bWCjqcmDcCREKqWwSBYIgf7Y4M0djgtFPhN
-X-Gm-Gg: AZFdTZcQUYuO+RWJKNKQrgFDHPRbxams5J1syYafj7Bjy3A0q9n4SwYabFgP8/nbBW3
-	VQ/jnlQ+WylyYcTKd6Ch1ronHY3h8uH0Bf0v2BRdgir7I+xtiFlB7LnaYGo2vd3UWLK4HaetNUd
-	pSXKf4zKB9/ai1lws1yxiUsEDKb5dZwD+c2WCNQSwmaiPgYNctnlOxKVNH7tDt66OfBEjO5CO7g
-	bZKMmzr0rSQo2BAgRu6XBz3nNDh/U6nmNJszqORaVQb2GMpso1iF8TeBgRJekTLfsQ88+xSnzPJ
-	kX+b+ja8jBJN9Z28Y/FWN6RWgMmp///WzKZG5haakPHPlsXsZ+W9gEsVMTTAEKPNIeHfovHH4Z+
-	3IrqBJe5yvIwpT3OVpwb5lwGeRGQZQcGAuQ2h5Uh42mWcLmc4C+JAf8qYBO1XNTVbO0FaSLKQWV
-	Y0Kr9u8FHPm6eudgagT1cHf0IAPIOpHoKSlCQuAvsKGqazza8MJasKqQDjwOCfaK3c/lwPM8x9B
-	G1dCKur3K0iXIHpCLWWExyLkJb/0JIP7JeeH/vm5V9iICi8fEuJzaL0+D1GAPX+hOEVf1JYPoMP
-	CD5euoGjscdlLMLG8te8m/7PvgUuFR82x2NuYJZ8IU4NqFI8XikgzambgyaKNLqVxL5LvWUR+9y
-	2hOVEn8Qr9lBA
-X-Received: by 2002:a05:7300:d709:b0:386:b089:3520 with SMTP id 5a478bee46e88-38b182e03c7mr32934476eec.19.1798573403751;
-        Tue, 29 Dec 2026 11:43:23 -0800 (PST)
+        bh=wneCykj/4H11fC26fKf3q+/0633UhFFEdfbs7S3hgVc=;
+        b=KteualkUSFT1fbYJ+8I1MgUBcUjKa4NBnxHTOQh31lQ8pwJ9nPSyKlJeRpUz9gv+I6
+         k0AWQLOax0NqniKAL8Wq7+1QW5yc17SSQQ8CY8x6+jWs3pDQ5Cl76MKR2k93ZJPgjaNn
+         GjCqwSv6vJPRV8DoT2cfmwUSAo+oj0d87X/2uwESJf3/fffyk5hz+qp1FT+POOv9x9PB
+         +37y/mjgWFaYgckzuawDL6VtGCTHRN0d950TNPbI6M47eTJVTbe/Dj4QA8eybvpneU9p
+         g7f3MZF6YfP7lotLqJ6YD1Sk2oZZZWaySqcxMtJd3ulFM+qkaBl0B7ST3P5t9oVKJ3h3
+         RHvQ==
+X-Forwarded-Encrypted: i=1; AL+hErGpRcfKJWwxO968mK0MF04K9dppjop2jFKRPag8GDcajc1ZWlyvWD8L06OIoVIFr4kThg6yQ/UEVHjZrKI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEe27TX7TKx6SUUJ8VsGwWA567RbShRTL7NjtQaGfzJ/V9gG9jA
+	nUU57Fgy6BOncen7wjy10szTCyT6zz4VwrWKWyuktFwiZ/J5Cm8Tau7T
+X-Gm-Gg: AZFdTZeQngkKleV56xx2KG2URrQUwt/CSefGECnVMBfPdEyIIS763NBlqaPQFm6FL6f
+	ZB96v0ksCtPjO+xUbP1EISsv2kEpXX1FSLBg2u17HkQuFhG5p+bhmRPY5oSj0TiKxd57Ti1RK0O
+	+EwfaFpBDSACgF/k5AjvnEiuTWvb0Trbgj2NJveZJstsHuEvDl2M3l0NEsCqYcJbV/8bKPS4LQn
+	Sr3iipoWfBY9S8geJ2tUG4Lg/SPYZieIIWXUwXMuod8H2aeXP6kfokqQgh/Py3wnxA6HuWpEkq8
+	eb35Z2SrT/idtbfK7UhY4VC0cafjy83Duu5Cliou1dm1ep6A7RQLwp1S57uVeC3QGxpeVr9mt/g
+	vkSudys6hEJWqZImJYaYgIEkMZCRRzSMDSm66Bs2h7XGK5wTqjwnIFQ/qKN/Ihw6KPhHqUqBL2V
+	yKW8gwEqrT/hzpgmlcokfW6vKuWgfVWUsFXQKW/cRX2YPGkuLIowUyHvcgO6NEsWhZthnO5Mlh3
+	aSiZHwaO3HtJo1t9KPlo/PIkklFo1tym/CakURdv5ayaf2L6M479KAnjpHP9Aemf+yJ8Y4UopZo
+	qandWBiInz33hpN7s5JFeurWLVa0IHnTZcUW6gnMrHJ4dC2vGFNKgADaT7wf59R3o7miRrnNDva
+	HOm+N8d9ZJJ+k
+X-Received: by 2002:a05:7300:6da2:b0:38d:d54:5ce2 with SMTP id 5a478bee46e88-38d0d545f4bmr29258125eec.21.1798573408942;
+        Tue, 29 Dec 2026 11:43:28 -0800 (PST)
 Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm38169039eec.18.2026.12.29.11.43.18
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm38169039eec.18.2026.12.29.11.43.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:43:23 -0800 (PST)
+        Tue, 29 Dec 2026 11:43:28 -0800 (PST)
 From: Wahid Khan <wahidzk0091@gmail.com>
 To: airlied@redhat.com,
 	kraxel@redhat.com,
@@ -92,11 +92,10 @@ Cc: gurchetansingh@chromium.org,
 	dri-devel@lists.freedesktop.org,
 	virtualization@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Wahid Khan <wahidzk0091@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v6 3/4] drm/atomic-helper: release the suspended state on shutdown
-Date: Wed, 30 Dec 2026 01:12:58 +0530
-Message-ID: <20261229194259.3341229-4-wahidzk0091@gmail.com>
+	Wahid Khan <wahidzk0091@gmail.com>
+Subject: [PATCH v6 4/4] drm/virtio: fail ioctls with -ENODEV after a failed resume
+Date: Wed, 30 Dec 2026 01:12:59 +0530
+Message-ID: <20261229194259.3341229-5-wahidzk0091@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261229194259.3341229-1-wahidzk0091@gmail.com>
 References: <20261229194259.3341229-1-wahidzk0091@gmail.com>
@@ -111,42 +110,168 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-drm_mode_config_helper_suspend() keeps a duplicate of the modeset state in
-dev->mode_config.suspend_state until drm_mode_config_helper_resume() uses
-it. The state holds a reference on the drm_device. A driver whose device
-fails to resume does not get that far, so unbinding it leaves the
-reference in place and the drm_device is never released. virtio-gpu does
-this when it cannot set up its virtqueues again.
+Commands are dropped once a failed resume has left no virtqueues, but the
+ioctls which queue them still report success. An execbuffer returns a fence
+which has already failed, and a new resource exists only in the guest.
 
-Drop the state in drm_atomic_helper_shutdown(), which drivers call when
-they are unbound.
+Return -ENODEV from the ioctls which create resources, contexts or
+handles, submit commands or transfer data, so that userspace can tell
+that the device is gone.
+
+Fail display updates and dma-buf exports too. Disabling a plane still
+works, so that unbind can shut the display down.
+
+Userspace is frozen while suspend and resume replace the queues, so it
+only finds them missing after a failure.
 
 Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
-Cc: stable@vger.kernel.org
 Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
 ---
- drivers/gpu/drm/drm_atomic_helper.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/gpu/drm/virtio/virtgpu_gem.c    |  6 ++++++
+ drivers/gpu/drm/virtio/virtgpu_ioctl.c  | 15 +++++++++++++++
+ drivers/gpu/drm/virtio/virtgpu_plane.c  |  5 +++++
+ drivers/gpu/drm/virtio/virtgpu_prime.c  |  7 +++++++
+ drivers/gpu/drm/virtio/virtgpu_submit.c |  3 +++
+ 5 files changed, 36 insertions(+)
 
-diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
-index ccfe3840d50..e0bffd56e79 100644
---- a/drivers/gpu/drm/drm_atomic_helper.c
-+++ b/drivers/gpu/drm/drm_atomic_helper.c
-@@ -3694,6 +3694,15 @@ void drm_atomic_helper_shutdown(struct drm_device *dev)
- 			ret);
+diff --git a/drivers/gpu/drm/virtio/virtgpu_gem.c b/drivers/gpu/drm/virtio/virtgpu_gem.c
+index d2f0b8a3f17..fd59389ae96 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_gem.c
++++ b/drivers/gpu/drm/virtio/virtgpu_gem.c
+@@ -68,6 +68,9 @@ int virtio_gpu_mode_dumb_create(struct drm_file *file_priv,
+ 	int ret;
+ 	uint32_t pitch;
  
- 	DRM_MODESET_LOCK_ALL_END(dev, ctx, ret);
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
 +
-+	/*
-+	 * A device which is removed without having been resumed still has the
-+	 * state saved by suspend, which holds a reference on it.
-+	 */
-+	if (dev->mode_config.suspend_state) {
-+		drm_atomic_commit_put(dev->mode_config.suspend_state);
-+		dev->mode_config.suspend_state = NULL;
-+	}
- }
- EXPORT_SYMBOL(drm_atomic_helper_shutdown);
+ 	if (args->bpp != 32)
+ 		return -EINVAL;
+ 
+@@ -106,6 +109,9 @@ int virtio_gpu_gem_object_open(struct drm_gem_object *obj,
+ 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
+ 	struct virtio_gpu_object_array *objs;
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	if (!vgdev->has_virgl_3d)
+ 		goto out_notify;
+ 
+diff --git a/drivers/gpu/drm/virtio/virtgpu_ioctl.c b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
+index 81e70a12b35..11887c766b1 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_ioctl.c
++++ b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
+@@ -143,6 +143,9 @@ static int virtio_gpu_resource_create_ioctl(struct drm_device *dev, void *data,
+ 	uint32_t handle = 0;
+ 	struct virtio_gpu_object_params params = { 0 };
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	if (vgdev->has_virgl_3d) {
+ 		virtio_gpu_create_context(dev, file);
+ 		params.virgl = true;
+@@ -241,6 +244,9 @@ static int virtio_gpu_transfer_from_host_ioctl(struct drm_device *dev,
+ 	if (vgdev->has_virgl_3d == false)
+ 		return -ENOSYS;
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	virtio_gpu_create_context(dev, file);
+ 	objs = virtio_gpu_array_from_handles(file, &args->bo_handle, 1);
+ 	if (objs == NULL)
+@@ -314,6 +320,9 @@ static int virtio_gpu_transfer_to_host_ioctl(struct drm_device *dev, void *data,
+ 	int ret;
+ 	u32 offset = args->offset;
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	objs = virtio_gpu_array_from_handles(file, &args->bo_handle, 1);
+ 	if (objs == NULL)
+ 		return -ENOENT;
+@@ -561,6 +570,9 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
+ 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
+ 	struct drm_virtgpu_resource_create_blob *rc_blob = data;
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	if (verify_blob(vgdev, vfpriv, &params, rc_blob,
+ 			&guest_blob, &host3d_blob))
+ 		return -EINVAL;
+@@ -643,6 +655,9 @@ static int virtio_gpu_context_init_ioctl(struct drm_device *dev,
+ 	if (!vgdev->has_context_init || !vgdev->has_virgl_3d)
+ 		return -EINVAL;
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	/* Number of unique parameters supported at this time. */
+ 	if (num_params > 4)
+ 		return -EINVAL;
+diff --git a/drivers/gpu/drm/virtio/virtgpu_plane.c b/drivers/gpu/drm/virtio/virtgpu_plane.c
+index 60768f06f94..7893f42dd37 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_plane.c
++++ b/drivers/gpu/drm/virtio/virtgpu_plane.c
+@@ -109,12 +109,17 @@ static int virtio_gpu_plane_atomic_check(struct drm_plane *plane,
+ 										 plane);
+ 	struct virtio_gpu_object *bo;
+ 	bool is_cursor = plane->type == DRM_PLANE_TYPE_CURSOR;
++	struct virtio_gpu_device *vgdev = plane->dev->dev_private;
+ 	struct drm_crtc_state *crtc_state;
+ 	int ret;
+ 
+ 	if (!new_plane_state->fb || WARN_ON(!new_plane_state->crtc))
+ 		return 0;
+ 
++	/* The update would be dropped. Disabling a plane still has to work. */
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	/*
+ 	 * Ignore damage clips if the framebuffer attached to the plane's state
+ 	 * has changed since the last plane update (page-flip). In this case, a
+diff --git a/drivers/gpu/drm/virtio/virtgpu_prime.c b/drivers/gpu/drm/virtio/virtgpu_prime.c
+index a47783b47dc..6e628096146 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_prime.c
++++ b/drivers/gpu/drm/virtio/virtgpu_prime.c
+@@ -114,6 +114,10 @@ struct dma_buf *virtgpu_gem_prime_export(struct drm_gem_object *obj,
+ 	bool blob = bo->host3d_blob || bo->guest_blob;
+ 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
+ 
++	/* The UUID request would be dropped. */
++	if (!vgdev->ctrlq.vq)
++		return ERR_PTR(-ENODEV);
++
+ 	if (!blob) {
+ 		if (vgdev->has_resource_assign_uuid) {
+ 			ret = virtio_gpu_resource_assign_uuid(vgdev, bo);
+@@ -349,6 +353,9 @@ struct drm_gem_object *virtgpu_gem_prime_import(struct drm_device *dev,
+ 		}
+ 	}
+ 
++	if (!vgdev->ctrlq.vq)
++		return ERR_PTR(-ENODEV);
++
+ 	if (!vgdev->has_resource_blob || vgdev->has_virgl_3d)
+ 		return drm_gem_prime_import(dev, buf);
+ 
+diff --git a/drivers/gpu/drm/virtio/virtgpu_submit.c b/drivers/gpu/drm/virtio/virtgpu_submit.c
+index 6580ece6587..65f2b3d87a4 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_submit.c
++++ b/drivers/gpu/drm/virtio/virtgpu_submit.c
+@@ -488,6 +488,9 @@ int virtio_gpu_execbuffer_ioctl(struct drm_device *dev, void *data,
+ 	if (!vgdev->has_virgl_3d)
+ 		return -ENOSYS;
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	if (exbuf->flags & ~VIRTGPU_EXECBUF_FLAGS)
+ 		return ret;
  
 -- 
 2.56.1
