@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798508979;
-	b=QIiH18lT6sgtnxy+GIaR+eMEbzqJLG9Ydnu+vV1tzq0tEdjTnuzr4A9SfyYPfzMDrl4P
-	 HK7Vp8reLP/lx+mt39LKoj+eYt4tp+WFovicb3J+0zV+t4L01yNQy9sh+ZOgGkBVlshIS
-	 WVWtHg8PEtLf0EUEUJleIFSxVkfk2/fI7eFIVfJm8AHEkfG92uaEnYufeTv2pZJlO/0nV
-	 8e1VNr87IJjTmLBj1KyBh7x4CVU3wZTvp5vIIYsfrjiXeB3qohM/H9LQ456BLW3b0kcqy
-	 Ke1102NuRKduHdlMGvyBF1fw+8Ke9yXzkiBx9OqgjmoGNDJvjiJu9jRECQkY+STVqOA==
+	t=1798508978;
+	b=QxeCwwz3D5EhEi4Gd+abwfjB1kd0EvmhszJAW9qSspx9vPrUmg4khqXJ/FrDWln4/Z/H
+	 P6avVzi4SW+cYkx6C961u4+a2gEoxT5LDtc8JTcO4CnbIeCL4qYq2sVs/wIn3d1DGqbdr
+	 hwwKgHvxXNY6TxDCyw/yI8g0ohmfHH3omPZbbV7Ex0fKrgn18E1EAMqLbY5t7oDXcp4tO
+	 ecUGXmP6HiL173vn8wJGVlYZzewG57+cbkm/k/qicn5Py4B/k8K7h8gkdub6j1zryuxjE
+	 CiCW29rDadbSiWsLFe+JqRZoTVEzR6jbSGozcQcKnNuUywZgyNSS732DoOkWv7wY5ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798508979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798508978;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=thoi+nhZMsYfgUSIaSehzZODjWI33OGVcgQp4oaKwoQ=;
-	b=CphdqdA1QK5TaHBLQRGkhsmRNTKWL3LWIYj2EmIGrseo5ds/VRkCJoO6FK52zSiqXaYr
-	 Eomf4bxE373CRk0XWudUrc6FNTQWMOuUwZgEWQo3gm38s4dFkbSECjxHFJ6rXOp7Fwi7o
-	 cVidfe2G7DhyK+RTibTLyHY+rbRrpPjHJq2Pa+dU9gsu9OZYzTpQXiHZ9ybWhwk36Y2FC
-	 R4JceFP6eYzxh0qKG6ACluynDnntW6swX+K5pgClyXKEzWGDEaltjDfWXgQbYDoKlXpDY
-	 mKmhNgjUnsrgz+LRB45s9LPVMXkiE7ok8dJb7sdE2VMbRsoOtODEuuKbZf6uSizRGIw==
+	bh=wh77qTzCdHD14g4bLMEBNvbB5N/8BUYtdNQeiZy4GTk=;
+	b=OALzHRicvXMMzWtCxae24g9DtobZ0xsFXxr5j1pBTYE2Rb1TOqN4NKGh2E6dMltRRy4v
+	 NaKZy8warnDiBWW9XgpOV0p+eC9Oiuis/gpMHryTS6lf/rep/WGRB1Mt4oA7oJKcHal0N
+	 FMC3P/fhngIGEz8Gi3/L7+/0cBRedkhZF8FmW654I0bRidroIm2lohKdlitlbwsAIc/1i
+	 hI9mUv/XcTOOXefLHv2YfqDY5j+/5TWeUjU6+EkeZiIuTKcMbEEcmIYCVWAur2z+vafGD
+	 ts/w1n950JRzSV2EJv9nReQyPkkNClQ5w0xczjIB3OP/JOMpnarNUmY0adG5frFgUuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kpWXspWp;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b9IgqLK6;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBD6606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:49:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FBD6606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C619606A684
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:49:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C619606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kpWXspWp
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b5dd3ea77eso4751414a91.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:49:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=b9IgqLK6
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f77ed2aefcso55807375ad.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:49:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798508979; x=1799113779; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798508977; x=1799113777; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=thoi+nhZMsYfgUSIaSehzZODjWI33OGVcgQp4oaKwoQ=;
-        b=kpWXspWpH3X0Cxwf0HUo75uh51jtIogi4oebAp47VsN8LGNUS0JkhJOg3kr4KWGnJf
-         Rjiq/4wEuakzZRGznMBmssL2M6jrndc5TDWPmOdf2PMwc9XgHZPB7uPViVChBlAUUo2L
-         15ECs6Vhq7YeN41iSaFfzbPvF/KhlizZEoxNAfaoQpSxeNZtEyml2qtVDStto1wwlyuB
-         qKanoAMWhX+sSnx0VfzBeXMZyV5FdgNmMNpCjnlNX7mp7NpJKY5pbMt6HRQq+JjraJ73
-         tyBv41b039nggQ/BOTPuC5OU8XHvObfBi4JSpjJLkHcGDTfpqnlMmPkRmuNl362zpHRi
-         e3xQ==
+        bh=wh77qTzCdHD14g4bLMEBNvbB5N/8BUYtdNQeiZy4GTk=;
+        b=b9IgqLK6o1Z/78kqNHSP39DbV4xAmFsbvP2wtWtohN97BG3jvKPEVMDlljgDXSXMMj
+         qod3wQQriXb+3Ogytn3BYbxFcVU+lfkg3OKQLP5z2y1sRBdGHt3YlV5cKjh8FmuGs+fj
+         ZJEVz5eSMbInZrCd23R5Fl+pB0jeW4wYYQ1XIVdtUDCdfExZ0gCAF44XtFwpvOf7KtTY
+         LgWvi8ercOW2+0k94AsSRm7xEj8Bv1KKu9Gk+9XfAOQSweElEmBr/qgJqwpj5wxXqzLz
+         mrPxTyRjOMF8YoC/Ug2mzpJ6+Hz2zeq1F2rtZu+bR6olIKo6MdIFjFdRKaCEqGnMcpfs
+         NypQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798508979; x=1799113779;
+        d=1e100.net; s=20260707; t=1798508977; x=1799113777;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=thoi+nhZMsYfgUSIaSehzZODjWI33OGVcgQp4oaKwoQ=;
-        b=bKUoiNPTlQB6ESp6W5iquyiWc34qH+tYm7eL85v/iIIt9wn4dG9kaE0RKFYQSdsFca
-         Zs6+GhQAjhpxKl+9VaGh1NMvbm83h2Nmpt27oPRDBvsudTo9aGRHlC6qtiY7oDoE0RI1
-         QivyVSSy9NYW7mFjEukVXl6zRNdL8LHWQe/1SLCS2YIiSFB+I5Pi9h0rZMemMS+zo3MD
-         7Dj3bn8BWJ2n38wP9akaoQ/d8medTkvufHS5PBgkyFxNtnNegMFkvuiKhmPKe08ZLGH5
-         bytYcRfvwS9weUY9Hl2MUrv5gBYPne2MS2tB0dvjOmCln6S907kaFoPHbQOu+SuDn0/v
-         78OQ==
-X-Forwarded-Encrypted: i=1; AL+hErFLtWvrO+KLFhD1UFWDv+o7YzhsHQc8CrH2LkLWmwgR5beXPvzT+dX8RHwWG7MPSmF/9CNZkN4OnCimcDs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4sleVx7ZxrufKaGSBiEMXr/UsDAPzaYfhCuJAbWeQY481LS62
-	pOcz1gjkrrNclR0AHCxGFKrcsChPcp+swaYzBSO+NS3ccRpahlnp+FSemw4s0cq3A4lqRXeL4iu
-	w3nNbuCDGeNEZjLYh8+vEIoi7H62sBkOmlQ==
-X-Received: from pjbch17.prod.google.com ([2002:a17:90a:f411:b0:3bb:74fc:5527])
+        bh=wh77qTzCdHD14g4bLMEBNvbB5N/8BUYtdNQeiZy4GTk=;
+        b=21tFe20zsN58RMw49b7fepuFSXmBjvvH0FCNjbYRIYETYazo6+hI/ZOSXe9Xg5A2HI
+         9a/UT02wkX/bu3og7RI0hBqZBedyVC1dyjBXL1s9aXtlxVtZE/Q0U1JhBsEK80wbFItL
+         qAzSGPPF8lBcodvRH+2Jx1CLawTetFB8n21np5/Rz3PeaIpjqDlX0/w9wdZ7+GRH1yZY
+         +TFxEeHWtK0AfltMRKQuTZdDFhdpPD5QovwehiEvlEfOqn38uoyg/xVQnw+nXdAjgwW1
+         kQGLcZDZmpvjdfYot7j6EdwsdFaw1q1iQhyWXH4lIbFzhEo69K6nvSTmq/htgh1Ya6XA
+         v81Q==
+X-Forwarded-Encrypted: i=1; AL+hErGfd2Rk+gcnt071MueHrlRzTAExr61JZErYOf0TsfZ6c67WB8tAT5FOeyKiGoBABTq0U+RcRBMETp+NCuo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIwT98GkrtHd9PBgsjAA7dmUGQyN551UWTIagYgjDk8vrSoEsp
+	+oYc1O87PIJv9/2PP5e/VXKX/WUf5dULGGdBAvS4jsFjKWSYpgLAwfAygSk5Hkm68Jln1GMJItV
+	3xBnvyL9g+jNsXPpKz9ox8+jq5vcAQbSQgw==
+X-Received: from plbmj3.prod.google.com ([2002:a17:903:2b83:b0:2f5:6773:cdb3])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:1c09:b0:3b9:744d:1f5a with SMTP id 98e67ed59e1d1-3bbbb8dde74mr16343395a91.50.1798508978431;
- Mon, 28 Dec 2026 17:49:38 -0800 (PST)
-Date: Tue, 29 Dec 2026 01:49:36 +0000
+ 2002:a17:902:c40a:b0:2f8:c96:17f7 with SMTP id d9443c01a7336-2f80c961b41mr48010515ad.27.1798508976578;
+ Mon, 28 Dec 2026 17:49:36 -0800 (PST)
+Date: Tue, 29 Dec 2026 01:49:34 +0000
 In-Reply-To: <20261229014932.353734-5-rathodpriyank@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,63 +81,48 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261229014932.353734-5-rathodpriyank@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261229014932.353734-8-rathodpriyank@google.com>
-Subject: [PATCH 3/3] PCI: Restore bridge windows and clear bus on registration failure
+Message-ID: <20261229014932.353734-6-rathodpriyank@google.com>
+Subject: [PATCH 1/3] PCI: Fix host bridge double put when bus registration fails
 From: Priyank Rathod <rathodpriyank@google.com>
 To: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J . Wysocki" <rafael@kernel.org>
 Cc: Len Brown <lenb@kernel.org>, linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-pci_register_host_bridge() moves bridge->windows onto a stack-local list
-before calling device_add(&bridge->dev) and device_register(&bus->dev).
-If either call fails, the error path never restores the entries back to
-bridge->windows, leaking every resource_entry and preventing callers from
-releasing or unmapping those windows.  It also leaves bridge->bus pointing
-to the freed struct pci_bus.
+If device_register() fails for the root bus in pci_register_host_bridge(),
+the error path drops the bus->bridge reference on the host bridge twice:
+once explicitly at the "unregister" label and again in
+release_pcibus_dev() when put_device(&bus->dev) releases the bus.
 
-Splice any entries remaining on the local list back to bridge->windows,
-clear bridge->bus in the error path, and document this in the
-pci_register_host_bridge() kernel-doc.  Because the preceding commit
-updated ACPI to reclaim bridge->windows before freeing the host bridge,
-no caller frees window entries that remain linked in iomem_resource or
-ioport_resource.
+The host bridge is then freed before pci_register_host_bridge() returns,
+and the put_device() or pci_free_host_bridge() of the caller, e.g.
+pci_create_root_bus() or the devm action of devm_pci_alloc_host_bridge(),
+is a use-after-free.
 
-Fixes: 37d6a0a6f470 ("PCI: Add pci_register_host_bridge() interface")
+The explicit put balanced get_device() while the bus was freed with
+kfree(), but commit 804443c1f278 ("PCI: Fix reference leak in
+pci_register_host_bridge()") releases an initialized bus with put_device(),
+which already drops the reference.  Remove the explicit put.
+
+Fixes: 804443c1f278 ("PCI: Fix reference leak in pci_register_host_bridge()")
+Cc: stable@vger.kernel.org
 Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
 ---
- drivers/pci/probe.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/pci/probe.c | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index 8d1bfc835a8b..1721a9481e9e 100644
+index 8b42857b6b14..234fc91716a6 100644
 --- a/drivers/pci/probe.c
 +++ b/drivers/pci/probe.c
-@@ -1013,8 +1013,9 @@ static bool pci_preserve_config(struct pci_host_bridge *host_bridge)
-  *
-  * Return: 0 on success, with @bridge->bus pointing to the root bus.  On
-  * failure, a negative error code (e.g. -EEXIST if the bus number is already
-- * in use in the domain); @bridge is not registered and can be released as
-- * usual with pci_free_host_bridge().
-+ * in use in the domain); @bridge is not registered, @bridge->bus is NULL,
-+ * @bridge->windows is preserved, and @bridge can be released as usual with
-+ * pci_free_host_bridge().
-  */
- int pci_register_host_bridge(struct pci_host_bridge *bridge)
- {
-@@ -1174,10 +1175,12 @@ int pci_register_host_bridge(struct pci_host_bridge *bridge)
+@@ -1148,7 +1148,6 @@ static int pci_register_host_bridge(struct pci_host_bridge *bridge)
+ 	return 0;
+ 
  unregister:
+-	put_device(&bridge->dev);
  	device_del(&bridge->dev);
  free:
-+	list_splice_init(&resources, &bridge->windows);
  #ifdef CONFIG_PCI_DOMAINS_GENERIC
- 	if (bridge->domain_nr == PCI_DOMAIN_NR_NOT_SET)
- 		pci_bus_release_domain_nr(parent, bus->domain_nr);
- #endif
-+	bridge->bus = NULL;
- 	if (bus_registered)
- 		put_device(&bus->dev);
- 	else
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
