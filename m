@@ -1,76 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798514722;
-	b=5Jnb4LD032Qk+6VSm3ZoqGs4dEocqwe6/qMB5ZIZTLPSf4xgqHt54KiEDKsDYF69WLnq
-	 6gUjnIeptH+LlMZxtW32CUl9VI0QwNESoIPqokiWJ0BezfYpS9qscV5q6GdBQZcvnf7oZ
-	 O33tO12/KgURFfFnx6LiDYrEhceagQGk5yOiz/6zFNej5HOvV5HIm8VZsijUZa35j3694
-	 9LhDwXsLXB8b4i/L1dTjn8xecFkV+FwQRIlP0lLpFvYgd5uFjCVfVhXPJJEtVQv/zL1ku
-	 J+KQkfVKstRr9BiphFBnmCfiSTT9u/gWnu8TsEIIzId0njVg/GrKJnFOXn1/SEz52hw==
+	t=1798514811;
+	b=VSGDY/PB73/rFg9+9pJnWYyiJTtiVv7v1XlnVtPlvFyu4jmFFPcGRlg2JmVZGivt03ce
+	 14rKFfJpRIX5PpjzQCynCarHmdaS/bsVRKwsfT3bdHhnAWEXnQrFEgu70xKnqo2dDEqtW
+	 QKbHmRzp3CENfPTwCvXladyo61dpsvKCTUvcUFhiWKI0RFYsi8thKsO/gwEOr08EEjNVA
+	 nZLN/ZDanbqjaGk+1FTnjS03DweRLyuXdqnUUW6IN3llIRgZkGNt8XEMRJErD50Xes9hc
+	 DcuxIo5zpHoIAD40TL2if0blEmy8RvRYHdeVxtJ7lxsqOvxauLrYLjE/2+JPk5rXhIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798514722;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=Lpxza6hvLfHoiO7QTVJ1MACqRIaO+VlppA6L7F/xQ1g=;
-	b=dh6vZUerY8zMw6OVv7FxsKTudPi7MdEwGf/RpsbDRzzQ2mDt1Wn1YuQxZg6k5aY+wig9
-	 Tpw06p1mdbrd3ChIlDLbbnwxZjIbsSngCuF42azfOJX4MSjB1shIy3+qS+7VAJV9xrKXV
-	 RAjWUMCWXL9pJhViL2nSS/zYLaQhte1FA2dWVB0/dQiWunIB26zqzy0H5YSgdr8D6EN07
-	 9PZ4afDc36JN/gLbjwhFNw4FNZNavOCa2PeP2m5HgmmCgdeUSJSh5hJGja4yYt6YXtKQA
-	 zZshNiTx3K25edg51mMzDkn9aEa4IRDQJ9uzDFMvX17jdU+Qin2r66lb1YeILDTEdtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798514811;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 From:To:Cc:Subject:X-Mailer:References:In-Reply-To;
+	bh=CrkjVn6ZV3bLUmCSukaFX8Ax+8lJHtuMjuAFfam6tzs=;
+	b=y2YPYRpaGnF37wjNB/QkbrcXk3vhWJnOiaxtFwBAtdsfgcu2EuO46PXPeTEakjXhb8rD
+	 RdhPPoQ0OMHdp+jWhjguuMp/NrR/vEXqLuwP/Ow9AAY4qxQg2/DcPb5BD/oU3iYkF9WTO
+	 DrjzUJWFnPmg03ZPw9iLXpG5xH4yJz2SSPVelt0b3n3kslHvdHq/2l2BljdOq1VFqWRp0
+	 m6n7E8CG7b2BEn/DpHPaUKDpOCSsZ+8QEim3PvrTt24F6ik2oYLPq5TVCm50cOMLkAr63
+	 6NcZjIk0+XP+sQcFADty6HQXMmjKSZvf1XRss13oS4koBLRVuPEx3twGrntQ/lyw9HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lMznxKUz;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PSaKa0bK;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 679D5606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:25:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 679D5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23BAF606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:26:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23BAF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lMznxKUz
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PSaKa0bK
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so6173934b3a.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:26:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798514721; x=1830050721;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=Lpxza6hvLfHoiO7QTVJ1MACqRIaO+VlppA6L7F/xQ1g=;
-  b=lMznxKUzhAPs79gJ31iELgHlj+m7a0aUyyx/2mbkZxTYhmEn3vUg5KxC
-   07NN1KP16MgBQ8K9guObtoPg8aTOeR5MRxof8hjtdk5VD1dzHbxx7BG85
-   qOytQAMvVXonvl3OhQ7U+YB91SnRbBcFgkERdyr4bkKprkfb+h4N+39B4
-   JKliVFGURde6N+65PAw48jb2q/aBrdO4PRNy6mE8RE2aLWi1DtNhAGN+2
-   TMvl5UcifbX+EGLeSEEoK/F51/c/DnTySZhfSV7zx3UVxMmI55PZQXVTP
-   9VqVcPWv7xqPLZTpZjiwt24VWmI91ffQ/mCNlRSRo3XztE8ii/YImfiBN
-   g==;
-X-CSE-ConnectionGUID: IyxGmD7OQTWofKncXP5YmQ==
-X-CSE-MsgGUID: fCzidff+Ru+odfkm0rUgGg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7509873"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7509873"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:25:21 -0800
-X-CSE-ConnectionGUID: cJgeIhYER8iBcKFn8J4DDw==
-X-CSE-MsgGUID: kyjq/IljQ1ypkOBUPHMFhQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20425343"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:25:17 -0800
-Date: Tue, 29 Dec 2026 11:25:14 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Lorenzo Stoakes <ljs@kernel.org>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	Ingo Molnar <mingo@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Waiman Long <longman@redhat.com>, yi1.lai@intel.com
-Subject: [linus:master] [locking/rwsem]  366f9b2ba4:  fsmark.files_per_sec
- 57.5% regression and blogbench.write_score 64.4% regression
-Message-ID: <20261229035339.39583492-lkp@intel.com>
+        d=gmail.com; s=20260707; t=1798514810; x=1799119610; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CrkjVn6ZV3bLUmCSukaFX8Ax+8lJHtuMjuAFfam6tzs=;
+        b=PSaKa0bKgrtWFNqkQ4qwxI6oJs6KvvX0Z2KrGAp/62rhKS9TiKYgYNdwMonpOGaijb
+         GVLvtEo2XzaID6FNRNhf83tTF9EdNpZm8x8NNHjNjBJnL29s50KKaEkuBUaEUBYjbGQM
+         PFqlN97A+DQC9puRV7ncZX2Oaj2OyIkGyQnq3zMHEsq4sPzY2+b32Nu1xfp6K1REbfUU
+         fJQr3iVo6Fu6GkKMY7xpQ9yqk6BqJ4aVQlCOfejK9g8uKeYb19klOkRVLbrGP9/NaM7d
+         JbzW1nXPW1Y7lDCEEM/5838bu6bp7QrRlSPzbbOL1WWQokbT8QNG5KUykLo3XOXQzUBl
+         vNow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798514810; x=1799119610;
+        h=in-reply-to:references:subject:cc:to:from:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CrkjVn6ZV3bLUmCSukaFX8Ax+8lJHtuMjuAFfam6tzs=;
+        b=w6BiPagybMI0trUEeSj/UeZmvDZMF3h7ALBVVr1uSnSyLXp5+wfjVvbCCjkP9WAljs
+         gYK8yKneTeGP4BYFi5h5Ymt8minsuiMitzeo5W1Cm3yYF7J7P9ntRHcbQc3tLLLC/zlK
+         d36xXN9snJT7XIFfWHgHS0OgWEyMCWB44gpzGu0UX+id7Dyr+MXOSi6SPf3lExdS+jrQ
+         pbzrBpvRW8okJwJOC8JTgz7l8hTQGP9D7s8sDtR+QkDHRNJQqUDt9+rdOmj9NjkQ85Rs
+         jDUmQyLNl1vBRPyBLNN1VmEN2/PCN/jxb/sqeuRJMHvP+p4ou+dDspfAwwDqRcXNi2Dy
+         Bu5A==
+X-Forwarded-Encrypted: i=1; AL+hErFZVma8MKf7pEY50kSwmNiiHpZcJkiATiP46TOzg0JHzFlKvVJa1Viz7yHvbTY4QOvDraz+KIOJHQNpKOQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHanqZlXwyxtyjv5/Yg4iI6JajtYl4xsEumzvxJsaJFuz0+DiYP
+	qsAWP6LIfofbvC1z8G/nZ4NXdSbTPPOjfrdSbaFsVkQOgi+pupRXkATP
+X-Gm-Gg: AZFdTZeNiTKXCC+SexWB8IunijJAfBnq+2BpuXYgwtugCBNw3B9zuVoJlZ10dz3jH2j
+	nuSEmYxM7Qe3JJcZdFWZBdFmyJsDzLBEskGB+46oEDh318mvEtIdSUQ0JXf1x73CdMGQpPsNjor
+	rvpzTeNe+5peRLjshGR0HLRSva4ejeI6Tvwk03iEflsaE5lTyfAEU3ZxgMmF+Ct8PivQz5MbB+b
+	99UpxCzgYuU/V69wBRZIl2Bu/YEM0qdM5dDxTTIdqW/nOKVEdNh9r1kNRwFqchJZKOqpkQVCPWG
+	frsh2eOw+uXgGaF+cNEJQVYsrew5dV58MQgpldCMT0dS+tkpdOmyAGaqVUzFZ8jrEx48Xsx2idx
+	ysKl3wE5YvGTdK1YSkEKNFwvE+hKQKvA2vQkwZioBcj0LqdljVu9cFl00LhgccFFXw/hd11qJl8
+	kHvjdCb7xpxQwXUeEoCBvoyi7drb5WdJuiCQQ2quhTuFPRuSrP4ajDFLSAhvKbMP7vnaxgdcfxI
+	S6R9ruHL94DtxfWdC2we05NxlRBqaF5JbXyzh4RQx+mWfcOGF7+j851rwoc8GUGH+jTDcF3QScX
+	2cx5bF8Uncq3OCRiwo4pbCdBBEfntTep4csRIJfnM8GBmg==
+X-Received: by 2002:a05:6a00:21c2:b0:8e2:ea7:b78e with SMTP id d2e1a72fcca58-8f274c0a279mr16110594b3a.3.1798514810299;
+        Mon, 28 Dec 2026 19:26:50 -0800 (PST)
+Received: from localhost ([2a09:bac1:7aa0:10::1f1:1f0])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm21915751b3a.37.2026.12.28.19.26.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 19:26:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,113 +87,30 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 29 Dec 2026 10:26:45 +0700
+Message-Id: <DNWWAFN67GBV.1P1M1V7HQKL7@gmail.com>
+From: "Nguyen Thanh Nhat" <nguyenthanhnhat397@gmail.com>
+To: "Oleg Kucheryavenko" <oleg.kucheryavenko2018@gmail.com>,
+ <tiwai@suse.com>
+Cc: <perex@perex.cz>, <kailang@realtek.com>, <linux-sound@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 0/2] ALSA: hda/realtek: Fix headset mic detection on
+ ALC245
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261228225928.17700-1-oleg.kucheryavenko2018@gmail.com>
+In-Reply-To: <20261228225928.17700-1-oleg.kucheryavenko2018@gmail.com>
 
+On Tue Dec 29, 2026 at 5:59 AM +07, Oleg Kucheryavenko wrote:
+> Both patches were tested together on Acer Nitro ANV15-41 only, with a
+> headset. Headphones without a mic at boot were not tested. The fixup is
+> shared with other machines, so testing on those would be appreciated,
+> especially on Predator PHN16-71.
 
-Hello,
+I tested on Acer Predator PHN16-71 (1025:170f, ALC245) on 7.3.10 with a
+headset, no regression seen: mic is detected at boot, headphone audio
+and mic still work after runtime and system suspend/resume.
 
-kernel test robot noticed a 57.5% regression of fsmark.files_per_sec on:
-
-
-commit: 366f9b2ba4bc7087c302c50b39f994962b759ccb ("locking/rwsem: Don't let readers retain the lock past a queued writer")
-https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
-
-testcase: fsmark
-config: x86_64-rhel-9.4
-compiler: gcc-14
-test machine: 72 threads 1 sockets INTEL(R) XEON(R) 6553P-B (Granite Rapids) with 32G memory
-parameters:
-
-  disk: 1SSD
-  iterations: 4
-  nr_threads: 10%
-  fs: btrfs
-  filesize: 9B
-  test_size: 256M
-  sync_method: NoSync
-  nr_directories: 16d
-  nr_files_per_directory: 256fpd
-  cpufreq_governor: performance
-
-
-In addition to that, the commit also has significant impact on the following tests:
-
-+------------------+--------------------------------------------------------------------------------+
-| testcase: change | blogbench: blogbench.write_score -64.4% regression                             |
-| test machine     | 72 threads 1 sockets INTEL(R) XEON(R) 6553P-B (Granite Rapids) with 32G memory |
-| test parameters  | cpufreq_governor=performance                                                   |
-|                  | disk=1SSD                                                                      |
-|                  | fs=btrfs                                                                       |
-+------------------+--------------------------------------------------------------------------------+
-
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261229035339.39583492-lkp@intel.com
-
-
-Details are as below:
--------------------------------------------------------------------------------------------------->
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261229/20261229035339.39583492-lkp@intel.com
-
-=========================================================================================
-compiler/cpufreq_governor/disk/filesize/fs/iterations/kconfig/nr_directories/nr_files_per_directory/nr_threads/rootfs/sync_method/tbox_group/test_size/testcase:
-  gcc-14/performance/1SSD/9B/btrfs/4/x86_64-rhel-9.4/16d/256fpd/10%/debian-13-x86_64-20250902.cgz/NoSync/lkp-gnr-1ap2/256M/fsmark
-
-commit: 
-  66fdf3b779 ("Merge branch 'locking/urgent' into locking/core, to merge fixes")
-  366f9b2ba4 ("locking/rwsem: Don't let readers retain the lock past a queued writer")
-
-66fdf3b779d88249 366f9b2ba4bc7087c302c50b39f 
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-    139920 ±  4%     +46.4%     204847 ±  6%  fsmark.app_overhead
-     13423 ±  5%     -57.5%       5703 ± 17%  fsmark.files_per_sec
-      5.38 ±  4%    +135.3%      12.66 ± 12%  fsmark.time.elapsed_time
-      5.38 ±  4%    +135.3%      12.66 ± 12%  fsmark.time.elapsed_time.max
-     86.00 ±  2%     -31.6%      58.83 ±  7%  fsmark.time.percent_of_cpu_this_job_got
-    109146           +98.6%     216788 ±  8%  fsmark.time.voluntary_context_switches
-
-
-***************************************************************************************************
-lkp-gnr-1ap2: 72 threads 1 sockets INTEL(R) XEON(R) 6553P-B (Granite Rapids) with 32G memory
-=========================================================================================
-compiler/cpufreq_governor/disk/fs/kconfig/rootfs/tbox_group/testcase:
-  gcc-14/performance/1SSD/btrfs/x86_64-rhel-9.4/debian-13-x86_64-20250902.cgz/lkp-gnr-1ap2/blogbench
-
-commit: 
-  66fdf3b779 ("Merge branch 'locking/urgent' into locking/core, to merge fixes")
-  366f9b2ba4 ("locking/rwsem: Don't let readers retain the lock past a queued writer")
-
-66fdf3b779d88249 366f9b2ba4bc7087c302c50b39f 
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-    288912            +3.8%     299938        blogbench.read_score
-  61865133           -61.2%   23996246 ±  3%  blogbench.time.file_system_outputs
-   8793598            +9.6%    9638051        blogbench.time.involuntary_context_switches
-      6863            +3.4%       7094        blogbench.time.percent_of_cpu_this_job_got
-     17131            +2.9%      17627        blogbench.time.system_time
-      3475            +5.6%       3668        blogbench.time.user_time
-   3421716           +53.5%    5253893        blogbench.time.voluntary_context_switches
-      7502           -64.4%       2671 ±  3%  blogbench.write_score
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
-
+Tested-by: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
