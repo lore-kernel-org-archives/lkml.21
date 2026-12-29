@@ -1,92 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798537968;
-	b=VVqOzhCPR1aN14/iIVg8l4dUJyfnspUgNK0Q0fZxnXe+uW0qz5zpwFFnsgYmBCExj/j+
-	 t8kdhaP2KC53oT91Eco+7tKQH2Wy2tlXyGPaXuAOiGeHBqXOQYNYgZ2NgR6xyuFchISXV
-	 oxH+JqPmYtdnOj0+fx2UI5wtrmIQP6vQbpd3Rj9NRuXzLYJLMPW/xZ2svXOz4dZsIQ6Y4
-	 NhHIJNmWD1dMjDo4TmteIglQhZwJADy7qKg5QpHXl6C48J1CnhSFsKjTDkI33EW0zLG/p
-	 lkkA1BqG/GptH0KId/RjIgyb3zCcCsUXontpM/jLWHbJSVoenCGA4QPrCnVmCeV2u8Q==
+	t=1798537983;
+	b=29+QUr6i7FzZXLRBmDHG1+R5kFSMUFbwUUl17/Bxhdy+m9pxPo3FquaRPRzIeYZ2Fzf8
+	 9lU9gsjysG+2fz6fV2Q4L7GAj/zZxWYl74a2O452MBNpQ+/7T6SCtf43T5VBXo9LvzsC7
+	 wPrlkLdUTA9duGkN0fDwydORUUrZktdYPzvPDhf8ooBTHvLRrObdnm0+/C7hTZ4HylBPN
+	 +yytprWmDazDQYVADJIX+tfUUu8dxpR3vojHxRaTlkbLViU90H8Shgyxk6bTVhfHLHiay
+	 a6ZrPHrcEGSzUij18wO9K41dryYjZ3778WPAJpFo6Zlw0cCFm94OHXT37TgTbKORopg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798537968;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=22v+j0+g4kqBysTrsbd8Vd/OE3ynvxT9WhJFFWKzcos=;
-	b=WsDEjvqMNFa1EiuZ0s9fwNrkxwzH9Dg7sqiz56eDW+4gGbirepi9ghZ4WoQ8t7ge0vke
-	 4DOZhWsXIzu/bs8+IfSZTOxK/N528mMISkDVvFfAGfsJyRUoQvqwutBvwhooIOY8Lpe8b
-	 5OAnI9yC13DOA8rGV4qQh6VFeRtYZkyT8R+/mTq/uVSyar8rDDHoz/709K0tgRXk09YQk
-	 q1yUw5gJytNY1B9DFBe+5Oftyjr8v45t+teFMggVJUb6q6mVq48aiypWwAa2ZMzbIgxrp
-	 fCrE7gIZGgUqKDEJF7Zc6R1wmzK7ibT1AOAuWx3f254PGmzUPySIbxI3fC11B+tQ3Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798537983;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=ctQ8wrBOqcpNw3S2u3DSFqKzJtPWYFGv3ZQT1rJ5tBo=;
+	b=DgTmTCz6+X55HCcVGtpdUAleBch0pOVzm9uZSn6QmWh1G+lVIUwidhRouxgrTYn5uHG+
+	 /yb0jQ+/L5gaq91J9Cb+WnPGBum8ks5tnylMtXHivEKo3IA4bs/wChph3uViXW+Cf4eBE
+	 2QR9McDWx5peNHipwFeMPlxulUr06njI25YNEGnAgBXBzEcl9Wrk1YoJv5tem6xPhi4NC
+	 cFmKeZgBlWjxKdcqg8vQ2OfF3M+iR+oepHoCQz9YdYBKwMy9pVtaKS5JyriaigGlbW0h/
+	 q3aPE0O0EGEJSQtRyFeX/lN6z++Mn6wTmxwGxMuG0KA1tMesPrk28RLYuHzOBuJQ7gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HomHZ7v7;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=x3OUliMh;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B80606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:52:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B80606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79470606A330;
+	Tue, 29 Dec 2026 09:53:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79470606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HomHZ7v7
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so43962965e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:52:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798537965; x=1799142765; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=22v+j0+g4kqBysTrsbd8Vd/OE3ynvxT9WhJFFWKzcos=;
-        b=HomHZ7v7SgMvD+RQ7pKUBz85hGHl22YYHerob7bDZof2pTU85zJ4ShqBIeYA/Bmddc
-         KMxb1rWhzLDjo/xFMXgK8Wnrz5L37PG3BFIhBCpJ7HHnrX7plAbPCzOFRqtxVT6aPrCw
-         6tRCwCtnTnfPSlR6CwvqZVfAYCl4ZdcaBv0X66TDguBC3OORsXpijPzBdy/0R/S2CToF
-         wiIgIc7TG0hgm2szIATYtFHlHC5auZHnFweTR40bXZlUFcEyc9uZ5mmcmZ0XPrP0dhYO
-         +muZpacZMXSH6kyq5BJOhKEmUW9u7/Di4iZ0/h+sfB5OS3YIRk5d4N0DEr4BTgsZt8lW
-         jSrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798537965; x=1799142765;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=22v+j0+g4kqBysTrsbd8Vd/OE3ynvxT9WhJFFWKzcos=;
-        b=volJJIR3HEqF0Dgs0EyqSmzip0JbO2M8Iwqoi556L8cKzti749XCHUMkDHBwz+cDNC
-         NFyuCGzEZzLy9PI7AvIqKEbaAXiBGOeGeMex3JKi/1peosCOhhV1EBoGFRMvLxXmLuX7
-         vvZfBlHALKH+yLaA7D3wjRN8KBmHYlmSosLS60fzKxZR5DZ7jyvk3GWEyDU29omoKFxh
-         MZIhj11Ke+71teFQr36dBJzxGot4yWpJ3VIfgKOCYHhQKfdun0UFvQEnQQkajAsbWXLf
-         S+YcfMxEZSvlN83DFl8rb9Klw+LYvhAlL8yOkHC71UrlkjKlScNIsc+kruweWYKzhMb0
-         o8eg==
-X-Forwarded-Encrypted: i=1; AL+hErG4cLYuv9N4JQIflaYuTt7AdyDGwWOpxgvhx0hSjSKKTWJPZ/PT9hmhnkwsUqXlpUOBTUqoEkvTtlRch4U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHog91+hyda0OC+yJkjwM0fRYZSBvo2GxwxMkDvSxuN3BPf5rZc
-	hGL/kukrOmOkBKY9dZDmDbTaMReC//QAsO4eicK3ExNsHH5cpVgYbqjxp0eljOO4omU=
-X-Gm-Gg: AZFdTZeUlNMvgor87bpJ5FrkPVG3tlpvHBd0umo/19aRPHVzaINoJy6GMOhIINrvGWI
-	kiaM85k2Ve6zGHYise+LbB5iqlV63M1kn8nIhQt/DfvxouYSUe2JM9mXkMTHL+0AMACDrvOPqL1
-	PX91ZnpXIOw/OFPJ9M91A5UA2zoxYSTTdOziMenOtj4umK9oWehKAN1NDcJaNv91+gn7EaWoKwW
-	nEZBYeyFqcmOSNFjQ0eZHShhedAFqrxRbLFn1ShVuWg7n8o9bQLG3LMX9oAI/ZKkLLCtgAgmVbk
-	W8AxBcAKvmC/Lhql+bMabfbJ6Jw0u2r1qml6/nEyixk0AxXnd5VmQSjX1GEwuHEp/ro5F1zhCUv
-	8V517pr47cpPXb3wShhF4Q16RM40cneR5pJs9eEpZdRVJe5abT9/T4BVnbAGL04a8HFQ+rDvtpz
-	1fKxHaqqD9wBPmucypUV2MTlEc5mgfLjNYfO5RKTOFUawpk4sfF85RhPz8sVMaGZWTy3oriJqSi
-	Q4npoT3ZSroGFbJc9fQ/6Vy2+O0lPpd7ZQUbjwmtSGcv7lytnhyTOfcyKsZv8wsWxE6cYCE2H3Q
-	1DwhXx89TzD9BJENH/eAr/ThBjnPporqUCN1Fwr9WJ0PjECe1XzREuR6p9c2uw1HX9fL
-X-Received: by 2002:a05:600c:800e:b0:4bc:3ac9:31f1 with SMTP id 5b1f17b1804b1-4bdcf8ecfb2mr312973775e9.33.1798537965499;
-        Tue, 29 Dec 2026 01:52:45 -0800 (PST)
-Received: from localhost.localdomain ([2a01:e0a:1264:e140:4d18:9bd3:e16:ab6f])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm560255425e9.13.2026.12.29.01.52.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 01:52:45 -0800 (PST)
-From: Jean-Michel Hautbois <jmhautbois@baylibre.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jean-Michel Hautbois <jmhautbois@baylibre.com>
-Subject: [PATCH 0/2] crypto: omap - fix a probe race with two instances
-Date: Tue, 29 Dec 2026 10:52:45 +0100
-Message-ID: <20261229095244.299598-4-jmhautbois@baylibre.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=x3OUliMh
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 98CD9C17B7A;
+	Tue, 29 Dec 2026 09:52:59 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1F23760772;
+	Tue, 29 Dec 2026 09:53:00 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1E39D11550051;
+	Tue, 29 Dec 2026 10:52:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798537978; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=ctQ8wrBOqcpNw3S2u3DSFqKzJtPWYFGv3ZQT1rJ5tBo=;
+	b=x3OUliMhtAz4Dy2LRynKOj45vX65j91/cNM+U2uQxWpifFKWpnZ8P2tZ5eDg33x2BDmJZM
+	IvJY8cgPQOAoHJeDYXwbg4mbyhCI+TpEve0NLz14MLokHzM3ejzWtmaqMdmNJD3VeADztP
+	Z/XJdep+ziPCV0zS2MyfY+GWZm4Urz6SdiAkni/fdHTWKgC+rbnBn9fXF1dT1BOWNvvNiE
+	sCjsG+2JMxHd0RNlcND5sbfcT2YAI05U3z6q1L5b4Teuss1RC7EW5hF/HoOBnncxwjF0Np
+	Zwm6Kcd/c8hmWMG4TKMY6xnk+rqXnxvWqAnszgJt5crVth/T7UTaTBYjGA3RiQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,37 +58,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 29 Dec 2026 10:52:52 +0100
+Message-Id: <DNX4I2G0CH0S.306U92TPTH7CD@bootlin.com>
+Subject: Re: [PATCH] drm/bridge: tda998x: Fix CEC calibration with lazy IRQ
+ disable
+Cc: "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman"
+ <jonas@kwiboo.se>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Luca
+ Ceresoli" <luca.ceresoli@bootlin.com>, "Hans Verkuil"
+ <hverkuil@kernel.org>, "Linus Walleij" <linusw@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <linux-gpio@vger.kernel.org>,
+ <linux-omap@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <stable@vger.kernel.org>
+To: "Nhat Tran" <nhat.tranminhk2@gmail.com>, "Russell King"
+ <linux@armlinux.org.uk>, "Andrzej Hajda" <andrzej.hajda@intel.com>, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Robert Foss" <rfoss@kernel.org>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <20261120150004.64033-1-nhat.tranminhk2@gmail.com>
+In-Reply-To: <20261120150004.64033-1-nhat.tranminhk2@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hello,
+On Fri Nov 20, 2026 at 4:00 PM CET, Nhat Tran wrote:
+> The CEC oscillator calibration pulses the TDA998x interrupt line low for
+> 10ms through the "nxp,calib" GPIO. Before driving the line,
+> tda998x_cec_calibration() calls disable_irq() so that gpiolib allows the
+> GPIO, which is also used as an interrupt, to be switched to an output.
+>
+> gpiolib only allows that once the interrupt is actually disabled at the
+> GPIO controller. Since commit a8173820f441 ("gpio: gpiolib: Allow GPIO
+> IRQs to lazy disable"), disable_irq() is lazy on GPIO controllers that
+> do not implement .irq_disable, such as gpio-omap: the line is not masked
+> and gpiolib still considers the interrupt enabled. The direction change
+> is refused and the calibration pulse is never generated. On a
+> BeagleBone Black this happens on every boot:
+>
+>   tda998x 0-0070: found TDA19988
+>   gpio-537 (nxp,calib): gpiod_direction_output_nonotify: tried to set a G=
+PIO tied to an IRQ as output
+>   tda9950 0-0034: TDA9950 CEC interface, hardware version 3.3
+>
+> Set IRQ_DISABLE_UNLAZY for the duration of the calibration so that
+> disable_irq() masks the line immediately, and clear it again once the
+> interrupt has been re-enabled.
+>
+> Tested on a BeagleBone Black without an HDMI sink connected: the error
+> is gone, the GPIO is back to an input used as an interrupt afterwards,
+> no spurious interrupts are raised, and rebinding tda9950 repeatedly
+> reruns the calibration cleanly. CEC communication with a sink was not
+> tested.
+>
+> Fixes: a8173820f441 ("gpio: gpiolib: Allow GPIO IRQs to lazy disable")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
 
-While testing [1] on a BeagleBoard-X15, I had an oops when loading
-omap-sham. The driver adds the device to its list before the
-crypto_engine is allocated. As there are two instances on this SoC, a
-request can use the second one too early.
+Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
-omap-aes has the same issue. Without this series, omap-sham oopses on
-the first load, and omap-aes on the second one. With it, I can load and
-unload each module 40 times, with lockdep and KASAN enabled.
-
-omap-des adds its device too early too, but there is only one instance
-on this board, so I can not reproduce it and did not change it.
-
-This applies with or without [1].
-
-[1]: https://lore.kernel.org/r/20261229084222.252318-5-jmhautbois@baylibre.com
-
-Jean-Michel Hautbois (2):
-  crypto: omap-sham - start the engine before listing the device
-  crypto: omap-aes - start the engine before listing the device
-
- drivers/crypto/omap-aes.c  | 13 ++++++++-----
- drivers/crypto/omap-sham.c | 15 +++++++--------
- 2 files changed, 15 insertions(+), 13 deletions(-)
-
-
-base-commit: b4ad2021a7c1b66188b13649a5b6c10c13dd6f56
--- 
-2.47.3
-
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
