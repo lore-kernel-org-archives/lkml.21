@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798527709;
-	b=ZWrxG4sMhVBnvc0vm7+4U9qDrbMVTh0RBsD+5ta8lzQ3Vo9r9944G4ulslIoKJJmwqqS
-	 5A9ntKiFHk5p5fMdx2mDt/nGKj5ajPMQpzwAVA3ax2COxFupyxwzNvhk1i0LtCPHCdyAa
-	 yfp88stF4NzyFkmnCdC2Zi5s5euYLnYiICRRyL4gF33Wj87nDfOZjI0PtUP/I0eavGDQq
-	 jpyZv6nqNIVFbbEGe3j3870QV9QAid5WahbwRKREiNh/EF6H4TMzlGzsw3+klL9IWUPOv
-	 BAExwtZR+sbcmUtqLsib3dXMlcC7+7S0vfBR2ckO7Cku4ekAE+YWOfi/wUUIJjSzriw==
+	t=1798527745;
+	b=tRNzqrKSedowRCJwz7nEXoBjccfEpT5GZrNCHgYM4FcTljAdBkq57s7BVy191dk5xIsg
+	 i6AcBRUhZTHSY+lyaiWPT4nmHt3VwlKm4H2BVqoa8ymrI0D7KNBg8/x7GOazx+AFgn5Dk
+	 yTfG14UCjTWy0ncYe5wLA77Xs9cdnV3ku+wJqnY6gdG/xvHtICVLqYtudTDmE1UR1e1Sg
+	 NVSRaDK5f/Wh00vKGQ9QmbckmbLx5idbuiqHU/1tQ7+6ZOWD1RLMVFyOS4+Ur/HjvJIcN
+	 VP8Aa3htSbzu4JFvaqoTldE2AEWthPcmxVsEliwlu+yEy5vPMIZu9cQOYY7H8ght1dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798527709;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type:Content-Transfer-Encoding;
-	bh=ibcku4/MSSnlVcLmb8ECmQDnI4q2jNGW7ob0DfpSevg=;
-	b=DFPsJzHhb4THpHhvGqaLWzAKunV8O1jKU6kcBdBtyCsbDw77j+ZZy5YffTK9QAmoW6gb
-	 DJOhRAuv1mDfpG2CtmWDan4+G4QUDgahRlLC2k/OUTzlYmPaywhttoiWoMzNJfzmSaW1J
-	 /aUAShvgAl4YWrAyMqjtVj1xs9AJj4Z032FPJv9RRfUnEbjMW1xAqZcuCsO9so6rRPjR0
-	 U0uuySxx8BIuDUUqVWRmIMoV6TTTvOlJ/UM4D5PyY4lf4HXTvgMbG4OTBUzUJpd6+bMZw
-	 XEIJEMAAxByoVTwCZhmRwvLkpPWZACSFynJHY+N01xOumU7uYOQU/aSXr9Z3hR2JIWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798527745;
+	h=DMARC-Filter:DKIM-Signature:X-Mailer:Mime-Version:In-Reply-To:
+	 References:X-Original-From:From:Subject:X-Lms-Return-Path:
+	 Content-Transfer-Encoding:Content-Type:Cc:Date:To:Message-Id;
+	bh=KssMuTGC4HspKEsy7ANm0mDaU7/xt7S6TxpW/ENaL+U=;
+	b=HUxF6g4d41V9qMl74HHgp+JpbwIR91yDoQRL8z+550BHfgtmE4aIIq/dJmo0qlnyCmLo
+	 hPLmr0x/OpuE732iIrAzVSjpRVi6c/t6Tcz7Cci7HZlsSqUmAH2o4SmroWnXapA/+toR8
+	 jJu3hDvEg5f4Sk+4LXhTcMrgTJ6donpP9MMPhwTd5eBCJLgBmNUw1pIALyUhnHvn6qJ8Z
+	 lBuRZKeiExa7D4hanLe4RFcS9u+Fh0gLrDtWEOGd/FzPKc0qtkN4Wj3R+FMWOHEYWVddv
+	 r1lpF1/I7vkd0KmdFUuAbCk/R5dKis7DL4c+MUGxhZwpIjgQo+BAYkCJkcdxOF1d4fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ISqhAQuE;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B65606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:01:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98B65606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-592db0bd5b8so1368975b6e.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 23:01:48 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798527707; x=1799132507;
-        h=content-transfer-encoding:content-type:to:from:subject:message-id
-         :in-reply-to:date:mime-version:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ibcku4/MSSnlVcLmb8ECmQDnI4q2jNGW7ob0DfpSevg=;
-        b=W/DJ8n9MCD3IP1Yj/O0a7v483AKqSUMNTrK6b7CYBF9QCFqPcUPQv50Xs+I+27OPn7
-         9Qai6r7CwcjC3aQU1yi1Gz+PHLcncq5dHaCbFgdnK1hmCAR/HJT+3Xe7g7A3HTLC1AF1
-         NVS7TwNb3YT1+bg/6Jgtw16IguHkrKZq5upl9axZ3ywmmWUO2SIb2YOssRUiU2wRdJc3
-         95NwC6ji3Zw6LzizGpSYnymrOacnsg18L7RaUdC16l6DSm//RggbMW0sgIV88AXvIc2P
-         JScV/xCOO9205QpcR9aB7emdkkaj8coDtMM7ZbiV8pFqM04rzp7LjeBE4L/II5UdB2r/
-         3gsA==
-X-Forwarded-Encrypted: i=1; AL+hErEpCz7Pm7iBvDXaaPPHrBFSC2OxxocDHrx/UHxWbudajAmp9yu0RI0AlLg9jdYLaz2TJ0R4fx6L/CIAJTU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEI00UhVvNpjS96uz+h9QRt611O4dYD32xEGkgG3grqujypct+b
-	9/CJPCNI4dZggfGtCrKtYng4sG4DQqMLC/p7jXJ4/nWvfVKRtVSwSP0KJIA/wu/yTWAH4JCk11w
-	eqSVq3xIJ05pECOsdZvySMAx4/GozkLN4HP7EmX4dvYtPFzWfH1iJp+sM+uA=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3FBA606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:02:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3FBA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=ISqhAQuE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1798527735; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=KssMuTGC4HspKEsy7ANm0mDaU7/xt7S6TxpW/ENaL+U=;
+ b=ISqhAQuEw75OOj/Q0W8jnm5Wle5dD1pTwC3BdBfFGZY7xU7QYY/yiOY7CAb8uOTDFeLRp2
+ 4Z9Yk7dPaIwqAuCl4wtDhhegbTI6MMEvWgEZwFbYJUnzDI97orOp479jua5kmLqB9sWJFY
+ X7hvPJTrQLkpb0Z2g7toG9btn8OfE3zTyXm9W8rE47HGM6Wc/5hh1Egx2bqv5jSl4fKQaK
+ c2FAbr4O7KYCiwfF0vnxTugk0Bd8Omh1iWZLJakcNoNqJG2JjiLT4GpGL4VTbpJTCFqjTu
+ iYiuXWkoprNWzBaH5Agua3Yk95+e5oCTxeUlBmC1/BW+H7UoBhjWT8kj/5ihQA==
+X-Mailer: git-send-email 2.20.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,128 +52,166 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:6784:b0:593:ce6d:7e44 with SMTP id
- 5614622812f47-593ce6d8d8amr4477810b6e.19.1798527707248; Mon, 28 Dec 2026
- 23:01:47 -0800 (PST)
-Date: Mon, 28 Dec 2026 23:01:47 -0800
-In-Reply-To: <6af9824c.920b2b3a.148c65.0009.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b335adb.4c78ddbf.218105.001b.GAE@google.com>
-Subject: Re: [syzbot] [net?] WARNING in devlink_free (2)
-From: syzbot <syzbot+bbd81e1e2276c534dea1@syzkaller.appspotmail.com>
-To: andrew@lunn.ch, davem@davemloft.net, dlinkin@nvidia.com, 
-	edumazet@kernel.org, gaoxingwang1@huawei.com, horms@kernel.org, 
-	huyizhen2@huawei.com, jiri@nvidia.com, jiri@resnulli.us, kuba@kernel.org, 
-	linux-kernel@vger.kernel.org, netdev-bot@kernel.org, netdev@vger.kernel.org, 
-	pabeni@redhat.com, stable@vger.kernel.org, syzkaller-bugs@googlegroups.com, 
-	vladbu@nvidia.com, willemb@google.com, xietangxin@h-partners.com, 
-	xuanqiang.luo@linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+In-Reply-To: <20261227192558.949354bdecb16afe88423eed@linux-foundation.org>
+References: <20261227101357.990838-1-liuxiang.277@bytedance.com> <20261227192558.949354bdecb16afe88423eed@linux-foundation.org>
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
+Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
+X-Lms-Return-Path: <lba+26b335af6+d46ce0+vger.kernel.org+liuxiang.277@bytedance.com>
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Cc: "Xiang Liu" <liuxiang.277@bytedance.com>, 
+	"Ridong Chen" <ridong.chen@linux.dev>, 
+	"Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, "Barry Song" <baohua@kernel.org>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"David Hildenbrand" <david@kernel.org>, 
+	"Lorenzo Stoakes" <ljs@kernel.org>, "Kairui Song" <kasong@tencent.com>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, "Lian Wang" <lianux.mm@gmail.com>, 
+	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>
+Date: Tue, 29 Dec 2026 15:01:53 +0800
+To: "Andrew Morton" <akpm@linux-foundation.org>
+Message-Id: <20261229070153.2580621-1-liuxiang.277@bytedance.com>
 
-syzbot has found a reproducer for the following issue on:
+On Sun, 27 Dec 2026 19:25:58 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
 
-HEAD commit:    c6b69df66516 net/x25: keep the call when a signal interrup.=
-.
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/davem/net.g=
-it
-console output: https://syzkaller.appspot.com/x/log.txt?x=3D10a2c87b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=3D3f83448d85e3891=
-7
-dashboard link: https://syzkaller.appspot.com/bug?extid=3Dbbd81e1e2276c534d=
-ea1
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=3D14a2c87b580000
+> Thanks.  I discussed this with LLM for a while:
+>
+> : The potential downside here is that a cold folio which is locked for
+> : only a few more microseconds gets another trip through the inactive
+> : list.  So we risk reintroducing some of the cold/hot inversion which
+> : "mm: vmscan: put rotation-missed folios at the LRU tail" addressed.
+> :
+> : In particular, speculative file and swap readahead which is never
+> : actually used could displace useful memory.  And the new test covers
+> : folios which are locked for reasons other than read I/O.
 
-The issue was bisected by AI to:
+Hi Andrew,
 
-commit 885226f5680e099ec54564332ea85412372b4958
-Author: Dmytro Linkin <dlinkin@nvidia.com>
-Date:   Wed Jun 2 12:17:26 2021 +0000
+Thanks for the feedback.  As Barry pointed out, this patch isn't adding
+a new promotion for under-I/O pages -- it's fixing an unintended
+regression from commit 664208a30604 ("mm: vmscan: put rotation-missed
+folios at the LRU tail").
 
-    netdevsim: Implement support for devlink rate nodes
+Before 664208a30604, classic LRU always put folios that failed
+folio_trylock() back to the inactive head.  664208a30604 only meant to
+catch folios that missed folio_rotate_reclaimable() (which itself skips
+locked folios), and its own changelog notes that a folio with an extra
+reference is "left at the head because it cannot be reclaimed yet
+anyway".  MGLRU's counterpart (commit 359a5e1416ca) also explicitly
+excluded folio_test_locked(), and isolate_lru_folios() spells out the
+same concern for putting skipped folios back at the tail:
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=3De728e8cf-905e-448=
-4-be75-dbfc181ea710
+  /*
+   * Splice any skipped folios to the start of the LRU list. Note that
+   * this disrupts the LRU order when reclaiming for lower zones but
+   * we cannot splice to the tail. If we did then the SWAP_CLUSTER_MAX
+   * scanning would soon rescan the same folios to skip and waste lots
+   * of cpu cycles.
+   */
 
-AI-generated root cause summary:
-In netdevsim, switchdev eswitch mode can be enabled with zero VFs configure=
-d,
-allowing userspace to create devlink rate nodes via netlink. However, durin=
-g
-device teardown or reload in nsim_dev_reload_destroy(), the cleanup call to
-nsim_esw_legacy_enable()=E2=80=94which invokes devl_rate_nodes_destroy()=E2=
-=80=94is
-conditionally guarded by if (nsim_dev_get_vfs(nsim_dev)). When VFs were nev=
-er
-configured (num_vfs =3D=3D 0), nsim_esw_legacy_enable() is bypassed, leavin=
-g
-devlink_rate nodes in devlink->rate_list and triggering the
-WARN_ON(devlink_rates_check(devlink, NULL, NULL)) sanity check in
-devlink_free().
+As for folios locked for reasons other than read I/O: almost all other
+paths holding folio_lock() also hold a folio reference, so they are
+already excluded by folio_ref_count() == folio_expected_ref_count().
+With temporary debug counters right before lruvec_add_folio_tail() in
+our mixed NVMe swap + file test (256 MiB memcg), 2,499,745 of 2,499,746
+locked tail placements were !uptodate reads, while async swap writeback
+rotation stayed intact.
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3Dbbd81e1e2=
-276c534dea1
+> : It would be interesting to test a frequently accessed file working
+> : set competing with a streaming reader of a much larger file, both
+> : within the same constrained memcg.  How are the working set's
+> : throughput and refault rate affected?  Also reclaim CPU consumption
+> : and the streaming reader's throughput.
+> :
+> : The reduction in pgrotate_file is encouraging, but what are the
+> : effects on overall application performance?
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit=
-:
-Reported-by: syzbot+bbd81e1e2276c534dea1@syzkaller.appspotmail.com
+I ran a few benchmarks along those lines (classic LRU, cgroup v2, no
+swap).
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 885226f5680e ("netdevsim: Implement support for devlink rate nodes")
+When everything runs on a single fast NVMe disk with modest concurrency,
+readahead finishes well before reaching the inactive tail, so locked
+folios never hit the tail-rotation path and application performance
+doesn't change.
 
-------------[ cut here ]------------
-devlink_rates_check(devlink, NULL, NULL)
-WARNING: net/devlink/core.c:557 at devlink_free+0x359/0x450 net/devlink/cor=
-e.c:557, CPU#1: syz-executor512/6044
-Modules linked in:
-CPU: 1 UID: 0 PID: 6044 Comm: syz-executor512 Not tainted syzkaller #0 PREE=
-MPT(full)=20
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Goo=
-gle 12/15/2026
-RIP: 0010:devlink_free+0x359/0x450 net/devlink/core.c:557
-Code: 00 e8 5b 18 cb f6 5b 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc cc e8 =
-46 18 cb f6 90 0f 0b 90 e9 02 fd ff ff e8 38 18 cb f6 90 <0f> 0b 90 e9 29 f=
-d ff ff e8 2a 18 cb f6 90 0f 0b 90 e9 59 fd ff ff
-RSP: 0018:ffffc9000205f8c8 EFLAGS: 00010293
-RAX: ffffffff8affe248 RBX: ffff88807d1f5000 RCX: ffff88807c035e80
-RDX: 0000000000000000 RSI: 00000000fffffff0 RDI: 0000000000000000
-RBP: 00000000fffffff0 R08: ffffffff91ded07f R09: 1ffffffff23bda0f
-R10: dffffc0000000000 R11: 0000000000000000 R12: dffffc0000000000
-R13: 1ffff1100fa3ea00 R14: ffff88807d1f51f8 R15: ffff88807d1f53e0
-FS:  0000555589789400(0000) GS:ffff888123273000(0000) knlGS:000000000000000=
-0
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f6e4ad670a0 CR3: 0000000057872000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- nsim_drv_remove+0x146/0x170 drivers/net/netdevsim/dev.c:1739
- device_remove drivers/base/dd.c:618 [inline]
- __device_release_driver drivers/base/dd.c:1358 [inline]
- device_release_driver_internal+0x497/0x6b0 drivers/base/dd.c:1381
- bus_remove_device+0x444/0x560 drivers/base/bus.c:678
- device_del+0x524/0x8f0 drivers/base/core.c:3967
- device_unregister+0x21/0xf0 drivers/base/core.c:4008
- nsim_bus_dev_del drivers/net/netdevsim/bus.c:508 [inline]
- del_device_store+0x2b5/0x370 drivers/net/netdevsim/bus.c:255
- kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:352
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x612/0xba0 fs/read_write.c:672
- ksys_write+0x150/0x270 fs/read_write.c:724
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fdaabf72b37
-Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc =
-74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 0=
-0 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
-RSP: 002b:00007ffef165f7b0 EFLAGS: 00000202 ORIG_RAX: 0000000000000001
-RAX: ffffffffffffffda RBX: 0000555589789400 RCX: 00007fdaabf72b37
-RDX: 0000000000000002 RSI: 00007ffef165f800 RDI: 0000000000000004
-RBP: 0000000000000003 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000004
-R13: 0000000000000018 R14: 00007fdaabfac07b R15: 00007fdaabfac07f
- </TASK>
+Because all file cache in a memcg shares the same inactive LRU
+regardless of backing device (for instance, local NVMe alongside a
+slower HDD, cloud disk, or NFS mount), slower readahead can end up at
+the inactive tail while fast cache turnover is driving reclaim --
+similar to the delayed-I/O scenario Barry described.  When that happens,
+the cost of keeping locked folios at the tail becomes very clear.  To
+reproduce it, I ran a 256 MiB memcg containing a 128 MiB hot random-read
+working set, two fast NVMe sequential readers (generating cold cache),
+and two slow-disk readers (80 ms null_blk, 512 KiB readahead), testing
+two patterns for the slow readers:
+
+  - Normal sequential reads.
+  - Mostly wasted readahead: requesting 512 KiB via POSIX_FADV_WILLNEED
+    and reading only the first 16 KiB (~97% unused).
+
+Below are the medians over 5 runs (30 s each, before -> after):
+
+                          Normal seq reads         97% unused readahead
+  Hot reads/s             55.6k -> 187.9k (+238%)  77.6k -> 174.5k (+125%)
+  Hot p99 latency (us)    147 -> 106               127 -> 111
+  Hot max latency (ms)    30.4 -> 1.05             39.8 -> 1.38
+  Hot cache residency     33.3% -> 50.1%           40.8% -> 54.3%
+  Fast stream (MiB/s)     2745 -> 3012 (+9.7%)     2530 -> 3013 (+19.1%)
+  Slow stream (MiB/s)     1.22 -> 24.33            0.25 -> 0.39
+  pgscan_file             105.3M -> 24.1M (-77%)   46.9M -> 23.9M (-49%)
+  pgrotate_file           83.8M -> 200k (-99.8%)   26.8M -> 92k (-99.7%)
+  Kernel CPU (s)          23.9 -> 20.4 (-15%)      32.8 -> 20.5 (-37%)
+
+Even when 97% of the slow readahead is never used, moving those locked
+folios back to the head helps the hot working set instead of hurting
+it: reclaim gets past the locked batch and evicts the cold cache behind
+it instead of spinning at the tail.  Raw workingset_refault_file went
+up (+10% / +19%) only because the fast readers streamed that much more
+data during the fixed 30 s window (workingset_refault_file /
+pgsteal_file stayed flat at 0.96), while the hot working set kept much
+higher residency and stopped seeing multi-millisecond stalls.  In the
+normal sequential case, leaving locked readahead at the tail also
+caused 3.74x read amplification on the slow disk because newly unlocked
+pages were evicted before the reader could consume them.
+
+To be transparent, I did also find a corner case where the patch
+regressed.  In a heavily oversubscribed single-device 64 MiB memcg
+(44 MiB hot working set plus 24-32 sequential readers with 1 MiB
+readahead, or 8 readers keeping 8 MiB each in flight via
+POSIX_FADV_WILLNEED), aggregate readahead filled the cgroup and
+baseline hot residency had already collapsed below 5%.  There,
+pgrotate_file still dropped by 51%-98%, but hot reads dropped by
+25%-28%, and when backed by a 1 ms null_blk device (SSD-like latency)
+sequential throughput fell by ~46% as unread readahead was evicted
+early and refaulted (read amplification rose from 1.11x to 1.45x).  In
+that setup, with almost no already-consumed cold cache left behind the
+locked folios, stalling on locked tail folios happened to act as a
+crude throttle.
+
+> The promotion of currently-under-IO pages is most concerning.  I expect
+> that the kernel will often perform readahead on pages which never
+> actually get used.  Oh well, shucks, we tried.  But giving these pages
+> another trip through the LRU makes the cost of incorrect readahead
+> higher.
+
+Yes, that oversubscribed corner case shows that keeping locked folios at
+the tail can occasionally work in baseline's favor when the cgroup is
+already thrashing with almost no clean cold cache left.  Still, that
+feels like an extreme, non-representative case, whereas in normal
+workloads with cold cache behind the locked folios, leaving locked
+folios at the tail causes real stalls, read amplification, and wasted
+reclaim CPU.  So I still lean toward restoring the pre-664208a30604
+invariant here, and treating any special handling for readahead folios
+as a separate topic as Barry suggested.
+
+If this looks reasonable to you, I can fold a brief summary of these
+results into the changelog and send a v2 with Barry, Ridong, and Qi's
+Reviewed-by tags.
+
+Thanks,
+Xiang
