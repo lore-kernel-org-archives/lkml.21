@@ -1,47 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798560951;
-	b=S3f4ZDgugf/82Nl1MqBd0FVpMjYgLf9YLhnbe85nPAR25lJgC4eg1Pq8GS1kLKANNDV8
-	 yCXfznqOkRL21Jl/cRkCfMywIq8CvTQHw2m3RPBZxoxN0Rz6f8F7nYw/5nvVhDnzL0/wK
-	 QFWL/JpEzzS/q+tzCbBBQ/cVGdTu/iYwzyF80WAmZ9btHt/UkyVW43x7PrE5HylhPy6dk
-	 bNFw7zkiS9A92o/NkYmAqHBvVNGYscE6+tRnCUrQNshnlIM4/WaQM9FLfU+Y2LV+Nslb7
-	 u78I4jRw4TM3afqPZGbyN2IBM8sj10sLQAKx/PV3E75ZzC2e8JVR7P6BH0za32l4oJg==
+	t=1798561094;
+	b=u2bi5EdEtTmCArtY0JCm8tQ/NH5FWjM5Q26IrwbEO0zQo1swGaf1JZnh1++MbgGxKEij
+	 baUPHViU2OzTDjAbgcSSQ1uYsiQaWGvehck8Ogm1XfQXcw84oSeYnlbSmUx50C1ZUmqSz
+	 0kh0rUs4j2aKiD2XLP8dTIkBpRbjCTPTBkNTsAH40z+NxxtL28EsESJA4zLoUNnpCXw8j
+	 YsbmoX8y4XZBoa+27Oz8DP9aAyBHLl/9STJHFwCQBEjISGLJu+SGzBdl22o8k24ajAQle
+	 QkMebMViS5v6s6rZuv/ORJcUWgnrnWAbKnyAF9v4AVXQ+YQHPuO9NfFISnzX2Dugt/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798560951;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8NL+ZcWqWuSS8kUaVhCJDXEGW8IF4VA9lqdQ99iHy8Q=;
-	b=b7c4Ela0Hlur9qqTohCz4S3YYJKlX6sdb5sjCfxB+uOurDCABwsG3kjNkgI7zBdsikSd
-	 fqi1DLgurpoLxMt06YeNHdR9xXKrYLMtxsoUF1w5L5+QvwrUMf6MCY8V9hClTW7xPaJdL
-	 6UP2qyW3X3GrWn5SfJiMf+YEPAGDk5zmyASpMgDvSuTguQCYqBwM8CW/dF1UJwQy2x3/s
-	 Pr21KViy6x7RbgNf9lJXMNv2jQnh9gvWG0t6gBmtWU/UkXmEF4jmqsSYHPnTJ4q1W0M9K
-	 JZFwN5z2Zr37Z6qKQZyLDuLiDUH309Q+ZR/tUt/MiXDw0rWiDaDyevkncmPNXlBo/2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561094;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=a2AatYbfbfVAj1gz38NI+peb181Coh230+GBgZ0jNP8=;
+	b=GjCBH2T4cpn8LEMAVNuoHejFPMmY/7Iiy6jilgcF/4yLpYoc0WsJtmPjgZTdD8Jb8oHE
+	 xuXSJ5Jtul7qZsA9v1W7DNE8t5dz0QSsbYUrAs1PK38lic/nRuBjmrXSE69bTM8pJAbgt
+	 eO+ZGvDux32pe1leiGgDaEKSBQcazNSfQwdXvJe1iljYD8vdHZweRELDnxu+TE0NChUNG
+	 ZboceLGXa6egyLv/eB2ebCdLSv9jm+1spxRxsHQx4nLTFf+XLmOPqAnTUONO+hBlgFWxY
+	 GW7SxrW0qsBG4nwJfM+41RnlZvkfctocajbB0v38cBxZUYf/PDFjTRNEnb3ulAk4cpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/OPbVOl";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=mrnXKmmv;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 061FC606A31F;
-	Tue, 29 Dec 2026 16:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A39D606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:18:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A39D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/OPbVOl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E0A1F000D9;
-	Tue, 29 Dec 2026 16:15:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798560950;
-	bh=8NL+ZcWqWuSS8kUaVhCJDXEGW8IF4VA9lqdQ99iHy8Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=J/OPbVOlmY0Rohlq6y42KsvcYjYffiDYV0ItyBLvFtF5xzYttTSm4kfSd/WiHJ7nR
-	 No9jju7EUPyZouhGPsw4ppG8nfcZnFsW4NJFXQSLo2Cawkm61LvAvccZnHP3d4kyyz
-	 kIUkPwf0SlyE/K4kZHJ9PCF4La0srvjgU/V4Hi+NIUnNXy64hifClEOe8CHPQWPD18
-	 jLsSp1KxvUZjQqR6qLn/76cxR0Bd/96ExzMCQp3934sb0KTBuX+/4/7qmep/THtimE
-	 Cr0tV/WrE9DbuDc9q0t2UgN14YFy6MxLbmr7b4GrPIrlpqqxusT2g5XFwT5V1uv0WG
-	 TltTi3Q6eie4Q==
-Message-ID: <8efaa3e2-e73a-44a9-a27f-d08128aba088@kernel.org>
-Date: Tue, 29 Dec 2026 17:15:43 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=mrnXKmmv
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so52566945e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:18:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1798561093; x=1799165893; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=a2AatYbfbfVAj1gz38NI+peb181Coh230+GBgZ0jNP8=;
+        b=mrnXKmmvtBSE19e2Acn8mbuAh1YmW/UF93Gk+mgE3NL189WTVnk9KbimKkSyFZUlf3
+         aKbhlwLEafmllfYgmeeTLtF6VSbMbKa9RtwkprJGNW4OUFnSzZldr4ZXzSohwfjtUVVv
+         IXj2J73njZ1KgNo2u17qpXXNyHotTeRfCbutY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798561093; x=1799165893;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=a2AatYbfbfVAj1gz38NI+peb181Coh230+GBgZ0jNP8=;
+        b=cB7iVJ7wNR+tj3PuJ43urRgOCPM2OMiU+QCOs8hCO49iGheNvfSnkxfYvb31+Qe875
+         n0SQeyOBfkxAjqTvD2DzglQC5ljlmMTVVYbddc88J9yIlomkBkrobGKHECiP8FSWPL1N
+         Vj4eByuBnwNoCxIQG8+ato/iGvoyb8lrNT/5Y3YhXxGutHVPuW6LfptFoF2ut0AAfduJ
+         tWfnrkXEIUzVAYTnvO+IMQIdSRlFsvh/2Dk+DTcHL0xFt8K4sx3EANg8fh/9a+GFzcXi
+         es43RO+P8ZdJiKXpWIyI6OFMrgfpCcJAlKQiGrcjls842pjQ3zmYeFghhXRbZRSbwU2R
+         wXoA==
+X-Forwarded-Encrypted: i=1; AL+hErGm4k9tU48pt4wfGiUtv+UE5Uj6XvaPlJPr86iDaBEE22b3JVPEVdMsTFlcjyasigCBk1JMzAcufOhl9rw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVvMaFLE3o7ay7NC8PeqN176n5rnPmjJTnMonttMG1aMhbm0dm
+	HHZXehpvQxSM2icPe1btph5vfrth8fCpfDmewt+1JW8fIJtRh6TFN4pOwyMkC4xfwuxLWkHu28t
+	axHu2vGs=
+X-Gm-Gg: AZFdTZcD6XvbZ+P4lq+Mo1MSmkDq8vvCJpwo4qsBu/Zz/XqM3KtZYNA/kGINQ6BDKLp
+	gg1AbFOZms+plgjNxNpjF5An6r+c+eafRIyzYGBD+s5gdnACr3v2pK6q/wDaO4v66g3ODA118MR
+	HBsx+572iijYzyKTaVEIfieF/IJB1nwSJH2e/DJcSDQh8fi1xNkMZeb5I9mFTbRy9mkcONJNmcZ
+	4rfXAiweDkU1vdUC1gD58vI6oaKW95PnZ5ejsrkbeGnqP2STyz7pzT0WEExE6DG+hC6hx2JeVQL
+	h/u4FXtYGMtiS4QpmuDwrLMeumqV/fUptrwCycYWiM7su+gbhZ9V+WZ/D5Ybor9PfhJ4AZBWgZ0
+	tcA4SFBqWigIPQW5cpyFMC9Wi2+UfEWBrlVIX+a+Cl3ZtmL6S66gtI/1dafZHxrix25O/J9yWpo
+	FzSpTSBhDUzD6pEEnou0Vx9yPcGCLoSkh7ll/pCXzKGs5vC54yaPkLAyn/WpTQdbay7wfAMBtT+
+	pM/rMx5dedflYsfkAVmtZQkgdiKwjZzQ2j/90jRH0yGzjS97rIi917wcZSEapn1+nR0Ldg8RVMA
+	d5l7KsVASl6qrY8GgGc7kb3qzBuX/20VnTDEfeu6i2ekQOpwnpRpAngEClRfpou6sqNUI/lBC7j
+	thqNAa2So6p7bREC7S3Mk97pULUczRhXGi0Gj50YJc39Krp+SVTD6qczgjd+k0wjo7cqCV9oglC
+	HK6Ft7pTScj3LIhL1w1bBJtMT/ae03tMF2rBLTPafDNjARnw==
+X-Received: by 2002:a05:600c:c167:b0:4bd:81fa:b086 with SMTP id 5b1f17b1804b1-4bdcf8d6318mr389606395e9.20.1798561092900;
+        Tue, 29 Dec 2026 08:18:12 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-20-99-72.retail.telecomitalia.it. [79.20.99.72])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm651180005e9.1.2026.12.29.08.18.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 08:18:12 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Maxime Ripard <mripard@kernel.org>
+Cc: michael@amarulasolutions.com,
+	linux-amarula@amarulasolutions.com,
+	=?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>,
+	simon.holesch@bshg.com,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Inki Dae <inki.dae@samsung.com>,
+	Jagan Teki <jagan@amarulasolutions.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Marek Vasut <marex@denx.de>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Robert Foss <rfoss@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Simona Vetter <simona@ffwll.ch>,
+	Stefan Agner <stefan@agner.ch>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	dri-devel@lists.freedesktop.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v4 0/6] drm: State readout for the i.MX8MN display pipeline
+Date: Tue, 29 Dec 2026 17:17:56 +0100
+Message-ID: <20261229161806.384921-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,84 +123,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] ACPI: prevent memory onlining during dock undock
-To: Partha Satapathy <partha.satapathy@oracle.com>,
- "Rafael J . Wysocki" <rafael@kernel.org>, Shuah Khan <shuah@kernel.org>
-Cc: Len Brown <lenb@kernel.org>, Oscar Salvador <osalvador@suse.de>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@suse.cz>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, linux-acpi@vger.kernel.org,
- linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261229063605.3697802-1-partha.satapathy@oracle.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261229063605.3697802-1-partha.satapathy@oracle.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/29/26 07:36, Partha Satapathy wrote:
-> From: Partha Sarathi Satapathy <partha.satapathy@oracle.com>
-> 
-> Hi,
-> 
-> This series fixes an ACPI dock-eject versus memory-onlining race.  A dock
-> may have an ACPI memory device as a dependent device through _EJD. 
+This series implements the hardware state readout [1] for the display
+pipeline of the i.MX8MN (LCDIF, Samsung DSIM, Synaptics R63353 panel),
+so that the splash screen shown by the bootloader stays on, without a
+modeset, until a client draws.
 
-What kind of hardware are we talking about? What kind of dock are we talking
-about? A notebook like dock with a DIMM in it?
+The first patch adds the hook a panel needs to acquire its resources
+when it is found enabled, without being reset and initialized again.
 
-Please provide more details, so I know whether that is real or even something we
-care about.
+The series is based on drm-misc-next and on [1] without its last two
+patches, which are not meant to be merged. It needs [2] to keep the
+power domains of the display on, and a bootloader that sets up the
+pipeline as Linux does [3].
+
+Tested on i.MX8MN (BSH SMM S2 PRO).
+
+[1] https://lore.kernel.org/r/20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org
+[2] https://lore.kernel.org/r/20261122205136.138173-1-dario.binacchi@amarulasolutions.com
+[3] https://lore.kernel.org/r/20261207165536.1403238-1-dario.binacchi@amarulasolutions.com
+
+Changes in v4:
+- Update the note on the bridges used with this driver
+- Use drm_atomic_helper_sro_find_refresh_rate(), renamed in v11 of the
+  state readout series
+- Rebase on v12 of the state readout series
+- Drop the dependency on the panel reset polarity fix, merged in
+  drm-misc-next
+
+Changes in v3:
+- Rename the hook to atomic_sro_enable_resources
+- Make the patch standalone. It no longer depends on "drm/panel:
+  Prepare and enable panels read out as active"
+- Reword the comment on the rate of the clock
+- Drop the rounding of the mode clock
+- Rename the hook to atomic_sro_enable_resources
+- Rebase on the fix of the reset GPIO polarity
+- Request the reset GPIO deasserted at probe instead of as is
+- Drop the check of the reset line from the hook
+- Rebase on drm-misc-next and on the fix of the panel reset polarity
+- Make the panel hook patch standalone
+
+Changes in v2:
+- Rename the hook to sro_enable_resources
+- Call the hook from the panel bridge install state added by the
+  state readout series
+- Set the atomic_sro_install_state hook of the mode config helpers
+- Use drm_atomic_helper_sro_find_refresh_from_clk() for the mode
+  clock
+- Use drm_atomic_helper_sro_create_gem_dma_object() for the
+  framebuffer read out
+- Use drm_atomic_helper_plane_compare_state()
+- Update the atomic_sro_install_state hook to its new prototype
+- Save the mode read out from the hardware, as no mode_set is run and
+  the PLL is configured from it when the bridge is enabled again
+- Rename the hook to sro_enable_resources
+- Rebase on v10 of the state readout series
+- Drop "drm/bridge: Add atomic_sro_install_state hook", part of the
+  state readout series
+- Drop "drm/mxsfb: Switch to drm_mode_config_create_initial_state()",
+  merged in drm-misc-next
+
+Dario Binacchi (6):
+  drm/panel: Add atomic_sro_enable_resources hook
+  drm/mxsfb: Use the bridge connector
+  drm/mxsfb: Stop the controller in hw_reset
+  drm/mxsfb: Implement hw state readout
+  drm/bridge: samsung-dsim: Implement hw state readout
+  drm/panel: synaptics-r63353: Support hw state readout
+
+ drivers/gpu/drm/bridge/samsung-dsim.c         | 130 ++++++-
+ drivers/gpu/drm/drm_panel.c                   |  23 ++
+ drivers/gpu/drm/mxsfb/Kconfig                 |   2 +
+ drivers/gpu/drm/mxsfb/mxsfb_drv.c             |  26 +-
+ drivers/gpu/drm/mxsfb/mxsfb_kms.c             | 368 +++++++++++++++++-
+ drivers/gpu/drm/mxsfb/mxsfb_regs.h            |   3 +
+ .../gpu/drm/panel/panel-synaptics-r63353.c    |  23 +-
+ include/drm/drm_panel.h                       |  10 +
+ 8 files changed, 556 insertions(+), 29 deletions(-)
+
+---
+base-commit: 2f90014d388a396877f6292c70ddc7d7c3b1e4be
+branch: bsh-sro-rfc
 
 -- 
-Cheers,
+2.43.0
 
-David
