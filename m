@@ -1,97 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798524020;
-	b=m1qIB23iVDHw5AsJtqsmWRNocbZCiiuiF0hIv0eXRNICMAAAviaZ79URfIbhzWCmMHXv
-	 i4j4jLWLcrOiUbN3rP/0y+7mQWPy+RCPm3M3iKFXoBdSs5iqRh+NCYbABo4D039OjZHSb
-	 qdw1SE0beC68ULvmINRw5lwt1GCWef9wgv2moi+tIWyEiG4dvA4DkXrxI2FB0uKK2U7Qk
-	 vnqRptFmkj08+z5sVBrbSFV6sUFur0GffdSpWE4T0U35i5ZOpxmctvcRDrgOlUSzfxDkD
-	 lNYyYW139f/vSxxzgdSa6Txs4QRkDcuDTUdGItrH0/qlt9jGe32r0KHapqP/DVzQQKw==
+	t=1798524024;
+	b=3sf9S9ewATI0E7nZkZPRBjolLA4xFcC9Aw7/zdIfgWl9AO+3skLvyCWRIIgDYMX8/Umb
+	 6ZuYKln4Q/syHR6lNoZoHT4YV/Lt2kZvVkurr8DbzSMukE4cfbBT2pqlFRESUwgWW0d29
+	 TsKKFjxRbT9JPV4kIiYfgwPMnYeacpuhBmDRD4wlhyy8WFjlnFni+L7iQ3lIFYPqXWjg+
+	 MEbk2N9R9CX/bilFJq+lJTEYL9B7DeCTq7OiLo81sEcGKOr73rrzf3Gn1xCb7/uY6HfxS
+	 UubZ2JffPhQp1037CwPgqGqV9fX7ltPelZN0FGSO+LOpAIEpm7KwYxxNDrZHVNgodvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798524020;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798524024;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hBWuE1UTH0GlIqJFeLfL0x1eVBc3bUXvr9qN6iviy5M=;
-	b=YJi5TCFP+/hX++q/3xDEicVRChAZ6kxMYC7zyhFmEc2FQ54LttW6Zb+zSuj0DqXzncYQ
-	 TaQGZNyNSCeLNTyKPqNNVyg8pJZVafBuaKtNhGVmjKhkPWuUxp2XqJ3+/rl1y4PnlKnFS
-	 4bW8vDdJhqsxaGGGxS4666v1XO5lJ0jyXlYrCJfcDpm6kfEApxeImjL5LAmSDK3OUoE2a
-	 04XnWtUf6+ATRfs9qkiPCjnyswK+kOj5Grx/SQzcHt5fmAyaqCp+6TWyivCBJ4xOktKon
-	 pPfZhTH2MiMkn/2l9oEvtEG4U7zqNmNIrjh/R7DZrZXVaf9ZOY9HsNjkmfVmVOyafEg==
+	bh=uyllHNVPZGG89qoZ/UC43Ztlyh+CeP8q+fsog63SPZo=;
+	b=X3GHhrFq5kjmTYC7SK0HOqEl8ZQiY7nrv0w4sNDFIW7C6QMJLet65LTYf0DyV7ouKTaV
+	 eu8vxU/iX+JfYnYtNpx8AQaZ28WPOz9GQJqaLBtVLtpJ+p31tE2kWqBxuJfLN6iBb3cvu
+	 0uQPnWd5z7dHmRTm5viP1tUGZQtu+wSBbOJTKZ4lnaJ5RlJZEo+6eCJRp16ENiY3gwp6T
+	 lit/IGE5aWoEhYIMwm6X3445vgXK7SEzocWLTJcSmpopAkX5+Zht/nbGlXRNvs/YPLgAM
+	 Hz0q3GJVRVsgWeDNY8Et9JrlLlcTBgWX7OtO+1KxvCNSNvz4ZP5m+ANx7mEogLTCR7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ouWR/DK5";
-	arc=none smtp.remote-ip=209.85.161.52
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qw0r1sXm;
+	arc=none smtp.remote-ip=95.215.58.55
+Received: from out-55.mta1.migadu.com (out-55.mta1.migadu.com [95.215.58.55])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA86606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:00:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CA86606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12CD606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:00:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E12CD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ouWR/DK5
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-71e0105c82aso2978084eaf.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:00:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798524019; x=1799128819; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hBWuE1UTH0GlIqJFeLfL0x1eVBc3bUXvr9qN6iviy5M=;
-        b=ouWR/DK5U+eKt7Aka2dx3Hery3JrLn7RkfzkgWoXOidvzSH2BmmLABb6m8CR69aFIS
-         NepvzDfIt5lJ5ew9QLPA6r0UGOQCaXdL6R3+Z78D0dHQtWBut8h37A6Qt3ElPMV8jLQS
-         Sy31nbh/mdSU3xJ5Y2IBMybYhbSFbE/3scNYW/TqnlpvRBWPGxpD2AcFzYS9AMti7jkK
-         GZbcImRBQ02C11izYXzrXhb1ESy1cURTtEVgHRaVzw3xdnJXf0wzjRo8c5eOQQzBrOE4
-         1z0T/ByKaUW/qDsFhuqvVZrWV5m2Q+ipo0h7+4biQJrRI782thNQUwgHS2NX8VM6em1y
-         mKZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798524019; x=1799128819;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hBWuE1UTH0GlIqJFeLfL0x1eVBc3bUXvr9qN6iviy5M=;
-        b=wAOVlPQqPHbFxryWmcymtTWoIXR7HkYGPkYy/rBHkfSsGYZG9KIeFZOm5jJgEP/3ZP
-         9KWkZUHL+kz8Gxb3P7PDEZyPB4VyUAPsBYE2zYBWuY/qKkyPjbcenm7nwU0hKnoMF/wt
-         9mTM78RPcGPgWjzdhpVmUSmoNivwxh08pRxWUQ2hZnBdotkRV7+wr+U36XnyEaHqwvoc
-         rPGeqRBOsXmUg0g03MgtzgGWWeumLCsi08er9aUWuc7bG3kqJJPKDFt/5um+rGOVfUBp
-         WzWeAbiz8OtS10/D+7II491FpJMI4u2wSztQr1sQewdyvsHgQm23Pu4GnYE4zyJvcaJ8
-         3PQw==
-X-Forwarded-Encrypted: i=1; AL+hErFE3+mWBf/1tg57Z067dzm4wlua36hjQLnGUOqvGaQsIbaVhVxqcWsZmkVlcI4KptAxKAr+gR0rPOnNNuI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsNnKajT/Y6VKQq5S4KQLA0zR7RjOAFU3CgxAtZJ2Tfi9obdcT
-	/jtnnJqvBTBbj+skS8PoCu4XSQwE19wFWgh00t+gpEVpU+jGC4/fkV7S
-X-Gm-Gg: AZFdTZfYa5x8+YmVl8V/vobd9XtnIXuKf71rCL4vC2wVVVJArdSxAp6K24oqFrGJtbD
-	d/RpNkakrB8qm9VeIuUa/McIfBxwY82VtJOjOz/yr0ZAVIEKItx7TUnhCJZqNYKITe+y2KU68/t
-	22MYbCTmcs6NEwzl2ZqUp14WfxZmmmlk6R53+CFHf86BzwtiM2rNvlF1B7xFP7m7UiNcxfnJvfp
-	R+xEpP6HpIyk9CNN5/+HiXPRYgditpB1k9EV4var0MYCLCsTh8K9zUMkFy7El7GMKLlUiwCMTje
-	tPfGVDZv/Vy6CECoTLkS+NzvD5E5pOZWhv/ywxHRAGVWpqLtP/hKJOZWtEnjiUL/cfLbWmFZShI
-	pitAEmoNJ2CzcOMpF896EX2BlQsp8s8tb0SBqfpXYizE7DLuvPuXuJDLeMDf9KneDFhUiwoFhgg
-	EpVGG1phhuQ84ZCPbAWxxd4XR7pHZY3bK3huJ9Oy4Z9K6hlCFD0xTffTcoHP2Fj7awHrIqyhizo
-	hSjXpLDbdje8kdgT+ZsoXNwNUYYY3k8prYx6xRW26h2oNZJnpWiUP3enGOcw2USnmoQ0VHlw8lZ
-	VPNpbXgbfr3CbkJpvf4+CdIvvicJ9sQ2YVH+3j3z+Q9AXIuV7y8dbx3hgteXkZh8b5umG8XW0h/
-	5MaOWDica162AoXkKfKyZ+u5v8b2Ccodd6ocK8skhPib6DCbqsF9N751sIGL3DIl0fyWsqElU+j
-	uVLmdXWfuSPvFO
-X-Received: by 2002:a05:6820:2906:b0:714:b1a7:fc04 with SMTP id 006d021491bc7-73ac8b1106fmr17490090eaf.86.1798524019400;
-        Mon, 28 Dec 2026 22:00:19 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e60e175bbsm22719018eaf.2.2026.12.28.22.00.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 22:00:18 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	=?UTF-8?q?Jonathan=20Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	linux-arm-kernel@lists.infradead.org,
-	mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 0/4] mfd: Do not leave handlers installed after a failed probe
-Date: Tue, 29 Dec 2026 05:56:20 +0000
-Message-ID: <20261229060013.3907266-6-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qw0r1sXm
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=CvDjykhRcLXAHkgxmcG8FNjhTqAEUEChUJu6ubap02c=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798524022; v=1; x=1799128822;
+ b=qw0r1sXmBoPbG6ZKUkZGEI4G5yobM81KSakMHzcPRTWs4V7prniNAwIV35orCoBOKiE63ndn
+ aXc3kWVranSQbFTKbg+z6q5fzmLaKp7Nt5yz5GS/TKdnUZoYHzFtaVzN38sE12Gj5ZDH7yqfpo+
+ 1bNhaZWdffMxZ0sCA0JsSRnw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 29b9bd7726769fad;
+	Tue, 29 Dec 2026 06:00:21 +0000
+X-Mizu-Trace-ID: 29b9bd7726769fad
+X-Migadu-Flow: FLOW_OUT
+From: Tao Cui <cui.tao@linux.dev>
+To: linux-erofs@lists.ozlabs.org
+Cc: linux-kernel@vger.kernel.org,
+	Gao Xiang <xiang@kernel.org>,
+	Chao Yu <chao@kernel.org>,
+	Chunhai Guo <guochunhai@vivo.com>,
+	Hongbo Li <hongbohbli@tencent.com>,
+	Jingbo Xu <jefflexu@163.com>,
+	Sandeep Dhavale <dhavale@google.com>,
+	Yue Hu <zbestahu@gmail.com>,
+	stable@vger.kernel.org,
+	cui.tao@linux.dev,
+	Tao Cui <cuitao@kylinos.cn>
+Subject: [PATCH 2/2] erofs: reject fragment mappings on the packed inode
+Date: Tue, 29 Dec 2026 13:59:44 +0800
+Message-ID: <20261229055945.677287-3-cui.tao@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229055945.677287-1-cui.tao@linux.dev>
+References: <20261229055945.677287-1-cui.tao@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,35 +77,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Four MFD drivers return an error from probe() with a handler still
-installed: an interrupt handler (tc3589x, db8500-prcmu) or the power-off
-and restart handlers (ntxec, rn5t618). The handler then uses data that
-devm has already freed, or code of an unloaded module.
+From: Tao Cui <cuitao@kylinos.cn>
 
-The patches do not depend on each other.
+The packed inode stores fragments of other files and can itself
+be compressed.
 
-An LLM helped write this letter and the reproduction tests, and run
-the tests.
+If a corrupted image maps the packed inode's own data through
+fragments, z_erofs_read_fragment() can read from the packed inode's
+own page cache while filling a folio of that inode.  This can
+result in a recursive folio lock and leave the task blocked
+indefinitely.
 
-Patches 1, 3 and 4 were tested on next-20261221 with KASAN, on the QEMU
-arm "virt" machine with test-only fake I2C devices. Patch 2 is
-compile-tested only, because the driver needs a db8500 SoC. Nothing was
-tested on real hardware.
+Reject fragment mappings on the packed inode in z_erofs_fill_inode()
+before marking the inode as initialized.  Both whole-file fragments
+and tail fragments are represented by Z_EROFS_ADVISE_FRAGMENT_PCLUSTER
+at this point.
 
-Yuho Choi (4):
-  mfd: tc3589x: Free the interrupt on probe failure and remove
-  mfd: db8500-prcmu: Free the interrupt when the probe fails
-  mfd: ntxec: Register the restart handler after the subdevices
-  mfd: rn5t618: Set up the IRQ before the power-off and restart handlers
+Fixes: b15b2e307c3a ("erofs: support on-disk compressed fragments data")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+---
+Tested on x86_64 QEMU with next-20261221.
 
- drivers/mfd/db8500-prcmu.c |  9 ++++-----
- drivers/mfd/ntxec.c        | 18 ++++++++++--------
- drivers/mfd/rn5t618.c      |  6 +++++-
- drivers/mfd/tc3589x.c      | 11 +++++------
- 4 files changed, 24 insertions(+), 20 deletions(-)
+Without this patch, mounting a corrupted image with a fragment
+mapping on the packed inode hangs with the following call trace:
 
+  z_erofs_read_fragment
+  z_erofs_scan_folio
+  z_erofs_read_folio
+  erofs_bread
+  erofs_read_metadata
+  erofs_xattr_prefixes_init
+  erofs_fill_super
 
-base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+With this patch, mounting the same image fails immediately with
+-EFSCORRUPTED:
+
+  erofs (device 0:64): read error -117 @ 0 of nid 2
+
+A valid image with a compressed packed inode, created with
+mkfs.erofs 1.9.4 -E fragments -z lz4, still mounts successfully
+and all file contents match the originals.
+
+diff --git a/fs/erofs/zmap.c b/fs/erofs/zmap.c
+index b39eeb74a65f..89db024a9c23 100644
+--- a/fs/erofs/zmap.c
++++ b/fs/erofs/zmap.c
+@@ -721,6 +721,12 @@ static int z_erofs_fill_inode(struct inode *inode, struct erofs_map_blocks *map)
+ 			goto out_unlock;
+ 	}
+ done:
++	if ((vi->z_advise & Z_EROFS_ADVISE_FRAGMENT_PCLUSTER) &&
++	    inode == EROFS_SB(sb)->packed_inode) {
++		err = -EFSCORRUPTED;
++		goto out_unlock;
++	}
++
+ 	/* paired with smp_mb() at the beginning of the function */
+ 	smp_mb();
+ 	set_bit(EROFS_I_Z_INITED_BIT, &vi->flags);
 -- 
-2.56.1
+2.53.0
 
