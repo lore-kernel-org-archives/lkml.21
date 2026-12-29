@@ -1,98 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544627;
-	b=IdQbYZqSREaxmwSgvXc2sbmQwDfPd3BWF7pqf2LT8fw6d/tOhd41nxMvIO+EkDJkiGSO
-	 tN+X0naPuozDIXiFHLJWqW+MBo6o+FPwuIhJvCMhHfV92JgDWF4rUI8Y9hYgA0Wu65tPZ
-	 9wiMLh4dhGtxwQdVGS4DS/X91/cyVFLtby1kIAYAkoBFVizRY4p56ty8l/t43Nel0Gy8v
-	 ic17EaqcC+AQcO0+hTWpKcRBC+RVCf+zMq/Tb+c4pN6tCyn+SH0elanc7s//VJBlcaCqG
-	 AoA5eKYQEWmoH/QwfMfcrzVOWKcnibD7sz4UXY63eeR9GmSR0lpJe5ZEhJzST3LKaoQ==
+	t=1798544638;
+	b=jCm6EdbXd3SssACIUb/e0EjzaIONJpszr1xjbZ2e0P5pZt3PTVugd1hIgaCueWRIPHRW
+	 YXclN69UQAT7apo4mnjF8pdK6I9M6yvLqrgZt2foXu4i6aIvTVsRPeHt88EJlzPI7qBoc
+	 AEB80tiHKrDT40D+vZqJnAzq6bfNx4vwffprCAcZYwiT+Hagx0f5cgRS6N02u92Q1xtmg
+	 r1UVliSPtfI7hTIfY+5Gcqp+a5JWKbghBCMcj6J44bPa28vP7jS0skyczVkhBoV50boih
+	 Dl4WSyvuJtVWApgard+SC/ksQFlAPGVjHDNjbO2ziHE+VVtdd5lh4nHycVLSU7jgNew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544638;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2x1tM3OGYn1hGIv9IMoGA7J1z6WW0KaFo1KeYUY9tkE=;
-	b=MdTZLeE/1QctINCW4cK5TSReHjj9QdDdIk402UH6dBFnlk1SPhsAloXP4qLU2bWfrEDn
-	 hx46+BhQFKELgoN+HMB0/V5fsu0O/y2M/Wvtf22f8WqFnl372X9/Ia3u1UXQUVIo+v9Kv
-	 XG5sxTC3LDsKcOqVEjHR8g6umeycN/kO8uGeBn1OnhAoZC4Gji2jhaIFz6ZMwT50laP9a
-	 kE1qm61tohrAgZk0gh5sJxSbb3HGAj6b0MJ65SvbkCFEuKEfPnhSEcsbk2Rt/bM6jdts5
-	 XITfWiVVGNSoBOLHzLne23ZdyQylczd5DYoeDoYO7kXy3sHRN4y25SfCK/vx5l8Lhcw==
+	bh=yGTFIDt3eak78oDWNAMvbqsAIQkkUq0GvFbFGoD3n9w=;
+	b=ZIiF9Jv8wp/5j7pE4FY95ZNCSmwN78py8oFN0D5cdGqnUhCszqhSPPndrGjeRrP4TzGB
+	 C/Xdfz7TuTSy8oa/HpwTIgWpTC+h22g54/5KocBqxyCSdi6dQxliAZPjFQ+F2CwAcOFfG
+	 N8GG2RUTrZ9cWEfrHYVAHr10ZWtNZ2KVImdk1/Vvy0erQW+e4qBN0es+hQKFLa774h9gY
+	 9logAVK67pJmyNlNgB9bLU+rE+FmpCodPgNkW45ZRpgzLyEzhWXGOwkSYFV50eWHEFsjd
+	 cTgDdEYTbYMy2wIc3k8s8Qc8iSpHwUL0wahU0nzCb/15k0n4nz+7K/pZoZRuWh9eGBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boRZjszW;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hpWa53Q6;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BC3606A687
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:43:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5BC3606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91AAF606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:43:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91AAF606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boRZjszW
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8f2da990424so371159b3a.3
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:43:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hpWa53Q6
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8f2468a852dso2628173b3a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:43:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798544626; x=1799149426; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798544638; x=1799149438; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2x1tM3OGYn1hGIv9IMoGA7J1z6WW0KaFo1KeYUY9tkE=;
-        b=boRZjszW6rOLqaUjbOCTt9atMyoXe7lpCnY/JSdhd1f768rlbzYflMILTu1AToIEu6
-         ynYNGpgDHCp3HLDmS1BfsBEDXqvMEiZmwDiYiqQ3LMZMS0md1XIXUolOQe9TjDt4fBFW
-         lmmvUEszpucCDa1cqixqzXP4GaykWh4181sUXgB47eDsqw1C5J/vWbS6iS/r+DP5h1fY
-         jdDOCiafADuNHEsGs6ojaipofQ+yHc8I9tNAAyeCXE9Y3VMvLlwAGWImwUP/QHsWxlz2
-         T19oQlWWRITmDox05JoRcLZQ6z9khzb2FA2t+kj5FUDmVWJhEPYATIeqMLoMg5y1P00g
-         1/tw==
+        bh=yGTFIDt3eak78oDWNAMvbqsAIQkkUq0GvFbFGoD3n9w=;
+        b=hpWa53Q6J8ulB6/c9mdn57TDLM+6UfPitLDAwhDjifPb/o5Z01bB22dNDPYyZNeuCH
+         g5HjQufjblJCCExfh4rUglr8jFJJ5g1XXW29ulw5TTKgpKALIavFt3+AeaCfvzmHlcyV
+         Nx5rDpQasW98DVvkmKDqA35ljMYp4bk0u9CfBxhC5ioxZwusuhXqpr1je+97lB7Liuxt
+         JeqAeOJ2kK49Io+VZIDXmKwHgPZxDzDen9WDCKRihKDMc61mbJtdZ/VD0mFVWmUebim2
+         UTJjIv5IwNgdomwOk2Vy5t1LtQi7ubmWFeVadgwlCLyvpEN0+fjs97Df3TjvjqJpN5Hv
+         it9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798544626; x=1799149426;
+        d=1e100.net; s=20260707; t=1798544638; x=1799149438;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2x1tM3OGYn1hGIv9IMoGA7J1z6WW0KaFo1KeYUY9tkE=;
-        b=KKLcqvHz2esyZxuyM5EZU4Jvm+M3Blo1wB2/TZB75ssXO6mSA5tEnXKf5xXeHDc+iZ
-         KuWoWtEwQNZs1Bergs2rpb4MTjazG1TFNejQNaJxqQzZZUzuM75YAeuT53g8Bx85Bken
-         Ddv0QNXASxO6+oiZFGbQy8mhnLvMyalPtcWkNUSbrNuB2RCWTYw30Px/MkEbuymwgeYP
-         DMjFnVw2LdnRrsz1loSMoK2CsSxeqs0+9OQSsrGyCj1u8Svb5xTyvCsvDthNGMSLMvTX
-         z8/tmApDuV9TqHWP3oA6Hv2KkTyPokYeB7V19tDT9U4oH5FlB1P4ZUvwLBMM0WRLZ9y1
-         dy6A==
-X-Forwarded-Encrypted: i=1; AL+hErEYQTmhIOCCMTGddkyvJqHJlVozHBID1iMAseb/5lRnRoKoQicJCXsMejJQGtdT1TqsBgLC/LkrQKsTrGE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOJp5j6F2YCmulvBUgObPtSmrw5nQSzTIIY7DZzAa13GjsnHjU
-	uDKKj64X4KnJ663EAl2yc43lwfab2XBhEzASWgrCeC0PxooqMT9QWV8f
-X-Gm-Gg: AZFdTZciyjdJUjJxyxJtgb9F9PMeT8sbbEYawuUr+vxwerN8RnHu4lB4dtm2KwynBxh
-	ZLbM4k2GZ31m6l2Xp8JQpSc4JAm4uKC1m0u5GeTrCrL6kKRt52quW9widyexiXQyTAA4fXqJkK5
-	dpTy9NAIQZPFEipOYaDMXKG9tHSDzj4PSzhJ+P1lKcpo9d2zC/9kUhQjGthuz31padnBVyzzbcL
-	i6Z1n6DlQZ8MNh0t8E7XJrGS5qR9UdkyAPintHH/hN7j4lrPbhwJuKOpRlcmKfhKYwQllqzYnng
-	8c8n+DdT8H42xT5m7sxsepPFb9FG+30S98D5j1DdOZ4XeMRkmCTXt/SppqBmLmgbqX3omvt0GLD
-	AKbComnIleDS3ZUbWhBYOppnyyhGq4GU3Rxh19o85gQf7PN3eX4wsku8YcoMGqvcyBL2cJrv49c
-	F5rtWZ6JW5TKGI2McEIfqmpJrQzxyQ8Twk+Dr1S1uEV9lCQR0DvQ652/JeqXhP4FxNlzKi0nt1K
-	ZTypJQPQn7GNTX5BpstTYbSF1lkrRBWxKA5u0/069A3uj1diZsMekqLQvO5c+WHpgTIKO892d02
-	35jjxifgXNQXPrsRFqW9MRuuf1iaOLH9p8ulmESzwJn/agAUeWrw5LToX+FHuvLTl4OVwRdoo6P
-	hxoYA
-X-Received: by 2002:a17:902:fc85:b0:2f5:59dc:2444 with SMTP id d9443c01a7336-2f7722fccfemr223585305ad.22.1798544625986;
-        Tue, 29 Dec 2026 03:43:45 -0800 (PST)
-Received: from LAPTOP-LJ15R92N.localdomain ([152.59.47.103])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm207448185ad.19.2026.12.29.03.43.42
+        bh=yGTFIDt3eak78oDWNAMvbqsAIQkkUq0GvFbFGoD3n9w=;
+        b=1BkuU9mSY21vDKEbhe94Ri8nFqEZb0sgLZVLvgZJb5/Iv1aT8sBLZYeZ34xek3WYer
+         sz6aRQ9e2fK8X+QBYz21if1fkAmYZJxKvLBdfy1NcVqtRZOtJWyH/PVeQN+F+3qzhspQ
+         noE9NGgw/KJuUkqjmJptDzuxze3BnlUsnyrtMCtAzjExJlLsDcoFLeGHPYJqb6CoN+dP
+         98dQTxvSMR13vVeHojlr0oSPDkV5BMC4VreH0F5VGTOvlG2WpRFAgtQIprOFWMPvdo5b
+         kI9Vs02cw06K+/fHfmk+P4d/dCl1B+KFWs51ivS2FDd4IEbBtPjCP1ow8C+GQfUFAasA
+         7DLg==
+X-Forwarded-Encrypted: i=1; AL+hErHk0hwku83fiVPdjbOWjQoFrZgvyWPYyRvcP5e50UAcPnlD7RLggfwylt8QE7vgueAFSlTYZomc+ZNyBvI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbAICwgtMUXz5ERf2CDDRLdBisiqS3TqS+yyV2wwtpHF2HESeD
+	YExrdOLooBxmaz457azbPs+nCzYcPfm/5mw1691nniNC1sEoZdYmPCI6
+X-Gm-Gg: AZFdTZck6Me+Al7wyOCtADe0flnIgoEqVXkST7h6Hnht+yQIyGaCJpsTYvrDja0Qsf5
+	lFlubmKP0z+IPTKBbE3GfM99Jl1cracikIDNNmwQGY6fpcINj0FVfSMij1/39PZ+eLzw7nr3wL0
+	XZGmVz0SRUnSDv38IN/M6wagqIedFFNP8EIfIYqPQ8THQkaXbA8a5GYfsQMmNS/PzmJ/x4FNwq2
+	K6MkWSb4ik9jMBUI51JQg6Qr89LAkw9qUNZYPbKyXaPqK3/eUVsvEG/acyh+rVEkRxKruZ+U2om
+	C8Z3VhhuxXGE7NIWvxqYU3UoTYdSxJwdGkjqMci50ePsOcACzdKds3tzbxsgESiiEjfFiZOBjYI
+	rYkZyRum0ndBQIiKO7k+6ZVuFD+8OQJ5dFQQvA2z3b00L62GHMm20OMNXZzIN5hoEnejRAr/56/
+	2MrP59GE94zWKnNEqvccm+BzGpERuW++jVBrEJ7X5E2EVokY5fel+eN+gRniyc527sqHy8GIFUu
+	kf1h6dU6ujrdaf225d+k70PR3D3bvBWBQC/A6Fp6z3L+FYpzpkZvvwJmG+sh14rt0NUBiRmVc7a
+	Ey2QMXC+TmA3a/lgcmMVsXuTZugevLBr2z61SjI+E1h8pqQUmNI0RX1w4HKEZpFNXpVuvnDoVP+
+	Wn0UH/lpPx7Fk0yO3CAhbiaFuaGqSAWIbrg9XWOiEXEcx8KoqtABksTU1yzjxywyiXxjfbE8Lb7
+	WBs394FBsvDkqSwcpTRHFT7jFyNNQP4btFbdkyh7TGhwWrq5I/R7Jkyznt
+X-Received: by 2002:a17:90b:3b87:b0:3bb:cdfa:169d with SMTP id 98e67ed59e1d1-3bbcdfa16d1mr16915887a91.43.1798544637459;
+        Tue, 29 Dec 2026 03:43:57 -0800 (PST)
+Received: from spider.bream-herring.ts.net ([103.6.151.236])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc95d30c93sm10491704a91.12.2026.12.29.03.43.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:43:45 -0800 (PST)
-From: Akshat Rawat <akshatrawat095@gmail.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Hugo Villeneuve <hugo@hugovil.com>,
-	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
-	Bruno Thomsen <bruno.thomsen@gmail.com>,
-	Elena Popa <elena.popa@nxp.com>,
-	linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] rtc: pcf2127: fix regmap_config corruption across probes
-Date: Tue, 29 Dec 2026 11:43:47 +0000
-Message-ID: <20261229114348.435-1-akshatrawat095@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261125151108.423-1-akshatrawat095@gmail.com>
-References: <20261125151108.423-1-akshatrawat095@gmail.com>
+        Tue, 29 Dec 2026 03:43:56 -0800 (PST)
+From: Matthias Goergens <matthias.goergens@gmail.com>
+To: baohua@kernel.org,
+	riel@surriel.com
+Cc: akpm@linux-foundation.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	david@kernel.org,
+	ljs@kernel.org,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	harry@kernel.org,
+	lance.yang@linux.dev,
+	hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	kasong@tencent.com,
+	axelrasmussen@google.com,
+	baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,
+	minchan@kernel.org,
+	oleksandr@natalenko.name,
+	bgeffon@google.com,
+	steven@liquorix.net,
+	suleiman@google.com,
+	yuzhao@google.com
+Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before giving up on reclaim
+Date: Tue, 29 Dec 2026 19:43:48 +0800
+Message-ID: <20261229114348.262919-1-matthias.goergens@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <CAGsJ_4xHMBc1MWgCu9_zNB-Fxsu09bGsJm9Xc4AGxyv=hiOfqQ@mail.gmail.com>
+References: <20261227122107.169580-1-matthias.goergens@gmail.com> <20261227122107.169580-2-matthias.goergens@gmail.com> <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com> <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com> <cd126f77379fc97ee1c340c1cc40181202505e89.camel@surriel.com> <CAGsJ_4yRBfKiiRc=pXswLukDi2yqteCks6cB+yMije=ANFtk_g@mail.gmail.com> <2b677de36830a90ad41bd9b105f9c38c0703d939.camel@surriel.com> <CAGsJ_4xHMBc1MWgCu9_zNB-Fxsu09bGsJm9Xc4AGxyv=hiOfqQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,10 +123,90 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Alexandre,
+Hi Barry, hi Rik,
 
-Gentle ping on this fix, which now has Reviewed-by tags from Hugo and
-Bruno. Please let me know if anything else is needed.
+On Tue, 29 Dec 2026, Barry Song wrote:
+> That might be another reason why we want to use sc->priority == 0?
+> as kswapd won't get to priority 0
 
-Thanks,
-Akshat
+Agreed, I'll do that in v2. It needs no check for kswapd, and it's enough:
+with MGLRU, 4 vCPUs on one host CPU and 100 ms time slices, 15 of 15 KVM
+guests panicked without patch 1, 0 of 15 with waiting only at priority 0,
+and 0 of 15 with waiting from priority 2.
+
+It costs a bit more than priority 2, because reclaim keeps scanning contended
+folios at priorities 2 and 1. With 3 ms slices, the same test took 15% more
+CPU time (95% confidence interval 13-17%, 130 pairs), which is still 13% less
+than without the patch. Rik, is that OK with you?
+
+> the fix might introduce a regression in workloads where rmap
+> lock contention is rare
+
+I couldn't find one in CPU time. With priority 0, it was 1.00 (0.98-1.03) of
+the unpatched kernel without huge pages, and 1.00 (0.99-1.01) when switching
+between 20 apps on zram, in 166 shuffled blocks each. The run time with the
+apps was 1.10 (1.02-1.18), but that comes from a few very slow runs. The
+median was 1.02, and reclaim never waited for the lock in any of them.
+
+Rik van Riel wrote:
+> The rwc->try_lock field also controls whether page
+> reclaim waits on the mapping->i_mmap_rwsem(), which
+> could conceivably be held by some task waiting on
+> kswapd?
+
+I looked for one, with mmap, munmap, mremap, truncate, fork and shmem huge
+pages under memory pressure. The lock was taken 22 million times, and nobody
+who held it waited for kswapd or entered direct reclaim. That's no proof. But
+with priority 0 the patch doesn't make kswapd wait there. try_to_unmap()
+already does, with or without the patch.
+
+> Speaking of rare, how often do we reach priority 2, anyway?
+
+Share of direct reclaims that got there, with 4 vCPUs on 4 host CPUs:
+
+                                       MGLRU   classic LRU
+  reading a disk larger than RAM        2.0%      1.5%
+  a program slightly larger than RAM    2.6%      0.6%
+  both at once                          0.3%     11.8%
+
+Barry is right about the rate-limited memcg stats. In a second run of the last
+test, the classic LRU got to priority 2 in 12.9% of direct reclaims, and in
+1.9% when I flushed the stats every time.
+
+Barry Song wrote:
+> I suspect it would be even more problematic with CLRU?
+
+It panics less: 2 of 15 without patch 1, and 0 of 15 with it. This is all on
+mainline from 23 December (19ccdec18fd3).
+
+> such an extreme case, where almost all reclaimable
+> folios belong to a single anonymous VMA, the scheduling time
+> slice is artificially extended, and all vCPUs are pinned to a
+> single host CPU.
+
+It doesn't need all of that. With 12 guests sharing 4 host CPUs and normal time
+slices, 9 of 30 panicked without patch 1. With processes forked from one
+parent, which share the anon_vma lock, it was 17 of 30. Waiting from priority
+2, it was 0 and 1 of 30. I haven't run that with priority 0 yet. Unrelated
+processes never panicked, even on one host CPU.
+
+Negative results:
+
+- Patch 1 doesn't stop every early OOM. The one guest above panicked with
+  almost all swap free. I repeated that test and got no more, so it's 1 of 414
+  waiting from priority 2, and 31 of 54 without the patch.
+- With a mapped file larger than RAM and the classic LRU, guests can panic
+  within seconds, with or without the patch: 10 of 100 without it, 4 of 100
+  with priority 0, 6 of 100 with priority 2, and 0 of 100 with v1. That's a
+  separate bug: reclaim keeps putting the same locked folio back at the tail.
+  Xiang Liu's "mm: vmscan: do not rotate locked folios to the LRU tail" fixes
+  it: 0 of 224 guests panicked with the same check, and 15 of 226 without. I
+  don't know why v1 does better.
+- A kernel build with 1 GB of RAM and the classic LRU ran out of memory in 8
+  of 39 runs with patch 1 waiting from priority 2, and in 4 of 38 without
+  patch 1, which may be chance. With exact instead of rate-limited memcg
+  stats, it was 0 of 41, so the rate limiting is the likely cause.
+- I'm setting up Android in a VM, but I have no numbers from it yet. I haven't
+  tried real hardware or large machines.
+
+Matthias
