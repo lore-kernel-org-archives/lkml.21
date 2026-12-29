@@ -1,96 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551281;
-	b=4UppHuVyIjlXSJ4BuK6ry2+bdBbkDQkLfJf0m+voZCUtgD3Y7uvP38iT7pPoY72prABj
-	 iZMmyqBRJY1DxkaP8hUU+6u4rkndaEnogPFTQXVAftNEowuG5L8r9f+tOQH0QTA+UtGTI
-	 eiIL6d70qwwtDIgGs9TagBD55laMmzofEYXQS41Mgl5cKA8nlyiXLpxvtTjRZXDKMNzwn
-	 OYYWGNnL1Xf8AfxRdaFMlaCP6KxOxWPym0er0o5Fp9TR9tS4C1vXwAkKAj97Kbjy0DRHU
-	 rvHdw0MX0oW3nL9zMoNBjEPnY7toyg02B4yzhyq6qFne06JrDScIDc9uA2g2yjBGsYg==
+	t=1798551476;
+	b=bqbwkc1D3fqjtnZQMeulZw5783blwT7fdDCXRe19kVPKqyBixuepsQnkqYpQNe4skdK8
+	 Tko6Zymovf50yfyvcgmSf1bRaJLxUx/Blnd3vYUfp4IktLcOioNnDcEWMMooDWCOs3UlN
+	 K715eRBHuyDfEP3yO1yExZHBdm7GFgCMAN50zZ1FXxBq7i/IPjst5wKhJIzvaAzgCokwd
+	 a1FXEhslQ/hqChlltPjWH8lHwlkcI1sMSQjLMFf/xo+3MZfeLcHJvl9Xd0JWB7XsVuTel
+	 iDMU0SHB+44fxFv6PXJ9hDO7axjvDizOHkzUovaf7lTvvbUREfbWN9R3OnaSgQWvsHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551281;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=1EWKpLzaxbv6kvOq1Nga1fihEStpyXNXrjSEdVEhDoY=;
-	b=W7AFpgfzMSz5ms5UNYWnx0QDvFCHDDEkx1Vkrldo5IVk2YI2z0xico8PHOz5ErYXShV8
-	 11acUIXjDxtM2FP0tuNUxxpX6C8XdRlaGajWccOJuUFkMeym0pxl88Tto/BGVOwYthWLy
-	 ++nSZWeIKFaIumvptPNMQvGqMkfX9aS5A5pUPa8cdKua3ym46t/lQjC/SidvI+3WYzjWj
-	 SuiFfWXovNa6+CyH8NYqrL67MXkKUjtJ1UPVCZGAkjm96jLtkRSd2yoVFm0upvZPcLU52
-	 l7l4zPT4H3HaGMh4getDk7KOasQT8LR6reSUPWq1BI2d9tpWtJxVbxbEtNBTktI+EEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551476;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=83gCGnBSGGY2lYKUWPFe9D30GpnfDIXe3ISzlF7lZxY=;
+	b=ngdafI5fquS52D5HGCv+YXTehQlWh4DMs/53UsMJCBT7X/tmv+q0Gjf5RYwV79PvciS0
+	 cykPGvOfzJmlm9KDdpOHayiZPbp9FLZtkx84/0U+jctwCgW/LI9OtiO3lcGsGu6C+kBR4
+	 O0W6YVj4mP1bfn6vdLyp4/NGOIiM3fGu5cKzDgKXGKgzad70Ae5T2GZemaDMSFZMTBoDe
+	 DgVi2Ad0/7F7uegn6eFV6HHgUqc9rTMLw+EJB7ka27DDSmRmCfp6GRAeKare8Om1gTD7T
+	 9yE0q2ky6aDuV25AQGFopyf6NNB1LbnkPV64ZhxoKk70mo1ONDvE4VGS5HtU17V9igg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OX4WV+V8;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFad4XB7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D87C8606A685
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 13:34:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D87C8606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82309606A696;
+	Tue, 29 Dec 2026 13:37:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=OX4WV+V8
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so9186390c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 05:34:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798551280; x=1799156080; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1EWKpLzaxbv6kvOq1Nga1fihEStpyXNXrjSEdVEhDoY=;
-        b=OX4WV+V8Wd+phTU89cmTXgWxKdqnkwZDwlj1cWB9cJ3y+DuGBk9oNZmYjZHcHmFnSX
-         JevzacWLTDgJEBatLeRGScn9/6Nh1YajGdoOd7eM2C3chXphu6YcusubcDlI6vC8V4lZ
-         +hRBzbrltaei3ZkZp4j0WZMjWbWY0C5ktIKfN8yENMfXSQ4lckTFMdB+b5/kZZnrAG93
-         SpYyDKH1M22LrZcfGmambTKazgMhg5K7xvT8td5+SFgH3pdWA1qnPcBDjPDo01ZXeCW5
-         h6Inqw3eN+hwzBVzsidKT6oZbi0oykSNHsNwd3QXTPDyCDus8sP16enK8GQdFsUeGfa1
-         suiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798551280; x=1799156080;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1EWKpLzaxbv6kvOq1Nga1fihEStpyXNXrjSEdVEhDoY=;
-        b=HO1Y1nJf2kI9rtFhHO5OPNqSDxEEJ4UzoxkveA9UGi5YfBC5njpIRh4cPts1rn95ou
-         o8FTNx4ykuBGzXAOg2HGxXKc+YtuiJCGCtPvuSILO9/+3EaV+gf7rewi78McQg6VV8hW
-         k0lJUg1aqsl/bFVIFXJAJWsHbTQGQrQkDvAppfR2Lj3Eq1ErYcnrGTbSCW3IqlqSoVnx
-         /nqigFYz+0aeGUWRjXSYKFqO3HdDlR64M9Tb23RXK/55ZS6PUJTVQ+BrHeJSR2d0IZDk
-         1CD++sBhdASZvHvNje/MdbsSR9okZEZkziU/OX9jL3R4d1xD9b6aoki5n8Rvp+0xkAQL
-         LdMQ==
-X-Forwarded-Encrypted: i=1; AL+hErG8+G81Z6jYFiEiPFVrl6wLASEg2wQJpU/JLpVQ3hrcxyo/h++J7YvLD3Xe0f1qew2t6Sf/zdoCPAGLLCI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGj0mgMdPSgeD9LKmBaPnveUF9rk3H+OQEyQ4nXqk51msxWp5zC
-	0+c87Mn6UIzIgSYQ7wDci6DHji1/RPF1gnD6S0buaW2Gm2zjv5Z3YwgCKxsshc3Mc4I5IZmnT7g
-	IGG2M7mU=
-X-Gm-Gg: AZFdTZdXeeofSrfC8ugLeC+EDv+LGOiP8rxyovemgxVW+yiWTm7NeRITsiwogeFKOAF
-	yVPXAnuWMk6vVTAzgEOykF89LfUQn+HDHVqjh8R3Duk1YrYcKRiWASdSet4peYjHxMbQENHw1xj
-	/XzxNSD4GjACD8in0qJPQq/D3R91Pb2FO5MmvVcyCOqbRFQ66NFqCmsmupSuvPkTGPDQwhQIwLt
-	JEfMoDlMyJjix3tU9SU8IlEx1ihd+VNI8mIQrH30OUtFHQK5z6481P5Rzb42C++hdCfT6jaQA+S
-	lXG9Z1SKBjNQfBSWQXgGLDzmfvf1yzRH9FsAXL7zvRWVfUD56AH5+wTt4qQ5oYwOkVh3P86QIVW
-	RH0NxWzCr1MC8uBVlxAMgL1AgHgqRy8UlV/TqalBBAzy5FpqJ27artE+n+H5UdwYXFUd2yeKrSo
-	nHcI/bMGqaq4vFFS6oVv4DzsVqeFXgkVvnadz6qt8hkDe0vf8Aj3zmO79kbKzjeLk1ZMUFDZuOg
-	ORYpYd9D0wLcFAHMo6A9Ngga72k+WjiQFzz4wr0Y0yCWZrRjrpjxvrvo40v7MrayTXbSpn5VzbD
-	pU/kT9o0MBbx0K+NGdNJ7F3kYRBH/0WUp6kWC/tyUaXi/9KInP6dv+bQ0q6wPKO6GRFXI0SqEHE
-	/NBb/UnBNDcI/ZJOW2A8/aUFeQLhoim7JxNzLomnESSSYG9nVy2b/nfkoXUE90BysSsOT/GlzWA
-	==
-X-Received: by 2002:a05:7300:80d6:b0:389:d38e:935 with SMTP id 5a478bee46e88-38b24320f86mr30662417eec.29.1798551279798;
-        Tue, 29 Dec 2026 05:34:39 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm57652483eec.8.2026.12.29.05.34.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 05:34:35 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Dominik Frisch <dominik.a.frisch@icloud.com>
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261227180545.76213-1-dominik.a.frisch@icloud.com>
-References: <20261227180545.76213-1-dominik.a.frisch@icloud.com>
-Subject: Re: [PATCH] io_uring/net: keep waiting when a connect retry gets
- -EALREADY
-Message-Id: <179855127531.247917.4189870394914009800.b4-ty@b4>
-Date: Tue, 29 Dec 2026 06:34:35 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFad4XB7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 235961F000D9;
+	Tue, 29 Dec 2026 13:37:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798551476;
+	bh=83gCGnBSGGY2lYKUWPFe9D30GpnfDIXe3ISzlF7lZxY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=SFad4XB7fdGMwRkByUa24LINENkRc+m6gvqwA6s09vPTOQM65dzIt1qCYZt+vEuyD
+	 /z/a24mOPm8hMcCt6B2iUbT5OF2Rh4CtatKw4l5XDY/PxFYWwxaEfVP1fFI3N055ev
+	 717k+nueaRni50E9VifGkUqk8HklgqPHx+8mIMo28TmZVQvJDHegUFvTIoLC3HOlmU
+	 NnVdeKhcWrUze+Ozcz//ZyXElDw8/WvfyQG3edIiGi/huTACNPu0xYc2M1qFItXyWJ
+	 itFEIM9NixqObJ4AsDeZNWBzxuyq1q8LLKCQqGsGi7wjhpwrQUxOP5A3Sl1w/sH9Ll
+	 oYzUQLHTdIF+Q==
+Date: Tue, 29 Dec 2026 13:37:46 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Fabio Forni via B4 Relay <devnull+development.redaril.me@kernel.org>
+Cc: development@redaril.me, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich
+ <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, Peter Rosin
+ <peda@lysator.liu.se>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
+ linux-iio@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] drivers: core: platform: Add
+ platform_get_match_data() helper
+Message-ID: <20261229133746.1288edbb@jic23-hlaptop>
+In-Reply-To: <20261221-iio_rescale_platform_ids-v3-1-e4e6dc9f15b3@redaril.me>
+References: <20261221-iio_rescale_platform_ids-v3-0-e4e6dc9f15b3@redaril.me>
+	<20261221-iio_rescale_platform_ids-v3-1-e4e6dc9f15b3@redaril.me>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,28 +66,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
 
-On Sun, 27 Dec 2026 19:05:45 +0100, Dominik Frisch wrote:
-> A connect that returned -EINPROGRESS is retried when its poll entry wakes.
-> For AF_VSOCK that wakeup is often not about the connect: freeing the packet
-> that carried the request wakes writers through sock_wfree(). The retry then
-> finds the socket still in SS_CONNECTING, vsock_connect() returns -EALREADY,
-> and io_uring completes the request with that error although the connection
-> is established a moment later.
+On Mon, 21 Dec 2026 22:30:53 +0100
+Fabio Forni via B4 Relay <devnull+development.redaril.me@kernel.org> wrote:
+
+> From: Fabio Forni <development@redaril.me>
 > 
-> [...]
+> device_get_match_data() retrieves driver data through the device's
+> fwnode. However, software nodes don't implement
+> fwnode->device_get_match_data(), so for a platform device that is
+> dynamically instantiated, device_get_match_data() is of no use.
+> platform_get_device_id() can be used instead, but this doesn't make the
+> driver code abstract enough.
+> 
+> Add the platform_get_match_data() helper, so that driver data can be
+> retrieved from platform_device's fwnode *or* device_id as a fallback.
+> Similar helpers exist for other subsystems, like
+> spi_get_device_match_data() and i2c_get_match_data().
+> 
+> Signed-off-by: Fabio Forni <development@redaril.me>
+https://sashiko.dev/#/patchset/20261221-iio_rescale_platform_ids-v3-0-e4e6dc9f15b3%40redaril.me
 
-Applied to io_uring-7.5, thanks!
+Sashiko is at least consistent as this came up for the almost identical patch
+on the list as part of a large qcom pmic refactor (yours will probably land first as
+that series is huge and rfc only at the moment!).
 
-[1/1] io_uring/net: keep waiting when a connect retry gets -EALREADY
-      commit: f589bf8bcd6ec0e4df2251ceb02eece29b6055e2
+Note that as I said in that thread, this looks to me to be a case that won't
+occur in practice, but please take a look yourself to confirm my reasoning.
 
-Best regards,
--- 
-Jens Axboe
-
-
+https://lore.kernel.org/all/CAHp75Vdtm6hwy_DwNoeb0vxKgBEQRX61Ey2N_DTh9qqRsJtLgg@mail.gmail.com/
+> ---
+>  drivers/base/platform.c         | 28 ++++++++++++++++++++++++++++
+>  include/linux/platform_device.h |  2 ++
+>  2 files changed, 30 insertions(+)
+> 
+> diff --git a/drivers/base/platform.c b/drivers/base/platform.c
+> index 3593d45f4a7a..a896ffcff8d0 100644
+> --- a/drivers/base/platform.c
+> +++ b/drivers/base/platform.c
+> @@ -1090,6 +1090,34 @@ int __init_or_module __platform_driver_probe(struct platform_driver *drv,
+>  }
+>  EXPORT_SYMBOL_GPL(__platform_driver_probe);
+>  
+> +/**
+> + * platform_get_match_data - get match data from fwnode or device ID
+> + * @pdev: platform device to get data of
+> + *
+> + * Get match data from fwnode if available, otherwise get match data
+> + * from pdev's platform_device_id->driver_data. driver_data is
+> + * cast into a void* pointer.
+> + *
+> + * Return: match data, or NULL if no match data is available.
+> + */
+> +const void *platform_get_match_data(const struct platform_device *pdev)
+> +{
+> +	const struct device *dev = &pdev->dev;
+> +	const struct platform_device_id *id;
+> +	const void *match;
+> +
+> +	match = device_get_match_data(dev);
+> +	if (match)
+> +		return match;
+> +
+> +	id = platform_get_device_id(pdev);
+> +	if (!id)
+> +		return NULL;
+> +
+> +	return (const void *)id->driver_data;
+> +}
+> +EXPORT_SYMBOL_GPL(platform_get_match_data);
+> +
+>  /**
+>   * __platform_create_bundle - register driver and create corresponding device
+>   * @driver: platform driver structure
+> diff --git a/include/linux/platform_device.h b/include/linux/platform_device.h
+> index 3bd0f1f0d870..426148768b38 100644
+> --- a/include/linux/platform_device.h
+> +++ b/include/linux/platform_device.h
+> @@ -326,6 +326,8 @@ static inline void platform_set_drvdata(struct platform_device *pdev,
+>  	dev_set_drvdata(&pdev->dev, data);
+>  }
+>  
+> +const void *platform_get_match_data(const struct platform_device *pdev);
+> +
+>  /* module_platform_driver() - Helper macro for drivers that don't do
+>   * anything special in module init/exit.  This eliminates a lot of
+>   * boilerplate.  Each module may only use this macro once, and
+> 
 
