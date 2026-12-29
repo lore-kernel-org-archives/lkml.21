@@ -1,82 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798505225;
-	b=VhfZ+W21pk0NFa3Eg2RnS8iaq92QZw9fcVcvPS9ZcomxRgBcDDlgqXJ/o8Y8KmzKRiLx
-	 pB2MbuCC69emvv87mTMV2nuQvFXw57g8SErtKVMn3+ae2Zf6nNbOQGClWLwKbsbB0wCJS
-	 ldoTj7hM7aVf0qGRRZJ1N2ZqlUs+a73FcviMEZjNHSIVqqBVAhP8cUWIq1ajQGdGSd4zK
-	 TNLLoys2yO5qjaCClwo8rMo4ZVe9MHueSNzNVF7a8WZnCESDRyHSt97eA0TjKVH+iSJiD
-	 d4MBISIVUe8+TanRQaC1YjN7uF8VDpPIKqTA2FyN2o/XJ6MmqGdtRwT17KSHOtEyRNQ==
+	t=1798505257;
+	b=SE8IA9fZ8a00nsIEIjOU6bjd0erYJS4nhbcVUG3UvW2RaRpRzaEACeUkYZF14fk2VPdn
+	 dg8xFtBe9s2Q+twRrOMaiY/iwXEWXCnkwDmLL99xupwt9vFL8HA8eYu006Sx+VORqveIK
+	 2r0WmPFPL5mho3/0mdIO+hkMqg1SUYRlgbKJ8MU2uVWofRaMuwvL4zngCkj+trUwN2+8U
+	 /UH7SwGG+aisCzGsOEMVsa4H/X0WEbN3RWxEAZckF9sPv3H9jxF41um/2neDtwffkAFDG
+	 p51Y+zYc175D2F6teAFR6ZsLL0YuoRnxP+Y6W62fLogEl3uw16U4AtPyZmMg73mUDKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798505225;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=CAw06Ix5oTHq+21J+AknT+p6bG1/vyTcPkzhaRzK9vY=;
-	b=V1A0nd9H+FVWu4gGIEiOvFhQN/X/zx3fVVhzzREoIVFR5frBhOuw532Zpc/burG3BKzk
-	 Q7je5/nv56ZbXret6FFgKMP/A+SudFBjJjIQuzf0JplLDZOnGrN0J2uqcYWhFUBMPlsXV
-	 HOrZZ7ZG51qbWS5BcQPcbh+CJ2Vh7NZVecbkCQO9EgKcsYQDH3EKKYRRiD3JOlWrvIIb7
-	 PR6KjusU/LX+Zv94haHe6qbB5Wf67qLcxGwnmlET7uvI0NPjx5LylXzCoTkUV63xHPyDz
-	 mPJXd6L0HN5VmsM3Nmd4g4aJoTjj9/XtrpYcpFQNwmW/d9pTR11YcZXo8d1yjfpyO4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798505257;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=9U4O1d81o0NIHuWZAQ4+NCJBZS4v+jOFRaIfayQCleE=;
+	b=LhbRXisytpy4NVUjCf1wQlVv8PoDFC01e9bLTGIl0u2UjceNFnykoQQUb3NLYThLWcE0
+	 gc+I4BL6vNLondxyQ34Cgkxd0Ja8zPQbNU2Mb39dwmr2jVHN2//k2e0hOa975awHLu6NP
+	 Sr+J9O7hSopu8pHrPrvhmV4CVU19P5jG7HTi3XWFVpqQVjk++Ujb27jfcKNHT1tRS/E9H
+	 NMoYEhYSBIwESzJU/NKnxsPPqee1j3/w76XNuZuCKXcGKVb3eirgZHxVR+z95zv4koV2z
+	 ZtBSEnFUWIslpr0qLJSHoF4F9NLgkIDZe+nKTAairLgLsjC0ub9oGv5MRdHeCBong2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YJJLXJXl;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FBD0606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 00:47:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FBD0606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YJJLXJXl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798505225; x=1830041225;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=CAw06Ix5oTHq+21J+AknT+p6bG1/vyTcPkzhaRzK9vY=;
-  b=YJJLXJXl/vJQL4AOfR/GO9HhhRqVKzoY6GqB0UvjJEUTOcRS5i8euvuv
-   6f3tDQttDP9FPByU5QksC50wHXuWs54fTvFUxWimvof1fikJWRXtAKVRB
-   wGKG0IKGGP9sFVYHVBPzxO9Y0XUB/Sjn5XlTHb+koILW0xX83QTVasfHp
-   ogXf0qeBGtlFZqSiainoYrrUz+aUBqKck1McXshx9fiTFvj+FDAaBbodJ
-   i7HiZTlYPGnf0E0Yy9KHsLX+jUBNKbQbjwzHEF5OOeXTkexkW25LV8eFY
-   G9T9RBgUpUgK2xteEZ84K/T2I2BYBYHfcc+iW8coR8155OtHMJBFA5bnB
-   g==;
-X-CSE-ConnectionGUID: nLjLpzFIRBOV5Bfzrgfktw==
-X-CSE-MsgGUID: 9waAHJmHRDG/Pw26GwScKg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7429828"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7429828"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 16:47:04 -0800
-X-CSE-ConnectionGUID: D7CTL0HfTFqTY9G1Es8xOg==
-X-CSE-MsgGUID: eJv6gQTbQFS1zRT3VFxULA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="20283262"
-Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 28 Dec 2026 16:47:02 -0800
-Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiLMh-00000000FwM-3fNB;
-	Tue, 29 Dec 2026 00:46:59 +0000
-Date: Tue, 29 Dec 2026 08:46:42 +0800
-From: kernel test robot <lkp@intel.com>
-To: Cong Nguyen <congnt264@gmail.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] intel_th: Free IRQs before removing subdevices and
- on alloc error
-Message-ID: <20261229083442.gXlj5Z6l-lkp@intel.com>
-References: <20261228151934.454791-1-congnt264@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA290606A683
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 00:47:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA290606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5804a635d4eso6979297b6e.2
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 16:47:36 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798505256; x=1799110056;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=9U4O1d81o0NIHuWZAQ4+NCJBZS4v+jOFRaIfayQCleE=;
+        b=W1sNNhnr19OKKgfkvyFvRiePeqIep2Ebh/4ZM7YXJun53ePwuBgbRyMSP5JurMb0om
+         WPQSvyJgMAg16VgroQt5+TIXflp934Th5NGy89Aze0XFplkFioDmu71/+GA55om/dKaZ
+         3WNHfgN5O5l9fHRRSmPqA/PdxMFmAvlBl4ltsKWGsCAnh99nZmO1B3wCy19gK6TSwnWR
+         G4cibHyyUONRNhzu33B0jiMHey/VuWO6JHY4+0JBwfD7EyVjZoL397Lg0jjmfyDC54Aw
+         /g82lSNrNuMfljkX7JFE17qlBBIX1Ssev4fmG/tkVPY3mpk8dA7NUD7NtYmuado00c6h
+         7jhA==
+X-Forwarded-Encrypted: i=1; AL+hErHyZQ++8vp0vvcFX6+mCIKM4DGVvMDSokQeZaZxRmmyLtcpfFmi/2C8kru6ew0etjfkrSaYVhkimeoxBjw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/AlgJ7AQrYGb2aNLx+rXnEcuxugGgKCS+dl/ScTCG2esj0eBa
+	xvqxMmzXxvI/2Q+qvrJUr7nG80OPRRwbBoG+TwoSsfanIxkywV91xaSmTBljYWXUBrx0E3osEWH
+	wjk35c9sj02YUCJeLRUXXyeQYSToS4mwIPk/4SaigTVcmoiYKcD/QC9F6uZ0=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,138 +58,201 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228151934.454791-1-congnt264@gmail.com>
+X-Received: by 2002:a05:6808:2207:b0:572:5cdf:78d4 with SMTP id
+ 5614622812f47-589a55b1e47mr18214354b6e.66.1798505255875; Mon, 28 Dec 2026
+ 16:47:35 -0800 (PST)
+Date: Mon, 28 Dec 2026 16:47:35 -0800
+In-Reply-To: <20261221112449.1079529-1-xue01.he@samsung.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b330327.4c78ddbf.218105.0017.GAE@google.com>
+Subject: [syzbot ci] Re: PCI/P2PDMA: Add interface for GPU DIO of sparse file
+From: syzbot ci <syzbot+ci5f7430092597ba3b@syzkaller.appspotmail.com>
+To: bhelgaas@google.com, brauner@kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org, 
+	linux-xfs@vger.kernel.org, logang@deltatee.com, xue01.he@samsung.com
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Cong,
+syzbot ci has tested the following series
 
-kernel test robot noticed the following build warnings:
+[v1] PCI/P2PDMA: Add interface for GPU DIO of sparse file
+https://lore.kernel.org/all/20261221112449.1079529-1-xue01.he@samsung.com
+* [PATCH] PCI/P2PDMA: Add interface for GPU DIO of sparse file
 
-[auto build test WARNING on linus/master]
-[also build test WARNING on v7.4 next-20261221]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+and found the following issue:
+BUG: Bad page state in refill_objects
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Cong-Nguyen/intel_th-msu-Cancel-msc-work-on-remove/20261228-221934
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261228151934.454791-1-congnt264%40gmail.com
-patch subject: [PATCH 1/2] intel_th: Free IRQs before removing subdevices and on alloc error
-config: x86_64-rhel-9.9 (https://download.01.org/0day-ci/archive/20261229/20261229083442.gXlj5Z6l-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229083442.gXlj5Z6l-lkp@intel.com/reproduce)
+Full report is available here:
+https://ci.syzbot.org/series/9c2bb8e4-50e7-4f31-b60d-758880e2b801
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229083442.gXlj5Z6l-lkp@intel.com/
+***
 
-All warnings (new ones prefixed by >>):
+BUG: Bad page state in refill_objects
 
-   drivers/hwtracing/intel_th/core.c: In function 'intel_th_alloc':
->> drivers/hwtracing/intel_th/core.c:949:1: warning: label 'err_chrdev' defined but not used [-Wunused-label]
-     949 | err_chrdev:
-         | ^~~~~~~~~~
+tree:      vfs
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/vfs/vfs.git
+base:      b309d33ec57dd598b952e8a80e55d0e1b279b856
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/a875fa7f-fc10-4109-b1d6-3a93d0f0f26e/config
+
+BUG: Bad page state in process syz.2.55  pfn:1be661
+page does not match folio
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0xffffffffffffffff pfn:0x1be661
+ksm flags: 0x57ff00000000000(node=1|zone=2|lastcpupid=0x7ff)
+raw: 057ff00000000000 0000000000000000 00000000ffffffff ffffffffffffffff
+raw: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000000
+page dumped because: nonzero pincount
+page_owner tracks the page as allocated
+page last allocated via order 3, migratetype Unmovable, gfp_mask 0xd2820(GFP_ATOMIC|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 23, tgid 23 (ksoftirqd/1), ts 52449282230
+ post_alloc_hook+0x1f9/0x250
+ get_page_from_freelist+0x220f/0x2280
+ __alloc_frozen_pages_noprof+0x1fe/0x410
+ allocate_slab+0x7d/0x5e0
+ refill_objects+0x2d5/0x350
+ __pcs_replace_empty_main+0x2c8/0x6c0
+ __kmalloc_noprof+0x476/0x710
+ ieee802_11_parse_elems_full+0x14b/0x2a10
+ ieee80211_inform_bss+0x1b3/0x1150
+ cfg80211_inform_single_bss_data+0xd9c/0x1be0
+ cfg80211_inform_bss_data+0x25b/0x3be0
+ cfg80211_inform_bss_frame_data+0x51a/0xae0
+ ieee80211_bss_info_update+0x772/0xa30
+ ieee80211_scan_rx+0x552/0xa40
+ ieee80211_rx_list+0x407b/0x4c10
+ ieee80211_rx_napi+0x1ad/0x3d0
+page last free pid 5682 tgid 5682 ts 52334786105 stack trace:
+ __free_frozen_pages+0xc97/0xd90
+ __slab_free+0x269/0x2c0
+ qlist_free_all+0x99/0x100
+ kasan_quarantine_reduce+0x148/0x160
+ __kasan_slab_alloc+0x22/0x80
+ kmem_cache_alloc_node_noprof+0x34f/0x600
+ __alloc_skb+0x1db/0x7a0
+ mld_newpack+0x165/0xcb0
+ add_grec+0x119f/0x19d0
+ mld_send_initial_cr+0x288/0x550
+ ipv6_mc_dad_complete+0x87/0x410
+ addrconf_dad_completed+0x8af/0xe60
+ addrconf_dad_work+0xcf8/0x15c0
+ process_scheduled_works+0xc3d/0x1630
+ worker_thread+0xa47/0xfb0
+ kthread+0x38b/0x480
+Modules linked in:
+CPU: 1 UID: 0 PID: 6163 Comm: syz.2.55 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ bad_page+0xdc/0x120
+ free_tail_page_prepare+0x25b/0x3e0
+ __free_frozen_pages+0x930/0xd90
+ __slab_free+0x269/0x2c0
+ qlist_free_all+0x99/0x100
+ kasan_quarantine_reduce+0x148/0x160
+ __kasan_slab_alloc+0x22/0x80
+ __kmalloc_noprof+0x302/0x710
+ copy_splice_read+0x16f/0xaa0
+ splice_direct_to_actor+0x4b6/0xcb0
+ do_splice_direct+0x195/0x290
+ do_sendfile+0x52e/0x7c0
+ __se_sys_sendfile64+0x144/0x1a0
+ do_syscall_64+0x166/0x520
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fa2b4fa9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fa2b5e74028 EFLAGS: 00000246 ORIG_RAX: 0000000000000028
+RAX: ffffffffffffffda RBX: 00007fa2b5235fa0 RCX: 00007fa2b4fa9c99
+RDX: 0000000000000000 RSI: 0000000000000003 RDI: 0000000000000003
+RBP: 00007fa2b503b203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000080000001 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fa2b5236038 R14: 00007fa2b5235fa0 R15: 00007fff4998fbe8
+ </TASK>
+BUG: Bad page state in process syz.2.55  pfn:1be660
+page: refcount:-1 mapcount:0 mapping:0000000000000000 index:0xffff8881be665000 pfn:0x1be660
+head: order:0 mapcount:0 entire_mapcount:1 nr_pages_mapped:0 pincount:0
+flags: 0x57ff00000000040(head|node=1|zone=2|lastcpupid=0x7ff)
+raw: 057ff00000000040 ffff888100041dc0 dead000000000100 0000000000000000
+raw: ffff8881be665000 0000000000100000 ffffffffffffffff 0000000000000000
+head: 057ff00000000040 ffff888100041dc0 dead000000000100 0000000000000000
+head: ffff8881be665000 0000000000100000 ffffffffffffffff 0000000000000000
+head: 057ff00000000000 0000000000000000 00000000ffffffff 0000000000000000
+head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000000
+page dumped because: nonzero _refcount
+page_owner tracks the page as allocated
+page last allocated via order 3, migratetype Unmovable, gfp_mask 0xd2820(GFP_ATOMIC|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 23, tgid 23 (ksoftirqd/1), ts 52449282230
+ post_alloc_hook+0x1f9/0x250
+ get_page_from_freelist+0x220f/0x2280
+ __alloc_frozen_pages_noprof+0x1fe/0x410
+ allocate_slab+0x7d/0x5e0
+ refill_objects+0x2d5/0x350
+ __pcs_replace_empty_main+0x2c8/0x6c0
+ __kmalloc_noprof+0x476/0x710
+ ieee802_11_parse_elems_full+0x14b/0x2a10
+ ieee80211_inform_bss+0x1b3/0x1150
+ cfg80211_inform_single_bss_data+0xd9c/0x1be0
+ cfg80211_inform_bss_data+0x25b/0x3be0
+ cfg80211_inform_bss_frame_data+0x51a/0xae0
+ ieee80211_bss_info_update+0x772/0xa30
+ ieee80211_scan_rx+0x552/0xa40
+ ieee80211_rx_list+0x407b/0x4c10
+ ieee80211_rx_napi+0x1ad/0x3d0
+page last free pid 5682 tgid 5682 ts 52334786105 stack trace:
+ __free_frozen_pages+0xc97/0xd90
+ __slab_free+0x269/0x2c0
+ qlist_free_all+0x99/0x100
+ kasan_quarantine_reduce+0x148/0x160
+ __kasan_slab_alloc+0x22/0x80
+ kmem_cache_alloc_node_noprof+0x34f/0x600
+ __alloc_skb+0x1db/0x7a0
+ mld_newpack+0x165/0xcb0
+ add_grec+0x119f/0x19d0
+ mld_send_initial_cr+0x288/0x550
+ ipv6_mc_dad_complete+0x87/0x410
+ addrconf_dad_completed+0x8af/0xe60
+ addrconf_dad_work+0xcf8/0x15c0
+ process_scheduled_works+0xc3d/0x1630
+ worker_thread+0xa47/0xfb0
+ kthread+0x38b/0x480
+Modules linked in:
+CPU: 1 UID: 0 PID: 6163 Comm: syz.2.55 Tainted: G    B               syzkaller #0 PREEMPT(full) 
+Tainted: [B]=BAD_PAGE
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150
+ bad_page+0xdc/0x120
+ __free_frozen_pages+0xd3b/0xd90
+ __slab_free+0x269/0x2c0
+ qlist_free_all+0x99/0x100
+ kasan_quarantine_reduce+0x148/0x160
+ __kasan_slab_alloc+0x22/0x80
+ __kmalloc_noprof+0x302/0x710
+ copy_splice_read+0x16f/0xaa0
+ splice_direct_to_actor+0x4b6/0xcb0
+ do_splice_direct+0x195/0x290
+ do_sendfile+0x52e/0x7c0
+ __se_sys_sendfile64+0x144/0x1a0
+ do_syscall_64+0x166/0x520
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fa2b4fa9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fa2b5e74028 EFLAGS: 00000246 ORIG_RAX: 0000000000000028
+RAX: ffffffffffffffda RBX: 00007fa2b5235fa0 RCX: 00007fa2b4fa9c99
+RDX: 0000000000000000 RSI: 0000000000000003 RDI: 0000000000000003
+RBP: 00007fa2b503b203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000080000001 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fa2b5236038 R14: 00007fa2b5235fa0 R15: 00007fff4998fbe8
+ </TASK>
 
 
-vim +/err_chrdev +949 drivers/hwtracing/intel_th/core.c
+***
 
-aac8da65174a357 Alexander Shishkin 2019-05-03  869  
-39f4034693b7c7b Alexander Shishkin 2015-09-22  870  /**
-39f4034693b7c7b Alexander Shishkin 2015-09-22  871   * intel_th_alloc() - allocate a new Intel TH device and its subdevices
-39f4034693b7c7b Alexander Shishkin 2015-09-22  872   * @dev:	parent device
-73656a6ab6d4281 Randy Dunlap       2025-01-10  873   * @drvdata:	data private to the driver
-db73a059de00eed Alexander Shishkin 2019-05-03  874   * @devres:	resources indexed by th_mmio_idx
-73656a6ab6d4281 Randy Dunlap       2025-01-10  875   * @ndevres:	number of entries in the @devres resources
-39f4034693b7c7b Alexander Shishkin 2015-09-22  876   */
-39f4034693b7c7b Alexander Shishkin 2015-09-22  877  struct intel_th *
-a525ed1787abfc0 Alexander Shishkin 2021-04-14  878  intel_th_alloc(struct device *dev, const struct intel_th_drvdata *drvdata,
-62a593022c32380 Alexander Shishkin 2019-05-03  879  	       struct resource *devres, unsigned int ndevres)
-39f4034693b7c7b Alexander Shishkin 2015-09-22  880  {
-62a593022c32380 Alexander Shishkin 2019-05-03  881  	int err, r, nr_mmios = 0;
-39f4034693b7c7b Alexander Shishkin 2015-09-22  882  	struct intel_th *th;
-661b0df8489a35d Alexander Shishkin 2017-08-23  883  
-bf4afc53b77aeaa Linus Torvalds     2026-02-21  884  	th = kzalloc_obj(*th);
-39f4034693b7c7b Alexander Shishkin 2015-09-22  885  	if (!th)
-39f4034693b7c7b Alexander Shishkin 2015-09-22  886  		return ERR_PTR(-ENOMEM);
-39f4034693b7c7b Alexander Shishkin 2015-09-22  887  
-0f373e6d91b9dd7 Christophe JAILLET 2024-04-14  888  	th->id = ida_alloc(&intel_th_ida, GFP_KERNEL);
-39f4034693b7c7b Alexander Shishkin 2015-09-22  889  	if (th->id < 0) {
-39f4034693b7c7b Alexander Shishkin 2015-09-22  890  		err = th->id;
-39f4034693b7c7b Alexander Shishkin 2015-09-22  891  		goto err_alloc;
-39f4034693b7c7b Alexander Shishkin 2015-09-22  892  	}
-39f4034693b7c7b Alexander Shishkin 2015-09-22  893  
-39f4034693b7c7b Alexander Shishkin 2015-09-22  894  	th->major = __register_chrdev(0, 0, TH_POSSIBLE_OUTPUTS,
-39f4034693b7c7b Alexander Shishkin 2015-09-22  895  				      "intel_th/output", &intel_th_output_fops);
-39f4034693b7c7b Alexander Shishkin 2015-09-22  896  	if (th->major < 0) {
-39f4034693b7c7b Alexander Shishkin 2015-09-22  897  		err = th->major;
-39f4034693b7c7b Alexander Shishkin 2015-09-22  898  		goto err_ida;
-39f4034693b7c7b Alexander Shishkin 2015-09-22  899  	}
-62a593022c32380 Alexander Shishkin 2019-05-03  900  	th->irq = -1;
-39f4034693b7c7b Alexander Shishkin 2015-09-22  901  	th->dev = dev;
-3321371b5d64847 Alexander Shishkin 2017-08-18  902  	th->drvdata = drvdata;
-39f4034693b7c7b Alexander Shishkin 2015-09-22  903  
-db73a059de00eed Alexander Shishkin 2019-05-03  904  	for (r = 0; r < ndevres; r++)
-62a593022c32380 Alexander Shishkin 2019-05-03  905  		switch (devres[r].flags & IORESOURCE_TYPE_BITS) {
-62a593022c32380 Alexander Shishkin 2019-05-03  906  		case IORESOURCE_MEM:
-62a593022c32380 Alexander Shishkin 2019-05-03  907  			th->resource[nr_mmios++] = devres[r];
-62a593022c32380 Alexander Shishkin 2019-05-03  908  			break;
-62a593022c32380 Alexander Shishkin 2019-05-03  909  		case IORESOURCE_IRQ:
-aac8da65174a357 Alexander Shishkin 2019-05-03  910  			err = devm_request_irq(dev, devres[r].start,
-aac8da65174a357 Alexander Shishkin 2019-05-03  911  					       intel_th_irq, IRQF_SHARED,
-aac8da65174a357 Alexander Shishkin 2019-05-03  912  					       dev_name(dev), th);
-aac8da65174a357 Alexander Shishkin 2019-05-03  913  			if (err)
-988485d85937c41 Cong Nguyen        2026-12-28  914  				goto err_irq;
-aac8da65174a357 Alexander Shishkin 2019-05-03  915  
-62a593022c32380 Alexander Shishkin 2019-05-03  916  			if (th->irq == -1)
-62a593022c32380 Alexander Shishkin 2019-05-03  917  				th->irq = devres[r].start;
-ab832e38e4f0f45 Alexander Shishkin 2019-12-17  918  			th->num_irqs++;
-62a593022c32380 Alexander Shishkin 2019-05-03  919  			break;
-62a593022c32380 Alexander Shishkin 2019-05-03  920  		default:
-62a593022c32380 Alexander Shishkin 2019-05-03  921  			dev_warn(dev, "Unknown resource type %lx\n",
-62a593022c32380 Alexander Shishkin 2019-05-03  922  				 devres[r].flags);
-62a593022c32380 Alexander Shishkin 2019-05-03  923  			break;
-62a593022c32380 Alexander Shishkin 2019-05-03  924  		}
-62a593022c32380 Alexander Shishkin 2019-05-03  925  
-62a593022c32380 Alexander Shishkin 2019-05-03  926  	th->num_resources = nr_mmios;
-a753bfcfdb1f31d Alexander Shishkin 2017-08-10  927  
-d7b1787161b78a5 Alexander Shishkin 2016-02-15  928  	dev_set_drvdata(dev, th);
-d7b1787161b78a5 Alexander Shishkin 2016-02-15  929  
-142dfeb20209607 Alexander Shishkin 2016-06-22  930  	pm_runtime_no_callbacks(dev);
-142dfeb20209607 Alexander Shishkin 2016-06-22  931  	pm_runtime_put(dev);
-142dfeb20209607 Alexander Shishkin 2016-06-22  932  	pm_runtime_allow(dev);
-142dfeb20209607 Alexander Shishkin 2016-06-22  933  
-a753bfcfdb1f31d Alexander Shishkin 2017-08-10  934  	err = intel_th_populate(th);
-a753bfcfdb1f31d Alexander Shishkin 2017-08-10  935  	if (err) {
-a753bfcfdb1f31d Alexander Shishkin 2017-08-10  936  		/* free the subdevices and undo everything */
-a753bfcfdb1f31d Alexander Shishkin 2017-08-10  937  		intel_th_free(th);
-a753bfcfdb1f31d Alexander Shishkin 2017-08-10  938  		return ERR_PTR(err);
-a753bfcfdb1f31d Alexander Shishkin 2017-08-10  939  	}
-39f4034693b7c7b Alexander Shishkin 2015-09-22  940  
-39f4034693b7c7b Alexander Shishkin 2015-09-22  941  	return th;
-39f4034693b7c7b Alexander Shishkin 2015-09-22  942  
-988485d85937c41 Cong Nguyen        2026-12-28  943  err_irq:
-988485d85937c41 Cong Nguyen        2026-12-28  944  	while (--r >= 0) {
-988485d85937c41 Cong Nguyen        2026-12-28  945  		if ((devres[r].flags & IORESOURCE_TYPE_BITS) == IORESOURCE_IRQ)
-988485d85937c41 Cong Nguyen        2026-12-28  946  			devm_free_irq(dev, devres[r].start, th);
-988485d85937c41 Cong Nguyen        2026-12-28  947  	}
-988485d85937c41 Cong Nguyen        2026-12-28  948  
-aac8da65174a357 Alexander Shishkin 2019-05-03 @949  err_chrdev:
-aac8da65174a357 Alexander Shishkin 2019-05-03  950  	__unregister_chrdev(th->major, 0, TH_POSSIBLE_OUTPUTS,
-aac8da65174a357 Alexander Shishkin 2019-05-03  951  			    "intel_th/output");
-aac8da65174a357 Alexander Shishkin 2019-05-03  952  
-39f4034693b7c7b Alexander Shishkin 2015-09-22  953  err_ida:
-0f373e6d91b9dd7 Christophe JAILLET 2024-04-14  954  	ida_free(&intel_th_ida, th->id);
-39f4034693b7c7b Alexander Shishkin 2015-09-22  955  
-39f4034693b7c7b Alexander Shishkin 2015-09-22  956  err_alloc:
-39f4034693b7c7b Alexander Shishkin 2015-09-22  957  	kfree(th);
-39f4034693b7c7b Alexander Shishkin 2015-09-22  958  
-39f4034693b7c7b Alexander Shishkin 2015-09-22  959  	return ERR_PTR(err);
-39f4034693b7c7b Alexander Shishkin 2015-09-22  960  }
-39f4034693b7c7b Alexander Shishkin 2015-09-22  961  EXPORT_SYMBOL_GPL(intel_th_alloc);
-39f4034693b7c7b Alexander Shishkin 2015-09-22  962  
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
