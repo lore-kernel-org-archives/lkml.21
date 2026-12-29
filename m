@@ -1,47 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.67.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547283;
-	b=DAXTtc/LjUw+JrfJrjaWTc7C+zTt+ZzfPZ4H3rHpKeouBKPePHORbVs4qTtUpGAZV0gJ
-	 HYaRuMTbMa7vwdqN5DKYkU8WpaMuqUAOTay9jRJgfjJvcEaOZ+UCspNSwBMdQNix8MRKx
-	 8cotUx5fqHuTgX4j2PqLbiKlQR4JuqtajNBDvL0MFPk3d+8wSvlDgG8yNo+fymE89gI82
-	 gizRih07ci290/8WFkH/VOHt/k66wjsLG3cRK1ka1dJHrV6AmFUL1/9hKnS2vbqOo7Cjy
-	 bwlKc6SUNMyre8EheKNTO2O7uAi9ToFm6h6wLKhyjq0d6BCQwPivWFwNuNGCSoDJrHA==
+	t=1798547318;
+	b=gapQ/8UEzsOUQtwE7fd3M/J3bdia7vLpcoQoCHdb5NvpmmpcP5bHSI6h+0PwYZaq904w
+	 BBl67dZy0cnPRsit/Ta0ok30qnxBB91/TIHQkcWtFof+JEqIplYEZ2jhCiqMiOGwpeBuI
+	 yK5VgaCr1lm/aIBqDeXYxQN0d5bgVxw1qVI6nievBds7j30kdyFypNs8bmW8AvMSUJoj3
+	 DoFkrmB/aVUm17flR4C3MiEbxxisuEsuC6GNkxcj1YXP/gWM0TYrJCioZnDFasDXy5S2H
+	 JnvEI0TdNFGy+Ai+NxDfP690g0Kc3R9sok2VzODYbiSwOPzy0+OMfPJ/A5taiAaQrsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547283;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TwIe4+5nY0yGgLLGwNPhBr07IbFEjueEENb2EanopOI=;
-	b=16osQc9HIbiUjqujfZ19xumjQviY3XH24T5DQR6JMaYkoHfEP0/C7SI+byVGREgKBjZU
-	 7q3GasV5DHxFc2MeqT3oQ0+IsoHXIpkW75OXrbpTnGN0plBqzJPJMKx+pbvXmouPZTqiG
-	 UYxksfRaP/p11LH9ObKzl+k5WAxeZGzLQc7TowVEGX16p7cPW8p9NrSv9FCZAMb5KHpWt
-	 J3dud6cMH8lyyQ3XHJ0xZEBspPxdgYyedL0LmYl+rudHKnUQZUk60AsVYePTX/8Q/jJ3V
-	 1OxhHDNxXpUyc6usxakRA3Peq+qgBpMjiXtEbO9Awhyvh1YY1IprWbmhTmJkBZ7Otyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547318;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=LrvABZz5QXp2mW3MB7BwAvtfylDbof7M2hLWNu8X7/U=;
+	b=s3NY08McMzalNkFgZC8wDaKSeHX11QAWSRCnCcScmjRvAsAYEHso+Pox6vvYrBnQOSXo
+	 F3JRNn5UZh1oU7Io4HsP4r2ps6Xr0siaQ91R6s/y8fNli1402MNqCyQKbn4AEllkkJZu6
+	 b8+jnsdGHYlXQhQhLh8ydXXeJW2xQNG8xyvip4zpq9gFvH2jv7FmK5k95AxwbnHVa1hu9
+	 /G5wPh2ZxDRbVlpTUz7x4BIQgKSLfPKQMi0lmKkJsYR/aPnaFV05yfvTKBHupHgd4H8Bf
+	 pxpKC3PlKaDALqot0OYHFewEMffpgQjct2NN3vdvuvu2GGIefu0k8BqZB7vBx+XAEEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ8fB3zL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dxdmail.cc;
+	spf=pass smtp.mailfrom=dxdmail.cc;
+	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=OqH33PZz;
+	arc=none smtp.remote-ip=57.103.67.27
+Received: from outbound.pv.icloud.com (pv-2006a-snip4-4.eps.apple.com [57.103.67.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F64606A31F;
-	Tue, 29 Dec 2026 12:28:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10724606A330
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:28:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10724606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ8fB3zL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38ADB1F000D9;
-	Tue, 29 Dec 2026 12:28:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798547282;
-	bh=TwIe4+5nY0yGgLLGwNPhBr07IbFEjueEENb2EanopOI=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=oQ8fB3zLPsXuNQfiVB6DAnVVLbMfY9iom1K4W1Jx7sa89GM28WMmXL9+3kozUyrd4
-	 aNWX4v4CNx+TD+xxhEid/ge+H3DSLO/QuHUe8wMYzpBvloztJxVVdmyDtm1HShSofc
-	 Vr2+tWALQq2QPC9wYJh5g63R7NP8c67Yl7wtiWtBxSBFC64n56H5BA5fH6Pt4Gb+ye
-	 LGmWkEX9iDN1DVHJUl7Aa2JAbZEj1njBFSJQpZHBKytlpwSQdPOjsE6Lej8Uu1Bspk
-	 Ck9FiERr8vkfE+AGn7Qb3U1ID3oNFwnFd+g7E+NxZAtrWTr4gz2KMYi4DxYCavBvYS
-	 Ij1kxCQqtZyeg==
-Message-ID: <a73ae0f0-4e67-4ed1-92ee-df751ad5bf35@kernel.org>
-Date: Tue, 29 Dec 2026 20:27:58 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=OqH33PZz
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-4 (Postfix) with ESMTPS id 2E68718001F4;
+	Tue, 29 Dec 2026 12:28:35 +0000 (UTC)
+X-ICL-RepId: 01a2c1c6-1d11-720b-a703-d87d6ac596b7
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798547317; x=1830083317; bh=LrvABZz5QXp2mW3MB7BwAvtfylDbof7M2hLWNu8X7/U=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=OqH33PZzZYrfyyV+X064BMdpfPkhuQF4LDrE2XyDXQVO3FTbQnAg3V3TiXyA8lMEMUjDx0mVMISlLad+kxOEaHL/CcQLpdH6em17A04EuQnCuSU3/qGOchvMemXs9ecJq32RADju0IpbN1TGqf07tvlccKgaAW/sTCXMbJS1W30hl3dmJgQL5RzraFv9aG495LhLUXCbkHDvzI572AraTzfZoy9WKAkrMlVmgiVxa80190kp6IHY4vCqBmcXV5Jr7+kJtuefdiobfL90nkW2O1nbvPtWo50snPuAfCHbProXOLWAjEdvVhMNczws60U88T+hLCTUN8NrQzkTD5F6zQ==
+mail-alias-created-date: 1790174225171
+Received: from [192.168.178.181] (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-4 (Postfix) with ESMTPSA id C4A1C1800159;
+	Tue, 29 Dec 2026 12:28:33 +0000 (UTC)
+Message-ID: <522c9a37-fd37-49a9-a5a0-90559c581054@dxdmail.cc>
+Date: Tue, 29 Dec 2026 13:28:31 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,42 +57,66 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, linux-f2fs-devel@lists.sourceforge.net,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Hengyu Liang <hengyul@cs.unc.edu>
-Subject: Re: [PATCH] f2fs: fix to drop stale dentries when dirsync checkpoint
- fails
-To: Jaegeuk Kim <jaegeuk@kernel.org>
-References: <20261217113318.3637829-2-chao@kernel.org>
- <20261229034947.a340107698b1@kernel.org>
+Subject: Re: [PATCH 0/2] media: i2c: Add SK Hynix Hi-1337 image sensor driver
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>, linux-media@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261226-hi1337-v1-0-0304832682ab@dxdmail.cc>
+ <20261227000729.241364-1-venkat.yadlapati@yahoo.com>
 Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261229034947.a340107698b1@kernel.org>
+From: Nizat Mikayilli <nacht@dxdmail.cc>
+In-Reply-To: <20261227000729.241364-1-venkat.yadlapati@yahoo.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: tWzL6oJijOlMzM2jmLUGzlnFeuzKzYLR
+X-Authority-Info-Out: v=2.4 cv=UNZIjyfy c=1 sm=1 tr=0 ts=6b33a775
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+ a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=c8vfPlyRl1mTKFn8zNL0:22 a=Ov8Tim2OtLt7Q1VHhWno:22 a=vr1T6p2pE82HXza57NEA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX4kQWj3sbeJAC
+ J3QS14VMPXrX6ntFnboZvbt38I7K+ozQGVeL7wJJ4wSiWWGQ9U02LkAN5jywVIx1TY7nGI5mGSF
+ ktsQDFbrZX8Z+IDQWvVUPsAIJjWLuU0=
+X-Proofpoint-ORIG-GUID: tWzL6oJijOlMzM2jmLUGzlnFeuzKzYLR
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX4JA+UCQsvqAr
+ AtXWpyPfSDSCmG8Bz8dQS0SZWNWY0T9KE/XhI0xVJtr3BFlCa40M6EjtD0uCwU/G3TOpjwNxSM3
+ fLmxkPSgnop8Ju+Y+ZG3H7RX7Kz+ecHEmMlrzAz+CvxEGz0DsAkU+IDJuWgQoQfgGu+zCWIkYTM
+ ySPPfrLGunDYhdXJ/KVVLUJ9xiaQHDoMlVXaOJn23mfpJtYtF+/R5o1DXrzPWHftAXmiOrdQzu3
+ XC8La+BE9u3BgVcLYcqCoyYqs9ZJhk3JYMPjrioKTbQslFYfA/NVyu8Tk8tuZsP2WUY1TlnnMAF
+ NZNVCvDRlbY2T5vDLXA6FefKEbiUhwzc2tKMe4Q/39TpHdNU1/vQIsSqhNRDgk=
+X-JNJ: AAAAAAABEKq/292neP74rx/3Qk4MVolXgUVOuYDTAyrhZZGwziPC9pTthJgdpgBd7HcmIi
+ 8i4L0ZGjgjqbBYOR04uGJ+xNhx+BiqPd9SeqGiA1KpKmDLEcN6JItqos78JFAgMOCzojIU
+ cgDtDzxsExZa0lGmlnKXohBeppsbRJhQWrH7DgmtqJk6KjpC0fLqyZ5I9HsM7lXqLA0/Ag
+ pVws+ef9kavJJA4TVJEQdi4jydTpf1I0Z8Mn4by3c4E9/hYaJm/Ry/qjtv/w9izkPUe+/W
+ 6tl6kIHpt7xKjazRtKxNBoPgy2YHFfTr0o9eiSseDFvqSkTEOlmBhfKhXmIA6s4D4JNBFU
+ 8R4CtNiU5CPuKbW1S+X+RHrhwpBdeyLXT30t07hNfz09rPoxNYNu97o42R8npB3awymFJl
+ njBwCGwUqD802vz/gbgyL6CkNfbZ0rnUTNGdfsSiI+cnshR5oCmkZOg4bccF2S06EpxgBn
+ fcsGXBodSLC525/O6rjYnbSBqXWuIOCgbQT8iuYoQf2IfT4U+0VpicUSHccdaip4D3aV1v
+ GiUaEOb7cFZCsUQb6ynH5x9lGGXJo3DYYCgfMkfVkI25frWDKKuiyU60GRuV6Aa/MRuc+x
+ srMhk07fT/rUplNTGoLs0ahw+MDWgnZ0Q2kTAT3SPXRZpUfUXBQtrpGfZFmAJDqW9lqjYE
+ FHbq2Le8jf2zuft6yshuzobYgD0yH4J1E3csnReEPnM2lU3OLHWKSYXdszMq9V00WpJIY5
+ 7b1T0x1aRxGkan8+Pua20AEwwvLD8A5wq/WNTsH1XVs1tGKKyX9eTmAlzPj5cA6dZ/u9sX
+ c3brYL/pSgf5YZJZalRDV503YjzuKXirO5tlXbFSyz8hGTrViDoT5w0YD71KYKrKPKviND
+ jgHNmxCc3h24Tx8xWiHDetJLj0EOr0EhzfA4dH2GlOSVfyY+nVhec3tUD5U3nEoxfrAjcZ
+ qRhovqjI+0t3cWCAXethBzmYAVCLxAYOu5La6kkni3Em6Afe50SP1W3uEbiecICTq7L98X
+ 28KwW8BzXguPq1Ys5SJhNK+v2C0a1APbyxhYm/XDl6LV75SvPAfziT+A/REeQtH5+GUaFH
+ Hst4CyW5S8ATv0lfwAjR+IOoD9J2l+nLq4Hd0AKVdZEf3yzs5cWW2fKLq5FUTn4i5yvfkU
+ y9UBDLgWm8HH1Btvy2/uV4eAJP4q3Jo5Y5fLERwnMySiVdYiPMI9gxt/TpuqS9mB6JfdPc
+ MNQvM8iyqP6cWdpSelZnlg7VMjfnWBe7ncqFdrZFfPKwgD52FQtC8vQOMF8s2/toQCnLqM
+ OFOlHbEGdx2BNzgWpzInntkzm3PuQ=
 
-On 12/29/26 11:50, Jaegeuk Kim wrote:
-> On 12/17, Chao Yu wrote:
->> ...
->> diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
->> ...
->> @@ -624,6 +624,22 @@ static int __do_unlink(struct inode *dir, struct inode *inode,
->> ...
->> + * The VFS takes the error to mean that nothing happened and skips d_move(),
->> + * d_exchange(), d_delete() and S_DEAD, so unhash the dentries that no longer
->> + * match the directory and let the next lookup rebuild them from it.
->> + */
->> +static void f2fs_drop_stale_dentry(struct dentry *dentry, bool removed)
->> +{
->> +	struct inode *inode = d_inode(dentry);
->> +
->> +	/* don't allow new entries in a removed directory, as VFS does */
->> +	if (removed && inode && S_ISDIR(inode->i_mode))
->> +		inode->i_flags |= S_DEAD;
->> +	d_drop(dentry);
-> 
-> Per Sashiko review, do we need to use d_invalidate()?
+Hi Venkat,
 
-Agreed, fixed in v2.
+thanks for comparing them. One driver is fine with me too, and it's great that
+you can test the Hi-1336.
 
-Thanks,
+Hans asked me to use the v4l2-ml-sensor helpers. If Sakari wants one driver, I
+can convert mine to them first, and you could then add the Hi-1336 on top with
+your own patch.
+
+Best regards,
+Nizat
