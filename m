@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585042;
-	b=2BnjrXDEDdgUm92WeoOF+Y9hKhbSbos8tvzqioN5n+TD9+XH0TcllZktXHyyi72SZn0u
-	 XcMrGiS1csXetMkYrZJa7qN56BBN0K6STLNa3lrcPg7F36HXY8kGGDV2bkkWVs2Dix5jt
-	 p5n+lKT9zmdqXNozrZ2q5UvsQjJw5Cae8YoS8M5Mi7LHzObPHRExkUSRKJTtdTMxv+em1
-	 Keqov90/i1KjFfD9IGayiRdpsZr9QkKIGLEBTaOaJPtZFLWIn1t+3VMng+7Ic5CdPlzqv
-	 w2JAZ+glodhmP7dhHL0IcEBB1rplL/TJs4Up0SvC713fd2AmUoR7M+BQlwf2r1RLXsA==
+	t=1798585064;
+	b=WQexmgyv1mfXXm+s0az5WptLutF0WjgxUB86rVRr4LjQaJqjYFZrvp+wlHFX5gvytvwf
+	 w7ubAB4qWsgs31a7l1mMsWeEPaHk03JDz+RWnbZHRjKegzwaYQFMdxaSLi9Bz7dYkFfro
+	 YCOgm87zdskBfX4Vc+jUOWSKLl3Y3kZIE+fYeDPHyHEw5EAtgktlk6WMbi2DpEGDTeyrE
+	 paG+u5aK8WW/hOG11VIRts5Hfl0sVbjh3x3woZxxiVOeOaJ2H/qHCbWQZ+4RHEfjW8miR
+	 6EKj60VoCcxNSzSObeHIZex2Hh6zGpxga9Vf4zIT0VoLNsoUiYtehTG9HJP1PWCqidw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585042;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kjRT3Kesl+6jufHC/2E+jpqgQG+s4r17br4g6+l8oqI=;
-	b=lE8fQRFS/xRiCACHZN0CnaEQC/ixVuB4og/EDpyb3SBQu+iz9Aes6zVlkmylrlVg4vFQ
-	 C3289souBSIjUGaCVe84LSIyYN/bI2K/M9uw4edZ2PpPGnL6RSFvvGiaRg48GtGFuS4Di
-	 Vfq+El8xsZdLD7ApqAv/12CDJYxkkT1rUBl2tBjX5OV9ZxD21sw2ovmcPG5k3QgRGLf0e
-	 a2yui0rqvKaJKSz4MkfoYCcZIYffgUImz3xUj9M+e+eOtsRNvyRx1ztz4o+mRONhvxEpP
-	 IdDVnZF65hEPPsukQHCVemstEwDG3LQdic4LPwQf10E59vzgzXxqQ/6qAk9wHVNDclA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585064;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=1XoMVcZH+gmM6Qj/Nt36CH7eZ5UY3ck0OTCjYVmJwDc=;
+	b=VVUxmXgUrgQWHKJmGbWM9ycNlCN6l4Rg/D8eghX1PDnjM22mopfVpgUsTDDv03KSxG8t
+	 EX6AlMl8MRo0wLrEDsHqA/sGApxStqjh3cxmrI3FmvmD0wZjWU5nnL5rvcuk0477Wdir2
+	 zKF5b/+o+f8tGlqVxURN/Jt7BwYV/SEGiO8GX/Fe1X2gxNdxjfSFCt2Ic+J5HEpRRRi/o
+	 KYcEQigF219C7813HpyrvYnKv5sn1a+jMPdffJm3CMRLS/NUnfowZPF4N4SdFy6X5two5
+	 alprceXQ/YvXdvngULsNrA+PBsbBmMFjuV1MFuTYjJmqbSdOEzYmTvlNxS/yaToQs5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQO4Hvq5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.136
+Received: from mail-oo2-f8.google.com (mail-oo2-f8.google.com [74.125.231.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6DC606A31F;
-	Tue, 29 Dec 2026 22:57:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQO4Hvq5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F317A1F000DA;
-	Tue, 29 Dec 2026 22:57:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798585042;
-	bh=kjRT3Kesl+6jufHC/2E+jpqgQG+s4r17br4g6+l8oqI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UQO4Hvq57AxL/EXFllug3ifL8F/gSmff1bXRTcyUwiBsOi4JuTj39wSx+pl1WrZQu
-	 jqeJcQ16bSVAkEmGO7CwcjTo+/SjW1UuaLabFVovVIjDo+U5h6kOSM0zvmpJq3zl6H
-	 /KyZCrnE33NMlDMwI2p/OOume0ZqukcSmAFT4A9sdCGowDS0DlSZejxfxrzatLTHZr
-	 HNuA4nc1s8DrCrZ/tSYGn0tV79PLumVbMMkmiE9MFFly78AWxOYUtcRgx9ffSyCADY
-	 XK2lqtcGJ9jpKXwTSNNP62sjqqlKWr59W8mtjyGxOcCAu6RF4zpnNO1JmZsTv7wXOc
-	 W5b6sQ7Uc3CYg==
-Date: Tue, 29 Dec 2026 16:57:20 -0600
-From: Rob Herring <robh@kernel.org>
-To: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org,
-	linux-usb@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	krishna.kurapati@oss.qualcomm.com, peter.chen@oss.qualcomm.com,
-	krzysztof.kozlowski@oss.qualcomm.com, conor+dt@kernel.org,
-	krzk+dt@kernel.org, p.zabel@pengutronix.de,
-	wesley.cheng@oss.qualcomm.com,
-	Sriram Dash <sriram.dash@oss.qualcomm.com>
-Subject: Re: [PATCH v7 2/6] dt-bindings: usb: Add qcom,sa8255p-dwc3 for
- firmware-managed resources
-Message-ID: <20261229225720.GA3951628-robh@kernel.org>
-References: <20261228135115.2721732-1-faisal.hassan@oss.qualcomm.com>
- <20261228135115.2721732-3-faisal.hassan@oss.qualcomm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29683606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:57:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29683606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f8.google.com with SMTP id 46e09a7af769-866c959c722so707064a34.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:57:43 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798585063; x=1799189863;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1XoMVcZH+gmM6Qj/Nt36CH7eZ5UY3ck0OTCjYVmJwDc=;
+        b=bEdbT0w572/+He/k1dSp28os+fv3mmAW0InchWdfQ2gFFeZYGVksgD84hdemnWYzvn
+         B02wuMdVenZqIl7lj94UE5GTOhMqh9Xet84KIXz0L7oHFgouBUfgWskTSmlko31xV0es
+         wql+am0LA1wdMXGWRXeRe6v+OmpGa4+8xkjCTkERw5NBK1V85JJTtHszULl1X96gz19n
+         pD1ngiEO20Qwosu+kt9HQnWHhKPBxEEzxisGFW+tm8peDqddrvhvHFnNFMkukHqD/nPo
+         aAhofyz09EfG+cdrcFS0FySpvGADqibJ7gSTMazi9rNaWN/sEaArFXE+t/RdzlwpKjEk
+         Q3fg==
+X-Forwarded-Encrypted: i=1; AL+hErFXZ+koPQxagM1F4h581U9Ql4AyVibcBXTMvsGiK2sXTll1Uv4/x3SBW12GaH0R6FptvYzig8L0CiTMILw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7GJPesrkwoVZReCR7RlrNGpF85JGiAfhB+6MgFlfJg6U0CtjQ
+	VKDsyDVpQrsILJyrrssjt9thEizvfGdAYFbdYyIL+fweLGpKsDnG0wyyEpNPu6XdsXcfhT7RC+u
+	9etyKjizdnqvVbOH0NlhJ/A/ZHonseX5H6LRY+DA8BqVCxKGvWx5QKCEhUhY=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,134 +58,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228135115.2721732-3-faisal.hassan@oss.qualcomm.com>
+X-Received: by 2002:a05:6808:1b09:b0:573:5cd9:3111 with SMTP id
+ 5614622812f47-5899b58e0f6mr21886500b6e.9.1798585063099; Tue, 29 Dec 2026
+ 14:57:43 -0800 (PST)
+Date: Tue, 29 Dec 2026 14:57:43 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b343ae7.c835f8c0.2fdb71.003b.GAE@google.com>
+Subject: [syzbot] [fs?] [lsm?] general protection fault in rcu_do_enqueue
+From: syzbot <syzbot+0b5da9db40b0a5879b8d@syzkaller.appspotmail.com>
+To: brauner@kernel.org, jack@suse.cz, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-security-module@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com, viro@zeniv.linux.org.uk
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 28, 2026 at 07:21:11PM +0530, Faisal Hassan wrote:
-> On Qualcomm automotive SoC sa8255p, platform resources like clocks,
-> interconnects, resets, regulators and GDSC are abstracted and managed
-> collectively by firmware.
-> 
-> Add a new binding file for firmware-managed USB controllers where
-> access to these resources is exposed as two power domains:
-> - Power domain: Controls power supply (GDSC) to the USB controller
-> - Bus domain: Controls clocks and interconnects for data transfer
-> 
-> Controllers with a SuperSpeed PHY have a USB3 PHY and the ss_phy_irq
-> interrupt, and high-speed only controllers have neither, so both shapes
-> are described. High-speed only controllers also select the UTMI clock
-> as the PIPE clock. The resets are optional, as firmware resets the
-> controller when its power domain is cycled.
-> 
-> The binding makes power-domains and power-domain-names properties mandatory
-> for firmware-managed platforms. Clocks and interconnects are managed by
-> firmware through these power domains and are therefore not described.
-> 
-> Co-developed-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
-> Signed-off-by: Sriram Dash <sriram.dash@oss.qualcomm.com>
-> Signed-off-by: Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-> ---
->  .../bindings/usb/qcom,sa8255p-dwc3.yaml       | 187 ++++++++++++++++++
->  1 file changed, 187 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
-> new file mode 100644
-> index 000000000000..7a622a97ae6f
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/usb/qcom,sa8255p-dwc3.yaml
-> @@ -0,0 +1,187 @@
-> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/usb/qcom,sa8255p-dwc3.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Qualcomm SA8255P USB3 Controller with Firmware-Managed Resources
-> +
-> +maintainers:
-> +  - Wesley Cheng <wesley.cheng@oss.qualcomm.com>
-> +  - Faisal Hassan <faisal.hassan@oss.qualcomm.com>
-> +
-> +description:
+Hello,
 
-If you have paragraphs, you need '>' modifier.
+syzbot found the following issue on:
 
-> +  USB controller on Qualcomm SA8255P automotive SoC where platform resources
-> +  such as clocks, interconnects, resets, regulators and the GDSC are
-> +  abstracted and managed collectively by firmware through SCMI (System
-> +  Control and Management Interface).
-> +
-> +  Access to these firmware-managed resources is exposed as two power
-> +  domains, one gating the power supply (GDSC) to the controller, and one
-> +  gating the clocks and interconnects used for data transfer.
-> +  Both are SCMI power domains that are only switched on and off, and
-> +  neither carries performance levels.
-> +
-> +  Controllers with a SuperSpeed PHY have a USB3 PHY and the ss_phy_irq
-> +  interrupt. High-speed only controllers have neither.
-> +
-> +properties:
-> +  compatible:
-> +    const: qcom,sa8255p-dwc3
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    minItems: 5
-> +    maxItems: 6
-> +
-> +  interrupt-names:
-> +    minItems: 5
-> +    items:
-> +      - const: dwc_usb3
-> +      - const: pwr_event
-> +      - const: hs_phy_irq
-> +      - const: dp_hs_phy_irq
-> +      - const: dm_hs_phy_irq
-> +      - const: ss_phy_irq
-> +
-> +  power-domains:
-> +    items:
-> +      - description: Power supply (GDSC) of the controller
-> +      - description: Clocks and interconnects used for data transfer
-> +
-> +  power-domain-names:
-> +    items:
-> +      - const: power
-> +      - const: bus
-> +
-> +  resets:
-> +    description:
-> +      Controller reset. Optional, as firmware resets the controller when
-> +      its power domain is cycled and may not expose the reset to Linux.
-> +    maxItems: 1
-> +
-> +  iommus:
-> +    maxItems: 1
-> +
-> +  phys:
-> +    minItems: 1
-> +    maxItems: 2
-> +
-> +  phy-names:
-> +    minItems: 1
-> +    items:
-> +      - const: usb2-phy
-> +      - const: usb3-phy
-> +
-> +  dma-coherent: true
-> +
-> +  qcom,select-utmi-as-pipe-clk:
-> +    description:
-> +      If present, disable USB3 pipe_clk requirement.
-> +      Used when dwc3 operates without SSPHY and only
-> +      HS/FS/LS modes are supported.
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       upstream
+console+strace: https://syzkaller.appspot.com/x/log.txt?x=12bbde6b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=b3f1e1c92b3ef8ea
+dashboard link: https://syzkaller.appspot.com/bug?extid=0b5da9db40b0a5879b8d
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=133ace87580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=119d68ed580000
 
-Wrap lines at 80 char.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/d69a14993349/disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/1e5ad6b8b12d/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/58bcbfa0dea3/bzImage-a79543c1.xz
+mounted in repro: https://storage.googleapis.com/syzbot-assets/d05c1db9cfec/mount_0.gz
+  fsck result: failed (log: https://syzkaller.appspot.com/x/fsck.log?x=178ca511580000)
 
-Can't you just check if there is a usb3-phy entry?
+AI-generated root cause summary:
+During `umount2` teardown of a block filesystem (`cleanup_mnt ->
+deactivate_locked_super -> kill_block_super -> generic_shutdown_super ->
+evict_inodes -> evict -> destroy_inode -> __destroy_inode` at `fs/inode.c:362`),
+`security_inode_free()` (`security/security.c:1262`) passes `inode->i_security`
+(`struct inode + 0x38`) to `call_rcu(..., inode_free_by_rcu)`. Although the
+`struct inode` object itself is KASAN-valid and has intact `i_sb` (`+0x28`),
+`i_lock`, `i_state`, `i_lru`, and `i_sb_list`, its `i_security` field contains
+the corrupted non-kernel value `0x0000000c3d0da580`. When `rcu_do_enqueue()`
+(`kernel/rcu/tree.c:3177`) instruments and writes `head->func = func` at
+`0x0000000c3d0da588`, KASAN dereferences the non-canonical shadow address
+`0xdffffc0187a1b4b1` and faults. Because the crash report contains no pre-crash
+logs, reproducer, or filesystem-specific frame in the stack trace, the exact
+upstream writer that corrupted `inode->i_security` remains inconclusive.
 
-Rob
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=0b5da9db40b0a5879b8d
+
+AI patch candidate, your feedback is welcome:
+jfs: fix dtroot out-of-bounds corruption and lbmRead() race
+https://lore.kernel.org/all/056f09a6-878d-4ad8-9520-6dc4b41abac9@mail.kernel.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+0b5da9db40b0a5879b8d@syzkaller.appspotmail.com
+
+Oops: general protection fault, probably for non-canonical address 0xdffffc01864d1817: 0000 [#1] SMP KASAN PTI
+KASAN: probably user-memory-access in range [0x0000000c3268c0b8-0x0000000c3268c0bf]
+CPU: 1 UID: 0 PID: 5637 Comm: syz-executor256 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:rcu_do_enqueue+0x92/0x880 kernel/rcu/tree.c:3182
+Code: 48 c1 e8 03 42 80 3c 28 00 74 08 48 89 df e8 15 21 a2 00 48 c7 03 50 ce ad 81 e9 ad 05 00 00 48 8d 7b 08 48 89 f8 48 c1 e8 03 <42> 80 3c 28 00 74 05 e8 f2 20 a2 00 4c 89 73 08 48 89 d8 48 c1 e8
+RSP: 0018:ffffc90004067898 EFLAGS: 00010206
+RAX: 00000001864d1817 RBX: 0000000c3268c0b0 RCX: ffffffff9b27da01
+RDX: 0000000000000001 RSI: ffffffff8df1475b RDI: 0000000c3268c0b8
+RBP: 0000000000000000 R08: ffffffff9117dabf R09: 1ffffffff222fb57
+R10: dffffc0000000000 R11: fffffbfff222fb58 R12: dffffc0000000000
+R13: dffffc0000000000 R14: ffffffff84b21390 R15: dffffc0000000000
+FS:  000055557b81a400(0000) GS:ffff888124338000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fffe7cc7ff8 CR3: 0000000038704000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ __call_rcu_common kernel/rcu/tree.c:3305 [inline]
+ call_rcu+0x20e/0x300 kernel/rcu/tree.c:3400
+ __destroy_inode+0x293/0x5c0 fs/inode.c:362
+ destroy_inode fs/inode.c:385 [inline]
+ evict+0x974/0xc20 fs/inode.c:853
+ dispose_list fs/inode.c:871 [inline]
+ evict_inodes+0x844/0x8c0 fs/inode.c:924
+ generic_shutdown_super+0xad/0x2d0 fs/super.c:812
+ kill_block_super+0x44/0xa0 fs/super.c:2142
+ deactivate_locked_super+0xbe/0x110 fs/super.c:658
+ cleanup_mnt+0x204/0x2a0 fs/namespace.c:1420
+ task_work_run+0x1d9/0x260 kernel/task_work.c:233
+ ptrace_notify+0x258/0x290 kernel/signal.c:2578
+ ptrace_report_syscall include/linux/ptrace.h:416 [inline]
+ ptrace_report_syscall_exit+0x2d/0x50 include/linux/ptrace.h:477
+ arch_ptrace_report_syscall_exit include/linux/entry-common.h:240 [inline]
+ syscall_exit_work include/linux/entry-common.h:273 [inline]
+ syscall_exit_to_user_mode_work include/linux/entry-common.h:304 [inline]
+ syscall_exit_to_user_mode include/linux/entry-common.h:341 [inline]
+ do_syscall_64+0x4c4/0x540 arch/x86/entry/syscall_64.c:107
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f4927547217
+Code: bf 41 4d 56 53 b8 9d 00 00 00 0f 05 83 f8 ea 75 a2 c7 05 74 78 09 00 00 00 00 00 eb 96 e8 81 05 00 00 90 b8 a6 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 c7 c2 d8 ff ff ff f7 d8 64 89 02 b8
+RSP: 002b:00007fffe7cc86e8 EFLAGS: 00000206 ORIG_RAX: 00000000000000a6
+RAX: 0000000000000000 RBX: 0000000000014f3a RCX: 00007f4927547217
+RDX: 0000000000000000 RSI: 0000000000000009 RDI: 00007fffe7cc87a0
+RBP: 00007fffe7cc87a0 R08: 00007fffe7cc97a0 R09: 00000000ffffffff
+R10: 0000000000000000 R11: 0000000000000206 R12: 00007fffe7cc9810
+R13: 000055557b81b760 R14: 431bde82d7b634db R15: 00007fffe7cc9830
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:rcu_do_enqueue+0x92/0x880 kernel/rcu/tree.c:3182
+Code: 48 c1 e8 03 42 80 3c 28 00 74 08 48 89 df e8 15 21 a2 00 48 c7 03 50 ce ad 81 e9 ad 05 00 00 48 8d 7b 08 48 89 f8 48 c1 e8 03 <42> 80 3c 28 00 74 05 e8 f2 20 a2 00 4c 89 73 08 48 89 d8 48 c1 e8
+RSP: 0018:ffffc90004067898 EFLAGS: 00010206
+RAX: 00000001864d1817 RBX: 0000000c3268c0b0 RCX: ffffffff9b27da01
+RDX: 0000000000000001 RSI: ffffffff8df1475b RDI: 0000000c3268c0b8
+RBP: 0000000000000000 R08: ffffffff9117dabf R09: 1ffffffff222fb57
+R10: dffffc0000000000 R11: fffffbfff222fb58 R12: dffffc0000000000
+R13: dffffc0000000000 R14: ffffffff84b21390 R15: dffffc0000000000
+FS:  000055557b81a400(0000) GS:ffff888124238000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fffe7cc86fc CR3: 0000000038704000 CR4: 00000000003526f0
+----------------
+Code disassembly (best guess):
+   0:	48 c1 e8 03          	shr    $0x3,%rax
+   4:	42 80 3c 28 00       	cmpb   $0x0,(%rax,%r13,1)
+   9:	74 08                	je     0x13
+   b:	48 89 df             	mov    %rbx,%rdi
+   e:	e8 15 21 a2 00       	call   0xa22128
+  13:	48 c7 03 50 ce ad 81 	movq   $0xffffffff81adce50,(%rbx)
+  1a:	e9 ad 05 00 00       	jmp    0x5cc
+  1f:	48 8d 7b 08          	lea    0x8(%rbx),%rdi
+  23:	48 89 f8             	mov    %rdi,%rax
+  26:	48 c1 e8 03          	shr    $0x3,%rax
+* 2a:	42 80 3c 28 00       	cmpb   $0x0,(%rax,%r13,1) <-- trapping instruction
+  2f:	74 05                	je     0x36
+  31:	e8 f2 20 a2 00       	call   0xa22128
+  36:	4c 89 73 08          	mov    %r14,0x8(%rbx)
+  3a:	48 89 d8             	mov    %rbx,%rax
+  3d:	48                   	rex.W
+  3e:	c1                   	.byte 0xc1
+  3f:	e8                   	.byte 0xe8
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
