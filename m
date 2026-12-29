@@ -1,60 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798512258;
-	b=IcdkJZrnbInTtgB7Dw2EWK1rxPKnyYf/8lB9zXIidFtqK+mFaPP6mvrwUKVuTdCo/NP/
-	 p+7IE7F/TJ+TyIny2OSmWo1QAkSWoxCDQP249+rgJ3RWMxbPgQYpFG9PMeQAPRfGYKgOT
-	 XvPPvwyPquiGn3AsiSFC44p5s/ivargEWyYsFG4l+LAqghRq9rHypPvOqLsL5OzTzVCxn
-	 CKMkhoysZa14sVzq6MCkGyuWbMU/bIwXYXf3Mup77JxdJvX7f3Np8bE+i/U1vXnJ4VweJ
-	 RHJjZfrkarxZV9Bt9XABAzXTFVps6ROiaegIwuNVcPUCnuwLUN7os5TklZE2PHVKsqg==
+	t=1798512370;
+	b=lEnLmIbiyJg687iXKf1c395l5bVO/T0tDzjsscXS0sj09rkqHcqAJ00wUJsG9LeGwtYR
+	 f+yeosHjzjPy8V7dJDgXCPb8h1hwDLB1sWnr5B4XcOrvIKqmis0luc2gsy0raNhKNQXx7
+	 gXrhKaFLvbdzVXf+RfDzLH9Ysn2ffsAWDJUPnJLWkFFNlFiJBbfY5cTeUGaYrHB1oc8zM
+	 +U9chdcTuOLktjJyeIGUgyx+nv2RHw21H33txRLd4JKbN+VUCp/zR0JDrVDUBffMYkNt1
+	 gv2J7EG3ECSN2tLvbr89tRVrZsjhPdiWomhAXYwndrMnR6SKzRcxZNmEqOTvxd+9XvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798512258;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=u/KiJXiNlXd/iTnnyFi3jFceiurpgG5LMdqSeY0V3qg=;
-	b=cUC1CNTlMQFp92UXTWU2ZMgLjp7bvLGhU4TltPZYbSGFckcEQXXo4JS4uLmdFRQv1HhE
-	 owKztj26Ndh0oYW8DQyyb+XsICZduLaGZV0frzUp48rJjnahZFBzWgl+naTusOgdPT6t2
-	 zaAf9SSWmkEyTzmi6vJwiNVS5ytcmqTrUNkbMbbTnv81xaW9bzFlXc2UMzvP8gKCSsh1a
-	 SZSwa6K/VNHf/hM8RjrCrzogU54uIN4vff7janLwJFCxbkd7rauW6NOroPkKtQ/RKBKPL
-	 C8VusyCdjzS9bmcOhg7KC+ids6X6a3DqEtV30E9D+ambuIeSUKp+9HA1kFqUsJ/diYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798512370;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=T11hdmE7r4gnD1VPaQXuuV5aFLK8T2hm2YHAPzAvG8w=;
+	b=3A2MH1hPtC5QvUD6/Cfa/eJ7SGnULaELKy5wkLTqg9wMk01OckLdaQPwBLoQE8klFN6y
+	 ttg9MYwmsXhZrhuLGZN6bZPy4jFcxe8A9ReNCNFcuk287U1DzDN+5IEBKPhLPpdmqPQGz
+	 sc+7Vo9KB1ypgv5pD25WzueO7f9BXGRWIbcYmq2d4HBScnDy4I05x/FPRk8mtc8SlnmBI
+	 zTDmQyuK2kdTQO+R0bBPWkarv26J4EhXOrN4givL6XVgcYskcv3Z/9SWTbVyJ7Ft0xtET
+	 DqOm1VRZOmw7FZTwPwKyI/KJzrx0sE6CbYcd6tfnCAlz4ISbybFFbhPQQ+ULRbNJ04Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnEhjcC4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=JgOr6ez4;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E131B606A31F;
-	Tue, 29 Dec 2026 02:44:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882F2606A31F;
+	Tue, 29 Dec 2026 02:46:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 882F2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NnEhjcC4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA1D91F000DC;
-	Tue, 29 Dec 2026 02:44:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798512257;
-	bh=u/KiJXiNlXd/iTnnyFi3jFceiurpgG5LMdqSeY0V3qg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NnEhjcC4zSRGzbGo68M2UxJyKxsZyHc/g4wyxZWjM5bjGJZ4UvtXckiWuFchIch3K
-	 GH1GwiKZjTR/WWzgg/6avk1dRGEODYFc1xBFUeQsEg9TeBcfYmGqLcGHvYBi+bVlre
-	 QTnT1QwP2LerUnH/4b8f/QVdINp2EEdZ6tz+vhhBJ049TW2dHn8TdhPSmM3BLuM3lG
-	 X9bQtmgr2a5ipaiR/jOFGOumOjieNuvfX7g0gMcbYm03uN83dph3aE9Ui/vV2pXUSa
-	 P5dTWHsFZHy7LAv39U62vv6s6JySGb1Z52MP702RMLIjYpiiYoeR/70QAd8i7UBv97
-	 J9/5acTTlOujQ==
-Subject:
- Re: [PATCH net v2] net: phy: aquantia: read AQR113C abilities from the PMA
-From: netdev-bot+sashiko@kernel.org
-To: shengchao.guo@oss.qualcomm.com
-Cc: kuba@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, hongmei.xu@oss.qualcomm.com, netdev@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 29 Dec 2026 02:44:16 +0000
-Message-ID: <179851225643.2435140.18089726308780788365@kernel.org>
-In-Reply-To: <20261225023230.1236116-1-shengchao.guo@oss.qualcomm.com>
-References: <20261225023230.1236116-1-shengchao.guo@oss.qualcomm.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=JgOr6ez4
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BT2jv5tB2923530, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1798512358; bh=T11hdmE7r4gnD1VPaQXuuV5aFLK8T2hm2YHAPzAvG8w=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=JgOr6ez4AIsQPmxfRJgjbLD0mVlD6yyAyXHZg6ZjY+yDtdqwY5qh3WggchcGcNd68
+	 jxsikJaZS7zMuJ1l3ButisjU8yuMn1o09FSrV7iWA7/tlrsmTU4eaWJiGr9F189E4n
+	 T9yITy+/d9bbRArVHoSTFLBrE0FF5q7F7bxIwHvPPiKAqszFi/yZ5Mdr/ojI93kyHS
+	 mVPxPl10L1HhuHeFWIznxqAXXOKFIwU137AnVkeP4GjKQluf9MgvRUoihU6di7Gx4z
+	 UnfvpDfJKDTc0Dv1KFJxgGOSrkhmoswVmWu91ohV6zXvi5aQaVFoRYdCrNRrlxDRkP
+	 q071BA9ZMM9Ww==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BT2jv5tB2923530
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 29 Dec 2026 10:45:57 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 29 Dec 2026 10:45:57 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Tue, 29 Dec 2026 10:45:57 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Yi Lu <cod2643377464@163.com>
+CC: Yi Lu <amatri@whu.edu.cn>, Jing Chen <chenjing@whu.edu.cn>, Cong Wu
+	<cnacwu@whu.edu.cn>, Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v3] wifi: rtlwifi: pci: free TRX ring resources in
+ err_free_rings
+Thread-Topic: [PATCH v3] wifi: rtlwifi: pci: free TRX ring resources in
+ err_free_rings
+Thread-Index: AQHdjSQUSLIH8sWncEqnGtm5dFV8DrdzYmHQ
+Date: Tue, 29 Dec 2026 02:45:57 +0000
+Message-ID: <4a893222d54d4c8ca55159339e22259c@realtek.com>
+References: <20261216060921.405-1-cod2643377464@163.com>
+In-Reply-To: <20261216060921.405-1-cod2643377464@163.com>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,116 +85,27 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Yi Lu <cod2643377464@163.com> wrote:
+> From: Yi Lu <amatri@whu.edu.cn>
+>=20
+> TRX ring initialization can leak coherent DMA buffers and RX SKBs when
+> a descriptor ring fails the 0xFF alignment check or when RX ring setup
+> fails midway, and err_free_rings returns positive 1 instead of a
+> negative error code.
+>=20
+> Record TX ring allocations before the alignment checks and release
+> partially initialized RX and TX rings via _rtl_pci_deinit_trx_ring() on
+> error with NULL checks on descriptor rings.
+>=20
+> Fixes: 0c8173385e54 ("rtl8192ce: Add new driver")
+> Fixes: 38506ecefab9 ("rtlwifi: rtl_pci: Start modification for new driver=
+s")
+> Cc: stable@vger.kernel.org
+> Reported-by: Jing Chen <chenjing@whu.edu.cn>
+> Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+> Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
+> Signed-off-by: Yi Lu <amatri@whu.edu.cn>
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
 
-New issues:
-- [Medium] aqr113c_get_features()
-  (drivers/net/phy/aquantia/aquantia_main.c:1137-1147) returns the…
-
---
-
-net: phy: aquantia: read AQR113C abilities from the PMA
-
-This commit replaces the fixed list of AQR113C link modes with the abilities
-read through genphy_c45_pma_read_abilities(). It also sets the PMA/PMD and AN
-bits in mmds_present so the read works when the PHY was found via Clause 22,
-and keeps the TP port bit from the old list.
-
-> diff --git a/drivers/net/phy/aquantia/aquantia_main.c b/drivers/net/phy/aquantia/aquantia_main.c
-> index 312bae4927a8f..a3c57350d0d7f 100644
-> --- a/drivers/net/phy/aquantia/aquantia_main.c
-> +++ b/drivers/net/phy/aquantia/aquantia_main.c
-> @@ -1136,20 +1136,14 @@ static int aqr111_get_features(struct phy_device *phydev)
->  
->  static int aqr113c_get_features(struct phy_device *phydev)
->  {
-> -	/* AQR113C does not correctly report 10G in PMA extended abilities.
-> -	 * Build on aqr111_get_features() for 5G/2.5G and add 10G explicitly.
-> +	/* The PHY can be found via Clause 22, in which case MDIO_DEVS1/2
-> +	 * haven't been read. Set the MMDs needed to read the abilities.
->  	 */
-> -	int ret;
-> -
-> -	ret = aqr111_get_features(phydev);
-> -	if (ret)
-> -		return ret;
-> +	phydev->c45_ids.mmds_present |= MDIO_DEVS_PMAPMD | MDIO_DEVS_AN;
->  
-> -	linkmode_set_bit(ETHTOOL_LINK_MODE_10000baseT_Full_BIT,
-> -			 phydev->supported);
-> +	linkmode_set_bit(ETHTOOL_LINK_MODE_TP_BIT, phydev->supported);
->  
-> -	genphy_c45_read_eee_abilities(phydev);
-> -	return 0;
-> +	return genphy_c45_pma_read_abilities(phydev);
-
-[Severity: Medium]
-Can returning the unfiltered PMA abilities from aqr113c_get_features() in
-drivers/net/phy/aquantia/aquantia_main.c add backplane link modes to this
-twisted pair PHY?
-
-The commit message says:
-
-    1.11 = 0x41fc and 1.21 = 0x0003, i.e. 10M, 100M, 1G, 2.5G, 5G and
-    10G.
-
-If the register reads as quoted, 0x41fc also has these bits set:
-
-    MDIO_PMA_EXTABLE_10GBKX4	0x0008
-    MDIO_PMA_EXTABLE_10GBKR	0x0010
-    MDIO_PMA_EXTABLE_1000BKX	0x0040
-
-The generic helper in drivers/net/phy/phy-c45.c maps each of them to a link
-mode:
-
-phy_probe()
-  aqr113c_get_features()
-    genphy_c45_pma_read_abilities()
-      genphy_c45_pma_read_ext_abilities()
-
-	linkmode_mod_bit(ETHTOOL_LINK_MODE_10000baseKX4_Full_BIT,
-			 phydev->supported,
-			 val & MDIO_PMA_EXTABLE_10GBKX4);
-	linkmode_mod_bit(ETHTOOL_LINK_MODE_10000baseKR_Full_BIT,
-			 phydev->supported,
-			 val & MDIO_PMA_EXTABLE_10GBKR);
-	...
-	linkmode_mod_bit(ETHTOOL_LINK_MODE_1000baseKX_Full_BIT,
-			 phydev->supported,
-			 val & MDIO_PMA_EXTABLE_1000BKX);
-
-Nothing clears them afterwards, so they end up in phydev->supported, and
-phy_probe() then copies them to phydev->advertising. The old fixed list had
-none of these modes.
-
-Neither aqr_config_aneg() nor genphy_c45_an_config_aneg() has a way to
-advertise them, as both only program BASE-T modes.
-
-If userspace asks to advertise only one of the backplane modes, the
-intersection with phydev->supported in phy_ethtool_ksettings_set() is not
-empty, so the request is accepted. Would that clear the BASE-T speed
-advertisements without programming the requested mode, and possibly leave the
-link down?
-
-Should the three backplane bits be cleared after the PMA read, or the new
-modes be described and justified in the commit message?
-
-The old list also provided ETHTOOL_LINK_MODE_MII_BIT through
-phy_gbit_features. Only TP is kept here, and the commit message doesn't
-mention MII being dropped. Is that intended?
-
->  }
->  
->  static int aqr_gen4_config_init(struct phy_device *phydev)
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225023230.1236116-1-shengchao.guo%40oss.qualcomm.com
