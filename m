@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798515761;
-	b=VYGprXWP7jTzJsGJTzYIr2zQFvqHEPgST0sA04wQhak5+ydoopBCwCwDB8XllxLePTCj
-	 RLBQjBR5dac3wWgbWdgD8KwAyHJxNnKbiesuADS2NkHUbgJVu1l5yjn72RMABMGIxzi2t
-	 e3A5qMbhlTtUeufYUIAX/xzRx6Hgw6vEwcZ+60Q+Swki4CIX4K4wa9kc+oNBO8RNN8XrC
-	 HrpGLXirD4XbLM05csBdnR0Ck3khEvJUbYaIzLDVQFsM8XfyYdOv4thYYNh5poUlxiEC/
-	 93PDPW7+22AD+cv6QM22lSRcHx4RWhHGN8uScSo/KIrbd1BMRzkRaYXadJXVeVhdazQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798515761;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798516012;
+	b=xotZ3ZwqWw+TQatbTe+l/4KP4yxhZ7N3+Yr39Xch/yygQ9F5HsUUCWsKRK8pERGDDDad
+	 HSj0Oms/srgtsvKY9+9oiGx4ewPkuYwVTYfMiis7B+F39Jy6n6JddiYZhw++13J+r0gPd
+	 /3cYB1CFXAz5ua0x+FvNeNDPagf4UIRrXPrZrZWTxKSElfYzWEaCQeIyBzXusF2St52e3
+	 99uS0br2Z5Uy9kgklM2tJdLXeV7uZdcvioTlzI/ZWoQJ6IZun+NsgrBknvUjrxQi4FZk8
+	 fJHAF/fVE9IoQUgFoYVxpDA51HLqzYemI2X/wNVQvRPkv3gcmOWLmtRAdf8xYamZYcg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516012;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=pRcaSjr4agexch7d0gwFrqXBPYLSxan0FAigVrgo75I=;
-	b=5biLMIgNqtfOgs0VtfvMULSnwrrG4t/WjayC5aEMvr0PzzG+wD3N6jxOnpdgkYtmWFCa
-	 beyXhluKH+M9GUkRvWTq7HQNTczPi7EKwa4TbpH/1TyvdQH2jUlmXqfEVT7+ui0uE6Oas
-	 p4mt3TM6owkHnwhJ1eCVSqDjLzdDZbPHey8cM6Ui3ItgssZskK2IISUrWwssY/9tVJ+we
-	 xJ3q1fAF6rPeDHqmEe0N9tL6b0yPsnSB4fDJnyFSvSDa5VdRL1SP0VaX4wBZiY6gpobxV
-	 k76ypfjXTYx6mI90bEvVdLpb0b2FNsMTbtz67JEjffzN4gRFIbhkF2S8ZMRrMsqknPg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=cgWp1+MT;
-	arc=none smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	 MIME-Version:In-Reply-To:References:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+	b=BS37YxXEvd6APrfeVOPChdCx4LRUPFbpYrqZL0Yqj7zkjY1nqrZIAcgbj0RAEuYZ0yhm
+	 Uc07lpJqeruXFguYtxKD/a+O5YcHzYIz5h4edkXZjYLdIlC2c5gL9/hkGP76VwRLrN3+n
+	 YAVk7flK30b5dPukPmZD/m3yX4u1Za1iZ0J2gkYNsUwR1WsKoOq9hgxMKYJgdVuJ6Ye+b
+	 7wNs2AzXAGFaf/6zmU/HT0BJa2ZoO6EdO7OAOiWFY2oKeR0x+JHP7DGDAf5eJPXN0xjXH
+	 S1hA7RltFZ3VaN75lEDcR24QEKeOsVCoA7nTQTB5nFGhYjw0JJxIybQoIgNel54hXCw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pjo0qO2T;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
+Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F3D606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F3D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BCA6606A330
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:46:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BCA6606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=cgWp1+MT
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-56070770cafso46154811cf.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:42:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pjo0qO2T
+Received: by mail-oo2-f5.google.com with SMTP id 006d021491bc7-71e107c5b58so1903489eaf.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:46:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798516010; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HbfnvmkD0U00TPOSE3sNb1Zq10JjpjoyV73tJfP0D5MpcZ4lHRoG8657HPoinMs5lB
+         qJjvKdUStoKE5py42KppdMxpWF1uU1RIb01za38RKXiBGO3plWnT5Cch/JlZKLhkvqTn
+         HHjqcY6bC1MtJHTitnXC9Wt9niLetGJAiRAJQbz4nPCU8pRdB8AygwAKE+iHi6gf7xI1
+         V2F28xR6Yr+02gRy50rGx0gsjCQvuKmBhbmGWdN0BXuy9QSrnLJOEI7BTeNhbNXbxQe5
+         SyWK6SweeuwDWmKSKkHnDYI/FlKbIezNf2VGSe4ZSHIpAcW5wDHcReLYJz9wCwSemJ1v
+         lxPg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+        fh=83p8UjgROY0LitFKEfbMRTEQIBDWGlA9ucVEb1DBUIo=;
+        b=Jks/taZWArwQZZghHXLJE635RgwdRWEc5yN8vKwsPYBIo+9iPcdlZwiGNtIyEli+eW
+         k1HJ5HHchC0nNp4ORLkR6sUKDCmrfezu6TkTIeD2jTJGsrNe97WB+X7C3aCAprUACOQ9
+         OEaeRQJd9RI7R/QXSI57yLhvnBM7uX49brfusYHX/SYHvbfKlcFZ7Uc1gtBdGhy5KJIA
+         MxnrZk2A4penjZlTYJ9xiPf3hV+iVVpaqHeJliPoCxvHBW11B/W6eHMfbgbtLyfAoykF
+         pqBK6on8yEfGwKOsL7eHZX6LYI8Mj+BQPPXVkZ8xP85bR8DjUjXOj++pUtADn9qOAlxB
+         Vyjg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1798515759; x=1799120559; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pRcaSjr4agexch7d0gwFrqXBPYLSxan0FAigVrgo75I=;
-        b=cgWp1+MTTtY/EzX2+EibMwuEjxC2jHlNxlzA9M7e3OVlLOCUlEdVCeHSTdGuU+heOq
-         i02xHQaKblg+sXbZKO2f5gkyTu7ok6pjT+4cq2hu8a36A+iUyWHf6iCR2jkQuRiDXaFZ
-         mW5TSM7z70mzvoFwDQlcxtc4zQSPmNOtMUYDZj4XepAKdyeYe6xwnRZnVpffgLJm5k+/
-         AeHsBnrTAf/xJK085Tu/sI4OKx0r8xoupP7yp8LvstlJxK/TEjfmkltC0fJvXMRazqBp
-         ay4K4ea84PlWSL8Rv4smBJw2XvVS9PWL8VAB41OtL0E/xEtVuM6bOfCpaweLKyROiZOz
-         chZQ==
+        d=gmail.com; s=20260707; t=1798516010; x=1799120810; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+        b=Pjo0qO2T9gtdH00cUFW/lZ+hMsx/PZtUO8ufJDpGQ3XJ8ou2oy6d50PzI0/nTDF8Kx
+         QtKew6VMByfaOsSiMABDZ0FUsbajB6+fo4pU6Dm43cX7/zRKoj0A5UXokKWBl7VP1Sg2
+         Jc+9W2/ndH7UChzAdJyvQz16hTs/fNV2VAa4l7KAP6/9Vz1X/PmLqlBPSRvnudWHLAfj
+         7HnuYS3alPa7uzCIZ8yXjVv3z6Cqu4BlNv9VRBJuG7JdP9XCmxG1X3v7Ntdw8ZOly9f0
+         E7gMr9pNNOvLtSY1l/gyZPDDmNk/uHYpA73W3QlXhUeTLF0qeD+Jh2951cw6pArxG1XP
+         GA6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798515759; x=1799120559;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pRcaSjr4agexch7d0gwFrqXBPYLSxan0FAigVrgo75I=;
-        b=REsw3x+BuEbxV7/wQxHkBC89zxxOy5izh9BflcSQ1zUx0rApNhCh7Bmr2l0oUN6rrC
-         hU6Cn+fvq4SrE6mu7k5QMbtSITyC1z3SucyZ+2iPwWfUWlVf4uEqhbOje1JyW3P9NUZs
-         c1fKA6aQL1ibtNvx0BrN+/Xl94ePJ36RhLzwAKFmPAS29l4nWatvT6qhrfdm/jlmzLFU
-         hppmxeAljLNn+11f3w/IhO08NIMGnD+vDzRV7QRCk4019jkwUphQpijikc8Zs1DS10X/
-         iTp/YDUEaglbQfctklJ2CKCRkTEe5ZXUVG4tNrLYqBYmGNNpHBwcDJcT3QaACVBmGoEu
-         EZLA==
-X-Forwarded-Encrypted: i=1; AL+hErEW+KhFmvWl58VqwoKyUsKA8aV99KaKpJdjnrVaMvc06KSpX4ForxAFWyJ1+KjIS9Eq4yMjDUDl8G1YVQo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFm6gDBwrPQLyBVTGjZuWV9skBv8sJAPGjM3Y9pNNPtuDUa31qk
-	TAyWymRuTOjuBozhuW/iREkfiVBGCPxLA//O876tdiFhy/2z2Gddx+Wpb3Vbntn/OnpANJ0HEb0
-	/B+yM7A==
-X-Gm-Gg: AZFdTZcOSK/gPcTxz+rtOyDbpfly745yyMR//rZRVW9dXZaHpwaeTnfZppetrPFB5CH
-	2t1Fm2bQQt4TvmjoZ4rSesWFckOjb4wHmZNUDp0/lOCdyEv6GGdIurEvagh83pwTeu4ceLAFxJQ
-	DnoE6G4nkZ/rSFuQl5kClPUIuUBzXuT69PWbuSNowAaNH93ZTFXDZAkY4BFqOsbOQfPD/alelzd
-	Porb76whhPyeMaqvdmyv2o2OzgWvv/n0uIFC81u4By2Wqo+rXEI9/J1a1jloi+Q7IU8D028aTG3
-	uu80ywcdDDEHh7TzwD/7EYbBd7JrW0MPaA7IbF0pKtso8gkmS9ybJC8pT9wOUVvV67eupURbpnk
-	gRrNPos07Hc8pyKxfwTuY/jBFkn17HCYCAqbyiDsRrfpRLkZffo/R4jMkLdyeTgPFS9XiFmQLPo
-	bjWzDEzbIGYc/Shc4O/Xb5XH/E9f75HbKS4M034mPBUkugCr55DECcVhTZIHoTyikL58fQeD/hu
-	naa2TLTxSZE+7MoskPK70E+TG66Q1pRG0tirTFMAJ6oDr4jUPgKys4AopbZ7i46KKTG1AukDt6n
-	paVHueXMICaTcVljrgl019PfNfhpSafzm4CZKrlOyL5Ft1bhT58=
-X-Received: by 2002:ac8:5f51:0:b0:560:7951:384d with SMTP id d75a77b69052e-5608f478454mr356669341cf.33.1798515759411;
-        Mon, 28 Dec 2026 19:42:39 -0800 (PST)
-Received: from rowland.harvard.edu ([2601:19b:d00:161a::83b6])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a4cfcdbsm243056861cf.2.2026.12.28.19.42.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 19:42:38 -0800 (PST)
-Date: Mon, 28 Dec 2026 22:42:36 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: kayano050408@gmail.com
-Cc: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	syzbot+c73e1942197af9f54ca3@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v13 0/5] usb: gadget: gadgetfs: fix ep0 request lifetime
- and control races
-Message-ID: <0ce843b4-5fba-4656-a481-8a6e0e26afc3@rowland.harvard.edu>
-References: <20261228-gadgetfs-ep0-v13-0-f8b718b57bc1@gmail.com>
+        d=1e100.net; s=20260707; t=1798516010; x=1799120810;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=S7Se+4PrdBEdGn/KIH+pLfcFZkv5kAHZl25Tv9Cik2g=;
+        b=NwHbiM4rjz90rx/tYGGGDJaKcwULwGDkWZu8BBRhIP9gHTCzG84qbzI0U7swbcUaxt
+         8Ru6ug5uGoiHth+yPWGcIF77EIOfiDxIEExGAnPVViDTusXNPq6mMhZOpTHOk/5MDeTL
+         tErTUalyzjdmUk7OdCONZfNbbxQBgIblTDWzAQLmXjKkKUzpAONqBN+iaXtYVqzN/OT5
+         9bA/fIs4hvt2MmCCq0fciDeK91wJ8bNT7hXrXM7Sbbbvt1o3u3/7f4N9c9gM2q7QQE2D
+         zaO/qAEIB+inw4w+dhV2oYeEStc8mIHnNr+7Z9cXWGfjQRb8NDmOjCtnDRghEjJ1I7xU
+         qgbw==
+X-Forwarded-Encrypted: i=1; AL+hErGLsnkyY8EzdMshZRRF/MBzrUJtshezU5RNheaHqVXnS3lahdLarZ3JRiNPvjEqsw+g3jduJuK9Qs19h2Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQ+K4+DPGuguWrVJEm8hjoxRRQ4arZmMEvJQFPSSPSTJvkH+1+
+	Zhw1AG9hpcqyBXgpTQIJzJH+L5pHnGcFQIh3+lC6P9ZaHdxmrRlT1n4btgDXNcb8AUv5V85UmKS
+	3qoHC5I/nU0RUD5djm7+wi1fUjiN45hs=
+X-Gm-Gg: AZFdTZfsHulZlresk+ADOzg5F+mIjLUPdqJ8NZaw80LXDPDZmY3nH7uYdIAPx3qctM1
+	XGuvHRXBDhx7bW2inJL92qyRYr/ml64Q9L8WDlPZ668nNZBIGceTImKwt50skcVZdrm8261pCgy
+	1DwKePE+/xmPTvtNQdwjGR7tK23r8gD7Sv2sByOloSsfZOfHSjt7JUXTNfydTc7tlHidqlckqXY
+	lN5hjLJjXILKvQvksBCQA4jDftvgVSY1S+gVVBCjlQy2G7cMaMDw/jGgvWTXG1tBhtXSKs28H5j
+	chlL6+uekRCusFi3+BLGg77J/HrHaJXJx1hwuegNcsUXwl8QPxwrnEe4bwb8/PY3tnxS2AiCsuw
+	za+pqkqTdH9YQE07K/+OQJf+4Z6YpbU1tCKIUBONTYxFpfAHNLA4ZY/NN
+X-Received: by 2002:a05:6820:5711:10b0:715:21d1:b81 with SMTP id
+ 006d021491bc7-73ac85476c4mr11736938eaf.80.1798516010464; Mon, 28 Dec 2026
+ 19:46:50 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 28 Dec 2026 22:46:47 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,62 +105,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228-gadgetfs-ep0-v13-0-f8b718b57bc1@gmail.com>
+In-Reply-To: <31d99bd2-4d22-4de4-b799-d218025a77c2@kernel.org>
+References: <20261226-mfd-exynos-lpass-exynos7420-v2-0-88eb74fe39b1@gmail.com>
+ <20261226-mfd-exynos-lpass-exynos7420-v2-1-88eb74fe39b1@gmail.com>
+ <20261228-deft-neon-cuscus-84ef8c@quoll> <31d99bd2-4d22-4de4-b799-d218025a77c2@kernel.org>
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Date: Mon, 28 Dec 2026 22:46:47 -0500
+X-Gm-Features: Aa3M54pyi9Q_50Gf2upS_IHq7WU9EAKoXHWSIvWXOl_AtxVaxSvtcyvee9YrL6Y
+Message-ID: <CANiBRxc_UueC=EJP=eQG9c34b_+93MeO8+PVKJJoAhVvjZDvfA@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] dt-bindings: mfd: samsung,exynos5433-lpass:
+ Describe Exynos7420
+To: krzk@kernel.org
+Cc: peter.griffin@linaro.org, s.nawrocki@samsung.com, conor+dt@kernel.org, 
+	robh@kernel.org, lee@kernel.org, krzk+dt@kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	alim.akhtar@samsung.com, linux-samsung-soc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 28, 2026 at 08:32:53PM +0900, Jing Lin via B4 Relay wrote:
-> This series fixes the ep0 request lifetime on unbind, setup_abort state
-> races, lost completed control-OUT transfers and control-IN copy races,
-> event counter underflow, and the const cast in gadgetfs_setup().
-> 
-> 1/5 tracks active ep0 requests with separate dev->req (data stages) and
->     dev->status_req (0-length transfers), removes dynamic ep0 request
->     buffer allocation and clean_req(), unlocks dev->lock around
->     usb_ep_set_halt() (guarding UDCs without ep0 set_halt), protects
->     dev->gadget_registered under dev->lock, and dequeues and waits (with
->     a 1-second timeout) before freeing ep0 requests in gadgetfs_unbind().
+Hi Krzysztof,
 
-This patch is getting more and more complicated.  Not to mention that 
-it's ridiculous to track 0-length ep0 requests specially just because 
-some UDC drivers are deficient.
+Sorry about the confusing wording in my previous replies. I didn't
+review some of the AI-assisted text carefully enough before sending
+it.
 
-I think this entire series should be put on hold for the time being, and 
-you should devote your efforts to fixing the following problems in the 
-UDC drivers and the gadget core.
+I've gone back to the stock G9209 kernel and DTBs. You're right that
+the missing gate in the downstream clock driver doesn't tell us
+whether SFR0 has its own clock.
 
-First, all UDC drivers should call the completion handlers for all ep0 
-requests, with no exceptions.  Without this guarantee, it is completely 
-impossible for gadget drivers to obey the restriction in the kerneldoc 
-for usb_ep_free_request() that the request must not be queued.  (If the 
-requests's length is 0 then it's not really necessary for the request to 
-be complete when the completion handler runs, so long as the UDC driver 
-won't try to access the request structure any more -- but it would be 
-nice to wait until the transfer is complete.)
+I could identify the DMAC and SRAMC gates, but not the SFR0 clock. I
+also found that the downstream driver enables DMAC before all three
+resets (MEM, I2S and DMA), not just the DMA reset as described in v2.
 
-Another thing is that some UDC drivers may not implement the 
-->set_halt() callback.  This is also unacceptable; all gadgets must be 
-able to halt endpoints (ep0 at least). That's a requirement of the USB 
-spec.
+Does anyone have an Exynos7420 TRM or a CMU_AUD/LPASS clock diagram
+they can share? In particular, I'd like to find out which clock feeds
+SFR0 and whether the LPASS reset logic itself needs the DMAC clock or
+only the PL330 does.
 
-One more thing: all UDC drivers should allow ep0 requests to be 
-cancelled.  This may be less feasible than the other changes, so I would 
-not give it as high a priority as them.
+I'll hold off on v3 until I can clarify these points.
 
-Finally, we need to fix the race in the gadget API between queuing a 
-delayed response to a SETUP packet and the SETUP being superseded by a 
-newer one.  I have worked up an initial approach for how to do this, 
-with implementations for dummy_hcd.c and inode.c.  Ultimately this 
-approach will have to be implemented in every UDC driver and every 
-gadget and function driver.  To a large extent this should be doable by 
-an LLM, although the composite driver will prove more difficult -- it 
-has many of the same races as gadgetfs and some others of its own, since 
-it doesn't protect all of its key activities with a lock.
+Thanks,
+Jiang Tianyou
 
-I will post the new approach in a separate email message (starting a new 
-thread).
-
-Once all these changes are in place, the patches in your series should 
-become much simpler.
-
-Alan Stern
+On Mon, 28 Dec 2026 08:40:35 +0100, Krzysztof Kozlowski <krzk@kernel.org> wrote:
+> On 28/12/2026 08:36, Krzysztof Kozlowski wrote:
+> > On Sat, Dec 26, 2026 at 11:49:52AM +0000, Jiang Tianyou wrote:
+> >> Add samsung,exynos7420-lpass alongside samsung,exynos5433-lpass.
+> >> Exynos7420 (hardware VERSION register 0x00370100 observed on silicon;
+> >> Samsung's universal7420 driver maps the compatible to LPASS_VER_370210
+> >> without reading a version register) retains both the LPASS TOP
+> >> (0x11400000) and LPASS-s (0x11500000) register ranges, matching
+> >> exynos7420.dtsi and sound/soc/samsung/lpass.c.
+> >>
+> >> Keep the existing Exynos5433 sfr0_ctrl clock and example untouched.
+> >
+> > I do not see how you kept sfr0_ctrl untouched. Or what is this even
+> > about. Your new device does not have sfr0_ctrl, so are you speaking
+> > about existing device? But how could you even touch existing binding?
+> >
+> > Sorry, this does not go to the right direction and LLM gives you all the
+> > time wrong hints.
+> >
+> >> Unlike Exynos5433's CLK_PCLK_SFR0_CTRL, Exynos7420 CMU_AUD does not
+> >> register a pclk_sfr0 gate (drivers/clk/samsung/clk-exynos7420.c:80,
+> >> 3320-3332 declares the enum entry without a gate). For Exynos7420,
+> >
+> > Drivers are irrelevant. You describe here hardware.
+> >
+> >> describe the sramc clock and the reset-only dmac clock (briefly
+> >> enabled around the DMA software reset pulse so ADMA can clock-gate
+> >> independently afterward) and provide a full example with power-domains
+> >> and child nodes. The example uses literal clock IDs corresponding to
+> >> ACLK_ADMA (5), ACLK_SRAMC (8), PCLK_I2S (3), SCLK_I2S (1),
+> >> PCLK_UART (6) and SCLK_UART (7) from the Exynos7 clock series so it
+> >> validates standalone.
+> >
+> > I understand nothing from entire commit msg.
+>
+> And to be clear: whatever you claim here that Exynos7420 does not have
+> SFR0 is not true. It has. Its address space is almost the same as
+> Exynos5433, so SFR exists and it has the same or almost the same
+> register layout as Exynos5433. Exynos7420 comes additionally with two
+> watchdogs, sysreg and VIC.
+>
+> Best regards,
+> Krzysztof
