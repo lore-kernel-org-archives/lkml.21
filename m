@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561102;
-	b=RQyByFsV3Skb9y8rBLZ2uJlBrczzUXLXmbttiZUTSn3jsnSy1etZVFo4Uxr6lTqEqlzH
-	 +JHFi5pEWCzEXnnLvfz1yGIq8761P7mWM7bFU8p506p8jTCwv/C9OrMxyQstpKIQaA1Sf
-	 F8OhXfVJvvORAu9J9rYogq4+LUjjQha5K7j79OMTwgbRV12dl6bszqufymJsyg6mC0X+G
-	 /A6SGyxFI7D/SN1DwBgXHzxAmwePVaVvHk/rrvDdW8yXD4N/FQ5+Ip9o1uVULgY/1/8fR
-	 W9xVY9uFLB/ES6lEUSybQ/OM3jFpG6punSa6UJouQc+4sLFL2yRDxWudP82PEocV+ng==
+	t=1798561104;
+	b=emorWFXetAn0jVhzk1rn9zvDCPUq7mpxNF8+XXfw8sSIg7447bL5hnvJv86jnqx8ZhHC
+	 HJdZcRbe4OhFj+V9MBp72nOlfgRn99KlfeRAnvE5rJwZV6E8xdx8OfaLBXp1pH1ICGMug
+	 7rDpeL12qRw62Zsf76Tmjaq2NuXlG6KnPX+02iwwI/CV7O8XH/2aNsAGndwRN+CNVj/Z4
+	 3/d4ZO0sTKVGXjMcQOQlbw8qYID21P/DHlA/GedTEW9islVs9IT/1+W6aD8g4yDfT1vGv
+	 CkKTKtdYnf0ohuMgoiCbycXvQYMI2xVys+reSeWmT9wSoyNLRfhzO/V5kHP3smUnW8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561104;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=X3WB2i2krOyvhunBF7W1RUJ8tznxhIFzD3brHbnEvnU=;
-	b=R3/EWZbmgRZpIvHNPYfzci1/BnGdruLEKpmFKO4QtJc86eUhlrnnvuY7Uu20GWFE8fgU
-	 zFfYffLNWnMXTHUGmjQzcIOl/Zkz+sRdbfyvx8TNw+76Z8zHJkO62zhT3USkmZ732CEFo
-	 +9PD9yAhrkAY/SUsow2kPIoiwqDdtX4vuhGJw+WsojUw4fC9WCWGvOIYd3b0USP5y7qc6
-	 DhZoz58XuG7kyynrvV38zH8MPyd+9vprXP/zRRYrVGWNQ1dWnonPE8TJteSDxqrEd4fGS
-	 vvB2hjjk1Wm7eCpY0m7w0/L200Lwx0Yd02uj7ZeSGmfZGWzmdfb8iylynjL4jWfD1aA==
+	bh=Yh7n6wdFgE3qbWhf26ruUowfGdJT5jhCZcbo/W4bYBQ=;
+	b=ILwPhlFcEPB7BYogdv5AcHXeAbcBdyYn45F8uRxkFRuvYSwyl1Snmp/2w283T16hp2VX
+	 oBwviyBpJCmc7t8YU0XLdWb5pdPGNOlm/VnGPkcW7HfG0SHu0KytfeL7K/lmzaN4QrErU
+	 tgfl2YlUxXPEGo4oeHISkKw7GsqQonjY46p3HxqlXSeLtK/hlOd3s+4g6WG7DbkV1dhuS
+	 LMVz3nRk0OqtfP4BDoJ34NGCabCVZ/2ddpRoLkZfRjAD78l9TPsOw5xDUZdRvlaapaT9I
+	 JYlo+JOHtW/KHgIOvK8yWxxnrVcx7PqF0izdH2qG7UqC0ONEntbo5S8uq6GawOtM7+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amarulasolutions.com;
 	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=IwL6vwCm;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=iT8Zx3Nv;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A275F606A687
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:18:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A275F606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC4D606A68E
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:18:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AC4D606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=IwL6vwCm
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4eff4679153so5441053f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:18:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=iT8Zx3Nv
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so39460155e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:18:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1798561100; x=1799165900; darn=vger.kernel.org;
+        d=amarulasolutions.com; s=google; t=1798561102; x=1799165902; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=X3WB2i2krOyvhunBF7W1RUJ8tznxhIFzD3brHbnEvnU=;
-        b=IwL6vwCmjzLqbPDfuM16+d1fSsMkTx9kb3Y5TLYEGEnl1ykiu1RuZtV3UMR32eBqdU
-         iz9A/5EeGsUgmsiIFK3KSsO65QxS7qfsgzHfmj3QpCkBJP+CEA88OCOkqtIVKQ4NxQ1K
-         WUgMbALEdTHtAYCldka+TKJAMM22zvxuWKTZE=
+        bh=Yh7n6wdFgE3qbWhf26ruUowfGdJT5jhCZcbo/W4bYBQ=;
+        b=iT8Zx3Nv04ZUdtRXHdnhfsdsM/cxugRfMFXJEvd5LdaExr3yTXc2Mucfb9OBIfHJvZ
+         0HrXSlJl4U/tfZyCdZuBvQxWqOjT0ks+yKt9UqzY+MKFAWZaEhcjNSrzY47wvNqYQlxG
+         GNKTEg8Bnvqg8txmj6o6L0/yt7eH99k1uPCjU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798561100; x=1799165900;
+        d=1e100.net; s=20260707; t=1798561102; x=1799165902;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X3WB2i2krOyvhunBF7W1RUJ8tznxhIFzD3brHbnEvnU=;
-        b=0+cBgQVA2EesN3WwWVUI7GOXagAAmoAwJXpEvNPoHqIy95dfiDUaVKWEY5QSeOpKmr
-         HuMhf8TzSSmATmlWZki9XgidEaTNQs7n5RCLgKhbqMx01qk/qO1l5yUUWAxg1lgX7pRn
-         ajZ5ZA3C1pclS9NHZ5OHoq0FdjlY3HsufRWC8f/LeJOdqHCjeE5fsvCQ0LAmSB83etAS
-         HzD4eiR4wjkFzGV98QckJU5RmM3RqdWkjGtVwCGdwGLfY+HQhZ70jHJk3222CjSg3syq
-         rtjdMJB+YiN9x7I/F/nC4oaO2rgOaFBQKgxcUOy0Z0EAhzzocfyJA0i2rbNxuaNSVQCO
-         NSYw==
-X-Forwarded-Encrypted: i=1; AL+hErFW5nLY/e58DeldVlekVXXRi+mcDWv91pjh3hFmp+BqXtnyJx4tlIz9utn5OyWrF6W1IPX9zvwZ5ouHX6Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqLD87xVnqhUnmF6j1k+N5twGaPwdVH9Yri/ywO7tzXHXS1VHY
-	2RC3Ttsa62AIgUn0sccECF7MZfVuH3Vh59clTQEn3HgA8GAT8NgKW4rddYsocJj8vIk=
-X-Gm-Gg: AZFdTZdO46wJl1QVHEsSIvAdnsymls7WKXClnxwW2lDzId+py751XR17qj9Wt+K9Ij2
-	rlXoc2hXuLMuh5BZR5DRVS5JRvUEvYHQ6YnX/3DSJE3Ew0FUSAwVbcmDgFSUYfJ27pW9oCBd0m9
-	GuB0H12YCrRZ2NaQQqlKtgrIH4SB+UGznT60vnFZmJf9f35gE1ho7ZZ4PsZcCyqoTzOW7TG2tnq
-	hBtn2vfkhu48Q+PWPdQwWKVlb2TN5rydWMhKC/u0gHhL+lzCktAVsNucvPtEyTwODq8GUBj+w5X
-	9Ljwgiwnn6ev4f8XOzQ2/GLnoIwfYvhfpnJdJQhCV2w/sKhEpUul8kSLg47Vvyvuf+j18ufjiMl
-	vSRv88YpUWIMJleT6XEJ95K6A1zXhhXLV0FlQyzbHr5/t8QHbychS7HTP8hNeR8VkeFj3sFkblh
-	3mqRnTmZGOP7W6otI4wKIY0P1YtgqB3jeYyUEQ0F1jCJ2TDsLbqMXnRSiAouHdNjLMRLzQiSAHl
-	zPNeE5xCRjgz9rd7SSF1jF4gFqTI4yGDeWEHWTm2VxgeIo9wkvNxLVFn29/oaNHJPWDWkVM/Dog
-	WmOiMfidFqreZSoCCXLeMfp7b+CCxpeqKX93Jrn23JztvvcjMM+tBxZCLjk4dq8RAZjh/22eOZ4
-	tDkxaAivGT0Iu1nYgdnWqMSzlsB3SiOTRNG4CSBPKKvC3UthKHQVuYChRD8EuEQsx5k5+D1xZwK
-	Re08kwzPJ7zS0b1W3FqzPiKGYHNug16gDt3TX72yoHQVrncX74e4Lf4oYVcHR0c/ZP5Q==
-X-Received: by 2002:a05:600c:3b05:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bdcf8bd559mr398406585e9.6.1798561099984;
-        Tue, 29 Dec 2026 08:18:19 -0800 (PST)
+        bh=Yh7n6wdFgE3qbWhf26ruUowfGdJT5jhCZcbo/W4bYBQ=;
+        b=jobT6hOY5yKiAxdXW/6hnIWfpe6wl5Q8osGzHoNpdBvCqS4P46AEmYHq6pNrfVI/GJ
+         AYi3ChUb+mSc5nbOGODeoXjosTfp06FU7yldzTNy2OoYdq7XkbD86/f31F2GdOPcc4yk
+         GskId6xZL6ieSXvKl1+nw9j9zZ8sXP+j7VhQzvig6rQLd4tt3HRx19F1p9im3k7hHTEi
+         TzIPNvreZwvllSk7FuExpEHLpGej7kDuuzpiY/JTAnUhVBasTmhEDhpx4SYWDLXCcUJv
+         HCYyUOr+z3OrtYydql50Et/rD/wiVufkKIe2zrSoaS1C8bsWw8MQoiNgZCEWt/za0thE
+         rKlQ==
+X-Forwarded-Encrypted: i=1; AL+hErFNmKjdlQ5H5o8m8tWNtF59ngIJOk7LCx8cIHPgdw/T9vobezU1zq+gUAmLa48y0Kq5FpvTcx3+HxY8deY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEarEIpBxIFUEOLUPeM2vgsfGnxePScJZxoBfH5ZyJvMaup5XnI
+	zyIvz+zzi9bkXSmeBwAfEREKI7N2YCzsaAfNjM4y+DboCuEtL20EO6RWAgJYpYmOW8g=
+X-Gm-Gg: AZFdTZeXxV6msA1MQPWWcsxE87QOPRK9426z0P0hjLIZqR570XZ939veOVwdQ3ejFSY
+	baQOOrmsbz7qtf/MVpC0drmqyiN91t3a+CMut0kuFvPHL+Te3imM2O5ksej/pEi0l79BxGl4uGX
+	Ptz54whAyKmH0OE1tnl5lPLIfJNaa39PHwuPI+9hlWqZUmaGLTjG5zHzRWkEPmC73PFD2X0Ro6H
+	9I2lBg0MryxdlJUPaNvhOiGEhR+/q5mC6nx1U2HY0Ftm1ozEYtRFRhbHpEAUiRPSa/xhBxvLZ0C
+	S7NX/rLzCYddLeP9G/1CQE6qjy1M85bG3939fEnrQadXBkBwTgZz8oTzmy+sALmsJFcAP602EkS
+	aVyl5RuuxsjYdVxgsmS+OxIA404YANExZjbee0fcuVfttd/FmNpcT4JHqW7ZSsMYNqUTdy04oDJ
+	XbZMMn9LfVHZtr/3Dlsp1MN803pnlyqHo2gFO2XOplVXrtwPgCYC8U/UJgHAR+C84i2dWKAXeoP
+	YGDhS0hg15YONfyEWo24JqJuoahZ4peoPi19U9WtfhSmf2VGUzKvyRZRRT4ekgTFXYvmbh79bnY
+	hV/N41360VifIzDvMcZm7HLenUXKwJpievQWv1i5Y03qQJlgJWiN5WQmvbVlT2d0Ay3IofghOST
+	C8bqS8NNFmiFNr+9nuq+X5YC75B/ptNxoO9hdmi1jh9d1Od6pFHjtl8mBzpMx0IeEZPYLQkdmAd
+	g9rj6BLNOguiOBkoLezr9wLqramEGHWWwRw9TqTNVzWMyx
+X-Received: by 2002:a05:600c:8b74:b0:4bd:c248:797a with SMTP id 5b1f17b1804b1-4bdcf88f629mr368674325e9.5.1798561101905;
+        Tue, 29 Dec 2026 08:18:21 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-20-99-72.retail.telecomitalia.it. [79.20.99.72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm651180005e9.1.2026.12.29.08.18.18
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm651180005e9.1.2026.12.29.08.18.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 08:18:19 -0800 (PST)
+        Tue, 29 Dec 2026 08:18:21 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: Maxime Ripard <mripard@kernel.org>
 Cc: michael@amarulasolutions.com,
@@ -84,23 +84,25 @@ Cc: michael@amarulasolutions.com,
 	=?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>,
 	simon.holesch@bshg.com,
 	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
 	David Airlie <airlied@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
+	Inki Dae <inki.dae@samsung.com>,
+	Jagan Teki <jagan@amarulasolutions.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
 	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Marek Vasut <marex@denx.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
 	Simona Vetter <simona@ffwll.ch>,
-	Stefan Agner <stefan@agner.ch>,
 	Thomas Zimmermann <tzimmermann@suse.de>,
 	dri-devel@lists.freedesktop.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v4 4/6] drm/mxsfb: Implement hw state readout
-Date: Tue, 29 Dec 2026 17:18:00 +0100
-Message-ID: <20261229161806.384921-5-dario.binacchi@amarulasolutions.com>
+Subject: [RFC PATCH v4 5/6] drm/bridge: samsung-dsim: Implement hw state readout
+Date: Tue, 29 Dec 2026 17:18:01 +0100
+Message-ID: <20261229161806.384921-6-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261229161806.384921-1-dario.binacchi@amarulasolutions.com>
 References: <20261229161806.384921-1-dario.binacchi@amarulasolutions.com>
@@ -115,523 +117,213 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Read out the state of the CRTC and of the planes from the hardware,
-so that the first modeset can be skipped when the bootloader has
-already set up the display.
+Read out the state of the bridge from the hardware, so that a video
+stream left running by the bootloader is taken over without
+initializing the bridge again.
 
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 
 ---
 
-Changes in v4:
-- Use drm_atomic_helper_sro_find_refresh_rate(), renamed in v11 of the
-  state readout series
-
-Changes in v3:
-- Reword the comment on the rate of the clock
-- Drop the rounding of the mode clock
+(no changes since v2)
 
 Changes in v2:
-- Set the atomic_sro_install_state hook of the mode config helpers
-- Use drm_atomic_helper_sro_find_refresh_from_clk() for the mode
-  clock
-- Use drm_atomic_helper_sro_create_gem_dma_object() for the
-  framebuffer read out
-- Use drm_atomic_helper_plane_compare_state()
+- Update the atomic_sro_install_state hook to its new prototype
+- Save the mode read out from the hardware, as no mode_set is run and
+  the PLL is configured from it when the bridge is enabled again
 
- drivers/gpu/drm/mxsfb/mxsfb_drv.c  |   4 +
- drivers/gpu/drm/mxsfb/mxsfb_kms.c  | 335 ++++++++++++++++++++++++++++-
- drivers/gpu/drm/mxsfb/mxsfb_regs.h |   3 +
- 3 files changed, 338 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/bridge/samsung-dsim.c | 130 +++++++++++++++++++++++---
+ 1 file changed, 117 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/gpu/drm/mxsfb/mxsfb_drv.c b/drivers/gpu/drm/mxsfb/mxsfb_drv.c
-index f0d4739f860f..0225b8823c11 100644
---- a/drivers/gpu/drm/mxsfb/mxsfb_drv.c
-+++ b/drivers/gpu/drm/mxsfb/mxsfb_drv.c
-@@ -22,6 +22,7 @@
+diff --git a/drivers/gpu/drm/bridge/samsung-dsim.c b/drivers/gpu/drm/bridge/samsung-dsim.c
+index 480e568dd2c9..9b950e2e779d 100644
+--- a/drivers/gpu/drm/bridge/samsung-dsim.c
++++ b/drivers/gpu/drm/bridge/samsung-dsim.c
+@@ -20,11 +20,15 @@
+ #include <linux/of.h>
+ #include <linux/phy/phy.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_runtime.h>
+ #include <linux/units.h>
  
- #include <drm/clients/drm_client_setup.h>
- #include <drm/drm_atomic_helper.h>
-+#include <drm/drm_atomic_state_readout_helper.h>
- #include <drm/drm_bridge.h>
- #include <drm/drm_bridge_connector.h>
- #include <drm/drm_connector.h>
-@@ -112,10 +113,13 @@ static const struct drm_mode_config_funcs mxsfb_mode_config_funcs = {
- 	.atomic_check		= drm_atomic_helper_check,
- 	.atomic_commit		= drm_atomic_helper_commit,
- 	.hw_reset		= drm_mode_config_helper_hw_reset,
-+	.atomic_sro_readout_state = drm_atomic_helper_sro_readout_state,
- };
+ #include <video/mipi_display.h>
  
- static const struct drm_mode_config_helper_funcs mxsfb_mode_config_helpers = {
- 	.atomic_commit_tail = drm_atomic_helper_commit_tail_rpm,
-+	.atomic_sro_build_state = drm_atomic_helper_sro_build_state,
-+	.atomic_sro_install_state = drm_atomic_helper_sro_install_state,
- };
- 
- static int mxsfb_attach_bridge(struct mxsfb_drm_private *mxsfb)
-diff --git a/drivers/gpu/drm/mxsfb/mxsfb_kms.c b/drivers/gpu/drm/mxsfb/mxsfb_kms.c
-index 96cd80c6e76c..0c7881cc9a33 100644
---- a/drivers/gpu/drm/mxsfb/mxsfb_kms.c
-+++ b/drivers/gpu/drm/mxsfb/mxsfb_kms.c
-@@ -13,10 +13,14 @@
- #include <linux/iopoll.h>
- #include <linux/media-bus-format.h>
- #include <linux/pm_runtime.h>
-+#include <linux/slab.h>
- #include <linux/spinlock.h>
- 
- #include <drm/drm_atomic.h>
- #include <drm/drm_atomic_helper.h>
+ #include <drm/bridge/samsung-dsim.h>
 +#include <drm/drm_atomic_state_readout.h>
 +#include <drm/drm_atomic_state_readout_helper.h>
-+#include <drm/drm_atomic_uapi.h>
- #include <drm/drm_bridge.h>
- #include <drm/drm_crtc.h>
- #include <drm/drm_encoder.h>
-@@ -25,6 +29,7 @@
- #include <drm/drm_framebuffer.h>
- #include <drm/drm_gem_atomic_helper.h>
- #include <drm/drm_gem_dma_helper.h>
-+#include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_plane.h>
++#include <drm/drm_connector.h>
  #include <drm/drm_print.h>
- #include <drm/drm_vblank.h>
-@@ -47,6 +52,13 @@ static void mxsfb_hw_put(struct mxsfb_drm_private *mxsfb)
- 	pm_runtime_put_sync(mxsfb->drm->dev);
+ 
+ /* returns true iff both arguments logically differs */
+@@ -1562,6 +1566,17 @@ static int samsung_dsim_transfer(struct samsung_dsim *dsi,
+ 	return xfer->result;
  }
  
-+/* The overlay plane starts 64 bytes within the framebuffer */
-+#define MXSFB_AS_BUF_OFFSET	64
-+
-+static const struct drm_framebuffer_funcs mxsfb_readout_fb_funcs = {
-+	.destroy = drm_gem_fb_destroy,
-+};
-+
- /* -----------------------------------------------------------------------------
-  * CRTC
-  */
-@@ -463,6 +475,121 @@ static void mxsfb_crtc_hw_reset(struct drm_crtc *crtc)
- 	mxsfb_hw_put(mxsfb);
- }
- 
-+static bool mxsfb_is_running(struct mxsfb_drm_private *mxsfb)
++static void samsung_dsim_unmask_irqs(struct samsung_dsim *dsi)
 +{
-+	u32 mask = CTRL_RUN | CTRL_DOTCLK_MODE;
++	unsigned long mask = ~(DSIM_INT_RX_DONE |
++			       DSIM_INT_SFR_FIFO_EMPTY |
++			       DSIM_INT_SFR_HDR_FIFO_EMPTY |
++			       DSIM_INT_RX_ECC_ERR |
++			       DSIM_INT_SW_RST_RELEASE);
 +
-+	/* A controller being stopped keeps running until the end of frame */
-+	return (readl(mxsfb->base + LCDC_CTRL) & mask) == mask;
++	samsung_dsim_write(dsi, DSIM_INTMSK_REG, mask);
 +}
 +
-+static int mxsfb_readout_mode(struct mxsfb_drm_private *mxsfb,
-+			      struct drm_display_mode *mode)
-+{
-+	const struct mxsfb_devdata *devdata = mxsfb->devdata;
-+	u32 ctrl, vdctrl0, vdctrl2, vdctrl3, reg;
-+	unsigned long pixel_clock;
-+	u16 hsync_len, vsync_len;
-+
-+	ctrl = readl(mxsfb->base + LCDC_CTRL);
-+	if (!(ctrl & CTRL_DOTCLK_MODE) || !(ctrl & CTRL_MASTER))
-+		return -EINVAL;
-+
-+	vdctrl0 = readl(mxsfb->base + LCDC_VDCTRL0);
-+	if (!(vdctrl0 & VDCTRL0_ENABLE_PRESENT) ||
-+	    !(vdctrl0 & VDCTRL0_VSYNC_PERIOD_UNIT) ||
-+	    !(vdctrl0 & VDCTRL0_VSYNC_PULSE_WIDTH_UNIT))
-+		return -EINVAL;
-+
-+	reg = readl(mxsfb->base + devdata->transfer_count);
-+	mode->hdisplay = TRANSFER_COUNT_GET_HCOUNT(reg);
-+	mode->vdisplay = TRANSFER_COUNT_GET_VCOUNT(reg);
-+
-+	mode->vtotal = readl(mxsfb->base + LCDC_VDCTRL1);
-+
-+	vdctrl2 = readl(mxsfb->base + LCDC_VDCTRL2);
-+	mode->htotal = VDCTRL2_GET_HSYNC_PERIOD(vdctrl2);
-+	hsync_len = (vdctrl2 >> devdata->hs_wdth_shift) & devdata->hs_wdth_mask;
-+	vsync_len = VDCTRL0_GET_VSYNC_PULSE_WIDTH(vdctrl0);
-+
-+	vdctrl3 = readl(mxsfb->base + LCDC_VDCTRL3);
-+	mode->hsync_start = mode->htotal - GET_HOR_WAIT_CNT(vdctrl3);
-+	mode->hsync_end = mode->hsync_start + hsync_len;
-+	mode->vsync_start = mode->vtotal - GET_VERT_WAIT_CNT(vdctrl3);
-+	mode->vsync_end = mode->vsync_start + vsync_len;
-+
-+	if (!mode->hdisplay || !mode->vdisplay ||
-+	    mode->hsync_start < mode->hdisplay ||
-+	    mode->vsync_start < mode->vdisplay)
-+		return -EINVAL;
-+
-+	/* The rate of the clock may differ from the pixel clock of the mode */
-+	if (!drm_atomic_helper_sro_find_refresh_rate(mxsfb->drm, mxsfb->clk,
-+						     mode->htotal, mode->vtotal,
-+						     &pixel_clock))
-+		return -EINVAL;
-+
-+	mode->clock = pixel_clock / 1000;
-+
-+	/* An active low sync signal can't be told from an unspecified one */
-+	if (vdctrl0 & VDCTRL0_HSYNC_ACT_HIGH)
-+		mode->flags |= DRM_MODE_FLAG_PHSYNC;
-+	if (vdctrl0 & VDCTRL0_VSYNC_ACT_HIGH)
-+		mode->flags |= DRM_MODE_FLAG_PVSYNC;
-+
-+	mode->type |= DRM_MODE_TYPE_DRIVER;
-+	drm_mode_set_name(mode);
-+	drm_mode_set_crtcinfo(mode, 0);
-+
-+	return 0;
-+}
-+
-+static int mxsfb_crtc_readout_state(struct drm_crtc *crtc,
-+				    struct drm_atomic_sro_state *state,
-+				    struct drm_crtc_state *crtc_state)
-+{
-+	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(crtc->dev);
-+	struct drm_display_mode mode = {};
-+	int ret = 0;
-+
-+	mxsfb_hw_get(mxsfb);
-+
-+	if (!mxsfb_is_running(mxsfb))
-+		goto out;
-+
-+	ret = mxsfb_readout_mode(mxsfb, &mode);
-+	if (ret)
-+		goto out;
-+
-+	ret = drm_atomic_set_mode_for_crtc(crtc_state, &mode);
-+	if (ret)
-+		goto out;
-+
-+	drm_mode_copy(&crtc_state->adjusted_mode, &mode);
-+	crtc_state->active = true;
-+
-+out:
-+	mxsfb_hw_put(mxsfb);
-+	return ret;
-+}
-+
-+static void mxsfb_crtc_install_state(struct drm_crtc *crtc,
-+				     struct drm_crtc_state *crtc_state)
-+{
-+	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(crtc->dev);
-+
-+	if (!crtc_state->active)
-+		return;
-+
-+	/* Take the references mxsfb_crtc_atomic_enable() would have taken */
-+	mxsfb_hw_get(mxsfb);
-+	if (mxsfb->clk_disp_axi)
-+		clk_prepare_enable(mxsfb->clk_disp_axi);
-+	clk_prepare_enable(mxsfb->clk);
-+
-+	drm_crtc_vblank_on(crtc);
-+}
-+
- static int mxsfb_crtc_enable_vblank(struct drm_crtc *crtc)
+ static irqreturn_t samsung_dsim_irq(int irq, void *dev_id)
  {
- 	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(crtc->dev);
-@@ -535,6 +662,9 @@ static const struct drm_crtc_funcs mxsfb_crtc_funcs = {
- 	.atomic_destroy_state = drm_atomic_helper_crtc_destroy_state,
- 	.enable_vblank = mxsfb_crtc_enable_vblank,
- 	.disable_vblank = mxsfb_crtc_disable_vblank,
-+	.atomic_sro_readout_state = mxsfb_crtc_readout_state,
-+	.atomic_sro_install_state = mxsfb_crtc_install_state,
-+	.atomic_sro_compare_state = drm_atomic_helper_crtc_compare_state,
- };
+ 	struct samsung_dsim *dsi = dev_id;
+@@ -1578,12 +1593,7 @@ static irqreturn_t samsung_dsim_irq(int irq, void *dev_id)
+ 	samsung_dsim_write(dsi, DSIM_INTSRC_REG, status);
  
- static const struct drm_crtc_funcs mxsfb_crtc_with_crc_funcs = {
-@@ -546,6 +676,9 @@ static const struct drm_crtc_funcs mxsfb_crtc_with_crc_funcs = {
- 	.atomic_destroy_state = drm_atomic_helper_crtc_destroy_state,
- 	.enable_vblank = mxsfb_crtc_enable_vblank,
- 	.disable_vblank = mxsfb_crtc_disable_vblank,
-+	.atomic_sro_readout_state = mxsfb_crtc_readout_state,
-+	.atomic_sro_install_state = mxsfb_crtc_install_state,
-+	.atomic_sro_compare_state = drm_atomic_helper_crtc_compare_state,
- 	.set_crc_source = mxsfb_crtc_set_crc_source,
- 	.verify_crc_source = mxsfb_crtc_verify_crc_source,
- };
-@@ -554,8 +687,17 @@ static const struct drm_crtc_funcs mxsfb_crtc_with_crc_funcs = {
-  * Encoder
-  */
- 
-+static struct drm_crtc *
-+mxsfb_encoder_get_current_crtc(struct drm_encoder *encoder)
-+{
-+	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(encoder->dev);
-+
-+	return &mxsfb->crtc;
-+}
-+
- static const struct drm_encoder_funcs mxsfb_encoder_funcs = {
- 	.destroy = drm_encoder_cleanup,
-+	.atomic_sro_get_current_crtc = mxsfb_encoder_get_current_crtc,
- };
- 
- /* -----------------------------------------------------------------------------
-@@ -615,7 +757,7 @@ static void mxsfb_plane_overlay_atomic_update(struct drm_plane *plane,
- 	 * is understood, live with the 16 initial invalid pixels on the first
- 	 * line and start 64 bytes within the framebuffer.
- 	 */
--	dma_addr += 64;
-+	dma_addr += MXSFB_AS_BUF_OFFSET;
- 
- 	writel(dma_addr, mxsfb->base + LCDC_AS_NEXT_BUF);
- 
-@@ -663,6 +805,177 @@ static void mxsfb_plane_overlay_atomic_disable(struct drm_plane *plane,
- 	writel(0, mxsfb->base + LCDC_AS_CTRL);
+ 	if (status & DSIM_INT_SW_RST_RELEASE) {
+-		unsigned long mask = ~(DSIM_INT_RX_DONE |
+-				       DSIM_INT_SFR_FIFO_EMPTY |
+-				       DSIM_INT_SFR_HDR_FIFO_EMPTY |
+-				       DSIM_INT_RX_ECC_ERR |
+-				       DSIM_INT_SW_RST_RELEASE);
+-		samsung_dsim_write(dsi, DSIM_INTMSK_REG, mask);
++		samsung_dsim_unmask_irqs(dsi);
+ 		complete(&dsi->completed);
+ 		return IRQ_HANDLED;
+ 	}
+@@ -1758,14 +1768,9 @@ samsung_dsim_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
+ 	return input_fmts;
  }
  
-+static int mxsfb_plane_readout_state(struct drm_plane *plane,
-+				     struct drm_atomic_sro_state *state,
-+				     struct drm_plane_state *plane_state,
-+				     u32 format, dma_addr_t dma_addr)
+-static int samsung_dsim_atomic_check(struct drm_bridge *bridge,
+-				     struct drm_bridge_state *bridge_state,
+-				     struct drm_crtc_state *crtc_state,
+-				     struct drm_connector_state *conn_state)
++static void samsung_dsim_fixup_mode(struct samsung_dsim *dsi,
++				    struct drm_display_mode *adjusted_mode)
+ {
+-	struct samsung_dsim *dsi = bridge_to_dsi(bridge);
+-	struct drm_display_mode *adjusted_mode = &crtc_state->adjusted_mode;
+-
+ 	/*
+ 	 * The i.MX8M Mini/Nano glue logic between LCDIF and DSIM
+ 	 * inverts HS/VS/DE sync signals polarity, therefore, while
+@@ -1808,6 +1813,16 @@ static int samsung_dsim_atomic_check(struct drm_bridge *bridge,
+ 			adjusted_mode->htotal      += remainder;
+ 		}
+ 	}
++}
++
++static int samsung_dsim_atomic_check(struct drm_bridge *bridge,
++				     struct drm_bridge_state *bridge_state,
++				     struct drm_crtc_state *crtc_state,
++				     struct drm_connector_state *conn_state)
 +{
-+	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(plane->dev);
-+	struct drm_crtc *crtc = &mxsfb->crtc;
-+	struct drm_crtc_state *crtc_state;
-+	struct drm_gem_dma_object *dma_obj;
-+	struct drm_framebuffer *fb;
-+	size_t size;
++	struct samsung_dsim *dsi = bridge_to_dsi(bridge);
++
++	samsung_dsim_fixup_mode(dsi, &crtc_state->adjusted_mode);
+ 
+ 	return 0;
+ }
+@@ -1831,6 +1846,92 @@ static int samsung_dsim_attach(struct drm_bridge *bridge,
+ 				 flags);
+ }
+ 
++static bool samsung_dsim_hw_is_running(struct samsung_dsim *dsi)
++{
++	const struct samsung_dsim_driver_data *driver_data = dsi->driver_data;
 +	u32 reg;
++
++	if (!(samsung_dsim_read(dsi, DSIM_PLLCTRL_REG) & DSIM_PLL_EN))
++		return false;
++
++	if (driver_data->has_legacy_status_reg)
++		reg = samsung_dsim_read(dsi, DSIM_STATUS_REG);
++	else
++		reg = samsung_dsim_read(dsi, DSIM_LINK_STATUS_REG);
++
++	if (!(reg & BIT(driver_data->pll_stable_bit)))
++		return false;
++
++	return samsung_dsim_read(dsi, DSIM_MDRESOL_REG) & DSIM_MAIN_STAND_BY;
++}
++
++static int samsung_dsim_readout_state(struct drm_bridge *bridge,
++				      struct drm_atomic_sro_state *state,
++				      struct drm_bridge_state *bridge_state,
++				      struct drm_crtc_state *crtc_state,
++				      struct drm_connector_state *conn_state)
++{
++	struct samsung_dsim *dsi = bridge_to_dsi(bridge);
++	struct drm_display_info *info = &conn_state->connector->display_info;
++	u32 format = MEDIA_BUS_FMT_FIXED;
++	bool running;
 +	int ret;
 +
-+	crtc_state = drm_atomic_sro_get_crtc_state(state, crtc);
-+	if (!crtc_state)
-+		return -ENODEV;
-+
-+	fb = kzalloc_obj(*fb);
-+	if (!fb)
-+		return -ENOMEM;
-+
-+	/* The planes can be neither scaled nor positioned */
-+	reg = readl(mxsfb->base + mxsfb->devdata->transfer_count);
-+
-+	fb->dev = plane->dev;
-+	fb->format = drm_format_info(format);
-+	fb->width = TRANSFER_COUNT_GET_HCOUNT(reg);
-+	fb->height = TRANSFER_COUNT_GET_VCOUNT(reg);
-+	fb->pitches[0] = fb->width * fb->format->cpp[0];
-+
-+	size = (size_t)fb->pitches[0] * fb->height;
-+	dma_obj = drm_atomic_helper_sro_create_gem_dma_object(plane->dev,
-+							      dma_addr, size);
-+	if (IS_ERR(dma_obj)) {
-+		kfree(fb);
-+		return PTR_ERR(dma_obj);
-+	}
-+
-+	fb->obj[0] = &dma_obj->base;
-+
-+	ret = drm_framebuffer_init(plane->dev, fb, &mxsfb_readout_fb_funcs);
-+	if (ret) {
-+		drm_gem_object_put(fb->obj[0]);
-+		kfree(fb);
++	ret = pm_runtime_resume_and_get(dsi->dev);
++	if (ret < 0)
 +		return ret;
-+	}
 +
-+	plane_state->fb = fb;
-+	plane_state->crtc = crtc;
-+	plane_state->visible = true;
-+	plane_state->crtc_w = fb->width;
-+	plane_state->crtc_h = fb->height;
-+	plane_state->src_w = fb->width << 16;
-+	plane_state->src_h = fb->height << 16;
-+	plane_state->src.x2 = plane_state->src_w;
-+	plane_state->src.y2 = plane_state->src_h;
-+	plane_state->dst.x2 = plane_state->crtc_w;
-+	plane_state->dst.y2 = plane_state->crtc_h;
++	running = samsung_dsim_hw_is_running(dsi);
++	pm_runtime_put(dsi->dev);
 +
-+	crtc_state->plane_mask |= drm_plane_mask(plane);
++	/* The pipeline is active but the video stream is not */
++	if (!running)
++		return -EINVAL;
++
++	/* Rebuild the bus configuration the atomic helpers negotiate */
++	if (info->num_bus_formats)
++		format = info->bus_formats[0];
++
++	bridge_state->output_bus_cfg.format = format;
++	bridge_state->output_bus_cfg.flags = info->bus_flags;
++
++	if (!samsung_dsim_pixel_output_fmt_supported(format))
++		format = MEDIA_BUS_FMT_RGB888_1X24;
++
++	bridge_state->input_bus_cfg.format = format;
++	bridge_state->input_bus_cfg.flags = info->bus_flags;
++
++	/* The mode fixups done in atomic_check can't be read back */
++	samsung_dsim_fixup_mode(dsi, &crtc_state->adjusted_mode);
 +
 +	return 0;
 +}
 +
-+static int
-+mxsfb_plane_primary_readout_state(struct drm_plane *plane,
-+				  struct drm_atomic_sro_state *state,
-+				  struct drm_plane_state *plane_state)
++static void samsung_dsim_install_state(struct drm_bridge *bridge,
++				       struct drm_bridge_state *bridge_state,
++				       struct drm_crtc_state *crtc_state,
++				       struct drm_connector_state *conn_state)
 +{
-+	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(plane->dev);
-+	u32 ctrl, ctrl1, format;
-+	dma_addr_t dma_addr;
-+	int ret = 0;
++	struct samsung_dsim *dsi = bridge_to_dsi(bridge);
 +
-+	mxsfb_hw_get(mxsfb);
++	/* No mode_set is run for a state read out from the hardware */
++	drm_mode_copy(&dsi->mode, &crtc_state->adjusted_mode);
 +
-+	if (!mxsfb_is_running(mxsfb))
-+		goto out;
-+
-+	ctrl = readl(mxsfb->base + LCDC_CTRL);
-+	ctrl1 = readl(mxsfb->base + LCDC_CTRL1);
-+
-+	switch (ctrl & CTRL_WORD_LENGTH_MASK) {
-+	case CTRL_WORD_LENGTH_16:
-+		format = DRM_FORMAT_RGB565;
-+		break;
-+	case CTRL_WORD_LENGTH_24:
-+		/* Packed pixels are not supported */
-+		if (CTRL1_GET_BYTE_PACKAGING(ctrl1) == 0x7) {
-+			format = DRM_FORMAT_XRGB8888;
-+			break;
-+		}
-+		fallthrough;
-+	default:
-+		ret = -EINVAL;
-+		goto out;
++	/* Take the reference samsung_dsim_atomic_pre_enable() would have */
++	if (pm_runtime_resume_and_get(dsi->dev) < 0) {
++		dev_err(dsi->dev, "failed to enable DSI device.\n");
++		return;
 +	}
 +
-+	dma_addr = readl(mxsfb->base + mxsfb->devdata->next_buf);
-+	ret = mxsfb_plane_readout_state(plane, state, plane_state, format,
-+					dma_addr);
++	samsung_dsim_write(dsi, DSIM_INTSRC_REG,
++			   samsung_dsim_read(dsi, DSIM_INTSRC_REG));
++	samsung_dsim_unmask_irqs(dsi);
++	samsung_dsim_enable_irq(dsi);
 +
-+out:
-+	mxsfb_hw_put(mxsfb);
-+	return ret;
++	dsi->state |= DSIM_STATE_ENABLED | DSIM_STATE_INITIALIZED |
++		      DSIM_STATE_VIDOUT_AVAILABLE;
 +}
 +
-+static int
-+mxsfb_plane_overlay_readout_state(struct drm_plane *plane,
-+				  struct drm_atomic_sro_state *state,
-+				  struct drm_plane_state *plane_state)
-+{
-+	struct mxsfb_drm_private *mxsfb = to_mxsfb_drm_private(plane->dev);
-+	dma_addr_t dma_addr;
-+	u32 ctrl, format;
-+	bool alpha;
-+	int ret = 0;
-+
-+	mxsfb_hw_get(mxsfb);
-+
-+	if (!mxsfb_is_running(mxsfb))
-+		goto out;
-+
-+	ctrl = readl(mxsfb->base + LCDC_AS_CTRL);
-+	if (!(ctrl & AS_CTRL_AS_ENABLE))
-+		goto out;
-+
-+	alpha = (ctrl & AS_CTRL_ALPHA_CTRL_MASK) == AS_CTRL_ALPHA_CTRL_EMBEDDED;
-+
-+	switch (ctrl & AS_CTRL_FORMAT_MASK) {
-+	case AS_CTRL_FORMAT_RGB444:
-+		format = DRM_FORMAT_XRGB4444;
-+		break;
-+	case AS_CTRL_FORMAT_ARGB4444:
-+		format = DRM_FORMAT_ARGB4444;
-+		break;
-+	case AS_CTRL_FORMAT_RGB555:
-+		format = DRM_FORMAT_XRGB1555;
-+		break;
-+	case AS_CTRL_FORMAT_ARGB1555:
-+		format = DRM_FORMAT_ARGB1555;
-+		break;
-+	case AS_CTRL_FORMAT_RGB565:
-+		format = DRM_FORMAT_RGB565;
-+		break;
-+	case AS_CTRL_FORMAT_RGB888:
-+		format = DRM_FORMAT_XRGB8888;
-+		break;
-+	case AS_CTRL_FORMAT_ARGB8888:
-+		format = DRM_FORMAT_ARGB8888;
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+
-+	if (alpha != drm_format_info(format)->has_alpha) {
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+
-+	dma_addr = readl(mxsfb->base + LCDC_AS_NEXT_BUF) - MXSFB_AS_BUF_OFFSET;
-+	ret = mxsfb_plane_readout_state(plane, state, plane_state, format,
-+					dma_addr);
-+
-+out:
-+	mxsfb_hw_put(mxsfb);
-+	return ret;
-+}
-+
- static bool mxsfb_format_mod_supported(struct drm_plane *plane,
- 				       uint32_t format,
- 				       uint64_t modifier)
-@@ -681,7 +994,19 @@ static const struct drm_plane_helper_funcs mxsfb_plane_overlay_helper_funcs = {
- 	.atomic_disable = mxsfb_plane_overlay_atomic_disable,
+ static const struct drm_bridge_funcs samsung_dsim_bridge_funcs = {
+ 	.atomic_duplicate_state		= drm_atomic_helper_bridge_duplicate_state,
+ 	.atomic_destroy_state		= drm_atomic_helper_bridge_destroy_state,
+@@ -1843,6 +1944,9 @@ static const struct drm_bridge_funcs samsung_dsim_bridge_funcs = {
+ 	.atomic_post_disable		= samsung_dsim_atomic_post_disable,
+ 	.mode_set			= samsung_dsim_mode_set,
+ 	.attach				= samsung_dsim_attach,
++	.atomic_sro_readout_state	= samsung_dsim_readout_state,
++	.atomic_sro_install_state	= samsung_dsim_install_state,
++	.atomic_sro_compare_state	= drm_atomic_helper_bridge_compare_state,
  };
  
--static const struct drm_plane_funcs mxsfb_plane_funcs = {
-+static const struct drm_plane_funcs mxsfb_plane_primary_funcs = {
-+	.format_mod_supported	= mxsfb_format_mod_supported,
-+	.update_plane		= drm_atomic_helper_update_plane,
-+	.disable_plane		= drm_atomic_helper_disable_plane,
-+	.destroy		= drm_plane_cleanup,
-+	.atomic_create_state = drm_atomic_helper_plane_create_state,
-+	.atomic_duplicate_state	= drm_atomic_helper_plane_duplicate_state,
-+	.atomic_destroy_state	= drm_atomic_helper_plane_destroy_state,
-+	.atomic_sro_readout_state = mxsfb_plane_primary_readout_state,
-+	.atomic_sro_compare_state = drm_atomic_helper_plane_compare_state,
-+};
-+
-+static const struct drm_plane_funcs mxsfb_plane_overlay_funcs = {
- 	.format_mod_supported	= mxsfb_format_mod_supported,
- 	.update_plane		= drm_atomic_helper_update_plane,
- 	.disable_plane		= drm_atomic_helper_disable_plane,
-@@ -689,6 +1014,8 @@ static const struct drm_plane_funcs mxsfb_plane_funcs = {
- 	.atomic_create_state = drm_atomic_helper_plane_create_state,
- 	.atomic_duplicate_state	= drm_atomic_helper_plane_duplicate_state,
- 	.atomic_destroy_state	= drm_atomic_helper_plane_destroy_state,
-+	.atomic_sro_readout_state = mxsfb_plane_overlay_readout_state,
-+	.atomic_sro_compare_state = drm_atomic_helper_plane_compare_state,
- };
- 
- static const uint32_t mxsfb_primary_plane_formats[] = {
-@@ -724,7 +1051,7 @@ int mxsfb_kms_init(struct mxsfb_drm_private *mxsfb)
- 	drm_plane_helper_add(&mxsfb->planes.primary,
- 			     &mxsfb_plane_primary_helper_funcs);
- 	ret = drm_universal_plane_init(mxsfb->drm, &mxsfb->planes.primary, 1,
--				       &mxsfb_plane_funcs,
-+				       &mxsfb_plane_primary_funcs,
- 				       mxsfb_primary_plane_formats,
- 				       ARRAY_SIZE(mxsfb_primary_plane_formats),
- 				       mxsfb_modifiers, DRM_PLANE_TYPE_PRIMARY,
-@@ -737,7 +1064,7 @@ int mxsfb_kms_init(struct mxsfb_drm_private *mxsfb)
- 				     &mxsfb_plane_overlay_helper_funcs);
- 		ret = drm_universal_plane_init(mxsfb->drm,
- 					       &mxsfb->planes.overlay, 1,
--					       &mxsfb_plane_funcs,
-+					       &mxsfb_plane_overlay_funcs,
- 					       mxsfb_overlay_plane_formats,
- 					       ARRAY_SIZE(mxsfb_overlay_plane_formats),
- 					       mxsfb_modifiers, DRM_PLANE_TYPE_OVERLAY,
-diff --git a/drivers/gpu/drm/mxsfb/mxsfb_regs.h b/drivers/gpu/drm/mxsfb/mxsfb_regs.h
-index cf813a1da1d7..cfbd13a64388 100644
---- a/drivers/gpu/drm/mxsfb/mxsfb_regs.h
-+++ b/drivers/gpu/drm/mxsfb/mxsfb_regs.h
-@@ -50,6 +50,7 @@
- #define CTRL_WORD_LENGTH_8		(1 << 8)
- #define CTRL_WORD_LENGTH_18		(2 << 8)
- #define CTRL_WORD_LENGTH_24		(3 << 8)
-+#define CTRL_WORD_LENGTH_MASK		(0x3 << 8)
- #define CTRL_MASTER			BIT(5)
- #define CTRL_DF16			BIT(3)
- #define CTRL_DF18			BIT(2)
-@@ -115,11 +116,13 @@
- #define AS_CTRL_FORMAT_ARGB1555		(0x8 << 4)
- #define AS_CTRL_FORMAT_RGB888		(0x4 << 4)
- #define AS_CTRL_FORMAT_ARGB8888		(0x0 << 4)
-+#define AS_CTRL_FORMAT_MASK		(0xf << 4)
- #define AS_CTRL_ENABLE_COLORKEY		BIT(3)
- #define AS_CTRL_ALPHA_CTRL_ROP		(3 << 1)
- #define AS_CTRL_ALPHA_CTRL_MULTIPLY	(2 << 1)
- #define AS_CTRL_ALPHA_CTRL_OVERRIDE	(1 << 1)
- #define AS_CTRL_ALPHA_CTRL_EMBEDDED	(0 << 1)
-+#define AS_CTRL_ALPHA_CTRL_MASK		(3 << 1)
- #define AS_CTRL_AS_ENABLE		BIT(0)
- 
- #define MXSFB_MIN_XRES			120
+ static irqreturn_t samsung_dsim_te_irq_handler(int irq, void *dev_id)
 -- 
 2.43.0
 
