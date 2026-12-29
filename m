@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546575;
-	b=HlBbLvLRaHR21D8vjrhBWF1rMyRr50vGqWA27fB6IJt1p9PPBHoQvGvpOk1V/jfMUzwy
-	 /U22WrNLnD0JkaJGVqnCMDHS5en+XrWv0/h4m5Yl/iwxUrMMnJCLwijJOmQBblMcQf9sq
-	 8DKgcrpc5rzn/u4FITyQd67PiA76KGZ3PLcQ0sPJ/nGyRxablrEo7aIYHBYPhAHb2wUSZ
-	 2jc/T5Ux9AaJQ3Z997ierpkIfbR1iQ+2MeDYhcO8XQdWd1Nvwi+jyCv2PglnjbkRBGMHH
-	 ZWlkhEU3a83xR9mK9fv1LLqOl95k2F2yTeg4oZlQY3QnPsw/1es4JSD3mK6ToThQBqQ==
+	t=1798546572;
+	b=b+dk9550rRs49RqXvzgi1GS9oDweq5BoFRypYc780ccElRgKtKb2LGz4eVQ+q33PF0+l
+	 tXsLkUj5wpF7hwyhpGE0HVBAQ7xhhInV3nz/10BjLUTHpTQFmDKoSM1OPHDNmnqMANJVf
+	 tis4pP+Ey5UIDOIZgBpBEoulh16fC64pe+86n29Yh84Aqwm5yWmG6D9VxuYICdVAhOLNs
+	 1ZzynHJilb83HXXxPDT66VlOX/ujU7sIbzpwu/oBNbVvQQW+uxthQWiqC0tSixxdtOPEO
+	 EX5jVpg3/3M+vZ/BkO2P8QcapT0ggXIHx+fC1bjWujwUQSgbHLNcdR9Zw7rIo2Bsuvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546572;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
 	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=TLAP60AxvGKxFFyNymjVx3+GydNKcUN+fuMX+3pkdbg=;
-	b=TLVgWGy/d/kyw0EvZPizSrwjQqszhBfHeqlVilZXAAsh1BSOR5LZePbt2eyxftCnvgd2
-	 nApcUZyO5kdHye5iCWrIZ8ei1cs2VNe1CJkyPT4WD9Dg9IfpALMU+SlRkAkAcAN5IqR/q
-	 mbnQDfseMk/UJ/DsXExgYPxsHKB1AJ0S2vGYjIqypZgHkBu33QKtxxP5uU7BJ4Gnpkni8
-	 hz2VSwNSdP9g/5KtN6l1iPxNH7LUVkpELVS27jjPTgHqCqhWVy+RTpdCOPCzT51Mye42n
-	 t4IFMmiBZ0uOPNAnm94turumlU6+KlOYCUBAqzZcD9oQBVYbvt463nK64dd5h4RvKJQ==
+	bh=mP7QBYWBtavhfixjnOseeBHp4Qdx5Fu2DLuWsBoL8Rs=;
+	b=tYoMvVBp8Do8nbngiUj0mWsR18vwczjafBg4t42YhnaGmaJcsMd3F2gCfdhbfd1syZMw
+	 37g6RhsvI+Hd3MS8jBtHWSxSzfy1zPRJOKZUY51sFUN4qriXWQOSbevyqqxIHlPZqUPAW
+	 duMMfq/1zehrlEC/QNTvtyexaA8qJ/9KIhUyOSkdSTPq6XIy0te80/tQYYgFFeipdpxbq
+	 t+xwO87Bu33R69BCBk7ktW39WDj9eRWV3PdeMyExlmnaY0Ne/I7BvpoFrn2GjlLK7qr4e
+	 Nd9niR68fWpBr1R88KcRU5817QLuw5dSvn1EYnvRAzhiLGRFgp/q+lf1ttot8PyC6Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=enneenne.com;
 	spf=pass smtp.mailfrom=enneenne.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=l6D15qaD;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b="k7TAym/Y";
 	arc=none smtp.remote-ip=62.149.156.176
 Received: from smtpcmd15176.aruba.it (smtpcmd15176.aruba.it [62.149.156.176])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F1E9606A687
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F1E9606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E036606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:16:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E036606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enneenne.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enneenne.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=l6D15qaD
+	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=k7TAym/Y
 Received: from [192.168.0.186] ([101.57.122.26])
 	by Aruba SMTP with ESMTPSA
-	id iW7UxisB275O9iW7bxRzHJ; Tue, 29 Dec 2026 13:16:07 +0100
+	id iW7UxisB275O9iW7YxRzGC; Tue, 29 Dec 2026 13:16:04 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798546567; bh=f9wPa7XLRvZVHhSni42xWHqjHinjInxs9yxUS1xt0Eg=;
+	t=1798546564; bh=mGeQRd9l6Pb8vqlTEv7W41WifVNgSAydkL7huU2ODWM=;
 	h=Date:MIME-Version:From:Subject:To:Content-Type;
-	b=l6D15qaDNXjRZ0T3Bsv6fGeRdfdChpKwKwUOtXp/r34hp022nwUXd/zZYsmWMf7MG
-	 SPoythDzqa5lZ1EjDakBM0ii88EmfvwftCSsmWVUW2LSD234lQW12YZ2ZLH2rdVTTt
-	 USlV66u+Jd/O7qhB/MDqQSSmd3Lln9xzaFxLIwmQaWOiCJVZXysRbLcoZ4rcPaBj8k
-	 dmdeALXVrcqCMHY3yVnEh7xtntjYeEuhCFHrG2sIOsWVeEu8kOjtcqRt0no6QpKpdv
-	 fXouGUVPM66w1kP55MGqwEOtZgjPSZFS5rTdZzGLoUfgOCqWYTshMscca5ZibLH3tm
-	 Izo5zwuDZZT5g==
-Message-ID: <3f664b2d-30dc-4ab7-be66-e344d802041a@enneenne.com>
-Date: Tue, 29 Dec 2026 13:16:06 +0100
+	b=k7TAym/YKrAWwigXNW/ALGVySxUIGuJkNdh8FIkjbBubnZF2W2dTm/q2BLzDDTVsP
+	 q+5V4h3AXcn/GD4lzVSXWrke04B5iIqAvYve6CbACmr0gAJ4S6jofL6tMY/PdSh8ef
+	 5g+4SqpI0kFHaBh32ya7sIlNL/5dXm4Nt8XS5lKrekvcBIlv/wZYU1Wt63YiXlZ5xi
+	 tpXczHKwXWGu2os4DVjjEERbScfxrrtlMpm50hjl1pETmQ5aGP7jbSMk5PFBzp2FFr
+	 n31K+H5rwTC2cGmZeK/t0eNiq4da2z8gbXSRdm7bzG2Ql7cPMXgc6/GpF7Aa2jSa9Q
+	 PnTls3OgJvzIw==
+Message-ID: <39200754-5574-4404-afad-0461a942f48a@enneenne.com>
+Date: Tue, 29 Dec 2026 13:16:04 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,8 +58,8 @@ Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Rodolfo Giometti <giometti@enneenne.com>
-Subject: Re: [PATCH 3/5] pps: generators: handle character device registration
- failure
+Subject: Re: [PATCH 2/5] pps: generators: reject opens and report a hangup
+ after removal
 To: KhaiWenTan <khai.wen.tan@linux.intel.com>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: Thomas Gleixner <tglx@kernel.org>,
@@ -68,81 +68,160 @@ Cc: Thomas Gleixner <tglx@kernel.org>,
  christopher.s.hall@intel.com, khai.wen.tan@intel.com,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
 References: <20261224170008.2261788-1-khai.wen.tan@linux.intel.com>
- <20261224170008.2261788-4-khai.wen.tan@linux.intel.com>
+ <20261224170008.2261788-3-khai.wen.tan@linux.intel.com>
 Content-Language: en-US
-In-Reply-To: <20261224170008.2261788-4-khai.wen.tan@linux.intel.com>
+In-Reply-To: <20261224170008.2261788-3-khai.wen.tan@linux.intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfMIl55td/Tw3ZZGaI4k3bygU9dt125RtNkOxLAquwPD/QamwzwUSl6ZsKnbPJpY9JOXYgYrwIDXgT5QjxXObiDXBZYMMjlrior4ArjFf7t1Xl0f77qfr
- 6aWGO+HfcmxWZqHes9DpIOf31sdqKVSBXt2XTvGEk/+HCVyaeyltabDkHzVb0q7hIMrv9bqpSR3C2bOCLy6jjQzYJhWeqxVyMUVeN8c80hhRxkvswLCka7f9
- GQXEemBWTm6L+icSPOtkEN5v1eIk6Lbs60NNY19GqcNY65elSiX5pxJVUq3Jn1JwLhP89EEd+hLJWgos8RpyrjR2kM7JScdi9CGI1dsGjkerzQBhZBfvb/c3
- ldN9XYj+kqTKh2PNrx/qonx8lYkjKpnkfuxYFoCEOB3coDHBfIs0twrMTlI38IgUlA0Qd/Ivhj0HMHp9/NlQfjynK0s3lUBiReBGxWsdhuTbRxo4rmkyY62Q
- GJ+GeqQdFnKGI3eV8eAwtuUmh3dcvlzw0fGw/oxvL4RXoKFs2DvpdNMkRPKEXeHgNJZS0PT8+ZrF4mODqdHSfdEM70U7LDw4DutOgg==
+X-CMAE-Envelope: MS4xfFJ/g8bGCTKvFWOsnNcXo15kebbOR1yuN90wkYFcqkn6OFYYcxJvGy7AXZcspDbKyNc6Pjf48Bgh3Utirp1udwrdZQZFTzlnndfN46hOCqf6opbyd+t6
+ p0+8hmV6yuv65KI3h0OFQs8okGAsnpjX0QtSILxYXUWexZKvoLk3MuorIxX5IUQe805ZGbQ1aoSkfl0ORfKtyivRIOnXs3zvYTvZ64XzaJ5atLftnXTMDOHL
+ r/KZUU9GulGVwqrYhCVFrbqnlS+ZnG1BFUCRrivlO7IAl1Ypmvq7MImEljzUcFFZTt8sGQeG0WwuSQSuph2W5p6ar2LUf1oRYtXA0Stc2aS6J44g2/DNjjMq
+ UrSOm3RRF4UFZ0useWvxn6OxjJCoXMGGyMxviaqcR8FA3YK1chAfK4qeaXzkx4tVi568exelwV1oaeONIPQCYLpgWydxKSx466vrT/cw986rjDB7wzwJE0S6
+ DQBfH8XhEzGQ+HHChn3LskS6zc2oNMsedlAou4JyQ0pWeOhD4OM/9qv3Iwa1FemMyFynMRKMvT25j/+TdRTobZAGaw/r3kUJAxtVYA==
 
 On 24/12/2026 17:59, KhaiWenTan wrote:
 > From: Voon Weifeng <weifeng.voon@intel.com>
 > 
-> cdev_device_add() publishes the character device before calling
-> device_add(). If userspace opens the device through an existing device
-> node and blocks in PPS_GEN_FETCHEVENT during that window, a subsequent
-> failure of device_add() can leave the ioctl waiting indefinitely.
+> Keep /dev/pps-genN open while unbinding the generator driver. After
+> unbind, poll() still reports the descriptor as readable even though
+> PPS_GEN_FETCHEVENT now returns -ENODEV.
 > 
-> The error path drops the device reference without clearing the source
-> or waking readers. An open file keeps the PPS device alive, but not
-> the driver's private data. A later ioctl can therefore access freed
-> driver data and cause a kernel oops.
+> An open() racing with unbind can also reach the driver's open callback
+> after the source has been invalidated. It succeeds but returns a file
+> descriptor on which generator ioctls fail with -ENODEV.
 > 
-> On failure, stop the generator if enabled and clear the source under
-> info_lock. Wake event readers before dropping the device reference
-> so that blocked PPS_GEN_FETCHEVENT calls can return -ENODEV.
+> Check the source under info_lock in open() and return -ENODEV if it
+> is already gone. Report EPOLLHUP | EPOLLERR from poll() when the
+> source is no longer available.
 > 
 > Fixes: 86b525bed275 ("drivers pps: add PPS generators support")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Voon Weifeng <weifeng.voon@intel.com>
 > Signed-off-by: KhaiWenTan <khai.wen.tan@linux.intel.com>
 > ---
->  drivers/pps/generators/pps_gen.c | 6 ++++++
->  1 file changed, 6 insertions(+)
+>  drivers/pps/generators/pps_gen.c | 14 ++++++++++++--
+>  1 file changed, 12 insertions(+), 2 deletions(-)
 > 
 > diff --git a/drivers/pps/generators/pps_gen.c b/drivers/pps/generators/pps_gen.c
-> index 9e1fa117a582d..8f68061b86984 100644
+> index 474e17c36458d..9e1fa117a582d 100644
 > --- a/drivers/pps/generators/pps_gen.c
 > +++ b/drivers/pps/generators/pps_gen.c
-> @@ -219,6 +219,12 @@ static int pps_gen_register_cdev(struct pps_gen_device *pps_gen)
->  	if (err) {
->  		pr_err("failed to add char device %d:%d\n",
->  				MAJOR(pps_gen_devt), pps_gen->id);
-> +		mutex_lock(&pps_gen->info_lock);
-> +		if (pps_gen->enabled)
-> +			pps_gen->info->enable(pps_gen, false);
-> +		WRITE_ONCE(pps_gen->info, NULL);
-> +		mutex_unlock(&pps_gen->info_lock);
-> +		wake_up_interruptible_all(&pps_gen->queue);
+> @@ -42,6 +42,8 @@ static __poll_t pps_gen_cdev_poll(struct file *file, poll_table *wait)
+>  	struct pps_gen_device *pps_gen = file->private_data;
+>  
+>  	poll_wait(file, &pps_gen->queue, wait);
+> +	if (!READ_ONCE(pps_gen->info))
+> +		return EPOLLHUP | EPOLLERR;
+>  	return EPOLLIN | EPOLLRDNORM;
 
-This is almost the same code as in pps_gen_unregister_cdev(). Can you
-move it into a helper and call it from both places? Something like this:
+There is another bug here, in the core and not in your patch: poll()
+reports EPOLLIN even when there is no event. Can you add the patch below
+to your series, right after this one?
 
-static void pps_gen_stop(struct pps_gen_device *pps_gen)
-{
-	scoped_guard(mutex, &pps_gen->info_lock) {
-		if (pps_gen->enabled) {
-			pps_gen->info->enable(pps_gen, false);
-			pps_gen->enabled = false;
-		}
-		WRITE_ONCE(pps_gen->info, NULL);
-	}
+It was tested with pps_gen-dummy only, can you give it a try on TIO too?
+If it works, please add your Tested-by.
 
-	/* Wake up the readers in PPS_GEN_FETCHEVENT, they fail now as well */
-	wake_up_interruptible_all(&pps_gen->queue);
-}
+>  }
+>  
+> @@ -134,10 +136,18 @@ static int pps_gen_cdev_open(struct inode *inode, struct file *file)
+>  {
+>  	struct pps_gen_device *pps_gen = container_of(inode->i_cdev,
+>  				struct pps_gen_device, cdev);
+> +	int ret = 0;
+>  
+>  	get_device(&pps_gen->dev);
+> -	file->private_data = pps_gen;
+> -	return 0;
+> +	mutex_lock(&pps_gen->info_lock);
+> +	if (pps_gen->info)
+> +		file->private_data = pps_gen;
+> +	else
+> +		ret = -ENODEV;
+> +	mutex_unlock(&pps_gen->info_lock);
+> +	if (ret)
+> +		put_device(&pps_gen->dev);
+> +	return ret;
 
->  		goto put_dev;
->  	}
->
+Can you use guard(mutex) here and return -ENODEV directly, with
+get_device() after the check?
+
+>  }
+>  
+>  static int pps_gen_cdev_release(struct inode *inode, struct file *file)
 
 Ciao,
 
 Rodolfo
+
+-- >8 --
+From: Rodolfo Giometti <giometti@enneenne.com>
+Subject: [PATCH] pps: generators: fix poll support
+
+pps_gen_cdev_poll() always returns EPOLLIN, so poll() on /dev/pps-genN
+returns at once even when there is no event to read. The program then
+calls PPS_GEN_FETCHEVENT and sleeps there until the next event.
+
+Remember the last fetched event, as commit 12c409aa1ec2 ("pps: fix poll
+support") does for the PPS sources, and report EPOLLIN only when there is
+a newer one.
+
+This is not enough, because PPS_GEN_FETCHEVENT waits for an event that
+comes after its own call: it would sleep even when poll() has just
+reported one. Make it wait for an event newer than the last fetched one,
+so that it returns at once when there is an event nobody has read yet.
+
+Found while reviewing the TIO fixes with Claude, an AI assistant, which
+also wrote this change and its message.
+
+Fixes: 86b525bed275 ("drivers pps: add PPS generators support")
+Signed-off-by: Rodolfo Giometti <giometti@enneenne.com>
+---
+ drivers/pps/generators/pps_gen.c | 5 ++++-
+ include/linux/pps_gen_kernel.h   | 1 +
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pps/generators/pps_gen.c b/drivers/pps/generators/pps_gen.c
+index 9e1fa11..7d26aa9 100644
+--- a/drivers/pps/generators/pps_gen.c
++++ b/drivers/pps/generators/pps_gen.c
+@@ -44,6 +44,8 @@ static __poll_t pps_gen_cdev_poll(struct file *file,
+ 	poll_wait(file, &pps_gen->queue, wait);
+ 	if (!READ_ONCE(pps_gen->info))
+ 		return EPOLLHUP | EPOLLERR;
++	if (pps_gen->last_fetched_ev == pps_gen->last_ev)
++		return 0;
+ 	return EPOLLIN | EPOLLRDNORM;
+ }
+ 
+@@ -100,7 +102,7 @@ static long pps_gen_cdev_ioctl(struct file *file,
+ 
+ 	case PPS_GEN_FETCHEVENT: {
+ 		struct pps_gen_event info;
+-		unsigned int ev = pps_gen->last_ev;
++		unsigned int ev = pps_gen->last_fetched_ev;
+ 
+ 		dev_dbg(&pps_gen->dev, "PPS_GEN_FETCHEVENT\n");
+ 
+@@ -117,6 +119,7 @@ static long pps_gen_cdev_ioctl(struct file *file,
+ 		spin_lock_irq(&pps_gen->lock);
+ 		info.sequence = pps_gen->sequence;
+ 		info.event = pps_gen->event;
++		pps_gen->last_fetched_ev = pps_gen->last_ev;
+ 		spin_unlock_irq(&pps_gen->lock);
+ 
+ 		ret = copy_to_user(uarg, &info, sizeof(struct pps_gen_event));
+diff --git a/include/linux/pps_gen_kernel.h b/include/linux/pps_gen_kernel.h
+index c4d22b1..5ea3419 100644
+--- a/include/linux/pps_gen_kernel.h
++++ b/include/linux/pps_gen_kernel.h
+@@ -52,6 +52,7 @@ struct pps_gen_device {
+ 	unsigned int sequence;
+ 
+ 	unsigned int last_ev;			/* last PPS event id */
++	unsigned int last_fetched_ev;		/* last fetched PPS event id */
+ 	wait_queue_head_t queue;		/* PPS event queue */
+ 
+ 	unsigned int id;			/* PPS generator unique ID */
 
 -- 
 GNU/Linux Solutions                  e-mail: giometti@enneenne.com
