@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798579702;
-	b=p9hJlku4Alra+cNSokMfKmBHJplnLvqTEzaX2p3cSdqZHyWUFrNzcDRf/JtHL61v4oYm
-	 eh8qNwBfTZvxTkoj7YiA+ou9/h6CXqSuuKSCsOQObEok7B0eWf8oQ9v/j/3QSUoj9bDMr
-	 BnAj0GcQdpCwAqArLKgmRvwdrliLv/6ahOBsizsqP4QQacQ6WsiB1BAbHdP5iGIskY6TY
-	 HQxLLVoFX1Wbg1FsknHGKW22T4jPpoCkjPw9SwMZmeoPXW0pfXIcj7PdTtOO1/l5opu6G
-	 1QTs1m8wRl4yX2jqzlQyc2CItQGyNs/GZ7vQEqWcXvFddMoIPs49jm/m/MHV9lrTuLw==
+	t=1798579809;
+	b=KUxB92zzsZlyfn6yneTgxBmcySVCA6kOHD79xJKCXG5BQj183Ci5mgcDInb0xE7mDl/m
+	 th/Dn+OOzVsBk1QPJjYiFO/HkyOoJMLkVKi8mMtpW9JkIvu448Z7Huy1usaYNVYzl+F/S
+	 v/bqhmx3vnhcnBKcQr5CujLrpwDtQRNsQmrCTIwJn4fF3C5dzKg2DthmMpx25tu1lcAEl
+	 1AcLKgmi9AWb/G+w0KRJy3DlMzD5pmwXvUg5FxbdwuCjcSgulF3nkWbeMkPl6doxb5K1U
+	 Bvw3kjYTBKdq0VWzj5D6hD0zorMpNXoK7e5SouIIrrobqSKxnzzklj4NshrXBoUArdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798579702;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=yMH6VQwwK0j4zXkDiFvMBpPP9J7QXNQQ4cnOZVtPd2o=;
-	b=mqNigrd4l9+PjYBqwL3yCZWESpUVV8fIpbjh4wB8scW5ysKCbgFRjU2TxH/774ZkhBzS
-	 Y91JffgjQE59knyYvr8DBzVaNCurPkQexVxCIF9w1ZhUnbCjRJmg1vMzzdSHEFwhDbivF
-	 FoUxguGXoESmpNb0ZgEwRgaCuN1WyyAt7U8+QM5I0/NieYu5FRxVuDjqZ8qCZbXNLhyUK
-	 pQYxXPGOvpEtwcv/F6Gv6RINGtl/a0lnIJi7cmBYYxLHrhRiqYABSqupJzqUE2SMeB/pF
-	 4YWAr16G65N0lxOKUHBx5OzY19YuJYwPT5xVrmmK7EnP0QD/z+6pUazHSy6vkNdo0wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798579809;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=kCpygAxCWvDSwPQ/zUKbp1a7/e6vLq7FA0yQZQhLpL4=;
+	b=22pxYkwBeFgFN1EEFyZ30kjHjCpQ0lCLyMAye7CFWi7u+A39OA8EeZARfobm4r7fWELZ
+	 eG5hnN93RF+nwyygfZmKOEY9qDnHKVaU2RoHKUDWz1o6fhEqxyftlgomFDzDgawcxh7wh
+	 CIEXL68E09ylt4FbInjksiQ5WtR32SwItvWVAM++2GEjWxjrR+hwsv26RD+1UYnNnUvTS
+	 gdsoXw/qK087ryEWwJFyFkAA2DsuMcL9ZJZcJXPv0LTTCsRpClNxHEXBEYEeboLEXn6BW
+	 YfYbVZmNHdMaYoHantnBd79u1FqCU0PlLx+wVHIDDAK3qeO4jzWeKMnb4fJaGWpkFBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bbFdnAZ6;
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETi1x3b1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DB04606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:28:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DB04606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--samagazaryan.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D7E606A68A;
+	Tue, 29 Dec 2026 21:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bbFdnAZ6
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1c68ac7feddso19729388c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 13:28:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798579701; x=1799184501; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yMH6VQwwK0j4zXkDiFvMBpPP9J7QXNQQ4cnOZVtPd2o=;
-        b=bbFdnAZ67Lot1F1QewliDmCauUxlnRNCTITovlenRaa8P9F6cetBkW39VEXJwi9A4T
-         ow/CIr0kpJjCte07wCpLi35+YbjlU845XYiFw9Y3smRi4MIuwZTNB0P6m967sOxDj1PL
-         mXb2veGNJd7Xo2FxQ7UqCdgLB13PNHtLCqpfZU2SOgyiHd8ekJux7eV9co3Fh5DQ7bi7
-         U+lot/I4tf9R+5qM59TH8XsBZz/8je0RbRGw9u0knsp97e7OyKd84xERlAZ0Y2RTQyGc
-         8pBF1urwoAtN+sy0cKoIOmV9xcNxjDxWbaxPHBq8ST+4JU1606yEkRWSM5Sx5FBleVG5
-         nnZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798579701; x=1799184501;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yMH6VQwwK0j4zXkDiFvMBpPP9J7QXNQQ4cnOZVtPd2o=;
-        b=A3VJWXktHBZNxK4UNANysmxGzmE0LddtplePaupGBeFjzrMTKkX8TkH4CB+5+9EcB6
-         /s1oaLD/Q00VlJoRTWnTl7Vq1DehJiMbplvi0az1cjObuQVVaWc425y8lNN/R2lUBljq
-         2GO6bjNH0UvaMROQ+DJ4YpDo4383je9GvkihRGRN7/5i891/3kbjt5//1RuzwYMbE4in
-         Fv3mgSyL1heVZ7hFvh1p+KaXU4aQiOR05F7wl+c2APr8aY43jiUSgGdEzZq/RHiOcQH+
-         GBCsUsx7ImSrQaD4QeT8NM2WEe7DYeKxCvOzfQLP2/qPNK28bgmv0l23gUvImRB6ceW9
-         HhOw==
-X-Forwarded-Encrypted: i=1; AL+hErEhDUoiHWM8C7KjdgsJQ4iPFwCrzSOu78Jg7Tksix9T7Dq6orErBvpau30EXhiewottENqG7aWez+D4Vgc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzdH3lFLM+6NyOa4b1h9G/ImEexPG286DJDJF9QHZa/YY8hm8Y
-	HnTCfaNoQ8llry+MmjbXoqt7nSOTJ0IB5ErO2jTPLyoc/UyciRwHwYq2NL3N4jV6vgquiUVTT9w
-	ZZX8xga2sx8bkkorFFHMhTqOm2rn2+A==
-X-Received: from dlgp25-n2.prod.google.com ([2002:a05:7022:b159:20b0:1ba:a4:a0bb])
- (user=samagazaryan job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7022:b15b:10b0:1ba:87f8:1975 with SMTP id a92af1059eb24-1c9b893e25emr23700937c88.30.1798579701222;
- Tue, 29 Dec 2026 13:28:21 -0800 (PST)
-Date: Tue, 29 Dec 2026 21:28:19 +0000
-In-Reply-To: <AS4PR04MB93628A4762726CC1C8E7E664FB26A@AS4PR04MB9362.eurprd04.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ETi1x3b1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 494951F000DB;
+	Tue, 29 Dec 2026 21:30:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798579809;
+	bh=kCpygAxCWvDSwPQ/zUKbp1a7/e6vLq7FA0yQZQhLpL4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=ETi1x3b1+BR2qnIHD/RDhoMug18qjhfnu+CCDwmjD1czm79drX3jxwR1iFg8yRDNj
+	 ZH19SV86e49nfAKTn0h7d4ihn4J8aGIn+6eOXG73U6ux2b87cZ/YveUTvD/FJVpAJZ
+	 HudchfcXrst6tzTrZIkq3JQqLc7jB5QN9kjjWBhfjK/gU56/XcgWpMtMdIvXXeZzjQ
+	 Qx8rwkD3jehE3qEoh/mhcGQLv7q9CnpHY/qvuA/qrsOvDxVo8ayPhlETXF0HxlrSY5
+	 tWzURtIzGpKblHRZzw2/ZzJEXHb2jrwX/OzGaQun3pSoUCmfxfScwaz+xuDrv6POPP
+	 2vjVJN/8VPUiQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D102380820F;
+	Tue, 29 Dec 2026 21:30:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,43 +52,51 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261221204400.3701054-1-samagazaryan@google.com>
- <20261221204400.3701054-3-samagazaryan@google.com> <AS4PR04MB93628A4762726CC1C8E7E664FB26A@AS4PR04MB9362.eurprd04.prod.outlook.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261229212819.1448882-1-samagazaryan@google.com>
-Subject: Re: [PATCH 2/2] i3c: master: Guard against NULL cur_master in sysfs
-From: Sam Agazaryan <samagazaryan@google.com>
-To: Lakshay Piplani <lakshay.piplani@nxp.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li <Frank.Li@nxp.com>, 
-	Bart Van Assche <bvanassche@acm.org>, linux-i3c@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Sam Agazaryan <samagazaryan@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] net: usb: lan78xx: reject RX frames shorter than
+ an
+ ethernet header
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179857980778.3068366.10710824982506329204.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 21:30:07 +0000
+References: <20261218193514.1371508-1-xmei5@asu.edu>
+In-Reply-To: <20261218193514.1371508-1-xmei5@asu.edu>
+To: Xiang Mei <xmei5@asu.edu>
+Cc: Thangaraj.S@microchip.com, UNGLinuxDriver@microchip.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ co+aeef9ea503bbb0ee@bugs.sh, stable@vger.kernel.org
 
-On Thu, Dec 24, 2026 at 05:34:22AM +0000, Lakshay Piplani wrote:
-> Hi Sam,
->
-> The NULL cur_master checks in current_master_show() and
-> hotjoin_show() are already addressed in patch 1 of my v24
-> series posted on December 18, which received Frank's
-> Reviewed-by:
->
-> https://lore.kernel.org/linux-i3c/20261218065004.3915317-2-lakshay.piplani@nxp.com/
->
-> Could we build on this patch for the additional hotjoin_store()
-> locking and bus initialization changes?
+Hello:
 
-Hi Lakshay,
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Sorry I missed patch 1 of your v24 series. Yes, happy to drop the
-current_master_show() and hotjoin_show() hunks and build the
-hotjoin_store() locking and i3c_master_bus_init() check on top of your
-patch once it lands, or keep patch 1 for drivers/i3c/hub.c independent
-and send the remaining master.c hardening as a follow-up.
+On Fri, 18 Dec 2026 12:35:14 -0700 you wrote:
+> lan78xx_rx() splits one URB into frames and rejects a frame shorter than
+> the FCS, but never checks that it can also hold an ethernet header.  A
+> device reporting ETH_FCS_LEN <= size < ETH_HLEN + ETH_FCS_LEN yields
+> frame_len = 0..13, and eth_type_trans() then reads a full 14-byte header
+> out of that skb: eth_skb_pull_mac() takes its ethhdr pointer before the
+> pull, which skb_pull_inline() refuses.  The head comes from
+> net_hotdata.skb_small_head_cache, so the bytes past the frame are
+> uninitialised slab memory inside the object - an in-bounds read KASAN
+> cannot see.  They reach userspace as sockaddr_ll.sll_addr and
+> sll_protocol, eight bytes per frame to any AF_PACKET listener, and the USB
+> core probes VID 0x0424/PID 0x7801 with no capability check.
+> 
+> [...]
 
-Have you had a chance to look at or test patch 1 on your NXP hub
-hardware? That one fixes the underlying hub.c cur_master initialization
-and parent-bus DAA use-after-free on controller->this.
+Here is the summary with links:
+  - [net,v2] net: usb: lan78xx: reject RX frames shorter than an ethernet header
+    https://git.kernel.org/netdev/net/c/b6418ef8019b
 
-Thanks,
-Sam
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
