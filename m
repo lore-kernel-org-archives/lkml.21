@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506112;
-	b=3Xm8t3Gi/8xq3aoIxELfdpyJh0JfyUGL1cB0BdFmsLBuCJwyCGum4zBiCp7TW5wDZ1jO
-	 83ogQ2uFgRSNTI+bvQ0RFDC4cu/keimX2TqoHzy8l36RY+0lYr3z/dB6oZdJnQ/Eh5QwM
-	 +rbRu9dtCEw5xcQIgLGMSIGUtFDTq8XTlngP7T7nt56tEe7H7ZtkwN1iuhi25ZQtGQi0o
-	 2yWtPNQGjvbymL1En2b+T2fXdAsIwOWOTJGykuhZ+N0uFU5+f9VVIUkOMVbVV+TEyLY2M
-	 nytK0gMaiA4FO8c8B4SLg6mN4JwHc7ZY6cs5JBKCl9azYTQzZzdgmeN2X2zFGCOg/oQ==
+	t=1798506113;
+	b=Fz8zLLMdA3h6ry3Ygr9todO1v72kw8EYZFhHlh7lQtMYEATFYhR6LRqpcI2VtxPutj1A
+	 +HkOOwdp+ofAvGbGLCEXfEQM0/cggDrSlejml6Q2HQNkmi7YYYLbvFjK61BAmAG31IytL
+	 PzfQ22qLRJdP+3SpLq02RuNB1UxpCCrJ4jqW738abglrCj+js+ZOPLZijqxfioxmAKfGn
+	 zRMVssnKKMpoQbQkulvA8U3Go2S2lLafmrSgnxbtXg5eUOPeMFEGo0u0dKkZPSxAI48QB
+	 TjDVOw8T18UNiETQiZ7U7OaVbF7HbRWhX0H4xuxqwADWJYuKYCD9/a/nZnhvRyLwgmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506112;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506113;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=kxFk8sQMWcyZdRapplCCIOcCTzrbp6PDgtW/KtUJXOA=;
-	b=zV6uz4gl4ssQUcYjOOpYmUe0m1KRndLxNz2YD1FMxQqLi2IJWNiEPfF7h4dUF9obB5mL
-	 4EySZkXpLMAxdWCsyFOVDKylyp/mLt/17TqHM0vkM8HvaZyIflWQKB2BntdSfXw7IJ5kn
-	 MSHl9AcPcu3JgVjY+z6krU2+S6wCh/tF+3zm0/Xbp+0FXOaOKLD4k/K2gJ2ULp2DEW/iG
-	 WxnXcdlpunoX8oVgR/79br9kF7CEJXwEcFjSjsTke6uQEXeQQlPb9pbyYhPgt4IfBYBVG
-	 hNC4+/HnGKlNVJETxHQFSltNls8jYj+//lSmkbVusHOhnHpFajJ7JYNPINFZc3ZPihg==
+	bh=YURPeo2G/jv6S3bOB4vCGyLfiEEtqd47JZ5WFKidfEI=;
+	b=IK00TzCHCcoERYOBd5WX5rUKz7HYOd1pIFwbFZz6w/MccG2g2iiLil+KI10GNCT2787k
+	 JfNz1HgpiLhYnASGuKJGMuWhn1CvNveft8ekAzH/BXZENYjGUpAfnpBc9QFsdZatWxYG9
+	 QXEnhzFa1sjA58S2B4fRATvxqzrUaRSjOeBUT7UqtEIyJYhSSO3lvVjWKladaMNh//C5U
+	 AVF73uPI1PzoTZmzDyfQYoaWGnmEjfCbcdP3X9hc85UgyfAi541ydmrG6Vh4orK/DTaWh
+	 7/hnxRB0/aOD88IczEBiUx2CswZKBst4FCRIO32TbejNlAdlS/ihX+GB8MiUVSAtDow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FLylAvTq;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a1OJvJBt;
+	arc=none smtp.remote-ip=209.85.161.45
+Received: from mail-oo1-f45.google.com (mail-oo1-f45.google.com [209.85.161.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C2F60A2638
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:01:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04C2F60A2638
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1413360A2620
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:01:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1413360A2620
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FLylAvTq
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-73d0b393271so3263763eaf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:01:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a1OJvJBt
+Received: by mail-oo1-f45.google.com with SMTP id 006d021491bc7-7321702c4f9so3211060eaf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:01:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798506111; x=1799110911; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798506112; x=1799110912; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kxFk8sQMWcyZdRapplCCIOcCTzrbp6PDgtW/KtUJXOA=;
-        b=FLylAvTqbly81NiQLrXb77F2g344hoJQW1fBuMazUm049oA6+7hiHQa33LZ+tAgWSB
-         5MhWaOVTpk+tmbThgyTMICgDa3eWnJhtPfUYJpIZYjRuWx/dT1s2jbbN0e0Myq+Chrs7
-         dNuvZdlDIqM01zX88GtqpXCTE8NMa6zuFmuEeisee2oo6XHF8avPHoKvz/kPsHFJk6LB
-         jS0oKxu3eYEvZC3A/D3Xc56zYe/jvgitIyffufOgYv042NINhKdIyeSCvEmpRwUHwx5f
-         D3SjuqHSMButOWUvzAygT/b7Lo9rqBMl0C0MIsd5bSSaq28l09x8dMr259NcrsUAsgRd
-         ZypQ==
+        bh=YURPeo2G/jv6S3bOB4vCGyLfiEEtqd47JZ5WFKidfEI=;
+        b=a1OJvJBtTNmhLImIU/i/ZDU3CQ39xQIJHd57K7maNlxViY5C6rsg4vO3MgJcMLGnBS
+         rQ6BgU2BurnoQLXKV6ZKl2tEvtgr02BMq078C3H/PbjR1kZMHQJ9Wr1dRnEut10Snh5S
+         +gP40Cd+uYn1971idFUoDDDbjDj3y5rRr0odVH/E0B20OS8GByGEFQfJ5Q7539yYvuCm
+         j0N2tQZugNikGp2oTYBmXF9kkveuEryriSU8MfMx59QjhcefjDZDEyvyp+W5A04iR7hx
+         j7ujcogbIQ8rEUk4yDjoy6lZMJMXHVggw4dpJKuFS2DVe/ClXOCoGVJnz4BUjun0ttZx
+         kR2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798506111; x=1799110911;
+        d=1e100.net; s=20260707; t=1798506112; x=1799110912;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kxFk8sQMWcyZdRapplCCIOcCTzrbp6PDgtW/KtUJXOA=;
-        b=VCKX/z/e2/wV6pCNR5eWwlwamYPf1xyZFr/PoYRQOcrB7rSk9ljOzRi7JEj+OtQnUB
-         HLyI/NtchQw62ONwgifJjRiDbTRS1f6WsJiyXWf3zHbhO8vJpbtaetljtN8yOmtrsyLQ
-         i5bH87+OSGkIdH2rPfbRyAd+LHosYmsbVmCiqY3Kdpw+bQPNEf+brhcFVuGUrJzgU+Td
-         HbTX3SJSYfx2bkLHfJ67aDIvCe4fae+DYU7qhaVx/TCXJmB4GfihrqqnmO0kWDAWVsmA
-         Xg2afAY9Pv3ZN6kNkimQ9+/ROFz/fvjyzOisWG3uVsuPmDqzqPPKa49+k+vFWycRBAs1
-         NeeQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCYfMODI1ADZ4Ox2RLdlZKBxkU/q1osIGQOwH4S3gGHQTzb9UCKBJnL8WF9ePtCAAAWMtabHrA7zRbQaA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFG9QfA5pdSVHqAr3RrhZu22/SGfvDWJnUk81rN/b/gJFF/tJsM
-	9rbrulfMtGonEC/QUENfJToQxv8Csjj/SH1ZC9KFjKJd6IwHqaiB6yoy
-X-Gm-Gg: AZFdTZf44cxbgGC9omvx3zwoOuaNkYXcQwMo2ofi21zw/0jaDdkezeQbIx32h6brqMO
-	LXAH9SeCQVUlJaoByyVJBvnwPls5kqrVw2VsEjSaghLjAEVqY/5qpJM0tvQFqVRqqhR1GhOQ9+E
-	P8mIpNwHeX0mRCUF2DkLpMu83O3qUU6C3BiOHEyWxZ43klfL8Rpmad0vnNmyw8em/2KT+xjhWHb
-	9kl2E1QNrw0YZ+hXEZVZYeF6oOyy/PfaFUyC75h4OjQt+kDpIS5qI2O/NGOrez++zj7do6uTRtU
-	c/53To91os/lkllaNeOgLVtHInXzJWV6FGJNLCe8b4oopUE5WtPIRTzUX7cZ3FUmgWRqLEKh6X+
-	EtLL6O/Pt3B13sl/KZBaztz+LoFMYGwGSDaDamDbl8WJemy/AY8qAvcHAYnWsQFBxIz34nZ8MFI
-	WAlaIiYAGpUF5t4YReFeI5tjXbfeJ/8w+actdsr5kC4qnitji1Wba03k/WHPm67a9bClov20fTn
-	onE+i3HY3vTS/6Omgd9dIwFMRm/zgEPc2uhqVtHmDjKigTgdMQf58wjZaQ6Fu0LtZ6AXL41nb1C
-	9hGQmz+Ncxm+/PR7TiLP09QioriurUFMcc5oy3qX1G7fcy38zE/U1ERysn4UfH/LluYSEOdkQ+y
-	64n+9/do7ZY7mx/cvhxfj/F2pkpU9fRRi9Aa2xvqtXXMP53tX8fT3/OmqjSwDHM2Vtnhm4jNjZp
-	MYZmzQ0TXjDoC6cBdHRw5jW1d2sm4BJDAT48BH2rSIThz2vPJJw4MlFkCLvOW2SF4JxRsv40NoK
-	SJi
-X-Received: by 2002:a05:6820:708c:10b0:71c:58fc:2aa9 with SMTP id 006d021491bc7-73ac75e3c6cmr11491851eaf.73.1798506111032;
-        Mon, 28 Dec 2026 17:01:51 -0800 (PST)
+        bh=YURPeo2G/jv6S3bOB4vCGyLfiEEtqd47JZ5WFKidfEI=;
+        b=GhXFDBTSKQ5ojjEUOzU/WA+blDmKt7f4z9c5das9tYb54/RxNgIbIekBqX7yrJnH5C
+         gZZR0JAGqBNbS30c4vUYxmPNjjowBtNeo4pePKGJoGQ4YmPia+r2Yh4s9qmn8izoww7e
+         0ZFv/flF/sLDKl3yxTC7lgB9HZ58Mu+rxyGVnsXcrFQ0vyXledYpf2NOA7C+AYqxXsmw
+         INaZ/1NCKiVxPmk7dkUfSniVwSHN+jHm3Nq4Mla+8bT0indC0yeVRV1OogipWkDr7JZ/
+         UQP/04qWZzwRh2yYoMeQ+RAhuw0ucDqIw7IiCYAmQC1eiw9GmNn9VhE6Oe+5XpmlDkO6
+         huNw==
+X-Forwarded-Encrypted: i=1; AL+hErFqEd0HUS7lvzJXN5nlvuVygc2g+0uoeVQS65BIE1ZztZShbbLHbVfmwK7jigUlsjZALGUJ4RO5S8wvphU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFSm+Zn5vyNdIUTKX/HbQfWBk/jiqaaM8udWG8T2dU1ZW9Uhp3
+	/CCWCaO3PcGsBf3caDGzprNGwmnh/INZ+oUmr8JhI3PljrvkYlSP0hVZ
+X-Gm-Gg: AZFdTZdcgB1tY1939BJjnetlc2wDV/BESWpdFvJ9tyGqg5a7ZKigFdQNcRKPdMXb2Hr
+	n2g9bwREkyOVLi1OMO7Q1ycIRupEZpAZb4B7XR/U1U/V9c7bib4McvyYNrpxmZZZ2B+3rpG+Fm7
+	eb7nfMc2q3tx6+cWhmsQCR5AOLk0Mm56SE1cGrEhWbUjcKruCfeVLhu3rMhcRNH3op4eS3V0rRh
+	ICZ4+49L64+rBKjkJxRXpVrWOubf12Q53K1bJteK8Xz/fyY0fpfHCptdLlaQa3/y3FSgPCsQllo
+	/C9IeB+OwrK7Ni0NDgq8lja83e+sm3kBENHI/LziXaZET6ogdduu5ty6upkijOxjbBk+jwL3Q0i
+	5bVsJfDXqu3DCIei8riVGENuVpskT1ZgLR9jJSK7mu9dKYZtwrCWewLxnxbhJlfR0kZ2fH4ZvQO
+	0kYJmcbu5QBaF2Zjp3K9Ht+VsFWp+qLkP66B3K67fFUIG5fbY6hS01O3rxwEYUEVCQ//OhAmlr6
+	RvCLuwgnwWhSCgN0OqlcHrmSXB7eyp46/uFbalnUTOXK+S543iajSswtZxM1aHoKCxlWYYxNuP6
+	g2j3/sHnQctgFzNhm9+A95KmGdhlt92l0QljWAtnUj9QCBAQ+5bKqh7XjbByWdy1xnYurwbPaK8
+	sdxKzMyXoUfqF/kIyeyhASV6Rc2zGI5Vh4Qah7XMDMIQqiXPi2Aoluwk2gp8PjVE+YN191tS5YF
+	jFmyZwjIdsNRHKXoHR7N8V5haeV7NP/AwB5OnnM2OczD1Q7PObODMPE3PqmyTYnmvbkbeni8rDI
+	MH3VshMsbMtmGrVhS0+/wBKLpw=
+X-Received: by 2002:a05:6820:f012:b0:71e:6d0d:f9a3 with SMTP id 006d021491bc7-73ac319589dmr12554297eaf.12.1798506112117;
+        Mon, 28 Dec 2026 17:01:52 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.50
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:01:50 -0800 (PST)
+        Mon, 28 Dec 2026 17:01:51 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 28 Dec 2026 18:01:21 -0700
-Subject: [PATCH v6 14/25] memory: tegra: Restore Tegra20 EMC timings only
- after preparation
+Date: Mon, 28 Dec 2026 18:01:22 -0700
+Subject: [PATCH v6 15/25] i2c: rk3x: Restore dividers only for a prepared
+ clock increase
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,94 +97,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-submit-clk-parent-abort-v1-v6-14-711ca1c55cfa@gmail.com>
+Message-Id: <20261228-submit-clk-parent-abort-v1-v6-15-711ca1c55cfa@gmail.com>
 References: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Dmitry Osipenko <digetx@gmail.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, linux-tegra@vger.kernel.org
+ Andi Shyti <andi.shyti@kernel.org>, Wolfram Sang <wsa@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, Doug Anderson <dianders@chromium.org>, 
+ Max Schwarz <max.schwarz@online.de>, linux-arm-kernel@lists.infradead.org, 
+ linux-i2c@vger.kernel.org, linux-rockchip@lists.infradead.org
 X-Mailer: b4 0.17-dev
 
-If an earlier clock notifier vetoes a rate change, or if the EMC has
-no timing for the proposed rate, the Tegra20 EMC can rewrite its shadow
-registers and force a timing update even though it staged nothing.
+When a clock rate increase is vetoed before the controller programs
+its dividers, ABORT still enables the peripheral clock and rewrites
+the tuning and divider registers. An earlier notifier may have vetoed
+the change, or this driver may have rejected the proposed timings.
 
-ABORT starts at the head of the notifier chain. Reserve the guard
-before programming the shadow registers and release it on a failed
-lookup. Restore the old timings only for a matching preparation.
+Reject a zero input rate before calculating timings. Reserve each
+validated change and track the input rate covered by the dividers.
+Only a matching ABORT can undo an increase programmed in PRE.
 
-Keep waiting for the EMC handshake on POST. The timing helpers already
-log failures, so let other notifiers finish even on a lookup error
-during rollback or a handshake timeout.
+If another notifier compensates for a faster parent, POST can report
+the original input rate. Recalculate the dividers if the result differs
+from the rate covered by PRE. Keep an enclosing change's dividers in
+place across nested notifications.
 
-Fixes: 96e5da7c8424 ("memory: tegra: Introduce Tegra20 EMC driver")
+Fixes: 249051f49907 ("i2c: rk3x: handle dynamic clock rate changes correctly")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Cc: Thierry Reding <thierry.reding@kernel.org>
-Cc: Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Dmitry Osipenko <digetx@gmail.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-tegra@vger.kernel.org
+Cc: Andi Shyti <andi.shyti@kernel.org>
+Cc: Wolfram Sang <wsa@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Doug Anderson <dianders@chromium.org>
+Cc: Max Schwarz <max.schwarz@online.de>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-i2c@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
 ---
- drivers/memory/tegra/tegra20-emc.c | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ drivers/i2c/busses/i2c-rk3x.c | 26 +++++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/memory/tegra/tegra20-emc.c b/drivers/memory/tegra/tegra20-emc.c
-index 5a6af74d5384..39e395150e43 100644
---- a/drivers/memory/tegra/tegra20-emc.c
-+++ b/drivers/memory/tegra/tegra20-emc.c
-@@ -188,6 +188,7 @@ struct tegra_emc {
- 	struct tegra_mc *mc;
- 	struct icc_provider provider;
- 	struct notifier_block clk_nb;
-+	struct clk_notifier_guard clk_guard;
+diff --git a/drivers/i2c/busses/i2c-rk3x.c b/drivers/i2c/busses/i2c-rk3x.c
+index 9ec3beced9f9..972378aa4ab1 100644
+--- a/drivers/i2c/busses/i2c-rk3x.c
++++ b/drivers/i2c/busses/i2c-rk3x.c
+@@ -179,6 +179,8 @@ struct rk3x_i2c_soc_data {
+  * @clk: function clk for rk3399 or function & Bus clks for others
+  * @pclk: Bus clk for rk3399
+  * @clk_rate_nb: i2c clk rate change notify
++ * @clk_guard: clock change that reserved the divider settings
++ * @divider_rate: input rate covered by the dividers after PRE
+  * @irq: irq number
+  * @t: I2C known timing information
+  * @lock: spinlock for the i2c bus
+@@ -202,6 +204,8 @@ struct rk3x_i2c {
  	struct clk *clk;
- 	void __iomem *regs;
- 	unsigned int dram_bus_width;
-@@ -312,26 +313,32 @@ static int tegra20_emc_clk_change_notify(struct notifier_block *nb,
+ 	struct clk *pclk;
+ 	struct notifier_block clk_rate_nb;
++	struct clk_notifier_guard clk_guard;
++	unsigned long divider_rate;
+ 	int irq;
  
- 	switch (msg) {
+ 	/* Settings */
+@@ -932,6 +936,9 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
+ 
+ 	switch (event) {
  	case PRE_RATE_CHANGE:
-+		if (!clk_notifier_prepare(&emc->clk_guard, cnd))
-+			return NOTIFY_BAD;
++		if (!ndata->new_rate || clk_notifier_is_prepared(&i2c->clk_guard, ndata))
++			return NOTIFY_STOP;
 +
- 		err = emc_prepare_timing_change(emc, cnd->new_rate);
--		break;
-+		if (err)
-+			clk_notifier_complete(&emc->clk_guard, cnd);
-+		return notifier_from_errno(err);
+ 		/*
+ 		 * Try the calculation (but don't store the result) ahead of
+ 		 * time to see if we need to block the clock change.  Timings
+@@ -941,19 +948,28 @@ static int rk3x_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
+ 						&calc) != 0)
+ 			return NOTIFY_STOP;
  
- 	case ABORT_RATE_CHANGE:
--		err = emc_prepare_timing_change(emc, cnd->old_rate);
--		if (err)
--			break;
-+		if (!clk_notifier_complete(&emc->clk_guard, cnd))
-+			return NOTIFY_DONE;
+-		/* scale up */
++		if (!clk_notifier_prepare(&i2c->clk_guard, ndata))
++			return NOTIFY_STOP;
++
++		i2c->divider_rate = max(ndata->old_rate, ndata->new_rate);
+ 		if (ndata->new_rate > ndata->old_rate)
+ 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
  
--		err = emc_complete_timing_change(emc, true);
-+		if (!emc_prepare_timing_change(emc, cnd->old_rate))
-+			emc_complete_timing_change(emc, true);
- 		break;
- 
+ 		return NOTIFY_OK;
  	case POST_RATE_CHANGE:
--		err = emc_complete_timing_change(emc, false);
-+		clk_notifier_complete(&emc->clk_guard, cnd);
-+		emc_complete_timing_change(emc, false);
- 		break;
- 
+-		/* scale down */
+-		if (ndata->new_rate < ndata->old_rate)
++		if (clk_notifier_complete(&i2c->clk_guard, ndata)) {
++			if (ndata->new_rate == i2c->divider_rate)
++				return NOTIFY_OK;
++		} else if (clk_notifier_is_prepared(&i2c->clk_guard, ndata) ||
++			   ndata->new_rate >= ndata->old_rate) {
++			return NOTIFY_OK;
++		}
++		if (ndata->new_rate)
+ 			rk3x_i2c_adapt_div(i2c, ndata->new_rate);
+ 		return NOTIFY_OK;
+ 	case ABORT_RATE_CHANGE:
+-		/* scale up */
+-		if (ndata->new_rate > ndata->old_rate)
++		if (clk_notifier_complete(&i2c->clk_guard, ndata) &&
++		    ndata->old_rate && i2c->divider_rate > ndata->old_rate)
+ 			rk3x_i2c_adapt_div(i2c, ndata->old_rate);
+ 		return NOTIFY_OK;
  	default:
- 		return NOTIFY_DONE;
- 	}
- 
--	return notifier_from_errno(err);
-+	return NOTIFY_OK;
- }
- 
- static int load_one_timing_from_dt(struct tegra_emc *emc,
 
 -- 
 2.53.0
