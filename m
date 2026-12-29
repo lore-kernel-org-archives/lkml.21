@@ -1,61 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.67
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798570043;
-	b=pmgSjYT6l+ikVSb+LHbICm5zjLGKXh8vI59D4QJiAiKs2zUdE/lwJRizaMV74HTblIbD
-	 0OehKVZS0L17O8wo7Jdk5kautrrv+wNDqDVzOw5lcaKS6yRVC6Di8CEbp+e5gg0rXVzcj
-	 He/Hf7res+sKbclCHg9gIEiFvPuNK8QT7urgNddFgFeH/ZP3MfM+J9A68k04ckv2jtsJw
-	 9Bua8hPudVf1GyonoJAwfrN0np/V994hyk0Ew2k35hN/S1Rgzdko3t1xUgfp+nI1HafVj
-	 EJb5jx69JlbALDA71yj3uV8eDJgNA8glSeiEG2RMtrX97t16I8DWxkpiq/mKMXVkTWA==
+	t=1798570051;
+	b=E/HVjn7Cvc5HPo4Rzgn3UNg4An1sCOo/8tcP4qxuXlg6n3aJK6jjSL/Ngwr+GkITXY85
+	 Dto3ks6Ho2rJn8gdkMtozpbVOG6Idr8MNv8aWcOPDczTz7UQXyBpywi0dk0/2DyooJ45H
+	 ns/y0inRA44IzELBGD1Gcuit7ZzBor9OzaeMHREOrBIZBZLyzmRhCdrbfK9FIJRc3KPhE
+	 39r9XXWFBXpQq+zILBY8ZVWYBWYGNUY4XXPn4+wYkMHInj0KETOkMU41OthTpZq6cES32
+	 r2pD5YCQYppG+Xy80jWN8bpHXNwRjl4TFWA9KA+NlLB92T11d3yZOo16e2qUC/c5UPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798570043;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-JNJ;
-	bh=Wy8mcEdFB9LkY3P/39JJiK7NYpZB6LJsFeX2O0pzhR4=;
-	b=MrrZJFzUyRCJx1G3xnSeKKdGD/autv0NgXzs8qHSpgrhXaHJJtF4Zt+kICqd+FUvrNuj
-	 zyxBKKd30a5LxG56wUGeArvpC9+XAlXSAATsfEuiSZa4tNxBn17Kcbf8aUValstU9DGqT
-	 X/q+Q48wxkppRAxsNauTiEiVehFLXONZ2qNtIxdTy3Zwrd+CLLnMvzjzI/iUPKSFB6gw0
-	 vyvtx4dY5N+YavxsgCVH+RZ2Skn090P1q6IMJn3YRHqI/TwN2P6nIu2dyOh0pUoZZ/SZT
-	 3nGpjmlxTvmXwuSYCqZ1M2wlx45G84QHY7UD0WK7i6kjy+CAOHP+W1jzWB7IoNswiTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798570051;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=d951O/wkkRnmW5SGXLAIz/iSkhgyvb01dCQMU0WwjmM=;
+	b=XmVefL7kRfBFV2353yplwG2+NikxJhqsd9co5ZnBEGYHneHT/OQCjRkUrUSa7FfUowzs
+	 1SeenAS17Wtrx2XiBUKXqzACo9KelThA4vhDsWk7bMCqCV/9TC6ScsaHlD/UE+QNs9y0A
+	 yDBZBZLu48xDxdrdhD6/t8mf9zQgzKKflkcNUXJGpnCXzfUPkWtR95kkWExrgmf7MkGtI
+	 b1/BNMBGThfJ5l55kqG1GmlPfkhebsMNDm+rH8HiVSDgYw8pgdCeieQUa4tyBbAX2uZnT
+	 7geymDWzfEYncA7pPEXrDhoaazAoenzpURMVSylnRyIl7FJX4OLpoXyb7JSwKgj+Lzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=NW1rVfCU;
-	arc=none smtp.remote-ip=57.103.78.67
-Received: from outbound.st.icloud.com (st-2002i-snip4-4.eps.apple.com [57.103.78.67])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlSFTsRm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA63606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:47:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DA63606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C408606A31F;
+	Tue, 29 Dec 2026 18:47:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=NW1rVfCU
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-9 (Postfix) with ESMTPS id 9B8CA180100F;
-	Tue, 29 Dec 2026 18:47:19 +0000 (UTC)
-X-ICL-RepId: 01a2c320-d8fe-791b-8d3e-96a8e3e7ffb2
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798570041; x=1830106041; bh=Wy8mcEdFB9LkY3P/39JJiK7NYpZB6LJsFeX2O0pzhR4=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=NW1rVfCUi5p8f9dV1Kw2TCUNjP+hV8StAVN/nnkIowzrGV5aClQrAzoUInzXtTb7OmSomgyEh1FmKGEWrCzayUSgnpXFH2Uv6e52KtF1YTQxYpobSthkN7Fcq4zFTNhyn6sB4PCLmsmanEg0NW2eCDdksfIkPC2deDf8j8J61B2xuZNkzwWBzMMLqP+gELngVIS7DF8Qf6NYT1pCwVHUHsX+wvYaAZH+gcVvi97ta04wTkmAgtFq1vijaUTsUhTudrDY/RCERh/Wa2ASa3jqyrJiBadvc8a+b38l+KwlQlrn1SKNhkwW6ABS53mauGJ/8wy+bwhu/gfKF6Up8PMX/Q==
-Received: from localhost.localdomain (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-9 (Postfix) with ESMTPSA id C5EFC18000A2;
-	Tue, 29 Dec 2026 18:47:17 +0000 (UTC)
-From: Dominik Frisch <dominik.a.frisch@icloud.com>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Yun Wang <arsenova@a7snv.com>,
-	io-uring@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Dominik Frisch <dominik.a.frisch@icloud.com>
-Subject: [PATCH v2] io_uring: start a linked timeout before the first attempt in io-wq
-Date: Tue, 29 Dec 2026 19:46:41 +0100
-Message-ID: <20261229184643.98541-1-dominik.a.frisch@icloud.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <4b7a155b-99e4-453d-bea5-cb261cd54d33@kernel.dk>
-References: <20261227180629.76244-1-dominik.a.frisch@icloud.com> <4b7a155b-99e4-453d-bea5-cb261cd54d33@kernel.dk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlSFTsRm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCC201F000DC;
+	Tue, 29 Dec 2026 18:47:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798570051;
+	bh=d951O/wkkRnmW5SGXLAIz/iSkhgyvb01dCQMU0WwjmM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=MlSFTsRmH5vJRT9YWc7WcXVNWptIpplm1BDhn21HPnN002YWobUsIx9/JQlwKvmZ5
+	 Jycc8gbOLnUfvO/xnf1cjvFNRNUSAov5abkM15VcxZbTRjZFUSlzSu/vCVIy/YZuln
+	 KDxRBhQcCz7sqdDeDaI6D5yPqis5eb3ZhIuIU5h64i6ZOQUSvBz6pqo2fPvpK6MpNw
+	 QXGwNN63EPAH3bNdyE6GxBmTwJWP6sRmoOgJ/B8OyqoaFvZ8m5n4U5w/Qw767D3Faf
+	 dHICma/9GX0jFto3/RszHQe4IYcRCk/f6R0492jdGm8zLJJJn1/ueGjWLKbhpSyDur
+	 1BRsWinAzGWOQ==
+Date: Tue, 29 Dec 2026 18:47:19 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Rodrigo Alencar via B4 Relay
+ <devnull+rodrigo.alencar.analog.com@kernel.org>
+Cc: rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
+ linux-iio@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH v2 11/11] docs: iio: add documentation for the admv1355
+ driver
+Message-ID: <20261229184719.00a322da@jic23-hlaptop>
+In-Reply-To: <20261221-admv1355-driver-v2-11-c8e081967204@analog.com>
+References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
+	<20261221-admv1355-driver-v2-11-c8e081967204@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,125 +69,308 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: m6c0HxqWKoop-Favov2R2Hsedum1o6Vu
-X-Proofpoint-ORIG-GUID: m6c0HxqWKoop-Favov2R2Hsedum1o6Vu
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA3NCBTYWx0ZWRfXzjUmMM8x2+8Y
- qIG7mtOh1nZ1oQiJNkprc0oy452EjaTsk0Ix5Xvclw37N++3+cO40BdOkZGp29Nfh2D/KIudprM
- DXpO9+rdfyQeTbUc6cO3LoSbF3PI88gphHQMRaQrqyERdGBSBwC6KNsSTCFsR4NhxLl8hhapK8Z
- 4K5eH+jaPOedrECz3/e7RhIYKu1Blnw7VXXpxPCVNBFu0SJNFB9Q4vdfIS8eVUSGhuLL+Ojy8zd
- DgnLE6WQZn96q6Fe4so3MyTJq/m0tHc902gBfJ4C470LQ6Zaq1dcaADa5rN7rIn7lprXJAa6iNe
- tAPid5nVjGj+/MQtHnDAreJ+D7NgC0kAQBg0VQhyA/Iz0UaG/rfGUCUKWg7ZUc=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA3NCBTYWx0ZWRfXx0Na1l0O//G2
- iEgCJOtmI9tTG6DnH9nJFeBWmaan1r/XrUmi0K+ztq0lMRk38DQKIVWnlmjTalSH3SDpOfV/deY
- zqOhdjuIjqSI5nA3R9JcH6DCrL5amJY=
-X-Authority-Info-Out: v=2.4 cv=Zsh4uN7G c=1 sm=1 tr=0 ts=6b340038
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=diqOeE_tZd5x2ABf:21 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=0kMCx4jyGeMA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=AZoGnDOZhPiq548KR6q9:22 a=RKZYdrCfCo-aMvuV6FxS:22 a=VwQbUJbxAAAA:8
- a=v3ZZPjhaAAAA:8 a=JqCWBdD6db2_DUCl7HIA:9
-X-JNJ: AAAAAAABCKirTSbP9Es0waxCd+2hpcYfRQF02rZzwe3VTyG+dCHLXUQHM8D3xjbkFsWzOU
- psxszty1TU8txQ0cFla865jrClp8jYVy+HKo0/bTUV63Ry6bUkezQ3eMt4Nll2uln5XQ3G
- InwkIfJe30inGSsO87QRswq2nOphs0VedavoGLdtf0Q9zzGoISS5qp26NDXtbfCrafpojW
- JSnA9fiR0tlup7/H3DyQYQ7Wn+1tDaf77TWtUtEbeg5FjBB7mytRvXd2XFGEFv//BBDcBx
- DUIV5oN998rh4SBj3/yqP3RkBkV4NKDh7sqYSzdppxhMxeDbMuswV8gQweYAfFARqylMBS
- JOKTNV+rS5S445kkS61/uisis2NJKajM2sL3b44qe/SEzINulPw8/MggMi4/xqVVlwUoY7
- GLVtevdEYo2kHDuzWtVoF3CBA0dC+kYhwMNrHwNXceUMktX0M22s44G1KyLtOQRuaWbxVl
- QG6BMQimuavlxKRMU0gMshCwIDpG3rgq2TSRhFflqQur2EuBymBkUFOhqE4+SRfnANB6I0
- iT5Q4GONfCwfwCQ9oI7M6faa8qKjgVm/G8vZBq/OjBF7R52FzFBYll6DkfEsnOKDGoyD6y
- Jtird8OOzA076P3N2ODnE2poHLt0gAHR2SZqeeJwlO8seTcGECosmdvECitqFHNHEFULp5
- mkyoMwwk2riHCC2NU7Ygu20ATh/Jf+jhoKnZUwv1rJLxrsvwqzX0LcB62QhX58kEqngpkm
- jVP0Wyu+u2Do1LEVSZGzSMNikudDOohCBE5v27UCfj6xW8oWTbcEuXe0N6egGjszWJSHK3
- md058UZSCwWqHjRFRHTvEP1g2qXd1jA31vBnsdiV3Np8gfnOQQ5ocmUC0ZmAD9uisoTbvY
- 2LZUuU009FEWdkfk2jti478oOw96bHAiEW1FER3P9kVMzkusbA8vXjodIZ7SQyPUitYqRB
- XuxTyOR7SwJCbTntGFA0FM29CQew6aHer/raBLsXkCEHTikIlNPty0gnwtOlBKy9rpVksL
- /8SJrCHUbHK5pGHNoNuIcsZT2HsHlLU9UqPHxOGyoRgsGS2Jqm4DNHLvRE+EdaDfndrfiW
- poHTlOAIKtDrMRy0d2C6Hl+7cno0cHb4BdJbCUuY6OHJqcf/HkmO7fym+eZplJ7kvODKpz
- CtAtCfEKEdcWR3V/FNv2h/nWNsagWDAOHMARtsW59WJvvDRso1NYklOAslSVBSb9x/h16M
- MsP1Y/wt7CRUSsNBH+jMYiZDJXzNVjmairfv6SWSrK/bObg=
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-A linked timeout never fires if the first attempt of its request is made by
-an io-wq worker and that attempt blocks or only arms poll. Neither the
-request nor the timeout completes. Three kinds of requests are affected:
+On Mon, 21 Dec 2026 10:16:06 +0000
+Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
 
-- opcodes that always run in io-wq, such as a splice from an empty pipe,
-  and an IOSQE_ASYNC open of a FIFO
-- a request that follows another one in a link, if the worker that finished
-  the first one goes on with it, such as a read from an empty pipe after an
-  fsync
-- an IOSQE_ASYNC multishot accept or recv, for which io_wq_submit_work()
-  arms poll without calling io_issue_sqe()
+> From: Rodrigo Alencar <rodrigo.alencar@analog.com>
+> 
+> Document the ADMV1355 driver: the channels and their attributes for the
+> inputs, the LO and mixer, and the RF output, and the lookup tables,
+> including the firmware formats used to load them and usage examples.
+> 
+> Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
+> ---
+>  Documentation/iio/admv1355.rst | 556 +++++++++++++++++++++++++++++++++++++++++
+>  Documentation/iio/index.rst    |   1 +
+>  MAINTAINERS                    |   1 +
+>  3 files changed, 558 insertions(+)
+> 
+> diff --git a/Documentation/iio/admv1355.rst b/Documentation/iio/admv1355.rst
+> new file mode 100644
+> index 000000000000..e5dc0cfd9572
+> --- /dev/null
+> +++ b/Documentation/iio/admv1355.rst
 
-io_wq_submit_work() used to start the timeout before it issued the request.
-Since the commit below, __io_issue_sqe() prepares the timeout and queues it
-only after def->issue() returns, which is too late for the first two kinds
-and is not reached for the third.
+> +Inputs
+> +======
+> +
+> +Only one input feeds the mixer, selected by the ``adi,input-mode`` devicetree
+> +property, as it depends on how the board is wired:
+> +
+> +- ``baseband``: baseband I/Q inputs (BB_IP, BB_IN, BB_QP and BB_QN balls),
+> +  which bypass the IF signal chain, so the ``if_complex`` channel and its
+> +  children are not present.
+> +- ``if-complex``: complex IF I/Q inputs.
+> +- ``if-hybrid``: IF hybrid input (IF_HYB ball), whose 90 degree hybrid feeds
+> +  the I/Q paths of the IF signal chain.
+> +
+> +The complex IF input has a low path (1 GHz to 4 GHz) and a high path (3 GHz to
+> +12 GHz), selected by the ``band`` attribute of ``if_complex`` (``low`` or
+> +``high``). With the IF hybrid input, ``band`` returns ``-EOPNOTSUPP``.
+> +
+> +The ``hardwaregain`` of ``if_i`` and ``if_q`` sets the IF fine-adjust
+> +attenuators, from 0 dB to -1.5 dB in 0.1 dB steps, to correct the I/Q
+> +amplitude imbalance, with both the complex IF and the IF hybrid inputs.
 
-Start the timeout in io_wq_submit_work() again. __io_issue_sqe() then finds
-REQ_F_ARM_LTIMEOUT cleared, and nothing changes for requests that are first
-issued inline.
+If it is an imbalance correction is calibscale more appropriate?
+Would line up with calibbias and calibscale below.
 
-Fixes: b53e523261bf ("io_uring: always arm linked timeouts prior to issue")
-Cc: stable@vger.kernel.org
-Suggested-by: Jens Axboe <axboe@kernel.dk>
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Dominik Frisch <dominik.a.frisch@icloud.com>
----
-v2: Use Jens's diff, which arms the timeout in io_wq_submit_work() and also
-    covers multishot requests. Describe the linked requests that Yun found.
-    I left out Yun's Tested-by, since the code is different.
-v1: https://lore.kernel.org/io-uring/20261227180629.76244-1-dominik.a.frisch@icloud.com/
+> +
+> +When the baseband inputs are driven with a common-mode voltage of 0.5 V or
+> +less, the mixer gate bias must be set manually. The voltage is given by the
+> +``adi,baseband-vicm-microvolt`` devicetree property, only used with the
+> +baseband input.
+> +
+> +
+> +LO and mixer
+> +============
+> +
+> +The LO input frequency is given by the ``frequency`` attribute of the ``lo``
+> +channel, and the LO tunable filters are set from it:
+> +
+> +- with an LO input clock in the devicetree, the attribute reports the clock
+> +  rate, and the filters are updated on clock rate changes. Writing the
+> +  attribute returns ``-EBUSY``. The LO input clock is only supported on 64-bit
+> +  platforms, as the LO rates do not fit the 32-bit clock rates.
+> +- otherwise, the LO frequency is written to the attribute, from 8.85 GHz to
+> +  27.5 GHz, which also updates the filters. Until it is written, reading it
+> +  returns ``-ENODATA``, the filters keep their reset defaults, and the
+> +  automatic LO nulling is not available.
 
-Tested on c67911f7fb42 (io_uring-7.5), x86-64, in a VM, with KASAN and
-lockdep. "hang" means no completion within 2 seconds:
+Your dt docs imply there is a path by which an fpga can configure the filters
+directly via ADD_F inputs.  In that case is this writable?  I see some stuff
+on the lookup table selection below.  Perhaps refer forwards to that.
 
-                                   7.5    v1     v2
-  splice                           hang   ok     ok
-  openat of a FIFO, async          hang   ok     ok
-  read, recv, send, splice after
-    an async nop or an fsync       hang   ok     ok
-  multishot accept, async          hang   hang   ok
-  multishot recv, async            hang   hang   ok
+> +
+> +.. flat-table::
+> +   :header-rows: 1
+> +
+> +   * - Attribute
+> +     - Description
+> +
+> +   * - ``in_altvoltage0_frequency``
+> +     - LO input frequency in Hz, only writable without an LO input clock.
+> +
+> +   * - ``in_altvoltage0_sideband``
+> +     - Mixer sideband: ``lower`` when the RF output is below twice the LO
+> +       frequency, ``upper`` when above.
+> +
+> +   * - ``in_altvoltage0_filter_type``
+> +     - LO tunable filter settings: ``narrowband`` (default), tuned for each LO
+> +       frequency range to minimize spurious mixer products, or ``wideband``,
+> +       for an LO frequency that changes continuously, at the expense of
+> +       spurious products.
 
-With v2 the same requests also pass 500 to 3000 loops each with timeouts of
-1 ns and 50 us. Read, recv, send and splice requests that finish before the
-timeout pass 500 loops each. The liburing tests at f81af56, 274 programs,
-show no failure that comes from the patch: zcrx fails with and without it,
-iowait fails now and then without it, and sq-full-cpp did not start for
-lack of libstdc++. No reports in dmesg.
+Can we do better than narrowband and wideband?  Normally this is about filter
+design not width.  That is via the 3db points.
 
-One note on ltimeout-iowq.c: here the FIFO and accept loops with short
-timeouts sometimes hang, accept also on the unpatched kernel. They stop
-doing so if each loop uses its own user_data. The linked timeout cancels by
-user_data and stops at the first running match, so I think it finds the
-request of the previous loop, which its worker has not let go of yet.
+> +
+> +   * - ``in_altvoltage0_calibbias_calibration``
+> +     - Write 1 to run the automatic LO nulling, which minimizes the LO leakage
+> +       at the RF output. Only with the complex IF or IF hybrid input
+> +       (``-EOPNOTSUPP`` otherwise), and for an LO from 12.5 GHz (``-EINVAL``
+> +       otherwise). A temperature read also runs the LO nulling loop, which
+> +       loses the automatic offsets, so the driver runs the automatic LO
+> +       nulling again after it, unless the manual offsets or the filter LUT
+> +       are in use, or the automatic LO nulling is no longer supported.
+> +
+> +   * - ``in_altvoltage0_i_calibphase``, ``in_altvoltage0_q_calibphase``
+> +     - LO I/Q phase adjustment, from 0 to 31 with a typical step of 0.6
+> +       degrees, to correct the quadrature phase imbalance.
+> +
+> +   * - ``in_altvoltage0_i_calibbias``, ``in_altvoltage0_q_calibbias``
+> +     - Manual LO nulling offsets, from -128 to 127. Writing either offset
+> +       switches both paths from the automatic LO nulling to the manual offsets.
+> +
+> +The sideband rejection is optimized with the LO phase adjustments and the IF
+> +fine-adjust attenuators, while measuring the image at the RF output.
+> +
+> +
+> +RF output
+> +=========
+> +
+> +.. flat-table::
+> +   :header-rows: 1
+> +
+> +   * - Attribute
+> +     - Description
+> +
+> +   * - ``out_altvoltage0_band``
+> +     - RF output chain: ``low`` (17.7 GHz to 34 GHz) or ``high`` (30 GHz to
+> +       55 GHz). The mixer band follows the selection.
 
- io_uring/io_uring.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Is this something we expect to change at runtime or a feature of the surrounding
+circuitry / application.
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index d710c2232..963089f1b 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -1698,6 +1698,18 @@ void io_wq_submit_work(struct io_wq_work *work)
- 		goto fail;
- 	}
- 
-+	/*
-+	 * The first issue attempt may block, or may only arm poll for a
-+	 * multishot request and never get to __io_issue_sqe(). Start a
-+	 * linked timeout before either.
-+	 */
-+	if (req->flags & REQ_F_ARM_LTIMEOUT) {
-+		struct io_kiocb *link = __io_prep_linked_timeout(req);
-+
-+		if (link)
-+			io_queue_linked_timeout(link);
-+	}
-+
- 	/*
- 	 * If DEFER_TASKRUN is set, it's only allowed to post CQEs from the
- 	 * submitter task context. Final request completions are handed to the
+> +
+> +   * - ``out_altvoltage0_hardwaregain``
+> +     - Gain of the RF attenuators DSA1 and DSA2 combined, from 0 dB to -30 dB
+> +       in 1 dB steps. Following the datasheet RF gain policy, the attenuation
+> +       is applied with DSA1 first, from 0 dB to 15 dB, then DSA2, to optimize
+> +       the output P1dB and IP3. For the best mixer performance, keep the gain
+> +       at 0 dB.
+> +
+> +   * - ``out_altvoltage0_filter_low_pass_raw``
+> +     - RF low-pass filter setting, from 0 to 15, in both RF bands. The higher
+> +       the setting, the lower the cutoff frequency. Defaults to 0, the
+> +       highest cutoff.
+> +
+> +   * - ``out_altvoltage0_filter_high_pass_raw``
+> +     - RF high-pass filter setting, from 0 to 63, in the high band only. The
+> +       higher the setting, the lower the cutoff frequency. Defaults to 63,
+> +       the lowest cutoff.
+> +
+> +The datasheet does not characterize the cutoff frequency of each filter
+> +setting, so the settings are unscaled.
+> +
+> +
+> +Lookup tables
+> +=============
+> +
+> +The device has two LUTs to switch its settings without SPI accesses:
+> +
+> +- the filter LUT, with two pages of 32 entries. Each entry sets the LO
+> +  filters, RF band, mixer band and sideband, LO phase and nulling offsets,
+> +  IF fine-adjust attenuators, RF filters and GPO_F0 to GPO_F5 outputs.
+> +- the gain LUT, with 67 entries, each setting the DSA1 and DSA2 states and the
+> +  GPO_G0 to GPO_G4 outputs.
+> +
+> +The LUT entry is selected by a pointer, from one of these sources, given by the
+> +LUT configuration, see `Loading the LUTs`_:
+> +
+> +- the ADD_F0 to ADD_F4 (filter) or ADD_G0 to ADD_G5 (gain) balls.
+> +- an SPI pointer, set through the preset attributes.
+> +- a state machine, stepped by the ADD_F4 (filter) or ADD_G5 (gain) ball rising
+> +  edges, and reset by the ADD_F3 (filter) or ADD_G4 (gain) ball.
 
-base-commit: c67911f7fb426df888ebe51d4375303151e3b549
+What controls which of these is in use?
+
+> +
+> +Optionally, the LUT outputs are applied on the LOAD ball rising edges only.
+> +
+> +Each LUT entry is a preset, applied through the preset attributes:
+> +
+> +.. flat-table::
+> +   :header-rows: 1
+> +
+> +   * - Attribute
+> +     - Description
+> +
+> +   * - ``filter_preset``
+> +     - Filter LUT entry, from 0 to 63, where the entries 32 to 63 are those of
+> +       page 1. It is a device attribute, as the filter LUT controls settings of
+> +       all the channels.
+
+Hmm. Alternative to this is a bunch of _en attributes and when any one is enabled
+they others are disabled. That does give a cleaner option for what you are covering
+with -1 here. I will think a bit more about this.
+
+This smells a bit like the _symbol stuff so maybe the single filter setting makes
+sense.  Mapping it to symbol feels like a stretch too far.
+
+> +
+> +   * - ``out_altvoltage0_hardwaregain_preset``
+> +     - Gain LUT entry, from 0 to 66.
+> +
+> +The ``_available`` attributes give the valid presets, ``[-1 1 63]`` and
+> +``[-1 1 66]``, and the presets work as follows:
+> +
+> +- writing an entry selects it through the SPI pointer, along with the page for
+> +  the filter LUT, then enables the LUT, which applies the LUT configuration and
+> +  restarts the state machine. With the balls or the state machine as pointer
+> +  source, the hardware selects the entry, within the written page for the
+> +  filter LUT.
+> +- while the LUT is enabled, writing an entry switches to it immediately, or on
+> +  the next LOAD rising edge, without restarting the state machine.
+
+How do we know if it is immediate or next load rising edge?
+
+> +- writing -1, or any negative value, disables the LUT.
+> +- reading returns the entry being applied, whatever the pointer source, or -1
+> +  while the LUT is disabled.
+> +- writing an entry before the LUT is loaded returns ``-ENODATA``.
+
+Using then magic -1 isn't a nice ABI. Have a separate _en attribute for whether
+it is in use or not.
+
+> +
+> +While a LUT is enabled, the settings it controls follow the applied entry:
+> +
+> +- the gain LUT controls the RF gain.
+> +- the filter LUT controls the RF band, RF filters, sideband, LO frequency and
+> +  filter type, LO phase and nulling offsets, and IF fine-adjust attenuators.
+> +
+> +Reading the attributes of those settings returns the values applied by the LUT,
+> +read back from the device, except for the LO frequency and filter type, which
+> +return ``-EBUSY``, as the LUT entries hold raw LO filter settings. Writing them
+> +returns ``-EBUSY``, as does running the automatic LO nulling while the filter
+> +LUT is enabled. Disabling the LUT takes the settings back to their last written
+> +values.
+> +
+> +The RF filters are the exception, as they have a bypass after the LUT: writing
+> +``out_altvoltage0_filter_low_pass_raw`` or
+> +``out_altvoltage0_filter_high_pass_raw`` while the filter LUT is enabled
+> +overrides the LUT setting of that filter, and reading it returns the written
+> +value. Writing ``filter_preset`` again takes both filters back to the LUT.
+
+So if we had an _en attribute for the LUT then it would disable if those were written
+and we'd have to to reenable it.  Feels like that is both a cleaner interface
+and more inline with existing ones.
+
+> +
+> +Loading the LUTs
+> +----------------
+> +
+> +The LUTs are loaded through the firmware upload framework, named
+> +``iio:deviceX:filter_lut`` and ``iio:deviceX:hardwaregain_lut``. Each blob has
+> +a 20-byte header, with the LUT configuration, followed by all the LUT entries,
+> +so the blobs have a fixed size: 852 bytes for the filter LUT, with the 32
+> +entries of page 0 followed by the 32 entries of page 1, and 154 bytes for the
+> +gain LUT. The multi-byte header fields are big-endian. Both filter LUT pages
+> +share the LUT configuration.
+> +
+> +An upload writes the LUT entries and stores the LUT configuration, applied when
+> +the LUT gets enabled through its preset. Uploading is rejected while the LUT is
+> +enabled, with the ``device-busy`` upload error. If writing the LUT entries
+> +fails, the LUT is left unloaded.
+> +
+> +The ``crc`` field is the CRC-32 (IEEE 802.3, bit-reflected) of the data
+> +following it, with a zero seed and no final inversion. In Python, it is
+> +``zlib.crc32(data, 0xffffffff) ^ 0xffffffff``.
+> +
+> +.. flat-table:: Filter LUT header (20 bytes)
+> +   :header-rows: 1
+> +
+> +   * - Offset
+> +     - Size
+> +     - Field
+> +     - Description
+> +
+> +   * - 0
+> +     - 4
+> +     - ``magic``
+> +     - ``0xAD1355F0``
+> +
+> +   * - 4
+> +     - 4
+> +     - ``crc``
+> +     - CRC-32 of the data from offset 8
+> +
+> +   * - 8
+> +     - 2
+> +     - ``version``
+> +     - ``0x0001``
+> +
+> +   * - 10
+> +     - 1
+> +     - ``mode``
+> +     - Pointer source: 0 for the balls, 1 for the SPI pointer, 2 for the
+> +       state machine
+
+Ah. Here is how we know which control method is in use.
+
+Jonathan
+
