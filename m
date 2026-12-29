@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798533363;
-	b=kMKaa1pnJTtCKTHSnjN9IAew7nbcWvMdG5Q6tBBFjOEOOl7j6awZ0TGULarTKJE+glR4
-	 3NrWKr1iQ4RqQV1TCw/bJ/rAWvhH5GlzNwkEz/zBROKcR22WPgzLR7n7xnHpzblehW1VA
-	 qYZ5wDSLtO69u3Y1WTElcDZJDz01A/Xh/13L2TlgDgGhavWjpffY/4KyRTcf+E5UPJAIA
-	 4TDuHVHeYrmRw8Z7QTNzxTBjNxQWqIOOofZUuF4tpNB3Hao56WyNrFAzGI+m1MN/Pi0vK
-	 LTmKiuwFPfYm12SYBFGbTiyTfT0j1uvYuiu6DbO1UA4n2SDLvaDEzRMsy3tb79uOZIg==
+	t=1798533468;
+	b=sPRmYIOJtdSXlf3AVky7rXtrI56peRMjnBVK+9eVRx5PzEAHLlLQ+rpdK9PCdy3CWZbc
+	 ekTevy7elxsd6s7t0u49/A6ZYOeIBzXV6rzV99auvFYSDgvQdh2LeZUzfNgJkv6FJtUSi
+	 mUms4DujN2XsSHzVe/YHnqiJYfVw/t7kedNqRnZof6+Jkw1ASYRsJCvY2JUcB+x44f+wh
+	 CAbSt/XgCxDGkKBZCOD/oXlFDLuoEwYuFLVE7kdFlQ+zMbm2VAWlTY9pvteMze6fHbCKa
+	 7fbPVwWaeONhnRMLX9r069Vw8CPu8C5/kpbRN+rzzYmQf1lJZVxi+LFlRzzrSjbMVMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533363;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=v52CeEiofSZL1/dPv74XFTy9DkpbXlJ9iHMcSFw+Oyc=;
-	b=2X3kS1wF+fd+j1MHh2Mx5nYWgcGAesoCpDLKVpYTvYpHHAce7Sm5bwHRGvNlupJ13fbq
-	 ESJGpR7O4pra3Oy0G3/tOf2eOpRvtG5sM+dmAnCnRyAfKphYQV4ucxFHn0vNRojbIeemo
-	 BUmNDiQeT5kMMhXovAW+bog+6HhbmHS9bCUBCSPdVfYjbcT/q09aYNxRAtvOP1FZUrag8
-	 YGKBJZmEY/rZeWawetxA8e+lQF/xO95XyZU09qXKrdKAhU1vrhkA76DQ44XBSoZrRX4I/
-	 ggI/au1mw0DNgsEKOrPLEy+qI7IrrZ5AeUsAvqIzepqbimYFNZ1dSHKnJmXUa8CwpTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798533468;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Xyw03eKRUL+E1h8SXba5cHG7Z8VX2l9S9z1/UiTCOg0=;
+	b=BJ2aLPMTPH5uFTWksvCAkbzpYmiMAVnKJRkxPewajcqkivzNHJ9y0nK0//R7qEeb1qjr
+	 YosFF36c4Qu0pX0EG5cb+dRc9o9BS76QiDOHG++a4IEs6ZY/EbOf1qAHFhno6BH0+K806
+	 PdZA3dLkfEgTWUN5Bbn6405LLQFlvDFVFSYKykvgtdij7vvqvMyN/Zd6Jj946FiQcf+x6
+	 zDehvqeAgoBV5o3qHkg9P6LvjsdxxKVa5CJ952+wQ/ZdLttuWIz5UBbaQGlmf8TtgD0Xf
+	 EwLHREYqUShE8BAu28kfgSRsr1HB/mBU9urD+Xpxn1TLz0DCM16sLfp0t0D7AF6YY8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGGoj91T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aGMiuftH;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D51A606A31F;
-	Tue, 29 Dec 2026 08:36:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6229E606A31F;
+	Tue, 29 Dec 2026 08:37:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6229E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGGoj91T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A64351F000DA;
-	Tue, 29 Dec 2026 08:36:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798533362;
-	bh=v52CeEiofSZL1/dPv74XFTy9DkpbXlJ9iHMcSFw+Oyc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kGGoj91TxdUb+nuXWtwjmfCeMNMhfYo/XhnqW8oPx5ZLww/0obEnwyS0ecKZeukdc
-	 C/g5BcLVRWOGCcpgnns9vYGVRPmvds2qqjmpz/fjnYqy+1N8hR1Z25J8Ayf0pJgXRe
-	 cEY7WxJaXaFXrMhs/fvAEj7/HHKfKvvDx5219CyJRDrV5AMl/IJ1Zle70jxBw2eD7J
-	 CTB1ZjPFDYK5kMGEJm+kel2VjDH+0mviN2OP5gC9qavt9L333n2iKbn7GrqXMowEKU
-	 dy8UFqH24/7PJAtBQFOFknjrZfu9R4sdKB9oPCZK/6DNUdyU5Wdbh5Hql2/Ls6/XIG
-	 RSyl8VMgaEpsg==
-Message-ID: <sashiko-outbox-291283@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] net: count qdisc transmits in the tunnel recursion
- level
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Minjun Choi" <sbfmt06@gmail.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261228083536.578-1-sbfmt06@gmail.com>
-References: <20261228083536.578-1-sbfmt06@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=aGMiuftH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=Xyw03eKRUL+E1h8SXba5cHG7Z8VX2l9S9z1/UiTCOg0=;
+	b=aGMiuftHidsTkNsMH5b7nR84p7zUqVl74rrUv2ebcz9PlQo921RcAONLk+lp75
+	VdqH8iMagn0GhAQ0koLkcdQ0+dVnLEQKtRSbKosFSH0IyM2R+dFhrz+oQGEjtzb6
+	2K+Xljx3vfMLpvTRqQinBV9BD7/j/+0ccbtBhEpWFlQ8c=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDHpBAScTNrbFdvSA--.38914S2;
+	Tue, 29 Dec 2026 16:36:35 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Aleksander Lobakin <aleksander.lobakin@intel.com>,
+	"Anthony L . Nguyen" <anthony.l.nguyen@intel.com>,
+	Przemyslaw Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	intel-wired-lan@lists.osuosl.org,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] libie: clear FW log state on init failure and deinit
+Date: Tue, 29 Dec 2026 16:36:34 +0800
+Message-ID: <20261229083634.2225025-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179844934408.179043.6308138078126940335@kernel.org>
+References: <20261224090543.230473-1-junlin_0118@163.com> <179844934408.179043.6308138078126940335@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,162 +72,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 08:36:02 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDHpBAScTNrbFdvSA--.38914S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7GrWftr43uw43WF1UtF43Wrg_yoW3ZFX_ur
+	ykZr48W398WF4DX3WrGr45uwnrKrWUZrn5Z3y0gr1fGrW8A395uFZY934SyF4rG34xZry5
+	A34fZw45J34IvjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU0xHU3UUUUU==
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC3BMIm2szcRNIvQAA3T
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] net: bumping IP_TUNNEL_RECURSION_LIMIT loosens GSO limits and
-  breaks nsh_gso
-- [Medium] net: lapb replays qdisc_nest into xmit.recursion via
-  dev_recursion_level()
-- [Medium] net: net_tx_action() omits qdisc_nest accounting around
-  qdisc_run()
-- [Medium] net: dev_recursion_level() with qdisc_nest breaks IPv6 PMTUD
-  on VRF
---
+On Mon, 28 Dec 2026 09:15:44 +0000, netdev-bot+sashiko@kernel.org wrote:
+> - [High] The fix is incomplete for the 'deinit -> failed re-init ->
+>   deinit' sequence that the commit message claims to close.
+> - [High] The new NULL/size check in libie_get_fwlog_data() does not make
+>   the event path safe against teardown.
+> - [Medium] The new guard in libie_get_fwlog_data() treats a non-NULL
+>   ring.rings and a non-zero ring.size as 'initialized', but…
 
-commit 0233837f2f467af6434e79e40810fa31c129a5ad
-Author: Minjun Choi <sbfmt06@gmail.com>
+Thanks for checking this. I looked at the ice_init_hw() unwind path and
+the ring lifetime/locking across libie, ice, and ixgbe, and those
+points are right. Addressing them properly would take a larger refactor
+across all three drivers, which I cannot test on real Intel hardware.
 
-net: count qdisc transmits in the tunnel recursion level
+Please drop this patch.
 
-This commit adds a separate qdisc nesting counter to dev_recursion_level()
-and increments it around __dev_xmit_skb() so that tunnel recursion checks
-account for devices with qdiscs.  It also raises IP_TUNNEL_RECURSION_LIMIT
-from 5 to 8 on non-KASAN builds to compensate for qdisc-backed tunnels
-adding two levels.
+Best regards,
+Junlin
 
-> diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
-> index e7a91d3febc04..3f1dba67ec282 100644
-> --- a/include/linux/netdevice.h
-> +++ b/include/linux/netdevice.h
-> @@ -3716,10 +3716,25 @@ DECLARE_PER_CPU(struct page_pool_bh, system_page_=
-pool);
->  #define XMIT_RECURSION_LIMIT	8
->  #endif
-> =20
-> +/* dev_recursion_level() also counts the devices with a qdisc that the p=
-acket is
-> + * nested in. They use the same stack, but are not subject to
-> + * XMIT_RECURSION_LIMIT: MAX_NEST_DEV limits how many of them can be sta=
-cked.
-> + */
->  #ifndef CONFIG_PREEMPT_RT
->  static inline int dev_recursion_level(void)
->  {
-> -	return this_cpu_read(softnet_data.xmit.recursion);
-> +	return this_cpu_read(softnet_data.xmit.recursion) +
-> +	       this_cpu_read(softnet_data.xmit.qdisc_nest);
-> +}
+pw-bot: rejected
 
-[Severity: Medium]
-Does including qdisc_nest in dev_recursion_level() leak qdisc nesting into
-xmit.recursion for lapbether?
-
-lapbeth devices do not set IFF_NO_QUEUE, so inline transmits enter
-__dev_xmit_skb() with qdisc_nest >=3D 1.  lapb_data_transmit() saves
-dev_recursion_level() into LAPB_TX_DEPTH(skb), and lapb_xmit_queued() later
-replays that count into xmit.recursion via dev_xmit_recursion_inc().
-
-This consumes XMIT_RECURSION_LIMIT slots on downstream no-qdisc transmits
-and can cause spurious SKB_DROP_REASON_RECURSION_LIMIT drops on non-looped
-packets.  Keeping dev_recursion_level() unchanged and adding a separate
-helper for tunnel recursion would avoid this.
-
-[Severity: Medium]
-Does returning qdisc_nest from dev_recursion_level() also break IPv6 PMTUD
-and IPV6_MTU on VRF devices with a non-default qdisc?
-
-When a non-default qdisc is attached to a VRF device, vrf_ip6_out()
-redirects global and ULA IPv6 unicast packets through __dev_queue_xmit() ->
-__dev_xmit_skb() -> vrf_xmit() -> vrf_process_v6_outbound() ->
-vrf_ip6_local_out() with skb->sk intact and qdisc_nest =3D=3D 1.
-
-Because ip6_skb_dst_mtu() and ip6_fragment() check
-skb->sk && !dev_recursion_level(), np becomes NULL during synchronous qdisc
-transmit.  IPV6_PMTUDISC_PROBE and IPV6_PMTUDISC_INTERFACE packets
-exceeding cached PMTU are then dropped with -EMSGSIZE, IPV6_PMTUDISC_OMIT
-packets are unexpectedly fragmented, and IPV6_MTU (np->frag_size) is
-ignored during slow-path fragmentation.
-
-[ ... ]
-
-> diff --git a/include/net/ip_tunnels.h b/include/net/ip_tunnels.h
-> index 87046ba50d45b..9489b60d895d1 100644
-> --- a/include/net/ip_tunnels.h
-> +++ b/include/net/ip_tunnels.h
-> @@ -28,11 +28,16 @@
->  #endif
-> =20
->  /* Recursion limit for tunnel xmit to detect routing loops.
-> - * Unlike XMIT_RECURSION_LIMIT (8) used in the no-qdisc path, tunnel
-> - * recursion involves route lookups and full IP output, consuming much
-> - * more stack per level, so a lower limit is needed.
-> + * It is compared with the number of devices and tunnels the packet is a=
-lready
-> + * nested in. Up to MAX_NEST_DEV more devices can follow the last tunnel=
-, and
-> + * tunnel recursion involves route lookups and full IP output, so leave =
-enough
-> + * stack for that.
->   */
-> +#ifdef CONFIG_KASAN
->  #define IP_TUNNEL_RECURSION_LIMIT	5
-> +#else
-> +#define IP_TUNNEL_RECURSION_LIMIT	8
-> +#endif
-
-[Severity: Medium]
-Does raising IP_TUNNEL_RECURSION_LIMIT to 8 on non-KASAN builds break
-tools/testing/selftests/net/nsh_gso.sh and loosen software GSO recursion
-limits?
-
-inet_gso_segment(), ipv6_gso_segment(), and nsh_gso_segment() pass
-IP_TUNNEL_RECURSION_LIMIT to gso_recursion_inc_test(), which counts
-encapsulated headers 1-for-1 independently of qdisc_nest.  Raising the
-macro allows 8 nested headers instead of 5 on non-KASAN kernels, causing
-check_nsh_gso 5 0 in nsh_gso.sh (5 NSH headers plus 1 inner IPv4 header) to
-transmit packets instead of dropping them, and making software GSO drop
-behavior depend on CONFIG_KASAN.
-
-Software GSO segmentation should use its own fixed constant rather than
-sharing IP_TUNNEL_RECURSION_LIMIT.
-
-[ ... ]
-
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index c28fc8e415edb..167bb29c2baa4 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -5069,7 +5069,12 @@ int __dev_queue_xmit(struct sk_buff *skb, struct n=
-et_device *sb_dev)
-> =20
->  	trace_net_dev_queue(skb);
->  	if (q->enqueue) {
-> +		/* The qdisc may call the driver directly. Count this level so
-> +		 * that tunnels stacked below see how deep we really are.
-> +		 */
-> +		dev_xmit_qdisc_nest_inc();
->  		rc =3D __dev_xmit_skb(skb, q, dev, txq);
-> +		dev_xmit_qdisc_nest_dec();
->  		goto out;
->  	}
-
-[Severity: Medium]
-Should net_tx_action() also update qdisc_nest around qdisc_run(q)?
-
-Synchronous qdisc transmits through __dev_xmit_skb() enter ndo_start_xmit()
-with qdisc_nest =3D=3D 1, whereas qdiscs that defer dequeue to net_tx_actio=
-n()
-(such as non-work-conserving or busy queues) enter at 0.  When the
-outermost gretap qdisc defers to NET_TX_SOFTIRQ on a non-KASAN kernel,
-iptunnel_xmit() sees level 0 on the first tunnel instead of 1 and allows 5
-nested gretap tunnels instead of 4.
-
-The same 1-level mismatch also makes dev_recursion_level() checks in
-sk_mc_loop(), ip6_skb_dst_mtu(), and lapb_data_transmit() behave
-differently depending on whether the qdisc bypassed or deferred.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228083536.578-=
-1-sbfmt06@gmail.com?part=3D1
