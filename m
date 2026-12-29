@@ -1,55 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.172.139.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798523852;
-	b=zbpPcUeu6xQNlIZAwgR9Rl8Izw3//pUWiRS+nQoXaGlmI8NR9FKhZpYAUilwjuJww3sb
-	 dbt+mOBda7lGhYKN8jBd+43Sa9WYeFaTMAIvNS7scmkz8hHHWu/VpVtlPkDQIwnnu9s+d
-	 weuCGVFYQ2CQnpzDx/zQFw1LfQEVNyiSuPO9XyfQ21JtS3loMpLR2NK1ETm3uy80RtHxv
-	 yMpWmrv7MyL94Tt+AeDHBiSBvnKKwMause/O2oeY9QuGSY80bBxJiZFoEBSj6RRYKQSGz
-	 7FiKLlFqkvasK6cksJcjOrkOMTD5xIGxwYekpEb8MK/A/ezJu0GRR/zIcHFnmTPWz5g==
+	t=1798523930;
+	b=Ct3rcHLfMN7VzbOHpGLUeWtxMsr+tFujeQg2DvvDr/JBUKzWw2LuDELmYNV0IgkgsI+x
+	 rnTCVAG1BhvED3zqL912zsMEPgOB1+Pxfbzbe1vWyChAvF34bKcSnyq/91WZlqvew/Gsc
+	 G/R4mCbcNWsJyjskQEyjFbt+DZL1tuCeP3gcPla7A1DCYYij0YF/yzAjEQD+z1Ok/SrHF
+	 XCzqMbhSbfmyzoHKuM5TU2z9gtBeHBkAZ4ju5ra9wOXFfPNelgW/kWGAzj1dBfdxCTVB6
+	 ZgnufxwwaRxMceTsKCMvtOkQcp+VYC5JzQFgbde8ZpsUFeDz0dm3j4Yfb8U6rV7Kq1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798523852;
-	h=DMARC-Filter:Received:X-Originating-IP:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=TGk84+ZeGbFiZ31dY94QlWOVBadHbwghcLtrXbZeA3I=;
-	b=01MOO15c6ninpZWjGRMi/aR/reTamgY3bL4VpS/KqnFSpuh9VJaJB60sY8GRi93SKB6j
-	 vmpnd0L6NkIn/iGQ2uIhLjmH4RPqWbDXN640P1hNwplokt6Xqfg0sGIuMRbTA98wk8wNT
-	 2vmPgae4ugUAtQswrJeHvcgF+IHsUQvj/ZTWx/Y2N7DJ2ImJaA2DWR8eB6R33G9w+rfHF
-	 xrgSwnEsQL37UjOukcIJNnFB4SE49QZLUl+F9ngRlXer3QrjruIqd/EZw8IwCs2XGj1cj
-	 8W9qlwdds08CHx2XLZyJxhmDjer7DwJ0h4kYi+FnGrKTVc8Ow6CAVqufuTXQBSjjZTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798523930;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Lfzis1bLT++cMLFySsXwMR0pG+w206lOkbysh9yhqoE=;
+	b=CLKGBpEK3ZFjsQp1j3OxlLPVzXgRcVkYCUajsHax10PfyD2CZ2El87vjUiRnvYSkZvuW
+	 BSrlQ1qWC5kL6BKT9I4WGr+Y515Bk0isJIv/n4iM/CqLBqftvCgaDbE9HSZ7Nkq+5dxcv
+	 F9IyDv1OWM65/vaKV5AdJ9DMsS0SPn2Bj4Wk9SE4LN3Ab0hPrDfqoc7CszaUGllBtThcj
+	 jEs9fa0OXMQAgMfEJYlaqeFdB8ltdt33UclRwLJ9+7m+piYp/159ulg7SD0ZPNB4t/plX
+	 hHVNT4Wcc6WFz7dhIKm6UvzZ3QM4F02lBUnJMcy9vJp+IN+WzRQVvCTv8a3OsjzqH7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hana.im;
-	spf=pass smtp.mailfrom=hana.im;
-	dkim=pass header.d=hana.im header.i=@hana.im header.a=rsa-sha256 header.s=fb8DECAB367D45E8C header.b=K700mTts;
-	arc=none smtp.remote-ip=23.172.139.232
-Received: from mail-139-mta232.mxyeet.net (mail-139-mta232.mxyeet.net [23.172.139.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yKOLYzHk;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08FD2606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 05:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08FD2606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=hana.im
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hana.im
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56514606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 05:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56514606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hana.im header.i=@hana.im header.a=rsa-sha256 header.s=fb8DECAB367D45E8C header.b=K700mTts
-Received: from eu1.workspace.org ([193.108.130.81] eu1.workspace.org)
- (Authenticated sender: smartermail.eu1@mxyeet.net)
- by mail-139-mta232.mxyeet.net (MailFilter Outbound) with ESMTPSA id 1a2c05fd4d1000dd64.01a
- for <linux-kernel@vger.kernel.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Tue, 29 Dec 2026 05:57:20 +0000
-DKIM-Signature: v=1; a=rsa-sha256; d=hana.im; s=fb8DECAB367D45E8C;
-	c=relaxed/relaxed; t=1798523835;
-	h=from:to:subject:mime-version:date:message-id;
-	bh=TGk84+ZeGbFiZ31dY94QlWOVBadHbwghcLtrXbZeA3I=;
-	b=K700mTts7OcxhhM6cEj7cxeSwOSlMIlV/yBjfHyMfn8tWYjrC9Nz6gKkEuFX3+QKe42cyMkYfUj
-	ieoOJDpRFvUkSL8hGQZGphF8sFBPdTWggv/ul5fptl5C6BXSjEwMqEz8tftZIIhfNpOAoZJ+4F2Ak
-	Xx0TXWeYFAsY6A/8M7hFhre194OaygH9db4r6RvBg0LHu/wsMcogNpJBqYlg4tbNs+MqDHt4aGglu
-	RzzC+HJV4DJXbtXLvOUAIJ50Opbi7lBMtmO3nsYBN6RLJS21kd1xdZBxhYdjec6/EM0vRJqoBFc9l
-	w746QPZxTn5aEzOKZ3To08zRpUCzRzlH9blw==
-Message-ID: <17b71cd0-a553-4e66-bd55-fe4d2a4b31be@hana.im>
-Date: Tue, 29 Dec 2026 13:54:33 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yKOLYzHk
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so2782891a91.2
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:58:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798523930; x=1799128730; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lfzis1bLT++cMLFySsXwMR0pG+w206lOkbysh9yhqoE=;
+        b=yKOLYzHkXEiaauq2cgsUib/drAPFCnPkKW7koutU8K0NXDSEtHaMKUgbs75KYjQ2oV
+         MMsGqqbhWcWJmpjYY58pJeC6Z70PQI2hclBNqCChXC2wbX23DJUZDuYkQ+gl4y2x0l4y
+         2GyXCHGQXkesDF1URctmWWntj+EYfDcb0DHEGXpwYubE5ZVOBed61ngo8aZI4IlLbE0k
+         JOe8Ppa3z3I6YLiVM2ZrVR3YiDG6GIEzMfGQ5q+umpiTzI2w22VfyM+475OygpE6FsNG
+         1Cq550pBg1aXnrd1NB6+PcEftn7pevSgzsJi06gCAwJt6TDaQfFO+wMMiKSVgSaMdIgs
+         Nu6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798523930; x=1799128730;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lfzis1bLT++cMLFySsXwMR0pG+w206lOkbysh9yhqoE=;
+        b=hOqLsHolG6sn/8MRtgthyi1KbcOMaBnT2KiUImCPOyoZAb5Du1BRkpRz+s8BXLXEhW
+         HjSjr7j0aoVbGnMbQDCKCFHfyWqxVhsX/Ff8LntTh6gAyFLchx0rGP+tzZypwIoOPcIN
+         QQVDHGT4wd+w6+iuB/VqUbsFytF0SBgjLOFlpwBCHPjM9EtzEUfSrfOSR4leSg5K0myP
+         DT62TvFvTQBrNRjdgobR2vezshpSvNaJo++ZHbCxG5uqtkruVgqw8mZC/XW20ph7HlHR
+         l1SMDs4oWBrmXx8+JFmM2x18v0iwX5dfnFXDYGyYg1hlyzrqH/UD1zK1rue4jWIAvSk/
+         zeLA==
+X-Forwarded-Encrypted: i=1; AL+hErHUBx3H6wb65shuIkTjSj1PlcXoi8Eje1B5LrY8ckJxkWzNUuG6RqWelWNAwmTjevNLrwQmTCyjePzQDJs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdtg5hoVTZCrCau8JJ9nbH5tFkMzI/v7hdswG0kmuELvE7Ytv0
+	qArFgcsqJVnA+RApPzjBP0ls0a7IBVQ4D42eAO1PQkcAh9fUdJ2pr+bR
+X-Gm-Gg: AZFdTZeBw3eUsmNLHlKHZQoat2kHwjKXK/8noCiev5rWGvdtTCKNaGwCMc6YWBdd8Qj
+	vMOw64bqJHz+Pij1Ui7yKbdJCHFdUG0sSFM0MiwkxbahUZy6VI08hC7jwCInrEP7L2HFbY5TLWw
+	czJwwGXoduPQCWYG8cqMVjX9++0yK7JU+rcr6rJ29cn8XgObe7sS/3S4E0pf2xRQLFkHce0v40F
+	ANY7y7cmFv8W+DKCLpWZyu9Ydey8DFlRyiU/XgA+8So+SxFstyG4liD4dmioLPxlALLd7mZNsXF
+	KqOKgf+xszoQYlrGuzqwKmfInbJ21v5/083mDB6MHiJgUjoKr2WLAQTnIku260zsYJKSIzrHCUO
+	4ICJZOMM89qtygatCbkRKAjh/EJwoYzoHYGfBmfzjRmHAxLKWfZuRn7aoe/zKrukHYfR/UiAZ9P
+	jCp67jy7gd/ywvYYsSb6H86KY1HtgXFDrxugo4kIXsGR05WIEDlT2iZBlKCaZFT4MN2ITZqvcQA
+	VXvlunj/RpM8oAhftVzvffgPxZRReJgRbNxGAmmPFSLySYOVWAIFTC0fQQX0P/gCoN+WG52vSaZ
+	Yx6846/k/TyYlb0GPAOYBKlMeV+/hNBVmZw1rrxGdeJ8ixHEt27gu81Xi+Y=
+X-Received: by 2002:a17:90b:1cc5:b0:3bb:f927:d8c1 with SMTP id 98e67ed59e1d1-3bbf927da62mr12805427a91.7.1798523929234;
+        Mon, 28 Dec 2026 21:58:49 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm52158464a91.0.2026.12.28.21.58.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 21:58:48 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Stefano Garzarella <sgarzare@osdev.it>,
+	Bobby Eshleman <bobbyeshleman@meta.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Simon Horman <horms@kernel.org>,
+	linux-hyperv@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] hv_sock: release sock lock before sock_put() in hvs_open_connection()
+Date: Tue, 29 Dec 2026 13:58:41 +0800
+Message-Id: <20261229055841.218990-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,122 +108,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: bitland-mifs-wmi: battery charge limit (command 0x10) on Xiaomi
- models
-To: Anton Karasev <uselessfire@gmail.com>, qby140326@gmail.com,
- ilpo.jarvinen@linux.intel.com, hansg@kernel.org
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-pm@vger.kernel.org, sre@kernel.org, W_Armin@gmx.de, chris@miget.com,
- matias.civadda2342001@gmail.com, kento@kekto.ru, ilya.gladyshev@linux.dev,
- ericted8810@gmail.com, btx342@gmail.com, wleizc7319@gmail.com,
- wolf109909@outlook.com, vlku.milos.fun@gmail.com, i@rsplwe.com,
- bozhenpeng93@gmail.com, martiya.ar@gmail.com, aleksejirlik@gmail.com,
- zsanya322@gmail.com, nika@nikableh.moe, atomicus.xyz@gmail.com,
- 1836949523@qq.com, jaojame6@gmail.com
-References: <20261008-xiaomi-charge-limit-0x10-uselessfire@gmail.com>
-From: LTSlw <ltslw@hana.im>
-In-Reply-To: <20261008-xiaomi-charge-limit-0x10-uselessfire@gmail.com>
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Anton,
+In hvs_open_connection(), vsock_find_bound_socket() takes a reference on
+sk before lock_sock(sk), but the out: path calls sock_put(sk) before
+release_sock(sk).
 
-On Thu, Oct 08, 2026, Anton Karasev wrote:
+If the socket is closed via __vsock_release() between
+vsock_find_bound_socket() and lock_sock(sk), it is removed from the
+bound table and its other references are dropped, leaving
+hvs_open_connection() with the last reference on sk. When jumping to
+out: (for example on a state mismatch or vmbus_open() failure),
+sock_put(sk) can free sk before release_sock(sk), causing a
+use-after-free.
 
- > From anyone else, the part of WMAA that handles 0x10, or just
- > the model and BIOS version, would help [...]
+Call release_sock(sk) before sock_put(sk), matching
+hvs_close_connection() and hvs_close_timeout().
 
-On my REDMI Book Pro 16 2026 (TM2425), command 0x10/2 supports
-charge thresholds from 40% to 90% in 10% increments. Code 4 writes
-0x5A (90%) to EC offset 0xA7.
+Found by static analysis and manual code inspection. The race was not
+reproduced at runtime. Built hyperv_transport.o with W=1 and tested the
+patched kernel with KASAN enabled on Hyper-V (WSL2, VMBus 6.0) across
+20 concurrent hv_sock sessions.
 
-     DMI:     XIAOMI / REDMI Book Pro 16 2026
-     Board:   TM2425 (V24D1)
-     BIOS:    RMAPT6B0P0909 (05/22/2026)
-     CPU:     Intel Core Ultra X7 358H
-     Kernel:  7.3.11-zen1-2-zen
+Fixes: b4562ca7925a ("hv_sock: add locking in the open/close/release code paths")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+---
+ net/vmw_vsock/hyperv_transport.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-ACPI implementation
--------------------
+diff --git a/net/vmw_vsock/hyperv_transport.c b/net/vmw_vsock/hyperv_transport.c
+index 551eabe..7746807 100644
+--- a/net/vmw_vsock/hyperv_transport.c
++++ b/net/vmw_vsock/hyperv_transport.c
+@@ -427,10 +427,10 @@ static void hvs_open_connection(struct vmbus_channel *chan)
+ 	sk->sk_state_change(sk);
+ 
+ out:
++	release_sock(sk);
++
+ 	/* Release refcnt obtained when we called vsock_find_bound_socket() */
+ 	sock_put(sk);
+-
+-	release_sock(sk);
+ }
+ 
+ static u32 hvs_get_local_cid(void)
+-- 
+2.34.1
 
-The relevant method is \_SB.PC00.WMID.WMAA in SSDT25. The EC fields
-are defined in the DSDT under \_SB.PC00.LPCB.Q_EC:
-
-     OperationRegion (ERAM, SystemMemory, 0xFE0B0300, 0x0100)
-
-SET 0x10/2 sets bit 0 of LONL (0xA4) and writes the threshold in
-percent to HBDA (0xA7). Code 0 clears bit 0 and writes 100 to HBDA.
-
-GET 0x10/2 returns 0 if bit 0 of LONL is clear. Otherwise, it maps
-HBDA back to the corresponding level code.
-
-     Code    Limit       HBDA
-     0       disabled    0x64 (100)
-     1       80%         0x50
-     4       90%         0x5A
-     5       70%         0x46
-     6       60%         0x3C
-     7       50%         0x32
-     8       40%         0x28
-
-According to the AML, unsupported codes leave both fields unchanged
-and return an all-zero buffer. I did not test these on the hardware.
-
-Hardware testing
-----------------
-
-I used acpi_call to invoke WMAA and read the EC fields directly.
-With AC connected and the battery at 80%, I successfully set and
-read back all seven settings in the following order:
-
-     80% -> 90% -> 70% -> 60% -> 50% -> 40% -> disabled -> 80%
-
-As on your TM2309, every SET reply contained only the return code
-(00 80), with the remaining 30 bytes zero.
-
-HBDA and the GET reply reflected the new setting immediately after
-SET returned. On every transition, AFBC (0xA5) still held the
-previous value at the first sample and matched HBDA by the next
-sample, about 250 ms later.
-
-I found no explicit writes to AFBC in the ACPI tables.
-
-WMAA only modifies bit 0 of LONL, but bits 4 and 5 appear to be
-updated asynchronously by the EC:
-
-     Transition       Before    After SET    ~250 ms later
-     80% -> 90%        0x31        0x31          0x21
-     90% -> 70%        0x21        0x21          0x31
-     40% -> disabled   0x31        0x30          0x00
-     disabled -> 80%   0x00        0x01          0x31
-
-LONL remained at 0x31 when lowering the threshold from 70% to 40%.
-
-Raising the limit to 90% resumed charging, and lowering it to 70%
-stopped charging. In both cases, BAT0/status changed between the
-500 ms and 1 s samples.
-
-The charge limit did not survive a reboot on my machine. I suspect
-Xiaomi's PC Manager may reapply the setting on Windows, but I have
-not verified this.
-
-Other GET subcommands
----------------------
-
-     0x10/1  returns SOH1
-     0x10/3  returns 1 if ADPW < 100, otherwise 0
-     0x10/4  reads SCOB
-     0x10/5  maps OFBI values 0, 1, 2 to 2, 0, 1 respectively
-     0x10/6  returns ADPW directly
-
-I used ChatGPT to help analyze the ACPI tables, write the test
-script and prepare this report. I ran all hardware tests myself.
-
-I can provide the full ACPI dump and test logs off-list if useful.
-I'd also be happy to test patches for this model.
-
-Best regards,
-LTSlw
 
