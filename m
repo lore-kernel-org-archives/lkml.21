@@ -1,97 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571150;
-	b=ZOumu87Ar4h5QvWchazoJWw78vdxs6QZyZBG0t7zdthDXJrCd6dmj4xENcFXt50GZZ3D
-	 AQ0hMS5PBAk7E4lq+jWOP5n4FUTBzUA7jIZIzwPFxut4VnrYckoUL/tMPdnkKHll1eTZA
-	 m1zoR9Fy419X2N+j67HkPX0TmaZboGWuylPFbz813eNxfHzjMqW91iGQVbzx1j4gIKySx
-	 ND1Ky5xxNFep86ueLscnkw8H1YLH5W/S8kAPIGMYABVoilXDF4UxeByGvwDAkTIImiBbh
-	 GbWNWxGn93G4lf4z7/ICY37I6LgzlVbIgz9TrWr1AcqMicVqk5EYxWEZyNuArvm/e5Q==
+	t=1798571186;
+	b=QD2hHDMh8sS3W8szltUVwqf86G6Nf06SjU4XgGCn5bGzm6f+GCop77hGFUlPIG/F36q2
+	 1HZij1V26AmTKwKVm5tsfar9/BEWu8mFpuiTDjnr490W9RGrNShcq9PuqHAd/nSrOZFpL
+	 zV0gg2QKMF/kBhNr5LvknDLGv72EfvVd5DMDY6OntQqwiZdrimvu3YSeih4OfXMT3yiJG
+	 Qd+RKb6rqD1Qi/QQSB8vWeZU4vjohiJ4vF84yqzO5+NFSvZs4E7CVn6ggM50oH5lL6i13
+	 gO/+1P7gtdkLaY7jJpv0rAoWGTckImgEJA1dl2gtGgaxQshVPzG8S71DhQ84s+Frrww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571186;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=R1SRhtGtB0QFU2EQZZbftHJl3QeUxFemiW16NEZVeJE=;
-	b=OXKiURtVKhoT/q+que6HYeUqDjKLLGZUq3mlJldzPEIn2YQQ2709JMH2Lg/Bm0rldJhC
-	 NbZY0IyByq0I9Qy09MOWPHpFo/X/yfye8hrM0hX9aqVnYV7hfE5B/GLzXP5VD+mtfQkE0
-	 dyt8Ry5MPR9V8FYK7Ss5MkGGauUOq5j73gNY2MzJj5IHJUU/udcQFU6dfw/2NrQhJyDDT
-	 qlbX1PIJQn+Ow/4LdWiLPNYtmTkpoRa//JyRuBxUzujkPvlmv415B4ICwu4xtUrC0v6I1
-	 eT+5wv369hObTkoM3eaCdKujk3Z9ccyFzKhLYEZWwNtTieJS/Ghrcgduj3yFE0COOqw==
+	bh=QE6J5bgduTtX/3MOGSwx7ot5V1d8fJrecUgCI03yDVg=;
+	b=iZzx4mFGzK5sZiLhYZ68Cfscmz3/Ffm1LsLB9WqFLIk6NkliOqVoBv6Ko7CNu3K3O0mU
+	 Jn2vjpzyBlvL5VxoBSoYR89ozR55JSO1vHtdFx8uuHNF1VKMssNUvPg1InLdz7XKIomHR
+	 EgMUqHudU0jRfBVCIhtUjGOFnNWYf+nkLnMf73kABL4ObJ3y4mrWMvrkpZUlJrW12licm
+	 jy4kjKD9NRlMbsAoD05gm453Ehs8ilMcPjhV9IrjpnmTPlCRVqrhfi5SjweS9MtcdGHiy
+	 S77Gf5Z/u54W0D+PzptpiPs3RW9R5a5U7VAiTY5XnPWl7wVCacbbpECGEWVUQo95cWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXf8yePi;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osURJu0W;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEAB0606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:05:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEAB0606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07920606A682
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:06:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07920606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXf8yePi
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd84544573so43328315e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:05:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=osURJu0W
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so40391265e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:06:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798571147; x=1799175947; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798571184; x=1799175984; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=R1SRhtGtB0QFU2EQZZbftHJl3QeUxFemiW16NEZVeJE=;
-        b=TXf8yePiFDAM4ffCYQwIkkWZta0ovq862VxMv2DhwRArLjYzWWV1kJokVOG8xwwpOb
-         ZRQotHCRIyGYQV+DIFqIopzphJuMjkc73YvN3ncPNPvcKCg1MjIyGFqre1QMRpYoSygx
-         j8BchNVLHP26f+ckRkiwh3reMqTIjtwxrrjB/hyk4fJTj0mpQsLHbiDwrWxP5cPvqnxG
-         nBiQ3e2p/Tn2npg/BhFYT43kqxX0FGUGKlsR5qBQsDwYHpZmB5G+v4detNgHn3sg9+b+
-         W2lathgrhgwRg1GiacRrJ7whf9nFqHaV3Qkg8udeLu4e9ZdK5znG513XqHQYr3YeYZd6
-         NNaQ==
+        bh=QE6J5bgduTtX/3MOGSwx7ot5V1d8fJrecUgCI03yDVg=;
+        b=osURJu0WuoJwfTbgEHKzD2hq4Y5xyhKT4SeR6uo/6lfipoEEJn0dFFJNt80zSaWUJ/
+         ozx6fY8a8JBLI0GW7ejLgLULR/Do4U7OBwxRkxOqzyGjKuIw378Smt10AqoXGhjSIYyW
+         l9oGz4f0R7DGY9GOjQItcZY0eMcQOeKJfmXp7ez4xX0s+robE2Bpexoks/eGeMTmrN0E
+         vXH46rQj/9GTJAj9V84yBRaxq253kj3ffKBQhZooTVCx5abj9FFk5bVNKzaOZV5VXZ99
+         QUGWph7I5YkHglJFo47oBsMfnl7DeLg8FOjxPGR7qr0W6RfGajBOpSSme1xqbIlPEyzZ
+         m/Mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798571147; x=1799175947;
+        d=1e100.net; s=20260707; t=1798571184; x=1799175984;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R1SRhtGtB0QFU2EQZZbftHJl3QeUxFemiW16NEZVeJE=;
-        b=a4JXToia4IMUaNg1SOBUZkNSOL+HP50O1WYXhmsVRFJV4HwnPyzNnNOR8YQ4j6nq9G
-         YzlUIzzICn59dgx88oeJNyXhTFEGbkTZxR7LQZ9+sQLpBA/3HVe8lS7A+YlxF/V6pi/D
-         9u9UNvrfALHFdENvcSxFkoHP3I7kkw+2ooDaNu+okZ7jSm8HfOM+hpbiaRZ9pVu7UwRt
-         YAe+vXJKhVrG5mBZ3pWNlbMtCyoO+tKOMguQBVW0GXnNzULAokTbBJZH1OFuGnVIiC78
-         W0Xa6Ol2hMDTsi05FJCQdA3g/28Ah4T/OlYLN2NvPz86gVYsV9IbKCpLT3xnA1v3PL7e
-         cYeg==
-X-Forwarded-Encrypted: i=1; AL+hErElp3H6jg9bn7ceq4F/HvKnjcW4o8epNHy+4BWwqwusRBNStE/zD+Cta2RRDl6Wnxr3tsKBoYptfX9rnPA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOv7ekmIFJSQ38xa9Ln1JxnoX62pYwhtYmL3MU/8RTRXETgm2A
-	Ph01b+tPfTIjkNv0OqEPsWb4R4tsmXSlUeRBqxCFJylY7IrwfpcTGoGaZldxKHeBHrvtqA==
-X-Gm-Gg: AZFdTZdjW/LWXq0nPfeeGq+VgfQkzJ3q7wsaQSRfqb6lioNt9V9ThEExtlLzNZpaf6e
-	VvWHyTKtiPfT+vWYLetNPs3H4bwwv2GbEfBpeImXwdYaz7c0Al7yxxK8thu/ZvVBjxIOGtybtsZ
-	YTdfYacnScfOle+rX44sxOPvKbUVrED6lQPZ2nqDGgw9ETYEO++sBDwaNceXzEugVQr2KoshoTZ
-	74ArLhJUUXkql5ukny+IX7zwhfFP3fT3AZ+sNRzdQ0U9fWj1ao8K0JcXndwIQzPFANLIyOi3JQ3
-	V+3JIBEVfbS8QOsVPHrkuLdKqVm4/dScBN7A6lvp26n70Lct5ZM3z5EnEmDMMKy5TG1VofXze4p
-	VkXik2sqPLxdkCb1jTyoTOXxjSU/AJ8ijc4pyLsJBFroyz4tpegk2E0Yi/pba//ortQ0qjfmH7F
-	ecCnO4zVKL1AokGyivs5bHq0O3xg4N90Yg9U4PXCWeDbH1qhjvVIuC6w++UeO1YXDwsLigDUaIg
-	6KBt/CZpfPygoZpfhNgWjgPc/p29giIQpdiec68o+QOQstVsUdiP3K8MnrY2fKV8iKcdzOH0JvK
-	4olR15ZkVoVk1umc22FaVikcotdiWUKbi/Yfhb5TtXsRUfj9wqP7976AwI7hBtT0gzeLR6HSk7K
-	9ONtiaWKyyaXe7w==
-X-Received: by 2002:a05:600c:3b8b:b0:4bc:39e5:cdd1 with SMTP id 5b1f17b1804b1-4bdcf8913cdmr360799655e9.5.1798571147021;
-        Tue, 29 Dec 2026 11:05:47 -0800 (PST)
-Received: from roman (089144216011.atnat0025.highway.a1.net. [89.144.216.11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a588sm34644071f8f.5.2026.12.29.11.05.46
+        bh=QE6J5bgduTtX/3MOGSwx7ot5V1d8fJrecUgCI03yDVg=;
+        b=EHDOLCEpyLcqrxGcIdiesmeJ9shmwFbk3nJBk6kkDImxy/TUrZARTzb527HbUdjifw
+         jf5EQiptBh7p3ObddyIxKSia8nRaYbZvTOuxcfqAL4y+UfbCkwFwL3PdT4zdeC6GfRgf
+         MpBDRZxddgCKZFNHnn4LmbQIRmxfcT4JrOevoesfLkjbIYdeXEUSZ1HGHTT0u4uUeMQY
+         x5oJL+L/zGtcmpLbanhqsZSnYXKBPk3xPxUK9+yObsDMxBD8WcDFhulqwDt3ULKl/BN+
+         1TaDwytcKGLhzrVSihHqrieQ/EaDD1ztsVJUPuPx+WwtO18yNus/yuXiZMzfNEtVfSoO
+         iDZw==
+X-Forwarded-Encrypted: i=1; AL+hErEesPkozDDOZvrbrOhTiL9s+B4nJZd9MeLqHyuCkVTxafobtIAVsOrlAGTGsMiLX5rRikJxkFWe8CF5OaA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEreHH6Ij0e44h8m1g+gXZJ2B9Cw9lZw5o2KHeDW/I9ribF9ESL
+	MREoKgHwcgW2IWLtMJ7KSq+VE8c063TjdF4ecjR5/sq2A7fB7pbfkvHI
+X-Gm-Gg: AZFdTZfbidDJJaPhi3nhBDGZI0WU+CGZm9xfDK+3oVeR+k/WeE8YwdAgiWyZW1T0FRk
+	C6ONdQ77GoWacDSsvpTY8zpLR8Lc7z5PSgoL7BgnW4F8nhYJzUPiMxLuV0TIUyQ6+4AO9hOtvIs
+	NHEiuEaXY0c7EW4IrAGApsFoVkBh9OsPPWQ9U+vJHm3d4NzWm+LdtqcwW5axr7AETArk+kC65nC
+	0HlEIGK2KIpEwz8J70ksPCMoQ7dYLKaOOpxfqWTmpr/BCMsMmEpjKDYt8ZVmZUft/cjUGjpO257
+	jjUTuSaDQfEuLdxM7TwvIr/2T3p05mDz5cFSBckRNkBENcSDQ+aFytYECsb8otr9qToIUNAnCNp
+	8jW0hzJvY0XPgY8Qiqjvo5e9mUgdHDsYH7ajVSQoEaq9asnaKaJ24ILiiP1neSN5kPTgNzadtwe
+	P64gP1KEaHGDGGQLEBmpIyNHJWYsElc4Pl6NIyulYGPqk6QutcMniMf2y2q7jP270wpNGwcdXv5
+	TuT8VMpr9xEvsMuB87qu6yM8GxbSVSxVQ2p01HXIq8lTCOiKViSSZbUlgm1gVpfLWQv8isVvu8+
+	T76CwFvxKgSc/J46Og7Hi1Sy5tbtVVFL3bBfwTvYxeDklOUlvwIXkYGnCKFep73sWeTztJ8w5SJ
+	x6HgyeiVQIJrYd9gUSOiWiDtNEF96Rpo=
+X-Received: by 2002:a05:600c:c107:b0:4bd:ceae:96c1 with SMTP id 5b1f17b1804b1-4bdcf85bcfamr304025285e9.3.1798571184275;
+        Tue, 29 Dec 2026 11:06:24 -0800 (PST)
+Received: from rillian-arch ([90.244.140.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm811904285e9.5.2026.12.29.11.06.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:05:46 -0800 (PST)
-From: Roman Stingler <roman.stingler@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	linux-sound@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org,
+        Tue, 29 Dec 2026 11:06:23 -0800 (PST)
+From: Rillian Grant <rillian.grant@gmail.com>
+To: lee@kernel.org,
+	pavel@kernel.org
+Cc: griffin@kroah.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	koreev.r@gmail.com,
+	rva333@protonmail.com,
+	sakari.ailus@linux.intel.com,
+	andriy.shevchenko@linux.intel.com,
+	linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Roman Stingler <roman.stingler@gmail.com>,
-	Volodymyr Patuta <fiplox@users.noreply.github.com>
-Subject: [PATCH v3] ASoC: codecs: lpass-rx-macro: apply compander switch to live path
-Date: Tue, 29 Dec 2026 20:05:20 +0100
-Message-ID: <20261229190520.45686-1-roman.stingler@gmail.com>
+	Rillian Grant <rillian.grant@gmail.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v4 1/2] dt-bindings: leds: Document TI LM3643 dual LED flash driver
+Date: Tue, 29 Dec 2026 19:05:48 +0000
+Message-ID: <20261229190601.231571-2-rillian.grant@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261223170757.89261-1-roman.stingler@gmail.com>
-References: <20261220191437.165424-1-roman.stingler@gmail.com> <sashiko-outbox-280641@kernel.org> <20261223170757.89261-1-roman.stingler@gmail.com>
+In-Reply-To: <20261229190601.231571-1-rillian.grant@gmail.com>
+References: <20261229190601.231571-1-rillian.grant@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,156 +112,165 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RX_COMP1 Switch / RX_COMP2 Switch only stored rx->comp_enabled[].
-The hardware compander is programmed in rx_macro_config_compander()
-on DAPM PRE_PMU/POST_PMD, so toggling either switch on an already
-powered HPH path had no effect until the next power cycle.
+Document Texas Instruments LM3643 dual LED flash driver devicetree
+bindings.
 
-Make the switch take effect on a powered path: when the requested
-value differs and main_clk_users[comp] > 0, program the live
-compander under the DAPM mutex (the lock under which
-rx_macro_enable_interp_clk() maintains main_clk_users[]), reusing
-the existing DAPM sequences:
-- enable: load coefficients, then config_compander(PRE_PMU)
-  (clock on, soft reset, COMP_EN=1)
-- disable: new rx_macro_compander_disable() helper extracted from
-  the POST_PMD path (halt, COMP_EN=0, clock off, halt released)
-
-When the path is down the flag is still only recorded, as before.
-
-Validate the requested value is 0 or 1 before using it, since
-CONFIG_SND_CTL_INPUT_VALIDATION can be disabled and raw userspace
-long values would otherwise reach the live enable/disable path.
-An out-of-range value like 2 would reload coefficients and pulse
-soft reset without halting; 1L << 32 on 64-bit would truncate to
-0 and disable the live compander. Return -EINVAL for those.
-
-Return 1 when the switch value changes and 0 when it is unchanged,
-so the ALSA control put callback reports the change and mixer
-clients receive the update notification.
-
-This also lets userspace disable the companders as a workaround
-for a latch seen on the ASUS Zenbook A16 (UX3607OA, WCD9378):
-under fast level swings one HPH channel goes quiet and the other
-loud until the path powers down. With the companders genuinely
-disabled (COMP_EN=0) the output stays balanced.
-
-Tested on Zenbook A16 with a pumped-tone reproducer (rapid
-amplitude swings at constant volume): companders on latches,
-toggling off on the live stream stays balanced, toggling back
-on latches again. Also confirmed on a second unit with the patch
-built into the kernel.
-
-Tested-by: Volodymyr Patuta <fiplox@users.noreply.github.com>
-Signed-off-by: Roman Stingler <roman.stingler@gmail.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Rillian Grant <rillian.grant@gmail.com>
 ---
-Changes in v3:
-- Return 1 when the switch value changes and 0 when unchanged, as the ALSA
-  control put callback requires, so mixer clients see the live update.
-- Link to v2: https://lore.kernel.org/linux-sound/20261223170757.89261-1-roman.stingler@gmail.com/
-- Link to Sashiko review of v1: https://lore.kernel.org/linux-sound/sashiko-outbox-280641@kernel.org/
-- Link to omarchy-pkgs PR #6212: https://github.com/omacom/omarchy-pkgs/pull/6212
+ .../devicetree/bindings/leds/ti,lm3643.yaml   | 143 ++++++++++++++++++
+ 1 file changed, 143 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/leds/ti,lm3643.yaml
 
-Changes in v2:
-- Validate ucontrol->value.integer.value[0] is 0 or 1 before using it and
-  return -EINVAL otherwise, so raw userspace values cannot drive the live
-  enable/disable path when CONFIG_SND_CTL_INPUT_VALIDATION is disabled.
-  Noted by sashiko-bot in review of v1.
-- Move multi-line comment openers to their own lines for checkpatch.
-- Link to v1: https://lore.kernel.org/linux-sound/20261220191437.165424-1-roman.stingler@gmail.com/
----
-diff --git a/sound/soc/codecs/lpass-rx-macro.c b/sound/soc/codecs/lpass-rx-macro.c
---- a/sound/soc/codecs/lpass-rx-macro.c
-+++ b/sound/soc/codecs/lpass-rx-macro.c
-@@ -2165,6 +2165,19 @@
- 	return 0;
- }
- 
-+static void rx_macro_compander_disable(struct snd_soc_component *component,
-+				       struct rx_macro *rx, int comp)
-+{
-+	snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
-+				      CDC_RX_COMPANDERn_HALT_MASK, 0x1);
-+	snd_soc_component_write_field(component, CDC_RX_RXn_RX_PATH_CFG0(rx, comp),
-+				      CDC_RX_RXn_COMP_EN_MASK, 0x0);
-+	snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
-+				      CDC_RX_COMPANDERn_CLK_EN_MASK, 0x0);
-+	snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
-+				      CDC_RX_COMPANDERn_HALT_MASK, 0x0);
-+}
+diff --git a/Documentation/devicetree/bindings/leds/ti,lm3643.yaml b/Documentation/devicetree/bindings/leds/ti,lm3643.yaml
+new file mode 100644
+index 000000000000..63c5f09f3bd5
+--- /dev/null
++++ b/Documentation/devicetree/bindings/leds/ti,lm3643.yaml
+@@ -0,0 +1,143 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/leds/ti,lm3643.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
- static int rx_macro_config_compander(struct snd_soc_component *component,
- 				struct rx_macro *rx,
- 				int comp, int event)
-@@ -2207,16 +2220,8 @@
- 					      CDC_RX_RXn_COMP_EN_MASK, 0x1);
- 	}
- 
--	if (SND_SOC_DAPM_EVENT_OFF(event)) {
--		snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
--					      CDC_RX_COMPANDERn_HALT_MASK, 0x1);
--		snd_soc_component_write_field(component, CDC_RX_RXn_RX_PATH_CFG0(rx, comp),
--					      CDC_RX_RXn_COMP_EN_MASK, 0x0);
--		snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
--					      CDC_RX_COMPANDERn_CLK_EN_MASK, 0x0);
--		snd_soc_component_write_field(component, CDC_RX_COMPANDERn_CTL0(comp),
--					      CDC_RX_COMPANDERn_HALT_MASK, 0x0);
--	}
-+	if (SND_SOC_DAPM_EVENT_OFF(event))
-+		rx_macro_compander_disable(component, rx, comp);
- 
- 	return 0;
- }
-@@ -2443,14 +2448,48 @@
- }
- 
- static int rx_macro_set_compander(struct snd_kcontrol *kcontrol,
--			       struct snd_ctl_elem_value *ucontrol)
-+				  struct snd_ctl_elem_value *ucontrol)
- {
- 	struct snd_soc_component *component = snd_kcontrol_chip(kcontrol);
-+	struct snd_soc_dapm_context *dapm = snd_soc_component_to_dapm(component);
- 	int comp = ((struct soc_mixer_control *)  kcontrol->private_value)->shift;
--	int value = ucontrol->value.integer.value[0];
-+	long value = ucontrol->value.integer.value[0];
- 	struct rx_macro *rx = snd_soc_component_get_drvdata(component);
-+	int ret = 0;
- 
--	rx->comp_enabled[comp] = value;
-+	if (value < 0 || value > 1)
-+		return -EINVAL;
++title: Texas Instruments LM3643 1500mA dual LED Flash Driver
 +
-+	/*
-+	 * rx_macro_enable_interp_clk() maintains main_clk_users[] under the
-+	 * DAPM mutex, so take it to keep the live update consistent with
-+	 * power changes.
-+	 */
-+	snd_soc_dapm_mutex_lock(dapm);
++maintainers:
++  - Rillian Grant <rillian.grant@gmail.com>
 +
-+	if (rx->comp_enabled[comp] != value) {
-+		rx->comp_enabled[comp] = value;
++description: |
++  The LM3643 is a dual LED flash driver utilizing a synchronous boost converter
++  to provide power to two current sources.
 +
-+		/*
-+		 * The path may already be powered: apply the change to the live
-+		 * compander instead of only recording the flag for the next
-+		 * power-up.
-+		 */
-+		if (rx->main_clk_users[comp] > 0) {
-+			if (value) {
-+				rx_macro_load_compander_coeff(component, rx, comp,
-+							      SND_SOC_DAPM_PRE_PMU);
-+				rx_macro_config_compander(component, rx, comp,
-+							  SND_SOC_DAPM_PRE_PMU);
-+			} else {
-+				rx_macro_compander_disable(component, rx, comp);
-+			}
-+		}
++  The dual high-side current sources can be tied together to provide flash
++  currents up to 1.5A through a single LED.
 +
-+		ret = 1;
-+	}
++  Datasheet: https://www.ti.com/lit/ds/symlink/lm3643.pdf
 +
-+	snd_soc_dapm_mutex_unlock(dapm);
- 
--	return 0;
-+	return ret;
- }
++properties:
++  compatible:
++    enum:
++      - ti,lm3643
++
++  reg:
++    maxItems: 1
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
++  enable-gpios:
++    description: GPIO connected to the HWEN pin.
++    maxItems: 1
++
++  flash-gpios:
++    description: GPIO connected to the STROBE pin.
++    maxItems: 1
++
++  vin-supply:
++    description: Supply connected to the IN line.
++
++patternProperties:
++  "^led@[0-1]$":
++    type: object
++    $ref: common.yaml#
++    unevaluatedProperties: false
++
++    properties:
++      reg:
++        description: Index of the LED.
++        maximum: 1
++
++      led-sources:
++        minItems: 1
++        maxItems: 2
++        items:
++          maximum: 1
++
++      flash-max-microamp:
++        description: |
++          Maximum flash current through this LED. Each high-side current source
++          can provide up to 1.5A. The maximum current the boost can deliver is
++          1.5A across both sources.
++
++          Valid values for an LED connected to one source:
++            10900 - 1500000, step by 11725 (rounded down)
++          Valid values for an LED connected to both sources:
++            21800 - 1500000, step by 23450 (rounded down)
++        minimum: 10900
++        maximum: 1500000
++
++      led-max-microamp:
++        description: |
++          Maximum torch current through this LED. In torch mode each high-side
++          current source can provide up to 179mA.
++
++          Valid values for an LED connected to one source:
++            977 - 179000, step by 1400 (rounded down)
++          Valid values for an LED connected to both sources:
++            1954 - 358000, step by 2800 (rounded down)
++        minimum: 977
++        maximum: 358000
++
++      flash-max-timeout-us:
++        description:
++          The chip supports timeouts from 10ms to 100ms in increments of 10ms
++          and from 100ms to 400ms in increments of 50ms. The provided value
++          will be rounded down to a supported value.
++        minimum: 10000
++        maximum: 400000
++
++    required:
++      - reg
++      - led-sources
++      - flash-max-microamp
++      - led-max-microamp
++      - flash-max-timeout-us
++
++required:
++  - compatible
++  - reg
++  - "#address-cells"
++  - "#size-cells"
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++    #include <dt-bindings/leds/common.h>
++
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        led-controller@63 {
++            compatible = "ti,lm3643";
++            reg = <0x63>;
++
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            enable-gpios = <&gpio 42 GPIO_ACTIVE_HIGH>;
++            flash-gpios = <&gpio 43 GPIO_ACTIVE_HIGH>;
++            vin-supply = <&vreg_flash>;
++
++            led@0 {
++                reg = <0>;
++                led-sources = <0>, <1>;
++
++                function = LED_FUNCTION_FLASH;
++                color = <LED_COLOR_ID_IR>;
++
++                flash-max-microamp = <750000>;
++                led-max-microamp = <180000>;
++                flash-max-timeout-us = <150000>;
++            };
++        };
++    };
+-- 
+2.98.0
+
