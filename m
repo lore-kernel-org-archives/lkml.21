@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798568992;
-	b=rMchvmmsW4+VMlQceAwbiwskuJIQ648NlffQeesSzRHlAPU9sywt4MGvQ8qGbnM24THR
-	 jOAKgIwudtWCFmCo0PXcNJ8UAzyKbECOy8f5blANxNZHlqxYa+k51lZaH5Fix0QspuYl4
-	 aisZIu9lOPbP3wF//u58ElW8smn+mg1qICI7eq5lZL7WCjjtAOT22nW6vMd4IyDf1e/ef
-	 YPyBlxeXj52vkVAwBkvNUsZBen+0t7gbI0CqOZ83rWEh8jco9dR1VdBTzALjU0U8RDvXd
-	 BCDCCXNbYJD2I7e+q7PDMz/PKoBgdoShAD+JVmyKNttuo0P8ms2sKXIZ27K96JZItvg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798568992;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dbjBoMBZ+RpXzoAlT4H7ifJRY2Afp4E14HIGZeZS+OA=;
-	b=Htz3KtnLQ4C6cmuutgPV8AtJFt8t/S4cjyl6VGBPbagu3yvkh7B2FBawz4WHQy09csvh
-	 5+TFbybKY7PRiGSP8IVZgglwyzhW1qAqpoaPCHD3O75GehpZmagiz3bBqpXo/AzTJjQxD
-	 HG/0Ux4NjA43Zi/ynA/cAVNdl/9p/9AAlDCrcl1uJW63XsElQIztLZm4xKG50ZDOzH3aj
-	 6LwTpcq6qYbXqHpTOfet302ZieLsoKaDdKQZ3jl3AqQmJKwFvEI6dycIMGvjwTu0NS1QM
-	 fL4rTShf+EN5Qw9TtHGnHmK+ooQ3CbG25b2B2axx2V6zUUL5yG6zObPoBeXtFGtcbbA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AN5PUj/Z";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20DA1606A6AC;
-	Tue, 29 Dec 2026 18:29:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AN5PUj/Z
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798568991;
-	b=x1Qv6oMfFF9FngVbtzOXwr5WCl5F6aG4g/UaJ0r8fROGYLRL4Emw5j5erIxGJ/xXGmMG
-	 I0QR9nSt9wAQWSqMOlZzFhZugveSxkooq/bKXOsGgKfiCgVfaLmhB1ZGq5HaQnAP2dX5i
-	 7synQK/hXJDY/hLBrheqiRPN6dRpS3/zwsqWwOQZVdU8o0OXbSVXZeF3IrxI+YbJ8aXCv
-	 NhcTtiZ5lWjjvUOS9E07d+KygNsawdncZiFJ/t5Q1j7186ouhAxuJi5/Rg9BbEIk5S3Ke
-	 d0jwvK/PxyV7gjBjZWJwIo+vV5aC0L18RyRjYOtVde3SdzSTi8VG1/djhUgFKioYT3g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798568991;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dbjBoMBZ+RpXzoAlT4H7ifJRY2Afp4E14HIGZeZS+OA=;
-	b=kuIBpy17p76dd1/BzIG5xh/Wn9wr1ubGQjmbtxhamsP3RFjN5VKlA/526bRmxlOzLJvL
-	 Aix2/VAlhmi4sN0g0jZ7zHfJZg3c9G2t3GsHsfsMV4LCCdRCCZ5t5jjlPdovDGqilZ9zi
-	 p9jrCBZyw0jh8gV/lJ5FioSfsmAlliE8HEWE77luKJdkj2mHbynmqt3Vlyf5nm4Ihs5dA
-	 ft9DqqyDE1o6KUfdpjucb3yuDYLyyksbjJw8cEfoAvaR/yHPW29n8KeMjcSuvImjOfn/M
-	 YZ5aqGwxwx7ZDUSDiQ4CHcIpdNwE8kdJ4MtyqyyUQFA32NFgw4qRV/OuYLQ9Sn42rWw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798569035;
+	b=E9JP48MDVLUV6C2eazSzlF56PII9s2ft5cYMFUVYS3PeFes2oAqQ4/1JrndOlcyhmW6G
+	 J7VLiWgQMlwKdIn9gg1Jj/HzSotRXFp7VZ2BPksEMAIXtqSy+fAy6ZsEAMteF94LA44Jm
+	 ZdkDESdBJM0Mh8NIHIUtCVgej4+5cgW0aTFt+Pg9oLSWyB3cqm1GVaKjzBfw/3oGXDtX1
+	 C8lH/3dHyMlckB27dB6cBU6LbxAp+syoVajr/BZYXfiC/Xw0vbbd7m6JnasZc4fxB187G
+	 Udf3kAEjG2gurGyOqyxHGzUp0nDdE4izybeAa3q+Ydl4M8fglfGfM8gyhdlQdUnzXLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569035;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=AvlgS51dJNpMxRKm4ndUTnbzOZF3qBhJPSgZAq2ONQ8=;
+	b=d+73giBNhTKtxAKYO/ihORREfd0A8QL3IqUOwg779nGi7hzixcS/0wOOWbHtYC/jhaOT
+	 wKXRD3tSekMCkmlzVWS0GsDGa4ohYNaDeVxBR4p4XA6oy6SuZin7CdxyKGPfrCw5c0mDI
+	 dF2i5sG3J0rI1FGe7516qeECsq+QSs1cB4jkk33P5BaDsVufVlxlfxp7BW92CWCHz+4nf
+	 7m/g90S5+y7iW9elkRGLziVFyEx9BMOdLWnlUT92jEYSQRt+8k3Vo1urI92QXf3qVj4yq
+	 CB5xlpluuLwaBj5gfFI5+kYw+w51Gg4nti5DGw3/EVwqj15iAaRZsTg8/qyAABT7BVA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X6tMjfhW;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A57601F008B0;
-	Tue, 29 Dec 2026 18:29:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798568991;
-	bh=dbjBoMBZ+RpXzoAlT4H7ifJRY2Afp4E14HIGZeZS+OA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AN5PUj/ZNhu3kj4xz99vXn0BhfCxRW+K5f1qCvVBaCVMvCrBoe8QYAeH2T+uI7v+m
-	 w1KvO2iY4IZz6heLi5qWmh5L1pJ1TQQ3Er92leuG33k0OS/qhQG1r8ItleE3e0MX+E
-	 xzJdPycxmt3ljc2NP76MuzJEsq+b2TJioGAkEew3ya7j+eAeWbkBlZR5OfwBuY+MtN
-	 6KSjlVRWeUe3M8nUCzCvEarpNwUskG45d0AEruGdFvzekYiY/ZDHORW3gPjcnRr8AN
-	 Qt/ogD807qSFnmcRadhUps+6LYKjM3//9HyPYEWJ1YkCn51nNGQqHeB2CAm5Xn3Yo2
-	 yllFj2xjQgo7Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2FEA95885B;
-	Tue, 29 Dec 2026 18:29:50 +0000 (UTC)
-From: dingdang66686 via B4 Relay <devnull+dingdang66686.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 02:29:32 +0800
-Subject: [PATCH RFC 3/3] media: ipu-bridge: Add the OVTI5678 sensor
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF002606A682
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:30:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF002606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X6tMjfhW
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bcaa0b4972so1127541a91.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 10:30:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798569034; x=1799173834; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AvlgS51dJNpMxRKm4ndUTnbzOZF3qBhJPSgZAq2ONQ8=;
+        b=X6tMjfhW/z0MYINwZgvQYxIVAwNIUGr28umaUKjFKYUEpg/Dv7prE8TcUYzUfVJJ8O
+         y43wV9EfDL0b4PEhSrl9oLj2s7SubqC3RYMJn+kAVjWu2HNs2JsbNZs+iVXhZM+zcc4i
+         ynmuivLyMiOa6mlwMRogYib9KXG+TOJJ5eEg7o8HJwg6wgX7WLjxxZXQhPBcaRvVq3Y6
+         Gvnr0tbg8s1ojb85NkdxvSoIoDjNVJdPgx3cNgsV9ludhYFi4SU1MHQfKp+FioBEqVcL
+         C+LCn+QrJfxwh5kPrQQGCb7l65Q/8XpiobqQsSDhjquHU42TirhWltxA7+F3D8t7tonv
+         AneQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798569034; x=1799173834;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AvlgS51dJNpMxRKm4ndUTnbzOZF3qBhJPSgZAq2ONQ8=;
+        b=xQVDBrKUib11SaofhsBVVdDsONhtvxbhotRD8e+7O0GLk8BorZL1ZGUTms/c6clTIU
+         OzjSJkx8bciWNHqdolvX3y6kDUWjAvJ4nxCOGFtehuupSoLdtb5+AdTxKvrtxANCpgwx
+         X/2pY1y4JVIsjaxL3T1kP/BKtqn4kFsK9vHTC4BIXRDpJqlNJpKsARJkqQkVos13sasd
+         x34UWbhFGCz9rma5mnfXtMFiPoJmMQ/yTCVOPnHOjteHCvZ9SH7WQ3//DwZJKfy9hzdd
+         VuQAUrtVoGb2JtDSbWa03JIHOsWSCbjKP657dcqzJXsBcl2KkJnJM8Ix4HXgBZaJubVX
+         uPoA==
+X-Forwarded-Encrypted: i=1; AL+hErFuqePOGJcxDAquDUzKKEy6kSeU7Fi0Q5xHOV/sXRAOhaHomtFJtMv8KkTdNBC/F74vR4RX9IGV1C0opps=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGG+UcK+SgY4nag2stFWZxUDlUori6VmG5Cpbcd2LbXIqBa78gR
+	MT/dcNpgRZSpAoOp3dXcQbFn2u/tujiGKxVPnYtNewv7Us8MEmLnSz5PtJuTOa22JMTm9RpRn5e
+	rhJ5Ef/g8jOirDK2UIL6pHmF/ireBnKvevg==
+X-Received: from pjrk1.prod.google.com ([2002:a17:90a:b681:b0:3b8:dd9c:f522])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:1a82:b0:3ab:36c4:b4ff with SMTP id 98e67ed59e1d1-3bbbb4c6810mr19051059a91.24.1798569033938;
+ Tue, 29 Dec 2026 10:30:33 -0800 (PST)
+Date: Tue, 29 Dec 2026 18:30:33 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,59 +75,134 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-ov5678-v1-3-91feaab34ca3@gmail.com>
-References: <20261230-ov5678-v1-0-91feaab34ca3@gmail.com>
-In-Reply-To: <20261230-ov5678-v1-0-91feaab34ca3@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: devicetree@vger.kernel.org, Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Dan Scally <dan.scally@ideasonboard.com>, Hans de Goede <hansg@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Quentin Schulz <quentin.schulz@theobroma-systems.com>, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798568987; l=970;
- i=dingdang66686@gmail.com; s=ov5678; h=from:subject:message-id;
- bh=c7P4lC7Y9mYh2vyoMM0ce0TFwdOKo5xZyALTeyiTkHI=;
- b=qXmJL3hKPDauTSlCERY7Cgoywoq2z9A9yRGTXACK9TszIwO/oRK8FG+SmW2o4oJr1RFqEQlN1
- j75wJTid4r4ABLfP1KM5sFXZ5xjTGrqaZaH4pshDCjX29RSAVn7WQuO
-X-Developer-Key: i=dingdang66686@gmail.com; a=ed25519;
- pk=EQpZiCg1Nea/9BNwQR6rqssB9v/HaQ7bP4C+vk4NhBQ=
-X-Endpoint-Received: by B4 Relay for dingdang66686@gmail.com/ov5678 with
- auth_id=2041
-X-Original-From: dingdang66686 <dingdang66686@gmail.com>
-Reply-To: dingdang66686@gmail.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261229183032.1900725-2-rathodpriyank@google.com>
+Subject: [PATCH rdma-next] RDMA/irdma: Synchronize shared DPC tasklet with AEQ
+ setup and teardown
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Tatyana Nikolova <tatyana.e.nikolova@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Leon Romanovsky <leon@kernel.org>
+Cc: Jacob Moroni <jmoroni@google.com>, Mustafa Ismail <mustafa.ismail@intel.com>, 
+	Shiraz Saleem <shiraz.saleem@intel.com>, linux-rdma@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: dingdang66686 <dingdang66686@gmail.com>
+When AEQ and CEQ0 share MSI-X vector 0 (rf->msix_shared), irdma_dpc()
+runs while CEQ0 is active and calls irdma_process_aeq() unconditionally:
 
-The front camera on the Lenovo Yoga Duet 7 (82MA) is enumerated
-as OVTI5678. Supply its 450 MHz link frequency so the bridge can
-create the CSI-2 endpoint for the ov5675 driver.
+- During teardown, irdma_ctrl_deinit_hw() destroys the AEQ before
+  irdma_del_ceq_0() frees the shared IRQ and kills rf->dpc_tasklet.
+  irdma_destroy_aeq() skips clearing aeq->sc_aeq.size when rf->reset is
+  set, and even on normal teardown does not wait for an in-flight
+  irdma_dpc() before freeing AEQ memory, causing a use-after-free in
+  irdma_sc_get_next_aeqe().
+- During probe, irdma_sc_aeq_init() sets aeq->sc_aeq.size before
+  initializing aeqe_base and the ring fields or completing
+  IRDMA_OP_AEQ_CREATE, exposing an uninitialized AEQ to a concurrent
+  irdma_dpc() and leaving size non-zero if AEQ creation fails.
 
-Signed-off-by: dingdang66686 <dingdang66686@gmail.com>
+Replace the overloaded sc_aeq.size check with a dedicated aeq->enabled
+flag and remove the now-unused sc_aeq.size field:
+
+- Publish aeq->enabled with smp_store_release() in irdma_setup_aeq()
+  only after irdma_create_aeq() succeeds, and guard irdma_process_aeq()
+  with smp_load_acquire().
+- Clear aeq->enabled in irdma_destroy_aeq() unconditionally before
+  checking rf->reset or freeing AEQ memory. In the shared-vector path,
+  wrap the clear in tasklet_disable()/tasklet_enable() so any in-flight
+  irdma_dpc() finishes and subsequent invocations observe false while
+  CEQ0 completions continue running.
+
+Fixes: 44d9e52977a1 ("RDMA/irdma: Implement device initialization definitions")
+Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
 ---
- drivers/media/pci/intel/ipu-bridge.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/infiniband/hw/irdma/ctrl.c |  1 -
+ drivers/infiniband/hw/irdma/hw.c   | 13 +++++++++++--
+ drivers/infiniband/hw/irdma/main.h |  1 +
+ drivers/infiniband/hw/irdma/type.h |  1 -
+ 4 files changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/media/pci/intel/ipu-bridge.c b/drivers/media/pci/intel/ipu-bridge.c
-index 2a38c4b..459e4f5 100644
---- a/drivers/media/pci/intel/ipu-bridge.c
-+++ b/drivers/media/pci/intel/ipu-bridge.c
-@@ -117,6 +117,8 @@ static const struct ipu_sensor_config ipu_supported_sensors[] = {
- 	IPU_SENSOR_CONFIG("OVTI2680", 1, 331200000),
- 	/* Omnivision OV5675 */
- 	IPU_SENSOR_CONFIG("OVTI5675", 1, 450000000),
-+	/* Omnivision OV5678 */
-+	IPU_SENSOR_CONFIG("OVTI5678", 1, 450000000),
- 	/* Omnivision OV5693 */
- 	IPU_SENSOR_CONFIG_MATCH_FL("OVTI5693", ipu6_ov5693_ncont_clk,
- 				   IPU_BR_FL_CSI2_CLK_NONCONTINUOUS,
+diff --git a/drivers/infiniband/hw/irdma/ctrl.c b/drivers/infiniband/hw/irdma/ctrl.c
+index f6a8af326185..fdba29536e4f 100644
+--- a/drivers/infiniband/hw/irdma/ctrl.c
++++ b/drivers/infiniband/hw/irdma/ctrl.c
+@@ -4575,7 +4575,6 @@ int irdma_sc_aeq_init(struct irdma_sc_aeq *aeq,
+ 	if (info->virtual_map && info->first_pm_pbl_idx >= pble_obj_cnt)
+ 		return -EINVAL;
+ 
+-	aeq->size = sizeof(*aeq);
+ 	aeq->polarity = 1;
+ 	aeq->aeqe_base = (struct irdma_sc_aeqe *)info->aeqe_base;
+ 	aeq->dev = info->dev;
+diff --git a/drivers/infiniband/hw/irdma/hw.c b/drivers/infiniband/hw/irdma/hw.c
+index a03daa63905d..bb435df7a64a 100644
+--- a/drivers/infiniband/hw/irdma/hw.c
++++ b/drivers/infiniband/hw/irdma/hw.c
+@@ -299,7 +299,8 @@ static void irdma_process_aeq(struct irdma_pci_f *rf)
+ 
+ 	u32 aeqcnt = 0;
+ 
+-	if (!sc_aeq->size)
++	/* Pairs with smp_store_release() in irdma_setup_aeq() */
++	if (!smp_load_acquire(&aeq->enabled))
+ 		return;
+ 
+ 	do {
+@@ -755,11 +756,16 @@ static void irdma_destroy_aeq(struct irdma_pci_f *rf)
+ 			rf->sc_dev.irq_ops->irdma_cfg_aeq(&rf->sc_dev,
+ 							  rf->iw_msixtbl->idx, false);
+ 		irdma_destroy_irq(rf, rf->iw_msixtbl, rf);
++		WRITE_ONCE(aeq->enabled, false);
++	} else {
++		/* Quiesce shared CEQ0/AEQ tasklet before freeing AEQ memory */
++		tasklet_disable(&rf->dpc_tasklet);
++		WRITE_ONCE(aeq->enabled, false);
++		tasklet_enable(&rf->dpc_tasklet);
+ 	}
+ 	if (rf->reset)
+ 		goto exit;
+ 
+-	aeq->sc_aeq.size = 0;
+ 	status = irdma_cqp_aeq_cmd(dev, &aeq->sc_aeq, IRDMA_OP_AEQ_DESTROY);
+ 	if (status)
+ 		ibdev_dbg(to_ibdev(dev), "ERR: Destroy AEQ failed %d\n", status);
+@@ -1613,6 +1619,9 @@ static int irdma_setup_aeq(struct irdma_pci_f *rf)
+ 	if (status)
+ 		return status;
+ 
++	/* Pairs with smp_load_acquire() in irdma_process_aeq() */
++	smp_store_release(&rf->aeq.enabled, true);
++
+ 	status = irdma_cfg_aeq_vector(rf);
+ 	if (status) {
+ 		irdma_destroy_aeq(rf);
+diff --git a/drivers/infiniband/hw/irdma/main.h b/drivers/infiniband/hw/irdma/main.h
+index 813d0eb33ec8..69038d6ccda9 100644
+--- a/drivers/infiniband/hw/irdma/main.h
++++ b/drivers/infiniband/hw/irdma/main.h
+@@ -208,6 +208,7 @@ struct irdma_aeq {
+ 	struct irdma_dma_mem mem;
+ 	struct irdma_pble_alloc palloc;
+ 	bool virtual_map;
++	bool enabled;
+ };
+ 
+ struct irdma_arp_entry {
+diff --git a/drivers/infiniband/hw/irdma/type.h b/drivers/infiniband/hw/irdma/type.h
+index 8b4d2c0b283f..05eeae683237 100644
+--- a/drivers/infiniband/hw/irdma/type.h
++++ b/drivers/infiniband/hw/irdma/type.h
+@@ -474,7 +474,6 @@ struct irdma_sc_cqp {
+ };
+ 
+ struct irdma_sc_aeq {
+-	u32 size;
+ 	u64 aeq_elem_pa;
+ 	struct irdma_sc_dev *dev;
+ 	struct irdma_sc_aeqe *aeqe_base;
 
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
 -- 
-2.98.0
-
+2.98.0.rc2.307.g244b56dba8-goog
 
