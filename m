@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798524563;
-	b=M003FmhPujsO3w9K2YAFekU5qfeIwJYwUpptI2tmSsVb0v5SKAtU7PRbOSIYoXMe7331
-	 0HkXE3pxZgY+93Jy+TpcnoYxYQEfZ+FDsEz0Qq3RqJHVn+uOESTWeH+bsx3ZpE+qtpx/1
-	 MX6DJ+WsQl75oztGbEPUwaByj+EgYA/6Xgo5EUsGyqmWnrMxWQanBsRP7EJ7e0gxdjjIv
-	 ZBLLhuSkW08uRsP1MkZs+GLnTfa/rXnBE4Y6VLmEAFqCjdhkTMKyie5ASXN4UQA1c3ezT
-	 8u/4aBXx5bXB2q5tQYnfBSxTHThSp+39IwxGl3Z6ZPKcg/BhRflgCZw2Z+CK731cSmg==
+	t=1798524612;
+	b=uqz+HKHGkNUhsbYoP2BsBwolvIXoYHOT3koosVcz9DAci43AbbqieDTCJ3DNqniZACcj
+	 JBs7N1xT0tVM88VFa/E2DbZUc1SxsrZsREHeYJSjuGDaCEu5XQDoDbedU+LH/jd/Ep3US
+	 2erXTKKaqXrdCJPF/GWEaLeA6vQC+kbIYjG6MNmrwJrALnJJMmg3wWVJGprXkVlMp+suN
+	 QzyBXwHzn6O31ckX+HeY4gXyxnt0Aztgut12iuvq/d5HRw8S4D7QDYLrWfgAI3AKfocqd
+	 lTXi3V1NC1qRnDMlrGXlSoGgVbpr3QT1qqYRxhV64qsauNgk4XOf8lJHJKNramqL6vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798524563;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GrwIyeBZMwAStsafGg68CWEEpLKwMBsKdc9sgjMU7Rw=;
-	b=22/EgGTz97o3d7vX1P5aTKnp2p0rCyPvg1rNapicLvP+k8KkZGyBIspnHm2ks3ihUc9F
-	 WW8LUYMQS2uD2wlml13Ciu48PChiQ5Yn8D7RLsdSCJ6phFNgQuVV4QDvP3uSUi2l/5Dt2
-	 P+bmnMqVB8aXtFKx4JfJYnTsl552NJ1jo0TWYyQDtv6Jhe8C5dyygqisElNxf6CbQvamC
-	 E6uAHvkUJVKXblUcMZgcfzusnefY4vnlvb+3lRtdpQ5JqVYec0eEW9Motmh1OOE2aSYw/
-	 pJB1CJdEEcPiTlhXVPIENjp+gP/3OqN7yk7yzpvGTJBfOAOehbFGZOsORb7tJtCqyig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798524612;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=nTxhiiDuUVr6kKC6WCkSi2phoiX2MTvoke2LAzLy+LQ=;
+	b=BFdZEhRydfG7e296btiME26FxcVq8O8Vx28wsALKthn8RvYRMZahF4Q5cwQZwvMwBJXi
+	 gF2YN879FgAAH9OUkNCjDNGThWIEs9RaRH6NVYwIwPHcg+xLrvhE50nV6f7VsOizbtxdS
+	 Bj7PW08/HL46kWgTW6/Dz98RVAp7q9wz1QftkXBXtl1mv1W4sZXUX87UOgLA/Eocb78Pi
+	 Fs3fEG4I1mbGIzZo5qSZ3uz/D2qYIa1bnQ/HaKmfqVlcL4IIZyuk3IJyk5z+wYqeoCcj9
+	 0TE2fx149Rl1GRPr4RTuhI0Dj09Iuy+GBhJoxDqudV0htMHZ8LF3D/lq3mAdmeugR/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=snowrabbit.org;
-	spf=pass smtp.mailfrom=snowrabbit.org;
-	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vocgSACP;
-	arc=none smtp.remote-ip=182.48.54.220
-Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E3DBB606A330;
-	Tue, 29 Dec 2026 06:09:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3DBB606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Pof/bO0c";
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433CB606A31F;
+	Tue, 29 Dec 2026 06:10:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 433CB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=vocgSACP
-Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
-	id EFF08C9314; Tue, 29 Dec 2026 15:09:21 +0900 (JST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
-	s=bambi; t=1798524561;
-	bh=ckeyzhLJReS/lgAlEnmvPkynil1Ep4pEXenedrS9ytk=;
-	h=From:To:Cc:Subject:Date:From;
-	b=vocgSACPekTTI6U8r2NJmzZxG6Ka1/BY4YzjKyh6hN8skUEpBNm/72ZT4MONjHB17
-	 VyzXbPygLFA+ubt+l6kRwtKznz3CgjpsQpajHzL6ytIebLAZQTcNgKgRMNF2S0cjS1
-	 C5j/DCZFsHDR6CPzo8PW+IwNnZQhK2ROAeaPCQyvSk4Gt2WvOKPwdwNrwijMAeYxcc
-	 0Fpzp4wVkKgSMW/WN46x60YU+vVsWHEXdLVv9NaIqW83nxyGGVscUjJ9gNBe+k//SY
-	 XV08tsN1t7gZrveU6nXaELqHaMFQLvDhBmor8yWXLlwvwOTFWrsxX3K3+gFWbC326s
-	 p7foi6zacrcvw==
-From: Showta Ishizaki <zakinko@snowrabbit.org>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: ntfs3@lists.linux.dev, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Showta Ishizaki <zakinko@snowrabbit.org>
-Subject: [PATCH] fs/ntfs3: remove the $Reparse entry of a deleted file by its
- tag
-Date: Tue, 29 Dec 2026 15:09:20 +0900
-Message-ID: <20261229-ntfs3-reparse-index-1@snowrabbit.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pof/bO0c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798524611; x=1830060611;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=nTxhiiDuUVr6kKC6WCkSi2phoiX2MTvoke2LAzLy+LQ=;
+  b=Pof/bO0czNguFyIhNyo6VDzbFrMCQAYQHegPdqlpMB4GIcavVaHjnkJg
+   BvmrLw3bXoQR6w72PMal3aGQ1mHfISwjR8SO2r3pbNjOk+OsrO8g5cPul
+   qT/yyDqCTCFrpfjPWCzo4qgFBrlMpiCQZvAcp5l+Wimtcegxch9gxv07e
+   AvERPF5ipt0k5I7g3GOKaDbQnyAdkocwhEU1is1x5ek4QytC6NvC+uvGm
+   z9e3avuA/n2DEKzHNgWc+S6Em0xAoY66eX6FhZFE3lR84gTKT/nAFPzts
+   aJWTceADXni0AwOmSgzeRl63vpkP8lfGBcCJOfJBEkOkbIdOVKsDEwRRA
+   A==;
+X-CSE-ConnectionGUID: YLiB0Oi4Sg6K5jryIS0MZw==
+X-CSE-MsgGUID: 5ALO954oTaS03wtD5IpR4g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7395773"
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="7395773"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 22:10:10 -0800
+X-CSE-ConnectionGUID: YrNivz55R6mYH8Zv2WoHhA==
+X-CSE-MsgGUID: eX0Xb96GSIaTFnyuUjiSNg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="22039053"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 22:10:06 -0800
+Message-ID: <19e508c9-af93-466e-98e2-7e94e7095c94@linux.intel.com>
+Date: Tue, 29 Dec 2026 14:10:03 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,155 +72,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND] perf/x86/rapl: Fix use-after-free on
+ rapl_pmus_core on AMD/Hygon
+To: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
+ James Clark <james.clark@linaro.org>, Borislav Petkov <bp@alien8.de>,
+ Ravi Bangoria <ravi.bangoria@amd.com>,
+ Ananth Narayan <ananth.narayan@amd.com>, Thomas Gleixner <tglx@kernel.org>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>,
+ Sandipan Das <sandipan.das@amd.com>
+References: <b672c7944b491eb70dce13d898367f299f83ac7f.1798480896.git.jayapalashwin.nair@amd.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <b672c7944b491eb70dce13d898367f299f83ac7f.1798480896.git.jayapalashwin.nair@amd.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-The key of an entry in $Extend/$Reparse is the reparse tag followed by
-the file reference, and the index is ordered by the whole key.  When a
-file with a reparse point is deleted, ni_delete_all() calls
-ntfs_remove_reparse() with a tag of 0, which makes it look the entry up
-by the file reference alone.  That search goes through an index ordered
-by tag as if it were ordered by reference, so on a volume that holds more
-than one tag it can end at another entry.  ntfs_remove_reparse() then
-returns without an error, and the entry of the deleted file stays.
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-On a volume from Windows Server 2025 with symbolic links and junctions,
-I removed one junction with ntfs3.  chkdsk then reported
 
-  An index entry from index $R of file 1A is incorrect.
-
-and the same after removing all the links, after renaming a file over
-one, and after removing the last of two hard links to one.  A volume on
-which ntfs3 made all the links has one tag only, and there the entry was
-found.
-
-Read the tag with ni_reparse_tag() and pass it, so that the entry is
-removed by its whole key.  If the tag cannot be read, keep the search by
-reference.  ni_decompress_file() removes a reparse point in the same way
-and gets the same change: chkdsk reported the same error after ntfs3
-opened a file for writing that Windows had compressed with
-"compact /exe".
-
-ni_reparse_tag() moves up to its new callers.  It asked for the 24 bytes
-of struct REPARSE_POINT in a resident attribute, which includes a GUID
-that reparse points of Microsoft do not have.  The tag is the first four
-bytes, so ask for those.  For ni_update_parent() this keeps the tag of a
-reparse point with less than 16 bytes of data in the parent, where it
-wrote 0 before.
-
-Fixes: 4342306f0f0d ("fs/ntfs3: Add file operations and implementation")
-Cc: <stable@vger.kernel.org> # after "fs/ntfs3: keep the reparse tag of a long symlink in the parent"
-Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
----
-This goes on top of "fs/ntfs3: keep the reparse tag of a long symlink in
-the parent" v2, which adds ni_reparse_tag():
-https://lore.kernel.org/all/20261228-ntfs3-02-v2@snowrabbit.org/
-
- fs/ntfs3/frecord.c | 67 ++++++++++++++++++++++++----------------------
- 1 file changed, 35 insertions(+), 32 deletions(-)
-
-diff --git a/fs/ntfs3/frecord.c b/fs/ntfs3/frecord.c
-index fe7667142..fc15e17c0 100644
---- a/fs/ntfs3/frecord.c
-+++ b/fs/ntfs3/frecord.c
-@@ -1550,6 +1550,37 @@ void ni_remove_attr_le(struct ntfs_inode *ni, struct ATTRIB *attr,
- 		al_remove_le(ni, le);
- }
- 
-+/*
-+ * ni_reparse_tag - Return the tag of the reparse point in @attr.
-+ *
-+ * The tag is the first field of the reparse data (MS-FSCC 2.1.2.2).
-+ * ntfs_create_inode() keeps the reparse data of a long symlink
-+ * non-resident, so it may have to be read from disk.  Returns 0 if it
-+ * cannot be read.
-+ */
-+static __le32 ni_reparse_tag(struct ntfs_inode *ni, const struct ATTRIB *attr)
-+{
-+	struct runs_tree run;
-+	const __le32 *res;
-+	__le32 tag;
-+
-+	if (!attr->non_res) {
-+		res = resident_data_ex(attr, sizeof(tag));
-+		return res ? *res : 0;
-+	}
-+
-+	if (attr->nres.svcn ||
-+	    le64_to_cpu(attr->nres.valid_size) < sizeof(tag))
-+		return 0;
-+
-+	run_init(&run);
-+	if (attr_load_runs_vcn(ni, ATTR_REPARSE, NULL, 0, &run, 0) ||
-+	    ntfs_read_run_nb(ni->mi.sbi, &run, 0, &tag, sizeof(tag), NULL))
-+		tag = 0;
-+	run_close(&run);
-+	return tag;
-+}
-+
- /*
-  * ni_delete_all - Remove all attributes and frees allocates space.
-  *
-@@ -1574,7 +1605,8 @@ int ni_delete_all(struct ntfs_inode *ni)
- 			;
- 		} else if (attr->type == ATTR_REPARSE) {
- 			mi_get_ref(&ni->mi, &ref);
--			ntfs_remove_reparse(sbi, 0, &ref);
-+			ntfs_remove_reparse(sbi, ni_reparse_tag(ni, attr),
-+					    &ref);
- 		} else if (attr->type == ATTR_ID && !attr->non_res &&
- 			   le32_to_cpu(attr->res.data_size) >=
- 				   sizeof(struct GUID)) {
-@@ -2113,7 +2145,8 @@ remove_wof:
- 			struct MFT_REF ref;
- 
- 			mi_get_ref(&ni->mi, &ref);
--			ntfs_remove_reparse(sbi, 0, &ref);
-+			ntfs_remove_reparse(sbi, ni_reparse_tag(ni, attr),
-+					    &ref);
- 		}
- 
- 		if (!attr->non_res)
-@@ -3013,36 +3046,6 @@ int ni_write_parents(struct ntfs_inode *ni, int sync)
- 	return err;
- }
- 
--/*
-- * ni_reparse_tag - Return the tag of the reparse point in @attr.
-- *
-- * The tag is the first field of the reparse data (MS-FSCC 2.1.2.2).
-- * ntfs_create_inode() keeps the reparse data of a long symlink
-- * non-resident, so it may have to be read from disk.  Returns 0 if it
-- * cannot be read.
-- */
--static __le32 ni_reparse_tag(struct ntfs_inode *ni, struct ATTRIB *attr)
--{
--	const struct REPARSE_POINT *rp;
--	struct runs_tree run;
--	__le32 tag;
--
--	if (!attr->non_res) {
--		rp = resident_data_ex(attr, sizeof(struct REPARSE_POINT));
--		return rp ? rp->ReparseTag : 0;
--	}
--
--	if (le64_to_cpu(attr->nres.data_size) < sizeof(tag))
--		return 0;
--
--	run_init(&run);
--	if (attr_load_runs_vcn(ni, ATTR_REPARSE, NULL, 0, &run, 0) ||
--	    ntfs_read_run_nb(ni->mi.sbi, &run, 0, &tag, sizeof(tag), NULL))
--		tag = 0;
--	run_close(&run);
--	return tag;
--}
--
- /*
-  * ni_update_parent
-  *
-
-base-commit: 1d02cfd3728388f8a2faf25e251e4bb7ac664898
-prerequisite-patch-id: f80a164935576f22aedcf0d5cab0231e0b90bfb9
--- 
-2.54.0 (Apple Git-157)
-
+On 12/29/2026 2:19 AM, Jayapal Ashwin Nair wrote:
+> The global rapl_pmus_core pointer can be used after it has been freed in
+> two ways:
+>
+> 1) init_rapl_pmus() stores the newly allocated rapl_pmus in
+>    *rapl_pmus_ptr before calling init_rapl_pmu(). If init_rapl_pmu()
+>    fails, rapl_pmus is freed but *rapl_pmus_ptr is not cleared, leaving
+>    rapl_pmus_core pointing to freed memory. rapl_pmu_init() then jumps
+>    to core_init_failed, where rapl_advertise() dereferences it.
+>
+> 2) If perf_pmu_register() fails for the power_core PMU,
+>    cleanup_rapl_pmus() frees rapl_pmus_core, but the pointer is not
+>    cleared. rapl_advertise() then dereferences the stale pointer in the
+>    same way as in 1).
+>
+> In both cases, rmmod can result in use-after-free and a double free.
+>
+> Fix this by setting rapl_pmus_core to NULL on both failure paths.
+>
+> Fixes: b4943b8bfc41 ("perf/x86/rapl: Add core energy counter support for AMD CPUs")
+> Signed-off-by: Jayapal Ashwin Nair <jayapalashwin.nair@amd.com>
+> ---
+>  arch/x86/events/rapl.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+>
+> diff --git a/arch/x86/events/rapl.c b/arch/x86/events/rapl.c
+> index 8ed03c32f560..b67986c58146 100644
+> --- a/arch/x86/events/rapl.c
+> +++ b/arch/x86/events/rapl.c
+> @@ -763,8 +763,10 @@ static int __init init_rapl_pmus(struct rapl_pmus **rapl_pmus_ptr, int rapl_pmu_
+>  	rapl_pmus->pmu.capabilities	= PERF_PMU_CAP_NO_EXCLUDE;
+>  
+>  	ret = init_rapl_pmu(rapl_pmus);
+> -	if (ret)
+> +	if (ret) {
+> +		*rapl_pmus_ptr = NULL;
+>  		kfree(rapl_pmus);
+> +	}
+>  
+>  	return ret;
+>  }
+> @@ -939,6 +941,7 @@ static int __init rapl_pmu_init(void)
+>  		if (ret) {
+>  			pr_warn("power-core PMU registration failed (%d)\n", ret);
+>  			cleanup_rapl_pmus(rapl_pmus_core);
+> +			rapl_pmus_core = NULL;
+>  		}
+>  	}
+>  
