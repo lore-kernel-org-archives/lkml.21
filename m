@@ -1,68 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506815;
-	b=VCQm0RiKHLuXa5cAccfaanIsGhz9mmohXqPkDUTE9MNhr2SRBJS6D8c5/QAtlzMH9j17
-	 yJlwhK2x7C7ZwEm1DAYQN85nWuxo0vaX6ytjjRp8YL6YY0J5nIh7SOs7WZmMwY/7Qs1ag
-	 uxvK5fI74HM2OxhpI42IvSQmrZuUX45QiHa/WNszuuCG8bmK2VbeeCV/uL9Xdc1FCnTmo
-	 4PZ2+I/v8A++hFOjB05QMnKITPEE6igOUyE48FVBG88kO/VDIiMx5tQTsa65tDNpec5d4
-	 GOMI7ZmApZun5rI4hZ2uwZzyGM5AWXdvWIPD+zxR2dCW06gUWAx4VQOHYcm3clvuV4w==
+	t=1798506872;
+	b=5OjCdiZ2Na5zgyM1BcKB3E3Y6em5x0Yjg05s9nbPRCKCmDmJhorHMg56IjpQeLTIUufV
+	 HONyk6P07lmoa6az5JrM0J+0j38mKcGLF9kJjgWErbNwQmhDypeqF+erQVHuNf8rZxoAk
+	 ykZsHFw4J+zhZEzpKez7HNgL9OObQu20VOODnbWCOMuMOtXLqXFC9wcMVFgiczD3unFaI
+	 HQsSzmvZUocKhF76al4W2a63ooQGZvrROvq9cZbLRjJrQ4pFFFYEeT8BC5IDOCHtIOCsW
+	 2ZkfaeWyaxCWJD8Jbd3UKcRJQbQ9IHLl1iXr5jWkDxkJCAZi9hB16GuCpD3OC4PYEeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506815;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=m8ueDtLDDTUtXpNPUiXOrrHJiq/KL9z/G1tHhUEtbdA=;
-	b=Uxs7T5iUnDjTPIo6XXHLgrMwjLAKZG3folbs44HGLMud2mVEHoOnzY7HwhdlKRt0fbtz
-	 6vLLKTl/wH8dB4h9rkTfDPYyDbyM+mSeLr7UL0aKxR9P+bOM+v8D8KLheL0x2l95GB+sT
-	 Y8kErryJFnBhWfFHvX62XaMCMT4YVWGpBZcY5jHiHiANtE40zagrCXqYprcXFSUUtYY9f
-	 OgvSarPHnaoAFWHmYL0/ObF7eqCiXpwzMZoigqLk+/JhtwOUWF6cFGWb2UhGnrkxPMIx8
-	 5FqeEpKtihyfOeVNl6FxydGVIS3JwJsyk8lXlQEaEY0ZIASxSe7sMOWWVUHP2mb2CfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=+Vgr4iJ+y/iDZ5tm7gfSeFpoqQW/hhbOxPeJGOtLzgk=;
+	b=wPvz3+nSlo1aeB6shOXB41+H1RgcJgFdTkGyBMHZywRhoc8aNNHgxbwb8k/0Owx4Ggg6
+	 WWUk3QjnQRKKHGmK6rOIUk+4laUgYb3hZIT+tqOtebyqxCLTZMK0C3XphRzbiWB6ykmgT
+	 XnBBKyBjsjsjAOoJ1P06ibfmirl51IjvI7MLxB9hlEiKxcpu96ciHrL/iGL9gMYLQGyt6
+	 1PSNYviXE3YzswxAy27vajDH2xy6/gQITeT1gctHuMqawV1AePKweeGcPG3x3Wy0HZXJn
+	 246DT2NjYMHkvu1QHZZcL0g3OVMXtF9Gaczj8eIxhQm16QlDMVtajyc3cd3qgKo0YxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b="Fa1/fXAz";
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VFo1RAM1;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C2A606A6A6;
-	Tue, 29 Dec 2026 01:13:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2C2A606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FEB7606A330
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:14:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FEB7606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=Fa1/fXAz
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=m8ueDtLDDTUtXpNPUiXOrrHJiq/KL9z/G1tHhUEtbdA=; b=Fa1/fXAzA2QF
-	OCWmOWOxjCuXHmyZj17zFDk++3nELc+sQazTx4wIij5e/NYUDPqNkIax0KB0QflPYjOfE0OhYzGYl
-	U+z4mxaXJV+NoLsYKaEoF+2IOf62Q3TxKodtIMuedrMRVJqBDdcGora+tX2pSd4J12XzqNbHCM9Lg
-	cKBeFguH5iyGBTG1kn3Lqq4zft7TPVtjcEauFk3E7+AjwJJyhXyTpGTWIRirp24xD7vjhJ5L7e6QC
-	qd4Rf7IcFgq4SX41oYH69eDTJSM+G03aE19H3DXVj3p9L0RP9hy5r6hmtP6nOVFSfuxBLjOm4MvHg
-	Kc9nW2ACExyoIECOxS4wGA==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xiLlp-00BcSS-0Q;
-	Tue, 29 Dec 2026 02:13:07 +0100
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Sridhar Samudrala <sridhar.samudrala@intel.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Faicker Mo <faicker.mo@gmail.com>
-Cc: linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH net v3 0/2] net: fix self-deadlocks syncing features to a locked lower device
-Date: Tue, 29 Dec 2026 03:11:55 +0200
-Message-ID: <20261229011252.4163902-1-eva.kurchatova@virtuozzo.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VFo1RAM1
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bc1569e8fbso3326078a91.2
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:14:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798506872; x=1799111672; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+Vgr4iJ+y/iDZ5tm7gfSeFpoqQW/hhbOxPeJGOtLzgk=;
+        b=VFo1RAM19u1DzTsflHaQSfDo+PmOcCV0Sp2QxQtj1eBPNE2rmlbz/CvAoexQRGuwzo
+         2BxNWxpmbXxqvolIcmFFOzvuqjanJr5KpB1zTfT9HDi81F06pS+MH/Bel6bQI5rOgNsH
+         ipsU+J1tBt+Im9lcp3+iStzPQkHN4VFam4Y8kTcNE0Dv7UGXH2W30zaIeb48vcYnpUsv
+         KuuSSYYs1DQ/UNbN8x5zR9OXH269FvxbMwiJB9UpNlUMz9dIiDgwOwNF/gARrB3gJ1KX
+         ljJAaFcfjUePXyv10rZRATEst77xge9w08kr04YsVAYCqiXh6srXqRvPWfYEGO4uAwFV
+         St7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798506872; x=1799111672;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+Vgr4iJ+y/iDZ5tm7gfSeFpoqQW/hhbOxPeJGOtLzgk=;
+        b=rgJ+giQzrriBLUs5aGJmOnZR9mIB5VWVmhS2cPe87QGt36E1g7N7gpqa3gWmxmXsCN
+         fc8F2moQNzDkRYjOOdqklkFxtf0BWnkgida9Ndt4kgK7Ed+jsQLukxINW3dT61GC36tI
+         /jP7Ood7vhCdQa7jHybf9NoVANbg5zEm6wDaxLGWiFMv7epX6sUUJGKEATdd+scbruTu
+         dGyq7gdtSTl0IoCTDTWWLcK9a7GEmDKcrmk4VZcphKSwtDQYZVwJUKGEe4jNf9pq6GFf
+         D+hlRjui3Wsfafb1rZkYlhqJbqMn4TaZkSq8PL/BnzjW8XcCTN9qt0UZ8irn1Qu/VKp7
+         K0YQ==
+X-Forwarded-Encrypted: i=1; AL+hErHv8QvkWIriGWRBdDYkPA9QwGK4lhRulicaZGZwfn6bj6B00rYZOZWm8m1qHe2CoQ7H+WPppN4m5s1GHzA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEFYVLCxfXgGdHvcUFd0aP/if5FeMeGOQx02x9ll+kgEgNxJIRZ
+	nBzzF5Y694bGHrxysGHciV5NUnf+r+XnSoHjoKe6SJ2ul2LfLuCehACQHg8P5tvZ6wg4a43hEcb
+	hPuLIFptod/6VTeCV0uUS19iaAVyVIdYawQ==
+X-Received: from pjbch17.prod.google.com ([2002:a17:90a:f411:b0:3bb:74fc:5527])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:2ccd:b0:3bb:aacb:d5d0 with SMTP id 98e67ed59e1d1-3bbbb487c57mr14227671a91.17.1798506871639;
+ Mon, 28 Dec 2026 17:14:31 -0800 (PST)
+Date: Tue, 29 Dec 2026 01:14:31 +0000
+In-Reply-To: <4ace4090-4cde-5651-d85e-98f374aaf93c@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,53 +78,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261217221320.2220719-1-rathodpriyank@google.com>
+ <b59395c4-855c-8527-91b1-547d1e790334@linux.intel.com> <20261223195744.2722427-1-rathodpriyank@google.com>
+ <4ace4090-4cde-5651-d85e-98f374aaf93c@linux.intel.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261229011431.249330-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] PCI: Keep first-pass assignments when only optional
+ resources fail
+From: Priyank Rathod <rathodpriyank@google.com>
+To: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-An upper device that lacks LRO disables it on its lower device under
-the lower's instance lock. Two notifications can get there from a task
-that holds that lock already: NETDEV_FEAT_CHANGE of the lower, and then
-NETDEV_REGISTER of a net_failover primary. Originally triggered by
-enabling mlx5 LRO on a host with VM macvtaps on top of it, an identical
-syzbot report was found. Does not reproduce with the series applied.
+Hi Ilpo,
 
-Tested in QEMU with lockdep and KASAN, netdevsim as the lower device.
-The net_failover runs had Runyu Xiao's net_failover fixes applied [1],
-without which lockdep turns itself off as the failover device registers.
+> But since it the first step already worked, all you need is sorting the
+> add_list/realloc_head by alignment while adding entries there should
+> help (with this series)? That might be enough to cover your case and
+> hopefully it won't trigger some regression (hard to predict if changing
+> order of allocations is enough to get some setup to break).
 
-[1] https://lore.kernel.org/netdev/20261220102809.4083760-1-runyu.xiao@seu.edu.cn/
+Right -- on top of your Dec 9 series, alignment-sorting realloc_head
+would stop reassign_resources_sorted() from repacking the optional VF
+BARs in LIFO order.
 
-Changes in v3:
-- Skip the lower's lock when the notifying context holds it, instead of
-  a trylock with the job deferred to netdev_work, which runs without
-  RTNL since commit 5a81c72ef9ad ("net: run netdev work under the
-  ops-compat lock"). The feature is disabled synchronously again.
-- New patch 2: the same deadlock from NETDEV_REGISTER of a net_failover
-  primary, which v2's trylock also covered.
-- Rebased on net.
+That said, keeping the pass-1 assignments via the
+!pci_required_resource_failed() early-exit path (removing head's
+entries from realloc_head) should also cover it without changing
+allocation order when a real fallthrough happens -- though your Dec 9
+series and pending assign_resources_sorted() rework handle it much more
+cleanly overall.
 
-Link to v2: https://lore.kernel.org/netdev/20261027140121.1192299-1-eva.kurchatova@virtuozzo.com/
+> Definitely put them on top of my series because my approach has much
+> cleaner restore. I'm not entirely sure what remains because the patch was
+> a mixture of things so I had to trouble in distangling what belongs to
+> which part of the change so I cannot say for sure how the other changes
+> turn out.
 
-Changes in v2:
-- Send no NETDEV_FEAT_CHANGE when disabling the feature fails, the upper
-  deferred the job again and the recursion overflowed the stack.
-- Run the deferred job on a detached device too, instead of dropping it:
-  before the patch the caller waited for the lock and then disabled the
-  feature regardless of the presence.
-- Correct the kernel-doc of netdev_features_change() that it may disable
-  features, and explain its locking.
+Sounds good -- I'll rebase onto your Dec 9 series, drop the save_head
+restore part, and split out only the remaining minimal piece cleanly.
+Once you push your pending rework to git.kernel.org in January, I'll be
+happy to test my SR-IOV + Expansion ROM repro against it too.
 
-Link to v1: https://lore.kernel.org/netdev/20261023000951.237641-1-eva.kurchatova@virtuozzo.com/
-
-Eva Kurchatova (2):
-  net: fix self-deadlock when an upper disables a feature of its lower
-  net: fix self-deadlock syncing features to a device being registered
-
- net/core/dev.c      | 55 ++++++++++++++++++++++++++++++++++++++++++---
- net/core/dev.h      | 10 +++++++++
- net/core/failover.c |  6 +++++
- 3 files changed, 68 insertions(+), 3 deletions(-)
-
--- 
-2.98.0
-
+Thanks,
+Priyank
