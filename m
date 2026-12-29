@@ -1,112 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798543132;
-	b=uYDl15mE/i10+Md9kJ8cpgfYbme5NTSgNxAo6oJccsjYF1Sl2OoFlmPVu7Ew9C44B5nj
-	 6nWJ/O5BT+GTdQcrYBqCh4lNIZDOevt669YENrqU8VjIXcbTsSg64jLozrRirQVqmFC+p
-	 SB4Tg7v5oN/G6uRszt2BDvKU9gMMi+o0i8o2tu1s5AZvPRLGzlMfsCJX7a+6Z521cBCCl
-	 nivcNR28S53HVHEoEyNSU7LxtfYLCfROAomb8QMzV2WKWENm4YQP8mVZI+xJJt7/f6rpe
-	 Kfc4hi7eT5czX3iNBriYPpyeIz1CLNeLg1bV/Hnrec1B6rRuObapPIQOH/AKHH0V0BA==
+	t=1798543424;
+	b=5mt9hmDxB5qwiUced/Jlz5pyHbaGcgNvs3Y4X+gn0uXYuRuK+PiRRVoB2KVyf4e8TwDQ
+	 y8FcjvTdeNLUvX0QZ8B5a5E3SYGo9qj+aao8ETLHnamWehaRgc1HuN3gvSdwkRn6eW8fE
+	 G7L7ggL7+jO3Qjdhe9n+QcJwm+35ZepqTM9g/rBUOWn17hbEv4wZwakJcvQj+c1OsZdnX
+	 TGU2MMaFGW6YWNvstYFZDYAGOV8ZJPW3j995GXx3n4T/uX0Ps0XpsfMkug8HEqGFivLAc
+	 jwSU+KO/F6qk2kK1gvj/bZ08vsYOcg9MgjjIPsA8q67eHfiMNdUJXQPr3beHBrHP8UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543132;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=LoqMVEEnnPntL9RA+FxLGVT8YWyyZC3oQirFUxzsGTA=;
-	b=IQKmkw4l3JPyRiFGhAgDIq5pGp4TPxmXnPlns7YSvuQqddsH5uf+w+/3BI+bu+NoAI+X
-	 YfYc+h5OdsCFuBBTo1aecmGQaIrmZIbmZDguhzdYU01kuZXrK/pm/hhzHxvMyt9vFaf98
-	 U+oSJ/n8/6x2IolAWtWhKoFZh2cNRq+EecF5FVkZ8o5BIDOrbPmxzGsAfHCz/kjt5wNEq
-	 xoRdGWzWaLOmlnq7UALCzmv4gkhB/hbsUzIXNgVNitmmjhxcvMj99dKiwonwMICpMQymu
-	 e8Mb4y5V/vDYp4yYuSq+5YLUfbkfpIs08s63WXynIGvIbu82FR3c5vCuy2Hb/VmCl0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543424;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=qUlmMBmW7Br82MKFE8ghnN6a1DkbzYSS80TQrOCMVVk=;
+	b=R5NMsQhxy/9WahLxVPSesGxzdvnKIEcncKz6ISeS/zZ4tNwgir4dB0aXnLbeeogkhXn0
+	 32n08yCN4lJ2ZlhpM2w+wwY3+cqQIJofuwJnJPPhiVlBCH2A37P4hbvaFnwnEyFlfBFsM
+	 slI3ElWEQuE5L/9tI0JpxTg1EzDkeTBV0yRWc7FomWS4W2k+1nDMyuJE/fry4C64PHZMJ
+	 GRkw75lyzkctJ5KbM4Sk6OfO57oIGIXWh30XV39oLa7e40q0klUvU7S/NPoVyRp0HyYcu
+	 e25tINClPGMq038wryMF49iz+HSw6LGvqsGwlXqCGKSaGnIbHOpo7mtHS7A+/AzR3kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=It4nUOx6;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kndCjDcX;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.227.194
+Received: from mail-pi2-f2.google.com (mail-pi2-f2.google.com [74.125.227.194])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CAE9606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:18:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CAE9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=It4nUOx6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kndCjDcX
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT7kn6w1025023
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:18:50 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	LoqMVEEnnPntL9RA+FxLGVT8YWyyZC3oQirFUxzsGTA=; b=It4nUOx6hondvsjs
-	KXFTOhjorH/eSiqp+3X5AkXhSf/rrW334Ft9tVUKUCzXXjVJR0Cpmb0WlxLsN4du
-	m1Vuz76a6YZvx3GMwc25Dtl/6LKwKV5o5wovdJtkvgJPMkSjSzPwF1O1kgcy/fVs
-	4WlEJDf/arVq+TJqYgLhrt/tmv9ecaMl2jJRQHdO9SzvINmvS5iB3zbmNIgBtEJG
-	ULOKm78+iGMhGSSqj1BI2Ympq396IJA+mLvuSmF5BNw56Lt0Su5+e6Lh6SI+4snN
-	f6Xnquhc/xo/0Z1gSKcQyqcNF+uD1fp2ZXCBd6r+HbaOMlYBl4rbTnGpJTvGuSs7
-	E9SQYw==
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juwsttcjn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:18:50 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f71af31576so58870095ad.3
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:18:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798543129; x=1799147929; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LoqMVEEnnPntL9RA+FxLGVT8YWyyZC3oQirFUxzsGTA=;
-        b=kndCjDcXTjVV2LsD5L2UzvJ0O/UyPcVRsYvTrgZfg+3cnq4BM55DsdcT5lBw4ApwFT
-         FsfjqOVhxedacY2CIj8Ty9IGcgEdavKDAKG3Rc4f3stc7GA4EZblrYrBQRGHYRHJRYvd
-         per5a6HDtXuIp6okTOzkbgcB7zNnC30XiZjv9Ie/kzMl9hSLg+AuPt9P1J9zvedvyzOF
-         /YSIBh4aqFwL0Tqo/o9efHEIR088hf6mPBEf3knhr4y2oU/3r6u8388BQorZpw6DEzEv
-         eJiZDaKgKxDnNhwslod5p9KMz/0pOJUqYQvXSjv/PGzx8NXyv2UuOtlJh9oYGlhKnFah
-         c8Vw==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CEDD606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:23:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CEDD606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pi2-f2.google.com with SMTP id 41be03b00d2f7-ce465f05a2aso1119520a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:23:43 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798543129; x=1799147929;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LoqMVEEnnPntL9RA+FxLGVT8YWyyZC3oQirFUxzsGTA=;
-        b=XRQRyE2OUwSpKfpsSIxd6Ry579mGFrJJqV2Sylucj0KEyv/P9WZ1mzR3jQTEZDa/5j
-         qLwERm6+SwlW8sZgu68/OSK6T6OKFj20YZPqxiEzc53XOEBho+j5TJm73sBauSf7uzRF
-         yUNOnIfBINT+8eslhQwxPNZGxsy1KYnVLKtBor78XGN2a2uBpBW2uYz9/lLp+P1x9NR4
-         ed+XzBWQ+0euILPs9FiZfYJNYXOkJznWBmS/cfgTLMJ7QXGCfbM+/ruH9Nwg5VnKA6bl
-         N2+UaLjMrA8VlosoNws6LZAyPBk1co1qLFjP+ilAUfdW66fv9vW8mrfIlb2nSFrJooGU
-         1AbA==
-X-Forwarded-Encrypted: i=1; AL+hErE8Vb0ucQjgHmHQET1VdjCtCNfxjR9lV7/ncpRQxnBn1uJFiUR1WAcPY7PydQ3kcbs4YlGDqKEhQUzRoyc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHP3EvN30ueitJUzwSHto8A6BRDx/2ZQBXVhv4OPdHAvwoIF/T8
-	MWmMmXnjaIli1FHk2GKICS0+mH6Da9FkLzrQZnyvV9ZKDh6D7fvbnO6VmYMI/+06D5DEAWWGtsD
-	X1kYv8nr7TYtLdq0tiH113N+N+v3UYHMXQP+RFIjiWTAfd3ROO5CCZ0Dj5phwTpCLPLQ=
-X-Gm-Gg: AZFdTZcc53hO5ze4qtC7hfhzA7qSyEhB8IyVOr4BIU0ncWtNxewjZmq6B7LmOI25AzE
-	a20j66nfj9ikhScafQtXydS94Z+ZVZ3MCZVUvk88/a4lAI9sKCeBA9katQJRzXtGGBaIrfk23R9
-	yO3PO95An+ZvSC0f5hr0Wd6vGMVbzhwX6HQv6zy6olrMaRv0C2YoxlPxu1+rpMFrqWilPXux8Cb
-	XQYmVa7Uhe33IbD1Ssa9ijsz3gjS7cTWOQiKWAKJhtKsSJTDkJidy42TlQp/3ErFdwPuZaomtki
-	M6EHUtbdTjggV98A7IGrqlfmO9NzjHn+FWnenm8nWfb1/gZjYfFXx8Qxgfxw6qjlnnyavd1MmL/
-	6PjzPfgS7MsuT/c4UJZJUQXoTiUCltHw3GG9VtObZM+0FvolzPK/ApSlDkpqLCcXwLslkM2d06D
-	gg249eiZ6eE+jCnoVrcdJ3e7bkqg==
-X-Received: by 2002:a17:903:230f:b0:2f5:5920:f69a with SMTP id d9443c01a7336-2f772326206mr185285275ad.34.1798543129392;
-        Tue, 29 Dec 2026 03:18:49 -0800 (PST)
-X-Received: by 2002:a17:903:230f:b0:2f5:5920:f69a with SMTP id d9443c01a7336-2f772326206mr185285005ad.34.1798543128904;
-        Tue, 29 Dec 2026 03:18:48 -0800 (PST)
-Received: from [10.118.235.36] ([223.228.106.143])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59abee659sm200593755ad.46.2026.12.29.03.18.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 03:18:48 -0800 (PST)
-Message-ID: <81aceb1e-2327-42a8-9451-1f64161453da@oss.qualcomm.com>
-Date: Tue, 29 Dec 2026 16:48:40 +0530
+        d=1e100.net; s=20260707; t=1798543423; x=1799148223;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qUlmMBmW7Br82MKFE8ghnN6a1DkbzYSS80TQrOCMVVk=;
+        b=th+m7m6hUtSRbb76woWyjWqfvfQWdG8tmAMM6DC5gKTJUD2iXAU5b7duL7ctLoFZs3
+         KfDCAkuq9Soj98kqafO6EFtXQmmbL5aaJbq/ITYMsoHgb0/NBlnOtRH0BFb59S23bz/i
+         Yhp4TBBNE0sGJYuWu9dWN6x5pe8X1Z3eARZGeH0oMcoyPalXiUBylx4Yc7JlWoQgu63t
+         J5fA9DdcSC27/B33x3KMMMd+z1uOfqgPfl7p2g8qvfQ5i2LgigFvwOp43HUqaCcCI/ie
+         9Zxx+RoZe4n+yBfctTXOU5MfmLOIWc4794i7c6saCLbZ2KqoehU8JQn2MvAaeHESn4UL
+         Azrg==
+X-Forwarded-Encrypted: i=1; AL+hErEldWlutTuoAaktXdcMYCUXO/1Esr7PA87YWcIPRMiZY/xxukb8Nt3ztVxF8pgm4iwDC4Sk3ezxGphKorI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFurMXl9gXIZJ7/J+FJ7oveA1RNNqwlpYBKXdWuErvaxMfiCSgq
+	ctfFYOElU4KKkSNLwfWgI4tlIlRa0dwvb1taMjP6k+qia6RLGxF3zBrn
+X-Gm-Gg: AZFdTZcNpeNcIwH4zTRkeowkhoZkNskzC4H98/6fS7ssGZxrWLFQKtokSyf5gaC3OHo
+	vQ+EXbBcGKLulqrti+JGCLMv+8gZwrc+SlQnvPZ3cavc6Dv3oLSn6TEmPRlie//i9oOZopEkHxN
+	Ix7EU4l7JoyXzL/b5P2HHND5XX98qHR1Zj/VqU7NbHO9VAn0EqI3Wxn388wmzaBzqwTyrZFAYnf
+	gxameVWFnfHze2B+7l0kcWKQir0F4g7yKZg59CLP39a1sIbeOelaSD0IgzAePtZIuEEzJnuvhWw
+	n//pQROG3GRRJZ9oQGf6vFd2WZ9itDLXYVpwR918s5sDs97e/SOe2e2GAZ/4D+ATMy13Xmb+qPc
+	rUESYpDI8Ns5ZnSUtenIcTiXp68ETqbjoFSp36wBWad09n6HvKGAdz2KP/1BS0hoc6U/8SXVOoq
+	w0ixeh9qC2TOjgwM+kYGyGn2DoRjs5Dx1VmAzoWWrwcsP1BbJP2HjUyzWasaZbEFwGsuR6BUueo
+	bMbHljQrEmqC9ftjImkif/w6RtY4oNKMDI5GQg7KlTdrquaYVyC8/EAWLSVkYGRoRdKEXPthKJK
+	WZ0VKrgvOQL+U7fwUCbNF4wcHAEFJPg++0nCYWy30v8CHpIMBrc=
+X-Received: by 2002:a05:6a00:801a:b0:8f2:2b71:6da2 with SMTP id d2e1a72fcca58-8f274daff3emr17945083b3a.10.1798543422905;
+        Tue, 29 Dec 2026 03:23:42 -0800 (PST)
+Received: from [127.0.1.1] ([103.142.140.133])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fba4sm22613532b3a.55.2026.12.29.03.23.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 03:23:42 -0800 (PST)
+From: Y.f Chu <yifeichu24@gmail.com>
+To: tytso@mit.edu, adilger.kernel@dilger.ca, libaokun@linux.alibaba.com, jack@suse.cz, ojaswin@linux.ibm.com, ritesh.list@gmail.com, yi.zhang@huawei.com, boyu.mt@taobao.com, mszeredi@suse.cz
+Cc: linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] ext4: relookup inline dirents after rename updates
+Date: Tue, 29 Dec 2026 19:23:36 +0800
+Message-ID: <20261229112336.3425054-1-yifeichu24@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,116 +77,240 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/5] ASoC: qcom: Add Shikra IQS LT9611UXD EVK audio
- support
-To: Karthik S <karthik.s@oss.qualcomm.com>,
-        Srinivas Kandagatla <srini@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: Abel Vesa <abelvesa@kernel.org>, linux-sound@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261222122256.2708126-1-karthik.s@oss.qualcomm.com>
-Content-Language: en-US
-From: Mohammad Rafi Shaik <mohammad.rafi.shaik@oss.qualcomm.com>
-In-Reply-To: <20261222122256.2708126-1-karthik.s@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0NCBTYWx0ZWRfXzRt4Jzu5dwiv
- s7PWq3clZNu8k1YMxsk/sRP32BkBLt2agnfFy4Ufxa1205buEo4VxBEROOy4uZpw6mksymz7REZ
- eK9W4rJREAPbmFbVLUJR93vy/X3lMlg=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0NCBTYWx0ZWRfX1q+2IAkqu13K
- I4kmCswo6aDDNVPr03w8g3nsHd7foJlHIj7M4tEpLwpR48uKyQRbDekVlGuu2+cQFcVluSFD7qe
- LgoMA57crcBfbXNl0umG2HewGPyxZZR01VU4fAz2EASMy9b0iuYYMNcYiQyC5PKBtbRb8fDC/nk
- aJiijj9PVTn3EXs/7pS5QVPtWngKAWp92yFq5WdSaXyWIHJuN+NdqTporsyImDQcTiPkKUg+nLb
- DSo8Ltt0fVv4t6bZBTA2qW1bQhkKZo8kGdIO3nl/MRRsjUe/Qv2YSn8dcy+lhqhoBOcqxJSXdPr
- qhVb39cI6rBFCaS/3VRZ7CM/dVrfKiDRXkJLBEJ7HokjndOh+UXYnh2HEkNIlqWGul1lslcPZa8
- 4beRui5e5WmNRowY+/N3KOZWm6VSKsZ3R81PyIeBn+F5IpGC3qh4VQJf2XbTnviLhffu6akCanT
- ECwErDMSfbj8RJHU8WQ==
-X-Proofpoint-ORIG-GUID: DaxQrj6p9NdvfYt37TC-eV7wz_1lRA9f
-X-Proofpoint-GUID: DaxQrj6p9NdvfYt37TC-eV7wz_1lRA9f
-X-Authority-Analysis: v=2.4 cv=P9yvFSAu c=1 sm=1 tr=0 ts=6b33971a cx=c_pps
- a=IZJwPbhc+fLeJZngyXXI0A==:117 a=kYfRgSH/P5CaX43v1mT7cg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=W6Ls1-ZkBdldvQA-jRMA:9 a=QEXdDO2ut3YA:10
- a=uG9DUKGECoFWVXl0Dc02:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_02,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 clxscore=1015
- bulkscore=0 malwarescore=0 phishscore=0 impostorscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290044
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+Inline directory entries are stored in the inode's i_block area or in its
+system.data ibody xattr.  ext4_find_inline_entry() returns a pointer into
+the inode-table buffer after dropping xattr_sem, so a later change to the
+directory's ibody xattrs can move the entry while leaving the saved
+pointer stale.
 
+ext4_setent() updates a dirent and then dirties the directory inode.
+If i_extra_isize is smaller than s_want_extra_isize, marking the inode
+dirty can attempt to expand the extra-isize area and move ibody xattrs,
+including system.data.  Even if the expansion fails partway with -ENOSPC
+and leaves i_extra_isize unchanged, moving earlier xattrs out of the
+ibody already shifts system.data inside the inode buffer.
+Consequently, updating one entry can invalidate a pointer to another
+entry in the same inline directory.  Reusing that pointer in
+RENAME_EXCHANGE or RENAME_WHITEOUT can overwrite xattr data or a different
+dirent, resulting in duplicate names, dangling references to freed
+inodes, or leaked inodes.
 
-On 12/22/2026 5:52 PM, Karthik S wrote:
-> This series adds audio support for the Shikra IQS EVK board variant
-> that uses the LT9611UXD HDMI bridge as an I2S audio codec instead of
-> the MAX98091 codec used on the base Shikra IQS EVK.
-> 
-> The Shikra IQS platform uses modem-DSP based audio processing. The
-> base IQS variant uses a third-party MAX98091 codec. This series adds
-> support for a board subtype where the LT9611UXD HDMI bridge takes the
-> place of the MAX98091 on the primary I2S bus, allowing HDMI audio
-> output without the on-board codec.
-> 
-> Changes included in this series:
-> - Patch 1/5: Add the shikra-iqs-lt9611uxd-sndcard compatible to the
->    DT binding
-> - Patch 2/5: Add the DT overlay for the LT9611UXD EVK variant, with a
->    label fix to shikra-iqs-evk.dts and Makefile entry
-> - Patch 3/5: Extend q6apm frontend DAI to support 32-bit sample format
-> - Patch 4/5: Conditionally skip S16_LE fixup for MI2S, AIF, and
->    DisplayPort DAIs so they can negotiate format freely
-> - Patch 5/5: Add shikra-iqs-lt9611uxd-evk compatible to the sc8280xp
->    machine driver
-> 
-> Dependencies:
-> - https://lore.kernel.org/all/20260910-shikra-machine-v2-v2-0-9bf6bad589d8@oss.qualcomm.com/
->    Shikra IQS base machine driver support (precon)
+Prepare ext4 filenames for post-update lookups before changing the
+directory.  Casefolded-name preparation may allocate memory; doing it
+after the first dirent changes can fail and leave the rename partially
+completed.  Use the prepared filenames to unconditionally relookup entries
+after updates while the rename's directory locks remain held, avoiding
+both partial-expansion relocation misses and s_want_extra_isize remount
+races.  This also refreshes the source before deleting it in
+same-directory inline renames, clearing force_reread to avoid a second
+lookup, and reuses the prepared source filename when rolling back a
+failed whiteout rename.  If a post-update relookup fails after the
+destination dirent has already been modified in the transaction, report
+the inconsistency via ext4_std_error().
 
-Drop the ASoC dependencies that have already been applied.
+Do not hold xattr_sem across ext4_setent(): inode dirtying can acquire its
+write side while expanding i_extra_isize.  This affects only inline-data
+renames and leaves block-backed directory operations unchanged.
 
-Best Regards,
-Rafi.
+Fixes: 32f7f22c0b52 ("ext4: let ext4_rename handle inline dir")
+Fixes: bd42998a6bcb ("ext4: add cross rename support")
+Fixes: cd808deced43 ("ext4: support RENAME_WHITEOUT")
+Cc: stable@vger.kernel.org
+Signed-off-by: Y.f Chu <yifeichu24@gmail.com>
+---
+Changes since v1:
+- In ext4_cross_rename(), unconditionally prepare old_fname and relookup
+  old.de when old.dir == new.dir && old.inlined, fixing both the partial
+  ibody xattr relocation case (where system.data moves without changing
+  i_extra_isize) and the concurrent s_want_extra_isize remount race.
+- Call ext4_std_error() if a post-update ext4_relookup_entry() fails
+  after the destination entry has already been modified in the handle.
 
-> - https://lore.kernel.org/all/20260910231642.1794948-9-mohammad.rafi.shaik@oss.qualcomm.com/
->    LT9611UXD DAI/codec driver support
-> 
-> Changes since v1 (https://lore.kernel.org/all/20261022094313.1074873-1-karthik.s@oss.qualcomm.com/):
-> - Drop redundant example from dt-binding (patch 1)
-> - Move &lt9611uxd #sound-dai-cells to base DT; sort nodes in overlay
->    (patch 2)
-> - Extend S16_LE format fixup exemption to AIF MI2S interfaces (patch 4)
-> - Sort compatible entry alphabetically; drop codec_dai_fmt from
->    shikra_iqs_lt9611uxd_priv_data (patch 5)
-> 
-> Karthik S (5):
->    ASoC: dt-bindings: qcom,sm8250: Add shikra-iqs-lt9611uxd-evk sound
->      card
->    arm64: dts: qcom: shikra-iqs: Add LT9611UXD HDMI audio overlay
->    ASoC: qcom: q6apm-dai: Add 32-bit sample format support
->    ASoC: qcom: sc8280xp: Conditionally set S16_LE format in hw_params
->      fixup
->    ASoC: qcom: sc8280xp: Add shikra-iqs-lt9611uxd-evk compatible support
-> 
->   .../bindings/sound/qcom,sm8250.yaml           |  1 +
->   arch/arm64/boot/dts/qcom/Makefile             |  4 +++
->   arch/arm64/boot/dts/qcom/shikra-iqs-evk.dts   |  6 +++-
->   .../dts/qcom/shikra-iqs-lt9611uxd-evk.dtso    | 30 +++++++++++++++++++
->   sound/soc/qcom/qdsp6/q6apm-dai.c              |  9 ++++--
->   sound/soc/qcom/sc8280xp.c                     | 19 +++++++++++-
->   6 files changed, 65 insertions(+), 4 deletions(-)
->   create mode 100644 arch/arm64/boot/dts/qcom/shikra-iqs-lt9611uxd-evk.dtso
-> 
+v1: https://lore.kernel.org/all/20261227085331.3001686-1-yifeichu24@gmail.com/
 
+ fs/ext4/namei.c | 89 ++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 84 insertions(+), 5 deletions(-)
+
+diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+index f4f73fa24281..1653e4ee99e5 100644
+--- a/fs/ext4/namei.c
++++ b/fs/ext4/namei.c
+@@ -3506,8 +3506,25 @@ static int ext4_setent(handle_t *handle, struct ext4_renament *ent,
+ 	return retval;
+ }
+ 
++static int ext4_relookup_entry(struct ext4_renament *ent,
++			       struct ext4_filename *fname)
++{
++	struct buffer_head *bh;
++
++	bh = __ext4_find_entry(ent->dir, fname, &ent->de, &ent->inlined);
++	if (IS_ERR(bh))
++		return PTR_ERR(bh);
++	if (!bh)
++		return -ENOENT;
++
++	brelse(ent->bh);
++	ent->bh = bh;
++	return 0;
++}
++
+ static void ext4_resetent(handle_t *handle, struct ext4_renament *ent,
+-			  unsigned ino, unsigned file_type)
++			  unsigned int ino, unsigned int file_type,
++			  struct ext4_filename *fname)
+ {
+ 	struct ext4_renament old = *ent;
+ 	int retval = 0;
+@@ -3517,8 +3534,11 @@ static void ext4_resetent(handle_t *handle, struct ext4_renament *ent,
+ 	 * so the old->de may no longer valid and need to find it again
+ 	 * before reset old inode info.
+ 	 */
+-	old.bh = ext4_find_entry(old.dir, &old.dentry->d_name, &old.de,
+-				 &old.inlined);
++	if (fname)
++		old.bh = __ext4_find_entry(old.dir, fname, &old.de, &old.inlined);
++	else
++		old.bh = ext4_find_entry(old.dir, &old.dentry->d_name, &old.de,
++					 &old.inlined);
+ 	if (IS_ERR(old.bh))
+ 		retval = PTR_ERR(old.bh);
+ 	if (!old.bh)
+@@ -3655,6 +3675,9 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 	struct inode *whiteout = NULL;
+ 	int credits;
+ 	u8 old_file_type;
++	struct ext4_filename old_fname, new_fname;
++	bool old_fname_prepared = false;
++	bool new_fname_prepared = false;
+ 
+ 	if (new.inode && new.inode->i_nlink == 0) {
+ 		EXT4_ERROR_INODE(new.inode,
+@@ -3713,6 +3736,23 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 			new.bh = NULL;
+ 		}
+ 	}
++	if (old.inlined && ((flags & RENAME_WHITEOUT) ||
++			    old.dir == new.dir)) {
++		retval = ext4_fname_setup_filename(old.dir,
++						   &old.dentry->d_name, 1,
++						   &old_fname);
++		if (retval)
++			goto release_bh;
++		old_fname_prepared = true;
++		if ((flags & RENAME_WHITEOUT) && old.dir == new.dir && new.bh) {
++			retval = ext4_fname_setup_filename(new.dir,
++							   &new.dentry->d_name, 1,
++							   &new_fname);
++			if (retval)
++				goto release_bh;
++			new_fname_prepared = true;
++		}
++	}
+ 	if (new.inode && !test_opt(new.dir->i_sb, NO_AUTO_DA_ALLOC))
+ 		ext4_alloc_da_blocks(old.inode);
+ 
+@@ -3774,6 +3814,11 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 			goto end_rename;
+ 
+ 	}
++	if (new_fname_prepared) {
++		retval = ext4_relookup_entry(&new, &new_fname);
++		if (retval)
++			goto end_rename;
++	}
+ 	if (!new.bh) {
+ 		retval = ext4_add_entry(handle, new.dentry, old.inode);
+ 		if (retval)
+@@ -3784,6 +3829,15 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 		if (retval)
+ 			goto end_rename;
+ 	}
++	if (old_fname_prepared && !(flags & RENAME_WHITEOUT)) {
++		retval = ext4_relookup_entry(&old, &old_fname);
++		if (retval) {
++			ext4_std_error(old.dir->i_sb, retval);
++			goto end_rename;
++		}
++		/* The source entry now points at the current directory data. */
++		force_reread = 0;
++	}
+ 	if (force_reread)
+ 		force_reread = !ext4_test_inode_flag(new.dir,
+ 						     EXT4_INODE_INLINE_DATA);
+@@ -3869,8 +3923,9 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ end_rename:
+ 	if (whiteout) {
+ 		if (retval) {
+-			ext4_resetent(handle, &old,
+-				      old.inode->i_ino, old_file_type);
++			ext4_resetent(handle, &old, old.inode->i_ino,
++				      old_file_type,
++				      old_fname_prepared ? &old_fname : NULL);
+ 			drop_nlink(whiteout);
+ 			ext4_mark_inode_dirty(handle, whiteout);
+ 			ext4_orphan_add(handle, whiteout);
+@@ -3882,6 +3937,10 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 		ext4_journal_stop(handle);
+ 	}
+ release_bh:
++	if (old_fname_prepared)
++		ext4_fname_free_filename(&old_fname);
++	if (new_fname_prepared)
++		ext4_fname_free_filename(&new_fname);
+ 	brelse(old.dir_bh);
+ 	brelse(old.bh);
+ 	brelse(new.bh);
+@@ -3905,6 +3964,8 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 	};
+ 	u8 new_file_type;
+ 	int retval;
++	struct ext4_filename old_fname;
++	bool old_fname_prepared = false;
+ 
+ 	if ((ext4_test_inode_flag(new_dir, EXT4_INODE_PROJINHERIT) &&
+ 	     !projid_eq(EXT4_I(new_dir)->i_projid,
+@@ -3947,6 +4008,15 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 	if (!new.bh || le32_to_cpu(new.de->inode) != new.inode->i_ino)
+ 		goto end_rename;
+ 
++	if (old.dir == new.dir && old.inlined) {
++		retval = ext4_fname_setup_filename(old.dir,
++						   &old.dentry->d_name, 1,
++						   &old_fname);
++		if (retval)
++			goto end_rename;
++		old_fname_prepared = true;
++	}
++
+ 	handle = ext4_journal_start(old.dir, EXT4_HT_DIR,
+ 		(2 * EXT4_DATA_TRANS_BLOCKS(old.dir->i_sb) +
+ 		 2 * EXT4_INDEX_EXTRA_TRANS_BLOCKS + 2));
+@@ -3987,6 +4057,13 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 	retval = ext4_setent(handle, &new, old.inode->i_ino, old.de->file_type);
+ 	if (retval)
+ 		goto end_rename;
++	if (old_fname_prepared) {
++		retval = ext4_relookup_entry(&old, &old_fname);
++		if (retval) {
++			ext4_std_error(old.dir->i_sb, retval);
++			goto end_rename;
++		}
++	}
+ 
+ 	retval = ext4_setent(handle, &old, new.inode->i_ino, new_file_type);
+ 	if (retval)
+@@ -4027,6 +4104,8 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 	brelse(new.bh);
+ 	if (handle)
+ 		ext4_journal_stop(handle);
++	if (old_fname_prepared)
++		ext4_fname_free_filename(&old_fname);
+ 	return retval;
+ }
+ 
+-- 
+2.45.2
