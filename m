@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798556729;
-	b=dW2OrWvv3qfBE3yvvSabmgQ7kXhJvHi3SZFVO5cFkP57bdYW/5XKz6C5Q56KtAguO5I2
-	 nEOSSkkxmvqtdzmUnZTE8HoEv6s9Tfpr+5MjEUsw1+yjjuuMrghEjDMSj1bRfG5GM4q9V
-	 3Ly+dzxgqudhCjag7FKf8J4DG1r7GFy+Y4mhxrRZgrmsyOlSqiJZWBOXNOWdeJpLwlZjB
-	 zPr3P+GCTc+RDQCUU8lWFNg8fQX/b6xzQR2oYi9Ons92HD/HbLzVZzvpxmq0G2Jt5w9qJ
-	 fqWJMIVO0dWVSpfW/cqeEtKYkZn2Da4ae5qmdshz+pRnXB7nr5psGlNNQjyuzFGSGsw==
+	t=1798556732;
+	b=i9E87cLWT2hQQ+Fel5z0wp59yg3FZYpSimlto8Ga1z3aI5L0ZuT0TmN+crGxq9tSEP5F
+	 Yo5QZk34/LSou5YuIkdjGqUdVvem1XBx8CNQ9yoEEzRk3O6DLQH2A3WTN2NLQ3SAIY7WS
+	 Ez3w1XHDzeGW9OBK2yKWg1gMHqF+RIFmKdmXPYZjKBV6rr5PefsJnuci52ZoxDAlgBTYX
+	 /K5fm+8B7+x0Z+TUoU3D3/ViRT5OumK7ymhwFlFeb/TdkR8YYRTrsDu+qqMKS8Fv3AgU5
+	 oXY+eX8v2FFtmUpGiqM67SRq3bv7NgwdP9IoJVd4wz7FcIOzBx9EurFBKrrCMbbawrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798556729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798556732;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xamryZYYZIONDAnlVwXTuoTzjzxiMiNpHHWMuQdLtPI=;
-	b=obAX22UMMuIrameI88qpXjuB4bRCuw8VB9twEzMMknRvFL7T5x0YerzrlxGsJkWfhLz7
-	 hg0HyGVLATN4Dr107mkYr5T/ld1aOqlZ9xmwjOJ6Wi+3Lv8WCec4elxSQk4f+Se8ItE3G
-	 kdtvxdGJtlKcvjjvgmhSqMUWp5kbhdbXldwkIukOlOfac3AF8Eom54RzmSKJrcb8tTtOn
-	 bYtloIatdLR6ljxg6W1rRE4faBlSP5uEHYxKCKzCryysRPze7/bODW5k5jCfA4Q5Mr+e+
-	 eVrlZCj+LFT9gSu2xeh0WKepudx1c/g3Js70alfvZlB/DS0BkFC4Wrs/pFwG198WH+w==
+	bh=KY5V4aGoT3XKWU9v6PWbEd3qINYhab6KWcWCHkLNqts=;
+	b=AhheM6tx6ka7cx977vxPnS6jl8oYHF//PP+4xWBx0hDrIBXJOeeoYXwHEl078A2AJt1U
+	 O0nkezUs3NZlt74yI6fj0XmYuvGfu4Jw/5DNtMImFelvmMXtjEPw579sDYyD80sdRmSex
+	 eiKmFpnEKpuYoJKFzcDOFbpL2LNlWuqcDsvWqsmIwRwnFCHBC6Gu/bwCTmBMB6OvjLO2/
+	 OLvCVPBdmKeZVpxbC8xpt/pzhC34p7KfxZrV2FoT0eLJRyK3zEmEktKtNwhju6gHwQYiv
+	 C7Bbf4rhpuaiY4cgo+MkVKnzPEDCfSqDfhteJ1pcVXWm52z5vvCc3snQKYjmx/vzYvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J4CVSiC3;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wwweebiZ;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E47606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:05:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98E47606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B74606A695
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:05:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97B74606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J4CVSiC3
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce46f965939so1094434a12.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:05:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wwweebiZ
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e647b688a3so3429415b3a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:05:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798556728; x=1799161528; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798556731; x=1799161531; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xamryZYYZIONDAnlVwXTuoTzjzxiMiNpHHWMuQdLtPI=;
-        b=J4CVSiC3oxnqIZZ4A/6hyOAXT+O9CrGOEF91hK/Kp67DZbxdTPd27sXNY1wvMOz0Je
-         QGB47h68AWQ0wLsVQR9d1nZtypDI7pAXPcnUAg8X1bu5aE+fcVZiwG28Nn7gfpWsRwm3
-         apC2rFUuWIT8grPBW9l+xlWhtAIcG4gaEOHDdt/IR0XzRPJh2SXwwCow2xwKKknNbX8c
-         WqLasBFLbB7dUA6y/9RlnejxFVPRsjoo6r8AXt9xgPAmWNLMefGdVLMWryuPFA6QaD49
-         VHWswzONHBLRqxADLOUCBixhxVt+OJvnE3M/d62Ot/F8tnQia+Llwqfm9nTZkg6kiX/1
-         +S2A==
+        bh=KY5V4aGoT3XKWU9v6PWbEd3qINYhab6KWcWCHkLNqts=;
+        b=wwweebiZVq+9DeE5UlG+9d1E211VziYdGV3kSxS3F5pDFZSUj1ke8+Oh5SH5cTCFSN
+         9jU1ks/++0KpNVDgVAqGP3veFBB/Q8/rQUCwGevDZtrB5AB2VeFZwNS7Js5DHTi+R4AY
+         q4m/i6PAonYuuR/EzgfdGLqkgdS4MLmaT9fGndhH7iXCoHnpqMusfOyFwvK6+D8vlvbU
+         7udgMxmk2fSG2MbGx6or+i2WFbgvCKIPN6fumJE9Q21jay3S4W/Zlcra6p6ngwuI1T1J
+         eop/T6XlmsdtBGIC1AlnUgAWqTPF9gZEtMS7Uvh6slfiC6qadXdH0f9Fwp0McaDks6+Q
+         kd6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798556728; x=1799161528;
+        d=1e100.net; s=20260707; t=1798556731; x=1799161531;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xamryZYYZIONDAnlVwXTuoTzjzxiMiNpHHWMuQdLtPI=;
-        b=CMyr7daVdivxcTDHlMTdDt+p/ZVPKs53cVHENv5/EscM7an23R4SspU3UwqPHV21jO
-         bgj5A7K/Xt0f8Z21XNtVYyJOzbN/rG4jd4YXcokvFLZeQSM3wco0h9vlTop7nDAZBQDn
-         tfMClhC3o3zCLLlgRdiWN1x5yc7J/UBpSFtt3YbChUg/xbd6JcIfY5wZxw7MKYTP7lQ0
-         YI7tvQjFVWmA8dS2Z91E4ZJ5JPGiWhCbuZzvUubiACDeo6gKwNHDPWgWCpTKItTTJP9L
-         7KcLLh4KlRh3vXS03VS5FzBlKcKKzwai/1dGu/g1yn9gOY/ttKTp/d5RCpCGED8PzSEF
-         TkKg==
-X-Forwarded-Encrypted: i=1; AL+hErE1FKTXyki/06l72mwMezs0kYye0NUxV6QCvPN2OiMGS9b4Yx+geB1+0hIYf05ui3uEkEJZBaZ08EsK3cU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2UPQ3F10u4hsM+PN8Hx9W76aPYFGO9lI9A4zgC3d66Fi9guns
-	tE0wb7bZaI81xaw7jaM+8unHCir2h77quBbmt0ECPYiE4iRIAQbuRru9
-X-Gm-Gg: AZFdTZd3N7IfHq0oEsK5TAd4u5oi1/lQAnGPR/JfxVdIJMcLWI+8nhtIHPlGoypya1i
-	d6pwMnBWWazB3rtx8ggwSfrMxb3sVyJUq8AwNVzczzJUol8nbK43ZljAWCoBsd75Laru3Ahjd0S
-	b22hKE68OJYMQHNAP1P4b/EsPydqGbxUAQaRQEdZHQbMZIhbEkXLK4qslrum4NMpefepal5aYmM
-	ly4v5Ya/dCTGsSCT+aBWySW0mHjOkI6afEezUiFzxdl8OrIZDBlGNHbi04N/2StvVKiVkxkrBMO
-	n1t7a5DwamH+8/9WyoHb28waThyAd1VXUQPwrZkw8c7X4EjD1qd/Y98OPyC+8/XRnhPWi2Ysqo6
-	jYEkC41LpsVVeLhNqw6GBCydCpSobrVleoNGVbk6b3eL3dQgo2bY904WsTLbVJZxIn81EnZHHri
-	QCoajSQ5SzARqonO4XMizXoVFlmWXo8bckHrHfZGm2tzqft0u1+DE8Xyl79Uw8hUngyc5LUALdo
-	JeqjaP25L2jSgjAV0lnmZUBhl6PivGwwqW4389wHrZsG5jvxV3WRaZpBL+RlalC53AVkxLq1Yy9
-	Ker1h5szMu08uelbZmi11gJYqGdmds7EyLd6rfblFgi9SVDxas8=
-X-Received: by 2002:a17:90b:3fcc:b0:3b9:59e3:55ad with SMTP id 98e67ed59e1d1-3bbbb7c6b85mr17508176a91.63.1798556727839;
-        Tue, 29 Dec 2026 07:05:27 -0800 (PST)
+        bh=KY5V4aGoT3XKWU9v6PWbEd3qINYhab6KWcWCHkLNqts=;
+        b=wu0M3DJrviqx50UmYZTo0DUGpUjNhWHS5JMycKRXL61DDNaf23HG/j2aQVvhOna/Ps
+         rFO6Anm+7KbSQWq/qOG0PwyxAV1XXt4Qyo0YpO/HztguEaLocniEhKRD9f/uhrf4uMly
+         xr5lEgoqdbVjbXaJ1+tJB0W+wnCDHle2KiVgOPSn/uTmR/wH7oEJgFBk9V9hfZnEWMHB
+         KS73fTp6f84KDGG8/OZhnHBiJHmWm3pbrmJi/ylQcYWTzE63Lk0X+LjEuqwvKEIoC8S5
+         JhNscPHHfRBoMgfIlDS4GKkYbKqcx1V8dJJJNM2qtiH/PG+M0XUe0Z3n3xz0h4tP6NnI
+         LO6Q==
+X-Forwarded-Encrypted: i=1; AL+hErEPhagc7u8az3kSaIGu2rb7ofRVcw5AwfWovqseJdmRWqbIOYDDrBVXZ+ifpiaTbWSCcIj8QNX9elhaTh4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdxXmsLbWpcFGetCdTKNB9+VdcMN8IBMZXBaWO6kuawY9TBxu5
+	XsKvAp6it40qlWJfSKOt6MKy19p3a11UuC9HHhX0m2q4NRDhIW31H9Yr
+X-Gm-Gg: AZFdTZdoClz4Wuz9lMs4ZLGY9ffCfO04F9wrLa89+e5QZpZXO7ZIlChzDwmTNf+eHRj
+	HVOZBDSIX7C5kidK60u5OKzInwIPrNAjV5Mxh9j1tj09YzHelMisL8X+mH3km7ma4By4JV5K76j
+	LwQ52QP00XuUroQG6hO9m9jc84F6oDnUSxH/nKj8NQcGN6ukvp3kQKU3Du5lpPX+MkqWU+ARoEa
+	LFsH7WGQBeEi7W7MzX6PwvIYisQaSv55Y6JQhepGUAuxsbWFe09MX1LANLGMG2aA1ILhCXYQwoy
+	Icdr55bILyzKTfa2lvvN5h1JsSRs9SlVcRg/nTegW3ndPy/Pns8YjFWuQMcRZWZ3Gg8fOR/I/6h
+	Hnm3hi61XdvB3dTJYOuZUuiL2W+UKl+p5+9U6CfFFLkLcoaBg6ubwM0cdkyvCREEi670uHFyf/1
+	B11IO5kCzAZ+/MYsoAzoyZJyfjHT7JuUiWNXdfIakoPNf1uc57aBEXSlh4mVpX+erkvbeMWREDk
+	94+ENnhKp8XuaPmtxzSXowFVLDJ62GrA31xEV33wMziRpQrLbKbrSzm8R+g0TK0gjzhNTSGQ06N
+	eHZTnRrdnefuVIqOjSzFUtnfpvDeF16yThokooZs88otPTCwlzs=
+X-Received: by 2002:a17:90b:28c6:b0:3bb:97b9:9834 with SMTP id 98e67ed59e1d1-3bbbb44362amr11047995a91.7.1798556730544;
+        Tue, 29 Dec 2026 07:05:30 -0800 (PST)
 Received: from cryptic.lan ([2001:569:5a81:cc00:d75:7e8c:4d66:f804])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm46017319a91.3.2026.12.29.07.05.27
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm46017319a91.3.2026.12.29.07.05.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:05:27 -0800 (PST)
+        Tue, 29 Dec 2026 07:05:30 -0800 (PST)
 From: Allen Pais <allen.lkml@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>
 Cc: Allen Pais <allen.lkml@gmail.com>,
@@ -85,15 +85,12 @@ Cc: Allen Pais <allen.lkml@gmail.com>,
 	Arnd Bergmann <arnd@arndb.de>,
 	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
+	Ludovic Desroches <ludovic.desroches@microchip.com>,
 	Frank Li <Frank.Li@kernel.org>,
-	asahi@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v6 04/29] dmaengine: apple-admac: use dmaengine BH callback
-Date: Tue, 29 Dec 2026 07:03:36 -0800
-Message-ID: <8b923b6044e7e870317f324dfa7a01ae0af59ea0.1798555165.git.allen.lkml@gmail.com>
+Subject: [PATCH v6 05/29] dmaengine: at_xdmac: move irq bottom half to dmaengine BH
+Date: Tue, 29 Dec 2026 07:03:37 -0800
+Message-ID: <c6268e796f7f9db36318c964adec623d9084b4f2.1798555165.git.allen.lkml@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1798555165.git.allen.lkml@gmail.com>
 References: <cover.1798555165.git.allen.lkml@gmail.com>
@@ -115,72 +112,69 @@ the common scheduling and teardown mechanism.
 Signed-off-by: Allen Pais <allen.lkml@gmail.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 ---
- drivers/dma/apple-admac.c | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ drivers/dma/at_xdmac.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/dma/apple-admac.c b/drivers/dma/apple-admac.c
-index 9a1c79c12268c..4a4ba4a3e7fee 100644
---- a/drivers/dma/apple-admac.c
-+++ b/drivers/dma/apple-admac.c
-@@ -97,7 +97,6 @@ struct admac_chan {
- 	unsigned int no;
- 	struct admac_data *host;
- 	struct dma_chan chan;
--	struct tasklet_struct tasklet;
+diff --git a/drivers/dma/at_xdmac.c b/drivers/dma/at_xdmac.c
+index 3e83883cc17de..8d742101586f9 100644
+--- a/drivers/dma/at_xdmac.c
++++ b/drivers/dma/at_xdmac.c
+@@ -228,7 +228,6 @@ struct at_xdmac_chan {
+ 	u32				save_cndc;
+ 	u32				irq_status;
+ 	unsigned long			status;
+-	struct tasklet_struct		tasklet;
+ 	struct dma_slave_config		sconfig;
  
- 	u32 carveout;
- 
-@@ -530,10 +529,7 @@ static int admac_terminate_all(struct dma_chan *chan)
- 		list_add_tail(&adchan->current_tx->node, &adchan->to_free);
- 		adchan->current_tx = NULL;
- 	}
--	/*
--	 * Descriptors can only be freed after the tasklet
--	 * has been killed (in admac_synchronize).
--	 */
-+	/* Descriptors are released once the BH is flushed in admac_synchronize */
- 	list_splice_tail_init(&adchan->submitted, &adchan->to_free);
- 	list_splice_tail_init(&adchan->issued, &adchan->to_free);
- 	spin_unlock_irqrestore(&adchan->lock, flags);
-@@ -552,7 +548,7 @@ static void admac_synchronize(struct dma_chan *chan)
- 	list_splice_tail_init(&adchan->to_free, &head);
- 	spin_unlock_irqrestore(&adchan->lock, flags);
- 
--	tasklet_kill(&adchan->tasklet);
-+	dmaengine_kill_bh(&adchan->chan);
- 
- 	list_for_each_entry_safe(adtx, _adtx, &head, node) {
- 		list_del(&adtx->node);
-@@ -671,7 +667,7 @@ static void admac_handle_status_desc_done(struct admac_data *ad, int channo)
- 		tx->reclaimed_pos %= 2 * tx->buf_len;
- 
- 		admac_cyclic_write_desc(ad, channo, tx);
--		tasklet_schedule(&adchan->tasklet);
-+		dmaengine_schedule_bh(&adchan->chan);
- 	}
- 	spin_unlock_irqrestore(&adchan->lock, flags);
- }
-@@ -721,9 +717,9 @@ static irqreturn_t admac_interrupt(int irq, void *devid)
- 	return IRQ_HANDLED;
+ 	spinlock_t			lock;
+@@ -1754,9 +1753,9 @@ static void at_xdmac_handle_error(struct at_xdmac_chan *atchan)
+ 	/* Then continue with usual descriptor management */
  }
  
--static void admac_chan_tasklet(struct tasklet_struct *t)
-+static void admac_chan_bh(struct dma_chan *chan)
+-static void at_xdmac_tasklet(struct tasklet_struct *t)
++static void at_xdmac_tasklet(struct dma_chan *chan)
  {
--	struct admac_chan *adchan = from_tasklet(adchan, t, tasklet);
-+	struct admac_chan *adchan = to_admac_chan(chan);
- 	struct admac_tx *adtx;
- 	struct dmaengine_desc_callback cb;
- 	struct dmaengine_result tx_result;
-@@ -909,7 +905,7 @@ static int admac_probe(struct platform_device *pdev)
- 		INIT_LIST_HEAD(&adchan->issued);
- 		INIT_LIST_HEAD(&adchan->to_free);
- 		list_add_tail(&adchan->chan.device_node, &dma->channels);
--		tasklet_setup(&adchan->tasklet, admac_chan_tasklet);
-+		dmaengine_init_bh(&adchan->chan, admac_chan_bh);
+-	struct at_xdmac_chan	*atchan = from_tasklet(atchan, t, tasklet);
++	struct at_xdmac_chan	*atchan = to_at_xdmac_chan(chan);
+ 	struct at_xdmac		*atxdmac = to_at_xdmac(atchan->chan.device);
+ 	struct at_xdmac_desc	*desc;
+ 	struct dma_async_tx_descriptor *txd;
+@@ -1860,7 +1859,7 @@ static irqreturn_t at_xdmac_interrupt(int irq, void *dev_id)
+ 			if (atchan->irq_status & (AT_XDMAC_CIS_RBEIS | AT_XDMAC_CIS_WBEIS))
+ 				at_xdmac_write(atxdmac, AT_XDMAC_GD, atchan->mask);
+ 
+-			tasklet_schedule(&atchan->tasklet);
++			dmaengine_schedule_bh(&atchan->chan);
+ 			ret = IRQ_HANDLED;
+ 		}
+ 
+@@ -2312,7 +2311,7 @@ static int at_xdmac_probe(struct platform_device *pdev)
+ 		return PTR_ERR(atxdmac->clk);
  	}
  
- 	err = reset_control_reset(ad->rstc);
+-	/* Do not use dev res to prevent races with tasklet */
++	/* Do not use devm resources to prevent races with the BH worker */
+ 	ret = request_irq(atxdmac->irq, at_xdmac_interrupt, 0, "at_xdmac", atxdmac);
+ 	if (ret) {
+ 		dev_err(&pdev->dev, "can't request irq\n");
+@@ -2392,7 +2391,7 @@ static int at_xdmac_probe(struct platform_device *pdev)
+ 		spin_lock_init(&atchan->lock);
+ 		INIT_LIST_HEAD(&atchan->xfers_list);
+ 		INIT_LIST_HEAD(&atchan->free_descs_list);
+-		tasklet_setup(&atchan->tasklet, at_xdmac_tasklet);
++		dmaengine_init_bh(&atchan->chan, at_xdmac_tasklet);
+ 
+ 		/* Clear pending interrupts. */
+ 		while (at_xdmac_chan_read(atchan, AT_XDMAC_CIS))
+@@ -2453,7 +2452,7 @@ static void at_xdmac_remove(struct platform_device *pdev)
+ 	for (i = 0; i < atxdmac->dma.chancnt; i++) {
+ 		struct at_xdmac_chan *atchan = &atxdmac->chan[i];
+ 
+-		tasklet_kill(&atchan->tasklet);
++		dmaengine_kill_bh(&atchan->chan);
+ 		at_xdmac_free_chan_resources(&atchan->chan);
+ 	}
+ }
 -- 
 2.43.0
 
