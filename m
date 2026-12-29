@@ -1,78 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798514014;
-	b=UfZAxaDILMCJyGMiKpWs1neZDhf6qyjg4AO3DrdmyPN3SLfRcSfnrHirNcfKIYwmzxRC
-	 jnoHJBpdFrm9v9dRVYcgctbF1NJsSxMAA7GTa7c0MiWE4hJlfVxBpyxO4AwqHRd6UAdcn
-	 tzTqXnf/zltgtsuU72lU9tSQcL7q2EFcGhX88ExKaNPqeWjbndOzZxszmYcuMnYTCUsyF
-	 o6rI0nKoqd9sKqm5itMK93iWpxGNa5eZz8dVxOrXp6u4+JXSFnVUJcLHIA4Ba7s2A1W7b
-	 I7Oo1uBQinqrtfelzdFO0k4rFz6l0Z7j/Z8YgbmJGCTIHTL7CSGveosDV7j+3ZZXdGw==
+	t=1798514074;
+	b=F6Vf4lglqJ6q658N4v5OG2gg25Pzzsyq/r/mCB8dPQ/GHgnioAU8uE7nYHr6kXMcCRUc
+	 WiqvkjPB1gelQj1EnpS3HUNpOc9hnWW5Z2dR3srNiOyMYw75CcHwvzxbPr07H2SmvFals
+	 uFMcotx39YNl28ZkomM+z2jcU8JEhJhCxNaMQgPyIeyuG0oesHm3I6zAQxrxwRL7wASF1
+	 5xsFomeVLcNUN7e0z+VavHPgmEM58BWMlewtZdqBpyLZv5lU35/E1zz9Ls0dnluUYSB3r
+	 fnXpQKSExKZ3x9x7VdHMlCBS4lg40Qp49ayqKw4S5CDI3Rjhi5KJqtnSewZgDwHcXUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798514014;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=gel9Mi6Yr+EWFz6UaHzl/B1pAU80sQeggRVbhdkwD7g=;
-	b=vz/QcWr1u2uj16AErhMGuLXV3iotGqA0dhNbdcMMSlDOjZxUNT1vb2nGX/iV3XDcPO65
-	 YQGQkf0tg2gzx2hkDY095pyfdJEDCDuWv9QqLwiBrvJYME2m+q10zXFd0ZAZejhzkf2z+
-	 prJJQJIzpvdhieiqAOAl7j86XX5vfu+H4Xg6mnCuxP+0RSzb/syxRq4DBsbN4l1XPMAuf
-	 IndoLWuO7FBCxcKyEZzUS3zN51ait6FTORiOU9oqpyXnVsd7cC0bQ/lx6iCF1b37mXCkI
-	 p8sGPeS7O0/XE3o6mhJ7R0YkrrdFdocAI64iu/TZ8TDTDNQGAx/uL6OstehvoCiDDtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798514074;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=jIP5lFs1V+DMI2ueUAyJrpFnq1bl6k0rTOOGQGuyQ/8=;
+	b=uDivsLs+/4QUmlRxFAFHSBOSAuRW8j9CK3U/mSHdlXymgFT9FXM/2ZkkKqVv/y1FPZqe
+	 5DKBkOtWNTCw2iEBgtFtJu7XZhFsh9UiIs7vsfjzfdgbK1Mu7Rj+CsOLoJyHNV9+LosZI
+	 zRPIXbvrOkXafAT+eGQkyhKzfyUEDOtPtxDhihAlR7XXIbVP9GHqReQZFt5eCxMz/5KbM
+	 u+zQbxo3w6AH+wdLQXCGxcMnrnJrzBADLlZouaE9rGKkiGtigP03XzqhWS9dzS4XBiR/R
+	 RZ97M2VDMrfXTiZXW2cxyjXmrPqr20bJl+0iDKPy9pTAXg2Ti8G0aQPb08QoActCNyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WDtys49r;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oc94JMex;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A63A2606A31F;
-	Tue, 29 Dec 2026 03:13:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A63A2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2600606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:14:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2600606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WDtys49r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798514014; x=1830050014;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   in-reply-to;
-  bh=5CQbI/AurGMnTf1m1THgM6riAqWsIaWvob9ilquwWQI=;
-  b=WDtys49rTeSy28BhO8acGdYCg+K1amfDd5mKkiXXU17r53N7s+iK4Baw
-   v5OteIeVNOb99ldFiHq4aCJ/7fG80mwz71uSFuJJaJSNe7T43S/rinDU9
-   s27A4DDixUyhgPE5gNfhb0wDq9f9fRuq5PRgL6FBEh4keg3aE+4h5Cl71
-   O3jHv0lFSUlst8U2pX6orD9mNXUeZyQapuSRuoLLjjIF1w41QeqAqigHp
-   YMChQoGfGWfRJKtLS7tixmdBckE9tidzZNoM07Z2SlwJDa+OuZBr3Mo53
-   MaZW3KgTr/K8wzD7Cqklk6TQIFaPvD+Cq5g8GNAX5NJRVMEOnk8gtJxnw
-   A==;
-X-CSE-ConnectionGUID: G1P/VPTlSrqTp8NRBcrbYw==
-X-CSE-MsgGUID: PVNBhBEARg+bXI7xdeNq3Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="364845"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="364845"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:13:34 -0800
-X-CSE-ConnectionGUID: R8x1GHSrSIq78B6xVOrxLQ==
-X-CSE-MsgGUID: mpTLasriQXmqUjk0CZeCog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="11948588"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 19:13:30 -0800
-Date: Tue, 29 Dec 2026 11:13:26 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Yafang Shao <laoar.shao@gmail.com>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	peterz@infradead.org, mingo@redhat.com, will@kernel.org,
-	boqun@kernel.org, longman@redhat.com, rostedt@goodmis.org,
-	mhiramat@kernel.org, mark.rutland@arm.com,
-	mathieu.desnoyers@efficios.com, linux-trace-kernel@vger.kernel.org,
-	Yafang Shao <laoar.shao@gmail.com>, yi1.lai@intel.com
-Subject: Re: [PATCH] locking: yield optimistic spinning to sleep when local
- rq is congested
-Message-ID: <20261229105110.72975dfb-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oc94JMex
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1b586179dso3187170a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:14:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798514073; x=1799118873; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:sender:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jIP5lFs1V+DMI2ueUAyJrpFnq1bl6k0rTOOGQGuyQ/8=;
+        b=Oc94JMexqx9AbVr4os9JPY0NPuugrOMfANtppd+wd2rDZ4jrUbKlZ7SD95Yiv5ZLIp
+         avrppUjFPT25h0MJ0liy1tIQQW+M+s6/3WNbQkFtMuttP1wbMw8TQfxkWhwQrri4tOuB
+         yNN7hFM7RDVrZY1V8+EOiKwA2ZN5m9X8sLYLWfqXLSgJlRxVUejdt2WoBnXwsc1Oijnk
+         qMaQAp8YVXxI64S1lZw2Z9+Vp1i5DKKolLwwMl5w2eZJ4F5U52VGUgUtl3UHFZZpmV7R
+         X/JpUkXe3KTh72tn4Fxlo1Lm58IdVzilqbRn1e0IhBptuDto0o3lMT/cH1lqVa4iaUzE
+         qv+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798514073; x=1799118873;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jIP5lFs1V+DMI2ueUAyJrpFnq1bl6k0rTOOGQGuyQ/8=;
+        b=Ew19D7wXTiIs28mJ13E6Z0Kru7hE+tgUGts2v9sznZG7Ue+CjCERlI4+ksZddryrBD
+         VtTw0vVmHX0rwrgZp5VvfHrvhZwT989FcWuSQK8kxTjh4HdPLNt9cORb8DAmVVkVA3t4
+         P9od233uTWDf90V/5+gXsFlDukqZlTomgYbwi0CBvdTRMcc+TMB0rs0rO/BejYko4VJ6
+         pbKUxoS3RKAxNBpC3/OqExsssevLS0Myg27RBCwPMB9lKA0cJ+6yBdTETmK+iYOD4NtN
+         /wTIjdIXMwkSMZa3/dc1MbOqpJKGS+1rQnNqYoy+uGMxDz8IzAOh9LtkFVDAGM13osd1
+         58Mg==
+X-Forwarded-Encrypted: i=1; AL+hErFQ2U6926dDNN16Ev7V3khsbkXI0i4cZxWcPl4v/wU45gWPh72yFlRUaL16u8qYHfqrZT9rCduoRHvCpi0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHl4l8ttqAMCfcL42+K87fDK+U0qEZC0AObn4FBj7KNVgtFLx2g
+	OGiIzeTzMYH3swYPgCILCnZVFT5ihTpBoZWx1EGq/5pxgzZHb5LsNZBW
+X-Gm-Gg: AZFdTZdXnG3ObzGZ9NO+ED9ASqbFml8oYQNxWtUcZUAXVb82XwhS4CETZmz6YZChC5e
+	IRNrGU4wr9QPZqz/iChqkpkh8jufJwKrjQjOQzkPGAX28sFOpCUpKuAYbnsdi88pUZOhub65q/0
+	R8sTr0RnDUbPQSANKt4PIlCBrUznkX27dsnChBvo8VU8uayLIuOGFOaYsU2H6zX6gq6O1qgKzJm
+	r/3heAHe4HStF2i1VLqfpnmR/9gP/yxfGinltQznNL6zarn/XO4OUb6XzoTPKNyR/ZARGX2tLYW
+	Rt1CzIQNObS2FI6FNt/Qrh8rm7W0jsewBNY8VUiNDta79Mli3DhIn8u8AO1Ecm6h6qPh5Ke70vg
+	BkcCBb9C1x9GrmsQm0tH1Lui+4OgjDI9AOADvAnR+h2v/74cduHSfph9QJLfHOSxwW4tvJMy14z
+	gvcfO12p5uTiuC0HGRMrW0bz8KqQ+bQSZ7B7lt3v9244s+0UfgCIrF42bnqp8V1DmEgVV1k6g2M
+	2zJcKNJPe0Q98x2gNw1SqJeVM+VOZ61ojWaiMpgXSV3W75Qq3R+Tqh0WJufX2b2tP2JER/G11FX
+	YoahjFaP4MNK/n53n6hfHULs7pCD8aRIOuCt6bCe8ZZ1FOgXhx0BNLyUsszapEWGap8YOYtR1RE
+	u4MgJHe9zEwbk6oOHDg==
+X-Received: by 2002:a17:90b:2e8d:b0:3bb:7853:57e2 with SMTP id 98e67ed59e1d1-3bbbb443eeamr11389812a91.11.1798514073053;
+        Mon, 28 Dec 2026 19:14:33 -0800 (PST)
+Received: from nb-x1-03 ([181.91.84.160])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm27532969a91.2.2026.12.28.19.14.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 19:14:32 -0800 (PST)
+Sender: Ciro Iriarte <ciro.iriarte@gmail.com>
+From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+To: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+Cc: Ram Vegesna <ram.vegesna@broadcom.com>,
+	Daniel Wagner <dwagner@suse.de>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	James Smart <jsmart2021@gmail.com>,
+	Hannes Reinecke <hare@suse.de>,
+	Mike Christie <michael.christie@oracle.com>,
+	"James E. J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] scsi: elx: efct: fix target session lifetime against node teardown
+In-Reply-To: <20261022234339.3046449-1-yhlee@isslab.korea.ac.kr>
+References: <20261021142818.2782104-1-yhlee@isslab.korea.ac.kr> <20261022234339.3046449-1-yhlee@isslab.korea.ac.kr>
+Date: Tue, 29 Dec 2026 00:14:28 -0300
+Message-ID: <179851406810.2919601.6668913633172254338.efct@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,79 +107,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224114744.51171-1-laoar.shao@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+Hi,
 
-Hello,
+On Thu, Oct 22, 2026, Yehyeong Lee wrote:
+> The node use after free it describes is real, [...]
 
-kernel test robot noticed a 19.5% regression of hackbench.throughput on:
+I can confirm it on hardware: LPe31004 target, lpfc initiator (LPe16002B),
+point-to-point, kernel 7.3.7-1-pve. efct has other local fixes applied, but
+the session setup and removal functions match 7.4-rc6.
 
+I had to inject a delay to hit it. A small kprobe module queues a 4 s
+msleep() on the ordered lio_wq ahead of each setup work item, and the
+initiator drops its link in the meantime:
 
-commit: cf25615694877a94b658fbeeca4c644e56ee985e ("[PATCH] locking: yield optimistic spinning to sleep when local rq is congested")
-url: https://github.com/intel-lab-lkp/linux/commits/Yafang-Shao/locking-yield-optimistic-spinning-to-sleep-when-local-rq-is-congested/20261224-194744
-base: https://git.kernel.org/cgit/linux/kernel/git/tip/tip.git 98b4d9a1ea9e39beb76bd86bf779ceb13e60d5d3
-patch link: https://lore.kernel.org/all/20261224114744.51171-1-laoar.shao@gmail.com/
-patch subject: [PATCH] locking: yield optimistic spinning to sleep when local rq is congested
+  74692.242  setup work queued
+  74692.918  link down, "tgt_node is NULL"
+  74692.933  node freed
+  74696.249  setup work runs on the freed node
 
-testcase: hackbench
-config: x86_64-rhel-9.9
-compiler: gcc-14
-test machine: 224 threads 2 sockets Intel(R) Xeon(R) Platinum 8480CTDX (Sapphire Rapids) with 256G memory
-parameters:
+  BUG: kernel NULL pointer dereference, address: 0000000000000060
+  Workqueue: efct_lio_worker efct_lio_setup_session [efct]
+  RIP: 0010:efct_lio_setup_session+0x57/0x290 [efct]
 
-	nr_threads: 50%
-	iterations: 4
-	mode: process
-	ipc: pipe
-	cpufreq_governor: performance
+That is the read through node->nport, which efc_node_free() had cleared.
+The target then needed a reboot.
 
+Without the delay, 8 link bounces did not trigger it. The session was
+registered 39 to 164 us after the work was queued.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <yi1.lai@intel.com>
-| Closes: https://lore.kernel.org/oe-lkp/20261229105110.72975dfb-lkp@intel.com
+> I have a KUnit harness that reproduces the use after free, the session
+> leak and the stale lookup entry, and I am happy to write patches or test
+> whatever shape you prefer.
 
+If you pick this up again, I can test patches with this reproducer. Could
+you also share the KUnit harness?
 
-Details are as below:
--------------------------------------------------------------------------------------------------->
+Ram, do you have a preference on the libefc side, where Yehyeong suggests
+exactly one scsi_del_node() before efc_node_free() for each node for which
+scsi_new_node() succeeded?
 
+I can post the kprobe module if it is useful.
 
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261229/20261229105110.72975dfb-lkp@intel.com
-
-=========================================================================================
-compiler/cpufreq_governor/ipc/iterations/kconfig/mode/nr_threads/rootfs/tbox_group/testcase:
-  gcc-14/performance/pipe/4/x86_64-rhel-9.9/process/50%/debian-13-x86_64-20250902.cgz/lkp-spr-r02/hackbench
-
-commit: 
-  98b4d9a1ea ("dyndbg: Batch classmap param bit-changes")
-  cf25615694 ("[PATCH] locking: yield optimistic spinning to sleep when local rq is congested")
-
-98b4d9a1ea9e39be cf25615694877a94b658fbeeca4
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-   2114329           -19.5%    1702654        hackbench.throughput
-   2009404           -20.7%    1593085        hackbench.throughput_avg
-   2114329           -19.5%    1702654        hackbench.throughput_best
-   1824377           -21.8%    1426936        hackbench.throughput_worst
-     53.68           +25.4%      67.34        hackbench.time.elapsed_time
-     53.68           +25.4%      67.34        hackbench.time.elapsed_time.max
- 2.035e+08           +50.9%  3.071e+08        hackbench.time.involuntary_context_switches
-     20783            +3.0%      21413        hackbench.time.percent_of_cpu_this_job_got
-     10026           +31.1%      13142        hackbench.time.system_time
-      1132           +12.8%       1277        hackbench.time.user_time
- 7.212e+08           +56.7%   1.13e+09        hackbench.time.voluntary_context_switches
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
-
+Thanks,
+Ciro
