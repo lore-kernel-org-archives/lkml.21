@@ -1,55 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798555061;
-	b=bPvmMwiHdYnvCMMEoH/o+gM4xXSFZG3wrJODpWYdlaoGp5EWDVzAXohqJJDUXLCHEY4B
-	 Q0xtkydIgBrfMhYAaF4K5sd1iAumtLfQchPtUbwTSZpNekfc2G8JM3Cr/xZZj2YIT1ujO
-	 i0UPYaKhQ2UsWTzXE1rBO0neNpLf+ibOeGwCZ9p/wu90RWT596dMG4Th75Q5cSIZbQGSI
-	 eeYCwbW52/5J99cjQ8CBQiWvOnXbMY+b3GiHUBAzfCU5MaRPC+FovgFRY5iidL85EayPV
-	 mYZK9od0rCfTKoxzFrTXRASAlfue1HS2OOCXazJnUTL3jrsR+PefdbDdydU0N9yb8lA==
+	t=1798555322;
+	b=TMBhzvdNDq51XzIqDeVexIgx8Tjzxw7S7OcQPu+ZjgywGCQGyKggmOCB4u1FJ4/3dEH2
+	 AmS0sGHH3FulD2a7vlsgumZfsFHeFqZAHKc0O4DF9c5Z15mAOSqtI2stsNe+d2++M+ubc
+	 yaB6uJ5FribFoqEr4cWpxXm/1R53l1q9kuDPMiPE2/bjO1IeQIQS8VR75D+XujsTsOmlX
+	 CVoSGLtpbjkdPUKWEyP+Me5AlBZBZmJC4makC8hqc/BxEOg90Fb1nhXWcggj/ahnrYttP
+	 pX6HRoFOKckmheQYEw1mHs+ko0RHUkMVKi25er5R+5NhgjX1S1tdBHPV4J+pwspDLEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555061;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:In-Reply-To:References:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:Date:
-	 X-CM-SenderInfo;
-	bh=PlhrJ2Oxn7GaZG/Vc/rG4fNLsXmpf97aprG9GG6OPiQ=;
-	b=EBl+8DI3S5gsnrIXtx/9HI0yvRII/oHFPNgI7werNflesSL4zjgyX4wdkgUy9ajJ5ghT
-	 tsyZ3yGFKTWvuMTCJ5cMB8yF8R67EflpAnKdl3DrRaJPkvMZaKkkWQEPltpD0HZh5GNDq
-	 nMytQMpbV+57RSLkcnJMqRoj4cVW8c1bxvBBIwyDbGwgpe1DTelqeC0UY6pBJe4vUajqP
-	 S9jC0hlw5a4pc6bQ5XACCB5nO5OQIBA4vbOmeMk4v+jfKwhkBGn4B5Snufrw2jp50hTiP
-	 PqEX4dcOu5yrwSBClyaEa7V+LM28R8UkIR3at40i2qVFRk5rCc7Kn6a+iV5hAQtL7zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555322;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=+eRc4sFoFuzpq5hNfcMlBy5hs9kkAVUgkkfz2yVnxFY=;
+	b=t/iLTt+TFQG8F7ITZ9g8YiJSfRcd/ykGjQe15xyLEdNlB32zTIMbklIn9w9QTFKN3vnB
+	 s5DyILfn5i4y9l2mLPpBPApM5F5QUK/ptbbLtIuXYGfDKEpyc3g0/H2Ufv8HzDWliUFBD
+	 5mM95v4Ivk39AU5uFeo9vhlODJLxWe4jOrLXrFh9ef+BjZjU3yxbtsZExZkrimBP47oZJ
+	 DFbbdrfB7tQZbgF1YdUOeBr1UYtTyNyq8whl0TQuY2KDBHSBof0siurVYSS9JdV1EAz8e
+	 yE43LaITU8AvDWLFOfeMqp6DZPx+AHA5i0oTd6TbQus6kFEhUFvzchkGNXcRmDUVWZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=otcaix.iscas.ac.cn;
-	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNM+Y969;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8CC5606A31F;
-	Tue, 29 Dec 2026 14:37:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8CC5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-03 (Coremail) with SMTP id rQCowACnMFyrxTNriVYoAQ--.608S2;
-	Tue, 29 Dec 2026 22:37:31 +0800 (CST)
-From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: Allison Henderson <achender@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
- Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
- linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH net v2] RDS: IB: fix missed wakeup in rds_ib_flush_mr_pool()
-In-Reply-To: <39ca29ae441270bcbefb497fcec295b33cde1b22.camel@kernel.org>
-References: <179810094455.2581819.15978526428757422545@otcaix.iscas.ac.cn>
- <39ca29ae441270bcbefb497fcec295b33cde1b22.camel@kernel.org>
-Message-ID: <179855505165.1695755.17468210497823354544@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52497606A31F;
+	Tue, 29 Dec 2026 14:42:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNM+Y969
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BE7F1F000D9;
+	Tue, 29 Dec 2026 14:42:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798555322;
+	bh=+eRc4sFoFuzpq5hNfcMlBy5hs9kkAVUgkkfz2yVnxFY=;
+	h=Date:From:To:Cc:Subject;
+	b=CNM+Y969hg2in9kbhh46b8I1RBCZhYhwzk3+MODBLh2JQkcx6VL2vTLuKn/zZJkmh
+	 k6wbjM5zQ59jJps6b2IKhO4iTH9oaM6iceoJXvBJUY5vxxImAzAD1N/rGNSQTN2WTJ
+	 i7Fs6eWuH8PZQMSRUmLwybMTkHi5Ocu3c6DZhC7depBwQ66Z+V1s0tbSNEvRNV709W
+	 v34k3a5i8wLzgAF49q6zBPdt7Ez+1BfC/QmcjCBUDsF/Sck93IxfFwLR1hWo5RnrO3
+	 oJTJb25BzE3e/ACTYidWscjGZNJG7sNzgKlP7c/9hU/hjLFvkSOZR8HZutjMUgY23S
+	 UtrJbNV9DWU/Q==
+Date: Tue, 29 Dec 2026 14:41:58 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: manual merge of the pinctrl tree with the origin tree
+Message-ID: <azPGtuf9GptKr93N@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,48 +56,164 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:rQCowACnMFyrxTNriVYoAQ--.608S2
-X-Coremail-Antispam: 1UD129KBjvdXoWrtF45XryUXr1UCrWxWw1DGFg_yoWDZFc_Wa
-	yqkw1rCrW0yFW2qFn0kr4avrs2yw48uFyrArs5Ga13ur93AFn5CFn5Xr9Yvrn7Za1Svrn8
-	Cr9FvanF9wnF9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbhkYjsxI4VW3JwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26F4j6r4UJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
-	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXw
-	Av7VC2z280aVAFwI0_Gr0_Cr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JM4II
-	rI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVAFwVW5XwCF04
-	k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18
-	MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr4
-	1lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l
-	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4
-	A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jOvtAUUUUU=
-Date: Tue, 29 Dec 2026 22:37:32 +0800 (CST)
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="u4ENiktbceK/JgrB"
+Content-Disposition: inline
 
-On Mon, Dec 28, 2026 at 9:08 PM Allison Henderson <achender@kernel.org> wrote:
-> Thanks for working on this, the fix its self looks right to me.
-> Reviewed-by: Allison Henderson <achender@kernel.org>
->
-> Thanks for being clear on the testing.  Per the rules in
-> Documentation/process/generated-content.rst, could you include which
-> static analysis and AI tools you used?  Just a reply here is fine, no
-> need for a v3.
 
-Hi Allison,
+--u4ENiktbceK/JgrB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for reviewing and for the Reviewed-by tag.
+Hi all,
 
-To document the tools used:
-- Static analysis and verification: an internal C/LLVM-based memory-barrier
-  pattern checker (BarrierCheck) to flag waitqueue_active() after
-  mutex_unlock(), followed by manual source review, LKMM herd7 7.58 litmus
-  checking, and arm64/riscv64 cross-compilation with GCC 13.3.
-- AI tools: coding-agent assistance (Codex / Gemini) was used to help triage
-  the initial static-analysis report and draft the commit message and
-  changelog; all code changes and analysis were manually verified.
+Today's linux-next merge of the pinctrl tree got a conflict in:
 
-Best regards,
-Yang Wang
+  Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.y=
+aml
+  drivers/pinctrl/sunxi/pinctrl-sunxi.h
 
+between commit:
+
+  fe510299f4037 ("Merge tag 'pinctrl-v7.5-1' of git://git.kernel.org/pub/sc=
+m/linux/kernel/git/linusw/linux-pinctrl")
+
+=66rom the origin tree and commit:
+
+  0ddc3f619a634 ("Merge branch 'devel' into for-next")
+
+=66rom the pinctrl tree, both of which are merge resolutions which is a
+bit of a red flag.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --combined Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-=
+a523-pinctrl.yaml
+index 651c11de1447b,d7d0ba32ced4d..0000000000000
+--- a/Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinct=
+rl.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinct=
+rl.yaml
+@@@ -4,7 -4,7 +4,7 @@@
+  $id: http://devicetree.org/schemas/pinctrl/allwinner,sun55i-a523-pinctrl.=
+yaml#
+  $schema: http://devicetree.org/meta-schemas/core.yaml#
+ =20
+ -title: Allwinner A523 & A733 Pin Controller
+ +title: Allwinner A523, A733 & V861 Pin Controller
+ =20
+  maintainers:
+    - Andre Przywara <andre.przywara@arm.com>
+@@@ -26,8 -26,6 +26,8 @@@ properties
+ =20
+    compatible:
+      enum:
+ +      - allwinner,sun252i-v861-pinctrl
+ +      - allwinner,sun252i-v861-r-pinctrl
+        - allwinner,sun55i-a523-pinctrl
+        - allwinner,sun55i-a523-r-pinctrl
+        - allwinner,sun60i-a733-pinctrl
+@@@ -37,8 -35,8 +37,8 @@@
+      maxItems: 1
+ =20
+    interrupts:
+ -    minItems: 2
+ -    maxItems: 11
+ +    minItems: 1
+ +    maxItems: 10
+      description:
+        One interrupt per external interrupt bank supported on the
+        controller, sorted by bank number ascending order.
+@@@ -64,8 -62,8 +64,8 @@@
+        Debouncing periods in microseconds, one period per interrupt
+        bank found in the controller
+      $ref: /schemas/types.yaml#/definitions/uint32-array
+ -    minItems: 2
+ -    maxItems: 11
+ +    minItems: 1
+ +    maxItems: 10
+ =20
+  patternProperties:
+    # It's pretty scary, but the basic idea is that:
+@@@ -135,10 -133,8 +135,10 @@@ allOf
+      then:
+        properties:
+          interrupts:
+ -          minItems: 11
+ -          maxItems: 11
+ +          minItems: 10
+ +          maxItems: 10
+ +        input-debounce:
+ +          minItems: 2
+ =20
+    - if:
+        properties:
+@@@ -152,32 -148,6 +152,32 @@@
+          interrupts:
+            minItems: 2
+            maxItems: 2
+ +        input-debounce:
+ +          minItems: 2
+ +
+ +  - if:
+ +      properties:
+ +        compatible:
+ +          const: allwinner,sun252i-v861-pinctrl
+ +    then:
+ +      properties:
+ +        interrupts:
+ +          minItems: 7
+ +          maxItems: 7
+ +        input-debounce:
+ +          minItems: 7
+ +          maxItems: 7
+ +
+ +  - if:
+ +      properties:
+ +        compatible:
+ +          const: allwinner,sun252i-v861-r-pinctrl
+ +    then:
+ +      properties:
+ +        interrupts:
+ +          maxItems: 1
+ +        input-debounce:
+ +          maxItems: 1
+ =20
+  additionalProperties: false
+ =20
+diff --combined drivers/pinctrl/sunxi/pinctrl-sunxi.h
+index 0ae82bc3a4d61,6a2d38806332f..0000000000000
+--- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
++++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+@@@ -268,7 -268,7 +268,7 @@@ static inline u32 sunxi_irq_base_reg(co
+  		       A733_IRQ_REGS_OFFSET;
+ =20
+  	return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
+ -		hw_bank * IRQ_MEM_SIZE;
+ +	       hw_bank * IRQ_MEM_SIZE;
+  }
+ =20
+  static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
+
+--u4ENiktbceK/JgrB
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmszxrUACgkQJNaLcl1U
+h9BJGAf/QceGRDcVU7I9OQp3Jltbd4PoUgt91HQ5X1EXxRa4dfjcYVFOiO/L5W87
+/cqedDRLInGNPTVb+zN1qtONVyYN5m0Y7LhlAhv3Py6KCOpeuQoVB9iocWt/nzIj
+hypm3y04UaWHNmRx4J71wMQS3WO8cUGeogqNSJRR/sMgnRZJ0TVuy1dpmkfDqxmY
+1uQRvcV6S6QX9FuvJRKyU/ZCwZNg/DY0Bf9lvCiamT3sC3dM37LYK7aQmpnFxXGU
+l+ou+hPHof0TUIbnj/Tgh8i8cQ6SlsSQjVq9VW6GNtRSRQ0p2mFh2ORGysHfJTTk
+Mfs4+6UT24iTvBD8jblX71jqzoGpVQ==
+=Bc62
+-----END PGP SIGNATURE-----
+
+--u4ENiktbceK/JgrB--
