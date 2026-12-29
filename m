@@ -1,64 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585735;
-	b=lq5xOf76QkIw8FJdXOR/5f6sG21uKAJ7S1k6G/7xybg9tafv7iuqt3xl38bFbF2+PsVE
-	 FsflR38UxBhK404+XPPe6LSrnUdtCot5K5hJJFCb/LIvs00xEbe6p15UVyBuWjaIHdxdq
-	 CRCaI7VWQtvoNEmPfYsrZSpBpw3ZvKqvZTFowYTump+malicQyCQMeRG2bxCskExQkha5
-	 QiJSsKxY6x2/It8Or2cFCqW8nf4haYBBXM5kSfLMQJ0fbmBUfgPxzpBw8WMdqQvWMxcOq
-	 nizVmOXCmgcEAIbo10N3Zm+llK0omjdU6vSiaxjChY2dFjcoen8PBsBXtHp3VT52EBQ==
+	t=1798585744;
+	b=Uk29n8nzpG4XgpV/QETUiiskE1F1khr4hHmfqojzSM6axNclnoaVRSYTW22pp69DP4g9
+	 +tuRHrZowLVApQswtavUJql1LANGyugzQcBtmTXkKgG91Y2iZZnupM21YHbPReGwy43EB
+	 cfjDct06VYLsDTebEb3Z5QBBLrD7BHfeiSItP+vjW4g8nYKg53q8Lbpm2CpN6hjsP6djX
+	 wpj/rY5xewOuW9D29ZzL7I+VL72EjQv/3M/A3UdPZ3jhoqkFuedIsPqb4tNIwNNCI3Gdn
+	 QXfLcaF7Fv0y+6jq2eVWb5JJEt4DYdNZZ8CFLLV7mdtgS/MGSF2AkmsOSVWFmBIzy0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585735;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=otLsNqtDi0mkmXyugG8ml/UBmlXuzThnhjeTKUeuoIM=;
-	b=pJmsXbCORHDkbT6IaR7Fuwxk5b+enhgAiPjpbfLqw7jU1Uv20RkXNrKDWsZq8UgZnlMv
-	 sgwXu1uaerg1kRic+S9bUnfdY3rgDoChdsfj4YyREv2LqUabSTmFkSDRXbQnmQZ/XC/pp
-	 rsOF2yv+Ju+05rI70CVC/0YE22GpLwcWy8SHSyWcJuAwtE5u21a3y6UI7MpgE2w7ZKzTb
-	 biJDDs+Vaai7uVQY8c8lc24aRXhiyZTLPRGqXkWuAUbxkCyX7hUrQM7JRl3mlAl2IDfvy
-	 v2tYDwNEWss8CGkn3VTczcQigzjIpTyfsfr1IvjYTY2Wr1VR2glgEcorAEHSE9YlezQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585744;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=ifhQgW624zL+DiKM4DC8HACCiEvWryjCUHDFuhSzHrQ=;
+	b=4pC6zkAn/J21/wjzWDwQemMw9y5hGP31M2//HOoidCDbH+4RUBM1CeDVJkpqNot2NH66
+	 iWgEZBm9WA6LNoycxa6pOcAnrx8H6hsXJa88WiT2DNjawenzMN7gvxIwdsn1RzWTTiFdM
+	 LPxEu5S5aubIpaXogjOB7GumVncRak5h5Wq89wySYpG6eHpMzccRT+J0NjmUZSpU2BE6L
+	 9GfFACieXT7fKqZ8DE9RnPsgTGi7Pj6XsarnGeaywv3n73NBHX95BgFhJE2KvvZ20/r24
+	 fjXo+kbEupB0kL6lRK90kJzGSyC3PZsm3uLp44i7zKdkE03MNx+npgXr+egUf/xXDsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YEP5rwDB;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DA012606A31F;
-	Tue, 29 Dec 2026 23:08:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA012606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=k11+YtKa;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2588606A335;
+	Tue, 29 Dec 2026 23:09:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2588606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=YEP5rwDB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=otLsNqtDi0mkmXyugG8ml/UBmlXuzThnhj
-	eTKUeuoIM=; b=YEP5rwDBoWVOdfDu+YKZdjtg3vprNsvtMV0RCMQC2o2/CcNRnU
-	1UKdPgiuC/NNMpDHUoKrXwv9C91npQ/mKU1SYpaElyA5+ssWnpLEn9VzKq4eqVl2
-	uksWmNQy6+xqWPqDdruQuPYxPFBw25eGx9f9Vx1DTL2rkAICtSQtyP/3M=
-Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web1 (Coremail) with UTF8SMTPA id yAQGZQBHzbhyPTRrmLZYAA--.45549S2;
-	Wed, 30 Dec 2026 07:08:35 +0800 (CST)
-From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Ido Schimmel <idosch@nvidia.com>,
-	Petr Machata <petrm@nvidia.com>,
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=k11+YtKa
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id 7194AE83411;
+	Wed, 30 Dec 2026 00:08:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1798585735;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ifhQgW624zL+DiKM4DC8HACCiEvWryjCUHDFuhSzHrQ=;
+	b=k11+YtKaddF4dYJuIKV/j15cqWvizSLpHfKXjiwmVoXNLeZjOQpz3/S6cF+wzKWT4kZ1eF
+	0NRaiLcpO8xMhyftLkEVBbTH/qm2xGw62PrOyQmsotmke5H11CVGcAA+KOJD7Aa15v4J5T
+	AqXUNWuNUaFGsjQuEKqGWg7plll/Z8pbcDXmTKII8e5zM6giCqtvTj0Tf2sEIp4QGmpqDs
+	3cF8GnTEBcVwarbDA/CyQBOzCUYL7X84ooDxI70oOXsgjYZP8Ygera4WeoodIhuzAgamoD
+	mq7QJG0oztyVLU01sQ9jmcQaIkAo9dAQCTnVYkSisV+KwtZf5p2HdRwy1Pu18Q==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id hFCijeUlvVEn; Wed, 30 Dec 2026 00:08:55 +0100 (CET)
+Received: from p14sgen5.netbird.selfhosted (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Wed, 30 Dec 2026 00:08:54 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Kory Maincent <kory.maincent@bootlin.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Moshe Shemesh <moshe@nvidia.com>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	Ross Cawston <ross@r-sc.ca>,
 	netdev@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] mlxsw: avoid devl_lock deadlock with port mapping and health works
-Date: Wed, 30 Dec 2026 07:08:31 +0800
-Message-ID: <20261229230831.23853-1-wang-p23@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261229141612.40029b41@kernel.org>
-References: <20261229213339.9986-1-wang-p23@mails.tsinghua.edu.cn> <20261229141612.40029b41@kernel.org>
+Subject: Re: [RFC PATCH net-next v8 1/4] net: pse-pd: add devm_pse_poll_helper()
+Date: Wed, 30 Dec 2026 00:08:38 +0100
+Message-ID: <20261229230838.962143-1-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-290965@kernel.org>
+References: <sashiko-outbox-290965@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,36 +90,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQBHzbhyPTRrmLZYAA--.45549S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUO17k0a2IF6F4UM7kC6x804xWl14x267AK
-	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
-	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r1I
-	6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Gr
-	1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2vYz4IE04k24VAvwVAKI4Ir
-	M2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjx
-	v20xvE14v26r1j6r18McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1l
-	F7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc2xSY4AK67AK6FWl42xK82
-	IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_
-	Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17
-	CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0
-	I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I
-	8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2Kfnx
-	nUUI43ZEXa7IU0ksqtUUUUU==
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgEQCWs0MbAFWAAAsZ
 
-On Tue, 29 Dec 2026 14:16:12 -0800 Jakub Kicinski wrote:
-> Please do not submit more patches than you already have gotten accepted
-> upstream + 1. please tell your colleagues this.
+On Mon, 28 Dec 2026 22:57:06 +0000, sashiko-bot@kernel.org wrote:
+> - [Medium] net: pse-pd: coalesced polled events fail in
+>   pse_set_config_isr()
 
-Understood, sorry for sending too many patches at once.
+Not new, the IRQ path has the same check. Polled drivers use hardware
+power control, so this code does not run.
 
-I will stop submitting new patches until my existing ones are reviewed
-within the accepted + 1 limit, and I will pass this rule on to my
-colleagues right away.
+> - [Medium] net: pse-pd: pse_set_config_isr() double-allocates budget on
+>   Tpon retry
 
-Thanks,
-Pei
+Not new either. No polled driver uses the static strategy. I will look
+at a separate fix.
 
+> - [Low] net: pse-pd: inverted registration order in
+>   devm_pse_poll_helper()
+
+On purpose. A driver knows at probe if it has an IRQ.
+
+> - [Low] net: pse-pd: unused exported devm_pse_poll_helper() with no
+>   in-tree caller
+
+Right. The IP804AR and HS104 drivers use it. I will post them later.
+
+Carlo
