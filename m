@@ -1,72 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798569035;
-	b=E9JP48MDVLUV6C2eazSzlF56PII9s2ft5cYMFUVYS3PeFes2oAqQ4/1JrndOlcyhmW6G
-	 J7VLiWgQMlwKdIn9gg1Jj/HzSotRXFp7VZ2BPksEMAIXtqSy+fAy6ZsEAMteF94LA44Jm
-	 ZdkDESdBJM0Mh8NIHIUtCVgej4+5cgW0aTFt+Pg9oLSWyB3cqm1GVaKjzBfw/3oGXDtX1
-	 C8lH/3dHyMlckB27dB6cBU6LbxAp+syoVajr/BZYXfiC/Xw0vbbd7m6JnasZc4fxB187G
-	 Udf3kAEjG2gurGyOqyxHGzUp0nDdE4izybeAa3q+Ydl4M8fglfGfM8gyhdlQdUnzXLw==
+	t=1798569194;
+	b=SJ29BobEkLEKN3o/kJA37nGw2z5+tUh4uRlnGDfl2vUg4plf1Nx+hQXBE8HppSI2bYHv
+	 vocsEkSAYFF4HEo18sZf3hejj2aQ2DDWE45WFb2fN2QCDQRh+lMLXiqeuOLuNbFQrt104
+	 JIuO8+bh9PeqW/U/PY5c3FjnLSlItWiotTUWRrbJyWQdPGgaDtms9xOvlTrqQ2QMqtiwz
+	 v1pE0OVSJlFGi306SisIpsVqe7tTPpZyZWmkMHFmRiUbSqqbFx360F0I034jWNJsGosAM
+	 +A5vr/HkA0FlLmvSmXXvNokVthmfeZRyPXTtEuOjJ4o203NUDOx6/cXOuncMHhUW3Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798569035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569194;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=AvlgS51dJNpMxRKm4ndUTnbzOZF3qBhJPSgZAq2ONQ8=;
-	b=d+73giBNhTKtxAKYO/ihORREfd0A8QL3IqUOwg779nGi7hzixcS/0wOOWbHtYC/jhaOT
-	 wKXRD3tSekMCkmlzVWS0GsDGa4ohYNaDeVxBR4p4XA6oy6SuZin7CdxyKGPfrCw5c0mDI
-	 dF2i5sG3J0rI1FGe7516qeECsq+QSs1cB4jkk33P5BaDsVufVlxlfxp7BW92CWCHz+4nf
-	 7m/g90S5+y7iW9elkRGLziVFyEx9BMOdLWnlUT92jEYSQRt+8k3Vo1urI92QXf3qVj4yq
-	 CB5xlpluuLwaBj5gfFI5+kYw+w51Gg4nti5DGw3/EVwqj15iAaRZsTg8/qyAABT7BVA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vycQwhg9zbf4m8MxTsO8Gz4TtkLkfc2BGI4u+EeprBA=;
+	b=5pJTw0ONnSdr3JQEKd7Y2LsV9OOS2QH4RTWid2SRMLJvrun50yo3340xzNQTZoJVkTOX
+	 XLYEtHJkNElYR29diX/Lf3VegBGE+8VOzTqnfDJQLVrMljcVrzzA6MMfpDjN64VSszSl7
+	 QUBaS1jlw23BQwqSbtSb7aABJ1z6L3Gt9G67EmBu9lElvhZKSvg7QG4GSja9BZ4QDyj7D
+	 L81wwg5kdPALudOf+k+yS4Cq24lhQDsINIMee40UL2GDeq++iWRqtEEzmi2bBuVzLiiQ/
+	 +n9651iFse4VksXV4tqXIwk5UCyAvElL1nDw9fsujhF73K1DlHvRsQDnZPgHdaybevA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X6tMjfhW;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7QCBgd6;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF002606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:30:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF002606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E350D606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:33:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E350D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X6tMjfhW
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bcaa0b4972so1127541a91.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 10:30:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7QCBgd6
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f1506ad89cso2039545f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 10:33:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798569034; x=1799173834; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AvlgS51dJNpMxRKm4ndUTnbzOZF3qBhJPSgZAq2ONQ8=;
-        b=X6tMjfhW/z0MYINwZgvQYxIVAwNIUGr28umaUKjFKYUEpg/Dv7prE8TcUYzUfVJJ8O
-         y43wV9EfDL0b4PEhSrl9oLj2s7SubqC3RYMJn+kAVjWu2HNs2JsbNZs+iVXhZM+zcc4i
-         ynmuivLyMiOa6mlwMRogYib9KXG+TOJJ5eEg7o8HJwg6wgX7WLjxxZXQhPBcaRvVq3Y6
-         Gvnr0tbg8s1ojb85NkdxvSoIoDjNVJdPgx3cNgsV9ludhYFi4SU1MHQfKp+FioBEqVcL
-         C+LCn+QrJfxwh5kPrQQGCb7l65Q/8XpiobqQsSDhjquHU42TirhWltxA7+F3D8t7tonv
-         AneQ==
+        d=gmail.com; s=20260707; t=1798569192; x=1799173992; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vycQwhg9zbf4m8MxTsO8Gz4TtkLkfc2BGI4u+EeprBA=;
+        b=B7QCBgd6NXZOJMlCz4YpbEq3wCxExKLzVkf/UcYhklSQN3HWSjsIqasZI22mzvoSkj
+         tw6ogdAM1BeQQADV91e7p2gfKyM8uQSL+UoIiGzR/YZTi9Q2Yb2GO4hxGNNn4oW6d6o+
+         qoNobXiDZUlq4tvK+gZZrWgI9MSfM3BOoCOSknUcSXV58UBPt/Gi8/IDBVLKv09yRggt
+         OSCR563w/QXRn50sioDoyBgLKJMKrZP9bEwbjk6sB6QueIIJaJwKBPtRt3YsBibqNP1m
+         Xw+z++OIBU6gd7czI6pdtlDLQypoo6sBudORg7wwFmR+6r1MFWpiL7s765G8PRvZSG/D
+         GDRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798569034; x=1799173834;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AvlgS51dJNpMxRKm4ndUTnbzOZF3qBhJPSgZAq2ONQ8=;
-        b=xQVDBrKUib11SaofhsBVVdDsONhtvxbhotRD8e+7O0GLk8BorZL1ZGUTms/c6clTIU
-         OzjSJkx8bciWNHqdolvX3y6kDUWjAvJ4nxCOGFtehuupSoLdtb5+AdTxKvrtxANCpgwx
-         X/2pY1y4JVIsjaxL3T1kP/BKtqn4kFsK9vHTC4BIXRDpJqlNJpKsARJkqQkVos13sasd
-         x34UWbhFGCz9rma5mnfXtMFiPoJmMQ/yTCVOPnHOjteHCvZ9SH7WQ3//DwZJKfy9hzdd
-         VuQAUrtVoGb2JtDSbWa03JIHOsWSCbjKP657dcqzJXsBcl2KkJnJM8Ix4HXgBZaJubVX
-         uPoA==
-X-Forwarded-Encrypted: i=1; AL+hErFuqePOGJcxDAquDUzKKEy6kSeU7Fi0Q5xHOV/sXRAOhaHomtFJtMv8KkTdNBC/F74vR4RX9IGV1C0opps=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGG+UcK+SgY4nag2stFWZxUDlUori6VmG5Cpbcd2LbXIqBa78gR
-	MT/dcNpgRZSpAoOp3dXcQbFn2u/tujiGKxVPnYtNewv7Us8MEmLnSz5PtJuTOa22JMTm9RpRn5e
-	rhJ5Ef/g8jOirDK2UIL6pHmF/ireBnKvevg==
-X-Received: from pjrk1.prod.google.com ([2002:a17:90a:b681:b0:3b8:dd9c:f522])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:1a82:b0:3ab:36c4:b4ff with SMTP id 98e67ed59e1d1-3bbbb4c6810mr19051059a91.24.1798569033938;
- Tue, 29 Dec 2026 10:30:33 -0800 (PST)
-Date: Tue, 29 Dec 2026 18:30:33 +0000
+        d=1e100.net; s=20260707; t=1798569192; x=1799173992;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vycQwhg9zbf4m8MxTsO8Gz4TtkLkfc2BGI4u+EeprBA=;
+        b=PgqS1Csj74MnjU3/9WtJQOmtLjui2hsN3I3Sr0BrUP76qypPbq+Qwf3UjBvCuO9HTb
+         6eWA5/Pa4Adt8WnQl2pkWz361SQycSGBOYxactsTD9DLj3ckk0hJFx35+cqXsv/GdyXY
+         LKM4+BsFC3JRB+ODOg2asIoLu3BSKehL14/2XDHn4Pf2tRhBtGM9c3LBTQhT56WOO7KD
+         30queo0RMduxlHFnxZqjUrd4Sz116IKFAA+nymswZYi4sBho12D1XC+4Mdqp0vaA/nF/
+         /rNiJEevRXvv83P9kgaiK+L+q0hPbbmBCOm3yLva+Tw4sPULw++sTFZf25pV90Yvv8Au
+         U+yg==
+X-Forwarded-Encrypted: i=1; AL+hErFf15LJnb7w43fk3ACk0Cr39/eQkV5y6j5dhxOXMSMnVXEcc/yQKEYZnhDkaT7u5iCqmeKf5nvV4z8acIM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGowaqqJpm9hmRCWAyFG9O4FKW3aZuwbvWaFTSVYzsntHh+97JN
+	hm5l6oCqFAGzF7H991NJLK8il+dtJRiEJZc214fK9D7h/yOgb1FgZrgC
+X-Gm-Gg: AZFdTZdJJwsgHe0rlTHhTovqjb0IbqkepMMlGggPD+Us2IXQs/+9ZZ59sWvDyrtbwV+
+	gTvkISXnF/ViJZg4Nj1z1MQ3mkKL7d+zmCiIfoT7fN1i6mZZfHpdBzGAiIIFNEDV5vFSvFfBFR/
+	mNmXIcN9KQuFo+wdnOSxOCEerWT65RhbJ3qEY3UgG8b1hSWE+sJDluXlWuB1FO8pCkVk5GWTOKO
+	ZiLy06jZxS8mqY1oJ7GM1GtL92U0WbBHDLQZZ4+Qf+dGs+PdvyBrfByY06Q4O821D4yORWpzJ6O
+	dLReTMqnkSAKSX+fnaUni4WfOQW6AV7sJxdyQbwQZE4By2nq54ga2eN144+KsscXKrwDzthKKo8
+	aLBkM7Ltr7kXYy/JP3RkXwpeM5h2oTeViDmnNjy2KQ7b3MrZ6SiEfEpFfUgpXc4AlA9jj+YwDfZ
+	3sOZZYYiSGSLYnbP+0+LHnxeK30is+z+j0aoeUz3Xkv1QjujwYUZHevy8ZffkJ9qQ2lr6yE2cNV
+	+1L5oA3pdALntqzUYo1ddTj/PJfiauAmVLwgnB5nNGuDFxnFxizusCnEoYpZjyaUk2aKOFZR/a0
+	pYaWPBiRh6WvfX1yuSbfH++3VI8mEnL+2wDWDMNWlzCraVI=
+X-Received: by 2002:a05:6000:386:b0:4f1:3775:15ec with SMTP id ffacd0b85a97d-4f1377518f6mr37567789f8f.50.1798569192116;
+        Tue, 29 Dec 2026 10:33:12 -0800 (PST)
+Received: from zambezi ([2a02:8308:b10e:9400:faf:460b:2f23:8f6f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm68009431f8f.17.2026.12.29.10.33.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 10:33:11 -0800 (PST)
+From: Ilya Dryomov <idryomov@gmail.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL] Ceph updates for 7.5-rc1
+Date: Tue, 29 Dec 2026 19:32:48 +0100
+Message-ID: <20261229183305.3129770-1-idryomov@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,134 +93,190 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261229183032.1900725-2-rathodpriyank@google.com>
-Subject: [PATCH rdma-next] RDMA/irdma: Synchronize shared DPC tasklet with AEQ
- setup and teardown
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Tatyana Nikolova <tatyana.e.nikolova@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Leon Romanovsky <leon@kernel.org>
-Cc: Jacob Moroni <jmoroni@google.com>, Mustafa Ismail <mustafa.ismail@intel.com>, 
-	Shiraz Saleem <shiraz.saleem@intel.com>, linux-rdma@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-When AEQ and CEQ0 share MSI-X vector 0 (rf->msix_shared), irdma_dpc()
-runs while CEQ0 is active and calls irdma_process_aeq() unconditionally:
+Hi Linus,
 
-- During teardown, irdma_ctrl_deinit_hw() destroys the AEQ before
-  irdma_del_ceq_0() frees the shared IRQ and kills rf->dpc_tasklet.
-  irdma_destroy_aeq() skips clearing aeq->sc_aeq.size when rf->reset is
-  set, and even on normal teardown does not wait for an in-flight
-  irdma_dpc() before freeing AEQ memory, causing a use-after-free in
-  irdma_sc_get_next_aeqe().
-- During probe, irdma_sc_aeq_init() sets aeq->sc_aeq.size before
-  initializing aeqe_base and the ring fields or completing
-  IRDMA_OP_AEQ_CREATE, exposing an uninitialized AEQ to a concurrent
-  irdma_dpc() and leaving size non-zero if AEQ creation fails.
+The following changes since commit 87b69755cfd30f028f8f8822a7f1ea88036f7d88:
 
-Replace the overloaded sc_aeq.size check with a dedicated aeq->enabled
-flag and remove the now-unused sc_aeq.size field:
+  Linux 7.4 (2026-12-20 12:38:16 -0800)
 
-- Publish aeq->enabled with smp_store_release() in irdma_setup_aeq()
-  only after irdma_create_aeq() succeeds, and guard irdma_process_aeq()
-  with smp_load_acquire().
-- Clear aeq->enabled in irdma_destroy_aeq() unconditionally before
-  checking rf->reset or freeing AEQ memory. In the shared-vector path,
-  wrap the clear in tasklet_disable()/tasklet_enable() so any in-flight
-  irdma_dpc() finishes and subsequent invocations observe false while
-  CEQ0 completions continue running.
+are available in the Git repository at:
 
-Fixes: 44d9e52977a1 ("RDMA/irdma: Implement device initialization definitions")
-Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
----
- drivers/infiniband/hw/irdma/ctrl.c |  1 -
- drivers/infiniband/hw/irdma/hw.c   | 13 +++++++++++--
- drivers/infiniband/hw/irdma/main.h |  1 +
- drivers/infiniband/hw/irdma/type.h |  1 -
- 4 files changed, 12 insertions(+), 4 deletions(-)
+  https://github.com/ceph/ceph-client.git tags/ceph-for-7.5-rc1
 
-diff --git a/drivers/infiniband/hw/irdma/ctrl.c b/drivers/infiniband/hw/irdma/ctrl.c
-index f6a8af326185..fdba29536e4f 100644
---- a/drivers/infiniband/hw/irdma/ctrl.c
-+++ b/drivers/infiniband/hw/irdma/ctrl.c
-@@ -4575,7 +4575,6 @@ int irdma_sc_aeq_init(struct irdma_sc_aeq *aeq,
- 	if (info->virtual_map && info->first_pm_pbl_idx >= pble_obj_cnt)
- 		return -EINVAL;
- 
--	aeq->size = sizeof(*aeq);
- 	aeq->polarity = 1;
- 	aeq->aeqe_base = (struct irdma_sc_aeqe *)info->aeqe_base;
- 	aeq->dev = info->dev;
-diff --git a/drivers/infiniband/hw/irdma/hw.c b/drivers/infiniband/hw/irdma/hw.c
-index a03daa63905d..bb435df7a64a 100644
---- a/drivers/infiniband/hw/irdma/hw.c
-+++ b/drivers/infiniband/hw/irdma/hw.c
-@@ -299,7 +299,8 @@ static void irdma_process_aeq(struct irdma_pci_f *rf)
- 
- 	u32 aeqcnt = 0;
- 
--	if (!sc_aeq->size)
-+	/* Pairs with smp_store_release() in irdma_setup_aeq() */
-+	if (!smp_load_acquire(&aeq->enabled))
- 		return;
- 
- 	do {
-@@ -755,11 +756,16 @@ static void irdma_destroy_aeq(struct irdma_pci_f *rf)
- 			rf->sc_dev.irq_ops->irdma_cfg_aeq(&rf->sc_dev,
- 							  rf->iw_msixtbl->idx, false);
- 		irdma_destroy_irq(rf, rf->iw_msixtbl, rf);
-+		WRITE_ONCE(aeq->enabled, false);
-+	} else {
-+		/* Quiesce shared CEQ0/AEQ tasklet before freeing AEQ memory */
-+		tasklet_disable(&rf->dpc_tasklet);
-+		WRITE_ONCE(aeq->enabled, false);
-+		tasklet_enable(&rf->dpc_tasklet);
- 	}
- 	if (rf->reset)
- 		goto exit;
- 
--	aeq->sc_aeq.size = 0;
- 	status = irdma_cqp_aeq_cmd(dev, &aeq->sc_aeq, IRDMA_OP_AEQ_DESTROY);
- 	if (status)
- 		ibdev_dbg(to_ibdev(dev), "ERR: Destroy AEQ failed %d\n", status);
-@@ -1613,6 +1619,9 @@ static int irdma_setup_aeq(struct irdma_pci_f *rf)
- 	if (status)
- 		return status;
- 
-+	/* Pairs with smp_load_acquire() in irdma_process_aeq() */
-+	smp_store_release(&rf->aeq.enabled, true);
-+
- 	status = irdma_cfg_aeq_vector(rf);
- 	if (status) {
- 		irdma_destroy_aeq(rf);
-diff --git a/drivers/infiniband/hw/irdma/main.h b/drivers/infiniband/hw/irdma/main.h
-index 813d0eb33ec8..69038d6ccda9 100644
---- a/drivers/infiniband/hw/irdma/main.h
-+++ b/drivers/infiniband/hw/irdma/main.h
-@@ -208,6 +208,7 @@ struct irdma_aeq {
- 	struct irdma_dma_mem mem;
- 	struct irdma_pble_alloc palloc;
- 	bool virtual_map;
-+	bool enabled;
- };
- 
- struct irdma_arp_entry {
-diff --git a/drivers/infiniband/hw/irdma/type.h b/drivers/infiniband/hw/irdma/type.h
-index 8b4d2c0b283f..05eeae683237 100644
---- a/drivers/infiniband/hw/irdma/type.h
-+++ b/drivers/infiniband/hw/irdma/type.h
-@@ -474,7 +474,6 @@ struct irdma_sc_cqp {
- };
- 
- struct irdma_sc_aeq {
--	u32 size;
- 	u64 aeq_elem_pa;
- 	struct irdma_sc_dev *dev;
- 	struct irdma_sc_aeqe *aeqe_base;
+for you to fetch changes up to 1dfc5a077331b269f0299a129da5cf0ad3b09793:
 
-base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+  ceph: keep the snapdir component when building a path from a disconnected snapdir (2026-12-23 09:23:28 +0100)
 
+----------------------------------------------------------------
+A large pile of fixes all across the board, with most falling into the
+harden against malformed input and/or things a valid Ceph monitor, OSD
+or MDS server would never do category.  Outside of that, there are good
+improvements in the performance department: Max eliminated a historic
+lock contention point in the messenger and Xiubo continued his work on
+LAZYIO mode and various IO500 scenarios, increasing read bandwidth by
+up to 4-5x and write bandwidth by up to 2-3x in some cases.  Alex has
+contributed a comprehensive series to address edge cases in the message
+revocation area.
+
+----------------------------------------------------------------
+Aditya Merchant (1):
+      libceph: use alloc_page() for ceph_pagelist pages
+
+Alejandro Pacheco (1):
+      libceph: validate CRUSH tree bucket node counts
+
+Alex Ainscow (7):
+      libceph: free the encrypted tail of a message revoked on msgr2 secure
+      libceph: count each piece of a sparse read extent once on msgr2
+      libceph: don't carry a sparse read's chunk into the next message on msgr1
+      libceph: skip only the rest of a revoked message on msgr1
+      libceph: don't receive a reply that was revoked as it was handed over
+      libceph: reset the sparse read state when a reply starts
+      libceph: revoke a request's reply before unlinking it
+
+Andrew Morton (1):
+      ceph: preserve data writeback errors in fsync()
+
+Daehyeon Ko (1):
+      libceph: validate CRUSH bucket references before use
+
+Dairui Zhang (1):
+      libceph: bound sparse-read consumption to received data in secure mode
+
+Daolong Zhang (1):
+      ceph: fix inode and i_filelock_ref leak on file lock rollback
+
+Dhiraj Mishra (1):
+      libceph, ceph: reject oversized mon and MDS data segments
+
+In-Ho Yi (1):
+      ceph: drop local lock records on unlock when the inode is shut down
+
+James Burton (1):
+      libceph: validate AES padding and challenge length
+
+James Sawyer (1):
+      ceph: bound the split lists in a snap message before skipping them
+
+Max Kellermann (6):
+      ceph: make field `i_truncate_pagecache_size` optional
+      ceph: reorder fields to eliminate padding holes
+      ceph: remove i_truncate_mutex, use i_fragtree_mutex for both
+      libceph: add lockdep assertions to messenger
+      libceph: add separate lock for con->out_{queue,sent} and con->state
+      ceph: fix d_lock leak in debugfs mdsc_show()
+
+NeilBrown (2):
+      ceph: Use d_alloc_trylock() in ceph_readdir_prepopulate()
+      ceph: Don't d_drop() before d_splice_alias()
+
+Praneeth Balasubramanian (1):
+      ceph: Hold s_mutex while waking up session caps in check_new_map()
+
+Raphael Zimmer (3):
+      libceph: Fix out-of-bounds writes with oversized monitor reply messages
+      libceph: Only allocate new front segment for oversized reply messages
+      rbd: Fail rbd read request on overlarge result codes
+
+Shirong Zhao (1):
+      ceph: validate xattr blob presence in cap messages
+
+Sun Yuechi (1):
+      ceph: reconnect on peer reset even if the mdsmap says the MDS is active
+
+Thorsten Blum (1):
+      libceph: Annotate crush_rule::steps with __counted_by()
+
+Wentao Liang (1):
+      ceph: drop the mds request if the inline read getattr fails
+
+Xiubo Li (27):
+      ceph: read ahead along the stride of strided record reads
+      ceph: report the requested length in the netfs read metrics
+      ceph: drop the unused subvolume metrics debug counters
+      ceph: flush the OSD completions before destroying the mds client
+      ceph: accumulate subvolume metrics per CPU
+      ceph: invalidate a revoked cache even while its cap is stale
+      ceph: do not ask for LAZYIO for a lazy reader that holds CACHE
+      ceph: write back only the dirty bytes of a lazy I/O write
+      ceph: ask for LAZYIO only once the MDS turns CACHE or BUFFER down
+      ceph: keep LAZYIO with the read caps of a closed file
+      ceph: flush the caps ceph_write_inode() queues from the delayed work
+      ceph: write back a cap snap's dirty pages as soon as it is finished
+      ceph: count a dirty folio out wherever it stops being dirty
+      ceph: drop the dirty folios that a shut down mount cannot write back
+      ceph: hand the lookup lock of an in-lookup dentry over to the reply
+      ceph: don't read a folio in for a partial lazy I/O write
+      ceph: do not hold a LAZYIO revoke for pages that CACHE covers
+      ceph: ignore a cap IMPORT peer that names the importing MDS
+      ceph: reject MDS dentry names longer than NAME_MAX
+      ceph: do not round random read misses out to the stripe unit
+      libceph: re-target OSD requests on PG merges
+      ceph: only check the caps of a clean file early after its last close
+      ceph: remove a closed session's caps before unregistering it
+      ceph: hold the session reference until its last use in check_new_map()
+      ceph: continue a retried netfs read from where it stopped
+      ceph: return the existing snapdir alias from lookup and atomic_open
+      ceph: keep the snapdir component when building a path from a disconnected snapdir
+
+Yiming Zhu (2):
+      libceph: check ac->ops against NULL in ceph_build_auth()
+      libceph: don't finish hunting on auth failure in handle_auth_reply()
+
+Yucan Sun (1):
+      libceph: refresh middle buffers for incoming messages
+
+Ziheng Wei (1):
+      ceph: fix xattr leak on decode error in __build_xattrs()
+
+Zijie Zhao (1):
+      rbd: validate striping parameters read from the image header
+
+Zong Cao (5):
+      ceph: reject mismatched parent dir and unlock new reply dir inodes
+      ceph: reject malformed LOOKUPNAME replies instead of hitting BUG_ON
+      ceph: match extra reply parser to request op and avoid dir_entries BUG_ON
+      ceph: ensure CEPH_CAP_PIN stays set on incoming cap updates
+      libceph: validate auth protocol before teardown and guard ac->ops
+
+zhangdaolong (4):
+      ceph: drop stale dentry when ceph_unlink() gets -ENOENT
+      ceph: revalidate dentries under snapdir to drop stale snapshots
+      ceph: fix slab-use-after-free of capsnap in ceph_put_wrbuffer_cap_refs()
+      libceph: fix 32-bit object_base overflow in ceph_osdc_new_request()
+
+ drivers/block/rbd.c             |  15 +-
+ fs/ceph/addr.c                  | 747 ++++++++++++++++++++++++++++++++++++----
+ fs/ceph/caps.c                  | 305 ++++++++++++++--
+ fs/ceph/debugfs.c               |  10 +
+ fs/ceph/dir.c                   |  84 ++++-
+ fs/ceph/file.c                  |  48 ++-
+ fs/ceph/inode.c                 | 118 +++++--
+ fs/ceph/locks.c                 |  21 +-
+ fs/ceph/mds_client.c            | 323 ++++++++++++-----
+ fs/ceph/mds_client.h            |   1 +
+ fs/ceph/snap.c                  |  32 +-
+ fs/ceph/subvolume_metrics.c     | 275 ++++++++++-----
+ fs/ceph/subvolume_metrics.h     |  26 +-
+ fs/ceph/super.c                 |   8 +
+ fs/ceph/super.h                 |  61 +++-
+ fs/ceph/xattr.c                 |   5 +-
+ include/linux/ceph/messenger.h  |  19 +-
+ include/linux/ceph/osd_client.h |   1 +
+ include/linux/ceph/osdmap.h     |   4 +
+ include/linux/crush/crush.h     |   2 +-
+ net/ceph/auth.c                 |  25 +-
+ net/ceph/auth_x.c               |  10 +
+ net/ceph/crush/mapper.c         |  55 ++-
+ net/ceph/crypto.c               |   9 +-
+ net/ceph/messenger.c            | 128 ++++++-
+ net/ceph/messenger_v1.c         | 127 ++++++-
+ net/ceph/messenger_v2.c         | 221 +++++++++++-
+ net/ceph/mon_client.c           |  81 ++++-
+ net/ceph/osd_client.c           |  91 +++--
+ net/ceph/osdmap.c               |  33 ++
+ net/ceph/pagelist.c             |   5 +-
+ 31 files changed, 2448 insertions(+), 442 deletions(-)
