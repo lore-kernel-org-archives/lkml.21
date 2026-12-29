@@ -1,59 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.66.244
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547182;
-	b=cKBigKsUug+JZxxzwMdKBGyIHy/5PyMTfxzN/dL2dUz7sxRJFZIB3WS0qykgXRCG+UiU
-	 gWHrqvZCcnEs83qCMW0fv5Kqc7ye+LnT7967QOW0az4tAn/6jI8C2DSvhTRKoABqUNCg6
-	 xTKzYVrakWA2D1bk+/FiNPAFyzWdoDONWlRRnLwn2Kq0BuASSi9wO33xfEDFXmpM4S15Q
-	 HbdKsJV9GimasZoBOxL02cboPTtqrIqzsrOZLCmbw/4Ao4m09xPj2hn5+WQkeqyim9cMw
-	 0HoS3KdBs1fu/7sJWBskxMs/6X9EfIMczPM3O6yiPc9y8KIV9T/a5XDNwCBap/upy7w==
+	t=1798547218;
+	b=c+2LFlKqhVcYuFxhuMIcCYeJNp+EcfRuhhw4UzsYtp5lHREMi0+Itp9C910VIADaxms6
+	 ck2cOWnqRc6cRMeCpx5zIVvL01LuOa+lwIiXae3e84n/DeIYf0+j+so13rjdKfARpZXCj
+	 K9xunc6sYMaV/A9i6Mmp9utloKIy4AkixJTWs+7hsFiWKVueyF0F03PbboChLCpF8aBPw
+	 rlJGi5F1Cze7V0/Pa8V2ep3X1B3duwo/srR9WupN0/Gs2ruPyYbgCQUDtRFeO9ujRTQxc
+	 EyDFdlRhpEqtge9LdhD3l2Qp9RPFa/N81aV2L9JQv0pdzz6jQMMqRhn5XA7+Yo1Dteg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547182;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LRGnG4xZSdwuQG1DET3OC+Na7nxW4k3v5fK3Wvtey8o=;
-	b=hVHE3Xwy9AYtQTh0OZEYzl0WNmjQuvhLrEnG/AcOMSdDMr6esGA9VMGCqwOAi4glEr7F
-	 H2O8+P8bTCh98m8CocdWxF78I41Fe9VuePAVJrDYVvmTys7ifyPtjngAJVGOo5QcyqVUx
-	 QzaGxoKDdMd/dhPMwobB2E5P9wWZki9JMl/GqIHUHg0A50V4PpWGuMqiQ8llhzNKc8WpH
-	 aJU3zMK9J+CupVbinic8/Mcyg7tApATK/FGRxJ8eJEoIqvao/kNIM3NBaVkCXkY6DKre9
-	 C6u6sDBNRPeUfdkkGHjlZjp036d4xnhjjjNKKfCuNp3t2b0XljuX87Dzz9xcPxdEmpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547218;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Info-Out:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:X-JNJ;
+	bh=hJ7cn7bohY4oBqxtHpekqULYg9S9KlH5NqZ05y5PapI=;
+	b=RpTwgBJrGx3goV41ZFlVHLGGZMjPpOW6EhCDlrRkgsPXV2EM5Ox8RztulwPbHRSaRIWo
+	 mL0mfF6/PEWXDJstEQdNccrYDqSRhcU+Zc8bxj/MwLQqymjm+vmIp5FL/ZzAt5poM1UWg
+	 u67xc6yumfojdTMcNC2I1NzIBOw1az6KHA4r/wo/f/7f05uKZVYAFJAL0kv2tqmO8aBpe
+	 olw3FzGNNPOB/B/FxLz/6nxqsBQ1H2P45MLl/NcF499YBwJ1I1xnM4sUy5AGxu5AZKZnL
+	 oIhqZJZwa7zWEFkIoTUkYQsOsv0kOV88FNB38ZHXwUSiO4zG0BfaxNUuWYRsyQmZg7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTc4p6NC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=dxdmail.cc;
+	spf=pass smtp.mailfrom=dxdmail.cc;
+	dkim=pass header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=R6P3bCQ9;
+	arc=none smtp.remote-ip=57.103.66.244
+Received: from outbound.pv.icloud.com (pv-2005h-snip4-3.eps.apple.com [57.103.66.244])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03276606A335;
-	Tue, 29 Dec 2026 12:26:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5FFC606A682
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:26:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5FFC606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=dxdmail.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dxdmail.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTc4p6NC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53E601F000D9;
-	Tue, 29 Dec 2026 12:26:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798547181;
-	bh=LRGnG4xZSdwuQG1DET3OC+Na7nxW4k3v5fK3Wvtey8o=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JTc4p6NCi+p+REci6sM5iENq/3uRE6dRknL058hu3SyVKktMHjF2BzjwaS/OmEGGA
-	 Mz7np/QKuopC6svEekoGJd+HlLgW8Erry1i47KtiRCNiTYSksN8VeidPG9CimzRoJG
-	 FRW7UBFRdgLX8Nmn5D4zHXx463nfCpN/zv9n2YqaNhqauc9xs4XuCg/zJ0Yy5pKVXR
-	 I9w6NNtQessLK4+xf00UYV16MnzUJRZGFbYNkR3Z3o+UZR+DUzqV3QAbtgsh6zB55s
-	 JWo+AmAomP5fcROiLxPQxx8bwZhduatj5WYUzbmRLJCyT1EJAVYd02ZYMwQaqhXFhS
-	 eRyIsrjD5CoEg==
-Subject: Re: [PATCH net v2 1/4] net: pse-pd: pd692x0: check the firmware state
- in get_pw_limit
-From: netdev-bot+sashiko@kernel.org
-To: github@szelinsky.de
-Cc: kory.maincent@bootlin.com, o.rempel@pengutronix.de, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 29 Dec 2026 12:26:20 +0000
-Message-ID: <179854718083.2435140.7088393810085366674@kernel.org>
-In-Reply-To: <20261226122442.3990221-2-github@szelinsky.de>
-References: <20261226122442.3990221-2-github@szelinsky.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=dxdmail.cc header.i=@dxdmail.cc header.a=rsa-sha256 header.s=sig1 header.b=R6P3bCQ9
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPS id AA0F6180012F;
+	Tue, 29 Dec 2026 12:26:53 +0000 (UTC)
+X-ICL-RepId: 01a2c1c4-8c98-7487-9abb-aaffbee78167
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dxdmail.cc; s=sig1; t=1798547217; x=1830083217; bh=hJ7cn7bohY4oBqxtHpekqULYg9S9KlH5NqZ05y5PapI=; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type:x-icloud-hme; b=R6P3bCQ9Lbqvxfhax0WIHa+7s0Y18zwObVqPMzeNdXH0kz0EZx3gXWDNmH+CEZeD75lEd2I70n/rgajPNcScmxzEQGFiEioUo9wlcgQFV1FMSafpBhSUKVkplYJFzxfKkjloWzLMTNNJIGJjEosRMlx3zxVnzqWBQ/V1ru2DygGsILJz+ODmOvwNODcv8oPJ/+ExD1FqDEFDiyogZL17mgEtRaM0ww9ape4LblvAMakBfsG3/yE8juUcb4xA00GJrcsXI+FBENHi5n6sp0GoCCUNoNyMYOKiiRTDLh/53F5369iF7oLfz1tPMww6vOp02jB2I39bGn9F88danIkg3w==
+mail-alias-created-date: 1790174225171
+Received: from [192.168.178.181] (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-2 (Postfix) with ESMTPSA id 278F118001CC;
+	Tue, 29 Dec 2026 12:26:49 +0000 (UTC)
+Message-ID: <239f0120-249f-4d7d-ba19-42368cde57bb@dxdmail.cc>
+Date: Tue, 29 Dec 2026 13:26:46 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,246 +56,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v13 2/6] ufs: host: Add ICE clock scaling during UFS clock
+ changes
+To: Abhinaba Rakshit <abhinaba.rakshit@oss.qualcomm.com>,
+ Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Neeraj Soni <neeraj.soni@oss.qualcomm.com>,
+ Harshal Dev <harshal.dev@oss.qualcomm.com>,
+ Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-scsi@vger.kernel.org,
+ linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261113-enable-ice-clock-scaling-v13-0-258dc817bd63@oss.qualcomm.com>
+ <20261113-enable-ice-clock-scaling-v13-2-258dc817bd63@oss.qualcomm.com>
+Content-Language: en-US
+From: Nizat Mikayilli <nacht@dxdmail.cc>
+In-Reply-To: <20261113-enable-ice-clock-scaling-v13-2-258dc817bd63@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Info-Out: v=2.4 cv=Fc2iV5+6 c=1 sm=1 tr=0 ts=6b33a710
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
+ a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=FseGFa0Ubrda8wqeEFuV:22 a=0NB-3GSlFr1h2OzbEROb:22 a=LUqkXZ1-qN3Q8gImyZwA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: 7XCUECM8B-XDNaHnswLOD6_ALwj6Wejl
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX1MON91P6Q42M
+ LjdlokpX70TaNsEewWGOVzf7bpgZp5beuDcBMpNWcuCWxbu/P4iw15KnUvsg9AuuU8pZlXmoUmK
+ /3PBVumL2H4ex1lGizePPAYij32G9AM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX4BKG8BanumVa
+ ULSkcYJHI/6+oG8DOasUNReQGTHumfZtXPFLTEovEtOx5uuFiZjqfD+ixx1v28g3HXK4QuFecyb
+ LcDPOU1wrnIbUEgj2pb6F7pl3KOsY4bS3NpUBvidqrvhTnBRl2mupKUX6CiQ9AEwIY1TG8p1yFf
+ 9L3VNK4zniLHqsQs5zZA5QADDpOnrAalJygDLDj2KE27X/kG4tqeDjUOOAajTRXZhPd268Ddxb3
+ 6b2rSF8UCkJqwHOWdM1YAqHkzG3zRVhIRdnTFnbE6dSYr3Jb6tE7B6XpJrNG30XK4ZoKk1WSwS3
+ WYasZpeWA2wFCYfZo8KLV2uTzyzdjHpBw0JZj0EYCYleFyvR7gar/IqH6IwU80=
+X-Proofpoint-ORIG-GUID: 7XCUECM8B-XDNaHnswLOD6_ALwj6Wejl
+X-JNJ: AAAAAAABwvBR7rT/zvVDoPuFg72C4w8vhOZuy+Lo7rDiaCyjKW/tpVi7SMaay1QzZKtl0s
+ XV/vOXbi48KjWrlU9wYGmkSqcYtgcX1ChHRZvUWFt1v7ez8ruzalREeYMYHCnWsb0wF1bu
+ WLpZiF6d4/0GVWTcQ4RF7DiDvbMPdBbazdwBVCherXaSgJHLWRrDv22btovOQp1wHy05nF
+ vDZ2xRc7N2/0Bdadyjx8fsS5yUWNP6r7UJWPLa78PoiQaIa8JdJbf8w+pBSRcAunUmAEe0
+ 2VbOKyzX11hK+r1mOEwRacG14LWQuoUiUDT+ciruSIJI10BV4WnhNZPLW0khwGnfsc70x4
+ 1W56s3IDLuBm9QB08Ff0T7eJ0+EV/Jf+gBSi/A/EuA1fAywhtFb4oVQJb69ab2mYHsrzJo
+ FBkwOnVdAymqJ0vj5av8T3C+NE9h19JQspHYHHXYJ8PjOIh8oxOo/GfpV6wjqQ9BKCkdgW
+ UiMOuWZ7ojKfnO6JZjkgOhT8H+o3FxhYTmo++15K8szkoLOySN8Slf1Us4FAyb56RoF7Zo
+ hEiSeee9rz1Cc91gFN9ipTZVoS4MG84rsVDW9slJf1md5grTp3SxsAvTwHfayxSfix1P/a
+ CEFJAkffNE34SZxSVl3Nyh7Vdyce/RAFh4cf9GUOAb7jRd2mxzlfe/MyoB4T4bjLjUdAXE
+ 5ddxFLM8xptXHC0ulQtAY2m6YdAI9HxlZ0ie7DxcX4gmH6lvYi3F+YJtjv8GB1iVjrKq4A
+ aBWkNB4SfCzhfonIEBap3BuXS3zsDwfs0jvAUrDy+rMeObxYYDie0w3v8iGZW0BnYz9VxD
+ rmYvIvyaL6q16HmVQTrg4UmRLSSJVKTKILjMId4RQU3WvQ7De8Kn2/8Ucp947TjXrR9bmK
+ lDbw3An+2Gcd4VH3zSusQn5fa4x/S7u8FkVBx1R7AcTNvnVoXtkBVSDoHGd1zmFfVzy21P
+ HjqEhI6RRCZ+jt7GPCgZHd37E+NtImLg8cRRs7gFrZi1jzGh92QjAyZZoMCayPquDJK6QI
+ jzje3C4eZUtrIVrJGmAwFyNqo8af9/AJwbiunVsb0xwi2r4it6+fHrNd+OA1y6PCG/2m19
+ KxCe18ZYBYQS43Col1w1f8e21WTHHj+rsJ8s3Jlf7p9DosOEhaK0tzCNJRrekUPXqrIEqL
+ n5G+1fsCXnuBE4FPDH1qqCFLpFz80zzcI+zuY4RSghguI0gerkIV1lvQ0nYkRu2If8euhy
+ Z0wVhCp1yKPMg+Jd8EbCIeWOufr2bM0FEZjf7RJDU/rEogkP7L0aP3gM8RmXB/qdv0ubTR
+ EUwxaFklqTzoaEZjegLzzI7BkcuypHugYuRpY8OsH/GymPcDwdH+ktLzv0VwQ5bhN/kK46
+ by2HAZKfVW/kajCt52bbY61kUahlMLVr8g3WUKUh6mvl3NmrCR+6SA2DItRb9eQ3kMDs5X
+ KHaXE9w/nhN3M2+RzxHP2Str0PHIdfBMmhgCbs328+9Vw3pLSaC8Zt35o=
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Abhinaba,
 
-Critical: 0 · High: 0 · Medium: 1 (5) · Low: 0 (1)
+I tested this together with patch 1 on the Samsung Galaxy Tab S9 (SM8550), with
+an OPP table for its ICE. The ICE clock was at 19.2 MHz before. Reading from
+the UFS went from 300 MB/s to 1.5 GB/s.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Tested-by: Nizat Mikayilli <nacht@dxdmail.cc> # Samsung Galaxy Tab S9
 
-New issues:
-- [Medium] At this commit, the pd692x0_fw_unavailable() check added to
-  pd692x0_pi_get_pw_limit() does not exclude a firmware update that…
+I'll send the table for the SM8550 when the series is merged.
 
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  pd692x0_fw_prepare() sets priv->fw_state = PD692X0_FW_PREPARE and then…
-- [Medium] This problem wasn't introduced by this patch, but
-  pd692x0_setup_pi_matrix() calls pd692x0_save_user_byte()…
-- [Medium] This problem wasn't introduced by this patch, but
-  pd692x0_fw_prepare() unconditionally clears priv->cancel_request.
-- [Medium] This problem wasn't introduced by this patch, but the err_out
-  path of pd692x0_fw_prepare() ignores the return value of…
-- [Medium] This problem wasn't introduced by this patch, but
-  pd692x0_recv_msg() ends with 'return pd692x0_reset(priv)' after all…
-- [Low] This problem wasn't introduced by this patch, but
-  microamps_show() in drivers/regulator/core.c passes the result of…
-
---
-
-net: pse-pd: pd692x0: check the firmware state in get_pw_limit
-
-This commit adds a pd692x0_fw_unavailable() check to
-pd692x0_pi_get_pw_limit(), so that reading the PI regulator's current limit
-during a firmware update no longer sends a command to the controller. The
-commit message notes that the check still races with the start of an update,
-and that a separate commit fixes that.
-
-> diff --git a/drivers/net/pse-pd/pd692x0.c b/drivers/net/pse-pd/pd692x0.c
-> index 665c1aaea9815..f405511efd3a9 100644
-> --- a/drivers/net/pse-pd/pd692x0.c
-> +++ b/drivers/net/pse-pd/pd692x0.c
-> @@ -1355,6 +1355,10 @@ static int pd692x0_pi_get_pw_limit(struct pse_controller_dev *pcdev,
->  	struct pd692x0_msg msg, buf = {0};
->  	int ret;
->  
-> +	ret = pd692x0_fw_unavailable(priv);
-> +	if (ret)
-> +		return ret;
-> +
-
-[Severity: Medium]
-Can a firmware update still start right after this check in
-pd692x0_pi_get_pw_limit() passes?
-
-pse_pi_get_current_limit() calls this op with pcdev->lock held, but at this
-commit pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c changes the state
-and sends the download command without that lock:
-
-CPU0
-pse_pi_get_current_limit()
-  mutex_lock(&pcdev->lock)
-  pd692x0_pi_get_pw_limit()
-    pd692x0_fw_unavailable()      sees PD692X0_FW_OK
-
-CPU1
-fw_upload_main()
-  pd692x0_fw_prepare()
-    priv->fw_state = PD692X0_FW_PREPARE;
-    pd692x0_sendrecv_msg()        sends PD692X0_MSG_DOWNLOAD_CMD
-
-CPU0
-    pd692x0_sendrecv_msg()        sends PD692X0_MSG_GET_PORT_PARAM
-
-The re-sends and the reset in pd692x0_recv_msg() do not recheck fw_state, so
-they can also reach the controller while it enters programming mode.
-
-The commit message mentions this race. It is resolved later in the series by
-"net: pse-pd: pd692x0: set the firmware state under the PSE lock", together
-with "net: pse-pd: hold the PSE lock when a PHY gets a PI".
-
-[Severity: Medium]
-This is a pre-existing issue, but can fw_state get stuck at
-PD692X0_FW_PREPARE when pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c
-fails early?
-
-Two error paths return directly instead of going through err_out, so
-last_fw_state is never restored:
-
-	priv->fw_state = PD692X0_FW_PREPARE;
-	...
-			ret = i2c_master_send(client, c, 1);
-			if (ret < 0)
-				return FW_UPLOAD_ERR_RW_ERROR;
-	...
-		ret = pd692x0_sendrecv_msg(priv, &msg, &buf);
-		if (ret < 0) {
-			...
-			return FW_UPLOAD_ERR_RW_ERROR;
-		}
-
-The first is a failed send of an "ENTR" byte, and the second is a failed
-PD692X0_MSG_DOWNLOAD_CMD exchange.
-
-fw_upload_main() skips ops->cleanup() when prepare fails. Every PI op gated
-by pd692x0_fw_unavailable(), now including pd692x0_pi_get_pw_limit(), would
-then return -EBUSY although no update is running.
-
-A previous PD692X0_FW_BROKEN state is lost as well, so a retry would send the
-download command instead of "ENTR".
-
-This is resolved later in the series by "net: pse-pd: pd692x0: restore the
-firmware state when prepare fails".
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but should the err_out path of
-pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c look at the result of
-pd692x0_fw_reset()?
-
-err_out:
-	pd692x0_fw_reset(priv->client);
-	priv->fw_state = last_fw_state;
-	return ret;
-
-pd692x0_fw_reset() can fail through an I2C error, the 10 second timeout, a
-controller error or a status saying the firmware is not operational.
-
-In those cases fw_state can go back to PD692X0_FW_OK while the controller is
-still in programming mode. pd692x0_fw_unavailable() then lets normal protocol
-messages through, and the next upload uses the download command instead of
-"ENTR".
-
-[Severity: Medium]
-This is a pre-existing issue, but can pd692x0_fw_prepare() in
-drivers/net/pse-pd/pd692x0.c discard a cancel request that userspace saw
-succeed?
-
-pd692x0_fw_prepare() clears the flag unconditionally:
-
-	priv->cancel_request = false;
-	last_fw_state = priv->fw_state;
-
-cancel_store() in drivers/base/firmware_loader/sysfs_upload.c accepts a cancel
-whenever progress is not FW_UPLOAD_PROG_IDLE. That includes the window after
-fw_upload_start() has queued the work and before prepare runs:
-
-fw_upload_start()
-  queues the upload work
-
-cancel_store()
-  pd692x0_fw_cancel()
-    priv->cancel_request = true;
-
-fw_upload_main()
-  pd692x0_fw_prepare()
-    priv->cancel_request = false;
-
-The update would then go on to erase and program the controller flash. The
-flag is also written and read from these contexts with no common lock.
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but what happens in
-pd692x0_setup_pi_matrix() in drivers/net/pse-pd/pd692x0.c when the driver
-probes with fw_state set to PD692X0_FW_BROKEN or PD692X0_FW_NEED_UPDATE and
-cfg_saved is false?
-
-pd692x0_hw_conf_init() returns 0 without programming anything in those states:
-
-	if (priv->fw_state != PD692X0_FW_OK &&
-	    priv->fw_state != PD692X0_FW_COMPLETE)
-		return 0;
-
-pd692x0_setup_pi_matrix() then saves the user byte regardless:
-
-		ret = pd692x0_hw_conf_init(priv);
-		if (ret)
-			goto err_of_managers;
-
-		ret = pd692x0_save_user_byte(priv);
-		if (ret)
-			goto err_of_managers;
-
-If the controller accepts PD692X0_MSG_SET_USER_BYTE, is a configuration that
-was never written now marked as saved?
-
-If the controller does not answer, which seems possible with broken firmware,
-the error propagates through devm_pse_controller_register().
-pd692x0_i2c_probe() then returns before firmware_upload_register(), so the
-interface needed to recover the firmware is never registered.
-
-[Severity: Low]
-This is a pre-existing issue, but do the -EBUSY and -EOPNOTSUPP values
-returned here reach userspace as a successful sysfs read?
-
-pse_pi_get_current_limit() passes negative values through unchanged, and
-microamps_show() in drivers/regulator/core.c prints whatever it gets:
-
-	return sprintf(buf, "%d\n", _regulator_get_current_limit(rdev));
-
-Reading /sys/class/regulator/.../microamps while fw_state is not
-PD692X0_FW_OK would then return "-16" or "-95" as text. The ABI document
-describes this attribute as a current limit in microamps.
-
-The sibling microvolts_show() returns negative values as errors:
-
-	if (uV < 0)
-		return uV;
-
-Could microamps_show() do the same?
-
->  	msg = pd692x0_msg_template_list[PD692X0_MSG_GET_PORT_PARAM];
->  	msg.sub[2] = id;
->  	ret = pd692x0_sendrecv_msg(priv, &msg, &buf);
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can pd692x0_sendrecv_msg() in
-drivers/net/pse-pd/pd692x0.c return 0 here when the controller never answered
-the request?
-
-After all retries fail, pd692x0_recv_msg() ends with:
-
-	return pd692x0_reset(priv);
-
-A successful reset is therefore reported as a successful reply, with buf still
-zeroed. pd692x0_sendrecv_msg() then only compares the echo bytes:
-
-	if (msg->echo != buf->echo) {
-
-Each re-send takes a new echo value, and 0 is a valid one. If the third and
-last transmission carries echo 0, the comparison passes and the lost request
-is treated as answered.
-
-pd692x0_pi_get_pw_limit() would then pass data[0] = 0 to
-pd692x0_pi_get_pw_from_table(), which matches the class 8 entry and returns
-90000 mW.
-
-In the same situation pd692x0_pi_enable() and pd692x0_pi_disable() would
-record an admin state the controller never acknowledged.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226122442.3990221-1-github%40szelinsky.de
+Best regards,
+Nizat
