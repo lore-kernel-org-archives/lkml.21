@@ -1,96 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798553610;
-	b=o5fhRBaqkguiCnClaoaLZ1l1BdEw9U/aqEVZDXgqLNiSkbZj2pCDnPEer1dqnT3QwqGs
-	 6Z2AhccyzEdqwgxA6Xkul4igZQdYaPBv7b4msTmbHbVsvolwQPV69pJkBS3gzDmoq9ndy
-	 2FEnhFrn3OBw1ZOs2oglgpmFWMCUCyFbHkw7WkwSLGwjOGLB0S/FbMNQiLsYmCY9GLYQ0
-	 KS46J4PtHAzSuQ7dSo8sY9EfuSLRGqVV3akU3bjB//0Uh+2eowuFe6rT0lkYRvxbjoaTY
-	 H9xy3lzl8km8OWjmzEYsIuQ1vUvCJHyg1B1Woaz9LBtsd7F6huBsf/ZsJsFZ8VUm9Zg==
+	t=1798553749;
+	b=tClq/fLck7lUYP9vdoKWZJUNv3LkNRFuRqHFQvkIp1rC2QUP7omh5K6sDj9Zfjy06L8k
+	 l8LeDGI3RjVvnh1Q6dgrd2zJOfWygJ/OdG88nf+fXHWOXMfe7cxjT4zX1ewkRP7w85p5e
+	 UnRF06/+SLBC11B0assJfX8sc+kcDlueZaMnRNhcRi2WMLx65VAefUln9D26sjyg6M/9u
+	 uDsCmdzB2JOKoUGfwMUtWBWmy5geU5eJUbOIqkirX1l+s2QHLjx74xgJFj4jtLBEWRbRC
+	 S6dbL/6D5+e3SmqCzvAv0z3zHpWfswRTKUE3xRqUFQvkn8t2pLOAIAptZk8rVRge5pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798553749;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7LmCQPyH5CBOeBIZ2TVPoZYwe1jNDxXLOEO1hOMZIBE=;
-	b=dQDpJWducZnLuRC+xGxSQjIio+vQmVTnl09f5JrtI2dAH+z4TSdeIE6CwP1+DlL292UV
-	 oz5UXOyP8+E1DGViK0sjS+G/QWKLTiAZeAgKnK7EJH0jX5B8IyIcR8oD8L1LIxvcDZF2U
-	 omYMBciAtF19c+IB2Er5HmW+5JU4ebyzoadIJpbMwcy4dlo8pjzASfPRYMCjyrQo93ki1
-	 rJaO12JvYV+kpk/VPPOQ81hx3ov3+FJtOWWfBWscC8TN7SPJEAtUvqoEbVzLHLMDpPOwv
-	 pb3ORFqu81E31TnUx0jLJrZF2MLHOTMSIRye9zVHnfpNh6aYgy1OC1zJfZ68VMlEHNQ==
+	bh=zg62xBa8nFc7Unb1hRSTYQRqCibYa2ePQcPG4apCzcg=;
+	b=Ypgf8zMWC+CzxpJnGEc5V1VjLD5uHQyl+w4a9Iu9Au2TAEqLwrhG8TqRTsIWxotHkWd9
+	 Cca1N39o4d2EW/YhqPujG2qv7h8rr+ATTHvssh0pLG+6N8rCtOmROv9S+6+8PsDoKA+9z
+	 XEoKpmZZqDnUTY/nb4UWMcZneAjGEXHLoEXpiDYIqbu9XHdweC421/1OmNIMPHZr1RSO/
+	 NzeCWkXihqqSvLck95WKIW3pErzq3jkwMOKe25hDO6RMN6jlOGBiRCVjyQITs+ZnGA0bC
+	 J/bTvIIcM602yOBYDZJsmhGTBLNlExKq9an9CdgBWjR7CmWbfYxMypDJVsX7IKNrJmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XahYlJXF;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EzRzPJWg;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E82D7606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:13:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E82D7606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5CC2606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:15:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5CC2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XahYlJXF
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38adbe81e8dso7631559eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:13:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EzRzPJWg
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce4b5e2cbadso7548a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:15:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798553609; x=1799158409; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798553748; x=1799158548; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7LmCQPyH5CBOeBIZ2TVPoZYwe1jNDxXLOEO1hOMZIBE=;
-        b=XahYlJXFcZbTRBu39PJQNKV9KMOMtDG883Y9YOXYLi+rfg3FdvDnPT3WPYjIFWY2l9
-         j5cWr53GttEmLaNJs6NVkx0pdMf8Kji7wFrlXHUxz1y9vzRqV1xeyzexRS048njvByt1
-         9CGms5l8eDq79aAQqXNQ809YTIYmv4O0ZdPZqpnvBLhIS6J1W8TKeY/dDzwf49S5NEZY
-         AR+096pKOTkeA+hgDOhBUcp/Q+bNpr7XP8tyDdfvJVzq6z7xIpmLvWah36StMqkmSSFk
-         x0aM5ZLI/VS21PAJmRkd9DjibiHuLL2p+iGgSdYhwxaCYmDzeFsluI4jEBp5ctG993d8
-         3kZQ==
+        bh=zg62xBa8nFc7Unb1hRSTYQRqCibYa2ePQcPG4apCzcg=;
+        b=EzRzPJWgXPyE0bl3cLc/aBX+ASFxDUQx0gH6tKfJ+y/HZvYiRHRODbpQjoX9yvzSB9
+         jvaPrGYyPDfskCqCSIVdNUSFx3kBpg4aX6brlMBqIIt59oEd5+azIfsoki7H/wRTTo0x
+         Onmy+YdpJAxcLHUt/JDXaBXHCUzay9e8syg8d8/IkaAXePaCUURXSiYttPS9jTEjLPV/
+         UR1iLiXUFzkYao10oJJxRGDqvRP2BAOdutUE870oq/wTVVLmipQtkH0m5VOjR8AuDrFr
+         eznRBXM/fUMWTBxbyC9HFulyKRLThMcm2sjQvId+gwgENXHHEigloo6lJuyjUBLEzn08
+         n4hA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798553609; x=1799158409;
+        d=1e100.net; s=20260707; t=1798553748; x=1799158548;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7LmCQPyH5CBOeBIZ2TVPoZYwe1jNDxXLOEO1hOMZIBE=;
-        b=LEXIygGJuZoi1pZsq31oz12Zf/NYF7sw7UeYDW3ujUg5bUas/QriurDOMqAyLKKdfP
-         Uj7Tx1tf9iK7Dz0WLRO1LWgSJjFqGF6nWw3IpbJbZJ3EtXu/8y4CKgt9GYHQg7k0TefK
-         6GSKxiwwAKOuerMXushsQ4zTQRSyhsgSgeD195suNSNwtFJG6zN8tA/cEMXvcRJnh3aH
-         IynnhURLP0GZxirRr7Y/yM2GScgDkO0Aj4RDZ6LrSBrD601PDxf3B4dRfW1nzoK/gyav
-         nFSvP4JZ3IKdBXFeM9QYjOqGx7RzIqMMKwG+uo5fT3kA/BhySr1aYoGDe7SgJ7UN5UMc
-         reQw==
-X-Forwarded-Encrypted: i=1; AL+hErEp20EGvN8I6PVvgh78Lr7hqW9+0BCCT5LUCCrHSAYDMnxi0Ipn/qUUAHyb0C2ijZAg4z/P0KkYgg8c4ag=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEZ7DAf0RluGsTN5EZ79oC9TesZ5GUvMkFogFxArFVhKLb9nqK8
-	oBDFNQvd+gWKzeF1+/SOb7xC1rqCVR/ZgRs3k54mZWOUaZ+OAssRVx0u
-X-Gm-Gg: AZFdTZc5XXNguSkB945kvIBykU51U55N7aNii6OQaC2Ge5fIQyA9wEMkHTEgizEE1Zf
-	zrW5gfGRZ3GRnLRLzRz7NuNP0xiGmmhn+EKNWGmeKzZ+j3rGvyPu0Byj9i3ojhqs6xf5Pkg73Ko
-	eKEJBdqgabhUb1c3eftdbgulYfQhaCEnTKBz4chamUaMaGHyQCYsdKw6BXH6fmFQL6aix3vhLX0
-	D+/m1r48Wd5VxERQCiy9xjRKVbEgv0Xs7zQLjXBVjht3j8KOWurrTBVz+pY/nWK2Ykwli1MYgj4
-	hy4FYuD/fF0a1btNYhZ5nBAt5XakN8u1c1G1UwRN96CXcXa54h7g1BQNhlc2T2TXTiteUW2NwFI
-	Bt6QgGgoy6zV4Pi7/jBsjfXSV1HQFya5/tgKhrGwjpgFSSGHvUCNrr86R+PX0RSoyUFcDfL5Vfn
-	/EvzLkryfal/Z3fPzFVjNrSFJHfuGh6zH8J5C/V4dalV9BFThq4NC0IgpmxEOcD8sgkurGPR8LH
-	MMcNjg2cMmUUs1NxahcDmvKvFYStFRk9tq7WKX2KZ2/8HudFQ5QMRXdhodk0ETehDp3kEAxU2kZ
-	ZVB5mXUzgIUpa12j+SJY9D7C//7znE57da+GKwwN+1US3MdiJB6OxvNkqC3FsryLdSlYpyF3JTW
-	ygWF9iIgPZFnzivAeJrnf+KZm236yiV3gz/M39cOlkOfJNwgXGQ==
-X-Received: by 2002:a05:7300:80d6:b0:389:cbf4:eb31 with SMTP id 5a478bee46e88-38b18345007mr32389647eec.8.1798553608887;
-        Tue, 29 Dec 2026 06:13:28 -0800 (PST)
-Received: from DESKTOP-2E8F1OB ([2804:1830:101:301:1c3a:2bad:37d6:2b21])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm49378467eec.7.2026.12.29.06.13.27
+        bh=zg62xBa8nFc7Unb1hRSTYQRqCibYa2ePQcPG4apCzcg=;
+        b=A8nhoVkMyvePQuKx/bKzwfoYPNclvn2GMYybVrunwTsF9pKzhDPpuIzuNcgYkgxtru
+         w6dWF45gdG5yE+/sTrZq+0L11xNC8tfJkat0NqheYMe+jjANqbjxLoriUs9kFPlN1ABG
+         avQ+OUAaynNQ7H7Gxx3ZdjWgPNUbwcXt+IZr+mbVEPzRb8ET8OUUJ92ccWuBgIH6vVWj
+         ml5xJYPkMOgwfG4mrBj19V1K4UOjpJn7z7kKTqpViDPxBj4eS3RCVib3BvdglsIGa/nn
+         fpES+yp9q5J9uyp8ImDU/V32saaP9Bu1dPR1hcxuxQqiQFTxNpMPLE98pCCrrp5dZti8
+         KRWA==
+X-Forwarded-Encrypted: i=1; AL+hErEVEeUTNZBsMvvemczrU/jAczFP3sduTxn5zcFh4AeQG2dS4Q1MEvZp2iNCyf5vpLcHhEF5qehWhGV1cIQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHe80358gAVFTj3Osqw7O3+0i4sw+ipvmpExCaECZdvLwuCqAAy
+	ahXoKmrGRPq2coyAJ4XdStLZJu+sIrBrUeZx6gdH7cQ3k49ANIab5sjF
+X-Gm-Gg: AZFdTZdMIxE7YvTXXBzJNbEoe3c+88ppwYh/TdNUk/ii8hRZEsoV7t7/Am9EIlxmRn9
+	/lo6L/Rft+Z3mjlEvs40oj5jbHlzVyaWK77OOQcNlc0gukmFTISbiPgOru1t3ZVv6KTdIDot/Bb
+	WwI5Mfez+hGF9RSuZekElCr7y7KP3+HapfDA9Wk6fGGT0qtUFN77QHIAfDeQtIlrZ0xvgZFpK+Q
+	MpvOyW8mKFa9yjcqrPSkXnMMvNTOTnztIBHf+NRLwawAsK7bJHNZaMKMuMbJOs/vzb49AFvjlBJ
+	Twyw1YeHgzjzL0LWvV9ZeFrS5kq/gEG0c8j6xieFf50cORWd1RPDSrNkczJK+0CsnUNwHf+askR
+	IXJTlxNklO/OPk/k3fwWMR5F/CQ+QMkNEy7acwaOsUDwpVaTttrchI9T50Z1/BHunIPJn6JEHyg
+	YPdk1OV6xBddbF5GzAMMlfDFBtkRDq0/rs5mIpYn/db5ftmD5jptJ4SfVpNoaRm2Y+cvhoFcYRq
+	eQb8uA638z2sl8Lk0SldHn3bsRnjd4ohjbbYXCy3pl43xi0BcrDCcuwIP3hLX12JWbTmquCYTgt
+	cnHHFfC3uWscpMfirFP+7q6c/GWp2G5pp6FEN06kz7Mm6k94IJUENRkY6FP/EmV8LsbULCoyCqf
+	JyYlzAszmqWVIXT6TYRbV7w0YP67SpSWLfykamvhxej2g1uKw1IOziCR82rgL+dIkRffnPpCJlt
+	Lg2I+bv2oSUP7fRdj0rKvd7lPDWJGD0VxeNCU=
+X-Received: by 2002:a17:90b:4cc4:b0:3b9:bdb5:8984 with SMTP id 98e67ed59e1d1-3bbbb7bd731mr15384626a91.31.1798553747719;
+        Tue, 29 Dec 2026 06:15:47 -0800 (PST)
+Received: from spider.bream-herring.ts.net ([103.6.151.236])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626cba8sm23147219b3a.35.2026.12.29.06.15.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:13:28 -0800 (PST)
-From: Davy Felipe <davyfelipe34@gmail.com>
-To: Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Yangtao Li <frank.li@vivo.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] hfs: release allocated blocks when writing the cached extent fails
-Date: Tue, 29 Dec 2026 11:12:45 -0300
-Message-ID: <20261229141307.781-1-davyfelipe34@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20261229135901.763-1-davyfelipe34@gmail.com>
-References: <20261229135901.763-1-davyfelipe34@gmail.com>
+        Tue, 29 Dec 2026 06:15:47 -0800 (PST)
+From: Matthias Goergens <matthias.goergens@gmail.com>
+To: baohua@kernel.org,
+	riel@surriel.com
+Cc: akpm@linux-foundation.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	david@kernel.org,
+	ljs@kernel.org,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	harry@kernel.org,
+	lance.yang@linux.dev,
+	hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	kasong@tencent.com,
+	axelrasmussen@google.com,
+	baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,
+	minchan@kernel.org,
+	oleksandr@natalenko.name,
+	bgeffon@google.com,
+	steven@liquorix.net,
+	suleiman@google.com,
+	yuzhao@google.com
+Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before giving up on reclaim
+Date: Tue, 29 Dec 2026 22:15:39 +0800
+Message-ID: <20261229141539.721826-1-matthias.goergens@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261229114348.262919-1-matthias.goergens@gmail.com>
+References: <20261227122107.169580-1-matthias.goergens@gmail.com> <20261227122107.169580-2-matthias.goergens@gmail.com> <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com> <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com> <cd126f77379fc97ee1c340c1cc40181202505e89.camel@surriel.com> <CAGsJ_4yRBfKiiRc=pXswLukDi2yqteCks6cB+yMije=ANFtk_g@mail.gmail.com> <2b677de36830a90ad41bd9b105f9c38c0703d939.camel@surriel.com> <CAGsJ_4xHMBc1MWgCu9_zNB-Fxsu09bGsJm9Xc4AGxyv=hiOfqQ@mail.gmail.com> <20261229114348.262919-1-matthias.goergens@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,13 +121,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Slava,
+Hi Barry, hi Rik,
 
-I did not add Cc: stable to this patch. Commit f278d04be3ac is being
-considered for stable (AUTOSEL), so I think this fix should go there
-too. Could you add the tag when applying it, or should I send a v2?
+On Tue, 29 Dec 2026, Matthias Goergens wrote:
+> - I'm setting up Android in a VM, but I have no numbers from it yet.
 
-Thanks,
-Davy=0D
+Here they are. It's a virtual Android phone (Cuttlefish, x86-64, 2 GB of RAM)
+switching between 12 apps, in 10 shuffled blocks per LRU with about 8400 app
+launches in total. The kernel is android-mainline at 2b61eb911346, which is 7.3
+plus part of the 7.4 merge window, with my patches adapted to it. I made it
+report 7.2, because Android 17's netbpfload only accepts kernels before 7.3,
+and turned off PROVE_LOCKING, which would distort the timings.
+
+Share of direct reclaims that got to each priority, and how often patch 1
+waited:
+
+                         direct     prio 2  prio 1  prio 0   waits
+                         reclaims
+  classic LRU
+    without patch 1        17340     1.4%    1.3%    1.1%       -
+    waiting at 0           17176     0.9%    0.7%    0.6%    2690
+    waiting from 2         19149     0.7%    0.6%    0.6%       0
+  MGLRU
+    without patch 1        30305     0.04%   0%      0%         -
+    waiting at 0           32038     0.04%   0.01%   0%         0
+    waiting from 2         29601     0.05%   0.01%   0%         0
+
+So Barry is right that the classic LRU gets there on Android, too. MGLRU
+hardly ever does. kswapd got to priority 2 in 4-5% of its rounds, and never to
+priority 0.
+
+With waiting only at priority 0, the median launch time was 1.00 times the one
+without patch 1 (95% confidence interval 0.93-1.09) with the classic LRU, and
+0.97 times (0.90-1.03) with MGLRU. All but 2 of the 2690 waits were in a single
+block, and each took less than 1 ms.
+
+Negative results:
+
+- With waiting from priority 2, launches looked slower: 1.12 (0.98-1.35) with
+  the classic LRU and 1.17 (1.02-1.47) with MGLRU. The patch never waited in
+  those runs, so it can't be the reason. I suspect other load on the host.
+- This had no vendor kernel, no real flash and no heavy apps.
+
+I also have to correct two counts in my last mail. The ones for Xiang Liu's
+fix were from halfway through the test. In the end, 0 of 400 guests panicked
+with the check, and 26 of 400 without.
+
+His patch doesn't stop all of these panics, though. In newer, shorter runs, 2
+of 100 guests panicked with it, and 2 of 100 without. The two with it came later,
+after 8 and 12 s, and almost all file pages were still mapped. I think that's
+the problem patch 1 is for, but with the i_mmap_rwsem: my test also maps and
+unmaps the file all the time. If the vCPU that holds the lock gets preempted,
+reclaim finds it contended for every mapped page of that file.
+
+I could reproduce it in emulated guests with Xiang's check, 256 MB of RAM and
+one reader, by letting munmap() sleep for 60 s with the lock held. Without
+patch 1, 8 of 8 panicked, again with almost all file pages mapped. With patch 1
+waiting at priority 0, 0 of 8 did. A sleep of 5 s wasn't enough in 2 of 2 runs,
+but emulation is much slower than KVM. With four readers, as in the KVM guests,
+10, 30 and 60 s weren't enough in one run each, and 240 s was. I haven't shown
+that this is what happened in the two KVM guests: in 48 more one-minute runs
+each with and without patch 1, none panicked.
+
+Matthias
