@@ -1,49 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507208;
-	b=CK+P10q1rhZoxw/kfnm8hP8XHLkqcJcji0pGBvJ5pK+PbekyVA58go6J51amF0lo0gCn
-	 Mlv4l0qCY/Po+X6U+g1V1M0EcB/rBnPyEdfYOQtgDezvq+lRoE6utJh+uB+AO9fg2EO6/
-	 5a7MDPeHG8JgC98Tu0+FkNov5CnvIZpvA5lrItVlia35lyuRqspvG+u/9WEPfeYr7SIrE
-	 6ti9BHhaoBFPbBQ31zHP/mhQbizGK1bn1Zc1WKA8cLX1C7OiESGg/YsjeBNF+wmgIG8ng
-	 eONq0qm1g4IXWVJHqpL4lkQxe9T8EDzGrgcFlJ8t0LpdTHEF/Nn8a33r6rnU8+XXcwA==
+	t=1798507359;
+	b=LhJ6lI09/LjyaTfUz9TobFc0BSHEaMBjEC2npUR/wGClf1OeprRPbZBhIyjiWqNTzDnS
+	 K7H2FU4DUq61jGYP4s5NZ2scBEnVXCdnt1iGj9BO78fEO4rSawTmSfm3Njxc8c/Wt7W6p
+	 Vy2YwM0iBGfiqnzGvovhzcCyNLLOQQfBWlRU2CyrXyVT8W8gFv8Av7ApN4Irv2XfxE1dH
+	 eYrG54f1G8l1dQT1YPxrlF4fMMERmgPiCIDxPE8dq7BDDgdVCIEVDRWgok/SlFp3GLuuT
+	 APRr/mQOn+9kzUQay2MLhPjJDCNIaNQjjiQ/ein5wPluficzsWrOKGrfKQ7rRr0Iewg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507208;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=JmatoMWaJ6LYAdyJWuhzTMQqgir7AgFSRG/vayLRQMY=;
-	b=aV0R30g+7ndR/ttynwIND/OQBRYI1eJrk1S0JIMl3+/3+ciWc5q6OlrCoAmXFbXaKD4A
-	 C8vfrMYvnwvFdtkfnAYhrmZkOO3lyqgcTT8PUN/C1MCpPzAOsRpVM23I5NPS6hm7dDllJ
-	 +q5qpGuBYy5QLUuLcwcEg4ztKmIxCx2aHy/JNI8WZmro92Rvw13BHS6bFjMVqyyb2yN59
-	 jGZvetzi4fN7TJN2BuTjteFKZ7mSrkSV+alFE054vBJ/8ynWZd1I35GDimobTtqVjDqId
-	 aLNX3eTYfvrH/zoiYwXZYjioCPJcslUksm7llJlMxoH2nRw9mxl7d8jBZzGT1nq8uBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507359;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=JejUDtqjhzR4jD7EikXphgBFHJ+3cVVO9cBuai+Ycy8=;
+	b=BDftvzQRDv9ErS0dNbSTv90/MPYprg8lY75UzPwX7J+NcXWhdKwRoezPYyXBdIxrGsgt
+	 pzaqsHg2LMFuzw9GOU4v+n7moazS5oCTprzrVdNqs4PTnGGhO5C7Hd3ArMm7ZM11UwExj
+	 siubi0rDTwrxdHy4xI+wYHQ9lVKsbGpv4dn1wH+6YDQzSzXXZm046Go0BKSof0Tvjn3n2
+	 UR7kW65gmhDrNR2Enyh+OY2J20ndnz6WtRcWMLYTWxY+mzdVB8u7doCii/6u7Vd66nn2W
+	 KhKK3GbKvONlYhk1K4ccFH8DLhbIMyez/8/RSs/GQYGWNFU3XQ2B/dQurKq+kQhymZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDK3UZkt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KM1LySAY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A2D6606A335;
-	Tue, 29 Dec 2026 01:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D4A8606A31F;
+	Tue, 29 Dec 2026 01:22:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDK3UZkt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 090111F000D9;
-	Tue, 29 Dec 2026 01:20:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KM1LySAY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AB891F000D9;
+	Tue, 29 Dec 2026 01:22:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507208;
-	bh=JmatoMWaJ6LYAdyJWuhzTMQqgir7AgFSRG/vayLRQMY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=NDK3UZktcrtvYutbnK2pPRYucZmfYafzgrJSh57Zvy9bPl0KLWcxaDy9DEbhjwT1a
-	 3EZ23xEmnmGYGDp2VAPzo+C0osAMRheMJTeLOIj0hJEIpoeG5kWyu2Rp2J5ZReHWSW
-	 +VjxjZ+Q5LWRgzjcPudE/pDfknC+xDJ7vys6IlB90rIeVTCN48oH5R2h5TEHL8XAuW
-	 nu9tlA0BDCCrE573I7JJcA5mzxd2Fcts/pN21OdBbBdmph6MrLk3SyFtk9wkbjRvE2
-	 7rR5F2Mp6pfNk7C76ACw2HDtUKfNi91UU5545W/2czRh9igj/WsScQuEimOTSA5Bbm
-	 ZQbT2Moz1qd9w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3DA7393106A;
-	Tue, 29 Dec 2026 01:20:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798507359;
+	bh=JejUDtqjhzR4jD7EikXphgBFHJ+3cVVO9cBuai+Ycy8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KM1LySAYGCU5Mqd3PfTsJ5+Od1q9lrNdllEz91QH2hjBvRg4Tw3ba86uVC0CGPmxV
+	 dmzbfrAXkf8zq663kdQAVJ+utUlZlzk+qy7ZocmSUsMrmbnYtU3F8AFlPrpIlon0aN
+	 Va8g7rVUkYc8d0bcWBd+U5A3EsJfApSbkEHZlY6lfrwq5fk37TNKzS8oaLlyBNt02b
+	 wp+OjbZgg+6HycRUgDC5eHrKO77ZUUHT9UP+lBMm7Pxbame2Bi9FvVz4k5GveKpXTG
+	 CXt9HHM2ULsE4YhSwcELFqGOoudD3s9DjZ6JEJ9+gqaBV1/nHNd4XdeYEY3t5CXc/k
+	 IwggzXIXvXJWA==
+Message-ID: <sashiko-outbox-291031@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH bpf 1/2] bpf: Leave the RCU section of a test run after
+ a jiffy
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?SmlueXVhbiAoTHVrZSkgTHU=?= <t@luke.archi>, bpf@vger.kernel.org
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261229011511.24743-2-t@luke.archi>
+References: <20261229011511.24743-1-t@luke.archi>
+ <20261229011511.24743-2-t@luke.archi>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,45 +61,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net/sched: act_gate: check octet limit before
- updating
- counter
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179850720654.2099459.15672602729187016926.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 01:20:06 +0000
-References: <20261218130844.619751-1-jbt24@mails.tsinghua.edu.cn>
-In-Reply-To: <20261218130844.619751-1-jbt24@mails.tsinghua.edu.cn>
-To: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- Po.Liu@nxp.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+Date: Tue, 29 Dec 2026 01:22:38 +0000
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] bpf: multi-line comment style violation in
+  bpf_test_timer_continue()
+--
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+commit 5a008bf949f8e3a379bd7f23a0770bc596eab5d7
+Author: Jinyuan (Luke) Lu <t@luke.archi>
 
-On Fri, 18 Dec 2026 21:08:44 +0800 you wrote:
-> When s32 current_max_octets >= 0, tcf_gate_act() adds qdisc_pkt_len(skb)
-> (unsigned int) to u32 current_entry_octets before checking the limit
-> without rolling it back on overlimit drops, allowing current_entry_octets
-> to overflow u32. Within a single open interval, continued overlimit drops
-> can wrap it modulo 2^32 back into [0, current_max_octets], allowing the
-> wrapping packet (and, when current_max_octets > 0, subsequent packets) to
-> bypass the limit.
-> 
-> [...]
+bpf: Leave the RCU section of a test run after a jiffy
 
-Here is the summary with links:
-  - [net] net/sched: act_gate: check octet limit before updating counter
-    https://git.kernel.org/netdev/net/c/d31d8d23c352
+This commit records jiffies when entering the RCU read section in
+bpf_test_timer_enter() and leaves the section in bpf_test_timer_continue()
+when jiffies has advanced, in addition to checking need_resched().
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> diff --git a/net/bpf/test_run.c b/net/bpf/test_run.c
+> index 8b8c4e9ded9dd..12952ae959f16 100644
+> --- a/net/bpf/test_run.c
+> +++ b/net/bpf/test_run.c
 
+[ ... ]
 
+> @@ -67,8 +69,11 @@ static bool bpf_test_timer_continue(struct bpf_test_ti=
+mer *t, int iterations,
+>  		goto reset;
+>  	}
+> =20
+> -	if (need_resched()) {
+> -		/* During iteration: we need to reschedule between runs. */
+> +	/* Preemption can clear need_resched() before this check, while the
+> +	 * RCU read section stays open. So also leave it when jiffies advances.
+> +	 */
+
+[Severity: Low]
+BPF code uses the standard kernel multi-line comment style with the opening
+/* on its own line and the comment text starting on the next line.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229011511.2474=
+3-1-t@luke.archi?part=3D1
