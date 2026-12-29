@@ -1,88 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798588286;
-	b=EZSCk4xUj/h0z620LzftPy3JfMEamkAu+lPR/r0C7DEbIHXm8Ss+JifjYW0vN8reWbq4
-	 wAQuEJ5hzv7tE1sW8OZwuC1q61xAPlkCe4BO/B2PvE50uj9GJJTNDKZXaYGy8FFmpwCTO
-	 BI86DMfy+T0XvzNv2UWxhonNDVuEZ0i7k7xutIZ1C4tCYf53FttRtsqq82xiTwx5NfZn7
-	 8ndWT+n6B8/ZnkauNJlyirNDGredvmbUs2Lk8NbSbfv59kB0IuQKekEuwJPyBEsguBTtW
-	 b6PmEyDcn66jIaSi7DpBrljAbDh8CtPrFJw3ZojcSZdKKXmjxWj/F7CSQPCGC9A3Q2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798588286;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JiAuEXbpA8f3bMYEPPYwJfKy5HUByl6lXAKuMPZ8X7Y=;
-	b=186NtcHiYkck18C1+5b9PaREwSk1vA2GBM5Y2I5jh8TmWr7bSD39uWJUECmKjtiMCEHx
-	 4GmmgXX3868ve/jpezy21OFLPxeFRs5dXt30yvfxAZDB4SgCj+MMNagYyX6BC8VFiw/ut
-	 Eztg/MIk5fqQ8hTEFZuz6PDFeWT4vn6VFNz8Gpw/NqbKypJgQ6JreKDeE2mrF7L7XaUC6
-	 fi/Va3b7FzFhkC8xBNbqfNrj7u/JfsPnGxYjaT0IBesu9xbL6Wrr8ZlZ5NMItCwBajniE
-	 NuYVfZje8nJRNkY5X8jOgkj8kh1yL0m97Gzq1Jo7iRBZAjP9yUNp3bhOJ6ZCaUnBDug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=H+NKOUH9;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798588406;
+	b=3r3oS/fpuMKhheyK58GmG+CcNC14QRyDhepvjRBGFsIFF2+l1ohQ++/oMYya4yXeJbtx
+	 x1DLb9BoSjeuYYcy1gghq7nGXJgj3cpf3+IrzQ9pixqcB8iGQlDYIQUZS28jxJAvhT77O
+	 DNTAX1BdtuE377pS8kJ1SXLQCLdaUkjJk+A91rA99KzQbOwJNCBj5msAvENPZKya90Pfs
+	 aIzEkV5Q8hf3ZYEpmU54UfHxLfqA48Xu/7w1rfBpE6bY8JoeZ9JEX4Ot2/ziLRjGzms0v
+	 JbntRjYwLTlir/iLGrDHtzXk6TokmAPSrgPdEb0fud5yRaGNblmJHGseFko3pNjkQ5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798588406;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=WIFiQuCZVVM0MHhfY9+l1rpobKOFQIkSs6VEAr4ZjqM=;
+	b=evY129WF+SMOFghs+l86veGYZT9xNq/vHhwP+Y1Le9EDt6Zp48kdg6WP4OlZIFYAkYML
+	 w3Q8q7QChfYdNXf8yHpJ3ShvninkI0RjpcooHlTYgV8QW9ifAolCDli0egK6eKH79PpXD
+	 oLev9O9pwD5/UIOnTKaonDnCuXzjNYtaUGl1LiUnW+B51AO3CKLqnh/PZGuEW4mZI/Prh
+	 KCZZxqOI2KUGDSvRbCnvyaAZcqhtopazXcSdbZmbk6gc3K7HTnZV2F6lpH7GH5tICpVZ2
+	 dwimIpk5YbXnJhitt86gmBAPvMdDcnHMtodc5WuZA/PAv/WXDs4DjEG51hdeZiqOrHA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uoQB4AEI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.41
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010041.outbound.protection.outlook.com [52.101.201.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21787606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 23:51:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21787606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89406606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 23:53:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89406606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=H+NKOUH9
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so60139455e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:51:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798588283; x=1799193083; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:references:cc:to:from:subject:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=JiAuEXbpA8f3bMYEPPYwJfKy5HUByl6lXAKuMPZ8X7Y=;
-        b=H+NKOUH9LMD7K3e++UTFurFEHZPgGs+2KKZRMc7qOtpblX532v3x7KEp8ZVckgkXkq
-         NXcie8+wcPkSwCygi3aZj2f7WzhKGqw11p7omRZsjX+XbItRpTS3JYpXBwKAx/i34c9I
-         AW5STXvJ0ht0kSb5eJqOKgiB6FFXrzP7ozi4iB10L74X/bbAo1qt8L5LKAWy2fzgx8Lb
-         RLljt60plncA03fTkOfAVdFcwpwGaCxInzhkQINe2h1vNYXvTfqRCdbWB9DMKkEzFUOJ
-         Gis8zlny7Y7i8u0FeL3UBbbHhAAsdUCBpdI4iEgbN4mXnpaujy1fL3dlQx+b2nsCIfRi
-         SkJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798588283; x=1799193083;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:references:cc:to:from:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JiAuEXbpA8f3bMYEPPYwJfKy5HUByl6lXAKuMPZ8X7Y=;
-        b=NAUVBtqOLw77IDsOHdsm6Wp0EaBR2zCdD5PXtX36huoZjhigLW32t7ZB77LMRNGq18
-         iG7yag9BTBk9NUzuvKmFmbo2JkRIdDsem1FN2NJSOfkrQ3cQuWFIpAQ6SUmo8tA/GWtP
-         be7+s5Jd+H/Qp+ZUb4T5hTZOkINe+YjuAmm3fE4bK8aOWcD4FXlhQgLT3excmwuvE35+
-         RADl89+DUPqWHi5J9o/CsOWLijVsxSxhBhD9xQ3Sh/mc1qyRfo9my9/feU/GpZfpqaGR
-         i702e5MqZEr68Un2QsB9T+v+J/Ej05HgsH7tblW6RNPUVJtBFVo7jkF2OL/Qvdl2dGGw
-         qmUQ==
-X-Forwarded-Encrypted: i=1; AL+hErF3sT5QLT3u3VZiBH1DVQ4JJuZpkS+AQraCYV72NgdqZDYRMFZzm07WE0syQlWZ6bTRYnvamC5z/jmv6xQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCNY1dutkzQT7XkOu+Cl1mmo4Xx/xjFQ8v+Ty6m9b32Q8pxWFs
-	usGdC7HLNCwr75KeBIJoD+DAN54BEXhRxR+EvdZWs6F5inS+KNiwSSb2m1iqc/j5Rzk=
-X-Gm-Gg: AZFdTZfGFFRRM6Qf6FObSi/EPqul2ME+Qd9u1WQhvgn5SI9vb0zZUItD8x3xkqTCnjO
-	S4/n9JmFm2Dj+WIV9NEWJ86mtHhZivjC96Fw+F3oJybL3/IBQ06wK4X9xYMp7PYNHTlMTBN5LpV
-	n2PHDBID5YCkoplw8BuUxFgZjpmkvvAbq0V7DZB43iDgG3zRhE1dAuT1NhysJcJf97neVThVcNo
-	Wv75fnXT/8KDUb2wu+OuOsW/A+8cSsVcGiZD7IgLCiN5m92utdfjfxpD6UABF+a8X6l7HfYsiMN
-	WD3ppO48Kwty5eYNKKBJTEr0yfWfwbG+Iyj91A61f9Ij86JYLb8F0UFCeRCVZbU6Y+laJO/I01i
-	+qRT4uaWthP6fCupt+WrZJtzgEGDIY5jLBKoqN2LOubVmvo1f32ND1avdswbqyJvcpMn8HlOdsj
-	ftAjs327YWhtXrWw4X6WbPdILYayFZlCuFjxHhgSJlIXjYi9jA75eLfeGlKWyfNq+XIk/h31ZEB
-	L40sKanDqwbgDgGOPRZL5cpPKBHIWFopGS8QFyY90I43Tq42k7s8/Ht4tU976+sxNTlOEfBDfhi
-	f3RPA8fAyGjUX5FTVjchPukRVI2vLF5BDZ1BO1e0E0s=
-X-Received: by 2002:a05:600c:4688:b0:4bd:b775:74f7 with SMTP id 5b1f17b1804b1-4bdcf8b94ecmr401658975e9.5.1798588283374;
-        Tue, 29 Dec 2026 15:51:23 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm29084859a91.1.2026.12.29.15.51.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 15:51:21 -0800 (PST)
-Message-ID: <c3b64e5a-4c46-457d-8451-82ba220e6cc8@suse.com>
-Date: Wed, 30 Dec 2026 10:21:15 +1030
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=uoQB4AEI
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vETXYqNLQTdtKYl2FmDbdityZK3ZMICcPYigDie0UpOKhDI/rHFCOUM8s9yuBYbvataoTbZg3zA2tu1cmaTqgjI+B2N53aWAC+Knn6xZr7SdU2Y86ojVIpNKHbMKij55FfJs/jfh/Vlq0hJkFRYVIeCEcajOTPPP1IKGYNI4exit/xopnrVl/MG9V9Z0BrpUUhjmyB+rMqRFp7ol3QOl07pdoOn5C9JYsHQHI/FMZ6i/HgRIjGUysPxAUQBcddrCJsb/CXN4LiS0AtAf/bpIFIKznEWKgmVWMlsQIUl/Ngm3l2+OzsGF8IhA61Ul+oiOB24wZe/YTm4fwwMoxPjNTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=WIFiQuCZVVM0MHhfY9+l1rpobKOFQIkSs6VEAr4ZjqM=;
+ b=CYoeqW09KNQU5a/kIl38/kZ9DFOCVDAVeK5a+/DJEGjEI13OQamfzzMWY1dJ9gwOE1ezyLKA5KCO3Fsb4vML6SFFU4JJSK29ZxC5jvTTIxqsgXKqfUiyIUCPprG6573QJIHXlx63E16s6DO98kMsO2RMVJm/T+snBKmNAs0ZA7bYcESszWqjK1MKiGlntluMcdZc/RwQCLt1ANjXF98tdqeHXtldw6hkpbc/ZG0hQ9y9sSQGYLzA5CmgawBDRt1fP8jJRmxWTroyKYj+kvQFOgyLQq7X6IB1kv5BNIg9BBXNAcLfMX8YDlOtwcsFik2BqySyPeGcfTc0vhQ5iF78yA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=WIFiQuCZVVM0MHhfY9+l1rpobKOFQIkSs6VEAr4ZjqM=;
+ b=uoQB4AEIApcJtFwJdCIfsJLXpoxyaXXaqB6Wkz3zPNfrilTY6ZWpM6hVV7HOAC3RCG8KkJDRDaCTlhJd7hsUMqqCOmGhbRM73kZJbmjd1JPwUgVEgh+FyZpQliPgYvaly1fpKOuRx3GL7id0rGmHV5OZTZpkmNfHwZbuIRGY5bMgHF73JMqGLMKyqYz/Bx9DDFdL6xv/VQzEZE9n1rSkj/UHy3t+Ljev487Z+/vVHB5rhupgyDpQKLzyOMBhL6LiPhmC9dXwYH4OkP4sGxPoiwcmmD9coLbGWDMGyTzmGn0SONlwJlLbkxt7fNZf+cphq+nPa5G18lL8rgbhYN/wqg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
+ by DS2PR12MB9567.namprd12.prod.outlook.com (2603:10b6:8:27c::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Tue, 29 Dec
+ 2026 23:53:19 +0000
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0779.007; Tue, 29 Dec 2026
+ 23:53:19 +0000
+Message-ID: <f7d72dfb-2f86-478e-9a34-b3c6c9c1a254@nvidia.com>
+Date: Tue, 29 Dec 2026 15:53:17 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] gpu: nova-core: wait for FSP to become idle before
+ sending a command
+To: Zhi Wang <zhiw@nvidia.com>, dakr@kernel.org, acourbot@nvidia.com
+Cc: airlied@gmail.com, simona@ffwll.ch, ojeda@kernel.org,
+ alex.gaynor@gmail.com, boqun.feng@gmail.com, gary@garyguo.net,
+ bjorn3_gh@protonmail.com, lossin@kernel.org, a.hindborg@kernel.org,
+ aliceryhl@google.com, tmgross@umich.edu, ecourtney@nvidia.com,
+ apopple@nvidia.com, nova-gpu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ zhiwang@kernel.org
+References: <20261229090952.3742729-1-zhiw@nvidia.com>
+Content-Language: en-US
+From: John Hubbard <jhubbard@nvidia.com>
+In-Reply-To: <20261229090952.3742729-1-zhiw@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR05CA0014.namprd05.prod.outlook.com
+ (2603:10b6:a03:33b::19) To SA1PR12MB5614.namprd12.prod.outlook.com
+ (2603:10b6:806:228::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,238 +102,191 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: accept a list of rescue options again
-From: Qu Wenruo <wqu@suse.com>
-To: Yifan Feng <evanfengff@gmail.com>, David Sterba <dsterba@suse.com>,
- Chris Mason <mason@kernel.org>
-Cc: Josef Bacik <josef@toxicpanda.com>, Christian Brauner
- <brauner@kernel.org>, Johannes Thumshirn <johannes.thumshirn@wdc.com>,
- linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org,
- Yifan Feng <yifan.feng@bytedance.com>
-References: <20261229215216.53298-1-evanfengff@gmail.com>
- <15dbb408-8304-4791-9a5c-5c323bc88b32@suse.com>
-Content-Language: en-US
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <15dbb408-8304-4791-9a5c-5c323bc88b32@suse.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|DS2PR12MB9567:EE_
+X-MS-Office365-Filtering-Correlation-Id: bac44070-6e4d-4a1e-608b-08df6606ea08
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|261223233116899003|23010399003|1800799024|366016|5023799004|11063799006|56012099006|22082099003|18002099003|261022075727099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021135927099003|261102123227099003|261009223027099003|261021121427099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	PjSUyr7dhMaxvKtKQ6Hpf46tXdyQLBVd5rlpXYA2bVUuXs1BOrVt7rUt+m5nfbAP6I7fETo/EUoGCe4C6je0hgAMpyRebifOVY2gD/wlFpb3Zcj9gw7g8A4FEIFdWfU6qcENXuUlxyHJStTeLKBmylP65EsrpzM5XE+EHfjLnIVIkQXAyOicjxiyI/g/XWTBNAC0TjsIPau8y6HNe40gaYKNXQ51Ax5+yQG3SRanNkc0ubMe+/1znw/Pa1d17mEdsmFfW3g2tHJDInZvePQrsRjpKYd1oRKeDDwgckuB1R0zfMYKt7p6hAjxyXqxngsM6KBkRxNOTxPg4GVXB9fw+sTUvX/psBogzu4Eqlbpl6tq9KeHDwBUdi9Tlh+3S3EgbOEAN6DpD0IgLDUKVwAlRR3EyZIqpWppHXNN8PFNvKAVhfTKAoWK5huze8zsnckMNzCNiRToOyJCeTgf+W+BZdUShfN7XWrrlVwIDiKWwilyd0dVl7FTVNtfEk3KXH5qPvvPyBuqXb0e93uAFuRmc/xt1F2J1tzqWgg/PvmK3tSVoPweQWCbq+pm2hUOxYi50LG9aXtumUqzj0oohqkxXJkFZnjJGoa85s9kene/MkPsE1PB66zoJ13Dcs6jSO4tLVfS9HomyIe03RgItDBzZkd4uJs2RZGPjGHbR1ruLWU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(261223233116899003)(23010399003)(1800799024)(366016)(5023799004)(11063799006)(56012099006)(22082099003)(18002099003)(261022075727099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021135927099003)(261102123227099003)(261009223027099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bkxPUHZqRGw4aHM0MVYxNThVejBhWGlEV25YbTA5WGxDR1hqU2VLSC9pQVA0?=
+ =?utf-8?B?TllGeHhmcVpHSTIwTGZ6K1lLc0NpSmVuQ2d4dENERGpaNHlydWhXZk9DOGJT?=
+ =?utf-8?B?RUc2ajh1aTVnRUdmczBxSTgrbjZZS0hvM1NuLzFGS25hUDVKRG1RWlNoZCt3?=
+ =?utf-8?B?bFJxcUJUQjROR3MwbmxwdG5FN24xNFBiQkJIanZvakF1cUdrWUFack5BamJR?=
+ =?utf-8?B?d2tVM1RsaWU3Sm9kM242Z1N4em04K2ZtS3kxQjRZVDZaNzJMYTlreXp4eGVK?=
+ =?utf-8?B?RUNHTkQvT0lSN3NkWEtkZGhNYzhPUXJDNHV4WHR2cFpMS0RMSWM5VzI3ekw4?=
+ =?utf-8?B?UUhON0t3S0lPUHJtd0VoVURyMUVtTStBK0JTbm1RT1RSVzRYME1VS3VLSDl2?=
+ =?utf-8?B?SG9pVWtsQ1JyV1R3S2JkTE0vYUI2S2dWQjdmR1k5NGZ2S3pVNVZJY09jUzNs?=
+ =?utf-8?B?K09EYlVRSk1nTWhEUmlucEsvUWlRNGYwRllpUXVXMS9BY0szVTVYVS81am1S?=
+ =?utf-8?B?bVZ2aVpYYTlwRWpVZmhhQm9lUVhqZ2htd2QvWjZKd1hKTXdQbU5janA4b1ht?=
+ =?utf-8?B?c1V1QURFN2ZST05KTzIwMXAyWW1TdnozUUxQZVNydEhtaVBidkVoTkhKTVJE?=
+ =?utf-8?B?N0JTbkllcVZpalhjdlhaeGM3b2JsQU5iQnVXWm5Ja1ZZTEt0K241U2txQU5n?=
+ =?utf-8?B?d0NYb1ZXMkx5QjgxZFgwaFdnZnZUZkQzTThJRVFHNUwxaHFRSEFzUmcyZ1Zo?=
+ =?utf-8?B?KzlVZUJFUExCdDE2R3YxK0NNaWFuS1VRS1RVdFhZZjkzdEFrTTBjbmJrK0Ro?=
+ =?utf-8?B?eHc5NHJ4bXJvU0lacXdteFA3R1RLMVQ1akdZSDR3QlNDb1hGOXU2bXFhNGtC?=
+ =?utf-8?B?ZE5YcnRQeFpGNmZTYUxsSGlFeFdFaEN3WlRMaVZIT1FJZDlQajR3YU5IbHA2?=
+ =?utf-8?B?MDJHcGRSU3JuRitZS0hEdElTL0JqSVV6Ykh2NGxsN1haWFF6WUowUzFQRFlr?=
+ =?utf-8?B?NFlqbFlmNkVUcTFpSWkzODJXWkNlNTNPZFdwQ2J0Z200UHNiaklQb25oaVpX?=
+ =?utf-8?B?dnYweUdrTy9tbVprRy8xTjdIR1BTTVo1YTF1eVZabG9VbVhaN2hBcjZ6aFJS?=
+ =?utf-8?B?dmlnN0ZFV2FHNGJnZUNPL0JCNEFpcmlKMnNhU04rT3pOVWlLUlA4NmNraDF2?=
+ =?utf-8?B?ZG5VK3Fnd3RzSWpwUktuWVpWRkJhaVNEa0g2eHVRMS9DMTdpaitSVVVhY1RM?=
+ =?utf-8?B?WFgxVDg3MXB5U0UyNUR2L0ZZa21PTjI1UXArZFF0dGdpdW9rQmtvQ3JpYWpq?=
+ =?utf-8?B?b0tTL0NuZmJRYTdaVTVkVS9HdEdHd1NIWnNpTGdDcTE0ZUt2K2hqMHM0QUNS?=
+ =?utf-8?B?R1k4dVAzckZXeUdSTThKWmpHWS9ncUdTOFB3eG03U1hDeXZBVi9aaGtOaDBO?=
+ =?utf-8?B?SVdPQUJ0SmJibjNsUVdTTFU1Y1o5V0VkQWVuUFBhakhtMGtTLy9CTmpYOEJU?=
+ =?utf-8?B?TVNuNTJabzlPNUVrcWp4cUQ1WEpEZkV4UXR4VC85d3lLMDlmYnhaeitXdnNB?=
+ =?utf-8?B?SjNOZUYyUnV6QjcraGFYVzFONkg2b2hGN3hXVjI5NFl0QmZlOE5zV1pud09R?=
+ =?utf-8?B?alFteEcvb1RhTzZsOUtudlpvdkV4ckxDbWt4cVZGQkxSbTRoczJGMW0ySmZC?=
+ =?utf-8?B?QTkzcjh5elk2UEF1bUcyTnREbnlibWxtcHVkbUx0NzQ0ck1zVHNycXRVYisv?=
+ =?utf-8?B?RkhseGJHTVFDRU5Oc2VzUkFwdTVwWHZDSTR4WFFONmxEb2JhelpsYndPeElL?=
+ =?utf-8?B?MlZSMDJpL2NxdXJkQ3kzNGhlb3Q3UnpEWW84cFlvYjh2ZktUdTRqNFBmeFh4?=
+ =?utf-8?B?ZDJpN2lhL0YwTi9WbHBHYS9EZ3dpc0NWTVFHbTZYd2dXS0ZVeWVJR3lPUjRD?=
+ =?utf-8?B?L09kWEM5a3l6T25RR3NRRTBmbng0c2hsRXpCNUw1WHhTeUJZSDd0cVBwMFBD?=
+ =?utf-8?B?OFlqZnVOWTZZck1sdDNZUnRBL2p2bXBSMENpdkR4ZlZuRThkckNEbU5qSEps?=
+ =?utf-8?B?c0IvOGRKUW1oR1Y0TTFseEc2RHVHWUJxT2pkOEZhRThCaVBTcWJsNE5Gdisx?=
+ =?utf-8?B?b0VPWTU4SWI1WXY2TXBnb3FaVGFMeXptZmJjT2hrT2JlVXNVbzFoMC9sSEtV?=
+ =?utf-8?B?ZUk0SWp0dktpSE4rWmF1Rll5ZlNyUThvcnBZYzk1OXJ2andZakIvQTkxL3pS?=
+ =?utf-8?B?bEdCeFJaVC9NTzdqVmU4TmYvZXdQR3BEczN6VDkxd21wVGYzYk84WFYrZ3pH?=
+ =?utf-8?B?VFNNTit6cnhRckpCb3ZKL1cvaUpFcUZvbWRielRMMTl4MXJNMlFhZz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bac44070-6e4d-4a1e-608b-08df6606ea08
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 23:53:19.6662
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: H/1QOSORZb9xi3NtHYHR/OsSvLlIH/SRiWPZZ6/NR8Zqa48zdJ10b/vUfhVQDc6IPjhWT8ClARjtvFY6rWy85Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9567
+
+On 12/29/26 1:09 AM, Zhi Wang wrote:
+> FSP may still be busy after the driver has consumed the response to the
+> previous command. In this case, the message queue is empty while the
+> command queue still has HEAD != TAIL.
+> 
+> Writing the next command to the shared EMEM at this point can race with FSP
+> finishing the previous command. On my GB202, this always causes PRC command
+> (ReadVgpuMode) after CapsQuery to fail with error 0x202.
 
 
+Hi Zhi,
 
-在 2026/12/30 08:31, Qu Wenruo 写道:
-> 
-> 
-> 在 2026/12/30 08:22, Yifan Feng 写道:
->> From: Yifan Feng <yifan.feng@bytedance.com>
->>
->> The rescue options were added as a colon separated list, but a value
->> with more than one name has been refused since the switch to the new
->> mount API:
->>
->>    # mount -o ro,rescue=nologreplay:ignorebadroots /dev/vda /mnt
->>    mount: /mnt: wrong fs type, bad option, bad superblock on /dev/ 
->> vda, ...
->>    # dmesg | tail -1
->>    btrfs: Bad value for 'rescue'
->>
->> fsparam_enum() matches the whole value against the table of single
->> option names.
->>
->> btrfs_show_options() still prints the list, so a mount with several
->> rescue options cannot be remounted either, because mount(8) passes
->> every printed option back:
->>
->>    # mount -o ro,rescue=nologreplay,rescue=ignorebadroots /dev/vda /mnt
->>    # grep -o 'rescue=[^,]*' /proc/mounts
->>    rescue=nologreplay:ignorebadroots
->>    # mount -o remount,ro /mnt
->>    mount: /mnt: mount point not mounted or bad option.
->>
->> rescue=all prints six names, so the same happens to every mount made
->> with it.
->>
->> Take the value as a string and look up each name of the list, as the
->> option did before the conversion.  Set the options only when every
->> name is known, so that a refused value changes nothing.
->>
->> Fixes: ad21f15b0f79 ("btrfs: switch to the new mount API")
->> Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
->> ---
->> Tested in QEMU on x86-64 and arm64 with util-linux mount(8): the lists
->> mount, the remounts work, and a refused list leaves the options as they
->> were. Found and written with the help of an AI coding assistant.
->>
->>   fs/btrfs/super.c | 99 ++++++++++++++++++++++++++++--------------------
->>   1 file changed, 57 insertions(+), 42 deletions(-)
->>
->> diff --git a/fs/btrfs/super.c b/fs/btrfs/super.c
->> index b424cc836bd4..40736fb64e8f 100644
->> --- a/fs/btrfs/super.c
->> +++ b/fs/btrfs/super.c
->> @@ -256,7 +256,7 @@ static const struct fs_parameter_spec 
->> btrfs_fs_parameters[] = {
->>       fsparam_flag("user_subvol_rm_allowed", Opt_user_subvol_rm_allowed),
->>       /* Rescue options. */
->> -    fsparam_enum("rescue", Opt_rescue, btrfs_parameter_rescue),
->> +    fsparam_string("rescue", Opt_rescue),
->>       /* For compatibility only, alias for "rescue=nologreplay". */
->>       fsparam_flag("norecovery", Opt_norecovery),
->> @@ -590,49 +590,64 @@ static int btrfs_parse_param(struct fs_context 
->> *fc, struct fs_parameter *param)
->>           if (ctx->commit_interval == 0)
->>               ctx->commit_interval = BTRFS_DEFAULT_COMMIT_INTERVAL;
->>           break;
->> -    case Opt_rescue:
->> -        switch (result.uint_32) {
->> -        case Opt_rescue_usebackuproot:
->> -            btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
->> -            ctx->use_backup_slot = 1;
->> -            break;
->> -        case Opt_rescue_usebackup_slot_0:
->> -        case Opt_rescue_usebackup_slot_1:
->> -        case Opt_rescue_usebackup_slot_2:
->> -        case Opt_rescue_usebackup_slot_3:
->> -            btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
->> -            ctx->use_backup_slot = result.uint_32 - 
->> Opt_rescue_usebackup_slot_0;
->> -            break;
->> -        case Opt_rescue_nologreplay:
->> -            btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
->> -            break;
->> -        case Opt_rescue_ignorebadroots:
->> -            btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
->> -            break;
->> -        case Opt_rescue_ignoredatacsums:
->> -            btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
->> -            break;
->> -        case Opt_rescue_ignoremetacsums:
->> -            btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
->> -            break;
->> -        case Opt_rescue_ignoresuperflags:
->> -            btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
->> -            break;
->> -        case Opt_rescue_parameter_all:
->> -            btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
->> -            btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
->> -            btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
->> -            btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
->> -            btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
->> -            btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
->> -            ctx->use_backup_slot = 1;
->> -            break;
->> -        default:
->> -            btrfs_info(NULL, "unrecognized rescue option '%s'",
->> -                   param->key);
->> -            return -EINVAL;
->> +    case Opt_rescue: {
->> +        unsigned long long rescue = 0;
->> +        int slot = ctx->use_backup_slot;
->> +        char *opts = param->string;
->> +        char *p;
->> +
->> +        while ((p = strsep(&opts, ":")) != NULL) {
->> +            int token;
->> +
->> +            if (!*p)
->> +                continue;
->> +            token = lookup_constant(btrfs_parameter_rescue, p, -1);
->> +            switch (token) {
->> +            case Opt_rescue_usebackuproot:
->> +                btrfs_set_opt(rescue, USEBACKUPROOT);
->> +                slot = 1;
->> +                break;
->> +            case Opt_rescue_usebackup_slot_0:
->> +            case Opt_rescue_usebackup_slot_1:
->> +            case Opt_rescue_usebackup_slot_2:
->> +            case Opt_rescue_usebackup_slot_3:
->> +                btrfs_set_opt(rescue, USEBACKUPROOT);
->> +                slot = token - Opt_rescue_usebackup_slot_0;
->> +                break;
->> +            case Opt_rescue_nologreplay:
->> +                btrfs_set_opt(rescue, NOLOGREPLAY);
->> +                break;
->> +            case Opt_rescue_ignorebadroots:
->> +                btrfs_set_opt(rescue, IGNOREBADROOTS);
->> +                break;
->> +            case Opt_rescue_ignoredatacsums:
->> +                btrfs_set_opt(rescue, IGNOREDATACSUMS);
->> +                break;
->> +            case Opt_rescue_ignoremetacsums:
->> +                btrfs_set_opt(rescue, IGNOREMETACSUMS);
->> +                break;
->> +            case Opt_rescue_ignoresuperflags:
->> +                btrfs_set_opt(rescue, IGNORESUPERFLAGS);
->> +                break;
->> +            case Opt_rescue_parameter_all:
->> +                btrfs_set_opt(rescue, IGNOREDATACSUMS);
->> +                btrfs_set_opt(rescue, IGNOREMETACSUMS);
->> +                btrfs_set_opt(rescue, IGNORESUPERFLAGS);
->> +                btrfs_set_opt(rescue, IGNOREBADROOTS);
->> +                btrfs_set_opt(rescue, NOLOGREPLAY);
->> +                btrfs_set_opt(rescue, USEBACKUPROOT);
->> +                slot = 1;
->> +                break;
->> +            default:
->> +                btrfs_info(NULL, "unrecognized rescue option '%s'",
->> +                       p);
->> +                return -EINVAL;
->> +            }
->>           }
->> +        ctx->mount_opt |= rescue;
->> +        ctx->use_backup_slot = slot;
-> 
-> Why we need the temporary local variables @rescue and @slot?
+This sounds reasonable, although it would be a nice touch if you could
+more precisely explain the steps that reproduce this failure: who does
+what, in what order, in order to get into this state? I can't quite make
+it out from the above.
 
-Although you mentioned:
-
- > Set the options only when every name is known, so that a refused 
-value changes nothing.
-
-That's unnecessary, as changes to ctx is not reflected immediately.
-Only after a successful parse, btrfs_ctx_to_info() is going to reflect 
-the changes.
-
-So that's why we are always directly modifying the ctx members, and no 
-need to bother unknown options.
+Basically, nova-core writes each FSP command without checking that the FSP
+is done with the previous command?
 
 > 
-> IIRC we can just change ctx->mount_opt and ctx->use_backup_slot directly.
+> Wait for both the queues to become empty before writing the next command to
+> EMEM, as OpenRM does.
 > 
-> Other than that, the fix looks good to me.
+> Signed-off-by: Zhi Wang <zhiw@nvidia.com>
+> ---
+>  drivers/gpu/nova-core/falcon/fsp.rs | 16 ++++++++++++++++
+>  1 file changed, 16 insertions(+)
 > 
-> Thanks,
-> Qu
-> 
->>           break;
->> +    }
->>   #ifdef CONFIG_BTRFS_DEBUG
->>       case Opt_fragment:
->>           switch (result.uint_32) {
->>
->> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-> 
+> diff --git a/drivers/gpu/nova-core/falcon/fsp.rs b/drivers/gpu/nova-core/falcon/fsp.rs
+> index 8e1236ae83e8..058657eaa4d8 100644
+> --- a/drivers/gpu/nova-core/falcon/fsp.rs
+> +++ b/drivers/gpu/nova-core/falcon/fsp.rs
+> @@ -140,6 +140,15 @@ fn poll_msgq(&self) -> Result<u32> {
+>          }
+>      }
+>  
+> +    fn is_idle(&self) -> bool {
+> +        let cmd_head = self.bar.read(regs::NV_PFSP_QUEUE_HEAD::at(0)).address();
+> +        let cmd_tail = self.bar.read(regs::NV_PFSP_QUEUE_TAIL::at(0)).address();
+> +        let msg_head = self.bar.read(regs::NV_PFSP_MSGQ_HEAD::at(0)).val();
+> +        let msg_tail = self.bar.read(regs::NV_PFSP_MSGQ_TAIL::at(0)).val();
+> +
+> +        cmd_head == cmd_tail && msg_head == msg_tail
+> +    }
+> +
+>      /// Writes `packet` to FSP EMEM and updates the queue pointers to notify FSP.
+>      ///
+>      /// Trailing bytes shorter than a 32-bit word are zero-padded in EMEM.
+
+
+Let's update that comment documentation to reflect that this can now fail
+with a timeout. I suggest this:
+
+diff --git a/drivers/gpu/nova-core/falcon/fsp.rs b/drivers/gpu/nova-core/falcon/fsp.rs
+index 058657eaa4d8..fd4485ff32e1 100644
+--- a/drivers/gpu/nova-core/falcon/fsp.rs
++++ b/drivers/gpu/nova-core/falcon/fsp.rs
+@@ -151,9 +151,11 @@ fn is_idle(&self) -> bool {
+ 
+     /// Writes `packet` to FSP EMEM and updates the queue pointers to notify FSP.
+     ///
+-    /// Trailing bytes shorter than a 32-bit word are zero-padded in EMEM.
++    /// Waits for the command and message queues to become empty before writing `packet`. Trailing
++    /// bytes shorter than a 32-bit word are zero-padded in EMEM.
+     ///
+-    /// Returns `EINVAL` if `packet` is empty or too large to address in the queue.
++    /// Returns `EINVAL` if `packet` is empty or too large to address in the queue, or `ETIMEDOUT`
++    /// if the queues do not become empty before the timeout.
+     pub(crate) fn send_msg(&mut self, packet: &[u8]) -> Result {
+         if packet.is_empty() {
+             return Err(EINVAL);
+
+
+> @@ -154,6 +163,13 @@ pub(crate) fn send_msg(&mut self, packet: &[u8]) -> Result {
+>          // Update queue pointers. TAIL points at the last DWORD written.
+>          let tail_offset = u32::try_from(padded_len - 4).map_err(|_| EINVAL)?;
+>  
+> +        read_poll_timeout(
+> +            || Ok(self.is_idle()),
+> +            |&idle| idle,
+> +            Delta::from_micros(100),
+> +            Delta::from_millis(FSP_MSG_TIMEOUT_MS),
+> +        )?;
+
+
+Now that send_msg() can timeout, let's add a log message to the caller,
+so that we have some hint about what failed:
+
+diff --git a/drivers/gpu/nova-core/fsp.rs b/drivers/gpu/nova-core/fsp.rs
+index d4232b695455..48263a36f1ab 100644
+--- a/drivers/gpu/nova-core/fsp.rs
++++ b/drivers/gpu/nova-core/fsp.rs
+@@ -504,7 +504,9 @@ fn send_sync_fsp_status<M>(
+     where
+         M: MessageToFsp,
+     {
+-        self.falcon.send_msg(msg.as_bytes())?;
++        self.falcon.send_msg(msg.as_bytes()).inspect_err(|e| {
++            dev_err!(dev, "FSP send error: {:?}\n", e);
++        })?;
+ 
+         let response_buf = self.falcon.recv_msg().inspect_err(|e| {
+             dev_err!(dev, "FSP response error: {:?}\n", e);
+
+
+> +
+>          self.write_emem(packet);
+>  
+>          self.bar.write(
+
+
+Admin note, perhaps more for Alex:
+
+This applies only on top of the clock boost series, because patch 2/5
+there changes the same lines. The missing wait is older than that
+series, so this fix could go in first, based on drm-rust-next, with:
+
+Fixes: ab42c32347ef ("gpu: nova-core: Hopper/Blackwell: add FSP message infrastructure")
+
+thanks,
+-- 
+John Hubbard
 
