@@ -1,90 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.11.48.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798569194;
-	b=SJ29BobEkLEKN3o/kJA37nGw2z5+tUh4uRlnGDfl2vUg4plf1Nx+hQXBE8HppSI2bYHv
-	 vocsEkSAYFF4HEo18sZf3hejj2aQ2DDWE45WFb2fN2QCDQRh+lMLXiqeuOLuNbFQrt104
-	 JIuO8+bh9PeqW/U/PY5c3FjnLSlItWiotTUWRrbJyWQdPGgaDtms9xOvlTrqQ2QMqtiwz
-	 v1pE0OVSJlFGi306SisIpsVqe7tTPpZyZWmkMHFmRiUbSqqbFx360F0I034jWNJsGosAM
-	 +A5vr/HkA0FlLmvSmXXvNokVthmfeZRyPXTtEuOjJ4o203NUDOx6/cXOuncMHhUW3Ig==
+	t=1798569304;
+	b=kA+kAjl4BDWVe6sR/xgBcyCbIyrvlJ3SqwwgKn2qwTK1zJIQ4dS570m2uIVQX51GIxuM
+	 7D0zQ8bqGj5aAesS8FlBOfbo1N2SyJWRwLHkhswt0ZI7Qigvfe0th5wXPZrDD6LrrFXyN
+	 lsGbUrVtW6MG822LCoQvzebH82P3OMGCblw8nIJ1cjBVs64GQ+t+EtBdUeJiI1W9xTTpN
+	 SsqGEoo/mTz2TrSlLPkC1EMe0VpXOcig6QEyXYQlx+kWhjxoqFPTmYdT6DiuZFG4/PA8q
+	 mu58AWHAKOwwEMDv/CnjsvSdBfX2EiPA7yxbWNwkaQWsnqTGhs+j1SgvzlzIPhbKbIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798569194;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vycQwhg9zbf4m8MxTsO8Gz4TtkLkfc2BGI4u+EeprBA=;
-	b=5pJTw0ONnSdr3JQEKd7Y2LsV9OOS2QH4RTWid2SRMLJvrun50yo3340xzNQTZoJVkTOX
-	 XLYEtHJkNElYR29diX/Lf3VegBGE+8VOzTqnfDJQLVrMljcVrzzA6MMfpDjN64VSszSl7
-	 QUBaS1jlw23BQwqSbtSb7aABJ1z6L3Gt9G67EmBu9lElvhZKSvg7QG4GSja9BZ4QDyj7D
-	 L81wwg5kdPALudOf+k+yS4Cq24lhQDsINIMee40UL2GDeq++iWRqtEEzmi2bBuVzLiiQ/
-	 +n9651iFse4VksXV4tqXIwk5UCyAvElL1nDw9fsujhF73K1DlHvRsQDnZPgHdaybevA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569304;
+	h=DMARC-Filter:DKIM-Signature:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To;
+	bh=Q/1E7RdwYsahPK4bRQZewwXEInZgnLGKPKK8l/SfbtU=;
+	b=Anu9qQ6PllC7tXLkQYuEgPXhorucZNNQ1F+xI/Gq7ruzwmSsOC3N5rrs/33UjMkwpUf6
+	 rcS0C920Di5XqjsJIm4vAQBRqtsiwX6Qi+7raRUc22yTidHfNl3BZHhWxzXJWvC5JODi7
+	 v6c1/Wsk81GQqhM0gJUH2d6X//T6z8BSCQ7APBzt05+s2Ga9cPMft15nisdQfMRvpHdkX
+	 7R11qS8AXGwHhUZ2rqwuxxTp39wSFXCFG49F0hB6AgY9zky/fN+47SCrLSGllCaAgImiC
+	 2VoYWU+bDXLVi1AKsiOnYtw7nFHZvg8f4ai8WayC9JcZA6x6FnU8qJk7dOtdAxMr7PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7QCBgd6;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=ascendpretty.com;
+	spf=pass smtp.mailfrom=ascendpretty.com;
+	dkim=pass header.d=ascendpretty.com header.i=@ascendpretty.com header.a=rsa-sha256 header.s=manitu-webhosting header.b=B410rRw9;
+	arc=none smtp.remote-ip=217.11.48.67
+Received: from mailproxy03.manitu.net (mailproxy03.manitu.net [217.11.48.67])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E350D606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E350D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CAC1606A31F;
+	Tue, 29 Dec 2026 18:35:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CAC1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ascendpretty.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ascendpretty.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B7QCBgd6
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f1506ad89cso2039545f8f.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 10:33:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798569192; x=1799173992; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vycQwhg9zbf4m8MxTsO8Gz4TtkLkfc2BGI4u+EeprBA=;
-        b=B7QCBgd6NXZOJMlCz4YpbEq3wCxExKLzVkf/UcYhklSQN3HWSjsIqasZI22mzvoSkj
-         tw6ogdAM1BeQQADV91e7p2gfKyM8uQSL+UoIiGzR/YZTi9Q2Yb2GO4hxGNNn4oW6d6o+
-         qoNobXiDZUlq4tvK+gZZrWgI9MSfM3BOoCOSknUcSXV58UBPt/Gi8/IDBVLKv09yRggt
-         OSCR563w/QXRn50sioDoyBgLKJMKrZP9bEwbjk6sB6QueIIJaJwKBPtRt3YsBibqNP1m
-         Xw+z++OIBU6gd7czI6pdtlDLQypoo6sBudORg7wwFmR+6r1MFWpiL7s765G8PRvZSG/D
-         GDRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798569192; x=1799173992;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vycQwhg9zbf4m8MxTsO8Gz4TtkLkfc2BGI4u+EeprBA=;
-        b=PgqS1Csj74MnjU3/9WtJQOmtLjui2hsN3I3Sr0BrUP76qypPbq+Qwf3UjBvCuO9HTb
-         6eWA5/Pa4Adt8WnQl2pkWz361SQycSGBOYxactsTD9DLj3ckk0hJFx35+cqXsv/GdyXY
-         LKM4+BsFC3JRB+ODOg2asIoLu3BSKehL14/2XDHn4Pf2tRhBtGM9c3LBTQhT56WOO7KD
-         30queo0RMduxlHFnxZqjUrd4Sz116IKFAA+nymswZYi4sBho12D1XC+4Mdqp0vaA/nF/
-         /rNiJEevRXvv83P9kgaiK+L+q0hPbbmBCOm3yLva+Tw4sPULw++sTFZf25pV90Yvv8Au
-         U+yg==
-X-Forwarded-Encrypted: i=1; AL+hErFf15LJnb7w43fk3ACk0Cr39/eQkV5y6j5dhxOXMSMnVXEcc/yQKEYZnhDkaT7u5iCqmeKf5nvV4z8acIM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGowaqqJpm9hmRCWAyFG9O4FKW3aZuwbvWaFTSVYzsntHh+97JN
-	hm5l6oCqFAGzF7H991NJLK8il+dtJRiEJZc214fK9D7h/yOgb1FgZrgC
-X-Gm-Gg: AZFdTZdJJwsgHe0rlTHhTovqjb0IbqkepMMlGggPD+Us2IXQs/+9ZZ59sWvDyrtbwV+
-	gTvkISXnF/ViJZg4Nj1z1MQ3mkKL7d+zmCiIfoT7fN1i6mZZfHpdBzGAiIIFNEDV5vFSvFfBFR/
-	mNmXIcN9KQuFo+wdnOSxOCEerWT65RhbJ3qEY3UgG8b1hSWE+sJDluXlWuB1FO8pCkVk5GWTOKO
-	ZiLy06jZxS8mqY1oJ7GM1GtL92U0WbBHDLQZZ4+Qf+dGs+PdvyBrfByY06Q4O821D4yORWpzJ6O
-	dLReTMqnkSAKSX+fnaUni4WfOQW6AV7sJxdyQbwQZE4By2nq54ga2eN144+KsscXKrwDzthKKo8
-	aLBkM7Ltr7kXYy/JP3RkXwpeM5h2oTeViDmnNjy2KQ7b3MrZ6SiEfEpFfUgpXc4AlA9jj+YwDfZ
-	3sOZZYYiSGSLYnbP+0+LHnxeK30is+z+j0aoeUz3Xkv1QjujwYUZHevy8ZffkJ9qQ2lr6yE2cNV
-	+1L5oA3pdALntqzUYo1ddTj/PJfiauAmVLwgnB5nNGuDFxnFxizusCnEoYpZjyaUk2aKOFZR/a0
-	pYaWPBiRh6WvfX1yuSbfH++3VI8mEnL+2wDWDMNWlzCraVI=
-X-Received: by 2002:a05:6000:386:b0:4f1:3775:15ec with SMTP id ffacd0b85a97d-4f1377518f6mr37567789f8f.50.1798569192116;
-        Tue, 29 Dec 2026 10:33:12 -0800 (PST)
-Received: from zambezi ([2a02:8308:b10e:9400:faf:460b:2f23:8f6f])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef133a58cesm68009431f8f.17.2026.12.29.10.33.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 10:33:11 -0800 (PST)
-From: Ilya Dryomov <idryomov@gmail.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL] Ceph updates for 7.5-rc1
-Date: Tue, 29 Dec 2026 19:32:48 +0100
-Message-ID: <20261229183305.3129770-1-idryomov@gmail.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key, unprotected) header.d=ascendpretty.com header.i=@ascendpretty.com header.a=rsa-sha256 header.s=manitu-webhosting header.b=B410rRw9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ascendpretty.com;
+	s=manitu-webhosting; t=1798569294;
+	bh=Q/1E7RdwYsahPK4bRQZewwXEInZgnLGKPKK8l/SfbtU=;
+	h=Subject:From:In-Reply-To:Date:Cc:References:To;
+	b=B410rRw995nQura3dx4/LXRKuuDYNzJeUHncQWcYp2JvkOI2oLYZRTzzGFTw67QCl
+	 vcfor67iP5AqQmSqCL1P9Km4+w3f8nkztQZG1sLnU5EWY7ei6Qh4j2pSYtHlo9GX39
+	 8GMba7XP//a8KrF5UMDgK38BCjdby/Suw6Z5t6iGIueeFDbvo34q1fSsHceOzdWWmx
+	 kewX51pVBno8tPUtoRY0vxaVwm6luZPHXM1R06QRZ+O9JRToyhWp74p6NUI4gymUQw
+	 6Y/ebulDmCi6KIBTsqJtR4yiIMIHbAu+tOXPF+ZwRgimn3agNMHdXpu2A+aXUwJx7U
+	 3R0LvmK5+at7w==
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,190 +53,147 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
+Subject: Re: [PATCH 0/2] ACPI: SBSHC: Fix stalled battery updates on
+ MacBook4,1
+From: Michael Kobler <hello@ascendpretty.com>
+In-Reply-To: <55c925e0-6163-4afc-998d-f30ecdc01569@gmx.de>
+Date: Tue, 29 Dec 2026 19:34:41 +0100
+Cc: Michael Kobler <office@macfixer.at>,
+ rafael@kernel.org,
+ linux-acpi@vger.kernel.org,
+ Len Brown <lenb@kernel.org>,
+ linux-kernel@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <8E536113-371A-45DC-9DB3-9113A1212B2E@ascendpretty.com>
+References: <fc3e226b-fb2a-4030-abed-607081a1e85f@gmx.de>
+ <BE7E2161-BA8A-41F5-AC2F-A48119DC20BD@macfixer.at>
+ <55c925e0-6163-4afc-998d-f30ecdc01569@gmx.de>
+To: Armin Wolf <W_Armin@gmx.de>
 
-Hi Linus,
+Hi Armin,
 
-The following changes since commit 87b69755cfd30f028f8f8822a7f1ea88036f7d88:
+> it seems to me that the embedded controller somehow refuses to clear
+> the ALARM status flag
 
-  Linux 7.4 (2026-12-20 12:38:16 -0800)
+That fits the trace I took this morning. After the driver writes 0x80 to
+SMB_STS, the next read about 1 ms later returns 0xc0 again. I see this
+42 times in the trace without another completion notify in between. I
+have not seen a single status read with the ALARM bit cleared.
 
-are available in the Git repository at:
+> Please check if replacing smb_hc_write(hc, ACPI_SMB_STATUS, =
+status.raw)
+> with smb_hc_write(hc, ACPI_SMB_STATUS, 0x00) inside smbus_alarm() =
+fixes
+> the issue.
 
-  https://github.com/ceph/ceph-client.git tags/ceph-for-7.5-rc1
+I will. I don't have access to the machine right now, but the test is
+prepared: the old value against 0x00, both with patch 1 and with the
+otherwise unmodified driver, plus plugging and unplugging the charger. I
+will report back with the results.
 
-for you to fetch changes up to 1dfc5a077331b269f0299a129da5cf0ad3b09793:
+If it works, I will drop the rate limit and send your fix in v2 instead,
+with a Suggested-by tag for you if that is OK.
 
-  ceph: keep the snapdir component when building a path from a disconnected snapdir (2026-12-23 09:23:28 +0100)
+As before, an AI assistant (Claude) helped me with the analysis and with
+this mail.
 
-----------------------------------------------------------------
-A large pile of fixes all across the board, with most falling into the
-harden against malformed input and/or things a valid Ceph monitor, OSD
-or MDS server would never do category.  Outside of that, there are good
-improvements in the performance department: Max eliminated a historic
-lock contention point in the messenger and Xiubo continued his work on
-LAZYIO mode and various IO500 scenarios, increasing read bandwidth by
-up to 4-5x and write bandwidth by up to 2-3x in some cases.  Alex has
-contributed a comprehensive series to address edge cases in the message
-revocation area.
+Thanks,
+Michael
 
-----------------------------------------------------------------
-Aditya Merchant (1):
-      libceph: use alloc_page() for ceph_pagelist pages
+> Am 29.12.2026 um 15:35 schrieb Armin Wolf <W_Armin@gmx.de>:
+>=20
+> Am 29.12.26 um 11:07 schrieb Michael Kobler:
+>> Hi Armin,
+>> thanks for looking at this. You are right about the alarm handler, =
+and
+>> your question led me to the actual cause.
+>>> I suspect that the DMI check behind this is somehow broken on your
+>>> machine, can you share the output of dmidecode?
+>> The DMI check is fine. =46rom dmidecode (serial numbers and UUID =
+removed):
+>>   BIOS Information
+>>           Vendor: Apple Inc.
+>>           Version:     MB41.88Z.00C1.B00.0802091535
+>>           Release Date: 02/09/08
+>>   System Information
+>>           Manufacturer: Apple Inc.
+>>           Product Name: MacBook4,1
+>>           Version: 1.0
+>>           Family: MacBook
+>>   Base Board Information
+>>           Manufacturer: Apple Inc.
+>>           Product Name: Mac-F22788A9
+>>           Version: PVT
+>> So the manager is ignored and acpi_sbs_callback() only reads the =
+charger
+>> status. My description in the cover letter and in patch 2 was wrong: =
+the
+>> callback does not re-read the battery, and the battery does not raise
+>> alarms on its own.
+>> I traced the driver on the machine today (7.0, my out-of-tree build =
+with
+>> both changes, on battery). Practically every SMBus transaction =
+completes
+>> with the alarm bit set as well: SMB_STS reads 0xc0, and the alarm
+>> address register reads 0x14, which is the manager (0x0a). In 30 =
+seconds
+>> of idle there were 29 SMBus reads and 29 alarms. A typical sequence:
+>>   0.4451  acpi_smbus_read, address 0x09, command 0x13 (callback)
+>>   0.4494  smbus_alarm: SMB_STS =3D 0xc0
+>>   0.4509  alarm work: alarm address =3D 0x14
+>>   2.4919  acpi_smbus_read, address 0x09, command 0x13 (callback)
+>>   2.4965  smbus_alarm: SMB_STS =3D 0xc0
+>>   ...
+>> So the callback feeds itself: it reads the charger status, that read
+>> raises a manager alarm, and the alarm triggers the next callback. The
+>> 2 second gap is only there because of the rate limit in patch 2. With
+>> patch 1 alone I measured about 4600 GPEs/s.
+>> Since the manager is ignored on Apple machines anyway, it may be =
+better
+>> to also ignore alarms from the manager address there, instead of the
+>> rate limit. I have not tested that yet. I would first check that
+>> plugging in the charger is not reported through the same address. =
+Would
+>> you prefer that approach for v2?
+>> Patch 1 is still needed in my opinion. With the unpatched 7.0 driver =
+I
+>> saw 29 kec_query workers blocked in smbus_alarm() on hc->lock, while
+>> acpi_smbus_transaction() holds that lock and waits for a completion =
+that
+>> arrives through the same workqueue.
+>> As with the patches, an AI assistant (Claude) helped me with the
+>> analysis and with this mail.
+>> Thanks,
+>> Michael
+>=20
+> Actually i think that ignoring the SBS manager address will not help, =
+because it seems to me that the embedded controller somehow refuses to =
+clear the ALARM status flag in the SBS_STS register. This means that =
+once we receive a single SMBus alarm, the status bit will remain set, =
+causing the driver to think that a new SMBus alarm has been received =
+every time the alarm callback is executed.
+>=20
+> Said callback is also executed when a SMBus transaction completes, so
+> each SMBus transaction will get confused by the stuck ALARM status =
+bit.
+>=20
+> I checked the ACPI spec and found something interesting:
+>=20
+> "OSPM must ensure that the ALARM bit is cleared after it has been =
+serviced by writing '00' to the SMB_STS register."
+>=20
+> Currently the sbshc driver violates this requirement by only clearing
+> the ALARM bit inside SBS_STS instead of clearing all bits. Maybe the
+> embedded controller ignores all writes to SMB_STS unless the new value =
+is 0x00?
+>=20
+> Please check if replacing smb_hc_write(hc, ACPI_SMB_STATUS, =
+status.raw)
+> with smb_hc_write(hc, ACPI_SMB_STATUS, 0x00) inside smbus_alarm() =
+fixes
+> the issue.
+>=20
+> Thanks,
+> Armin Wolf
 
-Alejandro Pacheco (1):
-      libceph: validate CRUSH tree bucket node counts
-
-Alex Ainscow (7):
-      libceph: free the encrypted tail of a message revoked on msgr2 secure
-      libceph: count each piece of a sparse read extent once on msgr2
-      libceph: don't carry a sparse read's chunk into the next message on msgr1
-      libceph: skip only the rest of a revoked message on msgr1
-      libceph: don't receive a reply that was revoked as it was handed over
-      libceph: reset the sparse read state when a reply starts
-      libceph: revoke a request's reply before unlinking it
-
-Andrew Morton (1):
-      ceph: preserve data writeback errors in fsync()
-
-Daehyeon Ko (1):
-      libceph: validate CRUSH bucket references before use
-
-Dairui Zhang (1):
-      libceph: bound sparse-read consumption to received data in secure mode
-
-Daolong Zhang (1):
-      ceph: fix inode and i_filelock_ref leak on file lock rollback
-
-Dhiraj Mishra (1):
-      libceph, ceph: reject oversized mon and MDS data segments
-
-In-Ho Yi (1):
-      ceph: drop local lock records on unlock when the inode is shut down
-
-James Burton (1):
-      libceph: validate AES padding and challenge length
-
-James Sawyer (1):
-      ceph: bound the split lists in a snap message before skipping them
-
-Max Kellermann (6):
-      ceph: make field `i_truncate_pagecache_size` optional
-      ceph: reorder fields to eliminate padding holes
-      ceph: remove i_truncate_mutex, use i_fragtree_mutex for both
-      libceph: add lockdep assertions to messenger
-      libceph: add separate lock for con->out_{queue,sent} and con->state
-      ceph: fix d_lock leak in debugfs mdsc_show()
-
-NeilBrown (2):
-      ceph: Use d_alloc_trylock() in ceph_readdir_prepopulate()
-      ceph: Don't d_drop() before d_splice_alias()
-
-Praneeth Balasubramanian (1):
-      ceph: Hold s_mutex while waking up session caps in check_new_map()
-
-Raphael Zimmer (3):
-      libceph: Fix out-of-bounds writes with oversized monitor reply messages
-      libceph: Only allocate new front segment for oversized reply messages
-      rbd: Fail rbd read request on overlarge result codes
-
-Shirong Zhao (1):
-      ceph: validate xattr blob presence in cap messages
-
-Sun Yuechi (1):
-      ceph: reconnect on peer reset even if the mdsmap says the MDS is active
-
-Thorsten Blum (1):
-      libceph: Annotate crush_rule::steps with __counted_by()
-
-Wentao Liang (1):
-      ceph: drop the mds request if the inline read getattr fails
-
-Xiubo Li (27):
-      ceph: read ahead along the stride of strided record reads
-      ceph: report the requested length in the netfs read metrics
-      ceph: drop the unused subvolume metrics debug counters
-      ceph: flush the OSD completions before destroying the mds client
-      ceph: accumulate subvolume metrics per CPU
-      ceph: invalidate a revoked cache even while its cap is stale
-      ceph: do not ask for LAZYIO for a lazy reader that holds CACHE
-      ceph: write back only the dirty bytes of a lazy I/O write
-      ceph: ask for LAZYIO only once the MDS turns CACHE or BUFFER down
-      ceph: keep LAZYIO with the read caps of a closed file
-      ceph: flush the caps ceph_write_inode() queues from the delayed work
-      ceph: write back a cap snap's dirty pages as soon as it is finished
-      ceph: count a dirty folio out wherever it stops being dirty
-      ceph: drop the dirty folios that a shut down mount cannot write back
-      ceph: hand the lookup lock of an in-lookup dentry over to the reply
-      ceph: don't read a folio in for a partial lazy I/O write
-      ceph: do not hold a LAZYIO revoke for pages that CACHE covers
-      ceph: ignore a cap IMPORT peer that names the importing MDS
-      ceph: reject MDS dentry names longer than NAME_MAX
-      ceph: do not round random read misses out to the stripe unit
-      libceph: re-target OSD requests on PG merges
-      ceph: only check the caps of a clean file early after its last close
-      ceph: remove a closed session's caps before unregistering it
-      ceph: hold the session reference until its last use in check_new_map()
-      ceph: continue a retried netfs read from where it stopped
-      ceph: return the existing snapdir alias from lookup and atomic_open
-      ceph: keep the snapdir component when building a path from a disconnected snapdir
-
-Yiming Zhu (2):
-      libceph: check ac->ops against NULL in ceph_build_auth()
-      libceph: don't finish hunting on auth failure in handle_auth_reply()
-
-Yucan Sun (1):
-      libceph: refresh middle buffers for incoming messages
-
-Ziheng Wei (1):
-      ceph: fix xattr leak on decode error in __build_xattrs()
-
-Zijie Zhao (1):
-      rbd: validate striping parameters read from the image header
-
-Zong Cao (5):
-      ceph: reject mismatched parent dir and unlock new reply dir inodes
-      ceph: reject malformed LOOKUPNAME replies instead of hitting BUG_ON
-      ceph: match extra reply parser to request op and avoid dir_entries BUG_ON
-      ceph: ensure CEPH_CAP_PIN stays set on incoming cap updates
-      libceph: validate auth protocol before teardown and guard ac->ops
-
-zhangdaolong (4):
-      ceph: drop stale dentry when ceph_unlink() gets -ENOENT
-      ceph: revalidate dentries under snapdir to drop stale snapshots
-      ceph: fix slab-use-after-free of capsnap in ceph_put_wrbuffer_cap_refs()
-      libceph: fix 32-bit object_base overflow in ceph_osdc_new_request()
-
- drivers/block/rbd.c             |  15 +-
- fs/ceph/addr.c                  | 747 ++++++++++++++++++++++++++++++++++++----
- fs/ceph/caps.c                  | 305 ++++++++++++++--
- fs/ceph/debugfs.c               |  10 +
- fs/ceph/dir.c                   |  84 ++++-
- fs/ceph/file.c                  |  48 ++-
- fs/ceph/inode.c                 | 118 +++++--
- fs/ceph/locks.c                 |  21 +-
- fs/ceph/mds_client.c            | 323 ++++++++++++-----
- fs/ceph/mds_client.h            |   1 +
- fs/ceph/snap.c                  |  32 +-
- fs/ceph/subvolume_metrics.c     | 275 ++++++++++-----
- fs/ceph/subvolume_metrics.h     |  26 +-
- fs/ceph/super.c                 |   8 +
- fs/ceph/super.h                 |  61 +++-
- fs/ceph/xattr.c                 |   5 +-
- include/linux/ceph/messenger.h  |  19 +-
- include/linux/ceph/osd_client.h |   1 +
- include/linux/ceph/osdmap.h     |   4 +
- include/linux/crush/crush.h     |   2 +-
- net/ceph/auth.c                 |  25 +-
- net/ceph/auth_x.c               |  10 +
- net/ceph/crush/mapper.c         |  55 ++-
- net/ceph/crypto.c               |   9 +-
- net/ceph/messenger.c            | 128 ++++++-
- net/ceph/messenger_v1.c         | 127 ++++++-
- net/ceph/messenger_v2.c         | 221 +++++++++++-
- net/ceph/mon_client.c           |  81 ++++-
- net/ceph/osd_client.c           |  91 +++--
- net/ceph/osdmap.c               |  33 ++
- net/ceph/pagelist.c             |   5 +-
- 31 files changed, 2448 insertions(+), 442 deletions(-)
