@@ -1,65 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544258;
-	b=Fj+wZOCAtib3AbiGQ+KdZ2TePtpNBM1ZRHRMTHAabUnJaIWZqXUpbA1HQFXp+eKPcILr
-	 E66Arkv5pxFDXOeEWXZOj392T9QhKkK1YBJSX1ZQdh96iVq5y2yGTN6X8gC+RJyJItSgL
-	 x/ITRpl4yX1dmoeeiItBnLbzh2wKjCuCZ8Y5kUuzbpZ6/g7S4pz7ylp+NapXunPHdVaf6
-	 ysVqMDXJMQU04Di/0iJzs9wKThtXcPP89zAyDMyG8Q6ZYEbFOToaYRz4jmM6t2W9Q5xEW
-	 D734cNWVmqChjnDmN/AU7/yvtocXPGYaUijFKeezy7rJb4jNjZ9aJYAHRzQfUN12J+A==
+	t=1798544333;
+	b=Ao8upeR731t1n9d7RXzNYfUwnsvf1tKImFCYHlWujngxoZjZJMXxRnh/9W03ktXR5Azm
+	 VnKL4p/sqzPIxypkZBk4VjMy42R/22i/CnsTTGlE2OZGnve/dfLy+QuW8g7fM7o08IDdv
+	 l6hGmF6VQNDZwPQY4NVnOBXW1nw3yiZ3pTL8WERza224QAZWASxDDM3EPwxZ5CWbMZLe5
+	 fuBaKbXkJocBMc/d5OybAfh9rMISiOkOu+SaPnwm55I9E22PUZlkPeTVzTb0irFB2G0Ay
+	 aXEaZlit9U5uhDo0+s9oNm3RZBZLh9o4BWrUZCnR7k2f0QPHqT0IaPSJyNHIr1ytKJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544258;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cxTGGq4Ul2cJArAV9jZYApqr2824v46b0lSxv69zD0w=;
-	b=ivj6ub4Zmtd5Hl5ja2JhDIERW2DMW9bNOvLp3hoECSr2Nm3t9pmw3WhFHFGWKpbNprDG
-	 G+Nm3XSGExJkzmxJaIhF7gkiPH1rB/vKYGdifNdiLwvqbWLCzHEZ9fTfvEw5Kgyozpi8g
-	 8JnVotW1pp7QWbW753TaAGFwIw/AG0hbGX12pUXaFxkezTPbnUIfmS1NSzwmWfAgqHtrt
-	 cgtgT+uqghhA8KlYyjvu6wkUrLeUuNxBJlck7T9dm6W5oe6EVA5EiS/HN/ZLL7f9lKJ3F
-	 Frx3HPV9SLpIk5p8lDAwoVRJv4E/T+F3jqxy8YpOqL5ogN6uvSAy3+pqdLRMZvyhIzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544333;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
+	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-PPP-Message-ID:
+	 X-Rspamd-Queue-Id:X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
+	bh=nkKk3BL8m00d89t6w5NOEINUH2M6fmMfEH3+28wOd70=;
+	b=wlBSgiDDD9ikstTgXPKv0hu3mEsIec7bOXulbGgXVtHD4ElecnGyfAieJ6YnUa0ppiT5
+	 kf+0MLufZO68el0xy4kyt45C2vo+94PPKFdmUYB/3+7SzsU54A8oEPtMSKOJH2MC20qdC
+	 lH3PW2FDs6qYVG9IqvBKw6s2UZ1HpY0XZ8ba13CgI96jXQ+GhdC3Vx8Stxc4vMzjaKIfF
+	 AFlsAFh5r1P88grYrVjI8T80maZqMwMRFsTL8DwiE21FDUxlOOw3kDRNia3N85PkTGQIc
+	 xcgB/65OkFfylKSnMifjngnxqE0UofjeI17E8+AX4Wgj++SGmmm+juB4FJurt+lgPqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKoFV+C0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=phwe.de;
+	spf=pass smtp.mailfrom=phwe.de;
+	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=JVVmgopA;
+	arc=none smtp.remote-ip=188.68.63.162
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C70A606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:37:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2716E606A31F;
+	Tue, 29 Dec 2026 11:38:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2716E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKoFV+C0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 298701F000D9;
-	Tue, 29 Dec 2026 11:37:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798544257;
-	bh=cxTGGq4Ul2cJArAV9jZYApqr2824v46b0lSxv69zD0w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kKoFV+C0/S48NcX9lWsURuISN95x8UhMVjNjWL8qijq1IAFn6ximSrcah/9zclTU5
-	 oMM3tSTklI6Y8MT/zBZIvGKxCOtBDlOm0XBaNx1qy9mPSIZgtbK9qWv5dpdw4qpemy
-	 Atx7JJ10GDVueG72ri4AYTZjL2kd/6d/87J2SZbplUcLVERUopg/NjObybtcO/nxFj
-	 3L+i7mXNSz9HYWr5g7CqSEDzpH6lA14LyVV7a7IvLWmHWHomIMQAA2369uzyyKNV3E
-	 BbAxYU+gcHoexIRKUUGtdcwxjaW599QLktZ3K0c24KiyJj4z/rnRIP1zCUuZN8wRjQ
-	 7+YN5FtFwMIxA==
-Date: Tue, 29 Dec 2026 11:37:35 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Matt Fleming <matt@readmodwrite.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Marco Elver <elver@google.com>, Alexander Potapenko <glider@google.com>, 
-	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
-	Oscar Salvador <osalvador@suse.de>, Vlastimil Babka <vbabka@kernel.org>, Hao Li <hao.li@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Jani Nikula <jani.nikula@intel.com>, 
-	Jan Kiszka <jan.kiszka@siemens.com>, Kieran Bingham <kbingham@kernel.org>, 
-	Omar Sandoval <osandov@osandov.com>, Caleb Kan <calebkan1106@gmail.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org, 
-	kernel-team@cloudflare.com
-Subject: Re: [PATCH v5 05/10] mm/slub: use stack_depot_fetch_into() for owner
- tracking
-Message-ID: <azObWr8sUOGGmieJ@kernel.org>
-References: <20261207133807.3175503-1-matt@readmodwrite.com>
- <20261207133807.3175503-6-matt@readmodwrite.com>
+	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=JVVmgopA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
+	t=1798544321; bh=QxaMMrANP4gdDOuTzoluEjgbIX61NRCNnVsJ5DN0jsI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=JVVmgopAcUplB8AHNRECm3BBaXYWf4n1wEyFDL7YgwKo+p/lEJntORM1xQYUdotKH
+	 eQyfeSWAmknqEI2uPUdVePkEuUtWDG94CuP5xZ/HpUi+4T2L7Po8AeDC+PPY4rOTZt
+	 mN7+5moYUF3GNbqiPxDuPSB9cEs4XfqZwLM7VouDqZgMT0PxQR5ewWfxJQnQAMzvdC
+	 uOAkXcp+7ea0dOoCeKKtDKN5s1GtxaR1KDtT35KZ0YPMbO1gmiXtHalFTW0Sov4e/X
+	 oc2cmwZ+JfkP1aZm2kWDU5avBttNX3hlT1oWmgwOOPTN3YlJR/n22SquLsn+YNFRpY
+	 RoqvBL/rknCXw==
+Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jzB6n2lfpz49bJ;
+	Tue, 29 Dec 2026 12:38:41 +0100 (CET)
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jzB666nNFz4Bcj;
+	Tue, 29 Dec 2026 12:38:06 +0100 (CET)
+Received: from mxe95c.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzB635xKbz8sdn;
+	Tue, 29 Dec 2026 12:38:03 +0100 (CET)
+Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
+	by mxe95c.netcup.net (Postfix) with ESMTPSA id 331B980168;
+	Tue, 29 Dec 2026 12:37:59 +0100 (CET)
+Authentication-Results: mxe95c;
+	spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
+Received-SPF: pass (mxe95c: connection is authenticated)
+From: Philipp Weber <kernel@phwe.de>
+To: Christopher Griffin <christophergriffin05@gmail.com>
+Cc: Alex Elder <elder@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 3/4] net: ipa: Make room for a full
+ INDICATION_REGISTER request
+Date: Tue, 29 Dec 2026 12:37:43 +0100
+Message-ID: <20261229113745.322359-1-kernel@phwe.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261228-ipa-four-fixes-v1-3-644f89377e7d@gmail.com>
+References: <20261228-ipa-four-fixes-v1-0-644f89377e7d@gmail.com>
+ <20261228-ipa-four-fixes-v1-3-644f89377e7d@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,30 +89,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207133807.3175503-6-matt@readmodwrite.com>
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179854427948.2669795.9965938360091769410@mxe95c.netcup.net>
+X-Rspamd-Queue-Id: 331B980168
+X-Rspamd-Server: rspamd-worker-8401
+X-Rspamd-Action: no action
+X-NC-CID: EmMS8OlEq7R2WQzoS9yU0tjGOJqd7rxfa34URxO8vg==
 
-On Mon, Dec 07, 2026 at 01:38:02PM +0000, Matt Fleming wrote:
-> From: Caleb Kan <ckan@cloudflare.com>
-> 
-> SLUB owner tracking stores allocation and free stacks as persistent stack
-> depot handles. Compressed frames must be decompressed before use, so
-> __kmem_obj_info() and the alloc_traces and free_traces debugfs files
-> cannot use stack_depot_fetch().
-> 
-> Use stack_depot_fetch_into() with TRACK_ADDRS_COUNT-sized local arrays.
-> This matches the save-side limit. Keep the existing KS_ADDRS_COUNT copy
-> limit and debugfs formatting unchanged. Continue
-> to copy or print no frames when the fetch returns zero.
-> 
-> Signed-off-by: Caleb Kan <ckan@cloudflare.com>
-> [mfleming: reworded for compressed frames]
-> Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
-> ---
+Hi Christopher,
 
-Acked-by: Harry Yoo (Meta) <harry@kernel.org>
+On Mon, 28 Dec 2026 09:46:58 -0600, Christopher Griffin wrote:
+> The impact is small: it takes a modem that sends more than three of the
+> fields, and none is known to do so.
 
--- 
-Cheers,
-Harry / Hyeonggon
+I think the impact is a bit larger, because this also works without a modem.
+The QMI server in the driver doesn't check who sends a request, so any local
+process can send it through QRTR. When an unprivileged process sends a
+request with all five fields, I get
+
+  BUG: KASAN: slab-out-of-bounds in qmi_decode+0x166/0x7f0
+  Read of size 2 at addr ffff888003b10194 by task kworker/u8:0/12
+
+With your patch, the request is answered and there is no report. Maybe the
+changelog can mention this, and Cc: stable would make sense too.
+
+I also have tests for the bugs in patches 1 and 2. Both bugs are gone with
+your patches. My tests don't cover patch 4.
+
+All of this was tested in QEMU with a simulated GSI and test code in the
+driver, not on hardware.
+
+Thanks,
+Philipp
