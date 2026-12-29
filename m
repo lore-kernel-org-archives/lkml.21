@@ -1,97 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507880;
-	b=fw0+7M+m1MvwEzdOx6n/guWYUwYvTYat6HsUuFJENTohva2WFCixFDQdQBq2rIrTTT6y
-	 j8srSWgCkkcVZbpCbzrBgU+RkDuEFpeNQP3O3Fk20njQaGWcHaBfyRNmxyAwU40d9k/Qh
-	 QJhVZYVxX2kzNYAe4XOGPDVktbz+4P3zJ8bs0E0iVyZLEQ4YC4if60zAFRPM0moL0d/9f
-	 OC04e7aKb/P2hc6HS8N3s1GAUXYAHx8segZ4u+jixjhLzV3/dMKuySiWofdRNnYA2aeJY
-	 +Y12cXAg2eWZs4VGCDb3M7oHiFr+IXNIP4PY/czsa9nzvoi/q0P7xMJqf5sKwL9OlAQ==
+	t=1798508073;
+	b=3cSfavd8QbbEqNSdJ6NyofXKxWYFNS/6NCGeYGQoNFyHQqO7R4aNChZSVok7DIokokRB
+	 Ur3ynlx/3w3c/hzfLd+B1WX8OsyIV0h+VwlpB94eULghsvrMSHcq/DqRNEYVTV+W6vaWp
+	 38ci6M1k4DtkN+5ryeUX10lCKdBJrmWNK8vXJ9227ygLIRQPGhtARdDFkjVUmfE9wbiu+
+	 UKVQRMESlzYWiIf1YqhMfgnnG7ewGEb75TBLEquR71ZCGHUNyaOGIA8dvmeVAwz6BbILu
+	 GR/0PLaQpFP9zHjy8y9sbCC/gfdQJp777Badlwl5Oq09U0Xi3IQxLqbM8pdyNnlnwEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507880;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=i8+HpCMNe9m77INLjFljP96Jq8hMjonWu43CQeJZQVQ=;
-	b=hHq4+K2Fe65M6WSMpOwIKPMmBC55U8o9eZAJjE0w0+W8/cy+aQ7q88Ai4fQCVwOUmpHm
-	 RnFnz3vn6FiS/TW0Y4QkN8otCeD3wXzTle5rcr//vY5ZbvKVVPw1p67kF9BkCriC/k0vP
-	 AxsfY0mFtCtDijsQyuzzAOJByAe7woe0/X78EmL/vWx1nfYEOY0r9suw41rbjU4p0IZcj
-	 hfe6pqf7oe1rErDSIgTRMlne5Jq4OcsfbViQq6gyc3OruYnZMlmGoyb4ezGKyLhlyNXW9
-	 irkRCj1GpD+1t5pF5kdRyiYp8bQ7UHtGbx+evIfK3745HfXK3rX4/UWQQhIAcIknFDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798508073;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=W2Ngngz2JPXy0yxDpqZ6Y3+nlp3IgKBKQ85xMd/yDxI=;
+	b=XBAKGOvbm3Vocfvg3RRD3rlBFCSZaauIuMXXI9kzfnVmwGnyCHjlz9hI3r5/DIkbOmGV
+	 CqnepfNUBssCSDQ5HZMyz+o0g54Sd1LeBvmrzFtWJZA6qE2jA7cr4O9t1LqzAa0D9mUT1
+	 i6f7PFY0vfgNmJnDChhNqW4sGCJzz3l3LSVfx4E4uI6nSpAFklJjfi9eQ56fl7RE1U0wy
+	 0gj6GoODpd7anVsJ/1eyjcfm2GFzpfFWWZg2o9/D6/VPhHqTmnwOWzHOdfUSnN0roDwEc
+	 4NyUce7t5qNNifPF2wWdVvSp3bC5K55Gvh0hy0n1Jgl8UcQhhDguONa1BhFJwsBPRwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXwYORqX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=EX4FBIjK;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D833E606A686;
-	Tue, 29 Dec 2026 01:31:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37CD606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:34:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E37CD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXwYORqX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC9FD1F008B0;
-	Tue, 29 Dec 2026 01:31:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507880;
-	bh=i8+HpCMNe9m77INLjFljP96Jq8hMjonWu43CQeJZQVQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NXwYORqXDnvHcyJadSU1IX7uIUMgOdjF8LTazUaMwC8k0lpeB9au9bEIhck7usGDv
-	 E1CeWUw0es3vzdo5gS1ojShH3Zn6fDBvOItLbqJOxloTjwrt4a4o2NO1HqJr+5My1T
-	 Aico9xfJTrFHuO35tLFDQYg1M6xEEPGPyVxraPPYrAsK2mUf25yJ5rmhlstSH+agk5
-	 RHN6GemTb5Ky27ovxvWURBeY3PG6cDWB3aOGNIa7/Pu414xbqrJxa9+aKEkjqS3gr6
-	 QBfRaKSpmuF9FTj2lnH+lhl6ntVU/R3jMl715iPeofL9SNK2jP86dyouc+cXbj8hXq
-	 cYS2rfEegB5hA==
-From: Pasha Tatashin <tatashin@kernel.org>
-To: akpm@linux-foundation.org,
-	artem.bityutskiy@linux.intel.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	david@kernel.org,
-	dmatlack@google.com,
-	graf@amazon.com,
-	juri.lelli@redhat.com,
-	kexec@lists.infradead.org,
-	liveupdate@lists.linux.dev,
-	luto@kernel.org,
-	mingo@redhat.com,
-	pbonzini@redhat.com,
-	peterz@infradead.org,
-	pratyush@kernel.org,
-	rafael@kernel.org,
-	seanjc@google.com,
-	ssengar@linux.microsoft.com,
-	tglx@kernel.org,
-	tim.c.chen@linux.intel.com,
-	tony.luck@intel.com,
-	vincent.guittot@linaro.org,
-	vinicius.gomes@intel.com,
-	x86@kernel.org
-Cc: bsegall@google.com,
-	dietmar.eggemann@arm.com,
-	eddie.dong@intel.com,
-	hpa@zytor.com,
-	kprateek.nayak@amd.com,
-	kvm@vger.kernel.org,
-	lenb@kernel.org,
-	liam@infradead.org,
-	linux-acpi@vger.kernel.org,
-	linux-edac@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-pm@vger.kernel.org,
-	mgorman@suse.de,
-	mhocko@suse.com,
-	mtosatti@redhat.com,
-	riel@surriel.com,
-	rostedt@goodmis.org,
-	rppt@kernel.org,
-	sheng@linux.intel.com,
-	vbabka@kernel.org,
-	vschneid@redhat.com
-Subject: [PATCH v3 17/19] sched/deadline: Avoid O(N^2) dl_server bandwidth walks during root_domain rebuilds
-Date: Mon, 28 Dec 2026 20:30:17 -0500
-Message-ID: <20261229013019.4014719-18-tatashin@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261229013019.4014719-1-tatashin@kernel.org>
-References: <20261229013019.4014719-1-tatashin@kernel.org>
+	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=EX4FBIjK
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=W2Ngngz2JPXy0yxDpqZ6Y3+nlp3IgKBKQ85xMd/yDxI=; b=EX4FBI
+	jKX+jO+VkyGsjbcJWMYbbrjYK5QXdDqplpQFjwfwvFRWWy9fXUg0jWJgIfz1VOFML7iji1ujZbca4
+	j/N37kX2yZnQexT0xdINKuRM97CvM3gQ86lt1ZcFCCsQigPq0YXkt9uhVeYVL75aK1wbtPEKtlfrb
+	ycp+uJGQAOHlK3unF9VO+Cv5tQtz9bOnogy6g98B4Y2tx2HIQtMHBJDvYTDBAuUOB3PVfn7tBd1OW
+	Zu1Knj2E0KEfQzU5c51t34b9IrkobfAsExDxTcH+HHbE3kMEOhgmva+1to6s9TPUrQzAgpQW2NQnh
+	7ylyN7OJkQ9DAY0Khdh2lVG4+Bmw==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.1)
+	(envelope-from <riel@surriel.com>)
+	id 1xiM6A-00000009sdW-3TTK;
+	Tue, 29 Dec 2026 01:33:58 +0000
+Message-ID: <2b677de36830a90ad41bd9b105f9c38c0703d939.camel@surriel.com>
+Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before
+ giving up on reclaim
+From: Rik van Riel <riel@surriel.com>
+To: Barry Song <baohua@kernel.org>
+Cc: Matthias Goergens <matthias.goergens@gmail.com>, 
+	akpm@linux-foundation.org, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org,  David Hildenbrand	 <david@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett"	 <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo	 <harry@kernel.org>, Lance
+ Yang <lance.yang@linux.dev>, Johannes Weiner	 <hannes@cmpxchg.org>, Michal
+ Hocko <mhocko@kernel.org>, Qi Zheng	 <qi.zheng@linux.dev>, Shakeel Butt
+ <shakeel.butt@linux.dev>, Kairui Song	 <kasong@tencent.com>, Axel Rasmussen
+ <axelrasmussen@google.com>, Baoquan He	 <baoquan.he@linux.dev>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Minchan Kim <minchan@kernel.org>,
+ Oleksandr Natalenko <oleksandr@natalenko.name>, Brian Geffon	
+ <bgeffon@google.com>, Steven Barrett <steven@liquorix.net>, Suleiman
+ Souhlal	 <suleiman@google.com>, Yu Zhao <yuzhao@google.com>
+Date: Mon, 28 Dec 2026 20:33:58 -0500
+In-Reply-To: <CAGsJ_4yRBfKiiRc=pXswLukDi2yqteCks6cB+yMije=ANFtk_g@mail.gmail.com>
+References: <20261227122107.169580-1-matthias.goergens@gmail.com>
+	 <20261227122107.169580-2-matthias.goergens@gmail.com>
+	 <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com>
+	 <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com>
+	 <cd126f77379fc97ee1c340c1cc40181202505e89.camel@surriel.com>
+	 <CAGsJ_4yRBfKiiRc=pXswLukDi2yqteCks6cB+yMije=ANFtk_g@mail.gmail.com>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,186 +111,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Every CPU runqueue carries a default deadline server (fair_server, and
-optionally ext_server). Whenever a root domain is rebuilt on CPU hotplug
-or cpuset changes, bandwidth accounting currently walks all active CPUs
-in three separate O(N^2) passes (O(N^3) across sequential hotplug): once
-while detaching CPUs onto the default root domain, once while attaching
-them to the new root domain (recomputing extra bandwidth on each partial
-span only to discard it milliseconds later), and once in
-dl_clear_root_domain() while resetting and re-adding each CPU's server
-bandwidth with interrupts disabled.
+On Tue, 2026-12-29 at 08:35 +0800, Barry Song wrote:
+>=20
+> That said, I think we might want to avoid adding a
+> current_is_kswapd() check as well. It may not be worth the extra
+> complexity for such an extreme case,=20
 
-We still need the root domain's total bandwidth updated while each
-runqueue is online so concurrent debugfs or sched_ext bandwidth updates
-do not underflow or spuriously return -EBUSY. With CONFIG_CPUSETS
-enabled, accumulate only total bandwidth in O(1) when attaching a CPU
-and defer updating per-CPU extra bandwidth to the single rebuild pass at
-the end (leaving !CONFIG_CPUSETS unchanged). Replace the nested loop in
-dl_clear_root_domain() with one pass to sum total bandwidth and a second
-to update extra bandwidth, and make the helper static.
+I suspect we might actually need that one.
 
-2-socket, 480-CPU Intel Xeon 6985P-C (N=479, mean of 10 runs):
-  Offline:   4.90 s ->  3.71 s (-24.3%)
-  Online:    3.83 s ->  2.31 s (-39.8%)
-  Total:     8.73 s ->  6.02 s (-31.1%)
-  dl_clear_root_domain() (cpu479, via dl_clear_root_domain_cpu() after):
-    4,866.8 us -> 68.7 us (-98.6%) off / 4,915.6 us -> 69.8 us (-98.6%) on
-  dl_rebuild_rd_accounting() (cpu479 offline / online):
-    4,922.2 us -> 77.9 us (-98.4%) / 5,161.3 us -> 79.9 us (-98.5%)
+The rwc->try_lock field also controls whether page
+reclaim waits on the mapping->i_mmap_rwsem(), which
+could conceivably be held by some task waiting on
+kswapd?
 
-2-socket, 512-CPU AMD EPYC 9B45 (N=511, mean of 10 runs):
-  Offline:   3.50 s ->  2.99 s (-14.6%)
-  Online:    2.12 s ->  1.61 s (-23.8%)
-  Total:     5.62 s ->  4.60 s (-18.1%)
-  dl_clear_root_domain() (cpu511, via dl_clear_root_domain_cpu() after):
-    1,755.4 us -> 13.0 us (-99.3%) off / 1,772.8 us -> 20.4 us (-98.8%) on
-  dl_rebuild_rd_accounting() (cpu511 offline / online):
-    1,753.4 us -> 14.5 us (-99.2%) / 1,773.3 us -> 22.0 us (-98.8%)
-
-Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-Tested-by: Saurabh Sengar <ssengar@linux.microsoft.com> # boot
----
- include/linux/sched/deadline.h |  1 -
- kernel/sched/deadline.c        | 66 +++++++++++++++++++++++-----------
- 2 files changed, 45 insertions(+), 22 deletions(-)
-
-diff --git a/include/linux/sched/deadline.h b/include/linux/sched/deadline.h
-index 273538200a44..6f03357f05c7 100644
---- a/include/linux/sched/deadline.h
-+++ b/include/linux/sched/deadline.h
-@@ -31,7 +31,6 @@ static inline bool dl_time_before(u64 a, u64 b)
- 
- struct root_domain;
- extern void dl_add_task_root_domain(struct task_struct *p);
--extern void dl_clear_root_domain(struct root_domain *rd);
- extern void dl_clear_root_domain_cpu(int cpu);
- /*
-  * Return whether moving DL task @p to @new_mask requires moving DL
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 33fea0ce25dc..ebf403c663e9 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -2026,9 +2026,20 @@ void __dl_server_attach_root(struct sched_dl_entity *dl_se, struct rq *rq)
- 	if (!dl_se->dl_bw_attached)
- 		return;
- 
--	dl_b = dl_bw_of(cpu_of(rq));
-+	dl_b = dl_bw_of(cpu);
- 	guard(raw_spinlock)(&dl_b->lock);
- 
-+	if (IS_ENABLED(CONFIG_CPUSETS)) {
-+		/*
-+		 * Keep total_bw populated while rq->online is set so concurrent
-+		 * dl_server updates (debugfs, sched_ext) cannot observe zero
-+		 * bandwidth before dl_rebuild_rd_accounting() updates extra_bw.
-+		 */
-+		if (cpu_active(cpu))
-+			dl_b->total_bw += new_bw;
-+		return;
-+	}
-+
- 	if (!dl_bw_cpus(cpu))
- 		return;
- 
-@@ -2094,8 +2105,9 @@ static int __dl_server_attach_bw_locked(struct sched_dl_entity *dl_se,
- 	 * Always update @rq->dl.this_bw, but only update @dl_b->total_bw
- 	 * (and run the overflow check it gates) while this CPU is active.
- 	 *
--	 * This mirrors dl_server_add_bw() during root-domain rebuilds, which
--	 * only publishes bandwidth from active CPUs into @dl_b.
-+	 * This mirrors dl_clear_root_domain() / dl_server_sum_bw() during
-+	 * root-domain rebuilds, which only publishes bandwidth from active
-+	 * CPUs into @dl_b.
- 	 */
- 	if (cpu_active(cpu_of(rq))) {
- 		cap = dl_bw_capacity(cpu_of(rq));
-@@ -2134,7 +2146,8 @@ static void __dl_server_detach_bw_locked(struct sched_dl_entity *dl_se,
- 
- 	/*
- 	 * Update @dl_b only while this CPU is active, matching
--	 * dl_server_add_bw() during root-domain rebuilds.
-+	 * dl_clear_root_domain() / dl_server_sum_bw() during root-domain
-+	 * rebuilds.
- 	 *
- 	 * If this CPU is inactive, its bandwidth is not currently accounted in
- 	 * @dl_b->total_bw: either attach skipped adding it, or a rebuild
-@@ -3591,18 +3604,22 @@ void dl_add_task_root_domain(struct task_struct *p)
- 	raw_spin_unlock_irqrestore(&p->pi_lock, rf.flags);
- }
- 
--static void dl_server_add_bw(struct root_domain *rd, int cpu)
-+static void dl_server_sum_bw(int cpu, int cpus, u64 *total_bw, s64 *extra_bw)
- {
- 	struct sched_dl_entity *dl_se;
- 
- 	dl_se = &cpu_rq(cpu)->fair_server;
--	if (dl_server(dl_se) && dl_se->dl_bw_attached && cpu_active(cpu))
--		__dl_add(&rd->dl_bw, dl_se->dl_bw, dl_bw_cpus(cpu));
-+	if (dl_server(dl_se) && dl_se->dl_bw_attached) {
-+		*total_bw += dl_se->dl_bw;
-+		*extra_bw -= (s32)dl_se->dl_bw / cpus;
-+	}
- 
- #ifdef CONFIG_SCHED_CLASS_EXT
- 	dl_se = &cpu_rq(cpu)->ext_server;
--	if (dl_server(dl_se) && dl_se->dl_bw_attached && cpu_active(cpu))
--		__dl_add(&rd->dl_bw, dl_se->dl_bw, dl_bw_cpus(cpu));
-+	if (dl_server(dl_se) && dl_se->dl_bw_attached) {
-+		*total_bw += dl_se->dl_bw;
-+		*extra_bw -= (s32)dl_se->dl_bw / cpus;
-+	}
- #endif
- }
- 
-@@ -3623,26 +3640,33 @@ static u64 dl_server_read_bw(int cpu)
- 	return dl_bw;
- }
- 
--void dl_clear_root_domain(struct root_domain *rd)
-+static void dl_clear_root_domain(struct root_domain *rd)
- {
--	int i;
-+	u64 total_bw = 0;
-+	s64 extra_bw = 0;
-+	int i, cpus;
- 
- 	guard(raw_spinlock_irqsave)(&rd->dl_bw.lock);
- 
--	/*
--	 * Reset total_bw to zero and extra_bw to max_bw so that next
--	 * loop will add dl-servers contributions back properly,
--	 */
--	rd->dl_bw.total_bw = 0;
--	for_each_cpu(i, rd->span)
--		cpu_rq(i)->dl.extra_bw = cpu_rq(i)->dl.max_bw;
--
- 	/*
- 	 * dl_servers are not tasks. Since dl_add_task_root_domain ignores
- 	 * them, we need to account for them here explicitly.
- 	 */
--	for_each_cpu(i, rd->span)
--		dl_server_add_bw(rd, i);
-+	cpus = cpumask_weight_and(rd->span, cpu_active_mask);
-+	if (cpus) {
-+		for_each_cpu_and(i, rd->span, cpu_active_mask)
-+			dl_server_sum_bw(i, cpus, &total_bw, &extra_bw);
-+	}
-+
-+	rd->dl_bw.total_bw = total_bw;
-+	for_each_cpu(i, rd->span) {
-+		struct rq *rq = cpu_rq(i);
-+		u64 bw = rq->dl.max_bw;
-+
-+		if (cpu_active(i))
-+			bw += extra_bw;
-+		WRITE_ONCE(rq->dl.extra_bw, bw);
-+	}
- }
- 
- void dl_clear_root_domain_cpu(int cpu)
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+--=20
+All Rights Reversed.
