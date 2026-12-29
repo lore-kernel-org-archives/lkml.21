@@ -1,91 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798521478;
-	b=1R/YEtjmCgrbr6edKXrtM1Kcyyft7baNUMq9d7zxLzsiu3x6oRKpO8T3jWSVFUhx43v+
-	 xlswq/ATE9l3DicUmIXhtuPkk8EziHuUyiGnCQX8zr5UxdHhhaFj8NU4VBRnAlJMzlOGA
-	 HXPeBT66ngfiwN6dErux5Nwf1tD/Pkck4+KRjpmmwdKAB9n4afe2Je/gOV7RT42lrsoYy
-	 mdhViY8LHVKQElJYYto8i4aP4HPYSvJ9h1WO9pGb24zMwPMiZC/DxlRRijpdcapmwbJJj
-	 ug3GDejZsTh5Oi95viJ2zVMndNjlrvWoK7b6UgFS6ibpV0RyLUOZEJIpDO5KN7uP/XA==
+	t=1798521913;
+	b=HLQzpa7iLmmC/2i1IQMkvgClfDh99Dxh0HGVnXJARlgk6zkltSkSAKT1bDDeu8NWk+BF
+	 X0oUTx8ichywoJ3xh8J577v2wjxFHWZtGxf1eJApCQX5RYkm1eRXnQHJKA8iObFSFe+9C
+	 K2RnbiIYiSA5k9hSMHRH2KC+XMHpUPXIFwuAV4rYEUrD7iistnNCUQHCFlMsvI5oExpgT
+	 PG0i195a4331DaWqiNeHuFfEKnSo38v94Coeou3QSHRRP1vwFbxXIcWap8CeiNoaUs4rS
+	 aRRWbn6dOLg+Djrl8DiAtpPnsjuoEYsFNKk0ca+myMG1NgoNkZkGLLikdUXxKaCqXsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798521478;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rzwbaoMoE0wNX13kkFvO5/lib7t3I4IV0ENPIQYCJms=;
-	b=T95jAqs+Opz8xoqV2Ucv40+cl+qBHujkrEkUIuNXGkSYOlYvCR8dR3LAUbsnVhZylUt6
-	 lt0uVsYpzv7WrrXuXNtaOmPPU4kmglrvfEXnrX3uQEWtsQQeLS2+GJfdTqNX30m/IsZzj
-	 Um19zwIp8eQ1Wm35IZ5fcXJAwf1O4+qS58Rp7+xX6+QEebKOuarFfVHlZoucXLlLgxiAq
-	 aFJzlTmi/wIvA/KoprPlsUMTO1D50ZHkYG7BMK+SphYH66dMM7YhSE58tOCOEUD5kR+jB
-	 qqv2BNqzIg58LltF2NlON0f5wt1853BMbGDscxwel6rAIudG5FvfkQaXR3H2l+cFw5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798521913;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=+vsUP2s/x12Diw9EJuVQzuOtlynE90MeTnSduI/Q6YA=;
+	b=ip6K2xErbv/9VAbrWMmxwK1m7ASNkzdFx2dYoG0ogXqrLB9KZyKC4xY6frZbOF8OKwL9
+	 e1arc7VGDTK8yRiqDqiFLijFlxkWl7al9XrKoPMjnkoJO7PWpzXwd2WaVyRQix/is3jHJ
+	 m2OskGGRSru8InYTC1XFjv0jmP45ifntN+jQc9wvPu4GeCJsFodhhVWycWnZ5qd9sJ5xz
+	 nIDoatG2fJFDU8QiBy7Ytf9RJzQsNpJHEjagQY0DiDhM/3EFh1MpwJ6T/0ItMcHUoJ2mS
+	 85e47D5I0W9xCR7WMJM03xyGWc6IXLmdAujBjV5DMemnSMxSt9zYc8EvGh2RXgFeojA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZUcH6+Hj;
-	arc=none smtp.remote-ip=209.85.167.49
-Received: from mail-lf1-f49.google.com (mail-lf1-f49.google.com [209.85.167.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=NN484QlB;
+	arc=none smtp.remote-ip=44.246.68.102
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC96D606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 05:17:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC96D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DEEB606A31F;
+	Tue, 29 Dec 2026 05:25:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DEEB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZUcH6+Hj
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c5cc57c6cfso3301053e87.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:17:57 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=NN484QlB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798521476; x=1799126276; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rzwbaoMoE0wNX13kkFvO5/lib7t3I4IV0ENPIQYCJms=;
-        b=ZUcH6+Hjx+7HX+kmr4fQ+G40m7NEBsYV9/RyjYZYmsF4tYKU/VtnqD8QaAn1RzBcuM
-         i28MPA1NSA65LnGP+GBJF/3exURt1NPq7CEnY7qsRhzAbEu2ZNV3WinmY5BcXLqy/tHP
-         1FT5ptydBjUG8USzl0XJ51VqOaM2Qvvw7xAqzf01LyvozbaWBYJm1KBJYv0nsQYLEFDr
-         BbC9rXy9TeJwGceXj9UiEgx6gTmBNBTlmkBpBS4zrAScE9vvtyV/OqpzXn+klh6pV6W9
-         iMcacsvODQrtKXaFU3ttF53w2kNptDFERU8S/UXpSOuddPJPXmb5zAOZT0GQ186UfiuO
-         FcUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798521476; x=1799126276;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rzwbaoMoE0wNX13kkFvO5/lib7t3I4IV0ENPIQYCJms=;
-        b=kySUMEy7JqX4XTIQyRybTH+ZlqY5h191uGlyQxnlx6HwMj1+GZS2VAXdQ09dgNnVfJ
-         sUG2x/SW1Dfe1H1u6sRMWWeTFTrm9QpBYQnhEOpS/Gy+8ov9E7DKA7GDqPHpzN7dJeWC
-         QBhCalf8nURO7tWBCtUvkfSlZYAUGnYLwhSkzXrmpHTYi8wx3QvW7cQQQFPTkM1mjeWk
-         BTsl77xMEvzldls8AAnR6vY5c4NtkwFoRH5yvIjSVQZWfGcP93j3C6axyvRn54CUcgha
-         MPRIKNNa6wm+hOtOnVLJRX9tRyz46omk6t0gN/f+vpAvqlNEykZPW0vCPErSosj6HlL9
-         shRw==
-X-Forwarded-Encrypted: i=1; AL+hErGZqExt/KXYcqiErlIQ5WMVrH2y8oHPkLoVKtTPFipp1Gvax/RwsHC94fsFCrloHadozMFN+gLekgj94tQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmeu5Qymbf42NLsi6T+hciTHjuGkocnGfY7W1rZM1zh9Y5gVlo
-	em2TlIipXiNue7BCLTUFMk42EbxRK4WsWpOAnyDxGao19PpNlu1Nb5E6
-X-Gm-Gg: AZFdTZeuqyT4lJe3WxdM4h1nevPX3zapaQZUWXj6qGZ35WkvMGGuXSidV2HDNJoPZQ2
-	vuISYByJxQRK/QOjHxE/sgNdD+OXqTuGHHx/SLlUNqumZqxi+4MusgOyY0s4g1HFLghfzkkXivI
-	NdAlfzHAn57mDt7RJttTSPFDQJqEFXCVn1tkcHt3Mc3ylfxHFGpTGz99CpaEBqeY9YBMlsgF1Io
-	atJbEYL6E7H6KYvD0R45n5g2uHeWuwbhwnKtVZqZV4OLaI11ZMKdeZGtTgX+ToUjAZDJ3vzRv9Q
-	zuISKfrQIKtfy05izDleVKQeotadejlUbHCL9j3TNGFpn6ZV1EEIdRi+rkhn0Ilcjf37I2/I/kR
-	xg4BkY35mv3RlBrss2VtTv04k8cCXREFN6PltQFMNohSZ/W6Vb4qXr9I/amY+pnWqAiCvBClwfo
-	+a9l++u7HfqXmT+Y8+9tLMA5OjpQIU/tODK5I6rNiaTDXBgIYtRALRrAWH+5CYJkxORw5452hLe
-	lu/QN1IDqZASY5s1xXtONQPWmK0RHeybRRlWHRIvJwP34JzxzUXYYxvjeapWt7TxBDKY242R+MH
-	EO6+sFLxwo943B3e9H7vIzWZM18BLnROwLXYk91Fs5Mc7A/ZSPuD9vGcDqFJi37jjUboVDviO/x
-	U1I4KfUjcjdbI
-X-Received: by 2002:a05:6512:696:b0:5be:5199:1c11 with SMTP id 2adb3069b0e04-5c5a3d2cf82mr5097735e87.60.1798521475572;
-        Mon, 28 Dec 2026 21:17:55 -0800 (PST)
-Received: from localhost ([185.169.100.78])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57ea0a4absm5661835e87.50.2026.12.28.21.17.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 21:17:55 -0800 (PST)
-From: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH rtw-next] wifi: rtlwifi: rtl8192ee: do not start the keep-alive of the firmware
-Date: Tue, 29 Dec 2026 08:17:53 +0300
-Message-ID: <20261229051753.3265-1-i.t.akhmetshin@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.3
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1798521913; x=1830057913;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=+vsUP2s/x12Diw9EJuVQzuOtlynE90MeTnSduI/Q6YA=;
+  b=NN484QlB6E52I77DCfyH7gt2S6yi0rVNThDW/Qs1bOvmM3EzvizA2LvG
+   X64Y3E9L8+4kTllHerQ9t5l+ULGITr9n1fMEJWjEWT8K1i87iu7r+hacP
+   YMj9Kh8ouwnktcdgj/kXcxl/fhkRA1Y+dD1LelgNH7JJkRepTaHQhHCxK
+   Nh1KsEq+DR1/Vy1AVQM3eQySlt3Q868eP6GHdf2GG4K0VYif69NXLxFc3
+   k//2LGahgipYs32b1PbFVv9+sYj7bGVEvMPFkglY9VI5rhe6vGkJQ3S3c
+   bHFBabw6VBYDjdfl2vHODipSnRGZJZ99UgWk0T5XkUH/9hkFdnk/vvIUp
+   Q==;
+X-CSE-ConnectionGUID: FvVP19rITMC1HCYGJa+KYQ==
+X-CSE-MsgGUID: ncEFvxqjSmal3qXOwDv8ZA==
+X-IronPort-AV: E=Sophos;i="6.29,133,1794873600"; 
+   d="scan'208";a="38227158"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 05:25:12 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:21377]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.54.169:2525] with esmtp (Farcaster)
+ id 59664d07-f409-4502-8c46-e1e08a406acc; Tue, 29 Dec 2026 05:25:12 +0000 (UTC)
+X-Farcaster-Flow-ID: 59664d07-f409-4502-8c46-e1e08a406acc
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Tue, 29 Dec 2026 05:25:12 +0000
+Received: from dev-dsk-wanjay-2c-d25651b4.us-west-2.amazon.com (172.19.198.4)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Tue, 29 Dec 2026 05:25:12 +0000
+From: Jay Wang <wanjay@amazon.com>
+To: <linux-btrfs@vger.kernel.org>, David Sterba <dsterba@suse.com>
+CC: Chris Mason <mason@kernel.org>, Qu Wenruo <wqu@suse.com>, Filipe Manana
+	<fdmanana@suse.com>, Boris Burkov <boris@bur.io>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH] btrfs: keep empty block groups with pinned bytes on the unused list
+Date: Tue, 29 Dec 2026 05:25:11 +0000
+Message-ID: <20261229052511.23580-1-wanjay@amazon.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,49 +84,72 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-After an association the driver sends H2C_92E_KEEP_ALIVE_CTRL with 0xff,
-which sets every flag. Bit 2 selects an ARP response instead of a null
-frame, but this driver never tells the firmware where in the reserved pages
-that frame is.
+When the last extent of a block group is freed, the block group is added
+to fs_info->unused_bgs while the freed bytes stay pinned until the
+transaction commits.  If the cleaner processes the list before that,
+btrfs_delete_unused_bgs() takes the block group off the list and skips
+it.  Nothing adds it back when the bytes are unpinned, so it stays
+allocated and empty until new extents are allocated in it and freed
+again, a balance, or the next mount.
 
-On a router with an RTL8192EE as a station, the AP went off the air for
-about a minute, for all of its clients, ten seconds after each association.
-Ten seconds is the period given in the command. With the keep-alive off
-this no longer happens. The frame that the firmware sends was not captured,
-so what exactly upsets the AP is not known.
+This has been so since commit 437944465487 ("btrfs: Don't remove block
+group that still has pinned down bytes"), which noted it as a minor side
+effect.  It is not minor when all unallocated space belongs to data block
+groups: after a big file is deleted no metadata chunk can be allocated,
+and creating files fails with ENOSPC while df reports gigabytes free.
 
-Switch the keep-alive of the firmware off. mac80211 checks an idle
-connection by itself.
+Keep an empty block group with pinned bytes on the list, so that a later
+run of the cleaner deletes it, as is already done for block groups that
+tasks may still need.
 
-Tested with an RTL8192EE as a station (big-endian MIPS, Linux 6.18 with
-backported wireless and other rtlwifi changes). On Linux 7.4 this is
-compile tested only.
+Tested on an 8 GiB filesystem: fill it with one file, delete the file,
+sync, wait 45 seconds, create small files.  To hit the window every time,
+a test-only change woke the cleaner and slept 3 seconds in
+btrfs_commit_transaction() right after the delayed refs were run:
 
-Fixes: b1a3bfc97cd9 ("rtlwifi: rtl8192ee: Move driver from staging to the regular tree")
-Signed-off-by: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
+                        data chunks after delete    small files
+  without this patch    7663 MiB, 0 MiB used        ENOSPC at ~85000
+  with this patch       12 MiB                      all 300000 created
+
+The failure was first hit by a full-disk stress test, where it shows up in
+some runs only.
+
+Fixes: 437944465487 ("btrfs: Don't remove block group that still has pinned down bytes")
+Signed-off-by: Jay Wang <wanjay@amazon.com>
 ---
-RTL8188EE, RTL8192CE, RTL8192CU, RTL8723BE and RTL8821AE send 0xff too. I
-did not test whether their firmware does the same, so this patch leaves them
-as they are. I can change them as well if you prefer.
+ The block group could also be queued again from unpin_extent_range() once
+ it has no used, reserved or pinned bytes.  I kept the change next to the
+ existing retry in btrfs_delete_unused_bgs(); tell me if you prefer that.
 
- drivers/net/wireless/realtek/rtlwifi/rtl8192ee/hw.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ fs/btrfs/block-group.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/hw.c b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/hw.c
-index 0004891..aba537c 100644
---- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/hw.c
-+++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/hw.c
-@@ -659,7 +659,11 @@ void rtl92ee_set_hw_reg(struct ieee80211_hw *hw, u8 variable, u8 *val)
- 	case HW_VAR_KEEP_ALIVE: {
- 		u8 array[2];
- 
--		array[0] = 0xff;
-+		/* Off: 0xff also selected an ARP response as the packet, whose
-+		 * location in the reserved pages is never set. mac80211 checks
-+		 * an idle connection by itself.
-+		 */
-+		array[0] = 0;
- 		array[1] = *((u8 *)val);
- 		rtl92ee_fill_h2c_cmd(hw, H2C_92E_KEEP_ALIVE_CTRL, 2, array);
- 		}
+diff --git a/fs/btrfs/block-group.c b/fs/btrfs/block-group.c
+index 3c8230e629f0..b9b6be587376 100644
+--- a/fs/btrfs/block-group.c
++++ b/fs/btrfs/block-group.c
+@@ -1669,6 +1669,15 @@ void btrfs_delete_unused_bgs(struct btrfs_fs_info *fs_info)
+ 			 * system_space_target() relies on to ensure head room for
+ 			 * mass deletion.
+ 			 */
++
++			/*
++			 * An empty block group can have pinned bytes until the
++			 * transaction commits, and nothing queues it again when
++			 * they are unpinned. Keep it on the list until then.
++			 */
++			if (block_group->used == 0 && block_group->pinned > 0)
++				btrfs_link_bg_list(block_group, &retry_list);
++
+ 			trace_btrfs_skip_unused_block_group(block_group);
+ 			spin_unlock(&block_group->lock);
+ 			spin_unlock(&space_info->lock);
+
+base-commit: 791134590b0174913efc2207f4c44329769c4802
+-- 
+2.47.3
+
