@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546753;
-	b=e0vXJ4+bI22zisbRkoiOm/dLos5L0bJP9Pvi6THlwLOcSgWbpLHGMnnI0o3aYwozX52n
-	 Ovc2UVia+hYPfnxIAGTOtRqAxzYp037oxkEL8HlIamE8336PBl/rjmltdtR/vwj8qbhHd
-	 akCX+/8HW84UXM5ma5HtTBi958H+R0LL9CZGDsOcsieTEwu3cwQEm1/doRtJ0Eyhs1nth
-	 ToMpSDg1y/4Q0xeK6duG/qCWNSwoRsBwhMg+r4VjpTDrMN2Zpqt0Dx2lBXxMaNWe6Zdos
-	 Vdw8X5D9Sh6qNxTkpRLigosE177vNLNuX/8QVd5hmqnNMh9rF5kU0bVfeGooZQEXaeg==
+	t=1798546773;
+	b=Mc6GdfPCqPEgL8sg1tZMj2J8/RCYdXvZIJvVWmniCjw/I8II73IRDFOXjTxJ77teguBq
+	 ws7swE+Pgiz60gKpe2DrD4nwA27/p7SrCLwC6UmLj3LdJS2sHUUUn3rh3UJyaaV3G7E5e
+	 4fyDpR0KyFYmROy2fCQDjMVESK6mNHp6osROrrZ3xHaPVXINWDvh4zXWYtTNbv8MdIqW+
+	 z9UjBwziK0EuWswL5uPi438ZF7ynpxloisYpq2OcUBfllawlQ+8WjWJzrxTJ16NEzMbAw
+	 ZGPN1w2FECjvcuiDMJ0rQfJPrDR5fy+cHSSerZeI0HBi8vAETtkg/EBeVTkLxD0GCDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546753;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=t41jpO1Vvcx6Z3zvn/wJ7RBe/q4UY8gTL5TNGbmzcxU=;
-	b=oKChwhJntMDmGPZ7FxHc1ZvMUnrnaW0zgshJwEKvHiNLj169FLF8Au0TOLodGfD4KsZm
-	 K9qFy95JO9/l0FOVK8y3jeZp8v6XhconHyb8qsyo9wLrSur5GgoPiZQVbWL/ahy0rp3T/
-	 U1jfZPEPCMqVVbhWTkMdP+uJCzSdUBbl8Vlfvb9Cwzyrt6CHDOwJ78YCq9WmTbQS3kBOG
-	 o5HA7yM9dMELI0QZDF/ud1GCNSh1VGehMBQG3s8fETavhC7Azi8M0020KxgKU5Vtz2DaE
-	 ye8c5KwQJ0puhYCdtbjWJdj0k7laVTGQKd40NPDxpQbK/8NJ3YgUdK7BzId6joLcACQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546773;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=2B2JgTbVChZZIKc8M6td/gNIU8lFTxFK/K503Kt0ayA=;
+	b=BxANszCQimu8dxxoZFfDcG+BO/fLNQpHfTMRur6HuHJ1VsDU/VWZoPsEaDiAW4wm76cN
+	 FPLRuqzZCybTKuLbYrfjPjU7Vhm49Z6hX5raHk9N3Y4Amu2HKj/UyCG5v9JP6+B8pWZVz
+	 CzDlslY9GyKiDkWcet3GmNfKTaNLS8vNR24Uxi6P/qkEYU+Zw5Wf1bBhAb0ypJJBLdyP8
+	 gAESRbWdw1JPAvxCIcYxR2NwtYhTTFNawS4ni/xoqz6CExx8qGf0xhfWyYnrM21GmEHe2
+	 Y3n37fLat0zzGuPQKFZPKpxLbCKYkT7np4b5786TtRainNNnB2Z4iCc5JnPcVadYsLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4T9k3nF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=poZEjMsr;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB61606A31F;
-	Tue, 29 Dec 2026 12:19:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8C1606A684
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:19:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8C1606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4T9k3nF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D5021F000D9;
-	Tue, 29 Dec 2026 12:19:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798546753;
-	bh=t41jpO1Vvcx6Z3zvn/wJ7RBe/q4UY8gTL5TNGbmzcxU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=i4T9k3nFyn4UglhkebDYw3eKtoLa/BElpSnhu90PoDPGT45m4HhQZObI/KtkvG6qU
-	 pNW5A9QyH6UCARmwofOt5Ba0YwIEgbsQAJASd09bzjLlB8zOOpFMDJxarBH+9KUZKQ
-	 9UPcTb+KGCUXC5ZnBSNUI5Kj5ByEEOGCmt1y9TrmmWePS/dYzgBGznDmSaXvRURvHA
-	 HE/138ZWnTspXNW7sVfJ90i+yySEP2zjHzQDCSBXN1Gy0N3T6SvzCQDT47HmvcixJl
-	 AESpGxBb8hkKDHATJ3bjcDJH41Z1Ueg5yKHX+xCHrxp3HVF/817fm9fleJQN+UhxR2
-	 CNIjAL5fDnyow==
-Date: Tue, 29 Dec 2026 12:19:05 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v3] iio: trigger: loop: fix use-after-free on configfs
- removal
-Message-ID: <20261229121905.3f20492b@jic23-hlaptop>
-In-Reply-To: <20261229095310.2922822-1-0xbeac@gmail.com>
-References: <20261229095310.2922822-1-0xbeac@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=poZEjMsr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=2B2JgTbVChZZIKc8M6td/gNIU8lFTxFK/K503Kt0ayA=;
+  b=poZEjMsreDjrBAn/SapstNErdj5vuiqgXwStgqBf1eZJeYY6rh6+IKxq
+   JC2NXhwpuxy6xHGAgSBT1G+HcogMJnw0Xw2l7Fh55XgzyPQ+PQBdJLmyC
+   6WXAwfDra5jSAsOoimzOaWmIk0D3XY+MS6Shw0lggeaJ73bjslSmZxJe0
+   U=;
+X-CSE-ConnectionGUID: cg0FvM6GSlWxr9FcvayP9A==
+X-CSE-MsgGUID: gGvQo0UERI+1Jvilb1SWBg==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
+   d="scan'208";a="166675919"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 13:19:23 +0100
+Date: Tue, 29 Dec 2026 13:19:23 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Karol Wachowski <karol.wachowski@linux.intel.com>
+cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org, 
+    Maciej Falkowski <maciej.falkowski@linux.intel.com>, 
+    Lizhi Hou <lizhi.hou@amd.com>
+Subject: drivers/accel/ivpu/ivpu_job.c:328:1-20: ivpu_cmdq_destroy() asserts
+ &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or
+ __must_hold_shared(&file_priv->lock) (fwd)
+Message-ID: <8c53d1d6-abf5-b73e-ec4f-bf4b236138d8@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,179 +67,69 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Tue, 29 Dec 2026 17:53:10 +0800
-Yuansheng Yang <0xbeac@gmail.com> wrote:
+Using __must_hold allows clang to check the callers.
 
-> Removing a loop trigger via configfs frees struct iio_loop_info in
-> iio_loop_release() while the trigger is still referenced by an IIO
-> device, and leaves any running loop kthread behind. Later disabling or
-> re-enabling the buffer calls iio_loop_trigger_set_state(), dereferencing
-> the freed iio_loop_info via iio_trigger_get_drvdata():
-> 
->   BUG: KASAN: slab-use-after-free in iio_loop_trigger_set_state
->   Call Trace:
->    iio_loop_trigger_set_state
->    iio_trigger_detach_poll_func
->    iio_disable_buffers
->    __iio_update_buffers
->    enable_store
-> 
-> Serialize iio_loop_trigger_set_state() and iio_trig_loop_remove() with
-> a mutex. In iio_trig_loop_remove(), stop any running kthread and clear
-> the trigger's drvdata to NULL before calling iio_trigger_free(). In
-> iio_loop_trigger_set_state(), return 0 on disable or -ENODEV on enable
-> when drvdata is NULL, and avoid storing an ERR_PTR() in loop_trig->task
-> if kthread_run() fails.
-> 
-> Fixes: bc2e1126eccb ("iio:trigger: Experimental kthread tight loop trigger (thread only)")
-> Cc: stable@vger.kernel.org # prereq: 8fb20cdf9c86: iio: trigger: free hrtimer and loop triggers on configfs release
-> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+julia
 
-A couple of comments inline and I'm fairly sure a higher level bug that
-should be fixed and will remove the need for one of the checks in here
+---------- Forwarded message ----------
+Date: Tue, 29 Dec 2026 13:09:30 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/accel/ivpu/ivpu_job.c:328:1-20: ivpu_cmdq_destroy() asserts
+    &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or
+    __must_hold_shared(&file_priv->lock)
 
-thanks,
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Karol Wachowski <karol.wachowski@linux.intel.com>
+CC: Maciej Falkowski <maciej.falkowski@linux.intel.com>
+CC: Lizhi Hou <lizhi.hou@amd.com>
 
-Jonathan
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+commit: 86a14330bf0598ce89177cebcc19e2cf810abf44 accel/ivpu: Limit number of maximum contexts and doorbells per user
+date:   10 months ago
+:::::: branch date: 18 hours ago
+:::::: commit date: 10 months ago
+config: x86_64-randconfig-2102-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229130529.GBcQ4Ddz-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
 
-> ---
-> Changes in v3:
-> - Fold the NULL checks on loop_trig into the existing if (state) / else
->   branches while keeping iio_trigger_get_drvdata(trig) inside
->   guard(mutex)(&iio_loop_lock) to avoid a TOCTOU UAF against concurrent
->   iio_trig_loop_remove() and iio_loop_release().
-> - Move the AI-assistance note below the '---' line.
-> - Annotate Cc: stable with prerequisite commit 8fb20cdf9c86 and rebase
->   onto mainline (which now includes 8fb20cdf9c86).
-> 
-> Changes in v2:
-> - Rewrite the commit message to be concise and document the ERR_PTR()
->   handling in iio_loop_trigger_set_state().
-> - Trim the KASAN backtrace per Documentation/process/submitting-patches.rst.
-> 
-> v2: https://lore.kernel.org/r/20261203193202.550807-1-0xbeac@gmail.com
-> v1: https://lore.kernel.org/r/20261202034718.2917551-1-0xbeac@gmail.com
-> 
-> Related hrtimer trigger UAF report:
->   https://lore.kernel.org/lkml/20261201154946.904264-1-rongh7426@gmail.com/
-> 
-> Gemini was used to assist with code path verification, QEMU KASAN
-> reproduction, and drafting the initial patch; the final code and this
-> changelog were reviewed and edited by me.
-> 
-> Notes:
->   Compile-tested with `make W=1 drivers/iio/trigger/iio-trig-loop.o`
->   (0 warnings). Verified 10/10 iterations of the configfs mkdir/bind/
->   enable/rmdir/disable/re-enable sequence in an x86_64 KASAN QEMU guest
->   with 0 KASAN/BUG/WARNING diagnostics.
-> 
->  drivers/iio/trigger/iio-trig-loop.c | 42 ++++++++++++++++++++++++-----
->  1 file changed, 36 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/iio/trigger/iio-trig-loop.c b/drivers/iio/trigger/iio-trig-loop.c
-> index e6bea96cc565..29f57da59e73 100644
-> --- a/drivers/iio/trigger/iio-trig-loop.c
-> +++ b/drivers/iio/trigger/iio-trig-loop.c
-> @@ -18,8 +18,10 @@
->   * element kfifo buffer.
->   */
->  
-> +#include <linux/cleanup.h>
->  #include <linux/kernel.h>
->  #include <linux/module.h>
-> +#include <linux/mutex.h>
->  #include <linux/platform_device.h>
->  #include <linux/slab.h>
->  #include <linux/irq_work.h>
-> @@ -35,6 +37,12 @@ struct iio_loop_info {
->  	struct task_struct *task;
->  };
->  
-> +/*
-> + * Serializes set_trigger_state() and remove(): iio_loop_info may be freed on
-> + * configfs release while a consumer still holds a reference to iio_trigger.
-> + */
-> +static DEFINE_MUTEX(iio_loop_lock);
-> +
->  static void iio_loop_release(struct config_item *item)
->  {
->  	struct iio_sw_trigger *swt = to_iio_sw_trigger(item);
-> @@ -66,18 +74,28 @@ static int iio_loop_thread(void *data)
->  
->  static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
->  {
-> -	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
-> +	struct iio_loop_info *loop_trig;
-> +	struct task_struct *task;
-> +
-> +	guard(mutex)(&iio_loop_lock);
->  
-> +	loop_trig = iio_trigger_get_drvdata(trig);
->  	if (state) {
-> -		loop_trig->task = kthread_run(iio_loop_thread,
-> -					      trig, trig->name);
-> -		if (IS_ERR(loop_trig->task)) {
-> +		if (!loop_trig)
-> +			return -ENODEV;
-> +		if (loop_trig->task)
-> +			return -EBUSY;
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 86a14330bf05 ("accel/ivpu: Limit number of maximum contexts and doorbells per user")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261229130529.GBcQ4Ddz-lkp@intel.com/
 
-What is the path to this condition?  Is it papering over a race? If so
-add a comment on what that race is.  A bit of ai exploration suggests
-that taking the trig->pool_lock up at the level of iio_trigger_attach_pollfunc
-/ iio_trigger_detach_pollfunc is the best way to close that race.
+cocci warnings: (new ones prefixed by >>)
+   drivers/accel/ivpu/ivpu_job.c:166:1-20: ivpu_cmdq_create() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:270:1-20: ivpu_cmdq_register() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:295:1-20: ivpu_cmdq_unregister() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+>> drivers/accel/ivpu/ivpu_job.c:328:1-20: ivpu_cmdq_destroy() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:339:1-20: ivpu_cmdq_acquire_legacy() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:360:1-20: ivpu_cmdq_acquire() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:376:1-20: ivpu_cmdq_release_all_locked() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock); check prototype
+   drivers/accel/ivpu/ivpu_job.c:425:1-20: ivpu_context_abort_locked() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock); check prototype
+   drivers/accel/ivpu/ivpu_job.c:572:1-20: ivpu_job_remove_from_submitted_jobs() asserts &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock) or __must_hold_shared(&vdev->submitted_jobs_lock)
+   drivers/accel/ivpu/ivpu_job.c:585:1-20: ivpu_job_handle_engine_error() asserts &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock) or __must_hold_shared(&vdev->submitted_jobs_lock); check prototype
+   drivers/accel/ivpu/ivpu_job.c:625:1-20: ivpu_job_signal_and_destroy() asserts &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock) or __must_hold_shared(&vdev->submitted_jobs_lock)
 
-If you want to take on that fix go ahead, otherwise I'll get to it sometime
-soonish (361 emails to read in my iio folder first!)
+vim +328 drivers/accel/ivpu/ivpu_job.c
 
-> +
-> +		task = kthread_run(iio_loop_thread, trig, trig->name);
-> +		if (IS_ERR(task)) {
->  			dev_err(&trig->dev,
->  				"failed to create trigger loop thread\n");
-> -			return PTR_ERR(loop_trig->task);
-> +			return PTR_ERR(task);
->  		}
-> -	} else {
-> +		loop_trig->task = task;
-> +	} else if (loop_trig && loop_trig->task) {
->  		kthread_stop(loop_trig->task);
-> +		loop_trig->task = NULL;
->  	}
->  
->  	return 0;
-> @@ -123,7 +141,19 @@ err_free_trig_info:
->  
->  static int iio_trig_loop_remove(struct iio_sw_trigger *swt)
->  {
-> +	struct iio_loop_info *trig_info;
-> +
->  	iio_trigger_unregister(swt->trigger);
-> +
-> +	scoped_guard(mutex, &iio_loop_lock) {
-> +		trig_info = iio_trigger_get_drvdata(swt->trigger);
+950942b4813f8c4 Karol Wachowski 2025-01-07  325
+465a3914b254f82 Karol Wachowski 2025-01-07  326  static void ivpu_cmdq_destroy(struct ivpu_file_priv *file_priv, struct ivpu_cmdq *cmdq)
+950942b4813f8c4 Karol Wachowski 2025-01-07  327  {
+86a14330bf0598c Karol Wachowski 2026-03-02 @328  	lockdep_assert_held(&file_priv->lock);
+465a3914b254f82 Karol Wachowski 2025-01-07  329  	ivpu_cmdq_unregister(file_priv, cmdq);
+465a3914b254f82 Karol Wachowski 2025-01-07  330  	xa_erase(&file_priv->cmdq_xa, cmdq->id);
+465a3914b254f82 Karol Wachowski 2025-01-07  331  	ivpu_cmdq_free(file_priv, cmdq);
+950942b4813f8c4 Karol Wachowski 2025-01-07  332  }
+950942b4813f8c4 Karol Wachowski 2025-01-07  333
 
-Given scope of trig_info is in scoped_guard, move the declaration in here
-as well.
-
-> +		if (trig_info && trig_info->task) {
-
-How do we get here with trig_info == NULL?
-If there isn't a clear path to that I'd rather not imply one by adding
-the cehck.
-
-
-> +			kthread_stop(trig_info->task);
-> +			trig_info->task = NULL;
-> +		}
-> +		iio_trigger_set_drvdata(swt->trigger, NULL);
-> +	}
-> +
->  	iio_trigger_free(swt->trigger);
->  
->  	return 0;
-> 
-> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
