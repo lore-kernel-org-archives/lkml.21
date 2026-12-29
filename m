@@ -1,104 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561105;
-	b=PTzM1Cpnzl8dG2xVXvtW1bN3PaqJUjNrYBjJn/LnAKgNxUcLiiLXy4s7deNveI6nxtT+
-	 vQJM6daa4uAbASZ2NIx8o81z1PoKWA5LExRFwG54RPJpitXp08z/3I2qfRYc8ujYEDJh/
-	 O8XQJVUPUmZ0OVr/pgguopYj0uUL4bQ0PndktprZbRz91EE/rHoi4dAK/7UBRyNfgkeEH
-	 k1EMXIT9jgqT7ivRTq9T/U+X/AyMH8fJLIjqxTPBaupeoqN2x4/uE7LU2fibBhrLKbE42
-	 Y0jzKvhibGxG/V1xeWSi8sDC/awOAX5oY6XQP8J09jKk6UxQpxMZgzCuucarPov/OgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561105;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3UpdOLg2TQI4th3bBo1Ug7PRW6dGuiF+UbyOuImk87c=;
-	b=ocMCUa6+EIYA2RhsWVXadGNU4A+Pw5X4O9qEOxJh2TPKNCN8DHpPoXgywG5IZJXRdRGl
-	 f88BgqKYcEhO6RoWUWTWufx01j0ou70KZKDapWSUasR9krZUvj9OtrGSbwVOjvauz8lyk
-	 rDyBPrKqSGWDjFxt5Haf4j+nGP9GDDDhs2O2tjIlIzxrJIEPSvuhb+bUrqgPRotWCH9Hv
-	 td+HbXVFzpD3W51BW1TatKC9qp/rH7DPmLd4Em4HP/n0Mh395nMNuQPgA6iI0rIJpXKJz
-	 v1upB4A5x0NTgF1c0rOtDbTLKT13YnuUyoYdtmv4ZwnPMcVirpRJdgqDTj+75vC1uoQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=bJ0RgGgM;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798561155;
+	b=UohVFgp1SjvOodnKAPm9P7bAXwdyos0wtCkkKtPtxAe3wkasPkI7KFuD3lsAIRMfLCA/
+	 1cYUMYXoION7MmEKlqARTCeDw97W19xuRgf3MXXIt0E4x8znht5h/hYERbZ5+TErnx8B0
+	 S41H0m/dRD5k6rMjV8TaoJf3pxjE6D3ATJkk/0kdzlg1eT6RN6CWa9V7Hy9uoQ35WTLTQ
+	 V1Q5MN+YnmkoE0MWWOhZ5/7DrAocFfU5Wv9K3RXVjHdlFiOFZD/TE9rV0kue5DSXWJ7gf
+	 54kM7UsxY7GvyNXePb1XN5W+72348+FsC4/EDXjOnot55I2F7ggK1hmWRRz766R20hw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561155;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9XXRrF74Fdc00n+rZYn8lfyRSI92surSTEsMx68vGqQ=;
+	b=gyy3aPsj9F6zZJJ9bHNkm0Rvhe3wIwlP7SJzzCVGIK9RhbvnQvPOjrij+c4CkA++b/4Q
+	 2277DVQi7tafu6ADX7Brodfv6nQ+OhLK51bvLLN1XpxRPLj+HowF0q2HKspQxMK/QVZBP
+	 JiovUe492pQjk3I9oVVGIEONmx56f6Aa+IwB0k9BEQhoguiD9SywGQRtj2p8KuIjMYLjO
+	 ukmhQ7worSBx6FkH28xStsHBx35nlevgQSd3IAYep39jodLXEn6/9dI47oJFcOIbKcDNi
+	 8HeLWTFqDE9Jo5l8lfTPZTkauy2L4JU2lvAQ78Y3h1MvcPH+8v5hUnuxkDo/Cxpplqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQU3KDst;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A0C606A69D;
+	Tue, 29 Dec 2026 16:19:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQU3KDst
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798561154;
+	b=W8rllOlgWm9LaPR5UlHY6hNKg8SDHstaPgQ9CqcVeJer7szfuyO6g5zr31Sx6PRoRhLO
+	 dV6RrzSpUgic2BTqko9qtvNwJPwoZRbT0uB6TuZKtmzMCGniH+EzEYpPlhLhQ3ydp18xi
+	 FkwN11bkdqNSjODukHLTcjXWVy40RnZ5m4Xid/QkgrlifugDtWqCGUS6UBMFzjjvjlZB8
+	 VFY9gNB8gInrWCmQwO/YUu6vXI4daFNOrVzDbkQNPkGvBGnItBW4/p5Q0eJJ23pRd8bb+
+	 Tkrsbm1j59WCjuGGhSGv/UndXIB0dDKo0k2ofBFwUJbiHWS02Q9Oh44dp8b50TQtUbw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798561154;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9XXRrF74Fdc00n+rZYn8lfyRSI92surSTEsMx68vGqQ=;
+	b=u5mzRg/dkLaatL7le00kuUdebFBMw8LjJf3DLBpH1m+Raa85I3RJEwTvsQnIVTU29M7E
+	 IM5BD13PdQxQLqWVpwmZtVWWV8olyeA610ibFpxXd6dLMvyCFSTrILMYSfa4e98bxZ7gC
+	 QsQ1RE9y6QyOSVatbRsAr/2r4waoJqspG8XTS3GBDb9LTdRpOGs1qoPaVWd1OSWojplFV
+	 NZYEYd7ZYw5ulnfki3KakfsQ3yvR8yzH16PPw5T6+Ks9ZUWreKuY3bktq1d7OAkllCGfD
+	 CLdoO0sM68KaXkVjyfWrKa6ig1Lwly+00IQh+5ReoV9915aQLCgAbN9YI5CPY1N3+6g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38595606A687
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:18:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38595606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=bJ0RgGgM
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f16b711e33so1375335f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:18:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1798561104; x=1799165904; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3UpdOLg2TQI4th3bBo1Ug7PRW6dGuiF+UbyOuImk87c=;
-        b=bJ0RgGgMb5Wz6dG70YNdKrq7hmlKw0S2sCGzhSRjTMHK752+qJ/RUrrFmBcvR/2V/+
-         le0TO/vUSrLJNg67Y4XrKJNfrvbxDjkzN+sQBe6krHpViOS9wv+jECFG/mZAh6aeg/qH
-         L3GQR2/bAzX2iQ8C+etTviLIIbt38RWXyA2/o=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798561104; x=1799165904;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3UpdOLg2TQI4th3bBo1Ug7PRW6dGuiF+UbyOuImk87c=;
-        b=GkRgBrezAQ+gE+a9OeUb+Svw+36bcSr+WMrhv9Inhdj9iL+CqHKZDI0RAhvu3T3uRY
-         qSDTelOp1EG9ZWaALBqLgzoC8Fn/O9ai8m4vlM+Y5uP3lQdnEXZirSI7MpcMoeRFJ9Un
-         B9iIrD+BA6/ed8gvd9MhaVCzwqnT96YZnZzyhYMmBcGs6czJNfkU+Ft2tZLdil/kk9HB
-         yqt3tB8HRSa0j2N20fJjtNovVZGT2dOpHRWS9B3JWdbUgHThl3y5bgJ0hw5r7ct8AlCA
-         xjZsxeJXmhJIdDZncKV1sBUlPaApdTq/Uvtb80oxxXpHexs/S0HBPZMupN/dnYFw5cQO
-         8lXg==
-X-Forwarded-Encrypted: i=1; AL+hErGNyT52oGudmf0FVCYOmbfYyRqqVswA8x0UvxXMlWwAT2CzQ2ftksLr1d+c2ONSBgkLntRB5k2rPCAcszg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQHJKzZKsXXLPDGo4xyGpvgbzHLDMX4qSAzOTPms5t//eyzSXm
-	A/5jnXpM0V7MnNOMQrE6fRcD1vglXYblR7cgVon56LbLzIyZVEvXFmPT44G+nzMtc3o=
-X-Gm-Gg: AZFdTZeCUIuoTiFhAQvYIKhyY5DeM6p8U3J3XEjX+L0wKQUPc25F10Er17u8eknl+Pf
-	uJGhbsEuwZOsogXFwaYUt/DEl/SZMgnJib0Cc5l5fOVPH1helFKQS7h1Fr+D3wTvluyxF0lL0Jl
-	LvqarbQwemo2xkY3taZ7JEWNHDDjDoQyGftPS0RrUNiEG0Y9PFztGQKgfrrE74asqYk3hbs+kzx
-	kIIrblo/jv0Ly4mnSmpSwIi9v44VX7/Adb9Mb93DdLevUAqdMGeqlWbI0Td04ecTWzKEx2uyLBN
-	vJTJsDlbYOdOYAD6Le76F2OkbF2tPXhU0Bs9zLpU1apvPn5Nlmk8ZXf9OxvfvahKLNwJF3tJh8t
-	+kE9fW/NdCSrTgp/8dOHc2wFL04mth87mLTTVTCOnoDRzehOka3IlnqCZk9YOTs7ZU7h2F2lQHc
-	j1lt3nuA94qDLtY7mxasE/2MK00z7ZIVrgz+XLvGQNr8dO56r7V1FaDxQxWjZtLY90trh7bx+pD
-	sIT2Ia/+DFVZ0hj5IofsQlPcEGWncOYkceI21OeQ1kSaqgyhcUPWlKdAhI8tzogHW2aCO+n/dni
-	Q083gS8Y7iWYBwBb4aze7k384MNuTkO3NwJrHQOyOu0x1y54MExtrcvFKekmj4tIK4pIho0cbH5
-	wAdkG+rc/G1/wHkClNEwJZ7Msj0ouZuggU6aiUFvZAnXYhew13AaCsbKytvBhOCg2jOhPXhcOld
-	+a3Aq2kwue27qGk3necXPE0WDpppD/MAV+CSQy4Pt6U284
-X-Received: by 2002:a05:600c:3150:b0:4bd:93dc:56cd with SMTP id 5b1f17b1804b1-4bdcf8cb7demr391508205e9.13.1798561103550;
-        Tue, 29 Dec 2026 08:18:23 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-20-99-72.retail.telecomitalia.it. [79.20.99.72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm651180005e9.1.2026.12.29.08.18.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 08:18:23 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Maxime Ripard <mripard@kernel.org>
-Cc: michael@amarulasolutions.com,
-	linux-amarula@amarulasolutions.com,
-	=?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>,
-	simon.holesch@bshg.com,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	David Airlie <airlied@gmail.com>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Simona Vetter <simona@ffwll.ch>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v4 6/6] drm/panel: synaptics-r63353: Support hw state readout
-Date: Tue, 29 Dec 2026 17:18:02 +0100
-Message-ID: <20261229161806.384921-7-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261229161806.384921-1-dario.binacchi@amarulasolutions.com>
-References: <20261229161806.384921-1-dario.binacchi@amarulasolutions.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 0D1F01F000DB;
+	Tue, 29 Dec 2026 16:19:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798561154;
+	bh=9XXRrF74Fdc00n+rZYn8lfyRSI92surSTEsMx68vGqQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=NQU3KDstgRIu/C+faixQRjHYTEkeYpjL/iKwd7mYkqUZ+KXok9gaLcCPhMhOQ6ASE
+	 DZmTp9838imullOEmXkdgsryYVgA+ASk1sGxoEHwHLr5KnleFhncq7XaQLBI26VESJ
+	 V/10Ekmvpj/vXUti61C4zRa3+utzLS5fOu6JyfCWraZWI3SKvrAuEIpVFM9gTLTqD0
+	 3/00Bqr71PP+X9pAfYrLNETQTvBwmwwRIoiNXaIZj4GMBI7qJTD2yuf9besjcu+iwt
+	 66onsa/wZoKuCe2+lhONUWIg79S3Nwd/KTj2zlSo8QnRqgAiAEa9nBaBnfXUa5bbzU
+	 PcomjmA1y276Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8A2F35874F;
+	Tue, 29 Dec 2026 16:19:12 +0000 (UTC)
+From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Date: Tue, 29 Dec 2026 18:16:57 +0200
+Subject: [PATCH RFC v2 01/55] pinctrl: qcom: spmi-mpp: Use the MPP
+ peripherals for the interrupts
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,86 +83,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-b4-spmi-pmic-flat-v2-1-93df25316059@oss.qualcomm.com>
+References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
+In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
+To: Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+ Bjorn Andersson <andersson@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, 
+ Konrad Dybcio <konradybcio@kernel.org>, 
+ Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+ Thara Gopinath <thara.gopinath@gmail.com>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+ Linus Walleij <linusw@kernel.org>, Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Sebastian Reichel <sre@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, Nam Tran <trannamatk@gmail.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org, 
+ linux-rtc@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org, 
+ linux-sound@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1430;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=IImmyEoI6RhR0y3kwTQkcsMNd7Xgd5oeN4pr1+JaHDc=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM90fCbxi58SKc5J8XAbJrswvX5fDEjI6VqPa8
+ A+pbFByMFqJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPdHwAKCRCLPIo+Aiko
+ 1QIcB/0d2OX38hkoBMQGXKLhAtbxJ4plw6WlMnVSFRVtYxOXMOMISh1ZRjPNPuzLKUDf6jotT3K
+ 33OjyBBMjSUmdfXc+ZibjjlYQspAnS7zqBfyH49++4pOv75+LrtS2MMD1+n1YfTX91/Vy0xseQi
+ WpoqLMf1aluE3x3qRBElWQTVT88UIkcIwsk9OxNRbDYhPn+Xq5HLY1cnem6b9vOO7WTlyXkpllj
+ A90Emi4Rqr/RFT8hzV5ROEIWW8/+qdUE/WJ3YrX+hk8wgx+2uLPiChdqddd4vfNuawYD1E7k2Ym
+ z9geY5t5zQgFqdJgD+wFQ4cuSPIkvfqaSODsFrAnLxP2etic
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Endpoint-Received: by B4 Relay for
+ dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
+X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reply-To: dmitry.baryshkov@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
-Take over a panel left enabled by the bootloader without turning it
-off. The reset line is no longer asserted at probe, since that would
-turn the panel off, but when the panel is powered on.
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+The interrupt of MPP n is translated to the interrupt of the SPMI
+peripheral 0xc0 + n. The MPP blocks are the peripherals starting at
+0xa0 on all SPMI PMICs, while 0xc0 is where the GPIO blocks start.
+Requesting the interrupt of an MPP therefore unmasks and receives the
+interrupt of the GPIO with the same index (or fails if the PMIC has no
+such GPIO) instead of the MPP one.
 
+Translate the MPP interrupts to the peripherals of the MPPs. The GPIO
+driver had the same translation fixed by commit d36a97736b2c
+("pinctrl: qcom: spmi-gpio: correct parent irqspec translation"), the
+MPP driver was not updated at that time.
+
+Fixes: afe6777f2ebc ("pinctrl: qcom: spmi-mpp: add support for hierarchical IRQ chip")
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
+ drivers/pinctrl/qcom/pinctrl-spmi-mpp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-(no changes since v3)
-
-Changes in v3:
-- Rename the hook to atomic_sro_enable_resources
-- Rebase on the fix of the reset GPIO polarity
-- Request the reset GPIO deasserted at probe instead of as is
-- Drop the check of the reset line from the hook
-
-Changes in v2:
-- Rename the hook to sro_enable_resources
-
- .../gpu/drm/panel/panel-synaptics-r63353.c    | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/panel/panel-synaptics-r63353.c b/drivers/gpu/drm/panel/panel-synaptics-r63353.c
-index 4992bffb923c..2f5f0355053e 100644
---- a/drivers/gpu/drm/panel/panel-synaptics-r63353.c
-+++ b/drivers/gpu/drm/panel/panel-synaptics-r63353.c
-@@ -72,6 +72,8 @@ static int r63353_panel_power_on(struct r63353_panel *rpanel)
- 	struct device *dev = &dsi->dev;
- 	int ret;
+diff --git a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
+index 9ad07bb28eeb..1d1130d38c21 100644
+--- a/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
++++ b/drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
+@@ -817,7 +817,7 @@ static int pmic_mpp_child_to_parent_hwirq(struct gpio_chip *chip,
+ 					   unsigned int *parent_hwirq,
+ 					   unsigned int *parent_type)
+ {
+-	*parent_hwirq = child_hwirq + 0xc0;
++	*parent_hwirq = child_hwirq + 0xa0;
+ 	*parent_type = child_type;
  
-+	gpiod_set_value(rpanel->reset_gpio, 1);
-+
- 	ret = regulator_enable(rpanel->avdd);
- 	if (ret) {
- 		dev_err(dev, "Failed to enable avdd regulator (%d)\n", ret);
-@@ -188,6 +190,24 @@ static int r63353_panel_unprepare(struct drm_panel *panel)
  	return 0;
- }
- 
-+static int r63353_panel_atomic_sro_enable_resources(struct drm_panel *panel)
-+{
-+	struct r63353_panel *rpanel = to_r63353_panel(panel);
-+	int ret;
-+
-+	ret = regulator_enable(rpanel->avdd);
-+	if (ret)
-+		return ret;
-+
-+	ret = regulator_enable(rpanel->dvdd);
-+	if (ret) {
-+		regulator_disable(rpanel->avdd);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
- static const struct drm_display_mode sharp_ls068b3sx02_timing = {
- 	.clock = 63861,
- 	.hdisplay = 640,
-@@ -228,6 +248,7 @@ static const struct drm_panel_funcs r63353_panel_funcs = {
- 	.prepare = r63353_panel_prepare,
- 	.unprepare = r63353_panel_unprepare,
- 	.get_modes = r63353_panel_get_modes,
-+	.atomic_sro_enable_resources = r63353_panel_atomic_sro_enable_resources,
- };
- 
- static int r63353_panel_probe(struct mipi_dsi_device *dsi)
-@@ -261,7 +282,7 @@ static int r63353_panel_probe(struct mipi_dsi_device *dsi)
- 	if (IS_ERR(panel->avdd))
- 		return PTR_ERR(panel->avdd);
- 
--	panel->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_HIGH);
-+	panel->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
- 	if (IS_ERR(panel->reset_gpio)) {
- 		dev_err(dev, "failed to get RESET GPIO\n");
- 		return PTR_ERR(panel->reset_gpio);
+
 -- 
-2.43.0
+2.47.3
+
 
