@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549698;
-	b=j4+MpRGLERyV21lxUItL4uE9OVsp8VoOrWwM3vJnehdGKRfOAcgyzNWnfZpCms6g31SW
-	 2y8wdFm7jnYuFuXUDwkko75PtVeoRSVNYm54o7o8b1mK9A2hf2xHGQ3UK1CvI/MXupsl2
-	 vJbc1QRo6adH7YbIA2AXCw/GohWAT+Cj/SA13aMgIPHkTWjKogvjHAWwAxmrEdVWxsakt
-	 kqtGlHNDH9JhN/jS/2/+aciyUkwK7ZR4BvZGVtjCfAotzr4c+cJusdhEjf6qvlHtrvvlh
-	 a4BHfntuSg1kCaXxIii+syEyrIzaCWgXWo0b98YCgtm8/ZvBc9B8n3aNLN76+gnCdKA==
+	t=1798549708;
+	b=44BUjMqkbmOE+Lpp6/TBOi42WHqIKqFnMU8wrF+DH9Whdg+18NHcNz+1w6lbcLKT+Ztm
+	 u4OU377FHPctUCPcjPluY381F6EKrs8mo+jsqXBOKhnmuGtvk5KAB4sctk5WwNJmn9SOG
+	 2mxtWMKH0v4PfNweVb4pZY8PL0NU0ha1WvFN6kOVQnOadlvlHFqqtZjFI/pE6/Y5mJ0xT
+	 XJKm5n3BkLRKjFebMFsB+JfGn/xzCmOApFbpo/7qVMRvj528d0VnYJ6hG7Tz8GCFQAt9p
+	 gCd+UWvqLBPrvXcB4jAPI7h3lHjxTkSMMu4GId53TQVnJNZE6o56lNG+2gFdylG0UxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549708;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=SsOZyGatmExxsji1KZ9m2gAm+XxSIJTRPQI3oEVuJa0=;
-	b=Fm1HngrcxKU2s8iE2sbcPvwRDtn96dejVDeZTQmPfjlwza3bLIYH748wNJf+QrMa9605
-	 l5ubkPsv/Bs+g9MCwYR8nEzONnzDeiyJxHflMZH4GAB2jMB3zUrnjsXCugRbx48286ux2
-	 B1rNyYcw46vzBCLNixHti8oRrIWW0C7Xmm5FjVOnrGQhpE31RJV7fe34k3XHutbZE7O4C
-	 6EeOE9peDBYV/+E4msj3byOqg67qkwzaWYgwaZ5RbsWbDtuIVCvhkxDCnYQGDbB9XpqDs
-	 GzYUm4QzSTyMlUvMtgB7sKsgKSTwUA7nNbXBPn7820lbZ+7+k09+1CbHk7cOElWv0og==
+	bh=PZ0pzhOjZEbcIo5LO9vhMf6mYypZG5UlByVCSSIBwSs=;
+	b=p8rbG7K41uraJ9rxjr7rvgDKUIKCw2Pw08wQUMfYtHW5P9NNrNQGcncPLofpSWQJ5GqM
+	 +CZNov6XwjF0TYflwdQbA8TzFfJdlvrlSbdwcVoKm72psDGh30gzbarTEgSbCveJT8tRc
+	 YJH5bd9g9SZnLWi+BN6CIjlGKVzTh8Vb67TRyCWjDHiBPUDT2n2iJOxgHnTBQQ9MnloCP
+	 j9xevn8mHZ/6BkvhrrSIIgmZpmjTnYEKxU1+JBV7ni1WFA4izHoVNLLOFY0W0blnufnFE
+	 INRLLhAh0MHUPtue+xwtc5lfxjKW+qRq9mdjJ5+5LI9ebiguiZcX6OtN5To3f7M8bBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=owbhyVnU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozlz8TRG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD525606A31F;
-	Tue, 29 Dec 2026 13:08:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC6A3606A31F;
+	Tue, 29 Dec 2026 13:08:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=owbhyVnU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5D501F000DA;
-	Tue, 29 Dec 2026 13:08:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozlz8TRG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E5FB1F000DA;
+	Tue, 29 Dec 2026 13:08:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798549698;
-	bh=SsOZyGatmExxsji1KZ9m2gAm+XxSIJTRPQI3oEVuJa0=;
+	s=k20260515; t=1798549708;
+	bh=PZ0pzhOjZEbcIo5LO9vhMf6mYypZG5UlByVCSSIBwSs=;
 	h=Date:From:To:Cc:Subject;
-	b=owbhyVnUcKbuCfviecYEDiU+7wUNzr3450H6Ar9rwg3xXThyuh/ouzB71HJNf4uEK
-	 g/mre94qjWJ9GOLPPuoi0gMogrWWzbge72Jr5b1nBDyYHa6MITRyzbCYzTbGPCW65e
-	 SxTkcieGCbFArpMQoJihrPfg/6gt64Fg7kgHf2FdyVwhaPnHF5+fy0wi+3btM0m02V
-	 3LTUTsdHpfB4nmbJTmQ9t09RBesqwy3V+VeqpTnzenMAskVPbb9dtSk0IPpUAwRnnD
-	 VLVJ4O3ZwQ8qi899zjE9GucNQh58hmHzoUzrKSIjPm3rUuzm/M/gpuBLqjFZffpGgm
-	 PD3/3vJucEQjw==
-Date: Tue, 29 Dec 2026 13:08:14 +0000
+	b=ozlz8TRGnY4X5YjYFRkZ9H86g5Z5WpBj3+9o0hbHvtaL/IFNmk93d8wHWGq91eurD
+	 B5gMxORO8yoDghOBCFQu7N+cjg68cFbuPR2+rrkKnzIcg1nOCZSyfI+EfZGrD2c5Sr
+	 mU3/5pNRAYr5/A3obkNoN4f16k3rEZ45+Goyad59deyyIzVFJVWzOcvzpMQhExAA0m
+	 MisGq757G6rb7dYmgSz5aIj1uIsL49D/ho4O+CWzbzT5Bo8k3Cx/H3ltHiPssq36aM
+	 dad3/wakDCVHomrtLaiiFYjwV/rlf8Om2xM3rG0uefo5J1NKqOh1/GFhTs+j/ARfK5
+	 KBEiyChBvtyeQ==
+Date: Tue, 29 Dec 2026 13:08:23 +0000
 From: Mark Brown <broonie@kernel.org>
 To: David Sterba <dsterba@suse.cz>
-Cc: Boris Burkov <boris@bur.io>, David Sterba <dsterba@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
+Cc: =?iso-8859-1?Q?Adri=E1n_Garc=EDa?= Casado <adriangarciacasado42@gmail.com>,
+	David Sterba <dsterba@suse.com>, Filipe Manana <fdmanana@suse.com>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Josef Bacik <josef@bacik.io>, Josef Bacik <josef@toxicpanda.com>,
 	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
 	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Qu Wenruo <wqu@suse.com>
+	Mani Tofigh <mt4022@columbia.edu>,
+	Miroslav Cimerman <mc@raidlab.org>
 Subject: linux-next: manual merge of the btrfs tree with the origin tree
-Message-ID: <azOwvsXuwlVqZhea@sirena.org.uk>
+Message-ID: <azOwx76rFByLcD7W@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,11 +62,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="CtPWF1GZButvLxMp"
+	protocol="application/pgp-signature"; boundary="bFfVAxrdaKlCWjOn"
 Content-Disposition: inline
 
 
---CtPWF1GZButvLxMp
+--bFfVAxrdaKlCWjOn
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
@@ -72,45 +75,45 @@ Hi all,
 
 Today's linux-next merge of the btrfs tree got a conflict in:
 
-  fs/btrfs/scrub.c
+  fs/btrfs/tree-log.c
 
 between commits:
 
-  0f2933376f41c ("btrfs: scrub: release the commit root paths before pausin=
-g")
-  4fa807124e1dc ("btrfs: use boolean types in struct btrfs_dev_replace")
-  47e9ac2ba2aae ("btrfs: scrub: fix use-after-free when waking up the strip=
-e I/O waiter")
-  65746d7911664 ("btrfs: scrub: fix use-after-free when waking up the repai=
-r waiter")
-  e4581e2ec636f ("btrfs: add a new 'stripe_len' parameter to btrfs_stripe_n=
-r_to_offset()")
-  064da90355296 ("btrfs: change scrub to use stripe_len")
-  8c2e70a487c3d ("btrfs: scrub: remove unused first_free member from struct=
- scrub_ctx")
-  f6606c117e249 ("btrfs: scrub: allocate stripe buffer with GFP_KERNEL")
-  0d0d64d76c73f ("btrfs: rename btrfs_chunk_map::stripe_size")
+  bc609aaa4af67 ("btrfs: warn when we don't find all the csums we need to l=
+og in an ordered extent")
+  5ca52e0195533 ("btrfs: warn when we don't find all the csums we need to l=
+og in the csum root")
+  a41f25c877c16 ("btrfs: simplify ordered extent iteration when logging csu=
+ms")
+  0a1e3044b5360 ("btrfs: factor out code to log csums from ordered extent i=
+nto a helper")
+  86da140bf83a1 ("btrfs: remove redundant log_root parameter from log_csums=
+()")
+  dc51c98998c7b ("btrfs: factor out code to log csums from csum root into a=
+ helper")
+  1dc49a72e4375 ("btrfs: fix fsync returning before the log is committed")
+  5e6bc6250f7f1 ("btrfs: don't report success for a skipped log sync")
+  3efc10b70219c ("btrfs: add missing unlikely tag to branches leading to tr=
+ansaction aborts")
+  cd5e8cf878f0d ("btrfs: add __printf and __cold attributes to do_abort_log=
+_replay()")
+  f2f4336e8a1cc ("btrfs: force a transaction commit when fsyncing stripe-tr=
+ee extents")
+  c0c1d820ec648 ("btrfs: fix loss of fsynced file after link into new dir a=
+nd unlink")
 
 =66rom the origin tree and commits:
 
-  dda2096477911 ("btrfs: scrub: throttle per stripe instead of per stripe g=
-roup")
-  d8405bc6839d2 ("btrfs: scrub: handle bwlimit below 512KiB")
-  55944edef3556 ("btrfs: scrub: cancellable pause during throttle sleep")
-  369eb65fb836e ("btrfs: scrub: release the commit root paths before pausin=
-g")
-  1fa3dfcd3e945 ("btrfs: use boolean types in struct btrfs_dev_replace")
-  feda61a97d0df ("btrfs: scrub: fix use-after-free when waking up the strip=
-e I/O waiter")
-  ec049a60a6f94 ("btrfs: scrub: fix use-after-free when waking up the repai=
-r waiter")
-  18fb56b501063 ("btrfs: add a new 'stripe_len' parameter to btrfs_stripe_n=
-r_to_offset()")
-  27ffac9ed2a2e ("btrfs: change scrub to use stripe_len")
-  d4c5bd553b492 ("btrfs: scrub: remove unused first_free member from struct=
- scrub_ctx")
-  08aba8ad30b5c ("btrfs: scrub: allocate stripe buffer with GFP_KERNEL")
-  058b4782cd9b7 ("btrfs: rename btrfs_chunk_map::stripe_size")
+  0bd4731455e90 ("btrfs: fix fsync returning before the log is committed")
+  b250233981384 ("btrfs: don't report success for a skipped log sync")
+  f9f7c816f6a60 ("btrfs: fix loss of fsynced file after link into new dir a=
+nd unlink")
+  5a11709566208 ("btrfs: add missing unlikely tag to branches leading to tr=
+ansaction aborts")
+  e450fc388293a ("btrfs: add __printf and __cold attributes to do_abort_log=
+_replay()")
+  7b735b3f53ccf ("btrfs: force a transaction commit when fsyncing stripe-tr=
+ee extents")
 
 =66rom the btrfs tree.
 
@@ -121,190 +124,337 @@ is submitted for merging.  You may also want to consider cooperating
 with the maintainer of the conflicting tree to minimise any particularly
 complex conflicts.
 
-diff --combined fs/btrfs/scrub.c
-index 1a721623813f9,17e7dad4a6248..0000000000000
---- a/fs/btrfs/scrub.c
-+++ b/fs/btrfs/scrub.c
-@@@ -57,6 -57,9 +57,9 @@@ struct scrub_ctx
+diff --combined fs/btrfs/tree-log.c
+index a27fbee6c9105,4c7cd9059ee8f..0000000000000
+--- a/fs/btrfs/tree-log.c
++++ b/fs/btrfs/tree-log.c
+@@@ -4715,10 -4715,10 +4715,10 @@@ static int log_inode_item(struct btrfs_
  =20
-  #define SCRUB_TOTAL_STRIPES		(SCRUB_GROUPS_PER_SCTX * SCRUB_STRIPES_PER_G=
-ROUP)
- =20
-+ /* Length of a burst of throttled scrub IO, see scrub_throttle_dev_io(). =
-*/
-+ #define SCRUB_THROTTLE_BURST_MS		10
-+=20
-  /* Represent one sector and its needed info to verify the content. */
-  struct scrub_sector_verification {
-  	union {
-@@@ -195,9 -198,8 +198,8 @@@ struct scrub_ctx=20
-  	atomic_t		cancel_req;
-  	int			readonly;
- =20
-- 	/* State of IO submission throttling affecting the associated device */
-- 	ktime_t			throttle_deadline;
-- 	u64			throttle_sent;
-+ 	/* Earliest time the next read may be submitted under scrub_speed_max. */
-+ 	ktime_t			throttle_next;
- =20
-  	bool			is_dev_replace;
-  	u64			write_pointer;
-@@@ -448,6 -450,23 +450,23 @@@ static void scrub_blocked_if_needed(str
-  	scrub_pause_off(sctx->fs_info);
-  }
- =20
-+ /*
-+  * Pause the scrub, and sleep for the throttle duration. Pausing allows t=
-he
-+  * commit to proceed unblocked.
-+  * Scrub cancel interrupts the sleep.
-+  */
-+ static void scrub_throttle_sleep(struct scrub_ctx *sctx, ktime_t timeout)
-+ {
-+ 	struct btrfs_fs_info *fs_info =3D sctx->fs_info;
-+=20
-+ 	scrub_pause_on(sctx);
-+ 	wait_event_interruptible_hrtimeout(fs_info->scrub_pause_wait,
-+ 					   atomic_read(&fs_info->scrub_cancel_req) ||
-+ 					   atomic_read(&sctx->cancel_req),
-+ 					   timeout);
-+ 	scrub_pause_off(fs_info);
-+ }
-+=20
-  static noinline_for_stack void scrub_free_ctx(struct scrub_ctx *sctx)
+  static int log_csums(struct btrfs_trans_handle *trans,
+  		     struct btrfs_inode *inode,
+ -		     struct btrfs_root *log_root,
+  		     struct btrfs_ordered_sum *sums)
   {
-  	int i;
-@@@ -497,7 -516,7 +516,7 @@@ static noinline_for_stack struct scrub_
-  	atomic_set(&sctx->cancel_req, 0);
+  	const u64 lock_end =3D sums->logical + sums->len - 1;
+ +	struct btrfs_root *log_root =3D inode->root->log_root;
+  	struct extent_state *cached_state =3D NULL;
+  	int ret;
  =20
-  	spin_lock_init(&sctx->stat_lock);
-- 	sctx->throttle_deadline =3D 0;
-+ 	sctx->throttle_next =3D 0;
- =20
-  	mutex_init(&sctx->wr_lock);
-  	if (is_dev_replace) {
-@@@ -1392,58 -1411,29 +1411,29 @@@ static void scrub_write_sectors(struct=
-=20
+@@@ -4777,54 -4777,6 +4777,54 @@@ static bool log_extent_needs_stripe_tre
+  	return btrfs_need_stripe_tree_update(fs_info, map->type);
   }
  =20
-  /*
--  * Throttling of IO submission, bandwidth-limit based, the timeslice is 1
--  * second.  Limit can be set via /sys/fs/UUID/devinfo/devid/scrub_speed_m=
-ax.
-+  * Throttling of IO submission, bandwidth-limit based. Limit can be set v=
-ia
-+  * /sys/fs/UUID/devinfo/devid/scrub_speed_max.
-   */
-  static void scrub_throttle_dev_io(struct scrub_ctx *sctx, struct btrfs_de=
-vice *device,
-  				  unsigned int bio_size)
+ +static int log_csums_from_csum_root(struct btrfs_trans_handle *trans,
+ +				    struct btrfs_inode *inode,
+ +				    u64 start, u64 len)
+ +{
+ +	struct btrfs_root *csum_root;
+ +	LIST_HEAD(ordered_sums);
+ +	u64 logged_len =3D 0;
+ +	int ret;
+ +
+ +	csum_root =3D btrfs_csum_root(trans->fs_info, start);
+ +	if (unlikely(!csum_root)) {
+ +		btrfs_err(trans->fs_info,
+ +			  "missing csum root for extent at bytenr %llu",
+ +			  start);
+ +		return -EUCLEAN;
+ +	}
+ +
+ +	ret =3D btrfs_lookup_csums_list(csum_root, start, start + len - 1,
+ +				      &ordered_sums, false);
+ +	if (ret < 0)
+ +		return ret;
+ +	ret =3D 0;
+ +
+ +	while (!list_empty(&ordered_sums)) {
+ +		struct btrfs_ordered_sum *sums;
+ +
+ +		sums =3D list_first_entry(&ordered_sums, struct btrfs_ordered_sum, list=
+);
+ +		if (!ret) {
+ +			logged_len +=3D sums->len;
+ +			ret =3D log_csums(trans, inode, sums);
+ +		}
+ +		list_del(&sums->list);
+ +		kfree(sums);
+ +	}
+ +
+ +	if (unlikely(!ret && logged_len < len)) {
+ +		/* Be noisy so fstests reports failure if it triggers this. */
+ +		DEBUG_WARN();
+ +		btrfs_warn(trans->fs_info,
+ +"did not find all csums for inode %llu (root %llu), wanted %llu bytes fou=
+nd %llu bytes, falling back to transaction commit",
+ +			   btrfs_ino(inode), btrfs_root_id(inode->root),
+ +			   len, logged_len);
+ +		return BTRFS_LOG_FORCE_COMMIT;
+ +	}
+ +
+ +	return ret;
+ +}
+ +
+  static noinline int copy_items(struct btrfs_trans_handle *trans,
+  			       struct btrfs_inode *inode,
+  			       struct btrfs_path *dst_path,
+@@@ -4892,6 -4844,10 +4892,6 @@@
+  	dst_index =3D 0;
+  	for (int i =3D 0; i < nr; i++) {
+  		const int src_slot =3D start_slot + i;
+ -		struct btrfs_root *csum_root;
+ -		struct btrfs_ordered_sum *sums;
+ -		struct btrfs_ordered_sum *sums_next;
+ -		LIST_HEAD(ordered_sums);
+  		u64 disk_bytenr;
+  		u64 disk_num_bytes;
+  		u64 extent_offset;
+@@@ -4965,9 -4921,28 +4965,9 @@@
+  			extent_num_bytes =3D btrfs_file_extent_num_bytes(src, extent);
+  		}
+ =20
+ -		csum_root =3D btrfs_csum_root(trans->fs_info, disk_bytenr);
+ -		if (unlikely(!csum_root)) {
+ -			btrfs_err(trans->fs_info,
+ -				  "missing csum root for extent at bytenr %llu",
+ -				  disk_bytenr);
+ -			return -EUCLEAN;
+ -		}
+ -
+  		disk_bytenr +=3D extent_offset;
+ -		ret =3D btrfs_lookup_csums_list(csum_root, disk_bytenr,
+ -					      disk_bytenr + extent_num_bytes - 1,
+ -					      &ordered_sums, false);
+ -		if (ret < 0)
+ -			return ret;
+ -		ret =3D 0;
+ -
+ -		list_for_each_entry_safe(sums, sums_next, &ordered_sums, list) {
+ -			if (!ret)
+ -				ret =3D log_csums(trans, inode, log, sums);
+ -			list_del(&sums->list);
+ -			kfree(sums);
+ -		}
+ +		ret =3D log_csums_from_csum_root(trans, inode, disk_bytenr,
+ +					       extent_num_bytes);
+  		if (ret)
+  			return ret;
+ =20
+@@@ -5058,47 -5033,21 +5058,47 @@@ static int extent_cmp(void *priv, cons
+  	return 0;
+  }
+ =20
+ +static int log_csums_from_ordered_extent(struct btrfs_trans_handle *trans,
+ +					 struct btrfs_inode *inode,
+ +					 struct btrfs_ordered_extent *ordered)
+ +{
+ +	struct btrfs_ordered_sum *sums;
+ +	u64 logged_len =3D 0;
+ +
+ +	list_for_each_entry(sums, &ordered->csum_list, list) {
+ +		int ret;
+ +
+ +		ret =3D log_csums(trans, inode, sums);
+ +		if (ret)
+ +			return ret;
+ +		logged_len +=3D sums->len;
+ +	}
+ +
+ +	if (unlikely(logged_len < ordered->disk_num_bytes)) {
+ +		/* Be noisy so fstests reports failure if it triggers this. */
+ +		DEBUG_WARN();
+ +		btrfs_warn(trans->fs_info,
+ +"did not find all csums for inode %llu (root %llu), wanted %llu bytes fou=
+nd %llu bytes, falling back to transaction commit",
+ +			   btrfs_ino(inode), btrfs_root_id(inode->root),
+ +			   ordered->disk_num_bytes, logged_len);
+ +		return BTRFS_LOG_FORCE_COMMIT;
+ +	}
+ +
+ +	return 0;
+ +}
+ +
+  static int log_extent_csums(struct btrfs_trans_handle *trans,
+  			    struct btrfs_inode *inode,
+ -			    struct btrfs_root *log_root,
+  			    const struct extent_map *em,
+  			    struct btrfs_log_ctx *ctx)
   {
-- 	const int time_slice =3D 1000;
-- 	s64 delta;
-+ 	const u64 bwlimit =3D READ_ONCE(device->scrub_speed_max);
-  	ktime_t now;
-- 	u32 div;
-- 	u64 bwlimit;
-+ 	ktime_t ahead;
+  	struct btrfs_ordered_extent *ordered;
+ -	struct btrfs_root *csum_root;
+ -	u64 block_start;
+ +	const u64 em_end =3D btrfs_extent_map_end(em);
+ +	/* block_start is already adjusted for the file extent offset. */
+ +	const u64 block_start =3D btrfs_extent_map_block_start(em);
+  	u64 csum_offset;
+  	u64 csum_len;
+  	u64 mod_start =3D em->start;
+ -	u64 mod_len =3D em->len;
+ -	LIST_HEAD(ordered_sums);
+ -	int ret =3D 0;
  =20
-- 	bwlimit =3D READ_ONCE(device->scrub_speed_max);
-  	if (bwlimit =3D=3D 0)
-  		return;
+  	if (inode->flags & BTRFS_INODE_NODATASUM ||
+  	    (em->flags & EXTENT_FLAG_PREALLOC) ||
+@@@ -5107,54 -5056,99 +5107,54 @@@
  =20
-- 	/*
-- 	 * Slice is divided into intervals when the IO is submitted, adjust by
-- 	 * bwlimit and maximum of 64 intervals.
-- 	 */
-- 	div =3D clamp(bwlimit / (16 * 1024 * 1024), 1, 64);
--=20
-- 	/* Start new epoch, set deadline */
-  	now =3D ktime_get();
-- 	if (sctx->throttle_deadline =3D=3D 0) {
-- 		sctx->throttle_deadline =3D ktime_add_ms(now, time_slice / div);
-- 		sctx->throttle_sent =3D 0;
-+ 	ahead =3D ktime_sub(sctx->throttle_next, now);
-+ 	if (ahead < 0) {
-+ 		sctx->throttle_next =3D now;
-+ 	} else if (ahead > SCRUB_THROTTLE_BURST_MS * NSEC_PER_MSEC) {
-+ 		scrub_throttle_sleep(sctx, ahead);
+  	list_for_each_entry(ordered, &ctx->ordered_extents, log_list) {
+  		const u64 ordered_end =3D ordered->file_offset + ordered->num_bytes;
+ -		const u64 mod_end =3D mod_start + mod_len;
+ -		struct btrfs_ordered_sum *sums;
+ -
+ -		if (mod_len =3D=3D 0)
+ -			break;
+ +		int ret;
+ =20
+  		if (ordered_end <=3D mod_start)
+  			continue;
+ -		if (mod_end <=3D ordered->file_offset)
+ +		if (em_end <=3D ordered->file_offset)
+  			break;
+ =20
+  		/*
+ -		 * We are going to copy all the csums on this ordered extent, so
+ -		 * go ahead and adjust mod_start and mod_len in case this ordered
+ -		 * extent has already been logged.
+ +		 * Log csums from the csum root for any subrange before this
+ +		 * ordered extent. This avoids double-counting or masking
+ +		 * missing csums if an interior ordered extent hasn't completed
+ +		 * yet or completes concurrently.
+  		 */
+  		if (ordered->file_offset > mod_start) {
+ -			if (ordered_end >=3D mod_end)
+ -				mod_len =3D ordered->file_offset - mod_start;
+ -			/*
+ -			 * If we have this case
+ -			 *
+ -			 * |--------- logged extent ---------|
+ -			 *       |----- ordered extent ----|
+ -			 *
+ -			 * Just don't mess with mod_start and mod_len, we'll
+ -			 * just end up logging more csums than we need and it
+ -			 * will be ok.
+ -			 */
+ -		} else {
+ -			if (ordered_end < mod_end) {
+ -				mod_len =3D mod_end - ordered_end;
+ -				mod_start =3D ordered_end;
+ -			} else {
+ -				mod_len =3D 0;
+ -			}
+ -		}
+ +			const u64 gap_len =3D ordered->file_offset - mod_start;
+ =20
+ -		/*
+ -		 * To keep us from looping for the above case of an ordered
+ -		 * extent that falls inside of the logged extent.
+ -		 */
+ -		if (test_and_set_bit(BTRFS_ORDERED_LOGGED_CSUM, &ordered->flags))
+ -			continue;
+ -
+ -		list_for_each_entry(sums, &ordered->csum_list, list) {
+ -			ret =3D log_csums(trans, inode, log_root, sums);
+ +			csum_offset =3D mod_start - em->start;
+ +			ASSERT(!btrfs_extent_map_is_compressed(em));
+ +			ret =3D log_csums_from_csum_root(trans, inode,
+ +						       block_start + csum_offset,
+ +						       gap_len);
+  			if (ret)
+  				return ret;
+  		}
+ -	}
+ =20
+ -	/* We're done, found all csums in the ordered extents. */
+ -	if (mod_len =3D=3D 0)
+ -		return 0;
+ +		if (!test_and_set_bit(BTRFS_ORDERED_LOGGED_CSUM, &ordered->flags)) {
+ +			ret =3D log_csums_from_ordered_extent(trans, inode, ordered);
+ +			if (ret)
+ +				return ret;
+ +		}
+ +
+ +		if (ordered_end >=3D em_end)
+ +			return 0;
+ +
+ +		mod_start =3D ordered_end;
+ +	}
+ =20
+  	/* If we're compressed we have to save the entire range of csums. */
+  	if (btrfs_extent_map_is_compressed(em)) {
+ +		ASSERT(mod_start =3D=3D em->start);
+  		csum_offset =3D 0;
+  		csum_len =3D em->disk_num_bytes;
+  	} else {
+  		csum_offset =3D mod_start - em->start;
+ -		csum_len =3D mod_len;
+ +		csum_len =3D em_end - mod_start;
   	}
--=20
-- 	/* Still in the time to send? */
-- 	if (ktime_before(now, sctx->throttle_deadline)) {
-- 		/* If current bio is within the limit, send it */
-- 		sctx->throttle_sent +=3D bio_size;
-- 		if (sctx->throttle_sent <=3D div_u64(bwlimit, div))
-- 			return;
--=20
-- 		/* We're over the limit, sleep until the rest of the slice */
-- 		delta =3D ktime_ms_delta(sctx->throttle_deadline, now);
-- 	} else {
-- 		/* New request after deadline, start new epoch */
-- 		delta =3D 0;
-- 	}
--=20
-- 	if (delta) {
-- 		long timeout;
--=20
-- 		timeout =3D div_u64(delta * HZ, 1000);
-- 		schedule_timeout_interruptible(timeout);
-- 	}
--=20
-- 	/* Next call will start the deadline period */
-- 	sctx->throttle_deadline =3D 0;
-+ 	/* (bytes * (nsec / sec)) / (bytes / sec) =3D=3D> nsec */
-+ 	sctx->throttle_next =3D ktime_add_ns(sctx->throttle_next,
-+ 				div64_u64((u64)bio_size * NSEC_PER_SEC, bwlimit));
+ =20
+ -	/* block start is already adjusted for the file extent offset. */
+ -	block_start =3D btrfs_extent_map_block_start(em);
+ -	csum_root =3D btrfs_csum_root(trans->fs_info, block_start);
+ -	if (unlikely(!csum_root)) {
+ -		btrfs_err(trans->fs_info,
+ -			  "missing csum root for extent at bytenr %llu",
+ -			  block_start);
+ -		return -EUCLEAN;
+ -	}
+ -
+ -	ret =3D btrfs_lookup_csums_list(csum_root, block_start + csum_offset,
+ -				      block_start + csum_offset + csum_len - 1,
+ -				      &ordered_sums, false);
+ -	if (ret < 0)
+ -		return ret;
+ -	ret =3D 0;
+ -
+ -	while (!list_empty(&ordered_sums)) {
+ -		struct btrfs_ordered_sum *sums =3D list_first_entry(&ordered_sums,
+ -								  struct btrfs_ordered_sum,
+ -								  list);
+ -		if (!ret)
+ -			ret =3D log_csums(trans, inode, log_root, sums);
+ -		list_del(&sums->list);
+ -		kfree(sums);
+ -	}
+ -
+ -	return ret;
+ +	return log_csums_from_csum_root(trans, inode, block_start + csum_offset,=
+ csum_len);
   }
  =20
-  /*
-@@@ -1972,15 -1962,13 +1962,13 @@@ static void submit_initial_group_read(s
-  	ASSERT(first_slot < SCRUB_TOTAL_STRIPES);
-  	ASSERT(first_slot + nr_stripes <=3D SCRUB_TOTAL_STRIPES);
+  static int log_one_extent(struct btrfs_trans_handle *trans,
+@@@ -5198,7 -5192,7 +5198,7 @@@
+  	btrfs_set_stack_file_extent_ram_bytes(&fi, em->ram_bytes);
+  	btrfs_set_stack_file_extent_compression(&fi, compress_type);
  =20
-- 	scrub_throttle_dev_io(sctx, sctx->stripes[0].dev,
-- 			      btrfs_stripe_nr_to_offset(nr_stripes,
-- 						sctx->stripes[0].stripe_len));
-  	blk_start_plug(&plug);
-  	for (int i =3D 0; i < nr_stripes; i++) {
-  		struct scrub_stripe *stripe =3D &sctx->stripes[first_slot + i];
+ -	ret =3D log_extent_csums(trans, inode, log, em, ctx);
+ +	ret =3D log_extent_csums(trans, inode, em, ctx);
+  	if (ret)
+  		return ret;
  =20
-  		/* Those stripes should be initialized. */
-  		ASSERT(test_bit(SCRUB_STRIPE_FLAG_INITIALIZED, &stripe->state));
-+ 		scrub_throttle_dev_io(sctx, stripe->dev, stripe->stripe_len);
-  		scrub_submit_initial_read(sctx, stripe);
+@@@ -7575,7 -7569,8 +7575,8 @@@ static int log_all_new_ancestors(struc
+  	 * link, unlink or rename in the current transaction, since the dentry
+  	 * used for the fsync may then be an unlinked one.
+  	 */
+- 	if (inode->vfs_inode.i_nlink < 2 && inode->last_unlink_trans < trans->tr=
+ansid) {
++ 	if (inode->vfs_inode.i_nlink < 2 &&
++ 	    inode->last_unlink_trans < trans->transid) {
+  		ret =3D log_new_ancestors_fast(trans, inode, parent, ctx);
+  		goto out;
   	}
-  	blk_finish_plug(&plug);
-@@@ -3334,6 -3322,7 +3322,7 @@@ int btrfs_scrub_cancel(struct btrfs_fs_
-  	}
- =20
-  	atomic_inc(&fs_info->scrub_cancel_req);
-+ 	wake_up(&fs_info->scrub_pause_wait);
-  	while (atomic_read(&fs_info->scrubs_running)) {
-  		mutex_unlock(&fs_info->scrub_lock);
-  		wait_event(fs_info->scrub_pause_wait,
-@@@ -3358,6 -3347,7 +3347,7 @@@ int btrfs_scrub_cancel_dev(struct btrfs
-  		return -ENOTCONN;
-  	}
-  	atomic_inc(&sctx->cancel_req);
-+ 	wake_up(&fs_info->scrub_pause_wait);
-  	while (dev->scrub_ctx) {
-  		mutex_unlock(&fs_info->scrub_lock);
-  		wait_event(fs_info->scrub_pause_wait,
 
---CtPWF1GZButvLxMp
+--bFfVAxrdaKlCWjOn
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmszsL0ACgkQJNaLcl1U
-h9ALiQf/QX+buposlaJ3VPs8j64bzbnvM4+4cePihPL7o5WVtu1bJDNlu89vmrLS
-1XhezqflSXGJo1yTnIJbXF34CB4vCs4ban6gBsKmHjxMLqz3N19tCUB92vXe8wrc
-RRthMeMQiQCzUF+foM88HwLPRjE49syWHYOKR7yjq8vYqFm35bciYV4lO2wyQCyZ
-IDG7pVqmZ+664lWjXKdlysfmdT7GY3lMbLJQC2ZBFyEsEdfTJkZXAHPa2D57mPl+
-xZ/3lPr/px5sN34gm3NPjbDXxvHdJjZ744Fb6cBfWKtiFmUp3R5wG1nZ2aId+wX+
-xtWFsGLU8W3pL07qOQ4ekUxhSkBRaw==
-=sQ/5
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmszsMcACgkQJNaLcl1U
+h9CTHgf+JYK9B6uWkBcx7mirnfsurZZeeoTMLRtpcBzyYTDakVVChas8DGV/wRAM
+eMgW4J6Yoy96utZ2+wy2nnlJvyAte4hauRUM6kc9uo45u0RFEknNJnnuksb1XUMg
+DzsT3auhd6UMO5dNEozqZl/Ye/YIHEEnPz103+u3jF+VxHGDQeebbLjllXKTyrmG
+3RIgdvGiXwsTlwLhncFgr36akeRVFUCLl0TR9xDktrKEA4WW8k4gf/Q8Wf/b08NJ
+p/uSX071qPBffxCjO+UwvO1nBEF1NvSGMXhkfuk826jtMqRUGYCmbkW4u6kHHwlq
+YJYhgQR+MSFi2qaN9mfEFtsD83NiWA==
+=yiwd
 -----END PGP SIGNATURE-----
 
---CtPWF1GZButvLxMp--
+--bFfVAxrdaKlCWjOn--
