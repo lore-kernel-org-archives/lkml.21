@@ -1,45 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798577983;
-	b=PzIs4SP8ewz04oIrYR7nf/pLcXD1XFMrb1ufKNA2w8dlHCpQtAC2IDckJV8aYcmhWaxE
-	 7c4otPj1eIjI5dXe/q610YUI+fuQ8JV2X++flsjv6dYjn882CIKYcms9iHhuLQdXjLs8F
-	 K8Cj/c0+e1IY7buZ41pwcaJk/mCRoPcXnUHmWMbeKlRXOllPC6kgbpns4vArJBmibmeVZ
-	 Qo+ejuZXjhJ22qhtpjM7r98ufRBQOJOfL2ZlvYF8HdERs1J0grglqsN5b97mAl81HRCEC
-	 kRvyPwT04SbLnEsJJTSHGVVV1VLqpEr08h2PiyBs3CI/PvgxMlKLOEVhkZI8YY1zuAA==
+	t=1798578043;
+	b=x9UYY0dOIXkUZURvb+Whm1iBmM8DKUJxpRFOgFl3NMTVAtmjOSQjdoik8ZQQoOvtMx2f
+	 4SeboDQUwE4OD1vG+kGNul5Gv+ODj2mGwxi4fTRGnWffJiKEQ0K4gNbK+7jL6gOqDLYl6
+	 3s+q3vyEyiNC9KkLiNrmq6lRGVLmnn2O+kARnes5QsMjKQMTpASMgehyji2a41wExfHVP
+	 XAr9uVhmzzJsryH1UQD4HQdoPU21Jt5PqTxZsYHgbF9DmN0YAZMtpqt8cll//Fgo5Atuy
+	 qwVLEH6HrrJCKUbnkdxqgrl+v1u6L+qduxU2AkSYYGBVmX6vwOTThVnYJwYksojp+/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798577983;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=XQdZtqL97D1FrrjKXEnQb/ThVm5jJ5qfCyKsmFToFCk=;
-	b=XF74bdBTZWUu78963AIXZz7OEIHdnb1zOwDTmj3MWXOgF6IbRY8KbOqaWa2GdCIbzRRA
-	 VHTtcmKywUoisDvH5wYeLtWUJ0kQEo6Jdcnz5JmDLBdTBUTV4Axd7NCG0NlIWwcWMXQi5
-	 8EMtn3YK2iSe1RXZ/5s6Asb1SdHYHJ6wpb+Jfn9kb3k9R/pkbYnRbMqv/jC3NXBJg5QIb
-	 uHViXbPrBrbQ3Xfb5KjfYNwSNevXTDE1gnJCTRYJw3WISyumVX2UinAEgnN9/9k86MCxs
-	 CKR5KmcLpJdACXOmcq1Shm5rchmmjNGQnBu3ibAg36huZ6xHE5d9vJ5jOCGNIcSEkog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798578043;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Gp4W79l7KNE8xlV1uZgR/7UixS/gk8OgYU31tpyn8ZI=;
+	b=o8xRvU9MyNAWN8Lrzme5c3qC3MiLeBdTYgosDnyocxBn3duQv0DKF/gEMKg85My/jlXI
+	 bAES1Nyj5hEgfJYv0I4oZWmAUP0qUAO5DGs9yiXHWTx1cH0WjTgzYmv7iB6KmM/7bR107
+	 MNVc0QfsVSo/7GsU8y7vgIp8r+OfHe5Bb0v1sI+mWG63vtkuX6IGl+xT9PiyfAJVmsMjv
+	 UMQY/d+7OauVVonJ1bSEdwuoZ/b1Cexs6dyCMkpHO0mXtqIGruxQY/hDxLQFuw5DCtQqX
+	 JDRVtzuHdfiUtuB6bOvCdjhmboe4KNyI7IdAezpi2pA6O1GWiWF/QLho0wGBCPd7QZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKDMQ2i7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z8c1MLxt;
+	arc=none smtp.remote-ip=209.85.219.71
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86AE9606A31F;
-	Tue, 29 Dec 2026 20:59:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667DD606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:00:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667DD606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKDMQ2i7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CC2D1F000D9;
-	Tue, 29 Dec 2026 20:59:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798577983;
-	bh=XQdZtqL97D1FrrjKXEnQb/ThVm5jJ5qfCyKsmFToFCk=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=IKDMQ2i7XBxnrR+T2KSu1eQZxxizj2EYhs1zh3jQsuMkdvUzQ0yDVFQQhISlv2AoV
-	 Y4zjApJl1Vd4Uys31M1NxLYbc/xY5abWZKBj87Y03kEMGDgdJCg5aeayQ4KggMYyYs
-	 VaK22dvTQGsVVK3Db5l/hxG4gTrh6S90ZPjo3+BtLtLhh/DIGTlx2FZ/fDb2KBT4wX
-	 ONJhMQmoNP8cq9WADUpFIKsGKvuNEaLmGeZE3Y6l4tQHtmrjLu50EwCrBRDQpv0O29
-	 deXvM1/0TSaqM0l9wRqGBjcbd7uSJsJWCR78l0PwnyuFW0xs974//H1s2TaV9tG18J
-	 oYr/ORn1p0Zyg==
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z8c1MLxt
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-926551e1f83so93150296d6.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 13:00:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798578041; x=1799182841; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Gp4W79l7KNE8xlV1uZgR/7UixS/gk8OgYU31tpyn8ZI=;
+        b=Z8c1MLxtQnp+TVDstwlcpRyccDkHHQBYaWTlvxP1LmOAbgO91ihkFlBgAle8Mq/Irm
+         m23/jxldluJ6lkKLjQgwzBzwjPKT+Jewh7IajwEvncghAjVTwiPPNODai61+BdGEl8Po
+         51/frmZFPhgR7kPG6slp+6olKxqk7TCw8EoA1yHBeH5kc2DjASNKjS5GaQPMU4XLsDZb
+         khjHg2XEeNqPfrrqcy1RfEX5wTPjSBJJBm3uZp0J/GLoz0DIVp75crdYa9YxuQ3QRa4w
+         530RGuqNdCE74rkvwL3TLOU3jmSBFkur09DPF/Jz66FwYCn9ajaJXtWboExZrtf1HWfv
+         JYZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798578041; x=1799182841;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gp4W79l7KNE8xlV1uZgR/7UixS/gk8OgYU31tpyn8ZI=;
+        b=X4+jUyKXwdgjj0BqrexefRMpIIo2o3E1bH+6VpgvGcm/bPwxTo2e7I6vgOCo6LhOpi
+         SSUhSCfGeks9OJnDG5yKkg1jlRJ6jU23uvN5WHT8WLtYzAJM7i/7NLssfoOnop3Wprlf
+         GT6l7614NvDN5BhpBgPADzHivSzCtbZmBx7QcDhKbGrLEjXQ91bqtVS/G51xJdwusS0E
+         Qb+E1peFVuhy2GRXUAqyoyzRWTjuvX4DFn3qQmkbEkhDBZpWhsbWv0sEzxMkvfEIaFIG
+         VbgQVQEoY3qWXAsFljZJURyOKeKSPp+BrGgsefRnsZZBepDOW1t6GJpkiOsyndtTei2x
+         ea+Q==
+X-Forwarded-Encrypted: i=1; AL+hErFRGNZ82r5eRiU1A7z/XRimV+6AJXVBlPuP3EPOGfppjQlLAyDPZIQ0WiWzfuhDzFEeEXDuTXikf+VNB/g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPXzLJ7tMvHBc86jaxc9S7QguFSCU4XtB3QAD9yXuGknkx+17X
+	U9pKtS185r3PKMY8zcRUP00B4za1LR4RZRhlH60ZQmkP5iLyrfKkSnuMFwY/W6C8y+Fd4jD8Lp/
+	1uU5kqOvRoQ==
+X-Received: from qvos13.prod.google.com ([2002:ad4:500d:0:b0:91e:98d5:c2ae])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:5763:0:b0:924:92e2:4a29
+ with SMTP id 6a1803df08f44-9249fe5de5bmr462514326d6.35.1798578040975; Tue, 29
+ Dec 2026 13:00:40 -0800 (PST)
+Date: Tue, 29 Dec 2026 16:00:40 -0500
+In-Reply-To: <179794135370.3133.15088519853826572418@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,66 +79,175 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261219010612.580663-1-tristmd@gmail.com> <179794135370.3133.15088519853826572418@kernel.org>
+Message-ID: <willemb.154affa27042d@google.com>
+Subject: Re: [PATCH v3 net] net/sched: cls_flow: pin file with get_file_active
+ before reading f_cred
+From: Willem de Bruijn <willemb@google.com>
+To: netdev-bot+sashiko@kernel.org, tristmd@gmail.com
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net, 
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, brauner@kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	tristan@talencesecurity.com
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 3/7] x86/boot: skip huge page arguments without a
- value
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
- arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, david@kernel.org, 
- mingo@redhat.com, pratyush@kernel.org, rppt@kernel.org, tglx@kernel.org, 
- x86@kernel.org, baoquan.he@linux.dev, catalin.marinas@arm.com, 
- graf@amazon.com, hpa@zytor.com, liam@infradead.org, 
- linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org, liveupdate@lists.linux.dev, mhocko@suse.com, 
- msalter@redhat.com, nivedita@alum.mit.edu, vbabka@kernel.org
-In-Reply-To: <ay6_H5DMDhe04pJ5@chrisdown.name>
-References: <20261224202839.438231-1-tatashin@kernel.org>
- <20261224202839.438231-4-tatashin@kernel.org>
- <ay6_H5DMDhe04pJ5@chrisdown.name>
-Date: Tue, 29 Dec 2026 15:59:40 -0500
-Message-Id: <179857798018.942462.980846065312020988.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=582; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=Y82LPiotOFbC00S9lhmiOP3xFYoES26Jwx0nlf4FvqI=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNB88ERtT94tLPt+/Q9HMQL2bnwygAHqvhlkuy
- I9aaY6rlAKJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazQfPAAKCRC7dyhM23N6
- 3g8eD/wI6bhVM84jrLDtwRrz5UetN19fh4uPRVrevU0b6iLd9DF+HB2AqBYfWXSA0a6T8Rx/6B6
- jTGGZMs0tsG+uHIeZ5hl72mJ1bdTFDk4IBHr5uOScpCKWdF61d6Cz5LSm7ol8YhVyVLYlNR/R2w
- aykCbvFSfQIA6fs1ln0D13gN9nJUTCfZT30UM7h0oXzAawIU7wEar7nJKnYHpJAq+lmlP+LA3Nu
- a0YLZg4iS0MMELWpSN/bExcZ5kZeyKFNxwHzvmK6qtTx0yBsM/9U5lTWwfZQ7tTKf4/0Vd1sXiZ
- J7xWmbZZjULeY7aUSG9zImBEoUzEYgUTT8YYS3CtYMqbJ7XfqUDqeKYVtZpJM3/lOOKjl3mOIGD
- 45kYyeZLmtjHRsGVRYMYD/ts3IHlT6dGC0F3b6Yi9JQnnOskiNP0JxE/C5nw+ITJG2nMpJGI/yi
- IpG6hV3KaWZwcX1VHX5MZ3iUo+/XFAoEdlouRKq4EzkGPlAgqEwur+cTI9oauqBlmajWhkwAwRo
- 2fsRpLCzemjY/mV7WLq0bWsWNPX4bK9gSxsVYr8IUlwSUMkmQqlrbWCIv+oph5/yvXwNKksZ0o8
- HG0J14K5/wNl5h2jRwfEhdMraj2SYRCaFEL5pP47MGd4Y584dA0o5eBH3dEfH50MniPgTIv1RxI
- w1sCD332ouTPODw==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-25 19:08:15+00:00, Chris Down wrote:
-> Hi Pasha,
-> 
-> Pasha Tatashin writes:
-> 
-> >-		} else if (IS_ENABLED(CONFIG_X86_64) && strstr(param, "hugepages")) {
-> >+		} else if (IS_ENABLED(CONFIG_X86_64) && val && strstr(param, "hugepages")) {
-> > 			parse_gb_huge_pages(param, val);
-> > 		} else if (!strcmp(param, "mem")) {
-> > 			char *p = val;
-> 
-> "mem" has the same problem just below since we then call strcmp(p,
-> "nopentium") with p as NULL.
-> 
-> Please could you skip that one too?
+netdev-bot+sashiko@ wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 2
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [Medium] flow_get_skuid() and flow_get_skgid() in net/sched/cls_flow.c
+>   now take a short-lived file reference (get_file_active() then fput())=
+=E2=80=A6
+> - [Low] flow_get_skuid() and flow_get_skgid() previously did only plain
+>   loads.
+> - [Low] The patch adds #include <linux/fs.h> to net/sched/cls_flow.c for
+>   get_file_active(), declared at include/linux/fs.h:1317.
+>=20
+> --
+>=20
+> net/sched: cls_flow: pin file with get_file_active before reading f_cred
+>=20
+> This commit changes flow_get_skuid() and flow_get_skgid() in two ways. Th=
+ey
+> now take a READ_ONCE() snapshot of sk->sk_socket, and they pin the socket
+> file with get_file_active() before reading f_cred, dropping it with fput(=
+)
+> afterwards. This addresses a possible stale credential read since the fil=
+e
+> slab became SLAB_TYPESAFE_BY_RCU.
+>=20
+> > diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
+> > index 2ef449706638b..6ff6f2064b35f 100644
+> > --- a/net/sched/cls_flow.c
+> > +++ b/net/sched/cls_flow.c
+> > @@ -17,6 +17,7 @@
+> >  #include <linux/ipv6.h>
+> >  #include <linux/if_vlan.h>
+> >  #include <linux/slab.h>
+> > +#include <linux/fs.h>
+>=20
+> [Severity: Low]
+> This isn't a bug, but linux/fs.h is added for get_file_active(). The new
+> code also calls fput(), which is declared in include/linux/file.h, and th=
+at
+> header isn't included directly. It builds today only through indirect
+> includes.
+>=20
+> Should linux/file.h be included here as well?
+>=20
+> >  #include <linux/module.h>
+> >  #include <net/inet_sock.h>
+> > =20
+> > @@ -208,10 +209,21 @@ static u32 flow_get_rtclassid(const struct sk_buf=
+f *skb)
+> >  static u32 flow_get_skuid(const struct sk_buff *skb)
+> >  {
+> >  	struct sock *sk =3D skb_to_full_sk(skb);
+> > +	struct socket *sock;
+> > +	struct file *filp;
+> > =20
+> > -	if (sk && sk->sk_socket && sk->sk_socket->file) {
+> > -		kuid_t skuid =3D sk->sk_socket->file->f_cred->fsuid;
+> > +	if (!sk)
+> > +		return 0;
+> > +
+> > +	sock =3D READ_ONCE(sk->sk_socket);
+> > +	if (!sock)
+> > +		return 0;
+> > +
+> > +	filp =3D get_file_active(&sock->file);
+>=20
+> [Severity: Low]
+> This isn't a bug, but the old code here did only plain loads. Every
+> classified packet now does two atomic RMWs on file->f_ref:
+>=20
+>   get_file_active()->__get_file_rcu()->file_ref_get()
+>   fput()->file_ref_put()->atomic_long_dec_return()
+>=20
+> A filter keyed on both skuid and skgid pays for two get/put pairs per
+> packet.
+>=20
+> When several CPUs transmit for the same socket, the f_ref cacheline would
+> bounce between them. It would also contend with fdget()/fput() from the
+> owning process's own threads.
+>=20
+> The commit message doesn't mention this fast-path cost. A lockless check
+> would avoid writing shared memory on every packet: read f_cred under RCU,
+> then re-check sock->file after a read barrier.
+>=20
+> > +	if (filp) {
+> > +		kuid_t skuid =3D filp->f_cred->fsuid;
+> > =20
+> > +		fput(filp);
+>=20
+> [Severity: Medium]
+> Can this fput() end up dropping the final reference on the socket file?
+>=20
+> flow_classify() runs with BH disabled. It uses rcu_dereference_bh(tp->roo=
+t)
+> and is reached from __dev_queue_xmit() or softirq. The problem case is wh=
+en
+> the owning task's close() runs between get_file_active() and this fput():
+>=20
+> CPU0                              CPU1 (BH disabled)
+>                                   flow_get_skuid()
+>                                     get_file_active(&sock->file)
+> close(fd)
+>   fput()
+>     file_ref_put() /* not last */
+>                                     fput(filp)
+>                                       file_ref_put() /* last */
+>                                       __fput_deferred()
+>=20
+> Because in_interrupt() is true, __fput_deferred() skips task_work and
+> instead does:
+>=20
+> 	if (llist_add(&file->f_llist, &delayed_fput_list))
+> 		schedule_delayed_work(&delayed_fput_work, 1);
+>=20
+> The whole release chain
+> __fput()->sock_close()->__sock_release()->ops->release() then runs in the
+> shared delayed_fput kworker, not in the closing task. close() returns to
+> userspace before the socket is released, and its address and port stay
+> bound until the work runs.
+>=20
+> Take a TCP socket with SO_LINGER: inet_release() passes sk_lingertime to
+> tcp_close(). Wouldn't tcp_close()->sk_stream_wait_close() then sleep insi=
+de
+> the delayed_fput worker, where no signal can interrupt it, and hold up
+> every other deferred fput behind it?
+>=20
+> The same thing can happen inside __get_file_rcu(). On a pointer mismatch =
+it
+> calls fput() on a recycled, unrelated file from BH context:
+>=20
+> 	if (file =3D=3D file_reloaded_cmp)
+> 		return file_reloaded;
+>=20
+> 	fput(file);
+> 	return ERR_PTR(-EAGAIN);
+>=20
+> That put could be the final one for someone else's file.
+>=20
+> The previous lockless read never took a file reference, so it could never
+> become the final fput. Would a lockless approach work here instead? For
+> example, read f_cred under RCU, then re-check that sock->file is unchange=
+d
+> after an smp_rmb().
 
-Good catch! I will do that in v2.
+PTAL at this finding
 
-Thanks,
-Pasha
-
--- 
-Pasha
-
+pw-bot: cr
