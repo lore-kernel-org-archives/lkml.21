@@ -1,79 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798544680;
-	b=BEmqRHfSC7kEavm/G8cCeqKxgudiJIBwt0KZllVCGJI7nQJbKofNhjm0q9nNUUqOC0uO
-	 CtVcCI54Zc9EhkHFIusGRpX3zIgJO9NuO3li+OaXdKT5/MYw32RCIbY4qPjiZOqChCPDh
-	 I0QjNaG6vC/P0ftLk0GwoW4cChhTxDMPlLgc1hwYUgPCXTK68f9hjix9VRmwD20tXxV0V
-	 wQcbA9LxIcptxjWuLvAgypm2PpyWFUOOKHmmV/2Ftm+aVOdOvVKhpV0+0SJdBy7UqRfSH
-	 yrCO85MYOf9P25yrMD4VjYfLfuuLsX6kZlcbpjwGE/XY8Tu/gmLVMnDJFoBnXitUn7g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544680;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=d5GRNe8PyToI9feTYgXGL3EtsYUYjgXHmWhTw/YPAvg=;
-	b=NJXDtcrK+wlSys3Jv+k+GYUSsQN6am474FDqHOGXa/CXcwj3aDJGVso3RluzYo6FuLC3
-	 Mi4GM5av6/WlTFlJKuj9tHIn+tw3vRZ/LmTmI52zsqOCXz5U/i/dwfFchxm/34FnsTTvR
-	 LUepQTK4CblcHCaeXn3p7upK1dPKixk6wcDC0ySvog35Hn/wXg5DrnMZQynLrxHrWFx05
-	 NrjmfTnHcz3SM/Xo0PrkAayiF6NSi3eBBoqPeeh15sUGDMwrc1vItooRekHiPSNgTQBB4
-	 RwVc2/dH8TtkuKwvHXN6geGmTemTaTqwtuUbvX0RlW+gTo8J18jKkr0DM0dfYKaUzEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKGr2hri;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A54D8606A6BF;
-	Tue, 29 Dec 2026 11:44:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=182.48.54.220
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798544684;
+	b=170cARj4H0akpmXugZ7U5yhaOjGkdBlXhIO6AIaFGEe2c4haEcL6UySJb43SBwMP/vhq
+	 pog1ezok+shN161mPJjpazDK5dG4YSgRf/TlKXobH6fZukHM3ZBtG3BT/SZuk0X66rIaw
+	 qG9rvaMcFWgNa19rrDDQqsXkAUjdQT/kuHZ0VcjihVyvpDtxGmNz/t0cOPH1eCx7XNOFR
+	 nTAm+AWXlEBddG5l21zCowJ6ozM157WwMW/mQYpWa9b56HPe90xP8x3awZqyIdQcN2UBJ
+	 KcdkLdGH0XR7sWPdZWDzrZR7gbQF29wu7Hrazo2SYx1jd+TEbVqSp5I4PKd/ZA1DxlA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544684;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date;
+	bh=mRw+btYKuMIDCHNyhDRl/SLweGYcRa+rXC4IF8nfUeY=;
+	b=r+7aQG4lSCNXvAYDqebH8RqMhTTehughgXlO46gvXcOGdOdCJRkpWdxzp+/CsKTJw2PB
+	 LMr+wiMfXpecTCbQknGEIN93GhpGRWTrYIWierzAuJAfKfBXUAVMqYI+cr5vdcFSRjlfW
+	 p1Rb1ekTa538ZY3/Zw+cxMvFZUqRMazjqBiL6+KHk3qYUm+1ITwJWvf7LNQNnQeaXwpQJ
+	 nVRhx1nEJXeCB9fBnXaPxy8Oec1xfNxkiRT2QWaXMsAgGXClA8fyGCr2snmQTAhzFCcNq
+	 Y5ZMsOnAGRbhcN325tFryUGhmwlEBzKahGEeFqx64q6W8QBkYcnh7Pnm2nRKPfXYzew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=snowrabbit.org;
+	spf=pass smtp.mailfrom=snowrabbit.org;
+	dkim=pass header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=rMMXevbN;
+	arc=none smtp.remote-ip=182.48.54.220
+Received: from bambi.snowrabbit.org (bambi.snowrabbit.org [182.48.54.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 31F35606A689;
+	Tue, 29 Dec 2026 11:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31F35606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=snowrabbit.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=snowrabbit.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKGr2hri
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798544680;
-	b=Cv57kVFN7Vyv/P3/49IBWsRwXajLmdwqiN9pZ4BjVv+b5d0cxHhI6Hu+Vl5G/Ge2OpGh
-	 Ys9uepaoj7sAQ+6H61opXDdqMVzX1vVNb8gUyntcFRIGYgtHQx0g4Cn0FctiosLUAp5DU
-	 Wd6AyN61/Ng0AQGnI2aNvbvfFzWkJzidchRWzcH6OCAPrgtAAZCMfAt4JhpBKOlqniCPb
-	 hi759IciWBI10SYbQ9W7to6LBOM/51mS6r5ry1rMgUBehgzL9aUHPDzkmzXz1Gi5/E7vK
-	 /hSY0UnULr3Ka7/yBfQhjjDNPXVmdDKUgpkHKCif7B+V0UsvrNAMUaVrIZGCtxIpK7g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798544680;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=d5GRNe8PyToI9feTYgXGL3EtsYUYjgXHmWhTw/YPAvg=;
-	b=ZTfRaBK9V3c+lWu2/+y4skHwxuk5E1AOn+sionC/bqi/Xx+Ip8na9ut7AoJU6xfUr5O9
-	 wQ5GJj/szvQnUlmvkvnaX3CsWYNk4HwPl29EEAGSMZlHZUKsW3Maml8hh0Y/z9erxH8LI
-	 yMxTR9KxaSbLgdu3T4FGZXZy+zGNTRQpBYkIvbjertJC+1ZcZH0D0J/1OUDyAV+fQaS5D
-	 4MXLT19TJPxJ3P4DRXsZpV8T9etN+8V+taoHKBPWFyPtzRU8Azxs4I4U21OaHqcYphpcV
-	 gTJyB3kNj9D9R3drlP8RkjMEy+Vm5GJulND0Ws+T317lSqrmkaJe+6N+NsXK16ShhHg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0FA8F1F00AEE;
-	Tue, 29 Dec 2026 11:44:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798544680;
-	bh=d5GRNe8PyToI9feTYgXGL3EtsYUYjgXHmWhTw/YPAvg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GKGr2hridSfx7ZdlAIhwJwOysgWkS2n1sIxkVAmL9MxFWwvaDQjB1xHA/zK087bDv
-	 fJPvmECkmH8nC9CucqsjjZAyT3EnCCrV2fCS00t2l4MTx6MCCc+bKCSJYPDJ7oHBln
-	 LDIRO4vmfcBcE/F5tPdX4uhJliJoYUzBhmQ7jlZtvS9tceXY+eKP4w0rKW7nS2utB7
-	 VYFnn4Kybxip0OQMzfPunBBlLzDr0cwpmjzbwveDFtElYwWS7jNTpDCGTdga9jiOVW
-	 VDIB29Stbkxei3PpSSTpRtvs0w6oD67J1rnqPi267/uFRPiN2gWEH4XFRuBfa/ca2k
-	 FKlql4s0E4eew==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E24C958642;
-	Tue, 29 Dec 2026 11:44:32 +0000 (UTC)
-From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Tue, 29 Dec 2026 19:44:32 +0800
-Subject: [PATCH 08/12] clk: sophgo: sg2042-clkgen: Handle divider_get_val()
- errors
+	dkim=pass (2048-bit key, unprotected) header.d=snowrabbit.org header.i=@snowrabbit.org header.a=rsa-sha256 header.s=bambi header.b=rMMXevbN
+Received: by bambi.snowrabbit.org (Postfix, from userid 3001)
+	id 9E082C9314; Tue, 29 Dec 2026 20:44:35 +0900 (JST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=snowrabbit.org;
+	s=bambi; t=1798544675;
+	bh=h670Uu5o6eTrQ4/ZD2pOFGanQtLL/kFlczwfMyO5Gtc=;
+	h=From:To:Cc:Subject:Date:From;
+	b=rMMXevbNqCyiAyuelWErlp0s1/j49bghJQCgQMNvgYdaElmQgnS0jRrQ5ezjb90XT
+	 eAM3Zt5pUTP+Dq+mGAFeNHCw0lwHByRbdpwXX63x5mM8wd4ve0e+7JROj9+aVe/J7A
+	 EI6SjG1xfnO6/c0XH/ncIBxUsW7lPsEZ5iurKJS2UjLZysAFtQxzma9DTjyv9eggXe
+	 tJ6nph2HpG07EvYAnY5F0m1jOEa+iO0oLL9EXy7g8L7nG9ZmotwKgnYRgeSN2NTiim
+	 nJpxR+V3W3wLhk8Fv+DJ3e2YBXyhCeCS5PLZlNo+n5FOThv8NTc259BDNb8YQ/sx82
+	 /KtDgj1aRKCvQ==
+From: Showta Ishizaki <zakinko@snowrabbit.org>
+To: Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+	Ni Xiao <nixiao@fygo.io>,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Showta Ishizaki <zakinko@snowrabbit.org>
+Subject: [PATCH] md/raid5: don't spin on a stripe that waits for a reshape
+ read
+Message-ID: <20261229-md-raid5-delay-1@snowrabbit.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,108 +61,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-clk-divider-get-val-checks-v1-8-7a2384e5ab56@amlogic.com>
-References: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
-In-Reply-To: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- =?utf-8?q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Biju Das <biju.das.jz@bp.renesas.com>, 
- Zhangfei Gao <zhangfei.gao@linaro.org>, 
- Haojian Zhuang <haojian.zhuang@linaro.org>, 
- Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>, 
- Bintian Wang <bintian.wang@huawei.com>, 
- Michael Turquette <mturquette@linaro.org>, 
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
- Vladimir Zapolskiy <vz@mleia.com>, 
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
- Michael Turquette <mturquette@baylibre.com>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, 
- Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
- Orson Zhai <orsonzhai@gmail.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Chunyan Zhang <zhang.lyra@gmail.com>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Archit Taneja <architt@codeaurora.org>
-Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-actions@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, Inochi Amaoto <inochiama@outlook.com>, 
- sophgo@lists.linux.dev, Chen Wang <unicorn_wang@outlook.com>, 
- Stephen Boyd <sboyd@codeaurora.org>, linux-sunxi@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, Jian Hu <jian.hu@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798544668; l=1634;
- i=jian.hu@amlogic.com; s=20261225; h=from:subject:message-id;
- bh=9Y1ZL5rQo2cXCbW+Qo9Tq2nPcn4l5tXlE9DBPhBeDA0=;
- b=gtalDBJ2DviVX9g6m6oP5KqiWZV0X4reKUhuWsujKheABtmGIqxi3tnt1yFspE/l+nonYoAWg
- axaqWAG7Ux2AVSsQLQNFcAtTHEoOqF2h0XTDWewsuZj5A7qDjxCLYFV
-X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
- pk=s0vLpX6fGNATP1IjsnrN0QwjwQX4WKz+dLjyhwULRvU=
-X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20261225 with
- auth_id=1994
-X-Original-From: Jian Hu <jian.hu@amlogic.com>
-Reply-To: jian.hu@amlogic.com
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
+Date: Tue, 29 Dec 2026 20:44:35 +0900 (JST)
 
-From: Jian Hu <jian.hu@amlogic.com>
+While an array is reshaped, a stripe of the new layout must not be written
+until the stripe of the old layout at the same sector has been read.
+handle_stripe() marks it STRIPE_DELAYED to wait for that. But when the
+stripe still has STRIPE_PREREAD_ACTIVE from an earlier delay,
+do_release_stripe() puts it back on handle_list instead of delayed_list,
+and raid5d handles it again at once.
 
-divider_get_val() returns -EINVAL when the requested rate cannot be
-represented by the divider table or flags. sg2042_clk_divider_set_rate()
-stores the result in a u32 and writes it shifted into the divider
-register without checking for an error, so an invalid rate corrupts the
-register instead of failing.
+raid5d leaves its loop, and submits its plug, only when it finds nothing to
+handle. If the stripe of the old layout waits for writes that are in this
+plug, they are never submitted, and the reshape and the writes to the array
+hang with raid5d at 100% CPU. Growing a small 4-disk RAID5 to 5 disks while
+it is being written stops like this about once in 60 tries, and shrinking
+one from 5 disks to 4 stops in the same way.
 
-Store the result in an int and return the error before updating the
-register.
+Clear STRIPE_PREREAD_ACTIVE, so that the stripe goes to delayed_list and is
+handled again when the stripe that it waits for is done.
 
-Fixes: 48cf7e01386e ("clk: sophgo: Add SG2042 clock driver")
-Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+Fixes: fab363b5ff50 ("raid5: delayed stripe fix")
+Cc: stable@vger.kernel.org
+Signed-off-by: Showta Ishizaki <zakinko@snowrabbit.org>
 ---
- drivers/clk/sophgo/clk-sg2042-clkgen.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+When a disk also fails during the reshape, my test finds wrong data in the
+array, as often with this patch as without it.  That comes from two other
+bugs, which these fix:
+https://lore.kernel.org/linux-raid/20261225-md-raid5-reshape-0@snowrabbit.org/
+https://lore.kernel.org/linux-raid/20261227-md-raid5-expanded-1@snowrabbit.org/
+With both applied, the test found no wrong data.  It still hung without this
+patch, and ran 9425 times with it.
 
-diff --git a/drivers/clk/sophgo/clk-sg2042-clkgen.c b/drivers/clk/sophgo/clk-sg2042-clkgen.c
-index 9725ac4e050a..1fa8afa710df 100644
---- a/drivers/clk/sophgo/clk-sg2042-clkgen.c
-+++ b/drivers/clk/sophgo/clk-sg2042-clkgen.c
-@@ -205,10 +205,13 @@ static int sg2042_clk_divider_set_rate(struct clk_hw *hw,
- {
- 	struct sg2042_divider_clock *divider = to_sg2042_clk_divider(hw);
- 	unsigned long flags = 0;
--	u32 val, val2, value;
-+	u32 val, val2;
-+	int value;
- 
- 	value = divider_get_val(rate, parent_rate, NULL,
- 				divider->width, divider->div_flags);
-+	if (value < 0)
-+		return value;
- 
- 	if (divider->lock)
- 		spin_lock_irqsave(divider->lock, flags);
-@@ -233,7 +236,7 @@ static int sg2042_clk_divider_set_rate(struct clk_hw *hw,
- 		val = readl(divider->reg);
- 		val &= ~(clk_div_mask(divider->width) << divider->shift);
- 	}
--	val |= value << divider->shift;
-+	val |= (u32)value << divider->shift;
- 	val |= BIT(SHIFT_DIV_FACTOR_SEL);
- 	writel(val, divider->reg);
- 	val2 = val;
+ drivers/md/raid5.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
+diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+index 29d4f57..926b677 100644
+--- a/drivers/md/raid5.c
++++ b/drivers/md/raid5.c
+@@ -5376,6 +5376,12 @@ static void handle_stripe(struct stripe_head *sh)
+ 			if (!test_and_set_bit(STRIPE_PREREAD_ACTIVE,
+ 					      &sh_src->state))
+ 				atomic_inc(&conf->preread_active_stripes);
++			/* sh keeps this from an earlier delay, and would be
++			 * handled again and again instead of being delayed
++			 */
++			if (test_and_clear_bit(STRIPE_PREREAD_ACTIVE,
++					       &sh->state))
++				s.dec_preread_active = 1;
+ 			raid5_release_stripe(sh_src);
+ 			goto finish;
+ 		}
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.53.0
-
+2.54.0 (Apple Git-157)
 
