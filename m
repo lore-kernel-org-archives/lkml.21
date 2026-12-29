@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506606;
-	b=In7MfPGCWhndjuvix3PJZ57Wq4vBsc865ypAgWsM3chz+ZN5DH7C1TO65G6FZn392wvh
-	 3PpgndFRbDY3+qCn8TYh3t8cXzrS/eLDDItOcuz3F6RamwXyrucTmTW/aPWqUBKk7JIn7
-	 bUbTvs8MqN3mfaW449EyL3dWe/A7QYXZa2EYg+cJtPXlV2dUYpM/AN/ZgiH73PAdSqJin
-	 JDUfUtfmBzobqnlKhABzud+AjWRiRFbXkvW/SUZI7aWSBMMwwqkYb4HtBS7FvAMtysZ6E
-	 4IjrTzhyURk9IyLBRkB1I7Q+p+x8UuZ+DP6mW0vMCZTAqUs1XPt+56DHrhLUMC3uMQw==
+	t=1798506812;
+	b=i55Cix1+QfTvU61lbJim6UuUkN8+NMb+JiATg+Pp8dtP/S8G3D1ZffUFbe9FQ7bBz/My
+	 LRbwSrg3bbeQX84m731tuKTMokOERyvxonHgxwNlx8uHd0m9NCqEJj3vMtR6uH0ukusKA
+	 zMOmPo7klSfQdZadPXFcbss/DtJE+5c6eDYLXhEBFs95sQn3hPrpbNPCvYYa5LPYbMUZR
+	 0vCxtk40cHqvMSsU41c+4M2NToks3DrTS6whtxsDjnG9YFpDuIvp1R8Pj3j/Rf0hlJRGb
+	 lC4z1GVS/Xcp6eey9bw2lLtdug0N07xtG1FZAJbnvIYRlpvwcobjwXCohSlUaIs4y7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=ArLhQLpnMweyaXsXhw1jMyfc1/EfJ3pKqFGfLGbweYI=;
-	b=P1jRRCc3MST8+FNUVSmI+lbNApUmmJYyFFkuVmCOijasPV4z9jmb6aLbLK++7fY1ryAh
-	 BipjBTQNxKHzYjE/sNd0qrfyZea90gRBOKmHQ9HwDovoqrsuAHGNmXXW77d3RtFtBQXss
-	 yX17BiF8+htvPgNDCaGRS9+XEEm8/lPWWh99vqoD9Rpd4xzOapsqTX0BuRVlQw/I1gou2
-	 OqOSxkOUxQxqD9IPbFpvCZ41x+w7S498gZEgBLgcTZPb7ICLWD6ADtKjyBy3bw3kmmZ50
-	 qKFz1jBrvIHyJf5S0bNLCxD/28x91qQ435ju27O0+YUT4+7dZC2CYiuEz/gPwS+Sa9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506812;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GWIMJo1JaA4la7EstElvGljXfoNGWoQ/bpHa1FTsPiM=;
+	b=lSw5yewvq6MeRr3YXjcYLI8iyNxXfUcZNqgZEV/EnZ671sbFWjAosvzo8UxjmmP7S2OS
+	 mtGXjDrjux0GLXMV5t9rgow8zlvqaaWKwte4HNkHgpi1NKVMDALHnPniboqARS+tkuARN
+	 7K8uD/y8DtaHhxCHf8eTdogdI+ZCvWDRVErXNO4nq+xH+Vm0qPe6wGJlkJjX+9mlZUBsa
+	 KwiprbC3GXndirzhg9GW0a1goBtAQNvt8/4fVco1Onz4N/9TauJBWTIA65MvO4AemTIte
+	 wyr2dDkWENv85ewRByHvFdN2UYf3GIl7GkFI0NVXkipZNA2A+TARWacBF+Khsr1Ddmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMQaWjfJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=virtuozzo.com;
+	spf=pass smtp.mailfrom=virtuozzo.com;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=R3PzLK9u;
+	arc=none smtp.remote-ip=130.117.225.111
+Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777D8606A330;
-	Tue, 29 Dec 2026 01:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E1C606A330;
+	Tue, 29 Dec 2026 01:13:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E1C606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kMQaWjfJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CF7B1F000D9;
-	Tue, 29 Dec 2026 01:10:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798506606;
-	bh=ArLhQLpnMweyaXsXhw1jMyfc1/EfJ3pKqFGfLGbweYI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kMQaWjfJuagj3Pj3wIBAoQx8YA77UUIg1HJML0H3tIFAr+sNH5OTeuXe0cykOFKmu
-	 vjJuJUR6UqIHwow4S+Psa2KnP93iid/tgp4nBnNrRdty6syojrkvE8Bm23zhoEXros
-	 iYR3iin3uIIKyi1/80hzsuf+EJToU9vnf5PtKqxYlBXNkgIF8i7ypqL6WpfGJD40wO
-	 8uf3b9ZA+XzxaPdOA0m3p/jL7vrqAlYauwozAb/ACrWaFT3zHJc7MYOus6Xc+xYKXC
-	 /eoj/5YOxiv73iNimbTQ79a5Jmdb1No7fm/wKQrub8Mb+TuOhvZUlbEDQM0TDVjW6w
-	 8QMLgpU7p0UuA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3CE5393106A;
-	Tue, 29 Dec 2026 01:10:05 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=R3PzLK9u
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
+	Content-Type; bh=GWIMJo1JaA4la7EstElvGljXfoNGWoQ/bpHa1FTsPiM=; b=R3PzLK9ue8vL
+	Fpei/+We4vxL/oU41A79ESbR3estFHOM/jDezEuIDSw3DlLs+PtE14n5kqWuECJ4QSBzCdG3dPoOx
+	LQ8QhqA73yyPvXhvH+SJUTZJrVlYXbbDaED1Gj8H3PYiaXQ3EGcnBsppoeVc9wqhRFNmP+M21rax4
+	0ObOY9zJoyZyOtVmGiZYFanLvk6/zaFgelnocSxKw4+aKO6CkSkyFCKCPO1KKFwwn1Bk6QM7WbcKg
+	WimbL91ApTvl7orFSG9Ie02+bCa//m7cG5VMq70d2ZngeGZjC1LSIdiEdvMFREzocds8x3iJUG/aF
+	xACKZfX3InZDeYLoCvAf1A==;
+Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
+	by relay.virtuozzo.com with esmtp (Exim 4.96)
+	(envelope-from <eva.kurchatova@virtuozzo.com>)
+	id 1xiLls-00BcSS-2O;
+	Tue, 29 Dec 2026 02:13:11 +0100
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Sridhar Samudrala <sridhar.samudrala@intel.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Faicker Mo <faicker.mo@gmail.com>
+Cc: linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Subject: [PATCH net v3 2/2] net: fix self-deadlock syncing features to a device being registered
+Date: Tue, 29 Dec 2026 03:11:57 +0200
+Message-ID: <20261229011252.4163902-3-eva.kurchatova@virtuozzo.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261229011252.4163902-1-eva.kurchatova@virtuozzo.com>
+References: <20261229011252.4163902-1-eva.kurchatova@virtuozzo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,43 +77,126 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] tun: drop packets when vnet header is too small for
- tunnel offload
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179850660454.2096291.14883738769114371691.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 01:10:04 +0000
-References: <20261216145847.10537-1-yanhaishuang@cmss.chinamobile.com>
-In-Reply-To: <20261216145847.10537-1-yanhaishuang@cmss.chinamobile.com>
-To: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: willemdebruijn.kernel@gmail.com, jasowangio@gmail.com, pabeni@redhat.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-Hello:
+Registering an ops locked net_failover primary that has LRO, while the
+failover device has it off, hangs in register_netdevice(). net_failover
+links the primary from NETDEV_REGISTER and syncs the failover device's
+features down to it, and netdev_sync_lower_features() then waits for
+the primary's instance lock, which register_netdevice() holds across
+that notification since commit 4c975fd70002 ("net: hold instance lock
+during NETDEV_REGISTER/UP").
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+The same happens when the primary moves to another namespace, and in
+failover_existing_slave_register(), which takes the lock itself since
+commit b84c5632c7b3 ("net: net_failover: Fix the deadlock in slave
+register").
 
-On Wed, 16 Dec 2026 06:58:47 -0800 you wrote:
-> After TUNSETOFFLOAD enables UDP tunnel GSO, tun_put_user() expects a
-> 24-byte header, but vnet_hdr_sz can still be 10. __tun_vnet_hdr_put()
-> then writes 24 bytes and computes sz - parsed_size, which underflows,
-> so iov_iter_zero() clears the rest of the reader's buffer before
-> read() fails with -EFAULT.
-> 
-> Return -EINVAL when the header is too small, as the comment in
-> tun_put_user() intends.
-> 
-> [...]
+Put the device on the list of devices locked by the notifying context
+in these three places, as netdev_features_change() does.
 
-Here is the summary with links:
-  - [net] tun: drop packets when vnet header is too small for tunnel offload
-    https://git.kernel.org/netdev/net/c/972ea14176d2
+Reproduced in QEMU with netdevsim as the primary of a virtio-net
+standby, the PCI check of net_failover relaxed for the test.
 
-You are awesome, thank you!
+Fixes: af5f54b0ef9e ("net: Lock lower level devices when updating features")
+Fixes: b84c5632c7b3 ("net: net_failover: Fix the deadlock in slave register")
+
+Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+---
+ net/core/dev.c      | 8 ++++++++
+ net/core/failover.c | 6 ++++++
+ 2 files changed, 14 insertions(+)
+
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 541aa28b1de7..f602a53d7122 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -1653,12 +1653,14 @@ void netdev_notify_lock_push(struct netdev_notify_lock *nl,
+ 	nl->outer = netdev_notify_locks;
+ 	netdev_notify_locks = nl;
+ }
++EXPORT_SYMBOL_NS_GPL(netdev_notify_lock_push, "NETDEV_INTERNAL");
+ 
+ void netdev_notify_lock_pop(struct netdev_notify_lock *nl)
+ {
+ 	WARN_ON_ONCE(netdev_notify_locks != nl);
+ 	netdev_notify_locks = nl->outer;
+ }
++EXPORT_SYMBOL_NS_GPL(netdev_notify_lock_pop, "NETDEV_INTERNAL");
+ 
+ static bool netdev_notify_locked(const struct net_device *dev)
+ {
+@@ -11802,6 +11804,7 @@ static int netdev_check_ops(struct net_device *dev)
+  */
+ int register_netdevice(struct net_device *dev)
+ {
++	struct netdev_notify_lock nl;
+ 	int ret;
+ 	struct net *net = dev_net(dev);
+ 
+@@ -11947,7 +11950,9 @@ int register_netdevice(struct net_device *dev)
+ 
+ 	/* Notify protocols, that a new device appeared. */
+ 	netdev_lock_ops(dev);
++	netdev_notify_lock_push(&nl, dev);
+ 	ret = call_netdevice_notifiers(NETDEV_REGISTER, dev);
++	netdev_notify_lock_pop(&nl);
+ 	netdev_unlock_ops(dev);
+ 	ret = notifier_to_errno(ret);
+ 	if (ret) {
+@@ -13129,6 +13134,7 @@ int __dev_change_net_namespace(struct net_device *dev, struct net *net,
+ {
+ 	struct netdev_name_node *name_node, *tmp;
+ 	struct net *net_old = dev_net(dev);
++	struct netdev_notify_lock nl;
+ 	char new_name[IFNAMSIZ] = {};
+ 	int err, new_nsid;
+ 
+@@ -13301,7 +13307,9 @@ int __dev_change_net_namespace(struct net_device *dev, struct net *net,
+ 	/* Add the device back in the hashes */
+ 	list_netdevice(dev);
+ 	/* Notify protocols, that a new device appeared. */
++	netdev_notify_lock_push(&nl, dev);
+ 	call_netdevice_notifiers(NETDEV_REGISTER, dev);
++	netdev_notify_lock_pop(&nl);
+ 	netdev_unlock_ops(dev);
+ 
+ 	/*
+diff --git a/net/core/failover.c b/net/core/failover.c
+index 4c3894a02cb7..6410247bed76 100644
+--- a/net/core/failover.c
++++ b/net/core/failover.c
+@@ -15,6 +15,8 @@
+ #include <net/netdev_lock.h>
+ #include <net/failover.h>
+ 
++#include "dev.h"
++
+ static LIST_HEAD(failover_list);
+ static DEFINE_SPINLOCK(failover_lock);
+ 
+@@ -216,6 +218,7 @@ static void
+ failover_existing_slave_register(struct net_device *failover_dev)
+ {
+ 	struct net *net = dev_net(failover_dev);
++	struct netdev_notify_lock nl;
+ 	struct net_device *dev;
+ 
+ 	rtnl_lock();
+@@ -224,7 +227,9 @@ failover_existing_slave_register(struct net_device *failover_dev)
+ 			continue;
+ 		if (ether_addr_equal(failover_dev->perm_addr, dev->perm_addr)) {
+ 			netdev_lock_ops(dev);
++			netdev_notify_lock_push(&nl, dev);
+ 			failover_slave_register(dev);
++			netdev_notify_lock_pop(&nl);
+ 			netdev_unlock_ops(dev);
+ 		}
+ 	}
+@@ -315,3 +320,4 @@ module_exit(failover_exit);
+ 
+ MODULE_DESCRIPTION("Generic failover infrastructure/interface");
+ MODULE_LICENSE("GPL v2");
++MODULE_IMPORT_NS("NETDEV_INTERNAL");
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.98.0
 
