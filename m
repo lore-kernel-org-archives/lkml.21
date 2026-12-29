@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506107;
-	b=JBL5+ndq7S1NghMHeP01b9IA/bzjzImI8CH+cO4PoHDPs+nHNvO3kLm799WiO6WNZoec
-	 JsV60qxv6pzNG61z6DKbTOp/OOBwgQwwvHzSUDQpzliDuc+EwT/EZjDMnC2vutRYafpni
-	 llv/c4A8MTOtPoHrkzxXnYFdl6MhFjjbo2QgiZxrngq18klIP6Mv88MHPl2IpvFQ8noJU
-	 5h8JAtAV2vHEL/Ig/Sc8QtjEoLqUHf3OP5EeXEQ6HqqMRMp/Dr6tNA63FlqmrNMnEU6NR
-	 +1CXR1hRB0M0r7+P8zDxb+ncN5ldiidduOpauSSOxHBSdtLsXxmjk1+vuxCzh10scvw==
+	t=1798506108;
+	b=2vHr7WJrohcCi0iE6yKaQN4sKHvTNIb6Zl8prYRrqWY+RDVTKojW5stjytVxlhAfcXon
+	 kycK2pEYETRgfojsh6KWuppvU4wzqz4dXzJ+JLdMvVRcAsRMnmlpvVXZHdo/rD9LKwvSj
+	 LRwitfs7fjpegYbMFdK5nUof+qErgYhNu9b3RKRIrgM9IqQ/xMOOYCCiDu+O5HF/y2RQI
+	 5CDQnGfSEuWGo4t/Wq78DgZ8JnXXAQVW6kfORaVsXPUFoJI5ys1ks4sHLxYxxq+kIjCVO
+	 X4q18y4voJoM4J+ObORv3qA6JRzrglHtXDK5hbI7o2OudEdTHp5sm4OLNHvDtwaDVHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506108;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=AyN84GnZ998ICz3I84TxqPIwwhfx0RkdVlQrBOBxvTE=;
-	b=i5qRtYdyE7ZQu8ErkRKKKN5TW5nrmRDZxnT7GewN/JSWU6DmbkjZDKxJ3fVF/hNWMVuM
-	 N32F9VKtMNwV7yagawXpkHV7QQ0iN0DH+sBstbVWQ2W0E0hNHf4fbq3f7gJ6hz2KXrXGP
-	 orxVv96o3IASKtwPbKgFEW17W6jLfC95M1Rj9YdS3PedkIXYZopHi/rmQ3GXBByEiMBv/
-	 2IhKTHE6g25F17dld1uHIJES4kR8cIqDKcRmHuDF0VfJ1hclDrxZ+ry+uQhwLv7J+eDY6
-	 T7YImoWWPOwSbbr+VKT+W6I2clejuFGGqK7qdVq8loXPO0VUFwp3/uPjt42eIUvkA6A==
+	bh=yse9tUvn6ZPghPPhd0N8obFKLKdZdKEUEndsrXOKLvE=;
+	b=j7T6e/r58WEUJsbdp6n2y0sQSPccBZ+OrpCWTqsz+o4kn4ABHEPRLpqIduiep+48po2l
+	 UtdjJTq/QLKMrC8cNbgRb6svMuo3gX0P5FCoavByAzMqWHVcI7OZWspW0gq9vIiZt3R85
+	 MqvAJKF9IdowdzdvdG4y+1jMCEkaFcU2p/vx38g/Qzl0WJb90CdOhQDPiO+JvOdlK6gRY
+	 iqkMkP8AzuQgGu1k4REEdDXbTmVeiSMapqjdeQkbBOHrjRHtr6rnTpWbJjIMJOoeP+GJ+
+	 hSIRNQ7kOKN7AXFf49mixMvw4Q7n8Q4yBzVF/GAbUdvLHQz6AdEFvvPzFSr8rJrTUCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hbScHgJd;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mMuTdwR+;
+	arc=none smtp.remote-ip=209.85.161.43
+Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1659606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:01:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1659606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE8B60A2613
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:01:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEE8B60A2613
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hbScHgJd
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-71dcdd1b8f7so3045396eaf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:01:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mMuTdwR+
+Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-73d0b393271so3263728eaf.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:01:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798506106; x=1799110906; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798506107; x=1799110907; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AyN84GnZ998ICz3I84TxqPIwwhfx0RkdVlQrBOBxvTE=;
-        b=hbScHgJdtbYw50lbL/tyF77p9YR5tfzZ0c9w4XxNkRBAvhroePCIXfTuExhtD3g5v+
-         7ePrrfgwKA1KqPkkq4M2jPRyWsWfBkJsAd2Zj9/wLq7/Z+U+Zob+KSTcgMzVrzx1cTW9
-         0YU2chYiOfEEcaFmuIvsLgA/0AxM48d0DtL5ZLR7Bi9H8AM+KvFdkszHXk651TrKkNEq
-         0nWXaidwF+k2vPtZO/mVXM9vE/rgppETyuyyL3qIiGKFnyc963gsBu9NSfStpY22jLtZ
-         YRTQokrl2s4ESCu6C2HuZhzuNj0nGLzugfmvpvjFWh3scorFC+Bs3+ygHCGPSUHlgEfT
-         eUMA==
+        bh=yse9tUvn6ZPghPPhd0N8obFKLKdZdKEUEndsrXOKLvE=;
+        b=mMuTdwR+R8owv5ZqSvEX0mpDOeaOpqNtp7C6d00YGAjlr5iSesawXzKOlAGN0TXZo7
+         KGY/DpMxZ2O6rqbqsKxNIK4kmcAZI2MlXW+rD3MIhL5GorZ+MhItXplRLLjlYeGzEqFF
+         hilWqe7rTpk5UD8pL46nqRuQJScm/pJDTOBnbVpRhTsBdODDtAU8RfOsCGB63FofKR3O
+         x0TqJd0TUMHEph06MkkQF8Gt251vWAInE+D0clYU8nmrBX5zzasP7oH4pufo8pkuI9aP
+         CNazZC5+rm9L4hPNeb4s1vxtMiMelE9sWwOUPcfaghtnyRIGQACllFPj4CeZ4SbZFe8d
+         7bnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798506106; x=1799110906;
+        d=1e100.net; s=20260707; t=1798506107; x=1799110907;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AyN84GnZ998ICz3I84TxqPIwwhfx0RkdVlQrBOBxvTE=;
-        b=IxP3niX/kUIyN/9gmrSbnl8Ho/aqMPgDyF6ylZXyXCGN0/pObH4rE7gYqixIFTYW1X
-         kjOd+3ujuv5bJiAYKwrMg3wJoVMXR63+fbYfcwp2lVYPHc7kkWa0U3zg6eTjPyaSJPH1
-         eHGxQuwVVeazDXGD5A54dOCY90S+pebdn9pZONyyRXgdk3YXf6Wun16BhiquqO2G3YhT
-         xcKI3IWccCpRkKpJOuMRNdnM0DoyAWo1eKoQst9XDZ877aWugjTMRL6iRcrDLRMrUEBM
-         yYfDg45iVPaqJuLI+N0lqc20BQ/Iu7pt0JSSCAsX2ppSbrwWI/0aZqSlOc0RxCa7zkn7
-         MI7A==
-X-Forwarded-Encrypted: i=1; AL+hErH1dxN58Yp1HrDl3eUNuy5aIaYEZH31JkvqUtcSWdvo4RabXVHkrtjwSU6O+T9SlWy6bp9esoEljdvPnqU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNDmnrS56GF3FnKoZ1CQ29k5arFdWJLe/ya3ofFnbkTd2ZtNZk
-	60MG9qer4UEqfUGnlPCD+HtDZ5xRNaQ26DfybCnN3jA2mGIpEFIr5J7v
-X-Gm-Gg: AZFdTZdJQhcNIOXOasXL9ZKQZeu5b5vpaT7X6fA1kEv0974QmBAkUzEyv3Py+tXTu0Z
-	T1rBX/z4NRmPGQ6Zr1biJNZ1aC0Lb4UjIAeodXbwn2zRd2/EH10q4VGkTXKhZ3e2zY6Xtr9uEgh
-	ntQuPGcAUzgJd+vDfKDBGFQAH0DPo/RJ3nV8q5fePU25BKQyJRluAmXQJmoX1GnjbAav8h9fqnZ
-	EY03vUY/dIB59SZll1vHEvwOCY1WELS5U8jQ/fXUtvL7JYAIuWVNGjLEBkJP0yT0UCQ78Mue0SC
-	VyrXbhjkG/MOzzgFTHR/QY+wniwE4BUOciOgIaQlZqyj3VqKxzHSFOPB0FUztbglh31KT4lKJlv
-	MaOUWKz+fs4H2pXqYMU4UJju15cNoB716xYOCI3R3+47A6WeZr7UFRqYSAY4XFurOGXQKoby/7t
-	6J1OwXa8C+PWMbgRYRMqsqfYJDMWVfe6nLM6c/sYapAdi5oPcuF8Qnza3o8HDA9nCUrex+PQaSx
-	XPdIDv0UiItOg8O+1klpXzA5eyCvrIjJh1xgpv8H1jujWmnM8CE3OnW6cWM/xsuGRjk+Mnf7XMB
-	qeE/acwdtu9OCh0JkxTI2X6YhDKojAm4LjCiSpkc27s74EiMFU7cihSxU801nfrh5cP826nSN7v
-	niEqvQoJAqsgG7NUFj2sFFfUev3AO34Fl4mTl6IY3ny2XrOrDgDaE/p3KKj2tp0bOaN3XdpDquF
-	21XgiAgR3eK3ztJK0pmkkK5R0cqvYkgdOulY4VlWdEOjBP6FmU+QSblzooAM5LN3RnNKHbq2Vw8
-	zy3
-X-Received: by 2002:a05:6820:55da:10b0:71d:fa62:6ed with SMTP id 006d021491bc7-73ac3c21d41mr13332286eaf.19.1798506105478;
-        Mon, 28 Dec 2026 17:01:45 -0800 (PST)
+        bh=yse9tUvn6ZPghPPhd0N8obFKLKdZdKEUEndsrXOKLvE=;
+        b=M8gUrg32Kwc06b0AJmadIl8W5yH+Jg8S9iwlvNwdB1sjpTMZPsBly5ehr9FNymxGAp
+         bNWjlSCgFIGGznlksymxclADYN1TONYjoxyzFoPAZPazNYOzPth+raZpkVYCAffxzN7t
+         hrm7nq7ulga1Bsp5L/4zockyJcQPhT0R7NxHfT+6MzaHlvdAUIVtM3DoX++/frbnUyB8
+         yZf6bxLGr6ttVo/dA5CQ238HnJU3s4TrefexR+3GpbdYT3HUa9ultQFHoFkv/+/v00MS
+         D4B5iCIVaZFINzwVC9aNcSomBDAtqyOWoJVsgw3xrFSJ0KQd3h+j5pmIXzUE2w9NroAT
+         mY4Q==
+X-Forwarded-Encrypted: i=1; AL+hErHeagcbmd5a12fCuj2GUDhQEajO7RZppr3S+AC7NICBlNjovOi6Hf1XjW/ZxbQYtE1BV6TCC/QMgPelXI8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFafIdr8sHN+qh5sZJe4PO4U5rrIuZyksbv8a4qGy7a9oMOqepA
+	WPcT0JxXYtyXOhCgWpGBPeEWsJRgXsP0AlFh4amdX+4Ur5zXyhOz/kN4
+X-Gm-Gg: AZFdTZfGI9Z0zU1JhBuHQnVrnNvH/20up+JcWdURICMQQbBIN51+53QveSNongaQGUS
+	cCLaNzuGftyYsP+HUhogdAywfcdqs27AICV0ZY8hQHSEc/7vrMjmizXufvHxjPNMcpSpQUl7IN2
+	CmNCT33h/VnXDDZXdIBpkXoP6i+ZLV3vSlwaAJuNlMtl8cZk3CkJqNZ1wNJLHLO80oNNX5frfPs
+	6DejiIduKPjQXt/4AjE2J8WdTQKjTD2n6m+gsloUECbIza8pn9kXpsg1uIqXwpOA/udgo+ftjCy
+	+ReSOVOTuprpBTxWFD0VUFm/PXotbgFHAnhR1KympnBkRCigJCX5/pXf3ohMWWqz/3N6u7UIiM8
+	kaRnNTcQOtgyC6jZtFlzXDEk8gLQrv3Lto1JhMomo/tBEu6BPpr26A56qfNvyi0ehYwCwG630Dw
+	/LeoSs4yNNlLdLaGJf3QCNJgNXtuu9TX+l5bMQy4xv859iY4imvdcvAZ+rE/u2z2bKBbUwIkc0c
+	EUkniVb3YizgreSyAUGUxs+lEGf7hTHT69Cv+EPfiYP9kwwBz7HKPThcfBzq4L1HvXHiYOqnVSf
+	xC3oPFY8WfXOmjTZDVREKkkttfLVbb6PpV9hxEW29njjiLDkboevdvvFae4rRYPKnw1vL6xUVOh
+	nI+PQueQCGzARjc95CuWXKkLJD4OU7udu6abrWQ7Znpxczex16zoqtB8WLA/ftrJD7IXtN445bS
+	aoCGIGrx/1em0HFPztx7t15Ii/wwsL2WNhxWg4zP1TBxTfAU8auMljj0Hd24JAeL+iFnw46BA0Q
+	7SsP3lCJ5ne6fXV4BSWcyZ7Cw==
+X-Received: by 2002:a05:6820:708c:10b0:733:8151:e925 with SMTP id 006d021491bc7-73ac45c5d0cmr11203093eaf.20.1798506106779;
+        Mon, 28 Dec 2026 17:01:46 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.44
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:01:45 -0800 (PST)
+        Mon, 28 Dec 2026 17:01:46 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 28 Dec 2026 18:01:16 -0700
-Subject: [PATCH v6 09/25] HSI: omap-ssi: Resume only ports quiesced for a
- clock change
+Date: Mon, 28 Dec 2026 18:01:17 -0700
+Subject: [PATCH v6 10/25] clk: mediatek: Restore the bypassed mux parent
+ only for its clock change
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,125 +97,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-submit-clk-parent-abort-v1-v6-9-711ca1c55cfa@gmail.com>
+Message-Id: <20261228-submit-clk-parent-abort-v1-v6-10-711ca1c55cfa@gmail.com>
 References: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
- Sebastian Reichel <sre@kernel.org>, Pavel Machek <pavel@ucw.cz>
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Chen-Yu Tsai <wenst@chromium.org>, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org
 X-Mailer: b4 0.17-dev
 
-When a functional clock change is vetoed, SSI programs the transmit
-divisor for the proposed rate even though the clock kept its old rate.
-If a preceding notifier stopped PRE, SSI also enables wake IRQs it
-never disabled and takes ports out of their idle pin state.
+If a peer vetoes a clock change before the mux notifier runs, the
+abort handler can select parent zero or a parent saved for an earlier
+change. A nested change can also overwrite the saved parent while the
+mux is on its temporary bypass clock.
 
-Update the cached rate and port divisors on POST only. Track which
-clock change put each port into its idle state, so only its completion
-restores the pins and wake IRQ. A standalone POST still updates the
-divisors to reflect the actual rate.
+Reserve the saved parent for the change that selected bypass, after
+checking that the current parent can be restored. Release that
+reservation if selecting bypass fails, so a later change can still
+prepare. Ignore completions that do not own the reservation. Report
+a failed restore without stopping the remaining completion callbacks.
 
-Fixes: 4bcf7414528a ("HSI: omap-ssi: add clk change support")
+Fixes: b66add7a74e8 ("clk: mediatek: mux: add clk notifier functions")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Cc: Sebastian Reichel <sre@kernel.org>
-Cc: Pavel Machek <pavel@ucw.cz>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>
+Cc: Chen-Yu Tsai <wenst@chromium.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mediatek@lists.infradead.org
 ---
- drivers/hsi/controllers/omap_ssi.h      |  3 +++
- drivers/hsi/controllers/omap_ssi_core.c | 32 ++++++++++++++++++--------------
- 2 files changed, 21 insertions(+), 14 deletions(-)
+ drivers/clk/mediatek/clk-mux.c | 25 +++++++++++++++++++------
+ drivers/clk/mediatek/clk-mux.h |  2 ++
+ 2 files changed, 21 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/hsi/controllers/omap_ssi.h b/drivers/hsi/controllers/omap_ssi.h
-index c72f74b5bb42..f851becdbf86 100644
---- a/drivers/hsi/controllers/omap_ssi.h
-+++ b/drivers/hsi/controllers/omap_ssi.h
-@@ -10,6 +10,7 @@
- #ifndef __LINUX_HSI_OMAP_SSI_H__
- #define __LINUX_HSI_OMAP_SSI_H__
+diff --git a/drivers/clk/mediatek/clk-mux.c b/drivers/clk/mediatek/clk-mux.c
+index 5f4b07e7c757..594863adb945 100644
+--- a/drivers/clk/mediatek/clk-mux.c
++++ b/drivers/clk/mediatek/clk-mux.c
+@@ -414,20 +414,33 @@ static int mtk_clk_mux_notifier_cb(struct notifier_block *nb,
+ 	struct clk_notifier_data *data = _data;
+ 	struct clk_hw *hw = __clk_get_hw(data->clk);
+ 	struct mtk_mux_nb *mux_nb = to_mtk_mux_nb(nb);
+-	int ret = 0;
++	u8 index;
++	int ret;
  
-+#include <linux/clk.h>
- #include <linux/device.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
-@@ -64,6 +65,7 @@ struct omap_ssm_ctx {
-  * @errqueue_work: Delayed Work for failed messages
-  * @irq: IRQ number
-  * @wake_irq: IRQ number for incoming wake line (-1 if none)
-+ * @fck_guard: functional clock change that quiesced this port
-  * @wake_gpio: GPIO number for incoming wake line (-1 if none)
-  * @flags: flags to keep track of states
-  * @wk_refcount: Reference count for output wake line
-@@ -89,6 +91,7 @@ struct omap_ssi_port {
- 	struct delayed_work	errqueue_work;
- 	unsigned int		irq;
- 	int			wake_irq;
-+	struct clk_notifier_guard fck_guard;
- 	struct gpio_desc	*wake_gpio;
- 	bool			wktest:1; /* FIXME: HACK to be removed */
- 	unsigned long		flags;
-diff --git a/drivers/hsi/controllers/omap_ssi_core.c b/drivers/hsi/controllers/omap_ssi_core.c
-index d0269793d262..3ec1cef2e874 100644
---- a/drivers/hsi/controllers/omap_ssi_core.c
-+++ b/drivers/hsi/controllers/omap_ssi_core.c
-@@ -278,6 +278,9 @@ static int ssi_clk_event(struct notifier_block *nb, unsigned long event,
- 			if (!omap_port)
- 				continue;
- 
-+			if (!clk_notifier_prepare(&omap_port->fck_guard, clk_data))
-+				return NOTIFY_BAD;
-+
- 			/* Workaround for SWBREAK + CAwake down race in CMT */
- 			disable_irq(omap_port->wake_irq);
- 
-@@ -286,31 +289,32 @@ static int ssi_clk_event(struct notifier_block *nb, unsigned long event,
- 			udelay(1); /* wait for racing frames */
- 		}
- 
+ 	switch (event) {
+ 	case PRE_RATE_CHANGE:
+-		mux_nb->original_index = mux_nb->ops->get_parent(hw);
++		index = mux_nb->ops->get_parent(hw);
++		if (index >= clk_hw_get_num_parents(hw) ||
++		    !clk_notifier_prepare(&mux_nb->guard, data))
++			return NOTIFY_BAD;
++		mux_nb->original_index = index;
+ 		ret = mux_nb->ops->set_parent(hw, mux_nb->bypass_index);
 -		break;
-+		return NOTIFY_DONE;
- 	case ABORT_RATE_CHANGE:
- 		dev_dbg(&ssi->device, "abort rate change\n");
--		fallthrough;
-+		break;
++		if (ret)
++			clk_notifier_complete(&mux_nb->guard, data);
++		return notifier_from_errno(ret);
  	case POST_RATE_CHANGE:
- 		dev_dbg(&ssi->device, "post rate change (%lu -> %lu)\n",
- 			clk_data->old_rate, clk_data->new_rate);
- 		omap_ssi->fck_rate = DIV_ROUND_CLOSEST(clk_data->new_rate, 1000); /* kHz */
-+		break;
+ 	case ABORT_RATE_CHANGE:
++		if (!clk_notifier_complete(&mux_nb->guard, data))
++			return NOTIFY_DONE;
++
+ 		ret = mux_nb->ops->set_parent(hw, mux_nb->original_index);
+-		break;
++		if (ret)
++			pr_err_ratelimited("%s: failed to restore clock parent: %d\n",
++					   clk_hw_get_name(hw), ret);
++		return NOTIFY_OK;
 +	default:
 +		return NOTIFY_DONE;
-+	}
- 
--		for (i = 0; i < ssi->num_ports; i++) {
--			omap_port = omap_ssi->port[i];
--
--			if (!omap_port)
--				continue;
-+	for (i = 0; i < ssi->num_ports; i++) {
-+		omap_port = omap_ssi->port[i];
-+		if (!omap_port)
-+			continue;
- 
-+		if (event == POST_RATE_CHANGE)
- 			omap_ssi_port_update_fclk(ssi, omap_port);
- 
--			/* resume ssi communication */
--			pinctrl_pm_select_default_state(omap_port->pdev);
--			enable_irq(omap_port->wake_irq);
--		}
-+		if (!clk_notifier_complete(&omap_port->fck_guard, clk_data))
-+			continue;
- 
--		break;
--	default:
--		break;
-+		pinctrl_pm_select_default_state(omap_port->pdev);
-+		enable_irq(omap_port->wake_irq);
  	}
+-
+-	return notifier_from_errno(ret);
+ }
  
- 	return NOTIFY_DONE;
+ int devm_mtk_clk_mux_notifier_register(struct device *dev, struct clk *clk,
+diff --git a/drivers/clk/mediatek/clk-mux.h b/drivers/clk/mediatek/clk-mux.h
+index 1a9baf306b4a..e50f0c2e7c8d 100644
+--- a/drivers/clk/mediatek/clk-mux.h
++++ b/drivers/clk/mediatek/clk-mux.h
+@@ -7,6 +7,7 @@
+ #ifndef __DRV_CLK_MTK_MUX_H
+ #define __DRV_CLK_MTK_MUX_H
+ 
++#include <linux/clk.h>
+ #include <linux/notifier.h>
+ #include <linux/spinlock.h>
+ #include <linux/types.h>
+@@ -221,6 +222,7 @@ void mtk_clk_unregister_muxes(const struct mtk_mux *muxes, int num,
+ 
+ struct mtk_mux_nb {
+ 	struct notifier_block	nb;
++	struct clk_notifier_guard guard;
+ 	const struct clk_ops	*ops;
+ 
+ 	u8	bypass_index;	/* Which parent to temporarily use */
 
 -- 
 2.53.0
