@@ -1,66 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.91.63
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798555718;
-	b=yg0/SrKm5LzZPt6SwENWiDOA96vElh2eCO0UygNz3SBZqdH/VbrcRvlh+Xyu//eqrLb3
-	 gyygQuX+tmDe13jSHNoTISAbPcpPommg3O0zMDVSqgktzR67AaTTj1rbO9QGjYTjtNaTa
-	 HezM15J1EOIY7/WXHnwFP0itqFc+VIuJhYNNUxMVYN0mqtkwl4cNQDWmt0Ssic0Zlausi
-	 8Eh9ov0tMMOHKzvwUbVYM5P2UMrN2uv0SSE5bi80mfmhm1ecpU+83X8qAbUhGSSqrOZUD
-	 85HVvJkDu97vaANEkDc6VoCrGLMi5YHZ6IqVANoUQkI5e3Goj0nVFtSn9e/kpNfPVPw==
+	t=1798555753;
+	b=USYFFtQ6X/ZHwDbfgUy1iHv+8LZoa+ka0hveEoIzjvg3gudenYvqKnS6oqiVkdooSfIz
+	 ZCgozKJ1Mab5bpDOvBxTdTn0pKrZ2GYM7E4opWDnU8FuE14VHeQpSW40ggrqhTfCgtuTr
+	 N2lWxdUj07t4Jv+84nQ/qXInvh5AQP15KjCqHqNAMoLIUTjWclKxGNKwS7ls7hS1+AlDr
+	 9oS3q7o3IExN8S1xqMyeLy/atAiWITtrgQJlsdmHgGWkK5poHkcrXXrQw+EwpEQ6KMAVr
+	 WBoB8aWXEr8VfJByd4zXwFW5Z/Y/IlljYMxpV4tI17LC0rCtdMDZlHnGRRreEKz5hiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555718;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-JNJ:X-Apple-Category-Label;
-	bh=i//lxo50hPS+TpaNBTR07mqNaWvN+h0TgJc5M7mkV8k=;
-	b=CW7B+6o6wsnL4QAlW8a7Vv8LbUGvnmItVXTNTs3aQ/l2KcxrydYXu/fEqQUOBotL1Lto
-	 QlOL/MT6yKA2oJprwE/uScH6mdFApn6P4X4DYj1nzqPawFpgBcSJtOL7cUInIyRFT4Z10
-	 zzMCFFg9W814Bor2i/q1KSHuI++X7wY6s3wBW2cBcswbPkE0xI0cbBZIR8eJQ4IY781VP
-	 E+MMmCCilkX19xWK+f/6173yLjCGREDquEZ+hieYxTYZSsoPSev1XawAQiKhV9eyO0Kkf
-	 Ya8UmKt91PE14WqkLod5TnZWenc+rcuuW9KImlTUZD6fK//phVlomET0c/685ZGbHrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555753;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=THM2luUXbVZXxgLuuNABpDHR4hmbK1SZpejWAHYfs7A=;
+	b=DdyoNdBpeIclskC3Ak6aBefU06qr3jok8rTJeEW6aB/eWLDRD9V5Oj4huzFMzw7nOmVh
+	 4Uwfv5JcOj3PtwaUIAHOxJ76wJs1pHYohz5NoE4UJwGcyp7IM6kSioFPmj0xPz/C+BkJ+
+	 n4GLy1Zja42KdRJhmLuyhYY/aEpzhXFHJLdpL/T1C4scQbNnir/4z3hjJ3tGVbeCS+Jl5
+	 R3scdWWO/iPqi9C/m6oj/gwp4UaxYiNSHfAArlzj8ZZzUsDfQBHRHXUQhRteZ1wIdcLt/
+	 Crs2wxYUUylRD2iKmS0a5hnSXPkkGCdEWA1TFHHKFY0KffHl1/02m8tK/F4nt2qj3bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=J2vxRy4S;
-	arc=none smtp.remote-ip=57.103.91.63
-Received: from outbound.ci.icloud.com (ci-2001g-snip4-11.eps.apple.com [57.103.91.63])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JeElOcU7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3235606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:48:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3235606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6644A606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:49:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=J2vxRy4S
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-5 (Postfix) with ESMTPS id 336081802038;
-	Tue, 29 Dec 2026 14:48:34 +0000 (UTC)
-X-ICL-RepId: 01a2c246-4263-7f40-9215-c9c7911f0adb
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798555716; x=1830091716; bh=i//lxo50hPS+TpaNBTR07mqNaWvN+h0TgJc5M7mkV8k=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=J2vxRy4SxIydJW6x5fPTiGjq5O9N29ea136UrgS6q0e0BZhDrvOdOAhSDW/g1HXExUCr8hA5p0HNaOvHGk1kkWx6CXH5+VIbSnQZtGRQT5rP63Yo8a43XmYMnqUVpCfmXMwt6u3cqg9m1zYRbgrVcjkk/oOmc5/l/eyPsGLmID88aIIeT1to3oSCUpi4G6JgVWyKUDod8IdyJtlSs67XKzNhn8e2MYvt/RdIhWbnTHv2HZ6FhTKnCfm3IpcAUAabUHINFKiuZE+2Z0icWGvQKtwmIgS3f/6UtkZASQnTMl4VTLaaoOn+23aVkOxExURq/swsCorxQdBVXpRFxQlzWQ==
-Received: from komputa (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-5 (Postfix) with ESMTPSA id D360E180202A;
-	Tue, 29 Dec 2026 14:48:32 +0000 (UTC)
-From: Cristian Mazzotta <cmmazzo@icloud.com>
-To: i@rong.moe
-Cc: aczubak@google.com,
-	aer@tuxedocomputers.com,
-	bentiss@kernel.org,
-	ciro.pedrini@gmail.com,
-	cmmazzo@icloud.com,
-	dmitry.torokhov@gmail.com,
-	jikos@kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rydberg@bitmath.org
-Subject: Re: On the hid-lamparray design
-Date: Tue, 29 Dec 2026 08:48:31 -0600
-Message-ID: <20261229144831.8322-1-cmmazzo@icloud.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <f07a69ff209b6e1142dc0afad9db73bae3a3660f.camel@rong.moe>
-References: <f07a69ff209b6e1142dc0afad9db73bae3a3660f.camel@rong.moe>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JeElOcU7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E04C81F000DD
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:49:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798555752;
+	bh=THM2luUXbVZXxgLuuNABpDHR4hmbK1SZpejWAHYfs7A=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=JeElOcU77NBPCoLjxt3vTH8U80zz74K8q79VURRWqp2LlLl1uN/Z0yXtEWLMede0a
+	 94kV4xsSBfwkNnhidifgKwur42pyGefFOzCia4MEKAzr3u87s0cFR9N2wYJSKxry2n
+	 dqiT/bkJR0RRNB+FsPH5rdqUoJhCXg9LAXUEPvm22Z9nFnSr59ha3M24uVqrTpD17e
+	 yw3F+Gbm/u6697Ldbfwl2PzR82IIfItoXWSNCuOOIWoxWKGOXEAQOhbE9c0NfedjaX
+	 uvY7risR4//p8B9h5x8oChGzj0YvytB6MDJOZw7fw+mtA1+piwC13C669p34InKr9+
+	 XcFj51rPGCsQg==
+Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-9a0f2916d29so1307577241.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:49:12 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGSKLLuTrljbMT1FVqUALhosRPw8kvUn/i7Zb+PayChEgSSxdj2iKdk4Eh1b6TijiJcW2/fT1q2PnfwRcc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEVCgTXrQygLCsSa4hC134Dqm7u6lSqe7sRklsiY9NUtDphBq/x
+	FGr/j2woII+ZOsnY78rmF3ZtEYIjaUQPK4JxaGPiVp2F2kMMvXB7a6T/6HHpc/CkmYBG3zqyJC2
+	GwFuW9292mR13xIS2CiBoR6b1PngEVJU=
+X-Received: by 2002:a05:6102:5345:b0:7db:2cf2:cf04 with SMTP id
+ ada2fe7eead31-7ddc00495d0mr4943116137.12.1798555752071; Tue, 29 Dec 2026
+ 06:49:12 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,71 +59,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA1OCBTYWx0ZWRfX1Etav+PeeDAe
- N82RRbhaL7H5ESz7iJijBM43GtVEwLUnxrtn9dKcbDALvX9+fFqfKRSgkKc6925RUeU7LoPl9+G
- OKXzTKDsogU72zglJpX7ANTwLvoBXWCzfxsDirM+/7Yn4MQPZeQCK1+ViKT6WsHjyhxrvm8Zerc
- /xSAvTHzvkPhpNL7+hf62QaqK/ASp+SmmFrV8nbHaL5odd7cmluBh/G3g3RxKvPJmgwHcPUuXeP
- jBMPDEhw9oqF1tKVM2UWoZNVbfVtnBFhugivUboNOshw1moecUYzkc1ySlAW2FSeA9cxeUSRjh8
- 5Aw62o9VkZUfIjDhygX27HHdzU/FBf9tlpJSr974G52UkKArIGgU5+ydpqiByk=
-X-Proofpoint-ORIG-GUID: E_IAj964tU9y4XQJge-d3fwuJtCPwd8a
-X-Proofpoint-GUID: E_IAj964tU9y4XQJge-d3fwuJtCPwd8a
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA1OCBTYWx0ZWRfX884AmQKmQdBD
- nYYKNpSJMm3AUaJDLGVVpiqjnJM0h1U9290+8Fz/QoGdJfpUPwbx+mljJVeeexnMpiWACh/cREk
- S2T5Wip4bj49BpyYII7SZ2o+NaPB7KY=
-X-Authority-Info-Out: v=2.4 cv=Fa2iV5+6 c=1 sm=1 tr=0 ts=6b33c843
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22
- a=H7SFQoNpLJNAuO5utOd4:22 a=NEAV23lmAAAA:8 a=8pPkeRSPHWNCbwSSGYIA:9
-X-JNJ: AAAAAAABbejDCqGmbRYzLYL70wWaeQLO36mvSMgOypUDZUVOWjTEdHrrqC9ngm3pUcN0Lx
- Zzm2LwelXyPSe8zaxvhlrJdF3TNAqp7lWeRRSn2Vks+CYx2kbCDJonkU0Go52nf03QDimv
- Y/bWADQH86yekf4p3sxbm2qpso65blIdYJ71QWwzwT+21bYiSfg2oVVJldB9NlwsLiAPe8
- m/vUQ+ILd9HEA81gHCl2p6JLOJQ4SPGhYK8a+gVnfbJjAKdY2sClIkaVNQmqXAP2GDssLw
- QJGUsCEcok68xoK5GXeyKQkv8L7PTaz7G1PHhjXUAFyOTRcK2WG8uTYzWOf4Azf8wvhuck
- luRhFmhjg+zFu5B+d+sBeNNrN+5vHBjljnqy+uoieGJEjmV4WFGBf1DbhR4sHr+xwvR92+
- FouGCv6iGaEIslolnVKDKnIiEkw1x0Ja497v+ziSk57zhwjQLcmtPOLaHw6ghET6kxdZOu
- kU13Jj31E0gIw2FsQZHtBxa8wGsuTG8YMp6OoQALjZsTxKMz1Nd9QNFFN8f7zP3eysgWS2
- TlGWodoILhJB6VjuzhSmgkkEMhg2yt79jYc2MK3nqMT2QHPUy+LZXuMsOgcjbYC45qhEjS
- ON0gq6ad/H0fFZwo2/kcLlEnzvfze3HEnvoctyjBqsB5WpwPaumC8Z88lbTMC2SD8vN1YA
- XG4ojpIVfLyy1vUEtwXtaIFIjiaqZwzRn7Pf8rM+3pC2cB2KogZBwHK1kPLJr34L1Uw901
- TRgARl+VM1nt3e8GtZWe2Jv+QRjknJs7kz7k5iRo+T3BHaC0PQG/a25r+YT3Gst5WZFkDh
- gr//QUdonCnt6Bjc3mzdgyoOWG5BIEitXIXO93o/vKsXSVX+OvsmgREEL2aHFJdOFUwp6/
- 4kVosZ/7aNy5d7xgRYILro1x6bZ0A3hurMoozgW1gOGXGXMZ8eJG6KaQGiyRrhgVwy50k8
- 43zNSifK9WroQXq8TNX69nKt32u9sVhOPixI/9TDJ930UlEuQ+O8TtfrgsACA6aah/OTD9
- EX6yyZDQAidSJFOIshCGd04L3BgA1jxkke5rki6Xth0eCFbYvlcZU57t3YBzHhOYezFNcT
- /tIn2ljtvOMGszolpm+gU6iCzpVn6FSxB+Gl+Zaz0PIqVKOLGh1Vr0nOF1V7fPaCMD1uI8
- iZ4Zeng8bnpf931YJH2r6ocys1fDAgTquE8sCd4HGRKc5Jn1bXV4jVW4Eybep4ArRUDb5C
- fbbHa+h7oZU1X4ApWZ9Sjk9c5u2tW9wOQoU/Au+4O8K2XsZLK3rvU9z/ctZSyiFh53WWdN
- K6u531DpEba4di6NfhYA2bOQ==
-X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
+References: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
+ <20261229-clk-divider-get-val-checks-v1-11-7a2384e5ab56@amlogic.com>
+In-Reply-To: <20261229-clk-divider-get-val-checks-v1-11-7a2384e5ab56@amlogic.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Tue, 29 Dec 2026 22:48:59 +0800
+X-Gmail-Original-Message-ID: <CAGb2v67R7LDV7uv83VQrn+xTfHpTZSuBLqxqwuN1fVnujpi7ng@mail.gmail.com>
+X-Gm-Features: Aa3M54oziBiTWlsOfvQ8QqfhhMpkrMiySbCq8ihHTFPPUM3lcW-jzel_od2l_dg
+Message-ID: <CAGb2v67R7LDV7uv83VQrn+xTfHpTZSuBLqxqwuN1fVnujpi7ng@mail.gmail.com>
+Subject: Re: [PATCH 11/12] clk: sunxi-ng: Handle divider_get_val() errors
+To: jian.hu@amlogic.com
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, =?UTF-8?Q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Biju Das <biju.das.jz@bp.renesas.com>, 
+	Zhangfei Gao <zhangfei.gao@linaro.org>, Haojian Zhuang <haojian.zhuang@linaro.org>, 
+	Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>, Bintian Wang <bintian.wang@huawei.com>, 
+	Michael Turquette <mturquette@linaro.org>, Jacky Huang <ychuang3@nuvoton.com>, 
+	Shan-Chun Hung <schung@nuvoton.com>, Krzysztof Kozlowski <krzk@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
+	Vladimir Zapolskiy <vz@mleia.com>, Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
+	Michael Turquette <mturquette@baylibre.com>, Geert Uytterhoeven <geert+renesas@glider.be>, 
+	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, Chen Wang <chen.wang@linux.dev>, 
+	Inochi Amaoto <inochiama@gmail.com>, Orson Zhai <orsonzhai@gmail.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Maxime Ripard <mripard@kernel.org>, Rob Clark <robin.clark@oss.qualcomm.com>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+	Marijn Suijten <marijn.suijten@somainline.org>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Archit Taneja <architt@codeaurora.org>, linux-clk@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-actions@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+	Inochi Amaoto <inochiama@outlook.com>, sophgo@lists.linux.dev, 
+	Chen Wang <unicorn_wang@outlook.com>, Stephen Boyd <sboyd@codeaurora.org>, 
+	linux-sunxi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, freedreno@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Rong.
+On Tue, Dec 29, 2026 at 7:44=E2=80=AFPM Jian Hu via B4 Relay
+<devnull+jian.hu.amlogic.com@kernel.org> wrote:
+>
+> From: Jian Hu <jian.hu@amlogic.com>
+>
+> divider_get_val() returns -EINVAL when the requested rate cannot be
+> represented by the divider table or flags. ccu_div_set_rate() stores the
+> result in an unsigned long and writes it shifted into the register
+> without checking for an error, so an invalid rate corrupts the divider
+> field instead of failing.
+>
+> Store the result in an int and return the error before updating the
+> register.
+>
+> Fixes: e9b93213103f ("clk: sunxi-ng: Add divider")
+> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 
-I have pushed some new commits onto my GitHub
-
-Link here:
-https://github.com/BoiledEggs18/linux/commits/lamparray-review/
-
-It's 11 small commits, so you can squash them however. They cover your
-comments on the scan order, idx, the struct layout, and having one
-snoop per LampArray device, plus some of the smaller Sashiko findings
-in hid-lamparray.c. I left the hidraw and hid-plugin ones to you.
-
-On the ENE controller, holding each zone, unbinding with both held, and
-sending out-of-range reports all work with nothing from KASAN or
-lockdep. The bitmap, leak, and wrong lamp fixes are only from review
-since I was unable to trigger them on my device.
-
-I have two more questions yet again:
- - Should I use your new hid_get_feature_report() instead of my own
-   read function? I think it would cover most of your comments on the
-   raw request commit.
- - For per-lamparray quirks, how should a quirk say which lamparray
-   device it's for?
-
-After that, I'd like to fix the autonomous mode bug by bringing back
-led_sysfs_disable() with a workqueue, if that sounds good to you.
-
-Thanks,
-Cristian Mazzotta
+Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
