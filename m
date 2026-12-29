@@ -1,54 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798575310;
-	b=SzIX4aqULC7BaCKO+Ig9YgYAnRc8QwmKW64+m/3EN0O70xMb8aD6cpeqFWUpfgcgJ/Qy
-	 EbVW0sXWdJrP8zDetJkTGU45X6pCcE+Z53Zt7a4Lo+q6HYVZzJ7/lyzAAB5HegHKN1X87
-	 BfSBy32cJ8zcHuodsKWAEZ47BRSHAUGVR+XhXIHgcy4u9dvIxGR97/B1KAZV2u5vNx4KC
-	 Fi2Ou4VrlUZpFXRgCkE5xCigMc8ds768g8qRrtqEvrgizVuqw/FSU6GkRE21+6/iRVNW9
-	 KTsVi3hsL0AvQER6JsMQ1liI3KUPIvCL2Ps9PvwF4biePax7gW587mA+1MkKKvuaM0Q==
+	t=1798575431;
+	b=UgHXivtjipncsWt2VUawSKlZTJdr85EA8kkiKd42ybqGoNE1P7//4VtNky2WjtggqPTN
+	 jDVadbZRx/xIcYV3AaVSSNHzEyVXEWDDjQk9beD19xbR9g8sfJjUsbYWHR1fivC918xpd
+	 bdmaKspQgo7Clvbu4v5bIqhDdLY3/NUBI4aHOJCG9iDVHPk4CwhcF2OLWOvWm2whtFNNY
+	 dcuIVym/zq01baQYhCuqMRsbmvo/f1QJkNf1eU7ws2+jN8awTjIRwpE1LuvIPgsXSymlr
+	 VOAZ/xeTE5/iOBq5YKSYAIDidOUt2GsXF3tx7xzt014XjHIoPFb/nO/t7OLI9Af7+dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798575310;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wIwP6DkhTCXqhuTkL/BGjMfUzbqaAzvG7WXs5RdXkjI=;
-	b=OWOq/Q4H9y0+57tul2Z1bi8lVr8tZEu3WbmVPXiwthR6jhLBFgcjdylIOi1ktDAoaLIJ
-	 8lDSk4KxpzIoa21G5ZmTDhdQInAEVwKp1jBxtU2bSKn6Ew3mmNjzJFr7EVvhfyF2a0Yew
-	 MP/Pdb0cmdyjqFzKPgMba1f9q2BhpW6vxKcHLwG+x9FjVpSLQ3NddC3tZAKme+DaYxLpb
-	 Ox5lfDwCyLUElh3OGiYENPV8mKmGx4AMKzfUtnRqlcJLOujfYWEZgg45eHFlXBhIhjKby
-	 H2zy4FpM2s1hX6CwNFmukrfAYvHVzhg9dsv4MYL/eDYWQ6YJ7SJIzhvtn/xEpPngQTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575431;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=w9W0YslyQWeDowM4QizjDN5rqfZf+vJ19zlKDy7hWr8=;
+	b=YQt1PxqXBiMjAKWWxtInAFmzGO/ggxmXki9Z2chHCVwKjEXkgNEGvDwoYF82qbJkWyM1
+	 DBqVYbEroM79Lgne2LLXH8t3+c/vAe2N9dJ+a1wufkQRNeD5ChluTPYMi8gQ9N90x0op+
+	 cU8AEYiIxDa4fElL6Q0S1YFm1L0DvU2kp2ExeNiZZQL4PsS4nRcxIsgQG/3zE3AD7IMUb
+	 BCFIajmHR4MT3ZJ7drFt3YvOLbqkDp3uB1hObVgfk7mKx9MxW7J26SoJHCgwo5+BWoLpp
+	 BaYeFeNPRPTH7Htt0JndOcLYSqx//2HN4ezQKUazZmp3y145pfv0ydmDCovKrIYKo4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s1u39sBc;
-	arc=none smtp.remote-ip=95.215.58.78
-Received: from out-78.mta1.migadu.com (out-78.mta1.migadu.com [95.215.58.78])
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qmECi1z5;
+	arc=none smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53C44606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:15:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53C44606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C48606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:17:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C48606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=s1u39sBc
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=opAJHyDBlDdhuAnrxZ8J8Gx3H+Jgze+KGsnl2PMuAO0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798575307; v=1; x=1799180107;
- b=s1u39sBcYeEauy1Qx9bf/Dn6mCePDVUYpKA/1hT3nySJ9WJv4SweSCV9iBngfmYab/vnXT6P
- UdjIWCFFm9YTBVG5BusTunezgrxi7N2zlqjzYh7r5GGXn6c5H+ZzBghjAs32wrzY12TBsBGKCbg
- +WZS+kXFIx8gRGbbDnkRf2iE=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 93f790dace619737;
-	Tue, 29 Dec 2026 20:15:06 +0000
-X-Mizu-Trace-ID: 93f790dace619737
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <b0eb06bf-004b-4781-af1f-e36a1b43d55a@linux.dev>
-Date: Tue, 29 Dec 2026 12:15:02 -0800
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=qmECi1z5
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-681e3bfaee2so5656575d50.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:17:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1798575429; x=1799180229; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w9W0YslyQWeDowM4QizjDN5rqfZf+vJ19zlKDy7hWr8=;
+        b=qmECi1z5IVXNZ/Y9rm7mqjOWQMp0UXouE76xrca1S73bF0k7jjDlWYWGmvdhmSWCV7
+         5JUjW+1DM2a4ycOMwDPu5pFS1PV3WdPY8hpUFd1oc6Y/yIX+k5CZ9vKWQ4s9Dd1SgB4M
+         hQGuG36kTmLAvp/G5rBqlP9MJK0ZU84CG9FWHgvoOlC004NsX2H2qGrZgit5gFxlgO9O
+         E86Zuk9cOpibKI4fZGX0Wx/eRKSuTZKpCBSuQMbzvPV3Ji28CULezdfCnvibDtiRiaYJ
+         GjpS9ywodV3WoFF3NCvlR3OiBOZM0BjoXtguJF/5D3cWaWWGshMfgiaVlGG8em7hT6gP
+         mXBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798575429; x=1799180229;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=w9W0YslyQWeDowM4QizjDN5rqfZf+vJ19zlKDy7hWr8=;
+        b=J+Z3kP1kw18A534HYes4GWgWgQqKpBwXKY0QCuZUc+/68ixJvPd/46oJ2iotsSCmHy
+         TlB5RTatTggXoxntr6xdI64wZ34dx47+I3ZKypIiB830Q45EMO1xtxC2LZ9AHZMwTfvW
+         ifSONpSgNS+wYPyfFvlPGCSZBFh5nM5SkIhgK/C2VbG18rm8JFaIEVydzWKAnzz4wIqG
+         AxZWYea+yrxtcbWkUOyj11Xmj3jCMN20pIYuMq2wGLFpjovPK2P3O/wR2zH1/EGJDsYN
+         1gtjePPuDzLnr/3IqANl+Zbco9XUmeehHOazJEO2lN07k5Do8hcl7lBFCqeyfLvOzj2k
+         qhzg==
+X-Forwarded-Encrypted: i=1; AL+hErHPsw1KZsD9EWFFg68fi4jt4B4p09rCPI28/iHagCkgKy01LJmyrY+omkgUV7KsOVPqEl8B2oFACud6Sd4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHp7kCxo47DpPLtP71A6Ql4MRNgUf0RSqW6EcntCIEgfdkSfPlB
+	sVzce90goZTZWMQVxochbocXrlg0Nx1+fzwRoN93B1cYDl98y3fhQlhZFnSF+if72ho=
+X-Gm-Gg: AZFdTZfz0ZYVzm3a1nMkBotDEOpiclCPiCweTanwmeNfmR0kMqSX8ngdqygCDRwY7p5
+	j6mReNdIqZ+g6kVzSf+JX01KisJ+ZB8y2evkrXheGMexWBlIJ5PXfxicbckVvCQkRjorHoguJ1N
+	0MsZRxvU9mi7bmqo5mwvhe39xtYyi8Kvjov0zpdW4WOdnnChmlO22v/HxaMdXNI8cmEhJJBaYNH
+	mVEE0BTi+dSzV6mRcML5UzeJNn99Z/iUqkBkjv8wEumXB5j2hftqbuOEVyP/ttwQK6BzBMzNSiB
+	oncMP5LXyQwHWe8CXa8+0ty/TTNB5jMgoZwldcO+jwEwN6bWUFLmSFqLEIRhLtXUQXqY233ae0K
+	eEYUPTTqVUX61MBHEUivBbzxyS2FAGn+kdhJALwjMVCq7RX0Jm4fVWj0ke8EXkQonUPgGCknlEH
+	XgAQgir40D1IN+N5iMGU/qNsLWwPPUaeLgdGwC7oqXsqNwen5ixy0VRAvXV0OPTpY+FeeY08+yr
+	sVlf0NrG+hx5H6TZOWMwvU0fKMBy2595L50yie/34hFaDrf3nllDOytJdC2TOu4PqyODsTh+uez
+	lHDw2HbtcyHOIDpABmpWPpKik/c+AlfMQEkZtJyWVtNAlGgbAabhoivAc+10Tq9uWBIZ3/MnPI0
+	grwY6NijHs6qYP7ZsOuZttOo88+ZiYlymDKLH5MwLljhIlIdile9YsG1Su0G3sl0oBpuFEO0xGG
+	mXMKRl9fTel+ttzZtD9E+LRjNW02wfV6yrdqa8OVre
+X-Received: by 2002:a05:690e:4854:20b0:67b:e6ab:dd6e with SMTP id 956f58d0204a3-68208cb389dmr5511846d50.43.1798575429378;
+        Tue, 29 Dec 2026 12:17:09 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:dd81:e679:235c:5c81? ([2600:1700:6476:1430:dd81:e679:235c:5c81])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94e6547sm13767619d50.23.2026.12.29.12.17.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 12:17:08 -0800 (PST)
+Message-ID: <bb26f069631097d144e728773069c3426e69c4ab.camel@dubeyko.com>
+Subject: Re: [PATCH] nilfs2: do not WARN when a block to be written is
+ missing in the b-tree
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Ryusuke Konishi <konishi.ryusuke@gmail.com>, Shuai Liu <847807867@qq.com>
+Cc: linux-nilfs@vger.kernel.org, penberg@cs.helsinki.fi, 
+	akpm@linux-foundation.org, 
+	syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com, 
+	linux-kernel@vger.kernel.org
+Date: Tue, 29 Dec 2026 12:17:07 -0800
+In-Reply-To: <CAKFNMo=XYphjKF1KFCJQ4W3vY8o-c4zYKkTyeJ5gdtO0y3vrzA@mail.gmail.com>
+References: <6b2d0354.814921c8.554b7.0003.GAE@google.com>
+	 <tencent_DB3E8B887C7B93356EB458CDC49AFB833406@qq.com>
+	 <CAKFNMo=XYphjKF1KFCJQ4W3vY8o-c4zYKkTyeJ5gdtO0y3vrzA@mail.gmail.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,135 +140,226 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rdma-next] RDMA/rxe: do not bind a type 2 MW to a QP that
- is being destroyed
-To: smorag@akamai.com, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>,
- Youngsung Ahn <ays511.kr@gmail.com>,
- "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
- Arad Cohen <arcohen@akamai.com>
-References: <20261229-p-03-v1-1-836f5e84cfce@akamai.com>
-From: Zhu Yanjun <yanjun.zhu@linux.dev>
-In-Reply-To: <20261229-p-03-v1-1-836f5e84cfce@akamai.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
 
-在 2026/12/29 4:52, Shahak Morag via B4 Relay 写道:
-> From: Shahak Morag <smorag@akamai.com>
-> 
-> Commit 9e61a2ac6590 ("RDMA/rxe: refuse to destroy a QP with type 2 MWs
-> still bound") made rxe_destroy_qp() fail with -EBUSY while
-> qp->mw_bind_num is not zero, because each bound type 2 MW holds a
-> reference on the QP and points to it.
-> 
-> The bind itself runs later in the send task, which destroy does not
-> stop. A type 2 bind that was posted before the destroy can therefore
-> run after rxe_qp_chk_destroy() has seen a zero count. It takes a new
-> QP reference, __rxe_cleanup() times out waiting for it and the QP is
-> freed anyway, with mw->qp still pointing to it. Invalidating or
-> deallocating the MW later uses the freed QP.
-> 
-> Make the check and the bind exclusive: rxe_qp_chk_destroy() sets
-> mw_bind_num from 0 to -1 with atomic_cmpxchg(), and rxe_bind_mw() only
-> binds a type 2 MW if atomic_inc_unless_negative() succeeds, otherwise
-> the bind fails like any other invalid bind. A failed destroy does not
-> change the count, so the QP stays usable.
-> 
-> Stopping the send task in destroy was not used instead: response
-> packets queued for the QP hold a QP reference and are only consumed by
-> that task, so destroy could then wait for its own timeout.
-> 
-> Found with an AI-assisted code review (Claude Code).
-> 
-> Tested on a KASAN kernel in QEMU with a reproducer that queues many
-> binds ending with a type 2 bind, rings the doorbell and destroys the
-> QP at once: before this patch the destroy hit the 50 s timeout WARN in
-> __rxe_cleanup() and deallocating the MW then caused a KASAN
-> slab-use-after-free in rxe_mw_cleanup(); with it the destroy returned
-> within seconds, without the WARN, and there was no KASAN report in 4
-> runs (127 rounds); destroying a QP with a bound type 2 MW still fails
-> with -EBUSY and the QP stays usable: it binds another type 2 MW,
-> invalidating or deallocating the MWs works, and then the destroy
-> succeeds.
+On Tue, 2026-12-29 at 12:03 +0900, Ryusuke Konishi wrote:
+> On Tue, Dec 29, 2026 at 10:57=E2=80=AFAM Shuai Liu wrote:
+> >=20
+> > nilfs_btree_assign() looks up the parent index entry for each dirty
+> > buffer that the segment constructor is about to write, using the
+> > key
+> > read from the buffer itself (key 0 of the node header, or the data
+> > block key).=C2=A0 On a filesystem whose b-tree is inconsistent -- e.g.
+> > after
+> > garbage collection was fed malformed virtual block descriptors
+> > through
+> > the NILFS_IOCTL_CLEAN_SEGMENTS ioctl -- this lookup can fail with
+> > -ENOENT because the block to be written is no longer referenced by
+> > any
+> > parent index entry.
+> >=20
+> > In that case the code only raised WARN_ON(ret =3D=3D -ENOENT) and went
+> > on,
+> > returning the raw -ENOENT to the segment constructor.=C2=A0 This both
+> > triggers a warning (and a panic under panic_on_warn) on recoverable
+> > metadata corruption and skips the "broken bmap" error reporting
+> > that
+> > other broken-bmap paths perform, so the filesystem is not switched
+> > to
+> > read-only.
+> >=20
+> > Handle the -ENOENT lookup miss the same way nilfs_btree_propagate()
+> > already does: report the inconsistency with nilfs_crit() and return
+> > -EINVAL, which nilfs_bmap_assign() converts into a "broken bmap"
+> > error
+> > and -EIO, aborting the segment construction cleanly.
+> >=20
+> > =C2=A0 WARNING: fs/nilfs2/btree.c:2362 at
+> > nilfs_btree_assign+0x2a5/0x370, CPU#0: repro/9279
+> > =C2=A0 ...
+> > =C2=A0=C2=A0 nilfs_bmap_assign+0x3d/0x90
+> > =C2=A0=C2=A0 nilfs_segctor_do_construct+0x8c1/0x2510
+> > =C2=A0=C2=A0 nilfs_clean_segments+0x1fb/0x3f0
+> > =C2=A0=C2=A0 nilfs_ioctl_clean_segments.constprop.0+0x53e/0x700
+> >=20
+> > Verified on QEMU/x86_64 with the syzbot reproducer: the warning no
+> > longer fires and the construction fails with "NILFS error ...
+> > broken
+> > bmap (inode number=3D15)" followed by a read-only remount, matching
+> > the
+> > handling of the nilfs_direct_assign() path.
+> >=20
+> > Fixes: 1f5abe7e7dbc ("nilfs2: replace BUG_ON and BUG calls
+> > triggerable from ioctl")
+> > Reported-by: syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com
+> > Closes:
+> > https://syzkaller.appspot.com/bug?extid=3Dfe82ed06173461b15f1f
+> > Signed-off-by: Shuai Liu <847807867@qq.com>
+> > ---
+>=20
+> Hi Shuai,
+>=20
+> Thank you for the report and the patch.
+>=20
+> At this point, I am not convinced that simply replacing WARN_ON()
+> with
+> nilfs_crit() and returning -EINVAL is the right fix.=C2=A0 Returning -
+> EINVAL
+> from nilfs_btree_assign() causes the bmap layer to treat the
+> filesystem
+> as corrupted, which not only switches it to read-only but can also
+> set a
+> persistent error flag in the superblock.=C2=A0 Therefore, we should only
+> return -EINVAL to the bmap layer when the filesystem is genuinely
+> corrupted, and we need to determine whether that is really the case
+> here.
 
-Thanks a lot. In the commit log, you mentioned that a reproducer can 
-trigger this issue. Would you be able to share it with us? If there are 
-any privacy concerns, feel free to share it with me offline.
+I agree. I looked at this syzbot report some days ago, and the file
+system is not corrupted here. The on-disk b-tree is fine. The lookup
+fails because the block is assigned through the bmap of a wrong
+inode.
+
+>=20
+> Also, while the patch mentions matching nilfs_direct_assign(), the
+> handling in nilfs_direct_assign() itself may not be right and might
+> actually need to be fixed as well.
+
+Yes. The same issue can end in nilfs_direct_assign() too, as
+"nilfs_direct_assign (ino=3D4): invalid pointer: 0" with the file system
+remounted read-only. On the base kernel, the syzbot reproducer ends
+this way much more often than with the WARN_ON(). This is the same
+false corruption report.
+
+>=20
+> We need to isolate the root cause first -- specifically, whether this
+> is
+> caused by invalid parameters passed through the ioctl, and why a
+> lookup
+> error that should have been caught during the propagate phase is
+> instead
+> happening later in nilfs_btree_assign().
+
+It is caused by invalid parameters of the ioctl. The reproducer passes
+a nilfs_vdesc with vd_ino =3D=3D NILFS_DAT_INO to
+NILFS_IOCTL_CLEAN_SEGMENTS. nilfs_ioctl_move_blocks() accepts it and
+creates a GC inode with the DAT inode number.
+
+The log writer collects the blocks of GC inodes with nilfs_sc_file_ops,
+so every data block takes a struct nilfs_binfo_v (16 bytes) in the
+segment summary. But nilfs_segctor_update_payload_blocknr() takes any
+file with fi_ino =3D=3D NILFS_DAT_INO for the DAT and handles its binfo
+with nilfs_sc_dat_ops, 8 bytes per data block. After this file, the
+finfo entries are read from wrong offsets of the summary, and the
+payload buffers that follow are assigned through the bmap of another
+inode. In the reproducer, an ifile block (index 3) is assigned through
+the bmap of a regular file, which has no key 3, so
+nilfs_btree_do_lookup() returns -ENOENT.
+
+This is also why the propagate phase doesn't catch it. Propagation
+works on the buffers of every inode with its own bmap, and the
+lookups succeed there. The mismatch appears only when
+nilfs_segctor_update_payload_blocknr() walks the segment summary.
+
+The DAT blocks are relocated by nilfs_ioctl_mark_blocks_dirty() with
+nilfs_bdesc entries, and nilfs_cleanerd never puts the DAT into
+nilfs_vdesc entries. So, I think the right fix is to reject such
+entries in nilfs_ioctl_move_blocks() with -EINVAL, before a GC inode
+is created:
+
+--- a/fs/nilfs2/ioctl.c
++++ b/fs/nilfs2/ioctl.c
+@@ -619,6 +619,16 @@ static int nilfs_ioctl_move_blocks(struct
+super_block *sb,
+        for (i =3D 0, vdesc =3D buf; i < nmembs; ) {
+                ino =3D vdesc->vd_ino;
+                cno =3D vdesc->vd_cno;
++               /*
++                * DAT blocks are relocated by
+nilfs_ioctl_mark_blocks_dirty(),
++                * not through a GC inode.  The log writer takes a file
+with
++                * the DAT inode number for the DAT, so a GC inode with
+this
++                * number would corrupt the segment summary.
++                */
++               if (unlikely(ino =3D=3D NILFS_DAT_INO)) {
++                       ret =3D -EINVAL;
++                       goto failed;
++               }
+                inode =3D nilfs_iget_for_gc(sb, ino, cno);
+                if (IS_ERR(inode)) {
+                        ret =3D PTR_ERR(inode);
+
+With this change, the syzbot reproducer doesn't trigger the WARN_ON()
+or any "broken bmap" error any more. The ioctl simply fails with
+-EINVAL, and the file system stays read-write. The garbage collection
+by nilfs_cleanerd works as before, and xfstests -g quick on nilfs2
+has no new failures.
+
+If the ioctl rejects these entries, the -ENOENT in nilfs_btree_assign()
+should mean a really broken b-tree again, so I don't think that we
+need to change nilfs_btree_assign() for this report.
+
+Does it make sense? If so, Shuai, could you check this change and send
+it as v2 instead of the nilfs_btree_assign() change?
 
 Thanks,
-Yanjun.Zhu
-> 
-> Fixes: 9e61a2ac6590 ("RDMA/rxe: refuse to destroy a QP with type 2 MWs still bound")
-> Co-developed-by: Arad Cohen <arcohen@akamai.com>
-> Signed-off-by: Arad Cohen <arcohen@akamai.com>
-> Signed-off-by: Shahak Morag <smorag@akamai.com>
-> ---
-> Retested on linux-next 20261221 (x86_64, KASAN, QEMU/KVM): the bug
-> reproduces without this patch and does not with it.
-> A reproducer is available to the maintainers on request.
-> ---
->   drivers/infiniband/sw/rxe/rxe_mw.c | 12 +++++++++++-
->   drivers/infiniband/sw/rxe/rxe_qp.c |  5 ++++-
->   2 files changed, 15 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/infiniband/sw/rxe/rxe_mw.c b/drivers/infiniband/sw/rxe/rxe_mw.c
-> index 82a20a96a351..151cd44a251f 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_mw.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_mw.c
-> @@ -160,8 +160,8 @@ static void rxe_do_bind_mw(struct rxe_qp *qp, struct rxe_send_wqe *wqe,
->   	}
->   
->   	if (mw->ibmw.type == IB_MW_TYPE_2) {
-> +		/* qp->mw_bind_num was raised by rxe_bind_mw() */
->   		rxe_get(qp);
-> -		atomic_inc(&qp->mw_bind_num);
->   		mw->qp = qp;
->   	}
->   }
-> @@ -214,6 +214,16 @@ int rxe_bind_mw(struct rxe_qp *qp, struct rxe_send_wqe *wqe)
->   	if (ret)
->   		goto err_unlock;
->   
-> +	/* A negative count means that the QP is being destroyed, see
-> +	 * rxe_qp_chk_destroy(). Do not bind a type 2 MW to it then.
-> +	 */
-> +	if (mw->ibmw.type == IB_MW_TYPE_2 &&
-> +	    unlikely(!atomic_inc_unless_negative(&qp->mw_bind_num))) {
-> +		rxe_dbg_mw(mw, "attempt to bind a type 2 MW to a QP being destroyed\n");
-> +		ret = -EINVAL;
-> +		goto err_unlock;
-> +	}
-> +
->   	rxe_do_bind_mw(qp, wqe, mw, mr, access);
->   err_unlock:
->   	spin_unlock_bh(&mw->lock);
-> diff --git a/drivers/infiniband/sw/rxe/rxe_qp.c b/drivers/infiniband/sw/rxe/rxe_qp.c
-> index 7c095fe3b73c..256549fde06e 100644
-> --- a/drivers/infiniband/sw/rxe/rxe_qp.c
-> +++ b/drivers/infiniband/sw/rxe/rxe_qp.c
-> @@ -865,8 +865,11 @@ int rxe_qp_chk_destroy(struct rxe_qp *qp)
->   	 * bound type 2 memory windows will fail immediately.  Otherwise the
->   	 * QP is freed with those references outstanding and the windows are
->   	 * left pointing at freed memory (use-after-free).
-> +	 *
-> +	 * The send task can still bind a type 2 MW after this check, so
-> +	 * make the count negative to make rxe_bind_mw() refuse that.
->   	 */
-> -	if (atomic_read(&qp->mw_bind_num)) {
-> +	if (atomic_cmpxchg(&qp->mw_bind_num, 0, -1)) {
->   		rxe_dbg_qp(qp, "Attempt to destroy while type 2 MWs are bound\n");
->   		return -EBUSY;
->   	}
-> 
-> ---
-> base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
-> change-id: 20261228-p-03-6b3cfc6297a4
-> 
-> Best regards,
-> --
-> Shahak Morag <smorag@akamai.com>
-> 
-> 
+Slava.
 
+>=20
+> If you have time to dig deeper into this, that would be very helpful.
+> On our side, we are going to defer the detailed review during the
+> year-end merge window (echoing Linus's call in his 7.4-rc7 mail as
+> well), and we will pick it back up after that.
+>=20
+> Thanks again for your contribution and patience.
+>=20
+> Best regards,
+> Ryusuke Konishi
+>=20
+>=20
+> > =C2=A0fs/nilfs2/btree.c | 8 +++++++-
+> > =C2=A01 file changed, 7 insertions(+), 1 deletion(-)
+> >=20
+> > diff --git a/fs/nilfs2/btree.c b/fs/nilfs2/btree.c
+> > index 552ae7199592..1f0620ef4613 100644
+> > --- a/fs/nilfs2/btree.c
+> > +++ b/fs/nilfs2/btree.c
+> > @@ -2359,7 +2359,13 @@ static int nilfs_btree_assign(struct
+> > nilfs_bmap *btree,
+> >=20
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D nilfs_btree_do_looku=
+p(btree, path, key, NULL, level +
+> > 1, 0);
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (ret < 0) {
+> > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 WARN_ON(ret =3D=3D -ENOENT);
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 if (unlikely(ret =3D=3D -ENOENT)) {
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 nilfs_crit(=
+btree->b_inode->i_sb,
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 "writing node/leaf b=
+lock does
+> > not appear in b-tree (ino=3D%llu) at key=3D%llu, level=3D%d",
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 btree->b_inode->i_in=
+o,
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (unsigned long long)=
+key, level);
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ret =3D -EI=
+NVAL;
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 }
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 goto out;
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 }
+> >=20
+> > --
+> > 2.43.0
+> >=20
