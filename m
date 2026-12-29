@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798585208;
-	b=zrwgAVq1sOkvKHGgzrqN8/z8YHC/rouw4cYG+Do0Qq4gW6UbpZSGurs8YMZO4Oy3bSu8
-	 6Q5UByqluy/hCt15YLiAunn45au4ZNY18qe5Ge6tRnEhJ9z+O5QE+lRdOuA+/i7YDXnCY
-	 SCwBFd5e/OFAYp2GABT2dRJYF91dYpUXm58SRWyCPHJ/HwvZUhQbETEjMk1eytg2CXGcg
-	 NpXUv+nBrMKAZVsVNp81VRjufkeJlHAHQ5P6oXNKpKpS3pJIT9wqzrY79O8QMeTbWzFAn
-	 aQe4rySfU3heBzvQW7yNYWZIlRxi8iIfzG3auIAyOz9Z9GPaYiIVOMtsn24mE+Y52MA==
+	t=1798585209;
+	b=ZN0uVI8X6BrWiormKx0DIiFeHw6+JGdEAThYSUAIsQf6alBUzkuHmSOFU+3Cp32iuKPZ
+	 hZsoRQpAJn6ngr8mTuKbouaulOWwICEPGXNCkwvJmKJlamz8FvB8dmWpq/QQfMNwf7lpV
+	 Z1xn7td4A4udkDEn3CUO7GuXyuRExW+F+oGg7oMxX9bDzeAq6T7JlQ0GdVPoPVQysyaWl
+	 8X9HjHRZ7lAPXVOUk4BQP5g3/H872l1MMIZ10OVoaEPugV1R4nNWTscEDH1H8b/Q+O0Rl
+	 zohfDen9k1f6ULVhKk/xpnjVFZB8GCgQPkxn2Mmrry/ff81NwLSp4LZeLlji0nsLXVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798585208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798585209;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=ziLPATSx5ajZWnDm3Zc5LrPxf0N5e/OKAB5wDSan4t4=;
-	b=PC5EAC+KhQqtxuf5Rmrbi8A279iBFn9bFjyA6tGzH4KZ9SvP5cCyY6Ce+3qkHGnb1ujN
-	 uJ/A6BqG4vbka5ItluicgZHmIns2ev0vOX/MiJJHicQ8PW1MyPgjqn3DUkbsUfMVcLRfr
-	 QgTZf8ZqQ7UQrEc2FrsphUIkzMveQF5jaHpLEzEDYUH7v4emhGOjxewna35EYIgIGULTJ
-	 QdpzabmSIin190l9a0quUjFkNndEZP7y9XWX63S0KMOrMz0SHa9gXArGrETxDvW5lV9cR
-	 1zkoqYElNbHTqJ84mh/GRKjrvHa7OmxTNtsHdWaOyAvLncnhFoFh0sbwAJxtm7gV6gA==
+	bh=O0k+ic5OE9vRoIMF26TzbU/Y884hayYzWyWhxi44pjM=;
+	b=qE36N/5TvV99uQQ4UKOudkFEsXTDeUPaH79ccZtVQF2uJdmMILB8zXFQIqPIg+Wq6vni
+	 VYido6F7ZPh6edeSS4qfKELP47Bb+wr4rvXNMdNpEe0uEvHqZ4kua+SfTkPusyAeUAqax
+	 D+3QhYWup6AqcVNgc15u9ifmXgnOsJpVDGRoZbcr38Gcr+M3n26voO+U62nKxZ7V0hWnR
+	 WF+vHmMybb9dRqodJe8tFjk6qiuaaCJi0o/O5JXDNsRETp+nFZ3dogtdsMH91gcGEdIWg
+	 1AkmF9xJwyOVXYOnpjuhtvT7TMrGvqjkuJYWkFyO+wZzDFT8yZX28KSObUS8XCEuYkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGVfYAe6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHSEvpy1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35264606A695;
-	Tue, 29 Dec 2026 23:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CF5606A68F;
+	Tue, 29 Dec 2026 23:00:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGVfYAe6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0AA31F000D9;
-	Tue, 29 Dec 2026 23:00:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHSEvpy1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5681F000E4;
+	Tue, 29 Dec 2026 23:00:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798585207;
-	bh=ziLPATSx5ajZWnDm3Zc5LrPxf0N5e/OKAB5wDSan4t4=;
+	s=k20260515; t=1798585209;
+	bh=O0k+ic5OE9vRoIMF26TzbU/Y884hayYzWyWhxi44pjM=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=CGVfYAe6LoscWov494iCwxYRoCzvjQXYh3Mld5o7iRY1eNZpwTD7QiBYbr3w2ks2v
-	 0rn4FTvsnJHSwzCLS++zQxsSUq2negOfigmr+CcPefmpSPMu946Fmiu/dTchdqW0fa
-	 8CnjMQV7UASj31rdaQS9CXHji+/iQDYNavXQT1Ftom9Fc5sR0/VBjFk3GqEL9Nc0jW
-	 DbOsTu1iyAQr9DZANxNs2HHa0q5fYaTwbF2u9qurDCrtyRw4gJH3UCr1RhCdjRHF4A
-	 VBq2xztbyaZ0w96JqBiLO0gExUf4BrI4+zzln8Qwud5iFBG776gzU2zDcNqXaOoZEE
-	 32CMorpxUBtIQ==
+	b=XHSEvpy1cFogP/vmG4HFIz4UKz0hYw71rQrQEaLBXyjkvKnrSxR4vLJK7xGWvezBy
+	 Egz6jdamVtv6GeZi+NLFzCwT1OM6FqK0ztNE9O3CdE2PfMdEkNOoZdF1RhfyBbPiy6
+	 SrpOCGdlRd+wAZOu4ic4BsWCfDqKTZEL+luhdLrHPPt0NBZxE4EJAZl4rV/FcJqvr0
+	 SR+rLJVNzlHJcWPuMzyxHxLkSvc2l7NSyvECc7yc8wXIq3o9ss6V2dS+MzA7g8Xkrl
+	 X0nP+mKquhein2OTlyzEbA+lvW6bDbdxlFb1PuRcmecBGL25GVmXf3jnpOORPi6jYI
+	 Up8Xffk1z9jAA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6E78380820F;
-	Tue, 29 Dec 2026 23:00:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3EF30380820F;
+	Tue, 29 Dec 2026 23:00:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,38 +54,41 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] RDS: IB: fix missed wakeup in
- rds_ib_flush_mr_pool()
+Subject: Re: [PATCH net-next] selftests: openvswitch: flush the upcall
+ listener's
+ first line
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179858520646.3100008.362142282997368404.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 23:00:06 +0000
-References: <179810094455.2581819.15978526428757422545@otcaix.iscas.ac.cn>
-In-Reply-To: <179810094455.2581819.15978526428757422545@otcaix.iscas.ac.cn>
-To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-Cc: achender@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org, rds-devel@oss.oracle.com,
- linux-kernel@vger.kernel.org
+ <179858520778.3100008.12703972894367349789.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 23:00:07 +0000
+References: <20261229042851.4185779-1-eva.kurchatova@virtuozzo.com>
+In-Reply-To: <20261229042851.4185779-1-eva.kurchatova@virtuozzo.com>
+To: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Cc: aconole@ovn.org, echaudron@ovn.org, i.maximets@ovn.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, shuah@kernel.org, amorenoz@redhat.com,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org, dev@openvswitch.org,
+ linux-kselftest@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Thu, 24 Dec 2026 08:29:04 -0000 you wrote:
-> In rds_ib_flush_mr_pool(), a caller with a non-NULL ibmr_ret retries
-> mutex_trylock(&pool->flush_lock) in a loop and sleeps on
-> pool->flush_wait when another task holds the lock. However, after
-> prepare_to_wait(&pool->flush_wait, &wait, TASK_UNINTERRUPTIBLE), the
-> waiter only checks llist_empty(&pool->clean_list) before calling
-> schedule(), and never re-checks pool->flush_lock.
+On Tue, 29 Dec 2026 06:28:44 +0200 you wrote:
+> openvswitch.sh waits for "listening on upcall packet handler" in the
+> output file of the ovs-dpctl.py upcall listener, but the line stays in
+> the stdout buffer until a MISS upcall, printed with flush=True, flushes
+> it. test_tunnel_metadata thus fails its 5 second wait unless some other
+> packet reaches the listener first.
+> 
+> Flush the line when it is printed.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] RDS: IB: fix missed wakeup in rds_ib_flush_mr_pool()
-    https://git.kernel.org/netdev/net/c/60622e426885
+  - [net-next] selftests: openvswitch: flush the upcall listener's first line
+    https://git.kernel.org/netdev/net/c/c169d9028775
 
 You are awesome, thank you!
 -- 
