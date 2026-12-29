@@ -1,76 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.69.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536577;
-	b=gwGBx72avjl5T5Ob16QlYUKWsidQXsKfgzQCqMyhwU9dFs4uRcPWNBJp+9TnjGHPz53d
-	 uRA0jLnnQjuAkukYNA6aoXWoK3uUtiYTJwEedXfnMECCpl8VTy4+khWjab65gBA96KB4P
-	 p3JJTOv3VbXisHjQrgxXznqvpEXymDNIKnIHnqm5Vt7LNX05//2HtKBgHH0Rr6dtvNJyg
-	 THxaizDgNU2v3rK4uPO2CWD56iGeetlesN+80rn3xsxNStY4qfbpogFGxQGTAzQ1H//VB
-	 f1CRZYHgkg3ZPpDiIJfx6TMWywZ6kTsfpZiFr1Eti7LZqM1a96oR19Bcs/GT+ebUZig==
+	t=1798536601;
+	b=ylAQ1/EjVQQJgX3oLBIOkDENYb/WhKfsfysbalxs4JAR7/cJsUQ3kp04teQavHYvUEgm
+	 3lmj3f+WHN8vRqEonc9dUQfnCeyFzUYEO2nYduuP5kot2uPFv/swwm/7gOI1owHuAHkR0
+	 R3LETiieI1DOR8AiRpjU/r+9m5f+MNf5+Lq8mbuZdk3cLZ/BAcyS5OS7SSenBwIzW0BPW
+	 vND0hPpuedRtoPDUjBQFAbzu1cdSdWW0oa+xYmT5+wdf/Bkt0ni9cEDmXWPeXJs2JAbf3
+	 10xxHyexzRQekBs2S/HLvNy7OCpO3nHOHFO0gb2Gl/W6GYVDyKOlK24Amf9o5FZ28JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536577;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=0SXpuavUZDSnivFXSgZ3klPpkzqvwSE2lZmgmRFNdQw=;
-	b=bFRdS3S/Wy17JGGgeO2L0Fbu0Gz2ViHWVM6lIKKnxlRNxfmaACKd/bmTzvkea2GamZe2
-	 kXM+pI9ASWqNtOQ866po3RDiPXpZxhBKUDXEUIlBRzQ183GhcLlENmYJd9tzcFsmmbQyn
-	 QktU2eyyYu/sMsDT8tn0r5wpMVhnnYmcFUsKfNVAy6NullMiN7946ggwJxgwAmwIxWPKs
-	 BR/6dFJkdwaDrfJzD3XQ1EIqpTNpAJtqLWrkw9oW3dLriptIozg6aBsLtl9GeNczx60UT
-	 JTK7dXLhGUknPyLB2iDVWdSAuVsII9ujtD0Oj3CiCCSJYDm7zL9ssUF6jGIEkOU72Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798536601;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-JNJ;
+	bh=xmzPNBafx1HExMfej04NYVOWiF77SkRreDlpLlxUcJ0=;
+	b=mueJxuYaf75VQyfvlv/xDfXTA5qOzjEEDGics/Ng3sKokJnOy8UNp+7J8dnbxql80e11
+	 7OfUYObAIKfxGqplETcQj4ys1LU2uZ3OrHENb1JyTgWz/9Z5Tx7qI6CPKUo3GhUPP7032
+	 Patb/kr2LcBiPcCZTt9NNYTGPuv5K8TJJnY85+72v2GFXQIyz4X//Omi/WHp2TYwMpKj3
+	 BJrwou6803c/3szf9hcBpjrCL/tHp837cLZ94c/jrxxUyXvuE9VGHZgBOauvBIjHOuDZS
+	 QgJKsl5ztLk3tZq560I+CoHZ+jb6eE6I1FGPEHn53lBAHWbjOGjtst0B5//gpZ9Yvtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ACDDjJKu;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=pmhZn+po;
+	arc=none smtp.remote-ip=57.103.69.99
+Received: from outbound.mr.icloud.com (mr-2003f-snip4-6.eps.apple.com [57.103.69.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 603E2606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:29:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 603E2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19989606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:30:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19989606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ACDDjJKu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798536576; x=1830072576;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=0SXpuavUZDSnivFXSgZ3klPpkzqvwSE2lZmgmRFNdQw=;
-  b=ACDDjJKup0tgeUu2vsfabtS9AJEq8TfR9SK+KX4KTgKwJXVuQCELDY/L
-   laeAP9ehqtMWb2407ZyRW8A4/m5DHfm2ir/9DKzNAN2eZhmJqzaR7vb95
-   hdtnV2uuQvzRZk0YKdZJ/27rR14TBK5px5hS7xi3ar/eCoU57GKwzDZNQ
-   irkmHy08KOLmfEe8TehCppbpTjjpDxUeoOzSMur+nz+V+w+cZ/G1fT60s
-   0DdUjsr88ejXsdaHVxkjv1I5utQjL0io2fA6gBbjKutRYUXx/P8i0RDR0
-   Qa7jzisNwGAPaMdpK2SIxmj6WsS/uNXGGFHN+61xZEhVv7+AGYxvHPOwI
-   w==;
-X-CSE-ConnectionGUID: B5xZflGqRB29C9pHVFEBNw==
-X-CSE-MsgGUID: sP+q8pJFQ2SHy1vXFA0gkQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7456184"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7456184"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 01:14:12 -0800
-X-CSE-ConnectionGUID: w/IOVzcbSE29UziaiIqeZg==
-X-CSE-MsgGUID: mAuZsWqRQGyyQhyc9cQiTQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20478048"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 01:14:10 -0800
-Date: Tue, 29 Dec 2026 11:14:08 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Cong Nguyen <congnt264@gmail.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] intel_th: Free IRQs before removing subdevices
- and on alloc error
-Message-ID: <azN54Dl0kxOZDsdR@ashevche-desk.local>
-References: <20261229064455.430223-1-congnt264@gmail.com>
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=pmhZn+po
+Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-2a-60-percent-11 (Postfix) with ESMTPS id 2060718001A1;
+	Tue, 29 Dec 2026 09:29:59 +0000 (UTC)
+X-ICL-RepId: 01a2c122-962c-70eb-8da9-75cdeeff47fc
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798536600; x=1830072600; bh=xmzPNBafx1HExMfej04NYVOWiF77SkRreDlpLlxUcJ0=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=pmhZn+poUO7M6iaPW0Y77mOR/JMforrWjX96dB9rh4Qjlgi5gbX+BZgdZ6kma/OyJ9ddyi2ub7cJuyJQ3+0UPngPqpeL87gXQhMnF9yxnz1czVZU03S25Bxi6KxAaYps+wacwse/O2uyPS7Ren/pKcjT1B/q5e2NYlCrckSgys1EHZGv4fHe1o/ssapYmmpE3ZUXOisk459z2HKR253fsPRSg5ymroOqC5gRHrI+Q6uQ/Frbi43Clc+pa3OI3UrPCy/j69xMrswD67QoIMj5Jwh/7flnCSrCK+RxO/l+XWudBvbRV1Zb4dy2XlRWYJX1Z7hxSHFv428c8jvGHJecvw==
+Received: from fedora (unknown [17.156.200.36])
+	by p00-icloudmta-asmtp-us-west-2a-60-percent-11 (Postfix) with ESMTPSA id 4F8D2180019F;
+	Tue, 29 Dec 2026 09:29:54 +0000 (UTC)
+From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
+To: David Fisk <lord.xidious@gmail.com>
+Cc: miklos@szeredi.hu,
+	joannelkoong@gmail.com,
+	jlayton@kernel.org,
+	fuse-devel@lists.linux.dev,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	ericyunlinchiang@gmail.com
+Subject: Re: [PATCH v2] fuse: check the file's errseq cursor in fuse_flush()
+Date: Tue, 29 Dec 2026 17:29:45 +0800
+Message-ID: <20261229092945.838373-1-kurath0307@icloud.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <CAJiLh+2fK3XZn+Q+YPfnDLK+f5MhGFU_PkQFRUZMzHgL1xnR+A@mail.gmail.com>
+References: <20261216124658.524628-1-kurath0307@icloud.com> <CAJiLh+2fK3XZn+Q+YPfnDLK+f5MhGFU_PkQFRUZMzHgL1xnR+A@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,20 +67,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229064455.430223-1-congnt264@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAzNyBTYWx0ZWRfX4g16W/xTygxN
+ PE+3FWPfQQQ1xmwGa5C7yVdM/16P/Ezal1HrVyWcbSalr50CKjfee5vRZKQM/gD2KtmCzalGRN3
+ bPYjuj2/CMk+f5dFpTxzb53+8KfpfoI=
+X-Authority-Info-Out: v=2.4 cv=F5vC5ahN c=1 sm=1 tr=0 ts=6b337d97
+ cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
+ a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22
+ a=M9Sav1zvfn_GK7Wt-FcF:22 a=pGLkceISAAAA:8 a=lWDX1wDYcYZgHUGNRkIA:9
+ a=THar67Lour0A:10
+X-Proofpoint-ORIG-GUID: U-N4wl_VFKDLJu5oacT1gRCxcZ9OVJ_S
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAzNyBTYWx0ZWRfXzTYbeIojJKex
+ WknSLg8gA3FYJju/W2AA2gBPVdqo6CXrqy/reqn79IbFc3BQUSVmmErnxC1MEghvmnodZ9xEKOe
+ tGrlBfoxput5ebFlMk5Kjp656wzL/brDzPohS97CM/bdd63tdbCW4WK/3MZGyz3tivhxr1n7XIF
+ 9GrVSFzM8xQN8ClQjzH+1EuJ4c8UencgmapmCMo6KVCYjBLVM7DCMOTGSuGXP0Ug9na9CWbFrBq
+ cUyAwxx9fa6RJxOancNuKWPvpqgN2PcRu/9Hv1SULaJvvBeL3gE2K0P+eR66ouQd0jz0/MgXN/9
+ zFCIXJkcibGk8btPRGVcixNn5L01Mvje5rFGSfmcqJ2SkWqdTaAEIdDzdR41rk=
+X-Proofpoint-GUID: U-N4wl_VFKDLJu5oacT1gRCxcZ9OVJ_S
+X-JNJ: AAAAAAABWr8wGzv7cXKuck9q5FsUFCBx6380zipP6M8fTgkmZAaxoh3EmHmBGFw+E7n9BJ
+ auHKxzksq6dxVXX6tyRpsYHNxNR+RuhNa+ohnX9AeyGP17UEYG33etHmi+HaLYW+Op8QXA
+ wkkoO5ZjtxD4a6v4yBdoNv4xh6iLuLDm9WI7WXgvsYkvVXopBFC2SDPakIPAvC3XMt4mhE
+ l1ag/174E6zrCDZRBkImJiBeITzrx5XBsI2RmteEf6lozkXDl767j88tretHPZ3mDfJ+lN
+ QBTfU0eKE9V7yb85p5jrbliHZy+oWdjwtK8aYp7V36bVvmP2TyvfosR5iaEe0kyl8NaIHK
+ xqUCp5kkQr2RmRERwrrLpCfv1xp8fsZLBw3Ufnk81/ONcLPMOqzq2cci5as71iup3S7U3r
+ wsM5LQGM2UvzWK1pcnP6uyuekyj6hb5S0PdWqSZg6rEdC+1SgZyt7txNQ/8v8z10N8HRRt
+ v8SMoex8WqmwoXL5+UQO325bAIWVhUCz5KaICXuf+g4kSBvixDXkyZ2U9Stbarmj1s+KRs
+ QUlMG3ENtV6W3jRpn1WnGObjl0qSvlgQ0pqfV2CQIuDbiKLLm+K/hpS3mq8DzaIDaKWBVk
+ sdv+zYZ30rLZtanOUE8cOF2vhiwiQfmXtFpuvxQN/I6kxuyN8FAAVY8yrAwNgRhQrO2k+g
+ g9IHafvkK+3Hl4JHtFHNjdm6nWg2Zp4ihn3XBTq/KC/9fsqKlFRM0dRznnGJRzze6H4qhZ
+ 6jjPIp66xI5AfzyAaxPa3fhAkTgYjXq5v1FlThxxL4Errr+Grv1mBw/DRP2Wd2Bt/uEu86
+ wy1j96WkcBo1dPc2ybxk+LUC+N3NaLdk5O9PNZfQAzAD83UtXQwGIYgfQNTOL/KhM7jUmH
+ BdpiYqFF3NDRC2DsFqCO7brXNvi3+6oRQZKV3HwDGKIqI+OczG/v+uvQjtl/8PcIBCNE2y
+ 0Oc1cnwS19Hc18KQHABjWR1xW9gwN8DSKK2SxQB9jcBhnxCGv9ASkbfFBsycrP0bVibvnB
+ Zw7/qA6LO/1mS4phMoAe5/2UaIob2/Z4NGj6fvn8XofRMYVH3SYbC7EzVKgDbNc2aXWWn1
+ ymAhwO2Zc1izLFvqiIhv5wv3QYr71sOzrCqVigJPrE3YDrgmKAhUDbTzMnhlVoMFSy0iz7
+ dKR1F6HJVJLSwh/kewkPcEDwEbFG4dBOBIB+XHk6QEwXYobqKgoqy4lE7qTb4Zlbfw8bur
+ bpeP6YGbF0OTi1122ro3HfkIAo38OHBX1kSv5fQfWe5R/FQBRod6/FPyynqXNcVjAtAEPA
+ 3H1kem/ZUL1RT7AiLD1nb2cOZT9qcmu2jZ2w==
 
-On Tue, Dec 29, 2026 at 01:44:54PM +0700, Cong Nguyen wrote:
+On Sun, 20 Dec 2026 at 13:38 +0100, David Fisk wrote:
+> Tested-by: David Fisk <lord.xidious@gmail.com>
 
-Besides my previous replies, where is the cover letter?
-Whenever you have 2+ patches in a series, always provide a cover letter.
-Use `b4` which is handy and does create a template for you.
+Thanks for testing it!
 
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Yuxiang
