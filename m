@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571829;
-	b=2y/pX8eTVCw8KwkGibHF+K3QYvdEvCj9q4ep5xFbTY7Hy9zq+a/UIUz7SnydF1fehO90
-	 wvQt44q4GpYLPd6kod8DCvL1keVN2zXWa5GSA6cHmFXcPsFAK6SHbrKSUx23vaACg5RPS
-	 MDh9lQRGiwZT6nvBY1UrplFckTXSfyZrk5bR7chdBdjtxkrQoxzS8ykXnIFOgcPPs4/Wm
-	 nfkSnbWRqnaKJjfVDKNl9XjT9Cp5Giy0YPIzTcHyiU5ML23Zs9cHIgP049omoyQ/Nd3QW
-	 KdM8w1fwG4l7Lak2aZhilAcaxDdwnNFGaNJycKFpuU37FVsHNq+8w6V1GPOQDQTWBYA==
+	t=1798571827;
+	b=SWelfP/GNjlkni/f/cUkVV74t6K4nMMRWEH1/a1dZqLhpxId7zUbdqf1HRFoi77EsOKX
+	 5+BcZqxoGOKUCac0bwdKFNnwFpxF9pK/ysF+MtFsstfxTBOdSk/lrcT3SG0f7nOm3S+ns
+	 Jf0m0vD49jeTpALdEU28trfeXXMAQdSSohsVl71431Yf0C68pYmkJeIWiKhIGQJ51lqo1
+	 exfbP0MRjiUnQ4lNJBWUlzAMTl+yL4nRZ6L7hT5wlGK7/PXNkY4h/mr0taWOfx+JT+vs4
+	 BbNlVk2vWogH8KVSXZRtLfILn+gWRABHfOgq6RQJxd4y35K7ecmZtUOj1LsxBzaxvCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571827;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=eokkfkeozPprElkA8m6wGzJYK8l7Qa4hMf9iDPlOwQg=;
-	b=5qaC8h7goPtcZ4b+TxsQu3qJmB//dhAIyA8ed9WHcKih449ly1TO6dnBnCP/0zlj7K3k
-	 BdaqPkEE+x7i9FPVN25r1OdpgdIZOm1doKMrrzOcm4/aJdn8MfY45jZSeYUY5AO3743KI
-	 md3LtO0+9BTV+QG3cqISSUeK4BTh3TZHgVXwBNBHGfwUYKN5utMLRoQSte/SGJ/F5BC4B
-	 4CIcx1S8+gyP27Q3wwUGGx02nhhfe06JSIQZNDLOSEd/SO1kyLBkJmdt2bxVAT0TlcsmC
-	 MWNwdCvii023/gD8OAl13E+n1LbfwW9Whk3gDdSPhfHMrliTj0ac4CeNrk9Aij2isug==
+	bh=c8QQXFuJEFyTS0jfg2rMWagzqtBxvf0q+//9Nbi2ht0=;
+	b=hbyEwC2AlfPTg3+XmAwNSuwZB92FFp/lXY1pC1zdJBknfpX3BN4/J+KbCbO98tvxOgW3
+	 JUyK8x3e/+U2x4smdDFXuB5V7qUFXVKAnBxw/A8uqoXaCMQocxm3h8w2OsDKK2AJL6O9e
+	 RlI34YNF7zJi/L0UT8j0TKtgQVhrCKpgv/u38fRtwhycWV7YTzAwDc4CIc4nzqNZL9C0m
+	 WRPmWWghTpz5w+8Mc7jDmoJ2ivNvH+SlzVYoPgr635DwKUPqAlF+EWhEH+LUrnAC0fiai
+	 8dzv7h9/G8ecCjc7NuJ9S2QcY3KWuasDD37E8DPzYNeHP49GTneHIU9CF1ElzcZ79vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QdBSy2lu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lG8buNpe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C920960A5BCF;
-	Tue, 29 Dec 2026 19:17:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E563F606A6A5;
+	Tue, 29 Dec 2026 19:17:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QdBSy2lu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A7531F000E4;
-	Tue, 29 Dec 2026 19:17:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lG8buNpe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4038D1F00AE7;
+	Tue, 29 Dec 2026 19:17:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798571829;
-	bh=eokkfkeozPprElkA8m6wGzJYK8l7Qa4hMf9iDPlOwQg=;
+	s=k20260515; t=1798571826;
+	bh=c8QQXFuJEFyTS0jfg2rMWagzqtBxvf0q+//9Nbi2ht0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QdBSy2lulHxim6ANKcmvri+ZY8aAMC6W9P1A0RH3ydoqYOiqQgOX8UbfzRPMYJ9Ad
-	 hb0CYH6EdutQHtSthM25znsReAykMNyxAQqAlKrsHQn/rhI7V8e2LHb4Ar/J1AjbiS
-	 XXauhv4rWDT6G+6X5UG48ClpFYolohufDqcHIfmC5nZWKLAqjLUNNXlS9Q2FGuwplE
-	 eMf6bSdzOJlZCLhEvolFkO9YTT8ExmoeNI3VsFBUtP8pCa70xb2+6utHbi1lm6bWYL
-	 PJbMUQU7Tzn06WcuCK2YRTnvVL5/qpbqRnmiCxrmU74giTQtZuvWgg+9Gm5bTDoZ6H
-	 5Hc7hyKP89/DQ==
+	b=lG8buNperizDlf7rZJ3l9+tqBChqd94Os6jIXXBJsta2BVB9nsyDjNK69Sol92m2b
+	 NgJgjTa/OZgYcqDO+vdFN4fL1ZqO0QTA1d+ahUjhcs+8r6pk2K7OnEWIZwiXTtFTxn
+	 WtGaICiJA+MTSsqi6hpj4TnwQJYE2CXbtq9ryfGxd7IrZD3aVRz+WwdXt9766n8bjk
+	 Mmz5fdVfl5U1dsU36lKdQK6uvhJAfkt6nSz2U1rCI710DGdtvS0SBo0jqEORyYp7WA
+	 cdGH8ggQTmnTXyJzRcr/XVQo3fspnhhbxJo1ZNgliUk1a4OQwijThxdCjb691oHikn
+	 7GPC017DxlsWg==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -48,9 +48,9 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH 11/28] KVM: selftests: Test emulated instructions in svm_pmu_host_guest_test
-Date: Tue, 29 Dec 2026 19:16:27 +0000
-Message-ID: <20261229191644.694646-12-yosry@kernel.org>
+Subject: [PATCH 05/28] KVM: selftests: Introduce x86_pmu_info for vendor-specific PMU init
+Date: Tue, 29 Dec 2026 19:16:21 +0000
+Message-ID: <20261229191644.694646-6-yosry@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229191644.694646-1-yosry@kernel.org>
 References: <20261229191644.694646-1-yosry@kernel.org>
@@ -65,151 +65,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Run every step of the SVM Host-Only/Guest-Only PMU test with
-instructions that are emulated by KVM, in addition to NOPs.  Hardware
-doesn't count emulated instructions, so KVM has to count them, and has
-to check the Host-Only and Guest-Only bits against the vCPU's mode when
-doing so.
+Introduce a global struct x86_pmu_info populated from per-vendor
+amd_pmu_info and intel_pmu_info structs, and add a host-only init()
+callback for vendor-specific PMU initialization, in preparation for
+adding vendor-specific PMU details and callbacks so that tests don't
+need to check the vendor.
 
-Use CPUID, which L1 doesn't intercept, so that KVM handles it for both
-L1 and L2, and NOPs with the forced emulation prefix (if enabled) to
-exercise KVM's emulator.
+Move Intel's PMU errata initialization into intel_init_pmu() (making
+intel_get_pmu_errata() static), and rename kvm_init_pmu_errata() to
+kvm_init_pmu().
 
-Expect one more instruction for every emulated one, as AMD CPUs count
-the VMRUN that resumes the guest as a guest instruction.  Bound the
-count below expected + NR_LOOPS to tolerate wrapper instructions,
-incidental host IRQs, and sporadic overcounting on AMD Zen while still
-catching double-counted emulated instructions.
-
-Use an inline assembly loop so that the number of instructions executed
-per iteration is known without unrolling, and rename LOOP_INSNS to
-NR_LOOPS accordingly.
+No functional change intended.
 
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- .../kvm/x86/svm_pmu_host_guest_test.c         | 72 +++++++++++++++----
- 1 file changed, 59 insertions(+), 13 deletions(-)
+ tools/testing/selftests/kvm/include/x86/pmu.h   | 11 +++++++++--
+ tools/testing/selftests/kvm/lib/x86/pmu.c       | 12 +++++++++---
+ tools/testing/selftests/kvm/lib/x86/pmu_amd.c   |  2 ++
+ tools/testing/selftests/kvm/lib/x86/pmu_intel.c | 11 ++++++++++-
+ tools/testing/selftests/kvm/lib/x86/processor.c |  2 +-
+ 5 files changed, 31 insertions(+), 7 deletions(-)
 
-diff --git a/tools/testing/selftests/kvm/x86/svm_pmu_host_guest_test.c b/tools/testing/selftests/kvm/x86/svm_pmu_host_guest_test.c
-index a5fba3a1dd124..9a234a855757a 100644
---- a/tools/testing/selftests/kvm/x86/svm_pmu_host_guest_test.c
-+++ b/tools/testing/selftests/kvm/x86/svm_pmu_host_guest_test.c
-@@ -35,7 +35,30 @@
- #define PMC_HG		3  /* Both bits set */
- #define NR_PMCS		4
+diff --git a/tools/testing/selftests/kvm/include/x86/pmu.h b/tools/testing/selftests/kvm/include/x86/pmu.h
+index f1f35009a566c..dde4baca3b49b 100644
+--- a/tools/testing/selftests/kvm/include/x86/pmu.h
++++ b/tools/testing/selftests/kvm/include/x86/pmu.h
+@@ -118,10 +118,17 @@ enum pmu_errata {
+ 	BRANCHES_RETIRED_OVERCOUNT,
+ };
  
--#define LOOP_INSNS	1000
-+#define NR_LOOPS	1000
++struct x86_pmu_info {
++	/* Host-only callbacks; never call from guest. */
++	void (*init)(void);
++};
 +
-+/*
-+ * Count NOPs in hardware, CPUIDs handled directly by KVM, and forced-emulation
-+ * NOPs that exercise KVM's full instruction emulator.
-+ */
-+enum { MODE_NOP, MODE_CPUID, MODE_FEP_NOP, NR_MODES };
-+
-+static int mode;
-+static uint64_t l2_deltas[NR_PMCS];
-+
-+/* Zero EAX/ECX so CPUID runs leaf/subleaf 0; clobber E[ABCD]X for CPUID. */
-+#define RUN_INSN_LOOP(insn)						\
-+do {									\
-+	__asm__ __volatile__("mov $" __stringify(NR_LOOPS) ", %%r9d\n\t"\
-+			     "1:\n\t"					\
-+			     "xor %%eax, %%eax\n\t"			\
-+			     "xor %%ecx, %%ecx\n\t"			\
-+			     insn "\n\t"				\
-+			     "dec %%r9d\n\t"				\
-+			     "jnz 1b"					\
-+			     ::: "eax", "ebx", "ecx", "edx", "r9", "cc");\
-+} while (0)
-+#define INSNS_PER_LOOP	5 /* 2 * xor + insn + dec + jnz */
+ extern u64 pmu_errata_mask;
++extern struct x86_pmu_info pmu_info;
++extern const struct x86_pmu_info amd_pmu_info;
++extern const struct x86_pmu_info intel_pmu_info;
  
- enum sync_cmd {
- 	SYNC_SET_FILTER,
-@@ -44,10 +67,12 @@ enum sync_cmd {
+-u64 intel_get_pmu_errata(void);
+-void kvm_init_pmu_errata(void);
++void kvm_init_pmu(void);
  
- static __always_inline void run_instruction_loop(void)
+ static inline bool this_pmu_has_errata(enum pmu_errata errata)
  {
--	unsigned int i;
--
--	for (i = 0; i < LOOP_INSNS; i++)
--		__asm__ __volatile__("nop");
-+	if (mode == MODE_CPUID)
-+		RUN_INSN_LOOP("cpuid");
-+	else if (mode == MODE_FEP_NOP)
-+		RUN_INSN_LOOP(KVM_FEP "nop");
+diff --git a/tools/testing/selftests/kvm/lib/x86/pmu.c b/tools/testing/selftests/kvm/lib/x86/pmu.c
+index f2d1f9aa3c207..3cec7550978aa 100644
+--- a/tools/testing/selftests/kvm/lib/x86/pmu.c
++++ b/tools/testing/selftests/kvm/lib/x86/pmu.c
+@@ -8,9 +8,15 @@
+ #include "pmu.h"
+ 
+ u64 pmu_errata_mask;
++struct x86_pmu_info pmu_info;
+ 
+-void kvm_init_pmu_errata(void)
++void kvm_init_pmu(void)
+ {
+-	if (host_cpu_is_intel)
+-		pmu_errata_mask = intel_get_pmu_errata();
++	if (host_cpu_is_amd_compatible)
++		pmu_info = amd_pmu_info;
 +	else
-+		RUN_INSN_LOOP("nop");
- }
- 
- static __always_inline void read_counters(uint64_t *counts)
-@@ -73,29 +98,42 @@ static __always_inline void run_and_measure(uint64_t *deltas)
- 
- static void assert_pmc_counts(uint64_t *deltas, unsigned int expected_counting)
- {
-+	uint64_t expected = NR_LOOPS * INSNS_PER_LOOP;
- 	int i;
- 
-+	/*
-+	 * On AMD, each VMRUN that resumes the guest after an intercepted
-+	 * instruction also retires as a guest instruction.
-+	 */
-+	if (mode != MODE_NOP)
-+		expected += NR_LOOPS;
++		pmu_info = intel_pmu_info;
 +
-+	/*
-+	 * Bound overcounting below expected + NR_LOOPS to tolerate extra
-+	 * instructions (e.g. host IRQs) while still catching double-counted
-+	 * emulated instructions.
-+	 */
- 	for (i = 0; i < NR_PMCS; i++) {
- 		if (expected_counting & BIT(i))
--			__GUEST_ASSERT(deltas[i] >= LOOP_INSNS,
--				       "PMC %d: expected >= %u, got %lu",
--				       i, LOOP_INSNS, deltas[i]);
-+			__GUEST_ASSERT(deltas[i] >= expected &&
-+				       deltas[i] < expected + NR_LOOPS,
-+				       "mode %d, PMC %d: expected [%lu, %lu), got %lu",
-+				       mode, i, expected, expected + NR_LOOPS,
-+				       deltas[i]);
- 		else
- 			__GUEST_ASSERT(!deltas[i],
--				       "PMC %d: expected 0, got %lu",
--				       i, deltas[i]);
-+				       "mode %d, PMC %d: expected 0, got %lu",
-+				       mode, i, deltas[i]);
++	if (pmu_info.init)
++		pmu_info.init();
+ }
+diff --git a/tools/testing/selftests/kvm/lib/x86/pmu_amd.c b/tools/testing/selftests/kvm/lib/x86/pmu_amd.c
+index 35921b7b64634..55634b16876d6 100644
+--- a/tools/testing/selftests/kvm/lib/x86/pmu_amd.c
++++ b/tools/testing/selftests/kvm/lib/x86/pmu_amd.c
+@@ -16,3 +16,5 @@ const u64 amd_pmu_zen_events[] = {
+ 	AMD_ZEN_BRANCHES_MISPREDICTED,
+ };
+ kvm_static_assert(ARRAY_SIZE(amd_pmu_zen_events) == NR_AMD_ZEN_EVENTS);
++
++const struct x86_pmu_info amd_pmu_info = {};
+diff --git a/tools/testing/selftests/kvm/lib/x86/pmu_intel.c b/tools/testing/selftests/kvm/lib/x86/pmu_intel.c
+index 39884a6bc7498..42c050aeab654 100644
+--- a/tools/testing/selftests/kvm/lib/x86/pmu_intel.c
++++ b/tools/testing/selftests/kvm/lib/x86/pmu_intel.c
+@@ -40,7 +40,7 @@ kvm_static_assert(ARRAY_SIZE(intel_pmu_arch_events) == NR_INTEL_ARCH_EVENTS);
+  * be overcounted on these certain instructions, but for Clearwater Forest
+  * only "Instruction Retired" event is overcounted on these instructions.
+  */
+-u64 intel_get_pmu_errata(void)
++static u64 intel_get_pmu_errata(void)
+ {
+ 	if (!this_cpu_is_intel())
+ 		return 0;
+@@ -61,3 +61,12 @@ u64 intel_get_pmu_errata(void)
+ 		return 0;
  	}
  }
- 
--static uint64_t l2_deltas[NR_PMCS];
--
- static void l2_guest_code(void)
- {
- 	run_and_measure(l2_deltas);
- 	vmmcall();
- }
- 
--static void l1_guest_code(struct svm_test_data *svm)
-+static void __l1_guest_code(struct svm_test_data *svm)
- {
- 	struct vmcb *vmcb = svm->vmcb;
- 	uint64_t deltas[NR_PMCS];
-@@ -166,7 +204,15 @@ static void l1_guest_code(struct svm_test_data *svm)
- 	GUEST_SYNC1(SYNC_SET_SVME);
- 	run_and_measure(deltas);
- 	assert_pmc_counts(deltas, BIT(PMC_NONE) | BIT(PMC_H) | BIT(PMC_HG));
-+}
- 
-+static void l1_guest_code(struct svm_test_data *svm)
++
++static void intel_init_pmu(void)
 +{
-+	for (mode = MODE_NOP; mode < NR_MODES; mode++) {
-+		if (mode == MODE_FEP_NOP && !is_forced_emulation_enabled)
-+			continue;
-+		__l1_guest_code(svm);
-+	}
- 	GUEST_DONE();
++	pmu_errata_mask = intel_get_pmu_errata();
++}
++
++const struct x86_pmu_info intel_pmu_info = {
++	.init = intel_init_pmu,
++};
+diff --git a/tools/testing/selftests/kvm/lib/x86/processor.c b/tools/testing/selftests/kvm/lib/x86/processor.c
+index ee8a1715d8447..1b6053dcbc04b 100644
+--- a/tools/testing/selftests/kvm/lib/x86/processor.c
++++ b/tools/testing/selftests/kvm/lib/x86/processor.c
+@@ -1484,7 +1484,7 @@ void kvm_selftest_arch_init(void)
+ 	host_cpu_is_intel_compatible = host_cpu_is_intel || host_cpu_is_zhaoxin;
+ 	is_forced_emulation_enabled = kvm_is_forced_emulation_enabled();
+ 
+-	kvm_init_pmu_errata();
++	kvm_init_pmu();
  }
  
+ bool sys_clocksource_is_based_on_tsc(void)
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
