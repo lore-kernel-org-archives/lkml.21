@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798533712;
-	b=Rtkw1tiH31yZKw33Xn72lB7pCRqftj5Ia9gG4eaMIQEGnyBDD9m9PcM61mDYsaYQ9CV7
-	 TISQ7RtDZ7tRakbD4sQSmp5dO3sD2XDINoNWpaZFp14dkUtVne2DppQ44oN26YaVR4h70
-	 3Cc++0s7MHqBDatTfwrQNjzpL7SUDsyK5SvSxhIpd3lO7Tpha1RjwbxZeM3DmZdAv01LR
-	 qK0iMUWyqYT/kp3LJedviEqy0Q8S91IROWE5EhHvp+zM/R4HdyC0hTBqr7y4HKmR5yr9T
-	 2MXBy59GccbD8X7VAZhpgVQkGZpKJDKUg9O+2ewSfaitHuD5cbDIE93CK619wI45sYg==
+	t=1798533746;
+	b=ShT3bbBxx9x/tuFnZ6u6orE6hFZp0FzXuZzkowkTpNHcPHTqagBIisPeOmXrn/ZF+vtn
+	 jZAPh/jIPY0K1oZoKekRRkNzVn7ZaNf25R2AVavZtV2zQoqmlFaLr6KSryEL+dz8MDuQW
+	 IFApfHxb6sebAy7iPK+C4Z++xDeARPGBUPYI+z66BDBkv/wzqZnyl5M+ynnT3t8N+goES
+	 MuTy9/PCJzZu3kXGvzz7I5hHC0KSFfptjX9XMuMVRMvz9Oc95U6oVgKpq4K9GWQNmCl6r
+	 OwpMhrDFmlrc9zUEtTA00NfVLiOTOd/cwfuj35tG+yDuM5RU/IskcrXK8t+Qpk6zXTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533712;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oY/Qc55ODFs3WldkYeqfO8yhMMtw9bpiBqazCGWZzms=;
-	b=YbaY6seTg3vv2enRowVm3sJhfH57QE31VVSRR0Adjwpn94lCWQ+I6vKPYSr13SjCO+2z
-	 JdY2CpHD7y4iw4KDuWcPMLG5vgXpM1vku9iw33KIgfnFKn2zKCCylXktQkV64JpVYFS6w
-	 hbx99vCaC1SZSPVT//EPI1QQY2ygzEzaMZ4exXhHNX5bgdWz8cGznr7wSLe4mfPCi/LWb
-	 aD4qBFSQyAAgJPxgtx5bpRFWk5vtt6QvQhBQbExaKfqXTcgGS6cs0g3VwkmJsg15tBjR/
-	 b3vwnIkbhwaoO7C1k69VZ1GEda70343snUBOID4zf8Gyur/oB5+0anQaoXvSr0ZbEuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798533746;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=eZmfTsPmeTLz5rJjKcx6CFW9LQB/2hAqhXA0nQuzLgQ=;
+	b=PXj74S6TN1ciCMIreodbStpmjLRWGbjO0lQ5Qp3puRrSLiUGKDnGV+Jqvr0lR2YfAhF3
+	 JmS2SfbZEH6oF0rn+96KNWgQdCKQUW7w9T12jgVU+FykYOUBxfeiWUyfDWPLL4QyXSqig
+	 N7I82ByHriEM6EAuqEGIK8ZwXOXhM56PFjCEZoyCQ9IwnAUz3LqlcDULMXX9sp133rc8t
+	 dDhzR0uhQiL3QH9sb/S1ABLbRmc8jqmQHKfC7LgqfyuiMWPaiCoQqtNxySvSOXhMzl4Qa
+	 w4ooB6RzjkyI/QUpk2nJk3egpYFJzcYqeRzLXCr09MwLwxomw7dGdiBS/U2F4fag4eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecv7YYPh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HEDSAaJZ;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E55E8606A31F;
-	Tue, 29 Dec 2026 08:41:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F357B606A683
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:42:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F357B606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ecv7YYPh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92AE11F000D9;
-	Tue, 29 Dec 2026 08:41:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798533711;
-	bh=oY/Qc55ODFs3WldkYeqfO8yhMMtw9bpiBqazCGWZzms=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ecv7YYPh0KHCNXXspqHiOhR20G6QJoXqUuwI2FgxBaLHVlnm/TK+oUsC5JHeaEMYH
-	 mJ2AztrcV/5kWkLyExXvOEkGqAcS/+Hnz3xUHuUFbLM/ZRMA6LJJdgss2KPlhNrAlM
-	 HFRAhugA+Z58/bO1T6YU6+fc8kZMDkkpU7CSxxHa8y57fAwzYtkchtRE4FdE3j9cch
-	 OTm+kxsarsVF6IVF2UUxb5z8M0vQU5qTHaRWuxXfvMKtNWM4DFyl+mn0F5KxhRmZJA
-	 3UTGLpzf4Wj/L2voAysVtPddHD/Tjta0EFrbuTSEjrbJUHxCy73Pzkqv/RQpez2YcD
-	 PLHNzvBp/y4EA==
-Date: Tue, 29 Dec 2026 09:41:47 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: SignKirigami <prcups@krgm.moe>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Taniya Das <taniya.das@oss.qualcomm.com>, Dra <oss@bydra.dev>, 
-	linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/4] Add Qualcomm Netrani clock support
-Message-ID: <20261229-married-chihuahua-of-intensity-b0e00b@quoll>
-References: <20261228-netrani-clock-v1-0-72194960bb04@krgm.moe>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HEDSAaJZ
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f16f23042fso692152f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 00:42:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798533744; x=1799138544; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eZmfTsPmeTLz5rJjKcx6CFW9LQB/2hAqhXA0nQuzLgQ=;
+        b=HEDSAaJZBhEY0/AlS3WO9oTwQbg98DKJtZfCUhoHaieAFnWUSz+dd4vv1Q6BKYqWMB
+         3otzWEM8XO6YXWQj0/dg45RSIj/QWpYqWEaUFT9Buiq+4rv3T7PcETK8Xyi+GP7m9BuE
+         nN/4p2OJyEN91d7ZOZlDI4znRuN5uineWa/7pNxA0HdewluhV/3TCMbANmpmctpoHlTl
+         kToOwTo9ioG6KO5aPfo2hs8c5GQOIiUbjn2YdEAXvMJg3H/L1mRguEe0ajxj5Q3o8qLy
+         wc+pWGdg6lpxY+Jj1NI2tyNXKijIVtZ9gDtFdqpyl22MiyzgL8hKLyCBWHz8UKUDKs6B
+         w/0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798533744; x=1799138544;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eZmfTsPmeTLz5rJjKcx6CFW9LQB/2hAqhXA0nQuzLgQ=;
+        b=NfZZmfeYB8B/LoKcGfa6Dv8uKikM34KuB4BdBwICc9BS6APKSU+YL9DgYpzjKu/IjV
+         Daa5oZBNU3X6Rs9U9kAyjeUaHWdKYqtjO+QDFR77NMuTdEQKR9oJkVXtSCvsR1mQM2o8
+         fMlaBzlwDppvPW4RbNYKOeOLUCTGMcOzoKynDpBKnps6afda65H2onUAR3vwbuJK+H8V
+         eXZBenuA4xv1YsxTw1r+WrvscrK+1YdynC2rwcBDozU+BTO38Umzt9nPST5ZkEkyZuq5
+         s3ZYjmX4d3UxLAWBaVcMatgGNxmvt1d2gjy2Qm0Cp+COVAROfSdRB4PmRlYWaJLpZFT7
+         Xq4g==
+X-Forwarded-Encrypted: i=1; AL+hErFVMBVaY18wFqbt1Ey4cyrL7A17i8VrR6PGOSCpHpDKkBUU7vY6BuYPMPQ6SfieVsaEDKiGHXzfnnNODts=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3nEw1oyVtpwb3barANAh3sUVE1TmQuQOtgj1/Il9Ay7cq4iMR
+	1HhsvFgWfZUD8gfWYlnM6eVYchnj+CJkz6jCyn8QhEmZC6yE6H2IWbVj1TzkfGX4oPQr77b3Xyw
+	AM4C5ifQ=
+X-Gm-Gg: AZFdTZfPgHNtYWdJ0ZNETZYz+uZmP9xo2fBZIf1AVWu2nYffZcZgaRB9T5oNlMvM+Ze
+	5kq0UI1+QZ3sUNZ4LW7tztqV6Qk5GraUDxOokao1Qg/ttxH3njQSYG797NgrQ+wCoY7V3/BANtJ
+	GtFjlJMd4Vdl1KRUKMo4hyVtunzWrgcvDai0mzOdRgh+IlTH8p56xPg9XN/aoHWGV3eTM4aDRyO
+	Ne+GI+DmnvFRWDJkTCbzsN9M8ZSzzpTsoz/XWCiJDsuZfa5mvjAgYL6mbOSZvWe2Sltsyygnz4V
+	+B/2c68MdUJomnZdJ/VViRn0SAfiPRedJn3ivXMR/ALBIJa0hkftzR4Ekq22YKm68YfeZ0YI/AP
+	0D9S2V71UCBJ/x4O2uGqhEg53vfq6YfBK7RIoIp4POffYMkdNEAmIV3IoxnIv4iIJdhSUrqO6kE
+	OtW0RGg7Veg14p5e1VjKvVUMnsB4rez7peSdYL72hRxzTlkqwasAoiEb7bY+8xLs5fRGdcx3+4/
+	byDEvTYFijUTmmDVPQOIgZy3pOMW9ITloSAMY8twKG2LQFGoR6Fb0bI5wpwaLFHjIOMRBrAJoJi
+	ra83fGHf2/gZLiyEMRqDMr5n6rDlBw0r0y3VE4TH9Ndrt2qlgzGaLsC8GsqOls1OaytmPA==
+X-Received: by 2002:a05:6000:26c6:b0:4f1:5b2b:5a33 with SMTP id ffacd0b85a97d-4f15b2b5e73mr17879798f8f.6.1798533744426;
+        Tue, 29 Dec 2026 00:42:24 -0800 (PST)
+Received: from localhost.localdomain ([2a01:e0a:1264:e140:4d18:9bd3:e16:ab6f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e47cc58sm39350605f8f.36.2026.12.29.00.42.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 00:42:24 -0800 (PST)
+From: Jean-Michel Hautbois <jmhautbois@baylibre.com>
+To: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Iuliana Prodan <iuliana.prodan@nxp.com>,
+	Chenghai Huang <huangchenghai2@huawei.com>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jean-Michel Hautbois <jmhautbois@baylibre.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] crypto: omap-sham - resume the device before preparing the request
+Date: Tue, 29 Dec 2026 09:42:24 +0100
+Message-ID: <20261229084222.252318-6-jmhautbois@baylibre.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261229084222.252318-5-jmhautbois@baylibre.com>
+References: <20261229084222.252318-5-jmhautbois@baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,44 +103,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261228-netrani-clock-v1-0-72194960bb04@krgm.moe>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 28, 2026 at 01:44:54PM +0800, SignKirigami wrote:
-> Netrani (SM7435) needs RPMh clocks before its GCC and peripherals can
-> be brought up. This series adds the Netrani RPMh binding and resource
-> table, the GCC binding and the GCC driver.
-> 
-> The RPMh resource table follows the Motorola Parrot downstream mapping,
-> and tested on Motorola portov.
-> 
-> Signed-off-by: SignKirigami <prcups@krgm.moe>
-> ---
-> SignKirigami (4):
->       dt-bindings: clock: Add Qualcomm Netrani GCC
->       clk: qcom: Add the Netrani global clock controller
->       dt-bindings: clock: Add Netrani RPMh clocks
->       clk: qcom: rpmh: Add Netrani clock resources
-> 
->  .../bindings/clock/qcom,netrani-gcc.yaml           |   85 +
->  .../devicetree/bindings/clock/qcom,rpmhcc.yaml     |    1 +
->  drivers/clk/qcom/Kconfig                           |   11 +
->  drivers/clk/qcom/Makefile                          |    1 +
->  drivers/clk/qcom/clk-rpmh.c                        |   22 +
->  drivers/clk/qcom/gcc-netrani.c                     | 2785 ++++++++++++++++++++
->  include/dt-bindings/clock/qcom,netrani-gcc.h       |  185 ++
->  7 files changed, 3090 insertions(+)
-> ---
-> base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
-> change-id: 20261222-netrani-clock-45f5351c3f31
+If the runtime resume fails, the request never goes through
+omap_sham_finish_req(): what omap_sham_prepare_request() allocated is
+leaked, and the flags left in dd->flags can make a later request free
+memory it does not own.
 
-Do you read emails sent to you?
+Resume the device first, so that nothing is allocated if it fails.
 
-https://lore.kernel.org/all/982cbcc4-f71f-4d0e-a77c-e9d741ae60d0@kernel.org/
+crypto_engine stops after such a failure today, which hides the bug.
+Reproduced on a BeagleBoard-X15 with crypto_engine fixed.
 
-NAK
+Fixes: 133c3d434d91 ("crypto: omap-sham - convert to use crypto engine")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jean-Michel Hautbois <jmhautbois@baylibre.com>
+---
+ drivers/crypto/omap-sham.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Best regards,
-Krzysztof
+diff --git a/drivers/crypto/omap-sham.c b/drivers/crypto/omap-sham.c
+index ef9fd1fcef22..235ad40aaac8 100644
+--- a/drivers/crypto/omap-sham.c
++++ b/drivers/crypto/omap-sham.c
+@@ -1066,16 +1066,18 @@ static int omap_sham_hash_one_req(struct crypto_engine *engine, void *areq)
+ 	dev_dbg(dd->dev, "hash-one: op: %u, total: %u, digcnt: %zd, final: %d",
+ 		ctx->op, ctx->total, ctx->digcnt, final);
+ 
+-	err = omap_sham_prepare_request(engine, areq);
+-	if (err)
+-		return err;
+-
+ 	err = pm_runtime_resume_and_get(dd->dev);
+ 	if (err < 0) {
+ 		dev_err(dd->dev, "failed to get sync: %d\n", err);
+ 		return err;
+ 	}
+ 
++	err = omap_sham_prepare_request(engine, areq);
++	if (err) {
++		pm_runtime_put_autosuspend(dd->dev);
++		return err;
++	}
++
+ 	dd->err = 0;
+ 	dd->req = req;
+ 
+-- 
+2.47.3
 
