@@ -1,82 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549071;
-	b=bo/zPgqCfTBZFbTtQxgkqpnS1Y4dA8OXBZ54qC9e+B9N3yexO0ob9ewWJyVxasfukgJU
-	 ptRbaPUYZUEfr/g+A+Irz6B0zqPKz5PIg7GizI8/5JqurJi74ODuyDjtrsGlA6/EWJen+
-	 5qIeMJcDKDCStxwAnDjBSS4BGdWV6QyKoOuaTlleUUOSRUxU9/STYIC/GSeqyrrK0RSpT
-	 xF+GlGxjVgrsN6ormjl4alJmX67+TXltbd/cuiSLZ0cWFgZxS+WvIeGZVl1fzz6SBt60A
-	 1hwFdmk3+lbIPyMBHaFuR6ljWhBlXI9KZAphMxVoaYTAPRt1Ee966FfmRR3CseCv9oA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549071;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VjEK3G8cYng4YxghGCmB4EHEgR955Cb5gelFuQvO0cs=;
-	b=At2UAONQvu4titwL+bLZHVT76vMZGRSx4mYkWB/3CcKoQFHwZZJucHyxFG8Y1G5N/uzT
-	 U7e6jFGcoRcvWELTNRw5JLmnWCGX+QPg4f4GwfBT4Fi50DrCIKsfF1BKuJQ9MVZVfrIfN
-	 6LUGkVfIZepHExf7TlvHPMcefBKSCBeLKyZeEOrYz+bXJxXSw5EyakXK0gsSsangVLVZg
-	 seNhFqXarSKPScB0VL5MhT7NL0UDacK/Wy/zq/k15HL0sVhIxix3rik3zHI6wu298qSbV
-	 QNgnJm352OO8qeNFSDlTJ4X6kwpD/JMJsocfbi7DNTtzeKG7ocL+CJfhNeeMeIDc25Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pAQqym1W;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.117
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798549256;
+	b=AVkSwwoyxCJi0Jh0JBNp5q8jKYgnqeRG1emx2uU8WnwSvKJEHtBgw/LSrn0ak3dwAFw1
+	 Utr0N3km9diPMifzThZnkI9pdQrEC0TsdIMbmkHGwVaF6tdRZswmUnU+WLgozRbcwVB2P
+	 z6pXfT7QfCc6OGwz+Shx8jxdI+rUCfD1PMlYiTKc5ksfhIccmc+Jwe+nE47TIRZN7Do9t
+	 z3NJDr5dsVSAerp6VkLwz3AebnKsw1gfN8VcinW+mZe2jd1dGHGdXKlS6DihcwvN3TRer
+	 hj+R8Q7hp+lVSbAXmVCvi4AeJ9HlFm83YBEZiRJtlGDXWVkZvrIe34TSMj3QTy2PBiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549256;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cWZb5o+XONigzOSRULkgC40+KC/edjO742P77b10NQA=;
+	b=EdeOI9G2C9eLtNyn1HDpx3+pFh3wTsj0gpT9K6Ta0K+DUGgAL1243XJ45DtdU1udDGcn
+	 4epg7o54wChZ52ByIS45UAf5oKjnUlYWQh5tD/EWNP2QsFTC69I9og4EQruSkKsMIaYsA
+	 R4nWgNCPJprzYXVYqUj/T7FnpLacHDZfCUAQLnsIoYlOboP3FFy1eybIf5pM3ACwkCB3A
+	 yjw3FdokWYhxA5WT3R421UZINjQ1ZFrnw+g5f8kvTRfWxIr+cQHgEDQnQRcSO54Lu9/6+
+	 90qCZBxCEnuOPOhwhJEZUQLiALTHEHcMNeLfDJ+osaWr24QeLdIRT8Q/UhcXo/M5zjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b="uc+/RPZ7";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.117
+Received: from CWXP265CU009.outbound.protection.outlook.com (mail-ukwestazon11021117.outbound.protection.outlook.com [52.101.100.117])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E755D606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:57:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E755D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC203606A31F;
+	Tue, 29 Dec 2026 13:00:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC203606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=pAQqym1W
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTC0NKL2028926;
-	Tue, 29 Dec 2026 12:57:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=VjEK3G
-	8cYng4YxghGCmB4EHEgR955Cb5gelFuQvO0cs=; b=pAQqym1WFurN3eGDAvffGU
-	f6eD2nbuIIjywD9quzpg2sjetIIcUFDrVrGREiIJUgLA/404lcogsQXyEBHj6Rh+
-	BXF/x2CXBAYxO/QMu2KOn3dxC0i9uYbNdvmRBq4Io6zFKvauPw1RYNulEXpotoDO
-	GHEXSQ8/kWBnBLrcDgx8jiRCEvxfejDD4bB6EcrTxE4kC0JW1yATeWTOsT/TFpGV
-	eFHfM6UWp1bNX0k0qfvtiqLZFYY576ES2fUbcHZroj3GzIStRZlLAK9R2zY8wxdB
-	nSPW98X34YSDm2A8BU3H3brdnkrXN+OQ0uytN2qKssmIinTfr1BCOcbrWz+IMtng
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt58r28v8-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 29 Dec 2026 12:57:17 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTBbMro2159036;
-	Tue, 29 Dec 2026 12:57:16 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jtr9w83vj-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 29 Dec 2026 12:57:16 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BTCvFcJ19268220
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 29 Dec 2026 12:57:15 GMT
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C257258056;
-	Tue, 29 Dec 2026 12:57:14 +0000 (GMT)
-Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4CC6858065;
-	Tue, 29 Dec 2026 12:57:07 +0000 (GMT)
-Received: from [9.123.5.193] (unknown [9.123.5.193])
-	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 29 Dec 2026 12:57:06 +0000 (GMT)
-Message-ID: <50f00140-7dfe-4b85-864b-b834c103b2dd@linux.ibm.com>
-Date: Tue, 29 Dec 2026 18:27:05 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=uc+/RPZ7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=D1qx84wqcm1h4Eok6iaTPZVKYJ5j3eQa84jvuBjS8bVcKPu9C+NDw/wAkkZq5Bw63OM4eB/BpUV1chA4nJRFprraz7rBCKjGRBEGHqCGhoWisIab5DBjc7yTA9bGX+Q0KZX1R1F1ov/BD8hUWWW3b/TXeFR7Nnd2/oNPShaTZH9icfVD1HH1F7xSVYmNgTp2qsVFDOvzhqzoMh84npcxFO7uR3+m1tSCeSLflC03rFJk8bZe62kE3jP/MN+4iUrxMIV9xqwrUK7ep8t72W7rx12lg555RgWBLNZxJtXWclNE2yHTuTjhbLbfzkpoIhu/Yz0f/I2DZzp4Qp+VroWlAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cWZb5o+XONigzOSRULkgC40+KC/edjO742P77b10NQA=;
+ b=QF1G2ato6BxZBkZF0mYb8nUqPcAz1vVxNLDcLyiKSZZ4UYCeulsk1rUdh/4Uecwvc6bg+8AyN0+dMckcs1vaHoBtf9MXfKGdj1lJo+aGdIpobJdvSvhNyP2Zr1kJKCnHFrVErq/pYNWlSGOij/D9jBz/OHwVPmRrYYQXFCzKWCitK7JJwBLI7YRr+0zAgg4jvpeMjdjV8OSWsF7Jr2sWkPwE0KmbER/4T9BrIg3tcmf+XwuB4jQGVfE3yprvasW3nTbgKffmotyg1t/MzYg9bRIyyGXjveLHj3WgEeDUaKURQBPNclM+YTIAV+EuEXl50/8509gK9FUy0rVJ+5ElKg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cWZb5o+XONigzOSRULkgC40+KC/edjO742P77b10NQA=;
+ b=uc+/RPZ7jLhtt4xMEhBYjyCQwatY8AvDkZ3NGoy5Lnk17UPM4VsQvBTvOPdcZDk/7cyF16DW1ZXQA5x+gVTX+SeP3Dc+T82HUKcMHDR6EbjbaRVozVUQW69Q9WOYj37FHjmS4bv642/medRiB2BsMgvpNyvqgnw2eT8YfnpZ4ew=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:1dd::12)
+ by LODP265MB829243.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:4d1::24) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Tue, 29 Dec
+ 2026 13:00:52 +0000
+Received: from LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::2c75:3e95:64e4:65fa]) by LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::2c75:3e95:64e4:65fa%4]) with mapi id 15.21.0779.004; Tue, 29 Dec 2026
+ 13:00:52 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 29 Dec 2026 13:00:51 +0000
+Message-Id: <DNX8HZY2K4LA.1ZJXEISAFX92Y@garyguo.net>
+Cc: <rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Alan Stern"
+ <stern@rowland.harvard.edu>, "Andrea Parri" <parri.andrea@gmail.com>, "Will
+ Deacon" <will@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Boqun
+ Feng" <boqun@kernel.org>, "Nicholas Piggin" <npiggin@gmail.com>, "David
+ Howells" <dhowells@redhat.com>, "Jade Alglave" <j.alglave@ucl.ac.uk>, "Luc
+ Maranget" <luc.maranget@inria.fr>, <lkmm@lists.linux.dev>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, "Mark Rutland" <mark.rutland@arm.com>,
+ <linux-arm-kernel@lists.infradead.org>, "James E.J. Bottomley"
+ <James.Bottomley@HansenPartnership.com>, "Helge Deller" <deller@gmx.de>,
+ <linux-parisc@vger.kernel.org>, "Arnd Bergmann" <arnd@arndb.de>,
+ <linux-arch@vger.kernel.org>, <linux-doc@vger.kernel.org>, "Akira Yokosawa"
+ <akiyks@gmail.com>, "Daniel Lustig" <dlustig@nvidia.com>, "Joel Fernandes"
+ <joelagnelf@nvidia.com>
+Subject: Re: [RFC PATCH 1/4] locking/barriers: Introduce
+ smp_wmb__before_release()
+From: "Gary Guo" <gary@garyguo.net>
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "Paul E. McKenney"
+ <paulmck@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
+ <09e0c91e1698a864e9bd9dea5aef5439d0677077.1798403086.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <09e0c91e1698a864e9bd9dea5aef5439d0677077.1798403086.git.mathieu.desnoyers@efficios.com>
+X-ClientProxiedBy: LO4P123CA0265.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:194::18) To LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:1dd::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,368 +111,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/9] cacheinfo, powerpc, sched: Move powerpc to generic
- cacheinfo
-To: Shrikanth Hegde <sshegde@linux.ibm.com>, maddy@linux.ibm.com,
-        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-        gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
-        johan@kernel.org, driver-core@lists.linux.dev, mingo@kernel.org,
-        peterz@infradead.org, tglx@kernel.org, sudeep.holla@kernel.org
-Cc: christophe.leroy@csgroup.eu, kprateek.nayak@amd.com, srikar@linux.ibm.com,
-        tim.c.chen@linux.intel.com, yu.c.chen@intel.com, ritesh.list@gmail.com,
-        jhladky@redhat.com, blum@kernel.org, mattst88@gmail.com,
-        venkat88@linux.ibm.com
-References: <20261214104354.200832-1-sshegde@linux.ibm.com>
-Content-Language: en-US
-From: samir <samir@linux.ibm.com>
-In-Reply-To: <20261214104354.200832-1-sshegde@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfXyRbftn2J5D1c
- GHtqC/CH8fRy5ejnvcaMkjE97gIGiVcwEo0IBenM3TnwasEn1GQXsTWX+I389WoL6R198lFPm3e
- cQKcNw4i4SKJueAPJ9rU9cZdVsDVlNm7MxsYpQq9Y9DbDxFuPoKjRWrJ1IaW2fQRR82EhyMKOz1
- 7U5ORmdFHr1l1wiWvl+XYlkXPI3AGDkVVm9LL3H3Z5dcQSZEh5b3e1EBXuGGYjF+O5+SDRpbzFz
- TN8CltZ0e1JttIPEUqBys1uJ6p5O/0zDg9nSY26TfMHejZCkFbSv9921VkxPIKDqtwMpHMZad9h
- YxPZBH1E+JbrRveE9WhoNJGrnTSKPX+UtGMbhPUJxumzt6kHCuGlRF3wGeXcMRb3V2LvEmnG93G
- fa8nd+5uNdK0sQ8UQpCdxgx9v3e9wf2eQj9yp03NwP2LwlJMxwM+moTlz3TqqVyDqRD8m+hS++l
- rXXSsU1NPrtxKxKE5XQ==
-X-Authority-Analysis: v=2.4 cv=IuSL47/g c=1 sm=1 tr=0 ts=6b33ae2e cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=7CQSdrXTAAAA:8 a=blLKvtneA-jVHx73EqQA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=a-qgeE7W1pNrGK8U0ZQC:22
-X-Proofpoint-GUID: OVrxKIr5HyCRdPlr3hmv9Uh5UEzto-ZF
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA0OSBTYWx0ZWRfX4CHj+BQUDJ1q
- 99evABbTUFn3OqPyrBY3TNxAhpKBGmPcMS2TYVCTu6pkDZHw4ziEEGfKHXFu1hRjrMMFQYWYj3D
- rJjTAXDdJqTuMKUSpCQuiRvxYzRBJIg=
-X-Proofpoint-ORIG-GUID: sE2CwQNMNWda9WLs7lxZEoH-bLWKpNfy
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 adultscore=0 lowpriorityscore=0 suspectscore=0 phishscore=0
- spamscore=0 impostorscore=0 bulkscore=0 malwarescore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290049
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LO0P265MB4041:EE_|LODP265MB829243:EE_
+X-MS-Office365-Filtering-Correlation-Id: c0926342-b610-402d-af42-08df65abc4cd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|10070799003|1800799024|261223233116899003|4143699003|56012099006|6133799003|3023799007|22082099003|18002099003|261022075727099003|261026121527099003|261026140227099003|261022105027099003|261102123227099003|261009223027099003|261009221227099003|261021121427099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	UpkXAiEAXb1NLkAU10MsjziS879fC4xWMUEzVWUHLygzqqPj9lR1Ic+/WXvF/+wEtvwNSWWxlxXnW/Xy6P35bI9QCpg/NXNFNA2qsQBzPzxcjxgPhN0HeK2X+Qi6JbsQHCxA0F7/gsq1fCd/AimoNxLCe0mpFcyH683J544Bt8K1Je3jMw0funXpiVvur7cMgyS88O5gBpIqwmtACtalZ4sdhC8B2BsWPI9OWs9UHJAWt4EzgTqW917LeECWSFag8ifNfF+sSTzcyhWgBECDEsan0jW7TUkkJY3AC8guCx0COCu2VP7UT19/4wAeTnozMM2mVSIZQJpvxp15I9F5LDzc8iAyW/M8o/RqZ6oPeZCGstbphUUWnDn0Jy+n9Dlkj/UY+7NfD6eEJ4sXxg2ZSjl+9bux6+/LW9fdpRF2mVEDCvO7K91ud7ASPlTlGqYjqQKn6ycgJvGI0nbvCV3dwWuvO4c72wWZdGzWQax/RRLATP4xF50xVWMxiDb/c4W3ekH1hbDYdR7TVGrIY0tA1AQn8Kctf5TcwJYGeEylpy0guHxtRRnkKdeeqBx6pQZqToDpVbVK9TqX5l99TGubcmPuC0TM0iXyd7yint9nQCg=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(10070799003)(1800799024)(261223233116899003)(4143699003)(56012099006)(6133799003)(3023799007)(22082099003)(18002099003)(261022075727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261102123227099003)(261009223027099003)(261009221227099003)(261021121427099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?aGF6N05udnFoT1NEalEwN3FkbXhwT1dzL0dvSWtqcHk5VXg4NGxtZGkydE1O?=
+ =?utf-8?B?dW0yUkhFQUppWS9aZEh5cUxPOTJGZ3RFTWRjTVIxd0V3dEFDQ1UwN1NTbzFT?=
+ =?utf-8?B?RHZJMmN5SnpiVi9NckFmMm1SSC9BUXZiait5djI5SnpmSkMwblhKMElOL3Mx?=
+ =?utf-8?B?My9vY25wcTJ3dVVZeEQvMWtxcnVRRXpkTlIzTk95YVZqVW1ZSVdrV01BemlG?=
+ =?utf-8?B?TkgzMmtxYjR5SldyU3pqQWpzOXdxa0ZyS0wrRmhaclVGdVZJTDZycXFqaEY3?=
+ =?utf-8?B?ZldiWmNlRFJhdTBxMjlicXI5SEErU0IyN1piR1dqN2tEYjRuaTZxTG9YQkNG?=
+ =?utf-8?B?NmJIcVhZWS9KaDMvMVV4WUlmTThwL1ZuUFp4Si9QNFk5amlwUWUvZ0h3N2di?=
+ =?utf-8?B?dE9iZ3BwVUZFMjl3dGY4eVBkbFFOQm5PWnRSOEJhN0dVTVQ1aWY0bUhQZlh5?=
+ =?utf-8?B?SllJK3ZsSUVNQ2d2bHpYQi9KdmcyZzlla00yNnpkOWd1ZGJVUFZUSURielVV?=
+ =?utf-8?B?Rm9wZlFoZTVZUDJJNjJwVU9kYW1YbDNUdDVidWFFSnBPbTlDUzdZUjk3Wks4?=
+ =?utf-8?B?aWhRdjBVbWxsbHcrKzArWGpFbXhPc2ZnaExtUW9zRUk3bW1ERzk1WGQ4ekVl?=
+ =?utf-8?B?bDBIaUhoZ20xT3p3elNNVTB6dWZ2S09yZWZOSmw4TWlKcnJwU2h3ZWwxMzUy?=
+ =?utf-8?B?ZmJlNTQxaGdWQ2lNY09uL2dYdmZBMmRIcDE4eTlmN0FUZ1JoU0w5eDVIZHJm?=
+ =?utf-8?B?Z1F6SklESzFYc01SSUd2N0RVL0ZEQ2tCTlVGL3Bta1BBL2liY0FsZXhtTkF0?=
+ =?utf-8?B?TktMUmVYVlpCLzZQK1dSTFJtSWtoV1Izc2dRbU9tSlMwM1JwakpKdWtDYkxq?=
+ =?utf-8?B?c3h3ak0rS1JEQ1dOaTZoWlQxelJHTHlWbjh0V2ljVUp3M3BMVC95bWxGMFpw?=
+ =?utf-8?B?bnlNRzNtaEw0R2M2WCsrYTYxaXdqZGxZaEk2bEZLUHJua0VnZHUyS1pEQjM2?=
+ =?utf-8?B?UEtpcXM2aGZGMko4VFg2aDhoSnhmdmU5UkM3M0Vhai9oVjRySVZya28yT0Ri?=
+ =?utf-8?B?QjlqbXg1UDRLazQzMVNnMVVkaExDdi82TDVNOFE4OWZsOHlESHg3K21HY3N1?=
+ =?utf-8?B?MDZxVmJDUmpyUEhLOXFIazBFMTlaVlJuNlh5d1hrME1zQlJHREpEUE5hQnBM?=
+ =?utf-8?B?R0pHdDRxbDZxVTRkWHFYZnVqcVVzS282STFaSlBtNHFGQ1RBQytjLzN6dVVy?=
+ =?utf-8?B?OGdaM2xTRlNqUS9UU0YrdXdZSjVDSzUyQ3RGRlVpVE5sMys4NEMrSldvWHpU?=
+ =?utf-8?B?RHdmeWNoRlArYTdiTWgrcUhyakk3dTE2dnR6S0ltNTBBb1V5Z05naGNRZEZi?=
+ =?utf-8?B?UkhVdWI5RllQeTIzTzdjYithOGJ4NkFTVXNxUHBzWnZEbk0wWUhmVjZjSk92?=
+ =?utf-8?B?dlBoQXhTTnZKbG9IakdjckpxV25XZDlkcEpoaWtLSnNMNEVLNE1WeGQzblFl?=
+ =?utf-8?B?TTZ0UHg2MzlxNitFcnl0VDdlcGZtazlxOHhDUkxESFBXZXRYZW5Jb1ZCSVVq?=
+ =?utf-8?B?KzVoOENnUlRDUzd4eVFlNUxkTGpSdk9VN2RZNDVEd2F4RlYyV1BacEZSY3dl?=
+ =?utf-8?B?dnFGN0VKQjF3K1R6YVFlNVZldUpRWjlvNXV0WTg3YUl2cFFVQ3JoWUdlSFJD?=
+ =?utf-8?B?eGpvM0IvMlhnZDF2clVEdmQ3d3Rlb3Y4dEp0c1RFRVVEdVNGaWpNMSs3MnFm?=
+ =?utf-8?B?ZC9JWldyYlRPejhyR1UzYXdlaHRCZ3NNSXllamxLMW9ZTzdvQTNRZkRGbXVo?=
+ =?utf-8?B?YUdvb2daSmVySkdRZ3VyVEh0ekRtdE9QWDlVYWpScjJGQ1RRVEtKQTVGUlpE?=
+ =?utf-8?B?blplM0lMSzVSMU5mWXBjK080TXdBR1dEa3JlRGpiQ1VpTUVWL1dUZ1dyWGhm?=
+ =?utf-8?B?R1RjSkkwNDhpVnJnemoxS0krYVpUNldOUFRqZG9BQ29uN1JTdStqRll3VW5n?=
+ =?utf-8?B?TFlYbUJsdlExZ3RoZjFaeHVidHVGS0U5NWRLNi9sQXM5N1BSMUlCRTZzQy9E?=
+ =?utf-8?B?bHJpbUFTMHgrNW1DM3kzU3l2VzdOTjl1U1psUEFXaGd3TmZvbmd6eGNMdFJ1?=
+ =?utf-8?B?VUdXYTJ0M1FFanloRGRJcWdXcy9NWDR1dWo0VHRKV3hPbmRXMy85VC85dFc5?=
+ =?utf-8?B?cUhLQmErd1JXWFYrU2xCVlhvU2hFSndkaElzUUtWVTByR05EdjdoL09pTE9H?=
+ =?utf-8?B?UTR3NHBvY1Bzb21pYUtpVWllRWg3VTQxNDJkbFNHYnVSRmVLVHAxK0Joa3J6?=
+ =?utf-8?B?VHVGWGJvUVpTSDRtS083bE9YZW5kRTlUSHdtbWlLbVhELy85V0VVaCtXNDNa?=
+ =?utf-8?Q?RVpEF1D5Clcj3Dyag2xLyKSD1rwWRyq7S3D+M715J/orZ?=
+X-MS-Exchange-AntiSpam-MessageData-1: 54VIEx93D4Ez/g==
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: c0926342-b610-402d-af42-08df65abc4cd
+X-MS-Exchange-CrossTenant-AuthSource: LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 13:00:52.7076
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: FOxVGuu92ts75BAH1b5N1gStCxTVZOqr8XQNov3ThRMfjhvjESr6T09Kz82pYViPfsxEnWWyXuxfGJ+mWok3dg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LODP265MB829243
 
-Hi Shrikanth,
-On 14/12/26 4:13 pm, Shrikanth Hegde wrote:
-> tl;dr
+On Sun Dec 27, 2026 at 8:32 PM GMT, Mathieu Desnoyers wrote:
+> A store-release orders the earlier accesses before itself. It does not
+> order them before the stores which come later. This matters when an objec=
+t
+> is published with a store-release, and a later store of the same CPU
+> publishes it again through another pointer:
 >
-> llc_bytes is used by cache aware scheduling for llc aggregation
-> decision. It derives that using cacheinfo framework. Since powerpc
-> had custom sysfs implementation, it was filling llc_bytes as 0.
-> This effort is moving powerpc towards the generic cacheinfo.
+>   obj->value =3D 42;
+>   smp_store_release(&a->next, obj);
+>   WRITE_ONCE(b->next, obj);
 >
-> Sudeep, drivers/base/* maintainers,
-> can the changes to drivers/base/cacheinfo.c go via powerpc tree? or
-> should I split it up? (which may be confusing without context)
+> A CPU which finds the object through b->next may not see its value. The
+> updaters of the RCU lists and of the rbtree can do this.
 >
-> Thomas, Peter,
-> A new entry CPUHP_AP_POWERPC_OF_NODE_ONLINE is added to hotplug state to
-> setup the of_node referrence at the correct place. i.e part of PATCH 7
-> It is for powerpc only. can it go via powerpc tree?
+> An smp_wmb() before the store-release gives this order. But it would be a
+> second barrier on most architectures with weakly ordered stores, such as
+> powerpc and riscv. Their store-release already has a barrier before its
+> store, which also orders the later stores. x86, s390 and sparc keep store=
+s
+> in order.
 >
-> Peter, Ingo,
-> There is removal of powerpc comment in sched/topology.c.
-> i.e PATCH 9. Can that change go via powerpc tree? or should I send it
-> out later separately?
->
->
-> I have identified three independent patches around during review or
-> while going through sashiko's finding. I will send out those patches
-> separately.
-> 1. sched_ext's deriving llc mask is wrong. It should use llc_mask
->     instead as it is more accurate information.
-> 2. __store_smt_control file doesn't check cpu_hotplug_disabled. Based on
->     what is expected from cpu_hotplug_disabled, it ideally should.
-> 3. powerpc method of finding present CPUs for DLPAR Add/Remove is inefficient.
->     It has cost of O(num_present_cpus * nr_smt_threads), instead it could
->     be O(num_present_cpus + nr_smt_threads) by finding the first cpu.
->     After finding the first cpu, it is always going to range of
->     [first_cpu, first_cpu+nr_smt_threads-1]
->
->
-> Detailed cover-letter:
-> ======================
->
-> Context:
-> ========
->
-> This is another attempt to move PowerPC to the generic cacheinfo
-> framework and is a spiritual successor to the earlier work from Sudeep
-> Holla [1].
->
-> The current motivation comes from enabling Cache Aware Scheduling on
-> PowerPC with the llc_override kernel parameter [2]. The scheduler obtains
-> the effective LLC capacity through get_effective_llc_bytes(), which uses
-> generic cacheinfo. Since PowerPC maintains a separate cacheinfo
-> implementation and does not populate struct cpu_cacheinfo, llc_bytes is
-> zero and the byte-capacity check effectively disables cache-aware
-> placement once a process has a visible memory footprint.
->
-> Rather than adding an architecture-specific fallback for the physical
-> LLC size and sharing information, this series moves PowerPC to generic
-> cacheinfo. This also removes the separate PowerPC implementation of the
-> cache sysfs interface.
->
-> The series has been tested on dedicated and shared Power11 LPARs and
-> PowerNV (Power9). The existing cache sysfs hierarchy and values are
-> preserved on the tested systems.
->
-> Challenges:
-> ===========
->
-> 1. A PowerPC firmware cache node does not always identify one physical
->     cache instance. On Power11, one firmware CPU node can represent eight
->     threads, while ibm,thread-groups divides those threads into two SMT4
->     cache-sharing groups.
->
-> 2. PowerPC device trees commonly describe unified caches using d-cache-*
->     properties instead of the generic cache-* properties. Some older
->     PowerPC device trees also describe unified caches using cache-size
->     without an explicit cache-unified property.
->
-> 3. Generic OF cacheinfo currently has limitations with split caches at
->     L2 or higher levels.
->
-> 4. Generic cacheinfo normally retains per-CPU cache leaves across CPU
->     offline and online operations. This is suitable for ordinary hotplug,
->     but not when pSeries LPM replaces the firmware cache topology or DLPAR
->     detaches CPU and cache nodes.
->
-> 5. Generic cacheinfo runs at CPUHP_AP_BASE_CACHEINFO_ONLINE, before the
->     existing PowerPC dynamic CPUHP callback associates cpu_dev->of_node.
->     For DLPAR-added CPUs, this causes generic cache discovery to fail
->     because the CPU device's of_node is not yet populated.
->
-> Solutions:
-> ==========
->
-> 1. Allow architectures to provide cache IDs derived from physical
->     cache-sharing topology. PowerPC uses the thread-group masks to
->     distinguish hardware cache instances represented by the same
->     firmware cache node.
->
-> 2. Extend generic cacheinfo to read d-cache-* properties for unified
->     caches while retaining CACHE_TYPE_UNIFIED. Also recognize the older
->     cache-size convention when identifying unified cache leaves.
->
-> 3. Add helpers to invalidate retained per-CPU cacheinfo and to tear
->     down and rebuild the complete cacheinfo hierarchy when firmware
->     topology changes.
->
->     During LPM, the existing CPU hotplug read lock is retained across
->     cacheinfo teardown, device-tree update and rebuild. This prevents
->     CPU online/offline operations which accesses the cacheinfo leaves.
->
->     During DLPAR removal, retained cacheinfo is invalidated after CPU
->     hotplug teardown and before the corresponding firmware nodes are
->     detached.
->
-> 4. Add an explicit PowerPC CPUHP state immediately before
->     CPUHP_AP_BASE_CACHEINFO_ONLINE. The resulting ordering is:
->
->         PowerPC associates cpu_dev->of_node
->         Generic cacheinfo initializes the cache hierarchy
->         PowerPC creates the remaining CPU sysfs attributes
->
->     CPU offline runs these callbacks in reverse order, ensuring that
->     generic cacheinfo is removed before PowerPC releases the OF-node
->     reference.
->
->
-> Testing:
-> ========
->
-> The series was tested on dedicated and shared Power11 LPARs and
-> PowerNV (Power9). The existing cache sysfs hierarchy and values are
-> preserved. Generic cacheinfo additionally exposes id and uevent.
->
->    - Normal boot on dedicated LPARs                 - Success
->    - Normal boot on shared LPARs                    - Success
->    - Normal boot with lockdep on dedicated LPAR     - Success
->    - CPU hotplug (dedicated and shared LPARs)       - Success
->    - CPU hotplug with lockdep                       - Success
->    - LPM cacheinfo teardown and rebuild             - Success *
->    - DLPAR CPU remove and add                       - Success
->    - DLPAR CPU remove and add with lockdep          - Success
->    - DLPAR add of CPUs not present at boot          - Success
->    - DLPAR reuse of CPU IDs from another NUMA node  - Success **
->    - Normal boot on PowerNV                         - Success **
->    - CPU hotplug on PowerNV                         - Success **
->
-> ** verified in v2.
-> *  verified in v3.
-> (Given the code changes, I expect v4 to hold good in above cases)
->
-> Validation script:
-> https://lore.kernel.org/all/d76a72b5-e489-47fe-81bd-a3bf5935c209@linux.ibm.com/
->
-> The script compares:
->    - Cache hierarchy and attribute values
->    - Online, offline, possible and present CPU masks
->    - lscpu topology, excluding the newly exposed cache ID
->
->
-> Limitations:
-> ============
->
-> 1. sched_ext enablement is the only user which could access info_list of
->     cacheleaves outside of hotplug handlers. It is unlikely that any
->     admin will do that during LPM window, but it is very rare race.
->     sched_ext should instead use existing llc_mask. patch will be sent
->     out separately for it.
->
-> 2. Generic cacheinfo can fail CPU online when cache hierarchy discovery
->     fails. The previous PowerPC implementation did not propagate such
->     failures, so this is a change in behavior.
->
-> 3. Full cacheinfo teardown and rebuild reuse the per-CPU hotplug callbacks,
->     which repeatedly update PCP state and scheduler LLC capacity.
->     These intermediate updates are redundant and may increase LPM time
->     on large systems. Batching them can be considered if needed.
->
-> 4. PowerPC releases CPU device OF-node references during CPU
->     hotplug without synchronizing against lockless dev->of_node readers.
->     This is a pre-existing issue. The DLPAR cleanup added here follows
->     the existing lifecycle. The broader reference-lifetime issue is
->     left for a separate fix.
->
-> Future scope:
-> =============
->
-> 1. Moving PowerPC to generic cacheinfo provides the physical LLC size
->     and sharing information required by get_effective_llc_bytes().
->
->     The llc_override series [2] will use this information to scale the
->     physical cache capacity to MC or package scope. The information is
->     also used by the page allocator.
->
-> 2. Investigate remaining cacheinfo failure-recovery cases if they are
->     observed in practice.
->
->
-> If the generic cacheinfo conversion is considered too intrusive due to
-> the required extensions, an architecture-specific LLC information hook
-> remains an alternative.
->
-> Please test this series on other PowerPC platforms, particularly those
-> with different device-tree cache descriptions.
->
-> Patches and changelogs were initially written by LLM under my guidance
-> and I have gone through all the changes and ensured it is correct as
-> per my understanding. I take the ownership for the patches.
-> I have kept the tag still. I know it isn't mandated anymore.
->
-> References:
-> ===========
->
-> [1] https://lore.kernel.org/all/1424715500-21725-1-git-send-email-sudeep.holla@arm.com/#t
-> [2] https://lore.kernel.org/all/20261123124730.1466978-1-sshegde@linux.ibm.com/#t
->
->
-> v3->v4:
-> - fallback to using cpus_read_lock across LPM. This simplifies
->    the locking order and race cases there.
-> - Query the index once to avoid repeating device tree qeury (PATCH 3)
->    (new)
-> - Add support for higher level split cache. (PATCH 4) (new) (Given the
->    severity of the report, I added it before any users of powermac could
->    report and also change seemed straighforward)
-> - Keep rebuild best effort instead of any rollback.
-> - Remove any stale of_node reference of an offline CPU (PATCH 6) (new)
-> - Simplify register_cpu_of_node logic now that stale reference concern
->    is addressed already.
->
-> v2->v3:
-> - Don't take the write lock across device tree update since it
->    can run potentially for a long time.
-> - Also use cache-size for calculating unified leaves (sashiko)
-> - stale dev->of_node for CPU never onlined and potentially DLPAR
->    removed/added with different FW node.
->    Check and update the of_node reference on before online (sashiko)
-> - Use of_cpu_device_node_get instead of of_get_cpu_node since the
->    new hotplug state always sets it before cache_info hotplug handler.
->
-> v2: https://lore.kernel.org/all/20261127152242.306333-1-sshegde@linux.ibm.com/
-> v3: https://lore.kernel.org/all/20261209141544.388107-1-sshegde@linux.ibm.com/
->
->
-> Shrikanth Hegde (9):
->    cacheinfo: Allow architectures to provide custom cache IDs
->    cacheinfo: Support unified caches described by d-cache properties
->    cacheinfo: Get index once while setting the cache properties
->    cacheinfo: Support higher level split caches
->    cacheinfo: Add firmware topology replacement helpers
->    powerpc/dlpar: Clear any firmware node info of an offline CPU
->    powerpc: Set CPU device OF node before generic cacheinfo setup
->    powerpc/cacheinfo: Move to generic cacheinfo
->    sched/topology: Remove stale comment around llc_bytes on powerpc
->
->   arch/powerpc/kernel/cacheinfo.c              | 993 ++-----------------
->   arch/powerpc/kernel/cacheinfo.h              |  13 -
->   arch/powerpc/kernel/sysfs.c                  |  46 +-
->   arch/powerpc/platforms/pseries/hotplug-cpu.c |  50 +
->   arch/powerpc/platforms/pseries/mobility.c    |  10 +-
->   drivers/base/cacheinfo.c                     | 189 +++-
->   include/linux/cacheinfo.h                    |   4 +
->   include/linux/cpuhotplug.h                   |   1 +
->   kernel/sched/topology.c                      |  11 +-
->   9 files changed, 353 insertions(+), 964 deletions(-)
->   delete mode 100644 arch/powerpc/kernel/cacheinfo.h
-I have tested this patch on a Power11 PowerVM system in both dedicated 
-and shared processor modes. All the tests passed, and no issues were 
-observed.
+> Only arm64 and parisc need more. Their store-release is a single store
+> instruction, which does not order the later stores.
 
-Below are the system configurations and test results.
+I previously noted that all architectures except arm64 and parisc can actua=
+lly
+be considered as implementing their store-release as a release barrier +
+WRITE_ONCE (despite that we have no formal definition of release barriers i=
+n
+LKMM). See https://lore.kernel.org/lkmm/DHJ2YICMLZBL.1GJR8TQHG4A8C@garyguo.=
+net/.
 
-System Configuration
-====================
-Dedicated LPAR:
+It looks like what you're trying to achieve here is to actually want the re=
+lease
+barrier + WRITE_ONCE semantics? (I did want to raise it formally instead of=
+ just
+a discussion in patch series, but didn't have time to do it yet)
 
-  * Processor mode: Dedicated
-  * Number of cores: 20
-  * Kernel version: Latest upstream kernel (7.4.0+)
+>
+> Add smp_wmb__before_release() for this. It is a write barrier on arm64 an=
+d
+> parisc, and is empty on the other architectures.
+>
+> On parisc, the store-release is an ordered store. A plain store is weakly
+> ordered, because the kernel does not set PSW[O]. The PA-RISC 2.0 manual
+> (appendix G) gives no order between an ordered store and a later weakly
+> ordered store.
+>
+> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+> Cc: stable@vger.kernel.org # v3.15+
+> ---
+>  Documentation/memory-barriers.txt | 24 ++++++++++++++++++++++
+>  arch/arm64/include/asm/barrier.h  |  3 +++
+>  arch/parisc/include/asm/barrier.h |  6 ++++++
+>  include/asm-generic/barrier.h     | 33 +++++++++++++++++++++++++++++++
+>  scripts/checkpatch.pl             |  1 +
+>  5 files changed, 67 insertions(+)
+>
+> diff --git a/Documentation/memory-barriers.txt b/Documentation/memory-bar=
+riers.txt
+> index 61b7317bcf2eb..b87dd7793e1d6 100644
+> --- a/Documentation/memory-barriers.txt
+> +++ b/Documentation/memory-barriers.txt
+> @@ -1884,6 +1884,30 @@ There are some more advanced barrier functions:
+>       compiler barrier in a UP compilation.
+> =20
+> =20
+> + (*) smp_wmb__before_release();
+> +
+> +     This is for use just before a store-release, such as smp_store_rele=
+ase().
+> +     A store-release orders the earlier accesses before itself, but it d=
+oes not
+> +     order them before the stores which come later.  With this barrier, =
+the
+> +     earlier stores are also ordered before all the stores which come af=
+ter the
+> +     store-release.
+> +
+> +     As an example, consider a piece of code that publishes an object, t=
+hen
+> +     publishes it again through another pointer:
+> +
+> +	obj->value =3D 42;
+> +	smp_wmb__before_release();
+> +	smp_store_release(&a->next, obj);
+> +	WRITE_ONCE(b->next, obj);
 
-Shared LPAR:
+For example, this code can be written as
 
-  * Processor mode: Shared
-  * Entitled capacity (EC): 10
-  * Virtual processors (VP): 20
-  * Kernel version: Latest upstream kernel (7.4.0+)
+    obj->value =3D 42;
+    smp_release_mb();
+    WRITE_ONCE(a->next, obj);
+    WRITE_ONCE(b->next, obj);
 
+and it's very clear that you want to order against both with the release ba=
+rrier.
 
-Testing
-=======
-The following tests were performed on the Power11 LPARs in both 
-dedicated and shared processor modes:
+Best,
+Gary
 
-  * Normal boot on dedicated LPAR - PASS
-  * Normal boot on shared LPAR - PASS
-  * Shrikanth’s validation script - PASS
-  * Cache ID and shared CPU list consistency validation - PASS
-  * Cache sysfs values against device tree validation - PASS
-  * CPU hotplug (offline/online of all hotpluggable CPUs) - PASS
-  * Boot with maxcpus=N, followed by onlining the remaining CPUs - PASS
-  * SMT mode transitions (1/2/4/8 and back) - PASS
-  * DLPAR CPU remove and add operations - PASS
-  * DLPAR addition of CPUs not present at boot - PASS
-  * DLPAR reuse of CPU IDs from another NUMA node - PASS
-  * Stress testing with concurrent cache sysfs readers and CPU hotplug
-    operations (10 runs) - PASS
+> +
+> +     A CPU which finds the object through b->next, and follows this poin=
+ter,
+> +     sees obj->value =3D=3D 42.  Without the barrier, it may not.
+> +
+> +     This is an empty macro on the architectures whose store-release alr=
+eady
+> +     gives this order.  Always use it with a store-release: no order is
+> +     guaranteed without one.
+> +
+> +
+>   (*) smp_mb__before_atomic();
+>   (*) smp_mb__after_atomic();
+> =20
 
-Validation script reference:
-https://lore.kernel.org/all/d76a72b5-e489-47fe-81bd-a3bf5935c209@linux.ibm.com/
-
-
-All the above test scenarios completed successfully in both dedicated 
-and shared processor modes. No issues were observed during the validation.
-
-
-Regards,
-Samir
