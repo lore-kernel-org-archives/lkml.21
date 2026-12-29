@@ -1,59 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571827;
-	b=g/ocsiUR47gGqGHtwh5NxdD4UlDR+AIHNE5IF3JBUeQqxov/TI0I+DKnUIJ4w7voWQ6F
-	 Zu/fa28DpUkIdi/ssOk/Op7AEqy3IMd9w36jjD9VV1lHcRzHGzZx22/o/TI6aWlLS1myd
-	 ALw/eY9dd8iCYq3SaGhtl4DslJetlDDhsELk6L2awnshz8/KnUUIJ7XA5DwtP5v2f4sE9
-	 n5ppfM+r1SBaPrZKQf/MGEkJWQvtd7VGKybVgvmZ+PBFxmy3PDK6sbybACM+6gmt+IE/H
-	 LljaGmu6EwpFSKScoKVGIdsseq7f6hlt2TsoDkRxyXVNtyzXv0neEjivff+V1iMk7sA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571827;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=449cw79usGGPgQW5fN3eJCrBRYMtXCiJdg29IuhQ9d0=;
-	b=OHmLq+or96wWsUYn2D6RmXsa2x9soTibXSQanEkWpgFedemc1tTZ5e83dlheb+Dwd9E+
-	 0/9uGlG9qNAUwhVYPPHJeFAb9Q1Wf82GQwJ/G2fne+w3y3LdkqHOmcrBxZb/qb4T0hzsx
-	 5lhm6qQxYqrBoUOn8tqP57vtVsgdTrAxH0ryPKWhJCWTOweK6L+yjUy0DFYc3fqcErnyF
-	 AYjHmep5cJKf2m34c+JVUsLf+L9fS5WuQvSzkloMM7oqnz3sT7yICd8YELcpFD8kYypog
-	 P1NOXItDaFYIr8rji6UEmarcq3pAHHTy7udHx+WFDsMglgbAC3e2qUkKf6hPtVUQEkA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9vagqmU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798571923;
+	b=TYDy19U2v+QjO2UxoocDwC6RO2FidmL51ODlgkid2/HAQJLVfb9rw7xC+V3OBSCEC4lp
+	 40nqHOdr7rjoMLQISli0sXD83Yj4MdX7Y7n+hbiZVhvgRoSJl/0LScX4qIzntFD5PHI5l
+	 +jknwcHWW6x/IYHx2ms16NAkY5fxYjWLSiTn/TYVv/yx+eDIb03Jh3JARbhksbZtZqW6b
+	 MP+FUo8C98pFikrBSkZ7GYmzzhdNmzEaj5/jAv/L/tPzLj40ptM7ldC0tnaVYIubBtbm/
+	 xUYl7HqpiUx1AZDPoAC77f1BsZBjQTztLX9MVk4xzI7H8VxDsIk9vflKY/5NSM+q3cA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571923;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=i2B+NxU0CZTK0xwM8OLVyFfmzdA22KKzORXTSg+xy+M=;
+	b=uMNMBegGrsVTMjBZVjNzsOFLWNiQnccOzl9Ta3Jy/HeIys+yyW3V7RJPYKWoF0G6ijp4
+	 FfkIxIrDB79lB/3unbWdpWVymlkwBXgZM+Xm9oW2VfksyeLIuig3ljw3kBf1osWsi5vbd
+	 bHnq+d1s0Ttc3/oXXOwS4tlV3BQXrx8qVZWItKm6JB65OGw49ITx5J2sjsOvWU9dKC6X1
+	 xs+cvt+ZeNM/QfgU0k2HZuKwlS5S2e4VRvOPwTwOo9Z0XK4zaihAaFQ2Ck/rymDxRvfij
+	 0WfYduwYT8iGkEP6WL0/nekPZDI3ZYm0KN+NJq6G2yofNG38+7DAOG2DXevpa8mmLvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="bZmt/lP/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.41
+Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F4660A2636;
-	Tue, 29 Dec 2026 19:17:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ABDB606A683
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:18:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ABDB606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9vagqmU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C48F1F00AE7;
-	Tue, 29 Dec 2026 19:17:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798571827;
-	bh=449cw79usGGPgQW5fN3eJCrBRYMtXCiJdg29IuhQ9d0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m9vagqmUjJkell7i5WOKDr5UvnwG1Y6fgwZYt0Fh1cytABl+veM7dhGfMBKz4TC5W
-	 hBPoXPAWCV1hkabqEye8HJOOtjikGzT6i8hXJAC5ai7welPP3qBg9FmZKga3bYYQMc
-	 lqLg31usqp3BbkBnc6f2Fc/OUflHyjQaQMHC1GZX/vAKZqSHrd/RroMoWcLtHZmSUY
-	 9fyqBuvNGRvKplTsK4fOWV6McRlTFTc3MCHKuKNudUPuaFdqOxJnNvzFoGuEoGQtdH
-	 YCaBQF78jHxhzh/rz34r79ESP5Eky9NftpL27ApFRsv5gwjF95Cynch3sRS75fUFa3
-	 9nl43M5VJqfNg==
-From: Yosry Ahmed <yosry@kernel.org>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>,
-	Jim Mattson <jmattson@google.com>,
-	Zide Chen <zide.chen@intel.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH 07/28] KVM: selftests: Program GP counters once in PMU event filter guest code
-Date: Tue, 29 Dec 2026 19:16:23 +0000
-Message-ID: <20261229191644.694646-8-yosry@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261229191644.694646-1-yosry@kernel.org>
-References: <20261229191644.694646-1-yosry@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bZmt/lP/
+Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-5135e1fcd25so4736579fac.3
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:18:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798571922; cv=none;
+        d=google.com; s=arc-20260327;
+        b=o/r7l48o+wAEe7iSqjiDPk0PgIYEgUfDjqBXqACjq6AFs95F195hmqEVYK9Venfv0o
+         XYoPga0SmGaURh7nsG+EKmnbm99IP6l2F3hVpbFWFWm+92oUHbC1kfoFD8Ew9CFJpex1
+         t9Q8jKijOFzzlCqF20J9IMMnR6sBwEUENIpgiS4+yXZg8YReBoxtFi1JFTI42fHcZzqR
+         +NJxgUJAfrVQ8lmhEBPcWsNTzDqiZh27Ejc6QMUGfODt5AI0e6wayCce21ouQbA7nnMg
+         g4cRg8sFEO4h/WR9lB2xHyuCgBcgYEFpqEf/Tsph8wjwivuXiZvT2b6gS0A8FLKksobD
+         +2eQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=i2B+NxU0CZTK0xwM8OLVyFfmzdA22KKzORXTSg+xy+M=;
+        fh=IXld3krZX10THP6ny+57aMUEIYkHFahDFIDcLVvkPHc=;
+        b=g2qv180xYefUUadY/iBy5R3dxz0EznPvAyWlNF39uIqwTr6gBn7DWsd1jFmZ0cStVS
+         JapqCC7iVweIQRWVz0zUjmr6D2OCimCuAm8E/SlWMeBcg5bmA3hr3dyOwsUWWO/A194x
+         ctGo5eTWzts+OyETHRfHXdJA/Un18Ym+AA5e0kYtD63a1B2opdpM24mQWvxtmMUvPtHo
+         P2MiFIGp4feNdnKVB+O9JfEAFxemlbl1ni5V0+0TNUcSghM2icCZxkRJfW0OytPIarYz
+         txOJQU48LGppipZoOqH3ov/6kxqfXd9XITNbCVXOtSWtrcSqwOLUKsr4giken7Cf19ld
+         FfuQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798571922; x=1799176722; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=i2B+NxU0CZTK0xwM8OLVyFfmzdA22KKzORXTSg+xy+M=;
+        b=bZmt/lP/XryZ+DGF85c3wHb1Pi+1fOxT1SXmdX9fgj0/7Y/YfyAROQgQRy9gl0dIED
+         z0fVdjbIayNXGqmMEnKDpmOqB5t0tZFLfU0oq7KW0sjZq5rgGIrQch/oa8vWIgNN+D95
+         NKdOLKmppzput47QLj0hE/sPKpfU3uS0HHTWtD+qj/GepZ9DfA5X7BvweV5tLcfIZFoD
+         x/CjPzEfQM3DCzRJayS0RCHVDiqTPbN6FwSPwsjzhiDDVwQtyI3NItRLksxgUgqO84k/
+         cINvocH+NHqTXV+LM0CMS3lAmu+jQfH/xKyBXHf8M6UiyrKtLpBjqTL3+TQRyXIfZd4j
+         CLDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798571922; x=1799176722;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=i2B+NxU0CZTK0xwM8OLVyFfmzdA22KKzORXTSg+xy+M=;
+        b=EbqDikhf3XyqPwMgSnsNqmVFJSKMAH+kRum6Go7nygDEGemNzLvx+EESGDqtTMWZLQ
+         jz78ti5MnbqNMw9gczrdSNh9f/CfFzPGBeVgXfsV+hWkDl38o0eTDOW5RWB2gtBjwfhq
+         wbSH8q7hztmpD8K2ewJY3pzVtPOxfOMUX8/3+vRBGSym9bw3mV04yufC3RM1ZDpCDQSJ
+         iFrz6jGqx1OEPFmhihhA5FX4RFTwIMPymWCyQoVqoA/m4ZMzkB5d/ItMG2sQXiiaNjum
+         5zViFxWtvmoa0RXEUzPCAn0ztIi5gk7pTEg4zwXETSK1z8jGnGaHSYvPqI4k5C1A6Tli
+         4x+A==
+X-Forwarded-Encrypted: i=1; AL+hErF7SZqUToN3o6PYANemgGKi8wqXqXw5xml1psguhdjI/n08MTeWGEJxAf2qtvnNAIgyvuFHNMYUlpVCQUo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEob8PWMXm2oV1MRRxtdNiiG0pu0KNa2HVigVEA4swLRMO8kvHS
+	MpOowHmUXJGAI9i/LG5dyotSYS3XX53ag0bYHxwjHLW6Kt6IUV8/iBq3Mv023pe1SQu9lpVxkA9
+	UgsobMywd/g5fESDfuuauR1At/4rJHf1lys289jmH/4DcjEdd9Fb13Pz7
+X-Gm-Gg: AZFdTZcMA0payNAtDcBZX6MYWWt+7bxHtTM2iJKFqkLeXJJ0Im7j08N77V+VxpwG+6r
+	HGjkIlLdbtkoLYLixOQf+TeDgT0XbkTalrZUL2y9x2/KiMu6JbbhExSj2IX/kgpl79IKkXJOyrP
+	KC8kjpQQRREESQ0SccleAsg87UuYtvNUqYUdAVfu1K3lirLnOvdTaYC/YgXndKM4xJlL58n5b3w
+	+c2q9Rsu+3PL6nTkrUcPiW6VnKHQW2NaBg5hGf411A3iT1VCLO9E15IbnF3X2v3RqvOwcEUdirN
+	zz+VROs8N/6YdFDTbIuMNBn0urus6WKJaX2xDKfMdj3uhUjSFnFtkvZN9hu6jsaU1I54Ft56NQn
+	UdYJLRgMgFGCf+NnJ45ZMKnt+yojC8TsvUpYTj0N6YeOy5ORPN+zbeXlW8UUP/zCQ2kCDmleVoQ
+	kA70kaiYFVjZSlL6t1spLRbDa6tHb4gVU4ysZRDQtqarmQNUoivjVZGy/iCPSz3Crmy8dYF8MJF
+	bdauIz8QA==
+X-Received: by 2002:a05:6870:2f08:b0:50a:8d1f:5085 with SMTP id
+ 586e51a60fabf-51a789d7c14mr20135653fac.60.1798571921352; Tue, 29 Dec 2026
+ 11:18:41 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,96 +105,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261229183032.1900725-2-rathodpriyank@google.com>
+In-Reply-To: <20261229183032.1900725-2-rathodpriyank@google.com>
+From: Jacob Moroni <jmoroni@google.com>
+Date: Tue, 29 Dec 2026 14:18:27 -0500
+X-Gm-Features: Aa3M54r79knyTDTL7vA-X4XueyQ4n7WV15-8rgb3o_2bpxx_VAMc4A-ia5UA5Nk
+Message-ID: <CAHYDg1TZYqodK3iw8bJwcRM-wcgByizZKe86xnuQUOMNOHxRRg@mail.gmail.com>
+Subject: Re: [PATCH rdma-next] RDMA/irdma: Synchronize shared DPC tasklet with
+ AEQ setup and teardown
+To: Priyank Rathod <rathodpriyank@google.com>
+Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Leon Romanovsky <leon@kernel.org>, Mustafa Ismail <mustafa.ismail@intel.com>, 
+	Shiraz Saleem <shiraz.saleem@intel.com>, linux-rdma@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Stop toggling MSR_CORE_PERF_GLOBAL_CTRL on Intel and MSR_K7_EVNTSEL0 on
-AMD on every iteration of the PMU event filter guest loop, and instead
-program EVNTSEL0 and EVNTSEL1 once before the loop.
-
-Originally, commit bef9a701f3eb ("selftests: kvm/x86: Add test for
-KVM_SET_PMU_EVENT_FILTER") toggled MSR_CORE_PERF_GLOBAL_CTRL on Intel
-and MSR_K7_EVNTSEL0 on AMD on every iteration, presumably because
-KVM_SET_PMU_EVENT_FILTER did not force counter reprogramming and KVM
-ignores same-value EVNTSEL writes.
-
-Since commit f1c5651fda43 ("KVM: x86/pmu: Force reprogramming of all
-counters on PMU filter change"), KVM forces reprogramming of all
-counters on every filter update.  Toggling and reprogramming counters on
-every iteration now hides bugs where filter updates fail to reprogram
-active counters.  Note that test_masked_events() and
-test_fixed_counter_bitmap() still reprogram counters inside their loops,
-so guest WRMSR reprogramming under active filters remains covered.
-
-Dropping MSR_CORE_PERF_GLOBAL_CTRL relies on KVM emulating the
-architectural RESET value enabling all GP counters (nothing else on the
-main GP-test vCPU writes it), and EVNTSEL0/PMC0 are already checked by
-sanity_check_pmu() and test_pmu_config_disable().  Because dropping the
-MSR_CORE_PERF_GLOBAL_CTRL check allows PMU v1 guests to pass
-sanity_check_pmu(), guard creating the Intel masked-events vCPU (which
-writes MSR_CORE_PERF_GLOBAL_CTRL) on PMU version >= 2.  This also
-prepares for unifying the Intel and AMD guest code.
-
-Signed-off-by: Yosry Ahmed <yosry@kernel.org>
----
- .../selftests/kvm/x86/pmu_event_filter_test.c | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
-
-diff --git a/tools/testing/selftests/kvm/x86/pmu_event_filter_test.c b/tools/testing/selftests/kvm/x86/pmu_event_filter_test.c
-index e0a62a2e0e8e0..d04344145dcc7 100644
---- a/tools/testing/selftests/kvm/x86/pmu_event_filter_test.c
-+++ b/tools/testing/selftests/kvm/x86/pmu_event_filter_test.c
-@@ -102,19 +102,16 @@ static void run_and_measure_loop(u32 msr_base)
- 
- static void intel_guest_code(void)
- {
--	check_msr(MSR_CORE_PERF_GLOBAL_CTRL, 1);
- 	check_msr(MSR_P6_EVNTSEL0, 0xffff);
- 	check_msr(MSR_IA32_PMC0, 0xffff);
- 	GUEST_SYNC(0);
- 
--	for (;;) {
--		wrmsr(MSR_CORE_PERF_GLOBAL_CTRL, 0);
--		wrmsr(MSR_P6_EVNTSEL0, ARCH_PERFMON_EVENTSEL_ENABLE |
--		      ARCH_PERFMON_EVENTSEL_OS | INTEL_ARCH_BRANCHES_RETIRED);
--		wrmsr(MSR_P6_EVNTSEL1, ARCH_PERFMON_EVENTSEL_ENABLE |
--		      ARCH_PERFMON_EVENTSEL_OS | INTEL_ARCH_INSTRUCTIONS_RETIRED);
--		wrmsr(MSR_CORE_PERF_GLOBAL_CTRL, 0x3);
-+	wrmsr(MSR_P6_EVNTSEL0, ARCH_PERFMON_EVENTSEL_ENABLE |
-+	      ARCH_PERFMON_EVENTSEL_OS | INTEL_ARCH_BRANCHES_RETIRED);
-+	wrmsr(MSR_P6_EVNTSEL1, ARCH_PERFMON_EVENTSEL_ENABLE |
-+	      ARCH_PERFMON_EVENTSEL_OS | INTEL_ARCH_INSTRUCTIONS_RETIRED);
- 
-+	for (;;) {
- 		run_and_measure_loop(MSR_IA32_PMC0);
- 		GUEST_SYNC(0);
- 	}
-@@ -131,13 +128,12 @@ static void amd_guest_code(void)
- 	check_msr(MSR_K7_PERFCTR0, 0xffff);
- 	GUEST_SYNC(0);
- 
--	for (;;) {
--		wrmsr(MSR_K7_EVNTSEL0, 0);
--		wrmsr(MSR_K7_EVNTSEL0, ARCH_PERFMON_EVENTSEL_ENABLE |
--		      ARCH_PERFMON_EVENTSEL_OS | AMD_ZEN_BRANCHES_RETIRED);
--		wrmsr(MSR_K7_EVNTSEL1, ARCH_PERFMON_EVENTSEL_ENABLE |
--		      ARCH_PERFMON_EVENTSEL_OS | AMD_ZEN_INSTRUCTIONS_RETIRED);
-+	wrmsr(MSR_K7_EVNTSEL0, ARCH_PERFMON_EVENTSEL_ENABLE |
-+	      ARCH_PERFMON_EVENTSEL_OS | AMD_ZEN_BRANCHES_RETIRED);
-+	wrmsr(MSR_K7_EVNTSEL1, ARCH_PERFMON_EVENTSEL_ENABLE |
-+	      ARCH_PERFMON_EVENTSEL_OS | AMD_ZEN_INSTRUCTIONS_RETIRED);
- 
-+	for (;;) {
- 		run_and_measure_loop(MSR_K7_PERFCTR0);
- 		GUEST_SYNC(0);
- 	}
-@@ -868,6 +864,7 @@ int main(int argc, char *argv[])
- 
- 	if (use_intel_pmu() &&
- 	    supports_event_mem_inst_retired() &&
-+	    kvm_cpu_property(X86_PROPERTY_PMU_VERSION) >= 2 &&
- 	    kvm_cpu_property(X86_PROPERTY_PMU_NR_GP_COUNTERS) >= 3)
- 		vcpu2 = vm_vcpu_add(vm, 2, intel_masked_events_guest_code);
- 	else if (use_amd_pmu())
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+Reviewed-by: Jacob Moroni <jmoroni@google.com>
