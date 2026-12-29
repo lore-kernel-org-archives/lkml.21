@@ -1,92 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563905;
-	b=BjtNOExKWcxaESnm9Np0ggNgIllnZTbWcC31un0ZiEBLLl4NsyY3wJMmJIJLz92GMBCO
-	 Q9gWbpPQt4tLY6TDj+AtJfBLQK9oG4esnVxBVAAffYCG43+IAxsM9TjDgal0Ha/fdoeEc
-	 n+X4KLRzxBau5Iwm0c2fjNNk76UBzC943idR7kzuTGwJ7s+/6q1Dlvg0avDclRb9tn9Pu
-	 hlJEkPHEnii9S4by698JoqjOjVt68tD7cJMRpIjB0ePtjTIM0MdFE05tdSqYqkTLy6yNh
-	 xkG7TMrqetH3mlcIYN4xlyI+9NiStBRKoUEVmxg7G4Vuys3w9TACqVzmdJuiBOsCLJA==
+	t=1798563961;
+	b=tnRHEeUbH+GEHecavef5QWOUdFaO15W6C8gTe6meMZ978ZoSIOy0EgTb/VgkERVIN8a0
+	 7tkU5EzMv9+mDH9/W6JcuBlrFEqMeCd4x6Na9oKYvkuIDPSNeUc8OnvgOhhLpb91Dxl3+
+	 yUZuhL9cu+kPFFPcArWV+znsGY1Ar+lPG9uwEKRMQ675Z0kqWNi95USRzDMZhNAUhNslr
+	 jlYVILIuYkTb1445WC3XoE9o8vlW0G4n8MzJTU9hpF2QVcaM8f56+S4NGOE1QA1cyMfGQ
+	 4LV+j3TlVQHefM3Cu4q65jygaC3e3K7gUdmZwTjNasm6OIVsboUkLment83SPhaA80w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563961;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+ObSyPndw8tNSh6IYsmBnVee12ipLWdn9k+6DLy6abw=;
-	b=tGMb6tgtASSdb8ARxFHJrSErLAyNd6xjQwKRY0oQYub9vesZm37qPm3l4e1LrMOP1Kpp
-	 +47yD+VO6lOxHqjJTPR/EMaze4jzzEm4u0ff2EqxuLg0dQ70E4kz7Z0vMoOekFSNBHqm2
-	 yZgdcwQkMACXb2Y3nId5fE7LT1OsjVLofXuxOYcc/TMwkUN1v6gBhmKv3+Ixaj46V+fJs
-	 G0pYgytuKlTHu46TY1nRt4z8tc7SXwYt3igiqfVVP/rUMbl/WReVid8Ok2VjT7HiBDF7U
-	 xMeCDqfSfh9PdoHeeKto4XLilEQx99nbuCoJGNPMpeRdMaRTiB0yIG/r+y1PiRrKyoQ==
+	bh=H/cHNZaMj4XmYpoT//4x5MgOW8fWRxPQ2cfNsJNQ+HM=;
+	b=PmjTRGbFaHetP0YebXLWesvYBJBS7mg9qu+Mz0x4iezVzwa+dcsaXQyNKKJOnNl/liKs
+	 IG9/pWmoYyTozjprBpXmk3fmkhUScDDBUwmufp4UXVRoMvXTWHa3I4IqOAkmdmbzCzHWB
+	 jS86lukkaWtFsxJ/52eFNkgA+WJPGEjxz1QPBanyZ86fe53od3zYFHKISBJ1pHjgHbhRc
+	 Z9GPVbhY0aL97G9v75qzC5o+yFCEvpnjP/Wse/MUdhckUK9jMzF/EXFnj715tWUyQHtPC
+	 2zxHh6+3EiNPXueUVpA1lH9cJWVMksOqJhVZFIIg9dYvctNHGpnRNVO/Bq6otvijNAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M+aiXPvh;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OrMYjm+7;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319CD606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 17:05:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 319CD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D589606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 17:06:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D589606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M+aiXPvh
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386bd881d39so10292001eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:05:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OrMYjm+7
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso56488305e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:06:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798563904; x=1799168704; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+ObSyPndw8tNSh6IYsmBnVee12ipLWdn9k+6DLy6abw=;
-        b=M+aiXPvhN0zWK0ljvv1zYrjgeQSOUqejmkeUNov0AJdGQkZQVbG9WCopS3IAPbcWj0
-         VGKXJGu7g76U86DcdhJb+51062mw7T47xt9JcuQ6UkBB6qYNqyT71jkJzr+4K+r2Gi7H
-         JH9TirxXjV5brqa2AOIcPFuSpP3tWbcDwPCa6TAhvs8KZzRNvuH7yYYyLzDpI7QHc6k3
-         j75stgnKeODng0W61WNkaTA9AjA4SlGqLylCsKlR+MVB0Utyvqu4/x/KLN8U0Kx5JU/p
-         enFySaXgOEXg3QfQYX9rRGeiXRxdxm4VXPyMbWNgljgedAsxBw6ZWHubiZvUgpMMr9/T
-         uG4w==
+        d=gmail.com; s=20260707; t=1798563960; x=1799168760; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=H/cHNZaMj4XmYpoT//4x5MgOW8fWRxPQ2cfNsJNQ+HM=;
+        b=OrMYjm+7LYLSR5o5TAO2i8BsDmL4SNk3dBjutHKXTTrGQRqEGQiBWZQlWgBkm8nA0f
+         TlFNfOh6XzlyelRrUjeImuuB9qJtPa6oXBDNpfrW/rkvmBd7CCrZraqn1MPem/08D1gO
+         C0Z9xS6iN3a/IkCOdGB3w4fNdpSecOmIN0srqQwPXfda837xe/ChLnm2c8/zD0w5l6tu
+         iwfJETm1Jso5JIlNHWPVSfBD5GHnfg3a362TrbSYaPLOw8T5Yrf4HmtyeXroac0YsrVQ
+         2HbQyveJlicgRDCoa5uHmnOFoNGx2eAPkeLS7lnxakoP+lpvj2FnGkQYveQompROBg+v
+         n/zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798563904; x=1799168704;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798563960; x=1799168760;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+ObSyPndw8tNSh6IYsmBnVee12ipLWdn9k+6DLy6abw=;
-        b=FbMGr8+w0UZH8PDEEywY3dw9ug/AGdvLIvXvbWaU/zoFSyl8sFAJpeLrDJXXzr75s6
-         rYLehYXzOBiurZJCGqxxuQOhtbnVMzJuAkhXuZWgYTrUA7ZoJHiBmxCECAR0w1xbpDv+
-         Rz6/rnS92ckn/JLFyxEc4PfK3AWZehSQgNUb8O1b3xl6YH8IE5Z164ZBEfS5HUw8o+BL
-         0i7bk72hxDB16pdtW6dUiJqEjUCPVXHc+eEfP+J3n/ZIusYRrBWCre4aLui1BLXIohkb
-         iwzK8o9xuI0H9vG+d3pJPP0BTGQJSYF4PkE75Jo/hGECikBYDT6ehOTQo/fPJ6tXq0/m
-         PVYw==
-X-Forwarded-Encrypted: i=1; AL+hErGxRjVMWNEq1vGqD+vlj6Baoy59lTXkdK85Xw0674wphVtfEkTiy+xbU4vyYaiZ/ig8zTa+nnQO9S6cLf8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfCV7VF2Aw4PDn51lsiIDOaqwtkXpfEmVYh7LruoLaqfZIP47m
-	4kpNEStAFVWsf7byrhDiR6ZoEpfRIDZ3BRjTZtzqGc9XcygQwlZUGobt
-X-Gm-Gg: AZFdTZcytgDq5dRkeTKW/y/ooNSikRTabtpDNOBe7Yck2mu6+R/DLwbGKRpsWXGMsz1
-	kncQKCXpnPCRBEn2aTVkLNjJU5EVutdbhWOmD/4KsC+6XIUXpM8ML6lPkw3D6XeuSV9GjB3tiyq
-	CTrJoH6aBTGfEcWJApPXECzCCUCHI3ctyTjetat1YxMQ3l0OEy7qmaEvQjpKZ9UAPkpW0iVej+c
-	WrTkPBYtwCNCGryS/0EyXMURn30Hgz0P8XpVlOkuAvqjtSIcv3yP2LzP9jPTjlN4QlXBfMrKpeG
-	g0Pq0qNPtKifSckZMBWs9mXZ9nvMx6cQ2WnWADyQvCVzCZfnEnvIi1KiACrxsmW1NNg+QMI77Sk
-	ywN0aGyRG0H7pUwniAtSY01jjlKUjSke8+RaiIfdbAITqojMv71S8zYhkM0tz/k+kpZFOwH50ox
-	W+ZjjeXOWK0jDwnYIwCUJz7TiGcy+4cAJfMNAMQZHQXjoR8W+8TNtOptWPuJereBrMNNJAI0K4o
-	2e4dNnm4r5W27oGSzlALJR/09uzaJToe2t9yDzeep6g1+/h1Mej6eSsIuEJpKhCt2AARD51DRMY
-	Cwn0hRmcpVjPIytHogRJgr1CljKRp9owV8KwDww3f8DdlCgCT4/bY9bBkGwAvD4PgtiQq5IDBb4
-	7jrhtJj0rHrngMPH1ufzCxVCq58f7jKifL7FcmksJLc5iZK0JtFk=
-X-Received: by 2002:a05:7301:1e48:b0:389:9cff:a14 with SMTP id 5a478bee46e88-38b145b4d1bmr36708755eec.0.1798563904077;
-        Tue, 29 Dec 2026 09:05:04 -0800 (PST)
-Received: from tofu.lan ([2407:8700:0:53bd:c472:f81a:227:d632])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm76977172eec.3.2026.12.29.09.05.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 09:05:03 -0800 (PST)
-From: Alan Almeida <alan241093@gmail.com>
-To: Oliver Neukum <oneukum@suse.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] USB: cdc-acm: send ZLP to Uno R3 clones with a fake 16U2
-Date: Tue, 29 Dec 2026 22:34:42 +0530
-Message-ID: <20261229170442.621087-1-alan241093@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        bh=H/cHNZaMj4XmYpoT//4x5MgOW8fWRxPQ2cfNsJNQ+HM=;
+        b=jYjv+AOaop3rm5X6IWRgN4dTpkd/GIQnEcbnzhB0x9K9jKCH+vmD0YkbY6wc/P5nLl
+         Uwd3hK3Dkd9MzXDHHSogrRwlY5kugO9aQzg3hJMl51qtMPEzp62bctqXLH3aoW0y9NoL
+         TockLJI6k3dhBtuKwbY0qAHOruQNjkO0KNlqNoUg7u1tYP4dBq8oZKqoivxOCm7tEI8/
+         9Xm3Bu/KxF6nDzOBE1PA9O0C2FDk000RHyC0xkFikexg7E3V6J33bR9gB0nt0IgEcOBm
+         bdYoJq9KJ5XseYqR0v/n1md4X9RzX+/jgQd9r24X9k6iKCTW929ws7EVLcqFGptWvmBf
+         xm/g==
+X-Forwarded-Encrypted: i=1; AL+hErEcAduEGOhF4tJF2VrVpcbmIrBJ+GiwfEnkpxX728pnQTKCOELs3BslDLKXdlkkwAJMV2sFEJXoPhHTksM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF56sLSOxonKGgsZsH/NfiPYArzg8h1JdrKQc57v1mhdWfgE+3u
+	2SaBDlfXG8LEtrklDHfxXPxIe44JaDXR4Vn7htVdr/0UqAcUhh+KZ7j8
+X-Gm-Gg: AZFdTZfcomiT5tdISsl0cL/EvuXBp/H/3t6L3RJPzS3beyBudJTmAnIJqO4FVBE2CMY
+	v7NfIlfRt3sjPYhmR99XeZD1ROVkwcJjXmiNx+6S38f+u04r3jSfAWpw15j0Ey9Lx9Fx5APcgL/
+	j3xiuhUdWB5WTJGxKQd5nKaPcL6qVTfrSL0N6HNJ6a8N9Ar4F5rR0pPh45350mT8tMsIAj5NtJ4
+	dAB4XcKA/UwSBHz2Hqn21H05Z3LdgkqBawpYIl4dGEyuE9oc3q5c4zNugWGMUjmXavfQz2/FAUT
+	b5GpnNq0Q+gX1S+ZBOpDJ1k53N8fy4Ny/aSWvf4b0z5rPST8qWXR7FwIOY8UOJzrLXy5EdTEsGt
+	AS+qAAYPjT+XH72phQ5aTuJkl7YQJ0y43FKkTaEfOwj3lUUYLHoU4WyV982+TNc9dGl1p0oAjrD
+	iA9/f/TTWVh37cQKcvuPEzcRLJbBEZU3n6ZtVNrfKIyRSTLp+hn6mBuFl8Yi320a7h4CuFTJq/e
+	97VYC5KG5TrcV0hbJLZMTefyBqsbRagYggnI3aS2+EB6AuSAvubbIvtYeeXlIziavhQQlhxegvh
+	lRUTgbEG0mjOUXpNB4TRwKOAhOk8+DZRA2vAiGJJG7Y4TBpk8fujb3DRZ9aAxpgPQ9F9hYGamkU
+	7HcAKl57e/+Oe7Q==
+X-Received: by 2002:a05:600c:1d07:b0:4bc:2bfe:978c with SMTP id 5b1f17b1804b1-4bdcf8e3456mr378770365e9.26.1798563959822;
+        Tue, 29 Dec 2026 09:05:59 -0800 (PST)
+Received: from [192.168.1.102] ([90.244.140.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm542992455e9.1.2026.12.29.09.05.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 09:05:59 -0800 (PST)
+Message-ID: <b5acab18-6e12-4fee-9523-69cc67f3e8ff@gmail.com>
+Date: Tue, 29 Dec 2026 17:05:58 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,50 +93,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/4] leds: flash: Add support for the TI LM3643 dual
+ LED flash driver
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Ruslan Koreev <koreev.r@gmail.com>,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <2f081600-58a2-47b3-808f-b578bb07d41f@protonmail.com>
+Content-Language: en-US
+From: Rillian Grant <rillian.grant@gmail.com>
+In-Reply-To: <2f081600-58a2-47b3-808f-b578bb07d41f@protonmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Some Arduino Uno R3 clones have a USB chip that is marked ATmega16U2 but
-is a different part with its own firmware. It uses the VID and PID of the
-genuine board (2341:0043).
+Hi Roman,
 
-Its firmware passes data from the host on only after a short packet or
-after 1024 bytes. A write whose length is a multiple of 64 bytes gets
-stuck until a shorter one follows.
+Thanks for testing, and good to know about the OCP81373. I'll add your 
+Tested-by to the driver patch in v4, which will be just the binding and 
+the driver. The ACPI board descriptions are moving to ipu-bridge.
 
-Set SEND_ZERO_PACKET for it, so that such writes end with a zero-length
-packet. Match on bcdDevice, which is 1.00 on the clone and 0.01 in the
-genuine firmware.
+-- 
+Rillian Grant
 
-This does not help with another bug of the chip: it stops accepting data
-when a single write is longer than 1024 bytes by a full packet or more.
-
-Tested with v7.0 on such a clone (marked MEGA16U2 2248 PH M3E28Q): 64 byte
-writes to the Uno bootloader get 32 of 32 replies in three runs, and none
-without this change until a shorter write follows.
-
-Link: https://github.com/iwtga/uno-r3-fake-16u2
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Alan Almeida <alan241093@gmail.com>
----
-Changes in v3:
-- add a blank line after the entry
-Changes in v2:
-- fix the indentation
-- move the entry next to the other SEND_ZERO_PACKET devices
-
- drivers/usb/class/cdc-acm.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -2071,6 +2071,10 @@
- 	.driver_info = IGNORE_DEVICE,
- 	},
- 
-+	/* Arduino Uno R3 clones with a fake ATmega16U2 (genuine: bcdDevice 0.01) */
-+	{ USB_DEVICE_VER(0x2341, 0x0043, 0x0100, 0x0100),
-+	  .driver_info = SEND_ZERO_PACKET, },
-+
- 	{ USB_DEVICE(0x1bc7, 0x0021), /* Telit 3G ACM only composition */
- 	.driver_info = SEND_ZERO_PACKET,
- 	},
